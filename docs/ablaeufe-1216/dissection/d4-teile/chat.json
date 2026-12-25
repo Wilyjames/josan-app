@@ -2392,7 +2392,7 @@
    "domaene": "komm",
    "regler": {
     "wo": [
-     "src/lib/autopilot/autopilot.js:64 (autopilotDarf : aucun appel pour « komm » dans src)",
+     "src/lib/autopilot/autopilot.js:66 (autopilotDarf : aucun appel pour « komm » dans src)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, niveau du domaine)",
      "supabase/migrations/20261214120400_autopilot_lecteur.sql:28 (autopilot_stufen_lesen)",
      "supabase/migrations/20261214190000_komm_autopilot_1214.sql:101 (komm_autopilot_1214_regel : aucune règle chat)"
@@ -2460,11 +2460,11 @@
       "5": "apprendre les binômes qui s'écrivent"
      },
      "ausfuehrung": {
-      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)",
-      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)",
+      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
+      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
       "3": "src/modules/chat/components/MaChatSchichten.jsx:196 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
-      "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)",
-      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)"
+      "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
+      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)"
      }
     },
     {
@@ -2487,11 +2487,11 @@
       "5": "apprendre les réponses types par fil"
      },
      "ausfuehrung": {
-      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)",
-      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)",
+      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
+      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
       "3": "src/modules/chat/components/MaChatSchichten.jsx:527 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
-      "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)",
-      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)"
+      "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
+      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)"
      },
      "teile": [
       [
@@ -2515,11 +2515,11 @@
       "5": "aucun"
      },
      "ausfuehrung": {
-      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm ») ; le code agit toujours seul",
-      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm ») ; le code agit toujours seul",
-      "3": "Regler ohne Wirkung — niveau 3 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm ») ; le code agit toujours seul",
+      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm ») ; le code agit toujours seul",
+      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm ») ; le code agit toujours seul",
+      "3": "Regler ohne Wirkung — niveau 3 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm ») ; le code agit toujours seul",
       "4": "src/modules/chat/repository.js:1065 (reaktivieren automatique à chaque message dans un fil d'Abteilung)",
-      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm ») ; le code agit toujours seul"
+      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm ») ; le code agit toujours seul"
      }
     }
    ]
@@ -2528,7 +2528,7 @@
    "domaene": "komm",
    "regler": {
     "wo": [
-     "src/lib/autopilot/autopilot.js:64 (autopilotDarf : aucun appel pour « komm » dans src)",
+     "src/lib/autopilot/autopilot.js:66 (autopilotDarf : aucun appel pour « komm » dans src)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, niveau du domaine)",
      "supabase/migrations/20261214120400_autopilot_lecteur.sql:28 (autopilot_stufen_lesen)",
      "supabase/migrations/20261214190000_komm_autopilot_1214.sql:101 (komm_autopilot_1214_regel : aucune règle chat)"
@@ -2580,11 +2580,11 @@
       "5": "aucun"
      },
      "ausfuehrung": {
-      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm ») ; le code agit toujours seul",
-      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm ») ; le code agit toujours seul",
-      "3": "Regler ohne Wirkung — niveau 3 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm ») ; le code agit toujours seul",
+      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm ») ; le code agit toujours seul",
+      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm ») ; le code agit toujours seul",
+      "3": "Regler ohne Wirkung — niveau 3 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm ») ; le code agit toujours seul",
       "4": "src/modules/chat/components/MaChatSchichten.jsx:445 (effet : quittance à l'ouverture et à chaque message)",
-      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm ») ; le code agit toujours seul"
+      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm ») ; le code agit toujours seul"
      }
     },
     {
@@ -2607,11 +2607,11 @@
       "5": "aucun"
      },
      "ausfuehrung": {
-      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)",
-      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)",
+      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
+      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
       "3": "src/modules/chat/useReaktionen.js:55 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
-      "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)",
-      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)"
+      "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
+      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)"
      },
      "teile": [
       [
@@ -2644,11 +2644,11 @@
       "5": "apprendre les statuts usuels"
      },
      "ausfuehrung": {
-      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)",
-      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)",
+      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
+      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
       "3": "src/modules/chat/components/ChatStatus.jsx:50 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
-      "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)",
-      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)"
+      "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
+      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)"
      }
     }
    ]
@@ -2657,7 +2657,7 @@
    "domaene": "komm",
    "regler": {
     "wo": [
-     "src/lib/autopilot/autopilot.js:64 (autopilotDarf : aucun appel pour « komm » dans src)",
+     "src/lib/autopilot/autopilot.js:66 (autopilotDarf : aucun appel pour « komm » dans src)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, niveau du domaine)",
      "supabase/migrations/20261214120400_autopilot_lecteur.sql:28 (autopilot_stufen_lesen)",
      "supabase/migrations/20261214190000_komm_autopilot_1214.sql:101 (komm_autopilot_1214_regel : aucune règle chat)"
@@ -2725,11 +2725,11 @@
       "5": "aucun"
      },
      "ausfuehrung": {
-      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)",
-      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)",
+      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
+      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
       "3": "src/modules/chat/components/MaChatSchichten.jsx:463 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
-      "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)",
-      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)"
+      "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
+      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)"
      }
     },
     {
@@ -2752,11 +2752,11 @@
       "5": "aucun"
      },
      "ausfuehrung": {
-      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)",
-      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)",
+      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
+      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
       "3": "src/modules/chat/components/MaChatSchichten.jsx:485 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
-      "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)",
-      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)"
+      "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
+      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)"
      }
     },
     {
@@ -2779,11 +2779,11 @@
       "5": "aucun"
      },
      "ausfuehrung": {
-      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)",
-      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)",
+      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
+      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
       "3": "src/modules/chat/components/MaChatSchichten.jsx:746 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
-      "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)",
-      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)"
+      "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
+      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)"
      }
     }
    ]
@@ -2792,7 +2792,7 @@
    "domaene": "komm",
    "regler": {
     "wo": [
-     "src/lib/autopilot/autopilot.js:64 (autopilotDarf : aucun appel pour « komm » dans src)",
+     "src/lib/autopilot/autopilot.js:66 (autopilotDarf : aucun appel pour « komm » dans src)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, niveau du domaine)",
      "supabase/migrations/20261214120400_autopilot_lecteur.sql:28 (autopilot_stufen_lesen)",
      "supabase/migrations/20261214190000_komm_autopilot_1214.sql:101 (komm_autopilot_1214_regel : aucune règle chat)"
@@ -2848,11 +2848,11 @@
       "5": "apprendre l'heure d'arrivée usuelle"
      },
      "ausfuehrung": {
-      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)",
-      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)",
+      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
+      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
       "3": "src/modules/chat/components/MaTeamHeld.jsx:75 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
-      "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)",
-      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)"
+      "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
+      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)"
      }
     },
     {
@@ -2875,11 +2875,11 @@
       "5": "aucun"
      },
      "ausfuehrung": {
-      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)",
-      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)",
+      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
+      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
       "3": "src/modules/chat/maKanaele/MaTodoKarten.jsx:81 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
-      "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)",
-      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)"
+      "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
+      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)"
      }
     }
    ]
@@ -2888,7 +2888,7 @@
    "domaene": "komm",
    "regler": {
     "wo": [
-     "src/lib/autopilot/autopilot.js:64 (autopilotDarf : aucun appel pour « komm » dans src)",
+     "src/lib/autopilot/autopilot.js:66 (autopilotDarf : aucun appel pour « komm » dans src)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, niveau du domaine)",
      "supabase/migrations/20261214120400_autopilot_lecteur.sql:28 (autopilot_stufen_lesen)",
      "supabase/migrations/20261214190000_komm_autopilot_1214.sql:101 (komm_autopilot_1214_regel : aucune règle chat)"
@@ -2940,11 +2940,11 @@
       "5": "aucun"
      },
      "ausfuehrung": {
-      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm ») ; le code agit toujours seul",
-      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm ») ; le code agit toujours seul",
-      "3": "Regler ohne Wirkung — niveau 3 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm ») ; le code agit toujours seul",
+      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm ») ; le code agit toujours seul",
+      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm ») ; le code agit toujours seul",
+      "3": "Regler ohne Wirkung — niveau 3 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm ») ; le code agit toujours seul",
       "4": "src/legacy/App.jsx:19728 (appelé seul après chaque Antrag, hors viewAs)",
-      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm ») ; le code agit toujours seul"
+      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm ») ; le code agit toujours seul"
      }
     }
    ]
@@ -2953,7 +2953,7 @@
    "domaene": "komm",
    "regler": {
     "wo": [
-     "src/lib/autopilot/autopilot.js:64 (autopilotDarf : aucun appel pour « komm » dans src)",
+     "src/lib/autopilot/autopilot.js:66 (autopilotDarf : aucun appel pour « komm » dans src)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, niveau du domaine)",
      "supabase/migrations/20261214120400_autopilot_lecteur.sql:28 (autopilot_stufen_lesen)",
      "supabase/migrations/20261214190000_komm_autopilot_1214.sql:101 (komm_autopilot_1214_regel : aucune règle chat)"
@@ -3010,11 +3010,11 @@
       "5": "aucun"
      },
      "ausfuehrung": {
-      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm ») ; le code agit toujours seul",
-      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm ») ; le code agit toujours seul",
-      "3": "Regler ohne Wirkung — niveau 3 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm ») ; le code agit toujours seul",
+      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm ») ; le code agit toujours seul",
+      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm ») ; le code agit toujours seul",
+      "3": "Regler ohne Wirkung — niveau 3 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm ») ; le code agit toujours seul",
       "4": "src/modules/chat/components/DispoChatFaeden.jsx:353 (effet à l'ouverture et à chaque message)",
-      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm ») ; le code agit toujours seul"
+      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm ») ; le code agit toujours seul"
      }
     },
     {
@@ -3037,11 +3037,11 @@
       "5": "apprendre les questions récurrentes par chantier"
      },
      "ausfuehrung": {
-      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)",
-      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)",
+      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
+      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
       "3": "src/modules/chat/components/DispoChatFaeden.jsx:363 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
-      "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)",
-      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)"
+      "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
+      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)"
      }
     }
    ]
@@ -3050,7 +3050,7 @@
    "domaene": "komm",
    "regler": {
     "wo": [
-     "src/lib/autopilot/autopilot.js:64 (autopilotDarf : aucun appel pour « komm » dans src)",
+     "src/lib/autopilot/autopilot.js:66 (autopilotDarf : aucun appel pour « komm » dans src)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, niveau du domaine)",
      "supabase/migrations/20261214120400_autopilot_lecteur.sql:28 (autopilot_stufen_lesen)",
      "supabase/migrations/20261214190000_komm_autopilot_1214.sql:101 (komm_autopilot_1214_regel : aucune règle chat)"
@@ -3114,11 +3114,11 @@
       "5": "apprendre les réponses types par Abteilung"
      },
      "ausfuehrung": {
-      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)",
-      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)",
+      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
+      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
       "3": "src/modules/chat/components/DispoChatFaeden.jsx:363 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
-      "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)",
-      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)"
+      "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
+      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)"
      }
     },
     {
@@ -3141,11 +3141,11 @@
       "5": "aucun"
      },
      "ausfuehrung": {
-      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)",
-      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)",
+      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
+      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
       "3": "src/modules/chat/components/DispoPosteingang.jsx:117 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
-      "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)",
-      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)"
+      "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
+      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)"
      },
      "teile": [
       [
@@ -3159,7 +3159,7 @@
    "domaene": "komm",
    "regler": {
     "wo": [
-     "src/lib/autopilot/autopilot.js:64 (autopilotDarf : aucun appel pour « komm » dans src)",
+     "src/lib/autopilot/autopilot.js:66 (autopilotDarf : aucun appel pour « komm » dans src)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, niveau du domaine)",
      "supabase/migrations/20261214120400_autopilot_lecteur.sql:28 (autopilot_stufen_lesen)",
      "supabase/migrations/20261214190000_komm_autopilot_1214.sql:101 (komm_autopilot_1214_regel : aucune règle chat)"
@@ -3218,11 +3218,11 @@
       "5": "aucun"
      },
      "ausfuehrung": {
-      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm ») ; le code agit toujours seul",
-      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm ») ; le code agit toujours seul",
-      "3": "Regler ohne Wirkung — niveau 3 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm ») ; le code agit toujours seul",
+      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm ») ; le code agit toujours seul",
+      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm ») ; le code agit toujours seul",
+      "3": "Regler ohne Wirkung — niveau 3 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm ») ; le code agit toujours seul",
       "4": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:66 (quittance de tout non-lu à chaque lecture)",
-      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm ») ; le code agit toujours seul"
+      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm ») ; le code agit toujours seul"
      }
     },
     {
@@ -3245,11 +3245,11 @@
       "5": "aucun"
      },
      "ausfuehrung": {
-      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)",
-      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)",
+      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
+      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
       "3": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:99 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
-      "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)",
-      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)"
+      "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
+      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)"
      },
      "teile": [
       [
@@ -3266,7 +3266,7 @@
    "domaene": "komm",
    "regler": {
     "wo": [
-     "src/lib/autopilot/autopilot.js:64 (autopilotDarf : aucun appel pour « komm » dans src)",
+     "src/lib/autopilot/autopilot.js:66 (autopilotDarf : aucun appel pour « komm » dans src)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, niveau du domaine)",
      "supabase/migrations/20261214120400_autopilot_lecteur.sql:28 (autopilot_stufen_lesen)",
      "supabase/migrations/20261214190000_komm_autopilot_1214.sql:101 (komm_autopilot_1214_regel : aucune règle chat)"
@@ -3322,11 +3322,11 @@
       "5": "aucun"
      },
      "ausfuehrung": {
-      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)",
-      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)",
+      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
+      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
       "3": "src/modules/chat/teamRechte.js:80 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
-      "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)",
-      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)"
+      "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
+      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)"
      }
     }
    ]
@@ -3335,7 +3335,7 @@
    "domaene": "komm",
    "regler": {
     "wo": [
-     "src/lib/autopilot/autopilot.js:64 (autopilotDarf : aucun appel pour « komm » dans src)",
+     "src/lib/autopilot/autopilot.js:66 (autopilotDarf : aucun appel pour « komm » dans src)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, niveau du domaine)",
      "supabase/migrations/20261214120400_autopilot_lecteur.sql:28 (autopilot_stufen_lesen)",
      "supabase/migrations/20261214190000_komm_autopilot_1214.sql:101 (komm_autopilot_1214_regel : aucune règle chat)"
@@ -3390,11 +3390,11 @@
       "5": "aucun"
      },
      "ausfuehrung": {
-      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)",
-      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)",
+      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
+      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
       "3": "src/modules/chat/alleProfil.js:51 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
-      "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)",
-      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)"
+      "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
+      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)"
      }
     }
    ]
@@ -3403,7 +3403,7 @@
    "domaene": "komm",
    "regler": {
     "wo": [
-     "src/lib/autopilot/autopilot.js:64 (autopilotDarf : aucun appel pour « komm » dans src)",
+     "src/lib/autopilot/autopilot.js:66 (autopilotDarf : aucun appel pour « komm » dans src)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, niveau du domaine)",
      "supabase/migrations/20261214120400_autopilot_lecteur.sql:28 (autopilot_stufen_lesen)",
      "supabase/migrations/20261214190000_komm_autopilot_1214.sql:101 (komm_autopilot_1214_regel : aucune règle chat)"
@@ -3462,11 +3462,11 @@
       "5": "apprendre la composition"
      },
      "ausfuehrung": {
-      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)",
-      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)",
+      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
+      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
       "3": "src/modules/chat/components/TeamGruppen.jsx:164 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
-      "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)",
-      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)"
+      "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
+      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)"
      }
     },
     {
@@ -3489,11 +3489,11 @@
       "5": "aucun"
      },
      "ausfuehrung": {
-      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)",
-      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)",
+      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
+      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
       "3": "src/modules/chat/components/TeamGruppen.jsx:168 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
-      "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)",
-      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)"
+      "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
+      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)"
      }
     },
     {
@@ -3516,11 +3516,11 @@
       "5": "aucun"
      },
      "ausfuehrung": {
-      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)",
-      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)",
+      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
+      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
       "3": "src/modules/chat/components/TeamGruppen.jsx:102 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
-      "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)",
-      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)"
+      "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
+      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)"
      },
      "teile": [
       [
@@ -3534,7 +3534,7 @@
    "domaene": "komm",
    "regler": {
     "wo": [
-     "src/lib/autopilot/autopilot.js:64 (autopilotDarf : aucun appel pour « komm » dans src)",
+     "src/lib/autopilot/autopilot.js:66 (autopilotDarf : aucun appel pour « komm » dans src)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, niveau du domaine)",
      "supabase/migrations/20261214120400_autopilot_lecteur.sql:28 (autopilot_stufen_lesen)",
      "supabase/migrations/20261214190000_komm_autopilot_1214.sql:101 (komm_autopilot_1214_regel : aucune règle chat)"
@@ -3591,11 +3591,11 @@
       "5": "aucun"
      },
      "ausfuehrung": {
-      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)",
-      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)",
+      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
+      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
       "3": "src/modules/chat/components/TeamGruppen.jsx:122 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
-      "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)",
-      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)"
+      "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
+      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)"
      }
     }
    ]
@@ -3604,7 +3604,7 @@
    "domaene": "komm",
    "regler": {
     "wo": [
-     "src/lib/autopilot/autopilot.js:64 (autopilotDarf : aucun appel pour « komm » dans src)",
+     "src/lib/autopilot/autopilot.js:66 (autopilotDarf : aucun appel pour « komm » dans src)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, niveau du domaine)",
      "supabase/migrations/20261214120400_autopilot_lecteur.sql:28 (autopilot_stufen_lesen)",
      "supabase/migrations/20261214190000_komm_autopilot_1214.sql:101 (komm_autopilot_1214_regel : aucune règle chat)"
@@ -3653,11 +3653,11 @@
       "5": "aucun"
      },
      "ausfuehrung": {
-      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm ») ; le code agit toujours seul",
-      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm ») ; le code agit toujours seul",
-      "3": "Regler ohne Wirkung — niveau 3 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm ») ; le code agit toujours seul",
+      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm ») ; le code agit toujours seul",
+      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm ») ; le code agit toujours seul",
+      "3": "Regler ohne Wirkung — niveau 3 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm ») ; le code agit toujours seul",
       "4": "src/legacy/App.jsx:8556 (lancé seul après la duplication, sans confirmation)",
-      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm ») ; le code agit toujours seul"
+      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm ») ; le code agit toujours seul"
      }
     }
    ]
@@ -3666,7 +3666,7 @@
    "domaene": "komm",
    "regler": {
     "wo": [
-     "src/lib/autopilot/autopilot.js:64 (autopilotDarf : aucun appel pour « komm » dans src)",
+     "src/lib/autopilot/autopilot.js:66 (autopilotDarf : aucun appel pour « komm » dans src)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, niveau du domaine)",
      "supabase/migrations/20261214120400_autopilot_lecteur.sql:28 (autopilot_stufen_lesen)",
      "supabase/migrations/20261214190000_komm_autopilot_1214.sql:101 (komm_autopilot_1214_regel : aucune règle chat)"
@@ -3724,11 +3724,11 @@
       "5": "aucun"
      },
      "ausfuehrung": {
-      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)",
-      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)",
+      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
+      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
       "3": "src/modules/chat/repository.js:1187 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
-      "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)",
-      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:64 n'a aucun appelant « komm »)"
+      "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
+      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)"
      }
     }
    ]
