@@ -32996,7 +32996,7 @@
     "anker": [
      "kraftstoff-rueckzahlung-wieder-oeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:282 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.rueckzahlungWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Rückzahlungen (« ERLEDIGTE RÜCKZAHLUNGEN », « ↩ Rückzahlung wieder öffnen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:284 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.rueckzahlungWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Rückzahlungen (« ERLEDIGTE RÜCKZAHLUNGEN », « ↩ Rückzahlung wieder öffnen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-rueckzahlung-wieder-oeffnen"
@@ -33075,7 +33075,7 @@
     "anker": [
      "kraftstoff-rueckzahlung-wieder-oeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:282 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.rueckzahlungWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Rückzahlungen (« ERLEDIGTE RÜCKZAHLUNGEN », « ↩ Rückzahlung wieder öffnen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:284 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.rueckzahlungWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Rückzahlungen (« ERLEDIGTE RÜCKZAHLUNGEN », « ↩ Rückzahlung wieder öffnen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-rueckzahlung-wieder-oeffnen"
@@ -33182,7 +33182,7 @@
     "anker": [
      "kraftstoff-rueckzahlung-wieder-oeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:282 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.rueckzahlungWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Rückzahlungen (« ERLEDIGTE RÜCKZAHLUNGEN », « ↩ Rückzahlung wieder öffnen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:284 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.rueckzahlungWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Rückzahlungen (« ERLEDIGTE RÜCKZAHLUNGEN », « ↩ Rückzahlung wieder öffnen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-rueckzahlung-wieder-oeffnen"

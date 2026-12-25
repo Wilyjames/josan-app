@@ -3,11 +3,11 @@
 //  indisponible, capacité, adresse incorrecte, refus, passager sans
 //  solution — chaque cas ouvert jusqu'à une DÉCISION humaine, tracée.
 // ============================================================
-import { useState } from "react"; import { tt } from "../../../i18n.js"; import { nichtAllesGeladen, QUELLE, LUECKE_TEXT, zahlOderStrich } from "../../../lib/planUngelesen.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { Fragment, useState } from "react"; import { tt } from "../../../i18n.js"; import { nichtAllesGeladen, QUELLE, LUECKE_TEXT, zahlOderStrich } from "../../../lib/planUngelesen.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { fgProblemRepository, FAHRG_PROBLEM_KEY } from "../repository.js"; import { tagDe } from "../fgTueren1111.js";   // rev 11.11 : la date lue en allemand
 // n°124 : la boîte de la maison remplace la fenêtre système —
 // invisible en WebView native, et validée d'un geste distrait.
-import { frage } from "../../../lib/frage.js";
+import { frage } from "../../../lib/frage.js"; import HierWennNah from "../../../components/loesen/HierWennNah.jsx";   // JUMEAU-2 25.12
 // 04.09.2026, constructeur R6 — rouvrir un cas est une ÉCRITURE.
 import { darfSchreiben } from "../../../lib/roles.js"; import { schalterAn } from "../../../lib/schalterKarte.js";   // n°606 d3-23 : clé fahrgemeinschaft:geklaert_id_1123
 
@@ -23,7 +23,7 @@ export default function FgProbleme({ probleme = [], fahrgemeinschaften = [], toa
   // le parent. Sans `schreibRechte`, un droit retire dans les Stammdaten
   // laissait l ecran ouvrir et rouvrir des cas.
   const darfIchSchreiben = darfSchreiben("fahrgemeinschaft", drole, schreibRechte); let geklaertIdAn = false; try { geklaertIdAn = schalterAn("fahrgemeinschaft:geklaert_id_1123") === true; } catch { geklaertIdAn = false; }   // n°606 d3-23 : AUS = la ligne sans id, comme avant
-  const offen = probleme.filter((p) => p.status === "offen");
+  const offen = probleme.filter((p) => p.status === "offen"), [hier, setHier] = useState([]);   // JUMEAU-2 25.12 : im Zwilling gelöst, bleibt die Zeile bis zum Verlassen stehen, mit « Rückgängig »
   const geklaert = probleme.filter((p) => p.status !== "offen"); const [alleGeklaert, setAlleGeklaert] = useState(false);   /* BA-05 · VT2609 AB2-6 : au-delà des 8 derniers, un cas clarifié reste réouvrable */
   const fgVon = (id) => fahrgemeinschaften.find((f) => f.id === id);
 
@@ -65,10 +65,10 @@ export default function FgProbleme({ probleme = [], fahrgemeinschaften = [], toa
             récit. Colonne FIXE pour l'état, texte qui replie, méta sur SA
             sous-ligne grise, geste à droite.
             ============================================================ */}
-        {offen.map((p) => {
+        {probleme.filter((p) => p.status === "offen" || hier.includes(p.id)).map((p) => {
           const fg = fgVon(p.fgId);
           return (
-            <div key={p.id} className="drow" data-anker="einsatzleiter-fg-fahrer-fehlt" data-id={p.id}>
+            <Fragment key={p.id}><div className="drow" data-anker="einsatzleiter-fg-fahrer-fehlt" data-id={p.id}>
               <span className="w150 dchip"><span className="wchip red">{tt(TYP_WORT[p.typ] || p.typ)}</span></span>
               <span className="grow">{p.text}
                 {fg ? <span className="fns drow-sub">🚗 {fg.baustelle} {tt("am")} {tagDe(fg.datum)}</span> : null}</span>
@@ -77,12 +77,13 @@ export default function FgProbleme({ probleme = [], fahrgemeinschaften = [], toa
                   une ecriture, et la porte `fgProblemRepository` la refuse deja
                   (torWache) : l ecran ne doit pas offrir un geste qui sera
                   refuse. */}
-              {darfIchSchreiben &&
+              {darfIchSchreiben && p.status === "offen" &&
                 <button className="linkbtn no-print" data-anker="fg-problem-klaeren" data-id={p.id} onClick={() => klaeren(p)}>✓ {tt("klären")}</button>}
-            </div>);
+            </div>
+            <HierWennNah ursache="fahrzeug" dinge={[{ id: `problem:${p.id}`, name: TYP_WORT[p.typ] || p.text, grund: p.text }]} titel={TYP_WORT[p.typ] || p.text} ort={fg ? fg.baustelle : ""} onErledigt={(r) => { if (r.getan.length) setHier((l) => [...new Set([...l, p.id])]); }} /></Fragment>);
         })}
         {/* 05.09.2026, langue de design §7 : l'etat vide a une forme. */}
-        {!offen.length && <div className="empty fg-empty">
+        {!offen.length && !hier.length && <div className="empty fg-empty">
           {nichtAllesGeladen(QUELLE.fahrgemeinschaft) ? tt(LUECKE_TEXT) : <><span className="empty-ic" aria-hidden="true">✓</span>
           {tt("Kein offenes Problem.")}</>}</div>}
         {geklaert.length > 0 && <>

@@ -567,7 +567,7 @@
    ]
   },
   "src/modules/dokumentation/repository.js": {
-   "lignes": 1655,
+   "lignes": 1667,
    "tranches": [
     [
      1,
@@ -598,6 +598,11 @@
      1390,
      1655,
      "senden : idempotence par clientRequestId (meldungenVomTyp l.1384, lecture), archivage vorläufig, saveFile de la pièce, cloche « Dokumentation … » typ dokumentation info à dispo:chefin|teamleiter|master avec la pièce, ziel datencenter (notificationsRepository.sende l.1440), Verlauf dokumentation_gesendet ; archivMitBelegen (ZIP PDF + Belege + inventaire, Verlauf dokumentation_mit_belegen) ; postfachArchiv (ZIP du Postfach, Verlauf postfach_heruntergeladen) ; nacheinander (même clé en série) ; mitWache torWache('dokumentation') avec lectures nurLesen ; wochenMerk. Aucun envoi planifié : seul le Monatsabschluss déclenche des pièces seules. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     1656,
+     1667,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : lohnMarke : l'empreinte des quatre magasins de la paie décide si le dernier calcul (cinq minutes au plus) sert encore ; Kraftstoff, Fuhrpark et Pfändung sont lus avant ; une lecture tombée est marquée ; lecture seule."
     ]
    ]
   },
@@ -697,12 +702,17 @@
    ]
   },
   "src/modules/ln/anfrageRepository.js": {
-   "lignes": 184,
+   "lignes": 186,
    "tranches": [
     [
      1,
      184,
      "Repository sérialisé state:lnanfragen (porte torWache('ln', je: anfordern/erledigen → ln_anforderung), l.183) : anfordern crée ou relance (mahnungen+1) une réclamation de LN, garde 60 s et clientRequestId, sSet l.88, spure → logEreignis ln_angefordert/ln_anfrage_erinnert (l.41), cloche ln_angefordert à chaque destinataire ma:<id> (melde l.27, kritisch si relance, ziel antr/ln) ; erledigen ferme les demandes ouvertes de la box (sSet l.135, cloches retirées, Verlauf ln_anfrage_erledigt) ; fuerMitarbeiter lit les demandes du MA (id prioritaire sur le nom)."
+    ],
+    [
+     185,
+     186,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : state:ln n'est relu que si la personne a des demandes ouvertes ; aucune écriture de plus."
     ]
    ]
   },
@@ -1107,12 +1117,17 @@
    ]
   },
   "src/modules/ln/components/LnStrukturSicht.jsx": {
-   "lignes": 233,
+   "lignes": 234,
    "tranches": [
     [
      1,
      233,
      "Les quatre sous-onglets de ln:struktur_1203 (pruefen, fehlend, re, entscheidungen) : range les MÊMES cartes (karte/boxKarte de la vue) — file « Zu prüfen » par Baustelle → jour (zuPruefenFile), envois MA, retours signés, Eingang du Postfach replié et lu à l'ouverture, Klärungen tardives, « Womit anfangen » ; « Fehlend » : boxes sans LN avec jours en puces et bouton « Fehlende anmahnen » (onAnmahnen, grisé sans droit) ; « RE setzen » ; « Entscheidungen » ; ErledigtHuelle pour ce qui est réglé ; KontaktZu. Aucune écriture propre ; « jamais Nichts zu prüfen » tant que le Postfach n'est pas lu. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     234,
+     234,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : les boutons du Zwilling (ZwillingHier) sous les jours sans Leistungsnachweis ; affichage."
     ]
    ]
   },
@@ -2272,12 +2287,17 @@
    ]
   },
   "src/modules/ln/rechnungFehltStand.js": {
-   "lignes": 14,
+   "lignes": 16,
    "tranches": [
     [
      1,
      14,
      "Neuf, lu en entier le 23.12 : garde en mémoire la liste « Rechnung fehlt » que la file a calculée, pour les écrans qui la redisent ; null = clé éteinte, vide = rien ou pas lu ; aucune écriture au magasin."
+    ],
+    [
+     15,
+     16,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : rechnungFehltJetzt rend la liste en mémoire hors de React ; aucune écriture."
     ]
    ]
   },
@@ -2551,6 +2571,16 @@
     ]
    ]
   },
+  "src/modules/ln/zwillingLn1225.js": {
+   "lignes": 8,
+   "tranches": [
+    [
+     1,
+     8,
+     "Neuf, lu en entier le 25.12 : les jours sans LN comme choses du Zwilling (ln:<Montag>:<Kasten>-<Tag>) ; pur."
+    ]
+   ]
+  },
   "src/modules/notation/antwortIdentitaet.js": {
    "lignes": 42,
    "tranches": [
@@ -2811,6 +2841,16 @@
     ]
    ]
   },
+  "src/modules/projekte/components/BogenBitte.jsx": {
+   "lignes": 19,
+   "tranches": [
+    [
+     1,
+     19,
+     "Neuf, lu en entier le 25.12 : sans Bogen, une demande part à l'Einsatzleitung (une cloche, un identifiant par demande) et se reprend par « Rückgängig »."
+    ]
+   ]
+  },
   "src/modules/projekte/components/Checkliste.jsx": {
    "lignes": 726,
    "tranches": [
@@ -2872,17 +2912,22 @@
    ]
   },
   "src/modules/projekte/components/KontrolleErfassung.jsx": {
-   "lignes": 241,
+   "lignes": 242,
    "tranches": [
     [
      1,
      241,
      "Saisie « In der App ausfüllen » du Kontrollbogen (R34) : brouillon par tab (kontrolleEntwurf/entwurfWache, sessionStorage), modusWaehlen enregistre aussitôt, speichern → onSpeichern de l'hôte (kontrolleErfassungSpeichern) ; toast « Nichtkonformitäten-Register nachgeführt » ou avertissement sans droit NK ; photos de Mängel via onFoto (saveFile de l'hôte). Bewertungen, Sicherungskräfte (vorschlag depuis le personnel), Bemerkungen, Mängel avec Frist/Verantwortlich. Bogen signé = verrouillé. Événement : Mangel avec Frist enregistré → NK ; aucun niveau lu. · Relu 24.12 : « Kontrolle jetzt machen » ouvre le Bogen vide sur « In der App ausfüllen » ; rien n'est écrit avant « Speichern »."
+    ],
+    [
+     242,
+     242,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : sa propre feuille de style, l'aperçu de photo exporté, une phrase quand une photo ne s'affiche pas ; mêmes écritures qu'hier."
     ]
    ]
   },
   "src/modules/projekte/components/KontrolleVorbereiten.jsx": {
-   "lignes": 580,
+   "lignes": 583,
    "tranches": [
     [
      1,
@@ -2893,6 +2938,11 @@
      286,
      580,
      "QM-Freigabe de la Vorlage : freigeben (frage, confirmation) et zurueckziehen (motif obligatoire) → onFreigeben/onFreigabeZurueckziehen de l'hôte ; rendu du conflit de version, portée, jours, liste des manques avant le clic, Bogen déjà préparé (dit, pas bloqué), boutons Vorbereiten/Herunterladen, KontrolleErfassung et DokumentAnsicht (versions, envoi, signature). Écritures toutes chez l'hôte PhaseCSchirme ; aucune lecture de niveau. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Relu 24.12 : Section « jetzt » : le bouton « Kontrolle beginnen » appelle le geste vorbereiten existant ; droit et freigabe inchangés."
+    ],
+    [
+     581,
+     583,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : sans Bogen, la demande BogenBitte remplace l'impasse ; aucune écriture propre."
     ]
    ]
   },
@@ -4102,7 +4152,7 @@
    ]
   },
   "src/modules/projekte/repository.js": {
-   "lignes": 966,
+   "lignes": 994,
    "tranches": [
     [
      1,
@@ -4123,6 +4173,11 @@
      766,
      966,
      "Import de zeilenTuer (state:akten au KERN) ; nachtragAendern (l.787 : seulement erfasst/pruefung, diff au verlauf, Verlauf nachtrag_geaendert, porte nachtrag l.824) ; nachtragAbrechnen (l.836 : genehmigt → abgerechnet avec Rechnungs-Nr., sous le droit ln l.844 — appelé par l'écran LN) ; antragDatumFestschreiben (l.855 : date du 1er PDF figée une fois sous projekte:nachtrag_tracker, Verlauf, porte nachtrag l.875) ; nachtragZahlung (l.885 : encaissement sur abgerechnet seulement, projekte:nachtrag_zahlung, porte nachtrag l.906) ; nachtragNachweisSetzen (l.917 : différence relue nachweisDifferenz, Verlauf, porte nachtrag l.937) ; B3_GLOCKEN_SCHALTER ; import n3Emittieren en bas. Aucun niveau d'autonomie lu dans tout le fichier. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     967,
+     994,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : nachtragBild1224 et nachtragZurueckstellen : la décision d'un Nachtrag se reprend à l'image d'avant, motif obligatoire, droit nachtrag_entscheiden, Verlauf, cloches retirées."
     ]
    ]
   },
@@ -5017,7 +5072,7 @@
    ]
   },
   "src/modules/projektierung/components/ProjektierungBereich.jsx": {
-   "lignes": 911,
+   "lignes": 921,
    "tranches": [
     [
      1,
@@ -5053,6 +5108,11 @@
      675,
      911,
      "Navigation (BEREICHE, bande d'en-tête, Schritte), ErgebnisSeite, accueil sans dossier (dépôt PDF, saisie manuelle), DossierListe : onDuplizieren laden l.713 → Vorlage, onLoeschen loeschen l.716 avec grund+stand, onNeuAufbauen indexNeuAufbauen l.720 ; RegelwerkEditor onSpeichern regelwerkSpeichern l.729 / regelwerkZuruecksetzen l.734 ; MaterialHausregeln l.743 et KiHilfeEinstellung l.750 réécrivent state:projektierung_regelwerk ; garde écran seulement Boolean(akteur), le droit réel est torWache('plan') du repository ; Rechenregeln du dossier (setzen), SystemAbschnitt, Feste Absperrung, Weitere, Lageplan (zeichnungenSetzen → setDossier). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     912,
+     921,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : un jour ou un lieu du plan ouvert qui change au Wochenplan change la tâche « Material bereitstellen » ; l'enregistrement donne les semaines et dit quand la tâche n'a pas pu se créer."
     ]
    ]
   },
@@ -6026,6 +6086,16 @@
     ]
    ]
   },
+  "src/modules/projektierung/materialAufgabe1225.js": {
+   "lignes": 41,
+   "tranches": [
+    [
+     1,
+     41,
+     "Neuf, lu en entier le 25.12 : une tâche ouverte « Material bereitstellen » par numéro de plan, avec quantité, jour et lieu, par koordinationRepository.todoSpeichern ; clé éteinte : rien."
+    ]
+   ]
+  },
   "src/modules/projektierung/meldungen.js": {
    "lignes": 226,
    "tranches": [
@@ -6073,6 +6143,16 @@
      1,
      59,
      "Worker pdf.js gardé du module (variable de module, pas de stockage) : pdfWorker crée un PDFWorker « projektierung » au premier appel, mitPdfWorker refait une lecture avec un worker neuf en cas d'échec, pdfWorkerVorwaermen démarre avant le choix du fichier. Mécanisme technique, aucune écriture métier."
+    ]
+   ]
+  },
+  "src/modules/projektierung/planBedarf1225.js": {
+   "lignes": 40,
+   "tranches": [
+    [
+     1,
+     40,
+     "Neuf, lu en entier le 25.12 : le matériel qu'un plan demande, en court, et ce qui en reste ouvert ; pur."
     ]
    ]
   },
@@ -6217,7 +6297,7 @@
    ]
   },
   "src/modules/projektierung/repository.js": {
-   "lignes": 490,
+   "lignes": 499,
    "tranches": [
     [
      1,
@@ -6228,6 +6308,11 @@
      301,
      490,
      "Portes d'écriture : speichern (sSet dossier l.340 puis index l.348, Verlauf projektierung_dossier_gespeichert avec les pas de spur), loeschen (motif obligatoire, sSet null l.384, index l.387), indexNeuAufbauen (l.414), regelwerkSpeichern (l.446, motif, Verlauf avant/après), regelwerkZuruecksetzen (l.471) ; aucune cloche : le passage à zur_pruefung ou geprueft n'avertit personne ici ; seriellesRepository + torWache(\"plan\") l.486-489, refus keine_berechtigung en valeur. Seul appelant : ProjektierungBereich.jsx (lot projektierung2)."
+    ],
+    [
+     491,
+     499,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : la ligne d'index porte le besoin de matériel ; enregistrer, supprimer et refaire l'index accordent la tâche ; bedarfNachlesen lit seulement."
     ]
    ]
   },
@@ -6892,7 +6977,7 @@
    ]
   },
   "src/modules/tagesbericht/components/DiktatKnopf.jsx": {
-   "lignes": 343,
+   "lignes": 351,
    "tranches": [
     [
      1,
@@ -6903,6 +6988,21 @@
      300,
      343,
      "Rendu : dialogue d'accord (local ou « Einverstanden » en ligne), bouton micro / « Diktat beenden » (rouge pulsé en ligne), texte provisoire, région role=status pour l'état et les erreurs. Aucune écriture serveur."
+    ],
+    [
+     344,
+     351,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : les états du moteur sur l'appareil et les mots peu sûrs ; rien n'est gardé en plus."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/DiktatPruefen.jsx": {
+   "lignes": 21,
+   "tranches": [
+    [
+     1,
+     21,
+     "Neuf, lu en entier le 25.12 : la phrase dictée avec ses mots peu sûrs à vérifier avant de la prendre ; aucune écriture propre."
     ]
    ]
   },
@@ -7967,12 +8067,27 @@
    ]
   },
   "src/modules/tagesbericht/diktat.js": {
-   "lignes": 136,
+   "lignes": 137,
    "tranches": [
     [
      1,
      136,
      "Dictée sur l'appareil seulement (processLocally vérifié avant start, jamais de repli en ligne), langue de-DE fixe ; accord par appareil localStorage « tagesbericht:diktat » (zustimmungSetzen :81, abonnés prévenus) ; aucun son gardé, texte livré à onText seulement. Écriture = préférence locale (technique)."
+    ],
+    [
+     137,
+     137,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : le chemin du moteur sur l'appareil (diktatGeraet), sa permission demandée et retenue sur l'appareil."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/diktatGeraet.js": {
+   "lignes": 29,
+   "tranches": [
+    [
+     1,
+     29,
+     "Neuf, lu en entier le 25.12 : clé tagesbericht:diktat_geraet_1225 : le moteur de Wily chargé à la demande, le son reste sur l'appareil, rien n'est stocké."
     ]
    ]
   },
@@ -7983,6 +8098,16 @@
      1,
      127,
      "Dictée en ligne du navigateur (décision GF 27.11, clé diktat_online) : chemin local préféré (diktatWeg au clic), accord distinct localStorage « tagesbericht:diktat_online » (:66) ou teamZustimmung (clé = accord pour l'équipe) ; onlineDiktieren sans processLocally ; textEinsetzen pur (au curseur). Aucune requête propre, aucune écriture serveur."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/diktatPruefen.js": {
+   "lignes": 12,
+   "tranches": [
+    [
+     1,
+     12,
+     "Neuf, lu en entier le 25.12 : les mots peu sûrs d'une dictée, trouvés dans la réponse du moteur ; pur."
     ]
    ]
   },

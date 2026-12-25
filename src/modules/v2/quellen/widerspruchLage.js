@@ -61,7 +61,7 @@ export function lageWidersprueche({ stand = null, zeiten = {}, leser = null, jet
 
 /** JUMEAU-2 (25.12.2026) : la phrase du haut dit « Die Schicht gilt nicht als besetzt » ; la liste du dessous la rangeait sous « zu prüfen ».
  *  La même Schicht (même engagementId) est « nicht möglich » tant que la personne est absente : un seul jugement sur l'écran.
- *  Une raison est ici une PHRASE, comme partout dans l’écran (l’objet { code, text } du noyau faisait tomber la Lage). Rien de touché : la même liste, à l’identité près. */
+ *  Une raison est ici une PHRASE, comme partout dans l’écran (l’objet { code, text } du noyau faisait tomber la Lage). Rien de touché : la même liste, à l’identité près. Les raisons de la Lage sont des phrases (Teile.jsx, V2LageVoll.jsx) : un objet { code, text } faisait tomber toute la page. */
 export function verdikteOhneAbwesende(verdikte, widerspruch) {
   const liste = widerspruch && Array.isArray(widerspruch.schichten) ? widerspruch.schichten : [];
   if (!liste.length || !Array.isArray(verdikte)) return verdikte;

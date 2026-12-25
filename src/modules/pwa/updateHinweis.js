@@ -36,7 +36,9 @@ export function updateHinweisZeigen({ d = typeof document === "undefined" ? null
     transform: "translateX(-50%)", zIndex: "2147483000", padding: "9px 16px", borderRadius: "999px",
     background: "#0A1523", color: "#EFE6CE", font: "600 13px/1.2 var(--jf, system-ui)",
     boxShadow: "0 6px 20px rgba(0,0,0,.25)", pointerEvents: "none", width: "max-content", maxWidth: "calc(100vw - 24px)", boxSizing: "border-box", textAlign: "center" });   // 11.11. : `left:50%` ließ der Pille nur die HALBE Breite (180 px bei 360) — drei Zeilen
-  d.body.appendChild(el);
-  setTimeout(() => { try { el.remove(); } catch { /* déjà parti */ } }, ms);
+  // 25.12.2026 (Ordre du Chef) : rien ne paraît pendant le démarrage. La pastille attend que l'image de démarrage soit partie.
+  const startbild = () => { try { return !!d.querySelector(".boot,#boot0"); } catch { return false; } };
+  const zeigen = () => { if (startbild()) { setTimeout(zeigen, 400); return; } d.body.appendChild(el); setTimeout(() => { try { el.remove(); } catch { /* déjà parti */ } }, ms); };
+  zeigen();
   return true;
 }

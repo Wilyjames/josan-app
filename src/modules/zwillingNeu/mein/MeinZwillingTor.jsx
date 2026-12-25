@@ -14,6 +14,7 @@ import { wirkungLaden } from "../../../lib/vernetzung/lauf.js";
 import { ABLAUF_DOMAENE } from "../../../lib/vernetzung/domaenen.gen.js";
 import { gesteOeffnen } from "../../planspielFassung/direkt/gesten/anschluss.js";
 import { BUERO_PROFILE } from "../../zwillingRegler/stand.js";
+import { tt } from "../../../i18n.js"; import { ZnAbschnitt } from "../kern/Karten.jsx"; import { angekuendigtAn } from "./angekuendigt1225.js";
 import { zwillingNeuAn } from "../kern/schalter.js";
 import { fassungGesteAn } from "../../planspielFassung/geste/schalter.js";
 import { useListe } from "../kern/useListe.js";
@@ -33,6 +34,8 @@ import { qmInfoAn } from "../../audit/qmInfo.js";
 import { stadtVerlangt } from "../../planspielFassung/vorbereiten/stadtDateien.js";
 import MeinZwillingNeu, { MeinZwillingKarte } from "./MeinZwillingNeu.jsx";
 
+const Angekuendigt = faul(() => import("./Angekuendigt1225.jsx"), { still: true });   // clé zwilling:angekuendigt_1225 : ce qui part seul, avec « Einspruch » en un appui
+const inMein = (x) => <ZnAbschnitt data-anker="zn.angekuendigt" titel={tt("Angekündigt")}>{x}</ZnAbschnitt>, inLage = (x) => <section className="zn" data-schirm="mein-angekuendigt">{inMein(x)}</section>;
 const QmTafel = faul(() => import("../../audit/components/QmTafel.jsx"));   // A2 1223 : seulement chez le Quality Manager, sous sa clé
 
 // le détail d'un Ablauf (Z4) apporte le catalogue : seulement au clic
@@ -118,6 +121,12 @@ async function getanNamen(l, porten) {
   if (!klartextAn()) return {}; const mit = await mitWorauf(await mitDokument(l, porten)), k = await (porten.klartext || klartextLaden)(mit).catch(() => null);
   return Object.fromEntries(mit.map((a) => [a.id, a.worauf || (k ? getanKlartext(a, k) : "")]));
 }
+/** « Angekündigt » (Angekuendigt1225.jsx) : { id de l'ordre : sur quoi il porte }, les mêmes mots que dans la liste des ordres. */
+// eslint-disable-next-line react-refresh/only-export-components
+export async function auftraegeNennen(l, porten = PORTEN) {
+  const x = await mitKlartext(await mitWorauf(await mitAufgabe(await mitDokument(l, porten), porten)), porten);
+  return Object.fromEntries(x.filter((a) => a.worauf).map((a) => [a.id, a.worauf]));
+}
 /** Un ordre « unklar » a sa carte en haut : il ne compte pas une deuxième fois parmi les « nicht gelungen ». */
 function ohneUnklare({ auftraege: t, unklar: u }) {
   if (!t || !u) return t;
@@ -188,12 +197,20 @@ export function MeinZwillingLive({ profil, Alt, props = {}, porten = PORTEN }) {
   const dossier = useMemo(() => (porten.dossier && porten.dossier.an() ? { hat: (e) => porten.dossier.hat(e, profil), zeigen: (id, zu) => porten.dossier.zeigen(id, profil, zu) } : null), [porten, profil]);
   const zeigen = porten.entscheidung ? porten.entscheidung(profil) : null;   // droit vérifié là-bas ; null : rien
   const lohnAn = lohnBeiDir(profil), lohnZ = useLohnMonat(profil, { an: lohnAn, bereit: !!liste }), lohnMonat = lohnAn ? { z: lohnZ, profil, Karte: LohnKarte, Blatt: LohnBlatt } : null;   // sous sa clé, le mois entier remplace la ligne « Lohn » : jamais deux fois le Lohn
-  return <><MeinZwillingNeu {...A} liste={liste} heute={berlinJetzt(porten.jetzt()).tag} lohn={lohnMonat ? null : lohnZeile(profil, lohnS)} lohnMonat={lohnMonat} ablauf={porten.ablauf || null} dossier={dossier} entscheidungen={zeigen ? { zeigen: () => zeigen } : null} von={alt ? `${deTag(alt.tag)}, ${alt.uhr}` : null} weiteres={Alt ? () => <Alt {...props} /> : null} />{profil === "qm" && qmInfoAn() ? <QmTafel /> : null}</>;   // QM : ses cas tout en bas, fermés (GanzUnten)
+  return <><MeinZwillingNeu {...A} angekuendigt={angekuendigtAn() ? <Angekuendigt key={profil} profil={profil} huelle={inMein} /> : null} liste={liste} heute={berlinJetzt(porten.jetzt()).tag} lohn={lohnMonat ? null : lohnZeile(profil, lohnS)} lohnMonat={lohnMonat} ablauf={porten.ablauf || null} dossier={dossier} entscheidungen={zeigen ? { zeigen: () => zeigen } : null} von={alt ? `${deTag(alt.tag)}, ${alt.uhr}` : null} weiteres={Alt ? () => <Alt {...props} /> : null} />{profil === "qm" && qmInfoAn() ? <QmTafel /> : null}</>;   // QM : ses cas tout en bas, fermés (GanzUnten)
 }
 /** Dans la Lage : la Lage montre déjà ce qui attend. La carte ne dit que ce que le Zwilling a fait, combien d'ordres attendent, et ouvre la page. */
 export function MeinZwillingKarteLive({ profil, porten = PORTEN }) {
   const stand = useSyncExternalStore(porten.abonnieren, porten.stand, porten.stand), A = useAuftraege(profil, porten, (stand && stand.gelesenAm) || null);
   return <MeinZwillingKarte {...A} onSeite={porten.seite} />;
+}
+
+/** Z1 25.12 : fermée, cette ligne ne lit plus « Mein Zwilling » (cinq fois 18 Ko à chaque ouverture de la Lage, sans que personne ne le voie). Le miroir de la file, lui,
+ *  part toujours une fois, derrière la première lecture de la file. */
+function SpiegelEinmal({ porten }) {
+  const da = !!useSyncExternalStore(porten.abonnieren, porten.stand, porten.stand), war = useRef(false);
+  useEffect(() => { if (da && !war.current) { war.current = true; porten.spiegeln(); } }, [da, porten]);
+  return null;
 }
 
 const profilVon = (akteur) => { try { const a = akteur(); return (a && a.drole) || null; } catch { return null; } };
@@ -203,7 +220,7 @@ export function mitZwillingNeu(Alt, { an = zwillingNeuAn, akteur = verlaufAkteur
     if (!an()) return <Alt {...props} />;
     const profil = profilVon(akteur);
     if (!BUERO_PROFILE.includes(profil)) return <Alt {...props} />;
-    if (props && props.eingebettet) return <><Alt {...props} /><GanzUnten hier anker="lage.zwilling-karte" titel="Was dein Zwilling getan hat"><MeinZwillingKarteLive key={profil} profil={profil} porten={porten} /></GanzUnten></>;   // Ordre du Chef, 24.12. : « Was bei dir liegt » (Signale, Vertretung) comme avant ; la carte neuve n'est qu'information, sur une ligne dessous
+    if (props && props.eingebettet) return <><Alt {...props} /><SpiegelEinmal porten={porten} />{angekuendigtAn() ? <Angekuendigt key={`an-${profil}`} profil={profil} huelle={inLage} /> : null}<GanzUnten hier erstOffen anker="lage.zwilling-karte" titel="Was dein Zwilling getan hat"><MeinZwillingKarteLive key={profil} profil={profil} porten={porten} /></GanzUnten></>;   // Ordre du Chef, 24.12. : « Was bei dir liegt » (Signale, Vertretung) comme avant ; la carte neuve n'est qu'information, sur une ligne dessous
     return <MeinZwillingLive key={profil} profil={profil} Alt={Alt} props={props} porten={porten} />;
   };
 }

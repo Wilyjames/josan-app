@@ -91,11 +91,19 @@ async function nachweisLn(ursache, dinge, Q) {
 /** Ein Bett fehlt (bett) : dieselbe Rechnung wie die Knöpfe (u-wohnen-fahrt-tueren.js), Plan und Unterkünfte noch einmal gelesen. */
 async function bett(_u, dinge) { const m = await (await import("./u-wohnen-fahrt-tueren.js")).bettLage(dinge); if (!m) throw FEHLT("Unterkunft"); return m; }
 
+/** Abweichung : das Register noch einmal gelesen (JUMEAU-2 25.12). Eine Maßnahme löst sie nicht : offen bis geschlossen, und der Satz sagt, was als Nächstes fehlt. */
+async function abweichung(_u, dinge, Q) {
+  const l = await Q.lies("state:nichtkonformitaeten", null), { nummer } = await import("./u-qualitaet-tueren.js"), R = Array.isArray(l) ? l : l && (l.nichtkonformitaeten || l.liste); if (!Array.isArray(R)) throw FEHLT("Register"); const aus = new Map();
+  for (const d of dinge) { const n = R.find((x) => x && txt(x.id) === nummer(d, "abweichung")), m = L(n && n.massnahmen).filter((x) => !x.zurueckgezogenAm); aus.set(d.id, !n ? null : n.abschluss ? { offen: false, eingetragen: true } : { offen: true, eingetragen: m.length > 0, wartet: m.length > 0, grund: !m.length ? "Die Maßnahme fehlt noch." : m.every((x) => x.gemeldetAm) ? "Die Wirkung muss noch geprüft werden." : "Die Abweichung bleibt offen, bis die Maßnahme erledigt ist." }); }
+  return aus;
+}
+
 const nur = (re) => (dinge) => dinge.length > 0 && dinge.every((d) => re.test(d.id)), PLATZ = /(?:^|:)(?:schicht|ohne-sakra|sakra):(?:\d{4}-\d\d-\d\d:)?\d+-[0-6](?:-\d+)?$|^(?:mitarbeiter|mensch|person):/;
 const LESER = [
   [["person", "absage", "niemand", "doppelt"], nur(PLATZ), posten], [["zusage"], nur(SCHICHT), zusage],
   [["pruefen", "beleg"], nur(/^anfrage:/), anfrage], [["ja", "abwesend"], nur(/^(?:antrag|abwesenheit):/), antrag],
   [["ln", "pruefen"], nur(/^ln(?:-woche)?:(?:\d{4}-\d\d-\d\d:)?\d+/), nachweisLn], ...GELD_LESER,
+  [["abweichung"], nur(/^abweichung:|NK-\d{8}-\d+/u), abweichung],
   [["bett"], nur(/^(?:bedarf|bedarf-ort|ohnebett|ohnehaus|unterkunft|zeile):/), bett],
 ];
 /** Fuhrpark, Material, Unterkunft, Fahrgemeinschaft : die Art des Dings entscheidet, nicht die Ursache (beweis-ressourcen.js, A4). */

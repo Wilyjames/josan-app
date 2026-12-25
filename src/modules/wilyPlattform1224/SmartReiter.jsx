@@ -36,6 +36,7 @@ import { planDossier, planZurueck } from "./daten/smartDossier.js";
 import { hoeheVon, mitgebracht, zurHoehe } from "./dossierWeg.js";
 import WegZurNull from "./WegZurNull.jsx";
 
+const Angekuendigt = faul(() => import("../zwillingNeu/mein/Angekuendigt1225.jsx"), { still: true });   // zwilling:angekuendigt_1225 : ce qui part seul, « Einspruch » en un appui
 const Ersatzplaene = faul(() => import("../zwillingNacht/ErsatzplaeneZeile.jsx"), { still: true });
 const Bericht = faul(() => import("../zwillingBericht/BerichtZeile.jsx"), { still: true });
 const Gelernt = faul(() => import("../gedaechtnisEins1224/Gelernt1224.jsx"));
@@ -110,6 +111,7 @@ function Nacht({ ctx, karte, roh, auf, setAuf, onHand, packenRef, dossier }) {
 function Smart(ctx) {
   const { tt, tueren } = ctx, profil = profilVon(ctx), [auf, setAuf] = useState(null), [dossier] = useState(() => mitgebracht()), [pasAuf, setPasAuf] = useState(() => !!dossier && dossier.zurueck.filter.auf === true), packenRef = useRef(null), [zurueck, setZurueck] = useState(!!dossier), { nacht, karten, teile, laedt } = useSmart(ctx, { offen: true, halt: pasAuf && !zurueck });   // zurück aus der Stadt : erst neu lesen, auch bei offener Liste ; sobald die Person hier etwas anfasst, ändert sich nichts mehr unter ihren Fingern
   const um = (id) => setAuf((x) => (x === id ? null : id)), geh = (z) => (tueren && tueren.gehZu ? tueren.gehZu(z) : false);
+  const [angek, setAngek] = useState(0), angekHuelle = useMemo(() => (x) => <Abschnitt titel={tt("Angekündigt")}>{x}</Abschnitt>, [tt]), berichtNeu = useMemo(() => () => { SMART.nochmal(["bericht"]); }, []);
   const wurzel = useRef(null), da0 = !!nacht && nacht.art !== "laedt"; useEffect(() => (dossier && da0 ? zurHoehe(wurzel.current, dossier.zurueck.scroll) : undefined), [dossier, da0]);
   const entscheid = useMemo(() => (teile.entscheidungen && teile.entscheidungen.stand === "laedt" ? { stand: "laedt" } : karten.find((k) => k.id === "entscheidungen") || null), [teile.entscheidungen, karten]);
   // ce profil n'a pas la ville sur un but (oeffnen.js#stadtZeigen) : le même cas, ici, avec ses pas à décocher ; rien n'est écrit avant « Ja »
@@ -122,15 +124,18 @@ function Smart(ctx) {
   const stueck = !da ? null : auf === "nacht" ? <Ersatzplaene key={probe} holen={holen} offen /> : auf === "bericht" ? <Bericht lesen={lesen} geh={(view) => geh({ view })} offen />
     : auf === "entscheidungen" ? <EntscheidungenNeu profil={profil} goto={(view, z) => geh({ ...(z || {}), view })} /> : auf === "gelernt" ? <Gelernt profil={profil} drole={profil} /> : <DreiPlaene />;
   const leer = !nacht && !karten.length && !tore.length && !gelernt, nichts = <Abschnitt titel={tt("Smart")}><p data-anker="wily.smart.leer">{tt(laedt ? "Wird gerechnet …" : "Gerade ist kein Vorschlag offen.")}</p></Abschnitt>;
-  if (leer && !mitDossier) return nichts;
+  // ce qui est annoncé a sa propre place, avec son bouton : la carte du même nom, qui ne fait que compter, s'efface devant elle
+  const an = wahr(() => schalterAn("zwilling:angekuendigt_1225")) ? <Angekuendigt key={`an-${profil}`} profil={profil} onStand={setAngek} onEinspruch={berichtNeu} huelle={angekHuelle} /> : null, zeigK = angek ? karten.filter((k) => !(k.id === "bericht" && k.ueber === tt("Angekündigt"))) : karten;
+  if (leer && !mitDossier) return an ? <>{angek ? null : nichts}{an}</> : nichts;
   const zuGelernt = gelernt ? { tat: tt("Das habe ich gelernt"), onTat: () => um("gelernt") } : {};
   return (
     <div ref={wurzel} data-anker="wily.smart" data-laedt={laedt ? "" : undefined} data-allein={karten.length === 1 && tore.length === 1 ? "" : undefined}>
       {nacht ? <Nacht ctx={ctx} karte={nacht} roh={teile.plan && teile.plan.wert ? teile.plan.wert.roh : null} auf={pasAuf} setAuf={setPasAuf} onHand={() => setZurueck(false)} packenRef={packenRef} dossier={dossier} /> : null}
       {mitDossier ? <WegZurNull ctx={ctx} start={dossier ? dossier.zurueck.filter.schritt || null : null} entscheidungen={entscheid} oeffne={(id) => setAuf(id)} sonst={leer ? nichts : null} /> : null}
-      {karten.length || gelernt ? (
-        <Abschnitt titel={tt(karten.length ? (nacht ? "Auch bereit" : "Bereit") : "Smart")} {...zuGelernt}>
-          {karten.length ? <div className="wpl-blick" data-anker="wily.smart.bereit" data-karten={karten.length}>{karten.map(({ id, ...k }) => <BlickKarte key={id} {...k} bild={null} offen={auf === id} onOeffnen={k.stand === "gelesen" ? () => um(id) : null} />)}</div> : null}
+      {an}
+      {zeigK.length || gelernt ? (
+        <Abschnitt titel={tt(zeigK.length ? (nacht ? "Auch bereit" : "Bereit") : "Smart")} {...zuGelernt}>
+          {zeigK.length ? <div className="wpl-blick" data-anker="wily.smart.bereit" data-karten={zeigK.length}>{zeigK.map(({ id, ...k }) => <BlickKarte key={id} {...k} bild={null} offen={auf === id} onOeffnen={k.stand === "gelesen" ? () => um(id) : null} />)}</div> : null}
         </Abschnitt>
       ) : null}
       {stueck && auf !== "ziel" ? <Offen id={auf}>{stueck}</Offen> : null}

@@ -222,12 +222,12 @@ describe("A · chaque départ de la personne ferme l'appareil courant", () => {
     expect(etat.abmeldungen).toEqual([[{ scope: "local" }]]);
   });
 
-  it("③ l'écran réseau (« Keine Verbindung zum Server ») : son « Abmelden » est local", async () => {
-    const etat = supabaseFeint({ profilFehler: { message: "upstream timeout" } });
+  it("③ l'écran réseau (25.12.2026 : l'image et un seul bouton) : session morte → « Erneut anmelden », et ce départ est local", async () => {
+    const etat = supabaseFeint({ profilFehler: { message: "permission denied for table profiles", code: "42501" } });
     const { rendre } = monte();
     const ecran = await jusquAuBout(rendre);
-    expect(textes(ecran).join(" | ")).toContain(tt("Keine Verbindung zum Server"));
-    await bouton(ecran, "Abmelden").props.onClick();
+    expect(ecran.props.wort).toBe("Erneut anmelden"); expect(ecran.props.sofort).toBe(true);
+    await ecran.props.onNochmal();
     expect(etat.abmeldungen).toEqual([[{ scope: "local" }]]);
   });
 

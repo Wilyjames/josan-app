@@ -18,6 +18,7 @@ import { manuellGrundLabel, vorschlagListe, manuellListe, zugeordnetListe, abgel
   anrDerWoche, baustellenNachAnr, rechnungAuswahl, erloesZeile, rechnungBetragText, baustelleZurRechnung, rowAnrs } from "../rechnung.js";
 import { wochenTage } from "../management.js"; import { lnStrukturAn } from "../lnStruktur.js"; import { reFehltText } from "../rechnungInsPlan.js"; import { bezahltTag } from "../rechnungBezahlt.js";
 import { lesbar } from "../../../lib/farbeLesbar.js";
+import ZwillingHier from "../../../components/loesen/ZwillingHier.jsx";   // JUMEAU-2 25.12 : die Lösung steht neben der Rechnung
 import { ErledigtHuelle } from "./LnErledigt.jsx";   // M9 (03.12) LN-STRUKTUR C-2
 
 function Sec({ n, t, sub, children }) {
@@ -49,6 +50,7 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
   const { rechnung, rechnungFremdeWochen, rechnungBestaetigen, rechnungManuellZuordnen, rechnungAufheben,
     rechnungZeitraumZuordnen, rechnungAnrZuordnen, rechnungVorschlagAblehnen, rechnungVorschlagWiederherstellen, rechnungSchonAuf, rechnungReNachsetzen } = mgmt;
   const { eintraege, bilanz } = rechnung || { eintraege: [], bilanz: {} };
+  const [fest, setFest] = useState(null);   // JUMEAU-2 25.12 : gelöst im Zwilling, bleibt die Stelle mit « Rückgängig » stehen, auch wenn die Liste leer wird
   const [pickFor, setPickFor] = useState(null); // key ciblée pour la sélection manuelle
   const [pickNr, setPickNr] = useState("");
   // Rechnung-Zuordnung — Nr TOUJOURS reprise de l'Ausgangstabelle (§90).
@@ -70,7 +72,7 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
   const alleRows = ((rechnreg && rechnreg.rows) || []);
   // S66 — les Vorschläge que CETTE semaine ne peut pas montrer (le registre
   // vaut pour toute la maison, la Zuordnung pour la semaine affichée).
-  const fremdeWochen = rechnungFremdeWochen || [];
+  const fremdeWochen = rechnungFremdeWochen || [], ueber = mgmt.rechnungUeberfaellig || [];
   const fremdeAnzahl = fremdeWochen.reduce((s, f) => s + (f.anzahl || 0), 0);
   const vorschlaege = vorschlagListe(eintraege);
   const manuelle = manuellListe(eintraege);
@@ -227,6 +229,8 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
   );
   return (
     <div className="ln-mgmt" data-anker="lnb-rechnung-abgleich">
+      {ueber.length ? <ZwillingHier ursache="zahlung" dinge={ueber.map((r) => ({ id: `rechnung:${r.id}`, name: r.name, grund: r.grund }))} titel={ueber.length === 1 ? ueber[0].name : "Überfällige Rechnungen"} ort={ueber.length === 1 ? ueber[0].baustelle : ""}
+        satz={ueber.length === 1 ? `${ueber[0].name}: ${ueber[0].grund}.` : `${ueber.length} ${tt("Rechnungen sind überfällig")}: ${ueber.slice(0, 3).map((r) => r.id).join(", ")}${ueber.length > 3 ? ` ${tt("und")} ${ueber.length - 3} ${tt("weitere")}` : ""}.`} /> : null}
       {/* ---------- Contrôle de Zuordnung — TROIS modes distincts (Wortlaut
           §133 + §139) — TOUT EN HAUT ----
           (1) la Rechnung est TOUJOURS reprise de l'Ausgangstabelle (§90) ;
@@ -504,9 +508,11 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
       </Sec></ErledigtHuelle>{/* M9 (03.12) LN-STRUKTUR C-2 : sous ln:struktur_1203, les factures confirmées descendent dans « ✓ Erledigt » (replié) ; AUS : la section d'hier */}
 
       {/* ---------- Sans facture au registre ---------- */}
-      {offen.length > 0 &&
+      {(offen.length > 0 || fest) &&
         <Sec n="📋" t={`Ohne Rechnung im Register (${offen.length})`}
           sub="Für diese Baustellen liegt (noch) keine Rechnung im Ausgang. Sobald sie erscheint, wird sie hier automatisch vorgeschlagen — oder manuell zuordnen.">
+          <ZwillingHier ursache="rechnung" dinge={fest || offen.map((e) => ({ id: `ergebnis:${e.title}`, name: e.title }))} titel="Rechnung fehlt" ort={offen.length === 1 ? offen[0].title : ""}
+            onErledigt={(r) => { if (r.getan.length) setFest((f) => f || offen.map((e) => ({ id: `ergebnis:${e.title}`, name: e.title }))); }} />
           {offen.map((e) => (
             <div key={e.key} className="drow">
               <span className="b w150">{e.title}</span>

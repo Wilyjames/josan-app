@@ -13,7 +13,7 @@ import { downloadText } from "../../../lib/files.js";
 import { useWochenPrognosen, useWochenBuch, useFahrzeuge } from "../hooks.js";
 import { wochenTage, VERBRAUCH_SCHWELLE_STANDARD } from "../verbrauchSchaetzung.js";
 import { AUSGABE_TYP_WORT } from "../wochenPrognose.js";
-import { kraftstoffBuchhaltung, buchhaltungCsv, WOCHE_STATUS_WORT as STATUS_WORT } from "../buchhaltung.js";
+import { kraftstoffBuchhaltung, buchhaltungCsv, WOCHE_STATUS_WORT as STATUS_WORT } from "../buchhaltung.js"; import { kraftstoffNachBeleg } from "../buchStatistik1225.js";
 
 const zahl = (x) => (x == null ? "—" : String(Math.round(x * 10) / 10).replace(".", ","));
 const pz = (x) => (x == null ? "—" : `${x > 0 ? "+" : ""}${zahl(x)} %`);
@@ -41,7 +41,7 @@ export default function KraftstoffBuchhaltung({ lt, weeks = [], mitarbeiter = []
       toleranzProzent: regeln ? regeln.schwelleProzent : VERBRAUCH_SCHWELLE_STANDARD, von, bis });
   }, [lt, weeks, imZeitraum.length, prognosen, buchQ.isSuccess, buchQ.data, fz.fahrzeuge, regeln, von, bis]);
   const exportieren = () => buch && downloadText(`kraftstoff-buchhaltung_${von || "anfang"}_${bis || "heute"}.csv`, "﻿" + buchhaltungCsv(buch), "text/csv;charset=utf-8");
-  const an = buch && buch.analyse.anomalien;
+  const an = buch && buch.analyse.anomalien, nachBeleg = useMemo(() => (buch ? kraftstoffNachBeleg(lt, { von, bis }) : null), [buch, lt, von, bis]);
   return (
     <section className="sec" data-anker="kraftstoff.buchhaltung">
       <div className="sec-h"><span className="sec-n">€</span><span className="sec-t">{tt("BUCHHALTUNG KRAFTSTOFF")}</span></div>
@@ -53,7 +53,7 @@ export default function KraftstoffBuchhaltung({ lt, weeks = [], mitarbeiter = []
         </div>
         {!buch && <div className="kfv-leer" role={kaputt ? "alert" : "status"}>{tt(kaputt ? "Die Daten konnten nicht gelesen werden. Bitte die Seite neu laden." : "Wird geladen …")}</div>}
         {buch && (<>
-          <div className="kfv-schwelle"><b>{tt("Summe")}</b>: {euro(buch.summe.betrag)} · {buch.summe.anzahl} {tt("Anfragen")}</div>
+          <div className="kfv-schwelle"><b>{tt("Summe")}</b>: {euro(buch.summe.betrag)} · {buch.summe.anzahl} {tt("Anfragen")}{nachBeleg != null && Math.abs(nachBeleg - buch.summe.betrag) > 0.004 ? <span data-anker="kraftstoff.buchhaltung-statistik"> · {tt("nach Tankbelegen und Rückzahlungen")} <b>{euro(nachBeleg)}</b>, {tt("so steht es in der Statistik")}</span> : null}</div>
           <h4>{tt("Wochen — Prognose, Ist, Abweichung, Begründung")}</h4>
           <div className="table-scroll"><table className="tbl" data-anker="kraftstoff.buchhaltung-wochen">
             <thead><tr>

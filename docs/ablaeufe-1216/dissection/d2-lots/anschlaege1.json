@@ -387,7 +387,7 @@
    ]
   },
   "src/modules/dokumentation/repository.js": {
-   "lignes": 1655,
+   "lignes": 1667,
    "tranches": [
     [
      1,
@@ -418,6 +418,11 @@
      1390,
      1655,
      "senden : idempotence par clientRequestId (meldungenVomTyp l.1384, lecture), archivage vorläufig, saveFile de la pièce, cloche « Dokumentation … » typ dokumentation info à dispo:chefin|teamleiter|master avec la pièce, ziel datencenter (notificationsRepository.sende l.1440), Verlauf dokumentation_gesendet ; archivMitBelegen (ZIP PDF + Belege + inventaire, Verlauf dokumentation_mit_belegen) ; postfachArchiv (ZIP du Postfach, Verlauf postfach_heruntergeladen) ; nacheinander (même clé en série) ; mitWache torWache('dokumentation') avec lectures nurLesen ; wochenMerk. Aucun envoi planifié : seul le Monatsabschluss déclenche des pièces seules. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     1656,
+     1667,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : lohnMarke : l'empreinte des quatre magasins de la paie décide si le dernier calcul (cinq minutes au plus) sert encore ; Kraftstoff, Fuhrpark et Pfändung sont lus avant ; une lecture tombée est marquée ; lecture seule."
     ]
    ]
   },
@@ -1988,19 +1993,21 @@
     "src/modules/dokumentation/repository.js:825",
     "src/modules/dokumentation/repository.js:825",
     "src/modules/dokumentation/repository.js:830",
-    "src/modules/dokumentation/repository.js:1405"
+    "src/modules/dokumentation/repository.js:1405",
+    "src/modules/dokumentation/repository.js:824"
    ],
    "raison": "Lectures des collecteurs/lecteurs (projekte liste/nachtraege/kataloge, planung listWeeks/readWeek, verwaltung/antraege/statistik uebersicht, entscheidungen, wirtschaftRegeln) et meldungenVomTyp (idempotence de l'envoi)."
   },
   {
    "appels": [
     "src/modules/dokumentation/repository.js:726",
-    "src/modules/dokumentation/repository.js:724",
-    "src/modules/dokumentation/repository.js:736",
     "src/modules/dokumentation/repository.js:818",
-    "src/modules/dokumentation/repository.js:819"
+    "src/modules/dokumentation/repository.js:819",
+    "src/modules/dokumentation/repository.js:729",
+    "src/modules/dokumentation/repository.js:730",
+    "src/modules/dokumentation/repository.js:731"
    ],
-   "raison": "paie — hors dissection : lectures de lohnMonateLesen (bueroRepository, sonderfallRepository, fuhrparkAbzugRepository.bestaetigte, kraftstoffRepository.lohnabzuege) et lohnkostenRepository.liste ; modules lohn non ouverts."
+   "raison": "paie — hors dissection : lectures de lohnMonateLesen (bueroRepository, sonderfallRepository, fuhrparkAbzugRepository.bestaetigte, kraftstoffRepository.lohnabzuege, pfaendungRepository.stand) et lohnkostenRepository.liste ; modules lohn non ouverts."
   }
  ],
  "ablaeufe": [

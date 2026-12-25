@@ -83,7 +83,7 @@ export const ECHTZEIT_KARTE = {
   "lohn:audit_fix_1208": [["lohn"],["material"],["zeitbefund"]],
   "lohn:ausfall_motive_1224": [["abschluss"],["antraege"],["lohn"],["lohnkosten"],["nachweis"],["verwaltung"]],
   "lohn:ausfall_vor_ort_1224": [["anschlaege"],["antraege"],["bestaetigung"],["durchfuehrung"],["ln"],["lohn"],["nachweis"],["unterkunft"],["verwaltung"]],
-  "lohn:austritt_abwesenheit_1223": [["dokumente"],["ketten"],["kraftstoff"],["lohn"],["nachweis"],["verwaltung"]],
+  "lohn:austritt_abwesenheit_1223": [["dokumente"],["ketten"],["kraftstoff"],["ln"],["lohn"],["nachweis"],["verwaltung"]],
   "lohn:azk_abbau_monatsende_1224": [["antraege"],["nachweis"],["verwaltung"]],
   "lohn:azk_journal_berlintag_1117": [["antraege"],["nachweis"]],
   "lohn:azk_kette_befund_1117": [["antraege"],["nachweis"]],
