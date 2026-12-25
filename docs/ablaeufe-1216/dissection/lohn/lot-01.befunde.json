@@ -1502,7 +1502,7 @@
    "quelle": "D5bis",
    "eintrag": "machbarkeit.js:78 Import netMinutes/statusWirkung aus lib/lohn.js",
    "ablauf": "DL.lohn.lohnRechnen",
-   "beleg": "src/lib/lohn.js:1076"
+   "beleg": "src/lib/lohn.js:1078"
   },
   {
    "quelle": "D5bis",
@@ -1514,7 +1514,7 @@
    "quelle": "D5bis",
    "eintrag": "AushangVorSchicht.jsx:14 Import isSakraFn aus lib/lohn.js",
    "ablauf": "DL.lohn.lohnRechnen",
-   "beleg": "src/lib/lohn.js:1052"
+   "beleg": "src/lib/lohn.js:1054"
   },
   {
    "quelle": "D5bis",
