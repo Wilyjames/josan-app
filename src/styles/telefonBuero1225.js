@@ -9,8 +9,8 @@ const W = ".shell .content:not(#_):not(#_):not(#_)";
 export const TELEFON_BUERO_CSS = `
 @media screen and (max-width:40rem){
 /* la carte : blanche, sans trait, une rondeur, une ombre légère ; aucun bord de couleur (le rouge est dans le nombre) */
-${W} :is(.sec,.lnp-gruppe:not(.lnp-gruppe .lnp-gruppe),.zvh,.mat-engpass,.warn-gross,.kpis,.kf-lt-betraege,.gu,.ln-card,.wily-karte):not(.lgn *){border-width:0;border-radius:var(--jo-r-karte);background:var(--jo-flaeche);box-shadow:var(--jo-schatten)}
-${W} :is(.zvh,.zv,.zp-karte,.lnp-gruppe)::before{content:none}
+${W} :is(.sec,.lnp-gruppe:not(.lnp-gruppe .lnp-gruppe),.zvh,.mat-engpass,.warn-gross,.kpis,.kf-lt-betraege,.gu,.ln-card,.wily-karte,.v2e-karte,.kf-einst:not(.kf-einst *),.rf-kraft .card:not(.sec *),.wm-linie,.dispo-falten):not(.lgn *){border-width:0;border-radius:var(--jo-r-karte);background:var(--jo-flaeche);box-shadow:var(--jo-schatten)}
+${W} :is(.zvh,.zv,.zp-karte,.lnp-gruppe,.v2e-karte):not(.lgn *)::before{content:none}
 /* la carte dans la carte : pas de deuxième cadre, un fond très clair */
 ${W} .lnp-gruppe .lnp-gruppe{padding-inline:0;border:0;background:none;box-shadow:none}
 ${W} :is(.sec,.lnp-gruppe) :is(.lnp-zeile,.kf-item,.ln-struktur-zeile,.kf-zahl){border-width:0;border-radius:var(--jo-r);background:var(--jo-hauch);box-shadow:none}
@@ -29,8 +29,8 @@ ${W} .zvh :is(.zvh-titel,.zvh-tag,.zvh-was b,.zvh-grund){font-weight:var(--jo-fe
 ${W} .zvh .zvh-titel{font-size:var(--jo-17);line-height:1.35}
 ${W} .zvh :is(.zvh-tag small,.zvh-zahl span,.zvh-sub){font-weight:var(--jo-ruhig)}
 /* une explication est un texte, pas une boîte */
-${W} .sec .hint:not(.rot,.warn,.fehler,:has(button,input,select)){padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:var(--jo-leise);font-size:var(--jo-14);line-height:var(--jo-zeile)}
-${W} .hint:not(.rot,.warn,.fehler){border:0;border-radius:var(--jo-r)}
+${W} .sec .hint:not(.rot,.orange,[class*=error],[class*=fehler],[class*=warn],:has(button,input,select)){padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:var(--jo-leise);font-size:var(--jo-14);line-height:var(--jo-zeile)}
+${W} .hint:not(.rot,.orange,[class*=error],[class*=fehler],[class*=warn]){border:0;border-radius:var(--jo-r)}
 /* rien à montrer : calme, sans pointillé */
 ${W} :is(.empty,.p12-leer){min-height:0;padding:var(--jo-2);border:0;border-radius:var(--jo-r);background:var(--jo-hauch);box-shadow:none}
 /* les boutons : une rondeur, une force ; ceux d'une même rangée se tiennent */
@@ -52,5 +52,31 @@ ${W} .btn-mini{min-height:44px;border-width:0;border-radius:var(--jo-r);backgrou
 /* le nom du matériel se lit en entier dans le tableau de la semaine ; le tableau glisse déjà */
 ${W} .mat-mod td:has(>.jw.inp.cell)+td>.gf,${W} .mat-mod td:has(>.jw.inp.cell)+td>.gf>.inp{width:13rem;min-width:13rem;font-size:1rem}
 ${W} .mat-mod .kf-item-h>.fns{min-width:0}
+/* Kraftstoff : les lignes d'une demande restent des lignes ; montants, comptes et sommes sur le même fond clair */
+${W} .kf-item .kf-lt-betraege.kf-lt-betraege.kf-lt-betraege.kf-lt-betraege{border-radius:0;background:none;box-shadow:none}
+${W} .rf-kraft :is(.card,.lnp-gruppe) .kf-item{border-width:0;border-radius:var(--jo-r);background:var(--jo-hauch);box-shadow:none}
+${W} :is(.kf-saldozeile,.kf-vorschlag,.kfv-rahmen){border-width:0;border-radius:var(--jo-r);background:var(--jo-hauch);box-shadow:none}
+${W} .kflx-leer{border:0;border-radius:var(--jo-r-karte);background:var(--jo-flaeche);box-shadow:var(--jo-schatten)}
+${W} .kf-zahlen:has(>.kf-zahl){display:grid;gap:var(--jo-1);border:0;border-radius:0;background:none;overflow:visible}
+${W} .sec .kpis.kpis.kpis{gap:var(--jo-1);border-radius:0;background:none;box-shadow:none}
+${W} .sec .kpis>.kpi{border-width:0;border-radius:var(--jo-r);background:var(--jo-hauch);box-shadow:none}
+${W} .kf-reiter{gap:0}
+${W} .kf-reiter>button+button{margin-inline-start:var(--jo-2)}
+${W} .kf-reiter>button{flex:none;white-space:nowrap}
+/* tout va bien : une phrase verte sur le fond clair, sans barre ; un bouton d'accord : une couleur pleine, pas un dégradé */
+${W} .okrow{border-width:0;border-radius:var(--jo-r);background:var(--jo-hauch);box-shadow:none;font-weight:var(--jo-ruhig)}
+${W} :is(.bst-ok,.btn-green,.kf-ok){background-image:none;background-color:#2A6B45;box-shadow:none;font-weight:var(--jo-fest)}
+${W} .sec .hint+:is(.seg2,.jd-chips,.kf-chips,div,section,button){margin-top:var(--jo-1)}
+/* Wochenplan : la barre rouge d'une schicht reste (elle dit « incomplet ») ; autour, une seule carte */
+${W} .wm-band>:is(.wm-span,.wm-zl-luecken){margin-block:0 var(--jo-1);align-self:center}
+${W} .wm-linie .wm-card{border-radius:var(--jo-r);background-color:var(--jo-hauch)}
+${W} :is(.wm-schicht-tuer>button,.wm-zl-plus){border-radius:var(--jo-r);font-weight:var(--jo-fest)}
+${W} :is(.wm-slot,.wm-zelle.wm-leer){border-style:solid}
+/* une phrase de l'assistant dans une liste qui s'ouvre : la taille d'un titre de carte, pas d'une affiche */
+${W} .dispo-falten .v2e-karte.v2e-karte.v2e-karte.v2e-karte{padding:var(--jo-2);border-radius:var(--jo-r);background:var(--jo-hauch);box-shadow:none}
+${W} .dispo-falten .v2e{padding:0 var(--jo-2) var(--jo-2)}
+${W} .v2e-karte:not(.lgn *) .v2e-satz{font-size:var(--jo-17);line-height:1.35;font-weight:var(--jo-fest);letter-spacing:0}
+${W} .v2e-karte:not(.lgn *)>ul:empty{display:none}
+${W} :is(.dispo-falte-titel,.dispo-falte-zahl){font-weight:var(--jo-fest)}
 }
 `;

@@ -368,9 +368,9 @@ describe("①② chaque .hint.rot RÉELLE des racines latentes = l'erreur du té
         expect(noten.length, "une note voisine dans la racine").toBeGreaterThan(0);
         for (const x of noten) {
           expect(x.pfad, "la note est un enfant de .sec-b / .kf-liste").toMatch(/> div\.(sec-b|kf-liste) > div\.hint$/);
-          for (const seite of x.rand) expect(seite, `${w.name} : cadre de note`).toMatch(w.rahmen);
+          for (const seite of x.rand) expect(seite, `${w.name} : cadre de note`).toMatch(k.pouce ? /^0px / : w.rahmen);   // 25.12.2026, ordre du Chef : au téléphone une note est un texte calme, sans cadre ni fond (telefonBuero1225.js)
           expect(x.fond, `${w.name} : fond de note (pas l'erreur)`).not.toBe(m.ref.fond);
-          expect(x.fond).not.toBe("rgba(0, 0, 0, 0)");
+          if (!k.pouce) expect(x.fond).not.toBe("rgba(0, 0, 0, 0)");
           expect(x.farbe, `${w.name} : couleur de note (pas l'erreur)`).not.toBe(m.ref.farbe);
         }
       }, 90000);
