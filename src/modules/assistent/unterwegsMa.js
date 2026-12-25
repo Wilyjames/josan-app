@@ -33,12 +33,12 @@ const schichtTaste = (s) => (s ? { id: "schicht", art: "navigation", ziel: s.zie
 
 /** Le Leistungsnachweis de SA journée, tel que sa Mappe le tient ; la mappe pas lue se dit. */
 function lnHeute(welt) {
-  const m = welt && welt.mappe; if (!m || m.gemessen === false || !Array.isArray(m.schichten)) return F("Der Leistungsnachweis von heute ist gerade nicht gelesen.", { mehr: ["Das heißt nicht, dass er fehlt."] });
+  const m = welt && welt.mappe; if (!m || m.gemessen === false || !Array.isArray(m.schichten)) return F("Der Leistungsnachweis von heute lädt gerade nicht.", { mehr: ["Das heißt nicht, dass er fehlt."] });
   if (!m.schichten.length) return F("Heute hast du keine Schicht, also auch keinen Leistungsnachweis.", { gesten: [zu("plan", "Plan öffnen")] });
   if (!m.istSakra) return F("Den Leistungsnachweis macht der Sakra.", { mehr: ["Du musst nichts abgeben."] });
   const teile = m.schichten.map((x) => { const e = x.einsatz || {}, n = x.nachweis || {}, d = ((x.dokumente && x.dokumente.liste) || []).find((y) => y && y.wort === "Leistungsnachweis"), ort = txt(e.baustelle) || "deine Schicht";
     const da = n.zustand && LN_AKZEPTIERT_ST.includes(n.zustand), offen = n.gemessen && n.pflichtig && !da;
-    return { text: !n.gemessen ? `${ort}: gerade nicht gelesen.` : da ? `${ort}: angenommen.` : offen ? `${ort}: noch abzugeben.` : `${ort}: keiner nötig.`, offen,
+    return { text: !n.gemessen ? `${ort}: lädt gerade nicht.` : da ? `${ort}: angenommen.` : offen ? `${ort}: noch abzugeben.` : `${ort}: keiner nötig.`, offen,
       geste: d ? { id: `ln-${d.id}`, art: "navigation", ziel: { dokument: d.id }, text: "Leistungsnachweis öffnen" } : offen ? { id: "ln", art: "navigation", ziel: { tab: "antr", bereich: "ln" }, text: "Zum Leistungsnachweis" } : null }; });
   return F(teile.some((t) => t.offen) ? "Der Leistungsnachweis von heute ist noch offen." : "Beim Leistungsnachweis ist heute nichts offen.", { mehr: teile.map((t) => t.text), gesten: teile.map((t) => t.geste) });
 }
@@ -102,7 +102,8 @@ export function unterwegsMa(q, { welt = null, kontext, jetzt = new Date(), folge
   const heute = berlinTag(jetzt), tage = /übermorgen/iu.test(q) ? 2 : /\bmorgen\b/iu.test(q) && !/\bheute\b/iu.test(q) ? 1 : 0, iso = tage ? berlinTagPlus(heute, tage) : heute, s = meineSchicht(welt, person, iso);
   const problem = s ? "Öffne deine Schicht und tippe auf „Problem auf dieser Baustelle melden“." : "Geh auf Team, „Anträge & Belege“, „Problem melden“."; const melden = [schichtTaste(s), TEAM];
 
-  if (beinaheUnfall(q)) return { f: F(BEINAHE_KOPF, { mehr: [`Danach melden: ${problem}`, "Eingetragen ist noch nichts."], gesten: melden }) };
+  if (/^Problem auf der Baustelle: Beinahe-Unfall\./u.test(q)) return null;
+  if (beinaheUnfall(q)) return { f: F(BEINAHE_KOPF, { mehr: ["Eingetragen ist noch nichts."], frage: "Soll ich es der Einsatzleitung melden?", chips: [{ text: "Ja, melden", frage: `Problem auf der Baustelle: Beinahe-Unfall. ${txt(q).replace(/[\s,]*\bschreib\S*\s+(?:das|es)\s+auf\b.*$/iu, "").replace(/^(?:Problem auf der Baustelle: )?Beinahe-Unfall\. /iu, "")}` }], gesten: melden }) };
   if ((UNFALL.test(q) || notfallJetzt(q)) && !FRAGE.test(q)) return { f: F("Zuerst helfen. Bei einer schweren Verletzung sofort 112 anrufen.", { mehr: ["Danach melden: im Bereich Team oben auf „Unfall“."], chips: [{ text: "Unfall melden", frage: "Arbeitsunfall melden" }], gesten: [TEAM] }) };   /* Z0 24.12 : die Karte « Arbeitsunfall melden » (ma6.js) steht gleich darunter */
   const da = warumDa(q, { maId: person.maId, F, heute: zu("heute", "Heute öffnen") }); if (da) return { f: da };
   const kommt = KOMME.exec(q.replace(/[.!]+$/u, "")); if (kommt) return { satz: `Bestätige meine Schicht ${/morgen|heute/iu.test(kommt[1]) ? kommt[1].toLowerCase() : `am ${kommt[1]}`}` };
