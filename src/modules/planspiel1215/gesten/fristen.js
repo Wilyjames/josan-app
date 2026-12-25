@@ -28,7 +28,6 @@ const norm = ({ art, element = "", portee = "firma", ref = "", wert = null, einh
 /** Les contrôles de FristenTab (dans le même ordre) ; "" si rien. wert null = enlever. */
 export function pruefen(eingabe = {}) {
   const e = norm(eingabe);
-  if (/lohn|paie/i.test(e.element)) return "Lohn bleibt außen: hier wird nichts eingestellt.";
   if (!ARTEN.includes(e.art) || !PORTEES.includes(e.portee) || !EINHEITEN.includes(e.einheit)) return "Diese Angabe ist nicht gültig — bitte die Auswahl prüfen.";
   if (!/^[A-Za-z0-9_#:.-]{1,120}$/.test(e.element)) return "Zuerst ein Element wählen oder eingeben.";
   if (e.portee !== "firma" && !e.ref) return "Zuerst Profil oder Projekt wählen.";

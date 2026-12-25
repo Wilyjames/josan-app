@@ -12,9 +12,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.mitarbeiterEntfernt (src/modules/fahrgemeinschaft/repository.js:1046)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.mitarbeiterEntfernt (src/modules/fahrgemeinschaft/repository.js:1052)",
    "tor": "verwaltungRepository.mitarbeiterEntfernt",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1046",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1052",
    "eingabe": {
     "mitarbeiterId": "u310-a",
     "akteur": "Verwaltung",
@@ -130,9 +130,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.mitarbeiterEntfernt (src/modules/fahrgemeinschaft/repository.js:1046)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.mitarbeiterEntfernt (src/modules/fahrgemeinschaft/repository.js:1052)",
    "tor": "fahrgemeinschaftenRepository.mitarbeiterEntfernt",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1046",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1052",
    "eingabe": {
     "maId": "m14",
     "akteur": "Verwaltung"
@@ -151,7 +151,7 @@
      "porte": "fahrgemeinschaftenRepository.mitarbeiterEntfernt",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1052",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1058",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "ok"
     }
@@ -226,9 +226,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.mitarbeiterEntfernt (src/modules/fahrgemeinschaft/repository.js:1046)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.mitarbeiterEntfernt (src/modules/fahrgemeinschaft/repository.js:1052)",
    "tor": "fahrgemeinschaftenRepository.mitarbeiterEntfernt",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1046",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1052",
    "eingabe": {
     "maId": "u310-b",
     "akteur": "Geschäftsführung",
@@ -260,7 +260,7 @@
      "porte": "fahrgemeinschaftenRepository.mitarbeiterEntfernt",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1078",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1084",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -297,9 +297,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.mitarbeiterEntfernt (src/modules/fahrgemeinschaft/repository.js:1046)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.mitarbeiterEntfernt (src/modules/fahrgemeinschaft/repository.js:1052)",
    "tor": "verwaltungRepository.mitarbeiterEntfernt",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1046",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1052",
    "eingabe": {
     "mitarbeiterId": "u310-a",
     "akteur": "Einsatzleitung",

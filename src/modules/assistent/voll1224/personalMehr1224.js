@@ -247,7 +247,7 @@ export const MEHR_GESTEN = Object.freeze([
   g("verwaltung_loeschen", "In den Papierkorb legen", `${B}(?:lösch|entfern|streich)\\S*\\s.*${DINGE}`, korbLesen("weg"), ["dokumente", "psakleidung", "kosten"], (s, welt, k) => eigen(s, welt, k) && !/\bfunktion/iu.test(s)),
   g("psa_artikel_neu", "Artikel anlegen", `${B}(?:leg|erfass|erstell)\\S*\\s.*\\b(?:psa-?artikel|artikel)\\b.*(?:schutzausrüstung|psa|\\ban\\b|:)`, artikelNeuLesen, ["psakleidung"]),
   g("dokumenttyp_neu", "Dokumenttyp anlegen", `${B}(?:leg|erstell|erfass)\\S*\\s.*\\bdokument-?(?:typ|art)\\b`, typNeuLesen, ["dokumente"]),
-  g("kosten_neu", "Kosten eintragen", `${B}(?:trag|erfass|buch)\\S*\\s+(?:die\\s+)?(?:neue\\s+)?kosten\\b.*\\d`, kostenNeuLesen, ["kosten"], (s, welt, k) => buero(s, welt, k) && !/\b(?:zuordn|spesen|stundensatz)/iu.test(s)),
+  g("kosten_neu", "Kosten eintragen", `${B}(?:trag|erfass|buch)\\S*\\s+(?:die\\s+)?(?:neue\\s+)?kosten(?:\\b.*\\d|\\s+ein$)`, kostenNeuLesen, ["kosten"], (s, welt, k) => buero(s, welt, k) && !/\b(?:zuordn|spesen|stundensatz)/iu.test(s)),
   g("psa_bestand", "Bestand setzen", `${B}(?:setz|änder|korrigier|stell)\\S*\\s.*\\b(?:mindest)?bestand\\b`, zahlLesen, ["psakleidung"]),
   g("psa_geliefert", "Bestellung geliefert", `${B}(?:(?:trag|buch|markier|setz)\\S*\\s.*\\bbestellung\\b.*\\bgeliefert\\b|(?:storn|nimm)\\S*\\s.*\\blieferung\\b.*\\bbestellung\\b)`, geliefertLesen, ["psakleidung"]),
   g("nachweis_pruefen", "Nachweis prüfen", `${B}(?:markier|setz|trag|bestätig)\\S*\\s.*${PAPIER}(?![\\p{L}]).*\\b(?:geprüft|ungültig|unklar)\\b`, pruefenLesen, ["dokumente"]),

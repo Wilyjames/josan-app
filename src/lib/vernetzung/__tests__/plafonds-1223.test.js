@@ -128,9 +128,9 @@ describe("C2-PLAFONDS", () => {
     R.anf = [["b7", f(7)], ["b8", f(8)], ["b0", null]].map(([id, frist]) => ({ ...R.anf[0], id, frist })); await passage(S);
     expect(S.von(ERINNERN).map((x) => x.status)).toEqual(["einspruch_frist", "wartet_ja", "wartet_ja"]);
   });
-  it("⑤ avant / après : la clé en relève quatre, 32 → 36 (7 → 14 le 23.12, onze Rückgängig du domaine verw le 24.12, « LN anfordern », « Planungsfall erledigen » et onze de alleTueren1225.js le 25.12, « Zusage aufheben » le 25.12) ; jamais la paie ; la liste du serveur est la même", () => {
+  it("⑤ avant / après : la clé en relève quatre, 32 → 36 (7 → 14 le 23.12, onze Rückgängig du domaine verw le 24.12, « LN anfordern », « Planungsfall erledigen » et onze de alleTueren1225.js le 25.12, « Zusage aufheben » le 25.12) ; la paie, six pas réglables à 4 depuis le 25.12, n'est jamais relevée par cette clé ; la liste du serveur est la même", () => {
     wirkungKarteSetzen(() => true); for (const d of Object.values(DOMAENE)) d.registrieren();
-    const mitFakt = new Set(ausloeserAlle().map((a) => a.geste)), allein = () => gestenAlle().filter((g) => mitFakt.has(g.id) && gesteDeckel(g) === 4).map((g) => g.id);
+    const mitFakt = new Set(ausloeserAlle().map((a) => a.geste)), allein = () => gestenAlle().filter((g) => mitFakt.has(g.id) && gesteDeckel(g) === 4 && !g.id.startsWith("lo.")).map((g) => g.id);
     const vorher = allein(); expect(vorher).toHaveLength(32); setzen(PLAFONDS_SCHALTER); const nachher = allein();
     expect(nachher).toHaveLength(36); expect(nachher.filter((x) => !vorher.includes(x)).sort()).toEqual([...VIER].sort());
     expect(SIEBEN.join()).not.toMatch(/lohn|vorschuss|tankbeleg|lexoffice|abzug/i);

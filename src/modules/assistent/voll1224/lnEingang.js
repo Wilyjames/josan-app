@@ -1,8 +1,8 @@
 // WILY UND DER EINGANG DER LEISTUNGSNACHWEISE (ZWILLING-SMART-4, 25.12.2026 ; ordre du Chef : tout bouton de l'app peut être dit). Clé `josan:zwilling_eins_1223`, appelé par projekt.js.
 // Trois boutons sans phrase : « Erwartung bestätigen », « Priorität setzen » (ln/components/LnPostfach.jsx) et « Nachfassen » (audit/components/QmUebersicht.jsx).
 // `lnStand`, `lnPostfach`, `lnZeiger` : les lectures de lnPruefen.js (S2). La lecture est celle de l'écran (postfachRechnen, postfachAufgaben, antwortLage) ; la porte aussi, et elle juge le droit. Le motif vient de la phrase, jamais de Wily.
-import { txt, klein, nein, RUECKNAHME, maVon, sdVon } from "../handelnBueroHilfe.js"; import { personenImSatz } from "../handelnEmpfaenger.js"; import { anzeigeTag, berlinTag } from "../../../lib/dates.js";
-import { kurz, enthaelt, nennt, planWochen, PLAN_FEHLT, zeitDit, ohneEnde } from "./projektHilfe.js";
+import { grundWahl, GRUND } from "./grundWahl1225.js"; import { txt, klein, nein, RUECKNAHME, maVon, sdVon } from "../handelnBueroHilfe.js"; import { personenImSatz } from "../handelnEmpfaenger.js"; import { anzeigeTag, berlinTag } from "../../../lib/dates.js";
+import { kurz, nennt, planWochen, PLAN_FEHLT, zeitDit, ohneEnde } from "./projektHilfe.js";
 
 export const EINGANG_TUER = Object.freeze({ ERWARTUNG: "lnErwartungBestaetigen", PRIO: "lnPrioritaetSetzen", NACHFASSEN: "qmNachfassen" });
 const L = (x) => (Array.isArray(x) ? x : []);
@@ -35,7 +35,7 @@ async function erwartungLesen(o) {
   const da = alle.filter((e) => e.datum >= wann.ab && e.datum <= wann.bis), l = da.filter((e) => !e.bestaetigt); const zeilen = l.length > 1 ? [["Leistungen", String(l.length)], ...l.slice(0, 7).map((e) => [anzeigeTag(e.datum), leistung({ ...e, datum: null }) || txt(e.baustelle)])] : l.map((e) => ["Leistung", leistung(e)]);
   if (!l.length) return { halt: da.length ? "Diese Leistung ist schon bestätigt." : "An diesem Tag steht dafür nichts im Plan." };
   if (l.some((e) => e.datum > berlinTag(o.jetzt))) return { halt: "Dieser Tag liegt noch vor uns. Bestätigt wird eine Leistung, die stattgefunden hat.", zeilen };
-  if (!grund) return { halt: `Es fehlt, woher du es weißt. ${bsp}`, zeilen };
+  if (!grund) return grundWahl("Es fehlt, woher du es weißt.", zeilen, bsp, GRUND.WOHER);
   return { zeilen: [...zeilen, ["Grund", grund]], offen: ["Danach wird für jede dieser Leistungen ein Leistungsnachweis erwartet. Das Leistungsnachweis-Team bekommt eine Mitteilung."],
     schritt: { porte: EINGANG_TUER.ERWARTUNG, args: { posten: l.map(({ sid, datum, baustelleKey }) => ({ sid, datum, baustelleKey })), grund }, text: l.length === 1 ? "Die Leistung bestätigen" : `${l.length} Leistungen bestätigen` } };
 }
@@ -51,7 +51,7 @@ async function prioLesen(o) {
   if (!l.length) return { halt: `Wily braucht den Leistungsnachweis: die Baustelle oder die Nummer. ${bsp}`, zeilen: [["Offen", kurz([...new Set(a.aufgaben.map((x) => sache(x).baustelle || x.text))])]] };
   const w = eins(l, kopf, sacheZeile, `Welcher Leistungsnachweis? Häng „Nummer 1“ an den Satz an. ${bsp}`); if (w.halt) return w; const x = w.x, vorher = x.prioritaet.stufe;
   const zeilen = [["Leistungsnachweis", sacheZeile(x)], ["Bisher", `${vorher}${x.prioritaet.quelle === "manager" ? `, gesetzt: ${x.prioritaet.grund}` : ""}`], ["Neu", stufe.length === 1 ? stufe[0] : "fehlt"]];
-  if (stufe.length !== 1) return { halt: `Sag „hoch“, „normal“ oder „niedrig“. ${bsp}`, zeilen }; if (stufe[0] === vorher) return { halt: `Die Priorität ist schon ${vorher}.`, zeilen }; if (!grund) return { halt: `Es fehlt der Grund. ${bsp}`, zeilen };
+  if (stufe.length !== 1) return { halt: `Sag „hoch“, „normal“ oder „niedrig“. ${bsp}`, zeilen }; if (stufe[0] === vorher) return { halt: `Die Priorität ist schon ${vorher}.`, zeilen }; if (!grund) return grundWahl("Es fehlt der Grund.", zeilen, bsp, GRUND.PRIO);
   return { zeilen: [...zeilen, ["Grund", grund]], offen: ["Der Leistungsnachweis rückt in der Liste. Es geht nichts an den Kunden."], schritt: { porte: EINGANG_TUER.PRIO, args: { aufgabeId: x.id, stufe: stufe[0], grund }, text: `Die Priorität auf „${stufe[0]}“ setzen` } };
 }
 /** La date d'un Antrag, comme la lit la QM-Übersicht (`erstellt`, parfois un instant numérique). */

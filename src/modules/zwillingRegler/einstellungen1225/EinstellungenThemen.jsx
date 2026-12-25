@@ -116,7 +116,7 @@ function Zeile({ z, lage, Z, nurLesen, zeigen, gesagt, beleg }) {
     const v = lage.nach(`verteilung.${z.aufgabe}`), a = lage.nach(`autonomie.${z.aufgabe}`); if (!v && !a) return null;
     return (
       <li className="ez-zeile ez-aufgabe" data-ez={z.id} data-neu={(v && hatNeu(Z, v.id)) || (a && hatNeu(Z, a.id)) || undefined}>
-        <div className="ez-text"><h5>{tt(z.name)}</h5>{v ? <small>{tt("Bekommt")}: {tt(standardText(v))}</small> : null}{a ? <Beleg r={a} beleg={beleg} /> : null}</div>
+        <div className="ez-text"><h5>{tt(z.name)}</h5>{v ? <small>{tt("Bekommt")}: {tt(standardText(v))}</small> : null}{v ? <Beleg r={v} beleg={beleg} /> : null}{a ? <Beleg r={a} beleg={beleg} /> : null}</div>
         <div className="ez-hand">{v ? <Steller lage={lage} r={v} Z={Z} nurLesen={nurLesen} /> : null}{a ? <Steller lage={lage} r={a} Z={Z} nurLesen={nurLesen} /> : null}</div>
         {[v, a].filter((r) => r && (hatNeu(Z, r.id) || Z.fehler[r.id])).map((r) => <Danach key={r.id} lage={lage} r={r} Z={Z} nurLesen={nurLesen} />)}
       </li>

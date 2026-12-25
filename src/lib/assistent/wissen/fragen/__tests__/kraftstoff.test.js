@@ -20,5 +20,5 @@ describe("S1-FRAGEN · Kraftstoff", () => {
     expect(kopf("Was haben wir für Bahnhof Muster an Diesel bezahlt?")).toBe("Bahnhof Muster, Dezember 2026: Der Kraftstoff hat 75,00 € gekostet (2 Anfragen).");
     expect(kopf("Kosten Sprit Bahnhof Muster KW 50")).toContain("50,00 €"); expect(kopf("Kosten Sprit Gleis Beispiel November")).toContain("nicht im geladenen Plan");
   });
-  it("fuel-f5: Auffälliges, ohne Betrag", () => { const t = text(frag("Was ist beim Kraftstoff auffällig?")); expect(t).toContain("Max Muster, Bahnhof Muster, 07.12.2026: Kritisch"); expect(t).not.toContain("€"); });
+  it("fuel-f5: Auffälliges, der Betrag nur, wer ihn auch im Kraftstoff sieht", () => { const t = text(frag("Was ist beim Kraftstoff auffällig?")); expect(t).toContain("Max Muster, Bahnhof Muster, 07.12.2026, 20,00 €: Kritisch"); });
 });

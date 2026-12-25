@@ -273,7 +273,7 @@ function nurCode(src) {
   const regexMoeglich = () => {
     const t = schwanz.replace(/\s+$/, "");
     if (!t) return true;
-    if ("(,=:[!&|?{};+-*%~^<>".includes(t[t.length - 1])) return true;
+    if ("(,=:[!&|?{};+-*%~^>".includes(t[t.length - 1])) return true;
     return /\b(return|typeof|case|in|of|new|delete|void|do|else|yield|await)$/.test(t);
   };
   const gabaritWeiter = () => {
@@ -297,7 +297,8 @@ function nurCode(src) {
       blanc(a, i); continue;
     }
     if (c === "`") { const a = i; i++; gabaritWeiter(); blanc(a, i); continue; }
-    if (c === "/" && regexMoeglich()) {
+    // 25.12 : « /> » et « </x> » ferment une balise, jamais une regex ; « (/>…/) » en reste une (le caractère d'avant, lu dans la source, le dit).
+    if (c === "/" && regexMoeglich() && !(d === ">" && !/[(,=:[!&|?;]\s*$/.test(src.slice(Math.max(0, i - 24), i)))) {
       const a = i; i++; let kl = false;
       while (i < n) {
         if (src[i] === "\\") { i += 2; continue; }
@@ -344,6 +345,9 @@ describe("BUGS-947 L11 · Q2 — le parcours sait d'abord voir le cas de L08", (
     expect(umlautIds("// wurde geprüft\nconst a = 1;")).toEqual([]);
     expect(umlautIds("/* wurde geprüft */\nconst a = 1;")).toEqual([]);
     expect(umlautIds("const r = /geprüft/i;")).toEqual([]);
+    expect(umlautIds("m.match(/>([A-ZÄÖÜ]+)</g);")).toEqual([]);
+    expect(umlautIds('<b><I e={x || ""} />{y}</b>{/* une tâche */}')).toEqual([]);
+    expect(umlautIds('<b><I e={x || ""} />{prüfen}</b>').map((x) => x.wort)).toEqual(["prüfen"]);
     expect(umlautIds("const t = `wurde geprüft am ${tag}`;")).toEqual([]);
     // le gabarit IMBRIQUE : c'est le cas qui faisait crier mon premier outil
     expect(umlautIds("const t = `${a ? `läuft in ${n} Tagen` : \"\"} ab`;")).toEqual([]);

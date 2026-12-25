@@ -231,6 +231,7 @@ export function alltag(roh, o = {}) {
   if (UNKLAR.test(k)) return davor && davor.f && davor.f.art === "antwort" ? { satz: "Warum?" } : { satz: "Was kannst du alles?" };
   if (buero && SCHIEF.test(k)) return { satz: "Welche Abweichungen sind offen?" };
   if (buero && /^wie läuft(?: es in)?(?: die| der)? (?:firma|laden|betrieb|geschäft)(?: gerade| heute)?$|^wie läuft der (?:laden|betrieb)$/u.test(k)) return { satz: "Wie ist die Lage?" };
+  if (buero && /^(?:und )?wie läuft(?:s| es)(?: denn| so)?(?: heute| gerade| jetzt)?(?: so)?$|^wie ist (?:der|dein) tag$/u.test(k)) return { satz: "⇢plan-f28 tageslage heute" };   // S2 25.12 : der Tag in einem Satz, nicht nur die offenen Fälle
   if (WELT.test(k) && !personenImSatz(q, maVon(z.welt)).personen.length && !orteImSatz(q, z.welt).length) return F("Das steht nicht in der App.", { mehr: ["Im Internet findest du es mit einem Tipp."], gesten: [link("netz", "Im Internet suchen", `https://www.google.com/search?q=${encodeURIComponent(q)}`)] });   // Allgemeinwissen
   const pl = buero ? PLANEN.exec(k) : null; if (pl) return { satz: `Füll die offenen Posten ${pl[1] || pl[2]} Woche` };
   const im = /^(?:such\S*|google|schau)(?: mir)?(?: bitte)?(?: mal)? (?:im internet|im netz|bei google|online)?(?: ?(?:nach|:))? ?(.{2,})$/u.exec(k); if (im && /internet|netz|google|online/u.test(k)) { const w = txt(im[1]); return F(`Hier ist die Suche nach „${w}“.`, { gesten: [link("netz", "Im Internet suchen", `https://www.google.com/search?q=${encodeURIComponent(w)}`)] }); }

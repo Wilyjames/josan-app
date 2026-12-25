@@ -1,0 +1,410 @@
+mat-f1	kurz	was geht heute raus	ding=Absperrbake
+mat-f1	kurz	heutige Ausgabe Testdorf?	ding=GSM-R 7
+mat-f1	rede	Ich steh grad am Lagertor und will nix vergessen, was ist denn für Musterstadt heute an Material eingeplant?	ding=Absperrbake; zahl=4
+mat-f1	rede	Weil morgen früh alles schnell gehen muss, sag mir doch eben, was für Testdorf am Donnerstag rausgehen soll.	ding=Absperrband; zahl=8
+mat-f1	anders	Was müssen wir bis heute Abend für Enno auf den Wagen legen?	ding=Absperrbake; zahl=4
+mat-f1	anders	Hat Linus heute Morgen schon was in die Hand gedrückt bekommen?	ja=ja; ding=GSM-R 7
+mat-f1	mundart	Wos geht'n heit an Zeig naus nach Musterstadt?	ding=Absperrbake
+mat-f1	mundart	Wat jeht denn morjen nach Testdorf raus, weeßte dit?	ding=Absperrband; zahl=8
+mat-f1	diktat	geht heute was nach modellingen raus	leer=ja
+mat-f1	wenigdeutsch	Heute Material raus Musterstadt, was?	ding=Absperrbake; zahl=4
+mat-f11	kurz	was ist draußen	ding=Absperrbake, GSM-R 7
+mat-f11	kurz	Ausgaben an Alba?	ding=Absperrbake; zahl=2
+mat-f11	rede	Ich mach gerade die Übersicht für die Chefin, zeig mir bitte alles, was im Moment bei den Leuten ist.	wer=Enno Sandmark, Linus Tannreich, Alba Testmann
+mat-f11	rede	Falls Enno nachher anruft, damit ich Bescheid weiß: wie viele Baken hat Enno eigentlich von uns mitbekommen?	zahl=4; ding=Absperrbake
+mat-f11	anders	Welche Sachen sind derzeit nicht bei uns im Regal, sondern bei Linus?	ding=GSM-R 7
+mat-f11	anders	Wer läuft gerade mit Lagerzeug von uns herum?	wer=Enno Sandmark, Linus Tannreich, Alba Testmann
+mat-f11	mundart	Was isch denn grad alles usgäh?	ding=Absperrbake, GSM-R 7
+mat-f11	mundart	Hett de Sverre ok wat ut't Lager kregen?	leer=ja
+mat-f11	diktat	wie viele absperrbaken sind gerade ausgegeben	zahl=6
+mat-f11	wenigdeutsch	Linus hat was von Lager?	ding=GSM-R 7
+mat-f4	kurz	wer hat GSM-R	wer=Linus Tannreich
+mat-f4	kurz	Absperrbaken bei wem?	wer=Enno Sandmark, Alba Testmann
+mat-f4	rede	Ich such hier schon die ganze Zeit das Funkgerät, das GSM-R 7, weißt du, wer sich das geschnappt hat?	wer=Linus Tannreich
+mat-f4	rede	Bevor ich neue bestelle: bei welchen Kollegen stecken denn noch Baken von uns?	wer=Enno Sandmark, Alba Testmann
+mat-f4	anders	An wen ist das Funkgerät für Testdorf gegangen?	wer=Linus Tannreich; ding=GSM-R 7
+mat-f4	anders	In wessen Händen sind die zwei Baken vom Altbau?	wer=Alba Testmann
+mat-f4	mundart	Wer hod denn des GSM-R bei sich?	wer=Linus Tannreich
+mat-f4	mundart	Wer hett denn de Baken ut Musterstadt?	wer=Enno Sandmark
+mat-f4	diktat	wer hat den bagger	fehlt=ja
+mat-f4	wenigdeutsch	Funkgerät wer jetzt?	wer=Linus Tannreich
+mat-f9	kurz	wie viele Baken	zahl=20
+mat-f9	kurz	Bestand GSM-R 7?	zahl=1
+mat-f9	rede	Der Kunde fragt am Telefon nach Flatterband, wie viele Rollen Absperrband haben wir noch da?	zahl=3
+mat-f9	rede	Ich will nicht extra runterlaufen, sag mir einfach, was an Absperrbaken auf Lager steht.	zahl=20
+mat-f9	anders	Reicht unser Vorrat an Absperrband für die acht Rollen am Donnerstag?	ja=nein; zahl=3
+mat-f9	anders	Gibt's noch ein Funkgerät im Regal, das ich mitgeben kann?	ja=ja; zahl=1
+mat-f9	mundart	Wia vui Rollen Absperrband ham mir no?	zahl=3
+mat-f9	mundart	Wie vill Bake ham mer dann noch do?	zahl=20
+mat-f9	diktat	wie viele warnbaken haben wir noch im lager	zahl=20
+mat-f9	wenigdeutsch	Absperrband wie viel da?	zahl=3
+mat-f3	kurz	was fehlt Testdorf	ding=Absperrband
+mat-f3	kurz	Material für Enno komplett?	ja=ja
+mat-f3	rede	Ich hab so ein Gefühl, dass es am Donnerstag in Testdorf eng wird, fehlt da Linus irgendwas?	ding=Absperrband; zahl=5
+mat-f3	rede	Gestern Abend kam doch eine Meldung rein, wie viele Rollen haben Linus da in Testdorf gefehlt?	zahl=2; ding=Absperrband
+mat-f3	anders	Für welche Schicht kriegen wir das Zeug nicht zusammen?	ort=Testdorf BÜ; tag=17.12.2026; ding=Absperrband
+mat-f3	anders	Wie viele Rollen müsste ich noch auftreiben, damit die Planung für morgen aufgeht?	zahl=5
+mat-f3	mundart	Fehlt dem Linus morn öppis?	ding=Absperrband
+mat-f3	mundart	Hamm se in Musterstadt heute allet, oder mangelt's an Baken?	ja=ja
+mat-f3	diktat	reicht das absperrband für testdorf morgen	ja=nein; ding=Absperrband
+mat-f3	wenigdeutsch	Testdorf morgen, was nicht genug?	ding=Absperrband
+mat-f7	kurz	was wird knapp	ding=GSM-R 7
+mat-f7	kurz	unter Mindestmenge?	ding=GSM-R 7; nicht=Absperrbake
+mat-f7	rede	Ich sitz gerade an der Nachbestellung, welche Sachen sind denn schon unter die Grenze gerutscht?	ding=GSM-R 7
+mat-f7	rede	Nur damit ich nicht umsonst ordere: sind die Baken auch schon zu wenig?	ja=nein; zahl=20
+mat-f7	anders	Wovon sollten wir dringend nachkaufen, weil der Vorrat zu klein ist?	ding=GSM-R 7
+mat-f7	anders	Wie viele Positionen liegen derzeit unterm Soll im Lager?	zahl=1
+mat-f7	mundart	Was is bei uns z'wenig da?	ding=GSM-R 7
+mat-f7	mundart	Sin mer beim GSM-R schunn unner de Mindestmeng?	ja=ja
+mat-f7	diktat	wie viele funkgeräte fehlen bis zum mindestbestand	zahl=1; ding=GSM-R 7
+mat-f7	wenigdeutsch	Was zu wenig Lager?	ding=GSM-R 7
+qm-f1	kurz	offene Abweichungen?	zahl=3
+qm-f1	kurz	was ist unerledigt bei QM	ding=Absperrung fehlt, Protokoll unvollständig; nicht=Alter Fall
+qm-f1	rede	Die Chefin will nachher einen Stand hören, wie viele Abweichungen haben wir noch nicht zugemacht?	zahl=3
+qm-f1	rede	Ich hab den Alten Fall noch im Kopf, ist der immer noch offen oder kann ich den vergessen?	ja=nein
+qm-f1	anders	Welche Beanstandungen aus den Kontrollen hängen noch in der Luft?	ding=Absperrung fehlt, Protokoll unvollständig; zahl=3
+qm-f1	anders	Auf welchen Baustellen ist noch nicht alles abgehakt, was bemängelt wurde?	ort=Testdorf BÜ, Musterstadt Gbf
+qm-f1	mundart	Wos is no ois offn bei de Mängel?	zahl=3
+qm-f1	mundart	Is dat mit dat Protokoll in Testdorf noch offen?	ja=ja
+qm-f1	diktat	zeig mir alle offenen abweichungen	zahl=3; ort=Testdorf BÜ, Musterstadt Gbf
+qm-f1	wenigdeutsch	Fehler offen wie viel?	zahl=3
+qm-f2	kurz	was ist überfällig	ding=Absperrung fehlt; ort=Testdorf BÜ
+qm-f2	kurz	Maßnahmen zu spät?	zahl=1; wer=Linus Tannreich
+qm-f2	rede	Ich will keinen Ärger beim nächsten Gespräch, sag mir, wer bei einer Maßnahme die Frist gerissen hat.	wer=Linus Tannreich
+qm-f2	rede	Da war doch was mit dem zwölften Dezember, welche Sache hätte bis dahin erledigt sein müssen und ist es nicht?	ort=Testdorf BÜ; ding=Absperrung fehlt
+qm-f2	anders	Wo sind wir mit einer Korrektur hinterher?	ort=Testdorf BÜ
+qm-f2	anders	Ist Linus mit irgendwas in Verzug, was die Qualitätssicherung verlangt hat?	ja=ja; ort=Testdorf BÜ
+qm-f2	mundart	Welle Termin hemmer bi de Massnahme verpasst?	tag=12.12.2026
+qm-f2	mundart	Hat Arvid ooch 'ne Frist verschlafen?	ja=nein
+qm-f2	diktat	ist die maßnahme in musterstadt überfällig	ja=nein
+qm-f2	wenigdeutsch	Termin vorbei, wer?	wer=Linus Tannreich
+mat-f12	kurz	wo ist GSM-R	ort=Testdorf BÜ; wer=Linus Tannreich
+mat-f12	kurz	Verbleib der Baken?	ort=Musterstadt Gbf, Altbau Fertig
+mat-f12	rede	Ich müsste das Funkgerät dringend umplanen, auf welcher Baustelle treibt sich das GSM-R 7 gerade rum?	ort=Testdorf BÜ
+mat-f12	rede	Sag mal, die zwei Baken, die Alba damals mitgenommen hat, wo sind die abgeblieben?	ort=Altbau Fertig
+mat-f12	anders	Wohin sind die vier Warnbaken vom Montag gewandert?	ort=Musterstadt Gbf; wer=Enno Sandmark
+mat-f12	anders	Liegt noch was vom Absperrband bei uns oder ist alles unterwegs?	ja=ja; zahl=3
+mat-f12	mundart	Wo san denn de Baken hikemma?	ort=Musterstadt Gbf, Altbau Fertig
+mat-f12	mundart	Wo steckt dat Funkgerät denn nu?	ort=Testdorf BÜ; wer=Linus Tannreich
+mat-f12	diktat	wo befindet sich das alte schild	fehlt=ja
+mat-f12	wenigdeutsch	GSM-R wo ist?	ort=Testdorf BÜ
+mat-f5	kurz	nicht erhalten was	ding=Absperrband; zahl=2
+mat-f5	kurz	Reklamiert Linus Material?	ja=ja; ding=Absperrband
+mat-f5	rede	Ich hab nur halb mitbekommen, dass sich wer beschwert hat, weil was nicht ankam, was war das genau?	ding=Absperrband; zahl=2; wer=Linus Tannreich
+mat-f5	rede	Für die Lagerleute zum Nachhaken: wer hat gemeldet, dass etwas gar nicht bei ihm gelandet ist?	wer=Linus Tannreich
+mat-f5	anders	Welche Lieferung ist auf der Baustelle nie angekommen?	ding=Absperrband; ort=Testdorf BÜ
+mat-f5	anders	An welchem Tag ist Material auf dem Weg zur Schicht verschollen gemeldet worden?	tag=15.12.2026
+mat-f5	mundart	Was hot denn in Testdorf gfehlt, wo's gmeldt ham?	ding=Absperrband
+mat-f5	mundart	Hät d'Alba au gmäldet, dass öppis nöd acho isch?	leer=ja
+mat-f5	diktat	wann hat linus das fehlende band gemeldet	tag=15.12.2026; zeit=22:30
+mat-f5	wenigdeutsch	Sachen nicht bekommen, welche?	ding=Absperrband
+mat-f24	kurz	Material in Musterstadt?	ding=Absperrbake; zahl=4
+mat-f24	kurz	was liegt Testdorf	ding=GSM-R 7
+mat-f24	rede	Ich fahr nachher eh beim Altbau Fertig vorbei, liegt da noch irgendwas von unserem Kram?	ding=Absperrbake; zahl=2
+mat-f24	rede	Bevor die Kolonne nach Modellingen noch mehr mitschleppt: ist dorthin eigentlich schon etwas ausgegeben?	leer=ja
+mat-f24	anders	Was steht gerade in Ennos Baustellenbereich an Ausrüstung aus unserem Lager?	ding=Absperrbake; zahl=4
+mat-f24	anders	Womit ist der Bahnübergang in Testdorf von uns versorgt worden?	ding=GSM-R 7
+mat-f24	mundart	Was isch in Musterstadt Gbf alles vorhande vo eus?	ding=Absperrbake
+mat-f24	mundart	Ham mir drunt im Übungstal Tunnel überhaupt a Zeig liegn?	leer=ja
+mat-f24	diktat	welches material ist in beispielhausen	leer=ja
+mat-f24	wenigdeutsch	Altbau was da von uns?	ding=Absperrbake; zahl=2
+qm-f3	kurz	Mängel in Testdorf	ding=Absperrung fehlt, Protokoll unvollständig; zahl=2
+qm-f3	kurz	Musterstadt bemängelt was?	ding=Absperrung fehlt
+qm-f3	rede	Ich ruf gleich den Kunden wegen Testdorf an, was ist da an Abweichungen noch offen?	ding=Absperrung fehlt, Protokoll unvollständig
+qm-f3	rede	Weil Cleo danach gefragt hat: gibt es in Beispielhausen irgendeine Beanstandung?	leer=ja
+qm-f3	anders	Was wurde bei den Kontrollen in Modellingen festgestellt?	leer=ja
+qm-f3	anders	Wie viel ist am Güterbahnhof Musterstadt schiefgelaufen und noch nicht erledigt?	zahl=1
+qm-f3	mundart	Wos war denn in Testdorf ned in Ordnung?	ding=Absperrung fehlt, Protokoll unvollständig
+qm-f3	mundart	Jibt's im Tunnel Übungstal wat zu meckern?	leer=ja
+qm-f3	diktat	abweichungen musterstadt güterbahnhof	ding=Absperrung fehlt
+qm-f3	wenigdeutsch	Testdorf Problem was?	ding=Absperrung fehlt, Protokoll unvollständig
+qm-f10	kurz	Arbeitsunfall gestern?	ja=ja; tag=15.12.2026
+qm-f10	kurz	wie viele Unfälle	zahl=3
+qm-f10	rede	Für die Berufsgenossenschaft muss ich das wissen, ist in letzter Zeit bei uns jemand zu Schaden gekommen?	ja=ja; tag=15.12.2026
+qm-f10	rede	Ich räum gerade die Akten auf, welche Unfallmeldungen sind noch nicht abgeschlossen?	zahl=2
+qm-f10	anders	Hat sich diese Woche einer auf der Baustelle verletzt?	ja=ja; tag=15.12.2026
+qm-f10	anders	Ist die Sache vom dritten November, wo es jemanden erwischt hat, erledigt?	ja=ja
+qm-f10	mundart	Is im November was passiert, a Unfall oder so?	ja=ja; tag=03.11.2026
+qm-f10	mundart	Wer hett sik denn güstern wat daan?	fehlt=ja
+qm-f10	diktat	ist der unfall von gestern schon abgeschlossen	ja=nein
+qm-f10	wenigdeutsch	Unfall auf Arbeit, wann letzte?	tag=15.12.2026
+frei-f4	kurz	schlimmste Abweichung?	ort=Testdorf BÜ; ding=Absperrung fehlt
+frei-f4	kurz	was wartet auf Prüfung	ort=Musterstadt Gbf
+frei-f4	rede	Wenn ich heute nur Zeit für eine Sache habe, welche Abweichung wiegt am schwersten?	ding=Absperrung fehlt; ort=Testdorf BÜ
+frei-f4	rede	Linus meinte, eine Maßnahme sei längst gemeldet, welche davon muss jetzt noch jemand kontrollieren?	ort=Musterstadt Gbf
+frei-f4	anders	Wo brennt es qualitätsmäßig am meisten?	ort=Testdorf BÜ
+frei-f4	anders	Welche erledigt gemeldete Korrektur hat noch keiner abgenommen?	ort=Musterstadt Gbf; wer=Linus Tannreich
+frei-f4	mundart	Wos is de gröbste Gschicht bei de Abweichunga?	ort=Testdorf BÜ; ding=Absperrung fehlt
+frei-f4	mundart	Welli Massnahm mues no öpper aluege?	ort=Musterstadt Gbf
+frei-f4	diktat	wie viele abweichungen haben schwere hoch	zahl=1
+frei-f4	wenigdeutsch	Welche Fehler sehr schlimm?	ding=Absperrung fehlt; ort=Testdorf BÜ
+mat-f20	kurz	was ist gemietet	ding=Bagger, Lampe; nicht=Zaun
+mat-f20	kurz	wie viele Bagger?	zahl=2
+mat-f20	rede	Die Buchhaltung will wissen, wofür wir gerade Miete zahlen, welche Leihgeräte laufen noch?	ding=Bagger, Lampe
+mat-f20	rede	Da stand doch mal ein Mietzaun rum, haben wir den inzwischen wieder abgegeben?	ja=ja; tag=30.11.2026
+mat-f20	anders	Was haben wir uns von auswärts geliehen und noch nicht zurückgebracht?	ding=Bagger, Lampe
+mat-f20	anders	Seit welchem Tag läuft die Leihe für den Bagger?	tag=07.12.2026
+mat-f20	mundart	Wos kost uns da Bagger am Tog pro Stuck?	betrag=10
+mat-f20	mundart	Wat hat denn die Anlieferung vom Bagger jekostet?	betrag=50
+mat-f20	diktat	was kostet die gemietete lampe am tag	fehlt=ja
+mat-f20	wenigdeutsch	Zaun Miete wie viel Geld?	betrag=300
+mat-f23	kurz	letzte Lagerbuchung?	ding=GSM-R 7; wer=Linus Tannreich
+mat-f23	kurz	zuletzt gebucht wann	tag=16.12.2026; zeit=06:00
+mat-f23	rede	Ich war zwei Tage nicht im Lager, erzähl mal, was da zuletzt so rausgebucht wurde.	ding=GSM-R 7, Absperrbake
+mat-f23	rede	Nur zur Kontrolle, weil die Zahlen komisch sind: wann haben wir Enno die Baken ausgebucht?	tag=14.12.2026
+mat-f23	anders	Welcher Eintrag steht ganz oben im Lagerprotokoll?	ding=GSM-R 7; wer=Linus Tannreich
+mat-f23	anders	Ist diese Woche schon Zeug über den Tresen gegangen?	ja=ja; ding=Absperrbake, GSM-R 7
+mat-f23	mundart	Was is als Letztes ausm Lager naus?	ding=GSM-R 7
+mat-f23	mundart	Wann is denn dat letzte Mal vor dieser Woch wat raus?	tag=02.11.2026
+mat-f23	diktat	wurde heute im lager schon etwas gebucht	ja=ja; ding=GSM-R 7
+mat-f23	wenigdeutsch	Lager letzte Sache was?	ding=GSM-R 7
+mat-f10	kurz	wie viele Artikel	zahl=3
+mat-f10	kurz	Lagerliste bitte zeigen?	ding=Absperrbake, GSM-R 7, Absperrband
+mat-f10	rede	Für die Inventur brauch ich erstmal die Hausnummer, wie viele verschiedene Sachen führen wir im Lager?	zahl=3
+mat-f10	rede	Jemand hat behauptet, das Alte Schild stehe noch in der Liste, zählt das noch als Artikel?	ja=nein
+mat-f10	anders	Was haben wir überhaupt alles im Sortiment da unten?	ding=Absperrbake, GSM-R 7, Absperrband
+mat-f10	anders	Wie lang ist unsere Materialkartei, in Positionen gerechnet?	zahl=3
+mat-f10	mundart	Wia vui Sortn Zeig ham mir im Lager?	zahl=3
+mat-f10	mundart	Wat für Krams liegt bi uns in't Lager?	ding=Absperrbake, GSM-R 7, Absperrband
+mat-f10	diktat	wie viele artikel haben wir im lager insgesamt	zahl=3
+mat-f10	wenigdeutsch	Lager Dinge wie viele Sorten?	zahl=3
+mat-f13	kurz	Rückgaben heute?	fehlt=ja
+mat-f13	kurz	schon was zurück	leer=ja
+mat-f13	rede	Ich will das Regal freiräumen, kommt heute irgendwas an Material wieder rein?	fehlt=ja
+mat-f13	rede	Enno wollte ja bald Feierabend machen, bringt Enno heute die Baken wieder mit?	fehlt=ja
+mat-f13	anders	Wann gibt Linus das Funkgerät wieder ab?	fehlt=ja
+mat-f13	anders	Hat Alba die zwei Baken inzwischen wieder abgeliefert?	ja=nein
+mat-f13	mundart	Kimmt heit no wos retour ins Lager?	fehlt=ja
+mat-f13	mundart	Is denn überhaupt schon mol ebbes zurückkumme?	leer=ja
+mat-f13	diktat	bis wann soll das gsm r zurück sein	fehlt=ja
+mat-f13	wenigdeutsch	Heute Material zurück, was kommt?	fehlt=ja
+mat-f14	kurz	am längsten weg?	ding=Absperrbake; tag=02.11.2026
+mat-f14	kurz	ältester Ausgang bei wem	wer=Alba Testmann
+mat-f14	rede	Ich glaub, da gammelt seit Ewigkeiten was irgendwo rum, was ist am längsten nicht mehr bei uns?	ding=Absperrbake; ort=Altbau Fertig
+mat-f14	rede	Damit ich die richtige Person anhaue: wer sitzt am längsten auf Material von uns?	wer=Alba Testmann
+mat-f14	anders	Seit welchem Datum liegen die Baken schon beim Altbau?	tag=02.11.2026
+mat-f14	anders	Wann hat Linus das Funkgerät mitgenommen?	tag=16.12.2026
+mat-f14	mundart	Seit wann hot da Enno de Bakn?	tag=14.12.2026
+mat-f14	mundart	Wat is schon am längsten fott?	ding=Absperrbake; tag=02.11.2026
+mat-f14	diktat	seit wann ist das material von alba draußen	tag=02.11.2026
+mat-f14	wenigdeutsch	Lange weg was und wer?	ding=Absperrbake; wer=Alba Testmann
+mat-f15	kurz	wo liegt meiste	ort=Musterstadt Gbf
+mat-f15	kurz	Baken je Baustelle?	ort=Musterstadt Gbf, Altbau Fertig
+mat-f15	rede	Für die Verteilung nächste Woche wär gut zu wissen, welche Baustelle gerade das meiste ausgegebene Material hat.	ort=Musterstadt Gbf; zahl=4
+mat-f15	rede	Mich interessiert vor allem Testdorf, wie viele Teile aus dem Lager sind denn dorthin gebucht?	zahl=1; ding=GSM-R 7
+mat-f15	anders	Auf welcher Stelle haben sich am meisten Baken angesammelt?	ort=Musterstadt Gbf
+mat-f15	anders	Für welchen Einsatz ist diese Woche die größte Menge Absperrband vorgesehen?	ort=Testdorf BÜ; zahl=8
+mat-f15	mundart	Wo hamma am meisten Zeig draußn?	ort=Musterstadt Gbf
+mat-f15	mundart	Hät Modellingen Hbf au Material vo eus?	leer=ja
+mat-f15	diktat	welche baustelle hat am meisten material	ort=Musterstadt Gbf
+mat-f15	wenigdeutsch	Welche Baustelle viel Sachen?	ort=Musterstadt Gbf
+mat-f25	kurz	offene Bestellungen?	ding=Helm
+mat-f25	kurz	Warnweste schon da	ja=ja
+mat-f25	rede	Die Kollegen fragen dauernd nach Ausrüstung, was haben wir bestellt und noch nicht bekommen?	ding=Helm; betrag=100
+mat-f25	rede	Ich will die Rechnung abhaken, ist der Helm vom November mittlerweile eingetroffen?	ja=nein
+mat-f25	anders	Worauf warten wir noch vom Lieferanten?	ding=Helm
+mat-f25	anders	Wann wurde das, was noch unterwegs ist, geordert?	tag=02.11.2026
+mat-f25	mundart	Wos steht denn no aus bei de Bstellunga?	ding=Helm
+mat-f25	mundart	Wat hett de Warnwest kost, de wi in'n März bestellt hebbt?	betrag=340
+mat-f25	diktat	wie viele bestellungen sind noch offen	zahl=1
+mat-f25	wenigdeutsch	Bestellt und nicht da, was?	ding=Helm
+qm-f4	kurz	Wirksamkeit offen wo?	ort=Musterstadt Gbf
+qm-f4	kurz	wessen Maßnahme prüfen	wer=Linus Tannreich
+qm-f4	rede	Ich hab nachher eine halbe Stunde Luft, bei welcher Maßnahme muss ich noch nachsehen, ob sie was gebracht hat?	ort=Musterstadt Gbf; ding=Absperrung fehlt
+qm-f4	rede	Linus fragt, ob wir die gemeldete Sache schon abgesegnet haben, steht die Kontrolle noch aus?	ja=ja; ort=Musterstadt Gbf
+qm-f4	anders	Was wurde als erledigt gemeldet, ohne dass jemand den Erfolg bestätigt hat?	ort=Musterstadt Gbf; wer=Linus Tannreich
+qm-f4	anders	Seit wann liegt die Erledigtmeldung zur Musterstadt-Maßnahme bei uns?	tag=01.12.2026
+qm-f4	mundart	Bei wem muass ma no schaugn, ob's gholfa hod?	wer=Linus Tannreich
+qm-f4	mundart	Wie viel Massnahme müsse mer noch nachkontrolliere?	zahl=1
+qm-f4	diktat	muss die wirksamkeit in testdorf schon geprüft werden	ja=nein
+qm-f4	wenigdeutsch	Prüfen noch, welche Baustelle?	ort=Musterstadt Gbf
+qm-f12	kurz	wer macht was	wer=Linus Tannreich
+qm-f12	kurz	Verantwortlich für Testdorf?	wer=Linus Tannreich
+qm-f12	rede	Damit ich nicht den Falschen anschreibe, wer kümmert sich um die Absperrung in Musterstadt?	wer=Linus Tannreich
+qm-f12	rede	Alba wollte wissen, ob sie auch irgendeine Maßnahme an der Backe hat, ist da was?	leer=ja
+qm-f12	anders	Wie viele Korrekturen hängen an Linus?	zahl=2
+qm-f12	anders	Hat schon jemand den Auftrag, sich um das unvollständige Protokoll zu kümmern?	leer=ja
+qm-f12	mundart	Wer isch für die Massnahm in Testdorf zueständig?	wer=Linus Tannreich
+qm-f12	mundart	Bis wann soll Linus dat allet fertig ham?	tag=12.12.2026
+qm-f12	diktat	welche maßnahmen hat linus tannreich	zahl=2; ort=Testdorf BÜ, Musterstadt Gbf
+qm-f12	wenigdeutsch	Maßnahme Chef ist wer?	wer=Linus Tannreich
+qm-f14	kurz	neueste Abweichungen?	tag=10.12.2026; ort=Testdorf BÜ
+qm-f14	kurz	älteste offene?	tag=20.11.2026; ort=Musterstadt Gbf
+qm-f14	rede	Ich war länger krank geschrieben als gedacht, was ist letzte Woche an Beanstandungen neu dazugekommen?	ding=Absperrung fehlt, Protokoll unvollständig; zahl=2
+qm-f14	rede	Uns liegt doch sicher irgendwas schon ewig rum, welche offene Sache ist die mit dem meisten Staub?	ort=Musterstadt Gbf; tag=20.11.2026
+qm-f14	anders	Ist seit Montag etwas Frisches von den Kontrolleuren reingekommen?	leer=ja
+qm-f14	anders	Wann wurde zuletzt etwas bemängelt?	tag=10.12.2026
+qm-f14	mundart	Wos is des Neiste bei de Mängel?	tag=10.12.2026; ort=Testdorf BÜ
+qm-f14	mundart	Wat is denn dat öllste, wat noch open is?	ort=Musterstadt Gbf
+qm-f14	diktat	von wann ist die älteste offene abweichung	tag=20.11.2026
+qm-f14	wenigdeutsch	Neu Fehler wann und wo?	tag=10.12.2026; ort=Testdorf BÜ
+qm-f16	kurz	Testdorf schließen, Hindernis?	ding=Absperrung fehlt
+qm-f16	kurz	fehlt bei nk2	ort=Musterstadt Gbf
+qm-f16	rede	Ich würde die Musterstadt-Sache gern endlich zumachen, was muss dafür noch passieren?	ort=Musterstadt Gbf
+qm-f16	rede	Beim Protokoll in Testdorf komm ich nicht weiter, ist da überhaupt schon eine Maßnahme angelegt?	ja=nein
+qm-f16	anders	Woran hängt es, dass die Absperrungsgeschichte am Bahnübergang noch nicht abgehakt ist?	wer=Linus Tannreich; tag=12.12.2026
+qm-f16	anders	Kann der Alte Fall noch irgendwas von uns verlangen?	ja=nein
+qm-f16	mundart	Wos fehlt no, dass ma Musterstadt obschliaßn kenna?	ort=Musterstadt Gbf
+qm-f16	mundart	Hett Linus de Maatregel in Testdorf al as daan meldt?	ja=nein
+qm-f16	diktat	hat die protokoll abweichung schon eine schwere	ja=nein
+qm-f16	wenigdeutsch	Testdorf fertig machen, was noch?	ding=Absperrung fehlt, Protokoll unvollständig
+qm-f20	kurz	meiste Mängel wo	ort=Testdorf BÜ
+qm-f20	kurz	Anzahl Musterstadt?	zahl=1
+qm-f20	rede	Für das Gespräch mit Kunde Eins, auf welcher Baustelle häufen sich die offenen Abweichungen?	ort=Testdorf BÜ; zahl=2
+qm-f20	rede	Nur so aus Neugier, wie viele offene Punkte hat Testdorf eigentlich?	zahl=2
+qm-f20	anders	Welcher Einsatzort schneidet bei den Kontrollen am schlechtesten ab?	ort=Testdorf BÜ
+qm-f20	anders	Wie viele Beanstandungen haben wir in Modellingen gesammelt?	zahl=0
+qm-f20	mundart	Wo hamma de meistn Fehler gmacht?	ort=Testdorf BÜ
+qm-f20	mundart	Wie vill Mängel sin dann all zesamme noch offe?	zahl=3
+qm-f20	diktat	welche baustelle hat die meisten mängel	ort=Testdorf BÜ
+qm-f20	wenigdeutsch	Wo viel Problem Baustelle?	ort=Testdorf BÜ
+qm-f6	kurz	was wiederholt sich	ding=Absperrung fehlt
+qm-f6	kurz	Absperrung öfter?	ja=ja; zahl=2
+qm-f6	rede	Mir kommt es vor, als hätten wir ständig denselben Ärger, welcher Mangel taucht auf mehr als einer Baustelle auf?	ding=Absperrung fehlt; ort=Testdorf BÜ, Musterstadt Gbf
+qm-f6	rede	Weil wir eine Schulung überlegen: welches Thema kam bei den Kontrollen doppelt vor?	ding=Absperrung fehlt
+qm-f6	anders	Auf welchen Plätzen ist schon zweimal dasselbe passiert?	ort=Testdorf BÜ, Musterstadt Gbf
+qm-f6	anders	Ist das mit dem Protokoll auch woanders schon mal vorgekommen?	ja=nein
+qm-f6	mundart	Wos passiert uns oiwei wieder?	ding=Absperrung fehlt
+qm-f6	mundart	Wo ham die de Absperrung denn noch verjessen außer in Testdorf?	ort=Musterstadt Gbf
+qm-f6	diktat	gibt es wiederkehrende fehler auf unseren baustellen	ding=Absperrung fehlt
+qm-f6	wenigdeutsch	Gleiche Fehler zweimal, welche?	ding=Absperrung fehlt
+qm-f5	kurz	Prüfer in Testdorf?	ding=Absperrung fehlt, Protokoll unvollständig
+qm-f5	kurz	Audit-Risiko Musterstadt?	ding=Absperrung fehlt
+qm-f5	rede	Stell dir vor, morgen kreuzt ein Prüfer am Bahnübergang Testdorf auf, was würde dem sofort auffallen?	ding=Absperrung fehlt, Protokoll unvollständig
+qm-f5	rede	Ich mach mir Sorgen wegen Linus, hat Linus für Testdorf noch einen gültigen Sipo-Schein, falls einer nachschaut?	ja=nein; tag=01.12.2026
+qm-f5	anders	Was könnte uns bei einer Kontrolle im Übungstal um die Ohren fliegen?	ding=Treffpunkt
+qm-f5	anders	Womit würden wir am Güterbahnhof Musterstadt schlecht dastehen, wenn jemand genau hinsieht?	ding=Absperrung fehlt
+qm-f5	mundart	Wos tät a Prüfer in Testdorf ois finden?	ding=Absperrung fehlt, Protokoll unvollständig
+qm-f5	mundart	Wenn eener Beispielhausen am Freitag kontrolliert, is da allet besetzt?	ja=nein
+qm-f5	diktat	was findet ein prüfer in modellingen	leer=ja
+qm-f5	wenigdeutsch	Kontrolle kommt Testdorf, was schlecht?	ding=Absperrung fehlt
+nb-f16	kurz	unsere Lehren?	ding=Leistungsnachweis
+nb-f16	kurz	Lehre Kunde Eins	ding=Leistungsnachweis
+nb-f16	rede	Ich arbeite gerade jemanden ein, was haben wir aus früheren Fehlern mitgenommen?	ding=Leistungsnachweis
+nb-f16	rede	Bevor ich zu Kunde Eins rausfahre, gibt es etwas, worauf wir bei dem gelernt haben zu achten?	ding=Leistungsnachweis
+nb-f16	anders	Was sollen wir beim Abgeben der Nachweise besser machen?	ding=Leistungsnachweis
+nb-f16	anders	Haben wir bei Kunde Zwei schon mal was dazugelernt?	leer=ja
+nb-f16	mundart	Wos hamma eigentlich draus glernt?	ding=Leistungsnachweis
+nb-f16	mundart	Seit wann wissen mer dat mit dem Leistungsnachweis?	tag=01.11.2026
+nb-f16	diktat	gibt es lehren für kunde drei	leer=ja
+nb-f16	wenigdeutsch	Gelernt für Kunde Eins, was?	ding=Leistungsnachweis
+qm-f8	kurz	offene Reklamationen?	leer=ja
+qm-f8	kurz	Beschwerden von Kunden	leer=ja
+qm-f8	rede	Ich hab gleich Termin mit der Chefin, liegt irgendeine Reklamation auf dem Tisch, die noch offen ist?	leer=ja
+qm-f8	rede	Kunde Eins klang am Telefon etwas angefressen, haben die offiziell etwas reklamiert?	leer=ja
+qm-f8	anders	Hat sich ein Auftraggeber schriftlich über uns geärgert, und wir haben noch nicht reagiert?	leer=ja
+qm-f8	anders	Gibt es von Kunde Zwei eine unerledigte Mängelrüge?	leer=ja
+qm-f8	mundart	Hod si wer bschwert bei uns?	leer=ja
+qm-f8	mundart	Hett Kunde Drei wat to meckern hatt?	leer=ja
+qm-f8	diktat	wie viele reklamationen sind offen	zahl=0
+qm-f8	wenigdeutsch	Kunde böse, gibt Beschwerde?	leer=ja
+mat-f2	kurz	überfällige Rückgaben?	ding=Absperrbake; wer=Alba Testmann
+mat-f2	kurz	säumig mit Material?	wer=Alba Testmann
+mat-f2	rede	Der Altbau ist doch längst fertig, hängt von da noch Material, das hätte zurück sein müssen?	ja=ja; ding=Absperrbake; zahl=2
+mat-f2	rede	Ich will keine Mahnung an die Falschen schicken, wer hätte schon längst was abgeben sollen?	wer=Alba Testmann
+mat-f2	anders	Welche Ausleihe ist inzwischen viel zu lange nicht wiedergekommen?	ding=Absperrbake; tag=02.11.2026
+mat-f2	anders	Müssten wir den Mietzaun nicht eigentlich schon zurückgegeben haben, oder ist das durch?	ja=ja; tag=30.11.2026
+mat-f2	mundart	Wos hätt scho lang wieder do sei müassn?	ding=Absperrbake
+mat-f2	mundart	Wer hinkt denn mit dem Zurückbringe hinnerher?	wer=Alba Testmann
+mat-f2	diktat	ist das funkgerät von linus überfällig	ja=nein
+mat-f2	wenigdeutsch	Zu spät zurück, welche Sachen?	ding=Absperrbake
+mat-f6	kurz	letztes Mal Musterstadt?	ding=Absperrbake, Absperrband
+mat-f6	kurz	Vorwochenmaterial A-9001	ding=Absperrbake, Absperrband
+mat-f6	rede	Ich plane denselben Auftrag bei Kunde Eins nochmal, was hatten wir letzte Woche in Musterstadt an Material vorgesehen?	ding=Absperrbake, Absperrband
+mat-f6	rede	Nur als Anhaltspunkt: wie viele Baken waren am Montag der Vorwoche dort eingeplant?	zahl=4
+mat-f6	anders	Womit sind wir vergangene Woche am Güterbahnhof ausgekommen?	ding=Absperrbake, Absperrband
+mat-f6	anders	Wie viele Rollen Band standen beim vorigen Dienstag in Musterstadt auf dem Plan?	zahl=2
+mat-f6	mundart	Wos hamma beim letztn Moi fia Musterstadt braucht?	ding=Absperrbake, Absperrband
+mat-f6	mundart	War bi Kunde Drei letzte Week Material inplaant?	leer=ja
+mat-f6	diktat	was brauchte der letzte auftrag in musterstadt	ding=Absperrbake, Absperrband
+mat-f6	wenigdeutsch	Früher gleiche Arbeit, was mitnehmen?	ding=Absperrbake, Absperrband
+mat-f8	kurz	was ist kaputt	leer=ja
+mat-f8	kurz	etwas verloren gemeldet?	leer=ja
+mat-f8	rede	Ich will die Versicherung nicht umsonst anschreiben, ist irgendwas von unserem Material defekt?	leer=ja
+mat-f8	rede	Weil das Funkgerät so knapp ist, sag mir, ob eins davon hinüber ist.	ja=nein
+mat-f8	anders	Muss irgendetwas in die Reparatur?	leer=ja
+mat-f8	anders	Sind uns Baken abhandengekommen?	ja=nein
+mat-f8	mundart	Is bei uns wos hi ganga?	leer=ja
+mat-f8	mundart	Hammer ebbes verbummelt aus em Lager?	leer=ja
+mat-f8	diktat	wie viele teile sind defekt	zahl=0
+mat-f8	wenigdeutsch	Material kaputt, welches?	leer=ja
+mat-f16	kurz	Bedarf ohne Plan?	fehlt=ja
+mat-f16	kurz	ungeplante Aufträge, Material	fehlt=ja
+mat-f16	rede	Ich will nicht überrascht werden, welches Zeug brauchen wir für Aufträge, die noch gar nicht eingeplant sind?	fehlt=ja
+mat-f16	rede	Kunde Zwei hat neulich was Neues angedeutet, weißt du, welches Material dafür nötig wäre?	fehlt=ja
+mat-f16	anders	Was sollte ich für Arbeiten vorhalten, die noch keinen Termin im Kalender haben?	fehlt=ja
+mat-f16	anders	Wie viele Baken gehen für noch nicht disponierte Jobs drauf?	fehlt=ja
+mat-f16	mundart	Wos brauch ma fia de Aufträg, wo no ned im Plan steh?	fehlt=ja
+mat-f16	mundart	Wat för Material mööt wi för dat noch nich plaante Werk hebben?	fehlt=ja
+mat-f16	diktat	welches material brauchen aufträge die noch nicht im plan stehen	fehlt=ja
+mat-f16	wenigdeutsch	Neue Arbeit kein Plan, was brauchen?	fehlt=ja
+mat-f21	kurz	Regalplatz Absperrbake?	fehlt=ja
+mat-f21	kurz	wo lagert GSM-R	fehlt=ja
+mat-f21	rede	Ich bin neu hier unten und finde nichts, in welchem Regal liegt denn das Absperrband?	fehlt=ja
+mat-f21	rede	Damit der Azubi nicht alles durchwühlt: welches Fach haben die Funkgeräte?	fehlt=ja
+mat-f21	anders	An welcher Stelle im Lagerraum greife ich nach den Warnbaken?	fehlt=ja
+mat-f21	anders	Sag mir, in welcher Ecke unser Flatterband verstaut ist.	fehlt=ja
+mat-f21	mundart	Wo liegn denn de Bakn im Lager drin?	fehlt=ja
+mat-f21	mundart	In welem Gstell isch s Absperrband?	fehlt=ja
+mat-f21	diktat	wo liegt das material im lager	fehlt=ja
+mat-f21	wenigdeutsch	Band wo im Regal?	fehlt=ja
+mat-f22	kurz	Lagerwert gesamt?	fehlt=ja
+mat-f22	kurz	was kosten Baken	fehlt=ja
+mat-f22	rede	Der Steuerberater will zum Jahresende eine Zahl, was ist unser ganzes Lager eigentlich wert?	fehlt=ja
+mat-f22	rede	Falls mal was wegkommt, müsste ich wissen, was so ein GSM-R in Euro ausmacht.	fehlt=ja
+mat-f22	anders	Wie viel Geld steckt in dem Zeug, das unten herumliegt?	fehlt=ja
+mat-f22	anders	Kannst du mir den Gegenwert vom Absperrband in Euro nennen?	fehlt=ja
+mat-f22	mundart	Wos is des ganze Glump im Lager wert?	fehlt=ja
+mat-f22	mundart	Wat hebbt de Baken all tosamen för'n Weert?	fehlt=ja
+mat-f22	diktat	wie viel euro ist unser lagerbestand	fehlt=ja
+mat-f22	wenigdeutsch	Lager alles wie viel Euro?	fehlt=ja
+qm-f7	kurz	Stand DB-Erklärung?	fehlt=ja
+qm-f7	kurz	R1 bis R17	fehlt=ja
+qm-f7	rede	Die Bahn hat nachgehakt, wie weit sind wir eigentlich mit unserer DB-Erklärung?	fehlt=ja
+qm-f7	rede	Ich seh bei den ganzen Punkten nicht durch, ist R5 bei uns schon erfüllt?	fehlt=ja
+qm-f7	anders	Welche der siebzehn Anforderungen für die Bahn sind noch nicht abgehakt?	fehlt=ja
+qm-f7	anders	Haben wir die Selbstauskunft gegenüber der Deutschen Bahn schon unterschrieben?	fehlt=ja
+qm-f7	mundart	Wia schaugt's mit dera DB-Erklärung aus?	fehlt=ja
+qm-f7	mundart	Sin mer mit dem R17 schunn durch?	fehlt=ja
+qm-f7	diktat	wie steht die db erklärung	fehlt=ja
+qm-f7	wenigdeutsch	Bahn Papier R fertig?	fehlt=ja
+qm-f9	kurz	nächstes Audit wann	fehlt=ja
+qm-f9	kurz	Audittermin?	fehlt=ja
+qm-f9	rede	Ich will mir den Urlaub nicht auf den falschen Tag legen, wann kommt das nächste Audit?	fehlt=ja
+qm-f9	rede	Die Chefin fragt schon wieder, haben wir für die Prüfung im neuen Jahr ein Datum?	fehlt=ja
+qm-f9	anders	An welchem Tag schauen uns die Auditoren das nächste Mal auf die Finger?	fehlt=ja
+qm-f9	anders	Steht für Januar schon eine Zertifizierungsprüfung im Kalender?	fehlt=ja
+qm-f9	mundart	Wann kimmt denn da Auditor wieder?	fehlt=ja
+qm-f9	mundart	Wann is dann dat näxte Audit bei uns?	fehlt=ja
+qm-f9	diktat	wann ist das nächste audit	fehlt=ja
+qm-f9	wenigdeutsch	Prüfung Firma nächste, welcher Tag?	fehlt=ja
+qm-f11	kurz	wirkungslose Maßnahmen?	leer=ja
+qm-f11	kurz	was half nicht	leer=ja
+qm-f11	rede	Bevor wir nochmal dasselbe anordnen: hat sich irgendeine Maßnahme als Schuss in den Ofen erwiesen?	leer=ja
+qm-f11	rede	Linus hat doch zwei Sachen abzuarbeiten, wurde eine davon schon als unwirksam bewertet?	ja=nein
+qm-f11	anders	Welche Korrektur hat bei der Nachprüfung nichts gebracht?	leer=ja
+qm-f11	anders	Mussten wir irgendwo nachbessern, weil der erste Versuch verpufft ist?	leer=ja
+qm-f11	mundart	Wos hod ned gholfa von de Maßnahmen?	leer=ja
+qm-f11	mundart	Is bi Musterstadt de Maatregel dörchfullen?	ja=nein
+qm-f11	diktat	welche maßnahme hat nicht gewirkt	leer=ja
+qm-f11	wenigdeutsch	Maßnahme nicht gut, welche?	leer=ja
+qm-f13	kurz	Auditergebnis?	leer=ja
+qm-f13	kurz	Funde aus Audits	leer=ja
+qm-f13	rede	Ich stelle gerade die Jahresmappe zusammen, was ist bei den Audits an Abweichungen rausgekommen?	leer=ja
+qm-f13	rede	Weil Testdorf so oft auftaucht, stammt irgendeine der Sachen dort aus einem Audit?	ja=nein
+qm-f13	anders	Haben die Auditoren uns etwas ins Stammbuch geschrieben?	leer=ja
+qm-f13	anders	Wie viele unserer Beanstandungen gehen auf eine Zertifizierungsprüfung zurück?	zahl=0
+qm-f13	mundart	Wos is beim Audit rauskemma?	leer=ja
+qm-f13	mundart	Hät s Audit öppis ergä?	leer=ja
+qm-f13	diktat	was hat das audit ergeben	leer=ja
+qm-f13	wenigdeutsch	Audit Fehler gefunden, welche?	leer=ja
+qm-f15	kurz	fehlende Kontrollen?	fehlt=ja
+qm-f15	kurz	Kontrollrückstand wo	fehlt=ja
+qm-f15	rede	Ich hab den Eindruck, wir schauen manche Baustellen nie an, wo fehlt denn eine Kontrolle?	fehlt=ja
+qm-f15	rede	Für die Planung nächste Woche, welche Baustellenbegehungen sind noch nicht gemacht worden?	fehlt=ja
+qm-f15	anders	Wo war schon viel zu lange keiner mehr zum Nachsehen?	fehlt=ja
+qm-f15	anders	Ist Modellingen diesen Monat bereits überprüft worden?	fehlt=ja
+qm-f15	mundart	Wo hätt ma no kontrolliern soin?	fehlt=ja
+qm-f15	mundart	Welche Kontrolle sin dann noch ze mache?	fehlt=ja
+qm-f15	diktat	welche kontrollen fehlen noch	fehlt=ja
+qm-f15	wenigdeutsch	Baustelle nicht geprüft, welche?	fehlt=ja
