@@ -318,11 +318,11 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
   }
 
   // 4 · les retours. Freigeben n'est possible que si la personne porte encore cette quantité sur cette Baustelle : la même porte que
-  //     material/repository.js#rueckgabeEntscheiden (« bereits zurückgebucht … bitte ablehnen »). On ne ferme que ce qui est sûr.
+  //     material/repository.js#rueckgabeEntscheiden (« bereits zurückgebucht … bitte ablehnen ») ; une sortie sans numéro se reconnaît au nom, comme là-bas. On ne ferme que ce qui est sûr.
   const nochBei = (r) => {
     const m = menge(r.menge), s = stand.get(txt(r.artikelId)); if (m == null || !s || !BW) return null;
     const ort = s.je.get(norm(r.baustelle)), da = ort ? ort.menge : 0, id = txt(r.maId), name = norm(r.maName); if (!id && !name) return da >= m;
-    const eigen = BW.filter((b) => b.typ === "ausgabe" && !b.storniert && !b.fehlgeschlagen && txt(b.artikelId) === txt(r.artikelId) && norm(b.baustelle) === norm(r.baustelle) && (id ? txt(b.empfaengerId) === id : norm(b.empfaenger) === name)).reduce((n, b) => n + (menge(b.menge) || 0), 0);
+    const eigen = BW.filter((b) => b.typ === "ausgabe" && !b.storniert && !b.fehlgeschlagen && txt(b.artikelId) === txt(r.artikelId) && norm(b.baustelle) === norm(r.baustelle) && ((id && txt(b.empfaengerId) === id) || (name && (!id || !txt(b.empfaengerId)) && norm(b.empfaenger) === name))).reduce((n, b) => n + (menge(b.menge) || 0), 0);
     return Math.min(da, eigen) >= m;
   };
   for (const r of liste(RG)) {

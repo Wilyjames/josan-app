@@ -30,7 +30,7 @@ const paare = (l) => (Array.isArray(l) ? l : []).filter((x) => Array.isArray(x) 
 function ergebnisRein(r, dinge) {
   const da = new Set(ids(dinge)), getan = [...new Set((Array.isArray(r && r.getan) ? r.getan : []).map(String))].filter((x) => da.has(x)), nicht = paare(r && r.nicht).filter(([d]) => da.has(d) && !getan.includes(d));
   for (const d of da) if (!getan.includes(d) && !nicht.some(([x]) => x === d)) nicht.push([d, "Nicht geändert."]);   // une chose dont la porte ne dit rien n'est jamais comptée comme faite
-  return { ok: getan.length > 0, getan, nicht, text: rein(r && r.text) || (getan.length ? `Geschrieben, ${uhr()}` : (nicht[0] || [])[1] || "Nichts geändert."), namen: (Array.isArray(r && r.namen) ? r.namen : []).map(txt).filter(Boolean), hinweis: ohneKlammer(r && r.hinweis), ...(r && r.neu === true ? { neu: true } : {}), zurueck: (getan.length && r && r.zurueck && r.zurueck.porte && r.zurueck) || null, ...(r && r.oeffnen && txt(r.oeffnen.view) && txt(r.oeffnen.text) ? { oeffnen: r.oeffnen } : {}) };
+  return { ok: getan.length > 0, getan, nicht, text: rein(r && r.text) || (getan.length ? `Geschrieben, ${uhr()}` : (nicht[0] || [])[1] || "Nichts geändert."), namen: (Array.isArray(r && r.namen) ? r.namen : []).map(txt).filter(Boolean), hinweis: ohneKlammer(r && r.hinweis), ...(r && r.neu === true ? { neu: true } : {}), ...(r && r.rest === true ? { rest: true } : {}), zurueck: (getan.length && r && r.zurueck && r.zurueck.porte && r.zurueck) || null, ...(r && r.oeffnen && txt(r.oeffnen.view) && txt(r.oeffnen.text) ? { oeffnen: r.oeffnen } : {}) };
 }
 const wort = (e) => { const t = txt(e && e.message); return !t || /fetch|network|timeout/iu.test(t) ? "Keine Verbindung. Ob es geschrieben ist, steht nach dem Neuladen hier." : t; };
 /** Gelöst : die neue Messung geht in Sekunden an den gemeinsamen Zustand, sonst steht die gelöste Sache noch eine Minute im Band und in der Liste. */
@@ -45,9 +45,9 @@ const LAEUFT = new Set();
 const mitWorten = (r, dinge, l, eingabe, wer, tuer) => ({ ...r, worte: Object.fromEntries(dinge.filter((d) => r.getan.includes(d.id)).map((d) => [d.id, txt((tuer || {})[d.id]) || wortDanach(l, d, { eingabe, wer })]).filter(([, w]) => w)) });
 /** Der Knopf stand noch da, aber es gibt den Weg nicht mehr : das Recht ist nur schuld, wenn es wirklich fehlt (FONCTIONS-1, 25.12.). */
 const keinWeg = (id, wer) => { const l = alleLoesungen().find((x) => x.id === id); return l && darf(l, wer) ? "Das hat sich inzwischen geändert, dieser Weg geht nicht mehr. Es wurde nichts geändert." : "Dein Profil darf das nicht schreiben. Gib es als Aufgabe weiter."; };
-/** V7 : die Sache ist gelöst, dann geht auch die Aufgabe zu, die nur darum gebeten hat (relais.js). Fällt das aus, bleibt die Lösung stehen. */
+/** V7 : die Sache ist gelöst, dann geht auch die Aufgabe zu, die nur darum gebeten hat (relais.js). Fällt das aus, bleibt die Lösung stehen. `rest` : nur ein Teil ist gelöst, die Aufgabe bleibt offen. */
 async function mitAufgabe(r, l, ursache, dinge, wer) {
-  if (!r.getan.length || !dossierAn() || !loestWirklich(l.porte, l.id)) return r; const f = (await tueren()).relaisSchliessen, da = new Set(r.getan); if (typeof f !== "function") return r;
+  if (!r.getan.length || r.rest || !dossierAn() || !loestWirklich(l.porte, l.id)) return r; const f = (await tueren()).relaisSchliessen, da = new Set(r.getan); if (typeof f !== "function") return r;
   try { const x = await f({ geloest: relaisVon(ursache, dinge.filter((d) => da.has(d.id))), davor: r.zurueck }, wer); return x ? { ...r, zurueck: x.zurueck, hinweis: [r.hinweis, x.hinweis].filter(Boolean).join(" ") } : r; } catch (e) { console.warn("[zwilling-loesen] Relais", e && e.message); return r; }
 }
 /** L'appui. → { ok, getan, nicht, text, namen, worte: { [ding.id]: mot }, zurueck: { porte, args } | null } ; `zurueck` reste dans l'app. */

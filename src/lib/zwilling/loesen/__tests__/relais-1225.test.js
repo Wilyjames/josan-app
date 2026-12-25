@@ -65,6 +65,16 @@ describe("V7 · beim Dienst", () => {
     const r = await ausfuehren({ ursache: "beleg", loesung: "aufgabe-beleg", dinge: [{ id: "anfrage:a1", name: "Beleg A" }], wer: CHEF }); if (r.ok) expect(sachenVon(gesehen).map((x) => x.id)).toEqual(["anfrage:a1"]); else expect(r.text).toBeTruthy(); expect(r.ok).toBe(true); expect(los).toEqual([]);
   });
 });
+describe("V7 · ein Rest bleibt, und wer nicht weiterkommt, sagt es", () => {
+  it("löst der Druck nur einen Teil, bleibt die Aufgabe offen", async () => {
+    for (const rest of [false, true]) { const d = { id: "bett:u1:Bett 1", name: "Bett 1" }, zu = []; tuerenSetzen({ wfWohntNoch: async ({ dinge }) => ({ getan: dinge, nicht: [], ...(rest ? { rest: true, hinweis: "Noch 9 Personen." } : {}) }), relaisSchliessen: async (a) => { zu.push(a.geloest.map((x) => x.id)); return null; } });
+      const r = await ausfuehren({ ursache: "aufenthalt", loesung: "aufenthalt-ja", dinge: [d], wer: { ...CHEF, drole: "chefin" } }); expect(r.ok, r.text).toBe(true); expect(zu).toEqual(rest ? [] : [["bett:u1:Bett 1"]]); }
+  });
+  it("die Glocke nennt die Abteilung beim Namen ; blockiert hat ihre eigene, mit dem Grund", async () => {
+    const { aufgabeRueckmeldungNotif: G } = await import("../../../../modules/notifications/ereignisse.js"), a = { aufgabeId: "t1", titel: "Führerschein", rolle: "qm" }, fertig = G("chefin", a), halt = G("chefin", { ...a, blockiert: "Der Schein kommt im Januar" });
+    expect(fertig.text).not.toMatch(/Abteilung|\(qm\)/u); expect(fertig.id).toBe("aufgabe:t1:rueckmeldung"); expect(halt).toMatchObject({ id: "aufgabe:t1:blockiert", titel: "Eine Aufgabe geht nicht weiter", an: "dispo:chefin" }); expect(halt.text).toMatch(/^„Führerschein“ geht nicht weiter \(.+\)\. Grund: Der Schein kommt im Januar$/u);
+  });
+});
 describe("V7 · Meine Aufgaben", () => {
   it("die Frist und wer sie gegeben hat stehen in Worten da, nie die Adresse des Fadens", async () => {
     const { createElement } = await import("react"), { renderToStaticMarkup } = await import("react-dom/server"), { default: Panel } = await import("../../../../modules/todo/components/AufgabePanel.jsx");
