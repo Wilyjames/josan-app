@@ -88,7 +88,7 @@ describe("das Feld am Fuß", () => {
 describe("AssistentFrage", () => {
   const q = readFileSync("src/modules/assistent/components/AssistentFrage.jsx", "utf8"), css = readFileSync("src/modules/assistent/antwortRuhig/ruhig.css", "utf8");
   it("AUS bleibt die Antwort von gestern im Code ; AN höchstens drei Beispiele, weg nach der ersten Frage", () => {
-    expect(q).toContain(": <AntwortPremium Standard={Antwort}"); expect(q).toContain("slice(0, ruhig ? 3 : undefined)"); expect(q).toContain("!faden.some((x) => !x.briefing)");
+    expect(q).toContain(": <AntwortPremium Standard={Antwort}"); expect(q).toContain("slice(0, ruhig ? 3 : undefined)"); expect(q).toContain("!faden.some((x) => !x.briefing || x.beginnt)");
   });
   it("720 px, 12 px, 28 px ; kein :has(), kein !important", () => { expect(css).toContain("--jr-spalte:45rem"); expect(css).toContain("margin:.75rem 0 0;color"); expect(css).toContain("margin:0 0 1.75rem"); expect(css.replace(/\/\*[\s\S]*?\*\//g, "")).not.toMatch(/:has\(|!important/); });
 });

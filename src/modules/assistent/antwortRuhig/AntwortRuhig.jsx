@@ -84,7 +84,7 @@ export default function AntwortRuhig({ eintrag, zeit = "", laeuft, spricht, kann
   const [quelle, setQuelle] = useState(false), [kopiert, setKopiert] = useState(null), uhr = useRef(0);
   useEffect(() => () => clearTimeout(uhr.current), []);
   const { f } = eintrag, g = gliedern(f), wartet = !!(eintrag.denkt || f.wartet), annahme = angenommen(eintrag), loest = !g.rueckfrage && !!f.loesen && loestAn();
-  const gesten = (f.gesten || []).filter((x) => !(f.loesen && loestAn() && x.art === "auftrag")), vorschlaege = loest ? [] : f.vorschlaege || [];
+  const gesten = (f.gesten || []).filter((x) => !(f.loesen && loestAn() && x.art === "auftrag")), vorschlaege = loest && !f.fertig ? [] : f.vorschlaege || [];
   const quellen = [...new Set([g.kopf && g.kopf.quelleText, ...g.bloecke.flatMap((b) => b.quellen)].filter(Boolean))], ansicht = f.herkunft && f.herkunft.ansicht && typeof gehZu === "function" ? f.herkunft.ansicht : null;
   const hatVerstanden = !!(verstanden && eintrag.e && Array.isArray(eintrag.e.verstanden) && eintrag.e.verstanden.length), hatQuelle = !!(quellen.length || f.herkunft || hatVerstanden);
   const bloecke = geordnet(g.bloecke), { inZeile, unten } = verteilen(gesten, bloecke.flatMap(zeilenVon));

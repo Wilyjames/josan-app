@@ -19,7 +19,7 @@ const an = () => { try { return schalterAn(LOEST_SCHALTER) === true; } catch { r
 export function loesenFuer(id, antwort, wer) {
   const ursache = FRAGE_URSACHE[id]; if (!ursache || !wer || !wer.drole || !antwort || antwort.gemessen === false || !an()) return null;
   const dinge = dingeRein((antwort.zeilen || []).map((z) => z && z.ding).filter(Boolean)); if (!dinge.length) return null;
-  let l; try { l = loesungenFuer(ursache, dinge, wer); } catch { return null; } if (!l.length || l.every((x) => x.loesung.aufgabe)) return null;
+  let l; try { l = loesungenFuer(ursache, dinge, wer); } catch { return null; } if (!l.length || l.every((x) => x.loesung.aufgabe && !x.loesung.haupt)) return null;
   const k = knopfVon(l[0]), frei = !k.eingabe && !k.bestaetigen && !NUR_TIPPEN.has(k.id); const mehr = (antwort.zeilen || []).some((z) => z && /^… und \d+ weitere/u.test(z.text || ""));   // la liste est coupée : l'appui n'agit que sur ce qui se voit, et la question le dit
   return { ursache, dinge, ...(mehr ? { nurGezeigt: true } : {}), ...(NUR_TIPPEN.has(k.id) ? { tippen: true } : {}), haupt: frei ? { id: k.id, knopf: k.knopf, wirkung: k.wirkung } : null };
 }

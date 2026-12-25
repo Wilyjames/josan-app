@@ -355,6 +355,8 @@ function leseUnterkunft(p, welt) {
   const uk = unterkuenfte(welt);
   if (!uk) return nichtGemessen(T, ziel);
   const heute = heuteVon(welt);
+  const satzFlach = flach(p.text), haus = uk.find((u) => txt(u.name).length > 3 && satzFlach.includes(flach(u.name)));   // MA-1 25.12 : « Pension Probe » ist das Haus, nicht Frau Probe
+  if (haus) { const b = bettenListe(haus).length, k = belegungAm(haus, heute).length; return antwort(`${txt(haus.name)}: heute ${k} von ${b} Betten belegt, ${Math.max(0, b - k)} frei.`, [], { ziel }); }
   const person = personImText(p, welt);
   if (person) {
     const r = maUnterkunftAm(uk, txt(person.id), heute) || maUnterkunftAm(uk, txt(person.name), heute);
