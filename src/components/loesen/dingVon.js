@@ -53,6 +53,7 @@ export const REGEL = Object.freeze({
   lohn_ist_abweichung: { ursache: "stunden", ding: kompass("lohn_ist_abweichung") }, stunden_ohne_lv: { ursache: "projekt", ding: kompass("stunden_ohne_lv") },
   nk_bewertung_offen: { ursache: "abweichung", ding: kompass("nk_bewertung_offen") }, bg_anzeige_frist: { ursache: "unfall", ding: kompass("bg_anzeige_frist") },
   traeger_ohne_recht: { ursache: "recht", ding: kompass("traeger_ohne_recht") },
+  aufgabe_ueberfaellig: { ursache: "ablauf", ding: alsId("aufgabe") }, aufgabe_blockiert: { ursache: "ablauf", ding: alsId("aufgabe") },   // A1 25.12 : u-vorgang.js
 });
 /** Fälle, die nur die Rechnung des Zwillings kennt, und die Sachen, die jeder Fall mitbringt. */
 const FALL = Object.freeze({
