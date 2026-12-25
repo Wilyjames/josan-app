@@ -44,3 +44,7 @@ Lösch den Tankbeleg von Cleo Musterfeld
 Lösch die Kosten nicht
 Was kostet der Bohrer
 Welche Maßnahme ist offen
+Der Zeitbefund von Cleo Musterfeld ist erledigt
+Leg einen neuen Befund für Musterstadt Gbf an: Zu viele Fahrten
+Welcher Befund ist offen
+Musterstadt Kontrolle nicht gut, Feuer Löscher alt, neu Befund

@@ -40,7 +40,7 @@ export function szenario(q) {
 }
 function lexoffice(q, w) {
   const re = w.rn ? `Rechnung ${w.rn}` : "Rechnung"; if (w.L) return null;
-  if (/mahn(?:ung|e|en|st)?(?!\p{L})|mahnschreiben/iu.test(q) && (w.rn || /rechnung|kunden?/iu.test(q)) && /(?:schick|send|schreib|mach|erstell|mahn|raus)/iu.test(q) && !/aufgabe|einsatzleitung|teamleit/iu.test(q)) return { id: "re_mahnung", satz: `Schreib die Mahnung für die ${re}` };
+  if (/mahn(?:ung|e|en|st)?(?!\p{L})/iu.test(q) && (w.rn || /rechnung|kunden?/iu.test(q)) && /(?:^|\s)(?:schick|send|schreib|mach|erstell|mahn|raus)\p{L}*/iu.test(q) && !/mahnschreiben/iu.test(q) && !/aufgabe|einsatzleitung|teamleit/iu.test(q)) return { id: "re_mahnung", satz: `Schreib die Mahnung für die ${re}` };
   if (/rechnung/iu.test(q) && w.rn && /pdf|beleg|datei|original/iu.test(q) && /(?:öffne|zeig|lad|hol|gib|druck|brauch)/iu.test(q)) return { id: "re_pdf", f: { kopf: `Das PDF der ${re} liegt in Lexoffice. In der App stehen Betrag, Tag und Baustelle.`, chips: [{ text: "Ist sie bezahlt?", frage: `Ist die ${re} bezahlt?` }] } };
   return null;
 }

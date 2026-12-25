@@ -15,6 +15,7 @@ export const PROJEKT_WIDERRUF = Object.freeze({
   rechnungBezahlt: { porte: "rechnungBezahltWeg", text: "Den Zahlungseingang wieder wegnehmen" },
   wirtMassnahmeNeu: { porte: "wirtMassnahmeNeuZurueck", text: "Den Vorschlag wieder ablehnen" }, wirtMassnahmeStand: { porte: "wirtMassnahmeStandZurueck", text: "Den Stand der Maßnahme zurücksetzen" },
   wirtRegel: { porte: "wirtRegelZurueck", text: "Die Regel wieder wie vorher stellen" }, wirtRegelStandard: { porte: "wirtRegelStandardZurueck", text: "Die eigenen Regeln wieder einsetzen" },
+  befundZurueckziehen: { porte: "befundZurueckziehenZurueck", text: "Den Befund wieder öffnen" }, befundOeffnen: { porte: "befundOeffnenZurueck", text: "Den Befund wieder schließen" },
   kostenPositionWeg: { porte: "kostenPositionWegZurueck", text: "Die Kosten zurückholen" }, kostenPositionWieder: { porte: "kostenPositionWiederZurueck", text: "Die Kosten wieder löschen" },
   tankZuordnungFrei: { porte: "tankZuordnungFreiZurueck", text: "Den Tankbeleg wieder von der Baustelle nehmen" }, tankZuordnungLos: { porte: "tankZuordnungLosZurueck", text: "Den Tankbeleg wieder der Baustelle zuordnen" },
   lnAusnahme: { porte: "lnAusnahmeWeg", text: "Die Ausnahme wieder wegnehmen" },
