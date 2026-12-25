@@ -185,7 +185,7 @@ export function mitSummeOhneTag(z) {
   return rest ? { ...z, kostenJeTag: { ...z.kostenJeTag, "": (ct(z.kostenJeTag[""]) + rest) / 100 } } : z;
 }
 
-export function wirtschaftBefund({ zeilen = [], einsaetze = [], heute = "", von = "", bis = "", ohneLohn = false } = {}) {
+export function wirtschaftBefund({ zeilen = [], einsaetze = [], heute = "", von = "", bis = "", ohneLohn = false, zeitWort = "im gewählten Zeitraum" } = {}) {
   const ende = bis && bis < heute ? bis : heute, stand = ende < heute ? `bis ${kurz(ende)}` : "bis heute";   // le tableau de la Rentabilität dit « mit Plan » : deux montants, deux noms
   const { mess, plan } = einsatzTage(einsaetze, { von, bis: ende, heute });
   let minus = 0, gemGewinn = 0, progGewinn = 0; const ohneX = ohneAus(ohneLohn ? (zeilen || []).map((z) => (z && z.ohne ? { ...z, ohne: z.ohne.filter((k) => k !== "lohn") } : z)) : zeilen), ohne = ohneText(ohneX), mitOhne = (s) => (ohne ? `${s}, ${ohne}` : s);   // 24.12. : eine nicht gelesene Kostenquelle ist keine 0
@@ -221,8 +221,8 @@ export function wirtschaftBefund({ zeilen = [], einsaetze = [], heute = "", von 
   return wirtschaftBefund1215({
     titel: minus ? `${minus} Baustelle${minus === 1 ? "" : "n"} laut Prognose im Minus` : !progGewinn && zahlenUngewiss() ? "Prognose der nächsten 8 Wochen: noch nicht vollständig gelesen" : `Prognose der nächsten 8 Wochen: ${mitOhne(`${eur0(progGewinn)} Gewinn`)}`,
     ruhig: !rows.length,
-    ruhigText: "Keine Baustelle mit Aktivität im gewählten Zeitraum",
-    sub: `Gemessen im gewählten Zeitraum ${stand}, ohne die Schichten danach und ohne Kosten, die zu keiner Baustelle gehören. Prognose aus Erlös und Kosten je gemessenem Einsatztag × den geplanten Einsatztagen der nächsten 8 Wochen.${ohneLohn ? " Ohne Lohnkosten — dieses Profil sieht sie nicht." : ""}${ohne ? ` Gerechnet ${ohne}: ${fehltWeil(ohneX)}.` : ""}`,
+    ruhigText: `Keine Baustelle mit Aktivität ${zeitWort}`,
+    sub: `Gemessen ${zeitWort} ${stand}, ohne die Schichten danach und ohne Kosten, die zu keiner Baustelle gehören. Prognose aus Erlös und Kosten je gemessenem Einsatztag × den geplanten Einsatztagen der nächsten 8 Wochen.${ohneLohn ? " Ohne Lohnkosten — dieses Profil sieht sie nicht." : ""}${ohne ? ` Gerechnet ${ohne}: ${fehltWeil(ohneX)}.` : ""}`,
     zahlen: [
       { n: eur0(gemGewinn), text: mitOhne(`Gewinn ${stand}${mitErloes && mitErloes < rows.length ? `, nur ${mitErloes} von ${rows.length} Baustellen mit Erlös` : ""}`), ton: gemGewinn < 0 ? "rot" : "info" },
       { n: eur0(progGewinn), text: mitOhne("Prognose 8 Wochen"), ton: progGewinn < 0 ? "rot" : "info" },

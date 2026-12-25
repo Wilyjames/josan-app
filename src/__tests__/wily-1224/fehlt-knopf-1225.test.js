@@ -1,9 +1,10 @@
 // S5 25.12.2026 — was auf einer Karte fehlt, steht als Knopf da : der ganze Satz mit dem Wert, vorher gelesen.
 import { describe, it, expect } from "vitest";
-import { fehlArt, fehltKnoepfe, einmalLesen, kandidaten, istWert, wertAufKarte } from "../../modules/assistent/fehltKnopf1225.js";
+import { fehlArt, fehltKnoepfe, einmalLesen, kandidaten, istAngabe, istWert, wertAufKarte } from "../../modules/assistent/fehltKnopf1225.js";
 const jetzt = new Date("2026-12-25T10:00:00Z");
 const karte = (text, zeilen = [], titel = "T") => ({ titel, blockiert: true, auftrag: { schritte: [] }, entwurf: { zeilen }, pruefungen: [{ art: "halt", stand: "verweigert", text }] });
 const gut = (titel = "T") => ({ titel, blockiert: false, auftrag: { schritte: [{}] }, entwurf: { zeilen: [] }, pruefungen: [] });
+const angabeSatz = (q, b, satz, x) => wertAufKarte(b, satz, q, { ...x, angabe: true, kurz: false });   // eine Tür für beides
 describe("fehltKnopf1225", () => {
   it("liest, was fehlt", () => {
     for (const [t, a] of [["An welchem Tag? Zum Beispiel: x", "tag"], ["Von wann bis wann? Zum Beispiel: Beantrage Urlaub", "zeitraum"], ["Von wann bis wann hast du gearbeitet? Zum Beispiel: Melde", "uhrzeit"], ["Welche Rechnung? Sie muss", "liste"], ["Für wen? Zum Beispiel: Genehmige", "person"], ["Wie viel brauchst du?", "betrag"], ["Mit wem möchtest du tauschen?", "mitWem"], ["Welcher Tag ist falsch?", "tagVorbei"], ["Wily braucht den Zeitraum.", "zeitraum"], ["Auf welche Baustelle? Es fehlt der Name des Kastens.", "ort"], ["Dieser Tag kommt erst noch.", null]]) expect([t, fehlArt(t)]).toEqual([t, a]);
@@ -32,6 +33,31 @@ describe("fehltKnopf1225", () => {
     expect(await fehltKnoepfe({ ...b, pruefungen: [{ ...b.pruefungen[0], fertig: true }] }, "x", { lies, jetzt })).toEqual([]);
   });
   it("jede Quelle einmal", async () => { let n = 0; const q = einmalLesen({ a: async (x) => { n += 1; return x; } }); await q.a(1); await q.a(1); await q.a(2); expect(n).toBe(2); });
+
+  // ---- A5 25.12 : ein Platzwort im Satz, Karten ohne Auftrag, und die getippte Antwort
+  it("« eine Person » im Satz der App macht dem Namen Platz ; ohne Auftrag stehen die Namen auch da", async () => {
+    const welt = { data: { stammdaten: { mitarbeiter: [{ name: "Max Muster" }, { name: "Eva Beispiel" }] } } }, lies = async (s) => (/^(?:Frag|Beende die Unterkunft von) (?:Max Muster|Eva Beispiel)(?: nach ihrer Verfügbarkeit)?$/u.test(s) ? gut() : karte("Es fehlt ein Name."));
+    expect((await fehltKnoepfe({ titel: "T", fehlt: ["person"] }, "Frag eine Person nach ihrer Verfügbarkeit.", { lies, welt, jetzt })).map((x) => x.frage)).toEqual(["Frag Max Muster nach ihrer Verfügbarkeit", "Frag Eva Beispiel nach ihrer Verfügbarkeit"]);
+    expect((await fehltKnoepfe(karte("Wily braucht die Person und den Tag."), "Beende die Unterkunft einer Person.", { lies, welt, jetzt })).map((x) => x.frage)[0]).toBe("Beende die Unterkunft von Max Muster");
+  });
+  it("steht die Person schon auf der Karte, wird nach dem Tag gefragt, auch wenn der Satz der Karte beide nennt", async () => {
+    const b = karte("Wily braucht die Person und den Tag.", [["Person", "Max Muster"], ["Auszug am", "fehlt"]]);
+    expect((await fehltKnoepfe(b, "Beende die Unterkunft von Max Muster", { jetzt, lies: async (s) => (/heute|morgen/u.test(s) ? gut() : b) })).map((x) => x.text)).toEqual(["Heute", "Morgen"]);
+  });
+  it("die getippte Antwort gehört auf die Karte ; Frage, Auftrag, Notfall, Ja und Nein nie", () => {
+    const x = { stand: "offen", befehl: karte("Wily braucht, wofür der Nachtrag ist, und den Betrag.") };
+    for (const q of ["zusätzliche nachtschicht 1200 euro", "erste hilfe", "linus tannreich", "10 helme bis 12.1."]) expect(istAngabe(q, x), q).toBe(true);
+    for (const q of ["ja", "nein", "danke", "stopp", "mach das rückgängig", "lies mir das vor", "wie viele leute arbeiten morgen", "wer ist krank?", "mein kollege blutet am kopf", "nein, am freitag"]) expect(istAngabe(q, x), q).toBe(false);
+    expect(istAngabe("plane alba ein", x, { ordre: () => true })).toBe(false); expect(istAngabe("erste hilfe", { ...x, stand: "lauf" })).toBe(false); expect(istAngabe("erste hilfe", { stand: "offen", befehl: gut() })).toBe(false);
+    expect(istAngabe("erste hilfe", { stand: "offen", befehl: karte("Diese Person ist in dieser Zeit abwesend.") })).toBe(false);
+  });
+  it("die Antwort wird vorher gelesen : das Datum behält seinen Punkt, eine nackte Zahl wird ein Betrag, und ohne Fortschritt bleibt alles", async () => {
+    const b = karte("Wily braucht den Betrag und den Beginn.", [["Neuer Stundensatz", "fehlt"], ["Gilt ab", "fehlt"]]), mit = (z) => ({ ...gut(), entwurf: { zeilen: z } });
+    expect(await angabeSatz("17,50 ab januar", b, "Trag den Stundensatz von Max ein", { lies: async (s) => (/^Trag den Stundensatz von Max ein 17,50 € ab januar$/u.test(s) ? mit([["Neuer Stundensatz", "17,50 €"], ["Gilt ab", "01.01.2027"]]) : b) })).toBe("Trag den Stundensatz von Max ein 17,50 € ab januar");
+    const c = karte("Wily braucht das Material und einen Tag.", [["Gebraucht", "fehlt"]]);
+    expect(await angabeSatz("10 helme bis 12.1.", c, "Lege den Bedarf für Hanau an.", { lies: async (s) => (s.endsWith("12.1.") && s.includes(": ") ? mit([["Gebraucht", "10 helme"]]) : c) })).toBe("Lege den Bedarf für Hanau an: 10 helme bis 12.1.");
+    expect(await angabeSatz("wetter in kassel", b, "Trag den Stundensatz von Max ein", { lies: async () => b })).toBe(null);
+  });
   it("« Welche Woche? » : diese, letzte, nächste", async () => {
     const b = karte("Welche Woche? Zum Beispiel: KW 52"), lies = async (x) => (/KW 5[1-3]$/u.test(x) ? gut() : b); expect((await fehltKnoepfe(b, "Ordne den Scan der Baustelle Testdorf BÜ zu", { lies, jetzt })).map((x) => x.text)).toEqual(["Diese Woche, KW 52", "Letzte Woche, KW 51", "Nächste Woche, KW 53"]);
   });
@@ -46,6 +72,12 @@ describe("fehltKnopf1225", () => {
     const fertig = (kw) => ({ titel: "Scan zuordnen", auftrag: { id: "x" }, entwurf: { zeilen: [["Zeitraum", kw === 52 ? "21.12.2026 bis 27.12.2026" : `KW-${kw}`]] } }), lies = async (x) => fertig(Number((/KW (\d+)$/u.exec(x) || [])[1] || 52)), satz = "Ordne einen Scan der Baustelle Musterstadt Gbf zu", taub = async () => fertig(52);
     expect(await wertAufKarte(fertig(52), satz, "KW 52", { lies })).toBe(`${satz} in KW 52`); expect(await wertAufKarte(fertig(52), satz, "KW 51", { lies })).toBe(`${satz} in KW 51`);
     expect(await wertAufKarte(fertig(52), satz, "KW 51", { lies: taub })).toBe(null); expect(await wertAufKarte(fertig(52), satz, "Enno Sandmark", { lies })).toBe(null); expect(await wertAufKarte(fertig(52), satz, "wetter morgen", { lies })).toBe(null);
+  });
+  it("ein Tag oder Monat macht dieselbe Karte neu, auch wenn sie noch etwas aufhält ; der Wert steht vor dem letzten Wort", async () => {
+    const lohn = (m) => ({ titel: "Lohn freigeben", blockiert: true, auftrag: null, entwurf: { zeilen: [["Monat", m]] }, pruefungen: [{ art: "halt", stand: "verweigert", text: "Nicht freigegeben. Gesa Platzhalter: Schicht ohne Stundensatz (16×)" }] });
+    const lies = async (s) => (/frei$/u.test(s) ? lohn(/dezember/iu.test(s) ? "Dezember 2026" : "November 2026") : null);
+    expect(await wertAufKarte(lohn("November 2026"), "Gib den Lohn von Gesa Platzhalter frei", "dezember", { lies })).toMatch(/dezember frei$/u);
+    expect(await wertAufKarte(lohn("November 2026"), "Gib den Lohn von Gesa Platzhalter frei", "blau", { lies })).toBe(null);
   });
 });
 describe("eine neue Frage füllt nie die offene Karte (S1 25.12)", () => {

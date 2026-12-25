@@ -1,5 +1,6 @@
 // S5, 25.12.2026 (Auftrag von COORD) — DIE WERTE EINES SATZES : WER, WANN, WO, WIE VIEL, WARUM. Ein einziger Leser für alle Aufträge ; er kennt keinen Auftrag, nur Werte.
 // Die Tafel (auftragTafel1225.js) sagt, welcher Auftrag welche Werte braucht. Was nicht gesagt ist, bleibt leer : hier wird nichts erfunden. PUR.
+import { wochenWort } from "../../../lib/assistent/wochenWort1225.js";
 import { txt, klein, maVon, orteImSatz, tagLesen } from "../handelnBueroHilfe.js"; import { berlinTag, berlinTagPlus } from "../../../lib/dates.js";
 import { schriftdeutsch, zahlwort } from "./klartextWorte.js"; import { genannte } from "./kartenWache.js"; import { selbstKorrektur } from "./selbstKorrektur.js"; import { euroGesagt } from "../../../lib/format.js";
 
@@ -11,7 +12,7 @@ const NOCH = [["stunn|stund", "stunde"], ["halb(?=\\s+(?:stunde|stunn)(?!\\p{L})
 /** « 01.11. bis 30.11.2026 » : das Jahr des Endes gilt auch für den Anfang (« 28.12. bis 03.01.2027 » : das Jahr davor). */
 const spanneKlar = (s) => s.replace(/(^|[^\d.])(\d{1,2})\.\s?(\d{1,2})\.(\s*(?:bis|–|-)\s*(?:zum\s+)?)(\d{1,2})\.\s?(\d{1,2})\.\s?(20\d\d)(?!\d)/giu, (_, v, t, m, z, t2, m2, j) => `${v}${t}.${m}.${+m * 100 + +t > +m2 * 100 + +t2 ? +j - 1 : j}${z}${t2}.${m2}.${j}`);
 export function gesprochenKlar(roh) {
-  let s = NOCH.reduce((x, [re, z]) => x.replace(re, z), spanneKlar(txt(roh))).replace(/hondert/giu, "hundert").replace(/muschter/giu, "muster").replace(/(\p{L}{4,}(?:haus|ing|heim))e(?!\p{L})/giu, "$1en").replace(/(kasten|klein)\s+wagen/giu, "$1wagen").replace(/\bhundert\s+((?:ein|zwei|drei|vier|fünf|sechs|sieben|acht|neun)s?)(?=$|[\s,.])/giu, "hundert$1").replace(/\bsie\s+ben\b/giu, "sieben").replace(/\ba\s?d\s?blue\b/giu, "AdBlue");
+  let s = NOCH.reduce((x, [re, z]) => x.replace(re, z), wochenWort(spanneKlar(txt(roh)))).replace(/hondert/giu, "hundert").replace(/muschter/giu, "muster").replace(/(\p{L}{4,}(?:haus|ing|heim))e(?!\p{L})/giu, "$1en").replace(/(kasten|klein)\s+wagen/giu, "$1wagen").replace(/\bhundert\s+((?:ein|zwei|drei|vier|fünf|sechs|sieben|acht|neun)s?)(?=$|[\s,.])/giu, "hundert$1").replace(/\bsie\s+ben\b/giu, "sieben").replace(/\ba\s?d\s?blue\b/giu, "AdBlue");
   s = s.replace(new RegExp(`(^|\\s)(${EIN})\\s+und\\s+(${ZIG})(sten|ster|ste)?(?!\\p{L})`, "giu"), (_, v, a, b, c) => `${v}${a}und${b}${c || ""}`).replace(/(^|\s)(drei|vier|fünf|sechs|sieb|acht|neun)\s+(zehn(?:ten|ter|te)?)(?!\p{L})/giu, "$1$2$3");
   s = s.replace(new RegExp(`(^|\\s)(${EIN})\\s+(hundert|tausend)`, "giu"), "$1$2$3").replace(/(\p{L}+tausend)\s+((?:ein|zwei|drei|vier|fünf|sechs|sieben|acht|neun)(?:s|hundert\p{L}*)?)(?!\p{L})/giu, "$1$2");
   s = s.replace(/(^|\s)((?:\p{L}\s+){1,3})(?:strich|minus)\s+((?:\p{L}\s+){1,2})((?:null|eins|zwei|drei|vier|fünf|sechs|sieben|acht|neun|\d)(?:\s+(?:null|eins|zwei|drei|vier|fünf|sechs|sieben|acht|neun|\d)){0,3})(?=$|[\s,.])/giu, (_, v, a, b, z) => `${v}${a.replace(/\s/gu, "").toUpperCase()}-${b.replace(/\s/gu, "").toUpperCase()} ${z.split(/\s+/u).map((x) => (/^null$/iu.test(x) ? 0 : /^\d$/u.test(x) ? x : zahlwort(x))).join("")}`);
