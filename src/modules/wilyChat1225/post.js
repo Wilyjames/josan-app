@@ -29,6 +29,8 @@ function fremde(q) {
   const teile = (n) => String(n).split(/\s+/u).filter((x) => x.length > 2).map((x) => x.toLowerCase()), selbst = new Set(teile(q.mitarbeiter)), andere = new Set(p.flatMap(teile).filter((x) => !selbst.has(x)));
   return (t) => (String(t).toLowerCase().match(/[\p{L}-]+/gu) || []).some((x) => andere.has(x));
 }
+/** Wily hat etwas nicht lesen können (wissen/vertrag.js nichtGemessen) : das ist keine Antwort für einen Kollegen. */
+const UNGELESEN = /: noch nicht gelesen\.|noch nicht geladen|nicht gemessen|auf diesem Gerät noch nicht|frage gleich noch einmal|^Das habe ich nicht (?:sicher )?verstanden|^Diese Antwort sagt nichts zu|kann ich das nicht sagen/iu;
 /**
  * Was in den Chat gehen könnte. Ein ausgeführter Auftrag : dass er erledigt ist, und zu welcher Nachricht, mehr nicht ; was die Karte noch weiß, bleibt bei dir. Eine Frage : Wilys Antwort, der erste Satz und die ersten Zeilen darunter ; was fehlt, wird gezählt.
  * null : noch nichts zu sagen. { geheim: true } : Lohn, Gesundheit und Personalsachen schreibt Wily nie in einen Chat. { fremd: true } : es geht um andere, und ein Mitarbeiter liest mit.
@@ -37,7 +39,7 @@ export function ergebnisText(q, letzte) {
   if (!q || !letzte) return null; const kurz = String(q.text).replace(/\s+/gu, " ").trim(), zitat = kurz.length > 90 ? `${kurz.slice(0, 88).replace(/\s+\S*$/u, "")} …` : kurz;
   if (letzte.befehl) { if (letzte.stand !== "getan") return null; return GEHEIM.test(`${letzte.titel || ""} ${kurz}`) ? { geheim: true } : { text: `Erledigt: „${zitat}“` }; }
   if (letzte.art !== "antwort" || !letzte.text || /\?$/u.test(letzte.text)) return null; 
-  const alle = Array.isArray(letzte.weitere) ? letzte.weitere : []; if (GEHEIM.test([letzte.text, ...alle, kurz].join(" "))) return { geheim: true };
+  const alle = Array.isArray(letzte.weitere) ? letzte.weitere : []; if ([letzte.text, ...alle].some((x) => UNGELESEN.test(x))) return null; if (GEHEIM.test([letzte.text, ...alle, kurz].join(" "))) return { geheim: true };
   const fremd = fremde(q); if (fremd(letzte.text)) return { fremd: true };
   const w = alle.filter((x) => !fremd(x)); if (alle.length && !w.length) return { fremd: true };
   const zeigt = w.slice(0, w.length === ZEILEN + 1 ? w.length : ZEILEN), rest = w.length - zeigt.length;
