@@ -68,6 +68,8 @@ export const HAUS_ZEILEN = [
   // ---- andere Abteilungen ----
   ["sys-f1", ["technische\\w*|system|app|server", "probleme?|storung\\w*|fehler|ausfall"], `${P}|baustelle|schicht|meld|melde|schreib`, { nur: ["master"], frage: true }],
   ["plan-f43", ["ruhezeit|ruhezeiten", "eingehalten|passt|okay|in ordnung"], P, { nur: ["einsatzleiter", "teamleiter", "chefin", "master"], frage: true, statt: [/^.*$/u, "Wer hat diese Woche zu wenig Ruhezeit"] }],
+  ["ln-f12", ["bereit|fertig|reif", "rechnung|abrechnung|abrechnen|abrechenbar"], `stundensatz|lohn\\w*|datev|bezahlt|beleg\\w*|${P}`, { nur: ["lnb", "chefin", "projektmanager", "master"], frage: true }],
+  ["ln-f1", ["welche fehlen|was fehlt|fehlen welche|fehlt was|fehlen noch welche", `${TAG}|noch|letzte\\w*`], `${P}|leute|person\\w*|mitarbeiter|material|nummer\\w*|unterschrift\\w*|rechnung\\w*|datei\\w*`, { nur: ["lnb"], frage: true }],
   ["ln-f1", ["stunden|schichten", "nicht|kein|keinen|ohne", "nachgewiesen|leistungsnachweis|nachweis"], `${P}|fiel|ausgefallen`, { nur: ["lnb", "chefin", "master"], frage: true }],
   ["qm-f1", ["was|welche|wie viele", TAG, "problem\\w*|mangel|mangeln|abweichung\\w*", "gemeldet|gekommen|aufgefallen"], "", { nur: ["qm"], frage: true }],
   ["wi-f32", ["baustelle\\w*|projekt\\w*", "unrentabel\\w*|unrentabelste\\w*|unwirtschaftlich\\w*"], ORT, { nur: ["statistiker", "chefin", "master"], frage: true }],

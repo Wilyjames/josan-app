@@ -34,6 +34,10 @@ function vergleich(x) {
 
 /** « Wie ist die Adresse der Unterkunft von … ? » : l'adresse de la maison, seulement pour qui a l'écran Unterkunft (la même garde que unt-f11). */
 const adresseZeile = (x, u) => (/^(?:⇢\S+\s+)?adresse\b/.test(txt(x.f.text)) && (x.menu || []).includes("unterkunft") ? [{ text: txt(u.adresse) ? `Adresse: ${txt(u.adresse)}` : "Adresse: nicht eingetragen", ziel: UK }] : []);
+/** Fehlt bei allen einer Baustelle dasselbe, steht es einmal da, mit den Namen dahinter. */
+const jeGrund = (l) => { const m = new Map(); for (const p of l) { const k = `${p.baustelle}: Es fehlt ${p.fehlt.join(", ") || "die Adresse"}`; m.set(k, [...(m.get(k) || []), p.name]); } return [...m].map(([k, n]) => ({ text: `${k}. Betrifft ${einmal(n).join(", ")}`, ziel: UK })); };
+/** Mehrere offene Monate eines Hauses stehen in einer Zeile. */
+const mietenJeHaus = (l) => { const m = new Map(); for (const e of l) { const k = `${e.name}|${e.wort}`; m.set(k, [...(m.get(k) || []), e]); } return [...m.values()].map((g) => ({ text: g.length === 1 ? `${g[0].name}, ${monatWort(g[0].monat) || "ohne Monat"}: ${euro(g[0].rest)}, ${g[0].wort}` : `${g[0].name}: ${g.length} Monate (${g.map((e) => monatWort(e.monat) || "ohne Monat").join(", ").replace(/ (\d{4})(?=, \p{L}+ \1)/gu, "")}), zusammen ${euro(g.reduce((s, e) => s + e.rest, 0))}, ${g[0].wort}`, ziel: UK })); };
 export const UNTERKUNFT = {
   "unt-f1": {
     titel: "Betten-Bedarf", quelle: "Wochenplan, Adressen und Unterkünfte (Bedarf der Woche)", braucht: ["plan", "stammdaten", "unterkunft"],
@@ -46,7 +50,7 @@ export const UNTERKUNFT = {
       if (!offen.length && unklar.length === P.length) return satz(`${wort}: Ob jemand ein Bett braucht, lässt sich nicht sagen, bei ${unklar.length === 1 ? "einer Person" : `allen ${unklar.length} Einträgen`} fehlt eine Adresse.`, unklar.map((p) => ({ text: `${p.name}: ${p.baustelle}, es fehlt: ${p.fehlt.join(", ") || "Adresse"}`, ziel: UK })), { ziel: UK });
       return satz(`${wort}: ${offen.length ? zahlWort(einmal(offen.map((p) => p.name)).length, "Person braucht", "Personen brauchen") : "Niemand braucht"} noch ein Bett${unklar.length ? `, bei ${zahlWort(einmal(unklar.map((p) => p.name)).length, "Person", "Personen")} ist der Bedarf zu klären` : ""}.`,
         [...offen.map((p) => ({ text: `${p.name}: ${p.baustelle}, ${spanne(p.von, p.bis)}, ${nacht(p.naechte)}${p.andereBaustelle ? ", hat ein Bett auf einer anderen Baustelle" : ""}`, ziel: UK, ...ding(txt(p.maId) && txt(p.baustelle) && `bedarf:${txt(p.maId)}:${txt(p.baustelle)}`, `${p.name}, ${p.baustelle}`, { id: p.maId, name: p.name }) })),
-          ...unklar.map((p) => ({ text: `${p.name}: ${p.baustelle}, nicht zu beurteilen, es fehlt: ${p.fehlt.join(", ") || "Adresse"}`, ziel: UK }))], { ziel: UK });
+          ...jeGrund(unklar)], { ziel: UK });
     },
   },
   "unt-f2": {
@@ -196,7 +200,7 @@ export const UNTERKUNFT = {
       }
       if (x.f.zeit.genannt === "monat") { const k = x.f.zeit.monat, m = l.filter((e) => e.monat === k), da = zahlungen.filter(lebt).filter((n) => passt(je.get(n.unterkunftId)) && txt(n.monat) === k); return satz(`${x.f.haus ? `${x.f.haus}, ` : ""}${monatWort(k)}: ${m.length ? `${zahlWort(m.length, "Miete ist", "Mieten sind")} offen, zusammen ${euro(m.reduce((s, e) => s + e.rest, 0))}` : da.some((n) => zahlungDifferenz(n) > 0) ? "Die Miete ist noch nicht bezahlt und noch nicht fällig" : da.length ? "Die Miete ist bezahlt" : k > mk ? "Es ist noch keine Miete eingetragen" : "Keine Miete ist offen"}.`, m.map((e) => ({ text: `${e.name}: ${euro(e.rest)}, ${e.wort}`, ziel: UK })), { ziel: UK, grenze: "So weit Zahlungen in der App eingetragen sind." }); }   // S1 24.12 : der genannte Monat, nicht alle
       if (!l.length) return satz(`${x.f.haus ? `${x.f.haus}: ` : ""}Keine Miete ist offen.`, [], { ziel: UK, grenze: "So weit Zahlungen in der App eingetragen sind." });
-      return satz(`${zahlWort(l.length, "Miete ist", "Mieten sind")} offen, zusammen ${euro(l.reduce((s, e) => s + e.rest, 0))}.`, l.map((e) => ({ text: `${e.name}, ${monatWort(e.monat) || "ohne Monat"}: ${euro(e.rest)}, ${e.wort}`, ziel: UK })), { ziel: UK, grenze: "So weit Zahlungen in der App eingetragen sind." });
+      return satz(`${zahlWort(l.length, "Miete ist", "Mieten sind")} offen, zusammen ${euro(l.reduce((s, e) => s + e.rest, 0))}.`, mietenJeHaus(l), { ziel: UK, grenze: "So weit Zahlungen in der App eingetragen sind." });
     },
   },
 };

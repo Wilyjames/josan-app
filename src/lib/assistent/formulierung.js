@@ -322,19 +322,23 @@ function formulierenEine(ergebnis, sprache = "de") {
     const kopfEins = freiZahl >= 2 ? "tl_kopf_eins_frei" : "tl_kopf_eins";
     satz(!n ? "tl_niemand" : n === 1 ? kopfEins : (freiZahl ? "tl_kopf_frei" : "tl_kopf"),
       { ...w, zahl: n, frei: freiZahl }, "plan", false, { kopf: true });
-    for (const p of a.geplant) {
-      const fn = p.funktion || t("zu ergänzen");
-      const zeit = p.von && p.bis ? `${p.von} – ${p.bis}` : "";
-      satz(zeit ? "tl_person" : "tl_person_ohne_zeit",
-        { name: p.name, funktion: fn, baustelle: p.baustelle, von: p.von, bis: p.bis }, "plan", false,
-        { block: "eingeplant", karte: { name: p.name, pastille: fn, zeile: [p.baustelle, zeit].filter(Boolean).join(" · ") } });
-    }
+    const geplanteSaetze = () => {
+      for (const p of a.geplant) {
+        const fn = p.funktion || t("zu ergänzen");
+        const zeit = p.von && p.bis ? `${p.von} – ${p.bis}` : "";
+        satz(zeit ? "tl_person" : "tl_person_ohne_zeit",
+          { name: p.name, funktion: fn, baustelle: p.baustelle, von: p.von, bis: p.bis }, "plan", false,
+          { block: "eingeplant", karte: { name: p.name, pastille: fn, zeile: [p.baustelle, zeit].filter(Boolean).join(" · ") } });
+      }
+    };
+    if (a.vorn !== "frei") geplanteSaetze();
     if (a.frei === null || (!a.frei.length && namenUngelesen())) satz("tl_stamm_ungelesen", null, "stamm", true);
     else if (a.frei.length) {
       satz("tl_frei", { zahl: a.frei.length, liste: a.frei.slice(0, 30).join(", ") }, "stamm", false,
         { block: "frei", liste: a.frei.slice() });
       satz("tl_frei_grenze", null, "plan", true);
     } else satz("tl_frei_keiner", null, "stamm", false, { block: "frei" });
+    if (a.vorn === "frei") geplanteSaetze();   // « Wer ist frei? » : zuerst die Freien
     if (a.abwesend === null) satz("tl_antraege_ungelesen", null, "abwesenheit", true);
     else if (!a.abwesend.length) satz("tl_abwesend_keine", null, "abwesenheit", false, { block: "abwesend" });
     else for (const x of a.abwesend) {
