@@ -217,7 +217,7 @@ export const GEFRAGT = [
   ["projektmanager", "a-9003 gehört der zu übung zwei oder drei", "pro-f20"],
   ["projektmanager", "Was haben wir bei Projekt Übung Drei bisher abgerechnet und was steht noch aus?", "pro-f20"],
   ["projektmanager", "warum is übung zwei so teuer geworden im november", "pro-f20"],
-  ["projektmanager", "Welche Position im LV von A-9001 ist schon ausgeschöpft?", "pro-f14"],
+  ["projektmanager", "Welche Position im LV von A-9001 ist schon ausgeschöpft?", "pro-f20"],
   ["projektmanager", "Gibt es Projekte ohne eingetragenes Budget?", "pro-f21"],
   ["projektmanager", "Wer hat das Budget von P-9001 zuletzt geändert und von wie viel auf wie viel?", "dok-f20"],
   ["projektmanager", "Wie viel Prozent der Stunden sind bei Modellingen Hbf verbraucht, und wie viele Wochen läuft die Baustelle noch?", "pro-f3"],

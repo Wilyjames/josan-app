@@ -527,7 +527,7 @@ export const THEMEN = [
   ["kom-f20", "", "mitteilung*|nachricht* angekommen|gelesen|erhalten|geantwortet|beantwortet !kunde* !@rechnung"],
   ["sys-f7", "", "darf|durfen|sieht|sehen|kann teamleiter|projektmanager|fuhrpark|materialwirtschaft|einsatzleiter|statistiker|verwaltung|kunde lohn|lohne|gehalt|gehalter|lohndaten"],
   ["plan-f19", "B!", "auftrag*|a_nummer* gehort|zugeordnet|zu"],
-  ["plan-f13", "P!", "wie_viele|wieviele|wie_viel|anzahl schicht*|einsatze +monat +gemacht +gefahren !frei !offen !abgesagt"],
+  ["plan-f40", "P!", "wie_viele|wieviele|wie_viel|anzahl schicht*|einsatze gefahren|geleistet|hatte|geschafft +monat !frei !offen !abgesagt"],
   ["dok-f20", "", "@ln wer geandert|gefummelt|rumgefummelt|verandert|korrigiert +stunden"],
   ["frei-f3", "", "@ln langsten|altester|alteste|altesten offen|liegt|rumliegt|wartet|da +am", "offen"],
   ["pro-f22", "K!", "wer unterschreib*|unterschrieben|unterzeichne* +muss +darf !@ln"],
