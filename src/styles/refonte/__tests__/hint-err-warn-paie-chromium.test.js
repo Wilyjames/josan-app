@@ -401,7 +401,7 @@ const A5_LOT11 = lot11Zeilen(git) ? LOT11 : "aucun";
 // [aujourd'hui, base], chacun trouvé au plus le nombre de fois dit ; retirés, l'écran est celui de BASIS_NEU. Tout autre écart reste rouge.
 // (782ae638f47 et 976d306c5db ne sont que dans la version d'après : leurs paires ne retirent rien ici.)
 const SICHT_1223 = ["22b513686c1", "eb1ef0a47ab", "d152033adde", "782ae638f47", "976d306c5db", "0fa44742fe1", "52c0a98857", "e12feab09b", "3e0f3ac431", "d0d7003e93c", "a9f1d0e2a8"];   // MA-3 24.12 : 52c0a98857 (782ae638f47 posé sur h98), e12feab09b (ses imports) · MA-TELEFON 24.12 : le dernier, l'ouverture depuis le Prüfassistent
-const URLAUB_1225 = "85b09f592f95", UAH = "src/modules/abwesenheit/components/UrlaubArbeitHinweis.jsx";   // A6 25.12 : eine Zeile je Person statt einer Wand ; nur Anzeige, die Konflikte rechnet weiter arbeitStattUrlaub.js. Verglichen wird mit genau diesem Stand : jede weitere Zeile bleibt gesehen
+const URLAUB_1225 = "85b09f592f95";   // A6 25.12 : eine Zeile je Person statt einer Wand ; nur Anzeige, die Konflikte rechnet weiter arbeitStattUrlaub.js. Verglichen wird mit genau diesem Stand : jede weitere Zeile bleibt gesehen
 const benannt = (c) => c.startsWith(A5_LOT11) || [...SICHT_1223, WENN_1224, ...PAIE_1224, URLAUB_1225].some((x) => c.startsWith(x));
 const ABW_PAARE = [
   // b349d31dd13 (25.12) : « zurücknehmen » nennt, wer im Plan bleibt ; ein Satz mehr in der Frage
