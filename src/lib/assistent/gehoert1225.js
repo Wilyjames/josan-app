@@ -8,6 +8,8 @@
 //   · ein richtiges Wort am falschen Platz (« nacht schickt », « ist hoffen », « am » als Fragewort) nur, wenn die Nachbarn es beweisen.
 //  Was nicht bewiesen ist, bleibt stehen. Der Text einer Nachricht (nach « : » oder in Anführungszeichen) wird nie geändert. Namen richtet namen1224.js.
 // ============================================================
+import { zahlWort } from "./namen1224.js";
+
 const platt = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ß/g, "ss").toLowerCase();
 /** Wie es klingt : kein h, v wie f, z und s gleich, harte und weiche Endung gleich, ch und ck gleich. `weich` : « isch » für « ich ». */
 const klang = (s, weich = false) => platt(s).replace(/[^a-z0-9]/g, "").replace(/sch/g, weich ? "k" : "x").replace(/chs/g, "ks").replace(/ch|ck/g, "k").replace(/ph|v/g, "f").replace(/h/g, "").replace(/tz|z/g, "s").replace(/ie/g, "i").replace(/ai|ey|ay/g, "ei").replace(/dt/g, "t").replace(/(.)\1+/g, "$1").replace(/d$/, "t").replace(/b$/, "p").replace(/g$/, "k");
@@ -39,6 +41,10 @@ const FRAGE = /^(?:wer|wen|wem|wessen|wo|wohin|woher|wann|was|wie|wieviel|warum|
 const TUT = /^(?:arbeit(?:e|et|en)?|krank|frei|ist|is|hat|habe|fahr(?:e|t|en)?|fehl(?:t|e|en)?|komm(?:t|e|en)?|schlaf(?:t|e|en)?|wohn(?:t|e)?|mach(?:t|e)?|kann|noch|plant|geplant|eingeplant|muss|Urlaub)$/i;
 const NACH_AM = /^(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonnabend|sonntag|wochenende|abend|nachmittag|vormittag|mittag|anfang|ende|monatsende|ersten|zweiten|dritten|letzten|nachsten|meisten|besten|liebsten|bahnhof|gleis|telefon|lager|\d.*)$/;
 const ZAHL = { ein: 1, eins: 1, zwei: 2, zwo: 2, drei: 3, vier: 4, funf: 5, sechs: 6, sieben: 7, acht: 8, neun: 9, zehn: 10, elf: 11, zwolf: 12 };
+const ZEHNER = { zwa: 20, dre: 30, vie: 40, fun: 50, sec: 60, sie: 70, ach: 80, neu: 90 };
+const MONAT = /^(?:januar|februar|marz|april|mai|juni|juli|august|september|oktober|november|dezember)$/;
+/** Ein Tag des Monats in Worten, 1 bis 31. */
+const tagZahl = (w) => { const z = zahlWort(w); return z !== null && z >= 1 && z <= 31 && !/^eine?$/.test(platt(w)) ? z : null; };
 
 /** → der Satz, wie er gemeint war (derselbe Text, wenn nichts bewiesen ist). `bezug` : das Gespräch hat schon eine Person, « er » bleibt dann « er ». */
 export function gehoertRichten(text, { bezug = false } = {}) {
@@ -64,8 +70,13 @@ export function gehoertRichten(text, { bezug = false } = {}) {
   });
   T.forEach((t, i) => { if (/^(?:kastenwagen|kleinwagen|kombi|bus)$/.test(t.f) && ZAHL[f(i + 1)] && !(f(i + 1) === "ein" && f(i + 2) && !WANN.test(f(i + 2)))) setz(i + 1, String(ZAHL[f(i + 1)])); if (t.f === "doppel" && /^(?:gebucht|geplant|eingeplant|belegt)$/.test(f(i + 1))) setz(i, "doppelt"); });
   const eins = (i, n, w) => { T.splice(i, n, { ...T[i + n - 1], vor: T[i].vor, w, f: platt(w), meins: true }); neu = true; };
-  for (let i = 0; i + 2 < T.length; i++) if (ZAHL[f(i)] > 0 && ZAHL[f(i)] < 10 && f(i + 1) === "und" && /^(?:zwan|drei|vier|funf|sech|sieb|acht|neun)[zs]+ig$/.test(f(i + 2))) eins(i, 3, `${T[i].w}und${T[i + 2].w}`);   // « swei und vierzig »
-  for (let i = 0; i + 1 < T.length; i++) { const z = ZAHL[f(i)]; if (z > 0 && z < 10 && f(i + 1) === "hundert") eins(i, 2, String(z * 100)); else if (z > 2 && z < 10 && f(i + 1) === "zehn" && /^(?:euro|uhr)$/.test(f(i + 2))) eins(i, 2, String(10 + z)); else if (f(i) === "g" && f(i + 1) === "funfundzwanzig") eins(i, 2, "G25"); }
+  for (let i = 0; i + 2 < T.length; i++) if (ZAHL[f(i)] > 0 && ZAHL[f(i)] < 10 && f(i + 1) === "und" && /^(?:zwan|drei|vier|funf|sech|sieb|acht|neun)[zs]+ig$/.test(f(i + 2))) eins(i, 3, String(ZEHNER[f(i + 2).slice(0, 3)] + ZAHL[f(i)]));   // « swei und vierzig » → 42
+  for (let i = 0; i + 1 < T.length; i++) { const z = ZAHL[f(i)]; if (z > 0 && z < 10 && f(i + 1) === "hundert") eins(i, 2, String(z * 100)); else if (z > 2 && z < 10 && f(i + 1) === "zehn" && /^(?:euro|uhr)$/.test(f(i + 2))) eins(i, 2, String(10 + z)); else if (f(i) === "g" && /^(?:25|funfundzwanzig)$/.test(f(i + 1))) eins(i, 2, "G25"); }
+  // « von vier bis acht januar » → « vom 4. januar bis 8. januar » ; « bis neunzehn februar » → « bis 19. februar » ; « letzte monat » → « letzten Monat ».
+  T.forEach((t, i) => {
+    if (MONAT.test(t.f) && i && tagZahl(f(i - 1)) && !T[i - 1].hin && (i === 1 || /^(?:bis|vo[nm]|am|ab|seit|und|den|zum|fur)$/.test(f(i - 2)))) { const m = t.w, z = tagZahl(f(i - 1)); if (f(i - 2) === "bis" && /^vo[nm]$/.test(f(i - 4)) && tagZahl(f(i - 3))) { setz(i - 4, "vom"); setz(i - 3, `${tagZahl(f(i - 3))}. ${m}`); } else if (f(i - 2) === "von") setz(i - 2, "vom"); setz(i - 1, `${z}.`); }
+    if (t.f === "monat" && /^(?:diese|letzte|nachste|vorige)$/.test(f(i - 1))) setz(i - 1, `${T[i - 1].w}n`); if (t.f === "jahr" && /^(?:diese|letzte|nachste|voriges?)$/.test(f(i - 1)) && !/s$/.test(f(i - 1))) setz(i - 1, `${T[i - 1].w}s`);
+  });
   // 4 · Ein richtiges Wort am falschen Platz : die Nachbarn beweisen es.
   const hat = (re) => T.some((t) => re.test(t.f));
   T.forEach((t, i) => {
