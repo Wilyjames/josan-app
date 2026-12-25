@@ -5,7 +5,7 @@ import { ansichtenVon, DROLE_LABEL, darfSchreiben, schreibRechteAktuell } from "
 import { istUeberfaellig, massgeblicheFrist } from "../../../../../modules/koordination/logic.js";
 import { istOffeneAufgabe } from "../../../../../modules/todo/logic.js";
 import { satz, zahlWort, txt, liste, lebt, datum, tagWort, spanne, plusTage, beruehrt, inZeit, einmal, aktive, schichtenIn, zeitpunkt, tagVon, uhr, nichtGelesen } from "../werkzeug.js";
-import { zeitDer, leuteDer, wortlaut, jeName, tage } from "./abfrage1224.js";
+import { zeitDer, leuteDer, wortlaut, jeName, tage, tagAus } from "./abfrage1224.js";
 import { register, ungelesen } from "./qualitaet.js";
 import { istAenderung, verlaufZeile } from "./planung.js";
 import { fzName } from "./fuhrpark.js";
@@ -23,7 +23,11 @@ function konten(x) {
     return satz(`${txt(m.name)}: Das Konto ist ${k.aktiv === false ? "abgeschaltet" : "aktiv"}, ${k.last_sign_in_at ? `zuletzt angemeldet am ${zeitpunkt(k.last_sign_in_at)}` : "aber noch nie angemeldet"}.`, [{ text: `Profil: ${rolle(k)}`, ziel: STAMM }], { ziel: STAMM, ...(/rein|gesperrt|reinkommen/.test(t) ? { grenze: "Fehlversuche führt die App nicht. Hilft oft: in den Stammdaten ein neues Passwort setzen." } : {}) });
   }
   if (/gesperrt|abgeschaltet|deaktiviert|inaktiv/.test(t)) { const l = K.filter((k) => k.aktiv === false); return satz(l.length ? `${zahlWort(l.length, "Konto ist", "Konten sind")} abgeschaltet.` : "Kein Konto ist abgeschaltet.", l.map((k) => ({ text: `${name(k)}, ${rolle(k)}`, ziel: STAMM })), { ziel: STAMM, max: 30 }); }
-  if (/ausgeschieden|nicht mehr|gar nicht|ausgetreten|aktiv/.test(t)) { const da = new Set(aktive(x).map((m) => txt(m.id))), l = K.filter((k) => k.aktiv !== false && txt(k.mitarbeiter_id) && !da.has(txt(k.mitarbeiter_id))); return satz(l.length ? `${zahlWort(l.length, "aktives Konto gehört", "aktive Konten gehören")} zu Personen, die nicht mehr da sind.` : "Kein aktives Konto gehört zu einer Person, die nicht mehr da ist.", l.map((k) => ({ text: name(k), ziel: STAMM })), { ziel: STAMM, max: 30 }); }
+  if (/ (?:benutzt|genutzt|angemeldet|anmeldung|eingeloggt|login)/.test(t) && / (?:seit|monat\w*|wochen|lange|nie) /.test(t)) {   // Z0 25.12 : Konten, die lange niemand benutzt hat
+    const m = / (\d+|ein|einem|zwei|drei|vier|funf|sechs|zwolf) (monat|woche|tag)/.exec(t), n = m ? +m[1] || { ein: 1, einem: 1, zwei: 2, drei: 3, vier: 4, funf: 5, sechs: 6, zwolf: 12 }[m[1]] : 3, ab = m ? plusTage(x.heute, -n * (m[2] === "monat" ? 30 : m[2] === "woche" ? 7 : 1)) : x.f.zeit.genannt && x.f.zeit.spanne && x.f.zeit.spanne.von < x.heute ? x.f.zeit.spanne.von : plusTage(x.heute, -90), l = K.filter((k) => k.aktiv !== false && !(k.last_sign_in_at && tagAus(k.last_sign_in_at) >= ab)).sort((a, b) => txt(a.last_sign_in_at).localeCompare(txt(b.last_sign_in_at)));
+    return satz(l.length ? `${zahlWort(l.length, "aktives Konto hat", "aktive Konten haben")} sich seit dem ${datum(ab)} nicht angemeldet.` : `Alle aktiven Konten haben sich seit dem ${datum(ab)} angemeldet.`, l.map((k) => ({ text: `${name(k)}, ${rolle(k)}: ${k.last_sign_in_at ? `zuletzt am ${zeitpunkt(k.last_sign_in_at)}` : "noch nie angemeldet"}`, ziel: STAMM })), { ziel: STAMM, max: 30, grenze: "Wer angemeldet bleibt und die App nur öffnet, meldet sich nicht neu an. So ein Konto kann trotzdem benutzt sein." });
+  }
+  if (/ausgeschieden|nicht mehr|gar nicht|ausgetreten|aktive konten|konten aktiv|noch aktiv/.test(t)) { const da = new Set(aktive(x).map((m) => txt(m.id))), l = K.filter((k) => k.aktiv !== false && txt(k.mitarbeiter_id) && !da.has(txt(k.mitarbeiter_id))); return satz(l.length ? `${zahlWort(l.length, "aktives Konto gehört", "aktive Konten gehören")} zu Personen, die nicht mehr da sind.` : "Kein aktives Konto gehört zu einer Person, die nicht mehr da ist.", l.map((k) => ({ text: name(k), ziel: STAMM })), { ziel: STAMM, max: 30 }); }
   const mit = new Set(K.filter((k) => k.aktiv !== false).map((k) => txt(k.mitarbeiter_id)).filter(Boolean)), ohne = aktive(x).filter((m) => !mit.has(txt(m.id))); return satz(ohne.length ? `Nein. ${ohne.length} von ${aktive(x).length} Personen haben kein Konto.` : `Ja. Alle ${aktive(x).length} Personen haben ein Konto.`, ohne.map((m) => ({ text: txt(m.name), ziel: STAMM })), { ziel: STAMM, max: 30 });
 }
 function doppelt(x) {

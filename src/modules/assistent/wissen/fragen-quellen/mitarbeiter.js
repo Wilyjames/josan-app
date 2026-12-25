@@ -113,6 +113,14 @@ export const QUELLEN = {
     const { meineLohnabrechnungen } = await import("../../../lohn/meineAbrechnungen.js"), l = await meineLohnabrechnungen();
     return Array.isArray(l) ? l.map((a) => ({ id: a.id, monat: a.monat, ts: a.ts, datei: !!a.fileId })) : null;
   },
+  /** Sein Feiertagszuschlag, gerechnet wie die Lohnabrechnung (lohn/meinFeiertagszuschlag.js). Nur für das verbundene Konto ; der Stundensatz bleibt hier drin, heraus kommen Tage, Stunden und der Zuschlag (MA-3, 25.12.). */
+  async maFeiertag(ctx) {
+    const ich = wer(ctx); if (!ctx.kontoId || !ich.id) return null;
+    const F = await import("../../../lohn/meinFeiertagszuschlag.js"), [tuer, sd] = await Promise.all([F.meinFeiertagslohn(), kv("app:stammdaten", null)]); if (!tuer || !sd) return null;
+    const [W, N, D, T] = await Promise.all([import("../../../../lib/woche.js"), import("../../../maDesign2/stunden/stundenNachFiche.js"), import("../../../../lib/dates.js"), import("../../../zeitbefund/maStundenZeitraum.js")]);
+    return { rechner: ({ weeks, karte, jetzt }) => F.feiertagszuschlagRechnen({ tuer, sd, maId: ich.id, heute: D.isoDay(jetzt), istFuer: (e) => (karte ? karte.istFuer(e) : null), geleistet: (e) => T.istGeleistet(e, jetzt),
+      einsaetze: W.allEinsaetze({ weeks }).filter((e) => N.stundenSchichtGehoert(e, ich.name, ich.id)).map((e) => ({ ...e, date: D.dayDate(e.monday, e.tag) })).filter((e) => e.date) }) };
+  },
   /** Ses propres demandes de Vorschuss : le montant, l'état, les retenues. Rien d'un autre, pas le motif. */
   async maVorschuss(ctx) {
     const { id } = wer(ctx); if (!id) return null;

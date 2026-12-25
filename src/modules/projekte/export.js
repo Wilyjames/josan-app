@@ -7,7 +7,7 @@
 import { tt } from "../../i18n.js"; import { standardSatzText } from "../standardwerte/katalog.js";
 import { neuesDokument, tabelleBlock, textBlock, kpiBlock } from "../../lib/export/dokument.js";
 import { exEuro, exZahl, dateiName } from "../../lib/export/brand.js";
-import { preisLueckeText } from "./preisLuecke.js"; import { NACHTRAG_STATUS_WORT, NACHTRAG_ZAHLUNG_SCHALTER, nachtragNachweis } from "./nachtrag.js"; import { schalterAn } from "../../data/backendFlag.js"; export const P16_SCHALTER = "projekte:pdf-ohne-namen";   // revue 11.11 (P-16) : read_from[...] = "an" ; absent = AUS (le PDF d'avant)
+import { betreffAnzeige } from "./kandidatenGruppen.js"; import { preisLueckeText } from "./preisLuecke.js"; import { NACHTRAG_STATUS_WORT, NACHTRAG_ZAHLUNG_SCHALTER, nachtragNachweis } from "./nachtrag.js"; import { schalterAn } from "../../data/backendFlag.js"; export const P16_SCHALTER = "projekte:pdf-ohne-namen";   // revue 11.11 (P-16) : read_from[...] = "an" ; absent = AUS (le PDF d'avant)
 
 const oder = (x) => (x && String(x).trim()) || "—"; const clean = (x) => (x == null ? "" : String(x).trim()); const nameVon = (p) => [p && p.pnr, p && p.titel, p && (p.anrs || [])[0]].map(clean).find(Boolean) || "";   // revue 11.11 (P079-06) : le NOM du fichier dit quel projet — jamais « — »
 // R34 (27.10.2026) : un document remis au Kunde parle allemand — « 01.10.2026 »
@@ -43,7 +43,7 @@ export function nachtragDokument({ projekt, nachtrag, ohneNamen = schalterAn(P16
         titel: tt("POSITION"),
         kopf: [tt("Art"), tt("Betreff"), tt("Menge"), tt("Betrag")],
         ausrichtung: ["l", "l", "r", "r"],
-        zeilen: [[n.typLabel || n.typ || "—", ohneNamen ? betreffKunde(n) : (n.betreff || "—"),
+        zeilen: [[n.typLabel || n.typ || "—", betreffAnzeige(ohneNamen ? betreffKunde(n) : n.betreff) || "—",
           `${mengeDe(n.menge)} ${n.einheit || ""}`.trim(), betragKunde(n)]],
         summe: [tt("Summe"), "", "", betragKunde(n)],
       }),

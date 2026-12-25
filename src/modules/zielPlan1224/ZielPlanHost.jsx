@@ -30,14 +30,18 @@ function Innen({ stand: standVon, heute: heuteVon }) {
   //  la semaine du but, relue par la page elle-même : gardée ici, à côté du plan de l'app (jamais écrite)
   const [dazu, setDazu] = useState([]);
   const basis = standVon === undefined ? live : standVon;
-  const stand = useMemo(() => (basis && Array.isArray(basis.weeks) && dazu.length ? { ...basis, weeks: [...basis.weeks, ...dazu.filter((w) => !basis.weeks.some((x) => x && x.tag === w.tag))] } : basis), [basis, dazu]);
+  //  le plan a changé pendant que la carte était ouverte : la semaine relue vaut jusqu'à ce que l'app rende elle-même un plan plus neuf
+  const [neuer, setNeuer] = useState(null);
+  const stand0 = useMemo(() => (basis && Array.isArray(basis.weeks) && dazu.length ? { ...basis, weeks: [...basis.weeks, ...dazu.filter((w) => !basis.weeks.some((x) => x && x.tag === w.tag))] } : basis), [basis, dazu]);
+  const stand = useMemo(() => (neuer && neuer.basis === basis && stand0 ? { ...stand0, weeks: stand0.weeks.map((w) => (w && w.tag === neuer.woche.tag ? neuer.woche : w)) } : stand0), [stand0, neuer, basis]);
+  const neuLesen = useCallback(async (montag) => { const r = await wocheLadenFuer(montag); if (r.ok) setNeuer({ basis, woche: r.woche }); return r; }, [basis]);
   const laden = useCallback(async (montag) => { const r = await wocheLadenFuer(montag); if (r.ok) setDazu((l) => [...l.filter((w) => w.tag !== r.woche.tag), r.woche]); return r; }, []);
   //  l'Anfahrt : la matrice des distances et LA lecture du Wochenplan, chargées une fois ; pas lues : la ligne dit « nicht gelesen »
   const [mx, setMx] = useState(null);
   useEffect(() => { let lebt = true; Promise.all([import("../einsatzsteuerung/repository.js").then((m) => m.distanzRepository.lesen()), import("../planenSmart/planung/saetze.js")]).then(([matrix, S]) => { if (lebt) setMx({ matrix, entfernung: S.entfernung }); }, () => {}); return () => { lebt = false; }; }, []);
   const anfahrtVon = useMemo(() => (mx && stand ? (ziel) => { const addr = adresseVon(stand.weeks, ziel && ziel.baustelle, ziel && ziel.adresse); return (id) => mx.entfernung(mx.matrix, { id }, { addr }, stand.sd); } : null), [mx, stand]);
   const bettenVon = useCallback(async (auftrag, s) => (await import("./betten.js")).vorbereiten(auftrag, s, { drole: akteur().drole, schreibRechte: (s && s.sd && s.sd.schreibrechte) || null }), []);
-  return <DreiPlaene stand={stand} heute={heuteVon || heuteBerlin()} rolle={betragRolle()} tueren={tueren} wer={String(a.name || "").trim()} onWocheLaden={laden} anfahrtVon={anfahrtVon} bettenVon={bettenVon} />;
+  return <DreiPlaene stand={stand} heute={heuteVon || heuteBerlin()} rolle={betragRolle()} tueren={tueren} wer={String(a.name || "").trim()} onWocheLaden={laden} onNeuLesen={neuLesen} anfahrtVon={anfahrtVon} bettenVon={bettenVon} />;
 }
 
 export function ZielPlanHost({ stand = undefined, heute = undefined, an = dreiPlaeneAn }) {

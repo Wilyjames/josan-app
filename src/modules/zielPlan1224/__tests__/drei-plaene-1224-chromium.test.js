@@ -17,6 +17,7 @@ import { DreiPlaene } from "src/modules/zielPlan1224/DreiPlaene1224.jsx";
 const W = welt4Wochen({ wochen: 2 });
 const STAND = { weeks: W.wochen, sd: W.stammdaten, verf: null };
 import { zielPlanTueren, kastenAus } from "src/modules/zielPlan1224/uebernehmenTuer.js";
+import { mitSenden } from "src/modules/zielPlan1224/nachJa.js";
 import { wocheEntpacken } from "src/modules/v2/ziel/lesen/wocheEntpacken.js";
 // le plan en mémoire : la porte écrit ici, puis la page reçoit le plan relu (comme l'app après une écriture)
 window.__mitTueren = (karte, rolle, ziel, schon = null) => {
@@ -25,13 +26,14 @@ window.__mitTueren = (karte, rolle, ziel, schon = null) => {
   window.__lager = lager;
   //  le chantier a déjà son entrée ce jour-là à la même heure (schon : une ligne par poste, avec ou sans nom)
   if (schon) lager.weeks[1].blocks.push(kastenAus({ baustelle: ziel.baustelle, uhrzeit: "06:00-14:00", tage: [0, 1, 2, 3, 4], zeilen: schon.map((z) => ({ funktion: z[0], perDay: Object.fromEntries([0, 1, 2, 3, 4].map((d) => [d, { name: z[1] || "", maId: z[1] ? "ma-999" : "" }])) })) }));
-  const zeichnen = () => window.__root.render(h(DreiPlaene, { stand: { weeks: lager.weeks, sd: W.stammdaten, verf: null }, heute: W.von, rolle, ziel, tueren, wer: "Testleitung", bettenVon: window.__betten || null }));
+  const zeichnen = () => window.__root.render(h(DreiPlaene, { onNeuLesen: async () => { zeichnen(); return { ok: true }; }, stand: { weeks: lager.weeks, sd: W.stammdaten, verf: null }, heute: W.von, rolle, ziel, tueren, wer: "Testleitung", bettenVon: window.__betten || null }));
   const repo = async () => ({
     readWeek: async (tag) => JSON.parse(JSON.stringify(lager.weeks.find((w) => w.tag === tag))),
     writeWeekZusammengefuehrt: async (tag, _, { ausServer }) => { const i = lager.weeks.findIndex((w) => w.tag === tag); const x = ausServer(JSON.parse(JSON.stringify(lager.weeks[i]))); if (!x) return { gespeichert: false };
       lager.weeks = lager.weeks.map((w, j) => (j === i ? x : w)); lager.schreibungen += 1; setTimeout(zeichnen, 50); return { gespeichert: true, woche: JSON.parse(JSON.stringify(x)) }; },
   });
-  const tueren = zielPlanTueren({ repo, verlauf: async () => {}, monatZu: async () => null, nachlesen: () => {} });
+  const tueren = zielPlanTueren({ repo, verlauf: async () => {}, monatZu: async () => null, nachlesen: () => {}, bettHaus: async () => ({ tueren: {}, sehen: async () => null }), personenHaus: async () => ({ zugesagt: async () => () => false, sagen: async () => {} }),
+    sendenHaus: async () => { let dran = false; const ohne = window.__ohneKonto || []; return { lage: async (t, nur) => { const alle = nur.viele.map((p) => p.name), mitFiche = alle.filter((n, i) => !ohne.includes(i)); return { lage: { alle, mitFiche, zuSenden: dran ? [] : mitFiche }, abwesend: [], stempel: "s" }; }, senden: async () => { dran = true; return { ok: true }; } }; } });
   if (window.__root) window.__root.unmount();
   window.__root = createRoot(document.getElementById("wurzel"));
   zeichnen();
@@ -41,6 +43,7 @@ window.__inStadt = (karte, rolle, ziel) => {
   _readFromFuerBank(karte); schalterLeserSetzen(() => karte); if (window.__root) window.__root.unmount();
   window.__root = createRoot(document.getElementById("wurzel")); window.__root.render(h(DreiPlaeneBlatt, { onZu: () => {}, inhalt: h(DreiPlaene, { stand: STAND, heute: W.von, rolle, ziel }) }));
 };
+window.__mitNachJa = () => { window.__betten = async (a, s) => mitSenden({ ...a, nachJa: { ...a.nachJa, unterkunft: { stand: "offen", text: "Für 2 Personen ist in der Nähe kein freies Bett eingetragen." }, fahrten: { stand: "nichts", text: "Je Tag höchstens eine Person: kein gemeinsames Auto nötig" } } }, s); };
 const ANFAHRT = () => (id) => { const n = [...String(id)].reduce((x, c) => x + c.charCodeAt(0), 0); return n % 7 === 0 ? { km: null, grund: "Diese Strecke ist noch nicht berechnet." } : { km: 12 + (n % 80) }; };
 // T6 : la première semaine a vraiment tourné (UNE personne abgerechnet par Schicht sur « Baustelle 01 ») ; on est la semaine d'après
 window.__gelernt = (karte, rolle) => {
@@ -212,6 +215,28 @@ describe("zwilling:ziel_drei_plaene_1224 · la page · Chromium", () => {
     expect(await page.evaluate(() => [window.__lager.schreibungen, window.__lager.weeks[1].blocks.length, window.__lager.weeks[1].blocks.at(-1).pers.length])).toEqual([1, vorher[1] + 1, 1]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0); expect(await page.locator("[data-fehler]").count(), "le deuxième appui ne laisse pas de faux message").toBe(0); await bild(page, `platz-${breite}-${dunkel ? "dunkel" : "hell"}-2-eingetragen`);
     await page.evaluate(() => { const b = document.querySelector("[data-zurueck]"); b.click(); b.click(); }); await page.waitForSelector('[data-getan="zurueck"]'); await page.waitForTimeout(200); expect(await page.locator("[data-fehler]").count()).toBe(0); expect(await page.evaluate(() => JSON.stringify(window.__lager.weeks))).toBe(vorher[0]); expect(fehler).toEqual([]); await ctx.close();
+  }, 240000);
+
+  for (const [breite, dunkel] of [[1440, false], [1440, true], [390, false], [390, true]]) it(`« Was passiert nach dem Ja? » · ${breite} · ${dunkel ? "sombre" : "clair"}`, async (t) => {
+    if (!c.browser) return t.skip(c.grund);
+    const { page, ctx, fehler } = await seite({ breite, dunkel, karte: {}, dsf: ZIEL ? 2 : 1 }), name = `nachja-${breite}-${dunkel ? "dunkel" : "hell"}`;
+    await page.evaluate(([k, z]) => { window.__ohneKonto = [0]; window.__mitNachJa(); window.__mitTueren(k, "chefin", z); }, [{ ...AN, "zwilling:dossier_1225": "an" }, BUT]);
+    await page.waitForSelector(".v2e-karte[aria-busy=false]", { timeout: 60000 }); const vorher = await page.evaluate(() => JSON.stringify(window.__lager.weeks));
+    await page.click('[data-plan-wahl="B"]'); await page.click("[data-plan-uebernehmen]"); await page.waitForSelector("[data-nach-ja]");
+    const lesen = () => page.evaluate(() => [...document.querySelectorAll("[data-schritt]")].map((x) => x.dataset.schritt + ":" + x.dataset.stand)); expect(await lesen()).toEqual(["plan:macht", "material:offen", "unterkunft:offen", "fahrten:nichts", "team:macht"]);
+    expect(await page.textContent("[data-ja]")).toBe("Einsetzen und alles mitregeln"); expect(await page.evaluate(() => document.querySelectorAll(".zp .v2e-knopf[data-haupt]").length)).toBe(1);
+    const eng = () => page.evaluate(() => [document.documentElement.scrollWidth - document.documentElement.clientWidth, [...document.querySelectorAll("[data-nach-ja] *")].filter((e) => e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== "inline").length]); expect(await eng()).toEqual([0, 0]); await bild(page, `${name}-1-vor`);
+    await page.click("[data-ja]"); await page.waitForSelector('[data-getan="eingetragen"]'); expect(await lesen()).toEqual(["plan:fertig", "material:offen", "unterkunft:offen", "fahrten:nichts", "team:teil"]); expect(await eng()).toEqual([0, 0]); await bild(page, `${name}-2-danach`);
+    await page.click("[data-zurueck]"); await page.waitForSelector('[data-getan="zurueck"]'); expect(await page.evaluate(() => JSON.stringify(window.__lager.weeks))).toBe(vorher); expect(fehler).toEqual([]); await ctx.close();
+  }, 240000);
+
+  it("clé du dossier : le plan a changé entre-temps, rien n'est écrit, les trois plans se refont d'eux-mêmes", async (t) => {
+    if (!c.browser) return t.skip(c.grund);
+    const { page, ctx, fehler } = await seite({ breite: 1440, dunkel: false, karte: {} }); await page.evaluate(([k, z]) => { window.__mitNachJa(); window.__mitTueren(k, "chefin", z); }, [{ ...AN, "zwilling:dossier_1225": "an" }, BUT]);
+    await page.waitForSelector(".v2e-karte[aria-busy=false]", { timeout: 60000 }); await page.click('[data-plan-wahl="A"]'); await page.click("[data-plan-uebernehmen]"); await page.waitForSelector("[data-ja]");
+    await page.evaluate(() => { window.__lager.weeks = window.__lager.weeks.map((w, i) => (i === 1 ? { ...w, blocks: w.blocks.map((b, j) => (j === 0 ? { ...b, days: b.days.map((d, n) => (n === 0 ? { ...d, uhrzeit: "07:00-15:00" } : d)) } : b)) } : w)); });
+    await page.click("[data-ja]"); await page.waitForSelector("[data-neu-gerechnet]"); await page.waitForSelector(".v2e-karte[aria-busy=false]", { timeout: 60000 }); expect(await page.evaluate(() => [window.__lager.schreibungen, document.querySelectorAll(".zp-plan").length, document.querySelectorAll("[data-ja],[data-fehler]").length])).toEqual([0, 3, 0]);
+    await page.click('[data-plan-wahl="A"]'); await page.click("[data-plan-uebernehmen]"); await page.waitForSelector("[data-ja]"); await page.click("[data-ja]"); await page.waitForSelector('[data-getan="eingetragen"]'); expect(await page.evaluate(() => window.__lager.schreibungen)).toBe(1); expect(fehler).toEqual([]); await ctx.close();
   }, 240000);
 
   it("le plan a changé entre le calcul et le oui : rien n'est écrit, la raison se lit", async (t) => {

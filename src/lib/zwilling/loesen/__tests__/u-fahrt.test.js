@@ -18,8 +18,8 @@ beforeEach(() => {
 const ids = (u, d, w = wer) => knoepfeFuer(u, [d], w).knoepfe.map((x) => x.id);
 describe("Der Zwilling löst · Fahrgemeinschaft", () => {
   it("jedes Ding hat seinen Knopf, jede Tür gibt es", () => {
-    expect(ids("zusage", { id: "fahrgemeinschaft:f1", grund: "Die Zusage fehlt noch von Bo." })).toContain("zusage-fahrt-erinnern"); expect(ids("fahrzeug", { id: "fahrgemeinschaft:f1", grund: "TÜV endet am 01.01.2020, vor der Fahrt." })[0]).toBe("fahrzeug-fahrt-auto");
-    expect(ids("fahrzeug", { id: "vorschlag:v1" })[0]).toBe("fahrzeug-vorschlag-weg"); expect(ids("fahrzeug", { id: "stoerungen:schirm:problem:p1" })[0]).toBe("fahrzeug-problem-geklaert"); expect(ids("fahrzeug", { id: `stoerungen:kompass:fahrzeug_bedarf:fz-bedarf:${heute}:ada-x:${heute}_${morgen}` })[0]).toBe("fahrzeug-bedarf-geben");
+    expect(ids("zusage", { id: "fahrgemeinschaft:f1", grund: "Die Zusage fehlt noch von Bo." })).toContain("zusage-fahrt-erinnern"); expect(ids("fahrzeug", { id: "fahrgemeinschaft:f1", grund: "TÜV endet am 01.01.2020, vor der Fahrt." }).slice(0, 2)).toEqual(["fahrzeug-fahrt-wagen", "fahrzeug-fahrt-auto"]);
+    expect(ids("fahrzeug", { id: "vorschlag:v1" })[0]).toBe("fahrzeug-vorschlag-weg"); expect(ids("fahrzeug", { id: "stoerungen:schirm:problem:p1" })).toContain("fahrzeug-problem-geklaert"); expect(ids("fahrzeug", { id: `stoerungen:kompass:fahrzeug_bedarf:fz-bedarf:${heute}:ada-x:${heute}_${morgen}` }).slice(0, 2)).toEqual(["fahrzeug-bedarf-frei", "fahrzeug-bedarf-geben"]);   // A4 25.12 : der volle Knopf nimmt das passendste freie, die Wahl steht daneben
     for (const [l, T] of [...LOESUNGEN.map((x) => [x, TUEREN]), ...TL.map((x) => [x, TT])]) for (const t of [l.porte, l.kann, l.eingabe && l.eingabe.quelle]) if (t) expect(typeof T[t], t).toBe("function");
   });
   it("Auto : nur eines mit TÜV, das an dem Tag keine andere Fahrt hat ; ein Auto ohne TÜV kommt nicht zurück", async () => {

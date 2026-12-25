@@ -747,9 +747,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.deletePushSubscription (src/modules/notifications/repository.js:2114)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.deletePushSubscription (src/modules/notifications/repository.js:2162)",
    "tor": "notificationsRepository.deletePushSubscription",
-   "torOrt": "src/modules/notifications/repository.js:2114",
+   "torOrt": "src/modules/notifications/repository.js:2162",
    "eingabe": {
     "endpoint": "https://push.lauf4.invalid/m03"
    },
@@ -784,7 +784,7 @@
      "porte": "notificationsRepository.deletePushSubscription",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2224",
+     "zeile": "src/modules/notifications/repository.js:2272",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -867,9 +867,9 @@
     "konto": "p-vt2609-m02"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.deletePushSubscription (src/modules/notifications/repository.js:2114)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.deletePushSubscription (src/modules/notifications/repository.js:2162)",
    "tor": "notificationsRepository.deletePushSubscription",
-   "torOrt": "src/modules/notifications/repository.js:2114",
+   "torOrt": "src/modules/notifications/repository.js:2162",
    "eingabe": {
     "endpoint": "https://push.lauf4.invalid/m03"
    },
@@ -894,7 +894,7 @@
      "porte": "notificationsRepository.deletePushSubscription",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2224",
+     "zeile": "src/modules/notifications/repository.js:2272",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -943,9 +943,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.deletePushSubscription (src/modules/notifications/repository.js:2114)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.deletePushSubscription (src/modules/notifications/repository.js:2162)",
    "tor": "notificationsRepository.deletePushSubscription",
-   "torOrt": "src/modules/notifications/repository.js:2114",
+   "torOrt": "src/modules/notifications/repository.js:2162",
    "eingabe": {
     "endpoint": "https://push.lauf4.invalid/m03"
    },
@@ -1005,9 +1005,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.pushGeraetAbgleichen (src/modules/notifications/repository.js:2116)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.pushGeraetAbgleichen (src/modules/notifications/repository.js:2164)",
    "tor": "notificationsRepository.pushGeraetAbgleichen",
-   "torOrt": "src/modules/notifications/repository.js:2116",
+   "torOrt": "src/modules/notifications/repository.js:2164",
    "eingabe": {
     "sub": {
      "endpoint": "https://push.lauf4.invalid/m03",
@@ -1050,7 +1050,7 @@
      "porte": "notificationsRepository.pushGeraetAbgleichen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2224",
+     "zeile": "src/modules/notifications/repository.js:2272",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -1133,9 +1133,9 @@
     "konto": "p-vt2609-m02"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.pushGeraetAbgleichen (src/modules/notifications/repository.js:2116)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.pushGeraetAbgleichen (src/modules/notifications/repository.js:2164)",
    "tor": "notificationsRepository.pushGeraetAbgleichen",
-   "torOrt": "src/modules/notifications/repository.js:2116",
+   "torOrt": "src/modules/notifications/repository.js:2164",
    "eingabe": {
     "sub": {
      "endpoint": "https://push.lauf4.invalid/m03",
@@ -1168,7 +1168,7 @@
      "porte": "notificationsRepository.pushGeraetAbgleichen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2224",
+     "zeile": "src/modules/notifications/repository.js:2272",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -1217,9 +1217,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.pushGeraetAbgleichen (src/modules/notifications/repository.js:2116)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.pushGeraetAbgleichen (src/modules/notifications/repository.js:2164)",
    "tor": "notificationsRepository.pushGeraetAbgleichen",
-   "torOrt": "src/modules/notifications/repository.js:2116",
+   "torOrt": "src/modules/notifications/repository.js:2164",
    "eingabe": {
     "sub": {
      "endpoint": "https://push.lauf4.invalid/m03",
@@ -1287,9 +1287,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.pushProbeAnfordern (src/modules/notifications/repository.js:2118)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.pushProbeAnfordern (src/modules/notifications/repository.js:2166)",
    "tor": "notificationsRepository.pushProbeAnfordern",
-   "torOrt": "src/modules/notifications/repository.js:2118",
+   "torOrt": "src/modules/notifications/repository.js:2166",
    "eingabe": {
     "endpoint": "https://push.lauf4.invalid/m03",
     "titel": "LAUF 4",
@@ -1319,7 +1319,7 @@
      "porte": "notificationsRepository.pushProbeAnfordern",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2224",
+     "zeile": "src/modules/notifications/repository.js:2272",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -1402,9 +1402,9 @@
     "konto": "p-vt2609-m02"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.pushProbeAnfordern (src/modules/notifications/repository.js:2118)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.pushProbeAnfordern (src/modules/notifications/repository.js:2166)",
    "tor": "notificationsRepository.pushProbeAnfordern",
-   "torOrt": "src/modules/notifications/repository.js:2118",
+   "torOrt": "src/modules/notifications/repository.js:2166",
    "eingabe": {
     "endpoint": "https://push.lauf4.invalid/m03",
     "titel": "LAUF 4",
@@ -1431,7 +1431,7 @@
      "porte": "notificationsRepository.pushProbeAnfordern",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2224",
+     "zeile": "src/modules/notifications/repository.js:2272",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -1480,9 +1480,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.pushProbeAnfordern (src/modules/notifications/repository.js:2118)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.pushProbeAnfordern (src/modules/notifications/repository.js:2166)",
    "tor": "notificationsRepository.pushProbeAnfordern",
-   "torOrt": "src/modules/notifications/repository.js:2118",
+   "torOrt": "src/modules/notifications/repository.js:2166",
    "eingabe": {
     "endpoint": "https://push.lauf4.invalid/m03",
     "titel": "LAUF 4",
@@ -1544,9 +1544,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.savePushSubscription (src/modules/notifications/repository.js:2113)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.savePushSubscription (src/modules/notifications/repository.js:2161)",
    "tor": "notificationsRepository.savePushSubscription",
-   "torOrt": "src/modules/notifications/repository.js:2113",
+   "torOrt": "src/modules/notifications/repository.js:2161",
    "eingabe": {
     "sub": {
      "endpoint": "https://push.lauf4.invalid/m03",
@@ -1588,7 +1588,7 @@
      "porte": "notificationsRepository.savePushSubscription",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2224",
+     "zeile": "src/modules/notifications/repository.js:2272",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -1671,9 +1671,9 @@
     "konto": "p-vt2609-m02"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.savePushSubscription (src/modules/notifications/repository.js:2113)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.savePushSubscription (src/modules/notifications/repository.js:2161)",
    "tor": "notificationsRepository.savePushSubscription",
-   "torOrt": "src/modules/notifications/repository.js:2113",
+   "torOrt": "src/modules/notifications/repository.js:2161",
    "eingabe": {
     "sub": {
      "endpoint": "https://push.lauf4.invalid/m03",
@@ -1705,7 +1705,7 @@
      "porte": "notificationsRepository.savePushSubscription",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2224",
+     "zeile": "src/modules/notifications/repository.js:2272",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -1754,9 +1754,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.savePushSubscription (src/modules/notifications/repository.js:2113)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.savePushSubscription (src/modules/notifications/repository.js:2161)",
    "tor": "notificationsRepository.savePushSubscription",
-   "torOrt": "src/modules/notifications/repository.js:2113",
+   "torOrt": "src/modules/notifications/repository.js:2161",
    "eingabe": {
     "sub": {
      "endpoint": "https://push.lauf4.invalid/m03",
@@ -3211,7 +3211,7 @@
    }
   },
   {
-   "id": "2026-12-09|einsatzleiter|recht-entzogen|notificationsRepository.ablehnen#kontrolle",
+   "id": "2026-12-09|einsatzleiter|recht-entzogen|notificationsRepository.ablaufGesagt#kontrolle",
    "tag": "2026-12-09",
    "uhr": "2026-12-09T18:34",
    "akteur": {
@@ -3219,9 +3219,73 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.ablehnen (src/modules/notifications/repository.js:1982)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.ablaufGesagt (src/modules/notifications/repository.js:2092)",
+   "tor": "notificationsRepository.ablaufGesagt",
+   "torOrt": "src/modules/notifications/repository.js:2092",
+   "eingabe": {
+    "dok": [
+     "{dokumentId de M06}"
+    ],
+    "ma": [
+     "m06"
+    ]
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Benachrichtigungen“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "notificationsRepository.ablaufGesagt",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "gruen",
+     "zeile": "src/modules/notifications/repository.js:2272",
+     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Benachrichtigungen“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "halter": "einsatzleiter",
+     "bereich": "meldungen"
+    }
+   ],
+   "deckt": [
+    "kontrolle:notificationsRepository.ablaufGesagt|LIVE RIGHT REMOVED",
+    "tor:notificationsRepository.ablaufGesagt"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "aucun écran : appelée par verwaltung/ablaufBestand.js avant les cloches d'échéance"
+   },
+   "text": "Einsatzleitung, droit retiré dans la même session, tente notificationsRepository.ablaufGesagt : refus",
+   "nach": [
+    "2026-12-09|master|rechte-entzug|meldungen|einsatzleiter#kontrolle"
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "meldungen"
+    }
+   }
+  },
+  {
+   "id": "2026-12-09|einsatzleiter|recht-entzogen|notificationsRepository.ablehnen#kontrolle",
+   "tag": "2026-12-09",
+   "uhr": "2026-12-09T18:35",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.ablehnen (src/modules/notifications/repository.js:2023)",
    "tor": "notificationsRepository.ablehnen",
-   "torOrt": "src/modules/notifications/repository.js:1982",
+   "torOrt": "src/modules/notifications/repository.js:2023",
    "eingabe": {
     "who": {
      "art": "ma",
@@ -3259,7 +3323,7 @@
      "porte": "notificationsRepository.ablehnen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2224",
+     "zeile": "src/modules/notifications/repository.js:2272",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Benachrichtigungen“ nicht schreiben",
@@ -3301,15 +3365,15 @@
   {
    "id": "2026-12-09|einsatzleiter|recht-entzogen|notificationsRepository.ablehnungGrundKorrigieren#kontrolle",
    "tag": "2026-12-09",
-   "uhr": "2026-12-09T18:35",
+   "uhr": "2026-12-09T18:36",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.ablehnungGrundKorrigieren (src/modules/notifications/repository.js:2015)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.ablehnungGrundKorrigieren (src/modules/notifications/repository.js:2056)",
    "tor": "notificationsRepository.ablehnungGrundKorrigieren",
-   "torOrt": "src/modules/notifications/repository.js:2015",
+   "torOrt": "src/modules/notifications/repository.js:2056",
    "eingabe": {
     "who": {
      "art": "ma",
@@ -3340,7 +3404,7 @@
      "porte": "notificationsRepository.ablehnungGrundKorrigieren",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2224",
+     "zeile": "src/modules/notifications/repository.js:2272",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Benachrichtigungen“ nicht schreiben",
@@ -3379,15 +3443,15 @@
   {
    "id": "2026-12-09|einsatzleiter|recht-entzogen|notificationsRepository.bestaetigen#kontrolle",
    "tag": "2026-12-09",
-   "uhr": "2026-12-09T18:36",
+   "uhr": "2026-12-09T18:37",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.bestaetigen (src/modules/notifications/repository.js:1981)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.bestaetigen (src/modules/notifications/repository.js:2022)",
    "tor": "notificationsRepository.bestaetigen",
-   "torOrt": "src/modules/notifications/repository.js:1981",
+   "torOrt": "src/modules/notifications/repository.js:2022",
    "eingabe": {
     "who": {
      "art": "ma",
@@ -3424,7 +3488,7 @@
      "porte": "notificationsRepository.bestaetigen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2224",
+     "zeile": "src/modules/notifications/repository.js:2272",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Benachrichtigungen“ nicht schreiben",
@@ -3466,15 +3530,15 @@
   {
    "id": "2026-12-09|einsatzleiter|recht-entzogen|notificationsRepository.deletePushSubscription#kontrolle",
    "tag": "2026-12-09",
-   "uhr": "2026-12-09T18:37",
+   "uhr": "2026-12-09T18:38",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.deletePushSubscription (src/modules/notifications/repository.js:2114)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.deletePushSubscription (src/modules/notifications/repository.js:2162)",
    "tor": "notificationsRepository.deletePushSubscription",
-   "torOrt": "src/modules/notifications/repository.js:2114",
+   "torOrt": "src/modules/notifications/repository.js:2162",
    "eingabe": {
     "endpoint": "https://push.lauf4.invalid/m03"
    },
@@ -3499,7 +3563,7 @@
      "porte": "notificationsRepository.deletePushSubscription",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2224",
+     "zeile": "src/modules/notifications/repository.js:2272",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Benachrichtigungen“ nicht schreiben",
@@ -3538,15 +3602,15 @@
   {
    "id": "2026-12-09|einsatzleiter|recht-entzogen|notificationsRepository.erinnern#kontrolle",
    "tag": "2026-12-09",
-   "uhr": "2026-12-09T18:38",
+   "uhr": "2026-12-09T18:39",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.erinnern (src/modules/notifications/repository.js:1983)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.erinnern (src/modules/notifications/repository.js:2024)",
    "tor": "notificationsRepository.erinnern",
-   "torOrt": "src/modules/notifications/repository.js:1983",
+   "torOrt": "src/modules/notifications/repository.js:2024",
    "eingabe": {
     "who": {
      "art": "dispo",
@@ -3584,7 +3648,7 @@
      "porte": "notificationsRepository.erinnern",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2224",
+     "zeile": "src/modules/notifications/repository.js:2272",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Benachrichtigungen“ nicht schreiben",
@@ -3623,15 +3687,15 @@
   {
    "id": "2026-12-09|einsatzleiter|recht-entzogen|notificationsRepository.letzteLesemarkierungZuruecknehmen#kontrolle",
    "tag": "2026-12-09",
-   "uhr": "2026-12-09T18:39",
+   "uhr": "2026-12-09T18:40",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.letzteLesemarkierungZuruecknehmen (src/modules/notifications/repository.js:2009)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.letzteLesemarkierungZuruecknehmen (src/modules/notifications/repository.js:2050)",
    "tor": "notificationsRepository.letzteLesemarkierungZuruecknehmen",
-   "torOrt": "src/modules/notifications/repository.js:2009",
+   "torOrt": "src/modules/notifications/repository.js:2050",
    "eingabe": {
     "who": {
      "art": "dispo",
@@ -3668,7 +3732,7 @@
      "porte": "notificationsRepository.letzteLesemarkierungZuruecknehmen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2224",
+     "zeile": "src/modules/notifications/repository.js:2272",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Benachrichtigungen“ nicht schreiben",
@@ -3707,15 +3771,15 @@
   {
    "id": "2026-12-09|einsatzleiter|recht-entzogen|notificationsRepository.markAlleGelesen#kontrolle",
    "tag": "2026-12-09",
-   "uhr": "2026-12-09T18:40",
+   "uhr": "2026-12-09T18:41",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markAlleGelesen (src/modules/notifications/repository.js:1980)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markAlleGelesen (src/modules/notifications/repository.js:2021)",
    "tor": "notificationsRepository.markAlleGelesen",
-   "torOrt": "src/modules/notifications/repository.js:1980",
+   "torOrt": "src/modules/notifications/repository.js:2021",
    "eingabe": {
     "who": {
      "art": "dispo",
@@ -3751,7 +3815,7 @@
      "porte": "notificationsRepository.markAlleGelesen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2224",
+     "zeile": "src/modules/notifications/repository.js:2272",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Benachrichtigungen“ nicht schreiben",
@@ -3790,15 +3854,15 @@
   {
    "id": "2026-12-09|einsatzleiter|recht-entzogen|notificationsRepository.markGelesen#kontrolle",
    "tag": "2026-12-09",
-   "uhr": "2026-12-09T18:41",
+   "uhr": "2026-12-09T18:42",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markGelesen (src/modules/notifications/repository.js:1967)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markGelesen (src/modules/notifications/repository.js:2008)",
    "tor": "notificationsRepository.markGelesen",
-   "torOrt": "src/modules/notifications/repository.js:1967",
+   "torOrt": "src/modules/notifications/repository.js:2008",
    "eingabe": {
     "who": {
      "art": "ma",
@@ -3835,7 +3899,7 @@
      "porte": "notificationsRepository.markGelesen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2224",
+     "zeile": "src/modules/notifications/repository.js:2272",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Benachrichtigungen“ nicht schreiben",
@@ -3877,15 +3941,15 @@
   {
    "id": "2026-12-09|einsatzleiter|recht-entzogen|notificationsRepository.markUngelesen#kontrolle",
    "tag": "2026-12-09",
-   "uhr": "2026-12-09T18:42",
+   "uhr": "2026-12-09T18:43",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markUngelesen (src/modules/notifications/repository.js:2005)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markUngelesen (src/modules/notifications/repository.js:2046)",
    "tor": "notificationsRepository.markUngelesen",
-   "torOrt": "src/modules/notifications/repository.js:2005",
+   "torOrt": "src/modules/notifications/repository.js:2046",
    "eingabe": {
     "who": {
      "art": "ma",
@@ -3923,7 +3987,7 @@
      "porte": "notificationsRepository.markUngelesen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2224",
+     "zeile": "src/modules/notifications/repository.js:2272",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Benachrichtigungen“ nicht schreiben",
@@ -3965,15 +4029,15 @@
   {
    "id": "2026-12-09|einsatzleiter|recht-entzogen|notificationsRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-12-09",
-   "uhr": "2026-12-09T18:43",
+   "uhr": "2026-12-09T18:44",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.mitarbeiterEntfernt (src/modules/notifications/repository.js:2100)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.mitarbeiterEntfernt (src/modules/notifications/repository.js:2148)",
    "tor": "notificationsRepository.mitarbeiterEntfernt",
-   "torOrt": "src/modules/notifications/repository.js:2100",
+   "torOrt": "src/modules/notifications/repository.js:2148",
    "eingabe": {
     "maId": "m15",
     "akteur": "Einsatzleitung",
@@ -4000,7 +4064,7 @@
      "porte": "notificationsRepository.mitarbeiterEntfernt",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2224",
+     "zeile": "src/modules/notifications/repository.js:2272",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Benachrichtigungen“ nicht schreiben",
@@ -4033,15 +4097,15 @@
   {
    "id": "2026-12-09|einsatzleiter|recht-entzogen|notificationsRepository.pushGeraetAbgleichen#kontrolle",
    "tag": "2026-12-09",
-   "uhr": "2026-12-09T18:44",
+   "uhr": "2026-12-09T18:45",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.pushGeraetAbgleichen (src/modules/notifications/repository.js:2116)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.pushGeraetAbgleichen (src/modules/notifications/repository.js:2164)",
    "tor": "notificationsRepository.pushGeraetAbgleichen",
-   "torOrt": "src/modules/notifications/repository.js:2116",
+   "torOrt": "src/modules/notifications/repository.js:2164",
    "eingabe": {
     "sub": {
      "endpoint": "https://push.lauf4.invalid/m03",
@@ -4074,7 +4138,7 @@
      "porte": "notificationsRepository.pushGeraetAbgleichen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2224",
+     "zeile": "src/modules/notifications/repository.js:2272",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Benachrichtigungen“ nicht schreiben",
@@ -4113,15 +4177,15 @@
   {
    "id": "2026-12-09|einsatzleiter|recht-entzogen|notificationsRepository.pushProbeAnfordern#kontrolle",
    "tag": "2026-12-09",
-   "uhr": "2026-12-09T18:45",
+   "uhr": "2026-12-09T18:46",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.pushProbeAnfordern (src/modules/notifications/repository.js:2118)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.pushProbeAnfordern (src/modules/notifications/repository.js:2166)",
    "tor": "notificationsRepository.pushProbeAnfordern",
-   "torOrt": "src/modules/notifications/repository.js:2118",
+   "torOrt": "src/modules/notifications/repository.js:2166",
    "eingabe": {
     "endpoint": "https://push.lauf4.invalid/m03",
     "titel": "LAUF 4",
@@ -4148,7 +4212,7 @@
      "porte": "notificationsRepository.pushProbeAnfordern",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2224",
+     "zeile": "src/modules/notifications/repository.js:2272",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Benachrichtigungen“ nicht schreiben",
@@ -4187,15 +4251,15 @@
   {
    "id": "2026-12-09|einsatzleiter|recht-entzogen|notificationsRepository.quittungZuruecknehmen#kontrolle",
    "tag": "2026-12-09",
-   "uhr": "2026-12-09T18:46",
+   "uhr": "2026-12-09T18:47",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.quittungZuruecknehmen (src/modules/notifications/repository.js:2006)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.quittungZuruecknehmen (src/modules/notifications/repository.js:2047)",
    "tor": "notificationsRepository.quittungZuruecknehmen",
-   "torOrt": "src/modules/notifications/repository.js:2006",
+   "torOrt": "src/modules/notifications/repository.js:2047",
    "eingabe": {
     "who": {
      "art": "ma",
@@ -4233,7 +4297,7 @@
      "porte": "notificationsRepository.quittungZuruecknehmen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2224",
+     "zeile": "src/modules/notifications/repository.js:2272",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Benachrichtigungen“ nicht schreiben",
@@ -4275,15 +4339,15 @@
   {
    "id": "2026-12-09|einsatzleiter|recht-entzogen|notificationsRepository.raeumeAuf#kontrolle",
    "tag": "2026-12-09",
-   "uhr": "2026-12-09T18:47",
+   "uhr": "2026-12-09T18:48",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.raeumeAuf (src/modules/notifications/repository.js:2071)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.raeumeAuf (src/modules/notifications/repository.js:2119)",
    "tor": "notificationsRepository.raeumeAuf",
-   "torOrt": "src/modules/notifications/repository.js:2071",
+   "torOrt": "src/modules/notifications/repository.js:2119",
    "eingabe": {
     "praefix": "fz-tuev:",
     "typen": [
@@ -4315,7 +4379,7 @@
      "porte": "notificationsRepository.raeumeAuf",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2224",
+     "zeile": "src/modules/notifications/repository.js:2272",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Benachrichtigungen“ nicht schreiben",
@@ -4351,15 +4415,15 @@
   {
    "id": "2026-12-09|einsatzleiter|recht-entzogen|notificationsRepository.savePushSubscription#kontrolle",
    "tag": "2026-12-09",
-   "uhr": "2026-12-09T18:48",
+   "uhr": "2026-12-09T18:49",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.savePushSubscription (src/modules/notifications/repository.js:2113)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.savePushSubscription (src/modules/notifications/repository.js:2161)",
    "tor": "notificationsRepository.savePushSubscription",
-   "torOrt": "src/modules/notifications/repository.js:2113",
+   "torOrt": "src/modules/notifications/repository.js:2161",
    "eingabe": {
     "sub": {
      "endpoint": "https://push.lauf4.invalid/m03",
@@ -4391,7 +4455,7 @@
      "porte": "notificationsRepository.savePushSubscription",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2224",
+     "zeile": "src/modules/notifications/repository.js:2272",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Benachrichtigungen“ nicht schreiben",
@@ -4430,15 +4494,15 @@
   {
    "id": "2026-12-09|einsatzleiter|recht-entzogen|notificationsRepository.sende#kontrolle",
    "tag": "2026-12-09",
-   "uhr": "2026-12-09T18:49",
+   "uhr": "2026-12-09T18:50",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.sende (src/modules/notifications/repository.js:2121)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.sende (src/modules/notifications/repository.js:2169)",
    "tor": "notificationsRepository.sende",
-   "torOrt": "src/modules/notifications/repository.js:2121",
+   "torOrt": "src/modules/notifications/repository.js:2169",
    "eingabe": {
     "n": {
      "id": "schicht-zuweisung:m03:23.11-29.11.26:2:3",
@@ -4478,7 +4542,7 @@
      "porte": "notificationsRepository.sende",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2224",
+     "zeile": "src/modules/notifications/repository.js:2272",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Benachrichtigungen“ nicht schreiben",
@@ -4511,15 +4575,15 @@
   {
    "id": "2026-12-09|einsatzleiter|recht-entzogen|notificationsRepository.sendeAlle#kontrolle",
    "tag": "2026-12-09",
-   "uhr": "2026-12-09T18:50",
+   "uhr": "2026-12-09T18:51",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.sendeAlle (src/modules/notifications/repository.js:2170)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.sendeAlle (src/modules/notifications/repository.js:2218)",
    "tor": "notificationsRepository.sendeAlle",
-   "torOrt": "src/modules/notifications/repository.js:2170",
+   "torOrt": "src/modules/notifications/repository.js:2218",
    "eingabe": {
     "liste": [
      {
@@ -4589,7 +4653,7 @@
      "porte": "notificationsRepository.sendeAlle",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2224",
+     "zeile": "src/modules/notifications/repository.js:2272",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Benachrichtigungen“ nicht schreiben",
@@ -4622,15 +4686,15 @@
   {
    "id": "2026-12-09|einsatzleiter|recht-entzogen|notificationsRepository.zurueckziehen#kontrolle",
    "tag": "2026-12-09",
-   "uhr": "2026-12-09T18:51",
+   "uhr": "2026-12-09T18:52",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.zurueckziehen (src/modules/notifications/repository.js:2028)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.zurueckziehen (src/modules/notifications/repository.js:2069)",
    "tor": "notificationsRepository.zurueckziehen",
-   "torOrt": "src/modules/notifications/repository.js:2028",
+   "torOrt": "src/modules/notifications/repository.js:2069",
    "eingabe": {
     "id": "schicht-zuweisung:m03:23.11-29.11.26:2:3",
     "basis": {
@@ -4657,7 +4721,7 @@
      "porte": "notificationsRepository.zurueckziehen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2224",
+     "zeile": "src/modules/notifications/repository.js:2272",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Benachrichtigungen“ nicht schreiben",
@@ -4690,15 +4754,15 @@
   {
    "id": "2026-12-09|einsatzleiter|recht-entzogen|notificationsRepository.zurueckziehenAlle#kontrolle",
    "tag": "2026-12-09",
-   "uhr": "2026-12-09T18:52",
+   "uhr": "2026-12-09T18:53",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.zurueckziehenAlle (src/modules/notifications/repository.js:2050)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.zurueckziehenAlle (src/modules/notifications/repository.js:2098)",
    "tor": "notificationsRepository.zurueckziehenAlle",
-   "torOrt": "src/modules/notifications/repository.js:2050",
+   "torOrt": "src/modules/notifications/repository.js:2098",
    "eingabe": {
     "ids": [
      "schicht-zuweisung:m03:23.11-29.11.26:2:3",
@@ -4729,7 +4793,7 @@
      "porte": "notificationsRepository.zurueckziehenAlle",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2224",
+     "zeile": "src/modules/notifications/repository.js:2272",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Benachrichtigungen“ nicht schreiben",
@@ -4762,7 +4826,7 @@
   {
    "id": "2026-12-09|einsatzleiter|recht-entzogen|verwaltungRepository.dokumentAblaufMelden#kontrolle",
    "tag": "2026-12-09",
-   "uhr": "2026-12-09T18:53",
+   "uhr": "2026-12-09T18:54",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -4837,7 +4901,7 @@
   {
    "id": "2026-12-09|master|rechte-rueckgabe|meldungen|einsatzleiter#kontrolle",
    "tag": "2026-12-09",
-   "uhr": "2026-12-09T18:54",
+   "uhr": "2026-12-09T18:55",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -4884,6 +4948,7 @@
     "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
    },
    "nach": [
+    "2026-12-09|einsatzleiter|recht-entzogen|notificationsRepository.ablaufGesagt#kontrolle",
     "2026-12-09|einsatzleiter|recht-entzogen|notificationsRepository.ablehnen#kontrolle",
     "2026-12-09|einsatzleiter|recht-entzogen|notificationsRepository.ablehnungGrundKorrigieren#kontrolle",
     "2026-12-09|einsatzleiter|recht-entzogen|notificationsRepository.bestaetigen#kontrolle",
@@ -4909,7 +4974,7 @@
   {
    "id": "2026-12-09|qm|ohne-m2|auditMappeRepository.anlegen#kontrolle",
    "tag": "2026-12-09",
-   "uhr": "2026-12-09T18:55",
+   "uhr": "2026-12-09T18:56",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -4974,7 +5039,7 @@
   {
    "id": "2026-12-09|qm|ohne-m2|auditMappeRepository.umfangSetzen#kontrolle",
    "tag": "2026-12-09",
-   "uhr": "2026-12-09T18:56",
+   "uhr": "2026-12-09T18:57",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -5072,15 +5137,15 @@
   {
    "id": "2026-12-09|mitarbeiter|ohne-m2|notificationsRepository.deletePushSubscription#kontrolle",
    "tag": "2026-12-09",
-   "uhr": "2026-12-09T18:57",
+   "uhr": "2026-12-09T18:58",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.deletePushSubscription (src/modules/notifications/repository.js:2114)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.deletePushSubscription (src/modules/notifications/repository.js:2162)",
    "tor": "notificationsRepository.deletePushSubscription",
-   "torOrt": "src/modules/notifications/repository.js:2114",
+   "torOrt": "src/modules/notifications/repository.js:2162",
    "eingabe": {
     "endpoint": "https://push.lauf4.invalid/m03"
    },
@@ -5134,15 +5199,15 @@
   {
    "id": "2026-12-09|mitarbeiter|ohne-m2|notificationsRepository.pushGeraetAbgleichen#kontrolle",
    "tag": "2026-12-09",
-   "uhr": "2026-12-09T18:58",
+   "uhr": "2026-12-09T18:59",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.pushGeraetAbgleichen (src/modules/notifications/repository.js:2116)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.pushGeraetAbgleichen (src/modules/notifications/repository.js:2164)",
    "tor": "notificationsRepository.pushGeraetAbgleichen",
-   "torOrt": "src/modules/notifications/repository.js:2116",
+   "torOrt": "src/modules/notifications/repository.js:2164",
    "eingabe": {
     "sub": {
      "endpoint": "https://push.lauf4.invalid/m03",
@@ -5204,15 +5269,15 @@
   {
    "id": "2026-12-09|mitarbeiter|ohne-m2|notificationsRepository.pushProbeAnfordern#kontrolle",
    "tag": "2026-12-09",
-   "uhr": "2026-12-09T18:59",
+   "uhr": "2026-12-09T19:00",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.pushProbeAnfordern (src/modules/notifications/repository.js:2118)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.pushProbeAnfordern (src/modules/notifications/repository.js:2166)",
    "tor": "notificationsRepository.pushProbeAnfordern",
-   "torOrt": "src/modules/notifications/repository.js:2118",
+   "torOrt": "src/modules/notifications/repository.js:2166",
    "eingabe": {
     "endpoint": "https://push.lauf4.invalid/m03",
     "titel": "LAUF 4",
@@ -5268,15 +5333,15 @@
   {
    "id": "2026-12-09|mitarbeiter|ohne-m2|notificationsRepository.savePushSubscription#kontrolle",
    "tag": "2026-12-09",
-   "uhr": "2026-12-09T19:00",
+   "uhr": "2026-12-09T19:01",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.savePushSubscription (src/modules/notifications/repository.js:2113)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.savePushSubscription (src/modules/notifications/repository.js:2161)",
    "tor": "notificationsRepository.savePushSubscription",
-   "torOrt": "src/modules/notifications/repository.js:2113",
+   "torOrt": "src/modules/notifications/repository.js:2161",
    "eingabe": {
     "sub": {
      "endpoint": "https://push.lauf4.invalid/m03",
@@ -5337,7 +5402,7 @@
   {
    "id": "2026-12-09|qm|ohne-m2|auditMappeRepository.befundSetzen#kontrolle",
    "tag": "2026-12-09",
-   "uhr": "2026-12-09T19:01",
+   "uhr": "2026-12-09T19:02",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -5404,7 +5469,7 @@
   {
    "id": "2026-12-09|qm|ohne-m2|auditMappeRepository.gleisSetzen#kontrolle",
    "tag": "2026-12-09",
-   "uhr": "2026-12-09T19:02",
+   "uhr": "2026-12-09T19:03",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -5481,7 +5546,7 @@
   {
    "id": "2026-12-09|qm|ohne-m2|auditMappeRepository.zurueckziehen#kontrolle",
    "tag": "2026-12-09",
-   "uhr": "2026-12-09T19:03",
+   "uhr": "2026-12-09T19:04",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -5542,7 +5607,7 @@
   {
    "id": "2026-12-09|qm|ohne-m2|auditMappeRepository.wiederherstellen#kontrolle",
    "tag": "2026-12-09",
-   "uhr": "2026-12-09T19:04",
+   "uhr": "2026-12-09T19:05",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -5602,7 +5667,7 @@
   {
    "id": "2026-12-09|qm|ohne-grund|auditMappeRepository.zurueckziehen#kontrolle",
    "tag": "2026-12-09",
-   "uhr": "2026-12-09T19:05",
+   "uhr": "2026-12-09T19:06",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -5666,7 +5731,7 @@
   {
    "id": "2026-12-09|qm|passage|auditMappeRepository.zurueckziehen#kontrolle",
    "tag": "2026-12-09",
-   "uhr": "2026-12-09T19:06",
+   "uhr": "2026-12-09T19:07",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -5830,7 +5895,7 @@
   {
    "id": "2026-12-09|statistiker|falscher-akteur|auditMappeRepository.zurueckziehen#kontrolle",
    "tag": "2026-12-09",
-   "uhr": "2026-12-09T19:07",
+   "uhr": "2026-12-09T19:08",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -5906,7 +5971,7 @@
   {
    "id": "2026-12-09|gf|veraltet|auditMappeRepository.zurueckziehen#kontrolle",
    "tag": "2026-12-09",
-   "uhr": "2026-12-09T19:08",
+   "uhr": "2026-12-09T19:09",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -6001,7 +6066,7 @@
   {
    "id": "2026-12-09|qm|passage|auditMappeRepository.wiederherstellen#kontrolle",
    "tag": "2026-12-09",
-   "uhr": "2026-12-09T19:09",
+   "uhr": "2026-12-09T19:10",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -6161,7 +6226,7 @@
   {
    "id": "2026-12-09|statistiker|falscher-akteur|auditMappeRepository.wiederherstellen#kontrolle",
    "tag": "2026-12-09",
-   "uhr": "2026-12-09T19:10",
+   "uhr": "2026-12-09T19:11",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -6236,7 +6301,7 @@
   {
    "id": "2026-12-09|gf|veraltet|auditMappeRepository.wiederherstellen#kontrolle",
    "tag": "2026-12-09",
-   "uhr": "2026-12-09T19:11",
+   "uhr": "2026-12-09T19:12",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -6330,7 +6395,7 @@
   {
    "id": "2026-12-09|qm|ohne-r2|auditMappeRepository.umfangSetzen#kontrolle",
    "tag": "2026-12-09",
-   "uhr": "2026-12-09T19:12",
+   "uhr": "2026-12-09T19:13",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -6466,15 +6531,15 @@
   {
    "id": "2026-12-09|mitarbeiter|ohne-r2|notificationsRepository.deletePushSubscription#kontrolle",
    "tag": "2026-12-09",
-   "uhr": "2026-12-09T19:13",
+   "uhr": "2026-12-09T19:14",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.deletePushSubscription (src/modules/notifications/repository.js:2114)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.deletePushSubscription (src/modules/notifications/repository.js:2162)",
    "tor": "notificationsRepository.deletePushSubscription",
-   "torOrt": "src/modules/notifications/repository.js:2114",
+   "torOrt": "src/modules/notifications/repository.js:2162",
    "eingabe": {
     "endpoint": "https://push.lauf4.invalid/m03"
    },
@@ -6533,15 +6598,15 @@
   {
    "id": "2026-12-09|mitarbeiter|ohne-r2|notificationsRepository.pushGeraetAbgleichen#kontrolle",
    "tag": "2026-12-09",
-   "uhr": "2026-12-09T19:14",
+   "uhr": "2026-12-09T19:15",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.pushGeraetAbgleichen (src/modules/notifications/repository.js:2116)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.pushGeraetAbgleichen (src/modules/notifications/repository.js:2164)",
    "tor": "notificationsRepository.pushGeraetAbgleichen",
-   "torOrt": "src/modules/notifications/repository.js:2116",
+   "torOrt": "src/modules/notifications/repository.js:2164",
    "eingabe": {
     "sub": {
      "endpoint": "https://push.lauf4.invalid/m03",
@@ -6608,15 +6673,15 @@
   {
    "id": "2026-12-09|mitarbeiter|ohne-r2|notificationsRepository.pushProbeAnfordern#kontrolle",
    "tag": "2026-12-09",
-   "uhr": "2026-12-09T19:15",
+   "uhr": "2026-12-09T19:16",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.pushProbeAnfordern (src/modules/notifications/repository.js:2118)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.pushProbeAnfordern (src/modules/notifications/repository.js:2166)",
    "tor": "notificationsRepository.pushProbeAnfordern",
-   "torOrt": "src/modules/notifications/repository.js:2118",
+   "torOrt": "src/modules/notifications/repository.js:2166",
    "eingabe": {
     "endpoint": "https://push.lauf4.invalid/m03",
     "titel": "LAUF 4",
@@ -6672,15 +6737,15 @@
   {
    "id": "2026-12-09|mitarbeiter|ohne-r2|notificationsRepository.savePushSubscription#kontrolle",
    "tag": "2026-12-09",
-   "uhr": "2026-12-09T19:16",
+   "uhr": "2026-12-09T19:17",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.savePushSubscription (src/modules/notifications/repository.js:2113)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.savePushSubscription (src/modules/notifications/repository.js:2161)",
    "tor": "notificationsRepository.savePushSubscription",
-   "torOrt": "src/modules/notifications/repository.js:2113",
+   "torOrt": "src/modules/notifications/repository.js:2161",
    "eingabe": {
     "sub": {
      "endpoint": "https://push.lauf4.invalid/m03",
@@ -6746,7 +6811,7 @@
   {
    "id": "2026-12-09|qm|ohne-r2|auditMappeRepository.befundSetzen#kontrolle",
    "tag": "2026-12-09",
-   "uhr": "2026-12-09T19:17",
+   "uhr": "2026-12-09T19:18",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -6826,7 +6891,7 @@
   {
    "id": "2026-12-09|qm|ohne-r2|auditMappeRepository.gleisSetzen#kontrolle",
    "tag": "2026-12-09",
-   "uhr": "2026-12-09T19:18",
+   "uhr": "2026-12-09T19:19",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"

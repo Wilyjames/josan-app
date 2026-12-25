@@ -51,8 +51,11 @@ export function knopfVon({ loesung: l, dinge, haupt = !!l.haupt }) {
   const n = dinge.length, f = felder(l).map((e, i) => ({ id: e.id || `f${i}`, art: e.art, wort: e.wort, vor: typeof e.vor === "function" ? e.vor(dinge) ?? "" : e.vor || "", ...(e.wahl ? { wahl: e.wahl(dinge) } : {}), quelle: !!e.quelle, ...(e.frei ? { frei: true } : {}) }));
   return { id: l.id, knopf: l.knopf(n, dinge), kurz: (typeof l.kurz === "function" ? l.kurz(n, dinge) : l.kurz) || l.knopf(n, dinge), wirkung: l.wirkung(n, dinge), haupt: !!haupt, n, dinge: seitenIds(dinge), ...(f.length ? { eingabe: f } : {}), ...(l.bestaetigen ? { bestaetigen: typeof l.bestaetigen === "function" ? l.bestaetigen(n, dinge) : l.bestaetigen } : {}) };
 }
+const OBEN = 6;
 /** Tout ce qu'une fenêtre montre : { knoepfe, zeilen: { [ding.id]: [KNOPF] } }. Une ligne ne porte que ses propres gestes ; la tâche seulement si elle n'a rien d'autre. */
 export function knoepfeFuer(ursache, dinge, wer, { zeilen = true, geht = null } = {}) {
   const l = dingeRein(dinge), je = {}; if (zeilen) for (const d of l) { const z = loesungenFuer(ursache, [d], wer, { zeile: true, geht }); je[d.id] = z.map(knopfVon); }
-  return { knoepfe: loesungenFuer(ursache, l, wer, { geht }).map(knopfVon), zeilen: je };
+  const oben = loesungenFuer(ursache, l, wer, { geht }), h = oben.find((x) => x.haupt), fremd = oben.some((x) => x.dinge.some((d) => d.u && d.u !== ursache && x.loesung.ursache !== ursache));
+  // Meldungen mit verschiedenen Sachen in einem Fenster : oben der volle Knopf, seine Alternativen und der beste Weg der anderen, höchstens sechs ; alles andere steht auf seiner Zeile
+  return { knoepfe: (fremd && l.length > 1 ? oben.filter((x) => x.haupt || x.loesung.haupt || x.loesung.ursache === h.loesung.ursache).slice(0, OBEN) : oben).map(knopfVon), zeilen: je };
 }
