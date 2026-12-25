@@ -135,18 +135,18 @@
      "geste": "abwesenheit.urlaubVerbuchen",
      "profil": "verwaltung",
      "ecran": "keine (Folge)",
-     "beleg": "src/modules/abwesenheit/wirkung.js:91"
+     "beleg": "src/modules/abwesenheit/wirkung.js:92"
     },
     {
      "geste": "abwesenheit.entscheidMaBenachrichtigen",
      "profil": "verwaltung",
      "ecran": "keine (Folge)",
-     "beleg": "src/modules/abwesenheit/wirkung.js:278"
+     "beleg": "src/modules/abwesenheit/wirkung.js:280"
     }
    ],
    "endSignal": {
     "was": "nachricht Nachricht in state:msgs « ✅/✕ Urlaub — genehmigt/abgelehnt … » (id abw:<id>:<status>)",
-    "beleg": "src/modules/abwesenheit/wirkung.js:278",
+    "beleg": "src/modules/abwesenheit/wirkung.js:280",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -426,7 +426,7 @@
    ],
    "endSignal": {
     "was": "notification Einsatzleitung benachrichtigt (Zuweisung → « noch unsicher »)",
-    "beleg": "src/modules/bestaetigung/repository.js:1081",
+    "beleg": "src/modules/bestaetigung/repository.js:1089",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -656,7 +656,7 @@
    "titel_de": "Einplanung über Wily",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « Ja, ausführen » — AssistentFrage (vue assistent) src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:106",
+    "was": "clic · « Ja, ausführen » — AssistentFrage (vue assistent) src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:109",
     "beleg": "src/legacy/App.jsx:5989",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -1781,7 +1781,7 @@
    ],
    "endSignal": {
     "was": "cloche an dispo:fahrgemeinschaft, einsatzleiter",
-    "beleg": "src/modules/fahrgemeinschaft/repository.js:1602",
+    "beleg": "src/modules/fahrgemeinschaft/repository.js:1605",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],
@@ -2708,7 +2708,7 @@
    ],
    "endSignal": {
     "was": "verlauf plan_konflikt_geloest (wahl server)",
-    "beleg": "src/data/repositories/planung.js:1015",
+    "beleg": "src/data/repositories/planung.js:1017",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],
@@ -3565,7 +3565,7 @@
    ],
    "endSignal": {
     "was": "cloche fahrgemeinschaft_bestaetigt an Mitfahrer und Fahrer (meldeTeilnehmer)",
-    "beleg": "src/modules/fahrgemeinschaft/repository.js:838",
+    "beleg": "src/modules/fahrgemeinschaft/repository.js:841",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -3798,7 +3798,7 @@
    "ereignis": {
     "art": "system",
     "was": "chargement — Wochenplan Dispo (hôte src/legacy/App.jsx:7641, hors part)",
-    "beleg": "src/modules/bestaetigung/repository.js:1058",
+    "beleg": "src/modules/bestaetigung/repository.js:1066",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -3806,7 +3806,7 @@
      "geste": "bestaetigung.abwesenheitAbgleichen",
      "profil": "einsatzleiter",
      "ecran": "Wochenplan (automatisch)",
-     "beleg": "src/modules/bestaetigung/repository.js:1058"
+     "beleg": "src/modules/bestaetigung/repository.js:1066"
     },
     {
      "geste": "bestaetigung.planungsfallErledigen",
@@ -3817,7 +3817,7 @@
    ],
    "endSignal": {
     "was": "verlauf planungs_fall_entschieden",
-    "beleg": "src/modules/bestaetigung/repository.js:967",
+    "beleg": "src/modules/bestaetigung/repository.js:975",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -3863,7 +3863,7 @@
    ],
    "endSignal": {
     "was": "verlauf whatsapp_rueckmeldung_zurueckgenommen (Grund)",
-    "beleg": "src/modules/bestaetigung/repository.js:824",
+    "beleg": "src/modules/bestaetigung/repository.js:832",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -4724,7 +4724,7 @@
    "ereignis": {
     "art": "system",
     "was": "chargement — Kopfleiste (DispoTeamKopf → gruppeLaden) src/modules/dispoteam/components/DispoTeamKopf.jsx:73",
-    "beleg": "src/modules/dispoteam/gruppeSpeicher.js:37",
+    "beleg": "src/modules/dispoteam/gruppeSpeicher.js:40",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -4732,7 +4732,7 @@
      "geste": "dispoteam.gruppeZustellen",
      "profil": "einsatzleiter",
      "ecran": "Kopfleiste (DispoTeamKopf → gruppeLaden) src/modules/dispoteam/components/DispoTeamKopf.jsx:73",
-     "beleg": "src/modules/dispoteam/gruppeSpeicher.js:37"
+     "beleg": "src/modules/dispoteam/gruppeSpeicher.js:40"
     },
     {
      "geste": "dispoteam.gruppeGelesen",
@@ -5426,8 +5426,8 @@
    "titel_de": "Planungsstrategie und Gewichtung einstellen",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « STRATEGIE_LABEL[k] (Ausgewogen, …) » — Planungsassistent › Einstellungen (PlanungsPanel src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:64)",
-    "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:774",
+    "was": "clic · « STRATEGIE_LABEL[k] (Ausgewogen, …) » — Planungsassistent › Einstellungen (PlanungsPanel src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:65)",
+    "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:776",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -5435,7 +5435,7 @@
      "geste": "einsatzsteuerung.strategieWaehlen",
      "profil": "einsatzleiter",
      "ecran": "Planungsassistent › Einstellungen",
-     "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:774"
+     "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:776"
     },
     {
      "geste": "einsatzsteuerung.baremSpeichern",
@@ -5447,12 +5447,12 @@
      "geste": "einsatzsteuerung.relaisSchicken",
      "profil": "einsatzleiter",
      "ecran": "Planungsassistent › Einstellungen › Prüfen",
-     "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:352"
+     "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:354"
     }
    ],
    "endSignal": {
     "was": "cloche question routée au profil responsable de la réparation (Lohn, Verwaltung…) via le livre des ordres",
-    "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:352",
+    "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:354",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],
@@ -5585,7 +5585,7 @@
      "geste": "einsatzsteuerung.kastenAusSatzAnlegen",
      "profil": "einsatzleiter",
      "ecran": "Planungsassistent",
-     "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:327"
+     "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:329"
     },
     {
      "geste": "einsatzsteuerung.zelleNameWaehlen",
@@ -5691,18 +5691,18 @@
      "geste": "koordination.aufgabeUrteilGlockeZurueckziehen",
      "profil": "teamleiter",
      "ecran": "TeamleiterBereich › Alle Aufgaben › AufgabeZeile (src/modules/koordination/components/TeamleiterBereich.jsx:668)",
-     "beleg": "src/modules/koordination/repository.js:934"
+     "beleg": "src/modules/koordination/repository.js:937"
     },
     {
      "geste": "koordination.aufgabeErinnerungZurueckziehen",
      "profil": "teamleiter",
      "ecran": "TeamleiterBereich › Alle Aufgaben › AufgabeZeile (src/modules/koordination/components/TeamleiterBereich.jsx:668)",
-     "beleg": "src/modules/koordination/repository.js:937"
+     "beleg": "src/modules/koordination/repository.js:940"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier geste : notification:zurueckziehen erinnerungsId(<id>) (aucun signal hors écran)",
-    "beleg": "src/modules/koordination/repository.js:937",
+    "beleg": "src/modules/koordination/repository.js:940",
     "abgeleitet": "écriture du dernier geste"
    },
    "weiter": [],
@@ -5826,12 +5826,12 @@
      "geste": "koordination.berichtLoeschenUnbekanntProtokollieren",
      "profil": "chefin",
      "ecran": "GfCockpit › BerichteTab (src/modules/koordination/components/GfCockpit.jsx:756)",
-     "beleg": "src/modules/koordination/repository.js:1723"
+     "beleg": "src/modules/koordination/repository.js:1726"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier geste : verlauf:bericht_geloescht {unbekannt:true} (domaene koordination) (aucun signal hors écran)",
-    "beleg": "src/modules/koordination/repository.js:1723",
+    "beleg": "src/modules/koordination/repository.js:1726",
     "abgeleitet": "écriture du dernier geste"
    },
    "weiter": [],
@@ -5867,7 +5867,7 @@
    ],
    "endSignal": {
     "was": "cloche berichtGemeldetNotifs an die Leser (chefin, master, teamleiter)",
-    "beleg": "src/modules/koordination/repository.js:1424",
+    "beleg": "src/modules/koordination/repository.js:1427",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -5920,7 +5920,7 @@
    ],
    "endSignal": {
     "was": "verlauf bericht_wiederhergestellt mit Grund",
-    "beleg": "src/modules/koordination/repository.js:1475",
+    "beleg": "src/modules/koordination/repository.js:1478",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -5968,7 +5968,7 @@
    ],
    "endSignal": {
     "was": "cloche entscheidungGeoeffnetNotif an den Besitzer",
-    "beleg": "src/modules/koordination/repository.js:1985",
+    "beleg": "src/modules/koordination/repository.js:1988",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -6192,7 +6192,7 @@
    ],
    "endSignal": {
     "was": "cloche zielRueckmeldungNotif an den Poseur (bitte prüfen)",
-    "beleg": "src/modules/koordination/repository.js:1107",
+    "beleg": "src/modules/koordination/repository.js:1110",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -6241,30 +6241,30 @@
      "geste": "koordination.zielUrteilAnAdresseMelden",
      "profil": "teamleiter",
      "ecran": "TeamleiterBereich › ZieleTab › ZielBlock (src/modules/koordination/components/TeamleiterBereich.jsx:1220)",
-     "beleg": "src/modules/koordination/repository.js:1232"
+     "beleg": "src/modules/koordination/repository.js:1235"
     },
     {
      "geste": "koordination.zielLoeschenUnbekanntProtokollieren",
      "profil": "teamleiter",
      "ecran": "TeamleiterBereich › ZieleTab › ZielBlock (src/modules/koordination/components/TeamleiterBereich.jsx:1220)",
-     "beleg": "src/modules/koordination/repository.js:1254"
+     "beleg": "src/modules/koordination/repository.js:1257"
     },
     {
      "geste": "koordination.zielUrteilGlockeZurueckziehen",
      "profil": "teamleiter",
      "ecran": "TeamleiterBereich › ZieleTab › ZielBlock (src/modules/koordination/components/TeamleiterBereich.jsx:1220)",
-     "beleg": "src/modules/koordination/repository.js:1280"
+     "beleg": "src/modules/koordination/repository.js:1283"
     },
     {
      "geste": "koordination.zielAdressGlockenZurueckziehen",
      "profil": "teamleiter",
      "ecran": "TeamleiterBereich › ZieleTab › ZielBlock (src/modules/koordination/components/TeamleiterBereich.jsx:1220)",
-     "beleg": "src/modules/koordination/repository.js:1284"
+     "beleg": "src/modules/koordination/repository.js:1287"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier geste : notification:zurueckziehen ziel:<id>:rueckmeldung + ziel:<id>:<an> + ziel:<id>:<an>:status (aucun signal hors écran)",
-    "beleg": "src/modules/koordination/repository.js:1284",
+    "beleg": "src/modules/koordination/repository.js:1287",
     "abgeleitet": "écriture du dernier geste"
    },
    "weiter": [
@@ -6436,7 +6436,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "clic · « Speichern » — Profil › MEINE NACHWEISE — src/modules/ma-profil/ProfilMaquette.jsx:568",
-    "beleg": "src/modules/ma-profil/ProfilMaquette.jsx:290",
+    "beleg": "src/modules/ma-profil/ProfilMaquette.jsx:291",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -6444,7 +6444,7 @@
      "geste": "ma-profil.nachweisHinzufuegen",
      "profil": "mitarbeiter",
      "ecran": "Profil › Meine Nachweise",
-     "beleg": "src/modules/ma-profil/ProfilMaquette.jsx:290"
+     "beleg": "src/modules/ma-profil/ProfilMaquette.jsx:291"
     },
     {
      "geste": "ma-profil.nachweisDateiNachreichen",
@@ -6950,8 +6950,8 @@
    "titel_de": "Zeiten nachmelden oder reklamieren",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « Tag nachmelden » — Stunden · Feuille « Tag nachmelden » (NachmeldenForm) — src/modules/maDesign2/stunden/Stunden.jsx:389",
-    "beleg": "src/modules/maDesign2/stunden/Stunden.jsx:392",
+    "was": "clic · « Tag nachmelden » — Stunden · Feuille « Tag nachmelden » (NachmeldenForm) — src/modules/maDesign2/stunden/Stunden.jsx:391",
+    "beleg": "src/modules/maDesign2/stunden/Stunden.jsx:394",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -6959,12 +6959,12 @@
      "geste": "maDesign2.tagNachmelden",
      "profil": "mitarbeiter",
      "ecran": "Stunden",
-     "beleg": "src/modules/maDesign2/stunden/Stunden.jsx:392"
+     "beleg": "src/modules/maDesign2/stunden/Stunden.jsx:394"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier geste : kv:state:antraege (submit NACHMELDUNG) (aucun signal hors écran)",
-    "beleg": "src/modules/maDesign2/stunden/Stunden.jsx:392",
+    "beleg": "src/modules/maDesign2/stunden/Stunden.jsx:394",
     "abgeleitet": "écriture du dernier geste"
    },
    "weiter": [
@@ -6992,7 +6992,7 @@
    "titel_de": "Automatischen Schritt stoppen",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « Nicht ausführen » — Karte « Mitarbeiter-App » dans DispoAnforderungen (KommTeam) — src/modules/maHeute/components/AutopilotTerrainKarte.jsx:34 (monté src/modules/anforderungen/components/DispoAnforderungen.jsx:123)",
+    "was": "clic · « Nicht ausführen » — Karte « Mitarbeiter-App » dans DispoAnforderungen (KommTeam) — src/modules/maHeute/components/AutopilotTerrainKarte.jsx:34 (monté src/modules/anforderungen/components/DispoAnforderungen.jsx:125)",
     "beleg": "src/modules/maHeute/autopilotTerrain.js:57",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -7040,7 +7040,7 @@
    ],
    "endSignal": {
     "was": "cloche fg-empfang → ma:<Fahrer>",
-    "beleg": "src/modules/fahrgemeinschaft/repository.js:1268",
+    "beleg": "src/modules/fahrgemeinschaft/repository.js:1271",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],
@@ -7706,7 +7706,7 @@
    ],
    "endSignal": {
     "was": "cloche info typ dokumentation au destinataire interne",
-    "beleg": "src/modules/dokumentation/repository.js:1449"
+    "beleg": "src/modules/dokumentation/repository.js:1461"
    },
    "weiter": [],
    "suite_hors": [],
@@ -7741,7 +7741,7 @@
    ],
    "endSignal": {
     "was": "Verlauf dokumentation_monat_archiviert (archiviert, neu, unveraendert, fehler)",
-    "beleg": "src/modules/dokumentation/repository.js:1285"
+    "beleg": "src/modules/dokumentation/repository.js:1297"
    },
    "weiter": [],
    "suite_hors": [],
@@ -7774,7 +7774,7 @@
    ],
    "endSignal": {
     "was": "KV doku_regeln.schwellen écrit + spure",
-    "beleg": "src/modules/dokumentation/repository.js:987"
+    "beleg": "src/modules/dokumentation/repository.js:999"
    },
    "weiter": [],
    "suite_hors": [],
@@ -8362,7 +8362,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Rechnungsausgang importé (state:rechnreg, nouvelles lignes neuNr — registerV5.js:234) qui crée un Vorschlag 1:1 ou un Kasten à LN accepté sans RE (rechnungFehltAlleWochen)",
-    "beleg": "src/modules/ln/rechnungKreis1213.js:106"
+    "beleg": "src/modules/ln/rechnungKreis1213.js:126"
    },
    "schritte": [
     {
@@ -8606,7 +8606,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "box avec LN eingereicht et Vorschlag de période",
-    "beleg": "src/modules/ln/management.js:451"
+    "beleg": "src/modules/ln/management.js:459"
    },
    "schritte": [
     {
@@ -8637,7 +8637,7 @@
    ],
    "suite_hors": [],
    "trous": [
-    "Le Vorschlag existe (lnBaustellenboxen, src/modules/ln/management.js:547) mais rien ne l'accepte seul quand le LN est déjà geprüft."
+    "Le Vorschlag existe (lnBaustellenboxen, src/modules/ln/management.js:555) mais rien ne l'accepte seul quand le LN est déjà geprüft."
    ],
    "niveau": {
     "regler": "selbststaendigkeit_bereich « leistung » (supabase/migrations/20261214120200_autopilot_autonomie.sql:177)",
@@ -9105,7 +9105,7 @@
    ],
    "endSignal": {
     "was": "Verlauf projektierung avec Grund",
-    "beleg": "src/modules/projektierung/repository.js:152"
+    "beleg": "src/modules/projektierung/repository.js:153"
    },
    "weiter": [],
    "suite_hors": [],
@@ -9162,7 +9162,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "PDF du Sicherungsplan (Vordruck 132.0118V10) choisi",
-    "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:448"
+    "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:458"
    },
    "schritte": [
     {
@@ -9180,7 +9180,7 @@
    ],
    "endSignal": {
     "was": "dossier.zustand = zur_pruefung (Verlauf projektierung)",
-    "beleg": "src/modules/projektierung/repository.js:152"
+    "beleg": "src/modules/projektierung/repository.js:153"
    },
    "weiter": [
     "D2.projektierung.pruefung"
@@ -9223,7 +9223,7 @@
    ],
    "endSignal": {
     "was": "dossier geprueft puis document au registre",
-    "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:574"
+    "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:584"
    },
    "weiter": [
     "D2.projektierung.wochenplan"
@@ -11040,7 +11040,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "la Disposition ouvre « Neue Anforderung » (ou ＋ depuis un fil / un Aushang, bezug)",
-    "beleg": "src/modules/anforderungen/components/DispoAnforderungen.jsx:121"
+    "beleg": "src/modules/anforderungen/components/DispoAnforderungen.jsx:123"
    },
    "schritte": [
     {
@@ -11352,7 +11352,7 @@
     "Un Tausch genehmigt qui dort n'est signalé que par la puce liegengebliebene (timeline.js:449), sans relance"
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/modules/autopilotPlanung/tauschAuto.js:57 (autopilotPlanungAn noetig 4, ET TAUSCH_AUTO_FREIGEGEBEN l.21)\",\"src/modules/autopilotPlanung/schalter.js:39\",\"supabase/migrations/20261214130100…",
+    "regler": "{\"wo\":[\"src/modules/autopilotPlanung/tauschAuto.js:63 (autopilotPlanungAn noetig 4, ET TAUSCH_AUTO_FREIGEGEBEN l.21)\",\"src/modules/autopilotPlanung/schalter.js:39\",\"supabase/migrations/20261214130100…",
     "kette": "propre (domaine plan) pour l'inscription ; la décision n'a aucun niveau"
    },
    "paie": false,
@@ -11536,7 +11536,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "phrase tapée ou dictée dans le champ Wily, lue comme ordre (auftragAusSatz)",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:495"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:521"
    },
    "schritte": [
     {
@@ -11559,8 +11559,8 @@
     }
    ],
    "endSignal": {
-    "was": "livre des ordres ERLEDIGT/GESCHEITERT (src/lib/assistent/auftragLauf.js:253)",
-    "beleg": "src/lib/assistent/auftragLauf.js:253"
+    "was": "livre des ordres ERLEDIGT/GESCHEITERT (src/lib/assistent/auftragLauf.js:258)",
+    "beleg": "src/lib/assistent/auftragLauf.js:258"
    },
    "weiter": [
     "D4.assistent.szenario"
@@ -11575,7 +11575,7 @@
     "Aucun départ sans phrase humaine (voir erkennung)"
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/assistent/wissen/vollHandeln.js:142 (autonomieAnwenden : niveau de la ligne vs STUFE_NOETIG l.64)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:139 (zwilling_autonomie_…",
+    "regler": "{\"wo\":[\"src/lib/assistent/wissen/vollHandeln.js:143 (autonomieAnwenden : niveau de la ligne vs STUFE_NOETIG l.64)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:139 (zwilling_autonomie_…",
     "kette": "propre (ligne du catalogue de chaque Auftrag, pas le domaine autopilot « plan » : autopilotDarf n'est lu nulle part dans le module) ; la suite (Wochenplan, cloche) démarre par l'écriture de la porte,…"
    },
    "paie": false,
@@ -11668,7 +11668,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "réponse de Wily portant un geste",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:336"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:343"
    },
    "schritte": [
     {
@@ -11703,7 +11703,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "réponse affichée sous une question",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:933"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:974"
    },
    "schritte": [
     {
@@ -11742,7 +11742,7 @@
    "ereignis": {
     "art": "signal",
     "was": "refus de droit dans une réponse de Wily",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:690"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:732"
    },
    "schritte": [
     {
@@ -11800,7 +11800,7 @@
     "Aucune suite automatique : l'Entwurf attend dans le Regler sans cloche — brancher une cloche à la Chefin à la création d'un Entwurf"
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/assistent/wissen/vollHandeln.js:142\",\"src/modules/assistent/vollHandelnTueren.js:72 (josan:voll_handeln_1213)\"],\"granularite\":\"ablauf\"}",
+    "regler": "{\"wo\":[\"src/lib/assistent/wissen/vollHandeln.js:143\",\"src/modules/assistent/vollHandelnTueren.js:72 (josan:voll_handeln_1213)\"],\"granularite\":\"ablauf\"}",
     "kette": "rien ne le démarre seul ; l'application dans le Regler a son propre Ja (vollHandelnTueren.js:98)"
    },
    "paie": false,
@@ -11970,7 +11970,7 @@
     "bewerten n'émet aucune cloche : l'Einsatzleitung n'apprend pas qu'un écart « wesentlich » attend sa Sofortmaßnahme — brancher une cloche nk-bewertet à NK_MELDEN_AN."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/entscheidungen.js:1650 (interrupteur qm:nk_bewertung_offen — signal, pas de niveau)\",\"src/lib/audit/nichtkonformitaeten.js:59 (interrupteur qm:nk_eigene_glocke — signal)\"],\"granularit…",
+    "regler": "{\"wo\":[\"src/lib/entscheidungen.js:1653 (interrupteur qm:nk_bewertung_offen — signal, pas de niveau)\",\"src/lib/audit/nichtkonformitaeten.js:59 (interrupteur qm:nk_eigene_glocke — signal)\"],\"granularit…",
     "kette": "rien ne démarre l'Einsatzleitung en niveau : seule la cloche nk-massnahme (nichtkonformitaeten.js:732) arrive quand une mesure est posée"
    },
    "paie": false,
@@ -12084,7 +12084,7 @@
     }
    ],
    "endSignal": {
-    "was": "dossier écrit dans state:nichtkonformitaeten (src/lib/audit/nichtkonformitaeten.js:598), repris par la règle nk_bewertung_offen (src/lib/entscheidungen.js:1678)",
+    "was": "dossier écrit dans state:nichtkonformitaeten (src/lib/audit/nichtkonformitaeten.js:598), repris par la règle nk_bewertung_offen (src/lib/entscheidungen.js:1681)",
     "beleg": "src/lib/audit/nichtkonformitaeten.js:598"
    },
    "weiter": [],
@@ -12211,7 +12211,7 @@
     "En mode tables, l'état archivé n'existe qu'en KV (repository.js:1331)."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:59 (autopilotDarf : aucun appel pour « komm » dans src)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, ni…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:64 (autopilotDarf : aucun appel pour « komm » dans src)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, ni…",
     "kette": "démarré par la cloche de D4.chat.maSchreibt ; rouverture automatique au message suivant"
    },
    "paie": false,
@@ -12243,8 +12243,8 @@
     }
    ],
    "endSignal": {
-    "was": "src/modules/chat/teamRechte.js:64 (message posé dans team_alle_nachrichten)",
-    "beleg": "src/modules/chat/teamRechte.js:64"
+    "was": "src/modules/chat/teamRechte.js:65 (message posé dans team_alle_nachrichten)",
+    "beleg": "src/modules/chat/teamRechte.js:65"
    },
    "weiter": [
     "D4.chat.alleModeration"
@@ -12254,7 +12254,7 @@
     "Anniversaire : rien ne le rappelle hors de l'ouverture du fil ; brancher une cloche du matin aux membres."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:59 (autopilotDarf : aucun appel pour « komm » dans src)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, ni…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:64 (autopilotDarf : aucun appel pour « komm » dans src)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, ni…",
     "kette": "rien ne le démarre"
    },
    "paie": false,
@@ -12284,8 +12284,8 @@
     }
    ],
    "endSignal": {
-    "was": "src/modules/chat/teamRechte.js:79 (true = message masqué)",
-    "beleg": "src/modules/chat/teamRechte.js:79"
+    "was": "src/modules/chat/teamRechte.js:80 (true = message masqué)",
+    "beleg": "src/modules/chat/teamRechte.js:80"
    },
    "weiter": [],
    "suite_hors": [],
@@ -12294,7 +12294,7 @@
     "Aucune détection d'abus (pas de signalement)."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:59 (autopilotDarf : aucun appel pour « komm » dans src)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, ni…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:64 (autopilotDarf : aucun appel pour « komm » dans src)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, ni…",
     "kette": "rien ne le démarre"
    },
    "paie": false,
@@ -12358,7 +12358,7 @@
     "Réglage pur, aucune suite ; rien à automatiser au-delà du niveau 3."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:59 (autopilotDarf : aucun appel pour « komm » dans src)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, ni…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:64 (autopilotDarf : aucun appel pour « komm » dans src)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, ni…",
     "kette": "rien ne le démarre"
    },
    "paie": false,
@@ -12415,7 +12415,7 @@
     "Pas de délai de réponse ni d'escalade : brancher une Frist bureau (komm) qui relance teamleiter."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:59 (autopilotDarf : aucun appel pour « komm » dans src)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, ni…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:64 (autopilotDarf : aucun appel pour « komm » dans src)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, ni…",
     "kette": "démarré par la cloche de D4.chat.maSchreibt ; aucun niveau hérité"
    },
    "paie": false,
@@ -12452,7 +12452,7 @@
     "aucune suite lancée par le code dans le catalogue ; la dissection nomme : plan (Wochenplan) : le Kasten dupliqué, hors lot"
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:59 (autopilotDarf : aucun appel pour « komm » dans src)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, ni…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:64 (autopilotDarf : aucun appel pour « komm » dans src)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, ni…",
     "kette": "hérite du geste plan (pas de niveau propre)"
    },
    "paie": false,
@@ -12489,7 +12489,7 @@
     "aucune suite lancée par le code dans le catalogue ; la dissection nomme : koordination : le profil d'en face décide le fait (Entscheidungsfeld)"
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:59 (autopilotDarf : aucun appel pour « komm » dans src)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, ni…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:64 (autopilotDarf : aucun appel pour « komm » dans src)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, ni…",
     "kette": "démarré par la délégation (koordination, hors lot)"
    },
    "paie": false,
@@ -12524,7 +12524,7 @@
     "aucune suite lancée par le code dans le catalogue ; la dissection nomme : Profil › GruppenNachweise (src/modules/chat/components/TeamGruppen.jsx:216) ; QM/audit lisent les Nachweise (hors lot)"
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:59 (autopilotDarf : aucun appel pour « komm » dans src)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, ni…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:64 (autopilotDarf : aucun appel pour « komm » dans src)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, ni…",
     "kette": "démarré par D4.chat.gruppeUnterweisung ; aucun niveau"
    },
    "paie": false,
@@ -12573,7 +12573,7 @@
     "Aucune cloche ni relance des membres qui n'ont pas confirmé ; brancher un rappel à J+2 et un compte au bureau (team_unterweisung_offen_buero existe, gruppen.js:121, sans écran ici)."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:59 (autopilotDarf : aucun appel pour « komm » dans src)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, ni…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:64 (autopilotDarf : aucun appel pour « komm » dans src)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, ni…",
     "kette": "aucun niveau ; la confirmation (D4.chat.gruppeBestaetigung) attend que le MA ouvre la bande"
    },
    "paie": false,
@@ -12597,8 +12597,8 @@
     }
    ],
    "endSignal": {
-    "was": "src/modules/chat/teamRechte.js:58 (Eingang posé, lu par team_eingaenge_lesen)",
-    "beleg": "src/modules/chat/teamRechte.js:58"
+    "was": "src/modules/chat/teamRechte.js:59 (Eingang posé, lu par team_eingaenge_lesen)",
+    "beleg": "src/modules/chat/teamRechte.js:59"
    },
    "weiter": [],
    "suite_hors": [
@@ -12608,7 +12608,7 @@
     "aucune suite lancée par le code dans le catalogue ; la dissection nomme : antraege : décision de l'Abteilung destinataire (EINREICHEN_ZIEL, src/modules/chat/einreichenZiel.js:19)"
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:59 (autopilotDarf : aucun appel pour « komm » dans src)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, ni…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:64 (autopilotDarf : aucun appel pour « komm » dans src)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, ni…",
     "kette": "hérite du geste de dépôt (aucun niveau propre)"
    },
    "paie": false,
@@ -12660,7 +12660,7 @@
     "Umfrage : aucune échéance ni clôture automatique ; brancher une clôture à date et une cloche du résultat à l'auteur."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:59 (autopilotDarf : aucun appel pour « komm » dans src)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, ni…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:64 (autopilotDarf : aucun appel pour « komm » dans src)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, ni…",
     "kette": "rien ne le démarre : participation à la main"
    },
    "paie": false,
@@ -12710,7 +12710,7 @@
     "↩ gelesen sans effet en mode tables (repository.js:1304)."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:59 (autopilotDarf : aucun appel pour « komm » dans src)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, ni…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:64 (autopilotDarf : aucun appel pour « komm » dans src)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, ni…",
     "kette": "rien ne le démarre"
    },
    "paie": false,
@@ -12762,7 +12762,7 @@
     "La cloche n'est qu'au niveau « wichtig » sans escalade ; aucun Ablauf du Netz ne démarre sur chat.nachricht."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:59 (autopilotDarf : aucun appel pour « komm » dans src)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, ni…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:64 (autopilotDarf : aucun appel pour « komm » dans src)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, ni…",
     "kette": "rien ne le démarre : la suite (réponse du bureau) attend un humain ; aucun niveau komm n'est hérité"
    },
    "paie": false,
@@ -12804,7 +12804,7 @@
     "aucune suite lancée par le code dans le catalogue ; la dissection nomme : antraege/maHeute : Check-in et statut vorort (checkinBuchen, statusMelden) ; anforderungen : la Dispo lit la réponse (team_anforderung_antworten)"
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:59 (autopilotDarf : aucun appel pour « komm » dans src)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, ni…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:64 (autopilotDarf : aucun appel pour « komm » dans src)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, ni…",
     "kette": "les Anforderungen viennent d'un Ablauf Dispo hors lot (anforderungen) ; aucun niveau partagé"
    },
    "paie": false,
@@ -13409,7 +13409,7 @@
     "planErledigt (repère local, interrupteur AUS) n'est pas partagé : un collègue rejoue l'étape."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"autopilotDarf(\\\"verw\\\", …) src/lib/autopilot/autopilot.js:57 — jamais appelé dans src/modules/datencenter\",\"src/modules/datencenter/zurueckstellung.js:49 (datencenter:fakt_ohne_ids, forme de …",
+    "regler": "{\"wo\":[\"autopilotDarf(\\\"verw\\\", …) src/lib/autopilot/autopilot.js:62 — jamais appelé dans src/modules/datencenter\",\"src/modules/datencenter/zurueckstellung.js:49 (datencenter:fakt_ohne_ids, forme de …",
     "kette": "rien ne lit de niveau ; un report revient seul à sa date (wiedervorlage) mais sans signal"
    },
    "paie": false,
@@ -13449,7 +13449,7 @@
     "Aucun signal à l'arrivée d'une pièce (seul un badge) — brancher une cloche au service de la catégorie."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"autopilotDarf(\\\"verw\\\", …) src/lib/autopilot/autopilot.js:57 — jamais appelé dans src/modules/datencenter\"],\"granularite\":\"aucun\"}",
+    "regler": "{\"wo\":[\"autopilotDarf(\\\"verw\\\", …) src/lib/autopilot/autopilot.js:62 — jamais appelé dans src/modules/datencenter\"],\"granularite\":\"aucun\"}",
     "kette": "rien ne suit le Stand ; aucune suite déclenchée"
    },
    "paie": false,
@@ -13488,7 +13488,7 @@
     "Le Papierkorb du centre ne se vide jamais et ne prévient personne — rien à brancher sans décision (la pièce d'origine reste)."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"autopilotDarf(\\\"verw\\\", …) src/lib/autopilot/autopilot.js:57 — jamais appelé dans src/modules/datencenter\"],\"granularite\":\"aucun\"}",
+    "regler": "{\"wo\":[\"autopilotDarf(\\\"verw\\\", …) src/lib/autopilot/autopilot.js:62 — jamais appelé dans src/modules/datencenter\"],\"granularite\":\"aucun\"}",
     "kette": "rien ne suit"
    },
    "paie": false,
@@ -13524,7 +13524,7 @@
     "Aucun déclencheur : pas d'échéance d'audit qui lance la préparation."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"autopilotDarf(\\\"verw\\\", …) src/lib/autopilot/autopilot.js:57 — jamais appelé dans src/modules/datencenter\"],\"granularite\":\"aucun\"}",
+    "regler": "{\"wo\":[\"autopilotDarf(\\\"verw\\\", …) src/lib/autopilot/autopilot.js:62 — jamais appelé dans src/modules/datencenter\"],\"granularite\":\"aucun\"}",
     "kette": "rien ne démarre la suite : le paquet sort de l'app"
    },
    "paie": false,
@@ -13537,7 +13537,7 @@
    "ereignis": {
     "art": "frist",
     "was": "vacation prévue dans les 30 jours (VORSCHAU_HORIZONT_STANDARD) pour une personne dont la pièce obligatoire manque, est échue, refusée ou en conflit",
-    "beleg": "src/modules/datencenter/deckungLage.js:157"
+    "beleg": "src/modules/datencenter/deckungLage.js:158"
    },
    "schritte": [
     {
@@ -13566,7 +13566,7 @@
     "Aucune relance si le Mitarbeiter ne dépose rien avant la vacation — brancher une échéance = première vacation (pflichtVorEinsatzAusLage frist, deckungLage.js:284)."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"autopilotDarf(\\\"verw\\\", …) src/lib/autopilot/autopilot.js:57 — jamais appelé dans src/modules/datencenter\",\"src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27 (autopilotDarf(\\\"verw\\…",
+    "regler": "{\"wo\":[\"autopilotDarf(\\\"verw\\\", …) src/lib/autopilot/autopilot.js:62 — jamais appelé dans src/modules/datencenter\",\"src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27 (autopilotDarf(\\\"verw\\…",
     "kette": "propre (domaine verw) mais par une AUTRE porte : au niveau 4 la Verwaltung demande seule (dokumentAnfordernAuto.js:74), le Datencenter non"
    },
    "paie": false,
@@ -13642,7 +13642,7 @@
    "suite_hors": [],
    "trous": [],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/dokument/vorschlaege.js:40 (VORSCHLAEGE_AKTIV, constante)\",\"autopilotDarf(\\\"verw\\\", …) src/lib/autopilot/autopilot.js:57 — jamais appelé dans src/modules/datencenter\"],\"granularite\":\"…",
+    "regler": "{\"wo\":[\"src/lib/dokument/vorschlaege.js:40 (VORSCHLAEGE_AKTIV, constante)\",\"autopilotDarf(\\\"verw\\\", …) src/lib/autopilot/autopilot.js:62 — jamais appelé dans src/modules/datencenter\"],\"granularite\":\"…",
     "kette": "la suite vorschlagKlaeren part de la cloche, sans niveau"
    },
    "paie": false,
@@ -13677,7 +13677,7 @@
     "Aucun délai : une proposition peut attendre indéfiniment (pas de rappel ni d'escalade) — brancher une relance après N jours."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"autopilotDarf(\\\"verw\\\", …) src/lib/autopilot/autopilot.js:57 — jamais appelé dans src/modules/datencenter\"],\"granularite\":\"aucun\"}",
+    "regler": "{\"wo\":[\"autopilotDarf(\\\"verw\\\", …) src/lib/autopilot/autopilot.js:62 — jamais appelé dans src/modules/datencenter\"],\"granularite\":\"aucun\"}",
     "kette": "propre : rien ne la démarre en niveau, elle attend la Verwaltung ; la suite (couverture, Nachweis-Paket) lit le Zeiger sans niveau"
    },
    "paie": false,
@@ -13714,7 +13714,7 @@
    "suite_hors": [],
    "trous": [],
    "niveau": {
-    "regler": "{\"wo\":[\"autopilotDarf(\\\"verw\\\", …) src/lib/autopilot/autopilot.js:57 — jamais appelé dans src/modules/datencenter\"],\"granularite\":\"aucun\"}",
+    "regler": "{\"wo\":[\"autopilotDarf(\\\"verw\\\", …) src/lib/autopilot/autopilot.js:62 — jamais appelé dans src/modules/datencenter\"],\"granularite\":\"aucun\"}",
     "kette": "la question reposée relance vorschlagKlaeren, sans niveau"
    },
    "paie": false,
@@ -13747,7 +13747,7 @@
     "Pas de suite déclenchée (la couverture lit, personne n'est prévenu) — brancher une cloche au porteur ou au service si le Zeiger couvre une exigence ouverte."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"autopilotDarf(\\\"verw\\\", …) src/lib/autopilot/autopilot.js:57 — jamais appelé dans src/modules/datencenter\"],\"granularite\":\"aucun\"}",
+    "regler": "{\"wo\":[\"autopilotDarf(\\\"verw\\\", …) src/lib/autopilot/autopilot.js:62 — jamais appelé dans src/modules/datencenter\"],\"granularite\":\"aucun\"}",
     "kette": "rien ne démarre une suite ; la couverture relit le Zeiger"
    },
    "paie": false,
@@ -13962,8 +13962,8 @@
     }
    ],
    "endSignal": {
-    "was": "cloches ma:<id> retirées (src/modules/notifications/repository.js:2106)",
-    "beleg": "src/modules/notifications/repository.js:2106"
+    "was": "cloches ma:<id> retirées (src/modules/notifications/repository.js:2154)",
+    "beleg": "src/modules/notifications/repository.js:2154"
    },
    "weiter": [],
    "suite_hors": [],
@@ -13971,7 +13971,7 @@
     "En backend kv, mitarbeiterEntfernt ne voit que la copie kv (meldungenVomTyp) : les lignes en table d'un autre profil peuvent rester."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:12 (domaine verw, non lu ici)\"],\"granularite\":\"aucun\"}",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:13 (domaine verw, non lu ici)\"],\"granularite\":\"aucun\"}",
     "kette": "hérite de l'Ablauf de suppression en Verwaltung"
    },
    "paie": false,
@@ -14070,7 +14070,7 @@
     "Sentinelles seulement navigateur ouvert (waechterUhr.js, uebernommen vide)."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:12 (domaine komm, aucun lecteur pour la cloche)\",\"src/modules/zwillingRegler/ueberall.js:194 (katalogGlockeAnbringen : reroute les destinataires, ne règle pas l…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:13 (domaine komm, aucun lecteur pour la cloche)\",\"src/modules/zwillingRegler/ueberall.js:194 (katalogGlockeAnbringen : reroute les destinataires, ne règle pas l…",
     "kette": "propre (domaine komm, non lu)"
    },
    "paie": false,
@@ -14130,7 +14130,7 @@
     "Escalade E3 d'un avis kritisch après 7 jours : affichage seul (alter.js), aucun autre destinataire."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:12 (domaine komm, aucun lecteur pour la cloche)\",\"src/modules/zwillingRegler/ueberall.js:194 (katalogGlockeAnbringen : reroute les destinataires, ne règle pas l…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:13 (domaine komm, aucun lecteur pour la cloche)\",\"src/modules/zwillingRegler/ueberall.js:194 (katalogGlockeAnbringen : reroute les destinataires, ne règle pas l…",
     "kette": "rien ne le démarre : l'émetteur n'est pas relancé par la quittung (pas de weiter)"
    },
    "paie": false,
@@ -14187,7 +14187,7 @@
     "absageGlockeZurueck derrière la clé AUS glocke:absage_zurueckziehen_1124 : la cloche d'Absage reste après la réponse."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:12 (domaine komm, aucun lecteur pour la cloche)\",\"src/modules/zwillingRegler/ueberall.js:194 (katalogGlockeAnbringen : reroute les destinataires, ne règle pas l…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:13 (domaine komm, aucun lecteur pour la cloche)\",\"src/modules/zwillingRegler/ueberall.js:194 (katalogGlockeAnbringen : reroute les destinataires, ne règle pas l…",
     "kette": "la cloche Dispo démarre (rien ne règle son niveau)"
    },
    "paie": false,
@@ -14266,7 +14266,7 @@
     "Aucune suite : un appareil inscrit ne déclenche ni test ni signal à la Dispo ; brancher un pushProbe automatique après inscription."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:12 (domaine komm, aucun lecteur pour la cloche)\",\"src/modules/zwillingRegler/ueberall.js:194 (katalogGlockeAnbringen : reroute les destinataires, ne règle pas l…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:13 (domaine komm, aucun lecteur pour la cloche)\",\"src/modules/zwillingRegler/ueberall.js:194 (katalogGlockeAnbringen : reroute les destinataires, ne règle pas l…",
     "kette": "rien ne le démarre"
    },
    "paie": false,
@@ -14317,7 +14317,7 @@
     "Une quittung retirée ne prévient pas l'émetteur qui l'a peut-être déjà exploitée : brancher un signal komm vers l'émetteur."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:12 (domaine komm, aucun lecteur pour la cloche)\",\"src/modules/zwillingRegler/ueberall.js:194 (katalogGlockeAnbringen : reroute les destinataires, ne règle pas l…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:13 (domaine komm, aucun lecteur pour la cloche)\",\"src/modules/zwillingRegler/ueberall.js:194 (katalogGlockeAnbringen : reroute les destinataires, ne règle pas l…",
     "kette": "rien ne le démarre"
    },
    "paie": false,
@@ -14347,18 +14347,18 @@
     }
    ],
    "endSignal": {
-    "was": "avis de la Schicht retirés (src/modules/notifications/repository.js:2326)",
-    "beleg": "src/modules/notifications/repository.js:2326"
+    "was": "avis de la Schicht retirés (src/modules/notifications/repository.js:2374)",
+    "beleg": "src/modules/notifications/repository.js:2374"
    },
    "weiter": [],
    "suite_hors": [
-    "bestaetigung (Schicht bestätigt / abgesagt, src/modules/bestaetigung/repository.js:407)"
+    "bestaetigung (Schicht bestätigt / abgesagt, src/modules/bestaetigung/repository.js:412)"
    ],
    "trous": [
     "Confirmation de la Schicht → paie en aval (A12, schichtGruppe.js) : Lohn — à disséquer après décision de la Chefin."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:12 (domaine komm, aucun lecteur pour la cloche)\",\"src/modules/zwillingRegler/ueberall.js:194 (katalogGlockeAnbringen : reroute les destinataires, ne règle pas l…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:13 (domaine komm, aucun lecteur pour la cloche)\",\"src/modules/zwillingRegler/ueberall.js:194 (katalogGlockeAnbringen : reroute les destinataires, ne règle pas l…",
     "kette": "propre (domaine plan côté bestaetigung) ; la cloche hérite de rien"
    },
    "paie": false,
@@ -14403,7 +14403,7 @@
     "Rejeu hors torWache (rpc direct repository.js:51) ; sans navigateur ouvert, la file locale attend."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:12 (domaine komm, aucun lecteur pour la cloche)\",\"src/modules/zwillingRegler/ueberall.js:194 (katalogGlockeAnbringen : reroute les destinataires, ne règle pas l…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:13 (domaine komm, aucun lecteur pour la cloche)\",\"src/modules/zwillingRegler/ueberall.js:194 (katalogGlockeAnbringen : reroute les destinataires, ne règle pas l…",
     "kette": "rien ne le démarre au-delà de la session"
    },
    "paie": false,
@@ -15097,7 +15097,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "« Dossier öffnen » sur une phrase de Wily (bande ou Lage)",
-    "beleg": "src/modules/smart/components/JosanBand.jsx:98"
+    "beleg": "src/modules/smart/components/JosanBand.jsx:103"
    },
    "schritte": [
     {
@@ -15301,7 +15301,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "question relayée depuis l'assistant ou le PlanungsPanel",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:711"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:753"
    },
    "schritte": [
     {
@@ -15411,7 +15411,7 @@
     "Réglage légal : ne doit jamais être basculé par le jumeau (plafond 1) — non codé."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:51 (autopilotStufe('plan') — existe, non lu ici)\",\"src/lib/autopilot/autopilot.js:59 (autopilotDarf)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sq…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:55 (autopilotStufe('plan') — existe, non lu ici)\",\"src/lib/autopilot/autopilot.js:64 (autopilotDarf)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sq…",
     "kette": "un seul curseur : le Wochenplan lit la clé"
    },
    "paie": false,
@@ -15467,7 +15467,7 @@
     "Rien ne relance les Schichten non confirmées (offeneZusagen) — brancher Bestätigung stellvertretend proposée."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:51 (autopilotStufe('verw') — existe, non lu ici)\",\"src/lib/autopilot/autopilot.js:59 (autopilotDarf)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sq…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:55 (autopilotStufe('verw') — existe, non lu ici)\",\"src/lib/autopilot/autopilot.js:64 (autopilotDarf)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sq…",
     "kette": "propre : la cascade (plan, documents) suit le clic sans niveau ; la suite paie n'a pas de domaine"
    },
    "paie": false,
@@ -15503,7 +15503,7 @@
     "Aucun déclencheur par la fin des Einsätze."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:51 (autopilotStufe('plan') — existe, non lu ici)\",\"src/lib/autopilot/autopilot.js:59 (autopilotDarf)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sq…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:55 (autopilotStufe('plan') — existe, non lu ici)\",\"src/lib/autopilot/autopilot.js:64 (autopilotDarf)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sq…",
     "kette": "propre : l'événement baustellenende part vers le jumeau (n3), sans niveau"
    },
    "paie": false,
@@ -15551,7 +15551,7 @@
     "La vérification (géocodage) n'est jamais lancée seule après la saisie."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:51 (autopilotStufe('plan') — existe, non lu ici)\",\"src/lib/autopilot/autopilot.js:59 (autopilotDarf)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sq…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:55 (autopilotStufe('plan') — existe, non lu ici)\",\"src/lib/autopilot/autopilot.js:64 (autopilotDarf)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sq…",
     "kette": "rien ne le démarre"
    },
    "paie": false,
@@ -15587,7 +15587,7 @@
     "Aucun lien entre l'import qui perd une Schicht au sigle inconnu et cet écran."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:51 (autopilotStufe('plan') — existe, non lu ici)\",\"src/lib/autopilot/autopilot.js:59 (autopilotDarf)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sq…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:55 (autopilotStufe('plan') — existe, non lu ici)\",\"src/lib/autopilot/autopilot.js:64 (autopilotDarf)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sq…",
     "kette": "rien ne le démarre"
    },
    "paie": false,
@@ -15623,7 +15623,7 @@
     "Aucune suite automatique après Umhängen (réactivation proposée à la main)."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:51 (autopilotStufe('verw') — existe, non lu ici)\",\"src/lib/autopilot/autopilot.js:59 (autopilotDarf)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sq…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:55 (autopilotStufe('verw') — existe, non lu ici)\",\"src/lib/autopilot/autopilot.js:64 (autopilotDarf)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sq…",
     "kette": "rien ne le démarre"
    },
    "paie": false,
@@ -15661,7 +15661,7 @@
     "Aucun signal au Mitarbeiter dont le compte est relié."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:51 (autopilotStufe('verw') — existe, non lu ici)\",\"src/lib/autopilot/autopilot.js:59 (autopilotDarf)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sq…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:55 (autopilotStufe('verw') — existe, non lu ici)\",\"src/lib/autopilot/autopilot.js:64 (autopilotDarf)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sq…",
     "kette": "rien ne le démarre : la carte n'existe qu'à l'écran"
    },
    "paie": false,
@@ -15721,7 +15721,7 @@
     "Pas de suite vers Personalakte/Nachweise (verwaltung) déclenchée par le code."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:51 (autopilotStufe('verw') — existe, non lu ici)\",\"src/lib/autopilot/autopilot.js:59 (autopilotDarf)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sq…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:55 (autopilotStufe('verw') — existe, non lu ici)\",\"src/lib/autopilot/autopilot.js:64 (autopilotDarf)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sq…",
     "kette": "rien ne le démarre : chaque pas attend un clic ; l'acceptation de l'invitation (Mitarbeiter) n'a pas de niveau"
    },
    "paie": false,
@@ -15756,7 +15756,7 @@
     "Aucune trace au Verlauf pour chefTel, zielStunden, social, PSA — brancher logEreignis."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:51 (autopilotStufe('verw') — existe, non lu ici)\",\"src/lib/autopilot/autopilot.js:59 (autopilotDarf)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sq…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:55 (autopilotStufe('verw') — existe, non lu ici)\",\"src/lib/autopilot/autopilot.js:64 (autopilotDarf)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sq…",
     "kette": "rien ne le démarre"
    },
    "paie": false,
@@ -15803,7 +15803,7 @@
     "« automatisch » affiché pour frei/toleranz (l.216) mais aucun geste ne se fait seul pour ueber."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:51 (autopilotStufe('plan') — existe, non lu ici)\",\"src/lib/autopilot/autopilot.js:59 (autopilotDarf)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sq…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:55 (autopilotStufe('plan') — existe, non lu ici)\",\"src/lib/autopilot/autopilot.js:64 (autopilotDarf)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sq…",
     "kette": "rien ne le démarre : la Freigabe attend un clic"
    },
    "paie": false,
@@ -15838,7 +15838,7 @@
     "Un changement de droits ne devrait jamais monter au-delà du niveau 2 : aucun plafond codé côté jumeau pour ce geste."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:51 (autopilotStufe('verw') — existe, non lu ici)\",\"src/lib/autopilot/autopilot.js:59 (autopilotDarf)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sq…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:55 (autopilotStufe('verw') — existe, non lu ici)\",\"src/lib/autopilot/autopilot.js:64 (autopilotDarf)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sq…",
     "kette": "rien ne le démarre"
    },
    "paie": false,
@@ -15873,7 +15873,7 @@
     "aucune suite lancée par le code dans le catalogue ; la dissection nomme : Wochenplan: die neu gesperrten MA sind nicht mehr planbar (außerhalb des Pakets)"
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:51 (autopilotStufe('verw') — existe, non lu ici)\",\"src/lib/autopilot/autopilot.js:59 (autopilotDarf)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sq…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:55 (autopilotStufe('verw') — existe, non lu ici)\",\"src/lib/autopilot/autopilot.js:64 (autopilotDarf)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sq…",
     "kette": "un seul curseur : le plan applique la règle sans niveau propre"
    },
    "paie": false,
@@ -15908,7 +15908,7 @@
     "Sans fix_gros1, aucune trace (l.1085)."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:51 (autopilotStufe('verw') — existe, non lu ici)\",\"src/lib/autopilot/autopilot.js:59 (autopilotDarf)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sq…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:55 (autopilotStufe('verw') — existe, non lu ici)\",\"src/lib/autopilot/autopilot.js:64 (autopilotDarf)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sq…",
     "kette": "un seul curseur : la Vorschau lit le réglage"
    },
    "paie": false,
@@ -15921,7 +15921,7 @@
    "ereignis": {
     "art": "signal",
     "was": "un Beitrag de la lacune (doublon, coût au-dessus de la médiane, facture manquante) sur une Baustelle déficitaire",
-    "beleg": "src/modules/statistik/components/Wirtschaft.jsx:208"
+    "beleg": "src/modules/statistik/components/Wirtschaft.jsx:210"
    },
    "schritte": [
     {
@@ -15963,7 +15963,7 @@
     "Befund zurückgenommen laisse la tâche liée ouverte."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:57\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:107\",\"supabase/migrations/20261…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:62\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:107\",\"supabase/migrations/20261…",
     "kette": "propre : la tâche naît chez le porteur (koordination) mais sa clôture ne revient pas au Befund — un seul curseur manque pour la chaîne"
    },
    "paie": false,
@@ -16004,7 +16004,7 @@
     "Regler ohne Wirkung aux niveaux 4 et 5."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:57\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:107\"],\"granularite\":\"domaene\"}",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:62\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:107\"],\"granularite\":\"domaene\"}",
     "kette": "rien ne le démarre : l'export DATEV (StatistikBereich.jsx:1215) reste un téléchargement manuel"
    },
    "paie": false,
@@ -16050,7 +16050,7 @@
     "Regler ohne Wirkung aux niveaux 1, 2, 5 (et 4 pour la suppression)."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:57\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:107\"],\"granularite\":\"domaene\"}",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:62\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:107\"],\"granularite\":\"domaene\"}",
     "kette": "hérite : une position avec Baustelle entre dans la Rentabilität ; une position sans Baustelle entre dans la file de Zuordnung (D4.statistik.kostenZuordnung), relue à l'ouverture"
    },
    "paie": false,
@@ -16098,14 +16098,14 @@
     "La Wirkung est tapée à la main : brancher la mesure sur la Rentabilität de la Baustelle avant/après la Frist."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:57\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:107\",\"supabase/migrations/20261…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:62\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:107\",\"supabase/migrations/20261…",
     "kette": "rien ne le démarre côté statistiker : aucune cloche ne revient au proposant quand la décision avance ou est mesurée"
    },
    "paie": false,
    "weitere_ereignisse": [
     {
      "art": "eingabe",
-     "was": "clic · « Ablehnen » — Wirtschafts-Cockpit › Entscheidungen (src/modules/statistik/components/WirtschaftCockpit.jsx:592)",
+     "was": "clic · « Ablehnen » — Wirtschafts-Cockpit › Entscheidungen (src/modules/statistik/components/WirtschaftCockpit.jsx:604)",
      "beleg": "src/lib/befehle.metier.js:333",
      "abgeleitet": "premier geste (déclencheur, écran)",
      "von": "D1.befehle.entscheidung"
@@ -16129,7 +16129,7 @@
    "ereignis": {
     "art": "signal",
     "was": "Baustelle rouge « Entscheidung fehlt » (Regel 13) ou alarme stat-alarm",
-    "beleg": "src/modules/statistik/components/WirtschaftCockpit.jsx:429"
+    "beleg": "src/modules/statistik/components/WirtschaftCockpit.jsx:432"
    },
    "schritte": [
     {
@@ -16158,7 +16158,7 @@
     "`verantwortlich` texte libre utilisé comme destinataire de cloche (entscheidungen.js:262) : remplacer par un profil."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:57\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:107\",\"supabase/migrations/20261…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:62\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:107\",\"supabase/migrations/20261…",
     "kette": "propre : la cloche part au profil du Bereich (BEREICH_DROLE), qui n'est souvent pas celui qui a le droit de trancher (teamleiter/chefin) — la suite ne démarre que si un teamleiter ouvre le Cockpit"
    },
    "paie": false,
@@ -16196,7 +16196,7 @@
     "Regler ohne Wirkung aux niveaux 2, 4, 5."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:57 (autopilotDarf('geld') — non lu dans statistik)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, domaine…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:62 (autopilotDarf('geld') — non lu dans statistik)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, domaine…",
     "kette": "propre (domaine geld) — mais aucun lecteur de niveau dans ce module : rien ne démarre la suite en niveau"
    },
    "paie": false,
@@ -16257,7 +16257,7 @@
     "« Alle Vorschläge annehmen » ne laisse ni cloche ni Verlauf récapitulatif (boucle unitaire) → la faire passer par zuordnungenEntscheiden."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:57\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:107\"],\"granularite\":\"domaene\"}",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:62\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:107\"],\"granularite\":\"domaene\"}",
     "kette": "rien ne le démarre : ni la Rentabilität ni le Cockpit ne sont relancés par un signal, ils relisent à l'ouverture (propre, domaine geld, jamais lu)"
    },
    "paie": false,
@@ -16328,7 +16328,7 @@
     "Regler ohne Wirkung aux niveaux 4 et 5."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:57\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:107\"],\"granularite\":\"domaene\"}",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:62\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:107\"],\"granularite\":\"domaene\"}",
     "kette": "hérite : l'Erlös re-réparti change la Rentabilität et donc les alarmes (D4.statistik.wirtschaftsAlarme) à la prochaine ouverture"
    },
    "paie": false,
@@ -16341,7 +16341,7 @@
    "ereignis": {
     "art": "signal",
     "was": "une Baustelle passe au rouge / Prognose rouge / Erlös manquant / données incomplètes dans le calcul du Cockpit",
-    "beleg": "src/modules/statistik/components/WirtschaftCockpit.jsx:203"
+    "beleg": "src/modules/statistik/components/WirtschaftCockpit.jsx:206"
    },
    "schritte": [
     {
@@ -16372,7 +16372,7 @@
     "Changer les seuils ne prévient personne (entscheidungen.js:389)."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:57\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:107\",\"src/modules/statistik/ala…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:62\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:107\",\"src/modules/statistik/ala…",
     "kette": "propre (domaine geld) mais rien ne démarre la suite : une alarme « rot ohne Entscheidung » n'ouvre ni proposition ni Befund, elle attend un clic"
    },
    "paie": false,
@@ -16411,7 +16411,7 @@
     "Regler ohne Wirkung aux niveaux 1, 2, 4, 5."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:57 (autopilotDarf('geld') — non lu dans statistik)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, domaine…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:62 (autopilotDarf('geld') — non lu dans statistik)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, domaine…",
     "kette": "propre (domaine geld) — mais aucun lecteur de niveau dans ce module : rien ne démarre la suite en niveau"
    },
    "paie": false,
@@ -16522,7 +16522,7 @@
     "Le niveau n'est lu que par Wily, pas par le panneau AufgabePanel"
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/assistent/wissen/vollHandeln.js:91\",\"src/lib/assistent/wissen/vollHandeln.js:142\"],\"granularite\":\"ablauf\"}",
+    "regler": "{\"wo\":[\"src/lib/assistent/wissen/vollHandeln.js:92\",\"src/lib/assistent/wissen/vollHandeln.js:143\"],\"granularite\":\"ablauf\"}",
     "kette": "propre (ligne catalogue 9963932999) ; la suite chez le porteur n'hérite pas du niveau"
    },
    "paie": false,
@@ -16546,12 +16546,12 @@
     }
    ],
    "endSignal": {
-    "was": "state:koordination.berichte écrit + cloches aux lecteurs (src/modules/koordination/repository.js:1424)",
-    "beleg": "src/modules/koordination/repository.js:1424"
+    "was": "state:koordination.berichte écrit + cloches aux lecteurs (src/modules/koordination/repository.js:1427)",
+    "beleg": "src/modules/koordination/repository.js:1427"
    },
    "weiter": [],
    "suite_hors": [
-    "koordination › BerichtEingang : GF/Teamleiter lisent et marquent gelesen (berichtAlsGelesen, src/modules/koordination/repository.js:1555)"
+    "koordination › BerichtEingang : GF/Teamleiter lisent et marquent gelesen (berichtAlsGelesen, src/modules/koordination/repository.js:1558)"
    ],
    "trous": [
     "Aucun rappel de Bericht manquant",
@@ -16819,7 +16819,7 @@
     "Cascade interrompue jamais rejouée : verwaltungKaskadenWiederaufnehmen (repository.js:4092) sans appelant — brancher dans OfflineLeiste"
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:57 (autopilotDarf — aucun appel pour cet Ablauf)\",\"src/modules/zwillingRegler/etape7/stand.js:95\"],\"granularite\":\"aucun\"}",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:62 (autopilotDarf — aucun appel pour cet Ablauf)\",\"src/modules/zwillingRegler/etape7/stand.js:104\"],\"granularite\":\"aucun\"}",
     "kette": "un seul geste qui porte dix branches (cascade)"
    },
    "paie": false,
@@ -16919,7 +16919,7 @@
     "dokumentPruefen n'a aucun niveau : brancher autopilotDarf('verw',3/4) sur les pièces sans écart."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/modules/verwaltung/autopilot/schalter.js:10 (autopilotVerwAn)\",\"src/lib/autopilot/autopilot.js:57 (autopilotDarf)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwillin…",
+    "regler": "{\"wo\":[\"src/modules/verwaltung/autopilot/schalter.js:10 (autopilotVerwAn)\",\"src/lib/autopilot/autopilot.js:62 (autopilotDarf)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwillin…",
     "kette": "propre (domaine verw) pour chaque pas ; seul le pas « anfordern » lit le niveau ; la suite chez le MA (dépôt) n'a pas de niveau"
    },
    "paie": false,
@@ -17103,7 +17103,7 @@
     "Le changement de Sperrregel ne prévient pas l'Einsatzleitung : brancher une cloche dispo:einsatzleiter sur neuGesperrt (repository.js:3801)"
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:57 (autopilotDarf — aucun appel pour cet Ablauf)\",\"src/modules/zwillingRegler/etape7/stand.js:95\"],\"granularite\":\"aucun\"}",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:62 (autopilotDarf — aucun appel pour cet Ablauf)\",\"src/modules/zwillingRegler/etape7/stand.js:104\"],\"granularite\":\"aucun\"}",
     "kette": "propre (domaine verw) pour le montage ; rien pour les éditions"
    },
    "paie": false,
@@ -17145,7 +17145,7 @@
     "DL.lohn.lohnRechnen — Nach einer Freigabe den betroffenen Monat neu rechnen lassen und die Paie benachrichtigen (Urlaub statt Schicht bezahlt)."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:57 (autopilotDarf — aucun appel pour cet Ablauf)\",\"src/modules/zwillingRegler/etape7/stand.js:95\"],\"granularite\":\"aucun\"}",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:62 (autopilotDarf — aucun appel pour cet Ablauf)\",\"src/modules/zwillingRegler/etape7/stand.js:104\"],\"granularite\":\"aucun\"}",
     "kette": "rien ne le démarre au niveau : l'Einsatzleitung clique"
    },
    "paie": true,
@@ -17425,7 +17425,7 @@
     "Pièce expirée ou retirée : pas de cloche à l'Einsatzleitung sur l'homme devenu non planifiable"
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27\",\"src/modules/verwaltung/autopilot/schalter.js:10\",\"src/lib/autopilot/autopilot.js:57\"],\"granularite\":\"domaene\"}",
+    "regler": "{\"wo\":[\"src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27\",\"src/modules/verwaltung/autopilot/schalter.js:10\",\"src/lib/autopilot/autopilot.js:62\"],\"granularite\":\"domaene\"}",
     "kette": "propre (domaine verw) : seul dokumentAnfordern lit le niveau ; les autres pas sont des clics"
    },
    "paie": false,
@@ -17503,7 +17503,7 @@
     "mitarbeiterAnlegen n'a aucun appelant dans l'app"
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:57 (autopilotDarf — aucun appel pour cet Ablauf)\",\"src/modules/zwillingRegler/etape7/stand.js:95\"],\"granularite\":\"aucun\"}",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:62 (autopilotDarf — aucun appel pour cet Ablauf)\",\"src/modules/zwillingRegler/etape7/stand.js:104\"],\"granularite\":\"aucun\"}",
     "kette": "rien ne le démarre : chaque pas est un clic séparé ; la suite (Nachweis) ne démarre qu'à l'échéance"
    },
    "paie": false,
@@ -17647,7 +17647,7 @@
     "Signature terminée : aucun retour à la Verwaltung (pas de cloche « signé »)"
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:57 (autopilotDarf — aucun appel pour cet Ablauf)\",\"src/modules/zwillingRegler/etape7/stand.js:95\"],\"granularite\":\"aucun\"}",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:62 (autopilotDarf — aucun appel pour cet Ablauf)\",\"src/modules/zwillingRegler/etape7/stand.js:104\"],\"granularite\":\"aucun\"}",
     "kette": "hérite de la remise ; rappel par cron quotidien"
    },
    "paie": false,
@@ -17886,25 +17886,25 @@
    "ereignis": {
     "art": "signal",
     "was": "Antrag Urlaub genehmigt / storniert (hors lot)",
-    "beleg": "src/modules/abwesenheit/wirkung.js:81"
+    "beleg": "src/modules/abwesenheit/wirkung.js:82"
    },
    "schritte": [
     {
      "geste": "verwaltung.urlaubVerbuchen",
      "profil": "verwaltung",
-     "ecran": "aucun écran propre : effet de l'approbation d'un Antrag (urlaubGenehmigtWirkung, src/modules/abwesenheit/wirkung.js:81)",
+     "ecran": "aucun écran propre : effet de l'approbation d'un Antrag (urlaubGenehmigtWirkung, src/modules/abwesenheit/wirkung.js:82)",
      "beleg": null
     },
     {
      "geste": "verwaltung.einsatzFreigabeAnfordern",
      "profil": "verwaltung",
-     "ecran": "aucun écran propre : effet de l'approbation (src/modules/abwesenheit/wirkung.js:105)",
+     "ecran": "aucun écran propre : effet de l'approbation (src/modules/abwesenheit/wirkung.js:107)",
      "beleg": null
     },
     {
      "geste": "verwaltung.urlaubStornieren",
      "profil": "verwaltung",
-     "ecran": "aucun écran propre : effet du storno d'un Antrag (urlaubStornoWirkung, src/modules/abwesenheit/wirkung.js:187)",
+     "ecran": "aucun écran propre : effet du storno d'un Antrag (urlaubStornoWirkung, src/modules/abwesenheit/wirkung.js:189)",
      "beleg": null
     }
    ],
@@ -17920,7 +17920,7 @@
    ],
    "trous": [],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:57 (autopilotDarf — aucun appel pour cet Ablauf)\",\"src/modules/zwillingRegler/etape7/stand.js:95\"],\"granularite\":\"aucun\"}",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:62 (autopilotDarf — aucun appel pour cet Ablauf)\",\"src/modules/zwillingRegler/etape7/stand.js:104\"],\"granularite\":\"aucun\"}",
     "kette": "hérite : déclenché par l'approbation, sans niveau propre"
    },
    "paie": false,
@@ -18541,7 +18541,7 @@
    "ereignis": {
     "art": "signal",
     "was": "Antrag nachmeldung/reklamation passé à genehmigt",
-    "beleg": "src/modules/abwesenheit/wirkung.js:323"
+    "beleg": "src/modules/abwesenheit/wirkung.js:325"
    },
    "schritte": [
     {
@@ -18586,7 +18586,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "le MA a travaillé un jour absent du plan",
-    "beleg": "src/modules/maDesign2/stunden/Stunden.jsx:392"
+    "beleg": "src/modules/maDesign2/stunden/Stunden.jsx:394"
    },
    "schritte": [
     {
@@ -18625,7 +18625,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "le MA conteste une ligne de ses heures",
-    "beleg": "src/modules/maDesign2/stunden/Stunden.jsx:393"
+    "beleg": "src/modules/maDesign2/stunden/Stunden.jsx:395"
    },
    "schritte": [
     {
@@ -20134,7 +20134,7 @@
     {
      "geste": "ketten.vorbereiten",
      "profil": "teamleiter",
-     "ecran": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:80",
+     "ecran": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:83",
      "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:262"
     }
    ],
@@ -20406,44 +20406,44 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Baustelle aus dem Auftrag anlegen (Akte, nach Machbarkeit).",
-    "beleg": "src/lib/ketten/neuerAuftrag.js:143"
+    "beleg": "src/lib/ketten/neuerAuftrag.js:148"
    },
    "schritte": [
     {
      "geste": "ketten.baustelle_anlegen",
      "profil": "einsatzleiter",
      "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
-     "beleg": "src/lib/ketten/neuerAuftrag.js:56"
+     "beleg": "src/lib/ketten/neuerAuftrag.js:57"
     },
     {
      "geste": "ketten.machbarkeit_entscheiden",
      "profil": "einsatzleiter",
      "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
-     "beleg": "src/lib/ketten/neuerAuftrag.js:152"
+     "beleg": "src/lib/ketten/neuerAuftrag.js:157"
     },
     {
      "geste": "ketten.posten_eroeffnen",
      "profil": "einsatzleiter",
      "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
-     "beleg": "src/lib/ketten/neuerAuftrag.js:154"
+     "beleg": "src/lib/ketten/neuerAuftrag.js:159"
     },
     {
      "geste": "ketten.material_planen",
      "profil": "einsatzleiter",
      "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
-     "beleg": "src/lib/ketten/neuerAuftrag.js:156"
+     "beleg": "src/lib/ketten/neuerAuftrag.js:161"
     },
     {
      "geste": "ketten.unterkunft_pruefen",
      "profil": "einsatzleiter",
      "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
-     "beleg": "src/lib/ketten/neuerAuftrag.js:158"
+     "beleg": "src/lib/ketten/neuerAuftrag.js:163"
     },
     {
      "geste": "ketten.einweisung_vorbereiten",
      "profil": "einsatzleiter",
      "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
-     "beleg": "src/lib/ketten/neuerAuftrag.js:160"
+     "beleg": "src/lib/ketten/neuerAuftrag.js:165"
     },
     {
      "geste": "ketten.vorbereiten",
@@ -20696,20 +20696,20 @@
    "ereignis": {
     "art": "datenaenderung",
     "was": "Freigegebener Tankbeleg liegt in der Warteschlange kraftstoff_lexoffice_belege (vom Cron */5 über kraftstoff_lexoffice_holen abgeholt)",
-    "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:325"
+    "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:333"
    },
    "schritte": [
     {
      "geste": "kraftstoff.lexofficeAbgleich",
      "profil": "system",
      "ecran": null,
-     "beleg": "supabase/functions/lexoffice-tankbeleg/kern.js:356"
+     "beleg": "supabase/functions/lexoffice-tankbeleg/kern.js:357"
     },
     {
      "geste": "kraftstoff.lexofficeVoucherSenden",
      "profil": "system",
      "ecran": null,
-     "beleg": "supabase/functions/lexoffice-tankbeleg/kern.js:370"
+     "beleg": "supabase/functions/lexoffice-tankbeleg/kern.js:371"
     },
     {
      "geste": "kraftstoff.lexofficeTicken",
@@ -20720,7 +20720,7 @@
    ],
    "endSignal": {
     "was": "kraftstoff_lexoffice_ergebnis (gesendet|trocken|fehler|bereits_in_lexoffice)",
-    "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:352"
+    "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:360"
    },
    "weiter": [],
    "suite_hors": [],
@@ -21519,12 +21519,12 @@
      "geste": "push.dispatch",
      "profil": "system",
      "ecran": null,
-     "beleg": "supabase/functions/push-dispatch/index.ts:443"
+     "beleg": "supabase/functions/push-dispatch/index.ts:536"
     }
    ],
    "endSignal": {
     "was": "notifications.push_ergebnis",
-    "beleg": "supabase/functions/push-dispatch/index.ts:472"
+    "beleg": "supabase/functions/push-dispatch/index.ts:565"
    },
    "weiter": [],
    "suite_hors": [],
@@ -22076,13 +22076,13 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Leitung öffnet 'Wartet auf dich', mindestens zwei Karten gleicher Natur (Vorschlag gleicher Quelle oder gleiche Motor-Geste) werden gebündelt; Klick 'Alle bestätigen' + Bestätigung.",
-    "beleg": "src/modules/zwillingRegler/ablaeufeNeu/AblaeufeNeu.jsx:70"
+    "beleg": "src/modules/zwillingRegler/ablaeufeNeu/AblaeufeNeu.jsx:74"
    },
    "schritte": [
     {
      "geste": "tagesbericht.naturAlleTun",
      "profil": "chefin",
-     "ecran": "src/modules/zwillingRegler/ablaeufeNeu/AblaeufeNeu.jsx:56",
+     "ecran": "src/modules/zwillingRegler/ablaeufeNeu/AblaeufeNeu.jsx:60",
      "beleg": "src/modules/zwillingRegler/ablaeufeNeu/schalter.js:125"
     }
    ],
@@ -23368,31 +23368,31 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Leitung ändert Profile einer Katalogzeile oder die Vertretung eines Profils",
-    "beleg": "src/modules/zwillingRegler/laden.js:115"
+    "beleg": "src/modules/zwillingRegler/laden.js:124"
    },
    "schritte": [
     {
      "geste": "zwillingRegler.zeileSetzen",
      "profil": "chefin",
      "ecran": null,
-     "beleg": "src/modules/zwillingRegler/laden.js:115"
+     "beleg": "src/modules/zwillingRegler/laden.js:124"
     },
     {
      "geste": "zwillingRegler.vertretungSetzen",
      "profil": "chefin",
      "ecran": null,
-     "beleg": "src/modules/zwillingRegler/laden.js:124"
+     "beleg": "src/modules/zwillingRegler/laden.js:133"
     },
     {
      "geste": "zwillingRegler.verteilungNeuLesen",
      "profil": "system",
      "ecran": null,
-     "beleg": "src/modules/zwillingRegler/laden.js:60"
+     "beleg": "src/modules/zwillingRegler/laden.js:69"
     }
    ],
    "endSignal": {
     "was": "verteilungVersion (Repaint)",
-    "beleg": "src/modules/zwillingRegler/laden.js:80"
+    "beleg": "src/modules/zwillingRegler/laden.js:89"
    },
    "weiter": [],
    "suite_hors": [],
@@ -24578,19 +24578,19 @@
      "geste": "lohn.freigabeSperrenPruefen",
      "profil": "lohn",
      "ecran": "src/modules/lohn/components/LohnBereich.jsx:799",
-     "beleg": "src/modules/lohn/repository.js:585"
+     "beleg": "src/modules/lohn/repository.js:582"
     },
     {
      "geste": "lohn.freigeben",
      "profil": "lohn",
      "ecran": "src/modules/lohn/components/LohnBereich.jsx:799",
-     "beleg": "src/modules/lohn/repository.js:628"
+     "beleg": "src/modules/lohn/repository.js:625"
     },
     {
      "geste": "lohn.freigabeMelden",
      "profil": "lohn",
      "ecran": null,
-     "beleg": "src/modules/lohn/repository.js:648"
+     "beleg": "src/modules/lohn/repository.js:645"
     },
     {
      "geste": "lohn.freigabeSpiegeln",
@@ -24607,7 +24607,7 @@
    ],
    "endSignal": {
     "was": "Glocke lohn_freigabe an ma:<id>",
-    "beleg": "src/modules/lohn/repository.js:648"
+    "beleg": "src/modules/lohn/repository.js:645"
    },
    "weiter": [
     "DL.lohn.lohnExport",
@@ -24644,18 +24644,18 @@
      "geste": "lohn.freigabeZuruecknehmen",
      "profil": "lohn",
      "ecran": "src/modules/lohn/components/LohnBereich.jsx:811",
-     "beleg": "src/modules/lohn/repository.js:668"
+     "beleg": "src/modules/lohn/repository.js:665"
     },
     {
      "geste": "lohn.sammelZuruecknehmen",
      "profil": "lohn",
      "ecran": "src/modules/lohn/components/SammelRuecknahmeKnopf.jsx:65",
-     "beleg": "src/modules/lohn/sammelfreigabe.js:293"
+     "beleg": "src/modules/lohn/sammelfreigabe.js:306"
     }
    ],
    "endSignal": {
     "was": "Glocke lohn_freigabe (Rücknahme) an ma:<id>",
-    "beleg": "src/modules/lohn/repository.js:672"
+    "beleg": "src/modules/lohn/repository.js:669"
    },
    "weiter": [],
    "suite_hors": [],
@@ -24676,13 +24676,13 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Lohnbuchhaltung bestätigt einen Fuhrpark-Abzug (Bußgeld/Schaden).",
-    "beleg": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:42"
+    "beleg": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:44"
    },
    "schritte": [
     {
      "geste": "lohn.fuhrparkAbzugGlocke",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:42",
+     "ecran": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:44",
      "beleg": "src/modules/lohn/abzugGlocke.js:22"
     },
     {
@@ -24694,19 +24694,19 @@
     {
      "geste": "lohn.fuhrparkAbzugBestaetigen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:78",
-     "beleg": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:36"
+     "ecran": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:80",
+     "beleg": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:37"
     },
     {
      "geste": "lohn.fuhrparkAbzugAblehnen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:79",
-     "beleg": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:47"
+     "ecran": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:81",
+     "beleg": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:49"
     }
    ],
    "endSignal": {
     "was": "Toast Abgezogen / Abgelehnt (+ glockeHinweis)",
-    "beleg": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:43"
+    "beleg": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:45"
    },
    "weiter": [
     "DL.lohn.lohnmonatAbrechnen"
@@ -24923,19 +24923,19 @@
    "ereignis": {
     "art": "datenaenderung",
     "was": "state:lohnkonditionen oder state:lohnkonfig ändert sich (eigener Posten oder Realtime eines anderen Postens).",
-    "beleg": "src/modules/lohn/konditionen.js:647"
+    "beleg": "src/modules/lohn/konditionen.js:652"
    },
    "schritte": [
     {
      "geste": "lohn.konditionenAnwenden",
      "profil": "system",
      "ecran": null,
-     "beleg": "src/modules/lohn/konditionen.js:484"
+     "beleg": "src/modules/lohn/konditionen.js:488"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier pas : Modulzustand (setLohnSdAm), keine DB (aucun signal de fin)",
-    "beleg": "src/modules/lohn/konditionen.js:484",
+    "beleg": "src/modules/lohn/konditionen.js:488",
     "abgeleitet": "écriture du dernier pas"
    },
    "weiter": [],
@@ -24959,26 +24959,26 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Lohnmanager ändert eine Kondition im Reiter Konditionen/Stundenlöhne/Nachweis.",
-    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2852"
+    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2853"
    },
    "schritte": [
     {
      "geste": "lohn.konfigSetzen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:2385",
-     "beleg": "src/modules/lohn/components/LohnBereich.jsx:2055"
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:2386",
+     "beleg": "src/modules/lohn/components/LohnBereich.jsx:2056"
     },
     {
      "geste": "lohn.konditionenSetzen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:2482",
-     "beleg": "src/modules/lohn/components/LohnBereich.jsx:2002"
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:2483",
+     "beleg": "src/modules/lohn/components/LohnBereich.jsx:2003"
     },
     {
      "geste": "lohn.vmaRegelSetzen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:2600",
-     "beleg": "src/modules/lohn/components/LohnBereich.jsx:2240"
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:2601",
+     "beleg": "src/modules/lohn/components/LohnBereich.jsx:2241"
     },
     {
      "geste": "lohn.zuschlagSatzEintragen",
@@ -24989,8 +24989,8 @@
     {
      "geste": "lohn.wochenstundenSetzen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/VertragsWochenstunden.jsx:69",
-     "beleg": "src/modules/lohn/components/VertragsWochenstunden.jsx:44"
+     "ecran": "src/modules/lohn/components/VertragsWochenstunden.jsx:68",
+     "beleg": "src/modules/lohn/components/VertragsWochenstunden.jsx:43"
     },
     {
      "geste": "lohn.datevPnrUebernehmen",
@@ -25007,13 +25007,13 @@
    ],
    "endSignal": {
     "was": "Toast „Konditionen gespeichert“",
-    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2079"
+    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2080"
    },
    "weiter": [],
    "suite_hors": [],
    "trous": [
-    "Glocke an chefin/lohn — Wie bei vmaRegelSetzen (src/modules/lohn/repository.js:806) eine Glocke bei Änderung senden.",
-    "Glocke chefin/lohn — Gleiche Glocke wie src/modules/lohn/repository.js:806 senden."
+    "Glocke an chefin/lohn — Wie bei vmaRegelSetzen (src/modules/lohn/repository.js:818) eine Glocke bei Änderung senden.",
+    "Glocke chefin/lohn — Gleiche Glocke wie src/modules/lohn/repository.js:818 senden."
    ],
    "niveau": {
     "regler": "keiner",
@@ -25029,7 +25029,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Eintrag unter ‚Konditionen mit Gültig-ab‘ oder Verlassen eines Feldes der alten Stundenlohn-Tabelle, wenn ein geschlossener Monat getroffen wäre.",
-    "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:124"
+    "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:126"
    },
    "schritte": [
     {
@@ -25041,19 +25041,19 @@
     {
      "geste": "lohn.konditionenSetzen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/KonditionenGueltigAb.jsx:124",
-     "beleg": "src/modules/lohn/repository.js:906"
+     "ecran": "src/modules/lohn/components/KonditionenGueltigAb.jsx:126",
+     "beleg": "src/modules/lohn/repository.js:918"
     },
     {
      "geste": "lohn.konditionenZuruecknehmen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/KonditionenGueltigAb.jsx:352",
-     "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:134"
+     "ecran": "src/modules/lohn/components/KonditionenGueltigAb.jsx:355",
+     "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:136"
     }
    ],
    "endSignal": {
     "was": "Glocke lohn_kondition ‚Kondition geändert‘",
-    "beleg": "src/modules/lohn/repository.js:925"
+    "beleg": "src/modules/lohn/repository.js:937"
    },
    "weiter": [
     "DL.lohn.konditionDatiertWirken"
@@ -25244,13 +25244,13 @@
     {
      "geste": "lohn.lohnmonatBerechnen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/lohnMonatQuelle.js:188",
+     "ecran": "src/modules/lohn/lohnMonatQuelle.js:193",
      "beleg": "src/modules/lohn/logic.js:298"
     },
     {
      "geste": "lohn.abzuegeAnwenden",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/lohnMonatQuelle.js:188",
+     "ecran": "src/modules/lohn/lohnMonatQuelle.js:193",
      "beleg": "src/modules/lohn/logic.js:914"
     },
     {
@@ -25263,7 +25263,7 @@
      "geste": "lohn.datevExport",
      "profil": "lohn",
      "ecran": null,
-     "beleg": "src/modules/lohn/logic.js:1642"
+     "beleg": "src/modules/lohn/logic.js:1647"
     },
     {
      "geste": "lohn.sammelNachweisPdf",
@@ -25281,12 +25281,12 @@
      "geste": "lohn.abzuegeDatev",
      "profil": "lohn",
      "ecran": null,
-     "beleg": "src/modules/lohn/logic.js:1622"
+     "beleg": "src/modules/lohn/logic.js:1625"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier pas : Datei (aucun signal de fin)",
-    "beleg": "src/modules/lohn/logic.js:1622",
+    "beleg": "src/modules/lohn/logic.js:1625",
     "abgeleitet": "écriture du dernier pas"
    },
    "weiter": [],
@@ -25697,7 +25697,7 @@
    "weiter": [],
    "suite_hors": [],
    "trous": [
-    "DL.lohn.monatAbschluss — Lohnkosten-Rentabilität (abschlussRechnerFuer, src/modules/lohn/components/LohnBereich.jsx:2805) braucht das Register.",
+    "DL.lohn.monatAbschluss — Lohnkosten-Rentabilität (abschlussRechnerFuer, src/modules/lohn/components/LohnBereich.jsx:2806) braucht das Register.",
     "frist_cron Monatsanfang — Erinnerung an lohn, wenn der Rechnungsausgang des Vormonats fehlt."
    ],
    "niveau": {
@@ -25733,7 +25733,7 @@
      "geste": "lohn.sammelPruefen",
      "profil": "lohn",
      "ecran": "src/modules/lohn/components/SammelFreigabeKnopf.jsx:48",
-     "beleg": "src/modules/lohn/sammelfreigabe.js:152"
+     "beleg": "src/modules/lohn/sammelfreigabe.js:158"
     }
    ],
    "endSignal": {
@@ -26431,12 +26431,12 @@
      "geste": "statistik.lohnkostenHinterlegen",
      "profil": "lohn",
      "ecran": "src/modules/statistik/components/StatistikBereich.jsx:371",
-     "beleg": "src/modules/statistik/lohnkosten.js:185"
+     "beleg": "src/modules/statistik/lohnkosten.js:188"
     }
    ],
    "endSignal": {
     "was": "Verlauf lohnkosten_hinterlegt",
-    "beleg": "src/modules/statistik/lohnkosten.js:194"
+    "beleg": "src/modules/statistik/lohnkosten.js:197"
    },
    "weiter": [],
    "suite_hors": [],
@@ -26466,7 +26466,7 @@
      "geste": "statistik.lohnkostenBeimAbschluss",
      "profil": "lohn",
      "ecran": "src/modules/abschluss/components/MonatsAbschluss.jsx:213",
-     "beleg": "src/modules/statistik/lohnkosten.js:485"
+     "beleg": "src/modules/statistik/lohnkosten.js:488"
     }
    ],
    "endSignal": {
@@ -26494,13 +26494,13 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Statistik-Schirm fragt fuer einen Monat die Lohnkosten je Baustelle ab (Foto state:lohnkosten wurde vorher beim Abschluss/Oeffnen abgelegt)",
-    "beleg": "src/modules/statistik/lohnkosten.js:419"
+    "beleg": "src/modules/statistik/lohnkosten.js:422"
    },
    "schritte": [
     {
      "geste": "statistik.lohnkostenLesen",
      "profil": "statistiker",
-     "ecran": "src/modules/statistik/lohnkosten.js:419",
+     "ecran": "src/modules/statistik/lohnkosten.js:422",
      "beleg": "supabase/migrations/20261113433299_t41_st12_lohnkosten_je_baustelle.sql:79"
     }
    ],
@@ -26686,7 +26686,7 @@
    "ereignis": {
     "art": "frist",
     "was": "ereignis:FgVorschlaege geöffnet / Tag, Plan oder Fuhrpark geändert (FgVorschlaege.jsx:70) — src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:65",
-    "beleg": "src/modules/fahrgemeinschaft/repository.js:1435",
+    "beleg": "src/modules/fahrgemeinschaft/repository.js:1438",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -26694,7 +26694,7 @@
      "geste": "fahrgemeinschaft.aktualitaetPruefen",
      "profil": "system",
      "ecran": "FgVorschlaege (useEffect)",
-     "beleg": "src/modules/fahrgemeinschaft/repository.js:1435"
+     "beleg": "src/modules/fahrgemeinschaft/repository.js:1438"
     },
     {
      "geste": "fahrgemeinschaft.kraftstoffKonfliktMelden",
@@ -26740,12 +26740,12 @@
      "geste": "fahrgemeinschaft.fahrgemeinschaften.mitarbeiterEntfernt",
      "profil": "verwaltung",
      "ecran": "StammdatenSchirm (Austritt)",
-     "beleg": "src/modules/fahrgemeinschaft/repository.js:1043"
+     "beleg": "src/modules/fahrgemeinschaft/repository.js:1046"
     }
    ],
    "endSignal": {
     "was": "verlauf logEreignis",
-    "beleg": "src/modules/fahrgemeinschaft/repository.js:1078",
+    "beleg": "src/modules/fahrgemeinschaft/repository.js:1081",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -26802,7 +26802,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "klick · « Speichern (nach ✏ Regeln ändern) » — src/modules/fahrgemeinschaft/components/FgStatistik.jsx:70",
-    "beleg": "src/modules/fahrgemeinschaft/repository.js:1524",
+    "beleg": "src/modules/fahrgemeinschaft/repository.js:1527",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -26810,12 +26810,12 @@
      "geste": "fahrgemeinschaft.setzen",
      "profil": "fahrgemeinschaft",
      "ecran": "FgStatistik",
-     "beleg": "src/modules/fahrgemeinschaft/repository.js:1524"
+     "beleg": "src/modules/fahrgemeinschaft/repository.js:1527"
     }
    ],
    "endSignal": {
     "was": "verlauf logEreignis",
-    "beleg": "src/modules/fahrgemeinschaft/repository.js:1540",
+    "beleg": "src/modules/fahrgemeinschaft/repository.js:1543",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],
@@ -26943,7 +26943,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "klick · « ✓ Ich komme » — src/legacy/App.jsx:20280",
-    "beleg": "src/modules/fahrgemeinschaft/repository.js:1247",
+    "beleg": "src/modules/fahrgemeinschaft/repository.js:1250",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -26951,12 +26951,12 @@
      "geste": "fahrgemeinschaft.empfangBestaetigen",
      "profil": "mitarbeiter",
      "ecran": "MaFahrgemeinschaftPanel / ProfilMaquette / SchichtFahrgemeinschaft",
-     "beleg": "src/modules/fahrgemeinschaft/repository.js:1247"
+     "beleg": "src/modules/fahrgemeinschaft/repository.js:1250"
     }
    ],
    "endSignal": {
     "was": "verlauf logEreignis",
-    "beleg": "src/modules/fahrgemeinschaft/repository.js:1259",
+    "beleg": "src/modules/fahrgemeinschaft/repository.js:1262",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -26980,7 +26980,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "klick · « ✏ ändern » — src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:593",
-    "beleg": "src/modules/fahrgemeinschaft/repository.js:874",
+    "beleg": "src/modules/fahrgemeinschaft/repository.js:877",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -26988,18 +26988,18 @@
      "geste": "fahrgemeinschaft.fahrgemeinschaften.aendern",
      "profil": "fahrgemeinschaft",
      "ecran": "FgVorschlaege (ENTSCHIEDEN AN DIESEM TAG)",
-     "beleg": "src/modules/fahrgemeinschaft/repository.js:874"
+     "beleg": "src/modules/fahrgemeinschaft/repository.js:877"
     },
     {
      "geste": "fahrgemeinschaft.durchgefuehrtSetzen",
      "profil": "fahrgemeinschaft",
      "ecran": "FgVorschlaege",
-     "beleg": "src/modules/fahrgemeinschaft/repository.js:1216"
+     "beleg": "src/modules/fahrgemeinschaft/repository.js:1219"
     }
    ],
    "endSignal": {
     "was": "verlauf logEreignis",
-    "beleg": "src/modules/fahrgemeinschaft/repository.js:1239",
+    "beleg": "src/modules/fahrgemeinschaft/repository.js:1242",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -27026,7 +27026,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "klick · « ⚠ Problem melden » — src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:613",
-    "beleg": "src/modules/fahrgemeinschaft/repository.js:1585",
+    "beleg": "src/modules/fahrgemeinschaft/repository.js:1588",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -27034,24 +27034,24 @@
      "geste": "fahrgemeinschaft.melden",
      "profil": "fahrgemeinschaft",
      "ecran": "FgVorschlaege (⚠ Problem melden)",
-     "beleg": "src/modules/fahrgemeinschaft/repository.js:1585"
+     "beleg": "src/modules/fahrgemeinschaft/repository.js:1588"
     },
     {
      "geste": "fahrgemeinschaft.geklaert",
      "profil": "fahrgemeinschaft",
      "ecran": "FgProbleme",
-     "beleg": "src/modules/fahrgemeinschaft/repository.js:1609"
+     "beleg": "src/modules/fahrgemeinschaft/repository.js:1612"
     },
     {
      "geste": "fahrgemeinschaft.wiederOeffnen",
      "profil": "fahrgemeinschaft",
      "ecran": "FgProbleme",
-     "beleg": "src/modules/fahrgemeinschaft/repository.js:1638"
+     "beleg": "src/modules/fahrgemeinschaft/repository.js:1641"
     }
    ],
    "endSignal": {
     "was": "verlauf logEreignis",
-    "beleg": "src/modules/fahrgemeinschaft/repository.js:1648",
+    "beleg": "src/modules/fahrgemeinschaft/repository.js:1651",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],
@@ -27111,7 +27111,7 @@
    "ereignis": {
     "art": "signal",
     "was": "geste:plan.meldeStorno — src/legacy/App.jsx:9034",
-    "beleg": "src/modules/fahrgemeinschaft/repository.js:1387",
+    "beleg": "src/modules/fahrgemeinschaft/repository.js:1390",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -27119,12 +27119,12 @@
      "geste": "fahrgemeinschaft.stornoKaskade",
      "profil": "einsatzleiter",
      "ecran": "PlanEdit (meldeStorno)",
-     "beleg": "src/modules/fahrgemeinschaft/repository.js:1387"
+     "beleg": "src/modules/fahrgemeinschaft/repository.js:1390"
     }
    ],
    "endSignal": {
     "was": "verlauf logEreignis",
-    "beleg": "src/modules/fahrgemeinschaft/repository.js:1412",
+    "beleg": "src/modules/fahrgemeinschaft/repository.js:1415",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -27146,7 +27146,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "klick · « 🔄 Analyse aktualisieren » — src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:163",
-    "beleg": "src/modules/fahrgemeinschaft/repository.js:699",
+    "beleg": "src/modules/fahrgemeinschaft/repository.js:701",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -27154,24 +27154,24 @@
      "geste": "fahrgemeinschaft.speichern",
      "profil": "fahrgemeinschaft",
      "ecran": "FgVorschlaege (Analyse aktualisieren)",
-     "beleg": "src/modules/fahrgemeinschaft/repository.js:699"
+     "beleg": "src/modules/fahrgemeinschaft/repository.js:701"
     },
     {
      "geste": "fahrgemeinschaft.bestaetigen",
      "profil": "fahrgemeinschaft",
      "ecran": "FgVorschlaege (✓ Bestätigen)",
-     "beleg": "src/modules/fahrgemeinschaft/repository.js:778"
+     "beleg": "src/modules/fahrgemeinschaft/repository.js:781"
     },
     {
      "geste": "fahrgemeinschaft.entfernen",
      "profil": "fahrgemeinschaft",
      "ecran": "FgVorschlaege (cascade)",
-     "beleg": "src/modules/fahrgemeinschaft/repository.js:743"
+     "beleg": "src/modules/fahrgemeinschaft/repository.js:746"
     }
    ],
    "endSignal": {
     "was": "verlauf logEreignis",
-    "beleg": "src/modules/fahrgemeinschaft/repository.js:752",
+    "beleg": "src/modules/fahrgemeinschaft/repository.js:755",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -27903,7 +27903,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "klick · « Mit Lexoffice abgleichen » — src/modules/kraftstoff/components/LexofficeAbgleich.jsx:58",
-    "beleg": "src/modules/kraftstoff/lexofficeStatus.js:525",
+    "beleg": "src/modules/kraftstoff/lexofficeStatus.js:548",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -27911,24 +27911,24 @@
      "geste": "kraftstoff.lexofficeAbgleichen",
      "profil": "kraftstoff",
      "ecran": "LexofficeAbgleich",
-     "beleg": "src/modules/kraftstoff/lexofficeStatus.js:525"
+     "beleg": "src/modules/kraftstoff/lexofficeStatus.js:548"
     },
     {
      "geste": "kraftstoff.lexofficeFreigeben",
      "profil": "kraftstoff",
      "ecran": "LexofficeStatus",
-     "beleg": "src/modules/kraftstoff/lexofficeStatus.js:186"
+     "beleg": "src/modules/kraftstoff/lexofficeStatus.js:193"
     },
     {
      "geste": "kraftstoff.lexofficeErneutFreigeben",
      "profil": "kraftstoff",
      "ecran": "LexofficeStatus",
-     "beleg": "src/modules/kraftstoff/lexofficeStatus.js:202"
+     "beleg": "src/modules/kraftstoff/lexofficeStatus.js:209"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier geste : rpc:kraftstoff_lexoffice_erneut_freigeben (table kraftstoff_lexoffice_belege) (aucun signal hors écran)",
-    "beleg": "src/modules/kraftstoff/lexofficeStatus.js:204",
+    "beleg": "src/modules/kraftstoff/lexofficeStatus.js:211",
     "abgeleitet": "écriture du dernier geste"
    },
    "weiter": [],
@@ -28294,7 +28294,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "klick · « Ausgabe-Prozess öffnen | Rückgabe-Prozess öffnen | Ablehnen & korrigieren » — src/modules/material/components/MaterialVorschlaege.jsx:111",
-    "beleg": "src/modules/material/repository.js:2939",
+    "beleg": "src/modules/material/repository.js:2956",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -28302,13 +28302,13 @@
      "geste": "material.vorschlagEntscheiden",
      "profil": "material",
      "ecran": "MaterialVorschlaege",
-     "beleg": "src/modules/material/repository.js:2939"
+     "beleg": "src/modules/material/repository.js:2956"
     },
     {
      "geste": "material.bewegungBuchen",
      "profil": "material",
      "ecran": "MaterialAktionSheet | MaterialBaustellen",
-     "beleg": "src/modules/material/repository.js:2903"
+     "beleg": "src/modules/material/repository.js:2920"
     }
    ],
    "endSignal": {
@@ -28336,7 +28336,7 @@
    "ereignis": {
     "art": "signal",
     "was": "geste:verwaltung.mitarbeiterEntfernt — src/modules/verwaltung/repository.js:1227",
-    "beleg": "src/modules/material/repository.js:2969",
+    "beleg": "src/modules/material/repository.js:2987",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -28344,12 +28344,12 @@
      "geste": "material.mitarbeiterEntfernt",
      "profil": "verwaltung",
      "ecran": "cascade verwaltung",
-     "beleg": "src/modules/material/repository.js:2969"
+     "beleg": "src/modules/material/repository.js:2987"
     }
    ],
    "endSignal": {
     "was": "glocke material_offen_nach_austritt",
-    "beleg": "src/modules/material/repository.js:2866",
+    "beleg": "src/modules/material/repository.js:2883",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -28447,7 +28447,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "klick · « Speichern » — src/legacy/App.jsx:15548",
-    "beleg": "src/modules/material/repository.js:2900",
+    "beleg": "src/modules/material/repository.js:2917",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -28455,19 +28455,19 @@
      "geste": "material.inventarSpeichern",
      "profil": "material",
      "ecran": "MaterialView",
-     "beleg": "src/modules/material/repository.js:2900"
+     "beleg": "src/modules/material/repository.js:2917"
     },
     {
      "geste": "material.verbrauchsartSetzen",
      "profil": "material",
      "ecran": "MaterialVerbrauchsart",
-     "beleg": "src/modules/material/repository.js:2921"
+     "beleg": "src/modules/material/repository.js:2938"
     },
     {
      "geste": "material.inventarLoeschen",
      "profil": "material",
      "ecran": "MaterialView",
-     "beleg": "src/modules/material/repository.js:2902"
+     "beleg": "src/modules/material/repository.js:2919"
     }
    ],
    "endSignal": {
@@ -28496,7 +28496,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "klick · « Zur Prüfung senden » — src/modules/material/components/MaterialMaBereich.jsx:597",
-    "beleg": "src/modules/material/repository.js:2941",
+    "beleg": "src/modules/material/repository.js:2958",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -28504,7 +28504,7 @@
      "geste": "material.rueckgabeEinreichen",
      "profil": "mitarbeiter",
      "ecran": "MaMaterialSheet",
-     "beleg": "src/modules/material/repository.js:2941"
+     "beleg": "src/modules/material/repository.js:2958"
     }
    ],
    "endSignal": {
@@ -28536,7 +28536,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "klick · « Mitnehmen » — src/modules/material/components/MaterialMaBereich.jsx:585",
-    "beleg": "src/modules/material/repository.js:2903",
+    "beleg": "src/modules/material/repository.js:2920",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -28544,7 +28544,7 @@
      "geste": "material.mitnehmen",
      "profil": "mitarbeiter",
      "ecran": "MaMaterialSheet",
-     "beleg": "src/modules/material/repository.js:2903"
+     "beleg": "src/modules/material/repository.js:2920"
     }
    ],
    "endSignal": {
@@ -28572,7 +28572,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "klick · « Alles annehmen » — src/modules/material/components/MaterialMaBereich.jsx:349",
-    "beleg": "src/modules/material/repository.js:2925",
+    "beleg": "src/modules/material/repository.js:2942",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -28580,7 +28580,7 @@
      "geste": "material.uebergabeBestaetigen",
      "profil": "mitarbeiter",
      "ecran": "MaterialMaBereich",
-     "beleg": "src/modules/material/repository.js:2925"
+     "beleg": "src/modules/material/repository.js:2942"
     }
    ],
    "endSignal": {
@@ -28609,7 +28609,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "klick · « Speichern » — src/modules/material/mieteGesten.js:77",
-    "beleg": "src/modules/material/repository.js:3371",
+    "beleg": "src/modules/material/repository.js:3389",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -28617,30 +28617,30 @@
      "geste": "material.mieteSpeichern",
      "profil": "material",
      "ecran": "MaterialMiete",
-     "beleg": "src/modules/material/repository.js:3371"
+     "beleg": "src/modules/material/repository.js:3389"
     },
     {
      "geste": "material.mieteRueckgabeBestaetigen",
      "profil": "material",
      "ecran": "MaterialMiete",
-     "beleg": "src/modules/material/repository.js:3433"
+     "beleg": "src/modules/material/repository.js:3451"
     },
     {
      "geste": "material.mieteArchivieren",
      "profil": "material",
      "ecran": "MaterialMiete",
-     "beleg": "src/modules/material/repository.js:3500"
+     "beleg": "src/modules/material/repository.js:3518"
     },
     {
      "geste": "material.mieteWiederherstellen",
      "profil": "material",
      "ecran": "MaterialMiete",
-     "beleg": "src/modules/material/repository.js:3520"
+     "beleg": "src/modules/material/repository.js:3538"
     }
    ],
    "endSignal": {
     "was": "verlauf material_miete_wiederhergestellt",
-    "beleg": "src/modules/material/repository.js:3532",
+    "beleg": "src/modules/material/repository.js:3550",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],
@@ -28697,7 +28697,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "klick · « Freigeben » — src/modules/material/components/MaterialVerfolgung.jsx:664",
-    "beleg": "src/modules/material/repository.js:2971",
+    "beleg": "src/modules/material/repository.js:2989",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -28705,24 +28705,24 @@
      "geste": "material.rueckgabeEntscheiden",
      "profil": "material",
      "ecran": "MaterialVerfolgung",
-     "beleg": "src/modules/material/repository.js:2971"
+     "beleg": "src/modules/material/repository.js:2989"
     },
     {
      "geste": "material.rueckgabeNeuEntscheiden",
      "profil": "material",
      "ecran": "MaterialVerfolgung",
-     "beleg": "src/modules/material/repository.js:2950"
+     "beleg": "src/modules/material/repository.js:2967"
     },
     {
      "geste": "material.defektErledigen",
      "profil": "material",
      "ecran": "(aucun écran)",
-     "beleg": "src/modules/material/repository.js:3161"
+     "beleg": "src/modules/material/repository.js:3179"
     }
    ],
    "endSignal": {
     "was": "verlauf material_defekt_erledigt",
-    "beleg": "src/modules/material/repository.js:3203",
+    "beleg": "src/modules/material/repository.js:3221",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],
@@ -28747,7 +28747,7 @@
    "ereignis": {
     "art": "system",
     "was": "start — src/legacy/App.jsx:1472",
-    "beleg": "src/modules/material/repository.js:3002",
+    "beleg": "src/modules/material/repository.js:3020",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -28755,7 +28755,7 @@
      "geste": "material.demoSaeen",
      "profil": "system",
      "ecran": "App (démo)",
-     "beleg": "src/modules/material/repository.js:3002"
+     "beleg": "src/modules/material/repository.js:3020"
     },
     {
      "geste": "material.bsQrErgaenzen",
@@ -28794,7 +28794,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "klick · « Doch voll erhalten | Doch abgelehnt | Teilannahme » — src/modules/material/components/MaterialVerfolgung.jsx:758",
-    "beleg": "src/modules/material/repository.js:2960",
+    "beleg": "src/modules/material/repository.js:2978",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -28802,12 +28802,12 @@
      "geste": "material.annahmeKorrigieren",
      "profil": "material",
      "ecran": "MaterialVerfolgung",
-     "beleg": "src/modules/material/repository.js:2960"
+     "beleg": "src/modules/material/repository.js:2978"
     }
    ],
    "endSignal": {
     "was": "glocke material_uebergabe_*",
-    "beleg": "src/modules/material/repository.js:2456",
+    "beleg": "src/modules/material/repository.js:2473",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -28832,7 +28832,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "klick · « Material-Dashboard zurücksetzen » — src/modules/material/components/MaterialVerfolgung.jsx:566",
-    "beleg": "src/modules/material/repository.js:2923",
+    "beleg": "src/modules/material/repository.js:2940",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -28840,7 +28840,7 @@
      "geste": "material.bewegungenLeeren",
      "profil": "chefin",
      "ecran": "MaterialVerfolgung",
-     "beleg": "src/modules/material/repository.js:2923"
+     "beleg": "src/modules/material/repository.js:2940"
     }
    ],
    "endSignal": {
@@ -28868,7 +28868,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "klick · « Verbrauch bestätigen » — src/legacy/App.jsx:15810",
-    "beleg": "src/modules/material/repository.js:2909",
+    "beleg": "src/modules/material/repository.js:2926",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -28876,19 +28876,19 @@
      "geste": "material.verbrauchBuchen",
      "profil": "material",
      "ecran": "MaterialLageVerbrauch",
-     "beleg": "src/modules/material/repository.js:2909"
+     "beleg": "src/modules/material/repository.js:2926"
     },
     {
      "geste": "material.verbrauchZuruecknehmen",
      "profil": "material",
      "ecran": "MaterialLageVerbrauch",
-     "beleg": "src/modules/material/repository.js:2910"
+     "beleg": "src/modules/material/repository.js:2927"
     },
     {
      "geste": "material.nichtErhaltenZuruecknehmen",
      "profil": "material",
      "ecran": "(aucun écran)",
-     "beleg": "src/modules/material/repository.js:2917"
+     "beleg": "src/modules/material/repository.js:2934"
     }
    ],
    "endSignal": {
@@ -28914,7 +28914,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "klick · « Ablehnen » — src/modules/material/components/VerlustMelden.jsx:149",
-    "beleg": "src/modules/material/repository.js:2963",
+    "beleg": "src/modules/material/repository.js:2981",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -28922,24 +28922,24 @@
      "geste": "material.verlustMaEntscheiden",
      "profil": "material",
      "ecran": "VerlustMaBuero",
-     "beleg": "src/modules/material/repository.js:2963"
+     "beleg": "src/modules/material/repository.js:2981"
     },
     {
      "geste": "material.verlustFeststellen",
      "profil": "material",
      "ecran": "VerlustBlatt",
-     "beleg": "src/modules/material/repository.js:2965"
+     "beleg": "src/modules/material/repository.js:2983"
     },
     {
      "geste": "material.verlustNachtraeglichStornieren",
      "profil": "material",
      "ecran": "VerlustBlatt",
-     "beleg": "src/modules/material/repository.js:2966"
+     "beleg": "src/modules/material/repository.js:2984"
     }
    ],
    "endSignal": {
     "was": "verlauf material_verlust_storniert",
-    "beleg": "src/modules/material/repository.js:2728",
+    "beleg": "src/modules/material/repository.js:2745",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],
@@ -30854,7 +30854,7 @@
      "geste": "unterkunft.freigabeMelden",
      "profil": "system",
      "ecran": "UnterkunftWaechter",
-     "beleg": "src/modules/unterkunft/components/UnterkunftWaechter.jsx:282"
+     "beleg": "src/modules/unterkunft/components/UnterkunftWaechter.jsx:286"
     },
     {
      "geste": "unterkunft.uebersichtMelden",
@@ -31078,6 +31078,7 @@
     "src/modules/tagesbericht/profilVerteilungV2.json",
     "src/modules/tagesbericht/zwillingVerteilungNetz.js",
     "src/modules/zwillingRegler/anker.js",
+    "supabase/functions/zwilling-nacht/rechner.gen.js",
     "supabase/migrations/20261202000100_netz_qe_saisie.sql",
     "supabase/migrations/20261202000480_netz_schutz_erweitert.sql",
     "supabase/migrations/20261207120700_netz_profil_verteilung.sql",
@@ -31255,6 +31256,7 @@
     "src/lib/zwilling/katalog.js",
     "src/lib/zwilling/katalogModelle-1204.gen.json",
     "src/lib/zwilling/katalogModelle.gen.json",
+    "src/modules/assistent/voll1224/haus-plan.js",
     "src/modules/planspiel1215/host/plan1222/ablaeufe/rattachement.js",
     "src/modules/planspiel1215/host/plan1222/dinge/_form.js",
     "src/modules/planspiel1215/host/plan1222/simkern/ablaeufe.js",
@@ -31265,6 +31267,7 @@
     "src/modules/tagesbericht/ereignisText1224.js",
     "src/modules/tagesbericht/profilVerteilungV2.json",
     "src/modules/zwillingRegler/anker.js",
+    "supabase/functions/zwilling-nacht/rechner.gen.js",
     "supabase/migrations/20261202000480_netz_schutz_erweitert.sql",
     "supabase/migrations/20261202000520_netz_echt_alles.sql",
     "supabase/migrations/20261207120700_netz_profil_verteilung.sql",
@@ -31301,6 +31304,7 @@
     "src/modules/tagesbericht/zwillingLernenKomplett.js",
     "src/modules/tagesbericht/zwillingVerteilungNetz.js",
     "src/modules/zwillingRegler/anker.js",
+    "supabase/functions/zwilling-nacht/rechner.gen.js",
     "supabase/migrations/20261202000100_netz_qe_saisie.sql",
     "supabase/migrations/20261202000480_netz_schutz_erweitert.sql",
     "supabase/migrations/20261202000520_netz_echt_alles.sql",
@@ -31492,6 +31496,7 @@
     "src/modules/planspiel1215/lesen/innen/zuordnung.gen.json",
     "src/modules/tagesbericht/profilVerteilungV2.json",
     "src/modules/zwillingRegler/anker.js",
+    "supabase/functions/zwilling-nacht/rechner.gen.js",
     "supabase/migrations/20261202000480_netz_schutz_erweitert.sql",
     "supabase/migrations/20261204200500_netz_verteilung.sql",
     "supabase/migrations/20261207120700_netz_profil_verteilung.sql",
@@ -31755,7 +31760,17 @@
    "urteil": "veraltet",
    "durch": [],
    "spuren": [
+    "src/lib/assistent/freieSaetze1225.js",
+    "src/lib/assistent/refusRecht1224.js",
+    "src/lib/assistent/satzbuch1225.js",
+    "src/lib/assistent/themen1224.js",
+    "src/lib/assistent/themenSatz1224.js",
+    "src/lib/assistent/wissen/fragen/katalog-wily-1224.json",
+    "src/lib/assistent/wissen/fragen/leser/fuehrtNicht.js",
+    "src/modules/assistent/kurzBuero1225.js",
+    "src/modules/assistent/voll1224/klartext1225.js",
     "src/modules/assistent/voll1224/projektAkte.js",
+    "src/modules/assistent/voll1224/rsMaterialMehr.js",
     "src/modules/planspiel1215/host/spielNachtrag1222.gen.json"
    ],
    "quellen": [
@@ -31778,6 +31793,7 @@
     "src/lib/zwilling/katalog.js",
     "src/lib/zwilling/katalogModelle-1204.gen.json",
     "src/lib/zwilling/katalogModelle.gen.json",
+    "src/modules/assistent/voll1224/klartextDrei1225.js",
     "src/modules/planspiel1215/host/plan1222/ablaeufe/rattachement.js",
     "src/modules/planspiel1215/host/plan1222/dinge/_form.js",
     "src/modules/planspiel1215/host/plan1222/simkern/ablaeufe.js",
@@ -31789,6 +31805,7 @@
     "src/modules/tagesbericht/profilVerteilungV3.json",
     "src/modules/tagesbericht/zwillingLernenKomplett.js",
     "src/modules/zwillingRegler/anker.js",
+    "supabase/functions/zwilling-nacht/rechner.gen.js",
     "supabase/migrations/20261202000100_netz_qe_saisie.sql",
     "supabase/migrations/20261202000480_netz_schutz_erweitert.sql",
     "supabase/migrations/20261202000520_netz_echt_alles.sql",
@@ -32312,6 +32329,7 @@
     "src/modules/planspiel1215/lesen/innen/zuordnung.gen.json",
     "src/modules/tagesbericht/profilVerteilungV2.json",
     "src/modules/zwillingRegler/anker.js",
+    "supabase/functions/zwilling-nacht/rechner.gen.js",
     "supabase/migrations/20261202000100_netz_qe_saisie.sql",
     "supabase/migrations/20261202000480_netz_schutz_erweitert.sql",
     "supabase/migrations/20261207120700_netz_profil_verteilung.sql",
@@ -32347,6 +32365,7 @@
     "src/modules/planspiel1215/lesen/innen/zuordnung.gen.json",
     "src/modules/tagesbericht/profilVerteilungV2.json",
     "src/modules/zwillingRegler/anker.js",
+    "supabase/functions/zwilling-nacht/rechner.gen.js",
     "supabase/migrations/20261202000480_netz_schutz_erweitert.sql",
     "supabase/migrations/20261207120700_netz_profil_verteilung.sql",
     "supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql",
@@ -32381,6 +32400,7 @@
     "src/modules/planspiel1215/lesen/innen/zuordnung.gen.json",
     "src/modules/tagesbericht/profilVerteilungV2.json",
     "src/modules/zwillingRegler/anker.js",
+    "supabase/functions/zwilling-nacht/rechner.gen.js",
     "supabase/migrations/20261202000100_netz_qe_saisie.sql",
     "supabase/migrations/20261202000480_netz_schutz_erweitert.sql",
     "supabase/migrations/20261207120700_netz_profil_verteilung.sql",
@@ -32458,6 +32478,7 @@
     "src/modules/tagesbericht/profilVerteilungV3.json",
     "src/modules/tagesbericht/zwillingLernenKomplett.js",
     "src/modules/zwillingRegler/anker.js",
+    "supabase/functions/zwilling-nacht/rechner.gen.js",
     "supabase/migrations/20261128900500_netz_d2_rechnung.sql",
     "supabase/migrations/20261202000480_netz_schutz_erweitert.sql",
     "supabase/migrations/20261202000520_netz_echt_alles.sql",
@@ -32583,6 +32604,7 @@
     "src/modules/tagesbericht/zwillingLernenKomplett.js",
     "src/modules/tagesbericht/zwillingVerteilungNetz.js",
     "src/modules/zwillingRegler/anker.js",
+    "supabase/functions/zwilling-nacht/rechner.gen.js",
     "supabase/migrations/20261202000100_netz_qe_saisie.sql",
     "supabase/migrations/20261202000480_netz_schutz_erweitert.sql",
     "supabase/migrations/20261202000520_netz_echt_alles.sql",
@@ -32646,6 +32668,7 @@
     "src/modules/planspiel1215/lesen/innen/zuordnung.gen.json",
     "src/modules/tagesbericht/profilVerteilungV2.json",
     "src/modules/zwillingRegler/anker.js",
+    "supabase/functions/zwilling-nacht/rechner.gen.js",
     "supabase/migrations/20261128900500_netz_d2_rechnung.sql",
     "supabase/migrations/20261202000480_netz_schutz_erweitert.sql",
     "supabase/migrations/20261206110300_netz_kunde_stufe3_rechnung.sql",
@@ -32671,11 +32694,18 @@
     "src/lib/altWeg1217.gen.json",
     "src/lib/assistent/gesprochenMehr.js",
     "src/lib/assistent/gesprochenSieben1224.js",
+    "src/lib/assistent/satzbuch1225.js",
+    "src/lib/assistent/themen1224.js",
+    "src/lib/assistent/woerterbuch1224.js",
     "src/lib/zwilling/drahtVorschlaege.js",
     "src/lib/zwilling/entsprechung1216.gen.json",
     "src/lib/zwilling/katalog.js",
     "src/lib/zwilling/katalogModelle-1204.gen.json",
     "src/lib/zwilling/katalogModelle.gen.json",
+    "src/modules/assistent/siebenOrdre1224.js",
+    "src/modules/assistent/voll1224/bussgeld1225.js",
+    "src/modules/assistent/voll1224/klartext1225.js",
+    "src/modules/assistent/voll1224/ma8.js",
     "src/modules/planspiel1215/host/plan1222/ablaeufe/rattachement.js",
     "src/modules/planspiel1215/host/plan1222/dinge/_form.js",
     "src/modules/planspiel1215/host/plan1222/simkern/ablaeufe.js",
@@ -32688,6 +32718,7 @@
     "src/modules/tagesbericht/zwillingLernenKomplett.js",
     "src/modules/zwillingMa/kette.js",
     "src/modules/zwillingRegler/anker.js",
+    "supabase/functions/zwilling-nacht/rechner.gen.js",
     "supabase/migrations/20261128900400_netz_d2_fuhrpark.sql",
     "supabase/migrations/20261201001000_netz_motor_grund.sql",
     "supabase/migrations/20261201001300_netz_motor_schutz_stufen.sql",
@@ -32991,6 +33022,7 @@
     "src/modules/tagesbericht/profilVerteilungV3.json",
     "src/modules/tagesbericht/zwillingLernenKomplett.js",
     "src/modules/zwillingRegler/anker.js",
+    "supabase/functions/zwilling-nacht/rechner.gen.js",
     "supabase/migrations/20261202000480_netz_schutz_erweitert.sql",
     "supabase/migrations/20261202000520_netz_echt_alles.sql",
     "supabase/migrations/20261204100010_netz_reglage_schutz_2.sql",
@@ -33204,6 +33236,7 @@
     "src/modules/tagesbericht/profilVerteilungV2.json",
     "src/modules/tagesbericht/zwillingVerteilungNetz.js",
     "src/modules/zwillingRegler/anker.js",
+    "supabase/functions/zwilling-nacht/rechner.gen.js",
     "supabase/migrations/20261202000100_netz_qe_saisie.sql",
     "supabase/migrations/20261202000480_netz_schutz_erweitert.sql",
     "supabase/migrations/20261207120700_netz_profil_verteilung.sql",
@@ -33221,6 +33254,7 @@
     "src/lib/zwilling/katalog.js",
     "src/lib/zwilling/katalogModelle-1204.gen.json",
     "src/lib/zwilling/katalogModelle.gen.json",
+    "src/modules/assistent/voll1224/haus-plan.js",
     "src/modules/planspiel1215/host/plan1222/ablaeufe/rattachement.js",
     "src/modules/planspiel1215/host/plan1222/dinge/_form.js",
     "src/modules/planspiel1215/host/plan1222/simkern/ablaeufe.js",
@@ -33231,6 +33265,7 @@
     "src/modules/tagesbericht/ereignisText1224.js",
     "src/modules/tagesbericht/profilVerteilungV2.json",
     "src/modules/zwillingRegler/anker.js",
+    "supabase/functions/zwilling-nacht/rechner.gen.js",
     "supabase/migrations/20261202000480_netz_schutz_erweitert.sql",
     "supabase/migrations/20261202000520_netz_echt_alles.sql",
     "supabase/migrations/20261207120700_netz_profil_verteilung.sql",
@@ -33257,6 +33292,7 @@
     "src/modules/tagesbericht/zwillingLernenKomplett.js",
     "src/modules/tagesbericht/zwillingVerteilungNetz.js",
     "src/modules/zwillingRegler/anker.js",
+    "supabase/functions/zwilling-nacht/rechner.gen.js",
     "supabase/migrations/20261202000100_netz_qe_saisie.sql",
     "supabase/migrations/20261202000480_netz_schutz_erweitert.sql",
     "supabase/migrations/20261202000520_netz_echt_alles.sql",
@@ -33308,6 +33344,7 @@
     "src/modules/planspiel1215/lesen/innen/zuordnung.gen.json",
     "src/modules/tagesbericht/profilVerteilungV2.json",
     "src/modules/zwillingRegler/anker.js",
+    "supabase/functions/zwilling-nacht/rechner.gen.js",
     "supabase/migrations/20261202000480_netz_schutz_erweitert.sql",
     "supabase/migrations/20261204200500_netz_verteilung.sql",
     "supabase/migrations/20261207120700_netz_profil_verteilung.sql",
@@ -33319,7 +33356,17 @@
   {
    "id": "inventur",
    "dateien": [
+    "src/lib/assistent/freieSaetze1225.js",
+    "src/lib/assistent/refusRecht1224.js",
+    "src/lib/assistent/satzbuch1225.js",
+    "src/lib/assistent/themen1224.js",
+    "src/lib/assistent/themenSatz1224.js",
+    "src/lib/assistent/wissen/fragen/katalog-wily-1224.json",
+    "src/lib/assistent/wissen/fragen/leser/fuehrtNicht.js",
+    "src/modules/assistent/kurzBuero1225.js",
+    "src/modules/assistent/voll1224/klartext1225.js",
     "src/modules/assistent/voll1224/projektAkte.js",
+    "src/modules/assistent/voll1224/rsMaterialMehr.js",
     "src/modules/planspiel1215/host/spielNachtrag1222.gen.json"
    ]
   },
@@ -33332,6 +33379,7 @@
     "src/lib/zwilling/katalog.js",
     "src/lib/zwilling/katalogModelle-1204.gen.json",
     "src/lib/zwilling/katalogModelle.gen.json",
+    "src/modules/assistent/voll1224/klartextDrei1225.js",
     "src/modules/planspiel1215/host/plan1222/ablaeufe/rattachement.js",
     "src/modules/planspiel1215/host/plan1222/dinge/_form.js",
     "src/modules/planspiel1215/host/plan1222/simkern/ablaeufe.js",
@@ -33343,6 +33391,7 @@
     "src/modules/tagesbericht/profilVerteilungV3.json",
     "src/modules/tagesbericht/zwillingLernenKomplett.js",
     "src/modules/zwillingRegler/anker.js",
+    "supabase/functions/zwilling-nacht/rechner.gen.js",
     "supabase/migrations/20261202000100_netz_qe_saisie.sql",
     "supabase/migrations/20261202000480_netz_schutz_erweitert.sql",
     "supabase/migrations/20261202000520_netz_echt_alles.sql",
@@ -33396,6 +33445,7 @@
     "src/modules/planspiel1215/lesen/innen/zuordnung.gen.json",
     "src/modules/tagesbericht/profilVerteilungV2.json",
     "src/modules/zwillingRegler/anker.js",
+    "supabase/functions/zwilling-nacht/rechner.gen.js",
     "supabase/migrations/20261202000100_netz_qe_saisie.sql",
     "supabase/migrations/20261202000480_netz_schutz_erweitert.sql",
     "supabase/migrations/20261207120700_netz_profil_verteilung.sql",
@@ -33421,6 +33471,7 @@
     "src/modules/planspiel1215/lesen/innen/zuordnung.gen.json",
     "src/modules/tagesbericht/profilVerteilungV2.json",
     "src/modules/zwillingRegler/anker.js",
+    "supabase/functions/zwilling-nacht/rechner.gen.js",
     "supabase/migrations/20261202000480_netz_schutz_erweitert.sql",
     "supabase/migrations/20261207120700_netz_profil_verteilung.sql",
     "supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql",
@@ -33445,6 +33496,7 @@
     "src/modules/planspiel1215/lesen/innen/zuordnung.gen.json",
     "src/modules/tagesbericht/profilVerteilungV2.json",
     "src/modules/zwillingRegler/anker.js",
+    "supabase/functions/zwilling-nacht/rechner.gen.js",
     "supabase/migrations/20261202000100_netz_qe_saisie.sql",
     "supabase/migrations/20261202000480_netz_schutz_erweitert.sql",
     "supabase/migrations/20261207120700_netz_profil_verteilung.sql",
@@ -33476,6 +33528,7 @@
     "src/modules/tagesbericht/profilVerteilungV3.json",
     "src/modules/tagesbericht/zwillingLernenKomplett.js",
     "src/modules/zwillingRegler/anker.js",
+    "supabase/functions/zwilling-nacht/rechner.gen.js",
     "supabase/migrations/20261128900500_netz_d2_rechnung.sql",
     "supabase/migrations/20261202000480_netz_schutz_erweitert.sql",
     "supabase/migrations/20261202000520_netz_echt_alles.sql",
@@ -33527,6 +33580,7 @@
     "src/modules/tagesbericht/zwillingLernenKomplett.js",
     "src/modules/tagesbericht/zwillingVerteilungNetz.js",
     "src/modules/zwillingRegler/anker.js",
+    "supabase/functions/zwilling-nacht/rechner.gen.js",
     "supabase/migrations/20261202000100_netz_qe_saisie.sql",
     "supabase/migrations/20261202000480_netz_schutz_erweitert.sql",
     "supabase/migrations/20261202000520_netz_echt_alles.sql",
@@ -33580,6 +33634,7 @@
     "src/modules/planspiel1215/lesen/innen/zuordnung.gen.json",
     "src/modules/tagesbericht/profilVerteilungV2.json",
     "src/modules/zwillingRegler/anker.js",
+    "supabase/functions/zwilling-nacht/rechner.gen.js",
     "supabase/migrations/20261128900500_netz_d2_rechnung.sql",
     "supabase/migrations/20261202000480_netz_schutz_erweitert.sql",
     "supabase/migrations/20261206110300_netz_kunde_stufe3_rechnung.sql",
@@ -33595,11 +33650,18 @@
     "src/lib/altWeg1217.gen.json",
     "src/lib/assistent/gesprochenMehr.js",
     "src/lib/assistent/gesprochenSieben1224.js",
+    "src/lib/assistent/satzbuch1225.js",
+    "src/lib/assistent/themen1224.js",
+    "src/lib/assistent/woerterbuch1224.js",
     "src/lib/zwilling/drahtVorschlaege.js",
     "src/lib/zwilling/entsprechung1216.gen.json",
     "src/lib/zwilling/katalog.js",
     "src/lib/zwilling/katalogModelle-1204.gen.json",
     "src/lib/zwilling/katalogModelle.gen.json",
+    "src/modules/assistent/siebenOrdre1224.js",
+    "src/modules/assistent/voll1224/bussgeld1225.js",
+    "src/modules/assistent/voll1224/klartext1225.js",
+    "src/modules/assistent/voll1224/ma8.js",
     "src/modules/planspiel1215/host/plan1222/ablaeufe/rattachement.js",
     "src/modules/planspiel1215/host/plan1222/dinge/_form.js",
     "src/modules/planspiel1215/host/plan1222/simkern/ablaeufe.js",
@@ -33612,6 +33674,7 @@
     "src/modules/tagesbericht/zwillingLernenKomplett.js",
     "src/modules/zwillingMa/kette.js",
     "src/modules/zwillingRegler/anker.js",
+    "supabase/functions/zwilling-nacht/rechner.gen.js",
     "supabase/migrations/20261128900400_netz_d2_fuhrpark.sql",
     "supabase/migrations/20261201001000_netz_motor_grund.sql",
     "supabase/migrations/20261201001300_netz_motor_schutz_stufen.sql",
@@ -33666,6 +33729,7 @@
     "src/modules/tagesbericht/profilVerteilungV3.json",
     "src/modules/tagesbericht/zwillingLernenKomplett.js",
     "src/modules/zwillingRegler/anker.js",
+    "supabase/functions/zwilling-nacht/rechner.gen.js",
     "supabase/migrations/20261202000480_netz_schutz_erweitert.sql",
     "supabase/migrations/20261202000520_netz_echt_alles.sql",
     "supabase/migrations/20261204100010_netz_reglage_schutz_2.sql",

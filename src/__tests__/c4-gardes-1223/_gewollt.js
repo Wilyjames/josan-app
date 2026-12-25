@@ -91,6 +91,8 @@ export const GEWOLLT = Object.freeze({
   // A5 (9983052f36e) : dans une conversation neuve la bulle part avant l'Umfrage, le Termin ou la voix ; l'objet posé se relit tout de suite ; A2 lot 10 (fd2eb1a30bb), clé éteinte : la Baustelle du jour
   // 23.12 (h97b) C2-JAHRESWECHSEL : le bandeau discret sans suite, sous les feuilles (z-index)
   "src/modules/einsatzsteuerung/planWirkung/PlanWirkungBand.jsx": [
+    // 4a1f2f8b289 (25.12) : la feuille « Wirkung » se pose à côté de la fenêtre de Wily, pas dessous
+    [["@media (pointer:coarse){.pwb-k{min-height:44px}}", "@media (min-width:80rem){html[data-wpl-lade-seite] .pwb.pwb{left:calc(50vw - 5rem);width:min(47.5rem,100vw - 46rem)}}"], ["@media (pointer:coarse){.pwb-k{min-height:44px}}"]],
     // ZWILLING-SMART-2 (24.12, T2 lot 9, clé zwilling:folgen_vor_geste_1224, AUS : FolgenImBand rend null) : la phrase du Zwilling dans le bandeau, trois lignes
     [["import { wirkungRechnen, stundenText } from \"./wirkungRechnen.js\"; import { FolgenImBand } from \"../../zwillingFolgen/FolgenTor.jsx\";   /* T2 (24.12) : la phrase du Zwilling dans CE bandeau, clé zwilling:folgen_vor_geste_1224 (AUS : rien) */"],
       ["import { wirkungRechnen, stundenText } from \"./wirkungRechnen.js\";"]],

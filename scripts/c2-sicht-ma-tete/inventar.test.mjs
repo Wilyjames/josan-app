@@ -42,7 +42,7 @@ export const NUR_BUERO = Object.freeze({
   ...HINTER_TUER,
   // le second chargement du même fichier : marken.js, l'état des marques en mémoire (aucun écran), derrière la même porte
   "src/modules/signale1216/anbindung.js": [...HINTER_TUER["src/modules/signale1216/anbindung.js"], ['import("../v2/anschluss/marken.js")', 1]],
-  "src/modules/planspielFassung/josan/kopf.js": [["import('./antwort.js')", 4], ["import('./lesung.js')", 1], ["import('./rechenwerk.js')", 1], ["import('./liegt.js')", 4], ["import('../stadtSprechen/antwort.js')", 1], ["import('../../assistent/handelnErsatz.js')", 1], ["import('../../einsatzsteuerung/besterPlan/josan.js')", 2]],   // 24.12 (fe5bede39d8) : « beste Plan » (question et geste « Übernehmen »), à qui écrit au plan seulement
+  "src/modules/planspielFassung/josan/kopf.js": [["import('./antwort.js')", 4], ["import('./lesung.js')", 1], ["import('./rechenwerk.js')", 1], ["import('./liegt.js')", 5], ["import('../stadtSprechen/antwort.js')", 2], ["import('../stadtSprechen/genehmigen.js')", 1], ["import('./warum1224.js')", 1], ["import('../../assistent/handelnErsatz.js')", 1], ["import('../../einsatzsteuerung/besterPlan/josan.js')", 2]],   // 24.12 (fe5bede39d8) : « beste Plan » (question et geste « Übernehmen »), à qui écrit au plan seulement
   // 24.12 (15ee740e5e7, S5) : « Josan macht es » lit les Stammdaten et les Anfragen seulement pour qui tatVon() rend un geste ; Mitarbeiter : toujours null, prouvé plus bas
   "src/modules/smart/josanTat.js": [['import("../planspiel1215/host/innen.js")', 1], ['import("../anforderungen/anforderungen.js")', 1]],
   // 24.12 (5a57d9559c5, planspiel:vorbereiten_1224, AUS) : prépare la ville au repos ; un compte qui n'est pas dans PLANSPIEL_PROFILE s'arrête après schalter.js, prouvé plus bas
@@ -92,11 +92,13 @@ describe("C2-SICHT-MA-TETE · inventaire des écrans V2 de l'app Mitarbeiter", (
       expect(l.map(([i]) => t.split(i).length - 1)).toEqual(l.map(([, n]) => n));
       expect((ohneBuero(f, t).replace(/^\s*(\/\/|\*|\/\*).*$/gm, "").match(/\bimport\(/g) || []).length).toBe(0);
     }
-    const { zwillingFragt, zwillingWaermen, zwillingOeffnen } = await import("../../src/modules/planspielFassung/josan/kopf.js");
-    const fragen = ["Was liegt bei mir?", "Was brennt heute?", "Wer kann einspringen?", "Was passiert, wenn Max Muster morgen ausfällt?", "Wer kann die Schicht übernehmen?", "Was ist der beste Plan für diese Woche?", "Zeig mir, was morgen gefährlich ist."];
+    const { zwillingFragt, warumSache, zwillingWaermen, zwillingOeffnen } = await import("../../src/modules/planspielFassung/josan/kopf.js");
+    const fragen = ["Was liegt bei mir?", "Was brennt heute?", "Wer kann einspringen?", "Was passiert, wenn Max Muster morgen ausfällt?", "Wer kann die Schicht übernehmen?", "Was ist der beste Plan für diese Woche?", "Zeig mir, was morgen gefährlich ist.", "Was passiert, wenn ich den Urlaub von Max Muster genehmige?"];
     expect(fragen.map((q) => !!zwillingFragt(q, { drole: "chefin" }))).toEqual(fragen.map(() => true));   // contre-épreuve : la porte s'ouvre au bureau
+    expect(warumSache("Warum steht das hier?", { drole: "chefin" })).not.toBe(null);
     for (const drole of ["mitarbeiter", "", null, undefined]) {
       expect(fragen.map((q) => zwillingFragt(q, { drole }))).toEqual(fragen.map(() => null));
+      expect(warumSache("Warum steht das hier?", { drole })).toBe(null);   // 25.12 : « warum » (warum1224.js), même porte du bureau
       expect(zwillingFragt("Welche Rechnungen sind überfällig?", { drole })).toBe(null);   // 24.12 : le troisième chargement (« thema ») passe par la même porte du bureau
       expect(zwillingOeffnen({ ziel: { haus: "wochenplan" } }, { drole }).ok).toBe(false);
       expect(zwillingOeffnen({ ziel: { uebernehmen: {} } }, { drole }).ok).toBe(false);   // le geste « Übernehmen » du meilleur plan : même porte
@@ -110,6 +112,21 @@ describe("C2-SICHT-MA-TETE · inventaire des écrans V2 de l'app Mitarbeiter", (
     akteurLeserSetzen(() => ({ drole: "chefin" })); ausfallSofort({ maId: "p1" });
     await vi.waitFor(() => expect(ersatzplanGezeigt).toHaveBeenCalled()); await new Promise((r) => setTimeout(r, 50));
     expect(ersatzplanGezeigt.mock.calls).toEqual([[{ antrag: { maId: "p1" } }]]); akteurLeserSetzen(null); setRechteZeilen([]);
+    // 25.12 : la maison quittée passe par la même porte ; le dossier sous les boutons et la mémoire de la ville ont la leur ; contre-épreuve : la cheffe
+    const { hausSofortVor } = await import("../../src/modules/zwillingNacht/sofortTor.js");
+    akteurLeserSetzen(() => ({ drole: "mitarbeiter" })); expect((await hausSofortVor("H1"))()).toBe(false); akteurLeserSetzen(null);
+    const { dossierLaden } = await import("../../src/components/loesen/dossierTor.js"), geholt = vi.fn(async () => "da");
+    for (const drole of ["mitarbeiter", "", null, undefined]) expect(await dossierLaden({ drole }, geholt)).toBe(null);
+    expect(await dossierLaden(null, geholt)).toBe(null); expect(geholt).not.toHaveBeenCalled(); expect(await dossierLaden({ drole: "chefin" }, geholt)).toBe("da");
+    const { hausLesen, kennt } = await import("../../src/lib/zwilling/loesen/beweis-ressourcen.js"), stand = vi.fn(async () => null), ding = [{ id: "fahrzeug:F1" }];
+    for (const drole of ["mitarbeiter", "", null]) { akteurLeserSetzen(() => ({ drole })); await expect(hausLesen("fuhrpark", { stand, jetzt: () => new Date() })).rejects.toThrow("nicht gelesen"); }
+    expect(stand).not.toHaveBeenCalled(); akteurLeserSetzen(() => ({ drole: "mitarbeiter" })); expect(kennt("fahrzeug", ding)).toBe(false); akteurLeserSetzen(() => ({ drole: "chefin" })); expect(kennt("fahrzeug", ding)).toBe(true);
+    await expect(hausLesen("fuhrpark", { stand, jetzt: () => new Date() })).rejects.toThrow("nicht gelesen"); expect(stand).toHaveBeenCalledTimes(1); akteurLeserSetzen(null);   // contre-épreuve : la cheffe arrive jusqu'à la lecture
+    const { handFensterMelden } = await import("../../src/modules/planspiel1215/host/plan1222/hand/fenster.js");
+    for (const drole of ["mitarbeiter", "", null, undefined]) expect(handFensterMelden({ weeks: [] }, () => true, () => drole)).toBe(null);   // toutes les clés allumées
+    expect(handFensterMelden({ weeks: [] }, () => true, () => "chefin")).not.toBe(null); handFensterMelden(null);
+    const { stadtLesung, stadtOffen } = await import("../../src/lib/gedaechtnisEins1224/stadtTor.js");
+    expect(stadtOffen("chefin")).toBe(true); for (const drole of ["mitarbeiter", "", null, undefined]) { expect(stadtOffen(drole)).toBe(false); expect(await stadtLesung(drole)).toBe(null); }
     // « Schon getan » (anbindung.js) : les marques des signaux ne sont jamais chargées pour un Mitarbeiter ; contre-épreuve : la cheffe
     const { signalMarkenBereit } = await import("../../src/modules/signale1216/anbindung.js");
     for (const drole of ["mitarbeiter", "", null, undefined]) await signalMarkenBereit(drole);

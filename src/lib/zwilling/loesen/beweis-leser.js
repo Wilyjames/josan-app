@@ -3,7 +3,7 @@
 //  Jeder Leser fragt die QUELLE noch einmal und urteilt mit derselben Regel, die das Problem gezeigt hat. Eine gefallene Lesung wirft : daraus wird « nicht gelesen », nie « gelöst ».
 //  Für eine Ursache ohne Leser gibt es keinen Beweis, und die Seite behauptet keinen (leserFuer → null).
 // ============================================================
-import { kennt, ressourcen } from "./beweis-ressourcen.js";
+import { GELD_LESER } from "./beweis-geld.js"; import { kennt, ressourcen } from "./beweis-ressourcen.js";
 
 const L = (x) => (Array.isArray(x) ? x.filter(Boolean) : []), txt = (x) => String(x ?? "").trim();
 const FEHLT = (was) => new Error(`${was} nicht gelesen`);
@@ -75,6 +75,17 @@ async function antrag(_u, dinge, Q) {
   return aus;
 }
 
+/** Leistungsnachweis : `ln:<Montag>:<Kasten>-<Tag>`, `ln-woche:<Montag>:<Kasten>` ; der Kasten des Schirms LN-Management. `pruefen` : ob noch ein eingereichter auf die Prüfung wartet. */
+async function nachweisLn(ursache, dinge, Q) {
+  const heute = await montagJetzt(Q), ort = (id) => { const m = /^ln(?:-woche)?:(?:(\d{4}-\d\d-\d\d):)?(\d+)(?:-([0-6]))?(?::|$)/.exec(id); return { montag: m[1] || heute, bi: Number(m[2]), d: m[3] == null ? null : Number(m[3]) }; };
+  const [weeks, ln, sd, M, D] = await Promise.all([Q.wochen([...new Set(dinge.map((d) => ort(d.id).montag))]), Q.lies("state:ln", {}), Q.lies("app:stammdaten", null), import("../../../modules/ln/management.js"), import("../../dates.js")]); if (!sd) throw FEHLT("Stammdaten"); const aus = new Map();
+  for (const d of dinge) {
+    const o = ort(d.id), w = weeks.find((x) => D.isoDay(D.dayDate(x.monday, 0)) === o.montag); if (!w) { aus.set(d.id, null); continue; }
+    if (ursache === "ln") { const b = M.lnBaustellenboxen(w, ln, sd, null).find((x) => x.bi === o.bi); aus.set(d.id, !b || !b.zaehlt ? null : b.needsLn ? { offen: true, grund: "Der Leistungsnachweis fehlt noch." } : { offen: false, eingetragen: true }); continue; }
+    const l = M.lnManagementListe(w, ln, sd).filter((e) => e.bi === o.bi && (o.d == null || e.d === o.d) && e.rec); aus.set(d.id, !l.length ? null : l.some((e) => e.lnStatus === "eingereicht") ? { offen: true, grund: "Der Leistungsnachweis wartet noch auf die Prüfung." } : { offen: false, eingetragen: true });
+  }
+  return aus;
+}
 /** Ein Bett fehlt (bett) : dieselbe Rechnung wie die Knöpfe (u-wohnen-fahrt-tueren.js), Plan und Unterkünfte noch einmal gelesen. */
 async function bett(_u, dinge) { const m = await (await import("./u-wohnen-fahrt-tueren.js")).bettLage(dinge); if (!m) throw FEHLT("Unterkunft"); return m; }
 
@@ -82,6 +93,7 @@ const nur = (re) => (dinge) => dinge.length > 0 && dinge.every((d) => re.test(d.
 const LESER = [
   [["person", "absage", "niemand", "doppelt"], nur(PLATZ), posten], [["zusage"], nur(SCHICHT), zusage],
   [["pruefen", "beleg"], nur(/^anfrage:/), anfrage], [["ja", "abwesend"], nur(/^(?:antrag|abwesenheit):/), antrag],
+  [["ln", "pruefen"], nur(/^ln(?:-woche)?:(?:\d{4}-\d\d-\d\d:)?\d+/), nachweisLn], ...GELD_LESER,
   [["bett"], nur(/^(?:bedarf|bedarf-ort|ohnebett|ohnehaus|unterkunft|zeile):/), bett],
 ];
 /** Fuhrpark, Material, Unterkunft, Fahrgemeinschaft : die Art des Dings entscheidet, nicht die Ursache (beweis-ressourcen.js, A4). */

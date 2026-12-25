@@ -47,7 +47,7 @@ export function appStandMelden(p, { an = v2EchteDatenAn, jetzt = uhr } = {}) {
   return true;
 }
 
-const TEIL_FELDER = ["fuhrpark", "material", "unterkuenfte", "katalog", "schulungen", "maDokumente", "dokumentTypen", "vertretungsplan", "vertretungsplanServer", "fristenWoche", "fuehrerscheine", "fgVorschlaege", "bestaetigungen"];   // LOT 4f : + le Vertretungsplan projeté (déposé par un appelant qui l'a, ex. Planspiel)
+const TEIL_FELDER = ["fuhrpark", "material", "unterkuenfte", "katalog", "schulungen", "maDokumente", "dokumentTypen", "maFunktionen", "vertretungsplan", "vertretungsplanServer", "fristenWoche", "fuehrerscheine", "fgVorschlaege", "bestaetigungen"];   // LOT 4f : + le Vertretungsplan projeté (déposé par un appelant qui l'a, ex. Planspiel)
 let TEIL = null;
 let MIT = null;
 /** Une part déposée par un autre hôte (clé AUS : rien). Mêmes références → rien. */

@@ -14,7 +14,7 @@ function haus({ offen = {}, aktuell = "stunden", schritte = {}, stunden = [], fa
     monat: async () => ({ D: { darf: true, monat: "2026-12", offen: { istFehlt: [], istOffen: [], bestaetigung: [], ...offen }, stunden: async () => stunden }, kette: { aktuell: alle.find((x) => x.id === aktuell) || null, schritte: alle } }),
     anforderungen: async () => ({ stellen: async (a) => { tat.push(["anfrage", a]); return { neu: true }; }, zurueckziehen: async (id) => tat.push(["zurueckgezogen", id]) }),
     klaerung: async () => ({ liste: async () => liste, fragen: async (id, f) => { tat.push(["frage", id, f]); setz(id, { status: "Frage gesendet" }); }, geklaert: async (id, e) => { tat.push(["geklaert", id, e]); setz(id, { status: "geklärt" }); }, freigeben: async (id) => { tat.push(["frei", id]); setz(id, { status: "für Lohn freigegeben" }); }, freigabeZuruecknehmen: async (id) => tat.push(["wieder", id]) }),
-    freigaben: async () => ({ loehneFreigeben: async (p) => { tat.push(["loehne", p]); return { ok: true, neu: p.ids.map((id) => [id, "ts"]) }; }, loehneFreigebenZurueck: async (p) => { tat.push(["loehneZurueck", p]); return { ok: true }; } }),
+    freigaben: async () => ({ loehneFreigeben: async ({ wahl, ...p }) => { const w = await wahl(); if (w.abbruch) return w.abbruch; tat.push(["loehne", { ...p, monat: w.D.monat, ids: w.ids, bruttos: w.bruttos }]); return { ok: true, neu: w.ids.map((id) => [id, "ts"]) }; }, loehneFreigebenZurueck: async (p) => { tat.push(["loehneZurueck", p]); return { ok: true }; } }),
     abrechnen: async ({ faelle: l, kategorie, text, geschrieben }) => { tat.push(["abrechnen", l.map((f) => [f.id, f.minuten]), kategorie, text]); for (const f of l) geschrieben(f, { id: `ab-${f.id}` }); return { fertig: l.map((f) => f.id), nicht: [] }; },
     zeitbefund: async () => ({ abrechnungZuruecknehmen: async (p) => tat.push(["abrechnungWeg", p.id, p.abrechnungId]) }),
     koordination: async () => ({ todoSpeichern: async (t) => { tat.push(["aufgabe", t]); return { id: "t1" }; }, uebersicht: async () => ({ todos: [{ id: "t1", status: "offen" }] }), todoLoeschen: async (id) => tat.push(["aufgabeWeg", id]) }) };
@@ -33,6 +33,14 @@ describe("Der Zwilling löst · Lohn", () => {
     expect(k(1, [{ id: "kompass:lohn_ist_abweichung:alle", daten: { anzahl: 17 } }])).toBe("Bei 17 Schichten die Ist-Stunden übernehmen"); expect(k(1, ["kompass:lohn_ist_abweichung:alle"])).toBe("Überall die Ist-Stunden übernehmen");
     expect(lohnDing("gruppe:lohn_ist_abweichung|2026-12")).toEqual({ art: "stunden", schluessel: "monat:2026-12" }); expect(lohnDing("haus:lohn").art).toBe("monat");
   });
+  it("freigeben : der Monat, beim Druck schon gelesen, gilt für diesen einen Druck ; ungelesen oder ohne Recht zählt er nicht", async () => {
+    const bereit = { stand: "offen", bereite: [{ mitarbeiterId: "ma-1", name: "Test A", brutto: 10 }] }, H = haus({ schritte: { freigabe: bereit } }), lies = H.monat; let n = 0, tot = false;
+    H.monat = async () => { n += 1; const M = await lies(); return tot ? { ...M, kette: { ...M.kette, schritte: M.kette.schritte.map((x) => ({ ...x, stand: "nicht_gelesen" })) } } : M; };
+    const T = lohnLoesenTueren(H), F = LOHN_LOESEN_TUER.FREI, d = { dinge: ["lohnschritt:freigabe"] };
+    await T[`${F}Vorab`](d, EL); expect(n).toBe(0); await T[`${F}Vorab`](d, LO); expect([n, H.tat.length]).toEqual([1, 0]);
+    expect((await T[F](d, LO)).getan).toEqual(["lohnschritt:freigabe"]); expect(n).toBe(1); await T[F](d, LO); expect(n).toBe(2);
+    tot = true; await T[`${F}Vorab`](d, LO); tot = false; expect((await T[F](d, LO)).getan).toEqual(["lohnschritt:freigabe"]); expect(n).toBe(4);
+  });
   it("nächster Schritt « Stunden » : je Person eine Anfrage mit ihren eigenen Schichten, und zurück", async () => {
     const H = haus({ offen: { istFehlt: [s("ma-1", "Test A", "2026-12-08"), s("ma-1", "Test A", "2026-12-09"), s("ma-2", "Test B", "2026-12-09"), s("ma-3", "Test C", "2026-12-09")] }, ohne: ["ma-3"] }), T = lohnLoesenTueren(H), r = await T.lohnNaechsterSchritt({ dinge: ["haus:lohn"] }, LO);
     expect(anfragen(H).map((a) => a.an)).toEqual([["ma:ma-1"], ["ma:ma-2"]]); expect(anfragen(H)[0].details.text).toContain("08.12.2026"); expect(anfragen(H)[0].details.text).toContain("09.12.2026"); expect(r.getan).toEqual(["haus:lohn"]); expect(r.text).toContain("2 Personen"); expect(r.text).toContain("Test C: hat kein Konto");
@@ -42,6 +50,11 @@ describe("Der Zwilling löst · Lohn", () => {
     const H = haus({ offen: { bestaetigung: [s("ma-1", "Test A", "2026-12-08"), s("ma-2", "Test B", "2026-12-08", { abgelehnt: true }), s("ma-4", "Test D", "2026-12-28")] } }); await lohnLoesenTueren(H).lohnNaechsterSchritt({ dinge: ["zahl:lohn"] }, LO); expect(anfragen(H).map((a) => a.an[0])).toEqual(["ma:ma-1"]);
     const G = haus({ schritte: { stunden: { personen: [{ maId: "ma-1", name: "Test Geheim" }] } } }), T = lohnLoesenTueren(G), r = await T.lohnNaechsterSchritt({ dinge: ["haus:lohn"] }, LO), t = G.tat.find((x) => x[0] === "aufgabe")[1]; expect(t.besitzerRolle).toBe("einsatzleiter"); expect(JSON.stringify(t)).not.toMatch(/Geheim|€|\d,\d\d/u);
     await T[r.zurueck.porte](r.zurueck.args, LO); expect(G.tat.at(-1)).toEqual(["aufgabeWeg", "t1"]);
+  });
+  it("« Nächsten Schritt erledigen » steht nur da, wo er mehr als einen Satz bringt ; nicht gelesen : er bleibt", async () => {
+    const mit = (o) => lohnLoesenTueren(haus(o)).lohnSchrittKann({ dinge: ["haus:lohn"] }, LO); expect(await mit({ aktuell: "stunden" })).toEqual(["haus:lohn"]);
+    expect(await mit({ aktuell: "pruefung", schritte: { pruefung: { grund: ["165 Schichten haben keinen Stundensatz"] } } })).toEqual([]);
+    const H = haus(); H.monat = async () => null; expect(await lohnLoesenTueren(H).lohnSchrittKann({ dinge: ["haus:lohn"] }, LO)).toBeNull();
   });
   it("ein Schritt, den nur ein Mensch im Lohn entscheidet, öffnet seine Stelle und tut nichts", async () => { const H = haus({ aktuell: "pruefung" }), r = await lohnLoesenTueren(H).lohnNaechsterSchritt({ dinge: ["haus:lohn"] }, LO); expect(H.tat).toEqual([]); expect(r.getan).toEqual([]); expect(r.oeffnen.view).toBe("lohnauto"); });
   it("nicht gelesen ist nicht « nichts offen » ; ohne Recht wird nichts gelesen und nichts geschrieben", async () => {

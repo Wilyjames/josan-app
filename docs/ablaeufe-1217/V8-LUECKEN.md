@@ -213,7 +213,7 @@ GÉNÉRÉ par `scripts/vernetzung/luecken-bauen.mjs` depuis `VERNETZUNG-ZUORDNUN
 | D2.ln.tankbeleg | 1 | E3 Glocke/Signal fehlt | Aucun weiter : la Freigabe n'enchaîne pas vers les coûts du chantier autrement que par la cloche au Kraftstoff. |
 | D2.ln.unterschrift | 1 | E3 Glocke/Signal fehlt | Le retour signé n'ouvre pas d'Ablauf de contrôle côté lnb par un signal : la règle ln_ruecklauf_zu_pruefen n'existe que dans la file ; brancher une cloche lnb au dépôt de la signature (rueckmeldung, postfach.js:556). |
 | D2.ln.zahlungseingang | 1 | E1 Endsignal als Ereignis | Saisie manuelle d'une information déjà présente dans le registre importé. |
-| D2.ln.zeitraum | 1 | E1 Endsignal als Ereignis | Le Vorschlag existe (lnBaustellenboxen, src/modules/ln/management.js:547) mais rien ne l'accepte seul quand le LN est déjà geprüft. |
+| D2.ln.zeitraum | 1 | E1 Endsignal als Ereignis | Le Vorschlag existe (lnBaustellenboxen, src/modules/ln/management.js:555) mais rien ne l'accepte seul quand le LN est déjà geprüft. |
 | D5.ln.kwFehlt | 1 | E1 Endsignal als Ereignis | ln_anforderung — Bei Stufe >= 3 LN-Entwurf vorbereiten und auf Ja warten (heute gibt es keinen Stufenregler) |
 | D5.ln.lnMailVersand | 1 | E3 Glocke/Signal fehlt | LN-Postfach Übernahme des Rücklaufs — Neuer ln_mail_eingang mit eindeutiger Zuordnung (via dateiname/betreff) als Signal für einen Vorschlag « Unterschrift übernehmen » mit Stufe aus dem Regler |
 | D5.ln.ruecklaufSignal | 1 | E3 Glocke/Signal fehlt | ln_anforderung Schritt 3 / einsatz_zur_rechnung — Fakt ln_ruecklauf_bestaetigt direkt als Startsignal verdrahten (heute nur Vorschlag laut Kommentar in drahtLnOffenbach1208.js, im Code dieses Loses nicht belegt) |

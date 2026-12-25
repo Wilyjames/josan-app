@@ -20,6 +20,10 @@ export const LOESUNGEN = Object.freeze([
   { ...LOHN, id: "lohn-satz-person", haupt: true, porte: T.SATZ_JE, passt: (d) => !!satzDing(d), kurz: "Stundensatz",
     knopf: (n) => (n === 1 ? "Stundensatz eintragen" : `Allen ${n} denselben Stundensatz geben`), wirkung: (n) => `${n === 1 ? "Er gilt" : "Er gilt bei jeder Person"} ab dem Ersten des Monats, in dem er zum ersten Mal fehlt. Ein abgeschlossener Monat ändert sich nicht.`,
     eingabe: { art: "zahl", wort: "Euro je Stunde" }, args: (dinge, { eingabe = "" } = {}) => ({ dinge: ids(dinge), satz: eingabe, namen: Object.fromEntries(dinge.map((d) => [d.id, d.name || ""])) }) },
+  // JUMEAU-2 25.12 : vom ganzen Monat aus. « Nächsten Schritt erledigen » sagte nur « 165 Schichten haben keinen Stundensatz » und blieb stehen ; hier trägt derselbe Druck ihn ein. Fehlt keiner, ist die Auswahl leer und der Knopf fällt weg.
+  { ...LOHN, id: "lohn-satz-monat", haupt: true, porte: T.SATZ, passt: (d) => lohnDing(d).art === "monat", kurz: "Stundensatz",
+    knopf: () => "Fehlenden Stundensatz eintragen", wirkung: () => "Der Stundensatz gilt ab dem Ersten dieses Lohn-Monats. Die Schichten sind danach gerechnet.",
+    eingabe: [{ id: "person", art: "wahl", wort: "Person ohne Stundensatz", quelle: T.SATZ_WAHL }, { id: "satz", art: "zahl", wort: "Euro je Stunde" }], args: args() },
   { ...LOHN, id: "lohn-auffaellig", porte: T.AUFFAELLIG, passt: bei("pruefung", /Auffälligkeit/u), kurz: "Ansehen",
     knopf: () => "Schwere Auffälligkeiten ansehen", wirkung: () => "Nennt jede mit ihrem Grund und führt zu der Stelle, an der du sie klärst.", args: args() },
   { ...LOHN, id: "lohn-abzug-ja", porte: T.ABZUG, passt: bei("abzuege"), kurz: "Bestätigen", bestaetigen: "Alle offenen Abzüge für diesen Lohn-Monat bestätigen? Sie gehen vom Lohn ab.",

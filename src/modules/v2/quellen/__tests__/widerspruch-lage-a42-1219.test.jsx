@@ -7,7 +7,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { lageWidersprueche, MAX } from "../widerspruchLage.js";
+import { lageWidersprueche, verdikteOhneAbwesende, MAX } from "../widerspruchLage.js";
 import { WiderspruchBand, widerspruchBandDazu } from "../WiderspruchBand.jsx";
 import { QUELLEN_WIDERSPRUCH_SCHLUESSEL } from "../../zeit/widerspruch.js";
 
@@ -63,6 +63,19 @@ describe("A42 · Widerspruch in der Lage", () => {
     expect(w.befunde[0].text).toMatch(/Stand nicht gemessen/);
     const html = renderToStaticMarkup(h(WiderspruchBand, { widerspruch: w }));
     expect(html).toContain(`+ ${3 * 7 - MAX} weitere Widersprüche`);
+  });
+
+  it("la même Schicht est « nicht möglich » dans la liste, comme la phrase du haut ; les autres ne bougent pas", () => {
+    const w = lageWidersprueche({ stand: STAND, zeiten: ZEITEN, leser: BUERO, jetzt: JETZT, an });
+    expect(w.schichten).toHaveLength(1);
+    const id = w.schichten[0].engagementId, andere = { id: "b", engagementId: "2026-W52|0|0", zustand: "zu_bestaetigen", gruende: [], fehlend: [] };
+    const [a, b] = verdikteOhneAbwesende([{ id: "a", engagementId: id, zustand: "zu_bestaetigen", gruende: ["offen"], fehlend: [] }, andere], w);
+    expect(a.zustand).toBe("nicht_moeglich");
+    expect(a.gruende[0]).toBe("Anna Beispiel ist abwesend: Die Schicht gilt nicht als besetzt");
+    expect(a.gruende).toHaveLength(2); expect(a.gruende.every((g) => typeof g === "string")).toBe(true);   // l'écran écrit ces raisons telles quelles : un objet ferait tomber la page
+    expect(a.fehlend).toHaveLength(1);
+    expect(b).toBe(andere);
+    const l = [andere]; expect(verdikteOhneAbwesende(l, null)).toBe(l); expect(verdikteOhneAbwesende(l, { befunde: [], weitere: 0 })).toBe(l);
   });
 
   it("⑤ l'hôte (V2LageVoll.jsx) : 3 lignes complétées, aucune requête nouvelle (appStand déjà chargé)", () => {

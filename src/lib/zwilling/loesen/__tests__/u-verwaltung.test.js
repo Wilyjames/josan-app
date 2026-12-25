@@ -48,7 +48,7 @@ describe("die Knöpfe", () => {
 describe("Nachweise", () => {
   it("eine Person bekommt EINE Nachricht für alle ihre Stücke ; ein zweiter Druck sendet nichts ; zurück nimmt sie weg", async () => {
     const D = ["dokument:d1", "dokument:d2", "dokument:d3"], r = await druck("nachweis", "nachweis-anfordern", D); expect(r).toMatchObject({ ok: true, getan: D, nicht: [], namen: ["Falk Demowski", "Bruno Probst-Probe"] }); expect(r.text).toBe("3 Nachweise von 2 Personen angefordert, 10:00"); expect(glocken.map((g) => g.an).sort()).toEqual(["ma:pa-ma-01", "ma:pa-ma-02"]);
-    const n = await druck("nachweis", "nachweis-anfordern", D); expect(n.getan).toEqual([]); expect(n.text).toContain("Schon angefordert"); expect(glocken).toHaveLength(2); await zuruecknehmen(r.zurueck, r.getan, V); expect(glocken).toHaveLength(0);
+    const n = await druck("nachweis", "nachweis-anfordern", D); expect(n).toMatchObject({ getan: D, nicht: [], zurueck: null, text: "Schon angefordert. Alle 2 Personen haben die Nachricht." }); expect(glocken).toHaveLength(2); await zuruecknehmen(r.zurueck, r.getan, V); expect(glocken).toHaveLength(0);
   });
   it("die Schicht und die Person : was DORT fehlt ; ein Gesundheits-Nachweis steht nie beim Namen in der Nachricht", async () => {
     const r = await druck("nachweis", "nachweis-anfordern", ["schicht:2026-12-28:0-0"]); expect(r.namen).toEqual(["Falk Demowski"]); expect(glocken).toHaveLength(1); expect(glocken[0].text).toContain("SiPo-Schein"); expect(JSON.stringify([glocken, r])).not.toContain("G25");

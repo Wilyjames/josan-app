@@ -71,6 +71,8 @@ async function anfordern({ dinge }, wer, H) {
     } catch (e) { weil.set(k, wort(e)); }
   }
   for (const [id, x] of S.aus) if (x.l) { const g = x.l.map((s) => weil.get(txt(s.ma.id)) ?? raus.get(`${txt(s.ma.id)}|${s.typId}`) ?? "Nicht gesendet."); if (g.some((y) => !y)) getan.push(id); else nicht.push([id, g[0]]); }
+  // alles schon angefordert : der Wunsch ist erfüllt, die Zeile ist getan (sie blieb sonst für immer offen) ; nichts Neues, also auch kein « Rückgängig »
+  const DA = "Schon angefordert", schon = !getan.length && nicht.length > 0 && nicht.every(([, g]) => g.startsWith(DA)); if (schon) return { ...fertig(nicht.map(([id]) => id), [], je.size > 1 ? `${DA}. Alle ${je.size} Personen haben die Nachricht.` : nicht[0][1]), nicht: [] };
   const nach = getan.length ? await glockenIds(G) : new Map(), neu = [...nach.keys()].filter((i) => !vorher.has(i) && [...je.keys()].some((k) => i.startsWith(`dokument-angefordert:${k}:`)));
   return fertig(getan, nicht, `${viele(n, "Nachweis", "Nachweise")} von ${viele(namen.length, "Person", "Personen")} angefordert, ${uhr(wer.jetzt)}`, { namen, zurueck: neu.length ? { porte: "vwAnforderungZurueck", args: { dinge: getan, glocken: neu } } : null });
 }

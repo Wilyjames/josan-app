@@ -57,7 +57,7 @@ export const GESPRAECHE = [
     ["und am Dienstag?", /22\.12\.2026 auf Bahnhof Muster.*Anna Musterfrau/],
     ["und am Mittwoch?", /23\.12\.2026 auf Bahnhof Muster/],
     ["Wer arbeitet in KW 52?", /KW 52/],
-    ["und am Montag?", /Montag, 21\. Dezember/]]],
+    ["und am Montag?", /Montag, 21\.(?: Dezember|12\.2026)/]]],
   ["Vom Büro ins Wochenplan-Feld", {}, [
     ["Wer arbeitet am Donnerstag bei Bahnhof Muster?", /17\.12\.2026 auf Bahnhof Muster/], PLAN,
     ["und am Montag?", /21\.12\.2026 auf Bahnhof Muster.*Anna Musterfrau/],

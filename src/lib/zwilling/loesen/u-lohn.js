@@ -39,7 +39,7 @@ const LOHN = { ursache: "lohn", recht: ["lohn"], passt: (d) => !istStunden(d) },
 
 export const LOESUNGEN = Object.freeze([
   // --- der Lohn-Monat
-  { ...LOHN, id: "lohn-schritt", kurz: "Schritt erledigen", haupt: true, einzeln: true, porte: LOHN_LOESEN_TUER.SCHRITT, passt: (d) => art(d) === "monat" || ["stunden", "abwesenheit"].includes(lohnDing(d).schluessel),
+  { ...LOHN, id: "lohn-schritt", kurz: "Schritt erledigen", kann: "lohnSchrittKann", haupt: true, einzeln: true, porte: LOHN_LOESEN_TUER.SCHRITT, passt: (d) => art(d) === "monat" || ["stunden", "abwesenheit"].includes(lohnDing(d).schluessel),
     knopf: () => "Nächsten Schritt im Lohn erledigen", wirkung: () => "Nimmt den ersten offenen Schritt des Lohn-Monats: fehlende Zeiten und Bestätigungen werden bei den Personen angefordert, Offenes bei anderen Abteilungen wird dort eine Aufgabe. Entscheidet nur der Lohn, öffnet sich die Stelle.",
     args: (dinge) => ({ dinge: ids(dinge) }) },
   { ...LOHN, id: "lohn-ist", kurz: "Zeiten anfordern", haupt: false, einzeln: true, porte: LOHN_LOESEN_TUER.IST, passt: (d) => ["monat", "person"].includes(art(d)),

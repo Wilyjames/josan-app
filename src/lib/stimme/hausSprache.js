@@ -128,22 +128,23 @@ const UM_ORT = `wer arbeitet {T} in {O}|wer ist {T} in {O} eingeplant|wer ist {T
 /** {T} und {TAG} füllen, der Reihe nach : jede Form kommt vor, die Liste bleibt kurz. */
 let dreh = 0;
 const fuellen = (satz) => satz.replace(/\{TAG\}/g, () => TAGE[dreh++ % 7]).replace(/\{T\}/g, () => WANN[dreh++ % WANN.length]).replace(/\{Z\}/g, () => ZAHLEN[3 + dreh++ % 16]);
-const ZEIT = new Set([...WANN, ...TAGE, ...MONATE]), ZAHL = new Set([...ZAHLEN, ...ORDNUNG]);
+const ZEIT = new Set([...WANN, ...TAGE, ...MONATE]), ZAHL = new Set([...ZAHLEN, ...ORDNUNG]), GROSSE_ZAHL = /^[a-zäöüß]*(zig|dreißig|hundert|tausend)$/;
 const KURZ = { hbf: "hauptbahnhof", bf: "bahnhof", bhf: "bahnhof", gbf: "güterbahnhof", rbf: "rangierbahnhof", bü: "bahnübergang" };
 
 /** namen : { personen: [Text], orte: [Text] } ; kennt(wort) : steht es im Modell ?
  *  → { saetze: [Text], zurueck(text) } : was Vosk erwarten darf, und der Weg von den Stücken zurück zum Namen. */
-export function hausListe(namen, kennt) {
+export function hausListe(namen, kennt, { bericht = null } = {}) {
+  const FA = bericht ? [...FACH, ...bericht.fach] : FACH;   // `bericht` { saetze, fach, person, ort } : ein Tagesbericht statt Fragen und Befehlen (berichtSprache.js)
   dreh = 0; const saetze = [], wege = new Map(), merk = new Map();
   const teile = (w) => { if (!merk.has(w)) merk.set(w, stuecke(KURZ[klein(w)] || w, kennt)); return merk.get(w); };
-  const fach = (s) => s.split(" ").map((w) => { const f = FACH.find((x) => klein(x) === w); return f ? (teile(f)[0] || [w]).join(" ") : w; }).join(" ");
+  const fach = (s) => s.split(" ").map((w) => { const f = FA.find((x) => klein(x) === w); return f ? (teile(f)[0] || [w]).join(" ") : w; }).join(" ");
   const rein = (s) => { saetze.push(fach(s)); };
   const oft = Math.max(1, Math.ceil(((namen?.personen?.length || 0) + (namen?.orte?.length || 0)) / 25));   // je mehr Namen, desto öfter die Sätze : sonst hört er überall Namen
-  for (const s of [...SAETZE, ...BUERO, ...UNTERWEGS]) { const k = (s.includes("{T}") ? 3 : s.includes("{TAG}") ? 2 : 1) * oft; for (let i = 0; i < k; i++) rein(fuellen(s)); }
+  for (const s of bericht ? bericht.saetze : [...SAETZE, ...BUERO, ...UNTERWEGS]) { const k = (s.includes("{T}") ? 3 : s.includes("{TAG}") ? 2 : 1) * oft; for (let i = 0; i < k; i++) rein(fuellen(s)); }
   for (const t of WANN) rein(t); for (const t of TAGE) { rein(`am ${t} von`); rein(`auf ${t} um`); }
   for (const z of ZAHLEN) { rein(`um ${z} uhr`); rein(`von ${z} bis`); rein(`bis ${z} uhr`); rein(`kalenderwoche ${z}`); rein(`${z} uhr`); } for (const z of ["zweiunddreißig", "dreiunddreißig", "vierunddreißig", "fünfunddreißig", "sechsunddreißig", "siebenunddreißig", "achtunddreißig", "neununddreißig", "vierzig", "einundvierzig", "zweiundvierzig", "dreiundvierzig", "vierundvierzig", "fünfundvierzig", "sechsundvierzig", "siebenundvierzig", "achtundvierzig", "neunundvierzig", "fünfzig", "einundfünfzig", "zweiundfünfzig", "dreiundfünfzig"]) rein(`kalenderwoche ${z}`);
   for (const [i, z] of ORDNUNG.entries()) { rein(`am ${z} ${MONATE[i % 12]}`); rein(`vom ${z} bis zum ${ORDNUNG[(i + 4) % 31]} ${MONATE[(i + 5) % 12]}`); }
-  for (const a of ALS) { rein(`als ${a} ein`); rein(`als ${a} in`); rein(`als ${a} {T}`.replace("{T}", "morgen")); }
+  if (!bericht) for (const a of ALS) { rein(`als ${a} ein`); rein(`als ${a} in`); rein(`als ${a} {T}`.replace("{T}", "morgen")); }
   // Ein Name in jeder Umgebung einmal : reihum, damit die Liste mit dem Haus nur langsam wächst.
   const legen = (liste, um, marke, art) => {
     let u = 0;
@@ -154,7 +155,7 @@ export function hausListe(namen, kennt) {
       for (const f of auch) { const s = f.join(" "); if (s.includes(" ") && !wege.has(s)) wege.set(s, new Set([wert])); }
       for (const f of formen) {
         const s = f.join(" "); if (!s) continue; const da = wege.get(s); if (da) { da.add(wert); } else wege.set(s, new Set([wert]));
-        for (let i = 0; i < um.length; i += art) rein(fuellen(um[(u + i) % um.length].replaceAll(marke, s))); u++; if (marke === "{P}") for (const x of IMMER) rein(fuellen(x.replace(marke, s)));
+        for (let i = 0; i < um.length; i += art) rein(fuellen(um[(u + i) % um.length].replaceAll(marke, s))); u++; if (marke === "{P}" && !bericht) for (const x of IMMER) rein(fuellen(x.replace(marke, s)));
       }
     }
   };
@@ -163,22 +164,24 @@ export function hausListe(namen, kennt) {
   for (const p of (namen && namen.personen) || []) { const w = worteVon(p); if (!w.length) continue; const ganz = String(p).replace(/\s*\([^)]*\)/g, "").trim(), nach = ganz.split(/\s+/).at(-1); P.push({ worte: w, wert: ganz });
     if (w.length > 1) { if (nach.includes("-")) P.push({ worte: [w[0], worteVon(nach)[0]], wert: ganz }); P.push({ worte: worteVon(nach), wert: nach }); P.push({ worte: [w[0]], wert: w[0] }); } }
   for (const o of (namen && namen.orte) || []) { const w = worteVon(o); if (!w.length) continue; O.push({ worte: w, wert: String(o).replace(/\s*\([^)]*\)/g, "").trim() }); if (w.length > 1) O.push({ worte: [w[0]], wert: w[0] }); }
-  legen(P, UM_PERSON, "{P}", 2); legen(O, UM_ORT, "{O}", 1);
-  for (const s of DAZU) rein(fuellen(s));   // einmal reicht : öfter verdrängten sie die Namen
-  for (const wert of FACH) for (const st of teile(wert)) { const f = st.join(" "); if (!wege.has(f)) wege.set(f, new Set([wert])); }
-  const lang = [...wege.keys()].filter((s) => s.includes(" ") || [...wege.get(s)][0].toLowerCase() !== s).sort((a, b) => b.length - a.length);
+  legen(P, bericht ? bericht.person : UM_PERSON, "{P}", bericht ? 1 : 2); legen(O, bericht ? bericht.ort : UM_ORT, "{O}", 1);
+  if (!bericht) for (const s of DAZU) rein(fuellen(s));   // einmal reicht : öfter verdrängten sie die Namen
+  for (const wert of FA) for (const st of teile(wert)) { const f = st.join(" "); if (!wege.has(f)) wege.set(f, new Set([wert])); }
+  const lang = [...wege.keys()].filter((s) => bericht || s.includes(" ") || [...wege.get(s)][0].toLowerCase() !== s).sort((a, b) => b.length - a.length);
   const zurueck = (text) => { let t = ` ${text} `; for (const s of lang) if (t.includes(` ${s} `)) t = t.split(` ${s} `).join(` ${[...wege.get(s)][0].replace(/ /g, "\uE000")} `); return t.replace(/\uE000/g, " ").replace(/\s+/g, " ").trim(); };
   // Namen, die GLEICH klingen (« Meier », « Mayer ») : das Ohr kann sie nicht trennen, also fragt Wily.
   const klaenge = new Map(); for (const [s, w] of wege) { const k = klang(s.replace(/ /g, "")); if (!klaenge.has(k)) klaenge.set(k, new Set()); for (const x of w) klaenge.get(k).add(x); }
   const gleich = (text) => { const t = ` ${text} `; for (const s of [...wege.keys()].sort((a, b) => b.length - a.length)) if (t.includes(` ${s} `)) { const l = [...klaenge.get(klang(s.replace(/ /g, "")))]; if (l.length > 1) return { von: [...wege.get(s)][0], namen: l.sort((a, b) => a.localeCompare(b)).slice(0, 4) }; if (s.includes(" ")) return null; } return null; };
   //  Ein Satz als Folge von Plätzen (hausSatz.js) : Name, Baustelle, Zeit und Zahl sind austauschbar, alles andere steht für sich.
   const rufe = [...P, ...O].flatMap((x, i) => { const st = x.worte.map((w) => (teile(w)[0] || [])); return st.every((y) => y.length) ? [{ art: i < P.length ? "{P}" : "{O}", text: st.flat().join(" "), klang: x.worte.map((w) => KURZ[klein(w)] || w).join(""), wert: x.wert }] : []; });
-  const orte = new Set(O.map((x) => x.wert)), FW = new Set(FACH), weit = Math.max(1, ...lang.map((s) => s.split(" ").length));
-  const stelle = (w) => { const aus = []; for (let i = 0; i < w.length;) { let n = Math.min(weit, w.length - i), art = null, s = ""; for (; n > 0; n--) { s = w.slice(i, i + n).join(" "); if (wege.has(s)) { const x = [...wege.get(s)][0]; art = FW.has(x) ? klein(x) : orte.has(x) ? "{O}" : "{P}"; break; } if (ZEIT.has(s)) { art = "{T}"; break; } if (n === 1 && ZAHL.has(s)) { art = "{Z}"; break; } } if (!art) { n = 1; art = s = w[i]; } aus.push({ art, text: s }); i += n; } return aus; };
+  const orte = new Set(O.map((x) => x.wert)), FW = new Set(FA), weit = Math.max(1, ...lang.map((s) => s.split(" ").length));
+  const stelle = (w) => { const aus = []; for (let i = 0; i < w.length;) { let n = Math.min(weit, w.length - i), art = null, s = ""; for (; n > 0; n--) { s = w.slice(i, i + n).join(" "); if (wege.has(s)) { const x = [...wege.get(s)][0]; art = FW.has(x) ? klein(x) : orte.has(x) ? "{O}" : "{P}"; break; } if (ZEIT.has(s)) { art = "{T}"; break; } if (n === 1 && (ZAHL.has(s) || (bericht && GROSSE_ZAHL.test(s)))) { art = "{Z}"; break; } } if (!art) { n = 1; art = s = w[i]; } aus.push({ art, text: s }); i += n; } return aus; };
   const drin = new Set(saetze.join(" ").split(" ")), alles = ` ${saetze.join(" | ")} `;
   const laute = [...new Set([...P, ...O].flatMap((x) => x.worte).map((x) => klang(x)).filter((x) => x.length >= 5))];
   const klingtWieName = (w) => { const k = klang(w); return k.length >= 5 && laute.some((n) => { const l = Math.max(n.length, k.length); return fehler(k, n, l) / l <= 0.45; }); };
-  return { saetze, zurueck, stelle, rufe, gleich, klingtWieName, kennt: (w) => drin.has(w), folge: (f) => alles.includes(` ${f} `), name: (t, ganz = false) => (ganz ? wege.has(t) : lang.some((s) => ` ${t} `.includes(` ${s} `))) };
+  //  Im Bericht zählen Zahlen, Tage und Namen als Platz (« fünfundzwanzig schienen abgeladen ») : drei Plätze hintereinander, wie in einem Satz des Berichts.
+  let folgen = null; const folgeBericht = (f) => { if (!folgen) { folgen = new Set(); for (const s of saetze) { const x = stelle(s.split(" ")).map((y) => y.art); for (let i = 0; i < x.length; i++) for (let n = 1; n <= 3 && i + n <= x.length; n++) folgen.add(x.slice(i, i + n).join(" ")); } } const x = stelle(f.split(" ")).map((y) => y.art); return folgen.has(x.join(" ")); };
+  return { saetze, zurueck, stelle, rufe, gleich, klingtWieName, kennt: (w) => drin.has(w), folge: bericht ? folgeBericht : (f) => alles.includes(` ${f} `), name: (t, ganz = false) => (ganz ? wege.has(t) : (bericht && t.split(" ").some((x) => wege.has(x))) || lang.some((s) => ` ${t} `.includes(` ${s} `))) };
 }
 
 /** Dieselbe Liste für einen Mitarbeiter, der Französisch, Englisch, Türkisch oder Polnisch spricht (hausSprachen.js) : ohne Namen, denn sein Schirm fragt nicht nach Personen.
@@ -233,8 +236,8 @@ export function sichereStuecke(erst, { kennt = () => true, klingtWieName = () =>
 /** erst, zweit : [{ word, conf, start, end }] : das freie Hören und das Hören mit der Liste ; kennt(wort) : steht es in der Liste ? name(stücke, ganz) : ist (oder enthält) das ein Name ?
  *  → { worte, vertraut } : die Wörter des Satzes ; `vertraut` : es war ein Satz des Hauses. Ist der Satz des Hauses durchweg sicher und klingt er wie das Gehörte, gilt er. Sonst Stück für Stück : ein Name, der so klang, wird eingesetzt ;
  *  ein Wort, das die Liste gar nicht kennt (« Bagger », « Stellwerk »), bleibt, wie es frei gehört wurde. */
-export function zusammen(erst, zweit, { kennt = () => true, name = () => false, folge = () => true, fremd: andereSprache = false } = {}) {
-  const e = erst || [], z = zweit || [], fertig = (l, vertraut) => ({ worte: andereSprache ? l : fragewort(l, e, z), vertraut }); if (!z.length || !e.length) return { worte: e.map((x) => x.word), vertraut: false };
+export function zusammen(erst, zweit, { kennt = () => true, name = () => false, folge = () => true, fremd: andereSprache = false, streit = false } = {}) {
+  const e = erst || [], z = zweit || [], fertig = (l, vertraut, frag = []) => ({ worte: andereSprache ? l : fragewort(l, e, z), vertraut, ...(streit ? { strittig: frag } : {}) }); if (!z.length || !e.length) return { worte: e.map((x) => x.word), vertraut: false };
   const gut = (x) => (x.word === "[unk]" ? 0 : Number(x.conf) || 0), mittel = (l) => (l.length ? l.reduce((s, x) => s + gut(x), 0) / l.length : 0), worte = (l) => l.map((x) => x.word).join(" ");
   const laut = (l) => klang(l.map((x) => (x.word === "[unk]" ? "" : x.word)).join("")), abstand = (a, b) => { const x = laut(a), y = laut(b), n = Math.max(x.length, y.length, 1); return fehler(x, y, n) / n; };
   const weit = abstand(e, z);
@@ -247,16 +250,20 @@ export function zusammen(erst, zweit, { kennt = () => true, name = () => false, 
   //  Was frei gehört wurde und selbst in einem Satz des Hauses steht, bleibt (« frei haben » wurde « feierabend », gemessen am 24.12. an langen Befehlen).
   const ew = e.map((x) => x.word), steht = (t) => { const von = e.indexOf(t.a[0]), bis = von + t.a.length; if (t.a.length < 2 || mittel(t.a) < 0.8 || name(worte(t.b))) return false; for (let k = Math.max(0, von - 1); k <= von && k + 3 <= e.length; k++) if (k + 3 >= bis && folge(ew.slice(k, k + 3).join(" "))) return true; return false; };
   const geraten = (t) => worte(t.a) !== worte(t.b) && t.b.length > 0 && !name(worte(t.b)) && !belegt(t);
-  if (z.length <= 16 && weit <= 0.4 && !teile.some(gehoertSicher) && !teile.some(geraten) && !teile.some((t) => worte(t.a) !== worte(t.b) && steht(t)) && z.every((x) => gut(x) >= 0.75) && !teile.some((t) => fremd(t) && mittel(t.a) >= 0.95 && abstand(t.a, t.b) > 0.35 && !name(worte(t.b), true))) return fertig(z.map((x) => x.word), true);
+  const erfunden = (t) => streit && t.b.length === 1 && worte(t.a) !== worte(t.b) && name(worte(t.b)) && abstand(t.a, t.b) > 0.34;   // im Diktat nie ein Vorname, wo er nicht klang (« Ladekabel » wurde « Alba die Kabel », gemessen am 25.12.)
+  if (z.length <= 16 && weit <= 0.4 && !teile.some(erfunden) && !teile.some(gehoertSicher) && !teile.some(geraten) && !teile.some((t) => worte(t.a) !== worte(t.b) && steht(t)) && z.every((x) => gut(x) >= 0.75) && !teile.some((t) => fremd(t) && mittel(t.a) >= 0.95 && abstand(t.a, t.b) > 0.35 && !name(worte(t.b), true))) return fertig(z.map((x) => x.word), true);
   const vertraut = z.filter((x) => gut(x) >= 0.75).length / z.length >= 0.65 && weit <= 0.5 && verdraengt < 2;
-  return fertig(teile.flatMap((t, nr) => {
+  const strittig = []; const l = teile.flatMap((t, nr) => { const r = waehlen(t, nr); if (r === t.a && worte(t.a) !== worte(t.b)) strittig.push(...t.a.filter((x) => (gut(x) < 0.9 || mittel(t.b) >= 0.9) && !t.b.some((y) => y.word === x.word))); else strittig.push(...r.filter((x) => gut(x) < 0.65 || (r === t.b && worte(t.a) !== worte(t.b) && name(x.word) && abstand(t.a, t.b) > 0.25))); return r; });   // `strittig` : hier waren sich die beiden Hörer nicht einig, oder keiner war sicher
+  return fertig(l.map((x) => x.word), vertraut, strittig.map((x) => x.word));
+  function waehlen(t, nr) {
     const { a, b } = t; if (worte(a) === worte(b)) return b; if (!b.length || b.some((x) => x.word === "[unk]")) return a;
     const d = abstand(a, b), cb = mittel(b);
+    if (erfunden(t)) return a;
     if (name(worte(b))) return cb >= 0.6 && (vertraut ? d <= 0.62 : d <= 0.4 && name(worte(b), true)) ? b : a;
     if (!vertraut || gehoertSicher(t, nr) || geraten(t) || steht(t)) return a;
     if (nr === 0 && b.length <= 2 && a.length <= 3 && cb >= 0.55 && d <= 0.8 && teile.length > 2) return b;   // das erste Wort trägt den Befehl (« Plane », « Zeig ») und geht am leichtesten unter ; der Rest ist hier schon sicher
     return fremd(t) ? (cb >= 0.6 && d <= 0.35 ? b : a) : (cb >= 0.45 && d <= 0.7 ? b : a);
-  }).map((x) => x.word), vertraut);
+  }
 }
 
 /** Der Befehl an Wily : « sagt mir », « zeigen mir », « legt eine » klingt wie « sag mir », « zeig mir », « leg eine », gemeint ist immer der Befehl. Nur am Anfang und nach « und », nur vor einem Wort, das keine Frage daraus macht ;

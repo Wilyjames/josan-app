@@ -20,7 +20,17 @@ export async function beweisLegen(k, r, melden = () => {}) {
   beweisWeg(k); if (!r || !r.nachlesen) return; const zeichen = {}; LAUF.set(k, zeichen);
   try { const B = await import("../../lib/zwilling/loesen/beweis-lauf.js"), l = await B.beweisStarten(r.nachlesen, (b) => { const da = DA.get(k); if (!da || LAUF.get(k) !== zeichen) return; erledigtLegen(k, { ...da, beweis: b }); if (b.stand !== "liest") melden(b); }); if (LAUF.get(k) !== zeichen) { if (l) l.aus(); return; } if (l) zeichen.l = l; else LAUF.delete(k); } catch (e) { LAUF.delete(k); console.warn("[beweis]", e && e.message); }
 }
+/** Derselbe Druck kam aus der Stadt (planspielFassung/loesen/empfang.js) : ihr Blick liest schon nach, hier hängt nur sein Stand an derselben Stelle. Es wird nicht zweimal gelesen. */
+export function beweisVon(k, l) { beweisWeg(k); if (l) LAUF.set(k, { l }); }
+/** Was in der Stadt für dieses Dossier gedrückt wurde, ein Eintrag je Druck : [{ ursache, dinge, stand }]. */
+export const ausDerStadt = (dossierId) => [...DA.values()].filter((x) => x && x.stadt && x.stadt.dossier === dossierId).map((x) => ({ ursache: x.stadt.ursache, dinge: x.stadt.dinge, stand: x }));
+export const beweisStand = (k, b) => { const da = DA.get(k); if (da) erledigtLegen(k, { ...da, beweis: b }); };
 export function beweisWeg(k) { const x = LAUF.get(k); LAUF.delete(k); if (x && x.l) x.l.aus(); }
 export const beweisNeu = (k) => { const x = LAUF.get(k); return x && x.l ? x.l.neu() : undefined; };
-/** Was gerade wieder offen ist : { [ding.id]: Satz } — die Liste stellt es nach oben. */
-export function wiederOffen() { const aus = {}; for (const x of DA.values()) if (x && x.beweis && x.beweis.stand === "offen") for (const [id] of x.beweis.offen) aus[id] = x.beweis.satz; return aus; }
+/** « person », « absage » und « niemand » sind dasselbe Problem (hier fehlt jemand) ; sonst gilt eine Rückkehr nur für ihre eigene Ursache : dieselbe Schicht ohne Zusage ist eine andere Sache. */
+const FEHLT = new Set(["person", "absage", "niemand"]);
+export const wiederId = (ursache, id) => `${FEHLT.has(ursache) ? "person" : ursache}¦${id}`;
+/** Was gerade wieder offen ist : { [wiederId]: Satz } — die Liste stellt es nach oben. */
+export function wiederOffen() { const aus = {}; for (const [k, x] of DA) if (x && x.beweis && x.beweis.stand === "offen") for (const [id] of x.beweis.offen) aus[wiederId(k.split("¦")[3], id)] = x.beweis.satz; return aus; }
+/** Derselbe Satz für eine Zeile, die diese Sachen zusammen mit anderen trägt (« Zwei Stellen fallen heute aus ») ; "" : nichts davon ist wieder offen. */
+export function wiederSatz(ursache, dinge) { const w = wiederOffen(), d = dinge.find((x) => w[wiederId(ursache, x.id)]); return d ? w[wiederId(ursache, d.id)] : ""; }

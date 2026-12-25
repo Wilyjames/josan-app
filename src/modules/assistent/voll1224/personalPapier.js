@@ -16,7 +16,7 @@ const lebt = (x) => x && !x.deletedAt, flach = (s) => ` ${klein(s).replace(/ß/g
 /** Le type nommé dans la phrase : le nom entier, sinon tous ses mots longs, sinon un sigle (« G25 », « SiPo ») qu'un seul type porte. */
 export function typGenannt(satz, typen) {
   const s = flach(satz), da = (typen || []).filter((t) => lebt(t) && txt(t.name)), ganz = da.filter((t) => s.includes(flach(t.name))).sort((a, b) => b.name.length - a.name.length); if (ganz.length) return [ganz[0]];
-  const w = (t) => flach(t.name).trim().split(" ").filter((x) => (x.length >= 4 && !/^(?:nachweis|schein|ausweis|dokument|bescheinigung)$/u.test(x)) || /^\p{L}\d+$/u.test(x)), passt = (x) => s.includes(` ${x} `) || (x.length >= 6 && s.includes(` ${x.replace(/(?:schein|nachweis|ausweis)$/u, "")}`)) || s.trim().split(" ").some((y) => y.length >= 4 && x.startsWith(y));
+  const w = (t) => flach(txt(t.name).replace(/\([^)]*\)/gu, " ")).trim().split(" ").filter((x) => (x.length >= 4 && !/^(?:nachweis|schein|ausweis|dokument|bescheinigung)$/u.test(x)) || /^\p{L}\d+$/u.test(x)), passt = (x) => s.includes(` ${x} `) || (x.length >= 6 && s.includes(` ${x.replace(/(?:schein|nachweis|ausweis)$/u, "")}`)) || s.trim().split(" ").some((y) => y.length >= 4 && x.startsWith(y));
   return da.filter((t) => w(t).length && w(t).every(passt));
 }
 

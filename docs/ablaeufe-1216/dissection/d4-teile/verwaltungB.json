@@ -2000,8 +2000,8 @@
    "id": "verwaltung.urlaubVerbuchen",
    "titre_de": "Genehmigten Urlaub vom Urlaubskonto abbuchen",
    "appels": [
-    "src/modules/abwesenheit/wirkung.js:91",
-    "src/modules/abwesenheit/wirkung.js:219",
+    "src/modules/abwesenheit/wirkung.js:92",
+    "src/modules/abwesenheit/wirkung.js:221",
     "src/modules/verwaltung/repository.js:2203",
     "src/modules/verwaltung/repository.js:2239"
    ],
@@ -2011,7 +2011,7 @@
      "cible": "state:verwaltung.urlaubKonto[maId] (genommen, gebuchteAntraege, genommenJahre)"
     }
    ],
-   "ecran": "aucun écran propre : effet de l'approbation d'un Antrag (urlaubGenehmigtWirkung, src/modules/abwesenheit/wirkung.js:81)",
+   "ecran": "aucun écran propre : effet de l'approbation d'un Antrag (urlaubGenehmigtWirkung, src/modules/abwesenheit/wirkung.js:82)",
    "bouton": null,
    "declencheur": "geste:approbation d'un Antrag Urlaub (hors lot, abwesenheit/antraege)",
    "suivants": [
@@ -2038,7 +2038,7 @@
    "id": "verwaltung.einsatzFreigabeAnfordern",
    "titre_de": "Einsatz-Freigabe bei der Einsatzleitung anfordern",
    "appels": [
-    "src/modules/abwesenheit/wirkung.js:105",
+    "src/modules/abwesenheit/wirkung.js:107",
     "src/modules/verwaltung/repository.js:2276"
    ],
    "ecrit": [
@@ -2047,7 +2047,7 @@
      "cible": "state:verwaltung.urlaubFreigaben[antragId] status offen"
     }
    ],
-   "ecran": "aucun écran propre : effet de l'approbation (src/modules/abwesenheit/wirkung.js:105)",
+   "ecran": "aucun écran propre : effet de l'approbation (src/modules/abwesenheit/wirkung.js:107)",
    "bouton": null,
    "declencheur": "geste:verwaltung.urlaubVerbuchen (Schichten déjà posées sur la période)",
    "suivants": [
@@ -2372,7 +2372,7 @@
    "id": "verwaltung.urlaubStornieren",
    "titre_de": "Urlaub stornieren — Tage zurückbuchen",
    "appels": [
-    "src/modules/abwesenheit/wirkung.js:192",
+    "src/modules/abwesenheit/wirkung.js:194",
     "src/modules/verwaltung/repository.js:2774",
     "src/modules/verwaltung/repository.js:2840"
    ],
@@ -2382,7 +2382,7 @@
      "cible": "state:verwaltung.urlaubKonto[maId] (genommen rendu) + urlaubFreigaben (hinfaellig)"
     }
    ],
-   "ecran": "aucun écran propre : effet du storno d'un Antrag (urlaubStornoWirkung, src/modules/abwesenheit/wirkung.js:187)",
+   "ecran": "aucun écran propre : effet du storno d'un Antrag (urlaubStornoWirkung, src/modules/abwesenheit/wirkung.js:189)",
    "bouton": null,
    "declencheur": "geste:storno d'un Antrag Urlaub (hors lot)",
    "suivants": [],
@@ -4016,9 +4016,9 @@
     {
      "geste": "verwaltung.urlaubVerbuchen",
      "profil": "verwaltung",
-     "ecran": "aucun écran propre : effet de l'approbation d'un Antrag (urlaubGenehmigtWirkung, src/modules/abwesenheit/wirkung.js:81)",
+     "ecran": "aucun écran propre : effet de l'approbation d'un Antrag (urlaubGenehmigtWirkung, src/modules/abwesenheit/wirkung.js:82)",
      "auto": "automatisch",
-     "auto_beleg": "src/modules/abwesenheit/wirkung.js:91",
+     "auto_beleg": "src/modules/abwesenheit/wirkung.js:92",
      "stufen": {
       "1": "signaler à la Verwaltung qu'il faudrait : Genehmigten Urlaub vom Urlaubskonto abbuchen",
       "2": "proposer « Genehmigten Urlaub vom Urlaubskonto abbuchen » pré-rempli, un clic l'accepte",
@@ -4027,19 +4027,19 @@
       "5": "apprendre des corrections humaines passées (Verlauf) le seuil de « Genehmigten Urlaub vom Urlaubskonto abbuchen »"
      },
      "ausfuehrung": {
-      "1": "Regler ohne Wirkung — le pas tourne seul (src/modules/abwesenheit/wirkung.js:91) quel que soit le niveau réglé",
-      "2": "Regler ohne Wirkung — le pas tourne seul (src/modules/abwesenheit/wirkung.js:91) quel que soit le niveau réglé",
-      "3": "Regler ohne Wirkung — le pas tourne seul (src/modules/abwesenheit/wirkung.js:91) quel que soit le niveau réglé",
-      "4": "Regler ohne Wirkung — le pas tourne seul (src/modules/abwesenheit/wirkung.js:91) quel que soit le niveau réglé",
+      "1": "Regler ohne Wirkung — le pas tourne seul (src/modules/abwesenheit/wirkung.js:92) quel que soit le niveau réglé",
+      "2": "Regler ohne Wirkung — le pas tourne seul (src/modules/abwesenheit/wirkung.js:92) quel que soit le niveau réglé",
+      "3": "Regler ohne Wirkung — le pas tourne seul (src/modules/abwesenheit/wirkung.js:92) quel que soit le niveau réglé",
+      "4": "Regler ohne Wirkung — le pas tourne seul (src/modules/abwesenheit/wirkung.js:92) quel que soit le niveau réglé",
       "5": "Regler ohne Wirkung"
      }
     },
     {
      "geste": "verwaltung.einsatzFreigabeAnfordern",
      "profil": "verwaltung",
-     "ecran": "aucun écran propre : effet de l'approbation (src/modules/abwesenheit/wirkung.js:105)",
+     "ecran": "aucun écran propre : effet de l'approbation (src/modules/abwesenheit/wirkung.js:107)",
      "auto": "automatisch",
-     "auto_beleg": "src/modules/abwesenheit/wirkung.js:105",
+     "auto_beleg": "src/modules/abwesenheit/wirkung.js:107",
      "stufen": {
       "1": "signaler à la Verwaltung qu'il faudrait : Einsatz-Freigabe bei der Einsatzleitung anfordern",
       "2": "proposer « Einsatz-Freigabe bei der Einsatzleitung anfordern » pré-rempli, un clic l'accepte",
@@ -4048,19 +4048,19 @@
       "5": "apprendre des corrections humaines passées (Verlauf) le seuil de « Einsatz-Freigabe bei der Einsatzleitung anfordern »"
      },
      "ausfuehrung": {
-      "1": "Regler ohne Wirkung — le pas tourne seul (src/modules/abwesenheit/wirkung.js:105) quel que soit le niveau réglé",
-      "2": "Regler ohne Wirkung — le pas tourne seul (src/modules/abwesenheit/wirkung.js:105) quel que soit le niveau réglé",
-      "3": "Regler ohne Wirkung — le pas tourne seul (src/modules/abwesenheit/wirkung.js:105) quel que soit le niveau réglé",
-      "4": "Regler ohne Wirkung — le pas tourne seul (src/modules/abwesenheit/wirkung.js:105) quel que soit le niveau réglé",
+      "1": "Regler ohne Wirkung — le pas tourne seul (src/modules/abwesenheit/wirkung.js:107) quel que soit le niveau réglé",
+      "2": "Regler ohne Wirkung — le pas tourne seul (src/modules/abwesenheit/wirkung.js:107) quel que soit le niveau réglé",
+      "3": "Regler ohne Wirkung — le pas tourne seul (src/modules/abwesenheit/wirkung.js:107) quel que soit le niveau réglé",
+      "4": "Regler ohne Wirkung — le pas tourne seul (src/modules/abwesenheit/wirkung.js:107) quel que soit le niveau réglé",
       "5": "Regler ohne Wirkung"
      }
     },
     {
      "geste": "verwaltung.urlaubStornieren",
      "profil": "verwaltung",
-     "ecran": "aucun écran propre : effet du storno d'un Antrag (urlaubStornoWirkung, src/modules/abwesenheit/wirkung.js:187)",
+     "ecran": "aucun écran propre : effet du storno d'un Antrag (urlaubStornoWirkung, src/modules/abwesenheit/wirkung.js:189)",
      "auto": "automatisch",
-     "auto_beleg": "src/modules/abwesenheit/wirkung.js:192",
+     "auto_beleg": "src/modules/abwesenheit/wirkung.js:194",
      "stufen": {
       "1": "signaler à la Verwaltung qu'il faudrait : Urlaub stornieren — Tage zurückbuchen",
       "2": "proposer « Urlaub stornieren — Tage zurückbuchen » pré-rempli, un clic l'accepte",
@@ -4069,10 +4069,10 @@
       "5": "apprendre des corrections humaines passées (Verlauf) le seuil de « Urlaub stornieren — Tage zurückbuchen »"
      },
      "ausfuehrung": {
-      "1": "Regler ohne Wirkung — le pas tourne seul (src/modules/abwesenheit/wirkung.js:192) quel que soit le niveau réglé",
-      "2": "Regler ohne Wirkung — le pas tourne seul (src/modules/abwesenheit/wirkung.js:192) quel que soit le niveau réglé",
-      "3": "Regler ohne Wirkung — le pas tourne seul (src/modules/abwesenheit/wirkung.js:192) quel que soit le niveau réglé",
-      "4": "Regler ohne Wirkung — le pas tourne seul (src/modules/abwesenheit/wirkung.js:192) quel que soit le niveau réglé",
+      "1": "Regler ohne Wirkung — le pas tourne seul (src/modules/abwesenheit/wirkung.js:194) quel que soit le niveau réglé",
+      "2": "Regler ohne Wirkung — le pas tourne seul (src/modules/abwesenheit/wirkung.js:194) quel que soit le niveau réglé",
+      "3": "Regler ohne Wirkung — le pas tourne seul (src/modules/abwesenheit/wirkung.js:194) quel que soit le niveau réglé",
+      "4": "Regler ohne Wirkung — le pas tourne seul (src/modules/abwesenheit/wirkung.js:194) quel que soit le niveau réglé",
       "5": "Regler ohne Wirkung"
      }
     }
@@ -4081,10 +4081,10 @@
    "ereignis": {
     "art": "signal",
     "quoi": "Antrag Urlaub genehmigt / storniert (hors lot)",
-    "ou": "src/modules/abwesenheit/wirkung.js:81"
+    "ou": "src/modules/abwesenheit/wirkung.js:82"
    },
    "erkennung": {
-    "heute": "src/modules/abwesenheit/wirkung.js:81",
+    "heute": "src/modules/abwesenheit/wirkung.js:82",
     "brancher": ""
    },
    "endSignal": "src/modules/verwaltung/repository.js:2297 (cloche einsatz-freigabe → dispo:einsatzleiter)",
@@ -6127,105 +6127,105 @@
    "schritt": 1,
    "stufe": 1,
    "fall": "nicht gelesen",
-   "brancher": "entourer src/modules/abwesenheit/wirkung.js:91 d'un autopilotDarf('verw', 1) (src/lib/autopilot/autopilot.js:62)"
+   "brancher": "entourer src/modules/abwesenheit/wirkung.js:92 d'un autopilotDarf('verw', 1) (src/lib/autopilot/autopilot.js:62)"
   },
   {
    "ablauf": "D4.verwaltung.urlaubAntragWirkung",
    "schritt": 1,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "entourer src/modules/abwesenheit/wirkung.js:91 d'un autopilotDarf('verw', 2) (src/lib/autopilot/autopilot.js:62)"
+   "brancher": "entourer src/modules/abwesenheit/wirkung.js:92 d'un autopilotDarf('verw', 2) (src/lib/autopilot/autopilot.js:62)"
   },
   {
    "ablauf": "D4.verwaltung.urlaubAntragWirkung",
    "schritt": 1,
    "stufe": 3,
    "fall": "nicht gelesen",
-   "brancher": "entourer src/modules/abwesenheit/wirkung.js:91 d'un autopilotDarf('verw', 3) (src/lib/autopilot/autopilot.js:62)"
+   "brancher": "entourer src/modules/abwesenheit/wirkung.js:92 d'un autopilotDarf('verw', 3) (src/lib/autopilot/autopilot.js:62)"
   },
   {
    "ablauf": "D4.verwaltung.urlaubAntragWirkung",
    "schritt": 1,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "entourer src/modules/abwesenheit/wirkung.js:91 d'un autopilotDarf('verw', 4) (src/lib/autopilot/autopilot.js:62)"
+   "brancher": "entourer src/modules/abwesenheit/wirkung.js:92 d'un autopilotDarf('verw', 4) (src/lib/autopilot/autopilot.js:62)"
   },
   {
    "ablauf": "D4.verwaltung.urlaubAntragWirkung",
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "entourer src/modules/abwesenheit/wirkung.js:91 d'un autopilotDarf('verw', 5) (src/lib/autopilot/autopilot.js:62)"
+   "brancher": "entourer src/modules/abwesenheit/wirkung.js:92 d'un autopilotDarf('verw', 5) (src/lib/autopilot/autopilot.js:62)"
   },
   {
    "ablauf": "D4.verwaltung.urlaubAntragWirkung",
    "schritt": 2,
    "stufe": 1,
    "fall": "nicht gelesen",
-   "brancher": "entourer src/modules/abwesenheit/wirkung.js:105 d'un autopilotDarf('verw', 1) (src/lib/autopilot/autopilot.js:62)"
+   "brancher": "entourer src/modules/abwesenheit/wirkung.js:107 d'un autopilotDarf('verw', 1) (src/lib/autopilot/autopilot.js:62)"
   },
   {
    "ablauf": "D4.verwaltung.urlaubAntragWirkung",
    "schritt": 2,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "entourer src/modules/abwesenheit/wirkung.js:105 d'un autopilotDarf('verw', 2) (src/lib/autopilot/autopilot.js:62)"
+   "brancher": "entourer src/modules/abwesenheit/wirkung.js:107 d'un autopilotDarf('verw', 2) (src/lib/autopilot/autopilot.js:62)"
   },
   {
    "ablauf": "D4.verwaltung.urlaubAntragWirkung",
    "schritt": 2,
    "stufe": 3,
    "fall": "nicht gelesen",
-   "brancher": "entourer src/modules/abwesenheit/wirkung.js:105 d'un autopilotDarf('verw', 3) (src/lib/autopilot/autopilot.js:62)"
+   "brancher": "entourer src/modules/abwesenheit/wirkung.js:107 d'un autopilotDarf('verw', 3) (src/lib/autopilot/autopilot.js:62)"
   },
   {
    "ablauf": "D4.verwaltung.urlaubAntragWirkung",
    "schritt": 2,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "entourer src/modules/abwesenheit/wirkung.js:105 d'un autopilotDarf('verw', 4) (src/lib/autopilot/autopilot.js:62)"
+   "brancher": "entourer src/modules/abwesenheit/wirkung.js:107 d'un autopilotDarf('verw', 4) (src/lib/autopilot/autopilot.js:62)"
   },
   {
    "ablauf": "D4.verwaltung.urlaubAntragWirkung",
    "schritt": 2,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "entourer src/modules/abwesenheit/wirkung.js:105 d'un autopilotDarf('verw', 5) (src/lib/autopilot/autopilot.js:62)"
+   "brancher": "entourer src/modules/abwesenheit/wirkung.js:107 d'un autopilotDarf('verw', 5) (src/lib/autopilot/autopilot.js:62)"
   },
   {
    "ablauf": "D4.verwaltung.urlaubAntragWirkung",
    "schritt": 3,
    "stufe": 1,
    "fall": "nicht gelesen",
-   "brancher": "entourer src/modules/abwesenheit/wirkung.js:192 d'un autopilotDarf('verw', 1) (src/lib/autopilot/autopilot.js:62)"
+   "brancher": "entourer src/modules/abwesenheit/wirkung.js:194 d'un autopilotDarf('verw', 1) (src/lib/autopilot/autopilot.js:62)"
   },
   {
    "ablauf": "D4.verwaltung.urlaubAntragWirkung",
    "schritt": 3,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "entourer src/modules/abwesenheit/wirkung.js:192 d'un autopilotDarf('verw', 2) (src/lib/autopilot/autopilot.js:62)"
+   "brancher": "entourer src/modules/abwesenheit/wirkung.js:194 d'un autopilotDarf('verw', 2) (src/lib/autopilot/autopilot.js:62)"
   },
   {
    "ablauf": "D4.verwaltung.urlaubAntragWirkung",
    "schritt": 3,
    "stufe": 3,
    "fall": "nicht gelesen",
-   "brancher": "entourer src/modules/abwesenheit/wirkung.js:192 d'un autopilotDarf('verw', 3) (src/lib/autopilot/autopilot.js:62)"
+   "brancher": "entourer src/modules/abwesenheit/wirkung.js:194 d'un autopilotDarf('verw', 3) (src/lib/autopilot/autopilot.js:62)"
   },
   {
    "ablauf": "D4.verwaltung.urlaubAntragWirkung",
    "schritt": 3,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "entourer src/modules/abwesenheit/wirkung.js:192 d'un autopilotDarf('verw', 4) (src/lib/autopilot/autopilot.js:62)"
+   "brancher": "entourer src/modules/abwesenheit/wirkung.js:194 d'un autopilotDarf('verw', 4) (src/lib/autopilot/autopilot.js:62)"
   },
   {
    "ablauf": "D4.verwaltung.urlaubAntragWirkung",
    "schritt": 3,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "entourer src/modules/abwesenheit/wirkung.js:192 d'un autopilotDarf('verw', 5) (src/lib/autopilot/autopilot.js:62)"
+   "brancher": "entourer src/modules/abwesenheit/wirkung.js:194 d'un autopilotDarf('verw', 5) (src/lib/autopilot/autopilot.js:62)"
   },
   {
    "ablauf": "D4.verwaltung.einsatzFreigabe",

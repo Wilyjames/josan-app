@@ -46,7 +46,7 @@ import { frageHostSetzen, _frageZuruecksetzen } from "../../../lib/frage.js";
 import { koordinationRepository } from "../repository.js";
 import { notificationsRepository, _resetDemo } from "../../notifications/repository.js";
 import { zielRueckmeldungNotif, zielPruefView, ZIEL_VIEW } from "../../notifications/ereignisse.js";
-import { DISPO_ALLOW } from "../../../lib/roles.js";
+import { DISPO_ALLOW, DROLE_LABEL } from "../../../lib/roles.js";
 import {
   KOORD_ROLLEN, ZIEL_STATUS, ZIEL_URTEIL, ZIEL_MELDBAR, ZIEL_POSEUR_STANDARD,
   zielPoseur, zielStatusInfo, zielFortschritt, darfZielMelden, darfZielPruefen,
@@ -145,7 +145,7 @@ describe("② Le cycle complet, Abteilung par Abteilung", () => {
       expect(auf.text).toContain("Rückmeldung");
       expect(auf.text).toContain(`Ziel der Abteilung — ${rolle}`);
       expect(auf.text).toContain("bitte prüfen");
-      expect(auf.text).toContain(`Abteilung ${rolle}`);
+      expect(DROLE_LABEL[rolle]).toBeTruthy(); expect(auf.text).toContain(`(${DROLE_LABEL[rolle]})`);   // 25.12.2026 : le nom de l\'Abteilung, plus son code
       expect(auf.ziel).toEqual({ view: "ziele" });
       expect(DISPO_ALLOW[POSEUR], "le clic du poseur mène à un écran qu'il possède")
         .toContain("ziele");
