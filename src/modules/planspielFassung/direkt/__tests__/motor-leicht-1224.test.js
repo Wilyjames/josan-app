@@ -7,7 +7,7 @@ import zlib from 'node:zlib'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { build } from 'vite'
 import react from '@vitejs/plugin-react'
-import { workerOhneNetz, warmeModule, SCHIRM_TUER, NUR_SEITE } from '../../../../../scripts/lib/worker-ohne-netz.mjs'
+import { workerOhneNetz, warmeModule, GESTE, SCHIRM_TUER, NUR_SEITE } from '../../../../../scripts/lib/worker-ohne-netz.mjs'
 
 it('was nur hinter einer Schirm-Tür liegt, ist kalt ; ein fester Import macht warm', () => {
   const G = { a: [['b'], ['/x/Bild.jsx', 'c']], b: [[], []], c: [['d'], ['/n/node_modules/react-dom/client.js']], d: [[], []], '/x/Bild.jsx': [['stil', 'b'], []], stil: [[], []] }
@@ -41,6 +41,14 @@ describe('der gebaute Worker', () => {
   it('das kleine Stück vorab steht allein, unter 100 KB', () => {
     const v = teile.filter((t) => /^motor-vorab/.test(t.name)); expect(v).toHaveLength(1); expect(v[0].importe.filter((x) => /^motor-/.test(x))).toEqual([]); expect(zlib.gzipSync(v[0].text).length).toBeLessThan(100000)
   })
+  it('K7 25.12: von Excel nur, was die Rechnung nimmt ; ein kalter Schirm hat seine eigene ganze Kopie', () => {
+    expect(warm().flatMap((t) => t.module).filter((m) => /xlsx\.mjs\?ganz/.test(m))).toEqual([]); expect(teile.some((t) => /^motor-(kalt|fern)/.test(t.name) && t.module.some((m) => /xlsx\.mjs\?ganz/.test(m)))).toBe(true)
+    const ganz = (l) => l.filter((t) => t.text.includes('Unrecognized LOTUS BOF')).length; expect(ganz(warm())).toBe(0); expect(ganz(teile)).toBe(1)   // ein Satz, den nur das Lesen alter Dateien kennt
+  })
   it('unter 4,4 MB über die Leitung', () => { expect(warm().reduce((a, t) => a + zlib.gzipSync(t.text).length, 0)).toBeLessThan(4400000) })
 })
 it('die Türen nennen Schirme, keine Lesung', () => { for (const x of ['/s/planspielFassung/direkt/lauf.js', '/s/modules/lohn/logic.js', '/s/data/repositories/planung.js']) expect(SCHIRM_TUER.test(x)).toBe(false) })
+it('K7 25.12: was eine Geste erst bei Bedarf holt, ist kalt ; dieselbe Tür in einer Rechnung bleibt warm', () => {
+  const g = '/r/src/lib/vernetzung/wirkung/neu1225.js', G = { a: [[g], []], [g]: [['fest'], ['spaet']], fest: [[], ['rechnet']], rechnet: [[], []], spaet: [[], []] }, infos = (id) => (G[id] ? { importedIds: G[id][0], dynamicallyImportedIds: G[id][1] } : null)
+  expect([...warmeModule(['a'], infos)].sort()).toEqual(['a', 'fest', 'rechnet', g].sort()); expect(GESTE.test('/r/src/lib/vernetzung/lauf.js')).toBe(false)
+})

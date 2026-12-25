@@ -18,7 +18,7 @@ export function mitRecht(porten, recht = rechtJetzt) {
 
 /** → { lage, zeilen: [{ id, hinweis }], nicht: [{ text, grund }] } ; { nichtGelesen } si le catalogue ne se lit pas. */
 export async function vorbereiten(wahl, { R = REGLER, profil = (verlaufAkteur() || {}).drole || null, jetzt = Date.now(), stand = typeof window !== "undefined" && window.PL_APP ? window.PL_APP.stunde || null : null, darf = (was) => darfPlanspiel(was, profil), recht = undefined } = {}) {
-  const heute = berlin(jetzt).tag, q = await R.reglerLesen({ profil, heute });
+  const heute = berlin(jetzt).tag, q = await R.reglerLesen({ profil, heute, betriebswerte: true });
   if (!q || !q.regler) return { nichtGelesen: "Die Einstellungen der App sind gerade nicht lesbar." };
   const app = { _q: q, _heute: heute, _profil: profil, stunde: stand }, lage = lageBauen(mitRecht(portenBauen(app, R), recht)), zeilen = [], nicht = [];
   for (const w of wahl.werte) {

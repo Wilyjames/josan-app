@@ -5860,7 +5860,7 @@ useEffect(()=>{verbundenHostSetzen({file:menueWelt,dossierAkte,weeks:data.weeks,
               EUROS ». `saetzeCent` porte le Grundlohn de chaque homme, en
               centimes ; sans lui l'écran écrivait « unbekannt » pour l'argent
               — un manque, pas un faux, et la clause le nomme. */}
-          {abwVolet==="zeit"&&(week?<Zeiterfassung week={week} sicht="lohn" heute={isoDay(new Date())} drole={drole}
+          {abwVolet==="zeit"&&week&&<div className="no-print" data-anker="abw-woche" style={{width:"min(100%,30rem)",marginBottom:"var(--sp-2)"}}><WeekPicker data={data} wi={wi} setWi={setWi}/></div>}{abwVolet==="zeit"&&(week?<Zeiterfassung week={week} sicht="lohn" heute={isoDay(new Date())} drole={drole}
             schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null}
             anwesen={props.anwesen} ist={props.ist} durchfuehrung={props.durchfuehrung}
             antraege={props.antraege} conf={props.conf2} toast={props.toast} data={data} setMsgs={props.setMsgs}
@@ -6033,13 +6033,13 @@ useEffect(()=>{verbundenHostSetzen({file:menueWelt,dossierAkte,weeks:data.weeks,
             Fahrzeugliste, Zuordnung Auto↔MA, TÜV & Wartung, Ereignisse,
             Fahrten je Fahrzeug (aus Einsatzplan + Anfragen), Kfz-Kosten. */}
         {["fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","fzversicherung","fzkosten"].includes(view)&&
-          <FuhrparkBereich view={view} mitarbeiter={data.stammdaten.mitarbeiter} data={data} toast={props.toast} drole={drole}/>}{view==="fzteam"&&<FuhrparkBereich view="fzteam" data={data} account={props.account}/>}
+          <FuhrparkBereich week={week} wochenWahl={week&&<WeekPicker data={data} wi={wi} setWi={setWi}/>} view={view} mitarbeiter={data.stammdaten.mitarbeiter} data={data} toast={props.toast} drole={drole}/>}{view==="fzteam"&&<FuhrparkBereich view="fzteam" data={data} account={props.account}/>}
         {/* Cahier §9 (Bloc 3) : Unterkunft + Fahrgemeinschaft. */}
-        {view==="unterkunft"&&<UnterkunftBereich mitarbeiter={data.stammdaten.mitarbeiter}
+        {view==="unterkunft"&&<UnterkunftBereich week={week} wochenWahl={week&&<WeekPicker data={data} wi={wi} setWi={setWi}/>} mitarbeiter={data.stammdaten.mitarbeiter}
           baustellen={ohneArchivierte(aktiveBaustellenNamen(data.weeks),data.stammdaten,data.weeks)} baustellenAdr={data.stammdaten.baustellenAdr||{}} stammdaten={data.stammdaten} mutiereStammdaten={props.mutiereStammdaten}
           weeks={data.weeks} toast={props.toast} akteur={akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||"Verwaltung"} drole={drole}
           kraftstoffStamm={{verbrauchL100:+(data.stammdaten.verbrauch)||null,preisEurL:+(data.stammdaten.preis)||null}}/>}
-        {view==="fahrgemeinschaft"&&<FahrgemeinschaftBereich mitarbeiter={data.stammdaten.mitarbeiter}
+        {view==="fahrgemeinschaft"&&<FahrgemeinschaftBereich week={week} wochenWahl={(i,tun)=><WeekPicker data={data} wi={i} setWi={x=>{setWi(x);tun(x);}}/>} mitarbeiter={data.stammdaten.mitarbeiter}
           baustellen={ohneArchivierte(aktiveBaustellenNamen(data.weeks),data.stammdaten,data.weeks)} weeks={data.weeks}
           baustellenAdr={data.stammdaten.baustellenAdr||{}} toast={props.toast}
           akteur={akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||"Einsatzplanung"} drole={drole}
@@ -17538,7 +17538,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
         </tbody></table></div><LohnAusAblage an={!!(SE&&erg&&erg[0]&&erg[0].ausAgregat)} lohn={SE?SE.lohn:null} anker="finanzen.lohn-aus-ablage-zeit"/><LohnJeEinsatz anker="finanzen.lohn-je-monat" rest={mode==="monat"&&SE&&!(erg&&erg[0]&&erg[0].ausAgregat)?SE.lohn-sum.lohn:0} label={label}/>
       {vorjahr&&<div className="hint">{tt("Vorjahresmonat (")}{monthLabel(selM).split(" ")[0]} {+selM.slice(0,4)-1}): {euro(vorjahr.ein)} {tt("eingegangen ·")} {vorjahr.n} {tt("Rechnungen →")} {sum.ein>=vorjahr.ein?"▲":"▼"} {euro(Math.abs(sum.ein-vorjahr.ein))}.</div>}
     </Sec>
-    <Sec n="h" t="NETTO-STUNDEN JE WOCHE" sub="Netto-Stunden laut Plan (ohne Pausen) je geladener Woche, kommende Wochen eingeschlossen — erkennbar, ob Auslastung wächst oder fällt."><LineChart labels={proWoche.map(w=>w.tag)} fmt={(v)=>stunden(v)}
+    <Sec n="h" t="NETTO-STUNDEN JE WOCHE" sub="Netto-Stunden laut Plan (ohne Pausen) je geladener Woche, kommende Wochen eingeschlossen — erkennbar, ob Auslastung wächst oder fällt.">{mode==="woche"&&proWoche.some(w=>w.tag===selW)&&<div className="hint" data-anker="finanzen.trend-woche">{tt("Gewählte Woche")} {selW}: <b>{stunden((proWoche.find(w=>w.tag===selW)||{}).h||0)}</b> {tt("Die Tabelle und die Kurve zeigen alle Monate und Wochen.")}</div>}<LineChart labels={proWoche.map(w=>w.tag)} fmt={(v)=>stunden(v)}
       series={[{name:"Stunden",color:C.prim,values:proWoche.map(w=>w.h)}]}/></Sec>
     </>}
     {tab==="renta"&&<>

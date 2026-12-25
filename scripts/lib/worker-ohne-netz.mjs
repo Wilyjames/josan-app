@@ -29,11 +29,13 @@ export const motorTeil = (id) => { let h = 0; const p = path.relative(path.resol
 export const VORAB = /arbeiter\/(vorab|vorrat|vorratTor|vorratDatum|vorrat\.gen|buendel|gemeinsam|klient|leseRufe\.gen)\.js|direkt\/(kontext|lesesicht|rechte)\.js|src\/lib\/(schalterKarte|akteurKarte|rechteSpeicher|rechteModulKarte|refusVorab1218|leseAufrufe|geraetTeile1224|nurNeues1224)\.js|node_modules\/(@supabase|tslib|iceberg-js)\//;
 /** 24.12 (Z1) : portes d'écran qu'un calcul nomme sans les ouvrir : montrer une feuille, dessiner la ville, fabriquer un PDF. Un écran (.jsx) demandé à la demande en est une aussi, sauf KanalOrt1221.jsx : le calcul y lit (rueckzugLesen). */
 export const SCHIRM_TUER = /^(?!.*KanalOrt1221\.jsx$).*(?:\.jsx$|node_modules\/react-dom\/|planspiel1215\/host\/(spaet|einstellen\/einfach1222\/montage)\.js$|src\/lib\/dokument\/original\/index\.js$|src\/lib\/zwilling\/loesen\/[^/]+\.js$|src\/modules\/assistent\/)/;   // JUMEAU-2 25.12 : « Jetzt lösen » und Wily sind Gesten, keine Rechnung ; lädt sie doch jemand, kommen sie dann (der Motor wog 5,9 statt 4,2 MB)
+/** K7 25.12 : une Geste va chercher de quoi AGIR (ou chercher ses cas) quand elle passe ; la ville lit seulement. Ce qu'elle demande à la demande est froid aussi, quel que soit le fichier : une nouvelle Geste ne pèse plus sur le moteur. */
+export const GESTE = /src\/lib\/vernetzung\/wirkung\/[^/]+\.js$/;
 /** Ce que le moteur peut atteindre sans passer une porte d'écran. Le reste est « kalt » : même code, dans des morceaux à part, qui ne descendent que si quelqu'un les demande.
  *  Fermé par les imports fixes : rien de chaud n'importe du froid, donc aucun morceau froid ne vient avec un chaud. `infos(id)` : { importedIds, dynamicallyImportedIds }. */
 export function warmeModule(start, infos) {
   const warm = new Set(start), offen = [...start];
-  while (offen.length) { const i = infos(offen.pop()); if (!i) continue; for (const id of [...i.importedIds, ...i.dynamicallyImportedIds.filter((x) => !SCHIRM_TUER.test(x))]) if (!warm.has(id)) { warm.add(id); offen.push(id); } }
+  while (offen.length) { const von = offen.pop(), i = infos(von); if (!i) continue; for (const id of [...i.importedIds, ...(GESTE.test(von) ? [] : i.dynamicallyImportedIds.filter((x) => !SCHIRM_TUER.test(x)))]) if (!warm.has(id)) { warm.add(id); offen.push(id); } }
   return warm;
 }
 export const workerOhneNetz = () => {
@@ -47,6 +49,8 @@ export const workerOhneNetz = () => {
       { name: "motor-fern", test: (id) => NIE.test(id) && !EINGANG.test(id), priority: 2 }, { name: (id) => motorTeil(id).replace("motor-teil-", "motor-kalt-"), test: (id) => !EINGANG.test(id), priority: 1 }] } } : { ...o, codeSplitting: false }; },
     resolveId(id, von, opt) {
       if (!von) return null; if (liest && opt && opt.kind === "dynamic-import" && /\.jsx(\?|$)/.test(id) && /\.jsx(\?|$)/.test(von)) return path.join(SRC, SCHIRM);
+      // K7 25.12 : le calcul n'emploie que deux petites fonctions d'Excel (ln/registerV5.js) ; un écran froid qui demande toute la bibliothèque la faisait entrer entière dans le moteur (0,5 Mo). Il a sa copie.
+      if (liest && id === "xlsx" && opt && opt.kind === "dynamic-import") return this.resolve(id, von, { ...opt, kind: "import-statement", skipSelf: true }).then((x) => (x ? { ...x, id: x.id + "?ganz" } : null));
       const aus = rel(von.split("?")[0]);
       if (liest && id === "@supabase/supabase-js") return aus === "supabase.js" ? path.join(SRC, KLIENT) : null;
       if (!/^\.{1,2}\//.test(id)) return null;

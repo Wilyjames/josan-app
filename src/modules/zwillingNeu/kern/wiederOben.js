@@ -24,3 +24,5 @@ function useNachlesen(liste) {
   useEffect(() => { if (!k || !liste) return; const da = new Set(k.split("\n")), l = [...(liste.karten || liste.eintraege || []), ...(liste.andere || [])].flatMap((e) => { try { const x = loesenVon([e]); return x ? x.dinge.filter((d) => da.has(wiederId(x.ursache, d.id))).map((ding) => ({ ursache: x.ursache, ding })) : []; } catch { return []; } }); if (l.length) wiederPruefen(l); }, [liste, k]);
 }
 export function useWiederOben(liste) { useNachlesen(liste); const k = useSyncExternalStore(erledigtAbonnieren, lesen, lesen); return useMemo(() => (k ? obenAuf(liste, k.split("\n"), dingeVon) : liste), [liste, k]); }
+/** Für Smart und die Stadt (daten/smartDossier.js#wocheFertig) : liest dieselben Sachen nach ; → (Zeile) => ist sie wieder offen ? ; null : nichts ist zurückgekommen. */
+export function useWiederDa(liste) { useNachlesen(liste); const k = useSyncExternalStore(erledigtAbonnieren, lesen, lesen); return useMemo(() => { if (!k) return null; const da = new Set(k.split("\n")); return (e) => dingeVon(e).some((id) => da.has(id)); }, [k]); }
