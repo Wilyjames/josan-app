@@ -26,7 +26,7 @@ export const LOESUNGEN = Object.freeze([
     knopf: (n) => n1(n, "Rechnung zuordnen oder schreiben lassen", (z) => `${z} Rechnungen zuordnen oder schreiben lassen`),
     wirkung: () => "Steht die passende Rechnung im Rechnungsausgang, kommt ihre Nummer in den Plan. Für alles andere entsteht eine Aufgabe an das LN-Management: Rechnung schreiben.",
     args: (dinge) => ({ dinge: ids(dinge) }) },
-  { ...RECHNUNG, id: "rechnung-nummer", ursache: "rechnung", haupt: false, einzeln: true, porte: GELD_TUER.NUMMER, eingabe: [{ id: "nr", art: "text", wort: "Rechnungsnummer" }, { id: "woche", art: "wahl", wort: "Woche", quelle: GELD_TUER.WOCHEN }],
+  { ...RECHNUNG, id: "rechnung-nummer", kurz: "Nummer eintragen", ursache: "rechnung", haupt: false, einzeln: true, porte: GELD_TUER.NUMMER, eingabe: [{ id: "nr", art: "text", wort: "Rechnungsnummer" }, { id: "woche", art: "wahl", wort: "Woche", quelle: GELD_TUER.WOCHEN }],
     knopf: () => "Rechnungsnummer eintragen", wirkung: () => "Trägt die Nummer bei der gewählten Woche ein, oder bei allen offenen Wochen dieser Baustelle.",
     args: (dinge, { eingabe = "" } = {}) => ({ dinge: ids(dinge), nr: txt(eingabe && typeof eingabe === "object" ? eingabe.nr : eingabe), woche: txt(eingabe && eingabe.woche) }) },
   // --- Zahlung offen
@@ -43,11 +43,11 @@ export const LOESUNGEN = Object.freeze([
   { ...KOSTEN, id: "zuordnung-ort", ursache: "zuordnung", haupt: false, einzeln: true, porte: GELD_TUER.KOSTEN_ORT, eingabe: { art: "wahl", wort: "Baustelle", quelle: GELD_TUER.ORTE },
     knopf: () => "Andere Baustelle", wirkung: () => "Die Kosten gehen auf die Baustelle, die du wählst.",
     args: (dinge, { eingabe = "" } = {}) => ({ dinge: ids(dinge), auch: mitglieder(dinge), baustelle: txt(eingabe) }) },
-  { ...KOSTEN, id: "zuordnung-alle", ursache: "zuordnung", haupt: false, einzeln: true, porte: GELD_TUER.KOSTEN,
+  { ...KOSTEN, id: "zuordnung-alle", kurz: "Auf alle verteilen", ursache: "zuordnung", haupt: false, einzeln: true, porte: GELD_TUER.KOSTEN,
     knopf: () => "Auf alle Baustellen verteilen", wirkung: () => "Die Kosten gehören zu keiner einzelnen Baustelle und werden auf alle verteilt.",
     args: (dinge) => ({ dinge: ids(dinge), auch: mitglieder(dinge), status: "abgelehnt" }) },
   // --- Im Minus
   { ...DEFIZIT, id: "defizit-pruefen", kurz: "Prüfen lassen", haupt: true, aufgabe: true, knopf: (n) => n1(n, "Ursache prüfen lassen", (z) => `Ursache bei ${z} prüfen lassen`), wirkung: () => "Die Statistik bekommt eine Aufgabe bis morgen: Kosten, Rechnungen und Stunden prüfen.", args: (dinge) => ({ dinge: ids(dinge), an: "statistiker", art: "defizit" }) },
   { ...DEFIZIT, id: "defizit-nachtrag", haupt: false, knopf: () => "Nachtrag prüfen lassen", wirkung: () => "Die Projektleitung bekommt eine Aufgabe: Nachtrag prüfen und beim Kunden anmelden. An den Kunden geht von hier nichts.", args: (dinge) => ({ dinge: ids(dinge), an: "projektmanager", art: "nachtrag" }) },
-  { ...DEFIZIT, id: "defizit-rechnung", haupt: false, knopf: () => "Rechnung schreiben lassen", wirkung: () => "Das LN-Management bekommt eine Aufgabe: fehlende Rechnung schreiben.", args: (dinge) => ({ dinge: ids(dinge), an: "lnb", art: "rechnung" }) },
+  { ...DEFIZIT, id: "defizit-rechnung", kurz: "Rechnung anfordern", haupt: false, knopf: () => "Rechnung schreiben lassen", wirkung: () => "Das LN-Management bekommt eine Aufgabe: fehlende Rechnung schreiben.", args: (dinge) => ({ dinge: ids(dinge), an: "lnb", art: "rechnung" }) },
 ].map(Object.freeze));
