@@ -86,6 +86,12 @@ function seitWannDort(x) {
   if (!x.f.baustelle || !sagt(x, "#seitwann")) return null; const l = [...new Set(schichtenIn(x, { von: "2000-01-01", bis: x.heute }).filter((e) => istOrt(x, e.baustelle) && (!e.wirk || e.wirk.zaehlt)).map((e) => e.iso))].sort();
   return l.length ? satz(`${x.f.baustelle}: seit ${datum(l[0])}, bis heute ${zahlWort(l.length, "Arbeitstag", "Arbeitstage")}.`, [], { ziel: PLAN, grenze: "Aus dem Wochenplan, so weit er hier geladen ist." }) : satz(`${x.f.baustelle}: Bis heute war dort keine Schicht im Plan.`, [], { ziel: PLAN });
 }
+/** « welche Schicht ist die längste », « wer arbeitet am längsten » : nach der Uhr, ohne die Pause. */
+function laengsteSchicht(x) {
+  if (!sagt(x, "#laengste")) return null; const z = zeitraum(x.f), l = schichtenIn(x, z).filter((e) => txt(e.name) && +e.net > 0 && istOrt(x, e.baustelle) && istPerson(x, e.name, e.maId)).sort((a, b) => b.net - a.net || a.iso.localeCompare(b.iso)); if (!l.length) return satz(`${z.wort}: Es ist keine Schicht mit Uhrzeit geplant.`, [], { ziel: PLAN });
+  const o = l.filter((e) => +e.net === +l[0].net), alle = o.length === l.length;
+  return satz(alle && l.length > 1 ? `${z.wort}: Alle ${l.length} Schichten sind gleich lang, je ${std(l[0].net / 60)}.` : `${z.wort}: Die längste Schicht hat ${std(l[0].net / 60)}: ${txt(o[0].name)}, ${tagWort(o[0].iso)}, ${txt(o[0].baustelle)}.${o.length > 1 ? ` Gleich lang: ${zahlWort(o.length - 1, "weitere Schicht", "weitere Schichten")}.` : ""}`, alle ? [] : o.slice(0, 8).map((e) => ({ text: `${tagWort(e.iso)}: ${txt(e.name)}, ${txt(e.baustelle)}, ${uhr(e)}`, ziel: PLAN })), { ziel: PLAN, grenze: "Aus dem Wochenplan, ohne Pausen." });
+}
 /** « was kostet uns ein Tag in Musterstadt » : dieselben Kosten wie auf der Seite, geteilt durch die Arbeitstage dort. */
 function kostenJeTag(x, a) {
   if (!a || !x.f.baustelle || !gesagt(x, / (?:ein|einen|pro|je|jeder|jeden) (?:arbeits)?tag /) || !gesagt(x, / (?:kost\w*|teuer) /)) return a; const m = /(-?[\d.]+,\d\d) €/u.exec(txt(a.kopf)), j = /(\d{4})/u.exec(txt(a.kopf)); if (!m || !j || !x.q.plan) return a;
@@ -102,7 +108,7 @@ const ZUSATZ = {
   "pro-f10": (x, lies) => kundeVomOrt(x) || lies(x),
   "plan-f23": (x, lies) => (sagt(x, "#brauchtort") && funktionenAm(x)) || lies(x),
   "nb-f1": (x, lies) => letzteSchicht(x) || lies(x),
-  "plan-f40": (x, lies) => seitWannDort(x) || meisteStunden(x) || stundenGesamt(x) || lies(x),
+  "plan-f40": (x, lies) => laengsteSchicht(x) || seitWannDort(x) || meisteStunden(x) || stundenGesamt(x) || lies(x),
   "pro-f3": (x, lies) => stundenGesamt(x) || lies(x),
   "qm-f10": (x, lies) => mitMangel(x, lies(x)),
 };

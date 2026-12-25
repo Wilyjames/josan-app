@@ -22,7 +22,7 @@ const FELD = [
   [/^(?:fz-|fg-|frei-f6$)/, /\b(fahrt\w*|tuev|tuv|hu|bus|busse|kombi|wagen|auto|autos|kastenwagen|kleinwagen|fahrzeug\w*|werkstatt|reifen|kennzeichen|fuehrerschein\w*|adac|versicher\w*|fahrer|faehrt|mitfahr\w*|xx ue)\b|\bnimmt\b.*\bmit\b/],
   [/^fuel-/, /\b(tank\w*|getankt|vertankt|sprit\w*|diesel|benzin|liter|kraftstoff\w*|quittung\w*)\b/],
   [/^(?:pers-f(?:5|6|7|19|32)|plan-f8|koo-f4)$/, /\b(url[au]+b\w*|resturlaub|krank\w*|frei|abwesen\w*|fehlt|fehlen|gefehlt|ferien|antra?e?g\w*)\b/],
-  [/^lohn-f4$/, /\b(?:ist ?zeiten|stunden|zeiten|stundenzettel)\b.*\b(?:fehl\w*|nicht)\b|\bfehl\w*\b.*\b(?:ist ?zeiten|stunden|stundenzettel)\b/],
+  [/^lohn-f4$/, /\balle\b.*\b(?:stunden|zeiten|stundenzettel)\b|\b(?:ist ?zeiten|stunden|zeiten|stundenzettel)\b.*\b(?:fehl\w*|nicht)\b|\bfehl\w*\b.*\b(?:ist ?zeiten|stunden|stundenzettel)\b/],
   [/^pers-f14$/, /\b(?:sakra|sipos?|buep|bup|sicherungsaufsicht\w*|sicherungsposten|bahnerder)\b/],
   [/^plan-f8$/, /\bwer (?:kommt|ist|erscheint|arbeitet)\b.*\bnicht\b/],
   [/^pers-f(?:1|3|4|1[0-3]|31|37)$|^dok-f(?:1|2|20)$/, /\b(g ?25|g ?41|schein|scheine|ausweis\w*|nachweis\w*|unterweis\w*|untersuchung\w*|qualifik\w*|zertifik\w*|telefon\w*|handy\w*|nummer|adresse|schuhgroesse|stiefel|psa|helm|jacke|vertrag\w*|akte|papiere?|unterlagen)\b/],
