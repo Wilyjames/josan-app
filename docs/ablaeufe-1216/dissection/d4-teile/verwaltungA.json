@@ -2559,7 +2559,7 @@
       "2": "src/modules/verwaltung/components/VerwaltungBereich.jsx:414",
       "3": "Regler ohne Wirkung — nicht gelesen : le Ja n'existe pas pour une cloche ; brancher la préparation de dokumentAnfordern au palier J-30",
       "4": "src/modules/verwaltung/components/VerwaltungBereich.jsx:3068",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      },
      "frist": "paliers warnungTage (défaut J-30, J-7, abgelaufen) — src/modules/verwaltung/logic.js:125"
     },
@@ -2587,7 +2587,7 @@
       "2": "src/modules/verwaltung/components/VerwaltungBereich.jsx:353",
       "3": "src/modules/verwaltung/components/VerwaltungBereich.jsx:198",
       "4": "src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:70",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      },
      "teile": [
       [
@@ -2619,7 +2619,7 @@
       "2": "src/modules/verwaltung/BefaehigungFelder.jsx:50",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -2646,7 +2646,7 @@
       "2": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1397",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     }
    ]
@@ -2718,7 +2718,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : idem",
       "3": "Regler ohne Wirkung — nicht gelesen : idem",
       "4": "src/modules/verwaltung/components/VerwaltungBereich.jsx:246",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -2739,7 +2739,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : la fusion tourne sans proposition quel que soit le niveau",
       "3": "Regler ohne Wirkung — nicht gelesen : idem",
       "4": "src/modules/verwaltung/components/VerwaltungBereich.jsx:247",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -2766,7 +2766,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -2793,7 +2793,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -2820,7 +2820,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -2847,7 +2847,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -2874,7 +2874,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -2901,7 +2901,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     }
    ]
@@ -2965,7 +2965,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : idem",
       "3": "Regler ohne Wirkung — nicht gelesen : idem",
       "4": "src/modules/verwaltung/components/VerwaltungBereich.jsx:252",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -2992,7 +2992,7 @@
       "2": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1306",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -3019,7 +3019,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -3046,7 +3046,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -3073,7 +3073,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     }
    ]
@@ -3158,7 +3158,7 @@
       "2": "src/modules/verwaltung/components/FunktionsListe.jsx:368",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -3185,7 +3185,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -3212,7 +3212,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     }
    ]
@@ -3293,7 +3293,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -3320,7 +3320,7 @@
       "2": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1683",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -3347,7 +3347,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -3374,7 +3374,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     }
    ]
@@ -3450,7 +3450,7 @@
       "2": "src/modules/verwaltung/components/UrlaubJahreswechselKnopf.jsx:50",
       "3": "src/modules/verwaltung/components/UrlaubJahreswechselKnopf.jsx:62",
       "4": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1866",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      },
      "frist": "01.01 (Konto auf einem früheren Jahr geblieben)"
     },
@@ -3478,7 +3478,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -3505,7 +3505,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -3532,7 +3532,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     }
    ]
@@ -3600,7 +3600,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : le Verfall se booke sans proposition quel que soit le niveau",
       "3": "Regler ohne Wirkung — nicht gelesen : idem",
       "4": "src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:44",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      },
      "frist": "01.04 (uebertragVerfaelltAm, src/modules/verwaltung/logic.js:1332)"
     },
@@ -3628,7 +3628,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     }
    ]
@@ -3696,7 +3696,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('geld', 2) avant ce geste et brancher le chemin du niveau 2",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('geld', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('geld', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -3723,7 +3723,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('geld', 2) avant ce geste et brancher le chemin du niveau 2",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('geld', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('geld', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -3750,7 +3750,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('geld', 2) avant ce geste et brancher le chemin du niveau 2",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('geld', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('geld', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -3777,7 +3777,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('geld', 2) avant ce geste et brancher le chemin du niveau 2",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('geld', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('geld', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     }
    ]
@@ -3852,7 +3852,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -3879,7 +3879,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -3906,7 +3906,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     }
    ]
@@ -3980,7 +3980,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 2) avant ce geste et brancher le chemin du niveau 2",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -4007,7 +4007,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 2) avant ce geste et brancher le chemin du niveau 2",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -4034,7 +4034,7 @@
       "2": "src/modules/verwaltung/components/VerwaltungBereich.jsx:2916",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -4061,7 +4061,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 2) avant ce geste et brancher le chemin du niveau 2",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -4088,7 +4088,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 2) avant ce geste et brancher le chemin du niveau 2",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -4115,7 +4115,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 2) avant ce geste et brancher le chemin du niveau 2",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -4142,7 +4142,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 2) avant ce geste et brancher le chemin du niveau 2",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -4169,7 +4169,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 2) avant ce geste et brancher le chemin du niveau 2",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     }
    ]
@@ -4241,7 +4241,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 2) avant ce geste et brancher le chemin du niveau 2",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -4268,7 +4268,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 2) avant ce geste et brancher le chemin du niveau 2",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -4295,7 +4295,7 @@
       "2": "src/modules/verwaltung/components/PsaAusgabeErfassen.jsx:157",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     }
    ]
@@ -4373,7 +4373,7 @@
       "2": "src/modules/verwaltung/austrittDokumente.js:78",
       "3": "src/modules/verwaltung/austrittDokumente.js:79",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     }
    ]
@@ -4453,7 +4453,7 @@
       "2": "Regler ohne Wirkung — nicht gelesen : aucune détection propose la Störung : brancher un fait (incident) qui la propose",
       "3": "src/modules/verwaltung/autopilot/sicherheit.js:28",
       "4": "src/modules/verwaltung/autopilot/sicherheit.js:28",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     }
    ]
@@ -4525,7 +4525,7 @@
       "2": "src/modules/verwaltung/components/KundenStammdaten.jsx:229",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('ln', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('ln', 4) avant ce geste et brancher le chemin du niveau 4",
-      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     }
    ]
@@ -4631,14 +4631,14 @@
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
   },
   {
    "ablauf": "D4.verwaltung.dokumentAblauf",
    "schritt": 2,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
   },
   {
    "ablauf": "D4.verwaltung.dokumentAblauf",
@@ -4659,7 +4659,7 @@
    "schritt": 3,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
   },
   {
    "ablauf": "D4.verwaltung.dokumentAblauf",
@@ -4680,7 +4680,7 @@
    "schritt": 4,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
   },
   {
    "ablauf": "D4.verwaltung.dokumentRegister",
@@ -4708,7 +4708,7 @@
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
   },
   {
    "ablauf": "D4.verwaltung.dokumentRegister",
@@ -4729,7 +4729,7 @@
    "schritt": 2,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
   },
   {
    "ablauf": "D4.verwaltung.dokumentRegister",
@@ -4764,7 +4764,7 @@
    "schritt": 3,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
   },
   {
    "ablauf": "D4.verwaltung.dokumentRegister",
@@ -4799,7 +4799,7 @@
    "schritt": 4,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
   },
   {
    "ablauf": "D4.verwaltung.dokumentRegister",
@@ -4827,7 +4827,7 @@
    "schritt": 5,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
   },
   {
    "ablauf": "D4.verwaltung.dokumentRegister",
@@ -4862,7 +4862,7 @@
    "schritt": 6,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
   },
   {
    "ablauf": "D4.verwaltung.dokumentRegister",
@@ -4897,7 +4897,7 @@
    "schritt": 7,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
   },
   {
    "ablauf": "D4.verwaltung.dokumentRegister",
@@ -4932,7 +4932,7 @@
    "schritt": 8,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
   },
   {
    "ablauf": "D4.verwaltung.personalakteDokument",
@@ -4960,7 +4960,7 @@
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
   },
   {
    "ablauf": "D4.verwaltung.personalakteDokument",
@@ -4981,7 +4981,7 @@
    "schritt": 2,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
   },
   {
    "ablauf": "D4.verwaltung.personalakteDokument",
@@ -5016,7 +5016,7 @@
    "schritt": 3,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
   },
   {
    "ablauf": "D4.verwaltung.personalakteDokument",
@@ -5051,7 +5051,7 @@
    "schritt": 4,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
   },
   {
    "ablauf": "D4.verwaltung.personalakteDokument",
@@ -5086,7 +5086,7 @@
    "schritt": 5,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
   },
   {
    "ablauf": "D4.verwaltung.funktionenZuordnen",
@@ -5107,7 +5107,7 @@
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
   },
   {
    "ablauf": "D4.verwaltung.funktionenZuordnen",
@@ -5142,7 +5142,7 @@
    "schritt": 2,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
   },
   {
    "ablauf": "D4.verwaltung.funktionenZuordnen",
@@ -5177,7 +5177,7 @@
    "schritt": 3,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
   },
   {
    "ablauf": "D4.verwaltung.schulung",
@@ -5212,7 +5212,7 @@
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
   },
   {
    "ablauf": "D4.verwaltung.schulung",
@@ -5233,7 +5233,7 @@
    "schritt": 2,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
   },
   {
    "ablauf": "D4.verwaltung.schulung",
@@ -5268,7 +5268,7 @@
    "schritt": 3,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
   },
   {
    "ablauf": "D4.verwaltung.schulung",
@@ -5303,14 +5303,14 @@
    "schritt": 4,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
   },
   {
    "ablauf": "D4.verwaltung.urlaubKonto",
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
   },
   {
    "ablauf": "D4.verwaltung.urlaubKonto",
@@ -5338,7 +5338,7 @@
    "schritt": 2,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
   },
   {
    "ablauf": "D4.verwaltung.urlaubKonto",
@@ -5366,7 +5366,7 @@
    "schritt": 3,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
   },
   {
    "ablauf": "D4.verwaltung.urlaubKonto",
@@ -5401,7 +5401,7 @@
    "schritt": 4,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
   },
   {
    "ablauf": "D4.verwaltung.uebertragVerfall",
@@ -5422,7 +5422,7 @@
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
   },
   {
    "ablauf": "D4.verwaltung.uebertragVerfall",
@@ -5457,7 +5457,7 @@
    "schritt": 2,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
   },
   {
    "ablauf": "D4.verwaltung.kosten",
@@ -5492,7 +5492,7 @@
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
   },
   {
    "ablauf": "D4.verwaltung.kosten",
@@ -5527,7 +5527,7 @@
    "schritt": 2,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
   },
   {
    "ablauf": "D4.verwaltung.kosten",
@@ -5562,7 +5562,7 @@
    "schritt": 3,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
   },
   {
    "ablauf": "D4.verwaltung.kosten",
@@ -5597,7 +5597,7 @@
    "schritt": 4,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
   },
   {
    "ablauf": "D4.verwaltung.medizinisch",
@@ -5632,7 +5632,7 @@
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
   },
   {
    "ablauf": "D4.verwaltung.medizinisch",
@@ -5667,7 +5667,7 @@
    "schritt": 2,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
   },
   {
    "ablauf": "D4.verwaltung.medizinisch",
@@ -5702,7 +5702,7 @@
    "schritt": 3,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
   },
   {
    "ablauf": "D4.verwaltung.psaBestand",
@@ -5730,7 +5730,7 @@
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
   },
   {
    "ablauf": "D4.verwaltung.psaBestand",
@@ -5758,7 +5758,7 @@
    "schritt": 2,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
   },
   {
    "ablauf": "D4.verwaltung.psaBestand",
@@ -5786,7 +5786,7 @@
    "schritt": 3,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
   },
   {
    "ablauf": "D4.verwaltung.psaBestand",
@@ -5821,7 +5821,7 @@
    "schritt": 4,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
   },
   {
    "ablauf": "D4.verwaltung.psaBestand",
@@ -5856,7 +5856,7 @@
    "schritt": 5,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
   },
   {
    "ablauf": "D4.verwaltung.psaBestand",
@@ -5891,7 +5891,7 @@
    "schritt": 6,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
   },
   {
    "ablauf": "D4.verwaltung.psaBestand",
@@ -5926,7 +5926,7 @@
    "schritt": 7,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
   },
   {
    "ablauf": "D4.verwaltung.psaBestand",
@@ -5961,7 +5961,7 @@
    "schritt": 8,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
   },
   {
    "ablauf": "D4.verwaltung.psaAusgabe",
@@ -5996,7 +5996,7 @@
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
   },
   {
    "ablauf": "D4.verwaltung.psaAusgabe",
@@ -6031,7 +6031,7 @@
    "schritt": 2,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
   },
   {
    "ablauf": "D4.verwaltung.psaAusgabe",
@@ -6052,7 +6052,7 @@
    "schritt": 3,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
   },
   {
    "ablauf": "D4.verwaltung.austrittDokumente",
@@ -6066,7 +6066,7 @@
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
   },
   {
    "ablauf": "D4.verwaltung.sicherheitsrisiko",
@@ -6080,7 +6080,7 @@
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
   },
   {
    "ablauf": "D4.verwaltung.kundenStamm",
@@ -6101,7 +6101,7 @@
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)"
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)"
   }
  ],
  "schutz": [

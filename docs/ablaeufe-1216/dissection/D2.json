@@ -2897,7 +2897,7 @@
    ],
    "autres_lieux": [
     "src/modules/ln/hooks.js:749 (lnAnfordern)",
-    "src/modules/ln/components/LnManagementView.jsx:730"
+    "src/modules/ln/components/LnManagementView.jsx:728"
    ],
    "ecrit": [
     {
@@ -4110,7 +4110,7 @@
      "cible": "state:ln rec fileId raccroché depuis dateiPapierkorb"
     }
    ],
-   "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:913",
+   "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:911",
    "bouton": "« Wiederherstellen »",
    "droit": "src/modules/ln/managementRepository.js:1310 torWache('ln') → src/lib/roles.js:1159 (ln : master, chefin, lnb)",
    "ereignis": {
@@ -4341,7 +4341,7 @@
      "cible": "lnanfrage erledigt aus_datencenter (hooks.js:786, porte ln1)"
     }
    ],
-   "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:1011",
+   "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:1009",
    "bouton": "Datencenter-Auswahl « Zuordnen »",
    "droit": "src/modules/ln/managementRepository.js:1311 torWache je « dateien » → src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn)",
    "ereignis": {
@@ -4868,7 +4868,7 @@
      "cible": "state:fuelreq beleg dateiId=null + dateiPapierkorb (file de state:fuelreq)"
     }
    ],
-   "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:931 et :1193",
+   "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:929 et :1193",
    "bouton": "🗑 + Grund (frage)",
    "droit": "src/modules/ln/managementRepository.js:1311 torWache je « dateien » → src/lib/roles.js:1338",
    "ereignis": {
@@ -4934,7 +4934,7 @@
      "cible": "state:fuelreq beleg dateiId raccroché (zurueckHaengen)"
     }
    ],
-   "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:933 (tankbelegeImKorb)",
+   "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:931 (tankbelegeImKorb)",
    "bouton": "« Wiederherstellen »",
    "droit": "src/modules/ln/managementRepository.js:1310 torWache('ln') → src/lib/roles.js:1159 (ln : master, chefin, lnb) (pas de je : domaine ln)",
    "ereignis": {
@@ -5007,7 +5007,7 @@
      "cible": "state:tankbelegzuordnung (zuordnungAendern, managementRepository.js:1538)"
     }
    ],
-   "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:1076",
+   "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:1074",
    "bouton": "« Zuordnen » (Kasten + Notiz)",
    "droit": "src/modules/ln/managementRepository.js:1311 torWache je « tankbeleg_zuordnung » → src/lib/roles.js:1304 (master, chefin, lnb, kraftstoff)",
    "ereignis": {
@@ -5080,7 +5080,7 @@
      "cible": "state:tankbelegzuordnung (zuordnungAendern, managementRepository.js:1538)"
     }
    ],
-   "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:1079 (Zeitraum) et :1086 (A-Nummer)",
+   "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:1077 (Zeitraum) et :1086 (A-Nummer)",
    "bouton": "« Per Zeitraum zuordnen » / « Per A-Nummer »",
    "droit": "src/modules/ln/managementRepository.js:1311 torWache je « dateien » → src/lib/roles.js:1338",
    "ereignis": {
@@ -5154,7 +5154,7 @@
      "cible": "state:tankbelegzuordnung (zuordnungAendern, managementRepository.js:1538)"
     }
    ],
-   "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:1188 et :1245",
+   "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:1186 et :1245",
    "bouton": "« Zuordnung aufheben » + Grund",
    "droit": "src/modules/ln/managementRepository.js:1311 torWache je « dateien » → src/lib/roles.js:1338",
    "ereignis": {
@@ -5231,7 +5231,7 @@
      "cible": "dispo:kraftstoff tankbeleg-frei:<belegId> (l.1142, sauf ohneGlocke)"
     }
    ],
-   "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:1239",
+   "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:1237",
    "bouton": "« Freigeben »",
    "droit": "src/modules/ln/managementRepository.js:1310 torWache('ln') → src/lib/roles.js:1159 (ln : master, chefin, lnb)",
    "ereignis": {
@@ -5304,7 +5304,7 @@
      "cible": "state:tankbelegzuordnung (zuordnungAendern, managementRepository.js:1538)"
     }
    ],
-   "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:1241",
+   "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:1239",
    "bouton": "« Vorschlag verwerfen » + Grund",
    "droit": "src/modules/ln/managementRepository.js:1310 torWache('ln') → src/lib/roles.js:1159 (ln : master, chefin, lnb)",
    "ereignis": {
@@ -12980,7 +12980,7 @@
     },
     "5": {
      "tut": "Schwellen lernen",
-     "pfad": "Regler ohne Wirkung (src/modules/zwillingRegler/etape7/stand.js:109)"
+     "pfad": "Regler ohne Wirkung (src/modules/zwillingRegler/etape7/stand.js:117)"
     },
     "ref": "projekte",
     "regler": "selbststaendigkeit_bereich « projekte » (supabase/migrations/20261214120200_autopilot_autonomie.sql:61-62, départ 2 ; zwilling_autopilot_projekte :66-73) — granularité domaine ; NON LU par ce geste"
@@ -13079,7 +13079,7 @@
     },
     "5": {
      "tut": "Schwellen lernen",
-     "pfad": "Regler ohne Wirkung (src/modules/zwillingRegler/etape7/stand.js:109)"
+     "pfad": "Regler ohne Wirkung (src/modules/zwillingRegler/etape7/stand.js:117)"
     },
     "ref": "projekte",
     "regler": "selbststaendigkeit_bereich « projekte » (supabase/migrations/20261214120200_autopilot_autonomie.sql:61-62) — granularité domaine ; NON LU"
@@ -13231,7 +13231,7 @@
     },
     "5": {
      "tut": "Schwellen aus gemessenen Korrekturen lernen",
-     "pfad": "Regler ohne Wirkung (src/modules/zwillingRegler/etape7/stand.js:109 « Noch nicht verfügbar »)"
+     "pfad": "Regler ohne Wirkung (src/modules/zwillingRegler/etape7/stand.js:117 « Noch nicht verfügbar »)"
     },
     "ref": "projekte",
     "regler": "selbststaendigkeit_bereich « projekte » (supabase/migrations/20261214120200_autopilot_autonomie.sql:61-62, départ 2 ; le module projektierung y tombe par zwilling_autopilot_projekte :66-73) — granularité domaine ; NON LU par ce geste (git grep autonomie/autopilot dans src/modules/projektierung : 0 lecteur)"
@@ -13317,7 +13317,7 @@
     },
     "5": {
      "tut": "Schwellen aus gemessenen Korrekturen lernen",
-     "pfad": "Regler ohne Wirkung (src/modules/zwillingRegler/etape7/stand.js:109 « Noch nicht verfügbar »)"
+     "pfad": "Regler ohne Wirkung (src/modules/zwillingRegler/etape7/stand.js:117 « Noch nicht verfügbar »)"
     },
     "ref": "projekte",
     "regler": "selbststaendigkeit_bereich « projekte » (supabase/migrations/20261214120200_autopilot_autonomie.sql:61-62, départ 2 ; le module projektierung y tombe par zwilling_autopilot_projekte :66-73) — granularité domaine ; NON LU par ce geste (git grep autonomie/autopilot dans src/modules/projektierung : 0 lecteur)"
@@ -13406,7 +13406,7 @@
     },
     "5": {
      "tut": "Schwellen aus gemessenen Korrekturen lernen",
-     "pfad": "Regler ohne Wirkung (src/modules/zwillingRegler/etape7/stand.js:109 « Noch nicht verfügbar »)"
+     "pfad": "Regler ohne Wirkung (src/modules/zwillingRegler/etape7/stand.js:117 « Noch nicht verfügbar »)"
     },
     "ref": "projekte",
     "regler": "selbststaendigkeit_bereich « projekte » (supabase/migrations/20261214120200_autopilot_autonomie.sql:61-62, départ 2 ; le module projektierung y tombe par zwilling_autopilot_projekte :66-73) — granularité domaine ; NON LU par ce geste (git grep autonomie/autopilot dans src/modules/projektierung : 0 lecteur)"
@@ -13494,7 +13494,7 @@
     },
     "5": {
      "tut": "Schwellen aus gemessenen Korrekturen lernen",
-     "pfad": "Regler ohne Wirkung (src/modules/zwillingRegler/etape7/stand.js:109 « Noch nicht verfügbar »)"
+     "pfad": "Regler ohne Wirkung (src/modules/zwillingRegler/etape7/stand.js:117 « Noch nicht verfügbar »)"
     },
     "ref": "projekte",
     "regler": "selbststaendigkeit_bereich « projekte » (supabase/migrations/20261214120200_autopilot_autonomie.sql:61-62, départ 2 ; le module projektierung y tombe par zwilling_autopilot_projekte :66-73) — granularité domaine ; NON LU par ce geste (git grep autonomie/autopilot dans src/modules/projektierung : 0 lecteur)"
@@ -13580,7 +13580,7 @@
     },
     "5": {
      "tut": "Schwellen aus gemessenen Korrekturen lernen",
-     "pfad": "Regler ohne Wirkung (src/modules/zwillingRegler/etape7/stand.js:109 « Noch nicht verfügbar »)"
+     "pfad": "Regler ohne Wirkung (src/modules/zwillingRegler/etape7/stand.js:117 « Noch nicht verfügbar »)"
     },
     "ref": "projekte",
     "regler": "selbststaendigkeit_bereich « projekte » (supabase/migrations/20261214120200_autopilot_autonomie.sql:61-62, départ 2 ; le module projektierung y tombe par zwilling_autopilot_projekte :66-73) — granularité domaine ; NON LU par ce geste (git grep autonomie/autopilot dans src/modules/projektierung : 0 lecteur)"
@@ -13669,7 +13669,7 @@
     },
     "5": {
      "tut": "Schwellen aus gemessenen Korrekturen lernen",
-     "pfad": "Regler ohne Wirkung (src/modules/zwillingRegler/etape7/stand.js:109 « Noch nicht verfügbar »)"
+     "pfad": "Regler ohne Wirkung (src/modules/zwillingRegler/etape7/stand.js:117 « Noch nicht verfügbar »)"
     },
     "ref": "projekte",
     "regler": "selbststaendigkeit_bereich « projekte » (supabase/migrations/20261214120200_autopilot_autonomie.sql:61-62, départ 2 ; le module projektierung y tombe par zwilling_autopilot_projekte :66-73) — granularité domaine ; NON LU par ce geste (git grep autonomie/autopilot dans src/modules/projektierung : 0 lecteur)"
@@ -13742,7 +13742,7 @@
     },
     "5": {
      "tut": "Schwellen aus gemessenen Korrekturen lernen",
-     "pfad": "Regler ohne Wirkung (src/modules/zwillingRegler/etape7/stand.js:109 « Noch nicht verfügbar »)"
+     "pfad": "Regler ohne Wirkung (src/modules/zwillingRegler/etape7/stand.js:117 « Noch nicht verfügbar »)"
     },
     "ref": "projekte",
     "regler": "selbststaendigkeit_bereich « projekte » (supabase/migrations/20261214120200_autopilot_autonomie.sql:61-62, départ 2 ; le module projektierung y tombe par zwilling_autopilot_projekte :66-73) — granularité domaine ; NON LU par ce geste (git grep autonomie/autopilot dans src/modules/projektierung : 0 lecteur)"
@@ -13832,7 +13832,7 @@
     },
     "5": {
      "tut": "Schwellen aus gemessenen Korrekturen lernen",
-     "pfad": "Regler ohne Wirkung (src/modules/zwillingRegler/etape7/stand.js:109 « Noch nicht verfügbar »)"
+     "pfad": "Regler ohne Wirkung (src/modules/zwillingRegler/etape7/stand.js:117 « Noch nicht verfügbar »)"
     },
     "ref": "projekte",
     "regler": "selbststaendigkeit_bereich « projekte » (supabase/migrations/20261214120200_autopilot_autonomie.sql:61-62, départ 2 ; le module projektierung y tombe par zwilling_autopilot_projekte :66-73) — granularité domaine ; NON LU par ce geste (git grep autonomie/autopilot dans src/modules/projektierung : 0 lecteur)"
@@ -28443,7 +28443,7 @@
   },
   {
    "lot": "ln2",
-   "text": "Détections existantes sans action automatique dans ce lot : zuPruefenFile / kopfSchritt (src/modules/ln/lnStruktur.js:127, :236) calculent la file « à décider » et le prochain pas ; tankbelegeTeilen (lnStruktur.js:266) isole les Vorschläge machine non libérés ; lnQrRueckgabeVersuchen (src/modules/ln/lnQr.js:145) rattache seul un retour signé par QR — aucun ne lit le niveau « leistung »."
+   "text": "Détections existantes sans action automatique dans ce lot : zuPruefenFile / kopfSchritt (src/modules/ln/lnStruktur.js:132, :236) calculent la file « à décider » et le prochain pas ; tankbelegeTeilen (lnStruktur.js:266) isole les Vorschläge machine non libérés ; lnQrRueckgabeVersuchen (src/modules/ln/lnQr.js:145) rattache seul un retour signé par QR — aucun ne lit le niveau « leistung »."
   },
   {
    "lot": "ln2",
@@ -28527,7 +28527,7 @@
   },
   {
    "lot": "projekte2",
-   "text": "Seul réglage d'autonomie réellement LU : la Frist « relance / nachtrag » du Leitstand (src/modules/projekte/nachtragModell.js:79 et :364, q1FristWirkt / q1Portee de src/modules/zwillingRegler/leitstand/fristenWirken.js:212-218, sous zwilling:q1_konzept_1213) — elle règle quand un Nachtrag « Beantragt » devient « nachfassen », mais n'agit qu'à l'écran (aucune cloche) : à ajouter comme Regler « gelesen ohne Wirkung » du domaine projekte."
+   "text": "Seul réglage d'autonomie réellement LU : la Frist « relance / nachtrag » du Leitstand (src/modules/projekte/nachtragModell.js:79 et :364, q1FristWirkt / q1Portee de src/modules/zwillingRegler/leitstand/fristenWirken.js:214-220, sous zwilling:q1_konzept_1213) — elle règle quand un Nachtrag « Beantragt » devient « nachfassen », mais n'agit qu'à l'écran (aucune cloche) : à ajouter comme Regler « gelesen ohne Wirkung » du domaine projekte."
   },
   {
    "lot": "projekte2",

@@ -49,6 +49,7 @@ export function mundart(roh, { namen = [] } = {}) {
     if (g === "mir" && !T.slice(0, i).some((x) => /^(?:kannst|konnt|kann|konntest|wer|gib|sag|schick|zeig|hilf)/u.test(flach(x.w))) && /(?:en|rn|hn|^ham|^hom|^san|^sin)$/u.test(f(i + 1)) && !/^(?:den|einen|gestern|morgen|dann)$/u.test(f(i + 1)) && dialekt) return setz("wir");
     if (g === "moin") return setz(i ? "morgen" : ""); if (k === "o" && i === T.length - 1 && T.some((x) => /^fang/iu.test(x.w))) return setz("an");
     if (g === "fahrn") return setz("fahren");
+    if (g === "hammer" && (/^(?:der|den|ein|einen|mein|meinen|nen|dem|vorschlag|kein|keinen|neuen|\d+)$/u.test(f(i - 1)) || /^(?:weg|kaputt|fehlt|verloren|ist|is|gebrochen|stiel|vergessen)?$/u.test(f(i + 1)))) return t;
     if (Object.hasOwn(FEST, k)) return setz(FEST[k]);
     if (dialekt && Object.hasOwn(WENN, k)) {
       if (k === "da") return setz(/^(?:frag|frog|sag|schreib|gib)$/u.test(f(i - 1)) ? "den" : "da"); if (k === "ma" && /^(?:zoag|zaag|zeig|gib)$/u.test(f(i - 1))) return setz("mir"); if (k === "de" && /^(?:nach|zu)$/u.test(f(i - 1))) return setz("der"); if (k === "en" && !/^(?:der|dr|dem|da)$/u.test(f(i + 1))) return setz("ein"); return setz(WENN[k]);
@@ -77,6 +78,7 @@ export function spaeterSatz(q) {
 export function maTreu(m, q) {
   const s = String(q || "").trim(), viel = s.split(/\s+/u).length > 4, gross = `${s.slice(0, 1).toUpperCase()}${s.slice(1)}`.replace(/[\s.!]+$/u, "");
   if (m === "Das Auto ist kaputt" && viel) return `Am Auto ist ein Schaden: ${gross}`;
+  if (m === "Es gab einen Unfall" && /\b(?:rücken|kreuz|knie|schulter|zahn|bauch|hals|kopf)\s+(?:ist\s+|is\s+)?(?:kaputt|hin|weh|tut\s+weh)\b/iu.test(s) && !/\b(?:gefallen|gestürzt|ausgerutscht|unfall|blut\S*|drauf|getroffen|baustelle|arbeit\S*)\b/iu.test(s)) return "Ich bin krank";   // S5 25.12 : ein kranker Rücken ist kein Unfall
   if (m === "Es gab einen Unfall" && /\bblut\s*(?:spend|abnahme|abnehm|test|probe)/iu.test(s)) return `Schreib der Disposition: ${gross}`;
   if (m === "Es gab einen Unfall" && /\b(?:app|handy|tele(?:f|ph)on\w*|phone|portable|tablet|programm)\b/iu.test(s.normalize("NFD").replace(/[\u0300-\u036f]/g, "")) && !/\b(?:verletzt|blutet|kopf|kollege)\b/iu.test(s)) return `Schreib der Disposition: ${gross}`;
   if (m === "Ich mache Feierabend" && (!FEIERABEND.test(s.normalize("NFD").replace(/[\u0300-\u036f]/g, "")) || ANDERES.test(s))) return null;

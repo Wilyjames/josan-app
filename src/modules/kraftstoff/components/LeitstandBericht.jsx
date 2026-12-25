@@ -9,7 +9,7 @@ import { euro } from "../../../lib/format.js";
 import { C } from "../../../styles.js";
 import { berichtAggregat, anfragenImZeitraum, routenPunkte, auszahlungenOhneBeleg } from "../logic.js";
 import KraftstoffAbweichungen from "./KraftstoffAbweichungen.jsx";
-import KraftstoffBuchhaltung from "./KraftstoffBuchhaltung.jsx"; import { kfDesignAn } from "../kfDesign1211.js";
+import { useWechsel } from "../kopfWoche1225.js"; import KraftstoffBuchhaltung from "./KraftstoffBuchhaltung.jsx"; import { kfDesignAn } from "../kfDesign1211.js";
 
 const PERIODEN_UI = [["tag", "Tag"], ["woche", "Woche"], ["monat", "Monat"], ["jahr", "Jahr"]];
 
@@ -73,9 +73,9 @@ function FahrtenDetail({ anfragen, periode, zeitKey }) {
   );
 }
 
-export default function LeitstandBericht({ lt, weeks = null, mitarbeiter = [], preisEurL = null }) {
+export default function LeitstandBericht({ kopf = null, lt, weeks = null, mitarbeiter = [], preisEurL = null }) {
   const [periode, setPeriode] = useState("woche");
-  const [detailKey, setDetailKey] = useState(null);
+  const [detailKey, setDetailKey] = useState(kopf && kopf.andere ? kopf.key : null); useWechsel(kopf ? kopf.key : "", () => { setPeriode("woche"); setDetailKey(kopf && kopf.andere ? kopf.key : null); });   // eine andere Woche im Kopf : ihre Fahrten stehen offen
   const { zeilen, summe } = useMemo(
     () => berichtAggregat(lt.anfragen, periode), [lt.anfragen, periode]);
   // Q13c (04.11.2026, décision du propriétaire) : « chaque virement doit avoir son Tankbeleg » —

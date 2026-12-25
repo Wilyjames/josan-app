@@ -46,6 +46,9 @@ beforeAll(async () => {
 afterAll(async () => { if (db) await db.close(); });
 beforeEach(async () => { await q("delete from public.zwilling_auftraege"); await karte({ [AN]: "an" }); });
 
+/** Jeder Schlüssel an (außer der Herkunft der Daten) ; merkt sich, wonach gefragt wurde. */
+const allesAn = (k, gefragt) => new Proxy({ ...k }, { get: (o, n) => { if (typeof n !== "string") return o[n]; gefragt.add(n); return n in o || /^(kvs?:|planung$|then$|toJSON$)/.test(n) ? o[n] : "an"; } });
+
 describe("l'Ersatz au serveur, à blanc", () => {
   it("le paquet vient du code du jour, n'importe plus rien, reste petit ; le banc a trouvé une vraie case", async () => {
     const t = fs.readFileSync(ZIEL, "utf8"); expect(t === (await buendel())).toBe(true); expect(t).not.toMatch(/\bfrom\s*["']/); expect(t.length).toBeLessThan(500_000); expect(ER && AB && ER.id !== AB.id).toBe(true);
@@ -96,6 +99,10 @@ describe("l'Ersatz au serveur, à blanc", () => {
   });
   it("la mesure : des nombres seulement, rien n'est écrit, même clé éteinte", async () => {
     await karte({ [AN]: "aus" }); const vorher = await bild(), r = await ersatzMessen({ karteLesen, standHolen, weekTag: W.tag }); expect(r).toMatchObject({ messen: true, gelesen: true }); expect(r.zellen).toBeGreaterThan(5); expect(JSON.stringify(r)).not.toContain(AB.name); expect(await bild()).toBe(vorher);
+  });
+  it("REGLER-100 : mit allen Schlüsseln an fragt das Urteil nie nach einer Frist", async () => {
+    const id = await auftrag(), gefragt = new Set(); await ersatzLauf(teile({ karteLesen: async () => allesAn(await karteLesen(), gefragt), standHolen: async (x) => krank(await standHolen(x)) })); expect((await probe(id)).urteil).toBeTruthy();
+    expect(gefragt.size).toBeGreaterThan(5); expect([...gefragt].filter((k) => /fristen|q1_konzept/.test(k))).toEqual([]);
   });
   it("l'inverse retire tout, se rejoue, et laisse les ordres", async () => {
     await auftrag(); await db.exec(INV); await db.exec(INV); expect(await eins("select to_regclass('public.zwilling_ersatz_probe')")).toBe(null); expect(await q("select 1 from cron.job")).toEqual([]); expect(await eins("select count(*)::int from public.zwilling_auftraege")).toBe(1); await db.exec(MIG);

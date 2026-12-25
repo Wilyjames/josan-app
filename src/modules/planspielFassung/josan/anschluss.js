@@ -18,6 +18,9 @@ import { zwillingEinsAn } from "./schalter.js";
 import { auftragLegen } from "../../assistent/auftragPost.js";
 import { loesungAn } from "../../../lib/assistent/wissen/fragen/loesungSchalter1224.js";
 import { vorschlagNehmen, fallAus, fallLegen, zielSehen, zielErledigt, ZIEL_ART, ZIEL_DA } from "./post.js";
+import { stadtStimmeAn } from "../stadtStimme/schalter.js";
+import { stadtFrageStellen, stadtFrageWeg } from "../../wilyPlattform1224/stadtFrage.js";
+import { durch } from "../../../lib/appRuht.js";
 import { dossierAn, dossierHeim, DOSSIER_ZURUECK } from "./dossierPost.js";
 
 export const JOSAN_FRAGE = "josan-frage";
@@ -42,21 +45,23 @@ export function assistentOeffnen(text, fenster, legen = startFrageLegen) {
 }
 
 /** Écoute la page. Seuls comptent un message de NOTRE origine et venu de NOTRE iframe. Rend la fonction qui arrête l'écoute. */
-export function josanAnschliessen({ rahmen, fenster = window, oeffnen = assistentOeffnen, einsAn = zwillingEinsAn, aelter = null }) {
+export function josanAnschliessen({ rahmen, fenster = window, oeffnen = assistentOeffnen, einsAn = zwillingEinsAn, aelter = null, stimmeAn = stadtStimmeAn, ueberStadt = stadtFrageStellen }) {
   const zielHoeren = (e) => {
     const d = e.data, seite = rahmen(); if (!seite || e.source !== seite) return;
     if (d.art === ZIEL_DA) { const z = zielSehen(); zielErledigt(); if (z && z.dossier && d.dossier !== true && aelter) aelter(z.dossier); return; }   // une page restée ouverte d'avant accuse le dossier sans le connaître : l'app le dit (LOTS-VILLE, 25.12.)
     const ziel = d.von === "josan-planspiel" && d.art === "gezeigt" ? zielSehen() : null; if (!ziel) return;
     try { seite.postMessage(harmlos({ von: "josan-app", art: ZIEL_ART, ziel }), fenster.location.origin); } catch { /* la page est déjà partie */ }
   };
+  /** FONCTIONS-2 25.12 : was die Stadt nicht weiß, fragt das Fenster « Wily » über ihr ; der Fall reist mit. false : kein Fenster da, der Weg von vorher. */
+  const ueber = (text, d) => { if (einsAn()) fallLegen(fallAus(d)); if (ueberStadt(text, d.gesprochen === true) !== true) return false; durch(8000); return true; };
   const hoeren = (e) => {
     if (e.origin === fenster.location.origin && e.data && (e.data.art === ZIEL_DA || e.data.art === "gezeigt")) { if (einsAn() || (zielSehen() || {}).dossier) zielHoeren(e); return; }   // un dossier part avec sa propre clé (zwilling:dossier_1225), sans attendre celle du « seul Josan »
     if (e.origin === fenster.location.origin && e.data && e.data.kanal === "josan-planspiel" && e.data.art === DOSSIER_ZURUECK) { const r = rahmen(); if (r && e.source === r && dossierAn()) import("../../../lib/zwilling/loesen/ausfuehren.js").then((m) => m.werJetzt(), () => null).then((w) => dossierHeim(e.data.dossier, fenster, w)); return; }
     if (e.origin !== fenster.location.origin || !e.data || e.data.art !== JOSAN_FRAGE) return;
     const seite = rahmen(); if (!seite || e.source !== seite) return;
-    const text = frageAus(e.data), auftrag = text && loesungAn() ? vorschlagNehmen(text) : "", ok = !!text && (auftrag ? oeffnen(auftrag, fenster, (satz) => auftragLegen({ satz })) : oeffnen(text, fenster)) === true; if (ok && einsAn()) fallLegen(fallAus(e.data));
+    const text = frageAus(e.data), auftrag = text && loesungAn() ? vorschlagNehmen(text) : "", ok = !!text && ((stimmeAn() && ueber(auftrag || text, e.data)) || (auftrag ? oeffnen(auftrag, fenster, (satz) => auftragLegen({ satz })) : oeffnen(text, fenster)) === true); if (ok && einsAn()) fallLegen(fallAus(e.data));
     try { seite.postMessage(harmlos({ art: JOSAN_ANTWORT, nr: e.data.nr, ok, ...(ok ? {} : { grund: text ? "nicht_geoeffnet" : "frage_ungueltig" }) }), fenster.location.origin); } catch { /* la page est déjà partie */ }
   };
   fenster.addEventListener("message", hoeren);
-  return () => fenster.removeEventListener("message", hoeren);
+  return () => { fenster.removeEventListener("message", hoeren); stadtFrageWeg(); };
 }

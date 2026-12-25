@@ -1,6 +1,6 @@
 // Der Kern des Übens : Einbettung der Merkmale (gemittelt) → Klassen, wie fastText. Ohne fremdes Paket. Gleiche Saat = gleiches Modell.
 export const zufall = (saat) => { let a = saat >>> 0; return () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
-/** daten : [{ k: Klasse als Zahl, w: Wörter, g: Gewicht }], stoere(w, rnd) → Wörter, merkmale(w) → Eimer, maske(k) → Klassen, die mit k im selben Haus stehen. */
+/** daten : [{ k: Klasse als Zahl, w: Wörter, g: Gewicht, weich?: Map(Klasse → Anteil), was der große Lehrer darin liest }], stoere(w, rnd) → Wörter, merkmale(w) → Eimer, maske(k) → Klassen, die mit k im selben Haus stehen. */
 export function ueben(daten, { klassen, eimer, dim = 48, runden = 12, lr = 0.35, saat = 7, stoere = (w) => w, merkmale, haus, nebenhaus = null, zwilling = null, glatt = 0.05, sagt = () => {} }) {
   const r = zufall(saat), E = new Float32Array(eimer * dim), A = new Float32Array(klassen * dim), B = new Float32Array(klassen); for (let i = 0; i < E.length; i++) E[i] = (r() - 0.5) / dim;
   const v = new Float32Array(dim), g = new Float32Array(dim), z = new Float32Array(klassen), N = daten.length * runden; let n = 0; const L = daten.slice();
@@ -11,7 +11,7 @@ export function ueben(daten, { klassen, eimer, dim = 48, runden = 12, lr = 0.35,
       for (const x of f) { const o = x * dim; for (let k = 0; k < dim; k++) v[k] += E[o + k]; } for (let k = 0; k < dim; k++) v[k] *= m;
       const K = d.haus && nebenhaus ? nebenhaus : haus[d.k], ZW = zwilling && zwilling[d.k].length > 1 ? zwilling[d.k] : null; let max = -1e9, su = 0; for (const c of K) { let p = B[c]; const o = c * dim; for (let k = 0; k < dim; k++) p += A[o + k] * v[k]; z[c] = p; if (p > max) max = p; }
       for (const c of K) { z[c] = Math.exp(z[c] - max); su += z[c]; } summe -= Math.log(z[d.k] / su + 1e-9);
-      const ziel = glatt / K.length; for (const c of K) { const err = (c === d.k ? 1 - glatt - (ZW ? 0.2 : 0) : ZW && ZW.includes(c) ? 0.2 / (ZW.length - 1) : 0) + ziel - z[c] / su; if (err > -2e-5 && err < 2e-5) continue; const o = c * dim, h = s * err; for (let k = 0; k < dim; k++) { g[k] += err * A[o + k]; A[o + k] += h * v[k]; } B[c] += h * 0.1; }
+      const ziel = glatt / K.length; for (const c of K) { const hart = (c === d.k ? 1 - glatt - (ZW ? 0.2 : 0) : ZW && ZW.includes(c) ? 0.2 / (ZW.length - 1) : 0) + ziel, err = (d.nur ? d.weich.get(c) || 0 : d.weich ? 0.35 * hart + 0.65 * (d.weich.get(c) || 0) : hart) - z[c] / su; if (err > -2e-5 && err < 2e-5) continue; const o = c * dim, h = s * err; for (let k = 0; k < dim; k++) { g[k] += err * A[o + k]; A[o + k] += h * v[k]; } B[c] += h * 0.1; }
       const h = s * m; for (const x of f) { const o = x * dim; for (let k = 0; k < dim; k++) E[o + k] += h * g[k]; }
     }
     sagt(e + 1, summe / L.length);

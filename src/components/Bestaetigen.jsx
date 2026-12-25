@@ -78,6 +78,7 @@ export default function Bestaetigen({
   // DokumentAnsicht, et la QM-Freigabe de la Kontrolle ouvraient leur question
   // DERRIÈRE lui, invisible et sans réponse possible (mesuré au navigateur,
   // Wortlaut 270 ④). `frage-bg` la pose au-dessus de tout voile de contenu.
+  const folge = folgen ? folgen({ ok: () => (frei ? (onOk && onOk(freitext), true) : false), weg: onAbbrechen }) : null;
   return (
     <div className="modal-bg frage-bg" role="dialog" aria-modal="true" {...(design ? { "data-design": "tb" } : {})}
       onClick={(e) => !geheimnis && e.target === e.currentTarget && offenSeit.current > 0 && Date.now() - offenSeit.current > 400 && onAbbrechen && onAbbrechen()}>
@@ -93,7 +94,7 @@ export default function Bestaetigen({
         <div className="frage-b">
           {text && <p className="frage-t">{text}</p>}
           {details && (
-            <div className="hint frage-det">{details}</div>
+            <div className="hint frage-det">{typeof details === "function" ? details(onAbbrechen) : details}</div>
           )}
           {geheimnis && (
             <div className="frage-blk">
@@ -109,6 +110,7 @@ export default function Bestaetigen({
               </div>
             </div>
           )}
+          {wort ? folge : null}{/* vor dem schweren Löschen steht die Folge ÜBER den Feldern : am Telefon lag sie darunter versteckt (JUMEAU-2 25.12) */}
           {eingabe && (
             <div className="frage-blk">
               <div className="hint frage-lbl">
@@ -138,7 +140,7 @@ export default function Bestaetigen({
                 placeholder={wort} />
             </div>
           )}
-          {folgen ? folgen({ ok: () => (frei ? (onOk && onOk(freitext), true) : false), weg: onAbbrechen }) : null}
+          {wort ? null : folge}
         </div>
         <div className="m-actions">
           {/* Annuler d'abord : c'est le choix sans conséquence.

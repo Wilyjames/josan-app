@@ -82,7 +82,7 @@ describe("R12/A5 — l'écran juge le permis sur la période demandée, comme le
     // ne doit pas devenir rouge parce qu'on a fait de la place à l'écran.
     const fs = { nummer: "B-1", klassen: "B", gueltigBis: iso(1) };
     expect(fuehrerscheinSperrTextFuerZeitraum(fs, "Vollzeit", iso(0), iso(0))).toBeNull();
-    expect(fuehrerscheinSperrTextFuerZeitraum(fs, "Vollzeit", iso(4), iso(9))).toMatch(/abgelaufen/i);
+    expect(fuehrerscheinSperrTextFuerZeitraum(fs, "Vollzeit", iso(4), iso(9))).toMatch(/abgelaufen|nur gültig bis/i);
     expect(fuehrerscheinSperrTextFuerZeitraum(fs, "Vollzeit", iso(4), iso(9))).not.toContain("innerhalb der Periode");
     expect(fuehrerscheinSperrTextFuerZeitraum(fs, "Vollzeit", iso(0), iso(5)))
       .toContain(`innerhalb der Periode (${tag(0)} – ${tag(5)})`);
@@ -90,7 +90,7 @@ describe("R12/A5 — l'écran juge le permis sur la période demandée, comme le
     // Le nom de l'homme reste en tête, la date du document derrière « seit »
     // (gabarit n°332 : nommer l'homme ET la date ; forme n°26c-date).
     expect(fuehrerscheinSperrTextFuerZeitraum(fs, "Vollzeit", iso(4), iso(9))).toMatch(/^Vollzeit · /);
-    expect(fuehrerscheinSperrTextFuerZeitraum(fs, "Vollzeit", iso(4), iso(9))).toContain(`seit ${tag(1)}`);
+    expect(fuehrerscheinSperrTextFuerZeitraum(fs, "Vollzeit", iso(4), iso(9))).toContain(`nur gültig bis ${tag(1)}`);
     expect(fuehrerscheinSperrTextFuerZeitraum(fs, "Vollzeit", iso(4), iso(9))).not.toContain(iso(1));
   });
 

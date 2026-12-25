@@ -352,6 +352,7 @@ export const THEMEN = [
   ["ma-f26", "", "!urlaub @urlaub|antrag* ja|genehmigt|nein|durch|bestatigt|entschieden|abgelehnt|status !resturlaub +januar"],
   ["ma-f14", "", "@nachweis bis_wann|gut|gultig*|wann|ablauf*|wieder|abgelaufen|noch +sipo +mein"],
   ["ma-f21", "", "schlussel*|material|gerat*|lampe* noch|bei_mir|abgegeben|habe"],
+  ["ma-f90", "", "brett|aushang*|aushange*|neuigkeit* !augen !schichtbrett !bauen", "brettma"],
   ["ma-f90", "", "nachricht*|mitteilung* heute|buro|neu*|war|bekommen !gelesen", "nachrichtma"],
   ["ma-f22", "B", "telefon*|nummer aufsicht|chef|sakra|buro|baustelle|disposition"],
   ["ma-f17", "B", "wer|welche kollege*|arbeitskollege*|team|mit_mir !auto !fahrt"],

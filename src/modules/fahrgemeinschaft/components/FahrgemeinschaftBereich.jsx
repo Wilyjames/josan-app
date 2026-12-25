@@ -10,7 +10,8 @@
 //  Géré à deux mains (Einsatzplanung + Fuhrpark) ; le Mitarbeiter voit SA
 //  Fahrgemeinschaft dans son app (§12), jamais les adresses privées.
 // ============================================================
-import "../../fuhrpark/wiederTelefon1225.css"; import VorschlagKorb1224 from "./VorschlagKorb1224.jsx"; import { useMemo, useState } from "react"; import { leerSatz, QUELLE, freiUngewiss } from "../../../lib/planUngelesen.js"; import { usePlanUngelesen } from "../../../lib/planUngelesenHook.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import ModulKopf from "../../gemeinsam/ModulKopf.jsx"; import ModulBereiche from "../../gemeinsam/ModulBereiche.jsx"; import { schalterAn } from "../../../data/backendFlag.js"; import { fgZahlReiter } from "../fgZahlReiter.js"; /* G4 (T42) : forme (b) dans son module (react-refresh) */   /* G4 (T42), forme (b) décidée par M4 : { [bereichId]: [ { seg, n }, … ] } — la pastille montre la somme des n, le clic ouvre le premier seg qui a n > 0 ; passé à la porte seulement sous ui:bereich_pastille_ziel AN */ import LinienIcon from "../../gemeinsam/LinienIcon.jsx"; import { bereichVonSeg } from "../../gemeinsam/modulBereiche.js"; import { FG_BEREICHE, FG_REITER_LABEL } from "../fgBereiche.js"; import { enteteVueAn, useModulBandMelden } from "../../gemeinsam/enteteModell.js";   // n°1058-b · ui:entete_alle_1123
+import { folgeFuer, folgeTun } from "../../zwillingFolgen/folge.js";   // JUMEAU-2 25.12 : was die Geste auslöst, und die Lösung
+import "../../gemeinsam/reiterAlle1225.css"; import "../../fuhrpark/wiederTelefon1225.css"; import VorschlagKorb1224 from "./VorschlagKorb1224.jsx"; import { useMemo, useState } from "react"; import { leerSatz, QUELLE, freiUngewiss } from "../../../lib/planUngelesen.js"; import { usePlanUngelesen } from "../../../lib/planUngelesenHook.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import ModulKopf from "../../gemeinsam/ModulKopf.jsx"; import ModulBereiche from "../../gemeinsam/ModulBereiche.jsx"; import { schalterAn } from "../../../data/backendFlag.js"; import { fgZahlReiter } from "../fgZahlReiter.js"; /* G4 (T42) : forme (b) dans son module (react-refresh) */   /* G4 (T42), forme (b) décidée par M4 : { [bereichId]: [ { seg, n }, … ] } — la pastille montre la somme des n, le clic ouvre le premier seg qui a n > 0 ; passé à la porte seulement sous ui:bereich_pastille_ziel AN */ import LinienIcon from "../../gemeinsam/LinienIcon.jsx"; import { bereichVonSeg } from "../../gemeinsam/modulBereiche.js"; import { FG_BEREICHE, FG_REITER_LABEL } from "../fgBereiche.js"; import { enteteVueAn, useModulBandMelden } from "../../gemeinsam/enteteModell.js";   // n°1058-b · ui:entete_alle_1123
 import VerbundenKnopf from "../../smart/components/VerbundenKnopf.jsx"; import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { useSinnMelden, fahrgemeinschaftKonstate } from "../../zwillingZustand/assistenten.js";   // Z1 fix 4 (zeilenneutral)
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js"; import FahrgemeinschaftZwillingPanel from "../../zwillingRegler/verhalten/FahrgemeinschaftZwilling.jsx";   /* Z1 F5b (13.12) : Gruppe neu bei Absage oder Planänderung, km-Kompromiss, clé zwilling:modul_verhalten_1213 (AUS : rien) */
@@ -18,7 +19,7 @@ import { fahrgemeinschaftRepository, FAHRG_QK, fgVorschlagRepository,
   fahrgemeinschaftenRepository, fgRegelnRepository, fgProblemRepository } from "../repository.js";
 import { freiePlaetze, zusammenlegungsVorschlaege, leerfahrten, doppelFahrer,
   planVorschlaege, fahrzeugEinsatzFehler, sitzplaetze, plaetzeVorgabe, kraftstoffKonflikte,
-  FG_REGELN_STANDARD, fahrtenOhneSchicht, fgAlsFahrten } from "../logic.js";
+  FG_REGELN_STANDARD, fahrtenOhneSchicht, fgAlsFahrten } from "../logic.js"; import { fahrtenAm } from "../fahrtenTag1225.js";
 // Géré à DEUX MAINS avec le Fuhrpark (cahier §9) : les véhicules viennent de lui.
 import { useFuhrpark } from "../../fuhrpark/hooks.js"; import { fahrzeugNutzungssperre, fahrerOptionLabel, fuehrerscheinStatus } from "../../fuhrpark/logic.js";
 import { unterkunftRepository, UNTERKUNFT_QK } from "../../unterkunft/repository.js";
@@ -341,7 +342,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
       {seg === "fahrten" && <>
       <section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("🚗")}</span>
-          <span className="sec-t">{tt("FAHRGEMEINSCHAFTEN")} ({fahrten.length + fgFahrten.length})</span></div>
+          <span className="sec-t">{tt("FAHRGEMEINSCHAFTEN")} ({fahrtenAm(fahrgemeinschaften, alle, datum).length})</span></div>
         <div className="sec-b">
           <div className="hint">{tt("Fahrer, Mitfahrer, Fahrzeug, Plätze, Abfahrt, Ziel — geführt von Einsatzplanung UND Fuhrpark, gegen Doppelfahrten und leere Autos.")}</div>
           {/* Audit 10.11.2026 (tank-fuhrpark M3) : la FG confirmée aux Vorschlägen EST une Fahrt du jour. Elle se lit ici ;
@@ -437,6 +438,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
                       // homme qui n'est pas à bord (vue périmée, double clic).
                       // Le refus se montre, comme celui de la montée juste
                       // au-dessus — il ne part pas en promesse non tenue.
+                      const fo = folgeFuer("fg_aussteigen", { f, person: m }); if (fo && !await frage({ folgen: fo, gefahr: false, titel: tt("Aussteigen lassen?"), text: `${m.name || m.maId} · ${tagDe(f.datum)} · ${f.baustelle || "—"}`, okLabel: tt("aussteigen") })) return;
                       try {
                         await fahrgemeinschaftRepository.aussteigen(f.id, m.maId || m.name, akteur, recht);
                         toast && toast(tt("Ausgestiegen"));
@@ -447,7 +449,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
                   // 24.09.2026 — la boîte NOMME la Fahrt comme sa carte (Baustelle,
                   // conducteur) : `f.fahrer` n'existe pas sur la Fahrt de l'écran,
                   // elle retombait toujours sur l'UUID (mesuré sur le staging).
-                  const a = await frage({
+                  const fo = folgeFuer("fg_aufloesen", { f }, "Löschen"); const a = await frage({ folgen: fo,
                     titel: tt("Fahrt wirklich löschen?"),
                     text: `${tagDe(f.datum) || f.datum || ""} · ${f.baustelle || "—"} · ${f.fahrerName || "—"}`, gefahr: true,
                     // ============================================================
@@ -475,7 +477,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
                   if (!a || !a.ok) return;
                   try {
                     await fahrgemeinschaftRepository.loeschen(f.id, akteur, a.text, recht);
-                    toast && toast(tt("Fahrt gelöscht — Akt im Verlauf."));
+                    toast && toast(tt("Fahrt gelöscht — Akt im Verlauf.")); folgeTun(fo);
                   } catch (err) { toast && toast(err.message, "err"); }
                 }}>🗑</button>}
                 {/* ============================================================

@@ -3551,7 +3551,7 @@
    "titel_de": "Fahrgemeinschafts-Vorschlag entscheiden",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « Bestätigen » — Fahrgemeinschaft › Vorschläge (src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:176)",
+    "was": "clic · « Bestätigen » — Fahrgemeinschaft › Vorschläge (src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:177)",
     "beleg": "src/lib/befehle.metier.js:99",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -11536,7 +11536,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "phrase tapée ou dictée dans le champ Wily, lue comme ordre (auftragAusSatz)",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:530"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:534"
    },
    "schritte": [
     {
@@ -11703,7 +11703,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "réponse affichée sous une question",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:983"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:990"
    },
    "schritte": [
     {
@@ -11742,7 +11742,7 @@
    "ereignis": {
     "art": "signal",
     "was": "refus de droit dans une réponse de Wily",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:741"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:745"
    },
    "schritte": [
     {
@@ -15301,7 +15301,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "question relayée depuis l'assistant ou le PlanungsPanel",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:762"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:766"
    },
    "schritte": [
     {
@@ -16819,7 +16819,7 @@
     "Cascade interrompue jamais rejouée : verwaltungKaskadenWiederaufnehmen (repository.js:4092) sans appelant — brancher dans OfflineLeiste"
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:62 (autopilotDarf — aucun appel pour cet Ablauf)\",\"src/modules/zwillingRegler/etape7/stand.js:104\"],\"granularite\":\"aucun\"}",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:62 (autopilotDarf — aucun appel pour cet Ablauf)\",\"src/modules/zwillingRegler/etape7/stand.js:112\"],\"granularite\":\"aucun\"}",
     "kette": "un seul geste qui porte dix branches (cascade)"
    },
    "paie": false,
@@ -17103,7 +17103,7 @@
     "Le changement de Sperrregel ne prévient pas l'Einsatzleitung : brancher une cloche dispo:einsatzleiter sur neuGesperrt (repository.js:3801)"
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:62 (autopilotDarf — aucun appel pour cet Ablauf)\",\"src/modules/zwillingRegler/etape7/stand.js:104\"],\"granularite\":\"aucun\"}",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:62 (autopilotDarf — aucun appel pour cet Ablauf)\",\"src/modules/zwillingRegler/etape7/stand.js:112\"],\"granularite\":\"aucun\"}",
     "kette": "propre (domaine verw) pour le montage ; rien pour les éditions"
    },
    "paie": false,
@@ -17145,7 +17145,7 @@
     "DL.lohn.lohnRechnen — Nach einer Freigabe den betroffenen Monat neu rechnen lassen und die Paie benachrichtigen (Urlaub statt Schicht bezahlt)."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:62 (autopilotDarf — aucun appel pour cet Ablauf)\",\"src/modules/zwillingRegler/etape7/stand.js:104\"],\"granularite\":\"aucun\"}",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:62 (autopilotDarf — aucun appel pour cet Ablauf)\",\"src/modules/zwillingRegler/etape7/stand.js:112\"],\"granularite\":\"aucun\"}",
     "kette": "rien ne le démarre au niveau : l'Einsatzleitung clique"
    },
    "paie": true,
@@ -17503,7 +17503,7 @@
     "mitarbeiterAnlegen n'a aucun appelant dans l'app"
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:62 (autopilotDarf — aucun appel pour cet Ablauf)\",\"src/modules/zwillingRegler/etape7/stand.js:104\"],\"granularite\":\"aucun\"}",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:62 (autopilotDarf — aucun appel pour cet Ablauf)\",\"src/modules/zwillingRegler/etape7/stand.js:112\"],\"granularite\":\"aucun\"}",
     "kette": "rien ne le démarre : chaque pas est un clic séparé ; la suite (Nachweis) ne démarre qu'à l'échéance"
    },
    "paie": false,
@@ -17647,7 +17647,7 @@
     "Signature terminée : aucun retour à la Verwaltung (pas de cloche « signé »)"
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:62 (autopilotDarf — aucun appel pour cet Ablauf)\",\"src/modules/zwillingRegler/etape7/stand.js:104\"],\"granularite\":\"aucun\"}",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:62 (autopilotDarf — aucun appel pour cet Ablauf)\",\"src/modules/zwillingRegler/etape7/stand.js:112\"],\"granularite\":\"aucun\"}",
     "kette": "hérite de la remise ; rappel par cron quotidien"
    },
    "paie": false,
@@ -17920,7 +17920,7 @@
    ],
    "trous": [],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:62 (autopilotDarf — aucun appel pour cet Ablauf)\",\"src/modules/zwillingRegler/etape7/stand.js:104\"],\"granularite\":\"aucun\"}",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:62 (autopilotDarf — aucun appel pour cet Ablauf)\",\"src/modules/zwillingRegler/etape7/stand.js:112\"],\"granularite\":\"aucun\"}",
     "kette": "hérite : déclenché par l'approbation, sans niveau propre"
    },
    "paie": false,
@@ -20889,7 +20889,7 @@
    "ereignis": {
     "art": "frist",
     "was": "Eine Woche ist abgeschlossen (Montag) — heute nur erkannt, wenn chefin/master den Leitstand öffnet",
-    "beleg": "src/modules/zwillingRegler/leitstand/laden.js:402"
+    "beleg": "src/modules/zwillingRegler/leitstand/laden.js:404"
    },
    "schritte": [
     {
@@ -21925,18 +21925,18 @@
      "geste": "regler.szenarioSpeichern",
      "profil": "chefin",
      "ecran": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:325",
-     "beleg": "src/modules/zwillingRegler/etape7/stand.js:78"
+     "beleg": "src/modules/zwillingRegler/etape7/stand.js:86"
     },
     {
      "geste": "regler.szenarioAnnehmen",
      "profil": "chefin",
      "ecran": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:401",
-     "beleg": "src/modules/zwillingRegler/etape7/stand.js:83"
+     "beleg": "src/modules/zwillingRegler/etape7/stand.js:91"
     }
    ],
    "endSignal": {
     "was": "Szenario angenommen (Verlauf zwilling_szenario)",
-    "beleg": "src/modules/zwillingRegler/etape7/stand.js:85"
+    "beleg": "src/modules/zwillingRegler/etape7/stand.js:93"
    },
    "weiter": [],
    "suite_hors": [],
@@ -23506,7 +23506,7 @@
    ],
    "endSignal": {
     "was": "Tabelle Prognose gegen Ist",
-    "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:61"
+    "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:63"
    },
    "weiter": [],
    "suite_hors": [],
@@ -23527,19 +23527,19 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Öffnen des Regler-Reiters Schwellen (Lesen von zwilling_regler_ziel je Modell).",
-    "beleg": "src/modules/zwillingRegler/q2rest/SchwellenVorschlaege.jsx:75"
+    "beleg": "src/modules/zwillingRegler/q2rest/SchwellenVorschlaege.jsx:89"
    },
    "schritte": [
     {
      "geste": "regler.schwelleUebernehmen",
      "profil": "chefin",
-     "ecran": "src/modules/zwillingRegler/q2rest/SchwellenVorschlaege.jsx:58",
-     "beleg": "src/modules/zwillingRegler/q2rest/schwellenVorschlag.js:127"
+     "ecran": "src/modules/zwillingRegler/q2rest/SchwellenVorschlaege.jsx:70",
+     "beleg": "src/modules/zwillingRegler/q2rest/schwellenVorschlag.js:129"
     }
    ],
    "endSignal": {
     "was": "Meldung „Übernommen — der neue Wert gilt ab jetzt“",
-    "beleg": "src/modules/zwillingRegler/q2rest/SchwellenVorschlaege.jsx:89"
+    "beleg": "src/modules/zwillingRegler/q2rest/SchwellenVorschlaege.jsx:104"
    },
    "weiter": [],
    "suite_hors": [],
@@ -26685,7 +26685,7 @@
    "titel_de": "Aktualität beim Öffnen prüfen",
    "ereignis": {
     "art": "frist",
-    "was": "ereignis:FgVorschlaege geöffnet / Tag, Plan oder Fuhrpark geändert (FgVorschlaege.jsx:70) — src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:65",
+    "was": "ereignis:FgVorschlaege geöffnet / Tag, Plan oder Fuhrpark geändert (FgVorschlaege.jsx:70) — src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:66",
     "beleg": "src/modules/fahrgemeinschaft/repository.js:1438",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -26767,7 +26767,7 @@
    "titel_de": "Autopilot: Analyse für morgen",
    "ereignis": {
     "art": "system",
-    "was": "ereignis:Lage geändert, Autopilot « res » Stufe ≥ 4 (RessourcenAutopilot.jsx:40-47, schalter.js:17) — src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:234",
+    "was": "ereignis:Lage geändert, Autopilot « res » Stufe ≥ 4 (RessourcenAutopilot.jsx:40-47, schalter.js:17) — src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:235",
     "beleg": "src/modules/autopilotRessourcen/RessourcenAutopilot.jsx:26",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -26876,7 +26876,7 @@
    "titel_de": "Fahrten von Hand (Fahrten-Reiter)",
    "ereignis": {
     "art": "eingabe",
-    "was": "klick · « Anlegen » — src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:261",
+    "was": "klick · « Anlegen » — src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:262",
     "beleg": "src/modules/fahrgemeinschaft/repository.js:116",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -26979,7 +26979,7 @@
    "titel_de": "Bestätigte Fahrgemeinschaft pflegen",
    "ereignis": {
     "art": "eingabe",
-    "was": "klick · « ✏ ändern » — src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:593",
+    "was": "klick · « ✏ ändern » — src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:594",
     "beleg": "src/modules/fahrgemeinschaft/repository.js:877",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -27025,7 +27025,7 @@
    "titel_de": "Problem gemeldet → geklärt → wieder offen",
    "ereignis": {
     "art": "eingabe",
-    "was": "klick · « ⚠ Problem melden » — src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:613",
+    "was": "klick · « ⚠ Problem melden » — src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:614",
     "beleg": "src/modules/fahrgemeinschaft/repository.js:1588",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -27145,7 +27145,7 @@
    "titel_de": "Vorschlag erstellen und entscheiden",
    "ereignis": {
     "art": "eingabe",
-    "was": "klick · « 🔄 Analyse aktualisieren » — src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:163",
+    "was": "klick · « 🔄 Analyse aktualisieren » — src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:164",
     "beleg": "src/modules/fahrgemeinschaft/repository.js:701",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -28108,7 +28108,7 @@
    "titel_de": "Tankbeleg aus dem Papierkorb (Leitstand)",
    "ereignis": {
     "art": "eingabe",
-    "was": "klick · « Tankbeleg wiederherstellen » — src/modules/kraftstoff/components/LeitstandBelege.jsx:535",
+    "was": "klick · « Tankbeleg wiederherstellen » — src/modules/kraftstoff/components/LeitstandBelege.jsx:536",
     "beleg": "src/modules/kraftstoff/repository.js:2933",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -28185,7 +28185,7 @@
    "titel_de": "Rückforderung und Konto (Leitstand)",
    "ereignis": {
     "art": "eingabe",
-    "was": "klick · « Rückzahlung anfordern » — src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:165",
+    "was": "klick · « Rückzahlung anfordern » — src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:172",
     "beleg": "src/modules/kraftstoff/repository.js:2947",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -28261,7 +28261,7 @@
      "geste": "kraftstoff.verbrauchAlarmSenden",
      "profil": "system",
      "ecran": "VerbrauchAlarm",
-     "beleg": "src/modules/kraftstoff/components/VerbrauchWoche.jsx:224"
+     "beleg": "src/modules/kraftstoff/components/VerbrauchWoche.jsx:226"
     },
     {
      "geste": "kraftstoff.geldAutopilotVormerken",
@@ -30338,7 +30338,7 @@
    "titel_de": "Einquartieren → Periode → Noch aktuell → Auszug",
    "ereignis": {
     "art": "eingabe",
-    "was": "klick · « Einquartieren » — src/modules/unterkunft/components/UnterkunftHaeuser.jsx:282",
+    "was": "klick · « Einquartieren » — src/modules/unterkunft/components/UnterkunftHaeuser.jsx:283",
     "beleg": "src/lib/befehle.metier.js:165",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -30398,7 +30398,7 @@
    "weitere_ereignisse": [
     {
      "art": "eingabe",
-     "was": "clic · « Einquartieren » — Unterkunft › Häuser (src/modules/unterkunft/components/UnterkunftHaeuser.jsx:282) ; Unterkunft › Bedarf (UnterkunftBedarf.jsx:220 sammelZuweisen) ; sucheUnterbringung.js:40",
+     "was": "clic · « Einquartieren » — Unterkunft › Häuser (src/modules/unterkunft/components/UnterkunftHaeuser.jsx:283) ; Unterkunft › Bedarf (UnterkunftBedarf.jsx:220 sammelZuweisen) ; sucheUnterbringung.js:40",
      "beleg": "src/lib/befehle.metier.js:165",
      "abgeleitet": "premier geste (déclencheur, écran)",
      "von": "D1.befehle.unterkunft"
@@ -30458,7 +30458,7 @@
    "titel_de": "Einstellungen (Regeln, Entscheidungs-Parameter)",
    "ereignis": {
     "art": "eingabe",
-    "was": "klick · « Speichern » — src/modules/unterkunft/components/UnterkunftVertraege.jsx:256",
+    "was": "klick · « Speichern » — src/modules/unterkunft/components/UnterkunftVertraege.jsx:257",
     "beleg": "src/modules/unterkunft/repository.js:2005",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -30560,7 +30560,7 @@
    "titel_de": "Unterkunft anlegen, ändern, löschen",
    "ereignis": {
     "art": "eingabe",
-    "was": "klick · « Anlegen » — src/modules/unterkunft/components/UnterkunftHaeuser.jsx:256",
+    "was": "klick · « Anlegen » — src/modules/unterkunft/components/UnterkunftHaeuser.jsx:257",
     "beleg": "src/modules/unterkunft/anlegenMitVertrag.js:122",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -30747,7 +30747,7 @@
    "titel_de": "Vertrag → Zahlungsplan → Zahlung → Klärung → Ende",
    "ereignis": {
     "art": "eingabe",
-    "was": "klick · « Als Vertrag übernehmen » — src/modules/unterkunft/components/UnterkunftVertraege.jsx:116",
+    "was": "klick · « Als Vertrag übernehmen » — src/modules/unterkunft/components/UnterkunftVertraege.jsx:117",
     "beleg": "src/modules/unterkunft/anlegenMitVertrag.js:43",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -31765,6 +31765,7 @@
     "src/lib/assistent/satzbuch1225.js",
     "src/lib/assistent/themen1224.js",
     "src/lib/assistent/themenSatz1224.js",
+    "src/lib/assistent/trainiert/gewichte1225.js",
     "src/lib/assistent/wissen/fragen/katalog-wily-1224.json",
     "src/lib/assistent/wissen/fragen/leser/fuehrtNicht.js",
     "src/modules/assistent/kurzBuero1225.js",
@@ -32708,6 +32709,7 @@
     "src/modules/assistent/voll1224/bussgeld1225.js",
     "src/modules/assistent/voll1224/klartext1225.js",
     "src/modules/assistent/voll1224/ma8.js",
+    "src/modules/assistent/voll1224/maBau1225.js",
     "src/modules/planspiel1215/host/plan1222/ablaeufe/rattachement.js",
     "src/modules/planspiel1215/host/plan1222/dinge/_form.js",
     "src/modules/planspiel1215/host/plan1222/simkern/ablaeufe.js",
@@ -33363,6 +33365,7 @@
     "src/lib/assistent/satzbuch1225.js",
     "src/lib/assistent/themen1224.js",
     "src/lib/assistent/themenSatz1224.js",
+    "src/lib/assistent/trainiert/gewichte1225.js",
     "src/lib/assistent/wissen/fragen/katalog-wily-1224.json",
     "src/lib/assistent/wissen/fragen/leser/fuehrtNicht.js",
     "src/modules/assistent/kurzBuero1225.js",
@@ -33666,6 +33669,7 @@
     "src/modules/assistent/voll1224/bussgeld1225.js",
     "src/modules/assistent/voll1224/klartext1225.js",
     "src/modules/assistent/voll1224/ma8.js",
+    "src/modules/assistent/voll1224/maBau1225.js",
     "src/modules/planspiel1215/host/plan1222/ablaeufe/rattachement.js",
     "src/modules/planspiel1215/host/plan1222/dinge/_form.js",
     "src/modules/planspiel1215/host/plan1222/simkern/ablaeufe.js",

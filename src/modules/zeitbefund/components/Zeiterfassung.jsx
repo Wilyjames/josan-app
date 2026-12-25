@@ -78,7 +78,7 @@ import { ABRECHNUNG_KATEGORIEN, BLICK_ROLLEN, abrechnungFehler,
 import { ABRECHNUNG_NACH_ABSCHLUSS, PRAESENZ_INZWISCHEN, DURCHFUEHRUNG_INZWISCHEN, KRANKMELDUNG_NICHT_ANGELEGT } from "../repository.js"; import { KRANK_DF_GLOCKE_NICHT_GESENDET } from "../../abwesenheit/krankDfTexte.js";   // N4 (13.12)
 import { abschlussRepository } from "../../abschluss/repository.js";
 import { sakraRolleKnoepfeAn, rolleKnoepfeVerstecken, durchfuehrungLesen, GRUND_NEUTRAL } from "../sakraRolleKnoepfe.js";   /* 18.11 (propriétaire via M6) : fiche du Sakra, ce que le rôle ferme se masque, clé AUS */ import { akteurPerson } from "../../../lib/verlauf.js"; import { ZEIT_MA_NUR_IST, istGeprueft, istMaRolle, maZeitFehler } from "../maRecht.js";   // EXT-20
-import { abwesenheitWirkung } from "../../abwesenheit/wirkung.js"; import { grundNachAbschluss, spaetGesperrt } from "../spaeteKorrektur.js"; const SAKRA_WORT = Object.freeze({ vor_abschluss: "Nach der Schicht zu erfassen", ohne_befund: "Abwesend, Grund fehlt", abweichung: "Anders als geplant", abrechnung: "Stunden für den Lohn" });   // A2 1223 : la même mesure, dans les mots de la Baustelle
+import { abwesenheitWirkung } from "../../abwesenheit/wirkung.js"; import { grundNachAbschluss, spaetGesperrt } from "../spaeteKorrektur.js";
 import { zfMineursAn } from "../zfMineurs.js";   // T41 · P1 P17 (ZF-m3)
 import { monatZuVorab } from "../../abschluss/monatZuKlartext.js"; import IstOhnePerson from "./IstOhnePerson.jsx"; import { ZeitbefundAbgleichPanel } from "../../zwillingRegler/verhalten/PlanIstAbgleich.jsx"; /* Z1 fix 5 (13.12) : écarts seuls + Freigabe proposée, clé zwilling:modul_verhalten_1213 (AUS : rien) */   // T41 · P1 P18 · D6 (14.11) : « Stunden ohne Person », sous read_from zeit:ist_person_zuordnen (AUS)
 
@@ -899,7 +899,7 @@ export default function Zeiterfassung({
             disabled={zahlen == null}
             title={zahlen == null ? tt("Noch nicht gemessen — der Filter hat nichts zu zählen.") : ""}
             onClick={() => markeUm(f.id)}>
-            {tt((sicht === "sakra" && SAKRA_WORT[f.id]) || f.label)}
+            {tt(f.label)}
             <span className="ze-f-z" data-voll={zahlen != null && zahlen[f.id] > 0 ? "" : undefined}>{zahlen == null ? tt("nicht gemessen") : zahlen[f.id]}</span>
           </button>
         ))}
@@ -1012,7 +1012,7 @@ export default function Zeiterfassung({
                               QUI décompte — « Abrechnung » seul laisserait
                               croire à un calcul, alors que c'est une
                               décision signée. */}
-                          <th data-anker="ze-kopf-abrechnung">{tt(sicht === "sakra" ? SAKRA_WORT.abrechnung : "Abrechnung (Lohn-Manager)")}</th>
+                          <th data-anker="ze-kopf-abrechnung">{tt("Abrechnung (Lohn-Manager)")}</th>
                           <th>{tt("Präsenz")}</th>
                           <th>{tt("Durchführung")}</th>
                           <th>{tt("Mehr")}</th>
@@ -1218,7 +1218,7 @@ export const ZeiterfassungZeile = memo(function ZeiterfassungZeile({ z, darf, re
             data-anker="ze-chip-abweichung">{z.abweichung.text}</span>
           : <span className="ze-unbekannt">{tt("nicht gemessen")}</span>}
       </td>
-      <td className="ze-abr" data-label={tt(sicht === "sakra" ? SAKRA_WORT.abrechnung : "Abrechnung (Lohn-Manager)")}>
+      <td className="ze-abr" data-label={tt("Abrechnung (Lohn-Manager)")}>
         <AbrechnungZelle z={z} laeuft={laeuft} rolleAus={rolleAus}
           darfAbrechnen={darfAbrechnen} refusAbrechnen={refusAbrechnen}
           darfSehen={darfSehen} refusSehen={refusSehen} eigeneRolle={eigeneRolle}

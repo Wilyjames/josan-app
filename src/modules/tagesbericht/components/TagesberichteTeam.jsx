@@ -47,7 +47,7 @@ import { tagesberichtDialogAn } from "../schalter.js";
 import { tagesberichtZieleAn } from "../schalter.js";
 import ZieleTeam from "./ZieleTeam.jsx";
 import { faul } from "../../../components/FaulerBildschirm.jsx"; import { useNetzReiter } from "../../zwillingRegler/q6/netzReiter.js"; import { ablaufReiterNeu } from "../../zwillingRegler/ablaeufeNeu/schalter.js";   /* HF-TEXTE Abläufe neu (14.12) : « Entscheidungen & Abläufe » (AUS : l'objet d'hier) */   // Z1 · Q6 l.166 (13.12)
-import { nachPlanspielAn } from "../../zwillingNeu/ablaeufe/schalter.js"; const AblaeufeNachPlanspiel = faul(() => import("../../zwillingNeu/ablaeufe/AblaeufeHost.jsx")); /* Z4 (23.12), clé zwilling:nach_planspiel_1223 */ const AblaufVerwaltung = faul(() => import("./AblaufVerwaltung.jsx")); export const ablaufVorladen = () => AblaufVerwaltung.vorladen(); const ablaufVorlauf = () => { ablaufVorladen().catch(() => {}); };   // échec : le clic passe par faul (Grenze, rechargement)   // Z1 Q11 (13.12) : l'onglet « Abläufe » (clé tagesbericht:ablauf, jamais la première vue : Cockpit) dans SON morceau — plus de la moitié du Tagesbericht (réseau, régleur, simulations) ; chargé au premier clic sur l'onglet, aucun préchargement ; même écran une fois chargé ; `ablaufVorladen` : survol/focus de l'onglet (intention, jamais au démarrage) et bancs de rendu synchrone
+import { nachPlanspielAn } from "../../zwillingNeu/ablaeufe/schalter.js"; import AblaufTafel from "./AblaufTafel.jsx"; const AblaeufeNachPlanspiel = faul(() => import("../../zwillingNeu/ablaeufe/AblaeufeHost.jsx")); /* Z4 (23.12), clé zwilling:nach_planspiel_1223 */ const AblaufVerwaltung = faul(() => import("./AblaufVerwaltung.jsx")); export const ablaufVorladen = () => AblaufVerwaltung.vorladen(); const ablaufVorlauf = () => { ablaufVorladen().catch(() => {}); };   // échec : le clic passe par faul (Grenze, rechargement)   // Z1 Q11 (13.12) : l'onglet « Abläufe » (clé tagesbericht:ablauf, jamais la première vue : Cockpit) dans SON morceau — plus de la moitié du Tagesbericht (réseau, régleur, simulations) ; chargé au premier clic sur l'onglet, aucun préchargement ; même écran une fois chargé ; `ablaufVorladen` : survol/focus de l'onglet (intention, jamais au démarrage) et bancs de rendu synchrone
 // E4 (25.11.2026) : les Zielgespräche sous l'onglet « Ziele », SEULEMENT sous la clé tagesbericht:zielgespraech.
 import { tagesberichtZielgespraechAn } from "../schalter.js";
 import ZielgespraecheTeam from "./ZielgespraecheTeam.jsx";
@@ -437,7 +437,7 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
   };
   const premiumPanel = premium ? (
     <div role="tabpanel" data-panel={reiter} data-digzw="premium">
-      {reiter === "cockpit" ? <><WocheLesen /><V2Modi /></> : null}{reiter === "cockpit" ? <UebersichtLage fehlerHeute={heuteR.fehler || null} heute={heute} heuteDaten={heuteDaten} gesehen={gesehen} gesamt={gesamt} periode={p.label} gesten={premiumGesten} /> : null}
+      {reiter === "cockpit" ? <WocheLesen /> : null}{reiter === "cockpit" ? <UebersichtLage fehlerHeute={heuteR.fehler || null} heute={heute} heuteDaten={heuteDaten} gesehen={gesehen} gesamt={gesamt} periode={p.label} gesten={premiumGesten} /> : null}
       {reiter === "kalender" ? <LageAus lage={kalenderLage({ gesamt, personen: personen.length, periode: p.label, laedt: laden && keinFalschesGruenAn(), ...(keinFalschesGruenAn() && fehler ? { fehler: `Tagesberichte nicht gelesen: ${fehler}` } : {}) }, premiumGesten)} /> : null}
       {reiter === "lesen" && !liestPerson ? <LageAus lage={berichteLage({ heute: heuteDaten, gesehen, personen: personen.length, ...((laden || fehler) && !personen.length && keinFalschesGruenAn() ? { personen: null } : {}), ...(keinFalschesGruenAn() && heuteR.fehler ? { fehler: `Berichte von heute nicht gelesen: ${heuteR.fehler}` } : {}) }, premiumGesten)} /> : null}
       {reiter === "stand" ? <LageAus lage={standLage(lagen.stand)} /> : null}
@@ -446,12 +446,12 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
       {reiter === "ziele" ? <LageAus lage={zieleLage(lagen.ziele)} /> : null}
       {reiter === "vorschlaege" ? <LageAus lage={lernenLage(lagen.vorschlaege)} /> : null}
       {reiter === "stamm" ? <StammLage heute={heute} /> : null}
-      {reiter === "ablauf" && !nachPlanspielAn() ? <LageAus lage={ablaufLage(lagen.ablauf)} /> : null}
+      {reiter === "ablauf" ? <LageAus lage={ablaufLage(lagen.ablauf)} /> : null}
       {zeigeNavi ? periodeNavi : null}
       <>
         {reiter === "cockpit" ? <>{heuteKarte}{dialogAn() ? <>{nurLesenHier("cockpit") ? <p className="tb-nur-lesen-zeile"><NurLesenMarke /></p> : null}<OffenePunkte namen={namen} onTagOeffnen={onTagOeffnen} /></> : null}
           <TeamCockpit von={p.von} bis={p.bis} namen={namen} onPersonOeffnen={onPersonOeffnen} onMonatOeffnen={onMonatOeffnen} />
-          <CockpitKacheln heute={heute} onVertretung={() => waehlen("vertretung")} onStamm={() => { setSignaleOffen(true); waehlen("stamm"); }} vorratWelt={vorratWelt} drole={drole} /></> : null}
+          <CockpitKacheln heute={heute} onVertretung={() => waehlen("vertretung")} onStamm={() => { setSignaleOffen(true); waehlen("stamm"); }} vorratWelt={vorratWelt} drole={drole} /><V2Modi />{/* 25.12 (Chef) : ce qu'une clé ajoute vient après la page d'avant ; au-dessus, il poussait la semaine, « Heute » et les Kennzahlen 1 300 px plus bas */}</> : null}
         {reiter === "kalender" ? <TeamKalender team={team} von={p.von} bis={p.bis} heute={heute} namen={namen} laden={laden} fehler={fehler} onTagOeffnen={onTagOeffnen}
           onMonatWaehlen={(j, m) => { setArt("monat"); setAnker(`${j}-${zwei(m)}-01`); }} /> : null}
         {reiter === "lesen" ? <>{nurLesenHier("lesen") ? <p className="tb-nur-lesen-zeile"><NurLesenMarke /></p> : null}{designAn() ? <SchriftWahl /> : null}<PersonLeser profil={leser.profil} personen={personen} namen={namen} laden={laden} fehler={fehler}
@@ -466,7 +466,7 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
         {reiter === "vorschlaege" ? <LernVorschlaege heute={heute} namen={namen} onLage={melden.vorschlaege} /> : null}
         {reiter === "vertretung" ? <><Vertretungsplan heute={heute} namen={namen} onLage={melden.vertretung} />{designAn() && uebergabeAnSicher() ? <UebergabeLeitung namen={namen} /> : null}</> : null}
         {reiter === "ziele" ? <><ZieleTeam heute={heute} namen={namen} onLage={melden.ziele} />{zielgespraechAn() ? <ZielgespraecheTeam heute={heute} namen={namen} /> : null}</> : null}
-        {reiter === "ablauf" ? nachPlanspielAn() ? <AblaeufeNachPlanspiel heute={heute} onVertretung={() => waehlen("vertretung")} weiteres={() => <AblaufVerwaltung heute={heute} {...(ablaufProps || {})} onLage={melden.ablauf} />} /> : <AblaufVerwaltung heute={heute} {...(ablaufProps || {})} onLage={melden.ablauf} /> : null}
+        {reiter === "ablauf" ? <AblaufTafel neu={nachPlanspielAn() ? <AblaeufeNachPlanspiel heute={heute} onVertretung={() => waehlen("vertretung")} /> : null}><AblaufVerwaltung heute={heute} {...(ablaufProps || {})} onLage={melden.ablauf} /></AblaufTafel> : null}
       </>
       <style data-anker="digzw.stil">{DIGZW_CSS}</style>
     </div>
@@ -541,7 +541,7 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
           ? <><Vertretungsplan heute={heute} namen={namen} /><UebergabeLeitung namen={namen} /></>
           : <Vertretungsplan heute={heute} namen={namen} />)}
         {reiter === "ziele" && <ZieleTeam heute={heute} namen={namen} />}
-        {reiter === "ablauf" && (nachPlanspielAn() ? <AblaeufeNachPlanspiel heute={heute} onVertretung={() => waehlen("vertretung")} weiteres={() => <AblaufVerwaltung heute={heute} />} /> : <AblaufVerwaltung heute={heute} />)}
+        {reiter === "ablauf" && <AblaufTafel neu={nachPlanspielAn() ? <AblaeufeNachPlanspiel heute={heute} onVertretung={() => waehlen("vertretung")} /> : null}><AblaufVerwaltung heute={heute} /></AblaufTafel>}
         {reiter === "ziele" && zielgespraechAn() && <ZielgespraecheTeam heute={heute} namen={namen} />}
       </div>)}
       {/* Design lot 7 (n° 2) : le Leitsatz EN BAS, une fois, AUSSI sous la bande (elle porte la phrase du Ressort) ;

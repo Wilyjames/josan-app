@@ -16,7 +16,7 @@ import SchrittZumPlan from "./SchrittZumPlan.jsx";
 
 const CSS = `
 .pjln{list-style:none;margin:0;padding:0;min-width:0}
-@media screen and (max-width:620px){.pjln:has(>:nth-child(5)){max-height:62vh;overflow-y:auto;overscroll-behavior:auto}}
+@media screen and (max-width:620px){.pjln:has(>:nth-child(31)){max-height:62vh;overflow-y:auto;overscroll-behavior:auto}}
 .pjln-z{display:grid;grid-template-columns:minmax(7rem,auto) minmax(0,1fr) auto auto;align-items:center;gap:var(--sp-1) var(--sp-3);padding:var(--sp-2) 0;border-top:1px solid var(--linie-weich,var(--linie));min-width:0}
 .pjln-z:first-child{border-top:0}
 .pjln-nr{font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}

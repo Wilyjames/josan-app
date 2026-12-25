@@ -27,7 +27,7 @@ describe("u-app1-d · P035-1 — « → offen » demande la question et le motif
   const el = jsxElement("button", 'setStatus(a.id,"eingereicht"', { nurKopf: true });
   async function tippen(antwort, st = "genehmigt") {
     const fragen = [], gesetzt = [];
-    const r = await jsxAusfuehren(el, { frage: async (o) => { fragen.push(o); return antwort; }, setStatus: (...x) => gesetzt.push(x), tt: (x) => x, a: { id: "a1", name: "N" }, label: "Urlaub", st, stornoDetails: () => "Tage zurück" });
+    const r = await jsxAusfuehren(el, { frage: async (o) => { fragen.push(o); return antwort; }, setStatus: (...x) => gesetzt.push(x), tt: (x) => x, a: { id: "a1", name: "N" }, label: "Urlaub", st, stornoDetails: () => "Tage zurück", satzVorZurueck: () => "", data: null });
     await r.props.onClick();
     return { fragen, gesetzt };
   }

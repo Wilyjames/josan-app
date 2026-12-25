@@ -14,7 +14,7 @@ import { tt } from "../../../i18n.js";
 import { heuteIso } from "../../../lib/dates.js";
 import { datumDe } from "../../gemeinsam/modulNavigation.js";
 import { useZeitOrdnung } from "../ordnungMerken.js";
-import { arPeriode, periodeVon, periodeVerschieben, zeitLabel } from "../zeitOrdnung.js";
+import { useWechsel } from "../kopfWoche1225.js"; import { arPeriode, periodeVon, periodeVerschieben, zeitLabel } from "../zeitOrdnung.js";
 
 const EINHEITEN = [["tag", "Tag"], ["kw", "Woche"], ["monat", "Monat"]];
 
@@ -51,13 +51,14 @@ function Spalte({ seite, wort, unter, teil, leer }) {
     </section>);
 }
 
-export default function KraftstoffAusgabeRueckgabe({ ar, worteVon = () => ({}), status = null, heute = null }) {
+export default function KraftstoffAusgabeRueckgabe({ kopf = null, ar, worteVon = () => ({}), status = null, heute = null }) {
   const h = heute || heuteIso();
   const [einheit, setEinheitRoh] = useZeitOrdnung("ausgabe-rueckgabe", "kw");
-  const [periode, setPeriode] = useState(() => periodeVon(h, einheit));
+  const tag = (k) => (k && k.andere ? k.montag : h);   // die Woche im Kopf ; diese Woche : heute
+  const [periode, setPeriode] = useState(() => periodeVon(tag(kopf), einheit)); useWechsel(kopf ? kopf.key : "", () => setPeriode(periodeVon(tag(kopf), einheit)));
   const [baustelle, setBaustelle] = useState("");
   const [stand, setStand] = useState("");
-  const setEinheit = (e) => { setEinheitRoh(e); setPeriode(periodeVon(h, e)); };
+  const setEinheit = (e) => { setEinheitRoh(e); setPeriode(periodeVon(tag(kopf), e)); };
   const sicht = useMemo(() => arPeriode(ar, { einheit, periode, baustelle, status: stand }), [ar, einheit, periode, baustelle, stand]);
   const gefiltert = !!(baustelle || stand);
   const worte = worteVon({ baustelle, status: stand });   // sous un filtre, le texte vide ne prétend rien sur la période (ROT #43)
