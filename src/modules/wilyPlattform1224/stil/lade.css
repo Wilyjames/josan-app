@@ -152,6 +152,3 @@
 [data-wpl-lade]:is(html[data-tastatur] *) .wpl-lade-tafel{top:calc(var(--sicht-oben,0px) + .5rem);bottom:calc(var(--tastatur,0px) + .5rem);height:auto;max-height:none}
 @media (max-width:38.75rem){[data-wpl-lade]:is(html[data-tastatur] *) .wpl-lade-tafel{bottom:var(--tastatur,0px)}}
 @media (prefers-reduced-motion:reduce){[data-wpl-lade] .wpl-lade-tafel{animation:none}}
-
-/* « Wirkung dieser Änderung » (Wochenplan) : à côté de la fenêtre de Wily, plus dessus */
-@media (min-width:80rem){html[data-wpl-lade-seite] .pwb.pwb{left:calc(50vw - 5rem);width:min(47.5rem,100vw - 46rem)}}

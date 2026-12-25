@@ -34,9 +34,9 @@ export function zeilenVon(b) {
   return [...karten, ...namen, ...saetze];
 }
 /** Wie viele Spalten : zwei oder drei nur, wenn jede Zeile des Blocks gleich viele Stücke hat ; sonst eine, die Stücke mit « · ». */
-export function spaltenVon(zeilen) {
-  const n = zeilen.length ? zeilen[0].teile.length : 0;
-  return n > 1 && n < 4 && zeilen.every((z) => z.name && z.teile.length === n) ? n : 1;
+export function spaltenVon(alle) {   // ein Satz ohne Namen geht über die ganze Breite und zählt nicht mit
+  const zeilen = alle.filter((z) => z.name && !z.kurz), n = zeilen.length ? zeilen[0].teile.length : 0;
+  return n > 1 && n < 4 && zeilen.every((z) => z.teile.length === n) ? n : 1;
 }
 
 /** Lauter Beträge ? Dann stehen sie untereinander, rechts. */
