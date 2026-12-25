@@ -3,7 +3,7 @@ import { describe, it, expect, beforeAll, afterAll, beforeEach } from "vitest";
 import { voll, KARTE, materialWerkzeuge, TAG, SUED, MI } from "../../../../modules/planspiel1215/host/plan1222/simkern/__tests__/_woche.js";
 import { _readFromFuerBank } from "../../../../data/backendFlag.js"; import { v2WerkzeugeSetzen, _werkzeugeLeeren } from "../../../../modules/v2/anschluss/werkzeugTor.js"; import { fahrzeugNutzungssperre } from "../../../../modules/fuhrpark/logic.js";
 import { _workerFabrik } from "../../../../modules/zwillingFolgen/rechnen.js"; import { ersatzWege, wegeTun, wegeZurueck, kommendeSchichten, schichtenVon, doppeltWege, keineSchichtSatz } from "../../../../modules/zwillingFolgen/ersatzLoesen.js";
-import { LOESUNGEN, ersatzWissenSetzen } from "../u-ersatz.js"; import { knoepfeFuer } from "../register.js"; import { loesungFehler } from "../vertrag.js";
+import { LOESUNGEN, ersatzGrund, ersatzWissenSetzen } from "../u-ersatz.js"; import { knoepfeFuer } from "../register.js"; import { loesungFehler } from "../vertrag.js";
 const JETZT = Date.parse("2026-12-21T08:00:00Z"), EL = { drole: "einsatzleiter", name: "Test", jetzt: new Date(JETZT) }, ohne = async () => ({}), nein = (...n) => async (S) => Object.fromEntries(S.map((s) => [s.id, s.leute.filter((p) => n.includes(p.name))]));
 let z; beforeAll(() => { _readFromFuerBank(KARTE); v2WerkzeugeSetzen({ fahrzeugNutzungssperre, ...materialWerkzeuge }); z = _workerFabrik(null); }); afterAll(() => { _readFromFuerBank({}); _werkzeugeLeeren(); z(); }); beforeEach(() => ersatzWissenSetzen("", null));
 const leer = (st, b, name) => { for (const p of st.weeks[0].blocks[b].pers) for (const c of p.perDay) if (c && c.gemeldet === name) { c.gemeldet = ""; c.maId = ""; } return st; };
@@ -31,6 +31,11 @@ describe("die Schicht von heute hat schon begonnen", () => {
     expect((await g("08:00-18:00", { id: "signal:x", name: "etwas" })).grund).toBe("Dieser Eintrag ist keine kommende Schicht im Plan.");
     expect(keineSchichtSatz({ id: "schicht:1-1" }, w, um, { heute: MI })).toBe("Dieser Eintrag ist keine kommende Schicht im Plan.");
   });
+});
+it("der Grund steht vor dem Druck da : einer für alle, sonst keiner ; ein Eintrag, der keine Schicht ist, sagt nichts", () => {
+  const L1 = "Die Schicht Süd läuft schon seit 08:00. Ein Ersatz dafür ist hier nicht gerechnet.", D2 = { id: "schicht:2-3" }, g = (ursache, a, b) => { ersatzWissenSetzen("", null); ersatzWissenSetzen(ursache, { [D.id]: { wege: [], grund: a }, ...(b === undefined ? {} : { [D2.id]: { wege: [], grund: b } }) }); return ersatzGrund(ursache, b === undefined ? [D] : [D, D2]); };
+  expect(g("person", L1)).toBe(L1); expect(g("anders", L1)).toBe(L1); expect(g("person", "Dafür ist gerade niemand frei.", "Dafür ist gerade niemand frei.")).toBe("Dafür ist gerade niemand frei."); expect(g("person", L1, "Dafür ist gerade niemand frei.")).toBe("");
+  expect(g("person", "Hier fehlt niemand mehr.")).toBe("Hier fehlt niemand mehr."); expect(g("offen", "Hier fehlt niemand mehr.")).toBe(""); expect(g("person", "Dieser Eintrag ist keine kommende Schicht im Plan.")).toBe(""); expect(ersatzGrund("person", [])).toBe("");
 });
 describe("die Wege", () => {
   it("Posten leer : die beste Person mit Namen, andere daneben ; der Plan der App bleibt unberührt", async () => {
