@@ -340,8 +340,8 @@ export default function QmUebersicht({ welt = null, profil = "qm", onGehZu = nul
           ? <div className="qmu-summe" data-anker="qm.summe">
             <span className="qmu-z" data-anker="qm.summe.offen">{zahlOderStrich(lage.offen)}</span>
             <span>{tt("offen")}</span>
-            {lage.stumm ? <><span className="qmu-z qmu-z-stumm" data-anker="qm.summe.stumm">{lage.stumm}</span>
-            <span>{tt("Quellen nicht gelesen")}</span></> : null}
+            <span className="qmu-z qmu-z-stumm" data-anker="qm.summe.stumm">{lage.stumm}</span>
+            <span>{tt("Quellen nicht gelesen")}</span>
           </div>
           : null}
       </header>{risiko}{/* Z1 F5b (13.12) : Kontrollen nach Risiko (AUS : rien) */}
