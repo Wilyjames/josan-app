@@ -116,6 +116,12 @@ describe("die knappe Form am Telefon : ein Satz vor dem Knopf", () => {
     expect(ersterSatz("Es fehlen 15 Std. Fahrt am 25.12. Bitte prüfen")).toEqual(["Es fehlen 15 Std. Fahrt am 25.12. Bitte prüfen", ""]); expect(ersterSatz(null)).toEqual(["", ""]);
   });
 });
+describe("gestern gelöst, heute wieder offen", () => {
+  it("die Sache steht ganz vorn und zählt mit, auch mit einem Tag der nächsten Woche ; die eines anderen nicht ; nichts zurück : dieselbe Liste", () => {
+    const l = liste([e("a", { schwere: "rot" }), e("b", { was: "Sache b", tag: "2026-12-30" }), e("c", { meins: false })]), f = (wieder) => wocheFertig(l, { jetzt: JETZT, loesen, wieder });
+    expect(f(null)).toEqual(f(() => false)); const w = f((x) => x.id !== "a"); expect(w.schritte[0].eintrag.id).toBe("b"); expect(w.schritte).toHaveLength(f(null).schritte.length + 1); expect(w.schritte.some((x) => x.eintrag.id === "c")).toBe(false); expect(w.danach.some((x) => x.eintrag.id === "b")).toBe(false);
+  });
+});
 describe("im Browser gedrückt", () => {
   const titel = () => page.locator("h2").innerText(), offen = () => page.locator('[data-stand="auf"] strong').innerText(), druck = (n) => page.getByRole("button", { name: n, exact: true }).click(), zeig = (l, m) => page.evaluate(([a, b]) => { window.__liste(a, b); return new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => r()))); }, [l, m]);
   it("ein Druck, der nächste Schritt geht von selbst auf ; das Ergebnis bleibt, auch wenn die Liste neu kommt ; Rückgängig öffnet ihn wieder", async () => {
