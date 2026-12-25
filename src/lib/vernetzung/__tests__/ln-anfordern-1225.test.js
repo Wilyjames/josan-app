@@ -25,6 +25,7 @@ const G = vi.hoisted(() => ({ gesendet: [], weg: [], woche: null, faellt: null }
 vi.mock("../../../supabase.js", () => ({ supabase: { rpc: async () => ({ data: null, error: { code: "PGRST202", message: "weg" }, status: 404 }), auth: { onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }) } } }));
 vi.mock("../../../modules/notifications/repository.js", () => ({ notificationsRepository: { sende: async (n) => { G.gesendet.push(n); return n; }, zurueckziehen: async (id) => { G.weg.push(id); return { entfernt: 1 }; }, zurueckziehenAlle: async (l) => { G.weg.push(...l); return { entfernt: l.length }; } } }));
 vi.mock("../../../data/repositories/planung.js", async (o) => ({ ...(await o()), planungRepository: { listWeeks: async () => ["14.12-20.12.26", "21.12-27.12.26"] }, wochenLesen: async () => [G.woche] }));
+vi.mock("../../dokument/listenLeser.js", async (o) => ({ ...(await o()), dokumenteListeAbfrage: () => ({ queryFn: async () => G.dokumente }) }));
 vi.mock("../../lohnsaetze.js", async (o) => ({ ...(await o()), stammdatenLesen: async () => ({ mitarbeiter: [{ id: "m1", name: "Probe Eins" }, { id: "m2", name: "Probe Zwei" }] }) }));
 
 const M = new Map(), TAG = "14.12-20.12.26", GESTE = "ln.ln.anfordern.lnAnfordern";
@@ -37,7 +38,7 @@ const stufe = (n) => autopilotStufenSetzen({ ln: n, plan: 4 });
 const passage = async (S) => { await wirkungLaden(); return vernetzungLauf(S); };
 const nachweisDa = () => M.set("state:ln", { [lnKey(TAG, 0, 0)]: { st: "akzeptiert", fileId: "f1", fname: "ln.pdf" }, [lnKey(TAG, 0, 1)]: { st: "akzeptiert", fileId: "f1", fname: "ln.pdf" } });
 beforeEach(() => {
-  vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-12-17T09:00:00Z") }); G.gesendet = []; G.weg = []; G.woche = wocheMit([0, 1]); G.faellt = null; M.clear(); M.set("state:ln", {});
+  vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-12-17T09:00:00Z") }); G.gesendet = []; G.weg = []; G.woche = wocheMit([0, 1]); G.faellt = null; G.dokumente = []; M.clear(); M.set("state:ln", {});
   vi.spyOn(store, "sGet").mockImplementation(async (k, fb) => { if (G.faellt === k) { lesungGefallenMerken(); return fb; } return M.has(k) ? structuredClone(M.get(k)) : fb; }); vi.spyOn(store, "sSet").mockImplementation(async (k, v) => { M.set(k, structuredClone(v)); return true; });
   setzen(LN_ANFORDERN_SCHALTER); schalterLeserSetzen(() => karte); const f = (k) => karte[k] === "an"; vernetzungLeserKarteSetzen(f); wirkungKarteSetzen(f);
   autopilotLeserSetzen((k) => ["zwilling:autopilot_1214", "autopilot:ln_1214", "autopilot:plan_1214"].includes(k)); stufe(4); setVerlaufAkteur({ name: "Probe Büro", drole: "lnb" }); _bancLaufLeeren(); _bancGestenLeeren(); _bancPlafondsLeeren();
@@ -70,6 +71,11 @@ describe("Der Fund « Nachweis fehlt »", () => {
     const S = server(); await passage(S); const { key } = S.alle()[0].entwurf; for (const status of ["offen", "erledigt"]) { M.set("state:lnanfragen", [{ id: "q", key, status }]); expect(await leer(), status).toBe(true); } M.delete("state:lnanfragen");
     G.woche = wocheMit([0, 3]); expect(await leer()).toBe(true);   // Donnerstag 07-15 Uhr, es ist 10 Uhr
     G.woche = wocheMit([0, 1]); vi.setSystemTime(new Date("2026-12-22T09:00:00Z")); expect(await leer()).toBe(false); vi.setSystemTime(new Date("2026-12-23T09:00:00Z")); expect(await leer()).toBe(true);
+  });
+  it("zurückgegeben (ganz oder an einem Tag), oder die Ablage nicht gelesen : niemand wird von selbst gefragt, eine Person entscheidet", async () => {
+    const leer = async () => { const S = server(); await passage(S); return S.alle().length === 0; }, weg = { st: "abgelehnt", motiv: "Unterschrift fehlt", fileId: "f1", fname: "ln.pdf" };
+    M.set("state:ln", { [lnKey(TAG, 0, 0)]: weg }); expect(await leer()).toBe(true); M.set("state:ln", { [lnKey(TAG, 0, 0)]: weg, [lnKey(TAG, 0, 1)]: weg }); expect(await leer()).toBe(true);
+    M.set("state:ln", {}); G.dokumente = null; expect(await leer()).toBe(true); G.dokumente = []; expect(await leer()).toBe(false);
   });
   it("in der Frist kam der Nachweis, oder jemand hat selbst gefragt : nichts geht hinaus, der Server wird gefragt, den Auftrag zu schließen", async () => {
     for (const tu of [nachweisDa, (S) => M.set("state:lnanfragen", [{ id: "q", key: S.alle()[0].entwurf.key, status: "offen", mahnungen: 0, empfaenger: [{ id: "m1" }] }])]) {
