@@ -1,6 +1,24 @@
 # Les dix essais du dossier (Z4, 25.12.2026)
 
-Banc : `scripts/dossier-1225/zehn.mjs`, branche `c4/dossier-zehn-1225` @ 9fb7a0077a6007954ac074ec21180270cb67712e. Il appuie sur les vrais boutons de l'app montée (monde inventé) et relit la base.
+Banc : `scripts/dossier-1225/zehn.mjs`, branche `c4/dossier-zehn-1225` @ 82d029fa6094225838b23991eb1d073e04b62db0. Il appuie sur les vrais boutons de l'app montée (monde inventé) et relit la base.
+
+## Huitième passage, 25.12., 11:00 à 12:05 (train 49, 3d528ae4ef4)
+
+**Neuf essais sur dix sont verts dans le train, à 1440 et à 390 : 1 à 9. Le dixième est vert avec le lot cfab7fdaae2 (c4/dossier-wieder-1225), à poser.**
+
+| N° | Essai | Résultat | Ce qui a changé |
+|---|---|---|---|
+| 5 | Zwei Gründe, ein Dienst | 8/8 | l'app donnait déjà la bonne réponse. Le banc demandait un véhicule pour une Schicht où personne n'en a ; il a maintenant une personne avec un véhicule à l'atelier |
+| 9 | Bett oder Fahrt bricht ab | 10/10 | vert aussi à l'heure réelle, un vendredi à 11 h (réparation 721feaa2d67) |
+| 10 | Nachgelesen am Tag danach | 6/6 avec cfab7fdaae2 | « geprüft » le lendemain était déjà là, dans « Mein digitaler Zwilling » : le banc regardait dans Wily. « Wieder offen » manquait vraiment chez la Geschäftsführung : réparé |
+
+12:10, les têtes de SMART-2 (47be9a4922e), SMART-3 (7eb391649f5) et le lot cfab7fdaae2 réunis sur le train 49 (a87dadf112c) : 5 et 10 rejoués, 8/8 et 6/6, à 1440 et 390. « Danach fehlen noch 2 Personen. » et « Wieder offen: war gestern um 12:05 gelöst. » se lisent bien.
+
+Pas dans Wily : la page Smart ne montre ni « gestern gelöst » ni « wieder offen » pour cette Schicht. Le banc le note, sans le compter.
+
+Carte de clés : `compte4/passation-coord2/listes/cles.tsv` (24.12.). Avec CLES-AVANT-1222-CORRIGE ou CLES-PROD-1330, c'est l'ancienne page qui s'ouvre, et « Mein Überblick » ne nomme pas la Baustelle.
+
+Le banc demande un jour du lundi au vendredi (`welt-faelle.mjs`) : samedi et dimanche il ne démarre pas.
 
 ## Septième passage, 25.12., 09:05 à 09:35 (app 1c4b71ae659, page 1a394463c241 ; le lot bf7d538a6c9 est dedans)
 

@@ -260,3 +260,14 @@ Lot `aad327a88ce` (`c4/ma-buero-worte-1224`, contient zug41-stand-2326).
 - Je garde le lecteur livré : il lit mieux que les deux voies, avec 24 fois moins de poids. La cible 85 % / 95 % n'est pas atteinte.
 - Des 109 phrases ratées par b47e6cccab9 chez Z0 : 27 refus honnêtes (la fonction manque), 22 avec deux demandes, environ 40 déjà bien lues mais perdues ensuite (compté à l'œil par moi), le reste est mal lu.
 - Ces 109 phrases ont servi à comprendre : elles ne comptent plus comme examen pour la suite.
+
+## 25.12. 12:09 — a1a5117d5c1 : après la lecture
+- Trouvé en suivant 105 phrases dans l'app : quand Wily nettoyait lui-même la phrase, mon contrôle ne passait plus. Corrigé, avec les redressements notés dans FILE-LOTS.
+- 485 phrases de S2, jamais apprises : 81 % en premier, 94 % dans les trois premières. Un accent souabe simulé coûte moins de 2 points : le dialecte n'est pas le gros problème.
+- 309 phrases jamais apprises jouées dans l'app, avant et après : 8 réponses changent, 3 en mieux, aucune carte fausse de plus.
+- Reste (pas compté) : des cartes que Wily ne sait pas remplir depuis la phrase (nuits de pension, échange de lits, chantier d'un ticket), « Das kann ich noch nicht » dit trop vaguement.
+
+## 25.12. 12:27 — d3e046681f1
+- Trois boutons au plus quand la lecture est probable mais pas sûre (demande de COORD).
+- Cartes signalées par Z0 : « haus übungsblick hat jetzt fünf betten » donne la carte Bettenzahl 4 → 5 ; « lieferung is da … » ne propose plus de refuser la commande ; « dario hört auf ende januar » ouvre toujours « Person entfernen » avec la date 31.01.2027 : cette carte vient des règles, pas du lecteur.
+- Les fonctions qui manquent sont chez SMART-4 et S2 (FONCTIONS-MANQUANTES-27-1225.md) : je n'y touche pas.

@@ -9,7 +9,7 @@ Pièces : `FolgenTor` (avant un geste que le moteur calcule), `ZwillingHier` (un
 | Anträge | Urlaub genehmigen | oui | Genehmigen und Ersatz übernehmen, retour | oui | FINI (390 clair, 1440 sombre, 25.12.) |
 | Anträge | Urlaub genehmigen sans Ersatz | oui | la question part à l'Einsatzleitung | oui | FINI (390) |
 | Anträge | Krankmeldung bestätigen | oui | Genehmigen und Ersatz übernehmen | oui | EXISTE |
-| Anträge | Urlaub ou Krank le jour même, Schicht déjà commencée | oui : « Die Schicht von heute hat schon begonnen … » | non : le moteur ne calcule que les Schichten à venir | non | Phrase FINIE (1cd8f02b94c, 390 clair, 1440 sombre) ; MANQUE l'Ersatz pour une Schicht en cours |
+| Anträge | Urlaub ou Krank le jour même, Schicht déjà commencée | oui : « Die Schicht von heute hat schon begonnen … » | non : le moteur ne calcule que les Schichten à venir | non | Phrase FINIE (1cd8f02b94c, 390 clair, 1440 sombre) ; Schicht en cours : l'app dit qui est libre jusqu'à la fin et pose une Aufgabe pour aujourd'hui (lot 49, joué 1440 et 390, plan inchangé en base). Pas de deuxième Kasten : la première personne garderait la Schicht entière, le reste compterait deux fois |
 | Anträge | Ablehnen (Urlaub, Krank) | oui, dans la question : « … bleibt im Plan: Sa 26.12. … » | rien à régler | non | FINI (abd51396e95, chefin, 390 clair, 1440 sombre) |
 | Anträge | Schichttausch genehmigen | oui | tauschen, lit et voiture suivent, retour | oui | EXISTE |
 | Anträge | Entscheidung zurücknehmen, stornieren | oui, dans la question : où la personne reste au plan, qui continue à la remplacer | non : retirer l'Ersatz reste un geste à part | non | FINI (abd51396e95, chefin, 390 clair, 1440 sombre) |
@@ -18,8 +18,8 @@ Pièces : `FolgenTor` (avant un geste que le moteur calcule), `ZwillingHier` (un
 | Wochenplan | Person entfernen, Schicht leeren, Uhrzeit | oui, dans le bandeau juste après le geste, avec « Rückgängig » | oui | oui | EXISTE |
 | Wochenplan | Schicht stornieren | oui, sur demande (« Was löst eine Absage aus? ») | non : l'équipe est encore prise | oui | EXISTE |
 | Wochenplan | Person kopieren, zwei Orte | oui | oui | oui | EXISTE |
-| Wochenplan | + Mitarbeiter | l'aperçu d'avant (ImpaktVorschau) seulement | non | non | MANQUE |
-| Wochenplan | Plan senden | l'aperçu d'avant seulement | non | non | MANQUE |
+| Wochenplan | + Mitarbeiter | oui : « 1 Stelle ohne Person: 100 SI. » dès que la place a sa fonction | oui : la meilleure personne nommée, un appui l'inscrit, « Rückgängig » | oui | FINI (c13190e97ce, einsatzleiter, 1440 clair et sombre, 390 clair et sombre, base relue) ; pas joué : les autres profils |
+| Wochenplan | Plan senden | oui : « Beim Senden: 15 Personen bekommen den Plan … » dans la carte du meilleur plan | oui : « Übernehmen » ; semaine en cours seulement | non | EXISTE depuis le lot 7 (la ligne « MANQUE » était fausse), carte et phrase relues à 1440 et 390, « Übernehmen » pas rejoué ; clé planung:bester_plan_vor_senden_1224. MANQUE : la meilleure solution pour une autre semaine |
 | Planungsassistent | Zu tun : un jour ouvert (offene Posten, Konflikte) | oui | tout le jour en un appui, noms, délai, retour | oui | FINI (cba12cf51a4, einsatzleiter, 390 clair avec 2 Schichten, 1440 sombre avec 1, base relue) |
 | Bestätigungen | Ganze Woche abgelehnt | oui | Ablehnen und Ersatz übernehmen | oui | EXISTE |
 | Bestätigungen | eine Schicht abgelehnt | oui | la personne nommée « einsetzen », retour | oui | FINI (8e2d706dd38, einsatzleiter, 390 clair, 1440 sombre, base relue) |
@@ -29,7 +29,7 @@ Pièces : `FolgenTor` (avant un geste que le moteur calcule), `ZwillingHier` (un
 | Präsenz | Person fehlt | oui | Ersatz einsetzen | oui | EXISTE |
 | Präsenz | Kontrolle abschließen, wieder öffnen | oui : la question de l'écran dit déjà tout (Lohn, Sperre) ; relu dans le code, la ligne d'avant était fausse | rien à régler | non | EXISTE |
 | LN | Tage ohne LN | oui | relancer la personne, retour | oui | FINI (1cd8f02b94c, 390 clair, 1440 sombre) |
-| LN | prüfen, ablehnen, Pflicht quittieren | non | dans Smart et la ville seulement | non | **MANQUE** dans l'écran |
+| LN | prüfen, ablehnen, Pflicht quittieren | oui : les dialogues le disaient déjà en partie ; avant le « Ja », ce qui reste ouvert pour la Baustelle | Akzeptieren, Ablehnen, « Im Zwilling ansehen » à la ligne ; retour avec un motif | dialogues et ville relus, base pas relue | EXISTE et complété (lot 50, lnb, 1440 clair, 390 sombre) ; quittieren disait déjà ses suites, pas rejoué |
 
 Aussi demandé : après « einsetzen », la Machbarkeit disait « Bereit » sans Zusage. Corrigé dans le calcul : « Mit Bedingung, … muss noch zusagen ». Essais verts, pas encore rejoué dans la ville.
 
