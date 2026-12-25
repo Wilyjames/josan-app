@@ -62,3 +62,16 @@ export function ichStattDu(satz) {
 }
 /** Dieselbe Nachricht, in der App der Mitarbeiter gelesen. « dazu » bleibt leer : hier wird niemand aus dem Verlauf geraten. */
 export function satzFuerMich(q) { const a = satzAusNachricht({ ...q, von: "", woerter: null, vorher: [] }); return a && { satz: ichStattDu(a.satz) || a.satz, dazu: [] }; }
+
+/** Wilys Antwort geht an die Person selbst : « Enno Sandmark ist am Montag in … » wird « Du bist am Montag in … ». Was sich nicht sicher drehen lässt, behält den Namen. */
+const ZWEITE = { ist: "bist", war: "warst", hat: "hast", fährt: "fährst", arbeitet: "arbeitest", wohnt: "wohnst", schläft: "schläfst", kommt: "kommst" };
+export function duStattName(satz, name) {
+  const t = String(satz || ""), n = txt(name); if (!n || !t.includes(n)) return t; const N = wort(n), V = Object.keys(ZWEITE).join("|");
+  const s = t.replace(new RegExp(`(^|: )${N} (${V})${RAND}`, "gu"), (g, v, verb) => `${v}Du ${ZWEITE[verb]}`).replace(new RegExp(` für ${N}${RAND}`, "gu"), " für dich").replace(new RegExp(`, ${N}: `, "gu"), ": ").replace(new RegExp(`: ${N}, `, "gu"), ": ");
+  return s.includes(n) || (s.includes("Du ") && new RegExp(` und (?:${V})${RAND}`, "u").test(s)) ? t : s;   // « … und hat frei » : das zweite Verb bliebe stehen
+}
+/** « Jaro fährt um 06:00 Uhr mit Ida nach … », an Jaro : wer fährt, bleibt ungenannt. Nur diese eine Stelle, nur in seinem eigenen Satz. */
+export function ohneFahrer(satz, name, personen) {
+  const t = String(satz || ""), n = txt(name), i = n ? t.indexOf(`${n} fährt `) : -1; if (i < 0) return t;
+  const wer = L(personen).filter((p) => txt(p) && txt(p) !== n && t.includes(` mit ${txt(p)} nach `, i)); return wer.length === 1 ? t.replace(` mit ${txt(wer[0])} nach `, " mit jemandem aus dem Team nach ") : t;
+}

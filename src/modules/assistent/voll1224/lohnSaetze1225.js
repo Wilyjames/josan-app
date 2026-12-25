@@ -1,6 +1,6 @@
 // JOSAN · LOHN, ZEITEN UND VORSCHUSS FREI GESAGT (A6, 25.12.2026 ; Auftrag des Chefs, WILY-ALLE-AUFTRAEGE-1225). « joris 3 stunden aufs zeitkonto, nachtrag » wird zu dem Satz, den die Karte schon kennt.
 // Hier entsteht nur der Satz : Recht, Karte, « Ja » und Rückgängig bleiben beim Auftrag. Fehlt etwas (wer, wann, wie viel), fragt die Karte danach. Mundart, Tippfehler und Zahlen in Worten liest lohnWorte1225.js. PUR.
-import { txt, klein, maVon, kwIm, orteImSatz } from "../handelnBueroHilfe.js"; import { genannte } from "./kartenWache.js"; import { grundIm, tagVergangen, zahlText } from "./geldZeitWorte.js"; import { berlinTag, berlinTagPlus, anzeigeTag, isoWeek } from "../../../lib/dates.js"; import { lohnDeutsch } from "./lohnWorte1225.js"; import { klarSchon } from "./klarSatz1225.js"; import { LOHN_MEHR, amtSatz, lohnFrage } from "./lohnMehr1225.js";
+import { txt, klein, maVon, kwIm, orteImSatz, alsMuster } from "../handelnBueroHilfe.js"; import { genannte } from "./kartenWache.js"; import { grundIm, tagVergangen, zahlText } from "./geldZeitWorte.js"; import { berlinTag, berlinTagPlus, anzeigeTag, isoWeek } from "../../../lib/dates.js"; import { lohnDeutsch } from "./lohnWorte1225.js"; import { klarSchon } from "./klarSatz1225.js"; import { LOHN_MEHR, amtSatz, lohnFrage } from "./lohnMehr1225.js";
 
 const MONAT = ["januar", "februar", "märz", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "dezember"], gross = (x) => (x ? x[0].toUpperCase() + x.slice(1) : "");
 const hat = (s, w) => new RegExp(`(?:^|[^\\p{L}])(?:${w})(?![\\p{L}])`, "iu").test(s);
@@ -168,6 +168,9 @@ export function lohnSatz(q, { welt = null, kontext = null, jetzt = new Date() } 
   if (drole === "kraftstoff") { const x = REGELN[2](d); return x && klein(x) !== klein(roh) ? x : null; }
   for (const r of [...LOHN_MEHR, ...REGELN]) { const x = r(d); if (x) return typeof x === "object" ? x : klein(x) === klein(roh) ? null : x; } return null;
 }
+const BEFEHL = /(?:^|\s)(?:trag|buch|gib|nimm|mach|schreib|rechne?|zieh|lösch|markier|änder|stell|zahl|schmeiß|hol|schick|heb|lehn|korrigier|notier|bereit|genehmig|kürz|verwirf|öffne|schließ)e?(?!\p{L})/iu;
+/** Ein ganzer Auftrag aus Lohn und Zeiten, während eine Karte noch etwas fragt : er wird nie die Antwort darauf. */
+export const ganzerLohnSatz = (q, { welt = null } = {}) => { const s = txt(q); return s.split(/\s+/u).length > 5 && BEFEHL.test(s) && !!lohnSatz(s, { welt, kontext: { drole: "lohn" } }); };
 /** « Testdorf », « Modellingen » : das erste Wort einer Baustelle, wenn nur eine so heißt. */
 function ortKurz(s, welt) { const l = [...new Set(((welt && welt.data && welt.data.weeks) || []).flatMap((w) => (w.blocks || []).flatMap((b) => b.titles || [])).map(txt).filter(Boolean))], x = klein(s), t = l.filter((o) => { const e = klein(o).split(" ")[0]; return e.length > 5 && x.includes(e); }); return t.length === 1 ? t[0] : null; }
 /** « … am 21. löschen, und die vom 22. auch » : zwei Tage, zweimal derselbe Auftrag. */
@@ -182,6 +185,6 @@ function lohnUnd(roh, a, b, o) {
 /** « … von Bruno auf 18 ab Januar, und den von Enno auch » : zwei Personen, zweimal derselbe Auftrag. → [{ satz, zeigt }, …] oder null */
 export function lohnZwei(q, o = {}) {
   const roh = txt(q).replace(/[\s.!]+$/u, ""), leute = maVon(o.welt), G = genannte(lohnDeutsch(roh, leute.map((m) => txt(m && m.name).split(" ")[0])), leute); if (G.length === 1) return lohnTage(roh, o); if (G.length !== 2 || G.some((x) => x.length !== 1)) return null; const [a, b] = G.map((x) => txt(x[0].name || x[0])), vb = b.split(" ")[0];
-  const m = new RegExp(`^(.+?)(?:\\s*,)?\\s+und\\s+(?:(?:bei|für|an|auch|den|die|das|der|dem|beim|zum)\\s+){0,2}(?:von\\s+|vom\\s+)?${vb}\\p{L}{0,2}(?:\\s+(?:${b.split(" ").slice(1).join(" ")}))?(?:\\s+(?:auch|genauso|ebenso|ebenfalls|dieselbe|dasselbe|gleich|mit|gleich\\s+mit|gleich\\s+auch|noch))*(?:\\s+\\d+)?(?:\\s*,.*)?$`, "iu").exec(roh); if (!m || !/auch|genauso|ebenso|ebenfalls|dieselbe|dasselbe|gleich\s+mit/iu.test(roh.slice(m[1].length))) return lohnUnd(roh, a, b, o);
+  const m = new RegExp(`^(.+?)(?:\\s*,)?\\s+und\\s+(?:(?:bei|für|an|auch|den|die|das|der|dem|beim|zum)\\s+){0,2}(?:von\\s+|vom\\s+)?${alsMuster(vb)}\\p{L}{0,2}(?:\\s+(?:${alsMuster(b.split(" ").slice(1).join(" "))}))?(?:\\s+(?:auch|genauso|ebenso|ebenfalls|dieselbe|dasselbe|gleich|mit|gleich\\s+mit|gleich\\s+auch|noch))*(?:\\s+\\d+)?(?:\\s*,.*)?$`, "iu").exec(roh); if (!m || !/auch|genauso|ebenso|ebenfalls|dieselbe|dasselbe|gleich\s+mit/iu.test(roh.slice(m[1].length))) return lohnUnd(roh, a, b, o);
   const x = lohnSatz(m[1], o); if (typeof x !== "string" && x !== null) return null; const eins = x || m[1]; if (!eins.includes(a) || (!x && !(o.ordre && o.ordre(eins)))) return null; return [{ satz: eins, zeigt: roh }, { satz: eins.split(a).join(b), zeigt: eins.split(a).join(b) }];
 }

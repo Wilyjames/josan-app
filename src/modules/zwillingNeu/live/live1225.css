@@ -5,15 +5,19 @@
 .zlv h3 i{flex:none;width:.5625rem;height:.5625rem;border-radius:50%;background:var(--zn-leise)}
 .zlv[data-stand=jetzt] h3 i{background:var(--zn-mint);animation:zlv-puls 2s ease-out infinite}
 .zlv[data-stand=ungelesen] h3 i{background:var(--zn-rot)}
+.zlv header{flex-wrap:wrap}
+.zlv-lage{margin:0;font-size:var(--fs-sm);color:var(--zn-leise);font-variant-numeric:tabular-nums}.zlv-lage b{color:var(--zn-tinte);font-weight:620}
+.zlv-lauf{display:grid;gap:.5rem;min-width:0}.zlv-tempo{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .875rem}.zlv-tempo>span{display:flex;gap:.375rem}.zlv-tempo [aria-pressed=true]{border-color:var(--zn-knopf);background:var(--zn-kasten)}
 .zlv-uhr{flex:1;min-width:0;font-size:var(--fs-sm);color:var(--zn-leise);font-variant-numeric:tabular-nums}
 .zlv-knopf{min-height:2.75rem;padding:.375rem .875rem;border:1px solid var(--zn-linie);border-radius:.5625rem;background:var(--zn-flaeche);color:var(--zn-tinte);font:inherit;font-size:var(--fs-sm);font-weight:600;white-space:nowrap;cursor:pointer}
 .zlv-knopf:hover{background:var(--zn-kasten)}
 .zlv-knopf[data-art=voll]{border-color:var(--zn-knopf);background:var(--zn-knopf);color:var(--zn-knopf-tinte)}
 .zlv ol{margin:0;padding:0;list-style:none;min-width:0}
 .zlv-zeile{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 .75rem;align-items:center;min-width:0;border-top:1px solid var(--zn-linie);animation:zlv-neu .5s ease-out}
-.zlv-text{display:grid;grid-template-columns:4.75rem minmax(0,1fr);gap:.75rem;width:100%;min-width:0;min-height:3.25rem;margin:0;padding:.625rem 0;border:0;background:none;color:inherit;font:inherit;text-align:start;cursor:pointer}
+.zlv-text{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:.75rem;width:100%;min-width:0;min-height:3.25rem;margin:0;padding:.625rem 0;border:0;background:none;color:inherit;font:inherit;text-align:start;cursor:pointer}
 .zlv-text time{padding-top:.0625rem;font-size:var(--fs-sm);font-weight:560;color:var(--zn-leise);font-variant-numeric:tabular-nums}
 .zlv-text>span{display:flex;flex-direction:column;gap:.125rem;min-width:0;line-height:1.35;overflow-wrap:anywhere}
+.zlv-text time small{display:block;font-weight:400}.zlv ol[data-vorschau] .zlv-text{opacity:.72}
 .zlv-text strong{font-weight:620}.zlv-text em{margin-inline-start:.5rem;padding:.0625rem .4375rem;border-radius:1rem;background:var(--zn-kasten);color:var(--zn-leise);font-size:var(--fs-sm);font-style:normal;font-weight:600}
 .zlv-sache,.zlv-wandel{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:var(--fs-sm)}
 .zlv-text[aria-expanded=true] :is(.zlv-sache,.zlv-wandel){display:block}
@@ -42,7 +46,7 @@
 .zlv-leer{margin:0;font-size:var(--fs-sm);color:var(--zn-leise)}
 .zlv footer{display:flex;flex-wrap:wrap;gap:.5rem}
 .zlv :is(button,input):focus-visible{outline:.1875rem solid var(--zn-blau);outline-offset:.125rem}
-@container zlv (max-width:34rem){.zlv-filter{grid-template-columns:repeat(2,minmax(0,1fr))}.zlv-text{grid-template-columns:minmax(0,1fr);gap:.125rem}.zlv-mehr dl>div{grid-template-columns:minmax(0,6rem) minmax(0,1fr);gap:.75rem}
+@container zlv (max-width:34rem){.zlv-uhr{flex:1 0 auto}.zlv header [data-geste=live-fuenf]{flex:1 1 auto}.zlv-filter{grid-template-columns:repeat(2,minmax(0,1fr))}.zlv-text{grid-template-columns:minmax(0,1fr);gap:.125rem}.zlv-text time small{display:inline;margin-inline-start:.5rem}.zlv-mehr dl>div{grid-template-columns:minmax(0,6rem) minmax(0,1fr);gap:.75rem}
 /* MA-TELEFON 25.12 : les rayons de la maison (carte 16, bouton 10), le bouton en haut de sa ligne, le détail en deux colonnes */
 .zlv-knopf,.zlv-wahl .datum-feld{border-radius:.625rem}.zlv-zeile>.zlv-knopf{align-self:start;margin-top:.625rem}.zlv-zeit .zlv-knopf{flex:none}}
 @media (max-width:40rem){.zlv{padding:1rem;border-radius:1rem}}

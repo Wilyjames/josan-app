@@ -41,7 +41,7 @@ export function standUrlaub(x) {
 export function psaBestand(x) {
   const m = /bestand (\S+)(?: groesse (\S+))?/.exec(txt(x.f.text)); if (!m) return null; const stamm = m[1].toLowerCase().replace(/(?:e?n|e|s)$/, ""), gr = m[2] || "", A = liste(x.q.verwaltung.psaArtikel).filter(lebt);
   if (!A.length) return leerImFeld("Bei der Schutzausrüstung ist noch kein Artikel angelegt.", PSA);
-  const l = A.filter((a) => txt(a.name).toLowerCase().includes(stamm)), genau = gr ? l.filter((a) => new RegExp(`(^|[^a-z0-9])${gr}([^a-z0-9]|$)`, "i").test(`${txt(a.groesse)} ${txt(a.name)}`)) : l, Was = `${m[1]}${gr ? ` in ${gr}` : ""}`;
+  const l = A.filter((a) => txt(a.name).toLowerCase().includes(stamm)), genau = gr ? l.filter((a) => new RegExp(`(^|[^a-z0-9])${gr.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^a-z0-9]|$)`, "i").test(`${txt(a.groesse)} ${txt(a.name)}`)) : l, Was = `${m[1]}${gr ? ` in ${gr}` : ""}`;
   if (!l.length) return satz(`„${m[1]}“ ist bei der Schutzausrüstung nicht als Artikel angelegt.`, [], { ziel: PSA }); const da = genau.length ? genau : l, summe = da.reduce((n, a) => n + (+a.bestand || 0), 0);
   return satz(genau.length ? `${Was}: ${summe ? `${zahl(summe)} Stück sind da` : "nichts ist da"}.` : `Eine Größe ${gr} ist bei „${m[1]}“ nicht eingetragen.`, da.map((a) => ({ text: `${txt(a.name)}${txt(a.groesse) ? `, ${txt(a.groesse)}` : ""}: ${zahl(+a.bestand || 0)} Stück${a.mindest != null && a.mindest !== "" && (+a.bestand || 0) < +a.mindest ? `, unter dem Mindestbestand von ${zahl(+a.mindest)}` : ""}`, ziel: PSA })), { ziel: PSA, max: 12 });
 }
