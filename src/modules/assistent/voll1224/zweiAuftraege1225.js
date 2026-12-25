@@ -1,7 +1,7 @@
 // S5, 25.12.2026 (Auftrag von COORD : zwei Bitten in einem Satz, 3 von 33 richtig) — EIN SATZ MIT ZWEI BITTEN WIRD ZU ZWEI KARTEN, EINE NACH DER ANDEREN.
 // « trag die alba krank ein heute und morgen und nimm sie aus dem plan » : zuerst die Krankmeldung, dann der Plan. Was die zweite Bitte nicht noch einmal sagt (die Person, den Tag, den Betrag), steht in der ersten.
 // Geschnitten wird nur, wo nach dem « und » oder dem Komma wirklich eine neue Bitte oder Frage beginnt. Der Text einer Nachricht (« sag ihm, er soll … und … ») bleibt ganz. PUR.
-import { zusammenGesagt } from "../kurzAuftrag1225.js"; import { mundart } from "./maMundart1225.js"; import { ausNebensatz } from "../ausNebensatz1225.js"; import { notfallStufe } from "../notfall1225.js"; import { txt, maVon } from "../handelnBueroHilfe.js"; import { istAenderungsauftrag } from "../../../lib/assistent/auftragOffen1224.js"; import { werteImSatz, gross } from "./werteImSatz1225.js"; import { tafelSatz } from "./auftragTafel1225.js"; import { genannte } from "./kartenWache.js";
+import { istKatalogSatz } from "../../../lib/assistent/katalogWort1225.js"; import { zusammenGesagt } from "../kurzAuftrag1225.js"; import { mundart } from "./maMundart1225.js"; import { ausNebensatz } from "../ausNebensatz1225.js"; import { notfallStufe } from "../notfall1225.js"; import { txt, maVon } from "../handelnBueroHilfe.js"; import { istAenderungsauftrag } from "../../../lib/assistent/auftragOffen1224.js"; import { werteImSatz, gross } from "./werteImSatz1225.js"; import { tafelSatz } from "./auftragTafel1225.js"; import { genannte } from "./kartenWache.js";
 
 import { istAussage, UND_BUERO } from "./aussage1225.js";
 const UND = "(?:und|ond|un|unn|dann|danach|außerdem|anschließend)", SCHNITT = new RegExp(`\\s*[,.;!?]\\s+(?:${UND}\\s+)*|\\s+(?:${UND}\\s+)+`, "giu");
@@ -62,7 +62,7 @@ const GANZ_MA = /\bkrank\s+bis\b.*\bfahrer\b|\b(?:handschuh\w*|helm|schuhe|weste
 const istGanz = (q, drole) => (drole ? !!GANZ_BUERO[drole] && GANZ_BUERO[drole].test(q) : GANZ_MA.test(q));
 /** Die Bitten eines Satzes : [{ satz, zeigt }, …] ; `null` : es ist eine einzige. */
 export function zweiBitten(roh, o = {}) {
-  if (istGanz(txt(roh), o.kontext && o.kontext.drole)) return null;
+  if (istKatalogSatz(roh) || istGanz(txt(roh), o.kontext && o.kontext.drole)) return null;
   if (o.kontext && o.kontext.drole === "teamleiter" && UND_BUERO.test(txt(roh)) && istAussage(txt(roh).replace(UND_BUERO, ""))) return null;   // MA-3 25.12 (Z0) : was am Gleis los ist, geht schon ans Büro ; « und sag Büro » ist keine zweite Bitte
   { const p = zusammenGesagt(roh, o); if (p) return p; }
   const drole = o.kontext && o.kontext.drole, q = !drole && o.welt && o.welt.ma ? mundart(txt(roh), { namen: (o.welt.ma.stamm || []).map((m) => txt(m && m.name)) }) : txt(roh).replace(/^(.*(?:^|\s)(?:kaputt|defekt|tropft|verstopft|fehlt|ausgefallen)(?!\p{L})[^,.;:]*?)\s+(?=erinner\p{L}*\s+mich\s)/iu, "$1, "); if (!q || notfallStufe(q) || q.length > 400 || q.startsWith("⇢") || /["„“]/u.test(q)) return null; const punkt = q.search(/:\s/u); if (drole === "teamleiter" && /(?:^|\s)wir\s+(?:hören|hörn|machen|brechen)\s.*\suhr(?!\p{L}).*\sander\p{L}*\s+(?:arbeit|einsatz|baustelle)/iu.test(q)) return null;   // ZWILLING-SMART-4 25.12 : aufhören und nach anderer Arbeit fragen ist eine einzige Frage ans Büro (klartextFuenf1225.js)

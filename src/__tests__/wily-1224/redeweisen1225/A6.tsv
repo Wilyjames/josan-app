@@ -1,0 +1,960 @@
+checkin_korrigieren	kurz	check-in enno heute 6:45	wer=Enno Sandmark; wann=24.12.2026; text=06:45
+checkin_korrigieren	kurz	Albas Check-in war 7:10	wer=Alba Testmann; text=07:10
+checkin_korrigieren	kurz	Linus Check-in gestern ändern	wer=Linus Tannreich; wann=23.12.2026
+checkin_korrigieren	kurz	Sverre eingecheckt erst 8:00	wer=Sverre Morgental; text=08:00
+checkin_korrigieren	rede	du, beim Joris stimmt der Check-in von gestern nicht, der war schon um halb sieben da, mach das mal richtig	wer=Joris Fernbach; wann=23.12.2026; text=06:30
+checkin_korrigieren	rede	also der Bruno, sein Check-in am Montag, da steht neun, aber das war eigentlich sieben, kannste das ändern	wer=Bruno Probst-Probe; wann=21.12.2026; text=07:00
+checkin_korrigieren	rede	äh, die Cleo hat mich grad angerufen, Check-in heute soll auf sechs Uhr fünfzehn, ihr Akku war leer	wer=Cleo Musterfeld; wann=24.12.2026; text=06:15
+checkin_korrigieren	rede	wart mal, Dario, Dienstag, der Check-in gehört auf 05:50, da hat das Netz gesponnen	wer=Dario Beispiel; wann=22.12.2026; text=05:50
+checkin_korrigieren	mundart	Du, dem Arvid sei Check-in vo geschtern stimmt ned, mach en auf sieba Uhr, gell	wer=Arvid Brachfeld; wann=23.12.2026; text=07:00
+checkin_korrigieren	mundart	Kannste ma den Check-in von de Elif vom Montach ändern, die war schon um sechse uff Schicht	wer=Elif Übungsberg; wann=21.12.2026; text=06:00
+checkin_korrigieren	tipp	chekin enno gestern auf 0705 korigieren	wer=Enno Sandmark; wann=23.12.2026; text=07:05
+checkin_korrigieren	tipp	korigier den check in von alba am 22.12 auf 6 uhr 30	wer=Alba Testmann; wann=22.12.2026; text=06:30
+checkin_korrigieren	tipp	linus chek-in heut falsch, war 7 ur nich 9	wer=Linus Tannreich; wann=24.12.2026; text=07:00
+checkin_korrigieren	ohnewort	Sverre hat sich erst um zehn eingestempelt, war aber schon ab sieben vor Ort, stell den Stempel richtig	wer=Sverre Morgental; text=07:00
+checkin_korrigieren	ohnewort	Brunos Einbuchen am Dienstag ist mit 12 Uhr Unsinn, das Telefon hatte kein Netz, richtig ist 6:55	wer=Bruno Probst-Probe; wann=22.12.2026; text=06:55
+checkin_korrigieren	wenigdeutsch	Cleo Check-in falsch. Heute sieben Uhr, bitte neu	wer=Cleo Musterfeld; wann=24.12.2026; text=07:00
+checkin_korrigieren	wenigdeutsch	Dario gestern Check-in nicht gut, richtig ist 6 Uhr, du machen	wer=Dario Beispiel; wann=23.12.2026; text=06:00
+checkin_korrigieren	zwei	Ändere Arvids Check-in von heute auf 7:20 und schreib ihm, dass es erledigt ist	wer=Arvid Brachfeld; wann=24.12.2026; text=07:20
+checkin_korrigieren	zwei	Mach beim Piet den Check-in gestern auf 6:10, und beim Linus guck bitte auch gleich nach	wer=Piet Entwurf; wann=23.12.2026; text=06:10
+checkin_korrigieren	fehlt	Korrigier mal den Check-in von gestern auf 7 Uhr	fragt=wer
+wochenstunden	kurz	Alba ab jetzt 25 Wochenstunden	wer=Alba Testmann; menge=25
+wochenstunden	kurz	Wochenstunden Linus auf 40	wer=Linus Tannreich; menge=40
+wochenstunden	kurz	Joris nur noch 20 Wochenstunden	wer=Joris Fernbach; menge=20
+wochenstunden	kurz	Cleo Wochenstunden ändern: 38	wer=Cleo Musterfeld; menge=38
+wochenstunden	rede	hör mal, der Sverre will runter auf zweiunddreißig die Woche, trägste das bei den Wochenstunden ein	wer=Sverre Morgental; menge=32
+wochenstunden	rede	du, die Elif stockt auf, mach ihre Wochenstunden mal auf fünfunddreißig	wer=Elif Übungsberg; menge=35
+wochenstunden	rede	ja also der Dario, neuer Vertrag, vierzig Stunden pro Woche, pass das bitte an	wer=Dario Beispiel; menge=40
+wochenstunden	mundart	Dem Piet seine Wochenstund kannsch auf dreißig nonderschraube	wer=Piet Entwurf; menge=30
+wochenstunden	mundart	Tu ma dem Enno sing Wochenstunde op sibbenunddressig stelle	wer=Enno Sandmark; menge=37
+wochenstunden	tipp	wochenstundn alba 28	wer=Alba Testmann; menge=28
+wochenstunden	tipp	setz die wochenstunden von linus tannreich auf 36 stundn	wer=Linus Tannreich; menge=36
+wochenstunden	tipp	wochnstunden joris aendern auf 30 ab februar	wer=Joris Fernbach; menge=30; wann=01.02.2027
+wochenstunden	ohnewort	Cleo arbeitet ab nächstem Monat laut Vertrag nur noch drei Viertel, also 30 Stunden je Woche	wer=Cleo Musterfeld; menge=30; wann=01.01.2027
+wochenstunden	ohnewort	Sverre hat einen neuen Vertrag unterschrieben, pro Woche sind jetzt 35 Stunden vereinbart	wer=Sverre Morgental; menge=35
+wochenstunden	ohnewort	Bruno will ab sofort weniger schaffen, vertraglich nur noch 24 h die Woche	wer=Bruno Probst-Probe; menge=24
+wochenstunden	wenigdeutsch	Elif Woche jetzt 20 Stunden, Vertrag neu	wer=Elif Übungsberg; menge=20
+wochenstunden	wenigdeutsch	Dario eine Woche 39 Stunde, bitte ändern Vertrag	wer=Dario Beispiel; menge=39
+wochenstunden	zwei	Arvid kriegt 40 Wochenstunden, und die Elif soll auf 30 runter	wer=Arvid Brachfeld; menge=40; wer2=Elif Übungsberg
+wochenstunden	fehlt	Die Wochenstunden vom Enno müssen angepasst werden	fragt=menge
+wochenstunden	fehlt	Setz mal die Wochenstunden auf 35	fragt=wer
+ist	kurz	Ist-Zeiten KW 51 anfordern	wann=KW 51
+ist	kurz	fehlende Ist-Zeiten bitte einholen	text=fehlende
+ist	kurz	Ist-Zeiten von Linus anfordern	wer=Linus Tannreich
+ist	kurz	hol die Ist-Zeiten ein	-
+ist	rede	du, wir brauchen für die Abrechnung noch die Ist-Zeiten von der KW 52, frag die mal bei den Leuten an	wann=KW 52
+ist	rede	sag mal, kannst du bei der Cleo die Ist-Zeiten anfordern, da ist noch nix da	wer=Cleo Musterfeld
+ist	rede	also die Jungs vom Übungstal Tunnel, von denen hätt ich gern die Ist-Zeiten, stoß das mal an	ort=Übungstal Tunnel
+ist	mundart	Forder amol die Ischt-Zeite von dr ledschde Woch a	wann=KW 51
+ist	mundart	Hol ma die Ist-Zeiten ran, wa, die Truppe pennt wieder	-
+ist	mundart	Frach de Leit emol nooch de Ist-Zeite vun dere Woch	wann=KW 52
+ist	tipp	ist zeiten anfodern kw 52	wann=KW 52
+ist	tipp	fordre die fehlnden istzeiten an	text=fehlende
+ist	ohnewort	Die Kollegen sollen mir endlich melden, wie lange sie diese Woche wirklich gearbeitet haben	wann=KW 52
+ist	ohnewort	Bitte alle anschreiben, die ihre echten Stunden noch nicht abgegeben haben	-
+ist	wenigdeutsch	Chef will Ist-Zeiten von alle, du fragen Leute	-
+ist	wenigdeutsch	Bruno Ist-Zeit fehlt, bitte du holen	wer=Bruno Probst-Probe
+ist	zwei	Fordere die Ist-Zeiten der KW 51 an und sag mir danach, wer noch fehlt	wann=KW 51
+ist	zwei	Ist-Zeiten bei Elif anfragen, und bei Dario gleich mit	wer=Elif Übungsberg; wer2=Dario Beispiel
+ist	fehlt	Fordere die Ist-Zeiten an für die eine Woche, du weißt schon	fragt=wann
+ist	fehlt	Bei dem einen Kollegen müssten wir die Ist-Zeiten anfordern	fragt=wer
+bs_monat_auf	kurz	Büro-Monat November wieder öffnen	wann=11/2026
+bs_monat_auf	kurz	mach Büromonat Oktober auf	wann=10/2026
+bs_monat_auf	kurz	Büro-Monat September entsperren	wann=09/2026
+bs_monat_auf	kurz	Büromonat November aufmachen bitte	wann=11/2026
+bs_monat_auf	rede	du, ich muss im Büro noch was nachtragen, mach mir mal den November bei den Bürostunden wieder auf	wann=11/2026
+bs_monat_auf	rede	äh, kannst du den Büromonat vom letzten Monat wieder aufmachen, da fehlt von der Alba was	wann=11/2026
+bs_monat_auf	rede	sag mal, Büro-Monat November, öffne den nochmal, wir haben uns verrechnet	wann=11/2026
+bs_monat_auf	mundart	Machsch mr dr Büro-Monat November nomol uff, do fehlt ebbes	wann=11/2026
+bs_monat_auf	mundart	Sperr ma den Büromonat Oktober wieder uff, ick hab wat vajessen	wann=10/2026
+bs_monat_auf	tipp	buero monat november wieder oefnen	wann=11/2026
+bs_monat_auf	tipp	büromonat oktobr aufmchen	wann=10/2026
+bs_monat_auf	tipp	öfne den büro-monta november	wann=11/2026
+bs_monat_auf	ohnewort	Die Bürozeiten vom November sind schon gesperrt, ich muss aber noch ran, entriegel das	wann=11/2026
+bs_monat_auf	ohnewort	Ich komm an die Bürostunden vom Oktober nicht mehr dran, weil alles zu ist, bitte freischalten zum Ändern	wann=10/2026
+bs_monat_auf	ohnewort	Beim Büro muss der November nochmal bearbeitbar sein	wann=11/2026
+bs_monat_auf	wenigdeutsch	Büro Monat November zu. Bitte aufmachen	wann=11/2026
+bs_monat_auf	wenigdeutsch	Ich brauche offen Büro Oktober, nochmal	wann=10/2026
+bs_monat_auf	zwei	Mach den Büromonat Oktober auf, und sag der Chefin Bescheid	wann=10/2026
+bs_monat_auf	fehlt	Mach den Büro-Monat wieder auf	fragt=wann
+bs_monat_auf	fehlt	Ich müsste nochmal in einen abgeschlossenen Büromonat rein, öffne den	fragt=wann
+bs_monat_zu	kurz	Büro-Monat November abschließen	wann=11/2026
+bs_monat_zu	kurz	Büromonat Oktober jetzt zumachen	wann=10/2026
+bs_monat_zu	kurz	sperr Büro-Monat November	wann=11/2026
+bs_monat_zu	kurz	Büro November ist fertig, schließen	wann=11/2026
+bs_monat_zu	rede	so, die Bürostunden vom November sind alle drin, mach den Büro-Monat zu	wann=11/2026
+bs_monat_zu	rede	du, den Büromonat Oktober, den haben wir nie abgeschlossen, hol das mal nach	wann=10/2026
+bs_monat_zu	rede	also von mir aus kannste den Büro-Monat November jetzt dichtmachen	wann=11/2026
+bs_monat_zu	rede	ähm, bevor noch einer dran rumfummelt, schließ den Büromonat vom letzten Monat	wann=11/2026
+bs_monat_zu	mundart	Mach dr Büro-Monat November zua, do kommt nix mehr	wann=11/2026
+bs_monat_zu	mundart	Schliaß ma an Büro-Monat Oktober ob, basst scho ois	wann=10/2026
+bs_monat_zu	mundart	Mach de Büromonat November dicht, ey, is allet im Sack	wann=11/2026
+bs_monat_zu	tipp	büro monat novmber abschliesen	wann=11/2026
+bs_monat_zu	tipp	schlies den büromonat oktober	wann=10/2026
+bs_monat_zu	ohnewort	An den Bürostunden vom November soll ab jetzt keiner mehr was ändern können	wann=11/2026
+bs_monat_zu	ohnewort	Das Büro hat für November alles eingetragen, Deckel drauf	wann=11/2026
+bs_monat_zu	wenigdeutsch	Monat Büro Oktober, du schließen	wann=10/2026
+bs_monat_zu	zwei	Schließ den Büro-Monat November ab und zeig mir danach die Summe von Alba	wann=11/2026
+bs_monat_zu	zwei	Büromonat Oktober zumachen, und beim November sag mir, was noch fehlt	wann=10/2026
+bs_monat_zu	fehlt	Schließ den Büro-Monat ab	fragt=wann
+bs_monat_zu	fehlt	Kannst du im Büro den Monat zumachen	fragt=wann
+bs_weg	kurz	Bürostunden Alba gestern löschen	wer=Alba Testmann; wann=23.12.2026
+bs_weg	kurz	lösch Arvids Büro-Stunden Montag	wer=Arvid Brachfeld; wann=21.12.2026
+bs_weg	kurz	Büro-Eintrag Elif 17.12. raus	wer=Elif Übungsberg; wann=17.12.2026
+bs_weg	kurz	weg mit Ennos Bürostunden heute	wer=Enno Sandmark; wann=24.12.2026
+bs_weg	rede	du, bei der Cleo stehen am Dienstag Bürostunden drin, die war gar nicht da, schmeiß die raus	wer=Cleo Musterfeld; wann=22.12.2026
+bs_weg	rede	also die Büro-Stunden vom Joris am 16., die sind falsch gebucht, lösch die einfach	wer=Joris Fernbach; wann=16.12.2026
+bs_weg	rede	äh, Piet, Bürostunden letzten Freitag, das war ein Versehen, nimm die wieder raus	wer=Piet Entwurf; wann=18.12.2026
+bs_weg	mundart	Schmeiß dem Sverre seine Büroschtunde vom Montag naus	wer=Sverre Morgental; wann=21.12.2026
+bs_weg	mundart	Hau em Dario sing Büro-Stunde vum 15. eruss, die stimme nit	wer=Dario Beispiel; wann=15.12.2026
+bs_weg	mundart	Kick ma Brunos Bürostunden von jestern raus, wa	wer=Bruno Probst-Probe; wann=23.12.2026
+bs_weg	tipp	lösh die buerostunden von arvid am 14.12	wer=Arvid Brachfeld; wann=14.12.2026
+bs_weg	tipp	büro stundn elif gestern lschen	wer=Elif Übungsberg; wann=23.12.2026
+bs_weg	ohnewort	Enno war am Montag gar nicht im Büro, der Eintrag dort muss verschwinden	wer=Enno Sandmark; wann=21.12.2026
+bs_weg	ohnewort	Cleos Bürozeit vom 17. ist versehentlich reingerutscht, die darf da nicht stehen bleiben	wer=Cleo Musterfeld; wann=17.12.2026
+bs_weg	ohnewort	Für Joris hab ich gestern Büro erfasst, das war der falsche Kollege, mach das rückgängig	wer=Joris Fernbach; wann=23.12.2026
+bs_weg	wenigdeutsch	Piet Büro Dienstag falsch, bitte weg	wer=Piet Entwurf; wann=22.12.2026
+bs_weg	wenigdeutsch	Linus Büro Stunden 18.12. du löschen	wer=Linus Tannreich; wann=18.12.2026
+bs_weg	zwei	Lösch Sverres Bürostunden von heute und sag ihm, warum	wer=Sverre Morgental; wann=24.12.2026
+bs_weg	zwei	Die Büro-Stunden von Dario am 21. löschen, und die vom 22. auch	wer=Dario Beispiel; wann=21.12.2026; text=auch 22.12.2026
+bs_weg	fehlt	Die Büro-Stunden vom Montag müssen raus	fragt=wer
+bs_anders	kurz	Albas Bürostunden gestern ändern	wer=Alba Testmann; wann=23.12.2026
+bs_anders	kurz	Büro Arvid Montag bis 17	wer=Arvid Brachfeld; wann=21.12.2026; text=bis 17:00
+bs_anders	kurz	korrigier Elifs Bürozeit 17.12.	wer=Elif Übungsberg; wann=17.12.2026
+bs_anders	kurz	Ennos Büro-Stunden heute: 7–15	wer=Enno Sandmark; wann=24.12.2026; text=07:00-15:00
+bs_anders	rede	du, die Bürostunden von der Cleo am Dienstag, die gingen bis halb fünf, nicht bis vier, änder das	wer=Cleo Musterfeld; wann=22.12.2026; text=bis 16:30
+bs_anders	rede	also beim Joris stimmt im Büro der 16. nicht, der hat erst um neun angefangen, pass das an	wer=Joris Fernbach; wann=16.12.2026; text=ab 09:00
+bs_anders	rede	äh, Piet, Büro, letzten Freitag, mach da neun bis vierzehn draus	wer=Piet Entwurf; wann=18.12.2026; text=09:00-14:00
+bs_anders	rede	sag mal, kannst du Linus seine Büro-Stunden von gestern berichtigen, er hatte eine Stunde Pause, die fehlt	wer=Linus Tannreich; wann=23.12.2026; text=1 Stunde Pause
+bs_anders	mundart	Änder dem Sverre seine Büroschtunde am Montag auf achte bis zwölfe	wer=Sverre Morgental; wann=21.12.2026; text=08:00-12:00
+bs_anders	mundart	Bieg ma beim Dario die Bürozeit vom 15. jrade, der war bis um sechse da	wer=Dario Beispiel; wann=15.12.2026; text=bis 18:00
+bs_anders	mundart	Am Bruno sei Büro-Stundn vo gestern ghörn auf siebne bis drei, richt des	wer=Bruno Probst-Probe; wann=23.12.2026; text=07:00-15:00
+bs_anders	tipp	bürostunden alba 22.12 korigieren auf 8-15	wer=Alba Testmann; wann=22.12.2026; text=08:00-15:00
+bs_anders	tipp	buero stunden arvid 14.12 aendern bis 13 uhr	wer=Arvid Brachfeld; wann=14.12.2026; text=bis 13:00
+bs_anders	tipp	elif büro gestrn korigiern, anfang 7:30	wer=Elif Übungsberg; wann=23.12.2026; text=ab 07:30
+bs_anders	ohnewort	Bei Enno steht am Montag im Büro 8 bis 16, er ist aber schon um 14 Uhr heim, stell das richtig	wer=Enno Sandmark; wann=21.12.2026; text=bis 14:00
+bs_anders	ohnewort	Cleo saß am 17. länger am Schreibtisch als erfasst, nämlich bis 18:15	wer=Cleo Musterfeld; wann=17.12.2026; text=bis 18:15
+bs_anders	wenigdeutsch	Piet Büro Dienstag nicht 8, ist 10 Uhr Anfang	wer=Piet Entwurf; wann=22.12.2026; text=ab 10:00
+bs_anders	zwei	Korrigier Sverres Bürostunden von heute auf 8 bis 12 und gib ihm Bescheid	wer=Sverre Morgental; wann=24.12.2026; text=08:00-12:00
+bs_anders	zwei	Änder bei Dario die Büro-Stunden am 21. auf bis 15 Uhr, und am 22. genauso	wer=Dario Beispiel; wann=21.12.2026; text=bis 15:00, auch 22.12.2026
+bs_anders	fehlt	Die Büro-Stunden von gestern gehen nur bis 15 Uhr, änder das	fragt=wer
+bs_rein	kurz	Alba Büro heute 8–12	wer=Alba Testmann; wann=24.12.2026; text=08:00-12:00
+bs_rein	kurz	Büro-Stunden Arvid gestern 7–15	wer=Arvid Brachfeld; wann=23.12.2026; text=07:00-15:00
+bs_rein	kurz	Elif Montag Büro 9–17	wer=Elif Übungsberg; wann=21.12.2026; text=09:00-17:00
+bs_rein	kurz	trag Ennos Bürostunden ein	wer=Enno Sandmark
+bs_rein	rede	du, die Cleo war am Dienstag bei uns im Büro, von acht bis halb vier, schreib das rein	wer=Cleo Musterfeld; wann=22.12.2026; text=08:00-15:30
+bs_rein	rede	also der Joris hat am 16. hier Papierkram gemacht, sieben bis elf, trag das als Bürostunden ein	wer=Joris Fernbach; wann=16.12.2026; text=07:00-11:00
+bs_rein	rede	sag mal, Linus, gestern, Büro, sechs bis vierzehn, hast du das schon drin? Sonst mach rein	wer=Linus Tannreich; wann=23.12.2026; text=06:00-14:00
+bs_rein	mundart	Schreib em Sverre seine Büroschtunde vom Montag nei, achte bis fünfe	wer=Sverre Morgental; wann=21.12.2026; text=08:00-17:00
+bs_rein	mundart	Der Dario hod am 15. im Büro ghockt vo neine bis zwoa, trog des ei	wer=Dario Beispiel; wann=15.12.2026; text=09:00-14:00
+bs_rein	mundart	Dä Bruno wor jestern em Büro vun aach bes veer, dun dat endraage	wer=Bruno Probst-Probe; wann=23.12.2026; text=08:00-16:00
+bs_rein	tipp	büro stunden alba 22.12 8 bis 16 eintrgen	wer=Alba Testmann; wann=22.12.2026; text=08:00-16:00
+bs_rein	tipp	arvid buero 14.12 7-13 uhr	wer=Arvid Brachfeld; wann=14.12.2026; text=07:00-13:00
+bs_rein	ohnewort	Enno hat am Montag den halben Tag am Schreibtisch hier gesessen, von 12 bis 16 Uhr, das fehlt noch	wer=Enno Sandmark; wann=21.12.2026; text=12:00-16:00
+bs_rein	ohnewort	Cleo hat am 17. drinnen die Pläne sortiert, 7:30 bis 12:00, erfass das	wer=Cleo Musterfeld; wann=17.12.2026; text=07:30-12:00
+bs_rein	ohnewort	Joris war heute nicht draußen, sondern von 8 bis 13 Uhr bei uns am Rechner	wer=Joris Fernbach; wann=24.12.2026; text=08:00-13:00
+bs_rein	wenigdeutsch	Piet Dienstag Büro 8 Uhr bis 15 Uhr, schreiben	wer=Piet Entwurf; wann=22.12.2026; text=08:00-15:00
+bs_rein	wenigdeutsch	Linus 18.12. im Büro arbeiten, 9 bis 12	wer=Linus Tannreich; wann=18.12.2026; text=09:00-12:00
+bs_rein	zwei	Trag Sverre heute 8 bis 12 Büro ein und erinner mich an den Schlüssel	wer=Sverre Morgental; wann=24.12.2026; text=08:00-12:00
+bs_rein	zwei	Bürostunden für Dario am 21., 7 bis 15 Uhr, und am 22. dasselbe	wer=Dario Beispiel; wann=21.12.2026; text=07:00-15:00, auch 22.12.2026
+bs_rein	fehlt	Trag Büro-Stunden für Bruno ein, gestern	fragt=wann
+zeiten-freigeben	kurz	Ist-Zeiten KW 52 freigeben	wann=KW 52
+zeiten-freigeben	kurz	Albas Ist-Zeiten durchwinken	wer=Alba Testmann
+zeiten-freigeben	kurz	gib Ist-Zeiten KW 51 frei	wann=KW 51
+zeiten-freigeben	kurz	Ist-Zeiten Linus sind okay, freigeben	wer=Linus Tannreich
+zeiten-freigeben	rede	du, ich hab die Ist-Zeiten vom Joris angeschaut, passt alles, gib die frei	wer=Joris Fernbach
+zeiten-freigeben	rede	äh, die vom Testdorf BÜ, deren Ist-Zeiten, mach mal Freigabe drauf	ort=Testdorf BÜ
+zeiten-freigeben	rede	sag mal, Cleo wartet, gib ihre Ist-Zeiten von dieser Woche frei	wer=Cleo Musterfeld; wann=KW 52
+zeiten-freigeben	mundart	Gib dene ihre Ischt-Zeite von dr Woch frei, die stemmet	wann=KW 52
+zeiten-freigeben	mundart	Kannste dem Sverre seine Ist-Zeiten abnicken und freijeben, wa	wer=Sverre Morgental
+zeiten-freigeben	mundart	Dun de Ist-Zigge vum Bruno freijevve, dat es en Rötsch	wer=Bruno Probst-Probe
+zeiten-freigeben	tipp	ist zeiten frei geben kw 52	wann=KW 52
+zeiten-freigeben	tipp	gib die istzeitn von elif frei	wer=Elif Übungsberg
+zeiten-freigeben	tipp	ist-zeitn dario freigbn	wer=Dario Beispiel
+zeiten-freigeben	ohnewort	Was Piet als gearbeitete Stunden gemeldet hat, ist in Ordnung, bestätig das so	wer=Piet Entwurf
+zeiten-freigeben	ohnewort	Die gemeldeten Stunden der letzten Woche hab ich geprüft, die dürfen jetzt weiter in den Lohn	wann=KW 51
+zeiten-freigeben	ohnewort	Enno sein Zettel mit den echten Zeiten stimmt, grünes Licht dafür	wer=Enno Sandmark
+zeiten-freigeben	wenigdeutsch	Ist-Zeiten diese Woche alle okay, bitte frei	wann=KW 52
+zeiten-freigeben	zwei	Gib die Ist-Zeiten von Linus frei und sag ihm, dass alles passt	wer=Linus Tannreich
+zeiten-freigeben	zwei	Ist-Zeiten KW 51 freigeben, und danach schau, was in KW 52 noch fehlt	wann=KW 51
+zeiten-freigeben	fehlt	Gib mal die Ist-Zeiten frei	fragt=wann
+azk-regler	kurz	AZK-Abbau auf Quartalsende stellen	text=Quartalsende
+azk-regler	kurz	Alba AZK-Abbau einstellen	wer=Alba Testmann
+azk-regler	kurz	AZK-Abbau Linus: monatlich	wer=Linus Tannreich; text=monatlich
+azk-regler	rede	du, wegen dem AZK, der Abbau soll künftig immer zum Monatsende laufen, stell das so ein	text=Monatsende
+azk-regler	rede	also beim Joris würd ich den AZK-Abbau gern anders haben, mach den mal auf	wer=Joris Fernbach
+azk-regler	rede	äh, AZK-Abbau für die Cleo, erst ab März bitte, so ist es besprochen	wer=Cleo Musterfeld; text=ab März
+azk-regler	rede	sag mal, kannste den AZK-Abbau so drehen, dass immer zehn Stunden im Monat abgebaut werden	menge=10
+azk-regler	mundart	Stell mr dr AZK-Abbau vom Sverre uff Monatsend, gell	wer=Sverre Morgental; text=Monatsende
+azk-regler	mundart	Dreh ma den AZK-Abbau uff Quartal, dit passt besser	text=Quartal
+azk-regler	tipp	stel den azk-abbau für bruno ein	wer=Bruno Probst-Probe
+azk-regler	tipp	azk abbau elif auf 5 std im monat	wer=Elif Übungsberg; menge=5
+azk-regler	ohnewort	Piets Guthaben auf dem Zeitkonto soll nach und nach runtergefahren werden, richte das ein	wer=Piet Entwurf
+azk-regler	ohnewort	Die Plusstunden sollen bei uns ab jetzt immer im Januar abgefeiert werden, so als Vorgabe	text=Januar
+azk-regler	ohnewort	Bei Enno möchte ich festlegen, in welchem Tempo sein Stundenguthaben schrumpft: 8 Stunden monatlich	wer=Enno Sandmark; menge=8
+azk-regler	wenigdeutsch	Arvid AZK weniger machen, jeden Monat, du einstellen	wer=Arvid Brachfeld; text=monatlich
+azk-regler	wenigdeutsch	AZK Abbau bitte Ende Monat	text=Monatsende
+azk-regler	zwei	Stell den AZK-Abbau für Linus auf Quartalsende und sag ihm, was das heißt	wer=Linus Tannreich; text=Quartalsende
+azk-regler	zwei	AZK-Abbau auf Monatsende stellen, und bei Alba zeig mir gleich den Stand	text=Monatsende
+azk-regler	fehlt	Stell den AZK-Abbau um	fragt=text
+azk-regler	fehlt	Bei dem neuen Kollegen den AZK-Abbau einstellen, du weißt wen	fragt=wer
+azk-korrektur	kurz	Zeitkonto Alba plus 2	wer=Alba Testmann; menge=+2
+azk-korrektur	kurz	korrigier Arvids Zeitkonto	wer=Arvid Brachfeld
+azk-korrektur	kurz	Elif Konto plus 5 Stunden	wer=Elif Übungsberg; menge=+5
+azk-korrektur	rede	du, auf dem Zeitkonto von der Cleo fehlen drei Stunden vom Oktober, buch die dazu	wer=Cleo Musterfeld; menge=+3; text=Oktober
+azk-korrektur	rede	also dem Joris sein Zeitkonto, da sind acht Stunden zu viel drauf, zieh die ab	wer=Joris Fernbach; menge=-8
+azk-korrektur	rede	äh, Piet, Zeitkonto, anderthalb Stunden rauf, das hatten wir beim Nachtrag vergessen	wer=Piet Entwurf; menge=+1,5; text=Nachtrag vergessen
+azk-korrektur	rede	sag mal, kannst du beim Sverre das Zeitkonto berichtigen, minus zwei, da war was doppelt	wer=Sverre Morgental; menge=-2; text=doppelt
+azk-korrektur	mundart	Tu am Dario uffs Zeitkonto sechs Schtunde draufschlage	wer=Dario Beispiel; menge=+6
+azk-korrektur	mundart	Buch ma beim Bruno drei Stunden vom Zeitkonto runter, war'n Zahlendreher	wer=Bruno Probst-Probe; menge=-3; text=Zahlendreher
+azk-korrektur	mundart	Am Enno sei Zeitkonto ghört um vier Stundn nach obn, pack ma's	wer=Enno Sandmark; menge=+4
+azk-korrektur	tipp	zeitkonto alba +1 stunde korigieren	wer=Alba Testmann; menge=+1
+azk-korrektur	tipp	korigire das zeitkonto von linus um minus 7	wer=Linus Tannreich; menge=-7
+azk-korrektur	tipp	zeit konto elif plus 2,5 std wegen übertrag	wer=Elif Übungsberg; menge=+2,5; text=Übertrag
+azk-korrektur	ohnewort	Arvid hat auf seinem Stundenkonto fünf zu wenig stehen, gleich das an die Wirklichkeit an	wer=Arvid Brachfeld; menge=+5
+azk-korrektur	ohnewort	Cleos Saldo ist um 10 Stunden zu hoch, weil beim Umstellen was schiefging	wer=Cleo Musterfeld; menge=-10; text=Fehler beim Umstellen
+azk-korrektur	ohnewort	Joris bekommt noch 4 Plusstunden gutgeschrieben, die vom Sommer untergegangen sind	wer=Joris Fernbach; menge=+4; text=vom Sommer
+azk-korrektur	wenigdeutsch	Sverre Zeitkonto du machen minus 1	wer=Sverre Morgental; menge=-1
+azk-korrektur	zwei	Korrigier Darios Zeitkonto um plus 2 Stunden und schick ihm den neuen Stand	wer=Dario Beispiel; menge=+2
+azk-korrektur	fehlt	Korrigier das Zeitkonto von Alba	fragt=menge
+azk-korrektur	fehlt	Plus drei Stunden aufs Zeitkonto, Nachtrag November	fragt=wer
+pfaendung	kurz	neue Pfändung bei Arvid	wer=Arvid Brachfeld
+pfaendung	kurz	Alba Pfändung ab Februar	wer=Alba Testmann; wann=02/2027
+pfaendung	kurz	trag Elifs Pfändung ein	wer=Elif Übungsberg
+pfaendung	rede	du, für den Joris ist Post vom Amtsgericht Musterstadt gekommen, Pfändung, hundertzwanzig im Monat, trag die ein	wer=Joris Fernbach; betrag=120; text=Amtsgericht Musterstadt
+pfaendung	rede	also bei der Cleo müssen wir jetzt pfänden lassen, also eintragen mein ich, sechzig Euro ab Januar	wer=Cleo Musterfeld; betrag=60; wann=01/2027
+pfaendung	rede	äh, Piet hat ne Pfändung reingekriegt, leg die bitte an	wer=Piet Entwurf
+pfaendung	rede	sag mal, die Pfändung vom Sverre, zweihundert monatlich, Gläubiger Kunde Zwei, erfass das mal	wer=Sverre Morgental; betrag=200; text=Gläubiger Kunde Zwei
+pfaendung	mundart	Trag ma beim Bruno ne Pfändung ein, neunzich Öcken monatlich	wer=Bruno Probst-Probe; betrag=90
+pfaendung	mundart	Dem Enno sing Pfändung muss erenn, hundert Euro, vum Amtsjericht	wer=Enno Sandmark; betrag=100; text=Amtsgericht
+pfaendung	tipp	pfändug linus 150 euro ab märz	wer=Linus Tannreich; betrag=150; wann=03/2027
+pfaendung	tipp	pfaendung bei arvid eintrgen 75 euro	wer=Arvid Brachfeld; betrag=75
+pfaendung	tipp	neue pfändnug alba glaubiger amtsgericht musterstadt	wer=Alba Testmann; text=Amtsgericht Musterstadt
+pfaendung	ohnewort	Vom Gericht liegt ein Beschluss da: von Elifs Lohn gehen ab Januar 110 Euro an den Gläubiger, leg das an	wer=Elif Übungsberg; betrag=110; wann=01/2027
+pfaendung	ohnewort	Wir müssen laut Gerichtsschreiben bei Joris jeden Monat 40 Euro abführen	wer=Joris Fernbach; betrag=40
+pfaendung	ohnewort	Gegen Cleo läuft eine Vollstreckung, monatlich 130 Euro direkt vom Gehalt ans Amtsgericht	wer=Cleo Musterfeld; betrag=130; text=Amtsgericht
+pfaendung	wenigdeutsch	Piet Gericht Brief, 50 Euro jeden Monat weg, schreiben	wer=Piet Entwurf; betrag=50
+pfaendung	wenigdeutsch	Sverre Pfändung, bitte eintragen, 70 Euro	wer=Sverre Morgental; betrag=70
+pfaendung	zwei	Pfändung für Bruno anlegen, 100 im Monat, und sag der Lohnstelle Bescheid	wer=Bruno Probst-Probe; betrag=100
+pfaendung	fehlt	Trag eine Pfändung bei Enno ein	fragt=betrag
+pfaendung	fehlt	Es ist eine Pfändung über 50 Euro monatlich gekommen, bitte erfassen	fragt=wer
+klaerung-fragen	kurz	frag Alba zur Klärung	wer=Alba Testmann
+klaerung-fragen	kurz	Klärungsfrage an Linus: Pause?	wer=Linus Tannreich; text=Pause?
+klaerung-fragen	kurz	zur Klärung Arvid fragen: Endzeit	wer=Arvid Brachfeld; text=Endzeit
+klaerung-fragen	kurz	Elif fragen wegen Klärung gestern	wer=Elif Übungsberg; wann=23.12.2026
+klaerung-fragen	rede	also die Klärung von der Cleo, schick ihr die Frage, ob sie mit dem Kastenwagen 2 gefahren ist	wer=Cleo Musterfeld; wagen=Kastenwagen 2; text=Mit Kastenwagen 2 gefahren?
+klaerung-fragen	rede	äh, hak mal beim Piet nach, zur Klärung, wo er am Dienstag war	wer=Piet Entwurf; wann=22.12.2026; text=Wo warst du?
+klaerung-fragen	rede	sag mal, stell dem Sverre in der Klärung die Frage, wer ihn abgelöst hat	wer=Sverre Morgental; text=Wer hat dich abgelöst?
+klaerung-fragen	mundart	Frog amol dr Dario zur Klärung, warom er so spät agfange hot	wer=Dario Beispiel; text=Warum so spät angefangen?
+klaerung-fragen	mundart	Frach ma Brunon wejen der Klärung, ob er durchjemacht hat ohne Pause	wer=Bruno Probst-Probe; text=Ohne Pause durchgearbeitet?
+klaerung-fragen	mundart	Frog da Enno in da Klärung, ob a wirklich bis um fünfe do war	wer=Enno Sandmark; text=Bis 17 Uhr da gewesen?
+klaerung-fragen	tipp	frag linus zur klärng: wann angefangen	wer=Linus Tannreich; text=Wann angefangen?
+klaerung-fragen	tipp	klaerung arvid nachfragen wo die absperrbake ist	wer=Arvid Brachfeld; text=Wo ist die Absperrbake?
+klaerung-fragen	tipp	frage alba zur klerung ob sie in testdorf war	wer=Alba Testmann; ort=Testdorf BÜ; text=Warst du in Testdorf?
+klaerung-fragen	ohnewort	Bevor ich bei Elif was entscheide, soll sie mir erst erklären, warum die Zeiten nicht zum Plan passen	wer=Elif Übungsberg; text=Warum passen die Zeiten nicht zum Plan?
+klaerung-fragen	ohnewort	Bei Joris ist mir was unklar, schreib ihm: Hast du die Schicht getauscht?	wer=Joris Fernbach; text=Hast du die Schicht getauscht?
+klaerung-fragen	wenigdeutsch	Piet fragen Klärung: wann Ende?	wer=Piet Entwurf; text=Wann Ende?
+klaerung-fragen	wenigdeutsch	Du fragen Sverre, Klärung, warum nicht da	wer=Sverre Morgental; text=Warum nicht da?
+klaerung-fragen	zwei	Frag Dario zur Klärung nach der Pause und erinner mich morgen dran	wer=Dario Beispiel; text=Pause
+klaerung-fragen	zwei	Stell Bruno die Klärungsfrage, ob er da war, und Enno dieselbe	wer=Bruno Probst-Probe; wer2=Enno Sandmark; text=Warst du da?
+klaerung-fragen	fehlt	Frag zur Klärung nach, ob der Zaun gestanden hat	fragt=wer
+klaerung-holen	kurz	Albas Klärung zurückholen	wer=Alba Testmann
+klaerung-holen	kurz	hol Klärung Arvid zurück	wer=Arvid Brachfeld
+klaerung-holen	kurz	Klärung Linus wieder einziehen	wer=Linus Tannreich
+klaerung-holen	rede	du, die Klärung an den Joris, die ist zu früh raus, hol die nochmal zurück	wer=Joris Fernbach
+klaerung-holen	rede	also ich hab der Cleo ne Klärung geschickt, ich will die wiederhaben, bevor sie antwortet	wer=Cleo Musterfeld
+klaerung-holen	rede	äh, die Klärung beim Piet von Dienstag, zieh die mal zurück, ich muss erst telefonieren	wer=Piet Entwurf; wann=22.12.2026
+klaerung-holen	rede	sag mal, kannste die Klärung vom Sverre nochmal zu mir zurückholen	wer=Sverre Morgental
+klaerung-holen	mundart	Zieh ma die Klärung an Bruno wieda zurück, det war voreilich	wer=Bruno Probst-Probe
+klaerung-holen	mundart	Hol ma die Klärung vom Enno zurugg, de soll no nix sehng	wer=Enno Sandmark
+klaerung-holen	tipp	klärung linus zurük holen	wer=Linus Tannreich
+klaerung-holen	tipp	hol die klaerung von alba zurueck	wer=Alba Testmann
+klaerung-holen	tipp	klärng arvid zrückholen bitte	wer=Arvid Brachfeld
+klaerung-holen	ohnewort	Die Rückfrage an Elif wollte ich noch gar nicht abschicken, nimm sie wieder an mich	wer=Elif Übungsberg
+klaerung-holen	ohnewort	Joris soll die offene Frage zu seinen Stunden vorerst nicht mehr auf dem Handy haben, ich will sie wieder bei mir	wer=Joris Fernbach
+klaerung-holen	wenigdeutsch	Piet Klärung zurück zu mir bitte	wer=Piet Entwurf
+klaerung-holen	wenigdeutsch	Klärung Sverre ich will wieder haben	wer=Sverre Morgental
+klaerung-holen	zwei	Hol die Klärung von Dario zurück und sag ihm, ich meld mich morgen	wer=Dario Beispiel
+klaerung-holen	zwei	Klärung von Bruno zurückholen, und die von Enno gleich auch	wer=Bruno Probst-Probe; wer2=Enno Sandmark
+klaerung-holen	fehlt	Hol die Klärung wieder zurück	fragt=wer
+klaerung-holen	fehlt	Die eine Klärung, die ich rausgeschickt hab, die brauch ich wieder	fragt=wer
+klaerung-verwerfen	kurz	Klärung Linus kann weg	wer=Linus Tannreich
+klaerung-verwerfen	kurz	verwirf Arvids Klärung gestern	wer=Arvid Brachfeld; wann=23.12.2026
+klaerung-verwerfen	kurz	Klärung Elif streichen	wer=Elif Übungsberg
+klaerung-verwerfen	rede	du, die Klärung beim Joris hat sich erledigt, das war ein Fehlalarm, schmeiß die weg	wer=Joris Fernbach; text=Fehlalarm
+klaerung-verwerfen	rede	also die Klärung von der Cleo, vergiss die, die brauchen wir nicht mehr	wer=Cleo Musterfeld
+klaerung-verwerfen	rede	äh, Piet seine Klärung, die hab ich versehentlich aufgemacht, verwerfen bitte	wer=Piet Entwurf; text=Versehen
+klaerung-verwerfen	rede	sag mal, kannste die Klärung vom Sverre am Montag verwerfen, war doppelt	wer=Sverre Morgental; wann=21.12.2026; text=doppelt
+klaerung-verwerfen	mundart	Schmeiß dem Dario sei Klärung fort, die isch Käs	wer=Dario Beispiel
+klaerung-verwerfen	mundart	Die Klärung vom Bruno kannste in die Tonne kloppen	wer=Bruno Probst-Probe
+klaerung-verwerfen	mundart	Dun die Klärung vum Enno fottschmieße, die bruche mer nit	wer=Enno Sandmark
+klaerung-verwerfen	tipp	klärung linus verwefen	wer=Linus Tannreich
+klaerung-verwerfen	tipp	verwirf die klaerung von alba am 22.12	wer=Alba Testmann; wann=22.12.2026
+klaerung-verwerfen	tipp	klärnug arvid vewerfen	wer=Arvid Brachfeld
+klaerung-verwerfen	ohnewort	Die offene Frage zu Elifs Stunden ist gegenstandslos, mach sie ohne Entscheidung zu und weg damit	wer=Elif Übungsberg
+klaerung-verwerfen	ohnewort	Bei Joris gibt es gar nichts zu klären, das Ganze kann ersatzlos gestrichen werden	wer=Joris Fernbach
+klaerung-verwerfen	wenigdeutsch	Piet Klärung nicht brauchen, weg	wer=Piet Entwurf
+klaerung-verwerfen	wenigdeutsch	Sverre Klärung falsch, bitte löschen	wer=Sverre Morgental
+klaerung-verwerfen	zwei	Klärung von Bruno verwerfen, und bei Enno lass sie offen	wer=Bruno Probst-Probe
+klaerung-verwerfen	fehlt	Verwirf die Klärung	fragt=wer
+klaerung-verwerfen	fehlt	Die Klärung von Dienstag kann in den Papierkorb	fragt=wer
+klaerung-geklaert	kurz	Albas Klärung: Ist gilt	wer=Alba Testmann; text=Ist gilt
+klaerung-geklaert	kurz	Klärung Linus: Plan gilt	wer=Linus Tannreich; text=Plan gilt
+klaerung-geklaert	kurz	Klärung Elif entschieden: Plan	wer=Elif Übungsberg; text=Plan gilt
+klaerung-geklaert	rede	du, ich hab mit dem Joris geredet, die Klärung ist durch, seine Zeit stimmt, nimm die	wer=Joris Fernbach; text=Ist gilt
+klaerung-geklaert	rede	also bei der Cleo ihrer Klärung entscheide ich für den Plan, trag das so ein	wer=Cleo Musterfeld; text=Plan gilt
+klaerung-geklaert	rede	äh, Klärung Piet, da gilt jetzt was er gesagt hat, mach sie als geklärt	wer=Piet Entwurf; text=Ist gilt
+klaerung-geklaert	rede	sag mal, die Klärung vom Sverre kannste abhaken, wir bleiben beim Plan	wer=Sverre Morgental; text=Plan gilt
+klaerung-geklaert	mundart	Dr Dario sei Klärung isch erledigt, dr Plan gilt, fertig	wer=Dario Beispiel; text=Plan gilt
+klaerung-geklaert	mundart	Em Enno sing Klärung es jeklärt, nemm de Plan	wer=Enno Sandmark; text=Plan gilt
+klaerung-geklaert	tipp	klärung linus geklert, ist zeit gilt	wer=Linus Tannreich; text=Ist gilt
+klaerung-geklaert	tipp	klaerung alba entscheidn plan gilt	wer=Alba Testmann; text=Plan gilt
+klaerung-geklaert	tipp	arvid klärung is geklärt plan zählt	wer=Arvid Brachfeld; text=Plan gilt
+klaerung-geklaert	ohnewort	Elif hat recht, ihre gemeldete Zeit zählt, damit ist die Sache entschieden	wer=Elif Übungsberg; text=Ist gilt
+klaerung-geklaert	ohnewort	Im Streit um Joris' Stunden bleibt es bei dem, was im Dienstplan stand	wer=Joris Fernbach; text=Plan gilt
+klaerung-geklaert	wenigdeutsch	Piet Klärung fertig, Plan richtig	wer=Piet Entwurf; text=Plan gilt
+klaerung-geklaert	wenigdeutsch	Sverre Problem Stunden gelöst, seine Zeit gut	wer=Sverre Morgental; text=Ist gilt
+klaerung-geklaert	zwei	Entscheid Darios Klärung mit Plan gilt und schreib ihm das	wer=Dario Beispiel; text=Plan gilt
+klaerung-geklaert	zwei	Bei Brunos Klärung gilt seine Zeit, und zeig mir danach die restlichen offenen	wer=Bruno Probst-Probe; text=Ist gilt
+klaerung-geklaert	fehlt	Die Klärung von Enno ist zu entscheiden, mach das mal	fragt=text
+klaerung-geklaert	fehlt	Bei der Klärung gilt der Plan, hak sie ab	fragt=wer
+sonderfall-neu	kurz	Sonderfall Alba heute: Glatteis	wer=Alba Testmann; wann=24.12.2026; text=Glatteis
+sonderfall-neu	kurz	Sonderfall Linus gestern eintragen	wer=Linus Tannreich; wann=23.12.2026
+sonderfall-neu	kurz	Elif Sonderfall: Zugausfall Montag	wer=Elif Übungsberg; wann=21.12.2026; text=Zugausfall
+sonderfall-neu	kurz	neuer Sonderfall für Arvid	wer=Arvid Brachfeld
+sonderfall-neu	rede	du, der Joris stand gestern im Vollstau wegen nem Unfall, mach da nen Sonderfall draus	wer=Joris Fernbach; wann=23.12.2026; text=Stau wegen Unfall
+sonderfall-neu	rede	also für die Cleo am Dienstag bitte Sonderfall, die Strecke war gesperrt	wer=Cleo Musterfeld; wann=22.12.2026; text=Strecke gesperrt
+sonderfall-neu	rede	äh, Piet, Montag, Sonderfall, der musste zum Zahnarzt mitten in der Schicht	wer=Piet Entwurf; wann=21.12.2026; text=Zahnarzt
+sonderfall-neu	rede	sag mal, trägst du beim Sverre für heute einen Sonderfall ein, Schneechaos	wer=Sverre Morgental; wann=24.12.2026; text=Schneechaos
+sonderfall-neu	mundart	Schreib ma fürn Bruno jestern 'nen Sonderfall rin, der Bus is verreckt	wer=Bruno Probst-Probe; wann=23.12.2026; text=Bus defekt
+sonderfall-neu	mundart	Trog am Enno an Sonderfall ei für gestan, Hochwossa	wer=Enno Sandmark; wann=23.12.2026; text=Hochwasser
+sonderfall-neu	tipp	sonderfal linus 22.12 sturm	wer=Linus Tannreich; wann=22.12.2026; text=Sturm
+sonderfall-neu	tipp	sonder fall arvid heute nebl	wer=Arvid Brachfeld; wann=24.12.2026; text=Nebel
+sonderfall-neu	ohnewort	Bei Elif lief gestern alles außer der Reihe, Polizeieinsatz am Gleis, halt das als besonderen Vorfall für ihren Tag fest	wer=Elif Übungsberg; wann=23.12.2026; text=Polizeieinsatz am Gleis
+sonderfall-neu	ohnewort	Cleo saß am Montag drei Stunden fest, weil die Oberleitung runter war, das war höhere Gewalt, vermerk das	wer=Cleo Musterfeld; wann=21.12.2026; text=Oberleitung runter
+sonderfall-neu	wenigdeutsch	Piet gestern Sturm, Sonderfall bitte	wer=Piet Entwurf; wann=23.12.2026; text=Sturm
+sonderfall-neu	wenigdeutsch	Sverre Montag Unfall Straße, mach Sonderfall	wer=Sverre Morgental; wann=21.12.2026; text=Unfall
+sonderfall-neu	zwei	Trag für Dario heute einen Sonderfall wegen Eisregen ein und sag der Chefin Bescheid	wer=Dario Beispiel; wann=24.12.2026; text=Eisregen
+sonderfall-neu	zwei	Sonderfall bei Bruno am 22.12. wegen Gleissperrung, und bei Enno auch	wer=Bruno Probst-Probe; wann=22.12.2026; text=Gleissperrung; wer2=Enno Sandmark
+sonderfall-neu	fehlt	Trag einen Sonderfall ein, gestern war Sturm	fragt=wer
+sonderfall-neu	fehlt	Für Alba muss ein Sonderfall rein, Zugausfall	fragt=wann
+klaerung-neu	kurz	neue Klärung Linus gestern	wer=Linus Tannreich; wann=23.12.2026
+klaerung-neu	kurz	Elif Montag Klärung eröffnen	wer=Elif Übungsberg; wann=21.12.2026
+klaerung-neu	kurz	Klärung Arvid: Stunden unklar	wer=Arvid Brachfeld; text=Stunden unklar
+klaerung-neu	rede	du, beim Joris passt am Dienstag was nicht, mach da ne Klärung auf	wer=Joris Fernbach; wann=22.12.2026
+klaerung-neu	rede	also für die Cleo brauch ich ne Klärung, die Zeiten von gestern sind komisch	wer=Cleo Musterfeld; wann=23.12.2026; text=Zeiten komisch
+klaerung-neu	rede	äh, leg mal ne Klärung an für den Piet, fehlender Check-out am Montag	wer=Piet Entwurf; wann=21.12.2026; text=fehlender Check-out
+klaerung-neu	rede	sag mal, Sverre, heute, da müssen wir was klären, eröffne das mal offiziell	wer=Sverre Morgental; wann=24.12.2026
+klaerung-neu	mundart	Mach beim Dario a Klärung uff, do woiß koiner, wann der ganga isch	wer=Dario Beispiel; text=Ende unklar
+klaerung-neu	mundart	Leg ma fürn Bruno 'ne Klärung an, der Dienstag is mir nich jeheuer	wer=Bruno Probst-Probe; wann=22.12.2026
+klaerung-neu	mundart	Mach für dä Enno en Klärung op, de Stunde vun jestern sin kraus	wer=Enno Sandmark; wann=23.12.2026; text=Stunden unklar
+klaerung-neu	tipp	klärung linus eröfnen 21.12	wer=Linus Tannreich; wann=21.12.2026
+klaerung-neu	tipp	eroefne klaerung fuer alba: pause fehlt	wer=Alba Testmann; text=Pause fehlt
+klaerung-neu	ohnewort	Bei Elif widersprechen sich Plan und Meldung am 22., das muss als offener Punkt angelegt werden	wer=Elif Übungsberg; wann=22.12.2026; text=Plan und Meldung widersprechen sich
+klaerung-neu	ohnewort	Die Stunden von Joris am Montag nehm ich so nicht ab, setz das auf strittig	wer=Joris Fernbach; wann=21.12.2026
+klaerung-neu	wenigdeutsch	Piet Stunden gestern Problem, mach Klärung	wer=Piet Entwurf; wann=23.12.2026
+klaerung-neu	wenigdeutsch	Neu Klärung Sverre, Zeit falsch	wer=Sverre Morgental; text=Zeit falsch
+klaerung-neu	zwei	Eröffne eine Klärung für Dario am 18.12. und setz mich als zuständig dazu	wer=Dario Beispiel; wann=18.12.2026
+klaerung-neu	zwei	Mach für Bruno eine Klärung auf, und für Enno gleich noch eine	wer=Bruno Probst-Probe; wer2=Enno Sandmark
+klaerung-neu	fehlt	Eröffne eine Klärung, die Stunden von gestern sind unklar	fragt=wer
+klaerung-neu	fehlt	Ich will eine Klärung für Alba aufmachen, wegen einem Tag letzte Woche	fragt=wann
+sonderfall-weg	kurz	Albas Sonderfall aufheben	wer=Alba Testmann
+sonderfall-weg	kurz	Sonderfall Linus gestern weg	wer=Linus Tannreich; wann=23.12.2026
+sonderfall-weg	kurz	heb Sonderfall Arvid auf	wer=Arvid Brachfeld
+sonderfall-weg	kurz	Elif Sonderfall Montag raus	wer=Elif Übungsberg; wann=21.12.2026
+sonderfall-weg	rede	du, der Sonderfall beim Joris am Dienstag, der gilt doch nicht, heb den wieder auf	wer=Joris Fernbach; wann=22.12.2026
+sonderfall-weg	rede	äh, Piet, Sonderfall gestern, das war voreilig, mach den weg	wer=Piet Entwurf; wann=23.12.2026
+sonderfall-weg	rede	sag mal, kannste dem Sverre seinen Sonderfall von Montag wieder rausnehmen	wer=Sverre Morgental; wann=21.12.2026
+sonderfall-weg	mundart	Nemm dem Dario sei Sonderfall wieder raus, des war nix	wer=Dario Beispiel
+sonderfall-weg	mundart	Dem Enno sei Sonderfall ghört wieder weg, gell, heb den auf	wer=Enno Sandmark
+sonderfall-weg	tipp	sonderfal von linus aufheben	wer=Linus Tannreich
+sonderfall-weg	tipp	heb den sonderfall von alba am 22.12 auf	wer=Alba Testmann; wann=22.12.2026
+sonderfall-weg	ohnewort	Elifs Tag von gestern soll wieder ganz normal zählen, die Ausnahme dafür muss weg	wer=Elif Übungsberg; wann=23.12.2026
+sonderfall-weg	ohnewort	Für Joris gilt am Montag doch die übliche Regel, nimm die Ausnahme zurück	wer=Joris Fernbach; wann=21.12.2026
+sonderfall-weg	ohnewort	Der besondere Vorfall, den wir bei Cleo vermerkt haben, war ein Irrtum, streich ihn	wer=Cleo Musterfeld; text=Irrtum
+sonderfall-weg	wenigdeutsch	Piet Sonderfall nicht richtig, weg bitte	wer=Piet Entwurf
+sonderfall-weg	wenigdeutsch	Sverre Sonderfall Dienstag löschen	wer=Sverre Morgental; wann=22.12.2026
+sonderfall-weg	zwei	Heb Darios Sonderfall auf und rechne ihn ganz normal nach Plan ein	wer=Dario Beispiel
+sonderfall-weg	zwei	Sonderfall von Bruno aufheben, und den von Enno auch	wer=Bruno Probst-Probe; wer2=Enno Sandmark
+sonderfall-weg	fehlt	Heb den Sonderfall wieder auf	fragt=wer
+sonderfall-weg	fehlt	Alba hat zwei Sonderfälle drin, einer davon muss raus	fragt=wann
+lohn-regel	kurz	Lohnregel: alle geplanten Schichten	text=alle geplanten Schichten
+lohn-regel	kurz	Lohn nur bestätigte Schichten zählen	text=nur bestätigte Schichten
+lohn-regel	kurz	Regel im Lohn ändern	-
+lohn-regel	rede	du, beim Lohn soll ab jetzt alles zählen, was geplant war, stell die Regel um	text=alle geplanten Schichten
+lohn-regel	rede	also die Regel im Lohn, die will ich so haben, dass nur freigegebene Stunden reinkommen	text=nur freigegebene Stunden
+lohn-regel	rede	äh, wir hatten das besprochen, im Lohn nur noch das zählen, wo auch ein Check-in da ist	text=nur Schichten mit Check-in
+lohn-regel	rede	sag mal, änder die Lohnregel, ausgefallene Schichten sollen mitgezählt werden	text=ausgefallene Schichten mitzählen
+lohn-regel	mundart	Stell die Regel em Lohn so ei, dass älle plante Schichte zählet	text=alle geplanten Schichten
+lohn-regel	mundart	Änder ma die Lohnrejel, nur noch wat bestätigt is, zählt	text=nur bestätigte Schichten
+lohn-regel	mundart	Mach em Lohn de Regel anders, mer zälle nur noch de Ist-Stunde	text=nur Ist-Stunden
+lohn-regel	tipp	regl im lohn ändern: nur bestätige	text=nur bestätigte Schichten
+lohn-regel	tipp	zäl im lohn nur freigegeben zeiten	text=nur freigegebene Zeiten
+lohn-regel	ohnewort	Bei der Gehaltsberechnung soll künftig grundsätzlich der Dienstplan maßgeblich sein, nicht die Meldungen	text=Plan maßgeblich
+lohn-regel	ohnewort	Abgerechnet wird ab sofort nur noch, was die Teamleiter abgenickt haben	text=nur freigegebene Stunden
+lohn-regel	ohnewort	Das Programm soll beim Gehalt auch Schichten berücksichtigen, die noch keiner bestätigt hat	text=auch unbestätigte Schichten
+lohn-regel	wenigdeutsch	Geld rechnen nur mit echte Stunden, ändern bitte	text=nur Ist-Stunden
+lohn-regel	zwei	Zähl im Lohn alle geplanten Schichten und rechne den Dezember danach neu durch	text=alle geplanten Schichten
+lohn-regel	zwei	Ändere die Lohnregel auf nur bestätigte Schichten, und informier die Teamleiter	text=nur bestätigte Schichten
+lohn-regel	fehlt	Ändere mal die Regel im Lohn, die passt so nicht	fragt=text
+lohn-regel	fehlt	Wir müssen beim Lohn anders zählen, stell das um	fragt=text
+vma-regel	kurz	Verpflegung auf 16 Euro	betrag=16
+vma-regel	kurz	Verpflegungssatz 12 Euro einstellen	betrag=12
+vma-regel	kurz	Verpflegung jetzt 15,50	betrag=15,50
+vma-regel	kurz	stell Verpflegung auf 18	betrag=18
+vma-regel	rede	du, die Verpflegung, die wird ab Januar auf sechzehn Euro angehoben, stell das ein	betrag=16; wann=01.01.2027
+vma-regel	rede	also wir zahlen künftig dreizehn Euro Verpflegung, trag das mal so ein	betrag=13
+vma-regel	rede	äh, der Satz für die Verpflegung, mach den auf vierzehn Euro achtzig	betrag=14,80
+vma-regel	rede	sag mal, kannst du die Verpflegung auf zwanzig stellen, die Chefin will das so	betrag=20
+vma-regel	mundart	Stell d'Verpflegung uff fuffzehn Euro, gell	betrag=15
+vma-regel	mundart	Mach die Verpflejung uff siebzehn Mücken	betrag=17
+vma-regel	mundart	D' Verpflegung ghört auf neinzehn Euro, stell des um	betrag=19
+vma-regel	tipp	verpflegng auf 14 euro stellen	betrag=14
+vma-regel	tipp	vepflegung einstelen 16,50	betrag=16,50
+vma-regel	tipp	verpflegunk ab februar 15 euro	betrag=15; wann=01.02.2027
+vma-regel	ohnewort	Das Essensgeld für die Leute draußen soll pro Tag 17 Euro betragen	betrag=17
+vma-regel	ohnewort	Für auswärtige Tage gibt's ab jetzt 14,50 Spesen fürs Essen, hinterleg das	betrag=14,50
+vma-regel	wenigdeutsch	Essen Geld jetzt 12 Euro, bitte ändern	betrag=12
+vma-regel	zwei	Stell die Verpflegung auf 15 Euro und schreib allen, ab wann das gilt	betrag=15
+vma-regel	fehlt	Stell die Verpflegung neu ein	fragt=betrag
+vma-regel	fehlt	Die Verpflegung muss höher, pass das an	fragt=betrag
+ist-nach-plan	kurz	Alba gestern wie geplant	wer=Alba Testmann; wann=23.12.2026
+ist-nach-plan	kurz	Planzeit übernehmen für Linus Montag	wer=Linus Tannreich; wann=21.12.2026
+ist-nach-plan	kurz	Arvid heute laut Plan	wer=Arvid Brachfeld; wann=24.12.2026
+ist-nach-plan	kurz	Elif Dienstag Plan als Ist	wer=Elif Übungsberg; wann=22.12.2026
+ist-nach-plan	rede	du, beim Joris am Montag hat alles gepasst, nimm einfach die Planzeit als seine Ist-Zeit	wer=Joris Fernbach; wann=21.12.2026
+ist-nach-plan	rede	also die Cleo, gestern, die hat genau nach Plan gearbeitet, trag das so ein	wer=Cleo Musterfeld; wann=23.12.2026
+ist-nach-plan	rede	äh, Piet hat nix gemeldet, war aber wie geplant da, übernimm den Plan für Dienstag	wer=Piet Entwurf; wann=22.12.2026
+ist-nach-plan	mundart	Trag dem Dario sei Schtunde vom Montag ei wie im Plan, basst scho	wer=Dario Beispiel; wann=21.12.2026
+ist-nach-plan	mundart	Nimm ma fürn Bruno jestern die Planzeit, hat allet so jeklappt	wer=Bruno Probst-Probe; wann=23.12.2026
+ist-nach-plan	mundart	Dem Enno vun jester schriev de Planzigge als Ist erenn	wer=Enno Sandmark; wann=23.12.2026
+ist-nach-plan	tipp	planzeit als istzeit ubernehmen alba 18.12	wer=Alba Testmann; wann=18.12.2026
+ist-nach-plan	tipp	arvid gesten nach pan eintragen	wer=Arvid Brachfeld; wann=23.12.2026
+ist-nach-plan	ohnewort	Elif war am Montag exakt von Anfang bis Ende da, wie es im Dienstplan steht, schreib ihr das gut	wer=Elif Übungsberg; wann=21.12.2026
+ist-nach-plan	ohnewort	Bei Joris gab es vorgestern keine Abweichung, die vorgesehenen Stunden sind auch die gearbeiteten	wer=Joris Fernbach; wann=22.12.2026
+ist-nach-plan	ohnewort	Cleo hat am 16. genau das geschafft, was eingeteilt war, kopier das rüber	wer=Cleo Musterfeld; wann=16.12.2026
+ist-nach-plan	wenigdeutsch	Sverre gestern Plan richtig, gleich eintragen	wer=Sverre Morgental; wann=23.12.2026
+ist-nach-plan	zwei	Übernimm bei Dario die Planzeit vom 22.12. und gib sie dann frei	wer=Dario Beispiel; wann=22.12.2026
+ist-nach-plan	zwei	Bruno am Montag wie geplant eintragen, und Enno genauso	wer=Bruno Probst-Probe; wann=21.12.2026; wer2=Enno Sandmark
+ist-nach-plan	fehlt	Trag die Stunden von Alba wie im Plan ein	fragt=wann
+ist-nach-plan	fehlt	Gestern lief alles nach Plan, übernimm die Zeit	fragt=wer
+stunden-abrechnen	kurz	Alba heute 5 Stunden abrechnen	wer=Alba Testmann; wann=24.12.2026; menge=5
+stunden-abrechnen	kurz	rechne Linus gestern 7 ab	wer=Linus Tannreich; wann=23.12.2026; menge=7
+stunden-abrechnen	kurz	Arvid Montag 8 Stunden abrechnen	wer=Arvid Brachfeld; wann=21.12.2026; menge=8
+stunden-abrechnen	kurz	4 Stunden abrechnen für Elif	wer=Elif Übungsberg; menge=4
+stunden-abrechnen	rede	du, der Joris ist am Dienstag früher heim, rechne ihm nur sechs Stunden ab	wer=Joris Fernbach; wann=22.12.2026; menge=6; text=früher gegangen
+stunden-abrechnen	rede	also bei der Cleo gestern, zehn Stunden abrechnen, die hat überzogen	wer=Cleo Musterfeld; wann=23.12.2026; menge=10; text=überzogen
+stunden-abrechnen	rede	sag mal, rechne dem Sverre für heute die vollen acht Stunden ab, obwohl die Schicht kürzer war	wer=Sverre Morgental; wann=24.12.2026; menge=8; text=Schicht kürzer
+stunden-abrechnen	mundart	Rechn em Dario für geschtern sieba Schtunde ab	wer=Dario Beispiel; wann=23.12.2026; menge=7
+stunden-abrechnen	mundart	Dem Enno rechnsch am Montog sechse ob, wei a eher ganga is	wer=Enno Sandmark; wann=21.12.2026; menge=6; text=eher gegangen
+stunden-abrechnen	tipp	rechne linus 6 stundn ab am 22.12	wer=Linus Tannreich; wann=22.12.2026; menge=6
+stunden-abrechnen	tipp	alba 17.12 4,5 std abrechnen	wer=Alba Testmann; wann=17.12.2026; menge=4,5
+stunden-abrechnen	tipp	arvid stunden abrechenen gestern 9	wer=Arvid Brachfeld; wann=23.12.2026; menge=9
+stunden-abrechnen	ohnewort	Für Elif sollen am Montag sieben Stunden in die Bezahlung gehen, sie ist wegen Kälte eher weg	wer=Elif Übungsberg; wann=21.12.2026; menge=7; text=Kälte, eher weg
+stunden-abrechnen	ohnewort	Joris kriegt für heute nur drei Stunden bezahlt, Baustelle war früher dicht	wer=Joris Fernbach; wann=24.12.2026; menge=3; text=Baustelle früher dicht
+stunden-abrechnen	ohnewort	Bei Cleo setz für den 18. elf Stunden auf die Rechnung zum Lohn	wer=Cleo Musterfeld; wann=18.12.2026; menge=11
+stunden-abrechnen	wenigdeutsch	Piet gestern nur 6 Stunde Geld, früh nach Hause	wer=Piet Entwurf; wann=23.12.2026; menge=6; text=früh nach Hause
+stunden-abrechnen	wenigdeutsch	Sverre Dienstag 10 Stunden rechnen bitte	wer=Sverre Morgental; wann=22.12.2026; menge=10
+stunden-abrechnen	zwei	Rechne Dario am 23.12. 8 Stunden ab und schreib dazu, dass er Überstunden gemacht hat	wer=Dario Beispiel; wann=23.12.2026; menge=8; text=Überstunden
+stunden-abrechnen	fehlt	Rechne für Alba gestern die Stunden ab, sie ging früher	fragt=menge
+stunden-abrechnen	fehlt	Rechne 6 Stunden ab für Montag	fragt=wer
+abrechnung-weg	kurz	Abrechnung Linus gestern zurück	wer=Linus Tannreich; wann=23.12.2026
+abrechnung-weg	kurz	nimm Arvids Abrechnung Montag raus	wer=Arvid Brachfeld; wann=21.12.2026
+abrechnung-weg	kurz	Elif Abrechnung 22.12. stornieren	wer=Elif Übungsberg; wann=22.12.2026
+abrechnung-weg	rede	du, die Stunden, die ich beim Joris gestern abgerechnet hab, nimm die wieder zurück	wer=Joris Fernbach; wann=23.12.2026
+abrechnung-weg	rede	also bei der Cleo am Dienstag, die abgerechneten Stunden waren Quatsch, raus damit	wer=Cleo Musterfeld; wann=22.12.2026
+abrechnung-weg	rede	sag mal, kannste beim Sverre die Abrechnung vom 17. wieder zurückziehen	wer=Sverre Morgental; wann=17.12.2026
+abrechnung-weg	mundart	Nemm em Dario die abg'rechnete Schtunde vom Montag wieder zrück	wer=Dario Beispiel; wann=21.12.2026
+abrechnung-weg	mundart	Dun dem Enno sing Afrechnung vun hück widder zeröck nemme	wer=Enno Sandmark; wann=24.12.2026
+abrechnung-weg	tipp	abgerechnete stunden linus zurüknehmen	wer=Linus Tannreich
+abrechnung-weg	tipp	abrechnug alba 18.12 rueckgaengig	wer=Alba Testmann; wann=18.12.2026
+abrechnung-weg	tipp	nim die abgerechnetn stunden von arvid weg	wer=Arvid Brachfeld
+abrechnung-weg	ohnewort	Die sechs Stunden, die für Elif schon zur Bezahlung gebucht sind, sollen doch nicht gezahlt werden, hol sie wieder raus	wer=Elif Übungsberg; menge=6
+abrechnung-weg	ohnewort	Ich hab Joris am 16. versehentlich Stunden zum Lohn gebucht, das muss wieder runter	wer=Joris Fernbach; wann=16.12.2026; text=Versehen
+abrechnung-weg	ohnewort	Was für Cleo heute schon verrechnet wurde, mach ungeschehen	wer=Cleo Musterfeld; wann=24.12.2026
+abrechnung-weg	wenigdeutsch	Piet Abrechnung Dienstag falsch, zurück bitte	wer=Piet Entwurf; wann=22.12.2026
+abrechnung-weg	wenigdeutsch	Sverre Stunden schon gerechnet, du wieder weg	wer=Sverre Morgental
+abrechnung-weg	zwei	Nimm Darios abgerechnete Stunden vom 23.12. zurück und rechne stattdessen 7 ab	wer=Dario Beispiel; wann=23.12.2026
+abrechnung-weg	zwei	Abrechnung von Bruno am Montag zurücknehmen, und bei Enno auch	wer=Bruno Probst-Probe; wann=21.12.2026; wer2=Enno Sandmark
+abrechnung-weg	fehlt	Nimm die abgerechneten Stunden wieder zurück	fragt=wer
+abrechnung-weg	fehlt	Alba hat eine falsche Abrechnung drin, hol die raus	fragt=wann
+praesenz	kurz	Linus war heute da	wer=Linus Tannreich; wann=24.12.2026
+praesenz	kurz	Arvid Montag anwesend	wer=Arvid Brachfeld; wann=21.12.2026
+praesenz	kurz	Elif da, bitte vermerken	wer=Elif Übungsberg
+praesenz	rede	du, der Joris war gestern auf der Schicht, auch wenn nix in der App steht, trag die Anwesenheit ein	wer=Joris Fernbach; wann=23.12.2026
+praesenz	rede	also die Cleo, Dienstag, die war definitiv vor Ort, hak sie als anwesend ab	wer=Cleo Musterfeld; wann=22.12.2026
+praesenz	rede	äh, Piet, heute, ist da, ich seh ihn grad, mach den Haken	wer=Piet Entwurf; wann=24.12.2026
+praesenz	rede	sag mal, kannst du für den Sverre am Montag Anwesenheit setzen, der Polier bestätigt das	wer=Sverre Morgental; wann=21.12.2026; text=Polier bestätigt
+praesenz	mundart	Dr Dario war geschtern do, trag des amol ei	wer=Dario Beispiel; wann=23.12.2026
+praesenz	mundart	Bruno war heut uff Schicht, ick schwör, hak den ab	wer=Bruno Probst-Probe; wann=24.12.2026
+praesenz	mundart	Da Enno war am Montog do, schreib n als anwesend nei	wer=Enno Sandmark; wann=21.12.2026
+praesenz	tipp	anwesenhiet linus 22.12 eintragen	wer=Linus Tannreich; wann=22.12.2026
+praesenz	tipp	alba war am 18.12 da, anwsenheit	wer=Alba Testmann; wann=18.12.2026
+praesenz	tipp	arvid anwesent heute	wer=Arvid Brachfeld; wann=24.12.2026
+praesenz	ohnewort	Elif ist gestern wirklich erschienen, ihr Handy war nur tot, setz den Haken	wer=Elif Übungsberg; wann=23.12.2026
+praesenz	ohnewort	Joris stand heute früh pünktlich am Gleis, ich hab ihn selbst gesehen, halt das fest	wer=Joris Fernbach; wann=24.12.2026
+praesenz	ohnewort	Cleo hat am Dienstag nicht gefehlt, auch wenn das System nichts von ihr weiß	wer=Cleo Musterfeld; wann=22.12.2026
+praesenz	wenigdeutsch	Piet heute hier, schreiben ja	wer=Piet Entwurf; wann=24.12.2026
+praesenz	zwei	Trag Darios Anwesenheit für Montag ein und gib ihm eine Warnweste mit auf die Liste	wer=Dario Beispiel; wann=21.12.2026
+praesenz	zwei	Bruno war heute da, und Enno auch, trag beide ein	wer=Bruno Probst-Probe; wann=24.12.2026; wer2=Enno Sandmark
+praesenz	fehlt	Trag die Anwesenheit ein, der war gestern da	fragt=wer
+durchfuehrung	kurz	Testdorf BÜ gestern durchgeführt	ort=Testdorf BÜ; wann=23.12.2026; text=durchgeführt
+durchfuehrung	kurz	Schicht Übungstal Montag ausgefallen	ort=Übungstal Tunnel; wann=21.12.2026; text=ausgefallen
+durchfuehrung	kurz	Probeheim Dienstag fiel aus	ort=Probeheim Strecke; wann=22.12.2026; text=ausgefallen
+durchfuehrung	kurz	Modellingen heute hat stattgefunden	ort=Modellingen Hbf; wann=24.12.2026; text=durchgeführt
+durchfuehrung	rede	du, die Schicht in Beispielhausen gestern, die ist gelaufen, trag die Durchführung nach	ort=Beispielhausen Bf; wann=23.12.2026; text=durchgeführt
+durchfuehrung	rede	also Musterstadt Gbf am Montag, das ist komplett ausgefallen, schreib das rein	ort=Musterstadt Gbf; wann=21.12.2026; text=ausgefallen
+durchfuehrung	rede	äh, die Nachtschicht am Übungstal Tunnel vom 18., die haben wir gemacht, vermerk das	ort=Übungstal Tunnel; wann=18.12.2026; text=durchgeführt
+durchfuehrung	mundart	D'Schicht am Testdorfer BÜ vom Montag isch ausg'falle, trag's ei	ort=Testdorf BÜ; wann=21.12.2026; text=ausgefallen
+durchfuehrung	mundart	Modellingen von jestern is jelaufen wie jeschmiert, trag die Durchführung ein	ort=Modellingen Hbf; wann=23.12.2026; text=durchgeführt
+durchfuehrung	mundart	Die Schicht in Beispielhausen am Dinsdaach es usjefalle, dun dat fassthalde	ort=Beispielhausen Bf; wann=22.12.2026; text=ausgefallen
+durchfuehrung	tipp	durchfürung musterstadt 23.12 eintragen	ort=Musterstadt Gbf; wann=23.12.2026; text=durchgeführt
+durchfuehrung	tipp	schicht ubungstal gesten ausgefalen	ort=Übungstal Tunnel; wann=23.12.2026; text=ausgefallen
+durchfuehrung	tipp	probeheim 17.12 wurde durchgefürt	ort=Probeheim Strecke; wann=17.12.2026; text=durchgeführt
+durchfuehrung	ohnewort	Am Bahnübergang in Testdorf haben wir am 18. tatsächlich gearbeitet, das muss nachträglich als erledigt rein	ort=Testdorf BÜ; wann=18.12.2026; text=durchgeführt
+durchfuehrung	ohnewort	Kunde Eins hat Modellingen für vorgestern kurzfristig abgeblasen, keiner war draußen, halt das für die Schicht fest	ort=Modellingen Hbf; wann=22.12.2026; text=ausgefallen; kunde=Kunde Eins
+durchfuehrung	ohnewort	Die Sicherung in Beispielhausen am Montag ist wie bestellt über die Bühne gegangen	ort=Beispielhausen Bf; wann=21.12.2026; text=durchgeführt
+durchfuehrung	wenigdeutsch	Musterstadt Arbeit gestern nicht gemacht, schreiben	ort=Musterstadt Gbf; wann=23.12.2026; text=ausgefallen
+durchfuehrung	zwei	Trag die Schicht Probeheim von gestern als durchgeführt ein und schick Kunde Zwei Bescheid	ort=Probeheim Strecke; wann=23.12.2026; text=durchgeführt
+durchfuehrung	fehlt	Die Schicht von gestern wurde durchgeführt, trag das nach	fragt=ort
+durchfuehrung	fehlt	Beispielhausen ist ausgefallen, bitte vermerken	fragt=wann
+zeit-notiz	kurz	Notiz Alba gestern: später Schluss	wer=Alba Testmann; wann=23.12.2026; text=später Schluss
+zeit-notiz	kurz	notier Arvid: Pause verkürzt	wer=Arvid Brachfeld; text=Pause verkürzt
+zeit-notiz	kurz	Vermerk zu Elifs Arbeitszeit heute	wer=Elif Übungsberg; wann=24.12.2026
+zeit-notiz	rede	du, schreib beim Joris zur Arbeitszeit von gestern dazu, dass er ne halbe Stunde länger war	wer=Joris Fernbach; wann=23.12.2026; text=30 Minuten länger
+zeit-notiz	rede	also bei der Cleo am Dienstag, mach ne Notiz an die Zeit, Funkübergabe hat gedauert	wer=Cleo Musterfeld; wann=22.12.2026; text=Funkübergabe hat gedauert
+zeit-notiz	rede	sag mal, kannst du beim Sverre notieren, dass er heute eine Viertelstunde später anfing, nicht ändern, nur notieren	wer=Sverre Morgental; wann=24.12.2026; text=15 Minuten später angefangen
+zeit-notiz	mundart	Schreib beim Dario a Notiz na zur Arbeitszeit von geschtern: Stau bei dr Abfahrt	wer=Dario Beispiel; wann=23.12.2026; text=Stau bei der Abfahrt
+zeit-notiz	mundart	Kritzel ma bei Brunon zum Montach dran: zwanzich Minuten länger	wer=Bruno Probst-Probe; wann=21.12.2026; text=20 Minuten länger
+zeit-notiz	mundart	Notier beim Enno zur Zigg vun jester, dat hä noch opjerüümp hät	wer=Enno Sandmark; wann=23.12.2026; text=noch aufgeräumt
+zeit-notiz	tipp	notir zur arbeitszeit linus 22.12: 45 min länger	wer=Linus Tannreich; wann=22.12.2026; text=45 Minuten länger
+zeit-notiz	tipp	korektur notiz alba 18.12 früher schlus	wer=Alba Testmann; wann=18.12.2026; text=früher Schluss
+zeit-notiz	tipp	arvid arbeitszeit vermerk: absperrgiter abgebaut	wer=Arvid Brachfeld; text=Absperrgitter abgebaut
+zeit-notiz	ohnewort	Halt bei Elif am 17. schriftlich fest, dass das Ende eigentlich eine Stunde später war, ohne schon was umzubuchen	wer=Elif Übungsberg; wann=17.12.2026; text=Ende eine Stunde später
+zeit-notiz	ohnewort	Joris' Stunden gestern bleiben erst mal stehen, aber häng den Hinweis dran: Ablösung kam zu spät	wer=Joris Fernbach; wann=23.12.2026; text=Ablösung kam zu spät
+zeit-notiz	ohnewort	Damit's nicht vergessen wird: Cleo hat am Montag noch die Warnleuchten eingesammelt, merk das bei der Zeit an	wer=Cleo Musterfeld; wann=21.12.2026; text=Warnleuchten eingesammelt
+zeit-notiz	wenigdeutsch	Piet gestern 30 Minute mehr, nur Notiz	wer=Piet Entwurf; wann=23.12.2026; text=30 Minuten mehr
+zeit-notiz	zwei	Notier zu Darios Arbeitszeit heute 30 Minuten länger und sag seinem Teamleiter Bescheid	wer=Dario Beispiel; wann=24.12.2026; text=30 Minuten länger
+zeit-notiz	zwei	Bei Bruno am 22. vermerken, dass er länger blieb, und bei Enno ebenso	wer=Bruno Probst-Probe; wann=22.12.2026; text=länger geblieben; wer2=Enno Sandmark
+zeit-notiz	fehlt	Notier zur Arbeitszeit von Alba: eine Stunde länger	fragt=wann
+zeit-notiz	fehlt	Schreib eine Notiz zur Arbeitszeit von gestern, 30 Minuten länger	fragt=wer
+abrechnung-gesehen	kurz	Albas Abrechnung als gesehen	wer=Alba Testmann
+abrechnung-gesehen	kurz	Haken gesehen bei Arvid Montag	wer=Arvid Brachfeld; wann=21.12.2026
+abrechnung-gesehen	kurz	Elifs abgerechnete Stunden abhaken	wer=Elif Übungsberg
+abrechnung-gesehen	rede	du, die abgerechneten Stunden vom Joris hab ich angeschaut, markier die als gesehen	wer=Joris Fernbach
+abrechnung-gesehen	rede	also die Cleo ihre Abrechnung von Dienstag, kenn ich jetzt, kannste auf gesehen setzen	wer=Cleo Musterfeld; wann=22.12.2026
+abrechnung-gesehen	rede	äh, Piet, die abgerechneten Stunden vom Montag, hab's zur Kenntnis genommen, hak's ab	wer=Piet Entwurf; wann=21.12.2026
+abrechnung-gesehen	rede	sag mal, setz beim Sverre die Stunden, die abgerechnet wurden, auf gesehen	wer=Sverre Morgental
+abrechnung-gesehen	mundart	Die abg'rechnete Schtunde vom Dario hab i g'sehe, mach en Hoke dra	wer=Dario Beispiel
+abrechnung-gesehen	mundart	Am Enno seine ogrechnetn Stundn host i gseng, markier des	wer=Enno Sandmark
+abrechnung-gesehen	tipp	abgerechnete stunden linus als gesehn markiren	wer=Linus Tannreich
+abrechnung-gesehen	tipp	alba abrechung 18.12 gesehen	wer=Alba Testmann; wann=18.12.2026
+abrechnung-gesehen	tipp	markir arvids abgerechnete stundn als geshen	wer=Arvid Brachfeld
+abrechnung-gesehen	ohnewort	Was für Elif gestern verrechnet wurde, habe ich zur Kenntnis genommen, nimm es aus meiner Neu-Liste	wer=Elif Übungsberg; wann=23.12.2026
+abrechnung-gesehen	ohnewort	Die Meldung über Joris' verbuchte Stunden ist bei mir angekommen, sie muss nicht mehr aufleuchten	wer=Joris Fernbach
+abrechnung-gesehen	ohnewort	Cleos abgerechnete Zeit hab ich durchgelesen, passt, kein Handlungsbedarf, nur abhaken	wer=Cleo Musterfeld
+abrechnung-gesehen	wenigdeutsch	Piet Abrechnung ich habe gesehen, markieren	wer=Piet Entwurf
+abrechnung-gesehen	wenigdeutsch	Sverre Stunden gerechnet, ich schon schauen, Haken	wer=Sverre Morgental
+abrechnung-gesehen	zwei	Brunos Abrechnung auf gesehen setzen, und Ennos ebenfalls	wer=Bruno Probst-Probe; wer2=Enno Sandmark
+abrechnung-gesehen	fehlt	Markier die abgerechneten Stunden als gesehen	fragt=wer
+abrechnung-gesehen	fehlt	Die Abrechnung von dem einen Kollegen hab ich gesehen, hak sie ab	fragt=wer
+ist-aendern	kurz	Alba gestern 7 bis 15	wer=Alba Testmann; wann=23.12.2026; text=07:00-15:00
+ist-aendern	kurz	Linus Arbeitszeit Montag korrigieren	wer=Linus Tannreich; wann=21.12.2026
+ist-aendern	kurz	setz Arvid heute 6–14	wer=Arvid Brachfeld; wann=24.12.2026; text=06:00-14:00
+ist-aendern	kurz	Elifs Arbeitsende Dienstag 18 Uhr	wer=Elif Übungsberg; wann=22.12.2026; text=Ende 18:00
+ist-aendern	rede	du, beim Joris am Montag stimmt die Arbeitszeit nicht, der hat von acht bis siebzehn Uhr gearbeitet, änder das	wer=Joris Fernbach; wann=21.12.2026; text=08:00-17:00
+ist-aendern	rede	also die Cleo, gestern, ihre Zeit muss auf sechs bis halb drei, mach das mal	wer=Cleo Musterfeld; wann=23.12.2026; text=06:00-14:30
+ist-aendern	rede	äh, Piet, Dienstag, der Anfang war um fünf, nicht um sechs, korrigier die Arbeitszeit	wer=Piet Entwurf; wann=22.12.2026; text=Anfang 05:00
+ist-aendern	mundart	Änder dem Dario sei Arbeitszeit vom Montag auf siebene bis viere	wer=Dario Beispiel; wann=21.12.2026; text=07:00-16:00
+ist-aendern	mundart	Mach beim Bruno jestern zehne bis achtzehn Uhr, det andre is Murks	wer=Bruno Probst-Probe; wann=23.12.2026; text=10:00-18:00
+ist-aendern	tipp	arbeitzeit alba 18.12 korigieren bis 17:30	wer=Alba Testmann; wann=18.12.2026; text=Ende 17:30
+ist-aendern	tipp	arvid gestern arbeitszet 8-12 aendern	wer=Arvid Brachfeld; wann=23.12.2026; text=08:00-12:00
+ist-aendern	ohnewort	Elif hat am Montag erst um halb neun losgelegt und bis fünf geschuftet, so muss es im Tag stehen	wer=Elif Übungsberg; wann=21.12.2026; text=08:30-17:00
+ist-aendern	ohnewort	Bei Joris steht gestern Feierabend 14 Uhr, in Wahrheit war er bis 19 Uhr draußen, stell es um	wer=Joris Fernbach; wann=23.12.2026; text=Ende 19:00
+ist-aendern	ohnewort	Cleos Stempel vom 16. sind Unfug, richtig wäre Beginn 7, Schluss 15 Uhr, überschreib das	wer=Cleo Musterfeld; wann=16.12.2026; text=07:00-15:00
+ist-aendern	wenigdeutsch	Piet Montag Arbeit 6 bis 15, falsch jetzt, ändern	wer=Piet Entwurf; wann=21.12.2026; text=06:00-15:00
+ist-aendern	wenigdeutsch	Sverre gestern Ende nicht 16, ist 17 Uhr	wer=Sverre Morgental; wann=23.12.2026; text=Ende 17:00
+ist-aendern	zwei	Korrigier Darios Arbeitszeit am 22.12. auf 7 bis 17 Uhr und gib sie gleich frei	wer=Dario Beispiel; wann=22.12.2026; text=07:00-17:00
+ist-aendern	zwei	Setz Bruno heute von 6 bis 13 Uhr, und Enno genauso	wer=Bruno Probst-Probe; wann=24.12.2026; text=06:00-13:00; wer2=Enno Sandmark
+ist-aendern	fehlt	Korrigier die Arbeitszeit von Alba gestern	fragt=wann
+ist-aendern	fehlt	Setz die Arbeitszeit auf 7 bis 16 Uhr	fragt=wer
+ist-frei	kurz	Arbeitszeit Linus gestern freigeben	wer=Linus Tannreich; wann=23.12.2026
+ist-frei	kurz	gib Arvids Arbeitszeit frei	wer=Arvid Brachfeld
+ist-frei	kurz	Freigabe Arbeitszeiten Montag	wann=21.12.2026
+ist-frei	rede	du, die Arbeitszeit vom Joris am Dienstag passt, gib die frei	wer=Joris Fernbach; wann=22.12.2026
+ist-frei	rede	also die Arbeitszeiten von der Cleo, die kannste jetzt alle freigeben	wer=Cleo Musterfeld
+ist-frei	rede	äh, Piet, heute, Arbeitszeit ist in Ordnung, Freigabe bitte	wer=Piet Entwurf; wann=24.12.2026
+ist-frei	rede	sag mal, schaltest du dem Sverre seine Arbeitszeit vom 17. frei	wer=Sverre Morgental; wann=17.12.2026
+ist-frei	mundart	Gib dem Dario sei Arbeitszeit vom Montag frei, die isch recht	wer=Dario Beispiel; wann=21.12.2026
+ist-frei	mundart	Hau ma die Freigabe uff Brunos Arbeitszeiten, allet schick	wer=Bruno Probst-Probe
+ist-frei	mundart	Dun dem Enno sing Arbeidszigg vun jester freijevve	wer=Enno Sandmark; wann=23.12.2026
+ist-frei	tipp	arbeitszeit linus 22.12 freigben	wer=Linus Tannreich; wann=22.12.2026
+ist-frei	tipp	arbeitszeitn alba frei gebn	wer=Alba Testmann
+ist-frei	tipp	gib die arbeitzeiten von arvid fei	wer=Arvid Brachfeld
+ist-frei	ohnewort	Elifs Tag gestern ist geprüft und in Ordnung, der darf so in die Lohnrechnung	wer=Elif Übungsberg; wann=23.12.2026
+ist-frei	ohnewort	An Joris' Stunden vom Montag gibt's nichts auszusetzen, mach den grünen Haken zum Abrechnen dran	wer=Joris Fernbach; wann=21.12.2026
+ist-frei	ohnewort	Cleo ihre Zeiten sind kontrolliert, die können jetzt raus an die Lohnbuchhaltung	wer=Cleo Musterfeld
+ist-frei	wenigdeutsch	Sverre gestern Stunden richtig, bitte Freigabe	wer=Sverre Morgental; wann=23.12.2026
+ist-frei	zwei	Arbeitszeiten von Bruno freigeben, und die von Enno auch	wer=Bruno Probst-Probe; wer2=Enno Sandmark
+ist-frei	fehlt	Gib die Arbeitszeit frei	fragt=wer
+ist-frei	fehlt	Alba wartet auf die Freigabe der Arbeitszeit von einem Tag, mach die	fragt=wann
+vorschuss-neu	kurz	Vorschuss Linus 150 Euro	wer=Linus Tannreich; betrag=150
+vorschuss-neu	kurz	trag Arvid Vorschuss ein: 80	wer=Arvid Brachfeld; betrag=80
+vorschuss-neu	kurz	neuer Vorschuss Elif 200	wer=Elif Übungsberg; betrag=200
+vorschuss-neu	kurz	Alba Vorschuss 60 erfassen	wer=Alba Testmann; betrag=60
+vorschuss-neu	rede	also die Cleo braucht was vorab, hundertfuffzig, schreib den Vorschuss rein	wer=Cleo Musterfeld; betrag=150
+vorschuss-neu	rede	äh, Piet, Vorschuss, fünfzig Euro, hab ich ihm bar gegeben, erfass das	wer=Piet Entwurf; betrag=50; text=bar
+vorschuss-neu	rede	sag mal, leg für den Sverre nen Vorschuss an, zweihundertfünfzig	wer=Sverre Morgental; betrag=250
+vorschuss-neu	mundart	Schreib em Dario en Vorschuss vo hondert Euro nei	wer=Dario Beispiel; betrag=100
+vorschuss-neu	mundart	Trag ma fürn Bruno 'nen Vorschuss ein, zwee Hunnis	wer=Bruno Probst-Probe; betrag=200
+vorschuss-neu	mundart	Da Enno mecht an Vorschuss, hundertzwanzg Euro, leg n o	wer=Enno Sandmark; betrag=120
+vorschuss-neu	tipp	vorschus linus 90 euro eintragen	wer=Linus Tannreich; betrag=90
+vorschuss-neu	tipp	vorschuß alba 75€ eintrgen	wer=Alba Testmann; betrag=75
+vorschuss-neu	ohnewort	Joris hat schon mal 100 Euro aus der Kasse auf seinen nächsten Lohn bekommen, halt das fest	wer=Joris Fernbach; betrag=100
+vorschuss-neu	ohnewort	Cleo fragt, ob sie 220 Euro früher haben kann, leg die Anfrage an	wer=Cleo Musterfeld; betrag=220
+vorschuss-neu	wenigdeutsch	Piet will Geld früher, 100 Euro, bitte schreiben	wer=Piet Entwurf; betrag=100
+vorschuss-neu	wenigdeutsch	Sverre Vorschuss 50, neu eintragen	wer=Sverre Morgental; betrag=50
+vorschuss-neu	zwei	Trag für Dario 130 Euro Vorschuss ein und erinner mich ans Unterschreiben	wer=Dario Beispiel; betrag=130
+vorschuss-neu	zwei	Vorschuss für Bruno anlegen über 70 Euro, und für Enno auch 70	wer=Bruno Probst-Probe; betrag=70; wer2=Enno Sandmark
+vorschuss-neu	fehlt	Trag einen Vorschuss für Alba ein	fragt=betrag
+vorschuss-neu	fehlt	Trag 100 Euro Vorschuss ein	fragt=wer
+vorschuss-weg	kurz	Albas Vorschuss löschen	wer=Alba Testmann
+vorschuss-weg	kurz	Vorschuss Linus wieder raus	wer=Linus Tannreich
+vorschuss-weg	kurz	lösch Arvids Vorschuss 50 Euro	wer=Arvid Brachfeld; betrag=50
+vorschuss-weg	kurz	Elif Vorschuss-Eintrag weg	wer=Elif Übungsberg
+vorschuss-weg	rede	du, der Vorschuss beim Joris ist doppelt drin, lösch einen	wer=Joris Fernbach; text=doppelt
+vorschuss-weg	rede	also den Vorschuss von der Cleo, den hab ich falsch angelegt, schmeiß den raus	wer=Cleo Musterfeld; text=falsch angelegt
+vorschuss-weg	rede	äh, Piet will seinen Vorschuss doch nicht, nimm den Eintrag raus	wer=Piet Entwurf; text=will nicht mehr
+vorschuss-weg	rede	sag mal, kannste dem Sverre seinen Vorschuss von gestern wieder löschen	wer=Sverre Morgental; wann=23.12.2026
+vorschuss-weg	mundart	Lösch dem Dario sein Vorschuss, der war en Irrtum	wer=Dario Beispiel; text=Irrtum
+vorschuss-weg	mundart	Kipp ma den Vorschuss von Brunon, den jibt's so nich	wer=Bruno Probst-Probe
+vorschuss-weg	tipp	vorschus von linus löschen	wer=Linus Tannreich
+vorschuss-weg	tipp	loesch den vorschuss alba 100 euro	wer=Alba Testmann; betrag=100
+vorschuss-weg	ohnewort	Bei Elif steht eine Vorauszahlung drin, die nie beantragt wurde, die muss komplett verschwinden	wer=Elif Übungsberg
+vorschuss-weg	ohnewort	Cleos Vorabzahlung von letzter Woche war nur ein Test von mir, raus aus der Liste	wer=Cleo Musterfeld; text=Test
+vorschuss-weg	wenigdeutsch	Piet Vorschuss falsch, weg	wer=Piet Entwurf
+vorschuss-weg	wenigdeutsch	Sverre Vorschuss nicht gibt, bitte löschen	wer=Sverre Morgental
+vorschuss-weg	zwei	Lösch Darios Vorschuss und leg ihn neu mit 90 Euro an	wer=Dario Beispiel
+vorschuss-weg	zwei	Vorschuss von Bruno löschen, und sag ihm, warum	wer=Bruno Probst-Probe
+vorschuss-weg	fehlt	Lösch den Vorschuss, der ist doppelt	fragt=wer
+vorschuss-weg	fehlt	Einer von den Vorschüssen muss gelöscht werden	fragt=wer
+stundensatz	kurz	Linus ab Januar 20 Euro	wer=Linus Tannreich; betrag=20; wann=01.01.2027
+stundensatz	kurz	neuer Stundensatz Arvid: 17,50	wer=Arvid Brachfeld; betrag=17,50
+stundensatz	kurz	Elif Stundenlohn jetzt 19	wer=Elif Übungsberg; betrag=19
+stundensatz	rede	du, der Joris kriegt jetzt sechzehn Euro die Stunde, trag den Satz ein	wer=Joris Fernbach; betrag=16
+stundensatz	rede	also bei der Cleo hat sich der Stundensatz geändert, einundzwanzig ab Februar	wer=Cleo Musterfeld; betrag=21; wann=01.02.2027
+stundensatz	rede	äh, Piet, neuer Satz, fünfzehn fünfzig, schreib das rein	wer=Piet Entwurf; betrag=15,50
+stundensatz	rede	sag mal, setz den Stundensatz vom Sverre auf zweiundzwanzig, der ist jetzt BÜP	wer=Sverre Morgental; betrag=22; text=BÜP
+stundensatz	mundart	Stell dem Dario sein Schtundesatz uff achtzeh Euro	wer=Dario Beispiel; betrag=18
+stundensatz	mundart	Der Bruno kriegt jetzt neunzehn Mäuse die Stunde, trag's ein	wer=Bruno Probst-Probe; betrag=19
+stundensatz	mundart	Am Enno sei Stundnsotz steigt auf zwanzg Euro, schreib's auf	wer=Enno Sandmark; betrag=20
+stundensatz	tipp	stundensaz linus 17 euro	wer=Linus Tannreich; betrag=17
+stundensatz	tipp	stundesatz alba ab 01.03.2027 auf 23	wer=Alba Testmann; betrag=23; wann=01.03.2027
+stundensatz	tipp	setz arvid stunden satz 16,80	wer=Arvid Brachfeld; betrag=16,80
+stundensatz	ohnewort	Elif bekommt ab nächstem Jahr zwei Euro mehr und landet bei 21 pro Stunde	wer=Elif Übungsberg; betrag=21; wann=01.01.2027
+stundensatz	ohnewort	Cleo soll künftig für jede Stunde 17 Euro verdienen	wer=Cleo Musterfeld; betrag=17
+stundensatz	wenigdeutsch	Piet jetzt 16 Euro eine Stunde, ändern	wer=Piet Entwurf; betrag=16
+stundensatz	wenigdeutsch	Sverre neue Geld pro Stunde 19, bitte	wer=Sverre Morgental; betrag=19
+stundensatz	zwei	Trag für Dario 20 Euro Stundensatz ein und mach ihm ein Schreiben dazu	wer=Dario Beispiel; betrag=20
+stundensatz	zwei	Stundensatz von Bruno auf 18 ab Januar, und den von Enno auch	wer=Bruno Probst-Probe; betrag=18; wann=01.01.2027; wer2=Enno Sandmark
+stundensatz	fehlt	Trag einen Stundensatz von 19 Euro ein	fragt=wer
+azk-auszahlen	kurz	Alba 8 Überstunden auszahlen	wer=Alba Testmann; menge=8
+azk-auszahlen	kurz	Linus Überstunden November zahlen	wer=Linus Tannreich; wann=11/2026
+azk-auszahlen	kurz	zahl Arvid 15 Überstunden	wer=Arvid Brachfeld; menge=15
+azk-auszahlen	kurz	Elif Überstunden bitte auszahlen	wer=Elif Übungsberg
+azk-auszahlen	rede	du, der Joris will seine Überstunden lieber als Geld, zahl ihm zwölf aus	wer=Joris Fernbach; menge=12
+azk-auszahlen	rede	also bei der Cleo, die Überstunden vom November, die kommen aufs Konto, also aufs Bankkonto, auszahlen	wer=Cleo Musterfeld; wann=11/2026
+azk-auszahlen	rede	äh, Piet, zwanzig Überstunden, die soll er im Dezember ausbezahlt kriegen	wer=Piet Entwurf; menge=20; wann=12/2026
+azk-auszahlen	rede	sag mal, zahl dem Sverre mal fünf von seinen Überstunden aus	wer=Sverre Morgental; menge=5
+azk-auszahlen	mundart	Brunon seine Üstunden vom November, zahl die ma aus	wer=Bruno Probst-Probe; wann=11/2026
+azk-auszahlen	mundart	Am Enno zohlst sechs Überstundn aus, gell	wer=Enno Sandmark; menge=6
+azk-auszahlen	tipp	überstundn linus auszaln 14	wer=Linus Tannreich; menge=14
+azk-auszahlen	tipp	zahl alba die ueberstunden von november aus	wer=Alba Testmann; wann=11/2026
+azk-auszahlen	tipp	arvid übersunden auszahlen 9 stück	wer=Arvid Brachfeld; menge=9
+azk-auszahlen	ohnewort	Elif möchte die 16 Stunden, die zu viel gearbeitet sind, nicht abfeiern, sondern Geld dafür sehen	wer=Elif Übungsberg; menge=16
+azk-auszahlen	ohnewort	Joris' Plusstunden sollen diesmal mit aufs Gehalt, statt stehenzubleiben	wer=Joris Fernbach
+azk-auszahlen	ohnewort	Von Cleos Zeitguthaben bitte 7 Stunden in Euro umwandeln und überweisen	wer=Cleo Musterfeld; menge=7
+azk-auszahlen	wenigdeutsch	Sverre 10 Überstunde Geld geben	wer=Sverre Morgental; menge=10
+azk-auszahlen	zwei	Zahl Dario 8 Überstunden aus und sag ihm, wann das Geld kommt	wer=Dario Beispiel; menge=8
+azk-auszahlen	fehlt	Zahl die Überstunden im November aus	fragt=wer
+azk-auszahlen	fehlt	Alba soll was von den Überstunden ausbezahlt kriegen, aber nicht alles	fragt=menge
+azk-vortragen	kurz	Albas Überstunden vortragen	wer=Alba Testmann
+azk-vortragen	kurz	Linus Überstunden November vortragen	wer=Linus Tannreich; wann=11/2026
+azk-vortragen	kurz	Arvid: Überstunden stehen lassen	wer=Arvid Brachfeld
+azk-vortragen	kurz	trag Elifs Überstunden vor	wer=Elif Übungsberg
+azk-vortragen	rede	du, beim Joris zahlen wir nix aus, trag seine Überstunden in den nächsten Monat vor	wer=Joris Fernbach
+azk-vortragen	rede	also die Cleo ihre Überstunden vom November, die nehmen wir mit, vortragen	wer=Cleo Musterfeld; wann=11/2026
+azk-vortragen	rede	äh, Piet will die Überstunden aufheben für den Sommer, trag die vor	wer=Piet Entwurf; text=für den Sommer
+azk-vortragen	rede	sag mal, beim Sverre die Überstunden vom Oktober einfach vortragen, ja	wer=Sverre Morgental; wann=10/2026
+azk-vortragen	mundart	Dem Dario seine Überschtunde trägsch vor, net auszahle	wer=Dario Beispiel
+azk-vortragen	mundart	Am Enno seine Überstundn vom November tragst vor, passt	wer=Enno Sandmark; wann=11/2026
+azk-vortragen	tipp	überstunden linus vortargen	wer=Linus Tannreich
+azk-vortragen	tipp	trag die ueberstunden von alba aus november vor	wer=Alba Testmann; wann=11/2026
+azk-vortragen	ohnewort	Elifs Plus vom November soll weder ausgezahlt noch gestrichen werden, nimm es einfach mit in den Dezember	wer=Elif Übungsberg; wann=11/2026
+azk-vortragen	ohnewort	Joris möchte sein Guthaben behalten und später freinehmen, schieb es weiter	wer=Joris Fernbach
+azk-vortragen	ohnewort	Die zu viel geleisteten Stunden von Cleo bleiben auf der Uhr für nächstes Jahr	wer=Cleo Musterfeld; text=für nächstes Jahr
+azk-vortragen	wenigdeutsch	Piet Extra Stunden nicht Geld, nächste Monat	wer=Piet Entwurf
+azk-vortragen	wenigdeutsch	Sverre Überstunden aufheben, bitte	wer=Sverre Morgental
+azk-vortragen	zwei	Trag Darios Überstunden vor und erklär ihm, dass nichts verfällt	wer=Dario Beispiel
+azk-vortragen	zwei	Bei Bruno die Überstunden vom November vortragen, bei Enno genauso	wer=Bruno Probst-Probe; wann=11/2026; wer2=Enno Sandmark
+azk-vortragen	fehlt	Die Überstunden von dem Kollegen nicht auszahlen, sondern vortragen	fragt=wer
+azk-ausgleichen	kurz	Albas Minus ausgleichen	wer=Alba Testmann
+azk-ausgleichen	kurz	gleiche Arvids November-Minus aus	wer=Arvid Brachfeld; wann=11/2026
+azk-ausgleichen	kurz	Elif Minus vom Konto decken	wer=Elif Übungsberg
+azk-ausgleichen	rede	du, der Joris ist im November ins Minus gerutscht, gleich das aus seinem Konto aus	wer=Joris Fernbach; wann=11/2026
+azk-ausgleichen	rede	äh, Piet sein Minus vom Oktober, das verrechnen wir mit dem Guthaben	wer=Piet Entwurf; wann=10/2026
+azk-ausgleichen	rede	sag mal, kannste beim Sverre das Minus ausm Konto stopfen	wer=Sverre Morgental
+azk-ausgleichen	mundart	Brunon sein Minus kannste vom Konto abknapsen, dit reicht locker	wer=Bruno Probst-Probe
+azk-ausgleichen	mundart	Am Enno sei Minus vom November holst ausm Konto, gell	wer=Enno Sandmark; wann=11/2026
+azk-ausgleichen	tipp	minus linus aus dem konto ausgleichn	wer=Linus Tannreich
+azk-ausgleichen	tipp	gleich das minus von alba novemebr aus	wer=Alba Testmann; wann=11/2026
+azk-ausgleichen	tipp	arvid minsu vom konto ausgleichen	wer=Arvid Brachfeld
+azk-ausgleichen	ohnewort	Elif hat im November zu wenig Stunden zusammen, nimm die fehlenden aus dem angesparten Guthaben	wer=Elif Übungsberg; wann=11/2026
+azk-ausgleichen	ohnewort	Damit Joris beim Gehalt nichts abgezogen wird, sollen die fehlenden Stunden aus dem Zeitpolster kommen	wer=Joris Fernbach
+azk-ausgleichen	ohnewort	Cleo liegt 11 Stunden unter Soll, füll das mit früher Angespartem auf	wer=Cleo Musterfeld; menge=11
+azk-ausgleichen	wenigdeutsch	Piet zu wenig Stunden, nimm von Konto	wer=Piet Entwurf
+azk-ausgleichen	wenigdeutsch	Sverre Minus, bitte mit Konto gut machen	wer=Sverre Morgental
+azk-ausgleichen	zwei	Gleiche Darios Minus aus dem Konto aus und zeig mir, was übrig bleibt	wer=Dario Beispiel
+azk-ausgleichen	zwei	Das Minus von Bruno im November aus dem Konto ausgleichen, und das von Enno auch	wer=Bruno Probst-Probe; wann=11/2026; wer2=Enno Sandmark
+azk-ausgleichen	fehlt	Gleiche das Minus aus dem Konto aus	fragt=wer
+azk-ausgleichen	fehlt	Einer hat im November Minus, deck das aus seinem Konto	fragt=wer
+lohn-freigeben	kurz	Albas Lohn November freigeben	wer=Alba Testmann; wann=11/2026
+lohn-freigeben	kurz	gib Linus' Lohn frei	wer=Linus Tannreich
+lohn-freigeben	kurz	Elif Lohn kann raus	wer=Elif Übungsberg
+lohn-freigeben	rede	du, die Abrechnung vom Joris hab ich geprüft, gib seinen Lohn für November frei	wer=Joris Fernbach; wann=11/2026
+lohn-freigeben	rede	also bei der Cleo passt jetzt alles, Lohn freigeben bitte	wer=Cleo Musterfeld
+lohn-freigeben	rede	äh, Piet wartet aufs Geld, mach die Lohnfreigabe für den letzten Monat	wer=Piet Entwurf; wann=11/2026
+lohn-freigeben	rede	sag mal, kannste dem Sverre seinen Lohn vom November freischalten	wer=Sverre Morgental; wann=11/2026
+lohn-freigeben	mundart	Gib em Dario sein Lohn für November frei, der wartet scho	wer=Dario Beispiel; wann=11/2026
+lohn-freigeben	mundart	Dun dem Enno singe Lohn vum November freijevve	wer=Enno Sandmark; wann=11/2026
+lohn-freigeben	tipp	lohn von linus für novembr freigben	wer=Linus Tannreich; wann=11/2026
+lohn-freigeben	tipp	gib den lon von alba frei	wer=Alba Testmann
+lohn-freigeben	tipp	lohnfreigabe arvid novemer	wer=Arvid Brachfeld; wann=11/2026
+lohn-freigeben	ohnewort	Joris' Geld vom Oktober ist noch blockiert, die Zahlen stimmen aber, also grünes Licht	wer=Joris Fernbach; wann=10/2026
+lohn-freigeben	ohnewort	Bei Cleo kann die Auszahlung für November losgehen	wer=Cleo Musterfeld; wann=11/2026
+lohn-freigeben	wenigdeutsch	Piet Geld November okay, du freigeben	wer=Piet Entwurf; wann=11/2026
+lohn-freigeben	wenigdeutsch	Sverre Lohn bitte frei machen	wer=Sverre Morgental
+lohn-freigeben	zwei	Gib Darios Lohn für November frei und sag ihm, dass er bald kommt	wer=Dario Beispiel; wann=11/2026
+lohn-freigeben	zwei	Lohn von Bruno freigeben, und den von Enno gleich mit	wer=Bruno Probst-Probe; wer2=Enno Sandmark
+lohn-freigeben	fehlt	Gib den Lohn für November frei	fragt=wer
+lohn-freigeben	fehlt	Alba braucht die Lohnfreigabe, mach mal	fragt=wann
+lohn-freigabe-weg	kurz	Freigabe Linus November zurück	wer=Linus Tannreich; wann=11/2026
+lohn-freigabe-weg	kurz	stopp Arvids freigegebenen Lohn	wer=Arvid Brachfeld
+lohn-freigabe-weg	kurz	Lohnfreigabe Elif wieder aufheben	wer=Elif Übungsberg
+lohn-freigabe-weg	rede	du, ich hab dem Joris seinen Lohn zu früh freigegeben, nimm die Freigabe zurück	wer=Joris Fernbach
+lohn-freigabe-weg	rede	also bei der Cleo die Freigabe vom November, die muss wieder weg, da stimmt die Verpflegung nicht	wer=Cleo Musterfeld; wann=11/2026; text=Verpflegung stimmt nicht
+lohn-freigabe-weg	rede	sag mal, kannste beim Sverre die Freigabe fürn Oktober rückgängig machen	wer=Sverre Morgental; wann=10/2026
+lohn-freigabe-weg	mundart	Nemm em Dario sei Lohnfreigab wieder zrück, do isch en Fehler drin	wer=Dario Beispiel; text=Fehler drin
+lohn-freigabe-weg	mundart	Dem Enno sei Freigob vom November nimmst zruck, schnell	wer=Enno Sandmark; wann=11/2026
+lohn-freigabe-weg	tipp	lohnfreigabe linus zurüknehmen	wer=Linus Tannreich
+lohn-freigabe-weg	tipp	nim die freigabe von alba november zurück	wer=Alba Testmann; wann=11/2026
+lohn-freigabe-weg	tipp	arvid lohn freigbe aufheben	wer=Arvid Brachfeld
+lohn-freigabe-weg	ohnewort	Elifs Gehalt darf doch noch nicht raus, obwohl ich schon grünes Licht gegeben hatte	wer=Elif Übungsberg
+lohn-freigabe-weg	ohnewort	Halt das Geld für Joris vom November wieder an, mein Okay war voreilig	wer=Joris Fernbach; wann=11/2026
+lohn-freigabe-weg	ohnewort	Cleos Lohn muss nochmal gesperrt werden, ich hatte ihn schon durchgewunken	wer=Cleo Musterfeld
+lohn-freigabe-weg	wenigdeutsch	Piet Lohn frei war Fehler, zurück bitte	wer=Piet Entwurf
+lohn-freigabe-weg	wenigdeutsch	Sverre Geld noch nicht schicken, Freigabe weg	wer=Sverre Morgental
+lohn-freigabe-weg	zwei	Nimm Darios Lohnfreigabe zurück und schreib dazu, dass die Zulage fehlt	wer=Dario Beispiel; text=Zulage fehlt
+lohn-freigabe-weg	zwei	Die Freigabe bei Bruno für November zurücknehmen, und bei Enno auch	wer=Bruno Probst-Probe; wann=11/2026; wer2=Enno Sandmark
+lohn-freigabe-weg	fehlt	Nimm die Freigabe zurück	fragt=wer
+lohn-freigabe-weg	fehlt	Bei Alba muss eine Lohnfreigabe wieder weg, ich glaub es war nicht die letzte	fragt=wann
+lohn-monat-auf	kurz	November wieder öffnen	wann=11/2026
+lohn-monat-auf	kurz	mach den Oktober auf	wann=10/2026
+lohn-monat-auf	kurz	September nochmal öffnen	wann=09/2026
+lohn-monat-auf	rede	du, wir müssen im November noch was am Lohn ändern, mach den Monat wieder auf	wann=11/2026
+lohn-monat-auf	rede	also der Oktober ist ja abgeschlossen, den bräucht ich nochmal offen für die Abrechnung	wann=10/2026
+lohn-monat-auf	rede	äh, kannst du den letzten Monat wieder öffnen, die Chefin hat was gefunden	wann=11/2026
+lohn-monat-auf	rede	sag mal, den August beim Lohn, krieg ich den nochmal auf	wann=08/2026
+lohn-monat-auf	mundart	Mach mr dr November nomol uff, mir hen ebbes vergesse	wann=11/2026
+lohn-monat-auf	mundart	Reiß ma den Oktober wieda uff, da is wat schief	wann=10/2026
+lohn-monat-auf	mundart	Dun dä November widder opmaache, für de Lohn	wann=11/2026
+lohn-monat-auf	tipp	öfne den otkober wieder	wann=10/2026
+lohn-monat-auf	tipp	lohn monat september aufmachn	wann=09/2026
+lohn-monat-auf	ohnewort	Der Oktober in der Lohnrechnung ist dicht, ich will da aber nochmal ran	wann=10/2026
+lohn-monat-auf	ohnewort	Entriegel bitte die Gehaltsabrechnung vom September, damit wir nachbessern können	wann=09/2026
+lohn-monat-auf	wenigdeutsch	November zu, ich brauche offen für Lohn	wann=11/2026
+lohn-monat-auf	wenigdeutsch	Monat Oktober Geld, bitte wieder auf	wann=10/2026
+lohn-monat-auf	zwei	Öffne den November wieder und korrigier danach Albas Verpflegung	wann=11/2026
+lohn-monat-auf	zwei	Mach den Oktober nochmal auf, und sag der Lohnstelle Bescheid	wann=10/2026
+lohn-monat-auf	fehlt	Öffne den Monat wieder	fragt=wann
+lohn-monat-auf	fehlt	Ein abgeschlossener Monat muss nochmal auf, wegen einem Fehler beim Lohn	fragt=wann
+vorschuss-abzug	kurz	Linus Vorschuss jetzt verrechnen	wer=Linus Tannreich
+vorschuss-abzug	kurz	zieh Arvids Vorschuss ab	wer=Arvid Brachfeld
+vorschuss-abzug	kurz	Elif Vorschuss im November abziehen	wer=Elif Übungsberg; wann=11/2026
+vorschuss-abzug	rede	du, der Joris hat ja Vorschuss gekriegt, zieh den jetzt von seinem Lohn ab	wer=Joris Fernbach
+vorschuss-abzug	rede	also bei der Cleo den Vorschuss diesen Monat mit dem Gehalt verrechnen	wer=Cleo Musterfeld; wann=12/2026
+vorschuss-abzug	rede	äh, Piet seine hundert Euro Vorschuss, die kannste vom Lohn runterziehen	wer=Piet Entwurf; betrag=100
+vorschuss-abzug	rede	sag mal, denk dran, beim Sverre den Vorschuss abzuziehen, mach das gleich	wer=Sverre Morgental
+vorschuss-abzug	mundart	Zieh em Dario sein Vorschuss vom Lohn ra	wer=Dario Beispiel
+vorschuss-abzug	mundart	Knöpp Brunon den Vorschuss vom Lohn wieda ab	wer=Bruno Probst-Probe
+vorschuss-abzug	mundart	Am Enno ziagst an Vorschuss vom Lohn ob, gell	wer=Enno Sandmark
+vorschuss-abzug	tipp	vorschuss linus vom lohn abzihen	wer=Linus Tannreich
+vorschuss-abzug	tipp	zih den vorschus von alba ab	wer=Alba Testmann
+vorschuss-abzug	tipp	arvid vorschuss vom lon abziehn november	wer=Arvid Brachfeld; wann=11/2026
+vorschuss-abzug	ohnewort	Elif hat die 200 Euro vorab schon bekommen, die müssen jetzt beim Gehalt wieder einbehalten werden, also der Vorschuss	wer=Elif Übungsberg; betrag=200
+vorschuss-abzug	ohnewort	Cleo zahlt die Vorauszahlung mit dem Dezembergehalt zurück, bucht das so	wer=Cleo Musterfeld; wann=12/2026
+vorschuss-abzug	wenigdeutsch	Piet Geld vorher bekommen, jetzt von Lohn weg	wer=Piet Entwurf
+vorschuss-abzug	wenigdeutsch	Sverre Vorschuss minus bei Lohn, machen	wer=Sverre Morgental
+vorschuss-abzug	zwei	Zieh Darios Vorschuss vom Lohn ab und zeig mir, was netto bleibt	wer=Dario Beispiel
+vorschuss-abzug	fehlt	Zieh den Vorschuss vom Lohn ab	fragt=wer
+vorschuss-abzug	fehlt	Ein Vorschuss von 100 Euro muss noch vom Lohn runter	fragt=wer
+abzug-weg	kurz	Albas Abzug zurücknehmen	wer=Alba Testmann
+abzug-weg	kurz	Abzug Linus wieder raus	wer=Linus Tannreich
+abzug-weg	kurz	Elif Vorschuss-Abzug rückgängig	wer=Elif Übungsberg
+abzug-weg	rede	du, beim Joris haben wir was vom Lohn abgezogen, das nehmen wir zurück	wer=Joris Fernbach
+abzug-weg	rede	also der Abzug bei der Cleo, der kam zu früh, mach den wieder weg	wer=Cleo Musterfeld; text=zu früh
+abzug-weg	rede	sag mal, kannste beim Sverre den Abzug vom November rausnehmen	wer=Sverre Morgental; wann=11/2026
+abzug-weg	mundart	Nemm dem Dario de Abzug wieder raus, der war falsch	wer=Dario Beispiel; text=falsch
+abzug-weg	mundart	Schmeiß ma den Abzuch bei Brunon wieda raus, det war doppelt jemoppelt	wer=Bruno Probst-Probe; text=doppelt
+abzug-weg	mundart	Dem Enno singe Abzoch dun zeröck nemme	wer=Enno Sandmark
+abzug-weg	tipp	abzug von linus stonieren	wer=Linus Tannreich
+abzug-weg	tipp	nim den abzug bei alba zurük	wer=Alba Testmann
+abzug-weg	tipp	arvid abzuk rueckgaengig machen	wer=Arvid Brachfeld
+abzug-weg	ohnewort	Elif soll den Vorschuss diesen Monat doch nicht zurückzahlen müssen, das Geld darf nicht einbehalten werden	wer=Elif Übungsberg
+abzug-weg	ohnewort	Bei Joris wurde der Lohn gekürzt, obwohl er alles schon bar zurückgegeben hat, mach die Kürzung ungeschehen	wer=Joris Fernbach; text=schon bar zurückgegeben
+abzug-weg	ohnewort	Cleo bekommt die weggerechneten 50 Euro doch voll ausgezahlt	wer=Cleo Musterfeld; betrag=50
+abzug-weg	wenigdeutsch	Piet Geld weg von Lohn falsch, zurück	wer=Piet Entwurf
+abzug-weg	wenigdeutsch	Sverre Abzug nicht richtig, bitte weg machen	wer=Sverre Morgental
+abzug-weg	zwei	Nimm den Abzug bei Dario zurück und verschieb ihn auf Januar	wer=Dario Beispiel
+abzug-weg	zwei	Storniere Brunos Abzug, und sag ihm, dass er das volle Geld kriegt	wer=Bruno Probst-Probe
+abzug-weg	fehlt	Nimm den Abzug zurück	fragt=wer
+vorschuss-ja	kurz	Albas Vorschuss genehmigen	wer=Alba Testmann
+vorschuss-ja	kurz	Vorschuss Linus: ja	wer=Linus Tannreich
+vorschuss-ja	kurz	Arvids Vorschuss geht klar	wer=Arvid Brachfeld
+vorschuss-ja	kurz	Elif Vorschuss bewilligen, 100	wer=Elif Übungsberg; betrag=100
+vorschuss-ja	rede	also die Cleo kriegt ihren Vorschuss, sag ja dazu	wer=Cleo Musterfeld
+vorschuss-ja	rede	äh, Piet sein Antrag auf Vorschuss, mach den grün	wer=Piet Entwurf
+vorschuss-ja	rede	sag mal, beim Sverre seinem Vorschuss hab ich nix dagegen, genehmigen bitte	wer=Sverre Morgental
+vorschuss-ja	mundart	Nick ma Brunos Vorschuss ab, jeht in Ordnung	wer=Bruno Probst-Probe
+vorschuss-ja	mundart	Am Enno sein Vorschuss genehmigst, passt scho	wer=Enno Sandmark
+vorschuss-ja	tipp	vorschuss linus genemigen	wer=Linus Tannreich
+vorschuss-ja	tipp	genehmig den vorschus von alba	wer=Alba Testmann
+vorschuss-ja	tipp	arvid vorschuss genehmigt ja bite	wer=Arvid Brachfeld
+vorschuss-ja	ohnewort	Elif hat um Geld vorab gebeten, das ist in Ordnung, gib dem Antrag dein Ja	wer=Elif Übungsberg
+vorschuss-ja	ohnewort	Cleos Bitte um eine Vorauszahlung nehmen wir an	wer=Cleo Musterfeld
+vorschuss-ja	wenigdeutsch	Piet Vorschuss ja, okay machen	wer=Piet Entwurf
+vorschuss-ja	wenigdeutsch	Sverre kann Geld früher haben, sag ja	wer=Sverre Morgental
+vorschuss-ja	zwei	Genehmige Darios Vorschuss und sag ihm Bescheid	wer=Dario Beispiel
+vorschuss-ja	zwei	Vorschuss von Bruno genehmigen, und den von Enno auch	wer=Bruno Probst-Probe; wer2=Enno Sandmark
+vorschuss-ja	fehlt	Genehmige den Vorschuss	fragt=wer
+vorschuss-ja	fehlt	Da liegen mehrere Anfragen, den einen Vorschuss darfst du genehmigen	fragt=wer
+vorschuss-nein	kurz	Albas Vorschuss ablehnen	wer=Alba Testmann
+vorschuss-nein	kurz	Vorschuss Linus: nein	wer=Linus Tannreich
+vorschuss-nein	kurz	lehn Arvid Vorschuss ab	wer=Arvid Brachfeld
+vorschuss-nein	kurz	kein Vorschuss für Elif	wer=Elif Übungsberg
+vorschuss-nein	rede	du, der Joris kriegt keinen Vorschuss, lehn den ab, der hat noch einen laufen	wer=Joris Fernbach; text=hat noch einen laufen
+vorschuss-nein	rede	also den Antrag von der Cleo auf Vorschuss, den müssen wir leider abschmettern	wer=Cleo Musterfeld
+vorschuss-nein	rede	äh, Piet sein Vorschuss, sag nein, Probezeit	wer=Piet Entwurf; text=Probezeit
+vorschuss-nein	rede	sag mal, beim Sverre den Vorschuss ablehnen, ist zu hoch	wer=Sverre Morgental; text=zu hoch
+vorschuss-nein	mundart	Brunos Vorschuss is nich drin, hau 'n Nein druff	wer=Bruno Probst-Probe
+vorschuss-nein	mundart	Dem Enno singe Vorschuss dun avlehne, dat jeiht nit	wer=Enno Sandmark
+vorschuss-nein	tipp	vorschuss linus ablenen	wer=Linus Tannreich
+vorschuss-nein	tipp	lehne den vorschus von alba ab zu spät	wer=Alba Testmann; text=zu spät
+vorschuss-nein	tipp	arvid vorschuss abgelent bitte	wer=Arvid Brachfeld
+vorschuss-nein	ohnewort	Elif hat um Geld im Voraus gefragt, das können wir diesmal nicht machen, gib Bescheid, dass es nicht geht	wer=Elif Übungsberg
+vorschuss-nein	ohnewort	Cleos Bitte um Vorauszahlung wird abgewiesen, die Kasse ist vor Jahresende zu	wer=Cleo Musterfeld; text=Kasse vor Jahresende zu
+vorschuss-nein	wenigdeutsch	Piet Vorschuss nein, sagen nein	wer=Piet Entwurf
+vorschuss-nein	wenigdeutsch	Sverre Geld früher geht nicht, ablehnen	wer=Sverre Morgental
+vorschuss-nein	zwei	Lehn Darios Vorschuss ab und erklär ihm, dass er im Januar neu fragen kann	wer=Dario Beispiel
+vorschuss-nein	zwei	Vorschuss von Bruno ablehnen, und den von Enno genehmigen	wer=Bruno Probst-Probe
+vorschuss-nein	fehlt	Lehn den Vorschuss ab, es ist schon einer offen	fragt=wer
+lohnabrechnung-da	kurz	Alba: Lohnabrechnung ist da	wer=Alba Testmann
+lohnabrechnung-da	kurz	Linus Lohnabrechnung schicken	wer=Linus Tannreich
+lohnabrechnung-da	kurz	sag Arvid, Abrechnung da	wer=Arvid Brachfeld
+lohnabrechnung-da	kurz	Lohnabrechnung an Elif melden	wer=Elif Übungsberg
+lohnabrechnung-da	rede	du, die Lohnzettel sind fertig, gib dem Joris Bescheid, dass seiner da ist	wer=Joris Fernbach
+lohnabrechnung-da	rede	also der Cleo kannste schreiben, ihre Lohnabrechnung liegt vor	wer=Cleo Musterfeld
+lohnabrechnung-da	rede	äh, Piet fragt dauernd, teil ihm mit, dass die Abrechnung jetzt da ist	wer=Piet Entwurf
+lohnabrechnung-da	rede	sag mal, schickste dem Sverre die Nachricht wegen der Lohnabrechnung vom November	wer=Sverre Morgental; wann=11/2026
+lohnabrechnung-da	mundart	Funk Brunon ma an, sein Lohnzettel is da	wer=Bruno Probst-Probe
+lohnabrechnung-da	mundart	Sog am Enno Bscheid, dass sei Lohnabrechnung do is	wer=Enno Sandmark
+lohnabrechnung-da	tipp	lohnabrechung linus ist da sag bescheid	wer=Linus Tannreich
+lohnabrechnung-da	tipp	arvid lohnabrchnung mitteiln	wer=Arvid Brachfeld
+lohnabrechnung-da	ohnewort	Elif soll wissen, dass der Gehaltszettel für November jetzt abrufbar ist	wer=Elif Übungsberg; wann=11/2026
+lohnabrechnung-da	ohnewort	Informier Joris: der Nachweis über sein Gehalt ist eingetroffen	wer=Joris Fernbach
+lohnabrechnung-da	ohnewort	Cleo kann sich ihren Lohnzettel anschauen, gib ihr das durch	wer=Cleo Musterfeld
+lohnabrechnung-da	wenigdeutsch	Piet Papier Lohn ist da, du sagen	wer=Piet Entwurf
+lohnabrechnung-da	wenigdeutsch	Sverre Lohnzettel fertig, schreib ihn	wer=Sverre Morgental
+lohnabrechnung-da	zwei	Sag Dario, dass seine Lohnabrechnung da ist, und wünsch schöne Feiertage	wer=Dario Beispiel
+lohnabrechnung-da	zwei	Lohnabrechnung an Bruno melden, und an Enno genauso	wer=Bruno Probst-Probe; wer2=Enno Sandmark
+lohnabrechnung-da	fehlt	Teil ihm mit, dass seine Abrechnung da ist	fragt=wer
+datev-datei	kurz	DATEV-Datei November erstellen	wann=11/2026
+datev-datei	kurz	mach DATEV für Oktober	wann=10/2026
+datev-datei	kurz	September DATEV-Datei bauen	wann=09/2026
+datev-datei	rede	du, der Steuerberater wartet, mach mal die DATEV-Datei für November fertig	wann=11/2026
+datev-datei	rede	also ich bräuchte die DATEV-Datei vom Oktober nochmal neu	wann=10/2026
+datev-datei	rede	sag mal, haste schon die DATEV-Datei für Dezember? Sonst leg die an	wann=12/2026
+datev-datei	mundart	Mach amol die DATEV-Datei für November, gell	wann=11/2026
+datev-datei	mundart	Schmeiß ma die DATEV vom Oktober an, wa	wann=10/2026
+datev-datei	mundart	Dun mer ens die DATEV-Datei för November maache	wann=11/2026
+datev-datei	tipp	datev datei novemer erstelen	wann=11/2026
+datev-datei	tipp	erstel die dateev datei oktober	wann=10/2026
+datev-datei	tipp	datevdatei für novmber	wann=11/2026
+datev-datei	ohnewort	Das Steuerbüro braucht die Lohndaten vom November im üblichen Importformat für ihre Software, pack die zusammen	wann=11/2026
+datev-datei	ohnewort	Für die Buchhaltung extern: die Abrechnungswerte September als Übergabedatei	wann=09/2026
+datev-datei	wenigdeutsch	DATEV November machen bitte, für Büro Steuer	wann=11/2026
+datev-datei	wenigdeutsch	Ich brauche Datei DATEV Monat Oktober	wann=10/2026
+datev-datei	zwei	Erstell die DATEV-Datei für November und schick sie mir zu	wann=11/2026
+datev-datei	zwei	DATEV-Datei Oktober erzeugen, und danach die für November	wann=10/2026
+datev-datei	fehlt	Erstell die DATEV-Datei	fragt=wann
+datev-datei	fehlt	Der Steuerberater will wieder die DATEV-Datei, mach die fertig	fragt=wann
+einbehaltung	kurz	Einbehaltung für Alba vorschlagen	wer=Alba Testmann
+einbehaltung	kurz	schlag Arvid-Einbehaltung vor	wer=Arvid Brachfeld
+einbehaltung	kurz	Einbehaltung Elif wegen Tankkarte	wer=Elif Übungsberg; text=Tankkarte
+einbehaltung	rede	du, der Joris hat mit der Tankkarte privat getankt, schlag mal ne Einbehaltung vor	wer=Joris Fernbach; text=privat mit Tankkarte getankt
+einbehaltung	rede	also bei der Cleo würd ich eine Einbehaltung vorschlagen, sechzig Euro, falsch getankt	wer=Cleo Musterfeld; betrag=60; text=falsch getankt
+einbehaltung	rede	äh, Piet, der Strafzettel mit dem Kombi 3, reich da eine Einbehaltung als Vorschlag ein	wer=Piet Entwurf; wagen=Kombi 3; text=Strafzettel
+einbehaltung	rede	sag mal, mach beim Sverre einen Einbehaltungsvorschlag, die Handlampe ist weg	wer=Sverre Morgental; text=Handlampe weg
+einbehaltung	mundart	Schlag beim Dario a Einbehaltung vor, der hot de Helm verschlampt	wer=Dario Beispiel; text=Helm verloren
+einbehaltung	mundart	Mach ma für Brunon 'ne Einbehaltung klar, als Vorschlag, der hat Super statt Diesel jetankt	wer=Bruno Probst-Probe; text=Super statt Diesel getankt
+einbehaltung	mundart	Am Enno schlogst a Eibehaltung vor, fuffzg Euro	wer=Enno Sandmark; betrag=50
+einbehaltung	tipp	einbehaltng für linus vorschlagen	wer=Linus Tannreich
+einbehaltung	tipp	arvid einbehaltnug vorschlagn tankbeleg fehlt	wer=Arvid Brachfeld; text=Tankbeleg fehlt
+einbehaltung	ohnewort	Elif hat die Warnweste nicht zurückgegeben, ich finde, davon sollte was vom Geld zurückbleiben, leg das der Chefin zur Entscheidung vor	wer=Elif Übungsberg; text=Warnweste nicht zurückgegeben
+einbehaltung	ohnewort	Die Tankquittung von Joris über 80 Euro war privat, reg an, dass wir das vom Lohn zurückhalten	wer=Joris Fernbach; betrag=80; text=private Tankquittung
+einbehaltung	ohnewort	Cleo hat den Schlüssel vom Kleinwagen 7 verbummelt, beantrag, dass die Kosten bei ihr hängen bleiben	wer=Cleo Musterfeld; wagen=Kleinwagen 7; text=Schlüssel verloren
+einbehaltung	wenigdeutsch	Piet Tankkarte privat, Geld zurückhalten, Vorschlag machen	wer=Piet Entwurf; text=Tankkarte privat
+einbehaltung	wenigdeutsch	Sverre Schaden Bus 5, vorschlagen Geld behalten	wer=Sverre Morgental; wagen=Bus 5; text=Schaden
+einbehaltung	zwei	Schlag für Dario eine Einbehaltung über 30 Euro vor und häng den Tankbeleg an	wer=Dario Beispiel; betrag=30
+einbehaltung	fehlt	Schlag eine Einbehaltung vor, da wurde privat getankt	fragt=wer
+einbehaltung	fehlt	Ich will eine Einbehaltung anregen, für den Fahrer vom Bus 6	fragt=wer
+monat-abschluss	kurz	Monatsabschluss Oktober anstoßen	wann=10/2026
+monat-abschluss	kurz	bereite Dezember-Abschluss vor	wann=12/2026
+monat-abschluss	kurz	November für Abschluss fertigmachen	wann=11/2026
+monat-abschluss	rede	du, wir wollen den November langsam zumachen, bereit mal den Abschluss vor	wann=11/2026
+monat-abschluss	rede	also der Monatsabschluss vom Oktober, richte den schon mal her	wann=10/2026
+monat-abschluss	rede	äh, kannst du für den laufenden Monat den Abschluss vorbereiten, damit wir nach Weihnachten fertig sind	wann=12/2026
+monat-abschluss	rede	sag mal, stell alles zusammen, was zum Abschluss vom September gehört	wann=09/2026
+monat-abschluss	mundart	Richt mr dr Monatsabschluss für November na	wann=11/2026
+monat-abschluss	mundart	Mach ma den Abschluss vom Oktober startklar	wann=10/2026
+monat-abschluss	mundart	Am Monatsabschluss für Dezember kannst scho ofanga	wann=12/2026
+monat-abschluss	tipp	abschlus november vorbereitn	wann=11/2026
+monat-abschluss	tipp	monats abschluß oktober vorbreiten	wann=10/2026
+monat-abschluss	tipp	bereit den abschlus vom dezember vor	wann=12/2026
+monat-abschluss	ohnewort	Ich will den November endgültig abhaken, prüf und richte alles dafür her	wann=11/2026
+monat-abschluss	ohnewort	Damit wir den Oktober zu den Akten legen können, sammel die offenen Punkte und mach ihn reif dafür	wann=10/2026
+monat-abschluss	ohnewort	Der Dezember soll bald unter Dach und Fach, leg schon mal alles zurecht	wann=12/2026
+monat-abschluss	wenigdeutsch	Du machen fertig Abschluss Oktober	wann=10/2026
+monat-abschluss	zwei	Bereite den Abschluss November vor und sag mir, was noch offen ist	wann=11/2026
+monat-abschluss	zwei	Monatsabschluss Dezember vorbereiten, und erinner mich am Montag dran	wann=12/2026
+monat-abschluss	fehlt	Fang mal mit dem Abschluss an, du weißt, für welchen Monat	fragt=wann
+nachweise-monat	kurz	Nachweise November erstellen	wann=11/2026
+nachweise-monat	kurz	Monatsnachweise Oktober bitte	wann=10/2026
+nachweise-monat	kurz	mach Nachweise für Dezember	wann=12/2026
+nachweise-monat	kurz	stell September-Nachweise zusammen	wann=09/2026
+nachweise-monat	rede	du, der Prüfer kommt, ich brauch die Nachweise vom November	wann=11/2026
+nachweise-monat	rede	äh, kannst du mir die Nachweise vom letzten Monat fertig machen, für die Ablage	wann=11/2026
+nachweise-monat	rede	sag mal, haben wir die Nachweise für August schon? Erzeug die mal	wann=08/2026
+nachweise-monat	mundart	Mach amol die Nachweis für November zurecht	wann=11/2026
+nachweise-monat	mundart	Stell ma die Nachweise vom Oktober zusammen, Alter	wann=10/2026
+nachweise-monat	tipp	nachweise novemer erstellen	wann=11/2026
+nachweise-monat	tipp	nachweis für oktobr vorbereitn	wann=10/2026
+nachweise-monat	tipp	die nachweiße vom dezember bitte	wann=12/2026
+nachweise-monat	ohnewort	Für die Ablage brauche ich alle Belege, die dokumentieren, was im November gearbeitet und gezahlt wurde	wann=11/2026
+nachweise-monat	ohnewort	Pack mir die Dokumentation für den September zusammen, falls der Zoll fragt	wann=09/2026
+nachweise-monat	wenigdeutsch	Papiere Beweis Monat November, bitte machen	wann=11/2026
+nachweise-monat	wenigdeutsch	Ich brauche Nachweis Oktober alle	wann=10/2026
+nachweise-monat	zwei	Erstell die Nachweise für November und leg sie für die Chefin bereit	wann=11/2026
+nachweise-monat	zwei	Nachweise Oktober zusammenstellen, und danach die DATEV-Datei	wann=10/2026
+nachweise-monat	fehlt	Bereite die Nachweise für den Monat vor	fragt=wann
+nachweise-monat	fehlt	Ich brauch die Monatsnachweise, der Prüfer wartet	fragt=wann

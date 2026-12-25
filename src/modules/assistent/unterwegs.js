@@ -10,7 +10,7 @@
 // ============================================================
 import { wertTreu } from "./voll1224/wertTreu1225.js"; import { maSatzAn, bueroAnAbteilung } from "./voll1224/maAbteilung1225.js"; import { grundNach, grundBleibt } from "./voll1224/grundNach1225.js"; import { klarSchon, klarSatz } from "./voll1224/klarSatz1225.js"; import { istFreieFrage } from "../../lib/assistent/freieSaetze1225.js"; import { mundAmt } from "./voll1224/mundAmt1225.js";
 import { dossierAn, dossierSagt } from "./dossierGespraech1225.js"; import { dossierAuftrag } from "./dossierAuftrag1225.js"; import { heuteNichtMehr } from "./wilyBeginnt1225.js"; import { DIENST } from "../../lib/zwilling/loesen/vertrag.js"; import { loestAn } from "../../components/loesen/schalter.js";   // zwilling:loest_alles_1224
-import { qmKlar } from "./voll1224/qmWorte.js";
+import { katalogFrage } from "../../lib/assistent/katalogWort1225.js"; import { qmKlar } from "./voll1224/qmWorte.js";
 import { kraftFrage } from "./kraftFragen1224.js";
 import { eigeneFrage, geglaettet, verbessert } from "../../lib/assistent/freieSaetze1225.js"; import { ausNebensatz } from "./ausNebensatz1225.js"; export { ausNebensatz }; import { kurzAuftrag } from "./kurzAuftrag1225.js"; import { istKlarerBefehl } from "../../lib/assistent/auftragOffen1224.js";
 import { istLohnOrdre } from "./voll1224/geldLohnA5.js"; import { istAzkOrdre } from "./voll1224/geldAzkA5.js"; import { istHausOrdre } from "./voll1224/haus-a5.js";
@@ -118,7 +118,7 @@ function nachricht(q, { welt, jetzt }) {
   }
   const vorDass = /,?\s+dass\s+/iu.test(q) ? q.split(/,?\s+dass\s+/iu)[0] : q;   // « Sag X, dass er mit Y fährt » : der Brief geht an X, Y steht im Text
   const p = personenImSatz(vorDass, maVon(welt)); if (p.mehrdeutig.length && !p.personen.length) return { f: vermehrt(p) }; if (p.personen.length !== 1) return null;
-  const n = p.personen[0].name, teile = [n, ...n.split(/\s+/)], t = teile.find((x) => W(q).includes(W(x))); const i = klein(k).indexOf(klein(t));
+  const n = p.personen[0].name, teile = [n, ...n.split(/\s+/)], t = teile.find((x) => W(q).includes(W(x))); const i = t ? klein(k).indexOf(klein(t)) : -1;   // S5 25.12 : der Name war vertippt oder gebeugt ; hier stürzte Wily ab
   const rest = i < 0 ? "" : k.slice(i + t.length); if (/^(?:bitte\s+)?(?:schick|send|gib|mach)\S*\s+(?:mir|uns)\b/iu.test(q) || (/^(?:bitte\s+)?(?:schick|send)/iu.test(q) && !/\bdass\b/iu.test(q) && SACHE.test(txt(rest)) && !nurSache(txt(rest)))) return null;   // examen de Z0 : « schick Alba die Adresse » : la chose, pas ces mots-là
   return brief(n, n, rest);
 }
@@ -269,7 +269,7 @@ const mitGrund = (r, roh) => { if (!r || !r.satz) return r; const satz = grundBl
 const imPlan = (q, o) => { const z = { jetzt: new Date(), ...o }, m = landMundart(q, woerterDerWelt(o.welt)); return planAlltag(m, z) || planSchiebt(m, z) || planSatz(m, z); };
 /** A1 25.12 : « Alba nicht krank melden » fragte « Soll ich Ersatz suchen? » : ein « nicht » bekommt keine Gegenfrage. */
 export function unterwegs(roh, o = {}, folge = false) {   // MA-3 25.12 : « Problem auf der Baustelle: Problem auf der Baustelle: … » stand so auf der Karte ; der Anfang bleibt einmal, und ein unveränderter Satz geht weiter
-  const NEIN = { mehr: ["Es ist nichts passiert."] }, amt = !folge && o.kontext && o.kontext.drole && kontoHandelnAn(); if (amt && /(?:^|\s)krank(?:\s|melden|schreiben|$)/iu.test(txt(roh)) && sagtNicht(roh)) return { klar: true, f: F("Gut, das mache ich nicht", NEIN) };
+  const NEIN = { mehr: ["Es ist nichts passiert."] }, amt = !folge && o.kontext && o.kontext.drole && kontoHandelnAn(); if (amt && katalogFrage(roh, o.kontext.drole)) return null; if (amt && /(?:^|\s)krank(?:\s|melden|schreiben|$)/iu.test(txt(roh)) && sagtNicht(roh)) return { klar: true, f: F("Gut, das mache ich nicht", NEIN) };
   const r = unterwegsGanz(roh, o, folge); if (amt && r && r.f && (r.f.saetze || []).some((x) => /^Soll ich\b.*\?$/u.test(txt(x && x.text))) && sagtNicht(roh)) return { klar: true, f: F("Gut, das mache ich nicht", NEIN) }; if (!r || !r.satz) return r; const satz = r.satz.replace(/^([^:]{8,45}:\s+)(?:\1)+/u, "$1"); return satz === r.satz ? r : satz === txt(roh) ? null : { ...r, satz };
 }
 /** Der Satz der Tafel, durch die übrigen Leser geführt, damit er in der Form seiner Karte ankommt ; « ⇢… » und zwei Aufträge (« … Dann … ») gehen unverändert weiter. */
