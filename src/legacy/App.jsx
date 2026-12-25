@@ -17526,7 +17526,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
         </tbody></table></div>
       <LohnAusAblage an={!!(SE&&erg&&erg[0]&&erg[0].ausAgregat)} lohn={SE?SE.lohn:null} anker="finanzen.lohn-aus-ablage"/>{SE&&SE.lohn-sum.lohn>0.5&&!(erg&&erg[0]&&erg[0].ausAgregat)&&<div className="hint" data-anker="finanzen.lohn-ohne-einsatz">{tt("Die Tabelle zeigt den Lohn je Einsatz. Oben kommt dazu, was zu keinem Einsatz gehört (z. B. Mindestlohn-Aufstockung):")} {euro(SE.lohn-sum.lohn)}</div>}{!pe.length&&<Empty>{tt("Keine Einsätze im Zeitraum.")}</Empty>}</Sec>
     </>}
-    {tab==="zeit"&&<><FinanzenZeit kopf={kopfF} std={sum.h} ein={sum.ein}/>
+    {tab==="zeit"&&<>{mode==="monat"&&<FinanzenZeit kopf={kopfF} std={sum.h} ein={sum.ein}/>}
     <Sec n="M" t="Monat für Monat" sub={vorjahr?`Vorjahresvergleich aus dem Register (Blatt ${FIX4()&&selM?(+String(selM).slice(0,4)-1):2025}).`:`Vorjahresdaten erscheinen automatisch, wenn das Register ${FIX4()&&selM?(+String(selM).slice(0,4)-1):2025}-Rechnungen enthält.`}>
       <div className="table-scroll"><table className="tbl">
         <thead><tr><th>{tt("Monat")}</th><th className="r">{tt("Netto-h")}</th><th className="r">{tt("Eingegangen")}</th><th className="r">{tt("Lohn")}</th><th className="r">{tt("Kraftstoff")}</th></tr></thead>
