@@ -5,6 +5,8 @@
 //  Eine medizinische Frist nennt weder Art noch Datum : es steht nur da, was das Dossier selbst sagt.
 // ============================================================
 import { dayDate, isoDay } from "../../dates.js";
+import { ich } from "../ich.js";
+import { nurVorschlagAn, PLANUNG } from "../nurVorschlag1225.js";
 
 const L = (l) => (Array.isArray(l) ? l.filter(Boolean) : []), txt = (v) => String(v ?? "").trim();
 const tagWort = (v) => { const m = /^(\d{4})-(\d\d)-(\d\d)/u.exec(txt(v)); return m ? `${m[3]}.${m[2]}.${m[1]}` : ""; };
@@ -46,5 +48,7 @@ export const tuerenWorte = (H) => {
     nachtrag: async (e) => { const n = L(await lies("nachtraege")).find((x) => txt(x.id) === txt(e.id)); return n ? satz(`Nachtrag ${txt(n.nr)}`.trim(), n.titel || n.text) : ""; },
   };
 };
+/** 25.12. (ordre du Chef) : l'Einsatzleitung dit Ja à toute la planification, elle lit donc aussi de quoi il s'agit. */
+const liest = (g) => !g.darf || g.darf() === true || (nurVorschlagAn() && PLANUNG.includes(g.ablauf) && (ich() || {}).drole === "einsatzleiter");
 /** Eine Tür mit ihrem Satz : ohne Recht wird nichts gelesen, ein gefallenes Lesen zeigt nie den rohen Abdruck. */
-export const mitWorten = (g, wort) => (wort ? { ...g, worauf: async (e = {}) => { if (g.darf && g.darf() !== true) return WORTE.recht; try { return (await wort(e)) || WORTE.weg; } catch { return WORTE.ungelesen; } } } : g);
+export const mitWorten = (g, wort) => (wort ? { ...g, worauf: async (e = {}) => { if (!liest(g)) return WORTE.recht; try { return (await wort(e)) || WORTE.weg; } catch { return WORTE.ungelesen; } } } : g);
