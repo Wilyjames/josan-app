@@ -26,6 +26,7 @@ Ils comparent avec le 22.12. Or les habillages `css:v2_…_1219` à `_1222`, `cs
 | CSS-BUERO | Lohn · Abwesenheiten · Urlaub · Anträge · Personal · Stunden |
 | Z2 | Finanzen · Kosten · Wirtschaft · Rentabilität · Statistik · Cockpit |
 | Z1 | Stammdaten · QM · Audit · Tagesberichte · Arbeitsunfall |
+| ZWILLING-SMART-2 | Bestätigungen (n'était chez personne) |
 | MA-TELEFON | toute l'app du Mitarbeiter et du Sakra |
 | Z3 | l'outil du point 3 dans `alle-schirme.mjs`, pour qu'aucune pose ne puisse plus cacher un écran sans que l'essai soit rouge |
 
