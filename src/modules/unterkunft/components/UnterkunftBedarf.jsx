@@ -224,7 +224,7 @@ export default function UnterkunftBedarf({ unterkuenfte = [], zuordnungen = [], 
   const personen = nav.treffer(lage.personen, BEDARF_PERSON_SUCHFELDER, { pruefer: BEDARF_PERSON_PRUEFER });
   const darf = darfSchreiben("unterkunft", drole, schreibRechte);   // UK-07 (08-B7) : la surcharge des Stammdaten
   const [gewaehlt, setGewaehlt] = useState(() => new Set()); const lf = useLeseFehler(UNTERKUNFT_KEY);
-  const [laeuft, setLaeuft] = useState(false);
+  const [laeuft, setLaeuft] = useState(false), [hier, setHier] = useState([]);   // im Zwilling gelöst : die Stelle bleibt, mit « Rückgängig »
   const rufe = useRef({});
   const umschalten = (id) => setGewaehlt((s) => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n; });
 
@@ -281,8 +281,9 @@ export default function UnterkunftBedarf({ unterkuenfte = [], zuordnungen = [], 
                   {!b.adresse && onAdressen && <button type="button" className="btn-ghost sm" onClick={onAdressen}>📍 {tt("Adresse eintragen")}</button>}
                 </span>
               </div>}
-              {b && (b.offen + b.pruefen) > 0 && <HierWennNah ursache="bett" dinge={[{ id: `bedarf-ort:${b.baustelle}`, name: b.baustelle }]} titel="Unterkunft fehlt" ort={b.baustelle}
-                satz={`${zahlDe(b.offen + b.pruefen)} ${tt(b.offen + b.pruefen === 1 ? "Person hat" : "Personen haben")} ${tt("ab")} ${datumDe(b.von)} ${tt("dort noch kein Bett.")}`} />}
+              {b && (b.offen + b.pruefen > 0 || hier.includes(b.baustelle)) && <HierWennNah ursache="bett" dinge={[{ id: `bedarf-ort:${b.baustelle}`, name: b.baustelle }]} titel="Unterkunft fehlt" ort={b.baustelle}
+                onErledigt={(r) => { if (r.getan.length) setHier((l) => [...new Set([...l, b.baustelle])]); }}
+                satz={b.offen + b.pruefen === 0 ? "" : `${zahlDe(b.offen + b.pruefen)} ${tt(b.offen + b.pruefen === 1 ? "Person hat" : "Personen haben")} ${tt("ab")} ${datumDe(b.von)} ${tt("dort noch kein Bett.")}`} />}
               <PersonenTabelle eintraege={g.eintraege} darf={darf} gewaehlt={gewaehlt} umschalten={umschalten} />
               {b && (b.offen + b.pruefen) > 0 && <HausVorschlaege g={g} unterkuenfte={unterkuenfte} zuordnungen={zuordnungen}
                 gewaehlt={gewaehlt} darf={darf} zuweisen={zuweisen} laeuft={laeuft} />}

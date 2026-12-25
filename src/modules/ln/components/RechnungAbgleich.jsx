@@ -50,6 +50,7 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
   const { rechnung, rechnungFremdeWochen, rechnungBestaetigen, rechnungManuellZuordnen, rechnungAufheben,
     rechnungZeitraumZuordnen, rechnungAnrZuordnen, rechnungVorschlagAblehnen, rechnungVorschlagWiederherstellen, rechnungSchonAuf, rechnungReNachsetzen } = mgmt;
   const { eintraege, bilanz } = rechnung || { eintraege: [], bilanz: {} };
+  const [fest, setFest] = useState(null);   // JUMEAU-2 25.12 : gelöst im Zwilling, bleibt die Stelle mit « Rückgängig » stehen, auch wenn die Liste leer wird
   const [pickFor, setPickFor] = useState(null); // key ciblée pour la sélection manuelle
   const [pickNr, setPickNr] = useState("");
   // Rechnung-Zuordnung — Nr TOUJOURS reprise de l'Ausgangstabelle (§90).
@@ -507,10 +508,11 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
       </Sec></ErledigtHuelle>{/* M9 (03.12) LN-STRUKTUR C-2 : sous ln:struktur_1203, les factures confirmées descendent dans « ✓ Erledigt » (replié) ; AUS : la section d'hier */}
 
       {/* ---------- Sans facture au registre ---------- */}
-      {offen.length > 0 &&
+      {(offen.length > 0 || fest) &&
         <Sec n="📋" t={`Ohne Rechnung im Register (${offen.length})`}
           sub="Für diese Baustellen liegt (noch) keine Rechnung im Ausgang. Sobald sie erscheint, wird sie hier automatisch vorgeschlagen — oder manuell zuordnen.">
-          <ZwillingHier ursache="rechnung" dinge={offen.map((e) => ({ id: `ergebnis:${e.title}`, name: e.title }))} titel="Rechnung fehlt" ort={offen.length === 1 ? offen[0].title : ""} />
+          <ZwillingHier ursache="rechnung" dinge={fest || offen.map((e) => ({ id: `ergebnis:${e.title}`, name: e.title }))} titel="Rechnung fehlt" ort={offen.length === 1 ? offen[0].title : ""}
+            onErledigt={(r) => { if (r.getan.length) setFest((f) => f || offen.map((e) => ({ id: `ergebnis:${e.title}`, name: e.title }))); }} />
           {offen.map((e) => (
             <div key={e.key} className="drow">
               <span className="b w150">{e.title}</span>
