@@ -107,5 +107,16 @@ describe("tun und zurücknehmen", () => {
     expect(r.getan).toEqual(["d1"]); expect(r.nicht).toEqual([["d2", "Nachweis fehlt."]]); expect(an).toEqual(["Ada"]); expect(h.ruf).toEqual(["b", "b", "a"]); expect(r.eingesetzt[0]).toMatchObject({ name: "Ada", gesendet: true });
     const ge = []; expect(await wegeZurueck(r, { hand: h.f, sagen: async (p) => ge.push([p.name, p.zugesagt]) })).toEqual([]); expect(ge).toEqual([["Ada", true]]); expect(h.ruf.filter((x) => x === "zurück")).toHaveLength(2);
   });
+  it("das Fahrzeug ohne Recht im Fuhrpark : eine einzige Aufgabe für alle Fahrzeuge, keine Absage je Schritt ; mit dem Recht wird übergeben (Z4, V2)", async () => {
+    const fz = (n, wer) => ({ art: "fz", objekt: { typ: "fahrzeug", id: n, name: n }, werte: { fahrzeugId: n, mitarbeiterId: wer ? "x" : "", mitarbeiterName: wer } }), spiel = async (darf) => { const h = hand(), taten = [], f = async () => { const x = await h.f(), H = { ...x.H, ART: { ...ART, fahrzeug: "fz" }, handAusfuehren: async (p) => { taten.push(...p.l.filter((a) => a.art !== "b")); return x.H.handAusfuehren(p); } };
+      return { ...x, H, porten: { ...x.porten, wer: () => ({ drole: "einsatzleiter" }), darf: (b) => b !== "fuhrpark" || darf }, U: { uebersetzen: async (w) => { const T = await x.U.uebersetzen(w); return { ...T, aktionen: [...T.aktionen.filter((a) => a.art !== "a"), fz("XX-UE 1", ""), fz("XX-UE 2", "Ada")] }; } } }; }; return { r: await wegeTun([{ ding: "d1", weg: weg(SUED, "Ada") }], { hand: f, senden: async () => "" }), taten }; };
+    const nein = await spiel(false); expect(nein.taten.map((a) => a.art === "fz" ? "fz" : a.objekt.id)).toEqual(["fuhrpark"]); expect(nein.taten[0].werte.beschreibung).toContain("XX-UE 1 zurücknehmen\n- XX-UE 2 an Ada geben"); expect(nein.r.hinweise).toEqual([]); expect(nein.r.dazu).toEqual([]);
+    const ja = await spiel(true); expect(ja.taten.map((a) => a.art)).toEqual(["fz", "fz"]); expect(ja.r.dazu).toEqual(["Fahrzeug"]);
+  });
+  it("zwei Wochen in einem Druck : die Aufgabe ohne genannte Schicht geht einmal hinaus, nicht je Woche", async () => {
+    const gesehen = [], h = hand(), f = async (tag) => { const x = await h.f(); return { ...x, porten: { fenster: () => ({ weeks: [{ tag }] }) }, U: { uebersetzen: async (w) => { gesehen.push(w.offen.map((o) => o.text)); const T = await x.U.uebersetzen(w); return { ...T, aktionen: [...T.aktionen.filter((a) => a.art === "b"), ...w.offen.map((o) => ({ art: "a", objekt: { id: o.profil }, werte: {} }))] }; } } }; };
+    const o = [{ profil: "unterkunft", text: "Unterkunft suchen" }], mit = (id, name) => { const w = weg(id, name); return { ...w, g: { ...w.g, offen: o } }; };
+    await wegeTun([{ ding: "d1", weg: mit(SUED, "Ada") }, { ding: "d2", weg: mit("KW53-2026|1|0", "Bea") }], { hand: f, senden: async () => "" }); expect(gesehen).toEqual([["Unterkunft suchen"], []]);
+  });
   it("der Plan ging nicht hinaus : eingesetzt, und es steht da", async () => { const h = hand(), r = await wegeTun([{ ding: "d1", weg: weg(SUED, "Ada") }], { hand: h.f, senden: async () => "kein Konto in der App" }); expect(r.getan).toEqual(["d1"]); expect(r.hinweise).toEqual(["Ada hat den Plan noch nicht: kein Konto in der App"]); });
 });
