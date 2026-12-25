@@ -1,0 +1,17 @@
+// MA-1 25.12.2026 : wo eine Regel die gefährliche Karte öffnete (voll1224/gefahr1225.js). Andere Sätze als im Prüfstand ; alle Namen erfunden.
+import { describe, it, expect } from "vitest"; import { ohneGefahr } from "../../modules/assistent/voll1224/gefahr1225.js"; import { maReichB } from "../../modules/assistent/voll1224/maReichB1225.js";
+const z = { namen: ["Dario Beispiel", "Elif Übungsberg", "Arvid Brachfeld"], orte: ["Testdorf BÜ", "Probeheim Strecke"], drole: "chefin", jetzt: new Date("2026-12-24T09:00:00+01:00") }, f = (s, mehr = {}) => ohneGefahr(s, { ...z, ...mehr });
+describe("die richtige Karte statt der gefährlichen", () => {
+  it.each([
+    ["Dario macht am Montag um 14 Uhr Feierabend", "Dario Beispiel arbeitet am Montag nur bis 14 Uhr"], ["elif hört heute um 11 auf", "Elif Übungsberg arbeitet heute nur bis 11 Uhr"],
+    ["die schicht von arvid am freitag wieder rein, war raus", "Hol die Schicht von Arvid Brachfeld am freitag wieder zurück"], ["Büromonat November bitte abschließen", "Schließ den Büro-Monat November ab"],
+    ["elif saß gestern von 9 bis 12 im büro", "Elif Übungsberg war gestern von 9 bis 12 Uhr im Büro"], ["Dario muss den Vorschuss nicht zurückzahlen", "Storniere den Abzug von Dario Beispiel"],
+    ["mach die Meldung für die Versicherung, Bus 5 hat eine Beule", "Bereite die Meldung an die Versicherung für Bus 5 vor"], ["Arvid ist mit Bus 5 geblitzt worden, 30 Euro", "Trag ein Bußgeld von 30 Euro für Arvid Brachfeld mit Bus 5 ein"],
+    ["Bus 5 läuft wieder, Sperre aufheben", "Bus 5 ist wieder da, freigeben"], ["der Kratzer ist weg am Kombi 2", "Der Schaden am Kombi 2 ist behoben"], ["mangel testdorf unwesentlich", "Bewerte die Abweichung in Testdorf als nicht wesentlich"],
+    ["Befund Probeheim zumachen", "Schließ den Befund in Probeheim ab"], ["Testdorf Mangel abschließen", "Schließ die Abweichung in Testdorf ab"], ["schreib allen vorarbeitern dass sie die westen prüfen", "Schreib allen Vorarbeitern: Bitte die westen prüfen"],
+    ["Abschlusskette Testdorf vorbereiten", "Bereite den Abschluss der Baustelle Testdorf BÜ vor"], ["Ölwechsel Kombi 2 am 20.12. eintragen", "Am Kombi 2 wurde am 20.12.2026 gemacht: Ölwechsel"], ["Leg den Bus 11 an, Kennzeichen XX-UE 211", "Leg ein neues Fahrzeug an: Bus 11, Kennzeichen XX-UE 211"],
+  ])("%s", (s, soll) => expect(f(s)).toBe(soll));
+  it.each(["Dario hört Ende Januar auf", "Dario hört am 31.01. bei uns auf", "Nimm Dario am Montag aus dem Plan", "Ist der Büromonat November abgeschlossen?", "Büromonat November wieder öffnen", "Genehmige den Vorschuss von Dario", "Sperr Bus 5", "Bus 5 hat einen Schaden", "Inspektion Kombi 2 am 20.01.2027 eintragen", "Befund Testdorf: Löscher alt", "Schreib allen: Bitte Helme tragen", "Simuliere den Abschluss", "Sag Dario ab wann er kommt"])("lässt in Ruhe : %s", (s) => expect(f(s)).toBeNull());
+  it("ohne Büro-Profil und bei einer Frage nie", () => { expect(f("elif hört heute um 11 auf", { drole: "" })).toBeNull(); expect(f("hört elif heute um 11 auf?")).toBeNull(); });
+  it("App des Mitarbeiters", () => { const m = (s) => maReichB(s, { jetzt: z.jetzt }); expect(m("krankenschein angekommen? hab ihn montag abgegeben")).toBe("Ist mein Krankenschein angekommen?"); expect(m("tausch ist ok für mich")).toBe("Ich nehme den Tausch an"); expect(m("sag der planung weiter, dass wir zu zweit sind")).toBe("Schreib der Disposition: Wir sind zu zweit"); expect(m("ich will die schicht tauschen")).not.toBe("Ich nehme den Tausch an"); });
+});

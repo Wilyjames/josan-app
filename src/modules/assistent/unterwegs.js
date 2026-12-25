@@ -8,7 +8,7 @@
 //  RIEN N'EST ÉCRIT ICI. Une phrase devient une réponse courte, ou la phrase que Josan sait déjà préparer (`satz`), qui garde sa carte, son
 //  droit et son « Ja ». Le motif d'une absence ne se répète jamais à un tiers. Pas lu se dit. Un nom double se demande.
 // ============================================================
-import { laeuft as gespraechLaeuft } from "../../lib/stimme/gespraech1225.js";
+import { ohneGefahr } from "./voll1224/gefahr1225.js"; import { laeuft as gespraechLaeuft } from "../../lib/stimme/gespraech1225.js";
 import { planFrage } from "../../lib/assistent/planFrage1225.js"; import { tagesFrage, tagWer, ohneGerede, ohneBitte, TAG_ROLLEN } from "../../lib/assistent/tagesFrage1225.js"; import { fragtNur, istFrage } from "../../lib/assistent/antwortZuerst1225.js";
 import { wertTreu } from "./voll1224/wertTreu1225.js"; import { maReich, maZeug } from "./voll1224/maReich1225.js"; import { maSinn, bueroSinn } from "./voll1224/sinnTreu1225.js"; import { werteKlar, werteKommenMit, wagenStatt, fremderTag } from "./voll1224/werteKlar1225.js"; import { maSatzAn, bueroAnAbteilung } from "./voll1224/maAbteilung1225.js"; import { grundNach, grundBleibt } from "./voll1224/grundNach1225.js"; import { klarSchon, klarSatz } from "./voll1224/klarSatz1225.js"; import { istFreieFrage } from "../../lib/assistent/freieSaetze1225.js"; import { mundAmt } from "./voll1224/mundAmt1225.js";
 import { dossierAn, dossierSagt } from "./dossierGespraech1225.js"; import { dossierAuftrag } from "./dossierAuftrag1225.js"; import { heuteNichtMehr } from "./wilyBeginnt1225.js"; import { DIENST } from "../../lib/zwilling/loesen/vertrag.js"; import { loestAn } from "../../components/loesen/schalter.js";   // zwilling:loest_alles_1224
@@ -273,7 +273,9 @@ const mitGrund = (r, roh) => { if (!r || !r.satz) return r; const satz = grundBl
 /** MA-3 25.12 : in der App des Mitarbeiters zuerst Mundart und zerteilte Wörter (voll1224/maMundart1225.js), dann jeder Leser. */
 const imPlan = (q, o) => { const z = { jetzt: new Date(), ...o }, m = landMundart(q, woerterDerWelt(o.welt)); return planAlltag(m, z) || planSchiebt(m, z) || planSatz(m, z); };
 /** A1 25.12 : « Alba nicht krank melden » fragte « Soll ich Ersatz suchen? » : ein « nicht » bekommt keine Gegenfrage. */
-export function unterwegs(roh, o = {}, folge = false) {   // MA-3 25.12 : « Problem auf der Baustelle: Problem auf der Baustelle: … » stand so auf der Karte ; der Anfang bleibt einmal, und ein unveränderter Satz geht weiter
+export function unterwegs(roh, o = {}, folge = false) {
+  if (!folge && o.kontext && o.kontext.drole && kontoHandelnAn()) { const jz = o.jetzt || new Date(), sicher = ohneGefahr(tageAusschreiben(txt(roh), jz), { namen: maVon(o.welt).map((m) => txt(m && m.name)), orte: orteIm(o.welt), drole: o.kontext.drole, jetzt: jz }); if (sicher && (!o.ordre || o.ordre(sicher))) return { satz: sicher, zeigt: txt(roh), klar: true }; }   // MA-1 25.12 : wo eine Regel die gefährliche Karte öffnete (voll1224/gefahr1225.js)
+    // MA-3 25.12 : « Problem auf der Baustelle: Problem auf der Baustelle: … » stand so auf der Karte ; der Anfang bleibt einmal, und ein unveränderter Satz geht weiter
   if (!folge && o.kontext && kontoHandelnAn() && !unfallOffen(o.faden) && !txt((((o.faden || []).at(-1) || {}).f || {}).weiter)) {   // COORD 25.12 : eine Frage nach einem Tag bekommt ihre Antwort, nie einen Schirm (lib/assistent/tagesFrage1225.js)
     if (o.kontext.drole && TAG_ROLLEN.includes(o.kontext.drole) && !((o.faden || []).length && /^\s*(?:und|oder|auch)\b/iu.test(txt(roh)))) {   // Z0 25.12 : die Frage an den Plan, aus ihren Teilen gelesen ; bleibt ein Wort unverstanden, geht der Satz den Weg von gestern
       const jz = o.jetzt || new Date(), kl = werteKlar(roh, { jetzt: jz, welt: o.welt, datum: true }); const pf = planFrage(kl, { orte: orteIm(o.welt), personen: maVon(o.welt).map((m) => txt(m && m.name)).filter(Boolean), jetzt: jz });
