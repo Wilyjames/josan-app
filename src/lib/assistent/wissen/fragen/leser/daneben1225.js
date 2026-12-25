@@ -1,7 +1,7 @@
 // WILY · DIE ANTWORT SAGT, WAS DER SATZ WOLLTE (A5, 25.12.2026, nach A-COTE-161 und A-COTE-282 von Z0) — Zusätze zu Lesern, die es schon gibt. Die Zeilen in freieSaetzeHaus1225.js setzen dafür eine Marke (« #bewohner », « #jeprojekt » …).
 // Ohne Marke antwortet der Leser wie bisher. Gerechnet wird mit denselben Funktionen wie auf dem Bildschirm ; was nicht gelesen oder nicht erlaubt ist, wird gesagt.
 import { aufteilungJeBaustelle, unterkunftStatus } from "../../../../../modules/unterkunft/logic.js"; import { gehoertZuProjekt } from "../../../../../modules/projekte/logic.js"; import { gleicherName } from "../../../../format.js"; import { funktionsCode, funktionsLabel } from "../../../../funktionen.js";
-import { vorsorge } from "./verwaltung1224.js"; import { satz, zahlWort, zeitraum, datum, txt, liste, lebt, euro, einmal, monatWort, schichtenIn, plusTage, beruehrt, istNachtEinsatz } from "../werkzeug.js";
+import { vorsorge } from "./verwaltung1224.js"; import { satz, zahlWort, zeitraum, datum, txt, liste, lebt, euro, einmal, monatWort, schichtenIn, plusTage, beruehrt } from "../werkzeug.js"; import { istNachtEinsatz } from "./planung.js";
 
 const UK = { view: "unterkunft" }, FG = { view: "fahrgemeinschaft" }, klein = (s) => txt(s).toLowerCase(), marke = (x, m) => txt(x.f.text).includes(m) || txt(x.f.roh).includes(m);
 const ZAHL = { zwei: 2, drei: 3, vier: 4, fünf: 5, funf: 5, sechs: 6, sieben: 7, acht: 8, neun: 9, zehn: 10, elf: 11, zwölf: 12, zwolf: 12 };
