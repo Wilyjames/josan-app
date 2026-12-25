@@ -75,7 +75,7 @@ async function umzug({ dinge, eingabe }, wer) {
     const leute = [{ maId: x.b.maId || null, name: x.b.name }]; return [{ porte: "unterkunftBelegen", wer: txt(x.b.name), args: async () => { const r = await BT_HAUS.haeuser(); if (!r) throw new Error(UNGELESEN); return { unterkunftId: neu.id, haus: ziel, leute, zeit, bett, ruf: rufNeu(), bild: bild(r, neu.id, leute, zeit, LOGIK) }; } }, schritt];   // erst das neue Bett, dann der Auszug : niemand steht ohne Haus da
   }, (n, namen) => `${namen[0] || "Eine Person"} zieht um: ${ziel}`);
   //  wer umzieht, steigt woanders ein : seine Fahrten ab dem Umzug werden genannt, mit dem Weg dorthin
-  const l = []; for (const p of um.filter((y) => r0.getan.includes(y.id))) for (const f of L(await BT_HAUS.fahrten(p.maId, p.ab).catch(() => null))) l.push(`${anzeigeTag(f.datum)} ${f.baustelle}`);
+  const l = []; for (const p of um.filter((y) => r0.getan.includes(y.id))) for (const f of L(await BT_HAUS.fahrten(p.maId, p.ab).catch(() => null))) { const tag = anzeigeTag(f.datum); if (!l.some((y) => y.startsWith(tag))) l.push(`${tag} ${f.baustelle}`); }   // je Tag einmal : dieselbe Fahrt steht oft in beiden Registern
   return l.length ? { ...r0, hinweis: `Abfahrtsort prüfen: ${l.slice(0, 3).join(", ")}${l.length > 3 ? ` und ${l.length - 3} weitere` : ""}.`, oeffnen: { text: "Fahrgemeinschaft öffnen", view: "fahrgemeinschaft" } } : r0;
 }
 
