@@ -21,6 +21,9 @@ it.each([
   ["was verdient Enno", "„Löhne“ gehört nicht zu deinem Bereich. Soll ich fragen?"],
   ["is pause heid scho abzogn oda ned", "Ja, heute zieht die App 30 Minuten Pause ab."],
   ["Guten Morgen, wer ist am Montag frei?", "Montag, 28.12.2026: 12 Personen sind frei."],
+  ["soll und ist bei projekt modellingen", "Projekt Übung Drei liegt über dem Soll: 1.755 von 1.400 Std."],
+  ["Welche Baustellen starten in der ersten Januarwoche?", "Kein Projekt beginnt ab heute."],
+  ["enno montag dienstag mittwoch musterstadt", "Enno Sandmark ist am 28.12.2026 schon eingeplant. Soll Enno Sandmark von dort weg?"],
   ["Umsatz Dezember, bis heute", "Dezember 2026: Umsatz 3,00 €."],
 ])("bleibt : %s", (q, a) => expect(l(q, a)).toBe(null));
 it("eine Mitteilung bekommt keine Auskunft ohne ein Wort dazu, und einen Weg", () => {
