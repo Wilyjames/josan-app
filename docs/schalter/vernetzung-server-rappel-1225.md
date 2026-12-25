@@ -7,8 +7,8 @@
 |---|---|
 | Un papier arrive à un palier ou a expiré, rien n'est encore demandé | une seule cloche à la personne, même pour plusieurs papiers ; le médical est compté, jamais nommé |
 | Une demande interne est en retard depuis sept jours au plus | rappel à qui n'a pas répondu ; au-delà, une personne décide |
-| Une remise de PSA est annulée, son stock n'est pas revenu (migration `20261224022300`, avec `psa:ausgabe_storno_bestand_1201`) | le stock revient, une seule fois |
-| Un document est rattaché à une personne ou un véhicule qui n'existe plus (`20261224022300`) | le lien se ferme avec sa raison ; rien n'est effacé ; une liste vide ou illisible ne ferme rien |
+| Une remise de PSA est annulée, son stock n'est pas revenu (migration `20261224022500`, avec `psa:ausgabe_storno_bestand_1201`) | le stock revient, une seule fois |
+| Un document est rattaché à une personne ou un véhicule qui n'existe plus (`20261224022500`) | le lien se ferme avec sa raison ; rien n'est effacé ; une liste vide ou illisible ne ferme rien |
 
 Toutes les 15 minutes, de 7 h à 21 h. Le niveau réglé décide : 4 = 24 h pour dire non, puis exécution ; 3 = attend un Ja ; 2 = proposition. Le fait est relu juste avant d'écrire.
 Ni le plan, ni la paie, ni rien vers un client.

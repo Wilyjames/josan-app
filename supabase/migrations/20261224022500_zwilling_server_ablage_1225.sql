@@ -1,5 +1,5 @@
 -- =============================================================================
--- 20261224022300 · JUMEAU-2 (ZWILLING-AGIT point 3, suite, 25.12.2026) — DEUX RANGEMENTS PARTENT SANS FENÊTRE OUVERTE.
+-- 20261224022500 · JUMEAU-2 (ZWILLING-AGIT point 3, suite, 25.12.2026) — DEUX RANGEMENTS PARTENT SANS FENÊTRE OUVERTE.
 -- HIER : ces deux ordres attendaient une app de bureau ouverte. AUJOURD'HUI, dans le même passage que les rappels (20261224021500, toutes les 15 minutes, 7 h à 21 h) :
 --   vw.psaAusgabe.psaBestandZurueckbuchen  une remise de PSA annulée dont le stock n'est pas revenu → le stock revient, une seule fois (le tampon de la remise le garde)
 --   dc.zeigerSchliessen                    un document rattaché à une personne ou un véhicule qui n'existe plus → le lien se ferme avec sa raison ; rien n'est effacé
@@ -9,7 +9,7 @@
 -- NE TOUCHE NI le plan, NI la paie, NI rien qui sort de l'app. Aucun DELETE.
 -- CLÉ : la même, read_from["vernetzung:server_rappel_1225"] = "an" ; PSA seulement avec psa:ausgabe_storno_bestand_1201.
 -- APRÈS 20261224021500. Contrôle : select public.zwilling_server_ablage(now()); → {"lauf":"aus"} sans la clé.
--- INVERSE : supabase/rollback/20261224022300_zwilling_server_ablage_1225_inverse.sql · BANC : src/__tests__/c2-stufe4-1223/ablage-pglite.test.js
+-- INVERSE : supabase/rollback/20261224022500_zwilling_server_ablage_1225_inverse.sql · BANC : src/__tests__/c2-stufe4-1223/ablage-pglite.test.js
 -- =============================================================================
 create or replace function public.zwilling_ablage_faelle(p_geste text)
 returns table (ablauf text, schritt text, schluessel text, entwurf jsonb)

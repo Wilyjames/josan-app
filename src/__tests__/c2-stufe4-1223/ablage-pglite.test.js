@@ -1,4 +1,4 @@
-// JUMEAU-2 (25.12.2026, ZWILLING-AGIT 3, suite) — deux rangements sans fenêtre ouverte (20261224022300), comparés aux déclencheurs, brouillons et règles de l'app. DONNÉES INVENTÉES.
+// JUMEAU-2 (25.12.2026, ZWILLING-AGIT 3, suite) — deux rangements sans fenêtre ouverte (20261224022500), comparés aux déclencheurs, brouillons et règles de l'app. DONNÉES INVENTÉES.
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { welt, hilfen, lies } from "./_welt.js";
 
@@ -12,7 +12,7 @@ import { VERW_VERWALTUNG_KONTEN_GESTEN, VERW_VERWALTUNG_KONTEN_AUSLOESER } from 
 import { VERW_DATENCENTER_GESTEN, VERW_DATENCENTER_AUSLOESER } from "../../lib/vernetzung/wirkung/verwDatencenter.js";
 import { ausgabeBestandBuchung } from "../../modules/verwaltung/psaAusgabeBestand.js";
 
-const N = "20261224022300_zwilling_server_ablage_1225", PSA = "vw.psaAusgabe.psaBestandZurueckbuchen", ZEI = "dc.zeigerSchliessen", K = "vernetzung:server_rappel_1225";
+const N = "20261224022500_zwilling_server_ablage_1225", PSA = "vw.psaAusgabe.psaBestandZurueckbuchen", ZEI = "dc.zeigerSchliessen", K = "vernetzung:server_rappel_1225";
 const T0 = "2027-03-09T09:00:00Z", T25 = "2027-03-10T10:00:00Z", NACHT = "2027-03-09T22:00:00Z", U = (n) => `00000000-0000-4000-8000-00000000000${n}`;
 const VERW = () => ({ psaArtikel: [{ id: "a1", name: "Handschuh", bestand: 5, rev: 2, ausgabeBuchungen: { [U(1)]: { menge: 3, abgebucht: 2.5, am: "2027-03-01T08:00:00Z", zurueck: null, zurueckAm: null }, [U(2)]: { menge: 1, abgebucht: 1, zurueck: 1, zurueckAm: "2027-03-02T08:00:00Z" }, [U(3)]: { menge: 1, abgebucht: 1, zurueckAm: null } } }, { id: "a2", name: "Helm", bestand: 1 }], anderes: 7 });
 const ZEIGER = () => [["z1", "person", "p1"], ["z2", "person", "p9", { bestaetigt: true, rolle: "weistNach", gesetztVon: "Büro" }], ["z3", "fahrzeug", "f9"], ["z4", "fahrzeug", "f1"], ["z5", "akte", "weg"], ["z6", "person", "p8", { geschlossenAm: "2027-01-01" }]]
@@ -36,7 +36,7 @@ beforeAll(async () => {
 }, 900000);
 afterAll(async () => { await db?.close(); });
 
-describe("20261224022300 : deux rangements au serveur", () => {
+describe("20261224022500 : deux rangements au serveur", () => {
   it("clé absente ou nuit : rien", async () => {
     await stellen(); expect(await lauf(T0)).toEqual({ lauf: "aus" }); await h.schalter({ [K]: "an" }); expect(await lauf(NACHT)).toEqual({ lauf: "nacht" }); expect(await zeilen()).toEqual([]);
   }, 60000);
