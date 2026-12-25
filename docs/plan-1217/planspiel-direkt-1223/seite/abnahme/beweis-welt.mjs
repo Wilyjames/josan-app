@@ -1,0 +1,16 @@
+// BEWEIS DER MOTOREN: aus einer erfundenen Woche (beweis-faelle.mjs) die Daten, wie die App sie der Seite schickt
+import fs from 'node:fs'; import zlib from 'node:zlib'; import * as O from './beweis-orakel.mjs';
+const auspacken = t => { const s = String(t).trim(); return JSON.parse(s[0] === '{' ? s : zlib.inflateRawSync(Buffer.from(s, 'base64')).toString('utf8')); };
+export const P = JSON.parse(fs.readFileSync(process.env.PS_APP_DATEN, 'utf8')), D3 = auspacken(P.d3), K0 = D3.kern, BAU = [...new Set(K0.welt.engagements.map(e => e.baustelle))].slice(0, 4), BAUN = BAU, DINGE = Object.values(K0.eo);
+const zwei = n => String(n).padStart(2, '0'), IMMER = { von: 0, bis: 9e12 };
+export function kernVon(f) {
+  const wk = f.wk || '21.12-27.12.26', [tag, uhr] = f.jetzt, ps = Object.keys(f.leute), fs_ = Object.keys(f.autos || {}), pid = Object.fromEntries(ps.map((x, i) => [x, 'p' + String(i).padStart(3, '0')])), fid = Object.fromEntries(fs_.map((x, i) => [x, 'f' + zwei(i)])), eid = {}, eo = {};
+  f.schichten.forEach((s, i) => { eid[s.id] = `${wk}|${s.bau}|${i}`; eo[eid[s.id]] = DINGE[i]; });
+  const tagSeg = t => ({ von: O.minute(t, '00:00'), bis: O.minute(O.plus(t, 1), '00:00') });
+  const welt = { ...K0.welt, engagements: f.schichten.map(s => ({ engagementId: eid[s.id], baustelle: BAU[s.bau], segment: O.zeit(s), posten: Object.entries(s.posten).map(([funktion, anzahl]) => ({ funktion, anzahl, pflicht: true })), ...(s.auto ? { fahrzeug: { fahrer: s.team.map(([p]) => ({ personId: pid[p], fuehrerschein: f.leute[p].schein || 'gueltig' })) } } : {}) })),
+    personal: { ...K0.welt.personal, ressourcen: ps.map(p => { const q = f.leute[p]; return { typ: 'person', id: pid[p], verfuegbar: [], eigenschaften: { funktionen: Object.fromEntries(q.fn.map(x => [x, { gueltig: [q.bis ? { von: 0, bis: O.minute(O.plus(q.bis, 1), '00:00') } : IMMER], offen: [], abgelaufen: [], gesperrt: [], fehlt: [] }])), sperren: (q.weg || []).map(tagSeg), nein: (q.nein || []).map(tagSeg), unsicher: [] } }; }),
+      zuteilungen: f.schichten.flatMap(s => s.team.map(([p, rolle]) => ({ ressourceId: pid[p], engagementId: eid[s.id], segment: O.zeit(s), rolle }))) },
+    fahrzeug: { ...K0.welt.fahrzeug, fahrzeuge: fs_.map(a => { const q = f.autos[a]; return { typ: 'fahrzeug', id: fid[a], verfuegbar: [IMMER], eigenschaften: { kennzeichen: 'QQ-' + a, status: q.werkstatt ? 'werkstatt' : 'verfuegbar', sperre: null, ...(q.tuevBis ? { sperreAb: { ab: O.minute(O.plus(q.tuevBis, 1), '00:00'), text: 'TÜV abgelaufen' } } : {}), sitze: q.sitze == null ? 5 : q.sitze, reserve: null, zulaessigFuer: null, extern: false } }; }), belegt: fs_.filter(a => f.autos[a].fahrer).map((a, i) => ({ ressourceId: fid[a], engagementId: 'fuhrpark-zuordnung:z' + zwei(i), personId: pid[f.autos[a].fahrer], segment: IMMER, rolle: 'zuordnung' })) },
+    betten: { ...K0.welt.betten, unterkuenfte: [] }, material: null };
+  return { kern: { ...K0, heute: tag, jetzt: O.minute(tag, uhr), wk, welt, fremd: [], schein: Object.fromEntries(ps.map(p => [pid[p], f.leute[p].schein || 'gueltig'])), mehrdeutig: [], nichtGelesen: [], p: K0.p.slice(0, ps.length), f: K0.f.slice(0, fs_.length), eo, km: [], faelle: {}, vertrag: [], huellen: {} }, eid, pid, fid, K0 };
+}
