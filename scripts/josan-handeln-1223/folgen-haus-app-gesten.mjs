@@ -22,12 +22,6 @@ export default async function ({ bank, sag, lies, welt, auf, bild, druck, zeile,
       console.log("    ", klein(z.text)); const f = p.locator(".frage-box input:visible"); await f.first().fill("Verkauft"); await f.last().fill("LÖSCHEN"); await druck(s, '.frage-box [data-geste="folgen-uebernehmen"]'); const b = await band(s); await bild(s, "fz-8-geloescht"); sag((await lies("state:fuhrpark")).fahrzeuge.length === vor - 1, klein(b)); });
     await s.zu();
   }
-  if (!nur || nur === "bs") {
-    const s = await auf("material", "/matverfolgung"), p = s.page;
-    await versuch("Rückgabe je Baustelle", async () => { const g = p.locator('[data-anker="material-baustelle-gruppe"][data-baustelle="Musterstadt Gbf"]'); await g.locator('[data-anker="material-sammel-rueckgabe-baustelle"]').click(); const z = await zeile(s, '[data-anker="material-baustelle-gruppe"][data-baustelle="Musterstadt Gbf"]'); console.log("    ", klein(z.text)); await breit(s); await z.l.scrollIntoViewIfNeeded(); await bild(s, "bs-1-rueckgabe"); const alt = (await lies("state:material")).bewegungen.length; await z.l.locator('[data-geste="folgen-uebernehmen"]').click(); const b = await band(s), q = await lies("state:material"); sag(q.bewegungen.length >= alt + 2, klein(b)); await druck(s, '[data-geste="getan-zurueck"]'); await p.waitForTimeout(900); await p.locator(".zgb-zu").first().click().catch(() => {}); });
-    await versuch("Ausgabe je Baustelle", async () => { const g = p.locator('[data-anker="material-baustelle-gruppe"][data-baustelle="Musterstadt Gbf"]'); await g.locator('[data-anker="material-sammel-ausgabe-baustelle"]').click(); const z = await zeile(s, '[data-anker="material-sammel-ausgabe-formular"]'); console.log("    ", klein(z.text)); await z.l.scrollIntoViewIfNeeded(); await bild(s, "bs-2-ausgabe"); });
-    await s.zu();
-  }
   if (!nur || nur === "mat") {
     const s = await auf("material", "/matverfolgung"), p = s.page;
     await versuch("Ausgabe stornieren", async () => {
@@ -49,6 +43,12 @@ export default async function ({ bank, sag, lies, welt, auf, bild, druck, zeile,
     if (schicht) await welt("state:fuelreq")((o) => { Object.assign(o.anfragen.find((x) => x.id === "pa-kf-1"), { schichtId: schicht, betragVorschlag: 32.5 }); });
     const s = await auf("kraftstoff", "/fuel"), p = s.page;
     await versuch("Tankanfrage ablehnen", async () => { await bild(s, "kf-0-liste"); await druck(s, '[data-anker="kraftstoff.anfrage.ablehnen"]'); await p.waitForTimeout(500); await p.locator("textarea").last().fill("Bitte mit dem Firmenwagen fahren"); await druck(s, "button.bst-nein.solid"); const z = await zeile(s, ".frage-box"); console.log("    ", klein(z.text)); await breit(s); await bild(s, "kf-1-frage"); if (schicht && !await z.l.locator('[data-geste="folgen-uebernehmen"]').count()) sag(/nur mit Begründung/u.test(z.text), "kein Knopf, der Grund steht da"); else if (schicht) { await druck(s, '.frage-box [data-geste="folgen-uebernehmen"]'); const b = await band(s); await bild(s, "kf-2-stattdessen"); sag((await lies("state:fuelreq")).anfragen.find((x) => x.id === "pa-kf-1").status === "angenommen", klein(b)); } });
+    await s.zu();
+  }
+  if (nur === "bs") {
+    const s = await auf("material", "/matverfolgung"), p = s.page;
+    await versuch("Rückgabe je Baustelle", async () => { const g = p.locator('[data-anker="material-baustelle-gruppe"][data-baustelle="Musterstadt Gbf"]'); await g.locator('[data-anker="material-sammel-rueckgabe-baustelle"]').click(); const z = await zeile(s, '[data-anker="material-baustelle-gruppe"][data-baustelle="Musterstadt Gbf"]'); console.log("    ", klein(z.text)); await breit(s); await z.l.scrollIntoViewIfNeeded(); await bild(s, "bs-1-rueckgabe"); const alt = (await lies("state:material")).bewegungen.length; await z.l.locator('[data-geste="folgen-uebernehmen"]').click(); const b = await band(s), q = await lies("state:material"); sag(q.bewegungen.length >= alt + 2, klein(b)); await druck(s, '[data-geste="getan-zurueck"]'); await p.waitForTimeout(900); await p.locator(".zgb-zu").first().click().catch(() => {}); });
+    await versuch("Ausgabe je Baustelle", async () => { const g = p.locator('[data-anker="material-baustelle-gruppe"][data-baustelle="Musterstadt Gbf"]'); await g.locator('[data-anker="material-sammel-ausgabe-baustelle"]').click(); const z = await zeile(s, '[data-anker="material-sammel-ausgabe-formular"]'); console.log("    ", klein(z.text)); await z.l.scrollIntoViewIfNeeded(); await bild(s, "bs-2-ausgabe"); });
     await s.zu();
   }
 }
