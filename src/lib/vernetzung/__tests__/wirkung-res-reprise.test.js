@@ -66,7 +66,7 @@ describe("V6.reprise · res · ② sans rückweg ≤ 3", () => {
     await lauf("rs.kraftstoff.ablauf.lexoffice.lexofficeFreigeben", { belegId: "b1" }); expect(letzter()).toEqual(["lex.freigeben", "b1", null]);
     await lauf("rs.unterkunft.ablauf.belegung.belegen", { id: "u1", maId: "m1", name: "M. Muster", von: "2027-01-04" }); expect(letzter()[0]).toBe("uk.belegen");
     expect(gesteDeckel(g("rs.unterkunft.ablauf.haus.unterkunft.aendern"))).toBe(4);   // avec son retour, le champ monte à ce que le code permet
-    for (const id of ["rs.kraftstoff.ablauf.lexoffice.lexofficeFreigeben", "rs.unterkunft.ablauf.belegung.belegen"]) expect(gesteDeckel(g(id))).toBe(3);
+    expect(gesteDeckel(g("rs.kraftstoff.ablauf.lexoffice.lexofficeFreigeben"))).toBe(3); expect([{ von: "2020-01-04" }, { von: "2099-01-04" }].map((c) => gesteDeckel(g("rs.unterkunft.ablauf.belegung.belegen"), c))).toEqual([3, 4]);   // JUMEAU-3 25.12.2026 : un séjour à venir se retire, un séjour commencé non
     expect(RES_GESTEN.filter((x) => gesteDeckel(x, {}) === 3).every((x) => typeof x.ausfuehren === "function" && (!x.rueckgaengig || !!x.deckelFuer))).toBe(true);   // deckelFuer : le retour existe quand la corbeille est allumée (papierkorb-1224.test.js)
   });
 });
@@ -74,7 +74,7 @@ describe("V6.reprise · res · ② sans rückweg ≤ 3", () => {
 describe("V6.reprise · res · ③ raisons", () => {
   it("chaque plafond sans exécuteur a sa raison nommée ; plus aucune raison de prudence", () => {
     for (const [id, r] of Object.entries(RES_REPRISE)) { const x = g(id); expect(x, id).toBeTruthy(); if (!r.ausfuehren) expect(Object.values(RES_GRUENDE)).toContain(x.deckelGrund); }
-    const erlaubt = new Set([...Object.values(RES_GRUENDE), "Ohne Rückweg in der Porte: nur nach Ja", "Handlung des Mitarbeiters selbst", "Läuft schon selbst; der Zwilling stellt hier nichts zusätzlich an"]);
+    const erlaubt = new Set(["Ein begonnener Aufenthalt wird nicht entfernt: nur nach Ja", ...Object.values(RES_GRUENDE), "Ohne Rückweg in der Porte: nur nach Ja", "Handlung des Mitarbeiters selbst", "Läuft schon selbst; der Zwilling stellt hier nichts zusätzlich an"]);
     expect(RES_GESTEN.filter((x) => gesteDeckel(x, {}) < 4 && !erlaubt.has(x.deckelGrund || x.deckelFuerGrund)).map((x) => [x.id, x.deckelGrund])).toEqual([]);
     expect(g("rs.kraftstoff.ablauf.lexofficeSchluessel.lexofficeSchluesselSetzen").deckelGrund).toBe(RES_GRUENDE.GEHEIMNIS);
   });

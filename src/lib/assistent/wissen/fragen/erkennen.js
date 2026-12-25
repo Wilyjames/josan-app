@@ -97,7 +97,7 @@ export function istAuftrag(text) {
 }
 
 // ------------------------------------------------------------ les noms de la maison
-const FUELL = new Set(["der", "die", "das", "den", "von", "und", "bei", "les", "des", "the", "and", "bahnhof", "baustelle", "strecke", "gleis", "haus", "nord", "sud", "sued", "west", "ost", "bruecke", "brucke", "tunnel", "strasse", "bis", "mit", "fur", "fuer", "aus", "auf", "ohne", "oder", "ein", "eine"]);
+const FUELL = new Set(["der", "die", "das", "den", "von", "und", "bei", "les", "des", "the", "and", "bahnhof", "baustelle", "strecke", "gleis", "haus", "nord", "sud", "sued", "west", "ost", "bruecke", "brucke", "tunnel", "strasse", "bis", "mit", "fur", "fuer", "aus", "auf", "ohne", "oder", "ein", "eine", "pro", "nach", "zur", "zum", "neu", "klein", "gross"]);
 const HAUS_VOR = new Set(["pension", "hotel", "wohnung", "ferienwohnung", "unterkunft", "hostel", "apartment"]);
 /** Le nom de la liste dit par la phrase : tous ses mots, sinon UN mot qui n'appartient qu'à lui. → { wert, worte } | { mehrere } | null */
 export function nameFinden(worte, liste, { teil = true, sicher = null } = {}) {
@@ -148,7 +148,9 @@ const feiertagNah = (heute) => { const j = +heute.slice(0, 4), F = new Set([...d
 const FESTNAME = /^(noel|silvester|sylvester|craciun)$/;
 const WOCHENENDE = /\b(wochenende|week[- ]?end|hafta sonu|weekend\w*)\b/;
 /** Une phrase au passé (allemand) : son jour de la semaine est derrière nous. */
-export const VORBEI = /\b(hat|hast|haben|gibt|gab|sind|ist)\b.*\bschon (?:n?en |eine?n? |der |den |die |alle )?(?:ln|lns|leistungsnachweise?)\b|\b(letzte[nrs]?|vergangene[nrs]?) (montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonnabend|sonntag)\b|\b(war|waren|hatte|hatten)\b|\b(hat|haben|ist|sind)\b.*\b(gearbeitet|gefahren|gefehlt|ausgefallen|gekommen|gewesen|abgesagt|getankt|gemacht|passiert|ausgegeben|bekommen|verdient|eingegangen|geschlafen|angekommen|eingereicht|reingekommen|gearbeitet)\b|\b(montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag) (gearbeitet|gefahren|angekommen)\b|\bvon (montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag) (angekommen|da|drin)\b/;
+/** S1 25.12 (Z0) : « LN Probeheim am Dienstag unterschrieben? » meint den Dienstag, der war ; ein Nachweis entsteht nach der Schicht. */
+const LN_TAG = /\b(?:ln|lns|leistungsnachweise?s?)\b/;
+export const VORBEI = /\b(hat|hast|haben|gibt|gab|sind|ist)\b.*\bschon (?:n?en |eine?n? |der |den |die |alle )?(?:ln|lns|leistungsnachweise?)\b|\b(letzte[nrs]?|vergangene[nrs]?) (montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonnabend|sonntag)\b|\b(war|waren|hatte|hatten)\b|\b(hat|haben|ist|sind)\b.*\b(unterschrieben|gearbeitet|gefahren|gefehlt|ausgefallen|gekommen|gewesen|abgesagt|getankt|gemacht|passiert|ausgegeben|bekommen|verdient|eingegangen|geschlafen|angekommen|eingereicht|reingekommen|gearbeitet)\b|\b(montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag) (gearbeitet|gefahren|angekommen)\b|\bvon (montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag) (angekommen|da|drin)\b/;
 const montagVon = (iso) => { const d = mittag(iso); return berlinTagPlus(iso, -((d.getDay() + 6) % 7)); };
 const wocheAus = (montag) => { const d = mittag(montag); return { montag, sonntag: berlinTagPlus(montag, 6), kw: isoWeek(d), jahr: isoJahr(d) }; };
 /** L'année non dite : celle qui met le jour le plus près d'aujourd'hui ; la réponse écrit toujours la date entière. */
@@ -173,6 +175,7 @@ function nurTag(text, n, heute) {
   return wahl ? { roh: m[0].toLowerCase(), tag: t, monat: wahl.getMonth() + 1, jahr: wahl.getFullYear() } : null;
 }
 export function zeitLesen(text, jetzt) {
+  text = String(text == null ? "" : text).replace(/(^|[^\p{L}])hätte(n|st|t)?(?=$|[^\p{L}])/giu, "$1haben");   // MA-1 25.12 : « wie viele Betten hätten wir am Montag » fragt nach vorn, « hatten » nach hinten
   const n = flach(text), heute = berlinTag(jetzt ? new Date(jetzt) : new Date());
   const z = { heute, tag: null, woche: wocheAus(montagVon(heute)), monat: heute.slice(0, 7), monate: [], tage: null, genannt: null, spur: null };
   const g = zeitAus(text, jetzt) || {}; z.spur = g.spur || null;
@@ -205,12 +208,12 @@ export function zeitLesen(text, jetzt) {
   else if (RE.gestern.test(n)) setzeTag(berlinTagPlus(heute, -1));
   else if (relativesDatum(text, jetzt)) setzeTag(relativesDatum(text, jetzt));
   else if (/\bquartal|\bhalbjahr/.test(n)) {   // « im letzten Quartal » wurde diese Woche, ohne ein Wort (24.12.)
-    const J = +heute.slice(0, 4), M = +heute.slice(5, 7), halb = /\bhalbjahr/.test(n), l = halb ? 6 : 3, wort = (/(\w+) (?:quartal|halbjahr)/.exec(n) || [])[1] || "", nr = { ersten: 1, erstes: 1, zweiten: 2, zweites: 2, dritten: 3, drittes: 3, vierten: 4, viertes: 4 }[wort] || (/^[1-4]$/.test(wort) ? +wort : 0) || Math.ceil(M / l) + (/letzt|vorig|vergangen/.test(wort) ? -1 : /nachst|kommend/.test(wort) ? 1 : 0), tag1 = (q) => new Date(Date.UTC(J, (q - 1) * l, 1, 12)), von = tag1(nr), bis = new Date(tag1(nr + 1) - 864e5);
+    const M = +heute.slice(5, 7), halb = /\bhalbjahr/.test(n), genannt = +(/\b(20[2-3]\d)\b/.exec(n) || [])[1] || 0, spaeter = !genannt && /\b(?:1|erste[ns]?|zweite[ns]?|2) (?:quartal|halbjahr)/.test(n) && /\b(?:lauft|laufen|auslauf\w*|ablauf\w*|endet|enden|gekundigt|kundig\w*|fallig\w*|ansteh\w*|steht an|stehen an|geplant\w*|kommt|kommen|beginnt|beginnen|brauchen|frei|ende (?:im|in))\b/.test(n) && !/\b(?:war|waren|hatten|wurde|wurden|gelaufen|lief|liefen)\b/.test(n), J = genannt || +heute.slice(0, 4) + (spaeter && (/\b(?:1|erste[ns]?) /.test(n) ? 1 : 2) * (halb ? 6 : 3) < M ? 1 : 0), l = halb ? 6 : 3, wort = (/(\w+) (?:quartal|halbjahr)/.exec(n) || [])[1] || "", nr = { ersten: 1, erstes: 1, zweiten: 2, zweites: 2, dritten: 3, drittes: 3, vierten: 4, viertes: 4 }[wort] || (/^[1-4]$/.test(wort) ? +wort : 0) || Math.ceil(M / l) + (/letzt|vorig|vergangen/.test(wort) ? -1 : /nachst|kommend/.test(wort) ? 1 : 0), tag1 = (q) => new Date(Date.UTC(J, (q - 1) * l, 1, 12)), von = tag1(nr), bis = new Date(tag1(nr + 1) - 864e5);
     setzeSpanne(von.toISOString().slice(0, 10), Math.round((bis - von) / 864e5) + 1, `${(nr - 1 + 12 / l) % (12 / l) + 1}. ${halb ? "Halbjahr" : "Quartal"} ${von.getUTCFullYear()}`);
   }
   else if (Number.isInteger(g.wochentag)) {
     // Un jour de la semaine : dans la semaine dite ; sans semaine dite, le prochain (aujourd'hui compris).
-    let iso = berlinTagPlus(z.woche.montag, g.wochentag); if (z.genannt !== "woche") { if (VORBEI.test(n)) iso = iso >= heute ? berlinTagPlus(iso, -7) : iso; else if (iso < heute) iso = berlinTagPlus(iso, 7); }   // « Wer hat am Sonntag gearbeitet? » : le dimanche passé
+    let iso = berlinTagPlus(z.woche.montag, g.wochentag); if (z.genannt !== "woche") { if (VORBEI.test(n) || (LN_TAG.test(n) && !/\b(?:nachste|kommende|morgen|wird|werden|vorbereit\w*|brauch\w*|muss|mussen)[nrsm]?\b/.test(n) && iso !== heute)) iso = iso >= heute ? berlinTagPlus(iso, -7) : iso; else if (iso < heute) iso = berlinTagPlus(iso, 7); }   // « Wer hat am Sonntag gearbeitet? » : le dimanche passé
     setzeTag(iso);
   } else if (!z.genannt) {
     if (RE.naechsterMonat.test(n) || RE.letzterMonat.test(n)) { const [j, m] = heute.split("-").map(Number), x = new Date(j, m - 1 + (RE.letzterMonat.test(n) ? -1 : 1), 15, 12); z.monat = `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, "0")}`; z.genannt = "monat"; }

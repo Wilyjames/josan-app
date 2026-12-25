@@ -42,6 +42,7 @@ const CSS = `.zfg{flex:1 1 100%;grid-column:1 / -1;width:100%;box-sizing:border-
 .zfg-hinweis{flex:1 1 100%;margin:0;font-size:var(--fs-md);font-weight:600;color:var(--st-gefahr,inherit)}
 .zfg[data-art=ruhig]:has(.zfg-tun){flex-wrap:wrap}.zfg[data-art=ruhig]:has(.zfg-tun)>span{flex:1 1 16rem;min-width:0}
 .zfg-zwei{flex:1 1 100%;margin:4px 0 0;padding-left:1.4em;font-size:var(--fs-md);line-height:1.45;color:var(--tinte)}
+.zfg-je{flex:1 1 100%;margin:4px 0 0;padding:0;list-style:none;font-size:var(--fs-md);line-height:1.5;color:var(--tx-body)}.zfg-je b{font-weight:650;color:var(--tinte)}
 .zfg-frist{display:inline-flex;align-items:center;gap:8px;margin:0;font-size:var(--fs-md);color:var(--text-2,inherit);white-space:nowrap}
 .zfg-auf{margin-top:10px;border-top:1px solid var(--linie-weich);min-width:0}
 .zfg-auf h4{margin:0;padding:12px 0 4px;font-size:var(--fs-sm);font-weight:700;color:var(--tinte)}
@@ -116,7 +117,8 @@ export function FolgenZeile({ sicht, plan = null, geste = "", fall = "", auf = f
   const blatt = auf && amTelefon();
   const satz = <div className="zfg-satz" role="status">
     {fall ? <span className="zfg-fall">{tt(fall)}</span> : null}<span className="zfg-zahl">{sicht.zahl}</span>
-    <span className="zfg-was">{tt(sicht.was)}. {sicht.loesung.da ? <b>{tt(sicht.loesung.satz)}{dazu ? ` ${tt(dazu)}` : ""}</b> : tt(sicht.loesung.satz)}</span>
+    <span className="zfg-was">{tt(sicht.was)}. {sicht.loesung.personen ? null : sicht.loesung.da ? <b>{tt(sicht.loesung.satz)}{dazu ? ` ${tt(dazu)}` : ""}</b> : tt(sicht.loesung.satz)}</span>
+    {sicht.loesung.personen ? <ul className="zfg-je" data-anker="zwilling.folgen.personen">{sicht.loesung.personen.map((p) => <li key={p.name}><b>{p.name}</b>: {tt(p.text)}</li>)}{sicht.loesung.satz ? <li>{tt(sicht.loesung.satz)}</li> : null}</ul> : null}
     {zwei ? <ol className="zfg-zwei" data-anker="zwilling.folgen.zwei">{zwei.map((x) => <li key={x}>{tt(x)}</li>)}</ol> : null}
   </div>;
   const detail = auf ? <div className="zfg-auf" data-anker="zwilling.folgen.auf">

@@ -109,8 +109,8 @@ const LESER = {
   },
   qm({ t, klar, p, ort }) {
     const z = zeitWorte(klar), ORT = ort ? [nameWeg(ort)] : [];
-    if (/\bbeinahe ?unfall\b/.test(t) && !/^(?:(?:bitte|und) )*(?:zeig|offne|such|find|list|wie|wer|was|wo|wann|welche|gab|gibt|hat|ist|sind|war)/.test(t)) {   // Z0 24.12 : au QM, un Beinahe-Unfall dicté est une Abweichung à enregistrer, pas un blessé
-      const was = inhalt(klar, /^(?:bitte\s+)?(?:nimm(?: mal)?|leg\p{L}*|trag\p{L}*|erfass\p{L}*|meld\p{L}*|schreib\p{L}*|notier\p{L}*)\b/iu, /\b(?:(?:einen|ein|den|neuen)\s+)*beinahe\s*-?\s*unfall\b/iu, /\b(?:rein|eintragen|erfassen|anlegen|aufnehmen|melden)\b/iu, ...ORT).replace(/(?:\s*,)+\s*/g, ", ");
+    if (/\bbeinahe? ?unfall\b/.test(t) && !/^(?:(?:bitte|und) )*(?:zeig|offne|such|find|list|wie|wer|was|wo|wann|welche|gab|gibt|hat|ist|sind|war)/.test(t)) {   // Z0 24.12 : au QM, un Beinahe-Unfall dicté est une Abweichung à enregistrer, pas un blessé
+      const was = inhalt(klar, /^(?:bitte\s+)?(?:nimm(?: mal)?|leg\p{L}*|trag\p{L}*|erfass\p{L}*|meld\p{L}*|schreib\p{L}*|notier\p{L}*)\b/iu, /\b(?:(?:einen|ein|den|neuen)\s+)*beinahe?\s*-?\s*unfall\b/iu, /,?\s*\b(?:nimm|schreib|trag)\p{L}*\s+(?:das|des|es)\s+(?:bitte\s+)?(?:auf|ein|rein)\b/iu, /\b(?:rein|eintragen|erfassen|anlegen|aufnehmen|melden)\b/iu, ...ORT).replace(/(?:\s*,)+\s*/g, ", ");
       return abweichung(was ? `Beinahe-Unfall, ${was}` : "Beinahe-Unfall", ort);
     }
     if (/\b(?:probe ?audit|audit ?probe|testaudit)\b|\b(?:ub|ube|uben)\b.*\baudit\b|\baudit\b.*\b(?:uben|durchspielen|proben|simulieren)\b/.test(t) && !/^(?:bitte )?(?:zeig|offne|offene|geh zu|wo|wie|was|welche|wann|wer)/.test(t)) return ort ? `Starte die Audit-Probe für ${ort}` : "Starte die Audit-Probe für einen Auftrag.";

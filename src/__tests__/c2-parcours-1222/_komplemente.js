@@ -5,6 +5,7 @@
 //  Les autres lots du 22.12 posés sur les mêmes fichiers figés sont nommés ici aussi ; dans App.jsx, « Übernehmen » et le Lesejournal ont leur liste dans ohneReiterEmoji (à composer).
 // ============================================================
 import { ohneZahlOeffnet } from "../zahl-oeffnet-1224/_app.js";
+import { ohneDatumApp, ohneDatumBand } from "../datum-sichtbar-1225/_komplemente.js";   // kein rohes Datum auf dem Schirm (25.12) : sa propre liste fermée
 import { ohneAbsageApp } from "../alarm-wahr-personen-1224/_absageApp.js";
 import { ohneFadenApp } from "../../modules/wilyTeam1224/__tests__/_komplementeApp.js";   // « Frag Wily » dans Team (24.12, team:wily_faden_1224, AUS) : sa propre liste fermée
 import { ohnePlattformApp } from "../../modules/wilyPlattform1224/__tests__/_komplementeApp.js";   // la plateforme « Smart + Wily » (24.12, josan:wily_plattform_1224, AUS) : sa propre liste fermée
@@ -1155,6 +1156,7 @@ export const WILY_1224 = Object.freeze({ "src/legacy/App.jsx": Object.freeze([
 ]) });
 
 export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste = PARCOURS_KOMPLEMENTE[pfad] || [] } = {}) {   // ohnePlanen : une révision d'AVANT S6-PLANEN (23.12) ; `liste` : les paires que porte une révision plus ancienne (ma-optionen)
+  if (/src\/legacy\/App\.jsx$/.test(pfad)) quelle = ohneDatumApp(quelle); else if (/etape5\/ZwillingModulBand\.jsx$/.test(pfad)) quelle = ohneDatumBand(quelle);
   if (pfad === "src/legacy/App.jsx") quelle = ohneZahlOeffnet(quelle);   // Z2 24.12 : das jüngste zuerst
   if (pfad === "src/legacy/App.jsx") quelle = ohneFadenApp(quelle);   // d'abord les plus récents : « Frag Wily » a déplacé des mots que d'autres paires citent
   if (pfad === "src/legacy/App.jsx") quelle = ohnePlattformApp(quelle);
@@ -1176,6 +1178,9 @@ export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste
   if (voraus.length > 2) throw new Error(`NON PROUVÉ : ${pfad} : useVorausNachholen trouvé ${voraus.length - 1} fois`);
   let s = vorAutomatik(pfad, voraus.join(vorausAlt));
   if (pfad === "src/styles.js") {   // CSS-SOCLE (23.12) : lignes entières de CSS_STYLES, une fois chacune ou absentes (fichier d'avant)
+    const nC = s.split(CSS_COCKPIT_1225[0]).length - 1;
+    if (nC > 1) throw new Error(`NON PROUVÉ : styles.js : ligne « cockpit » trouvée ${nC} fois`);
+    if (nC === 1) s = s.replace(CSS_COCKPIT_1225[0], () => CSS_COCKPIT_1225[1]);
     const z = s.split("\n");
     for (const [neu, alt] of CSS_STYLES) { const n = z.filter((x) => x === neu).length; if (n > 1) throw new Error(`NON PROUVÉ : styles.js : ligne trouvée ${n} fois`); if (n) z[z.indexOf(neu)] = alt; }
     s = z.join("\n");
@@ -1205,6 +1210,25 @@ export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste
   return s;
 }
 
+/** 25.12, Chef : « enleve l effet cockpit » (af13244c586). [la ligne d'aujourd'hui, le bloc d'avant ENTIER], mot pour mot ; une seule fois, ou absente (fichier d'avant). */
+export const CSS_COCKPIT_1225 = Object.freeze([
+  "/* 25.12.2026, Chef : « enleve l effet cockpit ». Le voile de bord, les coins de dalle et les montants du menu sont retires. */",
+  [
+    "@media screen and (min-width:1021px){",
+    " .app-bg::after{content:\"\";position:fixed;inset:0;pointer-events:none;z-index:40;",
+    "  border-radius:var(--kurve-rund);",
+    "  box-shadow:",
+    "   inset 0 1px 0 var(--kurve-licht),",
+    "   inset 0 0 var(--kurve-tiefe) calc(var(--kurve-tiefe) / -5) var(--kurve-rand),",
+    "   inset var(--kurve-seite) 0 var(--kurve-tiefe) calc(var(--kurve-seite) - var(--kurve-tiefe)) var(--kurve-rand),",
+    "   inset calc(var(--kurve-seite) * -1) 0 var(--kurve-tiefe) calc(var(--kurve-seite) - var(--kurve-tiefe)) var(--kurve-rand)}",
+    " .side::after{content:\"\";position:absolute;inset:0;pointer-events:none;",
+    "  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),inset 0 70px 90px -80px rgba(255,255,255,.09),inset 0 -90px 120px -110px rgba(0,0,0,.6)}",
+    "}",
+    "@media screen and (min-width:1900px){:root{--kurve-tiefe:180px;--kurve-seite:120px}}",
+    "@media screen and (min-width:2400px){:root{--kurve-tiefe:220px;--kurve-seite:200px}}",
+  ].join("\n"),
+]);
 // CSS-SOCLE (23.12, c4/app-css-socle-1223, lots 1 à 5, sans clé, mesurés : prets/CSS-SOCLE.md) : LISTE FERMÉE des lignes entières changées de src/styles.js,
 // [ligne neuve, ligne d'avant] ; aucune ajoutée, aucune retirée. Tout autre écart reste rouge.
 export const CSS_STYLES = Object.freeze([

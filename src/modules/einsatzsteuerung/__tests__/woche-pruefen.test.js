@@ -9,6 +9,7 @@
 //  Les modules neufs sont importés à la demande : avant le chantier, chaque
 //  assertion EIN rougit pour elle-même ; les gardes AUS restent vertes.
 // ============================================================
+import * as WP from "../wochePruefen.js";
 import { describe, it, expect, afterEach } from "vitest";
 import { readFileSync } from "node:fs";
 import { createElement } from "react";
@@ -152,4 +153,22 @@ describe("CH9 · EIN : « Was wäre, wenn … » depuis la Herkunft", () => {
     expect(src).toMatch(/onSimulation=\{wasWaereWenn\(lage, onGehZu\)\}/);
     expect(src).toMatch(/if \(!onGehZu \|\| !zwillingWocheAn\(\)\) return null;/);
   });
+});
+
+// 25.12.2026 · zwilling:dossier_1225 : « Diese Woche prüfen » et le dossier donnent la même réponse, par la même fonction.
+describe("zwilling:dossier_1225 AN : la fonction du dossier", () => {
+  const wochePruefen = (q) => WP.wochePruefen(q), karte = (an) => ({ "fix:homonyme_1222": "an", "hotfix:abdeckung_1214": "an", "hotfix:machbarkeit_paar_1215": "an", "hotfix:ruhe_wochengrenze_1215": "an", ...(an ? { "zwilling:dossier_1225": "an" } : {}) });
+  const mitKarte = async (an, f) => { const { schalterLeserSetzen } = await import("../../../lib/schalterKarte.js"); schalterLeserSetzen(() => karte(an)); try { return f(); } finally { schalterLeserSetzen(null); } };
+  const lage = async () => {
+    const [{ welt: musterstadt }, { emptyBlock }] = await Promise.all([import("../../../lib/zwilling/__tests__/_musterstadt-welt.js"), import("../../../lib/woche.js")]), w = musterstadt(), b = emptyBlock();
+    b.titles = Array(7).fill("Musterstadt"); b.pers = [["325 BÜP", 1], ["150 SA", 3], ["100 SI", 0], ["", 4, "Anna Muster"]].map(([funktion, d, gemeldet = ""]) => ({ perDay: Array.from({ length: 7 }, (_, i) => (i === d ? { funktion, gemeldet } : {})) })); for (const d of [0, 1, 3, 4]) b.days[d] = { ...b.days[d], uhrzeit: "22:00-06:00", kunde: "Muster AG" };
+    w.weeks[0].blocks.push(b); w.dokumente.maFunktionen = { "ma-anna": ["150"], "ma-bernd": ["150"], "ma-carla": ["100"], "ma-dirk": ["100"], "ma-frieda": ["325"], "ma-gustav": ["325"] }; return { week: w.weeks[0], ...w };
+  };
+  it("qui n'a ni la fonction ni un titre ne compte plus « zu bestätigen » ; le poste sans personne est une Lücke, comme dans le dossier", async () => {
+    const q = await lage(), [gestern, heute] = [await mitKarte(false, () => wochePruefen(q)), await mitKarte(true, () => wochePruefen(q))], zeile = (r, c) => r.zeilen.find((z) => z.code === c);
+    expect(zeile(gestern, "325").status).toBe("zu_bestaetigen"); expect(zeile(heute, "325")).toMatchObject({ status: "luecke", fehlt: 1, zuBestaetigen: 0 }); expect(zeile(heute, "150")).toMatchObject({ status: "gedeckt", fehlt: 0, mobilisierbar: 1 }); expect(heute).toMatchObject({ gelesen: true, posten: gestern.posten, luecken: 1, fehlen: 1, schreibt: false });
+    expect(heute.zeilen.map((z) => [z.block, z.iso, z.code, z.label, z.benoetigt, z.offen])).toEqual(gestern.zeilen.map((z) => [z.block, z.iso, z.code, z.label, z.benoetigt, z.offen])); expect(heute.ohneFunktion).toEqual(gestern.ohneFunktion);
+    const { dossierMachbarkeit } = await import("../../../lib/zwilling/dossierMachbarkeit1225.js"), d = await mitKarte(true, () => dossierMachbarkeit({ ...q, schichten: [{ id: "x", weekTag: q.week.tag, block: 2, tag: 1 }] })); expect(d.je.x.antwort).toBe("gesperrt");
+  });
+  it("une source pas lue : « nicht beurteilbar », et la source sous sa clé", async () => { const q = await lage(), r = await mitKarte(true, () => wochePruefen({ ...q, antraege: null })); expect(r.zeilen.find((z) => z.code === "150")).toMatchObject({ status: "nicht_beurteilbar", vorbehalt: ["antraege"] }); });
 });

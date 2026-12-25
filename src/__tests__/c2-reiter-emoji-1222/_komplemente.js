@@ -7,6 +7,7 @@
 //  en CE nombre, sont retirés ; tout autre écart reste ROUGE. Un appel en plus, en moins, déplacé ou un emoji changé → l'aide
 //  lève (« complément inconnu ») : la garde tombe. Rien n'est lu en base ; aucune paie.
 // ============================================================
+import { ohneDatumBand } from "../datum-sichtbar-1225/_komplemente.js";   // 25.12
 import { ohneAbsageApp } from "../alarm-wahr-personen-1224/_absageApp.js";
 import { MA_TELEFON_APP } from "../ma-telefon-1223/_komplementeApp.js"; import { LESEJOURNAL_APP, ohneLesejournal } from "../c2-konzept-rechte-1222/_komplementeLesejournal.js";
 import { ohneLohnBand } from "../zwilling-lohn-1223/_komplemente.js"; import { ohneVerbunden } from "../smart-verbunden-1223/_komplementeVerbunden.js";
@@ -77,7 +78,7 @@ export const BAND_PLAN = Object.freeze([
 ].map((p) => Object.freeze(p)));
 export function ohneBandPlan(text, pfad) {
   if (!norm(pfad).endsWith("src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx")) return String(text);
-  const t = ohneLohnBand(String(text));   // Z1 (23.12, zwilling:nach_planspiel_1223, AUS)
+  const t = ohneLohnBand(ohneDatumBand(text));   // Z1 (23.12, zwilling:nach_planspiel_1223, AUS)
   const n = BAND_PLAN.map(([neu]) => t.split(neu).length - 1);
   if (n.every((x) => x === 0)) return t;
   if (n.some((x) => x !== 1)) throw new Error(`${pfad} : complément inconnu de planspiel:plan_konzept_1222 (${n.join(", ")})`);

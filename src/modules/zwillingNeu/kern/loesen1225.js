@@ -16,12 +16,12 @@ const NUR_AUFGABE = /(?:^|-)aufgabe(?:-|$)/;
 let mem = null, bis = 0;
 /** Une seule vue de la mémoire pour toutes les lignes d'un même dessin. */
 const memKurz = () => { const t = Date.now(); if (!mem || t > bis) { mem = memJetzt(); bis = t + 1000; } return mem; };
-/** Une ou plusieurs lignes de la même cause → null | { ursache, dinge, eigen } ; `eigen` : un vrai geste, pas seulement une tâche. Une seule ligne introuvable : null, le bouton n'agirait pas sur tout ce qui est écrit. */
+/** Une ou plusieurs lignes de la même cause → null | { ursache, dinge, eigen, erste } ; `eigen` : un vrai geste, pas seulement une tâche ; `erste` : la solution du bouton principal. Une seule ligne introuvable : null, le bouton n'agirait pas sur tout ce qui est écrit. */
 export function loesenVon(eintraege, wer = werJetzt()) {
   if (!loestAn() || !wer.drole || wer.drole === "mitarbeiter") return null;
   const l = eintraege.map((e) => (e.entscheidet ? null : dingVon(e, memKurz()))); if (!l.length || l.some((x) => !x || x.ursache !== l[0].ursache)) return null;
   const dinge = [...new Map(l.flatMap((x) => x.dinge).map((d) => [d.id, d])).values()], da = loesungenFuer(l[0].ursache, dinge, wer); if (!da.length) return null;
-  return { ursache: l[0].ursache, dinge, eigen: !NUR_AUFGABE.test(da[0].loesung.id) };
+  return { ursache: l[0].ursache, dinge, eigen: !NUR_AUFGABE.test(da[0].loesung.id), erste: da[0].loesung.id };
 }
 /** Un sujet (« Nach Thema ») et toutes ses lignes : seulement si elles sont exactement les siennes, pour qu'un appui règle tout ce que son nombre dit. */
 export function loesenGruppe(g, eintraege, wer = werJetzt()) {

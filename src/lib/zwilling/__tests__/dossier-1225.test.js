@@ -25,6 +25,11 @@ describe("der Vertrag", () => {
     expect(d.loesungen.map((l) => [l.id, l.beste])).toEqual([["a", true], ["b", false], ["c", false]]); expect(d.frist).toBe(null); expect(d.liegtBei).toEqual({ dienst: "kraftstoff", seit: "2026-12-25T09:20:00Z" });
     expect(dossierOeffnen(P({ frist: { am: "2026-12-25T17:00:00Z", warum: "danach reicht die Ruhezeit nicht" } })).frist.warum).toContain("Ruhezeit"); expect(dossierOeffnen(P({ frist: { am: "irgendwann", warum: "x" } })).frist).toBe(null);
   });
+  it("gelöst und wieder da : ein neues Problem, der alte Beweis ist weg ; nach der Lesung geprüft oder noch unterwegs : er bleibt", () => {
+    const b = (ding, stand, am) => ({ ding, stand, am }), alt = dossierBeweis(dossierOeffnen(P()), [b(A, "eingetragen", "2026-12-25T08:00:00Z"), b(A, "geprueft", "2026-12-25T08:05:00Z"), b(B, "geprueft", "2026-12-25T08:05:00Z")]); expect(dossierStand(alt)).toBe("geprueft");
+    const auf = (am, v = alt) => dossierOeffnen(P({ gelesenAm: am }), v); expect([dossierStand(auf("2026-12-25T09:00:00Z")), auf("2026-12-25T09:00:00Z").beweis.length]).toEqual(["offen", 0]); expect(dossierStand(auf(""))).toBe("offen"); expect(dossierStand(auf("2026-12-25T07:00:00Z"))).toBe("geprueft");
+    const weg = dossierBeweis(dossierOeffnen(P()), [b(A, "gesendet", "2026-12-25T08:00:00Z"), b(B, "geprueft", "2026-12-25T08:05:00Z")]); expect(auf("2026-12-25T09:00:00Z", weg).beweis.map((x) => x.ding)).toEqual([A]); expect(dossierStand(auf("2026-12-25T09:00:00Z", weg))).toBe("unterwegs");
+  });
   it("die Wahl geht mit, hin und zurück ; das alte Dossier bleibt unberührt ; Fremdes kommt nicht hinein", () => {
     const d = frieren(dossierOeffnen(P())), w = frieren(dossierWahl(d, { nur: [B], schritt: { fahrt: false }, variante: "B" })); expect(dossierGewaehlt(w).map((x) => x.id)).toEqual([B]); expect(dossierGewaehlt(d)).toHaveLength(2); expect([w.schritteAus, w.variante, w.id]).toEqual([["fahrt"], "B", d.id]);
     expect(dossierZurueck(w)).toEqual({ view: "assistent", reiter: "smart", filter: { woche: "2026-12-21", nur: ["offen"] }, scroll: 420, auswahl: [B], schritteAus: ["fahrt"], variante: "B" }); expect(dossierZurueck(dossierOeffnen(P({ zurueck: null })))).toBe(null);

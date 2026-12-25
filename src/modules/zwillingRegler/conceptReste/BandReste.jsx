@@ -10,7 +10,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { StoerungMelden } from "./StoerungMelden.jsx";   // Z1-HF4 (13.12) : plus ReglerReste.jsx (cycle d'import)
 import { tt } from "../../../i18n.js";
-import { warumLebendig, zeitDe } from "./warum.js";
+import { warumLebendig, zeitDe } from "./warum.js"; import { warumZeilen } from "../etape5/gesten.js";
 import { fadenObjekte, objektFaden, FADEN_ART } from "./faden.js"; import { useObjektVerlaufSpur, mitVerlaufSpur } from "../q2rest/objektVerlauf.js";   // Z1 N3 (13.12) ligne 339 (1) : n3:q2_reste_1213 — AUS : rien
 import { berlinTag } from "../../../lib/dates.js"; import { std } from "../premium/zahlen.js";
 
@@ -75,7 +75,7 @@ export function WarumLebendig({ e, schutz = null, schichten = [], fakten = [], h
     const t = setInterval(() => setTick((x) => x + 1), 30000);
     return () => clearInterval(t);
   }, [offen, jetzt]);
-  const kette = useMemo(() => (offen ? warumLebendig(e, { schichten, fakten, heute, schutz, jetzt: jetzt ? new Date(jetzt) : new Date() }) : []),
+  const kette = useMemo(() => (offen ? warumZeilen(warumLebendig(e, { schichten, fakten, heute, schutz, jetzt: jetzt ? new Date(jetzt) : new Date() }), e && e.text) : []),
     [offen, e, schichten, fakten, heute, schutz, jetzt, tick]);
   return (
     <details className="zcr-warum" data-geste="warum" data-lebendig="" onToggle={(ev) => setOffen(ev.currentTarget.open)}>

@@ -14,17 +14,19 @@ import { maVorratListe, maVorrat, MA_FAUL, MARKE } from "../../../scripts/lib/ma
 const SW = fs.readFileSync(path.resolve(process.cwd(), "public/sw.js"), "utf8");
 const stueck = (re, was) => { const m = SW.match(re); if (!m) throw new Error(was + " introuvable dans public/sw.js"); return m[0]; };
 
-function ladeVorrat({ fetchImpl, start = [], vorrat = [] }) {
+function ladeVorrat({ fetchImpl, start = [], vorrat = [], buero = [] }) {
   const code = [
     stueck(/async function sauber\([\s\S]*?\n\}/, "sauber"),
     stueck(/function vorratErlaubt\([\s\S]*?\n\}/, "vorratErlaubt"),
     stueck(/async function maVorratLaden\([\s\S]*?\n\}/, "maVorratLaden"),
     stueck(/let vorratLauf = [^\n]*\n/, "vorratLauf"),
+    stueck(/async function vorratListe\([^\n]*/, "vorratListe"),   // 25.12.2026 : quelle liste, selon l'appareil
     stueck(/function vorratAnstossen\([\s\S]*?\n\}/, "vorratAnstossen"),
   ].join("\n");
   const inhalt = new Map(start.map((u) => [u, "alt"]));
   const geloescht = [];
   const cache = {
+    keys: async () => [...inhalt.keys()].map((url) => ({ url })),
     match: async (u) => (inhalt.has(u) ? { ok: true } : undefined),
     put: async (u) => { inhalt.set(u, "neu"); },
     delete: async (u) => { geloescht.push(u); inhalt.delete(u); return true; },
@@ -33,7 +35,7 @@ function ladeVorrat({ fetchImpl, start = [], vorrat = [] }) {
   const fetch = vi.fn(fetchImpl);
   const konsole = { warn: vi.fn() };
   const konst = ["VORRAT_FRIST_MS", "VORRAT_BUDGET_MS", "VORRAT_VERZUG_MS", "VORRAT_PAUSE_MS"].map((n) => stueck(new RegExp("const " + n + " = \\d+;"), n)).join("\n");
-  const f = new Function("caches", "fetch", "console", "self", `const CACHE = "josan-cockpit-v2"; const MA_VORRAT = ${JSON.stringify(vorrat)}; const assetHolen = (...a) => fetch(...a);   /* START-DIFFERENZ 24.12.2026 : hier zählt nur, was geholt wird */ ${konst} ${code}; return { maVorratLaden, vorratErlaubt, vorratAnstossen, VORRAT_BUDGET_MS };`);
+  const f = new Function("caches", "fetch", "console", "self", `const CACHE = "josan-cockpit-v2"; const MA_VORRAT = ${JSON.stringify(vorrat)}, BUERO_VORRAT = ${JSON.stringify(buero)}; const assetHolen = (...a) => fetch(...a);   /* START-DIFFERENZ 24.12.2026 : hier zählt nur, was geholt wird */ ${konst} ${code}; return { maVorratLaden, vorratErlaubt, vorratAnstossen, vorratListe, VORRAT_BUDGET_MS };`);
   return { ...f(caches, fetch, konsole, { navigator: { onLine: true } }), fetch, inhalt, geloescht, konsole };
 }
 const ok = () => Promise.resolve({ ok: true, status: 200, redirected: false });
@@ -45,6 +47,14 @@ describe("maVorratLaden — public/sw.js", () => {
     const r = await w.maVorratLaden(LISTE, { onLine: true });
     expect(r.geholt).toBe(3);
     expect([...w.inhalt.keys()].sort()).toEqual([...LISTE].sort());
+  });
+  it("25.12.2026 : le téléphone d'un salarié ne garde pas les morceaux du bureau ; un appareil de bureau, si", async () => {
+    const B = ["/assets/geteilt-app-spaet-x.js"], alt = "https://app.example/assets/geteilt-app-spaet-ALT12345.js", spaet = "https://app.example/assets/geteilt-spaet-ALT12345.js";
+    expect(await ladeVorrat({ fetchImpl: ok, vorrat: LISTE, buero: B }).vorratListe()).toEqual(LISTE);
+    expect(await ladeVorrat({ fetchImpl: ok, vorrat: LISTE, buero: B, start: [alt] }).vorratListe()).toEqual(LISTE);   // l'ancienne réserve le donnait à tous : il ne dit rien
+    expect(await ladeVorrat({ fetchImpl: ok, vorrat: LISTE, buero: B, start: [alt, spaet] }).vorratListe()).toEqual([...LISTE, ...B]);
+    const w = ladeVorrat({ fetchImpl: ok, vorrat: LISTE, buero: B, start: [spaet] }); await w.vorratAnstossen({ waitUntil() {} }, { nav: { onLine: true }, verzugMs: 0 });
+    expect(w.inhalt.has(B[0])).toBe(true);
   });
   it("hors ligne : AUCUN fetch", async () => {
     const w = ladeVorrat({ fetchImpl: ok });
