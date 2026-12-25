@@ -3464,18 +3464,38 @@ button.do-ding{cursor:pointer}.do-posten .weg{opacity:.7}
 #seite #dossier .loes-w[hidden],.do-loes .do-leer{display:none}.do-loes:has([data-leer="1"]) .do-leer,.do-loes>.do-leer:first-child{display:block}
 .do-drei{align-self:start}
 /* JUMEAU-1 · 25.12.2026 · DOSSIER-SMART-1225.md (zwilling:dossier_1225): das Band in drei Gruppen, „Jetzt | Danach“, Bewegung nur nach einem Ereignis. Ohne den Schalter gibt es keine dieser Klassen. */
-/* 1 · Verstehen, Entscheiden, Kontrollieren: gleiche Höhe, gleicher Platz. Der Name der Gruppe klappt sie auf und zu. */
+/* 1 · Neun kurze Wörter in drei Dritteln, ein Abstand statt eines Wortes und statt einer Linie ; ein Punkt nur, wo jemand handeln muss (Chef, 25.12.2026, ULTRA-PREMIUM-1225.md) */
 html.dos #motoren .mvgr{display:flex;flex:0 0 auto;align-items:center;min-width:0}
-html.dos #motoren .mvgr+.mvgr{margin-left:2px;padding-left:2px;box-shadow:inset 1px 0 0 var(--haar)}
-html.dos #rahmen>#motoren .mvgk{gap:5px;padding:0 6px;font-size:12.5px;font-weight:600;color:var(--txt3);white-space:nowrap}
-html.dos #rahmen>#motoren .mvgk:is(:hover,:focus-visible,[aria-expanded=false]){color:var(--txt)}
+html.dos #motoren .mvgr+.mvgr{margin-left:var(--a5)}
+html.dos #rahmen>#motoren .mvgr:not(.zu)>.mvgk{display:none}
+html.dos #rahmen>#motoren .mvgk{gap:6px;padding:0 10px;font-size:14px;font-weight:500;color:var(--txt);white-space:nowrap}
 html.dos #motoren .mvgk:before{display:none}
 html.dos #motoren .mvgk>span{display:inline}
-html.dos #motoren .mvgk em{display:none;font-style:normal;font-variant-numeric:tabular-nums;color:var(--t)}
-html.dos #motoren .mvgk[aria-expanded=false] em{display:inline}
+html.dos #motoren .mvgk em{font-style:normal;font-variant-numeric:tabular-nums;color:var(--t)}
 html.dos #rahmen>#motoren .mvgr.zu>button:not(.mvgk){display:none}
-@media(min-width:951px){html.dos.ruhe #motoren .mvgr>button:not(.mvgk){padding:0 6px;gap:6px}}
-@media(min-width:951px) and (max-width:1560px){html.dos.ruhe #rahmen:not(.voll)>#motoren{padding-left:var(--a2);padding-right:calc(36px + 10px)}}
+html.dos #motoren .mvgr>button:before{display:none}
+html.dos #rahmen>#motoren .mvn{gap:6px}
+html.dos #rahmen>#motoren .mvn b{font-size:14px;line-height:20px;font-weight:500;letter-spacing:0}
+html.dos #rahmen>#motoren .mvn .pkt{order:1;width:6px;height:6px;box-shadow:none;animation:none}
+html.dos #rahmen>#motoren [data-motor]:not([data-z=ruft]) .mvn .pkt{display:none}
+html.dos #motoren button[data-z=ruft]:not([aria-current]):after{display:none}
+html.dos #motoren button[aria-current]:after{left:10px;right:10px}
+html.dos #rahmen>#mvblase:not([hidden]){display:block;position:absolute;z-index:40;box-sizing:border-box;width:264px;height:auto;padding:var(--a4);border-radius:10px;background:var(--p2);box-shadow:0 18px 40px -16px #000c;color:var(--txt2);font-size:14px;line-height:20px;pointer-events:none}
+html.dos #mvblase p{margin:0}
+html.dos #mvblase .mvbw{display:flex;align-items:center;gap:6px;font-size:12px;line-height:18px}html.dos #mvblase .mvbw b{font-weight:500;color:var(--txt2)}html.dos #mvblase .mvbw .pkt{flex:none;width:6px;height:6px;background:var(--t);box-shadow:none;animation:none}
+html.dos #mvblase .mvbe{margin:var(--a2) 0 0;color:var(--txt)}html.dos #mvblase #mvbs{margin-top:var(--a2);color:var(--txt3)}
+html.dos #mvblase p.mvbn{font-size:14px;line-height:20px;font-weight:500;color:var(--txt)}
+@media(min-width:951px){html.dos.ruhe #motoren .mvgr>button:not(.mvgk){padding:0 10px}}
+@media(min-width:951px) and (max-width:1100px){html.dos.ruhe #motoren .mvgr>button:not(.mvgk){padding:0 7px}html.dos #motoren .mvgr+.mvgr{margin-left:var(--a3)}}
+@media(min-width:951px) and (max-width:1560px){html.dos.ruhe #rahmen:not(.voll)>#motoren{padding-right:calc(36px + 10px)}}
+@media(max-width:950px){html.dos #motoren .mvgr+.mvgr{margin-left:var(--a3)}html.dos #rahmen>#motoren{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}}
+/* Ohne die ruhige Stadt (zwilling:ruhe_1224 aus) bleiben es Kacheln mit ihrer Zahl, in derselben Höhe des Bandes */
+@media(min-width:951px){
+  html.dos:not(.ruhe) #rahmen:not(.voll)>#motoren{display:flex;overflow:auto hidden;scrollbar-width:none}
+  html.dos:not(.ruhe) #rahmen:not(.voll)>#motoren .mvgr>button:not(.mvgk){flex:0 0 auto;width:132px;min-width:min-content}
+  html.dos:not(.ruhe) #rahmen:not(.voll)>#motoren .mvgr>.mvgk{height:96px;flex-direction:row;align-items:center;justify-content:center}
+}
+@media(min-width:1600px){html.dos:not(.ruhe) #rahmen:not(.voll)>#motoren .mvgr>button:not(.mvgk){width:156px}}
 /* 2 · In der Ansicht: was der Motor zu diesem Fall sagt */
 .mvfall{margin:var(--a3) 0 0;padding:var(--a3);border-radius:var(--r2);background:var(--p3);font-size:14px;line-height:20px;color:var(--txt)}
 .mvfall small{display:block;margin-bottom:2px;font-size:12.5px;line-height:18px;color:var(--txt2)}
@@ -3627,6 +3647,69 @@ html.dos .steht #boden.neu>g[transform]{animation:none}
 #rahmen #schilder .s.h:is([data-ort^="prof."],[data-ort="zw.tuerme"],[data-ort="ort.kanal"],[data-ort="bs"],.ort){font-weight:600;box-shadow:inset 0 0 0 1.5px var(--t),0 0 0 4px color-mix(in srgb,var(--t) 16%,transparent),var(--hebe1)}
 #rahmen #schilder .s.ich:is([data-ort^="prof."],[data-ort="zw.tuerme"],[data-ort="ort.kanal"],[data-ort="bs"],.ort){box-shadow:inset 0 0 0 1.5px var(--gold),0 2px 8px #020a1299}
 }
+/* Smart in der Stadt (smart-stadt.js): die Nummer am Schild, der berührte Fall leuchtet, die neun Motoren am Ende des Feldes. Nur Maße und Farben des Hauses. */
+#schilder .snr{display:inline-grid;place-items:center;flex:none;min-width:20px;height:20px;padding:0 6px;border-radius:6px;background:#fff;color:#06131f;font-size:12.5px;line-height:20px;font-weight:700;font-variant-numeric:tabular-nums}
+#schilder .smartn>.ico{display:none}
+#schilder .smarth .snr{background:var(--rot,#ff8a75)}
+#rahmen #schilder.smartda button.s.s.s:not(.smarth):not(:hover):not(:focus-visible){opacity:.4;transition:opacity .18s}
+.smo{padding-top:var(--a3)}
+.smo h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 var(--a2);margin:0 0 var(--a2);font-size:15px;line-height:22px}
+.smo h3 small{font-size:12.5px;line-height:18px;font-weight:450;color:var(--txt3)}
+.smo-l{display:grid;gap:var(--a2)}
+.smo-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--a2)}
+.smo-g button{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:40px;padding:0 6px;border:0;border-radius:10px;background:var(--hauch);color:var(--txt);font-size:14px;font-weight:500;cursor:pointer;transition:background .16s}
+.smo-g button:hover{background:var(--p3)}
+.smo-g button .pkt{flex:none;width:6px;height:6px;background:#FFCF70;box-shadow:none;animation:none}
+@media(max-width:950px){.smo-g button{min-height:44px}}
+@media(prefers-reduced-motion:reduce){#schilder.smartda .s{transition:none}}
+/* Smart und Wily in der Stadt (LOTS-VILLE, 25.12.2026). smart-tafel.js. Knöpfe zum Lösen: stil-zz9-zz-loesen.css */
+#tafelR>.smart{display:flex;flex-direction:column;flex:none;gap:0;padding:var(--a4,16px) var(--a5,24px) var(--a5,24px)}
+.smart button{font:inherit;letter-spacing:0;cursor:pointer}
+.smart button:focus-visible{outline:2px solid var(--mint,#61ebc5);outline-offset:2px}
+.sm-tafelkopf{display:flex;align-items:center;justify-content:space-between;min-height:44px;margin:0 -8px;padding:0 8px;border:0;border-radius:var(--r1);background:none;color:var(--txt2);text-align:left}
+.sm-tafelkopf:hover{background:#ffffff08}
+.sm-tafelkopf b{font-size:14px;font-weight:600;color:var(--mint)}.sm-tafelkopf small{margin-left:10px;font-size:13px;color:var(--txt2)}
+.sm-tafelkopf .ico{width:18px;height:18px;rotate:90deg;transition:rotate .18s}.sm-tafelkopf[aria-expanded=true] .ico{rotate:-90deg}
+#tafelR>.smart.zu{padding-block:var(--a2)}
+#seite .smart>h2{margin:2px 0 0;font-size:22px;line-height:28px;font-weight:600;text-wrap:balance}
+#seite .smart>.sm-neben{margin:6px 0 0;font-size:13px;line-height:18px;color:var(--gelb)}
+#seite .smart>.sm-dann{margin:var(--a3) 0 0;font-size:14px;line-height:20px;color:var(--txt2)}
+/* ein Fall */
+.sm-fall{padding:14px 0;border-top:1px solid var(--haar)}#seite .smart>h2+.sm-fall,#seite .smart>.sm-neben+.sm-fall{margin-top:var(--a4)}
+.sm-kopf{display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:start;gap:0 var(--a3);width:100%;margin:0;padding:0;border:0;background:none;color:var(--txt);text-align:left}
+.sm-kopf>i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--p3);color:var(--txt);font-size:12.5px;font-weight:600;font-style:normal;font-variant-numeric:tabular-nums}
+.sm-kopf strong{display:block;font-size:15px;line-height:24px;font-weight:600;overflow-wrap:anywhere}
+.sm-kopf small{display:block;font-size:13px;line-height:18px;color:var(--txt2)}.sm-kopf em{font-style:normal;color:var(--gelb)}
+.sm-kopf>.ico{width:18px;height:18px;margin-top:3px;color:var(--txt2)}button.sm-kopf:hover strong{color:var(--mint)}
+.smart .sm-fall .loes{gap:6px;margin:10px 0 0}#seite .smart .sm-fall .loes-w{font-size:13px;line-height:18px}
+.smart .sm-fall .loes .loes-ja{flex:1 1 100%;min-height:44px}
+.smart .sm-fall~.sm-fall .loes:not(:has(.loes-e)) .loes-ja{background:var(--p3);color:var(--mint);box-shadow:inset 0 0 0 1px #61ebc538}.smart .sm-fall~.sm-fall .loes:not(:has(.loes-e)) .loes-ja:hover{background:#1d3449}
+.smart .sm-fall .loes .loes-weg{flex:1 1 auto}
+.smart .sm-fall:not(.auf) .loes:not(.fertig):not(:has([data-do=loesungNein],[data-do^=loesungOeffnen])) :is(.loes-weg,.loes-mehr){display:none}
+.sm-andere{display:block;min-height:32px;margin:0 0 -10px;padding:0;border:0;background:none;color:var(--txt2);font-size:13px;font-weight:560}.sm-andere:hover{color:var(--txt)}
+.sm-fall:not(:has(.loes:not([hidden]) :is(.loes-weg,.loes-mehr))) .sm-andere,.sm-fall:has(.loes.fertig,[data-do=loesungNein]) .sm-andere{display:none}
+.sm-mehr{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:0;border:0;border-top:1px solid var(--haar);background:none;color:var(--txt2);font-size:14px;font-weight:560;text-align:left}.sm-mehr:hover{color:var(--txt)}
+.sm-mehr .ico{width:18px;height:18px}.sm-mehr[aria-expanded] .ico{rotate:90deg}.sm-mehr[aria-expanded=true] .ico{rotate:-90deg}
+/* Wily */
+.sm-wily{margin-top:var(--a2);padding:var(--a4) 0 var(--a2);border-top:1px solid var(--haar)}.sm-mehr+.sm-wily{margin-top:0}
+#seite .sm-wily h3{display:flex;align-items:center;gap:8px;margin:0 0 var(--a3);font-size:15px;line-height:20px;font-weight:600}.sm-wily h3 .ico{width:18px;height:18px;color:var(--mint)}
+.sm-feld{position:sticky;bottom:12px;z-index:4;display:flex;align-items:center;gap:4px;margin:var(--a2) 0 var(--a3);padding:4px;border-radius:var(--r2);background:var(--p2);box-shadow:inset 0 0 0 1px #ffffff24,0 0 0 12px var(--p1)}.sm-feld>span{flex:none;display:grid;place-items:center;width:32px;color:var(--mint)}.sm-feld:focus-within{box-shadow:inset 0 0 0 2px var(--mint),0 0 0 12px var(--p1)}
+#seite .sm-feld input{flex:1 1 0;min-width:0;min-height:0;height:40px;margin:0;padding:0 4px;border:0;border-radius:0;background:none;box-shadow:none;color:var(--txt);font:inherit;font-size:15px}#seite .sm-feld input:focus{outline:0}.sm-feld input::placeholder{color:var(--txt2);opacity:1}
+.sm-feld button{flex:none;display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:6px;background:none;color:var(--txt2)}.sm-feld button:hover{color:var(--txt);background:#ffffff0d}.sm-feld .sm-los{color:var(--mint)}.sm-feld .ico{width:20px;height:20px}
+.sm-fragen{display:flex;flex-direction:column;margin-top:var(--a2)}.sm-fragen[hidden],#smartAntwort[hidden]{display:none}
+#seite .sm-fragen button{display:block;min-height:34px;margin:0;padding:6px 0;box-shadow:none;border:0;background:none;color:var(--txt2);font-size:13.5px;line-height:20px;text-align:left}.sm-fragen button:hover{color:var(--txt)}
+.sm-wily #josanSagt{margin:var(--a2) 0 0;font-size:13px}.sm-wily #josanSagt:empty{display:none}
+#smartAntwort{position:relative;margin-top:var(--a4);padding-top:var(--a4);border-top:1px solid var(--haar)}#smartAntwort>.rund{position:absolute;right:-8px;top:6px}
+#smartAntwort .jofr{margin:0 36px var(--a2) 0;font-size:13px;color:var(--txt2)}#smartAntwort .sprich{padding:0;background:none;box-shadow:none;border:0}
+#smartMotoren:empty{display:none}
+#tafelR>.smart.hier{padding-bottom:0}#seite .smart.hier>h3{margin:0 0 var(--a2);font-size:15px;color:var(--mint)}.smart.hier>h3 small{margin-left:8px;color:var(--txt2);font-weight:400}
+@media(max-width:760px){
+#tafelR>.smart{padding:0 var(--rand,16px) var(--a5)}
+.sm-andere,#seite .sm-fragen button{min-height:44px}.sm-feld button{width:44px;height:44px}#seite .sm-feld input{height:44px;font-size:16px}.sm-feld{position:static;box-shadow:inset 0 0 0 1px #ffffff24}.smart .sm-fall .loes .loes-ja{min-height:48px}
+#seite .smart>h2{font-size:20px;line-height:26px}
+}
+#smartAntwort .jol p{margin:0 0 var(--a2)}#smartAntwort .jol :is(b,small){display:block}
+.sm-wily{scroll-margin-top:72px}@media(min-width:761px){.sm-wily{scroll-margin-top:0}}
 /* ---- unsere Auswahl (wahlknopf.js): ein Feld wie die anderen, darunter unsere Liste ---- */
 select[hidden]{display:none!important}
 #rahmen button.wknopf,dialog button.wknopf,.wknopf{display:grid!important;grid-template-columns:minmax(0,1fr) 16px;align-items:center;gap:10px;width:100%;min-width:0;min-height:44px;height:auto;margin:0;padding:9px 13px 9px 14px;border:1px solid var(--haar);border-radius:var(--r2);background:var(--p0);color:var(--txt);font:inherit;font-size:14px;font-weight:500;line-height:20px;text-align:left;cursor:pointer;transition:border-color .16s,background-color .16s}
@@ -3801,5 +3884,12 @@ html.ruhe #rahmen.dostel #ruheSuche{display:none}
 #fenster.josanrand{position:fixed;inset:96px 24px auto auto;margin:0;width:min(440px,calc(100vw - 48px));max-height:calc(100dvh - 120px);overflow:auto;transform-origin:100% 0}
 #fenster.josanrand::backdrop{background:transparent;animation:none}
 @media(max-width:950px){#fenster.josanrand{inset:auto 0 0;width:100%;max-width:none;max-height:46dvh;border-radius:var(--r3) var(--r3) 0 0;border-width:1px 0 0;padding-bottom:max(16px,env(safe-area-inset-bottom));transform-origin:50% 100%}}
+/* Wily hört und spricht (stimme.js, zwilling:stadt_stimme_1225) */
+.josan-feld .wmik,#fenster .josan-feld .wmik{flex:none;width:44px;min-width:44px;height:44px;padding:0;display:grid;place-items:center;border:0;border-radius:var(--r2);background:var(--p2);color:var(--mint)}
+.wmik .ico,.wlaut .ico{width:20px;height:20px;margin:0;stroke-linecap:round}
+#rahmen .wmik.hoert,#fenster .wmik.hoert,#fenster .rfeld .rmik.hoert,.wmik.hoert,html.ruhe #ruheSuche .rmik.hoert,html.ruhe #fenster .rfeld .rmik.hoert{background:var(--mint);color:#06141d;animation:whoert 1.4s ease-in-out infinite}
+@keyframes whoert{50%{opacity:.62}}@media (prefers-reduced-motion:reduce){.wmik.hoert,.rmik.hoert{animation:none!important}}
+#fenster .sprich .wlaut,#smartAntwort .sprich .wlaut{flex:none;margin-left:auto;align-self:flex-start;width:44px;min-width:44px;height:44px;min-height:44px;padding:0;display:grid;place-items:center;border:0;border-radius:var(--r2);background:var(--p2);color:var(--mint)}
+.wwahl{margin:8px 0}
 
 #zurApp{display:inline-flex;align-items:center;gap:7px;color:inherit;text-decoration:none;border-radius:8px;padding:4px 6px;margin:-4px -6px}#zurApp span{font-size:22px;line-height:1;color:#ffe1a0;opacity:.8}#zurApp:hover span,#zurApp:focus-visible span{opacity:1}#zurApp:focus-visible{outline:2px solid #83baff;outline-offset:2px}

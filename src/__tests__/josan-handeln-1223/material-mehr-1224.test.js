@@ -73,3 +73,6 @@ it("deux articles dans la même phrase : deux lignes, deux pas ; l'un ne va pas,
 it("une Annahme mal répondue se corrige et se reprend", async () => {
   MEM[MATERIAL_KEY].bewegungen[0] = { ...MEM[MATERIAL_KEY].bewegungen[0], annahme: "voll", mengeErhalten: 5, empfangBestaetigt: true, empfangBestaetigtTs: "2026-12-20T09:00:00.000Z" }; const t = await tun("Korrigiere die Annahme von Alba bei den Absperrgittern, nur 3 bekommen: Falsch getippt"); const b = () => st().bewegungen.find((x) => x.id === "x1"); expect(b()).toMatchObject({ annahme: "teilweise", mengeErhalten: 3 }); await t.zurueck(); expect(b()).toMatchObject({ annahme: "voll" });
 });
+it("die Miete « um eine Woche » (S2) : ab der geplanten Rückgabe gerechnet, und zurück", async () => {
+  const bis = () => MEM[MATERIAL_KEY].miete[0].rueckgabeGeplant; const a = await tun("Verlängere das Mietgerät Bagger um eine Woche"); expect(bis()).toBe("2027-01-06"); await a.zurueck(); expect(bis()).toBe("2026-12-30"); await tun("Verkürze die Miete vom Bagger um 2 Tage"); expect(bis()).toBe("2026-12-28");
+});

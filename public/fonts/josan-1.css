@@ -1,0 +1,54 @@
+/* JOSAN · UNE SEULE FEUILLE POUR L'ÉCRITURE ET LES MESURES, l'app et la ville (ordre du Chef, 25.12.2026 : « ultra premium et plus raffiné »).
+   L'ÉCRITURE : Hanken Grotesk (OFL, josan-OFL.txt), un fichier variable de 27 Ko, servi par nous. Allemand, français, polonais, roumain, turc.
+     · Elle porte le nom « Inter » : tout ce qui demande déjà Inter la reçoit, sans toucher un écran. Les réglages de la personne (Schriftart, taille) restent les siens.
+     · Le fichier s'arrête à 600 : ce qui demande 700, 800 ou 900 se dessine en 600. Plus rien n'est lourd.
+     · Tous les chiffres ont la même largeur, sans réglage.
+   /fonts/ est gardé un an par le navigateur : changer cette feuille ou la police = un nouveau numéro (josan-2.css), jamais le même nom.
+   LES MESURES commencent par --jo-. Quatre tailles, deux graisses, une grille de 8, un rayon, deux couleurs. Rien d'autre dans une page neuve.
+     · Dans l'app elles suivent la taille choisie par la personne (--fs-*). Un bloc qui change cette échelle porte data-jo, pour recompter.
+     · La ville : <html data-jo="stadt">. */
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;size-adjust:102%;src:url('/fonts/josan-1.woff2') format('woff2')}
+
+:root,[data-jo]{
+/* 28 le titre · 17 la ligne · 14 le détail · 12 l'étiquette */
+--jo-28:calc(var(--fs-5xl,30px)*.9333);--jo-17:var(--fs-xl,17px);--jo-14:calc(var(--fs-md,13px)*1.0769);--jo-12:var(--fs-sm,12px);
+--jo-zeile:1.45;--jo-zeile-titel:1.2;
+--jo-eng:-.02em;                 /* au-dessus de 20 px seulement ; en dessous : 0 */
+--jo-ruhig:400;--jo-fest:500;    /* 400 le détail · 500 le titre, la ligne, l'étiquette, le bouton ; jamais 700 dans une liste */
+/* la grille */
+--jo-1:8px;--jo-2:16px;--jo-3:24px;--jo-4:32px;--jo-6:48px;
+/* une hauteur, un rayon ; la carte et la fenêtre : 16 */
+--jo-knopf:40px;--jo-r:10px;--jo-r-karte:16px;
+--jo-takt:160ms cubic-bezier(.2,0,0,1);
+/* l'encre et l'or */
+--jo-tinte:var(--tinte,#101319);--jo-text:var(--tx-body,#3d4654);--jo-leise:var(--tx-muted,#5d6878);
+--jo-flaeche:var(--flaeche,#fff);--jo-hauch:color-mix(in srgb,var(--jo-tinte) 4%,transparent);
+--jo-linie:color-mix(in srgb,var(--jo-tinte) 6%,transparent);     /* entre deux rangées */
+--jo-kontur:color-mix(in srgb,var(--jo-tinte) 14%,transparent);   /* autour d'un bouton calme ou d'un champ */
+--jo-gold:var(--akzent-tx,#6f5926);                                /* ce qui compte, rien d'autre */
+--jo-spaet:var(--st-gefahr,#a5322c);                               /* un vrai retard, rien d'autre */
+--jo-tat:#14233b;--jo-tat-hover:#1d3050;--jo-auf-tat:#fff;         /* LE bouton plein, un seul par écran */
+--jo-gut:var(--st-ok,#1f6b4a);
+--jo-schatten:0 1px 2px rgb(16 24 40/.04),0 12px 32px -16px rgb(16 24 40/.12)}
+
+[data-theme="dark"],[data-theme="dark"] [data-jo]{
+--jo-tat:#ecd9a6;--jo-tat-hover:#f4e6bf;--jo-auf-tat:#1a1508;
+--jo-linie:rgb(255 255 255/.07);--jo-kontur:rgb(255 255 255/.16);--jo-hauch:rgb(255 255 255/.05);
+--jo-schatten:0 1px 2px rgb(0 0 0/.3),0 16px 40px -20px rgb(0 0 0/.6)}
+
+/* la ville : toujours sombre ; le vert menthe seulement pour l'action et « geprüft » */
+:root[data-jo="stadt"],:root[data-jo="stadt"] [data-jo]{
+--jo-28:28px;--jo-17:17px;--jo-14:14px;--jo-12:12px;
+--jo-tinte:#eef4f9;--jo-text:#b4c4d2;--jo-leise:#8ea3b4;
+--jo-flaeche:#0b1724;--jo-hauch:rgb(255 255 255/.045);--jo-linie:rgb(255 255 255/.06);--jo-kontur:rgb(255 255 255/.14);
+--jo-gold:#f1ca7e;--jo-spaet:#ff8974;--jo-gut:#61ebc5;
+--jo-tat:#61ebc5;--jo-tat-hover:#7df1d1;--jo-auf-tat:#06151c;
+--jo-schatten:0 24px 64px rgb(0 0 0/.5)}
+
+/* le téléphone : 24 / 16 / 14 / 12, et 44 sous le doigt */
+@media (max-width:40rem){
+:root,[data-jo]{--jo-28:calc(var(--fs-5xl,30px)*.8);--jo-17:calc(var(--fs-xl,17px)*.9412);--jo-14:var(--fs-md,14px);--jo-12:calc(var(--fs-sm,13px)*.9231);--jo-knopf:44px;--jo-3:20px;--jo-4:24px;--jo-6:40px}
+:root[data-jo="stadt"],:root[data-jo="stadt"] [data-jo]{--jo-28:24px;--jo-17:16px;--jo-14:14px;--jo-12:12px}
+}
+@media (pointer:coarse){:root,[data-jo]{--jo-knopf:44px}}
+@media (prefers-reduced-motion:reduce){:root,[data-jo]{--jo-takt:0ms}}

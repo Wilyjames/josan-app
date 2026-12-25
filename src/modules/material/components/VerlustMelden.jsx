@@ -7,6 +7,7 @@
 //  La règle (sortie ouverte → verlustBuchen ; sinon écriture nachträglich)
 //  est celle de verlustNachtraeglich.js ; la porte la rejuge.
 // ============================================================
+import { folgeFuer, folgeTun } from "../../zwillingFolgen/folge.js"; import FolgenTor from "../../zwillingFolgen/FolgenTor.jsx";   // A4 25.12 : die Folge vor jeder Geste
 import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";   import "./verlustHint.css";   // le complément « auch abgeschlossene und vergangene » du libellé Baustelle, sans pastille (règle propre à Material, mat-lbl-zusatz)
@@ -63,7 +64,7 @@ export function VerlustBlatt({ weeks = [], toast, akteur, onClose, daten: datenV
   // A6 24.12 : une clef par déclaration, gardée tant que l'envoi n'a pas réussi. La réponse du serveur perdue, la personne
   // reclique : la porte rend la perte déjà écrite. Avant, le stock baissait deux fois. Un contenu changé reçoit une clef neuve.
   const laeuft = useRef(false), rufRef = useRef(null);
-  const senden = async () => {
+  const senden = async (fo = null) => {
     if (busy || laeuft.current) return;
     if (vorbereitung) { setFehler(tt("Datei wird vorbereitet …")); return; }   // G6
     const f = weg === "ausgabe" ? (!clean(grund) ? VERLUST_TEXTE.grundPflicht : null)
@@ -83,19 +84,20 @@ export function VerlustBlatt({ weeks = [], toast, akteur, onClose, daten: datenV
       queryClient.invalidateQueries({ queryKey: ["material"] });
       const verwaltung = await verlustVerschuldetMelden({ an: verschuldetFrage, verschuldet, ref: (r && r.eintrag && r.eintrag.id) || neueId(),   // C14 (vague 2) : après la perte écrite, best-effort
         artikel, menge, baustelle: bs, traeger: clean(empfName), grund, gemeldetVon: akteur.name || "", glocke: notificationsRepository });
-      const wort = (r.weg === "ausgabe" ? "✓ " + tt("Verlust gebucht — Bestand abgeschrieben") : "✓ " + tt("Verlust nachträglich gebucht — Bestand abgeschrieben"))
+      folgeTun(fo); const wort = (r.weg === "ausgabe" ? "✓ " + tt("Verlust gebucht — Bestand abgeschrieben") : "✓ " + tt("Verlust nachträglich gebucht — Bestand abgeschrieben"))
         + (ohneNetz ? " · " + tt("Foto ohne Netz nicht hochgeladen") : "") + (verwaltung ? " · " + tt("Verwaltung informiert") : "");
       if (toast && !(verlustLohnabzugAn() && darfVorschlagen(akteur.drole) && clean(empfName) && !vg.id)) { toast(wort, ohneNetz ? "warn" : undefined); onClose && onClose(); }   // mit Empfänger bleibt das Blatt offen : der Verlust steht darunter, « Lohnabzug vorschlagen » ist ein Tipp
       else { setErfolg(wort); setGrund(""); setFoto(null); setVerschuldet(false); }   // Lage n'a pas de toast : la feuille le dit elle-même
     } catch (e) { setFehler(klartextBreit(tt(e.message))); }
     finally { laeuft.current = false; setBusy(false); }
   };
+  const foV = weg && +String(menge).replace(",", ".") > 0 ? folgeFuer(weg === "ausgabe" ? "mat_verlust" : "mat_verlust_lager", { artikelId, menge, baustelle: bs, person: empfName }, "Verlust buchen") : null;
   const stornieren = async (v) => {
-    const a = await frage({ titel: tt("Verlust stornieren"), text: `${v.artikel} · ${v.baustelle} · ${v.menge}`, gefahr: false,
+    const fo = folgeFuer("mat_verlust_storno", { artikelId: v.artikelId, menge: v.menge, bewegungId: v.bewegungId || null }, "Stornieren"), a = await frage({ folgen: fo, titel: tt("Verlust stornieren"), text: `${v.artikel} · ${v.baustelle} · ${v.menge}`, gefahr: false,
       eingabe: { label: tt("Grund des Stornos (Pflicht)"), pflicht: true }, okLabel: tt("Stornieren") });
     if (!a || !a.ok || !clean(a.text)) return; const g = a.text;
     try { await materialRepository.verlustNachtraeglichStornieren(v.id, akteur.name || "", g, { rolle: akteur.drole }); await vorschlagMitStorno(v.id, { wer: akteur.name || "", rolle: akteur.drole });
-      queryClient.invalidateQueries({ queryKey: ["material"] }); toast && toast("✓ " + tt("Verlust storniert — Bestand zurückgebucht")); }
+      queryClient.invalidateQueries({ queryKey: ["material"] }); folgeTun(fo); toast && toast("✓ " + tt("Verlust storniert — Bestand zurückgebucht")); }
     catch (e) { toast && toast(tt(e.message), "err"); }
   };
 
@@ -123,7 +125,8 @@ export function VerlustBlatt({ weeks = [], toast, akteur, onClose, daten: datenV
           <MaterialFotoAnhang foto={foto} onFoto={setFoto} onFehler={(m) => setFehler(tt(m))} vorbereitung={vorbereitung} onVorbereitung={setVorbereitung} />
           {erfolg && <div className="hint" role="status" data-anker="material-verlust-erfolg">{erfolg}</div>}
           {fehler && <div className="hint rot" role="alert" data-anker="material-verlust-fehler">{fehler}</div>}
-          <button type="button" className="btn-prim" disabled={busy || vorbereitung} title={vorbereitung ? tt("Datei wird vorbereitet …") : undefined} data-anker="material-verlust-senden" onClick={senden}>{tt("Verlust buchen")}</button>
+          {foV ? <FolgenTor geste="haus" folge={foV} onTun={(fo) => (busy || vorbereitung || !clean(grund) ? false : (senden(fo), true))} /> : null}
+          <button type="button" className="btn-prim" disabled={busy || vorbereitung} title={vorbereitung ? tt("Datei wird vorbereitet …") : undefined} data-anker="material-verlust-senden" onClick={() => senden()}>{tt("Verlust buchen")}</button>
           {meineVerluste.length > 0 && <div className="hint" data-anker="material-verlust-liste"><b>{tt("Zuletzt nachträglich gemeldet")}</b>
             {meineVerluste.map((v) => <div key={v.id}>{v.artikel} · {v.baustelle} · {v.menge} — {v.grund}
               <button type="button" className="linkbtn" data-anker="material-verlust-storno" onClick={() => stornieren(v)}>{tt("Stornieren")}</button></div>)}</div>}
