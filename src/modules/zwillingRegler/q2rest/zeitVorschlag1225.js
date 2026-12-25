@@ -10,6 +10,9 @@
 //   vorwarnung  so früh warnen, dass 19 von 20 Fällen noch vor dem Ablauf erledigt waren ;
 //   vorlauf     so viele Tage vor dem Montag, wie 8 von 10 Zusagen schon da waren ;
 //   alter       eine Messung gilt als alt, wenn sie älter ist als 19 von 20 heute.
+//  Vier Grenzen (gegen die echten Zahlen vom 25.12. geprüft : ohne sie hieß es « Tankbeleg in 14 Tagen » und « 47 Leistungsnachweise dürfen fehlen ») :
+//   eine Frist wird höchstens doppelt so lang wie ihr Standard ; fehlen mehr Antworten als da sind, wird nicht später erinnert ;
+//   unter 12 Fällen wird keine Vorwarnung kürzer ; ein Ziel über 0 gibt es nur bei mehr als 10 Fällen, und dann die Hälfte von heute.
 // ============================================================
 import { fristenKatalog } from "../leitstand/fristenWirken.js";
 import { zieleDefinition } from "../leitstand/ziele.js";
@@ -18,6 +21,10 @@ import { einordnung, KLASSEN, WEITERE, PLAN_KLASSE } from "../../signale1216/sig
 import { ZIEL_ANTEIL, SICHER_AB } from "./schwellenVorschlag.js";
 
 export const FAST_ALLE = 0.95;
+/** Weiter als das Doppelte seines Standards wird eine Frist nicht : sonst meldet sie nichts mehr. */
+export const HOECHSTENS = 2;
+/** Bis hierher ist die Null in Reichweite, das Ziel bleibt 0. */
+export const NULL_NAH = 10;
 /** Ziele, bei denen jeder einzelne Fall ein Verstoß oder ein Schaden wäre : die Null bleibt, egal was gestern war. */
 export const NULL_BLEIBT = Object.freeze({
   "verwaltung:nachweis_schicht": "Ohne gültigen Nachweis darf niemand arbeiten.",
@@ -99,7 +106,7 @@ export function zeitVorschlag(k, m, vorher = new Map()) {
     const F = m.frische || {}, n = Number(F.n) || 0, alt = Number(F.p95_std);
     if (!n || F.p95_std == null) return nichts(b, "Kein offener Fall, dessen Alter messbar wäre.");
     const w = [6, 12, 24, 36, 48, 72, 96, 168].find((x) => x >= alt);
-    if (!w || w === b.aktuell) return nichts(b, w ? `Passt: 19 von 20 Messungen sind höchstens ${dauerNom(alt, "stunden")} alt.` : `19 von 20 Messungen sind bis zu ${dauerText(alt, "stunden")} alt. Hier fehlen neue Messungen, keine andere Grenze.`, n);
+    if (!w || w === b.aktuell || w > k.hier * HOECHSTENS) return nichts(b, w === b.aktuell ? `Passt: 19 von 20 Messungen sind höchstens ${dauerNom(alt, "stunden")} alt.` : `19 von 20 Messungen sind bis zu ${dauerText(alt, "stunden")} alt. Hier fehlen neue Messungen, keine andere Grenze.`, n);
     return fertig(b, w, `19 von 20 der ${n} offenen Fälle wurden in den letzten ${dauerText(alt, "stunden")} neu gemessen. Was älter ist als ${dauerText(w, "stunden")}, ist wirklich alt.`, n);
   }
   if (R.regel === "vorlauf") {
@@ -119,6 +126,15 @@ export function zeitVorschlag(k, m, vorher = new Map()) {
   const erste = R.zweite ? (vorher.get(R.zweite) != null ? vorher.get(R.zweite) : 0) : 0;
   const w = W.find((x) => x > erste && da(x) / alle(x) >= soll);
   const satz = (x) => `${vonZahl(da(x), alle(x))} ${R.faelle} waren in weniger als ${dauerText(x, k.einheit)} ${R.tun}`;
+  const grenze = k.hier * HOECHSTENS;
+  if (R.regel === "ziel" && (!w || w > grenze)) {   // so weit wie erlaubt, wenn dann wenigstens die Hälfte rechtzeitig ist
+    const x = [...W].reverse().find((y) => y <= grenze && da(y) / alle(y) >= 0.5);
+    if (x === b.aktuell && da(x)) return nichts(b, `Bleibt: ${satz(x)}. Länger als das Doppelte des Standards wird eine Frist nicht.`, n);
+    if (x && x > b.aktuell && da(x) > da(b.aktuell)) return fertig(b, x, `${satz(x)}, mit ${dauerText(b.aktuell, k.einheit)} nur ${da(b.aktuell)}. Länger als das Doppelte des Standards wird eine Frist nicht.`, n);
+  }
+  if (R.regel === "erinnerung" && w > b.aktuell && Number(z.offen) > n) return nichts(b, `Bleibt: ${z.offen} von ${n + Number(z.offen)} ${R.faelle} fehlen noch. Später erinnern hilft hier nicht.`, n);
+  if (w > grenze) return nichts(b, `Erst nach ${dauerText(w, k.einheit)} waren genug ${R.faelle} ${R.tun}. Hier fehlt etwas anderes als Zeit.`, n);
+  if (R.regel === "vorwarnung" && w < b.aktuell && n < SICHER_AB) return nichts(b, `Bleibt: Erst ${n} gemessene Fälle. Das ist zu wenig, um später zu warnen.`, n);
   if (!w) { const max = W[W.length - 1]; return nichts(b, `Auch nach ${dauerText(max, k.einheit)} waren erst ${vonZahl(da(max), alle(max))} ${R.faelle} ${R.tun}. Hier fehlt etwas anderes als Zeit.`, n); }
   if (w === b.aktuell) return nichts(b, `Passt: ${satz(w)}.`, n);
   return fertig(b, w, `${satz(w)}. ${R.regel === "ziel" ? (w < b.aktuell ? `${dauerNom(b.aktuell, k.einheit)} sind länger als nötig.` : z.unter[b.aktuell] != null ? `Mit ${dauerText(b.aktuell, k.einheit)} wären es nur ${vonZahl(da(b.aktuell), alle(b.aktuell))}.` : "")
@@ -134,10 +150,11 @@ export function profilzielVorschlag([profil, ziel, wert, standard], m) {
   const seit = Math.min(28, Math.max(0, Math.floor((Date.parse(m.am) - Date.parse(`${m.liste_seit}T00:00:00Z`)) / 86400000)));
   const Z = m.ziele_spaet, spaet = Z ? Z[`objektiv:${ziel}`] : null, reihen = spaet ? [spaet] : liste(z && z.regeln).map((r) => (m.ziele || {})[r]).filter(Array.isArray);
   if (!reihen.length || !seit) return nichts(b, "Dieses Ziel wird erst auf dem Schirm gezählt, ein Verlauf fehlt noch.");
-  const tage = reihen[0].map((_, i) => reihen.reduce((n, r) => n + (Number(r[i]) || 0), 0)).slice(-seit), n = tage.length, sortiert = [...tage].sort((x, y) => x - y), gut = sortiert[Math.max(0, Math.ceil(n / 4) - 1)], oft = tage.filter((x) => x <= gut).length;
-  const art = spaet ? "zu spät" : "offen", wort = (x) => (x === 0 ? `nichts ${art}` : x === 1 ? `höchstens 1 Fall ${art}` : `höchstens ${x} Fälle ${art}`);
-  if (gut === aktuell) return nichts(b, `Passt: An ${vonZahl(oft, n)} Tagen war ${wort(gut)}.`, n);
-  return fertigZiel(b, gut, `An ${vonZahl(oft, n)} Tagen ${gut > 1 ? "waren" : "war"} ${wort(gut)}, zuletzt ${tage[n - 1]}. ${gut > aktuell ? `${aktuell} wurde ${tage.some((x) => x <= aktuell) ? `nur an ${tage.filter((x) => x <= aktuell).length} Tagen` : "nie"} erreicht. Ein erreichbares Ziel zeigt, wann es besser wird.` : "Das Ziel kann strenger sein."}`, n);
+  const tage = reihen[0].map((_, i) => reihen.reduce((n, r) => n + (Number(r[i]) || 0), 0)).slice(-seit), n = tage.length, heute = tage[n - 1], art = spaet ? "zu spät" : "offen";
+  const wort = (x) => (x === 0 ? `nichts ${art}` : x === 1 ? `1 Fall ${art}` : `${x} Fälle ${art}`), w = heute > NULL_NAH ? Math.ceil(heute / 2) : 0;
+  if (w === aktuell) return nichts(b, `Passt: Zuletzt ${heute > 1 ? "waren" : "war"} ${wort(heute)}${aktuell === 0 && heute ? ", die 0 ist in Reichweite" : ""}.`, n);
+  if (aktuell > 0 && w > aktuell) return nichts(b, `Bleibt: Zuletzt ${wort(heute)}. Ein Ziel wird nicht leichter, weil es verfehlt wird.`, n);
+  return fertigZiel(b, w, w > 0 ? `Zuletzt ${wort(heute)}, ${tage.some((x) => x === 0) ? "0 war selten" : "0 wurde nie erreicht"}. Der erste Schritt ist die Hälfte.` : `Zuletzt ${wort(heute)}. Die 0 ist in Reichweite.`, n);
 }
 const fertigZiel = (b, wert, begruendung, n) => ({ vorschlag: { ...b, id: `profilziel:${b.profil}:${b.zielId}:${b.aktuell}>${wert}`, vorschlag: wert, richtung: wert < b.aktuell ? "enger" : "weiter", begruendung, stichprobe: n, sicher: n >= 14 } });
 

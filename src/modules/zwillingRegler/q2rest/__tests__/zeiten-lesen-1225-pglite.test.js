@@ -78,3 +78,22 @@ describe("③ die Zahlen", () => {
   });
   it("die Inverse, dann noch einmal die Migration", async () => { await W.exec(INV); expect(await als("chefin")).toBe("42883"); await W.exec(MIG); await W.exec(MIG); expect((await als("chefin")).tage).toBe(90); });
 });
+
+describe("④ die vier Werte (20261224018300)", () => {
+  const W3 = "20261224018300_zwilling_zeiten_werte_1225", hin = () => W.exec(lies(`supabase/migrations/${W3}.sql`)), her = () => W.exec(lies(`supabase/rollback/${W3}_inverse.sql`));
+  const stand = async () => [(await q("select element, wert::float w, einheit from public.zwilling_frist where aktiv and portee = 'firma' and element in ('beleg_48h','ln_3t','ln_nachweis') order by 1")).map((x) => [x.element, x.w, x.einheit]),
+    (await q("select wert from public.zwilling_profilziel_soll where profil = 'lnb' and ziel = 'ln_3t'"))[0].wert, (await q("select count(*)::int n from public.zwilling_regler_verlauf where grund like 'Anordnung des Chefs%'"))[0].n];
+  const GESETZT = [[["beleg_48h", 96, "stunden"], ["ln_3t", 4, "werktage"], ["ln_nachweis", 10, "tage"]], 21, 4];
+  it("gesetzt mit Spur, zweimal gespielt ändert nichts ; der Server liest sie ; zurück ist der alte Stand", async () => {
+    expect(await stand()).toEqual(GESETZT); await hin(); expect(await stand()).toEqual(GESETZT);
+    expect((await q("select public.zwilling_frist_wert('objektiv','beleg_48h',null,null) r"))[0].r).toMatchObject({ wert: 96, einheit: "stunden" });
+    await her(); expect((await stand()).slice(0, 2)).toEqual([[], 0]);
+    await hin(); expect((await stand()).slice(0, 2), "nach einem Rückweg setzt niemand von selbst neu").toEqual([[], 0]);
+  });
+  it("was eine Person gewählt hat, bleibt : hin und zurück", async () => {
+    await q("delete from public.zwilling_regler_verlauf where grund like 'Anordnung%' or grund like 'Rückgängig%'"); await q("delete from public.zwilling_frist where element in ('beleg_48h','ln_3t','ln_nachweis')");
+    await q("insert into public.zwilling_frist (art, element, portee, portee_ref, wert, einheit, geaendert_von) values ('objektiv','beleg_48h','firma','',30,'stunden',$1)", [KONTEN.chefin.sub]);
+    await q("update public.zwilling_profilziel_soll set wert = 5, geaendert_von = $1 where profil = 'lnb' and ziel = 'ln_3t'", [KONTEN.chefin.sub]);
+    await hin(); const s = await stand(); expect([s[0][0], s[1]]).toEqual([["beleg_48h", 30, "stunden"], 5]); await her(); const z = await stand(); expect([z[0], z[1]]).toEqual([[["beleg_48h", 30, "stunden"]], 5]);
+  });
+});

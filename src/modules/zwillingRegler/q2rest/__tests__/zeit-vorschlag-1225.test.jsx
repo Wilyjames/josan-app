@@ -71,16 +71,38 @@ describe("die fünf Regeln", () => {
   it("nicht gelesen : nichts vorgeschlagen, nichts behauptet", () => { for (const m of [null, undefined, { fehler: true }]) expect(zeitVorschlaege(m, KATALOG)).toEqual({ vorschlaege: [], ohne: [] }); });
 });
 
+describe("die Grenzen (die echten Muster vom 25.12.)", () => {
+  it("höchstens das Doppelte des Standards, und nur wenn dann die Hälfte rechtzeitig ist", () => {
+    const tank = zeile("objektiv:beleg_48h", "tankbelege_geprueft", "stunden", 88, { 24: 39, 36: 47, 48: 51, 72: 56, 96: 61, 120: 65, 336: 85 }, 10, { 48: 8, 72: 8, 96: 8, 120: 7, 336: 3 });
+    const v = zeitVorschlag(k("objektiv", "beleg_48h"), M({ zeiten: [tank] })).vorschlag;
+    expect([v.vorschlag, v.begruendung]).toEqual([96, "61 von 96 Tankbelegen waren in weniger als 96 Stunden geprüft, mit 48 Stunden nur 51. Länger als das Doppelte des Standards wird eine Frist nicht."]);
+    const leer = zeile("objektiv:ruecklauf_2t", "ln_geprueft", "werktage", 7, { 1: 4, 2: 6, 3: 6, 4: 7, 30: 7 }, 28, { 1: 28, 2: 28, 3: 28, 4: 28, 30: 13 });
+    expect(zeitVorschlag(k("objektiv", "ruecklauf_2t"), M({ zeiten: [leer] })).ohne.grund).toMatch(/^Auch nach 30 Werktagen waren erst 7 von 20/);
+  });
+  it("fehlen mehr Zusagen als da sind, wird nicht später erinnert", () => {
+    expect(zeitVorschlag(k("relance", "bestaetigung:1"), M({ zeiten: [{ ...ZUSAGE, offen: 314 }] })).ohne.grund).toBe("Bleibt: 314 von 364 Zusagen fehlen noch. Später erinnern hilft hier nicht.");
+  });
+  it("sechs Fälle reichen nicht, um später zu warnen ; alte Messungen brauchen neue Messungen, keine weitere Grenze", () => {
+    const nw = zeile("vorwarnung:nachweis", "liste", "tage", 6, { 7: 5, 14: 6, 30: 6 });
+    expect(zeitVorschlag(k("vorwarnung", "nachweis"), M({ zeiten: [nw] })).ohne.grund).toMatch(/^Bleibt: Erst 6 gemessene Fälle/);
+    expect(zeitVorschlag(k("veraltet", "messung"), M({ frische: { n: 101, p95_std: 156 } })).ohne.grund).toMatch(/Hier fehlen neue Messungen/);
+  });
+});
+
 describe("die Ziele je Profil", () => {
   const reihe = (f) => Array.from({ length: 28 }, (_, i) => f(i));
-  it("ein erreichbares Ziel : so viele zu späte Fälle, wie an einem von vier Tagen", () => {
-    const { vorschlag: v } = profilzielVorschlag(["qm", "nk_5t", 0, true], M({ ziele_spaet: { "objektiv:nk_5t": reihe((i) => (i < 7 ? 2 : 5)) } }));
-    expect([v.aktuell, v.vorschlag, v.sicher]).toEqual([0, 2, true]);
-    expect(v.begruendung).toBe("An 7 von 28 Tagen waren höchstens 2 Fälle zu spät, zuletzt 5. 0 wurde nie erreicht. Ein erreichbares Ziel zeigt, wann es besser wird.");
+  it("ein Ziel über 0 nur, wenn die 0 weit weg ist : die Hälfte von heute ; ein gesetztes wird nicht leichter", () => {
+    const m = (x) => M({ ziele_spaet: { "objektiv:nk_5t": reihe((i) => (i < 27 ? 55 : x)) } });
+    const { vorschlag: v } = profilzielVorschlag(["qm", "nk_5t", 0, true], m(42));
+    expect([v.aktuell, v.vorschlag, v.sicher]).toEqual([0, 21, true]);
+    expect(v.begruendung).toBe("Zuletzt 42 Fälle zu spät, 0 wurde nie erreicht. Der erste Schritt ist die Hälfte.");
+    expect(profilzielVorschlag(["qm", "nk_5t", 0, true], m(8)).ohne.grund).toBe("Passt: Zuletzt war 8 Fälle zu spät, die 0 ist in Reichweite.".replace("war", "waren"));
+    expect(profilzielVorschlag(["qm", "nk_5t", 21, false], m(50)).ohne.grund).toMatch(/^Bleibt: Zuletzt 50 Fälle zu spät/);
+    expect(profilzielVorschlag(["qm", "nk_5t", 21, false], m(6)).vorschlag.vorschlag).toBe(0);
   });
   it("mehrere Regeln eines Ziels werden je Tag zusammengezählt ; nur Tage, an denen schon gemessen wurde", () => {
-    const m = M({ liste_seit: "2026-12-06", ziele: { material_nicht_bereit: reihe(() => 1), bestand_niedrig: reihe((i) => (i < 18 ? 0 : 2)) } });
-    expect(profilzielVorschlag(["material", "bereit", 0, true], m).vorschlag).toMatchObject({ vorschlag: 3, stichprobe: 10, sicher: false });
+    const m = M({ liste_seit: "2026-12-06", ziele: { material_nicht_bereit: reihe(() => 1), bestand_niedrig: reihe((i) => (i < 18 ? 0 : 20)) } });
+    expect(profilzielVorschlag(["material", "bereit", 0, true], m).vorschlag).toMatchObject({ vorschlag: 11, stichprobe: 10, sicher: false });
   });
   it("wo jeder Fall ein Verstoß ist, bleibt die Null, egal was war", () => {
     const m = M({ ziele: { fahrzeug_tuev_laeuft_ab: reihe(() => 4) } });
@@ -112,10 +134,10 @@ describe("Übernehmen und Rückgängig", () => {
     expect(P.profilzielSetzen.mock.calls[0][0]).toMatchObject({ profil: "qm", ziel: "nk_5t", wert: 0 });
   });
   it("der Schirm : Vorschlag, Grund, beide Knöpfe ; die letzte Änderung mit « Rückgängig » ; ohne Recht kein Knopf", () => {
-    const daten = { darf_regeln: true, ziele: [], verlauf }, m = M({ zeiten: [TANK], profilziele: [["qm", "nk_5t", 0, true]], ziele_spaet: { "objektiv:nk_5t": Array.from({ length: 28 }, () => 3) } });
+    const daten = { darf_regeln: true, ziele: [], verlauf }, m = M({ zeiten: [TANK], profilziele: [["qm", "nk_5t", 0, true]], ziele_spaet: { "objektiv:nk_5t": Array.from({ length: 28 }, () => 30) } });
     const html = (darf) => r(h(SchwellenVorschlaege, { daten: { ...daten, darf_regeln: darf }, P: {}, details: [], zeiten: m }));
     const a = html(true);
-    for (const s of ["Ziel Kraftstoff: Tankbeleg geprüft", "36 von 41 Tankbelegen", "24 Stunden", "3 Fälle", "Zuletzt geändert", "Standard → 24 Stunden", "Übernehmen"]) expect(a).toContain(s);
+    for (const s of ["Ziel Kraftstoff: Tankbeleg geprüft", "36 von 41 Tankbelegen", "24 Stunden", "15 Fälle", "Zuletzt geändert", "Standard → 24 Stunden", "Übernehmen"]) expect(a).toContain(s);
     expect((a.match(/data-geste="schwelle-zurueck"/g) || []).length).toBe(3);
     const b = html(false); expect(b).not.toContain("data-geste"); expect(b).toContain("36 von 41 Tankbelegen");
   });
