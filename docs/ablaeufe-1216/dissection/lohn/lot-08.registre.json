@@ -1,12 +1,17 @@
 {
  "fichiers": {
   "src/modules/lohn/lohnAutoZiele.css": {
-   "lignes": 58,
+   "lignes": 65,
    "tranches": [
     [
      1,
      58,
      "Nur CSS der Lohn-Schirme (Klickflächen), keine Logik. · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4f934d7ace7) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     59,
+     65,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : Le Lohn comme avant : le mois montre de nouveau toutes les lignes de son cadre, « Monatsabschluss » et « AZK-Aufbau je Mitarbeiter » restent entiers. Seulement de l'aspect, aucun chiffre ni calcul."
     ]
    ]
   },
@@ -91,12 +96,17 @@
    ]
   },
   "src/modules/lohn/feiertagSchreiben.js": {
-   "lignes": 33,
+   "lignes": 34,
    "tranches": [
     [
      1,
      33,
      "Tor vor dem Ändern der Feiertagsliste: geschlossene Monate werden genannt und abgelehnt, unlesbare Abschlüsse sperren, Server-Ablehnung ist kein Erfolg. Rechnet nichts."
+    ],
+    [
+     34,
+     34,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : ABGELEHNT (question annulée) rend « Nichts geändert. » au lieu d'un succès muet ; false rend toujours FEIERTAG_NICHT_GESPEICHERT"
     ]
    ]
   },
@@ -166,7 +176,7 @@
    ]
   },
   "src/modules/lohn/kette1223/lesen.js": {
-   "lignes": 146,
+   "lignes": 155,
    "tranches": [
     [
      1,
@@ -187,6 +197,11 @@
      143,
      146,
      "Changement depuis le registre, relu le 2026-12-25 (diff entier) : les noms des semaines du dernier calcul restent sur l'appareil (josan:lohn:wochen_zuletzt, aucun nom de personne, aucun montant) : l'index et les semaines partent ensemble dès la première ouverture ; seul l'index du moment vaut."
+    ],
+    [
+     147,
+     155,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : D.probe, seulement si le profil voit les montants par personne : le même calcul du mois une fois avec l'état d'aujourd'hui, une fois avec taux, règle, Konfig ou AZK essayés ; pauses posées le temps du calcul puis remises à sd.pausenregel dans finally ; aucune écriture"
     ]
    ]
   },

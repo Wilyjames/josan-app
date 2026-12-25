@@ -175,7 +175,7 @@ export const A5C_HAUS_GESTEN = Object.freeze([
   { id: "fg_voll", titel: "Auto ist voll", ...FG, re: RX(`\\b(?:${WAGENWORT}|fahrt)\\b.*\\b(?:ist|is|sind)\\s+(?:schon\\s+|jetzt\\s+)?voll\\b|^(?:bitte\\s+)?(?:sperr\\S*|keinen?\\s+(?:mehr|mitfahrer))\\b.*\\b(?:${WAGENWORT}|fahrt)\\b`), passt: (s, w, k) => KEINE_FRAGE(s) && !!k && k.drole !== "fuhrpark", lesen: vollLesen },
   { id: "fg_mitnehmen", titel: "Platz im Auto suchen", ...FG, re: /^(?:bitte\s+)?(?:such|find|organisier|besorg)\S*\b.*\b(?:mitnimmt|mitnehmen|mitfahrgelegenheit|mitfahren|platz\s+im\s+auto)\b/iu, passt: KEINE_FRAGE, lesen: mitnehmenLesen },
   { id: "fg_stopp", titel: "Zwischenstopp mitteilen", ...NACH, ansichten: ["fahrgemeinschaft"], recht: ["fahrgemeinschaft"], re: /\b(?:zwischenstopp|zwischenhalt)\b/iu, passt: KEINE_FRAGE, lesen: stoppLesen },
-  { id: "fg_adresse", titel: "Adresse der Baustelle schicken", ...NACH, ansichten: ["fahrgemeinschaft"], recht: ["fahrgemeinschaft"], re: /^(?:bitte\s+)?(?:schick|schreib|send|gib|sag)\S*\b[^:]*\bfahrer(?:in)?\b[^:]*\b(?:adresse|anschrift)\b[^:]*$/iu, passt: KEINE_FRAGE, lesen: wegSchickenLesen },
+  { id: "fg_adresse", titel: "Adresse der Baustelle schicken", ...NACH, ansichten: ["fahrgemeinschaft"], recht: ["fahrgemeinschaft"], re: /^(?:bitte\s+)?(?:schick|schreib|send|gib|sag)\S*\b[^:]*\bfahrer(?:in|n|innen)?\b[^:]*\b(?:adresse|anschrift)\b[^:]*$/iu, passt: KEINE_FRAGE, lesen: wegSchickenLesen },
 ]);
 
 export function a5cHausTueren() {

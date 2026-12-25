@@ -22,7 +22,7 @@ import { wer } from "../wer.js";
 import { projekteDeckeln } from "./projekte.js";
 import { HINWEIS_GESTEN, AUSHANG_GESTE, NACHWEIS_GESTE, aushangLeser } from "./projekteHinweise1223.js";
 import { kurzHash } from "../../../modules/zwillingZustand/kurzHash.js";
-import { ALLE_TUEREN_WARUM } from "./alleTuerenWarum1225.js";
+import { ALLE_TUEREN_WARUM } from "./alleTuerenWarum1225.js"; import { mitWorten, tuerenWorte, _worteVergessen } from "./tuerenWorte1225.js";
 
 export const ALLE_TUEREN_SCHALTER = "vernetzung:alle_tueren_1225";
 const L = (l) => (Array.isArray(l) ? l.filter(Boolean) : []), txt = (v) => String(v ?? "").trim(), klein = (v) => txt(v).toLowerCase();
@@ -38,7 +38,7 @@ async function jeStunde(was, lesen) {
   GEMERKT.set(k, { am: Date.now(), wert }); return wert;
 }
 /** Nur für die Bänke. */
-export const _alleTuerenVergessen = () => GEMERKT.clear();
+export const _alleTuerenVergessen = () => { GEMERKT.clear(); _worteVergessen(); };
 const plan = async () => { const { NACHWEIS_HAUS } = await import("../../zwilling/loesen/u-nachweise-tueren.js"), P = await NACHWEIS_HAUS.plan(); if (!P) throw new Error(UNGELESEN); return P; };
 const stand = async (k, leer) => { const { wert, gefallen } = await sGetStand(k, leer); if (gefallen) throw new Error(`${k} nicht gelesen`); return wert == null ? leer : wert; };
 
@@ -120,6 +120,17 @@ const unpassend = async () => { const { anpassenFuer } = await fahrten(), P = aw
 const fahrtStand = (t) => abdruck([t.id, t.vorher, t.nachher].join("|"));   // ändert sich der Plan noch einmal, ist es ein anderer Fund
 const fahrtTun = async (name, args, ctx) => { const { fgTueren } = await fahrten(), i = ich() || {}; return fgTueren()[name]({ ...args, profil: i.drole, schreibRechte: schreibRechteAktuell(), von: wer(ctx) }); };
 
+// ---------- eine abgelehnte Schicht ----------
+/** Kommende Schichten, die eine eingeteilte Person abgelehnt hat (Bestätigung oder « Kann nicht » im Chat), dieselbe Lesung wie der Knopf « Ersatz holen » ; eine je Schicht, ohne Namen. */
+async function abgelehnt() {
+  const [{ kommendeSchichten, absagenLesen }, P] = await Promise.all([import("../../../modules/zwillingFolgen/ersatzLoesen.js"), plan()]), msgs = await stand("state:msgs", []), nein = await absagenLesen(kommendeSchichten(P.weeks), P.weeks, { msgs });
+  return Object.entries(nein).map(([schicht, l]) => ({ schicht, wer: abdruck(L(l).map((p) => txt(p.maId) || klein(p.name)).sort().join("|")), namen: L(l).map((p) => txt(p.name)) }));
+}
+
+// ---------- was man vor dem Ja liest ----------
+const W = tuerenWorte({ abdruck, fahrtStand, plan, bedarfe, unpassend, anfragen, fakten, abgelehnt, vorschlaege: (k) => vorschlaege(k), gelesen: fristKettenVollstaendig, projekte: async () => (await import("../../../modules/projekte/repository.js")).projekteRepository.liste(), aushaenge: () => aushangLeser(), nachtraege: () => stand(NACHTRAEGE, []) });
+const WORT = { "rs.fuhrpark.fahrzeugVorschlagUebernehmen": W.fahrzeug, "pl.durchfuehrung.gesammeltFeststellen": W.gesammelt, "rs.fahrgemeinschaft.neuZusammensetzen": W.fahrt, "pl.koordination.anfrageAlsAufgabe": W.anfrage, "nt.notation.faktVorschlag": W.fakt, "pj.projekte.ablauf.projektAbschluss.projektArchivieren": W.projekt, "pj.projekte.ablauf.projektAufsetzen.projektAnlegen": W.ohneProjekt, "pj.projekte.ablauf.projektDoku.projektDokuSpeichern": W.doku, "ne.ketten.ersatzAbgelehnt.ersatzAbgelehntWeiter": W.absage, ...Object.fromEntries(Object.entries(KETTE).map(([k, [ablauf]]) => [`ne.${ablauf.slice(3)}`, W.kette(k)])), [AUSHANG_GESTE]: W.aushang, [NACHWEIS_GESTE]: W.nachtrag };
+
 // ---------- die Türen ----------
 export const ALLE_TUEREN_GESTEN = Object.freeze([
   { id: "rs.fuhrpark.fahrzeugVorschlagUebernehmen", ablauf: "D5.fuhrpark.fahrzeugVorschlagUebernehmen", schritt: "fuhrpark.zuordnenPeriode", text: "Freies Fahrzeug für die geplanten Tage zuteilen", darf: () => recht("fuhrpark"), braucht: ["ding"], ...perTuer("rsBedarfGeben"),
@@ -162,8 +173,14 @@ export const ALLE_TUEREN_GESTEN = Object.freeze([
       const [{ projekteRepository }, P, hinweise, ln, nachtraege] = await Promise.all([import("../../../modules/projekte/repository.js"), plan(), stand("state:hinweise", {}), stand("state:ln", {}), stand(NACHTRAEGE, [])]), projekt = L(await projekteRepository.liste()).find((p) => txt(p.id) === e.id);
       const anzahl = await M.dokuAnlegen({ projekt, kw: e.kw, weeks: P.weeks, quellen: { hinweise, ln, nachtraege, bautagebuch: async (von, bis) => (await import("../../../modules/bautagebuch/repository.js")).eintraegeFuerDoku({ von, bis }) } }); if (!anzahl) throw sagbar(WEG); return { anzahl }; },
     finden: async () => { if (!recht("projekte")) return []; const M = await import("./projektDoku1225.js"); if (!(await M.dokuDarf((ich() || {}).drole))) return []; const heute = berlinTag(new Date()); return (await jeStunde(`doku:${heute}`, async () => { const [{ projekteRepository }, P] = await Promise.all([import("../../../modules/projekte/repository.js"), plan()]); return M.dokuFehlt({ projekte: await projekteRepository.liste(), weeks: P.weeks, heute }); })).map((x) => ({ schluessel: `pj.doku:${x.id}:${x.kw}`, ctx: x })); } },
+  { id: "ne.ketten.ersatzAbgelehnt.ersatzAbgelehntWeiter", ablauf: "D5.ketten.ersatzAbgelehnt", schritt: "ketten.ersatzAbgelehntWeiter", text: "Schicht abgelehnt: die nächste freie Person einsetzen", darf: () => recht("plan"), braucht: ["schicht", "wer"], deckel: 3, deckelGrund: "Die nächste Person bekommt sofort den Plan: nur nach Ja",
+    entwurf: (c) => ({ schicht: txt(c.schicht), wer: txt(c.wer) }), bereit: async (e) => (await import("../../../modules/zwillingNacht/ersatzTun.js")).ersatzBereit({ weekTag: txt(e && e.schicht).split("|")[0] }),
+    ausfuehren: async (e, ctx) => {
+      if (!(await abgelehnt()).some((x) => x.schicht === e.schicht && x.wer === e.wer)) throw sagbar("Diese Schicht ist inzwischen besetzt, oder die Absage ist zurückgenommen. Es wurde nichts geschrieben."); const { T, wer: w } = await loesen(), r = await T.ersatzEinsetzen({ ursache: "absage", dinge: [{ id: e.schicht }] }, { ...w, name: wer(ctx) });
+      if (!L(r && r.getan).length) throw sagbar("Dafür ist gerade niemand frei, oder der Plan ist nicht gelesen. Es wurde nichts geschrieben."); return { anzahl: L(r.namen).length }; },
+    finden: async () => (recht("plan") ? (await jeStunde("abgelehnt", abgelehnt)).map((x) => ({ schluessel: `pl.absage:${x.schicht}:${x.wer}`, ctx: { schicht: x.schicht, wer: x.wer } })) : []) },
   ...Object.entries(KETTE).map(ketteGeste),
-].map(({ finden, braucht, ...g }) => Object.freeze({ ...g, finden, braucht, deckelFuer: (c = {}) => (!c.ereignis && braucht.every((k) => txt(c[k])) ? 4 : 1) })));   // das Ende eines anderen Ablaufs bringt diese Angaben nicht mit : dann nur ein Hinweis
+].map(({ finden, braucht, ...g }) => Object.freeze({ ...mitWorten(g, WORT[g.id]), finden, braucht, deckelFuer: (c = {}) => (!c.ereignis && braucht.every((k) => txt(c[k])) ? 4 : 1) })));   // das Ende eines anderen Ablaufs bringt diese Angaben nicht mit : dann nur ein Hinweis
 
 // ---------- zwei Hinweise des Hauses (projekteHinweise1223.js) bekommen ihre Tür : gleicher Fund, gleiche Zeile, jetzt mit Knopf ----------
 const ohneNachweis = async (id) => { const [{ hatNachweis }, l] = await Promise.all([import("../../../modules/projekte/nachtrag.js"), stand(NACHTRAEGE, [])]), n = L(l).find((x) => txt(x.id) === id); return n && ["pruefung", "eingereicht"].includes(n.status) && !hatNachweis(n) ? n : null; };
@@ -174,7 +191,7 @@ const HINWEIS_TUER = Object.freeze({
     ausfuehren: async (e, ctx) => { const n = await ohneNachweis(e.id); if (!n) throw sagbar("Der Nachweis ist da, oder der Nachtrag ist entschieden. Es wurde nichts geschrieben."); const { koordinationRepository } = await import("../../../modules/koordination/repository.js"), ruf = `nachtrag-nachweis:${e.id}`; if (L((await stand("state:koordination", {})).todos).some((t) => txt(t.clientRequestId).startsWith(ruf) && !["erledigt", "geprueft", "storniert", "verworfen"].includes(t.status))) throw sagbar("Die Aufgabe steht schon beim LN-Management. Es wurde nichts geschrieben.");
       const t = await koordinationRepository.todoSpeichern({ titel: `Nachweis zum Nachtrag ${txt(n.nr)} beifügen`.replace(/\s+/gu, " "), besitzerRolle: "lnb", quelle: "zugewiesen", zugewiesenVon: wer(ctx), prioritaet: "wichtig", clientRequestId: `${ruf}:${berlinTag(new Date())}` }); return { aufgabe: abdruck(t && t.id), wieder: "ja" }; }, rueckGeht: mitBild, rueckgaengig: aufgabeWeg },
 });
-const mitTuer = (g) => Object.freeze({ ...g, ...HINWEIS_TUER[g.id] });
+const mitTuer = (g) => Object.freeze(mitWorten({ ...g, ...HINWEIS_TUER[g.id] }, WORT[g.id]));
 
 /** Eine Zeile ohne Tür : der Bildschirm zeigt den Grund statt nichts. */
 const PRAEFIX = Object.freeze({ verw: "vw", plan: "pl", terrain: "te", res: "rs", komm: "km", netz: "ne", geld: "gd", ln: "ln", projekte: "pj", notation: "nt" });

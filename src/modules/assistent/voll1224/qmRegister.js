@@ -101,9 +101,9 @@ async function fristLesen(o) {
 async function fragenLesen(o) {
   const bsp = "Zum Beispiel: Fordere eine Erklärung von Max Muster zu Hanau an: Warum fehlte die Absperrung?"; const { kopf, text } = teilen(o.satz); const { personen, mehrdeutig } = personenImSatz(kopf, maVon(o.welt)); if (mehrdeutig.length) return { halt: homonym(mehrdeutig) };
   const p = personen.length === 1 ? personen[0] : null, ohne = p ? kopf.replace(new RegExp(p.name.split(/\s+/u).map((x) => x.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&")).join("|"), "giu"), " ") : kopf; const m = text ? await vorgang(o, `${ohne} ${text}`, bsp) : null, v = m && m.n ? m : await vorgang(o, ohne, bsp); if (v.halt) return v;   // la Baustelle est souvent dans la question : « warum der Zaun in … gefehlt hat »
-  const zeilen = [["Abweichung", nenn(v.n)], ["Person", p ? p.name : "fehlt"], ["Frage", text || "fehlt"]]; if (!p || !text) return { halt: `Wily braucht eine Person und die Frage. ${bsp}`, zeilen };
-  if (L(v.n.erklaerungen).some((e) => e && !e.zurueckgezogenAm && !e.antwortAm && txt(e.frage) === text && (e.maId === p.maId || klein(e.name) === klein(p.name)))) return { halt: "Diese Frage wartet schon auf die Antwort.", zeilen };
-  return { zeilen, offen: [`${p.name} sieht nur diese Frage, nicht den Vorgang.`], schritt: schritt(o, NK_TUER.FRAGEN, { id: v.n.id, maId: p.maId, name: p.name, frage: text, ruf: rufNeu() }, `Die Frage an ${p.name} schicken`) };
+  const frage = text || (p && /erklärung|stellungnahme/iu.test(o.satz) ? "Wie kam es dazu?" : ""), zeilen = [["Abweichung", nenn(v.n)], ["Person", p ? p.name : "fehlt"], ["Frage", frage || "fehlt"]]; if (!p || !frage) return { halt: `Wily braucht eine Person und die Frage. ${bsp}`, zeilen };
+  if (L(v.n.erklaerungen).some((e) => e && !e.zurueckgezogenAm && !e.antwortAm && txt(e.frage) === frage && (e.maId === p.maId || klein(e.name) === klein(p.name)))) return { halt: "Diese Frage wartet schon auf die Antwort.", zeilen };
+  return { zeilen, offen: [`${p.name} sieht nur diese Frage, nicht den Vorgang.`], schritt: schritt(o, NK_TUER.FRAGEN, { id: v.n.id, maId: p.maId, name: p.name, frage, ruf: rufNeu() }, `Die Frage an ${p.name} schicken`) };
 }
 async function fZurueckLesen(o) {
   const bsp = "Zum Beispiel: Zieh die Frage an Max Muster zurück: hat sich geklärt"; const { kopf, text } = teilen(o.satz); const wartet = (e) => e && !e.antwortAm && !e.zurueckgezogenAm; const { personen } = personenImSatz(kopf, maVon(o.welt)), p = personen.length === 1 ? personen[0] : null;

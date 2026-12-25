@@ -87,6 +87,7 @@ export const PLANUNG = {
     leser(x) {
       const z = zeitraum(x.f), leer = ohneWoche(x, z); if (leer) return leer; if (x.welt.ungelesen && x.welt.ungelesen.fehlt("antworten")) return nichtGelesen(this.titel, "Die Zusagen konnten gerade nicht gelesen werden. Das ist keine Null.", PLAN);
       const alle = schichtenIn(x, z).filter((e) => istOrt(x, e.baustelle) && istPerson(x, e.name, e.maId)), ziel = PLAN;
+      const grenze = /plan\b.*(?:gesehen|gelesen|geöffnet|aufgemacht)/iu.test(txt(x.f.roh)) ? { grenze: "Ob jemand den Plan geöffnet hat, sehe ich nicht. Gezählt ist, wer seine Schicht noch nicht bestätigt hat." } : {};
       if (!alle.length) return satz(`${z.wort}${ortWort(x)}: keine Schicht geplant.`, [], { ziel });
       // « 4 offen » und « 1 abgelehnt » stehen im Schirm Bestätigungen getrennt : ein Nein ist keine fehlende Antwort.
       const B = x.q.bestStand, je = new Map(), nein = (e) => { if (!B) return false; if (!je.has(e.week)) je.set(e.week, geltendeAntworten({ week: e.week, statusMap: wochenStatus(e.week, B.conf, B.conf2), msgs: B.absagen || null, mitarbeiter: x.leute })); return (je.get(e.week).get(e.id) || {}).st === "abgelehnt"; };
@@ -95,11 +96,11 @@ export const PLANUNG = {
       const fort = (e) => { if (!e.week) return false; if (!jeW.has(e.week)) jeW.set(e.week, nichtAntretenPruefer({ monday: e.week.monday, lage, beendet: false })); return jeW.get(e.week)(e) === "abwesend"; }, ohne = wartet.filter((e) => !weg.has(e.id) && fort(e)), offen = wartet.filter((e) => !weg.has(e.id) && !fort(e));   // un non d'hier reste un non : l'écran le compte aussi
       if (/abgesagt|abgelehnt/i.test(x.f.text)) return satz(abgesagt.length ? `${z.wort}${ortWort(x)}: ${zahlWort(abgesagt.length, "Schicht ist", "Schichten sind")} abgesagt.` : B ? `${z.wort}${ortWort(x)}: ${x.f.person ? `${x.f.person} hat keine` : "Niemand hat eine"} Schicht abgesagt.` : "Absagen: nicht gelesen.", abgesagt.map((e) => ({ text: `${e.name}: ${tagWort(e.iso)}, ${[uhr(e), e.baustelle].filter(Boolean).join(", ")}`, ziel })), { ziel });
       const dazu = `${abgesagt.length ? `, dazu ${abgesagt.length} abgelehnt` : ""}${ohne.length ? `. ${einmal(ohne.map((e) => e.name)).join(", ")}: abwesend, dort braucht es ${ohne.length === 1 ? "für 1 Schicht" : `für ${ohne.length} Schichten`} einen Ersatz statt einer Zusage` : ""}`;
-      if (!offen.length && !abgesagt.length) return satz(ohne.length ? `${z.wort}${ortWort(x)}: keine Zusage fehlt${dazu}.` : `${z.wort}${ortWort(x)}: alle ${alle.length} geplanten Schichten sind bestätigt.`, [], { ziel });
+      if (!offen.length && !abgesagt.length) return satz(ohne.length ? `${z.wort}${ortWort(x)}: keine Zusage fehlt${dazu}.` : `${z.wort}${ortWort(x)}: alle ${alle.length} geplanten Schichten sind bestätigt.`, [], { ziel, ...grenze });
       if (/wie ?viele/i.test(txt(x.f.roh)) && /(?:bestätigt|zugesagt)/i.test(txt(x.f.roh)) && !/unbestätigt|nicht|offen|fehl/i.test(txt(x.f.roh))) { const n = alle.filter((e) => !e.unbestaetigt && !weg.has(e.id)).length; return satz(`${z.wort}${ortWort(x)}: ${n} von ${n + offen.length + abgesagt.length + ohne.length} Schichten sind bestätigt.`, [...offen, ...abgesagt].map((e) => ({ text: `${weg.has(e.id) ? "Abgelehnt" : "Noch offen"}: ${e.name}, ${tagWort(e.iso)}`, ziel })), { ziel }); }
       const wer = einmal(offen.map((e) => e.name));
       return satz(offen.length ? `${z.wort}${ortWort(x)}: ${zahlWort(offen.length, "Schicht ist", "Schichten sind")} noch nicht bestätigt (${zahlWort(wer.length, "Person", "Personen")})${davonAbHeute(x, z, offen)}${dazu}.` : `${z.wort}${ortWort(x)}: ${zahlWort(abgesagt.length, "Schicht ist", "Schichten sind")} abgelehnt, sonst fehlt keine Antwort${ohne.length ? dazu.replace(/^, dazu \d+ abgelehnt/, "") : ""}.`,
-        [...offen, ...abgesagt].map((e) => ({ text: `${e.name}: ${tagWort(e.iso)}, ${[uhr(e), e.baustelle].filter(Boolean).join(", ")}${weg.has(e.id) ? " (abgelehnt)" : ""}`, ziel, ...(weg.has(e.id) || !txt(e.maId) ? {} : ding(`mitarbeiter:${txt(e.maId)}`, e.name, { id: e.maId, name: e.name })) })), { ziel });
+        [...offen, ...abgesagt].map((e) => ({ text: `${e.name}: ${tagWort(e.iso)}, ${[uhr(e), e.baustelle].filter(Boolean).join(", ")}${weg.has(e.id) ? " (abgelehnt)" : ""}`, ziel, ...(weg.has(e.id) || !txt(e.maId) ? {} : ding(`mitarbeiter:${txt(e.maId)}`, e.name, { id: e.maId, name: e.name })) })), { ziel, ...grenze });
     },
   },
   "plan-f5": {
@@ -194,6 +195,10 @@ export const PLANUNG = {
         return satz(`${x.f.person} hat im Zeitraum ${z.wort} ${n ? zahlWort(n, "Nacht", "Nächte") : "keine Nacht"} im Plan${bewegung(d, n, alt)}.`, l.map((e) => ({ text: `${tagWort(e.iso)}: ${uhr(e)}, ${e.baustelle}`, ziel: PLAN })), { ziel: PLAN });
       }
       const je = new Map(); for (const e of nacht) { if (!je.has(e.name)) je.set(e.name, new Set()); je.get(e.name).add(e.iso); }
+      if (/hintereinander|nacheinander|am stück|in folge/iu.test(txt(x.f.roh || x.f.text))) {   // « Ist jemand zwei Nächte hintereinander dran? »
+        const kette = (t) => [...t].sort().reduce((r, iso) => { const k = r.length && plusTage(r.at(-1).at(-1), 1) === iso ? r.at(-1) : null; if (k) k.push(iso); else r.push([iso]); return r; }, []).sort((a, b) => b.length - a.length)[0], R = [...je].map(([n, t]) => ({ n, k: kette(t) })).filter((p) => p.k.length > 1).sort((a, b) => b.k.length - a.k.length || a.n.localeCompare(b.n));
+        return satz(R.length ? `${z.wort}: ${zahlWort(R.length, "Person hat", "Personen haben")} mehrere Nächte hintereinander. Am längsten ${R[0].n}, ${zahlWort(R[0].k.length, "Nacht", "Nächte")}.` : `${z.wort}: Niemand hat zwei Nächte hintereinander.`, R.map((p) => ({ text: `${p.n}: ${zahlWort(p.k.length, "Nacht", "Nächte")}, ${datum(p.k[0])} bis ${datum(p.k.at(-1))}`, ziel: PLAN })), { ziel: PLAN, max: 20 });
+      }
       const l = [...je].map(([name, t]) => [name, t.size]).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
       return satz(l.length && !/\b(?:wie ?viele?|anzahl)\b/i.test(txt(x.f.roh)) ? `${x.f.baustelle ? `${x.f.baustelle}, ` : ""}${z.wort}: ${zahlWort(l.length, "Person hat", "Personen haben")} Nächte im Plan.` : l.length ? `${x.f.baustelle ? `${x.f.baustelle}, ` : ""}${z.wort}: ${zahlWort(l.reduce((s, [, n]) => s + n, 0), "Nacht", "Nächte")} im Plan, von ${zahlWort(l.length, "Person", "Personen")}.` : `${z.wort}: Keine Nacht im Plan.`, l.map(([name, n]) => ({ text: `${name}: ${zahlWort(n, "Nacht", "Nächte")}`, ziel: PLAN })), { ziel: PLAN });
     },
