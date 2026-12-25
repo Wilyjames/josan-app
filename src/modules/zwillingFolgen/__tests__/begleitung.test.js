@@ -1,7 +1,7 @@
 // ZWILLING-SMART-2 (25.12.2026) · Bett und Fahrt im selben Druck. Erfundene Welt, keine Datenbank.
 import { describe, it, expect } from "vitest";
 import { ART } from "../../planspiel1215/host/plan1222/hand/_vertrag.js";
-import { begleitungVon, begleitWorte, begleitDienste, begleitAufgaben, schonSo } from "../begleitung.js";
+import { fahrtVon, begleitungVon, begleitWorte, begleitDienste, begleitAufgaben, schonSo } from "../begleitung.js";
 import { ohneAbwesenheitSchritt } from "../kette.js";
 import { voll, KARTE, materialWerkzeuge, MI, SUED } from "../../planspiel1215/host/plan1222/simkern/__tests__/_woche.js"; import { _readFromFuerBank } from "../../../data/backendFlag.js"; import { v2WerkzeugeSetzen, _werkzeugeLeeren } from "../../v2/anschluss/werkzeugTor.js"; import { fahrzeugNutzungssperre } from "../../fuhrpark/logic.js"; import { _workerFabrik } from "../rechnen.js";
 import { freigabeWege, wegeTun, wegeZurueck } from "../ersatzLoesen.js";
@@ -20,6 +20,12 @@ describe("was die Person begleitet", () => {
   });
   it("nur ein Teil der Schichten : kein Bett für Nächte, die dieser Knopf nicht füllt", () => { expect(begleitungVon({ aktionen: [bett("p5"), raus] }, { ...um, teil: { schichten: [G.schichten[0]] }, faelltAus: [{ id: "p3" }] })).toEqual([]); });
   it("was der Druck selbst einträgt, wird keine Aufgabe", () => { expect(ohneAbwesenheitSchritt({ offen: [{ text: "Im Wochenplan eintragen: 150 SA auf „Süd“" }, { text: "Unterkunft suchen" }, { text: "Zuerst die Abwesenheit eintragen" }] }).offen.map((x) => x.text)).toEqual(["Unterkunft suchen"]); });
+  it("die Fahrt : wer kommt, steigt bei derselben Baustelle am selben Tag ein ; wer fehlt, steigt aus ; fehlt der Fahrer, ist es eine Aufgabe", () => {
+    const f = (id, m = {}) => ({ id, datum: "2026-12-23", baustelle: "süd", fahrerId: "p4", fahrer: { maId: "p4", name: "Person p4" }, plaetze: 2, mitfahrer: [{ maId: "p3", name: "Person p3" }, { maId: "p8", name: "Person p8" }], ...m }), o = { teil: { schichten: [s(S1, "p5", "p6")] }, faelltAus: [{ id: "p3", name: "Person p3", von: "2026-12-23", bis: "2026-12-23" }], tagVon: () => "2026-12-23" }, art = (l) => l.map((x) => [x.aktion.art, x.aktion.werte.maId, x.nurAufgabe]);
+    const l = fahrtVon([f("a"), f("b", { datum: "2026-12-24" }), f("c", { baustelle: "Nord" })], o); expect(art(l)).toEqual([[ART.aussteigen, "p3", false], [ART.mitfahren, "p5", false]]); expect(begleitWorte(l)).toEqual(["Person p5 fährt bei Person p4 mit"]);   // zwei Plätze, einer wird frei : nur eine kommt mit
+    expect(art(fahrtVon([f("a", { fahrerId: "p3", fahrer: { maId: "p3", name: "Person p3" }, mitfahrer: [] })], o))).toEqual([[ART.fahrer, "p3", true]]); expect(art(fahrtVon([f("a", { fgId: "x" })], o)).every((x) => x[2])).toBe(true);
+    expect(fahrtVon(null, o)).toEqual([]); expect(fahrtVon([f("a", { mitfahrer: [{ maId: "p5" }, { maId: "p6" }] })], { ...o, faelltAus: [] })).toEqual([]); expect(fahrtVon([f("a", { plaetze: null, mitfahrer: [] })], o)).toEqual([]);
+  });
   it("eine Aufgabe je Abteilung, mit Grund", () => {
     const l = begleitungVon({ aktionen: [bett("p5"), bett("p6")] }, { ...um, g: { schichten: [s(S1, "p5", "p6")] }, teil: { schichten: [s(S1, "p5", "p6")] } }).map((x) => ({ ...x, grund: "Kein Platz." })), a = begleitAufgaben(l, "Süd");
     expect(a).toHaveLength(1); expect(a[0].werte).toMatchObject({ besitzerRolle: "unterkunft", titel: "Süd · Bett: 2 Punkte klären" }); expect(a[0].werte.beschreibung).toContain("- Bett für Person p5 in Haus Süd eintragen, 23.12. bis 25.12. (Kein Platz)"); expect(schonSo("Person p5 fährt schon mit.")).toBe(true);
