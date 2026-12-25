@@ -4,6 +4,7 @@
 //  Ergebnis : derselbe Wunsch in einem Satz, den die App schon kann ({ satz }), oder eine ehrliche Antwort ({ f }), wenn die App es nicht weiß.
 //  PUR : hier wird nichts gelesen und nichts geschrieben. `null` : der bisherige Weg.
 // ============================================================
+import { euroGesagt } from "../../../lib/format.js";
 import { txt, tagLesen } from "../handelnBueroHilfe.js"; import { berlinTag, anzeigeTag, berlinTagPlus, isoDay } from "../../../lib/dates.js"; import { meineSchichten } from "../meineSchichten1225.js"; import { wagenIm } from "./maMundart1225.js"; import { BRIEF } from "./teamleiter1225.js"; import { maWendung } from "./maWendung1225.js"; import { arbzgArbeitsMinuten } from "../../../lib/pauseRegel.js";
 
 const EINER = { ein: 1, eins: 1, zwei: 2, zwo: 2, drei: 3, vier: 4, fünf: 5, sechs: 6, sieben: 7, acht: 8, neun: 9, zehn: 10, elf: 11, zwölf: 12, dreizehn: 13, vierzehn: 14, fünfzehn: 15, sechzehn: 16, siebzehn: 17, achtzehn: 18, neunzehn: 19, zwanzig: 20, dreißig: 30, vierzig: 40, fünfzig: 50, sechzig: 60, siebzig: 70, achtzig: 80, neunzig: 90, hundert: 100, zweihundert: 200, dreihundert: 300, vierhundert: 400, fünfhundert: 500, sechshundert: 600, tausend: 1000 };
@@ -72,7 +73,7 @@ function maThema(q, { M, jetzt }) {
   if (wer && hat("\\burlaub\\S*") && hat("\\b(?:ok|okay|ja|genehmig\\S*|annehmen|freigeben|erlaub\\S*)\\b") && !hat("\\bmein\\S*\\s+urlaub")) return { f: { kopf: "Über den Urlaub von anderen entscheidet das Büro (Verwaltung).", mehr: ["Du kannst nur deine eigenen Anträge stellen."], ...BUERO(q, "Ja, dem Büro sagen") } };
   if (hat("\\b(?:kunde|kunden|firma)\\b") && hat("\\b(?:zahlen|zahlt|schuldet|schulden|rechnung\\S*|forderung\\S*)\\b") && !hat("\\b(?:unterschr\\S*|tank\\S*|mir|mich)\\b(?!\\s+(?:halt|mal|was))")) return { f: { kopf: "Rechnungen und Geld der Firma stehen nicht in deiner App.", mehr: ["Das weiß die Geschäftsführung im Büro."], ...BUERO(q) } };
   // Geld vorher, mit dem Grund
-  if (geld(s) && hat("\\b(?:vorher|voraus|vorab|vorschuss|abschlag)\\b") && !hat("\\b(?:abgezogen|zurück|warum|wann|genehmigt)\\b")) { const g = /,\s*(?:weil\s+|für\s+)?([^,]{4,})$/iu.exec(q); return { satz: `Ich brauche einen Vorschuss von ${geld(s)} Euro${g && !/lohn|vorher|voraus|bitte|euro/iu.test(g[1]) ? `: ${gross(g[1])}` : ""}` }; }
+  if (geld(s) && hat("\\b(?:vorher|voraus|vorab|vorschuss|abschlag)\\b") && !hat("\\b(?:abgezogen|zurück|warum|wann|genehmigt)\\b")) { const g = /,\s*(?:weil\s+|für\s+)?([^,]{4,})$/iu.exec(q); return { satz: `Ich brauche einen Vorschuss von ${euroGesagt(geld(s))}${g && !/lohn|vorher|voraus|bitte|euro/iu.test(g[1]) ? `: ${gross(g[1])}` : ""}` }; }
   // Auto : der genannte Wagen und was er hat
   if ((wagenIm(s) || (s.split(/\s+/u).length > 5 && hat("\\b(?:auto|wagen|bus|kombi|transporter)\\b"))) && !frag && !/^(?:am\s+auto|problem|schreib)\b/iu.test(s) && hat("\\b(?:geräusch\\S*|quietsch\\S*|klapper\\S*|platten|platt|reifen|bremse\\S*|beule|kratzer|spiegel|scheibe|springt\\s+nicht|qualmt|raucht|stinkt|verliert|leuchtet|warnlampe|kupplung|motor|batterie)\\b") && !hat("\\b(?:gewechselt|repariert|neue\\s+reifen|sauber)\\b")) return { satz: `Am Auto ist ein Schaden: ${worte}` };
   if (wagenIm(s) && hat("\\b(?:dreckig|schmutzig|voll\\s+müll)\\b")) return { satz: `Am Auto ist ein Schaden: ${worte}` };
@@ -136,7 +137,7 @@ export function maFrage(roh, { welt = null, jetzt = new Date() } = {}) {
     const m = re(`\\b(${MON})\\b`).exec(s), lm = hat("\\b(?:letzte\\S*|vorige\\S*)\\s+monat\\b") ? "letzten Monat" : /weihnachten/iu.test(s) ? "im Dezember" : /neujahr/iu.test(s) ? "am 1.1." : "", mw = t.startsWith("am ") ? t : lm || (m && !/\d/u.test(t) ? `im ${gross(m[1])}` : t);
     return { satz: `Wie viel Feiertagszuschlag bekomme ich${mw ? ` ${mw}` : ""}?` };
   }
-  if (hat("\\b(?:gib|geben|brauche?|bekommen|kriegen|haben)\\b") && hat("\\b(?:vorher|voraus|vorab)\\b") && geld(s)) return { satz: `Ich brauche einen Vorschuss von ${geld(s)} Euro` };
+  if (hat("\\b(?:gib|geben|brauche?|bekommen|kriegen|haben)\\b") && hat("\\b(?:vorher|voraus|vorab)\\b") && geld(s)) return { satz: `Ich brauche einen Vorschuss von ${euroGesagt(geld(s))}` };
   if (hat("\\b(?:iban|bank\\S*|konto)\\b") && hat("\\b(?:neue?s?|andere?s?|geändert|gewechselt)\\b") && !hat("\\b(?:stunden?|plus|minus)\\b") && !/^(?:wo|wie)\b/iu.test(s)) return { satz: "Mein Anliegen: Meine Bankverbindung hat sich geändert" };
 
   // --- Papiere und Schulung
@@ -201,7 +202,7 @@ export function maFrage(roh, { welt = null, jetzt = new Date() } = {}) {
   if (hat("\\bgröße\\b|\\S+größe\\b") && hat("schuh|jacke|hose|helm|handschuh") && frag && !hat("\\bbrauche?\\b")) return { f: { kopf: "Deine Schuhgröße oder Kleidergröße steht nicht in der App.", mehr: ["Brauchst du neue Sachen, sag mir die Größe dazu. Zum Beispiel: Ich brauche neue Schuhe, Größe 43."] } };
   if (hat("\\b(?:hose|schuhe?|jacke|helm|weste|handschuhe|stiefel)\\b") && hat("\\b(?:schon\\s+da|angekommen|bestellt)\\b") && frag) return { f: { kopf: "Ob deine bestellten Sachen da sind, sehe ich nicht.", mehr: [], ...BUERO(q) } };
   const verl = /^(?:die\s+|meine?\s+)?(\p{L}{4,})\s+(?:von\s+mir\s+)?(?:ist\s+)?(?:verloren|weg)\b/iu.exec(s); if (verl && hat("lampe|funkgerät|horn|akku|leuchte|gerät|werkzeug|(?:weste|helm)\\S*\\s+(?:von\\s+mir\\s+)?verloren") && !frag) return { satz: `Ich habe meine ${gross(verl[1])} verloren` };
-  if (hat("\\bgetankt\\b") && geld(s) && !hat("\\b(?:nicht|ohne|karte\\s+ging|verloren)\\b")) return { satz: `Lade meinen Tankbeleg hoch: ${geld(s)} Euro` };
+  if (hat("\\bgetankt\\b") && geld(s) && !hat("\\b(?:nicht|ohne|karte\\s+ging|verloren)\\b")) return { satz: `Lade meinen Tankbeleg hoch: ${euroGesagt(geld(s))}` };
   if (hat("\\b(?:spiegel|scheibe|stoßstange|tür|reifen|licht|blinker|beule|kratzer)\\b") && hat("\\b(?:kaputt|platt|ab|gebrochen|gerissen)\\b") && hat("\\b(?:auto|kombi|bus|transporter|kleinwagen|kastenwagen|wagen)\\b") && !/^am\s+auto\b/iu.test(s)) return { satz: `Am Auto ist ein Schaden: ${gross(s)}` };
   if (hat("\\bich\\s+fahre?\\b.*\\beigen\\S*\\s+auto\\b")) return { satz: `Schreib der Disposition: ${gross(q)}` };
 

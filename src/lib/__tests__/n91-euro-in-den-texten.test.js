@@ -44,13 +44,18 @@ function quellen(dir = "src", out = []) {
 //    ziel et gedaechtnis ne peuvent ni lire une clé ni importer lib/format.js (bancs ziel/__tests__/reinheit.test.js et
 //    gedaechtnis/__tests__/reinheit.test.js) ; leurs trois textes d'argent gardent donc leurs octets d'hier par ce seul composeur,
 //    sans clé et sans import. Cause : ziel/kosten.js, gedaechtnis/baustelleAbschluss.js et gedaechtnis/profil.js (gabarits du socle).
-//  Le test ⓪ prouve que ces deux fichiers sont les SEULS exemptés, qu'ils existent, et que geldText.js n'importe rien.
+//  Le test ⓪ prouve que ces trois fichiers sont les SEULS exemptés, qu'ils existent, et que geldText.js n'importe rien.
 // ------------------------------------------------------------
-const AUSNAHMEN = new Set(["src/lib/format.js", "src/modules/v2/ziel/geldText.js"]);
+//  · src/lib/ki/pseudonym.js — « ab januar 19,50 » : le nombre SANS « € » que la personne a tapé part en jeton et lui revient avec son « € » ; aucun calcul,
+//    aucun arrondi. Le fichier ne peut rien importer (banc ki-umschreiben ⑥ : rien qui parle au serveur ne part sans lui) : même cas que geldText.js.
+const AUSNAHMEN = new Set(["src/lib/format.js", "src/modules/v2/ziel/geldText.js", "src/lib/ki/pseudonym.js"]);
 
 describe("n°91 · aucun euro ne se compose à la main", () => {
-  it("⓪ les exemptés : deux chemins exacts, présents ; geldText.js sans import, et sans eux la règle les verrait", () => {
-    expect([...AUSNAHMEN].sort()).toEqual(["src/lib/format.js", "src/modules/v2/ziel/geldText.js"]);
+  it("⓪ les exemptés : trois chemins exacts, présents ; geldText.js sans import, et sans eux la règle les verrait", () => {
+    expect([...AUSNAHMEN].sort()).toEqual(["src/lib/format.js", "src/lib/ki/pseudonym.js", "src/modules/v2/ziel/geldText.js"]);
+    const jeton = readFileSync("src/lib/ki/pseudonym.js", "utf8");
+    expect(jeton, "pseudonym.js n'importe rien").not.toMatch(/^\s*import\b|\bimport\s*\(|\brequire\s*\(/m);
+    expect(jeton.match(/\$\{([^}]+)\}([ \u00a0]?)(€|(?:EUR|EURO|Euro|eur)\b)/g), "un seul gabarit : le nombre tapé").toEqual(["${zahl} €"]);
     const alle = quellen();
     for (const a of AUSNAHMEN) expect(alle, a).toContain(a);
     const geld = readFileSync("src/modules/v2/ziel/geldText.js", "utf8");
