@@ -225,7 +225,8 @@ export const MEIN_VORSCHUSS = {
       const zeilen = l.map((e) => ({ text: `${tagWort(e.iso)}: ${e.wartet ? "das Büro prüft die Schicht noch" : e.alt ? "steht in deiner Lohnabrechnung" : e.ohne ? "kein Zuschlag" : `${stunden(Math.round(e.stunden * 60))}, ${euro(e.eur)}${e.proz ? ` (${zahl(e.proz)} % mehr)` : ""}${e.geplant ? ", geplant" : ""}`}`, ziel }));
       const kopf = fest.length && plan.length ? `Du bekommst bisher ${summe(fest)} Feiertagszuschlag. Mit den geplanten Schichten sind es ${summe(zahlt)}.` : fest.length ? `Du bekommst ${summe(fest)} Feiertagszuschlag.` : plan.length ? `Du bekommst ${summe(plan)} Feiertagszuschlag, wenn du wie geplant arbeitest.`
         : wartet ? "Dein Feiertagszuschlag steht noch nicht fest." : alt ? "Den Feiertagszuschlag findest du in deiner Lohnabrechnung, im Profil." : "Für diese Schicht bekommst du keinen Feiertagszuschlag.";
-      return satz(`${wort}: ${kopf}`, zeilen, { ziel, grenze: `${zahlt.length ? "Das ist brutto und kommt zu deinem Lohn dazu. Es gilt, was in deiner Lohnabrechnung steht. " : ""}${FRAG}` });
+      if (zahlt.length) zeilen.push({ text: "Das ist brutto und kommt zu deinem Lohn dazu. Es gilt, was in deiner Lohnabrechnung steht.", ziel });
+      return satz(`${wort}: ${kopf}`, zeilen, { ziel, grenze: FRAG });
     },
   },
 };

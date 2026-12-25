@@ -33,7 +33,7 @@ describe("die Antwort (heute ist der 16.12.2026)", () => {
     expect(text(frag(F, { zeilen: [] }))).toContain("In deinem Plan steht keine Schicht an einem Feiertag."); expect(text(frag("Wie viel Feiertagszuschlag bekomme ich morgen?", { zeilen: [z("2026-12-25")] }))).toContain("Du hast keine Schicht an einem Feiertag.");
   });
   it("kein Lohn, nicht geprüft, nicht gelesen : gesagt, nie ein falscher Betrag", () => {
-    expect(text(frag(F, { fehlt: true }))).toContain("noch kein Stundenlohn eingetragen"); expect(text(frag(F, { zeilen: [z("2026-12-08", { wartet: true, eur: 0 })] }))).toContain("steht noch nicht fest"); expect(text(frag(F, { zeilen: [z("2026-12-08", { ohne: true, eur: 0 })] }))).toContain("keinen Feiertagszuschlag"); expect(frag(F, null).antwort.gemessen).toBe(false);
+    expect(text(frag(F, { fehlt: true }))).toContain("noch kein Stundenlohn eingetragen"); expect(text(frag(F, { zeilen: [z("2026-12-08", { wartet: true, eur: 0 })] }))).toContain("steht noch nicht fest"); expect(text(frag(F, { zeilen: [z("2026-12-08")] }))).toContain("brutto"); expect(text(frag(F, { zeilen: [z("2026-12-08", { ohne: true, eur: 0 })] }))).toContain("keinen Feiertagszuschlag"); expect(frag(F, null).antwort.gemessen).toBe(false);
   });
   it("im Büro meint derselbe Satz den Zuschlagssatz der Firma, nicht einen eigenen Betrag", () => expect(schriftlich(F, { ...W, profil: "chefin" }, "chefin")).toMatch(/^⇢koo-f7 zuschlagsatz/));
 });

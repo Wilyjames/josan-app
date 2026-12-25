@@ -272,7 +272,7 @@ export const GEFRAGT = [
   ["ma", "arzt g25 muss ich wieder? wann", "ma-f14"],
   ["ma", "Hat sich an meinem Plan heute etwas geändert?", "ma-f30"],
   ["ma", "pause wird abgezogen auch wenn ich keine mache oder wie", "ma-f90"],
-  ["ma", "feiertag morgen arbeit gibt mehr geld ja", "ma-f90"],
+  ["ma", "feiertag morgen arbeit gibt mehr geld ja", "ma-f43"],
   ["ma", "habe ich schlüssel von lager noch bei mir oder abgegeben", "ma-f21"],
   ["ma", "Bis wann muss ich die Krankmeldung vom Arzt abgeben?", "ma-f90"],
   ["ma", "nachricht von büro heute war eine? handy war aus", "ma-f90"],
