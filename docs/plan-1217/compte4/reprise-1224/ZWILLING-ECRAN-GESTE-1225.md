@@ -83,15 +83,16 @@ Lot : c4/jumeau2-suite-1224 @ a4be27544a9. Clés existantes (`zwilling:folgen_vo
 |---|---|---|---|---|
 | Unterkunft | une Baustelle sans lit | qui, dès quand | Unterkunft buchen, base relue, retour ; deux autres voies | JOUÉ (1440, 390) |
 | Unterkunft | zieht heute aus | qui n'a plus de lit au plan des quatre semaines, dès quand | Auszug eintragen und in <Haus> buchen ; aucun lit libre : und Aufgabe anlegen | JOUÉ avec Aufgabe et avec une maison libre (1440) |
-| Unterkunft | Haus löschen | combien de personnes perdent leur lit | la même, la phrase au-dessus des champs | phrase vue (390) ; geste pas pressé |
+| Unterkunft | Haus löschen | combien de personnes perdent leur lit | la même, la phrase au-dessus des champs | JOUÉ (1440, base relue, retour) ; phrase vue à 390 |
 | Unterkunft | Aufenthalt entfernen ; Vertrag stornieren | oui | la même | JOUÉ (1440, base relue ; Aufenthalt entfernen aussi à 390) |
-| Unterkunft | Vertrag beenden ; Bett zuweisen | oui (lots d'avant) | oui | EXISTE |
+| Unterkunft | Vertrag beenden | qui n'a plus de lit et dès quand, dans la question même (52ca41b5d68) | Beenden und in <Haus> buchen, ou und Aufgabe anlegen, retour | JOUÉ (1440, 390, base relue) |
+| Unterkunft | Bett zuweisen | rien ne se perd | — | JOUÉ (1440, base relue) |
 | Unterkunft | Auszug zurücknehmen ; Zahlungen ; Zuordnung beenden | dans la question de l'app | — | RIEN À RÉGLER : aucun lit ne se perd |
 | Unterkunft | dates « von » et « bis » ; Status « Nicht verfügbar », « Beendet » | seulement si quelqu'un perd son lit ou habite encore là | in <Haus> buchen ou Aufgabe anlegen, retour | Status et date « von » : JOUÉ (1440) |
 | Fahrt | un problème signalé | ce que chaque voie change | Platz frei machen ; Anderen Fahrer nehmen ; Freies Fahrzeug, retour | Platz frei et Anderen Fahrer : JOUÉ (1440, 390, base relue) |
 | Fahrt | beenden, Bestätigung zurücknehmen, löschen | qui n'a plus de trajet, quel jour | … und Aufgabe anlegen, retour | JOUÉ, les trois (1440, base relue) |
-| Fahrt | aussteigen ; Vorschlag ablehnen | oui | phrase seule | aussteigen : phrase vue (1440) ; l'autre : EXISTE |
-| Fahrt | Fahrer wechseln | qui il emmène ; s'il roule déjà ailleurs ce jour-là, ou n'a pas de permis | phrase seule | phrase vue (1440) |
+| Fahrt | aussteigen ; Vorschlag ablehnen | qui reste sans trajet ; au refus, qui n'a pas de permis valable (52ca41b5d68) | … und Aufgabe anlegen, retour | JOUÉ, les deux (1440, 390, base relue) |
+| Fahrt | Fahrer wechseln | qui il emmène ; s'il roule déjà ailleurs ce jour-là, ou n'a pas de permis | Fahrer wechseln und Aufgabe anlegen pour l'ancien chauffeur, retour ; si l'échange est refusé : la raison | JOUÉ (1440, 390, base relue) |
 | Fahrt | Treffpunkt, Abfahrt ; durchgeführt | dans la question de l'app | — | RIEN À RÉGLER |
 | QM | une Abweichung ouverte | ce que la Maßnahme change | Maßnahme festlegen, registre relu, retour | JOUÉ (1440, 390) |
 | QM | Maßnahme zurückziehen | il n'en reste aucune | Zurückziehen und neue Maßnahme festlegen, retour | JOUÉ (1440, 390) |
