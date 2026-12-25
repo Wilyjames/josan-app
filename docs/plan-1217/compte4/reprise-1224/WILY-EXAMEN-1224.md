@@ -812,4 +812,4 @@ Liste des connues : wily-fehler/LESER-b86efdadc80.md. Banc de test, base invent�
 
 ## 80 questions neuves de direction, tête du 53 (0aa22f1d889) · 17:41
 
-Répond juste 50 (62 %), question utile 3, à côté 25, ouvre un écran 0, rien 2. Tapées ou comme le micro : pareil (25 sur 40). Véhicules 10 sur 10, jours 7 sur 16. Causes et ratés : wily-fehler/FRAGEN-LEITUNG-1-0aa22f1d889.md.
+Répond juste 52 (65 %, les deux refus sur la G25 comptés justes), question utile 3, à côté 23, ouvre un écran 0, rien 2. Tapées ou comme le micro : pareil (26 sur 40). Véhicules 10 sur 10, jours 7 sur 16. Causes et ratés : wily-fehler/FRAGEN-LEITUNG-1-0aa22f1d889.md.
