@@ -76,3 +76,10 @@ MANQUE : la pose et la relecture en production ; la phrase avant le geste dans l
 
 ### Concept 1 n° 3 · une solution et deux alternatives (JUMEAU-2, f757fad3c4d puis a4be27544a9)
 MANQUE : la pose et la relecture en production ; la table à 390 ; « bett » : le cas montré était un faux signal (la personne avait déjà son lit), corrigé dans a1691f5d578. Fait : table lue dans la ville montée à 1440 pour les 15 profils, 42 à 48 sortes par profil. Toutes ont trois voies ou plus, sauf « kenntnis » (à lire) et « bau » (information), qui ne sont pas des problèmes. Outil : `scripts/zwilling-loest-1224/drei.mjs`.
+
+### S5, 25.12. (branche c4/wily-suite-1224 @ e952f6bb1d7 ; rien de ceci n'est en ligne)
+- **« Chaque ordre du catalogue a sa carte et s'exécute vraiment », part Mitarbeiter et Teamleiter : fait au code, MANQUE la pose en production.** Preuve : ORDRES-MA-TL-1225.md, 59 et 60 ordres exécutés et relus, 0 restant, à 390 et 1440. Le bureau est chez S2.
+- **« App du Mitarbeiter et Teamleiter, en allemand » : MANQUE** la pose et un passage en production ; la partie ordres est faite (même preuve), les réponses sont chez MA-3.
+
+### Concept 1 n° 1 · Lohn et Verwaltung (A6, 25.12.)
+**MANQUE.** Table geste par geste : LOHN-VERWALTUNG-GESTE-1225.md, images prets/a6-gesten-1225. Fait au code (c4/a6-suite-1225 @ 32e50189a2c, rien en ligne) : 28 lignes de gestes, la suite réelle avant l'appui, jouées dans l'app montée à 1440 et 390, profils Lohn et Verwaltung ; deux chiffres relus après enregistrement (Pausen, Arbeitszeitkonto). Il manque : la pose et la relecture en production ; la phrase dans la ville ouverte directement ; « Monat wieder öffnen » ; les gestes notés EXISTE ; les autres profils.

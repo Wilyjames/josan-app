@@ -116,6 +116,8 @@ Comment je regarde : l'app de production (h176, 2cb1d990d49) montée dans un vra
 | 106 | « 3 Aufgaben an Personen mit Recht geben » : la personne qui reçoit la Funktion n'a aucune cloche. L'écran Stammdaten fait pareil | `u-buero-tueren.js` | | **ouvert** : vu dans le code et à l'écran, rien changé |
 | 107 | Rechnung payée deux fois, autre montant reçu, ou annulée mais payée : la ville n'en disait rien, le contrôle n'existait que dans un écran jamais ouvert (RechnungenEcht). **Après** : maison Finanzen, « Zahlung prüfen », Aufgabe an die Verwaltung. Images l58 | app `finanzen.js`, page `stau.js` | `2d26a7b2352`, page `df6740e1a3b` | **fait, à poser**. Vu à 390 et 1440, l'appui n'a pas été joué |
 | 108 | TauschEcht et Repli22Echt, écrans sans entrée : remplacés, voir CODES-SANS-ECRAN-1225.md. Images l59, l60 | rien à changer | | **fait** |
+| 109 | Les 90 fichiers de v2 sans écran : une ligne chacun dans CODES-SANS-ECRAN-1225.md. 1 rebranché, 37 portes, 9 outils, 36 remplacés, 7 sans remplaçant complet | | | **classés** ; les 7 restent ouverts |
+| 110 | Zwilling-Steuerung › Ziele : « verloren: 37,5 Std.. », deux points. **Après** : un seul | `KettenZielBand.jsx` | `210e8cf0b20` | **fait, à poser** |
 
 ## Ce qui marche (joué à l'écran)
 - « Alles anhalten » → « Ja, alles anhalten » : les dix Bereiche passent à « steht still », dix écritures au serveur ; « Wieder starten » les remet, dix écritures. Administrator, 1440.
