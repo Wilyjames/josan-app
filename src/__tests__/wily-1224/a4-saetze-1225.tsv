@@ -202,7 +202,7 @@ fg_fahrer	fahrgemeinschaft	dat Oda fährt morjen, dä Arvid nich
 fg_fahrer	fahrgemeinschaft	fahrer tauschen: statt arvid fährt cleo die ganze woche
 fg_fahrer	fahrgemeinschaft	ich seh grad, Arvid ist als Fahrer drin, dabei sollte Enno ran
 fg_fahrer	fahrgemeinschaft	im Bus 5 übernimmt Oda das Lenkrad
-fg_fahrer	fahrgemeinschaft	joris fährt morgen statt joris
+fg_fahrer	fahrgemeinschaft	joris fährt morgen statt linus
 fg_fahrer	fahrgemeinschaft	joris und piet tauschen, also piet fährt und joris sitzt daneben, ganze nächste woche
 fg_fahrer	fahrgemeinschaft	linus übernimmt das steuer
 fg_fahrer	fahrgemeinschaft	mach ma den dario zum fahrer am freitag, ida hockt daneben
@@ -1800,3 +1800,39 @@ pj_archiv	projektmanager	öffne P-9003 wieder
 pj_archiv	projektmanager	Projekt P-9003 war doch nicht fertig, bitte wieder öffnen
 pj_archiv	projektmanager	Hol die Baustelle Testdorf wieder aus dem Archiv
 pj_archiv	projektmanager	P-9002 raus aus dem Archiv
+fg_vorschlag_nein	fahrgemeinschaft	Vorschlag vom Bus nach Hanau bitte ablehnen, Umweg zu groß
+pj_archiv	projektmanager	archivierung vom projekt P-9001 zurücknehmen
+pj_archiv	projektmanager	Projekt Übung Eins soll wieder laufen, hol es aus dem Archiv
+uk_daten	unterkunft	Mail Haus Muster: haus@beispiel.test, bitte ändern
+uk_daten	unterkunft	Pension Probe hat eine neue Handynummer, 0170 0000004
+fg_problem_auf	fahrgemeinschaft	Problem mit der Fahrt von Joris war doch nicht erledigt
+fg_problem_auf	fahrgemeinschaft	Fahrt Testdorf, das Problem besteht wieder
+fg_problem_auf	fahrgemeinschaft	Bitte das Problem mit der Fahrt nach Hanau erneut öffnen
+fg_problem_auf	fahrgemeinschaft	mach das problem mit der fahrt von linus wieder auf
+fg_problem_auf	fahrgemeinschaft	fahrt hanau problem ist wieder offen
+fg_problem_auf	fahrgemeinschaft	zu früh abgehakt, das Problem mit der Fahrt nach Testdorf wieder öffnen
+fg_problem_auf	fahrgemeinschaft	das problem mit dem kombi 2 ist nicht gelöst, wieder auf
+fg_problem	fahrgemeinschaft	Problem mit der Fahrt nach Testdorf: der Fahrer meldet sich nicht
+fg_problem	fahrgemeinschaft	melde ein Problem bei der Fahrt nach Hanau, Treffpunkt ist gesperrt
+fg_problem	fahrgemeinschaft	Fahrt von Linus hat ein Problem: keiner hat den Schlüssel
+fg_problem	fahrgemeinschaft	problem fahrt übungstal: zu wenig plätze
+fg_problem	fahrgemeinschaft	Es gibt Ärger mit der Fahrt nach Hanau: Mitfahrer war nicht am Treffpunkt
+fg_problem	fahrgemeinschaft	schreib auf, dass es bei der Fahrt nach Testdorf ein Problem gibt: Straße gesperrt
+fg_problem	fahrgemeinschaft	dat jitt e Problem met der Fahrt noh Testdorf: keiner do
+fg_problem	fahrgemeinschaft	du melden Problem Fahrt Hanau, Fahrer nicht da
+fg_problem	fahrgemeinschaft	Bitte erfassen Sie ein Problem zur Fahrt nach Testdorf: Treffpunkt falsch
+fg_problem	fahrgemeinschaft	probelm bei der fahrt nach hanau: schlüssel weg
+fg_problem	fahrgemeinschaft	bei der Fahrt von Alba gab es ein Problem: Streit wegen der Abfahrt
+fg_problem	fahrgemeinschaft	Fahrtproblem Hanau: niemand am Bahnhof
+fg_problem	fahrgemeinschaft	Problem melden für die Fahrt nach Testdorf
+auftrag_projekt_frage	projektmanager	häng den Auftrag Hanau an das Projekt Probeheim
+auftrag_projekt_frage	projektmanager	der Auftrag gehört zum Projekt Testdorf
+auftrag_projekt_frage	projektmanager	Auftrag einem Projekt zuordnen
+auftrag_projekt_frage	projektmanager	Ordne den Auftrag Testdorf dem Projekt Nordstrecke zu
+auftrag_projekt_frage	projektmanager	auftrag kunde zwei zum projekt brücke
+auftrag_projekt_frage	projektmanager	Verbinde den Auftrag Hanau mit dem Projekt Ostkreuz
+auftrag_projekt_frage	projektmanager	tu den auftrag ins projekt nordstrecke
+auftrag_projekt_frage	projektmanager	Auftrag und Projekt verknüpfen
+auftrag_projekt_frage	projektmanager	den Auftrag von Kunde Eins bitte unter das Projekt Probeheim hängen
+auftrag_projekt_frage	projektmanager	ordn den auftrag von kunde zwei dem projekt testdorf zu
+auftrag_projekt_frage	projektmanager	Der Auftrag Modellingen soll zum Projekt Brücke gehören

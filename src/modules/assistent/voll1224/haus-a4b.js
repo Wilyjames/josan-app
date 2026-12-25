@@ -32,7 +32,7 @@ async function ukDatenLesen(o) {
 
 const FGP_RE = /^(?:bitte\s+)?melde\s+ein\s+problem\s+mit\s+der\s+fahrt(?:\s+([^:]+?))?(?:\s*:\s*(.*))?$/iu;
 async function fgProblemLesen(o) {
-  const m = FGP_RE.exec(txt(o.satz)), was = ohneEnde(m[2]), bei = txt(m[1]), [ort] = orteImSatz(bei, o.welt), zeilen = bei ? [["Fahrt", bei]] : []; if (was.length < 4) return { zeilen, halt: "Was ist das Problem? Zum Beispiel: Melde ein Problem mit der Fahrt nach Hanau: Der Bus springt nicht an" };
+  const m = FGP_RE.exec(txt(o.satz)), was = ohneEnde(m[2]), bei = txt(m[1]), [ort] = orteImSatz(bei, o.welt), zeilen = bei ? [["Fahrt", bei]] : []; if (was.length < 4) return { zeilen, halt: "Was ist das Problem? Zum Beispiel: Melde ein Problem mit der Fahrt nach Hanau: Der Anhänger fehlt" };
   const text = `${bei ? `Fahrt ${ort ? bei.replace(/^nach\s+/iu, "nach ") : bei}: ` : ""}${was[0].toUpperCase()}${was.slice(1)}`; return { zeilen: [...zeilen, ["Problem", `${was[0].toUpperCase()}${was.slice(1)}`]], offen: ["Die Fahrgemeinschaft und die Einsatzleitung sehen die Meldung, bis jemand sie klärt."], schritt: { porte: "fahrtProblemMelden1225", args: { text, profil: o.kontext.drole, schreibRechte: o.kontext.schreibRechte || null }, text: "Das Problem bei der Fahrgemeinschaft melden" } };
 }
 const PJ = { auftrag: "aufgabe-zuweisen", ansichten: ["projekte"], recht: ["projekte"] }, UK = { auftrag: "aufgabe-zuweisen", ansichten: ["unterkunft"], recht: ["unterkunft"] }, FG = { ansichten: ["fahrgemeinschaft"], recht: ["fahrgemeinschaft"] };

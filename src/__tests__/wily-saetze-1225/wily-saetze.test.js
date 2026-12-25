@@ -9,7 +9,7 @@ let W; beforeAll(async () => { await laden(); W = welt(); });
 describe.each(DATEIEN)("%s", (datei) => {
   it("jeder Satz kommt an seinem Ziel an", async () => {
     const saetze = (await import(`./${datei.replace(/\.js$/u, "")}.js`)).default, falsch = [];
-    for (const [drole, satz, soll] of saetze) { const r = lauf(satz, drole, W), ziel = r.ziel || []; if (!soll.split("|").some((z) => ziel.includes(z))) falsch.push(`${drole} | ${satz} : ${soll}, kam ${ziel.join(",")} (${String(r.text).slice(0, 60)})`); }
+    for (const [drole, satz, soll] of saetze) { const r = lauf(satz, drole, W, 0, { app: true }), ziel = r.ziel || []; if (!soll.split("|").some((z) => ziel.includes(z))) falsch.push(`${drole} | ${satz} : ${soll}, kam ${ziel.join(",")} (${String(r.text).slice(0, 60)})`); }
     expect(falsch).toEqual([]);
   }, 600000);   // über tausend Sätze je Datei
 });

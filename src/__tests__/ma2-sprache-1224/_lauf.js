@@ -38,11 +38,11 @@ const wieApp = (w, kontext, jetzt) => {
     kennt: (s) => { const y = frageStellen(s, kontext, w); return !!y.erkannt && !y.refus && !y.praezisierung && ((y.frageStand && y.frageStand.id) || true); },
   };
 };
-export function lauf(satz, drole, w = welt(), tiefe = 0) {
+export function lauf(satz, drole, w = welt(), tiefe = 0, { app = false } = {}) {
   const kontext = { drole, person: { name: "Muster Büro" } }, jetzt = new Date(`${JETZT}+01:00`), iso = jetzt.toISOString(), q = satz.trim(), qB = alsBefehl(q), qs = qB || q;
   const kat = katalogOrdre(qs), k = kat ? [`kat:${kat.id}`] : [];
-  const uw = !kat && tiefe < 3 ? unterwegs(q, { welt: w, kontext, faden: [], jetzt, ...wieApp(w, kontext, jetzt) }, tiefe > 0) : null;
-  if (uw && uw.satz) return lauf(uw.satz, drole, w, tiefe + 1);
+  const uw = !kat && tiefe < 3 ? unterwegs(q, { welt: w, kontext, faden: [], jetzt, ...(app ? wieApp(w, kontext, jetzt) : {}) }, tiefe > 0) : null;
+  if (uw && uw.satz) return lauf(uw.satz, drole, w, tiefe + 1, { app });
   if (uw) return { ziel: ["unterwegs"], art: "unterwegs", text: T(uw.f) };
   const zwei = kat ? null : zwillingFragt(schriftlich(qs, woerterDerWelt(w), drole), kontext); if (zwei && zwei.q) return { ziel: ["zwilling"], art: "zwilling", text: String(zwei.q) };
   const e = frageStellen(q, kontext, w), brief = briefKopf(qs), W = { welt: w, kontext, jetzt }, wo = woerterDerWelt(w);

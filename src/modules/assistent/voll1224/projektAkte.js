@@ -32,7 +32,7 @@ async function anlegenLesen(o) {
   for (const [k, w] of [["von", "Beginn"], ["bis", "Ende"]]) if (f[k]) { const tag = tagLesen(datumZahlen(f[k]), o.jetzt); if (!tag) return { halt: `${w}: Dieser Tag ist nicht lesbar oder schon vorbei. ${bsp}`, zeilen }; felder.zeitraum = { ...(felder.zeitraum || {}), [k]: tag }; zeilen.push([w, anzeigeTag(tag)]); }
   { const zu = kundeSperreText(sdVon(o.welt), felder.kunde); if (zu) return { halt: zu, zeilen }; }   // S2 25.12 : der Kunde ist für neue Aufträge gesperrt
   const da = gibtEs(projekte, felder); if (da) return { halt: da.archiviert ? "Dieses Projekt gibt es schon, es liegt im Archiv." : "Dieses Projekt gibt es schon.", zeilen: kopfZeilen(da) };
-  return { zeilen, offen: ["Am Wochenplan ändert sich nichts. Budget und Soll trägst du im Projekt ein.", ...(schalterAn(NUR_MIT_NACHTRAG) && !darf(["nachtrag"], o.kontext) ? ["Zurücknehmen kann das nur, wer auch Nachträge bearbeiten darf."] : [])],
+  return { zeilen, offen: [`Am Wochenplan ändert sich nichts. ${felder.budget ? "Die Soll-Stunden" : "Budget und Soll"} trägst du im Projekt ein.`, ...(schalterAn(NUR_MIT_NACHTRAG) && !darf(["nachtrag"], o.kontext) ? ["Zurücknehmen kann das nur, wer auch Nachträge bearbeiten darf."] : [])],
     schritt: { porte: AKTE_TUER.ANLEGEN, args: { felder, profil: o.kontext.drole, schreibRechte: (sdVon(o.welt) || {}).schreibrechte || null }, text: "Das Projekt anlegen" } };
 }
 /** Le même numéro, ou le même nom chez le même Kunde : c'est lui. */
