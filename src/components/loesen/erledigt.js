@@ -6,8 +6,8 @@ const DA = new Map(), GEDRUECKT = new Set(), LAEUFT = new Set(), HOERER = new Se
 export const schluessel = (ursache, dinge, wer) => [berlinTag(wer.jetzt || new Date()), wer.id || wer.name || "", wer.drole || "", ursache, dinge.map((d) => d.id).sort().join("|")].join("¦");
 export const erledigtLesen = (k) => DA.get(k) || null;
 export function erledigtLegen(k, x) { if (x) DA.set(k, x); else DA.delete(k); for (const f of [...HOERER]) f(); }
-export const erledigtAbonnieren = (f) => { HOERER.add(f); return () => HOERER.delete(f); };
-wiederAbonnieren(() => { for (const f of [...HOERER]) f(); });
+let hoert = false;   // « Wieder offen » hört erst mit, wenn hier jemand hört : beim Laden tut diese Datei nichts
+export const erledigtAbonnieren = (f) => { if (!hoert) { hoert = true; wiederAbonnieren(() => { for (const g of [...HOERER]) g(); }); } HOERER.add(f); return () => HOERER.delete(f); };
 /** An dieser Stelle läuft gerade ein Druck, auch wenn sie inzwischen neu eingehängt ist. */
 export const laeuftSetzen = (k, an) => { if (an) LAEUFT.add(k); else LAEUFT.delete(k); };
 export const laeuftHier = (k) => LAEUFT.has(k);
@@ -30,6 +30,8 @@ export async function beweisLegen(k, r, melden = () => {}) {
 export function beweisVon(k, l) { beweisWeg(k); if (l) LAUF.set(k, { l }); }
 /** Was in der Stadt für dieses Dossier gedrückt wurde, ein Eintrag je Druck : [{ ursache, dinge, stand }]. */
 export const ausDerStadt = (dossierId) => [...DA.values()].filter((x) => x && x.stadt && x.stadt.dossier === dossierId).map((x) => ({ ursache: x.stadt.ursache, dinge: x.stadt.dinge, stand: x }));
+/** Was diese Person heute irgendwo gedrückt hat (Lage, Wily, Smart, Stadt), auch nur ein Teil einer Stelle : [{ ursache, ids, stand }]. */
+export const gedrucktVon = (wer) => { const vorn = schluessel("", [], wer).split("¦").slice(0, 3).join("¦"); return [...DA].filter(([k, x]) => x && k.startsWith(`${vorn}¦`)).map(([k, stand]) => { const [ursache, ...rest] = k.slice(vorn.length + 1).split("¦"); return { ursache, ids: rest.join("¦").split("|"), stand }; }); };
 export const beweisStand = (k, b) => { const da = DA.get(k); if (da) erledigtLegen(k, { ...da, beweis: b }); };
 /** `zurueck` : die Person hat den Druck zurückgenommen. */
 export function beweisWeg(k, zurueck = false) { const x = LAUF.get(k); LAUF.delete(k); if (x && x.l) { (zurueck && x.l.zurueck ? x.l.zurueck : x.l.aus)(); } }

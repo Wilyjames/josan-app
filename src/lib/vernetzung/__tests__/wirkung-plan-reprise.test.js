@@ -101,7 +101,7 @@ describe("V6.reprise · plan.r1 · ④ avec retour depuis le 24.12. ; restent de
 });
 
 describe("V6.reprise · plan.r1 · ⑤ raisons", () => {
-  it("les plafonds de la reprise disent une raison technique ou légale ; les 38 à 4 ont un Rückgängig", () => {
+  it("les plafonds de la reprise disent une raison technique ou légale ; les 37 à 4 ont un Rückgängig", () => {
     for (const [id, r] of [...Object.entries(PLAN_REPRISE), ...Object.entries(PLAN_REPRISE_R2)]) {
       const x = g(id); expect(x, id).toBeTruthy();
       if (gesteDeckel(x) < 4) expect(x.deckelGrund, id).toBeTruthy();
@@ -111,7 +111,7 @@ describe("V6.reprise · plan.r1 · ⑤ raisons", () => {
     expect(g("pl.durchfuehrung.praesenzKontrolle.anwesenheitSetzen").deckelGrund).toBe(GRUENDE.VOR_ORT);
     expect(g("pl.app.zwilling.planAnAlleSenden").deckelGrund).toBe(GRUENDE.FENSTER_VERSAND);
     const vier = PLAN_GESTEN.filter((x) => gesteDeckel(x, {}) === 4);
-    expect(vier.length).toBe(38); expect(vier.every((x) => typeof x.rueckgaengig === "function")).toBe(true);
+    expect(vier.length).toBe(37); expect(vier.every((x) => typeof x.rueckgaengig === "function")).toBe(true);
   });
 });
 

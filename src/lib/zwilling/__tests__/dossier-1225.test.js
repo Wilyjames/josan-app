@@ -2,6 +2,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { BEWEIS_STAND, DOSSIER_MAX_DINGE, dossierBeweis, dossierGewaehlt, dossierId, dossierLoesen, dossierOeffnen, dossierPruefen, dossierRein, dossierStand, dossierWahl, dossierZurueck } from "../dossier1225.js";
 import { DOSSIER_FACH, dossierAbonnieren, dossierDarf, dossierLesen, dossierMerken } from "../dossierSpeicher1225.js";
+import { dossierPutzen } from "../dossierPutzen1225.js";
 import { URSACHEN } from "../loesen/vertrag.js";
 import { knoepfeFuer } from "../loesen/register.js";
 
@@ -58,10 +59,19 @@ describe("das Dossier in der Hand", () => {
     let n = 0; const aus = dossierAbonnieren(() => { n += 1; }), d = dossierMerken(P(), EL); expect(dossierLesen(EL)).toEqual(d); expect([...FACH.keys()]).toEqual([DOSSIER_FACH]); expect(n).toBe(1); dossierMerken(null, EL); expect(dossierLesen(EL)).toBe(null); expect(FACH.size).toBe(0); expect(n).toBe(2); aus(); dossierMerken(P(), EL); expect(n).toBe(2);
   });
   it("die Stadt hat gewählt (dieselbe Ablage) : die App liest ihre Wahl", () => { dossierMerken(P(), EL); const s = JSON.parse(FACH.get(DOSSIER_FACH)); s.d = dossierWahl(s.d, { nur: [B] }); FACH.set(DOSSIER_FACH, JSON.stringify(s)); expect(dossierGewaehlt(dossierLesen(EL)).map((x) => x.id)).toEqual([B]); });
-  it("anderes Profil : nur mit dem Recht ; andere Person, abgemeldet, kaputt : nichts", () => {
+  it("anderes Profil (auch mit dem Recht : seine Knöpfe sind andere), andere Person, abgemeldet, kaputt : nichts", () => {
     const lohn = { art: "lohn", dinge: ["lohnperson:m1"] }; expect(dossierMerken(lohn, { drole: "lohn", id: "k2" })).not.toBe(null); expect(dossierLesen({ drole: "fuhrpark", id: "k2" })).toBe(null); expect(FACH.size).toBe(0); expect(dossierMerken(lohn, EL)).toBe(null); expect(FACH.size).toBe(0);
-    dossierMerken(P(), EL); expect(dossierLesen({ drole: "chefin", id: "k1" })).not.toBe(null); expect(dossierLesen(null)).toBe(null); expect(dossierLesen({ drole: "einsatzleiter", id: "k9" })).toBe(null); expect(FACH.size).toBe(0); FACH.set(DOSSIER_FACH, "{kaputt"); expect(dossierLesen(EL)).toBe(null);
+    dossierMerken(P(), EL); expect(dossierLesen({ drole: "chefin", id: "k1" })).toBe(null); expect(FACH.size).toBe(0); dossierMerken(P(), EL); expect(dossierLesen(EL)).not.toBe(null); expect(dossierLesen(null)).toBe(null); expect(dossierLesen({ drole: "einsatzleiter", id: "k9" })).toBe(null); expect(FACH.size).toBe(0); FACH.set(DOSSIER_FACH, "{kaputt"); expect(dossierLesen(EL)).toBe(null);
     for (const [d, w] of [["lohn", "einsatzleiter"], ["lohn", "teamleiter"], ["defizit", "fuhrpark"], ["nachweis", "material"]]) expect([d, w, dossierDarf(dossierOeffnen({ art: d, dinge: ["x:1"] }), { drole: w })]).toEqual([d, w, false]);
   });
   it("Ablage voll : diese Seite behält es, und die Stadt liest kein altes", () => { dossierMerken(P(), EL); voll = true; const d = dossierMerken(P({ titel: "neu" }), EL); expect(dossierLesen(EL)).toEqual(d); expect(FACH.size).toBe(0); });
+});
+
+describe("ein anderes Profil, eine andere Person am selben Gerät", () => {
+  const fach = new Map(); beforeEach(() => { fach.clear(); vi.stubGlobal("sessionStorage", { getItem: (k) => fach.get(k) ?? null, setItem: (k, v) => fach.set(k, String(v)), removeItem: (k) => fach.delete(k) }); });
+  it("beim Anmelden geputzt, ohne dass jemand Smart öffnet : ohne Recht oder eine andere Person ist es weg ; dieselbe mit Recht behält es ; die Adresse steht nie darin", async () => {
+    const A1 = { drole: "chefin", email: "a@example.org" }, legen = () => dossierMerken(P(), A1); legen(); expect(fach.has(DOSSIER_FACH)).toBe(true); expect(fach.get(DOSSIER_FACH)).not.toContain("example");
+    expect(await dossierPutzen({ drole: "chefin", email: "A@example.org " })).toBe(false); expect(fach.has(DOSSIER_FACH)).toBe(true); expect(await dossierPutzen(null)).toBe(false); expect(fach.has(DOSSIER_FACH)).toBe(true);
+    expect(await dossierPutzen({ drole: "kraftstoff", email: "a@example.org" })).toBe(true); expect(fach.size).toBe(0); legen(); expect(await dossierPutzen({ drole: "chefin", email: "b@example.org" })).toBe(true); expect(fach.size).toBe(0); expect(await dossierPutzen(A1)).toBe(false);
+  });
 });

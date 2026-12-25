@@ -60,6 +60,12 @@ const ZYKLEN_BEKANNT = {
   "src/modules/planspielFassung/direkt/hilfe/luecke.js|src/modules/planspielFassung/direkt/hilfe/orte.js|src/modules/planspielFassung/direkt/lauf.js": "compte 4 (planspielFassung/direkt)",
   // 24.12 (train 38) : la liste des Unbestätigte demande qui ne vient plus, et « qui ne vient plus » demande la fin de la Schicht ; deux fonctions, appelées à l'exécution (« laden » vide, mesuré par A1).
   "src/modules/abwesenheit/trittAn1224.js|src/modules/bestaetigung/logic.js": "compte 4 (abwesenheit ↔ bestaetigung)",
+  // 25.12 (LOTS-RESTES) : cinq anneaux atteints depuis les scènes par des import() à la demande ; mesuré un par un : « laden » vide, rien n'est appelé au chargement.
+  "src/legacy/App.jsx|src/modules/dateien/SpeicherView.jsx|src/modules/ma/MaPlan.jsx|src/modules/mitteilungen/MsgsView.jsx|src/modules/stammdaten/StammdatenSchirm.jsx": "compte 4 (App ↔ quatre écrans sortis d'App.jsx, qui lui reprennent des aides)",
+  "src/lib/assistent/wissen/fragen/index.js|src/lib/assistent/wissen/fragen/leser/index.js|src/lib/assistent/wissen/fragen/leser/smart.js": "compte 4 (Wily, lecteurs des questions)",
+  "src/lib/assistent/wissen/fragen/leser/dinge1224.js|src/lib/assistent/wissen/fragen/leser/geld1224.js|src/lib/assistent/wissen/fragen/leser/mehrGeld.js": "compte 4 (Wily, lecteurs des questions)",
+  "src/modules/assistent/voll1224/kartenWache.js|src/modules/assistent/voll1224/planFrei.js": "compte 4 (Wily)",
+  "src/modules/projekte/components/LvLosePanel.jsx|src/modules/projekte/components/NachtragModellPanel.jsx": "compte 1 (projekte)",
 };
 const VERNETZUNG = "src/lib/vernetzung/";   // zone compte 1 : un cycle entièrement dans lib/vernetzung est nommé par son dossier
 const TAGESBERICHT = "src/modules/tagesbericht/";
@@ -76,7 +82,7 @@ describe("C2-GARDE-CYCLES · ① paquet de chaque scène : aucun init appelé av
   const funde = {};
   for (const [szene, dateien] of Object.entries(SZENEN)) {
     it(`scène ${szene}`, async () => {
-      const skript = await buendeln(buehne(dateien));
+      const skript = await buendeln(buehne(dateien), { einStueck: true });
       expect(skript.startsWith("window.__buendelFehler"), `${szene} : assemblage`).toBe(false);
       const r = ladeReihenfolge(skript);
       funde[szene] = r.treffer;
@@ -90,7 +96,7 @@ describe("C2-GARDE-CYCLES · ① paquet de chaque scène : aucun init appelé av
     // (verlauf → vernetzung → … → kraftstoff/repository → plausibilitaet). Le compte 1 a coupé la 2e (b19a244ce1) ; le patch 01 coupait la 1re.
     const stat = /^import\s*\{[^}]*\bfix403Tor\b[^}]*\}\s*from\s*["'][./]*lib\/fix403\.js["']/m.test(readFileSync(join(WURZEL, "src/data/repositories/stammdatenTabellen.js"), "utf8"))
       && /from\s*["']\.\/verlauf\.js["']/.test(readFileSync(join(WURZEL, "src/lib/fix403.js"), "utf8"));
-    const r = funde.lage || ladeReihenfolge(await buendeln(buehne(SZENEN.lage))).treffer;
+    const r = funde.lage || ladeReihenfolge(await buendeln(buehne(SZENEN.lage), { einStueck: true })).treffer;
     const k = r.find((t) => t.aufruf === "init_plausibilitaet" && t.ziel === "init_logic$17");
     if (stat) {
       expect(k, "le cas d'origine doit être retrouvé").toBeTruthy();
@@ -116,6 +122,11 @@ describe("C2-GARDE-CYCLES · ② graphe statique : cycles, portes, appels au cha
 
 // Nombre de portes relevé le 19.12 sur pose n c66236039a (+ cette garde) : identique sur reprise/c2-sens-essai-n-1219 @16a26fc6fb.
 const PORTES = {
+  "src/legacy/App.jsx|src/modules/dateien/SpeicherView.jsx|src/modules/ma/MaPlan.jsx|src/modules/mitteilungen/MsgsView.jsx|src/modules/stammdaten/StammdatenSchirm.jsx": 1,
+  "src/lib/assistent/wissen/fragen/index.js|src/lib/assistent/wissen/fragen/leser/index.js|src/lib/assistent/wissen/fragen/leser/smart.js": 1,
+  "src/lib/assistent/wissen/fragen/leser/dinge1224.js|src/lib/assistent/wissen/fragen/leser/geld1224.js|src/lib/assistent/wissen/fragen/leser/mehrGeld.js": 3,
+  "src/modules/assistent/voll1224/kartenWache.js|src/modules/assistent/voll1224/planFrei.js": 2,
+  "src/modules/projekte/components/LvLosePanel.jsx|src/modules/projekte/components/NachtragModellPanel.jsx": 1,
   "src/data/backendFlag.js|src/data/vorLesenKarte1223.js|src/lib/frische.js|src/lib/storage.js|src/lib/vorLesen1223.js|src/modules/planspielFassung/direkt/leseFenster.js": 4,   // 23.12 (h98) : la lecture groupée du départ
   "src/lib/planungsAssistent.js|src/modules/einsatzsteuerung/logic.js": 2,
   "src/modules/abwesenheit/logic.js|src/modules/antraege/logic.js|src/modules/verwaltung/logic.js": 3,
@@ -124,7 +135,7 @@ const PORTES = {
   // 3e porte (h80, 8da3dd2eca3 « Planspiel eingestellt paquet 4 », clé planspiel:ablaeufe_takt_1221 AUS) : leserRpc.js → laufTakt1221.js
   // ⇢ lauf.js / ausfuehren.js, par import() DYNAMIQUE dans LADEN(), appelé seulement clé AN — jamais au chargement ; « laden » reste [].
   "src/lib/vernetzung/*": 3,
-  "src/modules/abwesenheit/components/GespraechTermin2Dialog.jsx|src/modules/abwesenheit/components/GespraechTerminDialog.jsx|src/modules/abwesenheit/gespraechTermin.js|src/modules/abwesenheit/gespraechTerminFrage.js": 1,
+  "src/modules/abwesenheit/components/GespraechTermin2Dialog.jsx|src/modules/abwesenheit/components/GespraechTerminDialog.jsx|src/modules/abwesenheit/gespraechTermin.js|src/modules/abwesenheit/gespraechTerminFrage.js": 2,   // 25.12 : une 2e porte, un écran de plus ouvre le même dialogue ; « laden » vide
   "src/modules/dispoteam/logic.js|src/modules/dispoteam/modern.js": 2,
   // 23.12 (h98) : l'anneau du tagesbericht est rompu ; s'il revient, la garde est rouge
   "src/modules/v2/anschluss/juges/abdeckung.js|src/modules/v2/anschluss/juges/richter.js": 1,

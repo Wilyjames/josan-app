@@ -42,6 +42,12 @@ function ganz(rechts, links, { welt, jetzt, kontext, vorher }) {
   if (KOPF_FRAGE.test(r) || /\?$/u.test(r)) { if (/\bfür\s+(?:sie|ihn|ihr)\b/iu.test(r) && name) return `Wer kann ${w.am || ""} für ${name} einspringen?`.replace(/\s+/gu, " "); const v = werteImSatz(r, { welt, jetzt }); if (!v.wer && !v.ort && !v.wagen && !v.auftrag && !v.projekt && !v.haus) r = `${r.replace(/\?$/u, "")}${w.auftrag ? ` für ${w.auftrag}` : w.wagen ? ` für ${w.wagen}` : w.projekt ? ` für ${w.projekt}` : w.ort ? ` in ${w.ort}` : name ? ` von ${name}` : ""}?`; }
   return gross(r);
 }
+/** S1 25.12 : « … gibts da Reklamationen und wie viele », « wann war die letzte Kontrolle und wie ist sie ausgegangen » : eine Frage mit ihrem Nachsatz. Allein versteht den niemand ; der Leser beantwortet beides zusammen. */
+const NACHSATZ = /(?:^|\s)(?:sie|er|es|ihn|ihm|ihr|davon|dafür|dazu|darin|dabei|daran)(?!\p{L})|(?:^|\s)(?:der|die|das)\s+(?:am|im|je|pro|noch|schon|denn|da)(?!\p{L})|^(?:is|ist|sind|war|waren|hat|haben|passt|stimmt)\s+(?:der|die|das|dat|des|se)(?!\p{L})(?!\s+(?!all|im|am|schon)\p{L}{4,})/iu, FRAGT_LINKS = /(?:^|[\s,])(?:gibts|gabs|gibt|hat|wurden?|wat|was|wer|wo|wann|wie|warum|welche[rsnm]?)(?!\p{L})/iu;
+const nachsatz = (links, rechts) => FRAGT_LINKS.test(links) && !KOPF_TUN.test(links) && (rechts.split(" ").length < 4 || NACHSATZ.test(rechts));
+/** « sollstunden … auf 1200 und schreib dazu … » : die Bemerkung gehört zum Auftrag davor. « pack Enno und Cleo … » : zwei Namen, ein Auftrag. */
+const NOTIZ = /^(?:bitte\s+)?(?:schreib|notier|vermerk)\p{L}*\s+(?:es\s+|das\s+)?(?:dazu|dabei|drunter|daneben)(?!\p{L})/iu;
+const zweiNamen = (links, rechts, leute) => { const kennt = (x) => !!x && genannte(x, leute).length === 1; return kennt(links.split(" ").at(-1)) && kennt(rechts.split(" ")[0]); };
 /** Eine Bitte, für sich : ein Auftrag, den jemand liest, oder eine Frage. */
 const bitte = (s, z) => KOPF_TUN.test(s) || KOPF_FRAGE.test(s) || !!tafelSatz(s, z) || istAenderungsauftrag(s, true) || !!(z.ordre && z.ordre(s)) || !!(z.kennt && z.kennt(s));
 /** Die Bitten eines Satzes : [{ satz, zeigt }, …] ; `null` : es ist eine einzige. */
@@ -49,7 +55,7 @@ export function zweiBitten(roh, o = {}) {
   const q = txt(roh), drole = o.kontext && o.kontext.drole; if (!q || q.length > 400 || q.startsWith("⇢") || /["„“]/u.test(q)) return null; const punkt = q.search(/:\s/u);
   for (const m of q.matchAll(SCHNITT)) {
     if (punkt >= 0 && m.index > punkt) return null; const links = txt(q.slice(0, m.index)), rechts = txt(q.slice(m.index + m[0].length)); if (links.split(" ").length < 2 || rechts.split(" ").length < 2) continue;
-    const mitUnd = new RegExp(UND, "iu").test(m[0]), frage = KOPF_FRAGE.test(rechts), tun = KOPF_TUN.test(rechts); if (GRUND.test(rechts) || (!mitUnd && frage)) continue; const linksFrage = KOPF_FRAGE.test(links) || /\?$/u.test(links);
+    const mitUnd = new RegExp(UND, "iu").test(m[0]), frage = KOPF_FRAGE.test(rechts), tun = KOPF_TUN.test(rechts); if (GRUND.test(rechts) || (!mitUnd && frage) || (frage && nachsatz(links, rechts)) || NOTIZ.test(rechts) || zweiNamen(links, rechts, maVon(o.welt))) continue; const linksFrage = KOPF_FRAGE.test(links) || /\?$/u.test(links);
     if (RUECK.test(rechts) || (/^alle\s+soll/iu.test(rechts) && !(o.ordre && o.ordre(rechts))) || (DING_LINKS.test(links) && HAENGT.test(rechts) && !BRIEF.test(rechts)) || /[,\s](?:nein|noi|nee|ne|nö|na)$/iu.test(links) || /^sagen\s+wir\b|^\p{L}+\s+ich\b|\bdafür\b/iu.test(rechts) || (NIE.test(rechts) && !BRIEF.test(rechts) && !frage)) continue;
     if (linksFrage && (/^(?:bitte\s+)?(?:gib|jib|zeig|sag)\p{L}*\s/iu.test(rechts) || /^\p{L}+t\s/iu.test(rechts) && !frage || (frage && (rechts.split(" ").length < (/\b(?:dort|da)\b/iu.test(rechts) ? 3 : 4) || /^(?:hat|haben|kann|können|ist|sind)\s+(?:noch|kein\p{L}*|schon|der|nicht|samstag|\p{L}+tag)(?!\p{L})/iu.test(rechts) || rechts.split(" ")[0].toLowerCase() === links.split(" ")[0].toLowerCase() || /^welche\s+\p{L}+\s+steht/iu.test(rechts))))) continue;
     if (frage && !linksFrage && /\bdass?\b|\bersatz\b/iu.test(links)) continue; if (/\bersatz\b/iu.test(links) && /^frag/iu.test(rechts)) return null;

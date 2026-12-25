@@ -49,9 +49,10 @@ async function seiteFassen(page) {
   page.route = async (...a) => { await route(...a); await weg(ADRESSE, liefern); await route(ADRESSE, liefern); };
   leise(page);
   const laufen = (code) => page.evaluate(async (c) => { const u = URL.createObjectURL(new Blob([c], { type: "text/javascript" })); try { await (0, eval)(`import(${JSON.stringify(u)})`); } catch (e) { reportError(e); } finally { URL.revokeObjectURL(u); } }, code);
-  const inhalt = page.setContent.bind(page), marke = page.addScriptTag.bind(page), TEIL = /<script>(\/\*banc-teile\*\/[\s\S]*?)<\/script>/g;
-  page.setContent = async (html, ...r) => { const codes = [], x = await inhalt(String(html).replace(TEIL, (_, c) => { codes.push(c); return ""; }), ...r); for (const c of codes) await laufen(c); return x; };
-  page.addScriptTag = async (o = {}) => (String(o.content || "").startsWith(MARKE) ? void (await laufen(o.content)) : marke(o));
+  const inhalt = page.setContent.bind(page), marke = page.addScriptTag.bind(page), TEIL = /<script>((?:(?!<\/script>)[\s\S])*?\/\*banc-teile\*\/[\s\S]*?)<\/script>/g;
+  const spielen = async (text) => { const i = text.indexOf(MARKE); if (i > 0) await marke({ content: text.slice(0, i) }); await laufen(text.slice(i)); };   // ce que le banc écrit devant (window.__param = …) tourne d'abord, comme hier
+  page.setContent = async (html, ...r) => { const codes = [], x = await inhalt(String(html).replace(TEIL, (_, c) => { codes.push(c); return ""; }), ...r); for (const c of codes) await spielen(c); return x; };
+  page.addScriptTag = async (o = {}) => (String(o.content || "").includes(MARKE) ? void (await spielen(o.content)) : marke(o));
   return page;
 }
 /** Un morceau n'est pas une requête de l'écran : les bancs qui comptent le réseau ne le voient pas. */
