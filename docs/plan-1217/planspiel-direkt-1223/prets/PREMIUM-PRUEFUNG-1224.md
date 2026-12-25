@@ -144,6 +144,10 @@ Regardé en images dans l'app montée, données inventées. Images : captures/pr
 | Dossier du Mitarbeiter dans « Heute » : appuyer, preuve, « Rückgängig » | MA-TELEFON, c4/ma-knoepfe-1224 | **OUI**, 360 et 390 | pas de retour après l'appui, « Ich komme?: Zugesagt » : refait par moi | clé zwilling:dossier_1225, à poser |
 | Dossier de la Teamleitung : Wily, Lage, ville, retour | MA-TELEFON, c4/ma-knoepfe-1224 | **OUI**, 360 et 390 | « kein Vorschlag offen » avec du travail en attente, retour de la ville en bas de page, bouton au milieu : refait par moi | clé zwilling:dossier_1225, à poser |
 | Ville sans réseau (l45), listes et Lohn (l46), Rückgängig (l47), dossier (l48), Wily dans un dossier (l49) | JUMEAU-3, 22f68b1823f | **OUI**, 390 et 360 sombre | une ligne dépasse sous « Nächster Raum » ; « Verantwortlich: Alle Signale » ; « Beginn nicht eingetragen » à côté de 06:00 ; titre « Fall » seul | dit à JUMEAU-3 |
+| Mein digitaler Zwilling, la liste | MA-TELEFON, c227e13ec9c | **OUI**, 390, 360 sombre et 360 à 130 % | bouton une fois dessous, une fois à droite : refait par moi | sans clé |
+| App du Mitarbeiter : Anträge, Deine Lage, Profil | MA-TELEFON, c227e13ec9c | **OUI**, 390 et 360 sombre | porte « Anträge » absente : refait par moi | sans clé |
+| Ville : Smart, preuve et Rückgängig, Lohn-Prüfassistent, bâtiment | page du stand 48 | **OUI**, 390 et 360 | la bulle « Rundgang » couvre des noms | dit à JUMEAU-3 |
+| Leistungsnachweise (l50), Eintragen (l51), Zurückgeben (l53), Rückgängig bleibt (l56) | JUMEAU-3 | **pas encore**, 390 sombre | première ligne du résultat coupée ; bouton principal coupé par la barre du bas | dit à JUMEAU-3 |
 <!-- /Telefon -->
 
 <!-- Büro -->
