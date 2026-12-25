@@ -18,7 +18,7 @@ import { heuteIso } from "../../lib/dates.js";
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { notificationsRepository } from "../notifications/repository.js";
-import { UNTERKUNFT_KEY, UNTERKUNFT_BELEGUNG_EMPFAENGER } from "./repository.js"; import { raeumeBettDoppelt } from "./bettGlocke.js"; import { datumDe } from "./logic.js"; import { imHintergrund, nachUnterwegs } from "./glockenReihe.js";   // NUIT 21.11 (n°212) : la file des cloches du module
+import { UNTERKUNFT_KEY, UNTERKUNFT_BELEGUNG_EMPFAENGER } from "./repository.js"; import { raeumeBettDoppelt } from "./bettGlocke.js"; import { datumDe, ukName } from "./logic.js"; import { imHintergrund, nachUnterwegs } from "./glockenReihe.js";   // NUIT 21.11 (n°212) : la file des cloches du module
 
 /** Ce séjour peut-il être retiré (et non clôturé) ? */
 export const aufenthaltKuenftig = (b, heute = heuteIso()) =>
@@ -43,7 +43,7 @@ const _roh = {
       try {
         imHintergrund(() => notificationsRepository.sende({ id: `uk-belegt:${b.maId}:${b.id}`, an: "ma:" + b.maId,
           typ: "unterkunft_zugewiesen", prioritaet: "wichtig", titel: "Aufenthalt entfernt",
-          text: `${u.name} — ${datumDe(b.von)} → ${b.bis ? datumDe(b.bis) : "offen"} entfällt.`, ziel: { view: "unterkunft" } }), "[unterkunft] aufenthalt entfernt");   // NUIT 21.11 (n°212) : le geste n'attend pas sa cloche
+          text: `${ukName(u)} — ${datumDe(b.von)} → ${b.bis ? datumDe(b.bis) : "offen"} entfällt.`, ziel: { view: "unterkunft" } }), "[unterkunft] aufenthalt entfernt");   // NUIT 21.11 (n°212) : le geste n'attend pas sa cloche
       } catch (e) { console.warn("[unterkunft] aufenthalt entfernt", e); }
     }
     // MOD-1111 (n°359, n°315) : le geste qui RETIRE l'occupation retire ses cloches — « ohne Konto », « Bett doppelt », « zwei Häuser ».

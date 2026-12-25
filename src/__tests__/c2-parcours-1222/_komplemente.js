@@ -1183,6 +1183,10 @@ export const WILY_1224 = Object.freeze({ "src/legacy/App.jsx": Object.freeze([
   Object.freeze(['titel={tt("Wily denkt mit")} zahl={josanBeifahrer&&', 'titel={tt("Josan denkt mit")} zahl={josanBeifahrer&&']),
   Object.freeze(['titel={tt("Wily denkt mit")} zahl={josanBandZahl}', 'titel={tt("Josan denkt mit")} zahl={josanBandZahl}']),
   Object.freeze(['titel={tt("Frage an Wily")}', 'titel={tt("Frage an Josan")}']),
+  // Z3 (25.12, essai avant la pose --tief) : une fiche sans nom ne s'écrit plus « undefined »
+  Object.freeze(['${m.name||tt("eine Person ohne Namen")} Geburtstag', '${m.name} Geburtstag']),
+  Object.freeze(['.map(q=>q.name?q:{...q,name:tt("ohne Bezeichnung")}).forEach(qq=>', '.forEach(qq=>']),
+  Object.freeze(['„${z.kat||tt("ohne Art")}', '„${z.kat}']),
 ]), "src/modules/assistent/components/AssistentFrageSpaet.jsx": Object.freeze([
   Object.freeze(['htmlFor="assistent-eingabe">{tt("Frage an Wily")}', 'htmlFor="assistent-eingabe">{tt("Frage an Josan")}']),
   Object.freeze(['aria-label={tt("Frage an Wily")}', 'aria-label={tt("Frage an Josan")}']),

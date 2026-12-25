@@ -6305,7 +6305,7 @@ function Cockpit({data,antraege,antraegeSicht,msgs,goto,qualis,drole,waState,fin
   // 13.10.2026 (annexe n°101, paire 10) — les jours restants se comptent en
   // jours de Berlin : à l'OUEST de Greenwich, la soustraction en millisecondes
   // perdait un jour. Une échéance illisible rend `null` et ne crie pas.
-  (Array.isArray(qualis)?qualis:[]).forEach(qq=>{if(!qq.ablauf)return;const dl=berlinTageDiff(today0(),qq.ablauf);
+  (Array.isArray(qualis)?qualis:[]).map(q=>q.name?q:{...q,name:tt("ohne Bezeichnung")}).forEach(qq=>{if(!qq.ablauf)return;const dl=berlinTageDiff(today0(),qq.ablauf);
     if(dl!=null&&dl<30){const nm=data.stammdaten.mitarbeiter.find(m=>m.id===qq.maId)?.name||"?";
       warns.push({t:dl<0?`Nachweis ABGELAUFEN: ${qq.name} — ${nm}`:`Nachweis läuft in ${dl} ${dl===1?"Tag":"Tagen"} ab: ${qq.name} — ${nm}`,c:dl<0?C.red:C.amber,ziel:{view:qq.ausDokument&&ansichtenVon(drole).includes("dokumente")?"dokumente":"stamm"}});}});   /* C2-ROLLEN16 23.12. : wer die Dokumente nicht öffnen darf (Einsatzleitung), kommt zur Person in den Stammdaten */
   msgs.filter(m=>m.from==="ma"&&!m.rd&&msgTopic(m)==="problem").forEach(m=>
@@ -6325,7 +6325,7 @@ function Cockpit({data,antraege,antraegeSicht,msgs,goto,qualis,drole,waState,fin
     const b=new Date(m.geburtstag);return !isNaN(b)&&b.getDate()===now.getDate()&&b.getMonth()===now.getMonth();});
   const istOffen=Object.entries(ist||{}).filter(([,r])=>r&&r.st==="offen");const istPlan=istOffen.length?allEinsaetze(data):[],istTeil=istTeilen(istOffen,(id)=>istPlan.find(x=>x.id===id));
   bdays.forEach(m=>{const age=now.getFullYear()-new Date(m.geburtstag).getFullYear();
-    warns.unshift({t:`🎂 Heute hat ${m.name} Geburtstag (${age}) — die App gratuliert automatisch in seiner Sprache.`,c:"#C29A4B"});});
+    warns.unshift({t:`🎂 Heute hat ${m.name||tt("eine Person ohne Namen")} Geburtstag (${age}) — die App gratuliert automatisch in seiner Sprache.`,c:"#C29A4B"});});
   const seen=new Set();const uw=warnungenBuendeln(warns.filter(w=>!seen.has(w.t)&&seen.add(w.t)),{t:tt,rot:C.red});
   // ============================================================
   //  04.09.2026, règle (2) de Proprietaire — C-1. « Vérifier toutes les tuiles :
@@ -17207,7 +17207,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
       const m0=SV&&SV.marge!=null?SV.marge/100:null;
       if(m1!=null&&m0!=null&&(m0-m1)>0.05)out.push({c:C.red,t:`Marge ${Math.round(m1*100)} % — ${Math.round((m0-m1)*100)} Pkt. unter Vormonat.`});}
     KM.zeilen.forEach(z=>{const istA=ausGedeckt.filter(a=>a.typ===z.kat&&(!z.funktion||a.funktion===z.funktion)).reduce((s,a)=>s+a.eff,0);
-      if(z.soll>0&&istA>z.soll*1.2)out.push({c:C.amber,t:`Pauschale „${z.kat}${z.funktion?" · "+z.funktion:""}“ zu niedrig: Ist ${euro(istA)} vs. eingerechnet ${euro(z.soll)} (${label}).`});});
+      if(z.soll>0&&istA>z.soll*1.2)out.push({c:C.amber,t:`Pauschale „${z.kat||tt("ohne Art")}${z.funktion?" · "+z.funktion:""}“ zu niedrig: Ist ${euro(istA)} vs. eingerechnet ${euro(z.soll)} (${label}).`});});
     return out;},[proMonat,selM,G,KM,ausGedeckt,mode,SE,SV]);
   // CRUD & Daten
   // n°7 (27.10.2026, « Saisie aux Abteilungen ») : plus de saisie de dépense ici — Personal › Kosten, PSA & Kleidung, Fuhrpark › Kosten et « Eigene Kosten » de la Statistik la prennent.
