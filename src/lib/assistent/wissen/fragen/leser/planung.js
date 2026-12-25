@@ -195,6 +195,10 @@ export const PLANUNG = {
         return satz(`${x.f.person} hat im Zeitraum ${z.wort} ${n ? zahlWort(n, "Nacht", "Nächte") : "keine Nacht"} im Plan${bewegung(d, n, alt)}.`, l.map((e) => ({ text: `${tagWort(e.iso)}: ${uhr(e)}, ${e.baustelle}`, ziel: PLAN })), { ziel: PLAN });
       }
       const je = new Map(); for (const e of nacht) { if (!je.has(e.name)) je.set(e.name, new Set()); je.get(e.name).add(e.iso); }
+      if (/hintereinander|nacheinander|am stück|in folge/iu.test(txt(x.f.roh || x.f.text))) {   // « Ist jemand zwei Nächte hintereinander dran? »
+        const kette = (t) => [...t].sort().reduce((r, iso) => { const k = r.length && plusTage(r.at(-1).at(-1), 1) === iso ? r.at(-1) : null; if (k) k.push(iso); else r.push([iso]); return r; }, []).sort((a, b) => b.length - a.length)[0], R = [...je].map(([n, t]) => ({ n, k: kette(t) })).filter((p) => p.k.length > 1).sort((a, b) => b.k.length - a.k.length || a.n.localeCompare(b.n));
+        return satz(R.length ? `${z.wort}: ${zahlWort(R.length, "Person hat", "Personen haben")} mehrere Nächte hintereinander. Am längsten ${R[0].n}, ${zahlWort(R[0].k.length, "Nacht", "Nächte")}.` : `${z.wort}: Niemand hat zwei Nächte hintereinander.`, R.map((p) => ({ text: `${p.n}: ${zahlWort(p.k.length, "Nacht", "Nächte")}, ${datum(p.k[0])} bis ${datum(p.k.at(-1))}`, ziel: PLAN })), { ziel: PLAN, max: 20 });
+      }
       const l = [...je].map(([name, t]) => [name, t.size]).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
       return satz(l.length && !/\b(?:wie ?viele?|anzahl)\b/i.test(txt(x.f.roh)) ? `${x.f.baustelle ? `${x.f.baustelle}, ` : ""}${z.wort}: ${zahlWort(l.length, "Person hat", "Personen haben")} Nächte im Plan.` : l.length ? `${x.f.baustelle ? `${x.f.baustelle}, ` : ""}${z.wort}: ${zahlWort(l.reduce((s, [, n]) => s + n, 0), "Nacht", "Nächte")} im Plan, von ${zahlWort(l.length, "Person", "Personen")}.` : `${z.wort}: Keine Nacht im Plan.`, l.map(([name, n]) => ({ text: `${name}: ${zahlWort(n, "Nacht", "Nächte")}`, ziel: PLAN })), { ziel: PLAN });
     },

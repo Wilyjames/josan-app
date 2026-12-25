@@ -2,7 +2,7 @@
 // Chaque bouton de l'écran « Notation » a sa phrase : Vorfall erfassen (Stellungnahme), erledigt, löschen, Schuldfrage, Vorschlag annehmen oder ablehnen, Punkt eintragen, Punkt zurücknehmen.
 // Ici se prépare la carte ; la porte est celle de l'écran (modules/notation/repository.js) : elle juge le droit, le motif et le mois clos. Un magasin non lu : rien ne se prépare.
 import { txt, klein, nein, rufNeu, RUECKNAHME, maVon, homonym, ortGenannt } from "../handelnBueroHilfe.js"; import { personenImSatz } from "../handelnEmpfaenger.js";
-import { anzeigeTag, berlinTag } from "../../../lib/dates.js"; import { kurz, teilen, ohneEnde, enthaelt, lies } from "./projektHilfe.js";
+import { anzeigeTag, berlinTag, isoDay, dayDate } from "../../../lib/dates.js"; import { allEinsaetze } from "../../../lib/woche.js"; import { tageIm } from "./planFrei.js"; import { kurz, teilen, ohneEnde, enthaelt, lies } from "./projektHilfe.js";
 
 export const BW_TUER = Object.freeze({ NEU: "vorfallErfassen", ERLEDIGT: "vorfallErledigt", ANTWORT: "vorfallAntwort", LOESCHEN: "vorfallLoeschen", SCHULD: "schuldfrageEntscheiden", VORSCHLAG: "notenVorschlagEntscheiden", PUNKT: "notenPunktEintragen", PUNKT_WEG: "notenPunktZurueck" });
 const L = (x) => (Array.isArray(x) ? x : []), KEY = "state:notation", UNGELESEN = "Die Bewertungen sind nicht gelesen. Es wird nichts geändert.", BLEIBT = "Das lässt sich nicht zurückholen.";
@@ -26,10 +26,15 @@ async function vorfall(o, kopf, bsp, { p = null, passt = () => true, leer }) {
 }
 
 // ---- 1. un Vorfall ------------------------------------------------------------------------------------------------------
+/** Keine Baustelle gesagt, aber eine Person und ein Tag : im Plan steht, wo sie da war (S2 25.12). Zwei Orte : Wily fragt. */
+function ortAmTag(o, kopf, alle) {
+  if (alle.length !== 1) return null; const tage = tageIm(kopf, o.jetzt), tag = tage.length === 1 ? tage[0] : tage.length ? null : berlinTag(o.jetzt), data = (o.welt || {}).data; if (!tag || !data || !Array.isArray(data.weeks)) return null;
+  const l = [...new Set(allEinsaetze(data).filter((e) => { const d = dayDate(e.monday, e.tag); return d && isoDay(d) === tag && (e.maId ? txt(e.maId) === txt(alle[0].maId) : klein(e.name) === klein(alle[0].name)); }).map((e) => txt(e.baustelle)).filter(Boolean))]; return l.length === 1 ? l[0] : null;
+}
 async function neuLesenGeste(o) {
   const bsp = "Zum Beispiel: Erfasse einen Vorfall in Hanau: Warnweste nicht getragen, Max Muster"; const { kopf, text } = teilen(o.satz); const w = person(o, `${kopf} ${text}`); if (w.halt) return w; if (!(await o.lesen.bwNotation())) return { halt: UNGELESEN };
-  const ort = ortGenannt(kopf, o.welt), namen = w.alle.map((x) => x.name); let was = text; for (const n of namen) was = was.replace(new RegExp(`(?:,\\s*|\\s+(?:und|von|bei|durch)\\s+)?${n.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&")}`, "iu"), ""); was = ohneEnde(was);
-  const zeilen = [["Baustelle", ort || "fehlt"], ["Vorfall", was || "fehlt"], ["Betroffen", namen.length ? kurz(namen) : "niemand genannt"]]; if (!ort || !was) return { halt: `Wily braucht die Baustelle und was passiert ist. ${bsp}`, zeilen };
+  const ort = ortGenannt(kopf, o.welt) || ortAmTag(o, kopf, w.alle), namen = w.alle.map((x) => x.name); let was = text; for (const n of namen) was = was.replace(new RegExp(`(?:,\\s*|\\s+(?:und|von|bei|durch)\\s+)?${n.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&")}`, "iu"), ""); was = ohneEnde(was);
+  const zeilen = [["Baustelle", ort || "fehlt"], ["Vorfall", was || "fehlt"], ["Betroffen", namen.length ? kurz(namen) : "niemand genannt"]]; const am = tageIm(kopf, o.jetzt); if (am.length === 1) { zeilen.push(["Tag", anzeigeTag(am[0])]); if (was) was = `${was}, am ${anzeigeTag(am[0])}`; }   /* 25.12. : der Vorfall hat kein eigenes Feld für den Tag, er steht im Text */ if (!ort || !was) return { halt: `Wily braucht die Baustelle und was passiert ist. ${bsp}`, zeilen };
   return { zeilen, offen: [namen.length ? `${namen.length === 1 ? `${namen[0]} wird` : "Alle Genannten werden"} um eine Stellungnahme gebeten. Die Bewertung ändert sich dadurch nicht.` : "Niemand wird gefragt, solange niemand genannt ist."], schritt: schritt(BW_TUER.NEU, { baustelle: ort, betreff: was, verursacher: w.alle.map((x) => x.maId), ruf: rufNeu() }, "Den Vorfall eintragen") };
 }
 async function erledigtLesen(o) {

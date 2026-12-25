@@ -120,6 +120,7 @@
 {"id":"lohn-f27","art":"frage","titel":"Abrechnungen eines Jahres","saetze":["Zeig mir alle Abrechnungen von Max Muster dieses Jahr"],"felder":["person"],"profile":["master","chefin","lohn"],"ansicht":"lohnmonat","quelle":"Lohn-Monat (jeder Monat des Jahres)"},
 {"id":"lohn-f30","art":"frage","titel":"Lohn im Monat","saetze":["Was zahlen wir im Monat insgesamt an Lohn?"],"felder":["person","zeit"],"profile":["master","chefin","lohn"],"ansicht":"lohnmonat","quelle":"Lohn-Monat"},
 {"id":"lohn-f31","art":"frage","titel":"Stundensätze","saetze":["Welchen Stundensatz hat Max Muster?"],"felder":["person"],"profile":["master","chefin","lohn"],"ansicht":"loehne","quelle":"Stundenlöhne"},
+{"id":"lohn-f32","art":"frage","titel":"Steuerklasse","saetze":["Welche Steuerklasse hat Max Muster?"],"felder":["person","zeit"],"profile":["master","chefin","lohn","qm"],"ansicht":"loehne","quelle":"Stammdaten"},
 {"id":"ma-f1","art":"frage","titel":"Meine Schicht","saetze":["Was ist heute meine Schicht?"],"felder":["baustelle","zeit"],"profile":["mitarbeiter"],"quelle":"Mein Wochenplan"},
 {"id":"ma-f2","art":"frage","titel":"Mein Treffpunkt","saetze":["Wo ist der Treffpunkt?"],"felder":[],"profile":["mitarbeiter"],"quelle":"Mein Wochenplan und meine Fahrgemeinschaft"},
 {"id":"ma-f3","art":"frage","titel":"Was mir noch fehlt","saetze":["Was fehlt mir noch für morgen?"],"felder":["artikel"],"profile":["mitarbeiter"],"quelle":"Mein Plan, meine Fahrt, mein Fahrzeug, meine Unterkunft, meine Dokumente"},
