@@ -10,11 +10,11 @@ import { ohneEndpunkt } from "../handelnBueroHilfe.js"; import { anzeigeTag, ber
 export const NUR_EL_SCHALTER = "planung:nur_einsatzleitung_1225";
 export const nurVorschlagAn = () => { try { return schalterAn(NUR_EL_SCHALTER) === true; } catch { return false; } };
 
-const PLANUNG = /^(?:planSchreiben|planSchichtAnlegen|planSatz\w*|planLetztes\w*|planSenden|planZuruecknehmen|ersatzEinsetzen|zielPlanUebernehmen|wochenzielSetzen|vorschlag(?:Uebernehmen|Korrigieren1225)|fahrzeug(?:Periode|Tausch1225|Wegnehmen|AnfrageEntscheiden)|fahrten(?:Planen|Anpassen)|fahrt(?:Bestaetigen|Anlegen|VonHandMitfahrer|(?:Angaben|Fahrer|Mitfahrer|Plaetze|Wagen)Setzen)|unterkunft(?:Belegen|BettSetzen|EinzugSetzen|Auszug|Verlaengern|AufenthaltStornieren|AufenthaltBestaetigen|Zuruecknehmen)|material(?:Ausgeben|Umlagern))$/u;
+const PLANUNG = /^(?:planSchreiben|planSchichtAnlegen|planSatz\w*|planLetztes\w*|planSenden|planZuruecknehmen|ersatzEinsetzen|zielPlanUebernehmen|wochenzielSetzen|vorschlag(?:Uebernehmen|Korrigieren1225)|fahrzeug(?:Ab1225|Periode|Tausch1225|Wegnehmen|AnfrageEntscheiden)|fahrten(?:Planen|Anpassen)|fahrt(?:Bestaetigen|Anlegen|VonHandMitfahrer|(?:Angaben|Fahrer|Mitfahrer|Plaetze|Wagen)Setzen)|unterkunft(?:Belegen|BettSetzen|EinzugSetzen|Auszug|Verlaengern|AufenthaltStornieren|AufenthaltBestaetigen|Zuruecknehmen)|material(?:Ausgeben|Umlagern))$/u;
 const LOHN = /^(?:(?:lohn|loehne|vorschuss|azk|einbehaltung|aufrechnung|abrechnung|pfaendung|stundensatz|stundenAbrechnen|istZeit|istNachPlan|istWocheFreigeben|vmaRegel|sonderfallSetzen|urlaubkuerzung|bueroStunden|bueroMonat)\w*|monat(?:Schliessen|Oeffnen|WiederOeffnen))$/u;
 const NICHT = /(?:Erinnern|Anfragen|Aufgabe|Mitteilen)$/u;
 /** Diese Karten nennt schon ihr Name, bevor etwas gelesen ist (ein Profil ohne das Recht liest nichts). */
-const PLAN_ID = /^(?:ausgabe|fahrt|fahrtunterkunft|fahrzeug|plan-senden|plan-fremd|ziel|pl_\w+|po_(?:dazu|ein|ersatz|frei|funktion|person_tag|person_zeit|posten|storno|tag|versatz|wieder|zeit|zurueck)|fz_(?:tausch|tausch_zwei|statt|fahrt|frei)|uk_(?:buchen|bett|bett_tausch|umzug|verlaengern|auszug|einzug|storno))$/u;
+const PLAN_ID = /^(?:ausgabe|fahrt|fahrtunterkunft|fahrzeug|plan-senden|plan-fremd|ziel|pl_\w+|po_(?:dazu|ein|ersatz|frei|funktion|person_tag|person_zeit|posten|posten_weg|storno|tag|versatz|wieder|zeit|zurueck)|fz_(?:ab|tausch|tausch_zwei|statt|fahrt|frei)|uk_(?:buchen|bett|bett_tausch|umzug|verlaengern|auszug|einzug|storno|storno_haus))$/u;
 
 /** « planung », « lohn » oder null : die strengere Sache zuerst. */
 export function vorschlagArt(befehl) {
