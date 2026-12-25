@@ -95,11 +95,14 @@ const LOESEN = (() => {
   };
   ACT.loesungOeffnen = (n, v, w, s) => { const nr = s.split(':')[1], z = [...Z.values()].find(q => q.fertig && q.fertig.nr === nr), o = z && z.fertig.oeffnen; if (o) GESTEN.hin([o.pfad, o.schirm, 0, 0, 0, 0, { seg: o.seg, anker: o.anker, monat: o.monat }]); };
   ACT.loesungZurueck = (n, v, w, s) => { const nr = s.split(':')[1], z = [...Z.values()].find(q => q.fertig && q.fertig.nr === nr); if (!z || z.laeuft) return; z.laeuft = 'zurueck'; malen(z); senden('loesung-zurueck', { von: nr }, { z, art: 'zurueck' }); };
+  /* Ist inzwischen etwas darauf aufgebaut (ein Tankbeleg), geht „Rückgängig“ weg, bevor jemand drückt: Solange der Knopf zu sehen ist, liest die App still nach. */
+  const FRAGT = new Set(); setInterval(() => { if (document.hidden || !da()) return; for (const z of Z.values()) { const f = z.fertig; if (f && f.ok && f.zurueck && !z.laeuft && !FRAGT.has(f.nr) && zeigt(z)) { FRAGT.add(f.nr); setTimeout(() => FRAGT.delete(f.nr), 30000); senden('loesung-zurueck-geht', { von: f.nr }, { z, art: 'geht', von: f.nr }); } } }, 4000);
   window.addEventListener('message', e => {
     const d = e.data; if (e.origin !== location.origin || e.source !== window.parent || !d || d.kanal !== KANAL || !/^loesung-/.test(d.art)) return;
     if (d.art === 'loesung-beweis') { const z = [...Z.values()].find(q => q.fertig && q.fertig.nr === d.von); if (z && !z.fertig.zurueckgenommen) { z.fertig = { ...z.fertig, beweis: { stand: String(d.stand || ''), satz: String(d.satz || ''), schritte: L(d.schritte), offen: L(d.offen) } }; malen(z); } return; }
     if (!RUF.has(d.nr)) return; const r = RUF.get(d.nr), z = r.z;
     if (d.art === 'loesung-knoepfe') { z.knoepfe = L(d.knoepfe); z.zeilen = { ...z.zeilen, ...d.zeilen }; if (!SCHRITT || SCHRITT.z !== z) malen(z); return; }   /* kommt zweimal, wenn die App erst rechnet: Was gerade getippt wird, bleibt */
+    if (d.art === 'loesung-zurueck-geht') { RUF.delete(d.nr); FRAGT.delete(r.von); const v = z.fertig; if (d.geht !== false || !v || v.nr !== r.von || !v.zurueck || z.laeuft) return; z.fertig = { ...v, zurueck: false, nicht: [...L(v.nicht), ['', String(d.text || 'Das lässt sich nicht mehr zurücknehmen.')]] }; return malen(z); }
     if (d.art === 'loesung-laeuft') { r.lebt = Date.now(); return; }
     if (d.art === 'loesung-schon') { RUF.delete(d.nr); z.schon = { ...d.schon, ...z.schon }; return malen(z); }
     RUF.delete(d.nr); if (d.art === 'loesung-wahl-da') { r.f.wahl = L(d.wahl); if (SCHRITT && SCHRITT.z === z) malen(z); return; }
