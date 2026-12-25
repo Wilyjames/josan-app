@@ -3,7 +3,7 @@
 //  Le monde reçu n'est jamais modifié. Contrat : _vertrag.js.
 // ============================================================
 import { arbzgArbeitsMinuten } from "../../../../../lib/pauseRegel.js";
-import { ohne, ueberlappt, istSegment, nacht, plusTage } from "../../../../v2/kern/zeit.js"; import { zuNah } from "../../../../v2/kern/ruhe1225.js";
+import { ohne, ueberlappt, istSegment, nacht, plusTage } from "../../../../v2/kern/zeit.js"; import { zuNah } from "../../../../v2/personal/ruhe1225.js";
 
 export const liste = (x) => (Array.isArray(x) ? x : []);
 export const txt = (v) => (v == null ? "" : String(v)).trim();

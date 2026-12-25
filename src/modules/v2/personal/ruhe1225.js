@@ -2,7 +2,7 @@
 // sans se chevaucher, sont UNE journée coupée ; l'intervalle n'est pas le repos de 11 h, qui suit la fin de la journée. Le total du jour reste jugé : au plus 10 heures de travail (ARBZG tag_plafond).
 // Les moteurs du Zwilling comptaient ces deux services comme impossibles : le second passait pour « déjà ouvert » et sa perte n'était pas dite. PUR.
 import { arbzgArbeitsMinuten } from "../../../lib/pauseRegel.js";
-import { ueberlappt, tagVon } from "./zeit.js";
+import { ueberlappt, tagVon } from "../kern/zeit.js";
 
 export const TAG_HOECHSTENS = 600;
 const arbeit = (s) => arbzgArbeitsMinuten(s.bis - s.von);
