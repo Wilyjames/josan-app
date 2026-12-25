@@ -1,0 +1,121 @@
+# Nur für Z0 (Messen) : 120 der 600 Sätze von S2, zufällig gezogen (Saat 1225). Nicht an den Leser geben. Spalten : Klasse, Herkunft, Satz, Felder. Alle Namen erfunden.
+g:tank_entscheiden	s2-kraftstoff	lehn das tankgeld von piet ab der hat frei	{"wer": ["piet"]}
+g:ke_falsch	s2-kraftstoff	auf meinem bon stehen 64 euro nicht 46	{"wieviel": ["64 euro", "46"]}
+nb-f9	s2-kraftstoff	haben wir einen bon doppelt drin	{}
+ma-f12	s2-kraftstoff	fehlt von mir noch ein beleg	{}
+ma_beleg	s2-kraftstoff	hier mein bon von heute 61,30	{"wann": ["heute"], "wieviel": ["61,30"]}
+g:kf_lohn	s2-kraftstoff	enno hat für sich getankt zieh das ab	{"wer": ["enno"]}
+g:beleg	s2-kraftstoff	schick allen eine erinnerung die ihren tankzettel noch nicht hochgeladen haben	{}
+nb-f9	s2-kraftstoff	ist irgendeine quittung zweimal hochgeladen worden	{}
+fuel-f1	s2-kraftstoff	muss ich beim tanken noch was freigeben	{}
+fuel-f1	s2-kraftstoff	liegt noch irgendwo ne tankanfrage rum die keiner angeguckt hat	{}
+fuel-f4	s2-kraftstoff	was hat uns der diesel für probeheim gekostet	{"wo": ["probeheim"]}
+nb-f7	s2-kraftstoff	tankungen an freien tagen gibts die	{}
+fuel-f3	s2-kraftstoff	schuldet oda uns noch was vom tanken	{"wer": ["oda"]}
+g:kb_entscheiden	s2-kraftstoff	ennos bon geht nicht da ist kaffee mit drauf	{"wer": ["ennos"]}
+g:kb_verlust	s2-kraftstoff	der beleg von sverre kommt nicht mehr der ist weg	{"wer": ["sverre"]}
+nb-f7	s2-kraftstoff	hat einer getankt obwohl er gar nicht im plan stand	{}
+g:kg_rueck	s2-kraftstoff	das spritgeld von arvid ist zurück bar in der kasse	{"wer": ["arvid"]}
+g:ke_eigen	s2-kraftstoff	hab grad 52 liter in den bus 5 getankt	{"wieviel": ["52 liter"], "was": ["bus 5"]}
+g:tank_entscheiden	s2-kraftstoff	alba kann tanken fahren hab ich ihr schon gesagt trag ein	{"wer": ["alba"]}
+g:kb_entscheiden	s2-kraftstoff	quittung von joris zurückweisen kann man nicht lesen	{"wer": ["joris"]}
+g:fz_fahrt	s2-fuhrpark	für die tour nach testdorf morgen einen größeren wagen	{"wo": ["testdorf"], "wann": ["morgen"]}
+g:fz_unterschrift	s2-fuhrpark	joris soll die übernahme vom kombi 3 noch unterschreiben	{"wer": ["joris"], "was": ["kombi 3"]}
+g:fz_tausch	s2-fuhrpark	alba soll am freitag statt mit dem kombi 3 mit dem kasten 1 fahren	{"wer": ["alba"], "wann": ["am freitag"], "was": ["kombi 3", "kasten 1"]}
+fz-f4	s2-fuhrpark	wem läuft der lappen ab	{}
+fz-f5	s2-fuhrpark	was kosten uns die autos im monat	{"wann": ["im monat"]}
+g:fz_termin_weg	s2-fuhrpark	werkstatttermin vom kombi 3 absagen	{"was": ["kombi 3"]}
+ma_uebergabe_ja	s2-fuhrpark	ich hab den kombi 3 übernommen alles ok	{"was": ["kombi 3"]}
+g:fm_permis	s2-fuhrpark	führerschein von enno hab ich gesehen passt	{"wer": ["enno"]}
+ma_uebergabe_nein	s2-fuhrpark	den wagen nehm ich so nicht da fehlt das warndreieck	{}
+fz-f23	s2-fuhrpark	wer hatte am 12.12. den kombi 3 da ist ein blitzerfoto	{"wann": ["am 12.12."], "was": ["kombi 3"]}
+g:protokoll	s2-fuhrpark	mach ein übergabeprotokoll für den bus 6 an sverre	{"was": ["bus 6"], "wer": ["sverre"]}
+fz-f22	s2-fuhrpark	welches auto braucht eigentlich keiner	{}
+fz-f5	s2-fuhrpark	leasing und versicherung und alles zusammen fuhrpark november	{"wann": ["november"]}
+fz-f3	s2-fuhrpark	wann ist der kombi 3 mit hauptuntersuchung dran	{"was": ["kombi 3"]}
+fz-f25	s2-fuhrpark	welcher wagen hat grad keinen fahrer	{}
+g:fz_frei	s2-fuhrpark	joris gibt den kombi 3 ab	{"wer": ["joris"], "was": ["kombi 3"]}
+fz-f12	s2-fuhrpark	sind alle autos versichert	{}
+fz-f1	s2-fuhrpark	hab ich am freitag noch nen bus über	{"wann": ["am freitag"]}
+g:fz_tausch_zwei	s2-fuhrpark	kombi 3 und kasten 1 untereinander tauschen die fahrer ab morgen	{"was": ["kombi 3", "kasten 1"], "wann": ["ab morgen"]}
+fz-f14	s2-fuhrpark	strafzettel offen	{}
+g:ausgabe_geben	s2-material	elif holt morgen vier handlampen ab	{"wer": ["elif"], "wann": ["morgen"], "wieviel": ["vier"], "was": ["handlampen"]}
+g:psa_rueckgabe	s2-material	piet hat seine schuhe zurückgegeben	{"wer": ["piet"], "was": ["schuhe"]}
+mat-f12	s2-material	wo find ich die absperrgitter	{"was": ["absperrgitter"]}
+mat-f12	s2-material	handlampen wo sind die	{"was": ["handlampen"]}
+g:mm_defekt	s2-material	der lichtmast ist umgekippt und kaputt	{"was": ["lichtmast"]}
+mat-f23	s2-material	letzte buchungen lager	{}
+mat-f25	s2-material	was ist bestellt aber noch nicht da	{}
+mat-f3	s2-material	fehlt für die nachtschicht probeheim noch material	{"wo": ["probeheim"]}
+ma_material_verlust	s2-material	hab meine stirnlampe verloren	{"was": ["stirnlampe"]}
+g:mm_transfer	s2-material	nimm die gitter aus übungstal mit nach musterstadt umbuchen	{"was": ["gitter"], "wo": ["übungstal", "musterstadt"]}
+g:mt_zurueck	s2-material	oda hat zwei lampen zurückgebracht eine fehlt noch	{"wer": ["oda"], "wieviel": ["zwei"], "was": ["lampen"]}
+mat-f20	s2-material	was haben wir alles gemietet	{}
+g:psa_bestellen	s2-material	elif braucht neue handschuhe bestell welche	{"wer": ["elif"], "was": ["handschuhe"]}
+mat-f10	s2-material	wie viele verschiedene sachen liegen bei uns im lager	{}
+g:psa_geliefert	s2-material	lieferung handschuhe angekommen einbuchen	{"was": ["handschuhe"]}
+g:psa_ausgabe	s2-material	arvid hat einen helm bekommen trag das ein	{"wer": ["arvid"], "was": ["helm"]}
+mat-f1	s2-material	was nehmen die jungs morgen früh mit	{"wann": ["morgen früh"]}
+mat-f21	s2-material	in welchem regal liegen die handschuhe	{"was": ["handschuhe"]}
+g:psa_ausgabe	s2-material	ida kriegt ein paar gehörschutz	{"wer": ["ida"], "wieviel": ["ein paar"], "was": ["gehörschutz"]}
+g:nichterhalten	s2-material	die zehn baken sind in modellingen nicht angekommen	{"wieviel": ["zehn"], "was": ["baken"], "wo": ["modellingen"]}
+g:ln_ausnahme	s2-ln	musterstadt diese woche ohne nachweis	{"wo": ["musterstadt"], "wann": ["diese woche"]}
+nb-f10	s2-ln	welche baustelle hängt mit den nachweisen am meisten hinterher	{}
+g:dokument	s2-ln	zeig mir den ln von probeheim vom 3.12.	{"wo": ["probeheim"], "wann": ["vom 3.12."]}
+g:ln_frei_weg	s2-ln	testdorf hab ich aus versehen genehmigt mach das okay weg	{"wo": ["testdorf"]}
+g:nachweispaket	s2-ln	pack mir alle belege zu testdorf in ein paket	{"wo": ["testdorf"]}
+ma-f25	s2-ln	wo seh ich meine lns	{}
+g:ln	s2-ln	hak bei sverre nach wo der zettel von samstag ist	{"wer": ["sverre"], "wann": ["von samstag"]}
+ln-f9	s2-ln	bei welchen zetteln fehlt der stempel oder die unterschrift	{}
+ln-f4	s2-ln	wie weit ist der ln von probeheim	{"wo": ["probeheim"]}
+g:ln-zeit-um	s2-ln	im nachweis testdorf sind anfang und ende vertauscht	{"wo": ["testdorf"]}
+g:dk_archiv	s2-ln	leg LN-217 ins archiv	{"was": ["LN-217"]}
+g:ln	s2-ln	fordere die nachweise für testdorf kw 51 an	{"wo": ["testdorf"], "wann": ["kw 51"]}
+ln-f2	s2-ln	warum wurde LN-217 nicht anerkannt	{"was": ["LN-217"]}
+g:ln_ausnahme	s2-ln	für probeheim am 24.12. brauchts keinen ln fiel aus	{"wo": ["probeheim"], "wann": ["am 24.12."]}
+ln-f7	s2-ln	wie viele lns liegen bei mir zur kontrolle	{}
+g:ln-prio	s2-ln	LN-330 zuerst der kunde wartet	{"was": ["LN-330"]}
+ln-f8	s2-ln	was ging heute an nachweisen raus	{"wann": ["heute"]}
+ln-f1	s2-ln	hat übungstal gestern was abgegeben	{"wo": ["übungstal"], "wann": ["gestern"]}
+g:ln	s2-ln	alle die ihren leistungsnachweis noch schulden erinnern	{}
+g:lnbereit	s2-ln	bereite die nachweise für nächste woche vor	{"wann": ["nächste woche"]}
+g:auftrag_projekt	s2-projekt	häng den auftrag A-4417 unter südstrecke	{"was": ["A-4417", "südstrecke"]}
+g:auftrag_projekt	s2-projekt	musterstadt gehört zu nordstrecke zuordnen	{"wo": ["musterstadt"], "was": ["nordstrecke"]}
+g:bs_weg	s2-projekt	baustelle testdorf alt raus die gibts nicht mehr	{"wo": ["testdorf alt"]}
+pro-f2	s2-projekt	sind wir bereit für den auftrag übungstal	{"wo": ["übungstal"]}
+g:monatsbericht	s2-projekt	monatsbericht november für nordstrecke	{"wann": ["november"], "was": ["nordstrecke"]}
+g:projektab	s2-projekt	testdorf ist fertig abschließen	{"wo": ["testdorf"]}
+g:nt_angabe	s2-projekt	N-004 sind 950 euro nicht 590	{"was": ["N-004"], "wieviel": ["950 euro", "590"]}
+pro-f1	s2-projekt	passt der neue auftrag von kunde drei bei uns rein	{}
+g:einsatz_freigeben	s2-projekt	gib den einsatz testdorf montag frei	{"wo": ["testdorf"], "wann": ["montag"]}
+pro-f8	s2-projekt	auf welches angebot warten wir noch	{}
+g:nachtrag	s2-projekt	leg einen nachtrag an zwei sakra mehr am 18.	{"wieviel": ["zwei"], "wann": ["am 18."]}
+g:nt_bezahlt	s2-projekt	N-002 ist bezahlt	{"was": ["N-002"]}
+g:machbar	s2-projekt	kriegen wir sechs leute für übungstal zusammen	{"wieviel": ["sechs"], "wo": ["übungstal"]}
+pro-f4	s2-projekt	offene nachforderungen	{}
+frei-f2	s2-projekt	bei welchen baustellen steht kein treffpunkt drin	{}
+pro-f3	s2-projekt	haben wir in modellingen mehr stunden gemacht als geplant	{"wo": ["modellingen"]}
+g:besatzung	s2-projekt	wer könnte beispielhausen machen schlag mir eine mannschaft vor	{"wo": ["beispielhausen"]}
+pro-f7	s2-projekt	wer gibt uns die meisten aufträge	{}
+pro-f1	s2-projekt	schaffen wir das wenn wir den auftrag beispielhausen annehmen	{"wo": ["beispielhausen"]}
+wi-f11	s2-projekt	was haben wir gemacht und noch nicht berechnet	{}
+g:ziel_stand	s2-statistik	das ziel mit den posten haben wir geschafft	{}
+lohn-f6	s2-statistik	wer hat weniger gearbeitet als geplant und keiner weiß warum	{}
+plan-f12	s2-statistik	wie viele stunden ist linus diese woche geplant	{"wer": ["linus"], "wann": ["diese woche"]}
+wi-f33	s2-statistik	wo verschwindet das ganze geld	{}
+wi-f34	s2-statistik	gewinn november	{"wann": ["november"]}
+wi-f12	s2-statistik	werden unsere kosten mehr oder weniger	{}
+dauerauftrag-anlegen	s2-statistik	schick mir jeden montag die ausfälle von letzter woche	{"wann": ["jeden montag", "letzter woche"]}
+wi-f9	s2-statistik	sag mir was wir im november ausgegeben haben	{"wann": ["im november"]}
+pro-f7	s2-statistik	kunde mit den meisten aufträgen	{}
+g:monat-abschluss	s2-statistik	mach november zu	{"wann": ["november"]}
+fz-f9	s2-statistik	welches auto fährt am meisten	{}
+plan-f11	s2-statistik	anzahl baustellen diese woche	{"wann": ["diese woche"]}
+wi-f5	s2-statistik	ist irgendwas teurer geworden als sonst	{}
+plan-f40	s2-statistik	ist stunden ida november	{"wer": ["ida"], "wann": ["november"]}
+pro-f3	s2-statistik	soll ist testdorf	{"wo": ["testdorf"]}
+plan-f31	s2-statistik	welcher kunde nervt am meisten	{}
+wi-f1	s2-statistik	was bleibt bei probeheim unterm strich	{"wo": ["probeheim"]}
+qm-f20	s2-statistik	wo gibts die meisten mängel	{}
+mat-f10	s2-statistik	wie viele artikel führen wir	{}
+wi-f35	s2-statistik	umsatzkurve dieses jahr	{"wann": ["dieses jahr"]}
