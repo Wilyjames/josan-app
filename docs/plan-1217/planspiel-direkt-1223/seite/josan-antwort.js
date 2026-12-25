@@ -17,12 +17,17 @@ const JOSANHIER = (() => {
   /* „Was brennt?“ ist die Liste der Tafel: dieselbe Reihenfolge, dieselben Worte, dieselben Stunden */
   /* Beim Öffnen ist der zweite Teil noch unterwegs (BALD): Das Fenster sagt es, und die Antwort kommt von selbst, sobald er da ist (teile/e1-direkt.js: frei, sicht, zeig). */
   const wartet = was => ({ wartet: true, titel: `${was} werden gerade gelesen.`, html: '<p>Die Antwort kommt gleich von selbst. Du musst nichts tun.</p>', quelle: 'diese Stadt, wird gelesen' });
+  /* Lohn und QM haben ihre eigene Tafel: Wily sagt, was dort zuerst steht, nie den Fall eines anderen (FONCTIONS-2, 25.12.2026) */
+  const eigenZ = () => { const p = S.profil, h = p === 'lo' && typeof LOHNHAUS !== 'undefined' ? LOHNHAUS : p === 'qm' && typeof QMLEIT !== 'undefined' ? QMLEIT : null; try { return (h && h.zuerst()) || null; } catch (e) { return null; } };
+  /* Der erste Fall trägt seinen Knopf gleich hier (loesen.js): dieselbe Lösung wie am offenen Fall */
+  const zoneF = f => { try { return typeof ZAHLEN !== 'undefined' && ZAHLEN.loesFall ? ZAHLEN.loesFall(f) || '' : ''; } catch (e) { return ''; } };
   const brennt = () => {
+    const e = eigenZ(); if (e) return { titel: e.titel, html: e.zone || '', knoepfe: e.tun ? [{ text: e.wort, tun: e.tun }] : [], quelle: e.quelle };
     if (BALD && UNGELESEN.has('faelle')) return wartet('Die Fälle');
     if (UNGELESEN.has('faelle')) return { titel: `Die Fälle ${NGSIND}. Was heute brennt, ist deshalb nicht bekannt.`, quelle: 'die Fälle dieser Stadt' };
     const lf = faelle(), mein = KLAR.leitung(S.profil) ? [] : lf.filter(f => f.werc === S.profil), o = [...UEBER.ordne(mein), ...UEBER.ordne(lf.filter(f => !mein.includes(f)))];   /* wie auf der Tafel: zuerst, was bei dieser Person liegt */ if (!o.length) return { titel: 'Bei dir ist gerade kein Fall offen.', quelle: 'die Fälle dieser Stadt' };
     const n = o.filter(q => q.st < 2).length, z = o.slice(0, 5), hs = v => (v ? komma(v) + ' Std.' : ''), wann = n === 1 ? '1 davon jetzt oder bis morgen' : n ? `${n} davon jetzt oder bis morgen` : 'keiner davon bis morgen', dir = mein.length ? `, bei ${mein.length === o.length ? (o.length === 1 ? 'ihm' : 'allen') : mein.length} bist du dran` : '';
-    return { titel: `${zahl(o.length, 'Fall ist', 'Fälle sind')} offen, ${wann}${dir}. Zuerst: ${String(KLAR.titel(o[0].f)).replace(/\.$/, '')}.`, html: `<div class="liste">${z.map(({ f }) => `<button class="zeile folge" data-do="josanZu:${f.id}"><i class="pkt" style="color:${f.z === 'x' ? C.rot : C.gelb}"></i><strong>${KLAR.titel(f)}<small>${gross(UEBER.zeit(f))}</small><small>${gross(UEBER.folge(f))} · dran: ${(f.f.lage || {}).wer || f.wer}</small></strong><span class="st">${hs(UEBER.stunden(f))}${ico('next')}</span></button>`).join('')}</div>${o.length > z.length ? `<p class="kleinp">Dazu ${o.length - z.length === 1 ? 'ein weiterer Fall' : o.length - z.length + ' weitere Fälle'} auf der Tafel.</p>` : ''}`, quelle: 'die offenen Fälle auf der Tafel dieser Stadt' };
+    return { titel: `${zahl(o.length, 'Fall ist', 'Fälle sind')} offen, ${wann}${dir}. Zuerst: ${String(KLAR.titel(o[0].f)).replace(/\.$/, '')}.`, html: `${zoneF(o[0].f)}<div class="liste">${z.map(({ f }) => `<button class="zeile folge" data-do="josanZu:${f.id}"><i class="pkt" style="color:${f.z === 'x' ? C.rot : C.gelb}"></i><strong>${KLAR.titel(f)}<small>${gross(UEBER.zeit(f))}</small><small>${gross(UEBER.folge(f))} · dran: ${(f.f.lage || {}).wer || f.wer}</small></strong><span class="st">${hs(UEBER.stunden(f))}${ico('next')}</span></button>`).join('')}</div>${o.length > z.length ? `<p class="kleinp">Dazu ${o.length - z.length === 1 ? 'ein weiterer Fall' : o.length - z.length + ' weitere Fälle'} auf der Tafel.</p>` : ''}`, quelle: 'die offenen Fälle auf der Tafel dieser Stadt' };
   };
   /* Eine Kachel des Überblicks: ihr Name, ihre Zahl, ihre ersten Einträge; der Knopf öffnet ihre ganze Liste */
   const kachel = (k, rx, name) => () => {
@@ -103,9 +108,10 @@ const JOSANHIER = (() => {
   const wart = () => (Z && Z.a && Z.a.wartet && $('fenster').open ? Z.frage : '');
   const wieder = t => { if (!t) return; NR++; GAB = () => JOSAN.app(t); Z = { frage: t, stand: 'liest', a: null }; zeig(eigene(t) || { titel: 'Das ist gerade nicht gelesen.', quelle: 'diese Stadt' }); };
   ACT.josanHin = n => { const k = Z && Z.a && (Z.a.knoepfe || [])[n]; if (!k) return; if (k.tun) { zuF(); act(k.tun); } else JOSAN.ziel(k.ziel); };
+  ACT.josanEig = () => { const e = eigenZ(); zuF(); if (e && e.tun) act(e.tun); };
   ACT.josanZu = (n, v) => { zuF(); act('fallId:' + v); };
   ACT.josanDu = n => { if (platzDa()) NAECHST = PLATZ; const k = Z && Z.a && (Z.a.fragen || [])[n]; if (k) JOSAN.schicken(k.frage); };
   ACT.josanApp = () => { if (GAB) GAB(); };
   /* dazu: Eine andere Datei der Seite kann eine eigene Antwort anmelden (dossier-telefon.js: „Was fehlt für …?“). Sie bekommt den Satz ohne Umlaute und Zeichen ; null = nicht ihre Frage */
-  return { hierher: f => { NAECHST = f; }, stelle: (z, f) => { if (!Z) { Z = z; PLATZ = f; GAB = () => JOSAN.app(z.frage); } }, dazu: (rx, f) => EIGEN.unshift([rx, f]), flach, da, nimm, eigene, wart, wieder, get stand() { return Z; } };
+  return { zuerst: eigenZ, zoneF, hierher: f => { NAECHST = f; }, stelle: (z, f) => { if (!Z) { Z = z; PLATZ = f; GAB = () => JOSAN.app(z.frage); } }, dazu: (rx, f) => EIGEN.unshift([rx, f]), flach, da, nimm, eigene, wart, wieder, get stand() { return Z; } };
 })();
