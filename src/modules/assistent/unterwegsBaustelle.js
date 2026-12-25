@@ -30,7 +30,7 @@ export function unterwegsBaustelle(q, z, h) {
     return { f: F(kopf, { mehr, frage, chips: l.slice(0, 6).map((o) => ({ text: l.length === 1 ? `Ja, ${o}` : o, frage: satz(o) })) }) };
   };
 
-  const krank = ANDERER_KRANK_SATZ.exec(q);
+  const krank = /\bals\s+(?:ab|an)wesend\s+ein\b/iu.test(q) ? null : ANDERER_KRANK_SATZ.exec(q);   // MA-3 25.12 : « Trag Alba am 23.12.2026 als abwesend ein: krank » ist die Anwesenheit an jenem Tag
   if (krank && /\b(?:bis|ab|seit|von\s+\S+\s+bis)\b/iu.test(q)) return null;   // ein Zeitraum : die Karte « Krankmeldung » nimmt beide Tage (A6, 24.12.), hier ginge das Ende verloren
   if (krank) { const wer = txt(krank[1]).replace(/^(?:den|die|der|herrn?|frau)\s+/iu, "").replace(new RegExp(`\\s*(?:ab\\s+|für\\s+)?(?:\\b|\\B(?=[äöüÄÖÜ]))(?:heute|morgen|übermorgen)\\b`, "giu"), "").replace(/\s*\b(?:am|für)\s+(?:den\s+)?\d{1,2}\.\d{1,2}\.(?:\d{2,4})?/giu, "").trim();
     return h.kennt(wer, welt) ? { satz: `${wer} ist ${iso === heute ? "heute" : `am ${anzeigeTag(iso)}`} krank` } : { f: F(`Den Namen „${wer}“ finde ich nicht.`, { frage: "Wer ist krank? Sag bitte Vor- und Nachnamen.", weiter: `Krank ist ${iso === heute ? "heute" : `am ${anzeigeTag(iso)}`} ` }) }; }
