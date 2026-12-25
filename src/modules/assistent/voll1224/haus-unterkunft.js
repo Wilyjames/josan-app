@@ -3,7 +3,7 @@
 // Un lit pris ou une maison pleine est un avertissement, comme à l'écran (règle 15), jamais un refus.
 import { urteil, ANTWORT_FEHLT } from "../../../lib/assistent/antwortFehlt.js"; import { spurJetzt } from "../../../lib/antwortSpur.js";
 import { anzeigeTag, berlinTag } from "../../../lib/dates.js";
-import { txt, klein, rufNeu, nein, RUECKNAHME, stand } from "../handelnBueroHilfe.js";
+import { txt, klein, rufNeu, nein, RUECKNAHME, stand, orteImSatz } from "../handelnBueroHilfe.js";
 import { kurz, spanne, profil, leuteIm, fremdesWort, naechteLesen, naechteZahl, tagAuchVorbei } from "./haus-hilfe.js";
 
 export const UK_TUER = Object.freeze({ BUCHEN: "unterkunftBelegen", AUSZUG: "unterkunftAuszug" });
@@ -37,13 +37,15 @@ export function bild(haeuser, hausId, leute, v, L, ohne = []) {
 }
 async function buchenLesen(o) {
   const q = await o.lesen.unterkuenfte(); if (!q) return { halt: NICHT }; const L = await import("../../unterkunft/logic.js"); const heute = berlinTag(o.jetzt);
-  const h = hausIm(o.satz, q); if (h.viele) return mehrere(h.viele); const { personen, halt, rest } = leuteIm(o.satz, o, h.haus ? [h.haus.name, h.wort] : []); if (halt) return { halt };
+  const h = hausIm(o.satz, q); if (h.viele) return mehrere(h.viele); const orte = h.haus ? [] : orteImSatz(o.satz, o.welt), ohneOrt = orte.reduce((t, x) => txt(x).split(/\s+/u).reduce((y, w) => (w.length > 1 ? y.split(w).join(" ") : y), t), o.satz); const { personen, halt, rest } = leuteIm(ohneOrt, o, h.haus ? [h.haus.name, h.wort] : []); if (halt) return { halt };
   const v = naechteLesen(o.satz, o.jetzt); const bettM = /\bbett\s+([\p{L}]?\d+[\p{L}]?)\b/iu.exec(o.satz); const frei = (u, zeit) => (Number(u.plaetze) || 0) - L.platzBelegung(u, { von: zeit.von, bis: zeit.bis || "" });
   const zeilen = [["Personen", personen.length ? personen.map((p) => p.name).join(", ") : "fehlen"], ["Unterkunft", h.haus ? txt(h.haus.name) : "fehlt"], ["Zeitraum", v && v.bis !== null ? spanne(v) : v ? `ab ${anzeigeTag(v.von)}, das Ende fehlt` : "fehlt"]];
   const fremd = fremdesWort(rest, personen); if (fremd) return { halt: `Wily findet „${fremd}“ weder bei den Personen noch bei den Unterkünften. Schreib den Namen bitte so wie in der App.`, zeilen };
+  // A5 25.12 : kein Haus gesagt, und genau eines hat in diesen Nächten Platz für alle : es steht auf der Karte, das Ja entscheidet
+  if (!h.haus && personen.length && v && v.bis !== null && !/\b(?:in|im|ins)\s+(?:die|das|der|dem|den)?\s*(?:pension|hotel|haus|wohnung)\b/iu.test(o.satz)) { const l = lebend(q).filter((u) => !["Beendet", "Nicht verfügbar"].includes(u.status) && frei(u, v) >= personen.length && (!orte.length || orte.some((x) => klein(x) === klein(u.baustelle)))); if (l.length === 1) { h.haus = l[0]; zeilen[1][1] = `${txt(l[0].name)} (hat als einziges Haus Platz)`; } }
   if (!h.haus || !personen.length || !v || v.bis === null) {
     const zeit = v && v.bis !== null ? v : null; const platz = lebend(q).filter((u) => !["Beendet", "Nicht verfügbar"].includes(u.status) && (zeit ? frei(u, zeit) > 0 : true)).map((u) => (zeit ? `${txt(u.name)} (${frei(u, zeit)} frei)` : txt(u.name)));
-    return { halt: `Wily braucht die Personen, die Unterkunft und die Nächte. ${BSP_BUCHEN}`, zeilen: [...zeilen, ...(h.haus ? [] : [[zeit ? "Mit freien Plätzen" : "Deine Unterkünfte", platz.length ? kurz(platz) : "keine"]])] };
+    return { halt: `${orte.length && zeit && personen.length ? `Bei ${orte.join(", ")} ist kein Haus mit Platz für ${personen.length === 1 ? "eine Person" : `${personen.length} Personen`} eingetragen. ` : ""}Wily braucht die Personen, die Unterkunft und die Nächte. ${BSP_BUCHEN}`, zeilen: [...zeilen, ...(h.haus ? [] : [[zeit ? "Mit freien Plätzen" : "Deine Unterkünfte", platz.length ? kurz(platz) : "keine"]])] };
   }
   const u = h.haus; if (["Beendet", "Nicht verfügbar"].includes(u.status)) return { halt: `${txt(u.name)} steht auf „${u.status}“.`, zeilen };
   if (bettM && personen.length > 1) return { halt: "Ein Bett kannst du nur für eine Person nennen. Ohne Bett bleibt die Wahl im Haus frei.", zeilen }; const bett = bettM ? bettM[1].toUpperCase() : "";

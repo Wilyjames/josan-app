@@ -71,7 +71,7 @@ const MELDUNG = new Set(["schicht_unbestaetigt", "kraftstoff_offen", "beleg_fehl
 const FALL = Object.freeze({
   posten: ["person", schichtDing("schicht")], niemand: ["person", schichtDing("schicht")], abwesend: ["person", schichtDing("schicht")], absage_gemeldet: ["absage", schichtDing("schicht")], abgesagt: ["absage", schichtDing("schicht")],
   schicht_unbestaetigt: ["zusage", schichtDing("schicht")], ln_fehlt: ["ln", schichtDing("ln")], ln_ruecklauf_zu_pruefen: ["pruefen", lnWoche],
-  beleg_fehlt: ["beleg", nurArt("anfrage")], kraftstoff_offen: ["pruefen", nurArt("anfrage")], abwesenheit_offen: ["abwesend", nurArt("abwesenheit", "antrag")], fahrzeug_tuev_laeuft_ab: ["fahrzeug", nurArt("fahrzeug")],
+  beleg_fehlt: ["beleg", nurArt("anfrage")], kraftstoff_offen: ["pruefen", nurArt("anfrage")], abwesenheit_offen: ["abwesend", nurArt("abwesenheit", "antrag")], fahrzeug_tuev_laeuft_ab: ["fahrzeug", nurArt("fahrzeug")], nachweis_laeuft_ab: ["nachweis", nurArt("dokument")],
   material_nicht_bereit: ["material", nurArt("bedarf", "nichterhalten")],
 });
 

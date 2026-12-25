@@ -23,6 +23,7 @@ export const QUELLEN = Object.freeze({
   entscheidung: "Entscheidungen und ihr Ergebnis",
   wily: "Rückmeldungen an Wily",
   plan: "Geplant und wirklich gelaufen",
+  knoepfe: "Deine Wahl bei den Lösungen",
 });
 const BEREICH_TEXT = { ln: "Leistungsnachweis", unterkunft: "Unterkunft", material: "Material", plan: "Wochenplan" };
 /** À partir de combien de « Nein » une famille descend : le seuil de lernenRepository.js, pas un second. */
@@ -100,11 +101,21 @@ function ausPlan(liste) {
   }));
 }
 
-const ORDNUNG = ["erfahrung", "plan", "entscheidung", "antworten", "wily"];
+const satzVorn = (vorn, statt, n) => `${vorn.charAt(0).toUpperCase()}${vorn.slice(1)} steht vor ${statt.startsWith("„") ? statt : statt.replace(/^die (\S+)e /u, "der $1en ")}, weil du ${vorn.startsWith("„") ? "es" : "sie"} ${mal(n)} genommen hast.`;
+/** V9 (ZWILLING-SMART-3, 25.12.) : le bouton que cette personne prend d'habitude, posé en premier (lib/zwilling/loesen/gelernt.js) ; pour elle seule, « Vergessen » le retire. */
+function ausKnoepfe(liste) {
+  return L(liste).map((x) => ({
+    id: "knopf:" + txt(x.id), quelle: "knoepfe", text: satzVorn(txt(x.vorn), txt(x.statt), Number(x.n)),
+    wo: "Lösungen", gilt: "nur für dich", seit: null, von: null, stand: "aktiv", zaehlt: true, wieOft: Number(x.n), beleg: null,
+    korrektur: { art: "knoepfe_vergessen", id: txt(x.id) },
+  }));
+}
+
+const ORDNUNG = ["erfahrung", "plan", "entscheidung", "antworten", "knoepfe", "wily"];
 
 /**
  * LA lecture. Chaque source : undefined = pas demandée ; null = demandée, pas lue ; sinon sa valeur telle que sa porte la rend.
- * @param q { lehren, ged, entschieden, wily, plan, D1 }
+ * @param q { lehren, ged, entschieden, wily, plan, knoepfe, D1 }
  * @param o { darfKorrigieren } : le droit « erfahrung » de la matrice, décidé par l'hôte (roles.js), jamais ici.
  * @returns { eintraege, zahl, jeQuelle, nichtGelesen, satz }
  */
@@ -122,6 +133,7 @@ export function gedaechtnisEins(q = {}, { darfKorrigieren = false } = {}) {
     ...nimm("plan", q.plan === undefined ? undefined : Array.isArray(q.plan) ? q.plan : null, ausPlan),
     ...nimm("entscheidung", entQuelle, ausEntschieden),
     ...nimm("antworten", antwortQuelle, () => ausAntworten(q.ged || null, q.entschieden || null, q.D1 || null)),
+    ...nimm("knoepfe", q.knoepfe === undefined ? undefined : Array.isArray(q.knoepfe) ? q.knoepfe : null, ausKnoepfe),
     ...nimm("wily", q.wily === undefined ? undefined : Array.isArray(q.wily) ? q.wily : null, ausWily),
   ];
   const eintraege = alle.sort((a, b) => ORDNUNG.indexOf(a.quelle) - ORDNUNG.indexOf(b.quelle) || Number(b.zaehlt) - Number(a.zaehlt) || String(b.seit || "").split(".").reverse().join("").localeCompare(String(a.seit || "").split(".").reverse().join("")) || a.id.localeCompare(b.id));

@@ -65,7 +65,8 @@ describe("203 suite · Erfahrung dans le brouillon de la semaine", () => {
   });
   it("source : un seul juge (via r36), lecture par la requête de la carte, aucune lecture sous AUS", () => {
     const k = readFileSync(new URL("../../modules/zwillingRegler/r36/klassement.js", import.meta.url), "utf8");
-    expect(k).not.toMatch(/lib\/erfahrung|lehrenRepository/);
+    // a2ce9bfa434 (clé erfahrung:lehre_wirkt_1224) : deux fichiers purs disent si une Lehre a pesé et de qui elle vient ; rien ne se lit d'ici
+    expect(k).not.toMatch(/lib\/erfahrung\/(?!lehreWirkt1224|lehrenEigen1224)|lehrenRepository|supabase|sGet\(/);
     expect(k).toContain('import { lehrenNebenan, kundeAusWochen } from "./gedaechtnis.js";');
     const ln = readFileSync(new URL("../../modules/zwillingRegler/r36/LehrenNebenan.jsx", import.meta.url), "utf8");
     expect(ln).toMatch(/export function useLehrenFuerRang\(an\) \{[\s\S]*?if \(!an\) return undefined;[\s\S]*?lehrenRepository\.liste\(\)[\s\S]*?return an \? daten : undefined;/);
