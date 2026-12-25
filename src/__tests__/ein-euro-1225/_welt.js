@@ -25,7 +25,7 @@ export async function firmaAnlegen() {
   MEM["state:unterkunft"] = { unterkuenfte: [{ id: "h1", name: "Haus", plaetze: 2, kostenMonat: 300, vertragsBeginn: "2026-10-01", vertragsEnde: "2026-12-31", belegungen: [{ id: "b1", maId: "a", name: P[0], von: "2026-10-01", bis: "2026-12-31" }] }, { id: "h2", name: "Haus 2", plaetze: 1, kostenMonat: 200, baustelle: "Bau B", vertragsBeginn: "2026-11-01", vertragsEnde: "2026-11-30", belegungen: [] }] };
   MEM["state:statistik"] = { zuordnungen: {}, eigeneKosten: [{ id: "ek-1", kategorie: "frei", kategorieFrei: "Gerüst", betrag: 15, datum: "2026-10-09", baustelle: "Bau A", verteilungsregel: "direkt" }] };
   MEM["state:finanzen"] = { ...normFin(null), ausgaben: [{ id: "au1", datum: "2026-11-20", typ: "Sonstiges", betrag: 44, notiz: "x" }] };
-  const re = (nr, tag, anr, netto, ein, kunde) => ({ nr, datum: tag, anr, auftragsNr: anr, kunde, netto, brutto: netto * 1.19, eingNetto: ein, eingBrutto: ein * 1.19, status: ein >= netto ? "bezahlt" : "offen" });
+  const re = (nr, tag, anr, netto, ein, kunde) => ({ nr, datum: tag, anr, auftragsNr: anr, kunde, netto, brutto: netto * 1.19, eingNetto: ein, eingBrutto: ein * 1.19, offen: Math.round((netto - ein) * 119) / 100, status: ein >= netto ? "bezahlt" : "offen" });
   MEM["state:rechnreg"] = { stand: "", rows: [re("R1", "2026-10-30", "4711", 9000, 9000, "Kunde Eins"), re("R2", "2026-11-30", "4711", 5000, 1000, "Kunde Eins"), re("R3", "2026-12-20", "4712", 7000, 0, "Kunde Zwei"), re("R4", "2026-12-21", "9999", 800, 800, "Fremd")] };
   queryClient.clear(); return { wochen, werte, sd };
 }

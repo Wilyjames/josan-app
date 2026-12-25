@@ -186,7 +186,7 @@ describe("D4 · Kosten & Erlöse widerspricht sich nicht mehr für ein Profil oh
   });
   it("der alte Satz « was zu keinem Einsatz gehört » steht für dieses Profil nicht mehr", () => {
     const q = lies("legacy/App.jsx");
-    expect(q).toContain('SE.lohn-sum.lohn>0.005&&!(erg&&erg[0]&&erg[0].ausAgregat)');
+    expect(q).toContain('SE.lohn-sum.lohn>0.5&&!(erg&&erg[0]&&erg[0].ausAgregat)');
     expect(q.split("<LohnAusAblage ").length - 1).toBe(2);
   });
 });

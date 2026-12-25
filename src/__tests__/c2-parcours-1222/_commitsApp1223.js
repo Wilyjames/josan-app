@@ -3,6 +3,7 @@
 // la garde vérifie que MaHeute.jsx est intact ; l'état FINAL d'App.jsx, lui, est prouvé à l'octet contre la production h90 et h88 par les listes fermées
 // (titel-normal-ma-1222, reiter-ohne-emoji-1222, komplemente-1222). Un commit absent d'ici reste rouge.
 export const COMMITS_APP_1223 = Object.freeze([
+  "c17b73550bdfbc94e626b17399de787a8f0ca64d",   // Z2 (25.12.2026) : Kosten & Erlöse montre le Lohn entier par Schicht, comme la Statistik, quatre endroits, liste fermée ZUG25_APP
   "f548b62a3be19cbd4be432d76229c661fc1b11b0",   // lu le 25.12 (Z2) : JaWarten se charge sans bruit (still), une ligne, liste fermée ZUG25_APP
   "032fd9d16e65114830c5e93bb82421d7eeff3189",   // Z2 (25.12.2026) : la même ligne, en instruction séparée (les listes fermées de MA-TELEFON restent entières)
   "13525c55c0cafa1ce39b91891350877ec5b2e25c",   // Z2 (25.12.2026) : un nouveau Stundensatz recalcule aussi sur l'appareil où il est entré, trois lignes, liste fermée ZUG25_APP
