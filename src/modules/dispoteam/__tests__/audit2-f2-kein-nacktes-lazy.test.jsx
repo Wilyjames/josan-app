@@ -41,7 +41,7 @@ describe("audit2 F2 · faul(…, { still })", () => {
     expect(src).toMatch(/export function faul\(lade, \{ still = false, warte = null \} = \{\}\) \{/);
     expect(src).toContain("<React.Suspense fallback={warte ? warte(props) : still ? null : <LadeWache kompakt>");
     // la barrière entoure TOUJOURS le Suspense, quelle que soit l'option
-    expect(src).toMatch(/<Grenze>\{direkt \? React\.createElement\(direkt, props\) : \(\s*<React\.Suspense fallback=\{warte \? warte\(props\) : still \? null : /);
+    expect(src).toMatch(/<Grenze warte=\{warte\}>\{direkt \? React\.createElement\(direkt, props\) : \(\s*<React\.Suspense fallback=\{warte \? warte\(\) : still \? null : /);
     expect(src).toContain("ladeMitNachladen(lade, {");
   });
   it("① un module préchargé se pose tout de suite, avec ou sans `still`", async () => {

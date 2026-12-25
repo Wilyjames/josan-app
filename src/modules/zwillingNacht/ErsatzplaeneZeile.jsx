@@ -64,7 +64,7 @@ export function ErsatzplaeneBild({ sicht, merk = null, um = null, jetzt = 0, auf
     <section className="zep no-print" data-anker="lage.ersatzplaene" aria-label={tt("Ersatzpläne")}>
       <div className="zep-kopf">
         <LinienIcon name="schild" size={18} />
-        <p className="zep-satz" role="status">{sicht && schon ? <span className="zep-schon" data-anker="lage.ersatzplaene-schon">{tt(schonSatz(schon.zeilen))}</span> : null}{tt(satz)}{sicht && woche ? <span className="zep-woche" data-anker="lage.ersatzplaene-woche">{tt(woche.satz)}</span> : null}
+        <p className="zep-satz" role="status">{sicht && schon ? <span className="zep-schon" data-anker="lage.ersatzplaene-schon">{tt(schonSatz(schon.zeilen))}</span> : null}{tt(satz)}{woche ? <span className="zep-woche" data-anker="lage.ersatzplaene-woche">{tt(woche.satz)}</span> : null}
           <span className="zep-um">{alt ? `${tt("Gerechnet")} ${tt(umWort(merk.um, jetzt))}.${laeuft ? ` ${tt("Wird gerade neu gerechnet.")}` : ""}` : um ? `${tt("Gerechnet")} ${tt(umWort(um, jetzt))}.` : ""}</span></p>
         {sicht && (zeilen.length > 0 || sicht.fuss) && onAuf ? <button type="button" className="btn-ghost" aria-expanded={auf} data-geste="ersatzplaene-ansehen" onClick={onAuf}>{auf ? tt("Schließen") : tt(zeilen.length === 1 ? "Ersatzplan ansehen" : "Ersatzpläne ansehen")}</button> : null}
       </div>
@@ -96,7 +96,7 @@ async function frischePlan() { await new Promise((ok) => setTimeout(ok, 500)); c
 /**
  * @param holen   porte de banc : () => Promise<{ probe, stand } | null> (défaut : rechnen.js, chargé à la demande)
  * @param holenWoche  porte de banc du lot 3 : () => Promise<{ woche, stand } | null>
- * @param teilen  porte de banc du lot 4a : { lesen(tag), schreiben(merk, { schon }) } (défaut : teilen.js, chargé seulement clé allumée)
+ * @param teilen  porte de banc du lot 4a : { lesen(tag), schreiben(merk, { schon }), woche(ms)? } (défaut : teilen.js, chargé seulement clé allumée)
  * @param darf    porte de banc : le profil voit le Wochenplan (défaut : le lecteur des droits de l'app)
  */
 export default function ErsatzplaeneZeile({ jetzt = null, holen = null, darf = null, offen = false, holenWoche = null, holenSchon = null, zeigen = null, teilen = null }) {
@@ -105,7 +105,7 @@ export default function ErsatzplaeneZeile({ jetzt = null, holen = null, darf = n
   // le souvenir de l'appareil, lu une fois à l'ouverture, avec l'heure de cette ouverture
   const [start] = useState(() => { const ms = jetzt == null ? Date.now() : jetzt; return { ms, merk: an ? merkLesen(wer, morgenVon(ms)) : null }; });
   const [geteilt, setGeteilt] = useState(null), [laeuft, setLaeuft] = useState(true);   // laeuft : faux quand cet appareil ne peut pas calculer (l'état du plan n'y est pas)   // lot 4a : le résultat qu'un autre bureau a déjà calculé
-  const [erg, setErg] = useState(null), [auf, setAuf] = useState(offen), [wo, setWo] = useState(null), mitWoche = an && nachtWocheAn(), [sc, setSc] = useState(null), mitSchon = an && schonAn();
+  const [erg, setErg] = useState(null), [auf, setAuf] = useState(offen), [wo, setWo] = useState(null), mitWoche = an && nachtWocheAn(), [woNacht, setWoNacht] = useState(null), [sc, setSc] = useState(null), mitSchon = an && schonAn();
   useEffect(() => {
     if (!an) return undefined;
     let lebt = true;
@@ -121,9 +121,10 @@ export default function ErsatzplaeneZeile({ jetzt = null, holen = null, darf = n
     const los = async () => {
       try {
         // lot 4a : d'abord ce que le serveur garde (une lecture) : la phrase est là avant le calcul de cet appareil
-        const T = teilen || (nachtTeilenAn() ? await import("./teilen.js").then((m) => ({ lesen: m.geteiltLesen, schreiben: m.geteiltSchreiben })) : null);
+        const T = teilen || (nachtTeilenAn() ? await import("./teilen.js").then((m) => ({ lesen: m.geteiltLesen, schreiben: m.geteiltSchreiben, woche: m.geteilteWoche })) : null);
         const schon = T ? await T.lesen(morgenVon(start.ms)).catch(() => null) : null;
         if (lebt && schon) setGeteilt(schon);
+        if (T && T.woche && nachtWocheAn()) T.woche(start.ms).then((x) => { if (lebt && x) setWoNacht(x); }, () => {});   // la semaine jouée cette nuit par le serveur : là avant le calcul de cet appareil
         // l'état du plan peut ne pas être encore là : on réessaie quand l'app l'annonce (wiederholen.js)
         const [AS, W] = await Promise.all([import("../v2/anschluss/appStand.js"), import("./wiederholen.js")]);
         const w = await W.mitWiederholung(() => rechne(T, schon), { abonnieren: AS.appStandAbonnieren, bereit: () => { const st = AS.appStand(); return !!st && Array.isArray(st.weeks); }, lebt: () => lebt });
@@ -168,7 +169,7 @@ export default function ErsatzplaeneZeile({ jetzt = null, holen = null, darf = n
   const schon = useMemo(() => (sc ? schonSicht(sc, { name: namenAus(sc.stand), fahrzeug: fahrzeugeAus(sc.stand) }) : null), [sc]);
   const onPlan = (panne) => { (zeigen ? Promise.resolve(zeigen) : import("./sofortZeigen.jsx").then((m) => m.sofortZeigen))
     .then((f) => f({ panne })).catch((e) => console.warn("[nacht-probe] Ersatzplan nicht gezeigt", e)); };
-  const woche = useMemo(() => (wo ? wocheSicht(wo.woche, { name: namenAus(wo.stand), fahrzeug: fahrzeugeAus(wo.stand), haus: haeuserAus(wo.stand) }) : null), [wo]);
+  const woche = useMemo(() => (wo ? wocheSicht(wo.woche, { name: namenAus(wo.stand), fahrzeug: fahrzeugeAus(wo.stand), haus: haeuserAus(wo.stand) }) : wocheSicht(woNacht)), [wo, woNacht]);
   const sicht = useMemo(() => (erg ? probeSicht(erg.probe, { name: namenAus(erg.stand), fahrzeug: fahrzeugeAus(erg.stand), haus: haeuserAus(erg.stand) }) : null), [erg]);
   if (!an) return null;
   return <ErsatzplaeneBild sicht={sicht} merk={start.merk || geteilt} um={erg ? erg.um : null} jetzt={erg ? Math.max(start.ms, erg.um) : start.ms} auf={auf} onAuf={() => setAuf(!auf)} woche={woche} schon={schon} onPlan={onPlan} laeuft={laeuft} />;

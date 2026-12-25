@@ -1057,7 +1057,7 @@
     "anker": [
      "nk.geste.schliessen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:516 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.schliessen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:518 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.schliessen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-07|master|rechte-entzug|nichtkonformitaet_abschluss|teamleiter#kontrolle"
@@ -1142,7 +1142,7 @@
     "anker": [
      "nk.geste.wiedereroeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:520 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.wiedereroeffnen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:522 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.wiedereroeffnen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-07|master|rechte-entzug|nichtkonformitaet_abschluss|teamleiter#kontrolle"
@@ -1266,9 +1266,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#aufenthaltRepository.aufenthaltEntfernen (src/modules/unterkunft/aufenthaltEntfernen.js:28)",
+   "herkunft": "src/diagnose/gate-sweep.json#aufenthaltRepository.aufenthaltEntfernen (src/modules/unterkunft/aufenthaltEntfernen.js:31)",
    "tor": "aufenthaltRepository.aufenthaltEntfernen",
-   "torOrt": "src/modules/unterkunft/aufenthaltEntfernen.js:28",
+   "torOrt": "src/modules/unterkunft/aufenthaltEntfernen.js:31",
    "eingabe": {
     "id": "vt2609-uk-02",
     "belegungId": "<id de la Belegung de m05 (von 2026-11-30) posée par unterkunftRepository.belegen>",
@@ -1304,7 +1304,7 @@
      "porte": "aufenthaltRepository.aufenthaltEntfernen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/aufenthaltEntfernen.js:57",
+     "zeile": "src/modules/unterkunft/aufenthaltEntfernen.js:61",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben",
@@ -8291,7 +8291,7 @@
     "anker": [
      "material-mitarbeiter-entfernt"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1300 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Cascade de l'Austritt (Mitarbeiter entfernen) › branche Material »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1312 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Cascade de l'Austritt (Mitarbeiter entfernen) › branche Material »"
    },
    "funktion": [
     "BE|material|material-mitarbeiter-entfernt · H2|material|material-mitarbeiter-entfernt"
@@ -8715,7 +8715,7 @@
     "anker": [
      "nk.geste.wiedereroeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:520 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.wiedereroeffnen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:522 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.wiedereroeffnen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    }
   },
   {
@@ -8771,7 +8771,7 @@
     "anker": [
      "material-mitarbeiter-entfernt"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1300 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Cascade de l'Austritt (Mitarbeiter entfernen) › branche Material »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1312 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Cascade de l'Austritt (Mitarbeiter entfernen) › branche Material »"
    },
    "funktion": [
     "BE|material|material-mitarbeiter-entfernt · H2|material|material-mitarbeiter-entfernt"
@@ -9270,7 +9270,7 @@
     "anker": [
      "nk.geste.wiedereroeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:520 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.wiedereroeffnen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:522 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.wiedereroeffnen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    }
   },
   {
@@ -9347,7 +9347,7 @@
     "anker": [
      "nk.geste.wiedereroeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:520 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.wiedereroeffnen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:522 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.wiedereroeffnen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-06|teamleiter|passage|nichtkonformitaetenRepository.wiedereroeffnen#kontrolle"
@@ -9451,7 +9451,7 @@
     "anker": [
      "nk.geste.wiedereroeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:520 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.wiedereroeffnen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:522 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.wiedereroeffnen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-06|teamleiter|passage|nichtkonformitaetenRepository.wiedereroeffnen#kontrolle"
@@ -9510,7 +9510,7 @@
     "anker": [
      "material-mitarbeiter-entfernt"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1300 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Cascade de l'Austritt (Mitarbeiter entfernen) › branche Material »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1312 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Cascade de l'Austritt (Mitarbeiter entfernen) › branche Material »"
    },
    "funktion": [
     "BE|material|material-mitarbeiter-entfernt · H2|material|material-mitarbeiter-entfernt"
@@ -9588,7 +9588,7 @@
     "anker": [
      "material-mitarbeiter-entfernt"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1300 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Cascade de l'Austritt (Mitarbeiter entfernen) › branche Material »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1312 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Cascade de l'Austritt (Mitarbeiter entfernen) › branche Material »"
    },
    "funktion": [
     "BE|material|material-mitarbeiter-entfernt · H2|material|material-mitarbeiter-entfernt"
@@ -9663,7 +9663,7 @@
     "anker": [
      "material-mitarbeiter-entfernt"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1300 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Cascade de l'Austritt (Mitarbeiter entfernen) › branche Material »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1312 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Cascade de l'Austritt (Mitarbeiter entfernen) › branche Material »"
    },
    "funktion": [
     "BE|material|material-mitarbeiter-entfernt · H2|material|material-mitarbeiter-entfernt"

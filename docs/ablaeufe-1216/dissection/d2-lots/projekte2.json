@@ -272,7 +272,7 @@
    ]
   },
   "src/modules/projekte/repository.js": {
-   "lignes": 966,
+   "lignes": 994,
    "tranches": [
     [
      1,
@@ -293,6 +293,11 @@
      766,
      966,
      "Import de zeilenTuer (state:akten au KERN) ; nachtragAendern (l.787 : seulement erfasst/pruefung, diff au verlauf, Verlauf nachtrag_geaendert, porte nachtrag l.824) ; nachtragAbrechnen (l.836 : genehmigt → abgerechnet avec Rechnungs-Nr., sous le droit ln l.844 — appelé par l'écran LN) ; antragDatumFestschreiben (l.855 : date du 1er PDF figée une fois sous projekte:nachtrag_tracker, Verlauf, porte nachtrag l.875) ; nachtragZahlung (l.885 : encaissement sur abgerechnet seulement, projekte:nachtrag_zahlung, porte nachtrag l.906) ; nachtragNachweisSetzen (l.917 : différence relue nachweisDifferenz, Verlauf, porte nachtrag l.937) ; B3_GLOCKEN_SCHALTER ; import n3Emittieren en bas. Aucun niveau d'autonomie lu dans tout le fichier. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     967,
+     994,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : nachtragBild1224 et nachtragZurueckstellen : la décision d'un Nachtrag se reprend à l'image d'avant, motif obligatoire, droit nachtrag_entscheiden, Verlauf, cloches retirées."
     ]
    ]
   },
@@ -2583,6 +2588,16 @@
     "src/modules/projekte/repository.js:961"
    ],
    "raison": "nachtragNummernKlaeren : après l'arrivée d'une saisie gardée (aufRejeu de state:nachtraege), les numéros provisoires se règlent sur la liste relue ; rien à régler ou lecture tombée : aucune écriture. Suite des gestes de Nachtrag, aucun clic"
+  },
+  {
+   "id": "projekte.tech.nachtragZurueckstellen",
+   "appels": [
+    "src/modules/projekte/repository.js:983",
+    "src/modules/projekte/repository.js:987",
+    "src/modules/projekte/repository.js:989",
+    "src/modules/projekte/repository.js:990"
+   ],
+   "raison": "« Rückgängig » d'une décision de Nachtrag : l'image d'avant se remet si rien n'a changé, motif obligatoire, droit nachtrag_entscheiden ; inverse du geste « Nachtrag entscheiden »"
   }
  ],
  "lectures": [

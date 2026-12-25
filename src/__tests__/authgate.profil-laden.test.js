@@ -65,15 +65,14 @@ describe("n°57 · l'écran d'échec ne doit pas accuser le compte", () => {
     const src = await import("node:fs").then((fs) =>
       fs.readFileSync(new URL("../AuthGate.jsx", import.meta.url), "utf8"))
       .then((s) => s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, ""));
-    const i = src.indexOf("Keine Verbindung zum Server");
+    // 25.12.2026 (Ordre du Chef) : l'image de démarrage et un seul bouton, sans texte (components/LadeWache.jsx).
+    const i = src.indexOf('if (zeigen === "netz")');
     const j = src.indexOf("Konto noch nicht freigeschaltet");
     expect(i, "l'écran réseau doit exister").toBeGreaterThan(-1);
     expect(j, "l'écran « pas de rôle » doit suivre l'écran réseau").toBeGreaterThan(i);
-    const bloc = src.slice(i, j);
-    expect(bloc, "ne jamais envoyer appeler la Disposition sur une panne réseau")
-      .not.toMatch(/Disposition/);
-    expect(bloc, "il faut pouvoir réessayer sans se déconnecter").toMatch(/Erneut versuchen/);
-    expect(bloc, "rassurer sur le compte fait partie du message").toMatch(/Konto ist in Ordnung/);
+    const bloc = src.slice(i, src.indexOf('if (zeigen === "kein_zugang")'));
+    expect(bloc, "ne jamais envoyer appeler la Disposition sur une panne réseau").not.toMatch(/Disposition/);
+    expect(bloc, "il faut pouvoir réessayer sans se déconnecter").toMatch(/LadeWache sofort[\s\S]*setVersuch\(\(n\) => n \+ 1\)/);
   });
 
   it("un rejet de promesse est rattrapé — sinon l'écran reste bloqué sur « lädt »", async () => {

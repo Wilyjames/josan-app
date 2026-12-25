@@ -5,6 +5,7 @@
 // La place est le dernier enfant de la page (.content au bureau, .macontent chez le Mitarbeiter) : l'écran au-dessus ne sait rien d'elle et ne bouge pas.
 // `zahl` (combien de lignes attendent), `faelle` (combien de cas derrière elles), `zuerst` (le plus urgent), `deckt` ({ règle: combien } : les cas de la liste commune que la carte dit elle-même) : pour la ligne du bloc unique (EinBlock.jsx).
 // `menue` ([{ n, dazu: [mots] }], un par façon de compter de la pastille) : combien de ces cas la pastille du menu compte, et ce que sont les autres ; la ligne le dit quand les deux nombres diffèrent.
+// `erstOffen` : le contenu ne se dessine (et ne lit) qu'à la première ouverture ; ensuite il reste.
 // `auf` : la carte s'ouvre d'elle-même quand quelqu'un l'a demandée ailleurs (une feuille, un message), et vient sous les yeux si elle n'y est pas. Sans page autour (un banc), elle reste sur place.
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -24,9 +25,9 @@ function platzHolen(seite) {
 }
 function platzLassen() { if (nutzer === 0 && platz) { platz.remove(); platz = null; } }
 
-export default function GanzUnten({ anker, titel = "Was jetzt zählt", satz = "", auf = false, hier = false, zahl = undefined, faelle = undefined, zuerst = "", deckt = undefined, menue = undefined, children }) {
+export default function GanzUnten({ anker, titel = "Was jetzt zählt", satz = "", auf = false, hier = false, zahl = undefined, faelle = undefined, zuerst = "", deckt = undefined, menue = undefined, erstOffen = false, children }) {
   const imBlock = useBlockAktiv() && !hier;
-  const [ort, setOrt] = useState(() => (hier || typeof document === "undefined" || !document.querySelector(SEITE) ? "hier" : null)), [offen, setOffen] = useState(false);
+  const [ort, setOrt] = useState(() => (hier || typeof document === "undefined" || !document.querySelector(SEITE) ? "hier" : null)), [offen, setOffen] = useState(false), [war, setWar] = useState(false);
   useLayoutEffect(() => {
     const seite = hier || imBlock ? null : document.querySelector(SEITE); if (!seite) return undefined;
     nutzer += 1;
@@ -41,9 +42,9 @@ export default function GanzUnten({ anker, titel = "Was jetzt zählt", satz = ""
     const r = e.getBoundingClientRect(); if (r.top > window.innerHeight * 0.7 || r.bottom < 80) e.scrollIntoView({ block: "center" });
   }, [auf, ort, imBlock]);
   const karte = imBlock ? <section ref={el} className="eb-karte" data-anker={anker}>{titel === "Was jetzt zählt" ? null : <h4>{tt(titel)}</h4>}{typeof zahl === "number" ? null : <p className="eb-satz">{tt(satz)}</p>}{children}</section> : (
-    <details ref={el} className="gu" data-anker={anker} open={auf || offen} onToggle={(e) => { if (e.target === e.currentTarget && !auf) setOffen(e.currentTarget.open); }}>
+    <details ref={el} className="gu" data-anker={anker} open={auf || offen} onToggle={(e) => { if (e.target === e.currentTarget && !auf) { setOffen(e.currentTarget.open); if (e.currentTarget.open) setWar(true); } }}>
       <summary className="gu-kopf"><b>{tt(titel)}</b>{satz ? <span>{tt(satz)}</span> : null}</summary>
-      <div className="gu-innen">{children}</div>
+      <div className="gu-innen">{erstOffen && !war && !auf ? null : children}</div>
     </details>);
   const ziel = imBlock ? teil : ort;
   return ziel === "hier" ? karte : ziel ? createPortal(karte, ziel) : null;

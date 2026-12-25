@@ -141,6 +141,7 @@ class Grenze extends React.Component {
     const { fehler } = this.state;
     if (!fehler) return this.props.children;
     const veraltet = istVeralteterChunk(fehler);
+    if (typeof this.props.warte === "function") return this.props.warte({ gescheitert: !(veraltet && neuladenAngekuendigt()) });   // 25.12.2026 (Ordre du Chef) : au démarrage, l'image reste ; un fichier qui manque montre le seul bouton, sans texte
     if (veraltet && neuladenAngekuendigt()) return (
       <div className="skel-karte skel-lade" aria-busy="true" data-neuladen="laeuft">
         <div className="skel skel-z lang" />
@@ -195,7 +196,7 @@ export function faul(lade, { still = false, warte = null } = {}) {   // audit2 F
   const F = (props) => {
     const [direkt, setDirekt] = React.useState(() => fertig); const [gezeigt] = React.useState(() => { const g = { current: false }; if (!fertig) F.vorladen().then(() => { if (!g.current && fertig) setDirekt(() => fertig); }, () => { /* l'échec passe par React.lazy et la Grenze */ }); return g; });   // PR-gf-l-02 : fichier arrivé, gabarit encore là → l'écran se pose par un état ordinaire, sans les 300 ms que React impose à un Suspense déjà retombé ; contenu déjà posé (`Gezeigt`) : on n'y touche pas, pas de remontage. useState seul : des bancs appellent F hors rendu
     return (
-    <Grenze>{direkt ? React.createElement(direkt, props) : (
+    <Grenze warte={warte && ((stand) => warte({ ...props, ...stand }))}>{direkt ? React.createElement(direkt, props) : (
       <React.Suspense fallback={warte ? warte(props) : still ? null : <LadeWache kompakt>
         <div className="skel-karte skel-lade" aria-busy="true">
           <div className="skel skel-z lang" />

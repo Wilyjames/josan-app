@@ -1,19 +1,22 @@
 // ============================================================
-//  WAS GEPRÜFT IST (geprueft.js) : die Liste « geprueft » im Gedächtnis des Kontos (konto-liste.js). Gelegt vom Beweis selbst (beweis-lauf.js), in der App und in der Stadt.
+//  WAS GEPRÜFT IST (geprueft.js) : eine kleine gemeinsame Tabelle auf dem Server (20261224017800), sieben Tage, nur für Profile, die den Schirm der Sache haben ; eine Kopie je Konto auf dem Gerät (konto-liste.js).
+//  Gelegt vom Beweis selbst (beweis-lauf.js), in der App und in der Stadt.
 // ============================================================
 import { verlaufAkteur } from "../../akteurKarte.js";
-import { dossierAn } from "./beweis-lauf.js";
+import { dossierAn } from "./dossier-an.js";
 import { anwenden, merkId } from "./geprueft.js";
 import { kontoListe } from "./konto-liste.js";
+import { dienstVon } from "./vertrag.js";
 
-const LISTE = kontoListe({ art: "geprueft", ort: "josan:zwilling:geprueft", anwenden, an: () => dossierAn() });
+const LISTE = kontoListe({ art: "geprueft", ort: "josan:zwilling:geprueft", anwenden, an: () => dossierAn(), frisch: 300000,
+  tausch: async (rpc, offen) => { const l = await rpc("zwilling_geprueft_tausch", { p: offen.flatMap((a) => a.ids.map((id) => ({ id, dienst: a.dienst || "", da: !!a.da, am: a.am }))) }); return Array.isArray(l) ? l : []; } });
 const werJetzt = () => { const a = verlaufAkteur() || {}; return { id: a.id || a.userId || null }; };
 export const geprueftSetzen = LISTE.setzen, geprueftWarten = LISTE.warten, geprueftAbonnieren = LISTE.abonnieren;
 /** [{ id, am }] ; null : aus oder ohne Konto. Derselbe Text ergibt dasselbe Ergebnis (useSyncExternalStore). */
 export const geprueftListe = (wer = werJetzt()) => LISTE.liste(wer);
 /** Der Beweis hat gelesen : gelöst (`da`), oder wieder offen, oder die Person nimmt es zurück. Nur Neues wird geschrieben. */
 export function geprueftMerken(ursache, dinge, da, { wer = werJetzt(), am = new Date() } = {}) {
-  if (!LISTE.bereit(wer)) return false; const ids = [...new Set(dinge.map((d) => merkId(ursache, d.id, am)))]; if (da) wiederWeg(ids); const alt = new Set((LISTE.liste(wer) || []).map((e) => e.id)); return ids.length && (da || ids.some((x) => alt.has(x))) ? LISTE.aendern(wer, { ids, da: !!da, am: am.toISOString() }) : false;
+  if (!LISTE.bereit(wer)) return false; const ids = [...new Set(dinge.map((d) => merkId(ursache, d.id, am)))]; if (da) wiederWeg(ids); const alt = new Set((LISTE.liste(wer) || []).map((e) => e.id)); return ids.length && (da || ids.some((x) => alt.has(x))) ? LISTE.aendern(wer, { ids, da: !!da, am: am.toISOString(), dienst: dienstVon(ursache, dinge) }) : false;
 }
 
 /** Gleich nach dem Öffnen ist manches noch nicht gerechnet : kein Urteil heißt noch einmal fragen, nicht « nichts ». */

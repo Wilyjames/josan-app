@@ -77,7 +77,7 @@ it("ln : mit Grund zurückgeben ; dieselben Gründe wie im LN-Management ; ohne 
   const r = await t[N]({ dinge: d, grund: "unterschrift_fehlt", notiz: "Seite 2" }, CH); expect(weg).toEqual([["KW51|0|0", "unterschrift_fehlt", "Seite 2"]]); expect([r.getan, r.zurueck]).toEqual([d, null]);
 });
 it("ln : liegt schon ein Nachweis da, wird nicht erinnert, sondern angenommen", async () => {
-  const wahl = (grund) => [...ERINNERN, ...NACHWEIS_LOESUNGEN].filter((l) => l.ursache === "ln" && l.passt({ id: ln(0, 0), grund })).map((l) => l.id); expect(wahl("Leistungsnachweis nicht geprüft")).toEqual(["ln-annehmen", "ln-zurueckgeben"]); expect(wahl("Leistungsnachweis fehlt.")).toEqual(["ln-erinnern", "ln-plan"]);
+  const wahl = (grund) => [...ERINNERN, ...NACHWEIS_LOESUNGEN].filter((l) => l.ursache === "ln" && l.passt({ id: ln(0, 0), grund })).map((l) => l.id); expect(wahl("Leistungsnachweis nicht geprüft")).toEqual(["ln-annehmen", "ln-zurueckgeben", "ln-ansehen"]); expect(wahl("Leistungsnachweis fehlt.")).toEqual(["ln-erinnern", "ln-plan"]);
   const k = (grund) => KNOEPFE("ln", [{ id: ln(0, 0), grund }], { drole: "master" }).knoepfe.map((x) => x.id); expect(k("Leistungsnachweis nicht geprüft")).not.toContain("ln-erinnern"); expect(k("Leistungsnachweis fehlt.")[0]).toBe("ln-erinnern");   // eine einzige Erinnerung im Haus (u-erinnern.js)
   const st = { "KW51|0|0": { st: "hochgeladen", ts: "2026-12-14T16:00:00Z", fileId: "f1", wer: "Max Muster" } }, an = [], t = T({ ln: async () => st, lnPruefen: async () => ({ lnAnnehmen: async (a) => { an.push(a.posten.map((p) => p.key)); return { ok: true, neu: a.posten }; }, lnAnnahmeZurueck: async () => ({ ok: true }) }) });
   const r = await t[NACHWEIS_TUER.LN_JA]({ dinge: [ln(0, 0), ln(1, 0)] }, CH); expect(an).toEqual([["KW51|0|0"]]); expect(r.getan).toEqual([ln(0, 0)]); expect(r.nicht[0][1]).toContain("kein eingereichter"); expect((await los(t, r)).nicht).toEqual([]);
@@ -97,4 +97,26 @@ it("nwWissen : ein Knopf, der sicher nein sagt, wird nicht gezeigt ; der Nachtra
     nachweisWissenSetzen({ [d.id]: { zu: [], n: { "projekt-nachtrag": 3 } } }); expect(L("projekt-nachtrag").knopf(1, [d])).toBe("3 Nachträge erfassen");
     await t[NACHWEIS_TUER.WISSEN]({ ursache: "bericht", dinge: [{ id: "tagesbericht:a" }, { id: "tagesbericht:ich" }] }, CH); expect(["a", "ich"].map((x) => L("bericht-erinnern").passt({ id: `tagesbericht:${x}` }))).toEqual([true, false]);
   } finally { nachweisWissenSetzen(null); }
+});
+
+it("jeder Stand hat seine Knöpfe : zurückgegeben, Unterschrift, gemischte Woche, Anforderung ; je Profil ein Weg, die Aufgabe geht ans LN-Management (JUMEAU-3, 25.12.)", () => {
+  const W = `ln-woche:${MO}:0:b1`, K = (id, grund, drole, n = "Mara Muster") => KNOEPFE("ln", [{ id, grund, namen: [n] }], { drole }).knoepfe.map((x) => x.knopf);
+  expect(K(ln(0, 0), "Abgelehnt: Unterschrift fehlt", "lnb")).toEqual(["Mara Muster um Korrektur bitten", "Doch annehmen", "Nachweis ansehen", "In meine Aufgaben"]);
+  expect(K(ln(0, 0), "Abgelehnt. Den Grund zeigt dein Profil nicht.", "teamleiter")).toEqual(["Mara Muster um Korrektur bitten", "Nachweis ansehen", "Aufgabe an das LN-Management"]);
+  expect(K(ln(0, 0), "Leistungsnachweis wartet auf die Unterschrift.", "lnb")).toEqual(["Mara Muster an die Unterschrift erinnern", "In meine Aufgaben"]);
+  expect(K(W, "2 Tage fehlen, 1 Tag eingereicht, noch nicht geprüft.", "lnb")).toEqual(["Mara Muster jetzt erinnern", "Aus dem Plan ausfüllen", "Geprüft, annehmen", "Mit Grund zurückgeben", "Nachweis ansehen", "In meine Aufgaben"]);
+  expect(K("lnanfrage:a1", "Angefordert am 20.12.2026, noch nicht erinnert.", "lnb")).toEqual(["Mara Muster noch einmal erinnern", "Aus dem Plan ausfüllen", "In meine Aufgaben"]);
+  for (const [g, w] of [["Leistungsnachweis eingereicht, noch nicht geprüft.", "Leistungsnachweis prüfen"], ["Abgelehnt: x", "Leistungsnachweis korrigieren lassen"], ["Leistungsnachweis fehlt.", "Leistungsnachweis anfordern"]]) { const k = KNOEPFE("ln", [{ id: ln(0, 0), grund: g }], { drole: "projektmanager" }).knoepfe; expect(k.at(-1).knopf).toBe("Aufgabe an das LN-Management"); expect(k.at(-1).wirkung).toContain(w); }
+  expect(KNOEPFE("pruefen", [{ id: "stoerungen:kompass:ln_ruecklauf_zu_pruefen:gesamt" }], { drole: "projektmanager" }).knoepfe.at(-1).knopf).toBe("Aufgabe an das LN-Management");
+});
+it("wer nur ansieht, hat nichts geändert und nichts falsch gemacht : kein Satz, die Knöpfe bleiben", async () => {
+  const { loesungenSetzen } = await import("../register.js"), { ausfuehren, tuerenSetzen } = await import("../ausfuehren.js"); loesungenSetzen([...NACHWEIS_LOESUNGEN]); tuerenSetzen({ [NACHWEIS_TUER.LN_SEHEN]: async () => ({ getan: [], nicht: [], angesehen: true, text: "", zurueck: null }) });
+  const r = await ausfuehren({ ursache: "ln", loesung: "ln-ansehen", dinge: [{ id: ln(0, 0), grund: "Leistungsnachweis eingereicht, noch nicht geprüft." }], wer: CH }); expect(r).toMatchObject({ ok: false, getan: [], nicht: [], text: "" });
+  loesungenSetzen(null); tuerenSetzen(null);
+});
+it("doch annehmen nur, was zurückgegeben ist ; ansehen öffnet genau das Blatt, schreibt nichts, und sagt es, wenn keine Datei da ist", async () => {
+  const an = [], auf = [], st = { "KW51|0|0": { st: "abgelehnt", motiv: "Unleserlich", ts: "2026-12-14T16:00:00Z", fileId: "f1", wer: "Max Muster" }, "KW51|0|1": { st: "digital", ts: "2026-12-15T16:00:00Z", wer: "Max Muster" } };
+  const t = T({ ln: async () => st, zeigen: async (l) => { auf.push(l); return ""; }, lnPruefen: async () => ({ lnAnnehmen: async (a) => { an.push(a.posten.map((p) => p.key)); return { ok: true, neu: a.posten }; } }) }), N = NACHWEIS_TUER;
+  const s = await t[N.LN_SEHEN]({ dinge: [ln(0, 0)] }, CH); expect(auf).toEqual([[{ id: "f1", name: "Hanau, 14.12.2026" }]]); expect(s).toMatchObject({ getan: [], nicht: [], angesehen: true, zurueck: null }); const o = await t[N.LN_SEHEN]({ dinge: [ln(0, 1)] }, CH); expect(o.nicht[0][1]).toContain("ohne Datei"); expect(o.oeffnen.view).toBe("ln"); expect((await t[N.LN_SEHEN]({ dinge: [ln(0, 0)] }, { drole: "lohn" })).getan).toEqual([]); expect(auf).toHaveLength(1);
+  const r = await t[N.LN_DOCH]({ dinge: [ln(0, 0), ln(0, 1)] }, CH); expect(an).toEqual([["KW51|0|0"]]); expect(r.getan).toEqual([ln(0, 0)]); expect(r.nicht[0][1]).toContain("nicht mehr zurückgegeben");
 });

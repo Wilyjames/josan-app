@@ -15,6 +15,7 @@ import Herkunft from "../../smart/components/Herkunft.jsx";
 import { mitTelefon } from "../telefonLink.jsx";
 import { zustaendigZeile } from "../zustaendig.js";
 import { alsText, angenommen, aufgezaehlt, betrag, geordnet, nurGeld, rechtsVon, spaltenVon, titelVon, verteilen, zeilenVon } from "./zeilen.js";
+import Vorbereitet from "./Vorbereitet.jsx";
 import "./ruhig.css";
 
 const PFAD = Object.freeze({
@@ -92,6 +93,7 @@ export default function AntwortRuhig({ eintrag, zeit = "", laeuft, spricht, kann
   const kopieren = async () => { const ok = await inAblage(alsText(g)); setKopiert(ok); clearTimeout(uhr.current); uhr.current = setTimeout(() => setKopiert(null), 2200); };
   const anker = f.art === "refus" ? "assistent.refus" : f.art === "praezisierung" ? "assistent.praezisierung" : "assistent.antwort";
   const zeileTun = (t) => (t.ziel ? typeof gehZu === "function" && gehZu(t.ziel) : onVorschlag(eintrag, { text: t.text, frage: t.frage, ...(t.sofort ? { sofort: true } : {}) }));
+  if (loest && f.uebersicht && f.fertig) return <Vorbereitet f={f} druecken={eintrag.loesenJa || undefined} onVorschlag={(v) => onVorschlag(eintrag, v)} lesen={kannLesen ? { tun: onLesen, an: spricht } : null} />;
   const leseWort = tt(spricht ? "Vorlesen stoppen" : "Antwort vorlesen");
   return (
     <article className="jr" data-anker={anker} data-art={f.art}>

@@ -51,6 +51,7 @@ export const BEHANDELT = Object.freeze({
   NotificationBell: NICHT, PushOptIn: "réglage du téléphone, aucune donnée de personne", GeraeteBerechtigungen: "réglage du téléphone, aucune donnée de personne",
   JosanBand: NICHT, JosanKnopf: NICHT, JosanWahl: "bouton de choix, aucune donnée", TutorialAnstoss: "tutoriel, aucune donnée de personne",
   SitzungsWache: "garde de session, aucune donnée", LinienLogo: "logo", MaNav: "barre d'onglets", MaCab: "pastilles (compteurs)",
+  NachErstemBild: "attend que le premier écran soit peint, puis rend son enfant (la bande MaZwilling, traitée plus haut) ; aucune donnée",
   LeseFehlerHinweis: "message d'erreur de lecture", DatumFeld: "champ de date", DateiVorschau: NICHT,
 });
 
