@@ -4,7 +4,7 @@
    PISTEN.bauen({ kern, naechste, fakten, stadt, kmh, puffer }) → [Spur], nach id geordnet
      stadt  : { ma: MA, bs: BS, fz: DATEN.fz mit n, haus } : nur für Namen und Plätze (ma.N, bs.N, fz.K)
      fakten : was die App festgehalten hat (kern.film), alles darf fehlen
-       fahrten [{ b, beginn, ab, bis?, fz, fahrer, mit: [N], ok }]   ab = Abfahrt laut Fahrgemeinschaft ; fz = K des Fahrzeugs
+       fahrten [{ tag, b, beginn, ab, fzi | fz, fahrer, mit: [N] }]   ab = Abfahrt laut Fahrgemeinschaft ; fzi = Platz des Fahrzeugs im Fuhrpark (OBJ), fz = K
        ist     [{ p, b, von, bis, pausen?: [[von, bis]] }]           gemessene Arbeitszeit
    Regeln: Abwesenheit geht vor Plan. Gemessen geht vor Plan. Was niemand eingetragen hat, heißt 'unbekannt' mit quelle 'fehlt' und einem Satz ; nichts wird geraten.
      Nacht = 23 bis 6 Uhr (die Nachtzeit des Arbeitszeitgesetzes): wer dann nicht eingeteilt ist, schläft, im Bett der Unterkunft oder zu Hause.
@@ -44,7 +44,7 @@ const PISTEN = (() => {
     }
     const med = l => { const s = [...l].sort((a, b) => a - b), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
     const entf = (i, b) => KM.get(i + '|' + b) || (alle.has(b) ? { km: med(alle.get(b)), art: 'geschaetzt' } : null), min = km => (kmh > 0 && km != null && Number.isFinite(km) ? Math.max(1, Math.round(km / kmh * 60)) : null);
-    return { pers, eng: [...eng.values()], fz, halter, betten, entf, min, puffer: puffer > 0 ? puffer : 0, fk: fakten || {} };
+    return { pers, eng: [...eng.values()], fz, halter, betten, entf, min, puffer: puffer > 0 ? puffer : 0, fk: { ...(fakten || {}), fahrten: L((fakten || {}).fahrten).map(f => ({ ...f, fz: f.fzi == null ? f.fz : FZ.get(f.fzi) ?? -1, tag: f.tag || (f.beginn != null ? tagVon(f.beginn) : f.ab != null ? tagVon(f.ab) : '') })) } };
   }
 
   function bauen(ein) {
@@ -54,7 +54,7 @@ const PISTEN = (() => {
     /* wo jemand die Nacht nach diesem Tag verbringt */
     const heim = (i, tag) => { const b = D.betten.find(x => x.p === i && x.von <= tag && (!x.bis || tag < x.bis)); return b ? { ort: 'prof.unterkunft', haus: b.haus, bett: b, tag } : { ort: 'ma.' + i, haus: '', bett: null, tag }; };
     const werk = k => D.fz.get(k) && D.fz.get(k).werk, meins = (i, t) => { for (const [k, l] of D.halter) if (!werk(k) && l.some(x => x.p === i && x.von <= t && t < x.bis)) return k; return -1; };
-    const fahrtVon = (i, s) => L(D.fk.fahrten).find(f => f.b === s.b && f.beginn != null && Math.abs(f.beginn - s.planVon) < 720 && tagVon(f.beginn) === tagVon(s.planVon) && (f.fahrer === i || L(f.mit).includes(i))) || null;
+    const fahrtVon = (i, s) => D.fk.fahrten.find(f => f.b === s.b && f.tag === tagVon(s.planVon) && (f.fahrer === i || L(f.mit).includes(i))) || null;
     const strecke = (i, b, h) => (b < 0 ? null : h.bett ? (h.bett.b === b && h.bett.km != null ? { km: h.bett.km, art: 'haus' } : null) : D.entf(i, b));
     /* der Weg zu einer Schicht: { ab, an, min, fz, fuhr, text } ; min null = die Fahrzeit fehlt */
     function anreise(i, s, h) {
@@ -62,7 +62,7 @@ const PISTEN = (() => {
       /* in einem Auto gilt für alle der Weg der Person, die fährt */
       const e = !fahrer && f.fahrer >= 0 ? strecke(f.fahrer, s.b, heim(f.fahrer, h.tag)) : strecke(i, s.b, h), m = e ? D.min(e.km) : null;
       if (f && f.ab != null && f.ab < s.von) { const an = m != null ? Math.min(f.ab + m, s.von) : s.von; return { ab: f.ab, an, min: an - f.ab, fz: k, fahrer, text: `Abfahrt ${uhr(f.ab)} laut Fahrgemeinschaft` + (m == null ? ', Ankunft spätestens zum Beginn' : '') }; }
-      if (m == null) return { min: null, fz: k, fahrer, text: s.b < 0 ? 'Die Baustelle ist nicht gelesen, die Fahrt fehlt' : `Die Fahrzeit nach ${bn(s.b)} fehlt` };
+      if (m == null) return { min: null, fz: k, fahrer, text: s.b < 0 ? 'Die Baustelle ist nicht gelesen, die Fahrt fehlt' : `Die Fahrzeit nach ${bn(s.b)} fehlt` + (f && f.ab != null ? `. Die eingetragene Abfahrt ${uhr(f.ab)} liegt nicht vor dem Beginn` : '') };
       return { ab: s.von - m - D.puffer, an: s.von - D.puffer, min: m, fz: k, fahrer, text: 'laut Plan' + (e.art === 'geschaetzt' ? ', geschätzt nach den Fahrten der Kollegen' : '') };
     }
     const mitFz = r => (r.fz >= 0 ? ['fz.' + r.fz] : undefined);
@@ -99,22 +99,22 @@ const PISTEN = (() => {
         const abf = hin && hin.min != null ? hin.ab : null;
         if ((rb != null && rb > b) || (abf != null && abf < a) || (rb != null && abf != null && rb > abf)) { q.zu(b, { zustand: 'unbekannt', ort: vonBs ? 'bs.' + A.b : 'ma.' + i, quelle: 'fehlt', text: vonBs && nachBs ? `Zwischen ${bn(A.b)} und ${bn(Z.b)} reicht die Zeit laut Plan nicht für den Weg nach Hause` : 'Die Fahrzeit passt laut Plan nicht in diese Zeit' }); return; }
         let kommt = 0;
-        if (zur) { kommt = a; const w = { von: 'bs.' + A.b, nach: ha.ort }; if (rb != null) { q.zu(rb, { zustand: 'faehrt', weg: w, quelle: 'plan', mit: mitFz(zur), text: ha.haus ? `fährt in die Unterkunft ${ha.haus}, laut Plan` : 'fährt nach Hause, laut Plan' }); } else q.zu(Math.min(sicherNach(a, b), abf != null ? abf : b), { zustand: 'unbekannt', ort: w.von, quelle: 'fehlt', mit: mitFz(zur), text: `Rückweg: ${zur.text}` }); }
+        if (zur) { kommt = a; const w = { von: 'bs.' + A.b, nach: ha.ort }; if (rb != null) { q.zu(rb, { zustand: 'faehrt', weg: w, quelle: 'plan', mit: mitFz(zur), _f: zur.fahrer, text: ha.haus ? `fährt in die Unterkunft ${ha.haus}, laut Plan` : 'fährt nach Hause, laut Plan' }); } else q.zu(Math.min(sicherNach(a, b), abf != null ? abf : b), { zustand: 'unbekannt', ort: w.von, quelle: 'fehlt', mit: mitFz(zur), _f: zur.fahrer, text: `Rückweg: ${zur.text}` }); }
         if (!hin) { daheim(q, i, b, kommt, false); return; }
-        if (abf != null) { daheim(q, i, Math.max(q.t, abf), kommt, true); q.zu(hin.an, { zustand: 'faehrt', weg: { von: hz.ort, nach: 'bs.' + Z.b }, quelle: 'plan', mit: mitFz(hin), text: `fährt nach ${bn(Z.b)}, ${hin.text}` }); q.zu(b, { zustand: 'steht', ort: 'bs.' + Z.b, quelle: 'plan', text: `wartet in ${bn(Z.b)} auf den Beginn` }); return; }
-        daheim(q, i, sicherVor(q.t, b), kommt, true); q.zu(b, { zustand: 'unbekannt', ort: hz.ort, quelle: 'fehlt', mit: mitFz(hin), text: `Hinweg: ${hin.text}` });
+        if (abf != null) { daheim(q, i, Math.max(q.t, abf), kommt, true); q.zu(hin.an, { zustand: 'faehrt', weg: { von: hz.ort, nach: 'bs.' + Z.b }, quelle: 'plan', mit: mitFz(hin), _f: hin.fahrer, text: `fährt nach ${bn(Z.b)}, ${hin.text}` }); q.zu(b, { zustand: 'steht', ort: 'bs.' + Z.b, quelle: 'plan', text: `wartet in ${bn(Z.b)} auf den Beginn` }); return; }
+        daheim(q, i, sicherVor(q.t, b), kommt, true); q.zu(b, { zustand: 'unbekannt', ort: hz.ort, quelle: 'fehlt', mit: mitFz(hin), _f: hin.fahrer, text: `Hinweg: ${hin.text}` });
       };
       let A = null; for (const Z of bl) { if (Z.bis <= VON) { A = Z; continue; } if (Z.von >= BIS) break; luecke(A, Z); if (Z.art === 'weg') q.zu(Math.min(Z.bis, BIS), { zustand: 'abwesend', ort: 'ma.' + i, quelle: 'plan', text: 'abwesend' }); else arbeit({ ...Z, bis: Math.min(Z.bis, BIS) }); A = Z; }
       if (q.t < BIS) luecke(A, null); const spur = { id: 'ma.' + i, art: 'person', name: p.name, s: q.s }; aus.push(spur); je.set(i, spur);
     }
 
     /* ---------- Fahrzeuge: sie bewegen sich mit der Person, die fährt ---------- */
-    const faehrtSelbst = (i, s) => { const n = fahrtNahe(i, s); return !n || n.fahrer === i; }, fahrtNahe = (i, s) => L(D.fk.fahrten).find(f => (f.fahrer === i || L(f.mit).includes(i)) && f.beginn != null && Math.abs(f.beginn - s.bis) < TAG && (s.weg ? s.weg.nach === 'bs.' + f.b || s.weg.von === 'bs.' + f.b : true)) || null;
+    /* _f = die Person fährt selbst (Mitfahrende tragen dieselbe Zeit und zählen nicht doppelt) ; am Ende fällt das Zeichen weg */
     for (const f of [...D.fz.values()].sort((a, b) => a.k - b.k)) {
       const id = 'fz.' + f.k, q = band(VON), H = L(D.halter.get(f.k)).slice().sort((a, b) => a.von - b.von), hat = t => { const h = H.find(x => x.von <= t && t < x.bis); return h ? h.p : -1; };
       if (f.werk) { q.zu(BIS, { zustand: 'werkstatt', ort: id, quelle: 'plan', text: 'in der Werkstatt, laut Fuhrpark' }); aus.push({ id, art: 'fahrzeug', name: f.name, s: q.s }); continue; }
       /* alle Fahrten mit diesem Fahrzeug, je Person, die es fährt ; Mitfahrende tragen dieselbe Zeit und zählen nicht doppelt */
-      const ev = []; for (const [i, sp] of je) for (const s of sp.s) if (L(s.mit).includes(id) && faehrtSelbst(i, s)) ev.push({ de: s.de, bis: s.bis, i, s }); ev.sort((a, b) => a.de - b.de || a.i - b.i);
+      const ev = []; for (const [i, sp] of je) for (const s of sp.s) if (L(s.mit).includes(id) && s._f) ev.push({ de: s.de, bis: s.bis, i, s }); ev.sort((a, b) => a.de - b.de || a.i - b.i);
       const sitzt = (s, i) => L([...je].filter(([, sp]) => sp.s.some(x => x.de < s.bis && x.bis > s.de && L(x.mit).includes(id) && x.zustand === s.zustand)).map(([n]) => 'ma.' + n)), daheimOrt = t => { const h = hat(t); if (h < 0) return id; const sp = je.get(h), s = sp && bei(sp, t); return s && s.ort && !s.ort.startsWith('bs.') ? s.ort : 'ma.' + h; };
       let wo = null; const stehen = bis => { while (q.t < bis) { const t = q.t, h = hat(t), wechsel = Math.min(bis, ...H.flatMap(x => [x.von, x.bis]).filter(x => x > t)), ort = wo || daheimOrt(t); q.zu(wechsel, { zustand: 'steht', ort, quelle: 'plan', text: ort === id ? 'steht im Fuhrpark, niemandem zugeordnet' : ort.startsWith('bs.') ? `steht in ${bn(+ort.slice(3))}` : `steht bei ${(D.pers.get(h) || {}).name || 'der Person, die es fährt'}` }); if (hat(wechsel) !== h) wo = null; } };
       for (const e of ev) { if (e.bis <= q.t) continue; if (e.de > q.t) stehen(e.de); const frei = hat(e.de) < 0, w = e.s.weg ? { von: frei && !e.s.weg.von.startsWith('bs.') ? id : e.s.weg.von, nach: frei && !e.s.weg.nach.startsWith('bs.') ? id : e.s.weg.nach } : null, nm = (D.pers.get(e.i) || {}).name || '';
@@ -131,7 +131,7 @@ const PISTEN = (() => {
       for (let k = 0; k < t.length - 1; k++) { const da = l.filter(x => x[0] <= t[k] && x[1] > t[k]), wer = [...new Set(da.map(x => x[2]).filter(Boolean))], ort = 'bs.' + b; if (wer.length) q.zu(t[k + 1], { zustand: 'arbeitet', ort, quelle: da.some(x => x[3] === 'gemessen') ? 'gemessen' : 'plan', mit: wer, text: wer.length === 1 ? 'eine Person arbeitet hier' : `${wer.length} Personen arbeiten hier` }); else if (da.length) q.zu(t[k + 1], { zustand: 'unbekannt', ort, quelle: 'fehlt', text: 'Schicht geplant, niemand ist da' }); else q.zu(t[k + 1], { zustand: 'frei', ort, quelle: 'plan', text: 'keine Schicht' }); }
       aus.push({ id: 'bs.' + b, art: 'baustelle', name: bn(b), s: q.s });
     }
-    for (const p of aus) p.s = p.s.filter(x => x.bis > VON0 && x.de < BIS0).map(x => ({ ...x, de: Math.max(x.de, VON0), bis: Math.min(x.bis, BIS0) }));
+    for (const p of aus) p.s = p.s.filter(x => x.bis > VON0 && x.de < BIS0).map(({ _f, ...x }) => ({ ...x, de: Math.max(x.de, VON0), bis: Math.min(x.bis, BIS0) }));
     return aus.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
   }
   /* das Stück einer Spur zur Zeit t ; davor das erste, danach das letzte */
