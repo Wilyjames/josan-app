@@ -37,7 +37,7 @@ export default function Lehren({ satz, muster: musterFest = null, als = null, dr
         {suche}{liste}
         {wahl ? <div className="wlt-probe" data-anker="wily-lehren.probe" role="status">
           <p>{vor === null ? tt("Wily probiert es aus …") : vor.stand === "fehlt" ? tt("Dafür fehlt etwas in deinem Satz, zum Beispiel die Person oder der Tag. Sag den Auftrag bitte noch einmal ganz.") : DANACH(vor)}</p>
-          {vor && (vor.stand === "karte" || vor.stand === "antwort") ? <div className="wlt-akt"><button type="button" className="btn-prim" data-anker="wily-lehren.merken" disabled={stand === "laeuft"} onClick={merken}>{tt(stand === "laeuft" ? "Wird gespeichert …" : !merk || !wahl.b.heisst ? "Ja, das meine ich" : regelt ? "Stimmt, für alle merken" : "Stimmt, merk dir das")}</button></div> : null}
+          {vor && (vor.stand === "karte" || vor.stand === "antwort") ? <div className="wlt-akt"><button type="button" className="btn-prim" data-anker="wily-lehren.merken" disabled={stand === "laeuft"} title={stand === "laeuft" ? tt("Wird gespeichert …") : ""} onClick={merken}>{tt(stand === "laeuft" ? "Wird gespeichert …" : !merk || !wahl.b.heisst ? "Ja, das meine ich" : regelt ? "Stimmt, für alle merken" : "Stimmt, merk dir das")}</button></div> : null}
           {vor && merk && wahl.b && !wahl.b.heisst ? <p className="wlt-leise">{tt("Der Auftrag nennt etwas, das nur heute gilt. Wily macht es jetzt, merkt es sich aber nicht.")}</p> : null}
         </div> : null}
       </> : <>
@@ -46,7 +46,7 @@ export default function Lehren({ satz, muster: musterFest = null, als = null, dr
         {dazu ? <p className="wlt-dazu" data-anker="wily-lehren.dazu">{tt("Darunter steht der Knopf")} „{tt(dazu.z.titel)}“. <button type="button" className="btn-ghost" onClick={() => setDazu(null)}>{tt("Weg damit")}</button></p> : <>{suche}{liste}</>}
         {regelt ? <fieldset className="wlt-kreis"><legend>{tt("Wer bekommt diese Antwort?")}</legend>{[["alle", "Alle, auch die Mitarbeiter-App"], ["buero", "Nur das Büro"]].map(([k, w]) => <label key={k}><input type="radio" name={`${id}k`} checked={kreis === k} onChange={() => setKreis(k)} />{tt(w)}</label>)}</fieldset> : null}
         {text.trim() ? <div className="wlt-probe" data-anker="wily-lehren.probe"><p>{tt("Dann antwortet Wily:")} „{text.trim()}“</p></div> : null}
-        <div className="wlt-akt"><button type="button" className="btn-prim" data-anker="wily-lehren.antwort-merken" disabled={stand === "laeuft" || text.trim().length < 8 || !merk} onClick={antworten}>{tt(stand === "laeuft" ? "Wird gespeichert …" : regelt ? "Stimmt, merken" : "Stimmt, merk dir das")}</button></div>
+        <div className="wlt-akt"><button type="button" className="btn-prim" data-anker="wily-lehren.antwort-merken" disabled={stand === "laeuft" || text.trim().length < 8 || !merk} title={stand === "laeuft" ? tt("Wird gespeichert …") : text.trim().length < 8 ? tt("Schreib erst deine Antwort") : ""} onClick={antworten}>{tt(stand === "laeuft" ? "Wird gespeichert …" : regelt ? "Stimmt, merken" : "Stimmt, merk dir das")}</button></div>
       </>}
       {wort ? <p className="wlt-meldung" role="alert" data-anker="wily-lehren.wort">{tt(wort)}</p> : null}
       {onZu ? <div className="wlt-akt"><button type="button" className="btn-ghost" data-anker="wily-lehren.zu" onClick={onZu}>{tt("Schließen")}</button></div> : null}
