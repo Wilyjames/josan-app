@@ -1,6 +1,6 @@
 // ZWILLING-LOHN 1223 — la chaîne du mois de paie : états vrais, qui est dran, ce qui bloque. Personnes et montants fictifs.
 import { describe, it, expect } from "vitest";
-import { lohnKette, monatDran, naechsterMonat, vorigerMonat, SCHRITTE } from "../kette.js";
+import { lohnKette, monatDran, naechsterMonat, vorigerMonat, SCHRITTE, RUECKGAENGIG } from "../kette.js"; import { RUECKNAHME } from "../../../assistent/handelnBueroHilfe.js";
 
 const M = "2026-11", punkt = (id, offen) => ({ id, label: id, offen });
 const zeile = (n, x = {}) => ({ name: `Muster ${n}`, maId: `m${n}`, brutto: 100 * n, auszahlung: 90 * n, ...x });
@@ -58,6 +58,7 @@ describe("lohnKette", () => {
     const F = { [`${M}|m1`]: { status: "zurückgenommen", freigabeZurueckGrund: "Stunden falsch" } };
     const { s } = je(welt({ freigaben: F })); expect(s.freigabe.bereite.map((x) => x.name)).toEqual(["Muster 2"]); expect(s.freigabe.personen.map((x) => x.text)).toEqual(["Freigabe zurückgenommen: Stunden falsch", "bereit"]);
     expect(s.freigabe.grund).toContain("Bei 1 Person wurde die Freigabe zurückgenommen: im Lohn einzeln neu freigeben"); expect(s.freigabe.stand).toBe("offen");
+    { const w = je(welt({ freigaben: { [`${M}|m1`]: { status: "zurückgenommen", freigabeZurueckGrund: RUECKGAENGIG } } })).s.freigabe; expect(RUECKGAENGIG).toBe(RUECKNAHME); expect(w.bereite.map((x) => x.name)).toEqual(["Muster 1", "Muster 2"]); expect(w.personen[0].text).toBe("bereit"); }   // « Rückgängig » : sofort wieder freigebbar
     expect(je(welt({ freigaben: { [`${M}|m1`]: { status: "zurückgenommen" } } })).s.freigabe.personen[0].text).toBe("Freigabe zurückgenommen");
   });
   it("Vorschuss : demandé, puis accordé mais pas retenu", () => {

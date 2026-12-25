@@ -3,6 +3,7 @@
 //  Chaque porte agit sur exactement les lignes reçues, puis relit : ce qu'aucune relecture ne confirme n'est pas « getan ». Le retour est relu aussi.
 //  Portes de la maison : notifications/repository.js · koordination/repository.js · tagesbericht/ablaufRepository.js · dispoteam/gruppe.js · chat/teamRechte.js.
 // ============================================================
+import { relaisFeld } from "./relais.js";
 import { berlinTag, berlinTagPlus } from "../../dates.js";
 import { verlaufAkteur } from "../../akteurKarte.js";
 import { kontoAktuell } from "../../storage.js";
@@ -112,7 +113,7 @@ export const TUEREN = {
   async meldungAufgabe({ ursache, zeilen }, wer) {
     const repo = await koordination(), an = [], neu = [], ok = new Set(), fehler = new Map();
     for (const [p, l] of jeProfil(zeilen, wer.drole)) try {
-      const t = await repo.todoSpeichern({ titel: (l.length === 1 ? `${txt(l[0].name)} klären` : `${l.length} Punkte klären: ${namen(l, 4)}`).slice(0, 160), beschreibung: l.length > 4 ? einmal(l.map((d) => txt(d.name)).filter(Boolean)).slice(0, 60).join("\n") : "", besitzerRolle: p, deadline: berlinTagPlus(heute(wer), 1), prioritaet: "wichtig", quelle: "zugewiesen", zugewiesenVon: wer.drole, gesetztVon: wer.drole, clientRequestId: `zwilling:${ursache}:${p}:${heute(wer)}:${kennung(l)}` });
+      const t = await repo.todoSpeichern({ titel: (l.length === 1 ? `${txt(l[0].name)} klären` : `${l.length} Punkte klären: ${namen(l, 4)}`).slice(0, 160), beschreibung: l.length > 4 ? einmal(l.map((d) => txt(d.name)).filter(Boolean)).slice(0, 60).join("\n") : "", besitzerRolle: p, deadline: berlinTagPlus(heute(wer), 1), prioritaet: "wichtig", quelle: "zugewiesen", zugewiesenVon: wer.drole, gesetztVon: wer.drole, ...relaisFeld(wer, l.map((d) => d.id)), clientRequestId: `zwilling:${ursache}:${p}:${heute(wer)}:${kennung(l)}` });
       if (!t || !t.id) throw new Error(ANTWORT_FEHLT); neu.push(t.id); an.push(PROFIL_NAME[p] || p); ids(l).forEach((x) => ok.add(x));
     } catch (e) { ids(l).forEach((x) => fehler.set(x, grundVon(e))); }
     return { getan: ids(zeilen).filter((x) => ok.has(x)), nicht: zeilen.filter((d) => !ok.has(d.id)).map((d) => [d.id, fehler.get(d.id) || NIEMAND]), text: an.length ? zeit(`Aufgabe an ${an.join(", ")}`, wer) : "Keine Aufgabe angelegt", zurueck: neu.length ? zurueckZu("meldungAufgabeZurueck", { aufgaben: neu }, zeilen) : null };

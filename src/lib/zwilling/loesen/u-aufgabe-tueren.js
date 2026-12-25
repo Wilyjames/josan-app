@@ -1,4 +1,5 @@
 // DER ZWILLING LÖST · AUFGABE, DIE TÜREN (JUMEAU-1, 24.12.2026) — die Koordination, wie im Schirm Aufgaben ; für das Qualitätsmanagement ein Hinweis in der Glocke des Dienstes.
+import { relaisFeld } from "./relais.js";
 import { berlinTag, berlinTagPlus } from "../../dates.js";
 import { wortFuer } from "./u-aufgabe.js";
 import { DIENST, nichts, uhr } from "./vertrag.js";
@@ -11,7 +12,7 @@ export function titelVon(ursache, namen, n) { const l = [...new Set(L(namen))], 
 export const TUEREN = {
   async aufgabeGeben({ dinge, an, ursache, namen }, wer) {
     if (!DIENST[an]) return nichts(dinge, "Dafür gibt es keinen Dienst."); const selbst = an === wer.drole, l = [...new Set(L(namen))];
-    const t = await (await koordination()).todoSpeichern({ titel: titelVon(ursache, namen, dinge.length), beschreibung: l.length > 3 ? l.slice(0, 60).join("\n") : "", besitzerRolle: an, deadline: berlinTagPlus(berlinTag(wer.jetzt), 1), prioritaet: "wichtig", quelle: selbst ? "selbst" : "zugewiesen", ...(selbst ? {} : { zugewiesenVon: wer.drole }), gesetztVon: wer.drole });
+    const t = await (await koordination()).todoSpeichern({ titel: titelVon(ursache, namen, dinge.length), beschreibung: l.length > 3 ? l.slice(0, 60).join("\n") : "", besitzerRolle: an, deadline: berlinTagPlus(berlinTag(wer.jetzt), 1), prioritaet: "wichtig", quelle: selbst ? "selbst" : "zugewiesen", ...(selbst ? {} : { zugewiesenVon: wer.drole }), gesetztVon: wer.drole, ...relaisFeld(wer) });
     return { getan: dinge, nicht: [], text: selbst ? `In deinen Aufgaben, ${uhr(wer.jetzt)}` : `Aufgabe an ${DIENST[an]}, ${uhr(wer.jetzt)}${t && t.glockeFehler ? ". Der Dienst ist noch nicht benachrichtigt." : ""}`, zurueck: t && t.id ? { porte: "aufgabeZurueck", args: { id: t.id, dinge } } : null };
   },
   async aufgabeZurueck({ id, dinge }, wer) {

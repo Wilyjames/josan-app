@@ -4,7 +4,7 @@
 import { supabase } from '../../../../supabase.js'
 import { gelesenNehmen } from '../../../../lib/nurNeues1224.js'
 import { _readFromFuerBank as karteSetzen, schalterAn } from '../../../../data/backendFlag.js'
-import { frischEreignis } from '../../../../lib/frische.js'
+import { frischEreignis, stillZeugnisNehmen } from '../../../../lib/frische.js'
 import { leseFehlerListe, aufLeseFehler } from '../../../../lib/leseFehler.js'
 import { setVerlaufAkteur } from '../../../../lib/verlauf.js'
 import { rechteLaden, rechteLeihen } from '../../../../lib/rechte.js'
@@ -54,7 +54,7 @@ export async function motorStarten({ profil, karte, akteur, geliehen, rechte: sc
   })
   return {
     async nachricht(d) {
-      if (d.art === 'karte') return karteSetzen(d.karte)
+      if (d.art === 'karte') return karteSetzen(d.karte); if (d.art === 'still') return stillZeugnisNehmen(d.zeugnis)   // Z1 25.12 : ce que le canal de la page atteste inchangé n'est pas relu
       if (d.art === 'geliehen') return leihe(d.geliehen)
       if (d.art === 'tabellen') return A.tabellen().then((t) => senden({ art: 'tabellen', t }), (e) => senden({ art: 'tabellen', fehler: String((e && e.message) || e).slice(0, 300) }))
       if (d.art === 'wecken') { unterwegsVergessen(); const t = d.tabellen ? new Set(d.tabellen) : undefined; for (const n of t || []) if (n.startsWith('app_state#')) for (const f of [...hoerer]) { try { f({ key: n.slice(10) }) } catch (e) { console.error(e) } } const erst = !gerufen++; if (t && t.has('role_permissions') || (!erst && (!t || t.has(ALLES)))) rechteDa = rechte(); await rechteDa; return A.wecken(t) }

@@ -66,6 +66,7 @@ export const MA_FAUL = [
 export const MA_WERKZEUG = [
   "node_modules/jspdf/dist/jspdf.es.min.js",
   "src/lib/dateiWarteIdb.js",
+  "src/modules/assistent/jaWartenHost.js",   // 25.12.2026 : les portes d'un « Ja » donné sans réseau (components/JaWarten1224.jsx les demande quand il en attend un)
   // 23.12.2026 : ce que l'app du MA demande à CHAQUE démarrage. La page le mettait au cache en passant, mais une nouvelle version installée
   // juste avant une coupure n'avait pas encore été ouverte : tout le reste attendait dans la réserve, et l'app elle-même manquait.
   "src/ma/MaSchlank.jsx", "src/legacy/App.jsx", "src/lib/vernetzung/pont.js", "src/lib/liesZeile.js", "src/lib/faulVorladen.js", "src/lib/dokument/maKatalog.js", "src/modules/v2/anschluss/vertretungSicht1219.js",

@@ -92,3 +92,11 @@ describe("kurz gesagt", () => {
   });
   it("vom kurzen Satz bis zur Karte", async () => { expect(karte(await sag(kurz("helme sind gekommen")))).toContain("3 → 7"); expect(karte(await sag(kurz("stiefel 44 sind jetzt noch 12 da")))).toContain("Stiefel Größe 44"); expect(halt(await sag(kurz("lösch die 250 € miete büro")))).toContain("Es fehlt der Grund"); const l = await ja(await sag(kurz("250 € miete lager als kosten eintragen"))); expect(VW().kostenPositionen.at(-1)).toMatchObject({ bezeichnung: "Miete lager", betrag: 250 }); await zurueck(l); });
 });
+describe("Urlaubsverfall", () => {
+  it("nur mit Grund und nur, was gebucht ist ; Ja nimmt die Marke, Rückgängig bucht sie wieder", async () => {
+    expect(halt(await sag("Heb den Urlaubsverfall auf: falsch gebucht"))).toContain("kein Verfall gebucht"); MEM["state:verwaltung"].uebertragVerfallGebucht = { 2026: "2026-04-01T06:00:00.000Z" }; expect(halt(await sag("Heb den Urlaubsverfall 2026 auf"))).toContain("Es fehlt der Grund");
+    const b = await sag("Heb den Urlaubsverfall 2026 auf: falsch gebucht"); expect(karte(b)).toContain("gilt für alle Urlaubskonten"); const l = await ja(b); expect(l.ok, JSON.stringify(l)).toBe(true); expect(VW().uebertragVerfallGebucht[2026]).toBeUndefined(); expect((await zurueck(l)).ok).toBe(true); expect(VW().uebertragVerfallGebucht[2026]).toBeTruthy();
+    expect(await sag("Heb den Urlaubsverfall 2026 auf: x", E)).toBe(null);
+  });
+  it("ein halber Urlaubstag wird nie als ganzer eingetragen", async () => { expect(halt(await sag("Trag für Dario Beispiel einen halben Tag Urlaub am 30.12.2026 ein"))).toContain("Halbe Urlaubstage kennt die App nicht"); });
+});

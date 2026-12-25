@@ -31,7 +31,7 @@ export function kommendeSchichten(weeks, jetzt = Date.now()) {
     const bau = txt(L(b && b.titles)[tag]), D = L(b && b.days)[tag] || {}, iso = isoDay(dayDate(w.monday, tag)); if (!bau || !iso || iso < heute || niemandVorOrt(D.status)) continue;
     const ab = parseHM(txt(D.uhrzeit).split(/[-–]/)[0].trim()); if (iso === heute && ab != null && ab <= min) continue;
     const leute = L(b.pers).map((p, pi) => { const z = effektiveZelle(p && p.perDay && p.perDay[tag]); return z.name ? { name: z.name, maId: txt(z.maId), pi } : null; }).filter(Boolean);
-    aus.push({ id: `${txt(w.tag)}|${block}|${tag}`, weekTag: txt(w.tag), block, tag, iso, bau, leute });
+    aus.push({ id: `${txt(w.tag)}|${block}|${tag}`, weekTag: txt(w.tag), block, tag, iso, bau, leute, frei: L(b.pers).filter((p) => { const c = L(p && p.perDay)[tag] || {}; return txt(c.funktion) && !txt(c.gemeldet) && !txt(c.abgerechnet); }).length });
   } });
   return aus;
 }
@@ -131,6 +131,7 @@ async function wegeJetzt(dinge, { standVon, jetzt, absagen, anzahl, darf, fahrte
     // qui est déjà promis au premier passage n'est pas promis une deuxième fois
     for (const x of Object.values(je)) for (const s of x.wege[0] ? x.wege[0].g.schichten : []) { const iso = (alle.find((y) => y.id === s.id) || {}).iso; for (const p of s.personen) ev.push({ art: "ausfall", personId: p.id || `name:${p.name}`, von: iso, bis: iso }); }
     const z = ids.length ? await sauber({ ...ohneMaterial, fuhrpark: null, unterkuenfte: null }, ids) : null; if (z && z.r && z.r.gelesen === true) eintragen(z, leer, ["Fahrzeug und Unterkunft bleiben dort zu klären"]); }
+  for (const d of dinge) if (je[d.id]) { const l = von.get(d.id).l; je[d.id].da = Object.fromEntries(l.map((s) => [s.id, s.leute.map((p) => p.name)])); je[d.id].wo = Object.fromEntries(l.map((s) => [s.id, [s.bau, s.iso]])); je[d.id].voll = l.length > 0 && l.every((s) => !s.frei) && !faelltAus.length; }   // qui est là au moment du calcul : inzwischen.js dit qui est venu depuis
   return { je, weeks: stand.weeks };
 }
 /** « Einsatz freigeben » : les Schichten que CETTE absence laisse vides, et qui peut les prendre. → { wege, grund?, offen, weeks } | null */

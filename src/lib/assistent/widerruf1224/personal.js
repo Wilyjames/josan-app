@@ -21,5 +21,6 @@ export const PERSONAL_WIDERRUF = Object.freeze({
   dokumentPflichtSetzen: { porte: "dokumentPflichtZurueck", text: "Die Pflicht wieder zurückstellen" },
   einsatzFreigeben: { porte: "einsatzFreigebenZurueck", text: "Die Freigabe wieder öffnen" },
   funktionenAendern: { porte: "funktionenZurueck", text: "Die bisherigen Funktionen wieder eintragen" },
+  urlaubVerfallAufheben: { porte: "urlaubVerfallWieder", text: "Den Verfall wieder buchen" },
   checkinZeitSetzen: { porte: "checkinZeitZurueck", text: "Die bisherige Uhrzeit wieder eintragen" },
 });
