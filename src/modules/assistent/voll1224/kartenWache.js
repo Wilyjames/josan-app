@@ -79,6 +79,7 @@ function alteLuecke(saetze, b, { welt = null, jetzt = new Date() } = {}) {
   const Z = zahlen(k); for (const g of betraege(s)) if (!Z.has(g.n)) return { art: "betrag", text: `Den Betrag ${g.wort} finde ich in „${txt(b.titel)}“ nicht wieder.` };
   const T = tmIn(`${k} ${k.split(/ · |: /u).map(datumZahlen).join(" · ")}`), D = tage(s, jetzt), heute = berlinTag(jetzt);
   for (const t of D) {
+    if (new RegExp(`(?:^|\\s)nicht\\s+(?:am\\s+)?${klein(t.wort).replace(/[.*+?^${}()|[\]\\]/gu, "\\$&")}(?=$|[\\s,.])`, "u").test(klein(s))) continue;   // « nicht heute, morgen früh »
     const wie = [t.tm, t.wort, ...(t.iso === heute ? ["heute", "sofort", "jetzt"] : t.iso === berlinTagPlus(heute, 1) ? ["morgen"] : [])]; if (!T.has(t.tm) && !wie.some((w) => kk.includes(klein(w))) && !(t.iso && gleicherWochentag(t, b, k)) && !(plan && t.vor === "bis" && t.iso && hatWochentag(t, k))) return { art: "tag", text: `„${t.vor ? `${t.vor} ` : ""}${t.wort}“ finde ich in „${txt(b.titel)}“ nicht wieder.` };
     if (t.vor === "bis" && !D.some((x) => x.tm === t.tm && x.vor === "ab") && new RegExp(`\\bab\\s+(?:dem\\s+)?${t.tm.replace(/\./gu, "\\.")}`, "iu").test(k) && !new RegExp(`\\bbis\\s+(?:zum\\s+)?${t.tm.replace(/\./gu, "\\.")}`, "iu").test(k)) return { art: "tag", text: `Du sagst „bis ${anzeigeTag(t.wort)}“, gelesen habe ich „ab“.` };
   }
