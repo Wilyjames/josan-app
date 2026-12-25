@@ -197,10 +197,10 @@ describe("⑥ MA-Heute : dieselbe Wärme — Begrüßung, nächste Schicht, was 
 });
 
 describe("⑦ Zeilen neutral", () => {
-  it("App.jsx 22520, styles.js 21440, roles.js 1901", () => {
+  it("App.jsx 22520, styles.js 21429, roles.js 1901", () => {
     const z = (f) => lies(f).split("\n").length - 1;
     // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
-    expect(z("styles.js")).toBe(21441); // 25.12. (Zug 43, refonte/side.js) : une ligne de note en plus ; 24.12. (7406a8a8ab6) : une ligne de moins
+    expect(z("styles.js")).toBe(21429); // 25.12. (Chef : « enleve l effet cockpit », af13244c586) : douze lignes de moins ; 25.12. (Zug 43, refonte/side.js) : une ligne de note en plus ; 24.12. (7406a8a8ab6) : une ligne de moins
     expect(z("lib/roles.js")).toBe(1901);
   });
 });

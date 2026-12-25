@@ -28,10 +28,11 @@ it("une Kondition dit son jour en allemand", () => { expect(konditionText({ art:
 
 // La garde : ces champs portent toujours un jour ou une heure de machine. Ils ne sortent d'une phrase ou d'une balise que par anzeigeTag, zeitPunkt ou un autre mot du jour.
 const FELD = "(?:datumIso|gueltigAb|created_at|erstellt_am|erstelltAm|geaendertAm|geprueftAm|deleted_at|deletedAt|beleg\\.zeit)";
+// `__avant_…` : la copie d'avant qu'un autre essai pose un instant dans l'arbre, puis retire.
 const NACKT = [new RegExp(`(?:>|[\\s·,(:–-])\\{(?:[\\w$]+\\??\\.)+${FELD}\\}(?=[<\\s·,)–-])`), new RegExp(`(?:[A-Za-zäöü]{3,} |· |, |– )\\$\\{(?:[\\w$]+\\??\\.)+${FELD}\\}`)];
 it("la garde : aucun champ de date nu dans une phrase ou une balise", () => {
   const W = path.resolve(import.meta.dirname, "../.."), treffer = [];
-  for (const f of fs.readdirSync(W, { recursive: true })) { const p = String(f).split("\\").join("/"); if (!/\.jsx?$/.test(p) || /__tests__|\.test\.|demo|\.gen\.|planspiel1215\/host\/planspiel/i.test(p)) continue;
+  for (const f of fs.readdirSync(W, { recursive: true })) { const p = String(f).split("\\").join("/"); if (!/\.jsx?$/.test(p) || /__tests__|__avant_|\.test\.|demo|\.gen\.|planspiel1215\/host\/planspiel/i.test(p)) continue;
     fs.readFileSync(path.join(W, p), "utf8").split("\n").forEach((z, i) => { if (!/^\s*(\/\/|\*|\/\*)/.test(z) && NACKT.some((r) => r.test(z))) treffer.push(`${p}:${i + 1} ${z.trim().slice(0, 160)}`); }); }
   expect(treffer).toEqual([]);
 });
