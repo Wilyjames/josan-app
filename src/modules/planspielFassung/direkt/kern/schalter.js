@@ -13,6 +13,7 @@ export const KERN_SCHALTER = Object.freeze([
   'unterkunft:miete_anteilig', 'verwaltung:av02_bestandsschutz_erneuerung', 'verwaltung:pruefung_nach_aenderung',
   'perf:start_lesen_1223', 'perf:start_nach_laden', 'perf:profil_merken_5min', 'perf:akte_nur_mit_recht',
   'fix:fahrzeug_ohne_tuev_datum_1224',   // Zug 39: ein Fahrzeug ohne TÜV-Datum wird nicht vorgeschlagen; ohne den Schalter hier schlüge die Stadt es weiter vor
+  'ma:klare_worte_1225',   // MA-TELEFON : les mêmes mots dans la ville et dans l'app
 ])
 // Une règle qui vaut toujours dans la page, même quand l'app ne l'a pas encore allumée : un véhicule sert un engagement par instant.
 export const KERN_IMMER = Object.freeze({ 'fix:v2_fahrzeug_kette_1223': 'an' })
