@@ -56,7 +56,7 @@ export function empfangNeu({ wer = werJetzt, tun = ausfuehren, zurueck = zurueck
     if (d.art === "loesung-zurueck" && ohneNetz() && LAUF.has(txt(d.von))) return m("loesung-stand", { ok: false, getan: [], nicht: [], text: "Ohne Netz lässt sich das nicht zurücknehmen. Es bleibt, wie es ist.", namen: [], zurueck: true, bleibt: txt(d.von) });
     if (d.art === "loesung-zurueck") {
       const x = LAUF.get(txt(d.von)); if (!x) return nein("Das lässt sich von hier nicht mehr zurücknehmen."); LAUF.delete(txt(d.von));
-      const r = await zurueck(x.zurueck, x.getan, w); if (!r.ok) LAUF.set(txt(d.von), x); else { druckZurueck(x.gewaehlt, w); const b = BLICK.get(txt(d.von)); BLICK.delete(txt(d.von)); if (b) b.aus(); if (x.ort) { beweisWeg(x.ort); erledigtLegen(x.ort, null); } } if (r.ok) geaendert(x.plan); return m("loesung-stand", { ok: r.ok, getan: r.getan, nicht: r.nicht, text: r.text, namen: [], zurueck: false, zurueckgenommen: r.ok });
+      const r = await zurueck(x.zurueck, x.getan, w); if (!r.ok) LAUF.set(txt(d.von), x); else { druckZurueck(x.gewaehlt, w); const b = BLICK.get(txt(d.von)); BLICK.delete(txt(d.von)); if (b) (b.zurueck || b.aus)(); if (x.ort) { beweisWeg(x.ort); erledigtLegen(x.ort, null); } } if (r.ok) geaendert(x.plan); return m("loesung-stand", { ok: r.ok, getan: r.getan, nicht: r.nicht, text: r.text, namen: [], zurueck: false, zurueckgenommen: r.ok });
     }
     // 25.12. (zwilling:dossier_1225) : V1, V5 et la Machbarkeit, les mêmes que chez Wily. Clé éteinte, ou rien à juger : `da: false`, la page garde ce qu'elle a. Une lecture ratée se dit, jamais « Bereit ».
     if (d.art === "dossier-lesen") {
