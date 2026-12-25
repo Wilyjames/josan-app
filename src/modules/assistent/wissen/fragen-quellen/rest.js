@@ -10,7 +10,8 @@ export const QUELLEN = {
   /** « Unterwegs / Vor Ort / Feierabend » du téléphone, par la porte de la Präsenz-Kontrolle (droit schreiben.plan ; sans lui, null). Depuis le jour dit (aujourd'hui sinon), sans nom : la référence se construit depuis le plan. */
   async checkin(ctx, f) {
     const { statusLesenFuer } = await import("../../../antraege/checkinStatus.js"), z = f && f.zeit, l = await statusLesenFuer(ctx.drole, (z && (z.genannt === "tag" ? z.tag : z.heute)) || null);
-    return Array.isArray(l) ? l.filter((z) => z && z.ref).map((z) => ({ ref: String(z.ref), unterwegs: txt(z.unterwegsAm), vorOrt: txt(z.vorOrtAm), feierabend: txt(z.feierabendAm) })) : null;
+    const A = Array.isArray(l) ? await kv("state:anwesen").catch(() => null) : null, vomPlan = A && typeof A === "object" ? Object.entries(A).filter(([, a]) => /^(?:vorort|anwesend|da|feierabend)$/u.test(txt(a && typeof a === "object" ? a.st : a))).map(([k, a]) => ({ ref: `anwesen:${k}`, unterwegs: "", vorOrt: txt(a && a.ts), feierabend: txt(a && typeof a === "object" ? a.st : a) === "feierabend" ? txt(a.ts) : "", da: true })) : [];   // Z0 25.12 : wer im Plan oder in der Kontrolle als da gemeldet ist, ist da
+    return Array.isArray(l) ? [...l.filter((z) => z && z.ref).map((z) => ({ ref: String(z.ref), unterwegs: txt(z.unterwegsAm), vorOrt: txt(z.vorOrtAm), feierabend: txt(z.feierabendAm) })), ...vomPlan] : null;
   },
   /** Les remises de PSA, sans celles qui sont annulées. Clé psa:ausgabe_signatur_1130 éteinte : l'écran ne les montre pas, Josan non plus. */
   async psaAusgaben() {

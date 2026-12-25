@@ -56,7 +56,7 @@ export const EINSATZ = {
       if (!alle.length && nacht && !x.f.person && zwei.length < 2) return satz(`${z.wort}${ortWort(x)}: Es ist keine Nachtschicht geplant.`, [], { ziel: PLAN });
       if (!alle.length && zwei.length > 1) return satz(`${z.wort}${ortWort(x)}: ${zwei.map((m) => m.name).join(" und ")} haben keine Schicht.`, [], { ziel: PLAN });
       if (!alle.length) return satz(`${z.wort}${ortWort(x)}: ${x.f.person ? `${x.f.person} hat` : "Es ist"} keine Schicht${x.f.person ? "" : " geplant"}.`, [], { ziel: PLAN });
-      const g = alle.map((e) => { const c = txt(e.maId) ? karte.get(checkinRef(e.week, e, e.maId)) : null, da = c && (c.vorOrt || c.feierabend), soll = minuten(e.von), am = c && c.vorOrt && berlinTagVon(c.vorOrt) === e.iso ? minuten(berlinUhr(c.vorOrt)) : null; return { e, da: !!da, unterwegs: !!(c && c.unterwegs), um: c && c.vorOrt ? berlinUhr(c.vorOrt) : "", spaet: am != null && soll != null && am > soll ? am - soll : 0, dran: soll == null || soll <= jetzt }; });
+      const g = alle.map((e) => { const c = (txt(e.maId) && karte.get(checkinRef(e.week, e, e.maId))) || karte.get(`anwesen:${e.id}`) || null, da = c && (c.da || c.vorOrt || c.feierabend), soll = minuten(e.von), am = c && c.vorOrt && berlinTagVon(c.vorOrt) === e.iso ? minuten(berlinUhr(c.vorOrt)) : null; return { e, da: !!da, nurDa: !!(c && c.da && !c.feierabend), unterwegs: !!(c && c.unterwegs), um: c && c.vorOrt ? berlinUhr(c.vorOrt) : "", spaet: am != null && soll != null && am > soll ? am - soll : 0, dran: soll == null || soll <= jetzt }; });
       const zeile = (y, dazu) => ({ text: `${y.e.name}: ${[txt(y.e.baustelle), uhr(y.e)].filter(Boolean).join(", ")}${dazu}`, ziel: PLAN }), grenze = "Es zählt nur, was die Person in ihrer App gedrückt hat. Wer nicht gedrückt hat, kann trotzdem da sein.";
       const keiner = !g.some((y) => y.da || y.unterwegs);
       if (/spät|pünktlich/i.test(x.f.text)) {
@@ -66,7 +66,7 @@ export const EINSATZ = {
       }
       const da = g.filter((y) => y.da), fehlt = g.filter((y) => !y.da && y.dran), kommt = g.filter((y) => !y.da && !y.dran);
       const rest = `${fehlt.length ? `, ${fehlt.length} ohne Meldung` : ""}${kommt.length ? `, ${kommt.length} ${kommt.length === 1 ? "fängt" : "fangen"} erst noch an` : ""}`;
-      return satz(`${z.wort}${ortWort(x)}: ${da.length} von ${zahlWort(g.length, "Schicht", "Schichten")} vor Ort gemeldet${rest}.`, [...fehlt.map((y) => zeile(y, y.unterwegs ? ", unterwegs gemeldet" : ", keine Meldung")), ...da.map((y) => zeile(y, y.um ? `, vor Ort seit ${y.um}` : ", Feierabend gemeldet"))], { ziel: PLAN, max: 30, grenze });
+      return satz(`${z.wort}${ortWort(x)}: ${da.length} von ${zahlWort(g.length, "Schicht", "Schichten")} vor Ort gemeldet${rest}.`, [...fehlt.map((y) => zeile(y, y.unterwegs ? ", unterwegs gemeldet" : ", keine Meldung")), ...da.map((y) => zeile(y, y.um ? `, vor Ort seit ${y.um}` : y.nurDa ? ", vor Ort gemeldet" : ", Feierabend gemeldet"))], { ziel: PLAN, max: 30, grenze });
     },
   },
   "plan-f23": {

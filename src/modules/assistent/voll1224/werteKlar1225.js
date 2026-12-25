@@ -5,7 +5,7 @@
 //   · tagKommtMit : ein Leser hat den Satz neu geschrieben und den einen gesagten Tag vergessen oder « heute » daraus gemacht : der Tag kommt wieder hinein.
 //  Nie wird ein Tag erfunden : ohne Tag im Satz, mit zwei Tagen oder mit einem Zeitraum bleibt alles, wie es ist.
 // ============================================================
-import { berlinTag, berlinTagPlus } from "../../../lib/dates.js"; import { txt, datumZahlen, tagLesen, TAGWORT, maVon, orteImSatz, orteIm } from "../handelnBueroHilfe.js"; import { zahlwort } from "./klartextWorte.js"; import { tag as planTag } from "./planWorte.js"; import { selbstKorrektur } from "./selbstKorrektur.js"; import { genannte } from "./kartenWache.js";
+import { berlinTag, berlinTagPlus } from "../../../lib/dates.js"; import { tagAusgesprochen } from "../../../lib/assistent/tagesFrage1225.js"; import { txt, datumZahlen, tagLesen, TAGWORT, maVon, orteImSatz, orteIm } from "../handelnBueroHilfe.js"; import { zahlwort } from "./klartextWorte.js"; import { tag as planTag } from "./planWorte.js"; import { selbstKorrektur } from "./selbstKorrektur.js"; import { genannte } from "./kartenWache.js";
 
 const MON = ["januar", "februar", "märz", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "dezember"];
 const zwei = (n) => String(n).padStart(2, "0"), de = (iso) => iso.split("-").reverse().join("."), letzter = (j, m) => new Date(Date.UTC(j, m, 0)).getUTCDate();
@@ -47,7 +47,14 @@ const FLACH = (x) => klein(x).replace(/ß/gu, "ss").normalize("NFD").replace(/[\
 /** Höchstens ein Buchstabe zu viel, zu wenig, falsch oder vertauscht. */
 function fast(a, b) { if (Math.abs(a.length - b.length) > 1) return false; let i = 0; while (i < a.length && a[i] === b[i]) i += 1; let x = a.length, y = b.length; while (x > i && y > i && a[x - 1] === b[y - 1]) { x -= 1; y -= 1; } return Math.max(x - i, y - i) <= 1 || (x - i === 2 && y - i === 2 && a[i] === b[i + 1] && a[i + 1] === b[i]); }
 /** « Gbf », « im Tunnel » : das Wort, das nur eine Baustelle trägt, wird ihr Name ; « ubungstal », « beispilhausen » : ihr erstes Wort, richtig geschrieben. Zwei mögliche Baustellen : nichts. */
-export function ortKlar(s, welt) {
+/** « probe heim strecke » : das Diktat trennt den Namen einer Baustelle ; ein Wort des Namens, das nur zerteilt im Satz steht, wird wieder eins (S2 25.12, Z0 b19 : « Probe » wurde zur Person Probst-Probe). */
+function ortZusammen(s, orte) {
+  const da = new Set((s.toLowerCase().match(/\p{L}+/gu) || [])); let neu = s;
+  for (const o of new Set(orte.flatMap((x) => x.split(/[\s\-/]+/u)).filter((x) => x.length > 6 && !da.has(klein(x))))) for (let i = 3; i <= o.length - 3; i++) { const re = new RegExp(`(^|[^\\p{L}])${o.slice(0, i)}\\s+${o.slice(i)}(?!\\p{L})`, "iu"); if (re.test(neu)) { neu = neu.replace(re, (_, v) => `${v}${o}`); break; } }
+  return neu;
+}
+export function ortKlar(s0, welt) {
+  const s = ortZusammen(s0, orteIm(welt));
   const orte = orteIm(welt); if (!orte.length || orteImSatz(s, welt).length) return s; const w = orte.map((o) => [o, o.split(/[\s\-/]+/u).filter(Boolean)]);
   for (const m of s.matchAll(/\p{L}[\p{L}\d]{2,}/gu)) {
     const k = klein(m[0]), hat = w.filter(([, l]) => l.slice(1).some((x) => klein(x) === k)), davor = s.slice(0, m.index); if (/[\p{L}\d-]$/u.test(davor) || ALLERWELT.test(k) || /^-/u.test(s.slice(m.index + m[0].length))) continue;
@@ -71,6 +78,7 @@ export function werteKlar(roh, { jetzt = new Date(), welt = null, datum = true }
   s = geldKlar(s).replace(/(^|[^\p{L}])(\p{L}{5,9})(?!\p{L})/giu, (m, v, w) => { const k = klein(w), z = MON.includes(k) || k.length < 5 ? null : MON.find((x) => x.length >= 6 && fast(k, x)); return z ? `${v}${z[0].toUpperCase()}${z.slice(1)}` : m; });   // « novemer », « janaur »
   if (/(?:^|\s)(?:urlaub|frei|ferien|krank)(?!\p{L})/iu.test(s)) s = s.replace(ERSTE_WOCHE, (m, v, n1, m1, n2, m2) => { const i = MON.indexOf(klein(m1 || m2)), nr = WOCHE_NR[klein(n1 || n2)]; if (i < 0 || !nr) return m; const erst = naechst(1, i + 1, heute), t = (new Date(`${erst}T12:00:00Z`).getUTCDay() + 6) % 7, mo = berlinTagPlus(erst, (t < 4 ? -t : 7 - t) + 7 * (nr - 1)), von = mo < erst ? erst : mo; return `${v}vom ${de(von)} bis ${de(berlinTagPlus(mo, 4))}`; });
   const zurueck = RUECK.test(s) && !(/(?:^|\s)(?:krank|urlaub|frei)(?!\p{L})/iu.test(s) && !/(?:^|\s)war(?:en)?\s.*krank|nachträglich|beleg|stunden/iu.test(s)); if (BRIEF.test(s) || !datum) return s + rest;   // der Tag in einer Nachricht bleibt, wie er gesagt ist
+  s = tagAusgesprochen(s, jetzt);   // « am neunundzwanzigsten » (S2 25.12)
   s = s.replace(TM, (m, v, vor, t, mo, j) => { if (+t < 1 || +t > 31 || +mo < 1 || +mo > 12 || (vor && KEIN_TM.test(vor)) || (vor && /^auf\s/iu.test(vor) && !/\d{1,2}\.\d{1,2}.*\sauf\s/u.test(s)) || (/^\d\d$/u.test(j || "") && +j < 20)) return m; const iso = j ? `${j.length === 2 ? `20${j}` : j}-${zwei(mo)}-${zwei(t)}` : naechst(+t, +mo, heute); return Number(t) > letzter(+iso.slice(0, 4), +mo) ? m : `${v}${vor || ""}${de(iso)}`; });
   s = s.replace(/(^|[\s,(])(vom|von)\s+(\d{1,2})\.?\s*(bis|-|–)\s*(?:zum\s+)?(\d{1,2})\.(?=$|[\s,;!?)]|\.$)(?!\s+(?:uhr|\p{L}*(?:januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember|jan|feb|apr|jun|jul|aug|sep|sept|okt|nov|dez))(?!\p{L}))/giu, (m, v, _w, a, _b, b) => { if (+a < 1 || +a > 31 || +b < 1 || +b > 31) return m; let x = ohneMonat(+a, heute, zurueck), y = ohneMonat(+b, heute, zurueck); if (!x || !y) return m; if (y < x && !zurueck) y = ohneMonat(+b, x, false); if (y < x && zurueck) x = ohneMonat(+a, y, true); return `${v}vom ${de(x)} bis ${de(y)}`; });   // « vom 4. bis 6. »
   s = s.replace(NUR_TAG, (m, v, vor, t, punkt, i) => { const n = Number(t); if (!punkt && /^bis/iu.test(vor) && UHR_DAVOR.test(s.slice(0, i)) && !/(?:^|[^\p{L}])(?:urlaub|krank|frei(?!tag))/iu.test(s)) return m; if (n < 1 || n > 31 || (!punkt && /^(?:für|den|zum)/iu.test(vor) && !/^(?:für\s+den|den)/iu.test(vor)) || (!punkt && /^(?:ab|bis)\s+$/iu.test(vor) && n < 25 && !/tag|urlaub|krank|frei|vertrag|unterkunft|zimmer|wohnung|pension/iu.test(s)) || (!punkt && /(?:uhr|schicht|beginn|anfang|arbeit)/iu.test(s) && n <= 24 && !/^am/iu.test(vor))) return m; const iso = ohneMonat(n, heute, zurueck); return iso ? `${v}${vor}${de(iso)}` : m; });
