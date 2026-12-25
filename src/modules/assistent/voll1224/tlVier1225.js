@@ -65,6 +65,20 @@ export function tlVier(z) {
   if (ort && !wer && amT && nimm(`^(?:das\\s+)?(?:hotel|zimmer|unterkunft|pension)\\s+(?:in|für)\\s+${ortRe}\\s+(?:für\\s+(\\d+|zwei|drei|vier)\\s*(?:leute|mann|personen)?\\s+)?bis\\s+(?:zum\\s+)?${TAG}\\s+verlängern$`)) return EL(`Bitte die Unterkunft in ${ort}${m[1] ? ` für ${m[1]} Personen` : ""} bis ${D(amT)} verlängern`);
   if (wer && nimm(`^(?:die\\s+)?stunden\\s+(?:von|bei)\\s+(?:${WER}\\s+)+(?:sind\\s+|stimmen\\s+)?(?:falsch|nicht|nicht\\s+richtig)[\\s,]+(?:bitte\\s+)?(?:prüfen|kontrollieren|korrigieren)$`)) return EL(`Die Stunden von ${wer} stimmen nicht, bitte prüfen`);
 
+  //  Fünfte Liste : Aufgabe mit Namen, Lektion, Wirksamkeit, Material, Zimmer, und zwei Worte als Frage
+  if (wer && nimm(`^(?:${WER}\\s+)+(?:bitte\\s+|mal\\s+)?(?:anschreiben|schreiben|informieren)\\s*[:,]\\s*(.{4,})$`)) return `Schick ${wer} eine Nachricht: ${text(m[1])}`;
+  if (!wer && !ort && nimm("^(?:die\\s+)?aufgabe\\s+(?!(?:ist|von|für|an|in|auf|bis|nicht|noch|schon|erledigt)\\s)([\\p{L}\\d][\\p{L}\\d\\s-]{2,30}?)\\s+(?:ist\\s+)?(?:erledigt|fertig|gemacht)$")) return `Markier die Aufgabe „${gross(m[1])}“ als erledigt`;
+  if (!wer && !ort && nach && nach > heute && nimm(`^(?:die\\s+)?aufgabe\\s+(?!(?:ist|von|für|an|in|auf|bis)\\s)([\\p{L}\\d][\\p{L}\\d\\s-]{2,30}?)\\s+(?:auf|bis)\\s+${TAG}\\s+(?:verschieben|verlegen|verlängern)$`)) return `Verschieb die Aufgabe „${gross(m[1])}“ auf ${D(nach)}`;
+  if (nimm("^lektion\\s*[:,]\\s*(.{4,})$")) return `Schreib eine Lektion für ${ort || "eine Baustelle"}: ${text(m[1])}`;
+  if (ort && !wer && nimm(`^(?:die\\s+)?wirksamkeit\\s+(?:der\\s+|von\\s+)?(?:ma(?:ß|ss)nahme\\s+)?(?:in\\s+|von\\s+)?${ortRe}\\s+(?:ist\\s+)?(ok|okay|gut|gegeben|geprüft|nicht\\s+(?:ok|gut|gegeben))$`)) return `Trag die Wirksamkeit der Maßnahme in ${ort} ein: ${/^nicht/iu.test(m[1]) ? "nicht wirksam" : "wirksam"}`;
+  if (ort && !wer && (nimm(`^material\\s+(?:für|nach|in)\\s+${ortRe}\\s*[:,]\\s*(.{4,})$`))) return EL(`Material für ${ort}: ${gross(m[1])}`, "der Materialwirtschaft");
+  if (ort && !wer && nimm(`^(?:die\\s+|alle\\s+)?((?:\\d+\\s+)?\\p{L}{4,})\\s+(?:von|aus)\\s+${ortRe}\\s+(?:wieder\\s+)?zurück\\s+(?:ins|zum)\\s+lager$`)) return EL(`${gross(m[1])} von ${ort} zurück ins Lager bringen`, "der Materialwirtschaft");
+  if (ort && !wer && amT && nimm(`^(?:unterkunft|hotel|zimmer)\\s+für\\s+(\\d+)\\s*(?:leute|mann|personen)?\\s+(?:in|bei)\\s+${ortRe}\\s+ab\\s+${TAG}$`)) return `Buche eine Unterkunft für ${m[1]} ${m[1] === "1" ? "Person" : "Personen"} in ${ort} ab ${D(amT)}`;
+  if (nimm("^(?:den\\s+)?(?:bericht\\s+(?:der|für\\s+die|von\\s+der)\\s+woche)\\s+(?:schicken|senden|schreiben|abschicken|machen)$")) return "Schreib den Wochenbericht";
+  if (ort && !wer && nimm(`^(?:das\\s+)?wetter\\s+(?:(${TAG})\\s+)?(?:in\\s+|für\\s+)?${ortRe}(?:\\s+(${TAG}))?$`)) return `Wie wird das Wetter ${(m[1] || m[2] || "heute").toLowerCase()} in ${ort}?`;
+  if (ort && !wer && nimm(`^(?:die\\s+)?(?:sperrzeit(?:en)?|sperrpausen?)\\s+(?:in\\s+|für\\s+|von\\s+)?${ortRe}$`)) return `Welche Sperrzeiten gelten in ${ort}?`;
+  if (ort && !wer && nimm(`^(?:die\\s+)?(?:route|anfahrt|weg)\\s+(?:nach|zu|zur|für)\\s+${ortRe}$`)) return `Zeig mir die Route nach ${ort}`;
+
   //  Fahren oder übernachten
   if (nimm("^(?:vergleich\\p{L}*\\s+|was\\s+ist\\s+billiger\\s*[,:]?\\s*)?(?:fahren|fahrt|pendeln)\\s+(?:oder|und|gegen)\\s+(?:hotel|unterkunft|übernachten|zimmer|pension)\\b[\\s,:]*(.*)$")) {
     const w = m[1], L = /(\d+)\s*(?:leute|personen|mann)/iu.exec(w), K = /(\d+)\s*(?:km|kilometer)/iu.exec(w), T = /(\d+)\s*(?:tage?|nächte?)/iu.exec(w), P = /(\d+(?:,\d\d)?)\s*(?:euro|€)/iu.exec(w);

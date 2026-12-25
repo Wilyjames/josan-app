@@ -27,3 +27,18 @@ g:aufgabe|stunden von enno falsch, bitte prüfen
 g:aufgabe|kleinwagen 3 muss getankt werden
 g:aufgabe|schlüssel von kombi 2 bei arvid
 g:aufgabe|hotel in testdorf für 2 bis freitag verlängern
+g:team|kannst du allen in musterstadt schreiben das wir erst um 8 anfangen
+nachricht-senden|bitte linus anschreiben: ausweis mitbringen
+g:aufgabe_stand|aufgabe baken erledigt
+g:frist|aufgabe baken auf freitag verschieben
+unterwegs|wetter morgen testdorf
+pro-f13|sperrzeiten testdorf
+unterwegs|route nach testdorf
+g:nk-wirksam|wirksamkeit der maßnahme testdorf ok
+g:lektion|lektion: baken früher bestellen
+g:aufgabe|material für testdorf: 5 baken 2 lampen
+g:aufgabe|baken von testdorf zurück ins lager
+g:uk_buchen|unterkunft für 3 in testdorf ab montag
+g:bericht|bericht der woche schicken
+g:urlaub_entscheiden|urlaub von linus geht nicht, zu wenig leute
+g:lnbereit|ln für testdorf fertig machen

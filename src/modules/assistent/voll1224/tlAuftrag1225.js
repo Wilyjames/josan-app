@@ -57,7 +57,7 @@ function lesenTl(roh, { jetzt = new Date(), namen = [], orte = [], kunden = [] }
   const treffer = namen.filter((n) => n && R(`(?:^|[\\s,:])${fest(n)}(?![\\p{L}])`).test(ohneKunde)), teil = treffer.length ? treffer : namen.filter((n) => n && n.split(/\s+/u).some((w) => w.length > 2 && namen.filter((x) => String(x).split(/\s+/u).includes(w)).length === 1 && R(`(?:^|[\\s,:])${fest(w)}(?![\\p{L}])`).test(ohneKunde)));
   const wer = teil.length === 1 ? teil[0] : "", WER = wer ? `(?:${[wer, ...wer.split(/\s+/u)].map(fest).join("|")})` : "(?!)", mehrere = teil.length > 1; if (mehrere) return null;
   const tag = (m = R(`(?:^|\\s)(${TAG})(?![\\p{L}\\d])`).exec(s)) ? m[1] : "", vor = tagIso(tag, jetzt, true), nach = tagIso(tag, jetzt, false), heute = berlinTag(jetzt), D = (iso) => anzeigeTag(iso);
-  const text = (t) => { const x = String(t || "").trim().replace(/^[,:\s]+/u, ""); const y = /^dass\s/iu.test(x) ? ausNebensatz(x) : x; return gross(/^dass\s/iu.test(x) && y.replace(/^dass\s+/iu, "").toLowerCase() === x.replace(/^dass\s+/iu, "").toLowerCase() ? satzAus(x) : y); };
+  const text = (t) => { const x = String(t || "").trim().replace(/^[,:\s]+/u, "").replace(/^das\s+(?=(?:wir|ihr|ich|alle|morgen|heute|die|der)\s)/iu, "dass "); const y = /^dass\s/iu.test(x) ? ausNebensatz(x) : x; return gross(/^dass\s/iu.test(x) && y.replace(/^dass\s+/iu, "").toLowerCase() === x.replace(/^dass\s+/iu, "").toLowerCase() ? satzAus(x) : y); };
 
   const ZK = { abt, ABT_ALLE, TAG, TEAM, s, hat, R, ort, ortRe, orte, wer, WER, tag, vor, nach, heute, D, text, gross }, neu = tlVier(ZK) || tlKarten(ZK) || tlMehr(ZK) || tlAlltag(ZK); if (neu) return neu;   // MA-3 25.12 : Karten, die nur mit dem genauen Satz aufgingen
 
