@@ -383,3 +383,5 @@ export const BUERO_AUFTRAEGE_SCHALTER = "josan:buero_auftraege_1121";
 export function bueroAuftraegeAn() {
   try { return zielAntragSchalterAn(BUERO_AUFTRAEGE_SCHALTER) === true; } catch { return false; }
 }
+/** Der ganze Zusatz, wie der Schirm ihn verlangt : `antrag` (ob die Antragsarten an sind) und die Aufträge des Büros. */
+export const kartenZusatz = (antrag) => [...(antrag ? ["antrag"] : []), ...(bueroAuftraegeAn() ? [BUERO_ZUSATZ] : [])];
