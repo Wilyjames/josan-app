@@ -8,11 +8,13 @@ const FILMG = (() => {
   const dauer = () => SEK * FILM.tempo / 60, haus = k => (O[k] ? O[k].name : ''), quelle = q => ({ art: 'Verlauf der App', id: q.i, zeit: q.tag + ' ' + q.z });
   /** Ein Eintrag → eine Geste. Gleiches zur selben Minute am selben Ort ist EINE Geste mit Zahl ; ihre Einträge stehen darin. */
   function lesen() {
-    const m = new Map(); if (NE) FAKT.forEach((q, i) => { const t = WANN(i); if (!Number.isFinite(t)) return; const nach = q.b >= 0 && O['bs.' + q.b] ? 'bs.' + q.b : HORT(q.nach), von = HORT(q.von), k = [Math.floor(t), q.a, von, nach].join('|'), g = m.get(k); if (g) { g.l.push(q); return; } m.set(k, { k, t, z: q.z, von, nach, fig: q.fig, c: C[q.c] || C.blau, l: [q], quelle: quelle(q) }); });
+    const m = new Map(); if (NE) FAKT.forEach((q, i) => { const t = WANN(i); if (!Number.isFinite(t)) return; const nach = q.b >= 0 && O['bs.' + q.b] ? 'bs.' + q.b : HORT(q.nach), von = HORT(q.von), k = [Math.floor(t), ARTK(q.a, q.l), von, nach].join('|'), g = m.get(k); if (g) { g.l.push(q); return; } m.set(k, { k, t, z: q.z, von, nach, fig: q.fig, c: C[q.c] || C.blau, l: [q], quelle: quelle(q) }); });
     /* Was live kam und jetzt auch in der Lesung steht, ist EINE Sache */
     LIVE = LIVE.filter(x => ![...m.values()].some(g => g.l[0].a === x.l[0].a && Math.abs(g.t - x.t) < .05)); L = [...m.values(), ...LIVE].sort((a, b) => a.t - b.t); T = L.map(g => g.t); if (T.length) FILM.abAuch(T[0] - 5);
   }
   const bis = t => { let a = 0, b = T.length; while (a < b) { const m = (a + b) >> 1; if (T[m] <= t) a = m + 1; else b = m; } return a; };
+  /* „Auf der Baustelle“ und „Feierabend“ kommen beide als Meldung der Person: zwei Dinge, zwei Gesten */
+  const ARTK = (a, l) => (/^ma_status_/.test(a) ? a + '|' + String(l).split(':')[0].split(' · ')[0] : a);
   const satz = g => { if (g.text) { const w = new Set(g.l.map(x => x.m).filter(x => x >= 0)).size; return g.l.length === 1 ? g.text : `${g.roh.was}${g.roh.bau ? ' · ' + g.roh.bau : ''} · ${w > 1 ? w + ' Personen' : g.l.length + ' Mal'}`; } const q = g.l[0], n = g.l.length, w = new Set(g.l.map(x => x.m).filter(x => x >= 0)).size, s = VERLAUFK.eintrag(q) || q.l; if (n === 1) return s; return `${s} · ${w > 1 ? w + ' Personen' : n + ' Mal'}`; };
   /** Der letzte Eintrag bis zur Minute t, vom selben Tag */
   const letzte = t => { const i = bis(t); const g = i && L[i - 1]; return g && t - g.t < 1440 && KERN.tagVon(Math.floor(g.t)) === KERN.tagVon(Math.floor(t)) ? g : null; };
@@ -24,7 +26,7 @@ const FILMG = (() => {
     return { k: 'live|' + x.id, t, z: bald(t), von, nach, fig: ARTF(x.a), c: C[ARTC(x.a, text)] || C.blau, text, live: 1, roh: x, m, quelle: { art: 'Verlauf der App', id: x.id, zeit: x.am }, l: [{ a: x.a, m, b, l: text + (x.vorher && x.nachher && x.vorher !== x.nachher ? `: ${x.vorher} → ${x.nachher}` : ''), wer: [x.wer, x.rolle && x.rolle !== x.wer ? x.rolle : ''].filter(Boolean).join(', '), tag: TAGE[(new Date((Math.floor(t) - 0) * 6e4)).getDay()], z: bald(t), folge: x.grund || '' }] };
   }
   function dazu(l, still) {
-    const da = new Set(LIVE.map(g => g.k)), neuL = (Array.isArray(l) ? l : []).filter(x => x && x.id && Number.isFinite(x.am)).map(live).reduce((r, g) => { const v = r.find(q => q.l[0].a === g.l[0].a && q.von === g.von && q.nach === g.nach && Math.abs(q.t - g.t) < .1); if (v) { v.l.push(g.l[0]); v.alle.push(g.roh); } else r.push({ ...g, alle: [g.roh] }); return r; }, []).filter(g => !da.has(g.k) && !L.some(q => !q.live && q.l[0].a === g.l[0].a && Math.abs(q.t - g.t) < .05)); if (!neuL.length) return 0; LIVE = [...LIVE, ...neuL].slice(-400); L = [...L, ...neuL].sort((a, b) => a.t - b.t); T = L.map(g => g.t);
+    const da = new Set(LIVE.map(g => g.k)), neuL = (Array.isArray(l) ? l : []).filter(x => x && x.id && Number.isFinite(x.am)).map(live).reduce((r, g) => { const v = r.find(q => ARTK(q.l[0].a, q.l[0].l) === ARTK(g.l[0].a, g.l[0].l) && q.von === g.von && q.nach === g.nach && Math.abs(q.t - g.t) < .1); if (v) { v.l.push(g.l[0]); v.alle.push(g.roh); } else r.push({ ...g, alle: [g.roh] }); return r; }, []).filter(g => !da.has(g.k) && !L.some(q => !q.live && ARTK(q.l[0].a, q.l[0].l) === ARTK(g.l[0].a, g.l[0].l) && Math.abs(q.t - g.t) < .05)); if (!neuL.length) return 0; LIVE = [...LIVE, ...neuL].slice(-400); L = [...L, ...neuL].sort((a, b) => a.t - b.t); T = L.map(g => g.t);
     for (const g of neuL) if (g.m >= 0) FILMGR.melde(g.m, g.l[0].a, g.t);
     if (!still && FILM.folgt) { const t = FILM.t(); frisch = [...frisch.filter(q => t - q[1] < 1), ...neuL.slice(-VIEL).map((g, i) => [g, t + i * .012])]; hinSehen(neuL.find(g => /^bs\./.test(g.nach)) || neuL[neuL.length - 1]); } FILMZ.zeigen(FILM.t(), 1); if (window.LEBENFILM && window.LEBENFILM.an) window.LEBENFILM.melden(); return neuL.length;
   }
