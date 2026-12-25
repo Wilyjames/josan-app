@@ -10,17 +10,18 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { grussVorname } from "../ma-design/kopfLogik.js";
 import { vorlesen, vorlesenStoppen, vorlesenVerfuegbar } from "../assistent/stimme.js";
-import { tt } from "../../i18n.js";
+import { tt } from "../../i18n.js"; import faul from "../../components/FaulerBildschirm.jsx";
 import WilyKopf from "./WilyKopf.jsx";
 import WilyStart, { WER_ICH_BIN } from "./WilyStart.jsx";
 import { useFadenMarken, letzterLeseKnopf } from "./useFadenMarken.js";
 import { tuerenImTeam, erstDerFinger } from "./tueren.js";
 import "./stil/grund.css"; import "./stil/gemeinsam.css"; import "./stil/zeichen.css"; import "./stil/start.css"; import "./stil/feld.css"; import "./stil/antwort.css"; import "./stil/ja.css"; import "./stil/hoert.css";
 
+const rueck = () => import("../wilyChat1225/ChatRueck.jsx"), ChatRueck = faul(rueck, { still: true }), ChatHerkunft = faul(() => rueck().then((m) => ({ default: m.ChatHerkunft })), { still: true });   // 25.12 (ZWILLING-SMART-4, team:wily_aus_chat_1225) : « Wily damit beauftragen » aus einem Chat
 const KEINE_BEISPIELE = ["-"];   // les exemples sont à l'accueil : au-dessus du champ, rien ; le champ garde « Frag mich etwas … »
 const KLASSEN = { faden: "mx-msgs", eingabe: "mx-comp mx-wa-comp" };   // celles des fils de Team : tastaturRand.js et ma-shell.css les cherchent
 
-export default function WilyFaden({ wily, name = "", onZurueck, onListe = onZurueck, frage = null, auftrag = null, buero = null }) {
+export default function WilyFaden({ wily, name = "", onZurueck, onListe = onZurueck, frage = null, auftrag = null, buero = null, ausChat = null }) {
   const { Feld, tueren, ...rest } = wily;
   const wurzel = useRef(null), zahl = useRef(0);
   const [reiter, setReiter] = useState(frage ? "gespraech" : "start");
@@ -43,10 +44,12 @@ export default function WilyFaden({ wily, name = "", onZurueck, onListe = onZuru
     <div className="mx-chat mx-team-fil wtm" id="wily-faden" data-wtm={beginn ? "start" : "gespraech"} data-anker="ma-team.wily" ref={wurzel} onClick={auf}>
       {beginn ? <div className="wtm-nacht" aria-hidden="true"><i /></div> : null}
       <WilyKopf onZurueck={onZurueck} onLesen={vorlesenVerfuegbar() === true ? lesen : null} spricht={beginn ? begruesst : spricht} unter={buero ? buero.unter : null}>{buero ? buero.stadtKnopf(beginn ? null : letzte) : null}</WilyKopf>
+      {ausChat ? <ChatHerkunft q={ausChat} /> : null}
       {beginn ? <WilyStart vorname={vorname} onFrage={fragen} wer={wer} fragen={buero ? buero.fragen : undefined}>{buero ? buero.stadt : null}</WilyStart> : null}
       <Feld {...rest} tueren={buero ? tueren : tuerenImTeam(tueren, onListe)} ganzerFaden klassen={KLASSEN} ohneKopf ohneReiter ohneKi ohneBriefing beispiele={KEINE_BEISPIELE} reiter={reiter} onReiter={setReiter}
         onAntwort={antwortDa} startFrage={start} diktatAus={abbruch} />
       <button type="button" className="wtm-abbruch" data-anker="ma-team.wily.abbrechen" onClick={() => setAbbruch((n) => n + 1)}>{tt("Abbrechen")}</button>
+      {ausChat ? <ChatRueck q={ausChat} letzte={letzte} /> : null}
     </div>
   );
 }
