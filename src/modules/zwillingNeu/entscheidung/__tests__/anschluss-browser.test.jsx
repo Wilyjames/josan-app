@@ -20,7 +20,7 @@ window.__dossier = (profil, fallId) => { window.__z = { erledigt: 0, wahl: null 
   window.__r.render(h("div", { id: "rahmen" }, h(EntscheidungDossier, { profil, fallId, FAELLE, gelesen: JETZT, onErledigt: () => { window.__z.erledigt++; }, porten: { jetzt: () => JETZT, handDa: () => window.__hand !== false, hier: () => window.__hier !== false, uebergeben: (m) => { window.__z.uebergeben = m; return true; }, Blatt, oeffnen: () => false } }))); };`;
 const UMGEBUNG = '({ VITE_SUPABASE_URL_PRODUKTION: "http://127.0.0.1:9", VITE_SUPABASE_KEY_PRODUKTION: "bank", VITE_SUPABASE_URL: "http://127.0.0.1:9", VITE_SUPABASE_KEY: "bank" })';
 let C, p;
-beforeAll(async () => { C = await chromiumOeffnen(); if (C.grund) return; p = await C.seite((await buendeln(EINGANG)).replace(/(\{\}|import_meta\w*(?:\$\d+)?)\.env\b/g, UMGEBUNG)); await p.waitForFunction(() => !!window.__auf || !!window.__buendelFehler); }, 120000);
+beforeAll(async () => { C = await chromiumOeffnen(); if (C.grund) return; p = await C.seite(await buendeln(EINGANG, { umgebung: UMGEBUNG })); await p.waitForFunction(() => !!window.__auf || !!window.__buendelFehler); }, 120000);
 afterAll(async () => { if (C && C.browser) await C.browser.close(); });
 const auf = async (profil, extra) => { await p.evaluate(([a, b]) => window.__auf(a, b), [profil, extra]); await p.waitForSelector(".zne"); };
 const zeile = async (id) => { const z = p.locator(`[data-fall="${id}"] .zne-zeile`); if ((await z.getAttribute("aria-expanded")) !== "true") await z.click(); };

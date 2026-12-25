@@ -8,6 +8,9 @@
 import { existsSync, mkdtempSync, writeFileSync, rmSync, readFileSync } from "node:fs";
 import path from "node:path";
 import process from "node:process";
+import { chromiumFassen, inTeilen } from "./_teile.js";
+
+await chromiumFassen();
 
 const PFAD = [process.env.CHROME_PATH].find((p) => p && existsSync(p));
 // n°186 (M6 ojns, M8 21.11) : horloge du navigateur par variable d'environnement — BANC_UHR=2027-01-15T12:00:00+01:00
@@ -27,8 +30,9 @@ export const bancUhr = () => UHR;
  *  sert échoue, `window.__buendelFehler` la porte) et elle est écrite sur stderr. */
 /** `horsScene` : des fichiers de l'app (fin de chemin) que la scène n'atteint que par un import() derrière une clé qu'elle ne pose pas. Dans le vrai build
  *  ils restent dans leur propre morceau ; ici tout tient en UN morceau, ils y entreraient avec leurs dépendances. Jamais silencieux : les charger lève. */
-export async function buendeln(quelle, { horsScene = [] } = {}) {
-  try { return await zusammensetzen(quelle, horsScene); } catch (e) {
+/** `umgebung` : ce que vaut `import.meta.env` dans la scène (texte JS), quand elle a besoin d'une adresse inventée. */
+export async function buendeln(quelle, { horsScene = [], umgebung = null } = {}) {
+  try { return await zusammensetzen(quelle, horsScene, umgebung); } catch (e) {
     const grund = String((e && e.message) || e).split("\n").filter(Boolean).slice(0, 3).join(" ");
     console.error(`[buendeln] Assemblage impossible : ${grund}`);
     return `window.__buendelFehler = ${JSON.stringify(grund)}; throw new Error(${JSON.stringify(`[buendeln] Assemblage impossible : ${grund}`)});`;
@@ -114,27 +118,18 @@ export const appTorTeil = (name) => {
 };
 /** Une image importée par un module (ex. wilyTeam1224/imTeam.js) : une adresse vide ; hors de Vite, rolldown ne sait pas la charger. */
 const bilderLeer = { name: "bilder-leer", load(id) { return /\.(?:webp|png|jpe?g|avif|svg)$/.test(id) ? { code: "export default ''", moduleType: "js" } : null; } };
-export async function einSkript(bauen) {
-  // Z5 24.12 : d'abord l'iife seule. Rien laissé à part (le cas courant) : c'est le script d'hier, à l'octet, en un assemblage au lieu de deux.
-  // Refusée (morceaux à part) : l'essai esm les nomme, puis le repli, comme avant ; toute autre erreur y ressort aussi.
-  try { return (await (await bauen([pontHorsScene, vorbereitenHorsScene, jsonAlsModul, bilderLeer, a61Wache])).generate({ format: "iife", codeSplitting: false })).output[0].code; } catch { /* le repli ci-dessous */ }
-  const b = await bauen([pontHorsScene, vorbereitenHorsScene, jsonAlsModul, bilderLeer, a61Wache]);
-  const probe = await b.generate({ format: "esm", codeSplitting: false });
-  const extra = new Set(probe.output.filter((o) => o.type === "chunk" && !o.isEntry).flatMap((o) => o.moduleIds || []));
-  if (!extra.size) return (await b.generate({ format: "iife", codeSplitting: false })).output[0].code;
-  const b2 = await bauen([pontHorsScene, vorbereitenHorsScene, jsonAlsModul, bilderLeer, a61Wache, dynStatischFuer(extra)]);
-  return (await b2.generate({ format: "iife", codeSplitting: false })).output[0].code;
-}
+/** 25.12 : le nom reste, le contenu a changé — des morceaux séparés comme dans l'app, livrés à la demande (_teile.js). */
+export async function einSkript(bauen) { return inTeilen(await bauen([pontHorsScene, vorbereitenHorsScene, jsonAlsModul, bilderLeer, a61Wache, { name: "teile", options: (o) => ({ ...o, experimental: { ...o.experimental, chunkOptimization: false } }) }])); }
 
-async function zusammensetzen(quelle, horsScene = []) {
+async function zusammensetzen(quelle, horsScene = [], umgebung = null) {
   const { rolldown } = await import("rolldown");
   const dir = mkdtempSync(path.join(process.cwd(), "node_modules", ".mod-gemeinsam-"));
   const eingang = path.join(dir, "eingang.jsx");
-  writeFileSync(eingang, quelle.replace(/from "src\//g, `from "${process.cwd().split("\\").join("/")}/src/`));
+  writeFileSync(eingang, quelle.replace(/(\bfrom |\bimport )"src\//g, (_, w) => `${w}"${process.cwd().split("\\").join("/")}/src/`));
   try {
     return await einSkript((zusatz) => rolldown({
       input: eingang,
-      transform: { jsx: "react-jsx", define: { "process.env.NODE_ENV": '"production"', "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": '"production"' } },
+      transform: { jsx: "react-jsx", define: { "process.env.NODE_ENV": '"production"', "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": '"production"', ...(umgebung ? { "import.meta.env": umgebung } : {}) } }, shimMissingExports: horsScene.length > 0,
       plugins: [...(horsScene.length ? [{ name: "hors-scene", load(id) { const z = horsScene.find((x) => id.split("\\").join("/").endsWith("/" + x.split("#")[0]));
         if (z && z.includes("#")) return { code: `export const ${z.split("#")[1]} = () => null;`, moduleType: "js" };   // « fichier#Composant » : importé statiquement, rendu null comme sous sa clé AUS (la scène ne pose pas la clé)
         return z ? { code: `throw new Error(${JSON.stringify(`banc : ${z} hors scène`)});`, moduleType: "js" } : null; } }] : []), { name: "css-leer", load(id) { return /\.(?:css|webp|png|jpe?g|gif|avif|svg)$/.test(id) || id.startsWith("\0leer:")   /* A5 24.12 : une image importée (wily-rund.webp) se charge dans Vite, pas ici : une adresse vide */ ? { code: "export default ''", moduleType: "js" } : null; },

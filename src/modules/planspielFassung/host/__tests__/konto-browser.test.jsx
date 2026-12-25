@@ -15,7 +15,7 @@ createRoot(document.getElementById("wurzel")).render(h(Rahmen));
 // die App verlangt eine Adresse beim Start ; diese führt ins Leere: Kein Netz, alle Anschlüsse der Bühne sind Attrappen
 const UMGEBUNG = '({ VITE_SUPABASE_URL_PRODUKTION: "http://127.0.0.1:9", VITE_SUPABASE_KEY_PRODUKTION: "bank", VITE_SUPABASE_URL: "http://127.0.0.1:9", VITE_SUPABASE_KEY: "bank" })'
 let C, skript
-beforeAll(async () => { C = await chromiumOeffnen(); if (!C.grund) skript = (await buendeln(EINGANG)).replace(/(\{\}|import_meta\w*(?:\$\d+)?)\.env\b/g, UMGEBUNG) }, 120000)
+beforeAll(async () => { C = await chromiumOeffnen(); if (!C.grund) skript = await buendeln(EINGANG, { umgebung: UMGEBUNG }) }, 120000)
 afterAll(async () => { if (C && C.browser) await C.browser.close() })
 
 describe('der Schirm und das angemeldete Konto', () => {
