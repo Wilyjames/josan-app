@@ -8,7 +8,7 @@ vi.mock("../../supabase.js", () => ({ supabase: { rpc: async (name, args) => { r
 schalterLeserSetzen(() => KARTE);
 const { MEM, setDemo } = await import("../../lib/storage.js");
 const { bueroBefehl, bueroLesen, mitBueroTueren } = await import("../../modules/assistent/handelnBuero.js");
-const { auftragAusfuehren, rueckgaengigAusfuehren, rueckgaengigPlan } = await import("../../lib/assistent/auftragLauf.js");
+const { auftragAusfuehren, rueckgaengigAusfuehren } = await import("../../lib/assistent/auftragLauf.js");
 
 const JETZT = new Date(); const T = (n) => new Date(JETZT.getTime() + n * 864e5).toISOString().slice(0, 10);
 const MA = [{ id: "m1", name: "Max Muster", email: "max@beispiel.test" }, { id: "m2", name: "Erika Beispiel" }, { id: "m3", name: "Stefan Muster" }, { id: "m4", name: "Stefan Probe" }];
@@ -35,7 +35,7 @@ const dateien = []; vi.mock("../../lib/dateiAusgabe.js", async (o) => ({ ...(awa
 const { packWeek } = await import("../../lib/woche.js");
 const planHin = (w = WOCHE) => { MEM["plan:index"] = [w.tag]; MEM["plan:week:" + w.tag] = packWeek(JSON.parse(JSON.stringify(w))); };
 
-const { queryClient } = await import("../../data/queryClient.js"); const { setBestaetigungsTor } = await import("../../lib/woche.js"); const { monatText } = await import("../../modules/assistent/voll1224/geldHilfe.js"); const { schalterAn } = await import("../../data/backendFlag.js");
+const { queryClient } = await import("../../data/queryClient.js"); const { setBestaetigungsTor } = await import("../../lib/woche.js");
 let MONTAG = "";
 /** Le mois passé, avec deux personnes qui ont travaillé le mardi. */
 const hin = () => {
@@ -43,7 +43,7 @@ const hin = () => {
   const montag = d.toISOString().slice(0, 10); const w = JSON.parse(JSON.stringify(WOCHE)); w.tag = "KWv"; w.monday = montag; MONTAG = montag; planHin(w);
   MEM["app:stammdaten"] = { mitarbeiter: MA.map((m, i) => ({ ...m, datevPersonalnr: String(100 + i) })), kunden: [] }; MEM["state:lohnsaetze"] = { loehne: { m1: { std: 15 }, m2: { std: 15 } } }; MEM["state:lohnkonfig"] = { nurBestaetigt: false }; dateien.length = 0; return montag.slice(0, 7);
 };
-const L = { drole: "lohn", person: { name: "Lo Lohn" } }; const fr = () => Object.fromEntries(Object.entries(MEM["state:lohnfreigabe"] || {}).map(([k, f]) => [k, f.status])); const rot = (lauf) => JSON.stringify(lauf.bericht);
+const L = { drole: "lohn", person: { name: "Lo Lohn" } }; const rot = (lauf) => JSON.stringify(lauf.bericht);
 // die Woche vor dieser Woche liegt sicher in der Vergangenheit
 const dienstag = () => { hin(); const d = new Date(`${MONTAG}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + 1); return d.toISOString().slice(0, 10); };
 const de = (iso) => iso.split("-").reverse().join("."), welt = () => { const w = JSON.parse(JSON.stringify(WOCHE)); w.tag = "KWv"; w.monday = MONTAG; return { ...WELT, data: { ...WELT.data, weeks: [w] } }; };
@@ -70,3 +70,4 @@ it("Vorschuss eintragen, doppelt warnen, löschen mit Grund, zurück", async () 
   queryClient.clear(); const z1 = await zurueck(l1); expect(z1.ok, JSON.stringify(z1)).toBe(true); expect(da()).toEqual([]);
 });
 it("ein Profil ohne Lohn trägt keinen Vorschuss ein", async () => { hin(); const b = await karte("Trag für Max Muster 300 € Vorschuss ein", { kontext: als("qm") }); if (b && b.auftrag) expect([b.auftrag.schritte[0].porte, grund(b)]).toEqual(["", "Das gehört nicht zu deinem Bereich."]); });
+it("« schlüssel wohnung modell wer hat den » ist eine Frage", () => { ruhig(["schlüssel wohnung modell wer hat den", "wo ist der schlüssel von der wohnung modell"]); });

@@ -1,5 +1,6 @@
 // WILY · DER LOHN, GENAU NACHGESEHEN (A5, 25.12.2026) : lohn-f23 bis lohn-f27, die Fragen des Examens, für die es noch keinen Leser gab. « #wort » sagt, was gefragt ist (gesprochenLohnKurz1224.js).
 // Beträge nur mit dem Recht des Lohn-Monats (darfLohnGeld), und immer die Zahl des Schirms : hier wird nichts neu berechnet. Wofür es kein Feld gibt, das sagt die Antwort. PUR.
+import { lohnKurzFrage } from "../../../gesprochenLohnKurz1224.js";
 import { abwesenheitsListe } from "../../../../../modules/abwesenheit/logic.js";
 import { urlaubUnbezahlt } from "../../../../../modules/abwesenheit/regeln.js";
 import { urlaubstageListe } from "../../../../../modules/verwaltung/logic.js";
@@ -8,7 +9,9 @@ import { gleicherName } from "../../../../format.js";
 import { satz, zahlWort, zahl, zeitraum, tagWort, datum, monatWort, plusTage, txt, liste, lebt, einmal, euro, istOrt, istPerson, inZeit, beruehrt, rueckfrage, nichtGelesen, schichtenIn, tagVon, zeitpunkt, spanne } from "../werkzeug.js";
 
 const MONAT = { view: "lohnmonat" }, LOHNZ = { view: "lohn" }, SATZ = { view: "loehne" }, AUTO = { view: "lohnauto" }, ABW = { view: "abwesenheiten" };
-const was = (x) => (/#([a-z]+)/.exec(txt(x.f.text)) || [])[1] || "", glatt = (s) => txt(s).toLowerCase().replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ß/g, "ss");
+/** Ohne « #wort » (das Modell davor ruft « ⇢lohn-f24 <Satz> ») sagt es der Satz selbst. */
+const ausSatz = (x) => (/#([a-z]+)/.exec(lohnKurzFrage(txt(x.f.roh || x.f.text).replace(/^⇢\S+\s*/, ""), { personen: [x.f.person].filter(Boolean), baustellen: [x.f.baustelle].filter(Boolean) }, "lohn")) || [])[1] || "";
+const was = (x) => (/#([a-z]+)/.exec(txt(x.f.text)) || [])[1] || ausSatz(x), glatt = (s) => txt(s).toLowerCase().replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ß/g, "ss");
 const std = (min) => `${zahl(min / 60, Number.isInteger(Math.round(min) / 60) ? 0 : 2).replace(/(,\d)0$/, "$1")} Std.`, WER = "Für wen? Nenn bitte den Namen dazu.";
 /** Die Zahl nach « unter », « über », « mehr als » ; sonst die erste Zahl mit Einheit. */
 const GRENZE = /\b(unter|weniger als|kleiner als|uber|mehr als|hoher als|ab|mindestens)\s+(\d{1,4}(?:[.,]\d{1,2})?|hundert|funfzig|zwanzig)\b/;
@@ -48,7 +51,7 @@ const SAETZE = {
     const M = x.q.lohnGeld.jetzt, wort = monatWort(x.q.lohnGeld.mk), z = zeitraum(x.f, "monat"), laeuft = x.q.lohnGeld.mk >= x.heute.slice(0, 7) ? " bisher" : ""; if (!M) return nichtGelesen(`Verpflegung im ${wort}`, "", MONAT);
     const hier = x.f.baustelle ? new Set(schichtenIn(x, { ...z, von: `${x.q.lohnGeld.mk}-01`, bis: `${x.q.lohnGeld.mk}-31` }).filter((e) => istOrt(x, e.baustelle)).map((e) => txt(e.name))) : null, l = M.zeilen.filter((e) => istPerson(x, e.name, e.maId) && (!hier || [...hier].some((n) => gleicherName(n, e.name)))).sort((a, b) => b.vmaTage - a.vmaTage || a.name.localeCompare(b.name));
     if (!l.length) return satz(`${wort}: ${x.f.person || "Hier"} ${x.f.person ? "hat keine" : "gibt es keine"} Abrechnung bei den Baustellen.`, [], { ziel: MONAT }); if (x.f.person) return satz(`${l[0].name}, ${wort}:${laeuft} ${zahlWort(l[0].vmaTage, "Tag", "Tage")} mit Verpflegungspauschale, ${euro(l[0].vma)}.`, [], { ziel: MONAT });
-    const mit = l.filter((e) => e.vmaTage > 0); return satz(`${x.f.baustelle ? `${x.f.baustelle}, ` : ""}${wort}:${laeuft} ${mit.length ? `${zahlWort(mit.length, "Person hat", "Personen haben")} Tage mit Verpflegungspauschale` : "niemand hat einen Tag mit Verpflegungspauschale"}.`, l.map((e) => ({ text: `${e.name}: ${zahlWort(e.vmaTage, "Tag", "Tage")}${e.vma ? `, ${euro(e.vma)}` : ""}`, ziel: MONAT })), { ziel: MONAT, max: 40, ...(x.f.baustelle ? { grenze: "Gezählt sind alle Tage des Monats dieser Personen, auch auf anderen Baustellen." } : {}) });
+    const mit = l.filter((e) => e.vmaTage > 0); return satz(`${x.f.baustelle ? `${x.f.baustelle}, ` : ""}${wort}:${laeuft} ${mit.length ? `${zahlWort(mit.length, "Person hat", "Personen haben")} Tage mit Verpflegungspauschale` : (laeuft ? "hat niemand einen Tag mit Verpflegungspauschale" : "niemand hat einen Tag mit Verpflegungspauschale")}.`, l.map((e) => ({ text: `${e.name}: ${zahlWort(e.vmaTage, "Tag", "Tage")}${e.vma ? `, ${euro(e.vma)}` : ""}`, ziel: MONAT })), { ziel: MONAT, max: 40, ...(x.f.baustelle ? { grenze: "Gezählt sind alle Tage des Monats dieser Personen, auch auf anderen Baustellen." } : {}) });
   },
   stundenliste(x) {
     const M = x.q.lohnGeld.jetzt, wort = monatWort(x.q.lohnGeld.mk), laeuft = x.q.lohnGeld.mk >= x.heute.slice(0, 7) ? " bisher" : ""; if (!M) return nichtGelesen(`Stunden im ${wort}`, "", MONAT); const l = M.zeilen.filter((e) => istPerson(x, e.name, e.maId)).sort((a, b) => a.name.localeCompare(b.name));

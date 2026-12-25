@@ -32,3 +32,4 @@ it("der gesagte Tag schlägt das Wort « sonntag » ; keine falsche Null", () =>
   const J = { jahr: "2026", laeuft: false, monate: [{ mk: "2026-10", zeilen: [{ name: "Max Muster", maId: "m1", auszahlung: 0, netMin: 9600, ohneSatz: 21, frei: false }] }] }, t = frag("⇢lohn-f27 alle Abrechnungen von Max Muster #jahr", { lohnJahr: J });
   expect(t).not.toMatch(/0,00 €/); expect(t).toMatch(/der Stundensatz fehlt/);
 });
+it("ohne « #wort » sagt es der Satz selbst (so ruft das Modell davor)", () => { expect(frag("⇢lohn-f23 Bei wem ist kein Stundensatz eingetragen?", mitR)).toMatch(/^Bei 1 von 2 Personen/); expect(frag("⇢lohn-f24 Wer hat mehr als 48 Stunden in KW 51 gemacht?")).toMatch(/mehr als 48 Stunden gearbeitet/); });
