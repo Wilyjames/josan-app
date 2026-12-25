@@ -81,7 +81,7 @@ Leur code reste. Les rallumer remettrait les écrans qu'il a refusés.
 |---|---|
 | `lohn:vertrag_anteilig_1223` | un mois partagé entre deux contrats : change des montants. Avant la clôture de janvier, jamais sur un mois fermé |
 | `notifications:purge_gelesen_1216` | efface les cloches lues après 90 jours |
-| `vernetzung:wirkung_lohn_1217` | Z4 d'abord : si la page se ferme après le « Ja », l'ordre part au nom du Zwilling et le contrôle à deux ne voit personne |
+| `vernetzung:wirkung_lohn_1217` | **À allumer : oui (Z4, 25.12. 17:45).** La raison d'avant est réparée (23e5743e235, e2dc4de95fc, dans le 52) et rejouée sur le 53 : l'ordre porte le nom de la personne du Ja, le contrôle à deux attend sa session. Après l'allumage, l'Administrator appuie une fois sur « Vorbereiten lassen » dans le Lohn-Monat |
 | `perf:css_kritisch_1221` | retirée le 22.12. (« Profil wählen » sans styles). Revient quand sa liste couvre tous les écrans du démarrage |
 | `perf:huelle_leitstand_1123` | sa fiche conseille « aus » |
 
