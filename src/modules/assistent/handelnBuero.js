@@ -269,7 +269,7 @@ const EMPFAENGER = new Set(["ist", "beleg", "ln", "rueckgabe"]);
 const ohneSchlusspunkt = (s) => (/:\s/u.test(s) || /\d\.\s*$/u.test(s) ? s : s.replace(/[\s.!]+$/u, ""));
 /** Première passe, synchrone. `null` : une autre phrase, ou AUS. */
 export function bueroBefehl(roh, { welt = null, kontext = null, jetzt = new Date() } = {}) {
-  if (!kontoHandelnAn() || !kontext) return null; if (!kontext.drole) { if (!welt || !welt.ma) return null; const m = maSatzAufDeutsch(roh), sm = datumZahlen(m || roh); return maBefehl(sm, { welt }, { STUFE, VERLAUF }) || bueroFuerMa(sm); }   // l'app du Mitarbeiter : ses gestes à lui, pour lui
+  if (!kontoHandelnAn() || !kontext || /^\s*⇢/u.test(String(roh || ""))) return null; if (!kontext.drole) { if (!welt || !welt.ma) return null; const m = maSatzAufDeutsch(roh), sm = datumZahlen(m || roh); return maBefehl(sm, { welt }, { STUFE, VERLAUF }) || bueroFuerMa(sm); }   // l'app du Mitarbeiter : ses gestes à lui, pour lui
   const d = satzAufDeutsch(roh, { namen: maVon(welt).map((m) => m && m.name), orte: orteIm(welt) });   // fr, en, tr, pl, ro : la même phrase en allemand, puis les mêmes règles
   const satz = ohneSchlusspunkt(datumZahlen(d ? d.satz : roh)); if (ICH.test(satz)) return null; const was = planWas(satz) || (bedarfSatz(satz, welt) ? "Baustelle planen" : null); const menue = (() => { try { return ansichtenVon(kontext.drole) || []; } catch { return []; } })();
   const hand = was || (menue.includes("plan") && darf(["plan"], kontext)) ? null : planHand(satz, welt);   // S1 24.12 : « Plane Max … », « Tausche … » demandaient d'abord des détails à qui n'écrit pas le plan

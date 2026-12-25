@@ -40,6 +40,7 @@ const mund = (t) => MUND.reduce((x, [re, s]) => x.replace(re, s), t);
 export const istKlarerBefehl = (satz) => istAenderungsauftrag(satz, true);
 /** Ist das ein Auftrag, etwas zu ändern oder zu verschicken ? */
 export function istAenderungsauftrag(satz, streng = false) {
+  if (/^\s*⇢/u.test(String(satz || ""))) return false;   // A5 25.12 : ein Satz mit seiner Frage davor (« ⇢fuel-f7 … ») ist als Frage gelesen
   const t0 = flach(satz).replace(VOR, "").replace(/\bach was\b/g, " "); if (!t0 || t0.length > 400) return false;
   if (KANNST.test(t0)) return true;
   if (FRAGT.test(t0)) { if (!/\?\s*$/.test(t0) && HINTEN.test(t0)) return true; if (!/^bei (?!wem|was|welch)|^kommt zurueck |^soll bei /.test(t0)) return false; }   // « Alba kommt nicht, such mir wen und setz den gleich rein »

@@ -14,7 +14,7 @@ const WER = Object.freeze([
   ["material", W("mietgerät|mietmaterial|\\p{L}*bestellung\\s+(?!.*(?:essen|zimmer))|\\p{L}*(?:bagger|kran|aggregat|kompressor|radlader|lichtmast|handlampe\\p{L}*|lampen?|leuchten?|gitter|baken?|packliste)(?![\\p{L}])|lieferant\\p{L}*|material|gitter|bagger|gerät|warngerät|funkgerät|schilder|baken|leuchten|lampen|akku|lager|inventar|bestand|lieferung")],
   ["unterkunft", W("unterkunft|pension|hotel|wohnung|zimmer|bett(?![\\p{L}])|betten|mietvertrag|vermieter|haus(?![\\p{L}])")],
   ["lohn", W("lohn|gehalt|stundensatz|vorschuss|abrechnung|überstunden|stundenkonto|zuschlag|arbeitszeit|ist-?zeit|stunden|überweis|steuer|sv-?nummer|iban|konto(?![\\p{L}])")],
-  ["projektmanager", W("projekt|angebot|nachtrag|kunden?(?![\\p{L}])|auftraggeber|machbarkeit|vertrag\\s+mit")],
+  ["projektmanager", W("projekt|angebot|nachtrag(?!en)|kunden?(?![\\p{L}])|auftraggeber|machbarkeit|vertrag\\s+mit")],
   ["statistiker", W("statistik|auswertung|bericht")],
   ["verwaltung", W("\\p{L}*(?:jacken?|schuhe?|hosen?|westen?|helme?|stiefel)(?![\\p{L}])|unfallbericht|akte|vertrag|urlaub|krank|attest|schulung|unterweisung|nachweis|ausweis|schuhe|sicherheitsschuh|jacke|hose|handschuh|helm|weste|schutz|kleidung|adresse|telefon|nummer|mitarbeiter|personal|bescheinigung|termin|dokument|formular|zugang|passwort")],
   ["einsatzleiter", W("schicht|plan(?![\\p{L}])|baustelle|einsatz|posten|sipo|ersatz|nachtschicht|frühschicht|tausch|bedarf")]]);
@@ -26,7 +26,7 @@ const punktWeg = (s) => (/\d\.\d{1,2}\.$/u.test(s) ? s : s.replace(/[\s.!]+$/u, 
 export function auftragWeiter(q, e, f, { kontext = null, jetzt = new Date() } = {}) {
   const drole = kontext && kontext.drole, satz = String(q || "").replace(/\s+/gu, " ").trim(); if (!drole || !EIGEN[drole] || !satz || satz.length > 240 || !e || !istAenderungsauftrag(satz)) return null;
   const offen = !!(e.auftragOffen || (e.antwort && e.antwort.auftragOffen)), leer = !e.erkannt && !e.antwort && (!e.refus || e.refus.code === "nicht_erkannt"); if (!offen && !leer) return null;
-  const an = abteilungFuer(satz), bis = anzeigeTag(berlinTagPlus(berlinTag(jetzt), 2)), auftrag = punktWeg(satz).replace(/:\s/gu, ", ").replace(/^\p{Ll}/u, (c) => c.toUpperCase()), fragt = NUR_FRAGEN.includes(drole);
+  const an = drole === "kraftstoff" && /(?:^|[^\p{L}])(?:liter|\p{L}*belege?|karte|tankkarte|pin|kilometer\p{L}*)(?![\p{L}])/iu.test(satz) ? drole : abteilungFuer(satz), bis = anzeigeTag(berlinTagPlus(berlinTag(jetzt), 2)), auftrag = punktWeg(satz).replace(/:\s/gu, ", ").replace(/^\p{Ll}/u, (c) => c.toUpperCase()), fragt = NUR_FRAGEN.includes(drole);
   const zu = (d) => (fragt && d !== drole ? `Frag ${den(d)}: Könnt ihr das bitte übernehmen? ${auftrag}` : `Weise ${EIGEN[d]} eine Aufgabe zu: ${auftrag}, bis ${bis}`), dazu = ((f && f.saetze) || []).map(text).filter((t) => t.startsWith("Dazu steht in der App:")).slice(0, 1);
   const fremd = an && an !== drole, chips = [...(fremd ? [{ text: `Ja, an ${den(an)}`, frage: zu(an) }] : []), ...(fragt ? [] : [{ text: fremd ? "Als Aufgabe für mich" : "Ja, als Aufgabe aufschreiben", frage: zu(drole) }]), ...(fragt && !fremd ? [{ text: "Ja, erinnere mich daran", frage: `Erinnere mich morgen um 8 Uhr: ${auftrag}` }] : [])]; if (!chips.length) return null;
   return antwortBauen(fremd ? `Das ist ein Auftrag für ${den(an)}` : "Das habe ich als Auftrag verstanden", { mehr: ["Es ist noch nichts geändert.", ...dazu, fremd ? "Soll ich ihn weitergeben?" : fragt ? "Soll ich dich morgen daran erinnern?" : "Soll ich ihn dir als Aufgabe aufschreiben?"], chips });

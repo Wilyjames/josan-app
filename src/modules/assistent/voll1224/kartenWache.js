@@ -3,7 +3,7 @@
 //  Une carte se montre seulement si elle porte ce que la phrase nomme : la personne, l'argent, le jour, et le verbe (löschen, ablehnen, freigeben …).
 //  Sinon pas de carte : une phrase calme dit ce qui a été compris et ce qui manque, et que rien n'est fait. Rien ne s'écrit ici.
 // ============================================================
-import { txt, klein, datumZahlen, tagLesen, TAGWORT, maVon } from "../handelnBueroHilfe.js"; import { antwortBauen } from "./rechnen.js"; import { selbstKorrektur } from "./selbstKorrektur.js"; import { berlinTag, berlinTagPlus, anzeigeTag } from "../../../lib/dates.js"; import { uhrzeitIm, uhrzeitDort } from "./planFrei.js";
+import { verbessert } from "../../../lib/assistent/freieSaetze1225.js"; import { txt, klein, datumZahlen, tagLesen, TAGWORT, maVon } from "../handelnBueroHilfe.js"; import { antwortBauen } from "./rechnen.js"; import { selbstKorrektur } from "./selbstKorrektur.js"; import { berlinTag, berlinTagPlus, anzeigeTag } from "../../../lib/dates.js"; import { uhrzeitIm, uhrzeitDort } from "./planFrei.js";
 
 const worte = (s) => txt(s).split(/[^\p{L}\d'-]+/u).filter(Boolean);
 /** Les personnes dites : nom entier, prénom (aussi au génitif), « Herr/Frau X ». Un prénom porté par plusieurs : l'une d'elles suffit. → [[noms possibles], …] */
@@ -81,6 +81,6 @@ export function kartenLuecke(saetze, b, { welt = null, jetzt = new Date() } = {}
 }
 /** Die Karte, oder an ihrer Stelle die Rückfrage. Dieselbe Karte (dasselbe Objekt), wenn alles passt. */
 export function gewacht(saetze, b, o = {}) {
-  let l; try { l = kartenLuecke(saetze, b, o); } catch { l = null; } if (!l) return b;
+  let l; try { l = kartenLuecke([saetze].flat().map((s) => (s ? verbessert(s) : s)), b, o); } catch { l = null; } if (!l) return b;
   return { ...b, blockiert: true, antwort: antwortBauen("Da bin ich nicht sicher. Es ist nichts passiert", { mehr: [l.text, "Sag es mir bitte noch einmal: wer, was und wann."] }) };
 }
