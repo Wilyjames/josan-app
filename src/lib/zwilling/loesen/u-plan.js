@@ -39,8 +39,8 @@ export const LOESUNGEN = Object.freeze([
     knopf: (n, dinge) => n1(n, "Jetzt erinnern", (z) => (leute(dinge) ? `${viele(leute(dinge), "Person", "Personen")} jetzt erinnern` : `Bei ${z} Schichten erinnern`)),
     wirkung: (n) => `Jede Person ohne Zusage bekommt eine Erinnerung in die App.${n > 1 ? " Wer mehrere Schichten offen hat, bekommt eine einzige, die alle nennt." : ""}` },
   // der Plan ist noch nicht gesendet : erst dann kann jemand zusagen ; nur, wo die Tür das gelesen hat
-  { ...ZUSAGE, recht: ["plan"], id: "zusage-plan-senden", passt: (d) => !!planDing(d) && (WISSEN.get(kennung(d)) || {}).senden === true, haupt: false, einzeln: true, porte: PLAN_LOESEN.SENDEN, args,
-    knopf: (n) => n1(n, "Plan senden", (z) => `Plan für ${z} Schichten senden`), wirkung: () => "Der Plan ist noch nicht gesendet, deshalb fehlt die Zusage. Die Personen bekommen ihn als Mitteilung und können dann zusagen." },
+  { ...ZUSAGE, recht: ["plan"], id: "zusage-plan-senden", passt: (d) => !!zusageDing(d) && !zusageDing(d).alle && (WISSEN.get(kennung(d)) || {}).senden === true, haupt: false, einzeln: true, porte: PLAN_LOESEN.SENDEN, args,
+    knopf: (n, dinge) => n1(n, "Plan senden", (z) => (leute(dinge) ? `Plan an ${viele(leute(dinge), "Person", "Personen")} senden` : `Plan für ${z} Schichten senden`)), wirkung: () => "Der Plan ist noch nicht gesendet, deshalb fehlt die Zusage. Die Personen bekommen ihn als Mitteilung und können dann zusagen." },
   { ...ZUSAGE, recht: ["bestaetigung"], id: "zusage-bestaetigen", passt: geht("eintragen"), haupt: false, einzeln: true, porte: PLAN_LOESEN.BESTAETIGEN, args,
     knopf: (n) => n1(n, "Zusage selbst eintragen", (z) => `Zusage für ${z} selbst eintragen`), wirkung: () => "Trägt die Zusage für die Personen ein, die noch nicht geantwortet haben, mit deinem Namen. Sie können ihre Antwort weiter selbst ändern." },
   { ...ZUSAGE, recht: ["plan"], id: "zusage-ersatz", passt: geht("ersatz"), haupt: false, einzeln: true, nurEinzeln: true, porte: PLAN_LOESEN.ERSATZ, args, eingabe: { art: "wahl", wort: "Ersatz", quelle: PLAN_LOESEN.ERSATZ_LISTE },

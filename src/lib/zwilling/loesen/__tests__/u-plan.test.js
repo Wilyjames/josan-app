@@ -54,6 +54,7 @@ it("Zusage : kein Knopf, der danach nichts tut ; niemand frei steht da ; der Pla
 it("Zusage : die Zeile der Bestätigungen, die ganze Baustelle, alles zusammen", async () => {
   ist = { "Gesa Muster|1": "offen", "Joris Fernbach|2": "offen", "Bruno Probst-Probe|1": "offen" }; const id = (x) => knoepfeFuer("zusage", [{ id: x }], wer).knoepfe.map((k) => k.id), G = "stoerungen:kompass:schicht_unbestaetigt:gesamt";
   expect((await tu(T.ERINNERN, nurPlan(["bestaetigung:m7"]))).namen).toEqual(["Gesa Muster"]); expect((await tu(T.BESTAETIGEN, nurPlan(["baustelle:Testdorf BÜ"]))).text).toBe("6 Zusagen eingetragen, 09:10."); expect(eingetragen.every((x) => /^(?:Gesa|Joris)/u.test(x[1]))).toBe(true); expect((await tu(T.ERINNERN, nurPlan([G]))).namen).toHaveLength(3);
+  { const r = await tu(T.SENDEN, nurPlan(["baustelle:Testdorf BÜ"])); expect(r.getan).toEqual(["baustelle:Testdorf BÜ"]); expect(r.namen).toEqual(["Joris Fernbach", "Gesa Muster"]); expect((await tu(T.SENDEN, nurPlan(["baustelle:Nirgends"]))).getan).toEqual([]); }
   expect(id("baustelle:Testdorf BÜ")).toEqual(["zusage-erinnern", "zusage-bestaetigen", "aufgabe-zusage"]); expect(id(G)).toEqual(["zusage-erinnern", "aufgabe-zusage"]); expect(id("fahrgemeinschaft:f5")).toEqual(["aufgabe-zusage"]); expect(knoepfeFuer("plan", [{ id: G }], wer).knoepfe.map((k) => k.id)).toEqual(["aufgabe-plan"]);
 });
 it("Plan : genau die Personen dieser Schichten, einmal je Woche ; schon gesendet wird gesagt", async () => {
