@@ -87,8 +87,7 @@ const pushImSpiel = () => typeof navigator !== "undefined" && !!navigator.servic
 //  (build remplace pendant qu'un onglet dort) fait remonter l'echec jusqu'a la
 //  racine et l'ecran devient blanc, sans un mot.
 // ============================================================
-const warte = () => <LadeWache><StartBild /></LadeWache>;   // 24.12 : l'écran de démarrage reste jusqu'à l'app ; le gabarit de faul() passait sans style, sur fond blanc
-const App = faul(() => import("./legacy/App.jsx"), { warte });
+const warte = () => <LadeWache><StartBild /></LadeWache>; const App = faul(() => import("./legacy/App.jsx"), { warte });   // 24.12 : l'écran de démarrage reste jusqu'à l'app ; le gabarit de faul() passait sans style, sur fond blanc
 // R3.4 · 28.10.2026 (perf boot) — LE MORCEAU `App` PART DÈS QU'UNE SESSION EST
 // CONNUE, en même temps que la lecture du profil. Avant : seulement quand le
 // profil était là (boot-bank RTT 250 : ~200 ms de plus avant le menu, réseau
@@ -1049,7 +1048,8 @@ export default function AuthGate() {
   const loadingScreen = (txt) => (<LadeWache key={txt} grund={ladeGrundS} onAbmelden={session ? signOut : null}>
     <StartBild text={txt}>
       <NetzBand />
-    </StartBild></LadeWache>
+    </StartBild>
+    </LadeWache>
   );
   const sitzungStilleScreen = () => (<div style={{ minHeight: "100svh", background: "#0A1523", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 16, padding: 24, textAlign: "center", color: "#D8DFE9", fontFamily: "var(--jf)" }}><NetzBand schonGesagt /><div style={{ fontSize: 44 }}>📡</div><div style={{ fontWeight: 700, fontSize: "var(--fs-2xl)" }}>{tt("Keine Verbindung zum Server")}</div><div style={{ color: "#8A97A6", maxWidth: 360, fontSize: "var(--fs-lg)", lineHeight: 1.55 }}>{tt("Die Sitzung ließ sich noch nicht laden. Bitte Internet prüfen und erneut versuchen.")}</div><button onClick={() => { if (sitzungNeu.current) sitzungNeu.current(); }} style={{ marginTop: 8, padding: "11px 22px", minHeight: 44, border: "1px solid rgba(212,188,133,.5)", borderRadius: 12, background: "linear-gradient(135deg,#D4BC85,#B99A56)", color: "#12253D", fontWeight: 800, cursor: "pointer", fontFamily: "inherit" }}>{tt("Erneut versuchen")}</button></div>);   // W2 O02 — la première lecture de session a dit son silence
   // 1) Session en cours de chargement
