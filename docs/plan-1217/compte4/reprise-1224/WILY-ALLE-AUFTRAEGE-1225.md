@@ -36,6 +36,7 @@ Chaque fenêtre écrit dans son propre fichier de règles, n'élargit jamais une
 | Module | Aufträge | Façons justes / dites | Joués à l'écran | Nouveaux | sha |
 |---|---|---|---|---|---|
 | A1 (départ) | 57 | 247 / 1140 | | | base zug53, S5 ; phrases : REDEWEISEN-1225.md |
+| A1 (25.12., 18:35) | 57 | 986 / 1140, voisins admis par A1 (à juger par S5) ; phrases déjà vues par A1, donc pas une mesure à l'aveugle. Phrases du planning écrites par A1 avant les règles : 177 / 222 au premier passage, 214 / 222 après réparation | 222 du planning à 1440 (carte lue) ; 20 ordres du planning à 1440 et à 390 : 11 joués jusqu'au « Ja », base relue, 10 repris par « Rückgängig » avec la base revenue (« Plan senden » n'a pas de retour) ; 20 sans le droit : renvoyés, sauf « Erinner Enno » permis au Fuhrpark ; absences : 1440 seulement | aucun encore ; suite : boutons sans Auftrag | `82e6fa49bdb` et `da07affe19a`, branche c4/a1-auftraege-1225 |
 | A4 (départ) | 72 | 195 / 1440 | | | base zug53, S5 ; phrases : REDEWEISEN-1225.md |
 | A6 (départ) | 48 | 230 / 960 | | | base zug53, S5 ; phrases : REDEWEISEN-1225.md |
 | K7 (départ) | 84 | 220 / 1680 | | | base zug53, S5 ; phrases : REDEWEISEN-1225.md |
