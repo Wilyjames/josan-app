@@ -5,7 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js"; import { FolgenLohnTor } from "../../zwillingFolgen/FolgenTor.jsx";
 import { euroTausend as euro } from "../../../lib/format.js";
-import { monthLabel } from "../../../lib/dates.js";
+import { heuteMonat, monthLabel } from "../../../lib/dates.js";
 import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { queryClient } from "../../../data/queryClient.js";
 import { erstattungAn } from "../../kraftstoff/abzugZuViel1224.js";
@@ -21,7 +21,7 @@ export default function ZuVielAbgezogenTeil({ bearbeiter = null, toast, drole = 
     setBusy(true);
     try {
       const ja = await frage({ titel: tt("Zu viel abgezogen: zurückzahlen?"), text: `${x.maName} · ${euro(x.betrag)}`,
-        details: <>{tt("Die Person bekommt den Betrag mit dem ersten Lohn zurück, der noch nicht abgeschlossen und nicht freigegeben ist. Sie wird benachrichtigt.")}<FolgenLohnTor geste="auszahlung" drole={drole} daten={{ maId: x.maId, name: x.maName, betrag: -x.betrag }} /></>, okLabel: tt("Zurückzahlen") });
+        details: <>{tt("Die Person bekommt den Betrag mit dem ersten Lohn zurück, der noch nicht abgeschlossen und nicht freigegeben ist. Sie wird benachrichtigt.")}<FolgenLohnTor geste="auszahlung" drole={drole} daten={{ maId: x.maId, name: x.maName, betrag: -x.betrag, monat: heuteMonat() }} /></>, okLabel: tt("Zurückzahlen") });
       if (!ja) return;
       const r = await kraftstoffErstattung.abzugErstatten({ maId: x.maId, betrag: x.betrag, bearbeiter, rolle: drole || null, schreibRechte });
       toast && toast(`✓ ${euro(r.betrag)} ${tt("zurück mit Lohn")} ${monthLabel(r.monat)}`);

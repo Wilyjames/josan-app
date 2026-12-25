@@ -41,6 +41,7 @@ export function klaerungSicht({ offen, monat, auf = false }) {
 }
 /** Urlaubsanspruch : gekürzt oder nicht. */
 export function kuerzungSicht({ anspruch, tage, name }) {
+  if (anspruch == null || txt(anspruch) === "") return sicht({ zahl: "", was: `Der Urlaubsanspruch von ${txt(name) || "dieser Person"} ist nicht eingetragen. Ohne ihn lässt sich keine Kürzung rechnen`, loesung: { da: true, satz: "Beste Lösung: zuerst den Anspruch in der Verwaltung eintragen." } });
   const a = Number(anspruch), t = Number(txt(tage).replace(",", ".")); if (!Number.isFinite(a) || !Number.isFinite(t) || !(a > 0) || t < 0) return null; const z = (x) => r2(x).toLocaleString("de-DE");
   return t > a ? sicht({ zahl: `${z(t)} Tage`, was: `sind mehr als der ganze Anspruch von ${z(a)} Tagen`, loesung: { da: false, satz: "Bitte die Tage prüfen." } }) : ruhig(`Mit der Kürzung hat ${txt(name) || "die Person"} dieses Jahr ${z(a - t)} statt ${z(a)} Urlaubstage.`);
 }
@@ -61,7 +62,8 @@ export function bueroNeuSicht({ name, stunden, summe, soll = null, fix = false, 
 }
 /** Büro-Kondition : Fixgehalt oder Stundenlohn, ab dem gezeigten Monat. */
 export function bueroKonditionSicht({ name, monat, vorher = {}, nachher = {} }) {
-  const fix = (k) => (k && k.modus && k.modus !== "stunden" && +k.fixgehalt > 0 ? r2(k.fixgehalt) : 0), a = fix(vorher), b = fix(nachher), wer = txt(name) || "Die Person"; if (a === b) return null;
+  const fix = (k) => (k && k.modus && k.modus !== "stunden" && +k.fixgehalt > 0 ? r2(k.fixgehalt) : 0), a = fix(vorher), b = fix(nachher), wer = txt(name) || "Die Person", zahl = (x) => (x == null || txt(x) === "" ? 0 : r2(x));
+  if (a === b) { const v = zahl(vorher && vorher.stundenMonat), n = zahl(nachher && nachher.stundenMonat); return v !== n && n > 0 ? ruhig(`${wer} soll ab ${mon(monat)} ${std(n)} im Monat arbeiten${v ? `, heute sind es ${std(v)}` : ""}. Der Lohn bleibt gleich.`) : null; }
   return ruhig(b ? `${wer} bekommt ab ${mon(monat)} ${euro(b)} fest im Monat${a ? `, heute sind es ${euro(a)}` : " statt Stundenlohn"}.` : `${wer} bekommt ab ${mon(monat)} Stundenlohn, das Fixgehalt von ${euro(a)} fällt weg.`);
 }
 /** Büro-Monat zu oder wieder auf. */

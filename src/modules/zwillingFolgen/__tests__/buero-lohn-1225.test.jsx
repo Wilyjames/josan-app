@@ -69,6 +69,11 @@ describe("Lohn", () => {
     const n = LO.auszahlungSicht({ ...D, heute: "2026-11-30" }, { maId: "M1", betrag: 5000 }); expect(n.art).toBe("ruhig"); expect(n.satz).toContain("noch nicht verdient");
     expect(LO.auszahlungSicht({ ...D, heute: "2026-11-30" }, { maId: "GIBTS-NICHT", name: "Ohne Zeile", betrag: 50 }).satz).toContain("noch nicht verdient"); // vor dem Monat hat niemand eine Zeile : kein « keinen Lohn »
   });
+  it("Kürzung sans droit saisi, et Soll-Stunden seules : la ligne le dit", () => {
+    expect(LO.kuerzungSicht({ anspruch: null, tage: "", name: "Ben Muster" }).was).toContain("ist nicht eingetragen");
+    expect(LO.bueroKonditionSicht({ name: "Ben Muster", monat: "2026-12", vorher: {}, nachher: { modus: "stunden", stundenMonat: "100" } }).satz).toBe("Ben Muster soll ab Dezember 2026 100 Stunden im Monat arbeiten. Der Lohn bleibt gleich.");
+    expect(LO.bueroKonditionSicht({ name: "Ben Muster", monat: "2026-12", vorher: {}, nachher: { modus: "stunden", stundenMonat: "" } })).toBe(null);
+  });
   it("fermer le mois : qui n'est pas libéré est nommé ; tout libéré : dit", () => {
     const s = LO.abschlussSicht({ ohne: [{ name: "Ben Muster", maId: "M1" }], alle: 9, monat: "2026-12" }); expect(s.was).toContain("noch nicht frei: Ben Muster"); expect(s.loesen.dinge).toHaveLength(1); expect(LO.abschlussSicht({ ohne: [], alle: 9, monat: "2026-12" }).satz).toContain("Alle 9 Löhne");
   });
