@@ -1,8 +1,9 @@
 // ============================================================
 //  CONCEPT 1 N° 6 (25.12.2026, ZWILLING-SMART-3) — EINE FOLGE GEHT NICHT MIT LEEREN FELDERN LOS.
-//  Schlüssel vernetzung:angaben_1225 (AUS : wie gestern). Endet ein Ablauf, stößt er seine Folgen an (ereignis.js). Achtzehn davon brauchen eine Angabe, die der
-//  Ablauf davor nicht kennt (ein Betrag, eine Frage, ein Termin). Bisher entstand trotzdem ein Auftrag, der nach der Frist « nicht gelungen » hieß.
+//  Schlüssel vernetzung:angaben_1225 (AUS : wie gestern). Endet ein Ablauf, stößt er seine Folgen an (ereignis.js). Viele davon brauchen eine Angabe, die der
+//  Ablauf davor nicht kennt (ein Betrag, eine Frage, ein Termin). Bisher entstand trotzdem ein Auftrag, der nach der Frist oder nach dem Ja « nicht gelungen » hieß.
 //  Jetzt : fehlt eine Pflichtangabe, entsteht kein Auftrag, und die Antwort sagt, welche fehlt. Sind alle da, geht die Folge los wie immer.
+//  Und eine Folge, die zurücknimmt, was der Ablauf davor gerade entschieden hat (« Genehmigung zurücknehmen » gleich nach dem Umsetzen), wird nicht mehr gefragt : HEBT_AUF.
 //  Die Stufe wird hier nicht gelesen und nicht geändert.
 // ============================================================
 import { schalterAn } from "../schalterKarte.js";
@@ -29,7 +30,30 @@ export const BRAUCHT = Object.freeze({
   "rs.kraftstoff.ablauf.papierkorb.tankbelegWiederherstellen": [["belegId"], "wer den Beleg zurückholen will"],
   "rs.material.ablauf.baustellen_qr.baustellenQrErzeugen": [["baustelle"], "wer die Baustelle wählt"],
   "rs.material.ablauf.verlust.verlustMaEntscheiden": [["id", "entscheid"], "wer über den Verlust entscheidet"],
+  "dok.archivieren": [["id", "nachfolger"], "die neue Fassung (oder der Fund « Fassung ersetzt »)"],
+  // bis Stufe 3 : eine Frage ohne ihren Gegenstand kann niemand beantworten
+  "pj.dokumentation.erstellenSenden.erstellen": [["abteilungId"], "wer die Dokumentation schreibt"],
+  "nt.notation.vorschlagEntscheiden.faktVorschlagen": [["mitarbeiterId", "refId"], "wer den Vorfall kennt"],
+  "pj.projektierung.pruefung.dossierSpeichern": [[], "der gelesene Sicherungsplan"],
+  "gd.statistik.entscheidungUmsetzen.entscheidungStatusSetzen": [["id", "status"], "wer die Entscheidung umsetzt"],
+  "rs.fahrgemeinschaft.ablauf.vorschlag.speichern": [[], "wer die Fahrt plant"],
+  "rs.kraftstoff.ablauf.rueckforderung.rueckzahlungAnfordern": [["anfrageId", "maId", "betrag"], "wer den Beleg geprüft hat"],
+  "rs.kraftstoff.ablauf.leitstandEntscheidung.annehmen": [["anfrageId", "betragFreigegeben"], "wer den Betrag freigibt"],
+  "rs.kraftstoff.ablauf.leitstandBelegverfolgung.erinnern": [["belegId"], "der fehlende Beleg"],
+  "rs.material.ablauf.ausgabe.vorschlagEntscheiden": [[], "wer den Vorschlag liest"],
+  "rs.material.ablauf.katalog.inventarSpeichern": [[], "wer den Artikel anlegt"],
+  "pj.projekte.ablauf.nachtragBeantragen.nachtragAusLosBeantragen": [[], "wer den Nachtrag schreibt"],
+  "rs.unterkunft.ablauf.vertragZahlung.vertragZurFiche": [[], "wer den Vertrag hat"],
+  "rs.unterkunft.ablauf.zuordnung.unterkunftZuordnung.anlegen": [[], "wer das Bett vergibt"],
+  "rs.unterkunft.ablauf.entscheidung.kandidatHinzufuegen": [[], "wer die Unterkunft gefunden hat"],
 });
+/** [Ablauf, der gerade endet → Geste, die genau das zurücknimmt] : nur ein Mensch, der es will, drückt das auf seinem Bildschirm. */
+export const HEBT_AUF = Object.freeze([
+  ["D4.antraege.tauschEntscheiden", "pl.antraege.antragKorrigieren.genehmigungZuruecknehmen"],
+  ["D4.todo.aufgabePruefen", "km.todo.aufgabeWiederoeffnen.aufgabeWiederoeffnen"],
+  ["DL.lohn.monatAbschluss", "lo.DL.lohn.monatsabschlussOeffnen.monatOeffnen"],
+]);
+export const hebtAuf = (ablauf, geste) => HEBT_AUF.some(([a, g]) => a === ablauf && g === geste);
 const leer = (v) => v == null || v === -1 || String(v).trim() === "";
 /** Die Pflichtangaben, die für DIESEN Anstoß fehlen ; [] : alles da, oder diese Geste steht nicht in der Liste. */
 export function fehlendeAngaben(g, ctx = {}) {

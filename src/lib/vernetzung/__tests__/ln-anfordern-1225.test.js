@@ -14,8 +14,8 @@ import { wirkungKarteSetzen, wirkungLaden, vernetzungLauf, wirkungSchalter, _ban
 import { gesteVon, gestenAlle, gesteDeckel, _bancGestenLeeren } from "../gesten.js";
 import { faelligeAusfuehren, rueckgaengigMachen } from "../ausfuehren.js";
 import { HEBUNGEN, FUND_NEU_LESEN, _bancPlafondsLeeren } from "../plafonds1223.js";
-import { ereignisMelden } from "../ereignis.js";
-import { ANGABEN_SCHALTER, BRAUCHT, fehlendeAngaben } from "../angaben1225.js";
+import { ereignisMelden, folgenVon } from "../ereignis.js";
+import { ANGABEN_SCHALTER, BRAUCHT, HEBT_AUF, fehlendeAngaben } from "../angaben1225.js";
 import { LN_ANFORDERN_SCHALTER } from "../wirkung/lnFehlt1225.js";
 import { DOMAENE } from "../wirkung/index.js";
 
@@ -95,9 +95,16 @@ describe("Eine Folge ohne ihre Angaben", () => {
     setzen(EREIGNIS_SCHALTER, ANGABEN_SCHALTER); S = server(); const r = await melden(S, { ref: "x" }); expect(S.alle().filter((x) => x.ablauf === KL)).toEqual([]); expect(r.folgen.find((f) => f.folge === KL)).toEqual({ folge: KL, tun: "ohne_angaben", stufe: null, fehlt: ["frage"] });
     S = server(); await melden(S, { ref: "x", frage: "Welche Uhrzeit?" }); expect(S.alle().filter((x) => x.ablauf === KL)).toHaveLength(1);
   });
-  it("jede Geste der Liste gibt es, mit einer Tür bis Stufe 4, und ohne Angaben fehlt ihr etwas", () => {
+  it("eine Folge, die das eben Entschiedene zurücknimmt, fragt niemanden mehr", async () => {
+    const T = "D4.antraege.tauschEntscheiden", K = "D4.antraege.antragKorrigieren", los = async (S) => (await ereignisMelden({ art: "ablauf_ende", ref: "t1", ablauf: T, objekt: { id: "t1" } }, S, async () => ({}))).folgen.find((f) => f.folge === K);
+    autopilotLeserSetzen(() => true); setzen(wirkungSchalter("plan"), EREIGNIS_SCHALTER); await wirkungLaden(); let S = server(); expect((await los(S)).tun).toBe("fragen"); expect(S.alle().filter((x) => x.ablauf === K)).toHaveLength(1);
+    setzen(wirkungSchalter("plan"), EREIGNIS_SCHALTER, ANGABEN_SCHALTER); S = server(); expect((await los(S)).tun).toBe("hebt_auf"); expect(S.alle().filter((x) => x.ablauf === K)).toEqual([]);
+  });
+  it("jede Geste der Liste gibt es, mit einer Tür, und ohne Angaben fehlt ihr etwas", () => {
     wirkungKarteSetzen(() => true); for (const d of Object.values(DOMAENE)) d.registrieren(); const da = new Map(gestenAlle().map((g) => [g.id, g]));
-    for (const [id, [, wer]] of Object.entries(BRAUCHT)) { expect(da.has(id), id).toBe(true); expect(gesteDeckel(da.get(id)), id).toBe(4); expect(wer, id).toBeTruthy(); expect(fehlendeAngaben(da.get(id), { id: "n", ref: "n" }).length, id).toBeGreaterThan(0); }
+    for (const [id, [, wer]] of Object.entries(BRAUCHT)) { expect(da.has(id), id).toBe(true); expect(gesteDeckel(da.get(id)), id).toBeGreaterThanOrEqual(3); expect(wer, id).toBeTruthy(); expect(fehlendeAngaben(da.get(id), { id: "n", ref: "n" }).length, id).toBeGreaterThan(0); }
+    for (const [a, id] of HEBT_AUF) { const g = da.get(id); expect(g, id).toBeTruthy(); expect(folgenVon(a).map((f) => f.nach), a).toContain(g.ablauf); }
+    expect(fehlendeAngaben(da.get("dok.archivieren"), { id: "alt", neu: "neu" })).toEqual([]); expect(da.get("dok.archivieren").entwurf({ id: "alt", neu: "neu" })).toEqual({ id: "alt", nachfolger: "neu" });
     expect(fehlendeAngaben({ id: "andere", entwurf: () => ({}) }, {})).toEqual([]);
   });
 });
