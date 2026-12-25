@@ -7,7 +7,7 @@
 // ============================================================
 import { darfTagesberichtStand } from "../../../modules/tagesbericht/schalter.js"; import { berlinTag, berlinTagPlus } from "../../dates.js";
 
-export const NACHWEIS_TUER = Object.freeze({ LN: "nwLnErinnern", LN_PLAN: "nwLnVorbereiten", BERICHT: "nwBerichtErinnern", DURCH: "nwDurchgefuehrt", NICHT: "nwNichtStattgefunden", PROJEKT_NEU: "nwProjektAnlegen", PROJEKT_ZU: "nwProjektZuordnen", PROJEKT_PLAN: "nwProjektErgaenzen", NACHTRAG: "nwNachtrag", WERT: "nwProjektWert", LN_JA: "nwLnAnnehmen" });
+export const NACHWEIS_TUER = Object.freeze({ WISSEN: "nwWissen", LN: "nwLnErinnern", LN_PLAN: "nwLnVorbereiten", BERICHT: "nwBerichtErinnern", DURCH: "nwDurchgefuehrt", NICHT: "nwNichtStattgefunden", PROJEKT_NEU: "nwProjektAnlegen", PROJEKT_ZU: "nwProjektZuordnen", PROJEKT_PLAN: "nwProjektErgaenzen", NACHTRAG: "nwNachtrag", WERT: "nwProjektWert", LN_JA: "nwLnAnnehmen" });
 
 const L = (l) => (Array.isArray(l) ? l.filter(Boolean) : []), txt = (v) => String(v == null ? "" : v).trim(), n1 = (n, ein, viele) => (n === 1 ? ein : viele(n));
 export const kennung = (d) => txt(d && typeof d === "object" ? d.id : d);
@@ -31,16 +31,19 @@ const wert = (feld) => ({ porte: NACHWEIS_TUER.WERT, args: (dinge, { eingabe = "
 /** Da liegt schon einer : dann hilft keine Erinnerung, sondern ein Urteil. */
 const LIEGT = /nicht geprüft|wartet auf (?:die |eine )?Prüfung|zu prüfen/iu, liegtDa = (d) => LIEGT.test(txt(d && d.grund)), lnFehlt = (d) => LN.passt(d) && !liegtDa(d);
 const alles = (dinge) => ({ dinge: ids(dinge) });
+/** Was `nwWissen` vorher gelesen hat (die Tür schreibt nichts) : { [ding.id]: { zu: [Lösung, die hier sicher nein sagt], n: { [Lösung]: Zahl } } }. Ungelesen : alles bleibt, wie es ist ; die Tür prüft beim Druck noch einmal. */
+const WISSEN = new Map(); export function nachweisWissenSetzen(je) { if (!je) return WISSEN.clear(); for (const [id, w] of Object.entries(je)) WISSEN.set(id, w); }
+const geht = (loesung, passt) => (d) => passt(d) && !((WISSEN.get(kennung(d)) || {}).zu || []).includes(loesung), anzahl = (loesung, dinge) => { const l = L(dinge).map((d) => ((WISSEN.get(kennung(d)) || {}).n || {})[loesung]); return l.length && l.every((x) => x > 0) ? l.reduce((s, x) => s + x, 0) : 0; };
 
 export const LOESUNGEN = Object.freeze([
-  // --- Leistungsnachweis fehlt
-  { ...LN, id: "ln-erinnern", passt: lnFehlt, haupt: true, einzeln: true, porte: NACHWEIS_TUER.LN, args: alles, knopf: (n) => n1(n, "Jetzt erinnern", (z) => `Alle ${z} jetzt anmahnen`),
+  // --- Leistungsnachweis fehlt (« ln-erinnern » für Schicht und Woche steht in u-erinnern.js ; hier die schon gestellte Anforderung)
+  { ...LN, id: "ln-anfrage-erinnern", passt: art("lnanfrage"), haupt: true, einzeln: true, porte: NACHWEIS_TUER.LN, args: alles, knopf: (n) => n1(n, "Jetzt erinnern", (z) => `Alle ${z} jetzt anmahnen`),
     wirkung: () => "Die Verantwortlichen vor Ort bekommen eine Nachricht aufs Telefon. Wer mehrere schuldet, bekommt eine einzige, in der alle stehen." },
   { ...LN, id: "ln-plan", passt: lnFehlt, recht: ["dateien"], haupt: false, einzeln: true, porte: NACHWEIS_TUER.LN_PLAN, args: alles, knopf: (n) => n1(n, "Aus dem Plan ausfüllen", () => "Alle aus dem Plan ausfüllen"),
     wirkung: () => "Der Leistungsnachweis wird mit den Zeiten und Personen aus dem Plan vorbereitet. Es fehlt dann nur noch die Unterschrift." },
   { ...LN, id: "ln-annehmen", passt: (d) => LN.passt(d) && liegtDa(d), recht: ["ln"], haupt: true, einzeln: true, nurEinzeln: true, porte: NACHWEIS_TUER.LN_JA, args: alles, knopf: () => "Geprüft, annehmen", wirkung: () => "Der eingereichte Leistungsnachweis gilt, und der Tag kann abgerechnet werden. An den Kunden geht nichts." },
   // --- Tagesbericht fehlt
-  { ...TB, id: "bericht-erinnern", haupt: true, einzeln: true, porte: NACHWEIS_TUER.BERICHT, args: alles, knopf: (n) => n1(n, "Jetzt erinnern", (z) => `${z} Personen jetzt erinnern`), wirkung: () => "Jede Person bekommt eine Nachricht mit ihren offenen Tagen, höchstens eine am Tag." },
+  { ...TB, id: "bericht-erinnern", passt: geht("bericht-erinnern", TB.passt), wissen: NACHWEIS_TUER.WISSEN, haupt: true, einzeln: true, porte: NACHWEIS_TUER.BERICHT, args: alles, knopf: (n) => n1(n, "Jetzt erinnern", (z) => `${z} Personen jetzt erinnern`), wirkung: () => "Jede Person bekommt eine Nachricht mit ihren offenen Tagen, höchstens eine am Tag. Zurückholen lässt sie sich nicht." },
   // --- Durchführung nicht eingetragen
   { ...DF, id: "durch-ja", haupt: true, einzeln: true, porte: NACHWEIS_TUER.DURCH, args: alles, knopf: (n) => n1(n, "Hat stattgefunden", (z) => `Alle ${z} haben stattgefunden`), wirkung: () => "Alle eingeteilten Personen gelten an diesem Tag als da. Das zählt für den Lohn. Wer abwesend gemeldet ist, bleibt offen." },
   { ...DF, id: "durch-nein", haupt: false, einzeln: true, nurEinzeln: true, porte: NACHWEIS_TUER.NICHT, knopf: () => "Hat nicht stattgefunden", wirkung: () => "Die Schicht zählt für niemanden, und die Personen bekommen Bescheid.",
@@ -48,8 +51,8 @@ export const LOESUNGEN = Object.freeze([
   // --- Auftrag oder Projekt fehlt
   { ...PJ, id: "projekt-anlegen", passt: art("ohne-projekt"), haupt: true, einzeln: true, porte: NACHWEIS_TUER.PROJEKT_NEU, args: alles, knopf: (n) => n1(n, "Projekt dafür anlegen", (z) => `${z} Projekte anlegen`), wirkung: () => "Kunde, Nummern und Zeitraum kommen aus dem Wochenplan. Die Stunden gehören danach zu diesem Projekt." },
   { ...PJ, id: "projekt-zuordnen", passt: art("ohne-projekt"), haupt: false, einzeln: true, porte: NACHWEIS_TUER.PROJEKT_ZU, eingabe: { art: "wahl", wort: "Projekt", quelle: "nwProjektWahl" }, knopf: () => "Einem Projekt zuordnen", wirkung: () => "Die Baustelle und ihre Nummern kommen zu dem Projekt, das du wählst.", args: (dinge, { eingabe = "" } = {}) => ({ dinge: ids(dinge), projekt: txt(eingabe) }) },
-  { ...PJ, id: "projekt-ergaenzen", passt: wegen(ANGABE), haupt: true, einzeln: true, porte: NACHWEIS_TUER.PROJEKT_PLAN, args: alles, knopf: (n) => n1(n, "Aus dem Plan ergänzen", (z) => `${z} Projekte aus dem Plan ergänzen`), wirkung: () => "Fehlende Nummern, Zeitraum und Kunde kommen aus dem Wochenplan. Was schon eingetragen ist, bleibt." },
-  { ...PJ, id: "projekt-nachtrag", passt: wegen(MEHR), recht: ["nachtrag"], haupt: false, einzeln: true, porte: NACHWEIS_TUER.NACHTRAG, args: alles, knopf: (n) => n1(n, "Nachtrag erfassen", () => "Nachträge erfassen"), wirkung: () => "Die Stunden über dem Vertrag werden als Nachtrag erfasst. An den Kunden geht noch nichts." },
+  { ...PJ, id: "projekt-ergaenzen", passt: geht("projekt-ergaenzen", wegen(ANGABE)), wissen: NACHWEIS_TUER.WISSEN, haupt: true, einzeln: true, porte: NACHWEIS_TUER.PROJEKT_PLAN, args: alles, knopf: (n) => n1(n, "Aus dem Plan ergänzen", (z) => `${z} Projekte aus dem Plan ergänzen`), wirkung: () => "Fehlende Nummern, Zeitraum und Kunde kommen aus dem Wochenplan. Was schon eingetragen ist, bleibt." },
+  { ...PJ, id: "projekt-nachtrag", passt: geht("projekt-nachtrag", wegen(MEHR)), wissen: NACHWEIS_TUER.WISSEN, recht: ["nachtrag"], haupt: false, einzeln: true, porte: NACHWEIS_TUER.NACHTRAG, args: alles, knopf: (n, dinge) => { const z = anzahl("projekt-nachtrag", dinge); return z > 1 ? `${z} Nachträge erfassen` : z === 1 ? "Nachtrag erfassen" : n1(n, "Nachtrag erfassen", () => "Nachträge erfassen"); }, wirkung: (n, dinge) => `${anzahl("projekt-nachtrag", dinge) > 1 ? "Jede Leistung über dem Vertrag (Stunden, Funktion, Material) wird ein eigener Nachtrag." : "Was über dem Vertrag liegt, wird als Nachtrag erfasst."} An den Kunden geht noch nichts.` },
   { ...PJ, id: "projekt-ende", passt: wegen(ENDE), haupt: false, einzeln: true, nurEinzeln: true, ...wert("bis"), eingabe: { art: "tag", wort: "Neues Ende" }, knopf: () => "Projekt verlängern", wirkung: () => "Das Projekt läuft bis zu diesem Tag. Am Vertrag ändert sich sonst nichts." },
   { ...PJ, id: "projekt-stunden", passt: wegen(STUNDEN), haupt: false, einzeln: true, nurEinzeln: true, ...wert("stunden"), eingabe: { art: "zahl", wort: "Stunden im Vertrag" }, knopf: () => "Vertragsstunden eintragen", wirkung: () => "Danach zeigt das Projekt, wie viele Stunden noch frei sind." },
   { ...PJ, id: "projekt-wert", passt: wegen(WERT), haupt: false, einzeln: true, nurEinzeln: true, ...wert("budget"), eingabe: { art: "zahl", wort: "Vertragswert in Euro" }, knopf: () => "Vertragswert eintragen", wirkung: () => "Danach zeigt das Projekt, wie viel vom Vertrag verbraucht ist." },

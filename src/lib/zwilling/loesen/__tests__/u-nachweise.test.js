@@ -6,7 +6,7 @@ vi.mock("../../../../data/backendFlag.js", async (o) => ({ ...(await o()), readF
 vi.mock("../../../../supabase.js", () => ({ supabase: { rpc: async () => ({ data: null, error: null }), auth: { getSession: async () => ({ data: { session: null } }) } } }));
 const { MEM, setDemo } = await import("../../../storage.js");
 const { LOESUNGEN: NACHWEIS_LOESUNGEN, NACHWEIS_TUER, dingLesen } = await import("../u-nachweise.js");
-const { NACHWEIS_HAUS, nachweisTueren, projektWahl } = await import("../u-nachweise-tueren.js");
+const { LOESUNGEN: ERINNERN } = await import("../u-erinnern.js"); const { NACHWEIS_HAUS, nachweisTueren, projektWahl } = await import("../u-nachweise-tueren.js");
 const { projekteRepository } = await import("../../../../modules/projekte/repository.js");
 const { durchfuehrungRepository } = await import("../../../../modules/durchfuehrung/repository.js");
 const { lnAnfrageRepository } = await import("../../../../modules/ln/anfrageRepository.js");
@@ -21,8 +21,8 @@ const T = (m) => nachweisTueren(haus(m)), los = (t, r) => t[r.zurueck.porte](r.z
 beforeEach(() => { rufe = []; for (const k of Object.keys(MEM)) delete MEM[k]; for (const k of Object.keys(KARTE)) delete KARTE[k]; setDemo(false); schalterLeserSetzen(() => KARTE); });
 
 it("jede Lösung hat ihre Tür, ihren Knopf und ihre Wirkung ; je Ding und Ursache genau ein Hauptknopf", () => {
-  const t = T(); for (const l of NACHWEIS_LOESUNGEN) { expect(typeof t[l.porte], l.id).toBe("function"); for (const n of [1, 12]) { expect(l.knopf(n).length, l.id).toBeGreaterThan(5); expect(l.wirkung(n).length).toBeGreaterThan(10); } expect(l.args([{ id: "x" }, "x"]).dinge).toEqual(["x"]); }
-  for (const [u, d] of [["ln", ln(0, 1)], ["ln", `ln-woche:${MO}:0:b1`], ["ln", "lnanfrage:7"], ["bericht", "tagesbericht:0b1c"], ["durch", `schicht:${MO}:0-1`], ["projekt", "projekt:p1"], ["projekt", "ohne-projekt:b9"]]) { const l = NACHWEIS_LOESUNGEN.filter((x) => x.ursache === u && x.passt(d)); expect(l.filter((x) => x.haupt), d).toHaveLength(1); }
+  const t = T(); for (const l of NACHWEIS_LOESUNGEN) { expect(typeof t[l.porte], l.id).toBe("function"); for (const n of [1, 12]) { expect(l.knopf(n).length, l.id).toBeGreaterThan(5); expect(l.wirkung(n).length).toBeGreaterThan(10); } expect(l.args([{ id: "x" }, "x"]).dinge).toEqual(["x"]); } expect(new Set([...ERINNERN, ...NACHWEIS_LOESUNGEN].map((l) => l.id)).size).toBe(ERINNERN.length + NACHWEIS_LOESUNGEN.length);
+  for (const [u, d] of [["ln", ln(0, 1)], ["ln", `ln-woche:${MO}:0:b1`], ["ln", "lnanfrage:7"], ["bericht", "tagesbericht:0b1c"], ["durch", `schicht:${MO}:0-1`], ["projekt", "projekt:p1"], ["projekt", "ohne-projekt:b9"]]) { const l = [...ERINNERN, ...NACHWEIS_LOESUNGEN].filter((x) => x.ursache === u && x.passt({ id: d })); expect(l.filter((x) => x.haupt), d).toHaveLength(1); }
   expect(NACHWEIS_LOESUNGEN.find((l) => l.id === "bericht-erinnern").passt("tagesbericht:2026-12-14")).toBe(false); expect(dingLesen("wagen:1")).toBe(null); expect(Object.values(NACHWEIS_TUER).every((p) => t[p])).toBe(true);
 });
 it("ln-erinnern : wer drei schuldet bekommt eine Nachricht ; die Anforderungen stehen ; zurück schließt sie", async () => {
@@ -63,7 +63,7 @@ it("ln-plan : aus dem Plan ausgefüllt, je Baustelle und Woche einmal ; ein zwei
   expect((await t[NACHWEIS_TUER.LN_PLAN]({ dinge }, CH)).nicht[0][1]).toContain("schon alles vorbereitet"); expect((await los(t, r)).nicht).toEqual([]);
 });
 it("im Register : jede Ursache hat ihre Knöpfe, ein Profil ohne Recht bekommt nur die Aufgabe ; der Druck geht durch ausfuehren und zurück", async () => {
-  const { loesungenSetzen, knoepfeFuer } = await import("../register.js"), { tuerenSetzen, ausfuehren, zuruecknehmen, wahlLesen } = await import("../ausfuehren.js"), { loesungFehler } = await import("../vertrag.js"), t = T(); for (const l of NACHWEIS_LOESUNGEN) expect(loesungFehler(l), l.id).toEqual([]); loesungenSetzen([...NACHWEIS_LOESUNGEN]); tuerenSetzen(t);
+  const { loesungenSetzen, knoepfeFuer } = await import("../register.js"), { tuerenSetzen, ausfuehren, zuruecknehmen, wahlLesen } = await import("../ausfuehren.js"), { loesungFehler } = await import("../vertrag.js"), t = T(); for (const l of NACHWEIS_LOESUNGEN) expect(loesungFehler(l), l.id).toEqual([]); loesungenSetzen([...ERINNERN, ...NACHWEIS_LOESUNGEN]); tuerenSetzen(t);
   try {
     const k = (u, d, drole) => knoepfeFuer(u, [d], { drole }).knoepfe.map((x) => x.id); expect(k("ln", ln(0, 0), "master").slice(0, 2)).toEqual(["ln-erinnern", "ln-plan"]); expect(k("ln", ln(0, 0), "material")).toHaveLength(1); expect(k("bericht", "tagesbericht:a", "qm")[0]).toBe("bericht-erinnern"); expect(k("bericht", "tagesbericht:a", "material")).not.toContain("bericht-erinnern"); expect(k("projekt", "ohne-projekt:b9", "projektmanager").slice(0, 2)).toEqual(["projekt-anlegen", "projekt-zuordnen"]);
     const wer = { ...CH, jetzt: JETZT }, d = [`schicht:${MO}:0-0`], r = await ausfuehren({ ursache: "durch", loesung: "durch-ja", dinge: d, wer }); expect(r).toMatchObject({ ok: true, getan: d }); expect((await zuruecknehmen(r.zurueck, r.getan, wer)).ok).toBe(true); expect((await ausfuehren({ ursache: "durch", loesung: "durch-nein", dinge: d, wer })).text).toBe("Es fehlt: Grund.");
@@ -79,7 +79,16 @@ it("projekt : Ende, Stunden und Vertragswert an Ort und Stelle ; der Nachtrag ge
   const k = (grund) => NACHWEIS_LOESUNGEN.filter((l) => l.ursache === "projekt" && l.passt({ id: d, grund })).map((l) => l.id); expect(k("Stunden im Vertrag: nicht eingetragen.")).toEqual(["projekt-stunden"]); expect(k("Gearbeitet: 40 Std., das sind 8 Std. mehr als im Vertrag.")).toEqual(["projekt-nachtrag"]); expect(k("Projektende 3 Tage überschritten")).toEqual(["projekt-ende"]); expect(k("Zeitraum: fehlt.")).toEqual(["projekt-ergaenzen"]);
 });
 it("ln : liegt schon ein Nachweis da, wird nicht erinnert, sondern angenommen", async () => {
-  const wahl = (grund) => NACHWEIS_LOESUNGEN.filter((l) => l.ursache === "ln" && l.passt({ id: ln(0, 0), grund })).map((l) => l.id); expect(wahl("Leistungsnachweis nicht geprüft")).toEqual(["ln-annehmen"]); expect(wahl("Leistungsnachweis fehlt.")).toEqual(["ln-erinnern", "ln-plan"]);
+  const wahl = (grund) => [...ERINNERN, ...NACHWEIS_LOESUNGEN].filter((l) => l.ursache === "ln" && l.passt({ id: ln(0, 0), grund })).map((l) => l.id); expect(wahl("Leistungsnachweis nicht geprüft")).toEqual(["ln-annehmen"]); expect(wahl("Leistungsnachweis fehlt.")).toEqual(["ln-erinnern", "ln-plan"]);
   const st = { "KW51|0|0": { st: "hochgeladen", ts: "2026-12-14T16:00:00Z", fileId: "f1", wer: "Max Muster" } }, an = [], t = T({ ln: async () => st, lnPruefen: async () => ({ lnAnnehmen: async (a) => { an.push(a.posten.map((p) => p.key)); return { ok: true, neu: a.posten }; }, lnAnnahmeZurueck: async () => ({ ok: true }) }) });
   const r = await t[NACHWEIS_TUER.LN_JA]({ dinge: [ln(0, 0), ln(1, 0)] }, CH); expect(an).toEqual([["KW51|0|0"]]); expect(r.getan).toEqual([ln(0, 0)]); expect(r.nicht[0][1]).toContain("kein eingereichter"); expect((await los(t, r)).nicht).toEqual([]);
+});
+it("nwWissen : ein Knopf, der sicher nein sagt, wird nicht gezeigt ; der Nachtrag nennt seine Zahl ; geschrieben wird nichts", async () => {
+  const { nachweisWissenSetzen } = await import("../u-nachweise.js"), L = (id) => NACHWEIS_LOESUNGEN.find((l) => l.id === id), p = await projekteRepository.anlegen({ titel: "Hanau", anrs: ["A-1"], sollStunden: { 100: 8 }, kunde: "K", zeitraum: { von: "2026-12-14", bis: "2026-12-15" } }, "x"), d = { id: `projekt:${p.id}`, grund: "Zeitraum: fehlt. Gearbeitet: mehr als im Vertrag" };
+  try {
+    expect(L("projekt-ergaenzen").passt(d)).toBe(true); const t = T({ tagesbericht: async () => ({ standLesen: async () => ({ personen: [{ profil_id: "a", offen: ["2026-12-21"] }, { profil_id: "ich", offen: ["2026-12-21"] }] }) }) }), vor = JSON.stringify(MEM); await t[NACHWEIS_TUER.WISSEN]({ ursache: "projekt", dinge: [d] }, CH); expect(JSON.stringify(MEM)).toBe(vor); expect(L("projekt-nachtrag").passt(d)).toBe(true); expect(L("projekt-nachtrag").knopf(1, [d])).toBe("Nachtrag erfassen");
+    await t[NACHWEIS_TUER.PROJEKT_PLAN]({ dinge: [d.id] }, CH); await t[NACHWEIS_TUER.NACHTRAG]({ dinge: [d.id] }, CH); await t[NACHWEIS_TUER.WISSEN]({ ursache: "projekt", dinge: [d] }, CH); expect(L("projekt-ergaenzen").passt(d)).toBe(false); expect(L("projekt-nachtrag").passt(d)).toBe(false);
+    nachweisWissenSetzen({ [d.id]: { zu: [], n: { "projekt-nachtrag": 3 } } }); expect(L("projekt-nachtrag").knopf(1, [d])).toBe("3 Nachträge erfassen");
+    await t[NACHWEIS_TUER.WISSEN]({ ursache: "bericht", dinge: [{ id: "tagesbericht:a" }, { id: "tagesbericht:ich" }] }, CH); expect(["a", "ich"].map((x) => L("bericht-erinnern").passt({ id: `tagesbericht:${x}` }))).toEqual([true, false]);
+  } finally { nachweisWissenSetzen(null); }
 });

@@ -1,0 +1,26 @@
+// S2, 25.12.2026 (Prüfung von Z0) — WER SICH IM SATZ VERBESSERT, MEINT DAS ZWEITE. « Gib Enno 300 Euro Vorschuss, nein 400 » → 400 ; « 10 Helme, ne 20 » → 20 ; « Setz Enno, nein Bruno, am Montag … ein » → Bruno ;
+// « um 9, ich meine 10 Uhr » → 10 Uhr. Ersetzt wird nur Gleiches durch Gleiches : Tag, Uhrzeit, Zahl, Person, Baustelle. Steht nach dem « nein » nichts davon, bleibt der Satz, wie er ist. PUR.
+import { txt, klein, maVon, orteIm, TAGWORT } from "../handelnBueroHilfe.js";
+
+const WENDE = /(?:[\s,.;–-]*(?:\s|,)(?:nein|nee|nö|quatsch|falsch|sorry|korrektur|korrigiere|ich\s+mein(?:e|te)?|besser\s+gesagt|vielmehr|äh+m?\s+nein)|\s*,\s*(?:ne|nö|doch|äh+m?|besser|lieber|halt|stopp))(?=[\s,:;.–-])[\s,:;.–-]*(?:(?:nein|doch|lieber|besser|ich\s+mein(?:e|te)|halt)(?=[\s,])[\s,]*)*/iu;
+const EINHEIT = "€|euro|stück|stk\\.?|uhr|stunden?|std\\.?|minuten?|km|kilometer|liter|l|tage?|nächte|leute|mann|personen|%|prozent", WORT = "zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf|fünfzehn|zwanzig|dreißig";
+const VOR = "(?:(?:um|am|auf|für|bis|nach|in|den|dem|die|der|mit|an|von|zum|nur|erst|doch)\\s+)?";
+const muster = (w) => w.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&").replace(/\s+/gu, "\\s+");
+const TAG = `(?:${TAGWORT})`, UHR = "\\d{1,2}[:.][0-5]\\d(?:\\s*uhr)?|\\d{1,2}\\s*uhr", ZAHL = `\\d+(?:[.,]\\d+)*(?!\\.?\\d*\\.)`;
+/** Die Arten, in der Reihenfolge der Prüfung : [Name, Muster rechts, Muster links]. */
+function arten(welt) {
+  const namen = maVon(welt).flatMap((m) => { const n = txt(m && m.name); return n ? [n, n.split(/\s+/u)[0], n.split(/\s+/u).at(-1)] : []; }).filter((x) => x.length > 2), orte = orteIm(welt).flatMap((o) => [o, o.split(/[\s-]+/u)[0]]).filter((x) => x.length > 3), je = (l) => [...new Set(l)].sort((a, b) => b.length - a.length).map(muster).join("|");
+  return [["tag", TAG, TAG], ["uhr", UHR, `${UHR}|\\d{1,2}`], ["zahl", `(?:${ZAHL}|${WORT})`, `(?:${ZAHL}|${WORT})`], ["person", je(namen), je(namen)], ["ort", je(orte), je(orte)]].filter((a) => a[1]);
+}
+const REST = (r) => r.replace(/^[\s,;.–-]+/u, (z) => (z.includes(",") || z.trim() === "" ? " " : z));
+export function selbstKorrektur(roh, welt = null) {
+  const q = txt(roh); if (!q || q.length > 400 || /\?\s*$/u.test(q)) return null; const m = WENDE.exec(q); if (!m || m.index < 3) return null; const links = q.slice(0, m.index), rechts = q.slice(m.index + m[0].length); if (!rechts) return null;
+  for (const [art, re, reL] of arten(welt)) {
+    const r = new RegExp(`^${VOR}(${re})(?:(?<e>\\s*(?:${EINHEIT})))?(?=$|[\\s,.;!])`, "iu").exec(rechts); if (!r) continue;
+    const alle = [...links.matchAll(new RegExp(`(^|[\\s,(„"])(${reL})(\\s*(?:${EINHEIT})(?=$|[\\s,.;!]))?(?=$|[\\s,.;!:)“"])`, "giu"))], l = alle.at(-1); if (!l) continue;
+    const wert = r[1].replace(/\.$/u, (p) => (art === "tag" ? p : "")), einheit = art === "zahl" ? txt(r.groups.e || l[3] || "") : "", rest = REST(rechts.slice(r[0].length)).replace(/^\.$/u, "");
+    const neuW = art === "uhr" && /uhr/iu.test(l[0]) && !/uhr/iu.test(wert) ? `${wert} Uhr` : wert, satz = `${links.slice(0, l.index)}${l[1]}${neuW}${einheit ? ` ${einheit}` : ""}${links.slice(l.index + l[0].length)}${rest}`.replace(/\s{2,}/gu, " ").replace(/\s+([,.!])/gu, "$1").trim();
+    return klein(satz) === klein(q) ? null : satz;
+  }
+  return null;
+}

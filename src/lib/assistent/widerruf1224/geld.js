@@ -28,6 +28,7 @@ export const GELD_WIDERRUF = Object.freeze({
   sonderfallAufheben: { porte: "sonderfallWieder", text: "Den Sonderfall wieder eintragen" },
   lohnRegelSetzen: { porte: "lohnRegelZurueck", text: "Die alte Regel wieder nehmen" },
   vmaRegelSetzen: { porte: "vmaRegelZurueck", text: "Die alte Regel wieder nehmen" },
+  istZeitenFreigeben: { porte: "istZeitenFreigebenZurueck", text: "Diese Freigaben wieder zurücknehmen" },
   istNachPlan: { porte: "istNachPlanZurueck", text: "Diese Ist-Zeiten wieder entfernen" },
   stundenAbrechnen: { porte: "stundenAbrechnenZurueck", text: "Die abgerechneten Stunden zurücknehmen" },
   abrechnungWeg: { porte: "abrechnungWieder", text: "Die Stunden wieder abrechnen" },

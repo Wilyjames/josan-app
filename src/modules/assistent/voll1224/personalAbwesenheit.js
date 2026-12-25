@@ -6,7 +6,7 @@
 //  demande part au service qui décide. Le motif d'une absence ne se dit jamais d'une autre personne.
 // ============================================================
 import { DROLE_LABEL } from "../../../lib/roles.js"; import { berlinTag, anzeigeTag } from "../../../lib/dates.js"; import { allEinsaetze } from "../../../lib/woche.js";
-import { personenImSatz } from "../handelnEmpfaenger.js"; import { txt, klein, rufNeu, nein, RUECKNAHME, maVon, sdVon, stand } from "../handelnBueroHilfe.js"; import { schichten, schichtZeile } from "../handelnBueroMehr.js";
+import { personenImSatz } from "../handelnEmpfaenger.js"; import { txt, klein, rufNeu, nein, RUECKNAHME, maVon, sdVon, stand, ohneEndpunkt } from "../handelnBueroHilfe.js"; import { schichten, schichtZeile } from "../handelnBueroMehr.js";
 import { ausfallMotiveAn } from "../../lohn/ausfallMotiv1224.js"; import { selbstLesen } from "../../../lib/assistent/selbstLesen1224.js"; import { spanne, tage, kurz, namen, zeitImSatz, grundTrennen, eintragTrennen, personenLesen } from "./personalHilfe.js";
 
 export const ABWESEND_TUER = Object.freeze({ ENTSCHEIDEN: "abwesenheitEntscheiden", EINTRAGEN: "abwesenheitEintragen" });
@@ -26,7 +26,7 @@ const was = (typen, n) => (typen.length > 1 ? (n === 1 ? "den Antrag" : `${n} An
 export async function weitergeben(o, typ, k, verb = "entscheidet", ziel = null) {
   const an = ziel || k.werEntscheidet(typ, o.kontext.drole); if (!an) return { halt: "Dafür hat gerade kein Profil das Recht." }; const wer = DROLE_LABEL[an];
   const { josanRelaisAn } = await import("../../smart/relaisRepository.js"); if (!josanRelaisAn()) return { halt: `Das ${verb} die Abteilung ${wer}. Dein Profil darf das nicht.` };
-  const frage = `Bitte prüfen: ${txt(o.satz).replace(/[\s.!]+$/u, "")}`;
+  const frage = `Bitte prüfen: ${ohneEndpunkt(o.satz)}`;
   return { zeilen: [["An", wer], ["Text", frage]], offen: [`Das ${verb} nicht dein Profil. Wily gibt es weiter; die Antwort kommt zu dir zurück.`], schritt: { porte: "abteilungFragen", args: { an, frage, profil: o.kontext.drole }, text: `An ${wer} weitergeben` } };
 }
 /** Qui manque déjà ces jours-là : les noms, jamais pourquoi. */
