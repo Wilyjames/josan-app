@@ -31,6 +31,7 @@ const STAU = (() => {
     abwesend: ['Abwesenheit ist nicht geklärt', 'ist eine Abwesenheit nicht geklärt', 'Entscheiden, ob die Person fehlt, und wenn nötig Ersatz einteilen.'],
     bett: ['Unterkunft fehlt', 'fehlt eine Unterkunft', 'Ein Bett suchen und in der App eintragen.'],
     aufenthalt: ['Aufenthalt nicht bestätigt', 'ist offen, ob noch jemand dort wohnt', 'Nachfragen: Bleibt die Person, oder zieht sie aus?'],
+    haus: ['In der Unterkunft zu klären', 'ist in einer Unterkunft etwas zu klären', 'Bett, Haus oder Vertrag klären.'],
     fahrt: ['Fahrt nicht eingetragen', 'ist eine Fahrt nicht eingetragen', 'Eine Fahrt anlegen oder die Mitfahrt eintragen.'],
     doppelt: ['Doppelt eingeteilt', 'ist jemand doppelt eingeteilt', 'Eine der beiden Schichten neu besetzen.'],
     sakra: ['Sakra fehlt', 'ist keine Sakra eingeteilt', 'Eine Person mit Sakra einteilen.'],
@@ -55,6 +56,7 @@ const STAU = (() => {
     bestand: ['Bestand ist zu klein', 'ist der Bestand zu klein', 'Nachbestellen oder den Bestand neu eintragen.'],
     material: ['Material fehlt auf der Baustelle', 'fehlt Material auf einer Baustelle', 'Aus dem Lager ausgeben oder bestellen.'],
     rueckgabe: ['Material ist noch draußen', 'ist Material noch draußen', 'Zurückholen und die Rückgabe buchen.'],
+    uebergabe: ['Übergabe ist zu klären', 'ist eine Übergabe von Material zu klären', 'Klären, bei wem das Material ist.'],
     defekt: ['Defekt oder verloren', 'ist Material defekt oder verloren', 'Entscheiden: reparieren, ersetzen oder ausbuchen.'],
     bau: ['Noch nicht gebaut', 'ist etwas noch nicht gebaut', 'Dieser Teil steht im Plan und fehlt noch in der App.'],
     anders: ['Anderer Grund', 'ist es ein anderer Grund', 'Der Grund steht an jeder Zeile.'],
@@ -69,6 +71,10 @@ const STAU = (() => {
   /* Die erste Regel, die passt, gilt. t: Grund, kurzer Stand und Name ; o.z: x rot, w gelb */
   const REGEL = [
     ['lohn', o => !!o.lohn],   // ein Schritt des Lohn-Monats (echt.js, LOHNRAUM): auch ein Blatt, aber kein Leistungsnachweis
+    // Unterkunft und Material nennen ihre Sache selbst : vor „ln“, „doppelt“ und „ja“, sonst stand ein doppelt belegtes Bett unter „Leistungsnachweis fehlt“ (A4, 25.12.)
+    ['haus', o => /doppelt belegt[ .:]|in welchem Bett, steht nirgends|Welches Bett gilt|^\d+ Personen auf \d+ Pl(atz|ätze) ab|nicht mehr nutzbar, aber|^Der Vertrag ende(t|te) am/.test(o.g || '') || /^Problem gemeldet · /.test(o.n || '')],
+    ['uebergabe', o => /Übergabe noch nicht bestätigt|^Das Material ist nicht angekommen|^Die Übergabe wurde abgelehnt|^Nur ein Teil wurde angenommen|^Das Stück gibt es einmal/.test(o.g || '')],
+    ['defekt', o => /defekt, nicht ausgebbar/.test(o.g || '') || /^Verlust gemeldet · /.test(o.n || '')],
     ['antwort', (o, t) => o.a === 'brief' && o.z === 'x'],
     ['abweichung', o => /^Abweichung( –|$)/.test(o.n || '')],   // vor „ln“: Eine Abweichung ist auch ein Blatt, hat aber nichts mit einem Leistungsnachweis zu tun
     ['unfall', o => /^Unfall( –|$)/.test(o.n || '')],
@@ -81,7 +87,7 @@ const STAU = (() => {
     ['ablauf', (o, t) => o.a === 'uhr' && (o.z === 'x' || /Frist abgelaufen/.test(t))],
     ['recht', (o, t) => /ohne Recht|Recht für den Ablauf/.test(t)],
     ['beleg', (o, t) => /Tankbeleg fehlt|[Kk]ein (Tankb|B)eleg nachgereicht/.test(t)],   // vor „pruefen“: „kein Beleg nachgereicht“ wartet auf keine Prüfung, der Beleg fehlt (COORD2, 23.12.: 19 Fälle)
-    ['pruefen', (o, t) => /[Nn]och nicht geprüft|Prüfung (fehlt|unklar|durch)|warten? auf (die )?Prüfung|Rücklauf liegt vor|Zu klären|nachgereicht|Auffälligkeit|Erhalten, Prüfung|Freigeben geht nicht/.test(t)],
+    ['pruefen', (o, t) => /[Nn]och nicht geprüft|Prüfung (fehlt|unklar|durch)|[Ww]arte(n|t)? auf (die )?Prüfung|Rücklauf liegt vor|Zu klären|nachgereicht|Auffälligkeit|Erhalten, Prüfung|Freigeben geht nicht/.test(t)],
     ['ja', (o, t) => o.a === 'brief' || /nicht entschieden|Anfrage wartet auf|auf die Entscheidung|die Antwort fehlt/.test(t)],
     ['bett', (o, t) => /Unterkunft ist noch nicht gefunden|ohne Unterkunft|kein Haus und kein Bett dafür/.test(t)],
     ['aufenthalt', (o, t) => /Aufenthalt zu bestätigen/.test(t)],
