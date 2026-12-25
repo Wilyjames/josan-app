@@ -1,0 +1,17 @@
+/* Smart in der Stadt (smart-stadt.js): die Nummer am Schild, der berührte Fall leuchtet, die neun Motoren am Ende des Feldes. Nur Maße und Farben des Hauses. */
+#schilder .snr{display:inline-grid;place-items:center;flex:none;min-width:20px;height:20px;padding:0 6px;border-radius:6px;background:#fff;color:#06131f;font-size:12.5px;line-height:20px;font-weight:700;font-variant-numeric:tabular-nums}
+#schilder .smartn>.ico{display:none}
+#schilder .smarth .snr{background:var(--rot,#ff8a75)}
+#rahmen #schilder.smartda button.s.s.s:not(.smarth):not(:hover):not(:focus-visible){opacity:.4;transition:opacity .18s}
+.smo{padding-top:var(--a3)}
+.smo h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 var(--a2);margin:0 0 var(--a2);font-size:15px;line-height:22px}
+.smo h3 small{font-size:12.5px;line-height:18px;font-weight:450;color:var(--txt3)}
+.smo-l{display:grid;gap:var(--a3)}
+.smo-g h4{margin:0 0 4px;font-size:12.5px;line-height:18px;font-weight:600;color:var(--txt3)}
+.smo-g{display:flex;flex-wrap:wrap;gap:6px}
+.smo-g h4{flex:0 0 100%}
+.smo-g button{display:flex;align-items:center;gap:7px;min-height:40px;padding:0 var(--a3);border:0;border-radius:var(--r1);background:var(--hauch);color:var(--txt);font-size:13px;font-weight:500;cursor:pointer}
+.smo-g button:hover{background:var(--p3)}
+.smo-g button .pkt{flex:none;background:var(--t);color:var(--t)}
+@media(max-width:950px){.smo-g button{min-height:44px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){#schilder.smartda .s{transition:none}}

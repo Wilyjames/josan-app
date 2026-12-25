@@ -17,12 +17,13 @@ const DOST = (() => {
   const hand = () => { try { const r = JSON.parse(sessionStorage.getItem('josan-dossier-1225') || 'null'); return r && r.d && Array.isArray(r.d.dinge) ? r.d : null; } catch (e) { return null; } };
   const vonBis = l => (l.length > 1 ? `${tagT(l[0])} bis ${tagT(l[l.length - 1])}` : l.length ? tagT(l[0]) : '');
   function was() {
-    const h = $('dossier') ? hand() : null, f = FALLE(S.fall) || { f: { ob: [], bis: '' } }, l = (f.f.ob || []).map(d => OBJ[d]).filter(o => o && o.a === 'schicht'), orte = [...new Set(l.map(o => o.n))], ti = f.id ? String(KLAR.titel(f)).replace(/<[^>]+>/g, '') : '', vorn = /^([^:]{2,60}):\s/.exec(ti);
+    const D = $('dossier') && typeof DOSSIER !== 'undefined' ? DOSSIER.jetzt() || hand() : null, h = D && Array.isArray(D.dinge) ? D : null, f = (!$('dossier') && FALLE(S.fall)) || { f: { ob: [], bis: '' } },   /* im Dossier nie der Ort oder der Tag des Falls, der vorher offen war */
+      l = (f.f.ob || []).map(d => OBJ[d]).filter(o => o && o.a === 'schicht'), orte = [...new Set(l.map(o => o.n))], ti = f.id ? String(KLAR.titel(f)).replace(/<[^>]+>/g, '') : '', vorn = /^([^:]{2,60}):\s/.exec(ti);
     const tage = [...new Set(h && h.dinge.some(x => x.tag) ? h.dinge.filter(x => x.gewaehlt !== false && x.tag).map(x => x.tag) : l.map(o => tagAus(o.u)).filter(Boolean))].sort(), kommt = tage.filter(t => t >= TAGH), T = kommt.length ? kommt : tage.slice(-1), bis = tagAus(f.f.bis);
     return {
       ort: wort('ort') || (h && (h.ort || h.titel)) || (vorn ? vorn[1] : orte.length === 1 ? orte[0] : orte.length ? `${orte.length} Orte` : ti),
       tag: wort('tag') || (T.length ? vonBis(T) : bis ? `bis ${tagT(bis)}` : tagT(TAGH)),
-      modus: MODI[S.modus][0], farbe: MODI[S.modus][2], haus: S.haus && HAUS[S.haus] ? HAUS[S.haus].n : '',
+      wo: $('dossier') && !wort('ort') && !(h && h.ort) ? 'Hier' : '', modus: MODI[S.modus][0], farbe: MODI[S.modus][2], haus: S.haus && HAUS[S.haus] ? HAUS[S.haus].n : '',
     };
   }
   /* ---------- Die Zeile oben im Blatt ---------- */
@@ -43,9 +44,13 @@ const DOST = (() => {
   const FU = document.createElement('div'); FU.id = 'dosFuss'; FU.hidden = true; FU.innerHTML = '<button type="button" class="haupt" tabindex="-1" aria-hidden="true"></button>'; $('tafelR').insertAdjacentElement('afterend', FU);
   const voll = () => [...$('tafelR').querySelectorAll('.loes-ja:not([data-do="loesungJa"])')].find(e => e.getClientRects().length); let bald = 0;
   const fuss = () => { bald = 0; const e = offen() && voll(), r = e && e.getBoundingClientRect(), zu = !e || r.top < s.getBoundingClientRect().bottom - (r.height + 10), k = FU.firstChild; if (FU.hidden !== zu) FU.hidden = zu; if (zu) return; if (k.textContent !== e.textContent) k.textContent = e.textContent; k.toggleAttribute('aria-busy', e.hasAttribute('aria-busy')); };
+  /* Nach dem Druck aus dem Fuß steht die Antwort ganz da, nicht halb unter der Zeile oben */
+  let folgt = 0, gesehen = 0; const antwortZeigen = () => { if (Date.now() > folgt) return; const a = $('tafelR').querySelector('.loes.fertig'); if (!a) return; if (!gesehen) { gesehen = 1; folgt = Date.now() + 8000; setTimeout(antwortZeigen, 1200); setTimeout(antwortZeigen, 4000); }   /* der Nachweis kommt einen Moment später und schiebt */
+    const o = a.getBoundingClientRect().top - B.getBoundingClientRect().bottom - 12, ue = a.getBoundingClientRect().bottom - s.getBoundingClientRect().bottom + 12; if (o < 0) s.scrollTop += o; else if (ue > 0) s.scrollTop += Math.min(ue, o); };
   const gleich = () => { if (!bald) bald = requestAnimationFrame(fuss); };
-  FU.firstChild.addEventListener('click', ev => { ev.stopPropagation(); const e = voll(); if (!e || e.hasAttribute('aria-busy')) return; e.scrollIntoView({ block: 'center', behavior: S.ruhig ? 'auto' : 'smooth' }); e.click(); });
-  s.addEventListener('scroll', gleich, { passive: true }); addEventListener('resize', gleich); new ResizeObserver(gleich).observe(s); new MutationObserver(gleich).observe($('tafelR'), { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-busy', 'hidden'] });
+  FU.firstChild.addEventListener('click', ev => { ev.stopPropagation(); const e = voll(); if (!e || e.hasAttribute('aria-busy')) return; e.scrollIntoView({ block: 'center', behavior: 'auto' }); folgt = Date.now() + 30000; gesehen = 0; e.click(); });
+  for (const e of ['pointerdown', 'wheel']) s.addEventListener(e, ev => { if (!FU.contains(ev.target)) folgt = 0; }, { passive: true });   /* wer selbst rollt, behält seine Stelle */
+  s.addEventListener('scroll', gleich, { passive: true }); addEventListener('resize', gleich); new ResizeObserver(gleich).observe(s); new MutationObserver(() => { gleich(); requestAnimationFrame(antwortZeigen); }).observe($('tafelR'), { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-busy', 'hidden'] });
   /* Dieselbe Zeile in jedem Fenster. Es deckt das Blatt ganz zu: Es ist dasselbe Blatt mit anderem Inhalt, nie zwei übereinander */
   { const alt = fenster; fenster = function (...x) { const o = alt(...x); const F = $('fenster'); F.classList.toggle('dtF', offen()); if (offen()) { F.style.setProperty('--dtH', Math.round(innerHeight - s.getBoundingClientRect().top) + 'px'); const k = F.querySelector('.fkopf'); if (k && !k.querySelector('.dosf')) k.insertAdjacentHTML('beforeend', `<div class="dosf">${worte(was())}</div>`); } return o; }; }
   /* Ein Tipp auf den Ort: aus dem Haus oder der Simulation zurück zum Fall, mit allem, was gewählt war ; im Fall selbst nach oben */
@@ -56,14 +61,23 @@ const DOST = (() => {
   let FR = []; const amTisch = ACT.dosWily;   /* am Schreibtisch gehört die Geste dossier.js */
   ACT.dosWily = (...x) => {
     if (!an()) return amTisch && amTisch(...x);
-    const w = was(), f = FALLE(S.fall), schicht = !!f && (f.f.ob || []).some(d => OBJ[d] && OBJ[d].a === 'schicht'); FR = [`Was fehlt für ${w.ort}?`, ...(schicht ? ['Wer kann einspringen?'] : []), 'Was brennt gerade?'];
+    const w = was(), D = imDossier(), f = FALLE(S.fall), schicht = (D ? D.map(q => q.nr) : f ? f.f.ob || [] : []).some(d => OBJ[d] && OBJ[d].a === 'schicht'); FR = [w.wo ? 'Was fehlt hier noch?' : `Was fehlt für ${w.ort}?`, ...(schicht ? ['Wer kann einspringen?'] : []), 'Was brennt gerade?'];
     fenster('Wily', `<div class="dtWily"><div class="pl">${FR.map((t, i) => `<button data-do="dosFrage:${i}">${sym('chat', C.mint)}<span>${rein(t)}</span>${ico('next')}</button>`).join('')}</div>${feld()}<div class="pl">${hoert && typeof ACT.ruheMikro === 'function' ? `<button data-do="${STIMME.hoert ? 'wilyMikro' : 'ruheMikro'}">${sym('mikro', C.mint)}<span>Sprechen</span>${ico('next')}</button>` : ''}<button data-do="suche">${sym('search', C.mint)}<span>Ort, Person oder Fall suchen</span>${ico('next')}</button></div></div>`);
   };
   ACT.dosFrage = n => { if (FR[n]) JOSAN.schicken(FR[n]); };
   /* „Was fehlt für …?“ antwortet der Fall selbst: die Bedingungen, die in dieser Lesung nicht erfüllt sind */
+  /* Im Dossier antwortet das Dossier: jede gewählte Sache und was an ihr offen ist, dazu die Machbarkeit, wie sie in der Tafel steht. Nie der Fall, der vorher in der Stadt offen war */
+  const imDossier = () => { const D = $('dossier') && typeof DOSSIER !== 'undefined' && DOSSIER.jetzt(); return D && Array.isArray(D.dinge) ? D.dinge.filter(x => x.gewaehlt !== false).map(x => ({ x, nr: DOSSIER.nrVon(x.id) })) : null; };
+  function fehltImDossier(w, da) {
+    const l = [], gab = new Set(); for (const { x, nr } of da) { const u = nr >= 0 && OBJ[nr] && STAU.von(nr); const b = u && [OBJ[nr].n + (x.tag ? `, ${tagT(x.tag)}` : ''), STAU.U[u.u][0]]; if (!b || gab.has(b.join('|'))) continue; gab.add(b.join('|')); l.push(b); }   /* dieselbe Zeile steht einmal da */
+    const fort = da.filter(q => q.nr < 0).length, m = $('dossier').querySelector('.do-mach'), mw = m && m.querySelector('b'), mt = m && m.querySelector('.kleinp');
+    return { titel: l.length ? `${w.wo} ${l.length === 1 ? 'ist noch ein Punkt offen' : `sind noch ${l.length} Punkte offen`}.` : `${w.wo} steht in dieser Lesung nichts Offenes.`,
+      html: `<div class="jol">${l.map(b => `<p><b>${b[0]}</b><small>${b[1]}</small></p>`).join('')}${mw ? `<p><b>Machbarkeit: ${rein(mw.textContent)}</b>${mt ? `<small>${rein(mt.textContent)}</small>` : ''}</p>` : ''}</div>` + (fort ? `<p class="kleinp">${fort === 1 ? 'Eine Sache steht' : `${fort} Sachen stehen`} nicht bei den offenen Sachen der Stadt.</p>` : ''), quelle: 'das offene Dossier dieser Stadt' };
+  }
   function fehltHier(n) {
-    if (!offen() || !FALLE(S.fall)) return null; const w = was(), f = FALLE(S.fall), rest = n.replace(/^was fehlt( mir| uns| noch| hier)*/, '').trim(), o = JOSANHIER.flach(w.ort);
+    const da = offen() && imDossier(); if (!offen() || (!da && !FALLE(S.fall))) return null; const w = was(), f = FALLE(S.fall), rest = n.replace(/^was fehlt( mir| uns| noch| hier)*/, '').trim(), o = JOSANHIER.flach(w.ort);
     if (rest && !/^(fur |bei |in |an )?(diesen|diesem|den|dem|dieses|das)? ?(fall|dossier|ort|baustelle)?$/.test(rest) && !rest.includes(o)) return null;
+    if (da) return fehltImDossier({ ...w, wo: w.wo || `Für ${w.ort}` }, da);
     const ti = String(KLAR.titel(f)).replace(/^[^:]{2,60}:\s*/, ''), eins = [[ti.charAt(0).toUpperCase() + ti.slice(1), KLAR.satz(f)]];   /* zuerst der Fall selbst, dann, was daran noch nicht steht */
     const l = [...eins, ...(f.f.bed || []).filter(b => /^[xwf]$/.test(b[2]))], ng = (f.f.bed || []).filter(b => /nicht gelesen/.test(b[1]));
     return { titel: `Für ${w.ort} ${l.length === 1 ? 'ist noch ein Punkt offen' : `sind noch ${l.length} Punkte offen`}.`,
