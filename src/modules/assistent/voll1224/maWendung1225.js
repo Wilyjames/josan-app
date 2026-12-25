@@ -18,7 +18,7 @@ export function maWendung(q, { tag = "", uhr = null, kollege = null, worte = "" 
   if (kollege && /\b(?:ist|is) (?:nicht|noch nicht|immer noch nicht) (?:da|hier|gekommen|aufgetaucht)\b/.test(s)) return `${kollege} ist nicht da`;
   // krank ab einem Tag : die Karte, die gleich fertig ist
   if ((m = /^(?:ich bin |bin |ich )?krank ab (heute|morgen|uebermorgen|(?:mon|diens|donners|frei|sams|sonn)tag|mittwoch|\d{1,2}\.\d{1,2}\.?)$/.exec(s))) return `Ich bin krank ab ${/^\d/.test(m[1]) ? `${m[1].replace(/\.$/, "")}.` : m[1] === "uebermorgen" ? "übermorgen" : /^(?:heute|morgen)$/.test(m[1]) ? m[1] : gross(m[1])}`;
-  if (/^(?:hatte |es gab )?(?:einen |ein )?unfall mit (?:dem |unserem |meinem )?(?:auto|bus|wagen|transporter|kombi)$/.test(s)) return "Es gab einen Unfall";
+  if (/^(?:hatte |es gab )?(?:einen |ein )?unfall mit (?:dem |unserem |meinem )?(?:auto|bus|wagen|transporter|kombi)$/.test(s)) return { unfallAuto: true };
   // Geld
   if (/\bgeld (?:fuer|zum|fuers) (?:den |das )?(?:diesel|benzin|sprit|tanken|tank)$/.test(s) && !hat("wann|wo|wie|wieviel")) return "Ich brauche Tankgeld";
   if ((m = /\bbrauch\w* .*?\b(\d{2,4}) ?(?:euro|eur|€)/.exec(s)) && wenig && !hat("tanken|tankgeld|spritgeld|sprit|diesel|benzin|hotel|wann|warum|bekommen|noch|vorher|voraus|vorab|fuer|wegen")) return `Ich brauche einen Vorschuss von ${m[1]} Euro`;
