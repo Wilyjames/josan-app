@@ -24,7 +24,7 @@ const EINTHEMA = (() => {
   ];
   /* Eine Zeile ohne Gebäude: erst die engen Themen, zuletzt Planung und Zwilling */
   const REIHE = [6, 7, 5, 4, 8, 9, 10, 2, 1, 3, 0, 11, 12], hausT = new Map(THEMA.flatMap((t, i) => t[2].map(h => [h, i]))), nachName = n => REIHE.find(i => THEMA[i][3].test(n));
-  const themaR = r => (hausT.has(r[18]) ? hausT.get(r[18]) : nachName(r[3])), themaB = w => { const h = BETR.Z.gr[w[1]][2]; return hausT.has(h) ? hausT.get(h) : 12; }, themaK = k => (hausT.has(k[11]) ? hausT.get(k[11]) : nachName(k[1]));
+  const themaR = r => (r[0] === 'soll.glied.7' ? 10 /* Stunden in der Bilanz: wie in der App (themen1225.js) */ : hausT.has(r[18]) ? hausT.get(r[18]) : nachName(r[3])), themaB = w => { const h = BETR.Z.gr[w[1]][2]; return hausT.has(h) ? hausT.get(h) : 12; }, themaK = k => (hausT.has(k[11]) ? hausT.get(k[11]) : nachName(k[1]));
   const TEILE = [['Fristen', r => r[1] === 'frist' || r[1] === 'netz'], ['Ziele', r => r[1] === 'soll' || r[1] === 'profilziel'], ['Wer macht es', r => r[1] === 'vertretung' || r[1] === 'traeger'], ['Betriebswerte'], ['Wie viel der Zwilling allein macht', r => r[1] === 'selbst' || r[1] === 'ablauf' || r[1] === 'schwelle'], ['Aufgaben: wer bekommt sie']];
   let BAU = null; function bau() {
     if (BAU) return BAU; BAU = THEMA.map(() => TEILE.map(() => []));
