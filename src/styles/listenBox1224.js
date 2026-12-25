@@ -78,7 +78,7 @@ ${BLATT_FUSS_1224_CSS}
    seule une Abteilung de plus de huit tâches défile dans sa propre boîte */
 .shell .content .taa-gruppen.kf-liste{max-height:none;overflow-y:visible}
 @media screen and (max-width:620px){.shell .content .taa-zeilen:has(>:nth-child(9)){${BOX}}
- .shell .content .taa-zeilen:has(>:nth-child(9))>*{flex-shrink:0}}
+ .shell .content .taa-zeilen>*{flex-shrink:0}}
 /* A4 24.12 : Kraftstoff, « Belege & Konten » : une phase dont un Beleg a des Teile porte « .ganz » (liste entière) ; aujourd'hui chaque Beleg en a, donc aucune des trois listes n'avait sa boîte.
    Au téléphone seulement ; au bureau, la page du 22.12. */
 @media screen and (max-width:620px){.shell .content [data-anker="kraftstoff.belege-phase"] .kf-liste.ganz${LANG}{${BOX}}}
