@@ -112,3 +112,4 @@ Plan et partage : WILY-ALLE-AUFTRAEGE-1225.md. Fenêtres relancées : A1 (disque
 - **~23:11** « allume Team dans le jumeau dès que le 57 est en prod » → zwilling:team_1225 ; allumée au test 23:16, production avec le 57.
 - **~23:17** « allume les 5 dernières heures dès que le 58 est en prod » → Live : arrive avec le 57 ; ville : page du 58, sans clé.
 - **~23:18** « allume l'animation dès qu'elle ne saccade plus au téléphone » → zwilling:zeitfilm_1225, quand la mesure à 390 (processeur ÷ 4) donne ≥ 50 images/s et aucun arrêt de plus de 200 ms, trois fois. LOTS-VILLE et JUMEAU-1.
+- **~23:19** « allume le nouveau lecteur de Wily dès qu'il est prêt » → josan:wily_trainiert_1225 (« buero », puis « an »). Prêt = le nouveau modèle bat celui d'aujourd'hui à l'examen jamais appris, ne remplace aucune carte juste, n'ouvre aucune carte qui efface, annule, bloque ou paie sans que la phrase le demande, et Z0 l'a jugé dans l'app montée.
