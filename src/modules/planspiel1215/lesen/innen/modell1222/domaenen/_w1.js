@@ -146,7 +146,7 @@ export const LN_TEXT = Object.freeze({ akzeptiert: "angenommen", unterschrieben:
 /** L'état du Leistungsnachweis d'une Schicht : { st, motiv, am, gedeckt } ; st null = pas lu. */
 function lnVon(K, s) {
   if (s.storniert || s.ausfall) return { st: "entfaellt" };
-  if (s.planLn) return { st: "akzeptiert" };
+  if (s.planLn) return { st: LN_TEXT[s.lnSchirm] ? s.lnSchirm : "akzeptiert" };   // aus dem Plan ausgefüllt ist nicht angenommen (ln/ketteLnSchirm1223.js)
   const alle = K.lnListe.get(`${s.montag}|${s.bi}`) || [];
   const eigen = alle.find((x) => String(x.d) === String(s.d) && txt(x.st));
   if (eigen) return { st: LN_REC[txt(eigen.st)] || "eingereicht", motiv: txt(eigen.st) === "abgelehnt" ? txt(eigen.motiv) || null : null, ...(eigen.motivZu === true ? { motivZu: true } : {}), am: isoTag(eigen.am) || null };
@@ -211,7 +211,7 @@ function schichtenNeu(K, passt) {
         const [von, bis] = splitUhrzeit(day.uhrzeit || "");
         const s = { id: `schicht:${g.von}:${bi}-${d}`, montag: g.von, kw: g.kw, bi, d, datum: g.tage[d], baustelle: name, bauId: K.bauId(name),
           von: von || (/^\d{1,2}:\d{2}/.exec(txt(day.uhrzeit)) || [null])[0], bis: bis || null, lang: dauer(von, bis), je: netto(dauer(von, bis)), anr: txt(day.anr), pnr: txt(day.pnr),
-          storniert: storniert(day), ausfall: ausfall(day), problem: /^problem$/i.test(txt(day.status)), planLn: isX(day.ln), spur: { F: "Früh", T: "Tag", S: "Spät", N: "Nacht" }[txt(b.spur).toUpperCase()] || null };
+          storniert: storniert(day), ausfall: ausfall(day), problem: /^problem$/i.test(txt(day.status)), planLn: isX(day.ln), ...(day.lnSchirm ? { lnSchirm: txt(day.lnSchirm) } : {}), spur: { F: "Früh", T: "Tag", S: "Spät", N: "Nacht" }[txt(b.spur).toUpperCase()] || null };
         Object.assign(s, schichtZeit({ datum: s.datum, von: s.von, bis: s.bis, heute: K.heute, uhr: K.uhr }));   // finie = passée (l'écran Durchführung), pas « datée d'hier »
         const zumPlan = geste(K, "oeffnen", "", { view: "plan", montag: g.von, objekt: { art: "kasten", bi } });
         s.auskunft = planAuskunft(b, d, { profil: K.profil, namen: worte, ziel: zumPlan && zumPlan.ziel, vorbei: s.vorbei || s.storniert || s.ausfall });

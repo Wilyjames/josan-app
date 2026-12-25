@@ -146,13 +146,18 @@ async function antragZurueck({ rueck }, wer, H) {
   const T = await H.tueren(), getan = [], nicht = []; for (const r of L(rueck)) { try { const x = await T[r.porte](r.args); if (x && x.ok) getan.push(r.ding); else nicht.push([r.ding, txt(x && x.text) || "Nicht geändert."]); } catch (e) { nicht.push([r.ding, wort(e)]); } }
   return fertig(getan, nicht, `${viele(getan.length, "Entscheidung", "Entscheidungen")} zurückgenommen, ${uhr(wer.jetzt)}`);
 }
+const DOKUMENT = "Mit Dokument, zuerst ansehen";
 /** Die offenen Anträge, die dieses Profil entscheiden darf : zum Wählen ; die Meldung « Schichttausch offen » zeigt nur Tausch. */
 /** `frei` : nur, was sich wirklich genehmigen lässt ; ein Tausch wartet zuerst auf das Ja des Kollegen (JUMEAU-2 25.12). */
 async function offene({ dinge }, wer, H, frei = false) {
   const { tauschKollegeFehler } = await import("../../../modules/antraege/timeline.js");
   const S = await antraegeVon([], wer, H, { alle: true }), nurTausch = L(dinge).some((d) => /tausch/iu.test(txt(d))), nurAbw = L(dinge).some((d) => /abwesenheit/iu.test(txt(d))), aus = [];
-  const nimm = (l, vor, ok) => { for (const a of L(l)) if (!a.deletedAt && ok(a.typ) && S.darfArt(a.typ) && !(frei && tauschKollegeFehler(a, "genehmigt")) && S.Q.antragWartetAufEntscheidung(a.status)) aus.push([`${vor}:${a.id}`, [txt(a.name) || "ohne Namen", ARTWORT[a.typ] || "Antrag", tage(a)].filter(Boolean).join(", "), a.fileId || a.dateiId ? "Mit Dokument, zuerst ansehen" : a.rueckfrageAntwort && a.datumVorschlag ? txt(a.rueckfrageAntwort) : "", txt(a.von)]); };
+  const nimm = (l, vor, ok) => { for (const a of L(l)) if (!a.deletedAt && ok(a.typ) && S.darfArt(a.typ) && !(frei && tauschKollegeFehler(a, "genehmigt")) && S.Q.antragWartetAufEntscheidung(a.status)) aus.push([`${vor}:${a.id}`, [txt(a.name) || "ohne Namen", ARTWORT[a.typ] || "Antrag", tage(a)].filter(Boolean).join(", "), a.fileId || a.dateiId ? DOKUMENT : a.rueckfrageAntwort && a.datumVorschlag ? txt(a.rueckfrageAntwort) : "", txt(a.von)]); };
   if (!nurTausch) nimm(S.A, "abwesenheit", (t) => !nurAbw || t === "urlaub" || t === "krank"); if (!nurAbw) nimm(S.B, "antrag", (t) => !nurTausch || t === "tausch"); return aus.sort((a, b) => a[3].localeCompare(b[3])).map(([w, t, g]) => (g ? [w, t, g] : [w, t]));
+}
+/** Lässt sich hier überhaupt ein Antrag wählen ? Sonst geht der Knopf weg, statt eine leere Auswahl zu zeigen. Ungelesen : null, alles bleibt. */
+async function wahlKann({ dinge }, wer, H, frei) {
+  const S = await antraegeVon([], wer, H, { alle: true }); if (!Array.isArray(S.A) || !Array.isArray(S.B)) return null; const gut = []; for (const id of L(dinge)) if ((await offene({ dinge: [id] }, wer, H, frei)).some((z) => !frei || z[2] !== DOKUMENT)) gut.push(id); return gut;
 }
 async function ersatzAufgabe({ dinge }, wer, H) {
   const l = await H.abwesenheiten().catch(() => null); if (!Array.isArray(l)) return nichts(dinge, UNGELESEN); const heute = berlinTag(wer.jetzt), getan = [], nicht = [], zeilen = [], namen = [];
@@ -174,6 +179,6 @@ export const verwLoesenTueren = (H = VERW_HAUS) => ({
   [VERW_TUER.ANFORDERN]: (a, w) => anfordern(a, w, H), vwAnforderungZurueck: (a, w) => anfordernZurueck(a, w, H), [VERW_TUER.STUECKE]: (a, w) => stuecke(a, w, H), [VERW_TUER.DATUM]: (a, w) => datum(a, w, H), vwDatumZurueck: (a, w) => datumZurueck(a, w, H),
   [VERW_TUER.GEPRUEFT]: (a, w) => pruefen(a, w, H), vwGeprueftKann: async ({ dinge }, w) => { const S = await stueckeVon(dinge, w, H); return S && dinge.filter((id) => { const x = S.aus.get(id); return !x.grund && txt(x.d && x.d.pruefung && x.d.pruefung.status) !== "geprueft"; }); }, vwGeprueftZurueck: ({ dinge, vorher }, w) => pruefen({ dinge }, w, H, "", vorher),
   [VERW_TUER.GENEHMIGEN]: (a, w) => entscheiden(a, w, H, "genehmigt"), [VERW_TUER.ABLEHNEN]: (a, w) => entscheiden(a, w, H, "abgelehnt"), [VERW_TUER.FRAGEN]: (a, w) => entscheiden(a, w, H, "rueckfrage"), [VERW_TUER.TAGE]: (a, w) => andereTage(a, w, H), vwAntragZurueck: (a, w) => antragZurueck(a, w, H),
-  [VERW_TUER.ANTRAEGE]: (a, w) => offene(a, w, H), [VERW_TUER.FREI]: (a, w) => offene(a, w, H, true), [VERW_TUER.ERSATZ]: (a, w) => ersatzAufgabe(a, w, H), [VERW_TUER.WISSEN]: (a, w) => wissen(a, w, H),
+  [VERW_TUER.ANTRAEGE]: (a, w) => offene(a, w, H), [VERW_TUER.FREI]: (a, w) => offene(a, w, H, true), vwWahlJaKann: (a, w) => wahlKann(a, w, H, true), vwWahlNeinKann: (a, w) => wahlKann(a, w, H, false), [VERW_TUER.ERSATZ]: (a, w) => ersatzAufgabe(a, w, H), [VERW_TUER.WISSEN]: (a, w) => wissen(a, w, H),
 });
 export const TUEREN = verwLoesenTueren();

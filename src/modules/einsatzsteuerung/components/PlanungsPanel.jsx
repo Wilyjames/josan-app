@@ -18,14 +18,14 @@
 //  (« Woche vorschlagen »), et il est jeté dès que la semaine affichée change,
 //  parce qu'une proposition faite pour un autre plan ne vaut plus rien.
 // ============================================================
-import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useEffect, useMemo, useRef, useState } from "react"; import { medizinVorab, medizinVerdeckt, medizinStand, nachweiseOffenText } from "../../verwaltung/medizinUrteil.js";   // DROITS-FUITES B2 tour 2
+import { klartextBreit } from "../../../lib/klartextBreit.js"; import { Fragment, useEffect, useMemo, useRef, useState } from "react"; import { medizinVorab, medizinVerdeckt, medizinStand, nachweiseOffenText } from "../../verwaltung/medizinUrteil.js";   // DROITS-FUITES B2 tour 2
 import "../wochenplanMitte1224.css"; import { tt } from "../../../i18n.js";
 import { wochenVorschlag, vorschlagLauf, zuTun, vorschlagGruende, uebergangenText, offenText, ZU_TUN } from "../../../lib/planung/wochenVorschlag.js";
 // 02.10.2026 · Wortlaut 340 — les lots E, F et G du concept (sections 6, 7, 8).
 import { ersatzVorschlag, ersatzLauf, fehlendeAdressen, stundenText } from "../../../lib/planung/wochenLots.js";
 import PlanungsVergleich from "./PlanungsVergleich.jsx"; import { inRuhe } from "../../../lib/planung/inRuhe.js"; import { planenSmartAn } from "../../planenSmart/schalter.js"; import { richterHolen } from "../../planenSmart/planung/laden.js"; import { BettZiel } from "../../planenSmart/planung/bettZiel.js"; import { alsFrage, nurFragenAn, FRAGE_BEISPIELE, NUR_FRAGEN, NUR_FRAGEN_TEXT } from "../../planenSmart/planung/nurFragen.js"; import { useFreiUrteile } from "../../planenSmart/planung/useFreiUrteile.js"; import { HinweiseImPlan } from "../../planenSmart/planung/HinweiseImPlan.jsx"; import { LehrenDerWoche } from "../../planenSmart/planung/LehrenDerWoche.jsx"; import SatzAntwort, { SatzBeispiele } from "../../planenSmart/planung/SatzAntwort.jsx"; import { satzLesen as satzVerstehen, ART as SATZ_ART } from "../../planenSmart/planung/saetze.js"; import { MachbarKopf, ZuBestaetigen } from "../../planenSmart/planung/Machbar.jsx";   // S6-PLANEN (josan:zwilling_eins_1223, AUS : rien ne change)
 // 07.10.2026 · Wortlaut 379 : la liste « Zu tun » se range au lieu d'énumérer.
-import { zweiOrtePunkte } from "../../../lib/planung/zweiOrte1224.js"; import { FolgenZweiOrte } from "../../zwillingFolgen/FolgenTor.jsx";
+import { zweiOrtePunkte } from "../../../lib/planung/zweiOrte1224.js"; import { FolgenZweiOrte } from "../../zwillingFolgen/FolgenTor.jsx"; import ZwillingHier from "../../../components/loesen/ZwillingHier.jsx"; import { zuTunSachen, zuTunTage } from "../zuTunZwilling1225.js";
 import { zuTunGruppieren, funktionenText, ZU_TUN_FILTER } from "../../../lib/planung/zuTunGruppen.js";
 // Lot H (section 9) : « Plane Hanau am Montag, 22 bis 6, eine SA und zwei SI ».
 import { planSatz, kastenAusSatz } from "../../../lib/planung/planSatz.js"; import { useLehrenVorschlag, lehreAmOrt } from "../../erfahrung/lehrenVorschlag1224.js"; import { satzMitLehre } from "../../../lib/erfahrung/lehreWirkt1224.js"; import { baustelleIm } from "../../planenSmart/planung/saetze.js";
@@ -467,7 +467,7 @@ export default function PlanungsPanel({
       {reiter === "zutun" ? (
         <div className="pa2-liste" data-anker="planung.zutun">{week ? <FolgenZweiOrte week={week} /> : null}{smart ? <HinweiseImPlan week={week} punkte={liste.gemessen ? liste.punkte : FREI_LEER} onKastenOeffnen={onKastenOeffnen} /> : null}
           {!liste.gemessen ? <p className="pa2-stumm">{tt("Der Plan ist noch nicht gelesen.")}</p>
-            : !liste.punkte.length ? (sollLuecken.length ? null : <p className="pa2-stumm">{tt("Für diese Woche ist nichts offen.")}</p>)
+            : !liste.punkte.length && !Object.values(zuTunZu).includes(false) ? (sollLuecken.length ? null : <p className="pa2-stumm">{tt("Für diese Woche ist nichts offen.")}</p>)
               : (() => {
                 const g = zuTunGruppieren(punkteJetzt, { offenArt: ZU_TUN.OFFEN, filter: zuTunFilter });
                 const alt = punkteVorbei.length ? zuTunGruppieren(punkteVorbei, { offenArt: ZU_TUN.OFFEN, filter: ZU_TUN_FILTER.ALLE }) : null;
@@ -579,7 +579,7 @@ export default function PlanungsPanel({
                     ))}
                   </div>
                   {!punkteJetzt.length ? <p className="pa2-stumm">{tt("Ab heute ist in dieser Woche nichts offen.")}</p> : null}
-                  {g.tage.map(tagGruppe)}
+                  {zuTunTage(g.tage, zuTunZu).map(({ d, t }) => <Fragment key={wochenTag + "|" + d}>{t ? tagGruppe(t) : null}{!nurLesen && zuTunZu[d] === false ? <ZwillingHier ursache="person" dinge={zuTunSachen(week, punkteJetzt, d)} satz="Bis das gelöst ist, fehlt an diesem Tag jemand." titel="Schicht nicht besetzt" ort={(punkteJetzt.find((p) => p.d === d) || {}).baustelle || ""} /> : null}</Fragment>)}
                   {alt ? (
                     <details open className="pa2-vorbei" data-anker="planung.zutun-vorbei">
                       <summary>{tt("Schon vorbei")} <span className="pa2-zahl">{alt.anzahl}</span></summary>

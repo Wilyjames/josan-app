@@ -76,7 +76,7 @@
    ]
   },
   "src/modules/lohn/repository.js": {
-   "lignes": 1143,
+   "lignes": 1156,
    "tranches": [
     [
      1,
@@ -132,11 +132,16 @@
      1042,
      1143,
      "lohnRepository = seriellesRepository mit torWache('lohn') und ohneWache-Leseliste (Z.1050-1055); freigabeZuruecknehmenRoh für Sammel-Rücknahme; seedeDemoLohn (Demo-Konfig + drei Demo-Klärungsfälle mit Fantasienamen); verwaltungCacheNachfuehren setzt Query-Cache."
+    ],
+    [
+     1144,
+     1156,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : freigabenZuruecknehmen : plusieurs reprises en une seule écriture, mêmes verrous, Verlauf et cloche par personne ; ce qui a changé depuis reste et est rendu dans « nicht » ; chaque écriture d'une carte est le geste de cette carte (sSeriell)."
     ]
    ]
   },
   "src/modules/lohn/sammelfreigabe.js": {
-   "lignes": 357,
+   "lignes": 370,
    "tranches": [
     [
      1,
@@ -162,6 +167,11 @@
      306,
      357,
      "sammelRuecknahmeAn liest backendFlag-Schalter (Bank darf überstimmen), lohnSammelRepository mit torWache('lohn') und nurLesen sammelPruefen, freigabeFehler invalidiert Freigabe-Query bei CAS-Kollision."
+    ],
+    [
+     358,
+     370,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : les lectures de contrôle partent ensemble, la carte des Freigaben d'abord ; le mois peut se lire pendant ce temps (laden) ; Verlauf et cloches sortent après l'écriture, en un appel."
     ]
    ]
   },
@@ -511,7 +521,7 @@
    ]
   },
   "src/modules/statistik/lohnkosten.js": {
-   "lignes": 594,
+   "lignes": 597,
    "tranches": [
     [
      1,
@@ -552,6 +562,11 @@
      544,
      594,
      "G15 Teil-Ablage ehrlich: Schalter statistik:teil_ablage_ehrlich_1122, lohnkostenFehlenAusSumme nimmt Zeilen ohne Lohnkosten aus Gewinn/Marge-Summen (idempotent) – reine Anzeige-Korrektur. · Lignes réancrées le 23.12 (diff depuis 2d051620cbd) ; le contenu du changement n'est pas relu ici. · Am 24.12.2026 nachgelesen: vomServer: mit statistik:kosten_voll_1224 überschreibt der Schirm keine Summe des Servers, die jünger als 26 Stunden ist; ist sie älter oder nur ein Tag, legt er ab wie bisher."
+    ],
+    [
+     595,
+     597,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : la part de paie sans charges patronales (VMA, suppléments libres) voyage à côté de la somme, déjà comprise dedans ; pur."
     ]
    ]
   },

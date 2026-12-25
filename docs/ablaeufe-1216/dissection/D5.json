@@ -145,7 +145,8 @@
     "src/modules/zwillingRegler/eineSeite/EineSeite.jsx:81",
     "src/modules/zwillingRegler/traeger.js:31",
     "src/modules/zwillingRegler/traeger.js:32",
-    "src/modules/zwillingRegler/traeger.js:37"
+    "src/modules/zwillingRegler/traeger.js:37",
+    "src/modules/zwillingRegler/components/VerteilungRegler.jsx:555"
    ]
   },
   {
@@ -22522,6 +22523,84 @@
    "grund": "Ab wie vielen Fällen (Stufe 3, 4, 5) : RPC zwilling_schwelle_setzen, seul l'Administrator (serveur, 20261224003800) ; clé zwilling:schwellen_admin_1224 AUS ; encore sans Ablauf",
    "wo": [
     "src/modules/zwillingRegler/selbst/SchwellenZahlen.jsx:64"
+   ]
+  },
+  {
+   "titel": "Eine Glocke je Person (loesen/erinnern.js)",
+   "grund": "« Erinnern » du Zwilling sans la porte du serveur : une cloche par personne qui nomme toutes ses choses ; reprise par « Rückgängig » ; aucun cran ne monte",
+   "wo": [
+    "src/lib/zwilling/loesen/erinnern.js:52"
+   ]
+  },
+  {
+   "titel": "Kopie auf dem Gerät (loesen/konto-liste.js)",
+   "grund": "la liste gardée du compte (josan_gedaechtnis) a sa copie sur l'appareil ; sans réseau elle attend là",
+   "wo": [
+    "src/lib/zwilling/loesen/konto-liste.js:26"
+   ]
+  },
+  {
+   "titel": "Mitteilungen lesen und beantworten (loesen/post.js)",
+   "grund": "state:msgs : « gelesen » et une réponse par personne, mêmes thèmes du profil et même cloche que Team › Chats ; la réponse non lue se reprend ; encore sans Ablauf : le geste est celui de l'écran, la porte ne fait que l'appeler",
+   "wo": [
+    "src/lib/zwilling/loesen/post.js:13"
+   ]
+  },
+  {
+   "titel": "Verlauf und Glocke der Büro-Türen (loesen/u-buero-tueren.js)",
+   "grund": "chaque porte du bureau laisse sa ligne au Verlauf, sonne une fois et retire sa cloche au retour ; encore sans Ablauf : le geste est celui de l'écran, la porte ne fait que l'appeler",
+   "wo": [
+    "src/lib/zwilling/loesen/u-buero-tueren.js:29",
+    "src/lib/zwilling/loesen/u-buero-tueren.js:30",
+    "src/lib/zwilling/loesen/u-buero-tueren.js:31"
+   ]
+  },
+  {
+   "titel": "Tankbeleg und Leistungsnachweis erinnern (loesen/u-erinnern-tueren.js)",
+   "grund": "la ligne de Verlauf du rappel, et le retour : les demandes de Leistungsnachweis posées par ce rappel se ferment (lnAnfrageRepository.erledigen)",
+   "wo": [
+    "src/lib/zwilling/loesen/u-erinnern-tueren.js:12",
+    "src/lib/zwilling/loesen/u-erinnern-tueren.js:68"
+   ]
+  },
+  {
+   "titel": "Personalnummer und Lohn-Anfragen (loesen/u-lohn-*.js)",
+   "grund": "la Personalnummer manquante passe par la porte de Wily, l'ancienne valeur se remet ; les demandes envoyées aux personnes se retirent au retour ; aucun montant ici ; encore sans Ablauf : le geste est celui de l'écran, la porte ne fait que l'appeler",
+   "wo": [
+    "src/lib/zwilling/loesen/u-lohn-schritte-tueren.js:124",
+    "src/lib/zwilling/loesen/u-lohn-tueren.js:60"
+   ]
+  },
+  {
+   "titel": "Erinnerung an ein Profil (loesen/u-meldungen-tueren.js)",
+   "grund": "une cloche par profil ; les mêmes lignes le même jour remplacent la cloche au lieu d'en ajouter une",
+   "wo": [
+    "src/lib/zwilling/loesen/u-meldungen-tueren.js:61"
+   ]
+  },
+  {
+   "titel": "Glocken und Wochenhaken der Plan-Türen (loesen/u-plan-tueren.js)",
+   "grund": "le rappel sonne et se retire ; le Haken de la semaine (state:conf) suit les réponses une à une, comme l'écran « Unbestätigt » ; encore sans Ablauf : le geste est celui de l'écran, la porte ne fait que l'appeler",
+   "wo": [
+    "src/lib/zwilling/loesen/u-plan-tueren.js:25",
+    "src/lib/zwilling/loesen/u-plan-tueren.js:27",
+    "src/lib/zwilling/loesen/u-plan-tueren.js:43"
+   ]
+  },
+  {
+   "titel": "Fahrzeug, Glocke und Aufgabe der Ressourcen-Türen (loesen/u-ressourcen-tueren.js)",
+   "grund": "un champ du véhicule change par fuhrparkRepository.speichern, refusé si le véhicule a changé ; la cloche et la tâche posées se reprennent ; encore sans Ablauf : le geste est celui de l'écran, la porte ne fait que l'appeler",
+   "wo": [
+    "src/lib/zwilling/loesen/u-ressourcen-tueren.js:22",
+    "src/lib/zwilling/loesen/u-ressourcen-tueren.js:42",
+    "src/lib/zwilling/loesen/u-ressourcen-tueren.js:52"
+   ]
+  },
+  {
+   "titel": "Verlauf der Baustellen-Adresse (loesen/u-stamm-tueren.js)",
+   "grund": "l'adresse d'une Baustelle s'écrit par la même porte que l'écran ; ici sa ligne de Verlauf ; encore sans Ablauf : le geste est celui de l'écran, la porte ne fait que l'appeler",
+   "wo": [
+    "src/lib/zwilling/loesen/u-stamm-tueren.js:18"
    ]
   }
  ],

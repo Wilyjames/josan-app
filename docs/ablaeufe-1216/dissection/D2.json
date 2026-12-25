@@ -25,8 +25,8 @@
   "paie": "hors dissection (lohn* non lus) ; ABL garde les titres existants",
   "n_gestes": 242,
   "n_ablaeufe": 111,
-  "n_techniques": 53,
-  "n_lectures": 153,
+  "n_techniques": 54,
+  "n_lectures": 154,
   "decompte_profils": {
    "projektmanager": 37,
    "mitarbeiter": 31,
@@ -6166,7 +6166,8 @@
     "src/modules/ln/rechnungInsPlan.js:120",
     "src/modules/ln/rechnungRepository.js:229",
     "src/modules/ln/rechnungRepository.js:229",
-    "src/modules/ln/rechnungRepository.js:71"
+    "src/modules/ln/rechnungRepository.js:71",
+    "src/modules/ln/rechnungRepository.js:228"
    ],
    "autres_lieux": [
     "src/modules/ln/hooks.js:1125 (rechnungBestaetigen)",
@@ -25499,7 +25500,8 @@
     "src/modules/ln/managementRepository.js:1476",
     "src/modules/ln/managementRepository.js:1489",
     "src/modules/ln/managementRepository.js:1525",
-    "src/modules/ln/kanalRepository.js:247"
+    "src/modules/ln/kanalRepository.js:247",
+    "src/modules/ln/managementRepository.js:1462"
    ],
    "raison": "Semis de démonstration (state:ln, aperçus file:, Tankbelege state:fuelreq/state:tankbelegzuordnung, Verlauf de démo, canal Sakra) : aucune valeur métier.",
    "lot": "ln2"
@@ -25664,6 +25666,17 @@
     "src/modules/projekte/repository.js:961"
    ],
    "raison": "nachtragNummernKlaeren : après l'arrivée d'une saisie gardée (aufRejeu de state:nachtraege), les numéros provisoires se règlent sur la liste relue ; rien à régler ou lecture tombée : aucune écriture. Suite des gestes de Nachtrag, aucun clic",
+   "lot": "projekte2"
+  },
+  {
+   "id": "projekte.tech.nachtragZurueckstellen",
+   "appels": [
+    "src/modules/projekte/repository.js:983",
+    "src/modules/projekte/repository.js:987",
+    "src/modules/projekte/repository.js:989",
+    "src/modules/projekte/repository.js:990"
+   ],
+   "raison": "« Rückgängig » d'une décision de Nachtrag : l'image d'avant se remet si rien n'a changé, motif obligatoire, droit nachtrag_entscheiden ; inverse du geste « Nachtrag entscheiden »",
    "lot": "projekte2"
   },
   {
@@ -25855,7 +25868,8 @@
     "src/modules/dokumentation/repository.js:825",
     "src/modules/dokumentation/repository.js:825",
     "src/modules/dokumentation/repository.js:830",
-    "src/modules/dokumentation/repository.js:1405"
+    "src/modules/dokumentation/repository.js:1405",
+    "src/modules/dokumentation/repository.js:824"
    ],
    "raison": "Lectures des collecteurs/lecteurs (projekte liste/nachtraege/kataloge, planung listWeeks/readWeek, verwaltung/antraege/statistik uebersicht, entscheidungen, wirtschaftRegeln) et meldungenVomTyp (idempotence de l'envoi).",
    "lot": "anschlaege1"
@@ -25863,12 +25877,13 @@
   {
    "appels": [
     "src/modules/dokumentation/repository.js:726",
-    "src/modules/dokumentation/repository.js:724",
-    "src/modules/dokumentation/repository.js:736",
     "src/modules/dokumentation/repository.js:818",
-    "src/modules/dokumentation/repository.js:819"
+    "src/modules/dokumentation/repository.js:819",
+    "src/modules/dokumentation/repository.js:729",
+    "src/modules/dokumentation/repository.js:730",
+    "src/modules/dokumentation/repository.js:731"
    ],
-   "raison": "paie — hors dissection : lectures de lohnMonateLesen (bueroRepository, sonderfallRepository, fuhrparkAbzugRepository.bestaetigte, kraftstoffRepository.lohnabzuege) et lohnkostenRepository.liste ; modules lohn non ouverts.",
+   "raison": "paie — hors dissection : lectures de lohnMonateLesen (bueroRepository, sonderfallRepository, fuhrparkAbzugRepository.bestaetigte, kraftstoffRepository.lohnabzuege, pfaendungRepository.stand) et lohnkostenRepository.liste ; modules lohn non ouverts.",
    "lot": "anschlaege1"
   },
   {
@@ -26249,6 +26264,13 @@
     "src/modules/projektierung/components/ProjektierungBereich.jsx:470"
    ],
    "raison": "auflisten : liste relue avant de créer un dossier, contre le doublon",
+   "lot": "projektierung2"
+  },
+  {
+   "appels": [
+    "src/modules/projektierung/components/ProjektierungBereich.jsx:331"
+   ],
+   "raison": "auflisten : la ligne d'index du plan ouvert, avant d'accorder la tâche « Material bereitstellen »",
    "lot": "projektierung2"
   },
   {
@@ -28077,7 +28099,7 @@
   },
   {
    "was": "Un exemple (istBeispiel) ne va jamais au registre ni au Wochenplan",
-   "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:516",
+   "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:582",
    "lot": "projektierung2"
   },
   {

@@ -146,6 +146,10 @@ const PAARE = {
     ["{lt.fehler && <LeseFehlerHinweis fehler onErneut={lt.erneut} />}", ""],
   ] },
   "../components/LeitstandBelege.jsx": { md5: "cc338fa7a710e2f67ce7dffaf41b1e96", paare: [
+    // A4 25.12 (l'ordre « les deux concepts à 100 % ») : la suite avant chaque geste, trois lignes nommées ; clé éteinte, elles ne dessinent rien.
+    ["import FolgenTor from \"../../zwillingFolgen/FolgenTor.jsx\"; import { folgeFuer } from \"../../zwillingFolgen/folge.js\";   // A4 25.12 : die Folge vor jeder Geste\n", ""],
+    ["      {darf && dateiGeprueft && !busy ? <FolgenTor geste=\"haus\" folge={folgeFuer(\"kf_beleg_ja\", { a, betrag: korrOffen && String(korrektur).trim() ? korrektur : b.belegBetrag })} onStatt={() => {}} /> : null}\n", ""],
+    ["          <FolgenTor geste=\"haus\" folge={folgeFuer(\"kf_verloren\", { a })} />\n", ""],
     // A4 (23.12) : « Tatsächlicher Verbrauch » dit ses litres estimés, le prix et la période — quatre compléments nommés.
     ["import { euro, tsLabel } from \"../../../lib/format.js\"; import { zeitraumText } from \"../fehlendeBelege1223.js\";", "import { euro, tsLabel } from \"../../../lib/format.js\";"],
     ["{tt(\"Von einem Tankbeleg zum nächsten. Kilometer: der km-Stand, den der Mitarbeiter beim Tanken einträgt. Liter: geschätzt, Belegbetrag geteilt durch den eingestellten Literpreis.\")} {preisEurL > 0 ? `${tt(\"Literpreis heute\")}: ${euro(preisEurL)}.` : tt(\"Kein Literpreis eingestellt, darum keine Liter.\")} {tt(\"Sprünge über 2 500 km zählen nicht (dann fehlt ein Beleg).\")}", "{tt(\"Aus dem km-Stand, den der Mitarbeiter beim Tanken einträgt. Zwischen zwei Volltankungen: gefahrene Kilometer gegen getankte Liter. Genau so rechnet ein Fahrer mit dem Heft — nur automatisch. Sprünge über 2 500 km werden übersprungen (dann fehlt ein Beleg).\")}"],
