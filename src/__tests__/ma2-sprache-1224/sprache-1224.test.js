@@ -39,7 +39,8 @@ it("l'ordre court garde le nom, la quantité et le jour dits, et n'en ajoute pas
 it("la carte du geste est remplie, et ce qui manque se demande", async () => {
   const karte = async (drole, s) => { const o = { ...W(), kontext: { drole, person: { name: "Muster Büro" } } }; return bueroLesen(bueroBefehl(O(drole, s), o), o); }, halt = (b) => ((b.pruefungen || []).find((p) => p.art === "halt") || {}).text;
   expect((await karte("qm", "neue abweichung: helm fehlt, bahnhof muster")).entwurf.zeilen).toEqual([["Baustelle", "Bahnhof Muster"], ["Abweichung", "Helm fehlt"]]);
-  expect(halt(await karte("fuhrpark", "gib max den caddy"))).toContain("Wily braucht den Zeitraum"); expect(halt(await karte("material", "absperrband an ben rausgeben"))).toContain("Menge");
+  expect(halt(await karte("fuhrpark", "gib max den caddy"))).toBeUndefined();   // S5 25.12 : ohne Tag gilt « ab heute »
+  expect(halt(await karte("material", "absperrband an ben rausgeben"))).toContain("Menge");
 });
 it("vers un geste qui écrit : le lieu et les personnes dits restent, jamais un autre lieu à leur place", () => {   // A5 24.12 : « anna fährt morgen bei max mit » : les noms entiers, puis le geste « Mitfahrer eintragen », dans l'auto de Max
   expect([O("projektmanager", "leg gleis beispiel als baustele an"), O("projektmanager", "nachtrag für muster-projekt 10 stunden mehr"), O("projektmanager", "gleis beispiel is fertig, mach die baustelle zu"), O("fahrgemeinschaft", "anna fährt morgen bei max mit"), O("fahrgemeinschaft", "Ben is krank, such mir nen ersatzfahrer"), O("unterkunft", "such ne unterkunft für anna am bahnhof muster")]).toEqual([
