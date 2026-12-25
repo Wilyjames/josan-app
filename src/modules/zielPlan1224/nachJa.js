@@ -33,6 +33,12 @@ export function schritteVor(a) {
   if (!a || !a.ok || !a.nachJa || !a.nachJa.team) return null;
   return SCHRITTE.map(([id, name]) => ({ id, name, ...(a.nachJa[id] || UNBEKANNT) }));
 }
+/** Une étape n'est pas passée et tout a été repris : le même ordre sans elle. Un appui, et l'étape reste nommée, à inscrire dans son service. */
+export const OHNE = Object.freeze({ unterkunft: { args: "betten", zeile: "Unterkunft", knopf: "Ohne Unterkunft eintragen" }, fahrten: { args: "fahrten", zeile: "Fahrten", knopf: "Ohne Fahrten eintragen" } });
+export function auftragOhne(a, schritt) {
+  const o = OHNE[schritt]; if (!a || !a.ok || !o) return a; const text = `Ging nicht mit: Das trägst du danach bei ${o.zeile} ein`, args = Object.fromEntries(Object.entries(a.args).filter(([k]) => k !== o.args));
+  return { ...a, args, zeilen: a.zeilen.filter(([z]) => z !== o.zeile), offen: [`${text}.`, ...a.offen], ...(a.nachJa ? { nachJa: { ...a.nachJa, [schritt]: { stand: "offen", text } } } : {}) };
+}
 /** Les phrases de la carte que les cinq lignes ne disent pas déjà. */
 export const offenDazu = (a) => { const schon = Object.values(a.nachJa || {}).map((x) => x.text).join(" "); return L(a.offen).filter((s) => !schon.includes(s) && !/^(?:Unterkunft|Fahrzeug|Fahrt|Die Fahrten)\b.*(?:trägst du danach ein|bestätigst du in der Fahrgemeinschaft)\.$/u.test(s)); };
 
@@ -41,7 +47,7 @@ const mitfahrtNach = (m, vor) => { const ohne = L(m.ohne), rest = [...new Set(oh
 /** « füllt 8 offene Posten in X (Mo) » → « 8 offene Posten in X besetzt (Mo) » : après le oui, c'est fait. */
 export const eingetragenText = (t) => { const m = /^füllt (\d+) offenen? Posten in (.*?) (\([^()]*\))(?=;|$)/u.exec(t); return m ? `${m[1]} ${m[1] === "1" ? "offener" : "offene"} Posten in ${m[2]} besetzt ${m[3]}${t.slice(m[0].length)}` : `Eingetragen: ${t}`; };
 /** Un service dont l'écriture attend encore, ou n'est pas arrivée (wartet1225.js) : la ligne le dit au lieu de « Reserviert ». */
-export const wartetZeile = (e, dienst, text) => { const s = standVon(e, dienst); return !s ? null : s === "wartet" ? { stand: "teil", text: `Noch nicht gesendet: ${text.replace(/\.$/, "")}. Der Eintrag geht von selbst raus, sobald wieder Netz da ist.` } : { stand: "offen", text: `Nicht auf dem Server angekommen: ${text.replace(/\.$/, "")}. Bitte dort nachsehen.` }; };
+export const wartetZeile = (e, dienst, text) => { const s = standVon(e, dienst); return !s ? null : s === "wartet" ? { stand: "teil", wort: "wartet", text: `Noch nicht gesendet: ${text.replace(/\.$/, "")}. Der Eintrag geht von selbst raus, sobald wieder Netz da ist.` } : { stand: "offen", text: `Nicht auf dem Server angekommen: ${text.replace(/\.$/, "")}. Bitte dort nachsehen.` }; };
 /** Les mêmes lignes après le oui, d'après ce que les portes ont rendu. */
 export function schritteNach(vor, e = {}) {
   if (!vor) return null;

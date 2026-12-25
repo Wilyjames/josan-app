@@ -996,7 +996,7 @@
    "fundstellen": [
     "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx:108",
     "src/modules/fuhrpark/josanSheet.jsx:115",
-    "src/modules/fuhrpark/josanSheet.jsx:117",
+    "src/modules/fuhrpark/josanSheet.jsx:118",
     "src/modules/fuhrpark/josanSheet.jsx:118",
     "src/modules/fuhrpark/repository.js:1372",
     "src/modules/fuhrpark/repository.js:72",
@@ -1402,7 +1402,7 @@
    "fundstellen": [
     "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx:108",
     "src/modules/fuhrpark/josanSheet.jsx:115",
-    "src/modules/fuhrpark/josanSheet.jsx:117",
+    "src/modules/fuhrpark/josanSheet.jsx:118",
     "src/modules/fuhrpark/josanSheet.jsx:118",
     "src/modules/fuhrpark/repository.js:1372",
     "src/modules/fuhrpark/repository.js:72",
