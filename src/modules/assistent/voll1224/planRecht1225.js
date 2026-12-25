@@ -33,7 +33,7 @@ export function planGesprochen(satz, welt) {
 }
 /** Der Titel, wenn die Einsatzleitung gefragt ist ; auch wo der freie Leser dem Planer eine Rückfrage stellt (« dort ist noch keine Schicht, soll ich sie zuerst planen? »). */
 export function planFremdWort(satz, { welt, jetzt = new Date() } = {}) {
-  const w = planGesprochen(satz, welt); if (w) return w; if (ANDERES.test(txt(satz))) return null; const f = planFrei(satz, { welt, jetzt }); return f && f.frage ? "Im Plan schreiben" : null;
+  const w = planGesprochen(satz, welt); if (w) return w; if (ANDERES.test(txt(satz)) || !(VERB.test(txt(satz)) || /\ssoll\p{L}*\s/iu.test(txt(satz)))) return null; const f = planFrei(satz, { welt, jetzt }); return f && f.frage ? "Im Plan schreiben" : null;
 }
 /** « tausch montag enno gegen linus » bei der Einsatzleitung : Enno geht, Linus kommt ; ohne Fahrzeugwort sind es Leute, kein Auto. */
 export function tauschLeute(satz, { welt, jetzt = new Date() } = {}) {

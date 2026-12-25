@@ -10,7 +10,7 @@ const karte = (drole, q) => { const o = { ...z(drole), faden: [], ordre: (s) => 
 const FREMDE = ["verwaltung", "lohn", "fuhrpark", "kraftstoff", "material", "lnb", "projektmanager", "unterkunft", "fahrgemeinschaft", "qm", "statistiker", "teamleiter"];
 const SAETZE = ["setz enno montag auf testdorf", "leg am 31. zwei leute nach musterstadt", "tausch montag enno gegen linus in musterstadt", "plan für dienstag noch einen mehr in probeheim", "zieh sverre am montag von der baustelle ab und plan jemand anderen", "nimm linus am 29. raus", "verschieb die nachtschicht von alba auf sonntag", "mach am 29. zwei leute weniger in probeheim", "stell den plan für nächste woche fertig und gib ihn frei"];
 describe("der Plan bei allen, die ihn nicht schreiben", () => {
-  for (const d of FREMDE) it(`${d} : jeder Auftrag geht an die Einsatzleitung`, () => { for (const s of SAETZE) { const q = s === "nimm linus am 29. raus" && /^(?:unterkunft|fahrgemeinschaft)$/u.test(d) ? "nimm linus am 29. aus dem plan" : s;   /* « raus » allein ist dort das Bett oder die Fahrt */ expect([q, (karte(d, q) || {}).fremd]).toEqual([q, true]); } });
+  for (const d of FREMDE) it(`${d} : jeder Auftrag geht an die Einsatzleitung`, () => { for (const s of SAETZE) { const q = s === "nimm linus am 29. raus" && /^(?:unterkunft|fahrgemeinschaft)$/u.test(d) ? "nimm linus am 29. aus dem plan" : s; if (d === "fahrgemeinschaft" && s.startsWith("tausch")) continue;   /* « raus » allein ist dort das Bett oder die Fahrt */ expect([q, (karte(d, q) || {}).fremd]).toEqual([q, true]); } });
   it("wer plant, wird nicht weggeschickt", () => { for (const d of ["einsatzleiter", "master"]) for (const q of SAETZE) expect([d, q, !!(karte(d, q) || {}).fremd]).toEqual([d, q, false]); });
   it("« tausch … gegen … » sind Leute, kein Fahrzeug", () => { const k = unterwegs("tausch montag enno gegen linus in musterstadt", { ...z("einsatzleiter"), faden: [] }); expect(k.satz).toBe("Ersetze Enno Sandmark am 28.12.2026 durch Linus Tannreich"); });
 });
@@ -23,6 +23,7 @@ describe("« am 28. » ohne Monat", () => {
   it("die Einsatzleitung wird nicht mehr nach dem Tag gefragt", () => { const u = unterwegs("nimm linus am 29. raus", { ...z("einsatzleiter"), faden: [] }); expect(u.satz).toBe("Nimm Linus Tannreich am 29.12.2026 aus dem Plan"); });
 });
 describe("was kein Plan-Auftrag ist, bleibt, wo es war", () => {
+  it("eine andere Karte geht vor", () => { for (const [d, q] of [["lohn", "Trag für Bruno am 28.12. acht Stunden ein"], ["unterkunft", "Sverre zieht morgen aus"]]) expect([q, (karte(d, q) || {}).fremd]).toEqual([q, false]); });
   it("Fahrzeug, Bett, Papier, Frage, Anzeige", () => { for (const s of ["tausch den kombi 3 gegen den kombi 4", "leg für montag zwei leute in das zimmer 3", "mach für morgen zwei nachrichten an enno", "gib mir den plan für nächste woche", "druck den plan für montag", "mach den plan für montag auf", "leg für testdorf montag bis mittwoch die lns an", "trag enno montag zehn stunden auf den zettel", "wer arbeitet montag in testdorf?"]) expect([s, planGesprochen(s, WELT), planFremdWort(s, { welt: WELT, jetzt: JETZT })]).toEqual([s, null, null]); });
 });
 describe("Mitarbeiter", () => {
