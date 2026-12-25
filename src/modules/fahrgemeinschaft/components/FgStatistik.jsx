@@ -12,7 +12,7 @@
 //  le trajet) · taux d'occupation · refus par motif · Baustellen à
 //  potentiel. Les seuils du module se règlent ICI, jamais dans le code.
 // ============================================================
-import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useWechsel } from "../../kraftstoff/kopfWoche1225.js"; import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js"; import { zahlOderStrich, QUELLE } from "../../../lib/planUngelesen.js";
 import { euro, prozent } from "../../../lib/format.js";
@@ -54,11 +54,11 @@ const kv = (s) => "kv" + (String(s).length > 9 ? " long" : "");
 // `fgRegelnMitStandard` existe exactement pour ça — le repository l'applique
 // déjà à la lecture ; l'écran, qui peut recevoir moins, doit l'appliquer
 // aussi. Un seuil non réglé se lit à sa valeur STANDARD, jamais « undefined ».
-export default function FgStatistik({ fahrgemeinschaften = [], vorschlaege = [], regeln: regelnRoh = {}, toast, akteur, drole = "", schreibRechte = null, datum = "" }) { const darfIchSchreiben = darfSchreiben("fahrgemeinschaft", drole, schreibRechte);
+export default function FgStatistik({ kopf = null, fahrgemeinschaften = [], vorschlaege = [], regeln: regelnRoh = {}, toast, akteur, drole = "", schreibRechte = null, datum = "" }) { const darfIchSchreiben = darfSchreiben("fahrgemeinschaft", drole, schreibRechte);
   const regeln = useMemo(() => fgRegelnMitStandard(regelnRoh), [regelnRoh]);
   // 04.11.2026 · AUD-D13-002/003 — la période dite (Tag · Woche · Gesamt), et
   // les litres/euros recomposés par la règle affichée plus bas.
-  const [zeitraum, setZeitraum] = useState(datum ? "tag" : "gesamt");
+  const start = kopf && kopf.andere ? "woche" : datum ? "tag" : "gesamt"; const [zeitraum, setZeitraum] = useState(start); useWechsel(kopf ? kopf.key : null, () => setZeitraum(start));   // 25.12 : eine andere Woche gewählt = die Zahlen dieser Woche
   const st = useMemo(() => fgStatistik(fgImZeitraum(fahrgemeinschaften, datum, zeitraum),
     fgImZeitraum(vorschlaege, datum, zeitraum), regeln), [fahrgemeinschaften, vorschlaege, datum, zeitraum, regeln]);
   const zeitraumWort = { tag: "Tag", woche: "Woche", gesamt: "Gesamt" };

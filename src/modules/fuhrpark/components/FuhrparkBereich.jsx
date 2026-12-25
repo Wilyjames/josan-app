@@ -11,7 +11,7 @@
 //    · fzfahrten  — Fahrten je Fahrzeug (aus Einsatzplan + Anfragen)
 //    · fzkosten   — Kfz-Kosten (Steuer/Versicherung/Leasing/Reparatur)
 // ============================================================
-import "../../fuhrpark/wiederTelefon1225.css"; import { kostenFuerNehmen } from "../kostenFuer1224.js"; import FolgenTor from "../../zwillingFolgen/FolgenTor.jsx"; import { folgeFuer, folgeTun } from "../../zwillingFolgen/folge.js"; import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js"; import { WARTET_TEXT, wortOderWartet } from "../../../lib/ehrlicheRueckmeldung.js"; import { rueckholungOffen } from "../austrittRueckholung1223.js"; import { klartextBreit } from "../../../lib/klartextBreit.js"; import { bezug } from "../../gemeinsam/barrierefrei.js"; import { createContext, createElement, useContext, useEffect, useInsertionEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { adacStufe, fz4I, fz4Toast, fzI, fzS, fzT, lot3An, mitIkone, ohneEmoji } from "../fzIkon.jsx";   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier) ; lot 4 (clé fuhrpark:emoji_lot4_1205 ; AUS : hier)
+import "../../fuhrpark/wiederTelefon1225.css"; import KopfWocheZeile from "../../kraftstoff/components/KopfWocheZeile.jsx"; import { kopfWocheVon, useWechsel, useWochenFilter } from "../../kraftstoff/kopfWoche1225.js"; import { kostenFuerNehmen } from "../kostenFuer1224.js"; import FolgenTor from "../../zwillingFolgen/FolgenTor.jsx"; import { folgeFuer, folgeTun } from "../../zwillingFolgen/folge.js"; import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js"; import { WARTET_TEXT, wortOderWartet } from "../../../lib/ehrlicheRueckmeldung.js"; import { rueckholungOffen } from "../austrittRueckholung1223.js"; import { klartextBreit } from "../../../lib/klartextBreit.js"; import { bezug } from "../../gemeinsam/barrierefrei.js"; import { createContext, createElement, useContext, useEffect, useInsertionEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { adacStufe, fz4I, fz4Toast, fzI, fzS, fzT, lot3An, mitIkone, ohneEmoji } from "../fzIkon.jsx";   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier) ; lot 4 (clé fuhrpark:emoji_lot4_1205 ; AUS : hier)
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import LinienIcon from "../../gemeinsam/LinienIcon.jsx"; const ik = (name, size = 14) => <><LinienIcon name={name} size={size} className="zeile-ic" />{" "}</>;   /* audit M12 lot 2 · F4 : l'icône au trait devant l'étiquette, sans balise entre le bouton et son texte (gardes n°406, K4 : `{ik("plus")}{tt(…)}` comme V-C2-3) */
 
 /** Wortlaut 24.07 : « on clique sur bearbeiten en bas de liste, il faut
@@ -1202,7 +1202,7 @@ function FahrzeugPostfach({ f, fp, wer, artStart, toast, onClose, drole = "" }) 
 }
 
 // ---- Wortlaut 23.07 (2)+(5) : Protokolle Übernahme/Rückgabe signés ----
-function ProtokollListe({ fp, toast, drole = "", schreibRechte = null, akteur = "", q = "", oeffnenAkte = null }) {   /* HF 18.11 : oeffnenAkte (AN fuhrpark:fahrzeug_akte) ouvre la pièce dans l'Akte */
+function ProtokollListe({ kopf = null, fp, toast, drole = "", schreibRechte = null, akteur = "", q = "", oeffnenAkte = null }) {   /* HF 18.11 : oeffnenAkte (AN fuhrpark:fahrzeug_akte) ouvre la pièce dans l'Akte */
   const [vorschau, setVorschau] = useState(null);
   // 04.09.2026, constructeur B — DIGNITÉ. Le procès-verbal SIGNÉ attribue ou
   // libère un véhicule, grave un kilométrage et porte une clause
@@ -1230,17 +1230,17 @@ function ProtokollListe({ fp, toast, drole = "", schreibRechte = null, akteur = 
       else toast && toast(tt("Unterschrift nicht gefunden"), "err");
     } catch (err) { toast && toast(tt(err && err.message ? err.message : "Unterschrift nicht gefunden"), "err"); }
   }; const oeffnenPdf = async (p) => { const lies = async (id) => { try { const d = id ? await getFile(id) : null; return d && d.data ? d.data : null; } catch { return null; } }; try { const fo = p.formular || {}; const [unterschrift, unterschriftFirma, skizze, ...fotos] = await Promise.all([lies(p.unterschriftId), lies(fo.unterschriftUebergeberId), lies(fo.skizzeId), ...(p.fotoIds || []).map(lies)]); const name = await josanPdfLaden(p, (fp.fahrzeuge || []).find((f) => f.id === p.fahrzeugId) || null, { logo: JOSAN_LOGO, unterschrift, unterschriftFirma, skizze, fotos: fotos.filter(Boolean) }); toast && toast(fz4Toast("✓", name, { nurHier: true })); } catch (err) { toast && toast(tt((err && err.message) || "PDF konnte nicht erstellt werden"), "err"); } };   /* HF 18.11 (AN fuhrpark:protokoll_josan_formular) : le PDF du formulaire Josan */ const fotoOeffnen = async (p, id, i) => { try { const f = await getFile(id); if (f && f.data) setVorschau({ ...f, name: `Foto ${i + 1} · ${p.kennzeichen} · ${p.maName}` }); else toast && toast(tt("Foto nicht gefunden"), "err"); } catch (err) { toast && toast(tt(err && err.message ? err.message : "Foto nicht gefunden"), "err"); } };
-  const treffer = [...(fp.protokolle || [])].filter((p) => listePasst(protokollFelder(p, fp), q)).sort((a, b) => String(b.ts).localeCompare(String(a.ts))); const liste = treffer.slice(0, 60); const weitere = treffer.length - liste.length;   // REV-FUHRPARK 4 (11.11.2026, n°11) : au-delà de 60, les plus anciens tombaient sans un mot
-  const c1208 = auditFix1208An(); if (!liste.length && !(c1208 && (fp.protokolle || []).length)) return null;   // AUDIT gros-1 n°24 (clé) : une recherche sans procès-verbal le dit au lieu d'effacer la section ; le compteur compte les résultats
+  const wf = useWochenFilter(kopf), gesucht = [...(fp.protokolle || [])].filter((p) => listePasst(protokollFelder(p, fp), q)); const treffer = wf.nur(gesucht, (p) => p.ts).sort((a, b) => String(b.ts).localeCompare(String(a.ts))); const liste = treffer.slice(0, 60); const weitere = treffer.length - liste.length;   // REV-FUHRPARK 4 (11.11.2026, n°11) : au-delà de 60, les plus anciens tombaient sans un mot
+  const c1208 = auditFix1208An(); if (!liste.length && !(wf.an && gesucht.length) && !(c1208 && (fp.protokolle || []).length)) return null;   // AUDIT gros-1 n°24 (clé) : une recherche sans procès-verbal le dit au lieu d'effacer la section ; le compteur compte les résultats
   return (
     <section className="sec" data-anker="fp.protokolle">
-      <div className="sec-h"><span className="sec-n">{secIkone("📝")}</span><span className="sec-t">{tt("ÜBERGABE / RÜCKGABE — PROTOKOLLE")} ({c1208 ? treffer.length : fp.protokolle.length})</span></div>
+      <div className="sec-h"><span className="sec-n">{secIkone("📝")}</span><span className="sec-t">{tt("ÜBERGABE / RÜCKGABE — PROTOKOLLE")} ({c1208 ? gesucht.length : fp.protokolle.length})</span></div>
       {/* 05.09.2026, vague PREMIUM (loi II) — NEUF COLONNES SUR UN TELEPHONE.
           Le proces-verbal signe est ce qu on relit le plus souvent depuis le
           parking : sous 620 px chaque ligne devient une carte nommee, par la
           meme enveloppe `.table-scroll.tbl-karten` que le reste de la maison.
           Au bureau, rien ne change. */}
-      <div className="sec-b">{!liste.length && <p className="hint" data-anker="fp.protokolle-keine-treffer">{tt("Keine Protokolle zu dieser Suche.")}</p>}<div className="table-scroll tbl-karten" hidden={!liste.length || undefined}><table className="tbl">
+      <div className="sec-b"><KopfWocheZeile filter={wf} n={treffer.length} von={gesucht.length} Knopf={LeseKnopf} />{!gesucht.length && <p className="hint" data-anker="fp.protokolle-keine-treffer">{tt("Keine Protokolle zu dieser Suche.")}</p>}<div className="table-scroll tbl-karten" hidden={!liste.length || undefined}><table className="tbl">
         <thead><tr><th>{tt("Datum")}</th><th>{tt("Fahrzeug")}</th><th>{tt("Art")}</th><th>{tt("Mitarbeiter")}</th><th className="r">km</th><th>{tt("Tank")}</th><th>{tt("Ort")}</th><th /><th className="no-print" /></tr></thead>
         <tbody>{liste.map((p) => (<tr key={p.id} data-fuhrpark-key={p.id}>
           <td className="fns" data-l={tt("Datum")} style={{ whiteSpace: "nowrap" }}>{dateLabel(new Date(p.ts))}</td>
@@ -1264,7 +1264,7 @@ function ProtokollListe({ fp, toast, drole = "", schreibRechte = null, akteur = 
 
 // ---- Wortlaut 23.07 (9) : MENUS PRINCIPAUX — Übergabe-Protokolle,
 //      Fahrzeugpostfach et Führerscheine sont des vues à part entière. ----
-function ProtokollTab({ fp, mitarbeiter, toast, drole = "", schreibRechte = null, akteur = "", data = null }) {
+function ProtokollTab({ kopf = null, fp, mitarbeiter, toast, drole = "", schreibRechte = null, akteur = "", data = null }) {
   const [protFz, setProtFz] = useState(null); const [akte, setAkte] = useState(null); const lf = useFuhrparkFilter(fp.fahrzeuge, fahrzeugFelder, fp, mitarbeiter);
   const [postfach, setPostfach] = useState(null);
   const maVon = (id) => (mitarbeiter || []).find((m) => m.id === id) || null;
@@ -1353,7 +1353,7 @@ function ProtokollTab({ fp, mitarbeiter, toast, drole = "", schreibRechte = null
         </div>
       </div>
     </section>
-    <ProtokollListe fp={fp} toast={toast} drole={drole} schreibRechte={schreibRechte} akteur={akteur} q={lf.q} oeffnenAkte={setAkte} /><UebergabeAkteBereich fp={fp} data={data} maName={(id) => (maVon(id) || {}).name || (stammFehlt(mitarbeiter) ? tt("Name nicht gelesen") : null)} akte={akte} setAkte={setAkte} toast={toast} Eingabe={LeseFeld} drole={drole} />
+    <ProtokollListe kopf={kopf} fp={fp} toast={toast} drole={drole} schreibRechte={schreibRechte} akteur={akteur} q={lf.q} oeffnenAkte={setAkte} /><UebergabeAkteBereich fp={fp} data={data} maName={(id) => (maVon(id) || {}).name || (stammFehlt(mitarbeiter) ? tt("Name nicht gelesen") : null)} akte={akte} setAkte={setAkte} toast={toast} Eingabe={LeseFeld} drole={drole} />
     {/* Q58 (02.09.2026) : la Rückgabe ne se signe plus par n'importe qui. Cet
         écran EST celui du Fuhrpark — la SIGNATURE du protocole nomme donc son
         rôle (wer="Fuhrpark-Manager", juste en dessous), et le flux QR
@@ -1472,7 +1472,7 @@ function AdacTab({ fp, toast, drole = "", akteur = "" }) {
   </>);
 }
 
-function ZuordnungTab({ fp, mitarbeiter, toast, akteur, drole = "", schreibRechte = null }) {
+function ZuordnungTab({ kopf = null, fp, mitarbeiter, toast, akteur, drole = "", schreibRechte = null }) {
   const [protFz, setProtFz] = useState(null);
   const [postfach, setPostfach] = useState(null); const lf = useFuhrparkFilter(fp.fahrzeuge, fahrzeugFelder, fp, mitarbeiter); // postfach = {f, artStart}
   return (<>
@@ -1509,7 +1509,7 @@ function ZuordnungTab({ fp, mitarbeiter, toast, akteur, drole = "", schreibRecht
         </div>
       </div>
     </section>
-    <ProtokollListe fp={fp} toast={toast} drole={drole} schreibRechte={schreibRechte} akteur={akteur} q={lf.q} />
+    <ProtokollListe kopf={kopf} fp={fp} toast={toast} drole={drole} schreibRechte={schreibRechte} akteur={akteur} q={lf.q} />
     {/* Q58 (02.09.2026) : la Rückgabe ne se signe plus par n'importe qui. Cet
         écran EST celui du Fuhrpark — la SIGNATURE du protocole nomme donc son
         rôle (wer="Fuhrpark-Manager", juste en dessous), et le flux QR
@@ -1670,13 +1670,13 @@ function WartungTab({ fp, toast, nurLesen = false }) {
 // ============================================================
 //  ⑤ Ereignisse (Panne / Unfall / Wartung / TÜV) — CRUD + Anhang
 // ============================================================
-function EreignisseTab({ fp, toast, mitarbeiter = [], akteur = "", drole = "" }) { const bgAn = bussgeldAbzugAn(); const rfAn = gf11ReparaturFreigabeAn();   /* GF-11 */   // T07 : mitarbeiter/akteur ne servent qu'au Bußgeld (interrupteur)
+function EreignisseTab({ kopf = null, fp, toast, mitarbeiter = [], akteur = "", drole = "" }) { const bgAn = bussgeldAbzugAn(); const rfAn = gf11ReparaturFreigabeAn();   /* GF-11 */   // T07 : mitarbeiter/akteur ne servent qu'au Bußgeld (interrupteur)
   const fileRef = useRef(null);
   const [form, setForm] = useState(null); const anhangRef = useRef(null), anhangGesendet = useRef(false); const anhangId = () => (anhangRef.current = anhangRef.current || ("file-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8)));   // AUDIT gros-1 n°8 (clé) : l'Anhang d'un formulaire garde son id jusqu'à la réussite ; formulaire quitté sans envoi : le fichier posé est retiré ; un envoi tenté (la porte a peut-être écrit) le garde — un fichier en trop vaut mieux qu'une ligne qui nomme un fichier effacé
   const [busy, setBusy] = useState(false);
   const [fzFilter, setFzFilter] = useState("");
   const list = useMemo(() => ereignisseAngereichert(fp.ereignisse, fp.fahrzeuge, fzFilter || null),
-    [fp.ereignisse, fp.fahrzeuge, fzFilter]); const lf = useFuhrparkFilter(list, ereignisFelder, fp, null);
+    [fp.ereignisse, fp.fahrzeuge, fzFilter]); const wf = useWochenFilter(kopf), listW = wf.nur(list, (e) => e.datum); const lf = useFuhrparkFilter(listW, ereignisFelder, fp, null);
   const summe = ereignisseKosten(fp.ereignisse);
   // 14.10.2026 (LAUF 4, D-IDEM — forme (a)) — LA CLEF DE CET ENVOI. Frappee au
   // premier clic, gardee tant que l'envoi n'a pas reussi : un double clic, un
@@ -1802,7 +1802,7 @@ function EreignisseTab({ fp, toast, mitarbeiter = [], akteur = "", drole = "" })
         <div className="conf-pill" style={{ display: "inline-block", marginBottom: 10 }}>
           {tt("Kosten gesamt")}: {euro(summe)} · {tt("Eine Reparatur, die unter Kfz-Kosten diesem Ereignis zugeordnet ist, zählt in der Statistik nur einmal")}{/* AUD-D10-308 (04.11.2026) : « zusätzlich » annonçait le double comptage */}
         </div>
-        <ListenFilter lf={lf} label={tt("Ereignisse filtern")} platzhalter={tt("Kennzeichen, Art, Beschreibung …")} einheit={["Ereignis", "Ereignisse"]} Eingabe={LeseFeld} Knopf={LeseKnopf} /><div style={{ marginBottom: 10 }}>
+        <KopfWocheZeile filter={wf} n={listW.length} von={list.length} Knopf={LeseKnopf} /><ListenFilter lf={lf} label={tt("Ereignisse filtern")} platzhalter={tt("Kennzeichen, Art, Beschreibung …")} einheit={["Ereignis", "Ereignisse"]} Eingabe={LeseFeld} Knopf={LeseKnopf} /><div style={{ marginBottom: 10 }}>
           <label className="lbl" style={{ display: "inline-block" }}>{tt("Filter Fahrzeug")}
             <JosanWahl className="inp" lesen value={fzFilter} onChange={(e) => setFzFilter(e.target.value)}>{/* audit 10.11 (écrans M3) : un filtre n'écrit rien */}
               <option value="">{tt("— alle Fahrzeuge —")}</option>
@@ -1901,9 +1901,9 @@ function EreignisseTab({ fp, toast, mitarbeiter = [], akteur = "", drole = "" })
 // ============================================================
 //  ⑥ Fahrten je Fahrzeug — aus Einsatzplan + Anfragen (Tag/Woche/Monat)
 // ============================================================
-function FahrtenTab({ fp, mitarbeiter, data, drole = "" }) { useInsertionEffect(() => { fuhrparkZieleStil(); }, []);   /* M3.css-cibles-2 (12.11.2026, wagon W5c) : posée avant la mise en page, une seule fois (patron de gemeinsam/ModulSuche.jsx) */ const kfMaske = kfGeldMaske(drole); const euroKf = kfMaske ? () => BETRAG_VERDECKT : euro;   // P023-D1 / S-FLOTTE-03c : interrupteur AUS « kraftstoff:geld_einsatzleitung_maske » ; AN, un profil sans la vue des montants (règle du Postfach) lit « ••• »
-  const [periode, setPeriode] = useState("monat");
-  const [anker, setAnker] = useState(heuteTag);
+function FahrtenTab({ kopf = null, fp, mitarbeiter, data, drole = "" }) { useInsertionEffect(() => { fuhrparkZieleStil(); }, []);   /* M3.css-cibles-2 (12.11.2026, wagon W5c) : posée avant la mise en page, une seule fois (patron de gemeinsam/ModulSuche.jsx) */ const kfMaske = kfGeldMaske(drole); const euroKf = kfMaske ? () => BETRAG_VERDECKT : euro;   // P023-D1 / S-FLOTTE-03c : interrupteur AUS « kraftstoff:geld_einsatzleitung_maske » ; AN, un profil sans la vue des montants (règle du Postfach) lit « ••• »
+  const [periode, setPeriode] = useState(kopf && kopf.andere ? "woche" : "monat");
+  const [anker, setAnker] = useState(() => (kopf && kopf.andere ? kopf.montag : heuteTag())); const [vorher, setVorher] = useState(kopf && kopf.andere ? "monat" : null); useWechsel(kopf ? kopf.key : null, () => { const an = !!(kopf && kopf.andere); if (an && (periode === "monat" || periode === "alle")) { setVorher(periode); setPeriode("woche"); } if (!an && vorher) { setPeriode(vorher); setVorher(null); } setAnker(an ? kopf.montag : heuteTag()); });   // 25.12 : die gewählte Woche ; zurück in der laufenden steht wieder, was vorher gewählt war
 
   const einsaetze = useMemo(() => {
     if (!data || !data.weeks || !data.weeks.length) return [];
@@ -1941,7 +1941,7 @@ function FahrtenTab({ fp, mitarbeiter, data, drole = "" }) { useInsertionEffect(
           <Erklaerung><div className="hint">{tt("Rekonstruiert aus dem Einsatzplan (Einsätze „mit Auto“ → zugeordnetes Fahrzeug) und den genehmigten Kraftstoff-Anfragen (frei gewähltes Fahrzeug, km & Betrag).")}</div></Erklaerung>
           <div className="seg2 wide no-print" style={{ marginTop: 10 }}>
             {[["tag", "Tag"], ["woche", "Woche"], ["monat", "Monat"], ["alle", "Alle"]].map(([k, l]) => (
-              <button key={k} className={periode === k ? "on" : ""} onClick={() => setPeriode(k)}>{tt(l)}</button>
+              <button key={k} className={periode === k ? "on" : ""} onClick={() => { setPeriode(k); setVorher(null); }}>{tt(l)}</button>
             ))}
           </div>
           {/* 04.09.2026, ronde RESPONSIVE : 220 px reinventes — `.datum-feld
@@ -2072,12 +2072,12 @@ function versicherungStatusFarbe(s) { const t = String(s == null ? "" : s).trim(
 // ============================================================
 //  ⑧ Kfz-Kosten (Steuer / Versicherung / Leasing / Reparatur)
 // ============================================================
-function KfzKostenTab({ fp, toast }) {
+function KfzKostenTab({ kopf = null, fp, toast }) {
   const [form, setForm] = useState(null);
   const kkRef = useFormularSichtbar(!!form);
   const summe = kfzKostenSumme(fp.kfzKosten);
   const nachArt = useMemo(() => kfzKostenNachArt(fp.kfzKosten), [fp.kfzKosten]);
-  const rows = useMemo(() => kfzKostenAngereichert(fp.kfzKosten, fp.fahrzeuge), [fp.kfzKosten, fp.fahrzeuge]); const lf = useFuhrparkFilter(rows, kostenFelder, fp, null);
+  const rows = useMemo(() => kfzKostenAngereichert(fp.kfzKosten, fp.fahrzeuge), [fp.kfzKosten, fp.fahrzeuge]); const wf = useWochenFilter(kopf), rowsW = wf.nur(rows, (p) => p.datum); const lf = useFuhrparkFilter(rowsW, kostenFelder, fp, null);
   // 14.10.2026 (LAUF 4, D-IDEM — forme (a)) — LA CLEF DE CET ENVOI. Frappee au
   // premier clic, gardee tant que l'envoi n'a pas reussi : un double clic, un
   // F5 pendant l'envoi ou un rejeu de la file hors-ligne repart avec la MEME
@@ -2167,7 +2167,7 @@ function KfzKostenTab({ fp, toast }) {
           </div>
         )}
 
-        {!rows.length && <div className="hint" style={{ marginTop: 10 }}>{tt(leerSatz("Noch keine Kfz-Kosten.", QUELLE.fuhrpark))}</div>}{rows.length > 0 && <ListenFilter lf={lf} label={tt("Kosten filtern")} platzhalter={tt("Kennzeichen, Kostenart, Bezeichnung …")} einheit={["Position", "Positionen"]} Eingabe={LeseFeld} Knopf={LeseKnopf} />}
+        {!rows.length && <div className="hint" style={{ marginTop: 10 }}>{tt(leerSatz("Noch keine Kfz-Kosten.", QUELLE.fuhrpark))}</div>}<KopfWocheZeile filter={wf} n={rowsW.length} von={rows.length} Knopf={LeseKnopf} />{rows.length > 0 && <ListenFilter lf={lf} label={tt("Kosten filtern")} platzhalter={tt("Kennzeichen, Kostenart, Bezeichnung …")} einheit={["Position", "Positionen"]} Eingabe={LeseFeld} Knopf={LeseKnopf} />}
         {/* 05.09.2026, vague PREMIUM (loi II) — la colonne qu on vient lire
             ici est le MONTANT, et c etait la derniere du glissement. Sous
             620 px chaque position devient une carte nommee. */}
@@ -2199,7 +2199,7 @@ const mitRecht = (a, recht) =>
 // ============================================================
 //  Écran — routage par la prop `view`
 // ============================================================
-export default function FuhrparkBereich(p) { return p.view === "fzteam" ? <TeamFahrzeugeAnsicht data={p.data} account={p.account}/> : FuhrparkBereichInnen(p); } function FuhrparkBereichInnen({ view, mitarbeiter, data, toast, drole = "" }) {   // fzteam : aiguillage AVANT tout hook ; dans App, l'instance fzteam et celle des autres vues sont deux places distinctes → nombre de hooks stable par instance ; hors fzteam : même arbre qu'avant
+export default function FuhrparkBereich(p) { return p.view === "fzteam" ? <TeamFahrzeugeAnsicht data={p.data} account={p.account}/> : p.wochenWahl ? <>{MIT_WOCHE.has(p.view) ? <div className="wo-wahl no-print" data-anker="fuhrpark.woche">{p.wochenWahl}</div> : null}{FuhrparkBereichInnen(p)}</> : FuhrparkBereichInnen(p); } function FuhrparkBereichInnen({ view, mitarbeiter, data, toast, drole = "", week = null }) { const kw = kopfWocheVon(week);   // fzteam : aiguillage AVANT tout hook ; dans App, l'instance fzteam et celle des autres vues sont deux places distinctes → nombre de hooks stable par instance ; hors fzteam : même arbre qu'avant
   // Surcharge des droits d'écriture décidée par la direction (Wortlaut).
   const schreibRechte = (data && data.stammdaten && data.stammdaten.schreibrechte) || null;
   const fpRoh = useFuhrpark();
@@ -2318,17 +2318,17 @@ export default function FuhrparkBereich(p) { return p.view === "fzteam" ? <TeamF
   // ============================================================
   const inhalt = <><FuhrparkZwillingPanel view={view} fp={fp} data={data} mitarbeiter={ma} akteur={akteur} toast={toast} nurLesen={nurLesen} />{(() => {   /* Z1 F5b (13.12) : le Zwilling en tête de chaque écran du Fuhrpark, clé zwilling:modul_verhalten_1213 (AUS : rien) */
     switch (view) {
-    case "fzzuord":    return <div className="jt-tor rf-fuhrpark rf-fuhrpark-zuord" data-anker="fzzuord"><FahrzeugBedarf fp={fp} data={data} mitarbeiter={ma} akteur={akteur} toast={toast} nurLesen={nurLesen} drole={drole} /><ZuordnungTab fp={fp} mitarbeiter={ma} toast={toast} akteur={akteur} drole={drole} schreibRechte={schreibRechte} /></div>;
+    case "fzzuord":    return <div className="jt-tor rf-fuhrpark rf-fuhrpark-zuord" data-anker="fzzuord"><FahrzeugBedarf fp={fp} data={data} kopf={kw} mitarbeiter={ma} akteur={akteur} toast={toast} nurLesen={nurLesen} drole={drole} /><ZuordnungTab kopf={kw} fp={fp} mitarbeiter={ma} toast={toast} akteur={akteur} drole={drole} schreibRechte={schreibRechte} /></div>;
     // Wortlaut 23.07 (9) : le paquet Fuhrpark en MENUS PRINCIPAUX.
-    case "fzprotokoll": return <div className="jt-tor rf-fuhrpark rf-fuhrpark-protokoll" data-anker="fzprotokoll"><ProtokollTab fp={fp} data={data} mitarbeiter={ma} toast={toast} drole={drole} schreibRechte={schreibRechte} akteur={akteur} /></div>;
+    case "fzprotokoll": return <div className="jt-tor rf-fuhrpark rf-fuhrpark-protokoll" data-anker="fzprotokoll"><ProtokollTab kopf={kw} fp={fp} data={data} mitarbeiter={ma} toast={toast} drole={drole} schreibRechte={schreibRechte} akteur={akteur} /></div>;
     case "fzpostfach":  return <div className="jt-tor" data-anker="fzpostfach"><PostfachTab fp={fp} toast={toast} drole={drole} akteur={akteur} /></div>;
     case "fzfuehrerschein": return <div className="jt-tor rf-fuhrpark rf-fuhrpark-fuehrerschein" data-anker="fzfuehrerschein"><FuehrerscheinPanel fp={fp} mitarbeiter={ma} toast={toast} drole={drole} /></div>;
     case "fzadac":     return <div className="jt-tor rf-fuhrpark rf-fuhrpark-adac" data-anker="fzadac"><AdacTab fp={fp} toast={toast} drole={drole} akteur={akteur} /></div>;
     case "fzwartung":  return <WartungTab fp={fp} toast={toast} nurLesen={nurLesen} />;
-    case "fzereignis": return <EreignisseTab fp={fp} toast={toast} mitarbeiter={ma} akteur={akteur} drole={drole} />;
-    case "fzbedarf":   return <FahrzeugBedarf fp={fp} data={data} mitarbeiter={ma} akteur={akteur} toast={toast} nurLesen={nurLesen} drole={drole} />; case "fzfahrten":  return <FahrtenTab fp={fp} mitarbeiter={ma} data={data} drole={drole} />;
+    case "fzereignis": return <EreignisseTab kopf={kw} fp={fp} toast={toast} mitarbeiter={ma} akteur={akteur} drole={drole} />;
+    case "fzbedarf":   return <FahrzeugBedarf fp={fp} data={data} kopf={kw} mitarbeiter={ma} akteur={akteur} toast={toast} nurLesen={nurLesen} drole={drole} />; case "fzfahrten":  return <FahrtenTab fp={fp} mitarbeiter={ma} data={data} drole={drole} kopf={kw} />;
     case "fzversicherung": return <VersicherungTab fp={fp} toast={toast} />;
-    case "fzkosten":   return <KfzKostenTab fp={fp} toast={toast} />;
+    case "fzkosten":   return <KfzKostenTab kopf={kw} fp={fp} toast={toast} />;
     case "fzliste":
     default:           return <FahrzeuglisteTab fp={fp} mitarbeiter={ma} toast={toast} akteur={akteur} preisEurL={+((data && data.stammdaten && data.stammdaten.preis) || 0) || null} />;
     }
@@ -2355,7 +2355,7 @@ export default function FuhrparkBereich(p) { return p.view === "fzteam" ? <TeamF
 // banc R33). Hors lecture seule, c'est l'`<input>` de toujours ; en lecture
 // seule, une zone `role="textbox"` éditable qui n'est pas un contrôle de
 // formulaire. `onChange` reçoit `{ target: { value } }`, comme d'un input.
-const NurLesenKontext = createContext(false);
+const MIT_WOCHE = new Set(["fzzuord", "fzprotokoll", "fzereignis", "fzfahrten", "fzkosten"]); const NurLesenKontext = createContext(false);
 function LeseFeld({ value, onChange, className = "", style, placeholder, inputMode, ...rest }) {
   const nurLesen = useContext(NurLesenKontext);
   const ref = useRef(null);

@@ -28,7 +28,7 @@ import { dayDate, berlinTag, heuteIso as heute } from "../../../lib/dates.js";
 import { sGet } from "../../../lib/storage.js";
 import FgVorschlaege from "./FgVorschlaege.jsx"; import { FgEchtPlatz } from "./FgEchtPlatz1223.jsx"; import { FgEcht } from "../../v2/ansicht/fahrgemeinschaft/FgEcht.jsx"; import { fgEchtLesen, fgEchtAn } from "../../v2/ansicht/fahrgemeinschaft/fgEcht.js";   // I167d R58 (concept:v2_fg_echt_1219, AUS → rien rendu)
 import FgNichtOptimiert from "./FgNichtOptimiert.jsx";
-import FgProbleme from "./FgProbleme.jsx";
+import FgProbleme from "./FgProbleme.jsx"; import { kopfWocheVon } from "../../kraftstoff/kopfWoche1225.js"; import { periodenKey } from "../../kraftstoff/logic.js";
 import FgStatistik from "./FgStatistik.jsx"; import { FG_NUR_LESEN, mitfahrerEinsetzen, teilErfolgSatz } from "../fgSchreibweg.js"; import { einmalSperre, tagDe, FG_WER_FEHLT } from "../fgTueren1111.js";   // 30.10.2026 · audit 07-B-03, B-10
 // n°124 : la boîte de la maison remplace la fenêtre système —
 // invisible en WebView native, et validée d'un geste distrait.
@@ -55,7 +55,7 @@ import { darfSchreiben } from "../../../lib/roles.js"; import { baustellenPerson
 // ------------------------------------------------------------
 
 
-export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter = [], baustellen = [], weeks = [], baustellenAdr = {}, toast, akteur = "Einsatzplanung", drole = "einsatzleiter", startSeg = "vorschlaege", schreibRechte = null }) { const mitarbeiter = baustellenPersonal(alleMitarbeiter);   // EXT-15 : Auswahlen nur Baustellen-Personal ; Namen bestehender Einträge über die volle Liste
+export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter = [], baustellen = [], weeks = [], baustellenAdr = {}, toast, akteur = "Einsatzplanung", drole = "einsatzleiter", startSeg = "vorschlaege", schreibRechte = null, week = null, wochenWahl = null }) { const mitarbeiter = baustellenPersonal(alleMitarbeiter);   // EXT-15 : Auswahlen nur Baustellen-Personal ; Namen bestehender Einträge über die volle Liste
   const fpk = useFuhrpark();
   // Stabilisé : sans cela le `|| []` fabrique un tableau neuf à chaque rendu et
   // relance les useMemo qui en dépendent.
@@ -63,7 +63,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
   // 04.09.2026, R7 — le segment d'ouverture est un PARAMETRE : l'appelant qui
   // sait ou il envoie l'utilisateur le dit, et le defaut ne change pas.
   const [seg, setSeg] = useState(startSeg);
-  const [datum, setDatum] = useState(heute());
+  const [datum, setDatum] = useState(() => tagDerWoche(week)); const wiTag = wocheVon(weeks, datum), kopf = kopfWocheVon((weeks || [])[wiTag]);   // 25.12 : Tag und Woche gehen zusammen ; der Tag bleibt frei wählbar
   const [form, setForm] = useState({ baustelle: "", abfahrtOrt: "", abfahrtZeit: "", zielOrt: "", fahrerId: "", fahrzeugId: "", plaetze: "", mehrfahrzeugGrund: "" });
   const [zustieg, setZustieg] = useState(null); const [einmal] = useState(() => einmalSperre()); // { fahrtId, maId } ; audit 11.11.2026 : un geste à la fois (double tap)
   // 04.09.2026, R7 — la Fahrt en cours de correction : { id, fahrerId,
@@ -311,7 +311,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
           ============================================================ */}
       <div className="kf-lt-akt no-print">
         <label className="lbl">{tt("Tag")}
-          <DatumFeld className="inp" value={datum} onChange={(e) => setDatum(e.target.value)} /></label>
+          <DatumFeld className="inp" value={datum} onChange={(e) => setDatum(e.target.value)} /></label>{wochenWahl && wiTag >= 0 && <div className="wo-wahl" data-anker="fg.woche">{wochenWahl(wiTag, (i) => setDatum(tagDerWoche(weeks[i])))}</div>}
       </div>
 
       {seg === "vorschlaege" && <FgEchtPlatz Karte={FgEcht} r={echtR} />}{seg === "vorschlaege" &&
@@ -324,7 +324,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
           toast={toast} akteur={akteur} drole={drole} schreibRechte={schreibRechte} />}
 
       {seg === "nichtoptimiert" &&
-        <FgNichtOptimiert zusammen={zusammen} leer={leer} doppel={doppel}
+        <FgNichtOptimiert kopf={kopf} zusammen={zusammen} leer={leer} doppel={doppel}
           erkannt={erkannt} konflikte={konflikte} onFahrtAusVorschlag={fahrtAusVorschlag} darfIchSchreiben={darfIchSchreiben} />}
 
       {seg === "probleme" &&
@@ -332,11 +332,11 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
            schreibRechte)`, FgProbleme ne recevait que `drole` — les deux
            pouvaient donc se contredire des qu une surcharge de droits etait
            reglee dans les Stammdaten. La surcharge voyage avec le role. */
-        <FgProbleme probleme={probleme} fahrgemeinschaften={fahrgemeinschaften}
+        <FgProbleme kopf={kopf} probleme={probleme} fahrgemeinschaften={fahrgemeinschaften}
           toast={toast} akteur={akteur} drole={drole} schreibRechte={schreibRechte} />}
 
       {seg === "statistik" &&
-        <FgStatistik fahrgemeinschaften={fahrgemeinschaften} vorschlaege={vorschlaege} datum={datum}
+        <FgStatistik kopf={kopf} fahrgemeinschaften={fahrgemeinschaften} vorschlaege={vorschlaege} datum={datum}
           regeln={regeln} toast={toast} akteur={akteur} drole={drole} schreibRechte={schreibRechte} />}
 
       {seg === "fahrten" && <>
@@ -635,4 +635,4 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
 }
 
 /** 24.12. : la Fahrt telle que « Verbunden » la lit (le jour, la Baustelle, qui est assis dedans, le véhicule). */
-const fahrtObjekt = (f) => ({ art: "fahrt", datum: f.datum, baustelle: f.baustelle, fahrzeugId: f.privatAuto ? "" : f.fahrzeugId || "", leute: [f.fahrerName, ...(f.mitfahrer || []).map((m) => m && m.name)].filter(Boolean) });
+const tagDerWoche = (w) => { const k = kopfWocheVon(w); return k && k.andere ? k.montag : heute(); }; const wocheVon = (weeks, tag) => (weeks || []).findIndex((w) => { const k = kopfWocheVon(w); return !!k && !!tag && k.key === periodenKey(tag, "woche"); }); const fahrtObjekt = (f) => ({ art: "fahrt", datum: f.datum, baustelle: f.baustelle, fahrzeugId: f.privatAuto ? "" : f.fahrzeugId || "", leute: [f.fahrerName, ...(f.mitfahrer || []).map((m) => m && m.name)].filter(Boolean) });
