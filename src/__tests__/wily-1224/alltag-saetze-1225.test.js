@@ -52,3 +52,7 @@ describe("sechste Reihe (S1, 25.12.) : nach 73 neuen Sätzen", () => {
     const { uhrGrenze: u } = await import("../../lib/assistent/wissen/fragen/leser/fahrt.js"); expect(u("Welche Fahrten starten morgen vor sechs?")).toEqual({ vor: true, um: "06:00" }); expect(u("Wer fährt morgen nach 7:30 Uhr los?")).toEqual({ vor: false, um: "07:30" }); expect(u("Welche Fahrten gab es vor zwei Tagen?")).toBeNull(); expect(u("Wer fährt nach Musterstadt?")).toBeNull();
   });
 });
+describe("zweite Prüfung von Z0 (25.12.)", () => {
+  it.each([["Ich habe mein Passwort vergessen", "chefin", "koo-f7"], ["Wer hat noch keine Stunden eingetragen?", "lohn", "lohn-f4"], ["Sind bei Max Muster die Pausen erfasst?", "lohn", "koo-f7"], ["Wo fehlt noch ein Attest?", "verwaltung", "pers-f22"]])("%s (%s)", (s, p, soll) => expect(id(s, p)).toBe(soll));
+  it("« stimmt das am Dienstag mit den Stunden » meint den vergangenen Dienstag", async () => { const { VORBEI } = await import("../../lib/assistent/wissen/fragen/erkennen.js"); expect(VORBEI.test("stimmt das am dienstag mit den elf stunden")).toBe(true); });
+});

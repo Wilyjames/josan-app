@@ -128,4 +128,9 @@ export const ALLTAG_ZEILEN = [
   ["plan-f32", ["wenn|falls", "einer|jemand|wer|einer von uns", "ausfallt|fehlt|krank wird|nicht kommt|absagt"], P, { nur: ["teamleiter", "einsatzleiter", ...CHEF], satz: "⇢plan-f32 Wer kann heute einspringen?", vor: true }],
   ["lohn-f18", ["stunden|zeiten|ist zeiten|abrechnung", "strittig\\w*|umstritten\\w*|streit|uneinig|widersprochen|angefochten|bestritten"], `${KU}|${ORT}`, { nur: ["lohn", ...CHEF], satz: "⇢lohn-f18 Welche Stunden-Reklamationen sind offen?", vor: true }],
   ["pro-f3", ["wie weit|wie weit sind|stand", "sind wir|sind die|seid ihr|liegen wir", "ubung|projekt\\w*|auftrag|p \\d+"], `${P}|fertig wann|kilometer|weg`, { nur: [...CHEF, "projektmanager", "statistiker"], statt: [/^.*$/u, (g) => `Wie viele Stunden sind geleistet: ${g}`], vor: true }],
+  // ---- 25.12., zweite Prüfung von Z0 (187 neue Sätze) ----
+  ["koo-f7", ["passwort\\w*|kennwort\\w*|passwd", "neues|neu|vergessen|zurucksetzen|setze|andern|andere|wie|geht nicht|falsch|komme"], `${P}|konto von|konten|wer|welche[rnsm]?`, { satz: "⇢koo-f7 passwort", vor: true }],
+  ["lohn-f4", ["wer|wem|welche", "keine stunden|stunden nicht|stunden noch nicht|noch keine zeiten|zeiten nicht", "hat|haben|eingetragen|gemeldet|eingegeben|fehlen"], `${KU}|geplant|schicht\\w*|frei`, { nur: ["lohn", ...CHEF, "einsatzleiter", "teamleiter"], satz: "⇢lohn-f4 Welche Ist-Zeiten fehlen noch?", vor: true }],
+  ["koo-f7", ["pausen?", "drin|erfasst|eingetragen|fehlt|fehlen", `${P}|wer|bei wem|welche`], "unterschrieben|leistungsnachweis\\w*|nachweis\\w*|ln|lns", { nur: ["lohn", ...CHEF], satz: "⇢koo-f7 lohnpause", vor: true }],
+  ["pers-f22", ["krankenschein\\w*|krankschein\\w*|atteste?|bescheinigung|bescheinigungen|au", "fehlt|fehlen|noch nicht da|ausstehend|nicht abgegeben"], `${P}|arbeitsbescheinigung`, { nur: ["lohn", "verwaltung", ...CHEF], satz: "⇢pers-f22 Bei welchen Krankmeldungen fehlt die Bescheinigung?", vor: true }],
 ];
