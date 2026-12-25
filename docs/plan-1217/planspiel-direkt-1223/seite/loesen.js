@@ -76,6 +76,13 @@ const LOESEN = (() => {
   function malen(z) { document.querySelectorAll(`[data-loes="${z.k}"]`).forEach(e => { e.innerHTML = innen(z); e.hidden = !e.innerHTML; e.dataset.leer = leer(z); }); document.querySelectorAll(`[data-loesz^="${z.k}:"]`).forEach(e => { e.innerHTML = innenZ(z, +e.dataset.loesz.split(':')[1]); }); }
   const leer = z => (z.knoepfe && !z.knoepfe.length && !z.fertig ? '1' : '');   /* die App hat geantwortet: dafür gibt es keinen Knopf */
   function zone(u, l, fall, roh) { if (!da() || !u) return ''; const z = zoneVon(u, l, fall, roh), h = z ? innen(z) : ''; return z ? `<div class="loes" data-leer="${leer(z)}" data-loes="${z.k}"${h ? '' : ' hidden'}>${h}</div>` : ''; }
+  /* Nach dem Druck heißt dieselbe Sache oft anders („abgelehnt“ wird „Zusage fehlt“): Unter der neuen Ursache fände niemand mehr, was gerade getan ist. Das Ergebnis, sein Beweis und „Rückgängig“ bleiben im Dossier stehen, zwei Minuten wie überall (JUMEAU-1, 25.12.2026). ids: die Sachen, schonDa: Ursachen, deren Zone es selbst zeigt */
+  function bleibt(ids, schonDa) {
+    if (!da()) return ''; const w = new Set(ids), hat = new Set(schonDa), ok = (u, f, l) => !hat.has(u) && f && f.ok && Date.now() - f.um < 120000 && l.some(i => w.has(i)), aus = new Map();
+    for (const z of Z.values()) if (ok(z.u, z.fertig, z.dinge.map(x => x.id))) aus.set(z.fertig.nr, z);
+    for (const q of MIT) if (!aus.has(q.fertig.nr) && ok(q.u, q.fertig, q.ids)) { const k = 'war-' + String(q.fertig.nr).replace(/[^a-z0-9]/gi, ''); if (Z.has(k)) continue; const z = { k, u: q.u, l: [], q: quelle(), dinge: q.ids.map(id => ({ id })), von: new Map(), knoepfe: null, zeilen: {}, schon: {}, fertig: q.fertig, laeuft: '' }; Z.set(k, z); aus.set(q.fertig.nr, z); }
+    return [...aus.values()].map(z => `<div class="loes" data-loes="${z.k}">${innen(z)}</div>`).join('');
+  }
   function zeile(u, d, html, l) { if (!da() || !u || !(d >= 0) || !dinge(d).length) return html; const z = zoneVon(u, l); return z ? `<div class="loes-r">${html}<span class="loes-p" data-loesz="${z.k}:${d}">${innenZ(z, d)}</span></div>` : html; }
   /* ---------- Der Druck ---------- */
   function los(z, b, D, eingabe, an) {
@@ -126,6 +133,6 @@ const LOESEN = (() => {
     const rest = z.dinge.filter(x => !z.schon[x.id] || !heute(z.schon[x.id].am)); if (f.ok || f.zurueckgenommen) { z.rest = f.zurueckgenommen ? z.dinge : rest; if (z.rest.length && (r.einzeln || f.zurueckgenommen || f.nicht.length)) { if (!f.zurueckgenommen) z.knoepfe = null; senden('loesung-lesen', { ursache: z.u, dinge: z.rest }, { z, art: 'rest' }); } }
     malen(z); if (typeof PROT !== 'undefined' && (f.ok || f.zurueckgenommen)) PROT.neu({ art: f.zurueckgenommen ? 'zurueck' : 'ausfuehrung', titel: 'In der App: ' + rein(f.text), wer: 'du' });
   });
-  return { da, zone, zeile, dinge, ruht, raus, nimm: l => { MIT = L(l); }, sorte: so => { const q = quelle(); return (q && q.s && q.s[so]) || ''; }, zonen: Z };
+  return { da, zone, zeile, bleibt, dinge, ruht, raus, nimm: l => { MIT = L(l); }, sorte: so => { const q = quelle(); return (q && q.s && q.s[so]) || ''; }, zonen: Z };
 })();
 window.LOESEN = LOESEN;
