@@ -4,7 +4,7 @@
 //  maMeint1225.js ruft das zuerst. Ein Zug im Gleis geht vor allem anderen.
 // ============================================================
 const TAG = "(?:heute|morgen|übermorgen|(?:am\\s+)?(?:nächsten\\s+)?(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)|(?:am\\s+)?wochenende|nächste\\s+woche)";
-const GEBAUT = new Map(), R = (t) => { let r = GEBAUT.get(t); if (!r) { r = new RegExp(t.replace(/\\b\(\?:/gu, "(?:\\b|\\B(?=[äöüÄÖÜ]))(?:"), "iu"); if (GEBAUT.size < 400) GEBAUT.set(t, r); } return r; }, gross = (s) => `${s.slice(0, 1).toUpperCase()}${s.slice(1)}`;
+const GEBAUT = new Map(), R = (t) => { let r = GEBAUT.get(t); if (!r) { r = new RegExp(t, "iu"); if (GEBAUT.size < 400) GEBAUT.set(t, r); } return r; }, gross = (s) => `${s.slice(0, 1).toUpperCase()}${s.slice(1)}`;
 const wann = (t) => { const m = R(`(?:^|\\s)(${TAG})(?![\\p{L}])`).exec(t); return !m ? "" : /^(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|wochenende)$/iu.test(m[1]) ? `am ${gross(m[1].toLowerCase())}` : m[1].toLowerCase().replace(/\p{L}+tag$/u, gross).replace("wochenende", "Wochenende"); };
 const chip = (text, frage = text) => ({ text, frage });
 
@@ -67,7 +67,7 @@ export function bauSatz(t, voll = t) {
   if (hat("^(?:ich\\s+)?(?:bin\\s+)?(?:schon\\s+)?gleich\\s+da$")) return satz("Schreib der Disposition: Ich bin gleich da");
   if (hat("^(?:ich\\s+)?bin\\s+(?:jetzt\\s+|dann\\s+)*(?:raus|weg)$")) return { kopf: "Bist du für heute fertig?", frage: "Tippe an, was du meinst.", chips: [chip("Feierabend", "Feierabend melden"), chip("Etwas anderes", `Schreib der Disposition: ${gross(/^ich(?=\s)/iu.test(t) ? t : `Ich ${t}`)}`)] };
   if (hat("^(?:der\\s+|die\\s+|unser\\w*\\s+)?(?:sicherungs)?(?:posten|sipo|sakra|aufsicht)\\s+(?:ist\\s+)?(?:einfach\\s+|gerade\\s+)*(?:weg|abgehauen|verschwunden|eingeschlafen|schläft|nicht\\s+mehr\\s+da)$")) return satz(`Problem auf der Baustelle: ${gross(t)}`);
-  if (hat("\\b(?:eis|glatteis|schnee|glatt|vereist|zugefroren|überschwemmt|matsch)\\b") && hat("^(?:hier|alles|die\\s+baustelle|der\\s+weg|wir\\s+haben)\\b") && !hat("\\b(?:zimmer|hotel|unterkunft|auto|morgen|kalt)\\b")) return satz(`Problem auf der Baustelle: ${gross(t)}`);
+  if (hat("(?:\\b|\\B(?=[äöüÄÖÜ]))(?:eis|glatteis|schnee|glatt|vereist|zugefroren|überschwemmt|matsch)\\b") && hat("^(?:hier|alles|die\\s+baustelle|der\\s+weg|wir\\s+haben)\\b") && !hat("\\b(?:zimmer|hotel|unterkunft|auto|morgen|kalt)\\b")) return satz(`Problem auf der Baustelle: ${gross(t)}`);
   if (hat("\\bschlüssel\\b.*\\b(?:zimmer|wohnung|unterkunft|hotel|haustür)\\b.*\\b(?:abgebrochen|kaputt|verloren|weg|passt\\s+nicht|geht\\s+nicht)$") || hat("\\b(?:zimmer|wohnungs|haus)schlüssel\\b.*\\b(?:abgebrochen|kaputt|verloren|weg|passt\\s+nicht|geht\\s+nicht)$")) return satz(`In der Unterkunft gibt es ein Problem: ${gross(t)}`);
   if (hat("^(?:kann|darf|könnte)\\s+ich\\s+(?:die\\s+|meine\\s+)?schicht\\s+mit\\s+(?:wem|jemand\\w*|einem)\\b.*\\btauschen$") || hat("^(?:kann|will|möchte|würde)\\s+(?:wer|jemand|einer)\\s+(?:mit\\s+mir\\s+)?(?:die\\s+schicht\\s+)?tauschen$")) return satz("Ich möchte meine Schicht tauschen");
   if ((m = R("^(?:meine\\s+)?überstunden\\s+abfeiern\\s+(" + TAG + ")$").exec(t)) || (m = R("^(" + TAG + ")\\s+(?:meine\\s+)?überstunden\\s+abfeiern$").exec(t))) return satz(`Mein Anliegen: Ich möchte ${tag} Überstunden abfeiern`);
