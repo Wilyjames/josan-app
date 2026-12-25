@@ -51,7 +51,7 @@ export default function DossierKarte({ onDa = null, onZu = null, haus = HAUS }) 
       {liegt ? <p className="wpl-dos-still">{liegt}</p> : null}{frist ? <p className="wpl-dos-still">{frist}</p> : null}
       {beweis && !(hier && beweis.ton !== "ok") ? <p className="wpl-dos-beweis" role="status" data-ton={beweis.ton}><i aria-hidden="true" />{beweis.satz}</p> : null}
       {knopfDa && !(beweis && beweis.ton === "ok") ? <Loesungen ursache={loesen.ursache} dinge={loesen.dinge} einzeln wirkungen={wirkungenVon(d)} onErledigt={nach} sonst={<p className="wpl-dos-still">{tt("Hier kann dein Profil nichts ändern.")}</p>} /> : !loesen && d.modus === "jetzt" ? <p className="wpl-dos-still">{tt("Wähl mindestens eine Sache aus.")}</p> : null}
-      <p className="wpl-lade-taten"><ImZwilling loesen={loesen} titel={d.titel} ort={d.ort} zuerst={onZu} klasse="wpl-lade-text" /><button type="button" className="wpl-lade-text" data-anker="wily.lade.dossier-zu" onClick={() => haus.merken(null, haus.wer())}>{tt("Fall schließen")}</button></p>
+      <p className="wpl-lade-taten wpl-dos-taten"><ImZwilling loesen={loesen} titel={d.titel} ort={d.ort} zuerst={onZu} klasse="wpl-lade-text" /><button type="button" className="wpl-lade-text" data-anker="wily.lade.dossier-zu" onClick={() => haus.merken(null, haus.wer())}>{tt("Fall schließen")}</button></p>
     </section>
   );
 }

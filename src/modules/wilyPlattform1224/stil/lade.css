@@ -167,3 +167,6 @@
 [data-wpl-lade] .wpl-dos-beweis[data-ton="unbekannt"]>i{background:var(--st-gefahr)}
 [data-wpl-lade] .wpl-dos .loes-wirkung{margin:0 0 .25rem;color:var(--tinte);font-size:var(--fs-lg);font-weight:500;line-height:1.45}
 @media (pointer:coarse),(max-width:40rem){[data-wpl-lade] .wpl-dos-dinge label{min-height:2.75rem}}
+[data-wpl-lade] .wpl-dos>.wpl-lade-fakten+:is(.loes.loes,.loes-ganz){margin-top:.375rem}
+[data-wpl-lade] .wpl-dos.wpl-dos>.wpl-dos-taten.wpl-dos-taten{gap:0 .25rem;margin:.25rem 0 -.5rem -.625rem}
+[data-wpl-lade] .wpl-dos.wpl-dos>.wpl-dos-taten.wpl-dos-taten>*{flex:0 1 auto;min-height:2.75rem}

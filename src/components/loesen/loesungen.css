@@ -17,7 +17,7 @@
 .loes button.loes-link.loes-link { flex: none; width: auto; min-height: 32px; margin: 0; padding: 0; border: 0; border-radius: 4px; background: none; box-shadow: none; color: var(--tx-body); font: inherit; font-size: 13.5px; line-height: 20px; font-weight: 600; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 3px; cursor: pointer; }
 .loes button.loes-link.loes-link:hover:not(:disabled) { color: var(--tinte); text-decoration-color: currentColor; }
 .loes button.loes-link.loes-link:disabled { opacity: .55; cursor: default; }
-@media (pointer: coarse), (max-width: 640px) { .loes button.loes-link.loes-link { min-height: 44px; margin-block: -12px; } .loes.fertig p { row-gap: 14px; } }
+@media (pointer: coarse), (max-width: 640px) { .loes button.loes-link.loes-link { min-height: 44px; margin-block: -12px; } .loes.fertig p { gap: 14px 8px; } .loes.fertig p > b { font-size: 14px; } .loes[data-einzeln] button.loes-weg[data-loesen="mehr"] { padding-inline-start: 0; } }
 .loes-ganz { display: grid; gap: 8px; }
 .loes-ganz > .loes.loes { margin-block: 0; }
 /* in einer Zeile : ein kleiner Knopf, die Zeile bleibt so hoch wie sie war ; fragt er nach oder ist es getan, nimmt er die Breite darunter */
