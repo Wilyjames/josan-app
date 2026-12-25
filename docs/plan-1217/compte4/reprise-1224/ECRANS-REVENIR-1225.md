@@ -189,7 +189,7 @@ Semaine en haut, jouée dans chaque onglet de Material (avant, après, retour ; 
 | Alle Aufgaben | cartes du Zwilling en bas ; Kalender et Liste marchent | là. La liste défile dans un cadre de 540 px, comme le 17.12. et le 02.11. |
 | Mitteilungen (onglet du 02.11.) | retiré par ordre du propriétaire, 08.11., 23:52 : « Mitteilungen löschen partout, Team le remplace » | reste retiré |
 
-Pas regardé : 390, et les autres profils.
+**À 390, chefin, Einsatzleitung, QM et Unterkunft** (25.12., 13:00) : Postfach, Showroom, Aufgaben, WhatsApp. Aucun geste perdu. Les deux panneaux du haut (« Aufgaben nach Wirkung », « Erwartete Leistungsnachweise ») sont dans le bloc du bas « Hier wartet », ordre du 21.12. : ouvert, il a les mêmes lignes et les mêmes boutons (« Alle zeigen (17) », « Baustelle öffnen », « Warum? », « Was wäre wenn? »). Images `komm-*-390`. Pas regardé : les autres profils.
 
 ## La semaine dans chaque onglet daté (A4, 25.12., be83b40b06f)
 Semaine en cours : rien n'est filtré. Autre semaine : l'onglet montre cette semaine et le dit ; « Alle Wochen zeigen » rend le reste. Sommes, soldes et alertes jamais filtrés.
