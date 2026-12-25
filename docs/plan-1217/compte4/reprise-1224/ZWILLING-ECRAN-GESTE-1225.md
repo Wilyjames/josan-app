@@ -73,3 +73,33 @@ Images : planspiel-direkt-1223/prets/images-a4-vor-geste. Banc : scripts/josan-h
 | Kraftstoff | Lexoffice | feuille d'envoi | un clic par Beleg, jamais automatique | hors de cette ligne |
 | App du Mitarbeiter | Material bestätigen, zurückgeben, per QR ausgeben ; Tankgeld anfragen | non | non | MANQUE : ce profil ne lit ni le stock ni le plan des autres ; il faut une phrase sur ses seules affaires |
 | La ville | chaque geste ci-dessus | les cas ouverts ont leur solution (lots d'avant) | oui | MANQUE : la suite dite avant le geste, dans la ville |
+
+## Unterkunft, Fahrgemeinschaft, QM, Rechnung · JUMEAU-2, 25.12.2026
+
+Lot : c4/jumeau2-suite-1224 @ a4be27544a9. Clés existantes (`zwilling:folgen_vor_geste_1224`, `zwilling:loest_alles_1224`, `zwilling:dossier_1225`), pas de migration. Même pièce que A4 (`folge.js`, calcul dans `hausVier.js`). « JOUÉ » = bouton pressé dans l'app au banc puis « Rückgängig » ; « EXISTE » = dans le code et testé, pas pressé à l'écran.
+
+| Écran | Geste | Suite dite avant | Solution en un bouton | État |
+|---|---|---|---|---|
+| Unterkunft | une Baustelle sans lit | qui, dès quand | Unterkunft buchen, base relue, retour ; deux autres voies | JOUÉ (1440, 390) |
+| Unterkunft | zieht heute aus | qui n'a plus de lit au plan des quatre semaines, dès quand | Auszug eintragen und in <Haus> buchen ; aucun lit libre : und Aufgabe anlegen | JOUÉ avec Aufgabe (1440) ; avec une maison libre : EXISTE |
+| Unterkunft | Haus löschen | combien de personnes perdent leur lit | la même, la phrase au-dessus des champs | phrase vue (390) ; geste pas pressé |
+| Unterkunft | Aufenthalt entfernen ; Vertrag stornieren | oui | la même | EXISTE |
+| Unterkunft | Vertrag beenden ; Bett zuweisen | oui (lots d'avant) | oui | EXISTE |
+| Unterkunft | Auszug zurücknehmen ; Zahlungen ; Zuordnung beenden | dans la question de l'app | — | RIEN À RÉGLER : aucun lit ne se perd |
+| Unterkunft | dates « von » et « bis » ; Status « Nicht verfügbar », « Beendet » | seulement si quelqu'un perd son lit ou habite encore là | in <Haus> buchen ou Aufgabe anlegen, retour | Status : JOUÉ (1440) ; dates : EXISTE |
+| Fahrt | un problème signalé | ce que chaque voie change | Platz frei machen ; Anderen Fahrer nehmen ; Freies Fahrzeug, retour | Platz frei et Anderen Fahrer : JOUÉ (1440, 390, base relue) |
+| Fahrt | beenden, Bestätigung zurücknehmen, löschen | qui n'a plus de trajet, quel jour | … und Aufgabe anlegen, retour | beenden, löschen : JOUÉ (1440) ; Bestätigung zurücknehmen : EXISTE |
+| Fahrt | aussteigen ; Vorschlag ablehnen | oui | phrase seule | aussteigen : phrase vue (1440) ; l'autre : EXISTE |
+| Fahrt | Fahrer wechseln | qui il emmène ; s'il roule déjà ailleurs ce jour-là, ou n'a pas de permis | phrase seule | phrase vue (1440) |
+| Fahrt | Treffpunkt, Abfahrt ; durchgeführt | dans la question de l'app | — | RIEN À RÉGLER |
+| QM | une Abweichung ouverte | ce que la Maßnahme change | Maßnahme festlegen, registre relu, retour | JOUÉ (1440, 390) |
+| QM | Maßnahme zurückziehen | il n'en reste aucune | Zurückziehen und neue Maßnahme festlegen, retour | JOUÉ (1440, 390) |
+| QM | Wirksamkeit « nein » | la suite | und neue Maßnahme festlegen | EXISTE |
+| QM | bewerten, sofort, Ursache, Maßnahme, Erledigt, Erklärung, schließen, wieder öffnen | ce qui manque encore après | phrase seule | EXISTE |
+| Rechnung | facture impayée | le retard ; rien ne part au client | Beim Kunden nachfassen, retour | JOUÉ (1440, 390) |
+| Rechnung | Baustelle sans facture | ce qui se passera | zuordnen oder schreiben lassen | vue à l'écran, pas pressée ici |
+| Rechnung | Vorschlag ablehnen | la Baustelle reste sans facture | Ablehnen und Aufgabe anlegen, retour | JOUÉ (LN-Management, 1440) |
+| Rechnung | Zuordnung aufheben | jours et montant perdus pour la Baustelle | Aufheben und Aufgabe anlegen | EXISTE |
+| Rechnung | envoyer à Lexoffice | — | jamais automatique | hors de cette ligne |
+| La ville | chaque geste ci-dessus | les cas ouverts ont leur solution | oui | **MANQUE** : la suite dite avant le geste, dans la ville |
+

@@ -545,3 +545,21 @@ Fautes par classe : `wily-fehler/ma1-leser-1907b355.md`.
 26 des 161 réponses à côté disent maintenant d'elles-mêmes ce qui manque. Trois cartes fausses sont devenues une question en retour. 240 des 246 réponses justes sont identiques, mot pour mot. Réglée sur 1 533 réponses déjà notées : 57 fausses signalées, 4 justes touchées. Pas renoté par des lecteurs : c'est une comparaison des textes.
 Reste : environ 128 réponses à côté, surtout le mauvais sujet et les ordres que personne ne sait encore faire ; elles sont chez leurs fenêtres (`A-COTE-161.md`).
 
+
+### 09:55 · Le lecteur entraîné, troisième vague (1802a8593bd sur 9aba4ac522d), sans IA
+La réponse des règles reste, la lecture du lecteur vient en bouton dessous.
+
+| | justes | « Meinst du » avec la bonne réponse | refus juste | « rien fait » | pas compris | à côté |
+|---|---|---|---|---|---|---|
+| 282 jamais vues, éteinte | 94 (33 %) | 20 | 7 | 45 | 31 | 85 |
+| 282 jamais vues, allumée | 108 (38 %) | 22 | 8 | 38 | 29 | 77 |
+| dont 160 de Z0, éteinte / allumée | 51 / 52 | 9 / 10 | 3 / 2 | 25 / 20 | 22 / 26 | 50 / 50 |
+| dont 122 de S2, éteinte / allumée | 43 / 56 | 11 / 12 | 4 / 6 | 20 / 18 | 9 / 3 | 35 / 27 |
+| 573 déjà mesurées, éteinte / allumée | 249 / 280 | 43 / 56 | 18 / 17 | 62 / 40 | 47 / 35 | 154 / 145 |
+
+Ensemble, 855 phrases : 343 justes éteinte, 388 allumée. Trois justes perdues (toutes au téléphone du Mitarbeiter). 142 boutons « Oder meinst du », 81 notés : 31 exacts, 15 à moitié, 30 à côté, 5 qui font le contraire.
+**Verdict : pas encore, mais près.** Le gain est net. Il ouvre six cartes fausses que les règles n'ouvraient pas ; la condition de COORD était « aucune carte dangereuse de plus ». Liste : `wily-fehler/ma1-leser-1802a859.md`.
+Sur les phrases de Z0, dites comme sur un chantier, il ne gagne presque rien (51 → 52) : il lui manque la mundart et les demandes doubles.
+Limite : 709 des 855 paires gardent la note donnée au même texte lors d'une lecture précédente. Une faute de mon banc est corrigée : la première question de chaque profil était parfois lue à la place du résumé du matin ; ces phrases ont été rejouées.
+Le profil le plus faible est Leistungsnachweise : 3 justes sur 40. Z0 le répare maintenant.
+Phrases fausses par fenêtre : `wily-fehler/A-COTE-282.md`. Il reste 600 phrases que personne n'a vues.
