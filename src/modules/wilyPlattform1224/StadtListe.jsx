@@ -17,7 +17,7 @@ import { entscheidungKarte } from "./daten/smartKarten.js";
 import { LEBENDE } from "./daten/smartStand.js";
 import { alleSchritte, dingeVon, LISTE_LESEN, stadtListe, wegSicht } from "./daten/stadtListe1225.js";
 import { getanNachziehen } from "./dossierWeg.js";
-import { dossierReihe, ergebnis, geprueft, sender } from "./stadtPost1225.js";
+import { dossierReihe, ergebnis, geprueft, sender, wennStadtSteht } from "./stadtPost1225.js";
 
 /** Les Entscheidungen de cette personne : une étape de plus chez Smart, donc ici aussi (daten/smartStand.js, la même source). */
 function useEntscheid(profil) {
@@ -43,12 +43,12 @@ export function Liste({ sag }) {
   return null;
 }
 const DARF = () => darfPlanspiel("lesen");
-export default function StadtListe({ fenster = window, darf = DARF, Inhalt = Liste }) {
+export default function StadtListe({ fenster = window, darf = DARF, Inhalt = Liste, steht = wennStadtSteht }) {
   const [an, setAn] = useState(null);   // la même oreille tant que la ville est ouverte : la page se recharge après un appui, la liste et ses calculs restent
   useEffect(() => {
-    let post = null, letzte = null; const sag = (x) => { letzte = x; post(x); };
-    const hoeren = (e) => { const d = e.data; if (!d || d.kanal !== KANAL || d.art !== LISTE_LESEN || d.v !== VERSION || !vonDerSeite(e, fenster) || !darf()) return; post = sender(e.source, fenster.location.origin); if (letzte) post(letzte); else setAn(() => sag); };
-    fenster.addEventListener("message", hoeren); return () => fenster.removeEventListener("message", hoeren);
-  }, [fenster, darf]);
+    let post = null, letzte = null, ab = null; const sag = (x) => { letzte = x; post(x); };
+    const hoeren = (e) => { const d = e.data; if (!d || d.kanal !== KANAL || d.art !== LISTE_LESEN || d.v !== VERSION || !vonDerSeite(e, fenster) || !darf()) return; post = sender(e.source, fenster.location.origin); if (letzte) return void post(letzte); post(stadtListe(null, { tt })); ab ||= steht(() => setAn(() => sag)); };   // la Tafel et Wily tout de suite (« Deine Liste wird gelesen … »), le calcul quand la ville est là
+    fenster.addEventListener("message", hoeren); return () => { fenster.removeEventListener("message", hoeren); if (ab) ab(); };
+  }, [fenster, darf, steht]);
   return an ? <Inhalt sag={an} /> : null;
 }
