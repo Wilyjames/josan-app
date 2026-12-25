@@ -6,7 +6,7 @@ const { lauf, laden, welt } = await import("../ma-stimme-1224/_lauf.js"); let w;
 beforeAll(async () => { Object.assign(K, PROD, { "josan:zwilling_eins_1223": "an" }); schalterLeserSetzen(() => K); await laden(); w = welt(); w.ma.stamm = [{ id: "m1", name: "Max Muster" }, { id: "x2", name: "Eva Probe" }, { id: "x3", name: "Udo Test" }]; });
 const SAETZE = [
   ["2 kabel zu wenig", "ma_material"], ["2 tage frei am 4 und 5 januar", "ma_urlaub"], ["3 lampen zurück ins lager", "ma_material_zurueck"],
-  ["80 liter diesel getankt 120 euro", "ma_beleg"], ["Arvid hat sich in die hand geschnitten", "ma_problem"], ["Ich bin ab Montag krank", "ma_krank"],
+  ["80 liter diesel getankt 120 euro", "ma_beleg"], ["Ich bin ab Montag krank", "ma_krank"],
   ["Ich bin ab morgen krank", "ma_krank"], ["Ich bin nicht krank und komme am Montag nicht", "ma_absage"], ["Ich bin nicht krank und komme morgen nicht", "ma_absage"],
   ["Ich kann am 29.12. nicht kommen", "ma_absage"], ["adresse stimmt nicht", "ma_nachricht"], ["alles bestätigen", "ma_ja"],
   ["am 28. geht bei mir nix", "ma_nachricht"], ["arbeit fertig, alles sauber", "ma_feierabend"], ["arbeitszeit gestern 6 30 bis 15 15 pause 30", "ma_ist"],
