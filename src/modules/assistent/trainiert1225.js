@@ -78,8 +78,8 @@ const SICHER = (x) => (x.art === "auftrag" ? 0.8 : 0.7);
 export const NUR_LEER = { an: true };
 export const LATTE = { stattAntwort: [0.5, 0.3], stattKarte: [0.62, 0.3], knopf: 0.15 };
 /** S5 25.12, gemessen an 3880 freien Fragen mit Lösung, die das Modell nicht kannte. Versteht Wily nichts oder fragt er zurück : ab 0,42 liest das Modell 7 von 10 richtig ; öffnet er auf eine Frage eine Karte oder gibt er
- *  nur eine allgemeine Auskunft, hatte das Modell fast immer recht. Gegen eine andere echte Antwort bleibt es bei 0,7 ; ab 0,45 steht seine Lesart als Knopf darunter. */
-export const FRAGEN = { stattNichts: [0.42, 0.12], stattKarte: [0.45, 0.15], stattWissen: [0.55, 0.2], knopf: 0.45, frag: 0.14 };
+ *  nur eine allgemeine Auskunft, hatte das Modell fast immer recht. Gegen eine andere echte Antwort bleibt es bei 0,7 ; als Knopf unter einer Antwort steht sie ab 0,6 (Z0 25.12 : von 193 Knöpfen waren 42 gut, tiefer kämen nur mehr falsche). */
+export const FRAGEN = { stattNichts: [0.42, 0.12], stattKarte: [0.45, 0.15], stattWissen: [0.55, 0.2], knopf: 0.6, frag: 0.14 };
 const NOTFALL = /unfall|verletz|blut|112|notarzt|krankenwagen|rettung|bewusstlos|gestürzt|gestuerzt|umgekippt|feuer|brennt|strom(?:schlag|unfall)|überfahren|eingeklemmt|hilfe!/iu;
 /** Was die App nicht führt oder nicht tut, sagen die Regeln schon selbst (koo-f7, « unterwegs ») ; die Werkzeuge der Stadt öffnet « oeffnen ». */
 const EHRLICH = /^(?:(?:ma_)?[wx]|st):/u, EHRLICH_HEUTE = /^(?:koo-f7|unterwegs|oeffnen|g:oeffnen)$/u;
