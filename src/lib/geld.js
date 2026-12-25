@@ -3,7 +3,7 @@ import { clean, euro } from "./format.js";
 // calendrier à un Einsatz, qui ne porte qu'un INDEX de jour (0..6) et le lundi de
 // sa semaine. Deux fabricants d'une même date finissent toujours par diverger.
 import { revDate, dayDate, isoDay, tagStart, tagEnde } from "./dates.js";
-import { lohnVoll, maByName, vmaRegelAm, vmaTagesSatz, mitUezTagesVorlauf, istEinsatz, konstatOffen } from "./lohn.js"; import { vmaVertragErlaubt } from "./vertrag.js"; import { vmaMinVon } from "./ausfallVorOrt1224.js";
+import { lohnVoll, maByName, vmaRegelAm, mitUezTagesVorlauf, istEinsatz, konstatOffen } from "./lohn.js"; import { vmaJeTagSammler } from "./vmaJeTag1225.js";
 import { allEinsaetze, weekEinsaetze, allEinsaetzeGemerkt } from "./woche.js"; import { weekEinsaetzeGemerkt } from "./weekEinsaetzeCache.js";   /* 23.12 : `planGemerkt` (geldGeteilt1223.js) : les semaines inchangées ne se redéplient pas */ import { lohnMineurAn, LOHN_MINEURS } from "./lohnMineurs.js";   // D1 (13.11) : lohn:uez_je_tag, AUS par défaut
 import { doppelzeilenVon } from "../modules/lohn/doppelzeile.js"; import { distanceKm } from "./geo.js"; import { durchziehen } from "./inSchritten1223.js";
 // R08 (02.09.2026, agents) : la SEULE porte autorisée vers une adresse de
@@ -545,12 +545,12 @@ export function buildGeld(data,fin,opts){return durchziehen(buildGeldSchritte(da
   const tuer=typeof O.lohnZaehlt==="function"?O.lohnZaehlt:null,zweite=doppelzeilenVon(all,e=>e.wirk.lohn&&(!tuer||tuer(e,istVon(e))));   // 24.12 : eine Person, zwei Zeilen desselben Kastens = einmal bezahlt, wie im Lohn-Monat (lohnZaehltMarkiert)
   const lohnZaehlt=zweite.size?(e,i)=>!zweite.has(e.id)&&(!tuer||tuer(e,i)):tuer;
   //  (aligné sur L-M7, coord/paie-reelle : une Schicht non comptée n'a ni minutes ni taux → pas de plancher 8 h)
-  yield;const uezV=new Map();if(O.uezJeTag!=null?O.uezJeTag===true:lohnMineurAn(LOHN_MINEURS.UEZ_JE_TAG))mitUezTagesVorlauf(all.filter(e=>e&&e.id!=null&&!(lohnZaehlt&&!lohnZaehlt(e,istVon(e)))&&!konstatOffen(e,istVon(e),e.date)),e=>istEinsatz(e,istVon(e),e.date).e.net).forEach(x=>{if(x&&x.uezVorlaufMin>0)uezV.set(x.id,x.uezVorlaufMin);}); /* m6 (07.11, coord/lohn-mineurs ; D1 13.11 : sous lohn:uez_je_tag seulement) : l'ÜZ se juge PAR JOUR, comme la paie — le Vorlauf des Einsätze payés du même jour. */ yield;let nr50=0;for(const e of all){if(++nr50%50===0)yield;const istRec=istVon(e);if(lohnZaehlt&&!lohnZaehlt(e,istRec)){lohnNicht.add(e.id);lohnBy[e.id]=0;zuBy[e.id]=0;netBy[e.id]=0;lohnTeileBy[e.id]={grund:0,zu:[],vma:0,vmaLohnart:null};continue;}
+  yield;const uezV=new Map();if(O.uezJeTag!=null?O.uezJeTag===true:lohnMineurAn(LOHN_MINEURS.UEZ_JE_TAG))mitUezTagesVorlauf(all.filter(e=>e&&e.id!=null&&!(lohnZaehlt&&!lohnZaehlt(e,istVon(e)))&&!konstatOffen(e,istVon(e),e.date)),e=>istEinsatz(e,istVon(e),e.date).e.net).forEach(x=>{if(x&&x.uezVorlaufMin>0)uezV.set(x.id,x.uezVorlaufMin);}); /* m6 (07.11, coord/lohn-mineurs ; D1 13.11 : sous lohn:uez_je_tag seulement) : l'ÜZ se juge PAR JOUR, comme la paie — le Vorlauf des Einsätze payés du même jour. */ yield;const vmaTage=vmaJeTagSammler(sd);let nr50=0;for(const e of all){if(++nr50%50===0)yield;const istRec=istVon(e);if(lohnZaehlt&&!lohnZaehlt(e,istRec)){lohnNicht.add(e.id);lohnBy[e.id]=0;zuBy[e.id]=0;netBy[e.id]=0;lohnTeileBy[e.id]={grund:0,zu:[],vma:0,vmaLohnart:null};continue;}
     const L=lohnVoll(sd,uezV.has(e.id)?{...e,uezVorlaufMin:uezV.get(e.id)}:e,e.date,istRec);lohnBy[e.id]=L.total;if(istRec&&istEinsatz(e,istRec,e.date).abrechnung)lohnEntschieden.add(e.id);zuBy[e.id]=L.zu.sum;netBy[e.id]=L.net;rateBy[e.id]=L.rate;
     const vmaR=vmaRegelAm(sd,e.date);
-    const vmaEur=(vmaR.modus==="auszahlung"&&L.wirk&&L.wirk.lohn&&vmaVertragErlaubt(maByName(sd,e.name),sd,e.date))?vmaTagesSatz(vmaMinVon(e,L.net),vmaR):0;   // LN-KONFORMITÄT : VMA nur Vollzeit / Werkstudent
+    if(vmaR.modus==="auszahlung"&&L.wirk&&L.wirk.lohn)vmaTage.dazu(e,L.net,vmaR);   // 25.12.2026 : je Person und Tag, wie der Lohn-Monat (vmaJeTag1225.js) ; je Schicht gerechnet fehlte er bei zwei kurzen Schichten und zählte bei zwei langen doppelt
     lohnTeileBy[e.id]={grund:L.grund,zu:((L.zu&&L.zu.list)||[]).map(z=>({lohnart:z.lohnart,name:z.name,eur:z.eur})),
-      vma:vmaEur,vmaLohnart:vmaR.lohnart};}yield;
+      vma:0,vmaLohnart:vmaR.lohnart};}for(const[id,x]of vmaTage.fertig())lohnTeileBy[id].vma=x;yield;
   const regAnrs=new Set(reg.filter(r=>!isRegStorno(r.status)).map(r=>r.anr).filter(Boolean));
   F.rechnungen.forEach(r=>{if(r.anr)regAnrs.add(clean(r.anr));});
   const anrOffen=(()=>{const m={};valid.forEach(e=>{if(e.anr&&!regAnrs.has(e.anr)){

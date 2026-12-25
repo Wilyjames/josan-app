@@ -26,7 +26,7 @@
 //  kosten_zuordnungen, stats_rentabilitaet_*). Aucune I/O ici — le
 //  repository (kv/tables) et le composant branchent ces fonctions.
 // ============================================================
-import { clean } from "../../lib/format.js"; import { istKleineGruppe } from "./lohnSichtbarkeit.js";   // QCM LOS-R1 C7
+import { zuordnungVon } from "./kostenFolgt1225.js"; import { clean } from "../../lib/format.js"; import { istKleineGruppe } from "./lohnSichtbarkeit.js";   // QCM LOS-R1 C7
 // 05.09.2026 · DÉCISION 4 — le numéro de la ligne de Grundlohn vient du moteur
 // d'argent, jamais d'un littéral recopié ici (SINGLE_SOURCE).
 import { lohnAufCentAn, linienInCent, aufteilen } from "./lohnAufCent1224.js"; import { LOHNART_GRUNDLOHN, geldLinie, lohnSchalterAn, RENTABILITAET_WIE_PAIE } from "../../lib/lohn.js";   // D14 ⑩ : clé lohn:rentabilitaet_wie_paie (AUS = Rentabilität d'avant)
@@ -467,7 +467,7 @@ export function kostenZuordnungListe({ kostenPositionen = [], decisions = {},
   const modell = kostenmodell(einstellungen);
   const liste = (kostenPositionen || []).map((kp) => {
     const v = kostenVorschlag(kp, modell, baustellen);
-    const d = decisions[kp.id] || null;
+    const d = zuordnungVon(decisions, kp);
     const eff = effektiveZuordnung(kp, d, modell, baustellen);
     return {
       ...kp,
@@ -489,7 +489,7 @@ export function kostenZuordnungListe({ kostenPositionen = [], decisions = {},
 /** Nombre de Vorschläge encore à traiter (badge sidebar). */
 export function offeneVorschlaege(kostenPositionen, decisions) {
   return (kostenPositionen || []).filter((kp) => {
-    const d = (decisions || {})[kp.id];
+    const d = zuordnungVon(decisions, kp);
     if (automatischZugeordnet(kp, d)) return false;   // R3.4 S3 : rien à traiter
     return !d || !d.status || d.status === "vorschlag";
   }).length;
@@ -1126,7 +1126,7 @@ export function verteileKostenPositionen({ bs, kostenPositionen = [], decisions 
   const bekannt = [...bs.values()].map((z) => ({ baustelle: z.baustelle, anr: z.anr }));
   let nichtUmgelegtCt = 0; const gemein = []; const satzJe = {};
   for (const kp of positionenDerPeriode(kostenPositionen, periode, ankerIso)) {   // 27.10.2026 R3.3 E2 (3) : la part de la période
-    const eff = effektiveZuordnung(kp, decisions[kp.id], modell, bekannt);
+    const eff = effektiveZuordnung(kp, zuordnungVon(decisions, kp), modell, bekannt);
     // Gemeinkosten : réglés pour ne peser sur AUCUN chantier. On les compte à
     // part — un montant écarté doit rester visible, jamais s'évaporer.
     const basisKp = kp && kp.satzAb ? satzBasisImFenster(einsaetze, kp.satzAb, kp.satzBis, lohnBy) : satzBasis;   // ST-06
