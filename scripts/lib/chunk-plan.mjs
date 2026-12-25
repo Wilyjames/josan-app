@@ -74,7 +74,10 @@ export const MZ_WURZELN = ["/src/modules/tagesbericht/index.js"];
  *  première ouverture, pour ≈ 20 petits modules du chat et des Anträge. Ce qu'ils partagent hors du boot et de geteilt-ma va dans
  *  `geteilt-ma-spaet`, fermé sur ses dépendances statiques — la règle de geteilt-mz. Pas dans geteilt-ma : « Heute » l'attendrait.
  *  Banc : src/__tests__/start-ma-leicht-1223/. */
-export const MA_SPAET = ["/src/modules/maTeamB1/TeamMaB1.jsx", "/src/modules/antraege/components/MaSonstigeAntraege.jsx",
+export const MA_SPAET = [
+  // 25.12.2026 (K7) : « Frag Wily » du Mitarbeiter ; WilyBuero.jsx l'importe aussi, il était tombé dans geteilt-spaet : sa première ouverture, et la réserve hors ligne de chaque téléphone, prenaient geteilt-spaet, geteilt-mz et geteilt-app-spaet (2,7 Mo gz).
+  "/src/modules/wilyTeam1224/WilyFaden.jsx",
+  "/src/modules/maTeamB1/TeamMaB1.jsx", "/src/modules/antraege/components/MaSonstigeAntraege.jsx",
   "/src/modules/chat/components/MaChatSchichten.jsx", "/src/modules/chat/components/AlleMitarbeiterKanal.jsx", "/src/modules/chat/components/TeamGruppen.jsx",
   "/src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx", "/src/modules/ma/MeineUnterschriften.jsx",
   "/src/modules/zeitbefund/components/Zeiterfassung.jsx"];   // 23.12 : « Zeiterfassung — mein Team » du Sakra (réserve hors ligne) ; partagé avec le LN du bureau, il tirait geteilt-spaet (5,8 Mo) sur le téléphone
@@ -152,13 +155,19 @@ export const BEGINN = ["/src/modules/planspiel1215/lesen/innen/modell1222/domaen
  *  `geteilt-beginn`, pour qu'aucune n'attende 1,1 Mo de `geteilt-spaet`. La fiche elle-même garde son fichier. */
 export const NAH = ["/src/modules/einsatzsteuerung/components/SchichtDetail.jsx", "/src/lib/dokument/nachweisPaketDokument.js", "/src/modules/v2/ansicht/stammqualitaet/V2NichtZugeordnet1222.jsx", "/src/modules/planspiel1215/host/plan1222/hand/planPorten.js", "/src/modules/v2/ansicht/tafel/V2Tafel.jsx"];
 /** 25.12.2026 (K7) : des calculs que la Lage demande d'elle-même (LV, besoin, prévision, contrôle de semaine) et que l'assistant importe aussi. Rangés avec lui, ils faisaient charger ses 3,6 Mo à la Lage. */
-export const LAGE_DATEN = ["/src/modules/projekte/lvCockpit.js", "/src/lib/bedarfsprognose.js", "/src/modules/kraftstoff/wochenPrognose.js", "/src/modules/einsatzsteuerung/wochePruefen.js"];
+export const LAGE_DATEN = ["/src/modules/projekte/lvCockpit.js", "/src/lib/bedarfsprognose.js", "/src/modules/kraftstoff/wochenPrognose.js", "/src/modules/einsatzsteuerung/wochePruefen.js",
+  // 25.12.2026 (K7) : « 68 Scheine enden am … » (ScheineEnde.jsx, montée d'office sur la Lage) ; ce calcul, partagé avec l'assistant, tombait dans geteilt-spaet : l'ouverture chargeait geteilt-spaet, geteilt-mz et faul-ville (2,1 Mo gz) pour 4 Ko.
+  "/src/modules/verwaltung/scheineEnde1224.js",
+  // le même jour : les alarmes des LV (leitstand/schnell.js, laden.js) ; rangées avec les écrans tardifs, elles en faisaient descendre 0,7 Mo gz avant la première image de la Lage.
+  "/src/modules/projekte/alarmZentrale.js"];
 /** 25.12.2026 (K7, scripts/lib/depot-tuer-1225.mjs) : les vrais dépôts derrière leur porte, demandés juste après la première image. UN morceau, fermé : ce qu'ils partagent avec un écran
  *  d'ouverture reste avec les pièces communes. Sans l'interrupteur ces fichiers n'existent pas, l'ensemble est vide. */
 export const DEPOT_ECHT = /\/src\/modules\/\w+\/repository\.echt\.gebaut\.js$/;
 export const FRAGE_WURZEL = "/src/modules/assistent/components/AssistentFrage.jsx";
 /** 25.12.2026 (K7) : demandé par import() pendant le démarrage même (data/repositories/planung.js) ; rangé plus loin, ses 29 Ko tiraient geteilt-gemein (1 Mo) avant la première page du Mitarbeiter. */
-export const SOFORT = ["/src/lib/arbzgSchreiben.js"];
+export const SOFORT = ["/src/lib/arbzgSchreiben.js",
+  // le même jour : l'heure écrite « 07:00 – 16:00 » (1 Ko, aucun import), que l'écran des Leistungsnachweise du Sakra partage avec le bureau ; pour elle seule il tirait geteilt-buero (0,4 Mo gz), réserve hors ligne comprise.
+  "/src/lib/uhrzeitAnzeige.js"];
 /** « Start » de Wily, première page du bureau (24.12.2026, josan:wily_startseite_1224) : le cadre de la plateforme et le catalogue des questions posé dessous tiraient geteilt-spaet
  *  (5,2 Mo) et geteilt-mz entiers pour ≈ 50 petits fichiers partagés avec l'onglet « Smart » et le Planspiel (0,1 Mo). Ils ont leur morceau, fermé sur ses dépendances statiques (toutes
  *  déjà rangées avant lui), hors du boot : seule la vue « assistent » le demande. Banc : src/modules/wilyPlattform1224/__tests__/paket-1224.test.js */
