@@ -1,0 +1,107 @@
+# ORDRE DU CHEF, 25.12.2026 ~09:15 · URGENT, passe avant tout le reste
+
+Ses mots : « bcp decran ont ete mssquer ou casser par le css ds plusieursmodule..mm ds material..trop d ecran ont ete casser et masquer..mm ds le module ln kraftoß..c est le cas ds tte les modules..ces ecran la doivent urgemment revenir...javais demander un audit de fonction sans ecran ainsi que leur correction »
+
+09:16–09:20, encore ses mots : « On pouvait par exemple changer les dates pour voir les changements dans chaque module. … Tout doit être remis comme c'était avant. … Dans tous les modules, il doit y avoir un inventaire des écrans qui ont été cassés et masqués. … Il doit y avoir une comparaison d'avant les CSS et après les CSS pour en déduire ce qui a été masqué. Il doit y avoir un audit profond des fonctions sans écran » · Leistungsnachweise : « On pouvait quitter de Kalenderwoche à Kalenderwoche … pour voir les Antrag et les Rückgabe. Pareil dans le module matériel » · « Ce n'est pas seulement dans les deux modules … j'ai demandé d'améliorer le CSS, mais pas de me bouleverser les écrans ».
+
+**Référence : `de7348af1b2d` (en production le 17.12., avant tous les habillages).** À regarder d'abord dans chaque module : le changement de semaine et de date (WeekPicker de l'entête de page, KwSchalter, Ordnungsleiste), « Ausgabe und Rückgabe », les demandes, les listes et leurs filtres. Il ne suffit pas que le composant soit dans le code : il doit se VOIR et MARCHER à l'ouverture, sans clic de plus qu'avant.
+**À chercher en premier comme coupables** : les enveloppes ajoutées dans le JSX (`<Kurz>`, `Platz1223`, `SecFalte`, `GanzUnten`, `EinBlock`, `ImBlock`, `LageZuerst`, `ReicheTafel`), qui replient ou déplacent ce qui était ouvert, puis les `css:…_1219` à `_1223` et les feuilles `*Ruhig1224.css`, `*Ruhig1225.css`.
+
+## Précision de COORD, 09:40, après avoir monté les deux versions
+1. **Les cartes du Zwilling en bas de page (`css:neu_unten_1221`) sont un ordre du Chef** (21.12. : « doivent être en bas de page, pour que ça n'encombre pas ce qui était déjà là »). Elles restent en bas. Ce qui doit être en haut, entier et ouvert : **l'écran d'origine**.
+2. **La perte est plus vieille que le CSS** : les onglets ont été regroupés par paliers (`ui:entete_alle_1123`, `ui:zentrale_kopf_kompakt`, `ln:ordre_*` du 12.11., `ln:struktur_1203` du 03.12., les « Bereiche » du 03.11.). Un écran qui avait son onglet est devenu un sous-onglet, une puce ou un lien. **Deuxième référence : `b75e55d61fa` (02.11.2026), quand chaque écran avait son onglet.**
+3. À rendre pour chaque module : la liste des onglets du 02.11., du 17.12. et d'aujourd'hui ; chaque écran du 02.11. redevient visible comme onglet sous la bande (la bande du haut ne change pas), avec son nom et son nombre. Rien de neuf ne part.
+4. Material : « Ausgabe · Rückgabe » est devenu la puce « Material ausgeben & zurücknehmen » ; elle redevient un onglet, avec le choix de la semaine, de la Baustelle et de l'état. « Verlauf », « Bestand & Radar », « Lager-Abgleich », « QR-Verfolgung », « Lage & Analyse », « Material-Lage mit Verbrauch » : visibles sans chercher.
+5. Changer la semaine en haut doit changer le contenu de CHAQUE onglet. Le jouer : semaine d'avant, d'après, retour.
+
+## INVENTAIRE de COORD, 09:45 : 73 pages du bureau, 17.12. contre la production, chaque page déroulée jusqu'en bas
+**Cause 2, la plus visible : les NOMS.** Le 25.12. à 02:32 (`klareWorte1225.js`, CSS-BUERO, d'après le mot « trop vague ») environ 200 boutons et onglets ont changé de nom : « Was wäre wenn? » → « Auswirkungen prüfen », « Woche (bearbeiten) » → « Materialplan der Woche », « Ausgabe · Rückgabe » → « Material ausgeben & zurücknehmen », « Dossiers » → « Akten », « Zu tun » → « Offene Nachweise ». **Repris dans le 47 : les noms d'avant reviennent partout.** Wily comprend les deux. Aucune fenêtre ne renomme plus un bouton ou un onglet sans un mot exact du Chef.
+**Cause 3 : une règle de CSS** cachait la tête des tableaux vides (PSA, Schulungen, Medizinisch). Retirée dans le 47.
+**Cause 4 : « Zwilling-Steuerung »** (11 onglets : Glieder, Szenarien, Vergleich, Selbstständigkeit, Übersicht, Dossier, Schwellen, Planspiel …) n'a plus d'onglet. JUMEAU-1 : montrer où est chacun dans la ville, sinon le remettre.
+**À relire par la fenêtre du module** (reste après avoir enlevé les noms changés ; un titre peut encore n'être qu'un autre mot) :
+```
+lage: ['Alle in Ordnung', 'Danach nach freigegebenen Stunden', 'Deine Schritte nach Profil', '5. Nachgewiesen: nicht gemessen', '7. Bilanz: nicht gemessen', 'Ersatz einplanen', 'Planspiel · Ausnahmen', 'Abläufe zeigen', 'Abwesenheit ungeklärt 1']
+assistent (non déroulée): ['FREI 14', 'ABWESENDE 4', 'ZU BEACHTEN', 'Antwort vorlesen', 'Gemeint : wer', 'Zeit : 25.12.2026', 'Alle zeigen (+2)', 'Warum?', 'Zur Quelle', 'Wochenplan öffnen', 'Wer kann am 2. Oktober von 22 bis 6 Uhr in Musterstadt die S', 'Bereite den LN der KW 40 für Musterbahn vor', 'Was fehlt für meine Schicht?', 'Welche Abweichungen sind offen?', 'Wer arbeitet am 2. Oktober?', 'Vergleiche Oktober mit September', 'Was wäre wenn Adel Muster ausfällt?', 'Gibt es Auffälligkeiten?', 'Frage an Josan']
+entscheidungen: ['nicht gemessen 0']
+gfcockpit: ['STEUERUNG — 🎯 Koordination · 🟡 beobachten', '5. Nachgewiesen: nicht gemessen', '7. Bilanz: nicht gemessen', 'Ersatz einplanen', 'Planspiel · Ausnahmen', 'Aufgaben ansehen', 'Ziele ansehen', 'Berichte lesen', 'Entscheidungen']
+berichte (non déroulée): ['Zu „Digitaler Zwilling“']
+todosall: ['Lage öffnen']
+ueberwachung: ['Zuerst kontrollieren: Probeheim Strecke']
+tagesberichte_team (non déroulée): ['Digitaler Zwilling', 'Urlaub', 'Krank']
+mein_zwilling (non déroulée): ['Deine Schritte nach Profil', 'Heute keine eigenen Schritte oder Aufträge offen', 'Signale 6', 'Verteilung nach Katalog', 'Auch in deiner Liste', 'Mein Zwilling', 'Planspiel', 'Abläufe zeigen', 'Verteilung öffnen', 'Regler öffnen', 'Alles finden', 'Kleiner', 'Größer', 'Ganze Stadt', 'Vollbild', 'Schließen', 'Rundgang', 'Der Kreislauf', 'ZEICHEN', 'Was läuft?', 'Mein Platz', 'Was wäre, wenn?', 'Einstellen']
+zwilling_regler: ['Jede beauftragte Stunde bis zur Bilanz bringen.', 'Ist gegen Soll, Glied für Glied', 'Schritte in ihrer Frist — die größte Lücke zuerst', 'Glieder', 'Szenarien', 'Vergleich', 'Selbstständigkeit', 'Übersicht', 'Dossier', 'Schwellen', 'Planspiel', '2 Geplant Einsatzleitung 98,2 % Soll 100 % 795 von 810 Std. ', '3 Bestätigt Einsatzleitung 93,5 % Soll 98 % 757,5 von 810 St', '4 Durchgeführt Einsatzleitung 88 % Soll 97 % 712,5 von 810 S', '5 Nachgewiesen LN-Management noch nicht erfasst Soll 90 % — ', '6 Freigegeben Lohnbuchhaltung 75,9 % Soll 95 % 615 von 810 S', '7 Bilanz Projektmanager nicht gemessen Soll 95 % — kein Verg', 'Leistungsnachweis: Anforderung bis Eingang 1 Schritt · 1 zu ', 'Austritt eines Mitarbeiters 3 Schritte · 2 zu spät · letzte ', 'Ablauf eines Nachweises: Erneuerung 2 Schritte · 1 zu spät ·', 'Neuer Auftrag: vom Angebot bis zum Baustellenstart (Ergänzun', 'Krankmeldung oder Absage: Ersatz und Folgen (Ergänzung zur K', 'Material- und PSA-Bestellung 1 Schritt · 0 zu spät · letzte ', 'Problem in der Unterkunft (Meldung eines Mitarbeiters) 1 Sch', '46 Abläufe ohne Schritte in den letzten 4 Wochen Altfall: Kl', 'Alle gemessenen Glieder halten ihr Soll.']
+cockpit: ['ablehnen']
+plan: ['Zuerst: Rechnung fehlt', 'Details', 'Frage an Josan', 'Rechnung fehlt Musterstadt Gbf +15 ›']
+bilanz: ['NETTO H', '04 AUTO · KRAFTSTOFF Berechne …']
+postfach: ['9 erwartete LN sind überfällig — jetzt nachfassen', 'Alle zeigen (13)']
+notation (non déroulée): ['STELLUNGNAHMEN (0 offen) ＋ Erfassen']
+fuel: ['Betrag €']
+unbest: ['1 Schicht hält voraussichtlich nicht', 'Zuerst: Schicht nicht bestätigt', 'Risiko mittel Warum?', 'Risiko hoch Warum?', 'Schicht nicht bestätigt +2 ›']
+antr: ['Zuerst: Schichttausch wartet auf Entscheidung', 'VORSCHAU 1 Profil betroffen Wirkung ansehen']
+abwesenheiten: ['Zuerst: Abwesenheit ungeklärt', 'Abwesenheit ungeklärt +2 ›']
+lohnauto: ['PRÜFASSISTENT · 2026-12 ⚠ 129 schwere Punkte offen', 'FUHRPARK-ABZÜGE (0)']
+lohn (non déroulée): ['Mitarbeiter suchen …']
+lohnmonat: ['Zuerst: Monat lässt sich so nicht abschließen', 'Monat lässt sich so nicht abschließen 2026-12 +1 ›']
+projekte: ['Zuerst: LV-Budget fast ausgeschöpft — Nachtrag prüfen', 'LV-Budget fast ausgeschöpft — Nachtrag prüfen Projekt Übung ']
+ln: ['LN fehlt Beispielhausen Bf +11 ›']
+monat: ['NETTO H', 'IST H', 'FN FUNKTIONEN', 'BST TOP BAUSTELLEN']
+finanzen: ['ERLÖS JE BAUSTELLE · DEZEMBER 2026', '⬇ EINNAHMEN', 'Jetzt berechnen', 'Einnahmen je Woche', 'EINNAHMEN', 'SELBST €/H → ZIEL']
+qmcockpit: ['Zuerst kontrollieren: Probeheim Strecke', 'Ein Prüfer würde hier etwas finden +1 ›']
+abweichungen (non déroulée): ['Zuerst: Neue Abweichung — bewerten', 'Neue Abweichung — bewerten Absperrung unvollständig (Übung) ']
+dokumente: ['LÄUFT DEMNÄCHST AB (3)', 'Zuerst: Pflicht nicht gedeckt vor dem Einsatz', 'Pflicht nicht gedeckt vor dem Einsatz Probeheim Strecke +59 ']
+schulungen: ['THEMA', 'ZEITRAUM (VON – BIS)', 'STATUS', 'BEZAHLT']
+psakleidung: ['GRÖSSE', 'MENGE', 'LIEFERANT', 'DATUM', 'BETRAG', 'STATUS']
+medizinisch: ['ZEITPUNKT', 'ZUGRIFF DURCH']
+material: ['Zuerst: Bestand unter Mindestmenge — nachbestellen', 'Nachbestellen · Rottenwarngerät (Übung) +5 ›']
+fzzuord: ['FÜHRERSCHEIN-DATENBANK (6/24)', 'Zuerst: Fahrzeug benötigt', 'Fahrzeug benötigt Beispielhausen Bf +3 ›']
+fzprotokoll (non déroulée): ['STEUERUNG — 🚐 Fuhrpark · 🟡 beobachten', 'Aufgaben ansehen', 'Ziele ansehen', 'Berichte lesen', 'Entscheidungen']
+fzpostfach (non déroulée): ['STEUERUNG — 🚐 Fuhrpark · 🟡 beobachten', 'Aufgaben ansehen', 'Ziele ansehen', 'Berichte lesen', 'Entscheidungen']
+fzfuehrerschein (non déroulée): ['FÜHRERSCHEIN-DATENBANK (6/24)', 'STEUERUNG — 🚐 Fuhrpark · 🟡 beobachten', 'Aufgaben ansehen', 'Ziele ansehen', 'Berichte lesen', 'Entscheidungen']
+fzadac (non déroulée): ['STEUERUNG — 🚐 Fuhrpark · 🟡 beobachten', 'Aufgaben ansehen', 'Ziele ansehen', 'Berichte lesen', 'Entscheidungen']
+fzwartung (non déroulée): ['STEUERUNG — 🚐 Fuhrpark · 🟡 beobachten', 'Aufgaben ansehen', 'Ziele ansehen', 'Berichte lesen', 'Entscheidungen', 'TÜV eines Fahrzeugs läuft ab XX-UE 101 +2 ›']
+fzkosten (non déroulée): ['Kosten je Fahrzeug: 0 € gemessen, 0 € vorhergesagt', 'STEUERUNG — 🚐 Fuhrpark · 🟡 beobachten', 'Aufgaben ansehen', 'Ziele ansehen', 'Berichte lesen', 'Entscheidungen']
+speicher: ['SPEICHER-ÜBERSICHT Größen messen', '🗑 Alle empfangenen Uploads löschen', '↻ App-Cache leeren & neu laden']
+stamm: ['Zuerst: Vertretung ohne Recht für den Ablauf-Schritt']
+```
+
+## Pourquoi les relevés d'avant n'ont rien vu
+Ils comparent avec le 22.12. Or les habillages `css:v2_…_1219` à `_1222`, `css:neu_unten_1221`, `css:v2_quellen_unten_1221`, `css:v2_lage_…_1221` étaient DÉJÀ allumés ce jour-là. La référence était donc peut-être déjà abîmée. Et les relevés comptent des textes et des boutons, pas ce que l'œil voit.
+
+## À faire, chacun ses modules
+1. **Référence = la production d'AVANT le premier habillage** (le dernier état avant le 19.12., clés de ce jour-là ; `etude-v2/PROD-STAND-1218.md`), pas le 22.12.
+2. Monter les deux, mêmes données inventées, CHAQUE onglet et sous-onglet, 1440 et 390, tous les replis fermés comme à l'ouverture. **Regarder les images à l'œil**, côte à côte.
+3. Relever aussi par mesure : élément avec du texte mais `display:none`, `visibility:hidden`, hauteur 0, coupé par `overflow`, couvert par un autre, hors de la page, replié alors qu'il était ouvert, repoussé en bas de page alors qu'il était en haut.
+4. Tout ce qui a disparu, est cassé, coupé ou replié sans un ordre écrit du Chef : **le remettre à l'écran, à sa place d'avant**. Un habillage qui casse perd : on corrige la règle, ou on dit la clé à éteindre.
+5. Rendre ici (tableau dessous) : module · onglet · ce qui manquait · la cause exacte (fichier:ligne ou clé, date, sur quel ordre) · corrigé par · image avant et après. Un petit sha par module, tout de suite, sans attendre les autres.
+
+| Fenêtre | Modules |
+|---|---|
+| A4 | Material (tous les onglets, QR compris) · Fuhrpark · Unterkunft · Fahrgemeinschaft |
+| FONCTIONS-2 | Kraftstoff (tous les onglets) · Dokumente · Verwaltung · Kunden · Einstellungen |
+| LOTS-RESTES | Leistungsnachweise (tous les onglets, Postfach, Versand) |
+| FONCTIONS-1 | Lage · Wochenplan · Koordination · Durchführung · Projekte · Projektierung · Team |
+| CSS-BUERO | Lohn · Abwesenheiten · Urlaub · Anträge · Personal · Stunden |
+| Z2 | Finanzen · Kosten · Wirtschaft · Rentabilität · Statistik · Cockpit |
+| Z1 | Stammdaten · QM · Audit · Tagesberichte · Arbeitsunfall |
+| ZWILLING-SMART-2 | Bestätigungen (n'était chez personne) |
+| MA-TELEFON | toute l'app du Mitarbeiter et du Sakra |
+| SMART-2 | Bestätigungen |
+| JUMEAU-2 | Kommunikation : Postfach, Showroom, Aufgaben, Chat |
+| Z3 | l'outil du point 3 dans `alle-schirme.mjs`, pour qu'aucune pose ne puisse plus cacher un écran sans que l'essai soit rouge |
+
+## Rendus
+| Module | Onglet | Ce qui manquait | Cause, depuis quand, sur quel ordre | Corrigé par | Images |
+|---|---|---|---|---|---|
+| Material (A4) | Lager & Bestand · Bestand & Radar, 1440 | L'inventaire n'avait plus son cadre : 28 articles à la suite, « Nachbestell-Radar » et « Rückgabe-Radar » 2 400 px plus bas | `src/modules/smart/schirm1225.css`, règle ② (max-height:none, CSS-BUERO, 25.12.) | 877b0a66590 : la règle ne vise plus Material ; la page fait 3 010 px, comme avant (3 033) | bilder-revenir-1225/material-bestand-1440.jpg |
+| Material (A4) | Bestand & Radar, 1440 | ✎ et 🗑 de chaque article coupés à droite | `(Standardwert)` à côté du prix élargit le tableau | 877b0a66590, `src/modules/material/wieder1225.css` | la même |
+| Material (A4) | Material-QR · Vorschläge, 390 | « Rückgabe-Prozess öffnen » et « Ablehnen » cachés dans une boîte de 62 % de l'écran | `src/styles/listenBox1224.js` (24.12., ordre des longues listes) | 877b0a66590 : jusqu'à dix Vorschläge, liste entière ; au-delà, une boîte où une carte tient avec ses gestes | bilder-revenir-1225/material-vorschlaege-390.jpg |
+| Material (A4) | Verlauf, 390 | Le choix Tag · Woche · Monat · Jahr · Alle était coupé (déjà le 17.12.) | la barre d'outils à deux colonnes | 877b0a66590 : sa propre ligne, les cinq mots se voient | bilder-revenir-1225/material-verlauf-390.jpg |
+| Material (A4) | Kalenderwoche, 1440 et 390 | Rien : essayé par des appuis, en tête de page et dans « Material ausgeben & zurücknehmen », la semaine ET le contenu changent | `scripts/josan-handeln-1223/kw-wechsel.mjs` | — | — |
+| Fuhrpark (A4) | Auto ↔ Mitarbeiter · Fahrzeugliste · Protokolle · Führerscheine · Fahrten, 1440 | Les listes n'avaient plus leur cadre ; la suite de la page descendait jusqu'à 2 000 px plus bas | `schirm1225.css` règle ② (CSS-BUERO, 25.12.) | 0fa9291d5dd ; Auto ↔ Mitarbeiter 7 147 → 4 907 px (4 961 avant) | bilder-revenir-1225/fuhrpark-zuordnung-1440.jpg |
+| Fuhrpark (A4) | Auto ↔ Mitarbeiter · Fahrzeugliste · Protokolle · Postfach, 390 | Les gestes des fiches cachés dans une boîte de 62 % | `listenBox1224.js` (24.12., ordre des longues listes) | 0fa9291d5dd, `src/modules/fuhrpark/wiederTelefon1225.css` : entières jusqu'à dix fiches, au-delà une boîte où une fiche tient | bilder-revenir-1225/fuhrpark-liste-390.jpg |
+| Unterkunft (A4) | Entscheidung, 1440 | La liste sans cadre : 3 289 → 5 399 px | `schirm1225.css`, règle .uke-liste | 0fa9291d5dd : 3 088 px | bilder-revenir-1225/unterkunft-1440.jpg |
+| Unterkunft (A4) | Baustellen-Adressen et Entscheidung, 390 | Champs et gestes cachés dans la petite boîte | `listenBox1224.js` | 0fa9291d5dd | bilder-revenir-1225/unterkunft-adressen-390.jpg |
+| Fahrgemeinschaft (A4) | Fahrten et Nicht optimiert, 390 | Fiches enfermées dans la petite boîte | `listenBox1224.js` | 0fa9291d5dd ; au bureau rien ne manquait | bilder-revenir-1225/fahrgemeinschaft-1440.jpg |
+| Fuhrpark · Unterkunft · Fahrgemeinschaft (A4) | Semaine, jour, période, 1440 et 390 | Rien : ◀ ▶ (Unterkunft · Woche), Tag · Woche · Monat · Alle (Fahrten) et le jour (Fahrgemeinschaft) essayés par des appuis, le contenu change | `scripts/josan-handeln-1223/zeit-wechsel.mjs` | — | — |
+
+Gardé (A4) : le bloc Zwilling de ces quatre modules reste sous le travail, sur ordre écrit du Chef du 21.12. (« … doivent être en bas de page », clé `css:neu_unten_1221`). « Steuerung » (Fuhrpark) est là ; elle se remplit quand on descend jusqu'à elle, un relevé qui ne descend pas la croit absente.

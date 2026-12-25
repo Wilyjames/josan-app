@@ -237,3 +237,39 @@ Mots peu sûrs soulignés, à toucher pour corriger. Ensuite : la dictée du Cha
 | Dans l'app, Mitarbeiter (8 messages) | — | 8 / 8 |
 
 Les trois points de COORD (« Meinst du …? », Tagesbericht, Chat) sont livrés.
+
+## La voix dans la ville, et les 15 profils (25.12., clé `zwilling:stadt_stimme_1225`, livrée éteinte)
+
+Wily dans la ville : on parle, le texte arrive, la réponse s'écrit et se dit. Panneau, recherche, fenêtre de Wily ; bureau 1440 et téléphone 390. Voix fabriquées, pas encore une vraie voix ni un vrai téléphone. Le son lui-même n'est pas prouvé, seulement l'état « spricht ».
+
+Chaque profil : ses cas, une réponse à sa question, un bouton sur son premier cas. Joué à 1440 et à 390, société inventée.
+
+| Profil | Ses cas | Sa réponse | Bouton du premier cas |
+|---|---|---|---|
+| Administrator, Geschäftsführung | oui | oui | 10-mal ein freies Fahrzeug zuteilen |
+| Einsatzleitung | oui | oui | seulement « In meine Aufgaben » (trou 1) |
+| Teamleiter | oui | oui | An 2 Aufgaben erinnern |
+| Statistiker | cas d'un autre (trou 2) | oui | Aufgabe an das LN-Management |
+| Kraftstoff | oui | oui | 2 Tankanfragen freigeben |
+| Fuhrpark | oui, mais pas « du bist dran » (trou 3) | oui | 10-mal ein freies Fahrzeug zuteilen |
+| Verwaltung | oui | oui | 2 Personen den neuen Nachweis anfordern |
+| Lohn | réparé | oui | Stundensatz eintragen |
+| Material | d'abord le cas du Fuhrpark (trou 3) | oui | Aufgabe an den Fuhrpark |
+| LN-Management | oui | oui | 2 Personen jetzt erinnern |
+| Projektmanager | oui | oui | 8 Nachträge erfassen |
+| Unterkunft | cas d'un autre (trou 2) | oui | Jetzt erinnern |
+| Fahrgemeinschaft | cas d'un autre (trou 2) | oui | Aufgabe an den Fuhrpark |
+| QM | réparé | oui | Mit dem Dringendsten anfangen (ouvre) |
+
+Ce tableau vaut pour la ville sans le panneau. Avec le train 47, la liste de SMART-1 arrive et le panneau s'ouvre. Le panneau, joué avec les 15 profils :
+
+- Wily nomme maintenant le même premier cas que Smart, avec son bouton (avant : un autre cas).
+- Un cas sans bouton prend celui de la ville quand c'est le même cas (Teamleiter : « An 2 Aufgaben erinnern »).
+- 390 : les 15 profils joués. 1440 : les 15 vus avant ce dernier changement.
+
+Trous qui restent :
+1. **Lohn** : ni Smart ni Wily à l'ouverture, son tableau de paie prend la place. La liste de Smart dit « Bei dir selbst ist nichts offen » alors que 165 Schichten n'ont pas de Stundensatz.
+2. **Einsatzleitung** : une Schicht déjà commencée ne propose personne, seulement « In meine Aufgaben ». `zwillingFolgen/ersatzLoesen.js`, `kommendeSchichten`.
+3. **Cas sans bouton** : Einsatzleitung « Fehlende oder ablaufende Nachweise: 37 » ; Unterkunft « Probleme in der Unterkunft bearbeiten » ; Statistiker « Eine Rechnung ist nicht bezahlt » ; Material, les deux cas repris du Fuhrpark ; Projektmanager « Stunden ohne LV-Position ».
+4. **Fahrgemeinschaft** : Smart dit « nichts mehr zu tun », son tableau compte des autos qui manquent.
+5. **QM** : Smart compte 1, son tableau 6 pour la sécurité.
