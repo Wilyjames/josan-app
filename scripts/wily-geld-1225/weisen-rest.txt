@@ -63,7 +63,7 @@ Häng den Rücklauf LN-1001 an den Leistungsnachweis || LN-1001
 rückläufer ln-1001 passt || LN-1001
 Unterschrift BÜW vorhanden
 Der Rücklauf aus der Mail ist okay
-== ln_rueck_weg | chefin | Verwirf den Rücklauf
+== ln_rueck_weg | chefin | den Rücklauf
 Verwirf den Rücklauf
 Verwirf den Rücklauf LN-1001 || Rücklauf LN-1001
 rücklauf verwerfen
