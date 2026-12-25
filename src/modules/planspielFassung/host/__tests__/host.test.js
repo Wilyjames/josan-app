@@ -166,6 +166,13 @@ describe('bühne', () => {
     }
     try { expect(await lauf({ 'zwilling:zeitfilm_1225': 'an' })).toEqual([true, true]); expect(await lauf({})).toEqual([undefined, undefined]); expect(await lauf({ 'zwilling:zeitfilm_1225': 'aus' })).toEqual([undefined, undefined]) } finally { schalterLeserSetzen(null) }
   })
+  it('zwilling:team_1225: nur « an » gibt der Seite team1225 ; sonst fehlt es ganz, auch wenn die letzte Lesung es noch trug', async () => {
+    const lauf = async (karte) => {
+      schalterLeserSetzen(() => karte); sitzungVergessen(); const W = welt({ letzte: { ...L, d3: JSON.stringify({ ...JSON.parse(L.d3), team1225: true }) } }); await W.B.los(); W.von('bereit'); const alt = W.art('stand').at(-1); W.pass(voll(), 50000)
+      const neu = W.art('stand').at(-1); expect(neu).not.toBe(alt); W.B.stop(); return [alt, neu].map((m) => JSON.parse(m.d3).team1225)
+    }
+    try { expect(await lauf({ 'zwilling:team_1225': 'an' })).toEqual([true, true]); expect(await lauf({})).toEqual([undefined, undefined]); expect(await lauf({ 'zwilling:team_1225': 'aus' })).toEqual([undefined, undefined]) } finally { schalterLeserSetzen(null) }
+  })
   it('wer was darf, reist mit den Daten: schon in der Stadt von vorher, und immer nach dem Stand von jetzt', async () => {
     let R = { lesen: true, simulieren: true }; const W = welt({ letzte: L, rechte: () => R }), r = () => JSON.parse(W.art('stand').at(-1).d3).planspielRechte; await W.B.los(); W.von('bereit'); expect(r()).toEqual(R); R = { lesen: true, simulieren: false }; W.pass(voll(), 50000); expect(r()).toEqual(R); W.B.stop()
     const O = welt({ letzte: L }); await O.B.los(); O.von('bereit'); expect(JSON.parse(O.art('stand').at(-1).d3)).not.toHaveProperty('planspielRechte'); O.B.stop()

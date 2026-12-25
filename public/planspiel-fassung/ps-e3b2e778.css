@@ -4345,5 +4345,13 @@ html.ruhe #rahmen.dostel #ruheSuche{display:none}
 .wwahl{margin:8px 0}
 /* Wilys Menü hängt rechts oben an seinem Knopf: Es bleibt schmal, auch wenn der lösende Knopf darin steht. Mit 760 lief es rechts aus dem Bild (FONCTIONS-2, 25.12.2026) */
 @media(min-width:951px){#fenster.menue:has(.loes[data-loes]:not([hidden])){width:440px}}
+/* Team in der Stadt (team-stadt.js, Schalter zwilling:team_1225): der Knopf im Gebäude, am Problem und am Brief */
+#innenKopf .split:nth-child(2):has(.knopf-team){flex-wrap:nowrap}#innenKopf .split:nth-child(2) h2{min-width:0}
+#innenKopf .knopf-team{margin-left:auto;flex:none}#innenKopf .knopf-team+.knopf{flex:none}
+.team-ding{display:flex;align-items:center;gap:10px;min-height:44px;margin:var(--a2,8px) 0;padding:0 12px 0 0;border:0;background:none;color:var(--txt2);font:inherit;font-size:14px;font-weight:500;cursor:pointer}.team-ding:hover{color:var(--txt)}.team-ding .ico{width:18px;height:18px}
+#filmk .fk-auf.fk-team{display:inline-flex;align-items:center;gap:8px;margin-right:8px;vertical-align:top}#filmk .fk-team+.fk-auf{background:none;color:var(--txt);box-shadow:inset 0 0 0 1px var(--haar)}.fk-team .ico{width:18px;height:18px}
+@media(max-width:950px){#rahmen #innenKopf .split:nth-child(2):has(.knopf-team){display:flex;gap:0}#rahmen #innenKopf .knopf-team{margin-left:0}}
+/* Am Telefon steht die Karte des Films oben auf der Karte der Stadt: Unten läge sie unter dem Blatt, und ihre Knöpfe wären nicht zu treffen */
+@media(max-width:950px){#filmk{top:calc(var(--ob,0px) + 12px);bottom:auto;left:12px;width:calc(100% - 24px);max-height:min(330px,46%)}}
 
 #zurApp{display:inline-flex;align-items:center;gap:7px;color:inherit;text-decoration:none;border-radius:8px;padding:4px 6px;margin:-4px -6px}#zurApp span{font-size:22px;line-height:1;color:#ffe1a0;opacity:.8}#zurApp:hover span,#zurApp:focus-visible span{opacity:1}#zurApp:focus-visible{outline:2px solid #83baff;outline-offset:2px}
