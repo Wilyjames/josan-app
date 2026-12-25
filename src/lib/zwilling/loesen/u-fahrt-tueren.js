@@ -45,10 +45,10 @@ export const TUEREN = {
   faVorschlagKann: geht((id, W) => L(W.vorschlaege).some((v) => v.id === nr(id))), faProblemKann: async ({ dinge }) => { const P = await FA_HAUS.probleme(); return P && L(dinge).filter((id) => P.some((p) => p.id === problemNr(id) && p.status === "offen")); },
   faAutoWahl: async ({ dinge }, wer) => { const W = await FA_HAUS.welt(), a = W && (await autosFuer(L(dinge)[0], W, wer)); return L(a && a.liste).map((f) => [f.id, kz(f), f.tuevBis ? `TÜV bis ${anzeigeTag(txt(f.tuevBis).slice(0, 10))}` : ""]); },
   async faAuto({ dinge, eingabe }, wer) {
-    const W = await FA_HAUS.welt(); if (!W) return nichts(L(dinge), UNGELESEN); const T = await FA_HAUS.tueren(); let auto = null;
+    const W = await FA_HAUS.welt(); if (!W) return nichts(L(dinge), UNGELESEN); const T = await FA_HAUS.tueren(); let auto = null, gesperrt = "";
     return lauf(dinge, wer, async (id) => { const a = await autosFuer(id, W, wer); if (!a.fahrt) throw new Error(WEG); auto = a.liste.find((f) => f.id === txt(eingabe)); if (!auto) throw new Error("Dieses Fahrzeug ist an dem Tag nicht frei."); const args = { id: a.fahrt.id, fahrzeugId: auto.id, kennzeichen: txt(auto.kennzeichen), vorher: { fahrzeugId: a.fahrt.fahrzeugId || null, kennzeichen: a.fahrt.kennzeichen || null } }, r = beide(await T.fahrtWagenSetzen({ ...args, ...wer3(wer) }));
-      const alt = L(W.fuhr.fahrzeuge).find((f) => f.id === a.fahrt.fahrzeugId), { fahrzeugNutzungssperre } = await import("../../../modules/fuhrpark/logic.js"); return alt && fahrzeugNutzungssperre(alt, new Date(`${a.fahrt.datum}T12:00:00`)) ? null : { art: "tuer", porte: "fahrtWagenSetzenZurueck", args: { ...args, ergebnis: r } }; },   // ein Auto, das nicht fahren darf, kommt nicht zurück
-    () => `Die Fahrt läuft jetzt mit ${kz(auto)}`);
+      const alt = L(W.fuhr.fahrzeuge).find((f) => f.id === a.fahrt.fahrzeugId), { fahrzeugNutzungssperre } = await import("../../../modules/fuhrpark/logic.js"); if (alt && fahrzeugNutzungssperre(alt, new Date(`${a.fahrt.datum}T12:00:00`))) { gesperrt = kz(alt); return null; } return { art: "tuer", porte: "fahrtWagenSetzenZurueck", args: { ...args, ergebnis: r } }; },   // ein Auto, das nicht fahren darf, kommt nicht zurück
+    () => `Die Fahrt läuft jetzt mit ${kz(auto)}`, () => (gesperrt ? { hinweis: `${gesperrt} darf an dem Tag nicht fahren und kommt deshalb nicht zurück.` } : {}));
   },
   async faFahrzeugGeben({ dinge, eingabe }, wer) {
     const W = await FA_HAUS.welt(); if (!W) return nichts(L(dinge), UNGELESEN); const R = await FA_HAUS.fuhrpark(); let auto = null, name = "", tage = "";
