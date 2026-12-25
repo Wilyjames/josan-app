@@ -16,11 +16,14 @@ const LOESEN = (() => {
     let i = q.i[d]; if (i == null) { if (!STAU.von(d) || !o.n) return []; i = 'zeile:' + klar(o.n, 200); }   /* die App führt diese Zeile nicht einzeln: Als Aufgabe lässt sie sich trotzdem weitergeben, mit ihrem Titel */ const leute = L(q.p && q.p[d]), namen = STAU.namen(d); return (Array.isArray(i) ? i : [i]).map(id => ({ id, name: klar(o.n, 200), ...(leute.length ? { leute } : {}), ...(namen.length ? { namen: namen.map(x => klar(x, 200)) } : {}), ...(q.a && (q.a[id] || q.a[d]) ? { auch: q.a[id] || q.a[d] } : {}), ...(q.t && q.t[d] ? { tag: q.t[d] } : {}), ...(o.v ? { dran: klar(o.v, 300) } : {}), ...(o.g ? { grund: klar(o.g, 300) } : {}) })); }
   const senden = (art, m, ziel) => { const nr = 'l' + Date.now().toString(36) + (++NR); RUF.set(nr, ziel); parent.postMessage({ kanal: KANAL, v: 1, art, nr, ...m }, location.origin); return nr; };
   const schluessel = (u, l) => { let h = 7; for (const x of l) h = (h * 31 + x) >>> 0; return `${u}-${l.length}-${h.toString(36)}`; };
+  /* Neue Daten kommen in einem neuen Rahmen an (A4, 25.12.2026): Das Ergebnis des letzten Drucks und sein „Rückgängig“ gehen mit, solange eine der Sachen noch dasteht. */
+  let MIT = []; const mitgebracht = (u, D) => { const da = new Set(D.map(x => x.id)), q = MIT.find(x => x.u === u && Date.now() - x.fertig.um < 120000 && x.ids.some(i => da.has(i))); return q ? q.fertig : null; };
+  const raus = () => [...Z.values()].filter(z => z.fertig && (z.fertig.ok || z.fertig.zurueckgenommen) && Date.now() - z.fertig.um < 120000).map(z => ({ u: z.u, ids: z.dinge.map(x => x.id), fertig: z.fertig })), ruht = () => !SCHRITT && ![...Z.values()].some(z => z.laeuft);
   function zoneVon(u, l, fall) {
     const k = schluessel(u, l) + (fall ? '-' + String(fall.id).replace(/[^a-z0-9]/gi, '') : ''); let z = Z.get(k); if (z && z.q === quelle()) return z;
     const D = l.flatMap(dinge), alt = z; if (!D.length && fall) D.push({ id: 'fall:' + fall.id, name: klar(fall.f.ti, 200) }); if (!D.length) return null;
-    z = { k, u, l, q: quelle(), dinge: D, von: new Map(l.map(d => [d, dinge(d).map(x => x.id)])), knoepfe: null, zeilen: {}, schon: {}, fertig: alt && alt.fertig && Date.now() - alt.fertig.um < 120000 ? alt.fertig : null,   /* neue Daten: Das Ergebnis bleibt noch zwei Minuten stehen */
-      laeuft: alt ? alt.laeuft : '' }; Z.set(k, z); if (Z.size > 40) Z.delete(Z.keys().next().value);
+    z = { k, u, l, q: quelle(), dinge: D, von: new Map(l.map(d => [d, dinge(d).map(x => x.id)])), knoepfe: null, zeilen: {}, schon: {}, fertig: alt && alt.fertig && Date.now() - alt.fertig.um < 120000 ? alt.fertig : mitgebracht(u, D),   /* neue Daten: Das Ergebnis bleibt noch zwei Minuten stehen */
+      laeuft: alt ? alt.laeuft : '' }; if (z.fertig && z.fertig.einzeln) { const w = new Set(z.fertig.getan); z.rest = D.filter(x => !w.has(x.id)); } Z.set(k, z); if (Z.size > 40) Z.delete(Z.keys().next().value);
     senden('loesung-lesen', { ursache: u, dinge: D }, { z, art: 'lesen' }); return z;
   }
   /* ---------- Was man sieht ---------- */
@@ -83,6 +86,6 @@ const LOESEN = (() => {
     const rest = z.dinge.filter(x => !z.schon[x.id] || !heute(z.schon[x.id].am)); if (f.ok || f.zurueckgenommen) { z.rest = f.zurueckgenommen ? z.dinge : rest; if (z.rest.length && (r.einzeln || f.zurueckgenommen)) { if (!f.zurueckgenommen) z.knoepfe = null; senden('loesung-lesen', { ursache: z.u, dinge: z.rest }, { z, art: 'rest' }); } }
     malen(z); if (typeof PROT !== 'undefined' && (f.ok || f.zurueckgenommen)) PROT.neu({ art: f.zurueckgenommen ? 'zurueck' : 'ausfuehrung', titel: 'In der App: ' + rein(f.text), wer: 'du' });
   });
-  return { da, zone, zeile, dinge, sorte: so => { const q = quelle(); return (q && q.s && q.s[so]) || ''; }, zonen: Z };
+  return { da, zone, zeile, dinge, ruht, raus, nimm: l => { MIT = L(l); }, sorte: so => { const q = quelle(); return (q && q.s && q.s[so]) || ''; }, zonen: Z };
 })();
 window.LOESEN = LOESEN;

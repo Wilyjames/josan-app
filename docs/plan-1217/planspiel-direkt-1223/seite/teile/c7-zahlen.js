@@ -109,10 +109,15 @@ const ZAHLEN = (() => {
     let c = i >= 0 ? zelle(i, j) : null; if (!c || (soll && c.textContent.trim() !== soll)) c = tr.map((r, a) => zelle(a, j)).find(x => x && x.textContent.trim() === soll) || c; if (!c) return;
     c.classList.add('gemeint'); const h = $('fenster').querySelector('.breit'); if (h) h.insertAdjacentHTML('beforebegin', `<p class="gemeintT">${n}: <b>${c.textContent.trim()}${/\d$/.test(c.textContent.trim()) ? ' Std.' : ''}</b>, in der Tabelle umrandet.</p>`); $('fenster').querySelector('.gemeintT').scrollIntoView({ block: 'center' });
   }
-  ACT.zahl = (n, v, w, s) => { const t = s.split(':'); return auf[t[1]] ? auf[t[1]](t[2], t[3]) : undefined; };
+  ACT.zahl = (n, v, w, s) => { const t = s.split(':'), vor = Z, o = auf[t[1]] ? auf[t[1]](t[2], t[3]) : undefined; if (Z && Z !== vor) Z.ruf = t.slice(1); return o; };
+  /* Neue Daten kommen auch bei offener Liste an (A4, 25.12.2026 ; „die Zahl sinkt, sobald ein Beleg da ist“): Die alte Seite sagt, welche Liste offen war, die neue öffnet dieselbe wieder an derselben Stelle.
+     Gibt es nichts mehr aufzuzählen, bleibt das Fenster zu. → der Satz dafür, sonst '' */
+  const zuletzt = () => (Z && Z.ruf && $('fenster').open && $('fenster').querySelector('.zsatz') ? { ruf: Z.ruf, uh: Z.uh, uo: Z.uo, s: Z.s, y: $('fenster').scrollTop, t: String(Z.titel).replace(/<[^>]*>/g, '').replace(/: [\d.]+$/, '') } : null);
+  const wiederAuf = v => { const vor = Z; act('zahl:' + v.ruf.join(':')); if (Z === vor || !Z || !$('fenster').open || (Z.l && !Z.l.length)) { zuF(); return `${v.t}: Hier ist nichts mehr offen.`; }
+    if (Z.uh && v.uo !== undefined && v.uo !== Z.uo) { const r = Z.ruf; ursachen(Z.uh, Z.uk, v.uo); Z.ruf = r; } if (v.s) { Z.s = v.s; zeigen(); } $('fenster').scrollTop = v.y; return ''; };
   ACT.zahlS = n => { if (!Z) return; Z.s = Math.max(0, Z.s + n); zeigen(); const e = Z.baum && $('fenster').querySelector('.staur.auf'); if (e) e.scrollIntoView({ block: 'start' }); };
   /* eine Ursache auf oder zu: Die Zeile, die du antippst, bleibt genau dort, wo dein Finger ist */
-  ACT.zahlU = (n, v, w, s) => { if (!Z || !Z.uh) return; const k = s.slice(s.indexOf(':') + 1), f = $('fenster'), sel = `.staur[data-do="zahlU:${k}"]`, a = f.querySelector(sel), y = a ? a.getBoundingClientRect().top : 0, oben = f.scrollTop; ursachen(Z.uh, Z.uk, Z.uo === k ? '' : k); const e = f.querySelector(sel); f.scrollTop = oben; if (e) { f.scrollTop += e.getBoundingClientRect().top - y; e.focus({ preventScroll: true }); } };
+  ACT.zahlU = (n, v, w, s) => { if (!Z || !Z.uh) return; const k = s.slice(s.indexOf(':') + 1), f = $('fenster'), sel = `.staur[data-do="zahlU:${k}"]`, a = f.querySelector(sel), y = a ? a.getBoundingClientRect().top : 0, oben = f.scrollTop; { const r = Z.ruf; ursachen(Z.uh, Z.uk, Z.uo === k ? '' : k); Z.ruf = r; } const e = f.querySelector(sel); f.scrollTop = oben; if (e) { f.scrollTop += e.getBoundingClientRect().top - y; e.focus({ preventScroll: true }); } };
   ACT.zahlAlle = () => { if (!Z || !Z.alle) return; zuF(); return oeffnen(Z.alle); };
   ACT.zahlG = (n, v, w) => { zuF(); return oeffnen('g' + n, +w); };
   /* ---------- Der Fall selbst zeigt die ersten vier, die anderen auf Wunsch ---------- */
@@ -164,6 +169,6 @@ const ZAHLEN = (() => {
   };
   /* der Satz des Gebäudes ohne den gezählten Teil, der jetzt darunter steht (HAUS[h].zs) */
   const hausSatz = h => { const a = HAUS[h].a || '', z = HAUS[h].zs; return z && hausZeile(h) && a.startsWith(z) ? a.slice(z.length).trim() : a; };
-  return { ausFall, loesFall, anzahl, fallVon, kachel, zeigen, hausZeile, hausSatz, imHaus, sorten: SO, get offen() { return Z; } };
+  return { ausFall, loesFall, anzahl, fallVon, kachel, zeigen, hausZeile, hausSatz, imHaus, sorten: SO, zuletzt, wiederAuf, get offen() { return Z; } };
 })();
 window.ZAHLEN = ZAHLEN;
