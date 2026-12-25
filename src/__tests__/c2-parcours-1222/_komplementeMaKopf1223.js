@@ -5,10 +5,6 @@
 //  fois ; tout autre écart reste rouge. Lue par ma-karten-1222 et titel-normal-ma-1222.
 // ============================================================
 const PAARE = Object.freeze([
-  // 5799bb5b081 (25.12., Chef) : « Anträge » steht wieder im Menü des Kopfes, eine Zeile unter dem Profil
-  ['; import { zuAntraege } from "../../lib/navigation/zuAntraege.js";', ";"],
-  [`<button type="button" className="mx-row" data-anker="ma-kopf-antraege" onClick={() => { zu(); zuAntraege(); }}>
-        <span className="mx-ri" aria-hidden="true"><Ic n="doc" /></span><span className="mx-tx"><b>{tt("Anträge")}</b></span><Ic n="chev" /></button>`, ""],
   ["useEffect, useRef, useState } from", "useEffect, useState } from"],
   ['import { herkunftMerken, herkunftDurch, herkunftGeste, herkunftVergessen, herkunftZurueck } from "./standHerkunft.js"; ', ""],
   ['import { zwillingNeuAn } from "../zwillingNeu/kern/schalter.js"; ', ""],

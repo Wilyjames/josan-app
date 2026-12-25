@@ -433,6 +433,5 @@ export const ECHTZEIT_OHNE_LESER_PRAEFIX = [
   "foto:verlust:",
   "ln:sakra:",
   "plan:schreiben:",
-  "state:nachtraege:",
-  "state:unterkunft:"
+  "state:nachtraege:"
 ];

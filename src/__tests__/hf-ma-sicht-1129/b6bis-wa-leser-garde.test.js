@@ -197,7 +197,6 @@ export const LESER = {
   "scripts/ma-arbeit-1223/welt.mjs": [1, "ganz", "23.12. (MA-1) : banc, monde inventé : pose deux réponses dans la banque locale"],
   "scripts/ma-telefon-1223/welt-ma-gross.mjs": [1, "nom", "24.12. (MA-TELEFON) : banc, monde inventé : la clé dans une liste de noms, un an de données inventées dans la banque locale"],
   "scripts/planspiel-direkt-1223/gleich-zeit.mjs": [1, "filtre", "23.12. (h96c) : banc, monde inventé : recule des dates, parcourt toutes les clés et écarte ^[^_#]+#"],
-  "scripts/planspiel-direkt-1223/kette-ja-1225.mjs": [2, "filtre", "25.12. (ZWILLING-SMART-4, relu) : banc, monde inventé : parcourt toute la banque locale pour la comparer avant et après, puis écarte state:wa par son motif"],
   "scripts/srv2-schnell/messen17.mjs": [1, "nom", "23.12. (h96f) : banc de vitesse du serveur : la clé dans une liste de noms, seules les durées et l'égalité des réponses sont comparées"],
   "supabase/migrations/20261224018200_zwilling_zeiten_lesen_1225.sql": [3, "filtre", "Z1 25.12 : combien de temps jusqu'à la première réponse ; ne prend que les clés « <tag>_ » dont la valeur est une heure, une clé « # » (objet) n'y entre jamais ; rend des comptes, aucune clé"],
   "supabase/rollback/20261130180000_hf_b6bis_kv_tabellen_lesen_maid_inverse.sql": [1, "nennt", "inverse : la porte de 20261030130400, sans fusion — rendrait « casse » la lecture par tables (JAMAIS JOUÉ D'OFFICE)"],
