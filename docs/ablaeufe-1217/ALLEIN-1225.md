@@ -5,20 +5,20 @@ Alle Schlüssel gelten hier als an. Die Stufe stellt nur der Chef. Lexoffice geh
 
 | Gruppe | Abläufe |
 |---|---|
-| Läuft allein, wenn seine Stufe es sagt (4), mit Einspruchsfrist und Rückgängig | 32 |
-| Hat eine Tür, geht aber nur nach deinem Ja (3) oder bleibt ein Vorschlag | 45 |
+| Läuft allein, wenn seine Stufe es sagt (4), mit Einspruchsfrist und Rückgängig | 33 |
+| Hat eine Tür, geht aber nur nach deinem Ja (3) oder bleibt ein Vorschlag | 46 |
 | Folgt auf einen anderen Ablauf, braucht aber eine Angabe, die nur ein Mensch hat : ohne sie entsteht kein Auftrag (vernetzung:angaben_1225) | 17 |
 | Hat eine Tür und einen Anlass, wird aber von nichts ausgelöst | 14 |
 | Hat eine Tür ; was getan wird, wählt ein Mensch (Einstellung, Eingabe, Auswahl) : es gibt keinen Fund, der es sagen könnte | 69 |
 | Läuft schon von selbst (Server oder App), ohne Tür im Register | 48 |
-| Keine Tür : warum | 389 |
-| Der Zwilling könnte es, es fehlt noch etwas | 12 |
+| Keine Tür : warum | 390 |
+| Der Zwilling könnte es, es fehlt noch etwas | 9 |
 | Geschieht laut Katalog schon ohne Klick (Server oder offene App ; nicht einzeln nachgemessen), ohne Tür im Register | 37 |
 | Nur ein Mensch kann es, ohne Tür im Register | 42 |
 | Noch nicht angesehen | 0 |
 | Zusammen | 705 |
 
-## Läuft allein, wenn seine Stufe es sagt (4), mit Einspruchsfrist und Rückgängig (32)
+## Läuft allein, wenn seine Stufe es sagt (4), mit Einspruchsfrist und Rückgängig (33)
 
 | Ablauf | Was | Wodurch |
 |---|---|---|
@@ -43,6 +43,7 @@ Alle Schlüssel gelten hier als an. Die Stufe stellt nur der Chef. Lexoffice geh
 | D4.verwaltung.nachweisAblauf | Ablaufendes Dokument beim Mitarbeiter anfordern, Neues Dokument ohne Auffälligkeit als geprüft markieren | ein Fund |
 | D4.verwaltung.psaAusgabe | Bestand einer stornierten PSA-Ausgabe zurückbuchen | ein Fund |
 | D4.verwaltung.psaBestand | PSA unter Mindestbestand nachbestellen (Bestellung „offen“) | ein Fund |
+| D5.fahrgemeinschaft.neuZusammensetzen | Fahrgemeinschaft dem Plan anpassen: Fahrer, Mitfahrer oder beenden | ein Fund |
 | D5.fuhrpark.fahrzeugVorschlagUebernehmen | Freies Fahrzeug für die geplanten Tage zuteilen | ein Fund |
 | D5.ketten.erneuerungFuehrerschein | Kette für einen Führerschein öffnen | ein Fund |
 | D5.ketten.erneuerungMaterial | Kette für überfälliges Material öffnen | ein Fund |
@@ -51,14 +52,15 @@ Alle Schlüssel gelten hier als an. Die Stufe stellt nur der Chef. Lexoffice geh
 | D5.ketten.ersatzSchichten | Kette « Ersatz für die Schichten » öffnen | ein Fund |
 | D5.koordination.anfrageAlsAufgabe | Offene Anfrage einer Person als Aufgabe an ihrer Schicht anlegen | ein Fund |
 | D5.notation.faktVorschlag | Erfassten Fakt als Notenpunkt vorschlagen, zur Entscheidung | ein Fund |
-| projekte.ablauf.nachtragKreislauf | Mehrleistung als Nachtrag erfassen | ein Fund |
+| projekte.ablauf.nachtragKreislauf | Mehrleistung als Nachtrag erfassen, Nachtrag ohne Nachweis: als Aufgabe an das LN-Management geben | ein Fund |
 | projekte.ablauf.projektAbschluss | Fertiges Projekt archivieren, wenn nichts mehr offen ist | ein Fund |
 | unterkunft.ablauf.problemBuero | Problem übernehmen | das Ende eines anderen Ablaufs |
 
-## Hat eine Tür, geht aber nur nach deinem Ja (3) oder bleibt ein Vorschlag (45)
+## Hat eine Tür, geht aber nur nach deinem Ja (3) oder bleibt ein Vorschlag (46)
 
 | Ablauf | Was | Warum |
 |---|---|---|
+| D2.anschlaege.erinnern | Aushang noch nicht von allen bestätigt | Eine Erinnerung ist hinaus und lässt sich nicht zurückholen: nur nach Ja: höchstens Stufe 3 |
 | D2.bautagebuch.freigabe | Bautagebuch freigeben, Dokumentation für den Auftraggeber bereitstellen | Was an den Auftraggeber geht, gibt nur ein Mensch frei: höchstens Stufe 2 |
 | D2.dokumentation.erstellenSenden | Dokumentation erstellen | Ohne Rückweg in der Porte: nur nach Ja: höchstens Stufe 3 |
 | D2.dokumentation.monatArchiv | Monat archivieren | Gehört zur Lohnabrechnung (Wunsch des Chefs): der Zwilling meldet nur: höchstens Stufe 1 |
@@ -271,7 +273,7 @@ Alle Schlüssel gelten hier als an. Die Stufe stellt nur der Chef. Lexoffice geh
 - D5.zwilling.planSignaleServer : Plan-Signale vom Server (Problem, Fahrzeug, Unterkunft, Fahrt, Material)
 - D5.zwilling.psaBestellung : PSA unter Mindestbestand -> Materialbestellung
 
-## Keine Tür : warum (389)
+## Keine Tür : warum (390)
 
 - **Handlung des Mitarbeiters selbst: höchstens Stufe 1** (76) : D1.abwesenheit.auNachreichen, D1.abwesenheit.gespraechBestaetigen, D1.abwesenheit.maAntragZurueckziehen, D1.abwesenheit.maUrlaubAenderung, D1.app.maAntragSonstige, D1.app.maDispoChat, D1.app.maErsteinrichtung, D1.app.maFahrgemeinschaft, D1.app.maFahrzeug, D1.app.maKrank, D1.app.maMaterialNichtErhalten, D1.app.maNachweise, D1.app.maProfilPflegen, D1.app.maSchichtAntwort, D1.app.maUnterkunftProblem, D1.app.maUrlaub, D1.app.maVerfuegbarkeit, D1.app.maZeitMeldung, D1.befehle.tankAnfrage, D1.bestaetigung.maAntwortet, D1.durchfuehrung.sakraMeldung, D1.ma-einreichen.antragEinreichen, D1.ma-profil.fahrgemeinschaft, D1.ma-profil.fahrzeug, D1.ma-profil.meineDaten, D1.ma-profil.nachweise, D1.ma-profil.unterkunft, D1.ma.istZeit, D1.ma.leistungsnachweis, D1.ma.schichtTag, D1.ma.wocheBestaetigen, D1.maB3.materialUebergabe, D1.maB3.tankAnfrage, D1.maB3.tankBeleg, D1.maB3.tankNotfall, D1.maDesign2.kannNicht, D1.maDesign2.planAntworten, D1.maDesign2.zeitMeldung, D1.maHeute.autopilotEinspruch, D1.maHeute.fahrgemeinschaft, D1.maHeute.schichtDurchfuehren, D1.maTeamB1.dispoFaden, D1.maTeamB1.fuerDich, D1.maTeamB1.pushProbeSenden, D1.maTeamB1.teamChat, D1.maTeamB2.gruppe, D1.maTeamB2.sakraKanal, D1.maTeamB2.schwarzesBrett, D2.anschlaege.lesebestaetigung, D2.bautagebuch.eintrag, D2.ln.einreichung, D4.anforderungen.fuerDichBeantworten, D4.antraege.checkin, D4.antraege.tauschBeantragen, D4.antraege.tauschKollegeZusage, D4.chat.alleKanal, D4.chat.gruppeBestaetigung, D4.chat.maEingang, D4.chat.maImFaden, D4.chat.maKorrigiert, D4.chat.maTeamHeute, D4.notifications.glockeMaQuittieren, D4.notifications.meldungAnDispo, D4.notifications.pushEinrichten, D4.notifications.quittungKorrigieren, D4.notifications.schichtAvisEntscheiden, D4.zeitbefund.sakraMeldung, D4.zeitMeldung.nachmelden, fahrgemeinschaft.ablauf.maAntwort, fuhrpark.ablauf.maFahrzeug, kraftstoff.ablauf.maAnfrage, kraftstoff.ablauf.maBeleg, material.ablauf.ma_rueckgabe, material.ablauf.ma_selbstbedienung, material.ablauf.ma_uebernahme, unterkunft.ablauf.problemMa
 - **Die Porte nimmt ein ganzes Objekt der Lohn-Ansicht (Kondition, Einstellung, Kalender, Export): der Zwilling schlägt vor: höchstens Stufe 2** (27) : D4.verwaltung.einsatzFreigabe, D4.zeitbefund.istFreigabe, D4.zeitbefund.lohnAbrechnung, D4.zeitbefund.stundenOhnePerson, DL.abwesenheit.auNachreichen, DL.dateien.lohnExportAblegen, DL.lohn.azkEinstellungenPflegen, DL.lohn.baustelleLoeschenLohnmonatSperre, DL.lohn.bueroDatevExport, DL.lohn.bueroPersonalPflegen, DL.lohn.datevPnrPflegen, DL.lohn.einsatzbereichUmstellen, DL.lohn.feiertageListePflegen, DL.lohn.konditionenPflegen, DL.lohn.monatsgrundlagenKorrigieren, DL.lohn.sonderfaelleUmhaengen, DL.lohn.stundenAbrechnen, DL.lohn.uezUmwandeln, DL.lohn.urlaubKuerzungEntscheiden, DL.lohn.vertragVerlaufNachtragen, DL.lohnsaetze.tabellenAbgleichen, DL.netz.lohnSchrittZuteilen, DL.netz.monatsabschlussLohn, DL.netz.vorschuss, DL.statistik.lohnkostenBeimAbschluss, DL.tagesbericht.lohnSignalZuteilen, DL.verwaltung.mitarbeiterUmbenennenLohnspur
@@ -326,6 +328,7 @@ Alle Schlüssel gelten hier als an. Die Stufe stellt nur der Chef. Lexoffice geh
 - **Das PDF oder die Datei entsteht in der offenen Ansicht (Druckmotor, Gerät): ohne sie nichts abzulegen oder zu senden: höchstens Stufe 1** (1) : D2.projektierung.dossierAblegen
 - **Den Inhalt kennt nur ein Mensch: der Zwilling legt einen Entwurf vor: höchstens Stufe 2 ; Läuft schon selbst; der Zwilling stellt hier nichts zusätzlich an: höchstens Stufe 1 ; Die Berechnung läuft im Fenster gegen den Kartendienst (GeoLauf): kein Schreibweg ohne sie: höchstens Stufe 1** (1) : D1.einsatzsteuerung.entfernungsMatrix
 - **Den Nachweis der Wirksamkeit bringt nur ein Mensch: ein Vorschlag: höchstens Stufe 2** (1) : D4.audit.nkWirksamkeitQm
+- **Den passenden Nachweis wählt ein Mensch; die Aufgabe dazu gibt « Nachtrag ohne Nachweis » an das LN-Management: höchstens Stufe 1** (1) : projekte.ablauf.nachtragNachweisTerrain
 - **Den richtigen Wert einer Richtigstellung kennt nur ein Mensch: höchstens Stufe 1** (1) : D4.verlauf.richtigstellen
 - **Den Tausch entscheidet ein Mensch (automatischer Tausch von der Eigentümerin nicht freigegeben): höchstens Stufe 1** (1) : D4.antraege.tauschEntscheiden
 - **Den Zeitraum speichert nur der Bildschirm der Rentabilität: er verteilt den Erlös der Rechnung auf die Baustellen: höchstens Stufe 1** (1) : D4.statistik.leistungszeitraum
@@ -340,7 +343,7 @@ Alle Schlüssel gelten hier als an. Die Stufe stellt nur der Chef. Lexoffice geh
 - **Die Deckung rechnet nur die geöffnete Mitarbeiter-Akte: höchstens Stufe 1** (1) : D4.pflichten.deckung
 - **Die Dublettenliste baut nur die Datencenter-Ansicht: höchstens Stufe 1 ; Keine sichere Regel: nur auf Wunsch: höchstens Stufe 1** (1) : D4.datencenter.dokumentSchicht
 - **Die Eingabe ist eine ganze Tabelle (Gewichte, Leitlinien): ein Entwurf trägt nur einfache Werte: höchstens Stufe 2** (1) : D1.koordination.gfSteuerung
-- **Die Erinnerung baut der Hook der offenen Ansicht (Lesestand der Liste): kein Schreiber außerhalb davon: höchstens Stufe 1 ; Eine Erinnerung schickt nur ein Mensch: höchstens Stufe 2** (1) : D2.anschlaege.erinnern
+- **Die Erinnerung schickt « Aushang noch nicht von allen bestätigt », nach deinem Ja: höchstens Stufe 1** (1) : D5.q2.aushangRisiko
 - **Die Erklärung ist die Aussage des Mitarbeiters: höchstens Stufe 1** (1) : D4.audit.nkErklaerungMa
 - **Die Frage ist an einen Menschen gestellt: seine Antwort gibt nur er: höchstens Stufe 1** (1) : D4.smart.relaisAntwort
 - **Die Glocke des Aushangs geht an Empfänger, die nur der Hook der offenen Ansicht kennt: der Zwilling legt einen Entwurf vor: höchstens Stufe 2** (1) : D2.anschlaege.aushangVeroeffentlichen
@@ -438,17 +441,14 @@ Alle Schlüssel gelten hier als an. Die Stufe stellt nur der Chef. Lexoffice geh
 - **Zeigt das offene Lohn-Fenster selbst (Hinweis, Vorschau, Nachweis): kein Schreibweg außerhalb: höchstens Stufe 1 ; Die Porte nimmt ein ganzes Objekt der Lohn-Ansicht (Kondition, Einstellung, Kalender, Export): der Zwilling schlägt vor: höchstens Stufe 2** (1) : DL.lohn.einstellungSetzen
 - **Zeigt das offene Lohn-Fenster selbst (Hinweis, Vorschau, Nachweis): kein Schreibweg außerhalb: höchstens Stufe 1 ; Die Porte nimmt ein ganzes Objekt der Lohn-Ansicht (Kondition, Einstellung, Kalender, Export): der Zwilling schlägt vor: höchstens Stufe 2 ; Läuft schon selbst (Spiegel, Sperre oder Nummer des Servers): höchstens Stufe 1** (1) : DL.lohn.monatAbschluss
 
-## Der Zwilling könnte es, es fehlt noch etwas (12)
+## Der Zwilling könnte es, es fehlt noch etwas (9)
 
 - **Eine überfällige Frist erinnert niemanden : dafür gibt es noch keine Tür** (1) : D2.tagesbericht.fristErledigen (Frist erledigen)
 - **Der Zeitpunkt wird gerechnet, eine eigene Tür zum Erinnern an diesem Zeitpunkt fehlt** (1) : D5.bestaetigung.erinnerungUndRisiko (Unbestätigte Schichten: Risiko und richtiger Erinnerungszeitpunkt)
 - **Nur bei offenem Bildschirm : es fehlt der Takt am Server** (2) : D5.diagnose.vorhersageFesthalten (Wochenvorhersage festhalten und später gegen Ist legen), D5.zwillingRegler.prognoseFotoMerken (Tägliches Prognosefoto (Deckung, Abwesenheit) speichern und mit Ist vergleichen)
-- **Der Fund ist da, die Tür « neu zusammensetzen » allein fehlt ; der Knopf steht im Zwilling** (1) : D5.fahrgemeinschaft.neuZusammensetzen (Absage oder Planänderung: Fahrgemeinschaft neu zusammensetzen)
 - **Nach einer Absage startet die nächste Person noch nicht allein** (1) : D5.ketten.ersatzAbgelehnt (Ersatz hat abgelehnt - naechster Ersatz)
 - **Nur bei offenem Leitstand : es fehlt der Takt am Server** (2) : D5.leitstand.vorwarnungMelden (Vorwarnung vor einer Fristabweichung (heute/morgen)), D5.leitstand.wocheSichernUndLernen (Wochenabschluss: Vorwoche in die Historie, Prognose der nächsten Woche, fünfte Schleife schlägt ein Gesamt-Soll vor)
-- **Das Risiko wird gezeigt, die Tür zum Erinnern fehlt** (1) : D5.q2.aushangRisiko (Aushang nicht gelesen + geplante Schicht in 14 Tagen -> Risiko sichtbar machen)
 - **Der Verzug wird gezeigt, die Tür zum Erinnern fehlt** (1) : D5.zwillingRegler.ablaufKontrolle (Ablauf-Kontrolle: Schritt in Verzug, übersprungen, Träger abwesend ohne Vertretung)
-- **Der fehlende Nachweis zum Nachtrag wird noch nicht allein angefordert** (1) : projekte.ablauf.nachtragNachweisTerrain (LN / Nachweis zum Nachtrag beifügen (LN-Management))
 - **Am Ende der Woche könnte die Dokumentation allein entstehen : es fehlen Takt und Tür** (1) : projekte.ablauf.projektDoku (Projekt-Dokumentation erzeugen)
 
 ## Geschieht laut Katalog schon ohne Klick (Server oder offene App ; nicht einzeln nachgemessen), ohne Tür im Register (37)
