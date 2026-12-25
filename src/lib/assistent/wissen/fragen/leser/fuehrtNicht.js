@@ -1,7 +1,7 @@
 // JOSAN · « Das führt die App nicht » (S1-FRAGEN, 24.12.2026) : koo-f7. Wer nach einer Angabe fragt, für die es kein Feld gibt, bekommt diesen Satz, nie eine Null und nie eine Antwort zu etwas anderem.
 // Jede Zeile ist im Code nachgesehen (kein Feld, keine Tabelle). Kommt das Feld dazu, wird die Zeile gelöscht und die Frage bekommt ihren Leser. PUR.
 import { satz, txt } from "../werkzeug.js";
-import { schalterAn } from "../../../../schalterKarte.js";
+import { flachWorte } from "../../../themaWahl1224.js"; import { schalterAn } from "../../../../schalterKarte.js";
 import { DROLE_LABEL } from "../../../../profilWort.js";
 import { pauseMinFor } from "../../../../lohn.js";
 import { kontoProfile } from "../../../../lohnKontoProfile.js"; import { VERTRAGSARTEN } from "../../../../vertrag.js";
@@ -143,10 +143,17 @@ export const FUEHRT_NICHT = Object.freeze({
   letzteaenderung: ["Die letzte Änderung nehme ich hier nicht allgemein zurück.", "Sag mir, was zurück soll. Den letzten Eintrag im Plan kann ich vorbereiten."],
   vertragsstunden: [`Ein Vollzeitvertrag hat ${stundenVon(/^vollzeit/)} Stunden im Monat.`, `Teilzeit hat ${stundenVon(/^teilzeit/)}, Werkstudent ${stundenVon(/^werkstudent/)}, Geringfügig ${stundenVon(/^geringf/)} Stunden im Monat. Steht bei einer Person etwas anderes, gilt das.`],
   kundenlogo: ["Ein Logo je Kunde führt die App nicht.", "Was zu einem Kunden eingetragen ist, sage ich dir. Frag mich: „Welche Kunden haben wir?“"],
+  ruhezeit: ["Zwischen zwei Schichten sollen mindestens 11 Stunden frei sein.", "Passt das bei dir nicht, melde es dem Büro."],
+  kuendigung: ["Deine Kündigungsfrist führt die App nicht.", "Sie steht in deinem Arbeitsvertrag. Das Büro sagt sie dir."],
+  verpflegungma: ["Wie hoch die Verpflegungspauschale ist, zeige ich hier nicht.", "Sie steht auf deiner Lohnabrechnung. Frag das Lohnbüro nach dem Betrag."],
+  fahrzeitma: ["Ob Fahrzeit bezahlt wird, führt die App nicht.", "Das regelt dein Vertrag. Frag das Lohnbüro."],
   papierunterschrift: ["Eine Unterschrift auf Papier vermerke ich hier nicht.", "Welche Leistungsnachweise noch auf die Unterschrift warten, sage ich dir."],
 });
+/** S5 25.12 : der trainierte Leser schickt den gesagten Satz (« ⇢ma-f90 mit welcher Frist kann ich kündigen ») : dann sagt das Wort, worum es geht. */
+const SAGT = [[/kundig/, "kuendigung"], [/ruhezeit|zwischen (?:zwei|2|den) schichten|\bruhen\b/, "ruhezeit"], [/weihnachtsgeld|einmalzahlung|bonus|pramie/, "einmalzahlung"], [/urlaubsgeld/, "urlaubsgeld"], [/verpfleg|spesen/, "verpflegungma"], [/fahr ?zeit|anfahrt/, "fahrzeitma"], [/attest|krankenschein|krankmeldung|arzt ?zettel|\barzt\b|bescheinigung/, "krankfrist"], [/\bpause|mittag/, "pauseabzug"], [/zuschlag|sonntag|sonntach|feiertag|nachtarbeit/, "zuschlagma"], [/mindestlohn/, "mindestlohn"], [/pfandung/, "pfaendung"], [/schwarzes? brett|aushang/, "brettma"]];
+const wortDer = (x) => { const t = flachWorte(txt(x.f.text).replace(/^⇢\S+\s+/u, "")); return x.f.id === "ma-f90" || /^⇢ma-f90/u.test(txt(x.f.text)) ? (SAGT.find(([re]) => re.test(t)) || [])[1] : null; };
 const antwort = (x) => {
-  const k = (/#([a-z]+)/.exec(txt(x.f.text)) || /^(?:⇢\S+\s+)?([a-z]+)/.exec(txt(x.f.text)) || [])[1], e = Object.hasOwn(FUEHRT_NICHT, k || "") ? FUEHRT_NICHT[k] : null;
+  const k0 = (/#([a-z]+)/.exec(txt(x.f.text)) || /^(?:⇢\S+\s+)?([a-z]+)/.exec(txt(x.f.text)) || [])[1], k = Object.hasOwn(FUEHRT_NICHT, k0 || "") && !/ .* /u.test(txt(x.f.text).replace(/^⇢\S+\s+/u, "")) ? k0 : k0 === "meinerolle" || k0 === "pausenlaenge" ? k0 : wortDer(x) || k0, e = Object.hasOwn(FUEHRT_NICHT, k || "") ? FUEHRT_NICHT[k] : null;
   if (k === "meinerolle") return satz(`Du bist als ${DROLE_LABEL[x.drole] || "Mitarbeiter"} angemeldet.`, [], { grenze: "Was dieses Profil sieht und ändert, steht in den Rechten. Ein anderes Profil gibt dir die Geschäftsführung oder der Administrator." });
   if (k === "pausenlaenge") { const m = (h) => pauseMinFor(h * 60, x.heute); return satz(`Die Pause richtet sich nach der Länge der Schicht: ${m(8)} Minuten bei 8 Stunden, ${m(10)} Minuten bei 10 Stunden, ${m(12)} Minuten bei 12 Stunden.`, [], { grenze: "Gemessen von Beginn bis Ende. Eine feste Uhrzeit dafür steht nicht im Plan." }); }
   const pf = k === "pfaendung" ? pfaendungSatz(x) : null; if (pf) return pf;

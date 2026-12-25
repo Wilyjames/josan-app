@@ -7,6 +7,7 @@
 //  demande ; table absente, refus ou erreur → « Lektionen: nicht gelesen ». « Übernehmen » / « Ablehnen » : Geschäftsführung
 //  et Administrator seulement (la base le garde aussi) ; rien n'est exécuté. Mitarbeiter : rien.
 // ============================================================
+import { liveZeile } from "../../../lib/liveSpur1225.js";
 import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { lernenEcranAn, lernenKarte, lernenEntscheiden, fallAusSchicht, GESTE_ANTWORT } from "../gedaechtnis/lernenEcran1219.js";
@@ -38,7 +39,7 @@ async function tor() {
   if (!supabase) return null;
   return {
     lesen: async (vorfall) => { const { data, error } = await supabase.from(LEKTION_TABELLE).select(SPALTEN).eq("vorfall", vorfall); if (error) throw error; return data || []; },
-    entscheiden: async (id, entscheidung) => { const { error } = await supabase.from(LEKTION_TABELLE).update({ entscheidung }).eq("id", id); if (error) throw error; return true; },
+    entscheiden: async (id, entscheidung) => { const { error } = await supabase.from(LEKTION_TABELLE).update({ entscheidung }).eq("id", id); if (error) throw error; liveZeile({ domaene: "koordination", aktion: "lektion_entschieden", ref: String(id) }); return true; },
   };
 }
 

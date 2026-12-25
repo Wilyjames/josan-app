@@ -6,7 +6,7 @@ import { ansichtenVon } from "../../../../roles.js";
 import { teile } from "../erkennen.js";
 import { satz, zahlWort, zeitraum, inZeit, istOrt, datum, tagVon, plusTage, txt, liste, lebt, einmal, euro, rueckfrage, schichtenIn } from "../werkzeug.js";
 import { gehoertZuProjekt } from "../../../../../modules/projekte/logic.js";
-import { lebend, projektName } from "./projekte.js";
+import { lebend, projektName } from "./projekte.js"; import { artikelDer } from "./dinge1224.js";
 
 const MAT = { view: "material" }, VER = { view: "matverfolgung" };
 const name = (a) => txt(a.name || a.bezeichnung) || "Artikel ohne Namen", stueck = (n, e) => mengeMitEinheit(n, e || "Stück"), inventar = (x) => liste(x.q.material.inventar).filter(lebt);
@@ -29,7 +29,7 @@ export const MEHR_MATERIAL = {
   "mat-f12": {
     titel: "Wo ein Artikel ist", quelle: "Lager (Bestand, Ausgaben und Rückgaben)", ansicht: ["material", "matverfolgung"], braucht: ["material"], nenntSelbst: true,
     leser(x) {
-      const inv = inventar(x), wort = gesagt(x), wie = artikelWie(inv, wort), kern = wie.length ? "" : amEnde(x), l = kern ? inv.filter((a) => endet(a, kern)) : wie, B = liste(x.q.material.bewegungen); if (!inv.length) return satz("Im Lager ist kein Artikel angelegt.", [], { ziel: MAT });
+      const inv = inventar(x), wort = gesagt(x), wie = artikelWie(inv, wort), kern = wie.length ? "" : amEnde(x), l0 = kern ? inv.filter((a) => endet(a, kern)) : wie, ruf = l0.length ? null : artikelDer(x), l = ruf ? inv.filter((a) => a.id === ruf.id) : l0, B = liste(x.q.material.bewegungen); if (!inv.length) return satz("Im Lager ist kein Artikel angelegt.", [], { ziel: MAT });
       if (!wort && !l.length) return rueckfrage("Welchen Artikel meinst du?", inv.map(name));
       if (!l.length && (/(?:^|\s)(?:artikel|material|ding|sache|teil|gerät|stück|werkzeug)\p{L}{0,2}$/iu.test(wort) || /(?:^|\s)(?:haben|hat|wir|ist|sind|von|noch|es|gibt|wo|wie|was)(?:\s|$)/iu.test(wort) || wort.split(/\s+/u).length > 3)) return rueckfrage("Welchen Artikel meinst du?", inv.map(name));
       if (!l.length) { const nah = inv.filter((a) => { const w = wort.toLowerCase(); return name(a).toLowerCase().split(/[^\p{L}\d]+/u).some((t) => t.length > 3 && w.length > 3 && (t.startsWith(w.slice(0, 4)) || w.startsWith(t.slice(0, 5)))); });   // S2 25.12 : nur ähnliche Artikel anbieten, nie das ganze Lager

@@ -689,6 +689,7 @@
    "titre_de": "Nachricht in der Gruppe « Ganzes Team » senden",
    "appels": [
     "src/modules/dispoteam/components/DispoGruppe.jsx:72",
+    "src/modules/dispoteam/komm/KommTeam.jsx:845",
     "src/modules/dispoteam/komm/KommTeam.jsx:846",
     "src/modules/dispoteam/gruppe.js:196",
     "src/modules/dispoteam/gruppe.js:228",
