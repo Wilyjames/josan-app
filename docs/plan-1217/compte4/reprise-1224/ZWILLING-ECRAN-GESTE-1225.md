@@ -2,16 +2,17 @@
 
 ZWILLING-SMART-2, 25.12.2026. Mes écrans : Wochenplan, Urlaub, Krank, Schichttausch, Präsenz, Leistungsnachweise. Les autres : A4, A6, JUMEAU-2.
 « FINI » = joué base relue. « EXISTE » = dans le code et testé, pas rejoué sur la tête du 46. « MANQUE » = pas là.
+Clé `planung:nur_einsatzleitung_1225` allumée (lot 54, afe21cda7e3) : « Ersatz übernehmen », « einsetzen » et « Plan senden » par le Zwilling = Einsatzleitung et Administrator seulement. La Geschäftsführung lit le Vorschlag et le donne comme Aufgabe. Les lignes « chefin » plus bas ont été jouées avant cette règle.
 Pièces : `FolgenTor` (avant un geste que le moteur calcule), `ZwillingHier` (une chose à régler, tout écran ; 8cbb7405acd).
 
 | Écran | Geste | Suite dite avant | Solution en un bouton | « Im Zwilling » | État |
 |---|---|---|---|---|---|
 | Anträge | Urlaub genehmigen | oui | Genehmigen und Ersatz übernehmen, retour | oui | FINI (390 clair, 1440 sombre, 25.12.) |
 | Anträge | Urlaub genehmigen sans Ersatz | oui | la question part à l'Einsatzleitung | oui | FINI (390) |
-| Anträge | Krankmeldung bestätigen | oui | Genehmigen und Ersatz übernehmen | oui | EXISTE |
-| Anträge | Urlaub ou Krank le jour même, Schicht déjà commencée | oui : « Die Schicht von heute hat schon begonnen … » | non : le moteur ne calcule que les Schichten à venir | non | Phrase FINIE (1cd8f02b94c, 390 clair, 1440 sombre) ; Schicht en cours : l'app dit qui est libre jusqu'à la fin et pose une Aufgabe pour aujourd'hui (lot 49, joué 1440 et 390, plan inchangé en base). Pas de deuxième Kasten : la première personne garderait la Schicht entière, le reste compterait deux fois |
+| Anträge | Krankmeldung bestätigen | oui | Genehmigen und Ersatz übernehmen | oui | FINI (f5e9f2cb042, chefin, 1440 clair, 390 sombre, base relue : demande accordée, Ersatz au plan) |
+| Anträge | Urlaub ou Krank le jour même, Schicht déjà commencée | oui : « … läuft seit 07:00, Ersatz ab jetzt möglich bis 15:00. Frei: … » | l'Aufgabe pour aujourd'hui en un appui, avec les noms, retour | oui | Krank FINI (f5e9f2cb042, 1440 clair, 390 sombre, base relue, plan inchangé) ; Urlaub : même code, pas rejoué. La Schicht de nuit commencée la veille est prise dans le Kasten (c57495d0973), pas ici. Pas de deuxième Kasten : les heures compteraient deux fois |
 | Anträge | Ablehnen (Urlaub, Krank) | oui, dans la question : « … bleibt im Plan: Sa 26.12. … » | rien à régler | non | FINI (abd51396e95, chefin, 390 clair, 1440 sombre) |
-| Anträge | Schichttausch genehmigen | oui | tauschen, lit et voiture suivent, retour | oui | EXISTE |
+| Anträge | Schichttausch genehmigen | oui ; Schicht déjà commencée ou finie : la phrase le dit (lot 53) | tauschen, lit et voiture suivent, retour | oui | FINI (chefin, 1440 clair, 390 sombre, base relue avant, après et au retour) |
 | Anträge | Entscheidung zurücknehmen, stornieren | oui, dans la question : où la personne reste au plan, qui continue à la remplacer | non : retirer l'Ersatz reste un geste à part | non | FINI (abd51396e95, chefin, 390 clair, 1440 sombre) |
 | Abwesenheiten | Einsatz freigeben | oui | Freigeben und einsetzen, retour | oui (abd51396e95) | FINI (einsatzleiter, 390 clair, 1440 clair et sombre, base relue) |
 | Abwesenheiten | Freigabe ablehnen, zurücknehmen | oui : la question d'« ablehnen » le disait déjà ; « zurücknehmen » nomme maintenant l'Ersatz qui reste | non | oui, tant que la demande est ouverte | FINI (abd51396e95, 1440 clair) |
@@ -21,15 +22,15 @@ Pièces : `FolgenTor` (avant un geste que le moteur calcule), `ZwillingHier` (un
 | Wochenplan | + Mitarbeiter | oui : « 1 Stelle ohne Person: 100 SI. » dès que la place a sa fonction | oui : la meilleure personne nommée, un appui l'inscrit, « Rückgängig » | oui | FINI (c13190e97ce, einsatzleiter, 1440 clair et sombre, 390 clair et sombre, base relue) ; pas joué : les autres profils |
 | Wochenplan | Plan senden | oui : « Beim Senden: 15 Personen bekommen den Plan … » dans la carte du meilleur plan | oui : « Übernehmen » ; semaine en cours seulement | non | EXISTE depuis le lot 7 (la ligne « MANQUE » était fausse), carte et phrase relues à 1440 et 390, « Übernehmen » pas rejoué ; clé planung:bester_plan_vor_senden_1224. MANQUE : la meilleure solution pour une autre semaine |
 | Planungsassistent | Zu tun : un jour ouvert (offene Posten, Konflikte) | oui | tout le jour en un appui, noms, délai, retour | oui | FINI (cba12cf51a4, einsatzleiter, 390 clair avec 2 Schichten, 1440 sombre avec 1, base relue) |
-| Bestätigungen | Ganze Woche abgelehnt | oui | Ablehnen und Ersatz übernehmen | oui | EXISTE |
+| Bestätigungen | Ganze Woche abgelehnt | oui | Ablehnen und Ersatz übernehmen | oui | FINI (einsatzleiter, 1440 clair, 390 sombre, base relue : refus, plan, Aufgabe pour le lit ; retour). RESTE : si une autre personne a déjà refusé la même Schicht, « Davon bleibt nichts offen » ne parle que de la personne en cours |
 | Bestätigungen | eine Schicht abgelehnt | oui | la personne nommée « einsetzen », retour | oui | FINI (8e2d706dd38, einsatzleiter, 390 clair, 1440 sombre, base relue) |
 | Bestätigungen | Zusage fehlt, dans « Rückmeldung erfassen » | oui | Jetzt erinnern, retour ; Zusage eintragen et Ersatz derrière « Andere Lösung » | oui | FINI pour la relance (8e2d706dd38, 390 clair, 1440 sombre) ; les deux autres EXISTENT |
 | Bestätigungen | Alle erinnern | un appui, sans question | « n Personen erinnert, heure · geprüft », Rückgängig (messages, cloches, compteur) | non | FINI (c4f4ac83dab, einsatzleiter, 390 clair, 1440 sombre, base relue ; cloches pas vérifiables au banc) |
 | Bestätigungen | Planungsfall d'une absence | oui | la personne nommée « einsetzen », le Fall est entschieden avec, retour des deux ; « Ist geklärt » derrière « Andere Lösung » | oui | FINI (c4f4ac83dab, einsatzleiter, 390 clair, 1440 sombre, base relue) ; « Im Zwilling » et « geprüft » FINI (feba9258e9c) |
-| Präsenz | Person fehlt | oui | Ersatz einsetzen | oui | EXISTE |
+| Präsenz | Person fehlt | oui | avant le début : Ersatz einsetzen ; Schicht en cours : l'Aufgabe pour aujourd'hui avec les noms | oui | FINI (f5e9f2cb042, einsatzleiter, 1440 clair, 390 sombre, base relue) |
 | Präsenz | Kontrolle abschließen, wieder öffnen | oui : la question de l'écran dit déjà tout (Lohn, Sperre) ; relu dans le code, la ligne d'avant était fausse | rien à régler | non | EXISTE |
 | LN | Tage ohne LN | oui | relancer la personne, retour | oui | FINI (1cd8f02b94c, 390 clair, 1440 sombre) |
-| LN | prüfen, ablehnen, Pflicht quittieren | oui : les dialogues le disaient déjà en partie ; avant le « Ja », ce qui reste ouvert pour la Baustelle | Akzeptieren, Ablehnen, « Im Zwilling ansehen » à la ligne ; retour avec un motif | dialogues et ville relus, base pas relue | EXISTE et complété (lot 50, lnb, 1440 clair, 390 sombre) ; quittieren disait déjà ses suites, pas rejoué |
+| LN | prüfen, ablehnen, Pflicht quittieren | oui | Akzeptieren, Ablehnen, « Im Zwilling ansehen » à la ligne ; retour avec un motif | oui | Akzeptieren FINI à 390 sombre (lnb, base relue), à 1440 dialogue relu seulement ; quittieren joué à 1440, base relue, pas à 390 ; ablehnen : dialogue relu, base pas relue |
 
 Aussi demandé : après « einsetzen », la Machbarkeit disait « Bereit » sans Zusage. Corrigé dans le calcul : « Mit Bedingung, … muss noch zusagen ». Essais verts, pas encore rejoué dans la ville.
 
