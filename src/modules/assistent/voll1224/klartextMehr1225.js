@@ -64,6 +64,7 @@ export const VORNE = [
 const WOTAG = "montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|heute|morgen|übermorgen", MON = "januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember";
 /** Fragen, die um die Sache herum gesagt sind → die Frage, die Wily beantwortet. */
 const FRAGEN = [
+  [new RegExp(`\\bwie\\s?viele?\\s+(?:leute|personen|mann|posten)\\s+fehlen\\b.*?(?:^|\\s)(${WOTAG})(?![\\p{L}])`, "iu"), (x, m) => (x.O.length === 1 ? `Welche Posten sind ${/^(?:heute|morgen|übermorgen)$/iu.test(m[1]) ? m[1].toLowerCase() : `am ${gross(m[1].toLowerCase())}`} in ${x.O[0]} offen?` : null)],
   [/(?:^|[^\p{L}])(?:lns?|leistungsnachweise?)(?![\p{L}])/iu, (x) => (x.P.length === 1 && x.vorbei && /\b(?:hochgeladen|eingereicht|geschickt|abgegeben)\b/iu.test(x.s) ? `Welche Leistungsnachweise sind von ${x.P[0]} vom ${x.vorbei}?` : null)],
   [/\bdarf\b.*\bsehen\b/iu, (x) => { const m = /\bdarf\s+(?:der\s+|die\s+|ein\s+|eine\s+)?(\p{L}+)\s+(.+?)\s+sehen\b/iu.exec(x.s); return m && !x.P.length && !/^(?:ich|er|sie|wer|man|jeder)$/iu.test(m[1]) ? `Darf der ${gross(m[1])} ${m[2]} sehen?` : null; }],
   [/^was\b.*\b(?:freigeben|zur\s+freigabe)\b/iu, (x) => (x.P.length || x.O.length ? null : "Was wartet auf meine Freigabe?")],
