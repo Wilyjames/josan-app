@@ -32,7 +32,7 @@ export function personFinden(sd, { name, id }) {
  *  l'Aufgabe, et deux Schichten différentes avaient le même titre : la deuxième était refusée (« Diese Aufgabe ist schon offen », vu en Staging le 23.12.2026). */
 function aufgabeTitel(wahl, wochen, eigen, n) {
   const ids = new Set(eigen.flatMap((o) => o.ids || [])), gemeint = wahl.schichten.filter((s) => ids.has(s.id)), l = gemeint.length ? gemeint : wahl.schichten, erste = l[0];
-  if (!erste) return `${wahl.titel}: ${n === 1 ? "1 Punkt" : `${n} Punkte`} klären`;
+  if (!erste) return n === 1 && txt(eigen[0].titel) ? txt(eigen[0].titel).slice(0, 160) : `${wahl.titel}: ${n === 1 ? "1 Punkt" : `${n} Punkte`} klären`;
   const w = wochen.get(erste.weekTag), tag = w ? datum(tagIso(w.monday, erste.tag)).slice(0, 6) : "", wo = `${erste.bau || "Schicht"}, ${TAGE[erste.tag].slice(0, 2)}${tag ? ` ${tag}` : ""}${l.length > 1 ? ` und ${l.length === 2 ? "1 weitere Schicht" : `${l.length - 1} weitere Schichten`}` : ""}`;
   return (n === 1 ? `${wo} · ${txt(eigen[0].titel || eigen[0].text).replace(/\s*\([^()]*→[^()]*\)\s*$/, "")}` : `${wo}: ${n} Punkte klären`).slice(0, 160);
 }
@@ -100,7 +100,7 @@ export async function uebersetzen(wahl, p) {
   aktionen.push(...await fahrzeuge(wahl, p, f, selbst, fehltNoch, woche));
   for (const o of wahl.offen) if (o.vorSenden) for (const t of o.ids && o.ids.length ? new Set(o.ids.map((i) => ort(i).weekTag)) : alle) fehltNoch(t, o.titel || o.text);
   // l'app sait elle-même qu'aucune de ces personnes n'a répondu à cette place : la demande part avec le plan
-  const senden = new Set(fertig.map((x) => x.weekTag)), nichtDran = [];
+  const senden = new Set([...fertig.map((x) => x.weekTag), ...(wahl.nurSenden || [])]), nichtDran = [];
   // déjà au plan, mais l'app dit que cette personne attend encore son plan : l'envoi est un pas ouvert, il est nommé (panne au milieu, l'autre finit)
   for (const [weekTag, namen] of steht) {
     const l = await planFrischJetzt(weekTag, p) ? await planSenden.lesen({ weekTag }, p).catch(() => null) : null, wartet = l ? l.namen.split(", ").filter((n) => namen.some((x) => gleich(x, n))) : [];
@@ -111,7 +111,7 @@ export async function uebersetzen(wahl, p) {
   if (warten.length) punkte.push({ z: "w", name: "Zusage", titel: `${warten.join(", ")} ${warten.length === 1 ? "hat" : "haben"} noch nicht zugesagt`, text: "Die Anfrage geht erst mit „Plan senden“ hinaus." });
   punkte.push(...wahl.offen.map((o) => ({ z: o.z, hand: o.hand, name: o.name, titel: o.titel || o.text, text: o.titel && o.titel !== o.text ? o.text : "" })));
   for (const weekTag of senden) aktionen.push({ art: ART.planSenden, objekt: { typ: "woche", id: weekTag }, werte: { weekTag }, basis: {} });
-  const erst = Math.min(...wahl.schichten.map((s) => s.von).filter((v) => v != null)), frist = Number.isFinite(erst) && erst * 60000 > p.jetzt().getTime() ? new Date(erst * 60000).toISOString() : "";
+  const jetzt = p.jetzt().getTime(), erst = Math.min(...wahl.schichten.map((s) => s.von).filter((v) => v != null)), bis = [erst, wahl.frist].find((v) => Number.isFinite(v) && v * 60000 > jetzt), frist = bis ? new Date(bis * 60000).toISOString() : "";
   // une Aufgabe pour ce que quelqu'un doit faire ; « noch zu bestätigen » est dit, sans charger personne (sauf le lit : il faut l'attribuer)
   const zuTun = wahl.offen.filter((x) => x.hand || x.z === "f" || (x.z === "w" && x.profil === "unterkunft"));
   for (const profil of new Set(zuTun.map((x) => x.profil))) {
