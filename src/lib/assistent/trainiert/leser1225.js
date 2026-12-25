@@ -4,7 +4,7 @@
 //  Rechte, Karten und « Ja » bleiben hinter ihm (src/modules/assistent/trainiert1225.js). Neu üben : node scripts/wily-trainiert-1225/ueben.mjs
 // ============================================================
 import { worte, merkmale } from "./merkmale1225.js"; import { marken, auftragSatz, frageZeigen, tafel, EHRLICH } from "./marken1225.js"; import { GLEICH } from "./gleich1225.js";
-export const SCHWELLEN = Object.freeze({ gilt: 0.8, abstand: 0.3, knopf: 0.12 });
+export const SCHWELLEN = Object.freeze({ gilt: 0.7, abstand: 0.3, knopf: 0.12, frag: 0.25 });
 let M = null;
 const ausBase64 = (t) => { const b = atob(t), a = new Int8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i) << 24 >> 24; return a; };
 export async function laden() { if (M) return M; const g = await import("./gewichte1225.js"); return (M = auspacken(g.default)); }
@@ -38,5 +38,6 @@ export function trainiert(satz, { drole = null, woerter = null, klar = null, daz
     else { const s = auftragSatz(x.id, m); if (s) aus.push({ id: x.id, art: /\?$/u.test(s) ? "frage" : "auftrag", sicher: x.sicher, satz: s, titel: tafel().get(x.id).titel }); }
     if (aus.length === 3) break;
   }
-  return aus;
+  // Ein gesagter Tag oder Name, der in der Lesart fehlt : sie gilt nie allein (« Silvester frei? » ist nicht « mein nächster freier Tag »)
+  const fehlt = (x, w) => !!w && !x.ruf && !x.satz.toLowerCase().includes(String(w).toLowerCase().split(" ").pop()); return aus.map((x) => (fehlt(x, m.z) || fehlt(x, m.p) ? { ...x, verliert: true } : x));
 }

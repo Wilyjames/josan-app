@@ -46758,15 +46758,15 @@ lohn-f6	helfer	Bei welchem Mitarbeiter sind es weniger Stunden als geplant und w
 lohn-f6	helfer	Gibt es jemanden unter Plan ohne Grund?
 lohn-f6	helfer	Wer hot weniger Stunda wie geplant und koin Grund agebba
 lohn-f6	helfer	Wer wenig Stunden gemacht, nicht sagen warum
-ma-a:woche	helfer	Wann und wo muss ich ab Montag ran?
-ma-a:woche	helfer	Sag mir meine Dienste für die kommenden sieben Tage
-ma-a:woche	helfer	Was steht bei mir demnächst an, früh oder spät?
-ma-a:woche	helfer	Ich muss den Babysitter klarmachen, an welchen Abenden bin ich draußen?
-ma-a:woche	helfer	Wie ist meine nächste Woche?
-ma-a:woche	helfer	Kannst du mir zeigen, wie ich nächste Woche nachts eingeteilt bin?
-ma-a:woche	helfer	Weil ich Urlaubspläne hab: was sind meine nächsten Schichten?
-ma-a:woche	helfer	Wos muaß i nägschde Woch doa
-ma-a:woche	helfer	Ich nächste Woche wann arbeiten, zeig
+ma-f1	helfer	Wann und wo muss ich ab Montag ran?
+ma-f1	helfer	Sag mir meine Dienste für die kommenden sieben Tage
+ma-f1	helfer	Was steht bei mir demnächst an, früh oder spät?
+ma-f1	helfer	Ich muss den Babysitter klarmachen, an welchen Abenden bin ich draußen?
+ma-f1	helfer	Wie ist meine nächste Woche?
+ma-f1	helfer	Kannst du mir zeigen, wie ich nächste Woche nachts eingeteilt bin?
+ma-f1	helfer	Weil ich Urlaubspläne hab: was sind meine nächsten Schichten?
+ma-f1	helfer	Wos muaß i nägschde Woch doa
+ma-f1	helfer	Ich nächste Woche wann arbeiten, zeig
 ma-f14	helfer	Muss ich bald was auffrischen, damit ich weiter ans Gleis darf?
 ma-f14	helfer	Wie lange gilt mein Erste-Hilfe-Kurs noch?
 ma-f14	helfer	Steht bei mir irgendein Lehrgang oder eine G25 vor dem Aus?
@@ -51474,15 +51474,15 @@ lohn-f4	helfer	Sind noch Stunden nicht gemeldet?
 lohn-f4	helfer	Vor dem Lohnlauf: wo fehlen uns Zeiten?
 lohn-f4	helfer	Wer hot sei Stunde no ned neigschriebe?
 lohn-f4	helfer	Welche Leute nicht schreiben Arbeitszeit?
-ma-a:geld	helfer	Wann klingelt's bei mir in der Kasse?
-ma-a:geld	helfer	An welchem Tag ist Zahltag?
-ma-a:geld	helfer	Meine Kohle, bis wann ist die da?
-ma-a:geld	helfer	Ich bin blank, wie lange muss ich noch warten aufs Gehalt?
-ma-a:geld	helfer	Wann kommt endlich mein Lohn?
-ma-a:geld	helfer	Ist das Geld schon aufs Konto raus, oder wann wird überwiesen?
-ma-a:geld	helfer	Mein Konto ist leer, wann zahlt ihr?
-ma-a:geld	helfer	Wann gommt'n nu mei Geld, nischt is druff.
-ma-a:geld	helfer	Chef, wann ich bekommen Geld?
+ma-f13	helfer	Wann klingelt's bei mir in der Kasse?
+ma-f13	helfer	An welchem Tag ist Zahltag?
+ma-f13	helfer	Meine Kohle, bis wann ist die da?
+ma-f13	helfer	Ich bin blank, wie lange muss ich noch warten aufs Gehalt?
+ma-f13	helfer	Wann kommt endlich mein Lohn?
+ma-f13	helfer	Ist das Geld schon aufs Konto raus, oder wann wird überwiesen?
+ma-f13	helfer	Mein Konto ist leer, wann zahlt ihr?
+ma-f13	helfer	Wann gommt'n nu mei Geld, nischt is druff.
+ma-f13	helfer	Chef, wann ich bekommen Geld?
 ma-f12	helfer	Was hab ich an Kassenzetteln noch nicht abgegeben?
 ma-f12	helfer	Schulde ich euch noch irgendwelche Bons?
 ma-f12	helfer	Welche Nachweise vom Zapfen bin ich noch schuldig?
@@ -52653,15 +52653,15 @@ lohn-f5	helfer	Weil er nachfragt: warum hat Enno diese Zuschläge?
 lohn-f5	helfer	Kannst du mir Idas Nachtzuschlag erklären?
 lohn-f5	helfer	Wieso kriegt dr Arvid so viel Zulag, sag amol.
 lohn-f5	helfer	Joris Extra Geld Nacht, warum, du erklären.
-ma-a:stunden	helfer	War von sechs bis halb drei auf der Strecke, mit halber Stunde Päuschen.
-ma-a:stunden	helfer	Schicht ging bei mir 22 Uhr los und um 6 war Ruhe.
-ma-a:stunden	helfer	Notier mir neun Stunden für gestern.
-ma-a:stunden	helfer	Angetreten Viertel nach acht, abgetreten kurz vor fünf.
-ma-a:stunden	helfer	Ich hab von 5 bis 13 Uhr geschuftet, trag das ein.
-ma-a:stunden	helfer	Weil ich's sonst vergess: heute achte angefangen, fünfe Schluss.
-ma-a:stunden	helfer	Kann ich meine Zeit melden? Sieben bis vier, 45 Minuten Pause.
-ma-a:stunden	helfer	I han heit von halber siebe bis um viere gschafft.
-ma-a:stunden	helfer	Ich Arbeit Anfang sechs, Ende zwei, Pause dreißig.
+ma_ist	helfer	War von sechs bis halb drei auf der Strecke, mit halber Stunde Päuschen.
+ma_ist	helfer	Schicht ging bei mir 22 Uhr los und um 6 war Ruhe.
+ma_ist	helfer	Notier mir neun Stunden für gestern.
+ma_ist	helfer	Angetreten Viertel nach acht, abgetreten kurz vor fünf.
+ma_ist	helfer	Ich hab von 5 bis 13 Uhr geschuftet, trag das ein.
+ma_ist	helfer	Weil ich's sonst vergess: heute achte angefangen, fünfe Schluss.
+ma_ist	helfer	Kann ich meine Zeit melden? Sieben bis vier, 45 Minuten Pause.
+ma_ist	helfer	I han heit von halber siebe bis um viere gschafft.
+ma_ist	helfer	Ich Arbeit Anfang sechs, Ende zwei, Pause dreißig.
 ma-f13	helfer	Ist mein Verdienstzettel schon rausgegangen?
 ma-f13	helfer	Kann ich meinen Novemberzettel irgendwo sehen?
 ma-f13	helfer	Habt ihr mir die Gehaltsabrechnung schon hochgeladen?
@@ -53166,6 +53166,2108 @@ zw-f6	helfer	Bei „Schicht ohne Besetzung, Modellingen“, was mache ich jetzt?
 zw-f6	helfer	Kannst du mir sagen, wie ich die Sache mit der leeren Schicht löse?
 zw-f6	helfer	Do stoht Schicht ohne Leit, was soll i jetz macha?
 zw-f6	helfer	Schicht kein Mann, ich was machen soll?
+g:po_dazu	helfer	in testdorf braucht es montag noch einen
+g:po_dazu	helfer	braucht jetzt drei statt zwei
+g:po_dazu	helfer	einer reicht nicht, da muss noch wer hin
+g:po_dazu	helfer	nimm noch den Bruno mit dazu am di
+g:po_dazu	helfer	Probeheim Freitag plus ein Posten
+g:po_dazu	helfer	noch zwei Mann Übungstal Mi
+g:po_dazu	helfer	der Kunde sagt zwei sind zu wenig, mach drei draus
+g:po_dazu	helfer	in Musterstadt langt einer net, schick no oin
+g:po_dazu	helfer	dat schaffen die zwei nich, leg noch wen drauf
+g:po_dazu	helfer	ick brauch in Hanau noch nen dritten am Donnerstag
+g:po_dazu	helfer	braucht morgen noch ein mann baustelle testdorf
+g:po_dazu	helfer	chef Kunde will mehr ein Mann, bitte machen Platz Plan
+g:po_dazu	helfer	montag muss noch eine sakra dazu nicht nur posten
+g:po_dazu	helfer	brauch no oan fia Modellingen am Irtag
+g:po_dazu	helfer	braucht nicht mehr nur einen sondern zwei
+g:po_dazu	helfer	fr noch eienn posten in beispielhausen rein
+g:po_dazu	helfer	die strecke ist länger geworden, für Samstag brauchen wir einen vierten
+g:po_dazu	helfer	äh in Testdorf, nee doch Probeheim, da fehlt am Mittwoch noch einer im Plan
+g:po_dazu	helfer	leg für dienstag noch eine stelle an
+g:po_dazu	helfer	Nimm in Hanau am Montag eine zusätzliche Kraft auf
+g:po_dazu	helfer	Wir bräuchten dort bitte freundlicherweise eine weitere Person in der Schicht
+g:po_dazu	helfer	aufstocken auf vier in Übungstal
+g:po_frei	helfer	in testdorf braucht es montag nur noch zwei
+g:po_frei	helfer	braucht morgen keinen dritten mehr
+g:po_frei	helfer	einer reicht in Probeheim am Di
+g:po_frei	helfer	nimm den Bruno raus
+g:po_frei	helfer	nimm den Linus da wieder weg, sind zu viele
+g:po_frei	helfer	Musterstadt Freitag ein Mann weniger
+g:po_frei	helfer	der Kunde will nur noch einen Posten, streich den zweiten
+g:po_frei	helfer	in Hanau langt oiner, da Piet bleibt drhoim
+g:po_frei	helfer	dat sind zu viele, schmeiß den Arvid runter vom Mittwoch
+g:po_frei	helfer	ick brauch den Joris Donnerstag nich mehr, raus damit
+g:po_frei	helfer	morgen nur zwei mann, nicht drei
+g:po_frei	helfer	Dario nicht nötig montag bitte löschen Schicht
+g:po_frei	helfer	die Cleo kann heimbleibn am Freitog, mia san gnua
+g:po_frei	helfer	braucht kein sakra mehr am sa, austragen
+g:po_frei	helfer	nimm sverre aus der schciht am di
+g:po_frei	helfer	übungstal mi reduzieren auf einen
+g:po_frei	helfer	die Sperrung ist kürzer geworden, den vierten Mann brauchen wir nicht
+g:po_frei	helfer	äh nimm den Enno, nee den Elif raus am Montag
+g:po_frei	helfer	kürz die Kolonne um einen Kopf
+g:po_frei	helfer	Ida kann weg aus Testdorf, ist überzählig
+g:po_frei	helfer	Würden Sie freundlicherweise eine Person aus der Donnerstagsschicht herausnehmen
+g:po_frei	helfer	do bruk wi blots noch twee, een rut
+g:po_ein	helfer	enno macht montag sakra in testdorf
+g:po_ein	helfer	alba geht di als posten nach probeheim
+g:po_ein	helfer	der Linus ist am Freitag SAS in Hanau, trag ihn ein
+g:po_ein	helfer	Piet und Ida Mittwoch Musterstadt
+g:po_ein	helfer	dr Max macht am Donnerstag dr Poschta in Übungstal
+g:po_ein	helfer	joris fährt morgen mit nach testdorf als büp
+g:po_ein	helfer	setz die Oda Samstag auf die Baustelle in Modellingen
+g:po_ein	helfer	nimm den Bruno dazu rein für Kunde Eins am Mo
+g:po_ein	helfer	Arvid Di Beispielhausen Absperrposten
+g:po_ein	helfer	et Elif jeht Mittwoch nach Hanau, pack se in de Plan
+g:po_ein	helfer	der sverre soll mi in musterstadt stehen
+g:po_ein	helfer	Cleo Montag arbeiten Testdorf, du schreiben
+g:po_ein	helfer	mach dem Dario am Fr eine Schicht in Probeheim
+g:po_ein	helfer	Kunde Zwei will den Enno am Dienstag haben, plan ihn ein
+g:po_ein	helfer	do Linus Poschdn Modellingen eidraachen
+g:po_ein	helfer	ida montag sipo übungstal reinschreiben
+g:po_ein	helfer	äh der Piet, Donnerstag, der macht da die Aufsicht in Hanau
+g:po_ein	helfer	am 3. übernimmt die Alba die Sakra in Beispielhausen
+g:po_ein	helfer	teil den joirs für fr in testdorf ein
+g:po_ein	helfer	Max Muster Mittwoch bei Gleisbau Muster mit drauf
+g:po_ein	helfer	Könntest du Frau Fantasius am Montag in Musterstadt einplanen
+g:po_ein	helfer	morjen steht der Arvid in Testdorf, kannste eintragen
+g:po_funktion	helfer	enno ist montag doch sakra statt posten
+g:po_funktion	helfer	alba di nicht mehr posten sondern büp
+g:po_funktion	helfer	der Linus macht Freitag jetzt SAS, war als SIPO drin
+g:po_funktion	helfer	beim Piet Mittwoch Funktion auf Sakra
+g:po_funktion	helfer	dr Max isch am Do bloß Poschta, net Aufsicht
+g:po_funktion	helfer	joris rolle morgen ändern auf absperrposten
+g:po_funktion	helfer	die Oda steht Samstag schon drin, aber als SAS führen
+g:po_funktion	helfer	Bruno Mo Funktion Sicherungsaufsicht
+g:po_funktion	helfer	der Arvid ist eh drin, stuf ihn auf Sakra um
+g:po_funktion	helfer	et Elif mäht Mittwoch nur Poste, änder dat
+g:po_funktion	helfer	sverre mi andere aufgabe, jetzt aufsicht
+g:po_funktion	helfer	Cleo nicht Aufpasser Montag, Chef von Sicherung bitte
+g:po_funktion	helfer	mach ausm Dario am Fr an BüP
+g:po_funktion	helfer	Enno hat den Schein seit gestern, trag ihn am Di als SAS statt Posten
+g:po_funktion	helfer	do Linus is Sagra, ni bloß Bosten
+g:po_funktion	helfer	ida funkton ändern sipo montag
+g:po_funktion	helfer	äh beim Piet, nee beim Joris, die Funktion auf Büp
+g:po_funktion	helfer	Alba bleibt am Donnerstag, aber nur noch als Posten
+g:po_funktion	helfer	änder den jois am fr zur sas
+g:po_funktion	helfer	Könnten Sie bei Herrn Muster die Rolle am Mittwoch auf Sakra anpassen
+g:po_funktion	helfer	de Ida geiht Dingsdag as Posten, nich as Opsicht
+g:po_funktion	helfer	Tausch die Funktionen von Arvid und Oda am Montag
+g:po_ersatz	helfer	enno statt alba montag testdorf
+g:po_ersatz	helfer	Linus raus, Piet rein am Di
+g:po_ersatz	helfer	der Max geht Freitag für den Joris
+g:po_ersatz	helfer	nimm den Bruno raus und setz die Oda dafür ein
+g:po_ersatz	helfer	dr Arvid isch krank, dr Sverre macht's für en, trag ei
+g:po_ersatz	helfer	tausch Cleo gegen Ida am Mittwoch
+g:po_ersatz	helfer	Dario kann nicht, Elif übernimmt, bitte ändern
+g:po_ersatz	helfer	die Schicht vom Enno kriegt jetzt der Linus
+g:po_ersatz	helfer	statt em Piet kütt et Alba, schriev dat
+g:po_ersatz	helfer	ick setz den Joris für Sverre ein, mach ma
+g:po_ersatz	helfer	Oda nicht kommen, Max kommen Platz von Oda
+g:po_ersatz	helfer	do is jetz da Bruno anstatt am Arvid
+g:po_ersatz	helfer	swap am do: ida für dario
+g:po_ersatz	helfer	enno rasu alba rein fr
+g:po_ersatz	helfer	Kunde Eins will lieber den Piet als den Max, wechsel das
+g:po_ersatz	helfer	Ersetze Linus am Samstag durch Cleo
+g:po_ersatz	helfer	äh die Elif für den Joris, nee andersrum, Joris für Elif
+g:po_ersatz	helfer	Sverre hat abgesagt, hab schon den Enno, trag ihn an seiner Stelle ein
+g:po_ersatz	helfer	heute fährt Arvid anstelle von Bruno
+g:po_ersatz	helfer	Würdest du bitte Frau Skizze durch Herrn Entwurf ablösen
+g:po_ersatz	helfer	de Linus för den Max, Maandag
+g:po_ersatz	helfer	Alba Mi ersetzen mit Ida
+g:po_kann_nicht	helfer	enno kann montag nicht
+g:po_kann_nicht	helfer	Linus raus, krank, keine Ahnung wer stattdessen
+g:po_kann_nicht	helfer	der Max packt Freitag nicht, such wen
+g:po_kann_nicht	helfer	Oda hat sich abgemeldet für Di
+g:po_kann_nicht	helfer	dr Arvid kann am Do net, mir brauchet Ersatz
+g:po_kann_nicht	helfer	Cleo liegt flach seit heut früh
+g:po_kann_nicht	helfer	dat Elif kütt morje nit, Zahnarzt
+g:po_kann_nicht	helfer	ick fall aus für den Joris sprechend: der kann Mittwoch nich
+g:po_kann_nicht	helfer	Sverre nicht können Samstag, Kind krank
+g:po_kann_nicht	helfer	da Bruno hot si den Haxn verstaucht, foit aus
+g:po_kann_nicht	helfer	piet kann nich am di
+g:po_kann_nicht	helfer	Dario Führerschein Termin Mo geht nicht
+g:po_kann_nicht	helfer	die Alba hat grad angerufen, die schafft Testdorf morgen nicht
+g:po_kann_nicht	helfer	Ida ist bis Freitag raus, Grippe
+g:po_kann_nicht	helfer	dor Linus gann dn Dingsdaach ni
+g:po_kann_nicht	helfer	alba kan freitg nich komen
+g:po_kann_nicht	helfer	äh der Enno, der hat da Beerdigung, der kann nicht am Montag
+g:po_kann_nicht	helfer	Joris hat abgesagt
+g:po_kann_nicht	helfer	wir müssen umplanen, weil Max am Mittwoch nicht zur Verfügung steht
+g:po_kann_nicht	helfer	Arvid kann doch nicht, Schicht ist jetzt offen
+g:po_kann_nicht	helfer	Leider ist Herr Morgental am Donnerstag verhindert
+g:po_kann_nicht	helfer	de Piet kann morrn nich, is ünnerwegens
+plan-f32	helfer	enno kann montag nicht, wer kann
+plan-f32	helfer	wer springt für Linus ein
+plan-f32	helfer	der Max ist raus, wen könnte ich fragen
+plan-f32	helfer	wer hätt am Freitag Luft als Ersatz
+plan-f32	helfer	wer kennt am Do für dr Arvid eispringa
+plan-f32	helfer	wen gibts als vertretung für cleo di
+plan-f32	helfer	Ersatz für Elif, wer ginge?
+plan-f32	helfer	wer kann morje för dr Piet
+plan-f32	helfer	Alba krank, welche Leute frei für sie
+plan-f32	helfer	sverre fällt aus, wen hab ich noch
+plan-f32	helfer	wer kan komen statt Dario
+plan-f32	helfer	wer vertritt den joris morgen
+plan-f32	helfer	Bruno hat abgesagt, gibt es irgendwen der übernehmen kann?
+plan-f32	helfer	wea kannt am Mondog fia d'Oda kemma
+plan-f32	helfer	Wen kriege ich kurzfristig für die Nachtschicht heute
+plan-f32	helfer	wer künnt instahn för Ida
+plan-f32	helfer	wär gann dn für n Linus ran
+plan-f32	helfer	der Kunde steht schon da und Max fehlt, wer ist in der Nähe und könnte
+plan-f32	helfer	äh wer, also wer hätte Zeit wenn Enno ausfällt
+plan-f32	helfer	wer konn eispringe wenn die Alba net kommt
+plan-f32	helfer	Kannst du mir sagen, wer als Ersatzkraft für Mittwoch infrage käme
+plan-f32	helfer	jemand zum einspringen gesucht wer geht
+g:po_person_tag	helfer	enno nicht montag sondern dienstag
+g:po_person_tag	helfer	Linus Schicht auf Freitag schieben
+g:po_person_tag	helfer	der Max macht statt Di den Do
+g:po_person_tag	helfer	Oda einen Tag später nach Testdorf
+g:po_person_tag	helfer	schieb em Arvid sei Schicht vom Mo uf Mi
+g:po_person_tag	helfer	cleo ihr mittwoch auf samstag
+g:po_person_tag	helfer	Piet kommt erst Donnerstag dran statt Montag
+g:po_person_tag	helfer	et Elif kütt nit Di, et kütt Mi
+g:po_person_tag	helfer	sverre freitag verlegen auf nächsten mo
+g:po_person_tag	helfer	Dario Montag tauschen mit anderen Tag Mittwoch bitte
+g:po_person_tag	helfer	da Bruno kummt stott am Freida erst am Mondog
+g:po_person_tag	helfer	alba di -> do
+g:po_person_tag	helfer	dr joris sein dienst einen tag nach hinten
+g:po_person_tag	helfer	Kunde Zwei hat verschoben, Idas Schicht von Di auf Fr
+g:po_person_tag	helfer	dor Enno ärschd Freidaach, ni Donnerschdaach
+g:po_person_tag	helfer	linus schciht auf übermorgen verlegn
+g:po_person_tag	helfer	äh den Max von Mittwoch auf, moment, Donnerstag umhängen
+g:po_person_tag	helfer	Arvid zieht vor: Montag statt Mittwoch
+g:po_person_tag	helfer	Könntest du Alba ihren Einsatz bitte auf die Folgewoche Dienstag legen
+g:po_person_tag	helfer	de Piet sien Schicht op Sünnavend verschuven
+g:po_person_tag	helfer	der Elif ihr Termin in Hanau rückt auf Fr
+g:po_person_tag	helfer	Oda Mo weg und dafür Di rein
+g:uk_einzug	helfer	enno ist montag in die pension probe gezogen
+g:uk_einzug	helfer	Linus ab heute im Haus Muster
+g:uk_einzug	helfer	der Max ist am Freitag eingezogen
+g:uk_einzug	helfer	Oda wohnt jetzt in der Wohnung Modell
+g:uk_einzug	helfer	dr Arvid isch geschtern in d'Pension eizoga
+g:uk_einzug	helfer	cleo hat den schlüssel und ist drin
+g:uk_einzug	helfer	Piet Einzug Haus Muster Di
+g:uk_einzug	helfer	et Elif es in de Bud enjetrocke
+g:uk_einzug	helfer	sverre seit mittwoch in modell
+g:uk_einzug	helfer	Dario schlafen ab heute Pension, Koffer schon da
+g:uk_einzug	helfer	da Bruno is seit Sunndog im Haus Muster drin
+g:uk_einzug	helfer	alba eingezogn heute
+g:uk_einzug	helfer	der joris hat sein zimmer bezogen
+g:uk_einzug	helfer	die Vermieterin schreibt, Ida ist gestern angekommen und eingezogen
+g:uk_einzug	helfer	dor Enno wohnd jetze in dor Wohnung
+g:uk_einzug	helfer	linus is in pension gezogen gestern abend
+g:uk_einzug	helfer	äh Max ist, nee Arvid ist heut ins Haus eingezogen
+g:uk_einzug	helfer	Zimmer 2 hat jetzt der Piet, seit heute
+g:uk_einzug	helfer	Joris kam erst Donnerstag ins Haus, so eintragen
+g:uk_einzug	helfer	De Alba is nu in de Pension introcken
+g:uk_einzug	helfer	Ich darf mitteilen, dass Frau Skizze ihr Quartier bezogen hat
+g:uk_einzug	helfer	Einzug Cleo, 3.1., Wohnung Modell
+g:po_zeit	helfer	enno montag erst um 9
+g:po_zeit	helfer	Linus Di schon um sechs anfangen
+g:po_zeit	helfer	der Max macht Freitag um 14 Uhr Schluss
+g:po_zeit	helfer	Oda Mittwoch eine Stunde länger
+g:po_zeit	helfer	dr Arvid fangt am Do erst om achte a
+g:po_zeit	helfer	testdorf montag 5 bis 13 uhr
+g:po_zeit	helfer	Piet Beginn halb sieben
+g:po_zeit	helfer	die Schicht in Probeheim geht morgen von 22 bis 6
+g:po_zeit	helfer	et fängk Fridaach ald öm fünf an beim Elif
+g:po_zeit	helfer	sverre feierabend 16 uhr di
+g:po_zeit	helfer	Dario Montag anfangen später zwei Stunde
+g:po_zeit	helfer	da Bruno soi erst zMittog kemma, um zwölfe
+g:po_zeit	helfer	alba mi 7 30
+g:po_zeit	helfer	der Kunde will erst ab neun sperren, setz den Start in Hanau um
+g:po_zeit	helfer	dor Joris hörd um dreie uff
+g:po_zeit	helfer	ida dinstag ne stunde eher anfagen
+g:po_zeit	helfer	äh um sieben, nee halb acht soll Enno am Mo starten
+g:po_zeit	helfer	Dienstschluss für Cleo heute schon mittags
+g:po_zeit	helfer	verleg den Beginn in Übungstal auf 4 Uhr
+g:po_zeit	helfer	Würden Sie das Schichtende von Herrn Muster auf 18 Uhr setzen
+g:po_zeit	helfer	de Schicht fangt Maandag Klock söss an
+g:po_zeit	helfer	Linus Sa Uhrzeit ändern 10-18
+erinnern	helfer	erinner den enno an montag, er hat nicht bestätigt
+erinnern	helfer	erinner linus an seinen leistungsnachweis
+erinnern	helfer	erinnere die Leute an ihre Zusage
+erinnern	helfer	erinner mal alle die noch nichts geschickt haben
+erinnern	helfer	erinner dr Max, er soll bestätiga
+erinnern	helfer	erinnerung an oda wegen beleg
+erinnern	helfer	Piet LN fehlt, anstupsen
+erinnern	helfer	erinner die Jungs dran die Schicht zu bestätigen
+erinnern	helfer	tu dr Arvid noch ens erinnere, dä hät nit geantwort
+erinnern	helfer	ick will dass du den Sverre erinnerst, sein Nachweis fehlt
+erinnern	helfer	erinnern bitte Cleo, sie vergessen Papier
+erinnern	helfer	erinner an Dario dass er sein LN abgibt
+erinnern	helfer	alle säumigen nochmal anschreiben als erinnerung
+erinnern	helfer	erinner d'Alba bittschee an d'Unterschrift
+erinnern	helfer	eriner joris an die bestetigung
+erinnern	helfer	der Kunde wartet, erinnere Ida an den unterschriebenen Nachweis
+erinnern	helfer	äh erinner den, na, den Bruno ans Bestätigen
+erinnern	helfer	nochmal nachhaken bei allen ohne Antwort
+erinnern	helfer	schick den Offenen eine Erinnerung
+erinnern	helfer	erinnere Elif ein zweites Mal
+erinnern	helfer	Würdest du Herrn Tannreich höflich an die offene Bestätigung erinnern
+erinnern	helfer	erinner mol Piet, he schall tosagen
+josan-wache	helfer	erinner mich montag an enno
+josan-wache	helfer	erinnere mich daran, Linus anzurufen
+josan-wache	helfer	sag mir bescheid wenn Max bestätigt hat
+josan-wache	helfer	pass auf, ob der LN von Oda reinkommt und meld dich
+josan-wache	helfer	gib mir Bscheid wenn dr Arvid sich krank meldet
+josan-wache	helfer	behalt die schicht in testdorf im auge
+josan-wache	helfer	melde mir wenn was offen bleibt für freitag
+josan-wache	helfer	erinner mich dran die Leute zu erinnern
+josan-wache	helfer	saach mer wenn dat Elif injezoge es
+josan-wache	helfer	ick will Bescheid wenn ne neue Anfrage von FWD kommt
+josan-wache	helfer	du sagen mir wenn Auto zurück
+josan-wache	helfer	erinner mi morgn an de Belege
+josan-wache	helfer	wenn jemand absagt sofort info an mich
+josan-wache	helfer	erinnre mich um 8 ans büro
+josan-wache	helfer	guck du ob bis mittag alle bestätigt haben und sag mir dann
+josan-wache	helfer	sach mir Bscheid, wenn dor Piet sei Schein ablööft
+josan-wache	helfer	äh erinner mich, moment, am Donnerstag an die Pension
+josan-wache	helfer	Alarm an mich sobald ein Posten unbesetzt ist
+josan-wache	helfer	ich vergess das sonst, erinnere mich Freitag an die Rechnung
+josan-wache	helfer	beobachte mal den Lagerbestand Westen und warn mich
+josan-wache	helfer	Würdest du mich benachrichtigen, sobald Herr Entwurf sich meldet
+josan-wache	helfer	holl mi op'n Loopenden, wenn de Sperrung kümmt
+g:beleg	helfer	erinner die leute an die tankbelege
+g:beleg	helfer	erinnere Linus an den Tankzettel
+g:beleg	helfer	sag allen sie sollen Spritquittungen abgeben
+g:beleg	helfer	Tankbeleg von Max fehlt, nachfordern
+g:beleg	helfer	erinner dr Arvid an sein Tankzettel
+g:beleg	helfer	die fahrer wegen benzinbons anschreiben
+g:beleg	helfer	Bus 5 getankt, kein Beleg da, frag nach
+g:beleg	helfer	et fehlen Tankbelege, tritt dene op de Füß
+g:beleg	helfer	ick brauch die Quittungen vom Tanken, forder die an
+g:beleg	helfer	bitte Fahrer geben Papier von Tankstelle, erinnern
+g:beleg	helfer	d'Leit soin eanane Tankbelege bringa
+g:beleg	helfer	tankbelge anfordern
+g:beleg	helfer	Oda soll den Beleg vom Diesel nachreichen
+g:beleg	helfer	die Buchhaltung meckert, wir haben Spritkosten ohne Nachweis, hol die ran
+g:beleg	helfer	dor Sverre soll sei Danggzeddl herschigg'n
+g:beleg	helfer	alle mit offnem tankbeleg erinnern
+g:beleg	helfer	äh die Belege, also die vom Tanken, anmahnen bitte
+g:beleg	helfer	erinner an die Quittungen für Kasten 1
+g:beleg	helfer	wer getankt hat und nix hochgeladen, anstupsen
+g:beleg	helfer	Könntest du die ausstehenden Kraftstoffbelege freundlich einfordern
+g:beleg	helfer	de Tankzettels fehlen noch, frag na
+g:beleg	helfer	Dario hat schon dreimal getankt ohne Beleg, erinner ihn
+nachricht-senden	helfer	schreib enno er soll die weste mitbringen
+nachricht-senden	helfer	sag Linus dass das Tor offen ist
+nachricht-senden	helfer	schick dem Max: bin zehn Minuten später
+nachricht-senden	helfer	Nachricht an Oda, Parkplatz ist hinterm Haus
+nachricht-senden	helfer	schreib am Arvid dass i ihn um fünfe ahol
+nachricht-senden	helfer	an alle: büro ist freitag zu
+nachricht-senden	helfer	text an piet ruf mich an
+nachricht-senden	helfer	schick de Cleo en Nohreesch, ihr Paket es do
+nachricht-senden	helfer	ick will dem Sverre schreiben, dass der Schlüssel im Kasten liegt
+nachricht-senden	helfer	schreiben Elif danke für gestern
+nachricht-senden	helfer	schreib da Alba a Nachricht: Jacke liegt bei mir
+nachricht-senden	helfer	schreib joris das der code 4711 ist
+nachricht-senden	helfer	Gruppe Fahrer: bitte Autos sauber machen
+nachricht-senden	helfer	der Vermieter hat angerufen, richte Ida aus, sie soll die Heizung runterdrehen
+nachricht-senden	helfer	schigg dn Bruno: Foto hab ich griegt
+nachricht-senden	helfer	schrieb dario er sol morgen perso mitbrigen
+nachricht-senden	helfer	äh schreib dem, dem Enno, dass Geld ist raus
+nachricht-senden	helfer	kannst du der Belegschaft mitteilen dass es Weihnachtsessen gibt
+nachricht-senden	helfer	lass Max wissen: alles klar, passt so
+nachricht-senden	helfer	Richte Herrn Tannreich bitte meine besten Genesungswünsche aus
+nachricht-senden	helfer	segg Piet, ik kaam later
+nachricht-senden	helfer	nachricht an alle SAS: neue Vordrucke im Büro
+ohne:Nach der Verfügbarkeit fragen	helfer	frag enno ob er montag kann
+ohne:Nach der Verfügbarkeit fragen	helfer	schreib Linus, ob er Freitag Zeit hat
+ohne:Nach der Verfügbarkeit fragen	helfer	schick dem Max die Frage ob Samstag geht
+ohne:Nach der Verfügbarkeit fragen	helfer	kann die Oda am Dienstag, frag sie mal
+ohne:Nach der Verfügbarkeit fragen	helfer	frog dr Arvid, ob er am Do kennt
+ohne:Nach der Verfügbarkeit fragen	helfer	klär mit cleo ob sie mittwoch verfügbar ist
+ohne:Nach der Verfügbarkeit fragen	helfer	Piet Sonntag möglich? nachfragen
+ohne:Nach der Verfügbarkeit fragen	helfer	frach ens et Elif, ob et morje kann
+ohne:Nach der Verfügbarkeit fragen	helfer	ick will wissen ob Sverre nächste Woche Luft hat, hau ihn an
+ohne:Nach der Verfügbarkeit fragen	helfer	du fragen Dario kann arbeiten Feiertag
+ohne:Nach der Verfügbarkeit fragen	helfer	schreib am Bruno obs am Irtag geht
+ohne:Nach der Verfügbarkeit fragen	helfer	frag alba nachtschciht ob sie kann
+ohne:Nach der Verfügbarkeit fragen	helfer	anfrage an joris fürs wochenende
+ohne:Nach der Verfügbarkeit fragen	helfer	wir haben noch ne Lücke, horch mal bei Ida nach ob sie könnte
+ohne:Nach der Verfügbarkeit fragen	helfer	frach dn Enno, ob dor am 6. Zeid had
+ohne:Nach der Verfügbarkeit fragen	helfer	bevor ich plane: ist Linus am Montag zu haben, frag ihn
+ohne:Nach der Verfügbarkeit fragen	helfer	äh frag den Max, nee den Arvid, ob Freitag drin ist
+ohne:Nach der Verfügbarkeit fragen	helfer	frag die ganze Truppe wer am Samstag Lust und Zeit hätte
+ohne:Nach der Verfügbarkeit fragen	helfer	piet fragen ob geht donnerstag
+ohne:Nach der Verfügbarkeit fragen	helfer	Könntest du bei Frau Musterfeld anfragen, ob ihr der Dienstag möglich wäre
+ohne:Nach der Verfügbarkeit fragen	helfer	frag mol Oda, of se Maandag kann
+ohne:Nach der Verfügbarkeit fragen	helfer	schreib alle an ob sie an Silvester können
+g:team	helfer	schreib dem team in testdorf montag früher
+g:team	helfer	sag dem Trupp in Hanau dass der Kran später kommt
+g:team	helfer	schick der Kolonne Probeheim: Warnweste nicht vergessen
+g:team	helfer	info ans team musterstadt treffpunkt tor 2
+g:team	helfer	saag de Mannschaft in Übungstal Bescheid
+g:team	helfer	alle auf der Baustelle Modellingen: Pause verschoben
+g:team	helfer	Team Beispielhausen Nachricht Sperrung fällt aus
+g:team	helfer	dä Trupp en Testdorf soll wisse, morje Räje, Zeuch metbringe
+g:team	helfer	ick will dem Team von Kunde Eins sagen dass morgen Kontrolle kommt
+g:team	helfer	schreiben Gruppe Baustelle Hanau morgen 6 Uhr
+g:team	helfer	sogts da Partie in Probeheim dass d'Zufahrt zua is
+g:team	helfer	benachrichtige das team vom freitag
+g:team	helfer	temm testdorf bescheid geben parkverbot
+g:team	helfer	der Bauleiter hat grad angerufen, alle in Musterstadt sollen Helm tragen, gib das weiter
+g:team	helfer	saach dor Gollone in Hanau, dor Zuuch fährd ehor
+g:team	helfer	tema übungstal info handy laut
+g:team	helfer	äh gib den Leuten in, in Modellingen Bescheid dass es länger dauert
+g:team	helfer	alle die heute Nacht in Testdorf sind informieren
+g:team	helfer	Team Mittwoch: neuer Ansprechpartner
+g:team	helfer	Wärst du so gut, die Belegschaft vor Ort in Hanau zu unterrichten
+g:team	helfer	segg de Lüüd in Probeheim Bescheed
+g:team	helfer	Kolonne Kunde Zwei anschreiben wegen geändertem Zugang
+g:besatzung	helfer	schreib den leuten im bus 5 montag früher abfahrt
+g:besatzung	helfer	sag der Besatzung von Kombi 3 Treffpunkt Bahnhof
+g:besatzung	helfer	allen die im Kasten 1 mitfahren Bescheid geben
+g:besatzung	helfer	Nachricht an die Mitfahrer von Max
+g:besatzung	helfer	sag dene wo beim Arvid mitfahret, mir ganget um fünfe los
+g:besatzung	helfer	info an alle im kleinwagen 7 tanken vorher
+g:besatzung	helfer	Fahrgemeinschaft nach Testdorf anschreiben
+g:besatzung	helfer	saach dä Lück em Bus 6, dat et zehn Minute later wed
+g:besatzung	helfer	ick will der Autobesatzung von Piet sagen dass er krank is, anderer Wagen
+g:besatzung	helfer	Leute Auto Linus schreiben warten Parkplatz
+g:besatzung	helfer	de wo im Bus 5 hocka, soin Brotzeit mitnehma
+g:besatzung	helfer	besatzung bus 6 informiern
+g:besatzung	helfer	wer bei oda im auto sitzt soll wissen abholung am rathaus
+g:besatzung	helfer	der Kombi springt nicht an, sag den Insassen dass sie mit dem Bus fahren
+g:besatzung	helfer	de Besatzung vom Gasdn soll um viere dasein
+g:besatzung	helfer	mitfahrer von enno bescheidsagen
+g:besatzung	helfer	äh die Crew, also die vom Bus 5, über die neue Uhrzeit informieren
+g:besatzung	helfer	Besatzung Hanau Dienstag: Ausweise einpacken
+g:besatzung	helfer	gib allen aus Darios Wagen die Adresse durch
+g:besatzung	helfer	Würdest du bitte die Fahrzeugbesatzung von Frau Fantasius benachrichtigen
+g:besatzung	helfer	segg de Lüüd in'n Bus, wi führt glieks
+g:besatzung	helfer	die Truppe, die mit Sverre rüberfährt, anfunken: Umleitung
+plan-f1	helfer	wer ist montag wo
+plan-f1	helfer	wo steckt heute jeder
+plan-f1	helfer	wer ist gerade in Testdorf
+plan-f1	helfer	zeig mir wer morgen wo eingeteilt ist
+plan-f1	helfer	wo isch dr Max am Freitag
+plan-f1	helfer	wo ist linus dienstag
+plan-f1	helfer	Belegung Baustellen Mittwoch, Namen
+plan-f1	helfer	wo sin dann all hück am schaffe
+plan-f1	helfer	ick will wissen wer Donnerstag in Hanau steht
+plan-f1	helfer	wer arbeiten heute Probeheim
+plan-f1	helfer	wo is da Arvid heit
+plan-f1	helfer	wer is moin auf welcha baustell
+plan-f1	helfer	wo ost piet heute
+plan-f1	helfer	der Kunde fragt wer von uns gerade bei ihm ist
+plan-f1	helfer	wär is dn Samsdaach draußen
+plan-f1	helfer	äh wer war, nee wer ist übermorgen in Übungstal
+plan-f1	helfer	Einteilung heute bitte
+plan-f1	helfer	wo hat Cleo diese Woche Dienst
+plan-f1	helfer	wen haben wir am 4. im Einsatz
+plan-f1	helfer	wer sitzt nachher in Modellingen auf Schicht
+plan-f1	helfer	Könntest du mir eine Übersicht geben, wer wo tätig ist
+plan-f1	helfer	wokeen is wo vundaag
+plan-f3	helfer	wer ist als sakra befähigt
+plan-f3	helfer	wer darf in Testdorf die Aufsicht machen
+plan-f3	helfer	wer könnte montag SAS übernehmen vom Schein her
+plan-f3	helfer	wen kann ich als BüP einsetzen
+plan-f3	helfer	wer hot dr Schein für Sakra
+plan-f3	helfer	welche leute dürfen absperrposten machen
+plan-f3	helfer	wer kann Sipo in Hanau
+plan-f3	helfer	wä kann dann Opsich maache
+plan-f3	helfer	ick brauch wen mit SAS Schein, wer hat den
+plan-f3	helfer	wer kann machen Chef von Sicherung
+plan-f3	helfer	wea derf ois Sakra ois ran
+plan-f3	helfer	wär hat dn die Ausbildung zum BüP
+plan-f3	helfer	wer ist geschult für Gleisbau Muster
+plan-f3	helfer	der Kunde verlangt eine Aufsicht mit Berechtigung, wer kommt da in Frage
+plan-f3	helfer	wer kan sakra machn
+plan-f3	helfer	kann der Linus auch als Aufsicht eingesetzt werden
+plan-f3	helfer	äh wer darf nochmal, also wer kann Sicherungsaufsicht
+plan-f3	helfer	wer taugt für die Funktion in Probeheim
+plan-f3	helfer	welche Mitarbeiter sind für 160 km/h Strecken qualifiziert
+plan-f3	helfer	Wer wäre fachlich in der Lage, die Sakra zu stellen
+plan-f3	helfer	wokeen kann de Upsicht
+plan-f3	helfer	hat außer Max noch jemand die Befähigung zum Sakra
+fg-f5	helfer	wo ist montag noch platz im bus
+fg-f5	helfer	hat der Kombi 3 noch nen Sitz frei
+fg-f5	helfer	wer hat noch Platz im Auto
+fg-f5	helfer	passt der Linus noch bei Max mit rein
+fg-f5	helfer	isch em Bus 5 no ebbes frei
+fg-f5	helfer	freie sitze nach testdorf
+fg-f5	helfer	Bus 6 voll?
+fg-f5	helfer	es em Kaste noch Plaatz för eine
+fg-f5	helfer	ick muss noch wen mitnehmen lassen, wo is n Sitz
+fg-f5	helfer	Auto Platz eine Person gibt
+fg-f5	helfer	kann i wo no mitfoahrn lossn, da Neue braucht an Platz
+fg-f5	helfer	wie viele plätze sind noch frei im kleinwagen
+fg-f5	helfer	welcher wagen is nich voll
+fg-f5	helfer	der Arvid hat Autopanne, in welches Fahrzeug passt er noch
+fg-f5	helfer	Is in eurm Audo noch ä Bladz
+fg-f5	helfer	wo noch blatz im auto
+fg-f5	helfer	äh im Bus, im Fünfer, ist da noch einer frei
+fg-f5	helfer	Mitfahrplatz Hanau Dienstag
+fg-f5	helfer	wieviel leute gehen noch in den bus 6
+fg-f5	helfer	zwei Mann plus Werkzeug, welches Auto hat Luft
+fg-f5	helfer	Gäbe es in einem der Fahrzeuge noch eine freie Sitzgelegenheit
+fg-f5	helfer	is noch Platz in'n Waag
+unt-f2	helfer	wo ist montag noch platz im haus
+unt-f2	helfer	welche Unterkunft ist komplett leer
+unt-f2	helfer	gibt es ein freies Haus für nächste Woche
+unt-f2	helfer	steht die Pension Probe leer
+unt-f2	helfer	welches Häusle isch no frei
+unt-f2	helfer	freie wohnungen ab fr
+unt-f2	helfer	leere Quartiere?
+unt-f2	helfer	wat für Hüser sin frei
+unt-f2	helfer	ick brauch ne Bude für vier Mann, welche is frei
+unt-f2	helfer	Haus frei wo schlafen neue Kollege
+unt-f2	helfer	gibts no a freie Unterkunft
+unt-f2	helfer	welche häuser sind unbelegt
+unt-f2	helfer	wo kann noch wer unterkommen
+unt-f2	helfer	Kunde Eins verlängert, wir müssen Leute unterbringen, welches Haus ist noch frei
+unt-f2	helfer	welche Wohnung is ni belegd
+unt-f2	helfer	welche heuser sind lehr
+unt-f2	helfer	äh haben wir noch ein Zimmer, also irgendwo im Haus Muster oder so
+unt-f2	helfer	Bettenplatz Haus ab Januar
+unt-f2	helfer	in welcher Unterkunft wohnt gerade keiner
+unt-f2	helfer	Ließe sich sagen, welche Häuser derzeit zur Verfügung stehen
+unt-f2	helfer	wokeen Huus is noch free
+unt-f2	helfer	Platz für Piet in einem der Häuser?
+plan-f6	helfer	wo ist montag noch ein platz offen im plan
+plan-f6	helfer	was ist in KW 3 noch unbesetzt
+plan-f6	helfer	offene Posten nächste Woche
+plan-f6	helfer	welche Schichten haben noch keinen Mann
+plan-f6	helfer	wo fehlet ons no Leit in KW 5
+plan-f6	helfer	offene stellen januar
+plan-f6	helfer	Lücken im Plan KW 2?
+plan-f6	helfer	wat es en de nächste Woch noch nit besetz
+plan-f6	helfer	zeig ma wo noch keener drinsteht in KW 8
+plan-f6	helfer	welche Schicht leer diese Woche
+plan-f6	helfer	wo san no Löcher im Plan
+plan-f6	helfer	welche posten sind kw 4 offn
+plan-f6	helfer	wo steht noch kein Name
+plan-f6	helfer	der Kunde will wissen ob alles besetzt ist, was ist noch offen in KW 6
+plan-f6	helfer	wo sin noch Lüggn in dor Woche
+plan-f6	helfer	offne schciten kw 7
+plan-f6	helfer	äh die unbesetzten, für Kalenderwoche 9
+plan-f6	helfer	Liste der freien Posten bitte
+plan-f6	helfer	wie viele Stellen sind nächste Woche noch zu vergeben
+plan-f6	helfer	Welche Einsätze sind derzeit noch ohne Personal
+plan-f6	helfer	wat is in KW 10 noch free
+plan-f6	helfer	noch nicht vergebene Sakra Schichten
+lohn-f3	helfer	warum geht Linus seine Abrechnung nicht raus
+lohn-f3	helfer	was hält die Abrechnung von Max auf
+lohn-f3	helfer	Oda Lohn hängt, woran liegts
+lohn-f3	helfer	was fehlt noch bevor ich Arvid abrechnen kann
+lohn-f3	helfer	worom isch em Piet sei Abrechnung net fertig
+lohn-f3	helfer	cleo abrechnung blockiert?
+lohn-f3	helfer	Grund Sperre Abrechnung Sverre
+lohn-f3	helfer	woran häng dem Elif sin Avrechnung
+lohn-f3	helfer	ick kann Joris nich abrechnen, wieso
+lohn-f3	helfer	Abrechnung Dario nicht gehen, was Problem
+lohn-f3	helfer	warum is am Bruno sei Lohn no ned durch
+lohn-f3	helfer	was verhindert albas abrechnung
+lohn-f3	helfer	Ida anrechnung geht nich wiso
+lohn-f3	helfer	Enno hat schon zweimal angerufen wegen Geld, was steht da noch im Weg
+lohn-f3	helfer	was glemmd bei dor Abrechnung vom Linus
+lohn-f3	helfer	fehlen bei Max noch Belege für die Abrechnung
+lohn-f3	helfer	äh beim, beim Arvid, wieso kann man den nicht abschließen
+lohn-f3	helfer	offene Punkte Abrechnung Oda
+lohn-f3	helfer	kann ich Piet abrechnen oder fehlt was
+lohn-f3	helfer	Könntest du prüfen, was der Abrechnung von Frau Testmann entgegensteht
+lohn-f3	helfer	worüm kummt Cleo ehr Afreken nich rut
+lohn-f3	helfer	Joris Lohnlauf roter Punkt, warum
+lohn-f14	helfer	wie viel kriegt Linus diesen Monat
+lohn-f14	helfer	Abrechnung Max Summe
+lohn-f14	helfer	was kommt bei Oda netto raus
+lohn-f14	helfer	Betrag Abrechnung Arvid November
+lohn-f14	helfer	wie viel isch em Piet sei Lohn
+lohn-f14	helfer	cleo brutto oktober
+lohn-f14	helfer	wie hoch sverre auszahlung
+lohn-f14	helfer	wat verdient et Elif dä Mond
+lohn-f14	helfer	ick will die Zahl, was kriegt Joris überwiesen
+lohn-f14	helfer	Dario wie viel Euro Abrechnung
+lohn-f14	helfer	wos kriagt da Bruno raus
+lohn-f14	helfer	albas lohn in zahlen
+lohn-f14	helfer	ida netto dezmber
+lohn-f14	helfer	Enno fragt am Telefon wie viel er bekommt, sag mir den Betrag
+lohn-f14	helfer	wie viele Stunden stehn in dor Abrechnung vom Linus
+lohn-f14	helfer	Gesamtsumme Lohn Max 2026
+lohn-f14	helfer	äh was war das, das Brutto vom Arvid
+lohn-f14	helfer	Zuschläge von Oda, wie viel Euro
+lohn-f14	helfer	wie hoch fällt Piets Gehalt aus
+lohn-f14	helfer	Wären Sie so freundlich, mir die Höhe der Abrechnung von Herrn Morgental zu nennen
+lohn-f14	helfer	woveel kriggt Cleo
+lohn-f14	helfer	Abzüge bei Joris wie hoch
+lohn-f20	helfer	wer hat seine Abrechnung schon
+lohn-f20	helfer	bei wem ist der Lohnzettel rausgegangen
+lohn-f20	helfer	abgelegte Abrechnungen November
+lohn-f20	helfer	welche Abrechnungen liegen schon ab
+lohn-f20	helfer	wer hot sein Zettel scho kriegt
+lohn-f20	helfer	an wen wurde schon verschickt
+lohn-f20	helfer	liste fertige abrechnungen
+lohn-f20	helfer	wä hät sing Avrechnung ald
+lohn-f20	helfer	ick will sehn wen wir schon abgerechnet und zugestellt haben
+lohn-f20	helfer	wer schon bekommen Papier Lohn
+lohn-f20	helfer	welche san scho im Ordner
+lohn-f20	helfer	wem seine abrechnung ist raus
+lohn-f20	helfer	hat Linus seine schon bekommen
+lohn-f20	helfer	die Leute fragen schon, zeig mir wer die Abrechnung bereits hat
+lohn-f20	helfer	für wän is se schon abgelegt
+lohn-f20	helfer	wer hatt schon abrechung bekomen
+lohn-f20	helfer	äh bei welchen ist das Ding, die Abrechnung, schon draußen
+lohn-f20	helfer	Archiv Abrechnungen Oktober, wer ist drin
+lohn-f20	helfer	liegt für Max die Novemberabrechnung schon ab
+lohn-f20	helfer	Könntest du mir die Personen nennen, deren Abrechnung bereits zugestellt wurde
+lohn-f20	helfer	wokeen hett sien Afreken al
+lohn-f20	helfer	ausgegebene Lohnzettel diesen Monat
+pers-f7	helfer	was haben wir für Schutzkleidung ausgegeben in Euro
+pers-f7	helfer	Kosten PSA dieses Jahr
+pers-f7	helfer	wie teuer waren die Helme und Westen
+pers-f7	helfer	Summe Arbeitsschutzklamotten 2026
+pers-f7	helfer	was hend mir für Stiefel zahlt
+pers-f7	helfer	psa geld jahr
+pers-f7	helfer	Ausgaben Sicherheitsschuhe
+pers-f7	helfer	wat han uns de Schotzsaache jekoss
+pers-f7	helfer	ick brauch die Zahl, was ging für Warnzeug drauf
+pers-f7	helfer	wie viel Euro Helm Jacke Hose dies Jahr
+pers-f7	helfer	wos hod de Schutzausrüstung heier gfressn
+pers-f7	helfer	was kostn die handschuh insgesamt
+pers-f7	helfer	Budget PSA verbraucht?
+pers-f7	helfer	der Steuerberater fragt nach den Aufwendungen für Schutzausrüstung
+pers-f7	helfer	was had uns dor Arbeitsschutz an Glamotten gegosded
+pers-f7	helfer	kosten schutzausrustung 2026
+pers-f7	helfer	äh die Ausgaben, also für PSA, seit Januar
+pers-f7	helfer	wie viel haben wir in Regenjacken gesteckt
+pers-f7	helfer	PSA Kosten letztes Quartal
+pers-f7	helfer	Könnten Sie mir die Höhe der Aufwendungen für Schutzausstattung nennen
+pers-f7	helfer	wat hebbt de Westen kost
+pers-f7	helfer	teuerster Posten bei der Schutzausrüstung dieses Jahr
+pers-f17	helfer	was haben wir an Schutzkleidung ausgegeben und an wen
+pers-f17	helfer	wer hat welchen Helm
+pers-f17	helfer	Liste PSA Ausgabe
+pers-f17	helfer	was hat Max alles an Schutzzeug
+pers-f17	helfer	was hat dr Linus an Klamotta kriegt
+pers-f17	helfer	oda schuhe bekommen?
+pers-f17	helfer	ausgegebene Westen
+pers-f17	helfer	wä hät alles en Helm
+pers-f17	helfer	ick will sehn wat der Arvid an PSA hat
+pers-f17	helfer	wer hat Jacke von Firma
+pers-f17	helfer	wer hod scho Stiefel kriagt
+pers-f17	helfer	welche psa hat piet
+pers-f17	helfer	hat sverre handschuhe gekriegt
+pers-f17	helfer	vor der Kontrolle muss ich wissen, wer alles eine Warnweste bekommen hat
+pers-f17	helfer	was had de Cleo alles gegriechd an Schutzzeuch
+pers-f17	helfer	ausgbene schutzausrüstng
+pers-f17	helfer	äh der Joris, hat der schon, also was hat der an Ausrüstung
+pers-f17	helfer	PSA Bestand bei den Leuten
+pers-f17	helfer	welche Sachen sind aktuell an Dario raus
+pers-f17	helfer	Ließe sich nachsehen, welche Schutzausstattung Frau Fantasius erhalten hat
+pers-f17	helfer	wat för Tüüg hett Elif
+pers-f17	helfer	Übersicht wer was trägt von uns: Helme, Schuhe, Westen
+pers-f19	helfer	wie viele Krankheitstage hatten wir insgesamt
+pers-f19	helfer	Krankentage ganze Firma
+pers-f19	helfer	wie oft waren die Leute dieses Jahr krank
+pers-f19	helfer	Krankenstand 2026
+pers-f19	helfer	wie viel Dag warn mir älle krank
+pers-f19	helfer	krankheitstage november alle
+pers-f19	helfer	Summe krank alle Mitarbeiter
+pers-f19	helfer	wie vill Krankheitsdaach hatte mer
+pers-f19	helfer	ick brauch die Gesamtzahl Kranktage
+pers-f19	helfer	wie viel Tage krank alle Leute Jahr
+pers-f19	helfer	wia vui Krankheitstog hama ghabt
+pers-f19	helfer	kranktage gesamt letztes qartal
+pers-f19	helfer	wie krank war die Belegschaft im Winter
+pers-f19	helfer	die Versicherung will wissen, wie viele Ausfalltage wegen Krankheit es gab
+pers-f19	helfer	wie viel Gronkheidsdaache im Herbsd
+pers-f19	helfer	wiveil grankentage im märz
+pers-f19	helfer	äh Krankheitstage, also alle zusammen, dieses Jahr
+pers-f19	helfer	Krankmeldungen in Tagen, Betrieb
+pers-f19	helfer	waren es dieses Jahr mehr Krankheitstage als letztes
+pers-f19	helfer	Könnten Sie mir die Summe aller Krankheitstage mitteilen
+pers-f19	helfer	woveel Daag weern de Lüüd krank
+pers-f19	helfer	Ausfall wegen Krankheit insgesamt
+pers-f32	helfer	wie viele Krankheitstage hatte Linus
+pers-f32	helfer	Krankentage Max
+pers-f32	helfer	wie oft war Oda dieses Jahr krank
+pers-f32	helfer	Arvid krank 2026
+pers-f32	helfer	wie viel Dag war dr Piet krank
+pers-f32	helfer	cleo krankheitstage november
+pers-f32	helfer	Sverre wie lange krank insgesamt
+pers-f32	helfer	wie off wor et Elif krank
+pers-f32	helfer	ick will wissen wie viel der Joris gefehlt hat wegen Krankheit
+pers-f32	helfer	Dario viel krank? wie Tage
+pers-f32	helfer	wia vui Tog war da Bruno krank
+pers-f32	helfer	alba kranktage
+pers-f32	helfer	ida krank wieviele tage heuer
+pers-f32	helfer	Enno meldet sich ständig ab, wie viele Krankentage hat er oder sie schon
+pers-f32	helfer	wie viel Daache war dor Linus im Gronkenschein
+pers-f32	helfer	wi oft war max grank
+pers-f32	helfer	äh der Arvid, wie viele Tage war der jetzt krank
+pers-f32	helfer	Krankheitsbilanz Oda
+pers-f32	helfer	wie viele Tage hat Piet krankgemacht im März
+pers-f32	helfer	Wären Sie so nett, mir die Krankheitstage von Herrn Brachfeld zu nennen
+pers-f32	helfer	wo lang weer Cleo krank
+pers-f32	helfer	Joris seine Ausfalltage wegen Krankheit
+fg-f20	helfer	welche Fahrt ist noch unvollständig
+fg-f20	helfer	wo fehlt der Treffpunkt
+fg-f20	helfer	bei welcher Fahrt fehlt die Uhrzeit
+fg-f20	helfer	welche Fahrten haben Lücken
+fg-f20	helfer	wo isch koi Abfahrtszeit eitrage
+fg-f20	helfer	touren ohne treffpunkt
+fg-f20	helfer	Fahrt ohne Zeit?
+fg-f20	helfer	bei welcher Fuhr weiß mer nit, wo et losjeht
+fg-f20	helfer	ick seh nich, welche Fahrt is noch nich komplett
+fg-f20	helfer	welche Fahrt Info nicht da
+fg-f20	helfer	wo fehlt no wos bei de Foahrten
+fg-f20	helfer	welche fahrt hat kein ziel
+fg-f20	helfer	Angaben fehlen Fahrgemeinschaft
+fg-f20	helfer	die Jungs fragen wo sie warten sollen, bei welchen Fahrten steht nix drin
+fg-f20	helfer	bei welcher Fahrd fehld dor Dreffpunggd
+fg-f20	helfer	farten wo was felt
+fg-f20	helfer	äh die Fahrten, wo noch was nicht eingetragen ist
+fg-f20	helfer	unvollständige Fahrten nächste Woche
+fg-f20	helfer	welche Anreise hat noch keine Startzeit
+fg-f20	helfer	Gibt es Fahrten, bei denen Angaben wie der Treffpunkt ausstehen
+fg-f20	helfer	wecke Fohrt hett keen Droopunkt
+fg-f20	helfer	vor dem Verschicken: welche Fahrt ist noch nicht fertig ausgefüllt
+fz-f25	helfer	welches Auto hat noch keinen Fahrer
+fz-f25	helfer	wo fehlt der Fahrer
+fz-f25	helfer	Wagen ohne Fahrer Montag
+fz-f25	helfer	wer fehlt am Steuer, welcher Bus
+fz-f25	helfer	welches Auto hot koin Fahrer
+fz-f25	helfer	busse ohne fahrer
+fz-f25	helfer	Fahrerlos diese Woche?
+fz-f25	helfer	wat för en Kaar hät keine Fahrer
+fz-f25	helfer	ick will wissen welche Karre keener fährt
+fz-f25	helfer	Auto kein Mensch fahren welches
+fz-f25	helfer	bei wäichm Bus fehlt da Fahrer
+fz-f25	helfer	welcher kombi hat niemand am steuer
+fz-f25	helfer	ist beim Bus 6 ein Fahrer eingetragen oder bei welchem fehlt er
+fz-f25	helfer	der Kasten soll morgen los, aber steht da überhaupt ein Fahrer, bei welchen Wagen fehlt einer
+fz-f25	helfer	welches Audo had keen dor fährd
+fz-f25	helfer	fahzeuge one fahrer
+fz-f25	helfer	äh welche Fahrzeuge, die wo noch keinen Fahrer haben
+fz-f25	helfer	Fahrzeug unbesetzt am Lenkrad
+fz-f25	helfer	welchem Wagen muss ich noch einen Fahrer zuteilen
+fz-f25	helfer	Könntest du mir die Fahrzeuge ohne eingetragenen Fahrer nennen
+fz-f25	helfer	wecke Waag hett keen Fohrer
+fz-f25	helfer	gibts ein Auto wo nur Mitfahrer sind
+unt-f18	helfer	hat das Haus Muster WLAN
+unt-f18	helfer	gibt es in der Pension eine Küche
+unt-f18	helfer	hat die Wohnung Parkplätze
+unt-f18	helfer	ist im Haus ein Trockner
+unt-f18	helfer	hots in dr Wohnung a Waschmaschin
+unt-f18	helfer	pension probe bettwäsche dabei?
+unt-f18	helfer	Haustiere erlaubt Haus Muster
+unt-f18	helfer	jitt et en dem Huus en Dusch
+unt-f18	helfer	ick will wissen ob die Bude nen Fernseher hat
+unt-f18	helfer	Wohnung Modell Kühlschrank ist da
+unt-f18	helfer	hod des Haus an Balkon
+unt-f18	helfer	wie viele bäder hat das haus muster
+unt-f18	helfer	ist Frühstück dabei in der Pension
+unt-f18	helfer	die Jungs haben nasse Klamotten, kann man da irgendwo trocknen
+unt-f18	helfer	gibds dorde nä Herd
+unt-f18	helfer	hat wonung mikrowele
+unt-f18	helfer	äh die Wohnung, hat die, also, Heizung und warmes Wasser
+unt-f18	helfer	Rauchen im Haus Muster erlaubt?
+unt-f18	helfer	kann man in der Pension Wäsche waschen
+unt-f18	helfer	Verfügt das Haus über eine Spülmaschine
+unt-f18	helfer	hett dat Huus en Goorn
+unt-f18	helfer	Ausstattung Küche Wohnung Modell, gibts Töpfe
+unt-f20	helfer	wo liegt das Haus Muster
+unt-f20	helfer	Adresse Pension Probe
+unt-f20	helfer	wie heißt der Vermieter von der Wohnung Modell
+unt-f20	helfer	Telefonnummer Pension
+unt-f20	helfer	wo isch des Haus Muster gnau
+unt-f20	helfer	haus muster daten
+unt-f20	helfer	Code Schlüsselkasten Wohnung
+unt-f20	helfer	wo es die Pension, Stroß un Nummer
+unt-f20	helfer	ick brauch die Anschrift von der Bude
+unt-f20	helfer	Haus wo Straße sagen
+unt-f20	helfer	wia is d'Adress vo da Pension
+unt-f20	helfer	was kostet haus muster pro nacht
+unt-f20	helfer	wie viele betten hat die wohnung modell
+unt-f20	helfer	der Lieferant steht rum, schick mir die Straße vom Haus Muster
+unt-f20	helfer	wo griesch ich dn Schlüssl für de Wohnung
+unt-f20	helfer	adrese penson probe
+unt-f20	helfer	äh die, die Wohnung Modell, wo ist die nochmal
+unt-f20	helfer	Ansprechpartner Unterkunft Haus Muster
+unt-f20	helfer	Infos zur Pension Probe bitte
+unt-f20	helfer	Wären Sie so gut, mir die Kontaktdaten der Unterkunft zu geben
+unt-f20	helfer	woneem is dat Huus Muster
+unt-f20	helfer	Check-in Zeit Pension Probe
+unt-f19	helfer	wie viele Nächte waren die Häuser letzten Monat belegt
+unt-f19	helfer	Auslastung November
+unt-f19	helfer	Übernachtungen 2026 gesamt
+unt-f19	helfer	wie war die Belegung im Sommer
+unt-f19	helfer	wie viel Nächt hend mir im Oktober ghet
+unt-f19	helfer	nächte haus muster jahr
+unt-f19	helfer	Auslastung letzte Woche rückblickend
+unt-f19	helfer	wie voll wor et Huus em Fröhjohr
+unt-f19	helfer	ick brauch die Nächtezahl fürs dritte Quartal
+unt-f19	helfer	wie viel Nacht Pension letzte Monat
+unt-f19	helfer	wia vui Übernachtunga warn im Mai
+unt-f19	helfer	auslastug q1
+unt-f19	helfer	welche wohnung stand im herbst am meisten leer
+unt-f19	helfer	für die Abrechnung mit der Pension brauche ich die Zahl der Nächte im Dezember
+unt-f19	helfer	wie ausgelasded war mor im Agusd
+unt-f19	helfer	nechte pro person märz
+unt-f19	helfer	äh die Auslastung, aber vom letzten Jahr
+unt-f19	helfer	Nächte je Unterkunft seit Januar
+unt-f19	helfer	wie oft war Linus letzten Monat dort über Nacht
+unt-f19	helfer	Könnten Sie mir die Belegungsquote des vergangenen Halbjahres nennen
+unt-f19	helfer	woveel Nachten weer de Pension vull in'n Juni
+unt-f19	helfer	Vergleich Auslastung Oktober und September
+unt-f21	helfer	wie voll sind die Häuser gerade
+unt-f21	helfer	aktuelle Auslastung
+unt-f21	helfer	wie viel Prozent der Betten sind belegt
+unt-f21	helfer	sind wir in den Unterkünften gut ausgelastet
+unt-f21	helfer	wie voll isch's grad in de Wohnunga
+unt-f21	helfer	belegung jetzt
+unt-f21	helfer	Betten belegt von gesamt
+unt-f21	helfer	wie voll es et em Moment en de Hüser
+unt-f21	helfer	ick will n Überblick wie ausgelastet die Buden sind
+unt-f21	helfer	Haus voll Prozent jetzt
+unt-f21	helfer	wia voi san de Quartiere
+unt-f21	helfer	auslastng unterkünfte aktuel
+unt-f21	helfer	zahlen wir grad für leere Betten
+unt-f21	helfer	der Chef fragt, ob sich die Wohnungen lohnen, wie sind sie derzeit ausgelastet
+unt-f21	helfer	wie voll sin de Zimmor
+unt-f21	helfer	wie fol sind die heuser
+unt-f21	helfer	äh die Auslastung, so allgemein, von den Unterkünften
+unt-f21	helfer	Belegungsgrad heute
+unt-f21	helfer	wie gut sind unsere Quartiere genutzt
+unt-f21	helfer	Könntest du mir die derzeitige Auslastung der Unterkünfte darlegen
+unt-f21	helfer	wo vull is dat bi uns in de Hüser
+unt-f21	helfer	Stand Bettenbelegung
+pro-f1	helfer	können wir den Auftrag von Kunde Eins noch annehmen
+pro-f1	helfer	FWD will ab Montag vier Leute, sagen wir zu?
+pro-f1	helfer	geht der neue Auftrag noch
+pro-f1	helfer	Anfrage Kunde Zwei machbar?
+pro-f1	helfer	kennet mir den Job in Testdorf no nemma
+pro-f1	helfer	auftrag annehmen ja nein
+pro-f1	helfer	Zusage an Gleisbau Muster möglich?
+pro-f1	helfer	künne mer dä Opdrag noch anholle
+pro-f1	helfer	ick hab ne Anfrage für März, nehmen wir die
+pro-f1	helfer	neue Arbeit Kunde können wir sagen ja
+pro-f1	helfer	kemma den Auftrag no nehma
+pro-f1	helfer	köne wir den aufrag anehmen
+pro-f1	helfer	dürfen wir FWD zusagen
+pro-f1	helfer	grad am Telefon: sechs Posten zwei Wochen Hanau, sagen wir ja
+pro-f1	helfer	gönn mir das noch mid dazunähm
+pro-f1	helfer	kunde fragt ob wir machen können, was sagen
+pro-f1	helfer	äh der Auftrag, also der neue, passt der
+pro-f1	helfer	sollen wir das Angebot annehmen oder absagen
+pro-f1	helfer	noch eine Baustelle obendrauf drin?
+pro-f1	helfer	Wäre es uns möglich, die Anfrage von Kunde Eins anzunehmen
+pro-f1	helfer	könnt wi den Opdrag noch nehmen
+pro-f1	helfer	lohnt und geht der Zusatzauftrag am Wochenende
+plan-f29	helfer	reichen unsere Leute nächste Woche
+plan-f29	helfer	haben wir genug Personal im Januar
+plan-f29	helfer	kommen wir mit der Mannschaft hin
+plan-f29	helfer	sind wir über Ostern ausreichend besetzt
+plan-f29	helfer	langet ons d'Leit in KW 5
+plan-f29	helfer	genug leute montag?
+plan-f29	helfer	Personal ausreichend KW 3
+plan-f29	helfer	han mer jenoch Lück för nächste Woch
+plan-f29	helfer	ick frag mich ob wir das mit den Leuten schaffen nächste Woche
+plan-f29	helfer	wir genug Arbeiter Freitag ja
+plan-f29	helfer	san mia gnua Leit fia übernächste Wochn
+plan-f29	helfer	haben wir zu wenig leute in februar
+plan-f29	helfer	reicht die belegschaft
+plan-f29	helfer	drei haben Urlaub, kommen wir trotzdem rum
+plan-f29	helfer	hamm mir genuch Leude
+plan-f29	helfer	reichn die leut nechste woche
+plan-f29	helfer	äh sind wir, also nächste Woche, genug
+plan-f29	helfer	Engpass beim Personal in Sicht?
+plan-f29	helfer	müssen wir Leiharbeiter holen oder reicht es
+plan-f29	helfer	Ließe sich sagen, ob unsere Kapazität nächste Woche genügt
+plan-f29	helfer	hebbt wi noog Lüüd
+plan-f29	helfer	Personaldecke zwischen den Jahren ok?
+ma-f8	helfer	wer fährt morgen mit mir
+ma-f8	helfer	mit wem sitz ich im Auto
+ma-f8	helfer	wer ist noch in meinem Bus
+ma-f8	helfer	wer sind meine Mitfahrer
+ma-f8	helfer	mit wem fahr i am Montag
+ma-f8	helfer	wer mit mir auto
+ma-f8	helfer	meine Fahrgemeinschaft Namen
+ma-f8	helfer	met wem fahr ich dann
+ma-f8	helfer	ick will wissen wer bei mir mit drin is
+ma-f8	helfer	ich fahren zusammen wer
+ma-f8	helfer	wea foaht ois mit mia mit
+ma-f8	helfer	mit wehm far ich
+ma-f8	helfer	fährt der Linus mit mir
+ma-f8	helfer	damit ich Kaffee für alle mitbringe, wer hockt morgen bei mir drin
+ma-f8	helfer	wär is bei mir im Audo
+ma-f8	helfer	wer noch in unser auto
+ma-f8	helfer	äh wer war das nochmal, der mit mir fährt
+ma-f8	helfer	bin ich alleine oder kommt wer mit
+ma-f8	helfer	wen muss ich alles mitnehmen
+ma-f8	helfer	Dürfte ich erfahren, wer mich auf der Fahrt begleitet
+ma-f8	helfer	wokeen föhrt mit mi
+ma-f8	helfer	Mitfahrer Dienstag?
+ma_abfahrt	helfer	wann gehts morgen los
+ma_abfahrt	helfer	wer holt mich ab
+ma_abfahrt	helfer	wo ist Treffpunkt
+ma_abfahrt	helfer	um wie viel Uhr Abfahrt
+ma_abfahrt	helfer	wo soll i morga standa
+ma_abfahrt	helfer	wann kommt der bus mich holen
+ma_abfahrt	helfer	Abfahrtsort morgen?
+ma_abfahrt	helfer	wann fahre mer loss un vun wo
+ma_abfahrt	helfer	ick steh vor der Tür, wann kommt ihr
+ma_abfahrt	helfer	wo warten Auto für mich
+ma_abfahrt	helfer	wann foahn ma
+ma_abfahrt	helfer	wan is abfart
+ma_abfahrt	helfer	muss ich selber zum Bahnhof oder holt mich wer
+ma_abfahrt	helfer	mein Wecker, deshalb: um welche Zeit muss ich am Treffpunkt sein
+ma_abfahrt	helfer	wo dreffm mor uns
+ma_abfahrt	helfer	wer nimmt mich morgen früh mit und wann
+ma_abfahrt	helfer	äh wann war nochmal, also Abfahrt
+ma_abfahrt	helfer	Treffpunkt Montag Uhrzeit
+ma_abfahrt	helfer	wie komm ich hin, fährt mich einer, wann
+ma_abfahrt	helfer	Könnten Sie mir Ort und Zeit der Abfahrt mitteilen
+ma_abfahrt	helfer	wann geiht dat los
+ma_abfahrt	helfer	holt der Max mich an der Haltestelle ab
+ma-f1	helfer	wann muss ich morgen arbeiten
+ma-f1	helfer	wo bin ich Montag
+ma-f1	helfer	was hab ich nächste Woche für Schichten
+ma-f1	helfer	mein Dienst heute
+ma-f1	helfer	wann han i Schicht
+ma-f1	helfer	meine baustelle morgen
+ma-f1	helfer	hab ich Samstag frei
+ma-f1	helfer	wo moss ich morje hin schaffe
+ma-f1	helfer	ick wollt ma wissen wann ick dran bin
+ma-f1	helfer	ich morgen arbeit wann
+ma-f1	helfer	wos hob i moang
+ma-f1	helfer	wan fengt meine schicht an
+ma-f1	helfer	bis wann geht mein Dienst heute
+ma-f1	helfer	meine Frau will planen, an welchen Tagen arbeite ich diese Woche
+ma-f1	helfer	wo mussch morchn ran
+ma-f1	helfer	meine schciht morgen
+ma-f1	helfer	äh hab ich, also morgen, Früh oder Nacht
+ma-f1	helfer	mein Plan für Januar
+ma-f1	helfer	welche Funktion hab ich am Dienstag
+ma-f1	helfer	Würden Sie mir bitte sagen, wann mein nächster Einsatz ist
+ma-f1	helfer	wanneer mutt ik wedder ran
+ma-f1	helfer	bin ich Feiertag eingeteilt
+ma_psa_neu	helfer	mein Helm ist kaputt
+ma_psa_neu	helfer	brauch neue Weste
+ma_psa_neu	helfer	meine Schuhe sind durch
+ma_psa_neu	helfer	Jacke zu klein
+ma_psa_neu	helfer	i brauch neie Handschuh, die alde hend Löcher
+ma_psa_neu	helfer	warnhose gerissen neue bitte
+ma_psa_neu	helfer	Gehörschutz verloren brauch ersatz
+ma_psa_neu	helfer	ming Scholng sin am Aasch, neue bitte
+ma_psa_neu	helfer	ick brauch ne neue Regenjacke, die is undicht
+ma_psa_neu	helfer	Schuhe kaputt gib neu
+ma_psa_neu	helfer	mei Helm hod an Sprung
+ma_psa_neu	helfer	brauche handschue größe 10
+ma_psa_neu	helfer	Weste passt nich mehr
+ma_psa_neu	helfer	bei dem Wetter gestern hat sich gezeigt, meine Regenhose ist hinüber, ich brauch eine neue
+ma_psa_neu	helfer	meine Schdiefel sin zu eng
+ma_psa_neu	helfer	neue sicherheitschuhe brauch ich
+ma_psa_neu	helfer	äh der Helm, das Band innen ist ab, gibts nen neuen
+ma_psa_neu	helfer	Schutzbrille zerkratzt, neue?
+ma_psa_neu	helfer	kann ich eine Winterjacke bekommen, meine ist zerfetzt
+ma_psa_neu	helfer	Dürfte ich um Ersatz für meine abgenutzte Warnkleidung bitten
+ma_psa_neu	helfer	mien Büx is tweireten
+ma_psa_neu	helfer	Reflexstreifen an der Weste ab, tauschen
+ma_anliegen	helfer	ich brauche eine Arbeitsbescheinigung
+ma_anliegen	helfer	kann mich jemand vom Büro anrufen
+ma_anliegen	helfer	ich brauch Urlaubsbestätigung auf Papier
+ma_anliegen	helfer	Rückruf bitte
+ma_anliegen	helfer	i brauch a Bescheinigung fürs Amt
+ma_anliegen	helfer	brauche verdienstbescheinigung
+ma_anliegen	helfer	Büro bitte melden
+ma_anliegen	helfer	künnt ehr mer en Bescheinigung für de Bank schicke
+ma_anliegen	helfer	ick muss ma mit euch quatschen, ruft durch
+ma_anliegen	helfer	ich brauchen Papier für Ausländeramt
+ma_anliegen	helfer	i brauchad an Termin im Büro
+ma_anliegen	helfer	brauche neuen vertrag kopie
+ma_anliegen	helfer	meine neue Kontonummer, wem sag ich das
+ma_anliegen	helfer	mein Vermieter will was Schriftliches, dass ich bei euch arbeite
+ma_anliegen	helfer	ich braach ne Beschein'jung fürs Kindergeld
+ma_anliegen	helfer	bräuchte rükruf vom buro
+ma_anliegen	helfer	äh ich hätte da, also ne Frage ans Büro, ruft mich wer an
+ma_anliegen	helfer	Bitte um Zusendung meiner Lohnsteuerbescheinigung
+ma_anliegen	helfer	wollte wegen Vorschuss mit jemandem sprechen
+ma_anliegen	helfer	Könnte mir das Büro freundlicherweise ein Zwischenzeugnis ausstellen
+ma_anliegen	helfer	kann mi een trüchropen
+ma_anliegen	helfer	neue Adresse, bitte ans Büro weitergeben
+ma_kollege_fehlt	helfer	mein Kollege ist nicht da
+ma_kollege_fehlt	helfer	der Max ist nicht gekommen
+ma_kollege_fehlt	helfer	zweiter Mann nicht erschienen
+ma_kollege_fehlt	helfer	Partner fehlt am Treffpunkt
+ma_kollege_fehlt	helfer	mei Kolleg isch net komme
+ma_kollege_fehlt	helfer	linus nicht da
+ma_kollege_fehlt	helfer	Kollege nicht aufgetaucht
+ma_kollege_fehlt	helfer	dä Piet es nit do
+ma_kollege_fehlt	helfer	ick steh alleene hier, mein Kumpel is nich da
+ma_kollege_fehlt	helfer	Kollege nicht hier ich warten
+ma_kollege_fehlt	helfer	da Arvid is ned do
+ma_kollege_fehlt	helfer	kolege felt
+ma_kollege_fehlt	helfer	ich warte seit 20 Minuten auf Sverre, keine Spur
+ma_kollege_fehlt	helfer	eigentlich sollten wir zu zweit sein, aber der andere ist nicht erschienen
+ma_kollege_fehlt	helfer	dor Joris is ni da
+ma_kollege_fehlt	helfer	kollge nich gekommen
+ma_kollege_fehlt	helfer	äh der, der Neue, der ist nicht hier
+ma_kollege_fehlt	helfer	Dario geht nicht ans Telefon und ist nicht da
+ma_kollege_fehlt	helfer	Kollege hat verschlafen glaub ich, nicht am Platz
+ma_kollege_fehlt	helfer	Ich muss leider melden, dass mein Kollege nicht anwesend ist
+ma_kollege_fehlt	helfer	mien Maat is nich kamen
+ma_kollege_fehlt	helfer	die Sakra ist nicht vor Ort erschienen
+ma_leute	helfer	wir brauchen noch jemanden
+ma_leute	helfer	schickt noch einen
+ma_leute	helfer	zu zweit reicht hier nicht
+ma_leute	helfer	mehr Leute bitte
+ma_leute	helfer	mir brauchet no oin do
+ma_leute	helfer	ein posten zu wenig hier
+ma_leute	helfer	Verstärkung Testdorf
+ma_leute	helfer	mer bruche noch ne Mann he
+ma_leute	helfer	ick sag euch, hier muss noch wer her, die Strecke is zu lang
+ma_leute	helfer	wir brauchen Mensch noch eins
+ma_leute	helfer	oaner z wenig samma
+ma_leute	helfer	brauchn noch wen
+ma_leute	helfer	reicht nicht, zwei mehr
+ma_leute	helfer	der Bauleiter hat den Abschnitt verlängert, wir brauchen dringend noch einen Posten
+ma_leute	helfer	mir brauchn noch eenen
+ma_leute	helfer	brauhen noch man
+ma_leute	helfer	äh also wir bräuchten, ja, noch einen Mann hier draußen
+ma_leute	helfer	Kollege ist da, aber wir sind trotzdem zu wenige
+ma_leute	helfer	noch eine Aufsicht wär gut, schickt wen
+ma_leute	helfer	Es wäre sehr hilfreich, wenn Sie uns eine weitere Kraft senden könnten
+ma_leute	helfer	wi sünd to wenig
+ma_leute	helfer	schafft ihr es noch jemanden rauszuschicken
+ma_problem	helfer	Problem hier, Zaun umgekippt
+ma_problem	helfer	Funkgerät geht nicht
+ma_problem	helfer	Warnanlage ausgefallen
+ma_problem	helfer	hier stimmt was nicht, Kabel liegt im Gleis
+ma_problem	helfer	d'Absperrung isch omgfalla
+ma_problem	helfer	horn kaputt
+ma_problem	helfer	Zugang zur Baustelle versperrt
+ma_problem	helfer	hee es dat Seil jerissen
+ma_problem	helfer	ick hab hier n Problem, die Hupe jibt keen Ton
+ma_problem	helfer	Absperrung kaputt was machen
+ma_problem	helfer	bei uns is d Anlog hi
+ma_problem	helfer	baustele licht geht nich
+ma_problem	helfer	ein Bagger kommt dauernd zu nah ans Gleis
+ma_problem	helfer	ich seh grad, das Schild an der Sperrung fehlt, so geht das nicht
+ma_problem	helfer	dor Zaun liechd flach
+ma_problem	helfer	schlüsel vom container felt wir komen nich rein
+ma_problem	helfer	äh hier ist, also, die Kette ist abgerissen
+ma_problem	helfer	Sturm hat die Baken umgeworfen
+ma_problem	helfer	Gefahr: offener Schacht neben dem Gehweg
+ma_problem	helfer	Ich möchte auf einen Defekt am Warnsignalgeber hinweisen
+ma_problem	helfer	de Tuun is twei
+ma_problem	helfer	Passanten laufen durch die Absperrung
+ma_abweichung	helfer	Abweichung melden
+ma_abweichung	helfer	wir haben heute anders gearbeitet als geplant
+ma_abweichung	helfer	Ende war später als im Plan
+ma_abweichung	helfer	andere Baustelle als eingeteilt
+ma_abweichung	helfer	mir hend zwoi Stund später agfanga als plant
+ma_abweichung	helfer	anderer Treffpunkt als geplant gewesen
+ma_abweichung	helfer	Abweichung Uhrzeit heute
+ma_abweichung	helfer	et es anders jekumme wie em Plan
+ma_abweichung	helfer	ick bin heute als SAS statt Posten jelaufen, meld ick
+ma_abweichung	helfer	heute nicht wie Plan, anderes Auto
+ma_abweichung	helfer	mia ham länga gmacht wia geplant
+ma_abweichung	helfer	abweihung melden schichtende
+ma_abweichung	helfer	Pause ausgefallen, nicht wie vorgesehen
+ma_abweichung	helfer	damit die Stunden stimmen: wir waren erst um sieben fertig statt um fünf
+ma_abweichung	helfer	heude warn mor ne Schdunde eher feddich
+ma_abweichung	helfer	wir ware woanders als plan
+ma_abweichung	helfer	äh es war anders, also wir haben früher Schluss gemacht
+ma_abweichung	helfer	Schicht kürzer als geplant, bitte vermerken
+ma_abweichung	helfer	Einsatzort kurzfristig geändert, melde ich
+ma_abweichung	helfer	Ich möchte eine Abweichung vom Schichtplan anzeigen
+ma_abweichung	helfer	dat leep anners as plaant
+ma_abweichung	helfer	statt Enno war Linus dabei, Abweichung
+ma-f13	helfer	wo ist meine Abrechnung
+ma-f13	helfer	kann ich meinen Lohnzettel sehen
+ma-f13	helfer	ist der Lohnzettel für November schon da
+ma-f13	helfer	meine Abrechnungen zeigen
+ma-f13	helfer	han i mei Abrechnung scho
+ma-f13	helfer	lohnzettel oktober
+ma-f13	helfer	Gehaltsabrechnung für mich?
+ma-f13	helfer	es ming Avrechnung do
+ma-f13	helfer	ick will meine Abrechnung ankieken
+ma-f13	helfer	mein Papier Lohn wo
+ma-f13	helfer	wo find i mein Lohnzettel
+ma-f13	helfer	meine abrechung bitte
+ma-f13	helfer	wie viel hab ich letzten Monat bekommen laut Abrechnung
+ma-f13	helfer	fürs Amt brauch ich meine letzten drei Lohnzettel, wo sind die
+ma-f13	helfer	is meine Abrechnung scho drinne
+ma-f13	helfer	hab ich abrechnung gekrigt
+ma-f13	helfer	äh die, die Abrechnung, ist die schon drin
+ma-f13	helfer	alle meine Lohnabrechnungen dieses Jahr
+ma-f13	helfer	Dezemberabrechnung schon online
+ma-f13	helfer	Könnte ich bitte meine Gehaltsabrechnung einsehen
+ma-f13	helfer	is mien Lohnzettel al dor
+ma-f13	helfer	meine Stunden auf der Abrechnung anschauen
+ma-f90	helfer	wie viel Urlaub steht mir gesetzlich zu
+ma-f90	helfer	wie lange darf meine Schicht höchstens sein
+ma-f90	helfer	gibt es Zuschlag an Heiligabend laut Tarif
+ma-f90	helfer	wie viel Spesen gibts pro Tag
+ma-f90	helfer	wie lang muss i Ruhezeit han
+ma-f90	helfer	kündigungsfrist wie lange
+ma-f90	helfer	bekomm ich Weihnachtsgeld
+ma-f90	helfer	krieje mer Jeld för de Anfahrt
+ma-f90	helfer	ick will wissen bis wann der Krankenschein da sein muss
+ma-f90	helfer	Kind krank ich darf zuhause bleiben Geld
+ma-f90	helfer	wia lang hob i Probezeit
+ma-f90	helfer	darf ich pause auslasen
+ma-f90	helfer	wie hoch ist der Nachtzuschlag
+ma-f90	helfer	mir ist schlecht geworden gestern, muss ich ab dem ersten Tag ein Attest bringen
+ma-f90	helfer	gibds Fahrdgeld
+ma-f90	helfer	wann verfält resturlaub
+ma-f90	helfer	äh wie ist das, also, mit Überstunden auszahlen, ist das Pflicht
+ma-f90	helfer	Mindestlohn für Sicherungsposten aktuell
+ma-f90	helfer	darf ich nebenbei noch woanders jobben
+ma-f90	helfer	Könnten Sie mir sagen, wie viele Stunden Ruhezeit vorgeschrieben sind
+ma-f90	helfer	mutt ik an'n Sünndag arbeiden, wenn ik nich will
+ma-f90	helfer	wer zahlt, wenn ich geblitzt werde
+team-melden	helfer	wir sind vollzählig
+team-melden	helfer	alle da
+team-melden	helfer	einer fehlt, Rest ist da
+team-melden	helfer	melde Team komplett Testdorf
+team-melden	helfer	mir send alle do
+team-melden	helfer	team vollständig
+team-melden	helfer	Kolonne angetreten, keiner fehlt
+team-melden	helfer	mer sin komplett
+team-melden	helfer	ick meld: alle Mann an Bord
+team-melden	helfer	wir alle hier Chef
+team-melden	helfer	passt, olle do
+team-melden	helfer	alle da bis auf max
+team-melden	helfer	drei von drei anwesend
+team-melden	helfer	der Kunde will die Bestätigung, also: unsere Truppe steht vollständig
+team-melden	helfer	mir sin alle da
+team-melden	helfer	alle komplet
+team-melden	helfer	äh wir sind, moment, ja, alle da
+team-melden	helfer	Meldung: Linus fehlt, sonst vollzählig
+team-melden	helfer	Mannschaft bereit und komplett
+team-melden	helfer	Ich darf mitteilen, dass mein Team vollständig erschienen ist
+team-melden	helfer	wi sünd all dor
+team-melden	helfer	Trupp Hanau komplett eingetroffen
+plan-f22	helfer	wer ist schon da
+plan-f22	helfer	wer hat sich auf der Baustelle gemeldet
+plan-f22	helfer	ist Max angekommen
+plan-f22	helfer	wer hat heute eingecheckt
+plan-f22	helfer	wer isch scho vor Ort
+plan-f22	helfer	anmeldungen vor ort heute
+plan-f22	helfer	Meldungen aus Testdorf?
+plan-f22	helfer	wä hät sich hück jemeld
+plan-f22	helfer	ick will wissen wer draußen schon Meldung jemacht hat
+plan-f22	helfer	wer Baustelle gekommen heute
+plan-f22	helfer	wea hod si scho gmoid
+plan-f22	helfer	hat Linus sich gemeldet
+plan-f22	helfer	wer noch nicht eingestempelt
+plan-f22	helfer	der Kunde fragt, ob unsere Leute schon stehen, wer hat sich gemeldet
+plan-f22	helfer	wär is schonn da
+plan-f22	helfer	wer hatt sich vorort gemeldt
+plan-f22	helfer	äh wer war, also wer hat heute früh Bescheid gegeben dass er da ist
+plan-f22	helfer	Ankunftsmeldungen Hanau
+plan-f22	helfer	hat sich aus Probeheim schon einer gerührt
+plan-f22	helfer	Könntest du mir sagen, wer sich vor Ort angemeldet hat
+plan-f22	helfer	wokeen is al dor
+plan-f22	helfer	Stand Anwesenheit draußen jetzt
+g:po_ein	helfer	alba fr nach testdorf
+g:po_ein	helfer	mo piet in hanau einsetzen
+g:po_ein	helfer	di linus modellingen
+g:po_ein	helfer	ida ab 28.12. probeheim
+g:po_ein	helfer	arvid und oda mi musterstadt
+g:po_ein	helfer	do enno übungstal rein
+g:po_ein	helfer	dario sa beispielhausen nachtschicht
+g:po_ein	helfer	kw 2 joris nach testdorf
+g:po_ein	helfer	so elif bei gleisbau muster hanau
+g:po_ein	helfer	cleo di bis do modellingen
+g:po_ein	helfer	sverre fr mit nach probeheim
+g:po_ein	helfer	max mo früh musterstadt
+g:po_ein	helfer	em linus gehört do nach hanau
+g:po_ein	helfer	tannreich 29.12. übungstal einplanen
+g:po_ein	helfer	mi beispiel für fwd testdorf
+g:po_ein	helfer	piet entwurf kw 3 komplett beispielhausen
+g:po_ein	helfer	testmann und fantasius sa hanau
+g:po_ein	helfer	oda bitte so modellingen eintragen
+g:po_ein	helfer	für di: brachfeld, probeheim
+g:po_ein	helfer	testdorf braucht mo den joris
+g:po_ein	helfer	morgental ab do musterstadt dauerhaft
+g:po_ein	helfer	mo+di elif übungstal
+g:po_ein	helfer	neu: cleo mi beispielhausen
+g:po_ein	helfer	setz enno fr auf kunde zwei
+g:po_ein	helfer	dario nächste woche mo hanau
+g:po_ein	helfer	ida 2.1. testdorf buchen
+g:po_ein	helfer	linus sa nacht modellingen drauf
+g:po_ein	helfer	arvid bitte mitnehmen di musterstadt
+g:po_ein	helfer	do bis sa max probeheim
+g:po_ein	helfer	pack sverre mi nach hanau
+g:po_ein	helfer	dr piet freitag testdorf
+g:po_ein	helfer	alba übungstal ab 4.1.
+g:po_ein	helfer	kunde eins fr: enno fest
+g:po_ein	helfer	so früh joris beispielhausen
+g:po_ein	helfer	elif und linus mo modellingen
+g:po_ein	helfer	am 30.12. oda musterstadt
+g:po_ein	helfer	kw 1 testmann probeheim durchgehend
+g:po_ein	helfer	dario di dazu nach übungstal, planen
+g:po_ein	helfer	mi arvid testdorf eintragen
+g:po_ein	helfer	brachfeld sa gleisbau muster rein
+g:po_ein	helfer	ida un enno morje hanau
+g:po_ein	helfer	fr cleo kunde eins modellingen
+g:po_ein	helfer	max di bis fr beispielhausen
+g:po_ein	helfer	trag morgental do probeheim ein
+g:po_ein	helfer	übungstal mo: fantasius
+g:po_ein	helfer	piet ab morgen musterstadt
+g:po_ein	helfer	joris fernbach 5.1. hanau
+g:po_ein	helfer	linus un oda do ma testdorf
+g:po_ein	helfer	sverre so nachts gleis übungstal
+g:po_ein	helfer	mi elif mitschicken nach probeheim
+g:po_ein	helfer	kw 2 di alba modellingen
+g:po_ein	helfer	enno mi und fr hanau
+g:po_ein	helfer	neu im plan: max, sa, testdorf
+g:po_ein	helfer	cleo ab 28.12. bis silvester musterstadt
+g:po_ein	helfer	dario mo beispielhausen bidde
+g:po_ein	helfer	arvid kommt do nach hanau
+g:po_ein	helfer	oda fr bei fwd einteilen
+g:po_ein	helfer	tannreich morgen früh probeheim
+g:po_ein	helfer	joris mi modelingen rein
+g:po_ein	helfer	fantasius sa+so übungstal
+g:po_ein	helfer	pit entwurf di hanau eintragn
+g:po_ein	helfer	elif do nacht testdorf
+g:po_ein	helfer	morgental kw 4 beispielhausen
+g:po_ein	helfer	linus fr kunde zwei musterstadt
+g:po_ein	helfer	alba als sakra mo testdorf
+g:po_ein	helfer	piet die sipo di hanau
+g:po_ein	helfer	dario sakra fr modellingen
+g:po_ein	helfer	ida als büp mi probeheim
+g:po_ein	helfer	enno do sas übungstal
+g:po_ein	helfer	arvid als sipo sa musterstadt
+g:po_ein	helfer	oda die sakra kw 2 beispielhausen
+g:po_ein	helfer	mo joris als sas hanau
+g:po_ein	helfer	linus büp 29.12. testdorf
+g:po_ein	helfer	cleo als sipo so modellingen
+g:po_ein	helfer	max macht di sakra probeheim
+g:po_ein	helfer	sverre als hiba mi musterstadt
+g:po_ein	helfer	elif sipo do und fr hanau
+g:po_ein	helfer	als sakra: brachfeld, sa, übungstal
+g:po_ein	helfer	testmann fr büp fwd beispielhausen
+g:po_ein	helfer	em enno sakra am mo hanau
+g:po_ein	helfer	ab 4.1. morgental sas testdorf
+g:po_ein	helfer	fantasius die büp di modellingen
+g:po_ein	helfer	fernbach mi sipo kunde eins
+g:po_ein	helfer	tannreich sa sakra probeheim nacht
+g:po_ein	helfer	mo alba plus piet musterstadt
+g:po_ein	helfer	dario und max do testdorf
+g:po_ein	helfer	kw 3 ida übungstal setzen
+g:po_ein	helfer	oda 31.12. früh hanau
+g:po_ein	helfer	enno di rüber nach probeheim einplanen
+g:po_ein	helfer	musterfeld mo gleisbau muster
+g:po_frei	helfer	di keine drei, zwei genügen
+g:po_frei	helfer	piet mi nicht kommen
+g:po_frei	helfer	linus hat fr frei
+g:po_frei	helfer	mo hanau ein mann weniger
+g:po_frei	helfer	ida do raus aus testdorf
+g:po_frei	helfer	do reichen zwei in modellingen
+g:po_frei	helfer	arvid sa streichen
+g:po_frei	helfer	übungstal fr nur noch einer
+g:po_frei	helfer	oda kw 2 frei
+g:po_frei	helfer	enno braucht di nicht antanzen
+g:po_frei	helfer	probeheim mo: dritter posten entfällt
+g:po_frei	helfer	max morgen daheim lassen
+g:po_frei	helfer	sverre so raus, kein bedarf
+g:po_frei	helfer	kunde sagt: mi halbe mannschaft
+g:po_frei	helfer	joris vom do runter
+g:po_frei	helfer	elif ab 28.12. nicht mehr eingeteilt
+g:po_frei	helfer	cleo fr gestrichen
+g:po_frei	helfer	hanau sa komplett ohne alba
+g:po_frei	helfer	zweiter sipo di überflüssig
+g:po_frei	helfer	dario mi kann liegen bleiben
+g:po_frei	helfer	beispielhausen do ein posten weg
+g:po_frei	helfer	brachfeld mo aus der schicht
+g:po_frei	helfer	piet un linus fr ned nötig
+g:po_frei	helfer	nur eine sakra, ida heim
+g:po_frei	helfer	testdorf mi minus zwei leute
+g:po_frei	helfer	morgental di bis do austragen
+g:po_frei	helfer	oda nicht nach musterstadt mo
+g:po_frei	helfer	so keiner außer enno nötig
+g:po_frei	helfer	em max sagsch ab für freitag
+g:po_frei	helfer	arvid fällt do weg, zu viele
+g:po_frei	helfer	vier sind zu viel, drei reichen
+g:po_frei	helfer	elif sa nich einplanen
+g:po_frei	helfer	fernbach 29.12. rausnehmen
+g:po_frei	helfer	modellingen kw 1 einer weniger
+g:po_frei	helfer	cleo braucht morgen nicht
+g:po_frei	helfer	tannreich di doch nicht
+g:po_frei	helfer	mo früh genügt ein posten
+g:po_frei	helfer	sverre hat mittwoch frei
+g:po_frei	helfer	nimm testmann aus dem freitag
+g:po_frei	helfer	joris nix arbeit montag
+g:po_frei	helfer	fwd braucht sa nur zwei
+g:po_frei	helfer	dario do runternehmen
+g:po_frei	helfer	ida fr freistellen
+g:po_frei	helfer	piet kw 2 mi bis fr raus
+g:po_frei	helfer	übungstal nacht: enno abziehen
+g:po_frei	helfer	linus morgen nich nötig
+g:po_frei	helfer	oda do fliegt raus
+g:po_frei	helfer	hanau reicht di ohne verstärkung
+g:po_frei	helfer	max und elif so streichen
+g:po_frei	helfer	beispielhausen ab mo nur zwei mann
+g:po_frei	helfer	alba heute nich mehr kommen
+g:po_frei	helfer	statt drei nur zwei, testdorf do
+g:po_frei	helfer	morgental sa austragen bitte
+g:po_frei	helfer	brachfeld frei am 2.1.
+g:po_frei	helfer	keine büp mehr mi probeheim
+g:po_frei	helfer	enno muss fr nich raus
+g:po_frei	helfer	schicht sverre do löschen
+g:po_frei	helfer	musterstadt di: zwei stornieren
+g:po_frei	helfer	fantasius mo nicht dabei
+g:po_frei	helfer	kein vierter mann am mi
+g:po_ersatz	helfer	piet raus linus rein di
+g:po_ersatz	helfer	mo ida für enno
+g:po_ersatz	helfer	alba fällt aus, wer stattdessen
+g:po_ersatz	helfer	tausch max gegen oda fr
+g:po_ersatz	helfer	hanau do: sverre ersetzen
+g:po_ersatz	helfer	arvid krank, nachfolger für mi
+g:po_ersatz	helfer	dario statt joris sa testdorf
+g:po_ersatz	helfer	ersatz für elif mo gesucht
+g:po_ersatz	helfer	cleo kann nicht, wer springt ein
+g:po_ersatz	helfer	so anstelle brachfeld nimm piet
+g:po_ersatz	helfer	kw 2 vertretung für linus
+g:po_ersatz	helfer	morgental durch testmann ersetzen
+g:po_ersatz	helfer	enno weg, di jemand anders
+g:po_ersatz	helfer	wer übernimmt idas schicht do
+g:po_ersatz	helfer	fantasius für tannreich, mittwoch
+g:po_ersatz	helfer	oda ausgefallen, brauch neuen sipo
+g:po_ersatz	helfer	modellingen fr max austauschen
+g:po_ersatz	helfer	joris rein, sverre raus, 29.12.
+g:po_ersatz	helfer	such wen für alba morgen
+g:po_ersatz	helfer	elif übernimmt von cleo sa
+g:po_ersatz	helfer	piet abgesprungen, lücke musterstadt füllen
+g:po_ersatz	helfer	statt dem linus kommt dr arvid
+g:po_ersatz	helfer	beispielhausen mo wechsel: dario raus, ida rein
+g:po_ersatz	helfer	em enno sei platz braucht ebber
+g:po_ersatz	helfer	sakra mo krank, andere sakra
+g:po_ersatz	helfer	wechsle testmann mit morgental di
+g:po_ersatz	helfer	kann wer für oda do
+g:po_ersatz	helfer	max raus, ersatzmann probeheim
+g:po_ersatz	helfer	fernbach vertritt entwurf ab 28.12.
+g:po_ersatz	helfer	sverre ausgefallen übungstal nachbesetzen
+g:po_ersatz	helfer	für den kranken enno jemanden
+g:po_ersatz	helfer	di arvid gegen joris tauschen
+g:po_ersatz	helfer	linus sagt ab, finde ersatz
+g:po_ersatz	helfer	alba übernimmt für elif freitag
+g:po_ersatz	helfer	wer kann statt cleo mi
+g:po_ersatz	helfer	dario nich da, nimm piet
+g:po_ersatz	helfer	ida fehlt sa, neue person
+g:po_ersatz	helfer	tannreich raus fantasius rein hanau
+g:po_ersatz	helfer	büp do ausgefallen, nachrücker
+g:po_ersatz	helfer	testdorf mo: max durch sverre
+g:po_ersatz	helfer	morgental verhindert, wen dann
+g:po_ersatz	helfer	brachfeld hat unfall, vertretung organisieren
+g:po_ersatz	helfer	oda für piet kw 3
+g:po_ersatz	helfer	kolege linus kaputt, andere mann bitte
+g:po_ersatz	helfer	enno ersetzen fr kunde eins
+g:po_ersatz	helfer	joris kommt nich, wer sonst
+g:po_ersatz	helfer	mi elif raus dafür alba
+g:po_ersatz	helfer	ersatz sas übungstal morgen
+g:po_ersatz	helfer	piet tauschen, hat zahnarzt do
+g:po_ersatz	helfer	anstelle von ida: cleo so
+g:po_ersatz	helfer	such nen springer für dario
+g:po_ersatz	helfer	sverre abgemeldet, nachbesetzen sa
+g:po_ersatz	helfer	max macht nich, dann arvid
+g:po_ersatz	helfer	fantasius vertreten ab 4.1.
+g:po_ersatz	helfer	linus statt enno in modellingen
+g:po_ersatz	helfer	oda rausnehmen, testmann nachschieben
+g:po_ersatz	helfer	wer füllt fernbachs loch di
+g:po_ersatz	helfer	brachfeld für morgental, do nacht
+g:po_ersatz	helfer	cleo krank, frag nach ersatz
+g:po_ersatz	helfer	entwurf ersetzen durch tannreich mo
+g:po_zeit	helfer	di 9 bis 17
+g:po_zeit	helfer	piet mo erst ab 8
+g:po_zeit	helfer	hanau fr schicht 6 bis 14
+g:po_zeit	helfer	linus do eine stunde später
+g:po_zeit	helfer	sa beginn 5 uhr testdorf
+g:po_zeit	helfer	ida mi feierabend schon 13 uhr
+g:po_zeit	helfer	nachtschicht so 22 bis 6
+g:po_zeit	helfer	arvid morgen 7:30 start
+g:po_zeit	helfer	modellingen kw 2 täglich 6-16
+g:po_zeit	helfer	oda fr ende halb drei
+g:po_zeit	helfer	enno di früher anfangen, 5:45
+g:po_zeit	helfer	max zeiten do: 10 bis 18
+g:po_zeit	helfer	probeheim mo alle ab halb sieben
+g:po_zeit	helfer	sverre mi kürzer, bis 12
+g:po_zeit	helfer	dario sa 20 uhr statt 18
+g:po_zeit	helfer	ab 28.12. anfang 6:15
+g:po_zeit	helfer	em joris sei schicht ab neine
+g:po_zeit	helfer	elif fr zwei stunden länger
+g:po_zeit	helfer	cleo do 0 bis 8
+g:po_zeit	helfer	übungstal di: uhrzeit 8 bis 16:30
+g:po_zeit	helfer	morgental mo später, halb zehn
+g:po_zeit	helfer	testmann so ende 4 uhr
+g:po_zeit	helfer	brachfeld mi start vorziehen 1h
+g:po_zeit	helfer	fantasius kw 1 nur vormittags, 7-12
+g:po_zeit	helfer	beispielhausen fr um 4 los
+g:po_zeit	helfer	tannreich do 14 bis 22
+g:po_zeit	helfer	piet übermorgen ab viere
+g:po_zeit	helfer	linus sa schluss erst 19 uhr
+g:po_zeit	helfer	alba di von 11 an
+g:po_zeit	helfer	mo schichtende musterstadt 15:45
+g:po_zeit	helfer	enno mi 6 statt 7
+g:po_zeit	helfer	oda do halbe stunde eher raus
+g:po_zeit	helfer	kunde will so ab 23 uhr
+g:po_zeit	helfer	joris fr 12-20 machen
+g:po_zeit	helfer	sverre morje um sechse anfange
+g:po_zeit	helfer	max mo arbeiten nur bis mittag
+g:po_zeit	helfer	ida di anfang verschieben auf 9:30
+g:po_zeit	helfer	hanau do nachts 21 bis 5
+g:po_zeit	helfer	arvid sa 7 bis 19
+g:po_zeit	helfer	dario mi beginn 6 bidde
+g:po_dazu	helfer	di in hanau einer mehr
+g:po_dazu	helfer	mo testdorf zweiter sipo nötig
+g:po_dazu	helfer	brauchen do zusätzlich einen mann
+g:po_dazu	helfer	modellingen fr drei statt zwei
+g:po_dazu	helfer	noch ne sakra für sa
+g:po_dazu	helfer	probeheim kw 2 verstärkung +1
+g:po_dazu	helfer	mi nacht fehlt uns einer, anlegen
+g:po_dazu	helfer	kunde eins will so vier leute
+g:po_dazu	helfer	übungstal morgen aufstocken um zwei
+g:po_dazu	helfer	extra posten büp musterstadt di
+g:po_dazu	helfer	beispielhausen ab 28.12. doppelt besetzen
+g:po_dazu	helfer	arvid braucht fr unterstützung
+g:po_dazu	helfer	neue stelle: sas do hanau
+g:po_dazu	helfer	fwd fordert mo weiteren posten
+g:po_dazu	helfer	eine person zusätzlich testdorf mi
+g:po_dazu	helfer	leg sa zwei sipos an
+g:po_dazu	helfer	do bis fr noch helfer probeheim
+g:po_dazu	helfer	zu wenig leute di, plus eins
+g:po_dazu	helfer	hanau sa: dritten mann dazu
+g:po_dazu	helfer	piet allein so nich, zweiten
+g:po_dazu	helfer	gleisbau muster: mehr posten mi
+g:po_dazu	helfer	musterstadt do noch en sipo dezu
+g:po_dazu	helfer	kw 3 modellingen mannschaft vergrößern
+g:po_dazu	helfer	mo früh zusätzliche sicherungsaufsicht
+g:po_dazu	helfer	übungstal fr 2 posten neu
+g:po_dazu	helfer	enno kriegt di nen zweiten mann
+g:po_dazu	helfer	noch nen platz aufmachen do testdorf
+g:po_dazu	helfer	5.1. hanau ein posten extra
+g:po_dazu	helfer	bauleiter will morgen mehr aufpasser
+g:po_dazu	helfer	nachts sa brauch mer no oin
+g:po_dazu	helfer	probeheim mo bedarf erhöht auf 3
+g:po_dazu	helfer	mi ab 6 weitere büp
+g:po_dazu	helfer	zusatzschicht so beispielhausen anlegen
+g:po_dazu	helfer	kunde zwei fr: plus zwei sipo
+g:po_dazu	helfer	di noch jemand zu oda
+g:po_dazu	helfer	modellingen 30.12. zweite sakra
+g:po_dazu	helfer	mehr mann do, gleis lang
+g:po_dazu	helfer	mo testdorf brauche noch eine person
+g:po_dazu	helfer	für linus sa nen kollegen dazu
+g:po_dazu	helfer	hanau kw 4 täglich einer zusätzlich
+g:po_funktion	helfer	piet mo als sakra
+g:po_funktion	helfer	ida di nur sipo
+g:po_funktion	helfer	linus fr macht die büp
+g:po_funktion	helfer	do arvid sas statt sipo
+g:po_funktion	helfer	oda mi funktion: hiba
+g:po_funktion	helfer	enno sa sakra, nicht sipo
+g:po_funktion	helfer	max so als sicherungsaufsicht führen
+g:po_funktion	helfer	dario kw 2 büp
+g:po_funktion	helfer	elif mo posten statt aufsicht
+g:po_funktion	helfer	cleo morgen sas machen
+g:po_funktion	helfer	sverre di die sakra übernehmen
+g:po_funktion	helfer	joris 29.12. nur als posten
+g:po_funktion	helfer	alba fr hochstufen auf sakra
+g:po_funktion	helfer	testmann do funktion 100 si
+g:po_funktion	helfer	em morgental sei rolle mi: sipo
+g:po_funktion	helfer	brachfeld sa büp eintragen, schicht steht
+g:po_funktion	helfer	fantasius in hanau mo sakra
+g:po_funktion	helfer	tannreich di doch als sas
+g:po_funktion	helfer	fernbach fr wechsel zu büp
+g:po_funktion	helfer	entwurf nachtschicht so: aufsicht
+g:po_funktion	helfer	linus bei der do-schicht nur sipo
+g:po_funktion	helfer	mi testdorf oda ist sakra
+g:po_funktion	helfer	arvid am freitag sipo nich sakra
+g:po_funktion	helfer	ida sa funktion ändern: sas
+g:po_funktion	helfer	enno di probeheim als büp laufen
+g:po_funktion	helfer	max mo rolle auf sipo
+g:po_funktion	helfer	elif do sicherungsaufsicht, sonst gleich
+g:po_funktion	helfer	dario mi als hib
+g:po_funktion	helfer	cleo sakra für modellingen sa
+g:po_funktion	helfer	sverre morje sipo mache
+g:funktion_aendern	helfer	piet ab jetzt sakra
+g:funktion_aendern	helfer	linus stammdaten: funktion sipo
+g:funktion_aendern	helfer	ida ist künftig büp
+g:funktion_aendern	helfer	arvid dauerhaft sas eintragen
+g:funktion_aendern	helfer	oda neue funktion, immer sakra
+g:funktion_aendern	helfer	im profil enno: sipo
+g:funktion_aendern	helfer	max generell aufsicht ab 1.1.
+g:funktion_aendern	helfer	dario prüfung bestanden, ab sofort sas
+g:funktion_aendern	helfer	elif personalakte funktion büp
+g:funktion_aendern	helfer	cleo grundsätzlich nur noch sipo
+g:funktion_aendern	helfer	sverre befördert zum sakra, speichern
+g:funktion_aendern	helfer	joris stammfunktion ändern auf hiba
+g:funktion_aendern	helfer	alba seit heute büp, für immer
+g:funktion_aendern	helfer	testmann beim mitarbeiter sakra hinterlegen
+g:funktion_aendern	helfer	morgental funktion fest: sas
+g:funktion_aendern	helfer	brachfeld nicht mehr sakra, generell sipo
+g:funktion_aendern	helfer	fantasius jetzt offiziell sicherungsaufsicht
+g:funktion_aendern	helfer	tannreich qualifikation neu: büp, stamm
+g:funktion_aendern	helfer	fernbach standardfunktion sipo setzen
+g:funktion_aendern	helfer	em piet sei grundfunktion isch sas
+g:funktion_aendern	helfer	entwurf künftig überall als sakra
+g:funktion_aendern	helfer	linus hat schein, immer büp
+g:funktion_aendern	helfer	oda akte: sipo raus, sakra rein
+g:funktion_aendern	helfer	ab januar enno fest sas
+g:funktion_aendern	helfer	neue hauptfunktion für ida: hib
+g:po_person_tag	helfer	piet di statt mo
+g:po_person_tag	helfer	linus von do auf fr
+g:po_person_tag	helfer	schieb ida auf samstag
+g:po_person_tag	helfer	oda mi → do musterstadt
+g:po_person_tag	helfer	enno fr nich, lieber sa
+g:po_person_tag	helfer	arvid einen tag später, hanau
+g:po_person_tag	helfer	max schicht mo vorziehen auf so
+g:po_person_tag	helfer	dario erst do statt mi
+g:po_person_tag	helfer	elif von kw 2 nach kw 3
+g:po_person_tag	helfer	testdorf: cleo di rüber auf mi
+g:po_person_tag	helfer	sverre 28.12. verschieben auf 30.12.
+g:po_person_tag	helfer	joris fr-schicht auf mo legen
+g:po_person_tag	helfer	alba kommt do anstatt di
+g:po_person_tag	helfer	morgental mittwoch auf freitag umhängen
+g:po_person_tag	helfer	brachfeld sa nacht eher so
+g:po_person_tag	helfer	fantasius mo lieber di modellingen
+g:po_person_tag	helfer	tannreich do schicht rüber auf sa
+g:po_person_tag	helfer	fernbach morgen zu übermorgen
+g:po_person_tag	helfer	em piet sei dienschtag auf donnerschtag
+g:po_person_tag	helfer	testmann probeheim 4.1. statt 5.1.
+g:po_person_tag	helfer	linus übungstal tauscht di gegen fr
+g:po_person_tag	helfer	ida will mi nich mo
+g:po_person_tag	helfer	oda ihr do jetzt am di
+g:po_person_tag	helfer	arvid fr-einsatz auf nächste woche
+g:po_person_tag	helfer	max von heute auf morgen schieben
+g:po_person_tag	helfer	dario sa verlegen: so
+g:po_person_tag	helfer	enno di schicht nach do bringen
+g:po_person_tag	helfer	elif mo geht erst mittwoch
+g:po_person_tag	helfer	cleo beispielhausen fr, nicht mehr do
+g:po_person_tag	helfer	sverre ein tag früher, do
+g:uk_einzug	helfer	piet zieht mo ins haus
+g:uk_einzug	helfer	linus kommt erst mi in pension
+g:uk_einzug	helfer	ida anreise haus muster verschoben, fr
+g:uk_einzug	helfer	arvid einzug wohnung modell ab 4.1.
+g:uk_einzug	helfer	oda schläft erst ab do dort
+g:uk_einzug	helfer	enno später rein, pension probe, sa
+g:uk_einzug	helfer	max zimmer erst ab 28.12. belegen
+g:uk_einzug	helfer	dario zieht di statt mo ein
+g:uk_einzug	helfer	elif bezieht wohnung modell so abend
+g:uk_einzug	helfer	cleo einzug erst kw 2
+g:uk_einzug	helfer	sverre haus muster check-in erst mi
+g:uk_einzug	helfer	joris kommt morgen ins quartier
+g:uk_einzug	helfer	alba rückt do in pension nach
+g:uk_einzug	helfer	morgental einzug auf fr eintragen
+g:uk_einzug	helfer	brachfeld zieht später ein, 5.1.
+g:uk_einzug	helfer	fantasius erst sonntag im haus
+g:uk_einzug	helfer	tannreich ab di neuer bewohner muster
+g:uk_einzug	helfer	em fernbach sei einzug isch mittwoch
+g:uk_einzug	helfer	testmann pension: einzug 2.1. statt 28.12.
+g:uk_einzug	helfer	entwurf erst nächste woche ins zimmer
+g:uk_einzug	helfer	linus wohnt ab fr haus muster
+g:uk_einzug	helfer	ida un oda ziehn do ein
+g:uk_einzug	helfer	enno übernachtet erst ab mi pension
+g:uk_einzug	helfer	max einzug eine woche später
+g:uk_einzug	helfer	dario heute noch nicht, morgen einzug
+plan-f1	helfer	wer mo testdorf
+plan-f1	helfer	meine truppe mittwoch
+plan-f1	helfer	besetzung hanau fr
+plan-f1	helfer	wer ist di draußen
+plan-f1	helfer	do modellingen wer alles
+plan-f1	helfer	mannschaft sa nacht?
+plan-f1	helfer	wer hat so schicht
+plan-f1	helfer	kw 2 probeheim besetzung
+plan-f1	helfer	morgen übungstal, welche leute
+plan-f1	helfer	namen musterstadt 28.12. bitte
+plan-f1	helfer	wer steht heute am gleis
+plan-f1	helfer	fr wer bei fwd
+plan-f1	helfer	crew beispielhausen nächste woche
+plan-f1	helfer	wer sakra mi hanau
+plan-f1	helfer	em linus sei kolonne am mo
+plan-f1	helfer	wer schafft do in testdorf
+plan-f1	helfer	zeig di die einteilung
+plan-f1	helfer	wen haben wir sa
+plan-f1	helfer	bei kunde eins mo wer
+plan-f1	helfer	wer arbeitet mit ida fr
+plan-f1	helfer	aufstellung kw 3 alle tage
+plan-f1	helfer	wer macht nachtschicht do
+plan-f1	helfer	leute für gleisbau muster di
+plan-f1	helfer	mein team übermorgen
+plan-f1	helfer	wer fährt mi nach modellingen
+plan-f1	helfer	wer sipo so übungstal
+plan-f1	helfer	heute besetzt mit wem
+plan-f1	helfer	di bis do hanau wer
+plan-f1	helfer	belegschaft musterstadt freitag früh
+plan-f1	helfer	wer is morje uff dr baustell
+plan-f1	helfer	plan mo, alle namen
+plan-f1	helfer	wer hockt sa in probeheim
+plan-f1	helfer	silvester wer dran
+plan-f1	helfer	schichtbesetzung 4.1.
+plan-f1	helfer	welche jungs mi beispielhausen
+plan-f1	helfer	wer isn do mit aufsicht
+plan-f1	helfer	liste wer arbeitet fr
+plan-f1	helfer	testdorf heute nacht wer
+plan-f1	helfer	kunde fragt, wer di kommt
+plan-f1	helfer	wer bei mir am do
+plan-f6	helfer	wo fehlt noch wer
+plan-f6	helfer	kw 2 offene posten
+plan-f6	helfer	was ist di unbesetzt
+plan-f6	helfer	testdorf mo noch lücken?
+plan-f6	helfer	welche schichten ohne mann
+plan-f6	helfer	fr alles besetzt?
+plan-f6	helfer	wie viele sipos fehlen noch
+plan-f6	helfer	sakra für sa noch offen?
+plan-f6	helfer	hanau do was fehlt
+plan-f6	helfer	löcher im plan nächste woche
+plan-f6	helfer	noch freie stellen mi
+plan-f6	helfer	modellingen: wen brauchen wir noch
+plan-f6	helfer	wo klemmts am so
+plan-f6	helfer	unbesetzte posten ab 28.12.
+plan-f6	helfer	morgen noch was zu besetzen
+plan-f6	helfer	fehlt no ebber am fritig
+plan-f6	helfer	büp mi probeheim schon da?
+plan-f6	helfer	übungstal komplett oder fehlt einer
+plan-f6	helfer	was müssen wir noch füllen
+plan-f6	helfer	kunde zwei kw 3 lücken
+plan-f6	helfer	offen für do?
+plan-f6	helfer	wo hamma no koin
+plan-f6	helfer	musterstadt sa noch unterbesetzt?
+plan-f6	helfer	welche baustelle hat zu wenig
+plan-f6	helfer	di nacht wieviel leer
+plan-f6	helfer	noch posten ohne name
+plan-f6	helfer	beispielhausen fr genug leute?
+plan-f6	helfer	wat is noch offen mo
+plan-f6	helfer	fehlende leute bis silvester
+plan-f6	helfer	sas januar irgendwo unbesetzt
+plan-f8	helfer	wer hat frei genommen
+plan-f8	helfer	urlauber kw 2
+plan-f8	helfer	wer ist mo krank
+plan-f8	helfer	di wer fehlt privat
+plan-f8	helfer	abwesend nächste woche wer
+plan-f8	helfer	wer hat fr urlaub
+plan-f8	helfer	krankmeldungen diese woche?
+plan-f8	helfer	wen haben wir nicht ab 28.12.
+plan-f8	helfer	ausfälle heute
+plan-f8	helfer	wer is im urlaub
+plan-f8	helfer	zwischen den jahren wer weg
+plan-f8	helfer	wer feiert do überstunden ab
+plan-f8	helfer	liste urlaub januar
+plan-f8	helfer	wer liegt gerade flach
+plan-f8	helfer	mi wer nicht verfügbar
+plan-f8	helfer	wer hockt dahoim mit grippe
+plan-f8	helfer	wer hat sich abgemeldet sa
+plan-f8	helfer	urlaubstage kw 1, welche leute
+plan-f8	helfer	wer bleibt morgen zuhause
+plan-f8	helfer	kranke gerade?
+plan-f8	helfer	wer fällt bis fr aus
+plan-f8	helfer	silvester wer beurlaubt
+plan-f8	helfer	wer kommt kw 3 nich
+plan-f8	helfer	wer hat so frei beantragt
+plan-f8	helfer	fehlzeiten di bis do, wer
+plan-f8	helfer	wer macht grad urlaub
+plan-f8	helfer	wen hat der arzt rausgezogen
+plan-f8	helfer	wer is heut net da wege krank
+plan-f8	helfer	übersicht abwesenheiten februar
+plan-f8	helfer	wer nimmt brückentag 2.1.
+plan-f17	helfer	kann ich piet mo nehmen
+plan-f17	helfer	hat linus do zeit
+plan-f17	helfer	ida fr noch frei?
+plan-f17	helfer	arvid di verfügbar?
+plan-f17	helfer	oda sa schon verplant?
+plan-f17	helfer	geht enno am so
+plan-f17	helfer	max kw 2 frei oder nicht
+plan-f17	helfer	ist dario mi zu haben
+plan-f17	helfer	elif morgen noch luft
+plan-f17	helfer	cleo do belegt?
+plan-f17	helfer	sverre 28.12. einsetzbar?
+plan-f17	helfer	könnt ich joris freitag kriegen
+plan-f17	helfer	alba di schon wo drin
+plan-f17	helfer	was macht morgental mo
+plan-f17	helfer	brachfeld sa noch zu haben
+plan-f17	helfer	hätt dr piet am mittwoch zeit
+plan-f17	helfer	fantasius do frei für hanau?
+plan-f17	helfer	tannreich übermorgen möglich?
+plan-f17	helfer	fernbach schon gebucht fr
+plan-f17	helfer	testmann so auch da?
+plan-f17	helfer	entwurf nachts di drin
+plan-f17	helfer	kann linus zusätzlich mi ran
+plan-f17	helfer	ida kw 3 urlaub oder frei
+plan-f17	helfer	is der enno morgen frei
+plan-f17	helfer	darf oda sa noch, ruhezeit
+plan-f17	helfer	max heute noch ohne schicht?
+plan-f17	helfer	dario do nehmen möglich
+plan-f17	helfer	elif hat fr nix oder
+plan-f17	helfer	kann man sverre so holen
+plan-f17	helfer	joris di frei wa
+ma_krank	helfer	hab grippe komme nicht
+ma_krank	helfer	fieber seit heute nacht, 39 grad
+ma_krank	helfer	magen dreht sich, bleib daheim
+ma_krank	helfer	rücken blockiert, kann nicht aufstehen
+ma_krank	helfer	zahnschmerzen, muss heute zum zahnarzt
+ma_krank	helfer	migräne, morgen wird nix
+ma_krank	helfer	ich lieg komplett flach
+ma_krank	helfer	arzt hat mich rausgenommen bis freitag
+ma_krank	helfer	krank ab montag drei tage
+ma_krank	helfer	bin krankgeschrieben, bis wann weiß ich
+ma_krank	helfer	morgen fall ich aus, angina
+ma_krank	helfer	mich hats erwischt, corona positiv
+ma_krank	helfer	kotze seit fünf uhr früh
+ma_krank	helfer	durchfall, trau mich nicht weg
+ma_krank	helfer	stimme weg, mandeln dick
+ma_krank	helfer	ohrenentzündung, doktor sagt ruhe
+ma_krank	helfer	i han a fiese erkältung
+ma_krank	helfer	mir is speiübel heit
+ma_krank	helfer	isch hann die grippe, chef
+ma_krank	helfer	hab schnupfen und gliederschmerzen wie sau
+ma_krank	helfer	mir gehts hundeelend, komm nich
+ma_krank	helfer	hexenschuss beim schuheanziehen
+ma_krank	helfer	bindehautentzündung, auge ganz zu
+ma_krank	helfer	magen darm, ganze familie
+ma_krank	helfer	ich kranke, kopf sehr weh
+ma_krank	helfer	chef ich nix gesund, bauch
+ma_krank	helfer	heute nicht arbeit, fieber viel
+ma_krank	helfer	doktor sagen drei tage bett
+ma_krank	helfer	ich habe krank in hals
+ma_krank	helfer	bin kark meld mich ab
+ma_krank	helfer	hab feber kom heut nich
+ma_krank	helfer	schlimer husten bleib zu hause
+ma_krank	helfer	ich glaub ich brüte was aus, morgen nicht
+ma_krank	helfer	war grad beim arzt, au bis 8.1.
+ma_krank	helfer	äh ich schaffs heute nicht, schwindel
+ma_krank	helfer	moment, nicht morgen, ab heute krank
+ma_krank	helfer	leider muss ich mich gesundheitlich abmelden
+ma_krank	helfer	kreislauf im keller, mir wird schwarz
+ma_krank	helfer	nierensteine, bin in der notaufnahme
+ma_krank	helfer	knie dick angeschwollen, kann nicht laufen
+ma_krank	helfer	bronchitis, der arzt will mich nicht sehen lassen arbeiten
+ma_krank	helfer	sinusitis, mir platzt der schädel
+ma_krank	helfer	gürtelrose, zwei wochen raus
+ma_krank	helfer	lebensmittelvergiftung vom döner gestern
+ma_krank	helfer	nächste woche op, falle aus
+ma_krank	helfer	schüttelfrost, geh wieder ins bett
+ma_krank	helfer	ich bin angeschlagen, für morgen absagen
+ma_krank	helfer	krankenschein kommt, bis mittwoch
+ma_krank	helfer	lungenentzündung sagt der hausarzt
+ma_krank	helfer	mein kreuz macht nicht mit heute
+ma_krank	helfer	blasenentzündung, komme nicht zur schicht
+ma_krank	helfer	gichtanfall im fuß, geht gar nix
+ma_krank	helfer	norovirus, bleib bis do weg
+ma_krank	helfer	hab die seuche, sorry
+ma_krank	helfer	allergieschub, augen und nase dicht
+ma_krank	helfer	heiser und fiebrig seit gestern abend
+ma_krank	helfer	mir is janz schlecht, ick bleib liegen
+ma_krank	helfer	ich hab pladdern und kotzeritis
+ma_krank	helfer	nu, mich hat de grippe geschnappt
+ma_krank	helfer	moin, liege mit fieber im bett
+ma_krank	helfer	kopfweh zu stark, fahre nicht los
+ma_krank	helfer	die bandscheibe wieder, morgen ohne mich
+ma_krank	helfer	kieferabszess, backe wie ein ball
+ma_krank	helfer	psychisch geht gerade nix, krankgeschrieben
+ma_krank	helfer	zerrung im nacken, kann nicht gucken
+ma_krank	helfer	nebenhöhlen zu, brauch zwei tage
+ma_krank	helfer	herzrasen, muss zum doc
+ma_krank	helfer	asthma wieder schlimm, komme nicht
+ma_krank	helfer	magenkrämpfe, schaffe die fahrt nicht
+ma_krank	helfer	krank seit heute, dauert bis fr
+ma_krank	helfer	erkältet, übermorgen vielleicht wieder
+ma_krank	helfer	hab mir was eingefangen, glaub influenza
+ma_krank	helfer	sehnenscheidenentzündung, hand ruhig halten
+ma_krank	helfer	entzündeter weisheitszahn, morgen wird gezogen
+ma_krank	helfer	ich melde mich krank ab 28.12.
+ma_krank	helfer	kann nicht schlucken, scharlach meint der arzt
+ma_krank	helfer	bin seit nacht am spucken
+ma_krank	helfer	ischias, sitzen unmöglich
+ma_krank	helfer	rippenfell tut weh, arzt morgen
+ma_krank	helfer	kind hat windpocken, ich jetzt auch
+ma_krank	helfer	hab fiber un kopfweh
+ma_krank	helfer	grippaler infekt, drei tage schein
+ma_krank	helfer	mir ist elend, fieberthermometer sagt 38,7
+ma_krank	helfer	noro oder so, komm nich
+ma_krank	helfer	ohr zu und drehschwindel
+ma_krank	helfer	die ärztin schreibt mich eine woche krank
+ma_krank	helfer	entzündung im ellbogen, darf nicht heben
+ma_krank	helfer	krank morgen, nur damit du bescheid weißt
+ma_krank	helfer	husten die ganze nacht, bin fertig
+ma_krank	helfer	wadenkrampf und thrombose verdacht, krankenhaus
+ma_krank	helfer	ich muss absagen, migräneanfall
+ma_krank	helfer	zähne eitern, antibiotika, bleibe weg
+ma_gesund	helfer	bin wieder gesund
+ma_gesund	helfer	ab morgen wieder einsatzbereit
+ma_gesund	helfer	fieber weg, kann wieder
+ma_gesund	helfer	grippe überstanden, plan mich ein
+ma_gesund	helfer	doktor hat mich gesundgeschrieben
+ma_gesund	helfer	ab montag bin ich zurück
+ma_gesund	helfer	rücken wieder gut, komme do
+ma_gesund	helfer	fit wie neu, wo hin
+ma_gesund	helfer	krankschein endet heute, morgen schicht
+ma_gesund	helfer	kannst wieder mit mir rechnen
+ma_gesund	helfer	i bin wieder uff dr höh
+ma_gesund	helfer	bin widder fit, chef
+ma_gesund	helfer	ick kann wieder ran
+ma_gesund	helfer	mir geht's widder gud, nu gehts los
+ma_gesund	helfer	wieder auf dem damm, moin
+ma_gesund	helfer	ich jetzt gesund, morgen arbeit
+ma_gesund	helfer	kopf gut, ich komme wieder
+ma_gesund	helfer	doktor sagen ok arbeiten
+ma_gesund	helfer	bin wider gesunt
+ma_gesund	helfer	kann ab do wider
+ma_gesund	helfer	husten ist fast weg, ich komme morgen
+ma_gesund	helfer	war beim arzt, darf wieder ran
+ma_gesund	helfer	äh doch, morgen geht wieder
+ma_gesund	helfer	hiermit melde ich mich als genesen zurück
+ma_gesund	helfer	magen wieder normal, teil mich ein
+ma_gesund	helfer	krankmeldung vorbei ab 4.1.
+ma_gesund	helfer	zahn ist raus, alles gut, komme
+ma_gesund	helfer	nehme wieder schichten an
+ma_gesund	helfer	bin nicht mehr krank
+ma_gesund	helfer	gesund zurück seit heute
+ma_gesund	helfer	hexenschuss weg, freitag dabei
+ma_gesund	helfer	corona test negativ, bin da
+ma_gesund	helfer	muss nicht verlängern, komme mittwoch
+ma_gesund	helfer	auge heilt, arzt gibt grünes licht
+ma_gesund	helfer	wieder arbeitsfähig ab übermorgen
+ma_gesund	helfer	habs hinter mir, was steht an
+ma_gesund	helfer	migräne vorbei, morgen normal
+ma_gesund	helfer	knie hält wieder, einsatz möglich
+ma_gesund	helfer	genesen, schick mir die schicht
+ma_gesund	helfer	alles auskuriert, ab di wieder dabei
+ma_unfall	helfer	was ins auge bekommen
+ma_unfall	helfer	finger in der wagentür geklemmt
+ma_unfall	helfer	im schotter umgeknickt, knöchel dick
+ma_unfall	helfer	in die hand geschnitten, blutet stark
+ma_unfall	helfer	bin von der leiter gestürzt
+ma_unfall	helfer	stromschlag gekriegt am kabel
+ma_unfall	helfer	schwelle auf den fuß gefallen
+ma_unfall	helfer	über die schiene gestolpert, knie offen
+ma_unfall	helfer	funkenflug, splitter im auge
+ma_unfall	helfer	daumen mit hammer erwischt
+ma_unfall	helfer	auf glatteis hingeknallt, handgelenk tut weh
+ma_unfall	helfer	linus hat sich verletzt beim abladen
+ma_unfall	helfer	daumen gequetscht zwischen zwei stangen
+ma_unfall	helfer	kopf gestoßen am signalmast, platzwunde
+ma_unfall	helfer	mit dem messer abgerutscht
+ma_unfall	helfer	i bin uff d gosch gfloge
+ma_unfall	helfer	mir isn hammer uffn zeh jeflogen
+ma_unfall	helfer	hab mir die flosse aufgeschlitzt
+ma_unfall	helfer	hab mir dat knie verdreht am gleis
+ma_unfall	helfer	nu hats mich langgelegt, schulter aua
+ma_unfall	helfer	chef finger kaputt, viel blut
+ma_unfall	helfer	ich fallen von treppe, bein weh
+ma_unfall	helfer	in auge dreck, nix sehen
+ma_unfall	helfer	kabel machen strom in hand
+ma_unfall	helfer	bin umgeknikt aua
+ma_unfall	helfer	hab mich geschnitn am blech
+ma_unfall	helfer	eisen aufn fus gefallen
+ma_unfall	helfer	gestürtzt beim aussteigen aus dem bus
+ma_unfall	helfer	beim kabeltragen ist was passiert, rücken knackte
+ma_unfall	helfer	ich wollte nur aussteigen, jetzt fuß verstaucht
+ma_unfall	helfer	äh mir ist grad was, hand verbrannt
+ma_unfall	helfer	moment, piet blutet an der stirn
+ma_unfall	helfer	leider muss ich einen arbeitsunfall melden
+ma_unfall	helfer	glassplitter im finger, geht nicht raus
+ma_unfall	helfer	absperrzaun auf den arm gekippt
+ma_unfall	helfer	nagel durch die sohle getreten
+ma_unfall	helfer	auf dem schotterbett ausgerutscht, steißbein
+ma_unfall	helfer	heißer kaffee übern arm, rote blasen
+ma_unfall	helfer	wespenstich am hals, alles schwillt
+ma_unfall	helfer	von hund gebissen auf der baustelle
+ma_unfall	helfer	zweiwegebagger hat mich gestreift
+ma_unfall	helfer	hornbatterie ausgelaufen, haut brennt
+ma_unfall	helfer	beim einschlagen der erdung hand getroffen
+ma_unfall	helfer	sprung in den graben, ferse hin
+ma_unfall	helfer	akku explodiert, finger verbrannt
+ma_unfall	helfer	auffahrunfall mit bus 6, nacken schmerzt
+ma_unfall	helfer	ast ins gesicht, lippe aufgeplatzt
+ma_unfall	helfer	rostiger draht, wade aufgerissen
+ma_unfall	helfer	tür zugeschlagen, zwei finger blau
+ma_unfall	helfer	zehe glaube gebrochen, kiste runtergefallen
+ma_material	helfer	akku vom funkgerät defekt
+ma_material	helfer	warnweste fehlt mir
+ma_material	helfer	tröte geht nicht mehr
+ma_material	helfer	handschuhe nie bekommen
+ma_material	helfer	helm hat einen riss
+ma_material	helfer	ladegerät ist weg
+ma_material	helfer	zweiwegehorn macht keinen ton
+ma_material	helfer	funke rauscht nur noch
+ma_material	helfer	lampe leer und lädt nicht
+ma_material	helfer	sicherheitsschuhe sohle ab
+ma_material	helfer	kein ersatzakku im kasten 1
+ma_material	helfer	signalfahne zerrissen
+ma_material	helfer	warnanlage spinnt, piepst dauernd
+ma_material	helfer	mir fehlt die kurzschlussleine
+ma_material	helfer	regenjacke nicht in der tüte
+ma_material	helfer	dr akku hält koi halbe stund
+ma_material	helfer	dat funkjerät is hinüber
+ma_material	helfer	ick hab keene pfeife jekriegt
+ma_material	helfer	de taschenlampe tuts nimmer
+ma_material	helfer	handy vom dienst kaputt, chef
+ma_material	helfer	ich nix haben helm
+ma_material	helfer	horn kaput bitte neu
+ma_material	helfer	akku leer immer, nix laden
+ma_material	helfer	ferngles fehlt im koffer
+ma_material	helfer	funkgrät get nich an
+ma_material	helfer	stirnlampe verlorn
+ma_material	helfer	brauch neue weste die is zerfetzt
+ma_material	helfer	vor der schicht gemerkt: headset tot
+ma_material	helfer	kollege hat mein horn mit, hab keins
+ma_material	helfer	druckluftfanfare ohne gas
+ma_material	helfer	gehörschutz wurde nicht geliefert
+ma_material	helfer	schlüssel für den signalkoffer fehlt
+ma_material	helfer	wäre neues regenzeug möglich, meins ist undicht
+ma_material	helfer	ladekabel fürs tablet gebrochen
+ma_material	helfer	batterien für die leuchte alle
+ma_material	helfer	antenne am funk abgebrochen
+ma_material	helfer	rottenwarngerät zeigt fehler
+ma_material	helfer	schutzbrille fehlt, brauch eine
+ma_material	helfer	megafon gibt nur krächzen
+ma_material	helfer	paket mit ausrüstung kam unvollständig
+ma_unterkunft	helfer	hotel weiß nichts von mir
+ma_unterkunft	helfer	kein schlüssel im kasten
+ma_unterkunft	helfer	heizung bleibt kalt im zimmer
+ma_unterkunft	helfer	pension probe findet keine buchung
+ma_unterkunft	helfer	tür zu, niemand macht auf
+ma_unterkunft	helfer	kein warmes wasser in wohnung modell
+ma_unterkunft	helfer	rezeption sagt mein name fehlt
+ma_unterkunft	helfer	schlüsselcode vom haus muster falsch
+ma_unterkunft	helfer	zimmer schon von fremdem belegt
+ma_unterkunft	helfer	heizkörper gluckert und wird nicht warm
+ma_unterkunft	helfer	bett fehlt, nur zwei für drei
+ma_unterkunft	helfer	im klo läuft das wasser durch
+ma_unterkunft	helfer	wlan geht nicht im haus
+ma_unterkunft	helfer	schimmel an der wand im bad
+ma_unterkunft	helfer	des zimmer isch arschkalt
+ma_unterkunft	helfer	die ham kee zimmer für mich, nu
+ma_unterkunft	helfer	der schlüssel passt ums verrecken nich
+ma_unterkunft	helfer	dusche kaputt, et kütt nix raus
+ma_unterkunft	helfer	hotel chef sagt kein reservierung für ich
+ma_unterkunft	helfer	schlüssel nix da, ich draußen warten
+ma_unterkunft	helfer	heizung kaput, nacht sehr kalt
+ma_unterkunft	helfer	herd get nicht in der wonung
+ma_unterkunft	helfer	keine bettwesche im zimer
+ma_unterkunft	helfer	steh vor der pension, alles dunkel
+ma_unterkunft	helfer	komme spät an und der tresor ist leer
+ma_unterkunft	helfer	war grad da, vermieterin kennt uns nicht
+ma_unterkunft	helfer	äh die zimmernummer stimmt nicht, besetzt
+ma_unterkunft	helfer	ich müsste leider ein problem mit meinem quartier melden
+ma_unterkunft	helfer	fenster lässt sich nicht schließen
+ma_unterkunft	helfer	waschmaschine im haus muster defekt
+ma_unterkunft	helfer	strom weg in der ganzen wohnung
+ma_unterkunft	helfer	nachbarzimmer laut, kann nicht schlafen
+ma_unterkunft	helfer	buchung läuft erst ab morgen, steh hier
+ma_unterkunft	helfer	kühlschrank stinkt und kühlt nicht
+ma_unterkunft	helfer	die verlangen dass ich selbst zahle
+ma_unterkunft	helfer	schlafe im auto, keiner hat schlüssel
+ma_unterkunft	helfer	bettwanzen in der unterkunft
+ma_unterkunft	helfer	haustür klemmt, komme nicht rein
+ma_unterkunft	helfer	handtücher gibt es keine
+ma_unterkunft	helfer	adresse falsch, hier ist kein hotel
+ma-f27	helfer	wo bleibt mein tankgeld
+ma-f27	helfer	tankgeld schon durch?
+ma-f27	helfer	meine anfrage noch nicht bewilligt?
+ma-f27	helfer	wann kommt die kohle fürs tanken
+ma-f27	helfer	hat jemand meinen tankantrag gesehen
+ma-f27	helfer	sprit anfrage status
+ma-f27	helfer	ist mein geld fürs tanken raus
+ma-f27	helfer	warte seit montag aufs tankgeld
+ma-f27	helfer	wurde meine tankanfrage abgelehnt
+ma-f27	helfer	wat is mit meim spritgeld
+ma-f27	helfer	wo isch mei tankgeld bliebe
+ma-f27	helfer	is dit tankgeld jenehmigt
+ma-f27	helfer	chef tankgeld nix angekommen
+ma-f27	helfer	wann ich bekommen geld benzin
+ma-f27	helfer	tankgeld immer noch nix auf konto
+ma-f27	helfer	wo bleibt tankgelt
+ma-f27	helfer	anfrage tanken schon genemigt
+ma-f27	helfer	tank ist leer, was macht meine anfrage
+ma-f27	helfer	steh an der säule, schon freigegeben?
+ma-f27	helfer	äh hab ich die 60 euro bekommen
+ma-f27	helfer	dürfte ich erfahren, ob mein tankzuschuss bewilligt wurde
+ma-f27	helfer	stand meiner tankanfragen
+ma-f27	helfer	die 50 euro von gestern, wo
+ma-f27	helfer	hat das büro schon überwiesen, sprit
+ma-f27	helfer	kriegich mein dieselgeld noch
+ma_tankgeld	helfer	brauche tankgeld für morgen
+ma_tankgeld	helfer	kann ich 60 euro sprit haben
+ma_tankgeld	helfer	tank leer, schickt mir geld
+ma_tankgeld	helfer	tankvorschuss 40 euro bitte
+ma_tankgeld	helfer	geld zum tanken, bus 5
+ma_tankgeld	helfer	reserve leuchtet, brauch kohle
+ma_tankgeld	helfer	ich muss tanken, 70 euro
+ma_tankgeld	helfer	spritgeld anfordern kombi 3
+ma_tankgeld	helfer	für die fahrt nach hanau benzingeld
+ma_tankgeld	helfer	i brauch geld zum danke
+ma_tankgeld	helfer	kannste mir wat für diesel schicken
+ma_tankgeld	helfer	ick brauch moneten für sprit
+ma_tankgeld	helfer	chef bitte geld tanken
+ma_tankgeld	helfer	ich nix benzin, brauche 50
+ma_tankgeld	helfer	schicke mir diesel geld bitte
+ma_tankgeld	helfer	brauch tankgeld heute noch
+ma_tankgeld	helfer	80 euro tanken geht das
+ma_tankgeld	helfer	morgen 300 kilometer, reicht nicht ohne vorschuss
+ma_tankgeld	helfer	nadel auf null, was jetzt, geld?
+ma_tankgeld	helfer	äh 30, nein 45 euro tanken
+ma_tankgeld	helfer	wäre es möglich, mir tankgeld zu überweisen
+ma_tankgeld	helfer	neue tankanfrage: 55 euro
+ma_tankgeld	helfer	sprit für kasten 1 beantragen
+ma_tankgeld	helfer	hab kein geld mehr für diesel
+ma_tankgeld	helfer	vor der nachtschicht noch tankgeld nötig
+ma-f5	helfer	meine stunden zeigen
+ma-f5	helfer	wieviel hab ich diese woche
+ma-f5	helfer	stundenzettel dezember ansehen
+ma-f5	helfer	was steht auf meinem konto an stunden
+ma-f5	helfer	wie viele schichten hatte ich
+ma-f5	helfer	meine zeiten von gestern sehen
+ma-f5	helfer	überstundenstand bei mir
+ma-f5	helfer	will meine arbeitszeit prüfen
+ma-f5	helfer	wie viel stunde han i scho
+ma-f5	helfer	zeig ma meene stunden
+ma-f5	helfer	wat hab ich im november jeschrubbt
+ma-f5	helfer	ich sehen meine stunde
+ma-f5	helfer	wie viel arbeit stunden ich monat
+ma-f5	helfer	meine stunden kw 51
+ma-f5	helfer	wiviele stunden hab ich
+ma-f5	helfer	stunde monat bitte zeigen
+ma-f5	helfer	vor dem lohn will ich meine summe wissen
+ma-f5	helfer	der zettel kommt bald, was hab ich zusammen
+ma-f5	helfer	komm ich schon auf 160
+ma-f5	helfer	äh die stunden, also meine, januar
+ma-f5	helfer	könnte ich bitte mein stundenkonto einsehen
+ma-f5	helfer	nachtstunden von mir diesen monat
+ma-f5	helfer	was wurde für freitag bei mir gezählt
+ma-f5	helfer	übersicht meiner gearbeiteten zeit
+ma-f5	helfer	sind meine 12 stunden drin
+ma-f10	helfer	wie geht das in der app
+ma-f10	helfer	wo drück ich für urlaub
+ma-f10	helfer	wie lade ich ein foto hoch
+ma-f10	helfer	erklär mir die krankmeldung hier
+ma-f10	helfer	welcher knopf für tankanfrage
+ma-f10	helfer	wie trag ich meine zeiten ein
+ma-f10	helfer	app anleitung bitte
+ma-f10	helfer	wo finde ich den schichtplan hier
+ma-f10	helfer	wie ändere ich mein passwort
+ma-f10	helfer	wie goht des mit dem beleg
+ma-f10	helfer	wo muss ick da klicken
+ma-f10	helfer	wie jeht dat mit der unterschrift
+ma-f10	helfer	wie ich machen urlaub in handy
+ma-f10	helfer	ich nix verstehen app, wie
+ma-f10	helfer	wo knopf für stunden
+ma-f10	helfer	wie stell ich sprache um
+ma-f10	helfer	wi geht das mit ln
+ma-f10	helfer	bin neu, wie melde ich material
+ma-f10	helfer	steh hier und find den upload nich
+ma-f10	helfer	äh wie war das nochmal mit unterschreiben
+ma-f10	helfer	könntest du mir die bedienung erklären
+ma-f10	helfer	benachrichtigungen einschalten, wie
+ma-f10	helfer	in welchem menü sehe ich mein zimmer
+ma-f10	helfer	wie zieh ich einen antrag zurück
+ma-f10	helfer	schritt für schritt tankbeleg bitte
+g:krank_eintragen	helfer	piet krank bis fr
+g:krank_eintragen	helfer	linus attest bis 8.1. eintragen
+g:krank_eintragen	helfer	ida krankgeschrieben ab mo bis mi
+g:krank_eintragen	helfer	arvid au liegt vor, kw 2
+g:krank_eintragen	helfer	oda grippe, bis donnerstag krank
+g:krank_eintragen	helfer	enno krankmeldung heute und morgen
+g:krank_eintragen	helfer	max fällt krank aus bis 30.12.
+g:krank_eintragen	helfer	dario gelber schein bis sonntag
+g:krank_eintragen	helfer	elif hat angerufen, krank drei tage
+g:krank_eintragen	helfer	cleo seit gestern krank, erfassen
+g:krank_eintragen	helfer	sverre krank 4.1. bis 6.1.
+g:krank_eintragen	helfer	joris arzt, krank bis ende woche
+g:krank_eintragen	helfer	alba magen darm, bis di eintragen
+g:krank_eintragen	helfer	testmann verlängert bis fr
+g:krank_eintragen	helfer	morgental zwei wochen krank ab heute
+g:krank_eintragen	helfer	brachfeld krank vermerken, heute nur
+g:krank_eintragen	helfer	em fantasius sei krankschrieb goht bis mi
+g:krank_eintragen	helfer	tannreich rücken, bis 15.1. raus
+g:krank_eintragen	helfer	fernbach mail: krank bis do
+g:krank_eintragen	helfer	entwurf im krankenhaus bis monatsende
+g:krank_eintragen	helfer	linus krang bis montag eintragn
+g:krank_eintragen	helfer	krankschreibung ida 28.12.-31.12.
+g:krank_eintragen	helfer	folgeattest oda bis 12.1.
+g:krank_eintragen	helfer	kollege enno krank bis mittwoch, schreib rein
+g:krank_eintragen	helfer	max meldet fieber, ab morgen krank
+g:krank_eintragen	helfer	dr dario isch krank bis fritig
+g:krank_eintragen	helfer	elif krank mo di mi
+g:krank_eintragen	helfer	cleo hat au geschickt, bis so
+g:krank_eintragen	helfer	sverre ganze kw 3 krank
+g:krank_eintragen	helfer	joris krank ab übermorgen, eine woche
+g:krank_eintragen	helfer	alba krank rein, bis auf weiteres fr
+g:krank_eintragen	helfer	testmann migräne, nur heute krank
+g:krank_eintragen	helfer	morgental op, krank februar komplett
+g:krank_eintragen	helfer	brachfeld von mo bis do krank
+g:krank_eintragen	helfer	piet noch bis 2.1. krank
+g:krank_eintragen	helfer	arvid wieder krank seit sa, bis di
+g:krank_eintragen	helfer	fantasius kind nein, selbst krank, bis mi
+g:krank_eintragen	helfer	tannreich krankenschein fünf tage
+g:krank_eintragen	helfer	fernbach krank gestern bis freitag
+g:krank_eintragen	helfer	ida krankmeldung per whatsapp, bis do
+g:bw-punkt	helfer	piet bewertung: sehr zuverlässig
+g:bw-punkt	helfer	linus zu spät gekommen, vermerken
+g:bw-punkt	helfer	ida kunde lobt sie, notieren
+g:bw-punkt	helfer	arvid handy am gleis, in bewertung
+g:bw-punkt	helfer	oda pluspunkt, sofort eingesprungen
+g:bw-punkt	helfer	enno minus: ohne weste erschienen
+g:bw-punkt	helfer	max unfreundlich zum bauleiter, festhalten
+g:bw-punkt	helfer	dario bewerten: macht gute sakra
+g:bw-punkt	helfer	elif punkt: meldet sich nie zurück
+g:bw-punkt	helfer	cleo top arbeit hanau, in akte-bewertung
+g:bw-punkt	helfer	sverre eingeschlafen im bus, negativ eintragen
+g:bw-punkt	helfer	joris immer pünktlich, gib ihm plus
+g:bw-punkt	helfer	alba beschwerde kunde zwei, bewertung
+g:bw-punkt	helfer	em testmann a lob neischreiba
+g:bw-punkt	helfer	morgental bewertung ergänzen: hilft neuen
+g:zeit-notiz	helfer	piet mo stunden notiz: stau
+g:zeit-notiz	helfer	zu linus zeit di: ohne pause
+g:zeit-notiz	helfer	vermerk ida fr: früher gegangen
+g:zeit-notiz	helfer	arvid do ist-zeit kommentar: zug ausgefallen
+g:zeit-notiz	helfer	oda sa zeiten, anmerkung: nachgetragen
+g:zeit-notiz	helfer	enno gestern notiz: 30 min warten
+g:zeit-notiz	helfer	max stundeneintrag mi: vom polier bestätigt
+g:zeit-notiz	helfer	dario so zeit-hinweis: anfahrt extra
+g:zeit-notiz	helfer	elif kw 2 bemerkung: schicht abgebrochen
+g:zeit-notiz	helfer	cleo arbeitszeit heute dazuschreiben: gleissperrung verspätet
+g:zeit-notiz	helfer	sverre nachtschicht notiz an zeit: doppelschicht
+g:zeit-notiz	helfer	joris di zeiten: kommentar kunde unterschrieb später
+g:zeit-notiz	helfer	alba fr stunden, hinweis pause durchgearbeitet
+g:zeit-notiz	helfer	bei testmann mo zeit anmerken: tablet defekt
+g:zeit-notiz	helfer	morgental 29.12. notiz zur zeit: überlänge
+wi-f10	helfer	wer hat noch nicht bezahlt
+wi-f10	helfer	offene rechnungen?
+wi-f10	helfer	kunde eins schon gezahlt?
+wi-f10	helfer	welches geld steht noch aus
+wi-f10	helfer	wer schuldet uns noch was
+wi-f10	helfer	unbezahlt seit november
+wi-f10	helfer	außenstände zeigen
+wi-f10	helfer	fwd hat überwiesen oder nicht
+wi-f10	helfer	wer isch no säumig
+wi-f10	helfer	welche kunden zahlen nich
+wi-f10	helfer	rechnung noch offen welche
+wi-f10	helfer	zahlungseingang fehlt bei wem
+wi-f10	helfer	jahresende, was ist nicht beglichen
+wi-f10	helfer	wieviel kommt noch rein
+wi-f10	helfer	wer is in verzug
+wi-f10	helfer	welche re sind überfällig
+wi-f10	helfer	gleisbau muster noch was offen
+wi-f10	helfer	kunde geld nix bezahlt, wer
+wi-f10	helfer	ofene posten rechnugen
+wi-f10	helfer	wem müssen wir hinterherlaufen wegen kohle
+unt-f3	helfer	wo wohnt piet grad
+unt-f3	helfer	linus aktuell in welcher pension
+unt-f3	helfer	ida schläft wo diese woche
+unt-f3	helfer	arvid unterkunft momentan?
+unt-f3	helfer	wo ist oda untergebracht
+unt-f3	helfer	enno haus muster oder pension
+unt-f3	helfer	in welchem zimmer steckt max
+unt-f3	helfer	dario adresse gerade
+unt-f3	helfer	wo pennt elif zurzeit
+unt-f3	helfer	cleo quartier heute
+unt-f3	helfer	wo hockt dr sverre nachts
+unt-f3	helfer	joris wohnt wo jetz
+unt-f3	helfer	alba bleibe aktuell
+unt-f3	helfer	wo übernachtet testmann
+unt-f3	helfer	morgental welche wohnung
+unt-f3	helfer	brachfeld grad in wohnung modell?
+unt-f3	helfer	kollege fantasius wo schlafen
+unt-f3	helfer	tannreich untrkunft wo
+unt-f3	helfer	muss was abholen, wo wohnt fernbach
+unt-f3	helfer	entwurf bei welchem vermieter derzeit
 ma_w:fremderlohn	haupt	Was verdient mein Kollege?
 ma_w:frueher	haupt	Darf ich heute früher gehen?
 ma_w:pause	haupt	Wann habe ich Pause?
