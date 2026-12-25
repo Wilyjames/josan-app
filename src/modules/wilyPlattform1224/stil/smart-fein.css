@@ -1,0 +1,127 @@
+/* DIE PLATTFORM « SMART + WILY » · « SMART », L'HABIT FIN (25.12.2026, ordre du Chef : « ultra premium et plus raffiné »).
+   Vient après smart.css, karten.css et weg.css et ne parle que de l'onglet Smart. Mesures : public/fonts/josan-1.css (--jo-) et rien d'autre :
+   quatre tailles, deux graisses, l'espace à la place des traits, UN bouton plein, l'or seulement pour ce qui compte. « Start » garde le sien. */
+
+/* ---------- la proposition : l'encre, sans image, sans lueur ---------- */
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht{align-items:flex-start;gap:var(--jo-4) var(--jo-6);min-height:0;padding:var(--jo-4);border-radius:var(--jo-r-karte);background:#101d31;color:#f4f6f9;box-shadow:var(--jo-schatten)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht::after,.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht-stadt,.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht-ueber>i{display:none}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-vorschlag:first-child{margin-top:var(--jo-1)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht-links{flex:1 1 24rem}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht-ueber{gap:.25rem .75rem;color:#93a4b8;font-size:var(--jo-12);font-weight:var(--jo-fest);line-height:var(--jo-zeile);letter-spacing:0;text-transform:none}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht-ueber>small{padding:0;border:0;color:inherit;font-size:inherit;font-weight:var(--jo-ruhig)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht-ueber>small::before{width:.3125rem;height:.3125rem;box-shadow:none}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht .wpl-nacht-zahl{display:block;margin:var(--jo-1) 0 0;color:#f4f6f9;font-size:var(--jo-28);font-weight:var(--jo-fest);line-height:var(--jo-zeile-titel);letter-spacing:var(--jo-eng)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht-zahl>b{margin:0;padding:0;background:none;color:#ecd391;font-size:inherit;font-weight:inherit;line-height:inherit;letter-spacing:inherit}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht-zahl>span{max-width:none;padding:0}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht .wpl-nacht-wort{max-width:24em;margin:var(--jo-1) 0 0;font-size:var(--jo-28);font-weight:var(--jo-fest);line-height:var(--jo-zeile-titel);letter-spacing:var(--jo-eng)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht-satz{max-width:36em;margin:var(--jo-1) 0 0;color:#b9c6d5;font-size:var(--jo-14);line-height:var(--jo-zeile)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht-klaeren{margin:var(--jo-2) 0 0}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht-klaeren>button{display:inline-flex;align-items:center;gap:.375rem;min-height:var(--jo-3);margin:0;padding:0;border:0;background:none;box-shadow:none;color:#ecd391;font:inherit;font-size:var(--jo-14);font-weight:var(--jo-fest);line-height:var(--jo-zeile);text-align:start;cursor:pointer}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht-klaeren>button:hover{color:#f7e9c2}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht-klaeren .linien-icon{flex:none;width:1em;height:1em;transition:transform var(--jo-takt)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht-klaeren>button[aria-expanded="true"]>.linien-icon{transform:rotate(90deg)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht-taten{gap:var(--jo-1);margin-top:var(--jo-3)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht-taten>button{min-height:var(--jo-knopf);padding:.25rem 1.125rem;border-radius:var(--jo-r);font-size:var(--jo-14);font-weight:var(--jo-fest);letter-spacing:0;transition:background-color var(--jo-takt),border-color var(--jo-takt)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht-taten>.wpl-nacht-ja{padding-inline:1.25rem;border:1px solid transparent;background:#ecd391;color:#1a1508;box-shadow:none}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht-taten>.wpl-nacht-ja:hover:not(:disabled){background:#f4e3b3;filter:none;transform:none}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht-taten>.wpl-nacht-neben{border:1px solid transparent;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;color:#dfe6ee}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht-taten>.wpl-nacht-neben:hover{border-color:transparent;background:rgb(255 255 255/.07)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht-neben>.linien-icon{color:#93a4b8}
+
+/* les pas : le jour à gauche, le nom, puis le lieu ; une seule chose ressort par ligne */
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht-weg{flex:1 1 22rem;gap:var(--jo-2);padding:0;border:0;border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht:is([data-wege]) .wpl-nacht-weg{gap:var(--jo-2);padding-block:0}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht-weg>li{grid-template-columns:5.75rem minmax(0,1fr);gap:0 var(--jo-2);align-items:baseline;padding:0}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht-weg>li:not(:last-child)::before,.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht-weg>li:not([data-gut])>i{display:none}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht-weg small{grid-column:1;grid-row:1;color:#93a4b8;font-size:var(--jo-12);line-height:var(--jo-zeile);white-space:nowrap}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht-weg b{grid-column:2;grid-row:1;color:#f4f6f9;font-size:var(--jo-17);font-weight:var(--jo-fest);line-height:var(--jo-zeile);letter-spacing:0}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht-weg span{grid-column:2;color:#b9c6d5;font-size:var(--jo-14);line-height:var(--jo-zeile)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht-weg>li[data-gut]>i{position:static;grid-column:2;grid-row:1;justify-self:end;align-self:center;width:1.125rem;height:1.125rem;background:none;color:#7fe0c4;box-shadow:none}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht-weg>li[data-gut] b{padding-inline-end:1.75rem;color:#b9c6d5;font-size:var(--jo-14);font-weight:var(--jo-ruhig)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-vorschlag-innen{padding:var(--jo-3) var(--jo-4) var(--jo-4);border-color:var(--jo-linie);border-radius:0 0 var(--jo-r-karte) var(--jo-r-karte);box-shadow:none}
+
+/* la liste ouverte : la réponse est au bout de la liste, une seule fois ; « Ja, übernehmen » du haut revient quand elle se ferme */
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-vorschlag[data-offen]>.wpl-nacht{border-end-start-radius:0;border-end-end-radius:0;box-shadow:none}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-vorschlag:has(.wpl-vorschlag-innen [data-geste="bester-plan-uebernehmen"])>.wpl-nacht .wpl-nacht-ja{display:none}
+@media (min-width:40.01rem){.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-vorschlag:has(.wpl-vorschlag-innen [data-geste="bester-plan-uebernehmen"])>.wpl-nacht .wpl-nacht-neben{margin-inline-start:-1.125rem}}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-vorschlag-innen .bpvs :is(label,p,li,.bpvs-ohne-liste){font-size:var(--jo-14);line-height:var(--jo-zeile)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-vorschlag-innen .bpvs :is(b,strong){font-weight:var(--jo-fest)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-vorschlag-innen .bpvs :is(.bpvs-liste,.bpvs-liste li){border-color:var(--jo-linie)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-vorschlag-innen .bpvs button{min-height:var(--jo-knopf);padding:0 1.125rem;border:1px solid var(--jo-kontur);border-radius:var(--jo-r);background:none;box-shadow:none;color:var(--jo-tinte);font-size:var(--jo-14);font-weight:var(--jo-fest)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-vorschlag-innen .bpvs-tun{margin-top:var(--jo-2)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-vorschlag-innen .bpvs button[data-geste="bester-plan-uebernehmen"]{border-color:transparent;background:var(--jo-tat);color:var(--jo-auf-tat)}
+
+/* ---------- les titres de partie ---------- */
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-abschnitt{margin-top:var(--jo-6)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-abschnitt-kopf{margin:0 0 var(--jo-2)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-abschnitt-titel{color:var(--jo-tinte);font-size:var(--jo-17);font-weight:var(--jo-fest);line-height:var(--jo-zeile);letter-spacing:0}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-abschnitt-neben{padding:0;border:0;color:var(--jo-leise);font-size:var(--jo-12)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-textlink{padding:0;color:var(--jo-leise);font-size:var(--jo-14);font-weight:var(--jo-fest);background:none}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-textlink:hover{background:none;color:var(--jo-tinte)}
+
+/* ---------- « Noch 3, dann … » : une feuille, l'espace sépare ---------- */
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-weg{padding:var(--jo-1) var(--jo-4);border:0;border-radius:var(--jo-r-karte);box-shadow:var(--jo-schatten)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-weg-schritt{grid-template-columns:var(--jo-2) minmax(0,1fr);gap:0 var(--jo-2);padding:var(--jo-2) 0}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-weg-schritt[data-stand="auf"]{padding-block:var(--jo-3)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-weg-schritt+.wpl-weg-schritt{border-top:1px solid var(--jo-linie)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-weg-schritt>i{width:auto;height:calc(1em*var(--jo-zeile));place-items:center start;border:0;background:none;color:var(--jo-leise);font-size:var(--jo-17);font-weight:var(--jo-ruhig);line-height:var(--jo-zeile)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-weg-schritt[data-stand="auf"]>i{background:none;color:var(--jo-gold);font-weight:var(--jo-fest)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-weg-schritt[data-stand="fertig"]>i{background:none;color:var(--jo-gut)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-weg-schritt strong{padding:0;color:var(--jo-tinte);font-size:var(--jo-17);font-weight:var(--jo-fest);line-height:var(--jo-zeile);letter-spacing:0}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-weg-schritt[data-stand="fertig"] strong{color:var(--jo-leise)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-weg-schritt :is(div,span)>small:not(.loes small){color:var(--jo-leise);font-size:var(--jo-14);line-height:var(--jo-zeile)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-weg-schritt>div>p{margin:.25rem 0 0;color:var(--jo-text);font-size:var(--jo-14);line-height:var(--jo-zeile)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-weg-schritt .loes-wirkung{color:var(--jo-text);font-size:var(--jo-14);line-height:var(--jo-zeile)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-weg-schritt>div>:is(.loes.loes,.loes-ganz){margin:var(--jo-2) 0 0}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-weg-zeile{min-height:var(--jo-3)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-weg-zeile>.linien-icon{color:var(--jo-leise)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-weg-rest{margin:var(--jo-2) 0 0;color:var(--jo-leise);font-size:var(--jo-14)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-weg .loes button:is(.loes-ja,.loes-weg){min-height:var(--jo-knopf);border-radius:var(--jo-r);font-size:var(--jo-14);font-weight:var(--jo-fest);letter-spacing:0;box-shadow:none}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-weg .loes .loes-wirkung+.loes-haupt{margin-top:var(--jo-1)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-weg .loes button.loes-ja{border-color:transparent;background:var(--jo-tat);color:var(--jo-auf-tat)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-weg .loes button.loes-ja:hover{background:var(--jo-tat-hover)}
+/* la carte d'encre porte déjà LE bouton plein de l'écran : ici le premier geste a un contour */
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-vorschlag:has(.wpl-nacht-ja)~.wpl-abschnitt .loes button.loes-ja{border:1px solid var(--jo-kontur);background:none;color:var(--jo-tinte)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-vorschlag:has(.wpl-nacht-ja)~.wpl-abschnitt .loes button.loes-ja:hover{background:var(--jo-hauch)}
+
+/* ---------- « Auch bereit » : une ligne par chose, plus de cartes vides ---------- */
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-blick.wpl-blick{display:grid;grid-template-columns:minmax(0,1fr);gap:0;padding:var(--jo-1) var(--jo-4);border-radius:var(--jo-r-karte);background:var(--jo-flaeche);box-shadow:var(--jo-schatten)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-blick .wpl-karte{min-height:0;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-blick .wpl-karte+.wpl-karte{border-top:1px solid var(--jo-linie)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-blick .wpl-karte:not([data-still]):hover{border-color:var(--jo-linie);box-shadow:none;transform:none}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-blick .wpl-karte .wpl-karte-tor.wpl-karte-tor{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto;align-items:center;gap:0 var(--jo-2);padding:var(--jo-2) 0}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-karte-tor.wpl-karte-tor>.wpl-karte-ueber{grid-column:1;grid-row:1;padding:0;color:var(--jo-leise);font-size:var(--jo-12);font-weight:var(--jo-ruhig);line-height:var(--jo-zeile);letter-spacing:0;text-transform:none}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-karte-tor.wpl-karte-tor>.wpl-karte-zahl{grid-column:1;grid-row:2;display:block;margin:0;color:var(--jo-tinte);font-size:var(--jo-17);font-weight:var(--jo-fest);line-height:var(--jo-zeile);letter-spacing:0}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-karte-tor.wpl-karte-tor>.wpl-karte-zahl>b{font-size:inherit;font-weight:inherit;line-height:inherit;letter-spacing:0;font-variant-numeric:normal}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-karte-tor.wpl-karte-tor>.wpl-karte-zeile{grid-column:1;grid-row:3;margin:0;color:var(--jo-leise);font-size:var(--jo-14);line-height:var(--jo-zeile)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-karte-tor.wpl-karte-tor>.wpl-karte-fuss{grid-column:2;grid-row:1/span 3;align-self:center;gap:.375rem;min-height:var(--jo-knopf);margin:0;padding:0;border:0;background:none;color:var(--jo-tinte);font-size:var(--jo-14);font-weight:var(--jo-fest)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-karte-fuss.wpl-karte-fuss>.linien-icon{color:var(--jo-leise)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-karte-tor.wpl-karte-tor:hover>.wpl-karte-fuss{background:none}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen{margin-top:var(--jo-2);border-radius:var(--jo-r-karte)}
+
+/* ---------- calculer soi-même : deux lignes calmes, le geste à droite ---------- */
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-tore{gap:var(--jo-2);margin-top:var(--jo-2)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-tor{min-height:0;padding:var(--jo-3) var(--jo-4);border:0;border-radius:var(--jo-r-karte);background:var(--jo-flaeche);box-shadow:var(--jo-schatten);transition:none}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-tor[data-geht]:hover{border-color:transparent;box-shadow:var(--jo-schatten);transform:none}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-tor-bild{display:none}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-tor-wort{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 var(--jo-3);max-width:none}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-tor .wpl-tor-titel{font-size:var(--jo-17);font-weight:var(--jo-fest);line-height:var(--jo-zeile);letter-spacing:0;color:var(--jo-tinte)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-tor-satz{margin:0;color:var(--jo-leise);font-size:var(--jo-14);line-height:var(--jo-zeile)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-tor .wpl-knopf{grid-column:2;grid-row:1/span 2;min-height:var(--jo-knopf);margin:0;border:1px solid var(--jo-kontur);border-radius:var(--jo-r);background:none;color:var(--jo-tinte);font-size:var(--jo-14);font-weight:var(--jo-fest)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-tor .wpl-knopf:hover:not(:disabled){background:var(--jo-hauch)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-tor .wpl-knopf::after{border-radius:var(--jo-r-karte)}
+
+.wpl[data-wpl="smart"]:not(#_):not(#_) [data-anker="wily.smart"][data-allein][data-allein]{display:block}
+
+@media (max-width:40rem){
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht{gap:var(--jo-3);padding:var(--jo-3)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht :is(.wpl-nacht-links,.wpl-nacht-weg){flex:none}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht-taten>button{flex:1 1 100%}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht-taten>.wpl-nacht-neben{margin-bottom:calc(var(--jo-1)*-1)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht:is([data-wege],.x) .wpl-nacht-weg{padding-top:var(--jo-3);border-top:1px solid rgb(255 255 255/.08)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht-weg>li{grid-template-columns:4.5rem minmax(0,1fr);gap:0 .75rem}
+.wpl[data-wpl="smart"]:not(#_):not(#_) :is(.wpl-weg,.wpl-blick.wpl-blick){padding-inline:var(--jo-3)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-tor{padding:var(--jo-3)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-tor-wort{grid-template-columns:minmax(0,1fr)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-tor .wpl-knopf{grid-column:1;grid-row:auto;justify-self:stretch;margin-top:var(--jo-2)}
+}
