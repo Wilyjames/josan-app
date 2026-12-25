@@ -73,10 +73,40 @@ async function antrag(_u, dinge, Q) {
   return aus;
 }
 
+/** Leistungsnachweis : `ln:<Montag>:<Kasten>-<Tag>`, `ln-woche:<Montag>:<Kasten>` ; der Kasten des Schirms LN-Management. `pruefen` : ob noch ein eingereichter auf die Prüfung wartet. */
+async function nachweisLn(ursache, dinge, Q) {
+  const heute = await montagJetzt(Q), ort = (id) => { const m = /^ln(?:-woche)?:(?:(\d{4}-\d\d-\d\d):)?(\d+)(?:-([0-6]))?(?::|$)/.exec(id); return { montag: m[1] || heute, bi: Number(m[2]), d: m[3] == null ? null : Number(m[3]) }; };
+  const [weeks, ln, sd, M, D] = await Promise.all([Q.wochen([...new Set(dinge.map((d) => ort(d.id).montag))]), Q.lies("state:ln", {}), Q.lies("app:stammdaten", null), import("../../../modules/ln/management.js"), import("../../dates.js")]); if (!sd) throw FEHLT("Stammdaten"); const aus = new Map();
+  for (const d of dinge) {
+    const o = ort(d.id), w = weeks.find((x) => D.isoDay(D.dayDate(x.monday, 0)) === o.montag); if (!w) { aus.set(d.id, null); continue; }
+    if (ursache === "ln") { const b = M.lnBaustellenboxen(w, ln, sd, null).find((x) => x.bi === o.bi); aus.set(d.id, !b || !b.zaehlt ? null : b.needsLn ? { offen: true, grund: "Der Leistungsnachweis fehlt noch." } : { offen: false, eingetragen: true }); continue; }
+    const l = M.lnManagementListe(w, ln, sd).filter((e) => e.bi === o.bi && (o.d == null || e.d === o.d) && e.rec); aus.set(d.id, !l.length ? null : l.some((e) => e.lnStatus === "eingereicht") ? { offen: true, grund: "Der Leistungsnachweis wartet noch auf die Prüfung." } : { offen: false, eingetragen: true });
+  }
+  return aus;
+}
+/** TÜV und Führerschein : die Ampel des Schirms Fuhrpark. */
+async function fristen(_u, dinge, Q) {
+  const [S, F] = await Promise.all([Q.lies("state:fuhrpark", null), import("../../../modules/fuhrpark/logic.js")]); if (!S || !Array.isArray(S.fahrzeuge)) throw FEHLT("Fuhrpark"); const aus = new Map();
+  for (const d of dinge) {
+    const [, art, id] = /^(fahrzeug|schein):(.+)$/.exec(d.id);
+    if (art === "fahrzeug") { const f = S.fahrzeuge.find((x) => x && txt(x.id) === id && !x.deletedAt), t = f && F.tuevInfo(f.tuevBis, Q.jetzt()); aus.set(d.id, !t ? null : t.stufe === "ok" ? { offen: false, eingetragen: true } : { offen: true, grund: t.stufe === "abgelaufen" ? "Der TÜV ist noch abgelaufen." : "Der TÜV läuft bald ab, ein neues Datum fehlt noch." }); continue; }
+    const s = (S.fuehrerscheine || {})[id]; if (!s) { aus.set(d.id, null); continue; } aus.set(d.id, F.fuehrerscheinStatus(s, Q.jetzt()).status === "gueltig" ? { offen: false, eingetragen: true } : { offen: true, grund: "Ein gültiger Führerschein fehlt noch." });
+  }
+  return aus;
+}
+/** Mindestbestand : `artikel:<id>`, die Liste des Schirms Material. */
+async function bestand(_u, dinge, Q) {
+  const [S, M] = await Promise.all([Q.lies("state:material", null), import("../../../modules/material/logic.js")]); if (!S || !Array.isArray(S.inventar) || !Array.isArray(S.bewegungen)) throw FEHLT("Material"); const l = M.lagerInventar(S.inventar, null, { bewegungen: S.bewegungen, verbrauch: S.verbrauch || null }), aus = new Map();
+  for (const d of dinge) { const a = l.find((x) => `artikel:${x.id}` === d.id); aus.set(d.id, !a || (a.mindest == null && a.mindestStandard == null) ? null : a.unterMindest ? { offen: true, grund: "Der Bestand liegt noch unter der Mindestmenge." } : { offen: false, eingetragen: true }); }
+  return aus;
+}
+
 const nur = (re) => (dinge) => dinge.length > 0 && dinge.every((d) => re.test(d.id)), PLATZ = /(?:^|:)(?:schicht|ohne-sakra|sakra):(?:\d{4}-\d\d-\d\d:)?\d+-[0-6](?:-\d+)?$|^(?:mitarbeiter|mensch|person):/;
 const LESER = [
   [["person", "absage", "niemand", "doppelt"], nur(PLATZ), posten], [["zusage"], nur(SCHICHT), zusage],
   [["pruefen", "beleg"], nur(/^anfrage:/), anfrage], [["ja", "abwesend"], nur(/^(?:antrag|abwesenheit):/), antrag],
+  [["ln", "pruefen"], nur(/^ln(?:-woche)?:(?:\d{4}-\d\d-\d\d:)?\d+/), nachweisLn], [["bestand"], nur(/^artikel:/), bestand],
+  [["fahrzeug", "termin"], (l) => l.length > 0 && l.every((d) => /^schein:/.test(d.id) || (/^fahrzeug:/.test(d.id) && /TÜV/u.test(`${txt(d.grund)} ${txt(d.name)}`))), fristen],
 ];
 /** Der Leser für diese Sachen ; null : hierfür gibt es noch keinen. */
 export function leserFuer(ursache, dinge) { const x = LESER.find(([u, passt]) => u.includes(ursache) && passt(dinge)); return x ? x[2] : null; }

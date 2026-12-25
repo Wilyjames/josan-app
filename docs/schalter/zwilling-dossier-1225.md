@@ -8,13 +8,13 @@
 
 ## La preuve après l'appui (ZWILLING-SMART-3 ; `src/lib/zwilling/loesen/beweis*.js`)
 
-1. Après l'appui, l'app relit la source toute seule, avec la même règle que celle qui a montré le problème : le plan et les absences, les Zusagen, les Tankanfragen et Tankbelege, les Anträge.
+1. Après l'appui, l'app relit la source toute seule, avec la même règle que celle qui a montré le problème : le plan et les absences, les Zusagen, les Tankanfragen et Tankbelege, les Anträge, les Leistungsnachweise, le TÜV et les Führerscheine, le Mindestbestand.
 2. Le problème est parti : « Gelöst um 14:05 · geprüft ».
 3. Quelqu'un doit encore répondre : « Die Zusage von … fehlt noch. » ; « Eingetragen », « Gesendet », « Zusage fehlt », « Geprüft » sont dits chacun pour soi.
 4. Le problème est encore là, ou revient dans la demi-heure : « Wieder offen: … », et les boutons de solution reviennent.
 5. La lecture tombe : « Noch nicht nachgelesen » avec « Neu lesen ». Jamais un succès.
 
-Pour une cause sans lecteur (véhicule, Leistungsnachweis, Rechnung, Lohn, Unterkunft …), rien n'est affirmé : la ligne reste comme hier. La liste est dans `beweis-leser.js`.
+Pour une cause sans lecteur (Rechnung, Lohn, Unterkunft, Fahrt, Nachweis, Werkstatt …), rien n'est affirmé : la ligne reste comme hier. La liste est dans `beweis-leser.js`.
 
 ## Empfehlung
 
