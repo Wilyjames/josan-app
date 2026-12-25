@@ -28,4 +28,8 @@ export const FUENF = [
   [/^(?:bitte\s+)?schreib\p{L}*\s+(?:an\s+|de[mr]\s+)?\p{L}[\p{L}\s-]{1,40}:\s/iu, (x) => { const m = /^[^:]+:\s+(.+)$/u.exec(x.roh || x.s); return x.P.length === 1 && x.kopfP === 1 && m ? `Schick ${x.P[0]} eine Nachricht: ${gross(putz(m[1]))}` : null; }],
   // « joris und bruno tauschen zimmer, die schnarchen »
   [/\btausch\p{L}*\b.*\b(?:zimmer|bett|betten)\b|\b(?:zimmer|bett|betten)\b.*\btausch\p{L}*\b/iu, (x) => (x.P.length === 2 && ["unterkunft", "chefin", "master"].includes(x.drole) && !NEIN.test(x.s) ? `Tausche die Betten von ${x.P[0]} und ${x.P[1]}${x.tag ? ` am ${x.tag}` : ""}` : null)],
+  // « foto von zimmer, ich schick jetzt, leg bitte zu haus übungsblick »
+  [/\bfotos?\b.*\b(?:zu|zum|zur|für|bei)\s+(?:haus|pension|hotel|wohnung|ferienhaus|gasthof)\s+\p{L}/iu, (x) => { const m = /\b(?:zu|zum|zur|für|bei)\s+((?:haus|pension|hotel|wohnung|ferienhaus|gasthof)\s+\p{L}[\p{L}\s-]*)$/iu.exec(x.roh || x.s); return m && !x.P.length && !NEIN.test(x.s) && !/\b(?:kaputt|defekt|schimmel|schaden|mangel|rechnung|vertrag|protokoll)\b/iu.test(x.s) ? `Leg ein Foto zu ${gross(putz(m[1]))}` : null; }],
+  // « Kunde hat Papier unterschrieben, ich mach Foto, du tust zu Musterstadt »
+  [/\bunterschrieben\p{L}*\b/iu, (x) => (x.O.length === 1 && !x.P.length && /\b(?:foto|bild|scan)\p{L}*\b/iu.test(x.s) && /\b(?:papier|zettel|blatt|schein|nachweis|leistungsnachweis|ln|lnw)\b/iu.test(x.s) && !NEIN.test(x.s) ? `Leg den unterschriebenen Leistungsnachweis von ${x.O[0]} ab${/\bkw\s*\d{1,2}\b/iu.test(x.s) ? `, ${/\bkw\s*\d{1,2}\b/iu.exec(x.s)[0].toUpperCase()}` : ""}` : null)],
 ];

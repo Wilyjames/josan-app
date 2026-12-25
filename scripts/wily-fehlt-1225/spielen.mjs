@@ -19,13 +19,17 @@ async function welt(db) {
 }
 const bank = await bankStarten({ karte: arg("karte"), dist: arg("dist"), an: ["josan:zwilling_eins_1223", ...String(arg("an", "")).split(",").filter(Boolean)], weltFertig: welt }), db = bank.db;
 /** Toute la base : par table, chaque ligne. Les journaux et l'horloge ne comptent pas comme un changement de l'app. */
-const STUMM = /^(app_fehler|audit|sessions|presence|heartbeat|client_|kv_spiegel_log|app_state_history|metrik|telemetr)/;
+const STUMM = /^(event_log|event_idempotenz|app_fehler|audit|sessions|presence|heartbeat|client_|kv_spiegel_log|app_state_history|metrik|telemetr)/;
 const foto = async () => { const t = (await db.query("select table_name t from information_schema.tables where table_schema='public' and table_type='BASE TABLE'")).rows.map((x) => x.t).filter((x) => !STUMM.test(x)), aus = {};
   for (const x of t) { const r = (await db.query(`select to_jsonb(z) j from public."${x}" z`).catch(() => ({ rows: [] }))).rows; aus[x] = new Map(r.map(({ j }) => [j.key || j.id || JSON.stringify(j).slice(0, 80), j])); } return aus; };
 const flach = (v, p = "", aus = {}) => { if (typeof v === "string" && /^[[{]/.test(v)) { try { v = JSON.parse(v); } catch { /* texte */ } } if (v && typeof v === "object") { for (const [k, w] of Object.entries(v)) flach(w, p + "." + (w && w.id ? w.id : k), aus); if (!Object.keys(v).length) aus[p] = "∅"; } else aus[p] = v; return aus; };
+/** Ce que l'app fait seule pendant ce temps : ses cloches d'échéance, ses journaux de Wily. */
+const NEBENBEI = /^(state:notifv2.*(?:aufgabe:kette|:erinnerung|_faellig)|state:assistent|assistent_)|einst\.letzter|gesehenAm/i;
 const UHR = /\.(version|updated_at|updated_by|updatedAt|stand|ts|geaendertAm|geaendert_am|geaendertVon|writeId)$/;
-const anders = (a, b) => { const z = []; for (const t of Object.keys(b)) for (const k of new Set([...a[t].keys(), ...b[t].keys()])) { const x = flach(a[t].get(k)), y = flach(b[t].get(k)); for (const f of new Set([...Object.keys(x), ...Object.keys(y)])) if (x[f] !== y[f] && !UHR.test(f)) z.push(`${t}/${String(k).slice(0, 40)}${f} : ${String(x[f] ?? "—").slice(0, 90)} → ${String(y[f] ?? "—").slice(0, 160)}`); } return z; };
-const sitzungen = {}; let nr = 0;
+const anders = (a, b) => { const z = []; for (const t of Object.keys(b)) for (const k of new Set([...a[t].keys(), ...b[t].keys()])) { const x = flach(a[t].get(k)), y = flach(b[t].get(k)); for (const f of new Set([...Object.keys(x), ...Object.keys(y)])) if (x[f] !== y[f] && !UHR.test(f) && !NEBENBEI.test(`${k}${f}`) && !((x[f] ?? null) === null && (y[f] === "∅" || y[f] == null))) z.push(`${t}/${String(k).slice(0, 40)}${f} : ${String(x[f] ?? "—").slice(0, 90)} → ${String(y[f] ?? "—").slice(0, 160)}`); } return z; };
+const sitzungen = {};
+/** Un cliché inventé, dessiné par le navigateur : une feuille, ou une chambre. */
+const bildDatei = async (p, titel) => { const x = await p.context().newPage(); await x.setViewportSize({ width: 900, height: 1200 }); await x.setContent(`<body style="margin:60px;font:28px sans-serif;background:#f6f3ec"><h1>${titel}</h1><p>Übung, alles erfunden</p><hr><p style="margin-top:700px;font:italic 40px serif">~ Muster ~</p>`); const buffer = await x.screenshot({ type: "jpeg", quality: 80 }); await x.close(); return { name: "foto-uebung.jpg", mimeType: "image/jpeg", buffer }; }; let nr = 0;
 const zeig = (t, z, n = 14) => { console.log(`   ${t} : ${z.length} changement(s)`); for (const x of z.slice(0, n)) console.log("      " + x); if (z.length > n) console.log(`      … ${z.length - n} de plus`); };
 for (const [n, rolle, satz] of LISTE) {
   try {
@@ -41,10 +45,11 @@ for (const [n, rolle, satz] of LISTE) {
     if (!hat("ja")) continue;
     const ja = p.locator('[data-anker="assistent.befehl.ja"]').filter({ visible: true }).last();
     if (!(await ja.count())) { console.log("   PAS DE « Ja »"); continue; }
-    await ja.click(); await s.ruhig(15000, 2500); const nach = await foto(); zeig("NACH JA", anders(vor, nach)); console.log("   FIL : " + (await letzte()).slice(-420)); await bild("2-nach-ja");
-    const z = p.getByRole("button", { name: /^Rückgängig/ }).filter({ visible: true }).last();
+    await ja.click(); const datei = p.locator('[data-anker="wily.foto-datei"]'); await Promise.race([datei.waitFor({ state: "attached", timeout: 6000 }).catch(() => {}), /foto|unterschrieben/i.test(satz) ? new Promise(() => {}) : warte(300)]); if (await datei.count()) { await bild("2a-foto-fragen"); await datei.setInputFiles(await bildDatei(p, /unterschrieben/i.test(satz) ? "Leistungsnachweis" : "Zimmer 2")); await p.waitForTimeout(800); await bild("2b-foto-da"); await p.locator('[data-anker="wily.foto-nehmen"]').click(); }
+    await s.ruhig(15000, 2500); const nach = await foto(); zeig("NACH JA", anders(vor, nach)); console.log("   FIL : " + (await letzte()).slice(-420)); await bild("2-nach-ja");
+    const z = p.getByRole("button", { name: /^(?:Ja, )?rückgängig/i }).filter({ visible: true }).last();
     if (!(await z.count())) { console.log("   PAS DE « Rückgängig »"); continue; }
-    await z.click(); await s.ruhig(6000, 1200); const zj = p.locator('[data-anker="assistent.befehl.zurueck"]').filter({ visible: true }).last(); if (await zj.count()) { await zj.click(); await s.ruhig(15000, 2500); }
+    await z.click(); await s.ruhig(15000, 2500);
     zeig("RESTE APRÈS RÜCKGÄNGIG", anders(vor, await foto())); console.log("   FIL : " + (await letzte()).slice(-300)); await bild("3-zurueck");
   } catch (x) { console.log(`\n${n} · ${rolle} · « ${satz} »\n   PANNE DU BANC : ${String(x.stack).slice(0, 500)}`); }
 }
