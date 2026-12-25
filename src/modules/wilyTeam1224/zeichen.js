@@ -19,7 +19,7 @@ export const zeichenFuer = (satz) => { const t = txt(satz), z = ZEICHEN.find(([,
 /** Le mot d'état de la carte d'un ordre : « Entwurf — wartet auf dein Ja » → « Wartet auf dein Ja » (le point d'or le dit déjà : c'est un brouillon). */
 export const standWort = (t) => { const s = txt(t).replace(/^Entwurf\s*[—–-]\s*/i, ""); return s.charAt(0).toUpperCase() + s.slice(1); };
 /** Où en est l'ordre : « wartet » (le point est en or), « fertig » (déjà fait, rien à décider), « da » pour le reste. Qui parle peu l'allemand lit « Drück auf „Ja“ » (leicht1224.js). */
-export const zustandFuer = (t) => (/(?:wartet auf dein Ja|Drück auf „Ja“\.?)$/i.test(txt(t)) ? "wartet" : /^Schon erledigt/i.test(txt(t)) ? "fertig" : "da");
+export const zustandFuer = (t) => (/(?:wartet auf dein Ja|Drück auf „Ja“\.?)$/i.test(txt(t)) ? "wartet" : /^(?:Schon erledigt|Gerade nichts zu tun)/i.test(txt(t)) ? "fertig" : "da");
 /** Un mot d'état long (« Schon erledigt, nichts mehr zu tun », « Noch nicht gesendet. Drück auf „Ja“. ») prend la ligne entière. */
 export const standBreit = (t) => standWort(t).length > 24;
 /** La dernière étape de presque chaque ordre, la trace : elle a vraiment lieu, elle reste donc dite, mais dans les mots que l'app a déjà pour elle (leicht1224.js) — le

@@ -211,12 +211,17 @@
    ]
   },
   "src/modules/lohn/stammdatenRueckleser.js": {
-   "lignes": 39,
+   "lignes": 43,
    "tranches": [
     [
      1,
      39,
      "L21-Rückprüfung: stammdatenRueckpruefen wartet die Schreibung ab, liest app:stammdaten über mindestStammdatenLesen neu und meldet ok/verloren/unpruefbar; geprueftSchreiben zeigt roten Toast und unterdrückt den Journal-Callback bei verlorener Schreibung – Schutz gegen stilles Server-Nichtschreiben. 24.12 (Z5) : ABGELEHNT : l'écran a refusé lui-même, donc ni relecture ni trace."
+    ],
+    [
+     40,
+     43,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : la relecture par défaut ajoute state:lohnsaetze aux Stammdaten : suppléments, taux et VMA y vivent, une règle enregistrée était dite « NICHT gespeichert » ; lecture ratée : null, donc pas de faux succès"
     ]
    ]
   },

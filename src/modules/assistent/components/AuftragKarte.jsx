@@ -66,6 +66,12 @@ function pruefungZahl(p, tt = ttRoh) {
   </>);
 }
 
+/** A5 25.12 : « so nicht möglich » nur, wenn es wirklich nicht geht. Fehlt ein Name, ein Tag oder eine Baustelle, sagt die Karte genau das. */
+const ANGABE = /\?|\bWily braucht\b|\bZum Beispiel:|\bNenn (?:bitte|eine?n?|die|den|das)\b|\bEs fehl(?:t|en)\b|^Empfänger unbekannt|\bbitte (?:nur|den ganzen|die ganze)\b/u;
+const NICHTS = /^(?:Es gibt keine?\s[^.]*\boffen|Es liegt kein\s|Keine?\s[^.]*\b(?:wartet|ist (?:gerade )?(?:offen|überfällig))\b|Ab heute steht kein unbekannter|In dieser Woche wartet keine|Niemand hat [^.]*\boffene|Im Plan steht kein Auftrag, der noch ohne Projekt|Alle vergangenen Wochen sind schon)/u;
+const nichtsDa = (b) => kontoHandelnAn() && !!b.blockiert && (b.pruefungen || []).some((p) => p && !p.laeuft && NICHTS.test(p.text || ""));
+const nurAngabe = (l) => (l || []).length > 0 && l.every((f) => ["person", "zeit", "ort", "verb", "wache_text"].includes(f));
+
 export default function AuftragKarte({ befehl, lauf = null, zurueck = null, stand = "offen", busy = false,
   onJa = null, onNein = null, onWahl = null, onZurueck = null, gegen = null, onGegen = null, leicht = false, klar = false }) {
   const tt = leicht ? leichtTt : klar ? klarTt : ttRoh;
@@ -78,14 +84,15 @@ export default function AuftragKarte({ befehl, lauf = null, zurueck = null, stan
       <h4 className="jab-t">{tt(befehl.titel || "Auftrag")}</h4>
       {!a ? (
         <div data-anker="assistent.befehl.fehlt">
-          <p className="ja-hinweis">{tt("Wily kann diesen Auftrag so noch nicht ausführen.")}</p>
+          <p className="ja-hinweis">{tt(kontoHandelnAn() && nurAngabe(befehl.fehlt) ? "Es fehlt noch etwas" : "Wily kann diesen Auftrag so noch nicht ausführen.")}</p>
           <ul className="jab-fehlt">{(befehl.fehlt || []).map((f) => <li key={f}>{tt(fehltWort(f))}</li>)}</ul>
+          {stand === "offen" && typeof onWahl === "function" && (befehl.wahl || []).length ? <div className="ja-gesten" data-anker="assistent.befehl.wahl">{befehl.wahl.map((v) => <button key={v.frage} type="button" className="ja-btn ja-btn-stark" disabled={busy} onClick={() => onWahl(v)}>{tt(v.text)}</button>)}</div> : null}
         </div>
       ) : (
         <>
           {befehl.wartetAufJa ? (
             <div data-anker="assistent.befehl.entwurf" data-art={befehl.entwurf ? befehl.entwurf.art : ""}>
-              <p className="jab-sub">{tt(stand !== "offen" && kontoHandelnAn() ? "Dein Auftrag" : befehl.blockiert && kontoHandelnAn() && (befehl.pruefungen || []).some((p) => p && p.laeuft) ? "Entwurf — wird geprüft" : befehl.blockiert && (befehl.pruefungen || []).some((p) => p && p.fertig) ? "Schon erledigt, nichts mehr zu tun" : befehl.blockiert && kontoHandelnAn() && (befehl.pruefungen || []).some((p) => p && !p.laeuft && /\?/u.test(p.text || "")) ? "Es fehlt noch etwas" : befehl.blockiert ? "Entwurf — so nicht möglich" : "Entwurf — wartet auf dein Ja")}</p>
+              <p className="jab-sub">{tt(stand !== "offen" && kontoHandelnAn() ? "Dein Auftrag" : befehl.blockiert && kontoHandelnAn() && (befehl.pruefungen || []).some((p) => p && p.laeuft) ? "Entwurf — wird geprüft" : befehl.blockiert && (befehl.pruefungen || []).some((p) => p && p.fertig) ? "Schon erledigt, nichts mehr zu tun" : nichtsDa(befehl) ? "Gerade nichts zu tun" : befehl.blockiert && kontoHandelnAn() && (befehl.pruefungen || []).some((p) => p && !p.laeuft && ANGABE.test(p.text || "")) ? "Es fehlt noch etwas" : befehl.blockiert ? "Entwurf — so nicht möglich" : "Entwurf — wartet auf dein Ja")}</p>
               {befehl.entwurf && befehl.entwurf.zeilen.length ? (
                 <dl>{befehl.entwurf.zeilen.map(([k, w], i) => <div key={`${i}:${k}`} style={kontoHandelnAn() ? SPALTEN : undefined}><dt>{tt(k)}</dt><dd>{leicht && /^(?:An|Kommt an)$/u.test(k) && /Disposition|Verwaltung|Einsatzleitung|Geschäftsführung|Büro/u.test(String(w)) ? "das Büro" : w}</dd></div>)}</dl>
               ) : null}
