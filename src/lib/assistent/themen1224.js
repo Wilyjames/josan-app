@@ -521,6 +521,9 @@ export const THEMEN = [
   ["koo-f7", "P!", "steuernummer*|steuer_id|steuer_identifikationsnummer|sozialversicherungsnummer*|rentenversicherungsnummer*|steuernr !kunde* !@rechnung", "steuernrma"],
   ["mat-f9", "", "absperrbake*|baken|bake|handlampe*|warnleuchte*|absperrgitter*|funkgerat*|gitter|warnweste*|absperrband verfugbar|genug|reicht|reichen|vorhanden|parat +stuck +fur !@haus"],
   ["lohn-f14", "P!", "monatsverdienst*|monatslohn*|monatsgehalt*|verdienst +euro +monat"],
+  ["koo-f7", "", "hochrechnung*|hochgerechnet|weiter_geht|weitergeht|voraussichtlich* umsatz*|gewinn*|jahr", "hochrechnung"],
+  ["koo-f7", "", "@ln prozent|anteil|quote zu_spat|verspatet*|spat", "lnspaet"],
+  ["qm-f10", "", "unfallfrei*|unfall*|arbeitsunfall* seit|letzte*|wann tag|tage|tagen|wann|war !@auto !@schaden"],
   ["koo-f7", "", "ich plus|minus bin|stehe|steh|binsch !@projekt !baustelle*", "azk"],
   ["unt-f3", "", "wo|welche|welcher mein|meine|ich|meinem bett|unterkunft|zimmer|schlafe|schlaf|wohne|penne !leute !mitarbeiter*"],
   // S1 25.12 : dritter Durchgang von Z0 ; das Thema stimmte, die Zahl daneben nicht
