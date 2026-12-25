@@ -15,6 +15,12 @@ export const kannWily = (m, mein) => chatFensterDa() && lesbar(m, mein);
 /** Dasselbe ohne die Frage nach dem Fenster (App der Mitarbeiter : dort ist es der Chat « Frag Wily »). */
 export const lesbar = (m, mein) => !mein && !!m && !m.zurueckgezogen && !m.poll && !m.event && m.art !== "audio" && String(m.text || m.titel || "").trim().length > 2;
 
+/** Eine von Hand angelegte Gruppe : liest jemand mit, der nicht im Büro ist? Der Server sagt die Rolle der Mitglieder nicht ; wer nicht in der Gruppe der Disposition steht (dispo_gruppe_lesen), zählt als Mitarbeiter, und ohne Mitgliederliste auch. */
+export function nurBuero(mitglieder, buero) {
+  const id = (x) => String(x || "").toLowerCase(), da = new Set((buero || []).flatMap((k) => (k ? [id(k.id), id(k.kontoId)] : [])).filter(Boolean)), m = Array.isArray(mitglieder) ? mitglieder : [];
+  return m.length > 0 && m.every((x) => x && (x.ich === true || da.has(id(x.id))));
+}
+
 const ZEILEN = 4;
 const GEHEIM = /lohn|gehalt|€|\beuro\b|stundensatz|vorschuss|pfändung|krank|attest|\bau\b|diagnos|arzt|schwanger|abmahn|kündig/iu;
 /** Lesen Mitarbeiter mit (`q.mitarbeiter` : der Name des einen, "" bei allen), bleibt draußen, was eine andere Person nennt. Ohne die Namen der Personen ist nichts sicher. */
