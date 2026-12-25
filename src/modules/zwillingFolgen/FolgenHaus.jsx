@@ -8,7 +8,6 @@ import { useEffect, useRef, useState } from "react";
 import { tt } from "../../i18n.js";
 import { imLeerlauf } from "../../lib/imLeerlauf.js";
 import ImZwilling from "../../components/loesen/ImZwilling.jsx";
-import { ENTSCHEIDET } from "../../lib/zwilling/planungNur1225.js";
 import { FolgenZeile } from "./FolgenVorGeste.jsx";
 
 /** @param folge folgeFuer(…) ; `sofort` : in einer Frage, der Mensch liest schon ; `onTun(fo)` : die Geste abschicken und `fo` danach an folgeTun geben (« false » : es fehlt noch etwas) ; `onStatt` : die Geste fallen lassen */
@@ -17,7 +16,7 @@ export default function FolgenHaus({ folge, sofort = false, onTun = null, onStat
   useEffect(() => {
     if (!k) return undefined; const nr = ++lauf.current; let lebt = true;
     const los = async () => {
-      let s = null; try { const H = await import("./haus1225.js"); s = await (rechnen || H.hausRechnen)(folge.was, folge.daten); if (s && s.schritte && s.schritte.length) { const da = await (darf || H.duerfen)(s.schritte); s = { ...s, schritte: da, ...(da.some((x) => x.einsatzleitung) ? { knopf: "Aufgabe an die Einsatzleitung", loesung: { da: true, satz: `${s.loesung.satz.replace("Gleich mit erledigen:", "Vorschlag:")} ${ENTSCHEIDET}`.trim() } } : da.length ? { loesung: { da: true, satz: s.loesung.da ? s.loesung.satz : "" } } : { knopf: "", loesung: { da: false, satz: s.loesung.satz.replace("Gleich mit erledigen:", "Danach zu tun:") } }) }; } } catch (e) { console.warn("[folgen] nicht gerechnet", e); }
+      let s = null; try { const H = await import("./haus1225.js"); s = await (rechnen || H.hausRechnen)(folge.was, folge.daten); if (s && s.schritte && s.schritte.length) { const da = await (darf || H.duerfen)(s.schritte); s = { ...s, schritte: da, ...(da.length ? { loesung: { da: true, satz: s.loesung.da ? s.loesung.satz : "" } } : { knopf: "", loesung: { da: false, satz: s.loesung.satz.replace("Gleich mit erledigen:", "Danach zu tun:") } }) }; } } catch (e) { console.warn("[folgen] nicht gerechnet", e); }
       if (lebt && nr === lauf.current) { setErg({ k, s }); setHinweis(""); }
     };
     let halt = null; if (sofort) los(); else halt = imLeerlauf(los, 1200);

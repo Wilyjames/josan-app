@@ -1,7 +1,6 @@
 // Chef, 25.12. : « la planification et le salaire, c'est toujours des recommandations, jamais automatiquement ; seule l'Einsatzleitung planifie. »
 import { describe, expect, it, vi, beforeEach } from "vitest"; import fs from "node:fs";
 let an = true; vi.mock("../../data/backendFlag.js", async (o) => ({ ...(await o()), schalterAn: (k) => an && k === "planung:nur_einsatzleitung_1225" }));
-vi.mock("../../lib/schalterKarte.js", async (o) => ({ ...(await o()), schalterAn: (k) => an && k === "planung:nur_einsatzleitung_1225" }));   // die eine Regel (planungNur1225.js) liest die Karte hier
 vi.mock("../../modules/assistent/handelnKonto.js", async (o) => ({ ...(await o()), kontoHandelnAn: () => true }));
 const { tuerArt } = await import("../../lib/planungNurEl1225.js"); const N = await import("../../modules/assistent/voll1224/nurVorschlag1225.js"); const { bueroBefehl, bueroLesen } = await import("../../modules/assistent/handelnBuero.js");
 const karte = (...p) => ({ auftrag: { id: "x", schritte: p.map((porte) => ({ porte, args: {}, text: porte })) }, entwurf: { zeilen: [["Wer", "Cleo Musterfeld"]] }, pruefungen: [] });

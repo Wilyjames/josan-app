@@ -9,8 +9,6 @@
 import { hatRecht, rechteAbonnieren, rechteGeladen } from "../../../lib/rechte.js";
 import { verlaufAkteur } from "../../../lib/akteurKarte.js";
 import { BUERO, LEITUNG } from "../direkt/rechte.js";
-import { schalterAn } from "../../../lib/schalterKarte.js";
-import { darfPlanen as regel, ENTSCHEIDET, PLANUNG_NUR } from "../../../lib/zwilling/planungNur1225.js";
 
 const DREI = Object.freeze(["master", "chefin", "einsatzleiter"]);
 export const STANDARD = Object.freeze({ lesen: Object.freeze([...LEITUNG, ...BUERO]), simulieren: DREI, einstellen: DREI, tief: Object.freeze(["master"]) });
@@ -19,9 +17,9 @@ export const NUR_ADMIN = "Das stellt nur der Administrator ein.";
 export const ENTZOGEN = "Dein Recht wurde gerade geändert. Nichts wurde geschrieben. Freigeben kann der Administrator.";
 export const UNGELESEN = "Dein Recht ist gerade nicht gelesen. Nichts wurde geschrieben. Bitte versuche es noch einmal.";
 
-/** Ordre du Chef, 25.12. 13:18 : seule l'Einsatzleitung (et l'Administrator) planifie ; le Zwilling propose, les autres lui donnent une Aufgabe. La même clé que le serveur (migration 20261224019800) ; éteinte : comme hier. */
-export const PLANUNG_SCHALTER = PLANUNG_NUR, PLANT_NUR = ENTSCHEIDET;   // eine Regel für die ganze App : lib/zwilling/planungNur1225.js
-export function darfPlanen(profil = werJetzt(), an = schalterAn) { return regel(profil, an); }
+/** Chef, 25.12. 14:56 : niemandem wird das Recht an seiner eigenen Arbeit genommen : die Schreibrechte des Profils entscheiden, wie vor dem 25.12. */
+export const PLANUNG_SCHALTER = "planung:nur_einsatzleitung_1225", PLANT_NUR = "Das entscheidet: Einsatzleitung.";
+export const darfPlanen = () => true;
 
 /** Le profil connecté, jamais celui que la page montre. */
 export const werJetzt = () => (verlaufAkteur() || {}).drole || null;

@@ -3,9 +3,8 @@
 //  Der volle Knopf nennt die beste Lösung beim Namen (« Ida Fantasius einsetzen »), daneben zwei andere Personen. Die Namen kommen von der Tür `ersatzWissen` (sie liest und rechnet nur) :
 //  bis sie da ist, heißt der Knopf « Beste Lösung übernehmen » und tut schon dasselbe. `wissen` : der Name dieser Tür, für empfang.js (ausfuehren.js#wissenLesen).
 // ============================================================
-import { ENTSCHEIDET } from "../planungNur1225.js";
 export const ERSATZ_TUER = Object.freeze({ WISSEN: "ersatzWissen", EINSETZEN: "ersatzEinsetzen", ZURUECK: "ersatzZurueck" });
-const L = (x) => (Array.isArray(x) ? x : []), WISSEN = new Map(), k = (ursache, id) => `${ursache}|${id}`;
+const WISSEN = new Map(), k = (ursache, id) => `${ursache}|${id}`;
 /** Was die Tür gerechnet hat : { [ding.id]: { wege: [{ kennung, namen, folgen, rest, schichten, bleibt? }], grund? } } ; null : alles vergessen. */
 export function ersatzWissenSetzen(ursache, je) { if (!je) return WISSEN.clear(); for (const [id, w] of Object.entries(je)) WISSEN.set(k(ursache, id), w); }
 export const wegVon = (ursache, id, i = 0) => { const w = WISSEN.get(k(ursache, id)); return (w && w.wege && w.wege[i]) || null; };
@@ -24,14 +23,6 @@ export const ersatzRest = (ursache, dinge) => { const l = (dinge || []).map((d) 
 
 const namen = (l) => (l.length < 2 ? l[0] || "" : l.length === 2 ? `${l[0]} und ${l[1]}` : `${l[0]} und ${l.length - 1} weitere`);
 const satz = (w) => [w.bleibt ? "" : `${w.namen.length > 2 ? w.namen.join(", ") : namen(w.namen)} ${w.namen.length === 1 ? "kommt" : "kommen"} in den Wochenplan und ${w.namen.length === 1 ? "bekommt" : "bekommen"} den Plan.`, w.folgen.map((f) => `${f.replace(/\.$/, "")}.`).join(" "), w.bleibt ? "Wer neu dazukommt, bekommt den Plan." : "", w.rest ? (w.rest === 1 ? "Eine Schicht bleibt noch offen." : `${w.rest} Schichten bleiben noch offen.`) : ""].filter(Boolean).join(" ");
-/** Wer nicht planen darf, liest den Vorschlag trotzdem : die Namen, und wer entscheidet. Nichts gerechnet, oder ein Weg fehlt : "". */
-export function ersatzVorschlag(ursache, dinge) {
-  const l = (dinge || []).map((d) => wissenVon(ursache, d.id)); if (!l.length || !l.every((w) => w && L(w.wege).length)) return "";
-  const n = l.length === 1 ? [...new Set(l[0].wege.slice(0, 2).map((w) => w.namen.join(" und ")))].join(" oder ") : [...new Set(l.flatMap((w) => w.wege[0].namen))].join(", ");
-  return `Vorschlag: ${n}. ${ENTSCHEIDET}`;
-}
-/** Steht die erste Schicht des Vorschlags schon heute an ? Dann gilt die Aufgabe heute. */
-export const vorschlagTag = (ursache, dinge) => (dinge || []).flatMap((d) => L((wissenVon(ursache, d.id) || {}).wege).slice(0, 1).flatMap((w) => Object.values(w.tage || {}))).filter(Boolean).sort()[0] || "";
 const RECHT = ["plan"];
 /** Eine Meldung oder eine Frist, hinter der eine leere Stelle im Plan steht : dieselben Knöpfe, jetzt schon, nicht erst zur Frist. */
 const MELDUNG = Object.freeze(["termin", "offen", "spaet", "anders"]), POSTEN = /Posten ohne Person|für die niemand eingeteilt|Absage gemeldet|ohne Ersatz/i;
