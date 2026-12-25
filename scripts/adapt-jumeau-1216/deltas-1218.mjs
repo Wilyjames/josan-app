@@ -40,7 +40,7 @@ export const DELTAS_1218 = Object.freeze([
   }),
   // LOTS-RESTES 25.12.2026 : « Einsatz-Freigabe-Entscheidung zurücknehmen » (verwaltung/repository.js, D4) a un écran de l'app maintenant (Wily) : un Ablauf et un pas de plus
   Object.freeze({
-    migration: "20261224017400_jumeau_katalog_einsatz_freigabe",
+    migration: "20261224017500_jumeau_katalog_einsatz_freigabe",
     renvois: Object.freeze([]),
     weg: Object.freeze([]),
     zeilen: Object.freeze([]),

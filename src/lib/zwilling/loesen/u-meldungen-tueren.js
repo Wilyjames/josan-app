@@ -84,6 +84,11 @@ const post = () => import("./post.js"), LEER = Object.freeze({ getan: [], nicht:
 const nachWeg = (zeilen) => { const T = { ma: [], post: [], chat: [] }; for (const d of zeilen) { const a = (nachrichtVon(d) || {}).art; (T[a] && a !== "chat" ? T[a] : T.chat).push(d); } return T; };
 const gruppeGelesen = async (N) => { const l = await N.gruppeUngelesen(); if (!l) return NICHT_GELESEN; if (l.length) await N.gruppeGelesen(l); const nach = await N.gruppeUngelesen(); return nach && !l.some((i) => nach.includes(i)) ? null : ANTWORT_FEHLT; };
 
+/** L'étape d'une ligne et son Aufgabe ouverte chez ce profil → { a } ou { grund }. */
+function schrittAufgabe(ketten, d, wer) {
+  const w = schrittVon(d), k = w && ketten.find((x) => x && x.kette && txt(x.kette.id) === w.ketteId), z = k && L(k.lage).find((x) => x && Number(x.nr) === w.nr); if (!z) return { grund: "Diesen Schritt gibt es nicht mehr." };
+  const l = z.teile && z.teile.length ? L(z.teile).filter((t) => t && !["erledigt", "geprueft", "storniert"].includes(t.stand) && txt(t.profil) === wer.drole).map((t) => t.aufgabe) : [z.aufgabe], a = l.find((x) => x && x.id); return a ? { a } : { grund: "Zu diesem Schritt steht bei dir keine Aufgabe offen." };
+}
 export const TUEREN = {
   async meldungBestaetigen({ zeilen }, wer) {
     const r = await anGlocken(zeilen, wer, { tun: (repo, w, id) => repo.bestaetigen(w, id), fertig: (x) => !!x.bestaetigt_am });
@@ -120,12 +125,13 @@ export const TUEREN = {
     const g = `${wieviel(blieb, "Aufgabe wird", "Aufgaben werden")} schon bearbeitet. Sprich bitte mit der Abteilung.`; return blieb ? { getan: [], nicht: dinge.map((d) => [d, g]), text: g, zurueck: null } : { getan: dinge, nicht: [], text: zeit("Aufgabe zurückgenommen", wer), zurueck: null };
   },
 
+  /** Lit seulement : les étapes qui existent encore, avec une Aufgabe ouverte ici. Les autres ne montrent pas « Schritt erledigt », qui ne pourrait dire que non (A6, 25.12.). Pas lu : null, le bouton reste. */
+  async schrittKann({ dinge }, wer) { const s = await (await import("../../../modules/tagesbericht/ablaufRepository.js")).ablaufGesten.liste().catch(() => null); return !s || s.fehler || !Array.isArray(s.ketten) ? null : L(dinge).filter((id) => schrittAufgabe(s.ketten, { id }, wer).a); },
   /** « Schritt erledigt » : la porte de « Mein Zwilling » (ablaufGesten.weitergeben) ferme l'étape de qui la porte et donne la suivante. L'étape d'un autre : refusée par elle, avec sa raison. */
   async schrittErledigen({ zeilen }, wer) {
     const G = (await import("../../../modules/tagesbericht/ablaufRepository.js")).ablaufGesten, { sitzungsIch } = await import("../../../modules/tagesbericht/ablaufSicht.js"), ich = { ...sitzungsIch(konto(wer), verlaufAkteur()), drole: wer.drole, name: wer.name }, s = await G.liste().catch(() => null); if (!s || s.fehler || !Array.isArray(s.ketten)) return { getan: [], nicht: zeilen.map((d) => [d.id, NICHT_GELESEN]), text: NICHT_GELESEN, zurueck: null };
     let weiter = 0; const r = await jeZeile(zeilen, async (d) => {
-      const w = schrittVon(d), k = w && s.ketten.find((x) => x && x.kette && txt(x.kette.id) === w.ketteId), z = k && L(k.lage).find((x) => x && Number(x.nr) === w.nr); if (!z) return "Diesen Schritt gibt es nicht mehr.";
-      const l = z.teile && z.teile.length ? L(z.teile).filter((t) => t && !["erledigt", "geprueft", "storniert"].includes(t.stand) && txt(t.profil) === wer.drole).map((t) => t.aufgabe) : [z.aufgabe], a = l.find((x) => x && x.id); if (!a) return "Zu diesem Schritt steht bei dir keine Aufgabe offen.";
+      const { a, grund } = schrittAufgabe(s.ketten, d, wer); if (!a) return grund;
       const x = await G.weitergeben({ aufgabeId: a.id, ich, heute: heute(wer) }); if (x && x.erledigt) { if (x.weitergegeben) weiter++; return null; } return grundVon(x);
     });
     return { ...r, text: r.getan.length ? zeit(`${wieviel(r.getan.length, "Schritt", "Schritte")} erledigt${weiter ? " und weitergegeben" : ""}`, wer) : "Nichts geändert", zurueck: null };

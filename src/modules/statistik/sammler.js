@@ -356,7 +356,7 @@ export function kostenAusKraftstoff(fuelreq = {}, { tankbelegZuordnung = {} } = 
       baustelle,
       zuordnung: baustelle ? "automatisch" : null,   // R3.4 S3
       anr: clean(a.anr) || null,
-      quelle: "kraftstoff_belegdifferenz", quelleId: a.id, fahrzeugId: a.fahrzeugId || null,   // EXT-01 (28.10) : suit le véhicule de son Anfrage
+      quelle: "kraftstoff_belegdifferenz", quelleId: a.id, fahrzeugId: a.fahrzeugId || null, folgt: "kraftstoff:anfrage:" + a.id, anteilMonat: (tag(anfrageZeitpunkt(a)) || "").slice(0, 7) || null,   // EXT-01 (28.10) : suit le véhicule de son Anfrage
       erstelltRolle: "kraftstoff", eigen: false, abgeleitet: true,
     });
   }
@@ -846,34 +846,34 @@ function rueckzahlungsPositionen(fuelreq = {}, positionen = []) {
   const jeAnfrage = new Map();
   for (const p of positionen) {
     if (!p || !p.quelleId) continue;
-    const alt = jeAnfrage.get(p.quelleId) || { betrag: 0, baustelle: p.baustelle, anr: p.anr, bezeichnung: p.bezeichnung, fahrzeugId: p.fahrzeugId || null };   // EXT-01 : le véhicule de l'Anfrage
+    const alt = jeAnfrage.get(p.quelleId) || { betrag: 0, baustelle: p.baustelle, anr: p.anr, bezeichnung: p.bezeichnung, fahrzeugId: p.fahrzeugId || null, zuordnung: p.zuordnung || null, anteilMonat: p.anteilMonat || String(p.datum || "").slice(0, 7) || null };   // EXT-01 : le véhicule de l'Anfrage
     alt.betrag = r2(alt.betrag + zahl(p.betrag));
     jeAnfrage.set(p.quelleId, alt);
   }
-  const erstattet = new Map();
+  // 25.12.2026 : eine Rückforderung wächst mit jedem ausgefallenen Tag (kraftstoff/teilRueckforderung1224.js) ; die schon bezahlten Teile
+  //  stehen in `teilErledigt`. Sie fehlten hier : zurückgezahltes Geld zählte wieder als Kosten. Jeder Teil an seinem Tag, zusammen nie mehr als die Kosten.
+  const teile = new Map(), dazu = (r, x, am) => { if (!teile.has(r.anfrageId)) teile.set(r.anfrageId, []); teile.get(r.anfrageId).push({ id: r.id, betrag: zahl(x), tag: tag(am) }); };
   for (const r of fuelreq.rueckzahlungen || []) {
-    if (!r || r.status !== "erledigt" || !r.anfrageId || !jeAnfrage.has(r.anfrageId)) continue;
-    const alt = erstattet.get(r.anfrageId) || { betrag: 0, tag: null, ids: [] };
-    alt.betrag = r2(alt.betrag + zahl(r.betrag));
-    const t = tag(r.erledigtAm || r.createdAt);
-    if (t && (!alt.tag || t > alt.tag)) alt.tag = t;
-    alt.ids.push(r.id);
-    erstattet.set(r.anfrageId, alt);
+    if (!r || r.status === "storniert" || !r.anfrageId || !jeAnfrage.has(r.anfrageId)) continue;
+    for (const t of r.teilErledigt || []) if (t) dazu(r, t.betrag, t.am || r.createdAt);
+    if (r.status === "erledigt") dazu(r, r.betrag, r.erledigtAm || r.createdAt);
   }
   const out = [];
-  for (const [anfrageId, e] of erstattet) {
-    const a = jeAnfrage.get(anfrageId);
-    const betrag = r2(Math.min(e.betrag, Math.max(0, a.betrag)));
-    if (!(betrag > 0)) continue;
-    out.push({
-      id: "kraftstoff:rueckzahlung:" + anfrageId,
+  for (const [anfrageId, l] of teile) {
+    const a = jeAnfrage.get(anfrageId), jeTag = new Map(); let rest = Math.max(0, a.betrag);
+    for (const t of l.sort((x, y) => String(x.tag || "").localeCompare(String(y.tag || "")))) {
+      const betrag = r2(Math.min(t.betrag, rest)); if (!(betrag > 0)) continue; rest = r2(rest - betrag);
+      const x = jeTag.get(t.tag) || { betrag: 0, ids: new Set() }; x.betrag = r2(x.betrag + betrag); x.ids.add(t.id); jeTag.set(t.tag, x);
+    }
+    [...jeTag].reverse().forEach(([am, x], i) => out.push({   // der letzte Teil behält die Id von gestern
+      id: "kraftstoff:rueckzahlung:" + anfrageId + (i ? `:teil:${jeTag.size - i}` : ""),
       kategorie: "kraftstoff",
       bezeichnung: `Kraftstoff-Rückzahlung${a.bezeichnung ? " — " + String(a.bezeichnung).replace(/^Kraftstoff\s*/, "").replace(/ \(Vorschuss\)$/, "") : ""}`,
-      betrag: -betrag, vorlaeufig: false,
-      datum: e.tag, baustelle: a.baustelle || null, anr: a.anr || null,
-      quelle: "kraftstoff_rueckzahlung", quelleId: anfrageId, rueckzahlungIds: e.ids, fahrzeugId: a.fahrzeugId || null,   // EXT-01 (28.10) : suit le véhicule de son Anfrage
+      betrag: -x.betrag, vorlaeufig: false,
+      datum: am, baustelle: a.baustelle || null, anr: a.anr || null, ...(a.zuordnung ? { zuordnung: a.zuordnung } : {}), folgt: "kraftstoff:anfrage:" + anfrageId, anteilMonat: a.anteilMonat,
+      quelle: "kraftstoff_rueckzahlung", quelleId: anfrageId, rueckzahlungIds: [...x.ids], fahrzeugId: a.fahrzeugId || null,   // EXT-01 (28.10) : suit le véhicule de son Anfrage
       erstelltRolle: "kraftstoff", eigen: false, abgeleitet: true,
-    });
+    }));
   }
   return out;
 }
@@ -942,7 +942,7 @@ function aufZieleTeilen(p, namen = []) {
   const alt = clean(p.baustelle);
   return namen.map((name, i) => ({
     ...p,
-    id: i === 0 ? p.id : `${p.id}#ziel:${i}`,
+    id: i === 0 ? p.id : `${p.id}#ziel:${i}`, ...(p.folgt && i ? { folgt: `${p.folgt}#ziel:${i}` } : {}),
     bezeichnung: `${alt ? String(p.bezeichnung || "").split(" — " + alt).join(" — " + name) : p.bezeichnung || ""} · Anteil ${i + 1}/${n}`,
     betrag: teile[i] / 100,
     baustelle: name, zuordnung: "automatisch",

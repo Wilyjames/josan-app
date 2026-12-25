@@ -2,7 +2,7 @@
 // Mesuré avant : `funktionenRepository.js`, rangé avec eux, faisait descendre geteilt-app-spaet et geteilt-beginn (4,5 Mo) à chaque accueil.
 // Jugé sur la règle elle-même (bootPlan) avec un petit graphe : la construction de vitest se fait sans perf:ma_leicht_1223.
 import { describe, expect, it } from "vitest";
-import { bootPlan, BUERO_TEILE, BUERO_SPAET, BLAETTER_BEIDE, FAUL_KLEIN } from "../../../scripts/lib/chunk-plan.mjs";
+import { bootPlan, chunkPlan, BUERO_TEILE, BUERO_SPAET, BLAETTER_BEIDE, FAUL_KLEIN, FRAGE_WURZEL, LAGE_DATEN, APP_MA } from "../../../scripts/lib/chunk-plan.mjs";
 import { BUERO_VORRAT, MA_LEICHT_VORRAT } from "../../../scripts/lib/ma-leicht.mjs";
 import { maVorratListe } from "../../../scripts/lib/ma-vorrat.mjs";
 
@@ -30,6 +30,24 @@ describe("le téléphone du salarié sans les écrans tardifs du bureau", () => 
   });
   it("les petits morceaux réunis : ceux qui tirent le bureau à part, ceux du salarié ensemble", () => {
     expect([...plan().kleinBuero].map((x) => x.split("/").pop())).toEqual(["WochePruefen.jsx"]);
+  });
+  it("l'assistant : le moteur et la Lage prennent leurs pièces sans lui ; un écran tardif qui l'importe a son morceau", () => {
+    const g = { ...G, [s("main.jsx")]: { isEntry: true, d: [...G[s("main.jsx")].d, R + FRAGE_WURZEL] }, [s("nurBuero.js")]: { d: [R + LAGE_DATEN[0], s("schirmA.jsx"), s("schirmB.jsx")] },
+      [R + FRAGE_WURZEL]: { i: [s("repoA-teil.js"), s("spaetSeite.js"), R + LAGE_DATEN[0], s("wissen.js")] }, [s("wissen.js")]: {}, [R + LAGE_DATEN[0]]: {},
+      [s("panel.jsx")]: { i: [s("wissen.js"), s("band.jsx")] }, [s("band.jsx")]: {}, [s("schirmA.jsx")]: { i: [s("panel.jsx")] }, [s("schirmB.jsx")]: { i: [s("panel.jsx"), s("band.jsx")] } }, p = plan(g);
+    expect(p.lauf.has(s("repoA-teil.js"))).toBe(true); expect([...p.daten].sort()).toEqual([R + LAGE_DATEN[0], s("spaetSeite.js")].sort()); expect([...p.frage].sort()).toEqual([R + FRAGE_WURZEL, s("wissen.js")].sort());
+    expect(p.spaetFrage.has(s("panel.jsx"))).toBe(true); expect(p.spaetFrage.has(s("band.jsx"))).toBe(false);
+  });
+  it("le premier écran du salarié ne prend que ce qu'il importe ; ce que ses écrans tardifs partagent avec le bureau vient après", () => {
+    const g = { ...G, [s("main.jsx")]: { isEntry: true, d: [...G[s("main.jsx")].d, R + APP_MA] }, [s("nurBuero.js")]: { d: [s("maTief.jsx")] }, [R + APP_MA]: { i: [s("sofort.js")] }, [s("sofort.js")]: {}, [s("maTief.jsx")]: { i: [s("lohnTeil.js")] }, [s("lohnTeil.js")]: {},
+      [R + BUERO_TEILE]: { i: [...G[R + BUERO_TEILE].i, s("sofort.js"), s("lohnTeil.js")] } };
+    const p = bootPlan(Object.keys(g), (id) => g[id] && { isEntry: !!g[id].isEntry, importedIds: g[id].i || [], dynamicallyImportedIds: g[id].d || [], importers: Object.keys(g).filter((k) => (g[k].i || []).includes(id)), dynamicImporters: [] }, [], [], ["/src/maTief.jsx"], []);
+    expect([...p.gemeinMa]).toEqual([s("sofort.js")]); expect(p.gemein.has(s("lohnTeil.js"))).toBe(true);
+  });
+  it("l'ordre de la liste des groupes suit celui du calcul (rolldown ne garde que la partie entière de `priority`)", () => {
+    const alt = process.env.VITE_PERF_MA_LEICHT_1223; process.env.VITE_PERF_MA_LEICHT_1223 = "an"; const g = chunkPlan().gruppen; if (alt === undefined) delete process.env.VITE_PERF_MA_LEICHT_1223; else process.env.VITE_PERF_MA_LEICHT_1223 = alt;
+    const n = g.map((x) => x.name).filter((x) => ["geteilt-lauf", "geteilt-daten", "geteilt-frage", "geteilt-buero", "geteilt-spaet", "geteilt-spaet-frage"].includes(x)); expect(n).toEqual(["geteilt-lauf", "geteilt-daten", "geteilt-frage", "geteilt-buero", "geteilt-spaet", "geteilt-spaet-frage"]);
+    for (let i = 1; i < g.length; i++) expect(Math.floor(g[i].priority), g[i].name).toBeLessThanOrEqual(Math.floor(g[i - 1].priority));
   });
   it("sans l'interrupteur (pas de module du bureau) : rien ne change", () => {
     const ohne = { ...G }; delete ohne[R + BUERO_TEILE]; const p = plan(ohne);

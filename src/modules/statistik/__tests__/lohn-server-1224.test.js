@@ -81,7 +81,7 @@ describe("die Summe der Lohnkosten, vom Server gerechnet", () => {
     const geld = { all: [e(1, "Probe Eins"), e(2, "probe  eins"), e(3, "Probe Zwei"), e(4, "Probe Drei"), e(5, "Probe Fremd"), { ...e(6, "Probe Vier"), date: "2026-09-06" }, e(7, "Probe Null")],
       netBy: { 1: 480, 2: 480, 3: 480, 4: 480, 5: 480, 6: 480, 7: 0 }, rateBy: {} };
     const f = { periode: "monat", anker: "2026-10-15" }, g = ohneSatzGrund(geld, sd, { ...f, heute: "2026-12-25" });
-    expect(g).toEqual({ unbekannt: 1, spaeter: 1, buero: 1, leer: 1 });
+    expect(g).toEqual({ schreibweise: 0, geloescht: 0, firma: 0, platzhalter: 0, unbekannt: 1, spaeter: 1, buero: 1, leer: 1 });
     expect(Object.values(g).reduce((x, y) => x + y, 0)).toBe(lohnOhneSatz(geld, f));
   });
 });

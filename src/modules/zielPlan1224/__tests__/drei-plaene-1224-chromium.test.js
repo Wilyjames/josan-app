@@ -263,7 +263,7 @@ describe("zwilling:ziel_drei_plaene_1224 · la page · Chromium", () => {
     if (ZIEL) await page.screenshot({ path: path.join(ZIEL, `${name}-getan.png`), fullPage: true });
     //  un autre dossier s'ouvre pendant que le « Rückgängig » attend : la carte ne bouge pas ; après le retour, le but suit
     await page.evaluate(() => { window.__alt = window.__dossierLesen(); window.__dossier([1]); }); await page.waitForTimeout(150); expect(await page.locator("[data-getan=eingetragen]").count()).toBe(1);
-    await page.click("[data-zurueck]"); await page.waitForSelector("[data-getan=zurueck]"); await page.click("[data-neu-rechnen]"); await page.waitForFunction(() => /· Di ·/.test((document.querySelector(".zp-kopf .v2e-leise") || {}).textContent || ""), null, { timeout: 60000 });
+    await page.click("[data-zurueck]"); await page.waitForSelector("[data-getan=zurueck]"); await page.click("[data-neu-rechnen]"); expect(await page.locator("[data-ja], [data-plan][data-gewaehlt]").count(), "« Neu rechnen » repart à neuf : ni l'ancienne carte préparée, ni l'ancien choix").toBe(0); await page.waitForFunction(() => /· Di ·/.test((document.querySelector(".zp-kopf .v2e-leise") || {}).textContent || ""), null, { timeout: 60000 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true); expect(fehler).toEqual([]); await ctx.close();
   }, 180000);
   it("le dossier : la variante déjà choisie est marquée au retour ; une Probe n'a pas de bouton pour écrire ; le but changé à la main redevient ordinaire", async (t) => {
