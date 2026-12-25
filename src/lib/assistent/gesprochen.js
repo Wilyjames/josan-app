@@ -6,7 +6,7 @@
 //   · la bulle montre toujours la phrase de la personne, jamais celle-ci.
 // ============================================================
 import { mitZeitstueck, nameMitZeit } from "./wissen/fragen/zeitStueck1225.js";
-import { lohnKurzFrage } from "./gesprochenLohnKurz1224.js"; import { hausFahrtFrage } from "./gesprochenHausFahrt1224.js";
+import { mundart } from "./mundart1225.js"; import { satzKern } from "./satzKern1225.js"; import { lohnKurzFrage } from "./gesprochenLohnKurz1224.js"; import { hausFahrtFrage } from "./gesprochenHausFahrt1224.js";
 import { bueroZiel, ohneArtikel } from "./bueroVerstehen1224.js";
 import { normalisieren } from "./lesehilfe.js";
 import { phraseLesen, themaZiel, wortBekannt, auftragAmEnde } from "./themaWahl1224.js"; import { fastGleich } from "./grammatik.js"; import { unbekannteFrage } from "./wissen/fragen/personFrage.js"; import { SMART_KATALOG } from "../smart/katalog.js"; import { FRAGEN_NEU } from "../smart/katalogNeu1223.js"; import { zwillingDazu } from "./gesprochenZwilling1224.js"; import { verwaltungFrage } from "./gesprochenVerwaltung1224.js"; import { mehrFragen, fremdeFragen } from "./gesprochenMehr.js"; import { maMehr } from "./gesprochenMa1224.js"; import { geldFragen } from "./gesprochenGeld.js"; import { ressourcenFragen } from "./gesprochenRessourcen.js"; import { zahlFragen } from "./gesprochenZahl1224.js"; import { personalFragen } from "./gesprochenPersonal.js"; import { istSieben, siebenFrage, siebenWorte } from "./gesprochenSieben1224.js"; import { nebenFrage } from "./gesprochenNeben1224.js"; import { lohnSaetze } from "./gesprochenLohn.js"; import { hausSaetze } from "./gesprochenHaus.js";
@@ -359,8 +359,23 @@ const KURZ = /^ (?:die |unsere |alle )?(?:fahrt|reise|gesamt)?(?:kosten|ausgaben
 const EIGENE_LISTE = /^⇢(?:fuel-f1|pro-f5)\b/;
 /** La phrase parlée → la phrase écrite. `woerter` : { baustellen, personen } de la maison (woerterDerWelt), ou null ; `drole` : le profil du bureau (null : un Mitarbeiter, ses phrases restent). */
 const BEFEHL = /^ (?:bitte |wily |josan |hey |hallo )*(?:trag|trage|meld|melde|schick|schicke|sende|send|erstell|erstelle|schreib|schreibe|leg|lege|losch|losche|losch|setz|setze|ander|andere|buch|buche|plan|plane|storniere|genehmige|genehmig|lehn|lehne|offne|mach|mache|stell|stelle|verschieb|verschiebe|nimm|teil|teile|weise|bestell|bestelle|erinner|erinnere|bestatige|sperr|sperre|gib frei|druck|drucke|ruf|(?:allen|alle|jedem|jeder|uns|ihm|ihr|ihnen) (?:sagen|bescheid|schreiben|schicken|melden)|informier|informiere|sag allen|kannst du|konntest du|ich mochte|ich will|ich brauche urlaub|ich bin krank|ich habe|entfern|entferne|reservier|reserviere|korrigier|korrigiere|starte|start|beende|prufe|mahne|zahl|zahle|ubernimm|tausch|tausche|kundige|kundig|verlanger|verlangere|hol|hole|bring|bringe|notier|notiere|verteil|verteile) /;
+const ZAHLNAME = { eins: 1, zwei: 2, drei: 3, vier: 4, "fünf": 5, sechs: 6, sieben: 7, acht: 8, neun: 9, zehn: 10, elf: 11, "zwölf": 12 };
+/** Was das Mikrofon trennt oder ausschreibt : « Bus sechs » → « Bus 6 », « Probe Heim » → « Probeheim » (nur ein Ort, den es gibt), « zurück gegeben » → « zurückgegeben ». */
+function zusammen(text, woerter) {
+  const orte = new Map([...((woerter && woerter.baustellen) || []), ...((woerter && woerter.haeuser) || [])].flatMap((n) => String(n).split(/[^\p{L}]+/u)).filter((w) => w.length > 6).map((w) => [flach(w), w]));
+  let t = String(text).replace(/\b(bus|kombi|kastenwagen|kleinwagen|transporter|sprinter|wagen) (eins|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf)(?=$|[\s?.,!])(?!\s+(?:leute|mann|personen|plätze|wochen|tage))/giu, (_, a, z) => `${a} ${ZAHLNAME[z.toLowerCase()]}`)
+    .replace(/(^|\s)(zurück|ab|ein|hoch|frei|raus|rein|an|auf|aus) (ge(?:geben|bracht|holt|laden|reicht|schickt|nommen|tragen|bucht|sagt|räumt|liefert|meldet))(?=$|[\s?.,!])/giu, "$1$2$3");
+  if (orte.size) t = t.replace(/(\p{L}{3,}) (\p{L}{3,})(?=$|[\s?.,!])/gu, (alles, a, b) => orte.get(flach(a + b)) || alles).replace(/(\p{L}{3,}) (\p{L}{3,})(?=$|[\s?.,!])/gu, (alles, a, b) => orte.get(flach(a + b)) || alles);
+  return t;
+}
+/** S1 25.12 : Mundart → Schriftdeutsch, dann der Kern des Satzes. Ein Satz des Katalogs und ein Auftrag bleiben, wie sie sind. Auch der Faktenraum liest diesen Satz : was in der Klammer stand, darf keine Zeit setzen. */
+export function reinerSatz(text, woerter = null) {
+  const t = String(text == null ? "" : text); if (!t.trim() || t.startsWith("⇢") || KATALOGSATZ().has(flach(t).replace(/[^a-z0-9]+/g, " ").trim())) return text;
+  const m = zusammen(mundart(t, woerter), woerter); return BEFEHL.test(` ${flach(m).replace(/[^a-z0-9]+/g, " ").trim()} `) && !/\?/.test(m) && !/^\s*ich (?:möchte|will|habe|hätte) (?:gern\w* )?(?:wissen|gewusst)/iu.test(m) ? m : satzKern(m, woerter);
+}
 /** Les règles d'abord ; puis le sujet lu par idées (themaWahl1224.js) quand il est sûr : aucune règle n'a parlé, ou elle n'a fait que recopier la phrase. Un ordre n'est jamais lu ici. */
 export function schriftlich(text, woerter = null, drole = null) {
+  text = reinerSatz(text, woerter);
   if (drole === "lohn") { const l = lohnKurzFrage(text, woerter, drole); if (l) return l; }   // A5 25.12 : der Lohn, nach dem Thema des Satzes ; bei der Geschäftsführung erst nach den genauen Sätzen
   text = zeitWorte(drole ? ohneArtikel(text, woerter) : text, woerter); const roh = text, f = ` ${flach(roh).replace(/[^a-z0-9]+/g, " ").trim()} `, opt = { woerter, ma: !drole, drole }, frei = !(BEFEHL.test(f) && !/\?\s*$/.test(roh)) && !auftragAmEnde(roh) && !KATALOGSATZ().has(f.trim());
   if (drole && /^ wie viele stunden (?:sind|haben|stehen)(?: wir)?(?: in)? dieser? woche (?:geplant|im plan) $/.test(f)) return `⇢plan-f11 ${roh}`;   // COORD2 : die Stunden der Woche kommen aus dem Wochenplan, nicht vom Zwilling
@@ -372,7 +387,7 @@ export function schriftlich(text, woerter = null, drole = null) {
 }
 /** A5 25.12 : hier hat die Regel recht, das Thema überliest ein Wort (« letzte Unterkunft » wurde die jetzige, « wo pennt Ben » der Arbeitsort, « genug Plätze » der Fahrten die Betten). */
 const BLEIBT = [[/^⇢plan-f6\b/, / wo fehlt /, /^⇢plan-f8/], [/^⇢fz-f3\b/, / tuv /, /^⇢fz-f22/], [/^⇢unt-f6\b/, / letzte[sn]? mal | letzte unterkunft | zuletzt /], [/^⇢unt-f3\b/, / (?:pennt|schlaft|schlafen|wohnt|ubernachtet) /, /^⇢(?:plan|nb|pers)-/], [/^⇢fg-f9\b/, / plat/, /^⇢unt-/], [/^⇢fg-f1\b/, / abgeholt /, /^⇢mat-/], [/^⇢fz-f6\b/, / (?:mit was|womit|was) fahrt /, /^⇢fg-/], [/^⇢mat-f4\b/, / (?:sachen|zeug|material|kleidung) /, /^⇢koo-/], [/^⇢mat-f6\b/, / (?:letztes mal|gebraucht|verbraucht) /, /^⇢mat-f9/], [/^⇢mat-f3\b/, / wo fehlt /, /^⇢mat-/], [/^⇢mat-f13\b/, / wird .*abgeholt /, /^⇢mat-/], [/^⇢pro-f1\b/, / (?:nehmen|annehmen|stemmen|gestemmt|schaffen) /, /^⇢pro-/]];
-const regelBleibt = (r, vor, f) => BLEIBT.some(([regel, wort, statt]) => regel.test(r) && wort.test(f) && (!statt || statt.test(vor)));
+const regelBleibt = (r, vor, f) => (/^⇢unt-f3\b/.test(vor) && /^⇢unt-f3\b/.test(r)) || BLEIBT.some(([regel, wort, statt]) => regel.test(r) && wort.test(f) && (!statt || statt.test(vor)));
 /** Ab diesem Wert geht das Thema vor den alten Regeln : zwei Ideen und jedes Wort erklärt. */
 const VORRANG = 20; let FEST = false;   // eine Regel für den ganzen Satz ist genauer als das Thema ; das Thema geht vor der losen Suche
 /** Ein genanntes Ding (Haus, Projekt, Kunde, Konto, Person) mit eigener Karte schlägt auch die ganze Regel, die seinen Namen nicht kennt. */

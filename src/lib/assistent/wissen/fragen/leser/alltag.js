@@ -14,7 +14,7 @@ import { funktionsLabel, funktionsCode } from "../../../../funktionen.js";
 import { angabeMehr } from "./verwaltung1224.js"; import { gleicherName } from "../../../../format.js";
 import { teile } from "../erkennen.js";
 import { namensForm, nichtGefunden } from "../personFrage.js";
-import { mehrAls } from "./einsatz.js"; import { freieNachweise } from "./nachweise1224.js";
+import { leuteDer } from "./abfrage1224.js"; import { mehrAls } from "./einsatz.js"; import { freieNachweise } from "./nachweise1224.js";
 import { montagVon, satz, zahlWort, zeitraum, stunden, beruehrt, uhr, tagWort, istPerson, istOrt, schichtenIn, datum, monatWort, plusTage, txt, liste, lebt, einmal, euro, aktive, rueckfrage, spanne, leerImFeld } from "../werkzeug.js";
 
 const PLAN = { view: "plan" }, STAMM = { view: "stamm" }, MAT = { view: "material" }, VER = { view: "matverfolgung" }, UK = { view: "unterkunft" }, PRO = { view: "projekte" }, DOK = { view: "dokumente" };
@@ -74,8 +74,9 @@ export const ALLTAG = {
     },
   },
   "plan-f17": {   // Schicht, Abwesenheit oder frei : ein Satz über EINE Person, nie die Liste aller
-    titel: "Stand einer Person", quelle: "Wochenplan und Abwesenheiten", ansicht: "plan", braucht: ["plan"], gern: ["antraege", "maVerfuegbar"],
+    titel: "Stand einer Person", quelle: "Wochenplan und Abwesenheiten", ansicht: "plan", zuZweit: /\bund\b/i, braucht: ["plan"], gern: ["antraege", "maVerfuegbar"],
     leser(x) {
+      const zwei = !x.einzeln && /\bund\b/i.test(x.f.roh || x.f.text || "") ? leuteDer(x) : []; if (zwei.length > 1) { const T = zwei.slice(0, 6).map((m) => ALLTAG["plan-f17"].leser({ ...x, einzeln: true, f: { ...x.f, person: m.name } })); return satz(T.map((t) => t.kopf).join(" "), T.flatMap((t, i) => t.zeilen.map((r) => ({ ...r, text: `${zwei[i].name}: ${r.text}` }))), { ziel: PLAN, grenze: T[0].grenze }); }   // « Elif und Enno, wo sind die heute? » : jede Person ihr Satz
       if (!x.f.person) return rueckfrage("Von welcher Person?");
       const wer = x.f.person, sieht = x.menu.includes("abwesenheiten") && Array.isArray(x.q.antraege), grenze = sieht ? "Den Grund einer Abwesenheit nenne ich nicht." : x.menu.includes("abwesenheiten") ? "Die Abwesenheiten: nicht gelesen." : "Abwesenheiten siehst du mit deinem Profil nicht.";
       const kommt = () => schichtenIn(x, { von: x.heute, bis: plusTage(x.heute, 90) }).filter((e) => istPerson(x, e.name, e.maId)).sort(nachTag);
