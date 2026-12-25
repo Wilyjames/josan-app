@@ -535,3 +535,9 @@ Pour allumer : quand les règles ont une réponse, un lecteur à moitié sûr ne
 Accidents : 4 sur 4 donnent 112, avec et sans. Six cartes fausses trouvées et réparées (0b060039a27).
 Fautes par classe : `wily-fehler/ma1-leser-1907b355.md`.
 
+### Les 161 « à côté » par cause (clé éteinte)
+32 mauvais sujet · 31 ordre qui reçoit une réponse de question · 20 bon sujet mais donnée absente · 19 « pas ton domaine » à tort · 15 mauvaise carte · 12 mauvais jour · 10 personne, lieu ou voiture perdu · 10 message au bureau au lieu de la vraie déclaration (téléphone) · 8 deuxième demande perdue · 4 question prise pour un ordre. Avec les phrases, par fenêtre : `wily-fehler/A-COTE-161.md`.
+
+### Essai avec l'IA (accord de COORD, 60 questions au plus), 08:18 : pas de résultat
+30 des 160 phrases où les règles hésitent. 12 appels, 12 refus : le quota du jour était déjà vide. Aucune réponse de l'IA, donc aucun chiffre. À refaire après minuit UTC (01:00), avant les autres essais.
+
