@@ -11,7 +11,7 @@ Onze Abläufe reçoivent leur vraie porte, avec le déclencheur, les information
 |---|---|---|---|
 | D5.fuhrpark.fahrzeugVorschlagUebernehmen | le Zwilling a mesuré « Fahrzeug fehlt » et un véhicule est vraiment libre | le véhicule le plus adapté est donné | seul, avec retour |
 | D5.koordination.anfrageAlsAufgabe | un message d'une personne sans réponse, avec une Schicht à venir | une tâche pour l'Einsatzleitung (jamais un sujet « Lohn ») | seul, avec retour |
-| D5.ketten.erneuerungNachweis, …Tuev, …Fuehrerschein, …Material, …ersatzSchichten | une échéance datée dans les 30 jours (la carte de la Lage) ; pour « Ersatz », seulement si une Schicht tombe après l'échéance, une fois par personne | la chaîne s'ouvre ; chaque étape attend encore son oui | seul, avec retour |
+| D5.ketten.erneuerungNachweis, …Tuev, …Fuehrerschein, …Material, …ersatzSchichten | une échéance datée dans les 30 jours (la carte de la Lage) ; une chaîne à la fois par personne, la plus proche d'abord ; « Ersatz » seulement si une Schicht tombe après l'échéance | la chaîne s'ouvre ; chaque étape attend encore son oui | seul, avec retour |
 | D5.notation.faktVorschlag | un fait enregistré que le barème connaît | une proposition ; la note reste à décider par une personne | seul, avec retour |
 | projekte.ablauf.projektAbschluss | projet fini, et plus rien d'ouvert (Schichten, LN, factures, Nachträge) | archivé | seul, avec retour |
 | projekte.ablauf.projektAufsetzen | une Baustelle de cette semaine ou de la suivante, avec numéro, sans projet | projet créé depuis le plan | après un oui |
