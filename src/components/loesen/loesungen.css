@@ -81,3 +81,9 @@
 .loes .loes-stand > button.loes-weg { background: var(--flaeche); }
 /* im offenen Fall : keine Kiste in der Karte, nur die Zeilen */
 .loes.loes[data-einzeln] .loes-stand { margin: 0; padding: 0; border-radius: 0; background: none; }
+/* V7 : die Sachen einer Aufgabe, jede mit ihren Knöpfen (AufgabeSachen.jsx) */
+.loes-sachen { display: grid; gap: 0; margin: 0 0 12px; padding: 0; list-style: none; border-block: 1px solid color-mix(in srgb, var(--tinte) 12%, transparent); }
+.loes-sachen > li { display: grid; gap: 8px; padding: 12px 0; }
+.loes-sachen > li + li { border-top: 1px solid color-mix(in srgb, var(--tinte) 12%, transparent); }
+.loes-sachen > li > p { margin: 0; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--tinte); text-wrap: pretty; }
+.loes-sachen > li > .loes.loes { margin: 0; }
