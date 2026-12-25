@@ -7071,8 +7071,8 @@
       "chefin"
      ],
      "gesteId": "einsatzsteuerung.planAenderungRueckgaengig",
-     "geste": "src/modules/einsatzsteuerung/planWirkung/PlanWirkungBand.jsx:135",
-     "schirm": "src/modules/einsatzsteuerung/planWirkung/PlanWirkungBand.jsx:201",
+     "geste": "src/modules/einsatzsteuerung/planWirkung/PlanWirkungBand.jsx:134",
+     "schirm": "src/modules/einsatzsteuerung/planWirkung/PlanWirkungBand.jsx:200",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
       "art": "klick"
