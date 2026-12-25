@@ -56,7 +56,6 @@ const CSS = `
 .pwb-mehr{display:none}
 @media (max-width:600px){.pwb-kurz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.pwb-kurz li{min-width:0;overflow-wrap:anywhere;line-height:1.3;padding:4px 10px;border-radius:12px}.pwb-mehr{display:inline-flex}.pwb:not([data-offen]) .pwb-raster{display:none}.pwb-satz{display:none}.pwb{left:12px;right:12px;width:auto;transform:none;bottom:calc(12px + env(safe-area-inset-bottom,0px));padding:14px;max-height:62vh;gap:10px}@keyframes pwb-ein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.pwb-knoepfe{width:100%;flex-wrap:nowrap;gap:6px}.pwb-knoepfe .pwb-k{flex:1 1 auto;min-width:0;padding:8px 8px}}
 @media (pointer:coarse){.pwb-k{min-height:44px}}
-@media (min-width:80rem){html[data-wpl-lade-seite] .pwb.pwb{left:calc(50vw - 5rem);width:min(47.5rem,100vw - 46rem)}}
 @media print{.pwb{display:none}}
 `;
 

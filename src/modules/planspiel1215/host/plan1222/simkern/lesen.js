@@ -5,6 +5,7 @@
 // ============================================================
 import { laufVorbereiten, montagVon } from "../../../../v2/anschluss/echt.js";
 import { personenEindeutig, nurImPlan } from "../../../../v2/anschluss/personEindeutig1222.js";
+import { ohneFunktionMarken } from "./ohneFunktion1225.js";
 import { v2Werkzeuge } from "../../../../v2/anschluss/werkzeugTor.js";
 import { tagVon, plusTage, istIsoTag, berlinMinuten } from "../../../../v2/kern/zeit.js";
 
@@ -64,6 +65,7 @@ export function weltLesen(stand, montage) {
   }
   const fremd = nurImPlan(welt.personal.zuteilungen, welt.personal.ressourcen, { immer: true });
   if (fremd.length) welt = { ...welt, personal: { ...welt.personal, ressourcen: [...welt.personal.ressourcen, ...fremd] } };
+  welt = ohneFunktionMarken(welt, stand);
   const von = montage[0], bis = plusTage(montage[montage.length - 1], 6);
   const tag = (seg) => tagVon(seg.von);
   return { gelesen: true, welt: fahrerSetzen(welt, stand), von, bis, mehrdeutig: p.mehrdeutig, idVon: p.idVon, fremd: fremd.map((r) => r.id), inFenster: (seg) => tag(seg) >= von && tag(seg) <= bis,
