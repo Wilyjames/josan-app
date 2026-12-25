@@ -23,6 +23,14 @@
 
 **Ne change pas** : les droits, le calcul, les portes d'écriture, l'envoi (celui de « Plan senden »).
 
+## Côté ville (LOTS-VILLE)
+- AN : `zielLegen({ dossier })` ouvre dans la ville le panneau du dossier : lieu, jour, mode ; Ausgangslage · Prüfen · Ergebnis ; les choses cochées ou non ; Machbarkeit ; le bouton qui règle et ses voisins ; Wily. Naviguer ailleurs ne le perd pas : « Dein Fall wartet hier · Fall wiederfinden ».
+- Le but ne s'éteint plus en silence après 90 s : après dix minutes la ville ouvre la vue entière et propose de le retrouver.
+- Retour : le dossier va dans la mémoire partagée (`src/lib/zwilling/dossierSpeicher1225.js`), puis événement `josan-dossier-zurueck` (detail = le dossier avec les choix faits dans la ville) ; `preventDefault()` par l'écran qui le reprend, sinon l'app va à `zurueck.view`.
+- AUS : `zielLegen({ dossier })` rend false, rien ne part vers la ville.
+
+Code : `src/modules/planspielFassung/josan/dossierPost.js`, page `seite/dossier.js`. Rien n'est écrit en base par le panneau ; les boutons sont ceux de `src/lib/zwilling/loesen`.
+
 ## La preuve après l'appui (ZWILLING-SMART-3 ; `src/lib/zwilling/loesen/beweis*.js`)
 
 1. Après l'appui, l'app relit la source toute seule, avec la même règle que celle qui a montré le problème : le plan et les absences, les Zusagen, les Tankanfragen et Tankbelege, les Anträge.
