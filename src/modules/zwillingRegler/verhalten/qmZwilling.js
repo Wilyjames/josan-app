@@ -145,7 +145,7 @@ export function mappeUrsacheBefund({ ketten = [], nks = null } = {}) {
 }
 
 /** qmcockpit / ueberwachung — les chantiers rangés par le risque MESURÉ, dans un ordre fixe. */
-export function kontrollRisikoBefund({ faelle = null, nks = null, oeffnen = null } = {}) {
+export function kontrollRisikoBefund({ faelle = null, nks = null, oeffnen = null, kontrolle = null } = {}) {   // kontrolle (Z3 25.12) : { los(name), sagt: { name, text } }, seulement pour qui a le droit de préparer le Bogen
   const gemessenF = Array.isArray(faelle), gemessenN = Array.isArray(nks);
   if (!gemessenF && !gemessenN) return { titel: "Nicht gemessen", ruhig: true, ruhigText: "Risiko nicht gemessen — weder die Abweichungen noch die Fakten haben geantwortet" };
   const b = new Map();
@@ -181,6 +181,7 @@ export function kontrollRisikoBefund({ faelle = null, nks = null, oeffnen = null
     return { key: x.name, tag: `${i + 1}.`, klein: i === 0 ? "zuerst" : "", wer: x.name, was: "",
       grund: `${i === 0 ? "Hier zuerst kontrollieren" : "Kontrolle danach"} — ${teile.join(" · ")}`,
       warum: [...x.warum.slice(0, 8), "Reihenfolge: Abweichungen „hoch“, dann wiedergekommen, dann rote Fakten, offene Abweichungen, orange Fakten."],
+      ...(kontrolle ? { knoepfe: { zeile: true, liste: [{ text: "Kontrolle vorbereiten", title: `Den Kontrollbogen für ${x.name} öffnen`, anker: "zwilling.kontrolle-vorbereiten", los: () => kontrolle.los(x.name) }], nach: kontrolle.sagt && kontrolle.sagt.name === x.name ? kontrolle.sagt.text : "" } } : {}),
       ton: x.hoch || x.wieder || x.rot ? "rot" : "orange" };
   });
   const sum = (k) => reihe.reduce((a, x) => a + x[k], 0);
