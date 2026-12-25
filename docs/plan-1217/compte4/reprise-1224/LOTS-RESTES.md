@@ -120,3 +120,9 @@ Méthode : une réparation = une petite branche sur la version en ligne, essais 
 - Une porte d'écriture neuve et gardée arrête register-vor-zug tant qu'elle n'a pas sa fiche dans scripts/v10/lauf4/kontrollen.mjs.
 - Un pas de plus au catalogue demande : son delta (scripts/adapt-jumeau-1216/deltas-1218.mjs + migration) et son nom dans GESTEN_SEIT (univers-nur-bild-aus-1220).
 - En cours : les sept rouges de tests/ablaeufe-1216.
+
+## 25.12., train 47
+- **8c436519071** (c4/zug44-rouges-2-1225) : rouges du 47 réparés, onglets des Leistungsnachweise revenus (ECRANS-REVENIR-1225.md).
+- Outil neuf : `node scripts/lecture/nachtragen.mjs` montre ce qui n'est pas encore lu ; avec un fichier de constats, il l'inscrit. `scripts/register-vor-zug.mjs` avant chaque train, fichiers commis d'abord.
+- Semaine jouée dans les 17 onglets, 1440 et 390. Postfach, Tankbelege, Sakra-Kanal, Sakra-Qualität et Verlauf montrent toutes les semaines, comme le 17.12.
+- En cours : envoi et autres profils contre le 17.12.
