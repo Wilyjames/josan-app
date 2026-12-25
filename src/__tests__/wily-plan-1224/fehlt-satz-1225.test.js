@@ -77,6 +77,7 @@ it("Schalter aus : der Satz bleibt, wie er war", () => { delete KARTE["josan:zwi
 it("eine offene Karte schluckt keinen neuen Auftrag zu jemand anderem", async () => {
   const { eigenerSatz } = await import("../../modules/assistent/unterwegs.js"), o = { welt: { data: { stammdaten: { mitarbeiter }, weeks: [] }, antraege }, kontext: { drole: "verwaltung" }, jetzt: new Date("2026-12-25T09:00:00+01:00") };
   expect(eigenerSatz("Die Änderung vom Urlaub von Ida ist ok", o, { buero: { satz: "Heb den Urlaubsverfall 2026 auf" } })).toBe(true);
+  expect(eigenerSatz("Mach den Dario zum Verantwortlichen vor Ort am Dienstag", o, { buero: { satz: "Sag die Schicht in Musterstadt am 28.12.2026 ab" } })).toBe(true); expect(eigenerSatz("Der Kunde hat abgesagt", o, { buero: { satz: "Sag die Schicht in Musterstadt am 28.12.2026 ab" } })).toBe(false);
   expect(eigenerSatz("kommt doch zur Arbeit", o, { buero: { satz: "Storniere den Urlaub von Nico Versuch" } })).toBe(false);
   expect(eigenerSatz("Dario ist wieder gesund", o, { buero: { satz: "Storniere die Krankmeldung von Dario Beispiel" } })).toBe(false);
 });
