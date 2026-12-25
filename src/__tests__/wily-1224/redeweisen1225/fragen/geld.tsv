@@ -1,0 +1,270 @@
+wi-f8	kurz	Umsatz im Dezember?	betrag=7000
+wi-f8	rede	Du, ich sitz gerade am Monatsbericht, was hatten wir im November an Umsatz?	betrag=10000
+wi-f8	rede	Die Chefin will es gleich wissen, also sag mir bitte, wie viel Umsatz diese Woche bisher zusammengekommen ist	betrag=2000
+wi-f8	anders	Wie viel haben wir im Oktober eingenommen?	betrag=7000
+wi-f8	anders	Was ist letzte Woche an Erlösen reingekommen?	betrag=2000
+wi-f8	mundart	Wos hamma im Dezember in Testdorf für an Umsatz ghabt?	betrag=2000; ort=Testdorf BÜ
+wi-f8	mundart	Wat ham wir denn im November in Musterstadt umjesetzt?	betrag=6000; ort=Musterstadt Gbf
+wi-f8	diktat	wie hoch war der um satz in musterstadt im dezember	betrag=5000
+wi-f8	diktat	umsatz testdorf oktober wie fiel war das	betrag=3000
+wi-f8	wenigdeutsch	Wie viel Geld Umsatz November Testdorf?	betrag=4000
+wi-f10	kurz	Was ist unbezahlt?	ding=Rechnung R-1, Rechnung R-2; nicht=Rechnung R-3
+wi-f10	rede	Bevor ich heute Mittag den Kunden anrufe, welche Rechnungen sind eigentlich noch nicht beglichen?	ding=Rechnung R-1, Rechnung R-2; nicht=Rechnung R-3
+wi-f10	rede	Sag mal, ist die Rechnung für Musterstadt inzwischen bezahlt worden?	ja=nein; ding=Rechnung R-1
+wi-f10	anders	Wo warten wir noch auf unser Geld?	ding=Rechnung R-1, Rechnung R-2
+wi-f10	anders	Hat der Kunde R-3 schon überwiesen?	ja=ja
+wi-f10	mundart	Hat der Kunde Eins die R-2 scho zahlt oder ned?	ja=nein
+wi-f10	mundart	Welche Rechnunge sin denn bei uns no net zahlt?	ding=Rechnung R-1, Rechnung R-2; nicht=Rechnung R-3
+wi-f10	diktat	wie viele rechnungen sind noch nicht bezalt	zahl=2
+wi-f10	diktat	ist er drei schon bezahlt	ja=ja
+wi-f10	wenigdeutsch	Rechnung Testdorf, welche nicht bezahlt?	ding=Rechnung R-2; nicht=Rechnung R-3
+wi-f34	kurz	Gewinn im Dezember?	betrag=500
+wi-f34	rede	Ich muss gleich in die Besprechung, was ist denn im November unterm Strich übrig geblieben?	betrag=4500
+wi-f34	rede	Wir hatten ja den teuren Sprit, wie viel Gewinn haben wir diese Woche trotzdem gemacht?	betrag=300
+wi-f34	anders	Was haben wir im Oktober nach Abzug aller Ausgaben verdient?	betrag=2000
+wi-f34	anders	Wie viel blieb letzte Woche hängen?	betrag=900
+wi-f34	mundart	Wos is uns im Dezember in Musterstadt bliebn?	betrag=2000; ort=Musterstadt Gbf
+wi-f34	mundart	Wat hamwa im November an Testdorf vadient?	betrag=1500; ort=Testdorf BÜ
+wi-f34	diktat	gewinn testdorf dezember	betrag=-1500
+wi-f34	diktat	wie viel kosten und gewinn hatten wir im november	betrag=5500, 4500
+wi-f34	wenigdeutsch	Diese Monat wie viel Kosten, wie viel Gewinn?	betrag=6500, 500
+wi-f9	kurz	Kosten im November?	betrag=5500
+wi-f9	rede	Für die Steuerberatung bräuchte ich mal eben, was uns der Oktober gekostet hat	betrag=5000
+wi-f9	rede	Sag mir doch bitte, was bis jetzt im Dezember an Kosten aufgelaufen ist	betrag=6500
+wi-f9	anders	Wie viel haben wir letzten Monat ausgegeben?	betrag=5500
+wi-f9	anders	Was ging im Dezember allein für Löhne drauf?	betrag=4500
+wi-f9	mundart	Was hat uns denn im Novembr der Sprit koscht?	betrag=900
+wi-f9	mundart	Wat hat det Material im November jekostet?	betrag=600
+wi-f9	diktat	wie hoch waren die kosten diese woche	betrag=1700
+wi-f9	diktat	kraft stoff kosten im dezember	betrag=1500
+wi-f9	wenigdeutsch	Oktober Arbeit Kosten wie viel?	betrag=4000
+wi-f20	kurz	Wer macht Minus?	ort=Testdorf BÜ; nicht=Musterstadt Gbf
+wi-f20	rede	Ich schau gerade aufs Jahr und frag mich, welche Baustellen bei uns rote Zahlen schreiben	ort=Testdorf BÜ; nicht=Musterstadt Gbf
+wi-f20	rede	Kannst du mir sagen, ob Musterstadt dieses Jahr Verlust macht oder ob wir da gut liegen?	ja=nein; betrag=4000
+wi-f20	anders	Bei welcher Baustelle zahlen wir dieses Jahr unterm Strich drauf?	ort=Testdorf BÜ
+wi-f20	anders	Wie tief steckt Testdorf übers Jahr in den roten Zahlen?	betrag=1000
+wi-f20	mundart	Is Testdorf heier im Minus?	ja=ja; betrag=1000
+wi-f20	mundart	Welche Baustell is im Dezember bei uns ins Minus grutscht?	ort=Testdorf BÜ; betrag=1500
+wi-f20	diktat	wie viele bau stellen sind im minus	zahl=1; ort=Testdorf BÜ
+wi-f20	diktat	war im november irgend eine baustelle im minus	leer=ja
+wi-f20	wenigdeutsch	Beispielhausen Minus oder nicht?	fehlt=ja
+wi-f32	kurz	Wo draufgelegt?	ort=Testdorf BÜ
+wi-f32	rede	Mal ehrlich, auf welchen Baustellen geben wir mehr aus als reinkommt?	ort=Testdorf BÜ; nicht=Musterstadt Gbf
+wi-f32	rede	Weil die Chefin nachhakt, wo lagen letzte Woche die Ausgaben über den Einnahmen?	ort=Testdorf BÜ; betrag=300
+wi-f32	anders	Welche Baustelle frisst in diesem Monat mehr, als sie abwirft?	ort=Testdorf BÜ; betrag=3500, 2000
+wi-f32	anders	Gab es im Oktober irgendwo mehr Ausgaben als Einnahmen?	leer=ja
+wi-f32	mundart	Wo legn mir diese Woch drauf?	ort=Testdorf BÜ; betrag=300
+wi-f32	mundart	Zahle mer in Muschterstadt drauf?	ja=nein
+wi-f32	diktat	bei welchen baustellen sind die kosten höher als der erlös	ort=Testdorf BÜ
+wi-f32	diktat	legen wir in test dorf drauf	ja=ja; betrag=1000
+wi-f32	wenigdeutsch	Welche Baustelle mehr Kosten wie Geld?	ort=Testdorf BÜ
+wi-f15	kurz	Kosten Testdorf Dezember?	betrag=3500
+wi-f15	rede	Ich geh gerade die Abrechnung durch, was hat Musterstadt im November verschlungen?	betrag=3000
+wi-f15	rede	Sag mal, wie teuer war Testdorf für uns im Oktober eigentlich?	betrag=2000
+wi-f15	anders	Wie viel haben wir im November in Testdorf ausgegeben?	betrag=2500
+wi-f15	anders	Was ging diese Woche für Musterstadt drauf?	betrag=900
+wi-f15	mundart	Wos hod uns Testdorf de letzte Woch kost?	betrag=300
+wi-f15	mundart	Wat hat Musterstadt im Dezember jekostet?	betrag=3000
+wi-f15	diktat	was hat muster stadt letzte woche gekostet	betrag=800
+wi-f15	diktat	kosten test dorf diese woche	betrag=800
+wi-f15	wenigdeutsch	Modellingen wie viel Kosten Dezember?	fehlt=ja
+wi-f31	kurz	Umsatz drittes Quartal?	betrag=25500
+wi-f31	rede	Für den Rückblick bräuchte ich den Umsatz aus dem ganzen Jahr 2025, hast du den?	betrag=42000
+wi-f31	rede	Wir reden gerade über das letzte Quartal, wie viel Umsatz steht da bisher?	betrag=34500
+wi-f31	anders	Was haben wir 2025 insgesamt eingenommen?	betrag=42000
+wi-f31	anders	Wie viel Erlös kam zwischen Juli und September zusammen?	betrag=25500
+wi-f31	mundart	Wos war im vierten Quartal unser Umsatz?	betrag=34500
+wi-f31	mundart	Wat ham wa im Jahr 2025 mit Testdorf umjesetzt?	betrag=3000
+wi-f31	diktat	umsatz musterstadt im jahr zwei tausend fünf und zwanzig	betrag=39000
+wi-f31	diktat	wie hoch war der umsatz von oktober bis dezember	betrag=34500
+wi-f31	wenigdeutsch	Musterstadt drittes Quartal wie viel Umsatz?	betrag=24000
+wi-f30	kurz	Offen bei Kunde Eins?	ding=Rechnung R-1, Rechnung R-2; nicht=Rechnung R-3
+wi-f30	rede	Ich hab gleich Kunde Eins am Telefon, was haben die bei uns noch nicht bezahlt?	ding=Rechnung R-1, Rechnung R-2; nicht=Rechnung R-3
+wi-f30	rede	Weißt du, ob bei Kunde Zwei irgendeine Rechnung noch aussteht?	leer=ja
+wi-f30	anders	Schuldet uns Kunde Drei noch Geld aus einer Abrechnung?	leer=ja
+wi-f30	anders	Wie viele Posten hat Kunde Eins noch zu überweisen?	zahl=2
+wi-f30	mundart	Hod der Kunde Eins no wos offn, wo scho drüber is?	ding=Rechnung R-1
+wi-f30	mundart	Wat is bei Kunde Eins noch offen, aber noch nich fällig?	ding=Rechnung R-2; tag=30.12.2026
+wi-f30	diktat	welche rechnungen von kunde eins sind noch offen	ding=Rechnung R-1, Rechnung R-2
+wi-f30	diktat	hat kunde zwei noch offene rechnungen	leer=ja
+wi-f30	wenigdeutsch	Kunde Eins nicht bezahlt wie viel Rechnung?	zahl=2
+wi-f14	kurz	Älteste offene Rechnung?	ding=Rechnung R-1; tag=06.12.2026
+wi-f14	rede	Wenn ich heute nur einer Zahlung hinterherlaufe, welche Rechnung hängt schon am längsten?	ding=Rechnung R-1
+wi-f14	rede	Sag mir mal, bis wann die R-2 bezahlt sein muss	tag=30.12.2026
+wi-f14	anders	Welche Forderung ist überfällig?	ding=Rechnung R-1; nicht=Rechnung R-2
+wi-f14	anders	Seit wann ist die R-1 eigentlich fällig?	tag=06.12.2026
+wi-f14	mundart	Für welche Baustell is die R-1 gschriebn worn?	ort=Musterstadt Gbf
+wi-f14	mundart	An wen jing denn die Rechnung R-3?	ding=Kunde Eins
+wi-f14	diktat	wie viele rechnungen sind über fällig	zahl=1; ding=Rechnung R-1
+wi-f14	diktat	wie hoch ist der betrag auf rechnung er eins	fehlt=ja
+wi-f14	wenigdeutsch	Rechnung R-2 bezahlt ja nein?	ja=nein
+wi-f11	kurz	Ohne Rechnung wo?	ort=Beispielhausen Bf
+wi-f11	rede	Ich will nichts vergessen, bei welcher Baustelle haben wir gearbeitet und noch gar nichts abgerechnet?	ort=Beispielhausen Bf
+wi-f11	rede	Sag mal, haben wir für Testdorf überhaupt schon eine Rechnung rausgeschickt?	ja=ja; ding=Rechnung R-2
+wi-f11	anders	Wo müssen wir die Abrechnung noch schreiben?	ort=Beispielhausen Bf
+wi-f11	anders	Wurde an Kunde Zwei für Beispielhausen schon etwas fakturiert?	ja=nein
+wi-f11	mundart	Fehlt für Beispielhausen no die Rechnung?	ja=ja
+wi-f11	mundart	Ham wa für Musterstadt schon ne Rechnung jeschrieben?	ja=ja; ding=Rechnung R-1
+wi-f11	diktat	welche bau stellen haben noch keine rechnung	ort=Beispielhausen Bf
+wi-f11	diktat	wie viele leistungen in beispiel hausen sind ohne rechnung	zahl=1
+wi-f11	wenigdeutsch	Beispielhausen Rechnung schon da?	ja=nein
+wi-f13	kurz	Bester Kunde Umsatz?	ding=Kunde Eins
+wi-f13	rede	Mich interessiert mal, von welchem Auftraggeber bei uns das meiste Geld kommt	ding=Kunde Eins
+wi-f13	rede	Kannst du mir sagen, wie viel Umsatz wir dieses Jahr mit Kunde Zwei abgerechnet haben?	betrag=0
+wi-f13	anders	Wer von den Kunden zahlt uns das meiste ein?	ding=Kunde Eins
+wi-f13	anders	Welchem Kunden haben wir bei den Baustellen 18000 Euro in Rechnung gestellt?	ding=Kunde Eins
+wi-f13	mundart	Wer bringt uns im Dezember am meistn ei?	ding=Kunde Eins; betrag=7000
+wi-f13	mundart	Wie viel hat denn dr Kunde Eins im Novembr an Umsatz bracht?	betrag=10000
+wi-f13	diktat	welcher kunde bringt am meisten um satz	ding=Kunde Eins
+wi-f13	diktat	umsatz mit kunde eins im oktober	betrag=7000
+wi-f13	wenigdeutsch	Kunde Drei wie viel Umsatz?	fehlt=ja
+wi-f6	kurz	Stunden Kunde Eins Dezember?	zahl=70
+wi-f6	rede	Für das Gespräch morgen, wie viele Stunden hat Kunde Zwei im November von uns bekommen?	zahl=30
+wi-f6	rede	Sag mir doch mal, was wir 2025 für Kunde Eins an Stunden geleistet haben	zahl=700
+wi-f6	anders	Wie lange waren unsere Leute im Oktober für Kunde Eins im Einsatz?	zahl=70
+wi-f6	anders	Welcher Kunde hat im Dezember die meiste Arbeitszeit gekriegt?	ding=Kunde Eins; zahl=70
+wi-f6	mundart	Wie vui Stund hod da Kunde Zwei im drittn Quartal kriagt?	zahl=90
+wi-f6	mundart	Wie viel Stunde hän mir im vierte Quartal für de Kunde Eins gschafft?	zahl=210
+wi-f6	diktat	stunden kunde zwei dieses jahr	zahl=300
+wi-f6	diktat	wie viele stunden hat kunde eins im dritten kwartal bekommen	zahl=210
+wi-f6	wenigdeutsch	Kunde Vier wie viele Stunden?	fehlt=ja
+wi-f1	kurz	Marge Musterstadt?	zahl=40
+wi-f1	rede	Ich rechne gerade nach, mit welcher Marge läuft der Auftrag in Testdorf übers Jahr?	zahl=-12.5
+wi-f1	rede	Wie viel Prozent bleiben uns denn im November beim Musterstadt-Auftrag hängen?	zahl=50
+wi-f1	anders	Wie viel Prozent vom Erlös sind in Testdorf im November Gewinn gewesen?	zahl=37.5
+wi-f1	anders	Welcher Auftrag wirft dieses Jahr prozentual am meisten ab, Testdorf oder Musterstadt?	ort=Musterstadt Gbf; zahl=40
+wi-f1	mundart	Wos für a Marge hamma im Oktober in Musterstadt ghabt?	zahl=25
+wi-f1	mundart	Wie isn die Marge von Testdorf im Dezember?	zahl=-75
+wi-f1	diktat	marge muster stadt diese woche	zahl=40
+wi-f1	diktat	wie ist die marsche vom auftrag beispielhausen	fehlt=ja
+wi-f1	wenigdeutsch	Testdorf Oktober wie viel Prozent Marge?	zahl=33.3
+wi-f2	kurz	Warum Testdorf rot?	ort=Testdorf BÜ; betrag=9000, 8000
+wi-f2	rede	Die Chefin fragt schon wieder, woran es liegt, dass Testdorf im Dezember so mies dasteht	betrag=3500, 2000
+wi-f2	rede	Kannst du mir erklären, weshalb wir diesen Monat insgesamt nur so wenig Marge haben?	ort=Testdorf BÜ; zahl=7.1
+wi-f2	anders	Was drückt in Testdorf das Ergebnis ins Minus?	betrag=9000, 8000
+wi-f2	anders	Wieso ist diese Woche in Testdorf nichts verdient worden?	betrag=800, 500
+wi-f2	mundart	Wieso is de Marge von Testdorf so schlecht?	zahl=-12.5; betrag=9000
+wi-f2	mundart	Warum is die Marge im Dezember so viel schlechter wie im Novembr?	zahl=7.1, 45; ort=Testdorf BÜ
+wi-f2	diktat	woher kommt die schlechte marge in test dorf	betrag=9000, 8000
+wi-f2	diktat	warum war die marge im oktober niedriger als im november	zahl=28.6, 45
+wi-f2	wenigdeutsch	Musterstadt Marge schlecht, warum?	ja=nein; zahl=40
+wi-f17	kurz	Was kostet der Bagger?	betrag=10; ding=Bagger
+wi-f17	rede	Wir überlegen gerade, ob wir verlängern, was zahlen wir für die Lieferung vom Bagger?	betrag=50
+wi-f17	rede	Sag mir mal, was der gemietete Zaun uns als Pauschale gekostet hat	betrag=300
+wi-f17	anders	Welchen Tagessatz verlangt der Vermieter für den Bagger?	betrag=10
+wi-f17	anders	Was müssen wir für die geliehene Lampe am Tag hinlegen?	fehlt=ja
+wi-f17	mundart	Wos kost uns der Mietzaun?	betrag=300; ding=Zaun
+wi-f17	mundart	Is der Zaun scho zruckgebn?	ja=ja; tag=30.11.2026
+wi-f17	diktat	seit wann haben wir den bagger gemietet	tag=07.12.2026
+wi-f17	diktat	wie viele bagger haben wir gemietet	zahl=2
+wi-f17	wenigdeutsch	Miete Lampe Preis wie viel?	fehlt=ja
+wi-f12	kurz	Kosten je Monat?	betrag=5000, 5500, 6500
+wi-f12	rede	Ich will sehen, ob uns die Ausgaben davonlaufen, wie ging es von Oktober bis Dezember?	betrag=5000, 5500, 6500
+wi-f12	rede	Sag mal, sind die Kosten von November auf Dezember gestiegen?	ja=ja; betrag=5500, 6500
+wi-f12	anders	Zeig mir den Verlauf unserer Ausgaben seit Oktober	betrag=5000, 5500, 6500
+wi-f12	anders	In welchem Monat haben wir seit Oktober am meisten ausgegeben?	betrag=6500
+wi-f12	mundart	Wia hom si de Lohnkostn vo Oktober bis Dezember entwickelt?	betrag=4000, 4500
+wi-f12	mundart	Wie isch des mit de Spritkoschte Monat für Monat seit Oktober gwä?	betrag=1000, 900, 1500
+wi-f12	diktat	wie haben sich die kosten von testdorf je monat entwickelt	betrag=2000, 2500, 3500
+wi-f12	diktat	kosten muster stadt monat für monat	betrag=3000
+wi-f12	wenigdeutsch	Material Kosten November, Dezember, mehr oder weniger?	betrag=600, 500
+wi-f3	kurz	Sprit November gegen Dezember?	betrag=900, 1500
+wi-f3	rede	Mir kommt der Sprit so teuer vor, stell mal Oktober und Dezember nebeneinander	betrag=1000, 1500
+wi-f3	rede	Kannst du mir die Arbeitskosten von November und Dezember gegenüberstellen?	betrag=4000, 4500
+wi-f3	anders	Haben wir im Dezember weniger für Material gezahlt als im November?	ja=ja; betrag=500, 600
+wi-f3	anders	Um wie viel liegen die Löhne im Dezember über denen vom Oktober?	betrag=500
+wi-f3	mundart	War dr Sprit im Oktober teurer wie im Novembr?	ja=ja; betrag=1000, 900
+wi-f3	mundart	Sin die Lohnkoste im Oktober un Novembr gleich gwese?	ja=ja; betrag=4000
+wi-f3	diktat	vergleich kraft stoff oktober und november	betrag=1000, 900
+wi-f3	diktat	material kosten oktober gegen november vergleichen	betrag=600
+wi-f3	wenigdeutsch	Arbeit Kosten Oktober und Dezember, was mehr?	betrag=4500, 4000
+wi-f16	kurz	Welche Kosten fehlen?	ort=Beispielhausen Bf; ding=Warnweste
+wi-f16	rede	Bevor ich den Jahresabschluss anfange, wo sind bei uns noch Beträge gar nicht eingetragen?	ort=Beispielhausen Bf
+wi-f16	rede	Sag mir mal, warum man bei Beispielhausen noch kein Ergebnis ausrechnen kann	ort=Beispielhausen Bf; ding=Arbeitskosten
+wi-f16	anders	Was muss ich für Beispielhausen noch nachtragen?	ding=Arbeitskosten
+wi-f16	anders	Bei welchem Lagerartikel ist noch kein Preis hinterlegt?	ding=Warnweste
+wi-f16	mundart	Fehln bei Beispielhausen no die Lohnkostn?	ja=ja
+wi-f16	mundart	Wie viele Artikel ham denn noch keen Preis?	zahl=1; ding=Warnweste
+wi-f16	diktat	welches miet gerät hat noch keinen preis	ding=Lampe
+wi-f16	diktat	fehlen bei muster stadt noch kosten	ja=nein
+wi-f16	wenigdeutsch	Welche Baustelle Kosten nicht komplett?	ort=Beispielhausen Bf
+wi-f33	kurz	Größter Kostenposten Dezember?	ding=Arbeitskosten; betrag=4500
+wi-f33	rede	Wenn wir sparen wollen, muss ich wissen, was 2025 der dickste Brocken bei den Ausgaben war	ding=Arbeitskosten; betrag=21000
+wi-f33	rede	Sag mir mal, welche einzelne Buchung bisher die höchste war	betrag=900; tag=10.11.2026
+wi-f33	anders	Wofür haben wir im November das meiste Geld ausgegeben?	ding=Arbeitskosten; betrag=4000
+wi-f33	anders	Was kommt im Dezember nach den Löhnen an zweiter Stelle?	ding=Kraftstoff; betrag=1500
+wi-f33	mundart	Wos war die teierste Tankrechnung heier?	betrag=900; tag=10.11.2026
+wi-f33	mundart	Wat war im Oktober det Teuerste bei de Kosten?	ding=Arbeitskosten; betrag=4000
+wi-f33	diktat	was sind die größten kosten posten diese woche	ding=Arbeitskosten; betrag=1300
+wi-f33	diktat	größte ausgabe im dritten quartal	ding=Arbeitskosten; betrag=12750
+wi-f33	wenigdeutsch	Dieses Jahr was kostet am meisten?	ding=Arbeitskosten
+wi-f4	kurz	Kosten ohne Baustelle?	ding=Muster-Kabel
+wi-f4	rede	Beim Sortieren ist mir aufgefallen, dass was in der Luft hängt, welche Ausgaben gehören zu keiner Baustelle?	ding=Muster-Kabel, Muster-Porto
+wi-f4	rede	Sag mal, ist das Muster-Kabel inzwischen irgendeiner Baustelle zugewiesen?	ja=nein
+wi-f4	anders	Welche Buchungen schweben noch frei herum?	ding=Muster-Kabel
+wi-f4	anders	Auf welche Baustelle ist das Porto gebucht?	leer=ja
+wi-f4	mundart	Wos hod des Kabel kost, des wo nirgends zuaghört?	betrag=300
+wi-f4	mundart	Hängt der Sprit vom Dezember an keener Baustelle?	ja=nein; ort=Testdorf BÜ
+wi-f4	diktat	welche kosten sind nicht zu geordnet	ding=Muster-Kabel
+wi-f4	diktat	wann war das muster porto	tag=05.10.2026; betrag=120
+wi-f4	wenigdeutsch	Kabel Geld welche Baustelle?	leer=ja
+wi-f5	kurz	Irgendwas Auffälliges?	betrag=900; ort=Testdorf BÜ
+wi-f5	rede	Schau mal drüber, gibt es bei den Ausgaben etwas, das aus der Reihe tanzt?	betrag=900; tag=10.11.2026
+wi-f5	rede	Mir ist, als wäre einmal ungewöhnlich viel getankt worden, wann war das?	tag=10.11.2026; betrag=900
+wi-f5	anders	Wo ist eine Buchung mehr als doppelt so hoch wie sonst?	betrag=900; ort=Testdorf BÜ
+wi-f5	anders	Sticht beim Sprit ein Monat heraus?	betrag=900
+wi-f5	mundart	Is beim Tankn in Testdorf wos komisch?	betrag=900; tag=10.11.2026
+wi-f5	mundart	Warum war dr Sprit im Novembr so arg hoch?	betrag=900; ort=Testdorf BÜ
+wi-f5	diktat	welche kosten sind auf fällig	betrag=900
+wi-f5	diktat	war der sprit im september ungewöhnlich hoch	ja=nein; betrag=405
+wi-f5	wenigdeutsch	Komische Kosten wo?	ort=Testdorf BÜ; betrag=900
+wi-f35	kurz	Umsatzverlauf laut Statistik?	betrag=10500, 11500, 12500
+wi-f35	rede	Für die Folie nachher, zeig mir aus der Statistik, wie der Umsatz von Oktober bis Dezember lief	betrag=10500, 11500, 12500
+wi-f35	rede	Sag mir mal, was in der Statistik für 2025 als Gewinn steht	betrag=14400
+wi-f35	anders	Was weist die Statistik im dritten Quartal für Unterkunft aus?	betrag=1275
+wi-f35	anders	Wie viele Nachtschichten zählt die Statistik für 2025?	zahl=50
+wi-f35	mundart	Wie vui Schichtn warn des laut Statistik im Oktober?	zahl=12
+wi-f35	mundart	Wat sagt die Statistik, wie viel Stunden der Linus 2025 jemacht hat?	wer=Linus Tannreich; zahl=400
+wi-f35	diktat	statistik kfz kosten im vierten quartal	betrag=1380
+wi-f35	diktat	wie viele stunden hat enno im dritten quartal laut statistik	wer=Enno Sandmark; zahl=180
+wi-f35	wenigdeutsch	Statistik 2025 wie viele Stunden alle?	zahl=1000
+wi-f36	kurz	Krankenstand im Dezember?	zahl=20.8
+wi-f36	rede	Mir fehlen gerade ständig Leute, wie hoch war denn der Krankenstand im November?	zahl=3.3
+wi-f36	rede	Sag mal, wer war im Dezember eigentlich krank und wie lange?	wer=Linus Tannreich; zahl=10
+wi-f36	anders	Wie viele Tage sind uns im vierten Quartal durch Krankheit ausgefallen?	zahl=13
+wi-f36	anders	War im Oktober jemand krankgemeldet?	leer=ja
+wi-f36	mundart	Wia vui Leit warn heier krank?	zahl=2; wer=Linus Tannreich, Enno Sandmark
+wi-f36	mundart	Hats heier en Unfall mit eme Wage gä?	ja=ja; ding=Kastenwagen 1; tag=05.05.2026
+wi-f36	diktat	krankenstand im jahr zwei tausend sechs und zwanzig	zahl=1.2
+wi-f36	diktat	von wann bis wann war enno im november krank	wer=Enno Sandmark; tag=02.11.2026, 04.11.2026
+wi-f36	wenigdeutsch	2025 krank wie viele Tage?	zahl=0
+wi-f19	kurz	Rechnungen hinter Testdorf?	ding=Rechnung R-2, Rechnung R-3; nicht=Rechnung R-1
+wi-f19	rede	Ich trau dem Minus nicht ganz, zeig mir doch die Rechnungen, die bei Testdorf dahinterstecken	ding=Rechnung R-2, Rechnung R-3
+wi-f19	rede	Du sagst, Musterstadt liegt im Plus, auf welcher Rechnung beruht das?	ding=Rechnung R-1
+wi-f19	anders	Welche Belege an den Kunden gehören zum Ergebnis von Testdorf?	ding=Rechnung R-2, Rechnung R-3
+wi-f19	anders	Womit ist der Erlös von Musterstadt abgerechnet worden?	ding=Rechnung R-1
+wi-f19	mundart	Zoag ma de Rechnunga zu da Rentabilität vo Testdorf	ding=Rechnung R-2, Rechnung R-3
+wi-f19	mundart	Jibt et zu Beispielhausen überhaupt ne Rechnung hinter die Zahlen?	leer=ja
+wi-f19	diktat	zeig mir die rechnungen hinter muster stadt	ding=Rechnung R-1; nicht=Rechnung R-2
+wi-f19	diktat	welche rechnung bei test dorf ist davon schon bezahlt	ding=Rechnung R-3; nicht=Rechnung R-2
+wi-f19	wenigdeutsch	Testdorf Ergebnis, zeig Rechnungen	ding=Rechnung R-2, Rechnung R-3
+wi-f21	kurz	Testdorf Minus woraus?	betrag=8000, 9000
+wi-f21	rede	Ich sehe bei Musterstadt ein Ergebnis von 4000 Euro, wie setzt sich das zusammen?	betrag=10000, 6000
+wi-f21	rede	Erklär mir mal bitte, was in den 9000 Euro Kosten von Testdorf an Sprit und Material steckt	betrag=2500, 300
+wi-f21	anders	Aus welchen Bestandteilen ergeben sich die 6500 Euro Ausgaben im Dezember?	betrag=4500, 1500, 500
+wi-f21	anders	Wie kommt der Gewinn von 4500 Euro im November zustande?	betrag=10000, 5500
+wi-f21	mundart	Wos steckt in de 1700 Euro Kostn vo dera Woch drin?	betrag=1300, 400
+wi-f21	mundart	Wie setze sich die 7000 Euro Umsatz im Dezembr uff die Baustelle zamme?	betrag=5000, 2000
+wi-f21	diktat	woraus besteht der verlust von test dorf im dezember	betrag=2000, 3500
+wi-f21	diktat	wie viel sprit steckt dieses jahr in den kosten von muster stadt	betrag=500
+wi-f21	wenigdeutsch	Beispielhausen 1500 Euro, was ist drin Sprit?	betrag=600
+wi-f7	kurz	Was hast du verhindert?	fehlt=ja
+wi-f7	rede	Mal neugierig gefragt, was hast du uns diese Woche eigentlich an Ärger erspart?	fehlt=ja
+wi-f7	rede	Die Chefin will wissen, ob sich das lohnt, was hat Wily seit Montag abgefangen?	fehlt=ja
+wi-f7	anders	Vor welchen Fehlern hast du uns in den letzten Tagen bewahrt?	fehlt=ja
+wi-f7	anders	Wie viele Patzer sind dank dir diese Woche nicht passiert?	fehlt=ja
+wi-f7	mundart	Wos host du uns de Woch ois erspart?	fehlt=ja
+wi-f7	mundart	Wat hast du denn letzte Woche jerettet?	fehlt=ja
+wi-f7	diktat	was hat willi diese woche verhindert	fehlt=ja
+wi-f7	diktat	zeig mir die bilanz von weili	fehlt=ja
+wi-f7	wenigdeutsch	Wily diese Woche was gestoppt?	fehlt=ja

@@ -7,7 +7,7 @@ import { ausNebensatz } from "../../../../../modules/assistent/unterwegs.js";
 describe("Unterkunft und Fahrgemeinschaft, wie man fragt", () => {
   jede("unterkunft", [
     ["Wer wohnt in welcher Unterkunft?", "unt-f12", "wohnt in 1 Unterkunft"], ["Welche Unterkunft läuft bald aus?", "unt-f7", "Als Nächstes endet"], ["Wann endet der Mietvertrag?", "unt-f7", "Als Nächstes endet"],
-    ["Was kostet die Unterkunft im Monat?", "unt-f10", "für 1 Unterkunft"], ["Welche Angaben fehlen bei den Unterkünften?", "unt-f1", "ist der Bedarf zu klären"], ["Gibt es eine Unterkunft in der Nähe von Hanau?", "unt-f16", "Für Hanau"],
+    ["Was kostet die Unterkunft im Monat?", "unt-f10", "für 1 Unterkunft"], ["Welche Angaben fehlen bei den Unterkünften?", "unt-f1", "ob sie ein Bett braucht"], ["Gibt es eine Unterkunft in der Nähe von Hanau?", "unt-f16", "Für Hanau"],
     ["Wie ist die Adresse der Unterkunft von Max Muster?", "unt-f3", "Max Muster wohnt"], ["Kündige die leere Unterkunft", "unt-f15", "noch gebraucht"], ["Welche Unterkünfte haben wir?", "unt-f16", "Insgesamt sind 2 Unterkünfte eingetragen"],
   ]);
   jede("fahrgemeinschaft", [

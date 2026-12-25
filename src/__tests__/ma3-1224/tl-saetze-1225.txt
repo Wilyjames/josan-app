@@ -1,0 +1,403 @@
+# MA-3 25.12.2026 · Sätze des Teamleiters : erlaubte Karten|Satz ; X = keine Karte und keine Umschrift
+gruppe_schreiben,team,gr_vorarbeiter,nachricht-senden|sag meinen leuten morgen eine stunde früher
+team,nachricht-senden|schreib ans team treffpunkt ist jetzt tor 3
+team,nachricht-senden|allen auf bahnhof muster bescheid geben dass die sperrung später anfängt
+team,nachricht-senden|info an die truppe: helme nicht vergessen
+team,nachricht-senden|kannst du dem team in Bahnhof Muster sagen dass der bagger später kommt
+team,nachricht-senden|gib der mannschaft bescheid wir fangen erst um 8 an
+team,nachricht-senden|sag den jungs in Bahnhof Muster morgen regenzeug mitbringen
+aufgabe|max soll morgen die lampen holen
+aufgabe|gib ben die aufgabe den container aufzuräumen bis freitag
+aufgabe|aufgabe für max muster: absperrung prüfen
+aufgabe|leg mal ne aufgabe an für anna, protokoll schreiben bis donnerstag
+aufgabe|anna musterfrau kümmert sich bis montag um die schlüssel, mach ne aufgabe draus
+aufgabe|kannste max sagen er soll bis morgen das material zählen, als aufgabe
+aufgabe_stand|die aufgabe ist fertig
+aufgabe_stand|hab die aufgabe erledigt
+aufgabe_stand|aufgabe abhaken
+aufgabe_stand|aufgabe is durch, kannst abhaken
+aufgabe_stand|ich fange mit der aufgabe an
+frist,frist-das|die aufgabe schaff ich erst freitag
+frist,frist-das|schieb die aufgabe auf nächsten montag
+frist,frist-das|brauch für die aufgabe zwei tage länger
+frist,frist-das|kann die aufgabe bis donnerstag warten
+ablehnen|die aufgabe ist nicht meine, lehn ab
+ablehnen|aufgabe ablehnen, keine zeit
+krank_eintragen,krank_gesagt,aufgabe|max ist krank
+krank_eintragen,krank_gesagt,aufgabe|max muster hat sich krank gemeldet bis freitag
+krank_eintragen,krank_gesagt,aufgabe|trag max krank ein für morgen
+krank_eintragen,krank_gesagt,aufgabe|anna is krank heute kommt net
+krank_eintragen,krank_gesagt,aufgabe|ben ist ab morgen krank geschrieben
+krank_eintragen,krank_gesagt,aufgabe|max krankschreibung bis 19.12. eintragen
+krank_lang|max bleibt noch bis freitag krank
+krank_lang|krankmeldung von max verlängern bis 22.12.
+krank_ende|max ist wieder gesund
+krank_ende|max kommt morgen wieder, ist nicht mehr krank
+au_erinnern|max hat noch keinen krankenschein abgegeben, erinner ihn
+au_erinnern|frag max nach der krankmeldung vom arzt
+urlaub_entscheiden,antrag_entscheiden|genehmige den urlaub von ben
+urlaub_entscheiden,antrag_entscheiden|urlaub von ben geht klar
+urlaub_entscheiden,antrag_entscheiden|ben sein urlaub geht nicht, lehn ab
+urlaub_entscheiden,antrag_entscheiden|urlaubsantrag ben ok
+urlaub_eintragen,urlaub_kurz|trag max urlaub ein vom 4. bis 8. januar
+urlaub_eintragen,urlaub_kurz|max will freitag frei, trag urlaub ein
+urlaub_eintragen,urlaub_kurz|urlaub für anna am 28.12.
+antrag_nachfragen,nachricht-senden|frag ben warum er den urlaub braucht
+zeiten-freigeben|gib die stunden von max frei
+zeiten-freigeben|stunden von max passen, freigeben
+zeiten-freigeben|alle stunden von gestern freigeben
+zeiten-freigeben|ist zeiten heute ok
+zeiten-freigeben|max seine zeiten stimmen, bestätigen
+zeiten-freigeben|zeiten freigeben für mein team
+ist-nach-plan|max hat gearbeitet wie geplant gestern
+ist-nach-plan|stunden von max am 15.12. wie im plan
+ist-nach-plan|bei max gestern alles nach plan, trag ein
+praesenz|max ist da
+praesenz|anna ist heute auf der baustelle erschienen
+praesenz,aufgabe|max nicht gekommen heute
+praesenz|trag ein dass max da ist
+durchfuehrung|die schicht gestern in bahnhof muster hat stattgefunden
+durchfuehrung|schicht von max gestern ist gelaufen
+durchfuehrung|schicht gestern ausgefallen in bahnhof muster
+durchfuehrung|bestätige dass max gestern gearbeitet hat
+nk-mangel,abweichung|mangel in bahnhof muster: absperrung fehlt
+nk-mangel,abweichung|trag eine abweichung ein, licht war zu dunkel
+nk-mangel,abweichung|abweichung melden bahnhof muster kein sakra da
+nk-mangel,abweichung|neue abweichung: zaun offen
+nk-erledigt|maßnahme in bahnhof muster erledigt
+nk-erledigt|die maßnahme haben wir gemacht
+nk-frist|maßnahme bahnhof muster eine woche länger
+nk-sofort|sofortmaßnahme bahnhof muster: zaun aufgestellt
+bedarf|brauchen in bahnhof muster 3 sipo für montag, bedarf anlegen
+bedarf|bedarf bahnhof muster 2 mann freitag nacht
+bedarf|melde bedarf 4 leute für bahnhof muster nächste woche
+fragen|frag die verwaltung ob der ausweis von max noch gilt
+fragen|frag mal den fuhrpark wann der sprinter wieder da ist
+fragen|kannst du die einsatzleitung fragen wer morgen kommt
+fragen|frage an die lohnabteilung: wann kommt das geld
+fragen|frag materialwirtschaft ob lampen da sind
+psa_ausgabe,aufgabe|max hat neue schuhe bekommen
+psa_ausgabe,aufgabe|hab anna eine weste gegeben trag ein
+psa_ausgabe,aufgabe|helm an max ausgegeben
+psa_rueckgabe,aufgabe|max hat seine jacke zurückgegeben
+psa_rueckgabe,aufgabe|helm von max wieder da
+unterschrift|der kunde muss noch unterschreiben, hol die unterschrift
+unterschrift|unterschrift vom kunden anfordern für bahnhof muster
+unterschrift|schick dem kunden den nachweis zum unterschreiben
+ln|die leistungsnachweise fehlen, mahn die an
+ln|erinner alle an die fehlenden ln
+ln|wer hat keinen leistungsnachweis abgegeben, erinner die
+lnbereit|mach die leistungsnachweise für diese woche fertig
+lnbereit|leistungsnachweise kw 51 vorbereiten
+lnbereit|bereite ln für bahnhof muster vor
+bericht|wochenbericht schreiben
+bericht|schick den wochenbericht: alles nach plan
+bericht|wochenbericht: 40 meter gleis fertig, keine unfälle
+ziel|ziel für die woche: 100 schwellen
+ziel|wochenziel setzen keine unfälle
+unterweisung|max braucht die unterweisung
+unterweisung|weise ben die sicherheitsunterweisung zu
+unterweisung|unterweisung für anna zuweisen
+nachweis_eintragen|max hat seinen erste hilfe schein gemacht, trag ein
+nachweis_eintragen|neuer nachweis für ben sipo bis 2028
+uebersetzen|übersetz für max: morgen 6 uhr treffpunkt tor
+uebersetzen|schick max das auf polnisch: bitte helm mitbringen
+kundentermin|morgen kommt der kunde nach bahnhof muster, bereite das vor
+kundentermin|termin mit muster ag vorbereiten
+lektion|lektion festhalten: absperrung immer am vorabend prüfen
+lektion|das haben wir gelernt in bahnhof muster: früher bestellen
+auditprobe|mach eine audit probe für bahnhof muster
+meldungag,aufgabe|meldung an den auftraggeber: verzögerung wegen regen
+massnahme|leg eine maßnahme an für bahnhof muster: zaun prüfen
+gr_fahrer|schreib allen fahrern stau auf der a3
+gr_fahrer|sag den fahrern sie sollen später losfahren
+checkin_korrigieren,aufgabe|max hat vergessen einzuchecken
+zeit-notiz|max war eine stunde länger da, notier das
+dokumonat|dokumentation für november erstellen
+nachweispaket|nachweise paket für bahnhof muster
+scanzu|scan gehört zu bahnhof muster
+psa_ausgabe,aufgabe|Trag die Ausgabe der Schutzausrüstung an Anna Musterfrau ein: Weste
+team,nachricht-senden|schreib meinen leuten dass morgen ab 5 uhr treffen ist
+team,nachricht-senden|die truppe in bahnhof muster soll wissen dass der kran erst mittags kommt
+team,nachricht-senden|gib an alle in gleis beispiel weiter: warnweste ist pflicht
+aufgabe|ben muss bis freitag den schuppen ausräumen, notier als aufgabe
+aufgabe|neue aufgabe für ben: funkgeräte laden
+aufgabe|mach für max ne aufgabe, er soll die schilder aufstellen
+aufgabe_stand|bin mit der aufgabe durch
+aufgabe_stand|kannst die aufgabe zumachen, erledigt
+frist,frist-das|die aufgabe wird erst am donnerstag was
+frist,frist-das|verleg die aufgabe auf den 22.12.
+frist,frist-das|gib mir für die aufgabe bis montag zeit
+ablehnen|ich mach die aufgabe nicht, lehn sie ab
+krank_eintragen,krank_gesagt,aufgabe|ben hat fieber und bleibt daheim
+krank_eintragen,krank_gesagt,aufgabe|schreib ben krank bis donnerstag
+krank_lang|max ist noch länger krank, bis 23.12.
+krank_lang|der ben ist weiter krank bis montag
+krank_ende|ben ist wieder fit ab morgen
+krank_ende|max nicht mehr krank
+au_erinnern|ben soll seinen gelben schein schicken, sag ihm das
+au_erinnern|attest von max fehlt noch, erinnere ihn dran
+urlaub_entscheiden,antrag_entscheiden|ben kriegt seinen urlaub
+urlaub_entscheiden,antrag_entscheiden|sag ja zum urlaub von ben
+urlaub_eintragen,urlaub_kurz|max hat vom 28.12. bis 30.12. urlaub, trag ein
+zeiten-freigeben|von max die stunden sind richtig, gib frei
+zeiten-freigeben|ich geb die zeiten von gestern frei
+zeiten-freigeben|passt mit den stunden von anna
+ist-nach-plan|bei anna war gestern alles wie geplant
+ist-nach-plan|übernimm für max gestern die geplanten zeiten
+ist-nach-plan|max hat genau nach plan gearbeitet am montag
+praesenz|ben ist angekommen
+praesenz|max steht hier, ist da
+praesenz|markier anna als anwesend
+praesenz,aufgabe|ben ist nicht erschienen
+durchfuehrung|gestern in bahnhof muster wurde normal gearbeitet
+durchfuehrung|die schicht am montag von max ist ausgefallen wegen sturm
+durchfuehrung|schicht von max gestern durchgeführt
+nk-mangel,abweichung|abweichung: kabel lag im gang
+nk-mangel,abweichung|ich will eine abweichung melden, leiter ohne prüfsiegel
+nk-mangel,abweichung|schreib eine abweichung auf für gleis beispiel, sperrung kam zu spät
+nk-erledigt|maßnahme gleis beispiel ist fertig
+nk-erledigt|haben die maßnahme umgesetzt
+nk-frist|brauchen für die maßnahme in bahnhof muster noch 5 tage mehr
+bedarf|wir brauchen nächste woche in gleis beispiel zwei bagger, leg den bedarf an
+bedarf|bedarf melden: gleis beispiel, 4 sipo am samstag
+fragen|frag bei der verwaltung nach ob mein antrag da ist
+fragen|erkundige dich beim lager ob helme da sind
+fragen|frag das qm ob die prüfung morgen ist
+psa_ausgabe,aufgabe|ben hat von mir handschuhe gekriegt
+psa_ausgabe,aufgabe|trag ein, max bekam einen neuen helm
+psa_rueckgabe,aufgabe|ben hat den helm abgegeben
+unterschrift|wir brauchen noch die unterschrift vom kunden für gleis beispiel
+unterschrift|lass den kunden unterschreiben
+ln|die leute sollen endlich ihre leistungsnachweise schicken
+ln|mahn mal die fehlenden leistungsnachweise an
+lnbereit|leistungsnachweise fertig machen für gleis beispiel
+bericht|ich will den wochenbericht abgeben: gleis 2 fertig
+bericht|mein wochenbericht: alles erledigt, material fehlt
+ziel|unser ziel diese woche ist 200 meter gleis
+ziel|setz als ziel für die woche null unfälle
+unterweisung|ben fehlt die unterweisung
+unterweisung|max muss noch unterwiesen werden
+nachweis_eintragen|ben hat den sakra kurs bestanden, trag das ein
+uebersetzen|sag max auf rumänisch: morgen frei
+kundentermin|kundentermin für gleis beispiel vorbereiten
+kundentermin|am freitag trifft uns der kunde in gleis beispiel, bereite alles vor
+lektion|merk dir als lektion: funkgeräte immer abends laden
+auditprobe|audit probe gleis beispiel starten
+meldungag,aufgabe|sag dem auftraggeber dass wir wegen sturm später fertig werden
+massnahme|neue maßnahme für gleis beispiel: beleuchtung verbessern
+gr_fahrer|alle fahrer informieren: parkplatz gesperrt
+zeit-notiz|vermerk bei max gestern eine halbe stunde länger
+nachweispaket|stell mir das nachweispaket von gleis beispiel zusammen
+scanzu|der scan ist von gleis beispiel
+team,nachricht-senden|morgen fällt die pause kürzer aus sag das allen in gleis beispiel
+team,nachricht-senden|teile dem team mit dass wir am samstag nicht arbeiten
+team,nachricht-senden|leute in bahnhof muster informieren: strom ist abgestellt
+aufgabe|anna soll heute noch die fotos hochladen
+aufgabe|erteile ben den auftrag, die baken zu kontrollieren
+aufgabe|als aufgabe an max: diesel nachfüllen bis morgen
+aufgabe_stand|die aufgabe hab ich geschafft
+aufgabe_stand|setz die aufgabe auf fertig
+frist,frist-das|aufgabe verschieben auf mittwoch
+frist,frist-das|kriegen wir für die aufgabe noch bis zum 23.12. zeit
+ablehnen|diese aufgabe nehme ich nicht an
+krank_eintragen,krank_gesagt,aufgabe|anna meldet sich krank von heute bis freitag
+krank_eintragen,krank_gesagt,aufgabe|ben liegt flach mit grippe
+krank_lang|bei max verlängert sich die krankheit bis montag
+krank_ende|max ist gesund und kommt morgen
+au_erinnern|von ben brauchen wir noch die au, erinnere ihn
+urlaub_entscheiden,antrag_entscheiden|bewillige ben den urlaub
+urlaub_entscheiden,antrag_entscheiden|urlaub ben ablehnen weil zu wenig leute
+urlaub_eintragen,urlaub_kurz|anna nimmt am 30.12. urlaub
+zeiten-freigeben|stundenfreigabe für max
+zeiten-freigeben|hak die stunden von anna ab
+zeiten-freigeben,ist-frei|die zeiten vom montag kannst du freigeben
+ist-nach-plan|max gestern planmäßig gearbeitet
+ist-nach-plan|setz bei anna gestern plan gleich ist
+praesenz|anna hab ich gesehen, die ist anwesend
+praesenz|max is da seit sechs
+durchfuehrung|wir haben gestern in gleis beispiel gearbeitet wie vorgesehen
+durchfuehrung|gestern fiel die schicht in gleis beispiel aus wegen regen
+nk-mangel,abweichung|melde abweichung in gleis beispiel: funk ausgefallen
+nk-mangel,abweichung|es gab eine abweichung in bahnhof muster, der sipo stand falsch
+nk-erledigt|maßnahme abgeschlossen in bahnhof muster
+nk-frist|gib der maßnahme in gleis beispiel eine woche mehr zeit
+bedarf|für gleis beispiel brauch ich am freitag 2 sipo mehr, bitte als bedarf
+bedarf|bedarf gleis beispiel: 1 bagger ab montag
+fragen|die verwaltung soll mir sagen wann die schulung ist
+fragen|frag die leute vom fuhrpark ob der bus morgen frei ist
+fragen|kann der fuhrpark mir sagen wann der kombi kommt
+psa_ausgabe,aufgabe|anna hat heute sicherheitsschuhe bekommen
+psa_rueckgabe,aufgabe|max gibt seinen helm zurück
+unterschrift|der auftraggeber soll den nachweis für gleis beispiel unterschreiben
+unterschrift|kundenunterschrift einholen gleis beispiel
+ln,erinnern|erinner die sakras an die leistungsnachweise
+ln|leistungsnachweise fehlen immer noch, mach druck
+lnbereit|stell die leistungsnachweise für kw 51 zusammen
+bericht|bericht für die woche: weichen getauscht, alles ruhig
+bericht|wochenbericht abschicken
+ziel|diese woche wollen wir 80 schwellen schaffen, setz das als ziel
+unterweisung|schick ben zur pflichtunterweisung
+nachweis_eintragen|anna hat jetzt den sipo schein, trag ein
+uebersetzen|übersetze ins türkische für max: komm um 7
+kundentermin|der kunde muster ag kommt am montag vorbei, termin vorbereiten
+lektion|aus dem fehler lernen: nie ohne zweiten sipo, als lektion speichern
+meldungag,aufgabe|schreib dem auftraggeber eine meldung: material kam zu spät
+massnahme|wir müssen in gleis beispiel was tun: neue maßnahme zaun erhöhen
+gr_fahrer|rundruf an die fahrer: abfahrt erst um 6
+zeit-notiz|max hat gestern 30 minuten länger gemacht, schreib das dazu
+nachweispaket|nachweispaket gleis beispiel erstellen
+scanzu|leg den scan zu bahnhof muster
+team,nachricht-senden|gib den leuten in gleis beispiel durch: heute eine stunde länger
+team,nachricht-senden|schreib in die gruppe morgen früh regnet es bringt gummistiefel mit
+aufgabe|max, bitte morgen die gasflaschen tauschen, als aufgabe
+aufgabe|gib anna auf bis freitag die listen zu prüfen
+aufgabe|übertrag ben die schlüsselausgabe als aufgabe
+aufgabe_stand|die aufgabe kannste schließen
+aufgabe_stand|erledigt die aufgabe
+frist,frist-das|die aufgabe dauert noch bis freitag
+frist,frist-das|neue frist für die aufgabe: 21.12.
+ablehnen|die aufgabe kann ich nicht machen, bitte ablehnen
+krank_eintragen,krank_gesagt,aufgabe|anna hat angerufen, sie ist krank
+krank_eintragen,krank_gesagt,aufgabe|max ist umgeknickt und beim arzt
+krank_lang|anna braucht noch bis freitag, ist weiter krank
+krank_ende|max hat sich gesund gemeldet
+au_erinnern|max muss mir noch die krankmeldung vom arzt bringen, erinnere ihn
+urlaub_entscheiden,antrag_entscheiden|den urlaub von ben kannst du genehmigen
+urlaub_entscheiden,antrag_entscheiden|urlaub ben abgelehnt
+urlaub_eintragen,urlaub_kurz|anna ist vom 4.1. bis 6.1. im urlaub, bitte eintragen
+zeiten-freigeben|stunden max freigeben
+zeiten-freigeben|alles richtig bei den zeiten von max, bitte freigeben
+zeiten-freigeben,ist-frei|gib alle zeiten von gestern frei
+ist-nach-plan|max hat gestern seine normale schicht gemacht wie im plan steht
+ist-nach-plan|die planzeit von max für gestern übernehmen
+praesenz|max steht vor mir und ist da
+praesenz|anna ist seit 7 uhr da
+durchfuehrung|schicht gestern in bahnhof muster ist gelaufen
+durchfuehrung|die schicht von ben gestern hat nicht stattgefunden
+nk-mangel,abweichung|abweichung aufnehmen: signalhorn defekt
+nk-mangel,abweichung|bitte abweichung notieren in gleis beispiel: keine absperrung
+nk-erledigt|die maßnahme von letzter woche ist erledigt
+nk-frist|wir brauchen mehr zeit für die maßnahme, eine woche
+bedarf|bedarf für gleis beispiel: drei helfer am donnerstag
+bedarf|ich brauche in bahnhof muster 2 sipo mehr ab montag, bedarf melden
+fragen|frag die dispo wann der plan für nächste woche kommt
+fragen|frag mal im lager nach ob noch handschuhe da sind
+fragen|die einsatzleitung fragen ob samstag gearbeitet wird
+psa_ausgabe,aufgabe|ben braucht nichts mehr, er hat den helm bekommen
+psa_rueckgabe,aufgabe|weste von anna zurück
+unterschrift|hol die unterschrift vom kunden
+unterschrift|schick den leistungsnachweis zur unterschrift an den kunden
+ln|es fehlen noch leistungsnachweise, bitte anmahnen
+ln|mahnung für fehlende leistungsnachweise raus
+lnbereit|leistungsnachweise für diese woche vorbereiten
+bericht|wochenbericht gleis 3 ist fertig, 2 mann krank
+bericht|hier mein bericht für die woche: alles gut gelaufen
+ziel|wochenziel: 60 schwellen
+unterweisung|anna fehlt noch die pflichtunterweisung
+nachweis_eintragen|ben hat die sipo prüfung bestanden, bitte eintragen
+uebersetzen|schreib max auf türkisch: morgen um 6 am tor
+kundentermin|bereite den termin mit muster ag am freitag vor
+lektion|lektion: immer zwei lampen mitnehmen
+massnahme|maßnahme anlegen für bahnhof muster: beleuchtung aufstellen
+gr_fahrer|fahrer bescheid geben: tanken nicht vergessen
+zeit-notiz|notier bei anna gestern 20 minuten später angefangen
+nachweispaket|ich brauche das nachweispaket für bahnhof muster
+scanzu|scan bahnhof muster zuordnen
+team,nachricht-senden|sag meinen leuten in bahnhof muster wir treffen uns morgen eine halbe stunde früher
+team,nachricht-senden|kannst du dem team ausrichten dass der container umgezogen ist
+team,nachricht-senden|morgen kein parkplatz am tor, bitte an alle in gleis beispiel weitergeben
+aufgabe|ben soll sich um die absperrung kümmern, bis morgen
+aufgabe|neue aufgabe für max: funkgeräte laden
+aufgabe|kannst du anna bitten die liste zu machen, als aufgabe
+frist,frist-das|die aufgabe um zwei tage schieben
+frist,frist-das|schaff die aufgabe nicht bis morgen, erst montag
+ablehnen|aufgabe lehne ich ab, bin im urlaub
+krank_eintragen,krank_gesagt,aufgabe|ben hat fieber und bleibt zuhause
+krank_eintragen,krank_gesagt,aufgabe|trag max als krank ein, seit heute
+krank_lang|max bleibt bis montag krank
+krank_ende|anna kommt morgen wieder, ist gesund
+au_erinnern|von ben fehlt noch der krankenschein, sag ihm bescheid
+urlaub_entscheiden,antrag_entscheiden|bens urlaub ist ok für mich
+urlaub_entscheiden,antrag_entscheiden|den antrag von ben bitte ablehnen, zu wenig leute
+urlaub_eintragen,urlaub_kurz|ben nimmt vom 11.1. bis 15.1. frei, urlaub eintragen
+zeiten-freigeben,ist-frei|ich hab die zeiten von gestern geprüft, freigeben
+zeiten-freigeben,ist-frei|bei anna stimmen die stunden, kannst freigeben
+ist-nach-plan|bei ben gestern einfach die geplante zeit nehmen
+praesenz|anna ist gerade gekommen
+praesenz|ben ist auf der baustelle angekommen
+durchfuehrung|gestern in gleis beispiel lief alles, schicht durchgeführt
+durchfuehrung|schicht gestern in bahnhof muster fiel aus wegen sturm
+nk-mangel,abweichung|zaun in bahnhof muster kaputt, abweichung anlegen
+nk-mangel,abweichung|wir hatten in gleis beispiel eine abweichung: funkgerät ohne akku
+nk-mangel,abweichung|in bahnhof muster fehlt die beschilderung, als mangel aufnehmen
+nk-erledigt|die maßnahme in bahnhof muster haben wir umgesetzt
+nk-frist|die maßnahme braucht noch 5 tage
+bedarf|für montag brauch ich in gleis beispiel noch 4 helfer
+bedarf|bedarf melden: 1 SAS für bahnhof muster am freitag
+fragen|frag die verwaltung ob annas vertrag verlängert wird
+fragen|kannst du beim fuhrpark nachfragen wann der bus fertig ist
+fragen|schreib dem lager wir brauchen kabelbinder
+fragen|sag der einsatzleitung dass wir heute fertig werden
+psa_ausgabe,aufgabe|max hat eine neue weste von mir gekriegt
+psa_rueckgabe,aufgabe|ben hat den helm zurückgegeben
+unterschrift|der kunde muss noch unterschreiben, bitte anfordern
+unterschrift|unterschrift für bahnhof muster besorgen
+ln|mahn die leistungsnachweise an die noch fehlen
+ln|wer seinen leistungsnachweis noch nicht hat soll ihn schicken
+lnbereit|mach mal die leistungsnachweise für kw 50 klar
+bericht|schreib in den wochenbericht: zwei tage regen, ziel verfehlt
+bericht|wochenbericht abgeben
+ziel|ziel für diese woche: 200 meter kabel
+nachweis_eintragen|max hat den ersthelfer kurs gemacht, trag das ein
+uebersetzen|sag ben auf polnisch er soll morgen um 5 kommen
+kundentermin|am freitag kommt muster ag, bereite das vor
+lektion|gelernt: nie ohne ersatzakku losfahren, als lektion
+massnahme|neue maßnahme für gleis beispiel: täglich zaun prüfen
+gr_fahrer|an alle fahrer: bitte fahrtenbuch führen
+zeit-notiz|max ist gestern eine stunde früher gegangen, notier das
+nachweispaket|nachweispaket bahnhof muster fertig machen
+scanzu|der scan gehört zu gleis beispiel
+team,nachricht-senden|alle in bahnhof muster informieren: strom ist ab 10 weg
+team,nachricht-senden|die jungs sollen morgen ihre ausweise mitbringen, gib das weiter
+aufgabe|leg für ben eine aufgabe an, werkzeug sortieren bis donnerstag
+aufgabe|max kriegt die aufgabe die kabel aufzurollen
+aufgabe_stand|die aufgabe hab ich gemacht
+frist,frist-das|mir reicht die zeit für die aufgabe nicht, bitte bis mittwoch
+ablehnen|für die aufgabe hab ich keine leute, lehne ab
+krank_eintragen,krank_gesagt,aufgabe|heute fehlt anna, die ist krank gemeldet
+krank_lang|krankmeldung max geht noch bis sonntag
+krank_ende|ben ist nicht mehr krank ab morgen
+au_erinnern|anna soll den krankenschein endlich abgeben
+urlaub_entscheiden,antrag_entscheiden|genehmige bens urlaubsantrag
+urlaub_entscheiden,antrag_entscheiden|ben kann in urlaub gehen, ist genehmigt
+urlaub_eintragen,urlaub_kurz|urlaub für max eintragen 28.12. bis 30.12.
+zeiten-freigeben,ist-frei|stunden von gestern sind alle korrekt, bitte freigeben
+zeiten-freigeben,ist-frei|gib ben seine zeiten frei
+ist-nach-plan|anna war gestern genau nach plan da
+praesenz|max meldet sich da
+praesenz|ben ist jetzt hier bei uns
+durchfuehrung|die schicht gestern in gleis beispiel haben wir gemacht
+durchfuehrung|gestern keine schicht in bahnhof muster, war abgesagt
+nk-mangel,abweichung|nimm auf: in gleis beispiel ist die absperrung umgekippt
+nk-mangel,abweichung|abweichung, bahnhof muster, licht zu schwach
+nk-erledigt|maßnahme erledigt in bahnhof muster
+nk-frist|frist für die maßnahme um 10 tage verlängern
+bedarf|wir sind in bahnhof muster am montag 2 sipo zu wenig, bedarf anmelden
+fragen|die disposition soll mir sagen wer morgen den bus fährt
+fragen|frage an die lohnabteilung: wann kommt die abrechnung
+fragen|gib dem fuhrpark bescheid dass der kombi komische geräusche macht
+unterschrift|lass den kunden in bahnhof muster unterschreiben
+ln|noch fehlende leistungsnachweise einfordern
+lnbereit|leistungsnachweise dieser woche bitte schon mal vorbereiten
+bericht|bericht der woche schreiben: 3 schichten, alles ohne probleme
+ziel|unser wochenziel ist null unfälle
+unterweisung|ben die jährliche unterweisung zuteilen
+nachweis_eintragen|neuer nachweis bei anna: g25 gültig bis 30.11.2027
+uebersetzen|schick anna auf rumänisch dass sie den helm mitnehmen soll
+kundentermin|termin beim kunden in bahnhof muster vorbereiten
+lektion|fürs nächste mal merken: früher am tor sein
+massnahme|als maßnahme eintragen: jeden morgen lampen testen
+gr_fahrer|sag den fahrern sie sollen die reifen prüfen
+zeit-notiz|anna gestern 15 minuten später da, bitte notieren
+nachweispaket|mach das nachweispaket für gleis beispiel fertig

@@ -121,6 +121,7 @@ export function istAngabe(q, x, { welt = null, ordre = null } = {}) {
   if (/steht mit dir auf keiner Baustelle/u.test(haltText(x.befehl)) || neueBitteMa(s, welt)) return false;
   if (keineAdresse(x.befehl, s) || korrigiert(s, x, { welt })) return false;   // diesen Weg kennt korrektur1224.js schon
   if (x.befehl && x.befehl.buero && ganzerGeldSatz(s, { welt })) return false;   // Z2 25.12 : « der LN … braucht eine Korrektur » hing an der Frage davor
+  if (/^(?:Von wann|Ab wann|Ab welchem Tag|An welchem Tag|Welcher Tag|Für welchen Tag|Um wie viel Uhr)/iu.test(haltText(x.befehl)) && s.split(/\s+/u).length > 3 && !/\d|tag(?!\p{L}*buch)|woche|monat|morgen|heute|gestern|früh|abend|mittag|nacht|uhr|halb|viertel|bis|ab\s|ende|anfang|januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember|silvester|neujahr|weihnacht|ostern|(?:^|\s)(?:ein|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf)/iu.test(s)) return false;   // MA-3 25.12 (Z0) : « die bestellten akkus sind nie gekommen » ist kein Zeitraum für den Urlaub davor
   return !(ordre && ordre(s));
 }
 const worteVon = (s) => klein(s).split(/[^\p{L}\d]+/u).map((w) => w.replace(/^0+(?=\d)/u, "")).filter((w) => /^\d+$/u.test(w) || w.length > 3);
