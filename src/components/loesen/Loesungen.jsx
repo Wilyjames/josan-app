@@ -15,7 +15,7 @@ import { dingeRein } from "../../lib/zwilling/loesen/vertrag.js";
 import { relaisLesen, relaisSatz } from "../../lib/zwilling/loesen/relais.js";
 import { mitGemeint } from "../../lib/zwilling/loesen/meldung.js";
 import { bilanz } from "../../lib/zwilling/bilanz1225.js";
-import DatumFeld from "../DatumFeld.jsx"; import JosanWahl from "../../modules/gemeinsam/JosanWahl.jsx";
+import DatumFeld from "../DatumFeld.jsx"; import ZeitFeld from "../ZeitFeld.jsx"; import JosanWahl from "../../modules/gemeinsam/JosanWahl.jsx";
 import DossierStand from "./DossierStand.jsx"; import { dossierAn } from "./schalter.js";
 import { beweisLegen, beweisNeu, beweisWeg, einmalDruecken, erledigtAbonnieren, erledigtLegen, erledigtLesen, laeuftHier, laeuftSetzen, schluessel } from "./erledigt.js";
 import Beweis, { Schritte } from "./Beweis.jsx";
@@ -36,7 +36,7 @@ function Feld({ f, wert, setzen, wahl }) {
   const p = { className: "inp", value: wert, onChange: (e) => setzen(e.target.value) };
   return (
     <label>{tt(f.wort)}
-      {f.art === "tag" ? <DatumFeld {...p} /> : f.art === "uhrzeit" ? <input type="time" {...p} /> : f.art === "zahl" ? <input inputMode="decimal" autoComplete="off" {...p} />
+      {f.art === "tag" ? <DatumFeld {...p} /> : f.art === "uhrzeit" ? <ZeitFeld {...p} /> : f.art === "zahl" ? <input inputMode="decimal" autoComplete="off" {...p} />
         : f.art === "wahl" ? <JosanWahl {...p} className="inp" aria-label={tt(f.wort)} disabled={!wahl}><option value="">{wahl ? tt("Bitte wählen") : tt("Wird geladen …")}</option>{(wahl || []).map(([v, wort]) => <option key={v} value={v}>{wort}</option>)}</JosanWahl>
           : <textarea rows={2} {...p} />}
     </label>
