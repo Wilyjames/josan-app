@@ -856,7 +856,7 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:54"
+    "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:45"
    ]
   },
   {
@@ -4505,6 +4505,7 @@
    "grund": "onglet à rouvrir, intention de simulation (préférence d'affichage)",
    "wo": [
     "src/modules/zwillingRegler/q6/simAbsicht.js:21",
+    "src/modules/zwillingRegler/q6/simAbsicht.js:29",
     "src/modules/zwillingRegler/q6/simAbsicht.js:33"
    ]
   },
@@ -4624,6 +4625,14 @@
    "grund": "une cloche par profil ; les mêmes lignes le même jour remplacent la cloche au lieu d'en ajouter une",
    "wo": [
     "src/lib/zwilling/loesen/u-meldungen-tueren.js:61"
+   ]
+  },
+  {
+   "titel": "« Fährt täglich » an der Stelle einer Entscheidung, die schon da ist (loesen/u-wohnen-fahrt-tueren.js)",
+   "grund": "remplace : l'ancienne décision du Wohnen est reprise puis la neuve posée par la même porte de la Unterkunft ; la neuve refusée ou « Rückgängig » : l'ancienne revient",
+   "wo": [
+    "src/lib/zwilling/loesen/u-wohnen-fahrt-tueren.js:31",
+    "src/lib/zwilling/loesen/u-wohnen-fahrt-tueren.js:34"
    ]
   },
   {

@@ -13,7 +13,7 @@ import { appStand } from "../../anschluss/appStand.js"; import { appStandLesend 
 import { aktuellerLeser } from "../../anschluss/sicht.js";
 import { bueroPorten, bueroFehlerText } from "./echt.js";
 import { seitBesuch, NICHT_GEMESSEN } from "./modell.js";
-import { unternehmenEcht, fristenEcht, fristenZusammen, karteEcht, karteFiltern, ECHT_SATZ } from "./reel.js";
+import { StundenSeit } from "./StundenSeit1225.jsx"; import { laufWoche, unternehmenEcht, fristenEcht, fristenZusammen, karteEcht, karteFiltern, ECHT_SATZ } from "./reel.js";
 import { v2ZwillingGrapheAn } from "./schalter.js";   // I13 C2-ZWILLING-GRAPHE : graphe SVG + bascule Graph | Liste (clé concept:v2_zwilling_graphe_1219)
 import { GraphAnsicht, GraphListeSchalter, V2G_CSS } from "./GraphKarte.jsx";
 import { graphDaten, standardAnsicht } from "./graph.js";
@@ -56,7 +56,7 @@ export function UnternehmenEcht({ profil = "", stand = undefined, jetzt = undefi
   const tag = heute || heuteBerlin();
   const s = useLaufRuhig(useStand(stand), tag), spaeter = probenSpaeterAn();
   const u = useMemo(() => unternehmenEcht(s, { jetzt: jetzt === undefined ? jetztMinute() : jetzt, heute: tag, leser: L, spaeter }), [s, jetzt, tag, L, spaeter]);
-  const punkte = useEinzelpunkte(u);
+  const punkte = useEinzelpunkte(u), jetztM = useMemo(() => (jetzt === undefined ? jetztMinute() : jetzt), [s, jetzt]);   // eslint-disable-line react-hooks/exhaustive-deps -- l'heure de CETTE lecture
   const P = useMemo(() => porten || bueroPorten(rpcLesen), [porten]);
   const [antwort, setAntwort] = useState(null);
   const darf = !!(u.gelesen && !u.verweigert);
@@ -96,6 +96,7 @@ export function UnternehmenEcht({ profil = "", stand = undefined, jetzt = undefi
             {fristenZusammen(fr.abgelaufen).map((f) => <div key={f.id} className="v2z-zeile" data-frist-ab={f.id}><span>{f.titel}{f.zahl > 1 ? ` · ${f.zahl} ×` : ""}</span><span className="v2e-leise">{tt(f.zahl > 1 ? "abgelaufen seit" : "abgelaufen")} {tt(tagKurz(f.frist))}</span></div>)}
           </>}
       </div>
+      <StundenSeit lauf={laufWoche(s, tag)} jetzt={jetztM} profil={profil} />
       <div className="v2e-karte" data-anker="v2.modi.seit">
         <h3>{tt("Seit deinem letzten Besuch")}</h3>
         {!vorher.ok ? <p className="v2e-leise" data-seit="kein-speicher">{tt("Dieser Browser speichert nichts: kein Vergleich mit deinem letzten Besuch möglich.")}</p>

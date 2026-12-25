@@ -57,9 +57,9 @@ export function KonzeptInverse({ stand: standVon = undefined, heute: heuteVon = 
   }); };
   const stratRechnen = (h = horizont) => { setLaeuft("strat"); spaeter(() => { setStrat(strategie(lies(), { heute: heute(), horizontTage: h, rolle: rolle() })); setLaeuft(""); }); };
   return (
-    <section className="pki" data-planspiel-inverse-1221="" aria-label="Vom Ziel her rechnen">
+    <section className="pki" data-planspiel-inverse-1221="" aria-label="Vom Ziel zum Plan">
       <style>{CSS}</style>
-      <h2>Vom Ziel her rechnen · Widerstandskraft</h2>
+      <h2>Vom Ziel zum Plan · Widerstandskraft</h2>
       <p>Nicht „was passiert, wenn ich das tue?“, sondern „was muss ich tun, damit das Ziel hält?“. Gerechnet wird mit einer Kopie der gelesenen Woche.</p>
       <p className="pki-band" data-band="">{BAND}</p>
       {planAn() ? <Suspense fallback={<p role="status">wird geladen …</p>}><Zwilling zurStadt={zurStadt} /></Suspense> : null}

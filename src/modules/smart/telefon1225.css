@@ -16,7 +16,7 @@
 .lgn:not(#_):not(#_) .lgn-block[data-anker="lage.liegt"] .zn-zeile-text small b{font-weight:var(--jo-ruhig)}
 .lgn:not(#_):not(#_) .lgn-block[data-anker="lage.liegt"] .zn-zeile>.loes:is(:not(.fertig):not(:has(form,.loes-feld,.loes-w))){grid-column:2;max-width:none;margin:0;justify-items:stretch}
 .lgn:not(#_):not(#_) .lgn-block[data-anker="lage.liegt"] .zn-zeile>.loes .loes-haupt{width:100%}
-.lgn:not(#_):not(#_) .lgn-block[data-anker="lage.liegt"] .zn-zeile :is(.zn-knopf,.loes-ja){width:100%;max-width:9.5rem;min-height:var(--jo-knopf);padding:.25rem .75rem;border:1px solid var(--jo-kontur);border-radius:var(--jo-r);background:none;box-shadow:none;color:var(--jo-tinte);font-size:var(--jo-14);font-weight:var(--jo-fest);white-space:normal}
+.lgn:not(#_):not(#_) .lgn-block[data-anker="lage.liegt"] .zn-zeile :is(.zn-knopf,.loes-ja):not(:where(.zn-blatt *)){width:100%;max-width:9.5rem;min-height:var(--jo-knopf);padding:.25rem .75rem;border:1px solid var(--jo-kontur);border-radius:var(--jo-r);background:none;box-shadow:none;color:var(--jo-tinte);font-size:var(--jo-14);font-weight:var(--jo-fest);white-space:normal}
 .lgn:not(#_):not(#_) .lgn-block[data-anker="lage.liegt"] .zn-zeile>.zn-knopf{justify-self:stretch}
 .lgn:not(#_):not(#_) .lgn-block[data-anker="lage.liegt"] [data-geste="zn-alle-zeilen"]{width:100%;min-height:3rem;margin:0;border:0;border-top:1px solid var(--jo-linie);border-radius:0;background:none;color:var(--jo-gold);font-size:var(--jo-14);font-weight:var(--jo-fest)}
 /* ---------- die vier Zahlen : ruhige Karten, Rot trägt nur die Zahl ---------- */
@@ -29,5 +29,5 @@
 @media screen and (max-width:40rem){@container zn (max-width:20em){
 .lgn:not(#_) .lgn-block[data-anker="lage.liegt"] .zn-zeile:not(#_){grid-template-columns:minmax(0,1fr);gap:.5rem 0}
 .lgn:not(#_) .lgn-block[data-anker="lage.liegt"] .zn-zeile>.loes:not(#_):not(#_){grid-column:1}
-.lgn:not(#_) .lgn-block[data-anker="lage.liegt"] .zn-zeile :is(.zn-knopf,.loes-ja):not(#_):not(#_){max-width:none}
+.lgn:not(#_) .lgn-block[data-anker="lage.liegt"] .zn-zeile :is(.zn-knopf,.loes-ja):not(:where(.zn-blatt *)):not(#_):not(#_){max-width:none}
 }}
