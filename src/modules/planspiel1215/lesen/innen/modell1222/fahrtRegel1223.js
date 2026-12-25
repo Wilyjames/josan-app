@@ -31,6 +31,9 @@ export function fahrtRegel({ fahrgemeinschaften = null, fahrten = null, autos = 
   const imPlan = new Set(liste(plan).filter(istObj).map((s) => `${txt(s.ma)}|${isoTag(s.datum)}|${ort(s.baustelle)}`));
   const je = new Map(), fg = liste(fahrgemeinschaften).filter((x) => istObj(x) && FG_ZAEHLT.includes(txt(x.status)));
   for (const f of [...fg, ...ohneDoppel(fahrten, fahrgemeinschaften).filter(istObj)]) for (const m of leuteDerFahrt(f)) { const k = `${m}|${isoTag(f.datum)}`; if (!je.has(k)) je.set(k, []); je.get(k).push(f); }
+  // 25.12.2026 (ZWILLING-SMART-2, vu au banc) : « Mitfahren » écrit le passager sur la fiche à la main seulement. Elle est le même trajet que la Fahrgemeinschaft, mais celui qui n'est monté que là roule aussi : sinon « Fahrt fehlt noch » à côté de « Fahrt eingetragen ».
+  const kFahrt = (f) => `${isoTag(f.datum)}|${ort(f.baustelle)}|${fahrerIn(f).toLowerCase()}`, zwilling = new Map(fg.filter((f) => fahrerIn(f)).map((f) => [kFahrt(f), f]));
+  for (const h of liste(fahrten).filter((x) => istObj(x) && fahrerIn(x))) { const f = zwilling.get(kFahrt(h)); if (!f) continue; const schon = leuteDerFahrt(f); for (const m of leuteDerFahrt(h)) if (!schon.includes(m)) { const k = `${m}|${isoTag(f.datum)}`; if (!(je.get(k) || []).includes(f)) je.set(k, [...(je.get(k) || []), f]); } }
   const auto = new Set(liste(autos).filter(istObj).map((a) => `${txt(a.ma)}|${isoTag(a.datum)}`));
   const gilt = (ma, tag, vorbei) => (je.get(`${ma}|${tag}`) || []).filter((f) => vorbei || txt(f.status) !== "Beendet");
   const passt = (f, wo, ma, tag) => {

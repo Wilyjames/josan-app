@@ -109,7 +109,7 @@
      "an": [
       "dispo:fuhrpark"
      ],
-     "fundstelle": "src/modules/fuhrpark/repository.js:2182"
+     "fundstelle": "src/modules/fuhrpark/repository.js:2183"
     }
    ],
    "fundstellen": [
@@ -117,7 +117,7 @@
     "src/modules/fuhrpark/repository.js:1024",
     "src/modules/fuhrpark/repository.js:72",
     "src/modules/fuhrpark/repository.js:57",
-    "src/modules/fuhrpark/repository.js:2182"
+    "src/modules/fuhrpark/repository.js:2183"
    ]
   },
   {
@@ -223,7 +223,7 @@
      "an": [
       "ma"
      ],
-     "fundstelle": "src/modules/fuhrpark/repository.js:2203-2209 (appel src/modules/fuhrpark/repository.js:178, clé fuhrpark:glocke_gegenteil_zurueck_1121)"
+     "fundstelle": "src/modules/fuhrpark/repository.js:2204-2210 (appel src/modules/fuhrpark/repository.js:178, clé fuhrpark:glocke_gegenteil_zurueck_1121)"
     }
    ],
    "fundstellen": [
@@ -234,7 +234,7 @@
     "src/modules/fuhrpark/repository.js:192",
     "src/modules/fuhrpark/repository.js:1714",
     "src/modules/fuhrpark/repository.js:1720",
-    "src/modules/fuhrpark/repository.js:2209"
+    "src/modules/fuhrpark/repository.js:2210"
    ],
    "zweifel": "Aussi appelé par fuhrpark.anfrageZuordnen (anfrageZuordnen.js:11) et par la Zuordnung qui suit un protocole (protokollZuordnungFolgen src/modules/fuhrpark/repository.js:1904)."
   },
@@ -299,7 +299,7 @@
      "an": [
       "ma"
      ],
-     "fundstelle": "src/modules/fuhrpark/repository.js:2203-2209 (appel src/modules/fuhrpark/repository.js:178, clé fuhrpark:glocke_gegenteil_zurueck_1121)"
+     "fundstelle": "src/modules/fuhrpark/repository.js:2204-2210 (appel src/modules/fuhrpark/repository.js:178, clé fuhrpark:glocke_gegenteil_zurueck_1121)"
     }
    ],
    "fundstellen": [
@@ -309,7 +309,7 @@
     "src/modules/fuhrpark/repository.js:192",
     "src/modules/fuhrpark/repository.js:1714",
     "src/modules/fuhrpark/repository.js:1720",
-    "src/modules/fuhrpark/repository.js:2209"
+    "src/modules/fuhrpark/repository.js:2210"
    ],
    "zweifel": "Autres écrans : FahrzeugBedarf.jsx:75 (« Fahrzeugbedarf aus dem Wochenplan ») et FuhrparkZwilling.jsx:32 (zwillingRegler)."
   },
@@ -682,12 +682,12 @@
     {
      "art": "rpc",
      "ziel": "befaehigung_fuehrerschein_setzen",
-     "fundstelle": "src/modules/fuhrpark/repository.js:2057"
+     "fundstelle": "src/modules/fuhrpark/repository.js:2058"
     },
     {
      "art": "kv",
      "ziel": "state:verwaltung (hors serveur réel)",
-     "fundstelle": "src/modules/fuhrpark/repository.js:2064"
+     "fundstelle": "src/modules/fuhrpark/repository.js:2065"
     },
     {
      "art": "kv",
@@ -721,8 +721,8 @@
    "fundstellen": [
     "src/modules/fuhrpark/repository.js:1133",
     "src/modules/fuhrpark/repository.js:72",
-    "src/modules/fuhrpark/repository.js:2057",
-    "src/modules/fuhrpark/repository.js:2064"
+    "src/modules/fuhrpark/repository.js:2058",
+    "src/modules/fuhrpark/repository.js:2065"
    ]
   },
   {
@@ -907,14 +907,14 @@
      "an": [
       "dispo:fuhrpark"
      ],
-     "fundstelle": "src/modules/fuhrpark/repository.js:2182 (clé fuhrpark:anfrage_glocke_weg_1121)"
+     "fundstelle": "src/modules/fuhrpark/repository.js:2183 (clé fuhrpark:anfrage_glocke_weg_1121)"
     }
    ],
    "fundstellen": [
     "src/modules/fuhrpark/repository.js:1280",
     "src/modules/fuhrpark/repository.js:72",
     "src/modules/fuhrpark/repository.js:57",
-    "src/modules/fuhrpark/repository.js:2182"
+    "src/modules/fuhrpark/repository.js:2183"
    ]
   },
   {
@@ -1116,7 +1116,7 @@
     {
      "art": "kv",
      "ziel": "state:fuhrpark.ereignisse (si la RPC n'a pas écrit)",
-     "fundstelle": "src/modules/fuhrpark/repository.js:2122"
+     "fundstelle": "src/modules/fuhrpark/repository.js:2123"
     }
    ],
    "ecran": {
@@ -1137,7 +1137,7 @@
      "art": "verlauf",
      "typ": "logEreignis (spure src/modules/fuhrpark/repository.js:69-74)",
      "an": [],
-     "fundstelle": "src/modules/fuhrpark/repository.js:2123 → src/modules/fuhrpark/repository.js:72"
+     "fundstelle": "src/modules/fuhrpark/repository.js:2124 → src/modules/fuhrpark/repository.js:72"
     },
     {
      "art": "glocke",
@@ -1145,12 +1145,12 @@
      "an": [
       "dispo:fuhrpark"
      ],
-     "fundstelle": "src/modules/fuhrpark/repository.js:2128 → src/modules/fuhrpark/repository.js:57"
+     "fundstelle": "src/modules/fuhrpark/repository.js:2129 → src/modules/fuhrpark/repository.js:57"
     }
    ],
    "fundstellen": [
     "src/modules/fuhrpark/schadenMelden.js:83",
-    "src/modules/fuhrpark/repository.js:2122",
+    "src/modules/fuhrpark/repository.js:2123",
     "src/modules/fuhrpark/repository.js:72",
     "src/modules/fuhrpark/repository.js:57"
    ],
@@ -1511,7 +1511,7 @@
      "an": [
       "ma"
      ],
-     "fundstelle": "src/modules/fuhrpark/repository.js:2203-2209 (appel src/modules/fuhrpark/repository.js:178, clé fuhrpark:glocke_gegenteil_zurueck_1121)"
+     "fundstelle": "src/modules/fuhrpark/repository.js:2204-2210 (appel src/modules/fuhrpark/repository.js:178, clé fuhrpark:glocke_gegenteil_zurueck_1121)"
     },
     {
      "art": "glocke",
@@ -1529,7 +1529,7 @@
     "src/modules/fuhrpark/repository.js:57",
     "src/modules/fuhrpark/repository.js:180",
     "src/modules/fuhrpark/repository.js:192",
-    "src/modules/fuhrpark/repository.js:2182"
+    "src/modules/fuhrpark/repository.js:2183"
    ]
   },
   {
@@ -1605,7 +1605,7 @@
       "dispo:chefin",
       "ma (Fahrer par protocole)"
      ],
-     "fundstelle": "src/modules/fuhrpark/components/FuhrparkWaechter.jsx:94 (FUHRPARK_GLOCKE_BUERO src/modules/fuhrpark/logic.js:1675, fuhrparkGlockeEmpfaenger logic.js:1690)"
+     "fundstelle": "src/modules/fuhrpark/components/FuhrparkWaechter.jsx:94 (FUHRPARK_GLOCKE_BUERO src/modules/fuhrpark/logic.js:1681, fuhrparkGlockeEmpfaenger logic.js:1690)"
     },
     {
      "art": "raeumen",
@@ -1701,12 +1701,12 @@
   {
    "id": "fuhrpark.demoSaeen",
    "titel_de": "Demo-Fuhrpark anlegen",
-   "definition": "src/modules/fuhrpark/repository.js:1943",
+   "definition": "src/modules/fuhrpark/repository.js:1944",
    "schreibt": [
     {
      "art": "kv",
      "ziel": "state:fuhrpark",
-     "fundstelle": "src/modules/fuhrpark/repository.js:2016"
+     "fundstelle": "src/modules/fuhrpark/repository.js:2017"
     }
    ],
    "ecran": {
@@ -1721,7 +1721,7 @@
    "peutAussi": [],
    "signale": [],
    "fundstellen": [
-    "src/modules/fuhrpark/repository.js:2016"
+    "src/modules/fuhrpark/repository.js:2017"
    ]
   },
   {
@@ -1774,7 +1774,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:261",
+    "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:262",
     "komponente": "FahrgemeinschaftBereich",
     "knopf_de": "Anlegen"
    },
@@ -1827,7 +1827,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:214",
+    "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:215",
     "komponente": "FahrgemeinschaftBereich",
     "knopf_de": "Speichern"
    },
@@ -1892,7 +1892,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:477",
+    "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:479",
     "komponente": "FahrgemeinschaftBereich",
     "knopf_de": "🗑 → In den Papierkorb legen"
    },
@@ -1952,7 +1952,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:426",
+    "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:427",
     "komponente": "FahrgemeinschaftBereich",
     "knopf_de": "Einsteigen"
    },
@@ -2003,7 +2003,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:441",
+    "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:443",
     "komponente": "FahrgemeinschaftBereich",
     "knopf_de": "↩ <Name des Mitfahrers>"
    },
@@ -2056,7 +2056,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:113",
+    "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:114",
     "komponente": "FahrgemeinschaftBereich",
     "knopf_de": "↩ Wiederherstellen"
    },
@@ -2245,11 +2245,11 @@
     {
      "art": "geste",
      "ziel": "fahrgemeinschaft.melden (adresse_pruefen, still)",
-     "fundstelle": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:153"
+     "fundstelle": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:154"
     }
    ],
    "ecran": {
-    "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:163",
+    "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:164",
     "komponente": "FgVorschlaege (analysieren l.126)",
     "knopf_de": "🔄 Analyse aktualisieren"
    },
@@ -2289,14 +2289,14 @@
      "an": [
       "dispo:verwaltung"
      ],
-     "fundstelle": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:156-160"
+     "fundstelle": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:157-161"
     }
    ],
    "fundstellen": [
     "src/modules/fahrgemeinschaft/repository.js:727",
     "src/modules/fahrgemeinschaft/repository.js:728",
     "src/modules/fahrgemeinschaft/repository.js:597",
-    "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:156"
+    "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:157"
    ],
    "zweifel": "Si le mois est clos, speichern rend [] sans écrire (src/modules/fahrgemeinschaft/repository.js:718). Le pilote automatique appelle la même fonction (autopilotRessourcen.fgAnalyseAutomatisch)."
   },
@@ -2312,7 +2312,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:176",
+    "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:177",
     "komponente": "FgVorschlaege (cascade de bestaetigen src/modules/fahrgemeinschaft/repository.js:837 / ablehnen src/modules/fahrgemeinschaft/repository.js:861 / rejeuErledigt src/modules/fahrgemeinschaft/repository.js:1668)",
     "knopf_de": null
    },
@@ -2358,7 +2358,7 @@
     {
      "art": "befehl",
      "ziel": "fahrgemeinschaftBestaetigen (src/lib/befehle.metier.js:99-113)",
-     "fundstelle": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:176"
+     "fundstelle": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:177"
     },
     {
      "art": "kv",
@@ -2372,7 +2372,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:176",
+    "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:177",
     "komponente": "FgVorschlaege",
     "knopf_de": "✓ Bestätigen"
    },
@@ -2420,7 +2420,7 @@
     }
    ],
    "fundstellen": [
-    "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:176",
+    "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:177",
     "src/modules/fahrgemeinschaft/repository.js:831",
     "src/modules/fahrgemeinschaft/repository.js:832",
     "src/modules/fahrgemeinschaft/repository.js:1668",
@@ -2437,7 +2437,7 @@
     {
      "art": "befehl",
      "ziel": "fahrgemeinschaftAblehnen (src/lib/befehle.metier.js:362-377)",
-     "fundstelle": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:191"
+     "fundstelle": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:192"
     },
     {
      "art": "kv",
@@ -2451,7 +2451,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:191",
+    "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:192",
     "komponente": "FgVorschlaege",
     "knopf_de": "✗ Ablehnen (mit Grund)"
    },
@@ -2487,7 +2487,7 @@
     }
    ],
    "fundstellen": [
-    "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:191",
+    "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:192",
     "src/modules/fahrgemeinschaft/repository.js:858",
     "src/modules/fahrgemeinschaft/repository.js:859",
     "src/modules/fahrgemeinschaft/repository.js:1668",
@@ -2507,7 +2507,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:593",
+    "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:594",
     "komponente": "FgVorschlaege",
     "knopf_de": "✏ ändern"
    },
@@ -2559,7 +2559,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:497",
+    "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:498",
     "komponente": "FgVorschlaege",
     "knopf_de": "↩ Bestätigung zurücknehmen"
    },
@@ -2613,7 +2613,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:505",
+    "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:506",
     "komponente": "FgVorschlaege",
     "knopf_de": "↩ Ablehnung aufheben (mit Grund)"
    },
@@ -2676,7 +2676,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:534",
+    "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:535",
     "komponente": "FgVorschlaege",
     "knopf_de": "🔁 Fahrer wechseln"
    },
@@ -2889,7 +2889,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:612",
+    "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:613",
     "komponente": "FgVorschlaege",
     "knopf_de": "⚠ Problem melden / ⏹ beenden (l.640) / ↺ wieder aktivieren (l.511)"
    },
@@ -2943,7 +2943,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:575",
+    "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:576",
     "komponente": "FgVorschlaege",
     "knopf_de": "✓ durchgeführt / ↩ Durchführung zurücknehmen (l.484)"
    },
@@ -3220,7 +3220,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:65",
+    "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:66",
     "komponente": "FgVorschlaege (useEffect l.60-70)",
     "knopf_de": null
    },
@@ -3230,7 +3230,7 @@
     "fahrgemeinschaft.fahrerWechseln / statusSetzen (cloches « prüfen »)"
    ],
    "profil": "system",
-   "recht": "still src/modules/fahrgemeinschaft/repository.js:1496 (sauté sans trace sans le droit) ; lancé seulement si darfSchreiben('fahrgemeinschaft') src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:64 ; torWache src/modules/fahrgemeinschaft/repository.js:1497",
+   "recht": "still src/modules/fahrgemeinschaft/repository.js:1496 (sauté sans trace sans le droit) ; lancé seulement si darfSchreiben('fahrgemeinschaft') src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:65 ; torWache src/modules/fahrgemeinschaft/repository.js:1497",
    "peutAussi": [],
    "signale": [
     {
@@ -3327,7 +3327,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:613",
+    "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:614",
     "komponente": "FgVorschlaege",
     "knopf_de": "⚠ Problem melden"
    },
@@ -3522,7 +3522,7 @@
    "definition": "src/modules/fahrgemeinschaft/components/FgNichtOptimiert.jsx:17",
    "schreibt": [],
    "ecran": {
-    "datei": "src/modules/fahrgemeinschaft/components/FgNichtOptimiert.jsx:20",
+    "datei": "src/modules/fahrgemeinschaft/components/FgNichtOptimiert.jsx:21",
     "komponente": "FgNichtOptimiert (monté FahrgemeinschaftBereich.jsx:323)",
     "knopf_de": null
    },
@@ -3538,11 +3538,11 @@
      "an": [
       "dispo:kraftstoff"
      ],
-     "fundstelle": "src/modules/fahrgemeinschaft/components/FgNichtOptimiert.jsx:20-25"
+     "fundstelle": "src/modules/fahrgemeinschaft/components/FgNichtOptimiert.jsx:21-26"
     }
    ],
    "fundstellen": [
-    "src/modules/fahrgemeinschaft/components/FgNichtOptimiert.jsx:20"
+    "src/modules/fahrgemeinschaft/components/FgNichtOptimiert.jsx:21"
    ],
    "zweifel": "N'écrit que la cloche (aucune clé métier)."
   },
@@ -3589,7 +3589,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:234",
+    "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:235",
     "komponente": "RessourcenAutopilot (dans FgVorschlaege)",
     "knopf_de": null
    },
@@ -3614,7 +3614,7 @@
     "src/modules/fahrgemeinschaft/repository.js:727",
     "src/modules/fahrgemeinschaft/repository.js:728",
     "src/modules/fahrgemeinschaft/repository.js:597",
-    "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:156"
+    "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:157"
    ],
    "zweifel": "Un seul geste planifié (planer.js:54-60 : fg_analyse pour demain, ≥ 2 MA, sans analyse déjà présente). Au plus 25 gestes par passage (ausfuehren.js:16)."
   }
@@ -4210,7 +4210,7 @@
   },
   {
    "fundstellen": [
-    "src/modules/fuhrpark/reglerSeuils.js:61"
+    "src/modules/fuhrpark/reglerSeuils.js:62"
    ],
    "raison": "RPC de LECTURE netz_signal_regler_waechter_tage (seuils des gardiens, seuilsLaden reglerSeuils.js:55-63)"
   },
@@ -4252,7 +4252,7 @@
   },
   {
    "fundstellen": [
-    "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:578"
+    "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:579"
    ],
    "raison": "Set.delete local : verrou « un clic à la fois » (durchVerrou) libéré après durchgefuehrtSetzen"
   },

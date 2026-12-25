@@ -947,22 +947,32 @@
    ]
   },
   "src/modules/ln/rueckweg1224.js": {
-   "lignes": 151,
+   "lignes": 168,
    "tranches": [
     [
      1,
      151,
      "Neuf, lu en entier le 24.12.2026 : le retour de chaque ordre du domaine ln ; une porte ne défait que ce qui a été écrit, sinon elle refuse ; motif obligatoire, Verlauf gardé ; mêmes files et mêmes droits que l'aller."
+    ],
+    [
+     152,
+     168,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : ablehnungZuruecknehmen : ne reprend que NOTRE refus (rec.pruefTs === am, état encore « abgelehnt », état d'avant connu et différent) ; remet st, motif, note, compteur, pruefTs d'avant ; écrit la copie serveur si dualSchreiben, journal ln_ablehnung_zurueckgenommen avec motif obligatoire, enlève les cloches du refus sauf ln-eingereicht, ferme l'entrée du refus, cloche au collaborateur dans sa langue (un envoi raté est seulement noté en console)"
     ]
    ]
   },
   "src/modules/ln/zwillingLn1225.js": {
-   "lignes": 8,
+   "lignes": 15,
    "tranches": [
     [
      1,
      8,
      "Neuf, lu en entier le 25.12 : les jours sans LN comme choses du Zwilling (ln:<Montag>:<Kasten>-<Tag>) ; pur."
+    ],
+    [
+     9,
+     15,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : lnDanach : la phrase d'avant le « Ja » ; refus : le jour reste sans Nachweis valable ; acceptation : compte les autres jours du même Kasten qui en attendent encore un ; un Nachweis sur plusieurs jours rend une phrase vide plutôt qu'un compte faux"
     ]
    ]
   },
@@ -973,6 +983,26 @@
      1,
      18,
      "Neuf, lu en entier le 2026-12-25 : « Nachweis ansehen » dans la ville : l'aperçu du LN-Management (DateiVorschau), une feuille après l'autre ; rien d'ouvrable : la phrase le dit ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/ln/components/LnHinweise.jsx": {
+   "lignes": 19,
+   "tranches": [
+    [
+     1,
+     19,
+     "Neuf, lu en entier le 2026-12-25 : bandeau des autres semaines (nombre, six semaines au plus, chacune une fois) et LnPruefPanel, posés sous le contenu ; hinweiseOben : en haut seulement pour « pruefen » et « fehlend », ou sans la structure ; aucune lecture, aucune écriture"
+    ]
+   ]
+  },
+  "src/modules/ln/useLnDokumente1225.js": {
+   "lignes": 24,
+   "tranches": [
+    [
+     1,
+     24,
+     "Neuf, lu en entier le 2026-12-25 : lecture seule des têtes de documents (dokumenteListeAbfrage, même clé de cache) pour que menu, cockpits et Aufgaben ne comptent plus manquant un Nachweis rempli dans l'app ; seulement pour les profils dont le menu LN lit déjà ces têtes ; null quand non lu ou en erreur : la liste compte alors comme sans elles"
     ]
    ]
   }
@@ -1933,7 +1963,7 @@
    "declencheur": "clic",
    "suivants": [],
    "profil": "lnb",
-   "droit": "src/modules/ln/components/NachtraegeAbrechenbar.jsx:27 darfSchreiben('ln') ; porte src/modules/projekte/repository.js:849 torWache('ln') → src/lib/roles.js:1159 (ln : master, chefin, lnb)",
+   "droit": "src/modules/ln/components/NachtraegeAbrechenbar.jsx:27 darfSchreiben('ln') ; porte src/modules/projekte/repository.js:851 torWache('ln') → src/lib/roles.js:1159 (ln : master, chefin, lnb)",
    "peutAussi": [
     "master",
     "chefin"
@@ -1947,7 +1977,7 @@
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/projekte/repository.js:847",
+     "ou": "src/modules/projekte/repository.js:849",
      "quoi": "trace de nachtragStatus (abgerechnet)",
      "devrait": false
     }
@@ -1956,7 +1986,7 @@
    "ereignis": {
     "art": "signal",
     "was": "Nachtrag passé genehmigt (cloche nachtrag_abrechenbar)",
-    "erkannt": "src/modules/projekte/repository.js:748 (cloche nachtrag_abrechenbar à dispo:lnb) ; câble Zwilling R11 src/lib/zwilling/drahtVorschlaege.js:175",
+    "erkannt": "src/modules/projekte/repository.js:750 (cloche nachtrag_abrechenbar à dispo:lnb) ; câble Zwilling R11 src/lib/zwilling/drahtVorschlaege.js:175",
     "brancher": ""
    },
    "signal_aus": "Verlauf du statut abgerechnet (nachtragStatus, projekte/repository.js:842) ; aucune cloche vers le Projektmanager",
@@ -1977,7 +2007,7 @@
    "stufen": {
     "1": {
      "tut": "la cloche nachtrag_abrechenbar mène lnb à la liste",
-     "pfad": "src/modules/projekte/repository.js:748"
+     "pfad": "src/modules/projekte/repository.js:750"
     },
     "ref": "ln",
     "regler": "selbststaendigkeit_bereich « leistung » (domaine), non appliqué"
@@ -2441,28 +2471,32 @@
   {
    "id": "ln.tech.rueckweg1224",
    "appels": [
-    "src/modules/ln/rueckweg1224.js:27",
-    "src/modules/ln/rueckweg1224.js:36",
-    "src/modules/ln/rueckweg1224.js:37",
-    "src/modules/ln/rueckweg1224.js:46",
-    "src/modules/ln/rueckweg1224.js:47",
-    "src/modules/ln/rueckweg1224.js:61",
-    "src/modules/ln/rueckweg1224.js:62",
-    "src/modules/ln/rueckweg1224.js:71",
-    "src/modules/ln/rueckweg1224.js:72",
-    "src/modules/ln/rueckweg1224.js:89",
-    "src/modules/ln/rueckweg1224.js:90",
-    "src/modules/ln/rueckweg1224.js:100",
-    "src/modules/ln/rueckweg1224.js:101",
-    "src/modules/ln/rueckweg1224.js:102",
-    "src/modules/ln/rueckweg1224.js:116",
-    "src/modules/ln/rueckweg1224.js:117",
-    "src/modules/ln/rueckweg1224.js:118",
-    "src/modules/ln/rueckweg1224.js:129",
-    "src/modules/ln/rueckweg1224.js:130",
+    "src/modules/ln/rueckweg1224.js:30",
+    "src/modules/ln/rueckweg1224.js:39",
+    "src/modules/ln/rueckweg1224.js:40",
+    "src/modules/ln/rueckweg1224.js:49",
+    "src/modules/ln/rueckweg1224.js:50",
+    "src/modules/ln/rueckweg1224.js:64",
+    "src/modules/ln/rueckweg1224.js:65",
+    "src/modules/ln/rueckweg1224.js:74",
+    "src/modules/ln/rueckweg1224.js:75",
+    "src/modules/ln/rueckweg1224.js:92",
+    "src/modules/ln/rueckweg1224.js:93",
+    "src/modules/ln/rueckweg1224.js:103",
+    "src/modules/ln/rueckweg1224.js:104",
+    "src/modules/ln/rueckweg1224.js:105",
+    "src/modules/ln/rueckweg1224.js:119",
+    "src/modules/ln/rueckweg1224.js:120",
+    "src/modules/ln/rueckweg1224.js:121",
     "src/modules/ln/rueckweg1224.js:131",
-    "src/modules/ln/rueckweg1224.js:144",
-    "src/modules/ln/rueckweg1224.js:145"
+    "src/modules/ln/rueckweg1224.js:132",
+    "src/modules/ln/rueckweg1224.js:133",
+    "src/modules/ln/rueckweg1224.js:135",
+    "src/modules/ln/rueckweg1224.js:146",
+    "src/modules/ln/rueckweg1224.js:147",
+    "src/modules/ln/rueckweg1224.js:148",
+    "src/modules/ln/rueckweg1224.js:161",
+    "src/modules/ln/rueckweg1224.js:162"
    ],
    "raison": "Rückgängig d'un ordre déjà joué dans le domaine ln (Klärung posée ou close, priorité et semaine du Postfach, LN demandé ou « erledigt », phase du dossier, Zeitraum de la Box, Erlös d'une Schicht) : chaque porte ne défait que ce que l'ordre a écrit, refuse si quelqu'un a répondu ou réécrit entre-temps, exige un motif et garde le Verlauf. Lu en entier le 24.12.2026 ; ce sont les retours de gestes déjà inscrits, pas des gestes neufs."
   }
@@ -2809,7 +2843,7 @@
    },
    "endSignal": {
     "was": "Nachtrag abgerechnet + cloche",
-    "beleg": "src/modules/projekte/repository.js:748",
+    "beleg": "src/modules/projekte/repository.js:750",
     "soll": "inchangé"
    }
   },

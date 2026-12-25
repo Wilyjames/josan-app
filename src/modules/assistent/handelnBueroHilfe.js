@@ -43,7 +43,7 @@ const FESTTAG = /\b(?:silvester|heiligabend|neujahr)(?![\p{L}-])(?!\s*(?:nacht|a
 /** « vom 11. bis 15. Januar » → « vom 11.01. bis 15.01. » : les lecteurs ne connaissent que des chiffres. Le texte après « : » reste tel qu'il est dit. */
 export function datumZahlen(satz) {
   const s = txt(satz), i = s.search(/:\s/u), kopf = i > 0 ? s.slice(0, i) : s, rest = i > 0 ? s.slice(i) : "";
-  const zahl = kopf.replace(FESTTAG, (w) => (/^s/iu.test(w) ? "31.12." : /^h/iu.test(w) ? "24.12." : "01.01.")).replace(MIT_MONAT, (_, t, m, j) => `${t.padStart(2, "0")}.${String(MONATE.findIndex((x) => new RegExp(`^(?:${x})$`, "iu").test(m)) + 1).padStart(2, "0")}.${j || ""}`);
+  const zahl = kopf.replace(/\b(bis\s+(?:zum\s+)?)(?:ende\s+(?:der|dieser)\s+woche|wochenende)(?![\p{L}])/giu, "$1Sonntag").replace(FESTTAG, (w) => (/^s/iu.test(w) ? "31.12." : /^h/iu.test(w) ? "24.12." : "01.01.")).replace(MIT_MONAT, (_, t, m, j) => `${t.padStart(2, "0")}.${String(MONATE.findIndex((x) => new RegExp(`^(?:${x})$`, "iu").test(m)) + 1).padStart(2, "0")}.${j || ""}`);
   return zahl.replace(/(^|[^\d.])(\d{1,2})\.(\s*(?:bis(?:\s+zum)?|und|-|–)\s*\d{1,2}\.(\d{1,2})\.(\d{4})?)/giu, (_, v, t, r, m, j) => `${v}${t.padStart(2, "0")}.${m.padStart(2, "0")}.${j || ""}${r}`) + rest;
 }
 /** Z0 24.12 — « Weise die Aufgabe „Adresse erfassen“ der Verwaltung zu » : le titre entre guillemets vaut le texte après « : ». Une phrase qui a déjà son « : » reste telle quelle. */
@@ -82,7 +82,7 @@ export function orteImSatz(satz, welt) {
 }
 /** Une seule Baustelle, ou null. */
 export const ortGenannt = (satz, welt) => orteImSatz(satz, welt)[0] || null;
-export const KEIN_NAME = /^(?:kw|woche|diese\w*|letzte\w*|heute|gestern|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember|mitarbeiter\w*|person\w*|leuten?|team|kolleg\w*|baustellen?|alle\w*|fahrer\w*|ist|zeiten|kunden?)$/iu;
+export const KEIN_NAME = /^(?:kombi|bus|(?:klein|kasten)wagen|transporter|kw|woche|diese\w*|letzte\w*|heute|gestern|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember|mitarbeiter\w*|person\w*|leuten?|team|kolleg\w*|baustellen?|alle\w*|fahrer\w*|ist|zeiten|kunden?)$/iu;
 /** Un nom dit après « von / bei / für » que l'app ne connaît pas. Sans ce mot, la demande partait à tout le monde. */
 export function unbekannt(satz, welt) {
   const orte = orteImSatz(satz, welt).map(klein); const teil = orteIm(welt).map(erstesWort).filter((w) => w.length >= 4); const leute = maVon(welt).flatMap((m) => klein(m && m.name).split(/[\s-]+/u));

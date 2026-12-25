@@ -80,7 +80,11 @@ describe("③ les hôtes contre h90", () => {
   //  · css:v2_reiter_ohne_emoji_1222 (95832b2c3b4) dans App.jsx, par sa propre liste fermée (ohneReiterEmoji lève sur un inconnu).
   //  · ma:profil_ohne_akte_1223 (23.12., registre) dans ProfilMaquette.jsx : l'import et la garde devant « Profil nicht gefunden. ».
   const FREMD = {
-    "src/modules/ma-profil/ProfilMaquette.jsx": [
+    "src/modules/ma-profil/ProfilMaquette.jsx": [   // MA-TELEFON 25.12 (5799bb5b081) : « Meine Angaben » wieder sichtbar
+      ["import MeineAngaben from \"./MeineAngaben.jsx\"; ", "", 1],
+      [", unterschriften = null, antraege = null}", ", unterschriften = null}", 1],
+      ["<MeineAngaben me={me} stammdaten={data && data.stammdaten} qualis={qualis} antraege={antraege} verf={verf} />", "", 1],
+      
       // A4 (263dfa23bef, 23.12) : « Fahrzeug gesperrt » et sa raison sur la carte du trajet, même règle que le bureau
       [" import { wagenDerFahrt } from \"../fahrgemeinschaft/wagenDerFahrt1223.js\";", "", 1],
       [", wagen = lebt && fp && fp.geladen && !fp.lesefehler ? wagenDerFahrt({ bestand: fp, fg: f, fahrer: f.fahrer ? { id: f.fahrer.maId, name: f.fahrer.name } : null, datum: f.datum }) : null, zuFz = wagen && wagen.grund ? wagen : null;   // A4 23.12 : TÜV, atelier — la règle du bureau", ";", 1],
@@ -137,7 +141,8 @@ describe("③ les hôtes contre h90", () => {
       // Zwilling (4728186ec7a, 24.12) : fehlende Dokumente in einer Glocke, hier eine Karte je Stück der Liste
       ["import { angeforderteKarten, listeAlsKarte } from", "import { angeforderteKarten } from", 1], ["t = typId && !n.stuecke ? typen.find(", "t = typId ? typen.find(", 1],
       [".map((n) => listeAlsKarte(n, verw)).filter(Boolean); }", "; }", 1]],
-    "src/modules/ma-design/MaKopfTor.jsx": [['tt("Frag Wily")', 'tt("Frag Josan")', 1] /* WILY-1224 : le nom de l'assistant */, [' import { maKartenStil } from "../../lib/maKarten1222.jsx";   // css:v2_ma_karten_1222 (AUS : null)', "", 1], ["{maKartenStil()}", "", 1],
+    "src/modules/ma-design/MaKopfTor.jsx": [   // « Anträge » im Kopf (5799bb5b081) : steht einmal, in ohneHerkunft
+      ['tt("Frag Wily")', 'tt("Frag Josan")', 1] /* WILY-1224 : le nom de l'assistant */, [' import { maKartenStil } from "../../lib/maKarten1222.jsx";   // css:v2_ma_karten_1222 (AUS : null)', "", 1], ["{maKartenStil()}", "", 1],
       // MA-TELEFON (23.12.2026) : « App installieren » (app:installieren_menue_1223, AUS)
       [' import AppInstallieren from "../pwa/AppInstallieren.jsx";', "", 1], ['<AppInstallieren form="ma" icon={<Ic n="plus" />} />', "", 1]],
   };

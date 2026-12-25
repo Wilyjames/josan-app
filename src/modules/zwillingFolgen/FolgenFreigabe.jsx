@@ -9,7 +9,7 @@ import { tt } from "../../i18n.js";
 import { imLeerlauf } from "../../lib/imLeerlauf.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
 import { FolgenZeile, rechteJetzt } from "./FolgenVorGeste.jsx";
-import { dossierAn } from "../../components/loesen/schalter.js";
+import { dossierAn } from "../../components/loesen/schalter.js"; import ImZwilling from "../../components/loesen/ImZwilling.jsx"; import { wegSachen } from "./bleibtImPlan1225.js";
 import { merken, getanVon, beiGetan, _getanVergessen } from "./getan.js";
 
 const L = (x) => (Array.isArray(x) ? x : []), MONATE = (iso) => iso.split("-").reverse().slice(0, 2).join(".") + ".";
@@ -66,5 +66,6 @@ export default function FolgenFreigabe({ f, toast = () => {}, rechte = null, mot
   const w = x && x.wege && x.wege[0], sicht = freigabeSicht(x, { frei, weeks: (x && x.weeks) || [] }); if (!R.nehmen || !sicht) return null;
   const nehmen = async () => { if (laeuft || (!frei && Date.now() - seit.current < 600)) return;   /* le bouton vient d'apparaître sous un doigt qui visait l'autre */ setLaeuft(true); try { await freigabeTun({ id, weg: w, frei, freigeben, motor: await M(), merken, toast }); } finally { setLaeuft(false); } };
   const kurz = w ? (w.namen.length === 1 ? w.namen[0] : `${w.namen.length} ${tt("Personen")}`) : "";
-  return <FolgenZeile sicht={sicht} geste="freigabe" fall={frei ? "" : "Wenn freigegeben"} nehmenText={laeuft ? "Einen Moment …" : `${frei ? "" : `${tt("Freigeben und")} `}${kurz} ${tt("einsetzen")}`} onNehmen={w && (frei || freigeben) ? nehmen : null} />;
+  const sachen = w ? wegSachen(w.schichten, x.weeks) : [];
+  return <><FolgenZeile sicht={sicht} geste="freigabe" fall={frei ? "" : "Wenn freigegeben"} nehmenText={laeuft ? "Einen Moment …" : `${frei ? "" : `${tt("Freigeben und")} `}${kurz} ${tt("einsetzen")}`} onNehmen={w && (frei || freigeben) ? nehmen : null} />{sachen.length ? <p className="no-print" style={{ margin: 0 }} data-anker="freigabe.im-zwilling"><ImZwilling loesen={{ ursache: "person", dinge: sachen }} titel="Einsatz freigeben" ort={f.maName || ""} klasse="linkbtn" /></p> : null}</>;
 }

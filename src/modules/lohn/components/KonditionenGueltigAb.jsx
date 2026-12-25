@@ -57,7 +57,7 @@ import {
   konditionenBefund, satzAm, konditionTag,
   konditionOhneMitarbeiter, funktionsZusaetzeAm,
 } from "../konditionen.js";
-import { funktionsCode } from "../../../lib/funktionen.js";
+import { funktionsCode } from "../../../lib/funktionen.js"; import { FolgenLohnTor } from "../../zwillingFolgen/FolgenTor.jsx";
 import { lohnRepository, LOHN_KONDITIONEN_QK, konditionRechtText } from "../repository.js"; import { useGeschlosseneMonate } from "../../ln/lnMonatSperre.js"; import { lohnMonatZuText } from "../freigabeVorab.js"; import { konditionMonat } from "../konditionen.js"; import { istLohnKollision, lohnKollisionText } from "../kollisionText.js";
 
 /** Une pastille par état de version. UN STATUT SE LIT DANS SA PASTILLE,
@@ -285,6 +285,7 @@ export default function KonditionenGueltigAb({ sd, drole = null, toast = null, h
         ) : null}
         </div> : null}
 
+        {darf && !fehler && !gefallen && !zuText(entwurf.gueltigAb) && <FolgenLohnTor geste="satz" drole={drole} daten={{ ab: entwurf.gueltigAb, kondition: { ...entwurf, notiz: "", wert: Number(String(entwurf.wert).replace(",", ".")) } }} />}
         <div className="kge-aktionen" data-anker="kondition.aktionen">
           <button type="button" className="btn-prim" data-anker="kondition.speichern" data-testid="kge-speichern"
             disabled={!darf || !!fehler || gefallen || laeuft || !!zuText(entwurf && entwurf.gueltigAb)} title={knopfGrund}

@@ -426,9 +426,9 @@ describe("①②③ .hint.rot = l'erreur voulue sous Finanzen, Pilotage, Lohn-Ko
         expect(noten.length, "une note voisine dans la racine").toBeGreaterThan(0);
         for (const x of noten) {
           expect(x.pfad).toMatch(/> div\.sec-b > div\.hint$/);
-          for (const seite of x.rand) expect(seite, `${w.name} : cadre de note`).toMatch(lohnSombre ? /^1px dashed / : /^1px solid /);
+          for (const seite of x.rand) expect(seite, `${w.name} : cadre de note`).toMatch(k.pouce ? /^0px / : lohnSombre ? /^1px dashed / : /^1px solid /);   // 25.12.2026, ordre du Chef : au téléphone une note est un texte calme, sans cadre ni fond (telefonBuero1225.js)
           expect(x.fond, `${w.name} : fond de note (pas l'erreur)`).not.toBe(m.ref.fond);
-          if (lohnSombre) expect(x.fond, `${w.name} : fond de la note Lohn`).toBe("rgba(0, 0, 0, 0)");
+          if (lohnSombre || k.pouce) expect(x.fond, `${w.name} : fond de la note Lohn`).toBe("rgba(0, 0, 0, 0)");
           else expect(x.fond, `${w.name} : fond papier de la note`).not.toBe("rgba(0, 0, 0, 0)");
           expect(x.farbe, `${w.name} : couleur de note (pas l'erreur)`).not.toBe(m.ref.farbe);
           expect(x.farbe, `${w.name} : couleur de note (pas l'erreur Lohn)`).not.toBe(m.lohnJeton.farbe);
@@ -446,7 +446,7 @@ describe("①②③ .hint.rot = l'erreur voulue sous Finanzen, Pilotage, Lohn-Ko
       expect(m.vb.gras).toBe("600");
       expect(m.vb.rand, "pas la barre de la maison : c'est la règle Lohn").not.toEqual(m.ref.rand);
       // sa note « Vertraulich » garde la note Lohn (lohn.js:68, pointillée)
-      for (const seite of m.vbNote.rand) expect(seite).toMatch(/^1px dashed /);
+      for (const seite of m.vbNote.rand) expect(seite).toMatch(k.pouce ? /^0px / : /^1px dashed /);
     }, 90000);
   }
 });
@@ -530,7 +530,7 @@ const LOHN = [
   { name: ".rf-lohn-auto (LohnBereich.jsx, racine lohnauto)", starts: [`${LB}#default`], marken: ["data-rf-form"],
     rot: [`${LB}:${LBN.sperreRot}`, `${LB}:${LBN.klaerungRot}`, LSB_ROT, BL_ROT, MA_ROT, FPA_ROT, LAT_KR_ROT, ZVA_ROT, an(VBU, 38), ZF, ...[198, 269].map((z) => an("src/modules/lohn/components/BueroPersonal.jsx", z)), an("src/modules/lohn/components/NachweisTab.jsx", 331), an("src/modules/lohn/components/NachweisTab.jsx", 511),
       an("src/modules/lohn/components/NachweisTab.jsx", 554), an("src/modules/lohn/components/NachweisTab.jsx", 561), an("src/modules/lohn/components/KlaerungTab.jsx", 244), an("src/modules/lohn/components/KlaerungTab.jsx", 315),
-      ...[90, 144].map((z) => an("src/modules/lohn/einstellungen/LohnEinstellungen.jsx", z)), ...[97, 153].map((z) => an("src/modules/lohn/components/AzkEinstellungen.jsx", z)) /* P7-LOHN 23.12 : + 90 et 97, le refus d'enregistrer se dit sur place */, an(ZS, 96), an("src/modules/lohn/components/LohnabzuegeTab.jsx", 473), "src/modules/lohn/components/PfaendungTeil.jsx:109" /* 25.12 (K7), 106adf3a97e : « Pfändungen nicht geladen » se dit en rouge dans sa carte, comme les autres du Lohn */] },
+      ...[90, 144].map((z) => an("src/modules/lohn/einstellungen/LohnEinstellungen.jsx", z)), ...[97, 153].map((z) => an("src/modules/lohn/components/AzkEinstellungen.jsx", z)) /* P7-LOHN 23.12 : + 90 et 97, le refus d'enregistrer se dit sur place */, an(ZS, 96), an("src/modules/lohn/components/LohnabzuegeTab.jsx", 473), "src/modules/lohn/components/PfaendungTeil.jsx:113" /* 25.12 (K7), 106adf3a97e : « Pfändungen nicht geladen » se dit en rouge dans sa carte, comme les autres du Lohn */] },
   { name: ".rf-lohn-monat (LohnBereich.jsx#MonatTab, App.jsx#LohnMonatView)", starts: [`${LB}#MonatTab`, `${APP}#LohnMonatView`], marken: [], rot: [`${LB}:${LBN.sperreRot}`, `${LB}:${LBN.klaerungRot}`, LSB_ROT, BL_ROT, MA_ROT, ZF, an("src/modules/lohn/components/ZuschlagRegelZusatz.jsx", 85)] },
   { name: ".rf-lohnabr (App.jsx:13884)", starts: [`${APP}#LohnView`], marken: [], rot: [] },
   { name: "div.rf-lohn-zustaendig-loehne ~ (App.jsx:14246)", starts: [`${APP}#LohnSaetzeView`], marken: [], rot: [ZF, an("src/modules/lohn/components/VwsZeileEingabe.jsx", 57), an("src/modules/lohn/components/DatevPnrUebernahme.jsx", 62)] },

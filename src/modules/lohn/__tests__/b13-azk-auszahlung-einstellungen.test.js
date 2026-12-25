@@ -304,7 +304,7 @@ describe("B-13 ⑥ das Lohn-Panel (Konditionen › Absenzen & Lohn)", () => {
   });
   it("die Felder stehen nach dem Urlaubsentgelt, vor « Automatischer Lohn »", () => {
     const urlaub = src.indexOf('data-anker="lohn-urlaubsentgelt"');
-    const block = src.indexOf("<AzkAuszahlungFelder sd={sd} setStammdaten={setStammdaten} journal={journal} />");
+    const block = src.indexOf('<AzkAuszahlungFelder sd={sd} setStammdaten={setStammdatenF(tt("AZK-Regel ändern?"))} journal={journal} />');
     expect(urlaub).toBeGreaterThan(0);
     expect(block).toBeGreaterThan(urlaub);
     expect(src.indexOf("AUTOMATISCHER LOHN — REGELN")).toBeGreaterThan(block);

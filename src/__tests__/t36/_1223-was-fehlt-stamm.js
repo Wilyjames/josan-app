@@ -8,4 +8,8 @@ export const WAS_FEHLT_1223_STAMM_TEXT = Object.freeze([
   { neu: " import { darfListe, listeEinlesenAn } from \"./listeEinlesen/schalter.js\";", alt: "", anzahl: 1 },
   { neu: " const ListeEinlesen=faul(()=>import(\"./listeEinlesen/ListeEinlesen.jsx\"));", alt: "", anzahl: 1 },
   { neu: "{/* stammdaten:liste_einlesen_1223 ; AUS : rien */listeEinlesenAn()&&darfListe(drole)&&<StammUnten Sec={Sec} titel=\"Ausgefüllte Liste einlesen\" innen=\"stammdaten.liste_einlesen\" n=\"📥\" t=\"AUSGEFÜLLTE LISTE EINLESEN\" ordnung={STAMM_ORDNUNG.neu} anker=\"stammdaten.liste_einlesen_abschnitt\" sub=\"Die Excel-Liste „Fehlende Daten“ zurück in die App bringen.\"><ListeEinlesen sd={sd} drole={drole} mutiereStammdaten={mutiereStammdaten} onZiel={onZiel} toast={toast}/></StammUnten>}", alt: "", anzahl: 1 },
+  // stammdaten:aufbewahrung_1225 (AUS : rien monté ni lu), trois ajouts
+  { neu: " import { aufbewahrungZeigenAn } from \"./aufbewahrung1225.js\";", alt: "", anzahl: 1 },
+  { neu: " const AufbewahrungLesen=faul(()=>import(\"./AufbewahrungLesen.jsx\"));", alt: "", anzahl: 1 },
+  { neu: "{/* stammdaten:aufbewahrung_1225 ; AUS : rien */aufbewahrungZeigenAn()&&<StammUnten Sec={Sec} titel=\"Aufbewahrungsfristen\" innen=\"stammdaten.aufbewahrung\" n=\"🗄\" t=\"AUFBEWAHRUNGSFRISTEN\" ordnung={STAMM_ORDNUNG.neu} anker=\"stammdaten.aufbewahrung_abschnitt\" sub=\"Wie lange die Unterlagen im Datencenter aufbewahrt werden. Nur zum Lesen, nichts wird von selbst gelöscht.\"><AufbewahrungLesen sd={sd}/></StammUnten>}", alt: "", anzahl: 1 },
 ]);

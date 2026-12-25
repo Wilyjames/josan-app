@@ -13,11 +13,11 @@ import { GelerntHost } from "../../gedaechtnisEins1224/GelerntHost.jsx";   // ZW
 import { HORIZONT } from "../../../lib/smart/lage.js";
 import { hin, Zn, ZnAbschnitt, ZnAndere, ZnGruppen, ZnKnopf, ZnListe, ZnUngelesen, ZnZeit } from "../../zwillingNeu/kern/Karten.jsx";
 import { tonVon } from "../../zwillingNeu/kern/ton.js"; import { useWiederOben } from "../../zwillingNeu/kern/wiederOben.js"; import Geloest from "../../../components/loesen/Geloest.jsx"; import { bestandVon, standSatz } from "../lageStand.js"; import { einfachSatz, mitlesenStand } from "../../../components/zeilenWorte.js"; import { zwillingEinsAn } from "../../planspielFassung/josan/schalter.js"; import { LageBestand, LageFremd } from "../lageBestand1224.js"; import { auftragFuer } from "../profil/auftrag.js"; import { tatVon } from "../josanTat.js"; import { auftragLegen } from "../../assistent/auftragPost.js"; import { sucheVon, zeigen } from "../../zwillingNeu/kern/zeigen.js"; import { falteAnmelden } from "../../../lib/hotfixEntlasten1215.js";
-import Loesungen from "../../../components/loesen/Loesungen.jsx"; import ImZwilling from "../../../components/loesen/ImZwilling.jsx"; import { stelleHier } from "../../../lib/zwilling/rueckStelle1225.js"; import { loesenVon } from "../../zwillingNeu/kern/loesen1225.js";
+import Loesungen from "../../../components/loesen/Loesungen.jsx"; import ImZwilling from "../../../components/loesen/ImZwilling.jsx"; import { stelleHier } from "../../../lib/zwilling/rueckStelle1225.js"; import { loesenVon } from "../../zwillingNeu/kern/loesen1225.js"; import LnStand from "../../zwillingNeu/mein/LnStand1225.jsx";
 import { punktVon } from "../../zwillingNeu/kern/info.js"; import { gruppenSatz, reihenWort } from "../../zwillingNeu/kern/gruppe.js"; import { sachen } from "../../zwillingNeu/kern/liste.js"; import { InfoAntworten } from "../../gemeinsam/info/InfoZeile.jsx"; import { dispoHeute } from "../../../lib/smart/startTag.js";
 import { dimensionenVon, horizonteVon, lageSatz, lageStart, orteText, stellenVon } from "../lageListe.js";
 import { leerSatz, zahlOderStrich } from "../../../lib/planUngelesen.js"; import { usePlanUngelesen } from "../../../lib/planUngelesenHook.js";
-import AdminMorgen from "../admin/AdminMorgen.jsx"; import ErsatzplaeneZeile from "../../zwillingNacht/ErsatzplaeneZeile.jsx"; import ErsatzEilt from "../../zwillingNacht/ErsatzEilt.jsx"; import BerichtZeile from "../../zwillingBericht/BerichtZeile.jsx"; import KostenFehlenLage from "../../statistik/components/KostenFehlenLage.jsx"; import "../lage-neu.css"; import "../lageFein1225.css"; import "../telefon1225.css";
+import AdminMorgen from "../admin/AdminMorgen.jsx"; import ErsatzplaeneZeile from "../../zwillingNacht/ErsatzplaeneZeile.jsx"; import ErsatzEilt from "../../zwillingNacht/ErsatzEilt.jsx"; import BerichtZeile from "../../zwillingBericht/BerichtZeile.jsx"; import LageAngekuendigt from "./LageAngekuendigt.jsx"; import KostenFehlenLage from "../../statistik/components/KostenFehlenLage.jsx"; import "../lage-neu.css"; import "../lageFein1225.css"; import "../telefon1225.css";
 
 const THEMEN = 4, REIHEN = 5, GLEICH = 2;
 const HORIZONTE = [[HORIZONT.HEUTE, "Heute"], [HORIZONT.WOCHE, "Diese Woche"], [HORIZONT.MONAT, "Dieser Monat"]];
@@ -43,6 +43,7 @@ function Ursache({ u, erste, oeffnen, jetzt }) {
       {ort ? <p>{ort}</p> : null}
       {erst.bis ? <p><b>{tt(ueberfaellig(erst) ? (jeTag > 1 ? "Am längsten überfällig seit:" : "Überfällig seit:") : jeTag > 1 ? "Zuerst bis:" : "Bis:")}</b> {erst.bis}</p> : null}
       {e.folge ? <p><b>{tt("Sonst:")}</b> {tt(e.folge)}</p> : null}
+      <LnStand loesen={loesen} />
       {n > 1 ? <ul className="lgn-reihen">{sicht.map(({ e: x, n: k }) => <li key={x.id}><button type="button" className="lgn-reihe" data-ton={tonVon(x)} data-eintrag={x.id} data-anzahl={k} onClick={() => hin(oeffnen, x, sucheVon(x))}>
         <span><b>{x.person || x.wo || tt(x.was)}</b><small>{[k > 1 ? `${k} ${tt("Fälle")}` : null, x.person && x.wo !== x.person ? x.wo : null, x.wann || (x.bis ? `${tt(ueberfaellig(x) ? "seit" : "bis")} ${x.bis}` : null), tt(x.geste)].filter(Boolean).join(" · ")}</small></span><i aria-hidden="true">›</i></button></li>)}</ul> : null}
       <div className="lgn-tun">
@@ -189,7 +190,7 @@ export default function LageNeu({ liste: roh, jetzt, name = "", auftraege, lekti
           : da ? <ZnListe eintraege={alle ? karten : l.vorn} vorn={Infinity} gesamt={!alle && karten.length > l.vorn.length ? karten.length : 0} satzZahl={einfach ? bestand.offen : null} onAlle={() => setAlle(true)} oeffnen={oeffnen} />
             : <p className="zn-hinweis" data-leer="">{tt(l.nichtGelesen.length ? "Soweit gelesen, liegt nichts bei dir." : leerSatz("Bei dir liegt gerade nichts."))}</p>}
       </Block>
-      <Geloest />
+      <LageAngekuendigt profil={(liste && liste.profil) || ""} /><Geloest />
       <GelerntHost profil={liste && liste.profil} drole={liste && liste.profil} wo="lage" />
       {nochNicht ? null : <ErsatzplaeneZeile />}{nochNicht ? null : <BerichtZeile geh={(view) => oeffnen({ view })} />}{nochNicht ? null : <KostenFehlenLage profil={(liste && liste.profil) || ""} geh={(view) => oeffnen({ view })} />}{liste && liste.profil === "master" ? <AdminMorgen Block={Block} bereit={zahlen} profil="master" plan={plan} geh={(view, anker = null) => oeffnen({ view, anker })} /> : null}
       {alt ? <div className="lgn-alles" data-anker="lage.alles">{zahlen ? <LageBestand.Provider value={bestand}><LageFremd.Provider value={fremd}>{alt("rest")}</LageFremd.Provider></LageBestand.Provider> : null}</div> : null}

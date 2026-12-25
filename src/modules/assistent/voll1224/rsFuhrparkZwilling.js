@@ -4,7 +4,7 @@
 // ============================================================
 import { euro, euroGesagt } from "../../../lib/format.js";
 import { anzeigeTag, berlinTag } from "../../../lib/dates.js"; import { fahrzeugeImSatz, fahrzeugWort } from "../../../lib/assistent/fahrzeugImSatz.js";
-import { txt, klein, nein, tagLesen } from "../handelnBueroHilfe.js"; import { holen, recht } from "./rsLesen.js"; import { antwortBauen } from "./rechnen.js";
+import { txt, klein, nein, tagLesen, periodeLesen } from "../handelnBueroHilfe.js"; import { holen, recht } from "./rsLesen.js"; import { antwortBauen } from "./rechnen.js";
 
 const L = (l) => (Array.isArray(l) ? l.filter(Boolean) : []), rein = (s) => txt(s).replace(/[.!]+$/u, ""), AUTO = "(?:\\p{L}*fahrzeuge?|\\p{L}*autos?|\\p{L}*wagen|bus(?:se)?|transporter)", E = "(?!\\p{L})", V = "^(?:bitte\\s+)?";
 const RE = Object.freeze({
@@ -30,10 +30,18 @@ async function wagen(o, satz = o.satz) {
 }
 const halter = (q, f) => txt((L(q.zuordnungen).find((z) => z.fahrzeugId === f.id && z.mitarbeiterId === f.mitarbeiterId) || {}).mitarbeiterName);
 
+/** Der Plan verlangt kein Auto, gesagt ist es trotzdem : das erste Fahrzeug, das ab dem Tag frei ist und fahren darf (S2 25.12). */
+async function einFreies(o, person) {
+  const r = await holen(o, "rsFuhrpark"); if (r.halt) return null; const gesagt = periodeLesen(o.satz, o.jetzt), heute = berlinTag(o.jetzt), wann = gesagt || { von: heute, bis: heute };   // ohne Tag : ab heute, der Satz unter der Karte sagt es
+  const [{ fahrzeugNutzungssperre, fahrzeugWarnung }, { fahrzeugLesen }] = await Promise.all([import("../../fuhrpark/logic.js"), import("../handelnBuero.js")]), tag = (x) => (x ? berlinTag(new Date(x)) : "9999-12-31"), offen = !gesagt || (wann.von === wann.bis && /(?:^|\s)ab\s/iu.test(o.satz)), bis = offen ? "9999-12-31" : wann.bis;
+  const frei = L(r.q.fahrzeuge).filter((f) => !f.deletedAt && !f.archiviert && !fahrzeugNutzungssperre(f, new Date(wann.von)) && !fahrzeugWarnung(f) && !L(r.q.zuordnungen).some((z) => z.fahrzeugId === f.id && z.mitarbeiterId && tag(z.von) <= bis && tag(z.bis) >= wann.von)); if (!frei.length) return { halt: "In dieser Zeit ist kein Fahrzeug frei." };
+  const karte = await fahrzeugLesen({ ...o, satz: `Gib ${person.name} ${offen ? `ab ${anzeigeTag(wann.von)}` : wann.von === wann.bis ? `am ${anzeigeTag(wann.von)}` : `vom ${anzeigeTag(wann.von)} bis ${anzeigeTag(wann.bis)}`} das Fahrzeug ${txt(frei[0].kennzeichen)}`, welt: { ...o.welt, wissen: { ...(o.welt || {}).wissen, r_fuhrpark: ((o.welt || {}).wissen || {}).r_fuhrpark || r.q } } });
+  return gesagt || !karte || karte.halt ? karte : { ...karte, offen: ["Du hast keinen Tag genannt, deshalb gilt es ab heute.", ...(karte.offen || [])] };
+}
 async function freiLesen(o, h) {
   const { HAUS, FF } = await teile(), alle = new RegExp("(?:^|\\s)(?:allen|alle|jedem|jeder)(?!\\p{L})", "iu").test(o.satz), p = h.person(o); if (p.halt) return { halt: p.halt }; if (!p.person && !alle) return { halt: "Für wen? Nenn bitte die Person, oder sag: Gib allen ein freies Auto." };
   let W, offen; try { W = await FF.bedarfWelt(HAUS, wer(o)); offen = await FF.offeneBedarfe(W, HAUS); } catch (e) { return { halt: txt(e && e.message) || "Der Plan ist gerade nicht gelesen. Es wird nichts geändert." }; }
-  const l = alle ? offen : offen.filter((b) => txt(b.maId) === txt(p.person.maId)); if (!l.length) return { halt: alle ? "Im Wochenplan fehlt gerade niemandem ein Fahrzeug." : `Im Wochenplan fehlt ${p.person.name} kein Fahrzeug. Soll es trotzdem eins sein, nenn bitte Fahrzeug und Zeitraum: Gib ${p.person.name} den Kleinwagen, von Montag bis Freitag` };
+  const l = alle ? offen : offen.filter((b) => txt(b.maId) === txt(p.person.maId)); if (!l.length && !alle) { const r = await einFreies(o, p.person); if (r) return r; } if (!l.length) return { halt: alle ? "Im Wochenplan fehlt gerade niemandem ein Fahrzeug." : `Im Wochenplan fehlt ${p.person.name} kein Fahrzeug. Soll es trotzdem eins sein, nenn bitte Fahrzeug und Zeitraum: Gib ${p.person.name} den Kleinwagen, von Montag bis Freitag` };
   const vergeben = [], gut = [], zeilen = []; for (const b of l) { const r = await FF.bedarfSchritte({ art: "fz-bedarf", id: b.schluessel.replace(/^fz-bedarf:/u, "") }, W, HAUS, "", vergeben); if (typeof r === "string") zeilen.push([b.name, r]); else { gut.push(b); vergeben.push(...r.map((x) => x.args)); zeilen.push([b.name, x1(r, b)]); } }
   if (!gut.length) return { halt: (zeilen[0] || [])[1], zeilen }; return { zeilen, offen: ["Zur Wahl standen nur Fahrzeuge, die an diesen Tagen frei sind, fahren dürfen und genug Plätze haben."], schritt: schritt(o, "fahrzeug", "fahrzeug-bedarf-frei", gut.map((b) => b.schluessel), "", gut.length === 1 ? `${gut[0].name} dieses Fahrzeug zuteilen` : `${gut.length} Personen ein freies Fahrzeug zuteilen`) };
 }
@@ -52,12 +60,22 @@ const einfach = (loesung, text, ursache = "fahrzeug", mehr = () => ({})) => asyn
 const werkstattLesen = einfach("fahrzeug-werkstatt", "Das Fahrzeug auf Werkstatt setzen", "fahrzeug", () => ({ offen: ["Bis es wieder fahrbereit gemeldet ist, wird es nicht vergeben."] }));
 const reparaturFrei = einfach("fahrzeug-reparatur-freigeben", "Die Reparatur freigeben", "fahrzeug", (x) => { const e = L(x.q.ereignisse).filter((y) => y.typ === "panne" && y.fahrzeugId === x.f.id && y.panneStatus === "an_leitung"); return e.length ? { zeilen: [["Kosten", e.map((y) => (y.kosten == null ? "nicht eingetragen" : Number.isFinite(+y.kosten) ? euro(+y.kosten) : euroGesagt(y.kosten, true))).join(", ")]] } : { halt: "Hier wartet keine Reparatur auf eine Freigabe." }; });
 const reparaturVor = einfach("fahrzeug-reparatur-geben", "Die Reparatur der Leitung vorlegen", "fahrzeug", (_x, o) => { const m = /(\d[\d.]*(?:,\d{1,2})?)\s*(?:€|euro)/iu.exec(o.satz); return m ? { eingabe: m[1], fest: true, zeilen: [["Kosten", euroGesagt(m[1], true)]], offen: [FEST] } : { halt: "Was kostet die Reparatur? Häng bitte den Betrag an, zum Beispiel: 350 Euro." }; });
-const unterschriftLesen = einfach("uebernahme-erinnern", "Um die Unterschrift bitten", "uebernahme", (x) => (halter(x.q, x.f) ? { offen: ["Die Person bekommt eine Nachricht."] } : { halt: "Dieses Fahrzeug hat gerade niemand." }));
+/** « die Unterschrift von Joris » : das Auto, das er gerade fährt (S2 25.12). */
+const mitSeinemAuto = (lesen) => async (o, h) => { const r = await holen(o, "rsFuhrpark"); if (!r.halt && !fahrzeugeImSatz(o.satz, r.q.fahrzeuge).length) { const p = h.person(o).person, f = p && L(r.q.fahrzeuge).filter((x) => !x.deletedAt && txt(x.mitarbeiterId) === txt(p.maId)); if (f && f.length === 1) return lesen({ ...o, satz: `${o.satz} ${txt(f[0].kennzeichen)}` }, h); } return lesen(o, h); };
+const unterschriftLesen = mitSeinemAuto(einfach("uebernahme-erinnern", "Um die Unterschrift bitten", "uebernahme", (x) => (halter(x.q, x.f) ? { offen: ["Die Person bekommt eine Nachricht."] } : { halt: "Dieses Fahrzeug hat gerade niemand." })));
 async function scheinLesen(o, h) { const p = h.person(o); if (p.halt || !p.person) return { halt: p.halt || "Von wem? Nenn bitte die Person." }; return { zeilen: [["Person", p.person.name]], offen: ["Die Person bekommt eine Nachricht: Führerschein bitte beim Fuhrpark zeigen."], schritt: schritt(o, "termin", "termin-schein-fragen", [{ id: `schein:${p.person.maId}`, name: p.person.name }], "", `Den Führerschein von ${p.person.name} anfordern`) }; }
+/** « Tausch Kombi 3 gegen Kastenwagen 1 », und beide fährt schon jemand : die zwei Personen tauschen (Tür fahrzeugTausch1225, mit Rückweg). */
+async function fahrerTauschen(o, a, b) {
+  const { fuehrerscheinSperrText, fahrzeugNutzungssperre } = await import("../../fuhrpark/logic.js"), wem = (x) => ({ maId: x.f.mitarbeiterId, name: halter(x.q, x.f) || txt(x.f.mitarbeiterName) || "Fahrer ohne Namen", fahrzeugId: x.f.id }), A = wem(a), B = wem(b);
+  const ab = (/(?:^|\s)(ab\s+(?:morgen|übermorgen|\p{L}+tag|\d{1,2}\.\d{1,2}\.(?:\d{4})?))[.!]*$/iu.exec(o.satz) || [])[1];
+  const zeilen = [[A.name, `${fahrzeugWort(a.f)} → ${fahrzeugWort(b.f)}`], [B.name, `${fahrzeugWort(b.f)} → ${fahrzeugWort(a.f)}`]], zu = [A, B].map((x) => fuehrerscheinSperrText((a.q.fuehrerscheine || {})[x.maId], x.name)).find(Boolean) || fahrzeugNutzungssperre(a.f) || fahrzeugNutzungssperre(b.f); if (zu) return { zeilen, halt: zu };
+  return { zeilen, offen: ["Beide Fahrzeuge sind vergeben, deshalb tauschen die zwei.", ab ? `Der Tausch gilt sofort, nicht erst ${ab}.` : "Der Tausch gilt sofort.", "Beide bekommen eine Nachricht."], schritt: { porte: "fahrzeugTausch1225", args: { a: A, b: B, ...recht(o) }, text: "Die beiden Fahrzeuge tauschen" } };
+}
 async function tauschLesen(o) {
   const m = RE.tausch.exec(o.satz) || RE.statt.exec(o.satz), a = await wagen(o, m[1]); if (a.halt) return a; const b = await wagen(o, m[2]); if (b.halt) return b; if (a.f.id === b.f.id) return { halt: "Das ist zweimal dasselbe Fahrzeug." };
   const { HAUS } = await teile(), { TUEREN } = await import("../../../lib/zwilling/loesen/u-ressourcen-tueren.js"), frei = HAUS && (await TUEREN.rsFreieFahrzeuge({ dinge: [`fahrzeug:${a.f.id}`] }, wer(o))), wem = halter(a.q, a.f); if (!wem) return { halt: `${fahrzeugWort(a.f)} hat gerade niemand.` };
-  if (!frei.some(([id]) => id === b.f.id)) return { halt: `${fahrzeugWort(b.f)} ist nicht frei.`, zeilen: frei.slice(0, 6).map(([, w]) => ["Frei", w]), weiter: frei.length ? antwortBauen(`${fahrzeugWort(b.f)} ist nicht frei.`, { mehr: ["Diese sind frei:"], chips: frei.slice(0, 4).map(([, w]) => ({ text: w, frage: `Tausch ${txt(a.f.kennzeichen) || fahrzeugWort(a.f)} gegen ${w.split(" · ")[0]}` })) }) : undefined };
+  if (b.f.mitarbeiterId && a.f.mitarbeiterId && b.f.mitarbeiterId !== a.f.mitarbeiterId) return fahrerTauschen(o, a, b);   // beide sind vergeben : dann tauschen die zwei ihre Autos
+  if (!frei.some(([id]) => id === b.f.id)) return { halt: `${fahrzeugWort(b.f)} ist nicht frei.`, zeilen: frei.slice(0, 6).map(([, w]) => ["Frei", w]), weiter: frei.length ? antwortBauen(`${fahrzeugWort(b.f)} ist nicht frei.`, { mehr: [`Frei sind: ${frei.slice(0, 6).map(([, w]) => w).join(", ")}`], chips: frei.slice(0, 4).map(([, w]) => ({ text: w, frage: `Tausch ${txt(a.f.kennzeichen) || fahrzeugWort(a.f)} gegen ${w.split(" · ")[0]}` })) }) : undefined };
   return { zeilen: [["Person", wem], ["Bisher", fahrzeugWort(a.f)], ["Ab heute", fahrzeugWort(b.f)]], schritt: schritt(o, "fahrzeug", "fahrzeug-tauschen", [`fahrzeug:${a.f.id}`], b.f.id, "Das Fahrzeug tauschen") };
 }
 /** `H.person` : la personne dite dans la phrase (handelnRessourcen.js). */

@@ -1784,7 +1784,7 @@
      "cible": "verbandbuch_bearbeiten (arbeitsunfaelle.bearbeitet_am, bg_anzeige, bg_anzeige_am)"
     }
    ],
-   "ecran": "Verwaltung › medizinisch (src/modules/verwaltung/components/VerwaltungBereich.jsx:3104) ; Lohn › Büro (src/modules/lohn/components/LohnBereich.jsx:2842)",
+   "ecran": "Verwaltung › medizinisch (src/modules/verwaltung/components/VerwaltungBereich.jsx:3104) ; Lohn › Büro (src/modules/lohn/components/LohnBereich.jsx:2863)",
    "bouton": "Als bearbeitet markieren / BG-Unfallanzeige erstattet / Keine BG-Anzeige nötig",
    "declencheur": "clic",
    "suivants": [
@@ -2433,7 +2433,7 @@
    "regler": {
     "wo": [
      "src/modules/autopilotPlanung/tauschAuto.js:63 (autopilotPlanungAn noetig 4, ET TAUSCH_AUTO_FREIGEGEBEN l.21)",
-     "src/modules/autopilotPlanung/schalter.js:39",
+     "src/modules/autopilotPlanung/schalter.js:45",
      "supabase/migrations/20261214130100_autopilot_planung_tausch.sql:22 (trace autopilot_planung_melden)"
     ],
     "granularite": "domaene"
@@ -3742,35 +3742,35 @@
    "schritt": 1,
    "stufe": 1,
    "fall": "nicht gelesen",
-   "brancher": "aucun domaine ne règle ce pas : brancher autopilotDarf('plan', n) côté MA (src/modules/autopilotPlanung/schalter.js:39)"
+   "brancher": "aucun domaine ne règle ce pas : brancher autopilotDarf('plan', n) côté MA (src/modules/autopilotPlanung/schalter.js:45)"
   },
   {
    "ablauf": "D4.antraege.tauschBeantragen",
    "schritt": 1,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "aucun domaine ne règle ce pas : brancher autopilotDarf('plan', n) côté MA (src/modules/autopilotPlanung/schalter.js:39)"
+   "brancher": "aucun domaine ne règle ce pas : brancher autopilotDarf('plan', n) côté MA (src/modules/autopilotPlanung/schalter.js:45)"
   },
   {
    "ablauf": "D4.antraege.tauschBeantragen",
    "schritt": 1,
    "stufe": 3,
    "fall": "nicht gelesen",
-   "brancher": "aucun domaine ne règle ce pas : brancher autopilotDarf('plan', n) côté MA (src/modules/autopilotPlanung/schalter.js:39)"
+   "brancher": "aucun domaine ne règle ce pas : brancher autopilotDarf('plan', n) côté MA (src/modules/autopilotPlanung/schalter.js:45)"
   },
   {
    "ablauf": "D4.antraege.tauschBeantragen",
    "schritt": 1,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "aucun domaine ne règle ce pas : brancher autopilotDarf('plan', n) côté MA (src/modules/autopilotPlanung/schalter.js:39)"
+   "brancher": "aucun domaine ne règle ce pas : brancher autopilotDarf('plan', n) côté MA (src/modules/autopilotPlanung/schalter.js:45)"
   },
   {
    "ablauf": "D4.antraege.tauschBeantragen",
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "aucun domaine ne règle ce pas : brancher autopilotDarf('plan', n) côté MA (src/modules/autopilotPlanung/schalter.js:39)"
+   "brancher": "aucun domaine ne règle ce pas : brancher autopilotDarf('plan', n) côté MA (src/modules/autopilotPlanung/schalter.js:45)"
   },
   {
    "ablauf": "D4.antraege.tauschBeantragen",

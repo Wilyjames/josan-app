@@ -31,13 +31,15 @@ export const BRIEF = /^(?:bitte\s+)?(?:schreib|sag|melde?|schick)\S*\s+(?:bitte\
 const STELLE = [[/verwaltung/iu, "der Verwaltung"], [/fuhrpark/iu, "dem Fuhrpark"], [/material|lager/iu, "der Materialwirtschaft"], [/qualität|qm/iu, "dem Qualitätsmanagement"], [/./u, "der Einsatzleitung"]];
 /** → null · Text des neuen Satzes · { kopf, mehr } eine Antwort. */
 export function teamleiterSatz(q, jetzt = new Date(), namen = [], ich = null) {
-  const s = kahl(q); let m; if (!s || s.length > 300) return null;
+  const s = kahl(q).replace(/^(?:da|der|die|de|dr|dor)\s+(?=\p{L}{3,}\s+(?:ist|is|hat|hod|kommt|kimmt|geht|muss|will|war|soll|kann)(?![\p{L}]))/iu, (x) => (/^(?:da|de|dr|dor)\s/iu.test(x) || namen.some((n) => new RegExp(`^${x.trim()}\\s+(?:${String(n).split(/\s+/u).map((w) => w.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&")).join("|")})(?![\\p{L}])`, "iu").test(kahl(q))) ? "" : x)); let m; if (!s || s.length > 300) return null;
   // « schreib Ben, dass er morgen um 6 da sein soll », « Ben kommt später », « wir brauchen neue Handschuhe » : keine Karte, oder « gehört nicht zu deinem Bereich » (25.12.)
   const wen = namen.length && namen.filter((n) => n && n.length > 2).flatMap((n) => [[n, n], ...n.split(/\s+/u).filter((w) => w.length > 2 && namen.filter((x) => String(x).split(/\s+/u).includes(w)).length === 1).map((w) => [w, n])]).sort((a, b) => b[0].length - a[0].length).find(([w]) => s.toLowerCase().includes(w.toLowerCase()));
   if (wen) { const w = wen[0].replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
     if ((m = new RegExp(`^(?:bitte\\s+)?(?:schreib|sag|melde?)\\S*\\s+(?:an\\s+|dem\\s+|der\\s+)?${w}(?:\\s+bescheid)?\\s*(?:[,:]\\s*(?:dass\\s+)?|\\s+dass\\s+)(.{3,})$`, "iu").exec(s))) return `Schick ${wen[1]} eine Nachricht: ${gross(anDich(m[1].trim()))}`;
     if ((m = new RegExp(`^${w}\\s+(?:kommt\\s+(.*?)\\s*(?:später|zu\\s+spät)|verspätet\\s+sich(.*))$`, "iu").exec(s)) && String(m[1] || m[2] || "").length < 40) return AN("der Einsatzleitung", `${wen[1]} kommt ${`${String(m[1] || m[2] || "").trim()} später`.trim()}`, jetzt); }
   { const b = teamBau(s, { jetzt, wen: wen ? wen[1] : null, ich, bekannt: !!ich && namen.includes(ich) }); if (b && String(b).toLowerCase() !== s.toLowerCase()) return b; }
+  // S1 25.12 : « bin mit meinen leuten fertig in testdorf, wir fahren heim » : das soll die Einsatzleitung wissen
+  if (/\bfertig\b/iu.test(s) && /\b(?:heim|nach\s+hause|feierabend|zurück)\b/iu.test(s) && !wen && !/\?|\b(?:nicht|noch|wann|wer|ob|wenn|sobald|lager|material|bericht|ln)(?![\p{L}])/iu.test(s)) { const o = /\bfertig\s+(?:in|auf|bei|an|am)\s+(?:der\s+|dem\s+)?(\p{L}+)|\b(?:in|auf|bei)\s+(?:der\s+|dem\s+)?(\p{L}{4,})\s+fertig\b/iu.exec(s), w = o && (o[1] || o[2]); if (w && !/^(?:team|mannschaft|leuten?|arbeit|schicht|feierabend)$/iu.test(w)) return `Frag die Einsatzleitung: Wir sind in ${gross(w)} fertig und fahren nach Hause`; }
   // Z0 25.12 : elf Sätze, auf die etwas anderes kam
   if (/\bwer\b.*\b(?:bei|mit)\s+mir\b.*\b(?:team|schicht|baustelle)\b/iu.test(s) && !/\b(?:morgen|gestern|\p{L}*tag|mittwoch)(?![\p{L}])/iu.test(s)) return "Wer ist heute in meinem Team?";
   if (/\bpause\b/iu.test(s) && /\bwie\s+lang\S*/iu.test(s) && !/\bnoch\b/iu.test(s)) return "Wie lang ist die Pause?";

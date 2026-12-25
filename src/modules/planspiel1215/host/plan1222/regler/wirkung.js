@@ -178,7 +178,8 @@ export async function reglerWirkung(regler, wert, { quellen = {}, stand = null, 
   if (regler.fest) return { ...nichts(regler.fest.satz), gerechnetAm: am };
   const falsch = wertPruefen(regler, wert);
   if (falsch) return { ...nichts(falsch), gerechnetAm: am };
-  if (!JE[regler.art]) return { ...nichts(OHNE[regler.art] || "Dafür gibt es noch keine Nachrechnung."), gerechnetAm: am };
+  if (regler.art === "betriebswert") return { ...nichts(""), berechenbar: true, grund: "", satz: `Gilt ab dem Speichern: ${wert} ${regler.grenzen.einheitText} statt ${regler.heute.text}.`, saetze: ["Andere geöffnete Geräte übernehmen es in höchstens fünf Minuten."], gerechnetAm: am };   // dieselben Sätze wie in « Einstellungen » der App
+  if (!JE[regler.art]) return { ...nichts(regler.id.startsWith("schwelle.zahl.") ? "Wie viele Aufgaben danach mehr allein laufen, rechnet die App noch nicht." : OHNE[regler.art] || "Dafür gibt es noch keine Nachrechnung."), gerechnetAm: am };
   try { return { ...(await JE[regler.art](regler, wert, { quellen, stand, P: { ...WIRKUNG_PORTEN, ...porten } })), gerechnetAm: am }; }
   catch (e) { console.error(e); return { ...nichts("Die Nachrechnung hat nicht geklappt."), gerechnetAm: am }; }
 }

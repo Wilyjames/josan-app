@@ -3,6 +3,9 @@
 // la garde vérifie que MaHeute.jsx est intact ; l'état FINAL d'App.jsx, lui, est prouvé à l'octet contre la production h90 et h88 par les listes fermées
 // (titel-normal-ma-1222, reiter-ohne-emoji-1222, komplemente-1222). Un commit absent d'ici reste rouge.
 export const COMMITS_APP_1223 = Object.freeze([
+  "a1a8850e5e12781668da0d19b5665924a3e910e4",   // Z2 (25.12.2026) : fusion de c4/zug51-stand-1205 (cadb8aff701) dans c4/z2-woche-1225
+  "d5ef70d0fe17df10e345f05d7f4d048da592b7d1",   // Z2 (25.12.2026) : fusion de c4/zug51-stand-1205 dans c4/z2-woche-1225
+  "48d1ee773b226ced7cfc30e9256a59ad1c8d0065",   // Z2 (25.12.2026) : Woche und Monat wirken in jedem Reiter von Finanzen, die Cockpits sagen ihre Woche, liste fermée EIN_EURO_APP
   "dfa6a6f99c0ede748bffd781f57341d259e5630a",   // Z2 (25.12.2026) : eine im Plan anders geschriebene Person steht im Lohn unter ihrem Namen, drei Stellen, liste fermée EIN_EURO_APP
   "c17b73550bdfbc94e626b17399de787a8f0ca64d",   // Z2 (25.12.2026) : Kosten & Erlöse montre le Lohn entier par Schicht, comme la Statistik, quatre endroits, liste fermée ZUG25_APP
   "f548b62a3be19cbd4be432d76229c661fc1b11b0",   // lu le 25.12 (Z2) : JaWarten se charge sans bruit (still), une ligne, liste fermée ZUG25_APP
@@ -386,4 +389,6 @@ export const FUSIONEN_MAHEUTE_1223 = Object.freeze([
   "7b8a4c73bbf8ff50e0c53c18099666482872dc6e",   // ZWILLING-SMART-2 (25.12) : die Meldung im Planungsassistenten ohne Rot, « Schichten »
   "0e0831c9cc495d8fc7b52002191090aa114c8a25",   // Z2 (25.12) : Schirme wie vorher (Ist-Zeiten, Woche, ein Satz)
   "87be83d79d54d952b23e8c17441f0eaa1293c4a0",   // Z2 (25.12) : derselbe Satz, mit fester Breite
+  "46fa8b0f3d2e23f473d93dd9551e15a5e2910d69",   // Z2 (25.12) : der Vorschlag unter den Feldern « Verbrauch », 8,5 mit Komma
+  "b349d31dd1304848345cea97b90fb1d4fc222706",   // ZWILLING-SMART-2 (25.12, lot 45) : « Ablehnen » und « Zurücknehmen » sagen, wer im Plan bleibt
 ]);

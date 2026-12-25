@@ -104,7 +104,7 @@ export async function abschlussPunkte({ basis, heute }) {
   const istOffen = ist ? Object.entries(ist).filter(([id, r]) => r && je.has(id) && istUnentschieden({ ist: r, plan: { von: je.get(id).von, bis: je.get(id).bis } })).length : null;
   let belege = null, kosten = null;
   if (kraft) { const { belegFehlt } = await import("../../../../kraftstoff/logic.js"); belege = kraft.anfragen.filter((a) => a && !a.geloescht && a.schichtInfo && imMonat(a.schichtInfo.datum, monat) && belegFehlt(a, new Date(`${heute}T12:00:00`))).length; }
-  if (st) { const { offeneVorschlaege } = await import("../../../../statistik/logic.js"); kosten = offeneVorschlaege((st.alleKosten || []).filter((k) => k && imMonat(k.datum, monat)), st.zuordnungen); }
+  if (st) { const { offeneKosten } = await import("../../../../statistik/offeneKosten1225.js"); kosten = offeneKosten(st, allEinsaetze({ weeks: wochen })).filter((k) => imMonat(k.datum, monat)).length; }
   let lnBis = null, lnOhneTermin = 0;
   if (lnState && dokumente) {
     const { alle: a } = lnListen({ wochen, stamm, lnState, dokumente, heute });
@@ -240,9 +240,8 @@ export const MODULE_LN_GELD = Object.freeze([
   m("zuordnung", "Kosten-Zuordnung", "prof.statistiker", ["mod.statzuord"], "statzuord", "Schlägt für jede Kostenposition die Baustelle vor.",
     async ({ basis, heute }) => {
       const w = await alle(basis, ["statistik", "wochen"]);
-          const [{ kostenZuordnungListe }, { zuordnungBefund }] = await Promise.all([import("../../../../statistik/logic.js"), import("../../../../zwillingRegler/verhalten/geldZwilling.js")]);
-      const baustellen = [...new Set(allEinsaetze({ weeks: w[1] }).map((e) => e.baustelle).filter(Boolean))];
-      return { rechne: (d) => { const b = zuordnungBefund(d); return { ...b, zeilen: (b.zeilen || []).map((z) => ({ ...z, wer: String(z.wer || "").replace(/ \[[a-z_]+\]$/, "") })) }; }, daten: { liste: kostenZuordnungListe({ kostenPositionen: w[0].alleKosten || [], decisions: w[0].zuordnungen || {}, einstellungen: w[0].einstellungen || null, baustellen }), heute } };
+          const [{ kostenListe }, { zuordnungBefund }] = await Promise.all([import("../../../../statistik/offeneKosten1225.js"), import("../../../../zwillingRegler/verhalten/geldZwilling.js")]);
+      return { rechne: (d) => { const b = zuordnungBefund(d); return { ...b, zeilen: (b.zeilen || []).map((z) => ({ ...z, wer: String(z.wer || "").replace(/ \[[a-z_]+\]$/, "") })) }; }, daten: { liste: kostenListe(w[0], allEinsaetze({ weeks: w[1] })), heute } };
     }, rechnen, { schwer: true, quellen: ["statistik", "wochen"] }),
   m("kosten", "Kosten je Baustelle", "prof.statistiker", ["mod.statkosten", "mod.kosten"], "statkosten", "Rechnet die Kosten je Baustelle aus dem Gemessenen voraus.", statistik("kosten"), rechnen, { schwer: true, quellen: ["statistik", "geld", "wochen", "stamm"] }),
   m("wirtschaft", "Wirtschaftlichkeit", "prof.statistiker", ["mod.rentab", "mod.finanzen"], "rentab", "Zeigt je Baustelle, was sie bringt, gemessen und vorausgerechnet.", statistik("rentab"), rechnen, { schwer: true, quellen: ["statistik", "geld", "wochen", "stamm"] }),

@@ -9,7 +9,7 @@
 export const ECHTZEIT_KARTE = {
   "app:aufgabenfilter": [["koordination"]],
   "app:berichtleser": [["koordination"],["tagesbericht"]],
-  "app:stammdaten": [["abschluss"],["anschlaege"],["antraege"],["bestaetigung"],["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"],["dateien"],["datencenter"],["durchfuehrung"],["einsatzsteuerung"],["erloeszuordnung"],["fahrgemeinschaft"],["fuhrpark"],["ketten"],["kraftstoff"],["ln"],["lohn"],["lohnkosten"],["material"],["notifications"],["planungsfaelle"],["projekte"],["sonstige_antraege"],["statistik"],["unbestaetigt"],["unterkunft"],["verwaltung"],["zwilling-ma"]],
+  "app:stammdaten": [["abschluss"],["akten"],["anschlaege"],["antraege"],["bestaetigung"],["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"],["dateien"],["datencenter"],["durchfuehrung"],["einsatzsteuerung"],["erloeszuordnung"],["fahrgemeinschaft"],["fuhrpark"],["ketten"],["kraftstoff"],["ln"],["lohn"],["lohnkosten"],["material"],["notifications"],["planungsfaelle"],["projekte"],["projektierung"],["sonstige_antraege"],["statistik"],["unbestaetigt"],["unterkunft"],["verwaltung"],["zwilling-ma"]],
   "app:uk-bedarf:geo-extern": [["unterkunft"]],
   "backup:excel-import:latest": [["projekte"]],
   "chat:abteilung_gesten_eigene": [["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"]],
@@ -346,6 +346,7 @@ export const ECHTZEIT_OHNE_LESER = [
   "ln:design_1211",
   "ln:drehen",
   "ln:entfernen_reihenfolge_1121",
+  "ln:fehlt",
   "ln:gesten_ehrlich_1121",
   "ln:in_korrektur_glocke_1130",
   "ln:kopf_alle_baustellen_1223",
@@ -405,6 +406,7 @@ export const ECHTZEIT_OHNE_LESER = [
   "plan:fahrt_nach_planaenderung",
   "plan:fahrzeug_bedarf",
   "plan:geaendert",
+  "plan:konfliktWeg",
   "plan:krank_offen_hinweis_1130",
   "plan:material_nicht_bereit",
   "plan:nicht_gesendet_hinweis",
@@ -431,5 +433,6 @@ export const ECHTZEIT_OHNE_LESER_PRAEFIX = [
   "foto:verlust:",
   "ln:sakra:",
   "plan:schreiben:",
-  "state:nachtraege:"
+  "state:nachtraege:",
+  "state:unterkunft:"
 ];

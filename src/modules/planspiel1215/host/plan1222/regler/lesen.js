@@ -7,6 +7,8 @@ import { LESER, rechteAus } from "../../quellen.js";
 import { traegerLesen, nurHauptprofilAn } from "../../../../zwillingRegler/traeger.js";
 import { sollZielePorten } from "../../../../zwillingRegler/eineSeite/sollZiele.js";
 import { stufe5Porten, stufe5An } from "../../../../zwillingRegler/stufe5/stand.js";
+import { zahlenPorten, schwellenAdminAn } from "../../../../zwillingRegler/selbst/schwellenZahlen.js";   // « Ab wie vielen Fällen? » (zwilling:schwellen_admin_1224)
+import { FRIST_PORTEN } from "../../../../zwillingRegler/einstellungen1225/fristen1225.js";
 import { fristenKatalog, BEDINGUNG_FRISTEN } from "../../../../zwillingRegler/leitstand/fristenWirken.js";
 import { bedingungSollAn } from "../../../gesten/soll.js";
 import { dossierLesen } from "../../../../zwillingRegler/conceptReste/reglerReste.js";
@@ -25,6 +27,7 @@ const werEinstellt = (f) => (o) => (LEITUNG.includes(o.profil) || (schalterAn(RE
 
 /** Ce que le catalogue lit. Les six premières : les mêmes fonctions que la ville. */
 export const REGLER_LESER = Object.freeze({
+  betriebswerte: () => FRIST_PORTEN.lesen(),   // die Fristen des Betriebs : nur wer sie verlangt (`betriebswerte: true`), « Einstellungen » der App hat ihre eigenen Zeilen dafür
   soll: LESER.soll,
   regler: LESER.regler,
   selbst: LESER.selbst,
@@ -36,10 +39,11 @@ export const REGLER_LESER = Object.freeze({
   traeger: werEinstellt(() => (nurHauptprofilAn() ? traegerLesen() : null)),
   profilziel: () => sollZielePorten().profilLesen(),
   stufe5: nurLeitung(() => (stufe5An() ? stufe5Porten().lesen() : null)),
+  schwellen: nurLeitung(() => (schwellenAdminAn() ? zahlenPorten().lesen() : null)),
   pult: nurLeitung(({ profil }) => pultLesen({ profil })),
   dossier: nurLeitung(() => dossierLesen()),   // les 120 dernières décisions (Ziele, Fristen, Selbstständigkeit)
 });
-const NAMEN = Object.keys(REGLER_LESER);
+const NAMEN = Object.keys(REGLER_LESER).filter((n) => n !== "betriebswerte");
 
 /** Les Fristen que l'app connaît (valeur de départ, unité), sous ses propres clés. */
 export const bekannteFristen = () => [...fristenKatalog(), ...BEDINGUNG_FRISTEN].filter((f) => !f.element.includes("<"));
@@ -48,14 +52,16 @@ export const bekannteFristen = () => [...fristenKatalog(), ...BEDINGUNG_FRISTEN]
  * → { soll, regler, …, bekannt } ; chaque lecture tombée = null. `quellen` : ce que l'hôte a déjà lu (app._q) n'est pas relu ;
  * `nur` : relire seulement ces noms (après un geste).
  */
-export async function reglerLesen({ profil = null, heute = "", quellen = {}, leser = REGLER_LESER, nur = null } = {}) {
+export async function reglerLesen({ profil = null, heute = "", quellen = {}, leser = REGLER_LESER, nur = null, betriebswerte = false } = {}) {
   const aus = { ...(quellen || {}) };
-  const zuLesen = nur || NAMEN.filter((n) => aus[n] == null);
+  if (betriebswerte) aus.betriebswerteAn = true;
+  const zuLesen = nur || [...NAMEN, ...(aus.betriebswerteAn ? ["betriebswerte"] : [])].filter((n) => aus[n] == null);
   const werte = await Promise.all(zuLesen.map((n) => Promise.resolve().then(() => (leser[n] ? leser[n]({ profil, heute }) : null)).then((r) => (r == null || r.fehler ? null : r), () => null)));
   zuLesen.forEach((n, i) => { aus[n] = werte[i]; });
   aus.bekannt = bekannteFristen();
   aus.stufe5An = stufe5An();
-  aus.bedingungSollAn = bedingungSollAn();
+  aus.schwellenAn = schwellenAdminAn();
+  aus.bedingungSollAn = bedingungSollAn(); aus.lohnWirktAn = schalterAn("vernetzung:wirkung_lohn_1217") === true;   // sans elle, le serveur refuse le niveau d'un Ablauf de la paie (0A000)
   return aus;
 }
 
@@ -63,5 +69,5 @@ export async function reglerLesen({ profil = null, heute = "", quellen = {}, les
 export function reglerRechte(q = {}, profil = null) {
   const wahr = (x, k) => !!(x && x[k] === true);
   return { ...rechteAus(q, profil), profilzielRegeln: wahr(q.profilziel, "darf_regeln"), traegerRegeln: wahr(q.traeger, "darf_regeln"),
-    verteilungRegeln: wahr(q.katalog, "darf_regeln"), stufe5Darf: wahr(q.stufe5, "darf_setzen"), ablaufDarf: wahr(q.pult, "darf") };
+    verteilungRegeln: wahr(q.katalog, "darf_regeln"), stufe5Darf: wahr(q.stufe5, "darf_setzen"), schwellenDarf: wahr(q.schwellen, "darf"), betriebswertRegeln: wahr(q.betriebswerte, "darf_regeln"), ablaufDarf: wahr(q.pult, "darf") };
 }

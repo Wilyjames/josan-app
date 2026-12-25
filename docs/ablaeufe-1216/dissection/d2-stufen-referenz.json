@@ -1,5 +1,5 @@
 {
- "_zweck": "DISSECTION-2bis (16.12) — la référence COMMUNE des niveaux d'autonomie 1–5 (STUFEN, src/modules/zwillingRegler/etape7/stand.js:104-110) pour le périmètre D2. Un geste cite une entrée par `stufen.ref` et ne détaille que ses écarts. Chaque niveau dit ce que le jumeau fait (`tut`) et le chemin de code qui l'EXÉCUTE (`pfad`), ou « Regler ohne Wirkung » avec le cas et le branchement. Source : code lu (lignes citées), jamais un texte.",
+ "_zweck": "DISSECTION-2bis (16.12) — la référence COMMUNE des niveaux d'autonomie 1–5 (STUFEN, src/modules/zwillingRegler/etape7/stand.js:112-118) pour le périmètre D2. Un geste cite une entrée par `stufen.ref` et ne détaille que ses écarts. Chaque niveau dit ce que le jumeau fait (`tut`) et le chemin de code qui l'EXÉCUTE (`pfad`), ou « Regler ohne Wirkung » avec le cas et le branchement. Source : code lu (lignes citées), jamais un texte.",
  "stufen": {
   "1": "Informieren — Der Zwilling meldet (stand.js:96)",
   "2": "Vorschlagen — Der Zwilling schlägt Optionen vor (stand.js:97)",
@@ -11,11 +11,11 @@
   "selbststaendigkeit_bereich": {
    "wo": "zwilling_selbststaendigkeit_setzen(p_stufe, p_domaene, p_grund) — supabase/migrations/20261214120200_autopilot_autonomie.sql:32 (table versionnée zwilling_selbststaendigkeit :40)",
    "granularitaet": "domaine (bereich : global, ablaeufe, geld, kommunikation, konformitaet, leistung, planung, ressourcen, terrain, zentral, projekte)",
-   "lu_par": "autopilot_stufe(domaine) supabase/migrations/20261214120200_autopilot_autonomie.sql:182 ; client autopilot_stufen_lesen supabase/migrations/20261214120400_autopilot_lecteur.sql:28 → src/lib/autopilot/autopilot.js:46-65 (autopilotStufe / autopilotDarf)",
+   "lu_par": "autopilot_stufe(domaine) supabase/migrations/20261214120200_autopilot_autonomie.sql:182 ; client autopilot_stufen_lesen supabase/migrations/20261214120400_autopilot_lecteur.sql:28 → src/lib/autopilot/autopilot.js:46-67 (autopilotStufe / autopilotDarf)",
    "regel": "≤ 2 propose · 3 prépare et attend un Ja · ≥ 4 agit seul (autopilot.js:33, AUTOPILOT_REGEL :37)"
   },
   "zeile": {
-   "wo": "zwilling_autonomie_setzen(p_id, p_stufe) — supabase/migrations/20261214120200_autopilot_autonomie.sql:139 (Geschäftsführung seule, 42501) ; client src/modules/zwillingRegler/etape7/stand.js:72",
+   "wo": "zwilling_autonomie_setzen(p_id, p_stufe) — supabase/migrations/20261214120200_autopilot_autonomie.sql:139 (Geschäftsführung seule, 42501) ; client src/modules/zwillingRegler/etape7/stand.js:80",
    "granularitaet": "ligne du catalogue serveur zwilling_katalog (≈ un pas / un geste rattaché par zwilling_anker)",
    "lu_par": "zwilling_autonomie_stufe supabase/migrations/20261214120200_autopilot_autonomie.sql:129 → zwilling_autonomie_darf supabase/migrations/20261213090000_zwilling_regler.sql:493 (service_role) → zwilling_eine_hand_netz supabase/migrations/20261213120000_zwilling_alle_sinne.sql:141-148 (Netz : « selbstständig erst ab Stufe 4 »)"
   },
@@ -174,7 +174,7 @@
    "src/modules/tagesbericht/netzSteuerung.js:23",
    "src/modules/tagesbericht/schrittSteuerung.js:55, 181-191",
    "src/modules/tagesbericht/stufe3Vorschlag.js:2-10, 107",
-   "src/modules/zwillingRegler/etape7/stand.js:104-110"
+   "src/modules/zwillingRegler/etape7/stand.js:112-118"
   ]
  },
  "stufen_befunde": {
@@ -415,7 +415,7 @@
    {
     "lot": "projekte1",
     "text": "La réponse du client à un Nachtrag n'est détectée nulle part : le circuit s'arrête à « eingereicht » jusqu'à une saisie humaine.",
-    "ou": "src/modules/projekte/repository.js:736"
+    "ou": "src/modules/projekte/repository.js:738"
    },
    {
     "lot": "projekte2",
@@ -423,7 +423,7 @@
    },
    {
     "lot": "projekte2",
-    "text": "Seul réglage d'autonomie réellement LU : la Frist « relance / nachtrag » du Leitstand (src/modules/projekte/nachtragModell.js:79 et :364, q1FristWirkt / q1Portee de src/modules/zwillingRegler/leitstand/fristenWirken.js:212-218, sous zwilling:q1_konzept_1213) — elle règle quand un Nachtrag « Beantragt » devient « nachfassen », mais n'agit qu'à l'écran (aucune cloche) : à ajouter comme Regler « gelesen ohne Wirkung » du domaine projekte."
+    "text": "Seul réglage d'autonomie réellement LU : la Frist « relance / nachtrag » du Leitstand (src/modules/projekte/nachtragModell.js:79 et :364, q1FristWirkt / q1Portee de src/modules/zwillingRegler/leitstand/fristenWirken.js:220-226, sous zwilling:q1_konzept_1213) — elle règle quand un Nachtrag « Beantragt » devient « nachfassen », mais n'agit qu'à l'écran (aucune cloche) : à ajouter comme Regler « gelesen ohne Wirkung » du domaine projekte."
    },
    {
     "lot": "projekte2",

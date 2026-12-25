@@ -5,7 +5,7 @@
 //  Ce n'est un ordre permanent que si la phrase COMMENCE par le rythme, ou si elle porte jour ET heure et que le reste est un ordre
 //  (« Bereite jeden Freitag um 15 Uhr die LN vor »). « Wer arbeitet jeden Freitag? » et « Plane Adel jeden Freitag … » n'en sont pas.
 // ============================================================
-import { lesen } from "./grammatik.js";
+import { uhrInZiffern } from "./uhrGesagt1225.js"; import { lesen } from "./grammatik.js";
 import { uhrzeitLesen } from "./dauerauftraege.js"; import { mitGrenze } from "../wortGrenze.js";
 
 const TAGE = [
@@ -41,7 +41,7 @@ const gross = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
 const AN_MICH = /^\s*(?:bitte\s+)?(?:sag|sage|zeig|zeige|schick|schicke|nenn|nenne|melde|gib)\s+mir\b/iu;
 /** @returns `null` (pas un ordre permanent), ou `{ satz, rhythmus, fehlt }` — `fehlt` : « uhrzeit », « ein_tag », « auftrag ». */
 export function dauerAusSatz(text) {
-  const t = String(text || "").trim();
+  const t = uhrInZiffern(String(text || "").trim());
   if (!t) return null;
   const funde = [];
   TAGE.forEach((w, i) => {
@@ -60,11 +60,11 @@ export function dauerAusSatz(text) {
   const weg = [...funde, ...(u ? [u] : [])].sort((a, b) => b.von - a.von);
   let rest = t;
   for (const w of weg) rest = rest.slice(0, w.von) + " " + rest.slice(w.bis);
-  const satz = gross(sauber(rest)).replace(/^(?:sag|sage|nenn|nenne|melde|gib|schick|schicke)(?=\s+mir\b)/iu, "Zeig");   // der Auftrag läuft später allein : « Zeig mir … » liest Wily als Frage, « Sag mir … » nähme er für eine Nachricht
+  const satz = gross(sauber(rest)).replace(/^(?:sag|sage|nenn|nenne|melde|gib|schick|schicke)(?=\s+mir\b)/iu, "Zeig").replace(/^Zeig\s+mir\s*:\s*(?=\S)/u, "").replace(/^:\s*/u, "");   // der Auftrag läuft später allein : « Zeig mir … » liest Wily als Frage, « Sag mir … » nähme er für eine Nachricht
   if (!vorn) {
     const l = u && satz ? lesen(satz) : null, anMich = !u && !!satz && AN_MICH.test(t);   // S1 24.12 : « Sag mir jeden Montag die offenen Posten » ist ein Dauerauftrag, dem die Uhrzeit fehlt, keine Nachricht an jemanden
     if (!anMich && (!l || !l.verb || ["plane", "dupliziere", "tausche"].includes(l.verb))) return null;
-  } else if (/\?\s*$/.test(t)) return null;
+  } else if (/\?\s*$/.test(t) && !(u && /:\s/u.test(t.slice(u.von)))) return null;   // 25.12. : « Jeden Tag um 7 Uhr: Wer fehlt heute? » ist ein Dauerauftrag, der eine Frage stellt
   const tage = new Set(funde.map((f) => (f.taeglich ? "t" : f.tag)));
   if (tage.size > 1 || (vorn && re(`(?:${TAGE.join("|")})${Z}`).test(satz.slice(0, 24)) && /^(und|et|i|și|ve|and)\s/iu.test(satz))) return { satz, rhythmus: null, fehlt: "ein_tag" };
   if (!satz) return { satz: "", rhythmus: null, fehlt: "auftrag" };

@@ -158,7 +158,7 @@ export function MaAnfragen({ nav, anfragen = [], titel = "Neue Anfragen von Mita
   const n = gruppen.reduce((s, g) => s + g.anzahl, 0);
   const [auf, setAuf] = useState(true);
   return (
-    <section className="lnp-gruppe" data-ordnung="ma-anfragen" style={{ borderLeft: "3px solid var(--akzent)", padding: "var(--sp-3)", gap: "var(--sp-2)", marginBottom: "var(--sp-4)" }}>
+    <section className="lnp-gruppe" data-ordnung="ma-anfragen" style={{ borderLeft: "var(--ma-eingang-rand, 3px solid var(--akzent))", padding: "var(--sp-3)", gap: "var(--sp-2)", marginBottom: "var(--sp-4)" }}>
       <button type="button" className="lnp-g-kopf" aria-expanded={auf} onClick={() => setAuf(!auf)}
         style={{ justifyContent: "space-between", background: "none", border: 0, padding: 0, cursor: "pointer", font: "inherit", textAlign: "left", minHeight: "var(--tap)" }}>
         <h4 style={{ ...TITEL, fontSize: "var(--fs-md)" }} data-ordnung="ma-anfragen-titel">{`${tt(titel)} (${zahlDe(n)})`}</h4>

@@ -986,7 +986,7 @@
      "devrait": false
     }
    ],
-   "doutes": "Même geste préparé par Wily (Auftrag aufgabe-zuweisen, src/lib/assistent/wissen/vollHandeln.js:92) avec niveau de la ligne catalogue."
+   "doutes": "Même geste préparé par Wily (Auftrag aufgabe-zuweisen, src/lib/assistent/wissen/vollHandeln.js:93) avec niveau de la ligne catalogue."
   },
   {
    "id": "todo.aufgabePruefen",
@@ -1752,15 +1752,15 @@
       "5": "apprendre l'Abteilung choisie par type de source"
      },
      "ausfuehrung": {
-      "1": "src/lib/assistent/wissen/vollHandeln.js:161 (niveau < 3 : vorbereitet, ouvre l'écran todos)",
-      "2": "src/lib/assistent/wissen/vollHandeln.js:161 (même chemin que 1 : 1 et 2 ne diffèrent pas)",
-      "3": "src/lib/assistent/wissen/vollHandeln.js:152 (niveau ≥ 3 : wartetAufJa, exécute après Ja)",
+      "1": "src/lib/assistent/wissen/vollHandeln.js:163 (niveau < 3 : vorbereitet, ouvre l'écran todos)",
+      "2": "src/lib/assistent/wissen/vollHandeln.js:163 (même chemin que 1 : 1 et 2 ne diffèrent pas)",
+      "3": "src/lib/assistent/wissen/vollHandeln.js:154 (niveau ≥ 3 : wartetAufJa, exécute après Ja)",
       "4": "Regler ohne Wirkung — le niveau 4 est lu (vollHandeln.js:151) mais rend la même chose que 3 : rien n'agit seul",
       "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (zwillingRegler/etape7/stand.js:95)"
      },
      "regel": {
       "akteur": "autopilot",
-      "daten": "tâches ouvertes sans porteur ou d'une Abteilung qui ne répond pas (offeneFristen) ; ligne catalogue 9963932999 src/lib/assistent/wissen/vollHandeln.js:92",
+      "daten": "tâches ouvertes sans porteur ou d'une Abteilung qui ne répond pas (offeneFristen) ; ligne catalogue 9963932999 src/lib/assistent/wissen/vollHandeln.js:93",
       "schwelle": "tâche sans besitzerRolle ou Abteilung source = VORSCHLAG_ROLLE (src/modules/todo/logic.js:188)",
       "sichtbar": "cloche aufgabeZugewiesenNotif + Verlauf aufgabe_geaendert",
       "zurueck": "réattribuer par le même geste (zuweisungsNutzlast efface porteur et Frist, src/modules/todo/aufgabe.js:608)"
@@ -1777,7 +1777,7 @@
     "ou": "src/modules/todo/components/AufgabePanel.jsx:309"
    },
    "erkennung": {
-    "heute": "src/lib/assistent/wissen/vollHandeln.js:222 (geste aufgabe-zuweisen proposé depuis zwilling_mein_offen)",
+    "heute": "src/lib/assistent/wissen/vollHandeln.js:224 (geste aufgabe-zuweisen proposé depuis zwilling_mein_offen)",
     "brancher": "détecter une tâche sans porteur dans state:koordination"
    },
    "signal_aus": [
@@ -1792,8 +1792,8 @@
    "domaene": "komm",
    "regler": {
     "wo": [
-     "src/lib/assistent/wissen/vollHandeln.js:92",
-     "src/lib/assistent/wissen/vollHandeln.js:143"
+     "src/lib/assistent/wissen/vollHandeln.js:93",
+     "src/lib/assistent/wissen/vollHandeln.js:145"
     ],
     "granularite": "ablauf"
    },

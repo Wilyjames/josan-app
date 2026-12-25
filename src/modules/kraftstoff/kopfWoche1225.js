@@ -17,9 +17,9 @@ export function kopfWocheVon(week, jetzt = new Date()) {
 export function useWechsel(wert, tun) { const [alt, setAlt] = useState(wert); if (alt !== wert) { setAlt(wert); tun(wert); } }
 
 const inWoche = (datum, key) => !!datum && periodenKey(datum, "woche") === key;
-/** Le filtre d'un onglet : `an` quand une autre semaine est choisie et que la personne n'a pas demandé toutes les semaines. */
+/** Le filtre d'un onglet : `an` quand une autre semaine est choisie et que la personne n'a pas demandé toutes les semaines. Un kopf avec `gehoert` (un mois, un Quartal : statistik/kopfZeit1225.js) décide lui-même pour chaque ligne. */
 export function useWochenFilter(kopf) {
-  const [alle, setAlle] = useState(false); const key = kopf ? kopf.key : ""; useWechsel(key, () => setAlle(false));
-  const an = !!(kopf && kopf.andere && !alle);
-  return { an, kopf, setAlle, alle, nur: (liste, datum = anfrageZeitpunkt) => (an ? (liste || []).filter((x) => inWoche(datum(x), key)) : liste || []) };
+  const [alle, setAlle] = useState(false); const key = kopf ? kopf.key : null; useWechsel(key, () => setAlle(false));
+  const an = !!(kopf && kopf.andere && !alle), passt = (x, datum) => (kopf.gehoert ? kopf.gehoert(x) : inWoche(datum(x), key));
+  return { an, kopf, setAlle, alle, nur: (liste, datum = anfrageZeitpunkt) => (an ? (liste || []).filter((x) => passt(x, datum)) : liste || []) };
 }

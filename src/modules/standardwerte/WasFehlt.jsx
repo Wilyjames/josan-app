@@ -3,7 +3,7 @@
 //  Classes existantes seulement (aucune CSS nouvelle). Changer : le droit de la section (`darf`) ; les Standardwerte : la Leitung (serveur).
 //  Props : sd, setStammdaten, weeks, darf, drole, onZiel, toast. Un bouton n'apparaît que si le profil a l'écran ; la ligne dit toujours qui saisit. `tueren`, `startDaten` : bancs et scène.
 // ============================================================
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react"; import { einstellenDarf } from "../../lib/planspielRecht1223.js"; import { simAbsichtSetzen } from "../zwillingRegler/q6/simAbsicht.js";
 import { tt } from "../../i18n.js";
 import { frage } from "../../lib/frage.js";
 import { aktiveBaustellenNamen } from "../../lib/woche.js";
@@ -103,6 +103,7 @@ export default function WasFehlt({ sd: sdRoh, setStammdaten, weeks = null, darf 
       <p role="status">{z.offen.length ? satz : tt("Es fehlt nichts.")}{laden ? ` · ${tt("Wird geladen")} …` : ""}</p>
       <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: "0.6rem" }}>{z.offen.map(zeile)}{alles ? z.gut.map(zeile) : null}</ul>
       {z.gut.length ? <button type="button" className="linkbtn" aria-expanded={alles} onClick={() => setAlles(!alles)}>{alles ? tt("In Ordnung ausblenden") : `${z.gut.length} ${tt("in Ordnung anzeigen")}`}</button> : null}
+      {onZiel && einstellenDarf(true) ? <button type="button" className="linkbtn" data-geste="alle-einstellungen" onClick={() => { simAbsichtSetzen({ tab: "einstellungen" }); onZiel({ view: "zwilling_regler" }); }}>{tt("Alle Einstellungen des Zwillings")}</button> : null}
     </div>
   );
 }

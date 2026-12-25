@@ -15,6 +15,7 @@ it.each([
   ["leg bitte an mangel an, hanau, absperrbake steht falsch, und gib ihn dem joris", "Erfasse eine Abweichung zu Hanau Gbf: Absperrbake steht falsch. Beheben soll es Joris Fernbach"],
   ["mach den mangel in hanau zu, foto hab i gsehn, passt", "Schließ die Abweichung in Hanau Gbf: Foto gesehen, passt"],
   ["beim mangel im tunnel stimmt die priorität ned, tu die rauf auf hoch", "Bewerte die Abweichung in Mustertal Tunnel als hoch"],
+  ["Stuf den Mangel in Kassel herab", "Bewerte die Abweichung in Kassel Strecke als gering"],
   ["Bitte die Frist für die Maßnahme Beleuchtung Tunnel auf 8. Jänner verlängern und den Grund dazuschreiben: Lieferverzug.", "Verlängere die Frist der Maßnahme Beleuchtung Tunnel bis 08.01.: Lieferverzug"],
   ["verschieb ma die kontrolle von kassel, montag geht ned, na mach donnerstag draus", "Bereite den Kontrollbogen für Kassel Strecke am Donnerstag vor"],
   ["tu ma a aufgabe rein für morgen in da früh, unterlagen fürs audit sortieren, dank dir", "Leg mir eine Aufgabe an: Unterlagen fürs audit sortieren, bis morgen"],
@@ -53,3 +54,4 @@ it("Leg mir eine Aufgabe an : in die eigene Liste, auch ohne das Recht, Aufgaben
   expect(b.buero.id).toBe("aufgabe-mir"); expect(b.blockiert).toBe(false); expect(await offen()).toHaveLength(0); const l = await auftragAusfuehren(b.auftrag, { akteur: { name: "Quin Prüfer", rolle: "qm" }, tueren: Tu(), speicher: null, frage: "x" }); expect(l.ok, JSON.stringify(l.bericht)).toBe(true); expect(await offen()).toMatchObject([{ titel: "Unterlagen sortieren", besitzerRolle: "qm", quelle: "selbst" }]);
   const w = await rueckgaengigAusfuehren(l, { tueren: Tu(), akteur: { name: "Quin Prüfer" } }); expect(w.ok, JSON.stringify(w)).toBe(true); expect(await offen()).toHaveLength(0); expect(bueroBefehl("Weise der Verwaltung eine Aufgabe zu: Vertrag prüfen, bis Freitag", { ...o, kontext: { drole: "chefin" } }).buero.id).toBe("aufgabe");
 });
+it("Z0 25.12 : « setz die Frist bei der Maßnahme … auf » verlängert, sie legt keine an", () => { expect(satz("Setz die Frist bei der Maßnahme Handlampen auf den 15.01.2027")).toMatch(/^Verlängere die Frist der Maßnahme Handlampen bis/u); });

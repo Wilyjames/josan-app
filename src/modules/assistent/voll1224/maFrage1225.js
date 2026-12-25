@@ -22,6 +22,7 @@ const T = "(\\p{L}{3,}|\\d{1,2}\\.?)";
 export function tageWorte(roh) {
   const mo = (m) => MONATE.indexOf(m.toLowerCase()) + 1, gut = (n) => n && n >= 1 && n <= 31; let s = txt(roh);
   s = s.replace(new RegExp(`(^|\\s)(${MON})\\s+${T}\\s+(?:bis|-)\\s+(?:zum\\s+)?${T}(?=$|[\\s,.])`, "giu"), (g, v, m, a, b) => { const x = zahlWert(a), y = zahlWert(b); return gut(x) && gut(y) && y > x ? `${v}${x}.${mo(m)}. bis ${y}.${mo(m)}.` : g; });
+  s = s.replace(new RegExp(`(^|\\s)${T}\\s+(${MON})\\s+bis\\s+(?:zum\\s+)?${T}(?=$|[\\s,.])(?!\\s*(?:uhr|${MON}))`, "giu"), (g, v, a, m, b) => { const x = zahlWert(a), y = zahlWert(b); return gut(x) && gut(y) && y > x ? `${v}${x}.${mo(m)}. bis ${y}.${mo(m)}.` : g; });   // Z0 25.12 : « elf januar bis fünfzehn »
   s = s.replace(new RegExp(`(^|\\s)${T}\\s+(und|bis)\\s+(?:zum\\s+)?${T}\\s+(${MON})(?![\\p{L}])`, "giu"), (g, v, a, w, b, m) => { const x = zahlWert(a), y = zahlWert(b); return gut(x) && gut(y) && (w.toLowerCase() === "bis" ? y > x : y === x + 1) ? `${v}${x}.${mo(m)}. bis ${y}.${mo(m)}.` : g; });
   return s.replace(new RegExp(`(^|\\s)${T}\\s+(${MON})(?![\\p{L}])`, "giu"), (g, v, a, m) => { const x = zahlWert(a); return gut(x) ? `${v}${x}.${mo(m)}.` : g; });
 }
@@ -34,7 +35,7 @@ const NAME = { mo: "Montag", di: "Dienstag", mi: "Mittwoch", do: "Donnerstag", f
 /** Der gemeinte Tag, so wie ihn die Fragen verstehen : « am Dienstag », « morgen », « nächste Woche » ; "" : keiner gesagt. */
 export function tagGesagt(s) {
   const w = /\b(montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)(?![\p{L}])/iu.exec(s); if (w) return `am ${NAME[w[1].slice(0, 2).toLowerCase()]}`;
-  const d = /\b(\d{1,2}\.\d{1,2}\.)/u.exec(s); if (d) return `am ${d[1]}`; if (/\bübermorgen\b/iu.test(s) || /(?:^|\s)übermorgen/iu.test(s)) return "übermorgen"; if (/\bmorgen\b/iu.test(s) && !/\bheute\s+morgen\b/iu.test(s)) return "morgen";
+  const d = /\b(\d{1,2}\.\d{1,2}\.)/u.exec(s); if (d) return `am ${d[1]}`; if (/(?:\b|\B(?=[äöüÄÖÜ]))übermorgen\b/iu.test(s) || /(?:^|\s)übermorgen/iu.test(s)) return "übermorgen"; if (/\bmorgen\b/iu.test(s) && !/\bheute\s+morgen\b/iu.test(s)) return "morgen";
   if (/\bnächste\S*\s+woche\b|(?:^|\s)nächste\S*\s+woche/iu.test(s)) return "nächste Woche"; if (/\bheute\b|\bjetzt\b/iu.test(s)) return "heute"; if (/\bdiese\S*\s+woche\b/iu.test(s)) return "diese Woche"; return "";
 }
 const BUERO = (q, wort = "Ja, Büro fragen") => ({ frage: "Soll ich das Büro fragen?", chips: [{ text: wort, frage: `Mein Anliegen: ${gross(q)}` }] });
@@ -53,8 +54,9 @@ const schichtenAm = (M, iso) => (meineSchichten((M && M.weeks) || [], { name: M 
 /** Gebrochen oder mundartlich, mit dem ganzen Inhalt : zuerst das Thema, dann was die Person dazu gesagt hat (Z0, 25.12., zweite Prüfung). Nichts Gesagtes geht still verloren. */
 function maThema(q, { M, jetzt }) {
   const s = tageWorte(q.replace(/\s+/gu, " ")), hat = (x) => re(x).test(s), t = tagGesagt(s), frag = hat("\\?|\\b(?:wann|wo|wer|wen|wem|wie|was|warum|wieso|welche\\S*|wie\\s*viel\\S*)\\b"), wer = kollegeIm(s, M), worte = gross(q);
+  if (hat("\\bmitfahr\\S*|\\bfahr\\S*\\b.*\\bmit\\b") && hat("\\b(?:bei|mit)\\s+wem\\b")) return { satz: `Mit wem fahre ich ${t || "heute"}?` };   // Z0 25.12 : « mitfahrn bei wem heid » ist eine Frage, nie die Zusage
   // Tausch und Nachricht an einen Kollegen, den der Satz nennt
-  if (wer && hat("\\btausch\\S*") && !frag && !hat("\\b(?:ausgemacht|abgemacht|abgesprochen|sag\\s+ja|will\\s+mit\\s+mir|möchte\\s+mit\\s+mir)\\b")) return { satz: `Ich möchte die Schicht${t ? ` ${t}` : ""} mit ${wer.name} tauschen` };
+  if (wer && hat("\\btausch\\S*") && !frag && !hat("\\b(?:nehme?|annehm\\S*|angenommen|einverstanden|ablehn\\S*|lehne|ausgemacht|abgemacht|abgesprochen|sag\\s+ja|will\\s+mit\\s+mir|möchte\\s+mit\\s+mir)\\b")) return { satz: `Ich möchte die Schicht${t ? ` ${t}` : ""} mit ${wer.name} tauschen` };
   const an0 = wer ? /^(\p{L}+)\s+(?:bitte\s+)?(?:schreiben|sagen|bescheid\s+(?:sagen|geben)),?\s+(?:dass\s+)?(.{4,})$/iu.exec(q) : null;
   const an = wer && !/:\s/u.test(q) && !hat("\\bbescheid\\b") ? /^(?:bitte\s+)?(?:schreib|sag|frag|richt)\S*\s+(?:(?:bitte|mal|dem|der|den|am|an|em)\s+)*(\p{L}+)[\s,]+(.{4,})$/iu.exec(q) : null;
   if (an && an[1].toLowerCase() === wer.vor.toLowerCase() && !/^(?:und|oder|von|vom|ob|wann|wo|was|wie)\b/iu.test(an[2])) return { satz: `Schreib ${wer.vor}: ${gross(an[2].replace(/^dass\s+/iu, ""))}` };
@@ -90,13 +92,13 @@ function maThema(q, { M, jetzt }) {
   // krank, mit mehr Worten : eine Krankmeldung, kein Brief
   if (hat("\\bkrank\\b") && !frag && !SCHEIN.test(s) && !wer && !hat("\\b(?:kind|frau|mann|kollege\\S*|sohn|tochter|mutter|vater|nicht\\s+krank|war|wieder|gesund|bis|vom)\\b") && !/^ich\s+bin\s+(?:morgen\s+|heute\s+)?krank$/iu.test(s) && hat("\\b(?:ich|bin)\\b") && hat("\\b(?:nicht|nix)\\s+(?:komm\\S*|arbeit\\S*)|\\bbüro\\b|\\b(?:bauch|fieber|kopf|rücken|erkält\\S*)\\b")) return { satz: t === "morgen" ? "Ich bin morgen krank" : t && t !== "heute" && !/woche/iu.test(t) ? `Ich bin krank ab ${t.replace(/^am\s+/u, "")}` : "Ich bin krank" };
   // Urlaub
-  if (!/^wie\s*viele?\s+urlaub\S*\s+hab\S*\s+ich(?:\s+noch)?\W*$/iu.test(s) && hat("\\burlaub\\S*") && hat("\\b(?:noch\\s+da|übrig|rest|alles\\s+weg|aufgebraucht|wie\\s*viele?)\\b") && !hat("\\b(?:zurück\\S*|storn\\S*|genehmigt|ab|vom)\\b") && !wer) return { satz: "Wie viele Urlaubstage habe ich noch?" };
+  if (!/^wie\s*viele?\s+urlaub\S*\s+hab\S*\s+ich(?:\s+noch)?\W*$/iu.test(s) && hat("\\burlaub\\S*") && hat("(?:\\b|\\B(?=[äöüÄÖÜ]))(?:noch\\s+da|übrig|rest|alles\\s+weg|aufgebraucht|wie\\s*viele?)\\b") && !hat("\\b(?:zurück\\S*|storn\\S*|genehmigt|ab|vom)\\b") && !wer) return { satz: "Wie viele Urlaubstage habe ich noch?" };
   if (hat("\\burlaub\\S*") && hat("\\b(?:angenommen|genehmigt|bestätigt|abgelehnt|durch)\\b") && (frag || hat("^(?:hat|ist|wurde|haben)\\b|\\boder\\b")) && !wer) { const m = re(`(${MON})`).exec(s); return { satz: `Ist mein Urlaub${m ? ` im ${gross(m[1])}` : ""} genehmigt?` }; }
   const zr = /\b(\d{1,2}\.\d{1,2}\.)\s+bis\s+(\d{1,2}\.\d{1,2}\.)/u.exec(s); if (zr && hat("\\burlaub\\S*") && s !== q && !frag && !hat("\\b(?:zurück\\S*|weg|storn\\S*|versch\\S*|statt|nicht|absag\\S*)\\b")) return { satz: `Ich möchte Urlaub vom ${zr[1]} bis ${zr[2]}` };
   // Arbeit an einem Tag, der einen Namen hat
   const fest = FEST.find(([w]) => hat(`\\b${w}\\b`)); if (fest && hat("\\b(?:arbeit\\S*|frei|schicht|dienst|eingeteilt|dran)\\b") && !hat("\\b(?:urlaub|zuschl\\S*|geld|möchte|will)\\b")) return { satz: `Was arbeite ich am ${fest[1]}?` };
   // Unterkunft, Treffpunkt
-  if (hat("\\b(?:schlafe?n?|übernacht\\S*)\\b") && (frag || hat("\\badresse\\b"))) return { satz: `Wo schlafe ich ${t || "heute"}?` };
+  if (hat("(?:\\b|\\B(?=[äöüÄÖÜ]))(?:schlafe?n?|übernacht\\S*)\\b") && (frag || hat("\\badresse\\b"))) return { satz: `Wo schlafe ich ${t || "heute"}?` };
   if (hat("\\btreffpunk\\S*|\\btreffen\\b") && hat("\\bnächste\\S*\\s+(?:schicht|arbeit|dienst)\\b") && !/^schreib/iu.test(s)) return { satz: "Wo ist der Treffpunkt?" };
   // Leistungsnachweis : der gesagte Tag, der gesagte Ort
   if (hat("\\b(?:leistungsnachweis\\S*|ln)\\b")) {
@@ -114,7 +116,7 @@ function maThema(q, { M, jetzt }) {
 export function maFrage(roh, { welt = null, jetzt = new Date() } = {}) {
   const vorn = txt(roh); if (vorn.length >= 6 && vorn.length < 300 && !/^[^:]{3,40}:\s/u.test(vorn) && !/^Melde meine Ist-Zeiten\b/u.test(vorn)) { const th = maThema(vorn, { M: welt && welt.ma, jetzt }); if (th && !(th.satz && th.satz.toLowerCase().replace(/[?.!]+$/u, "") === vorn.toLowerCase().replace(/[?.!]+$/u, ""))) return th; }
   const q = txt(roh).replace(/\bu(?:h)?r\s+laub(\S*)/giu, "Urlaub$1").replace(/(^|\s)über\s+stunden(?![\p{L}])/giu, "$1Überstunden").replace(/\bnisch?t\b/giu, "nicht"); if (q.length < 6 || /^Melde meine Ist-Zeiten\b/u.test(q) || /^(?:schreib|sag|frag)\S*\s+(?:der|dem|den|meinem|unserem)\s|^[^:]{3,40}:\s/iu.test(q)) return null;   // eine fertige Bitte (« Schreib der Disposition: … ») bleibt, wie sie ist
-  const M = welt && welt.ma, s = tageWorte(q.replace(/\b(?:äh+m?|ähm|hm+)\b/giu, " ").replace(/\s+/gu, " ")), t = tagGesagt(s), hat = (x) => re(x).test(s), frag = hat("\\?|\\b(?:wann|wo|wer|wen|wem|wie|was|warum|wieso|welche\\S*|wie\\s*viel\\S*)\\b");
+  const M = welt && welt.ma, s = tageWorte(q.replace(/(?:\b|\B(?=[äöüÄÖÜ]))(?:äh+m?|ähm|hm+)\b/giu, " ").replace(/\s+/gu, " ")), t = tagGesagt(s), hat = (x) => re(x).test(s), frag = hat("\\?|\\b(?:wann|wo|wer|wen|wem|wie|was|warum|wieso|welche\\S*|wie\\s*viel\\S*)\\b");
 
   // --- zwei Sachen in einem Satz : « ich fahr mit eigene auto, sag Sverre muss nicht warten » ; keine geht verloren, die Person wählt die erste
   const zweite = /^(.{8,}?)[\s,.]+(?:und\s+)?(?:sag|schreib)\S*\s+(?:bitte\s+)?(?!Bitte|Bescheid|Büro|Chef|Dispo|Team|Alle|Allen|Mir|Uns|Ihm|Ihr)(\p{Lu}\p{Ll}{2,})[\s,]+(.{5,})$/u.exec(q);
@@ -152,7 +154,10 @@ export function maFrage(roh, { welt = null, jetzt = new Date() } = {}) {
   if (hat("\\b(?:telefon\\S*|nummer|handy\\S*|anrufen)\\b") && hat("\\bfahrer\\S*\\b") && !hat("\\b(?:kaputt|verloren|neue)\\b") && !hat("^(?:schreib|sag)")) return { f: { kopf: "Die Nummer von deinem Fahrer steht nicht in deiner App.", mehr: ["Das Büro kann ihn anrufen."], frage: "Was möchtest du tun?", chips: [{ text: "Büro fragen", frage: `Schreib der Disposition: Ich brauche die Nummer von meinem Fahrer${t ? ` (${t})` : ""}` }, { text: "Wer holt mich ab?", frage: `Wer holt mich ${t ? `${t} ` : ""}ab?` }] } };
 
   // --- meine Schicht, mein Team, mein Weg : das Thema und der gesagte Tag
-  if (!hat("\\b(?:gestern|vorgestern|letzte\\S*|vorige\\S*|gearbeitet|arbeitete|war|waren)\\b") && hat("\\bmit\\s+wem\\b|\\bwer\\s+(?:arbeitet|kommt|ist|sind)\\s+(?:alles\\s+|noch\\s+)?mit\\s+mir\\b") && !hat("\\b(?:fahr\\S*|mitfahr\\S*|sprech\\S*|rede)\\b")) return { satz: `Mit wem arbeite ich ${t || "heute"}?` };
+  const team = hat("\\b(?:mein|unser)\\S*\\s+(?:team|truppe|mannschaft|kolonne)\\b");
+  if (team && hat("\\bwelche\\S*\\b|\\bwomit\\b") && hat("\\b(?:autos?|wagen|bus|fahrzeuge?)\\b|\\bwomit\\b")) return { satz: `Mit welchem Auto fahre ich ${t || "heute"}?` };
+  if (team && frag && hat("\\b(?:fehlt|fehlen|abwesend|krank|vollständig|komplett|nicht\\s+da)\\b")) return { f: { kopf: `Wer ${t || "heute"} fehlt, steht nicht in deiner App. Das weiß das Büro.`, mehr: [], frage: "Was möchtest du tun?", chips: [{ text: "Wer ist eingeplant?", frage: `Mit wem arbeite ich ${t || "heute"}?` }, { text: "Kollege fehlt melden", frage: "Ein Kollege fehlt" }, { text: "Büro fragen", frage: `Schreib der Disposition: ${gross(q)}` }] } };
+  if (!hat("\\b(?:gestern|vorgestern|letzte\\S*|vorige\\S*|gearbeitet|arbeitete|war|waren)\\b") && hat("\\bmit\\s+wem\\b|\\bwer\\s+(?:arbeitet|kommt|ist|sind)\\s+(?:alles\\s+|noch\\s+)?mit\\s+mir\\b") && !hat("\\b(?:fahr\\S*|mitfahr\\S*|sprech\\S*|rede)\\b")) return { satz: `Mit wem arbeite ich ${t || "heute"}${hat("\\bnacht\\s*schicht\\b") ? " in der Nachtschicht" : ""}?` };
   if (hat("\\bwer\\s+(?:kommt|holt|nimmt|fährt)\\b") && hat("\\b(?:mich|mir)\\b") && !hat("\\bmein\\s+auto\\b|\\bwerkstatt\\b")) return { satz: `Wer holt mich ${t ? `${t} ` : ""}ab?` };
   if (hat("\\b(?:was\\s+(?:mache|bin)\\s+ich|ich\\s+(?:mache|bin)\\s+was)\\b") && t && hat("\\b(?:sipo|sakra|sas|bahnübergang\\S*|helfer|sicherung\\S*)\\b")) return { satz: `Was arbeite ich ${t}?` };
   if (hat("\\bnachtschicht\\S*") && hat("\\b(?:wann|anfang)\\b|(?:^|\\s)nächste\\s+nachtschicht") && !hat("\\bwoche\\b")) return { satz: "Wann ist meine nächste Nachtschicht?" };

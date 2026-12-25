@@ -32,7 +32,7 @@ export function unterwegsBaustelle(q, z, h) {
 
   const krank = ANDERER_KRANK_SATZ.exec(q);
   if (krank && /\b(?:bis|ab|seit|von\s+\S+\s+bis)\b/iu.test(q)) return null;   // ein Zeitraum : die Karte « Krankmeldung » nimmt beide Tage (A6, 24.12.), hier ginge das Ende verloren
-  if (krank) { const wer = txt(krank[1]).replace(/^(?:den|die|der|herrn?|frau)\s+/iu, "").replace(new RegExp(`\\s*(?:ab\\s+|für\\s+)?\\b(?:heute|morgen|übermorgen)\\b`, "giu"), "").replace(/\s*\b(?:am|für)\s+(?:den\s+)?\d{1,2}\.\d{1,2}\.(?:\d{2,4})?/giu, "").trim();
+  if (krank) { const wer = txt(krank[1]).replace(/^(?:den|die|der|herrn?|frau)\s+/iu, "").replace(new RegExp(`\\s*(?:ab\\s+|für\\s+)?(?:\\b|\\B(?=[äöüÄÖÜ]))(?:heute|morgen|übermorgen)\\b`, "giu"), "").replace(/\s*\b(?:am|für)\s+(?:den\s+)?\d{1,2}\.\d{1,2}\.(?:\d{2,4})?/giu, "").trim();
     return h.kennt(wer, welt) ? { satz: `${wer} ist ${iso === heute ? "heute" : `am ${anzeigeTag(iso)}`} krank` } : { f: F(`Den Namen „${wer}“ finde ich nicht.`, { frage: "Wer ist krank? Sag bitte Vor- und Nachnamen.", weiter: `Krank ist ${iso === heute ? "heute" : `am ${anzeigeTag(iso)}`} ` }) }; }
   if (anAlle(q)) return teamWahl("Verstanden, eine Nachricht an ein Team.", "Welches Team meinst du?", (o) => h.anTeam(q, o, iso));
 
@@ -47,7 +47,7 @@ export function unterwegsBaustelle(q, z, h) {
     return teamWahl(kopf, "Für welche Baustelle soll ich die Einsatzleitung fragen?", (o) => auftrag("der Einsatzleitung", `Für ${o} am ${anzeigeTag(iso)} ${/\bfehlt\b/u.test(kopf) ? "fehlt" : "fehlen"} noch ${was}. Bitte einteilen`));
   }
   if (TANKEN.test(q) && !BELEG.test(q) && /\b(?:brauch\S*|muss|müssen|leer|kein\S*)\b/iu.test(q) && rolle !== "kraftstoff") return { f: F("Geld zum Tanken beantragt der Fahrer in seiner App, im Bereich Tank.", { frage: "Soll ich der Kraftstoff-Abteilung Bescheid geben?", chips: [{ text: "Ja, Bescheid geben", frage: auftrag("der Kraftstoffabteilung", "Wir brauchen Kraftstoff, bitte bei mir melden") }] }) };
-  const g = DING_FEHLT.test(q) && !/\bfehlt\s+(?:heute|morgen)\s+auf\b/iu.test(q) ? GERAET.exec(q) : null;
+  const g = !/^(?:bitte\s+)?(?:leg|erfass|verläng|verlänger|setz|änder|trag|zieh|lehn|schließ|öffne|storn)\p{L}*\s[^:]+:\s/iu.test(q) && DING_FEHLT.test(q) && !/\bfehlt\s+(?:heute|morgen)\s+auf\b/iu.test(q) ? GERAET.exec(q) : null;
   if (g && rolle !== "material") { const kaputt = /\b(?:kaputt|defekt|leer)\b/iu.test(q), ding = g[1][0].toUpperCase() + g[1].slice(1); return { f: F(`Verstanden: ${ding} ${kaputt ? "geht nicht mehr" : "fehlt"}.`, { frage: "Soll ich der Materialwirtschaft Bescheid geben?", chips: [{ text: "Ja, Bescheid geben", frage: auftrag("der Materialwirtschaft", `${ding} ${kaputt ? "ist kaputt" : "fehlt"}, bitte Ersatz bereitstellen`) }] }) }; }
   if ((URLAUB.test(q) || WUNSCH_URLAUB.test(q)) && !/\bbrauch\S*\s+(?:die|den|das|eine)\b/iu.test(q)) return { satz: "Melde Urlaub" };   // l'ordre que Josan prépare : il ouvre le formulaire, envoyé là-bas seulement
   return null;

@@ -225,6 +225,8 @@ const HAUS = {
     projektierung_erinnerung | Projektierung fertig machen | person | projektierung
     mehrleistung_gemeldet | Mehr Arbeit als im Vertrag gemeldet | geld
     mehrleistung_bestaetigt | Mehr Arbeit bestätigt | geld
+    auftrag_geaendert | Auftrag geändert | person
+    kontrolle | Bitte um einen Kontrollbogen | person
     nachtrag_abrechenbar | Nachtrag kann in die Rechnung | geld`,
   "finanzen finanzen": `
     rechnung_bezahlt | Rechnung bezahlt | auskunft
@@ -269,6 +271,7 @@ const HAUS = {
     dossier_entschieden | Vorgang entschieden | auskunft
     kette_freigabe_noetig | Freigabe für einen Schritt nötig | person`,
   "kommunikation msgs": `
+    info | Hinweis einer Abteilung | person
     whatsapp_rueckmeldung | Antwort per WhatsApp | person
     signal_sammlung | Sammelmeldung | auskunft | lage`,
   "administrator datencenter": `

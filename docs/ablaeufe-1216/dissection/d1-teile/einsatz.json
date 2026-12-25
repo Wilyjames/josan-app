@@ -1411,7 +1411,7 @@
      "cible": "fahrgemeinschaftenRepository.bestaetigen"
     }
    ],
-   "ecran": "Fahrgemeinschaft › Vorschläge (src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:176)",
+   "ecran": "Fahrgemeinschaft › Vorschläge (src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:177)",
    "bouton": "Bestätigen",
    "declencheur": "clic",
    "profil": "fahrgemeinschaft",
@@ -1445,7 +1445,7 @@
      "cible": "fahrgemeinschaftenRepository.ablehnen"
     }
    ],
-   "ecran": "Fahrgemeinschaft › Vorschläge (src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:191)",
+   "ecran": "Fahrgemeinschaft › Vorschläge (src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:192)",
    "bouton": "Ablehnen (mit Grund)",
    "declencheur": "clic",
    "profil": "fahrgemeinschaft",
@@ -1550,7 +1550,7 @@
      "cible": "unterkunftRepository.belegen"
     }
    ],
-   "ecran": "Unterkunft › Häuser (src/modules/unterkunft/components/UnterkunftHaeuser.jsx:282) ; Unterkunft › Bedarf (UnterkunftBedarf.jsx:220 sammelZuweisen) ; sucheUnterbringung.js:40",
+   "ecran": "Unterkunft › Häuser (src/modules/unterkunft/components/UnterkunftHaeuser.jsx:283) ; Unterkunft › Bedarf (UnterkunftBedarf.jsx:220 sammelZuweisen) ; sucheUnterbringung.js:40",
    "bouton": "Einquartieren",
    "declencheur": "clic",
    "profil": "unterkunft",
@@ -1560,7 +1560,7 @@
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/projekte/repository.js:733",
+     "ou": "src/modules/projekte/repository.js:735",
      "quoi": "nachtrag_eingereicht à la GF",
      "devrait": false
     }
@@ -1596,7 +1596,7 @@
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/projekte/repository.js:737",
+     "ou": "src/modules/projekte/repository.js:739",
      "quoi": "nachtrag_entschieden au Projektmanager (motif obligatoire si abgelehnt/storniert, befehle.metier.js:244)",
      "devrait": false
     }
@@ -1643,7 +1643,7 @@
      "cible": "statistikRepository.zuordnungSetzen"
     }
    ],
-   "ecran": "Statistik › Kosten-Zuordnung (src/modules/statistik/components/StatistikBereich.jsx:455 et :499 « Vorschlag annehmen »)",
+   "ecran": "Statistik › Kosten-Zuordnung (src/modules/statistik/components/StatistikBereich.jsx:446 et :499 « Vorschlag annehmen »)",
    "bouton": null,
    "declencheur": "clic",
    "profil": "statistiker",

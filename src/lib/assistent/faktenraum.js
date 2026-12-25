@@ -58,7 +58,7 @@ import { nkSichtbarFuer, nkStatus, nkOffeneSchritte } from "../audit/nichtkonfor
 import { SPERRE } from "../../modules/einsatzsteuerung/logic.js";
 import { wasFehlt } from "../../modules/zeitbefund/logic.js";
 import { LN_AKZEPTIERT_ST } from "../../modules/ln/logic.js";
-import { rohVon } from "./freieSaetze1225.js"; import { schriftlich, reinerSatz } from "./gesprochen.js"; import { einspringenFuer } from "./einspringenFuer.js"; import { lnWarteschlange, warteschlangeBilanz, dossierMeta } from "../../modules/ln/dossier.js"; import { wissenAn } from "./wissen/vertrag.js"; import { wissenStellen, wissenStellenFuerDomain, domainErkennen, ALLE_DOMAENEN, KETTE_DOMAENEN } from "./wissen/stellen.js"; import { zielFuerText } from "../smart/katalogZiel1214.js"; import { planbarFrageAn, nurFrage, fragtPlanbar } from "./wissen/planbar1224.js"; import { fragenTuer } from "./wissen/fragen/tuer.js"; import { SMART_KATALOG } from "../smart/katalog.js"; /* JOSAN VOLL (Z1, 13.12.2026) */ import { istBuero } from "../einsatzbereich.js"; import { szenarioStellen } from "./wissen/szenario.js";   // Z1 josan:voll_handeln_1213
+import { rohVon } from "./freieSaetze1225.js"; import { schriftlich, reinerSatz } from "./gesprochen.js"; import { einspringenFuer } from "./einspringenFuer.js"; import { lnWarteschlange, warteschlangeBilanz, dossierMeta } from "../../modules/ln/dossier.js"; import { wissenAn } from "./wissen/vertrag.js"; import { beispielPruefer, wissenStellen, wissenStellenFuerDomain, domainErkennen, ALLE_DOMAENEN, KETTE_DOMAENEN } from "./wissen/stellen.js"; import { zielFuerText } from "../smart/katalogZiel1214.js"; import { planbarFrageAn, nurFrage, fragtPlanbar } from "./wissen/planbar1224.js"; import { fragenTuer } from "./wissen/fragen/tuer.js"; import { SMART_KATALOG } from "../smart/katalog.js"; /* JOSAN VOLL (Z1, 13.12.2026) */ import { istBuero } from "../einsatzbereich.js"; import { szenarioStellen } from "./wissen/szenario.js";   // Z1 josan:voll_handeln_1213
 
 const txt = (v) => clean(v == null ? "" : String(v));
 
@@ -1229,6 +1229,8 @@ export const ansichtFuerFrage = (id) => {
  */
 /** Die Namen der Häuser, sobald sie gelesen sind : « die Pension » meint das eine Haus dieser Art (A5, 24.12.2026). */
 function hausNamen(welt) { const e = welt && welt.fragen && welt.fragen.unterkunft, l = (e && e.wert && e.wert.liste) || (welt && welt.wissen && welt.wissen.r_unterkuenfte); return Array.isArray(l) ? l.filter((u) => u && !u.deletedAt && !u.archiviert).map((u) => txt(u.name)).filter(Boolean) : []; }
+/** Die Titel der Projekte, sobald sie gelesen sind (nur wer sie öffnen darf, hat sie). */
+function projektNamen(welt) { const e = welt && welt.fragen && welt.fragen.projekteListe, l = e && e.wert && e.wert.projekte; return Array.isArray(l) ? l.filter((p) => p && !p.deletedAt).map((p) => txt(p.titel)).filter(Boolean) : []; }
 export function woerterDerWelt(welt) {
   const sd = welt && welt.data ? welt.data.stammdaten : null;
   const weeks = wochenVon(welt) || [];
@@ -1245,6 +1247,7 @@ export function woerterDerWelt(welt) {
       ? sd.mitarbeiter.map((m) => txt(m && m.name)).filter(Boolean) : [],
     funktionen: FUNKTIONS_KATALOG.map((f) => txt(f.kuerzel)).filter(Boolean),
     haeuser: hausNamen(welt),
+    projekte: projektNamen(welt),
   };
 }
 
@@ -1269,6 +1272,7 @@ export function grammatikErkennen(text, welt = null) {
 /** « Wie viele … », « die schlimmste », « geschlossen » : la liste des écarts ouverts n'y répond pas (leser/frei.js). */
 const ABW_FREI = /\b(wie ?viele?|anzahl|meisten|wenigsten|schlimmste\w*|schwerste\w*|geschlossen\w*|abgeschlossen\w*|behoben|ursachen?|wartet|wie lange|dauert)\b/i;
 /** Z0 24.12 : ein Auftrag, den keine Karte genommen hat, bekommt nie eine Auskunft, als wäre er getan (auftragOffen1224.js). */
+const BEISPIEL_GEHT = new Map(); beispielPruefer((satz, kontext) => { if (!einsAn()) return true; const k = `${kontext.drole}|${satz}`; if (!BEISPIEL_GEHT.has(k)) BEISPIEL_GEHT.set(k, !frageLesen(satz, kontext, null).refus); return BEISPIEL_GEHT.get(k); });
 export function frageStellen(roh, kontext = null, welt = null) { const text = einsAn() && typeof roh === "string" ? ohneFehlstart(roh) : roh, e = frageEine(text, kontext, welt); return einsAn() ? mitZweiter(text, e, (q) => frageEine(q, kontext, welt)) : e; }   // MA-1 25.12 : zwei Fragen in einem Satz, keine geht verloren
 function frageEine(text, kontext = null, welt = null) { const liste = einsAn() && kontext && kontext.drole ? ohneVerb(text) || ohneDatei(text) : null, e = frageLesen(liste || text, kontext, welt); if (!einsAn()) return e; const r = refusEhrlich(text, e, kontext, () => (fragenTuer() && !(welt && welt.ohneFragen) ? fragenTuer().fragenVorschlaege(text, kontext, welt) : null)); return auftragGebiet(text, auftragEhrlich(text, antwortStattFrage(liste || text, r, (q) => frageLesen(q, kontext, welt), woerterDerWelt(welt)), kontext), kontext, fragenTuer() ? (id) => fragenTuer().werDarf(id, kontext) : null); }
 function frageLesen(text, kontext = null, welt = null) {

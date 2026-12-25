@@ -36,11 +36,21 @@ it("Angabe ändern und zurück ; verschicken fragt zuerst, was fehlt ; ins Archi
   const s = await karte("Schick den Leistungsnachweis LN-104 an die Sakra", k); expect(s.titel || "").toMatch(/Sakra/u); await nichtMehr("Leg den Leistungsnachweis LN-104 ins Archiv", k, /Warum/u); const fremd = bueroBefehl("Leg den Leistungsnachweis LN-104 ins Archiv: doppelt", { welt: WELT, kontext: K("lnb"), jetzt: JETZT }); expect(!!(fremd && fremd.buero && fremd.buero.fremd) || !fremd).toBe(true);
   await gut("Leg den Leistungsnachweis LN-104 ins Archiv: doppelt angelegt", k); expect(dok().zustand).toBe("archiviert");
 });
+it("Angabe ändern ohne Nummer : die Person findet den Leistungsnachweis ; die neue Baustelle zählt nicht als Suchwort (Z0)", async () => {
+  const k = K("master"); await ln(); const z = (f) => dok().tabellen.blatt1.map((r) => (r[f] && r[f].wert) || r[f]);
+  const l = await gut(`Ändere im Leistungsnachweis bei Erika Beispiel am ${DE(vorMo + 1)} die Pause auf 45`, k); expect(z("pause")).toEqual(["30", "30", "45"]); await weg(l); expect(z("pause")).toEqual(["30", "30", "30"]);
+  await gut(`Ändere im Leistungsnachweis bei Max Muster am ${DE(vorMo)} die Funktion auf SA`, k); expect(z("taetigkeit")[0]).toBe("C"); await nichtMehr(`Ändere im Leistungsnachweis bei Max Muster am ${DE(vorMo)} die Funktion auf Kapitän`, k, /Welche Funktion/u);
+  await nichtMehr("Ändere im Leistungsnachweis die Pause auf Hanau", k, /Welcher Leistungsnachweis/u);
+});
 it("Dokument : Stand setzen und wegnehmen, neues Dokument anfordern", async () => {
   const k = K("master"); MEM["state:verwaltung"] = { maDokumente: [{ id: "d1", mitarbeiterId: "m1", dateiId: "fd1", fname: "vertrag.pdf", ablaufAm: T(10) }, { id: "d2", mitarbeiterId: "m2", dateiId: "fd2", fname: "ausweis.pdf", ablaufAm: T(12) }], dokumentTypen: [] }; const S = () => Object.values(MEM["state:dateien_status"] || {});
   let lauf = await gut("Setz das Dokument vertrag.pdf auf bearbeitet", k); expect(S().map((x) => x.status)).toEqual(["bearbeitet"]); await weg(lauf); expect(S()).toEqual([]);
   await gut("Setz das Dokument vertrag.pdf auf in Bearbeitung", k); lauf = await gut("Entferne den Bearbeitungsstand vom Dokument vertrag.pdf: falsch angeklickt", k); expect(S()).toEqual([]); await weg(lauf); expect(S().map((x) => x.status)).toEqual(["in_bearbeitung"]);
   await gut("Fordere von Max Muster den neuen Vertrag an, er läuft ab", k); const { notificationsRepository } = await import("../../modules/notifications/repository.js"); expect((await notificationsRepository.meldungenVomTyp(["unterlage_angefordert"])).map((x) => [x.an, x.id])).toEqual([["ma:m1", expect.stringContaining("unterlage-angefordert:")]]);
+});
+it("Büro-Kondition eintragen und zurück, mit und ohne eine frühere", async () => {
+  const k = K("lohn"); MEM["state:buerokonfig"] = {}; const a = await gut("Setz die Büro-Kondition von Max Muster auf 2.400 Euro Fixgehalt", k); expect(MEM["state:buerokonfig"].m1).toMatchObject({ modus: "fix", fixgehalt: 2400 }); await weg(a, k); expect(MEM["state:buerokonfig"].m1).toBeUndefined();
+  MEM["state:buerokonfig"] = { m1: { modus: "fix", fixgehalt: 2500, stundenMonat: 160, von: "x", ts: "2026-01-01" } }; const b = await gut("Setz die Büro-Kondition von Max Muster auf 120 Stunden im Monat", k); expect(MEM["state:buerokonfig"].m1).toMatchObject({ modus: "stunden", stundenMonat: 120 }); await weg(b, k); expect(MEM["state:buerokonfig"].m1).toMatchObject({ modus: "fix", fixgehalt: 2500, stundenMonat: 160 });
 });
 it("Büro-Kondition wegnehmen und zurück", async () => {
   const k = K("lohn"); MEM["state:buerokonfig"] = { m1: { modus: "fix", fixgehalt: 2500, stundenMonat: 160, von: "x", ts: "2026-01-01" } }; const lauf = await gut("Nimm die Büro-Kondition von Max Muster weg: arbeitet nicht mehr im Büro", k); expect(MEM["state:buerokonfig"].m1).toBeUndefined(); await weg(lauf, k); expect(MEM["state:buerokonfig"].m1).toMatchObject({ modus: "fix", fixgehalt: 2500, stundenMonat: 160 });

@@ -951,6 +951,16 @@
     ]
    ]
   },
+  "src/modules/ln/components/LnHinweise.jsx": {
+   "lignes": 19,
+   "tranches": [
+    [
+     1,
+     19,
+     "Neuf, lu en entier le 2026-12-25 : bandeau des autres semaines (nombre, six semaines au plus, chacune une fois) et LnPruefPanel, posés sous le contenu ; hinweiseOben : en haut seulement pour « pruefen » et « fehlend », ou sans la structure ; aucune lecture, aucune écriture"
+    ]
+   ]
+  },
   "src/modules/ln/components/LnIkon.jsx": {
    "lignes": 50,
    "tranches": [
@@ -2427,12 +2437,17 @@
    ]
   },
   "src/modules/ln/rueckweg1224.js": {
-   "lignes": 151,
+   "lignes": 168,
    "tranches": [
     [
      1,
      151,
      "Neuf, lu en entier le 24.12.2026 : le retour de chaque ordre du domaine ln ; une porte ne défait que ce qui a été écrit, sinon elle refuse ; motif obligatoire, Verlauf gardé ; mêmes files et mêmes droits que l'aller."
+    ],
+    [
+     152,
+     168,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : ablehnungZuruecknehmen : ne reprend que NOTRE refus (rec.pruefTs === am, état encore « abgelehnt », état d'avant connu et différent) ; remet st, motif, note, compteur, pruefTs d'avant ; écrit la copie serveur si dualSchreiben, journal ln_ablehnung_zurueckgenommen avec motif obligatoire, enlève les cloches du refus sauf ln-eingereicht, ferme l'entrée du refus, cloche au collaborateur dans sa langue (un envoi raté est seulement noté en console)"
     ]
    ]
   },
@@ -2493,6 +2508,16 @@
      1,
      19,
      "OF-1 : crochet qui lit les projets (projekteRepository.liste l.16, lecture) seulement si ln:projekt_buero_1203 est AN ; sinon null. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/ln/useLnDokumente1225.js": {
+   "lignes": 24,
+   "tranches": [
+    [
+     1,
+     24,
+     "Neuf, lu en entier le 2026-12-25 : lecture seule des têtes de documents (dokumenteListeAbfrage, même clé de cache) pour que menu, cockpits et Aufgaben ne comptent plus manquant un Nachweis rempli dans l'app ; seulement pour les profils dont le menu LN lit déjà ces têtes ; null quand non lu ou en erreur : la liste compte alors comme sans elles"
     ]
    ]
   },
@@ -2597,12 +2622,17 @@
    ]
   },
   "src/modules/ln/zwillingLn1225.js": {
-   "lignes": 8,
+   "lignes": 15,
    "tranches": [
     [
      1,
      8,
      "Neuf, lu en entier le 25.12 : les jours sans LN comme choses du Zwilling (ln:<Montag>:<Kasten>-<Tag>) ; pur."
+    ],
+    [
+     9,
+     15,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : lnDanach : la phrase d'avant le « Ja » ; refus : le jour reste sans Nachweis valable ; acceptation : compte les autres jours du même Kasten qui en attendent encore un ; un Nachweis sur plusieurs jours rend une phrase vide plutôt qu'un compte faux"
     ]
    ]
   },
@@ -2788,6 +2818,16 @@
      1,
      150,
      "Logique pure de l'Alarm-Zentrale du Nachtrag-Tracker (clé read_from projekte:nachtrag_tracker) : Handlung à 5 issues (l.52-58), ntInPruefung, blocs par Los via trackerStand ou modellStand (schalter NACHTRAG_MODELL), Handlungsbedarf top 3 + 1re RE offen ; lvAlarmeTracker (l.146-176) fabrique les MELDUNGEN de cloche (préfixe LV_ALARM_PRAEFIX, étages jetzt/jetzt-erschoepft/laeuft/prognose, priorités kritisch/wichtig/info) pour LV_ALARM_EMPFAENGER — c'est la DÉTECTION de l'événement « position/budget en alarme », envoyée par LvWaechter. N'écrit rien, ne lit aucun niveau d'autonomie. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici. · Relu 24.12 : Projet fini : seul un dépassement se dit, plus de Prognose. Pur."
+    ]
+   ]
+  },
+  "src/modules/projekte/auftragGeaendert1225.js": {
+   "lignes": 28,
+   "tranches": [
+    [
+     1,
+     28,
+     "Neuf, lu en entier le 2026-12-25 : JUMEAU-3 (25.12) : ein genehmigter Nachtrag, der den Auftrag ändert (Regel aus v2/propagation/geldAuftrag.js), läutet je einmal bei Einsatzleitung, Fahrgemeinschaft und Unterkunft, feste Kennung je Profil und Nachtrag, ohne Betrag ; schreibt selbst nichts."
     ]
    ]
   },
@@ -3967,12 +4007,17 @@
    ]
   },
   "src/modules/projekte/nachtragTerrainRepository.js": {
-   "lignes": 153,
+   "lignes": 154,
    "tranches": [
     [
      1,
      153,
      "Les quatre portes du terrain, sous la clé (sinon TERRAIN_AUS) et torWache : mehrleistungMelden (l.46 : sSeriell/sSet state:mehrleistungen, dédoublonnage clientRequestId, Verlauf mehrleistung_gemeldet, cloche sendeAlle l.40 → dispo:projektmanager) ; mehrleistungUebernehmen (l.67 : droit nachtrag seul, statut uebernommen + nachtragId, refus si déjà relié à un autre Nachtrag, Verlauf, aucune cloche) ; nachtragNachweisErgaenzen (l.90 : union des Nachweise sur state:nachtraege, Verlauf nachtrag_nachweis_ergaenzt, aucune cloche) ; mehrleistungBestaetigen (l.115 : une fois, Verlauf + cloche mehrleistung_bestaetigt). Aucun niveau d'autonomie lu ; invalidation ['projekte']. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     154,
+     154,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : le dépôt redevient un objet nu et pontFrueh est appelé après lui : l'inventaire des portes relit ses méthodes ; mêmes écritures, même file du pont"
     ]
    ]
   },
@@ -4177,7 +4222,7 @@
    ]
   },
   "src/modules/projekte/repository.js": {
-   "lignes": 994,
+   "lignes": 996,
    "tranches": [
     [
      1,
@@ -4203,6 +4248,11 @@
      967,
      994,
      "Changement depuis le registre, relu le 25.12 (diff entier) : nachtragBild1224 et nachtragZurueckstellen : la décision d'un Nachtrag se reprend à l'image d'avant, motif obligatoire, droit nachtrag_entscheiden, Verlauf, cloches retirées."
+    ],
+    [
+     995,
+     996,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : aktenRepository : même retournement que nachtragTerrain (objet nu, pontFrueh après) ; anlegen : un Kunde fermé aux nouveaux ordres refuse le Projekt avec sa raison (kundeSperreText) ; Stammdaten illisibles : comme avant, pas de refus"
     ]
    ]
   },
@@ -6873,6 +6923,16 @@
      1,
      115,
      "Cockpit en LECTURE pour les profils Büro hors Leitung (clé netz:cockpit_alle_1204 + tagesbericht:netz) : cockpitTeilSicht met en mots netz_cockpit_teil (statut auto/fragt/ruht selon status.echt/automatisch — reflet du niveau du Netz, sans le régler), trois nombres, Läuft gerade, propositions « warten auf die Geschäftsführung » ; dépôt : une RPC netz_cockpit_teil l.108 (lecture, filtre serveur). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/AblaufTafel.jsx": {
+   "lignes": 11,
+   "tranches": [
+    [
+     1,
+     11,
+     "Neuf, lu en entier le 2026-12-25 : Leitwerk, « Entscheidungen & Abläufe » : l'écran des Abläufe est de nouveau ouvert, la page neuve vient après ; seule une Auszahlung demandée met la feuille du Lohn-Monat en tête. Ordonne, n'écrit rien."
     ]
    ]
   },

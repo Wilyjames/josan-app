@@ -11,6 +11,15 @@ export const wegVon = (ursache, id, i = 0) => { const w = WISSEN.get(k(ursache, 
 /** Was hinter den Knöpfen stand, ganz : inzwischen.js vergleicht es mit dem neu gelesenen Plan. */
 export const wissenVon = (ursache, id) => WISSEN.get(k(ursache, id)) || null;
 const grundVon = (ursache, id) => { const w = WISSEN.get(k(ursache, id)); return (w && w.grund) || ""; };
+/** Gerechnet, und kein Weg : der eine Grund für alle Dinge, vor dem Druck zu lesen (« Die Schicht … läuft schon seit 08:00 … », « Dafür ist gerade niemand frei. »). Verschiedene Gründe oder keiner : "". */
+export function ersatzGrund(ursache, dinge) {
+  const l = [...new Set((dinge || []).map((d) => grundVon(ursache, d.id)))], g = l.length === 1 ? l[0] : ""; if (/ läuft (?:schon )?seit | ist seit \d\d:\d\d vorbei|niemand frei/.test(g)) return g;
+  return /fehlt niemand mehr/.test(g) && ["person", "absage"].includes(ursache) ? g : "";
+}
+/** Sonst zählt der Rest doppelt : die erste Person behält im Plan die ganze Schicht (COORD, 25.12.). */
+export const ENDE_ERFASSEN = "Hat jemand die Schicht früher verlassen: bitte das wirkliche Ende dieser Person erfassen, sonst zählen die Stunden doppelt.";
+/** Für die Aufgabe : die laufende Schicht mit dem, der jetzt frei ist (`rest`, ersatzLoesen.js) ; sonst "". */
+export const ersatzRest = (ursache, dinge) => { const l = (dinge || []).map((d) => wissenVon(ursache, d.id)); return l.length && l.every((w) => w && w.rest === true) ? [...new Set(l.map((w) => w.grund)), ENDE_ERFASSEN].join("\n") : ""; };
 
 const namen = (l) => (l.length < 2 ? l[0] || "" : l.length === 2 ? `${l[0]} und ${l[1]}` : `${l[0]} und ${l.length - 1} weitere`);
 const satz = (w) => [w.bleibt ? "" : `${w.namen.length > 2 ? w.namen.join(", ") : namen(w.namen)} ${w.namen.length === 1 ? "kommt" : "kommen"} in den Wochenplan und ${w.namen.length === 1 ? "bekommt" : "bekommen"} den Plan.`, w.folgen.map((f) => `${f.replace(/\.$/, "")}.`).join(" "), w.bleibt ? "Wer neu dazukommt, bekommt den Plan." : "", w.rest ? (w.rest === 1 ? "Eine Schicht bleibt noch offen." : `${w.rest} Schichten bleiben noch offen.`) : ""].filter(Boolean).join(" ");

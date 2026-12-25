@@ -37,7 +37,7 @@ describe("Wily unterwegs", () => {
   it("clé AUS, ou sans profil de bureau : rien ne change", () => { an.wert = false; expect(u("Dario Beispiel ist heute krank")).toBeNull(); an.wert = true; expect(u("Dario Beispiel ist heute krank", { k: { person: K.person } })).toBeNull(); });
   it("quelqu'un manque : ce qui est vrai, une question, les liens ; jamais le mot « krank »", () => {
     const r = u("Dario Beispiel ist heute krank"); expect(texte(r)).toEqual(["Dario Beispiel ist heute noch nicht als abwesend eingetragen.", "Eingeteilt: 07:00 bis 15:00, Beispielhausen Bf.", "Soll ich Ersatz suchen?"]); eineFrage(r); expect(r.f.gesten[0].ziel).toMatchObject({ view: "plan", weekTag: "21.12-27.12.26", bi: 0 }); expect(JSON.stringify([r.f.saetze, r.f.vorschlaege.map((v) => v.text), r.f.gesten])).not.toMatch(/krank/i);   // nur im Auftrag, den die Person selbst so gesagt hat
-    expect(r.f.vorschlaege.map((v) => v.frage).at(-1)).toBe("Trag Dario Beispiel am 24.12.2026 krank ein");
+    expect(r.f.vorschlaege.map((v) => v.frage).at(-1)).toBe("Trag eine Krankmeldung für Dario Beispiel ein am 24.12.2026");
     const da = welt({ antraege: [{ name: "Dario Beispiel", maId: "m1", typ: "krank", status: "genehmigt", von: "2026-12-23", bis: "2026-12-27" }] }); expect(texte(u("Dario kommt heute nicht", { w: da }))[0]).toBe("Dario Beispiel ist heute schon als abwesend eingetragen.");
     expect(texte(u("Dario ist krank", { w: welt({ antraege: null }) }))[0]).toMatch(/nicht gelesen/); expect(texte(u("Ida Fantasius ist krank")).at(-1)).toBe("Soll ich die Abwesenheit eintragen?");
     // ohne Grund rät Wily nicht ; ein Auftrag oder ein Zeitraum geht sofort an die Karte ; wer nicht eintragen darf, fragt weiter die Verwaltung

@@ -3,7 +3,7 @@
 //  « wieviel stund ich gemacht letzte woche » bekam « Gut. Dann melde ich nichts », « hob i des tankgeld scho kriagt » öffnete eine neue Anfrage.
 //  Jede Regel ist eine Art zu fragen, nicht ein Satz. Der Tag, der Ort und der Name gehen mit. Heraus kommt der Satz, den Karte oder Antwort schon kennt, oder eine Rückfrage mit Knöpfen.
 // ============================================================
-import { bauSatz } from "./maBau1225.js";   // kurz gesagt auf der Baustelle, zuerst
+import { maAlltag } from "./maAlltag1225.js"; import { bauSatz } from "./maBau1225.js";   // kurz gesagt auf der Baustelle, zuerst
 const TAG = "(?:heute|morgen|übermorgen|gestern|(?:am\\s+)?(?:nächsten\\s+)?(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag))";
 const ZAHL = { null: 0, eins: 1, ein: 1, zwei: 2, drei: 3, vier: 4, fünf: 5, sechs: 6, sieben: 7, acht: 8, neun: 9, zehn: 10, elf: 11, zwölf: 12, dreizehn: 13, vierzehn: 14, fünfzehn: 15, sechzehn: 16, siebzehn: 17, achtzehn: 18, neunzehn: 19, zwanzig: 20, einundzwanzig: 21, zweiundzwanzig: 22, dreiundzwanzig: 23 };
 const Z = `(?:\\d{1,2}|${Object.keys(ZAHL).join("|")})`, zahl = (x) => (/^\d+$/u.test(x) ? Number(x) : ZAHL[x.toLowerCase()]);
@@ -14,7 +14,7 @@ const MIN = { dreißig: "30", fünfzehn: "15", fünfundvierzig: "45" }, uhr = (h
 
 /** → null · { satz } · { kopf, frage, chips } */
 export function maMeint(roh) {
-  const s = String(roh || "").trim().replace(/[\s.!]+$/u, ""), t = s.replace(/\?$/u, "").trim(); let m; if (!t || t.length > 200) return null; { const b = bauSatz(t, s); if (b) return b; } if (/:\s/u.test(t)) return null;
+  const s = String(roh || "").trim().replace(/[\s.!]+$/u, ""), t = s.replace(/\?$/u, "").trim(); let m; if (!t || t.length > 200) return null; { const b = maAlltag(s) || bauSatz(t, s); if (b) return b; } if (/:\s/u.test(t)) return null;
   const hat = (x) => R(x).test(t), satz = (x) => ({ satz: x }), tag = tagIn(t);
   if (hat("^(?:ich\\s+)?hab\\w*\\s+(?:" + TAG + "\\s+)?(?:ganz\\s+)?(?:meine\\s+|die\\s+)?(?:stunden|zeiten)\\s+(?:von\\s+)?(?:" + TAG + "\\s+)?(?:nicht\\s+eingetragen|vergessen)\\b") || hat("^(?:ich\\s+)?hab\\w*\\s+(?:ganz\\s+)?vergessen,?\\s+(?:meine\\s+)?(?:stunden|zeiten)\\b") || hat("^(?:stunden|zeiten)\\s+vergessen$")) return tag && !/morgen/iu.test(tag) ? satz(`Melde meine Ist-Zeiten ${tag.startsWith("am ") ? tag : `für ${tag}`}`) : { kopf: "Verstanden, deine Stunden fehlen noch.", frage: "Für welchen Tag?", chips: [{ text: "Für heute", frage: "Melde meine Ist-Zeiten für heute" }, { text: "Für gestern", frage: "Melde meine Ist-Zeiten für gestern" }] };
   if (hat("^(?:ich\\s+)?hab\\w*\\s+(?:hier\\s+)?(?:noch\\s+)?(?:ein\\w*|den|mein\\w*)\\s+(?:tankbeleg|tankquittung)$")) return satz("Lade meinen Tankbeleg hoch");
@@ -24,7 +24,7 @@ export function maMeint(roh) {
   if (hat("^was\\s+steht\\b.*\\ban$") || hat("^was\\s+(?:muss|soll)\\s+ich\\s+(?:heute\\s+)?noch\\s+(?:machen|erledigen|tun)$")) return satz("Was ist für mich offen?");
   if (hat("^wer\\s+(?:will|kann|mag|möchte|würde)\\s+(?:mit\\s+)?(?:mir\\s+)?(?:.*\\s)?(?:tauschen|dauschn|tausche)\\b")) return satz(`Ich möchte meine Schicht${tag ? ` ${tag}` : ""} tauschen`);
   if (hat("^(?:lass\\w*|lasst)\\s+mich\\s+(?:bitte\\s+)?(?:jetzt\\s+)?in\\s+ruhe\\b") || hat("^(?:ich\\s+)?(?:möchte|will)\\s+(?:jetzt\\s+)?nicht\\s+gestört\\s+werden$") || hat("^(?:bitte\\s+)?nicht\\s+stören\\b")) return satz("Benachrichtigungen aus");
-  if ((m = R("^(?:den|der)\\s+tausch\\s+(?:von|mit)\\s+\\p{L}+(?:\\s+\\p{L}+)?\\s+(?:nehm\\w*\\s+ich(?:\\s+an)?|passt|ist\\s+ok(?:ay)?|ja)$").exec(t)) || hat("^(?:ich\\s+)?nehm\\w*\\s+(?:den\\s+)?tausch\\s+(?:von|mit)\\s+.*\\ban$")) return satz("Ich nehme den Tausch an");
+  if ((m = R("^(?:den|der)\\s+tausch\\s+(?:von|mit)\\s+\\p{L}+(?:\\s+\\p{L}+)?\\s+(?:nehm\\w*\\s+ich(?:\\s+an)?|passt|ist\\s+ok(?:ay)?|ja)$").exec(t)) || hat("^(?:ich\\s+)?nehm\\w*\\s+(?:den\\s+)?tausch\\s+(?:von|mit)\\s+.*\\ban$")) return satz(`Ich nehme den Tausch${(m = R("tausch\\s+(?:von|mit)\\s+(\\p{L}+(?:\\s+(?!(?:nehm\\w*|passt|ist|ja|gerne?|bitte|an)(?![\\p{L}]))\\p{L}+)?)").exec(t)) ? ` mit ${m[1]}` : ""} an`);
   if (hat("^was\\s+ist\\s+(?:mit|los\\s+mit)\\s+mein\\w*\\s+antr[aä]g\\w*$") || hat("^wie\\s+steht\\b.*\\bmein\\w*\\s+antr[aä]g\\w*$")) return satz("Wie steht es um meine Anträge?");
   if ((hat("\\btank(?:geld|\\s*anfrage)\\b") && hat("\\b(?:wie\\s+steht|schon\\s+(?:gekriegt|bekommen|da)|genehmigt|gekriegt|kriagt|kriegt|bekommen|angekommen)\\b") && hat("^(?:hab\\w*\\s+ich|hob\\s+i|hat|ist|wie|wurde|mein\\w*|tank)"))) return satz("Ist meine Tankanfrage genehmigt?");
   if (hat("^wann\\b.*\\b(?:nächste\\s+mal|wieder|nächster|nächsten)\\s+urlaub\\b")) return satz("Wann ist mein nächster Urlaub?");

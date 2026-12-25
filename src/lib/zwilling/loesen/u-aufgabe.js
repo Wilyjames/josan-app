@@ -2,7 +2,7 @@
 //  DER ZWILLING LÖST · AUFGABE AN DEN DIENST (JUMEAU-1, 24.12.2026). PUR. Vaut für JEDE Ursache: Wer selbst nicht schreiben darf, gibt es mit einem Druck weiter.
 //  Der eigene Dienst bekommt keine Aufgabe von sich selbst. Tür: u-aufgabe-tueren.js (Koordination, dieselbe wie im Schirm Aufgaben).
 // ============================================================
-import { lnNur } from "./lnStand.js"; import { DIENST, dienstVon, ids, immerDienst, viele } from "./vertrag.js";
+import { lnNur } from "./lnStand.js"; import { ersatzRest } from "./u-ersatz.js"; import { DIENST, dienstVon, ids, immerDienst, viele } from "./vertrag.js";
 
 /** Was der Dienst tun soll, kurz genug für einen Titel. Kein Name, kein Betrag. */
 export const AUFGABE_WORT = Object.freeze({
@@ -25,8 +25,8 @@ export function aufgabeFuer(ursache, dinge, wer) {
   return Object.freeze({
     id: `aufgabe-${ursache}`, ursache, aufgabe: true, kurz: selbst ? "In meine Aufgaben" : hinweis ? "Hinweis" : "Aufgabe geben", haupt: false, einzeln: true, recht: null, porte: hinweis ? "hinweisGeben" : "aufgabeGeben",
     knopf: () => (selbst ? "In meine Aufgaben" : hinweis ? `Hinweis an ${DIENST[an]}` : `Aufgabe an ${DIENST[an]}`),
-    wirkung: (n) => (selbst ? `Legt ${n === 1 ? "das" : `diese ${viele(n, "Sache", "Sachen")}`} mit Frist morgen in deine Aufgaben: ${wort}.` : `${DIENST[an].replace(/^den /, "der ").replace(/^./, (c) => c.toUpperCase())} bekommt ${hinweis ? "einen Hinweis" : "eine Aufgabe bis morgen"}: ${wort}${n === 1 ? "" : `, ${viele(n, "Sache", "Sachen")}`}.`),
-    args: (l) => ({ dinge: ids(l), an, ursache: sache, namen: l.map((d) => d.name || "").filter(Boolean) }),
+    wirkung: (n) => (selbst ? `Legt ${n === 1 ? "das" : `diese ${viele(n, "Sache", "Sachen")}`} mit Frist ${ersatzRest(ursache, dinge) ? "heute" : "morgen"} in deine Aufgaben: ${wort}.` : `${DIENST[an].replace(/^den /, "der ").replace(/^./, (c) => c.toUpperCase())} bekommt ${hinweis ? "einen Hinweis" : ersatzRest(ursache, dinge) ? "eine Aufgabe für heute" : "eine Aufgabe bis morgen"}: ${wort}${n === 1 ? "" : `, ${viele(n, "Sache", "Sachen")}`}.`),
+    args: (l) => ({ dinge: ids(l), an, ursache: sache, namen: l.map((d) => d.name || "").filter(Boolean), ...(ersatzRest(ursache, l) ? { notiz: ersatzRest(ursache, l) } : {}) }),   // eine laufende Schicht : wer frei ist, steht in der Aufgabe, und sie gilt heute
   });
 }
 

@@ -8,7 +8,7 @@ import { obj, mehrzahl } from "./_form.js";
 
 /** `ziel` : { geh } un lieu de la ville, { frage } une question de la barre, { teil } une partie de ce lieu-ci, { schirm } un écran de l'app. */
 export const MOTOREN = Object.freeze([
-  { id: "ziel", name: "Vom Ziel her rechnen", macht: "Du nennst das Ergebnis. Der Zwilling sucht den Weg dorthin.", schluessel: ["planspiel:konzept_inverse_1221"], ziel: { teil: '.pki [data-teil="8-1"]' }, knopf: "Ziel wählen" },
+  { id: "ziel", name: "Vom Ziel zum Plan", macht: "Du nennst das Ergebnis. Der Zwilling sucht den Weg dorthin.", schluessel: ["planspiel:konzept_inverse_1221"], ziel: { teil: '.pki [data-teil="8-1"]' }, knopf: "Ziel wählen" },
   { id: "geht", name: "Geht das überhaupt?", macht: "Prüft je Baustelle, ob Personen und Nachweise reichen.", schluessel: ["planspiel:machbarkeit_1221"], ziel: { frage: "baustellen" }, knopf: "Baustellen prüfen" },
   { id: "folgen", name: "Was folgt daraus?", macht: "Zeigt, wen ein Ereignis betrifft und was danach kommt.", schluessel: ["concept:v2_propagation_1216"], ziel: { frage: "laeuft" }, knopf: "Folgen ansehen" },
   { id: "plan", name: "Der beste Plan", macht: "Vergleicht drei Pläne für eine Krise und nennt den besten.", schluessel: ["planspiel:konzept_krise_1221"], ziel: { geh: "rk.stoerung", dann: "[data-planspiel-krise-1221]" }, knopf: "Pläne vergleichen" },
@@ -25,7 +25,7 @@ const WORT = Object.freeze({ laeuft: "läuft", bereit: "bereit", aus: "ausgescha
 export function motorenModell({ karte = null, stoerungen, autonomie, autopilot, folgen = null, ansichten = null, werte = null } = {}, { profil = "" } = {}) {
   const K = obj(karte) ? karte : null, s = stoerungen && stoerungen.gelesen ? stoerungen : null;
   const eins = (n, ja, nein) => (n > 0 ? { an: true, text: ja } : { an: false, text: nein });
-  const nF = folgen && Array.isArray(folgen.dossiers) && folgen.gelesen !== false && !folgen.simuliert ? folgen.dossiers.length : null, nL = s && s.laeuft && !s.nichtGelesen.some((x) => x.id === "dossiers") ? s.laeuft.length : null, nT = autopilot && autopilot.gelesen ? autopilot.taten.length : null, nG = autonomie && autonomie.summe ? autonomie.summe.ausgefuehrt : null;
+  const nF = folgen && Array.isArray(folgen.dossiers) && folgen.gelesen !== false && !folgen.simuliert ? folgen.dossiers.length : null, nL = s && s.laeuft && !s.nichtGelesen.some((x) => x.id === "dossiers") ? s.laeuft.length : null, nT = autopilot && autopilot.gelesen ? autopilot.taten.filter((t) => !t.nachJa).length : null, nG = autonomie && autonomie.summe ? autonomie.summe.ausgefuehrt : null;
   /** Ce que le moteur dit en ce moment ; null = rien de lu à dire. */
   const jetzt = {
     folgen: nF != null ? eins(nF, `${mehrzahl(nF, "Ereignis hat", "Ereignisse haben")} gerade Folgen.`, "Gerade hat kein Ereignis Folgen.") : nL != null ? eins(nL, `${mehrzahl(nL, "Ablauf ist", "Abläufe sind")} gerade in Bearbeitung.`, "Gerade ist kein Ablauf offen.") : null,

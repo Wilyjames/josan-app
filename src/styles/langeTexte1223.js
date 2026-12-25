@@ -92,13 +92,15 @@ export const LANGE_TEXTE_1223_CSS = `
 /* ⑥ recherche au téléphone : Favoriten et « Zuletzt geöffnet » au même retrait que le champ et l'indice (styles.js .modal>.inp : 22 px, 12 px au téléphone) */
 @media (max-width:47.99rem){.shell .modal.suche-modal>.suche-merk{margin-inline:1.375rem}.shell .modal.suche-modal>.suche-merk:last-child{margin-bottom:var(--sp-3)}}
 @media (max-width:640px){.shell .modal.suche-modal>.suche-merk{margin-inline:.75rem}}
-/* ⑦ Datencenter : « Von » et « Stand » étaient sous la colonne fixe des gestes ; le nom du fichier va à la ligne, les gestes se rangent par deux */
+/* ⑦ Datencenter : « Von » et « Stand » étaient sous la colonne fixe des gestes ; le nom du fichier va à la ligne, les gestes se rangent par trois, sur deux rangées comme le 17.12. (25.12. : par deux, ils en faisaient trois et on voyait deux documents de moins) */
 @media (min-width:641px) and (max-width:1759px){
  .shell .kf-lt.rf-dispo-datencenter .dz-tabelle .tbl.tbl>tbody>tr>td.b{min-width:10.5rem;max-width:10.5rem;overflow-wrap:break-word}
- .shell .content [data-anker="datencenter"] .dz-tabelle td:last-child>.kf-lt-akt{display:grid;grid-template-columns:5rem 5.5rem;justify-content:start;justify-items:start;gap:0 var(--sp-1);min-width:10.75rem}
+ .shell .content [data-anker="datencenter"] .dz-tabelle td:last-child>.kf-lt-akt{display:grid;grid-template-columns:repeat(3,max-content);justify-content:start;justify-items:start;gap:0 .5rem;min-width:12.5rem}
  .shell .content [data-anker="datencenter"] .dz-tabelle .kf-lt-akt>.linkbtn{white-space:nowrap}
  .shell .content .dz-tabelle td[data-l="Stand"]>.jw{width:9rem;min-width:0}
 }
+/* 25.12. : la recherche du Datencenter prend la place libre de sa ligne ; sa phrase « Name, Zuordnung, Person … » se lit en entier */
+@media (min-width:641px){.shell .content .dz-suche>.fsearch-bar.fsearch-bar{flex:1 1 22rem;max-width:32rem}}
 /* ⑧ tablette : le quatrième chiffre reste sur la rangée ; les deux champs du filtre se partagent la leur */
 @media (min-width:641px) and (max-width:1024px){
  .shell .ko-schirm .kpis>.kpi,.shell .ko-schirm .kf-lt-betraege>.kf-lt-b{flex-basis:9.375rem}
@@ -106,13 +108,10 @@ export const LANGE_TEXTE_1223_CSS = `
  .shell .content .aufg-filter>.aufg-tf>.inp{flex:1 1 0;width:0;min-width:0;max-width:none}
 }
 .zvr-kopf-zeile>.zvr-zu{min-width:var(--tap,44px);min-height:var(--tap,44px)}
-/* ⑨ MA-TELEFON 24.12, téléphone : l'onglet choisi montre d'abord SON contenu. Kraftstoff gardait le même premier écran sur « Belege & Geld »,
-   « Verbrauch & Bericht » et « Einstellungen » ; les avis communs viennent après. La saisie des heures : les gestes qui se font ailleurs sont dits
+/* ⑨ MA-TELEFON 24.12, téléphone : Kraftstoff, les cadres des réglages. (25.12, ordre du Chef « tout remettre comme avant » : l'alerte des
+   Tankbelege qui manquent et « Neu von Mitarbeitern » restent en haut de CHAQUE onglet, comme le 17.12. ; la règle order:9 est retirée.) La saisie des heures : les gestes qui se font ailleurs sont dits
    par leur phrase, pas par des boutons morts. */
 @media (max-width:40rem){
- .shell .kf-lt[data-kf-zentrale]:not([data-kf-gruppe="eingang"]){display:flex;flex-direction:column}
- .shell .kf-lt[data-kf-zentrale]:not([data-kf-gruppe="eingang"])>*{min-width:0;max-width:100%}
- .shell .kf-lt[data-kf-zentrale]:not([data-kf-gruppe="eingang"])>:is(.warn-gross,.kme){order:9}
  .shell .content .kf-einst{padding:var(--sp-4);margin-bottom:var(--sp-3);border:1px solid var(--linie-weich);border-radius:1rem;background:var(--flaeche)}
  .shell .content .kf-einst .kf-einst{padding:var(--sp-4) 0 0;margin:0;border:0;border-top:1px solid var(--linie-weich);border-radius:0;background:none}
  .shell .content .kf-einst>h3{margin:0;font-size:var(--fs-lg);line-height:1.35}
@@ -126,7 +125,6 @@ export const LANGE_TEXTE_1223_CSS = `
  .shell .content [data-anker="fzbedarf-zeile"] div[data-fahrzeug]{display:flex;flex-direction:column;gap:var(--sp-2);margin-top:var(--sp-1);line-height:1.45}
  .shell .content [data-anker="fzbedarf-zeile"] div[data-fahrzeug]>.btn-ghost{align-self:stretch;margin:0}
  .shell .content .ze>.ze-kopf{padding:var(--sp-4);margin-bottom:var(--sp-3);border:1px solid var(--linie-weich);border-radius:1rem;background:var(--flaeche)}
- .shell .content .ze>.ze-kopf .ze-akt>[data-woanders]:disabled,.shell .content .ze>.ze-unten>[data-anker="ze-ruecknahme"]:disabled{display:none}
  .shell .content .ze>.ze-kopf .ze-wo{margin:var(--sp-2) 0 0;padding:0;background:none;border:0;color:var(--tx-muted);font-size:var(--fs-sm);line-height:1.5}
 }
 /* ⑩ MA-TELEFON 24.12, téléphone, cartes d'une liste (Fuhrpark, Kraftstoff) : les boutons remplissent leur ligne au lieu de descendre en escalier ;
@@ -177,7 +175,7 @@ export const LANGE_TEXTE_1223_CSS = `
  .shell .content [data-tel-filter][data-tel-filter]>:is(.wide,.conf-pill){order:0}
  .shell .content [data-tel-filter][data-tel-filter][data-zu]>:not(.wide,.conf-pill,.tel-filter-knopf){display:none}
  .shell .content .taa-filter[data-tel-filter]>.taa-f.taa-f:not(.wide){flex:1 1 calc(50% - .5rem);min-width:8rem;max-width:100%}
- .shell .content .sec-b>.kf-lt-akt:has(>:is(.btn-prim,.btn-ghost)+:is(.btn-prim,.btn-ghost))>:is(.btn-prim,.btn-ghost){flex:1 1 auto;margin:0;justify-content:center;text-align:center}
+ .shell .content .sec-b>.kf-lt-akt:not(.dz-leiste):has(>:is(.btn-prim,.btn-ghost)+:is(.btn-prim,.btn-ghost))>:is(.btn-prim,.btn-ghost){flex:1 1 auto;margin:0;justify-content:center;text-align:center}
 }
 /* ⑫ MA-TELEFON 24.12, téléphone, Wochenplan, les personnes d'une Schicht : une carte par personne au lieu d'un tableau replié en deux colonnes
    (en-têtes sans leur colonne, cases vides, logement dit deux fois). Fonction et ×, nom et corbeille, « → » qui part à sa place, logement et auto. */
@@ -219,18 +217,18 @@ export const LANGE_TEXTE_1223_CSS = `
  .shell .content [data-anker="chefin-vorschuss"].kf-lt-akt:has(>button:nth-of-type(3)):not(:has(>button:nth-of-type(4)))>button:first-of-type{grid-column:1/-1}
  .shell .content .rf-komm-antr .antrag-tl-schritt+.antrag-tl-schritt::before{content:none}
 }
-/* ⑭ MA-TELEFON 24.12, téléphone, Lohn-Monat : le tableau reste un tableau (ordre du Chef) ; nom, heures et montant dans l'écran, le nom reste en place, le reste glisse */
+/* ⑭ MA-TELEFON 24.12, téléphone, Lohn-Monat : le tableau reste un tableau (ordre du Chef) ; les colonnes dans l'ordre du 17.12, le nom reste en place, le reste glisse */
 @media (max-width:40rem){
  .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]){display:block;width:max-content;min-width:100%}
  .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) tr{display:flex;width:max-content;min-width:100%}
- .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) tr>:is(th,td):is(th,td){flex:none;box-sizing:border-box;width:5.5rem;max-width:none;min-width:0;padding:.625rem .25rem;white-space:normal;order:3;font-size:var(--fs-sm)}
+ .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) tr>:is(th,td):is(th,td){flex:none;box-sizing:border-box;width:5.5rem;max-width:none;min-width:0;padding:.625rem .25rem;white-space:normal;font-size:var(--fs-sm)}
  .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) tr>th:is(th){letter-spacing:0;text-transform:none;font-size:var(--fs-xs)}
- .shell .content .table-scroll>table.tbl.tbl.tbl.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) tr>:is(th,td):is(th,td):nth-child(1){order:0;width:7.25rem;position:sticky;left:0;z-index:2;padding-inline:.5rem .25rem;overflow-wrap:break-word}
+ .shell .content .table-scroll>table.tbl.tbl.tbl.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) tr>:is(th,td):is(th,td):nth-child(1){width:7.25rem;position:sticky;left:0;z-index:2;padding-inline:.5rem .25rem;overflow-wrap:break-word}
  .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) tr>td:is(td,.b):nth-child(1){background:var(--flaeche)}
- .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) tr>:is(th,td):is(th,td):nth-child(3){order:1;width:5.75rem}
- .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) tr>:is(th,td):is(th,td):nth-child(6){order:2;width:5.75rem}
+ .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) tr>:is(th,td):is(th,td):nth-child(3){width:5.75rem}
+ .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) tr>:is(th,td):is(th,td):nth-child(6){width:5.75rem}
  .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) tr>:is(th,td):is(th,td):nth-child(2){width:4.5rem}
- .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) tr>:is(th,td):is(th,td):nth-child(8){order:4;width:2.5rem}
+ .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) tr>:is(th,td):is(th,td):nth-child(8){width:2.5rem}
  .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) td>.wchip{display:inline-flex;margin:.25rem 0 0!important;padding-inline:.375rem;max-width:100%;border-radius:.625rem;white-space:normal}
  .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) td>.wchip:not(.amber,.red,.ok,.blue){background:var(--flaeche-hoch);border:1px solid var(--linie)}
  .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) .lm-det>td{font-size:var(--fs-xs)}

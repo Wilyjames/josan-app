@@ -790,6 +790,16 @@
      "Neuf, lu en entier le 25.12 : les mots peu sûrs d'une dictée, trouvés dans la réponse du moteur ; pur."
     ]
    ]
+  },
+  "src/modules/tagesbericht/components/AblaufTafel.jsx": {
+   "lignes": 11,
+   "tranches": [
+    [
+     1,
+     11,
+     "Neuf, lu en entier le 2026-12-25 : Leitwerk, « Entscheidungen & Abläufe » : l'écran des Abläufe est de nouveau ouvert, la page neuve vient après ; seule une Auszahlung demandée met la feuille du Lohn-Monat en tête. Ordonne, n'écrit rien."
+    ]
+   ]
   }
  },
  "gestes": [

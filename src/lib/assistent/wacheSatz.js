@@ -1,6 +1,6 @@
 // JOSAN HANDELN 5 (S2-HANDELN, 23.12.2026) — « Erinnere mich morgen um 8 an den TÜV » et « Sag mir, wenn der LN Hanau da ist » : la phrase lue,
 // rien d'autre. Pur. Une heure passée n'est pas acceptée, une condition que le serveur ne sait pas observer se dit (`fehlt`).
-import { zeitAus } from "./grammatik.js"; import { mitGrenze } from "../wortGrenze.js";
+import { uhrInZiffern } from "./uhrGesagt1225.js"; import { zeitAus } from "./grammatik.js"; import { mitGrenze } from "../wortGrenze.js";
 import { berlinInstant, berlinTag, berlinTagPlus } from "../dates.js";
 
 const txt = (v) => String(v == null ? "" : v).replace(/\s+/g, " ").trim();
@@ -11,7 +11,7 @@ const DA = /\b(da|eintrifft|eingetroffen|kommt|gekommen|angekommen|vorliegt|eing
 const UHR = /(?:\bum\s+|\bab\s+)?\b(\d{1,2})(?:[:.](\d{2}))?\s*uhr\b|\bum\s+(\d{1,2})(?:[:.](\d{2}))?\b|\b(\d{1,2}):(\d{2})\b/iu;
 const IN = /\bin\s+(\d{1,3}|einer|einem|zwei|drei)\s+(minuten?|stunden?|tag(?:en)?|wochen?)\b/iu;
 const WORT = { einer: 1, einem: 1, zwei: 2, drei: 3 };
-const ZEITWORTE = /\b(?:heute|morgen|übermorgen|uebermorgen|früh|abend|(?:am\s+|nächsten\s+|kommenden\s+)?(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag))\b|\b(?:am\s+)?\d{1,2}\.\d{1,2}\.(?:\d{2,4})?/giu;
+const ZEITWORTE = /(?:\b|\B(?=[äöüÄÖÜ]))(?:heute|morgen|übermorgen|uebermorgen|früh|abend|(?:am\s+|nächsten\s+|kommenden\s+)?(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag))\b|\b(?:am\s+)?\d{1,2}\.\d{1,2}\.(?:\d{2,4})?/giu;
 
 /** Le moment dit, en ISO, ou ce qui manque : `{ am }` ou `{ fehlt }`. Sans heure : 8 Uhr. */
 export function zeitpunkt(satz, jetzt = new Date()) {
@@ -63,7 +63,7 @@ function faktAusSatz(was, satz) {
  *  @param o.baustellen les noms du plan (un nom que l'app ne connaît pas ne se surveille pas)
  */
 export function wacheAusSatz(roh, { baustellen = [], jetzt = new Date() } = {}) {
-  const satz = txt(roh);
+  const satz = MICH.test(txt(roh)) ? uhrInZiffern(txt(roh)) : txt(roh);
   if (MICH.test(satz)) {
     const z = zeitpunkt(satz, jetzt);
     const rest = txt(satz.replace(MICH, "").replace(IN, " ").replace(UHR, " ").replace(ZEITWORTE, " ").replace(/[.!]+$/u, ""));

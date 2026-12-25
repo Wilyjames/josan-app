@@ -94,6 +94,7 @@ export const GEWOLLT = Object.freeze({
   20261223304000: { tabellen: ["josan_wachen"], sonst: [], grund: "die Bitten einer Person bleiben, drei Spalten und die weitere Regel mit ihnen" },
   20261223650000: { tabellen: ["sicherung_kv", "sicherung_kv_werte"], sonst: ["sicherung_einstellung_lesen", "sicherung_einstellungen_schreiben", "sicherung_kv_ausduennen", "sicherung_kv_schreiben", "wiederherstellung_kv"].map((n) => `funktionen · neu : public.${n}(`), grund: "die Sicherungen bleiben, ihre Funktionen zu" },
   20261224000200: { tabellen: [], sonst: ["constraints · geändert : public.zwilling_frist.zwilling_frist_portee_check"], grund: "« not valid » : Fristen eines Kunden bleiben, inaktiv" },
+  20261224018400: { tabellen: ["geldwert_verlauf"], sonst: [], grund: "der Verlauf der Rechenwerte bleibt" },
   20261224003800: { tabellen: ["zwilling_schwelle_zahl"], sonst: ["zwilling_schwelle_setzen", "zwilling_schwelle_zahl", "zwilling_schwellen_admin_an", "zwilling_schwellen_lesen"].map((n) => `funktionen · neu : public.${n}(`), grund: "die Zahlen des Administrators bleiben, 10, 30 und 5 gelten wieder, die Türen sind zu" },
 });
 const gewollt = (g, z) => g.sonst.some((s) => z.replace(/^zurück · /, "").startsWith(s)) || (/^(zurück · )?(spalten|relationen|indexe|constraints) · (neu|geändert) : /.test(z) && g.tabellen.some((x) => new RegExp(`: public\\.${x}([._]|$)`).test(z)));

@@ -39,6 +39,12 @@ describe("Die Stadt löst · die Post", () => {
     const ab = loesenAnschliessen({ fenster: F, annehmen: async (d) => { rief.push(d.nr); } }); expect(M.get(AN_MARKE)).toBe("1"); const e = (x) => H[0]({ data: { kanal: KANAL, art: "loesung-tun", nr: 1 }, origin: "https://a", source: seite, ...x });
     e({ source: {} }); e({ origin: "https://b" }); expect(rief).toEqual([]); e({}); expect(rief).toEqual([1]); ab(); expect(H).toHaveLength(0); expect(M.has(AN_MARKE)).toBe(false);
   });
+  it("die Stadt lädt sich neu, während die App nachliest : der Beweis kommt auch bei der neuen Seite an", () => {
+    const H = [], neu = () => { const l = []; return { l, location: { pathname: "/planspiel-fassung/stadt.html" }, postMessage: (m) => l.push(m.art) }; }, alt = neu(), jetzt = neu(), sags = [];
+    const F = { location: { origin: "https://a" }, sessionStorage: null, addEventListener: (a, f) => H.push(f), removeEventListener: () => H.pop(), document: { querySelectorAll: () => [{ contentWindow: alt }, { contentWindow: jetzt }] } };
+    loesenAnschliessen({ fenster: F, annehmen: async (d, sag) => { sags.push(sag); } }); const e = (source, art) => H[0]({ data: { kanal: KANAL, art, nr: 1 }, origin: "https://a", source });
+    e(alt, "loesung-tun"); sags[0]({ art: "loesung-stand" }); expect([alt.l, jetzt.l]).toEqual([["loesung-stand"], []]); e(jetzt, "loesung-nachlesen"); sags[0]({ art: "loesung-beweis" }); expect(jetzt.l).toEqual(["loesung-beweis"]);
+  });
   it("die Knöpfe kommen einmal, wenn gelesen ist, was hier geht ; dauert das Lesen, erst alle, dann neu gebaut ; „schon erinnert“ immer zuletzt", async () => {
     const dauert = (ms) => async () => { await new Promise((r) => { setTimeout(r, ms); }); return true; }, arten = async (o) => (await ruf(empfangNeu({ wer: () => W, darf: () => true, erinnert: async (u, l) => ({ [l[0]]: { wort: "x" } }), ...o }), { art: "loesung-lesen", nr: 1, ursache: "beleg", dinge: D })).map((m) => m.art);
     expect(await arten({ wissen: dauert(20) })).toEqual(["loesung-knoepfe", "loesung-schon"]); expect(await arten({ wissen: dauert(60), geduld: 5 })).toEqual(["loesung-knoepfe", "loesung-knoepfe", "loesung-schon"]);

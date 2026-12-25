@@ -24,7 +24,7 @@
 //  Regler = {
 //    id            "soll.gesamt" · "soll.glied.<2-5|7>" · "soll.bedingung.<key>" · "soll.profil.<profil>.<ziel>" · "frist.<art>.<element>[@projekt:<name>|@profil:<p>]" ·
 //                  "vertretung.<profil>" · "traeger.<profil>" · "verteilung.<katalogId>" · "selbst.global" · "selbst.bereich.<b>" ·
-//                  "autonomie.<katalogId>" · "ablauf.<id>" · "schwelle.<katalogId>" · "netz.<feld>"
+//                  "autonomie.<katalogId>" · "ablauf.<id>" · "schwelle.<katalogId>" · "schwelle.zahl.<stufe3|stufe4|stufe5>_faelle" · "netz.<feld>" · "betriebswert.<clé d'app_config>"
 //    art           une clé de ARTEN ; gruppe : une clé de GRUPPEN (les quatre choix du concept V2 §10.6)
 //    name, satz    allemand simple : le nom, et une phrase « à quoi ça sert »
 //    form          "zahl" | "wahl" | "stufe" | "personen" (plusieurs ids) | "profile" (plusieurs) | "spanne" ({ min, max })
@@ -63,7 +63,7 @@ export const GRUPPEN = Object.freeze({
 /** Les sortes de réglages → leur groupe. */
 export const ARTEN = Object.freeze({
   soll: "ziele", profilziel: "ziele", frist: "regeln", vertretung: "leute", traeger: "leute", verteilung: "leute",
-  selbst: "kontrolle", autonomie: "kontrolle", ablauf: "kontrolle", schwelle: "kontrolle", netz: "regeln",
+  selbst: "kontrolle", autonomie: "kontrolle", ablauf: "kontrolle", schwelle: "kontrolle", netz: "regeln", betriebswert: "regeln",
 });
 
 /** D'où vient la valeur en vigueur (concept §4, « chaque Soll affiche son origine »). */
@@ -100,6 +100,8 @@ export const TEXT = Object.freeze({
   grundFehlt: "Der Grund ist zu lang (höchstens 300 Zeichen).",
   geaendert: "Der Wert hat sich seitdem geändert. Bitte neu ansehen.",
   lohn: "Lohn stellst du im Lohnbereich ein, nicht hier.",
+  lohnRecht: "Wer den Lohn sieht, ist ein Recht. Das ändert der Administrator bei den Konten.",
+  lohnWirkt: "Die Abläufe im Lohn sind in der App noch nicht verbunden. Bis dahin macht sie ein Mensch.",
   lexoffice: "An Lexoffice sendet immer ein Mensch.",
 });
 

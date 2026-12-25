@@ -5,6 +5,25 @@ import { MA_KNOEPFE_PAARE } from "../../modules/ma-design/__tests__/_ma1-1223-ze
 export const GEWOLLT = Object.freeze({
   // A6 (24.12) : kraftstoff:teil_rueckforderung_1224 (AUS), les cas passent par faelleHeute
   "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx": [
+    // Zug 48 (25.12., Chef) : die Woche oben gilt in jedem Reiter von Kraftstoff ; ein Fahrzeug ohne Kennzeichen heißt nicht mehr « undefined » — das jüngste zuerst
+    [["import { kopfWocheVon, useWochenFilter, useWechsel } from \"../kopfWoche1225.js\"; import KraftstoffPostfach from \"./KraftstoffPostfach.jsx\";   // BA-05 E-01 : Wortlaut 523 ③"],
+      ["import KraftstoffPostfach from \"./KraftstoffPostfach.jsx\";   // BA-05 E-01 : Wortlaut 523 ③"]],
+    [["export default function KraftstoffLeitstand({ kopfWoche = null, wer, drole, toast, kaesten, zuordnung, onZuordnen, onAufheben, weeks = [], preisEurL = null, schreibRechte = null, mitarbeiter = [], baustellenAdr = null, stammdaten = null, mutiereStammdaten = null }) {"],
+      ["export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordnung, onZuordnen, onAufheben, weeks = [], preisEurL = null, schreibRechte = null, mitarbeiter = [], baustellenAdr = null, stammdaten = null, mutiereStammdaten = null }) {"]],
+    [["  const modulNav = useModulNavigation(\"kraftstoff\", { standard: { gruppe: \"baustelle\", kw: \"heute\" } }); const qRegeln = useQuery({ queryKey: VERBRAUCH_REGELN_QK, queryFn: () => kraftstoffRepository.verbrauchRegeln() }); // RELECTURE LOT C : meme cle que VerbrauchWoche, collee, rien ne bouge", "  const kopf = kopfWocheVon(kopfWoche), wochenFilter = useWochenFilter(kopf); useWechsel(kopf ? kopf.key : \"\", () => { if (kopf) modulNav.setKw(kopf.key); });   // 25.12.2026 (Chef) : die Woche im Kopf gilt in jedem Reiter"],
+      ["  const modulNav = useModulNavigation(\"kraftstoff\", { standard: { gruppe: \"baustelle\", kw: \"heute\" } }); const qRegeln = useQuery({ queryKey: VERBRAUCH_REGELN_QK, queryFn: () => kraftstoffRepository.verbrauchRegeln() }); // RELECTURE LOT C : meme cle que VerbrauchWoche, collee, rien ne bouge"]],
+    [["      {kfLeer && seg !== \"einstellungen\" ? <NichtGelesenZustand fehler={!!lt.fehler} ikone=\"⛽\" anker=\"kraftstoff.nicht-gelesen\" titel={tt(\"Kraftstoff-Anfragen nicht gelesen\")} grund={tt(\"Die Daten konnten nicht gelesen werden — offene Anfragen, fehlende Tankbelege und Rückzahlungen werden darum nicht gezählt.\")} ladeGrund={tt(\"Anfragen, Belege und Konten werden gelesen.\")} onErneut={lt.erneut} /> : <>{seg === \"postfach\" && <KraftstoffPostfach wochenFilter={wochenFilter} anfragen={lt.anfragen} laedt={lt.laedt} zuordnungListe={zuordnungListe} rueckFaelle={durchGelesen ? rueckFaelle : null} rueckzahlungen={lt.rueckzahlungen || []} onOeffnen={setSeg} />}", "      {seg === \"anfragen\" && <LeitstandAnfragen wochenFilter={wochenFilter} lt={lt} fahrzeuge={fahrzeuge} toast={toast} weeks={weeks} drole={drole}"],
+      ["      {kfLeer && seg !== \"einstellungen\" ? <NichtGelesenZustand fehler={!!lt.fehler} ikone=\"⛽\" anker=\"kraftstoff.nicht-gelesen\" titel={tt(\"Kraftstoff-Anfragen nicht gelesen\")} grund={tt(\"Die Daten konnten nicht gelesen werden — offene Anfragen, fehlende Tankbelege und Rückzahlungen werden darum nicht gezählt.\")} ladeGrund={tt(\"Anfragen, Belege und Konten werden gelesen.\")} onErneut={lt.erneut} /> : <>{seg === \"postfach\" && <KraftstoffPostfach anfragen={lt.anfragen} laedt={lt.laedt} zuordnungListe={zuordnungListe} rueckFaelle={durchGelesen ? rueckFaelle : null} rueckzahlungen={lt.rueckzahlungen || []} onOeffnen={setSeg} />}", "      {seg === \"anfragen\" && <LeitstandAnfragen lt={lt} fahrzeuge={fahrzeuge} toast={toast} weeks={weeks} drole={drole}"]],
+    [["      {seg === \"belege\" && <LeitstandBelege lt={lt} wer={wer} toast={toast} mitarbeiter={mitarbeiter} wochenFilter={wochenFilter} onLexoffice={lxTab ? (id) => { setLxFokus(id); setSeg(\"lexoffice\"); } : null}"],
+      ["      {seg === \"belege\" && <LeitstandBelege lt={lt} wer={wer} toast={toast} mitarbeiter={mitarbeiter} onLexoffice={lxTab ? (id) => { setLxFokus(id); setSeg(\"lexoffice\"); } : null}"]],
+    [["        drole={drole} wochenFilter={wochenFilter} durchfuehrungNicht={durchfuehrungNicht} nichtGelesen={durchNichtGelesen}"],
+      ["        drole={drole} durchfuehrungNicht={durchfuehrungNicht} nichtGelesen={durchNichtGelesen}"]],
+    [["        <LeitstandZuordnung wochenFilter={wochenFilter} lt={lt} kaesten={kaesten || []} zuordnung={zuordnung || {}}"],
+      ["        <LeitstandZuordnung lt={lt} kaesten={kaesten || []} zuordnung={zuordnung || {}}"]],
+    [["      {seg === \"verbrauch\" && <Wochenprognose kopf={kopf} lt={lt} weeks={weeks} mitarbeiter={mitarbeiter} preisEurL={preisEurL} drole={drole} schreibRechte={schreibRechte} wer={wer} toast={toast} />}{seg === \"verbrauch\" && <VerbrauchWoche kopf={kopf} lt={lt} weeks={weeks} mitarbeiter={mitarbeiter}"],
+      ["      {seg === \"verbrauch\" && <Wochenprognose lt={lt} weeks={weeks} mitarbeiter={mitarbeiter} preisEurL={preisEurL} drole={drole} schreibRechte={schreibRechte} wer={wer} toast={toast} />}{seg === \"verbrauch\" && <VerbrauchWoche lt={lt} weeks={weeks} mitarbeiter={mitarbeiter}"]],
+    [["        daten={kraftstoffNavigation({ zeilen: navZeilen, nav: modulNav })} />} {seg === \"ar\" && (ar ? <KraftstoffAusgabeRueckgabe ar={ar} kopf={kopf} worteVon={kraftstoffArWorte} status={KRAFTSTOFF_AR_STAND} /> : <div className=\"empty\" role=\"status\">{tt(\"Wird geladen …\")}</div>)}", "      {seg === \"lexoffice\" && lxTab && <LeitstandLexoffice lt={lt} wochenFilter={wochenFilter} drole={drole} schreibRechte={schreibRechte} toast={toast} mitarbeiter={mitarbeiter} fokus={lxFokus} />}", "      {seg === \"bericht\" && <LeitstandBericht kopf={kopf} lt={lt} weeks={weeks} mitarbeiter={mitarbeiter} preisEurL={preisEurL} />}{seg === \"einstellungen\" && kopf && kopf.andere && <p className=\"hint no-print\" role=\"status\" data-anker=\"kraftstoff.woche-ohne-datum\">{tt(\"Die Einstellungen gelten für alle Wochen.\")}</p>}{seg === \"einstellungen\" && <KraftstoffEinstellungen regeln={qRegeln.data || null} drole={drole} schreibRechte={schreibRechte} wer={wer} toast={toast} />}{seg === \"einstellungen\" && stammdaten && <BaustellenAdressenPanel weeks={weeks} stammdaten={stammdaten} mutiereStammdaten={mutiereStammdaten} drole={drole} toast={toast} />}"],
+      ["        daten={kraftstoffNavigation({ zeilen: navZeilen, nav: modulNav })} />} {seg === \"ar\" && (ar ? <KraftstoffAusgabeRueckgabe ar={ar} worteVon={kraftstoffArWorte} status={KRAFTSTOFF_AR_STAND} /> : <div className=\"empty\" role=\"status\">{tt(\"Wird geladen …\")}</div>)}", "      {seg === \"lexoffice\" && lxTab && <LeitstandLexoffice lt={lt} drole={drole} schreibRechte={schreibRechte} toast={toast} mitarbeiter={mitarbeiter} fokus={lxFokus} />}", "      {seg === \"bericht\" && <LeitstandBericht lt={lt} weeks={weeks} mitarbeiter={mitarbeiter} preisEurL={preisEurL} />}{seg === \"einstellungen\" && <KraftstoffEinstellungen regeln={qRegeln.data || null} drole={drole} schreibRechte={schreibRechte} wer={wer} toast={toast} />}{seg === \"einstellungen\" && stammdaten && <BaustellenAdressenPanel weeks={weeks} stammdaten={stammdaten} mutiereStammdaten={mutiereStammdaten} drole={drole} toast={toast} />}"]],
     [["import { tankbelegeLeitstand, belegFehlt, auszahlungenOhneBeleg } from \"../logic.js\"; import { faelleHeute } from \"../teilRueckforderung1224.js\"; import { nichtDurchgefuehrtAn, nichtDurchgefuehrtLeser } from \"../nichtDurchgefuehrt1224.js\"; import { kfDesignAttr } from \"../kfDesign1211.js\"; import \"../kf-design-1211.css\";   // HOTFIX 11.12 kraftstoff:design_1211 (AUS : aucun attribut, rien ne change)"],
       ["import { tankbelegeLeitstand, rueckzahlungsFaelle, belegFehlt, auszahlungenOhneBeleg } from \"../logic.js\"; import { kfDesignAttr } from \"../kfDesign1211.js\"; import \"../kf-design-1211.css\";   // HOTFIX 11.12 kraftstoff:design_1211 (AUS : aucun attribut, rien ne change)"]],
     [["  // 24.12 (kraftstoff:nicht_durchgefuehrt_lesen_1224, AUS) : une seule lecture du constat, partagée avec les Fragen.","  // AN et lecture tombée : ni chiffre ni « alles sauber », l'écran dit « nicht gelesen ».","  const durchfuehrungNicht = nichtDurchgefuehrtLeser(durchQ.data);","  const durchNichtGelesen = nichtDurchgefuehrtAn() && durchFehlt;",""],
@@ -18,6 +37,23 @@ export const GEWOLLT = Object.freeze({
   ],
   // A6 (24.12) : kraftstoff:teil_rueckforderung_1224 (AUS) et le mois exact de la retenue
   "src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx": [
+    // Zug 48 (25.12., Chef) : die Woche oben gilt in jedem Reiter von Kraftstoff ; ein Fahrzeug ohne Kennzeichen heißt nicht mehr « undefined » — das jüngste zuerst
+    [["import { darfSchreiben } from \"../../../lib/roles.js\"; import KopfWocheZeile from \"./KopfWocheZeile.jsx\";"],
+      ["import { darfSchreiben } from \"../../../lib/roles.js\";"]],
+    [["export default function LeitstandRueckzahlungen({ wochenFilter = null, lt, weeks = [], toast, drole,"],
+      ["export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole,"]],
+    [["", "  // 25.12.2026 (Chef) : die Woche im Kopf ordnet die vier Listen ; die Zahlen in den Titeln zählen weiter alles.", "  const nurWoche = (liste, datum) => (wochenFilter ? wochenFilter.nur(liste, datum) : liste);", "  const zeigen = { faelle: nurWoche(faelle, (f) => anfrageZeitpunkt(f.anfrage)), differenzen: nurWoche(differenzen, (d) => anfrageZeitpunkt(d.anfrage)),", "    offene: nurWoche(offene, (r) => r.createdAt), erledigt: nurWoche(erledigt, (r) => r.erledigtAm || r.createdAt) };", "  const summe = (o) => o.faelle.length + o.differenzen.length + o.offene.length + o.erledigt.length;", ""],
+      [""]],
+    [["    <div className=\"kf-lt\">", "      <KopfWocheZeile filter={wochenFilter} n={summe(zeigen)} von={summe({ faelle, differenzen, offene, erledigt })} />"],
+      ["    <div className=\"kf-lt\">"]],
+    [["            {zeigen.faelle.map((f) => ("],
+      ["            {faelle.map((f) => ("]],
+    [["            {zeigen.differenzen.map((d) => ("],
+      ["            {differenzen.map((d) => ("]],
+    [["            {zeigen.offene.map((r) => ("],
+      ["            {offene.map((r) => ("]],
+    [["          {zeigen.erledigt.map((r) => ("],
+      ["          {erledigt.map((r) => ("]],
     [["import { dateLabel, monthLabel } from \"../../../lib/dates.js\";"],
       ["import { dateLabel } from \"../../../lib/dates.js\";"]],
     [["import { belegdifferenzFaelle, darfFehlendesGeldBuchen, anfrageZeitpunkt } from \"../logic.js\"; import { faelleHeute } from \"../teilRueckforderung1224.js\";"],
@@ -38,6 +74,15 @@ export const GEWOLLT = Object.freeze({
       ["                  <span className=\"kf-chip orange\">{tt(f.grundLabel)}</span>"]],
     [["                    onClick={() => anfordern(f)}>↩ {tt(\"Rückzahlung anfordern\")}</button>}{!(f.teil && f.teil.weitere) && <AusnahmeKnopf lt={lt} drole={drole} busy={busy} nimm={nimm} gib={gib} toast={toast} schluessel={f.anfrage.id} anfrageId={f.anfrage.id} maName={f.anfrage.name || f.anfrage.maId} betrag={f.betrag} forderungGrund={tt(f.grundLabel)} fahrten={f.teil ? f.teil.fahrten : null} />}"],
       ["                    onClick={() => anfordern(f)}>↩ {tt(\"Rückzahlung anfordern\")}</button>}<AusnahmeKnopf lt={lt} drole={drole} busy={busy} nimm={nimm} gib={gib} toast={toast} schluessel={f.anfrage.id} anfrageId={f.anfrage.id} maName={f.anfrage.name || f.anfrage.maId} betrag={f.betrag} forderungGrund={tt(f.grundLabel)} />"]],
+    // A4 25.12. : die Folge vor jeder Geste (2bc0e14b788, 73a9b6eb849)
+    [["// ============================================================", "import FolgenTor from \"../../zwillingFolgen/FolgenTor.jsx\"; import { folgeFuer } from \"../../zwillingFolgen/folge.js\";   // A4 25.12 : die Folge vor jeder Geste"],
+      ["// ============================================================"]],
+    [["      const q = await frage({ folgen: folgeFuer(\"kf_fehlt\", { a: { id: r.anfrageId || r.id, maId: r.maId, name: r.maName }, betrag: r.betrag }),"],
+      ["      const q = await frage({"]],
+    [["                {darfRevidieren && <FolgenTor geste=\"haus\" folge={folgeFuer(\"kf_zurueck\", { a: { id: f.anfrage.id, maId: f.anfrage.maId, name: f.anfrage.name }, betrag: f.betrag })} />}<div className=\"kf-lt-akt no-print\">"],
+      ["                <div className=\"kf-lt-akt no-print\">"]],
+    [["                <FolgenTor geste=\"haus\" folge={folgeFuer(\"kf_rueck\", { a: { id: r.anfrageId || r.id, maId: r.maId, name: r.maName }, betrag: r.betrag })} />", "                <div className=\"kf-lt-akt no-print\">"],
+      ["                <div className=\"kf-lt-akt no-print\">"]],
   ],
   // Leitwerk (24.12) : la page demande elle-même la semaine (WocheLesen, sous fix:v2_wochenplan_selbst_1221)
   "src/modules/tagesbericht/components/TagesberichteTeam.jsx": [
@@ -210,6 +255,9 @@ export const GEWOLLT = Object.freeze({
   ],
   // A4 (5c8c391b2d1) : la voiture attribuée pour une période se dit
   "src/modules/fuhrpark/components/FahrzeugAkte.jsx": [
+    // Zug 48 (25.12., Chef) : die Woche oben gilt in jedem Reiter von Kraftstoff ; ein Fahrzeug ohne Kennzeichen heißt nicht mehr « undefined » — das jüngste zuerst
+    [["    <Modal titel={`${fzS(\"🗂\")}${[f.kennzeichen || tt(\"ohne Kennzeichen\"), f.name].filter(Boolean).join(\" · \")}`} onClose={onClose} breit>"],
+      ["    <Modal titel={`${fzS(\"🗂\")}${f.kennzeichen}${f.name ? \" · \" + f.name : \"\"}`} onClose={onClose} breit>"]],
     // MA-1 (24.12, ordre de COORD4 : les petits Verlauf) : lecture tombée → « Erneut laden », et seulement les nouvelles lignes, toutes les 30 s
     [["    {alle && alle.unvollstaendig && !gefallen && <p className=\"hint\">{tt(\"Journal unvollständig — Quelle nur teilweise gelesen.\")}</p>}"],
       ["    {alle && alle.unvollstaendig && <p className=\"hint\">{tt(\"Journal unvollständig — Quelle nur teilweise gelesen.\")}</p>}"]],

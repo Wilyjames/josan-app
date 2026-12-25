@@ -20,7 +20,7 @@ Il y a trois lecteurs, et un seul agit vraiment.
 1. **`src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27`.** Il appelle `autopilotDarf("verw", 4)`.
    - C'est la seule exécution autonome réelle de D4 : la demande d'une pièce qui arrive à échéance.
    - Elle ne tourne que dans un navigateur ouvert sur l'écran Dokumente, une fois par session.
-2. **`src/lib/assistent/wissen/vollHandeln.js:143-153`.** Josan lit le niveau de la ligne du catalogue jumeau.
+2. **`src/lib/assistent/wissen/vollHandeln.js:145-155`.** Josan lit le niveau de la ligne du catalogue jumeau.
    - Au niveau 4 et plus, il pose quand même `wartetAufJa: true` (l.152).
    - Les niveaux 4 et 5 sont donc « Regler ohne Wirkung, gelesen ohne Wirkung ».
 3. **`src/modules/autopilotPlanung/tauschAuto.js:23`.** `TAUSCH_AUTO_FREIGEGEBEN = false` est écrit en dur.
@@ -38,7 +38,7 @@ Leurs niveaux 1 à 3 sont donc « gelesen ohne Wirkung » ou « nicht gelesen »
 
 | réglage | maille | lu par du code D4 ? |
 |---|---|---|
-| `zwilling_selbststaendigkeit_setzen` → `autopilot_stufen_lesen` (`…120400_autopilot_lecteur.sql:28`) → `autopilotStufe/Darf` (`src/lib/autopilot/autopilot.js:55-66`) | **domaine** (verw, komm, geld, plan, terrain, ln, res, netz) | verw : 1 pas ; plan : 1 pas (coupé en dur) ; les autres : non |
+| `zwilling_selbststaendigkeit_setzen` → `autopilot_stufen_lesen` (`…120400_autopilot_lecteur.sql:28`) → `autopilotStufe/Darf` (`src/lib/autopilot/autopilot.js:55-68`) | **domaine** (verw, komm, geld, plan, terrain, ln, res, netz) | verw : 1 pas ; plan : 1 pas (coupé en dur) ; les autres : non |
 | `zwilling_autonomie_setzen` (l.139) | **ligne du catalogue jumeau** (≈ geste) | Josan seulement (`vollHandeln.js:142`), et le niveau 4 attend un Ja |
 | `netz_steuerung_anwenden` (échelle 0–3, `…20261201003100_netz_steuerung.sql`) / `netz_schritt_steuerung_*` | **geste du Netz / pas d'un Ablauf Netz** | non : aucun Ablauf D4 n'est un Ablauf du Netz |
 

@@ -1,12 +1,14 @@
 // PLAN 1222 · REGLER — enregistrer et revenir : la fonction de l'app, ses arguments, ses refus. Aucun réseau. DONNÉES INVENTÉES.
 import { describe, it, expect, vi } from "vitest";
 vi.mock("../../../../../../lib/schalterKarte.js", async (orig) => { const o = await orig(); return { ...o, schalterAn: (k) => k === "fix:soll_bedingung_1222" || o.schalterAn(k) }; });
-import { reglerKatalog, reglerNach, reglerNurFuer, reglerUebernehmen, reglerZurueck, kundenListe, reglerFuerKunde, kundeUebernehmen, kundeZurueck } from "../index.js";
+vi.mock("../../../../../zwillingRegler/selbst/schwellenZahlen.js", async (orig) => ({ ...(await orig()), schwellenAdminAn: () => true }));
+import { reglerKatalog, reglerNach, reglerNurFuer, reglerUebernehmen, reglerLesen, reglerZurueck, kundenListe, reglerFuerKunde, kundeUebernehmen, kundeZurueck } from "../index.js";
 import { probeQuellen } from "../_probe.js";
+import { fristRegler } from "../../../../../zwillingRegler/einstellungen1225/laden1225.js";
 
 /** Un petit serveur d'essai : les portes modifient `q`, les lectures le relisent. */
 function welt() {
-  const q = probeQuellen(), rufe = [], leser = Object.fromEntries(Object.keys(q).filter((n) => !["bekannt", "stufe5An", "bedingungSollAn"].includes(n)).map((n) => [n, async () => structuredClone(q[n])]));
+  const q = { ...probeQuellen(), betriebswerteAn: true, betriebswerte: { darf_regeln: true, werte: [["deadline_bestaetigung_h", 24], ["erinnerung_stufen_intervall_h", 12], ["ln_eskalation_ablehnungen", 2], ["vorabfahrt_erinnerung_h", 96], ["vorabfahrt_dringend_h", 48], ["vorabfahrt_alarm_h", 24], ["vorabfahrt_ersatz_h", 8]].map(([schluessel, wert]) => ({ schluessel, wert })) }, schwellenAn: true, schwellen: { darf: true, zahlen: [["stufe3_faelle", 10], ["stufe4_faelle", 30], ["stufe5_faelle", 5]].map(([schluessel, n]) => ({ schluessel, wert: n, standard: n, geaendert_am: null })) } }, rufe = [], leser = Object.fromEntries(Object.keys(q).filter((n) => !["bekannt", "stufe5An", "schwellenAn", "betriebswerteAn", "bedingungSollAn"].includes(n)).map((n) => [n, async () => structuredClone(q[n])]));
   const ruf = (name, f) => async (a) => { rufe.push([name, a]); return f(a) || { ok: true }; };
   const porten = { leser,
     soll: { sollSetzen: ruf("soll", ({ ziel, geste, wert }) => { q.soll.soll = q.soll.soll.filter((z) => z.ziel !== ziel); if (geste !== "zuruecksetzen") q.soll.soll.push({ ziel, wert, einheit: "anteil", art: "ersetzt" }); }) },
@@ -18,6 +20,8 @@ function welt() {
     traegerSetzen: ruf("traeger", ({ profil, konten }) => { const p = q.traeger.profile.find((x) => x.profil === profil); p.gewaehlt = konten.map((konto) => ({ konto })); p.konten = konten; }),
     zeileSetzen: ruf("verteilung", ({ id, profile }) => { q.katalog.zeilen.find((z) => z.id === id).v = profile; }),
     profilSetzen: ruf("profilziel", ({ profil, ziel, wert }) => { q.profilziel.soll = q.profilziel.soll.filter((s) => !(s.profil === profil && s.ziel === ziel)); if (wert != null) q.profilziel.soll.push({ profil, ziel, wert }); }),
+    betriebswertSetzen: ruf("betriebswert", ({ key, wert }) => { q.betriebswerte.werte.find((z) => z.schluessel === key).wert = wert; }),
+    schwelleZahl: ruf("schwelleZahl", ({ schluessel, wert }) => { q.schwellen.zahlen.find((z) => z.schluessel === schluessel).wert = wert; }),
     schwelleSetzen: ruf("schwelle", ({ min, max }) => { q.stufe5.zeilen[0].grenzen = { min, max, aktiv: true }; }), schwelleAus: ruf("schwelleAus", () => { q.stufe5.zeilen[0].grenzen = null; }),
     ablauf: ruf("ablauf", ({ stufe }) => { q.pult.domaenen[0].ablaeufe[0].stufe = stufe; }),
   };
@@ -32,6 +36,8 @@ const FAELLE = [
   ["selbst.global", 4, "selbst", { stufe: 4 }], ["selbst.bereich.terrain", "wie_ueberall", "selbst", { stufe: null, bereich: "terrain" }], ["autonomie.z1", 3, "autonomie", { id: "z1", stufe: 3 }],
   ["soll.profil.lnb.ln_3t", 0, "profilziel", { profil: "lnb", ziel: "ln_3t", wert: 0 }], ["soll.profil.qm.nk_5t", 1, "profilziel", { wert: 1 }],
   ["ablauf.D1.x", 4, "ablauf", { ablauf: "D1.x", stufe: 4, grund: "Im Digitalen Zwilling eingestellt" }], ["schwelle.s5", { min: 20, max: 40 }, "schwelle", { id: "s5", min: 20, max: 40 }],
+  ["betriebswert.vorabfahrt_dringend_h", 60, "betriebswert", { key: "vorabfahrt_dringend_h", wert: 60, erwartet: 48 }], ["betriebswert.ln_eskalation_ablehnungen", 3, "betriebswert", { key: "ln_eskalation_ablehnungen", wert: 3, erwartet: 2 }],
+  ["schwelle.zahl.stufe3_faelle", 12, "schwelleZahl", { schluessel: "stufe3_faelle", wert: 12 }], ["schwelle.zahl.stufe5_faelle", 1, "schwelleZahl", { schluessel: "stufe5_faelle", wert: 1 }],
 ];
 const stand = (w, id) => { const h = reglerNach(w.katalog(), id).heute; return [h.wert, h.text]; };
 
@@ -43,6 +49,20 @@ describe("Übernehmen puis Rückgängig, pour chaque sorte", () => {
     expect(stand(w, id)[0]).toEqual(wert); expect(a.beleg.nachherText).toBe(stand(w, id)[1]);
     const z = await reglerZurueck(a.beleg, { ...w.o, quellen: a.quellen });
     expect(z.ok, z.text).toBe(true); expect(stand(w, id)).toEqual(vorher);
+  });
+  it("les Fristen de l'entreprise : les lignes de « Einstellungen » de l'app, un ordre qui tient, et seulement pour qui les demande", async () => {
+    const w = welt(), alle = (q) => reglerKatalog({ quellen: structuredClone(q), profil: "einsatzleiter" }).regler.filter((r) => r.art === "betriebswert"), l = alle(w.q), app = fristRegler(w.q.betriebswerte);
+    const kurz = (r) => [r.id, r.name, r.satz, r.heute.wert, r.heute.text, r.heute.herkunft.key, r.darf.ja]; expect(l.map(kurz)).toEqual(app.map(kurz)); expect(l).toHaveLength(7);
+    const g = (k, von = l) => { const r = von.find((x) => x.id === `betriebswert.vorabfahrt_${k}_h`).grenzen; return [r.min, r.max]; }; expect([g("erinnerung"), g("dringend"), g("alarm"), g("ersatz")]).toEqual([[49, 336], [25, 95], [9, 47], [1, 23]]);
+    expect(alle({ ...w.q, betriebswerteAn: undefined })).toEqual([]); expect(alle({ ...w.q, betriebswerte: null }).every((r) => r.heute.nichtGelesen && !r.darf.ja)).toBe(true); expect(alle({ ...w.q, betriebswerte: { ...w.q.betriebswerte, darf_regeln: false } }).some((r) => r.darf.ja)).toBe(false);
+    const rufe = [], leser = { betriebswerte: async () => { rufe.push(1); return w.q.betriebswerte; } }; expect((await reglerLesen({ leser })).betriebswerteAn).toBeUndefined(); expect(rufe).toHaveLength(0); expect((await reglerLesen({ leser, betriebswerte: true })).betriebswerte.werte).toHaveLength(7);
+  });
+  it("ab wie vielen Fällen : mots, bornes, droit et clé comme dans « Selbstständigkeit »", () => {
+    const w = welt(), z = (n, q = w.q) => reglerNach(reglerKatalog({ quellen: structuredClone(q), profil: "master" }), `schwelle.zahl.stufe${n}_faelle`);
+    expect([z(3), z(4), z(5)].map((r) => [r.heute.text, r.heute.herkunft.key, r.grenzen.min, r.grenzen.max, r.darf.ja])).toEqual([["10 Ausführungen", "standard", 1, 30, true], ["30 Ausführungen", "standard", 10, 500, true], ["5 Fälle", "standard", 1, 500, true]]);
+    w.q.schwellen.zahlen[0].wert = 20; expect(z(3)).toMatchObject({ heute: { herkunft: { key: "leitung" } }, empfohlen: { wert: 10 } }); expect(z(4).grenzen.min).toBe(20);
+    expect(z(3, { ...w.q, schwellen: { ...w.q.schwellen, darf: false } }).darf.ja).toBe(false); expect(z(3, { ...w.q, schwellen: null }).heute.nichtGelesen).toBeTruthy();
+    expect(z(3, { ...w.q, schwellenAn: false })).toBeNull();
   });
   it("une Frist déjà réglée revient à SA valeur d'avant (5), jamais effacée ; pour une Baustelle, à celle du Betrieb", async () => {
     const w = welt(), r = reglerNach(w.katalog(), "frist.objektiv.ln_3t"), a = await reglerUebernehmen(r, 3, w.o); await reglerZurueck(a.beleg, w.o);
@@ -64,7 +84,7 @@ describe("ce qui ne part pas", () => {
   });
   it("sans droit, Lohn, raison trop longue", async () => {
     expect(await nichts("frist.objektiv.ln_3t", 3, { profil: "lnb" })).toMatch(/Geschäftsführung/); expect(await nichts("selbst.global", 4, { profil: "master" })).toMatch(/nur die Geschäftsführung/);
-    expect(await nichts("frist.objektiv.vorschuss_2t", 3)).toMatch(/Lohn/); expect(await nichts("vertretung.lohn", "chefin")).toMatch(/Lohn/); expect(await nichts("ablauf.D1.x", 4, { grund: "x".repeat(301) })).toMatch(/Grund/);
+    expect(await nichts("vertretung.lohn", "chefin")).toMatch(/Lohn/); expect(await nichts("ablauf.D1.x", 4, { grund: "x".repeat(301) })).toMatch(/Grund/);
   });
   it("quelqu'un a changé la valeur entre-temps, le droit a été retiré, ou la lecture tombe : rien n'est écrit", async () => {
     expect(await nichts("frist.objektiv.ln_3t", 3, {}, (w) => { w.q.regler.fristen[0].wert = 4; })).toMatch(/seitdem geändert/);

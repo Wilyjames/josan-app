@@ -13,7 +13,7 @@ import {
   txt, liste, istObj, tagAus, datumDe, plusTage, tageBis, zahl, mehr, reihe, gleich, woche, leser, personen,
   schichtenVon, stundenSumme, gestenMacher, bed, objekt, ordnen, darfDomaene, ohneRecht, baustellenIndex,
 } from "./_hilfeW2.js";
-import { mitBestand } from "./_bestandW2.js";
+import { NACHFASS_TAGE, VERTRAG_WARNUNG_TAGE } from "../../../../../../lib/warnFristen1225.js"; import { mitBestand } from "./_bestandW2.js";
 import { gebaeude, raum } from "./_gebaeudeW2.js";
 import { lesenInnenUnterkunft } from "../../unterkunft.js";
 import { koepfeEinmal, nichtStorniert } from "../../../../../v2/ressourcen/bettAbzug1222.js";   // concept 7.8 : une tête une fois, un séjour annulé ne tient aucun lit
@@ -38,9 +38,9 @@ export const PLAN = Object.freeze({
 });
 const RAEUME = { sonst: ["bewohnt", "bett", "weiterer Eintrag", "weitere Einträge"], haus: ["bewohnt", "bett", "Haus", "Häuser"], belegung: ["bewohnt", "bett", "weiterer Aufenthalt", "weitere Aufenthalte"] };
 /** La relance « Noch aktuell » du module : 7 jours après l'entrée ou la dernière confirmation (logic.js#NACHFASS_TAGE). */
-export const NACHFASS_TAGE = 7;
+export { NACHFASS_TAGE };
 /** Un Vertrag se signale 60 jours avant sa fin (logic.js#VERTRAG_WARNUNG_TAGE). */
-export const VERTRAG_TAGE = 60;
+export const VERTRAG_TAGE = VERTRAG_WARNUNG_TAGE;
 
 const G = {
   belegen: ["unterkunft.belegen", "Einquartieren", "unterkunft"],
@@ -125,6 +125,11 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
     return a.gesten.filter((x) => !(x === G.zurueck && fest) && !(x === G.aktuell && konflikt)).map((x) => (auf.length > 1 ? [x[0], `${wer(b)}: ${x[1]}`, x[2]] : x));
   });
 
+  // les réservations du jour (Zuordnungen), une copie identique ne compte qu'une fois (logic.js#zuordnungenOhneDoppel)
+  const bucht = [...new Map(liste(Z).filter((z) => istObj(z) && !z.beendet && tagAus(z.von)).reverse().map((z) => [[txt(z.unterkunftId), txt(z.baustelle).toLowerCase(), tagAus(z.von), tagAus(z.bis)].join("|"), z])).values()];
+  const gebucht = (uid, t) => { const l = bucht.filter((z) => txt(z.unterkunftId) === uid && deckt(z, t)), summe = (f) => l.reduce((n, z) => n + Math.max(0, zahl(z[f]) || 0), 0); return Math.max(summe("geplant"), summe("tatsaechlich")); };
+  const gebuchtFuer = (uid, tt) => bucht.filter((z) => txt(z.unterkunftId) === uid && tt.some((t) => deckt(z, t))).map((z) => txt(z.baustelle) || "eine Baustelle");
+
   for (const [uid, u] of haus) {
     const name = txt(u.name) || "Unterkunft ohne Namen";
     const alle = wach(u).filter((b) => txt(b.id));
@@ -135,21 +140,24 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
     const ohneBett = dieWoche.filter((b) => !txt(b.bett));
 
     // 1 · chaque lit et ses sept nuits
-    if (P.team && g) for (const bett of bettNamen(u)) {
+    // Z1 25.12 : une place réservée à une Baustelle n'est pas libre (la règle de l'écran, logic.js#kapazitaetsBilanz). Le lit reste vide, il a déjà un usage : les derniers lits libres le portent
+    const betten = bettNamen(u), reserve = tage.map((t) => Math.max(0, gebucht(uid, t) - belegt1(dieWoche.filter((b) => deckt(b, t)))));
+    const leerAb = (bett, t) => betten.slice(betten.indexOf(bett) + 1).filter((x) => !dieWoche.some((b) => gleich(b.bett, x) && deckt(b, t))).length;   // lits vides après celui-ci
+    if (P.team && g) for (const bett of betten) {
       const hier = dieWoche.filter((b) => gleich(b.bett, bett));
       const naechte = tage.map((t) => {
         const w = hier.filter((b) => deckt(b, t)), n = belegt1(w);
-        return { tag: t, zustand: n > 1 ? "doppelt" : n ? "belegt" : hausZu(u, t) ? "zu" : "frei", namen: n === w.length ? w.map(wer) : [...new Set(w.map(wer))] };
+        return { tag: t, zustand: n > 1 ? "doppelt" : n ? "belegt" : hausZu(u, t) ? "zu" : leerAb(bett, t) < reserve[tage.indexOf(t)] ? "reserviert" : "frei", namen: n === w.length ? w.map(wer) : [...new Set(w.map(wer))] };
       });
       const doppelt = naechte.filter((n) => n.zustand === "doppelt" && zuKlaeren.has(n.tag)), belegt = naechte.filter((n) => n.zustand === "belegt" || n.zustand === "doppelt");
-      const frei = naechte.filter((n) => n.zustand === "frei"), zu = naechte.filter((n) => n.zustand === "zu");
+      const frei = naechte.filter((n) => n.zustand === "frei"), vergeben = naechte.filter((n) => n.zustand === "reserviert"), zu = naechte.filter((n) => n.zustand === "zu");
       const auf = hier.map((b) => ({ b, a: aufenthalt(b) })), imBett = alle.filter((b) => gleich(b.bett, bett));
       const danach = (b) => imBett.some((x) => x !== b && tagAus(x.von) && tagAus(b.bis) && tagAus(x.von) > tagAus(b.bis));
       // toutes les nuits du lit, pas seulement celles de la semaine affichée : déplacer une date peut le doubler plus tard
       const spaeter = !tag ? null : imBett.flatMap((x, i) => imBett.slice(i + 1).map((y) => ({ x, y, ab: [tagAus(x.von), tagAus(y.von)].sort()[1] })))
         .filter(({ x, y, ab }) => ab && ab > g.bis && !(txt(x.maId) && txt(x.maId) === txt(y.maId)) && deckt(x, ab) && deckt(y, ab)).sort((p, q) => p.ab.localeCompare(q.ab))[0] || null;
       const nachfass = auf.find((x) => x.a.nachfass), dannZu = belegt.find((n) => hausZu(u, n.tag));
-      const ungewiss = !belegt.length && ohneBett.length > 0 && frei.length > 0;
+      const ungewiss = !belegt.length && ohneBett.length > 0 && frei.length + vergeben.length > 0;
       const namen = [...new Set(hier.map(wer))];
       let zustand, grund, stufe, raum, frist = null, gesten;
       if (doppelt.length) {
@@ -171,16 +179,17 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
       } else if (belegt.length) {
         const ende = auf.map((x) => x.a.bis).filter((t) => t && t < g.bis).sort().pop() || null;
         zustand = "ok"; raum = "bewohnt"; stufe = belegt[0].tag; frist = auf.map((x) => x.a.bis).filter(Boolean).sort()[0] || null;
-        const kommt = frei.filter((n) => !tag || n.tag >= tag);
+        const kommt = [...frei, ...vergeben].filter((n) => !tag || n.tag >= tag);
         grund = `${auf.map(({ b }) => `${wer(b)}: ${zeitraum(b)}`).join("; ")}.${ende && frei.length ? ` ${mehr(frei.length, "Nacht ist", "Nächte sind")} diese Woche frei.` : ""}`;
         gesten = geste(...bettGesten(auf, { u, danach }), kommt.length ? [G.belegen[0], "Freie Nächte vergeben", G.belegen[2]] : null);
       } else if (ungewiss) {
-        zustand = "ohne"; raum = "zuweisen"; stufe = frei[0].tag;
+        zustand = "ohne"; raum = "zuweisen"; stufe = (frei[0] || vergeben[0]).tag;
         grund = `Ob dieses Bett frei ist, steht nicht fest: Im Haus ${ohneBett.length === 1 ? "schläft eine Person" : `schlafen ${ohneBett.length} Personen`} ohne eingetragenes Bett.`;
         gesten = geste(G.periode, G.belegen);
-      } else if (frei.length) {
-        zustand = "ok"; raum = "zuweisen"; stufe = frei[0].tag;
-        grund = frei.length === 7 ? "Die ganze Woche frei." : `${mehr(frei.length, "Nacht", "Nächte")} frei.`;
+      } else if (frei.length || vergeben.length) {
+        zustand = "ok"; raum = "zuweisen"; stufe = (frei[0] || vergeben[0]).tag;
+        const fuer = vergeben.length ? `reserviert für ${reihe([...new Set(gebuchtFuer(uid, vergeben.map((n) => n.tag)))])}, noch niemand eingetragen` : null;
+        grund = !fuer ? (frei.length === 7 ? "Die ganze Woche frei." : `${mehr(frei.length, "Nacht", "Nächte")} frei.`) : vergeben.length === 7 ? `Die ganze Woche ${fuer}.` : `${mehr(vergeben.length, "Nacht", "Nächte")} ${fuer}${frei.length ? `, ${mehr(frei.length, "Nacht", "Nächte")} frei` : ""}.`;
         gesten = geste(G.belegen);
       } else {
         zustand = "ohne"; raum = "auszug"; stufe = zu.length ? zu[0].tag : null; grund = "Das Haus ist diese Woche nicht nutzbar."; gesten = [];

@@ -2,7 +2,7 @@
 // Chaque bouton de l'écran « Notation » a sa phrase : Vorfall erfassen (Stellungnahme), erledigt, löschen, Schuldfrage, Vorschlag annehmen oder ablehnen, Punkt eintragen, Punkt zurücknehmen.
 // Ici se prépare la carte ; la porte est celle de l'écran (modules/notation/repository.js) : elle juge le droit, le motif et le mois clos. Un magasin non lu : rien ne se prépare.
 import { txt, klein, nein, rufNeu, RUECKNAHME, maVon, homonym, ortGenannt } from "../handelnBueroHilfe.js"; import { personenImSatz } from "../handelnEmpfaenger.js";
-import { anzeigeTag, berlinTag } from "../../../lib/dates.js"; import { kurz, teilen, ohneEnde, enthaelt, lies } from "./projektHilfe.js";
+import { anzeigeTag, berlinTag, isoDay, dayDate } from "../../../lib/dates.js"; import { allEinsaetze } from "../../../lib/woche.js"; import { tageIm } from "./planFrei.js"; import { kurz, teilen, ohneEnde, enthaelt, lies } from "./projektHilfe.js";
 
 export const BW_TUER = Object.freeze({ NEU: "vorfallErfassen", ERLEDIGT: "vorfallErledigt", ANTWORT: "vorfallAntwort", LOESCHEN: "vorfallLoeschen", SCHULD: "schuldfrageEntscheiden", VORSCHLAG: "notenVorschlagEntscheiden", PUNKT: "notenPunktEintragen", PUNKT_WEG: "notenPunktZurueck" });
 const L = (x) => (Array.isArray(x) ? x : []), KEY = "state:notation", UNGELESEN = "Die Bewertungen sind nicht gelesen. Es wird nichts geändert.", BLEIBT = "Das lässt sich nicht zurückholen.";
@@ -26,14 +26,19 @@ async function vorfall(o, kopf, bsp, { p = null, passt = () => true, leer }) {
 }
 
 // ---- 1. un Vorfall ------------------------------------------------------------------------------------------------------
+/** Keine Baustelle gesagt, aber eine Person und ein Tag : im Plan steht, wo sie da war (S2 25.12). Zwei Orte : Wily fragt. */
+function ortAmTag(o, kopf, alle) {
+  if (alle.length !== 1) return null; const tage = tageIm(kopf, o.jetzt), tag = tage.length === 1 ? tage[0] : tage.length ? null : berlinTag(o.jetzt), data = (o.welt || {}).data; if (!tag || !data || !Array.isArray(data.weeks)) return null;
+  const l = [...new Set(allEinsaetze(data).filter((e) => { const d = dayDate(e.monday, e.tag); return d && isoDay(d) === tag && (e.maId ? txt(e.maId) === txt(alle[0].maId) : klein(e.name) === klein(alle[0].name)); }).map((e) => txt(e.baustelle)).filter(Boolean))]; return l.length === 1 ? l[0] : null;
+}
 async function neuLesenGeste(o) {
   const bsp = "Zum Beispiel: Erfasse einen Vorfall in Hanau: Warnweste nicht getragen, Max Muster"; const { kopf, text } = teilen(o.satz); const w = person(o, `${kopf} ${text}`); if (w.halt) return w; if (!(await o.lesen.bwNotation())) return { halt: UNGELESEN };
-  const ort = ortGenannt(kopf, o.welt), namen = w.alle.map((x) => x.name); let was = text; for (const n of namen) was = was.replace(new RegExp(`(?:,\\s*|\\s+(?:und|von|bei|durch)\\s+)?${n.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&")}`, "iu"), ""); was = ohneEnde(was);
-  const zeilen = [["Baustelle", ort || "fehlt"], ["Vorfall", was || "fehlt"], ["Betroffen", namen.length ? kurz(namen) : "niemand genannt"]]; if (!ort || !was) return { halt: `Wily braucht die Baustelle und was passiert ist. ${bsp}`, zeilen };
+  const ort = ortGenannt(kopf, o.welt) || ortAmTag(o, kopf, w.alle), namen = w.alle.map((x) => x.name); let was = text; for (const n of namen) was = was.replace(new RegExp(`(?:,\\s*|\\s+(?:und|von|bei|durch)\\s+)?${n.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&")}`, "iu"), ""); was = ohneEnde(was);
+  const zeilen = [["Baustelle", ort || "fehlt"], ["Vorfall", was || "fehlt"], ["Betroffen", namen.length ? kurz(namen) : "niemand genannt"]]; const am = tageIm(kopf, o.jetzt); if (am.length === 1) { zeilen.push(["Tag", anzeigeTag(am[0])]); if (was) was = `${was}, am ${anzeigeTag(am[0])}`; }   /* 25.12. : der Vorfall hat kein eigenes Feld für den Tag, er steht im Text */ if (!ort || !was) return { halt: `Wily braucht die Baustelle und was passiert ist. ${bsp}`, zeilen };
   return { zeilen, offen: [namen.length ? `${namen.length === 1 ? `${namen[0]} wird` : "Alle Genannten werden"} um eine Stellungnahme gebeten. Die Bewertung ändert sich dadurch nicht.` : "Niemand wird gefragt, solange niemand genannt ist."], schritt: schritt(BW_TUER.NEU, { baustelle: ort, betreff: was, verursacher: w.alle.map((x) => x.maId), ruf: rufNeu() }, "Den Vorfall eintragen") };
 }
 async function erledigtLesen(o) {
-  const v = await vorfall(o, o.satz, "Zum Beispiel: Die Stellungnahme zu Hanau ist erledigt", { passt: (s) => s.status !== "erledigt", leer: "Es gibt keinen offenen Vorfall." }); if (v.halt) return v;
+  const w = person(o, o.satz); if (w.halt) return w; const v = await vorfall(o, o.satz, "Zum Beispiel: Die Stellungnahme zu Hanau ist erledigt", { p: w.p, passt: (s) => s.status !== "erledigt", leer: w.p ? `Zu ${w.p.name} gibt es keinen offenen Vorfall.` : "Es gibt keinen offenen Vorfall." }); if (v.halt) return v;
   const { unbeantwortetVon } = await logik(), stumm = L(unbeantwortetVon(v.s)).map((id) => nameVon(o, id)); return { zeilen: [["Vorfall", fall(v.s)], ["Noch ohne Antwort", stumm.length ? kurz(stumm) : "niemand"]], offen: stumm.length ? ["Danach wird niemand mehr nach einer Antwort gefragt."] : [], schritt: schritt(BW_TUER.ERLEDIGT, { id: v.s.id, status: "erledigt" }, "Den Vorfall auf erledigt setzen") };
 }
 async function antwortLesen(o) {
@@ -42,15 +47,16 @@ async function antwortLesen(o) {
   return { zeilen, offen: [alt ? "Die frühere Antwort bleibt im Vorfall stehen." : "Wenn alle geantwortet haben, ist der Vorfall erledigt.", BLEIBT], schritt: schritt(BW_TUER.ANTWORT, { id: v.s.id, mitarbeiterId: w.p.maId, text }, "Die Antwort eintragen") };
 }
 async function loeschenLesen(o) {
-  const bsp = "Zum Beispiel: Lösche den Vorfall in Hanau: doppelt erfasst"; const { kopf, text } = teilen(o.satz), v = await vorfall(o, kopf, bsp, { leer: "Es ist kein Vorfall erfasst." }); if (v.halt) return v;
-  const grund = ohneEnde(text), n = L(v.S.bewertungEreignisse).filter((e) => e && e.quelle === "stellungnahme" && e.refId === v.s.id).length, zeilen = [["Vorfall", fall(v.s)], ["Grund", grund || "fehlt"], ...(n ? [["Mit gelöscht", n === 1 ? "1 Abzug in der Bewertung" : `${n} Abzüge in der Bewertung`]] : [])];
+  const bsp = "Zum Beispiel: Lösche den Vorfall in Hanau: doppelt erfasst"; const { kopf, text } = teilen(o.satz), w = person(o, kopf); if (w.halt) return w; const v = await vorfall(o, kopf, bsp, { p: w.p, leer: w.p ? `Zu ${w.p.name} ist kein Vorfall erfasst.` : "Es ist kein Vorfall erfasst." }); if (v.halt) return v;
+  const grund = ohneEnde(text), n = L(v.S.bewertungEreignisse).filter((e) => e && e.quelle === "stellungnahme" && e.refId === v.s.id).length, zeilen = [["Vorfall", fall(v.s)], ...(w.p ? [["Person", w.p.name]] : []), ["Grund", grund || "fehlt"], ...(n ? [["Mit gelöscht", n === 1 ? "1 Abzug in der Bewertung" : `${n} Abzüge in der Bewertung`]] : [])];
   return grund ? { zeilen, offen: [BLEIBT], schritt: schritt(BW_TUER.LOESCHEN, { id: v.s.id, grund }, "Den Vorfall löschen") } : { halt: `Warum wird der Vorfall gelöscht? ${bsp}`, zeilen };
 }
 // ---- 2. la Schuldfrage, une personne à la fois --------------------------------------------------------------------------
 async function schuldLesen(o) {
   const bsp = "Zum Beispiel: Max Muster hat den Vorfall in Hanau verschuldet: Warnweste lag im Auto"; const { kopf, text } = teilen(o.satz), w = person(o, kopf); if (w.halt) return w; if (!w.p) return { halt: `Wily braucht genau eine Person. ${bsp}` };
   const v = await vorfall(o, kopf, bsp, { p: w.p, leer: `${w.p.name} ist in keinem Vorfall genannt.` }); if (v.halt) return v;
-  const k = klein(kopf), e = /\b(?:kein(?:e|en)?\s+(?:schuld|verschulden)|nicht\s+(?:schuld|verschuldet)|unverschuldet|unschuldig)\b/u.test(k) ? "kein_verschulden" : /\b(?:schuld|verschulden|verschuldet)\b/u.test(k) ? "verschuldet" : null, grund = ohneEnde(text), { schuldStand, SCHULD_WORT, deltaFuer } = await logik(), jetzt = schuldStand(v.s, w.p.maId, v.S.bewertungEreignisse);
+  const nurWort = /^(?:es\s+(?:ist|war)\s+)?(?:kein(?:e|en)?\s+(?:schuld|verschulden)|nicht\s+(?:schuld|verschuldet)|unverschuldet|unschuldig)$/u.test(klein(ohneEnde(text)));   /* « Entscheide die Schuldfrage …: kein Verschulden » : die Entscheidung steht hinter dem Doppelpunkt */
+  const k = nurWort ? "unverschuldet" : klein(kopf), e = /\b(?:kein(?:e|en)?\s+(?:schuld|verschulden)|nicht\s+(?:schuld|verschuldet)|unverschuldet|unschuldig)\b/u.test(k) ? "kein_verschulden" : /\b(?:schuld|verschulden|verschuldet)\b/u.test(k) ? "verschuldet" : null, grund = nurWort ? "" : ohneEnde(text), { schuldStand, SCHULD_WORT, deltaFuer } = await logik(), jetzt = schuldStand(v.s, w.p.maId, v.S.bewertungEreignisse);
   const zeilen = [["Vorfall", fall(v.s)], ["Person", w.p.name], ["Bisher", SCHULD_WORT[jetzt.status]], ["Neu", e ? SCHULD_WORT[e] : "fehlt"], ["Begründung", grund || (e === "verschuldet" ? "fehlt" : "keine")]]; if (e && e === jetzt.status) return { halt: "So ist es schon entschieden.", zeilen };
   if (!e || (e === "verschuldet" && !grund)) return { halt: `Wily braucht die Entscheidung und bei Verschulden die Begründung. ${bsp}`, zeilen }; const d = deltaFuer("stellungnahme", v.S.regeln || undefined);
   return { zeilen, offen: [e === "verschuldet" ? (d ? `Die Bewertung sinkt um ${Math.abs(d)} Punkte. ${w.p.name} sieht die Bewertung nicht.` : `${w.p.name} sieht die Bewertung nicht.`) : jetzt.bestraft ? "Der Abzug in der Bewertung fällt weg." : "Die Bewertung bleibt, wie sie ist."], schritt: schritt(BW_TUER.SCHULD, { id: v.s.id, mitarbeiterId: w.p.maId, entscheidung: e, begruendung: grund, vorher: jetzt.status, vorherGrund: txt(jetzt.begruendung) }, "Die Schuldfrage entscheiden") };
