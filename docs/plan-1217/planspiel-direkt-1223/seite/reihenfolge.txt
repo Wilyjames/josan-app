@@ -124,6 +124,7 @@ motoren-wissen.js
 ruhe.js
 motoren-vorn.js
 dossier-stadt.js
+smart-stadt.js
 empfohlen.js
 eine-antwort.js
 empfang.js

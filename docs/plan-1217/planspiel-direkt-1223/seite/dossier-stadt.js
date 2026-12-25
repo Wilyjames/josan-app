@@ -47,6 +47,6 @@ const DANACH = (() => {
     if (S.haus && hier()) { S.haus = ''; S.dos.auf = ''; malen({ alles: true, oben: true }); }   /* Im Raum sieht man die Stadt nicht: Die Taste geht hinaus auf die Karte, das Dossier bleibt offen */
     stand(); wahl = n ? 1 : 0; S.ph = 0; zeigen(); boden(); akteure(); lage(); wecken(); };
   R.hoerer.push(zeigen); zeigen();
-  return { an: true, weg, stand, orte, zeigen };
+  return { an: true, desDossiers: () => (DOS.dossier() ? ausDossier('ABC'.indexOf(DOS.dossier().variante || '-')) : null), weg, stand, orte, zeigen };
 })();
 window.DANACH = DANACH;

@@ -1,0 +1,44 @@
+/* ---------- Smart in der Stadt: die ersten drei Fälle auf der Karte, die neun Motoren am Ende (JUMEAU-1, 25.12.2026 ; COORD 06:38 ; Schalter zwilling:dossier_1225) ----------
+   Das Feld mit der Liste gehört LOTS-VILLE. Es gibt hier nur seine Fälle ab, in der Folge, in der sie dastehen ; diese Datei rechnet und ordnet nichts selbst.
+     SMARTSTADT.nimm(() => [{ id, titel, dinge: [{ id, tag }] }])   einmal beim Aufbau
+     data-smart="<id>" an der Zeile eines Falls                       wer sie berührt, sieht ihr Haus leuchten ; wer sie wählt, bei dem bleibt es
+     SMARTSTADT.motoren()                                             die neun Knöpfe für das Ende des Feldes ; ein Druck öffnet den gewählten Fall und darin den Motor
+     SMARTSTADT.wahl()                                                der gewählte Fall oder der erste */
+const SMARTSTADT = (() => {
+  if (!DOS.an) return { an: false, nimm: () => {}, motoren: () => '', wahl: () => null };
+  const L = x => (Array.isArray(x) ? x : []), VORN = 3; let quelle = null, beruehrt = '', gewaehlt = '';
+  const faelle = () => { try { return quelle ? L(quelle()) : []; } catch (e) { return []; } };
+  /** Wo eine Sache in der Stadt liegt: die Baustelle ihrer Schicht, sonst das Gebäude, in dem sie steht. Ohne Platz keine Zahl. */
+  let HV = null, HVq = null; const imHaus = nr => { if (HVq !== HAUS || !HV) { HV = new Map(); HVq = HAUS; for (const h in HAUS) if (HAUS[h].o && O[HAUS[h].o] && !/^(bs|ma)\./.test(h)) L(HAUS[h].r).forEach(r => L(r.d).forEach(i => { if (!HV.has(i)) HV.set(i, HAUS[h].o); })); } return HV.get(nr) || ''; };
+  /* Was keine Baustelle hat, steht am Gebäude des Bereichs, der es bearbeitet (HAUS) ; sieht das Profil dieses Gebäude nicht, gibt es keine Zahl. */
+  const BEREICH = { fahrzeug: 'fuhrpark', panne: 'fuhrpark', tank: 'kraftstoff', material: 'material', bett: 'unterkunft', planungsfall: 'einsatzleitung', bestaetigung: 'mod.bestaetigung', antrag: 'antraege', tagesbericht: 'mod.tagesbericht', aufgabe: 'mod.aufgaben', dokument: 'mod.stammdaten', mitteilung: 'kommunikation', signal: 'signale', stoerungen: 'signale', zugang: 'mod.rechte_konto', 'kosten-gruppe': 'mod.kosten' };
+  const amBereich = id => { const h = HAUS[BEREICH[String(id).split(':')[0]]]; return h && O[h.o] ? h.o : ''; };
+  const ortVon = d => ortSelbst(d) || amBereich(d.id);
+  const ortSelbst = d => {
+    const m = /^schicht:(?:\d{4}-\d\d-\d\d:)?(\d+)-\d/.exec(String(d.id)), nr = typeof DOSSIER !== 'undefined' ? DOSSIER.nrVon(d.id) : -1, o = nr >= 0 ? OBJ[nr] : null, b = o && L(o.l).find(x => /^bs\.\d+$/.test(x));
+    return b && O[b] ? b : o ? imHaus(nr) : m && O['bs.' + m[1]] && !/^schicht:\d{4}/.test(String(d.id)) ? 'bs.' + m[1] : '';
+  };
+  /** Ort → { n: die Nummern der Fälle, dieser }. Ein Fall mit mehreren Orten steht an jedem, zwei Fälle an einem Ort stehen dort zusammen. */
+  let M = null, mk = ''; function orte() {
+    const l = faelle().slice(0, VORN), k = R.datenStand + '|' + l.map(f => f.id + ':' + L(f.dinge).filter(d => d.gewaehlt !== false).map(d => d.id).join(',')).join('|'); if (M && mk === k) return M; mk = k; M = new Map();
+    l.forEach((f, i) => { for (const p of new Set(L(f.dinge).filter(d => d.gewaehlt !== false).map(ortVon).filter(Boolean))) { const q = M.get(p) || { n: [], ids: [] }; q.n.push(i + 1); q.ids.push(f.id); M.set(p, q); } }); return M;
+  }
+  const an = () => !!quelle && S.modus === 0 && !S.haus && !S.live && !S.bezug && !S.tour && !S.folgen && !S.einst && !S.auto && !DOS.dossier() && orte().size > 0;
+  const hell = () => beruehrt || gewaehlt, dabei = q => !!hell() && q.ids.includes(hell());
+  /* Die Karte: Die drei Orte stehen mit Namen da ; der berührte Fall leuchtet, die anderen treten zurück. Nichts blinkt von selbst. */
+  { const alt = szene; szene = () => { const z = alt(); if (!an() || z.wandel) return z; const l = [...orte()]; return { ...z, w: hell() ? [] : z.w, wandel: 'smart', wc: C.gelb, hell: [...(z.hell || []), ...l.map(x => x[0])], ringe: [...(z.ringe || []), ...l.map(([k, q]) => [k, dabei(q) ? C.rot : C.gelb, dabei(q) ? 74 : 40])] }; }; }
+  const nummern = () => { const da = an(); $('schilder').classList.toggle('smartda', da && !!hell()); if (!da) return; const m = orte(); document.querySelectorAll('#schilder button.s[data-ort]').forEach(b => { const q = m.get(b.dataset.ort); if (!q) return; b.classList.add('smartn'); b.classList.toggle('smarth', dabei(q)); const t = q.n.join(' · '), e = document.createElement('b'); e.className = 'snr'; e.textContent = t; b.prepend(e); const w = `Smart: Fall ${q.n.join(' und ')}`; b.title += ' · ' + w; b.setAttribute('aria-label', b.getAttribute('aria-label') + ', ' + w); }); };
+  { const alt = schilder; schilder = (...a) => { const r = alt(...a); nummern(); return r; }; }
+  const zeichne = () => { boden(); akteure(); lage(); wecken(); };
+  const beruehre = id => { if (id === beruehrt) return; beruehrt = id; if (an()) zeichne(); };
+  const zeile = e => { const z = e.target && e.target.closest && e.target.closest('[data-smart]'); return z ? z.dataset.smart : ''; };
+  document.addEventListener('pointerover', e => { if (e.pointerType !== 'touch') beruehre(zeile(e)); }); document.addEventListener('focusin', e => beruehre(zeile(e))); document.addEventListener('pointerleave', () => beruehre(''));
+  document.addEventListener('pointerdown', e => { const id = zeile(e); if (id && id !== gewaehlt) { gewaehlt = id; if (an()) zeichne(); } }, true);
+  const wahl = () => { const l = faelle(); return l.find(f => f.id === gewaehlt) || l[0] || null; };
+  /* Die neun Motoren am Ende: erst der Fall, dann der Motor, mit dem, was er zu genau diesem Fall sagt */
+  const motoren = () => { const f = wahl(); return f ? `<section class="smo" aria-label="Die neun Motoren zu diesem Fall"><h3>Was der Zwilling dazu weiß<small>${rein(f.titel)}</small></h3><div class="smo-l">${MOTV.knoepfe('smo')}</div></section>` : ''; };
+  const rein = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  ACT.smo = i => { const f = wahl(); if (f && !(DOS.dossier() || {}).titel) DOSSIER.auf({ ...f, modus: 'jetzt' }); act('motor:' + i); };
+  return { an: true, nimm: q => { quelle = typeof q === 'function' ? q : null; M = null; }, orte, wahl, motoren, zeichne, waehle: id => { gewaehlt = String(id || ''); if (an()) zeichne(); } };
+})();
+window.SMARTSTADT = SMARTSTADT;
