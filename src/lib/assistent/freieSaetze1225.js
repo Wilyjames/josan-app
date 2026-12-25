@@ -15,6 +15,8 @@ const FRAGT = "^ (?:und |aber |also |hey |servus )?(?:hat|ist|sind|haben|wurde|k
 const PERSON = "PERSON", KUNDE = "KUNDE", ORT = "ORT", HAUS = "HAUS";
 /** [Frage, Gruppen, nie, { nur : Profile, dazu : Wort für den Leser, statt : [weg, neu], frage : nie ein Auftrag, vor : auch vor den genauen Regeln, satz : dieser Satz statt der Frage }] */
 const ZEILEN = [
+  ["plan-f44", ["arbeiten wir|wird gearbeitet|arbeitet ihr|haben wir offen", `${TAG}|januar|feiertag\\w*|weihnachten|silvester|neujahr`], "wer|wie viel\\w*|wieviel\\w*|wo |mit ", { vor: true }],
+  ["wi-f30", ["offene posten|offenen posten", "summe|euro|betrag|geld|rechnung\\w*"], "schicht\\w*|leute", { nur: ["statistiker", "chefin", "master", "lohn", "projektmanager"], vor: true }],
   // Plan
   ["plan-f22", ["alle|jeder|vollzahlig", "erschienen|aufgetaucht|angetreten|eingetroffen"], "nachricht|bestellung"],
   ["plan-f8", [`${WER}`, "krankgemeldet|krank gemeldet", `${TAG}|neu`], `${PERSON}|schreib|trag`, { vor: true }],
@@ -130,7 +132,7 @@ const DEUTSCH = /(?:^|\s)(?:der|die|das|den|dem|ist|sind|hat|haben|wer|was|wann|
 const denglisch = (t) => (DEUTSCH.test(t) && !ENGLISCH.test(t) ? DENGLISCH.reduce((x, [r, d]) => x.replace(r, d), t) : t);
 /** « Es tut mir leid, dass ich so spät noch frage, aber … », « Morgen Wily, … » : Höflichkeit und Gruß sind keine Zeit und kein Auftrag. */
 const HOEFLICH = [/^\s*(?:guten\s+)?(?:morgen|moin|morjen|abend|tag|servus|hallo|hey)[,!]?\s+(?:wily|josan)\b[,!:.]*\s+(?=\S+\s+\S)/iu, /^\s*(?:es tut mir leid|tut mir leid|entschuldig\p{L}*|verzeih\p{L}*|sorry|pardon)(?=[\s,])[^?]*?,\s*(?:aber\s+)?(?=(?:wer|was|wann|wo|wie|welche\p{L}*|ist|sind|hat|haben|gibt|kann|können|darf|muss|bis|ab|warum)\s)/iu, /^\s*(?:mir ist (?:gerade )?entfallen|ich (?:bin|bin mir) (?:gerade )?nicht sicher|der kunde möchte es genau wissen|ich weiß es nicht mehr)\s*,\s*(?=\S+\s+\S)/iu];
-const TAUSCH = [[/\bzwischen den tagen\b/giu, "zwischen den Jahren"], [/\btop (zwei|drei|vier|fünf|zehn)\b/giu, (_, z) => `top ${{ zwei: 2, drei: 3, vier: 4, "fünf": 5, zehn: 10 }[z.toLowerCase()]}`], [/\btop (\d+) kunde\b/giu, "top $1 Kunden"]];
+const TAUSCH = [[/\b(?:dieses|das) jahr mehr als (?:fünf ?und ?zwanzig|25)\b/giu, "dieses Jahr mehr Umsatz als 2025"], [/\bzwischen (?:de[nr]?|die|da) jahr(?:e[nr]?)?(?![\p{L}])/giu, "zwischen den Jahren"], [/\bzwischen den tagen\b/giu, "zwischen den Jahren"], [/\btop (zwei|drei|vier|fünf|zehn)\b/giu, (_, z) => `top ${{ zwei: 2, drei: 3, vier: 4, "fünf": 5, zehn: 10 }[z.toLowerCase()]}`], [/\btop (\d+) kunde\b/giu, "top $1 Kunden"]];
 /** Dialekt, Verbesserung, Höflichkeit, englische Wörter : danach steht der Satz so da, wie ihn die Leser kennen. */
 export const geglaettet = (text, woerter = null) => TAUSCH.reduce((t, [a, b]) => t.replace(a, b), denglisch(verbessert(HOEFLICH.reduce((t, r) => t.replace(r, ""), mundart(text, woerter)))));
 
