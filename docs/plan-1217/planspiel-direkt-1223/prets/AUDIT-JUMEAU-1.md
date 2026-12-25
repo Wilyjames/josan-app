@@ -109,6 +109,9 @@ Banc : l'app h176 montée, base inventée, clés de production (`lots-ville/kart
 | J1-76 | Qualité : « Frist um 7 Tage verlängern » et « Abschließen » visibles sans rien pouvoir faire | 25 vrais appuis au banc, 25.12. | Ils n'apparaissent que là où l'appui agit | CORRIGÉ, pas encore en ligne |
 | J1-77 | Tankgeld : après « Rückgängig », la Freigabe passait à 0 € et la demande restait décidée | vrai appui au banc | Décision de COORD : la demande est de nouveau ouverte, comme avant, tant qu'aucun reçu n'est là ; sinon la raison s'affiche. Rejoué pour de vrai dans les deux cas (33aaf4021cd) | CORRIGÉ, pas encore en ligne |
 | J1-78 | Retour refusé : le grand bouton vert de la même action revenait, alors qu'elle est déjà faite | vrai appui, un reçu arrive entre l'appui et le retour | Ce qui est fait reste écrit, la raison dessous, le bouton ne revient pas (page d05a6437cbf) | CORRIGÉ, pas encore en ligne |
+| J1-79 | « Rückgabe ins Lager buchen » était proposé alors que l'app refuse (retour déjà en contrôle) | vrai appui | Le bouton ne s'affiche que là où il marche (26298d69949) | CORRIGÉ, pas encore en ligne |
+| J1-80 | Quand le premier bouton tombe, « Material als verloren buchen » pouvait devenir le grand bouton vert | vu en corrigeant J1-79 | Une perte ou un refus ne passe jamais devant ; c'est « Aufgabe an … » (26298d69949) | CORRIGÉ, pas encore en ligne |
+| J1-81 | « Anderes Auto nehmen » et « Wohnt noch dort » sans « Rückgängig », sans le dire | vrai appui | La raison est écrite à côté (26298d69949) | CORRIGÉ, pas encore en ligne |
 
 ## À faire encore
 - Rien d'ouvert dans ce que j'ai pu voir sur le banc. Reste à poser par COORD : c4/jumeau1-1224 @ d248bd57fc7 (J1-10, J1-11, J1-15 à J1-19, J1-21, J1-27, J1-32, J1-35, J1-38, J1-39).
