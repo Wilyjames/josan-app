@@ -578,7 +578,7 @@ const kv = {   async faktenGesehen(a) { return faktenGesehenLauf(a); },   mitRue
     const poseur = aufgabePoseur(t); const glocke = neueGlocke();
     if (status === "erledigt" && poseur)
       await melde(aufgabeRueckmeldungNotif(poseur, { aufgabeId: id, titel: t.titel,
-        rolle: t.besitzerRolle || null, deadline: t.deadline || null }), glocke);
+        rolle: t.besitzerRolle || null, deadline: t.deadline || null }), glocke); if (status === "blockiert" && poseur && poseur !== t.besitzerRolle && schalterAn("zwilling:dossier_1225") === true) await melde(aufgabeRueckmeldungNotif(poseur, { aufgabeId: id, titel: t.titel, rolle: t.besitzerRolle || null, blockiert: blockG }), glocke);   // V7 25.12. : wer sie gegeben hat, erfährt auch, dass sie steht, und warum
     if ((status === "geprueft" || status === "unzureichend") && t.besitzerRolle)
       await melde(aufgabeUrteilNotif(t.besitzerRolle, { aufgabeId: id, titel: t.titel,
         status, nachbesserung: nb || null, wer: wer || null }), glocke);
@@ -591,7 +591,7 @@ const kv = {   async faktenGesehen(a) { return faktenGesehenLauf(a); },   mitRue
     if (wieder && t.status === "geprueft" && t.besitzerRolle)
       await melde(aufgabePruefungAufgehobenNotif(t.besitzerRolle, { aufgabeId: id,
         titel: t.titel, status, grund: wGrund, wer: wer || alsRolle || null }), glocke);
-    if (status !== "erledigt") await ziehZurueck(`aufgabe:${id}:rueckmeldung`);
+    if (status !== "erledigt") await ziehZurueck(`aufgabe:${id}:rueckmeldung`); if (status !== "blockiert" && t.status === "blockiert") await ziehZurueck(`aufgabe:${id}:blockiert`);
     // 29.09.2026 — D2 : LE RAPPEL S'ÉTEINT AVEC LE FAIT. Une tâche close
     // garderait sinon sa relance sous les yeux de son porteur jusqu'à la
     // prochaine ouverture, et §11.1 l'interdit : on retire la cloche quand

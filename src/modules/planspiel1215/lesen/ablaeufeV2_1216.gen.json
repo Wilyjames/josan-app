@@ -3583,19 +3583,19 @@
        "art": "nachricht",
        "typ": "message + cloche antrag_entschieden au Mitarbeiter",
        "an": [],
-       "beleg": "src/modules/abwesenheit/wirkung.js:338"
+       "beleg": "src/modules/abwesenheit/wirkung.js:340"
       },
       {
        "art": "notification",
        "typ": "urlaub_freigabe → dispo:einsatzleiter (Urlaub accordé sur-le-champ)",
        "an": [],
-       "beleg": "src/modules/abwesenheit/wirkung.js:112"
+       "beleg": "src/modules/abwesenheit/wirkung.js:114"
       },
       {
        "art": "notification",
        "typ": "antrag_neu → dispo:einsatzleiter (Krank)",
        "an": [],
-       "beleg": "src/modules/abwesenheit/wirkung.js:157"
+       "beleg": "src/modules/abwesenheit/wirkung.js:159"
       }
      ],
      "quelle": "D1"
@@ -3646,7 +3646,7 @@
        "art": "nachricht",
        "typ": "message au Mitarbeiter (statut)",
        "an": [],
-       "beleg": "src/modules/abwesenheit/wirkung.js:338"
+       "beleg": "src/modules/abwesenheit/wirkung.js:340"
       }
      ],
      "quelle": "D1"
@@ -3684,13 +3684,13 @@
        "art": "nachricht",
        "typ": "message + cloche au Mitarbeiter",
        "an": [],
-       "beleg": "src/modules/abwesenheit/wirkung.js:338"
+       "beleg": "src/modules/abwesenheit/wirkung.js:340"
       },
       {
        "art": "notification",
        "typ": "urlaub_freigabe → dispo:einsatzleiter, wenn Schichten betroffen sind",
        "an": [],
-       "beleg": "src/modules/abwesenheit/wirkung.js:112"
+       "beleg": "src/modules/abwesenheit/wirkung.js:114"
       }
      ],
      "quelle": "D1"
@@ -3774,7 +3774,7 @@
        "art": "nachricht",
        "typ": "Nachricht an den Mitarbeiter mit der Begründung",
        "an": [],
-       "beleg": "src/modules/abwesenheit/wirkung.js:338"
+       "beleg": "src/modules/abwesenheit/wirkung.js:340"
       },
       {
        "art": "notification",
@@ -3872,13 +3872,13 @@
        "art": "notification",
        "typ": "krank_im_urlaub → Verwaltung/Lohn",
        "an": [],
-       "beleg": "src/modules/abwesenheit/wirkung.js:139"
+       "beleg": "src/modules/abwesenheit/wirkung.js:141"
       },
       {
        "art": "nachricht",
        "typ": "message + cloche au Mitarbeiter",
        "an": [],
-       "beleg": "src/modules/abwesenheit/wirkung.js:338"
+       "beleg": "src/modules/abwesenheit/wirkung.js:340"
       }
      ],
      "quelle": "D1"
