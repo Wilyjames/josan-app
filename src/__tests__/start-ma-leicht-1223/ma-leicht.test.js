@@ -72,10 +72,10 @@ describe("③ un vrai build, AN", () => {
     if (process.env.BANC_DIST_LEICHT) dist = process.env.BANC_DIST_LEICHT;
     else {
       eigen = fs.mkdtempSync(path.join(process.env.BANK_TMP || os.tmpdir(), "ma-leicht-")); dist = path.join(eigen, "dist"); const alt = { ...process.env };
-      Object.assign(process.env, { VITE_SUPABASE_URL_STAGING: "http://127.0.0.1:9", VITE_SUPABASE_KEY_STAGING: "sb_publishable_banc_ohne_prod", NODE_ENV: "production", VITE_PERF_MA_LEICHT_1223: "an" });
+      Object.assign(process.env, { VITE_SUPABASE_URL_STAGING: "http://127.0.0.1:9", VITE_SUPABASE_KEY_STAGING: "sb_publishable_banc_ohne_prod", NODE_ENV: "production", VITE_PERF_MA_LEICHT_1223: "an", VITE_PERF_MZ_SCHNELL_1218: "an" });   // les deux sont AN en production (build-schalter.json) : le découpage dépend des deux
       const { build } = await import("vite");
       try { await build({ root: RACINE, configFile: path.join(RACINE, "vite.config.js"), mode: "production", logLevel: "silent", build: { outDir: dist, emptyOutDir: true, manifest: true } }); }
-      finally { for (const k of ["VITE_SUPABASE_URL_STAGING", "VITE_SUPABASE_KEY_STAGING", "NODE_ENV", "VITE_PERF_MA_LEICHT_1223"]) if (alt[k] === undefined) delete process.env[k]; else process.env[k] = alt[k]; }
+      finally { for (const k of ["VITE_SUPABASE_URL_STAGING", "VITE_SUPABASE_KEY_STAGING", "NODE_ENV", "VITE_PERF_MA_LEICHT_1223", "VITE_PERF_MZ_SCHNELL_1218"]) if (alt[k] === undefined) delete process.env[k]; else process.env[k] = alt[k]; }
     }
     M = JSON.parse(fs.readFileSync(path.join(dist, ".vite", "manifest.json"), "utf8"));
   }, 300000);
@@ -99,5 +99,11 @@ describe("③ un vrai build, AN", () => {
       const f = alle.find((x) => new RegExp(`^${n}-[\\w-]{8}\\.js$`).test(x)); expect(f, n).toBeTruthy();
       expect([...fs.readFileSync(path.join(A, f), "utf8").matchAll(/from\s*["'`]\.\/(geteilt-(?:app-spaet|beginn|buero|spaet|mz))-/g)].map((m) => m[1]), n).toEqual([]);
     }
+  });
+  it("25.12.2026 : ni le moteur, ni la porte du « Ja », ni ce que la Lage lit après son ouverture ne tirent l'assistant (3,2 Mo) ; il existe", () => {
+    const A = path.join(dist, "assets"), alle = fs.readdirSync(A), datei = (n) => alle.find((x) => new RegExp(`^${n}-[\\w-]{8}\\.js$`).test(x)), importe = (f) => [...fs.readFileSync(path.join(A, f), "utf8").matchAll(/from\s*["'`]\.\/([\w-]+\.js)["'`]/g)].map((m) => m[1]);
+    const zu = (f, z = new Set()) => { if (!z.has(f)) { z.add(f); importe(f).forEach((x) => zu(x, z)); } return z; };
+    expect(datei("geteilt-frage")).toBeTruthy();
+    for (const n of ["geteilt-lauf", "JaWarten1224", "geteilt-daten", "geteilt-beginn", "geteilt-app-spaet", "geteilt-spaet"]) { expect(datei(n), n).toBeTruthy(); expect([...zu(datei(n))].filter((x) => x.startsWith("geteilt-frage-") || x.startsWith("geteilt-spaet-frage-")), n).toEqual([]); }
   });
 });

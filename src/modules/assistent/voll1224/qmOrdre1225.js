@@ -77,10 +77,35 @@ const LESER = [
     const ort = d.ort ? d.ort.ort : orte.length === 1 ? orte[0] : "", text = weg(m[2]), satz = (o) => `Bereite die Meldung an den Auftraggeber für ${o} vor: ${/^wir\s+uns\s/iu.test(text) ? `Zu Ihrer Beschwerde teilen wir mit, dass ${text[0].toLowerCase()}${text.slice(1)}` : text}`; if (ort) return satz(ort);
     return orte.length ? wahl(`${gross(m[1]).replace(/\s\p{L}/gu, (x) => x.toUpperCase())} hat mehrere Baustellen.`, orte.slice(0, 5).map((o) => [o, satz(o)]), "Um welche geht es?") : null;
   },
+  // Quartalsbericht Qualität : die Mängel als Blatt ; die Unfälle liegen im Verbandbuch, das die Qualität nicht liest
+  (s, d) => {
+    if (!/\bquartals-?\s?(?:bericht|zahlen|übersicht)\p{L}*/iu.test(s) || !/\b(?:qualität|qm|mängel|mangel|abweichung\p{L}*|audit)(?!\p{L})/iu.test(s)) return null;
+    const [jahr, monat] = berlinTag(d.jetzt).split("-").map(Number), m = /\b([1-4])\.\s*quartal|\bq([1-4])(?!\d)/iu.exec(s), j = /\b(20\d{2})\b/u.exec(s), jetztQ = Math.ceil(monat / 3), fertig = monat % 3 === 0, letztes = /\b(?:letzte|vorige|vergangene)\p{L}*\s/iu.test(s) || !fertig;
+    let q = m ? Number(m[1] || m[2]) : letztes ? jetztQ - 1 : jetztQ, y = j ? Number(j[1]) : m && q > jetztQ ? jahr - 1 : jahr; if (q < 1) { q = 4; y -= 1; }
+    const zeit = `im ${q}. Quartal ${y}`, liste = `Welche Abweichungen gab es ${zeit}, als PDF?`; if (!/\bunf[aä]ll\p{L}*/iu.test(s)) return liste;
+    return wahl(`Qualität ${zeit}: Mängel und Unfälle getrennt.`, [["Mängel als PDF", liste], ["Unfälle erfragen", `Frag die Lohnbuchhaltung: Wie viele Arbeitsunfälle gab es ${zeit}? Nur die Zahl, ohne Namen.`]], "Womit fangen wir an?", ["Die Unfälle stehen im Verbandbuch. Das liest die Lohnbuchhaltung."]);
+  },
+  // Einen Bericht hochladen : « Bericht an die Leitung » (Meine Aufgaben) nimmt die Datei, die Geschäftsführung liest ihn dort
+  (s) => {
+    const m = /\b(\p{L}*bericht)(?:\s+(?:vom|von|für|aus)\s+(?:dem\s+|den\s+)?([^,]+?))?\s+(?:bitte\s+)?(?:hochladen|hochlad\p{L}*|raufladen|ablegen|einstellen)(?!\p{L})/iu.exec(s); if (!m) return null; const was = `${gross(m[1])}${m[2] ? ` ${gross(txt(m[2]))}` : ""}`;
+    return { kopf: `Den ${was} schickst du unter „Meine Aufgaben“ als Bericht an die Leitung.`, mehr: ["Dort „Bericht“ tippen, die Datei anhängen, senden. Die Geschäftsführung bekommt ihn damit."], gesten: [{ id: "todos", art: "navigation", ziel: { view: "todos" }, text: "Meine Aufgaben öffnen" }] };
+  },
+  // Ein neuer Punkt im Kontrollbogen : die Vorlage steht fest, der Wunsch geht nicht verloren
+  (s) => {
+    if (!/\b(?:checkliste|kontrollbogen|kontrollblatt|prüfliste)(?!\p{L})/iu.test(s) || !/\b(?:erweiter\p{L}*|ergänz\p{L}*|hinzufüg\p{L}*|dazu|aufnehmen)(?!\p{L})/iu.test(s)) return null; const m = /\b(?:prüfpunkt|punkt|zeile)\s*:?\s+(.+?)(?:\s+(?:und\s+(?:dann\s+)?(?:gib\s+)?frei\p{L}*|(?:hinzufüg|ergänz|erweiter|aufnehm|dazu)\p{L}*).*)?$/iu.exec(s), was = m ? weg(m[1]) : "";
+    return { kopf: "Die Prüfpunkte im Kontrollbogen stehen fest: Sie kommen aus der Vorlage.", mehr: [`Bis die Vorlage geändert ist, schreibst du ${was ? `„${was}“` : "den Punkt"} im Bogen unter „Bemerkung“.`], frage: "Soll ich es festhalten?", chips: [{ text: "Als Aufgabe für mich", frage: `Leg mir eine Aufgabe an: Vorlage Kontrollbogen um Prüfpunkt ${was || "erweitern"}${was ? " erweitern" : ""}` }] };
+  },
+  // Fotos an einen gemeldeten Unfall : das geht nur beim Melden
+  (s, d) => {
+    if (!/\b(?:foto|bild)\p{L}*/iu.test(s) || !/\bunfall\p{L}*/iu.test(s) || !/\b(?:häng|hänge|anhäng\p{L}*|leg|pack|füg|tu|hochladen)(?!\p{L})/iu.test(s)) return null; const v = /\bunfall\p{L}*\s+(?:vom|von|des|der|mit)\s+(.+?)(?=\s+und\s|[,.]|$)/iu.exec(s), p = v && eine(v[1], d.welt), offen = /\b(?:nicht|no\s+ned|noch\s+nicht)\s+(?:ab|schließen|abschließen|zu)(?!\p{L})/iu.test(s) || /\bschlie(?:ß|ss)\p{L}*\s+.*\bnicht\b/iu.test(s);
+    return { kopf: "An einen gemeldeten Unfall nimmt die App keine Fotos mehr an.", mehr: ["Das Verbandbuch führt die Lohnbuchhaltung. Es ist noch nichts geändert."], frage: "Soll ich dort Bescheid geben?", chips: [{ text: "Lohnbuchhaltung Bescheid geben", frage: `Frag die Lohnbuchhaltung: Zum Unfall${p ? ` von ${p}` : ""} habe ich Fotos. Wohin soll ich sie geben?${offen ? " Bitte den Fall noch offen lassen." : ""}` }] };
+  },
 ];
+/** Schon der Satz einer Geste, auch von einem Knopf : er wird nicht noch einmal gelesen. */
+const FERTIG = /^(?:leg mir eine aufgabe an|frag (?:die|den|das) \p{L}+|schick .{2,60} eine nachricht|erinnere mich .{2,40}):\s/iu;
 /** @returns null · { satz } · { f: { kopf, mehr, frage, chips } } */
 export function qmOrdre(roh, { welt = null, kontext = null, jetzt = new Date() } = {}) {
-  if (!kontext || kontext.drole !== "qm") return null; const q = txt(roh); if (!q || q.length > 300 || FRAGT.test(q)) return null; const s = klar(q).replace(/^(?:(?:bitte|also|so|jetzt|grüß\s+dich|servus|hallo)[,\s]+)+/iu, ""), d = { ort: ortIm(s, welt), welt, jetzt };
+  if (!kontext || kontext.drole !== "qm") return null; const q = txt(roh); if (!q || q.length > 300 || FRAGT.test(q) || FERTIG.test(q)) return null; const s = klar(q).replace(/^(?:(?:bitte|also|so|jetzt|grüß\s+dich|servus|hallo)[,\s]+)+/iu, ""), d = { ort: ortIm(s, welt), welt, jetzt };
   for (const l of LESER) { const r = l(s, d); if (r) return typeof r === "string" ? (klein(r) === klein(q) ? null : { satz: r }) : { f: r }; } return null;
 }
 const STOPP = /\b(?:sofort|gleich|jetzt)(?!\p{L}).*\b(?:stopp\p{L}*|anhalten|einstellen|unterbrechen)(?!\p{L})|\bstopp\p{L}*(?!\p{L}).*\b(?:sofort|baustelle|arbeit\p{L}*)(?!\p{L})/iu, GEFAHR = /\b(?:sicherung|absperrung|sperrung|gefahr|gefährlich|sipo|gleis|warnsignal|unsicher|lebensgefahr)(?!\p{L})/iu;

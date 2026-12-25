@@ -53,6 +53,9 @@ describe('horchen', () => {
   it('Schlüssel des Speichers: nur der erklärte Schlüssel oder seine Familie weckt ; die Uhr schlägt jede Minute', () => {
     const w = hoerWelt(['app_state#state:conf2', 'app_state#plan:*', 'uhr']); w.H.kv('state:fremd'); vi.advanceTimersByTime(FENSTER_MS); expect(w.was()).toEqual([]); w.H.kv('state:conf2'); w.H.kv('plan:week:x'); vi.advanceTimersByTime(FENSTER_MS); expect(w.was()).toEqual([['app_state#plan:week:x', 'app_state#state:conf2']]); w.minuten(1); expect(w.was().at(-1)).toEqual(['uhr']); w.h.stop()
   })
+  it('die App hat den Plan selbst neu gelesen: die Woche klingelt sofort, auch ohne Signal der Basis ; fremde Schlüssel nie', () => {
+    const w = hoerWelt(['app_state#plan:*']); w.fenster.h['josan:plan-gelesen']({ detail: { keys: ['plan:week:x', 'state:fremd'] } }); vi.advanceTimersByTime(0); expect(w.was()).toEqual([['app_state#plan:week:x']]); w.fenster.h['josan:plan-gelesen']({}); vi.advanceTimersByTime(FENSTER_MS); expect(w.was()).toHaveLength(1); w.h.stop()
+  })
   it('300 Signale: ein einziges Wecken, sobald Ruhe ist ; eine Salve ohne Pause: spätestens nach 2 s', () => {
     const w = hoerWelt(); for (let i = 0; i < 300; i++) w.H.kv('state:a'); vi.advanceTimersByTime(RUHE_MS - 1); expect(w.was()).toEqual([]); vi.advanceTimersByTime(1); expect(w.was()).toEqual([['app_state#state:a']]); for (let i = 0; i < 20; i++) { w.H.kv('state:b'); vi.advanceTimersByTime(FENSTER_MS / 20) } expect(w.was()).toHaveLength(2); w.h.stop()
   })

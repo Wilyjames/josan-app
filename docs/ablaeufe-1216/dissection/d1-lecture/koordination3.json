@@ -109,7 +109,7 @@
  },
  "manques": [
   {
-   "ort": "src/modules/koordination/repository.js:934",
+   "ort": "src/modules/koordination/repository.js:937",
    "ecrit": "notification:zurueckziehen aufgabe:<id>:<besitzerRolle>:status",
    "ecran": "TeamleiterBereich › Alle Aufgaben › AufgabeZeile (src/modules/koordination/components/TeamleiterBereich.jsx:668)",
    "bouton": "🗑",
@@ -123,7 +123,7 @@
    }
   },
   {
-   "ort": "src/modules/koordination/repository.js:937",
+   "ort": "src/modules/koordination/repository.js:940",
    "ecrit": "notification:zurueckziehen erinnerungsId(<id>)",
    "ecran": "TeamleiterBereich › Alle Aufgaben › AufgabeZeile (src/modules/koordination/components/TeamleiterBereich.jsx:668)",
    "bouton": "🗑",
@@ -137,7 +137,7 @@
    }
   },
   {
-   "ort": "src/modules/koordination/repository.js:1232",
+   "ort": "src/modules/koordination/repository.js:1235",
    "ecrit": "notification:sende zielGesendetNotif(z.an) (Urteil an Adresse dispo / ma:*)",
    "ecran": "TeamleiterBereich › ZieleTab › ZielBlock (src/modules/koordination/components/TeamleiterBereich.jsx:1220)",
    "bouton": "✓ Abschließen",
@@ -151,7 +151,7 @@
    }
   },
   {
-   "ort": "src/modules/koordination/repository.js:1254",
+   "ort": "src/modules/koordination/repository.js:1257",
    "ecrit": "verlauf:ziel_geloescht {unbekannt:true} (domaene koordination)",
    "ecran": "TeamleiterBereich › ZieleTab › ZielBlock (src/modules/koordination/components/TeamleiterBereich.jsx:1220)",
    "bouton": "OK, löschen",
@@ -165,7 +165,7 @@
    }
   },
   {
-   "ort": "src/modules/koordination/repository.js:1280",
+   "ort": "src/modules/koordination/repository.js:1283",
    "ecrit": "notification:zurueckziehen ziel:<id>:<rolle>:status",
    "ecran": "TeamleiterBereich › ZieleTab › ZielBlock (src/modules/koordination/components/TeamleiterBereich.jsx:1220)",
    "bouton": "OK, löschen",
@@ -179,7 +179,7 @@
    }
   },
   {
-   "ort": "src/modules/koordination/repository.js:1284",
+   "ort": "src/modules/koordination/repository.js:1287",
    "ecrit": "notification:zurueckziehen ziel:<id>:rueckmeldung + ziel:<id>:<an> + ziel:<id>:<an>:status",
    "ecran": "TeamleiterBereich › ZieleTab › ZielBlock (src/modules/koordination/components/TeamleiterBereich.jsx:1220)",
    "bouton": "OK, löschen",
@@ -193,7 +193,7 @@
    }
   },
   {
-   "ort": "src/modules/koordination/repository.js:1723",
+   "ort": "src/modules/koordination/repository.js:1726",
    "ecrit": "verlauf:bericht_geloescht {unbekannt:true} (domaene koordination)",
    "ecran": "GfCockpit › BerichteTab (src/modules/koordination/components/GfCockpit.jsx:756)",
    "bouton": "Ja, löschen",
@@ -210,12 +210,12 @@
  "bugs": [
   "src/modules/koordination/repository.js:288 — todoSpeichern accepte un changement de statut (ex. geprueft, erledigt) sans passer par aufgabeStatusFehler : seul istEndzustand est vérifié ; la garde de rôle et la règle « l exécutant ne s auto-valide pas » de todoStatus se contournent par la porte d édition.",
   "src/modules/koordination/repository.js:791 — todoOrganisationAkzeptieren n a aucune garde de droit (ni wer ni rolle) : tout profil ayant le domaine koordination accepte une organisation au nom du demandeur (zugewiesenVon), ce qui rend la Frist opposable au porteur.",
-  "src/modules/koordination/repository.js:1974 — entscheidungZuruecknehmen supprime l akte du registre alors que l en-tête (l. 1757-1762) promet qu elle « rejoint verlauf » ; akte.verlauf (l. 1784) n est jamais rempli, l historique de la décision n existe plus qu au journal.",
-  "src/modules/koordination/repository.js:1339 — berichtSpeichern : titel, text et kennzahlen ne suivent pas la règle « non nommé = conservé » ; une édition partielle efface le texte et les Kennzahlen du rapport.",
-  "src/modules/koordination/repository.js:1712 — berichtLoeschen ne retire aucune cloche berichtGemeldetNotifs/berichtGelesenNotif (contrairement à todoLoeschen et zielLoeschen) : clic mort vers un rapport effacé ; et aucune garde de droit propre.",
+  "src/modules/koordination/repository.js:1977 — entscheidungZuruecknehmen supprime l akte du registre alors que l en-tête (l. 1757-1762) promet qu elle « rejoint verlauf » ; akte.verlauf (l. 1784) n est jamais rempli, l historique de la décision n existe plus qu au journal.",
+  "src/modules/koordination/repository.js:1342 — berichtSpeichern : titel, text et kennzahlen ne suivent pas la règle « non nommé = conservé » ; une édition partielle efface le texte et les Kennzahlen du rapport.",
+  "src/modules/koordination/repository.js:1715 — berichtLoeschen ne retire aucune cloche berichtGemeldetNotifs/berichtGelesenNotif (contrairement à todoLoeschen et zielLoeschen) : clic mort vers un rapport effacé ; et aucune garde de droit propre.",
   "src/modules/koordination/repository.js:715 — todoOrganisationZurueckziehen, todoPruefungAufheben (l. 765), zielRueckmelden (l. 1082) et les portes berichte jugent le droit sur `wer`/`rolle` fournis par l appelant, pas sur le profil de session (verlaufAkteur) ; seule torWache (domaine) juge la session.",
-  "src/modules/koordination/repository.js:1126 — zielStatus n est pas idempotent : un double clic sur le même verdict réécrit entschiedenAm et ajoute une ligne de journal et une cloche.",
-  "src/modules/koordination/repository.js:2236 — faktenGesehenLauf appelle queryClient.invalidateQueries hors try (le semis l. 2165 le protège) ; et l. 2227 une tâche erledigt non encore geprüft ne compte pas comme ouverte, une seconde tâche de récurrence peut naître.",
+  "src/modules/koordination/repository.js:1129 — zielStatus n est pas idempotent : un double clic sur le même verdict réécrit entschiedenAm et ajoute une ligne de journal et une cloche.",
+  "src/modules/koordination/repository.js:2239 — faktenGesehenLauf appelle queryClient.invalidateQueries hors try (le semis l. 2165 le protège) ; et l. 2227 une tâche erledigt non encore geprüft ne compte pas comme ouverte, une seconde tâche de récurrence peut naître.",
   "src/modules/koordination/sichten.js:385 — vorgangsSchluessel compte toutes les tâches du fait, y compris supprimées par todoLoeschen ; après une suppression, le n retombe et une clé déjà utilisée (<id>#n) peut renvoyer l idempotence clientRequestId sur une tâche disparue (doute).",
   "src/modules/koordination/schirmRegeln.js:48 — aufgabeUnterKreuz calcule la coche voulue depuis l instantané de l écran (!u.erledigt) : deux onglets périmés en sens inverse s annulent encore, contrairement au commentaire l. 46."
  ]
