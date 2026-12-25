@@ -5,6 +5,7 @@
 //  Le solde AZK du mois précédent se saisit UNE fois (la chaîne s'établit
 //  à partir du premier mois tenu ici) et reste mémorisé.
 // ============================================================
+import { FolgenLohnTor } from "../../zwillingFolgen/FolgenTor.jsx";
 import { konfigImMonat } from "../bueroDatiert.js"; import { bueroNachweisEuro } from "../bueroNachweisEuro.js"; import { bueroEinsaetzeFuer } from "../../../lib/lohnSchalter1117b1e.js"; import { useMemo, useState } from "react"; import { useContext } from "react"; import { MonatGeteiltKontext } from "./monatGeteilt.js";   /* P28 */ import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { bueroNachweisStundenProTag, bueroKetteStundenProTag } from "../buero.js"; import { abschlussRepository as nwAbschluss } from "../../abschluss/repository.js"; import { schalterAn as ntSchalterAn } from "../../../data/backendFlag.js"; export const AZK_VORMONAT_MONAT_ZU_SCHALTER = "lohn:azk_vormonat_monat_zu";   /* L23 (M1.ba-03) : interrupteur AUS — « AZK Vormonat (h) » refuse un mois clos, comme azk.js#korrigieren */
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import ZahlFeld from "../../../components/ZahlFeld.jsx";   // audit2 restes R1 : « 2,5 » ne devient plus « 25 »
 import { useQuery } from "@tanstack/react-query";
@@ -541,7 +542,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
                  Une LIGNE DE CORRECTION motivée, visible, au Verlauf — jamais
                  d'effacement : la reprise MARQUE la ligne, le solde cesse de
                  la compter, l'historique reste lisible (porte : lohn/azk.js). */}
-            <AzkKorrekturPanel ma={ma} monat={monat} bereich={aktiv} toast={toast}
+            <AzkKorrekturPanel saldo={n.azk ? n.azk.neu : null} ma={ma} monat={monat} bereich={aktiv} toast={toast}
               korrekturen={azkKorrekturenFuer(quellen.azkKorrekturen || [], { maId: ma.id, bereich: aktiv })} />
 
             {/* 03.09.2026 (R02 · A13) — UNE ALERTE DOIT DIRE QUOI RÉPARER. Un
@@ -575,7 +576,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
  *  posée (motivé aussi, par la boîte `frage()` — n°124, jamais un prompt).
  *  Les refus de la porte (grund, mois clos, droit) remontent au toast en
  *  toutes lettres ; le solde au-dessus relit le MÊME pli (nachweisMonat). */
-function AzkKorrekturPanel({ ma, monat, bereich, korrekturen, toast }) {
+function AzkKorrekturPanel({ saldo = null, ma, monat, bereich, korrekturen, toast }) {
   const [stunden, setStunden] = useState(""); const [gueltig, setGueltig] = useState(true);   // P068-F2 : ZahlFeld dit si la frappe est lisible
   const [grund, setGrund] = useState(""); const sperre = azkKorrekturSperre({ stunden, gueltig, grund });
   const desMonats = (korrekturen || []).filter((k) => k && k.monat === monat);
@@ -593,7 +594,7 @@ function AzkKorrekturPanel({ ma, monat, bereich, korrekturen, toast }) {
     try {
       const { frage } = await import("../../../lib/frage.js");
       const a = await frage({ titel: tt("AZK-Korrektur zurücknehmen"),
-        text: `${k.monat} · ${fs(k.stunden)} h — ${k.grund}`,
+        text: `${k.monat} · ${fs(k.stunden)} h — ${k.grund}`, details: <FolgenLohnTor geste="azk" daten={{ saldo, stunden: k.stunden, zurueck: true }} />,
         eingabe: { label: tt("Grund"), pflicht: true },
         okLabel: tt("Zurücknehmen") });
       if (!a || !a.ok) return;
@@ -619,6 +620,7 @@ function AzkKorrekturPanel({ ma, monat, bereich, korrekturen, toast }) {
           title={sperre ? tt(sperre) : ""}>
           {tt("Korrektur buchen")}</button>
       </div>
+      {gueltig && <FolgenLohnTor geste="azk" daten={{ saldo, stunden }} onBesser={(s) => setStunden(s.neu.stunden)} />}
       {desMonats.length > 0 && <div className="table-scroll" style={{ marginTop: 8 }}>
         <table className="tbl"><thead><tr>
           <th>{tt("Datum")}</th><th className="r">{tt("Std.")}</th><th>{tt("Grund")}</th>

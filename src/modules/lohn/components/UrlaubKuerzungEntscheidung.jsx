@@ -9,7 +9,7 @@
 // ============================================================
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { FolgenLohnTor } from "../../zwillingFolgen/FolgenTor.jsx";
 import { kuerzungEntscheidung } from "../urlaubKuerzung.js";
 import { urlaubKuerzungRepository, URLAUB_KUERZUNG_QK } from "../urlaubKuerzungRepository.js";
 
@@ -53,5 +53,6 @@ export default function UrlaubKuerzungEntscheidung({ k = {}, maId, monat, drole,
           onClick={() => tun(() => urlaubKuerzungRepository.entscheiden({ ...basis, vorschlag: k, entscheidung: "anwenden", tage: Number(String(tage).replace(",", ".")), grund }))}>{tt("Kürzung anwenden")}</button>
         {" "}<button className="btn-mini" data-anker="lohn-urlaub-kuerzung-nicht" disabled={laeuft || !grund.trim()}
           onClick={() => tun(() => urlaubKuerzungRepository.entscheiden({ ...basis, vorschlag: k, entscheidung: "nicht", grund }))}>{tt("Nicht kürzen")}</button></span>
+      <FolgenLohnTor geste="kuerzung" daten={{ anspruch: k.anspruch, tage, name: k.name }} />
     </div>);
 }

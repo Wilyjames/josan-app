@@ -13,7 +13,7 @@
 import { oderLuecke, zahlOderStrich, QUELLE, wochenGelesen } from "../../../lib/planUngelesen.js"; import { usePlanUngelesen } from "../../../lib/planUngelesenHook.js"; import { hinMelden } from "../../stammdaten/StammFalten.jsx"; import GeleseneZahl, { LeereListeStattZahl } from "../../gemeinsam/GeleseneZahl.jsx"; import { UrlaubVoraus } from "./UrlaubVoraus.jsx"; import { bezug } from "../../gemeinsam/barrierefrei.js"; import { useEffect, useMemo, useRef, useState } from "react"; import { useAutomatikDarf } from "../../../lib/automatikTor.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import Verbandbuch from "../../arbeitsunfall/components/Verbandbuch.jsx"; import { ARBEITSUNFALL_SCHALTER } from "../../arbeitsunfall/logic.js"; import { schalterAn as t01SchalterAn } from "../../../data/backendFlag.js";   /* T01 (12.11) : le Verbandbuch, derrière read_from["ma:arbeitsunfall"] */
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { allEinsaetze } from "../../../lib/woche.js"; import { rechtOderStandard } from "../../../lib/rechteSpeicher.js";
 import ZentraleKopf from "../../gemeinsam/ZentraleKopf.jsx"; import { tt } from "../../../i18n.js"; import { montageMelden } from "../montageMeldung.js"; import { sipoAutomatisch, SIPO_AUTO_TEXT } from "../sipo425.js";   // H3 : un abandon du montage se dit
-import { frage } from "../../../lib/frage.js"; import ZahlTeile, { Zahl, ZahlTeileZeile } from "../../statistik/components/ZahlAuf.jsx"; import { useZahlAuf } from "../../statistik/zahlAuf1224.js"; import { SUMME } from "../../statistik/zahlTeile1224.js"; import { kostenTabTeile, schulungTeile } from "../kostenTeile1225.js"; import BearbeitetGerade from "../../dispoteam/components/BearbeitetGerade.jsx";   // 11.11 · Lot E
+import { frage } from "../../../lib/frage.js"; import { FolgenBueroTor } from "../../zwillingFolgen/FolgenTor.jsx"; import { folgenVorGesteAn } from "../../zwillingFolgen/schalter.js"; import ZahlTeile, { Zahl, ZahlTeileZeile } from "../../statistik/components/ZahlAuf.jsx"; import { useZahlAuf } from "../../statistik/zahlAuf1224.js"; import { SUMME } from "../../statistik/zahlTeile1224.js"; import { kostenTabTeile, schulungTeile } from "../kostenTeile1225.js"; import BearbeitetGerade from "../../dispoteam/components/BearbeitetGerade.jsx";   // 11.11 · Lot E
 import { dateLabel, berlinZeit, isoDay, heuteIso } from "../../../lib/dates.js"; import { FS_TYP_ID } from "../../../lib/befaehigungen.js"; import { FuehrerscheinFelder, EingereichteNachweise } from "../BefaehigungFelder.jsx";
 import { clean, euro, prozent } from "../../../lib/format.js"; import { urlaubZahlZelle } from "../urlaubZahlZelle.js";   // M9 (01.12) : hint-rot-latent ④, repli des trois cellules ZahlFeld de l'onglet Urlaub sous ui:fuenf_maengel_1201 (hier : la seule ligne d'import de format.js)
 import { prepFile, saveFile } from "../../../lib/files.js"; /* 23.10.2026 · Wortlaut : « visible etreouvrable..lorsquon clik dessus » — le geste d ouverture est celui de la maison, une fois */ import { useDateiAnsicht } from "../../../components/dateiAnsicht.js"; import DateiVorschau from "../../../components/DateiVorschau.jsx";
@@ -707,6 +707,8 @@ export function DokumentTypen({ vw, toast, einstellungen = null, akteur, rolle =
     // « Pflicht » lève ou pose la règle qui bloque un homme pour TOUTES ses
     // fonctions : c'est le genre de ligne qu'on relit. Un auteur se dérive du
     // compte, et il s'écrit comme le nomme la maison, en une seule forme.
+    // 25.12.2026 (A6) : ein Klick auf « Pflicht » sperrt oder öffnet geplante Schichten ; die Rückfrage sagt vorher, welche. Schlüssel aus : wie gestern.
+    if (folgenVorGesteAn()) { const wird = !pflichtFuerAlle(t), ja = await frage({ titel: `${t.name} — ${tt(wird ? "für alle Pflicht machen?" : "nicht mehr für alle Pflicht?")}`, details: <FolgenBueroTor geste="typ" daten={{ typId: t.id, nachher: { ...t, pflicht: wird } }} />, okLabel: tt(wird ? "Pflicht machen" : "Pflicht aufheben") }); if (!ja) return; }
     try { await vw.dokumentTypPflichtUmschalten(t.id, akteur || tt("Verwaltung"), !pflichtFuerAlle(t)); }
     catch (e) { toast && toast(tt(e.message), "err"); }
   };
@@ -732,7 +734,7 @@ export function DokumentTypen({ vw, toast, einstellungen = null, akteur, rolle =
       text: [t.name, tt(kategorieLabel(t.kategorie)), istVoraussetzungTyp(t) ? tt("Pflicht") : ""]
         .filter(Boolean).join(" · "),
       gefahr: istVoraussetzungTyp(t),
-      details: tt("Der Typ wandert in den Papierkorb — er behält seine Kennung, kann mit Grund zurückgeholt werden, und die bereits erfassten Dokumente finden ihn dann wieder."),
+      details: <>{tt("Der Typ wandert in den Papierkorb — er behält seine Kennung, kann mit Grund zurückgeholt werden, und die bereits erfassten Dokumente finden ihn dann wieder.")}<FolgenBueroTor geste="typ" daten={{ typId: t.id, nachher: null }} /></>,
       eingabe: { label: tt("Grund (Pflicht)"), pflicht: true, mehrzeilig: true },
       okLabel: tt("In den Papierkorb") });
     if (!a || !a.ok || !String(a.text || "").trim()) return;
@@ -1161,6 +1163,7 @@ export function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichne
     const antwortDok = await frage({ titel: tt("Dokument wirklich entfernen?"),
       text: [d.typName, ma.name, d.ablaufAm ? `${tt("bis")} ${tag(d.ablaufAm)}` : ""]
         .filter(Boolean).join(" · "),
+      details: <FolgenBueroTor geste="dokument" daten={{ was: "weg", maId, dokument: { id, typId: d.typId } }} />,
       eingabe: { label: tt("Grund"), pflicht: true } });
     if (!antwortDok || !antwortDok.ok) return;
     // 05.09.2026, S39 — l'écran NOMME qui retire. Le nom était là, dans les
@@ -1194,7 +1197,7 @@ export function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichne
         const a = await frage({
           titel: status === "unklar" ? tt("Dokument als unklar markieren?") : tt("Dokument als ungültig markieren?"),
           text: [d.typName, d.maName].filter(Boolean).join(" · ") || undefined,
-          details: tt("Ein nicht kontrolliertes Dokument blockiert Planung und Lohnfreigabe."),
+          details: <>{tt("Ein nicht kontrolliertes Dokument blockiert Planung und Lohnfreigabe.")}<FolgenBueroTor geste="dokument" daten={{ was: "zweifel", maId, dokument: { id: d.id, typId: d.typId } }} /></>,
           eingabe: { label: "Motiv (Pflicht)", pflicht: true, mehrzeilig: true },
           // n°145 : marquer n'est pas supprimer — le document reste.
           gefahr: false, okLabel: tt("Markieren"),
@@ -1233,6 +1236,7 @@ export function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichne
         <div className="kf-lt-form no-print" style={{ marginBottom: 10 }}>
           <label className="lbl" {...bezug("vw-1").lbl}>{tt("Funktionen (Komma-getrennt, z. B. 100 SI, 325 BÜP)")}</label>
           <input {...bezug("vw-1").feld} className="inp" value={fnText} onChange={(e) => setFnText(e.target.value)} />
+          <FolgenBueroTor geste="funktion" daten={{ maId, vorher: fn, nachher: fnText.split(",").map((s) => clean(s)).filter(Boolean) }} onBesser={(s) => setFnText([...fnText.split(",").map((x) => clean(x)).filter(Boolean), ...fn.filter((f) => s.behalten.includes(funktionsCode(f) || f))].join(", "))} />
           <div className="kf-lt-akt">
             {!wacheFehler && <button className="btn-prim fp-einst-btn" onClick={speichernFn}>{tt("Speichern")}</button>}
             <button className="btn-ghost sm" onClick={() => setFnEdit(false)}>{tt("Abbrechen")}</button>
@@ -1339,6 +1343,7 @@ export function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichne
             <label className="lbl">{tt("Notiz")}
               <textarea className="inp ta" rows={3} value={form.notiz || ""} onChange={(e) => setForm({ ...form, notiz: e.target.value })} /></label>
           </div>
+          {form.typId && form.ablaufAm && <FolgenBueroTor geste="dokument" daten={{ was: "neu", maId, dokument: { typId: form.typId, ablaufAm: form.ablaufAm } }} />}
           <div className="kf-lt-akt" style={{ marginTop: 8 }}>
             {/* 05.09.2026, S21 — l'attribut `disabled` reste EXACTEMENT
                 `{dokBusy}` : le banc n°401/n°420
@@ -1540,7 +1545,7 @@ export function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [],
     // au lieu de laisser croire à une destruction.
     const a = await frage({ titel: tt("Schulung wirklich entfernen?"),
       text: [sch.thema, sch.maName || tt("alle")].filter(Boolean).join(" · "),
-      details: tt("Die Schulung wandert in den Papierkorb — Kosten und Zeitraum bleiben lesbar und können mit Grund zurückgeholt werden."),
+      details: <>{tt("Die Schulung wandert in den Papierkorb — Kosten und Zeitraum bleiben lesbar und können mit Grund zurückgeholt werden.")}<FolgenBueroTor geste="schulung_weg" daten={{ schulung: { id, mitarbeiterId: sch.mitarbeiterId || "", von: sch.von || sch.datum || "", bis: sch.bis || "", kosten: sch.kosten || 0 } }} /></>,
       eingabe: { label: tt("Grund (Pflicht)"), pflicht: true, mehrzeilig: true },
       okLabel: tt("Entfernen") });
     if (!a || !a.ok) return;
@@ -1631,6 +1636,7 @@ export function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [],
               <label className="lbl">{tt("Notiz")}
                 <textarea className="inp ta" rows={3} value={form.notiz || ""} onChange={(e) => setForm({ ...form, notiz: e.target.value })} /></label>
             </div>
+            <FolgenBueroTor geste="schulung" daten={{ schulung: { id: form.id || "", mitarbeiterId: form.mitarbeiterId || "", von: form.von || form.datum || "", bis: form.bis || "" } }} onBesser={(s) => setForm({ ...form, von: s.neu.von, bis: s.neu.bis })} />
             <div className="kf-lt-akt" style={{ marginTop: 8 }}>
               {!wacheFehler && <button className="btn-prim fp-einst-btn" onClick={speichern}>{tt("Speichern")}</button>}
               <button className="btn-ghost sm" onClick={() => formSetzen(null)}>{tt("Abbrechen")}</button>

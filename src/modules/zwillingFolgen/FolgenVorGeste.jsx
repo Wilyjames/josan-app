@@ -90,7 +90,7 @@ export const wegWort = (weg, { ohneFolgen = false } = {}) => (weg ? { ...(weg.na
 /** Après l'appui, à la place de la ligne : ce qui est fait, et son retour. */
 export const Getan = ({ id, x, geste, mehr = null }) => <FolgenZeile sicht={{ art: "ruhig", satz: x.text }} geste={geste} mehr={mehr} onNehmen={x.erg ? () => direktZurueck(id, x) : x.weg ? () => merken(id, null) : null} nehmenText={x.weg ? "Lösung wieder zeigen" : x.knopf || "Rückgängig"} leise />;
 /** Ce qui se voit, sans état. `sicht` : sicht.js#folgenSicht ; `plan` : les pas de la solution (besterPlan/sicht.js) ou null ; `mehr` : l'aperçu d'hier. */
-export function FolgenZeile({ sicht, plan = null, geste = "", fall = "", auf = false, onAuf, onNehmen = null, onStadt = null, mehr = null, nehmenText = "Übernehmen", hinweis = "", onZurueck = null, onWeiter = null, weiter = "", frist = null, zwei = null, leise = false, dazu = "" }) {
+export function FolgenZeile({ sicht, plan = null, geste = "", fall = "", auf = false, onAuf, onNehmen = null, onStadt = null, mehr = null, nehmenText = "Übernehmen", hinweis = "", onZurueck = null, onWeiter = null, weiter = "", frist = null, zwei = null, leise = false, dazu = "", knoepfe = null }) {
   if (!sicht) return null;
   if (sicht.art === "rechnet") return (<>
     <style>{CSS}</style>
@@ -107,6 +107,7 @@ export function FolgenZeile({ sicht, plan = null, geste = "", fall = "", auf = f
   </>);
   const zeilen = (plan && plan.zeilen) || [], klaeren = (plan && plan.klaeren) || [];
   const tun = <div className="zfg-tun">
+    {knoepfe}
     {onNehmen && sicht.loesung.da ? <button type="button" className="btn-prim" data-lang={nehmenText.length > 14 ? "" : undefined} data-geste="folgen-uebernehmen" onClick={onNehmen}>{tt(nehmenText)}</button> : null}
     {hinweis ? <p className="zfg-hinweis" role="alert">{tt(hinweis)}</p> : null}
     {!onNehmen && onWeiter && weiter === "frist" && frist ? <label className="zfg-frist" data-anker="zwilling.folgen.frist">{tt("Bis wann?")} <DatumFeld className="inp w-datum" value={frist.wert} onChange={(e) => frist.onWert(e.target.value)} /></label> : null}

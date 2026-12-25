@@ -11,7 +11,7 @@ import { Fragment, useMemo, useRef, useState } from "react"; import { secIkone }
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import MonatFeld from "../../../components/MonatFeld.jsx"; import { dateiAusgeben } from "../../../lib/dateiAusgabe.js";   // MOBIL-B (30.11.2026) : la porte de sortie commune — même Blob (mêmes octets), même nom ; seule la livraison change
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
-import { frage } from "../../../lib/frage.js";
+import { frage } from "../../../lib/frage.js"; import { FolgenLohnTor } from "../../zwillingFolgen/FolgenTor.jsx";
 import { euroTausend as euro } from "../../../lib/format.js";   // 04.11.2026 · AUD-D16-G5-004 : l'euro des écrans Lohn porte son point de milliers
 // 30.09.2026 : un jour se lit « 28.09.2026 », comme ailleurs dans le Lohn
 // (KonditionenGueltigAb) — jamais « 2026-09-28 », la clé brute du magasin.
@@ -347,6 +347,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
   const eintraege = useMemo(() => liste.filter((e) => String(e.datum || "").slice(0, 7) === monat)
     .sort((a, b) => String(a.datum).localeCompare(String(b.datum))), [liste, monat]);
   // r35 W3 : les écritures du mois que personne n'a jugées — elles bloquent la clôture.
+  const monatZahl = () => ({ monat, stunden: eintraege.reduce((s, e) => s + (+e.stunden || 0), 0), personen: new Set(eintraege.map((e) => e.maId)).size });   // 25.12 (A6)
   const offeneImMonat = useMemo(() => bueroOffeneEintraege(eintraege, monat).length, [eintraege, monat]);
   const korb = useMemo(() => ((q.data && q.data.papierkorb) || [])
     .filter((e) => String(e.datum || "").slice(0, 7) === monat), [q.data, monat]);
@@ -753,7 +754,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                         const a = await frage({ gefahr: true,
                           titel: tt("Büro-Stunden in den Papierkorb legen?"),
                           text: `${berlinDatum(e.datum)} · ${fh(e.stunden)} h${m ? " · " + m.name : ""}`,
-                          details: tt("Der Eintrag bleibt im Papierkorb und kann wiederhergestellt werden. Für den Lohn zählt er ab sofort nicht mehr."),
+                          details: <>{tt("Der Eintrag bleibt im Papierkorb und kann wiederhergestellt werden. Für den Lohn zählt er ab sofort nicht mehr.")}<FolgenLohnTor geste="buero_weg" daten={{ monat, name: m ? m.name : "", stunden: e.stunden, summe: eintraege.filter((x) => x.maId === e.maId).reduce((s, x) => s + (+x.stunden || 0), 0), soll: kWahl(e.maId).stundenMonat || null, fix: +kWahl(e.maId).fixgehalt > 0 }} /></>,
                           okLabel: tt("In den Papierkorb"),
                           eingabe: { label: tt("Grund (Pflicht)"), pflicht: true } });
                         if (!a || !a.ok) return;
@@ -895,7 +896,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                     <textarea className="inp ta" rows={3} value={grund}
                       onChange={(e) => setGrund(e.target.value)} /></label>
                   <button className="btn-mini" disabled={!grund.trim()} onClick={async () => {
-                    if (!(await frage({ titel: tt("Büro-Monat wieder öffnen"), text: `${monat} · „${grund.trim()}“`, details: tt("Die Büro-Stunden und Sätze dieses Monats werden wieder änderbar. Der Vorgang steht mit deinem Namen und diesem Grund im Verlauf."), gefahr: true, okLabel: tt("Öffnen") }))) return; try {   // L29 (M1.ba-03b) : comme le mois chantier (MonatsAbschluss.jsx:231), une confirmation avant de rouvrir
+                    if (!(await frage({ titel: tt("Büro-Monat wieder öffnen"), text: `${monat} · „${grund.trim()}“`, details: <>{tt("Die Büro-Stunden und Sätze dieses Monats werden wieder änderbar. Der Vorgang steht mit deinem Namen und diesem Grund im Verlauf.")}<FolgenLohnTor geste="buero_monat" daten={{ ...monatZahl(), auf: true }} /></>, gefahr: true, okLabel: tt("Öffnen") }))) return; try {   // L29 (M1.ba-03b) : comme le mois chantier (MonatsAbschluss.jsx:231), une confirmation avant de rouvrir
                       await bueroRepository.monatOeffnen(monat, grund, wer, drole || null, schreibRechte);
                       setOeffnenOffen(false); setGrund("");
                       toast && toast(tt("Monat wieder geöffnet"));
@@ -938,7 +939,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                   // par la porte juste au-dessus : « endgültig », avec sa
                   // suite, dit exactement cela et rien de plus.
                   titel: tt("Büro-Monat schließen?"), text: monthLabel(monat),
-                  details: tt("Danach sind keine Änderungen mehr möglich. Dieser Schritt ist endgültig — nur wer das Recht dazu hat, kann den Monat mit einem Grund wieder öffnen."),
+                  details: <>{tt("Danach sind keine Änderungen mehr möglich. Dieser Schritt ist endgültig — nur wer das Recht dazu hat, kann den Monat mit einem Grund wieder öffnen.")}<FolgenLohnTor geste="buero_monat" daten={monatZahl()} /></>,
                   gefahr: true,
                   wort: tt("SCHLIESSEN"), okLabel: tt("Monat schließen"),
                 })) return;

@@ -126,6 +126,13 @@ async function einmalLesen({ monat = null, profil = null, heute = berlinTag(new 
   const satz = abschluss && abschluss[m];
   if (satz && satz.schnappschuss && D.res) D.abweichung = abLogik.abweichungZumSchnappschuss(satz.schnappschuss, D.res);
   if (D.jePerson) { const v = rechne(vor); D.vormonatBrutto = v && v.summe ? v.summe.brutto ?? null : null; }
+  // 25.12.2026 (A6) : « was wäre, wenn » für eine Rückfrage. Dieselbe Rechnung des Monats, einmal mit und einmal ohne den neuen Satz oder die neue Regel ; nur wer Beträge je Person sieht. → { vorher: rows, nachher: rows }
+  if (D.jePerson) D.probe = async ({ monat, konditionen: neu = null, regel = null }) => {
+    const { konditionenProbe } = await import("../konditionen.js"), liste = konditionen || [];
+    const rows = (l, s) => konditionenProbe(l, () => { const kat = quelle.kategorienJeMaBauer({ antraege: antraege || [], verwaltung, sd: s, einsaetze, ist: ist || {}, befund }), azk = azkM.azkAuszahlungBauer({ sd: s, einsaetze, kategorienJeMaFuer: kat, ist: ist || {}, befund, azkEinstellungen: azkEinstellungen || [], merk: merk || {}, azkKorrekturen: azkKorrekturen || [] });
+      return L.berechneLohnMonat(quelle.lohnMonatArgumente({ einsaetze, sd: s, konfig, ist: q.ist, monat, statusMap, kategorienJeMaFuer: kat, befund, sonderfaelle: q.sonderfaelle, azkAuszahlungFuer: azk, ausgleichFuer })).rows || []; });
+    await atem(); const vorher = rows(liste, { ...sd }); await atem(); return { vorher, nachher: rows(neu || liste, { ...sd, ...(regel || {}) }) };
+  };
   // les Schichten avec d'autres heures que le plan, de tous les mois : calculées seulement si la feuille les demande (stunden1224). Un magasin pas lu est déjà sorti plus haut (RECHNEN) : ici, absent veut dire « encore aucun décompte »
   const magazine = { anwesen: anwesen ?? null, ist, durchfuehrung, antraege, conf: conf2, zusatz: zeitbefunde || {} };
   D.stunden = async () => { const { stundenFaelle } = await import("../stunden1224/faelle.js"); return inRuhe(stundenFaelle({ weeks, magazine, einsaetze, befund, sd, abschluss, mitSatz: D.jePerson })); };

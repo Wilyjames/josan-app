@@ -91,7 +91,7 @@ import { lohnRepository, LOHN_FREIGABE_QK, istFreigegeben, freigabeSchluessel, l
 // 04.09.2026 (décision C5) — les domaines de droit de la paie : `lohn` pour la
 // Freigabe, `lohn_export` pour les quatre fichiers qui sortent d'ici.
 import { darfLohn, rechtEntzogenText } from "../rechte.js"; import { abschlussRechnerFuer } from "../../statistik/lohnkosten.js"; import AbwesenheitHinweise from "./AbwesenheitHinweise.jsx";   // QCM B5
-import { frage } from "../../../lib/frage.js"; import { datevPnrPruefliste, datevPnrVerweigern } from "../../../lib/datevPersonalnr.js"; import SammelFreigabeKnopf from "./SammelFreigabeKnopf.jsx"; import SammelRuecknahmeKnopf from "./SammelRuecknahmeKnopf.jsx"; import { freigabeFehler } from "../sammelfreigabe.js";   // 15-H1 (W2-e) : Sammel-Freigabe
+import { frage } from "../../../lib/frage.js"; import { FolgenLohnTor } from "../../zwillingFolgen/FolgenTor.jsx"; import { folgenVorGesteAn } from "../../zwillingFolgen/schalter.js"; import { datevPnrPruefliste, datevPnrVerweigern } from "../../../lib/datevPersonalnr.js"; import SammelFreigabeKnopf from "./SammelFreigabeKnopf.jsx"; import SammelRuecknahmeKnopf from "./SammelRuecknahmeKnopf.jsx"; import { freigabeFehler } from "../sammelfreigabe.js";   // 15-H1 (W2-e) : Sammel-Freigabe
 // §8.2 — le Prüfassistent : les dix anomalies, la simulation avant clôture.
 import PruefassistentPanel from "./PruefassistentPanel.jsx"; import VerbundenKnopf from "../../smart/components/VerbundenKnopf.jsx";   // PLAN SMART 12.11 · CH5 : « Verbunden » sur le mois (AUS smart.verbunden_alle)
 import { sonstigeAntraegeRepository } from "../../antraege/repository.js";
@@ -784,7 +784,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
     const ja = await frage({
       titel: `${tt("Lohn für")} ${name} ${tt("freigeben?")}`,
       text: `${monthLabel(mk)}${auszahlung == null ? "" : " · " + eur(auszahlung)}`,
-      details: <>{A ? <BetragLive frisch={monatFrisch} satz={() => betragAnders([A])} /> : null}{tt("Die Freigabe gilt genau für diesen Betrag. Ändern sich danach Stunden oder Sätze, gilt sie nicht mehr, und du gibst neu frei. Nur Büro-Stunden sind gesperrt, bis du die Freigabe zurücknimmst. Mit der Freigabe geht das Geld in die Lohnbuchhaltung.")}</>,
+      details: <>{A ? <BetragLive frisch={monatFrisch} satz={() => betragAnders([A])} /> : null}{tt("Die Freigabe gilt genau für diesen Betrag. Ändern sich danach Stunden oder Sätze, gilt sie nicht mehr, und du gibst neu frei. Nur Büro-Stunden sind gesperrt, bis du die Freigabe zurücknimmst. Mit der Freigabe geht das Geld in die Lohnbuchhaltung.")}<FolgenLohnTor geste="freigabe" daten={{ monat: mk, ...freiZahl() }} /></>,
       gefahr: true,
       okLabel: tt("Lohn freigeben"),
     });
@@ -801,9 +801,10 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
       setFreigabeWartet((w) => (w[wartKey(name, A)] ? { ...w, [wartKey(name, A)]: false } : w)); toast && (frei && frei.wartet ? toast(tt(FREIGABE_IN_SCHLANGE_TEXT), "warn") : toast(tt("Lohn freigegeben")));
     } catch (e) { setFreigabeWartet((w) => (w[wartKey(name, A)] ? { ...w, [wartKey(name, A)]: false } : w)); freigabeFehler(e); toast && toast((e && e.message) || tt("Freigabe fehlgeschlagen"), "err"); }   // 15-M1 : nach Kollision neu laden
   };
+  const freiZahl = () => ({ frei: resA.rows.filter((A) => istFreiFuerExport(A.name, A)).length, alle: resA.rows.length });   // 25.12 (A6) : was die Rückfrage über den Monat sagt
   const freigabeZurueck = async (name, A = null) => {
     const a = await frage({ titel: tt("Lohn-Freigabe zurücknehmen"), text: name,
-      details: tt("Die Stunden und Sätze dieses Monats werden wieder änderbar. Der Vorgang steht mit deinem Namen und diesem Grund im Verlauf, und der Mitarbeiter wird benachrichtigt."),
+      details: <>{tt("Die Stunden und Sätze dieses Monats werden wieder änderbar. Der Vorgang steht mit deinem Namen und diesem Grund im Verlauf, und der Mitarbeiter wird benachrichtigt.")}<FolgenLohnTor geste="ruecknahme" daten={{ monat: mk, namen: [name], ...freiZahl() }} /></>,
       eingabe: { label: tt("Grund (Pflicht)"), pflicht: true, mehrzeilig: true },
       okLabel: tt("Zurücknehmen") });
     if (!a || !a.ok) return;
@@ -898,7 +899,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
       const ja = await frage({
         titel: tt("DATEV-Export"),
         text: tt("Zeilen ohne Lohn-Freigabe bleiben draußen. Die Datei nennt ihre Zahl."),
-        details: `${auswahl.ohneFreigabe.length} / ${resA.rows.length} — ${auswahl.ohneFreigabe.join(", ")}`,
+        details: folgenVorGesteAn() ? <FolgenLohnTor geste="datev" daten={{ monat: mk, alle: resA.rows.length, ohne: resA.rows.filter((A) => !istFreiFuerExport(A.name, A)).map((A) => ({ name: A.name, maId: maIdVon(A.name, A) })) }} /> : `${auswahl.ohneFreigabe.length} / ${resA.rows.length} — ${auswahl.ohneFreigabe.join(", ")}`,
         okLabel: tt("Datei jetzt erstellen"), gefahr: false,
       });
       if (!ja) return;
@@ -2228,8 +2229,8 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
     const ja = await frage({
       titel: tt("VMA-Regel ändern"),
       text: vmaFolge(regel.modus, regel.gueltigAb, vmaJetzt.lohnart),
-      details: tt("{satz}/Tag ab {stunden} h")
-        .replace("{satz}", euro(regel.satz)).replace("{stunden}", String(regel.schwelle)),
+      details: <>{tt("{satz}/Tag ab {stunden} h")
+        .replace("{satz}", euro(regel.satz)).replace("{stunden}", String(regel.schwelle))}<FolgenLohnTor geste="satz" drole={drole} daten={{ ab: regel.gueltigAb, regel: { vma: { ...(sd.vma || {}), ...regel } } }} /></>,
       okLabel: vmaFolge(regel.modus, regel.gueltigAb, vmaJetzt.lohnart),
     });
     if (!ja) return;
