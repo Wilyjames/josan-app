@@ -288,7 +288,7 @@ function amtNeu(q, z) {
   const neu = kartenId(z, s); if (!neu || neu === "wissen" || (war !== neu && !amtStatt(war, neu))) return null; return war === neu ? (m && (m.satz || typeof m === "string") ? null : imDialekt(q, z.welt) === txt(q) && TUT_VORN.test(q) ? { satz: q } : { satz: s }) : { satz: s };
 }
 /** K7 25.12 : « Abweichung Probeheim abschließen » wurde zur Abschluss-Probe : die genaue Karte von QM und Dokumenten geht vor. */
-const amtVorGeld = (g, roh, o) => { if (!g || !g.id || !g.satz || !o.ordre) return false; const s = amtSatz(txt(roh), { jetzt: new Date(), ...o }); return typeof s === "string" && amtStatt(g.id, kartenId(o, s)); };
+const amtVorGeld = (g, roh, o) => { if (!g || !g.id || !o.ordre) return false; if (/^ln/u.test(g.id) && /(?:^|[^\p{L}])audits?(?!\p{L})/iu.test(txt(roh)) && !/leistungs/iu.test(txt(roh))) return true; const s = amtSatz(txt(roh), { jetzt: new Date(), ...o }); if (s && typeof s !== "string") return /^ln(?:_nein|_datei_wieder|_sammel)?$/u.test(g.id) && !/leistungs|zettel|(?:^|[^\p{L}])lnw?s?(?![\p{L}])/iu.test(txt(roh)); return typeof s === "string" && amtStatt(g.id, kartenId(o, s)); };
 function ausMundAmt(q, z, o) {
   const am = amtNeu(q, z) || mundAmt(q, z); if (!am) return null; if (am.satz) return { satz: am.satz, zeigt: q, klar: true }; if (typeof am === "object") return { klar: true, f: F(am.kopf, { mehr: am.mehr, frage: am.frage, chips: am.chips, ...(am.weiter ? { weiter: am.weiter } : {}) }) };
   if (am.startsWith("⇢") || /\.\s+Dann\s/u.test(am)) return { satz: am, zeigt: q, klar: true }; const w = unterwegs(am, { ...o, schonKurz: true, schonKlar: true }); return w ? { ...w, zeigt: q, klar: true } : { satz: am, zeigt: q, klar: true };
