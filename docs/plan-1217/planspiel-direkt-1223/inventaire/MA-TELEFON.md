@@ -209,4 +209,4 @@ Le téléphone du Mitarbeiter, 360 × 780. Avant = base 3ad4ba9ac80, après = `c
 191. 25.12. PSA et Material-Übergabe faits hors réseau, app fermée, rouverte, puis réseau : les deux arrivent une seule fois en 4 s, 390.
 192. 25.12. Leistungsnachweise et Material au téléphone : un seul style de carte, noms entiers, boutons pleins à 44 px ; 390, 360, clair, sombre. 154f9c89d92
 193. 25.12. Kraftstoff et Wochenplan au téléphone : même style ; la barre rouge « incomplet » du plan reste ; 390, 360, clair, sombre. 3c80641805f
-194. 25.12. Anträge, Lohn, Personal et Finanzen au téléphone : même style de carte ; les 40 autres écrans du bureau vus à 360 ; Datencenter : les filtres ne se touchent plus ; Durchführung : bouton doré remis. 732701b66ec
+194. 25.12. Anträge, Lohn, Personal et Finanzen au téléphone : même style de carte ; les 40 autres écrans du bureau vus à 360 ; Datencenter : les filtres ne se touchent plus ; Durchführung : bouton doré remis. 86177c4c4d8
