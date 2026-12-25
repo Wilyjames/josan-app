@@ -59,7 +59,8 @@ const JOSAN = (() => {
     const suche = () => { const h = R.halt(); if (!h && ++mal < 240) return; clearInterval(SUCHT); if (!h || S.modus !== 2 || S.sim !== 4) return; const i = h.gelesen ? h.p.findIndex(x => x.art === wie && n(x) === name) : -1; if (i < 0) return toast(h.gelesen ? `${name}: Dieser Ausfall öffnet keine weitere Schicht. Schichten ${wie === 'fahrzeug' ? 'mit diesem Fahrzeug' : 'dieser Person'} können schon jetzt offen sein.` : h.grund, null, 'w'); S.schock = i; malen({ alles: true }); };
     SUCHT = setInterval(suche, 250); suche();
   }
-  addEventListener('ps-app', e => { const d = e.detail; if (!d || d.art !== 'josan-ziel' || !d.ziel) return; parent.postMessage({ art: 'josan-ziel-da' }, location.origin); if (window.FERTIG) ziel(d.ziel); else setTimeout(() => ziel(d.ziel), 400); });
+  addEventListener('ps-app', e => { const d = e.detail; if (!d || d.art !== 'josan-ziel' || !d.ziel) return; parent.postMessage({ art: 'josan-ziel-da', dossier: typeof DOSSIER !== 'undefined' }, location.origin);   /* dossier: Diese Fassung kennt den Fall ; ohne das Wort sagt es die App selbst */
+    if (window.FERTIG) ziel(d.ziel); else setTimeout(() => ziel(d.ziel), 400); });
   addEventListener('message', e => { if (parent === window || e.source !== parent || e.origin !== location.origin || !e.data || e.data.art !== 'josan-antwort' || e.data.nr !== NR) return; clearTimeout(WART); if (e.data.ok) { sagt(''); zuF(); } else sagt('Wily ließ sich nicht öffnen. Deine Frage wurde nicht gestellt.'); });
   BEW.push(() => {
     /* „J“ gibt es nur auf dem großen Schirm: Auf dem Telefon steht Josan im Menü der Karte. */
