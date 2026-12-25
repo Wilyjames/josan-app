@@ -30,13 +30,13 @@ export function startKarteWorte(karte) {
 export const nurMitarbeiter = (p) => !!p && p.role === "mitarbeiter" && p.aktiv !== false && !(Array.isArray(p.droles) && p.droles.some((r) => r && r !== "mitarbeiter"));
 
 const CSS = `.startkarte{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(358px,calc(100vw - 32px));box-sizing:border-box;z-index:8950;pointer-events:none;
- padding:16px 18px;border-radius:14px;background:#14233A;border:1px solid rgba(194,154,75,.34);color:#EFE6CE;font-family:var(--jf,Inter,system-ui,sans-serif);text-align:left;animation:startkarte .22s ease-out}
+ padding:16px 18px;border-radius:14px;background:#14233A;border:1px solid rgba(194,154,75,.34);color:#EFE6CE;font-family:var(--jf);text-align:left;animation:startkarte .22s ease-out}
 .startkarte[hidden]{display:none}
-.startkarte small{display:block;color:#D0AE67;font-size:13px;line-height:18px;font-weight:600}
-.startkarte b{display:block;font-size:24px;line-height:32px;font-weight:700;font-variant-numeric:tabular-nums}
-.startkarte span{display:block;font-size:16px;line-height:22px;overflow-wrap:anywhere}
-.startkarte em{display:block;margin-top:10px;padding-top:10px;border-top:1px solid rgba(239,230,206,.14);font-style:normal;font-size:13px;line-height:18px;color:#B4BFCC;overflow-wrap:anywhere}
-.startkarte i{display:block;margin-top:6px;font-style:normal;font-size:13px;line-height:18px;color:#93A1B2}
+.startkarte small{display:block;color:#D0AE67;font-size:var(--fs-md);line-height:18px;font-weight:600}
+.startkarte b{display:block;font-size:var(--fs-4xl);line-height:32px;font-weight:700;font-variant-numeric:tabular-nums}
+.startkarte span{display:block;font-size:var(--fs-xl);line-height:22px;overflow-wrap:anywhere}
+.startkarte em{display:block;margin-top:10px;padding-top:10px;border-top:1px solid rgba(239,230,206,.14);font-style:normal;font-size:var(--fs-md);line-height:18px;color:#B4BFCC;overflow-wrap:anywhere}
+.startkarte i{display:block;margin-top:6px;font-style:normal;font-size:var(--fs-md);line-height:18px;color:#93A1B2}
 body:has(>.startkarte:not([hidden])) [data-anker="start.letzter-plan"]{display:none}
 @keyframes startkarte{from{opacity:0}to{opacity:1}}@media (prefers-reduced-motion:reduce){.startkarte{animation:none}}`;
 
