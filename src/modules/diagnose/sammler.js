@@ -142,6 +142,7 @@ export const ERLAUBTE_PREFIXE = [
   //  Le banc est élargi au geste dans le même commit : sans lui, cette
   //  liste reprendra du retard au prochain magasin injecté.
   "josan:assistent:",     // l'assistant : ordres, veilles, voix, retours
+  "josan:lohn:wochen_zuletzt",   // localStorage : les noms des semaines du dernier calcul de paie (kette1223/lesen.js), ni personne ni montant
   "josan:tutorial:",      // le Tutorial : proposé une fois, progression
   "josan:smart:",         // SMART : les ajournements de cet appareil
   "josan.datencenter.",   // Datencenter : les reports rangés sur CET appareil (modules/datencenter/zurueckstellung.js) ; couvre aussi la clé suivie du profil

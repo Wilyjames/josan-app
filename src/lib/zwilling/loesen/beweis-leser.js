@@ -99,11 +99,23 @@ async function abweichung(_u, dinge, Q) {
 }
 
 const nur = (re) => (dinge) => dinge.length > 0 && dinge.every((d) => re.test(d.id)), PLATZ = /(?:^|:)(?:schicht|ohne-sakra|sakra):(?:\d{4}-\d\d-\d\d:)?\d+-[0-6](?:-\d+)?$|^(?:mitarbeiter|mensch|person):/;
+/** Planungsfall (jemand mit Zusage ist abwesend) : entschieden, und kam ein Ersatz (`porte` des Drucks), dann ist auch die Schicht dahinter wirklich besetzt. « Ist geklärt » ändert am Plan nichts, dort zählt nur der Fall. */
+async function planungsfall(_u, dinge, Q) {
+  const [l, D, V] = await Promise.all([Q.lies("state:planungsfaelle", null), import("../../dates.js"), import("./u-vorgang.js")]); if (!Array.isArray(l)) throw FEHLT("Planungsfälle"); const aus = new Map(), plan = new Map();
+  for (const d of dinge) {
+    const f = l.find((x) => x && `planungsfall:${x.id}` === d.id); if (!f) { aus.set(d.id, null); continue; } if (txt(f.status) !== "entschieden") { aus.set(d.id, { offen: true, grund: "Der Planungsfall ist noch offen." }); continue; } aus.set(d.id, { offen: false, eingetragen: true }); if (d.porte !== V.VORGANG_TUER.ERSATZ) continue;
+    const m = /^b(\d+):t([0-6])(?::|$)/.exec(txt(f.schichtKey)), mo = D.montagVonWeekTag(f.tag); if (m && mo) plan.set(d.id, `schicht:${D.isoDay(mo)}:${m[1]}-${m[2]}`); else aus.set(d.id, null);
+  }
+  if (plan.size) { const s = await posten("person", [...new Set(plan.values())].map((id) => ({ id })), Q); for (const [id, x] of plan) aus.set(id, s.get(x) || null); }
+  return aus;
+}
+
 const LESER = [
   [["person", "absage", "niemand", "doppelt"], nur(PLATZ), posten], [["zusage"], nur(SCHICHT), zusage],
   [["pruefen", "beleg"], nur(/^anfrage:/), anfrage], [["ja", "abwesend"], nur(/^(?:antrag|abwesenheit):/), antrag],
   [["ln", "pruefen"], nur(/^ln(?:-woche)?:(?:\d{4}-\d\d-\d\d:)?\d+/), nachweisLn], ...GELD_LESER,
   [["abweichung"], nur(/^abweichung:|NK-\d{8}-\d+/u), abweichung],
+  [["ja", "anders"], nur(/^planungsfall:/), planungsfall],
   [["bett"], nur(/^(?:bedarf|bedarf-ort|ohnebett|ohnehaus|unterkunft|zeile):/), bett],
 ];
 /** Fuhrpark, Material, Unterkunft, Fahrgemeinschaft : die Art des Dings entscheidet, nicht die Ursache (beweis-ressourcen.js, A4). */

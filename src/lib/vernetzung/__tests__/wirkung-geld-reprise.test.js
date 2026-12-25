@@ -32,7 +32,6 @@ describe("V6.reprise · geld · ① paires inverses ≤ 4", () => {
       ["gd.statistik.kostenmodell.kostenmodellSetzen", { kategorie: "miete", wirkung: "fix", monat: "2026-12" }, "st.kostenmodellSetzen", "st.kostenmodellZuruecksetzen"],
       ["gd.statistik.kostenZuordnung.kostenZuordnen", { kostenId: "k1", baustelle: "BS-1", datum: "2026-12-14" }, "st.zuordnungSetzen", "st.zuordnungenZuruecksetzen"],
       ["gd.statistik.eigeneKosten.eigeneKostenLoeschen", { id: "e1" }, "st.eigeneKostenLoeschen", "st.eigeneKostenWiederherstellen"],
-      ["gd.statistik.leistungszeitraum.rechnungZeitraumSetzen", { nr: "R-7", von: "2026-12-01", bis: "2026-12-14" }, "st.rechnungZeitraumSetzen", "st.rechnungZeitraumZuruecksetzen"],
       ["gd.statistik.befund.befundAufgabeVerknuepfen", { id: "b1" }, "bf.aufgabeVerknuepfen", "bf.aufgabeTrennen"],
       ["gd.statistik.befund.befundAbschliessen", { id: "b1", nachherWert: "3" }, "bf.befundAbschliessen", "bf.befundWiedereroeffnen"],
       ["gd.smart.dossierFall.dossierAufschieben", { id: "d1", bis: "2026-12-20" }, "dos.aufschieben", "dos.wiederOeffnen"],
@@ -51,6 +50,7 @@ describe("V6.reprise · geld · ① paires inverses ≤ 4", () => {
 });
 
 describe("V6.reprise · geld · ② ≤ 3", () => {
+  it("25.12. : den Leistungszeitraum speichert nur der Bildschirm ; der Zwilling sagt nie « übernommen », ohne dass sich etwas ändert", () => { for (const k of ["Uebernehmen", "Setzen", "Zuruecksetzen"]) { const x = g(`gd.statistik.leistungszeitraum.rechnungZeitraum${k}`); expect(gesteDeckel(x)).toBe(1); expect(x.ausfuehren).toBe(null); } });
   it("Zurücksetzen exige une id ; Entscheidung sans texte refusée ; Wörterbuch ; tous les 3 sans Rückgängig", async () => {
     await expect(lauf("gd.statistik.zuordnungenZuruecksetzen.zuordnungenZuruecksetzen", { kostenIds: " , " })).rejects.toThrow(/Keine/);
     await lauf("gd.statistik.zuordnungenZuruecksetzen.zuordnungenZuruecksetzen", { kostenIds: "k1,k2" }); expect(letzter()[1].kostenIds).toEqual(["k1", "k2"]);

@@ -262,7 +262,7 @@ function lageMitSmart(profil, welt, q, jetzt, basis) {
     // SMART CH8 : les propositions de chaîne des échéances, pour CE profil —
     // absentes quand l'interrupteur est AUS ; `null` = aucune source lue.
     ...(schalterAnLage(VORSCHAU_KETTE_SCHALTER) && welt != null && typeof welt === "object"
-      ? { fristKetten: erneuerungVorschlaegeFuer(profil, erneuerungVorschlaege(welt, { jetzt }),
+      ? { fristKetten: erneuerungVorschlaegeFuer(profil, fristKettenMerken(erneuerungVorschlaege(welt, { jetzt })),
         { darfOeffnen: darfSchreiben("kette", profil, schreibRechteAktuell()) }) } : null),
     // Z1 · correctif 13.12 (clé zwilling:profil_regelkreis_1213) : ce que mesurent les objectifs du profil, lu sur la file
     // entière (un compte, jamais un texte) — absent quand la clé est AUS.
@@ -273,7 +273,7 @@ function lageMitSmart(profil, welt, q, jetzt, basis) {
 }
 
 // SMART CH8 · 12.11.2026 — une échéance propose sa chaîne (read_from["smart.vorschau_kette"]).
-import { erneuerungVorschlaege, erneuerungVorschlaegeFuer, VORSCHAU_KETTE_SCHALTER } from "../ketten/erneuerung.js";
+import { erneuerungVorschlaege, erneuerungVorschlaegeFuer, VORSCHAU_KETTE_SCHALTER } from "../ketten/erneuerung.js"; import { fristKettenMerken } from "../ketten/fristKettenJetzt.js";
 import { darfSchreiben, schreibRechteAktuell } from "../roles.js"; import { zwillingEinsAn } from "../../modules/planspielFassung/josan/schalter.js";
 // Z1 · correctif 13.12 : la mesure des objectifs de profil sur la file entière (clé zwilling:profil_regelkreis_1213).
 import { regelkreisLesen } from "../entscheidungen.js";

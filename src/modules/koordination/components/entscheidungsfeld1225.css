@@ -1,0 +1,56 @@
+/* 25.12.2026 · « Entscheidungen » : eine Schrift, eine Knopfhöhe, Linien statt Kästen. Alles steht offen da wie vorher (Chef, 25.12. : nichts wird versteckt).
+   Maße : public/fonts/josan-1.css (--jo-). */
+.shell .content .ef:not(#_) .ef-liste { gap: 0; border: 0; }
+.shell .content .ef:not(#_) .ef-e { margin: 0; padding: var(--jo-3); border: 0; border-radius: 0; background: var(--jo-flaeche); box-shadow: none; }
+.shell .content .ef:not(#_) .ef-e::before { content: none; }
+.shell .content .ef:not(#_) .ef-e + .ef-e { border-top: 1px solid var(--jo-linie); }
+.shell .content .ef:not(#_) .ef-e:first-child { border-radius: var(--jo-r-karte) var(--jo-r-karte) 0 0; }
+.shell .content .ef:not(#_) .ef-e:last-child { border-radius: 0 0 var(--jo-r-karte) var(--jo-r-karte); }
+.shell .content .ef:not(#_) .ef-e:only-child { border-radius: var(--jo-r-karte); }
+.shell .content .ef:not(#_) .ef-e > .ef-e-kopf { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .5rem; margin: 0; padding: 0; border: 0; background: none; }
+.ef:not(#_) .ef-e .ef-e-t { flex: 0 1 auto; min-width: 0; color: var(--jo-tinte); font-size: var(--jo-17); font-weight: var(--jo-fest); line-height: 1.35; letter-spacing: 0; overflow-wrap: anywhere; }
+.ef:not(#_) .ef-e .ef-zahl { min-width: 0; padding: 0; border: 0; background: none; color: var(--jo-leise); font-family: inherit; font-size: var(--jo-14); font-weight: var(--jo-ruhig); }
+.ef:not(#_) .ef-e .ef-zahl::before { content: "× "; }
+.ef:not(#_) .ef-e-kopf .ef-chip { margin-inline-start: auto; padding: 0; border: 0; background: none; color: var(--jo-leise); font-size: var(--jo-12); font-weight: var(--jo-fest); letter-spacing: 0; text-transform: none; }
+.ef:not(#_) .ef-e-kopf .ef-chip.ef-rot { color: var(--jo-spaet); }
+.ef:not(#_) .ef-e > .ef-hinweis { margin: .25rem 0 0; padding: 0; border: 0; background: none; color: var(--jo-gut); font-size: var(--jo-14); }
+.ef:not(#_) .ef-e > .ef-grund { max-width: 80ch; margin: var(--jo-1) 0 0; color: var(--jo-text); font-size: var(--jo-14); line-height: var(--jo-zeile); }
+.ef:not(#_) .ef-e > .ef-gitter { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: var(--jo-2) var(--jo-3); margin: var(--jo-2) 0 0; padding: 0; border: 0; background: none; }
+.ef:not(#_) .ef-gitter .ef-paar { min-width: 0; padding: 0; border: 0; border-radius: 0; background: none; }
+.ef:not(#_) .ef-gitter dt { color: var(--jo-leise); font-size: var(--jo-12); font-weight: var(--jo-ruhig); line-height: var(--jo-zeile); letter-spacing: 0; text-transform: none; }
+.ef:not(#_) .ef-gitter dd { margin: 0; color: var(--jo-tinte); font-size: var(--jo-14); line-height: var(--jo-zeile); }
+/* alle Gesten nebeneinander, gleich hoch ; voll ist nur der erste Knopf der ersten Sache */
+.shell .content .ef:not(#_) .ef-e > .ef-akt { display: flex; flex-wrap: wrap; gap: var(--jo-1); margin: var(--jo-2) 0 0; padding: 0; border: 0; }
+.shell .content .ef:not(#_) .ef-akt > .ef-btn { width: auto; min-height: var(--jo-knopf); margin: 0; padding: 0 var(--jo-2); border: 1px solid var(--jo-kontur); border-radius: var(--jo-r); background: none; box-shadow: none; color: var(--jo-tinte); font-size: var(--jo-14); font-weight: var(--jo-fest); letter-spacing: 0; transition: background-color var(--jo-takt); }
+.shell .content .ef:not(#_) .ef-akt > .ef-btn:hover:not(:disabled) { background: var(--jo-hauch); }
+.shell .content .ef:not(#_) .ef-e:first-child .ef-akt > .ef-btn.ef-btn-stark:not(:disabled) { border-color: var(--jo-tat); background: var(--jo-tat); color: var(--jo-auf-tat); }
+.shell .content .ef:not(#_) .ef-e:first-child .ef-akt > .ef-btn.ef-btn-stark:hover:not(:disabled) { background: var(--jo-tat-hover); }
+.ef:not(#_) .ef-btn:disabled { opacity: .5; cursor: default; }
+.shell .content .ef:not(#_) .ef-kopf { border: 0; }
+.ef:not(#_) .ef-h3 { font-size: var(--jo-28); font-weight: var(--jo-fest); letter-spacing: var(--jo-eng); line-height: var(--jo-zeile-titel); }
+.ef:not(#_) .ef-fuss { border: 0; color: var(--jo-leise); font-size: var(--jo-12); }
+@media (max-width: 40rem) {
+  .shell .content .ef:not(#_) .ef-e { padding: var(--jo-2); }
+  .shell .content .ef:not(#_) .ef-e > .ef-akt { display: grid; grid-template-columns: 1fr 1fr; }
+  .shell .content .ef:not(#_) .ef-akt > .ef-btn { width: 100%; }
+}
+/* die Frage unter der Zeile : kein Kasten im Kasten */
+.shell .content .ef:not(#_) .ef-e > .ef-box { z-index: 1; margin: var(--jo-2) 0 0; padding: var(--jo-2) 0 0; border: 0; border-top: 1px solid var(--jo-linie); border-radius: 0; background: none; }
+.shell .content .ef:not(#_) .ef-box .ef-box-l { color: var(--jo-tinte); font-size: var(--jo-14); font-weight: var(--jo-fest); }
+.shell .content .ef:not(#_) .ef-box .ef-btn { min-height: var(--jo-knopf); padding: 0 var(--jo-2); border: 1px solid var(--jo-kontur); border-radius: var(--jo-r); background: none; box-shadow: none; color: var(--jo-tinte); font-size: var(--jo-14); font-weight: var(--jo-fest); }
+.shell .content .ef:not(#_) .ef-box .ef-btn.ef-btn-stark:not(:disabled) { border-color: var(--jo-tat); background: var(--jo-tat); color: var(--jo-auf-tat); }
+.shell .content .ef:not(#_) .ef-box .ef-box-f:has(> button) { padding: 0; border: 0; background: none; box-shadow: none; }
+/* « Entscheidungen mit Lösungsweg », « Lohn » : dieselbe Liste */
+.zne:not(#_) .zne-kopf h2 { color: var(--jo-tinte); font-size: var(--jo-17); font-weight: var(--jo-fest); letter-spacing: 0; }
+.zne:not(#_) .zne-kopf span { color: var(--jo-leise); font-size: var(--jo-14); }
+.zne:not(#_) .zne-liste { border: 0; border-radius: var(--jo-r-karte); }
+.zne:not(#_) .zne-fall + .zne-fall { border-top: 1px solid var(--jo-linie); }
+.zne:not(#_) .zne-fall::before { content: none; }
+.zne:not(#_) .zne-zeile { gap: var(--jo-3); min-height: 4.5rem; padding: var(--jo-1) var(--jo-3); }
+.zne:not(#_) .zne-titel { font-size: var(--jo-17); font-weight: var(--jo-fest); line-height: 1.35; }
+.zne:not(#_) .zne-titel > small { margin-top: .125rem; color: var(--jo-text); font-size: var(--jo-14); font-weight: var(--jo-ruhig); line-height: var(--jo-zeile); }
+.zne:not(#_) .zne-titel > small > b { font-weight: var(--jo-ruhig); }
+.zne:not(#_) .zne-fall[data-dringend] .zne-titel > small > b { color: var(--jo-spaet); }
+.zne:not(#_) .zne-tun { justify-content: center; min-width: 9rem; min-height: var(--jo-knopf); padding: 0 var(--jo-2); border-color: var(--jo-kontur); border-radius: var(--jo-r); color: var(--jo-tinte); font-size: var(--jo-14); font-weight: var(--jo-fest); }
+.zne:not(#_) .zne-zeile:hover .zne-tun { background: var(--jo-hauch); }
+@media (max-width: 40rem) { .zne:not(#_) .zne-zeile { padding-inline: var(--jo-2); gap: var(--jo-2); } .zne:not(#_) .zne-tun { min-width: 6.5rem; padding-inline: .75rem; } }

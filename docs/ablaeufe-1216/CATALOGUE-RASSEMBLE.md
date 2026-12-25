@@ -705,7 +705,7 @@ Le scan voit 458 gestes. **375** sont repris par une dissection (une ligne de le
 | material.waechterGlocken | `src/modules/material/components/MaterialWaechter.jsx:51` | D3 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | unterkunft.unterkunftZuordnen | `src/lib/befehle.metier.js:165` | D3 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | unterkunft.belegen | `src/modules/unterkunft/repository.js:353` | D3 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
-| unterkunft.aufenthaltEntfernen | `src/modules/unterkunft/aufenthaltEntfernen.js:28` | D3 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| unterkunft.aufenthaltEntfernen | `src/modules/unterkunft/aufenthaltEntfernen.js:31` | D3 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | unterkunft.mitarbeiterEntfernt | `src/modules/unterkunft/repository.js:921` | D3 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
 | unterkunft.planErzeugen | `src/modules/unterkunft/repository.js:1790` | D3 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
 | unterkunft.planen | `src/modules/unterkunft/repository.js:1738` | D3 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |

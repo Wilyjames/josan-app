@@ -128,11 +128,11 @@ describe("C2-PLAFONDS", () => {
     R.anf = [["b7", f(7)], ["b8", f(8)], ["b0", null]].map(([id, frist]) => ({ ...R.anf[0], id, frist })); await passage(S);
     expect(S.von(ERINNERN).map((x) => x.status)).toEqual(["einspruch_frist", "wartet_ja", "wartet_ja"]);
   });
-  it("⑤ avant / après : la clé en relève quatre, 18 → 22 (7 → 14 le 23.12, onze Rückgängig du domaine verw le 24.12) ; jamais la paie ; la liste du serveur est la même", () => {
+  it("⑤ avant / après : la clé en relève quatre, 29 → 33 (7 → 14 le 23.12, onze Rückgängig du domaine verw le 24.12, « LN anfordern », « Planungsfall erledigen » et neuf de alleTueren1225.js le 25.12) ; jamais la paie ; la liste du serveur est la même", () => {
     wirkungKarteSetzen(() => true); for (const d of Object.values(DOMAENE)) d.registrieren();
     const mitFakt = new Set(ausloeserAlle().map((a) => a.geste)), allein = () => gestenAlle().filter((g) => mitFakt.has(g.id) && gesteDeckel(g) === 4).map((g) => g.id);
-    const vorher = allein(); expect(vorher).toHaveLength(18); setzen(PLAFONDS_SCHALTER); const nachher = allein();
-    expect(nachher).toHaveLength(22); expect(nachher.filter((x) => !vorher.includes(x)).sort()).toEqual([...VIER].sort());
+    const vorher = allein(); expect(vorher).toHaveLength(29); setzen(PLAFONDS_SCHALTER); const nachher = allein();
+    expect(nachher).toHaveLength(33); expect(nachher.filter((x) => !vorher.includes(x)).sort()).toEqual([...VIER].sort());
     expect(SIEBEN.join()).not.toMatch(/lohn|vorschuss|tankbeleg|lexoffice|abzug/i);
     const sql = fs.readFileSync("supabase/migrations/20261223158000_zwilling_plafonds_1223.sql", "utf8").match(/select array\[([^\]]+)\]/)[1];
     expect([...sql.matchAll(/'([^']+)'/g)].map((x) => x[1])).toEqual(SIEBEN);
