@@ -118,7 +118,7 @@
    "nach": "DL.lohn.freigabe",
    "art": "code",
    "schreibt": "src/modules/lohn/klaerung.js:512",
-   "liest": "src/modules/lohn/repository.js:603",
+   "liest": "src/modules/lohn/repository.js:600",
    "signal": "Klärung offen → klaerungSperre bloque la Freigabe ; geklärt → la Freigabe passe"
   },
   {
@@ -157,7 +157,7 @@
    "von": "DL.lohn.freigabe",
    "nach": "DL.lohn.lohnExport",
    "art": "code",
-   "schreibt": "src/modules/lohn/repository.js:628",
+   "schreibt": "src/modules/lohn/repository.js:625",
    "liest": "src/modules/lohn/components/LohnBereich.jsx:846",
    "signal": "state:lohnfreigabe → istFreiFuerExport"
   },
@@ -165,7 +165,7 @@
    "von": "DL.lohn.sammelFreigabe",
    "nach": "DL.lohn.lohnExport",
    "art": "code",
-   "schreibt": "src/modules/lohn/sammelfreigabe.js:200",
+   "schreibt": "src/modules/lohn/sammelfreigabe.js:213",
    "liest": "src/modules/lohn/components/LohnBereich.jsx:846",
    "signal": "state:lohnfreigabe → istFreiFuerExport"
   },
@@ -173,7 +173,7 @@
    "von": "DL.lohn.freigabe",
    "nach": "DL.lohn.nachweisAusgeben",
    "art": "code",
-   "schreibt": "src/modules/lohn/repository.js:628",
+   "schreibt": "src/modules/lohn/repository.js:625",
    "liest": "src/modules/lohn/components/NachweisSammelPdf.jsx:19",
    "signal": "Sammel-PDF des seuls Löhne freigegeben"
   },
@@ -181,8 +181,8 @@
    "von": "DL.lohn.konditionSetzen",
    "nach": "DL.lohn.konditionDatiertWirken",
    "art": "code",
-   "schreibt": "src/modules/lohn/repository.js:906",
-   "liest": "src/modules/lohn/repository.js:908",
+   "schreibt": "src/modules/lohn/repository.js:918",
+   "liest": "src/modules/lohn/repository.js:920",
    "signal": "konditionenAnwenden(neuListe) appelé après l'écriture"
   },
   {

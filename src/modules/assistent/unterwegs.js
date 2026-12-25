@@ -25,6 +25,7 @@ import { orteImSatz } from "./handelnBueroHilfe.js"; import { satzAufDeutsch } f
 import { weekEinsaetze } from "../../lib/woche.js";
 import { berlinTag, dayDate, isoDay, isoWeek, anzeigeTag, berlinTagPlus } from "../../lib/dates.js";
 
+const FRAGEWORT = /^(?:wer|wen|wem|wessen|was|wann|wo|woher|wohin|wie|wieso|weshalb|warum|welche[mnrs]?|ist|sind|hat|haben|gibt|kann|darf|muss)(?=\s|$)/u;
 const W = (s) => ` ${klein(s).replace(/[^a-z0-9äöüß]+/g, " ").trim()} `;
 const gross = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
 const satzende = (s) => { const t = gross(txt(s).replace(/[.!,;:]+$/u, "")); return t ? (/\?$/u.test(t) ? t : `${t}.`) : ""; };   // une question garde son « ? » seul (avant : « ?. », et le micro ne se rouvrait pas ; T1, 24.12.)
@@ -234,7 +235,8 @@ function antwortDarauf(gesagt, faden, z = {}) { const { welt, ordre } = z;
   }
   if (/^Erinnere mich:/u.test(txt(f.weiter)) && q.split(/\s+/u).length > 5) return null;   // S2 25.12 : « Wann soll ich dich erinnern? » hört auf eine Zeit, nicht auf den nächsten ganzen Satz
   if (f.weiter && !FRAGT.test(q) && !SCHREIB.test(q) && !(!f.weiter.endsWith(": ") && (ordre && ordre(q) || lesen(q, z)))) return { satz: `${f.weiter}${f.weiter.endsWith(": ") ? satzende(q) : txt(q)}`, nochmal: true };
-  const worte = W(k).trim(), treffer = v.filter((c) => W(c.text).includes(` ${worte} `) || klein(c.text).split(/\s+/)[0] === worte.split(" ")[0]); return worte && worte.split(" ").length <= 4 && treffer.length === 1 ? { satz: treffer[0].frage } : null;
+  const worte = W(k).trim(), treffer = v.filter((c) => W(c.text).includes(` ${worte} `) || (!FRAGEWORT.test(worte) && klein(c.text).split(/\s+/)[0] === worte.split(" ")[0]));   // « Wer arbeitet morgen? » ist nicht der Vorschlag « Wer ist heute im Einsatz? », nur weil beide mit « Wer » anfangen
+  return worte && worte.split(" ").length <= 4 && treffer.length === 1 ? { satz: treffer[0].frage } : null;
 }
 
 /** S2 24.12 : la réécriture d'un ordre court (siebenOrdre) ne remplace pas un ordre que Josan lit déjà quand elle en perdrait quelque chose :
@@ -259,7 +261,7 @@ const mitTag = (r, q) => (r && r.satz ? tagBleibt(r, q) : r);
 const unfallOffen = (faden) => { const x = (faden || []).at(-1); return !!x && ((x.befehl && x.stand === "offen" && /unfall/iu.test(`${txt(x.befehl.titel)} ${txt((x.befehl.auftrag || {}).id)}`)) || /unfall/iu.test(txt(((x.f || {}).weiter || {}).satz))); };
 /** MA-3 25.12 : in der App des Mitarbeiters zuerst Mundart und zerteilte Wörter (voll1224/maMundart1225.js), dann jeder Leser. */
 export function unterwegs(roh, o = {}, folge = false) {
-  if (!folge && o.kontext && kontoHandelnAn() && !unfallOffen(o.faden)) { const n = notfallZuerst(roh, { drole: o.kontext.drole || null, jetzt: o.jetzt || new Date(), namen: o.kontext.drole ? maVon(o.welt).map((m) => txt(m && m.name)) : (((o.welt || {}).ma || {}).stamm || []).map((m) => txt(m && m.name)) }); if (n) return { f: F(n.kopf, { mehr: n.mehr, frage: n.frage, chips: n.chips, gesten: n.team ? [{ id: "chat", art: "navigation", ziel: { tab: "chat" }, text: "Team öffnen" }] : [] }), klar: true }; }   // MA-3 25.12 : ein Verletzter vor jedem anderen Leser, auch mitten in einer Frage (notfall1225.js)
+  if (!folge && o.kontext && kontoHandelnAn() && !unfallOffen(o.faden)) { const n = notfallZuerst(roh, { drole: o.kontext.drole || null, jetzt: o.jetzt || new Date(), namen: o.kontext.drole ? maVon(o.welt).map((m) => txt(m && m.name)) : (((o.welt || {}).ma || {}).stamm || []).map((m) => txt(m && m.name)) }); if (n) return { f: F(n.kopf, { mehr: n.mehr, frage: n.frage, chips: n.chips, gesten: n.team ? [{ id: "chat", art: "navigation", ziel: { tab: "chat" }, text: "Team öffnen" }] : [], ...(n.sprache ? { sprache: n.sprache } : {}) }), klar: true }; }   // MA-3 25.12 : ein Verletzter vor jedem anderen Leser, auch mitten in einer Frage (notfall1225.js)
   { const l = (o.faden || []).at(-1); if (l && l.f && txt(l.f.weiter) && neuesThema(txt(roh), l.f, o)) o = { ...o, faden: [...o.faden.slice(0, -1), { ...l, f: { ...l.f, weiter: null } }] }; }   // Z0 25.12 (examen) : « An welchem Tag? » pour Sverre avalait les trois phrases suivantes, et « alba krank » serait devenu une absence de Sverre
   if (o.kontext && !o.kontext.drole && kontoHandelnAn()) { if (/\S\?\s+und\s+\S/u.test(txt(roh)) && zweiFragen(roh)) return null; const z = folge ? null : zweiMal(txt(roh), o); if (z) return z; }
   if (!folge && o.kontext && !o.kontext.drole && kontoHandelnAn()) { const M = (o.welt && o.welt.ma) || {}, q = mundart(txt(roh), { namen: [...(M.stamm || []).map((m) => txt(m && m.name)), ...((((M.weeks || []).at(-1) || {}).blocks || []).flatMap((b) => (b && b.titles) || []))].filter(Boolean) }); if (q !== txt(roh)) { const r = mitTag(unterwegsLesen(q, o, false), q); return r ? (r.satz ? { ...r, zeigt: txt(roh) } : r) : { satz: q, zeigt: txt(roh) }; } }
