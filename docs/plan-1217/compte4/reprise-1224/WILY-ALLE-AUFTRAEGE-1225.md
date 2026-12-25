@@ -35,3 +35,11 @@ Chaque fenêtre écrit dans son propre fichier de règles, n'élargit jamais une
 ## Compte par module
 | Module | Aufträge | Façons justes / dites | Joués à l'écran | Nouveaux | sha |
 |---|---|---|---|---|---|
+| A1 (départ) | 57 | 247 / 1140 | | | base zug53, S5 ; phrases : REDEWEISEN-1225.md |
+| A4 (départ) | 72 | 195 / 1440 | | | base zug53, S5 ; phrases : REDEWEISEN-1225.md |
+| A6 (départ) | 48 | 230 / 960 | | | base zug53, S5 ; phrases : REDEWEISEN-1225.md |
+| K7 (départ) | 84 | 220 / 1680 | | | base zug53, S5 ; phrases : REDEWEISEN-1225.md |
+| MA-3 (départ) | 60 | 435 / 1200 | | | base zug53, S5 ; phrases : REDEWEISEN-1225.md |
+| SMART-1 (départ) | 49 | 102 / 980 | | | base zug53, S5 ; phrases : REDEWEISEN-1225.md |
+| Z1 (départ) | 93 | 457 / 1860 | | | base zug53, S5 ; phrases : REDEWEISEN-1225.md |
+| Z2 (départ) | 40 | 85 / 800 | | | base zug53, S5 ; phrases : REDEWEISEN-1225.md |
