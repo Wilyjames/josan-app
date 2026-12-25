@@ -41,12 +41,12 @@ async function loeschLesen(o) {
   return { zeilen: r.zeilen, offen: ["Das Konto lässt sich danach nicht zurückholen. Soll die Person nur vorübergehend draußen bleiben, sag: Sperr den Zugang.", "Die Personalakte bleibt."], schritt: { porte: KONTO_TUER.LOESCHEN, args: { userId: k.id, email: txt(k.email), name, profil: o.kontext.drole }, text: `Das Konto von ${name} löschen` } };
 }
 
-const ZUGANG = "(?:zugang|zugänge|konto|account|login|zugriff\\s+auf\\s+die\\s+app)", KEIN = /\b(?:bank|urlaubs|stunden|arbeitszeit|zeit)konto\b|\biban\b|\?\s*$|^(?:wer|wie|was|welche|wann|zeig|sag|frag|schreib|weis)\b/iu;
+const ZUGANG = "(?:zugang|zugänge|konto|account|login|zugriff\\s+auf\\s+die\\s+app)", KEIN = /\b(?:bank|urlaubs|stunden|arbeitszeit|zeit)konto\b|\biban\b|\?\s*$|^(?:wer|wie|was|welche[rsnm]?|wann|zeig|sag|frag|schreib|weis)\b/iu;
 const g = (id, titel, re, lesen, passt) => ({ id, titel, auftrag: "aufgabe-zuweisen", ansichten: ["konto", "stamm"], wer: istAdmin, re, lesen, passt: (s, welt) => !KEIN.test(s) && (!passt || passt(s, welt)) });
 const ROLLE_SATZ = /^(?:bitte\s+)?(?:gib|gebe|mach|setz|stell|nimm|entzieh|entfern|änder)\S*\b.*\brollen?\b(?!\s+(?:\p{L}+\s+)?das\s+(?:schreib)?recht)|\b(?:ist|is|wird)\s+(?:jetzt|jetz|ab\s+(?:jetzt|sofort|heute)|nun)\s+(?:der\s+|die\s+|unser\s+|unsere\s+)?(?:neue[rn]?\s+)?\p{L}*(?:leit|manag|verwalt|disposition|buchhalt|administrator|geschäftsf|fuhrpark|material|statistik|qualität)\p{L}*/iu;
 export const KONTO_GESTEN = Object.freeze([
   g("konto_loeschen", "Konto löschen", new RegExp(`^(?:bitte\\s+)?lösch\\S*\\b.*\\b${ZUGANG}\\b`, "iu"), loeschLesen),
-  g("konto_passwort", "Neues Passwort", /\b(?:passwor[td]|kennwort)\b/iu, linkLesen, (s) => /\b(?:zurücksetz\S*|zurück|neues?|vergessen|reset\S*|schick\S*)\b|(?:^|\s)änder/iu.test(s)),
+  g("konto_passwort", "Neues Passwort", /\b(?:passwor[td]|kennwort)\b/iu, linkLesen, (s) => /\b(?:zurücksetz\S*|zurück|neues?|vergessen|reset\S*|schick\S*)\b|(?:^|\s)änder/iu.test(s) && !/(?:^|\s)(?:ich|mein\p{L}*)(?!\p{L})/iu.test(s)),
   g("konto_sperren", "Zugang sperren oder öffnen", new RegExp(`(?:^|\\s)(?:sperr|entsperr|deaktivier|aktivier|reaktivier|schalt|öffne|schließ|schliess|mach|stell)\\S*\\b.*\\b${ZUGANG}\\b|\\b${ZUGANG}\\b.*\\b(?:sperren|entsperren|deaktivieren|aktivieren|zu|dicht|freischalten|abschalten|zumachen)\\b`, "iu"), sperrLesen, (s) => !/\brechte?\b/iu.test(s)),
   g("konto_rolle", "Rolle ändern", ROLLE_SATZ, rolleLesen, (s, welt) => !/\b(?:schreib)?recht\b/iu.test(s) && genannte(s, maVon(welt)).length > 0),
 ]);

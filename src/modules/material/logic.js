@@ -36,7 +36,7 @@ export { MAT_STATUS };
 
 // Statuts où le matériel est « draußen » (pas rentré) → listes de retour.
 export const DRAUSSEN_STATUS = ["auf Baustelle", "bei Mitarbeiter"];
-export const RADAR_TAGE = 7;
+import { RADAR_TAGE } from "../../lib/warnFristen1225.js"; export { RADAR_TAGE };
 
 // ============================================================
 //  R11 · A12 (03.09.2026) — LE TEMPS DU MAGASIN EST CELUI DE BERLIN,
@@ -2928,7 +2928,7 @@ export function meinMaterial(inventar, bewegungen, maName) {
       menge = meins ? Math.round(meins.menge * 100) / 100 : 0;
       if (menge <= 0) continue;
     }
-    out.push({ artikelId, name: a ? a.name : artikelId, code: a ? matArtikelCode(a) : "",
+    out.push({ artikelId, name: (a ? a.name : artikelId !== "undefined" && artikelId) || "Artikel ohne Namen", code: a ? matArtikelCode(a) : "",
       kategorie: a ? a.kategorie : "sonstiges", baustelle, menge, einheit: a ? a.einheit : undefined,
       // n°290 : la date de CE qui est encore chez lui — pas celle d'une remise
       // qu'il a déjà rendue ou transférée ailleurs.

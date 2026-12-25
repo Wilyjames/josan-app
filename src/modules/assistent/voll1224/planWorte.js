@@ -21,7 +21,7 @@ export function glatt(satz) {
   let s = ` ${datumZahlen(txt(satz))} `; for (const [re, zu] of FEST) s = s.replace(re, zu);
   s = s.replace(/\bheut\b/giu, "heute").replace(/\bmorgn\b/giu, "morgen").replace(/\bstd\b\.?/giu, "Stunde").replace(/\b(bis|ab)\s+(?:zum\s+)?mittag\b(?!\s+und)/giu, "$1 12 Uhr").replace(/\bnich\b/giu, "nicht").replace(/\bne\b/gu, "eine").replace(/\bnen\b/gu, "einen").replace(/\b(?:sonnabend)(?=\p{L}*)/giu, "Samstag")
     .replace(new RegExp(`\\b(${LANG.join("|")})(nacht|abend|morgen|früh|mittag|vormittag|nachmittag)s?\\b`, "giu"), "$1 $2").replace(new RegExp(`\\b(${LANG.join("|")})s\\b`, "giu"), "$1")
-    .replace(/\bheute\s+(?:in\s+der\s+)?nacht\b/giu, "heute nacht").replace(/\bübers?\s+wochenende\b|\bam\s+wochenende\b/giu, "Samstag und Sonntag");
+    .replace(/\bheute\s+(?:in\s+der\s+)?nacht\b/giu, "heute nacht").replace(/(?:\b|\B(?=[äöüÄÖÜ]))übers?\s+wochenende\b|\bam\s+wochenende\b/giu, "Samstag und Sonntag");
   const lang = (x) => { const w = LANG[KURZ[klein(x).replace(".", "")]]; return w[0].toUpperCase() + w.slice(1); };
   s = s.replace(new RegExp(`(^|[\\s,(])${K}\\s*(bis|-|–|und|,|\\+)\\s*${K}(?=[\\s,.!)]|$)`, "giu"), (_, v, a, m, b) => `${v}${lang(a)}${m === "-" || m === "–" ? " bis " : m === "," ? ", " : m === "+" ? " und " : ` ${m} `}${lang(b)}`)
     .replace(new RegExp(`\\b(am|ab|für|bis|von|den)\\s+${K}(?=[\\s,.!)]|$)`, "gu"), (_, v, a) => `${v} ${lang(a)}`).replace(new RegExp(`\\b(${LANG.join("|")})(\\s*(?:und|,|bis)\\s*)${K}(?=[\\s,.!)]|$)`, "giu"), (_, a, m, b) => `${a}${m}${lang(b)}`)

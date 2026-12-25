@@ -8,6 +8,7 @@
 //   ③ une erreur de lecture : 'kv' et rapprochement d'aujourd'hui.
 //  DONNÉES INVENTÉES.
 // ============================================================
+import { BETRIEBSWERT_KEYS } from "../../lib/betriebswerte1225.js";   // REGLER-100 (25.12) : les délais de l'entreprise, même lecture
 import { describe, it, expect, afterEach, vi } from "vitest";
 
 const faux = vi.hoisted(() => ({ zeilen: [], fehler: null, anfragen: [] }));
@@ -42,7 +43,7 @@ describe("R3.3 P2 · read_from et kv_spiegel en une lecture", () => {
     faux.zeilen = [{ key: "read_from", value: { lohn: "tables", verwaltung: "tables", planung: "kv" } },
       { key: "kv_spiegel", value: { lohnsaetze: "an", stammdaten: "an" } }];
     const { flag } = await frisch();
-    expect(faux.anfragen).toEqual([{ t: "app_config", cols: "key,value", spalte: "key", werte: ["read_from", "kv_spiegel", "kollision_spur", "schreib_quittung"] }]);   // 29.10 : + Schalter der Kollisions-Spur, toujours UNE requête ; 30.10 K3-GPT-S03 : + Schalter der Schreib-Quittung
+    expect(faux.anfragen).toEqual([{ t: "app_config", cols: "key,value", spalte: "key", werte: ["read_from", "kv_spiegel", "kollision_spur", "schreib_quittung", ...BETRIEBSWERT_KEYS] }]);   // 29.10 : + Schalter der Kollisions-Spur, toujours UNE requête ; 30.10 K3-GPT-S03 : + Schalter der Schreib-Quittung
     expect([flag.backendFuer("lohn"), flag.backendFuer("verwaltung"), flag.backendFuer("planung")]).toEqual(["tables", "tables", "kv"]);
     expect(faux.anfragen, "le cache sert la suite").toHaveLength(1);
   });

@@ -106,7 +106,7 @@ export const teil = {
       const satz = SZ(r.satz), extra = a ? [a.deckel, a.wirksam ?? -1, a.amMaximum ? 1 : 0, LAEUFT(a.laeuft), DOML.indexOf(x.dom), (a.schritte || []).length, a.ereignis ? 1 : 0, QUELLE.indexOf(a.quelle)] : 0
       if (v) fehlt.push([r.id, name, ...v])
       return [r.id, r.art, GRUPPEN.findIndex((y) => y[0] === r.gruppe), name, satz, r.form, ['personen', 'profile'].includes(r.form) && Array.isArray(h.wert) ? h.wert.length : h.wert ?? null, (h.nichtGelesen && verborgen.has(h.nichtGelesen) ? NICHT_SICHTBAR : h.text) || '', hkNr(h), datum(h.seit), EIN(g.einheitText || ''), g.min ?? null, g.max ?? null, g.schritt ?? null,
-        g.optionen && g.optionen.length ? OPT(JSON.stringify(g.optionen.slice(0, 24).map((o) => [o.wert ?? null, o.text ?? null, ...(o.gesperrt ? [1] : [])]))) : -1, r.darf.ja ? 1 : 0, SZ(r.darf.warum || ''), ZUSTAND.indexOf(z), hausVon(r.orte, ablaeufe), e ? [e.wert, e.text, e.warum] : 0, extra, SZ((r.zurueck || {}).text || '')]
+        g.optionen && g.optionen.length ? OPT(JSON.stringify(g.optionen.slice(0, 24).map((o) => [o.wert ?? null, o.text ?? null, ...(o.gesperrt ? [1] : [])]))) : -1, r.darf.ja ? 1 : 0, SZ(r.darf.warum || ''), ZUSTAND.indexOf(z), r.haus || hausVon(r.orte, ablaeufe), e ? [e.wert, e.text, e.warum] : 0, extra, SZ((r.zurueck || {}).text || '')]
     })
     // chaque tâche du catalogue : qui la reçoit, et combien le Zwilling en fait seul
     const kat = (await K.inScheiben((K.RQ.katalog && K.RQ.katalog.zeilen) || [], (z) => {

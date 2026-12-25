@@ -9,11 +9,13 @@ import { describe, it, expect } from "vitest";
 import { stufeFuer, netzZuStufe, netzDeckel, NETZ_ZU_STUFE, VERNETZUNG_SCHALTER, grundText } from "../stufe.js";
 import { ABLAUF_DOMAENE } from "../domaenen.gen.js";
 import { FAELLE, quellenVon } from "./_faelle-v1.js";
-const V2_LESER = ["src/modules/assistent/voll1224/rest1225.js" /* S2, Zug 45 : nur, wer angemeldet ist (ich.js) */, "src/modules/assistent/voll1224/lnPruefen.js" /* Zug 43 : nur, wer angemeldet ist (ich.js) */, "src/modules/assistent/voll1224/zwillingNacht.js" /* JUMEAU-2 : Einspruch, nur auf den Druck « Stoppen » */, "src/modules/zwillingNeu/steuerung/lesen.js", "src/modules/zwillingNeu/steuerung/modell.js" /* JUMEAU-2 : liest die ganze Liste und die Namen der Gesten */, "src/modules/assistent/wissen/fragen-quellen/zwilling.js", "src/lib/autopilot/autopilot.js", "src/lib/zwilling/katalog.js", "src/modules/tagesbericht/netzSteuerung.js",
+const V2_LESER = ["src/lib/storage.js", "src/lib/torwache.js", "src/supabase.js", "src/modules/fuhrpark/repository.js", "src/modules/projekte/repository.js", "src/modules/projekte/nachtragTerrainRepository.js" /* K7 25.12 : pontHoerer.js seul, la file des gestes faits avant le pont */,
+  "src/modules/assistent/voll1224/rest1225.js" /* S2, Zug 45 : nur, wer angemeldet ist (ich.js) */, "src/modules/assistent/voll1224/lnPruefen.js" /* Zug 43 : nur, wer angemeldet ist (ich.js) */, "src/modules/assistent/voll1224/zwillingNacht.js" /* JUMEAU-2 : Einspruch, nur auf den Druck « Stoppen » */, "src/modules/zwillingNeu/steuerung/lesen.js", "src/modules/zwillingNeu/steuerung/modell.js" /* JUMEAU-2 : liest die ganze Liste und die Namen der Gesten */, "src/modules/assistent/wissen/fragen-quellen/zwilling.js", "src/lib/autopilot/autopilot.js", "src/lib/zwilling/katalog.js", "src/modules/tagesbericht/netzSteuerung.js",
   "src/modules/zwillingRegler/etape7/ReglerSeite.jsx", "src/modules/zwillingRegler/selbst/selbst.js",
   "src/data/backendFlag.js", "src/modules/zwillingRegler/vernetzung/SchutzRegler.jsx",
   "src/modules/zwillingRegler/vernetzung/KettenRegler.jsx",   // + V4 : l'écran des chaînes
   "src/modules/zwillingRegler/leitstand/einstellungSofort1225.js" /* 25.12 : relit niveaux et plafonds quand un réglage change ailleurs */, "src/modules/zwillingRegler/premium/MeinZwillingD1.jsx", "src/modules/zwillingRegler/vernetzung/ZwillingAuftraege.jsx",
+  "src/modules/zwillingRegler/vernetzung/auftragKlartext.js",   // FONCTIONS-1 (25.12.) : la phrase d'une porte (`worauf`) se lit dans le registre des gestes
   "src/modules/datencenter/registerNachfuehrung.js",
   // + PUPITRE 1217 (fenêtre P) : le Steuerpult lit le niveau (stufe.js), les ordres (ausfuehren.js), les chaînes (ketten.gen.js), relit après réglage (leser.js)
   "src/modules/planspiel1215/lesen/pupitre.js", "src/modules/planspiel1215/host/pupitre/pupitreDaten.js", "src/modules/planspiel1215/host/pupitre/motor.js", "src/modules/zwillingRegler/vernetzung/pultPorten.js", "src/modules/planspiel1215/host/pupitre/probe.js", "src/modules/planspiel1215/host/innenMotor.jsx",   // + lot 53 (C, c-probe-fix 4aa7b552bd) : la Probe du pupitre lit les chaînes (ketten.gen.js) pour annoncer la Stufe wirksam, lecture seule · + innenMotor.jsx:24 : l'intérieur « zentrale » charge le lecteur de la Vernetzung (leser.js) à l'ouverture, lecture seule
@@ -44,6 +46,8 @@ const V2_LESER = ["src/modules/assistent/voll1224/rest1225.js" /* S2, Zug 45 : n
   // + 23.12 (h96, le direct) : la page lit les niveaux réglés par la porte de lecture (leserRpc.js) et trois tables générées ; ged.js ne fait que nommer un fichier ; aucun
   //   ordre, aucun exécuteur — gardé ci-dessous
   "src/modules/planspielFassung/direkt/bauer/ged.js", "src/modules/planspielFassung/direkt/teile/ablaufBild.js",
+  // + 25.12 (Zug 49) : avant une relecture, la ville oublie les niveaux gardés et les relit ; lecture seule, gardée ci-dessous
+  "src/modules/planspielFassung/direkt/vergessen.js",
   // + 23.12 (C2-ANTWORTEN, clé planspiel:fassung_antwort_1223 AUS : non chargé) : l'oreille des réponses agit par l'exécuteur UNIQUE (jaSagen,
   //   neinSagen, rueckgaengigMachen), après le Ja d'une personne dans la feuille ; vertrag.js ne prend que le texte d'une limite — gardé ci-dessous
   "src/modules/planspielFassung/antwort/AntwortEmpfang.jsx", "src/modules/planspielFassung/antwort/vertrag.js",
@@ -51,7 +55,7 @@ const V2_LESER = ["src/modules/assistent/voll1224/rest1225.js" /* S2, Zug 45 : n
   //   UNIQUE (ausfuehren.js, gesten.js, lauf.js) ; beginn.js lit deux tables générées, sans exécuteur
   "src/modules/verwaltung/anforderungSammeln.js" /* JUMEAU-2 24.12. : fasst die Dokument-Bitten eines Laufs je Person in eine Glocke zusammen ; die Aufträge selbst laufen wie bisher */,
   "src/modules/zwillingNacht/ersatzTun.js" /* SMART-3 24.12. : der Ausführer des Schritts « Ersatz über die Ersatzkette einplanen » (nur im Kommentar genannt) */, "src/modules/zwillingNacht/sofortStufe.js" /* SMART-3 24.12. : liest die Stufe und stellt den Auftrag durch stufeHandeln, die gemeinsame Tür */,
-  "src/modules/zwillingNeu/ablaeufe/lohnAuftraege.js" /* Z4 : die vorbereiteten Lohn-Aufträge im Lohn-Monat */, "src/modules/zwillingNeu/ablaeufe/lohnStufen.js" /* Z4 : liest, ob die fünf Lohn-Abläufe eingestellt sind */, "src/modules/zwillingNeu/mein/auftraege.js", "src/modules/zwillingNeu/mein/Auftraege.jsx" /* 39af34a8bea (24.12) : le nom de la case d'un ordre (pflege1223.js#zusatzGeste, une table) ; aucun exécuteur */, "src/modules/zwillingNeu/mein/Angekuendigt1225.jsx" /* 25.12 : « Einspruch » und Name des angekündigten Schritts */, "src/modules/zwillingNeu/mein/MeinZwillingTor.jsx", "src/modules/zwillingNeu/steuerung/Host.jsx", "src/modules/zwillingNeu/steuerung/beginn.js",
+  "src/modules/autopilotPlanung/tauschAuto.js" /* 25.12. : Planung nie allein */, "src/modules/zwillingNeu/ablaeufe/lohnAuftraege.js" /* Z4 : die vorbereiteten Lohn-Aufträge im Lohn-Monat */, "src/modules/zwillingNeu/ablaeufe/lohnStufen.js" /* Z4 : liest, ob die fünf Lohn-Abläufe eingestellt sind */, "src/modules/zwillingNeu/mein/auftraege.js", "src/modules/zwillingNeu/mein/Auftraege.jsx" /* 39af34a8bea (24.12) : le nom de la case d'un ordre (pflege1223.js#zusatzGeste, une table) ; aucun exécuteur */, "src/modules/zwillingNeu/mein/Angekuendigt1225.jsx" /* 25.12 : « Einspruch » und Name des angekündigten Schritts */, "src/modules/zwillingNeu/mein/MeinZwillingTor.jsx", "src/modules/zwillingNeu/steuerung/Host.jsx", "src/modules/zwillingNeu/steuerung/beginn.js",
   "src/modules/planspiel1215/lesen/zentrale.js"].sort();   // + V6.verw.2 : l'inscription lit le niveau réglé (lauf.js, import dynamique sous la clé)   // + V5 : la carte des ordres   // + V3 : la carte des clés, l'écran des plafonds
 
 describe("VERNETZUNG V1 · stufeFuer : un ordre, une réponse", () => {
@@ -133,11 +137,12 @@ describe("VERNETZUNG V1 · fichier pur et clé AUS", () => {
   it("le direct (planspielFassung) ne prend de la Vernetzung que la lecture et des tables : ni oui, ni non, ni ordre", () => {
     const D = "src/modules/planspielFassung/direkt/", liest = (f) => fs.readFileSync(path.join(RACINE, D + f), "utf8");
     const aus = (t) => [...new Set([...t.matchAll(/lib\/vernetzung\/([\w./]+)/g)].map((m) => m[1]))].sort();
-    const ged = liest("bauer/ged.js"), bild = liest("teile/ablaufBild.js");
+    const ged = liest("bauer/ged.js"), bild = liest("teile/ablaufBild.js"), weg = liest("vergessen.js");
     expect(aus(ged)).toEqual(["jaVeraltet1220.js"]);
+    expect(aus(weg)).toEqual(["leser.js", "leserRpc.js"]);
     expect(aus(bild)).toEqual(["autoMax.gen.json", "ereignisse.gen.js", "leserRpc.js", "luecken.gen.js"]);
     expect([...bild.matchAll(/leserAufruf\('(\w+)'/g)].map((m) => m[1])).toEqual(["zwilling_ablauf_stufen_lesen"]);
-    for (const t of [ged, bild]) expect(t).not.toMatch(/stufeHandeln|auftragAusfuehren|neinSagen|AUFTRAG_PORTEN|\.(insert|update|upsert|delete)\(/);
+    for (const t of [ged, bild, weg]) expect(t).not.toMatch(/stufeHandeln|auftragAusfuehren|neinSagen|AUFTRAG_PORTEN|\.(insert|update|upsert|delete)\(/);
   });
   it("l'oreille des réponses : l'exécuteur commun seulement, par des portes données, aucune écriture à elle", () => {
     const A = "src/modules/planspielFassung/antwort/", liest = (f) => fs.readFileSync(path.join(RACINE, A + f), "utf8");

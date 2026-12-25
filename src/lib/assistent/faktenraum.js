@@ -1229,6 +1229,8 @@ export const ansichtFuerFrage = (id) => {
  */
 /** Die Namen der Häuser, sobald sie gelesen sind : « die Pension » meint das eine Haus dieser Art (A5, 24.12.2026). */
 function hausNamen(welt) { const e = welt && welt.fragen && welt.fragen.unterkunft, l = (e && e.wert && e.wert.liste) || (welt && welt.wissen && welt.wissen.r_unterkuenfte); return Array.isArray(l) ? l.filter((u) => u && !u.deletedAt && !u.archiviert).map((u) => txt(u.name)).filter(Boolean) : []; }
+/** Die Titel der Projekte, sobald sie gelesen sind (nur wer sie öffnen darf, hat sie). */
+function projektNamen(welt) { const e = welt && welt.fragen && welt.fragen.projekteListe, l = e && e.wert && e.wert.projekte; return Array.isArray(l) ? l.filter((p) => p && !p.deletedAt).map((p) => txt(p.titel)).filter(Boolean) : []; }
 export function woerterDerWelt(welt) {
   const sd = welt && welt.data ? welt.data.stammdaten : null;
   const weeks = wochenVon(welt) || [];
@@ -1245,6 +1247,7 @@ export function woerterDerWelt(welt) {
       ? sd.mitarbeiter.map((m) => txt(m && m.name)).filter(Boolean) : [],
     funktionen: FUNKTIONS_KATALOG.map((f) => txt(f.kuerzel)).filter(Boolean),
     haeuser: hausNamen(welt),
+    projekte: projektNamen(welt),
   };
 }
 

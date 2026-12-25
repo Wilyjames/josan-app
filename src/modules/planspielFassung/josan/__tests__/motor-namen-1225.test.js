@@ -12,7 +12,7 @@ beforeEach(() => schalterKarteSetzen(AN)); afterEach(() => schalterLeserSetzen(n
 
 describe("la phrase", () => {
   it("chaque nom s'ouvre ; celui d'avant aussi, et il s'explique", () => {
-    expect(MOTOREN.map((m) => m.name)).toEqual(["Woche", "Machbarkeit", "Wirkung", "Empfehlung", "Absicherung", "Fristen", "Mehrkosten", "Erfahrung", "Autopilot"]);
+    expect(MOTOREN.map((m) => m.name)).toEqual(["Ziel", "Machbarkeit", "Wirkung", "Empfehlung", "Absicherung", "Fristen", "Mehrkosten", "Erfahrung", "Autopilot"]);
     for (const m of MOTOREN) for (const s of [`öffne ${m.name}`, `Öffne ${m.der.toLowerCase()} ${m.name}`, `Zeig mir die Ansicht ${m.name}`, `Zeig ${m.name} im Zwilling`]) expect(motorFrage(s), s).toEqual({ nr: m.nr, art: "auf" });
     for (const [nr, alt] of ["Wochenziel", "Machbarkeit", "Auswirkungen", "Planempfehlung", "Ausfallsicherheit", "Fristenvorschau", "Mehrkosten", "Erfahrungswerte", "Autopilot-Freigaben"].entries()) {
       for (const s of [`Öffne ${alt}`, `Kannst du mir die ${alt} öffnen?`, `Zeig mir die ${alt} im Zwilling`]) expect(motorFrage(s), s).toEqual({ nr, art: "auf" });
@@ -21,10 +21,10 @@ describe("la phrase", () => {
   });
   it("les anciens noms : ceux de tous les jours seulement quand le Zwilling est nommé", () => {
     for (const [s, nr] of [["Öffne die Ansicht Ziel", 0], ["Öffne Machbar im Zwilling", 1], ["Öffne den Motor Folgen", 2], ["Zeig mir den besten Plan im Zwilling", 3], ["Öffne Belastung in der Stadt", 4], ["Öffne die Ansicht Was kommt", 5], ["Öffne Kosten im Zwilling", 6], ["Öffne Gelernt im Zwilling", 7], ["Öffne den Autopiloten", 8]]) expect(motorFrage(s), s).toMatchObject({ nr, art: "auf" });
-    for (const s of ["Öffne die Kosten", "Zeig mir den besten Plan", "Was kommt?", "Was ist das Ziel?", "Was sind die Folgen?", "Öffne das Ziel", "Was brennt?"]) expect(motorFrage(s), s).toBeNull();
+    for (const s of ["Öffne die Kosten", "Zeig mir den besten Plan", "Was kommt?", "Was ist das Ziel?", "Was sind die Folgen?", "Zeig mir das Ziel", "Was sagt das Ziel?", "Was brennt?"]) expect(motorFrage(s), s).toBeNull();
   });
   it("les mots courts de la barre (25.12.) : avec « öffne », « zeig », « Ansicht » ou « im Zwilling » ; sinon un mot de tous les jours", () => {
-    for (const [w, nr] of [["Woche", 0], ["Prüfung", 1], ["Machbarkeit", 1], ["Wirkung", 2], ["Bestplan", 3], ["Empfehlung", 3], ["Absicherung", 4], ["Reserve", 4], ["Fristen", 5], ["Mehrkosten", 6], ["Erfahrung", 7], ["Autopilot", 8]]) for (const s of [`Öffne ${w}`, `Öffne die Ansicht ${w}`, `Zeig mir ${w} im Zwilling`]) expect(motorFrage(s), s).toEqual({ nr, art: "auf" });
+    for (const [w, nr] of [["Ziel", 0], ["Woche", 0], ["Prüfung", 1], ["Machbarkeit", 1], ["Wirkung", 2], ["Bestplan", 3], ["Empfehlung", 3], ["Absicherung", 4], ["Reserve", 4], ["Fristen", 5], ["Mehrkosten", 6], ["Erfahrung", 7], ["Autopilot", 8]]) for (const s of [`Öffne ${w}`, `Öffne die Ansicht ${w}`, `Zeig mir ${w} im Zwilling`]) expect(motorFrage(s), s).toEqual({ nr, art: "auf" });
     expect(motorFrage("Zeig mir die Fristen")).toEqual({ nr: 5, art: "auf" });
     for (const s of ["Zeig mir die Woche", "Welche Fristen laufen?", "Wann ist die Prüfung?", "Reserve", "Wer hat Erfahrung?", "Was ist die Woche?", "Empfehlung", "Fristen", "Zeig mir die Woche 52", "Öffne die Prüfung von Bus 5"]) expect(motorFrage(s), s).toBeNull();
   });

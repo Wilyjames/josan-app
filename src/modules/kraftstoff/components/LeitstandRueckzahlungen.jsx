@@ -4,7 +4,7 @@
 //  doit être REMBOURSÉ. Détection automatique depuis le plan + cycle
 //  anfordern (notif kritisch au MA) → zurückgezahlt / aufgerechnet.
 // ============================================================
-import KopfWocheZeile from "./KopfWocheZeile.jsx"; import FolgenTor from "../../zwillingFolgen/FolgenTor.jsx"; import { folgeFuer } from "../../zwillingFolgen/folge.js";   // A4 25.12 : die Folge vor jeder Geste
+import FolgenTor from "../../zwillingFolgen/FolgenTor.jsx"; import { folgeFuer } from "../../zwillingFolgen/folge.js";   // A4 25.12 : die Folge vor jeder Geste
 import { useMemo, useState } from "react"; import { kfWort } from "../kfWort.js"; import { leerSatz, nichtAllesGeladen, QUELLE } from "../../../lib/planUngelesen.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { queryClient } from "../../../data/queryClient.js"; import { DURCH_KEY, DURCH_QK } from "../../durchfuehrung/logic.js"; import { leseFehlerFuer } from "../../../lib/leseFehler.js"; import { keinFalschesGruenAn } from "../../../lib/keinFalschesGruen1219.js"; import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
@@ -14,7 +14,7 @@ import { dateLabel, monthLabel } from "../../../lib/dates.js";
 // de `belegdifferenzFaelle` : une seconde ligne de dette retiendrait deux
 // fois le même argent sur le salaire).
 import { belegdifferenzFaelle, darfFehlendesGeldBuchen, anfrageZeitpunkt } from "../logic.js"; import { faelleHeute } from "../teilRueckforderung1224.js";
-import { darfSchreiben } from "../../../lib/roles.js";
+import { darfSchreiben } from "../../../lib/roles.js"; import KopfWocheZeile from "./KopfWocheZeile.jsx";
 // 04.09.2026 — RÈGLE (1) DE PROPRIETAIRE : la dette qui part en « fehlendes Geld »
 // finit en coupure de salaire, et partait au premier clic (audit A1-6).
 import { frage } from "../../../lib/frage.js";

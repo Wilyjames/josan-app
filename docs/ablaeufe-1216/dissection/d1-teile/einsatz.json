@@ -1560,7 +1560,7 @@
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/projekte/repository.js:733",
+     "ou": "src/modules/projekte/repository.js:735",
      "quoi": "nachtrag_eingereicht à la GF",
      "devrait": false
     }
@@ -1596,7 +1596,7 @@
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/projekte/repository.js:737",
+     "ou": "src/modules/projekte/repository.js:739",
      "quoi": "nachtrag_entschieden au Projektmanager (motif obligatoire si abgelehnt/storniert, befehle.metier.js:244)",
      "devrait": false
     }
@@ -1643,7 +1643,7 @@
      "cible": "statistikRepository.zuordnungSetzen"
     }
    ],
-   "ecran": "Statistik › Kosten-Zuordnung (src/modules/statistik/components/StatistikBereich.jsx:455 et :499 « Vorschlag annehmen »)",
+   "ecran": "Statistik › Kosten-Zuordnung (src/modules/statistik/components/StatistikBereich.jsx:446 et :499 « Vorschlag annehmen »)",
    "bouton": null,
    "declencheur": "clic",
    "profil": "statistiker",

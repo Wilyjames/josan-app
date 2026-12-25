@@ -16,7 +16,7 @@ import { zielFuerId } from "../../../smart/katalogZiel1214.js";
 import { SMART_KATALOG } from "../../../smart/katalog.js";
 import { FRAGEN_NEU } from "../../../smart/katalogNeu1223.js";
 import { erkennen, istAuftrag, waereWenn, naechste, nameFinden, teile, flach, FIRMA } from "./erkennen.js";
-import { panne } from "../../selbstLesen1224.js"; import { LESER } from "./leser/index.js"; import { auftragAmEnde, rechtSetzen, themaWaehlen, themenNah, lose, sicher } from "../../themaWahl1224.js"; import { themaSatz } from "../../themenSatz1224.js"; import { freiFinden } from "./leser/frei.js";
+import { panne } from "../../selbstLesen1224.js"; import { LESER } from "./leser/index.js"; import { berichtZeit, vertretungZeit } from "./leser/leitwerk1225.js"; import { auftragAmEnde, rechtSetzen, themaWaehlen, themenNah, lose, sicher } from "../../themaWahl1224.js"; import { themaSatz } from "../../themenSatz1224.js"; import { freiFinden } from "./leser/frei.js";
 import { schreibRollen } from "../../../roles.js"; import { chipFuellen } from "../../chipSatz1225.js"; import { statFrage, statFolge, statSchluessel, brauchtGeld, brauchtStunden } from "./statFrage1224.js"; import { txt, liste, zeitpunkt, sehenKann, zeitraum, plusTage, datum } from "./werkzeug.js";
 import { bueroZiel } from "../../bueroVerstehen1224.js"; import { nachfrageFuer } from "./nachfrage1224.js"; import { geldSchluessel, geldUmleiten } from "./geldZeit1224.js"; import { betriebFrage, betriebFolge, betriebSchluessel, betriebStark, BETRIEB_STATT } from "./betriebFrage1225.js"; import { betriebRechte } from "../../../../modules/statistik/betriebLesen1225.js"; import { ausweg } from "./ausweg1224.js"; import { wasJetzt } from "./folgen.js"; import { loesungFuer } from "./loesung1224.js"; import { nurOffene } from "./leser/zahl1224.js"; export { folgeLesen, gemerkt } from "./faden1224.js";
 import { fremdeFrage, unbekannteFrage, nichtGefunden, LISTE_FEHLT, namenImSatz, aehnliche, mitName, namensForm } from "./personFrage.js";
@@ -43,6 +43,7 @@ export function quellenSchluessel(name, f) {
   if (name === "verlauf") return `${name}|${!z.genannt && f.verlaufSeit ? f.verlaufSeit : seit}`;
   if (name === "zahlDetail") return f.zahlOffen ? `${name}|offen` : name;   // FONCTIONS-1 24.12 : die offene Zahl hat der Schirm schon gerechnet
   if (name === "lohnGeld" || name === "lohnAzk") return `${name}|${lohnGeldMonate(f).mk}`;
+  if (name === "tagesberichte" || name === "vertretungsplan") { const t = name === "vertretungsplan" ? vertretungZeit(f) : berichtZeit(f); return `${name}|${t.von}|${t.bis}`; }
   if (name === "betriebZahlen") return `${name}|${betriebSchluessel(f)}`;
   if (name === "statistikZahlen") return `${name}|${statSchluessel(f)}`;
   if (name === "lohnJahr") return `${name}|${txt(f.person)}|${(/\b(20\d\d)\b/.exec(f.text || "") || [])[1] || z.heute.slice(0, 4)}`;
@@ -97,7 +98,7 @@ const krankAuftrag = (t) => readFromKarte()["josan.antrag_arten"] === "ein" && !
 
 const FUERWORT = /\b(?:hat|ist|verdient|bekommt|arbeitet|wohnt|schläft|fährt|kommt|war|braucht|von|mit) (?:er|sie|ihm|ihr)(?=\s|[?!.,]|$)|\b[Mm]ein(?:e|en|em)? [Kk]olleg/;   // « Sie » avec majuscule n'est personne d'ici
 /** Pas de lecture, pas de chiffre : seulement la phrase qui dit de qui Josan ne parle pas. */
-const WENIG = /\b(?:am|die|den|das|der) (?:wenigsten?|niedrigsten?|geringsten?|kleinsten?|gunstigsten?|billigsten?|seltensten?)\b/;
+const WENIG = /\b(?:kaum|sehr wenig|wenig) (?:gearbeitet|geschafft)\b|\b(?:am|die|den|das|der) (?:wenigsten?|niedrigsten?|geringsten?|kleinsten?|gunstigsten?|billigsten?|seltensten?)\b/;
 const VIEL = /\b(?:am|die|den|das|der) (?:meisten?|hochsten?|grossten?|teuersten?|haufigsten?|besten?)\b/;
 /** Qui sait ranger dans l'autre sens, ou par date ; les autres le disent, au lieu de rendre l'inverse de ce qui est demandé. */
 const KANN_ZEIT = { zuletzt: new Set(["lohn-f23", "lohn-f24", "lohn-f26", "wi-f34", "sys-f4", "lohn-f10", "qm-f14", "qm-f13", "koo-f7", "mat-f12", "fz-f11", "fz-f10", "ln-f8", "fuel-f6", "plan-f11", "pers-f15", "unt-f6", "unt-f18", "unt-f19", "kom-f1", "kom-f2", "kom-f3"]), zuerst: new Set(["fg-f10", "wi-f34", "qm-f14", "koo-f7", "fuel-f6", "plan-f11", "pers-f15", "pers-f1", "fz-f3", "fz-f4", "unt-f7", "unt-f9", "koo-f1", "koo-f3"]) };
@@ -151,7 +152,7 @@ export function fragenStellen(text, kontext = null, welt0 = null, { vorher = nul
   const hausName = !ma && statt && !(Lx && Lx.nenntSelbst) ? unbekannteFrage(text, woerter, f && MIT_PERSON.has(f.id) ? f.person : null, !!(f && (f.person || (f.offen && f.offen.feld === "person")))) : ""; if (hausName && HAUSWORT.test(hausName)) { const h = hausAntwort(hausName, liste(woerter.haeuser).filter(Boolean), roh); return personAntwort(h.kopf, h.zeilen); }
   if (statt && !(Lx && Lx.eigenePerson)) return personAntwort(statt, ma ? [] : vorschlagNamen(unbekannteFrage(text, woerter, f && MIT_PERSON.has(f.id) ? f.person : null, !!(f && (f.person || (f.offen && f.offen.feld === "person")))), woerter.personen, roh));
   if (!ma && !f && woerter.kunden.length && /^(?:wie|welche[rsnm]?|wer|was|wann|wo|gibt|haben|hat|ist|sind|zeig|zeige)\b/i.test(txt(text))) { const firma = (FIRMA.exec(text) || [])[1]; if (firma && !woerter.kunden.some((k) => flach(k).includes(flach(firma)))) return personAntwort(`„${firma}“ finde ich nicht. Schreib den Namen bitte so, wie er in der App steht.`); }   // S1 24.12 : eine Firma, die niemand kennt
-  if (f) { const r = flach(roh); f.wenig = WENIG.test(r); f.viel = VIEL.test(r); f.zuletzt = /\bzuletzt\b|\bals letzte/.test(r); f.zuerst = /\bzuerst\b|\bals erste/.test(r); f.roh = roh; f.personen = woerter.personen; }
+  if (f) { const r = flach(roh); f.wenig = WENIG.test(r); f.viel = VIEL.test(r); f.zuletzt = /\bzuletzt\b|\bals letzte/.test(r); f.zuerst = /\bzuerst\b|\bals erste|\bam l(?:a|ae|ä)ngsten (?:bei uns|dabei|hier|im betrieb|in der firma)|\bdienst(?:a|ae|ä)ltest/.test(r); f.roh = roh; f.personen = woerter.personen; }
   if (!ma && f && !f.person && !f.offen && !(Lx && Lx.ohnePerson) && EIGENES.test(flach(roh)) && MIT_PERSON.has(f.id === "pers-f6" ? "pers-f33" : f.id)) {   // S1 25.12 : « mein Urlaub » aus dem Büro meint den, der fragt, nie die Liste aller
     const ich = txt(kontext && kontext.person && kontext.person.name), n = ich && woerter.personen.find((p) => flach(p) === flach(ich)); if (n) { f.person = n; f.unbekannt = null; if (f.id === "pers-f6") f.id = "pers-f33"; } else if (ich && woerter.personen.length) return personAntwort("Zu deinem Konto finde ich keine Personalakte. Deshalb kann ich dir deine eigenen Daten nicht zeigen. Frag die Verwaltung.");
   }

@@ -656,7 +656,7 @@
    "titel_de": "Einplanung über Wily",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « Ja, ausführen » — AssistentFrage (vue assistent) src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:109",
+    "was": "clic · « Ja, ausführen » — AssistentFrage (vue assistent) src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:116",
     "beleg": "src/legacy/App.jsx:5989",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -3633,7 +3633,7 @@
    ],
    "endSignal": {
     "was": "cloche nachtrag_eingereicht à la GF",
-    "beleg": "src/modules/projekte/repository.js:733",
+    "beleg": "src/modules/projekte/repository.js:735",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -3669,7 +3669,7 @@
    ],
    "endSignal": {
     "was": "cloche nachtrag_entschieden au Projektmanager (motif obligatoire si abgelehnt/storniert, befehle.metier.js:244)",
-    "beleg": "src/modules/projekte/repository.js:737",
+    "beleg": "src/modules/projekte/repository.js:739",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -8148,7 +8148,7 @@
    ],
    "endSignal": {
     "was": "Nachtrag abgerechnet + cloche",
-    "beleg": "src/modules/projekte/repository.js:748"
+    "beleg": "src/modules/projekte/repository.js:750"
    },
    "weiter": [],
    "suite_hors": [],
@@ -11536,7 +11536,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "phrase tapée ou dictée dans le champ Wily, lue comme ordre (auftragAusSatz)",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:534"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:537"
    },
    "schritte": [
     {
@@ -11575,7 +11575,7 @@
     "Aucun départ sans phrase humaine (voir erkennung)"
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/assistent/wissen/vollHandeln.js:143 (autonomieAnwenden : niveau de la ligne vs STUFE_NOETIG l.64)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:139 (zwilling_autonomie_…",
+    "regler": "{\"wo\":[\"src/lib/assistent/wissen/vollHandeln.js:144 (autonomieAnwenden : niveau de la ligne vs STUFE_NOETIG l.64)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:139 (zwilling_autonomie_…",
     "kette": "propre (ligne du catalogue de chaque Auftrag, pas le domaine autopilot « plan » : autopilotDarf n'est lu nulle part dans le module) ; la suite (Wochenplan, cloche) démarre par l'écriture de la porte,…"
    },
    "paie": false,
@@ -11703,7 +11703,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "réponse affichée sous une question",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:990"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:996"
    },
    "schritte": [
     {
@@ -11742,7 +11742,7 @@
    "ereignis": {
     "art": "signal",
     "was": "refus de droit dans une réponse de Wily",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:745"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:751"
    },
    "schritte": [
     {
@@ -11800,7 +11800,7 @@
     "Aucune suite automatique : l'Entwurf attend dans le Regler sans cloche — brancher une cloche à la Chefin à la création d'un Entwurf"
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/assistent/wissen/vollHandeln.js:143\",\"src/modules/assistent/vollHandelnTueren.js:72 (josan:voll_handeln_1213)\"],\"granularite\":\"ablauf\"}",
+    "regler": "{\"wo\":[\"src/lib/assistent/wissen/vollHandeln.js:144\",\"src/modules/assistent/vollHandelnTueren.js:72 (josan:voll_handeln_1213)\"],\"granularite\":\"ablauf\"}",
     "kette": "rien ne le démarre seul ; l'application dans le Regler a son propre Ja (vollHandelnTueren.js:98)"
    },
    "paie": false,
@@ -15301,7 +15301,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "question relayée depuis l'assistant ou le PlanungsPanel",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:766"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:772"
    },
    "schritte": [
     {
@@ -15978,7 +15978,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "le Buchungsstapel est refusé faute de Berater/Mandant/comptes, ou une catégorie n'a pas de compte",
-    "beleg": "src/modules/statistik/components/StatistikBereich.jsx:1235"
+    "beleg": "src/modules/statistik/components/StatistikBereich.jsx:1226"
    },
    "schritte": [
     {
@@ -16017,7 +16017,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "un coût hors des Abteilungen est saisi par le statistiker (écran statkosten)",
-    "beleg": "src/modules/statistik/components/StatistikBereich.jsx:1522"
+    "beleg": "src/modules/statistik/components/StatistikBereich.jsx:1513"
    },
    "schritte": [
     {
@@ -16264,7 +16264,7 @@
    "weitere_ereignisse": [
     {
      "art": "eingabe",
-     "was": "clic — Statistik › Kosten-Zuordnung (src/modules/statistik/components/StatistikBereich.jsx:455 et :499 « Vorschlag annehmen »)",
+     "was": "clic — Statistik › Kosten-Zuordnung (src/modules/statistik/components/StatistikBereich.jsx:446 et :499 « Vorschlag annehmen »)",
      "beleg": "src/lib/befehle.metier.js:273",
      "abgeleitet": "premier geste (déclencheur, écran)",
      "von": "D1.befehle.kosten"
@@ -16288,7 +16288,7 @@
    "ereignis": {
     "art": "signal",
     "was": "une facture sortante apparaît au registre (rechnreg) avec un Leistungszeitraum lu automatiquement (Vorschlag)",
-    "beleg": "src/modules/statistik/components/StatistikBereich.jsx:773"
+    "beleg": "src/modules/statistik/components/StatistikBereich.jsx:764"
    },
    "schritte": [
     {
@@ -16306,7 +16306,7 @@
     {
      "geste": "statistik.rechnungZeitraumSetzen",
      "profil": "statistiker",
-     "ecran": "RechnungZeitraumVorschlag src/modules/statistik/components/StatistikBereich.jsx:750",
+     "ecran": "RechnungZeitraumVorschlag src/modules/statistik/components/StatistikBereich.jsx:741",
      "beleg": null
     }
    ],
@@ -16388,7 +16388,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "le Statistiker constate des imputations fausses (modèle changé, Baustelle mal choisie) — écran Kosten-Zuordnung",
-    "beleg": "src/modules/statistik/components/StatistikBereich.jsx:645"
+    "beleg": "src/modules/statistik/components/StatistikBereich.jsx:636"
    },
    "schritte": [
     {
@@ -16522,7 +16522,7 @@
     "Le niveau n'est lu que par Wily, pas par le panneau AufgabePanel"
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/assistent/wissen/vollHandeln.js:92\",\"src/lib/assistent/wissen/vollHandeln.js:143\"],\"granularite\":\"ablauf\"}",
+    "regler": "{\"wo\":[\"src/lib/assistent/wissen/vollHandeln.js:92\",\"src/lib/assistent/wissen/vollHandeln.js:144\"],\"granularite\":\"ablauf\"}",
     "kette": "propre (ligne catalogue 9963932999) ; la suite chez le porteur n'hérite pas du niveau"
    },
    "paie": false,
@@ -16982,7 +16982,7 @@
     {
      "geste": "verwaltung.plansperreZelleSetzen",
      "profil": "verwaltung",
-     "ecran": "Plansperre je Funktion (src/modules/verwaltung/components/PlansperreJeFunktion.jsx:95)",
+     "ecran": "Plansperre je Funktion (src/modules/verwaltung/components/PlansperreJeFunktion.jsx:98)",
      "beleg": null
     },
     {
@@ -21884,19 +21884,19 @@
    "ereignis": {
     "art": "frist",
     "was": "Gemessene Fälle (Median 4 Wochen) einer Schwellenzeile (relance aufgabe_eskalation/nachtrag, vorwarnung nachweis)",
-    "beleg": "src/modules/zwillingRegler/stufe5/stand.js:76"
+    "beleg": "src/modules/zwillingRegler/stufe5/stand.js:77"
    },
    "schritte": [
     {
      "geste": "regler.stufe5Grenzen",
      "profil": "chefin",
      "ecran": "src/modules/zwillingRegler/stufe5/Stufe5Zeile.jsx:82",
-     "beleg": "src/modules/zwillingRegler/stufe5/stand.js:52"
+     "beleg": "src/modules/zwillingRegler/stufe5/stand.js:53"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier pas : RPC zwilling_stufe5_setzen / zwilling_stufe5_rueckgaengig + Client-Journal (aucun signal de fin)",
-    "beleg": "src/modules/zwillingRegler/stufe5/stand.js:52",
+    "beleg": "src/modules/zwillingRegler/stufe5/stand.js:53",
     "abgeleitet": "écriture du dernier pas"
    },
    "weiter": [],
@@ -23494,19 +23494,19 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Erstes Öffnen des Vorausblicks am Berliner Tag (Merker im Modul und localStorage).",
-    "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:46"
+    "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:38"
    },
    "schritte": [
     {
      "geste": "n3.prognoseIstMerken",
      "profil": "chefin",
      "ecran": "src/modules/zwillingRegler/q2rest/PrognoseIstKarte.jsx:90",
-     "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:54"
+     "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:45"
     }
    ],
    "endSignal": {
     "was": "Tabelle Prognose gegen Ist",
-    "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:63"
+    "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:65"
    },
    "weiter": [],
    "suite_hors": [],
@@ -23911,14 +23911,14 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Der Lohnmanager speichert eine AZK-Einstellung ab Monat, einen Modus je MA oder einen Auszahlungsschalter.",
-    "beleg": "src/modules/lohn/components/AzkEinstellungen.jsx:58"
+    "beleg": "src/modules/lohn/components/AzkEinstellungen.jsx:59"
    },
    "schritte": [
     {
      "geste": "lohn.azkEinstellungSetzen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/AzkEinstellungen.jsx:152",
-     "beleg": "src/modules/lohn/components/AzkEinstellungen.jsx:60"
+     "ecran": "src/modules/lohn/components/AzkEinstellungen.jsx:153",
+     "beleg": "src/modules/lohn/components/AzkEinstellungen.jsx:61"
     },
     {
      "geste": "lohn.azkModusSetzen",
@@ -23935,7 +23935,7 @@
    ],
    "endSignal": {
     "was": "Toast 'AZK-Einstellung gespeichert'",
-    "beleg": "src/modules/lohn/components/AzkEinstellungen.jsx:62"
+    "beleg": "src/modules/lohn/components/AzkEinstellungen.jsx:63"
    },
    "weiter": [],
    "suite_hors": [],
@@ -24100,19 +24100,19 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Klick auf 'DATEV (Buero)'.",
-    "beleg": "src/modules/lohn/components/BueroTab.jsx:519"
+    "beleg": "src/modules/lohn/components/BueroTab.jsx:521"
    },
    "schritte": [
     {
      "geste": "lohn.bueroDatevExportieren",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroTab.jsx:550",
-     "beleg": "src/modules/lohn/components/BueroTab.jsx:528"
+     "ecran": "src/modules/lohn/components/BueroTab.jsx:552",
+     "beleg": "src/modules/lohn/components/BueroTab.jsx:530"
     }
    ],
    "endSignal": {
     "was": "export_datev (Verlauf)",
-    "beleg": "src/modules/lohn/components/BueroTab.jsx:546"
+    "beleg": "src/modules/lohn/components/BueroTab.jsx:548"
    },
    "weiter": [],
    "suite_hors": [],
@@ -24135,14 +24135,14 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Der Lohnmanager speichert Konditionen in der Karte Buero-Konditionen oder im Formular Buero-Personal.",
-    "beleg": "src/modules/lohn/components/BueroTab.jsx:451"
+    "beleg": "src/modules/lohn/components/BueroTab.jsx:452"
    },
    "schritte": [
     {
      "geste": "lohn.bueroKonditionSetzen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroTab.jsx:589",
-     "beleg": "src/modules/lohn/buero.js:648"
+     "ecran": "src/modules/lohn/components/BueroTab.jsx:592",
+     "beleg": "src/modules/lohn/buero.js:646"
     },
     {
      "geste": "lohn.bueroKonditionenSetzen",
@@ -24153,13 +24153,13 @@
     {
      "geste": "lohn.bueroKonditionEntfernen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroTab.jsx:594",
-     "beleg": "src/modules/lohn/buero.js:686"
+     "ecran": "src/modules/lohn/components/BueroTab.jsx:597",
+     "beleg": "src/modules/lohn/buero.js:684"
     }
    ],
    "endSignal": {
     "was": "buero_kondition / buero_kondition_entfernt (Verlauf)",
-    "beleg": "src/modules/lohn/buero.js:697"
+    "beleg": "src/modules/lohn/buero.js:695"
    },
    "weiter": [],
    "suite_hors": [],
@@ -24182,25 +24182,25 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Der Lohnmanager schliesst den Buero-Monat (alle Zeilen geprueft).",
-    "beleg": "src/modules/lohn/components/BueroTab.jsx:925"
+    "beleg": "src/modules/lohn/components/BueroTab.jsx:929"
    },
    "schritte": [
     {
      "geste": "lohn.bueroMonatSchliessen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroTab.jsx:925",
-     "beleg": "src/modules/lohn/buero.js:710"
+     "ecran": "src/modules/lohn/components/BueroTab.jsx:929",
+     "beleg": "src/modules/lohn/buero.js:708"
     },
     {
      "geste": "lohn.bueroMonatOeffnen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroTab.jsx:897",
-     "beleg": "src/modules/lohn/buero.js:836"
+     "ecran": "src/modules/lohn/components/BueroTab.jsx:901",
+     "beleg": "src/modules/lohn/buero.js:834"
     }
    ],
    "endSignal": {
     "was": "Glocke buero_monat_geschlossen",
-    "beleg": "src/modules/lohn/buero.js:818"
+    "beleg": "src/modules/lohn/buero.js:816"
    },
    "weiter": [
     "DL.lohn.bueroDatevExport"
@@ -24323,37 +24323,37 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Der Lohnmanager traegt einen Buero-Tag ein (Formular Buero-Tag erfassen) oder korrigiert/loescht eine Zeile.",
-    "beleg": "src/modules/lohn/components/BueroTab.jsx:442"
+    "beleg": "src/modules/lohn/components/BueroTab.jsx:443"
    },
    "schritte": [
     {
      "geste": "lohn.bueroEintragen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroTab.jsx:662",
+     "ecran": "src/modules/lohn/components/BueroTab.jsx:666",
      "beleg": "src/modules/lohn/buero.js:219"
     },
     {
      "geste": "lohn.bueroBearbeiten",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroTab.jsx:799",
-     "beleg": "src/modules/lohn/buero.js:390"
+     "ecran": "src/modules/lohn/components/BueroTab.jsx:803",
+     "beleg": "src/modules/lohn/buero.js:388"
     },
     {
      "geste": "lohn.bueroLoeschen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroTab.jsx:752",
-     "beleg": "src/modules/lohn/buero.js:323"
+     "ecran": "src/modules/lohn/components/BueroTab.jsx:756",
+     "beleg": "src/modules/lohn/buero.js:321"
     },
     {
      "geste": "lohn.bueroWiederherstellen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroTab.jsx:841",
-     "beleg": "src/modules/lohn/buero.js:353"
+     "ecran": "src/modules/lohn/components/BueroTab.jsx:845",
+     "beleg": "src/modules/lohn/buero.js:351"
     }
    ],
    "endSignal": {
     "was": "buero_erfasst / buero_bearbeitet (Verlauf)",
-    "beleg": "src/modules/lohn/buero.js:440"
+    "beleg": "src/modules/lohn/buero.js:438"
    },
    "weiter": [],
    "suite_hors": [],
@@ -24376,31 +24376,31 @@
    "ereignis": {
     "art": "datenaenderung",
     "was": "Eine Buero-Zeile ohne Haken liegt in state:buero (nach eintragen oder Monat uebernehmen).",
-    "beleg": "src/modules/lohn/buero.js:312"
+    "beleg": "src/modules/lohn/buero.js:310"
    },
    "schritte": [
     {
      "geste": "lohn.bueroPruefen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroTab.jsx:725",
-     "beleg": "src/modules/lohn/buero.js:467"
+     "ecran": "src/modules/lohn/components/BueroTab.jsx:729",
+     "beleg": "src/modules/lohn/buero.js:465"
     },
     {
      "geste": "lohn.bueroMonatPruefen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroTab.jsx:916",
-     "beleg": "src/modules/lohn/buero.js:523"
+     "ecran": "src/modules/lohn/components/BueroTab.jsx:920",
+     "beleg": "src/modules/lohn/buero.js:521"
     },
     {
      "geste": "lohn.bueroPruefungAufheben",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroTab.jsx:714",
-     "beleg": "src/modules/lohn/buero.js:586"
+     "ecran": "src/modules/lohn/components/BueroTab.jsx:718",
+     "beleg": "src/modules/lohn/buero.js:584"
     }
    ],
    "endSignal": {
     "was": "Glocke buero_geprueft an ma:<id>",
-    "beleg": "src/modules/lohn/buero.js:512"
+    "beleg": "src/modules/lohn/buero.js:510"
    },
    "weiter": [],
    "suite_hors": [],
@@ -24601,8 +24601,8 @@
     {
      "geste": "lohn.freigabeZuruecknehmen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:1404",
-     "beleg": "src/modules/lohn/components/LohnBereich.jsx:811"
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:1406",
+     "beleg": "src/modules/lohn/components/LohnBereich.jsx:813"
     }
    ],
    "endSignal": {
@@ -24637,19 +24637,19 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Klick ‚Freigabe zurücknehmen‘ mit Grund im Lohn-Monat; Sammel-Rücknahme nur unter lohn:sammelruecknahme.",
-    "beleg": "src/modules/lohn/components/LohnBereich.jsx:811"
+    "beleg": "src/modules/lohn/components/LohnBereich.jsx:813"
    },
    "schritte": [
     {
      "geste": "lohn.freigabeZuruecknehmen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:811",
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:813",
      "beleg": "src/modules/lohn/repository.js:665"
     },
     {
      "geste": "lohn.sammelZuruecknehmen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/SammelRuecknahmeKnopf.jsx:65",
+     "ecran": "src/modules/lohn/components/SammelRuecknahmeKnopf.jsx:66",
      "beleg": "src/modules/lohn/sammelfreigabe.js:306"
     }
    ],
@@ -24694,13 +24694,13 @@
     {
      "geste": "lohn.fuhrparkAbzugBestaetigen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:80",
+     "ecran": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:81",
      "beleg": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:37"
     },
     {
      "geste": "lohn.fuhrparkAbzugAblehnen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:81",
+     "ecran": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:82",
      "beleg": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:49"
     }
    ],
@@ -24856,13 +24856,13 @@
     {
      "geste": "lohn.klaerungVerwerfenZuruecknehmen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/KlaerungTab.jsx:555",
+     "ecran": "src/modules/lohn/components/KlaerungTab.jsx:556",
      "beleg": "src/modules/lohn/klaerung.js:746"
     },
     {
      "geste": "lohn.klaerungFreigabeZuruecknehmen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/KlaerungTab.jsx:585",
+     "ecran": "src/modules/lohn/components/KlaerungTab.jsx:586",
      "beleg": "src/modules/lohn/klaerung.js:648"
     }
    ],
@@ -24923,7 +24923,7 @@
    "ereignis": {
     "art": "datenaenderung",
     "was": "state:lohnkonditionen oder state:lohnkonfig ändert sich (eigener Posten oder Realtime eines anderen Postens).",
-    "beleg": "src/modules/lohn/konditionen.js:652"
+    "beleg": "src/modules/lohn/konditionen.js:658"
    },
    "schritte": [
     {
@@ -24959,32 +24959,32 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Lohnmanager ändert eine Kondition im Reiter Konditionen/Stundenlöhne/Nachweis.",
-    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2853"
+    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2874"
    },
    "schritte": [
     {
      "geste": "lohn.konfigSetzen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:2386",
-     "beleg": "src/modules/lohn/components/LohnBereich.jsx:2056"
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:2405",
+     "beleg": "src/modules/lohn/components/LohnBereich.jsx:2074"
     },
     {
      "geste": "lohn.konditionenSetzen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:2483",
-     "beleg": "src/modules/lohn/components/LohnBereich.jsx:2003"
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:2502",
+     "beleg": "src/modules/lohn/components/LohnBereich.jsx:2009"
     },
     {
      "geste": "lohn.vmaRegelSetzen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:2601",
-     "beleg": "src/modules/lohn/components/LohnBereich.jsx:2241"
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:2621",
+     "beleg": "src/modules/lohn/components/LohnBereich.jsx:2260"
     },
     {
      "geste": "lohn.zuschlagSatzEintragen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/ZuschlagSaetze.jsx:94",
-     "beleg": "src/modules/lohn/components/ZuschlagSaetze.jsx:51"
+     "ecran": "src/modules/lohn/components/ZuschlagSaetze.jsx:96",
+     "beleg": "src/modules/lohn/components/ZuschlagSaetze.jsx:53"
     },
     {
      "geste": "lohn.wochenstundenSetzen",
@@ -25007,7 +25007,7 @@
    ],
    "endSignal": {
     "was": "Toast „Konditionen gespeichert“",
-    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2080"
+    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2098"
    },
    "weiter": [],
    "suite_hors": [],
@@ -25047,7 +25047,7 @@
     {
      "geste": "lohn.konditionenZuruecknehmen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/KonditionenGueltigAb.jsx:355",
+     "ecran": "src/modules/lohn/components/KonditionenGueltigAb.jsx:356",
      "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:136"
     }
    ],
@@ -25194,14 +25194,14 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Klick auf einen Exportknopf (nur freigegebene Zeilen; leerer Zukunftsmonat gesperrt).",
-    "beleg": "src/modules/lohn/components/LohnBereich.jsx:1138"
+    "beleg": "src/modules/lohn/components/LohnBereich.jsx:1140"
    },
    "schritte": [
     {
      "geste": "lohn.datevExport",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:1138",
-     "beleg": "src/modules/lohn/components/LohnBereich.jsx:928"
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:1140",
+     "beleg": "src/modules/lohn/components/LohnBereich.jsx:930"
     },
     {
      "geste": "lohn.exportSpur",
@@ -25212,7 +25212,7 @@
    ],
    "endSignal": {
     "was": "Toast „DATEV-Export erstellt“",
-    "beleg": "src/modules/lohn/components/LohnBereich.jsx:932"
+    "beleg": "src/modules/lohn/components/LohnBereich.jsx:934"
    },
    "weiter": [
     "DL.dateien.lohnExportAblegen"
@@ -25400,8 +25400,8 @@
     {
      "geste": "abschluss.monatSchliessen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:1329",
-     "beleg": "src/modules/lohn/components/LohnBereich.jsx:1329"
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:1331",
+     "beleg": "src/modules/lohn/components/LohnBereich.jsx:1331"
     },
     {
      "geste": "lohn.monatsabschlussSpiegeln",
@@ -25697,7 +25697,7 @@
    "weiter": [],
    "suite_hors": [],
    "trous": [
-    "DL.lohn.monatAbschluss — Lohnkosten-Rentabilität (abschlussRechnerFuer, src/modules/lohn/components/LohnBereich.jsx:2806) braucht das Register.",
+    "DL.lohn.monatAbschluss — Lohnkosten-Rentabilität (abschlussRechnerFuer, src/modules/lohn/components/LohnBereich.jsx:2827) braucht das Register.",
     "frist_cron Monatsanfang — Erinnerung an lohn, wenn der Rechnungsausgang des Vormonats fehlt."
    ],
    "niveau": {
@@ -25720,14 +25720,14 @@
     {
      "geste": "lohn.sammelFreigeben",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:1226",
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:1228",
      "beleg": "src/modules/lohn/components/SammelFreigabeKnopf.jsx:48"
     },
     {
      "geste": "lohn.sammelZuruecknehmen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:1227",
-     "beleg": "src/modules/lohn/components/SammelRuecknahmeKnopf.jsx:65"
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:1229",
+     "beleg": "src/modules/lohn/components/SammelRuecknahmeKnopf.jsx:66"
     },
     {
      "geste": "lohn.sammelPruefen",
@@ -26012,7 +26012,7 @@
     {
      "geste": "antraege.abzugStornieren",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnabzuegeTab.jsx:607",
+     "ecran": "src/modules/lohn/components/LohnabzuegeTab.jsx:608",
      "beleg": "src/modules/lohn/components/LohnabzuegeTab.jsx:446"
     },
     {
@@ -26705,7 +26705,7 @@
    ],
    "endSignal": {
     "was": "glocke fahrgemeinschaft_kraftstoff_konflikt",
-    "beleg": "src/modules/fahrgemeinschaft/components/FgNichtOptimiert.jsx:20",
+    "beleg": "src/modules/fahrgemeinschaft/components/FgNichtOptimiert.jsx:21",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -27625,7 +27625,7 @@
    "ereignis": {
     "art": "system",
     "was": "start — src/modules/kraftstoff/repository.js:3223",
-    "beleg": "src/modules/fuhrpark/repository.js:1943",
+    "beleg": "src/modules/fuhrpark/repository.js:1944",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -27633,12 +27633,12 @@
      "geste": "fuhrpark.demoSaeen",
      "profil": "system",
      "ecran": "Demo (kraftstoff/repository.js:3223)",
-     "beleg": "src/modules/fuhrpark/repository.js:1943"
+     "beleg": "src/modules/fuhrpark/repository.js:1944"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier geste : kv:state:fuhrpark (aucun signal hors écran)",
-    "beleg": "src/modules/fuhrpark/repository.js:2016",
+    "beleg": "src/modules/fuhrpark/repository.js:2017",
     "abgeleitet": "écriture du dernier geste"
    },
    "weiter": [],
@@ -28412,8 +28412,8 @@
    "titel_de": "Unbeantwortete Übergabe nach 14 Tagen",
    "ereignis": {
     "art": "frist",
-    "was": "zeitplan:src/modules/material/components/MaterialVerfolgung.jsx:171 (fehlgeschlageneKandidaten, 14 jours sans réponse) — src/modules/material/components/MaterialVerfolgung.jsx:180",
-    "beleg": "src/modules/material/components/MaterialVerfolgung.jsx:166",
+    "was": "zeitplan:src/modules/material/components/MaterialVerfolgung.jsx:172 (fehlgeschlageneKandidaten, 14 jours sans réponse) — src/modules/material/components/MaterialVerfolgung.jsx:181",
+    "beleg": "src/modules/material/components/MaterialVerfolgung.jsx:167",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -28421,7 +28421,7 @@
      "geste": "material.fehlschlagAutomatisch",
      "profil": "system",
      "ecran": "MaterialVerfolgung",
-     "beleg": "src/modules/material/components/MaterialVerfolgung.jsx:166"
+     "beleg": "src/modules/material/components/MaterialVerfolgung.jsx:167"
     }
    ],
    "endSignal": {
@@ -28696,7 +28696,7 @@
    "titel_de": "Rückgabe prüfen (Lager)",
    "ereignis": {
     "art": "eingabe",
-    "was": "klick · « Freigeben » — src/modules/material/components/MaterialVerfolgung.jsx:671",
+    "was": "klick · « Freigeben » — src/modules/material/components/MaterialVerfolgung.jsx:672",
     "beleg": "src/modules/material/repository.js:2989",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -28793,7 +28793,7 @@
    "titel_de": "Übergabe nachbearbeiten (Lager)",
    "ereignis": {
     "art": "eingabe",
-    "was": "klick · « Doch voll erhalten | Doch abgelehnt | Teilannahme » — src/modules/material/components/MaterialVerfolgung.jsx:766",
+    "was": "klick · « Doch voll erhalten | Doch abgelehnt | Teilannahme » — src/modules/material/components/MaterialVerfolgung.jsx:767",
     "beleg": "src/modules/material/repository.js:2978",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -28831,7 +28831,7 @@
    "titel_de": "Übergabe nachbearbeiten (Lager) (chefin)",
    "ereignis": {
     "art": "eingabe",
-    "was": "klick · « Material-Dashboard zurücksetzen » — src/modules/material/components/MaterialVerfolgung.jsx:571",
+    "was": "klick · « Material-Dashboard zurücksetzen » — src/modules/material/components/MaterialVerfolgung.jsx:572",
     "beleg": "src/modules/material/repository.js:2940",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -29420,7 +29420,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "variante gespeichert en attente",
-    "beleg": "src/modules/projekte/repository.js:533"
+    "beleg": "src/modules/projekte/repository.js:535"
    },
    "schritte": [
     {
@@ -29432,7 +29432,7 @@
    ],
    "endSignal": {
     "was": "Verlauf angenommen + cloche mb-ann au teamleiter (dispo:teamleiter)",
-    "beleg": "src/modules/projekte/repository.js:567"
+    "beleg": "src/modules/projekte/repository.js:569"
    },
    "weiter": [],
    "suite_hors": [],
@@ -29585,7 +29585,7 @@
    "ereignis": {
     "art": "signal",
     "was": "cloche abrechenbar / Rechnung bezahlt (rechnreg)",
-    "beleg": "src/modules/projekte/repository.js:750"
+    "beleg": "src/modules/projekte/repository.js:752"
    },
    "schritte": [
     {
@@ -29597,7 +29597,7 @@
    ],
    "endSignal": {
     "was": "Verlauf nachtrag_geaendert (zahlung)",
-    "beleg": "src/modules/projekte/repository.js:822"
+    "beleg": "src/modules/projekte/repository.js:824"
    },
    "weiter": [],
    "suite_hors": [],
@@ -29716,7 +29716,7 @@
    ],
    "endSignal": {
     "was": "statut eingereicht : Verlauf nachtrag_eingereicht + cloche NACHTRAG_EINGEREICHT_EMPFAENGER [chefin, statistiker]",
-    "beleg": "src/modules/projekte/repository.js:736"
+    "beleg": "src/modules/projekte/repository.js:738"
    },
    "weiter": [
     "projekte.ablauf.nachtragEntscheiden"
@@ -29765,7 +29765,7 @@
    ],
    "endSignal": {
     "was": "Verlauf nachtrag_genehmigt/abgelehnt ; cloche dispo:projektmanager ; genehmigt → NACHTRAG_ABRECHENBAR_EMPFAENGER [lnb, projektmanager]",
-    "beleg": "src/modules/projekte/repository.js:742"
+    "beleg": "src/modules/projekte/repository.js:744"
    },
    "weiter": [
     "projekte.ablauf.nachtragAbrechnen",
@@ -29791,7 +29791,7 @@
    "ereignis": {
     "art": "signal",
     "was": "cloche nachtrag_eingereicht (chefin)",
-    "beleg": "src/modules/projekte/repository.js:733"
+    "beleg": "src/modules/projekte/repository.js:735"
    },
    "schritte": [
     {
@@ -29803,7 +29803,7 @@
    ],
    "endSignal": {
     "was": "statut genehmigt/abgelehnt + cloches nachtrag_entschieden (projektmanager, auteur) et nachtrag_abrechenbar (lnb, projektmanager)",
-    "beleg": "src/modules/projekte/repository.js:752"
+    "beleg": "src/modules/projekte/repository.js:754"
    },
    "weiter": [
     "D2.ln.nachtragAbrechnen",
@@ -29866,7 +29866,7 @@
    ],
    "endSignal": {
     "was": "Nachtrag eingereicht + cloche nachtrag_eingereicht à dispo:chefin et dispo:statistiker",
-    "beleg": "src/modules/projekte/repository.js:733"
+    "beleg": "src/modules/projekte/repository.js:735"
    },
    "weiter": [
     "projekte.ablauf.nachtragEntscheidungGF"
@@ -29906,7 +29906,7 @@
    ],
    "endSignal": {
     "was": "Verlauf nachtrag_geaendert",
-    "beleg": "src/modules/projekte/repository.js:822"
+    "beleg": "src/modules/projekte/repository.js:824"
    },
    "weiter": [
     "projekte.ablauf.mehrleistungBestaetigen"
@@ -29968,7 +29968,7 @@
    ],
    "endSignal": {
     "was": "Verlauf projekt_geloescht / archiviert",
-    "beleg": "src/modules/projekte/repository.js:479"
+    "beleg": "src/modules/projekte/repository.js:481"
    },
    "weiter": [],
    "suite_hors": [],
@@ -30019,7 +30019,7 @@
    ],
    "endSignal": {
     "was": "Verlauf projekt_angelegt + événement jumeau neuer_auftrag ; variante erfasst",
-    "beleg": "src/modules/projekte/repository.js:365"
+    "beleg": "src/modules/projekte/repository.js:367"
    },
    "weiter": [
     "projekte.ablauf.machbarkeitAnnehmen",
@@ -30091,7 +30091,7 @@
    ],
    "endSignal": {
     "was": "Verlauf projekt_angelegt / projekt_geaendert / variante gespeichert",
-    "beleg": "src/modules/projekte/repository.js:363"
+    "beleg": "src/modules/projekte/repository.js:365"
    },
    "weiter": [
     "projekte.ablauf.machbarkeitAnnehmen",
@@ -30200,7 +30200,7 @@
    ],
    "endSignal": {
     "was": "Verlauf projekt_geloescht + Papierkorb + retrait des cloches des Nachträge",
-    "beleg": "src/modules/projekte/repository.js:479"
+    "beleg": "src/modules/projekte/repository.js:481"
    },
    "weiter": [],
    "suite_hors": [],
@@ -30239,7 +30239,7 @@
    ],
    "endSignal": {
     "was": "Verlauf projekt_geaendert",
-    "beleg": "src/modules/projekte/repository.js:400"
+    "beleg": "src/modules/projekte/repository.js:402"
    },
    "weiter": [
     "projekte.ablauf.lvLoseFuehren",

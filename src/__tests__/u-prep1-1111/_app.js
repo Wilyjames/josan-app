@@ -80,7 +80,7 @@ export function stumm() {
 export async function jsxAusfuehren(jsx, namen = {}) {
   const { transformWithOxc } = await import("vite");
   const r = await transformWithOxc(`__r=(${jsx});`, "stueck.jsx", { jsx: { runtime: "classic", pragma: "__h", pragmaFrag: "__F" } });
-  const h = (typ, props, ...kinder) => ({ typ, props: props || {}, kinder });
+  const h = (typ, props, ...kinder) => ({ typ, key: props?.key ?? null, props: props || {}, kinder });   // `key` à la racine, comme React
   const eigen = { ...namen, __h: h, __F: "fragment", __r: undefined };
   const leise = stumm();
   const welt = new Proxy(eigen, { has: () => true, get: (t, k) => (k === Symbol.unscopables ? undefined : k in t ? t[k] : k in globalThis ? globalThis[k] : leise), set: (t, k, v) => { t[k] = v; return true; } });

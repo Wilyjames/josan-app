@@ -35,7 +35,7 @@ async function abschlussLesen(o) {
 const V = "^(?:bitte\\s+)?";
 export const RECHNEN_GESTEN = Object.freeze([
   { id: "machbar", titel: "Machbarkeit prüfen", auftrag: "aufgabe-zuweisen", ansichten: ["projekte"], re: new RegExp(`${V}(?:(?:prüf|berechn|rechn|check)\\S*\\s.*\\bmachbarkeit\\b|(?:die\\s+)?machbarkeit\\s.*\\bprüfen\\b)`, "iu"), lesen: machbarLesen },
-  { id: "fahrtunterkunft", titel: "Fahrt oder Unterkunft", auftrag: "aufgabe-zuweisen", ansichten: ["unterkunft", "rentab"], re: new RegExp(`${V}(?=.*\\bfahrt(?:en)?\\b)(?=.*\\b(?:unterkunft|hotel|übernachtung)\\b)(?:(?:vergleich|simulier|berechn|rechn)\\S*\\s|.*\\b(?:vergleichen|simulieren|rechnen)\\b|(?:der\\s+)?vergleich\\b)`, "iu"), lesen: fahrtLesen },
+  { id: "fahrtunterkunft", titel: "Fahrt oder Unterkunft", auftrag: "aufgabe-zuweisen", ansichten: ["unterkunft", "rentab"], re: new RegExp(`${V}(?=.*\\bfahrt(?:en)?\\b)(?=.*(?:\\b|\\B(?=[äöüÄÖÜ]))(?:unterkunft|hotel|übernachtung)\\b)(?:(?:vergleich|simulier|berechn|rechn)\\S*\\s|.*\\b(?:vergleichen|simulieren|rechnen)\\b|(?:der\\s+)?vergleich\\b)`, "iu"), lesen: fahrtLesen },
   { id: "abschlusssim", titel: "Abschluss simulieren", auftrag: "aufgabe-zuweisen", ansichten: ["lohnmonat", "lohnauto"], re: new RegExp(`${V}(?:(?:simulier|berechn|rechn)\\S*\\s.*\\babschluss\\b|(?:den\\s+)?abschluss\\b.*\\bsimulieren\\b)`, "iu"), lesen: abschlussLesen },
 ]);
 export const RECHNEN_LESEN = Object.freeze({ fahrtRegeln: async () => { const [{ unterkunftEntscheidungRegelnRepository: R, UNTERKUNFT_ENTSCHEIDUNG_REGELN_KEY: K }, { leseFehlerFuer }] = await Promise.all([import("../../unterkunft/repository.js"), import("../../../lib/leseFehler.js")]); const r = await R.lesen(); return leseFehlerFuer([K]) ? null : r; } });

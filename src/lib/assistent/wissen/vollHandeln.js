@@ -19,6 +19,7 @@
 //  personne (pour la cloche) et une semaine.
 //  AUS : chaque fonction rend son entrée telle quelle (ou []), donc Josan voll d'aujourd'hui au caractère près.
 // ============================================================
+import { NACHRICHT } from "./planbar1224.js";
 import { schalterAn } from "../../schalterKarte.js";
 import { ansichtenVon, DROLE_LABEL } from "../../roles.js";
 import { STUFE } from "../auftraege.js";
@@ -98,8 +99,9 @@ export const AUFTRAG_ANZAHL = Object.keys(AUFTRAG_ZEILEN).length;
 /** La ligne du catalogue d'un Auftrag (identifiant brut, ou forme « …:vorbereitet »). */
 export const auftragZeile = (id) => AUFTRAG_ZEILEN[txt(id).replace(/:vorbereitet$/, "")] || null;
 
-/** Le niveau de départ d'une ligne quand le serveur n'est pas lu (même règle que `zwilling_autonomie_stufe`). */
-const startStufe = (z) => (z.m === "lohn" ? 1 : z.art === "aktion" ? 2 : 1);
+/** Le niveau d'une ligne quand le serveur n'est pas lu. 25.12. : 3 = « nach deinem Ja ». Avant, une lecture tombée valait 1 ou 2 : Wily disait « ich bereite das nur vor »
+ *  pour « Fahrt anlegen », alors que la Geschäftsführung l'a réglée à 4. Le Ja reste une personne, et le serveur juge son droit. Paie : 1. */
+const startStufe = (z) => (z.m === "lohn" ? 1 : 3);
 
 /**
  *  Le niveau d'autonomie de la ligne d'un Auftrag. Lu dans `welt.wissen.zwillingAutonomie.zeilen` (stufe déjà bornée
@@ -292,6 +294,7 @@ export const profilLabel = (p) => DROLE_LABEL[p] || txt(p);
 // ------------------------------------------------------------
 const FRAGE_VERBEN = new Set(["zeig", "erklaere"]);
 export function auftragVorWissen(e, text, { zusatz = ["antrag", BUERO_ZUSATZ] } = {}) {
+  if (vollHandelnAn() && e && (e.auftragOffen || (e.antwort && e.antwort.auftragOffen)) && NACHRICHT.test(txt(text))) return true;   // A5 25.12 : « Sag Alba: morgen ist frei » : « noch nichts geändert » ist keine Auskunft, die der Nachricht vorgeht
   if (!vollHandelnAn() || !e || !e.erkannt || !/^wissen:/.test(txt(e.frage)) || /szenario|^wissen:frage_/.test(txt(e.frage))) return false;
   let r = null;
   try { r = auftragAusSatzLesen(text, zusatz); } catch { r = null; }

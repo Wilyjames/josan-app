@@ -11,19 +11,21 @@
 //  Ce banc EXÉCUTE `wrap` (la fonction livrée des deux boutons).
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { quelle, ausschnitt, auswerten } from "./_quelle.js";
+import React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { quelle, ausschnitt, auswerten, ohneJsx } from "./_quelle.js";
 import { clean, euro } from "../../lib/format.js";
 
 const SRC = quelle("modules/antraege/components/SonstigeAntraegeBereich.jsx");
-const code = ausschnitt(SRC, "async (status) => {\n    if (a.dateiId && !dateiGeprueft)",
-  'catch (e) { toast && toast(tt(e.message), "err"); }\n  }');
+const code = await ohneJsx(ausschnitt(SRC, "async (status) => {\n    if (a.dateiId && !dateiGeprueft)",
+  'catch (e) { toast && toast(tt(e.message), "err"); }\n  }'));
 
 function spielen(status, notiz = "") {
   const fragen = []; const gerufen = [];
   const wrap = auswerten(code, {
     a: { id: "v1", typ: "vorschuss", status: "pruefung", betrag: 250.75, name: "Erfunden, Eins", mitarbeiterId: "e1" },
     dateiGeprueft: true, toast: () => {}, mitarbeiter: [], drole: "lohn", notiz, clean, euro, tt: (s) => s,
-    maName: (_m, _id, fb) => fb, vorschussBetragSichtbar: () => true, ti: { label: "Vorschuss" },
+    maName: (_m, _id, fb) => fb, vorschussBetragSichtbar: () => true, vorschussFolge: (text) => text /* 25.12 : die Zeile « Auszahlung danach » unter der Frage */, ti: { label: "Vorschuss" }, React, FolgenLohnTor: ({ geste, daten }) => React.createElement("i", { "data-folge": geste }, euro(daten.betrag)), abzugFaelligkeit: () => "2026-11",
     frage: async (o) => { fragen.push(o); return false; },
     sa: { antragBearbeiten: async (x) => { gerufen.push(x); } },
   });
@@ -36,6 +38,10 @@ describe("parcours 055 · F5 — accorder un Vorschuss n'est pas effacer", () =>
     expect(s.fragen).toHaveLength(1);
     expect(s.fragen[0].text).toMatch(/Vorschuss — Erfunden, Eins · 250,75/);
     expect(s.gerufen).toHaveLength(0);
+    const d = renderToStaticMarkup(s.fragen[0].details);   // 25.12 : sous la phrase, ce que l'avance fait au Lohn, avec son montant
+    expect(d).toMatch(/^Der Mitarbeiter wird benachrichtigt\./); expect(d).toContain(`<i data-folge="auszahlung">${euro(250.75)}</i>`);
+    const nein = spielen("abgelehnt"); await nein.lauf;
+    expect(renderToStaticMarkup(nein.fragen[0].details)).not.toContain("data-folge");
   });
 
   it("« Diesen Antrag genehmigen? » n'est pas une question de danger", async () => {

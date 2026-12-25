@@ -21,7 +21,7 @@
 //  Knöpfe ; nichts wird neu berechtigt.
 // ============================================================
 import { anfragenJePerson, bedarfGrund, gemeinsamerGrund } from "../anfragenJePerson1223.js"; import { infoAn } from "../../zwillingRegler/verhalten/ressourcenInfo1223.js"; import GanzUnten from "../../gemeinsam/GanzUnten.jsx";
-import { oderLuecke, planZeitraumUngelesen, QUELLE } from "../../../lib/planUngelesen.js"; import { usePlanUngelesen } from "../../../lib/planUngelesenHook.js"; import { useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { auswahlOffen } from "../schirmRegeln.js"; import ImpaktVorschau from "../../zwillingRegler/etape5/ImpaktVorschau.jsx";   // J2 13.12 (tableau C l. 201) : aperçu d'impact, clé zwilling:impakt_mehr_1213
+import { oderLuecke, planZeitraumUngelesen, QUELLE } from "../../../lib/planUngelesen.js"; import { usePlanUngelesen } from "../../../lib/planUngelesenHook.js"; import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { auswahlOffen } from "../schirmRegeln.js"; import ImpaktVorschau from "../../zwillingRegler/etape5/ImpaktVorschau.jsx";   // J2 13.12 (tableau C l. 201) : aperçu d'impact, clé zwilling:impakt_mehr_1213
 import { tt } from "../../../i18n.js"; import { Kurz } from "../../gemeinsam/Platz1223.jsx"; import { usePlatz } from "../../gemeinsam/platz1223.js";   /* ressourcen:platz_1223 */
 import { anrufHref } from "../../../lib/kontakt.js"; import { abHeute, abHeuteAn, abTag } from "../../../lib/abHeute1223.js"; import DatumFeld from "../../../components/DatumFeld.jsx"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js"; import { UNTERKUNFT_KEY } from "../repository.js";
 import ModulNavigation, { ModulGruppe } from "../../gemeinsam/ModulNavigation.jsx";
@@ -59,8 +59,7 @@ export function BedarfLegende() {
     </div>);
 }
 
-/** Block oben im Modul : « Eingeplant, noch ohne Unterkunft (N) », nach Baustelle und KW. Bis 23.12.2026 « Neue Anfragen von
- *  Mitarbeitern » : niemand hatte angefragt, die Zahl kommt aus dem Plan (DECISIONS-1223). */
+/** Block oben im Modul : « Neue Anfragen von Mitarbeitern (N) », nach Baustelle und KW ; die Zahl kommt aus dem Plan. */
 export function NeueAnfragen(p) {
   // ressourcen:info_1223 : la liste par personne est tout en bas de la page, fermée ; celle d'aujourd'hui reste à sa place
   return <><AnfragenListe {...p} />{infoAn() ? <AnfragenListe {...p} jePerson /> : null}</>;
@@ -79,11 +78,12 @@ function AnfragenListe({ weeks = [], unterkuenfte = [], mitarbeiter = [], bauste
     g.eintraege.push(p);
   }
   if (jePerson && (luecke || n === 0)) return null;   // celle d'au-dessus le dit déjà
+  const titel = jePerson ? "Eingeplant, noch ohne Unterkunft" : "Neue Anfragen von Mitarbeitern";   // 25.12, Chef : « comme c'était avant » — le bloc du haut porte de nouveau son nom du 17.12. ; sa deuxième ligne dit d'où vient la liste
   const liste1223 = (
-    <section className="ukb-anfragen" data-anker={jePerson ? "unterkunft.anfragen-je-person" : "unterkunft.neue-anfragen"} aria-label={tt("Eingeplant, noch ohne Unterkunft")}>
+    <section className="ukb-anfragen" data-anker={jePerson ? "unterkunft.anfragen-je-person" : "unterkunft.neue-anfragen"} aria-label={tt(titel)}>
       <div className="ukb-anfragen-kopf">
-        <span className="ukb-anfragen-titel">{tt("Eingeplant, noch ohne Unterkunft")} <span className="ukb-zahl" data-anker="unterkunft.neue-anfragen.n">({luecke ? "–" : zahlDe(jePerson ? personen : n)}{jePerson && !luecke ? ` ${tt(personen === 1 ? "Person" : "Personen")}` : ""})</span></span>
-        <span className="ukb-unter">{tt(jePerson ? "Aus dem Plan: diese und die nächsten 3 KW, die erste Nacht zuerst." : "Aus dem Plan: diese und die nächsten 3 KW, nach Baustelle und KW.")}</span>
+        <span className="ukb-anfragen-titel">{tt(titel)} <span className="ukb-zahl" data-anker="unterkunft.neue-anfragen.n">({luecke ? "–" : zahlDe(jePerson ? personen : n)}{jePerson && !luecke ? ` ${tt(personen === 1 ? "Person" : "Personen")}` : ""})</span></span>
+        <span className="ukb-unter">{tt(jePerson ? "Aus dem Plan: diese und die nächsten 3 KW, die erste Nacht zuerst." : "Aus dem Plan: eingeplant, noch ohne Unterkunft — diese und die nächsten 3 KW, nach Baustelle und KW.")}</span>
       </div>
       {n === 0 ? <div className="ukb-leer">{tt(oderLuecke("✓ Niemand ist ohne Unterkunft eingeplant.", QUELLE.unterkunft))}</div> : (
         <>
@@ -217,8 +217,8 @@ function Schnittstellen({ speicher }) {
 
 export default function UnterkunftBedarf({ unterkuenfte = [], zuordnungen = [], weeks = [], mitarbeiter = [],
   baustellenAdr = {}, regeln = null, drole = "verwaltung", schreibRechte = null, akteur = "Verwaltung", toast, speicher, schmal,
-  onHaus, onNeu, onAdressen }) {
-  const nav = useModulNavigation("unterkunft-bedarf", { standard: { kw: "heute", gruppe: "baustelle" }, speicher, schmal });
+  onHaus, onNeu, onAdressen, onKw = null }) {
+  const nav = useModulNavigation("unterkunft-bedarf", { standard: { kw: "heute", gruppe: "baustelle" }, speicher, schmal }); useEffect(() => { if (onKw) onKw(nav.kw === "heute" ? null : nav.kw); }, [nav.kw]); // eslint-disable-line react-hooks/exhaustive-deps -- 25.12 : die Tafel darüber zeigt dieselbe Woche
   const lage = useMemo(() => ukBedarf({ kw: nav.kw, weeks, unterkuenfte, mitarbeiter, baustellenAdr, regeln }),
     [nav.kw, weeks, unterkuenfte, mitarbeiter, baustellenAdr, regeln]);
   const personen = nav.treffer(lage.personen, BEDARF_PERSON_SUCHFELDER, { pruefer: BEDARF_PERSON_PRUEFER });

@@ -13,9 +13,9 @@ import { phraseLesen, sachWort } from "./themaWahl1224.js";
 
 const FORM = "(?:kurze |aktuelle[rs]? |genaue |voraussichtliche[rs]? |letzte[rs]? )*(?:liste|übersicht|auflistung|aufstellung|name[n]?|anzahl|summe|datum|uhrzeit|betrag|restbetrag|ja oder nein|vergleich|rangliste|tabelle|bestand|status|enddatum|stand|baustelle|ort|zahl|höhe|gesamtsumme|resturlaub|urlaubstag|unterkunft|fahrer|kennzeichen|die neueste|bis wann|mein kontakt|nach)\\b";
 const NACH_FRAGE = new RegExp(`\\?\\s*\\(?\\s*${FORM}[^?]*$`, "iu");
-const BEHALTEN = /\b[ap]-?\d{3,6}\b|\b[a-zäöü]{1,3}-[a-z]{1,2} ?\d{1,4}\b/iu;
+const BEHALTEN = /\b[ap]-?\d{3,6}\b|(?:\b|\B(?=[äöüÄÖÜ]))[a-zäöü]{1,3}-[a-z]{1,2} ?\d{1,4}\b/iu;
 const TAGE = "(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonnabend|sonntag)", DATUM = "\\d{1,2}\\.\\s?(?:\\d{1,2}\\.(?:\\d{2,4})?|(?:januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember)(?: \\d{4})?)";
-const NEBEN_HEUTE = new RegExp(`\\b(heute|morgen|gestern|übermorgen|vorgestern)(?:,\\s*(?:(?:am|den|dem)\\s+)?${TAGE})?,?\\s*(?:den |dem |am )?${DATUM}(?:,(?=\\s))?`, "giu");
+const NEBEN_HEUTE = new RegExp(`(?:\\b|\\B(?=[äöüÄÖÜ]))(heute|morgen|gestern|übermorgen|vorgestern)(?:,\\s*(?:(?:am|den|dem)\\s+)?${TAGE})?,?\\s*(?:den |dem |am )?${DATUM}(?:,(?=\\s))?`, "giu");
 const TAG_DATUM = new RegExp(`\\b${TAGE},?\\s+(?:den |dem )?(${DATUM}),?(?=\\s|$|[?.!])`, "giu");
 /** « am Dienstag …, nicht Montag? » : der verneinte Tag ist nicht der gefragte. */
 const NICHT_TAG = new RegExp(`,\\s*(?:also )?nicht (?:am |den )?${TAGE}(?=[\\s,?!.]|$)`, "giu");
@@ -50,6 +50,7 @@ export function satzKern(text, woerter = null) {
   let t = roh.replace(/\s+/g, " ").trim().replace(/,\s*(?:sagen wir(?: mal)?|wie gesagt|wenn (?:es|das) geht|sozusagen|glaub(?:e)? ich|weißt du)\s*,/giu, "");
   t = t.replace(/\s*\(([^()]*)\)/gu, (alles, innen) => (BEHALTEN.test(innen) && !/bereich/i.test(innen) ? ` ${innen.trim()}` : "")).replace(NACH_FRAGE, "?");
   t = t.replace(NICHT_TAG, "");
+  t = t.replace(/((?:^|\s)(?:et)?was),\s+(das|was)\s+(ich|wir|man)(?=\s)/iu, "$1 $2 $3");   // S1 25.12 : « Gibt es was, das ich noch klären muss? » : der Nebensatz ist die Frage
   t = t.replace(NEBEN_HEUTE, "$1").replace(TAG_DATUM, "$1").replace(/\bin der (KW \d+), (?=\S)/giu, "in der $1 ");
   for (let i = 0; i < 6; i++) { const v = t; for (const re of EINLEITUNG) t = t.replace(re, (m, g) => (typeof g === "string" ? `${g}, ` : "")); if (t === v) break; }
   for (let i = 0; i < 4; i++) { const v = t; for (const re of SCHLUSS) { const n = t.replace(re, (m, z) => z || ""); if (n.trim().split(" ").length >= 2) t = n; } if (t === v) break; }

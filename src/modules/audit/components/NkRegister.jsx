@@ -31,7 +31,7 @@
 //  AUCUN NOMBRE DANS UNE PHRASE. Les comptes vivent dans leur pastille, à
 //  côté du mot ; les phrases restent nues et traduisibles.
 // ============================================================
-import FolgenTor from "../../zwillingFolgen/FolgenTor.jsx"; import { folgeFuer, folgeTun } from "../../zwillingFolgen/folge.js"; import NkBeschreibung from "./NkBeschreibung.jsx"; import { oderLuecke, zahlOderStrich, QUELLE } from "../../../lib/planUngelesen.js"; import { useCallback, useEffect, useInsertionEffect, useMemo, useRef, useState } from "react"; import { felderAus, vorlageSehen, vorlageWeg } from "../abweichungVorlage.js";
+import FolgenTor from "../../zwillingFolgen/FolgenTor.jsx"; import { folgeFuer, folgeTun } from "../../zwillingFolgen/folge.js"; import NkBeschreibung from "./NkBeschreibung.jsx"; import SchliessenLassen from "./SchliessenLassen.jsx"; import { oderLuecke, zahlOderStrich, QUELLE } from "../../../lib/planUngelesen.js"; import { useCallback, useEffect, useInsertionEffect, useMemo, useRef, useState } from "react"; import { felderAus, vorlageSehen, vorlageWeg } from "../abweichungVorlage.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { ErgebnisPanel, FristPanel, MassnahmeErgebnis } from "./MassnahmeErgebnis.jsx"; import { NkWirksamkeitPanel } from "../../zwillingRegler/verhalten/QmZwilling.jsx";   /* Z1 F5b (13.12) : clé zwilling:modul_verhalten_1213 (AUS : rien) */
 import { useQuery, useQueryClient } from "@tanstack/react-query"; import { nkListeNachGeste, nkGesteWort, nkSchreibFehler } from "../nkGeste.js";   // R3.4 Q1 ; G20 (24 #7) : le refus du serveur en mots allemands
 import { tt } from "../../../i18n.js"; import NkFoto1214 from "./NkFoto1214.jsx";   // ULTRA 14.12 · zwilling:uploads_verbunden_1214
@@ -513,10 +513,10 @@ function Dossier({ n, drole, schreibRechte, busy, panel, onPanel, onPorte, mitar
               .map((m) => m.verantwortlich || "—"))].join(", ")}</span>
           : null}
         {!geschlossen
-          ? <Geste anker="nk.geste.schliessen" wort="Dossier schließen"
+          ? <SchliessenLassen n={n} darf={darfSchreiben(NK_BEREICH.abschluss, drole, schreibRechte)}><Geste anker="nk.geste.schliessen" wort="Dossier schließen"
             titel={tt(fixGros3An() ? "Schließen — mit bestätigter Wirksamkeit; fehlt ein Schritt, nur mit begründeter Ausnahme. Eine gemeldete Korrektur reicht nicht." : "Schließen — nur mit bestätigter Wirksamkeit. Eine gemeldete Korrektur reicht nicht.")}
             bereich={NK_BEREICH.abschluss} drole={drole} schreibRechte={schreibRechte} busy={busy}
-            onClick={p("schliessen")} />
+            onClick={p("schliessen")} /></SchliessenLassen>
           : <Geste anker="nk.geste.wiedereroeffnen" wort="Wieder öffnen"
             titel={tt("Ein geschlossenes Dossier wieder öffnen — mit Grund.")}
             bereich={NK_BEREICH.abschluss} drole={drole} schreibRechte={schreibRechte} busy={busy}

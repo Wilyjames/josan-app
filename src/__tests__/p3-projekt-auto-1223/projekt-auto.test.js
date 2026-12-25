@@ -65,10 +65,10 @@ describe("P3 · rien à vide, rien en double par une suite", () => {
     }
     expect(n).toBeGreaterThan(15); expect(s.l.filter((a) => a.geste.startsWith("pj."))).toEqual([]);
   });
-  it("brouillon vide → 1 pour les 35 gestes ; vers l'Auftraggeber : 2 (jamais écrit) ; Prüfung : au plus 3 ; paie : 1", () => {
+  it("brouillon vide → 1 pour les 35 gestes ; vers l'Auftraggeber : 3 (après un oui) ; Prüfung : au plus 3 ; paie : 1", () => {
     const pj = gestenAlle().filter((g) => g.id.startsWith("pj.")); expect(pj.length).toBe(35);
     expect(pj.filter((g) => gesteDeckel(g, {}) > 1).map((g) => g.id)).toEqual([]);
-    for (const k of ["freigeben", "fuerAuftraggeber"]) expect(gesteDeckel(gesteVon(`pj.bautagebuch.freigabe.${k}`), { id: "b", schluessel: "text" })).toBe(2);
+    for (const k of ["freigeben", "fuerAuftraggeber"]) expect(gesteDeckel(gesteVon(`pj.bautagebuch.freigabe.${k}`), { id: "b", schluessel: "text" })).toBe(3);   // 25.12. : nach Ja (Stufen des Chefs, 20261224018900)
     expect(gesteDeckel(gesteVon("pj.projektierung.pruefung.dossierSpeichern"), { objekt: { dossier: { id: "d" } } })).toBe(3);
     expect(gesteDeckel(gesteVon("pj.dokumentation.monatArchiv.monatArchivieren"), { monat: "2026-11" })).toBe(1);
   });

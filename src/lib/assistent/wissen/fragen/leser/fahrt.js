@@ -15,7 +15,13 @@ const mehrere = (x) => x.f.zeit.genannt === "woche" || x.f.zeit.genannt === "spa
 const tageDer = (x) => { if (!x.f.zeit.genannt && /#voll/.test(x.f.text)) return Array.from({ length: 7 }, (_, i) => plusTage(x.heute, i)); if (!mehrere(x)) return [tagDer(x)]; const z = zeitraum(x.f), t = []; for (let d = z.von; d <= z.bis; d = plusTage(d, 1)) if (d >= x.heute || z.bis < x.heute) t.push(d); return t; };
 const wort = (x) => (!x.f.zeit.genannt && /#voll/.test(x.f.text) ? "In den nächsten 7 Tagen" : mehrere(x) ? zeitraum(x.f).wort : tagWort(tagDer(x)));
 /** Beide Register, jedes Auto einmal (fahrtenTag1225.js : dieselbe Regel wie der Schirm und Smart). */
-const fahrten = (x, tag) => fahrtenAm(x.q.fahrtListe.gemeinschaften, x.q.fahrtListe.hand, tag, x.heute);
+const STUNDE = ["null", "ein", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun", "zehn", "elf", "zwölf"];
+/** « Welche Fahrten starten vor sechs? », « nach 7 Uhr » → { vor, um: "06:00" } oder null. « vor zwei Tagen » ist keine Uhrzeit. */
+export function uhrGrenze(roh) {
+  const m = /(?:^|[^\p{L}])(vor|nach|ab)\s+(\d{1,2}(?:[:.]\d{2})?|ein|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf)(\s+uhr)?(?=\s*(?:los|weg|ab|starten|fahren)?\s*[?.!]*$)/iu.exec(txt(roh)); if (!m) return null;
+  const [h, min] = /^\d/.test(m[2]) ? m[2].split(/[:.]/) : [STUNDE.indexOf(m[2].toLowerCase()), "00"]; return +h > 24 ? null : { vor: m[1].toLowerCase() === "vor", um: `${String(+h).padStart(2, "0")}:${min || "00"}` };
+}
+export const fahrten = (x, tag) => fahrtenAm(x.q.fahrtListe.gemeinschaften, x.q.fahrtListe.hand, tag, x.heute);
 const autoVon = (x, f) => liste(f.mitfahrer).length ? `, dabei: ${liste(f.mitfahrer).map((m) => txt(m.name)).join(", ")}` : ", allein";
 /** Was an dieser Fahrt nicht stimmt, mit derselben Regel wie die Karte im Schirm (fgAktualitaet) : der Plan des Tages und das Fahrzeug. Ohne gelesenen Plan kein Wort dazu. */
 export function probleme(x, f) {
@@ -37,7 +43,8 @@ export const FAHRT = {
   "fg-f1": {
     titel: "Fahrten", quelle: "Fahrgemeinschaften (bestätigte und eingetragene Fahrten)", braucht: ["fahrtListe"], gern: ["fuhrpark"],
     leser(x) {
-      const l = tageDer(x).flatMap((t) => fahrten(x, t)).filter((f) => istOrt(x, f.baustelle) && (istPerson(x, f.fahrerName, f.fahrerId) || liste(f.mitfahrer).some((m) => istPerson(x, m.name, m.maId)))).filter((f) => !/^allein/.test(x.f.text) || !liste(f.mitfahrer).length).sort((a, b) => txt(a.datum).localeCompare(txt(b.datum)) || txt(a.abfahrtZeit).localeCompare(txt(b.abfahrtZeit)));
+      const grenzZeit = uhrGrenze(x.f.roh);
+      const l = tageDer(x).flatMap((t) => fahrten(x, t)).filter((f) => istOrt(x, f.baustelle) && (istPerson(x, f.fahrerName, f.fahrerId) || liste(f.mitfahrer).some((m) => istPerson(x, m.name, m.maId)))).filter((f) => !/^allein/.test(x.f.text) || !liste(f.mitfahrer).length).filter((f) => !grenzZeit || (txt(f.abfahrtZeit) && (grenzZeit.vor ? txt(f.abfahrtZeit).padStart(5, "0") < grenzZeit.um : txt(f.abfahrtZeit).padStart(5, "0") >= grenzZeit.um))).sort((a, b) => txt(a.datum).localeCompare(txt(b.datum)) || txt(a.abfahrtZeit).localeCompare(txt(b.abfahrtZeit)));
       if (/^allein/.test(x.f.text)) return satz(`${wort(x)}: ${l.length ? zahlWort(l.length, "Person fährt", "Personen fahren") : "Niemand fährt"} ohne Mitfahrer.`, l.map((f) => ({ text: `${txt(f.fahrerName) || "Fahrer offen"} nach ${txt(f.baustelle) || txt(f.zielOrt)}`, ziel: FG })), { ziel: FG, grenze: "Gezählt sind eingetragene Fahrten." });
       if (/^ohnefahrer/.test(x.f.text)) { const o = l.filter((f) => !txt(f.fahrerName)); return satz(!l.length ? `${wort(x)}: Es ist keine Fahrt eingetragen.` : o.length ? `${wort(x)}: ${zahlWort(o.length, "Fahrt hat", "Fahrten haben")} keinen Fahrer.` : `${wort(x)}: Jede der ${zahlWort(l.length, "Fahrt", "Fahrten")} hat einen Fahrer.`, o.map((f) => ({ text: `${tagWort(f.datum)}: nach ${txt(f.baustelle) || txt(f.zielOrt)}${autoVon(x, f)}`, ziel: FG })), { ziel: FG, grenze: "Gezählt sind eingetragene Fahrten." }); }   // « Gibt es morgen Fahrten ohne Fahrer? »
       if (!l.length && x.f.person && !x.f.zeit.genannt) for (let i = 0; i < 14; i++) { const t = plusTage(x.heute, i), f = fahrten(x, t).find((g) => istOrt(x, g.baustelle) && (istPerson(x, g.fahrerName, g.fahrerId) || liste(g.mitfahrer).some((m) => istPerson(x, m.name, m.maId)))); if (f) { const selbst = istPerson(x, f.fahrerName, f.fahrerId); return satz(`${tagWort(t)}: ${x.f.person} ${selbst ? "fährt selbst" : `fährt mit ${txt(f.fahrerName) || "einem offenen Fahrer"}`} nach ${txt(f.baustelle) || txt(f.zielOrt)}${txt(f.abfahrtZeit) ? `, Abfahrt ${txt(f.abfahrtZeit)} Uhr` : ""}.`, [{ text: `Treffpunkt: ${txt(f.abfahrtOrt) || "nicht eingetragen"}`, ziel: FG }, ...(selbst ? [{ text: liste(f.mitfahrer).length ? `Dabei: ${liste(f.mitfahrer).map((m) => txt(m.name)).join(", ")}` : "Niemand fährt mit", ziel: FG }] : [])], { ziel: FG }); } }   // ohne Tag : die nächste Fahrt dieser Person
@@ -45,6 +52,7 @@ export const FAHRT = {
         for (let i = 0; i < 14; i++) { const t = plusTage(x.heute, i), F = fahrten(x, t).filter((g) => istOrt(x, g.baustelle)); if (F.length) return satz(`Die nächste Fahrt nach ${x.f.baustelle} ist am ${tagWort(t)}${txt(F[0].abfahrtZeit) ? `, Abfahrt ${txt(F[0].abfahrtZeit)} Uhr` : ", noch ohne Abfahrtszeit"}.`, F.map((f) => ({ text: `${txt(f.fahrerName) || "Fahrer offen"}, ${txt(f.abfahrtOrt) ? `von ${txt(f.abfahrtOrt)}` : "Einstieg nicht eingetragen"}${autoVon(x, f)}${problemText(x, f)}`, ziel: FG })), { ziel: FG }); }
         return satz(`In den nächsten 14 Tagen ist keine Fahrt nach ${x.f.baustelle} eingetragen.`, [], { ziel: FG });
       }
+      if (!l.length && grenzZeit) return satz(`${wort(x)}: Keine Fahrt startet ${grenzZeit.vor ? "vor" : "ab"} ${grenzZeit.um} Uhr.`, [], { ziel: FG });
       if (!l.length) return satz(`${wort(x)}: Es ist keine Fahrt eingetragen${x.f.person ? ` für ${x.f.person}` : ""}.`, [], { ziel: FG });
       const mehr = mehrere(x);
       if (x.f.person && l.length === 1) {   // « Wann muss X morgen los? », « Wer holt X ab? » : la phrase d'abord
