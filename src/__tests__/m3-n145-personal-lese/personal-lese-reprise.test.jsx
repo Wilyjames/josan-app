@@ -31,6 +31,7 @@
 import { describe, it, expect, beforeAll, afterAll, beforeEach, afterEach, vi } from "vitest";
 import { Buffer } from "node:buffer";
 import { createElement } from "react";
+import { FENSTER_SCHWACH_MS } from "../../data/leseSammler.js";   // 25.12 : après une panne, le lecteur groupé (AN) attend jusqu'à 400 ms avant de partir
 
 const jwt = ["e30", Buffer.from(JSON.stringify({ sub: "00000000-0000-4000-8000-000000001451", role: "authenticated" })).toString("base64url"), "x"].join(".");
 const store = new Map();
@@ -137,7 +138,7 @@ describe("n°145 · AN : la lecture tombe → l'erreur se dit en ≤ 3 s, avec �
     antwort = (url) => (url.includes("state%3Averwaltung")
       ? json({ value: JSON.stringify({ dokumentTypen: [{ id: "t-m", name: "BANC-Spiegel", kategorie: "schein" }] }), version: 5, updated_at: "2026-11-22T00:00:00Z" }, 200)
       : json(null, 200));
-    const erst = ST.sGet("state:verwaltung", null); await vi.advanceTimersByTimeAsync(100); await erst;
+    const erst = ST.sGet("state:verwaltung", null); await vi.advanceTimersByTimeAsync(FENSTER_SCHWACH_MS + 100); await erst;
     for (const k of Object.keys(ST.MEM)) delete ST.MEM[k];
     await vi.advanceTimersByTimeAsync(60000);
     antwort = () => json({ message: "bank" }, 503);
@@ -160,7 +161,7 @@ describe("n°145 · AN : la lecture tombe → l'erreur se dit en ≤ 3 s, avec �
       ? json({ value: JSON.stringify({ dokumentTypen: [{ id: "t-b", name: "BANC-Schein", kategorie: "schein" }] }), version: 3, updated_at: "2026-11-22T00:00:00Z" }, 200)
       : json(null, 200));
     const relu = QC.invalidateQueries({ queryKey: ["verwaltung"] });   // = vw.refresh, que le bouton appelle
-    await vi.advanceTimersByTimeAsync(500); await relu;
+    await vi.advanceTimersByTimeAsync(3 * FENSTER_SCHWACH_MS + 200); await relu;   // trois lectures de suite, chacune dans sa fenêtre
     const h = schirm();
     expect(imSkelett(h)).toBe(false);
     expect(erneutKnopf(h)).toBe(false);
@@ -172,7 +173,7 @@ describe("n°145 · AUS (personal:lese_reprise_1122), A1 AN : une seule reprise 
     antwort = (url) => (url.includes("state%3Averwaltung")
       ? json({ value: JSON.stringify({ dokumentTypen: [] }), version: 5, updated_at: "2026-11-22T00:00:00Z" }, 200)
       : json(null, 200));
-    const erst = ST.sGet("state:verwaltung", null); await vi.advanceTimersByTimeAsync(100); await erst;
+    const erst = ST.sGet("state:verwaltung", null); await vi.advanceTimersByTimeAsync(FENSTER_SCHWACH_MS + 100); await erst;
     for (const k of Object.keys(ST.MEM)) delete ST.MEM[k];   // l'écran rouvert à froid (onglet rechargé : le miroir reste, la mémoire non)
     await vi.advanceTimersByTimeAsync(60000);   // la copie confirmée a vieilli : la tête de version repart
     antwort = () => json({ message: "bank" }, 503);

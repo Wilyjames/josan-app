@@ -1292,12 +1292,17 @@
    ]
   },
   "src/modules/ln/components/SakraKanal.jsx": {
-   "lignes": 220,
+   "lignes": 223,
    "tranches": [
     [
      1,
      220,
      "Ancien canal Sakra (state:sakrakanal via useSakraKanal, hooks.js) monté seulement sans fil Team : envoi avec clé clientRequestId (anti-double), destinataires par chips, rattachement à une Baustelle, texte gardé jusqu'à la réponse ; épingles (darfPinnen, pinUmschalten), retrait d'un message avec motif (frage) ; marquage lu à l'ouverture (alsGelesenLeise) ; membres avec ContactActions. Les écritures sont dans hooks.js/kanalGesten.js (hors lot). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     221,
+     223,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : 25.12 : der Kanal zeigt die Dateien einer Nachricht (TeamAnhang) ; Schreiben und Zurücknehmen unverändert."
     ]
    ]
   },
