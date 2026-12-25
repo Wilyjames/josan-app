@@ -21,7 +21,8 @@ Leistungsnachweis=leistungnachweis|Leistungsnachweise=leistungnachweise|Nachweis
 Absperrgitter|Absperrbake|Warnleuchte|Warnleuchten|Handlampe|Handlampen|Warnweste|Warnwesten|Warnjacke|Handschuhe|Sicherheitsschuhe|Mietgerät|Mietmaterial|Aufgabe|Aufgaben|Unterkunft|Unterkünfte|Unterschrift
 Nachtschicht=nachtschickt|Nachtschichten=nachtschickten|Frühschicht=fruhschickt|Spätschicht=spatschickt|Tagschicht=tagschickt|Doppelbelegung|Doppelbelegungen=doppelbelegen|Wochenplan|Einsatzplan|Wochenende|Feierabend|Treffpunkt|Arbeitszeit|Pausenzeit
 Bahnübergang|Bahnübergangsposten|Sicherungsaufsicht=sicherungaufsicht|Sicherungsposten=sicherungposten|Bauleiter|Bauleitung|Teamleiter|Einsatzleiter|Einsatzleitung|Verwaltung|Geschäftsführung|Weihnachten=weihnacht|Feiertag|Feiertage
-freigeben|freigegeben|genehmigen|ablehnen|aufräumen|eintragen|einplanen|austauschen|überfällig=uberfallik|unterschrieben|verschicken|anrufen|abgegeben|abgelaufen`.split(/[|\n]/);
+freigeben|freigegeben|genehmigen|ablehnen|aufräumen|eintragen|einplanen|austauschen|überfällig=uberfallik|unterschrieben|verschicken|anrufen|abgegeben|abgelaufen|gemacht|bestellen|angenommen
+Unfall|Parkplatz|Tankstelle|Sprache|Türkisch|Polnisch|Rumänisch|Samstag|Dienstag|Donnerstag|Mittwoch|Kleinwagen`.split(/[|\n]/);
 const WORT = new Map(); let LANG = 2;
 for (const z of GANZ) { const [w, auch] = z.trim().split("="); for (const a of [w, ...(auch ? auch.split(",") : [])]) for (const weich of [false, true]) if (!WORT.has(klang(a, weich))) WORT.set(klang(a, weich), w); }
 LANG = 4;
