@@ -11,7 +11,7 @@ import { tt } from "../../i18n.js";
 import { berlinTag } from "../../lib/dates.js";
 import { ausfuehren, machbarLesen, wahlLesen, werJetzt, wissenLesen, zuruecknehmen } from "../../lib/zwilling/loesen/ausfuehren.js";
 import { knoepfeFuer, loesungenFuer, loesungMit } from "../../lib/zwilling/loesen/register.js";
-import { druckMerken, druckPlan, druckVergessen, druckZurueck, merkzettel } from "../../lib/zwilling/loesen/gelernt-speicher.js";
+import { druckMerken, druckPlan, druckVergessen, druckZurueck, merkzettel, speicherWarten } from "../../lib/zwilling/loesen/gelernt-speicher.js";
 import { dingeRein } from "../../lib/zwilling/loesen/vertrag.js";
 import { relaisLesen, relaisSatz } from "../../lib/zwilling/loesen/relais.js";
 import { mitGemeint } from "../../lib/zwilling/loesen/meldung.js";
@@ -110,6 +110,9 @@ function Stelle({ wer, ursache, alle: roh, onErledigt, klein = false, kleid = "l
     return () => { da = false; };
   }, [klein, ursache, dinge, wer.drole, tueren, runde]);
 
+  // Das Gedächtnis des Kontos kommt vielleicht erst nach der Zeichnung an (erste Öffnung auf diesem Gerät) : dann gilt es noch, solange hier niemand gedrückt hat.
+  useEffect(() => { if (klein) return undefined; let da = true; speicherWarten().then(() => { if (da && !vonHand.current && !amWerk.current) setMerk((alt) => { const neu = merkzettel(wer); return JSON.stringify(neu) === JSON.stringify(alt) ? alt : neu; }); }); return () => { da = false; }; }, [klein, wer.drole]);   // eslint-disable-line react-hooks/exhaustive-deps -- einmal je Zeichnung
+
   /** Ein Druck, ein Lauf : der zweite wartet nicht, er fällt weg. */
   const lauf = async (name, tun, danach) => {
     if (amWerk.current || laeuftHier(ort)) return; amWerk.current = true; laeuftSetzen(ort, true); setLaeuft(name); setSatz(null); let r;
@@ -119,7 +122,7 @@ function Stelle({ wer, ursache, alle: roh, onErledigt, klein = false, kleid = "l
   };
   const los = (k, eingabe = "") => { const wahl = vonHand.current && !klein ? druckPlan({ ursache, loesung: k.id, dinge, wer, geht: lage.geht }) : null; return lauf(k.id, () => tueren.ausfuehren({ ursache, loesung: k.id, dinge, eingabe, wer: tueren.werJetzt() }), (r) => {
     if (r.neu && lebt.current) setLage((l) => ({ nr: l.nr + 1, geht: l.geht }));   // der Plan war inzwischen anders, neu gerechnet : die Knöpfe nennen jetzt die nächste Lösung
-    if (r.getan.length) { const gewaehlt = druckMerken(wahl, wer); erledigtLegen(ort, gewaehlt ? { ...r, gewaehlt } : r); beweisLegen(ort, r, (b) => { if (b.stand === "offen" && onErledigt) onErledigt({ getan: [], nicht: b.offen, text: b.satz, wiederOffen: true }); }); setAuf(null); } else setSatz({ text: r.text, nein: true, nicht: r.nicht.length > 1 || (r.nicht[0] && r.nicht[0][1] !== r.text) ? r.nicht : [] });
+    if (r.getan.length) { const gewaehlt = druckMerken(wahl, wer); erledigtLegen(ort, gewaehlt ? { ...r, gewaehlt } : r); beweisLegen(ort, r, (b) => { if (b.stand === "offen" && onErledigt) onErledigt({ getan: [], nicht: b.offen, text: b.satz, wiederOffen: true }); }); setAuf(null); } else setSatz({ text: r.text, nein: true, nicht: r.nicht.length > 1 || (r.nicht[0] && ![r.text, "Nicht geändert."].includes(r.nicht[0][1])) ? r.nicht : [] });
   }); };
   const zurueck = () => lauf("zurueck", () => tueren.zuruecknehmen(fertig.zurueck, fertig.getan, tueren.werJetzt()), (r) => { if (r.getan.length) { beweisWeg(ort); druckZurueck(fertig.gewaehlt, wer); erledigtLegen(ort, null); setSatz({ text: r.text, nein: false, nicht: r.nicht }); } else setSatz({ text: r.text, nein: true, nicht: [] }); });
   const druck = (k) => { setSatz(null); if ((k.eingabe && k.eingabe.length) || k.bestaetigen) setAuf((x) => (x && x.id === k.id ? null : k)); else { setAuf(null); los(k); } };

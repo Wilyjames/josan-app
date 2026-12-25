@@ -91,18 +91,21 @@ function zusammenKorrigiert(q, x, z) {
 /** Un écran à ouvrir et un ordre qui attend son « Ja » : l'écran passe devant et n'emporte personne ; la carte reste sous les yeux, « ja » la touche. */
 const SCHIRM = /^(?:bitte\s+|dann\s+|(?:josan|w[iy]l+(?:[iy]e?|ey)),?\s+)*(?:öffne|oeffne|zeig|geh)\S*(?![\p{L}])/iu;
 export const teileOrdnen = (l) => { const s = l.filter((t) => SCHIRM.test(t)); return s.length && s.length < l.length ? { l: [...s, ...l.filter((t) => !SCHIRM.test(t))], bleib: true } : { l, bleib: false }; };
-const TUN = /^(?:bitte\s+|dann\s+|(?:josan|w[iy]l+(?:[iy]e?|ey)),?\s+)*(?:(?:schick|send|schreib|sag|gib|teil|informier|meld|beantrag|bestätig|trag|erinner|weis|erstell|mach|leg|plan|verschieb|tausch|such|find|öffne|oeffne|zeig|druck|exportier|lad|lies|prüf|genehmig|lehn|ordne|setz|nimm|stell|stornier|kopier|duplizier|füll|buch|frag|forder|fordr|start|schließ|sperr|berechn|rechn|übersetz|bereit|vergib|verteil|vergleich|halt)\S*|ich\s+(?:brauche|bin|möchte|will|komme|muss)|mein\S*)(?![\p{L}])/iu;
+const TUN = /^(?:bitte\s+|dann\s+|(?:josan|w[iy]l+(?:[iy]e?|ey)),?\s+)*(?:(?:schick|send|schreib|sag|gib|teil|informier|meld|beantrag|bestätig|trag|erinner|weis|erstell|mach|leg|plan|verschieb|tausch|such|find|öffne|oeffne|zeig|druck|exportier|lad|lies|prüf|genehmig|lehn|ordne|setz|nimm|stell|stornier|kopier|duplizier|füll|buch|frag|forder|fordr|start|schließ|sperr|berechn|rechn|übersetz|bereit|vergib|verteil|vergleich|halt|änder|versetz|pack|streich|verlänger|ersetz)\S*|ich\s+(?:brauche|bin|möchte|will|komme|muss)|mein\S*)(?![\p{L}])/iu;
 const LOS = "(?:(?:und|dann|danach|außerdem|anschließend|bitte)\\s+)", STARK = new RegExp(`\\p{L}{2,}[)“"]?[.!;]\\s+${LOS}*|\\d+[.!;]\\s+${LOS}+|,?\\s+und\\s+(?:dann|danach|außerdem|anschließend)\\s+`, "giu"), WEICH = new RegExp(`${STARK.source}|,?\\s+und\\s+|,\\s+(?:dann|danach)\\s+`, "giu");
 /** « sag ihm Bescheid » sans texte : le texte vient de l'ordre d'avant. */
 export const BESCHEID = /^(?:bitte\s+|dann\s+)*(?:sag|gib)\S*\s+(?:bitte\s+)?(?:(ihnen|beiden|den\s+beiden|allen\s+beiden)|(.+?))\s+(?:bitte\s+|auch\s+|noch\s+)*bescheid[\s.!]*$/iu;
 export const istBescheid = (s) => BESCHEID.test(txt(s));
+/** « Setz Kira am Dienstag nach Testdorf und nimm Joris raus » : ohne eigenen Tag gilt für raus und rein der Tag davor (A1). */
+const TAG_IN = new RegExp(`(?:^|\\s)(${TAGWORT})(?=$|[\\s,.!])`, "iu"), RAUS_REIN = /^(?:nimm|hol|setz|pack|plan|trag|mach|gib)\S*\s[^:]*\s(raus|heraus|rein|runter|weg|frei|ein)[\s.!]*$/iu;
+const tagMit = (l, r) => { const t = RAUS_REIN.test(r) && !TAG_IN.test(r) ? TAG_IN.exec(l) : null; return t ? r.replace(/\s(raus|heraus|rein|runter|weg|frei|ein)[\s.!]*$/iu, (_, w) => ` ${/^(?:heute|morgen|übermorgen)$/iu.test(t[1]) ? "" : "am "}${t[1]} ${w}`) : r; };
 /** Un ordre, puis un autre. Après « : » le texte appartient au message : seule une vraie fin (« . Dann … », « und dann … ») l'arrête. `null` : une seule phrase. */
 export function teileOrdre(q, istOrdre, welt = null) {
   const s = txt(q); if (s.length > 600 || /\?\s*$/u.test(s) || !TUN.test(s) || ersatzFragen(s)) return null; const c = s.search(/:\s/u);
   for (const m of s.matchAll(WEICH)) {
     const wort = /^[\p{L}\d]/u.test(m[0]) ? /^[\p{L}\d]+[)“"]?/u.exec(m[0])[0].length : 0, l = txt(s.slice(0, m.index + wort)); let r = txt(s.slice(m.index + m[0].length)); if (c >= 0 && m.index > c && !/und\s+(?:dann|danach|außerdem|anschließend)|[.!;]\s+(?:und|dann|danach|außerdem|anschließend)\s/iu.test(m[0])) continue;
     if (!TUN.test(l) || !TUN.test(r) || !istOrdre(l) || (/\bersatz\b/iu.test(l) && /^(?:plan|setz|trag|teil)\S*\s+(?:ihn|ihm|sie|den|die)\b.*\b(?:ein|rein)[\s.!]*$/iu.test(r))) continue; const p = personenImSatz(l.split(/:\s/u)[0], leuteVon(welt)), kopf = r.split(/:\s/u)[0]; if (p.personen.length === 1 && /\b(?:ihn|ihm|ihr)\b/iu.test(kopf)) r = r.replace(/\b(?:ihn|ihm|ihr)\b/iu, () => p.personen[0].name);
-    const mehr = teileOrdre(r, istOrdre, welt) || (istOrdre(r) || istBescheid(r) ? [r] : null); if (mehr) return [l, ...mehr];
+    r = tagMit(l, r); const mehr = teileOrdre(r, istOrdre, welt) || (istOrdre(r) || istBescheid(r) ? [r] : null); if (mehr) return [l, ...mehr];
   }
   return null;
 }

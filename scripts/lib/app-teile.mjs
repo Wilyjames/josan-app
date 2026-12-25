@@ -182,6 +182,7 @@ export function leserSpaeter(code) {
       const id = eltern && eltern.type === "AwaitExpression" && gross && gross.type === "VariableDeclarator" && gross.id.type === "ObjectPattern" ? gross.id : null;
       if (!id || !id.properties.length || id.properties.some((p) => p.type !== "Property" || p.computed || p.key.type !== "Identifier")) throw new Error("app-teile : import() d'App.jsx sans les noms attendus ; écrire « const { Nom } = await import(…) »");
       aus.push({ n: n.source, namen: id.properties.map((p) => p.key.name), quelle: n.source.value }); }
+    if (n.type === "CallExpression" && n.callee && n.callee.name === "__mitAppStil") { geh(n.arguments, eltern, gross); return; }   // S5 25.12 : css-datei-1223.mjs a déjà entouré l'import() (la feuille d'abord) ; le nom attendu est au même endroit
     for (const k of Object.keys(n)) if (k !== "type" && k !== "start" && k !== "end") geh(n[k], n, eltern);
   };
   geh(parseAst(code, { lang: "jsx" }).body, null, null); return aus;
