@@ -37,7 +37,7 @@ z7	chefin	Stufe 2 für den Zwilling
 z8	chefin	Der Zwilling soll heute Nacht nichts machen
 z9	chefin	Die erste Sache schau ich mir morgen an
 e1	master	mach die KI mal aus
-e2	chefin	Merk dir: Musti heißt Baustelle Musterstadt
+e2	master	Merk dir: Musti heißt Baustelle Musterstadt
 e3	master	Gib dem Fuhrpark Schreibrecht für Material
 e4	chefin	Die Frist für Tankbelege auf 48 Stunden setzen
 e5	chefin	Notenregel LN verspätet auf 4 Punkte Abzug
@@ -53,3 +53,13 @@ n3	chefin	Pack das Gespräch mit Dario Beispiel ins Archiv
 n4	chefin	Hol die Unterhaltung mit Dario Beispiel aus dem Archiv zurück
 n5	chefin	setz mein status uff pause, für eine Stunde
 n6	fuhrpark	Kannst du alle an ihre fälligen Aufgaben erinnern?
+f1	chefin	Leg mir eine Aufgabe an: Lampen zählen bis Montag /// und eine für den Fuhrpark: Reifen zählen bis Freitag
+f2	chefin	Erinner die Verwaltung an die offenen Nachweise /// und den Fuhrpark auch
+f3	chefin	Neues Wochenziel
+f4	statistiker	Gib dem Fuhrpark Schreibrecht für Material
+f5	lohn	Mach die KI mal aus
+f6	teamleiter	Monatsbericht Dezember schreiben: Zwei Baustellen fertig
+f7	chefin	Neues Wochenziel für den Fuhrpark: Alle Reifen gewechselt /// und für die Verwaltung: Ablage leer
+f8	chefin	delegier das an den fuhrpark: Winterreifen prüfen bis Freitag /// und am Montag auch
+f9	chefin	Frag den Fuhrpark, ob Kombi 3 frei ist /// und die Verwaltung auch
+e8	chefin	Merk dir: Musti heißt Baustelle Musterstadt

@@ -1,7 +1,7 @@
 // ZWILLING-SMART-1, 25.12.2026 (ordre du Chef : « toutes les phrases, il doit pouvoir le faire ») — AUFGABEN, ZWILLING, KOORDINATION, BERICHTE, NACHRICHTEN UND EINSTELLUNGEN, WIE MAN SIE SAGT.
 // Die Karten gibt es alle schon ; sie lasen nur ihren einen Satz. Hier steht, in welcher Wendung derselbe Auftrag noch gesagt wird : das DING (Aufgabe, Lektion, Kette …) und was damit GETAN wird, in beliebiger Folge. Heraus kommt der Satz, den die Karte liest.
 // Regeln : nur Wörter dieser sieben Bereiche ; was nach dem Doppelpunkt steht, bleibt, wie es gesagt ist ; fehlt etwas, fragt die Karte oder diese Datei, mit Knöpfen ; im Zweifel `null`, dann liest, wer bisher las. PUR : nichts wird geschrieben.
-import { txt, klein, maVon, orteIm, abteilungIm, tagLesen, datumZahlen, TAGWORT, ABTEILUNG } from "../handelnBueroHilfe.js"; import { schriftdeutsch } from "./klartextWorte.js"; import { ausNebensatz } from "../ausNebensatz1225.js"; import { personenImSatz } from "../handelnEmpfaenger.js";
+import { txt, klein, maVon, orteIm, abteilungIm, tagLesen, datumZahlen, TAGWORT, ABTEILUNG } from "../handelnBueroHilfe.js"; import { WORT as WORT_VOLL } from "./schickDas.js"; import { schriftdeutsch } from "./klartextWorte.js"; import { ausNebensatz } from "../ausNebensatz1225.js"; import { personenImSatz } from "../handelnEmpfaenger.js";
 import { korbOrdre } from "./korb1224.js"; import { anzeigeTag, berlinTag, berlinTagPlus } from "../../../lib/dates.js"; import { DROLE_LABEL } from "../../../lib/roles.js";
 
 const W = (l) => new RegExp(`(?:^|[^\\p{L}])(?:${l})(?!\\p{L})`, "iu"), gross = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s), ENDE = /[\s.!?,;:]+$/u;
@@ -309,4 +309,27 @@ const LESER = [sache, knoepfe, selbst, planZiel, berichte, verlauf, einstellunge
 export function smart1Satz(roh, { welt = null, jetzt = new Date() } = {}) {
   const s = txt(roh); if (!s || s.length > 400 || s.startsWith("⇢")) return null; const z = { welt, jetzt }, x = teile(s, jetzt); if (!x.kopf || UNKLAR.test(s)) return null;
   for (const l of LESER) { const r = l(l === zwilling ? x : hauptsatz(x), z); if (r) return typeof r === "string" ? { satz: r.replace(/\s+/gu, " ").trim() } : { frage: r.frage, wahl: r.wahl }; } return null;
+}
+
+/** Der zweite Schritt : « und eine für den Fuhrpark: Reifen zählen », « und den Fuhrpark auch », « und morgen auch ». Gilt nur nach einer Aufgabe, einer Frage, einer Erinnerung oder einem Wochenziel ; `davor` ist der Satz dieser Karte. */
+const MASKULIN = /^(?:fuhrpark)$/u, SAECHLICH = /^(?:projektmanager|qm|lnb)$/u;
+const FORM = [
+  [/^(?:Leg\s+mir\s+eine\s+Aufgabe\s+an|Weise\s+.+?\s+eine\s+Aufgabe\s+zu):\s+(.+)$/u, (w, t) => (w ? `Weise ${w.wem} eine Aufgabe zu: ${t}` : `Leg mir eine Aufgabe an: ${t}`), true],
+  [/^Erinnere?\s+(?:die|den|das)\s+[\p{L}-]+\s+an\s+(.+)$/u, (w, t) => (w ? `Erinnere ${w.wen} an ${t}` : null)],
+  [/^Frag\s+(?:die|den|das)\s+[\p{L}-]+(?=[:,])([:,]\s.+)$/u, (w, t) => (w ? `Frag ${w.wen}${/^[:,]/u.test(t) ? t : `: ${t}`}` : null)],
+  [/^Setz\s+das\s+Wochenziel(?:\s+für\s+(?:die|den|das)\s+[\p{L}-]+)?:\s+(.+)$/u, (w, t) => (w ? `Setz das Wochenziel für ${w.wen}: ${t}` : null)],
+];
+export function smart1Folge(roh, davor, { jetzt = new Date() } = {}) {
+  const s = txt(roh).replace(/[\s.!]+$/u, ""), alt = txt(davor); if (!alt || s.length > 200 || !/^(?:und|auch|dasselbe|das\s+gleiche|das\s+selbe|genauso|noch\s+(?:eine|mal)|nochmal)(?!\p{L})/iu.test(s) || /\?$/u.test(s)) return null;
+  const f = FORM.map(([re, neu, aufgabe]) => ({ m: re.exec(alt), neu, aufgabe })).find((x) => x.m); if (!f) return null;
+  const teil = /^([^:]+):\s+(.+)$/u.exec(s), kopf = teil ? teil[1] : s, text = teil ? teil[2] : "", abt = abteilungIm(kopf), tag = tagIm(teil ? text : kopf, jetzt);
+  const rein = klein(kopf).replace(/[,.]/gu, " ").replace(/(?:^|\s)(?:und|auch|dasselbe|das\s+gleiche|das\s+selbe|genauso|noch|nochmal|mal|bitte|eine?n?|aufgabe|für|an|bei|beim|zu|die|der|den|dem|das|mich|mir|einmal|bis|am)(?=\s|$)/gu, " ").replace(/(?:^|\s)(?:und|noch|mal|die|der|den|dem|das|eine?n?|am|bis)(?=\s|$)/gu, " ").trim();
+  const wort = abt ? WORT_VOLL[abt] : null; if (abt && !wort) return null;
+  if (!abt && rein && !(f.aufgabe && !teil && tag)) return null;   // ein Name oder etwas anderes : nicht geraten
+  if (abt && rein.split(/\s+/u).filter((w) => abteilungIm(w) !== abt && !/^(?:ln|abteilung|büro)$/u.test(w)).length) return null;
+  const fuer = abt ? { wem: `${MASKULIN.test(abt) || (SAECHLICH.test(abt) && abt !== "lnb") ? "dem" : "der"} ${wort}`, wen: `${MASKULIN.test(abt) ? "den" : SAECHLICH.test(abt) && abt !== "lnb" ? "das" : "die"} ${wort}` } : null;
+  const vorher = f.aufgabe && !abt && !/(?:^|\s)(?:mich|mir)(?!\p{L})/iu.test(kopf) ? /^Weise\s+(.+?)\s+eine\s+Aufgabe/u.exec(alt) : null, wer = fuer || (vorher ? { wem: vorher[1] } : null);
+  if (text) { if (f.aufgabe) { const neu = smart1Satz(`${wer ? `Weise ${wer.wem} eine Aufgabe zu` : "Leg mir eine Aufgabe an"}: ${text}`, { jetzt }); return neu && neu.satz ? neu : null; } const n = f.neu(fuer, gross(text)); return n ? { satz: n } : null; }
+  if (!f.aufgabe) { const n = f.neu(fuer, f.m[1]); return n ? { satz: n } : null; }
+  if (!abt && !tag) return null; const titelAlt = tag ? `${f.m[1].replace(/,?\s+bis\s+[\d.]+$/u, "")}, bis ${tag.de}` : f.m[1]; return { satz: f.neu(wer, titelAlt) };
 }
