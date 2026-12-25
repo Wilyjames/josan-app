@@ -13,6 +13,7 @@ import { anschlussBauen } from "../../../../modules/planspielFassung/direkt/ansc
 import { PB_TUER as T, planbedarfWissenSetzen } from "../u-planbedarf.js";
 import { planbedarfTueren } from "../u-planbedarf-tueren.js";
 import { knoepfeFuer } from "../register.js";
+import { dossierSetzen } from "../beweis-lauf.js";
 
 const VZUL = { agl1: 120, ngl1: 110, ngl2: 80 }, modell = siplaModell(schulfall({ ngl1: { massnahme: 4 }, ngl2: { massnahme: 2 }, tabellen: { vzul: VZUL, v: { agl1: 0, ngl1: 110, ngl2: 80 }, fahrten: { agl1: "Nein", ngl1: "Ja, aus beiden", ngl2: "Ja, aus beiden" } } }));
 const art = (id, name, kategorie, einheit, bestand) => ({ id, name, kategorie, einheit, bestand, mindest: 0, preis: 0 }), LAGER = { inventar: [art("a-sh2", "SH2 Scheibe", "sh2_scheiben", "Stück", 1), art("a-wg", "Warngeber", "atws_komponenten", "Stück", 1), art("a-fa", "FA Normal", "absperrung", "Meter", 4000)], bewegungen: [], miete: [] };
@@ -54,6 +55,10 @@ describe("Material laut Sicherungsplan", () => {
   it("ein Plan von gestern, ohne Bedarf in der Liste : er wird aus dem Dossier gelesen, geschrieben wird nichts ; ohne Schicht im Plan liest niemand", async () => {
     an = false; await ablegen(); an = true; const alt = [await eintrag()], davor = JSON.stringify(MEM); expect("bedarf" in alt[0]).toBe(false); const [neu] = await bedarfNachlesen(alt, { weeks, heute: TAG }); expect(neu.bedarf.p.length).toBeGreaterThan(1); expect(JSON.stringify(MEM)).toBe(davor);
     expect(await bedarfNachlesen(alt, { weeks: [], heute: TAG })).toBe(alt); expect(await bedarfNachlesen(alt, { weeks, heute: "2026-04-01" })).toBe(alt); an = false; expect(await bedarfNachlesen(alt, { weeks, heute: TAG })).toBe(alt);
+  });
+  it("schon vorgemerkt : kein zweites Mal, und der Knopf geht (A4)", async () => {
+    await ablegen(); const todos = [], x = haus({ koordination: async () => ({ uebersicht: async () => ({ todos }), todoSpeichern: async (t) => { todos.push({ ...t, status: "offen" }); return { id: "t1" }; } }) }), D = planbedarfTueren(x.H), ding = [{ id: ID, name: "Material" }], da = () => knoepfeFuer("material", ding, WER).knoepfe.some((k) => k.id === "planbedarf-bestellen");
+    await D[T.WISSEN]({ dinge: ding }, WER); expect(da()).toBe(true); dossierSetzen(true); expect((await D[T.BESTELLEN]({ dinge: [ID] }, { ...WER, relais: [{ u: "material", id: ID, zu: ID }] })).getan).toEqual([ID]); dossierSetzen(null); expect(todos[0].refId).toBeUndefined(); /* das Reservieren schließt die Bestellung nicht mit */ const r = await D[T.BESTELLEN]({ dinge: [ID] }, WER); expect(r.getan).toEqual([]); expect(r.text).toBe("Die Bestellung steht schon bei den Aufgaben der Materialwirtschaft."); expect(todos).toHaveLength(1); await D[T.WISSEN]({ dinge: ding }, WER); expect(da()).toBe(false);
   });
   it("Lager oder Plan nicht gelesen : nichts geschieht, der Satz sagt es", async () => { await ablegen(); const D = planbedarfTueren(haus({ lager: async () => { throw new Error("weg"); } }).H); for (const t of [T.PLAN, T.LAGER, T.BESTELLEN]) expect((await D[t]({ dinge: [ID] }, WER)).text).toBe("Das Lager ist gerade nicht gelesen. Es wurde nichts geändert."); expect(matZahl()).toEqual([0, 0]); expect((await planbedarfTueren(haus({ haus: () => null }).H)[T.PLAN]({ dinge: [ID] }, WER)).getan).toEqual([]); });
 });

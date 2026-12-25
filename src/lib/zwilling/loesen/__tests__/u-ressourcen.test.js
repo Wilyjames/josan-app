@@ -105,7 +105,7 @@ describe("Material", () => {
     r = await druck("material", "material-umbuchen", [E], "material", "Testdorf BÜ"); expect(r.namen).toEqual(["3 × Megafon von Testdorf BÜ, Dario Beispiel nimmt an"]); expect(stand("k").jeBaustelle).toMatchObject({ "Testdorf BÜ": 1, "Hanau Hbf": 3 }); await r.weg(); expect(stand("k").jeBaustelle["Testdorf BÜ"]).toBe(4);
     M().nichtErhalten.push({ id: "n1", artikelId: "h", artikel: "Handlampe", menge: 2, baustelle: "Hanau Hbf", person: "Alba Testmann", maId: "m1", datum: "2026-12-24", gemeldetAm: "2026-12-24T06:00:00Z" }); r = await druck("material", "material-geben", ["nichterhalten:n1"], "material"); expect(r.namen).toEqual(["2 × Handlampe an Alba Testmann"]);
     expect((await TUEREN.rsUmbuchenWahl({ dinge: [E.id], namen: { [E.id]: E.name } }, wer("material")))).toEqual([["Testdorf BÜ", "Testdorf BÜ", "4 dort"]]);
-    const b = await druck("material", "material-bestellen", [E], "material"); expect(b.namen).toEqual(["3 × Megafon für Hanau Hbf, bis 25.12.2026"]); expect((await druck("material", "material-bestellen", [D], "material")).text).toContain("Es fehlt nur die Ausgabe");
+    const b = await druck("material", "material-bestellen", [E], "material"); expect(b.namen).toEqual(["3 × Megafon für Hanau Hbf, bis 25.12.2026"]); expect((await druck("material", "material-bestellen", [E], "material")).text).toContain("steht schon bei den Aufgaben"); expect((await druck("material", "material-bestellen", [D], "material")).text).toContain("Es fehlt nur die Ausgabe");
   });
 });
 
