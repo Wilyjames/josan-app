@@ -66,6 +66,20 @@ const re = (a) => ({ rolle: a.profil, schreibRechte: a.schreibRechte });
 export async function periodeSetzen({ fahrzeugId, maId, name, zeitVon, zeitBis, ruf, von, ...a }, HAUS) { await (await HAUS.fuhr()).zuordnungPeriodeSpeichern({ fahrzeugId, mitarbeiterId: maId, mitarbeiterName: name, von: zeitVon, bis: zeitBis, akteur: von, clientRequestId: ruf, ...re(a) }); return { ok: true }; }
 export async function periodeWeg({ ruf, ...a }, HAUS) { const R = await HAUS.fuhr(), z = L((await R.uebersicht()).zuordnungen).find((x) => x.clientRequestId === ruf); if (!z) throw new Error("Diese Zuteilung ist nicht mehr da."); await R.zuordnungPeriodeLoeschen({ id: z.id, grund: RUECK, ...re(a) }); return { ok: true }; }
 
+// ---------- « … braucht ein Fahrzeug » : die Anfrage einer Person an den Fuhrpark ----------
+export async function wunsch(id, HAUS, wer) {
+  const q = await HAUS.lesen("rsFuhrpark"), a = L(q.fahrzeugAnfragen).find((x) => x.id === id && !x.deletedAt); if (!a) return { grund: "Diese Fahrzeug-Anfrage gibt es nicht mehr." }; if ((a.status || "offen") !== "offen") return { grund: `Die Anfrage von ${txt(a.maName)} ist schon beantwortet.` };
+  const { fuehrerscheinSperrTextFuerZeitraum } = await import("../../../modules/fuhrpark/logic.js"), heute = berlinTag(wer.jetzt), ohne = !a.maId || !!fuehrerscheinSperrTextFuerZeitraum((q.fuehrerscheine || {})[a.maId], txt(a.maName), heute, heute); return { q, a, heute, ohne, maId: txt(a.maId), name: txt(a.maName) };
+}
+const wunschFrei = async (x, bis) => { const l = await frei({ q: x.q, F: await fahrten(), b: { von: x.heute, bis: bis || x.heute, maId: x.maId, plaetzeNoetig: 1 } }), will = l.findIndex((v) => v.fahrzeugId === x.a.fahrzeugId); return will > 0 ? [l[will], ...l.slice(0, will), ...l.slice(will + 1)] : l; };   // das gewünschte zuerst
+export async function wunschWahl(id, HAUS, wer) { const x = await wunsch(id, HAUS, wer); return x.grund || x.ohne ? [] : alsWahl(await wunschFrei(x), x.q); }
+export async function wunschSchritt(id, HAUS, wer, { fahrzeug = "", bis = "" } = {}) {
+  const x = await wunsch(id, HAUS, wer); if (x.grund) return x.grund; if (!x.maId) return `${x.name} hat kein Konto in der App. Trag das Fahrzeug bitte im Fuhrpark ein.`; if (x.ohne) return OHNE_SCHEIN(x); if (bis && bis < x.heute) return "Dieses Datum ist schon vorbei.";
+  const v = (await wunschFrei(x, bis)).find((y) => y.fahrzeugId === txt(fahrzeug)); if (!v) return "Dieses Fahrzeug ist in dieser Zeit nicht frei.";
+  return { porte: "rsWunschJa", fest: true, wer: `${x.name}: ${kz(v)}`, hinweis: "Die Person hat die Zusage schon. Das Fahrzeug nimmst du im Fuhrpark wieder zurück.", args: { id, maId: x.maId, name: x.name, fahrzeugId: v.fahrzeugId, zeitVon: x.heute, zeitBis: bis || null, antwort: `Du bekommst ${kz(v)} ab heute${bis ? ` bis ${anzeigeTag(bis)}` : ""}. Bitte hol es beim Fuhrpark ab.`, ruf: `zwilling-wunsch-${id}-${Date.now().toString(36)}` } };
+}
+export async function wunschJa({ id, antwort, ...a }, HAUS) { await periodeSetzen(a, HAUS); try { await (await HAUS.fuhr()).fahrzeugAnfrageErledigen({ id, antwort, entscheidung: "bewilligt", ...re(a) }); } catch (e) { await periodeWeg(a, HAUS); throw e; } return { ok: true }; }
+
 // ---------- Fahrzeug-Problem einer Fahrgemeinschaft ----------
 /** → { grund } oder { p, fg, q, F, alle } : das offene Problem, seine Fahrt, der Fuhrpark. */
 async function fahrt(id, HAUS, wer) {
