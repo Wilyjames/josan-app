@@ -20,7 +20,7 @@ import { glockePalette, nichtStoerenPaletteLeser, paletteWeltMarkieren } from ".
 import { kopfMenuSetzen } from "./kopfMenu.js";
 import { teamPastilleAn } from "../maHeute/teamRest.js"; import TeamRestZaehler from "../maHeute/components/TeamRestZaehler.jsx";   // nuit 1121 : le reste de Team, sous interrupteur
 import { useGlockeSaatBereit } from "./paletteSaat.js";
-import { herkunftMerken, herkunftDurch, herkunftGeste, herkunftVergessen, herkunftZurueck } from "./standHerkunft.js"; import DeineLageKarte from "./DeineLage.jsx";
+import { herkunftMerken, herkunftDurch, herkunftGeste, herkunftVergessen, herkunftZurueck } from "./standHerkunft.js"; import DeineLageKarte from "./DeineLage.jsx"; import { zuAntraege } from "../../lib/navigation/zuAntraege.js";
 import { deineLageQuelle } from "./deineLageQuelle.js";
 import { zwillingNeuAn } from "../zwillingNeu/kern/schalter.js"; import { MeinStandZeile, MeinStandInhalt } from "../zwillingMa/Einstieg.jsx"; import { maErweitertAn, maZwillingSichtbarAn, MZ_TITEL, MZ_OEFFNEN } from "../zwillingMa/schalter.js";   // M3 08.12 : jumeau étendu MA (zwilling:ma_erweitert_1208 ; AUS : null, rien chargé)
 
@@ -65,7 +65,8 @@ export function KopfGesten({ altEl = null, zu = () => {}, onLage = null, lage = 
   };
   return (
     <div className="mx-rows" data-anker="ma-kopf-gesten">
-      {profil ? zeile(profil, "p") : null}
+      {profil ? zeile(profil, "p") : null}<button type="button" className="mx-row" data-anker="ma-kopf-antraege" onClick={() => { zu(); zuAntraege(); }}>
+        <span className="mx-ri" aria-hidden="true"><Ic n="doc" /></span><span className="mx-tx"><b>{tt("Anträge")}</b></span><Ic n="chev" /></button>
       {neben.map(zeile)}
       {/* DÉCISION A 03:25Z : « Deine Lage » (horizons, dimensions) passe ici au téléphone — zéro hauteur dans Heute. */}
       {lage && typeof onLage === "function" ? <button type="button" className="mx-row" data-anker="ma-kopf-lage" onClick={() => { zu(); onLage(); }}>
