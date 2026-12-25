@@ -18,11 +18,12 @@ export function themaGenannt(satz, titel) {
 }
 /** Der Titel ist ein Wort des Hauses (« Abrechnung in Zahlen »), niemand sagt ihn. Diese Wörter nennen das Thema wirklich (Z0, 25.12. : « was verdient Linus » hieß « nicht verstanden », statt zu sagen, wer es weiß). */
 const FELD = [
-  [/^lohn-/, /\b(\w*verdien\w*|lohn\w*|gehalt\w*|vorschuss\w*|vorschuess\w*|abrechnung\w*|stundensatz\w*|stundenlohn\w*|zuschlag\w*|azk|(?:euro|mehr) (?:pro|je|die) stunde|die stunde|(?:en|in) d[re]r? ston?d|auszahl\w*|brutto|netto|bekommt|kriegt|kricht)\b/],
+  [/^lohn-/, /\b(\w*verdien\w*|lohn\w*|loehne\w*|gehalt\w*|vorschuss\w*|vorschuess\w*|abrechnung\w*|stundensatz\w*|stundenlohn\w*|zuschlag\w*|azk|(?:euro|mehr) (?:pro|je|die) stunde|die stunde|(?:en|in) d[re]r? ston?d|auszahl\w*|brutto|netto|bekommt|kriegt|kricht)\b/],
   [/^(?:fz-|fg-|frei-f6$)/, /\b(fahrt\w*|tuev|tuv|hu|bus|busse|kombi|wagen|auto|autos|kastenwagen|kleinwagen|fahrzeug\w*|werkstatt|reifen|kennzeichen|fuehrerschein\w*|adac|versicher\w*|fahrer|faehrt|mitfahr\w*|xx ue)\b|\bnimmt\b.*\bmit\b/],
   [/^fuel-/, /\b(tank\w*|getankt|vertankt|sprit\w*|diesel|benzin|liter|kraftstoff\w*|quittung\w*)\b/],
-  [/^(?:pers-f(?:5|7|19|32)|plan-f8|koo-f4)$/, /\b(url[au]+b\w*|resturlaub|krank\w*|frei|abwesen\w*|fehlt|fehlen|ferien|antra?e?g\w*)\b/],
+  [/^(?:pers-f(?:5|6|7|19|32)|plan-f8|koo-f4)$/, /\b(url[au]+b\w*|resturlaub|krank\w*|frei|abwesen\w*|fehlt|fehlen|ferien|antra?e?g\w*)\b/],
   [/^pers-f(?:1|3|4|1[0-3]|31|37)$|^dok-f(?:1|2|20)$/, /\b(g ?25|g ?41|schein|scheine|ausweis\w*|nachweis\w*|unterweis\w*|untersuchung\w*|qualifik\w*|zertifik\w*|telefon\w*|handy\w*|nummer|adresse|schuhgroesse|stiefel|psa|helm|jacke|vertrag\w*|akte|papiere?|unterlagen)\b/],
+  [/^pers-f9$/, /\bwie ?viele (?:mitarbeiter\w*|leute|personen|beschaeftigte|angestellte)\b/],
   [/^pers-f(?:1[05-8]|2\d|30|35)$/, /\b(neu angefangen|vertrag\w*|wochenstunden|geburtstag\w*|steuerklasse|eintritt\w*|ausgetreten|angefangen|bei uns|neue? (?:mitarbeiter|leute)|probezeit|befristet\w*|personalnummer)\b/],
   [/^pers-f(?:17|38)$/, /\b(\w*jacken?|helme?|\w*schuhe|stiefel|psa|schutzkleidung|arbeitskleidung|handschuh\w*|\w*weste\w*|groessen?)\b/],
   [/^pers-f(?:1|2|4|12|31)$/, /\b(erste hilfe|ersthelfer|sipo|buep|bup|hbuep|sakra|sas|hib|bahnerder|planbar|einsetzbar|(?:kann|darf|hat) .*\b(?:machen|arbeiten|uebernehmen))\b/],
