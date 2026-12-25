@@ -7,49 +7,80 @@
 const DOSSIER = (() => {
   const MODI = ['jetzt', 'verlauf', 'simulation', 'vorschau'], WORT = { jetzt: 'Jetzt', verlauf: 'Verlauf', simulation: 'Simulation', vorschau: 'Vorschau' }, WOHER = { smart: 'Smart', assistent: 'Wily', wily: 'Wily', start: 'Start', wochenplan: 'Wochenplan' };
   const L = x => (Array.isArray(x) ? x : []), rein = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-  const D = () => S.dos || null, jetzt = () => { const d = D(); if (!d) return null; const { auf, spaet, ...r } = d; return { ...r, modus: MODI[S.modus] || 'jetzt' }; };
+  const D = () => S.dos || null, jetzt = () => { const d = D(); if (!d) return null; const { auf, spaet, re, machbar, ...r } = d; return { ...r, modus: MODI[S.modus] || 'jetzt' }; };
   /* Die Kennung der App → die Nummer der Seite. Nur offene Dinge haben eine (Bauer „loesen“ der App) */
   const nrVon = id => { const q = ZUSATZ && ZUSATZ.loesen; if (!q || !id) return -1; const w = String(id); for (const k in q.i) if (q.i[k] === w || (Array.isArray(q.i[k]) && q.i[k].includes(w))) return +k; for (const k in q.a || {}) if (L(q.a[k]).includes(w)) return nrVon(k === w ? '' : k); return -1; };
   const posten = () => L(D().dinge).map((x, i) => ({ ...x, i, nr: nrVon(x.id) })), an = l => l.filter(x => x.gewaehlt !== false);
   const tagT = t => { const d = new Date(`${t}T12:00:00Z`); return isNaN(d) ? '' : d.toLocaleDateString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit', timeZone: 'UTC' }).replace('.,', '').replace(',', ''); };
   const tage = l => { const t = [...new Set(l.map(x => x.tag).filter(Boolean))].sort(); return !t.length ? '' : t.length < 3 ? t.map(tagT).join(' und ') : `${tagT(t[0])} bis ${tagT(t[t.length - 1])}`; };
   const zeit = x => (x.von && x.bis ? `${x.von}–${x.bis} Uhr` : ''), stand = () => (typeof UM !== 'undefined' ? UM : '');
+  /* Die Lesung der Stadt endet mit dieser Woche. Was danach liegt, ist nicht verschwunden: Es bleibt wählbar, die App prüft es mit, und es geht mit zurück */
+  const sonntag = () => { const h = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Berlin' }), d = new Date(h + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + (7 - d.getUTCDay()) % 7); return d.toISOString().slice(0, 10); };
+  const spaeter = x => x.nr < 0 && !!x.tag && x.tag > sonntag();
+  /* Mehrere Orte: Das Dossier nennt dann keinen, die Stadt nennt die ihrer Schichten */
+  const orte = l => { const o = [...new Set(l.filter(x => x.nr >= 0 && /^schicht:/.test(x.id)).map(x => OBJ[x.nr].n))]; return !o.length ? '' : o.length < 3 ? o.join(' und ') : `${o[0]} und ${o.length - 1} weitere`; };
   /* ---------- Die Tafel ---------- */
   function kopf(d, l) {
-    const w = d.zurueck && d.zurueck.view, t = tage(an(l).length ? an(l) : l);
+    const z = d.zurueck, w = z && (WOHER[z.reiter] ? z.reiter : z.view), t = tage(an(l).length ? an(l) : l);
     return `<div class="do-kopf"><div class="split">${w ? `<button class="mini" data-do="dosZurueck">${ico('back')}Zurück zu ${WOHER[w] || 'deinem Bildschirm'}</button>` : '<span></span>'}<button class="rund" data-do="dosZu" aria-label="Fall schließen">${ico('close')}</button></div>
-      <h2>${rein(d.titel)}</h2><p class="do-wo">${d.ort ? `<span class="do-ort">${rein(d.ort)}</span>` : ''}${t ? `<span class="do-tag">${t}</span>` : ''}<span class="do-modus">${WORT[MODI[S.modus]]}</span></p></div>`;
+      <h2>${rein(d.titel)}</h2><p class="do-wo">${d.ort || orte(l) ? `<span class="do-ort">${d.ort ? rein(d.ort) : orte(l)}</span>` : ''}${t ? `<span class="do-tag">${t}</span>` : ''}<span class="do-modus">${WORT[MODI[S.modus]]}</span></p></div>`;
   }
   const FRISE = ['Ausgangslage', 'Prüfen', 'Ergebnis'], frise = () => `<ol class="do-frise">${FRISE.map(t => `<li><i></i>${t}</li>`).join('')}</ol>`;
   const probe = () => (S.modus === 2 ? `<p class="do-probe">${ico('route')}<span><b>Probe</b> · Keine Änderung am Plan</span></p>` : '');
+  /* Was die Person vorher weggelassen hat, bleibt weg, und es steht da */
+  const ausT = () => { const n = L(D().schritteAus).length; return n ? `<p class="kleinp do-aus">${n === 1 ? 'Ein Schritt ist' : `${n} Schritte sind`} nicht dabei: von dir weggelassen.</p>` : ''; };
   function liste(l) {
-    const eins = l.length === 1, zl = x => { const o = x.nr >= 0 ? OBJ[x.nr] : null, t = [x.funktion && rein(x.funktion), x.tag && tagT(x.tag), zeit(x)].filter(Boolean).join(' · '), n = o ? o.n : t || 'Diese Sache', u = o ? [t, o.g].filter(Boolean).join(' · ') : `Steht nicht bei den offenen Sachen, Stand ${stand()} Uhr`;
-      const inn = `<span><strong>${n}</strong><small>${u}</small></span>`; return `<li class="${o ? '' : 'weg'}">${eins ? '' : `<button class="do-wahl" role="checkbox" aria-checked="${x.gewaehlt !== false}" data-do="dosWahl:${x.i}" aria-label="${rein(String(n).replace(/<[^>]*>/g, ''))}"${o ? '' : ' disabled'}>${ico('check')}</button>`}${o ? `<button class="do-ding" data-do="dosDing:${x.nr}">${inn}</button>` : `<div class="do-ding">${inn}</div>`}</li>`; };
-    return `<div class="do-posten">${eins ? '' : `<h3>Worum es geht <small>${an(l).length} von ${l.length} gewählt</small></h3>`}<ul>${l.map(zl).join('')}</ul></div>`;
+    const eins = l.length === 1, zl = x => { const o = x.nr >= 0 ? OBJ[x.nr] : null, t = [x.funktion && rein(x.funktion), x.tag && tagT(x.tag), zeit(x)].filter(Boolean).join(' · '), n = o ? o.n : t || 'Diese Sache', u = o ? [t, o.g].filter(Boolean).join(' · ') : spaeter(x) ? 'Kommende Woche. Die Stadt zeigt die laufende Woche.' : `Steht nicht bei den offenen Sachen, Stand ${stand()} Uhr`;
+      const da = !!o || spaeter(x), inn = `<span><strong>${n}</strong><small>${u}</small></span>`; return `<li class="${da ? '' : 'weg'}">${eins ? '' : `<button class="do-wahl" role="checkbox" aria-checked="${x.gewaehlt !== false}" data-do="dosWahl:${x.i}" aria-label="${rein(String(n).replace(/<[^>]*>/g, ''))}"${da ? '' : ' disabled'}>${ico('check')}</button>`}${o ? `<button class="do-ding" data-do="dosDing:${x.nr}">${inn}</button>` : `<div class="do-ding">${inn}</div>`}</li>`; };
+    return `<div class="do-posten">${eins ? '' : `<h3>Worum es geht <small>${an(l).filter(x => x.nr >= 0 || spaeter(x)).length} von ${l.length} gewählt</small></h3>`}<ul>${l.map(zl).join('')}</ul>${ausT()}</div>`;
   }
-  /* Machbarkeit: die vier Antworten rechnet die App (SMART-2: d.machbar = { wort, satz, hilft, um }). Ohne Rechnung steht das da, und nur wo es um eine Schicht geht */
-  const TON = { Bereit: C.mint, 'Mit Bedingung': C.gelb, Gesperrt: C.rot, 'Nicht geprüft': C.soft };
-  function mach(d) {
-    const m = d.machbar && TON[d.machbar.wort] ? d.machbar : /^(person|niemand|abwesend|absage)$/.test(d.art || '') || L(d.dinge).some(x => /^schicht:/.test(x.id)) ? { wort: 'Nicht geprüft', satz: 'Für diese Auswahl liegt noch keine Prüfung vor.' } : null; if (!m) return '';
-    return `<div class="do-mach" style="--t:${TON[m.wort]}"><h3>Machbarkeit</h3><p><i class="pkt"></i><b>${m.wort}</b>${m.um ? ` <small>${rein(m.um)} Uhr</small>` : ''}</p>${m.satz ? `<p class="kleinp">${rein(m.satz)}</p>` : ''}${m.hilft ? `<p class="kleinp"><b>Das hilft:</b> ${rein(m.hilft)}</p>` : ''}${m.wort === 'Nicht geprüft' ? kn('motor:1', 'Machbarkeit ansehen', 'next', 'neben') : ''}</div>`;
+  /* Was die App dazu rechnet, dieselbe Antwort wie in Smart und bei Wily (SMART-2: dossier-lesen → dossier-stand): die beste Lösung mit ihrer Wirkung, bis wann sie geht, die Machbarkeit.
+     Die Antwort liegt in S.dos.re und reist mit jeder neuen Lesung mit: Bis neu gerechnet ist, steht die letzte da, mit ihrer Uhrzeit. Eine andere Auswahl ist eine andere Frage. */
+  const KANAL = 'josan-planspiel', GEDULD = 60000, FEHLT = 'Die Prüfung ist gerade nicht gelesen.'; let RUF = null, GEFRAGT = '';
+  const ohr = () => { try { return !!(ZUSATZ && ZUSATZ.loesen) && window.parent !== window && window.parent.location.origin === location.origin && sessionStorage.getItem('josan-planspiel-loesen-an') === '1'; } catch (e) { return false; } };
+  const PLAN = /^(person|niemand|absage|abwesend|doppelt|sakra|fahrzeug|bett|material)$/, imPlan = () => PLAN.test(D().art || '') || L(D().dinge).some(x => /^(schicht|ohne-sakra|sakra):/.test(x.id));
+  const gruppen = l => { const m = new Map(); an(l).filter(x => x.nr >= 0).forEach(x => { const s = STAU.von(x.nr); if (s) m.set(s.u, [...(m.get(s.u) || []), x.nr]); }); return m; };
+  const frage = l => { const m = gruppen(l), u = m.has(D().art) ? D().art : [...m.keys()][0]; return u ? { u, eins: m.size === 1, l: [...m.values()].flat(), key: u + '|' + an(l).map(x => x.id).sort().join('|') } : null; };
+  const re = l => { const q = frage(l), r = D().re; return q && r && r.key === q.key ? r : null; };
+  function fragen(l, neu) {
+    const q = frage(l); if (!q || !ohr() || (GEFRAGT === q.key && !neu)) return; GEFRAGT = q.key; const nr = 'd' + Date.now().toString(36); RUF = { nr, q };
+    if (neu) D().re = null; setTimeout(() => { if (RUF && RUF.nr === nr) antwort({ nr, fertig: true, fehler: FEHLT }); }, GEDULD);
+    parent.postMessage({ kanal: KANAL, v: 1, art: 'dossier-lesen', nr, ursache: q.u, dinge: [...q.l.flatMap(n => LOESEN.dinge(n)), ...an(l).filter(spaeter).map(({ i, nr, gewaehlt, ...x }) => x)], ...(neu ? { neu: true } : {}) }, location.origin);
   }
+  function antwort(m) {
+    if (!RUF || RUF.nr !== m.nr || !D()) return; const { q } = RUF, alt = D().re && D().re.key === q.key ? D().re : null, r = m.machbar, best = L(m.loesungen).find(x => x && x.beste); if (m.fertig) RUF = null;
+    const hilft = r && r.antwort === 'gesperrt' ? Object.values(r.je || {}).map(x => x && x.hilfe && x.hilfe.text).find(Boolean) : '', um = r && r.gelesenAm ? new Date(r.gelesenAm) : null;
+    D().re = { key: q.key, fertig: !!m.fertig, best: q.eins && best ? String(best.wirkung || '') : '', frist: String(m.frist || ''), fehler: String(m.fehler || ''),
+      machbar: r && TON[r.wort] ? { wort: r.wort, satz: r.satz, hilft, um: um && !isNaN(um) ? um.toLocaleTimeString('de-DE', { timeZone: 'Europe/Berlin', hour: '2-digit', minute: '2-digit' }) : '' } : m.fertig ? null : alt && alt.machbar };
+    const e = $('dossier'); if (!e) return; const l = posten(), teil = { lage: lageT(D(), l), mach: mach(D(), l), best: bestT(l) }; e.querySelectorAll('[data-re]').forEach(x => { const h = geh(teil[x.dataset.re]); if (x.innerHTML !== h) x.innerHTML = h; });
+  }
+  addEventListener('message', e => { const m = e.data; if (e.origin === location.origin && e.source === window.parent && m && m.kanal === KANAL && m.art === 'dossier-stand') antwort(m); });
+  /* Machbarkeit: vier Antworten. Nur wo es um eine Schicht geht ; ohne Rechnung steht nie „Bereit“ da */
+  const TON = { Bereit: C.mint, 'Mit Bedingung': C.gelb, Gesperrt: C.rot, 'Nicht geprüft': C.soft, 'Wird geprüft …': C.soft };
+  function mach(d, l) {
+    const r = re(l), wartet = !!RUF && !(r && r.fertig), m = r && r.machbar ? r.machbar : !imPlan() || !frage(l) ? null : r && r.fertig ? (r.fehler ? { wort: 'Nicht geprüft', satz: r.fehler } : null) : wartet ? { wort: 'Wird geprüft …' } : d.machbar && TON[d.machbar.wort] ? d.machbar : { wort: 'Nicht geprüft', satz: 'Für diese Auswahl liegt noch keine Prüfung vor.' }; if (!m) return '';
+    return `<div class="do-mach" style="--t:${TON[m.wort]}"><h3>Machbarkeit</h3><p><i class="pkt"></i><b>${m.wort}</b>${m.um ? ` <small>${rein(m.um)} Uhr</small>` : ''}</p>${m.satz ? `<p class="kleinp">${rein(m.satz)}</p>` : ''}${m.hilft ? `<p class="kleinp"><b>Das hilft:</b> ${rein(m.hilft)}</p>` : ''}${m.wort === 'Nicht geprüft' && ohr() ? kn('dosNeu', 'Neu lesen', 'live', 'neben') : ''}</div>`;
+  }
+  const bestT = l => { const r = re(l), b = r && r.best ? { wirkung: r.best } : L(D().loesungen).find(q => q.beste && q.wirkung); return b && gruppen(l).size === 1 ? `<p class="do-best">${rein(b.wirkung)}</p>` : ''; };
   /* Der volle Knopf, seine Wirkung und zwei andere Wege: dieselben Lösungen wie überall (loesen.js), je Ursache eine Gruppe */
   function loes(l) {
     if ((beweis(l) || {}).ok) return '';   /* nachgelesen und gelöst: kein Knopf ruft noch einmal */
     if (S.modus !== 0) return `<div class="do-loes">${kn('modus:0', 'Zurück zu Jetzt und lösen', 'live')}</div>`;
     const w = an(l).filter(x => x.nr >= 0); if (!l.some(x => x.nr >= 0)) return `<div class="do-loes"><p class="do-leer">In der Lesung von ${stand()} Uhr steht dazu nichts Offenes. Ob es gelöst ist, zeigt der Bildschirm, aus dem der Fall kommt.</p></div>`;   /* nicht gefunden ist kein Beweis */ if (!w.length) return '<div class="do-loes"><p class="kleinp">Wähle oben, was gelöst werden soll.</p></div>';
-    const m = new Map(); w.forEach(x => { const s = STAU.von(x.nr); if (s) m.set(s.u, [...(m.get(s.u) || []), x.nr]); }); const g = [...m].map(([u, n]) => [u, n, LOESEN.zone(u, n)]).filter(q => q[2]);
-    const best = L(D().loesungen).find(q => q.beste && q.wirkung); return `<div class="do-loes">${best && g.length < 2 ? `<p class="do-best">${rein(best.wirkung)}</p>` : ''}${g.map(([u, n, z]) => `<div class="do-grp">${g.length > 1 ? `<h3>${STAU.U[u][0]} <small>${n.length}</small></h3>` : ''}${z}</div>`).join('') || '<p class="kleinp">Für diese Sache gibt es hier noch keinen Knopf.</p>'}</div>`;
+    const g = [...gruppen(l)].map(([u, n]) => [u, n, LOESEN.zone(u, n)]).filter(q => q[2]);
+    return `<div class="do-loes"><div data-re="best">${bestT(l)}</div>${g.map(([u, n, z]) => `<div class="do-grp">${g.length > 1 ? `<h3>${STAU.U[u][0]} <small>${n.length}</small></h3>` : ''}${z}</div>`).join('') || '<p class="kleinp">Für diese Sache gibt es hier noch keinen Knopf.</p>'}</div>`;
   }
   /* Bis wann das noch geht, wer es gerade hat, und was nachgelesen ist (dossier1225.js: frist, liegtBei, beweis). Ohne Angabe steht nichts da. „Geprüft“ nur, wenn JEDE gewählte Sache nachgelesen ist */
   const DIENST = { chefin: 'der Geschäftsführung', projektmanager: 'Projektmanagement', einsatzleiter: 'der Einsatzleitung', teamleiter: 'der Teamleitung', lnb: 'LN-Management', lohn: 'der Lohnbuchhaltung', statistiker: 'Statistik', verwaltung: 'der Verwaltung', qm: 'QM', fuhrpark: 'Fuhrpark', fahrgemeinschaft: 'Fahrgemeinschaft', unterkunft: 'Unterkunft', material: 'Materialwirtschaft', kraftstoff: 'Kraftstoff', admin: 'dem Administrator' };
   const wannT = am => { const x = new Date(am); if (isNaN(x)) return ''; const o = { timeZone: 'Europe/Berlin' }, u = x.toLocaleTimeString('de-DE', { ...o, hour: '2-digit', minute: '2-digit' }), tag = x.toLocaleDateString('sv-SE', o); return tag === new Date().toLocaleDateString('sv-SE', o) ? `heute ${u}` : `${tagT(tag)}, ${u}`; };
   const beweis = l => { const m = new Map(); L(D().beweis).forEach(b => m.set(b.ding, b)); const w = an(l), q = w.map(x => m.get(x.id)); return !w.length || !q.some(Boolean) ? null : q.every(b => b && b.stand === 'geprueft') ? { ok: true, am: q.map(b => b.am).sort().pop() } : { ok: false, blind: q.some(b => b && b.stand === 'nicht_gelesen'), n: q.filter(b => b && b.stand === 'geprueft').length, von: w.length }; };
   function lageT(d, l) {
-    const b = beweis(l), f = d.frist && wannT(d.frist.am), z = d.liegtBei && DIENST[d.liegtBei.dienst], a = [b && b.ok ? `<p class="do-gut">${ico('check')}<span><b>Gelöst, ${wannT(b.am)}</b> · geprüft</span></p>` : b && b.blind ? '<p>Geschrieben. Das Nachlesen ist nicht gelungen, der Stand ist offen.</p>' : b ? `<p>${b.n} von ${b.von} nachgelesen und gelöst</p>` : '', z && !(b && b.ok) ? `<p>Liegt bei ${z} seit ${wannT(d.liegtBei.seit)}</p>` : '', f && !(b && b.ok) ? `<p><b>Nur bis ${f}:</b> ${rein(d.frist.warum)}</p>` : ''].filter(Boolean).join(''); return a ? `<div class="do-lage">${a}</div>` : '';
+    const b = beweis(l), r = re(l), f = d.frist && Date.parse(d.frist.am) > Date.now() && wannT(d.frist.am), g = r && /^Nur bis [^:]*\d\d:\d\d: /.test(r.frist) ? r.frist.match(/^(Nur bis .*?\d\d:\d\d:) (.*)$/) : null, z = d.liegtBei && DIENST[d.liegtBei.dienst], a = [b && b.ok ? `<p class="do-gut">${ico('check')}<span><b>Gelöst, ${wannT(b.am)}</b> · geprüft</span></p>` : b && b.blind ? '<p>Geschrieben. Das Nachlesen ist nicht gelungen, der Stand ist offen.</p>' : b ? `<p>${b.n} von ${b.von} nachgelesen und gelöst</p>` : '', z && !(b && b.ok) ? `<p>Liegt bei ${z} seit ${wannT(d.liegtBei.seit)}</p>` : '', b && b.ok ? '' : g ? `<p><b>${rein(g[1])}</b> ${rein(g[2])}</p>` : f ? `<p><b>Nur bis ${f}:</b> ${rein(d.frist.warum)}</p>` : ''].filter(Boolean).join(''); return a ? `<div class="do-lage">${a}</div>` : '';
   }
-  const wily = d => { const w = d.ort || d.titel; return `<div class="do-wily"><button data-do="dosWily">${ico('chat')}<span><b>Wily</b> · Was fehlt für ${rein(w)}?</span></button></div>`; };
-  function tafel() { const d = D(), l = posten(); return `<section id="dossier" data-modus="${MODI[S.modus]}" aria-label="${rein(d.titel)}">${kopf(d, l)}${probe()}${frise()}${lageT(d, l)}${liste(l)}${mach(d)}${loes(l)}${wily(d)}</section>`; }
+  /* Wily fragt nach einem Ort, nie nach dem Titel: „Was fehlt für Person fehlt?“ ist kein Satz */
+  const wilyT = () => { const o = D().ort || (posten().find(x => x.nr >= 0 && /^schicht:/.test(x.id)) ? klarT(orte(posten())) : ''); return o ? `Was fehlt für ${o}?` : 'Was fehlt hier noch?'; }, klarT = h => { const e = document.createElement('i'); e.innerHTML = h; return e.textContent; };
+  const wily = () => { return `<div class="do-wily"><button data-do="dosWily">${ico('chat')}<span><b>Wily</b> · ${rein(wilyT())}</span></button></div>`; };
+  function tafel() { const d = D(), l = posten(); fragen(l); return `<section id="dossier" data-modus="${MODI[S.modus]}" aria-label="${rein(d.titel)}">${kopf(d, l)}${probe()}${frise()}<div data-re="lage">${lageT(d, l)}</div>${liste(l)}<div data-re="mach">${mach(d, l)}</div>${loes(l)}${wily(d)}</section>`; }
   /* Wo das Dossier steht: Ausgangslage, Prüfen (eine Probe, ein Schritt läuft), Ergebnis (gedrückt und beantwortet) */
   function nachziehen() {
     const e = $('dossier'); if (!e) return; const nr = e.querySelector('.loes.fertig:not(.wartet),.do-gut') ? 2 : S.modus === 2 || e.querySelector('[aria-busy],[data-do="loesungJa"]') ? 1 : 0;
@@ -62,15 +93,16 @@ const DOSSIER = (() => {
   }
   const hin = () => { const d = D(), l = posten().filter(x => x.nr >= 0), x = an(l)[0] || l[0]; if (x) { act('dingX:' + x.nr); d.auf = S.haus; } else { S.haus = ''; d.auf = ''; } };
   function auf(x, spaet) {
-    if (!x || typeof x !== 'object' || !x.titel) return false; zuF(); const m = MODI.indexOf(x.modus); S.dos = { ...x, dinge: L(x.dinge).slice(0, 200).map(q => ({ ...q })), auf: null, spaet: !!spaet };
+    if (!x || typeof x !== 'object' || !x.titel) return false; zuF(); GEFRAGT = ''; RUF = null; const m = MODI.indexOf(x.modus); S.dos = { ...x, dinge: L(x.dinge).slice(0, 200).map(q => ({ ...q })), auf: null, spaet: !!spaet };
     if (spaet) { S.haus = ''; if (S.modus !== 0) modus(0); malen({ alles: true, oben: true }); return true; }
     if ((m < 0 ? 0 : m) !== S.modus) { S.haus = ''; modus(m < 0 ? 0 : m); } hin(); malen({ alles: true, oben: true }); return true;
   }
   const zu = () => { S.dos = null; malen({ alles: true, oben: true }); };
   Object.assign(ACT, {
+    dosNeu: () => { fragen(posten(), true); malen(); },
     dosZu: zu, dosFinden: () => { D().spaet = false; hin(); malen({ alles: true, oben: true }); },
     dosWahl: n => { const x = D().dinge[n]; if (x) { x.gewaehlt = x.gewaehlt === false; malen(); const b = document.querySelector(`[data-do="dosWahl:${n}"]`); if (b) b.focus(); } }, dosDing: n => { act('dingX:' + n); D().auf = S.haus; malen({ alles: true }); },
-    dosWily: () => { const d = D(); if (typeof JOSAN !== 'undefined') JOSAN.schicken(`Was fehlt für ${d.ort || d.titel}?`); },
+    dosWily: () => { const d = D(); if (typeof JOSAN !== 'undefined') JOSAN.schicken(d.ort || wilyT() !== 'Was fehlt hier noch?' ? wilyT() : `Was fehlt noch: ${d.titel}?`); },
     dosZurueck: () => { const d = jetzt(); if (window.parent !== window) parent.postMessage({ kanal: 'josan-planspiel', v: 1, art: 'dossier-zurueck', dossier: d }, location.origin); },
   });
   const da = () => { const d = D(); return !!d && !d.spaet && d.auf === S.haus && !S.einst && !S.auto && !S.live && !S.tour && !S.bezug; };
