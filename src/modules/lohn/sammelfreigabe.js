@@ -108,8 +108,8 @@ async function pruefen({ monat, kandidaten = [], stammdaten = null, lohnRes = nu
   const m = clean(monat);
   const leer = { monat: m, monatZu: null, frei: [], draussen: [], schon: [], alle: {} };
   if (!m) return { ...leer, monatZu: tt("Monat ist Pflicht") };
-  const { zu, stand } = lesungen || lesungenVon(frisch);
-  if (await zu(m)) return { ...leer, monatZu: monatZuText(m) };
+  const { zu: istGeschlossen, stand } = lesungen || lesungenVon(frisch);
+  if (await istGeschlossen(m)) return { ...leer, monatZu: monatZuText(m) };
   let sd = stammdaten;
   try { if (!sd) sd = await sGet(STAMMDATEN_KEY, null); } catch { sd = null; }
   const [alleRoh, faelleRoh, vw] = await stand;
