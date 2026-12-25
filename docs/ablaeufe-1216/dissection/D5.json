@@ -897,7 +897,7 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:54"
+    "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:45"
    ]
   },
   {
@@ -4765,7 +4765,7 @@
    "notiz": "D5bis, Lot 7",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:54"
+    "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:45"
    ]
   },
   {
@@ -21941,7 +21941,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Erstes Öffnen des Vorausblicks am Berliner Tag (Merker im Modul und localStorage).",
-    "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:46"
+    "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:38"
    },
    "erkennung": {
     "heute": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:23 (schonGemerkt)",
@@ -21949,11 +21949,11 @@
    },
    "signal": {
     "name": "n3_prognose_ist_merken",
-    "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:54"
+    "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:45"
    },
    "endSignal": {
     "name": "Tabelle Prognose gegen Ist",
-    "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:63"
+    "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:65"
    },
    "schritte": [
     {
@@ -21962,7 +21962,7 @@
      "ecran": "src/modules/zwillingRegler/q2rest/PrognoseIstKarte.jsx:90",
      "nr": 1,
      "titel_de": "Prognosezeilen künftiger KW je Art speichern",
-     "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:54",
+     "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:45",
      "schreibt": "RPC n3_prognose_ist_merken",
      "auch": [],
      "rechtZeile": "supabase/migrations/20261213660000_n3_prognose_ist.sql:82",
@@ -21977,13 +21977,13 @@
       "1": null,
       "2": null,
       "3": null,
-      "4": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:54",
+      "4": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:45",
       "5": null
      },
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:57"
+      "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:59"
      },
      "schutz": null
     }
@@ -24424,14 +24424,14 @@
    "ablauf": "D5.zwillingRegler.prognoseFotoMerken",
    "art": "app_eingabe",
    "text_de": "Erstes Öffnen des Vorausblicks am Berliner Tag (Merker im Modul und localStorage).",
-   "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:46",
+   "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:38",
    "erkennung": {
     "heute": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:23 (schonGemerkt)",
     "fehlt_de": "Ein täglicher Cron fehlt: ohne Besuch des Vorausblicks entsteht kein Foto."
    },
    "signal": {
     "name": "n3_prognose_ist_merken",
-    "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:54"
+    "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:45"
    }
   },
   {
@@ -25144,7 +25144,7 @@
    "id": "ROW.prognoseFoto",
    "art": "nie_gelesen",
    "regler": "keiner (Schalter n3:q2_reste_1213)",
-   "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:56",
+   "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:58",
    "anschluss_de": "Als Systemaufgabe ohne Stufe in einen Cron verlegen.",
    "lot": 7
   },

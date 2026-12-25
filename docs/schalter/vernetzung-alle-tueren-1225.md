@@ -5,7 +5,7 @@
 **Retour / Rückweg** : clé absente ou ≠ "an" → aucun de ces gestes n'est inscrit, comme hier. SQL : `update public.app_config set value = value - 'vernetzung:alle_tueren_1225' where key = 'read_from';`
 
 ## Ce qu'elle change
-Treize Abläufe reçoivent leur vraie porte, avec le déclencheur, les informations et le retour (`alleTueren1225.js`) :
+Quatorze Abläufe reçoivent leur vraie porte, avec le déclencheur, les informations et le retour (`alleTueren1225.js`) :
 
 | Ablauf | Ce qui le déclenche | Ce qu'il fait | Au plus |
 |---|---|---|---|
@@ -16,12 +16,13 @@ Treize Abläufe reçoivent leur vraie porte, avec le déclencheur, les informati
 | D5.notation.faktVorschlag | un fait enregistré que le barème connaît | une proposition ; la note reste à décider par une personne | seul, avec retour |
 | projekte.ablauf.projektAbschluss | projet fini, et plus rien d'ouvert (Schichten, LN, factures, Nachträge) | archivé | seul, avec retour |
 | projekte.ablauf.projektAufsetzen | une Baustelle de cette semaine ou de la suivante, avec numéro, sans projet | projet créé depuis le plan | après un oui |
+| D5.ketten.ersatzAbgelehnt | une personne refuse une Schicht à venir (Bestätigung ou « Kann nicht » au chat) | la personne libre suivante est mise et reçoit le plan ; la même porte que « Ersatz holen » dans le Zwilling | après un oui |
 | projekte.ablauf.projektDoku | la semaine est finie, on a travaillé sur une Baustelle du projet, et sa feuille manque | la Dokumentation de la semaine, en brouillon ; signer reste à une personne | après un oui |
 | D5.durchfuehrung.gesammeltFeststellen | plan, présence et heures réelles concordent | la Schicht est notée faite (elle compte pour la paie) | après un oui |
 
 Deux propositions déjà en ligne reçoivent leur bouton, même déclencheur et même ligne : « Aushang noch nicht von allen bestätigt » (le rappel part, après un oui) et « Nachtrag ohne Nachweis » (une tâche pour le LN-Management, seul, avec retour).
 
-Les 134 autres n'ont pas de porte à eux : chacun a sa phrase (`alleTuerenWarum1225.js`), visible dans la liste `docs/ablaeufe-1217/ALLEIN-1225.md`.
+Les 133 autres n'ont pas de porte à eux : chacun a sa phrase (`alleTuerenWarum1225.js`), visible dans la liste `docs/ablaeufe-1217/ALLEIN-1225.md`.
 
 ## Ce qui tourne sans que l'écran soit ouvert (même clé)
 - **Vorwarnung** (« Frist heute », « Frist morgen ») : le serveur l'écrit quatre fois par heure (`20261224019100_vorwarnung_takt_1225.sql`). La même ligne que celle du Leitstand, jamais deux.

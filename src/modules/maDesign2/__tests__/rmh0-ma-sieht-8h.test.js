@@ -28,7 +28,7 @@ describe("rmh0 · maTagesBoden", () => {
 describe("rmh0 · l'écran Stunden", () => {
   it("la ligne montre 8:00 et nomme le minimum ; le compteur du mois l'inclut et le dit", () => {
     expect(QUELLE).toContain("{fmtH(r.net + (r.boden || 0))}");
-    expect(QUELLE).toContain('{r.boden ? ` · ${tt("8-h-Minimum")} +${fmtH(r.boden)}` : ""}');
+    expect(QUELLE).toContain('{r.boden ? ` · ${tt(maWort("8-h-Minimum", "auf 8 Std. aufgefüllt"))} +${fmtH(r.boden)}` : ""}');   // 25.12 : das klare Wort (ma:klare_worte_1225), AUS bleibt « 8-h-Minimum »
     // 12.11 · M1.ba-01 : le compteur du mois passe par stundenSumme (l'attente de constat D2 à part) — le minimum y reste compté
     expect(QUELLE).toContain("const { net: mNet, wartet: mWartet } = stundenSumme(done)");
     expect(QUELLE).toContain("else net += (r.net || 0) + (r.boden || 0);");

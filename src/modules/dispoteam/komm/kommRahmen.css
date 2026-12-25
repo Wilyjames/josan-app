@@ -1441,6 +1441,9 @@ html[data-komm-voll] #komm-maquette.teamapp,html[data-komm-voll] #komm-maquette.
 #komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rsep{height:28px;margin:0 6px;background:var(--km-linie)}
 /* — toutes les rubriques : les mêmes lignes plates — */
 #komm-maquette#komm-maquette#komm-maquette.teamapp #left .row{min-height:72px;margin:0 8px;padding:0 12px;gap:13px;border:0;border-radius:12px;background-color:transparent;background-image:none;box-shadow:none}
+/* un titre sur deux ou trois lignes (Aufgaben, Anträge, Meldungen au téléphone) : la rangée grandit, comme dans Chats (25.12.) */
+#komm-maquette#komm-maquette#komm-maquette.teamapp #left .km-rubrik .row{height:auto}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #left .km-rubrik .row .body{padding-block:4px}
 #komm-maquette#komm-maquette#komm-maquette.teamapp #left .row::before{content:none}
 #komm-maquette#komm-maquette#komm-maquette.teamapp #left .row:hover{background-color:var(--km-hover);box-shadow:none}
 #komm-maquette#komm-maquette#komm-maquette.teamapp #left .row:is(.on,.sel,[aria-current="true"]){background-image:none;box-shadow:inset 0 0 0 100vmax var(--km-gewaehlt)}

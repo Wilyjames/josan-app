@@ -14,7 +14,7 @@ export function tageGerade(roh) {
   return s.replace(/\s+/gu, " ").replace(/\s+([,.;:])/gu, "$1").replace(/,\s*([.])/gu, "$1").trim();
 }
 const wannIm = (s) => { const m = new RegExp(`\\b(?:(?:vom|von)\\s+(?:${DAT}|heute|morgen)\\s+bis\\s+(?:zum\\s+)?${DAT}|(?:am|ab|bis|vom)\\s+(?:de[nm]\\s+)?${DAT}|(?:am\\s+|ab\\s+)?(?:heute|morgen|übermorgen|${WT})(?![\\p{L}]))`, "iu").exec(s); return m ? m[0].replace(/^vom\s+(?!.*\bbis\b)/iu, "am ") : ""; };
-const uhrIm = (s) => { const m = /\bum\s+\d{1,2}(?:[:.]\d{2})?\s*uhr\b/iu.exec(s); return m ? ` ${m[0]}` : ""; }, wagenIm = (s) => { const m = /\b(?:Kastenwagen|Kleinwagen|Kombi|Bus|Transporter|Sprinter)\s+\d{1,3}\b|\b[A-ZÄÖÜ]{1,3}-[A-Z]{1,2}\s?\d{1,4}\b/u.exec(s); return m ? m[0] : ""; };
+const uhrIm = (s) => { const m = /\bum\s+\d{1,2}(?:[:.]\d{2})?\s*uhr\b/iu.exec(s); return m ? ` ${m[0]}` : ""; }, wagenIm = (s) => { const m = /\b(?:Kastenwagen|Kleinwagen|Kombi|Bus|Transporter|Sprinter)\s+\d{1,3}\b|(?:\b|\B(?=[äöüÄÖÜ]))[A-ZÄÖÜ]{1,3}-[A-Z]{1,2}\s?\d{1,4}\b/u.exec(s); return m ? m[0] : ""; };
 const sp = (...l) => l.filter(Boolean).join(" ");
 const MENGE = /^(?:bitte\s+)?((?:\d+|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|ein(?:e|en)?)\s+(?:\p{L}|-)+)/iu;
 /** [das Tun am Ende, was der Satz sonst sagt, → der Satz des Hauses]. d : { s, p (eine Person), pp (alle), am, uhr, ort, wagen } */
@@ -36,10 +36,10 @@ const ZEILEN = [
   [/\b(?:anlegen|aufgeben|auslösen|erstellen)$/iu, /\bbestellung\s+(?:über|von)\s+\d+/iu, (d) => { const m = /\bbestellung\s+(?:über|von)\s+(\d+\s+(?:\p{L}|-)+(?:\s+\([^)]*\))?)/iu.exec(d.s); return m && `Bestell ${m[1]}`; }],
   [/\b(?:ausbuchen|ausgeben)$/iu, /\b(?:auf|für)\s+(?:die\s+baustelle\s+)?/iu, (d) => { const m = MENGE.exec(d.s); return m && d.ort && `Gib ${m[1].toLowerCase().replace(/\s(\p{L})/u, (g) => g.toUpperCase())} für ${d.ort} aus`; }],
   [/\b(?:reservieren|buchen|zuweisen)$/iu, /\b(?:zimmer|bett|unterkunft|schlafplatz)\b/iu, (d) => { const m = /\b((?:Haus|Pension|Wohnung|Hotel)\s+\p{Lu}[\p{L}-]*)/u.exec(d.s); return m && d.p && d.am && `Buche ${m[1]} für ${sp(d.p, d.am.replace(/^(?:am|ab)\s+(?:de[nm]\s+)?/iu, "ab "))}`; }],
-  [/\b(?:senden|schicken|verschicken|schreiben|übermitteln|versenden)$/iu, /^(?:(?:die|eine)\s+)?(?:nachricht|mitteilung)\s+an\b/iu, (d) => { const m = /:\s*(.+)$/u.exec(d.roh); return d.pp.length && m && `Schick ${d.pp.join(" und ")} eine Nachricht: ${m[1]}`; }],
-  [/\b(?:senden|schicken|verschicken|versenden)$/iu, /^(?:(?:den|der)\s+)?(?:dienst|einsatz|wochen|schicht)?plan\b/iu, (d) => { const m = /\b(?:diese|nächste|kommende|übernächste)\s+woche\b|\bKW\s?\d{1,2}\b/iu.exec(d.s); return m && !d.pp.length && !/\bPDF\b/iu.test(d.s) && `Verschick den Dienstplan für ${m[0].replace(/kommende/iu, "nächste")}`; }],
+  [/(?:\b|\B(?=[äöüÄÖÜ]))(?:senden|schicken|verschicken|schreiben|übermitteln|versenden)$/iu, /^(?:(?:die|eine)\s+)?(?:nachricht|mitteilung)\s+an\b/iu, (d) => { const m = /:\s*(.+)$/u.exec(d.roh); return d.pp.length && m && `Schick ${d.pp.join(" und ")} eine Nachricht: ${m[1]}`; }],
+  [/\b(?:senden|schicken|verschicken|versenden)$/iu, /^(?:(?:den|der)\s+)?(?:dienst|einsatz|wochen|schicht)?plan\b/iu, (d) => { const m = /(?:\b|\B(?=[äöüÄÖÜ]))(?:diese|nächste|kommende|übernächste)\s+woche\b|\bKW\s?\d{1,2}\b/iu.exec(d.s); return m && !d.pp.length && !/\bPDF\b/iu.test(d.s) && `Verschick den Dienstplan für ${m[0].replace(/kommende/iu, "nächste")}`; }],
 ];
-const KEIN_AUFTRAG = /\?\s*$|^(?:wer|wen|wem|wie|was|wann|wo|warum|wieso|welche\p{L}*|ob|kann|können|darf|soll|muss|ich|wir|er|sie|es|hat|haben|ist|sind)(?!\p{L})|\b(?:nicht|kein\p{L}*|übersicht|liste)(?!\p{L})/iu, NOCH_EINS = /(?:en|ern|eln)\s+und\s+.*(?:en|ern|eln)$/iu;
+const KEIN_AUFTRAG = /\?\s*$|^(?:wer|wen|wem|wie|was|wann|wo|warum|wieso|welche\p{L}*|ob|kann|können|darf|soll|muss|ich|wir|er|sie|es|hat|haben|ist|sind)(?!\p{L})|(?:\b|\B(?=[äöüÄÖÜ]))(?:nicht|kein\p{L}*|übersicht|liste)(?!\p{L})/iu, NOCH_EINS = /(?:en|ern|eln)\s+und\s+.*(?:en|ern|eln)$/iu;
 /** → der Satz des Hauses oder `null`. */
 export function kanzleiSatz(roh, welt = null) {
   const q = txt(roh).replace(/^(?:bitte\s+)?buch\S*\s+([^:?]+?)\s+zurück[.!]*$/iu, "$1 zurückbuchen").replace(/^bitte\s+/iu, ""); if (q.length < 12 || q.length > 260 || q.startsWith("⇢") || KEIN_AUFTRAG.test(q)) return null; const i = q.search(/:\s/u), kopf = tageGerade(i > 0 ? q.slice(0, i) : q).replace(/[.!\s]+$/u, ""); if (NOCH_EINS.test(kopf)) return null;

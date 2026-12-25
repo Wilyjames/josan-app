@@ -18,10 +18,11 @@ async function verlaufLesen() {
 }
 
 // ---- 2. Frage merken ----------------------------------------------------------
-const MERKEN = /^(?:bitte\s+)?(?:(?:merk|speicher)\S*\s+dir\s+(?:bitte\s+)?(?:diese|die|meine\s+letzte)\s+frage|merk\S*\s+dir\s+das)[.!]*$/iu;
-async function merkenLesen() {
+const EIGENE = /^(?:bitte\s+)?(?:merk|speicher)\p{L}*\s+dir\s+(?:bitte\s+)?(?:diese|die)\s+frage:\s+(.{4,200})$/iu;
+const MERKEN = /^(?:bitte\s+)?(?:merk|speicher)\p{L}*\s+dir\s+(?:bitte\s+)?(?:diese|die)\s+frage:\s+.{4,200}$|^(?:bitte\s+)?(?:(?:merk|speicher)\S*\s+dir\s+(?:bitte\s+)?(?:diese|die|meine\s+letzte)\s+frage|merk\S*\s+dir\s+das)[.!]*$/iu;
+async function merkenLesen(o) {
   const G = await gedaechtnis(), sp = await speicher(), l = G.verlaufLesen(sp), fav = G.favoritenLesen(sp); if (l === null || fav === null) return { halt: "Der Verlauf ist gerade nicht gelesen. Es wird nichts gemerkt." };
-  const e = l.find((x) => x && txt(x.text) && !MERKEN.test(txt(x.text))); if (!e) return { halt: "Im Verlauf steht noch keine Frage. Stell sie mir zuerst, dann merke ich sie mir." };
+  const gesagt = txt((EIGENE.exec(txt(o && o.satz)) || [])[1]), e = gesagt ? { text: gesagt } : l.find((x) => x && txt(x.text) && !MERKEN.test(txt(x.text))); if (!e) return { halt: "Im Verlauf steht noch keine Frage. Stell sie mir zuerst, dann merke ich sie mir." };
   if (G.istFavorit(fav, e.text)) return { halt: "Diese Frage steht schon bei deinen Favoriten.", zeilen: [["Frage", txt(e.text)]] };
   return { zeilen: [["Frage", txt(e.text)]], schritt: { porte: SELBST_TUER.MERKEN, args: { text: txt(e.text) }, text: "Die Frage bei deinen Favoriten merken" } };
 }
@@ -58,6 +59,7 @@ async function wortLesen(o) {
   for (const [a, re] of ART_WORT) if (re.test(name)) { art = a; name = sauber(name.replace(re, "")); break; }
   if (!art) { const ort = orteIm(o.welt).find((x) => klein(x) === klein(name)); const p = personenImSatz(name, leuteVon(o.welt)); if (ort) { art = "baustelle"; name = ort; } else if (p.personen.length === 1) { art = "person"; name = p.personen[0].name; } }
   const zeilen = [["Wort", wort || "fehlt"], ["Bedeutung", name || "fehlt"]];
+  if (wort && name && !art) return { halt: `„${name}“ kenne ich nicht als Baustelle, Person, Kunde, Funktion oder Ort. Nur dafür lerne ich Spitznamen.`, zeilen };
   if (!wort || !name || !art) return { halt: "Wily braucht das Wort und was es bedeutet. Zum Beispiel: Merk dir das Wort „Musti“ für die Baustelle Musterstadt Gbf.", zeilen };
   const { istAdmin } = await import("../../../lib/roles.js"); if (!istAdmin(o.kontext && o.kontext.drole)) return { halt: "Nur die Administration schreibt im Wörterbuch.", zeilen };
   const W = await import("../../../lib/smart/woerterbuch.js");

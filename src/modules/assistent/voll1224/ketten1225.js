@@ -97,7 +97,7 @@ const START = /^(?:bitte\s+)?(?:bereite?\s.*\bvor$|(?:start|beginn|eröffn)\p{L}
 /** « Abschluss » : une Baustelle, jamais un mois ni un projet. L'Audit-Probe seule reste le geste de projektQm.js ; ici, « als Kette ». L'Ersatz s'ouvre par « Such einen Ersatz ». */
 const darfStarten = (s) => { if (!START.test(s)) return false; const a = artIm(s), k = /\bketten?\b/iu.test(s); return !!a && a.kette !== "abwesenheit" && (a.kette === "audit_probe" ? k : a.kette === "baustellenende" ? !GELD.test(s) : a.kette === "neuer_auftrag" ? k || /\bneuen?r?\s+(?:baustelle|auftrag)\b/iu.test(s) : k || !/\bvor$/iu.test(s)); };
 export const KETTEN_GESTEN = Object.freeze([
-  G("kt-zurueck", "Schritt einer Kette zurückziehen", ["koordination"], (s) => /^(?:bitte\s+)?(?:zieh|nimm|nehm)\p{L}*\s+(?:den\s+)?schritt\b.*\bzurück\b/iu.test(s) && ART_ODER_KETTE(s), zurueckLesen),
+  G("kt-zurueck", "Schritt einer Kette zurückziehen", ["koordination"], (s) => /^(?:bitte\s+)?(?:zieh|nimm|nehm)\p{L}*\s+(?:den\s+)?(?:letzten\s+)?schritt\b.*\bzurück\b/iu.test(s) && ART_ODER_KETTE(s), zurueckLesen),
   G("kt-abbrechen", "Kette abbrechen", ["kette"], (s) => /^(?:bitte\s+)?(?:brich|brech|stopp|beend)\p{L}*\s+(?:die\s+|den\s+)?(?:\p{L}+-?)?kette\b/iu.test(s), abLesen),
   G("kt-schritt", "Nächster Schritt einer Kette", ["koordination", "kette"], (s) => /^(?:bitte\s+)?(?:mach|start|geh|führ|gib)\p{L}*\s+(?:den\s+)?(?:nächsten\s+)?schritt\b/iu.test(s) && ART_ODER_KETTE(s), schrittLesen),
   /** « Bereite die Aufnahme … vor » bleibt die Fiche einer neuen Person (geldPersonal) ; die Kette gilt für eine, die schon in den Stammdaten steht. */
