@@ -60,7 +60,7 @@ export function tageDerPeriode(periode, anker) {
 export function ohneBaustelleVon(res) {
   const p = (res && res.pauschal) || {};
   return { gemeinkosten: geldLinie(+p.nichtUmgelegt || 0),
-    offen: geldLinie((+p.nichtZugeordnet || 0) + Math.max(0, (+p.gesamt || 0) - (+p.verteilt || 0))) };
+    offen: geldLinie((+p.nichtZugeordnet || 0) + ((+p.gesamt || 0) - (+p.verteilt || 0))) };
 }
 
 /** Les seaux de la période, en euros. `geld` absent : pas de plancher. */

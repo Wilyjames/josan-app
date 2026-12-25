@@ -52,7 +52,7 @@ export const MEHR = [
   // ---- Leistungsnachweis, Projekt --------------------------------------------------------------------------------------------------
   [/^(?:bitte\s+)?schließ\p{L}*\s.*\bab\b/iu, (x) => { const n = /\b([AP]-\d{3,5})\b/iu.exec(x.s); return n ? `Setz das Projekt ${n[1].toUpperCase()} auf abgeschlossen` : null; }],
   [/\binvoice\b|\brechnung\b.*\braus\b/iu, (x) => { const n = /\b([AP]-\d{3,5})\b/iu.exec(x.s); return n && !/\?/u.test(x.s) ? `Schreib die Rechnung für ${n[1].toUpperCase()}` : null; }],
-  [/\breminder\b|^(?:second|zweite)\s+erinnerung\b.*\bkunde|^(?:sei\s+so\s+nett\s+und\s+)?mahn\p{L}*\b/iu, (x) => { const k = /\bkunden?\s+(\p{L}+|\d+)/iu.exec(x.s); return k && !x.P.length ? `Schreib eine Mahnung an Kunde ${gross(({ 1: "eins", 2: "zwei", 3: "drei" })[k[1]] || k[1])}` : null; }],
+  [/\breminder\b|^(?:(?:zweite|second|dritte|letzte|noch\s+eine|[23]\.)\s+)?erinnerung\s+(?:an\s+)?(?:den\s+)?kunde|^(?:sei\s+so\s+nett\s+und\s+)?mahn\p{L}*\b/iu, (x) => { const k = /\bkunden?\s+(\p{L}+|\d+)/iu.exec(x.s); return k && !x.P.length ? `Schreib eine Mahnung an Kunde ${gross(({ 1: "eins", 2: "zwei", 3: "drei" })[k[1]] || k[1])}` : null; }],
 ];
 /** Diese gehen vor den Regeln von S2 : sie wissen mehr (der Artikel, wie er im Lager heißt ; der LN beim LN-Management). */
 export const VORNE = [

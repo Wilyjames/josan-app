@@ -125,12 +125,11 @@ export function genauer(roh, { jetzt = new Date() } = {}) {
   return klein(s) === klein(q) ? null : s;
 }
 /** Der Satz als klarer Auftrag, oder `null`. */
-/** S5 : ein Auftrag in Schriftdeutsch, den eine Karte schon liest, bleibt, wie er ist ; sonst helfen auch VORNE und MEHR (klartextMehr1225.js). */
-export const klartext = (roh, z) => lauf(z && z.ordre && klein(mundart(txt(roh))) === klein(txt(roh)) && z.ordre(txt(roh)) ? [...DREI, ...R] : [...VORNE, ...DREI, ...R, ...MEHR], roh, z);
+export const klartext = (roh, z) => lauf([...DREI, ...R], roh, z);
 /** Dieselben Regeln für einen Satz, den ein Geste schon nähme : nur die, die ein falsch gelesenes Wort richtigstellen (klartextDrei1225.js, drittes Feld). */
 export const klartextVor = (roh, z) => lauf(DREI_VOR, roh, z);
 const DREI_VOR = DREI.filter((r) => r[2]);
-function lauf(regeln, roh, { welt = null, jetzt = new Date(), kontext = null } = {}) {
+function lauf(regeln, roh, { welt = null, jetzt = new Date(), kontext = null, ordre = null } = {}) {
   const q = txt(roh); if (!q || q.length > 260 || FRAGT.test(q) || !(kontext && kontext.drole) || /["„“]/u.test(q)) return null; const s0 = schriftdeutsch(q, jetzt).replace(/[.!]+$/u, "").replace(/(\d+)(\s+\p{L}+)?\s*,?\s+(?:oder|nee?|besser|lieber)\s+(?:mach|nimm|lieber|besser)\s+(\d+)/iu, "$3$2"), s = selbstKorrektur(s0, welt) || s0, heute = berlinTag(jetzt); if (FRAGT.test(s)) return null;
   let P = genannte(s, maVon(welt)).filter((l) => l.length === 1).map((l) => l[0]); const viele = genannte(s, maVon(welt)).some((l) => l.length > 1); if (viele) return null; if (!P.length) { const n = maVon(welt).map((m) => txt(m && m.name)).filter(Boolean), l = n.filter((v) => { const z = v.split(/\s+/u).at(-1); return z.length > 4 && new RegExp(`(?:^|[^\\p{L}-])${z.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&")}(?![\\p{L}-])`, "u").test(q) || (z.length > 6 && !/^(?:beispiel|entwurf|testmann|muster\p{L}*)$/iu.test(z) && new RegExp(`(?:^|\\s)(?:de[nmr]|die|herrn?|frau)\\s+${z}(?![\\p{L}-])`, "iu").test(q)); }); if (l.length === 1) P = l; } const O = orteImSatz(s, welt);
   const w = (new RegExp(`\\b(?:${W})`, "u").exec(s) || [])[0] || null, d = [...s.matchAll(new RegExp(D, "gu"))].map((m) => m[0]), wt = [...s.matchAll(new RegExp(`(?:^|[\\s,])((?:letzten?\\s+|nächsten?\\s+)?(${WT}))(?![\\p{L}])`, "giu"))], tag = (m, zur) => { let iso = /gestern/iu.test(m[2]) ? null : tagLesen(klein(m[2]), jetzt); if (!iso && /gestern/iu.test(m[2])) iso = berlinTagPlus(heute, klein(m[2]) === "gestern" ? -1 : -2); while (iso && (zur || /letzte/iu.test(m[1])) && iso >= heute && !/^(?:heute)$/iu.test(m[2])) iso = berlinTagPlus(iso, -7); return iso ? de(iso) : null; };
@@ -139,8 +138,8 @@ function lauf(regeln, roh, { welt = null, jetzt = new Date(), kontext = null } =
     tag: d[0] || (wt[0] && tag(wt[0])) || null, erster: d[0] || (wt[0] && tag(wt[0])) || null, letzterTag: d.at(-1) || (wt.length ? tag(wt.at(-1)) : null), vergangen: d[0] || (wt[0] && tag(wt[0], true)) || null, kannBedarf: true, roh: selbstKorrektur(q, welt) || q, de, morgen: de(berlinTagPlus(heute, 1)), wocheVor: d[0] ? de(berlinTagPlus(d[0].split(".").reverse().join("-"), -7)) : null, inWoche: de(berlinTagPlus(heute, 7)), ab: abMonat(s, heute), kwLetzte: isoWeek(new Date(`${berlinTagPlus(heute, -7)}T12:00:00`)), tage: d.length > 1 ? d : wt.map((m) => tag(m)).filter(Boolean), mitte: (mon) => { const a = abMonat(`ab ${mon}`, heute); return a && `15${a.slice(2)}`; },
     dich: dichHin, reihe: (O.length > 1 ? O : [...new Map(orteIm(welt).map((o) => [o.split(/[\s-]+/u)[0].toLowerCase(), o])).entries()].filter(([w1]) => w1.length > 4 && s.toLowerCase().includes(w1)).map((y) => y[1])).map((o) => [s.toLowerCase().indexOf(o.split(/[\s-]+/u)[0].toLowerCase()), o]).sort((a, b) => a[0] - b[0]).map((y) => y[1]),
     menge: () => { const m = /(?:^|\s)(\d+)\s+(?:stück\s+|neue\s+)?(\p{L}{4,})/u.exec(s); return m && darfMaterial.test(m[2]) ? [m[1], gross(m[2])] : null; } };
-  x.rest = rest; x.orte = [...new Set(orteIm(welt))].filter((o) => new RegExp(`(?:^|[^\\p{L}])${o.split(/[\s-]+/u)[0].replace(/[^\p{L}\p{N}]/gu, "")}(?![\\p{L}])`, "iu").test(s));
-  for (const [re, tun] of regeln) { if (!re.test(s)) continue; const r = tun(x); if (r) return klein(r) === klein(q.replace(/[.!]+$/u, "")) ? null : r; }
+  x.rest = rest; x.orte = [...new Set(orteIm(welt))].filter((o) => new RegExp(`(?:^|[^\\p{L}])${o.split(/[\s-]+/u)[0].replace(/[^\p{L}\p{N}]/gu, "")}(?![\\p{L}])`, "iu").test(s)); const hoch = !!ordre && klein(mundart(q)) === klein(q) && !!ordre(q); for (const [re, tun] of hoch || regeln === DREI_VOR ? regeln : [...VORNE, ...regeln, ...MEHR]) {   // S5 : ein Auftrag in Schriftdeutsch, den eine Karte schon liest, bleibt, wie er ist
+    if (!re.test(s)) continue; const r = tun(x); if (r) return klein(r) === klein(q.replace(/[.!]+$/u, "")) ? null : r; }
   return null;
 }
 /** S5 25.12 : eine Frage in Mundart oder um die Sache herum → die Frage, die Wily kennt (klartextMehr1225.js) ; `null` : sie bleibt. `kennt(satz)` : der Faktenraum kennt sie. */
