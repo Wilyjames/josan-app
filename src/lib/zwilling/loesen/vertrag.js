@@ -44,6 +44,7 @@
 //    text    « 6 Personen erinnert, 23:12 » ; namen : la petite ligne dessous ; hinweis : une phrase de plus (« Ohne Zugang zur App … ») ; zurueck : une porte de TUEREN, gardée par l'app (la page ne reçoit que « il y a un retour »)
 //
 //    oeffnen : ici seule une personne décide ; la page montre `text` et un bouton `oeffnen.text` qui ouvre exactement cet endroit (même porte que les gestes de la ville)
+//    weiter  facultatif { ursache, dinge: [DING] } : les choses derrière, chacune avec son bouton, à la même place (« Stundensatz eintragen » par personne) ; la ville ne les reçoit pas, elle a `oeffnen` (WoWeiter.jsx, A6)
 //    Une porte peut ouvrir sa propre carte (photo, question) : elle passe devant la ville, et la page attend aussi longtemps qu'il faut (« loesung-laeuft »)
 //
 //  LA PAGE ↔ L'APP (kanal « josan-planspiel », v 1 ; loesen/empfang.js) :
@@ -98,8 +99,8 @@ const texte = (l, n = 20) => (Array.isArray(l) ? l.slice(0, n).map((x) => txt(x)
 /** Une chose reçue, champ par champ ; sans id : null. */
 export function dingRein(d) {
   const id = txt(typeof d === "object" && d ? d.id : d, 300); if (!id) return null;
-  const o = typeof d === "object" ? d : {}, leute = texte(o.leute), namen = texte(o.namen), name = txt(o.name), tag = txt(o.tag, 10), auch = texte(o.auch, 50), dran = txt(o.dran, 300), grund = txt(o.grund, 300);
-  return { id, ...(name ? { name } : {}), ...(leute.length ? { leute } : {}), ...(namen.length ? { namen } : {}), ...(auch.length ? { auch } : {}), ...(dran ? { dran } : {}), ...(grund ? { grund } : {}), ...(/^\d{4}-\d\d-\d\d$/.test(tag) ? { tag } : {}) };
+  const o = typeof d === "object" ? d : {}, leute = texte(o.leute), namen = texte(o.namen), name = txt(o.name), tag = txt(o.tag, 10), auch = texte(o.auch, 50), dran = txt(o.dran, 300), grund = txt(o.grund, 300), fuer = txt(o.fuer, 30);
+  return { id, ...(name ? { name } : {}), ...(leute.length ? { leute } : {}), ...(namen.length ? { namen } : {}), ...(auch.length ? { auch } : {}), ...(dran ? { dran } : {}), ...(grund ? { grund } : {}), ...(fuer ? { fuer } : {}), ...(/^\d{4}-\d\d-\d\d$/.test(tag) ? { tag } : {}) };
 }
 export const dingeRein = (l) => { const m = new Map(); for (const d of Array.isArray(l) ? l.slice(0, MAX_DINGE) : []) { const r = dingRein(d); if (r && !m.has(r.id)) m.set(r.id, r); } return [...m.values()]; };
 export const ids = (dinge) => (dinge || []).map((d) => d.id);

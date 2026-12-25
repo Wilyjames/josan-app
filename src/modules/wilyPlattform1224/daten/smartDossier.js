@@ -30,13 +30,13 @@ export function planDossier(karte, { aus = new Set(), um = null, auf = false, sc
 /** Ce que la proposition dit, sans ses heures de lecture : le même texte, la même version. */
 function fassung(sicht) { let h = 0x811c9dc5; const t = L(sicht.zeilen).map((z) => [z.id, z.zeit, ...L(z.tut)].join("|")).sort().join("\n"); for (let i = 0; i < t.length; i++) h = Math.imul(h ^ t.charCodeAt(i), 0x01000193) >>> 0; return `plan:${h.toString(36)}`; }
 
-/** Le dossier revient. `dossier` : celui en main ; → null (pas à nous) | { auf, scroll, aus: Set, geaendert }. Une Schicht décochée dans la ville décoche toutes ses lignes ici. */
+/** Le dossier revient. `dossier` : celui en main ; → null (pas à nous) | { auf, scroll, aus: Set, neu (le plan n'est plus le même), geaendert (et un choix est perdu) }. Une Schicht décochée dans la ville décoche toutes ses lignes ici. */
 export function planZurueck(dossier, karte) {
-  const z = dossierZurueck(dossier); if (!z || z.view !== HIER.view || z.reiter !== HIER.reiter || dossier.art !== "person") return null; const jetzt = planDossier(karte), basis = { auf: z.filter.auf === true, scroll: z.scroll };
-  if (!jetzt || jetzt.id !== dossier.id || dossierPruefen(dossier, { planFassung: jetzt.planFassung }) !== "gleich") return { ...basis, aus: new Set(), geaendert: dossier.schritteAus.length > 0 || dossier.dinge.some((d) => !d.gewaehlt) };
+  const z = dossierZurueck(dossier); if (!z || z.view !== HIER.view || z.reiter !== HIER.reiter || dossier.art !== "person") return null; if (!karte || karte.art === "laedt" || karte.art === "nicht") return null; const jetzt = planDossier(karte), basis = { auf: z.filter.auf === true, scroll: z.scroll };
+  if (!jetzt || jetzt.id !== dossier.id || dossierPruefen(dossier, { planFassung: jetzt.planFassung }) !== "gleich") return { ...basis, aus: new Set(), neu: true, geaendert: dossier.schritteAus.length > 0 || dossier.dinge.some((d) => !d.gewaehlt) };
   const weg = new Set(dossier.dinge.filter((d) => !d.gewaehlt).map((d) => d.id)), nr = new Map(L(karte.sicht.schritte).map((x) => [x.nr, x])), aus = new Set();
   for (const l of L(karte.sicht.zeilen)) { const x = nr.get(L(l.nrs)[0]), w = x && wannWo(x.text); if (z.schritteAus.includes(l.id) || (w && weg.has(schichtNr(x.schichtId, w.tag)))) aus.add(l.id); }
-  return { ...basis, aus, geaendert: false };
+  return { ...basis, aus, neu: false, geaendert: false };
 }
 
 /** Le dimanche de cette semaine, à Berlin. */
@@ -48,26 +48,43 @@ const dieseWoche = (e, bis) => { if (!e || e.meins === false || e.entscheidet) r
  * @param liste    la liste commune (daten/liste.js) ; null : pas là
  * @param loesen   (eintraege) => { ursache, dinge, eigen, erste } | null   (kern/loesen1225.js#loesenVon)
  * @param entscheidungen  la carte « Entscheidungen » de Smart (daten/smartKarten.js) ou null : celles qui sont à cette personne font une étape
- * @returns null (pas lue) | { zaehlt, ganz, sachen, fehlt, laedt, spaeter, ohneTag, andere, schritte: [{ id, titel, ort, eintrag, eintraege, loesen, karte? }] } ; `ganz` : tout est lu, le nombre est vrai
+ * @returns null (pas lue) | { zaehlt, ganz, sachen, fehlt, laedt, spaeter, ohneTag, andere, schritte: [{ id, titel, ort, eintrag, eintraege, loesen, karte? }], danach: [comme schritte : à cette personne, sans jour ou plus tard, réglable ici ; pas dans le nombre], helfen: [à un autre, réglable ici] } ; `ganz` : tout est lu, le nombre est vrai
  */
-export function wocheFertig(liste, { jetzt = Date.now(), loesen, entscheidungen = null } = {}) {
-  if (!liste || !Array.isArray(liste.eintraege) || !liste.gelesen) return null; const bis = sonntagVon(jetzt), je = new Map(), art = new Map();
-  for (const e of liste.eintraege.filter((x) => dieseWoche(x, bis))) { const l = loesen([e]), k = `${l ? l.ursache : ""}|${e.regel}|${s(e.was)}`; if (!art.has(k)) art.set(k, []); art.get(k).push([e, l]); }
-  for (const [k, l] of art) { const q = l.length > 1 && l[0][1] ? loesen(l.map(([e]) => e)) : null, zusammen = l.length > 1 && (l.every(([, x]) => !x) || (q && l.every(([, x]) => x && x.erste === q.erste))); if (zusammen) je.set(k, l.map(([e]) => e)); else for (const [e] of l) je.set(`eintrag:${e.id}`, [e]); }
-  const rang = new Map(liste.eintraege.map((e, i) => [e, i]));
-  const themen = new Map(L(liste.gruppen).map((g) => [g.regel, s(g.thema)]));
-  const schritte = [...je].sort((a, b) => rang.get(a[1][0]) - rang.get(b[1][0])).map(([k, l]) => {
-    const e = l[0], q = loesen(l), n = l.length, wer = [...new Set(l.map((x) => s(x.wer || x.wo)).filter(Boolean))], titel = n > 1 ? `${themen.get(e.regel) || s(e.was)}: ${n}` : s(e.was);
-    const ort = n > 1 ? `${wer.slice(0, 3).join(", ")}${wer.length > 3 ? ` +${wer.length - 3}` : ""}` : [e.wer, e.wo !== e.wer ? e.wo : "", e.wann].map(s).filter(Boolean).join(" · ");
-    return { id: k, titel, ort, eintrag: e, eintraege: l, loesen: q };
-  });
+export function wocheFertig(liste, { jetzt = Date.now(), loesen, entscheidungen = null, profil = "" } = {}) {
+  if (!liste || !Array.isArray(liste.eintraege) || !liste.gelesen) return null; const bis = sonntagVon(jetzt), { schritte, sachen } = schritteAus(liste, (x) => dieseWoche(x, bis), loesen);
+  // à moi, sans jour ou plus tard, avec un vrai bouton : « rien à faire » serait faux. La paie n'a pas de ligne dans la liste, seulement son nombre : ses heures font une étape
+  const danach = [...stundenSchritt(liste, profil, loesen), ...schritteAus(liste, (x) => x && x.meins !== false && !x.entscheidet && !dieseWoche(x, bis), loesen).schritte.filter((x) => x.loesen && x.loesen.eigen)];
+  // à un autre, et ce profil a pourtant un vrai bouton pour ça (le Lohn rappelle les Tankbelege) : jamais une simple tâche
+  const helfen = schritteAus(liste, (x) => x && x.meins === false && !x.entscheidet, loesen).schritte.filter((x) => x.loesen && x.loesen.eigen);
   const E = entscheidungen, eLaedt = !!E && E.stand === "laedt", eFehlt = !!E && E.stand === "ungelesen", pressiert = schritte.filter((x) => tonVon(x.eintrag) === "rot").length;
   if (E && E.meine > 0) schritte.splice(pressiert, 0, { id: "entscheidungen", titel: E.meine === 1 ? "Eine Entscheidung wartet auf dich" : `${E.meine} Entscheidungen warten auf dich`, ort: "", eintrag: null, eintraege: [], loesen: null, karte: E.id });
   const laedt = L(liste.laedt).length > 0 || eLaedt, fehlt = [...L(liste.nichtGelesen).filter((x) => !L(liste.laedt).includes(x)), ...(eFehlt ? ["Entscheidungen"] : [])];
   const zaehlt = !laedt && !liste.vorlaeufig && liste.ganz !== false;   // la règle de la maison (kern/bestand.js) : plus rien ne charge, le nombre s'écrit, et ce qui manque est nommé ; « fertig » demande en plus que rien ne manque
   // ce que « fertig » ne compte pas, et que l'écran dit quand même : plus tard, sans jour fixé, chez d'autres
-  const dabei = new Set([...je.values()].flat()), rest = liste.eintraege.filter((e) => e && !dabei.has(e)), mein = rest.filter((e) => e.meins !== false && !e.entscheidet), spaeter = mein.filter((e) => s(e.tag) > bis).sort((a, b) => s(a.tag).localeCompare(s(b.tag)));
-  return { spaeter: spaeter[0] ? { was: s(spaeter[0].was), tag: s(spaeter[0].tag), zahl: spaeter.length } : null, ohneTag: mein.length - spaeter.length, andere: rest.filter((e) => !mein.includes(e) && tonVon(e) === "rot").length, zaehlt, ganz: zaehlt && !fehlt.length, fehlt, laedt, sachen: [...je.values()].flat().length, schritte };
+  const rest = liste.eintraege.filter((e) => e && !dieseWoche(e, bis)), mein = rest.filter((e) => e.meins !== false && !e.entscheidet), spaeter = mein.filter((e) => s(e.tag) > bis).sort((a, b) => s(a.tag).localeCompare(s(b.tag)));
+  return { spaeter: spaeter[0] ? { was: s(spaeter[0].was), tag: s(spaeter[0].tag), zahl: spaeter.length } : null, ohneTag: mein.length - spaeter.length, andere: rest.filter((e) => !mein.includes(e) && tonVon(e) === "rot").length, zaehlt, ganz: zaehlt && !fehlt.length, fehlt, laedt, sachen, schritte, danach, helfen };
+}
+/** Les heures de la paie qui ne suivent pas le plan : le nombre de la liste (`zahlen.lohnStunden`), sans nom ni montant ; seulement chez la Lohnbuchhaltung. */
+function stundenSchritt(liste, profil, loesen) {
+  if (profil !== "lohn" || !(liste.zahlen && liste.zahlen.lohnStunden > 0)) return [];
+  const e = { id: "lohn-stunden", regel: "lohn_ist_abweichung", ids: ["lohn_ist_abweichung:alle"], was: "Gemeldete Stunden weichen vom Plan ab", folge: "Der Lohn-Monat bleibt offen.", anzahl: 1, meins: true, ziel: { view: "lohn", anker: null, reiter: null, pfad: "/lohn", text: "Lohn öffnen" }, geste: "Lohn öffnen" };
+  return [{ id: "lohn-stunden", titel: e.was, ort: "", eintrag: e, eintraege: [e], loesen: loesen([e]) }];
+}
+/** Les lignes choisies → { sachen, schritte } ; une sorte réglée par un seul bouton ne fait qu'une étape. */
+function schritteAus(liste, nur, loesen) {
+  const je = new Map(), art = new Map();
+  for (const e of liste.eintraege.filter(nur)) { const l = loesen([e]), k = `${l ? l.ursache : ""}|${e.regel}|${s(e.was)}`; if (!art.has(k)) art.set(k, []); art.get(k).push([e, l]); }
+  for (const [k, l] of art) { const q = l.length > 1 && l[0][1] ? loesen(l.map(([e]) => e)) : null, zusammen = l.length > 1 && (l.every(([, x]) => !x) || (q && l.every(([, x]) => x && x.erste === q.erste))); if (zusammen) je.set(k, l.map(([e]) => e)); else for (const [e] of l) je.set(`eintrag:${e.id}`, [e]); }
+  const rang = new Map(liste.eintraege.map((e, i) => [e, i]));
+  const themen = new Map(L(liste.gruppen).map((g) => [g.regel, s(g.thema)]));
+  const schritte = [...je].sort((a, b) => rang.get(a[1][0]) - rang.get(b[1][0])).map(([k, l]) => {
+    const e = l[0], q = loesen(l), n = l.length, wer = [...new Set(l.map((x) => s(x.wer || x.wo)).filter(Boolean))], titel = n > 1 ? `${themen.get(e.regel) || s(e.was)}: ${n}` : s(e.was);
+    const selbst = n > 1 ? `${wer.slice(0, 3).join(", ")}${wer.length > 3 ? ` +${wer.length - 3}` : ""}` : [e.wer, e.wo !== e.wer ? e.wo : "", e.wann].map(s).filter(Boolean).join(" · ");
+    // die Zeile zählt nur (« Einer Person fehlt ein gültiger Nachweis ») und nennt niemanden, ihr Knopf aber kennt die Person : dann steht sie da ; nur wer wirklich mit Namen genannt ist (`namen`)
+    const leute = selbst || !q ? [] : [...new Set(q.dinge.flatMap((d) => L(d.namen)).map(s).filter(Boolean))], ort = selbst || `${leute.slice(0, 3).join(", ")}${leute.length > 3 ? ` +${leute.length - 3}` : ""}`;
+    return { id: k, titel, ort, eintrag: e, eintraege: l, loesen: q };
+  });
+  return { sachen: [...je.values()].flat().length, schritte };
 }
 /** Une étape avec exactement ces choses-là. */
 export const schrittKey = (x) => `${x.id}|${x.loesen ? x.loesen.dinge.map((d) => d.id).sort().join("|") : ""}`;

@@ -61,7 +61,7 @@ import { kostenNachKategorie } from "../verwaltung/logic.js";
 import { mieteKostenInTagen } from "../material/materialWoche.js";
 import { istArchiviert } from "../material/miete.js";
 import { NICHT_GEMESSEN } from "./gfKontrolle.js";
-import { kostenVollAn, fuhrparkVoll, materialVerbrauchVoll } from "./kostenAbteilungVoll1224.js";
+import { kostenVollAn, fuhrparkVoll, materialVerbrauchVoll, kraftstoffVoll, unterkunftVoll, schulungVoll } from "./kostenAbteilungVoll1224.js";
 
 export const UEBERWACHUNG_KOSTEN_SCHALTER = "ueberwachung:kosten_abteilung_1122";
 export const ueberwachungKostenAn = () => {
@@ -172,14 +172,14 @@ export function materialKosten(miete, p, heute) {
 //  le profil les lit), la porte de la somme, la source citée.
 // ------------------------------------------------------------
 export const KOSTEN_ABTEILUNGEN = Object.freeze([
-  { rolle: "kraftstoff", titel: "Kraftstoff", ic: "⛽", view: "fuel", rechne: (q, p) => kraftstoffKosten(q.anfragen, p),
-    quelle: "Kraftstoff, gesendet (freigegeben)" },
-  { rolle: "unterkunft", titel: "Unterkunft", ic: "🏠", view: "unterkunft", rechne: (q, p) => unterkunftKosten(q, p),
-    quelle: "Unterkunft, Soll (Verträge)" },
-  { rolle: "schulung", titel: "Schulung", ic: "🎓", view: "kosten", rechne: (q, p) => schulungKosten(q.kostenPositionen, p),
-    quelle: "Verwaltung, Kosten der Kategorie Ausbildung" },
+  { rolle: "kraftstoff", titel: "Kraftstoff", ic: "⛽", view: "fuel", rechne: (q, p) => (kostenVollAn() && q.voll ? kraftstoffVoll(q.voll, p) : kraftstoffKosten(q.anfragen, p)),
+    quelle: "Kraftstoff, gesendet (freigegeben)", quelleVoll: "Kraftstoff: ausgezahlt, nach Beleg, ohne zurückgezahltes Geld" },
+  { rolle: "unterkunft", titel: "Unterkunft", ic: "🏠", view: "unterkunft", rechne: (q, p) => (kostenVollAn() && q.voll ? unterkunftVoll(q, p) : unterkunftKosten(q, p)),
+    quelle: "Unterkunft, Soll (Verträge)", quelleVoll: "Unterkunft: Miete nach Vertrag, sonst das Bezahlte" },
+  { rolle: "schulung", titel: "Schulung", ic: "🎓", view: "kosten", rechne: (q, p) => (kostenVollAn() && q.voll ? schulungVoll(q.voll, p) : schulungKosten(q.kostenPositionen, p)),
+    quelle: "Verwaltung, Kosten der Kategorie Ausbildung", quelleVoll: "Schulungen und Kosten der Kategorie Ausbildung" },
   { rolle: "fuhrpark", titel: "Fuhrpark", ic: "🚐", view: "fzkosten", rechne: (q, p) => (kostenVollAn() && q.voll ? fuhrparkVoll(q.voll, p) : fuhrparkKosten(q.kfzKosten, p)),
-    quelle: "Fuhrpark, Kfz-Kosten", quelleVoll: "Fuhrpark: Kfz-Kosten, Versicherungen, Pannen und Ereignisse" },
+    quelle: "Fuhrpark, Kfz-Kosten", quelleVoll: "Fuhrpark: Kfz-Kosten, Versicherungen, Pannen und Ereignisse, vor dem Lohnabzug" },
 ]);
 /** n°1065 — la cinquième ligne, sous `ueberwachung:kosten_material_1123`.
  *  `geld: true` : elle ne porte un montant que si le profil lit les montants

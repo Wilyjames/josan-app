@@ -3,7 +3,9 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { dossierSetzen } from "../beweis-lauf.js";
 import { relaisFeld, relaisStand, relaisSatz, relaisVon, sachenVon, schonMit, loestWirklich, LOEST, LOEST_KNOPF, dossierMitRelais, relaisLesen, RELAIS_REF } from "../relais.js";
 import { relaisTueren } from "../u-relais-tueren.js";
-import { meldungLesen, meldungVergessen } from "../meldung.js";
+import { einzelneVon } from "../einzelne.js";
+import { VORGANG_TUER } from "../u-vorgang.js";
+import { gemeintVon, meldungLesen, meldungVergessen } from "../meldung.js";
 import { alleLoesungen, knoepfeFuer } from "../register.js";
 import { ausfuehren, tuerenSetzen } from "../ausfuehren.js";
 import { ALLE_TUEREN } from "../tueren.js";
@@ -56,9 +58,30 @@ describe("V7 · beim Dienst", () => {
     const { T, los } = bank([todo()]), r = await T.relaisSchliessen({ geloest: [{ u: "beleg", id: "anfrage:a1" }], davor: { porte: "belegWeg", args: { dinge: ["anfrage:a1"] } } }, KRAFT); expect(los).toEqual(["aufgabe:t1"]); expect(r.hinweis).toContain("bekommt Bescheid"); expect(r.zurueck.porte).toBe("relaisZurueck");
     expect((await T.relaisZurueck(r.zurueck.args, KRAFT)).getan).toEqual(["anfrage:a1"]); expect(los).toEqual(["aufgabe:t1", "beleg", "wieder offen"]);
   });
+  it("eine Meldung allein : der Dienst sieht die Sache dahinter ; ist alles dahinter gelöst, geht die Aufgabe zu", async () => {
+    const QM = { drole: "qm", name: "Test Drei", jetzt: JETZT }, nk = "kompass:nk_bewertung_offen:nk-1", t = (l) => ({ id: "t9", status: "zugewiesen", besitzerRolle: "qm", zugewiesenVon: "chefin", createdAt: "2026-12-25T09:20:00Z", ...feld(l) }), eigene = (r) => r.knoepfe.filter((k) => /^(?:nk|abweichung)/u.test(k.id)).length;
+    const H = (x) => ({ aufgaben: async () => [x], zusagen: async () => ({ dinge: [{ id: "schicht:2026-12-21:1-4", name: "Test Nord" }, { id: "schicht:2026-12-21:2-4", name: "Test Süd" }] }) }), D = [{ id: "aufgabe:t9", name: "Abweichung bewerten" }];
+    await meldungLesen("abweichung", D, { H: H(t([{ u: "abweichung", id: nk, name: "Absperrung", grund: "Noch nicht bewertet" }])), jetzt: JETZT, wer: QM }); expect(eigene(knoepfeFuer("abweichung", D, QM))).toBeGreaterThan(0);
+    const g = gemeintVon("abweichung", D[0]); expect(g).toMatchObject([{ id: "abweichung:nk-1", u: "abweichung", fuer: "qm", statt: { id: nk, n: 1 } }]); expect(relaisVon("abweichung", g).map((x) => x.id)).toEqual(["abweichung:nk-1", nk]);
+    meldungVergessen(); const ges = "kompass:schicht_unbestaetigt:gesamt"; await meldungLesen("zusage", D, { H: H({ ...t([{ u: "zusage", id: ges, name: "Offene Zusagen: 2" }]), besitzerRolle: "einsatzleiter" }), jetzt: JETZT, wer: QM });
+    const z = gemeintVon("zusage", D[0]); expect(z.map((x) => x.id)).toEqual(["schicht:2026-12-21:1-4", "schicht:2026-12-21:2-4"]); expect(relaisVon("zusage", z).map((x) => x.id)).toContain(ges); expect(relaisVon("zusage", z.slice(0, 1)).map((x) => x.id)).not.toContain(ges);
+  });
+  it("die Meldung neben ihrer Sache zählt nicht als zweite Sache", async () => {
+    const l = relaisVon("abweichung", [{ id: "abweichung:nk-1", u: "abweichung", name: "Absperrung", von: ["kompass:nk_bewertung_offen:nk-1"] }]), x = { id: "t8", status: "zugewiesen", besitzerRolle: "qm", zugewiesenVon: "chefin", ...feld(l) }; expect(sachenVon(x).map((y) => !!y.meldung)).toEqual([false, true]);
+    const zu = [], T = relaisTueren(async () => ({ [VORGANG_TUER.ERLEDIGT]: async ({ dinge }) => { zu.push(...dinge); return { getan: dinge, nicht: [], zurueck: null }; } }), { todos: async () => [x] }); await T.relaisSchliessen({ geloest: [{ u: "abweichung", id: "abweichung:nk-1" }], davor: null }, { drole: "qm" }); expect(zu).toEqual(["aufgabe:t8"]);
+    const y = { ...x, id: "t7", ...feld([{ u: "abweichung", id: "kompass:nk_bewertung_offen:nk-1" }]) }; zu.length = 0; await relaisTueren(async () => ({ [VORGANG_TUER.ERLEDIGT]: async ({ dinge }) => { zu.push(...dinge); return { getan: dinge, nicht: [], zurueck: null }; } }), { todos: async () => [y] }).relaisSchliessen({ geloest: [{ u: "abweichung", id: "abweichung:nk-1" }], davor: null }, { drole: "qm" }); expect(zu).toEqual(["aufgabe:t7"]);   // eine zweite Aufgabe, die nur die Meldung nennt
+  });
   it("halb gelöst bleibt offen, eine fremde Aufgabe wird nicht angefasst", async () => {
     const zwei = todo(feld([{ u: "beleg", id: "anfrage:a1" }, { u: "beleg", id: "anfrage:a2" }])), a = bank([zwei]), r = await a.T.relaisSchliessen({ geloest: [{ u: "beleg", id: "anfrage:a1" }], davor: null }, KRAFT); expect(a.los).toEqual([]); expect(r.hinweis).toBe("1 von 2 Sachen dieser Aufgabe sind gelöst. Sie bleibt offen.");
     const b = bank([todo()]); expect(await b.T.relaisSchliessen({ geloest: [{ u: "beleg", id: "anfrage:a1" }] }, { ...KRAFT, drole: "fuhrpark" })).toBe(null); expect(b.los).toEqual([]);
+  });
+  it("mehrere Sachen, die nur einzeln gehen : jede hat ihre Zeile ; ist die letzte gelöst, geht die Aufgabe zu", async () => {
+    const M = { drole: "material" }, l = ["a1", "a2"].map((id) => ({ u: "bestand", id: `artikel:${id}`, name: `Artikel ${id}` })); expect(einzelneVon(l, M).map((x) => x.id)).toEqual(["artikel:a1", "artikel:a2"]); expect(einzelneVon(l.slice(0, 1), M)).toEqual([]); expect(einzelneVon(["1", "2"].map((n) => ({ u: "nachweis", id: `kompass:nachweis_laeuft_ab:dokument:person-m1:${n}`, name: "Ada Muster" })), { drole: "verwaltung" })).toEqual([]);
+    expect(knoepfeFuer("bestand", [{ ...l[0], fuer: "material" }], M).knoepfe.map((k) => k.id)).toEqual(["bestand-lieferung", "bestand-gezaehlt", "bestand-mindest"]);   // wer die Aufgabe schon hat, bekommt sie nicht noch einmal
+    expect(einzelneVon([{ u: "beleg", id: "anfrage:a1", name: "Beleg A" }, { u: "beleg", id: "kompass:beleg_fehlt:1", meldung: true }], KRAFT)).toEqual([]);
+    const t = todo({ ...feld(l), besitzerRolle: "material" });
+    for (const [offen, zu] of [[true, []], [false, ["aufgabe:t1"]], [null, []]]) { const los = [], T = relaisTueren(async () => ({ [VORGANG_TUER.ERLEDIGT]: async ({ dinge }) => { los.push(...dinge); return { getan: dinge, nicht: [], zurueck: null }; } }), { todos: async () => [t] }, async (_u, d) => { if (offen === null) throw new Error("nicht gelesen"); return new Map(d.map((x) => [x.id, { offen }])); });
+      const r = await T.relaisSchliessen({ geloest: [{ u: "bestand", id: "artikel:a2" }], davor: null }, M); expect(los).toEqual(zu); expect(r.hinweis).toMatch(zu.length ? /auch erledigt/u : /^1 von 2 Sachen/u); }
   });
   it("der ganze Druck : Bitten schreibt den Faden, die Aufgabe bleibt offen", async () => {
     let gesehen = null; const { T, los } = bank([todo()]); tuerenSetzen({ ...T, aufgabeGeben: async ({ dinge }, wer) => { gesehen = relaisFeld(wer); return { getan: dinge, nicht: [] }; } });

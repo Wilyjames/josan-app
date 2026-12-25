@@ -334,6 +334,7 @@ export const ECHTZEIT_OHNE_LESER = [
   "app:planspiel-1215:seite",
   "app:ui",
   "chat:alle_entfernen_leitung",
+  "chat:diktat_geraet_1225",
   "chat:glueckwunsch_selbst_1119",
   "demo:dispo-dm-stumm",
   "demo:dispogruppe",

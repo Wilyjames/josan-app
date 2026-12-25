@@ -18,8 +18,8 @@ import { mitGemeint } from "../../lib/zwilling/loesen/meldung.js";
 import { bilanz } from "../../lib/zwilling/bilanz1225.js";
 import DatumFeld from "../DatumFeld.jsx"; import ZeitFeld from "../ZeitFeld.jsx"; import JosanWahl from "../../modules/gemeinsam/JosanWahl.jsx";
 import DossierStand from "./DossierStand.jsx"; import { dossierAn } from "./schalter.js";
-import { beweisLegen, beweisNeu, beweisWeg, einmalDruecken, erledigtAbonnieren, erledigtLegen, erledigtLesen, laeuftHier, laeuftSetzen, schluessel, wiederSatz } from "./erledigt.js";
-import Beweis, { Schritte } from "./Beweis.jsx";
+import { beweisLegen, beweisNeu, beweisWeg, einmalDruecken, erledigtAbonnieren, erledigtLegen, erledigtLesen, laeuftHier, laeuftSetzen, schluessel, weiterLegen, weiterLesen, wiederSatz } from "./erledigt.js";
+import WoWeiter from "./WoWeiter.jsx"; import Beweis, { Schritte } from "./Beweis.jsx";
 import "../../modules/smart/loesen1224.css"; import "./loesungen.css";
 
 /** So viele Vorschläge stehen als Knöpfe da : ein Tipp, fertig ; darüber eine Auswahlliste. */
@@ -98,7 +98,7 @@ const ganzeNummern = (t) => String(t).replace(/\b(\p{Lu}{1,4})-(?=\d)/gu, "$1\u2
 const schritteDa = (b) => !!b && b.stand !== "liest" && Array.isArray(b.schritte) && b.schritte.length > 1;
 function Stelle({ wer, ursache, alle: roh, onErledigt, klein = false, kleid = "loes-z", ganz = false, sonst = null, neben = null, druecken = "", zuerst = "", einzeln = false, wirkungen = null, tueren }) {
   const [dinge] = useState(roh), ort = schluessel(ursache, dinge, wer);
-  const [alle, setAlle] = useState(false), [auf, setAuf] = useState(null), [laeuft, setLaeuft] = useState(""), [satz, setSatz] = useState(null), [werAuf, setWerAuf] = useState(false), amWerk = useRef(false), lebt = useRef(true), [lage, setLage] = useState({ nr: 0, geht: null }), [gerechnet, setGerechnet] = useState(0), [runde, setRunde] = useState(0), [wo, setWo] = useState("");
+  const [alle, setAlle] = useState(false), [auf, setAuf] = useState(null), [laeuft, setLaeuft] = useState(""), [satz, setSatz] = useState(() => weiterLesen(ort)), [werAuf, setWerAuf] = useState(false), amWerk = useRef(false), lebt = useRef(true), [lage, setLage] = useState({ nr: 0, geht: null }), [gerechnet, setGerechnet] = useState(0), [runde, setRunde] = useState(0), [wo, setWo] = useState("");
   useEffect(() => { lebt.current = true; return () => { lebt.current = false; }; }, []);
   const lesen = () => erledigtLesen(ort), fertig = useSyncExternalStore(erledigtAbonnieren, lesen, lesen), lesenWieder = () => wiederSatz(ursache, dinge), fremd = useSyncExternalStore(erledigtAbonnieren, lesenWieder, lesenWieder), [merk, setMerk] = useState(() => merkzettel(wer)) /* der Zettel dieser Zeichnung : kein Knopf springt */, vonHand = useRef(false), knoepfe = useMemo(() => (dinge.length && wer.drole ? knoepfeFuer(ursache, dinge, wer, { zeilen: false, geht: lage.geht, gelernt: merk }).knoepfe : []), [ursache, dinge, wer.drole, wer.schreibRechte, lage, merk]);   // eslint-disable-line react-hooks/exhaustive-deps -- `wer` trägt die Uhr, sie ändert keinen Knopf
 
@@ -106,7 +106,7 @@ function Stelle({ wer, ursache, alle: roh, onErledigt, klein = false, kleid = "l
   useEffect(() => {
     if (klein || !dinge.length || !wer.drole) return undefined; let da = true; const w = tueren.werJetzt(), neu = (x) => { if (da && !amWerk.current) setLage((l) => ({ nr: l.nr + 1, geht: l.geht, ...x })); };
     const vor = tueren.wissenLesen ? tueren.wissenLesen({ ursache, dinge, wer: w }).then((ja) => { if (ja) neu({}); }, () => {}).finally(() => { if (da) setGerechnet((n) => n + 1); }) : Promise.resolve();
-    if (tueren.relaisLesen) vor.then(() => tueren.relaisLesen(ursache, mitGemeint(ursache, dinge), w)).then((je) => { if (da) setWo(relaisSatz(je, dinge.length)); }, () => {});   // V7 : wo das Dossier gerade liegt
+    if (tueren.relaisLesen && !dinge.every((d) => d.fuer)) vor.then(() => tueren.relaisLesen(ursache, mitGemeint(ursache, dinge), w)).then((je) => { if (da) setWo(relaisSatz(je, dinge.length)); }, () => {});   // V7 : wo das Dossier gerade liegt
     if (tueren.machbarLesen) tueren.machbarLesen({ ursache, dinge, wer: w }).then((geht) => { if (geht) neu({ geht }); }, () => {});
     return () => { da = false; };
   }, [klein, ursache, dinge, wer.drole, tueren, runde]);
@@ -116,16 +116,16 @@ function Stelle({ wer, ursache, alle: roh, onErledigt, klein = false, kleid = "l
 
   /** Ein Druck, ein Lauf : der zweite wartet nicht, er fällt weg. */
   const lauf = async (name, tun, danach) => {
-    if (amWerk.current || laeuftHier(ort)) return; amWerk.current = true; laeuftSetzen(ort, true); setLaeuft(name); setSatz(null); let r;
+    if (amWerk.current || laeuftHier(ort)) return; amWerk.current = true; laeuftSetzen(ort, true); weiterLegen(ort, null); setLaeuft(name); setSatz(null); let r;
     try { r = await tun(); } catch (e) { console.warn("[zwilling-loesen]", e && e.message); r = { getan: [], nicht: dinge.map((d) => [d.id, tt(PANNE)]), text: tt(PANNE), zurueck: null }; }
     amWerk.current = false; laeuftSetzen(ort, false); danach(r); if (lebt.current) setLaeuft("");
     if (onErledigt) onErledigt({ getan: r.getan, nicht: r.nicht, text: r.text, ...(r.zurueckgenommen ? { zurueckgenommen: true } : {}) });
   };
   const los = (k, eingabe = "") => { const wahl = vonHand.current && !klein ? druckPlan({ ursache, loesung: k.id, dinge, wer, geht: lage.geht }) : null; return lauf(k.id, () => tueren.ausfuehren({ ursache, loesung: k.id, dinge, eingabe, wer: tueren.werJetzt() }), (r) => {
     if (r.neu && lebt.current) setLage((l) => ({ nr: l.nr + 1, geht: l.geht }));   // der Plan war inzwischen anders, neu gerechnet : die Knöpfe nennen jetzt die nächste Lösung
-    if (r.getan.length) { const gewaehlt = druckMerken(wahl, wer); erledigtLegen(ort, gewaehlt ? { ...r, gewaehlt } : r); beweisLegen(ort, r, (b) => { if (b.stand === "offen" && onErledigt) onErledigt({ getan: [], nicht: b.offen, text: b.satz, wiederOffen: true }); }); setAuf(null); setAlle(false); } else setSatz({ text: r.text, nein: true, nicht: r.nicht.length > 1 || (r.nicht[0] && ![r.text, "Nicht geändert."].includes(r.nicht[0][1])) ? r.nicht : [] });
+    if (r.getan.length) { const gewaehlt = druckMerken(wahl, wer); erledigtLegen(ort, gewaehlt ? { ...r, gewaehlt } : r); beweisLegen(ort, r, (b) => { if (b.stand === "offen" && onErledigt) onErledigt({ getan: [], nicht: b.offen, text: b.satz, wiederOffen: true }); }); setAuf(null); setAlle(false); } else if (r.weiter || r.oeffnen) { const w = { text: r.text, nein: false, nicht: [], weiter: r.weiter || null, oeffnen: r.oeffnen || null }; weiterLegen(ort, r.weiter ? w : null); setAuf(null); setAlle(false); setSatz(w); } else setSatz({ text: r.text, nein: true, nicht: r.nicht.length > 1 || (r.nicht[0] && ![r.text, "Nicht geändert."].includes(r.nicht[0][1])) ? r.nicht : [] });
   }); };
-  const zurueck = () => lauf("zurueck", () => tueren.zuruecknehmen(fertig.zurueck, fertig.getan, tueren.werJetzt()), (r) => { if (r.getan.length) { beweisWeg(ort); druckZurueck(fertig.gewaehlt, wer); erledigtLegen(ort, null); setSatz({ text: r.text, nein: false, nicht: r.nicht }); } else setSatz({ text: r.text, nein: true, nicht: [] }); });
+  const zurueck = () => lauf("zurueck", () => tueren.zuruecknehmen(fertig.zurueck, fertig.getan, tueren.werJetzt()), (r) => { if (r.getan.length) { beweisWeg(ort, true); druckZurueck(fertig.gewaehlt, wer); erledigtLegen(ort, null); setSatz({ text: r.text, nein: false, nicht: r.nicht }); if (lebt.current) setRunde((n) => n + 1); /* neu lesen : gerechnet war mit dem Zurückgenommenen, die beste Lösung fehlte dann */ } else setSatz({ text: r.text, nein: true, nicht: [] }); });
   const druck = (k) => { setSatz(null); if ((k.eingabe && k.eingabe.length) || k.bestaetigen) setAuf((x) => (x && x.id === k.id ? null : k)); else { setAuf(null); los(k); } };
   const beweis = fertig && fertig.beweis, eigen = !!beweis && beweis.stand === "offen", satzWieder = eigen ? beweis.satz : fertig ? "" : fremd, wieder = !!satzWieder, zeigtFertig = !!fertig && !wieder;   // die Quelle sagt : das Problem steht noch da. Dann stehen auch seine Knöpfe wieder da
   // « Ja » zu Wily : derselbe Druck wie der Finger, also auch dieselbe Rückfrage und dasselbe Feld. Der Merker steht außerhalb der Zeichnung (erledigt.js) : neu gezeichnet oder neu eingehängt drückt nicht noch einmal.
@@ -162,6 +162,7 @@ function Stelle({ wer, ursache, alle: roh, onErledigt, klein = false, kleid = "l
       {haupt.gelernt && !klein ? <p className="loes-w loes-lernt" data-loesen="gelernt"><span>{haupt.gelernt}</span><button type="button" className="loes-weg" disabled={!!laeuft} onClick={(e) => { e.stopPropagation(); druckVergessen({ ursache, dinge, wer, geht: lage.geht }); setAuf(null); setMerk(merkzettel(wer)); }}>{tt("Vergessen")}</button></p> : null}
       {satz ? <p className={satz.nein ? "loes-w nein" : "loes-w"} role="status">{satz.text}</p> : null}
       {satz && satz.nicht.length ? <Offen nicht={satz.nicht} dinge={dinge} /> : null}
+      {satz && (satz.weiter || satz.oeffnen) ? <WoWeiter weiter={satz.weiter} oeffnen={satz.oeffnen} drole={wer.drole} Loesungen={Loesungen} tueren={tueren} /> : null}
     </div>
   );
 }

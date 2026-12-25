@@ -38,6 +38,7 @@ const GELESEN_SCHON = "Der Kommentar ist dann schon bei den Beteiligten und läs
 
 // --- raisons (allemand : texte de l'app) ---
 export const GRUENDE = Object.freeze({
+  LEITUNG: "Entscheidung der Geschäftsführung: nur von Hand",
   FENSTER_SCHREIBER: "Die Tür schreibt nie allein: der Schreiber ist der Zustand des offenen Fensters (App.jsx)",
   FENSTER_VERSAND: "Der Versand braucht den Nachrichten- und WhatsApp-Zustand des offenen Fensters (setMsgs, setWaState)",
   ART9: "Krankmeldungen sind Gesundheitsdaten (Art. 9 DSGVO): nur von Hand",
@@ -137,8 +138,8 @@ export const PLAN_REPRISE = Object.freeze({
     entwurf: (c) => ({ id: txt(c.id), rolle: txt(c.rolle) || null }),
     ausfuehren: async (e, ctx) => { await koordinationRepository.berichtWiederherstellen({ id: e.id, grund: grundVon(ctx), akteur: wer(ctx), rolle: e.rolle }); return { id: e.id }; },
     rueckgaengig: async (e, ctx) => { await koordinationRepository.berichtArchivieren({ id: e.id, akteur: wer(ctx), rolle: e.rolle }); } },
-  "pl.koordination.berichtGfVerwalten.berichtLoeschen": koordGeste({ entwurf: (c) => ({ id: txt(c.id) }),
-    liste: "berichte", tuer: "berichtLoeschen", args: (e, ctx) => [e.id, grundVon(ctx)] }),
+  // 25.12. (ZWILLING-SMART-3) : « Bericht hochmelden » hat diese Folge ; auf Stufe 4 wäre jeder Bericht an die Geschäftsführung nach 24 Stunden gelöscht worden. Der Grund steht in plan.js : nur von Hand.
+  "pl.koordination.berichtGfVerwalten.berichtLoeschen": { deckel: 1, deckelGrund: GRUENDE.LEITUNG },   // ohne Tür : auch ein schon wartender Auftrag löscht nichts mehr
   // ---------- Koordination : Entscheidungen ----------
   "pl.koordination.entscheidungsfeld.entscheidungUebernehmen": {
     entwurf: (c) => ({ besitzerRolle: txt(c.besitzerRolle), titel: txt(c.titel), beschreibung: txt(c.beschreibung), prioritaet: txt(c.prioritaet) || "wichtig" }),
