@@ -1,4 +1,4 @@
-# Le Régleur : la preuve, réglage par réglage (Z3, 25.12.2026, 17:43)
+# Le Régleur : la preuve, réglage par réglage (Z3, 25.12.2026, 19:42)
 
 Ordre du Chef : « tous les moteurs doivent être précis, optimisés, corrigés, calibrés. Le régleur également. »
 
@@ -12,10 +12,10 @@ Deux forces de preuve, dites honnêtement. La plupart : le résultat du calcul c
 |---|---|---|---|
 | Six fonctions du serveur ne lisaient aucun délai réglé : relances du Netz, tâche sans réponse, confirmations, étape d'un Ablauf, TÜV, permis | lu en production par COORD, puis au banc | migration 20261224022200 | en production (COORD, 16:05) |
 | Une étape à 0 jour aurait reçu 1 jour | banc, avant et après | 20261224022200 | en production |
-| La paie : le Regler ne proposait que le niveau 1, alors que le serveur accepte plus | 1 539 tâches comparées | 20261224022300 | prêt, à poser |
-| La paie : l'app refusait un objectif et un délai que le serveur accepte | 8 réglages | app, a861753079d | prêt |
-| Niveau affiché et niveau jugé différents (messages, décisions, tâches « zentral ») | banc, clés de production | 20261224022300 ; aucun automate ne monte | prêt, à poser |
-| Conseil « retour au standard » contre une valeur mesurée | essais | app, e612dadb687 | train 53 |
+| La paie : le Regler ne proposait que le niveau 1, alors que le serveur accepte plus | 1 539 tâches comparées | 20261224022300 | en production (COORD, 19:05) |
+| La paie : l'app refusait un objectif et un délai que le serveur accepte | 8 réglages | app, a861753079d | en production (train 54, 19:12) |
+| Niveau affiché et niveau jugé différents (messages, décisions, tâches « zentral ») | banc, clés de production | 20261224022300 ; aucun automate ne monte | en production (COORD, 19:05) |
+| Conseil « retour au standard » contre une valeur mesurée | essais | app, e612dadb687 | en production |
 | Autre appareil : jusqu'à cinq minutes pour deux familles de valeurs | deux appareils, app montée | 022200 et app | voir « Temps » |
 
 ## Ceux qui restent fermés
