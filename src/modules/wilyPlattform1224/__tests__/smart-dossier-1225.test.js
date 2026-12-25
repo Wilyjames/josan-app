@@ -37,7 +37,7 @@ const liste = (eintraege, mehr = {}) => ({ gelesen: true, eintraege, laedt: [], 
 describe("noch wie viele Schritte, dann ist die Woche fertig", () => {
   it("der Sonntag in Berlin", () => { expect([sonntagVon(JETZT), sonntagVon(Date.parse("2026-12-27T22:30:00Z")), sonntagVon(Date.parse("2026-12-27T23:30:00Z"))]).toEqual(["2026-12-27", "2026-12-27", "2027-01-03"]); });
   it("dieselbe Sorte ist EIN Schritt ; Reihenfolge der Lage ; nächste Woche, fremd oder von anderen entschieden zählt nicht", () => {
-    const w = wocheFertig(liste([e("a", { was: "TÜV" }), e("b", { was: "TÜV", wer: "Beispielhausen Bf" }), e("c", { regel: "lose" }), e("d", { tag: "2026-12-30" }), e("f", { tag: "2026-12-30", dringend: true, regel: "lose" }), e("g", { meins: false }), e("h", { entscheidet: "Chefin" }), e("i", { tag: "" })]), { jetzt: JETZT, loesen });
+    const w = wocheFertig(liste([e("a", { was: "TÜV" }), e("b", { was: "TÜV", wer: "Beispielhausen Bf" }), e("c", { regel: "lose" }), e("d", { tag: "2026-12-30" }), e("f", { tag: "2026-12-30", dringend: true, regel: "lose" }), e("g", { meins: false }), e("h", { entscheidet: "Chefin" }), e("i", { tag: "", schwere: "info" })]), { jetzt: JETZT, loesen });
     expect(w.schritte.map((x) => [x.id, x.titel, x.eintraege.length])).toEqual([["fahrzeug|tuev|TÜV", "TÜV läuft ab: 2", 2], ["eintrag:c", "Sache c", 1], ["eintrag:f", "Sache f", 1]]); expect(w.sachen).toBe(4); expect(w.ganz).toBe(true);
     expect(w.schritte[0].ort).toBe("Testdorf BÜ, Beispielhausen Bf");
   });
@@ -54,11 +54,11 @@ describe("noch wie viele Schritte, dann ist die Woche fertig", () => {
     expect(nachDruck([], x, { getan: ["1"], nicht: [["2", "nein"]] })).toEqual([]); expect(nachDruck(f, x, { getan: ["1"], zurueckgenommen: true })).toEqual([]); expect(nachDruck(f, x, { getan: [], wiederOffen: true })).toEqual([]);
   });
   it("was « fertig » nicht zählt, wird genannt : später, ohne Tag, dringend bei anderen", () => {
-    const w = wocheFertig(liste([e("a", { tag: "2026-12-30" }), e("b", { tag: "2026-12-29" }), e("c", { tag: "" }), e("d", { meins: false, schwere: "rot" }), e("f", { meins: false }), e("g", { entscheidet: "Chefin", dringend: true })]), { jetzt: JETZT, loesen });
+    const w = wocheFertig(liste([e("a", { tag: "2026-12-30" }), e("b", { tag: "2026-12-29" }), e("c", { tag: "", schwere: "info" }), e("d", { meins: false, schwere: "rot" }), e("f", { meins: false }), e("g", { entscheidet: "Chefin", dringend: true })]), { jetzt: JETZT, loesen });
     expect(w.schritte).toEqual([]); expect(w).toMatchObject({ ganz: true, spaeter: { was: "Sache b", tag: "2026-12-29", zahl: 2 }, ohneTag: 1, andere: 2 }); expect(wocheFertig(liste([]), { jetzt: JETZT, loesen })).toMatchObject({ ganz: true, spaeter: null, ohneTag: 0, andere: 0 });
   });
   it("nicht ganz gelesen : kein Versprechen, und was fehlt wird genannt ; gar nicht gelesen : nichts", () => {
-    const f = (m) => wocheFertig(liste([e("a")], m), { jetzt: JETZT, loesen }); expect([f({ laedt: ["Lohn"], nichtGelesen: ["Lohn"] }).ganz, f({ nichtGelesen: ["Lohn"] }).ganz, f({ vorlaeufig: true }).ganz]).toEqual([false, false, false]); expect(f({ nichtGelesen: ["Lohn"] }).fehlt).toEqual(["Lohn"]); expect(f({ gelesen: false })).toBe(null); expect(wocheFertig(null, { loesen })).toBe(null);
+    const f = (m) => wocheFertig(liste([e("a")], m), { jetzt: JETZT, loesen }); expect([f({ laedt: ["Lohn"], nichtGelesen: ["Lohn"] }).ganz, f({ nichtGelesen: ["Lohn"] }).ganz, f({ vorlaeufig: true }).ganz]).toEqual([false, false, false]); expect([f({ laedt: ["Lohn"], nichtGelesen: ["Lohn"] }).zaehlt, f({ nichtGelesen: ["Lohn"] }).zaehlt, f({ ganz: false }).zaehlt, f({}).zaehlt]).toEqual([false, true, false, true]); expect(f({ nichtGelesen: ["Lohn"] }).fehlt).toEqual(["Lohn"]); expect(wocheFertig(liste([e("a", { tag: "" })]), { jetzt: JETZT, loesen }).schritte).toHaveLength(1); expect(f({ gelesen: false })).toBe(null); expect(wocheFertig(null, { loesen })).toBe(null);
   });
 });
 
@@ -87,7 +87,7 @@ describe("im Browser gedrückt", () => {
   });
   it("etwas Neues derselben Sorte ist wieder ein Schritt ; am Ende steht, dass nichts mehr zu tun ist ; unvollständig gelesen : kein Versprechen", async () => {
     if (!c.browser) return; await zeig([2]); await druck("Knopf 2"); await page.getByText("Getan fahrzeug").waitFor(); expect(await titel()).toBe("Diese Woche ist bei dir nichts mehr zu tun"); await zeig([12]); expect(await titel()).toBe("Noch 1, dann ist deine Woche fertig"); expect(await offen()).toBe("Sache 12");
-    await zeig([], {}); expect(await page.locator("#wurzel").innerText()).toContain("Getan"); await zeig([3], { nichtGelesen: ["Lohn"] }); expect(await titel()).toBe("Deine nächsten Schritte"); expect(await page.getByText("Nicht gelesen: Lohn").count()).toBe(1);
+    await zeig([], {}); expect(await page.locator("#wurzel").innerText()).toContain("Getan"); await zeig([3], { nichtGelesen: ["Lohn"] }); expect(await titel()).toBe("Noch 1 Schritt für diese Woche"); expect(await page.getByText("Nicht gelesen: Lohn").count()).toBe(1);
   });
   it("nichts zu tun : nie ein Titel allein ; was kommt, was bei anderen drängt ; noch nicht gelesen : der Satz der Seite", async () => {
     if (!c.browser) return; const text = async (x) => { await page.evaluate((y) => window.__roh(y), x); await page.waitForTimeout(60); return page.locator("#wurzel").innerText(); };
