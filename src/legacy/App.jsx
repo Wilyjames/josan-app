@@ -6419,7 +6419,7 @@ function Cockpit({data,antraege,antraegeSicht,msgs,goto,qualis,drole,waState,fin
               abgerechnet:!ab,ts:new Date().toISOString(),
               ...(ab?{ruecksetzGrund:String((a&&a.text)||"")}:{})}}));}}>
             {ab?tt("abgerechnet zurücksetzen"):tt("als abgerechnet markieren")}</button>}</div></Sec>);})()}
-    {istOffen.length>0&&rechtOderStandard("sonder.ist_bestaetigen",drole||"",["master","chefin","einsatzleiter"])&&<Sec n="🕒" t={`Ist-Zeiten bestätigen${istTeil.abweichend.length?` (${istTeil.abweichend.length})`:""}`}
+    {istOffen.length>0&&rechtOderStandard("sonder.ist_bestaetigen",drole||"",["master","chefin","einsatzleiter"])&&<Sec n="🕒" t={`Ist-Zeiten bestätigen${` (${istOffen.length})`}`}
       sub={`Vom Mitarbeiter gemeldete Ist-Zeiten (Toleranz ±${data.stammdaten.istToleranz??15} Min) — bitte prüfen. Bestätigte Ist-Zeiten fließen in den Lohn.`}>
       {[istTeil.abweichend,istTeil.gleich].map((teil,nr)=><IstWiePlan key={nr} an={nr===1} zahl={teil.length}>{teil.map(([id,r])=>{const e=istPlan.find(x=>x.id===id);
         return(<div key={id} className="drow"><span className="b w150">{e?e.name:tt("Schicht nicht mehr im Plan")}</span>
@@ -17015,7 +17015,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
   const months=useMemo(()=>[...new Set(G.valid.map(e=>monthKey(e.date)))].sort(),[G]);
   const weekTags=data.weeks.map(w=>w.tag);
   const[selM,setSelM]=useState(()=>{const c=monthKey(new Date());return months.includes(c)?c:(months[months.length-1]||c);});
-  const[selW,setSelW]=useState(weekTags[0]||"");
+  const[selW,setSelW]=useState(()=>{const i=weekIndexForDate(data,new Date());return (data.weeks[i]&&data.weeks[i].tag)||weekTags[0]||"";});
   useEffect(()=>{if(months.length&&!months.includes(selM))setSelM(months[months.length-1]);},[months.join("|")]);
   useEffect(()=>{if(weekTags.length&&!weekTags.includes(selW))setSelW(weekTags[0]);},[weekTags.join("|")]);
   const pe=useMemo(()=>G.valid.filter(e=>mode==="monat"?monthKey(e.date)===selM:data.weeks[e.wi]?.tag===selW),[G,mode,selM,selW]);
@@ -17547,7 +17547,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
     <Sec n="FN" t={`Selbstkosten je Funktion · ${label.toUpperCase()}`}
       sub={`Selbstkosten €/h = (Lohn + Kraftstoff + Pauschalen + Ausgaben) ÷ Stunden — automatisch. Ziel = Selbstkosten + ${+F.margeZiel||0} % (Marge-Ziel im Tab ${FIX4()?"Stammdaten":"Daten"}).`}>
       <div className="table-scroll"><table className="tbl"><thead><tr><th>{tt("Funktion")}</th><th className="r">Std.</th><th className="r">{tt("Selbst €/Std. → Ziel")}</th></tr></thead>
-        <tbody>{Object.entries(byFn).sort((a,b)=>b[1].h-a[1].h).map(([k,o])=>{const s=o.h>0?(o.lohn+o.fuel+o.aus)/o.h:0;return(<React.Fragment key={k}><tr><td className="b">{k}</td><td className="r"><Zahl za={za} k={"fn:"+k} s="h" leer={!o.h}>{stunden(o.h).replace(/ h$/,"")}</Zahl></td><td className="r">{o.ohne>0&&!(o.lohn>0)?tt("nicht berechenbar — Lohn fehlt"):<><Zahl za={za} k={"fn:"+k} s="selbst" leer={!s}>{euro(s)}</Zahl> → {euro(s*(1+(+F.margeZiel||0)/100))}{o.ohne>0&&<small className="muted" style={{display:"block"}}>{tt("Lohn fehlt für")} {stunden(o.ohne)}</small>}</>}</td></tr><ZahlTeileZeile spalten={3} {...zf} k={"fn:"+k}/></React.Fragment>);})}</tbody></table></div></Sec>
+        <tbody>{Object.entries(byFn).sort((a,b)=>b[1].h-a[1].h).map(([k,o])=>{const s=o.h>0?(o.lohn+o.fuel+o.aus)/o.h:0;return(<React.Fragment key={k}><tr><td className="b">{k}</td><td className="r"><Zahl za={za} k={"fn:"+k} s="h" leer={!o.h}>{stunden(o.h).replace(/ h$/,"")}</Zahl></td><td className="r">{o.ohne>0&&!(o.lohn>0)?<span style={{whiteSpace:"normal"}}>{tt("nicht berechenbar — Lohn fehlt")}</span>:<><Zahl za={za} k={"fn:"+k} s="selbst" leer={!s}>{euro(s)}</Zahl> → {euro(s*(1+(+F.margeZiel||0)/100))}{o.ohne>0&&<small className="muted" style={{display:"block"}}>{tt("Lohn fehlt für")} {stunden(o.ohne)}</small>}</>}</td></tr><ZahlTeileZeile spalten={3} {...zf} k={"fn:"+k}/></React.Fragment>);})}</tbody></table></div></Sec>
     <Sec n="KD" t={`Pro Kunde · ${label.toUpperCase()}`} sub="Kunde je Einsatztag aus dem Wochenplan. Anteil = Abhängigkeit vom Kunden.">
       <div className="table-scroll"><table className="tbl"><thead><tr><th>{tt("Kunde")}</th><th className="r">{tt("Eingegangen")}</th><th className="r">{tt("Anteil")}</th></tr></thead>
         <tbody>{Object.entries(byKunde).sort((a,b)=>b[1].ein-a[1].ein).map(([k,o])=>(<React.Fragment key={k}><tr><td className="b">{k}</td><td className="r"><Zahl za={za} k={"kunde:"+k} s="ein" leer={!o.ein}>{euro(o.ein)}</Zahl></td><td className="r">{sum.ein>0?Math.round(o.ein/sum.ein*100)+" %":"–"}</td></tr><ZahlTeileZeile spalten={3} {...zf} k={"kunde:"+k}/></React.Fragment>))}</tbody></table></div></Sec>
