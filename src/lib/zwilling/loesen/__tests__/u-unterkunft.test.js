@@ -17,4 +17,9 @@ describe("Der Zwilling löst · das leere Haus", () => {
     expect((await T.ukMietende({ dinge: [D], bis: "2027-01-31" }, { drole: "lohn" })).getan).toEqual([]); expect((await T.ukMietende({ dinge: [D], bis: "" }, UK)).getan).toEqual([]); expect(G.tat).toEqual([]); expect(H.tat).toHaveLength(2);
   });
   it("Tankgeld prüfen : der Fingerabdruck führt zur Anfrage", async () => { const d = { id: `stoerungen:assistent:kraftstoff:anfrage:${kurzHash("a-7")}` }; await meldungLesen("beleg", [d], { H: { tanken: async () => [{ id: "a-7" }] } }); expect(gemeintVon("beleg", d)).toMatchObject([{ u: "ja", id: "anfrage:a-7" }]); });
+  it("verschiedene Sachen in einem Fenster : der volle Knopf löst die meisten, seine Alternativen stehen daneben", async () => {
+    const tank = { id: `voraus:assistent:kraftstoff:anfrage:${kurzHash("a-8")}` }, haeuser = ["h-1", "h-2", "h-3"].map((x) => ({ id: `voraus:assistent:unterkunft_leerstand:unterkunft:${kurzHash(`unterkunft:${x}`)}` }));
+    await meldungLesen("termin", [tank, ...haeuser], { H: { tanken: async () => [{ id: "a-8" }] } }); const k = knoepfeFuer("termin", [tank, ...haeuser], { drole: "chefin" }).knoepfe;
+    expect(k.slice(0, 2).map((x) => [x.id, x.n, x.haupt])).toEqual([["leer-kuendigen", 3, true], ["leer-fragen", 3, false]]); expect(k.filter((x) => x.haupt)).toHaveLength(1); expect(k.map((x) => x.id)).toContain("ja-tankgeld-freigeben");
+  });
 });
