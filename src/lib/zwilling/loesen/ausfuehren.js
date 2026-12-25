@@ -62,7 +62,7 @@ export async function wissenLesen({ ursache, dinge: roh, wer = werJetzt() }) {
 }
 /** Welche Knöpfe hier nichts ausrichten könnten (LOESUNG.kann, oder eine leere Auswahl). Liest nur. → geht(loesung, ding, zeile) oder null: nichts fällt weg. Was nicht gelesen ist, bleibt stehen. */
 export async function machbarLesen({ ursache, dinge: roh, wer = werJetzt() }) {
-  const dinge = dingeRein(roh); if (!wer.drole || !dinge.length) return null; const t = await tueren(), nein = new Set(), leer = new Set(), arg = (l) => ({ dinge: ids(l), namen: Object.fromEntries(l.filter((d) => d.name).map((d) => [d.id, d.name])) });
+  const dinge = dingeRein(roh); if (!wer.drole || !dinge.length) return null; const t = await tueren(), nein = new Set(), leer = new Set(), arg = (l) => ({ dinge: ids(l), namen: Object.fromEntries(l.filter((d) => d.name).map((d) => [d.id, d.name])), auch: Object.fromEntries(l.filter((d) => d.auch).map((d) => [d.id, d.auch])) });
   const L = new Map(); for (const x of loesungenFuer(ursache, dinge, wer)) L.set(x.loesung.id, x); for (const d of dinge) for (const x of loesungenFuer(ursache, [d], wer, { zeile: true })) { const y = L.get(x.loesung.id); if (!y) L.set(x.loesung.id, { ...x, nurZeile: true }); else if (y.nurZeile) y.dinge = [...y.dinge, ...x.dinge]; }
   const lese = async (n, l) => { if (typeof t[n] !== "function") return null; try { return await t[n](arg(l), wer); } catch (e) { console.warn("[zwilling-loesen]", n, e && e.message); return null; } };
   await Promise.all([...L.values()].map(async ({ loesung: l, dinge: d, nurZeile }) => {
