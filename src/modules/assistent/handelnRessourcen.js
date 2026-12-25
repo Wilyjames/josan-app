@@ -63,7 +63,7 @@ export { KORB_GESTEN };
 /** Les gestes de handelnBueroMehr.js qui appartiennent à ces trois domaines. */
 export const tankEntscheidenLesen = (o) => tankLesen(o, HILFE), nichtErhalten = (o) => nichtErhaltenLesen(o);
 export const RESSOURCEN_LESEN = RS_LESEN;
-export const ressourcenTueren = () => ({ ...fzTueren(), ...kfTueren(), ...mtTueren(), ...koTueren(), ...korbTueren(), ...belegTueren(), ...kraftgeldTueren(), ...kraftExtraTueren(), ...materialMehrTueren(), ...fuhrparkMehrTueren(), ...restTueren(), ...zwillingTueren(), ...fuhrpark1225Tueren() });
+export const ressourcenTueren = () => ({ ...fzTueren(), ...kfTueren(), ...mtTueren(), ...koTueren(), ...korbTueren(), ...belegTueren(), ...kraftgeldTueren(), ...kraftExtraTueren(), ...materialMehrTueren(), ...fuhrparkMehrTueren(), ...fuhrpark1225Tueren(), ...restTueren(), ...zwillingTueren() });
 
 const ZEIGEN = { stufe: STUFE.ZEIGEN, auftrag: "oeffnen" }, FZ = { auftrag: "fahrzeug-zuweisen", recht: ["fuhrpark"] }, KF = { ansichten: ["fuel"], recht: ["kraftstoff"] }, MT = { auftrag: "aufgabe-zuweisen", recht: ["material"] };
 const KEIN_BEFEHL = /^(?:bitte\s+)?(?:wer|wie|was|wann|wo|welche\p{L}*|ist|hat|haben|warum|zeig\p{L}*|schreib\p{L}*|schick\p{L}*|sag|frag|informier\p{L}*|weise)(?!\p{L})/iu, EINTRAGEN = /^(?:bitte\s+)?(?:trag\p{L}*|setz\p{L}*|buch\p{L}*|erfass\p{L}*|notier\p{L}*|gib)(?!\p{L})/iu;
