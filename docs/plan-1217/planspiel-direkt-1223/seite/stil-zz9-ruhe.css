@@ -7,8 +7,8 @@ html.ruhe #rahmen>.ruhe-leiste,html.ruhe #rechts .ruhe-gl{display:none}
 /* 1 · Die neun Fragen : eine flache Zeile, ein Punkt und ein Wort. Zahl und Satz kommen beim Zeigen, beim Fokus und bei der gewählten Frage. */
 html.ruhe #rahmen:not(.voll){--mvb:41px}
 html.ruhe #rahmen:not(.voll)>#motoren{display:flex;overflow:visible;padding-right:calc(clamp(220px,21vw,320px) + var(--a4)*2)}
-html.ruhe #motoren{justify-content:flex-start;gap:var(--a1);padding:0 var(--a3)}
-html.ruhe #motoren button{flex:0 0 auto;width:auto;min-width:0;height:40px;flex-direction:row;align-items:center;gap:var(--a2);padding:0 var(--a3);overflow:visible}
+html.ruhe #motoren{justify-content:flex-start;gap:0;padding:0 var(--a3)}
+html.ruhe #motoren button{flex:0 0 auto;width:auto;min-width:0;height:40px;flex-direction:row;align-items:center;gap:var(--a2);padding:0 9px;overflow:visible}
 html.ruhe #motoren button+button:before{display:none}
 html.ruhe #motoren button+button:before{top:var(--a2);bottom:var(--a2)}
 html.ruhe #motoren .mvn{flex:0 1 auto;min-width:0}
@@ -16,13 +16,13 @@ html.ruhe #motoren .mvn b{font-size:12.5px;line-height:18px;font-weight:500;colo
 html.ruhe #motoren button:hover .mvn b,html.ruhe #motoren button:focus-visible .mvn b,html.ruhe #motoren button[aria-current] .mvn b{color:var(--txt)}
 html.ruhe #motoren .mvs{display:none}
 html.ruhe #motoren button[data-z=ruft]:not([aria-current]):after{display:none}
-html.ruhe #rahmen>#motoren button>.mvz,html.ruhe #rahmen>#motoren button>.mvt{display:none;position:absolute;left:var(--a1);z-index:30;width:232px;box-sizing:border-box;margin:0;background:var(--p2);color:var(--txt2);text-align:left;white-space:normal;pointer-events:none}
-html.ruhe #rahmen>#motoren button>.mvz{top:calc(100% + 6px);height:38px;padding:var(--a3) var(--a3) 0;border-radius:var(--r2) var(--r2) 0 0;box-shadow:var(--licht)}
-html.ruhe #rahmen>#motoren button>.mvt{top:calc(100% + 44px);padding:2px var(--a3) var(--a3);border-radius:0 0 var(--r2) var(--r2);box-shadow:0 18px 28px -14px #000a;font-size:12.5px;line-height:18px;overflow:visible;-webkit-line-clamp:unset}
-/* Nach dem Klick steht die Ansicht offen: Das Feld schließt sich, sonst deckt es ihre Zahlen zu */
-html.ruhe #rahmen>#motoren button:not([aria-current]):is(:hover,:focus-visible)>:is(.mvz,.mvt){display:block}
-/* CSS-BUERO, 24.12. : das Feld eines Motors (Zahl und Satz beim Zeigen) lag über der Meldung oben ; solange es offen ist, steht die Meldung darunter. */
-@media(min-width:641px){html.ruhe #toast{transition:translate .16s ease-out}html.ruhe #rahmen:has(>#motoren button:not([aria-current]):is(:hover,:focus-visible)) #toast{translate:0 88px}}
+html.ruhe #rahmen>#motoren button>:is(.mvz,.mvt){display:none}
+/* Das Feld beim Zeigen und beim Fokus (motoren-vorn.js, blaseAuf) : wie es steht, dann was dieser Motor sagt. Nach dem Klick steht die Ansicht offen, dann ist es zu. */
+#mvblase{position:absolute;z-index:40;width:264px;box-sizing:border-box;padding:var(--a3);border-radius:var(--r2);background:var(--p2);color:var(--txt2);box-shadow:var(--licht),0 18px 28px -14px #000a;font-size:12.5px;line-height:18px;pointer-events:none}
+#mvblase[hidden]{display:none}
+#mvblase p{margin:0}#mvblase .mvbw{display:flex;align-items:center;gap:7px}#mvblase .mvbw b{font-weight:600;color:var(--txt)}#mvblase .mvbw .pkt{flex:none;background:var(--t);color:var(--t)}#mvblase .mvbe{color:var(--txt);margin-bottom:var(--a2)}#mvblase .mvbe:first-letter{text-transform:uppercase}
+/* CSS-BUERO, 24.12. : solange das Feld offen ist, steht die Meldung oben darunter. */
+@media(min-width:641px){html.ruhe #toast{transition:translate .16s ease-out}html.ruhe #rahmen:has(>#mvblase:not([hidden])) #toast{translate:0 120px}}
 /* 2 · Die Namen auf der Stadt : Jedes Gebäude trägt seinen Namen, in seiner Farbe (Ordre du Chef, 24.12., 23:16). Das Aussehen : stil-zz9-zz-schilder.css. */
 /* 3 · Eine Zahl, ein Platz : in « Jetzt » stehen die drei Werte rechts in der Tafel, links oben ruhen sie. Die Legende wohnt in « Ebenen ». */
 html.ruhe #rahmen:has(#modi [data-do="modus:0"].an) #werte{display:none}
@@ -109,7 +109,7 @@ html.ruhe #tafelR .ruhe-abc~button.wahl.simw:not(.an){display:none}
 /* 12 · « Ebenen » zeigt, was die Karte zeigt, und die Legende. « Nachsehen » und « Lernen und üben » stehen in « Mehr » (dieselben Befehle) */
 html.ruhe #ebenen #ebAn{display:none}
 }
-@media(min-width:951px) and (max-width:1320px){html.ruhe #rahmen>.ruhe-leiste .ruhe-such{width:36px;padding:0;justify-content:center}html.ruhe #rahmen>.ruhe-leiste .ruhe-such :is(span,kbd){display:none}html.ruhe #rahmen:not(.voll)>#motoren{padding-right:calc(36px + var(--a4)*2);overflow-x:auto}}
+@media(min-width:951px) and (max-width:1560px){html.ruhe #rahmen>.ruhe-leiste .ruhe-such{width:36px;padding:0;justify-content:center}html.ruhe #rahmen>.ruhe-leiste .ruhe-such :is(span,kbd){display:none}html.ruhe #rahmen:not(.voll)>#motoren{padding-right:calc(36px + var(--a4)*2);overflow-x:auto}}
 @media(min-width:951px) and (prefers-reduced-motion:reduce){html.ruhe #zeit .marken button{transition:none}}
 /* 13 · Im Gebäude steht der Satz des Hauses einmal: in der Tafel rechts, nicht noch einmal über der Zeichnung (Bemerkung CSS-BUERO, 24.12.2026) */
 @media(min-width:951px){html.ruhe #rahmen:not(.voll) #innenKopf .antw.hausw{display:none}}

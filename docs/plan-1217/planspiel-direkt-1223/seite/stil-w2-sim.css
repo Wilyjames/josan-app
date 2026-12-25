@@ -3,7 +3,7 @@
 .simk .chip{white-space:nowrap}
 .simk time{font-size:12.5px;color:var(--txt2);white-space:nowrap;font-variant-numeric:tabular-nums}
 
-.simk+h2+p b{color:var(--txt);font-weight:640}
+.simk+h2+p b,.simk+h2~.mvsatz~p b{color:var(--txt);font-weight:640}
 .simz{padding-left:0;margin-top:8px;display:inline-flex;align-items:center;gap:6px}
 .simh{align-items:center;margin-bottom:2px}.simh h3{margin:0}.simh .mini{padding-right:0;white-space:nowrap}
 

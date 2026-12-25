@@ -1,5 +1,5 @@
 /* ==== Die neun Motoren, vorn (motoren-vorn.js): das Band unter dem Kopf und die Funktionen in jeder Ansicht. Nur Maße aus stil-zz0-grund.css. ==== */
-#motoren{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));background:var(--p1);border-bottom:1px solid var(--haar);min-width:0;z-index:5}
+#motoren{display:grid;grid-template-columns:repeat(9,minmax(min-content,1fr));background:var(--p1);border-bottom:1px solid var(--haar);min-width:0;z-index:5}
 #motoren button{--t:var(--txt3);position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;min-width:0;height:96px;padding:10px var(--a3) var(--a1);border:0;border-radius:0;background:none;color:var(--txt2);text-align:left;font-size:12.5px;line-height:18px;font-weight:450;cursor:pointer}
 #motoren button+button:before{content:'';position:absolute;left:0;top:var(--a3);bottom:var(--a3);width:1px;background:var(--haar)}
 #motoren button:hover{background:var(--hauch)}
@@ -67,3 +67,5 @@
 #tafelR .mvw dt{font-size:12.5px;line-height:20px;color:var(--txt3)}
 #tafelR .mvw dd{margin:0;font-size:14px;line-height:20px;color:var(--txt);overflow-wrap:break-word}
 #tafelR .mvw .fe dd{color:var(--gelb,#ffd27a)}
+/* Unter dem Namen einer Ansicht steht in einer Zeile, was sie zeigt ; eine genauere Frage darunter (motoren-vorn.js, titel) */
+.mvsatz{margin:2px 0 0;font-size:12.5px;line-height:18px;color:var(--txt2)}.mvfrage{margin:var(--a3) 0 0;color:var(--txt);font-weight:560}.mvsatz+p:not(.mvfrage){margin-top:var(--a3)}

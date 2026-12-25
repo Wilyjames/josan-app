@@ -3,7 +3,7 @@
 //   N1  „Deine Fälle“ oben = „Fälle“ in der Leiste = „… Fälle betreffen dich“ ; „Bei … bist du dran“ = „Du bist dran …“ in der Liste.
 //   N2  „… Sachen in deinem Haus“ = die Summe der Zeilen aus dem Haus unter „Zuerst bei dir“.
 //   N3  Eine Kachel „Ohne …“ zählt nur Schichten, die noch laufen oder kommen, öffnet genau so viele, und sagt nie „0 Std.“ neben einer Schicht.
-//   N4  „Geht es auf?“ sagt nur „Ja“, wenn keine Schicht in Gefahr ist.
+//   N4  „Machbarkeit“ sagt nur „Ja“, wenn keine Schicht in Gefahr ist.
 //   N5  Jede Zahl oben öffnet etwas.
 // In der Ausgabe steht kein Name: nur Profil und Anzahl.
 import { probe } from './lib.mjs';
@@ -24,7 +24,7 @@ const gut = await probe('test-49-ein-bild', process.argv[2], async (T) => {
   }
   const alt = await T.js(() => { const j = ZUSATZ.kern.jetzt, e = new Map(ZUSATZ.kern.welt.engagements.map(x => [x.engagementId, x.segment.bis])), aus = new Set(Object.entries(ZUSATZ.kern.eo).filter(([id]) => e.get(id) <= j).map(x => x[1])); let n = 0; for (const [p, d] of PROFIL.map(q => q[0]).flatMap(p => { act('profil:' + p); return [...document.querySelectorAll('#werte [data-do^="zahl:b:"]')].map(e => [p, e.dataset.do]); })) { act('profil:' + p); act(d); document.querySelectorAll('#fenster .zliste [data-ding],#fenster .zliste [data-ziel]').forEach(e => { if (aus.has(+(e.dataset.ziel || e.dataset.ding))) n++; }); act('zu'); } return n; });
   T.pruefe('N3 keine Schicht dabei, die schon vorbei ist', alt === 0, String(alt));
-  await T.tu('profil:gf', 100); const m = await T.js(() => { const A = UEBER.lage(), t = document.getElementById('motoren').innerText.replace(/\s+/g, ' '), i = t.indexOf('Geht es auf?'); return { rot: A ? A.rot.length : null, t: t.slice(i, t.indexOf('Was folgt?')) }; });
+  await T.tu('profil:gf', 100); const m = await T.js(() => { const A = UEBER.lage(), t = document.getElementById('motoren').innerText.replace(/\s+/g, ' '), i = t.indexOf('Machbarkeit'); return { rot: A ? A.rot.length : null, t: t.slice(i, t.indexOf('Auswirkungen')) }; });
   T.pruefe('N4 „Ja“ nur ohne Schicht in Gefahr', m.rot === 0 || !/\bJa\b/.test(m.t), `${m.rot} in Gefahr`);
 });
 process.exit(gut ? 0 : 1);
