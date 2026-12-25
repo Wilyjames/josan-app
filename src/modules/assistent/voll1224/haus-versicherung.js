@@ -2,7 +2,7 @@
 // Rien ne part à l'extérieur. Portes : `ereignisSpeichern` (seulement si l'Ereignis est dit dans la phrase et n'existe pas encore), `saveFile`, `fahrzeugDokumentAnlegen`.
 // La pièce est rangée sous « Sonstiges » : sous « Versicherung », le conducteur du moment la lirait (FAHRER_DOK_ARTEN), avec le nom d'un autre.
 import { urteil, ANTWORT_FEHLT } from "../../../lib/assistent/antwortFehlt.js"; import { spurJetzt } from "../../../lib/antwortSpur.js";
-import { anzeigeTag, berlinTag } from "../../../lib/dates.js";
+import { anzeigeTag, berlinTag } from "../../../lib/dates.js"; import { fahrzeugeImSatz } from "../../../lib/assistent/fahrzeugImSatz.js";
 import { txt, nurZeichen, rufNeu, nein, RUECKNAHME } from "../handelnBueroHilfe.js"; import { kurz, profil, tagAuchVorbei } from "./haus-hilfe.js";
 
 export const VS_TUER = Object.freeze({ MELDUNG: "versicherungsmeldungVorbereiten" });
@@ -29,7 +29,7 @@ async function pdfBauen(zeilen) {
 
 async function meldungLesen(o) {
   const q = await o.lesen.meldungFuhrpark(); if (!q) return { halt: NICHT }; const heute = berlinTag(o.jetzt); const s = nurZeichen(o.satz); const autos = q.fahrzeuge.filter((f) => f && !f.deletedAt);
-  const kenn = autos.filter((f) => nurZeichen(f.kennzeichen).length >= 4 && s.includes(nurZeichen(f.kennzeichen))); if (kenn.length > 1) return { halt: "Bitte nur ein Fahrzeug auf einmal nennen." };
+  const mitNr = autos.filter((f) => nurZeichen(f.kennzeichen).length >= 4 && s.includes(nurZeichen(f.kennzeichen))), kenn = mitNr.length ? mitNr : fahrzeugeImSatz(o.satz, autos); if (kenn.length > 1) return { halt: "Bitte nur ein Fahrzeug auf einmal nennen." };
   const fertig = (f, e) => (q.dokumente || []).some((d) => d && d.fahrzeugId === f.id && txt(d.titel) === titelVon(f, e)); const autoVon = (e) => autos.find((f) => f.id === e.fahrzeugId);
   const alle = q.ereignisse.filter((e) => e && artVon(e) && tagVon(e) && autoVon(e)).sort((a, b) => tagVon(b).localeCompare(tagVon(a))); const zeige = (l) => (l.length ? [["Eingetragen", kurz(l.map((e) => `${autoVon(e).kennzeichen}, ${wortVon(e)} am ${anzeigeTag(tagVon(e))}`), 5)]] : []);
   if (!kenn.length) return { halt: /(?:\b|\B(?=[äöüÄÖÜ]))[A-ZÄÖÜ]{1,3}[- ][A-Z]{1,2}\s?\d{1,4}\b/u.test(o.satz) ? "Dieses Kennzeichen gibt es im Fuhrpark nicht." : `Für welches Fahrzeug? ${BSP}`, zeilen: zeige(alle.filter((e) => !fertig(autoVon(e), e))) };

@@ -16,7 +16,8 @@ import { sucheVon } from "../zwillingNeu/kern/zeigen.js";
 import LnStand from "../zwillingNeu/mein/LnStand1225.jsx";
 import Abschnitt from "./teile/Abschnitt.jsx";
 import Zeichen from "./teile/Zeichen.jsx";
-import { useGemeinsameListe } from "./daten/liste.js";
+import { useGemeinsameListe, zahlHeute } from "./daten/liste.js";
+import { wegZahlMerken } from "./daten/wegZahl.js";
 import { dossierMerken } from "../../lib/zwilling/dossierSpeicher1225.js";
 import { hoeheVon, mitgebracht, getanMerken, schonGetan, wiederOffen } from "./dossierWeg.js";
 import { profilVon, zeitVon } from "./daten/quellen.js";
@@ -32,16 +33,17 @@ const liest = ({ tt }) => <Abschnitt titel={tt("Deine nächsten Schritte")}><p c
 export default function WegZurNull({ ctx, start = null, entscheidungen = null, oeffne = null, sonst = null }) {
   const liste = useGemeinsameListe(ctx), profil = profilVon(ctx), minute = Math.floor(zeitVon(ctx).getTime() / 6e4), lohn = useLohnSchritte(profil, !!liste), haus = useHausSchritte(profil, liste), wieder = useWiederDa(liste), woche = useMemo(() => wocheFertig(liste, { jetzt: minute * 6e4, loesen: loesenVon, entscheidungen, profil, lohn, haus, wieder }), [liste, minute, entscheidungen, profil, lohn, haus, wieder]);
   const vorbei = !!start && !!woche && woche.zaehlt && !woche.schritte.some((x) => x.id === start); useEffect(() => { if (vorbei && mitgebracht()) dossierMerken(null, werJetzt()); }, [vorbei]);   // der Fall, mit dem man in die Stadt ging, steht nicht mehr in der Liste : sein Dossier geht zu
-  return woche ? <Weg ctx={ctx} woche={woche} start={start} vorbei={vorbei} oeffne={oeffne} sonst={liste ? sonst && liest(ctx) : sonst} /> : liste && sonst ? liest(ctx) : sonst;
+  return woche ? <Weg ctx={ctx} woche={woche} heute={zahlHeute(liste)} start={start} vorbei={vorbei} oeffne={oeffne} sonst={liste ? sonst && liest(ctx) : sonst} /> : liste && sonst ? liest(ctx) : sonst;
 }
 /** `bank` : des portes comptées, pour les essais seulement. */
-export function Weg({ ctx, woche, start = null, oeffne = null, vorbei = false, sonst = null, bank = {}, tuer }) {
+export function Weg({ ctx, woche, start = null, oeffne = null, vorbei = false, sonst = null, heute = undefined, bank = {}, tuer }) {
   const { tt, tueren } = ctx, [fertig, setFertig] = useState(() => schonGetan()), [auf, setAuf] = useState(start);
   useEffect(() => erledigtAbonnieren(() => setFertig((l) => (l.some(wiederOffen) ? l.filter((x) => !wiederOffen(x)) : l))), []);   // der Beweis aus der Stadt kommt oft erst hier an
   useEffect(() => { getanMerken(fertig); }, [fertig]);
   // la source relue a dit « geprüft » (components/loesen/erledigt.js#beweisLegen) : cette étape n'attend plus rien, même si la liste la porte encore un moment
   const wer = (bank.tueren && bank.tueren.werJetzt) || werJetzt, lesen = () => fertig.filter((x) => { const e = erledigtLesen(schluessel(x.loesen.ursache, x.loesen.dinge, wer())); return !!e && !!e.beweis && e.beweis.stand === "geprueft"; }).flatMap(dingeVon).join("\n"), geprueft = new Set(useSyncExternalStore(erledigtAbonnieren, lesen, lesen).split("\n"));
   const { n, zeig, fremd, titel, neben, dann } = wegSicht(woche, { fertig, geprueft, tt }), vorn = zeig.slice(0, WEG_VORN), offenId = vorn.some((x) => x.id === auf) ? auf : vorn[0] && vorn[0].id;   // un seul calcul avec la ville (daten/stadtListe1225.js)
+  const wessen = profilVon(ctx), zahl = woche.zaehlt ? n : null; useEffect(() => { if (heute !== undefined) wegZahlMerken(wessen, heute, zahl); }, [wessen, heute, zahl]);   // der Reiter « Smart » zeigt dieselbe Zahl
   if (!zeig.length && !fertig.length && !woche.ganz && (woche.laedt || !woche.fehlt.length)) return sonst;
   const danach = (x) => (r) => { setFertig((l) => nachDruck(l, x, r)); if (r.zurueckgenommen || r.wiederOffen) setAuf(x.id); else if (nachDruck([], x, r).length) setAuf(null); };
   const geh = (e) => hin((z) => (tueren && tueren.gehZu ? tueren.gehZu(z) : false), e, sucheVon(e)), oeffnen = (x) => <button type="button" className={x.loesen ? "loes-weg" : "loes-ja"} onClick={() => (x.karte ? oeffne && oeffne(x.karte) : geh(x.eintrag))}>{tt(x.karte ? "Ansehen" : x.eintrag.geste || "Öffnen")}</button>;

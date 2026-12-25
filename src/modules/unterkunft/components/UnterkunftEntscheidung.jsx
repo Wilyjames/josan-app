@@ -61,7 +61,7 @@
 //    .fall.neubewertung, .fall.neubewertung.historie, .fall.neubewertung.ungeprueft
 // ============================================================
 import { fahrtMitStandard } from "../../standardwerte/katalog.js"; import { useStandardwerte } from "../../standardwerte/repository.js";   // C2-EINSTELLEN W8
-import { zahlOderStrich, leerSatz, QUELLE } from "../../../lib/planUngelesen.js"; import { klartextBreit } from "../../../lib/klartextBreit.js"; import { memo, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useWochenFilter } from "../../kraftstoff/kopfWoche1225.js"; import KopfWocheZeile from "../../kraftstoff/components/KopfWocheZeile.jsx"; import { inWoche } from "../wocheOben1225.js"; import { zahlOderStrich, leerSatz, QUELLE } from "../../../lib/planUngelesen.js"; import { klartextBreit } from "../../../lib/klartextBreit.js"; import { memo, useLayoutEffect, useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { anreiseAbreise, dossierMitVorabend, angebotAnlegbar, unterkunftAusAngebot } from "../angebotZurUnterkunft.js"; import { unterkunftRepository } from "../repository.js"; import { frage } from "../../../lib/frage.js";   // M1.ba-01 12.11 · T42
 import { FALL_SEITE, FALL_GESTEN, fallGleich } from "../fallListe.js";   // perf 03.11 : la liste des cas
 import { useQuery } from "@tanstack/react-query";
@@ -986,7 +986,7 @@ const UkeFall = memo(function UkeFall({ d, eintrag: eintragP, api, regeln, darfI
           );
 }, fallGleich);
 
-export default function UnterkunftEntscheidung({
+export default function UnterkunftEntscheidung({ kopf = null,
   faelle = [], unterkuenfte = [], messen = null, toast,
   akteur = "Verwaltung", geladen = true, schreibRechte = null,   /* UK-07 (08-B7) : la surcharge des Stammdaten, AUS unterkunft:schreibrechte */
   mitarbeiterNamen = [], baustellenNamen = [],
@@ -1006,7 +1006,7 @@ export default function UnterkunftEntscheidung({
 }) {
   const darfIchSchreiben = drole == null || darfSchreiben("unterkunft", drole, schreibRechte);
   const [rueckblicke, setRueckblicke] = useState({});
-  const [filter, setFilter] = useState("alle");
+  const [filter, setFilter] = useState("alle"), wf = useWochenFilter(kopf);
   const [seite, setSeite] = useState({ filter: "alle", n: FALL_SEITE });
   const [neu, setNeu] = useState({ mitarbeiterName: "", baustelle: "", von: "", bis: "", grund: "" });
   const [neuFehler, setNeuFehler] = useState("");
@@ -1150,7 +1150,7 @@ export default function UnterkunftEntscheidung({
       // des demandes de Tank passées (jamais deviné), comparé aux jours
       // planifiés : « Avant de faire le Plan, on doit regarder ».
       const tank = kosten.proTag != null ? signalMitVerbund.vergleich : null;
-      const fertig = { ...dossier, tank, tankTage: f.tankTage || 0, kostenQuelle: kosten.quelle, manuell: f.manuell || null, teilBett: f.teilBett || null,
+      const fertig = { ...dossier, planTage: f.tage || [], tank, tankTage: f.tankTage || 0, kostenQuelle: kosten.quelle, manuell: f.manuell || null, teilBett: f.teilBett || null,
         ziel: clean(f._ziel) || clean(f.baustelle), routeMinuten: f.routeMinuten,
         schluessel: schluessel(f), angebotName: ang.name || "", quelle: ang.quelle || "", ...fallMerkmale(f) };   // MOD-1111 : sans eux, toute décision de nuit s'affichait « Schichtzeiten geändert »
       if (f && typeof f === "object") DOSSIER_CACHE.set(f, { ang: angebote[schluessel(f)], regeln, d: fertig });
@@ -1534,9 +1534,9 @@ export default function UnterkunftEntscheidung({
 
       <div className="uke-liste" data-anker="unterkunft-entscheidung.liste">
         {(() => {
-          const sichtbar = dossiers.filter((d) => filter === "alle" || d.orientierung === filter);
+          const vor = dossiers.filter((d) => filter === "alle" || d.orientierung === filter), sichtbar = vor.filter((d) => inWoche(wf, d.planTage));
           const n = seite.filter === filter ? seite.n : FALL_SEITE;
-          return (<>
+          return (<><KopfWocheZeile filter={wf} n={sichtbar.length} von={vor.length} />
             {sichtbar.slice(0, n).map((d) => (
               <UkeFall key={d.schluessel} d={d} eintrag={festgehaltenFuer(d)} api={fallApi} regeln={regeln}
                 darfIchSchreiben={darfIchSchreiben} faelle={faelle} unterkuenfte={unterkuenfte} zuordnungen={zuordnungen}

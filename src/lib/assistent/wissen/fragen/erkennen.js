@@ -17,6 +17,7 @@ import { BEGRIFFE, MUSTER } from "./begriffe.js";
 
 export const flach = (t) => normalisieren(String(t == null ? "" : t).replace(/ß/g, "ss"));
 export const teile = (t) => flach(t).split(/[^a-z0-9]+/).filter(Boolean);
+const NUR_ZEIT_UND_ALLE = /^(?:(?:am|im|in|für|fuer|der|die|das|den|dem|unser|unsere|diese[rsnm]?|nächste[rsnm]?|kommende[rsnm]?|noch|schon|denn|auch|wirklich|heute|morgen|übermorgen|gestern|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonnabend|sonntag|wochenende|woche|monat|alle[sn]?|jede[rsn]?|überall|soweit)(?:\s+|$))+$/iu;
 const mittag = (iso) => { const [j, m, d] = iso.split("-").map(Number); return new Date(j, m - 1, d, 12); };
 
 // ------------------------------------------------------------ les idées
@@ -150,7 +151,7 @@ const WOCHENENDE = /\b(wochenende|week[- ]?end|hafta sonu|weekend\w*)\b/;
 /** Une phrase au passé (allemand) : son jour de la semaine est derrière nous. */
 /** S1 25.12 (Z0) : « LN Probeheim am Dienstag unterschrieben? » meint den Dienstag, der war ; ein Nachweis entsteht nach der Schicht. */
 const LN_TAG = /\b(?:ln|lns|leistungsnachweise?s?)\b/;
-export const VORBEI = /\b(hat|hast|haben|gibt|gab|sind|ist)\b.*\bschon (?:n?en |eine?n? |der |den |die |alle )?(?:ln|lns|leistungsnachweise?)\b|\b(letzte[nrs]?|vergangene[nrs]?) (montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonnabend|sonntag)\b|\b(war|waren|hatte|hatten)\b|\b(hat|haben|ist|sind)\b.*\b(unterschrieben|gearbeitet|gefahren|gefehlt|ausgefallen|gekommen|gewesen|abgesagt|getankt|gemacht|passiert|ausgegeben|bekommen|verdient|eingegangen|geschlafen|angekommen|eingereicht|reingekommen|gearbeitet|geandert|geloscht|gestempelt|hochgeladen|abgegeben|erfasst|bezahlt|uberwiesen|angerufen|geschickt)\b|\b(montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag) (gearbeitet|gefahren|angekommen)\b|\bvon (montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag) (angekommen|da|drin)\b/;
+export const VORBEI = /\bstimmt\b.*\b(stunden|zeiten|zettel)\b|\b(hat|hast|haben|gibt|gab|sind|ist)\b.*\bschon (?:n?en |eine?n? |der |den |die |alle )?(?:ln|lns|leistungsnachweise?)\b|\b(letzte[nrs]?|vergangene[nrs]?) (montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonnabend|sonntag)\b|\b(war|waren|hatte|hatten)\b|\b(hat|haben|ist|sind)\b.*\b(unterschrieben|gearbeitet|gefahren|gefehlt|ausgefallen|gekommen|gewesen|abgesagt|getankt|gemacht|passiert|ausgegeben|bekommen|verdient|eingegangen|geschlafen|angekommen|eingereicht|reingekommen|gearbeitet|geandert|geloscht|gestempelt|hochgeladen|abgegeben|erfasst|bezahlt|uberwiesen|angerufen|geschickt)\b|\b(montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag) (gearbeitet|gefahren|angekommen)\b|\bvon (montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag) (angekommen|da|drin)\b/;
 const montagVon = (iso) => { const d = mittag(iso); return berlinTagPlus(iso, -((d.getDay() + 6) % 7)); };
 const wocheAus = (montag) => { const d = mittag(montag); return { montag, sonntag: berlinTagPlus(montag, 6), kw: isoWeek(d), jahr: isoJahr(d) }; };
 /** L'année non dite : celle qui met le jour le plus près d'aujourd'hui ; la réponse écrit toujours la date entière. */
@@ -290,8 +291,10 @@ export function erkennen(roh, { woerter = {}, jetzt = null, ma = false, vorher =
   const nummer = genannt && !f.fahrzeug && /^\d{2,4}$/.test(genannt[1].trim()) ? (woerter.fahrzeuge || []).filter((k) => new RegExp(`[a-zäöü]{1,2} ?${genannt[1].trim()}[eh]?$`, "i").test(k)) : [];   // « der 103er » : das eine Kennzeichen mit dieser Nummer
   const ding = genannt && !f.artikel && !f.fahrzeug ? teile(genannt[1]) : [], dinge = ding.length ? (woerter.artikel || []).filter((n) => { const k = teile(n); return ding.every((w) => k.includes(w)); }) : [];   // MA-2 : « wer hat ein GSM-R » : le seul article qui porte ces mots
   if (dinge.length === 1) { f.artikel = dinge[0]; f.verstanden.push({ feld: "artikel", wert: dinge[0], text: genannt[1].trim() }); }
+  if (!genannt && !f.fahrzeug && /^(?:fz|fm)/.test(String(idee.id))) { const n = /(?:^|\s)(?:der|den|dem|dr|die|das|des|am|im|beim|vom|mitm?)\s+(\d{3})(?:er)?(?![\d.,:])(?!\s*(?:km|kilometer|euro|€|liter|stunden|leute|tage))|^(\d{3})(?:er)?\s*,/iu.exec(String(text)), zahl = n && (n[1] || n[2]), k = zahl ? (woerter.fahrzeuge || []).filter((x) => new RegExp(`[a-zäöü]{1,2} ?${zahl}[eh]?$`, "i").test(x)) : []; if (k.length === 1) { f.fahrzeug = k[0]; f.verstanden.push({ feld: "fahrzeug", wert: k[0], text: zahl }); } }   // S2 25.12 : « wer hat den Kratzer am 106er gemacht », « 102, wem gehört der »
   if (nummer.length === 1) { f.fahrzeug = nummer[0]; f.verstanden.push({ feld: "fahrzeug", wert: nummer[0], text: genannt[1].trim() }); }
   if (genannt && !["person", "baustelle", "kunde", "fahrzeug", "artikel", "haus", "auftrag", "offen"].some((k) => f[k])) f.unbekannt = genannt[1].trim();
+  if (f.unbekannt && NUR_ZEIT_UND_ALLE.test(f.unbekannt)) f.unbekannt = null;   // « Ist am Dienstag alles besetzt? » : « am Dienstag alles » ist kein Name
   // « für Muster AG » : eine Firma, die in den Stammdaten nicht steht. Sie wird genannt, nie die Antwort für alle gegeben (S1, 24.12.).
   if (!f.kunde && !f.unbekannt && (woerter.kunden || []).length) { const firma = FIRMA.exec(String(text).replace(/[〔〕]/g, " ")); if (firma && !(f.baustelle && firma[1].includes(f.baustelle))) f.unbekannt = firma[1]; }
   // Un mois sans année, pour ce qui est passé (heures, coûts) : « im März », en décembre, c'est mars de cette année.

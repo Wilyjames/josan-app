@@ -231,7 +231,9 @@ export async function tauschRechnen(antrag, { standVon = null, sperre = null, fe
   if (zu) { const c = neu.blocks[ref.block].pers[ref.pi].perDay[ref.tag]; c.gemeldet = ""; c.maId = ""; }
   const ohne = mitPersonId(mitSchichtId([{ art: "ausfall", personId: txt(a.mitarbeiterId) || `name:${txt(a.name)}`, zelle: { woche: txt(alt.tag), tag: Number(ref.tag) } }, ...(zu ? [{ art: "ausfall", personId: txt(ma.id), zelle: { woche: txt(alt.tag), tag: Number(ref.tag) } }] : [])], roh), roh).filter((x) => x.von);
   const e = await nachherRechnen(roh, { woche: txt(alt.tag), alt, neu, ohne }, (vor, nach) => SI.nachherOffen(vor, nach).map((x) => x.schichtId), jetzt);
-  const sicht = SI.tauschSicht(e.vor, e.nach, `${txt(alt.tag)}|${ref.block}|${ref.tag}`, { wer: ma.name, gesperrt: !!zu, r: e.r, titelVon: e.titelVon, geld, bettJeNacht: geld && e.r ? await bettJeNacht() : null });
+  const sicht0 = SI.tauschSicht(e.vor, e.nach, `${txt(alt.tag)}|${ref.block}|${ref.tag}`, { wer: ma.name, gesperrt: !!zu, r: e.r, titelVon: e.titelVon, geld, bettJeNacht: geld && e.r ? await bettJeNacht() : null });
+  // « bleibt so besetzt wie jetzt » sagt bei einer Schicht, die schon läuft, zu wenig
+  const begonnen = !zu && (!sicht0 || (sicht0.art === "ruhig" && !sicht0.ton)) ? (await import("./laeuftSchon.js")).tauschBegonnen(alt, ref, ma.name, jetzt) : "", sicht = begonnen ? { art: "ruhig", satz: begonnen } : sicht0;
   return sicht ? { sicht, r: e.r, stand: e.stand, titelVon: e.titelVon, datum: ohne.length ? ohne[0].von : "", ziel: { name: ma.name, id: txt(ma.id) }, ...(zu ? { gesperrt: true } : {}) } : null;
 }
 /** « Zur selben Zeit auf zwei Baustellen » (lib/planung/zweiOrte1224.js) : deux essais, chacun sur une COPIE : la personne reste sur l'une, sa place sur l'autre se libère ces jours-là, et le moteur cherche

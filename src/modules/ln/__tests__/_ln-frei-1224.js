@@ -2,6 +2,11 @@
 //  Ce que le lot change dans la vue LN et dans EintragKarte.jsx, au caractère près, [aujourd'hui, avant] : la couche la plus
 //  récente se défait en premier (même règle que _ln-ziel-a2-1223.js).
 export const FREI_VUE = Object.freeze([
+  // Z2 (25.12.2026, Chef : « changer les dates ») : die Tankbelege folgen der Woche oben
+  ["import KopfWocheFilter from \"../../kraftstoff/components/KopfWocheFilter.jsx\"; import { kopfWocheVon } from \"../../kraftstoff/kopfWoche1225.js\"; ", ""],
+  [" <KopfWocheFilter kopf={kopfWocheVon(week)} liste={tankbelege} datum={(b) => b.zrVon || b.createdAt}>{(sicht) =>\n", "\n"],
+  ["tankbelege={sicht} week", "tankbelege={tankbelege} week"],
+  ["darfLn={lnSchreibTor} />}</KopfWocheFilter>}", "darfLn={lnSchreibTor} />}"],
  ["VonEintrag, ungeleseneDateien,\n} from \"../management.js\"; im",
   "VonEintrag, ungeleseneDateien, entscheidungGesperrt,\n} from \"../management.js\"; im"],
  ["  // A2 23.12, lot 27\n  const nichtLesbar = (e) => { const u",

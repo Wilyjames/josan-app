@@ -12,6 +12,11 @@
 //                  z : "w" à confirmer · "f" manque · "x" impossible (NEHMEN.bedingungen de la page) ; sans z : un travail à la main du moteur (Bett : "f")
 //                  Dit avant le Ja, point par point. "f" et le travail à la main deviennent UNE Aufgabe par profil ; "f" et "x" d'un lit, d'un véhicule
 //                  ou d'un trajet sont dits à côté de « Plan senden » (`ids` : les Schichten ; absent : toutes). Rien n'est retenu (24.12).
+//      kurz      : true, la page montre elle-même le résultat, pas après pas (« Vom Ziel zum Plan ») : tout est fait → la feuille se ferme d'elle-même, et son Ja vaut aussi pour « Plan senden » (la liste nomme déjà qui le reçoit)
+//      frist     : avec `kurz` seulement, en minutes comme `von` : jusqu'à quand le but peut encore être atteint ; la date d'une Aufgabe quand les Schichten ont déjà commencé
+//      nurSenden : avec `kurz` seulement, [week.tag] : le plan de ces semaines part encore une fois (après un retour, l'envoi d'avant disait autre chose)
+//    page → app : { kanal, v: 1, art: "uebernehmen-zurueck", ruf, nur?: [id du pas] }   le même retour que « Rückgängig » de la feuille ; réponse « zurueck », « teilweise » ou « zurueckfehlt »
+//      la réponse d'un résultat porte aussi schritte: [{ id, text, stand, grund, zurueck }] : ce que l'app a relu, jamais ce que la page croit
 //    app → page : { kanal, v: 1, art: "stand", ruf, stand: "offen"|"zu"|"ganz"|"teilweise"|"nichts"|"zurueck"|"entschieden"|"abgelehnt", satz }   („entschieden“: jemand anderes war schneller, alles ist getan; die Seite geht auf „Jetzt“)
 //  AN_MARKE = "1" dans sessionStorage : l'app écoute ; sans elle la page ne montre pas le bouton (clé AUS : la page d'hier).
 //  Le vrai résultat (qui est inscrit où) arrive dans la ville par le direct, jamais par ce message.
@@ -53,8 +58,9 @@ export function wahlLesen(roh) {
     const hand = !["w", "f", "x"].includes(x.z), z = hand ? (x.profil === "unterkunft" ? "f" : "w") : x.z;
     return { profil: x.profil, text: text(x.text, 500), z, hand, name: text(x.name, 60), titel: text(x.titel, 160), ids: Array.isArray(x.ids) ? x.ids.filter((i) => ort(i)) : null, vorSenden: z === "x" || (z === "f" && NOETIG.includes(x.profil)) };
   });
-  if (!schichten.length && !offen.length) return nein("Dieser Vorschlag hat keinen Schritt, den die App machen kann.");
-  return { ok: true, wahl: { ruf, titel: text(roh.titel, 120) || "Vorschlag aus dem Digitalen Zwilling", grund: ganzeWorte(text(roh.grund, 2000), 400), stand: text(roh.stand, 60), ...(text(roh.fall, 200) ? { fall: text(roh.fall, 200), weg: text(roh.weg, 160) } : null), schichten, faelltAus, offen } };
+  const nurSenden = roh.kurz === true ? liste(roh.nurSenden, 4).filter((t) => typeof t === "string" && ort(`${t}|0|0`)) : [];
+  if (!schichten.length && !offen.length && !nurSenden.length) return nein("Dieser Vorschlag hat keinen Schritt, den die App machen kann.");
+  return { ok: true, wahl: { ruf, titel: text(roh.titel, 120) || "Vorschlag aus dem Digitalen Zwilling", grund: ganzeWorte(text(roh.grund, 2000), 400), stand: text(roh.stand, 60), ...(roh.kurz === true ? { kurz: true, frist: Number.isFinite(roh.frist) ? roh.frist : null, nurSenden } : null), ...(text(roh.fall, 200) ? { fall: text(roh.fall, 200), weg: text(roh.weg, 160) } : null), schichten, faelltAus, offen } };
 }
 /** Le message d'une page pleine, gardé dans sessionStorage : pris UNE fois, et seulement s'il est récent (dix minutes). Le trouver dit toujours ce qu'il en est. */
 export function ablageNehmen(sp, jetzt = Date.now()) {
@@ -71,7 +77,7 @@ export function vonDerSeite(e, w = window) {
   const r = [...w.document.querySelectorAll("iframe")].find((x) => x.contentWindow === e.source);
   try { return !!r && /^\/planspiel-fassung(\/|$)/.test(r.contentWindow.location.pathname); } catch { return false; }
 }
-export const antwort = (ruf, stand, satz = "") => ({ kanal: KANAL, v: VERSION, art: "stand", ruf: text(ruf, 80), stand, satz });
+export const antwort = (ruf, stand, satz = "", schritte = null) => ({ kanal: KANAL, v: VERSION, art: "stand", ruf: text(ruf, 80), stand, satz, ...(schritte ? { schritte } : null) });
 /** Les phrases entières au début d'un texte ; « Std. » n'en finit pas une. Sans regard en arrière (lookbehind) : un iPhone d'avant iOS 16.4 ne lirait plus ce fichier du tout. */
 const ganzeSaetze = (t) => { const e = [...t.matchAll(/\.(?=\s+[A-ZÄÖÜ])/g)].map((m) => m.index).filter((i) => t.slice(Math.max(0, i - 3), i) !== "Std"); return e.length ? t.slice(0, e[e.length - 1] + 1) : ""; };
 /** Le chemin choisi et sa raison pour le journal des décisions (Verlauf) : les phrases avant la première énumération (« Davon … : Anna …, Ben … »), et le nom d'aucune personne. */

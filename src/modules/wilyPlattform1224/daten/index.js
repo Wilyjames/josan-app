@@ -21,6 +21,8 @@ import { smartBild } from "./smart.js";
 import { useSmartTeile } from "./smartStand.js";
 import { useProfilTagDaten } from "./tag.js";
 import { planVorschlag } from "./vorschlag.js";
+import { useWegZahl } from "./wegZahl.js";
+import { dossierAn } from "../../planspielFassung/direkt/dossierSchalter.js";
 
 /** Le dernier `ctx` : les gestes gardés d'un rendu à l'autre parlent toujours aux portes du moment. */
 function useAktuell(ctx) { const r = useRef(ctx); useEffect(() => { r.current = ctx; }); return r; }
@@ -64,7 +66,7 @@ export function useBlick(ctx) {
  */
 export function useKopfDaten(ctx) {
   useRechtStand();
-  const ref = useAktuell(ctx), profil = profilVon(ctx), liste = useGemeinsameListe(ctx), auftraege = useGeraetAuftraege(ctx), heute = zahlHeute(liste), smart = useSmart(ctx).zahl;
+  const ref = useAktuell(ctx), profil = profilVon(ctx), liste = useGemeinsameListe(ctx), auftraege = useGeraetAuftraege(ctx), heute = zahlHeute(liste), vorschlaege = useSmart(ctx).zahl, weg = useWegZahl(profil, heute), smart = dossierAn() ? weg : vorschlaege;   // mit der Liste « Noch 2 » : ihre Zahl, nie eine zweite
   const tueren = useMemo(() => ({
     /** La ville : sans but, la pilule « Digitaler Zwilling » ; avec un but ({ fall } | { haus, raum? } | { ausfall }), elle s'ouvre dessus. */
     stadtOeffnen: (ziel = null) => stadtTuer(ref.current, ziel && typeof ziel === "object" && !ziel.nativeEvent ? ziel : null),

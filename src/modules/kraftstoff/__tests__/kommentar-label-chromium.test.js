@@ -151,7 +151,7 @@ describe("①②③ le complément du libellé Kommentar ne se coupe plus", () =
         expect(m.stuecke[0].l - letzte.r, `${wo} : le complément est loin de son libellé`).toBeLessThanOrEqual(12);
         expect(m.hintergrund, `${wo} : la pastille`).toBe("rgba(0, 0, 0, 0)");
         // le cadre pointillé de la refonte .rf-kraft : le témoin (une .hint nue dans .rf-kraft) le porte, le complément non
-        if (k.shell) expect(m.zeugeRand, "témoin : la refonte .shell .rf-kraft .hint pose bien un cadre pointillé").toEqual(["1px", "dashed"]);
+        if (k.shell) expect(m.zeugeRand, "témoin : la refonte .shell .rf-kraft .hint pose bien un cadre pointillé").toEqual(k.pouce && k.breite <= 640 ? ["0px", "none"] : ["1px", "dashed"]);   // 25.12.2026, ordre du Chef : au téléphone une note est un texte calme, sans cadre ni fond (telefonBuero1225.js)
         expect(m.rand, `${wo} : le cadre pointillé de .rf-kraft`).toEqual(["0px", "0px", "0px", "0px", "none"]);
         expect(m.polster, `${wo} : le padding de la pastille`).toEqual(["0px", "0px", "0px", "0px"]);
         expect(m.groesse[0], `${wo} : la taille du libellé`).toBe(m.groesse[1]);
