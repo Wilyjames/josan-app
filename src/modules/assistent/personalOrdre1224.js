@@ -4,7 +4,7 @@
 //  geste lit (personalAbwesenheit, personalAntrag, personalAkte, personalPapier). Le geste garde sa carte, son droit et son « Ja ».
 //  Rien n'est écrit ici ; un nom, un jour ou un nombre qui n'est pas dit n'est jamais ajouté. Une question n'est pas un ordre.
 // ============================================================
-import { REGELN_MEHR, REGELN_VOR } from "./personalOrdreMehr1225.js"; import { personenImSatz } from "./handelnEmpfaenger.js"; import { txt, klein, maVon, orteImSatz } from "./handelnBueroHilfe.js"; import { berlinTag } from "../../lib/dates.js";
+import { REGELN_MEHR, REGELN_VOR } from "./personalOrdreMehr1225.js"; import { personenImSatz } from "./handelnEmpfaenger.js"; import { txt, klein, maVon, orteImSatz } from "./handelnBueroHilfe.js"; import { berlinTag } from "../../lib/dates.js"; import { kleinUnbekannt } from "./voll1224/personalHilfe.js";
 
 const PROFILE = new Set(["verwaltung", "chefin", "master", "lohn", "teamleiter", "einsatzleiter"]);
 const FRAGT = /^(?:und\s+)?(?:wer|wen|wem|wessen|was|welche[rsnm]?|wie|wo|wohin|wann|warum|wieso|weshalb|gibt|gab|ist|sind|war|waren|hat|haben|hatte|kann|können|darf|dürfen|muss|müssen|soll|sollen|braucht|fehlt|läuft|bei\s+wem|von\s+wem|bis\s+wann|seit\s+wann|zeig|sag\s+mir|ob)(?![\p{L}])/iu;
@@ -35,7 +35,7 @@ const NACH = /\b(?:nachfragen|nachhaken|rückfrage|rückfragen|zurückgeben|zur�
 
 /** Demandes : approuver, refuser, rendre, redemander, annuler — le verbe à la fin, ou un « passt ». */
 function antrag(s, wer) {
-  const was = sache(s); if (!was || (!wer && !mehrere(s) && !/\b(?:urlaub|tausch|vorschuss|antrag)\b/iu.test(s))) return null; const von = wer ? ` von ${wer}` : "", zeit = zeitIm(s.replace(/:\s.*$/u, "")), wann = zeit ? ` ${/^(?:von|ab|am|bis)/u.test(zeit) ? zeit.replace(/^(?:ab|am) /u, "vom ") : zeit}` : "", grund = grundVon(s), W = mehrere(s) ? `alle ${was === "den Urlaub" ? "Urlaubsanträge" : was === "die Krankmeldung" ? "Krankmeldungen" : "Anträge"}` : was;
+  const was = sache(s); if (!was || (!wer && !mehrere(s) && !/\b(?:urlaub|tausch|vorschuss|antrag)\b/iu.test(s))) return null; const fremd = wer ? null : kleinUnbekannt(s, true), von = wer || fremd ? ` von ${wer || fremd}` : "" /* Z0, 25.12. : ein Name, den niemand hat, bleibt stehen ; ohne ihn nahm die Karte den Antrag eines anderen */, zeit = zeitIm(s.replace(/:\s.*$/u, "")), wann = zeit ? ` ${/^(?:von|ab|am|bis)/u.test(zeit) ? zeit.replace(/^(?:ab|am) /u, "vom ") : zeit}` : "", grund = grundVon(s), W = mehrere(s) ? `alle ${was === "den Urlaub" ? "Urlaubsanträge" : was === "die Krankmeldung" ? "Krankmeldungen" : "Anträge"}` : was;
   if (NACH.test(s)) { const f = grund && !/^zurück/iu.test(grund) ? grund : ""; return wer ? `Frag ${wer} zu ${was.replace(/^den\b/u, "dem").replace(/^die\b/u, "der").replace(/^das\b/u, "dem")}${f ? `: ${f}` : ""}`.replace("zu dem", "zum").replace("zu der", "zur") : null; }
   if (STORNO.test(s)) return `Storniere ${W}${von}${wann}${grund ? `: ${grund}` : ""}`; if (NEIN.test(s)) return `Lehne ${W}${von}${wann} ab${grund ? `: ${grund.replace(NEIN, "").trim()}` : ""}`; if (JA.test(s)) return `Genehmige ${W}${von}${wann}`; return null;
 }

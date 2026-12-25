@@ -9,11 +9,10 @@ import { tt } from "../../i18n.js";
 import { imLeerlauf } from "../../lib/imLeerlauf.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
 import { FolgenZeile, rechteJetzt } from "./FolgenVorGeste.jsx";
+import { merken, getanVon, beiGetan, _getanVergessen } from "./getan.js";
 
 const L = (x) => (Array.isArray(x) ? x : []), MONATE = (iso) => iso.split("-").reverse().slice(0, 2).join(".") + ".";
-/** Ce que l'appui a fait, par demande : la demande change de liste quand elle est tranchée, sa réponse la suit. */
-const GETAN = new Map(), HOERER = new Set(), merken = (id, x) => { if (x) GETAN.set(id, x); else GETAN.delete(id); for (const f of HOERER) f(); };
-export const _freigabeVergessen = () => { GETAN.clear(); };
+export const _freigabeVergessen = _getanVergessen;
 /** « Di 29.12. und Mi 30.12. », de l'identité des Schichten. PUR. */
 export function tageWort(ids, weeks) {
   const t = [...new Set(ids.map((id) => { const [w, , d] = String(id).split("|"), x = L(weeks).find((y) => y && String(y.tag) === w); return x ? isoDay(dayDate(x.monday, Number(d))) : ""; }).filter(Boolean))].sort().map(MONATE);
@@ -39,10 +38,10 @@ export async function freigabeTun({ id, weg, frei, freigeben, motor, merken: not
 }
 
 export default function FolgenFreigabe({ f, toast = () => {}, rechte = null, motor = null, freigeben = null }) {
-  const id = f.antragId, frei = f.status === "freigegeben", R = rechte || rechteJetzt(), [x, setX] = useState(undefined), [laeuft, setLaeuft] = useState(false), [, neu] = useState(0), getan = GETAN.get(id);
+  const id = f.antragId, frei = f.status === "freigegeben", R = rechte || rechteJetzt(), [x, setX] = useState(undefined), [laeuft, setLaeuft] = useState(false), [, neu] = useState(0), getan = getanVon(id);
   const M = () => motor || import("./ersatzLoesen.js");
   const lesen = async () => (await M()).freigabeWege(f);
-  useEffect(() => { const h = () => neu((n) => n + 1); HOERER.add(h); return () => { HOERER.delete(h); }; }, []);
+  useEffect(() => beiGetan(() => neu((n) => n + 1)), []);
   useEffect(() => {
     if (!R.nehmen || getan) return undefined; let lebt = true;
     const halt = imLeerlauf(() => lesen().then((r) => { if (lebt) setX(r || null); }, (e) => { console.warn("[freigabe] Ersatz nicht gerechnet", e); if (lebt) setX(null); }), 1500);

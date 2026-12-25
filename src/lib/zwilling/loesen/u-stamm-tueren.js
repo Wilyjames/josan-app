@@ -13,6 +13,8 @@ export const STAMM_HAUS = Object.freeze({
   async stamm() { return (await import("../../lohnsaetze.js")).stammdatenLesen(); },
   async aendern(profil, f) { const [{ stammAendern }, { darfBaustellenAdresseBearbeiten }] = await Promise.all([import("../../../modules/assistent/voll1224/personalAkte.js"), import("../../../modules/stammdaten/baustellenAdressen.js")]); return stammAendern(profil, () => darfBaustellenAdresseBearbeiten(profil), f); },
   async feld(args) { const { akteTueren, AKTE_TUER } = await import("../../../modules/assistent/voll1224/personalAkte.js"); return akteTueren()[AKTE_TUER.FELD](args); },
+  /** Die Strecken, die mit der alten Adresse gerechnet sind, gelten nicht mehr. */
+  async strecken(alt, neu) { try { const { distanzRepository } = await import("../../../modules/einsatzsteuerung/repository.js"); await distanzRepository.adresseGeaendert({ alt, neu }, null); } catch (e) { console.warn("[distanz] invalidierung", e); } },
   async spur(baustelle, grund = "") { try { const { logEreignis } = await import("../../verlauf.js"); await logEreignis({ domaene: "stammdaten", aktion: "baustellen_adresse_geaendert", ref: { baustelle }, ...(grund ? { grund } : {}), details: { feld: baustelle } }); } catch { /* die Änderung steht */ } },
 });
 
@@ -26,14 +28,14 @@ const nachOrt = (dinge) => { const je = new Map(); for (const id of L(dinge)) { 
 
 /** neu : Map Baustelle → Felder oder Text. Jede einzeln ; steht schon eine vollständige da, bleibt sie. */
 async function schreiben(neu, dinge, wer, H) {
-  const je = nachOrt(dinge), nicht = [], getan = [], vorher = {}; let soll = {};
+  const je = nachOrt(dinge), nicht = [], getan = [], vorher = {}, alt = {}; let soll = {};
   for (const [id] of L(dinge).map((d) => [d]).filter(([d]) => !neu.has((adressDing(d) || {}).ort))) nicht.push([id, "Für diese Baustelle ist noch keine Adresse da."]);
-  const r = await H.aendern(wer.drole, (sd) => { soll = {}; for (const k of Object.keys(vorher)) delete vorher[k]; let s = sd; for (const [ort, f] of neu) { const alt = baustellenAdresseFelder(s, ort); if (vollstaendig(alt.text)) continue; s = mitBaustellenAdresse(s, ort, f); vorher[ort] = alt.text ? { strasse: alt.strasse, plz: alt.plz, ort: alt.ort, land: alt.land } : ""; soll[ort] = baustellenAdresse(s.baustellenAdr, ort); } return Object.keys(soll).length ? s : { ok: false, refus: { code: "schon", text: SCHON } }; });
+  const r = await H.aendern(wer.drole, (sd) => { soll = {}; for (const k of Object.keys(vorher)) delete vorher[k]; let s = sd; for (const [ort, f] of neu) { const da = baustellenAdresseFelder(s, ort); if (vollstaendig(da.text)) continue; alt[ort] = da.text; s = mitBaustellenAdresse(s, ort, f); vorher[ort] = da.text ? { strasse: da.strasse, plz: da.plz, ort: da.ort, land: da.land } : ""; soll[ort] = baustellenAdresse(s.baustellenAdr, ort); } return Object.keys(soll).length ? s : { ok: false, refus: { code: "schon", text: SCHON } }; });
   if (!r || !r.ok) return nichts(dinge, warum(r, "Die Adresse ist nicht gespeichert."));
   const ist = await H.stamm().catch(() => null), steht = (ort) => baustellenAdresse((ist && ist.baustellenAdr) || {}, ort);
   for (const [ort, l] of je) { if (!neu.has(ort)) continue; if (!(ort in soll)) nicht.push(...l.map((id) => [id, SCHON])); else if (steht(ort) !== soll[ort]) nicht.push(...l.map((id) => [id, "Der Server hat die Adresse nicht angenommen."])); else getan.push(...l); }
-  const fertig = [...new Set(getan.map((id) => adressDing(id).ort))]; for (const ort of fertig) await H.spur(ort);
-  return { getan, nicht, namen: fertig, text: getan.length ? `${fertig.length === 1 ? `Adresse von ${fertig[0]} eingetragen` : `${fertig.length} Adressen eingetragen`}, ${uhr(wer.jetzt)}` : (nicht[0] || [])[1] || "Nichts geändert.", zurueck: getan.length ? { porte: "stammAdresseZurueck", args: { dinge: getan, orte: fertig.map((o) => ({ ort: o, vorher: vorher[o], neu: soll[o] })) } } : null };
+  const fertig = [...new Set(getan.map((id) => adressDing(id).ort))]; for (const ort of fertig) { await H.spur(ort); await H.strecken(alt[ort], soll[ort]); }
+  return { getan, nicht, namen: fertig, text: getan.length ? `${fertig.length === 1 ? `Adresse von ${fertig[0]} eingetragen` : `${fertig.length} Adressen eingetragen`}, ${uhr(wer.jetzt)}` : (nicht[0] || [])[1] || "Nichts geändert.", zurueck: getan.length ? { porte: "stammAdresseZurueck", args: { dinge: getan, orte: fertig.map((o) => ({ ort: o, vorher: vorher[o], alt: alt[o], neu: soll[o] })) } } : null };
 }
 const plzOk = ({ plz, ort }) => (!/^\d{5}$/u.test(plz) ? "Die Postleitzahl hat fünf Ziffern." : !ort ? "Es fehlt: Ort." : "");
 
@@ -47,7 +49,7 @@ export const stammTueren = (H = STAMM_HAUS) => ({
   },
   async stammAdresseZurueck({ dinge, orte: l }, wer) {
     const r = await H.aendern(wer.drole, (sd) => (L(l).some((o) => baustellenAdresse(sd.baustellenAdr, o.ort) !== o.neu) ? { ok: false, refus: { code: "geaendert", text: GEAENDERT } } : L(l).reduce((s, o) => mitBaustellenAdresse(s, o.ort, o.vorher), sd)));
-    if (!r || !r.ok) return nichts(dinge, warum(r, GEAENDERT)); for (const o of L(l)) await H.spur(o.ort, "Im Zwilling zurückgenommen");
+    if (!r || !r.ok) return nichts(dinge, warum(r, GEAENDERT)); for (const o of L(l)) { await H.spur(o.ort, "Im Zwilling zurückgenommen"); await H.strecken(o.neu, o.alt); }
     return { getan: L(dinge), nicht: [], text: `Zurückgenommen, ${uhr(wer.jetzt)}`, zurueck: null };
   },
   async stammStartadresse({ dinge, person, zurueck = null, ...f }, wer) {
