@@ -8,7 +8,7 @@
 import { useMemo, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
-import { bestandVon, standSatz } from "../../smart/lageStand.js"; import { einfachSatz } from "../../../components/zeilenWorte.js";
+import { bestandVon, standSatz } from "../../smart/lageStand.js"; import { einfachSatz, mitlesenStand } from "../../../components/zeilenWorte.js";
 import { auftragFuer } from "../../smart/profil/auftrag.js"; import { tatVon } from "../../smart/josanTat.js";
 import ProfilTag from "../../smart/profil/ProfilTag.jsx";
 import { useRadarLage } from "../../smart/radarRepository.js";
@@ -40,7 +40,7 @@ export function HeuteListeAnsicht({ liste, profil, oeffnen: hin, onAuftrag = nul
   const um = (x) => x.map((e) => mitGeste(e, profil, onAuftrag, { jetzt, schreibRechte })), karten = l ? l.karten || l.eintraege : [];
   const sicht = gelesen ? (alle ? karten : l.vorn) : [], ref = useGesehen(sicht.map((e) => satzAus(e)), (x) => bandMessung().gesehen(profil, ORT, x));
   // JUMEAU-1 24.12. : la phrase de la Lage et de « Start », mot pour mot (« Bei dir liegen 21 Sachen … ») ; rien à cette personne : « Dir selbst ist nichts zugeteilt. Du siehst 7 Sachen mit »
-  const bestand = gelesen && l.eintraege.length ? bestandVon(l) : null, einfach = bestand && bestand.offen ? einfachSatz(bestand, { mitlesen: !l.laedt.length && karten.every((e) => e && e.meins === false) }) : "";
+  const bestand = gelesen && l.eintraege.length ? bestandVon(l) : null, einfach = bestand && bestand.offen ? einfachSatz(bestand, mitlesenStand(karten, !l.laedt.length)) : "";
   const oeffnen = (ziel, e) => { if (e && e.id && e.was) gezaehlt(profil, e); return hin(ziel, e); };
   return (
     <Zn data-anker="assistent.heute.liste">
