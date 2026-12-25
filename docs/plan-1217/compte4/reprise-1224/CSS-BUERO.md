@@ -145,3 +145,11 @@ Zwilling-Steuerung : mesurée par Z2, pas par moi (7 217 → 8 565 à 360, 3 902
 - Z3 « zvh-fn-b » : forme acceptée (ligne à part, encre neutre) ; pas encore vue avec un vrai bouton dans mes images.
 - 26a1c5a07c5 : volet de Wily au téléphone, « Andere Lösung » à gauche (ma règle le centrait). Vu à 390 clair, réuni avec MAQUETTE 81b43a11a4e.
 - 36220533872 : QM, bouton de ligne « zvh-fn » au téléphone comme au bureau (44 px, rayon 8), « Begründung » au même bord, plus de trait de couleur en haut des trois cartes. Vu à 390 (clair, sombre) et 1440 clair, réuni avec MAQUETTE et Z3. Regardé : Z3 zvh-fn-b OUI ; JUMEAU-3 l48, l49 OUI.
+
+## 25.12.2026 — démarrage : seulement le logo et « wird geladen » (2882dddff3c, c4/buero-dossier-1225)
+- Réuni avec c1aa60c1260. Images AVANT/APRÈS : `bilder-start-1225/start-telefon.jpg`, `start-buero.jpg`.
+- Vu au banc : 1440, 390, 360 ; réseau normal, lent, coupé, serveur muet, serveur en erreur ; premier appareil et déjà connecté.
+- Retirés : « Profil wird geladen … », « Zuletzt gelesen … », la carte du jour et la coque avec onglets avant l'app, « Kein Netz » à la connexion, « Keine Verbindung zum Server », le bandeau « Abmelden », la pilule de mise à jour pendant le démarrage. Le logo ne bouge plus.
+- Un seul bouton « Erneut versuchen » : appareil hors ligne depuis 4 s, serveur qui ne répond pas, ou 60 s sans fin.
+- Les clés ma_schlank, ma:heute_block_1219, perf:ma_heute_sofort_1223, perf:ma_start_karte_1225 restent allumées mais ne montrent plus rien au démarrage.
+- Suite entière non jouée ; trois rouges déjà présents sur c1aa60c1260 : c2-sicht-ma ⑤, praefixliste (warten1225.js), ma-telefon-ln-ohne-netz.
