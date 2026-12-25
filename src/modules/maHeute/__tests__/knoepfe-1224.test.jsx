@@ -15,11 +15,11 @@ describe("le bouton de chaque ligne", () => {
   it("aucune ligne sans bouton, avec ou sans « -ein »", () => { for (const id of IDS) for (const i of [id, `${id}-ein`]) expect(knopfFuer({ id: i, verb: "x", tuer }, AN)?.wort, i).toBeTruthy(); });
   it("clé éteinte ou app d'une autre personne : aucun", () => { expect(knopfFuer({ id: "fg", tuer }, { an: false })).toBeNull(); expect(knopfFuer({ id: "fg", tuer }, { an: true, nurLesen: true })).toBeNull(); expect(knopfFuerTyp("ln_anfordern", { an: true, nurLesen: true })).toBeNull(); });
   it("le mot dit l'effet, la Schicht est celle de la ligne", () => {
-    expect(knopfFuer({ id: "bestaetigen", verb: "Schichten bestätigen", tuer }, AN).wort).toBe("Alle bestätigen"); expect(knopfFuer({ id: "bestaetigen", verb: "Schicht bestätigen", tuer }, AN).wort).toBe("Bestätigen");
+    expect(knopfFuer({ id: "bestaetigen", verb: "Schichten bestätigen", tuer }, AN).wort).toBe("Alle Schichten bestätigen"); expect(knopfFuer({ id: "bestaetigen", verb: "Schicht bestätigen", tuer }, AN).wort).toBe("Schicht bestätigen");
     expect(knopfFuer({ id: "psa-abc-ein", tuer }, AN).schicht).toBe("abc"); expect(schichtVon("fg")).toBeNull(); expect(themaVon("ist-abc-ein")).toBe("ist");
     expect(knopfFuer({ id: "ist-a", verb: "Zeiten neu erfassen", tuer }, AN).tun).toBeUndefined();   // refusée : jamais « wie geplant » en un appui
   });
-  it("la demande du bureau mène au même geste que la ligne de Heute", () => { expect(knopfFuerTyp("tankbeleg_anfordern", AN).sprung).toBe(KNOEPFE.tankbeleg.sprung); expect(knopfFuerTyp("tankbeleg_mahnung", AN).wort).toBe("Beleg fotografieren"); expect(knopfFuerTyp("schicht_bestaetigen", AN).tun).toBe("bestaetigen"); expect(knopfFuerTyp("dokument_anfordern", AN).wort).toBe("Dokument hochladen"); });
+  it("la demande du bureau mène au même geste que la ligne de Heute", () => { expect(knopfFuerTyp("tankbeleg_anfordern", AN).sprung).toBe(KNOEPFE.tankbeleg.sprung); expect(knopfFuerTyp("tankbeleg_mahnung", AN).wort).toBe("Tankbeleg fotografieren"); expect(knopfFuerTyp("schicht_bestaetigen", AN).tun).toBe("bestaetigen"); expect(knopfFuerTyp("dokument_anfordern", AN).wort).toBe("Dokument hochladen"); });
 });
 
 describe("l'appui", () => {
@@ -37,7 +37,7 @@ describe("l'appui", () => {
 
 describe("l'écran", () => {
   it("la ligne du 22.12. reste, le bouton est dessous, jamais un bouton dans un bouton", () => { const z = { id: "fg", verb: "Fahrgemeinschaft: Ich komme?", sub: "Di.", due: "bis heute", tuer }, h = renderToStaticMarkup(<LoesZeile z={z} k={knopfFuer(z, AN)} bild={null} fristKlasse="mx-due" />);
-    expect(h).toMatch(/<button type="button" class="mx-task"[^>]*>(?:(?!<button).)*<\/button><div class="mx-loes-f"><span class="mx-due">bis heute<\/span><button [^>]*>Ich komme<\/button><\/div>/); });
+    expect(h).toMatch(/<button type="button" class="mx-task"[^>]*>(?:(?!<button).)*<\/button><div class="mx-loes-f"><span class="mx-due">bis heute<\/span><button [^>]*>Fahrt bestätigen<\/button><\/div>/); });
   it("l'endroit exact : l'onglet, puis chaque élément dès qu'il paraît ; la personne touche : on arrête", async () => {
     const da = {}, geklickt = []; let zeiger = null; const doc = { querySelector: (q) => da[q] || null, addEventListener: (a, f) => { zeiger = f; }, removeEventListener: () => {} }, el = (n, dann) => ({ click: () => { geklickt.push(n); if (dann) dann(); } });
     const tab = vi.fn(() => setTimeout(() => { da["#a"] = el("a", () => setTimeout(() => { da["#b"] = el("b"); }, 20)); }, 40));
