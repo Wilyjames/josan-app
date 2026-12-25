@@ -186,3 +186,10 @@ Trop de fenêtres écrivent les mêmes fichiers (fragen/index.js, erkennen.js, g
 - « Allen » dit à Wily : Teamleitung = son équipe ; Einsatzleitung, Geschäftsführung, Verwaltung, Administrator = tout le monde. Tranché.
 - Train 45 : tête c4/zug45-stand-0350 c29a4fe3833, série en cours. Dedans : CSS-BUERO 720ef1bc3a5, FONCTIONS-2 (langues, dictée, « Meinst du »), S1 + MA-1 926d070c7ef, Z3 77df2faa5b9, A4 be690878cc7, K7 bd8d5615bf9, JUMEAU-1 651b6c627b7, JUMEAU-2 b105b812fc7, FONCTIONS-1 ee8099e3a71, SMART-1 ce184bdb254, SMART-2 ad59ea0d6c0, SMART-4 a7b2c5813f9, MA-TELEFON ded488b2e9b, Z1 7d323faa332, MAQUETTE a2aaa041066, page LOTS-VILLE bdbb2c3742b. Attendus : SMART-3 (réunion), listes de LOTS-RESTES.
 - Migrations : 017300 SMART-3, 017400 Z1, 017500 LOTS-RESTES ; libre 017600.
+
+## 25.12., 06:35 — COORD
+- **ORDRE DU CHEF (06:24)** : pendant le démarrage, seulement le logo et « wird geladen ». Aucune liste, aucun message. « Zuerst bei dir » est retiré (c1aa60c1260). `perf:ma_start_karte_1225` reste éteinte. CSS-BUERO passe tout le chemin connexion → premier écran.
+- **Train 45** : complété (45d), au test puis en production ce matin. Faute trouvée à temps par JUMEAU-3 et LOTS-VILLE : la page de la direction tombait si une personne absente était au plan (réparé, 0b66e23a0bd).
+- **Train 46** : `c4/zug46-stand-0610`, base neuve pour tous. Dedans : S1 db3f71268b6, MA-1 27f05d14ce8, A1 15676e9438e, SMART-2 d177218ceae, SMART-3 a1376be0f63, SMART-4 13e9cb57880, FONCTIONS-1 8626ccbc853, JUMEAU-1 3b0762c5cad, JUMEAU-2 89282647155, CSS-BUERO 36220533872, Z3 d32a6da477e, LOTS-RESTES 39c16f3933d, A4 da4e728e9f1, K7 2aeb498d70f. Attendus : S1 (A5, S2, S5 réunis), page de LOTS-VILLE.
+- **À jouer avant chaque pose** : l'essai des 13 profils de Z3 (en construction), monde avec personne absente.
+- COORD2 : après la pose du 45, avec le compte test (regarder seulement) : Smart, dossier dans la ville, Anträge, les dix essais de Z4, temps jusqu'aux boutons dans la ville.

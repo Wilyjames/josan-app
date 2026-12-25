@@ -138,11 +138,12 @@ Regardé en images dans l'app montée, données inventées. Images : captures/pr
 | Adresse einer Baustelle (l38), Kommunikation (l40) | JUMEAU-3, 0db814c37ce | **OUI** tous les deux ; l38 jugé sur l'image de JUMEAU-3 de 03:22 | « Bedarf klären: 5 » n'offre pas ce bouton | dit à JUMEAU-3 |
 | La ligne de preuve sous un bouton | SMART-3, 6fe7b2441d9 | **OUI**, 390 clair et sombre | « 23 Sachen » et « 24 Fälle · 1 weiterer Punkt » sur la même carte | dit à SMART-3 |
 | Tausch en un appui (28), Wily et la Machbarkeit (30) | SMART-2 | **OUI**, 390 | | peut partir |
-| Un appui partout (29) : Urlaub, deux lieux | SMART-2 | **pas encore**, 390 | trois messages l'un sur l'autre après l'appui ; « Einsatzleitung muss freigeben » alors que le remplaçant est déjà mis | dit à SMART-2 |
+| Un appui partout (29) : Urlaub, deux lieux | SMART-2, d177218ceae | **OUI**, 390 clair | un bandeau rouge « Zuweisung(en) » reste dans le Planungsassistent | dit à SMART-2 |
 | Première carte de Wily, app du Mitarbeiter | MA-TELEFON, ded488b2e9b | **OUI**, 390, image refaite sur un vrai build | la première image venait d'un ancien build (mon erreur) ; refaite, les mots sont les bons | clé ma:klare_worte_1225 |
 | Maison de la ville, deux gestes (l44) | JUMEAU-3, d94701a7e04 | **OUI**, 390 sombre | | peut partir |
 | Dossier du Mitarbeiter dans « Heute » : appuyer, preuve, « Rückgängig » | MA-TELEFON, c4/ma-knoepfe-1224 | **OUI**, 360 et 390 | pas de retour après l'appui, « Ich komme?: Zugesagt » : refait par moi | clé zwilling:dossier_1225, à poser |
 | Dossier de la Teamleitung : Wily, Lage, ville, retour | MA-TELEFON, c4/ma-knoepfe-1224 | **OUI**, 360 et 390 | « kein Vorschlag offen » avec du travail en attente, retour de la ville en bas de page, bouton au milieu : refait par moi | clé zwilling:dossier_1225, à poser |
+| Ville sans réseau (l45), listes et Lohn (l46), Rückgängig (l47), dossier (l48), Wily dans un dossier (l49) | JUMEAU-3, 22f68b1823f | **OUI**, 390 et 360 sombre | une ligne dépasse sous « Nächster Raum » ; « Verantwortlich: Alle Signale » ; « Beginn nicht eingetragen » à côté de 06:00 ; titre « Fall » seul | dit à JUMEAU-3 |
 <!-- /Telefon -->
 
 <!-- Büro -->

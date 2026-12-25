@@ -216,3 +216,14 @@ Lot `aad327a88ce` (`c4/ma-buero-worte-1224`, contient zug41-stand-2326).
 - Z0 a posé 40 phrases neuves sur le train 45 : **11 justes, 2 « Meinst du … ? » avec la bonne question, 2 bons refus, 13 fausses, 12 pas comprises**. Le livre de phrases seul ne suffit pas.
 - Fait : 27f05d14ce8, dans « À poser » : deux questions en une, faux départs, sons, plage de dates, mois gardé.
 - En cours (demande de COORD) : un petit lecteur entraîné, dans l'app, sans réseau : `src/lib/assistent/trainiert/leser1225.js`, clé `josan:wily_trainiert_1225`. S1 le branche ; je fais les phrases, l'entraînement et les poids.
+
+## 25.12. 06:26 · le lecteur entraîné est livré
+- Fait : 17e77b847e9 sur `c4/wily-trainiert-1225`, dans « À poser », clé neuve `josan:wily_trainiert_1225` éteinte.
+- **Mesuré sur 1460 phrases de MA-3, A5 et A1, que le modèle n'avait pas vues** : bonne lecture en premier 69 %, dans les trois premières 85 %. Sûr à 80 % ou plus : 40 % des phrases, dont 8 % fausses.
+- **Sur les 1109 phrases du bureau, les règles seules** : 36 % justes, 39 % à côté sans le dire. **Règles et lecteur ensemble** (calcul, pas encore l'app) : 52 % justes tout de suite, 24 % « Meinst du … ? » avec la bonne réponse dans les boutons, 15 % à côté.
+- Limites de ce chiffre : j'ai vu une partie des erreurs pendant le réglage ; il compte la lecture, pas la réponse finale ; les étiquettes sont strictes (une question voisine compte faux).
+- Le modèle livré a ensuite appris aussi ces 1460 phrases. **La vraie mesure est celle de Z0**, avec des phrases qu'il garde.
+- Où c'est : `src/lib/assistent/trainiert/` (lecteur, marques, phrase propre de chaque ordre, classes jumelles, poids) ; `scripts/wily-trainiert-1225/` (30 883 phrases, entraînement 1 min 30, contrôle).
+- **Améliorer** : ajouter des phrases dans `saetze.tsv`, puis `node scripts/wily-trainiert-1225/ueben.mjs`. Jamais une phrase d'examen.
+- La contre-vérification est dans `src/modules/assistent/trainiert1225.js#gegenprobe` ; les noms, jours et montants viennent toujours de la phrase dite, jamais du modèle.
+- Pas fait : environ 100 ordres rares n'ont pas de phrase propre (le lecteur les reconnaît, mais ne les propose pas) ; vrai téléphone, vraie voix, vraie base.
