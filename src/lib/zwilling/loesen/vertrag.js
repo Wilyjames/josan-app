@@ -26,7 +26,7 @@
 //    danach        le mot de la ligne après l'appui, le vrai effet : « erinnert », « angefordert », ou danach(ding, { eingabe, wer }). Absent : la liste de danach.js, par porte. « erledigt » seulement si la chose est vraiment finie
 //    bestaetigen   facultatif : la question de la petite carte, SEULEMENT là où l'app la pose déjà (argent, suppression définitive)
 //  }
-//  FELD = { id?, frei?: true (peut rester vide), art: 'text' | 'tag' | 'uhrzeit' | 'zahl' | 'wahl', wort, vor?(dinge) → valeur proposée | 'heute', wahl?(dinge) → [[valeur, mot, raison?]], quelle?: nom d'une porte qui rend { wahl: [[valeur, mot, raison?]] } }
+//  FELD = { id?, frei?: true (peut rester vide), art: 'text' | 'tag' | 'uhrzeit' | 'zahl' | 'wahl', wort, vor?(dinge) → valeur proposée | 'heute', wahl?(dinge) → [[valeur, mot, raison?, knopf? (le mot du bouton plein quand ce choix est pris)]], quelle?: nom d'une porte qui rend { wahl: [[valeur, mot, raison?]] } }
 //    « Andere Baustelle », « Wer springt ein » : art 'wahl' avec quelle (la porte reçoit { dinge: [id], namen: { [id]: nom montré } })
 //
 //  DING = { id, name?, leute?, namen?, tag?, auch?, dran?, grund? }
