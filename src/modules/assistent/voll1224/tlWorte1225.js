@@ -19,7 +19,7 @@ export function tlWorte(z) {
   if (nimm(`^(?:sag|schreib|schick|melde?|gib|informier\\p{L}*)\\p{L}*\\s+(?:mal\\s+|bitte\\s+)*(?:an\\s+)?(?:der|dem|den|die|das|im|beim)\\s+(${ABT_ALLE})\\s*(?:bescheid|mal|bitte)?\\s*,?\\s+(?:dass\\s+)?(.{6,})$`) && !hat("\\baufgabe\\b") && !/^(?:eine|die|den|das)\s+\p{L}+$/iu.test(m[2])) { const a = abt(m[1]), dass = /\bdass\s/iu.test(s); return `Frag ${a}: ${dass ? gross(umgestellt(m[2])) : text(m[2])}`; }
 
   //  Übersetzen : ein Mensch und eine Sprache
-  if (wer && nimm(`^(?:sag|schreib|schick|teil)\\p{L}*\\s+(?:es\\s+)?(?:${WER}\\s+)+(?:bitte\\s+)?auf\\s+(\\p{L}+isch|deutsch)\\s*[,:]?\\s+(?:dass\\s+)?(.{4,})$`)) return `Schreib ${wer} auf ${gross(m[1].toLowerCase())}: ${gross(m[2].replace(/^(?:er|sie)\s+soll\s+/iu, "bitte "))}`;
+  if (wer && nimm(`^(?:sag|schreib|schick|teil)\\p{L}*\\s+(?:es\\s+)?(?:${WER}\\s+)+(?:bitte\\s+)?auf\\s+(\\p{L}+isch|deutsch)\\s*[,:]?\\s+(?:dass\\s+)?(.{4,})$`)) return `Schreib ${wer} auf ${gross(m[1].toLowerCase())}: ${gross(m[2].replace(/^(?:er|sie)\s+soll\s+/iu, "bitte ").replace(/^(?:er|sie)\s+(.+?)\s+(?:soll|muss)$/iu, "bitte $1"))}`;
   //  Das Team
   if (!hat("\\baufgabe\\b|\\bfahrern?\\b") && hat(SAGEN) && nimm(`(?:^|\\s)(?:an\\s+)?${ALLE}(?![\\p{L}])`)) { const wo = ort ? ` in ${ort}` : ""; let t = null;
     if (nimm(`${ALLE}(?:\\s+(?:in|auf|bei|von)\\s+${ort ? ortRe : "(?!)"})?\\s+(?:bitte\\s+|mal\\s+)*(?:${SAGEN})?\\s*,?\\s*(?:dass\\s+)(.{6,})$`)) t = gross(TRENNT.test(m[1]) ? ausNebensatz(`dass ${m[1]}`) : umgestellt(m[1]));
