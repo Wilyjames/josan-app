@@ -5,7 +5,7 @@
 //  Ein neues Wort für dieselbe Sache kommt in die Gruppe, nicht in eine neue Zeile.
 // ============================================================
 import { normalisieren } from "./lesehilfe.js";
-import { mundart } from "./mundart1225.js"; import { HAUS_ZEILEN } from "./freieSaetzeHaus1225.js"; import { ALLTAG_ZEILEN } from "./freieSaetzeAlltag1225.js";
+import { mundart } from "./mundart1225.js"; import { HAUS_ZEILEN } from "./freieSaetzeHaus1225.js"; import { ALLTAG_ZEILEN } from "./freieSaetzeAlltag1225.js"; import { LEITUNG_ZEILEN } from "./freieSaetzeLeitung1225.js";
 
 const flach = (t) => ` ${normalisieren(String(t == null ? "" : t).replace(/ß/g, "ss")).replace(/[^a-z0-9]+/g, " ").trim()} `;
 const TAG = "heute|morgen|ubermorgen|gestern|vorgestern|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonnabend|sonntag|wochenende|woche", WER = "wer|jemand|einer|irgendwer|irgendjemand|leute|welche", AUTO = "(?:bus|kombi|kasten|kastenwagen|kleinwagen|transporter|sprinter|wagen|auto|fahrzeug) \\d+";
@@ -236,7 +236,7 @@ const ZEILEN = [
   ["fuel-f20", ["zweimal|2 mal|zwei mal|doppelt|mehrmals", "getankt|vollgetankt|tankung|tankungen"], "verdachtig\\w*|auffallig\\w*", { nur: TANKEN, vor: true, dazu: "#doppelt" }],   // « … oder sonst was Verdächtiges » : die ganze Prüfung (fuel-f5) ; ein « Nein, nie zweimal » verschwieg die auffällige Anfrage
   ["fuel-f20", ["summe|zusammen|insgesamt|gesamt", "diesel|sprit|kraftstoff|benzin|getankt|tanken|tankkosten", AUTOWORT], "liter|verbrauch", { nur: TANKEN, vor: true }],
   ...ALLTAG_ZEILEN,
-].map(zeile), EIGENE = HAUS_ZEILEN.map(zeile);
+].map(zeile), EIGENE = [...HAUS_ZEILEN, ...LEITUNG_ZEILEN].map(zeile);
 function zeile([id, muss, nie, o = {}]) { return { id, muss: muss.map(re), nie: nie ? re(nie) : null, ...o }; }
 function re(q) { return /^\^|\\b/.test(q) ? new RegExp(q) : new RegExp(` (?:${q}) `); }
 
