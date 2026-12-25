@@ -85,6 +85,7 @@ function Offen({ nicht, dinge }) {
  * @param {string|{id: string, nr: *}} [p.druecken]  eine Lösung (`KNOPF.id`) ; mit `nr` ist jede neue Nummer ein neues « Ja » und darf nach einem Fehlschlag oder « Rückgängig » wieder drücken, nie solange das Ergebnis dasteht oder ein Druck läuft : dieser Knopf wird ohne Klick gedrückt, einmal je Nummer und Sachen (« Ja » zu Wily) ; mit Rückfrage oder Feld geht nur die Frage auf ; eine Lösung, die das Profil nicht hat : nichts
  * @param {boolean}  [p.einzeln]  ein offener Fall (wilyPlattform1224/DossierKarte.jsx) : zuerst die Wirkung, dann EIN Knopf ; die anderen Wege hinter « Andere Lösung »
  * @param {object}   [p.wirkungen] { [Lösung.id]: Satz } : die schon berechnete Wirkung geht dem allgemeinen Satz vor
+ * @param {*}        [p.geht]      was schon gelesen ist (ausfuehren.js#machbarLesen) : eine Zeile, die selbst nichts liest, zeigt damit denselben ersten Knopf wie der Satz darüber
  * @param {object}   [p.tueren]    nur für Bänke
  */
 export default function Loesungen({ ursache, dinge: roh, tueren = TUEREN, ...rest }) {
@@ -94,9 +95,9 @@ export default function Loesungen({ ursache, dinge: roh, tueren = TUEREN, ...res
 /** « N-003 » bleibt in einer Zeile. */
 const ganzeNummern = (t) => String(t).replace(/\b(\p{Lu}{1,4})-(?=\d)/gu, "$1\u2011");
 const schritteDa = (b) => !!b && b.stand !== "liest" && Array.isArray(b.schritte) && b.schritte.length > 1;
-function Stelle({ wer, ursache, alle: roh, onErledigt, klein = false, kleid = "loes-z", ganz = false, sonst = null, neben = null, druecken = "", einzeln = false, wirkungen = null, tueren }) {
+function Stelle({ wer, ursache, alle: roh, onErledigt, klein = false, kleid = "loes-z", ganz = false, sonst = null, neben = null, druecken = "", einzeln = false, wirkungen = null, geht: vorab = null, tueren }) {
   const [dinge] = useState(roh), ort = schluessel(ursache, dinge, wer);
-  const [alle, setAlle] = useState(false), [auf, setAuf] = useState(null), [laeuft, setLaeuft] = useState(""), [satz, setSatz] = useState(null), [werAuf, setWerAuf] = useState(false), amWerk = useRef(false), lebt = useRef(true), [lage, setLage] = useState({ nr: 0, geht: null }), [gerechnet, setGerechnet] = useState(0), [runde, setRunde] = useState(0), [wo, setWo] = useState("");
+  const [alle, setAlle] = useState(false), [auf, setAuf] = useState(null), [laeuft, setLaeuft] = useState(""), [satz, setSatz] = useState(null), [werAuf, setWerAuf] = useState(false), amWerk = useRef(false), lebt = useRef(true), [lage, setLage] = useState({ nr: 0, geht: vorab }), [gerechnet, setGerechnet] = useState(0), [runde, setRunde] = useState(0), [wo, setWo] = useState("");
   useEffect(() => { lebt.current = true; return () => { lebt.current = false; }; }, []);
   const lesen = () => erledigtLesen(ort), fertig = useSyncExternalStore(erledigtAbonnieren, lesen, lesen), knoepfe = useMemo(() => (dinge.length && wer.drole ? knoepfeFuer(ursache, dinge, wer, { zeilen: false, geht: lage.geht }).knoepfe : []), [ursache, dinge, wer.drole, wer.schreibRechte, lage]);   // eslint-disable-line react-hooks/exhaustive-deps -- `wer` trägt die Uhr, sie ändert keinen Knopf
 
