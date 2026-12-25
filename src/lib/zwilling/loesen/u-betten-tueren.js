@@ -2,7 +2,7 @@
 //  DER ZWILLING LÖST · IM HAUS ZU KLÄREN, DIE TÜREN (A4, 25.12.2026) — jede liest frisch und geht durch die Tür, die Wily schon hat (haus-unterkunft.js, haus-a5b.js, haus-a5c.js), mit ihrem Weg zurück.
 //  Ein Aufenthalt, der heute schon beginnt, nimmt die Unterkunft nicht zurück : dann steht dort ein Satz statt « Rückgängig ».
 // ============================================================
-import { berlinTag, berlinTagPlus } from "../../dates.js"; import { teile } from "./u-ressourcen.js"; import { nichts, uhr, viele } from "./vertrag.js";
+import { anzeigeTag, berlinTag, berlinTagPlus } from "../../dates.js"; import { teile } from "./u-ressourcen.js"; import { nichts, uhr, viele } from "./vertrag.js";
 
 const L = (l) => (Array.isArray(l) ? l.filter(Boolean) : []), txt = (v) => String(v == null ? "" : v).trim(), klein = (v) => txt(v).toLowerCase(), tag = (v) => txt(v).slice(0, 10), wort = (e) => txt((e && e.message) || e) || "Unbekannter Fehler";
 const UNGELESEN = "Gerade nicht gelesen. Es wurde nichts geändert.", KLAR = "Hier ist nichts mehr zu klären.", KEIN_BETT = "In diesem Haus ist für die ganze Zeit kein Bett frei. Such bitte ein anderes Haus aus.";
@@ -12,6 +12,9 @@ export const BT_HAUS = {
   haeuser: async () => (await import("../../../modules/assistent/voll1224/haus-unterkunft.js")).UK_LESEN.unterkuenfte(),
   vertraege: async () => (await import("../../../modules/unterkunft/repository.js")).unterkunftVertragRepository.liste(),
   probleme: async () => (await import("../../../modules/unterkunft/repository.js")).ukProblemeListe(),
+  /** Fahrten, in denen diese Person ab diesem Tag sitzt : [{ datum, baustelle }] ; null : nicht gelesen. */
+  fahrten: async (maId, ab) => { const R = await import("../../../modules/fahrgemeinschaft/repository.js"), [neu, hand] = await Promise.all([R.fahrgemeinschaftenRepository.liste(), R.fahrgemeinschaftRepository.liste()]), sitzt = (f) => [f.fahrerId, f.fahrer && f.fahrer.maId, ...L(f.mitfahrer).map((m) => m.maId)].some((x) => txt(x) === maId);
+    return [...L(neu).filter((f) => !["Abgelehnt", "Beendet"].includes(f.status)), ...L(hand)].filter((f) => !f.deletedAt && !f.storniert && tag(f.datum) >= ab && sitzt(f)).map((f) => ({ datum: tag(f.datum), baustelle: txt(f.baustelle) })).sort((a, b) => a.datum.localeCompare(b.datum)); },
   nehmen: async (id, a) => (await import("../../../modules/unterkunft/repository.js")).unterkunftProblemUebernehmen(id, a),
   async tueren() { const [{ hausTueren }, { HAUS_WIDERRUF }] = await Promise.all([import("../../../modules/assistent/voll1224/haus.js"), import("../../assistent/widerruf1224/haus.js")]); return { tueren: { ...hausTueren({}), btNehmen: async ({ id, von, profil, schreibRechte }) => { await BT_HAUS.nehmen(id, { akteur: von, drole: profil, schreibRechte }); return { ok: true }; } }, zurueck: Object.fromEntries(Object.entries(HAUS_WIDERRUF).map(([k, v]) => [k, v.porte])) }; },
 };
@@ -19,11 +22,15 @@ export const BT_HAUS = {
 /** `planen(id)` → ein Grund (Text) oder [{ porte, args, wer?, fest? }] ; `args` darf erst beim Schritt lesen. */
 async function laufen(dinge, wer, planen, text, hinweis = "") {
   const T = await BT_HAUS.tueren(), w = { profil: wer.drole, schreibRechte: wer.schreibRechte || null, von: wer.name }, getan = [], nicht = [], zurueck = [], leute = []; let fest = false;
-  for (const id of L(dinge)) try {
+  for (const id of L(dinge)) { const vorher = zurueck.length; try {
     const p = await planen(id); if (typeof p === "string") { nicht.push([id, p]); continue; }
     for (const s of p) { const a = typeof s.args === "function" ? await s.args() : s.args, r = await T.tueren[s.porte]({ ...a, ...w }); if (!r || r.ok === false) throw new Error((r && r.refus && r.refus.text) || "Das wurde nicht gespeichert."); if (s.wer) leute.push(s.wer); if (s.fest || !T.zurueck[s.porte]) fest = true; else zurueck.push({ ding: id, porte: T.zurueck[s.porte], args: { ...a, ergebnis: r } }); }
     getan.push(id);
-  } catch (e) { nicht.push([id, wort(e)]); }
+  } catch (e) {
+    //  ein Schritt ging nicht : was dieses Ding schon geschrieben hat, geht zurück, und der Satz sagt, was gilt (SMART-4, 25.12.)
+    const meine = zurueck.splice(vorher).reverse(); let rest = false; for (const z of meine) try { const r = await T.tueren[z.porte]({ ...z.args, ...w }); if (r && r.ok === false) rest = true; } catch { rest = true; }
+    nicht.push([id, `${wort(e).replace(/[.!]?$/u, ".")}${!meine.length ? "" : rest ? " Ein Teil steht noch: Sieh bitte in der Unterkunft nach." : " Nichts bleibt halb: Es ist wieder wie vorher."}`]);
+  } }
   const namen = [...new Set(leute)];
   return { getan, nicht, text: getan.length ? `${text(getan.length, namen)}, ${uhr(wer.jetzt)}` : (nicht[0] || [])[1] || "Es gab nichts zu tun.", ...(namen.length ? { namen } : {}), ...(getan.length && fest && hinweis ? { hinweis } : {}), zurueck: zurueck.length && !fest ? { porte: "btZurueck", args: { schritte: zurueck } } : null };
 }
@@ -63,10 +70,13 @@ async function haeuserWahl({ dinge }, wer) {
 }
 async function umzug({ dinge, eingabe }, wer) {
   const heute = berlinTag(wer.jetzt), [{ bild }, LOGIK, { rufNeu }] = await Promise.all([import("../../../modules/assistent/voll1224/haus-unterkunft.js"), import("../../../modules/unterkunft/logic.js"), import("../../../modules/assistent/handelnBueroHilfe.js")]); let ziel = "";
-  return laufen(dinge, wer, async (id) => {
-    const q = await BT_HAUS.haeuser(); if (!q) return UNGELESEN; const x = wen(q, id, heute); if (!x) return KLAR; const { ab, schritt } = abschied(x.u, x.b, heute), zeit = { von: ab, bis: x.b.bis || "" }, neu = L(q).find((u) => u.id === txt(eingabe) && u.id !== x.u.id && offenesHaus(u, zeit)), bett = neu ? await freiesBett(neu, zeit) : ""; if (!bett) return "In diesem Haus ist kein Bett mehr frei. Wähl bitte ein anderes."; if (zeit.bis && zeit.bis < ab) return "Der Aufenthalt endet heute. Ein Umzug lohnt nicht mehr."; ziel = txt(neu.name);
-    const leute = [{ maId: x.b.maId || null, name: x.b.name }]; return [{ porte: "unterkunftBelegen", wer: txt(x.b.name), fest: true, args: async () => { const r = await BT_HAUS.haeuser(); if (!r) throw new Error(UNGELESEN); return { unterkunftId: neu.id, haus: ziel, leute, zeit, bett, ruf: rufNeu(), bild: bild(r, neu.id, leute, zeit, LOGIK) }; } }, { ...schritt, fest: true }];   // erst das neue Bett, dann der Auszug : niemand steht ohne Haus da
-  }, (n, namen) => `${namen[0] || "Eine Person"} zieht um: ${ziel}`, "Ein Umzug lässt sich nicht mit einem Klick zurücknehmen. Soll die Person doch bleiben, trag sie hier wieder ein.");
+  const um = [], r0 = await laufen(dinge, wer, async (id) => {
+    const q = await BT_HAUS.haeuser(); if (!q) return UNGELESEN; const x = wen(q, id, heute); if (!x) return KLAR; const { ab, schritt } = abschied(x.u, x.b, heute), zeit = { von: ab, bis: x.b.bis || "" }, neu = L(q).find((u) => u.id === txt(eingabe) && u.id !== x.u.id && offenesHaus(u, zeit)), bett = neu ? await freiesBett(neu, zeit) : ""; if (!bett) return "In diesem Haus ist kein Bett mehr frei. Wähl bitte ein anderes."; if (zeit.bis && zeit.bis < ab) return "Der Aufenthalt endet heute. Ein Umzug lohnt nicht mehr."; ziel = txt(neu.name); if (txt(x.b.maId)) um.push({ id, maId: txt(x.b.maId), name: txt(x.b.name), ab });
+    const leute = [{ maId: x.b.maId || null, name: x.b.name }]; return [{ porte: "unterkunftBelegen", wer: txt(x.b.name), args: async () => { const r = await BT_HAUS.haeuser(); if (!r) throw new Error(UNGELESEN); return { unterkunftId: neu.id, haus: ziel, leute, zeit, bett, ruf: rufNeu(), bild: bild(r, neu.id, leute, zeit, LOGIK) }; } }, schritt];   // erst das neue Bett, dann der Auszug : niemand steht ohne Haus da
+  }, (n, namen) => `${namen[0] || "Eine Person"} zieht um: ${ziel}`);
+  //  wer umzieht, steigt woanders ein : seine Fahrten ab dem Umzug werden genannt, mit dem Weg dorthin
+  const l = []; for (const p of um.filter((y) => r0.getan.includes(y.id))) for (const f of L(await BT_HAUS.fahrten(p.maId, p.ab).catch(() => null))) l.push(`${anzeigeTag(f.datum)} ${f.baustelle}`);
+  return l.length ? { ...r0, hinweis: `Abfahrtsort prüfen: ${l.slice(0, 3).join(", ")}${l.length > 3 ? ` und ${l.length - 3} weitere` : ""}.`, oeffnen: { text: "Fahrgemeinschaft öffnen", view: "fahrgemeinschaft" } } : r0;
 }
 
 // ---------- eine Person, zwei Betten ----------

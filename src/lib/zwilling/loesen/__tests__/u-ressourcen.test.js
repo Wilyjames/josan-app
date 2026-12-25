@@ -63,7 +63,8 @@ describe("Fuhrpark", () => {
   });
   it("ein anderes Fahrzeug : nur freie stehen zur Wahl, die Person wechselt, und zurück", async () => {
     expect(await TUEREN.rsFreieFahrzeuge({ dinge: ["fahrzeug:f1"] }, wer("fuhrpark"))).toEqual([["f3", "TT-C 3 · Kombi", "TÜV bis 01.09.2027"]]); const r = await druck("fahrzeug", "fahrzeug-tauschen", ["fahrzeug:f1"], "fuhrpark", "f3"); expect(r.text).toMatch(/^Fahrzeug getauscht/); expect([fz("f1").mitarbeiterId, fz("f3").mitarbeiterId]).toEqual([null, "m1"]);
-    expect([r.zurueck, r.hinweis]).toEqual([null, "TT-A 1 darf gerade nicht fahren. Darum lässt sich der Tausch nicht zurücknehmen."]); expect([fz("f1").mitarbeiterId, fz("f3").mitarbeiterId]).toEqual([null, "m1"]);   // das alte Fahrzeug hat keinen TÜV mehr : kein Rückweg, und das steht da
+    expect(r.hinweis).toBe("TT-A 1 darf gerade nicht fahren: „Rückgängig“ gibt nur TT-C 3 wieder frei."); expect(await r.weg()).toMatchObject({ ok: true }); expect([fz("f1").mitarbeiterId, fz("f3").mitarbeiterId]).toEqual([null, null]);   // das alte Fahrzeug hat keinen TÜV mehr : es kommt nie zurück, und das steht da
+    { const g = F(); g.fahrzeuge.find((x) => x.id === "f3").mitarbeiterId = "m1"; g.zuordnungen.push({ id: "z3", fahrzeugId: "f3", mitarbeiterId: "m1", mitarbeiterName: "Alba Testmann", von: "2026-12-01", bis: null }); MEM[FUHRPARK_KEY] = g; }
     const f = F(); f.fahrzeuge.find((x) => x.id === "f1").tuevBis = "2027-12-01"; f.versicherungen[0].bis = "2027-12-01"; MEM[FUHRPARK_KEY] = f; const t = await druck("fahrzeug", "fahrzeug-tauschen", ["fahrzeug:f3"], "fuhrpark", "f1"); expect(t.hinweis || "").toBe(""); expect(await t.weg()).toMatchObject({ ok: true }); expect(fz("f3").mitarbeiterId).toBe("m1");
   });
   it("Übernahme und Führerschein : eine Nachricht an die Person, die fährt ; zurückgezogen", async () => {

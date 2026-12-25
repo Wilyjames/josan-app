@@ -5,7 +5,7 @@
 // ============================================================
 import { relaisFeld } from "./relais.js"; import { SCHON_BESTELLT, bestelltLesen } from "./bestellt.js";
 import { berlinTag, berlinTagPlus, anzeigeTag, dayDate } from "../../dates.js"; import { niemandVorOrt, weekEinsaetze } from "../../woche.js";
-import { ressourcenWissenSetzen, teile } from "./u-ressourcen.js"; import { nichts, uhr, viele } from "./vertrag.js"; import * as FF from "./freiesFahrzeug.js";
+import { ressourcenWissenSetzen, teile } from "./u-ressourcen.js"; import { nichts, uhr, viele } from "./vertrag.js"; import * as FF from "./freiesFahrzeug.js"; import { darfSchreiben, schreibRechteAktuell } from "../../roles.js";
 
 const L = (l) => (Array.isArray(l) ? l.filter(Boolean) : []), txt = (v) => String(v == null ? "" : v).trim(), klein = (v) => txt(v).normalize("NFC").toLowerCase().replace(/\s+/gu, " "), wort = (e) => txt((e && e.message) || e) || "Unbekannter Fehler";
 const rund = (n) => Math.round(n * 100) / 100, zahlDe = (n) => String(n).replace(".", ","), rufNeu = () => `zwilling-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`, RUECK = "Im Zwilling zurückgenommen", GRUND = "Im Zwilling";
@@ -28,13 +28,18 @@ const re = (a) => ({ rolle: a.profil, schreibRechte: a.schreibRechte });
 // ---------- der gemeinsame Lauf ----------
 /** `planen(id)` → ein Grund (Text), ein Schritt { porte, args }, oder mehrere. Ein Fehler hält die anderen nicht auf. */
 async function laufen({ dinge }, wer, planen, text) {
-  const T = await HAUS.wily(), w = { profil: wer.drole, schreibRechte: wer.schreibRechte || null, von: wer.name }, getan = [], nicht = [], schritte = [], leute = [], hinweise = []; let fest = false;
+  const T = await HAUS.wily(), w = { profil: wer.drole, schreibRechte: wer.schreibRechte || null, von: wer.name }, getan = [], nicht = [], schritte = [], leute = [], hinweise = [], offen = []; let fest = false;
   for (const id of L(dinge)) try {
     const p = await planen(id, w); if (typeof p === "string") { nicht.push([id, p]); continue; }
-    for (const s of Array.isArray(p) ? p : [p]) { const args = { ...s.args, ...w }, r = await T.tueren[s.porte](args); if (!r || r.ok === false) throw new Error((r && r.refus && r.refus.text) || "Das wurde nicht gespeichert."); if (s.wer) leute.push(s.wer); if (s.hinweis) hinweise.push(s.hinweis); if (T.zurueck[s.porte] && !s.fest) schritte.push({ ding: id, porte: T.zurueck[s.porte], args: { ...s.args, ergebnis: r } }); else fest = true; }
+    for (const s of Array.isArray(p) ? p : [p]) {
+      if (s.offen) { offen.push(...s.offen); continue; }
+      const args = { ...s.args, ...w }; let r = null, nein = null; try { r = await T.tueren[s.porte](args); if (!r || r.ok === false) throw new Error((r && r.refus && r.refus.text) || "Das wurde nicht gespeichert."); } catch (e) { nein = e; }
+      if (nein && s.dazu) { offen.push(`${s.dazu} (${wort(nein).replace(/\.$/u, "")})`); continue; }   // ein Schritt, der nur mitgeht, hält den ersten nicht auf : er wird genannt, mit dem Weg dorthin
+      if (nein) throw nein; if (s.wer) leute.push(s.wer); if (s.hinweis) hinweise.push(s.hinweis); if (s.zurueck || (T.zurueck[s.porte] && !s.fest)) schritte.push({ ding: id, porte: s.zurueck || T.zurueck[s.porte], args: { ...s.args, ergebnis: r } }); else fest = true; }
     getan.push(id);
   } catch (e) { nicht.push([id, wort(e)]); }
-  const namen = [...new Set(leute)]; return { getan, nicht, text: getan.length ? `${text(getan.length)}, ${uhr(wer.jetzt)}` : (nicht[0] || [])[1] || "Es gab nichts zu tun.", ...(namen.length ? { namen } : {}), ...(getan.length && hinweise.length ? { hinweis: [...new Set(hinweise)].join(" ") } : {}), zurueck: schritte.length && !fest ? { porte: "rsZurueck", args: { schritte } } : null };
+  if (offen.length) hinweise.unshift(`Noch mit dem alten Fahrzeug: ${offen.slice(0, 3).join(", ")}${offen.length > 3 ? ` und ${offen.length - 3} weitere` : ""}.`);
+  const namen = [...new Set(leute)]; return { getan, nicht, ...(offen.length ? { oeffnen: { text: "Fahrgemeinschaft öffnen", view: "fahrgemeinschaft" } } : {}), text: getan.length ? `${text(getan.length)}, ${uhr(wer.jetzt)}` : (nicht[0] || [])[1] || "Es gab nichts zu tun.", ...(namen.length ? { namen } : {}), ...(getan.length && hinweise.length ? { hinweis: [...new Set(hinweise)].join(" ") } : {}), zurueck: schritte.length && !fest ? { porte: "rsZurueck", args: { schritte } } : null };
 }
 const lauf = (planen, text) => (args, wer) => laufen(args || {}, wer, (id, w) => planen(id, args || {}, wer, w), text);
 
@@ -59,6 +64,8 @@ const EIGEN = {
   rsPsaZahl: ({ id, neu, alt }) => psaZahl(id, neu, alt), rsPsaZahlWeg: ({ id, neu, alt }) => psaZahl(id, alt, neu),
   /** Erst das andere Fahrzeug geben, dann dieses freigeben ; scheitert der zweite Schritt, geht der erste zurück. */
   rsTausch: ({ alt, neu, maId, name, ...a }) => tauschen(alt, neu, maId, name, a), rsTauschZurueck: ({ alt, neu, maId, name, ...a }) => tauschen(neu, alt, maId, name, a),
+  /** Das alte darf nicht fahren : zurück heißt, das neue ist wieder frei, und die Person hat keins. */
+  rsTauschFrei: async ({ neu, maId, von, ...a }) => { await (await HAUS.fuhr()).zuordnen({ fahrzeugId: neu, mitarbeiterId: null, akteur: von, erwartetMaId: maId, grund: RUECK, ...re(a) }); return { ok: true }; },
   rsPeriode: (a) => FF.periodeSetzen(a, HAUS), rsPeriodeWeg: (a) => FF.periodeWeg(a, HAUS), rsWunschJa: (a) => FF.wunschJa(a, HAUS), rsFahrtWagen: FF.fahrtSetzen, rsFahrtWagenZurueck: FF.fahrtZurueck,
 };
 const EIGEN_ZURUECK = { rsStorno: "rsStornoWeg", rsDoch: "uebergabeGescheitert", rsPannen: "rsPannenZurueck", rsFeld: "rsFeldZurueck", rsNachricht: "rsNachrichtWeg", rsTodo: "rsTodoWeg", rsPsaBestellung: "rsPsaBestellungWeg", rsPsaZahl: "rsPsaZahlWeg", rsTausch: "rsTauschZurueck", rsPeriode: "rsPeriodeWeg", rsFahrtWagen: "rsFahrtWagenZurueck", rsRueckNein: "rsRueckNeinZurueck" };
@@ -120,7 +127,9 @@ const werkstatt = async (id, _a, wer) => { const x = await fahrzeug(id, wer); if
 const wegnehmen = async (id, _a, wer) => { const x = await fahrzeug(id, wer); return x.grund || (!x.h ? FREI : { porte: "fahrzeugWegnehmen", wer: x.fahrer, args: { fahrzeugId: x.f.id, maId: x.h.maId, name: x.fahrer, zId: (x.h.z && x.h.z.id) || null, zVon: (x.h.z && x.h.z.von) || null, zBis: (x.h.z && x.h.z.bis) || null } }); };
 /** Freie Fahrzeuge : niemand fährt sie, sie laufen, TÜV und Versicherung gelten. */
 async function freie(q, heute, ausser) { const { halter, offenePannen } = await FUHR(), G = await FLOGIK(); return L(q.fahrzeuge).filter((f) => f.id !== ausser && !f.deletedAt && !["werkstatt", "stillgelegt"].includes(f.status) && !G.fahrzeugNutzungssperre(f) && !halter(G, q, f, heute) && !offenePannen(q, f.id).length); }
-const tausch = async (id, { eingabe }, wer) => { const x = await fahrzeug(id, wer); if (x.grund) return x.grund; if (!x.h) return FREI; if (x.h.z && x.h.z.bis) return `${kz(x.f)} ist nur bis ${anzeigeTag(txt(x.h.z.bis).slice(0, 10))} vergeben. Tausch es bitte im Fuhrpark, mit dem Zeitraum.`; const f = (await freie(x.q, berlinTag(wer.jetzt), x.f.id)).find((y) => y.id === txt(eingabe)); const alt = (await FLOGIK()).fahrzeugNutzungssperre(x.f, new Date(`${berlinTag(wer.jetzt)}T12:00:00`)); return f ? { porte: "rsTausch", wer: x.fahrer, fest: !!alt, hinweis: alt ? `${kz(x.f)} darf gerade nicht fahren. Darum lässt sich der Tausch nicht zurücknehmen.` : "", args: { alt: x.f.id, neu: f.id, maId: x.h.maId, name: x.fahrer } } : "Dieses Fahrzeug ist nicht mehr frei."; };
+const tausch = async (id, { eingabe }, wer) => { const x = await fahrzeug(id, wer); if (x.grund) return x.grund; if (!x.h) return FREI; if (x.h.z && x.h.z.bis) return `${kz(x.f)} ist nur bis ${anzeigeTag(txt(x.h.z.bis).slice(0, 10))} vergeben. Tausch es bitte im Fuhrpark, mit dem Zeitraum.`; const f = (await freie(x.q, berlinTag(wer.jetzt), x.f.id)).find((y) => y.id === txt(eingabe)); const alt = (await import("../../../modules/fahrgemeinschaft/logic.js")).fahrzeugEinsatzFehler(x.f, { sperre: (await FLOGIK()).fahrzeugNutzungssperre(x.f, new Date(`${berlinTag(wer.jetzt)}T12:00:00`)) }); if (!f) return "Dieses Fahrzeug ist nicht mehr frei.";
+  const M = await FF.fahrtenMit({ alt: x.f.id, neu: f.id, maId: x.h.maId, sperrt: !!alt }, HAUS, wer), darf = darfSchreiben("fahrgemeinschaft", wer.drole, wer.schreibRechte || schreibRechteAktuell() || undefined), offen = darf ? M.offen : [...M.offen, ...M.schritte.map((s) => s.dazu)];
+  return [{ porte: "rsTausch", wer: x.fahrer, ...(alt ? { zurueck: "rsTauschFrei", hinweis: `${kz(x.f)} darf gerade nicht fahren: „Rückgängig“ gibt nur ${kz(f)} wieder frei.` } : {}), args: { alt: x.f.id, neu: f.id, maId: x.h.maId, name: x.fahrer } }, ...(darf ? M.schritte : []), ...(offen.length ? [{ offen }] : [])]; };
 /** Eine Nachricht je Person, auch wenn mehrere Dinge sie betreffen. `wem(id)` → { grund } | { maId, name, was }. */
 async function schreiben({ dinge }, wer, wem, nachricht, text) {
   const je = new Map(), nicht = [], getan = [], schritte = [], namen = []; for (const id of L(dinge)) try { const x = await wem(id); if (x.grund) { nicht.push([id, x.grund]); continue; } for (const p of L(x.leute || [x])) { const e = je.get(p.maId) || { ...p, dinge: [], was: [] }; e.dinge.push(id); if (p.was) e.was.push(p.was); je.set(p.maId, e); } } catch (e) { nicht.push([id, wort(e)]); }

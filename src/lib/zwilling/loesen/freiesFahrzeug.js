@@ -124,3 +124,20 @@ export async function fahrtZurueck({ fgId, hand, alt, gut, probleme, ergebnis, v
   const R = await FG(), fg = L(await R.fahrgemeinschaftenRepository.liste()).find((x) => x.id === fgId); if (!fg || bild(fg) !== (ergebnis && ergebnis.bild)) throw new Error(ANDERS);
   if (gut) await R.fahrgemeinschaftenRepository.statusSetzen(fgId, "Problem", von, RUECK); await R.fahrgemeinschaftenRepository.aendern(fgId, alt, von); for (const id of probleme) await R.fgProblemRepository.wiederOeffnen(id, RUECK, von); return { ok: true };
 }
+/**
+ * Eine Person bekommt statt `alt` das Auto `neu` (ZWILLING-SMART-4, 25.12.2026) : die eingetragenen Fahrten ab heute, die noch mit `alt` stehen, gehen im selben Druck mit. Vorher blieben sie beim defekten Auto.
+ * Passt `neu` an einem Tag nicht (Plätze, TÜV, andere Fahrt), nimmt die Fahrt ein anderes freies ; gibt es keins, nennt `offen` sie.
+ * @param sperrt  `alt` darf nicht fahren : beim Zurücknehmen steht die Fahrt dann ohne Auto da, nie wieder mit dem gesperrten
+ */
+export async function fahrtenMit({ alt, neu, maId, sperrt }, HAUS, wer) {
+  const R = await FG(), heute = berlinTag(wer.jetzt), [l, hand, F, { sitzplaetze }, { fahrzeugNutzungssperre }] = await Promise.all([R.fahrgemeinschaftenRepository.liste(), R.fahrgemeinschaftRepository.liste(), fahrten(), import("../../../modules/fahrgemeinschaft/logic.js"), import("../../../modules/fuhrpark/logic.js")]);
+  const meine = [...L(l).filter((f) => f.fahrzeugId === alt && LEBT.includes(f.status)).map((f) => ["fg", f]), ...L(hand).filter((f) => f.fahrzeugId === alt && !f.deletedAt && !f.storniert).map((f) => ["fahrt", f])].filter(([, f]) => txt(f.datum).slice(0, 10) >= heute).sort((a, b) => txt(a[1].datum).localeCompare(txt(b[1].datum)));
+  const schritte = [], offen = [];
+  for (const [art, f] of meine) {
+    const x = await fahrt({ art, id: f.id }, HAUS, wer); if (x.grund) continue; const n = L(x.fg.mitfahrer).length, tag = txt(x.fg.datum).slice(0, 10), auto = (id) => L(x.q.fahrzeuge).find((y) => y.id === id), wagen = auto(neu);
+    const passt = wagen && sitzplaetze(wagen) >= n && !fahrzeugNutzungssperre(wagen, new Date(`${tag}T12:00:00`)) && !F.some((y) => y.fahrzeugId === neu && y.datum === tag && y.id !== f.id && y.fahrer !== maId), nimm = passt ? neu : ((await fahrtFrei(x)).find((v) => v.fahrzeugId !== neu) || {}).fahrzeugId;
+    if (!nimm) { offen.push(wo(x.fg)); continue; }
+    const s = schritt(x, { fahrzeugId: nimm, plaetze: sitzplaetze(auto(nimm)) }, `${wo(x.fg)}: ${kz(auto(nimm))}`); schritte.push({ ...s, dazu: wo(x.fg), ...(sperrt ? { args: { ...s.args, alt: { ...s.args.alt, fahrzeugId: null } } } : {}) });
+  }
+  return { schritte, offen };
+}
