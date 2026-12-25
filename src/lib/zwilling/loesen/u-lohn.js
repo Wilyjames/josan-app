@@ -30,22 +30,26 @@ const art = (d) => lohnDing(d).art, istStunden = (d) => art(d) === "stunden";
 const zahlVon = (n, dinge) => { const l = L(dinge), s = l.find((d) => /^(?:monat:|alle$|gesamt$)/u.test(lohnDing(d).schluessel)); if (!s) return n; const a = typeof s === "object" ? s.anzahl ?? (s.daten && s.daten.anzahl) : null; return Number.isInteger(a) && a > 0 ? a + (l.length - 1) : null; };
 const schichten = (ein, viele, alle) => (n, dinge) => { const z = zahlVon(n, dinge); return z == null ? alle : n1(z, ein, viele); };
 
+/** Der Grund, den die Zeile zeigt ; ohne Grund (ältere Seite) gilt die Lösung, und die Tür liest selbst. */
+export const sagt = (d, re) => { const g = txt(d && d.grund); return !g || re.test(g); };
+const bereit = (dinge) => { const m = /(\d+) Person(?:en)? (?:kann|können) jetzt freigegeben/u.exec(L(dinge).map((d) => txt(d && d.grund)).join(" ")); return m ? Number(m[1]) : null; };
+
 const LOHN = { ursache: "lohn", recht: ["lohn"], passt: (d) => !istStunden(d) }, STUNDEN = { ursache: "stunden", recht: ["lohn"], passt: istStunden };
 
 export const LOESUNGEN = Object.freeze([
   // --- der Lohn-Monat
-  { ...LOHN, id: "lohn-schritt", haupt: true, einzeln: true, porte: LOHN_LOESEN_TUER.SCHRITT, passt: (d) => ["monat", "schritt"].includes(art(d)),
+  { ...LOHN, id: "lohn-schritt", haupt: true, einzeln: true, porte: LOHN_LOESEN_TUER.SCHRITT, passt: (d) => art(d) === "monat" || ["stunden", "abwesenheit"].includes(lohnDing(d).schluessel),
     knopf: () => "Nächsten Schritt im Lohn erledigen", wirkung: () => "Nimmt den ersten offenen Schritt des Lohn-Monats: fehlende Zeiten und Bestätigungen werden bei den Personen angefordert, Offenes bei anderen Abteilungen wird dort eine Aufgabe. Entscheidet nur der Lohn, öffnet sich die Stelle.",
     args: (dinge) => ({ dinge: ids(dinge) }) },
-  { ...LOHN, id: "lohn-ist", haupt: false, einzeln: true, porte: LOHN_LOESEN_TUER.IST, passt: (d) => ["monat", "schritt", "person"].includes(art(d)),
+  { ...LOHN, id: "lohn-ist", haupt: false, einzeln: true, porte: LOHN_LOESEN_TUER.IST, passt: (d) => ["monat", "person"].includes(art(d)),
     knopf: () => "Fehlende Ist-Zeiten anfordern", wirkung: () => "Jede Person mit einer beendeten Schicht ohne Ist-Zeit bekommt eine Anfrage mit ihren eigenen Schichten. Antwort bis morgen, 18:00 Uhr.",
     args: (dinge) => ({ dinge: ids(dinge) }) },
-  { ...LOHN, id: "lohn-freigeben", haupt: false, einzeln: true, porte: LOHN_LOESEN_TUER.FREI, bestaetigen: "Die fertigen Löhne dieses Monats freigeben? Jede Person bekommt die Nachricht „Lohn freigegeben“.", passt: (d) => ["monat", "person"].includes(art(d)) || lohnDing(d).schluessel === "freigabe",
-    knopf: () => "Fertige Löhne freigeben", wirkung: () => "Gibt die Löhne frei, bei denen nichts mehr offen ist. Alle anderen bleiben, mit ihrem Grund.",
+  { ...LOHN, id: "lohn-freigeben", haupt: true, einzeln: true, porte: LOHN_LOESEN_TUER.FREI, bestaetigen: "Die fertigen Löhne dieses Monats freigeben? Jede Person bekommt die Nachricht „Lohn freigegeben“.", passt: (d) => ["monat", "person"].includes(art(d)) || (lohnDing(d).schluessel === "freigabe" && sagt(d, /jetzt freigegeben/u)),
+    knopf: (n, dinge) => { const z = bereit(dinge); return z ? n1(z, "1 fertigen Lohn freigeben", (x) => `${x} fertige Löhne freigeben`) : "Fertige Löhne freigeben"; }, kurz: "Freigeben", wirkung: () => "Gibt die Löhne frei, bei denen nichts mehr offen ist. Alle anderen bleiben, mit ihrem Grund.",
     args: (dinge) => ({ dinge: ids(dinge) }) },
-  { ...LOHN, id: "lohn-klaerung-fragen", haupt: false, einzeln: true, porte: LOHN_LOESEN_TUER.FRAGEN, passt: (d) => ["monat", "klaerung"].includes(art(d)) || lohnDing(d).schluessel === "pruefung", eingabe: { art: "text", wort: "Frage", frei: true },
+  { ...LOHN, id: "lohn-klaerung-fragen", haupt: false, einzeln: true, porte: LOHN_LOESEN_TUER.FRAGEN, passt: (d) => ["monat", "klaerung"].includes(art(d)) || (lohnDing(d).schluessel === "pruefung" && sagt(d, /Klärung/u)),
     knopf: (n, dinge) => (L(dinge).length === 1 && art(L(dinge)[0]) === "klaerung" ? "Einsatzleitung fragen" : "Offene Klärungen nachfragen"), wirkung: () => "Die Einsatzleitung bekommt die Frage zu jeder Klärung, die noch niemand gefragt hat. Ihre Antwort kommt in den Lohn zurück.",
-    args: (dinge, { eingabe = "" } = {}) => ({ dinge: ids(dinge), frage: txt(eingabe) }) },
+    args: (dinge) => ({ dinge: ids(dinge), frage: "" }) },
   { ...LOHN, id: "lohn-klaerung-geklaert", haupt: false, einzeln: true, nurEinzeln: true, porte: LOHN_LOESEN_TUER.GEKLAERT, passt: (d) => art(d) === "klaerung", eingabe: { art: "text", wort: "Entscheidung" },
     knopf: () => "Geklärt, für den Lohn freigeben", wirkung: () => "Schreibt deine Entscheidung zur Klärung. Sie hält den Monat danach nicht mehr auf.",
     args: (dinge, { eingabe = "" } = {}) => ({ dinge: ids(dinge).slice(0, 1), entscheidung: txt(eingabe) }) },

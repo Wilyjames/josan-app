@@ -66,4 +66,11 @@ export const QUELLEN = {
     const saetze = await stundensaetze(drole, B.sd);
     return { mk, vor, saetze, jetzt: monat(mk), davor: monat(vor), frueherFehlt: planWochenFehlen([]) };
   },
+  /** A5 24.12 · das Arbeitszeitkonto des Monats, die Zeilen des Monatsentscheids (Lohn-Monat) : Stunden, kein Betrag. Nur für ein Profil mit dem Lohn-Monat. */
+  async lohnAzk(ctx, f) {
+    const drole = ctx && ctx.drole; if (!ansichtenVon(drole).includes("lohnmonat") || !darfLohnGeld(drole)) return null;
+    const { mk } = lohnGeldMonate(f), { lohnKetteLesen } = await import("../../../lohn/kette1223/lesen.js"), D = await lohnKetteLesen({ monat: mk, profil: drole });
+    if (!D || D.darf === false || D.planFehlt || D.planFrueher || !Array.isArray(D.azk)) return null; const n = (v) => Math.round((+v || 0) * 100) / 100;
+    const st = D.azkStand; return { mk, zukunft: Array.isArray(D.anomalien) ? D.anomalien.filter((a) => a && a.typ === "zukunft_gezaehlt").map((a) => ({ name: String(a.name || ""), text: String(a.text || "") })) : null, stand: st ? { eingetragen: st.eingetragen, ohneGeschichte: st.ohneGeschichte, je: [...st.je].map(([maId, z]) => ({ maId, name: z.name, eingetragen: n(z.eingetragen), gerechnet: n(z.gerechnet) })) } : null, zeilen: D.azk.filter(Boolean).map((z) => ({ maId: String(z.maId || ""), name: String(z.name || ""), soll: n(z.soll), ist: n(z.ist), defizit: n(z.defizit), vor: n(z.saldoVor), nach: n(z.neu), aufbau: n(z.aufbau), abbau: n(z.abbau), ausgezahlt: n(z.ausgezahlt), einbehalten: n(z.einbehalten) })) };
+  },
 };

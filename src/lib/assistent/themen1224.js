@@ -69,10 +69,10 @@ export const THEMEN = [
   // Z0, dritte Prüfung (25.12.) : das Thema war da, der Satz fand es nicht
   ["wi-f13", "", "wem|kunde|kunden|auftraggeber @umsatz|geschaft|geld @meist|@wenigst +machen +mit !stunden !@rechnung"],
   ["plan-f21", "", "konflikt*|doppelbeleg*|uberschneid*|doppelschicht*|doppelt_eingeteilt|doppelt_verplant +plan +wochenplan +gibt !bett* !@haus !@auto !@beleg !@tank !fahrt*"],
-  ["plan-f21", "", "gleichzeitig|gleichen_zeit|selben_zeit zwei|zweimal|mehrere baustellen|orten|schichten|eingeteilt|eingeplant !@auto !@haus"],
+  ["plan-f21", "", "gleichzeitig|gleichen_zeit|selben_zeit zwei|zweimal|mehrere baustellen|orten|schichten|eingeteilt|eingeplant !@auto !@haus !genug !material* !gerat*"],
   ["plan-f6", "B", "engpass*|personalmangel|unterbesetz*|zu_wenig_leute|personalnot +wo +gerade +gibt !@auto !@haus !kette !material* !geld"],
-  ["unt-f2", "H", "bett|betten|zimmer|platz|schlafplatz* frei|freies|freie|ubrig +noch +ist !auto !personen !@auto !fahrt*"],
-  ["pro-f20", "J!", "@kosten projekt*|bisher|bis_jetzt|schon +was !@rechnung !@tank !@lohn !monat"],
+  ["unt-f2", "H", "bett|betten|zimmer|schlafplatz* frei|freies|freie|ubrig +noch +ist !auto !personen !@auto !fahrt*"],
+  ["pro-f20", "J!", "@kosten projekt*|bisher|bis_jetzt|schon +was !@haus !ubernacht* !@rechnung !@tank !@lohn !monat"],
   ["pro-f20", "J!", "auftragswert|auftragsvolumen|volumen|auftragssumme|vertragssumme +hoch +wert"],
   ["koo-f7", "", "unterschreiben|unterschrift kunde* langsten|lange|dauert", "lndauer"],
   ["wi-f15", "B", "@kosten baustelle|baustellen bisher|bis_jetzt|uns|insgesamt|schon +was !@tank !@miete !@haus !material* !@meist !@wenigst !unterschied !@auto !fahrt"],

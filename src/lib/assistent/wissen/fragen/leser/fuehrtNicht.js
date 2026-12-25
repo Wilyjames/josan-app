@@ -22,6 +22,8 @@ export const FUEHRT_NICHT = Object.freeze({
   brutto: ["Brutto ist Grundlohn, Zuschläge, bezahlte Abwesenheit und Aufstockung zusammen. Die Auszahlung ist das Brutto ohne die Lohnabzüge, zum Beispiel Vorschuss, Kraftstoff oder Schäden.", "Beides steht vor Steuern und Sozialabgaben. Die rechnet das Steuerbüro, nicht die App."],
   lohnpause: ["Der Lohn zählt die Stunden ohne Pause.", "Sind Ist-Zeiten eingetragen, zählt die Zeit von dort, ohne die eingetragene Pause. Sonst zählt die Schicht aus dem Wochenplan, ohne Pause. Die Pause jedes Tages steht im Stundennachweis."],
   satzgeaendert: ["Eine Liste der geänderten Stundensätze lese ich noch nicht vor.", "Jeder Stundensatz steht mit seinem Datum „gültig ab“ unter „Stundenlöhne“. Dort siehst du auch, was vorher galt. Wo ein Stundensatz fehlt, sage ich dir."],
+  satzfunktion: ["Was eine Funktion verdient, steht als Stundensatz je Funktion unter „Stundenlöhne“.", "Den Stundensatz einer Person sage ich dir, wenn du diesen Bildschirm hast. Frag mich: „Wie hoch ist der Stundensatz von …?“"],
+  ladung: ["Was ein Auto an Material mitnimmt, führt die App nicht.", "Wer mit welchem Auto fährt, sage ich dir. Welches Material auf einer Baustelle ist, steht in der Materialverfolgung."],
   baujahr: ["Baujahr und Erstzulassung führt die App nicht.", "Das älteste Fahrzeug kann ich deshalb nicht nennen. Die Kilometer kenne ich aus den Übergabe-Protokollen."],
   oel: ["Einen Termin für den Ölwechsel führt die App nicht.", "Termine in der Werkstatt stehen als Wartung mit Datum im Fuhrpark."],
   reifen: ["Den Zustand der Reifen führt die App nicht.", "Ein Reifenwechsel steht als Wartung mit Datum im Fuhrpark."],
@@ -98,7 +100,7 @@ export const FUEHRT_NICHT = Object.freeze({
   naehe: ["Wer in der Nähe einer Person wohnt, sage ich nicht.", "Private Adressen nenne ich nicht. Passende Mitfahrten schlägt die Seite Fahrgemeinschaft vor."],
 });
 const antwort = (x) => {
-  const k = (/^(?:⇢\S+\s+)?([a-z]+)/.exec(txt(x.f.text)) || [])[1], e = Object.hasOwn(FUEHRT_NICHT, k || "") ? FUEHRT_NICHT[k] : null;
+  const k = (/#([a-z]+)/.exec(txt(x.f.text)) || /^(?:⇢\S+\s+)?([a-z]+)/.exec(txt(x.f.text)) || [])[1], e = Object.hasOwn(FUEHRT_NICHT, k || "") ? FUEHRT_NICHT[k] : null;
   const pf = k === "pfaendung" ? pfaendungSatz(x) : null; if (pf) return pf;
   return e ? satz(e[0], [], { grenze: e[1] }) : satz("Manches führt die App nicht, zum Beispiel Bankverbindungen oder Pfändungen.", [], { grenze: "Frag nach einer Sache, dann sage ich dir, ob es sie gibt." });
 };

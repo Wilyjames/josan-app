@@ -24,7 +24,7 @@ describe("Wily: der Teamleiter spricht von der Baustelle", () => {
   it("une nouvelle à tous : quelle équipe, et la phrase reste juste", () => {
     const r = u("Sag allen Bescheid, dass wir morgen eine Stunde früher anfangen"); expect(chips(r)).toEqual(["Beispielhausen Bf", "Musterstadt Gbf"]); expect(fragen(r)[0]).toBe("Schick dem Team von Beispielhausen Bf am 25.12.2026 eine Nachricht: Wir fangen morgen eine Stunde früher an.");
     const a = u("Schick dem Team die Adresse"), s = u(fragen(a)[1]); expect(s.f.saetze.at(-1).text).toBe("Was soll ich schreiben?"); expect(u("Tor Nord, Übungsweg 7", { faden: [{ id: "b", text: "x", f: s.f }] }).satz).toBe("Schick dem Team von Musterstadt Gbf am 24.12.2026 eine Nachricht: Tor Nord, Übungsweg 7.");
-    expect(ausNebensatz("dass wir morgen später losfahren")).toBe("wir fahren morgen später los"); expect(u("Schreib allen, die noch nicht bestätigt haben")).toBeNull();
+    expect(ausNebensatz("dass wir morgen später losfahren")).toBe("wir fahren morgen später los"); expect(ausNebensatz("dass ihre Stunden fehlen")).toBe("deine Stunden fehlen"); expect(ausNebensatz("dass sein Lohn freigegeben ist")).toBe("dein Lohn ist freigegeben"); expect(u("Schreib allen, die noch nicht bestätigt haben")).toBeNull();
   });
   it("quand et où on commence", () => {
     for (const q of ["Wann fangen wir morgen an?", "Wo müssen wir morgen hin?", "Wann geht es morgen los?"]) expect(texte(u(q)), q).toEqual(["Morgen beginnt die Arbeit je nach Baustelle.", "Musterstadt Gbf: 06:00 Uhr, 1 Person.", "Beispielhausen Bf: 07:00 Uhr, 2 Personen."]);

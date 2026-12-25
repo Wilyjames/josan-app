@@ -1,6 +1,7 @@
 // JOSAN · EIN AUFTRAG, DEN WILY NOCH NICHT KANN (Z0, 24.12.2026 ; Prüfung mit 960 neuen Sätzen, WILY-EXAMEN-1224.md).
 // Gemessen : 115 Aufträge bekamen eine Auskunft (« Setz Projekt X auf abgeschlossen » → « Projekt X läuft bis … »), ohne dass jemand sagte, dass nichts geschehen ist.
 // Hier : der Satz ist ein Auftrag, keine Karte hat ihn genommen → Wily sagt zuerst, dass nichts geändert ist, und zeigt darunter, was er gefunden hat. PUR, liest nur Wörter.
+import { DATEI } from "./listeDatei1224.js";
 const flach = (t) => String(t == null ? "" : t).toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").replace(/\s+/g, " ").trim();
 const VOR = /^(?:(?:hey|hallo|hi|ok|okay|also|so|ach|ja|und|dann|komm|bitte|mal|ma|wily|willy|josan)[,!]?\s+)+/;
 const FRAGT = /\?\s*$|^(?:wer|wen|wem|wessen|was|welche[rsnm]?|wie|wieviele?|wo|wohin|woher|wann|warum|wieso|weshalb|gibt|gab|ist|is|sind|sin|war|waren|hat|haben|ham|habe|hab ich|hatte|hatten|kann|koennen|koennte|darf|duerfen|muss|muessen|soll|sollen|sollte|braucht|brauchen|fehlt|fehlen|laeuft|laufen|passt|reicht|kommt|kommen|bei|mit wem|mit was|von wem|in welche[mrns]?|auf welche[mrns]?|zu welche[mrns]?|bis wann|seit wann|ab wann|ob)(?![\p{L}])/u;
@@ -9,7 +10,7 @@ const LIEST = /^(?:zeige?|sage? mir|sag ma|nenne?|gib mir|gibs? mir|vergleiche?|
 const TUT = /^(?:storno|stornier\w*|loesche?|streiche?|setze?|stelle?|trage?|lege?|schreibe?|schicke?|sende?|genehmige?|lehne?|verschiebe?|schiebe?|tausche?|ordne|buche?|verlaenger\w*|verkuerz\w*|kuendige?|sperre?|entsperre?|weise?|reiche?|haenge?|hole?|nimm|packe?|mach|mache|macht|melde?|reklamier\w*|aendere?|notiere?|erinnere?|verteile?|teile?|plane|plan (?:den|die|das|dem|mir|ma|mal|fuer|eine?|ne)|bestelle?|gib|gebt|warne?|frage?|sag|sage|erfasse?|korrigier\w*|archivier\w*|aktivier\w*|deaktivier\w*|ziehe?|ersetze?|kopier\w*|starte?|beende?|schliesse?|vergib|uebertrage?|uebergib|besorge?|reservier\w*|informier\w*|benachrichtige?|tu|tue|bringe?|exportier\w*|drucke?|hake?|markier\w*|bereite?|erstelle?|uebernimm|fordere?|klebe?|fuelle?|uebersetze?|bestaetige?|leite?|gutschrift|kleb|rechnung fuer|aufgabe fuer|massnahme an|termin)(?![\p{L}])/u;
 /** Der Auftrag steht hinten : « …, trag das ein », « … und setz den gleich rein », « … mach richtig ». */
 const HINTEN = /(?:,|\bund\b|\s-)\s*(?:bitte |dann |ma |mal )*(?:(?:trage?|aendere?|melde?|buche?|schreibe?|setze?|lege?|ziehe?|nimm|packe?|haenge?|streiche?|sperre?|loesche?|mache?|schicke?|stelle?|erinnere?|hole?|gib|korrigiere?|bestelle?|sage?|haken?|notiere?) (?:das|dat|den|die|dem|es|ihn|sie|ihm|mir|mich|uns|dem|allen|bescheid|richtig|allen?)|trags|machs|aenders|meldes|buchs)(?![\p{L}])/u;
-const INF = "(?:ein|aus|nach|um|zu)?tragen|anlegen|ablegen|ablehnen|genehmigen|freigeben|stornieren|loeschen|aendern|anpassen|verschieben|verlaengern|kuendigen|sperren|umbuchen|zurueckziehen|zurueckweisen|melden|bestellen|aufnehmen|abhaken|streichen|rausnehmen|reinnehmen|austauschen|nachbestellen|weiterleiten|wegschmeissen|zuordnen";
+const INF = "korrigieren|berichtigen|(?:ein|aus|nach|um|zu)?tragen|anlegen|ablegen|ablehnen|genehmigen|freigeben|stornieren|loeschen|aendern|anpassen|verschieben|verlaengern|kuendigen|sperren|umbuchen|zurueckziehen|zurueckweisen|melden|bestellen|aufnehmen|abhaken|streichen|rausnehmen|reinnehmen|austauschen|nachbestellen|weiterleiten|wegschmeissen|zuordnen";
 /** « pension probe kündigen zum 31.1. », « urlaub piet ablehnen » : die Grundform als Auftrag, ohne « müssen, sollen, wer ». */
 const GRUND = new RegExp(`(?:^|[\\s,])(?:${INF})(?![\\p{L}])`, "u"), MODAL = /(?:^|\s)(?:kommt|kommen|geht|gehen|ging|faellt|muss|musst|muessen|muesst|soll|sollen|kann|kannst|koennen|koennt|will|wollen|darf|duerfen|wer|was|wie|wann|wo|ob|warum|wieviel)(?![\p{L}])/u;
 const NEU = /^(?:gutschrift|neue[rsnm]? (?:kunde|kundin|mitarbeiter|mitarbeiterin|mann|wagen|auto|fahrzeug|artikel|mailadresse|adresse|nummer|telefonnummer|projekt|unterkunft))(?![\p{L}]).*[:,\d]/u;
@@ -28,8 +29,6 @@ export function istAenderungsauftrag(satz) {
 }
 
 export const NICHTS_GETAN = "Das habe ich nicht gemacht: Diesen Auftrag kann ich noch nicht ausführen. Es ist nichts geändert.";
-const DATEI = /(?:^|[^\p{L}])(?:excel|pdf|csv|xlsx|ausdrucken|drucke?|exportier\p{L}*)(?!\p{L})/iu;
-const KEINE_DATEI = "Eine Datei kann ich hier noch nicht machen. Das steht in der App:";
 const text = (z) => String((z && z.text) || z || "").trim();
 
 /** Das Ergebnis der Auskunft, ehrlich gemacht. Was lädt, nachfragt oder am Recht scheitert, bleibt wie es ist. */
@@ -39,8 +38,7 @@ export function auftragEhrlich(satz, e, kontext) {
   const a = e.antwort;
   if (a) {
     if (e.laedt || a.rueckfrage || a.recht || a.auftragOffen || /(?:führt|kennt) die App (?:noch )?nicht|gehört nicht zu deinem Bereich/.test(text(a.kopf))) return e;
-    const datei = DATEI.test(satz), alt = text(a.kopf), zeilen = Array.isArray(a.zeilen) ? a.zeilen : [];
-    if (datei && alt) return { ...e, antwort: { ...a, kopf: KEINE_DATEI, zeilen: [{ text: alt }, ...zeilen], auftragOffen: true } };
+    const alt = text(a.kopf); if (alt && DATEI.test(satz)) return { ...e, alsDatei: true };   // A5 24.12 : die Antwort bleibt, wie sie ist, und trägt den Knopf « Als PDF speichern » (modules/assistent/antwortDatei1224.js)
     const { jetzt: _weg, nachfrage: _auch, ...rest } = a;
     return { ...e, antwort: { ...rest, ...(alt ? {} : { art: "wissen", domain: "auftrag_offen", titel: "Auftrag" }), gemessen: true, kopf: NICHTS_GETAN, zeilen: alt && a.gemessen !== false ? [{ text: `Dazu steht in der App: ${alt}`, ...(a.ziel ? { ziel: a.ziel } : {}) }] : [], grenze: "", auftragOffen: true } };
   }
