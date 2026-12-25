@@ -6,7 +6,7 @@
 //  wer = { drole, name, schreibRechte } ; der Plan und seine Türen kommen aus haus.js (Bänke : wer.haus).
 // ============================================================
 import { darfSchreiben } from "../../roles.js"; import { berlinTag, berlinTagPlus, anzeigeTag, isoDay, dayDate } from "../../dates.js"; import { niemandVorOrt, weekEinsaetze } from "../../woche.js"; import { funktionsCode } from "../../funktionen.js";
-import { PLAN_LOESEN, planDing, zusageWissenSetzen } from "./u-plan.js"; import { hausJetzt } from "./haus.js";
+import { PLAN_LOESEN, planDing, zusageDing, zusageWissenSetzen } from "./u-plan.js"; import { hausJetzt } from "./haus.js";
 
 const L = (l) => (Array.isArray(l) ? l.filter(Boolean) : []), txt = (v) => String(v == null ? "" : v).trim(), klein = (v) => txt(v).toLowerCase(), viele = (n, ein, mehr) => `${n} ${n === 1 ? ein : mehr}`;
 const wort = (e) => txt((e && e.message) || e) || "Unbekannter Fehler", uhrVon = (d) => new Date(d).toLocaleTimeString("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit" });
@@ -66,12 +66,12 @@ const planZurueck = (ergebnisse, dinge) => (ergebnisse.length ? { porte: PLAN_LO
 async function ohneZusage({ dinge, namen = {}, nur = null }, wer, H, { vergangen = false } = {}) {
   const weeks = wochenVon(wer), jetzt = H.jetzt(), heute = berlinTag(jetzt), nicht = [], je = new Map(), soll = new Map(); if (!weeks) return null;
   const dazu = (wi, x) => soll.set(wi, [...(soll.get(wi) || []), x]);
-  for (const id of L(dinge)) { const t = planDing(id); if (t && t.maId) { weeks.forEach((w, wi) => { if (w && w.monday && isoDay(dayDate(w.monday, 6)) >= heute) dazu(wi, { id, maId: t.maId }); }); continue; } const x = schichtVon(id, weeks, heute, namen[id]); if (x.grund) nicht.push([id, x.grund]); else dazu(x.wi, { id, bi: x.bi, d: x.d }); }
+  for (const id of L(dinge)) { const t = zusageDing(id); if (t && (t.maId || t.ort || t.alle)) { weeks.forEach((w, wi) => { if (w && w.monday && isoDay(dayDate(w.monday, 6)) >= heute) dazu(wi, { ...t, id }); }); continue; } const x = schichtVon(id, weeks, heute, namen[id]); if (x.grund) nicht.push([id, x.grund]); else dazu(x.wi, { id, bi: x.bi, d: x.d }); }
   const [{ unbestaetigteZeilen }, { schichtEnde }] = await Promise.all([import("../../../modules/bestaetigung/rueck.js"), import("../../../modules/bestaetigung/logic.js")]), vorbei = new Set(), ungesendet = new Set();
   for (const [wi, l] of soll) {
     const week = weeks[wi], [s, weg, frei] = await Promise.all([H.status(week), H.abwesend(week), H.gesendet(week)]); if (!s || !s.map || !frei) return null;
     for (const z of unbestaetigteZeilen(week, s.map, { erinnerungen: s.erinnerungen || {}, nichtAntreten: weg })) for (const e of [...z.offen, ...z.pendeln, ...z.geaendert]) for (const x of l) {
-      if (x.maId ? txt(e.maId) !== x.maId : e.block !== x.bi || e.tag !== x.d) continue; if (nur && (nur.maId && txt(e.maId) ? txt(e.maId) !== nur.maId : klein(e.name) !== klein(nur.name))) continue; const ende = schichtEnde(e, week.monday);
+      if (x.alle ? false : x.ort ? klein(e.baustelle) !== klein(x.ort) : x.maId ? txt(e.maId) !== x.maId : e.block !== x.bi || e.tag !== x.d) continue; if (nur && (nur.maId && txt(e.maId) ? txt(e.maId) !== nur.maId : klein(e.name) !== klein(nur.name))) continue; const ende = schichtEnde(e, week.monday);
       if (!vergangen && ende && ende <= jetzt) { vorbei.add(x.id); continue; } if (!vergangen && !frei(e)) { ungesendet.add(x.id); continue; }
       je.set(x.id, [...(je.get(x.id) || []), { week, wi, e, letzte: L(z.erinnerungen).at(-1) || null }]);
     }
@@ -105,7 +105,7 @@ async function bestaetigen(a, wer, H) {
 async function bestaetigtZurueck({ posten, dinge }, wer, H) {
   if (!darf("bestaetigung", wer)) return nichts(dinge, KEIN_RECHT); const weeks = wochenVon(wer) || [], nicht = []; let n = 0;
   for (const p of L(posten)) { const week = weeks.find((w) => w && w.tag === p.weekTag); try { if (week && (await H.zusageZurueck({ week, id: p.id, wer, name: p.name }))) n += 1; else nicht.push([p.ding, `${p.name}: Es gibt inzwischen eine neuere Antwort.`]); } catch (e) { nicht.push([p.ding, wort(e)]); } }
-  await H.neuLesen([...new Set(L(posten).map((p) => p.weekTag))]).catch(() => {}); return { getan: L(dinge).filter((id) => !nicht.some(([x]) => x === id)), nicht, text: n ? `${viele(n, "Zusage", "Zusagen")} zurückgenommen, ${uhrVon(H.jetzt())}.` : (nicht[0] || [])[1] || UNGELESEN, zurueck: null };
+  await H.neuLesen([...new Set(L(posten).map((p) => p.weekTag))]).catch(() => {}); return { getan: L(dinge).filter((id) => !nicht.some(([x]) => x === id)), nicht, text: n ? `${viele(n, "Zusage", "Zusagen")} zurückgenommen, ${uhrVon(H.jetzt())}` : (nicht[0] || [])[1] || UNGELESEN, zurueck: null };
 }
 const wahl = (o) => JSON.stringify(o), gewaehlt = (s) => { try { const o = JSON.parse(s); return o && typeof o === "object" ? o : null; } catch { return null; } };
 const karte = (wer, H) => ({ welt: hausVon(wer).welt, kontext: { drole: wer.drole, person: { name: wer.name }, schreibRechte: wer.schreibRechte || null }, jetzt: H.jetzt(), lesen: { ersatz: H.ersatz } });

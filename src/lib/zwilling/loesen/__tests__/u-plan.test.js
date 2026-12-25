@@ -51,6 +51,11 @@ it("Zusage : kein Knopf, der danach nichts tut ; niemand frei steht da ; der Pla
   frei = () => false; await wissen([S1]); const k = knoepfeFuer("zusage", [{ id: S1 }], wer).knoepfe; expect(k[0]).toMatchObject({ id: "zusage-plan-senden", haupt: true, knopf: "Plan senden" }); expect(k.map((x) => x.id)).not.toContain("zusage-erinnern"); expect((await tu(T.SENDEN, nurPlan([S1]))).getan).toEqual([S1]);
   frei = () => true; jetzt = new Date("2026-12-29T18:00:00Z"); await wissen([S1]); expect(id()[0]).toBe("zusage-bestaetigen"); expect(id()).not.toContain("zusage-ersatz");
 });
+it("Zusage : die Zeile der Bestätigungen, die ganze Baustelle, alles zusammen", async () => {
+  ist = { "Gesa Muster|1": "offen", "Joris Fernbach|2": "offen", "Bruno Probst-Probe|1": "offen" }; const id = (x) => knoepfeFuer("zusage", [{ id: x }], wer).knoepfe.map((k) => k.id), G = "stoerungen:kompass:schicht_unbestaetigt:gesamt";
+  expect((await tu(T.ERINNERN, nurPlan(["bestaetigung:m7"]))).namen).toEqual(["Gesa Muster"]); expect((await tu(T.BESTAETIGEN, nurPlan(["baustelle:Testdorf BÜ"]))).text).toBe("6 Zusagen eingetragen, 09:10."); expect(eingetragen.every((x) => /^(?:Gesa|Joris)/u.test(x[1]))).toBe(true); expect((await tu(T.ERINNERN, nurPlan([G]))).namen).toHaveLength(3);
+  expect(id("baustelle:Testdorf BÜ")).toEqual(["zusage-erinnern", "zusage-bestaetigen", "aufgabe-zusage"]); expect(id(G)).toEqual(["zusage-erinnern", "aufgabe-zusage"]); expect(id("fahrgemeinschaft:f5")).toEqual(["aufgabe-zusage"]); expect(knoepfeFuer("plan", [{ id: G }], wer).knoepfe.map((k) => k.id)).toEqual(["aufgabe-plan"]);
+});
 it("Plan : genau die Personen dieser Schichten, einmal je Woche ; schon gesendet wird gesagt", async () => {
   const r = await tu(T.SENDEN, nurPlan([S1, S2, "schicht:0-0"])); expect(gesendet.length).toBe(1); expect(gesendet[0]).toMatchObject({ weekTag: "KW53", wi: 1, stempel: "s", namen: ["Joris Fernbach", "Gesa Muster"] }); expect(gesendet[0].nur.viele.map((p) => p.maId)).toEqual(["joris-fernbach", "m7"]);
   expect(r).toMatchObject({ getan: [S1, S2], nicht: [["schicht:0-0", "Diese Schicht ist vorbei."]], text: "Plan an 2 Personen gesendet, 09:10." }); plaene = { stempel: "s", abwesend: [], lage: { zuSenden: [] } }; expect((await tu(T.SENDEN, nurPlan([S1]))).text).toBe("Alle haben ihren Plan schon.");
