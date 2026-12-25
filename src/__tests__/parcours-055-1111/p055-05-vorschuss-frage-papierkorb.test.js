@@ -17,8 +17,10 @@ import { quelle, ausschnitt, auswerten, ohneJsx } from "./_quelle.js";
 import { clean, euro } from "../../lib/format.js";
 
 const SRC = quelle("modules/antraege/components/SonstigeAntraegeBereich.jsx");
-const code = await ohneJsx(ausschnitt(SRC, "async (status) => {\n    if (a.dateiId && !dateiGeprueft)",
-  'catch (e) { toast && toast(tt(e.message), "err"); }\n  }'));
+const geste = ausschnitt(SRC, "async (status) => {\n    if (a.dateiId && !dateiGeprueft)",
+  'catch (e) { toast && toast(tt(e.message), "err"); }\n  }');
+// 25.12 : la suite de l'avance vit dans vorschussFolge (même fichier) : la vraie fonction est jouée avec le geste, pas une doublure.
+const code = await ohneJsx(`(() => { ${ausschnitt(SRC, "function vorschussFolge(", "\n}")}\n return ${geste}; })()`);
 
 function spielen(status, notiz = "") {
   const fragen = []; const gerufen = [];

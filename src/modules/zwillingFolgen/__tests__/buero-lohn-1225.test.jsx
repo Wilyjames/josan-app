@@ -85,6 +85,11 @@ describe("Lohn", () => {
     expect(LO.bueroKonditionSicht({ name: "Ben Muster", monat: "2026-12", vorher: {}, nachher: { modus: "stunden", stundenMonat: "100" } }).satz).toBe("Ben Muster soll ab Dezember 2026 100 Stunden im Monat arbeiten. Der Lohn bleibt gleich.");
     expect(LO.bueroKonditionSicht({ name: "Ben Muster", monat: "2026-12", vorher: {}, nachher: { modus: "stunden", stundenMonat: "" } })).toBe(null);
   });
+  it("rouvrir un mois : ce que le nouveau calcul change, et où va l'argent déjà payé", () => {
+    const a = { damals: 900, jetzt: 900, auszahlungDamals: 800, auszahlungJetzt: 850, auszahlungDifferenz: 50 }, s = LO.oeffnenSicht({ monat: "2026-12", abw: a, ausgezahlt: "ja" });
+    expect(s.zahl).toBe("50,00 €"); expect(s.was).toContain("mehr Auszahlung als beim Abschluss: heute gerechnet 850,00 € statt 800,00 €"); expect(s.was).toContain("kommt mit dem Lohn für Januar 2027"); keineStriche(s);
+    expect(LO.oeffnenSicht({ monat: "2026-11", abw: { ...a, auszahlungJetzt: 800, auszahlungDifferenz: 0 } }).satz).toContain("nichts geändert"); expect(LO.oeffnenSicht({ monat: "2026-11", abw: null })).toBe(null);
+  });
   it("fermer le mois : qui n'est pas libéré est nommé ; tout libéré : dit", () => {
     const s = LO.abschlussSicht({ ohne: [{ name: "Ben Muster", maId: "M1" }], alle: 9, monat: "2026-12" }); expect(s.was).toContain("noch nicht frei: Ben Muster"); expect(s.loesen.dinge).toHaveLength(1); expect(LO.abschlussSicht({ ohne: [], alle: 9, monat: "2026-12" }).satz).toContain("Alle 9 Löhne");
   });

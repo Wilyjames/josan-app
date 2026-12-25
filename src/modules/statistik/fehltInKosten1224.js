@@ -50,9 +50,11 @@ export function fehltInKosten({ st = {}, geld = null, fuelwk = null, weeks = nul
   // Kraftstoff : payé, ou estimé semaine par semaine ; une semaine à venir ne manque pas encore
   if (ungelesen.kraftstoff || schaetzungFehlt) dazu("kraftstoff", "Kraftstoff", "nicht gelesen", "fuel");
   else if (geld && Array.isArray(geld.all)) {
-    const echt = st.echterKraftstoff || new Set(), karte = echteKraftstoffMonate(st.alleKosten || [], echt), wochen = new Set();
-    for (const e of geld.valid || geld.all) { const w = (weeks || [])[e && e.wi]; if (w && e.auto && e.wirk && e.wirk.fuel && !(fuelwk || {})[w.tag] && !istBezahlt(karte, echt, clean(e.baustelle), isoDay(e.date)) && e.date && isoDay(e.date) <= heute && drin(isoDay(e.date))) wochen.add(w.tag); }
+    const echt = st.echterKraftstoff || new Set(), karte = echteKraftstoffMonate(st.alleKosten || [], echt), wochen = new Set(), ohneRoute = new Set();
+    for (const e of geld.valid || geld.all) { const w = (weeks || [])[e && e.wi]; if (w && e.auto && e.wirk && e.wirk.fuel && (!(fuelwk || {})[w.tag] || fuelwk[w.tag].fails > 0) && !istBezahlt(karte, echt, clean(e.baustelle), isoDay(e.date)) && e.date && isoDay(e.date) <= heute && drin(isoDay(e.date))) ((fuelwk || {})[w.tag] ? ohneRoute : wochen).add(w.tag); }
     if (wochen.size) dazu("kraftstoff", "Kraftstoff", wochen.size === 1 ? "{n} Woche nicht berechnet" : "{n} Wochen nicht berechnet", "fuel", { zahl: wochen.size, wochen: [...wochen] });
+    // 25.12.2026 : eine berechnete Woche kann Fahrten ohne Route haben (`fails`, lib/geld.js#calcFuelWeek) ; sie zählen mit 0 € und fehlten hier
+    if (ohneRoute.size) dazu("strecken", "Strecken", ohneRoute.size === 1 ? "{n} Woche mit Fahrten ohne Route" : "{n} Wochen mit Fahrten ohne Route", "fuel", { zahl: ohneRoute.size, wochen: [...ohneRoute] });
   }
   for (const [key, wort, passt, spalte, view] of QUELLEN) {
     if (ungelesen[spalte]) { if (!aus.some((x) => x.wort === wort)) dazu(key, wort, "nicht gelesen", view); continue; }

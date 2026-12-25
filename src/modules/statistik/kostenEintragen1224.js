@@ -38,8 +38,8 @@ const FELDER = Object.freeze({
 export const felderVon = (e) => (e.art === "unterkunft" ? [...(e.ohneBeginn ? [TAG("Miete ab")] : []), BETRAG("Miete im Monat")] : FELDER[e.art] || []);
 /** Module, in denen eine neue Zeile möglich ist ; ihr Wort auf dem Schirm. */
 export const NEU_WORT = Object.freeze({ fuhrpark: "Neue Fahrzeugrechnung", unterkunft: "Neue Unterkunft", schulungen: "Neue Schulung", psa: "Neue PSA-Bestellung" });
-/** Eine gelieferte Bestellung nimmt ihre Tür nicht mehr an : sie bleibt ein Weg zum Schirm, kein totes Feld. */
-export const hatFeld = (e) => felderVon(e).length > 0 && !e.geliefert && !e.nurSchirm;
+/** Nur was hier wirklich gespeichert werden kann ; eine gelieferte PSA-Bestellung ohne Betrag seit dem 25.12. auch (psaBetragNachtragen). */
+export const hatFeld = (e) => felderVon(e).length > 0 && !e.nurSchirm;
 
 /** Was vor der Tür gesagt wird : "" = kann gespeichert werden ; { k, text } = dieses Feld ; null = alles leer, nichts zu tun. */
 export function zeilePruefen(e, w = {}) {
@@ -75,7 +75,7 @@ export async function zeileSpeichern(e, w, { drole = null, schreibRechte = null,
     case "versicherung": { const R = await fuR(); return lagerFeld("state:fuhrpark", "versicherungen", e.id, "beitrag", (a, b) => R.versicherungSpeichern({ ...a, beitrag: b, ...re }))(betrag); }
     case "panne": { const R = await fuR(); return lagerFeld("state:fuhrpark", "ereignisse", e.id, "kosten", (a, b) => R.ereignisSpeichern({ ...a, kosten: b, ...re }))(betrag); }
     case "schulung": { const R = await veR(); return lagerFeld("state:verwaltung", "schulungen", e.id, "kosten", (a, b) => R.schulungSpeichern({ ...a, kosten: b }))(betrag); }
-    case "psa": { const R = await veR(); return lagerFeld("state:verwaltung", "psaBestellungen", e.id, "betrag", (a, b) => R.psaBestellungSpeichern({ ...a, betrag: b }))(betrag); }
+    case "psa": { const R = await veR(); return lagerFeld("state:verwaltung", "psaBestellungen", e.id, "betrag", (a, b) => R.psaBestellungSpeichern({ ...a, betrag: b, ...(a.status === "geliefert" ? { betragNachtrag: true } : {}) }))(betrag); }
     case "fahrzeug": case "neu:fuhrpark": {
       const R = await fuR(), k = await R.kfzKostenSpeichern({ art: w.wofuer, fahrzeugId: e.art === "fahrzeug" ? e.id : w.fahrzeugId, betrag, datum: w.datum, clientRequestId: ruf, ...re });
       return async () => { if (Number((await frisch("state:fuhrpark", "kfzKosten", k.id)).betrag) !== betrag) throw new Error(ANDERS); await R.kfzKostenLoeschen({ id: k.id, grund: GRUND, ...re }); };
