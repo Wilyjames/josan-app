@@ -22855,7 +22855,7 @@
        "art": "verlauf",
        "typ": "logEreignis Domäne projektierung bei jedem Speichern",
        "an": [],
-       "beleg": "src/modules/projektierung/repository.js:152"
+       "beleg": "src/modules/projektierung/repository.js:153"
       },
       {
        "art": "cloche",
@@ -23107,7 +23107,7 @@
        "art": "verlauf",
        "typ": "Löschung mit Grund im Verlauf projektierung",
        "an": [],
-       "beleg": "src/modules/projektierung/repository.js:152"
+       "beleg": "src/modules/projektierung/repository.js:153"
       },
       {
        "art": "toast",
@@ -23144,7 +23144,7 @@
        "art": "verlauf",
        "typ": "Änderung des Regelwerks mit Grund",
        "an": [],
-       "beleg": "src/modules/projektierung/repository.js:152"
+       "beleg": "src/modules/projektierung/repository.js:153"
       },
       {
        "art": "cloche",
@@ -46456,7 +46456,7 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.entwurfVorbereiten",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:520",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:545",
      "schirm": "src/legacy/App.jsx:5969",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
@@ -54107,7 +54107,7 @@
   {
    "gesteId": "zwillingRegler.verteilungNeuLesen",
    "titel": "Verteilung auf allen Arbeitsplätzen neu lesen",
-   "geste": "src/modules/zwillingRegler/laden.js:60",
+   "geste": "src/modules/zwillingRegler/laden.js:69",
    "ablauf": "d5_zwilling_regler_katalog_verteilung_sofort",
    "quelle": "D5"
   },

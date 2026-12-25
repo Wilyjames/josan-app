@@ -899,11 +899,11 @@
     "master",
     "chefin"
    ],
-   "droit": "src/lib/roles.js:922 (DISPO_PLAN_SCHREIBT : master, chefin, einsatzleiter = standard de SCHREIB_BEREICHE.plan src/lib/roles.js:1096) ; porte src/modules/projektierung/repository.js:488 (torWache(\"plan\"))",
+   "droit": "src/lib/roles.js:922 (DISPO_PLAN_SCHREIBT : master, chefin, einsatzleiter = standard de SCHREIB_BEREICHE.plan src/lib/roles.js:1096) ; porte src/modules/projektierung/repository.js:497 (torWache(\"plan\"))",
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/projektierung/repository.js:152",
+     "ou": "src/modules/projektierung/repository.js:153",
      "quoi": "logEreignis Domäne projektierung bei jedem Speichern",
      "devrait": false
     },
@@ -921,7 +921,7 @@
     "erkannt": "src/modules/projektierung/components/ProjektierungBereich.jsx:448 (dateiLesen : lecture du PDF choisi, reprise de l'ancienne lecture du même numéro)",
     "brancher": ""
    },
-   "signal_aus": "Verlauf projektierung (src/modules/projektierung/repository.js:152) ; statut dossier.zustand dans le KV ; Erinnerung au gardien (src/modules/projektierung/components/SchichtProjektierung.jsx:245) au prochain rendu",
+   "signal_aus": "Verlauf projektierung (src/modules/projektierung/repository.js:153) ; statut dossier.zustand dans le KV ; Erinnerung au gardien (src/modules/projektierung/components/SchichtProjektierung.jsx:245) au prochain rendu",
    "auto": {
     "klasse": "automatisierbar",
     "regel": {
@@ -985,11 +985,11 @@
     "master",
     "chefin"
    ],
-   "droit": "src/lib/roles.js:922 (DISPO_PLAN_SCHREIBT : master, chefin, einsatzleiter = standard de SCHREIB_BEREICHE.plan src/lib/roles.js:1096) ; porte src/modules/projektierung/repository.js:488 (torWache(\"plan\"))",
+   "droit": "src/lib/roles.js:922 (DISPO_PLAN_SCHREIBT : master, chefin, einsatzleiter = standard de SCHREIB_BEREICHE.plan src/lib/roles.js:1096) ; porte src/modules/projektierung/repository.js:497 (torWache(\"plan\"))",
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/projektierung/repository.js:152",
+     "ou": "src/modules/projektierung/repository.js:153",
      "quoi": "Löschung mit Grund im Verlauf projektierung",
      "devrait": false
     },
@@ -1007,7 +1007,7 @@
     "erkannt": null,
     "brancher": "Frist : Dossier dont la validité du plan est passée et qui a une lecture plus récente (vorgaenger) → proposition de suppression"
    },
-   "signal_aus": "Verlauf projektierung (src/modules/projektierung/repository.js:152)",
+   "signal_aus": "Verlauf projektierung (src/modules/projektierung/repository.js:153)",
    "auto": {
     "klasse": "automatisierbar",
     "regel": {
@@ -1073,11 +1073,11 @@
     "master",
     "chefin"
    ],
-   "droit": "src/lib/roles.js:922 (DISPO_PLAN_SCHREIBT : master, chefin, einsatzleiter = standard de SCHREIB_BEREICHE.plan src/lib/roles.js:1096) ; porte src/modules/projektierung/repository.js:488 (torWache(\"plan\")) ; à l'écran darfAendern = Boolean(akteur) seulement (src/modules/projektierung/components/ProjektierungBereich.jsx:809)",
+   "droit": "src/lib/roles.js:922 (DISPO_PLAN_SCHREIBT : master, chefin, einsatzleiter = standard de SCHREIB_BEREICHE.plan src/lib/roles.js:1096) ; porte src/modules/projektierung/repository.js:497 (torWache(\"plan\")) ; à l'écran darfAendern = Boolean(akteur) seulement (src/modules/projektierung/components/ProjektierungBereich.jsx:809)",
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/projektierung/repository.js:152",
+     "ou": "src/modules/projektierung/repository.js:153",
      "quoi": "Änderung des Regelwerks mit Grund",
      "devrait": false
     },
@@ -1095,7 +1095,7 @@
     "erkannt": null,
     "brancher": "aucun événement amont : c'est une décision de réglage"
    },
-   "signal_aus": "Verlauf projektierung (src/modules/projektierung/repository.js:152) ; version de Regelwerk",
+   "signal_aus": "Verlauf projektierung (src/modules/projektierung/repository.js:153) ; version de Regelwerk",
    "auto": {
     "klasse": "automatisierbar",
     "regel": {
@@ -1421,7 +1421,7 @@
     "master",
     "chefin"
    ],
-   "droit": "projektierungDarf(drole) src/modules/projektierung/components/SchichtProjektierung.jsx:263 (darfSchreiben plan, src/lib/roles.js:922 (DISPO_PLAN_SCHREIBT : master, chefin, einsatzleiter = standard de SCHREIB_BEREICHE.plan src/lib/roles.js:1096) ; porte src/modules/projektierung/repository.js:488 (torWache(\"plan\")))",
+   "droit": "projektierungDarf(drole) src/modules/projektierung/components/SchichtProjektierung.jsx:263 (darfSchreiben plan, src/lib/roles.js:922 (DISPO_PLAN_SCHREIBT : master, chefin, einsatzleiter = standard de SCHREIB_BEREICHE.plan src/lib/roles.js:1096) ; porte src/modules/projektierung/repository.js:497 (torWache(\"plan\")))",
    "signaux": [
     {
      "type": "cloche",
@@ -1501,7 +1501,7 @@
     "master",
     "chefin"
    ],
-   "droit": "src/lib/roles.js:922 (DISPO_PLAN_SCHREIBT : master, chefin, einsatzleiter = standard de SCHREIB_BEREICHE.plan src/lib/roles.js:1096) ; porte src/modules/projektierung/repository.js:488 (torWache(\"plan\"))",
+   "droit": "src/lib/roles.js:922 (DISPO_PLAN_SCHREIBT : master, chefin, einsatzleiter = standard de SCHREIB_BEREICHE.plan src/lib/roles.js:1096) ; porte src/modules/projektierung/repository.js:497 (torWache(\"plan\"))",
    "signaux": [
     {
      "type": "toast",
@@ -1662,7 +1662,7 @@
    },
    "endSignal": {
     "was": "dossier.zustand = zur_pruefung (Verlauf projektierung)",
-    "beleg": "src/modules/projektierung/repository.js:152",
+    "beleg": "src/modules/projektierung/repository.js:153",
     "soll": "cloche immédiate au Prüfer au passage à zur_pruefung"
    },
    "weiter_ausloesung": [
@@ -1845,7 +1845,7 @@
    },
    "endSignal": {
     "was": "Verlauf projektierung avec Grund",
-    "beleg": "src/modules/projektierung/repository.js:152",
+    "beleg": "src/modules/projektierung/repository.js:153",
     "soll": "cloche aux planificateurs dont les dossiers changent de verdict après une règle modifiée"
    },
    "weiter_ausloesung": [],
@@ -1911,19 +1911,19 @@
  "schutz": [
   {
    "was": "Vier-Augen : le planificateur ne peut pas prüfen son propre dossier (planer_darf_nicht_pruefen)",
-   "beleg": "src/modules/projektierung/repository.js:108"
+   "beleg": "src/modules/projektierung/repository.js:109"
   },
   {
    "was": "Grund obligatoire pour löschen, regelwerkSpeichern, regelwerkZuruecksetzen",
-   "beleg": "src/modules/projektierung/repository.js:371"
+   "beleg": "src/modules/projektierung/repository.js:380"
   },
   {
    "was": "Bornes des Hausregeln (wert_ausserhalb_regel)",
-   "beleg": "src/modules/projektierung/repository.js:108"
+   "beleg": "src/modules/projektierung/repository.js:109"
   },
   {
    "was": "Garde de domaine plan (torWache)",
-   "beleg": "src/modules/projektierung/repository.js:488"
+   "beleg": "src/modules/projektierung/repository.js:497"
   },
   {
    "was": "Un exemple (istBeispiel) ne va jamais au registre ni au Wochenplan",
