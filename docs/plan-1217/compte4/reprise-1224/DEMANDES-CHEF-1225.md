@@ -86,3 +86,12 @@ Plan et partage : WILY-ALLE-AUFTRAEGE-1225.md. Fenêtres relancées : A1 (disque
 
 ## 16:37 · « Continue d'entraîner Willy, il doit être ultra méga puissant, ultra méga excellent, ultra méga performant dans les réponses aux questions et même dans la façon de faire les aufträge »
 - COORD mesure désormais trois choses à chaque passage : le bon ordre, la bonne réponse aux QUESTIONS (valeur juste, S5), la façon de faire (valeurs lues, rien redemandé, peu d'appuis). S2 relève la qualité des 100 réponses les plus utiles.
+
+## 16:39 à 17:20 (COORD)
+- 16:39 « Hotfix, l'app n'est pas utilisable » : WLAN faible du téléphone, serveur sans erreur ; l'app demande trop (370 à 670 demandes par minute) et ne montre pas sa copie. → MA-TELEFON (copie), LOTS-VILLE (moins de demandes).
+- 16:44 « de la dispo on doit pouvoir mettre une photo en pièce jointe » (Alle Mitarbeiter) → fait, train 53c.
+- 17:02 « Willy très médiocre, surtout le micro ; il faut télécharger avant ; le 27 décembre il ouvre le plan au lieu de répondre » → jour : fait, 53c ; micro, téléchargement : FONCTIONS-2 ; répondre d'abord, ville comprise : S2.
+- 17:06 « Willy c'est un homme, parfois une voix de femme ; conversation pas fluide ; le texte écrit est 1000 fois différent » → FONCTIONS-2.
+- 17:12 et 17:15 « Frag Wily dans Team côté Disposition, liens vers le Zwilling, tous les profils, plus poussé et premium, donner les Aufträge, tout ce que Smart et Wily savent faire » → CSS-BUERO, SMART-1 (team:wily_dispo_1225).
+- 17:18 et 17:20 « un concept pour intégrer Team dans le Zwilling », « tu dois intégrer Team dans le Zwilling » → MAQUETTE (concept), JUMEAU-2 (construction, zwilling:team_1225, migrations 022600, 022700).
+- Production : train 53 à 17:00:44. Allumées : angaben, angekuendigt, konflikt_weg, ln_anfordern, alle_tueren, aufbewahrung, plan_ersetzt_ungelesen, server_rappel, autopilot:plan_1214 et res_1214 (n'agissent seuls que si quelqu'un choisit 4). Les 69 « faellig » : 0 reste.
