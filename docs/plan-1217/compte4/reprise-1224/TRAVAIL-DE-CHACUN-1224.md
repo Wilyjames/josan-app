@@ -159,3 +159,17 @@
 - WILY SANS IA : il répond au lieu de redemander (`antwortStattFrage1225.js`), seulement si le sujet est le même, jamais pour un ordre.
 - VOIX : la voix ne quitte pas l'appareil (décision 56). `josan:ohr_server_1225` reste éteinte sans le mot du Chef ; FONCTIONS-2 améliore l'écoute sur l'appareil.
 - Le Chef dort et a dit : « rien ne doit rester sans travail, tu tranches ». Une question : prenez la solution utile et dites-moi votre choix.
+
+## 25.12., 03:00 (COORD) — TRAIN 43 EN PRODUCTION
+- 65e00cd6111, clés allumées test + production : josan:motor_namen_1225, zwilling:drei_plaene_stadt_1225, ma:klare_worte_1225, josan:namen_1224, josan:antwort_ruhig_1225, josan:stimme_akzent_1225. Fonctions : push-dispatch, lohnkosten-rechnen. Migration 20261224017000 posée test + production.
+- **Base de travail : c4/zug44-stand-0225.** Chacun se réunit avec elle, plus avec zug43.
+- **44 = le dossier SMART.** Clé zwilling:dossier_1225 allumée quand le panneau de la ville est dedans. Dehors partout : 016800, 017100 (pièces), 017200 (écriture de nuit).
+- Numéros libres : 20261224017300 et après.
+- Z2 : ta lecture est dans Z2-LESUNG-0301.txt.
+
+## 25.12., 03:12 (COORD) — UNE SEULE PORTE POUR LA LANGUE DE WILY
+Trop de fenêtres écrivent les mêmes fichiers (fragen/index.js, erkennen.js, gesprochen.js, planOrdres.js) : chaque réunion cogne.
+- **S1 réunit** tous les lots de langue de Wily sur une branche : **c4/wily-eins-1225** (départ : c4/zug44-stand-0225). Lots en attente : MA-1 6d2b0b9ed67, Z2 d878f7a8ad4, S2 (17 ordres), Z0 (cartes sûres), S5, A5, A1, MA-3.
+- Chacun **part de c4/wily-eins-1225**, y réunit son lot lui-même, pousse sa branche, et écrit le sha à **S1** (pas à COORD). S1 avance la branche et l'envoie à COORD toutes les 30 à 40 minutes, essais de l'assistant verts.
+- Des phrases neuves = un petit fichier neuf par domaine, branché en UNE ligne dans les fichiers communs.
+- Tout le reste (ville, SMART, écrans, serveur) continue vers COORD comme avant.
