@@ -8,3 +8,6 @@
 #seite #tafelR:has(.loes:not([hidden])) .tun>.haupt{background:var(--p2,#122231);color:var(--txt);border:0;box-shadow:inset 0 0 0 1px #ffffff24}
 /* Über dem festen Fuß der Tafel läuft der Text weich aus, statt mitten in der Zeile zu enden ; ganz unten bleibt Luft, damit nichts darunter liegt (CSS-BUERO, 25.12.2026) */
 @media(min-width:951px){html.ruhe #seite #tafelR .tun{margin-top:32px;border-top-color:transparent}html.ruhe #seite #tafelR .tun::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:32px;background:linear-gradient(transparent,var(--p1));pointer-events:none}}
+/* Der gelöste Fall über dem nächsten: „Überblick“ steht schon am Fall darunter */
+#rahmen #tafelR .uebzur:has(+.loes-war){display:none}#rahmen #tafelR .loes-war>.kleinp{margin:0 0 var(--a2,8px)}
+#rahmen #tafelR .loes-war{scroll-margin-top:72px}@media(max-width:760px){#rahmen #tafelR .loes-war{scroll-margin-top:78px}}#rahmen #tafelR .loes-war.eng{padding-top:var(--a3,12px)}
