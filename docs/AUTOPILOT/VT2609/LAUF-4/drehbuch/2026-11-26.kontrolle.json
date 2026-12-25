@@ -23584,7 +23584,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:lohnfreigabe",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/lohn/repository.js:628"
+      "clefQuelle": "src/modules/lohn/repository.js:625"
      },
      {
       "was": "état final",
@@ -23623,7 +23623,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:lohnfreigabe",
-      "clefQuelle": "src/modules/lohn/repository.js:628"
+      "clefQuelle": "src/modules/lohn/repository.js:625"
      },
      "endzustand": "la Freigabe est donnée une seule fois ; la seconde écriture, rejouée sur l'état frais après la collision, voit la ligne déjà freigegeben"
     }
@@ -23959,7 +23959,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:lohnfreigabe",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/lohn/sammelfreigabe.js:196"
+      "clefQuelle": "src/modules/lohn/sammelfreigabe.js:209"
      },
      {
       "was": "état final",
@@ -23996,7 +23996,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:lohnfreigabe",
-      "clefQuelle": "src/modules/lohn/sammelfreigabe.js:196"
+      "clefQuelle": "src/modules/lohn/sammelfreigabe.js:209"
      },
      "endzustand": "chaque homme est libéré une seule fois ; la seconde écriture, rejouée sur l'état frais après la collision (même file que lohnRepository), voit les lignes déjà freigegeben et n'écrit rien"
     }
@@ -31832,7 +31832,7 @@
     "anker": [
      "projektierung-datei"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/projektierung/components/ProjektierungBereich.jsx:722 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projektierungRepository.speichern : ansicht « projektierung », chemin « aucun écran adressable tant que la clef projektierung:modul est AUS (son défaut, src/modules/projektierung/schalter.js:39) : la vue « projektierung » n'entre au menu que clef allumée (src/modules/projektierung/schalter.js:184) et l'inventaire de l'app ne la porte pas ; la porte est jouée au banc. Clef allumée, dans l'app : Projektierung › Sicherungsplan lesen (PDF) (le bouton ouvre le champ de fichier « projektierung-datei » ; le dossier se range dès que le plan est lu, puis à chaque changement : aucun bouton « Speichern » ; src/modules/projektierung/components/ProjektierungBereich.jsx:287) »"
+    "quelle": "ancre relevée dans le code : src/modules/projektierung/components/ProjektierungBereich.jsx:732 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projektierungRepository.speichern : ansicht « projektierung », chemin « aucun écran adressable tant que la clef projektierung:modul est AUS (son défaut, src/modules/projektierung/schalter.js:39) : la vue « projektierung » n'entre au menu que clef allumée (src/modules/projektierung/schalter.js:184) et l'inventaire de l'app ne la porte pas ; la porte est jouée au banc. Clef allumée, dans l'app : Projektierung › Sicherungsplan lesen (PDF) (le bouton ouvre le champ de fichier « projektierung-datei » ; le dossier se range dès que le plan est lu, puis à chaque changement : aucun bouton « Speichern » ; src/modules/projektierung/components/ProjektierungBereich.jsx:287) »"
    }
   },
   {
@@ -31946,7 +31946,7 @@
     "anker": [
      "projektierung-datei"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/projektierung/components/ProjektierungBereich.jsx:722 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projektierungRepository.speichern : ansicht « projektierung », chemin « aucun écran adressable tant que la clef projektierung:modul est AUS (son défaut, src/modules/projektierung/schalter.js:39) : la vue « projektierung » n'entre au menu que clef allumée (src/modules/projektierung/schalter.js:184) et l'inventaire de l'app ne la porte pas ; la porte est jouée au banc. Clef allumée, dans l'app : Projektierung › Sicherungsplan lesen (PDF) (le bouton ouvre le champ de fichier « projektierung-datei » ; le dossier se range dès que le plan est lu, puis à chaque changement : aucun bouton « Speichern » ; src/modules/projektierung/components/ProjektierungBereich.jsx:287) »"
+    "quelle": "ancre relevée dans le code : src/modules/projektierung/components/ProjektierungBereich.jsx:732 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projektierungRepository.speichern : ansicht « projektierung », chemin « aucun écran adressable tant que la clef projektierung:modul est AUS (son défaut, src/modules/projektierung/schalter.js:39) : la vue « projektierung » n'entre au menu que clef allumée (src/modules/projektierung/schalter.js:184) et l'inventaire de l'app ne la porte pas ; la porte est jouée au banc. Clef allumée, dans l'app : Projektierung › Sicherungsplan lesen (PDF) (le bouton ouvre le champ de fichier « projektierung-datei » ; le dossier se range dès que le plan est lu, puis à chaque changement : aucun bouton « Speichern » ; src/modules/projektierung/components/ProjektierungBereich.jsx:287) »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|projektierungRepository.speichern#kontrolle"
@@ -32095,7 +32095,7 @@
     "anker": [
      "projektierung-datei"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/projektierung/components/ProjektierungBereich.jsx:722 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projektierungRepository.speichern : ansicht « projektierung », chemin « aucun écran adressable tant que la clef projektierung:modul est AUS (son défaut, src/modules/projektierung/schalter.js:39) : la vue « projektierung » n'entre au menu que clef allumée (src/modules/projektierung/schalter.js:184) et l'inventaire de l'app ne la porte pas ; la porte est jouée au banc. Clef allumée, dans l'app : Projektierung › Sicherungsplan lesen (PDF) (le bouton ouvre le champ de fichier « projektierung-datei » ; le dossier se range dès que le plan est lu, puis à chaque changement : aucun bouton « Speichern » ; src/modules/projektierung/components/ProjektierungBereich.jsx:287) »"
+    "quelle": "ancre relevée dans le code : src/modules/projektierung/components/ProjektierungBereich.jsx:732 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projektierungRepository.speichern : ansicht « projektierung », chemin « aucun écran adressable tant que la clef projektierung:modul est AUS (son défaut, src/modules/projektierung/schalter.js:39) : la vue « projektierung » n'entre au menu que clef allumée (src/modules/projektierung/schalter.js:184) et l'inventaire de l'app ne la porte pas ; la porte est jouée au banc. Clef allumée, dans l'app : Projektierung › Sicherungsplan lesen (PDF) (le bouton ouvre le champ de fichier « projektierung-datei » ; le dossier se range dès que le plan est lu, puis à chaque changement : aucun bouton « Speichern » ; src/modules/projektierung/components/ProjektierungBereich.jsx:287) »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|projektierungRepository.speichern#kontrolle"
@@ -55776,7 +55776,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Dieser Lohn ist nicht freigegeben",
-      "quelle": "src/modules/lohn/repository.js:661"
+      "quelle": "src/modules/lohn/repository.js:658"
      },
      "gelesen": "une seule reprise, une seule ligne lohn_freigabe_zurueckgenommen et une seule cloche chez m01"
     },
@@ -55982,13 +55982,13 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Dieser Lohn ist nicht freigegeben",
-    "quelle": "src/modules/lohn/repository.js:661",
+    "quelle": "src/modules/lohn/repository.js:658",
     "werte": [
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:lohnfreigabe",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/lohn/repository.js:668"
+      "clefQuelle": "src/modules/lohn/repository.js:665"
      },
      {
       "was": "état final",
@@ -56022,12 +56022,12 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Dieser Lohn ist nicht freigegeben",
-     "quelle": "src/modules/lohn/repository.js:661",
+     "quelle": "src/modules/lohn/repository.js:658",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:lohnfreigabe",
-      "clefQuelle": "src/modules/lohn/repository.js:668"
+      "clefQuelle": "src/modules/lohn/repository.js:665"
      },
      "endzustand": "la Freigabe est reprise une seule fois, avec le motif du premier onglet ; la seconde écriture, rejouée sur l'état frais après la collision, voit la ligne déjà reprise"
     }
@@ -56098,7 +56098,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/lohn/sammelfreigabe.js:265"
+    "quelle": "src/modules/lohn/sammelfreigabe.js:282"
    },
    "lesen": [
     {
@@ -56120,7 +56120,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/lohn/sammelfreigabe.js:265"
+     "quelle": "src/modules/lohn/sammelfreigabe.js:282"
     }
    ],
    "deckt": [
