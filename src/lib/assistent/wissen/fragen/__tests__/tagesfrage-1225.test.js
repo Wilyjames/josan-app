@@ -29,6 +29,6 @@ describe("Chef 25.12. : « was kommt am 27. Dezember auf uns zu » bekommt eine 
   it("in der App : die Antwort des Tages mit Zahlen, kein Schirm", () => {
     an(); const w = welt(), satz = "Wily, sag mir mal was morgen auf uns zukommt"; expect(katalogOrdre(satz)).toBe(null);
     const u = unterwegs(satz, { welt: w, kontext: chefin, faden: [], jetzt: new Date("2026-12-16T09:00:00+01:00") }); expect(u && u.satz).toBe("⇢plan-f28 tageslage morgen");
-const w2 = { ...w, fragen: { ...w.fragen } }, a = fragenStellen(u.satz, { drole: "chefin", person: { name: "Muster" } }, w2).antwort;
+schalterLeserSetzen(() => ({ "josan:zwilling_eins_1223": "an" })); const l = fragenStellen(u.satz, { drole: "chefin", person: { name: "Muster" } }, welt()), a = l.antwort; expect((l.laedt || []).map((q) => q.name)).not.toContain("material");   // das Lager hält die Antwort nicht auf
     expect(a.kopf).toMatch(/^Donnerstag, 17\.12\.2026: \d+ Schicht/); expect(a.zeilen.length).toBeGreaterThan(0); });
 });

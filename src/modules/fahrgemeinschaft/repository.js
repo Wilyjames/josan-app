@@ -874,8 +874,10 @@ const _fahrgemeinschaften = {
 
   /** Modifier une FG traitée (conducteur, Treffpunkt, heure…) — tracé
    *  ancien → nouveau, participants prévenus (§13/§14). */
-  async aendern(id, patch, akteur) {
-    const alt = await _fahrgemeinschaften.liste();
+  async aendern(id, patch, akteur, { altFahrer = null, tausch = null } = {}) {   // altFahrer : zweiter Schritt eines Fahrerwechsels, die Fahrt läuft noch auf den bisherigen Fahrer
+    // tausch { id, mitfahrer } (S2 25.12) : zwei Personen wechseln das Auto in EINEM Schreiben ; einzeln säße immer eine kurz in zwei Autos, oder ein Auto wäre leer.
+    const vorTausch = await _fahrgemeinschaften.liste(), zweite = tausch ? vorTausch.find((x) => x.id === tausch.id) : null, zweiteNeu = zweite ? { ...zweite, mitfahrer: tausch.mitfahrer } : null; if (tausch && !zweite) throw new Error("Fahrgemeinschaft nicht gefunden.");
+    const alt = zweiteNeu ? vorTausch.map((x) => (x.id === zweite.id ? zweiteNeu : x)) : vorTausch;
     const fg = alt.find((x) => x.id === id);
     if (!fg) throw new Error("Fahrgemeinschaft nicht gefunden.");
     await monatSperrePruefen(fg.datum, "Fahrgemeinschaft ändern");
@@ -900,14 +902,18 @@ const _fahrgemeinschaften = {
     const fehler = fgFehler(neu);
     if (fehler) throw new Error(fehler);
     if (patch && "fahrzeugId" in patch) fahrzeugPruefen(neu.fahrzeugId, patch.fahrzeuge);
-    if (neu.status === "Bestätigt") { pruefeKollision(alt, neu, id); await fahrtenKollisionPruefen(neu, fg.fahrer); }
+    const fahrtenNeu = zweite ? await fahrtenMitTausch([fg, neu], [zweite, zweiteNeu]) : null;
+    if (neu.status === "Bestätigt") { pruefeKollision(alt, neu, id); await fahrtenKollisionPruefen(neu, altFahrer || fg.fahrer, fahrtenNeu && fahrtenNeu.fahrten); }
+    if (zweiteNeu) { const f2 = fgFehler(zweiteNeu); if (f2) throw new Error(f2); await monatSperrePruefen(zweite.datum, "Fahrgemeinschaft ändern"); if (zweiteNeu.status === "Bestätigt") { pruefeKollision(alt.map((x) => (x.id === id ? neu : x)), zweiteNeu, zweite.id); await fahrtenKollisionPruefen(zweiteNeu, zweite.fahrer, fahrtenNeu.fahrten); } }
+    if (fahrtenNeu && fahrtenNeu.anders) await sSet(FAHRG_KEY, { ...fahrtenNeu.stand, fahrten: fahrtenNeu.fahrten });
     await sSet(FAHRGN_KEY, { fahrgemeinschaften: alt.map((x) => (x.id === id ? neu : x)) });
     await logEreignis({ domaene: "fahrgemeinschaft", aktion: "geaendert", akteur, ref: id,
       vorher: `${fg.fahrer.name} · ${fg.abfahrtZeit || fg.uhrzeit || ""} · ${fg.treffpunkt || ""}`,
       nachher: `${neu.fahrer.name} · ${neu.abfahrtZeit || neu.uhrzeit || ""} · ${neu.treffpunkt || ""}`,
-      details: { felder: Object.keys(patch || {}), datum: neu.datum, baustelle: neu.baustelle } });
+      details: { felder: Object.keys(patch || {}), datum: neu.datum, baustelle: neu.baustelle, ...(zweite ? { tauschMit: zweite.id } : {}) } });
+    if (zweite) await logEreignis({ domaene: "fahrgemeinschaft", aktion: "geaendert", akteur, ref: zweite.id, vorher: (zweite.mitfahrer || []).map((m) => m.name).join(", "), nachher: (zweiteNeu.mitfahrer || []).map((m) => m.name).join(", "), details: { felder: ["mitfahrer"], datum: zweite.datum, baustelle: zweite.baustelle, tauschMit: id } });
     invalidiereAlles();
-    await meldeTeilnehmer(neu, "fahrgemeinschaft_geaendert", "Fahrgemeinschaft geändert");
+    await meldeTeilnehmer(neu, "fahrgemeinschaft_geaendert", "Fahrgemeinschaft geändert"); if (zweiteNeu) await meldeTeilnehmer(zweiteNeu, "fahrgemeinschaft_geaendert", "Fahrgemeinschaft geändert");
     return neu;
   },
 
@@ -1893,9 +1899,18 @@ function fahrerSitztSchon(alle, k, ausserId) {
 }
 /** Avant qu'une FG passe « Bestätigt » : aucun de ses membres n'est déjà dans une Fahrt du jour
  *  (sauf la Fahrt du même conducteur : c'est la même voiture). */
-async function fahrtenKollisionPruefen(fg, altFahrer = null) {   // altFahrer : beim Wechsel ist die Fahrt des bisherigen Fahrers zur selben Baustelle dasselbe Auto (S2 25.12)
+/** Dieselben zwei Autos stehen oft auch als Fahrt im anderen Register : dort wechseln die zwei Personen mit, sonst säße jede in zwei Autos (S2 25.12). */
+async function fahrtenMitTausch([a, aNeu], [b, bNeu]) {
+  const ist = (x, y) => !!x && !!y && ((x.maId && x.maId === y.maId) || (clean(x.name) && gleicherName(x.name, y.name))), geht = (v, n) => (v.mitfahrer || []).filter((m) => !(n.mitfahrer || []).some((y) => ist(m, y))), stand = (await sGet(FAHRG_KEY, {})) || {}, vonA = geht(a, aNeu), vonB = geht(b, bNeu); let anders = false;
+  const fahrten = (stand.fahrten || []).map((x) => {
+    if (!x || x.datum !== a.datum) return x; const lenkt = { maId: x.fahrerId, name: x.fahrerName }, [raus, rein] = ist(lenkt, a.fahrer) ? [vonA, vonB] : ist(lenkt, b.fahrer) ? [vonB, vonA] : [[], []], alt = x.mitfahrer || [];
+    if (!alt.some((m) => raus.some((y) => ist(m, y)))) return x; anders = true; return { ...x, mitfahrer: [...alt.filter((m) => !raus.some((y) => ist(m, y))), ...rein.map((m) => ({ maId: m.maId || null, name: m.name }))] };
+  });
+  return { stand, fahrten, anders };
+}
+async function fahrtenKollisionPruefen(fg, altFahrer = null, liste = null) {   // altFahrer : beim Wechsel ist die Fahrt des bisherigen Fahrers zur selben Baustelle dasselbe Auto (S2 25.12)
   if (!fg || !fg.datum) return;
-  const fahrten = ((await sGet(FAHRG_KEY, {})) || {}).fahrten || [];
+  const fahrten = liste || ((await sGet(FAHRG_KEY, {})) || {}).fahrten || [];
   const fahrer = fg.fahrer || {};
   const andere = fahrten.filter((x) => x && x.datum === fg.datum
     && !((fahrer.maId && x.fahrerId === fahrer.maId) || (clean(fahrer.name) && clean(x.fahrerName) && gleicherName(x.fahrerName, fahrer.name)))

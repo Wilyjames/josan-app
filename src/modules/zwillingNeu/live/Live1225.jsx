@@ -3,7 +3,7 @@
 //   · oben die jüngsten vier ; « Alles live » : Filter (Profil, Modul, Person), der Tag und der Zeiger der Zeit ;
 //   · Anhalten, Zurückziehen und Abspielen bewegen nur den Zeiger : gelesen wird weiter, und was danach kam, steht als Zahl auf « Jetzt » ;
 //   · eine Zeile antippen : ihre Metadaten ; « Öffnen » führt zum Schirm, « In der Stadt » zum Haus ;
-//   · gelesen wird nur, solange das Band zu sehen ist. Nichts wird geschrieben.
+//   · gelesen wird nur, wenn etwas geschehen ist, und nur, solange das Band zu sehen ist. Nichts wird geschrieben.
 // ============================================================
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
@@ -14,10 +14,10 @@ import { gesteOeffnen } from "../../planspielFassung/direkt/gesten/anschluss.js"
 import { stadtOeffnen, stadtZeigen } from "../../planspielFassung/josan/oeffnen.js";
 import DatumFeld from "../../../components/DatumFeld.jsx"; import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { buendeln, dazu, LEER, liveAn, metadaten, ORT, sicht, wahlen, zeileVon } from "./strom.js";
-import { RAND_MS, rechtVon, RUHE_MS, TAKT_MS, VERLAUF } from "./quelle.js";
+import { RAND_MS, rechtVon, VERLAUF } from "./quelle.js";
 import "./live1225.css";
 
-const VORN = 4, SEITE = 40, SCHRITT_MS = 100, TEMPO = 60;   // Abspielen : eine Minute je Sekunde
+const VORN = 4, SEITE = 40, SCHRITT_MS = 100, TEMPO = 60, WIEDER_MS = 3000, RUHE_MS = 60000, GANZ_MS = 600000;   // GANZ_MS : so oft der ganze Tag, für Zeilen eines Geräts, das ohne Netz war ; WIEDER_MS : nach einer Panne, dann immer seltener ; Abspielen : eine Minute je Sekunde
 const zwei = (n) => String(n).padStart(2, "0"), uhr = (ms) => { const t = berlinTeile(new Date(ms)); return `${zwei(t.stunde)}:${zwei(t.minute)}:${zwei(t.sekunde)}`; };
 const tagVon = (iso, plus = 0) => { const [j, m, t] = berlinTagPlus(iso, plus).split("-").map(Number); return +berlinInstant(j, m, t); };
 const PORTEN = {
@@ -26,7 +26,7 @@ const PORTEN = {
 };
 
 const NICHTS = Object.freeze({ fuer: null, liste: Object.freeze([]), stand: null });
-/** Liest, solange `an` : zuerst den Tag, dann im Takt nur das Neue. `stand` : null = noch nichts, sonst { am, fehlt, mehr }. */
+/** Liest, solange `an` : zuerst den Tag, dann nur das Neue, sobald es klingelt (klingel.js). `stand` : null = noch nichts, sonst { am, fehlt, mehr }. */
 function useStrom({ profil, tag, heute, an, porten }) {
   const [d, setD] = useState(NICHTS), alt = useRef(NICHTS), fuer = `${profil}|${tag}`;
   const lies = useCallback(async (ganz) => {
@@ -34,13 +34,13 @@ function useStrom({ profil, tag, heute, an, porten }) {
     return { zeilen: r.eintraege.map((e) => zeileVon(e, tt)).filter(Boolean), mehr: r.abgeschnitten };
   }, [profil, tag, heute, porten]);
   useEffect(() => {
-    if (!an) return undefined; if (alt.current.fuer !== fuer) alt.current = { ...NICHTS, fuer }; const merke = (x) => { alt.current = x; setD(x); }; let da = true, uhrwerk = 0, laeuft = false, wieder = false, faelle = 0;
+    if (!an) return undefined; if (alt.current.fuer !== fuer) alt.current = { ...NICHTS, fuer }; const merke = (x) => { alt.current = x; setD(x); }; let da = true, uhrwerk = 0, laeuft = false, wieder = false, faelle = 0, ganzAm = -Infinity;
     const lauf = async (ganz) => {
-      if (laeuft) { wieder = true; return; } laeuft = true; clearTimeout(uhrwerk);
-      try { const r = await lies(ganz); if (!da) return; faelle = 0; const a = alt.current; merke({ fuer, liste: dazu(a.liste, r.zeilen), stand: { am: porten.jetzt(), fehlt: false, mehr: r.mehr || !!(a.stand && a.stand.mehr) } }); }
+      if (laeuft) { wieder = true; return; } laeuft = true; clearTimeout(uhrwerk); const jetzt = porten.jetzt(), alles = ganz || jetzt - ganzAm >= GANZ_MS;
+      try { const r = await lies(alles); if (!da) return; faelle = 0; if (alles) ganzAm = jetzt; const a = alt.current; merke({ fuer, liste: dazu(a.liste, r.zeilen), stand: { am: porten.jetzt(), fehlt: false, mehr: r.mehr || !!(a.stand && a.stand.mehr) } }); }
       catch (e) { console.warn("[live]", e && e.message); if (!da) return; faelle += 1; const s = alt.current.stand; merke({ ...alt.current, stand: { am: s ? s.am : null, fehlt: true, mehr: !!(s && s.mehr) } }); }
       finally { laeuft = false; }
-      if (!da) return; if (wieder) { wieder = false; lauf(false); } else if (heute || faelle) uhrwerk = setTimeout(() => lauf(false), Math.min(RUHE_MS, TAKT_MS * 2 ** faelle));
+      if (!da) return; if (wieder) { wieder = false; lauf(false); } else if (faelle) uhrwerk = setTimeout(() => lauf(false), Math.min(RUHE_MS, WIEDER_MS * 2 ** (faelle - 1)));
     };
     lauf(false); const ab = heute ? porten.quelle.horchen(() => { if (da) lauf(false); }) : null; return () => { da = false; clearTimeout(uhrwerk); if (ab) ab(); };
   }, [an, lies, fuer, heute, porten]);

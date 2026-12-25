@@ -8,7 +8,7 @@ import { satz, zahlWort, zeitraum, inZeit, istPerson, datum, spanne, tagVon, mon
 
 const gleich = (a, b) => !!txt(a) && txt(a).toLowerCase() === txt(b).toLowerCase();
 export const fzName = (v) => { const n = txt(v && (v.name || [v.marke, v.modell].filter(Boolean).join(" "))); return txt(v && v.kennzeichen) ? `${txt(v.kennzeichen)}${n ? ` (${n})` : ""}` : n || "Fahrzeug ohne Kennzeichen"; };
-const istFz = (x, v) => !x.f.fahrzeug || [v.kennzeichen, v.name, [v.marke, v.modell].filter(Boolean).join(" ")].some((n) => gleich(n, x.f.fahrzeug));
+export const istFz = (x, v) => !x.f.fahrzeug || [v.kennzeichen, v.name, [v.marke, v.modell].filter(Boolean).join(" ")].some((n) => gleich(n, x.f.fahrzeug));
 export const wagen = (x) => x.q.fuhrpark.fahrzeuge.filter((v) => lebt(v) && istFz(x, v));
 /** Die Sachen des Zwillings hinter den Zeilen (werkzeug.js#ding). */
 const tuevDing = (v) => (v.status === "stillgelegt" ? {} : ding(txt(v.id) && `fahrzeug:${txt(v.id)}`, fzName(v), null, "TÜV")), scheinDing = (m) => ding(txt(m.id) && `schein:${txt(m.id)}`, m.name, m);
@@ -36,6 +36,7 @@ export const FUHRPARK = {
         else { const s = fahrerSpannen(x, v, z); nicht.push({ v, warum: `bei ${[...new Set(s.map((a) => nameVon(x, a.id)))].join(", ")}` }); }
       }
       if (!alle.length) return satz("Im Fuhrpark ist kein Fahrzeug angelegt.", [], { ziel });
+      if (!x.f.fahrzeug && frei.length && frei.length < 4 && !/wie ?viele?|insgesamt|überhaupt|anzahl/iu.test(txt(x.f.roh))) return satz(`${z.wort}: ${frei.map(fzName).join(" und ")} ${frei.length === 1 ? "ist" : "sind"} frei, die anderen ${alle.length - frei.length} nicht.`, nicht.map((n) => ({ text: `${fzName(n.v)}: ${n.warum}`, ziel })), { ziel, max: 20 });   // S2 25.12 : das Fahrzeug zuerst, nicht die Zahl
       return satz(x.f.fahrzeug && alle.length === 1 ? `${z.wort}: ${fzName(alle[0])} ist ${frei.length ? "frei" : `nicht frei (${nicht[0].warum})`}.` : `${z.wort}: ${frei.length ? zahlWort(frei.length, "Fahrzeug ist", "Fahrzeuge sind") : "Kein Fahrzeug ist"} frei${/wie ?viele?|insgesamt|überhaupt|anzahl/iu.test(txt(x.f.roh)) ? `. Insgesamt sind es ${alle.length}, davon ${nicht.filter((n) => /^bei /.test(n.warum)).length} vergeben und ${nicht.filter((n) => !/^bei /.test(n.warum)).length} nicht nutzbar` : ""}.`,
         x.f.fahrzeug ? [] : [...frei.map((v) => ({ text: `Frei: ${fzName(v)}`, ziel })), ...nicht.map((n) => ({ text: `Nicht frei: ${fzName(n.v)}, ${n.warum}`, ziel }))], { ziel, max: 20 });
     },
@@ -56,6 +57,9 @@ export const FUHRPARK = {
     leser(x) {
       const ziel = { view: "fzwartung" }, alle = wagen(x), z = frist(x);
       if (x.f.fahrzeug && alle.length === 1) { const v = alle[0], t = tuevWartungInfo(v.tuevBis, x.jetzt); return satz(t ? `${fzName(v)}: Der TÜV ${t.tage < 0 ? `ist am ${datum(v.tuevBis)} abgelaufen` : `gilt bis ${datum(v.tuevBis)} (${tageWort(t.tage)})`}.` : `${fzName(v)}: Es ist kein TÜV-Termin eingetragen.`, [], { ziel }); }
+      if (/\balle[nr]?\s+(?:fahrzeuge?n?|autos|wagen)/i.test(txt(x.f.roh || x.f.text))) {   // S2 25.12 : « eine Liste mit allen Autos und TÜV » : jedes Fahrzeug, nicht nur die der nächsten 60 Tage
+        const l = alle.filter((v) => v.status !== "stillgelegt").sort((a, b) => (txt(a.tuevBis) || "9").localeCompare(txt(b.tuevBis) || "9")); return satz(`${zahlWort(l.length, "Fahrzeug", "Fahrzeuge")} mit Kennzeichen und TÜV.`, l.map((v) => { const t = tuevWartungInfo(v.tuevBis, x.jetzt); return { text: `${fzName(v)}: ${t ? `bis ${datum(v.tuevBis)} (${tageWort(t.tage)})` : "kein TÜV eingetragen"}`, ziel, ...tuevDing(v) }; }), { ziel, max: 200 });
+      }
       const faellig = z ? alle.map((v) => ({ fahrzeug: v, tuev: tuevWartungInfo(v.tuevBis, x.jetzt) })).filter((e) => e.tuev && (e.tuev.tage < 0 || inZeit(e.fahrzeug.tuevBis, z))).sort((a, b) => a.tuev.tage - b.tuev.tage) : wartungFaellig(alle, x.jetzt);
       const weg = faellig.filter((e) => e.tuev.tage < 0), bald = faellig.filter((e) => e.tuev.tage >= 0), ohne = alle.filter((v) => v.status !== "stillgelegt" && !tuevWartungInfo(v.tuevBis, x.jetzt)).length;
       if (/abgelaufen/i.test(x.f.text || "") && !z) return satz(weg.length ? `Bei ${zahlWort(weg.length, "Fahrzeug", "Fahrzeugen")} ist der TÜV abgelaufen.` : "Bei keinem Fahrzeug ist der TÜV abgelaufen.", weg.map((e) => ({ text: `${fzName(e.fahrzeug)}: bis ${datum(e.fahrzeug.tuevBis)} (${tageWort(e.tuev.tage)})${e.fahrzeug.status === "stillgelegt" ? ", stillgelegt" : ""}`, ziel, ...tuevDing(e.fahrzeug) })), { ziel, ...(ohne ? { grenze: `Bei ${zahlWort(ohne, "Fahrzeug", "Fahrzeugen")} ist kein TÜV-Termin eingetragen.` } : {}) });
@@ -105,7 +109,7 @@ export const FUHRPARK = {
     leser(x) {
       const z = zeitraum(x.f, /unterwegs|^ohne\b/.test(x.f.text) ? "tag" : "woche"), ziel = { view: "fzzuord" }, alle = wagen(x).filter((v) => v.status !== "stillgelegt"), je = alle.map((v) => ({ v, s: fahrerSpannen(x, v, z).filter((s) => istPerson(x, nameVon(x, s.id), s.id)) }));
       const mit = je.filter((e) => e.s.length), text = (e) => e.s.map((s) => `${nameVon(x, s.id)}${s.von === z.von && s.bis === z.bis ? "" : ` (${spanne(s.von, s.bis)})`}`).join(", ");
-      if (x.f.fahrzeug && alle.length === 1) return satz(`${z.wort}: ${mit.length ? `${fzName(alle[0])} fährt mit ${text(mit[0])}.` : `${fzName(alle[0])} ist niemandem zugeordnet.`}`, [], { ziel });
+      if (x.f.fahrzeug && alle.length === 1) return satz(`${z.wort}: ${mit.length ? `${fzName(alle[0])} fährt mit ${text(mit[0])}.` : `${fzName(alle[0])} hat niemand${["werkstatt", "stillgelegt"].includes(alle[0].status) ? `, es ist ${alle[0].status === "werkstatt" ? "in der Werkstatt" : "stillgelegt"}` : ", es ist niemandem zugeordnet"}.`}`, [], { ziel });
       if (x.f.person) return satz(mit.length ? `${z.wort}: ${x.f.person} fährt ${mit.map((e) => fzName(e.v)).join(", ")}.` : `${z.wort}: ${x.f.person} hat kein Fahrzeug.`, mit.filter((e) => e.s.some((s) => s.von !== z.von || s.bis !== z.bis)).map((e) => ({ text: `${fzName(e.v)}: ${text(e)}`, ziel })), { ziel });
       if (/^kaum\b/.test(x.f.text)) {   // « Welches Auto wird kaum benutzt? » : les jours avec un conducteur attribué, sur quatre semaines ; l'app ne mesure pas les trajets
         const von = plusTage(x.heute, -27), l = alle.map((v) => { let n = 0; for (let t = von; t <= x.heute; t = plusTage(t, 1)) if (fahrerAm(x, v, t)) n++; return { v, n }; }).sort((a, b) => a.n - b.n || fzName(a.v).localeCompare(fzName(b.v)));

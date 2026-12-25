@@ -17,7 +17,7 @@ import { gfAbteilungsKontrolle, NICHT_GEMESSEN } from "../gfKontrolle.js";
 import { istUeberfaellig } from "../logic.js";
 import { nichtkonformitaetenRepository, NK_QK, nkOffeneSchritte } from "../../../lib/audit/nichtkonformitaeten.js";
 import { gfSteuerungUntenAn } from "../gfSteuerungUnten.js";
-import { navSofortAn } from "../../../lib/navSofort1223.js";
+import { navSofortAn } from "../../../lib/navSofort1223.js"; import { hauptWort1225 } from "../kachelFuhrparkGanz1225.js";
 import { gfSteuerungZiel, gfAbteilungWerkzeuge, gfAbteilungSteuerungAn, GF_STEUERUNG_NK_GRUPPE, GF_STEUERUNG_OHNE_JAHR } from "../gfAbteilungSteuerung.js";
 
 const AMPEL_IC = { rot: "🔴", gelb: "🟡", gruen: "🟢", "": "⚪" };
@@ -65,7 +65,7 @@ export function GfAbteilungLeisteSicht({ w: wRoh, gruppe = "", oeffne = () => {}
       <div className="sec-h"><span className="sec-n">{secIkone("🧭")}</span>
         <span className="sec-t">{tt("STEUERUNG")} — {w.ic} {tt(w.titel)} · {AMPEL_IC[w.ampel]} {tt(w.ampelText)}</span></div>
       <div className="sec-b">
-        <div className="gf-kachel-haupt">{zahlOderStrich(w.haupt)}</div>
+        <div className="gf-kachel-haupt">{zahlOderStrich(w.haupt)}</div>{w.hauptWort ? <div className="kf-item-z">{tt(w.hauptWort)}</div> : null}
         <div className="kf-item-z gf-kachel-metriken">
           {w.metriken.map((m, i) => (
             <span key={i} className={"gf-metrik" + (m.alarm ? " alarm" : "")}>{m.alarm ? "⚠ " : "• "}{tt(m.label)}: <b>{zahlOderStrich(m.wert)}</b></span>))}
@@ -96,8 +96,8 @@ function GfAbteilungLeisteInnen({ ziel, drole, data, fin, fuelwk, week, lnState,
     };
     const { kacheln } = gfAbteilungsKontrolle({ ...((zahlen && zahlen.kachelDaten) || {}), ...zusatz }, null, null);
     const kachel = kacheln.find((k) => k.rolle === ziel.rolle) || null;
-    return gfAbteilungWerkzeuge({ rolle: ziel.rolle, kachel,
-      todos: ko.gelesen ? ko.todos : null, ziele: ko.gelesen ? ko.ziele : null, berichte: ko.gelesen ? ko.berichte : null });
+    return { hauptWort: hauptWort1225(ziel.rolle, zahlen && zahlen.quelle && zahlen.quelle.res), ...gfAbteilungWerkzeuge({ rolle: ziel.rolle, kachel,
+      todos: ko.gelesen ? ko.todos : null, ziele: ko.gelesen ? ko.ziele : null, berichte: ko.gelesen ? ko.berichte : null }) };
   }, [zahlen, ko.gelesen, ko.todos, ko.ziele, ko.berichte, nkQ.data, ziel.rolle]);
   return <GfAbteilungLeisteSicht w={w} gruppe={ziel.gruppe} oeffne={goto} istErreichbar={istErreichbar} />;
 }
