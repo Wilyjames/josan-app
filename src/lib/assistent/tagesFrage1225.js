@@ -1,0 +1,74 @@
+// ============================================================
+//  25.12.2026 · COORD (Chef, 17:02 : « quand je lui demande ce qui vient à nous le 27 décembre, il ouvre le plan au lieu de me répondre »).
+//  « Was kommt am 27. Dezember auf uns zu? », in jeder Art gesagt, ist eine FRAGE nach einem Tag : Wily antwortet (Schichten je Baustelle, Posten
+//  ohne Person, wer fehlt), er öffnet keinen Schirm. Der Leser dafür steht schon da (wissen/fragen/leser/ueberblick.js, « tageslage »).
+//  Zweitens : « Sag mir mal, was / wer / wann … » ist dieselbe Frage ohne die Bitte davor. PUR.
+// ============================================================
+const MONATE = [["januar", "jänner", "jan", "janvier", "january"], ["februar", "feber", "feb", "février", "fevrier", "february"], ["märz", "maerz", "mrz", "mars", "march"], ["april", "apr", "avril"], ["mai", "may"], ["juni", "jun", "juin", "june"], ["juli", "jul", "juillet", "july"], ["august", "aug", "août", "aout"], ["september", "sept", "sep", "septembre"], ["oktober", "okt", "octobre", "october"], ["november", "nov", "novembre"], ["dezember", "dez", "décembre", "decembre", "december"]];
+const MONAT = new Map(MONATE.flatMap((l, i) => l.map((m) => [m, i + 1]))), M = [...MONAT.keys()].sort((a, b) => b.length - a.length).join("|");
+const EINER = ["", "ein", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun"];
+const TAGWORT = new Map([["erste", 1], ["zweite", 2], ["dritte", 3], ["vierte", 4], ["fünfte", 5], ["sechste", 6], ["siebte", 7], ["siebente", 7], ["achte", 8], ["neunte", 9], ["zehnte", 10], ["elfte", 11], ["zwölfte", 12], ["dreizehnte", 13], ["vierzehnte", 14], ["fünfzehnte", 15], ["sechzehnte", 16], ["siebzehnte", 17], ["achtzehnte", 18], ["neunzehnte", 19], ["zwanzigste", 20], ["dreißigste", 30], ["dreissigste", 30], ["einunddreißigste", 31], ["einunddreissigste", 31], ...EINER.slice(1).map((e, i) => [`${e}undzwanzigste`, 21 + i])]);
+const TW = [...TAGWORT.keys()].sort((a, b) => b.length - a.length).join("|");
+const VOR = "(?:(?:am|den|der|dem|für den|für|vom|zum|an|le|on the|on|the|du)\\s+)*(?:(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)[ ,]+(?:(?:den|dem|der)\\s+)?)?", E = "(?![\\p{L}\\d])", A = "(?<![\\p{L}\\d])";
+const DATUM = [
+  [new RegExp(`${A}${VOR}(\\d{1,2})\\s*\\.\\s*(\\d{1,2})\\s*\\.?\\s*(\\d{4}|\\d{2})?${E}`, "iu"), (m) => [+m[1], +m[2], m[3]]],
+  [new RegExp(`${A}${VOR}(\\d{1,2})\\s*(?:\\.|te[nr]?|ste[nr]?|th|er)?\\s*(${M})\\.?(?:\\s+(\\d{4}))?${E}`, "iu"), (m) => [+m[1], MONAT.get(m[2].toLowerCase()), m[3]]],
+  [new RegExp(`${A}${VOR}(${TW})[nr]?\\s+(${M})\\.?(?:\\s+(\\d{4}))?${E}`, "iu"), (m) => [TAGWORT.get(m[1].toLowerCase()), MONAT.get(m[2].toLowerCase()), m[3]]],
+  [new RegExp(`${A}(?:an\\s+)?(?:heiligabend|weihnachten|silvester|neujahr)${E}`, "iu"), (m) => (/heilig/iu.test(m[0]) ? [24, 12] : /weihn/iu.test(m[0]) ? [25, 12] : /silv/iu.test(m[0]) ? [31, 12] : [1, 1])],
+  [new RegExp(`${A}(?:am|den)\\s+(\\d{1,2})\\s*(?:\\.|ten|sten)${E}`, "iu"), (m) => [+m[1], 0]],
+  [new RegExp(`${A}(?:am|den)\\s+(${TW})n${E}`, "iu"), (m) => [TAGWORT.get(m[1].toLowerCase()), 0]],
+];
+const ZEIT = new RegExp(`${A}(?:(?:am|an diesem|diesen|für|ab|in der|die|la|le|this|next|on)\\s+)*(?:übermorgen|uebermorgen|heute(?:\\s+(?:abend|nacht))?|morgen(?:\\s+früh)?|(?:(?:nächste[nmrs]?|naechste[nmrs]?|kommende[nmrs]?|diese[nmrs]?)\\s+)?(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|wochenende|woche)|demain|aujourd'hui|tomorrow|today)${E}`, "iu");
+const FREMD = [[/^demain$/iu, "morgen"], [/^tomorrow$/iu, "morgen"], [/^(?:aujourd'hui|today)$/iu, "heute"], [/^uebermorgen$/iu, "übermorgen"], [/^morgen\s+früh$/iu, "morgen"], [/^heute\s+(?:abend|nacht)$/iu, "heute"]];
+const zwei = (n) => String(n).padStart(2, "0");
+const echt = (j, m, t) => { const d = new Date(Date.UTC(j, m - 1, t)); return d.getUTCMonth() === m - 1 && d.getUTCDate() === t; };
+
+/** Der Tag im Satz und der Satz ohne ihn : { zeit : « am 27.12.2026 » | « morgen » …, rest }. Ohne Jahr : der nächste, außer er war vor weniger als zwei Monaten. */
+export function tagImSatz(satz, jetzt = new Date()) {
+  const s = String(satz || "").replace(/[’`]/gu, "'");
+  for (const [R, lesen] of DATUM) {
+    const m = R.exec(s); if (!m) continue; let [t, mo, j] = lesen(m); if (!(t >= 1 && t <= 31) || mo > 12) continue;
+    const J = jetzt.getFullYear(), jm = jetzt.getMonth() + 1; let jahr = j ? (+j < 100 ? 2000 + +j : +j) : J;
+    if (!mo) { mo = t < jetzt.getDate() ? jm + 1 : jm; if (mo > 12) { mo = 1; jahr += 1; } } else if (!j) { const ab = (Date.UTC(J, mo - 1, t) - Date.UTC(J, jm - 1, jetzt.getDate())) / 864e5; if (ab < -60) jahr = J + 1; else if (ab > 300) jahr = J - 1; }
+    if (!echt(jahr, mo, t)) continue;
+    return { zeit: `am ${zwei(t)}.${zwei(mo)}.${jahr}`, rest: `${s.slice(0, m.index)} ${s.slice(m.index + m[0].length)}` };
+  }
+  const m = ZEIT.exec(s); if (!m) return null; let z = m[0].trim(); const kern = z.replace(/^(?:für|on|le|la)\s+/iu, ""); for (const [r, w] of FREMD) if (r.test(kern)) z = w;
+  return { zeit: z.toLowerCase(), rest: `${s.slice(0, m.index)} ${s.slice(m.index + m[0].length)}` };
+}
+
+const BITTE = /^(?:(?:hey|hallo|hi|ok|okay|so|du|na|also|und|bitte|wily|willy|willi|josan)[\s,!.:]+)*(?:(?:sag|sage|erzähl|erzähle|erklär|erkläre|verrat|verrate)\s+(?:mir|uns)(?:\s+(?:mal|bitte|kurz|doch|einfach|schnell|jetzt))*[\s,:]+|(?:kannst|könntest|kannste|würdest)\s+du\s+(?:mir|uns)(?:\s+(?:mal|bitte|kurz|schnell))*\s+sagen[\s,:]+|(?:weißt|weisst)\s+du(?:\s+(?:schon|vielleicht|zufällig))*[\s,:]+|ich\s+(?:will|möchte|würde\s+gern[e]?|wollte)(?:\s+(?:mal|gern[e]?|kurz))*\s+wissen[\s,:]+)?/iu;
+const FRAGEWORT = /^(?:was|wer|wen|wem|wann|wo|wohin|wie|wieviel|wieviele|welche[rsnm]?|warum|wieso|ob)(?![\p{L}])/iu;
+const FUELL = "(?:denn|so|alles|da|dann|eigentlich|noch|schon|bei uns|bei josan|in der firma|im betrieb|im plan|für uns|genau|jetzt|mal|bitte|hier)";
+const KERN = [
+  new RegExp(`^was\\s+(?:kommt|kommen|steht|stehen|liegt|ist|passiert|läuft|geht|haben wir|gibt es|gibt's|gibts|wartet|erwartet|erwarten)(?:\\s+(?:${FUELL}|uns|euch|mich|mir|auf mich zu|auf mich|zu mir|auf uns|auf euch|auf uns zu|auf euch zu|auf uns alle zu|zu uns|zu|an|los|ab|vor|bevor|geplant|dran|zu tun|vorhaben))*$`, "iu"),
+  new RegExp(`^was(?:\\s+(?:${FUELL}|uns|auf uns|zu uns|wir|es|bei uns))*\\s+(?:zukommt|kommt|ansteht|losgeht|los ist|passiert|erwartet|wartet|geplant ist|vorhaben|vor haben|haben|gibt|zu tun ist|anliegt)$`, "iu"),
+  new RegExp(`^wie\\s+(?:sieht|schaut)(?:\\s+(?:${FUELL}|es|der tag|der|unser tag|die lage|der plan))*\\s+aus(?:\\s+${FUELL})*$`, "iu"),
+  /^wie\s+(?:der|es|der tag|die lage)?\s*(?:aussieht|ausschaut)$/iu,
+  /^(?:wie\s+(?:ist|steht)\s+)?(?:die\s+)?(?:tageslage|lage)$/iu,
+  /^qu'?\s?(?:est|es)[\s-]ce\s+qu(?:i|e|'?on|'?il)\s+(?:nous\s+attend|vient(?:\s+(?:à|vers|chez)\s+nous)?|arrive|nous\s+arrive|se\s+passe|est\s+prévu|y\s+a|a|on\s+a)(?:\s+(?:chez|pour|à)\s+nous)?$/iu,
+  /^what(?:'s|\s+is|\s+do\s+we\s+have)?\s*(?:coming\s+up|coming|planned|going\s+on|up|happening|on)?(?:\s+for\s+us)?$/iu,
+];
+/** Wer den Tag der ganzen Firma liest (dieselbe Liste wie gesprochenMehr.js) ; die anderen behalten ihre eigene Antwort. */
+export const TAG_ROLLEN = Object.freeze(["teamleiter", "einsatzleiter", "chefin", "master", "qm", "projektmanager", "statistiker", "lnb", "verwaltung", "lohn"]);
+/** Die Frage nach einem Tag, wie auch immer gesagt → { zeit } oder null. Ein Name, ein Ort, ein Ding im Satz : nicht diese Frage. */
+export function tagesFrage(satz, jetzt = new Date()) {
+  const roh = String(satz || "").trim(); if (!roh || roh.length > 200 || roh.startsWith("⇢")) return null;
+  const s = roh.replace(BITTE, ""), t = tagImSatz(s, jetzt); if (!t) return null;
+  const kern = t.rest.replace(/[?!.,;:]+/gu, " ").replace(/\s+/gu, " ").trim(); if (!KERN.some((k) => k.test(kern))) return null;
+  if (/woche$/u.test(t.zeit) && /diese/u.test(t.zeit) && /^was\s+kommt$/iu.test(kern)) return null;   // « Was kommt diese Woche? » : die Vorschau des Zwillings, wie bisher
+  return { zeit: t.zeit };
+}
+const VERB = /^(?:\p{Ll}+(?:t|en|e|st)|ist|sind|war|waren|hat|haben|kann|muss|soll|will|darf)$/u, KEIN_VERB = /^(?:heute|morgen|übermorgen|gerade|heuten|bitte|nicht|alle|leute|woche|zeit|ohne)$/iu;
+/** « wer morgen arbeitet » → « wer arbeitet morgen », « wo ich morgen arbeite » → « wo arbeite ich morgen » : der Nebensatz wird die Frage, die jeder Leser kennt. */
+function hauptsatz(r) {
+  const w = r.replace(/[.!?\s]+$/u, "").split(/\s+/u), v = w.at(-1); if (w.length < 3 || !VERB.test(v) || KEIN_VERB.test(v) || /^ob$/iu.test(w[0])) return w.join(" ");
+  let k = 1; if (/^wie$/iu.test(w[0]) && /^(?:viele?|lange|oft|weit|hoch|teuer|spät)$/iu.test(w[1])) k = 2; if (/^(?:welche[rsnm]?|wieviele?)$/iu.test(w[0]) || (k === 2 && /^viele?$/iu.test(w[1]))) while (k < w.length - 1 && k < 4) { k++; if (/^\p{Lu}/u.test(w[k - 1])) break; }
+  if (k >= w.length - 1) return w.join(" "); if (VERB.test(w[k]) && !KEIN_VERB.test(w[k]) && !/^(?:die|eine?[nrms]?|unsere?[nrms]?|meine?[nrms]?|seine?[nrms]?)$/iu.test(w[k])) return w.join(" ");   // schon ein Hauptsatz
+  return [...w.slice(0, k), v, ...w.slice(k, -1)].join(" ");
+}
+/** « Sag mir mal, wer morgen fährt » → « Wer fährt morgen? » ; sonst null. */
+export function ohneBitte(satz) {
+  const s = String(satz || "").trim(), r = s.replace(BITTE, ""); if (!r || r === s || !FRAGEWORT.test(r) || r.split(/\s+/u).length < 3) return null;
+  let h = hauptsatz(r); if (/^ob\s/iu.test(r)) { const w = h.split(" ").slice(1), v = w.at(-1); if (w.length < 2 || !VERB.test(v) || KEIN_VERB.test(v)) return null; h = [v, ...w.slice(0, -1)].join(" "); } return `${h[0].toLocaleUpperCase("de")}${h.slice(1)}?`;
+}
