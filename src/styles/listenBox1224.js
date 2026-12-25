@@ -1,16 +1,16 @@
 // ============================================================
 //  24.12.2026 — UNE LISTE DÉFILE DANS SA BOÎTE, PAS DANS LA PAGE (ordre du Chef, transmis par COORD4, 24.12. 00:51 UTC).
 //  En production, au téléphone, Kraftstoff faisait 62 000 px de haut et Defizit 45 000. Cause : MOBIL-A P2-3 (30.11.) ouvrait toutes les boîtes
-//  sous 620 px. Cet ordre-ci le remplace pour les LONGUES listes (plus de quatre lignes : au téléphone, une ligne est une carte de 300 à 900 px) ; une liste courte garde sa hauteur, sans boîte dans la page.
+//  sous 620 px. Cet ordre-ci le remplace pour les LONGUES listes (25.12., COORD, d'après les deux ordres du Chef, « longues listes dans leur boîte » et « tout comme avant » : plus de TRENTE lignes ; jusque-là la liste est entière, comme le 17.12.) ; une liste courte garde sa hauteur, sans boîte dans la page.
 //  Le titre de la liste et son nombre sont au-dessus de la boîte, donc toujours en vue. Arrivé au bout, le doigt fait défiler la page
 //  (overscroll-behavior:auto). À l'impression, tout est ouvert (@media screen). « .ganz » reste entière (Noten, règle du 04.09.).
 //  Rien ici ne vise l'en-tête, le menu ni la barre.
 // ============================================================
 import { BLATT_FUSS_1224_CSS } from "./blattFuss1224.js";
-/** Plus de quatre lignes : ce qui se dit d'une liste, puis d'un tableau (replié en cartes ou non). mobilA.js s'en sert pour laisser ces boîtes en place. */
-export const LANG = ":has(>:nth-child(5))";
-export const LANG_TABELLE = ":has(>table>tbody>tr:nth-child(5))";
-export const LANG_TBL = ":has(>tbody>tr:nth-child(5))";
+/** Plus de trente lignes : ce qui se dit d'une liste, puis d'un tableau (replié en cartes ou non). mobilA.js s'en sert pour laisser ces boîtes en place. */
+export const LANG = ":has(>:nth-child(31))";
+export const LANG_TABELLE = ":has(>table>tbody>tr:nth-child(31))";
+export const LANG_TBL = ":has(>tbody>tr:nth-child(31))";
 
 const BOX = "max-height:62vh;overflow-y:auto;overscroll-behavior:auto;scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent";
 // les listes qui n'avaient de boîte à aucune largeur ; elles l'ont au téléphone seulement (mesure du 24.12., grand monde inventé : scripts/css-messung-1223/welt-gross.mjs)
@@ -62,14 +62,14 @@ ${BLATT_FUSS_1224_CSS}
  .shell .content .lnp-filter>:is([type=search],.lnp-nur,.lnp-hinweis,.datum-feld,.jw+.jw+.jw){grid-column:1/-1}
  .shell .content .lnp-filter>*{min-width:0;width:100%;max-width:none;margin:0}
  .shell .content .kat-wrap.kat-wrap{gap:var(--sp-2)}}
-/* la carte du Zwilling montre six lignes d'office : une boîte n'y faisait défiler que 90 px. Elle ne l'a qu'une fois « Alle zeigen » ouvert (plus de huit lignes) */
+/* la carte du Zwilling montre six lignes d'office : une boîte n'y faisait défiler que 90 px. Elle ne l'a qu'une fois « Alle zeigen » ouvert (plus de trente lignes) */
 /* au téléphone seulement (24.12., ordre du Chef de remettre les écrans) : au bureau, chacune de ces listes est de nouveau entière dans la page, comme avant */
-@media screen and (max-width:620px){.shell .content .zvh-liste:has(>:nth-child(9)){${BOX}}
+@media screen and (max-width:620px){.shell .content .zvh-liste${LANG}{${BOX}}
  .shell .content :is(.ki-tabelle,${LISTEN_TELEFON.join(",")})${LANG}{${BOX}}
  .shell .content :is(${LISTEN_TELEFON.join(",")})${LANG}>*{flex-shrink:0}
  .shell .content :is(${LISTEN.join(",")})${LANG}{${BOX}}
  .shell .content .co-finanzen .fin-bst-liste${LANG}{display:block;${BOX}}
- .shell .content [data-anker="fg.entschieden"]>.sec-b:has(>.uk-karte:nth-of-type(5)){${BOX}}
+ .shell .content [data-anker="fg.entschieden"]>.sec-b:has(>.uk-karte:nth-of-type(31)){${BOX}}
  .shell .content [data-anker="datencenter.postfach"] ul${LANG}{${BOX}}
  .shell .content .dz-tabelle>.table-scroll:not(.tbl-karten)${LANG_TABELLE}{${BOX}}}
 /* 24.12. (ordre du Chef : remettre les écrans) : au bureau, « Eingegangen je Baustelle » et « Erlös je Schicht » sont de nouveau entiers dans la page */

@@ -382,6 +382,6 @@ const RUHIG = `
 @media (min-width:768px){.content>[data-anker="auditmappe.tor"]:has(.skel-lade){padding-bottom:100vh;padding-bottom:100svh}
 .amp-leer[data-anker$="laedt"],.pjp .hint[aria-busy="true"]{margin-bottom:100vh;margin-bottom:100svh}}
 /* CSS-TELEFON 24.12.2026 : le Zwillingsvergleich au téléphone, dès cinq lignes, défile dans sa boîte (ordre du Chef) ; les autres listes gardent leur hauteur commune */
-@media screen and (max-width:40rem){.shell .content .qmu .zvh-liste:has(>:nth-child(5)){max-height:62vh;overflow-y:auto;overscroll-behavior:auto;scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent}}
+@media screen and (max-width:40rem){.shell .content .qmu .zvh-liste:has(>:nth-child(31)){max-height:62vh;overflow-y:auto;overscroll-behavior:auto;scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent}}
 `;
 export const REFONTE_QM_CSS = TOKENS + KIT + PROJEKTE + QMU + NK + AMP + VERLAUF + DOKU + RUHIG;

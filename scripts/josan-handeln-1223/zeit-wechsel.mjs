@@ -1,0 +1,11 @@
+// A4 (25.12.2026) — Woche, Tag und Zeitraum wechseln in Unterkunft, Fahrten und Fahrgemeinschaft, 1440 und 390 ; sagt, ob der Inhalt sich ändert. Aufruf : BANK_TMP=<d> node … <karte.tsv>, vite auf 5199.
+process.env.TZ="Europe/Berlin"; const {bankStarten}=await import("../planspiel-abnahme-1222/bank.mjs");
+const bank=await bankStarten({karte:process.argv[2],quelle:"http://127.0.0.1:5199"});
+for (const b of [1440,390]) { const s=await bank.sitzung({drole:"chefin",breite:b,planspiel:false,skala:1}),p=s.page; const T=()=>p.evaluate(()=>document.querySelector("main").innerText);
+ const druck=async(q,n)=>{const v=await T(); try{await p.locator(q).first().click({timeout:4000});}catch(e){console.log(b,n,"ROT",e.message.split("\n")[0]);return;} await p.waitForTimeout(1500); const t=await T(); console.log(b,n,v===t?"GLEICH":"neu",(t.match(/KW \d+\s[^\n]{0,40}/g)||[]).slice(0,2));};
+ await s.geh("/unterkunft"); await s.ruhig(5000); if(b===1440) await p.locator('main button, header button, nav button').filter({hasText:/Unterkünfte & Belegung/}).first().click().catch(()=>{}); await p.waitForTimeout(1200);
+ await druck('[data-anker="unterkunft.seg-woche"]',"Reiter Woche"); console.log(await p.evaluate(()=>[...document.querySelectorAll("main button")].filter(x=>/^[◀▶‹›]$|Heute/.test(x.innerText.trim())).map((x,i)=>{x.dataset.pf=i;return x.innerText.trim()+"/"+(x.getAttribute("aria-label")||x.title)})));
+ await druck('[data-pf="1"]',"Unterkunft Pfeil/Heute 1"); await druck('main button:text-is("▶")',"Unterkunft ▶"); await druck('main button:text-is("◀")',"Unterkunft ◀");
+ await s.geh("/fzfahrten"); await s.ruhig(5000); for (const x of ["Tag","Woche","Monat","Alle"]) await druck(`main button:text-is("${x}")`,"Fahrten "+x);
+ await s.geh("/fahrgemeinschaft"); await s.ruhig(5000); const v=await T(); const d=p.locator('main .datum-feld input, main input[type=date]').first(); try { const ty=await d.getAttribute("type"); await d.fill(ty==="date"?"2026-12-28":"28.12.2026"); await d.press("Enter"); await p.waitForTimeout(2000); const t=await T(); console.log(b,"Fahrgemeinschaft Tag",v===t?"GLEICH":"neu",await d.inputValue()); } catch(e){ console.log(b,"FG ROT",e.message.split("\n")[0], await p.evaluate(()=>(document.querySelector("main .datum-feld")||{}).outerHTML?.slice(0,300))); }
+ await s.zu(); } await bank.zu(); process.exit(0);

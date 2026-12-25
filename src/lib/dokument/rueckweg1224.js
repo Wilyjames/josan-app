@@ -5,12 +5,12 @@
 //  Rien n'est jamais effacé : une fassung neuve et vide de tout geste quitte la circulation par l'archive, comme la maison le fait (Q-B1).
 //  Fichier à part : ablage.js est cité par numéro de ligne (Gate Sweep).
 // ============================================================
-import { sGet, sSet, seriellesRepository } from "../storage.js";
+import { sGet, sSet, sEntfernen, seriellesRepository } from "../storage.js";
 import { torWache } from "../torwache.js";
 import { mitGrund, nein } from "../rueckweg.js";
 import { logEreignis } from "../verlauf.js";
 import { queryClient } from "../../data/queryClient.js";
-import { normDokument, Z_ARCHIVIERT, Z_ENTWURF, Z_ZU_ERGAENZEN, Z_UNTERSCHRIEBEN } from "./objekt.js";
+import { D_ZUORDNUNG, entscheidungEintrag, normDokument, Z_ARCHIVIERT, Z_ENTWURF, Z_ZU_ERGAENZEN, Z_UNTERSCHRIEBEN } from "./objekt.js";
 
 const DOKUMENTE_KEY = "state:dokumente";   // = ablage.js
 const neuLesen = () => { try { queryClient.invalidateQueries({ queryKey: ["dokumente"] }); } catch { /* hors React */ } };
@@ -42,11 +42,30 @@ export const dokumentRueckweg = seriellesRepository(DOKUMENTE_KEY, {
     await logEreignis({ ...(await setzen(l, d, davor, akteur, g)), aktion: "ausgangsdokument_archivierung_zurueckgenommen" });
     return { id, zustand: davor };
   },
+  /** Le rangement repart (`dokumentAblage.zuordnen`) : la Baustelle, la période et les Schichten d'avant, vides comprises. La décision d'avant reste, le retour s'ajoute (JUMEAU-3, 25.12.2026). */
+  async zuordnungZuruecknehmen({ id, am, akteur = null, grund = "" }) {
+    const g = mitGrund(grund), l = await lesen(), d = normDokument(l.find((x) => x && x.id === id)), letzte = d && d.entscheidungen[d.entscheidungen.length - 1];
+    if (!d || !am || d.geaendertAm !== am || !letzte || letzte.art !== D_ZUORDNUNG || letzte.am !== am || !letzte.vorher) nein();
+    const jetzt = new Date().toISOString(), v = letzte.vorher, war = { baustelle: v.baustelle || null, zeitraum: v.zeitraum || null, sids: v.sids || null, kunde: v.kunde || null, vorlage: v.vorlage || d.vorlage };
+    const spur = entscheidungEintrag({ art: D_ZUORDNUNG, am: jetzt, von: akteur || "", version: d.version, grund: g, vorher: letzte.nachher || null, nachher: war, schirm: "zwilling" }); if (!spur) nein();
+    const neu = normDokument({ ...d, ...war, geaendertAm: jetzt, entscheidungen: [...d.entscheidungen, spur] });
+    await sSet(DOKUMENTE_KEY, l.map((x) => (x && x.id === id ? neu : x)), { dok: neu }); neuLesen();
+    await logEreignis({ domaene: "dateien", akteur, ref: { typ: "dokument", id: d.id, version: d.version, vorlage: neu.vorlage }, vorher: d.baustelle || "—", nachher: war.baustelle || "—", grund: g, aktion: "ausgangsdokument_zuordnung_zurueckgenommen" });
+    return { id };
+  },
   /** La fassung neuve repart (archive), tant que personne n'y a rien fait ; la précédente n'avait pas bougé. */
   async neueFassungZuruecknehmen({ id, am, akteur = null, grund = "" }) {
     const g = mitGrund(grund), l = await lesen(), d = normDokument(l.find((x) => x && x.id === id));
     if (!d || !am || d.erstelltAm !== am || d.geaendertAm !== am || ![Z_ENTWURF, Z_ZU_ERGAENZEN].includes(d.zustand) || l.some((x) => x && x.vorgaenger === id)) nein();
     await logEreignis({ ...(await setzen(l, d, Z_ARCHIVIERT, akteur, g)), aktion: "ausgangsdokument_fassung_zurueckgenommen" });
     return { id, zustand: Z_ARCHIVIERT };
+  },
+  /** Un Blatt que l'on vient de poser soi-même, encore intouché, repart au Papierkorb : le geste de qui a « dateien » mais pas l'archive (la base refuse alors l'état « archiviert »). Rien n'est effacé, `dokumente_entfernen` garde la fiche (JUMEAU-3, 25.12.2026). */
+  async unberuehrtesInDenPapierkorb({ id, am, akteur = null, grund = "" }) {
+    const g = mitGrund(grund), l = await lesen(), d = normDokument(l.find((x) => x && x.id === id));
+    if (!d || !am || d.erstelltAm !== am || d.geaendertAm !== am || ![Z_ENTWURF, Z_ZU_ERGAENZEN].includes(d.zustand) || l.some((x) => x && x.vorgaenger === id)) nein();
+    await sEntfernen(DOKUMENTE_KEY, [id]); neuLesen();
+    await logEreignis({ domaene: "dateien", akteur, ref: { typ: "dokument", id, version: d.version, vorlage: d.vorlage }, vorher: d.zustand, nachher: "Papierkorb", grund: g, aktion: "ausgangsdokument_vorbereitung_zurueckgenommen" });
+    return { id };
   },
 }, { wache: torWache("dateien", { je: { archivierungZuruecknehmen: "dokument_archivieren" } }) });

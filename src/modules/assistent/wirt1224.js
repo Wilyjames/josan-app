@@ -14,13 +14,13 @@ export function antwortFuer(faden) {
 /** Noch nicht gestellt? Je `t` einmal ; ohne `t` zählt der Satz. `entwurfId` : der wartende Entwurf kommt mit seinem Ja zurück, kein zweiter. */
 export const neueFrage = (startFrage, letzte) => {
   const text = String((startFrage && startFrage.text) || "").trim(); if (!text) return null;
-  const marke = String(startFrage.t ?? text); return marke === letzte ? null : { text, marke, ...(startFrage.entwurfId ? { entwurfId: startFrage.entwurfId } : {}) };
+  const marke = String(startFrage.t ?? text); return marke === letzte ? null : { text, marke, ...(startFrage.entwurfId ? { entwurfId: startFrage.entwurfId } : {}), ...(startFrage.gesprochen === true ? { gesprochen: true } : {}) };
 };
 
 export function useWirt({ startFrage, onAntwort, faden, stellen, diktatAus = null, abbrechen = null }) {
   const gestellt = useRef(null), aus = useRef(diktatAus), gemeldet = useRef(""), stets = useRef({});
   useEffect(() => { stets.current = { stellen, onAntwort, abbrechen }; });
-  useEffect(() => { const n = neueFrage(startFrage, gestellt.current); if (!n) return; gestellt.current = n.marke; stets.current.stellen(n.text, n.entwurfId ? { entwurfId: n.entwurfId } : undefined); }, [startFrage]);
+  useEffect(() => { const n = neueFrage(startFrage, gestellt.current); if (!n) return; gestellt.current = n.marke; stets.current.stellen(n.text, n.entwurfId || n.gesprochen ? { ...(n.entwurfId ? { entwurfId: n.entwurfId } : {}), ...(n.gesprochen ? { gesprochen: true } : {}) } : undefined); }, [startFrage]);
   /* « Abbrechen » am Diktat des Wirts : eine neue Zahl verwirft das Gehörte, nichts geht weg. */
   useEffect(() => { if (Object.is(aus.current, diktatAus)) return; aus.current = diktatAus; if (stets.current.abbrechen) stets.current.abbrechen(); }, [diktatAus]);
   useEffect(() => {

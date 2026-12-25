@@ -83,7 +83,7 @@ export function DauerKontoAnsicht({ lage, fehler = false, meldung = null, busy =
             </li>))}
         </ul>) : null}
       {lage ? (
-        <details className="jah-auf"><summary>{tt("Neuer Dauerauftrag")}</summary><div className="jah-neu" data-anker="assistent.dauer.konto-neu">
+        <div className="jah-neu" data-anker="assistent.dauer.konto-neu">
           <input className="inp" value={satz} placeholder={tt("Was soll Wily vorbereiten?")} aria-label={tt("Was soll Wily vorbereiten?")} onChange={(e) => setSatz(e.target.value)} />
           <JosanWahl className="jah-tag" value={tag} aria-label={tt("Tag")} onChange={(e) => setTag(e.target.value)}>
             {WOCHENTAGE.map((w, i) => <option key={w} value={String(i)}>{tt(w)}</option>)}
@@ -91,7 +91,7 @@ export function DauerKontoAnsicht({ lage, fehler = false, meldung = null, busy =
           </JosanWahl>
           <ZeitFeld className="inp" value={uhrzeit} aria-label={tt("Uhrzeit")} onChange={(e) => setUhrzeit(e.target.value)} />
           <button type="button" className="ja-btn ja-btn-stark" data-anker="assistent.dauer.konto-anlegen" disabled={busy || !satz.trim()} onClick={anlegen}>{tt("Anlegen")}</button>
-        </div></details>) : null}
+        </div>) : null}
     </section>
   );
 }

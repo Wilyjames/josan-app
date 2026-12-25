@@ -30,6 +30,8 @@ export function fristenSetzen(liste, jetzt = Date.now()) {
   GELESEN_AM = FRISTEN ? jetzt : 0;
 }
 export const fristenStand = () => FRISTEN;
+/** Une Frist vient d'être réglée ici : la prochaine demande la relit (la valeur gardée vaut jusque-là) ; avant, l'ancienne valait encore jusqu'à 10 minutes. */
+export function fristenVeraltet() { GELESEN_AM = 0; fristenAuffrischen(); }
 
 async function lesen() {
   try {
