@@ -312,7 +312,7 @@ const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
 function useVorschlaege({ drole, week, lnState, mitarbeiter, todos }) { const rechnungFehlt = useRechnungFehlt(), lt = useLeitstand({ enabled: true }), vw = useVerwaltung(), ub = useUnbestaetigt(week, {});   // C2-UEBUNG M4 : la liste de la file ; null = clé éteinte
   return useMemo(() => vorschlaegeAus({ lt, vw, ub, week, lnState, mitarbeiter, rechnungFehlt, drole, todos }), [lt.anfragen, vw.maDokumente, vw.dokumentTypen, week, lnState, mitarbeiter, ub.zeilen, drole, todos, rechnungFehlt]);   // eslint-disable-line react-hooks/exhaustive-deps -- les mêmes sources qu'hier : `lt`, `vw` et `ub` changent d'objet à chaque rendu
 }
-/** 25.12.2026 (ZWILLING-SMART-4) : le calcul seul, pur ; l'écran et Wily (../vorschlaege.js) lisent la même liste. */
+// 25.12.2026 (ZWILLING-SMART-4) : le calcul seul, pur ; écran et Wily (todo/vorschlaege.js) lisent la même liste.
 export function vorschlaegeAus({ lt, vw, ub, week, lnState, mitarbeiter, rechnungFehlt, drole, todos, jetzt = new Date() }) {
     const anfragen = lt.anfragen || [];
     // n154 : chaque anomalie transporte la DATE DE SON EVENEMENT. Sans elle,
