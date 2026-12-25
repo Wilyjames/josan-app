@@ -177,7 +177,7 @@ describe("①② .hint.rot = l'erreur de styles.js sous chaque racine ; .hint de
         expect(m.refNote.rand[0], "témoin : hors racine, la note n'a pas de cadre").toBe("0px none");
         expect(m.noten.length).toBe(2);
         for (const x of m.noten) {
-          for (const seite of x.rand) expect(seite, `${wo} [${x.wo}] : cadre de note`).toMatch(/^1px dashed /);
+          for (const seite of x.rand) expect(seite, `${wo} [${x.wo}] : cadre de note`).toMatch(k.pouce ? /^0px / : /^1px dashed /);   // 25.12.2026, ordre du Chef : au téléphone une note est un texte calme, sans cadre ni fond (telefonBuero1225.js)
           expect(x.fond, `${wo} [${x.wo}] : fond de note`).toBe("rgba(0, 0, 0, 0)");
         }
       }, 90000);

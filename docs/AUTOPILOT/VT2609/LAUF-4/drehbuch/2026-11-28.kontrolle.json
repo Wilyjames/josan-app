@@ -25515,7 +25515,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Keine Berechtigung: ein Auftrag wird nur von der Geschäftsführung unter Bedingungen angenommen ({drole})",
-    "quelle": "src/modules/projekte/repository.js:548"
+    "quelle": "src/modules/projekte/repository.js:550"
    },
    "lesen": [
     {
@@ -25537,7 +25537,7 @@
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: ein Auftrag wird nur von der Geschäftsführung unter Bedingungen angenommen ({drole})",
-     "quelle": "src/modules/projekte/repository.js:548",
+     "quelle": "src/modules/projekte/repository.js:550",
      "sieht": true,
      "garde": "eigen"
     }
@@ -25614,7 +25614,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:projekte",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/projekte/repository.js:565"
+      "clefQuelle": "src/modules/projekte/repository.js:567"
      },
      {
       "was": "état final",
@@ -25653,7 +25653,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:projekte",
-      "clefQuelle": "src/modules/projekte/repository.js:565"
+      "clefQuelle": "src/modules/projekte/repository.js:567"
      },
      "endzustand": "la variante garde les conditions et le motif du premier onglet ; le second, rejoué sur l'état frais relu après la collision, la trouve déjà acceptée ; une seule cloche au Teamleiter"
     }
@@ -26040,7 +26040,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:projekte",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/projekte/repository.js:530"
+      "clefQuelle": "src/modules/projekte/repository.js:532"
      },
      {
       "was": "état final",
@@ -26077,7 +26077,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:projekte",
-      "clefQuelle": "src/modules/projekte/repository.js:530"
+      "clefQuelle": "src/modules/projekte/repository.js:532"
      },
      "endzustand": "la liste est relue dans la file de state:projekte après la collision et la seconde variante y est ajoutée : deux variantes « erfasst », rien de perdu"
     }
@@ -52577,7 +52577,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/projekte/repository.js:583"
+    "quelle": "src/modules/projekte/repository.js:585"
    },
    "lesen": [
     {
@@ -52599,7 +52599,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/projekte/repository.js:583"
+     "quelle": "src/modules/projekte/repository.js:585"
     }
    ],
    "deckt": [
@@ -52927,7 +52927,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:projekte",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/projekte/repository.js:603"
+      "clefQuelle": "src/modules/projekte/repository.js:605"
      },
      {
       "was": "état final",
@@ -52964,7 +52964,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:projekte",
-      "clefQuelle": "src/modules/projekte/repository.js:603"
+      "clefQuelle": "src/modules/projekte/repository.js:605"
      },
      "endzustand": "la variante est écartée une seule fois, avec le motif et la main du premier onglet ; le second, rejoué sur l'état frais, la trouve déjà « verworfen » et la rend sans rien changer"
     }

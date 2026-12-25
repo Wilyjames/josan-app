@@ -39,7 +39,7 @@ const wochenTabelleAuf = (doc) => {
 /** Die Einträge hinter Wort und Klammer, wo man nicht hier, sondern in seinem Feld einträgt. [] : keine Liste, das Wort führt zum Schirm. */
 export function zielListe(x, t = (s) => s) {
   if (x.key === "lohnsatz") return (x.personen || []).map((p) => ({ id: p.id, name: p.name, view: "loehne", ziel: { genau: true, name: p.name }, feld: `[data-lohnfeld="${p.id}:std"]` }));
-  if (x.key === "kraftstoff") return [...(x.wochen || [])].reverse().map((w) => ({ id: w, name: `${t("Woche")} ${wocheWort(w)}`, view: "fuel", ziel: undefined, feld: `[data-anker="kraftstoff-auswertung-berechnen"][data-id="${w}"]`, oeffner: wochenTabelleAuf }));   // die jüngste Woche zuerst
+  if (x.key === "kraftstoff" || x.key === "strecken") return [...(x.wochen || [])].reverse().map((w) => ({ id: w, name: `${t("Woche")} ${wocheWort(w)}`, view: "fuel", ziel: undefined, feld: `[data-anker="kraftstoff-auswertung-berechnen"][data-id="${w}"]`, oeffner: wochenTabelleAuf }));   // die jüngste Woche zuerst
   return [];
 }
 /** Die letzte Schicht dieser Baustelle bis heute. Der Aufrufer fragt nur für Baustellen ohne jeden Erlös : dort fehlt der LN oder die Rechnung. null : keine. */

@@ -5,7 +5,7 @@
 //  porte que l'écran du module utilise ; elle juge le droit. La carte dit d'avance ce que le geste ne fait PAS (coûts, plan) et, pour
 //  l'Einladung, qu'un e-mail parti ne se rappelle pas.
 // ============================================================
-import { mehrereAusgeben } from "./voll1224/rsMaterialMehr.js";
+import { mehrereAusgeben } from "./voll1224/rsMaterialMehr.js"; import { nennt } from "./voll1224/projektHilfe.js";
 import { urteil, ANTWORT_FEHLT } from "../../lib/assistent/antwortFehlt.js"; import { spurJetzt } from "../../lib/antwortSpur.js";
 import { mitQuelle } from "./voll1224/rsLesen.js"; import { MATERIAL_GEBEN, materialGeben, mitZiffern, artikelFehlt, werIstNeu } from "./handelnRessourcen.js";
 import { personenImSatz } from "./handelnEmpfaenger.js"; import { mitGrenze } from "../../lib/wortGrenze.js";
@@ -52,7 +52,8 @@ async function fahrtLesen(o) {
 
 // ---- 2. l'objectif de la semaine -----------------------------------------------------
 async function zielLesen(o) {
-  const { kopf, text } = teilen(o.satz); const mo = wocheVon(kopf, o.jetzt); const an = abteilungIm(kopf); const zeilen = [["Woche", mo ? `KW ${kwVon(mo)}, ab ${anzeigeTag(mo)}` : "nicht verstanden"], ["Für", an ? DROLE_LABEL[an] || an : "alle, ohne eigene Nachricht"]];
+  const { kopf, text: t0 } = teilen(o.satz); const fr = /\bwochenziel/iu.test(kopf) ? null : FRIST.exec(datumZahlen(t0)), bis = fr ? tagLesen(fr[1], o.jetzt) : null, text = fr && bis ? txt(datumZahlen(t0).replace(fr[0], "")).replace(/[,;.]+$/u, "") : t0;   // « Leg ein Ziel an: … bis 15.01. » : das Ziel der Woche, in der es fertig sein soll
+  const mo = bis ? montag(bis) : wocheVon(kopf, o.jetzt); const an = abteilungIm(kopf); const zeilen = [["Woche", mo ? `KW ${kwVon(mo)}, ab ${anzeigeTag(mo)}` : "nicht verstanden"], ["Für", an ? DROLE_LABEL[an] || an : "alle, ohne eigene Nachricht"]];
   if (!mo || !text) return { halt: "Was ist das Ziel? Zum Beispiel: Setz das Wochenziel für die Verwaltung: Alle Dokumente sind am Freitag gültig", zeilen };
   const l = await o.lesen.koordination(o.kontext.drole); if (!l) return { halt: "Die Ziele sind nicht gelesen. Es wird nichts geändert.", zeilen };
   const da = (l.ziele || []).filter((z) => z && z.periode === "woche" && z.datum && montag(txt(z.datum).slice(0, 10)) === mo && (z.rolle || null) === an);
@@ -66,7 +67,7 @@ async function massnahmeLesen(o) {
   const offen = alle.filter((n) => n && !n.abschluss && !n.deletedAt); if (!offen.length) return { halt: "Es gibt keine offene Abweichung." };
   const bsp = "Zum Beispiel: Lege eine Maßnahme zu Hanau an: Absperrung erneuern, Max Muster, bis 15.01.2027"; const k = klein(kopf.replace(/["„“”»«]/gu, "")); const ort = (n) => txt((n.ziel || {}).bezeichnung || (n.ziel || {}).id); const nenn = (n) => [ort(n), txt(n.titel)].filter(Boolean).join(": ");
   const gesagt = klein(((/["„“»«]([^"„“”»«]{4,})["“”»«]/u.exec(kopf)) || [])[1] || "");   // « zu „Absperrung unvollständig“ » : le début du titre suffit, s'il n'en désigne qu'un
-  const mitTitel = offen.filter((n) => klein(n.titel).length > 3 && (k.includes(klein(n.titel)) || (gesagt && klein(n.titel).includes(gesagt)))); const l = mitTitel.length ? mitTitel : offen.filter((n) => ort(n) && k.includes(klein(ort(n)))); const n = l.length === 1 ? l[0] : offen.length === 1 && text && /ma(?:ß|ss)nahme\s+an$/iu.test(kopf) ? offen[0] : null;
+  const mitTitel = offen.filter((n) => klein(n.titel).length > 3 && (k.includes(klein(n.titel)) || (gesagt && klein(n.titel).includes(gesagt)))); const l = mitTitel.length ? mitTitel : offen.filter((n) => ort(n) && nennt(kopf, ort(n))); const n = l.length === 1 ? l[0] : offen.length === 1 && text && /ma(?:ß|ss)nahme\s+an$/iu.test(kopf) ? offen[0] : null;
   if (!n) return { halt: `${l.length ? "Mehrere Abweichungen passen. Nenn bitte ihren Titel." : "Zu welcher Abweichung?"} ${bsp}`, zeilen: [["Offene Abweichungen", kurz((l.length ? l : offen).map(nenn), 4)]] };
   const p = eine(text, o); if (p.halt) return { ...p, zeilen: [["Abweichung", nenn(n)]] }; const m = FRIST.exec(text); const frist = m ? tagLesen(m[1], o.jetzt) : null;
   const was = text.replace(FRIST, "").split(/[,;]\s*/u).map(txt).filter((x) => x && !(p.person && klein(x.replace(/^(?:verantwortlich(?:\s+ist)?:?|durch|von|für)\s+/iu, "")) === klein(p.person.name))).join(", ").replace(/[.\s]+$/u, "");
@@ -90,6 +91,8 @@ async function schulungEine(o) {
   let thema = txt(text.replace(ORT, "").replace(ZEITRAUM, "")).replace(/^[,;\s]+|[.,;\s]+$/gu, "");
   // A6 24.12 : « Trag für … eine Schulung Brandschutz am 15.01. ein » : das Thema steht gleich nach dem Wort Schulung
   if (!thema && p.person) { const k = kopf.replace(ORT, "").replace(ZEITRAUM, "").split(p.person.name).join("·"), m = /\b(?:schulung|unterweisung|lehrgang)\s+(?:(?:in|zu|zum|zur|über)\s+)?(.+)$/iu.exec(k); if (m) thema = txt(m[1].replace(/\s*\b(?:für|von|mit)\s+·.*$/iu, "").replace(/·/gu, " ").replace(/\s+(?:ein|an)[\s.!]*$/iu, "")).replace(/^(?:ein|an|für|von|mit)$/iu, "").replace(/[.,;:\s]+$/u, ""); }
+  // Z0 25.12 : « die Erste-Hilfe-Schulung », « eine Brandschutzschulung » : das Thema steht im Wort selbst
+  if (!thema && p.person) { const m = /(?:^|\s)((?:\p{Lu}[\p{L}\d]*[-\s])*(?:jährlich\p{L}*\s+)?[\p{L}-]*?)(schulung|unterweisung|lehrgang)(?![\p{L}])/iu.exec(kopf.replace(ZEITRAUM, " ").split(p.person.name).join("·").replace(/(^|\s)(?:eine[nr]?|die|den|das|zur|zum)(?=\s)/giu, "$1·")), w = m ? (/[-\s]$/u.test(m[1]) ? m[1].replace(/-/gu, " ") : m[1] ? m[1] + m[2] : "").trim() : ""; if (w.length > 2) thema = w[0].toUpperCase() + w.slice(1); }
   const zeilen = [["Person", p.person ? p.person.name : "fehlt"], ["Thema", thema || "fehlt"], ["Zeitraum", wann ? spanne(wann) : "fehlt"], ...(ort ? [["Ort", ort]] : [])];
   // Z0 24.12 : « am 23.10. » dit en décembre est la formation d'octobre dernier, pas celle de l'an prochain ; la carte le dit, et l'année dite l'emporte toujours.
   let ohneJahr = ""; if (wann && !/\d{1,2}\.\d{1,2}\.\d{2,4}/u.test(kopf + text) && (new Date(`${wann.von}T12:00:00Z`) - o.jetzt) / 864e5 > 183) { const z = (iso) => `${Number(iso.slice(0, 4)) - 1}${iso.slice(4)}`; wann.von = z(wann.von); wann.bis = z(wann.bis); zeilen[2] = ["Zeitraum", spanne(wann)]; ohneJahr = `Ohne Jahr gesagt: gelesen als ${spanne(wann)}. Für das nächste Jahr sag das Jahr dazu.`; }
@@ -167,9 +170,9 @@ async function einladungLesen(o) {
 /** `auftrag` : la ligne de l'échelle d'autonomie. L'Einladung prend la ligne stricte (une décision), pas celle des nouvelles : elle ne se rappelle pas. */
 export const GESTEN_DRITTE = Object.freeze([
   { id: "fahrt", titel: "Fahrt bestätigen", auftrag: "fahrgemeinschaft-zusammenstellen", ansichten: ["fahrgemeinschaft"], recht: ["fahrgemeinschaft"], alle: true, re: /^(?:bitte\s+)?bestätig\S*\b.*\b(?:fahrt|fahrgemeinschaft)\b/iu, lesen: fahrtLesen },
-  { id: "ziel", titel: "Wochenziel setzen", auftrag: "aufgabe-zuweisen", ansichten: ["ziele"], recht: ["ziele"], re: /^(?:bitte\s+)?(?:setz|leg)\S*\b.*\bwochenziel/iu, lesen: zielLesen },
+  { id: "ziel", titel: "Wochenziel setzen", auftrag: "aufgabe-zuweisen", ansichten: ["ziele"], recht: ["ziele"], re: /^(?:bitte\s+)?(?:(?:setz|leg)\S*\b.*\bwochenziel|(?:setz|leg|erstell|mach)\S*\s+(?:für\s+.+?\s+)?(?:ein|das|als)\s+(?:neues\s+)?ziel\b[^:]*:)/iu, lesen: zielLesen },
   { id: "massnahme", titel: "Maßnahme anlegen", auftrag: "aufgabe-zuweisen", ansichten: ["abweichungen"], recht: ["nichtkonformitaet_massnahme"], re: /^(?:bitte\s+)?(?:leg|trag|erfass)\S*\b(?:.*[^\p{L}\n\r])?ma(?:ß|ss)nahme/iu, lesen: massnahmeLesen },
-  { id: "schulung", titel: "Schulung anlegen", auftrag: "aufgabe-zuweisen", ansichten: ["schulungen"], recht: ["verwaltung"], alle: true, re: /^(?:bitte\s+)?(?:leg|trag|plan)\S*\b.*\bschulung/iu, lesen: async (o) => { const x = await mitQuelle("r_verwaltung", schulungLesen)(o); return x.ausfall ? schulungLesen(o) : x; } },
+  { id: "schulung", titel: "Schulung anlegen", auftrag: "aufgabe-zuweisen", ansichten: ["schulungen"], recht: ["verwaltung"], alle: true, re: /^(?:bitte\s+)?(?:leg|trag|plan)\S*\b.*(?:\bschulung|\p{L}(?:schulung|unterweisung)(?![\p{L}]))/iu, lesen: async (o) => { const x = await mitQuelle("r_verwaltung", schulungLesen)(o); return x.ausfall ? schulungLesen(o) : x; } },
   { id: "unterweisung", titel: "Unterweisung zuweisen", auftrag: "aufgabe-zuweisen", ansichten: null, re: /^(?:bitte\s+)?weis\S*\b.*unterweisung/iu, lesen: unterweisungLesen },
   { id: "ausgabe", titel: "Material ausgeben", auftrag: "aufgabe-zuweisen", ansichten: ["material"], recht: ["material"], alle: true, re: /^(?:bitte\s+)?bereite\b.*\bausgabe\b/iu, lesen: mitQuelle("r_material", mehrereAusgeben(ausgabeLesen)) },
   { id: "ausgabe_geben", titel: "Material ausgeben", auftrag: "aufgabe-zuweisen", ansichten: ["material"], recht: ["material"], re: MATERIAL_GEBEN, passt: materialGeben, lesen: mitQuelle("r_material", mehrereAusgeben(ausgabeLesen)) },

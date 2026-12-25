@@ -50,4 +50,11 @@ describe("Abweichung und Rechnung", () => {
   it("jede Geste, die ein Schirm nennt, gibt es", async () => {
     const fs = await import("node:fs"), l = ["unterkunft/components/UnterkunftHaeuser.jsx", "unterkunft/components/UnterkunftVertraege.jsx", "fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx", "fahrgemeinschaft/components/FgVorschlaege.jsx", "audit/components/NkRegister.jsx", "ln/hooks.js"].flatMap((p) => [...fs.readFileSync(`src/modules/${p}`, "utf8").matchAll(/"((?:uk|fg|nk|re)_[a-z_]+)"/gu)].map((m) => m[1])).filter((x) => !/^re_[a-z]+_/u.test(x)); expect(VIER_GESTEN.filter((g) => !l.includes(g))).toEqual([]);
   });
+  it("nach der Geste des Schirms geht nur die Lösung zurück, und das steht da", async () => {
+    const { wegGehen } = await import("../haus1225.js"), { getanVon } = await import("../getan.js"), { direktZurueck } = await import("../direkt.js");
+    const tun = { ausfuehren: async () => ({ ok: true, text: "In deinen Aufgaben", getan: ["x"], nicht: [], zurueck: { porte: "p" } }), zuruecknehmen: async () => ({ ok: true }) }, S = [{ ursache: "rechnung", loesung: "aufgabe-rechnung", dinge: ["x"] }];
+    await wegGehen(S, { tun, zeigen: () => {}, id: "a", tat: "Aufheben" }); expect(getanVon("a").knopf).toBe("Aufgabe zurücknehmen"); await direktZurueck("a", getanVon("a")); expect(getanVon("a").text).toBe("Die Aufgabe ist zurückgenommen. „Aufheben“ bleibt.");
+    await wegGehen([{ ursache: "bett", loesung: "bett-buchen", dinge: ["x"] }], { tun, zeigen: () => {}, id: "b", tat: "Löschen" }); expect(getanVon("b").knopf).toBe("Lösung zurücknehmen");
+    await wegGehen(S, { tun, zeigen: () => {}, id: "c" }); expect(getanVon("c").knopf).toBe("Rückgängig"); await direktZurueck("c", getanVon("c")); expect(getanVon("c").text).toBe("Zurückgenommen.");
+  });
 });
