@@ -180,3 +180,4 @@ Banc : l'app h176 montée, base inventée, clés de production (`lots-ville/kart
 | « Feierabend » écrit deux fois au journal | ma migration et le lot 62 de SMART-2 l'écrivaient tous les deux | CORRIGÉ avant la pose (app d6bda899580) : une seule ligne, celle de SMART-2 ; ma migration ne garde que la PSA |
 | Anforderungen et chats dans la ville | pas dessinés | FAIT (page 0b15e3297ac, pas en ligne). OUVERT : l'ouverture du chat, à voir avec l'app de JUMEAU-2 |
 | Image la plus longue | 183 ms | FAIT pour les figures (31 ms à 1440, 22 à 390) ; la page 33 à 67 ms au clic, 150 au premier moteur ouvert (page 4f180f6a8cb, pas en ligne). OUVERT : ce premier moteur, et le téléphone ralenti |
+| Téléphone ralenti quatre fois | pas remesuré | MESURÉ (page 5d2d81a0911) : figures 60 images/s, 24 ms ; OUVERT : l'échange de page (140 à 154 ms) et la page elle-même (47 à 52 images/s, pointes à 283 ms) |
