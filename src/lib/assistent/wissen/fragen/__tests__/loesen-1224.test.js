@@ -9,11 +9,12 @@ import { ding, tagDing } from "../werkzeug.js";
 import { LESER } from "../leser/index.js";
 import { fragenStellen } from "../index.js";
 import { welt } from "./welt.js";
+import { unterwegs } from "../../../../../modules/assistent/unterwegs.js";
 import { loesungenFuer, knoepfeFuer } from "../../../../zwilling/loesen/register.js";
 import { LOEST_SCHALTER, URSACHEN } from "../../../../zwilling/loesen/vertrag.js";
 
 const z = (id, name, wer) => ({ text: `${name}: x`, ...ding(id, name, wer) }), EL = { drole: "einsatzleiter" };
-beforeEach(() => { for (const k of Object.keys(KARTE)) delete KARTE[k]; KARTE[LOEST_SCHALTER] = "an"; schalterLeserSetzen(() => KARTE); });
+beforeEach(() => { for (const k of Object.keys(KARTE)) delete KARTE[k]; Object.assign(KARTE, { "josan:zwilling_eins_1223": "an", "smart.staffelstab_lage": "ein", [LOEST_SCHALTER]: "an" }); schalterLeserSetzen(() => KARTE); });
 
 describe("Wily et le registre", () => {
   it("chaque question a une cause du registre et un lecteur", () => { for (const [q, u] of Object.entries(FRAGE_URSACHE)) expect([q, !!LESER[q], u in URSACHEN]).toEqual([q, true, true]); });
@@ -36,5 +37,12 @@ describe("Wily et le registre", () => {
     const FORM = { "plan-f4": /^mitarbeiter:.+/, "plan-f6": /^schicht:\d{4}-\d\d-\d\d:\d+-\d$/, "ln-f1": /^ln:\d{4}-\d\d-\d\d:\d+-\d$/, "fuel-f1": /^anfrage:.+/, "fuel-f2": /^anfrage:.+/, "wi-f4": /^kosten:.+/, "wi-f10": /^rechnung:.+/, "wi-f11": /^baustelle:.+/, "pers-f1": /^dokument:.+/, "pers-f6": /^(?:abwesenheit|antrag):.+/ };
     const aus = {}; for (const id of Object.keys(FRAGE_URSACHE)) { const a = fragenStellen(`⇢${id}`, { drole: "chefin", person: { name: "Muster Chefin" } }, welt()), l = ((a && a.antwort && a.antwort.zeilen) || []); aus[id] = [l.length, l.filter((r) => r.ding && FORM[id].test(r.ding.id)).length, l.filter((r) => r.ding && !FORM[id].test(r.ding.id)).length]; }
     for (const [id, [n, gut, schlecht]] of Object.entries(aus)) expect([id, schlecht, n === 0 || gut > 0]).toEqual([id, 0, true]);
+  });
+  it("une liste coupée le dit : l'appui ne vaut que pour les lignes montrées", () => {
+    const r = [z("mitarbeiter:m1", "Alba Testmann")]; expect(loesenFuer("plan-f4", { gemessen: true, zeilen: r }, EL).nurGezeigt).toBe(undefined); expect(loesenFuer("plan-f4", { gemessen: true, zeilen: [...r, { text: "… und 10 weitere" }] }, EL)).toMatchObject({ nurGezeigt: true, dinge: [{ id: "mitarbeiter:m1" }] });
+  });
+  it("« Ja » appuie sur le bouton principal du registre, « Nein » ne fait rien ; une valeur à donner : Wily le dit", () => {
+    const f = { art: "antwort", nachfrage: true, vorschlaege: [{ text: "Ja, erinnern", frage: "Erinnere alle" }], loesen: { ursache: "zusage", dinge: [{ id: "mitarbeiter:m1" }], haupt: { id: "zusage-erinnern", knopf: "x", wirkung: "y" } } }, sag = (t, g = f) => unterwegs(t, { kontext: EL, welt: null, faden: [{ id: "a", f: g }] });
+    for (const t of ["Ja", "Mach das"]) expect([t, sag(t).loesen.f.loesen.haupt.id]).toEqual([t, "zusage-erinnern"]); expect(sag("Nein").f.saetze[0].text).toBe("Gut, ich mache nichts."); expect(sag("Ja", { ...f, loesen: { ...f.loesen, haupt: null } }).f.saetze[0].text).toMatch(/noch eine Angabe/); KARTE[LOEST_SCHALTER] = "aus"; expect(sag("Ja").satz).toBe("Erinnere alle");
   });
 });
