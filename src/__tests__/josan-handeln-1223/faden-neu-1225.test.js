@@ -1,0 +1,8 @@
+// Z0 · 25.12.2026 (examen, 200 phrases neuves) : une question restée ouverte n'avale pas la phrase suivante, et « will nicht mehr Urlaub » n'inscrit pas un congé.
+import { it, expect, vi } from "vitest"; vi.mock("../../supabase.js", () => ({ supabase: {} })); vi.mock("../../modules/assistent/handelnKonto.js", async (o) => ({ ...(await o()), kontoHandelnAn: () => true }));
+const { unterwegs } = await import("../../modules/assistent/unterwegs.js");
+const jetzt = new Date("2026-12-24T22:30:00+01:00"), welt = { data: { stammdaten: { mitarbeiter: ["Sverre Morgental", "Dario Beispiel", "Alba Testmann"].map((name, i) => ({ id: `m${i}`, name })) }, weeks: [], abwesenheiten: [] } }, kontext = { drole: "verwaltung" };
+const z = (faden) => ({ faden, welt, kontext, jetzt, tueren: {} }), F0 = { sprache: "de", art: "praezisierung", kurz: true, saetze: [{ text: "Sverre Morgental möchte frei haben.", kopf: true }, { text: "An welchem Tag?" }], weiter: "Sverre Morgental möchte Urlaub: " }, offen = [{ id: "a1", text: "Sverre möchte frei haben", f: F0 }];
+it.each(["dario hört auf ende januar, mach austritt", "ich hab gemacht das mit die weihnachtspost, fertig", "alba krank eintragen heute und suche wer kann für sie"])("neu : %s", (q) => expect(JSON.stringify(unterwegs(q, z(offen)) || null)).not.toContain("Sverre"));
+it.each(["am Montag", "Montag", "vom 4. bis zum 8. Januar"])("Antwort : %s", (q) => expect(JSON.stringify(unterwegs(q, z(offen)))).toContain("Sverre"));
+it.each(["sverre will nicht mehr urlaub weg damit", "Sverre will doch keinen Urlaub", "Urlaub von Sverre weg"])("%s", (q) => expect(unterwegs(q, z([]))).toEqual({ satz: "Storniere den Urlaub von Sverre Morgental" }));

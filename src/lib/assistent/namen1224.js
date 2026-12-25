@@ -170,7 +170,8 @@ export function namenRichten(text, woerter = {}) {
     const an = [teile[0], teile[n - 1]].map((t) => ({ t, l: traeger(t.s) })).find((o) => o.l.length === 1 && !geschuetzt(o.t.f)), wen = an ? an.l : leute;
     for (const x of wen) {
       const k = x.ganz[0].k; const wort = n <= x.w.length; if (k.length < (wort ? 10 : 7)) continue;   // so viele Wörter wie der Name : nur, wenn es sich fast gleich anhört, und dann nur als Vorschlag
-      const max = wort ? 1 : Math.floor(an ? 0.63 * (k.length - an.t.k.length) : 0.2 * Math.max(k.length, g.length)); if (max < 1) continue;   // autour d'un mot sûr : ce qui manque au nom doit vraiment y être, au moins à moitié
+      const max = wort ? 1 : Math.floor(an ? (teile.filter((_, j) => schutz[i + j]).length > 1 ? 0.35 : 0.63) * (k.length - an.t.k.length) : 0.2 * Math.max(k.length, g.length)); if (max < 1) continue;   // Z0 25.12 : « enno sei fahrt morga » devenait « Enno Sandmark », la course et le jour perdus : avec deux mots de tous les jours, il faut l'entendre presque en entier
+      // autour d'un mot sûr : ce qui manque au nom doit vraiment y être, au moins à moitié
       const c = fehler(g, k, max); if (c <= max) stuecke.push({ i, n, x, sicher: !!an && !wort, c, r: c / Math.max(k.length, g.length) });
     }
   }
