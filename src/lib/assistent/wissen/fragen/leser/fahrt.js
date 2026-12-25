@@ -16,7 +16,7 @@ const wort = (x) => (!x.f.zeit.genannt && /#voll/.test(x.f.text) ? "In den näch
 /** Derselbe Fahrer, derselbe Tag, dieselbe Baustelle, dieselbe Abfahrt : une seule Fahrt, même si elle est dans les deux registres (MA-2 : 6 pour 3). Une heure vide d'un côté : la même. */
 const wer = (f) => txt(f.fahrerId) || txt(f.fahrerName).toLowerCase(), ort = (f) => txt(f.baustelle || f.zielOrt).toLowerCase();
 const dieselbe = (a, b) => !!wer(a) && (wer(a) === wer(b) || (!!txt(a.fahrerName) && txt(a.fahrerName).toLowerCase() === txt(b.fahrerName).toLowerCase())) && ort(a) === ort(b) && (!txt(a.abfahrtZeit) || !txt(b.abfahrtZeit) || txt(a.abfahrtZeit) === txt(b.abfahrtZeit));
-const fahrten = (x, tag) => { const fg = fgAlsFahrten(x.q.fahrtListe.gemeinschaften, tag); return [...x.q.fahrtListe.hand.filter((f) => lebt(f) && f.datum === tag && !fg.some((g) => dieselbe(f, g))), ...fg]; };
+export const fahrten = (x, tag) => { const fg = fgAlsFahrten(x.q.fahrtListe.gemeinschaften, tag); return [...x.q.fahrtListe.hand.filter((f) => lebt(f) && f.datum === tag && !fg.some((g) => dieselbe(f, g))), ...fg]; };
 const autoVon = (x, f) => liste(f.mitfahrer).length ? `, dabei: ${liste(f.mitfahrer).map((m) => txt(m.name)).join(", ")}` : ", allein";
 /** Was an dieser Fahrt nicht stimmt, mit derselben Regel wie die Karte im Schirm (fgAktualitaet) : der Plan des Tages und das Fahrzeug. Ohne gelesenen Plan kein Wort dazu. */
 export function probleme(x, f) {
