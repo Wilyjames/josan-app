@@ -19,7 +19,7 @@ export function maWendung(q, { tag = "", uhr = null, kollege = null, worte = "" 
   // Geld
   if ((m = /\bbrauch\w* .*?\b(\d{2,4}) ?(?:euro|eur|€)/.exec(s)) && wenig && !hat("tanken|tankgeld|spritgeld|sprit|diesel|benzin|hotel|wann|warum|bekommen|noch|vorher|voraus|vorab|fuer|wegen")) return `Ich brauche einen Vorschuss von ${m[1]} Euro`;
   if (/\b(?:lohn|geld|gehalt) (?:schon )?(?:frueher|eher|vorher)\b/.test(s) && hat("kann|koennen|will|moechte|brauch\\w*")) return "Ich brauche einen Vorschuss";
-  if (/\bgetankt\b/.test(s) && (m = /\b(\d{1,3},\d\d)(?!\d)|\b(\d{1,3}) ?euro/.exec(String(q).toLowerCase())) && !hat("wer|warum|wann|nicht|falsch|ohne|privat")) return `Lade meinen Tankbeleg hoch: ${m[1] || m[2]} Euro`;
+  if (/\bgetankt\b/.test(s) && !/\beuro \d\d\b/.test(s) && (m = /\b(\d{1,3},\d\d)(?!\d)|\b(\d{1,3}) ?euro/.exec(String(q).toLowerCase())) && !hat("wer|warum|wann|nicht|falsch|ohne|privat")) return `Lade meinen Tankbeleg hoch: ${m[1] || m[2]} Euro`;
   // Unterkunft
   if (/\b(?:zimmer|haus|wohnungs?) ?schluessel\b/.test(s) && hat("passt|geht|klemmt|abgebrochen|kaputt|funktioniert")) return `In der Unterkunft gibt es ein Problem: ${worte}`;
   if ((/^(?:wer|mit wem)\b/.test(s) && /\b(?:wohn\w*|schlaef\w*|schlaf\w*|zimmer|unterkunft)\b/.test(s) && !kollege) || /\bzimmer raus\b|\bauszug\b|\bzimmer (?:abgeben|raeumen|verlassen)\b/.test(s)) return `Schreib der Disposition: ${worte}`;
