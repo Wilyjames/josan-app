@@ -46,7 +46,7 @@ export function mitArbeitgeber(res, prozent) {
   if (!res || !res.summe || !(+prozent > 0) || res.arbeitgeberProzent != null) return res;
   const teil = (c) => Math.round((c * prozent) / 100); let plus = 0;
   const zeilen = (res.zeilen || []).map((z) => {
-    const t = teil(Math.max(0, ct(z.lohn) - ct(z.lohnFrei))); if (!t) return z; plus += t;
+    const t = teil(Math.max(0, ct(z.lohn) - ct(z.lohnFrei != null ? z.lohnFrei : z.lohnVma))); if (!t) return z; plus += t;
     const kosten = ct(z.kosten) + t, erloes = ct(z.erloes), gewinn = erloes - kosten;
     return { ...z, lohn: (ct(z.lohn) + t) / 100, arbeitgeber: t / 100, kosten: kosten / 100, gewinn: gewinn / 100, marge: erloes > 0 ? Math.round((gewinn / erloes) * 1000) / 10 : null,
       defizit: erloes > 0 && gewinn < 0, erloesFehlt: erloes === 0 && kosten > 0, ...(z._ct ? { _ct: { ...z._ct, lohn: (z._ct.lohn || 0) + t, kosten, gewinn } } : {}) };
