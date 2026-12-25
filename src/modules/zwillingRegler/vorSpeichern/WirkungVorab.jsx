@@ -12,12 +12,13 @@
 //  AUS (absente, autre valeur, carte illisible) : rien rendu, rien calculé. Lecture seule : rien n'est écrit, aucun
 //  montant, aucune donnée de paie. Styles propres (préfixe zvs-), jetons de l'app, clair et sombre, sans px sauf 1px.
 // ============================================================
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { schalterAn } from "../../../data/backendFlag.js";
 import { sollAbgleich } from "../../../lib/sollBesetzung.js";
 import { fnCode } from "../../projekte/logic.js";
 import { stundenWirkung, abdeckungWirkung, stundenText } from "../../einsatzsteuerung/planWirkung/wirkungRechnen.js";
+import KastenErsatz from "../../zwillingFolgen/KastenErsatz.jsx"; import { kastenOffen } from "../../zwillingFolgen/kastenOffen1225.js"; import { folgenVorGesteAn, loestAllesAn } from "../../zwillingFolgen/schalter.js";   // ZWILLING-SMART-2 (25.12)
 import { wochenplanImpakt1216An, personWirkungSchnell } from "./impaktSchnell1216.js";   // FIX-VITESSE 1216 (perf:wochenplan_impakt_1216 ; AUS : rien)
 
 export const IMPAKT_VOR_SPEICHERN_SCHALTER = "concept:impakt_vor_speichern_1214";
@@ -79,7 +80,10 @@ export default function WirkungVorab({ week, bi, d }) {
   const an = impaktVorSpeichernAn();
   const schnell = wochenplanImpakt1216An();   // FIX-VITESSE 1216 (perf:wochenplan_impakt_1216) : AN, la seule personne « comme si » sur son Kasten
   const w = useMemo(() => (an ? wirkungVorab(week, bi, d, schnell) : null), [an, week, bi, d, schnell]);
-  if (!w) return null;
+  const zwilling = folgenVorGesteAn() && loestAllesAn(), offen = useMemo(() => (zwilling ? sicher(() => kastenOffen(week, bi, d), null) : null), [zwilling, week, bi, d]);   // Schlüssel aus : wie gestern
+  const [war, setWar] = useState(false); if (offen && !war) setWar(true);   // nach dem Druck ist die Stelle besetzt : « Rückgängig » bleibt stehen
+  const hier = zwilling && (offen || war) ? <KastenErsatz key={`${week.tag}|${bi}|${d}`} offen={offen} /> : null;
+  if (!w) return hier;
   const fn = w.funktion ? fnCode(w.funktion) || w.funktion : "";
   return (
     <div className="zvs" data-anker="zwilling.vor-speichern" data-geste="person_dazu">
@@ -92,8 +96,8 @@ export default function WirkungVorab({ week, bi, d }) {
           </li>
         ) : null}
         {w.minuten ? <li>{stundenText(w.minuten, true)} {tt("geplant in dieser Woche")}</li> : null}
-        <li className="zvs-leise">{tt("ArbZG prüft sich, sobald die Person gewählt ist.")}</li>
-      </ul>
+        {hier ? null : <li className="zvs-leise">{tt("ArbZG prüft sich, sobald die Person gewählt ist.")}</li>}
+      </ul>{hier}
     </div>
   );
 }
