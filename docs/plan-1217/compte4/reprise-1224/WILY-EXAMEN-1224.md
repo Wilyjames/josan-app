@@ -832,3 +832,9 @@ Liste : wily-fehler/LESER-fde4cea96e0.md. Banc, base inventée, sans IA.
 ## Questions de direction sur le train 54 (71050978a7c) · 18:55
 
 80 jamais vues : 46 (58 %) | 2 | 26 | 0 | 6 (juste, question utile, à côté, écran, rien). 80 déjà vues : 52, comme sur le 53. Jours : 6 justes sur 20. Causes et ratés : wily-fehler/FRAGEN-LEITUNG-2-71050978a7c.md.
+
+## Questions de direction, troisième passage, et lecteur b3b6a769c7e (25.12., 19:57)
+
+- Version de S2 66ccff42e23 : 76 sur 80 justes sur les questions déjà vues ; **31 sur 80 (39 %) sur des questions jamais vues**, plus dures en jours que la fois d'avant. 4 questions utiles, 36 à côté, 0 écran, 9 sans réponse. Liste et causes : `wily-fehler/FRAGEN-LEITUNG-3-66ccff42e23.md`.
+- Lecteur de MA-1 b3b6a769c7e, 160 phrases jamais vues, éteint → allumé : bien servi 83 → 89, faux 47 → 48, dangereux 8 → 8. Oui pour le bureau avec 6cc5afc96ba, pas encore pour l'app Mitarbeiter : `wily-fehler/LESER-b3b6a769c7e.md`.
+- Mesuré au banc : monde inventé, sans IA, Chromium. Pas mesuré : production, vrai téléphone, vrai micro.
