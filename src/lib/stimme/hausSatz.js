@@ -11,7 +11,7 @@
 // ============================================================
 
 /** Der Klang eines Wortes, grob : was ein fremder Mund zusammenwirft (ch und sch, h und nichts, w und f, stimmhaft und stimmlos, i und ü), fällt hier zusammen. */
-const LAUTE = [[/ß/g, "s"], [/tsch|sch|ch|(?<=i)g\b/g, "x"], [/ph|v|w|pf/g, "f"], [/tz|z|c(?!k)/g, "s"], [/ck|q|g/g, "k"], [/ng|nk/g, "n"], [/h/g, ""], [/d|th/g, "t"], [/b/g, "p"], [/ei|ai|ey|ay/g, "A"], [/eu|äu|oi/g, "O"], [/ie|ü|y|j/g, "i"], [/ä|ö/g, "e"], [/u/g, "o"], [/m/g, "n"], [/er\b/g, "a"], [/r\b/g, "x"], [/(.)\1+/g, "$1"]];
+const LAUTE = [[/ß/g, "s"], [/tsch|sch|ch/g, "x"], [/ig\b/g, "ix"], [/ph|v|w|pf/g, "f"], [/tz|z|c(?!k)/g, "s"], [/ck|q|g/g, "k"], [/ng|nk/g, "n"], [/h/g, ""], [/d|th/g, "t"], [/b/g, "p"], [/ei|ai|ey|ay/g, "A"], [/eu|äu|oi/g, "O"], [/ie|ü|y|j/g, "i"], [/ä|ö/g, "e"], [/u/g, "o"], [/m/g, "n"], [/er\b/g, "a"], [/r\b/g, "x"], [/(.)\1+/g, "$1"]];
 export const grobKlang = (t) => LAUTE.reduce((x, [a, b]) => x.replace(a, b), String(t || "").toLowerCase()).replace(/[^a-zAO]/g, "");
 const VOKAL = /[aeioAO]/;
 /** Abstand zweier Klänge, 0 (gleich) … 1 ; ein Vokal wiegt halb. */
