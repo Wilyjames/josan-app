@@ -55,6 +55,7 @@ const REGELN = [
   [["unterkunft"], (s, d, h) => { const m = d.p && /\bhat\s+(?:das\s+|die\s+|den\s+)?(\p{L}+)\s+(?:kaputt\s+gemacht|zerbrochen|beschädigt|zerstört|eingeschlagen)\b/iu.exec(s), e = m && /(\d[\d.,]*)\s*(?:€|euro)/iu.exec(s); return m ? h.fuer(d, `Schaden in der Unterkunft von ${d.p}: ${h.gross(m[1])} kaputt${e ? `, ${e[1]} Euro` : ""}`) : null; }],
   // umziehen : in dem einen Haus aus, in dem anderen ein
   [UK, (s, d, h) => { if (!d.p || !(/\b(?:setz|bring|verleg|zieh|pack)\S*\s.*\b(?:um|rüber)$/iu.test(s) || (/^(?:falsch|nein|quatsch|stimmt\s+nicht)\b/iu.test(s) && /\bnicht\b/iu.test(s)))) return null; const da = (h.haeuser || []).filter((n) => klein(s).includes(klein(n))), nach = /\b(?:ins?|zum?r?)\s+(?:das\s+|die\s+|den\s+|der\s+)?([^,]+?)\s+(?:um|rüber)$/iu.exec(s), n = nach ? haus(nach[1], h) : da.at(-1); if (!n) return null; const t = h.T(s, "(?:ab|am|zum)\\s+") || "heute"; return `Zieh ${d.p}${am(t, h)} in ${/^haus/iu.test(n) ? "das" : "die"} ${n} um`; }],
+  [UK, (s, d, h) => { const m = d.personen.length && !/\?|\bnicht\b/iu.test(s) && /^(?!wer|wann|wohin|wo\b)[\p{L}\s-]+?\s+zieh(?:t|en)\s+(?:((?:am|ab)\s+\S+|heute|morgen)\s+)?um$/iu.exec(s); return m ? `Zieh ${und(d.personen)}${m[1] ? am(h.T(s) || m[1], h) : ""} um` : null; }],
   // zwei tauschen das Zimmer
   [UK, (s, d, h) => (d.personen.length === 2 && /\btausch/iu.test(s) && W("zimmer|bett|betten|haus|unterkunft").test(s) ? h.fuer(d, `${und(d.personen)} tauschen das Bett`) : null)],
   // eine Woche vorher Bescheid : je Haus gibt es das nicht, aber eine Aufgabe

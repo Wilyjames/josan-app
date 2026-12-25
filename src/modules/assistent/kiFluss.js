@@ -18,6 +18,7 @@ import { ttFor } from "../../i18n.js"; import { istAenderungsauftrag, NICHTS_GET
 import { woerterDerWelt } from "../../lib/assistent/faktenraum.js";
 import { handbuchSuche, handbuchSaetze } from "../../lib/assistent/handbuch.js"; import { wortNormal } from "../../lib/assistent/worte.js"; import { fragenAn } from "../../lib/assistent/wissen/fragen/schalter.js";
 import { kiBereit } from "./ki.js"; import { pseudonymisieren } from "../../lib/ki/pseudonym.js";
+import { sagbar } from "./trainiert1225.js";
 import { berlinTag } from "../../lib/dates.js";   // SM-11 / T-04
 import { handbuecher } from "../../lib/assistent/handbuch.js"; import { HANDBUECHER as HANDBUECHER_PROD } from "../../lib/assistent/handbuchIndex.js";   // n°112 T-12 (nuit 21.11) : l'index servi (prod, ou titres allemands sous assistent:handbuch_deutsch_titel_1121)
 import { spracheRaten } from "../../lib/assistent/grammatik.js";
@@ -29,7 +30,7 @@ export function kiBereitFuer(ki) { return typeof ki === "function" && kiBereit()
 
 export function kiVerstanden(f, satz, sprache) {
   const t = (x) => ttFor(sprache, x);
-  return { ...f, saetze: [{ schluessel: "ki_verstanden", werte: null, text: `${t("Verstanden als")}: „${satz}“`,
+  return { ...f, saetze: [{ schluessel: "ki_verstanden", werte: null, text: `${t("Verstanden als")}: „${sagbar(satz)}“`,
     quelle: "ki", quelleText: t("KI — nur umformuliert"), grenze: true }, ...(f.saetze || [])] };
 }
 
@@ -121,8 +122,8 @@ export const kiOffen = (e) => !!e && (!e.erkannt || e.frage === "wissen:frage_na
 /** Deux lectures possibles : Wily demande, deux boutons, rien n'est deviné. */
 export function auswahlAntwort(saetze, sprache) {
   const t = (x) => ttFor(sprache, x), l = saetze.slice(0, 3);
-  return { sprache, art: "praezisierung", gesten: [], saetze: [{ schluessel: "ki_auswahl", werte: null, art: "frage", text: `${t("Meinst du")} ${l.map((s) => `„${String(s).replace(/[.\s]+$/, "")}“`).join(` ${t("oder")} `)}?`, quelle: "ki", quelleText: t("KI — nur umformuliert"), kopf: true }],
-    vorschlaege: l.map((s) => ({ art: "frage", text: s, ersetzen: s })) };
+  return { sprache, art: "praezisierung", gesten: [], saetze: [{ schluessel: "ki_auswahl", werte: null, art: "frage", text: `${t("Meinst du")} ${l.map((s) => `„${String(sagbar(s)).replace(/[.\s]+$/, "")}“`).join(` ${t("oder")} `)}?`, quelle: "ki", quelleText: t("KI — nur umformuliert"), kopf: true }],
+    vorschlaege: l.map((s) => ({ art: "frage", text: sagbar(s), ersetzen: s })) };
 }
 /** Personne n'a compris, ni Wily ni l'IA : les deux questions du profil les plus proches, au lieu d'un refus seul. Rien de proche : « nicht verstanden » et trois questions à toucher ; le Mitarbeiter garde la sienne (leicht1224.js). */
 export async function nachbarnZeigen({ q, w0, kontext, sprache }) {
