@@ -18,3 +18,11 @@ Pas encore vérifié : que les questions (pas les ordres) n'ont rien perdu ; les
 La clé `josan:wily_trainiert_1225` reste éteinte jusqu'au verdict de Z0. Branche : `c4/wily95-1225`.
 
 Essais sans gain (16:18) : phrases libres pesées 1,8 fois, et modèle deux fois plus grand : 74,9 % en premier, comme avant. La taille n'est donc pas la limite ; il faut le grand lecteur (MA-1) et des phrases d'autres mains (S5, série 2).
+
+## COORD, 25.12. 21:05 : départ de l'entraînement fait par COORD
+Examen fixe, 4 753 phrases jamais apprises (serie1, serie2 = Aufträge ; fragen = questions), profil juste pour chaque phrase. Lecteur livré aujourd'hui, seul :
+| | premier choix | dans les trois premiers |
+|---|---|---|
+| Aufträge (4 018) | 80,1 % | 92,9 % |
+| Fragen (735) | 59,7 % | 77,8 % |
+En cours : nouveau professeur sur 74 565 phrases. Écrites par COORD pour les classes les plus faibles : 1 716 phrases neuves. Cartes jumelles réunies : TÜV (3), Fahrzeug anlegen (2).
