@@ -229,6 +229,12 @@ export function letzterSchluss(l) {
 export const naechsterRang = (l) =>
   ereignisseVon(l).reduce((m, e) => Math.max(m, Number(e.rang) || 0), 0) + 1;
 
+/** « Stimmt noch » (lehreRevision1225.js) : le moment de la dernière confirmation encore valable, ou `null`. Elle ne change jamais l'état de la leçon. */
+export function bestaetigtAm(l) {
+  const ev = nurListe(l && l.ereignisse).filter((e) => e && e.art === "bestaetigt"), weg = new Set(nurListe(l && l.ereignisse).filter((e) => e && e.art === "bestaetigung_zurueck").map((e) => txt(e.zu)));
+  return ev.map((e) => txt(e.am)).filter((am) => am && !weg.has(am)).sort().pop() || txt(l && l.geprueftAm) || null;
+}
+
 /** Une leçon NORMALISÉE, ou `null` si ce n'en est pas une (sans id, sans
  *  texte, sans écran connu). Rien n'est complété : une portée absente reste
  *  absente, un auteur inconnu reste `null`. */
@@ -245,7 +251,7 @@ export function normLehre(l) {
     autor: txt(l.autor) || null,
     autorRolle: txt(l.autorRolle) || null, ...(txt(l.autorKonto) ? { autorKonto: txt(l.autorKonto) } : {}),
     am: txt(l.am) || null,
-    ereignisse: ereignisseVon(l),
+    ereignisse: ereignisseVon(l), ...(bestaetigtAm(l) ? { geprueftAm: bestaetigtAm(l) } : {}),
   };
 }
 

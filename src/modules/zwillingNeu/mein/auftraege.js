@@ -1,6 +1,7 @@
 // ZWILLING NACH PLANSPIEL 1223 · Z1-MEIN — les ordres du Zwilling : groupés par sujet, un geste par groupe, et ce qui a été fait aujourd'hui. PUR.
 // Deux sources, une seule forme : la lecture unique de Z5 (server/schirm.js, « mein » : vrais nombres, profils, tous les ids) ; tant qu'elle n'est pas
 // posée, zwilling_auftraege_lesen : 200 ordres au plus, sans profil ; à 200, le nombre est un minimum (« mindestens »), jamais un total.
+import { nurVorschlagAn, PLANUNG } from "../../../lib/vernetzung/nurVorschlag1225.js";
 import { rueckMoeglich } from "../../../lib/vernetzung/gesten.js";
 export const LESE_GRENZE = 200;
 export const OFFEN = Object.freeze(["vorschlag", "wartet_ja", "einspruch_frist"]);
@@ -44,7 +45,7 @@ export function auftraegeGruppieren(liste, gesteVon = () => null) {
 /** Un groupe qu'on ne peut pas décider n'est pas « pour toi ». */
 const nurWer = (e) => (e.darf === false ? { ...e, meins: false } : e);
 /** Les Abläufe d'un métier ; table pas chargée : aucun. */
-const traegt = (zustaendig, profil) => new Set(L(zustaendig && zustaendig[profil]));
+const traegt = (zustaendig, profil) => new Set([...L(zustaendig && zustaendig[profil]), ...(profil === "einsatzleiter" && nurVorschlagAn() ? PLANUNG : [])]);   // 25.12. (ordre du Chef) : toute la planification attend le Ja de l'Einsatzleitung, elle est donc chez elle
 /** La même forme depuis la lecture de Z5. `auftraege` null : la liste d'un groupe se lit quand on l'ouvre. `meins` : un des Abläufe du groupe est au métier de cette personne —
  *  d'après le serveur, ou d'après `zustaendig` (zustaendig.gen.json : le serveur ne reconnaît pas les ids du code, « D4.phasec.lnBuero »). */
 export function gruppenAusServer(teil, gesteVon = () => null, { profil = null, leitung = false, zustaendig = null } = {}) {

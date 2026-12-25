@@ -5,7 +5,7 @@ import { anzeigeTag, berlinTag, berlinTagPlus } from "../../../lib/dates.js";
 const MONATE = ["jan(?:uar)?", "feb(?:ruar)?", "märz|maerz", "apr(?:il)?", "mai", "juni?", "juli?", "aug(?:ust)?", "sept?(?:ember)?", "okt(?:ober)?", "nov(?:ember)?", "dez(?:ember)?"];
 const NAME = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
 const EIN_MONAT = `(?:${MONATE.join("|")})(?![\\p{L}])`, nummer = (w) => MONATE.findIndex((x) => new RegExp(`^(?:${x})$`, "iu").test(w)) + 1;
-const zwei = (n) => String(n).padStart(2, "0"), ZAHL = { ein: 1, eine: 1, einen: 1, zwei: 2, drei: 3, vier: 4, fünf: 5, sechs: 6 };
+const zwei = (n) => String(n).padStart(2, "0");
 export const spanne = (v) => (v.von === v.bis ? anzeigeTag(v.von) : `${anzeigeTag(v.von)} bis ${anzeigeTag(v.bis)}`);
 export const tage = (a) => ({ von: txt(a.von).slice(0, 10), bis: txt(a.bis || a.von).slice(0, 10) });
 export const kurz = (l, n = 5) => (l.length > n ? `${l.slice(0, n).join(" · ")} · und ${l.length - n} weitere` : l.join(" · "));
@@ -38,9 +38,9 @@ export function ohneNamen(roh, leute = []) {
 export function zeitraumLesen(roh, jetzt) {
   const s = zahlen(txt(roh)), re = new RegExp(`(^|[^\\p{L}\\d.])(${WORT})`, "giu"), l = [...s.matchAll(re)].map((m) => m[2]);
   if (l.length) {
-    const von = einTag(l[0], jetzt); if (!von) return null; const dauer = /(\d{1,2}|ein(?:en?)?|zwei|drei|vier|fünf|sechs)\s+(tage?n?|wochen?)(?![\p{L}])/iu.exec(s);
+    const von = einTag(l[0], jetzt); if (!von) return null; const dauer = dauerImSatz(s);
     if (l.length > 1) { let bis = einTag(l[1], jetzt); if (!bis) return null; if (bis < von) bis = /\d/.test(l[1]) ? (/\d{4}$/.test(l[1]) ? null : `${Number(bis.slice(0, 4)) + 1}${bis.slice(4)}`) : berlinTagPlus(bis, 7); return bis && bis >= von ? { von, bis } : null; }
-    if (dauer) { const n = ZAHL[klein(dauer[1])] || Number(dauer[1]); return { von, bis: berlinTagPlus(von, (/^w/iu.test(dauer[2]) ? n * 7 : n) - 1) }; }
+    if (dauer) return { von, bis: berlinTagPlus(von, (dauer.woche ? dauer.n * 7 : dauer.n) - 1) };
     if (new RegExp(`(?:^|\\s)bis\\s+(?:zum\\s+|einschließlich\\s+)?${WORT}`, "iu").test(s) && von >= berlinTag(jetzt)) return { von: berlinTag(jetzt), bis: von };   // « … krank bis Freitag » : ab heute
     if (/(?:^|\s)seit\s/iu.test(s) && von < berlinTag(jetzt)) return { von, bis: berlinTag(jetzt) };
     return { von, bis: von };
@@ -69,3 +69,10 @@ const KEIN_MENSCH = /^(?:heute|morgen|gestern|übermorgen|vorgestern|jetzt|allen
 export const kleinUnbekannt = (kopf, auchGross = false) => { for (const m of txt(kopf).matchAll(auchGross ? /(?:^|\s)(?:von|für)\s+(\p{L}[\p{L}'’]{2,})/gu : /(?:^|\s)(?:von|für)\s+(\p{Ll}[\p{L}'’]{2,})/gu)) if (!KEIN_MENSCH.test(m[1])) return m[1]; return null; };
 /** La période d'un ordre, sans les noms des personnes de la maison qu'il nomme. */
 export const zeitImSatz = (roh, welt, jetzt) => zeitraumLesen(ohneNamen(roh, personenImSatz(txt(roh), maVon(welt)).personen), jetzt);
+/** 25.12.2026 (Z0, « krank ab heute drei Tage » trug nur einen Tag ein) : die gesagte Dauer, { n, woche, wort }, oder null. « in drei Tagen », « seit zwei Wochen », « alle zwei Wochen » sind keine Dauer. */
+const DAUER_ZAHL = { ein: 1, eine: 1, einen: 1, zwei: 2, drei: 3, vier: 4, fünf: 5, sechs: 6, sieben: 7, acht: 8, neun: 9, zehn: 10, elf: 11, zwölf: 12, vierzehn: 14 };
+export function dauerImSatz(s) {
+  const m = new RegExp(`(?:^|[\\s,])(?:(\\p{L}+)\\s+)?(\\d{1,2}|${Object.keys(DAUER_ZAHL).join("|")})\\s+(tage?n?|wochen?)(?![\\p{L}])`, "iu").exec(txt(s)); if (!m) return null;
+  const n = /^\d/u.test(m[2]) ? Number(m[2]) : DAUER_ZAHL[m[2].toLowerCase()], woche = /^w/iu.test(m[3]); if (!(n > 0) || /^(?:in|vor|nach|seit|alle|jede\p{L}*|innerhalb|binnen|noch|über|unter|mindestens)$/iu.test(m[1] || "")) return null;
+  return { n, woche, wort: `${m[2].toLowerCase()} ${woche ? (n === 1 ? "Woche" : "Wochen") : n === 1 ? "Tag" : "Tage"}` };
+}

@@ -137,7 +137,7 @@ describe("lecture Supabase : SELECT seul, clé AUS = rien", () => {
 });
 
 describe("même sortie qu'avant (moteur aktiviert, clé AUS)", () => {
-  it("aucun fichier de l'app n'importe geldAuftrag.js ; le catalogue garde ses 17 lignes", () => {
+  it("aucun fichier de l'app n'importe geldAuftrag.js, sauf la cloche « Auftrag geändert » ; le catalogue garde ses 17 lignes", () => {
     const racine = path.join(process.cwd(), "src");
     const treffer = [];
     const lauf = (d) => { for (const f of readdirSync(d, { withFileTypes: true })) {
@@ -145,7 +145,7 @@ describe("même sortie qu'avant (moteur aktiviert, clé AUS)", () => {
       if (f.isDirectory()) { if (f.name !== "__tests__") lauf(p); } else if (/\.(jsx?|mjs)$/.test(f.name) && !p.endsWith("geldAuftrag.js") && /(from\s+|import\s*\(\s*)["'][^"']*geldAuftrag(\.js)?["']/.test(fs.readFileSync(p, "utf8"))) treffer.push(p);   // DOSSIER (19.12) : un IMPORT, pas un mot de commentaire (propagation/audit12.js:74 cite le nom)
     } };
     lauf(racine);
-    expect(treffer).toEqual([]);
+    expect(treffer.map((p) => path.relative(racine, p))).toEqual(["modules/projekte/auftragGeaendert1225.js"]);   // JUMEAU-3, 25.12. : « Auftrag geändert » geht als Glocke hinaus
     expect(EREIGNISSE).toHaveLength(17);
     expect(ereignisDef("auftrag_geaendert")).toMatchObject({ art: "sperrpause", stand: "server_ohne_emitter" });
   });

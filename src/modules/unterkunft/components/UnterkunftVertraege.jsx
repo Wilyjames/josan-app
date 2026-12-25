@@ -27,7 +27,7 @@ import DatumFeld from "../../../components/DatumFeld.jsx";
 // `SCHREIB_BEREICHE.unterkunft` dit non. La lecture, elle, ne change pas.
 import { darfSchreiben } from "../../../lib/roles.js";
 import { vertraegeAusHausdaten, vertragZurFiche } from "../anlegenMitVertrag.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { UNTERKUNFT_VERTRAG_KEY } from "../repository.js";   // T28 (12.11) : la panne n'est pas « rien »
-import ZahlFeld from "../../../components/ZahlFeld.jsx"; import FolgenTor from "../../zwillingFolgen/FolgenTor.jsx"; /* T2 (24.12.2026), clé zwilling:folgen_vor_geste_1224 */ /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */ 
+import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */ 
 const FORM_LEER = { unterkunftId: "", partner: "", von: "", bis: "", betrag: "",
   nebenkosten: "", kaution: "", zyklus: "monatlich", kuendigungsfristTage: "" };
 const Z_FARBE = { Bezahlt: "green", Teilbezahlt: "amber", Überfällig: "red",
@@ -81,7 +81,9 @@ export default function UnterkunftVertraege({ kopf = null, unterkuenfte = [], ve
     // n°328 : un Vertrag n'a pas de champ `name` — le repli sur l'identifiant
     // était donc la seule branche atteignable, et la boîte récitait un UUID.
     // La carte, elle, sait nommer ce contrat depuis toujours.
-    const a = await frage({ titel: tt("Vertrag beenden?"),
+    // 25.12.2026 (JUMEAU-2) — wer dort noch wohnt und gebraucht wird, steht in der Frage, mit dem freien Haus. Läuft ein zweiter Vertrag für dasselbe Haus weiter, verliert niemand sein Bett.
+    const weiter = vertraege.some((x) => x.id !== v.id && x.unterkunftId === v.unterkunftId && (x.status || "Aktiv") !== "Beendet" && !vertragStorniert(x) && (!x.bis || String(x.bis).slice(0, 10) > heute()) && String(x.von || "").slice(0, 10) <= heute());
+    const fo = weiter ? null : folgeFuer("uk_vertrag_weg", { id: v.unterkunftId, ab: heute() }, "Beenden"); const a = await frage({ folgen: fo, titel: tt("Vertrag beenden?"),
       text: vertragBezeichnung(v, hausVon(v.unterkunftId)),
       details: tt("Der Vertrag bleibt dokumentiert — nur die Laufzeit endet."),
       eingabe: { label: tt("Grund (Pflicht)"), pflicht: true }, okLabel: tt("Beenden") });
@@ -90,7 +92,7 @@ export default function UnterkunftVertraege({ kopf = null, unterkuenfte = [], ve
     try {
       await unterkunftVertragRepository.beenden(v.id, heute(), akteur, grund, endeRuf(v.id));
       delete endeRufRef.current[v.id];
-      toast && toast(tt("Vertrag beendet — bleibt dokumentiert."));
+      toast && toast(tt("Vertrag beendet — bleibt dokumentiert.")); folgeTun(fo);
     } catch (e) { toast && toast(e.message, "err"); }
   };
   // R33 · décision du 27.10 — l'annulation d'un contrat PAS ENCORE COMMENCÉ.
@@ -374,7 +376,7 @@ export default function UnterkunftVertraege({ kopf = null, unterkuenfte = [], ve
                   {darfIchSchreiben && !beendet && <button className="btn-ghost sm" onClick={() => planErzeugen(v)}
                     title={tt("Fällige Monate als Zahlungsplan anlegen — bereits vorhandene bleiben unangetastet")}>
                     📅 {tt("Zahlungsplan bis heute")}</button>}
-                  {darfIchSchreiben && !beendet && !vorBeginn && <button className="btn-ghost sm" data-anker="unterkunft-vertrag-beenden" data-id={v.id} onClick={() => beenden(v)}>⏹ {tt("Vertrag beenden")}</button>}{darfIchSchreiben && !beendet && !vorBeginn ? <FolgenTor geste="unterkunft_ende" still daten={{ hausId: v.unterkunftId, name: (hausVon(v.unterkunftId) || {}).name }} toast={toast} /> : null}
+                  {darfIchSchreiben && !beendet && !vorBeginn && <button className="btn-ghost sm" data-anker="unterkunft-vertrag-beenden" data-id={v.id} onClick={() => beenden(v)}>⏹ {tt("Vertrag beenden")}</button>}
                   {darfIchSchreiben && vorBeginn && <button className="btn-ghost sm" data-anker="unterkunft.vertrag.stornieren"
                     title={tt("Der Vertrag hat noch nicht begonnen — stornieren statt beenden")}
                     onClick={() => stornieren(v)}>✖ {tt("Vertrag stornieren")}</button>}

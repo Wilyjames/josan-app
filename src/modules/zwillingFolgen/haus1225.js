@@ -25,7 +25,7 @@ const VIER = new Set(["uk", "fg", "nk", "re"]);
 async function vier(art, was, daten, { jetzt, Q }) {
   const V = await import("./hausVier.js"), heute = berlinTag(jetzt); if (art === "nk" || art === "re") return V.vierFolge(was, daten, { heute });
   if (art === "uk") { const W = await still(einmal("wohnen", () => Q.wohnen())); return W ? V.vierFolge(was, daten, { ...W, heute }) : null; }
-  const [weeks, F] = await Promise.all([still(einmal("plan", async () => (await Q.haus()).plan())), was === "fg_fahrer" ? still(einmal("fgs", () => Q.fgs())) : null]); return weeks ? V.vierFolge(was, daten, { weeks, fgs: F && F.fgs, hand: F && F.hand, scheine: F && F.fuhr ? F.fuhr.fuehrerscheine || {} : null, heute }) : null;
+  const [weeks, F] = await Promise.all([still(einmal("plan", async () => (await Q.haus()).plan())), /^fg_(?:fahrer|nein)$/.test(was) ? still(einmal("fgs", () => Q.fgs())) : null]); return weeks ? V.vierFolge(was, daten, { weeks, fgs: F && F.fgs, hand: F && F.hand, scheine: F && F.fuhr ? F.fuhr.fuehrerscheine || {} : null, heute }) : null;
 }
 /** @returns sicht für FolgenZeile (+ schritte, knopf, statt) oder null */
 export async function hausRechnen(was, daten, { jetzt = new Date(), Q = QUELLEN } = {}) {
@@ -40,11 +40,11 @@ export async function duerfen(schritte) {
   const geht = (s) => { const l = alle.find((x) => x.id === s.loesung) || (loesungMit(s.loesung, s.ursache, s.dinge, wer) || {}).loesung; return !!l && darf(l, wer); }; return L(schritte).every((s) => s.extra || geht(s)) ? L(schritte).filter(geht) : [];
 }
 const satzVon = (l) => l.map((t) => txt(t).replace(/\.$/u, "")).filter(Boolean).join(". ") + ".";
-/** Die gewählte Lösung, Schritt für Schritt. Was sie getan hat, steht mit « Rückgängig » im Band der App. */
-export async function wegGehen(schritte, { tun = null, zeigen = null, id = `haus-${Date.now()}` } = {}) {
+/** Die gewählte Lösung, Schritt für Schritt. Was sie getan hat, steht mit « Rückgängig » im Band der App. `tat` : die Geste des Schirms davor ; sie hat ihren eigenen Rückweg, also sagt der Knopf, dass nur die Lösung zurückgeht (JUMEAU-2 25.12.). */
+export async function wegGehen(schritte, { tat = "", tun = null, zeigen = null, id = `haus-${Date.now()}` } = {}) {
   const A = tun || (await import("../../lib/zwilling/loesen/ausfuehren.js")), erg = [], texte = []; frischLesen(); merken(id, { art: "band", text: tt("Wird eingetragen …") }); (zeigen || (await import("./GetanBand.jsx")).bandZeigen)();
   for (const s of L(schritte)) { let r; try { r = await A.ausfuehren(s); } catch (e) { r = { ok: false, getan: [], nicht: [["", txt(e && e.message)]] }; } if (r.ok) { texte.push([r.text, L(r.namen).join(", "), r.hinweis].filter(Boolean).join(": ")); if (r.zurueck) erg.push({ zurueck: r.zurueck, getan: r.getan }); } else texte.push((L(r.nicht)[0] || [])[1] || r.text || "Das wurde nicht gespeichert."); }
-  const alles = erg.length > 0 && erg.length === texte.length;
-  merken(id, { art: "band", text: satzVon(texte), erg: alles ? erg : null, knopf: "Rückgängig", zurueck: alles ? async (l) => { const nein = []; for (const x of [...l].reverse()) { const r = await A.zuruecknehmen(x.zurueck, x.getan); if (!r.ok) nein.push(r.text); } return nein; } : null });
+  const alles = erg.length > 0 && erg.length === texte.length, nur = L(schritte).every((s) => /^aufgabe-/u.test(txt(s.loesung))) ? "Aufgabe" : "Lösung";
+  merken(id, { art: "band", text: satzVon(texte), erg: alles ? erg : null, knopf: tat ? `${nur} zurücknehmen` : "Rückgängig", ...(tat ? { danach: `${tt(`Die ${nur} ist zurückgenommen.`)} „${tt(tat)}“ ${tt("bleibt.")}` } : {}), zurueck: alles ? async (l) => { const nein = []; for (const x of [...l].reverse()) { const r = await A.zuruecknehmen(x.zurueck, x.getan); if (!r.ok) nein.push(r.text); } return nein; } : null });
   return { id, erg };
 }

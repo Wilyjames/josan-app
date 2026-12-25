@@ -13,7 +13,7 @@ import { ausfuehrerAn, vernetzungQuellen, ereignisAn } from "./leser.js";
 import { gesteVon, gesteDeckel, rueckMoeglich } from "./gesten.js"; import { INZWISCHEN } from "../rueckweg.js"; import { ich } from "./ich.js"; import { alsZwilling } from "./pontHoerer.js"; import { hebungHalt } from "./plafonds1223.js"; import { gruppeAusfuehren, sammelGruppen } from "./sammeln.js";   // LOT 56
 import { stufe5An, stufe5Pruefen, stufe5Messen, STUFE5_TEXT } from "./stufe5.js";   // concept:v2_stufe5_messung_1220 (AUS : rien)
 import { jaVeraltetAn, entwurfGleich, JA_VERALTET_TEXT, OHNE_MIGRATION } from "./jaVeraltet1220.js";   // fix:v2_ja_veraltet_1220 (AUS : rien)
-import { schalterAn } from "../schalterKarte.js"; import { ABLAUF_DOMAENE } from "./domaenen.gen.js";   // fix:vernetzung_einmal_1223 · Stopp (Z2, 23.12)
+import { schalterAn } from "../schalterKarte.js"; import { nurVorschlagAn, PLANUNG } from "./nurVorschlag1225.js"; import { ABLAUF_DOMAENE } from "./domaenen.gen.js";   // fix:vernetzung_einmal_1223 · Stopp (Z2, 23.12)
 import { urteil, ANTWORT_FEHLT, WARTET_AUF_NETZ, ausstandBild, neuImAusstand } from "../assistent/antwortFehlt.js"; import { spurJetzt, codeIstUrteil } from "../antwortSpur.js"; import { ablaufEndeMelden } from "./ereignis.js"; import { vernetzungRueckReserviertAn } from "../zweiTabs1218/schalter.js"; import { rueckVerweigert } from "../zweiTabs1218/rueckRecht.js";   /* A44 */   // RACCORD C1 §2 (fix:vernetzung_rueckgaengig_1218)   // V7 : import statique (règle de la pose : aucun import dynamique)
 
 async function rpc(name, args) {
@@ -72,8 +72,9 @@ export async function stufeHandeln({ geste, ablauf = null, schritt = null, ausge
   if (stufe === 4 && g.einspruchFuer) { try { stunden = g.einspruchFuer(ctx); } catch { stunden = null; } if (!Number.isInteger(stunden) || stunden < 1 || stunden > 168) return { lief: false, grund: "frist_zu_kurz", stufe }; }   // T5 lot 6c : le délai suit le fait ; trop court = une personne décide
   const s5 = stufe === 4 && r.wirksam >= 5 && stufe5An() ? stufe5Pruefen({ r, g, gesteDeckel: gesteDeckel(g, ctx), extraDeckel, ablauf: a, ausgeloestVon, quellen }) : null;   // concept:v2_stufe5_messung_1220 : clé AUS → null, rien ne change
   const vorher = s5 && s5.verfuegbar ? await stufe5Messen(porten, g.id) : null;   // mesure AVANT, lecture seule
-  const auftrag = await porten.anlegen({ p_geste: g.id, p_ablauf: a, p_schritt: s, p_entwurf: entwurf, p_stufe: stufe,
-    p_schluessel: String(schluessel).trim(), p_einspruch_stunden: stunden });
+  const fragen = (p_stufe) => porten.anlegen({ p_geste: g.id, p_ablauf: a, p_schritt: s, p_entwurf: entwurf, p_stufe, p_schluessel: String(schluessel).trim(), p_einspruch_stunden: stunden });
+  let auftrag = await fragen(stufe);
+  if (stufe === 4 && auftrag && auftrag.fehler && auftrag.code === "22023" && nurVorschlagAn()) { auftrag = await fragen(3); if (auftrag && !auftrag.fehler) return { lief: true, stufe: 3, effekt: EFFEKT[3], auftrag, deckel, grund: r.grund }; }   // 25.12. : le serveur borne à 3 (planification, paie) → une proposition, jamais rien
   if (!auftrag || auftrag.fehler) return mitStufe5({ lief: false, grund: "server", code: auftrag ? auftrag.code : "", stufe }, s5, vorher, null);
   if (jaVeraltetAn() && auftrag.neu === false && auftrag.status === "wartet_ja" && !entwurfGleich(auftrag.entwurf, entwurf)) return jaFaellt(auftrag, entwurf, porten, { stufe, deckel, grund: r.grund });   // fix:v2_ja_veraltet_1220 (AUS : rien)
   return mitStufe5({ lief: true, stufe, effekt: EFFEKT[stufe], auftrag, deckel, grund: r.grund }, s5, vorher, s5 && s5.verfuegbar ? await stufe5Messen(porten, g.id) : null);
@@ -213,18 +214,23 @@ export function nichtZustaendig(auftrag) {
   if (!auftrag || auftrag.darf_entscheiden !== false) return null;
   return { lief: false, grund: "nicht_zustaendig", text: auftrag.entscheidet || "Dein Profil entscheidet das nicht." };
 }
+/** 25.12. (ordre du Chef) : la planification attend le Ja de l'Einsatzleitung, même là où elle n'écrit pas elle-même (Fuhrpark, Unterkunft …).
+ *  Son Ja est gardé au serveur ; l'app l'exécute dans la première session qui a le droit d'écrire. */
+const planungJa = (a) => nurVorschlagAn() && !!a && PLANUNG.includes(a.ablauf);
+export const JA_SPAETER_TEXT = "Dein Ja ist gespeichert. Eingetragen wird es, sobald die zuständige Stelle die App öffnet.";
+const jaSpaeter = (auftrag, r) => (r && r.grund === "kein_recht" && planungJa(auftrag) ? { lief: true, spaeter: true, text: JA_SPAETER_TEXT } : r);
 /** « Ja » sur un ordre de niveau 3 : le serveur le rend « faellig », puis le geste s'exécute. */
 export async function jaSagen(auftrag, ctx = {}, porten = AUFTRAG_PORTEN) {
   if (!ausfuehrerAn()) return { lief: false, grund: "aus" };
   const zu = nichtZustaendig(auftrag); if (zu) return zu;
-  const g = auftrag && gesteVon(auftrag.geste); if (g && g.darf && !g.darf()) return { lief: false, grund: "kein_recht" };   // P3 : le Ja reste ouvert
+  const g = auftrag && gesteVon(auftrag.geste); if (g && g.darf && !g.darf() && !planungJa(auftrag)) return { lief: false, grund: "kein_recht" };   // P3 : le Ja reste ouvert
   ctx = { ...ctx, mensch: true };   // la trace nomme cette personne (wer.js)
   const ohne = vierAugenHalt(g, ctx); if (ohne) return ohne;   // le Ja reste ouvert pour quelqu'un dont on sait le nom
   const vor = await vorJaFragen(auftrag, ctx); if (vor) return vor;   // P4 (23.12) : rien n'est écrit au serveur avant cette réponse
   if (jaVeraltetAn()) return jaMitVersion(auftrag, ctx, porten);   // fix:v2_ja_veraltet_1220 (AUS : le Ja d'hier)
   const r = await porten.ja({ p_id: auftrag && auftrag.id });
   if (!r || r.fehler) return beimServer(r, STUMM_TEXT.ja);
-  return jaWartet(await auftragAusfuehren(r, ctx, porten));
+  return jaSpaeter(auftrag, jaWartet(await auftragAusfuehren(r, ctx, porten)));
 }
 /** fix:v2_ja_veraltet_1220 (clé AN) : le Ja porte la version vue (auftrag.entwurf) ; le serveur le refuse (PT409) si le brouillon a
  *  changé ou si le Ja a été déclaré caduc. RPC absente (migration non posée) : le Ja d'hier. */
@@ -234,7 +240,7 @@ async function jaMitVersion(auftrag, ctx, porten) {
   if (r && r.fehler && OHNE_MIGRATION.includes(r.code)) r = await porten.ja({ p_id: id });
   else if (r && r.fehler && r.code === "PT409") return { lief: false, grund: "veraltet", text: JA_VERALTET_TEXT, code: r.code };
   if (!r || r.fehler) return beimServer(r, STUMM_TEXT.ja);
-  return jaWartet(await auftragAusfuehren(r, ctx, porten));
+  return jaSpaeter(auftrag, jaWartet(await auftragAusfuehren(r, ctx, porten)));
 }
 /** fix:v2_ja_veraltet_1220 (clé AN) : le même ordre redemandé avec un AUTRE brouillon → le Ja en attente tombe (au serveur si la
  *  migration est posée) ; l'appelant reçoit l'ordre et `veraltet` (rien n'est exécuté, aucun second ordre). */

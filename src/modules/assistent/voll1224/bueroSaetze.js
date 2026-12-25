@@ -1,5 +1,6 @@
 // S2, 24.12.2026 (examen de Z0) — DAS BÜRO SPRICHT KURZ. « Gib den Urlaub von Alba frei », « cleo kriegt ab januar 19,50 », « neue handynr alba 0170 … », « ich brauch Montag um 7 ne Erinnerung … » : la phrase devient celle que le geste
 // de la maison sait lire ; sa carte, son droit et son « Ja » restent les siens. Et ce que l'app ne fait pas (Rechnung, Mahnung, Zahlungsziel) se dit en une ligne, avec l'Aufgabe toute prête pour qui le fait.
+import { zahlen } from "./klartextWorte.js";
 import { euroGesagt } from "../../../lib/format.js";
 import { istFreieFrage } from "../../../lib/assistent/freieSaetze1225.js";
 import { istAdmin } from "../../../lib/roles.js"; import { txt, klein, datumZahlen, tagLesen, maVon, darf, TAGWORT, ohneEndpunkt, abteilungIm } from "../handelnBueroHilfe.js"; import { genannte } from "./kartenWache.js"; import { kontoSatz } from "./konto.js"; import { WORT as ABT } from "./schickDas.js"; import { tageIm } from "./planFrei.js"; import { anzeigeTag, berlinTag, berlinTagPlus } from "../../../lib/dates.js";
@@ -29,9 +30,11 @@ const AUTO = /\b(?:bus|wagen|auto|transporter|bulli|sprinter|pkw|lkw|fahrzeug|an
 const kundeWie = (s, welt) => { const l = (((welt || {}).data || {}).stammdaten || {}).kunden || []; return txt(l.map((k) => (k && k.name) || k).find((k) => klein(k) === klein(s))) || gross(txt(s)); };
 
 /** « Schreib X die zwei Stunden gut » : gutschreiben, nie eine Nachricht (Z0, 24.12.). Wer den Lohn schreibt, bekommt den Ort ; die anderen geben es weiter. */
+const GUT_KONTO = /\bgut(?:schreib\p{L}*)?\b.*\b(?:azk|konto|zeitkonto|stundenkonto|arbeitszeitkonto)\b/iu;   // « … gutschreiben aufs Konto, war im Oktober vergessen »
 const GUT = /^(?:bitte\s+|wily,?\s+)*(?:schreib\S*\b.*\bgut|(?:.*\s)?gut(?:zu)?schreib\S*)(?:\s+(?:bitte|noch))?[.!]*$/iu;
-export function gutSchreiben(roh, { kontext = null, jetzt = new Date() } = {}) {
-  const q = txt(roh), drole = kontext && kontext.drole; if (!drole || !GUT.test(q) || /:\s|bericht/iu.test(q) || /\b(?:nachricht|geht'?s?|alles\s+gut)\b/iu.test(q)) return null; const was = gross(q.replace(/[\s.!]+$/u, "").replace(/:\s/gu, ", ")), bis = anzeigeTag(berlinTagPlus(berlinTag(jetzt), 2));
+export function gutSchreiben(roh, { kontext = null, jetzt = new Date(), welt = null } = {}) {
+  const q = txt(roh), drole = kontext && kontext.drole; if (!drole || !(GUT.test(q) || (GUT_KONTO.test(q) && darf(["lohn"], kontext))) || /:\s|bericht/iu.test(q) || /\b(?:nachricht|geht'?s?|alles\s+gut)\b/iu.test(q)) return null; const was = gross(q.replace(/[\s.!]+$/u, "").replace(/:\s/gu, ", ")), bis = anzeigeTag(berlinTagPlus(berlinTag(jetzt), 2));
+  if (darf(["lohn"], kontext)) { const wen = welt && einer(q, welt), n = /(?:^|\s)(\d+(?:[.,]\d+)?)\s*(?:stunden?|std|h)(?!\p{L})/iu.exec(zahlen(q)), g = /\s((?:von|wegen|für)\s+(?:der|dem|die|das|den)\s+.+?)\s+(?:noch\s+)?gut/iu.exec(q) || /,\s*(?:das\s+)?((?:war(?:en)?|weil|wegen|hat(?:te)?)\s+.+)$/iu.exec(q); if (wen && n) return { satz: `Korrigiere das Arbeitszeitkonto von ${wen} um ${n[1]} Stunden${g ? `: ${gross(g[1].replace(/^(?:(?:von|wegen|für)\s+(?:der|dem|die|das|den)|war(?:en)?|weil|wegen)\s+/iu, ""))}` : ""}` }; }   // Chef, 25.12. : wer den Lohn schreibt, sagt es, und Wily macht es (Karte, Grund, Ja)
   if (darf(["lohn"], kontext)) return { kopf: "Das ist noch nicht gutgeschrieben.", mehr: ["Stunden schreibst du bei der Person unter „Lohn“ im Arbeitszeitkonto gut."], gesten: [{ id: "lohn", art: "navigation", ziel: { view: "lohn" }, text: "Lohn öffnen" }] };
   return { kopf: "Das ist noch nicht gutgeschrieben.", mehr: ["Stunden und Geld schreibt die Lohnbuchhaltung gut."], frage: "Soll ich es weitergeben?", chips: [{ text: "Ja, an die Lohnbuchhaltung", frage: drole === "qm" ? `Frag die Lohnbuchhaltung: Könnt ihr das bitte übernehmen? ${was}` : `Weise der Lohnbuchhaltung eine Aufgabe zu: ${was}, bis ${bis}` }] };
 }
