@@ -2,6 +2,20 @@
 
 Banc : `scripts/dossier-1225/zehn.mjs`, branche `c4/dossier-zehn-1225` @ 9fb7a0077a6007954ac074ec21180270cb67712e. Il appuie sur les vrais boutons de l'app montée (monde inventé) et relit la base.
 
+## Septième passage, 25.12., 09:05 à 09:35 (app 1c4b71ae659, page 1a394463c241 ; le lot bf7d538a6c9 est dedans)
+
+**Huit essais sur dix sont verts**, à 1440 et à 390 : 1, 2, 3, 4, 6, 7, 8, 9.
+
+| N° | Essai | Résultat | Reste |
+|---|---|---|---|
+| 5 | Zwei Gründe, ein Dienst | 7/8 | l'écran dit « 2 gesperrt: 24 abwesend » ; le second motif du banc, les véhicules à l'atelier, n'est pas nommé (SMART-2) |
+| 10 | Nachgelesen am Tag danach | 3/5 | le lendemain, ni « geprüft » avec l'heure, ni « wieder offen » (SMART-3) |
+
+Deux rouges au premier jeu, verts rejoués seuls deux fois : 7 à 1440 (le banc a perdu le cadre de la ville) et 9 à 390 (l'envoi n'était pas encore parti à la lecture ; rejoué, il part dans les 18 s).
+Le 9 est joué avec l'horloge de 05:30 ; la réparation du vendredi après 07:00 (721feaa2d67) vient avec le train 47.
+
+Verwaltung, de Smart à la ville, à 1500 ms : tout vert à 1440 et 390. Le cas de la semaine suivante s'ouvre en 3,5 à 3,9 s (66 s avant), son bouton est là, réponse en 5,8 à 5,9 s, retour en 3 à 3,8 s, puis « Zurück zu Smart ».
+
 ## Sixième passage, 25.12., 07:40 à 08:05
 
 Tous les dix sur b15e2f3c57d ; puis 7 et 6 (1440) et 9 (1440 et 390) sur la tête zug46 72062500064. **Sept essais sur dix sont verts** (1, 2, 3, 6, 7, 8, 9).

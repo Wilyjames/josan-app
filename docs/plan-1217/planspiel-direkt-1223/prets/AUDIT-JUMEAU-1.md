@@ -157,6 +157,7 @@ Banc : l'app h176 montée, base inventée, clés de production (`lots-ville/kart
 | Les autres fenêtres (danger, chemin de l'heure, moteurs, légende, Mitteilungen, chantiers, profils) dans le même habit | FAIT, six regardées à 1440 et 390 |
 | Carte allégée quand le panneau Smart est ouvert | FAIT, regardé à 1440 |
 | Les volets à droite (quatre moteurs, un bâtiment, Verlauf) dans le même habit | FAIT, six regardés à 1440 et 390 |
-| Einstellungen, Kalender, Autopilot, visite guidée dans le même habit | OUVERT, pas encore regardés |
-| Bouton « Alle 2 genehmigen » quand il y a 3 demandes | OUVERT, le mot vient de l'app |
+| Einstellungen, Kalender, Autopilot, Vorschau : les onglets prenaient la moitié du panneau, au téléphone le contenu ne se voyait pas ; visite guidée : texte raccourci | CORRIGÉ (22b100ca173, pas encore en ligne) : onglets étroits, au téléphone une ligne à glisser, images reiter-*.png |
+| « Schalter und Uhr » : phrases cassées quand rien n'est lu (« Stufe von 0 bis nicht gelesen ») | CORRIGÉ (22b100ca173, pas encore en ligne) |
+| Bouton « Alle 2 genehmigen » quand il y a 3 demandes | CORRIGÉ (22b100ca173, pas encore en ligne) : la page dit « 2 von 3 genehmigen », « 6 von 7 bestätigen », image knopf-2-von-3-nachher.png |
 | Panneau Smart avec ses trois cas, moteurs au bout, nombres sur la carte | REGARDÉ au banc par le vrai canal, avec des cas d'essai ; la vraie liste de l'app reste à voir |
