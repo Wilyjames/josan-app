@@ -386,4 +386,5 @@ export const FUSIONEN_MAHEUTE_1223 = Object.freeze([
   "7b8a4c73bbf8ff50e0c53c18099666482872dc6e",   // ZWILLING-SMART-2 (25.12) : die Meldung im Planungsassistenten ohne Rot, « Schichten »
   "0e0831c9cc495d8fc7b52002191090aa114c8a25",   // Z2 (25.12) : Schirme wie vorher (Ist-Zeiten, Woche, ein Satz)
   "87be83d79d54d952b23e8c17441f0eaa1293c4a0",   // Z2 (25.12) : derselbe Satz, mit fester Breite
+  "46fa8b0f3d2e23f473d93dd9551e15a5e2910d69",   // Z2 (25.12) : der Vorschlag unter den Feldern « Verbrauch », 8,5 mit Komma
 ]);
