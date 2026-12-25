@@ -1,7 +1,7 @@
 // S2, 25.12.2026 (ordre du Chef : Wily fait TOUS les ordres) — LE LEISTUNGSNACHWEIS SE JUGE PAR LA PHRASE : annehmen, zurückgeben, « kein LN nötig » (Ausnahme), la semaine des Nachweise schließen et öffnen.
 // Les portes sont celles du LN-Management et du Postfach (managementRepository.js, postfachRepository.js) ; la croix du plan suit, comme à l'écran (hooks.js#akzeptieren). La carte lit d'abord ; rien n'est écrit avant le Ja.
 // Un Leistungsnachweis jugé ici reste chez nous : rien ne part au Kunde ni à Lexoffice.
-import { txt, klein, nein, RUECKNAHME, sdVon, maVon } from "../handelnBueroHilfe.js"; import { anzeigeTag, berlinTag, berlinTagPlus, dayDate, isoDay } from "../../../lib/dates.js";
+import { grundWahl, GRUND } from "./grundWahl1225.js"; import { txt, klein, nein, RUECKNAHME, sdVon, maVon } from "../handelnBueroHilfe.js"; import { anzeigeTag, berlinTag, berlinTagPlus, dayDate, isoDay } from "../../../lib/dates.js";
 import { enthaelt, kurz, planWochen, PLAN_FEHLT, wocheDit, kwVonTag, ohneEnde } from "./projektHilfe.js"; import { tageIm } from "./planFrei.js";
 
 export const LNP_TUER = Object.freeze({ JA: "lnAnnehmen", NEIN: "lnZurueckgeben", AUSNAHME: "lnAusnahme", ZU: "lnWocheSchliessen", AUF: "lnWocheOeffnen", BEZAHLT: "rechnungBezahlt" });
@@ -21,9 +21,9 @@ export async function eintraege(o, stufen, ohneRec = false) {
 export const spanne = (e) => { const z = (e.rec || {}).zeitraum; return z && z.von && z.bis ? [z.von, z.bis] : [e.iso, e.iso]; }, wann = (e) => { const [v, b] = spanne(e); return v === b ? anzeigeTag(v) : `${anzeigeTag(v)} bis ${anzeigeTag(b)}`; };
 export function waehle(o, alle0, bsp, viele = true) { const l = [...alle0].sort((a, b) => b.iso.localeCompare(a.iso));
   const s = kopfVon(o.satz), heute = berlinTag(o.jetzt), z0 = zeitIm(s, o.jetzt), z = z0 && { ...z0, tage: z0.tage.map((t) => (t > heute && z0.tage.length < 7 ? berlinTagPlus(t, -7) : t)) }, orte = l.filter((e) => teil(s, e.title)), leute = maVon(o.welt).filter((m) => m && txt(m.name) && teil(s, m.name)).map((m) => klein(m.name)), basis = orte.length ? orte : l.filter((e) => leute.includes(klein(e.sakra || (e.rec || {}).wer)));
-  const r = basis.filter((e) => !z || z.tage.some((t) => { const [v, b] = spanne(e); return t >= v && t <= b; })), liste = (x) => x.slice(0, 6).map((e) => [e.title, `${wann(e)}${txt(e.sakra) ? `, von ${txt(e.sakra)}` : ""}`]);
-  if (!l.length) return { halt: "Es wartet gerade kein Leistungsnachweis auf eine Prüfung." }; if (!r.length) return { halt: `Dazu wartet kein Leistungsnachweis. ${bsp}`, zeilen: liste(l) };
-  if (r.length > 1 && !(viele && z && orte.length) && !(viele && /\balle\b/iu.test(s))) return { halt: `Mehrere passen. Nenn bitte den Tag${viele ? ", oder sag „alle“" : ""}. ${bsp}`, zeilen: liste(r) }; return { r, zeilen: liste(r) };
+  const r = basis.filter((e) => !z || z.tage.some((t) => { const [v, b] = spanne(e); return t >= v && t <= b; })), liste = (x) => x.slice(0, 6).map((e) => [e.title, `${wann(e)}${txt(e.sakra) ? `, von ${txt(e.sakra)}` : ""}`]), wahl = (x) => [["Zur Auswahl", [...new Set(x.slice(0, 12).map((e) => { const [v, b] = spanne(e); return `${e.title} ${v === b ? "am" : "vom"} ${wann(e)}`; }))].slice(0, 6).join(" · ")]];
+  if (!l.length) return { halt: "Es wartet gerade kein Leistungsnachweis auf eine Prüfung." }; if (!r.length) return { halt: `Dazu wartet kein Leistungsnachweis. Welcher ist gemeint? ${bsp}`, zeilen: wahl(l) };
+  if (r.length > 1 && !(viele && z && orte.length) && !(viele && /\balle\b/iu.test(s))) return { halt: `Mehrere passen. Nenn bitte den Tag${viele ? ", oder sag „alle“" : ""}. Welcher ist gemeint? ${bsp}`, zeilen: wahl(r) }; return { r, zeilen: liste(r) };
 }
 const posten = (r) => r.map((e) => ({ key: e.key0, st: e.rec.st || "", ts: txt(e.rec.ts), fileId: e.rec.fileId || null, titel: e.title, iso: e.iso, weekTag: e.week.tag, bi: e.bi, d: e.d }));
 /** Rien au plan ? Peut-être un Leistungsnachweis préparé dans l'app (dokument1225.js) : on ne le prend que s'il est trouvé. */
@@ -35,7 +35,7 @@ async function jaLesen(o) {
 const GRUENDE = [["unterschrift_fehlt", /unterschrift|unterschrieb/iu], ["unleserlich", /unleserlich|unscharf|nicht\s+(?:zu\s+)?lesen|lesbar|verschwommen/iu], ["falsches_datum", /falsche[sn]?\s+(?:datum|tag)/iu], ["falsche_baustelle", /falsche[rn]?\s+baustelle/iu], ["falsches_formular", /falsche[sn]?\s+(?:formular|vordruck|blatt)/iu], ["unvollstaendig", /fehl|unvollständig|pause|zeiten|stunden/iu]];
 async function neinLesen(o) {
   const bsp = "Zum Beispiel: Gib den Leistungsnachweis von Hanau vom 22.12. zurück: Unterschrift fehlt", E = await eintraege(o, ["eingereicht", "akzeptiert"]); if (E.halt) return E; const neu = waehle(o, E.l.filter((e) => e.lnStatus === "eingereicht"), bsp, false), w = neu.r || /^Mehrere/u.test(neu.halt) ? neu : waehle(o, E.l, bsp, false); if (w.halt) return (await alsDokument(o, "dokNeinLesen")) || w; const grund = grundIm(o.satz) || (/\b(?:da|dort)?\s*fehl\w*\s+.+$/iu.exec(o.satz) || [])[0] || "";
-  if (w.r.length > 1) return { halt: `Bitte einen nach dem anderen, jeder mit seinem Grund. ${bsp}`, zeilen: w.zeilen }; if (!grund) return { halt: `Was stimmt daran nicht? Wer ihn geschickt hat, bekommt den Grund. ${bsp}`, zeilen: w.zeilen }; const e = w.r[0], id = (GRUENDE.find(([, re]) => re.test(grund)) || ["sonstiges"])[0];
+  if (w.r.length > 1) return { halt: `Bitte einen nach dem anderen, jeder mit seinem Grund. ${bsp}`, zeilen: w.zeilen }; if (!grund) return grundWahl("Was stimmt daran nicht? Wer ihn geschickt hat, bekommt den Grund.", w.zeilen, bsp, GRUND.LN); const e = w.r[0], id = (GRUENDE.find(([, re]) => re.test(grund)) || ["sonstiges"])[0];
   return { zeilen: [...w.zeilen, ["Grund", txt(grund)]], offen: [txt(e.sakra) ? `${txt(e.sakra)} bekommt eine Nachricht mit dem Grund und schickt einen neuen.` : "Wer ihn geschickt hat, bekommt eine Nachricht mit dem Grund.", "Die Nachricht lässt sich danach nicht zurückholen."], schritt: { porte: LNP_TUER.NEIN, args: { posten: posten([e]), grundId: id, note: txt(grund) }, text: "Den Leistungsnachweis zurückgeben" } };
 }
 
@@ -47,7 +47,7 @@ async function postfach(o) {
 async function ausnahmeLesen(o) {
   const bsp = "Zum Beispiel: Für Hanau am 22.12. kommt kein Leistungsnachweis: Kunde hat abgesagt", X = await postfach(o); if (X.halt) return X; const s = kopfVon(o.satz), z = zeitIm(s, o.jetzt), grund = grundIm(o.satz); const schon = new Set((X.ps.ausnahmen || []).map((a) => a.sid));
   const l = (X.r.schichten || []).filter((x) => !x.storniert && teil(s, x.baustelle) && (!z || z.tage.includes(x.datum))), offen = l.filter((x) => !schon.has(x.sid)), zeilen = offen.slice(0, 7).map((x) => [x.baustelle, anzeigeTag(x.datum)]);
-  if (!z || !l.length) return { halt: `${!z ? "Für welchen Tag oder welche Woche?" : "Dort steht an diesem Tag nichts im Plan."} ${bsp}`, zeilen }; if (!offen.length) return { halt: "Das ist schon so eingetragen." }; if (!grund) return { halt: `Warum kommt keiner? ${bsp}`, zeilen };
+  if (!z || !l.length) return { halt: `${!z ? "Für welchen Tag oder welche Woche?" : "Dort steht an diesem Tag nichts im Plan."} ${bsp}`, zeilen }; if (!offen.length) return { halt: "Das ist schon so eingetragen." }; if (!grund) return grundWahl("Warum kommt keiner?", zeilen, bsp, GRUND.KEINER);
   return { zeilen: [...zeilen, ["Grund", grund]], offen: ["Für diese Tage wird kein Leistungsnachweis mehr erwartet. Abgerechnet werden sie damit nicht."], schritt: { porte: LNP_TUER.AUSNAHME, args: { sids: offen.map((x) => x.sid), grund }, text: offen.length === 1 ? "Als Ausnahme eintragen" : `${offen.length} Tage als Ausnahme eintragen` } };
 }
 async function wocheLesen(o, auf) {

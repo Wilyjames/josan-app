@@ -401,7 +401,8 @@ const A5_LOT11 = lot11Zeilen(git) ? LOT11 : "aucun";
 // [aujourd'hui, base], chacun trouvé au plus le nombre de fois dit ; retirés, l'écran est celui de BASIS_NEU. Tout autre écart reste rouge.
 // (782ae638f47 et 976d306c5db ne sont que dans la version d'après : leurs paires ne retirent rien ici.)
 const SICHT_1223 = ["22b513686c1", "eb1ef0a47ab", "d152033adde", "782ae638f47", "976d306c5db", "0fa44742fe1", "52c0a98857", "e12feab09b", "3e0f3ac431", "d0d7003e93c", "a9f1d0e2a8"];   // MA-3 24.12 : 52c0a98857 (782ae638f47 posé sur h98), e12feab09b (ses imports) · MA-TELEFON 24.12 : le dernier, l'ouverture depuis le Prüfassistent
-const benannt = (c) => c.startsWith(A5_LOT11) || [...SICHT_1223, WENN_1224, ...PAIE_1224].some((x) => c.startsWith(x));
+const URLAUB_1225 = "85b09f592f95";   // A6 25.12 : eine Zeile je Person statt einer Wand ; nur Anzeige, die Konflikte rechnet weiter arbeitStattUrlaub.js. Verglichen wird mit genau diesem Stand : jede weitere Zeile bleibt gesehen
+const benannt = (c) => c.startsWith(A5_LOT11) || [...SICHT_1223, WENN_1224, ...PAIE_1224, URLAUB_1225].some((x) => c.startsWith(x));
 const ABW_PAARE = [
   // b349d31dd13 (25.12) : « zurücknehmen » nennt, wer im Plan bleibt ; ein Satz mehr in der Frage
   [/ import \{ satzFreigabeZurueck \} from "\.\.\/\.\.\/zwillingFolgen\/bleibtImPlan1225\.js";/g, "", 1],
@@ -454,7 +455,7 @@ const abwZurueck = (t) => ABW_PAARE.reduce((x, [neu, alt, n]) => { const da = [.
 const FOLGEN_1225 = ["40c5731f7ab", "3b1142641ea", "b349d31dd13"];
 const FOLGEN_PAIE = ["src/modules/lohn/feiertagSchreiben.js", "src/modules/lohn/kette1223/lesen.js", "src/modules/lohn/konditionen.js", "src/modules/lohn/stammdatenRueckleser.js"];
 const WENN_1224 = "2986081cec5";   // S5 24.12 : « Was wäre, wenn … » neben « Heute abwesend » ; der Commit berührt keine Lohn-Datei (⑥, nächster Test)
-const PAIE_1224 = ["20f6f6e22e8", "94c75a6f82f", "7ab161baf08", "106adf3a97e", "85b09f592f9", ...FOLGEN_1225];   // 25.12 (K7) : 106adf3a97e, Pfändung, Kurzarbeit et Schlechtwetter (3 clés, éteintes à la livraison), avec ses essais (ausfall-motive-1224, ausfall-vor-ort-1224, pfaendung-1224)
+const PAIE_1224 = ["20f6f6e22e8", "94c75a6f82f", "7ab161baf08", "106adf3a97e", ...FOLGEN_1225];   // 25.12 (K7) : 106adf3a97e, Pfändung, Kurzarbeit et Schlechtwetter (3 clés, éteintes à la livraison), avec ses essais (ausfall-motive-1224, ausfall-vor-ort-1224, pfaendung-1224)
 const LAT_PAARE = [
   // 40c5731f7ab (A6, 25.12) : vor dem « Ja » steht, was der Abzug mit dem Lohn macht ; Anzeige, die Schreibwege bleiben
   [" import { FolgenLohnTor } from \"../../zwillingFolgen/FolgenTor.jsx\";", ""],
@@ -486,16 +487,7 @@ const ZS_ZEILEN = [
   "        {vorschau && <FolgenLohnTor geste=\"satz\" drole={drole} daten={{ ab, regel: vorschau }} />}",
 ];
 const zsZurueck = (t) => ZS_ZEILEN.reduce((x, z) => { if (x.split(`${z}\n`).length > 2) throw new Error(`NON PROUVÉ : ${z} plus d'une fois`); return x.replace(`${z}\n`, () => ""); }, t);
-// 85b09f592f9 (A6, 25.12) : une ligne par personne et par raison au-delà de cinq jours, les jours au toucher ; affichage seul, aucun fichier de calcul
-const UAH_PAARE = [
-  ["import { folgenVorGesteAn } from \"../../zwillingFolgen/schalter.js\"; import { urlaubArbeitKonflikte } from \"../arbeitStattUrlaub.js\"; import { useIstFuerUrlaub } from \"../useIstFuerUrlaub.js\";   // B1c (17.11)\n", "import { urlaubArbeitKonflikte } from \"../arbeitStattUrlaub.js\"; import { useIstFuerUrlaub } from \"../useIstFuerUrlaub.js\";   // B1c (17.11)\n"],
-  ["/** A6 (25.12) : 27 Zeilen untereinander waren eine Wand. Ab sechs Tagen eine Zeile je Person und Grund ; ein Druck zeigt ihre Tage. Es fehlt kein Tag. */\nexport function jePerson(konflikte) {\n  const M = new Map(); for (const k of konflikte) { const s = `${k.name}|${k.grund}`, g = M.get(s) || { name: k.name, grund: k.grund, tage: [] }; g.tage.push(k.datum); M.set(s, g); }\n  return [...M.values()].map((g) => ({ ...g, tage: [...g.tage].sort() })).sort((a, b) => b.tage.length - a.tage.length || a.name.localeCompare(b.name));\n}\nconst grundText = (g) => (g === \"gearbeitet\" ? tt(\"gearbeitet: Urlaubstag zählt nicht\") : tt(\"Einsatz-Freigabe abgelehnt: die Schicht bleibt; wird sie gearbeitet, zählt der Tag nicht als Urlaub\"));\n\n", ""],
-  ["      {folgenVorGesteAn() && konflikte.length > 5 ? jePerson(konflikte).map((g) => (\n        <details key={`${g.name}|${g.grund}`} data-grund={g.grund}>\n          <summary style={{ cursor: \"pointer\", padding: \"0.6em 0\" }}><b>{g.name}</b> · {g.tage.length} {tt(g.tage.length === 1 ? \"Tag\" : \"Tage\")}, {datumDe(g.tage[0])}{g.tage.length > 1 ? ` – ${datumDe(g.tage.at(-1))}` : \"\"} — {grundText(g.grund)}</summary>\n          <div style={{ paddingBottom: \"0.6em\" }}>{g.tage.map(datumDe).join(\" · \")}</div>\n        </details>)) : <ul style={{ margin: \"0.3em 0 0\", paddingLeft: \"1.2em\" }}>\n", "      <ul style={{ margin: \"0.3em 0 0\", paddingLeft: \"1.2em\" }}>\n"],
-  ["            {k.name} · {datumDe(k.datum)} — {grundText(k.grund)}\n", "            {k.name} · {datumDe(k.datum)} — {k.grund === \"gearbeitet\"\n              ? tt(\"gearbeitet: Urlaubstag zählt nicht\")\n              : tt(\"Einsatz-Freigabe abgelehnt: die Schicht bleibt; wird sie gearbeitet, zählt der Tag nicht als Urlaub\")}\n"],
-  ["      </ul>}\n", "      </ul>\n"],
-];
-const uahZurueck = (t) => UAH_PAARE.reduce((x, [neu, alt]) => { if (x.split(neu).length > 2) throw new Error(`NON PROUVÉ : ${neu} plus d'une fois`); return x.replace(neu, () => alt); }, t);
-const heim = (rel, t) => (rel === ABW ? abwZurueck(t) : rel === LAT ? latZurueck(t) : rel === ZS ? zsZurueck(t) : rel === UAH ? uahZurueck(t) : t);
+const heim = (rel, t) => (rel === ABW ? abwZurueck(t) : rel === LAT ? latZurueck(t) : rel === ZS ? zsZurueck(t) : rel === UAH && t === git("show", `${URLAUB_1225}:${UAH}`) ? git("show", `${URLAUB_1225}^:${UAH}`) : t);
 const strichpunkt = (t) => t.replaceAll(" ; ", "; ").replaceAll("Inhaber-Entscheid : je", "Inhaber-Entscheid: je");
 // Une ligne de la pointe, ramenée à la base : la classe d'avant, sans le commentaire M9 de fin de ligne.
 const zurueck = (l) => l.replace(/\{\/\* M9 \(30\.11\) : [^*]*\*\/\}$/, "").replace(/ {3}\/\/ M9 \(30\.11\) : .*$/, "")
@@ -541,6 +533,11 @@ describe("⑥ garde d'invariance de la paie (condition de la coordination)", () 
     const alle = [...new Set(da.flatMap((c) => git("show", "--format=", "--name-only", c, "--", "src/lib", "src/modules/lohn", "src/modules/abschluss", "src/modules/zeitbefund", "supabase").trim().split("\n").filter(Boolean)))];
     const rest = alle.filter((d) => !/\/components\/|\/__tests__\//.test(d)).filter((d) => /^src\/modules|lohn|zuschlag|datev|sql$/i.test(d));
     expect(rest.sort()).toEqual(FOLGEN_PAIE);
+  });
+  it("une autre ligne changée dans UrlaubArbeitHinweis.jsx reste vue ; le commit nommé ne touche aucun calcul", (ctx) => {
+    if (git("merge-base", "--is-ancestor", URLAUB_1225, "HEAD") == null) return ctx.skip("le commit nommé n'est pas dans ce dépôt");
+    const heute = lies(UAH), vorher = git("show", `${URLAUB_1225}^:${UAH}`); expect(heim(UAH, heute)).toBe(vorher); expect(heim(UAH, heute.replace("length > 5", "length > 6"))).not.toBe(vorher);
+    expect(git("show", "--format=", "--name-only", URLAUB_1225).trim().split("\n").sort()).toEqual(["src/modules/abwesenheit/__tests__/urlaub-arbeit-je-person-1225.test.js", UAH]);
   });
   it("une autre ligne changée dans AbwesenheitenView.jsx reste vue", (ctx) => {
     if (!basisDa) return ctx.skip("une des bases n'est pas dans ce dépôt");
