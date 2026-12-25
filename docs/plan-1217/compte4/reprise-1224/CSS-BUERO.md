@@ -170,3 +170,7 @@ Branche `c4/buero-dossier-1225` (base c4/zug47-stand-0810).
 
 ## 25.12., 11 h 30 · « Einstellungen » de l'app (REGLER-100 n° 4)
 Code : `src/modules/zwillingRegler/einstellungen1225/` (themen1225.js = sujets, laden1225.js = lire et écrire, EinstellungenThemen.jsx, css). Sha 9ef88fed9379. Détail dans REGLER-100-1225.md.
+
+## 25.12., après-midi · les 15 modules du bureau, avant / après
+Quatre petits sha sur c4/buero-dossier-1225 (tête e774445b636, contient le train 51) : c9cd5533c8f, 71af7805e8a, 4e49a5ae3af, e774445b636. Tableau dans ECRANS-REVENIR-1225.md. Aucune migration.
+Essais : 2269 verts dans audit, koordination, abschluss, datencenter ; 465 fichiers voisins : 9 rouges, les mêmes sur le train 51 sans ce travail.

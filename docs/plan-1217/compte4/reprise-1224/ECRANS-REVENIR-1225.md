@@ -252,3 +252,19 @@ Joué au banc : 1440 px en clair ; 390 px, quatre écrans, deux clairs et deux s
 **L'essai avant chaque pose** (6 minutes pour l'Administrator aux deux largeurs) :
 1. `node scripts/vor-der-pose/alle-schirme.mjs <clés.tsv> --inventar <dossier A> --dist <build de l'état d'avant>`
 2. la même ligne sur la tête, `<dossier B>` ; 3. `node scripts/vor-der-pose/vergleich.mjs A B --voll` : rouge dès qu'une chose d'avant ne se voit plus.
+
+## CSS-BUERO, 25.12., après-midi : les 15 modules du bureau, 17.12. contre le train 51
+Comment : 63 écrans, chacun de leurs onglets ouvert par un appui, direction, 1440, mêmes données inventées, page déroulée en entier. Comparé : onglets, boutons, filtres, dates, colonnes, recherches, titres, et la hauteur visible de chaque liste. Outils : `css-buero-outils/crawl.mjs`, `cmp.py`. Image, 17.12. à gauche, aujourd'hui à droite : `bilder-revenir-1225/buero-15-module-1712-heute.jpg`. Branche c4/buero-dossier-1225, tête e774445b636, sur 9fb5515ccc9 (train 51).
+
+| Module | Manque | Remis |
+|---|---|---|
+| Koordination | Entscheidungen : le filtre « nicht gemessen » n'était plus là quand il valait 0 (24.12.) | c9cd5533c8f : là, même à 0 |
+| Koordination | Überwachung : 4 Abteilungen visibles sur 9 (déjà le 17.12.) | c9cd5533c8f : les neuf |
+| Dokumente | Datencenter : gestes sur trois rangées, donc moins de documents à la fois ; champ de recherche plus étroit, phrase coupée | 71af7805e8a : deux rangées et « Prüfen » entier (coupé le 17.12.) ; recherche de 510 px, phrase entière |
+| Statistik | Monat : 9 personnes visibles sur 15 (13 le 17.12.) | 4e49a5ae3af : les quinze |
+| QM | Übersicht : le deuxième nombre de l'en-tête n'était plus là à 0 | e774445b636 : là, avec son mot d'aujourd'hui « Quellen nicht gelesen » |
+| Planung, Lohn, Zeiterfassung, Urlaub, Personal, Verwaltung, Fuhrpark, Unterkunft, Kunden, Chat | rien : chaque onglet, bouton, filtre, date, colonne et recherche retrouvé | — |
+| Einstellungen | rien dans les écrans (Mein Konto, Stammdaten, Speicher) ; « Einstellungen » du Zwilling n'existait pas le 17.12. | — |
+
+**Mots changés, pas remis, à dire au Chef s'il les veut comme avant** (l'écran et le geste sont là) : « Reset » → « Passwort zurücksetzen » ; « App-Cache leeren & neu laden » → « App neu laden » (table des mots du 23.12.) ; « Alle empfangenen Uploads löschen » → « Empfangene Uploads löschen » (les LN seulement si on coche) ; « Führerschein-Datenbank » → « Führerscheine » ; « Neue Anfragen von Mitarbeitern » → « Eingeplant, noch ohne Unterkunft » ; « Netto h » → « Netto Std. » ; « Josan-Assistent » → « Wily ».
+**Pas regardé ici** : les autres profils au bureau (Z3 a joué l'Administrator), le téléphone (MA-TELEFON), Lage (Z1), et si les boutons font encore leur travail.
