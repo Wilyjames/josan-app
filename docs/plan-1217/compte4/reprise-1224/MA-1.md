@@ -275,3 +275,8 @@ Lot `aad327a88ce` (`c4/ma-buero-worte-1224`, contient zug41-stand-2326).
 ## 25.12. 12:43 — 7b0330e034c
 - « Wer nemmt de Dario mit, un wann holt der en ab » (signalé par Z0) : voiture, heure et lieu sont dits. Une question sûre en entier n'est plus coupée.
 - Accents simulés sur 1460 phrases jamais apprises : souabe 77 % au lieu de 79 % ; **palatin 71,5 % au lieu de 79 %**. Un nouvel entraînement avec les parlers entiers est en route.
+
+## 25.12. 12:54 — essai contre l'accent palatin, pas posé
+- Entraînement avec cinq parlers entiers, jugé sur des phrases jamais apprises : palatin simulé 71,5 → 72,7 %, souabe 77,3 → 78,0 %, 1460 phrases 79,0 → 79,1 % ; mais S2 81,2 → 80,0 % et les 140 de Z0 68,6 → 67,9 % (trois premières 82,9 → 79,3 %).
+- Pas mieux partout : les poids livrés restent ceux de 7b0330e034c. Pour monter, il faut de vraies phrases palatines, écrites par quelqu'un d'autre que moi.
+- J'attends : le verdict de Z0 sur 7b0330e034c, et les cartes de SMART-4 et S2 à brancher comme sorties du lecteur.
