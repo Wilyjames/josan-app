@@ -139,7 +139,7 @@ async function ausgabeLesen(roh) {
 }
 
 // ---- 7. un besoin de matériel : une tâche pour le Material (le plan ne change pas) ----------------
-const AM_TAG = new RegExp(`(?:^|\\s)(?:am|ab|für)\\s+(?:den\\s+|dem\\s+)?(${TAGWORT})(?=$|[\\s,.;:])`, "iu"), LEUTE = /(?:^|\s)(?:\d{1,2}|eine?n?|zwei|drei|vier|fünf|sechs)\s+(?:weitere\s+|mehr\s+)?(?:leute|mann|helfer\p{L}*|personen|mitarbeiter\p{L}*|kollegen|sipos?|sakras?|sas?|büps?|be|bediener|posten|sicherungsposten|sicherungsaufsicht\p{L}*|bahnübergangsposten)(?![\p{L}])/iu;
+const AM_TAG = new RegExp(`(?:^|\\s)(?:am|ab|für)\\s+(?:den\\s+|dem\\s+)?(${TAGWORT})(?=$|[\\s,.;:])`, "iu"), LEUTE = /(?:^|\s)(?:\d{1,2}|eine?n?|zwei|drei|vier|fünf|sechs)\s+(?:weitere\s+|mehr\s+)?(?:leute|mann|helfer\p{L}*|person(?:en)?|mitarbeiter\p{L}*|kollegen|sipos?|sakras?|sas?|büps?|be|bediener|posten|sicherungsposten|sicherungsaufsicht\p{L}*|bahnübergangsposten)(?![\p{L}])/iu;
 async function bedarfLesen(o) {
   const { kopf, text } = teilen(o.satz); const m = FRIST.exec(text) || FRIST.exec(kopf) || AM_TAG.exec(text) || AM_TAG.exec(kopf); const bis = m ? tagLesen(m[1], o.jetzt) : null; const was = txt(text.replace(FRIST, "").replace(AM_TAG, "")).replace(/[.,;\s]+$/u, ""); const ort = orteImSatz(kopf, o.welt)[0] || null;
   const zeilen = [["Auftrag", ort || "fehlt"], ["Gebraucht", was || "fehlt"], ["Bis", bis ? anzeigeTag(bis) : "fehlt"]]; if (!ort || !was || !bis) return { halt: "Wily braucht die Baustelle, was fehlt (Material oder Leute) und einen Tag. Zum Beispiel: Lege den Bedarf für den Auftrag Hanau an: 10 Helme, bis 12.01.2027", zeilen };
