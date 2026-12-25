@@ -4,7 +4,7 @@
 //  geste lit (personalAbwesenheit, personalAntrag, personalAkte, personalPapier). Le geste garde sa carte, son droit et son « Ja ».
 //  Rien n'est écrit ici ; un nom, un jour ou un nombre qui n'est pas dit n'est jamais ajouté. Une question n'est pas un ordre.
 // ============================================================
-import { personenImSatz } from "./handelnEmpfaenger.js"; import { txt, klein, maVon, orteImSatz } from "./handelnBueroHilfe.js"; import { berlinTag } from "../../lib/dates.js";
+import { REGELN_MEHR, REGELN_VOR } from "./personalOrdreMehr1225.js"; import { personenImSatz } from "./handelnEmpfaenger.js"; import { txt, klein, maVon, orteImSatz } from "./handelnBueroHilfe.js"; import { berlinTag } from "../../lib/dates.js";
 
 const PROFILE = new Set(["verwaltung", "chefin", "master", "lohn", "teamleiter", "einsatzleiter"]);
 const FRAGT = /^(?:und\s+)?(?:wer|wen|wem|wessen|was|welche[rsnm]?|wie|wo|wohin|wann|warum|wieso|weshalb|gibt|gab|ist|sind|war|waren|hat|haben|hatte|kann|können|darf|dürfen|muss|müssen|soll|sollen|braucht|fehlt|läuft|bei\s+wem|von\s+wem|bis\s+wann|seit\s+wann|zeig|sag\s+mir|ob)(?![\p{L}])/iu;
@@ -17,6 +17,7 @@ export function tageMitMonat(s, jetzt) {
   return s.replace(/\b(ab|vom|von|am|den|seit|bis|zum)\s+(\d{1,2})\.?(\s*(?:bis(?:\s+zum)?|-|–)\s*)(\d{1,2})\.(?!\s?\d|\s*(?:jan|feb|mär|apr|mai|jun|jul|aug|sep|okt|nov|dez))/giu, (_, v, a, r, b) => { const x = mit(+a), y = mit(+b); return `${v} ${x} bis ${y}`; })
     .replace(/\b(ab|vom|am|den|seit|bis|zum)\s+(\d{1,2})\.(?!\s?\d|\s*(?:jan|feb|mär|apr|mai|jun|jul|aug|sep|okt|nov|dez))(?=[\s,;.!]|$)/giu, (_, v, a) => `${v} ${mit(+a)}`);
 }
+
 const TAG = "(?:(?:über)?morgen|heute|gestern|(?:nächsten?\\s+|kommenden?\\s+)?(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)|\\d{1,2}\\.\\s?(?:\\d{1,2}\\.(?:\\d{2,4})?|(?:januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember)(?:\\s+\\d{4})?))";
 /** Le temps dit : « ab 28.12. bis 30.12. », « bis Freitag », « heute », « nächste Woche ». */
 function zeitIm(s) {
@@ -87,5 +88,5 @@ export function personalOrdre(q, { welt = null, kontext = null, jetzt = new Date
   const namen0 = new Set(maVon(welt).flatMap((m) => klein(m && m.name).split(/[\s-]+/u))), s = tageMitMonat(roh.replace(/[\p{L}']+/gu, (w) => (namen0.has(klein(w)) || !Object.hasOwn(WORT, klein(w)) ? w : WORT[klein(w)])).replace(/\s+/gu, " ").replace(/[.!\s]+$/u, (e) => (/\d\.$/u.test(roh.trim()) ? "." : e.includes("!") ? "" : "")), jetzt);
   if (FRAGT.test(s)) return null; const P = personenImSatz(s.replace(/:\s/u, " ").replace(/\ban\s+(?=(?:den|die|das|ihr\S*|sein\S*)\s)/giu, ""), maVon(welt)); if (P.mehrdeutig.length || P.personen.length > 1) return null; const wer = P.personen.length ? P.personen[0].name : "";
   const d = { wer, drole, ort: orteImSatz(s, welt)[0] || "", bisSonntag: sonntagNaechste(jetzt), namen: wer ? new RegExp(`(?:${wer.split(/\s+/u).map((w) => w.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&")).join("|")})s?(?![\\p{L}])`, "giu") : /$^/u };
-  for (const r of REGELN) { const n = r(s, d); if (n) return klein(n) === klein(roh) ? null : n; } return null;
+  for (const r of [...REGELN_VOR, ...REGELN, ...REGELN_MEHR]) { const n = r(s, d); if (n) return klein(n) === klein(roh) ? null : n; } return null;
 }
