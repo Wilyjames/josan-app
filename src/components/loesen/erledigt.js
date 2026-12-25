@@ -1,6 +1,6 @@
 // 25.12.2026 · Was heute schon gedrückt wurde, bleibt an seiner Stelle stehen, auch wenn die Zeile neu gezeichnet wird : Ursache + genau diese Dinge + diese Person + dieser Tag. Nur im Speicher dieser Sitzung.
-import { anzeigeTag, berlinTag } from "../../lib/dates.js";
-import { merkId } from "../../lib/zwilling/loesen/geprueft.js"; import { wiederAbonnieren, wiederGestern } from "../../lib/zwilling/loesen/geprueft-speicher.js"; import { uhr } from "../../lib/zwilling/loesen/vertrag.js";
+import { berlinTag } from "../../lib/dates.js";
+import { merkId, wannWort } from "../../lib/zwilling/loesen/geprueft.js"; import { wiederAbonnieren, wiederGestern } from "../../lib/zwilling/loesen/geprueft-speicher.js";
 
 const DA = new Map(), GEDRUECKT = new Set(), LAEUFT = new Set(), HOERER = new Set();
 export const schluessel = (ursache, dinge, wer) => [berlinTag(wer.jetzt || new Date()), wer.id || wer.name || "", wer.drole || "", ursache, dinge.map((d) => d.id).sort().join("|")].join("¦");
@@ -38,8 +38,8 @@ export function beweisWeg(k, zurueck = false) { const x = LAUF.get(k); LAUF.dele
 export const beweisNeu = (k) => { const x = LAUF.get(k); return x && x.l ? x.l.neu() : undefined; };
 /** « person », « absage » und « niemand » sind dasselbe Problem (geprueft.js) ; sonst gilt eine Rückkehr nur für ihre eigene Ursache : dieselbe Schicht ohne Zusage ist eine andere Sache. */
 export const wiederId = (ursache, id) => merkId(ursache, id);
-/** « Wieder offen: war am 25.12.2026 um 14:05 gelöst. Hier fehlt noch jemand. » : geprüft in einer früheren Sitzung, jetzt nachgelesen. */
-const gestern = ({ am, grund }) => { const d = new Date(am), tag = berlinTag(d); return `Wieder offen: war ${tag === berlinTag(new Date()) ? "heute" : `am ${anzeigeTag(tag)}`} um ${uhr(d)} gelöst. ${grund}`.trim(); };
+/** « Wieder offen: war gestern um 14:05 gelöst. Hier fehlt noch jemand. » : geprüft in einer früheren Sitzung, jetzt nachgelesen. */
+const gestern = ({ am, grund }) => `Wieder offen: war ${wannWort(am)} gelöst. ${grund}`.trim();
 /** Was gerade wieder offen ist : { [wiederId]: Satz } — die Liste stellt es nach oben. */
 export function wiederOffen() { const aus = Object.fromEntries(Object.entries(wiederGestern()).map(([k, x]) => [k, gestern(x)])); for (const [k, x] of DA) if (x && x.beweis && x.beweis.stand === "offen") for (const [id] of x.beweis.offen) aus[wiederId(k.split("¦")[3], id)] = x.beweis.satz; return aus; }
 /** Derselbe Satz für eine Zeile, die diese Sachen zusammen mit anderen trägt (« Zwei Stellen fallen heute aus ») ; "" : nichts davon ist wieder offen. */
