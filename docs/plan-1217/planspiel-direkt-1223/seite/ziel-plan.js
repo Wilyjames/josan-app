@@ -37,13 +37,13 @@ const ZIELP = (() => {
     return [...[...P.values()].map(e => ({ ico: 'user', ids: e.s.map(s => s.id), t: `<b>${und([...new Set(e.p.map(x => rein(NM(x.p))))])}</b> ${e.p.length > 1 ? 'springen' : 'springt'} ${tage(e.s.map(s => s.von))} in ${bn(e.s[0])} ein`, x: [[...new Set(e.p.map(x => klarF(x.fn)))].map(f => f.replace(/^\d{3} /, '')).filter(Boolean).join(', '), z(e)].filter(Boolean).join(' · ') })),
       ...[...F.values()].map(e => ({ ico: 'car', ids: e.s.map(s => s.id), t: `<b>Fahrzeug ${rein(FZN(e.fz.f))}</b> ${e.mit ? 'fährt mit' : `fährt ${tage(e.s.map(s => s.von))} nach ${bn(e.s[0])}`}`, x: e.fz.fahrer >= 0 ? 'Am Steuer: ' + rein(NM(e.fz.fahrer)) : 'Wer fährt, bestimmt der Fuhrpark. Er bekommt dafür eine Aufgabe.' }))];
   }
-  const frist = wahl => { const t = Math.min(...wahl.map(ANFAHRT.bis)); return !Number.isFinite(t) ? '' : t <= JZ() ? 'Entscheide jetzt' : `Entscheide bis ${wann(t).replace(/^am /, '')} ${uhr(t)} Uhr`; };
+  const frist = wahl => { const t = Math.min(...wahl.map(ANFAHRT.bis)); return !Number.isFinite(t) ? '' : t <= JZ() ? `Entscheide jetzt${wahl.some(s => s.von <= JZ()) ? (wahl.length === 1 ? ': Die Schicht läuft schon' : ': Eine Schicht läuft schon') : ''}` : `Entscheide bis ${wann(t).replace(/^am /, '')} ${uhr(t)} Uhr`; };
   /* ---- Bauteile ---- */
   const zurueckK = (d, t) => `<button type="button" class="zp-zur" data-do="${d}">${ico('back')}<span>${t}</span></button>`, kopf0 = (d, t) => `<div class="zp-kopf">${d ? zurueckK(d, t) : `<span class="zp-name">${MOTN[0][0]}</span>`}</div>`;
   const mehr = h => { if (!h) return ''; const i = h.lastIndexOf('<div class="tun'), a = i < 0 ? h : h.slice(0, i), t = i < 0 ? '' : h.slice(i).replace(/^<div class="[^"]*"/, '<div class="zp-alt"'); return `<details class="zp-mehr" data-dt="zielmehr" ${String(S.dt || '').split(',').includes('zielmehr') ? 'open' : ''}><summary><span>Mehr einstellen</span>${ico('next')}</summary><div class="zp-innen">${a.replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/, '<h3$1>$2</h3>')}${t}</div></details>`; };
   const stand = (n, y) => (n ? `<span class="zp-st offen"><i></i>${sch(n)} offen</span>` : y && !y.n ? '<span class="zp-st">Keine Schicht geplant</span>' : '<span class="zp-st gut"><i></i>Schon erreicht</span>');
   const karte = (d, t, st, x = '') => `<button type="button" class="zp-karte" ${d ? `data-do="${d}"` : 'disabled'}><span class="zp-t"><b>${t}</b>${st}</span>${x}${d ? ico('next') : ''}</button>`;
-  const fuss = h => `<div class="tun simend zp-fuss">${h}</div>`, raus = kn('modus:0', 'Ohne Änderung zurück', 'back', 'neben');
+  const fuss = h => `<div class="tun simend zp-fuss">${h}</div>`, raus = kn('modus:0', 'Zurück', 'back', 'neben');
   const kopfH = (h, p = '') => `<h2>${h}</h2>${p ? `<p class="zp-p">${p}</p>` : ''}`, BEIDES = h => mehr(h);
   /* ---- A: Was willst du erreichen? ---- */
   function bildA(h) {
@@ -53,7 +53,12 @@ const ZIELP = (() => {
   }
   const bildBau = h => { const l = ZIELE() || []; return `<section class="zp" data-zp="bau">${kopf0('zielZur:0', 'Zurück')}${kopfH('Welche Baustelle?')}<div class="zp-karten">${l.map((y, i) => (y.id.startsWith('bau:') && offenVon(y) ? karte('zielA:' + i, rein(bauN(y)), stand(offenVon(y), y)) : '')).join('')}</div>${BEIDES(h)}</section>${fuss(raus)}`; };
   /* ---- B: Dafür brauchst du … ---- */
-  const zusatz = o => { const B = NEHMEN.bedingungen(o, null).filter(c => c.z === 'f' || c.z === 'x'), w = [...new Set(B.map(c => c.name))]; return w.length ? `Noch zu klären: ${und(w)}.` : ''; };
+  /* Was mit „So machen“ von selbst als Aufgabe hinausgeht, in einfachen Worten: dieselbe Liste, die die App bekommt (INAPP.botschaft ; zuTun in geste/uebersetzen.js). Was nur zu bestätigen ist, steht unter „Mehr einstellen“. */
+  function zusatz(o) {
+    const m = INAPP.botschaft(o, '', null, ''), je = new Map(), an = INAPP.geht() && !NURLESEN.uebernehmen(); for (const q of m.offen) if (q.z === 'f' || !q.z || (q.z === 'w' && q.profil === 'unterkunft')) je.set(q.profil, [...(je.get(q.profil) || []), q]);
+    const was = { unterkunft: n => (n === 1 ? 'Ein Bett fehlt noch' : `${n} Betten fehlen noch`), fahrgemeinschaft: n => (n === 1 ? 'Eine Fahrt fehlt noch' : `${n} Fahrten fehlen noch`), fuhrpark: n => (n === 1 ? 'Ein Fahrzeug braucht noch einen Fahrer' : `${n} Fahrzeuge brauchen noch einen Fahrer`), material: () => 'Material fehlt noch', verwaltung: () => 'Ein Nachweis fehlt noch' };
+    return [...je].map(([p, l]) => `${(was[p] || (() => 'Etwas ist noch zu klären'))(l.length)}. ${an ? `Mit „So machen“ geht dafür eine Aufgabe an ${PN[PKEY[p]] || p}.` : `Zuständig: ${PN[PKEY[p]] || p}.`}`).concat(m.offen.filter(q => q.z === 'x').slice(0, 2).map(q => `Das geht so noch nicht: ${rein(q.titel || q.text)}.`));
+  }
   function fehltT(r) { const e = r.g[0]; if (!e) return ''; const x = e.s[0], wo = `${wann(x.von)} in ${rein(x.bn || 'einer Baustelle')}`; return { t: e.t, wo: e.s.length > 1 ? `${wo} und in ${sch(e.s.length - 1)} mehr` : wo, rolle: e.rolle, s: e.s }; }
   function restH(r, mitSchritten) {
     if (!r.n) return `<p class="zp-danach gut">${ico('check')}<span>Danach ist das Ziel erreicht${mitSchritten && !mitSchritten.every(x => x.sicher) ? ', sobald alle zusagen' : ''}.</span></p>`;
@@ -65,6 +70,8 @@ const ZIELP = (() => {
   const esFehlt = (r, ganz) => { const k = ganz ? 'Mit eigenen Leuten geht es nicht' : 'Mit eigenen Leuten geht es nicht ganz', ort = e => `${rein(e.s[0].bn || 'Baustelle')}, ${tage(e.s.map(x => x.von))}`;
     if (r.g.length === 1) { const e = r.g[0], m = /^(.*) fehlt$/.exec(e.t); return `<p class="zp-fehlt">${k}: <b>${m ? 'Es fehlt ' + m[1] : e.t}</b> (${ort(e)}).</p>`; }
     return `<div class="zp-fehlt"><p>${k}:</p><ul>${r.g.slice(0, 3).map(e => `<li><b>${e.t}</b><small>${ort(e)}</small></li>`).join('')}${r.g.length > 3 ? `<li>und ${r.g.length - 3} weitere Gründe</li>` : ''}</ul></div>`; };
+  /* Ein Betrag oder nichts: Fehlt ein Preis, trägt man ihn unter „Mehr einstellen“ ein */
+  const kostet = c => (c.eur ? `Das kostet zusätzlich ${c.unvoll ? 'mindestens ' : ''}${KOSTEN.zahlE(c.eur)}.` : c.unvoll ? '' : 'Es kostet nichts zusätzlich.');
   function bildB(h) {
     const y = MZ(), q = zielSchritte(), oben = kopf0('zielZur:0', name(y)); let z = null;
     const warte = t => `<section class="zp" data-zp="b">${oben}${kopfH('Ich suche den kürzesten Weg …')}${warteT(t)}${BEIDES(h)}</section>${fuss(raus)}`;
@@ -73,9 +80,9 @@ const ZIELP = (() => {
     const o = w.l[Math.min(S.zw || 0, w.l.length - 1)] || null, wahl = o ? o.x.wahl : [], r = rest(q, wahl), nur = NURLESEN.uebernehmen(), auf = r.n ? aufgabeK(r) : null;
     if (!r.n && !wahl.length) return `<section class="zp" data-zp="b" data-erreicht>${oben}${kopfH('Schon erreicht', `Alle ${sch(q.z.nSchichten)} sind besetzt. Du musst nichts tun.`)}${BEIDES(h)}</section>${fuss(kn('zielZur:0', 'Anderes Ziel wählen', '', 'haupt') + raus)}`;
     if (!wahl.length) return `<section class="zp" data-zp="b" data-geht="nicht">${oben}${kopfH('Hier fehlt etwas')}${esFehlt(r, true)}${BEIDES(h)}</section>${fuss((auf ? kn(auf.d, auf.t, '', 'haupt') : '') + kn('zielAnders', 'Anders lösen', '', 'neben'))}`;
-    const s = saetze(wahl), f = frist(wahl), n = s.length + (f ? 1 : 0), zeig = S.za ? s : s.slice(0, 3), k = KOSTEN.darf() && /^(gf|ad)$/.test(S.profil) ? KOSTEN.kostenWort(KOSTEN.von(o.x)) : '';
+    const s = saetze(wahl), f = frist(wahl), n = s.length, zeig = S.za ? s : s.slice(0, 3), k = KOSTEN.darf() && /^(gf|ad)$/.test(S.profil) ? kostet(KOSTEN.von(o.x)) : '';
     const li = (i, x) => `<li><i>${i}</i><span>${x.t}${x.x ? `<small>${x.x}</small>` : ''}</span></li>`;
-    return `<section class="zp" data-zp="b" data-schritte="${n}">${oben}${kopfH(`Dafür brauchst du ${zahl(n, 'Schritt', 'Schritte')}`)}<ol class="zp-l">${zeig.map((x, i) => li(i + 1, x)).join('')}${s.length > zeig.length ? `<li class="zp-w"><button type="button" class="mini" data-do="zielAlle">${zahl(s.length - zeig.length, 'weiteren Schritt', 'weitere Schritte')} zeigen${ico('next')}</button></li>` : ''}${f ? li(n, { t: `<b>${f}</b>` }) : ''}</ol>${restH(r, wahl)}${r.n ? esFehlt(r) + (auf ? kn(auf.d, auf.t, 'next', 'zp-auf') : '') : ''}${[zusatz(o), k ? (/^Betrag fehlt/.test(k) ? `Was es kostet, ist noch offen: ${k.replace(/^Betrag fehlt für /, '')} ohne Preis.` : /^keine/.test(k) ? 'Es kostet nichts zusätzlich.' : `Das kostet zusätzlich ${k}.`) : ''].filter(Boolean).map(t => `<p class="zp-neben">${t}</p>`).join('')}${BEIDES(h)}</section>`
+    return `<section class="zp" data-zp="b" data-schritte="${n}">${oben}${kopfH(`Dafür brauchst du ${zahl(n, 'Schritt', 'Schritte')}`)}<ol class="zp-l">${zeig.map((x, i) => li(i + 1, x)).join('')}${s.length > zeig.length ? `<li class="zp-w"><button type="button" class="mini" data-do="zielAlle">${zahl(s.length - zeig.length, 'weiteren Schritt', 'weitere Schritte')} zeigen${ico('next')}</button></li>` : ''}</ol>${f ? `<p class="zp-frist">${ico('clock')}<span>${f}.</span></p>` : ''}${restH(r, wahl)}${r.n ? esFehlt(r) + (auf ? kn(auf.d, auf.t, 'next', 'zp-auf') : '') : ''}${[...zusatz(o), k].filter(Boolean).map(t => `<p class="zp-neben">${t}</p>`).join('')}${BEIDES(h)}</section>`
       + fuss(nur ? NURLESEN.hinweis + raus : kn('zielTun', 'So machen', 'check', 'haupt', S.zl ? 'disabled' : '') + kn('zielAnders', w.l.length > 1 ? `Anders lösen (${Math.min(S.zw || 0, w.l.length - 1) + 1} von ${w.l.length})` : 'Anders lösen', '', 'neben')) + (S.zs ? `<p class="zp-sagt" role="status">${rein(S.zs)}</p>` : '');
   }
   /* ---- C: Erledigt. Nur, was die App selbst nachgelesen hat, heißt „Erledigt“ ---- */

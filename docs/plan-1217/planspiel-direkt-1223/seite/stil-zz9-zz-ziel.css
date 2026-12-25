@@ -36,3 +36,4 @@
 .zp-innen .simk,.zp-innen .simk+h3,.zp-innen .mvsatz{display:none}  /* Name und Satz stehen schon oben */
 .zp-alt{display:grid;gap:var(--a2);padding:var(--a4) var(--rand)}
 @media(max-width:950px){.zp{padding-top:4px;padding-bottom:0}.zp-mehr{margin-top:12px}.zp-l{margin-top:10px}.zp-l li{padding:9px 0}.zp h2{font-size:23px;line-height:28px;margin-top:2px}.zp-karten{margin-top:14px}.zp-karte{min-height:68px}}
+.zp-frist{display:flex;align-items:center;gap:10px;margin:4px 0 12px;color:var(--gelb,#f2c14e);font-size:14.5px;line-height:21px;font-weight:600}.zp-frist .ico{width:18px;height:18px;flex:none;margin:0 4px}
