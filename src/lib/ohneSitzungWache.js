@@ -72,8 +72,19 @@ export function ohneSitzungZaehler() { return abgewiesen; }
 export function ohneSitzungFetch(holen, { appConfigAn = appConfigWacheAn } = {}) {
   return function wachFetch(input, init) {
     const headers = (init && init.headers) || (input && typeof input === "object" && input.headers) || null;
-    if (istBewacht(input, { appConfig: appConfigAn() }) && !hatBenutzerToken(headers)) { abgewiesen += 1; return Promise.resolve(ohneSitzungAntwort()); }
+    if (istBewacht(input, { appConfig: appConfigAn() }) && !hatBenutzerToken(headers)) { abgewiesen += 1; if (sitzungWartetAufNetz()) return Promise.reject(Object.assign(new TypeError("Failed to fetch (Sitzung noch nicht erneuert)"), { code: "ABORT_ERR" })); return Promise.resolve(ohneSitzungAntwort()); }
     const f = holen();
     return f(input, init);
   };
+}
+
+// 25.12.2026 · HOTFIX (netz:letzter_stand_1225, AUS) — « keine Sitzung » ou « pas encore renouvelée » ? Jeton échu et réseau
+// coupé : auth-js rend `null`, la garde répondait 401, et l'app fermait la session d'une personne que personne n'avait refusée.
+// Tant que la session est enregistrée sur l'appareil (un refus du serveur l'efface), c'est une panne de réseau, pas un 401.
+export function sitzungWartetAufNetz() {
+  try {
+    if (typeof localStorage === "undefined" || JSON.parse(localStorage.getItem("v2:schalter_gemerkt") || "{}")["netz:letzter_stand_1225"] !== "an") return false;
+    for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i) || ""; if (/^sb-.+-auth-token$/.test(k)) { const s = JSON.parse(localStorage.getItem(k) || "null"); if (s && s.refresh_token && s.user) return true; } }
+  } catch { /* illisible : la règle d'avant */ }
+  return false;
 }

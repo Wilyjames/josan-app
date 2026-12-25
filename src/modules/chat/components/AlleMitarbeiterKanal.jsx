@@ -13,7 +13,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"; import { activeLocale } from "../../../i18n.js";
 import { useChatDiktat } from "../diktat/useChatDiktat.js"; import { ChatDiktatKnopf, ChatDiktatZeile } from "../diktat/ChatDiktat.jsx"; import MitgliedPastille from "./MitgliedPastille.jsx";
 import { teamServer } from "../teamRechte.js";
-import { kanalWarten } from "../kanalWarten.js"; import { useWartende } from "../../../lib/wartelisteHook.js"; import WartendeBlasen from "./WartendeBlasen.jsx";   // MA-TELEFON 23.12 : sans réseau, le message attend
+import { alleZeigen } from "../letzterFaden1225.js"; import { useNachlesen } from "../../../lib/letzterStandHook1225.js"; import { kanalWarten } from "../kanalWarten.js"; import { useWartende } from "../../../lib/wartelisteHook.js"; import WartendeBlasen from "./WartendeBlasen.jsx";   // MA-TELEFON 23.12 : sans réseau, le message attend
 import { alleKanalKopf, alleKanalZustand, alleKanalText, alleSendenSchritt, entwurfFuer, alleSeit, alleDeltaMischen } from "../alleKanal.js";
 import { useWiederLesen, nurNeueste } from "../wiederLesen.js";   // rev-chat K3 : le fil ouvert se relit (30 s, retour sur l'onglet)
 import { brouillonNachSenden } from "../logic.js";   // rev-chat K1 : ce qui est tapé pendant l'envoi reste
@@ -34,6 +34,7 @@ import { glueckwunschSelbstAn, vorschlag, andereVorschlaege, fokusAmEnde, vorsch
 const P_ALLE = "M18 11v2h4v-2h-4Zm-2 6.6c1 .7 2.2 1.6 3.2 2.4.4-.5.8-1.1 1.2-1.6-1-.8-2.3-1.7-3.2-2.4-.4.5-.8 1.1-1.2 1.6ZM20.4 5.6 19.2 4c-1 .8-2.3 1.7-3.2 2.4.4.5.8 1.1 1.2 1.6.9-.7 2.2-1.6 3.2-2.4ZM4 9a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h1v4h2v-4h1l5 3V6L8 9H4Zm11.5 3c0-1.3-.6-2.5-1.5-3.4v6.7c.9-.8 1.5-2 1.5-3.3Z";
 const P_SENDEN = "M2 21 23 12 2 3v7l15 2-15 2v7Z";
 const P_ZURUECK = "M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20v-2Z";
+const alleVoll = (server) => (server === teamServer ? alleZeigen() : server.alleLesen(null));   // 25.12 : ohne Antwort die Kopie des Geräts
 const Ik = ({ d }) => <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true"><path d={d} /></svg>;
 const wann = (v) => { const d = new Date(v); return Number.isNaN(+d) ? "" : d.toLocaleString("de-DE", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }); };
 
@@ -66,7 +67,7 @@ export default function AlleMitarbeiterKanal({ server = teamServer, tt = (s) => 
     if (ungelesen.length && !nurLesen) server.alleGelesen(ungelesen);
   }, [server, nurLesen]);
   const zitateLaden = useCallback(() => (palette && !nurLesen && typeof server.alleZitate === "function" ? server.alleZitate().then((k) => setKarte(k || null), () => setKarte(null)) : Promise.resolve()), [server, palette, nurLesen]);
-  const stehen = useCallback((e) => console.warn("[team] alleLesen", e), []); const laden = useCallback(() => { zitateLaden(); return server.alleLesen(null).then(uebernehmen, stehen); }, [server, uebernehmen, zitateLaden, stehen]);
+  const stehen = useCallback((e) => console.warn("[team] alleLesen", e), []); const laden = useCallback(() => { zitateLaden(); return alleVoll(server).then(uebernehmen, stehen); }, [server, uebernehmen, zitateLaden, stehen]); useNachlesen((arten) => { if (arten.has("alle")) laden(); });
   // rev-chat K3 (11.11) : sans canal temps réel, le fil ouvert ne voyait jamais le message d'un collègue. Le tic lit
   // seulement le neuf (p_seit = dernier ts lu) ; le retour sur l'onglet relit tout (retraits, lus). Seule la dernière
   // lecture lancée s'applique ; une panne garde le fil.
@@ -80,7 +81,7 @@ export default function AlleMitarbeiterKanal({ server = teamServer, tt = (s) => 
   useEffect(() => {
     let aus = false;
     zitateLaden();
-    server.alleLesen(null).then((r) => { if (!aus) { uebernehmen(r); setGelesen(true); } }, (e) => { stehen(e); if (!aus) setGelesen(true); });   // LOT M : la première réponse (ou son échec) est connue · rev-chat F20-H1 : la panne se trace et garde le fil
+    alleVoll(server).then((r) => { if (!aus) { uebernehmen(r); setGelesen(true); } }, (e) => { stehen(e); if (!aus) setGelesen(true); });   // LOT M : la première réponse (ou son échec) est connue · rev-chat F20-H1 : la panne se trace et garde le fil
     return () => { aus = true; };
   }, [server, uebernehmen, zitateLaden, stehen]);
 

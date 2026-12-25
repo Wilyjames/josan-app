@@ -9,7 +9,7 @@
 //  Données inventées. Paie : jamais lue (attrape par nom, surveillant de C).
 // ============================================================
 import { vorDiktat } from "../stimme-geraet/_diktatChat.js";   // la dictée du Chat, 25.12., liste fermée
-import { vorMa3Zeilen } from "../_ma3-nicht-gelesen-1223.js";
+import { vorNetz } from "../ma-telefon-1223/_netzKomm1225.js"; import { vorMa3Zeilen } from "../_ma3-nicht-gelesen-1223.js";
 import { vorModul1224 } from "../zwilling-modul-1224/_komplemente.js";   // Chef, 24.12.2026, 00:05 : le module à trois onglets, liste fermée
 import fs from "node:fs";
 import { vorParcours } from "../c2-parcours-1222/_komplemente.js";   // V2 §4.2 (concept:v2_parcours_1222, AUS) : ses ajouts exacts retirés avant de comparer
@@ -99,7 +99,7 @@ describe("③ gardes", () => {
   const TRAEGT = /leerText\(|auditQuellen\(|dossierAudit3An\(|dossierAudit3_1219\.js|nichtGelesen|jahrStelle\(|jahrStelle \}|quellenNamen|zahlOderStrich/;   // zahlOderStrich : A3 23.12, « – » au lieu de 0 quand la source est tombée   // C2-ROLLEN16 (23.12) : les sources non lues par leur nom   // + fix:datum_jjjj_1222 (P4b, ordre COORD2 22.12 : TT.MM.JJJJ passe avant le gel)
   for (const p of DATEIEN) {
     it(`${p.split("/").pop()} : même nombre de lignes que ${BASIS}, chaque ligne changée porte la clé`, () => {
-      const a = amBasis(p).split("\n"), n = vorMa3Zeilen(p, vorDiktat(p, lies(p))).split("\n");
+      const a = amBasis(p).split("\n"), n = vorMa3Zeilen(p, vorDiktat(p, vorNetz(p, lies(p)))).split("\n");
       expect(n.length).toBe(a.length);
       const ohneA5 = (z) => (p.endsWith("/KommTeam.jsx") ? [...A5_KOMM, ...Z5_KOPFZAHL, ...S5_ANTWORT].reduce((x, [neu, alt]) => x.replace(neu, () => alt), z) : z);   // A5 (23.12) : liste fermée, à l'octet
       const geaendert = n.map((z, i) => [i + 1, z]).filter(([i, z]) => ohneA5(z) !== a[i - 1]);

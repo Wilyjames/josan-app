@@ -213,7 +213,7 @@ export const MA3_APP = Object.freeze([
   Object.freeze(["heuteZeigenSetzen(()=>{const j=weekIndexForDate({weeks:(frisch.current&&frisch.current.weeks)||[]},today0());if(j>=0)setWi(j);});", ""]),
   Object.freeze(["if(wocheNichtGelesen(w.tag)){toast(tt(WOCHE_NICHT_GELADEN_TEXT),\"warn\");return \"frage\";}   // MA-3 23.12 : eine nicht gelesene Woche wird nie leer angelegt", ""]),
   Object.freeze(["if(wocheNichtGelesen(w.tag)){toast(tt(WOCHE_NICHT_GELADEN_TEXT),\"warn\");return;}", ""]),
-  Object.freeze(["<PlanUngelesenBand weeks={data.weeks}>", ""]),
+  Object.freeze(["<PlanUngelesenBand weeks={data.weeks} view={view} woche={week&&week.tag}>", ""]),   // 25.12 (netz:letzter_stand_1225) : le bandeau sait sur quel écran il est
   Object.freeze(["</PlanUngelesenBand>", ""]),
   Object.freeze(["if(!week&&planWochenFehlen([]))return <Empty>{tt(keineWocheText())}</Empty>;", ""]),
   Object.freeze(["n<Empty>{tt(keineWocheText()", "n<Empty>{tt(\"Keine Woche vorhanden.\""]),
