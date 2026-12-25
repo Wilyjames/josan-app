@@ -35,7 +35,7 @@ const ok = await probe('test-71-dossier-stadt', null, async T => {
     /* Das echte Dossier der App: Es hat keinen Fall der Seite, es nennt seine Schichten. Eine mit Vorschlag, eine ohne. */
     const W = await js(() => { const w = R.woche(), j = ZUSATZ.kern.jetzt; return w.woche.filter(x => x.off && x.bis > j).map(x => ({ id: 'schicht:' + x.id.split('|').slice(1).join('-'), tag: KERN.tagVon(x.von), k: x.id })); });
     const wb = async f => { for (let i = 0; i < 40; i++) { const x = await js(f); if (x) return x; await w(250); } return null; }, taste = () => js(() => { const e = document.getElementById('wandel'); return !!e && !e.hidden && e.offsetWidth > 0; });
-    let mit = null; for (const x of W) { await js(x => { act('fallId:' + S.fall); DOSSIER.auf({ id: 'p', art: 'person', titel: 'Probe', ort: '', modus: 'jetzt', dinge: [{ id: x.id, tag: x.tag, gewaehlt: true }] }); }, x); await w(900); if (await js(() => !!DANACH.weg())) { mit = x; break; } }
+    let mit = null; for (const x of W) { await js(x => { act('fallId:' + S.fall); DOSSIER.auf({ id: 'p', art: 'person', titel: 'Probe', ort: '', modus: 'jetzt', dinge: [{ id: x.id, tag: x.tag, gewaehlt: true }] }); }, x); for (let i = 0; i < 16 && !mit; i++) { await w(250); if (await js(() => !!DANACH.weg())) mit = x; } if (mit) break; }
     pruefe('ein Dossier der App zeigt „Jetzt | Danach“ von selbst', !!mit, `${W.length} offene Schichten`);
     if (mit) {
       const andere = W.find(x => x.k !== mit.k && x.tag !== mit.tag) || W.find(x => x.k !== mit.k); await js(l => DOSSIER.auf({ id: 'q', art: 'person', titel: 'Probe', ort: '', modus: 'jetzt', dinge: l.map(x => ({ id: x.id, tag: x.tag, gewaehlt: true })) }), [mit, andere].filter(Boolean)); await wb(() => !!DANACH.weg());
