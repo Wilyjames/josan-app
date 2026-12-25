@@ -71,3 +71,9 @@ Pour une cause sans lecteur (Kosten ohne Baustelle, Defizit, Projekt …), rien 
 - `planbedarf:<Dossier>` a maintenant sa relecture (`beweis-ressourcen.js`) : tant qu'un article n'est dans aucune Schicht, la fenêtre dit « Noch offen: Im Wochenplan fehlt noch … » et rend ses boutons, aussi après « Bestellung vormerken ».
 - La commande est une tâche à part : réserver le reste ne la ferme plus. Une commande déjà ouverte chez le Material n'est pas notée une deuxième fois, qui que ce soit qui appuie (`bestellt.js`).
 - Le profil Material ne lit pas la liste des Sicherungspläne (`schreiben.plan`) : il voit le besoin dès que les articles sont réservés dans le Wochenplan, ou par la tâche de commande.
+
+## Dans « Heute » du Mitarbeiter (MA-TELEFON)
+Après l'appui, la ligne réglée garde un « Rückgängig » (`src/modules/maHeute/knopfTun1224.js`, `components/LoesKnopf.jsx`) : PSA, Mitfahrt, Ist-Zeiten, Krankenschein. Seulement là où l'état d'avant revient exactement, par la porte de Wily ; une Schicht confirmée passerait à « unsicher », elle n'a donc pas ce mot. Trop tard ou refusé : la raison est écrite. AUS : comme hier.
+
+## Retour de la ville (MA-TELEFON)
+Au retour, « Mehr zur Lage » se rouvre et le cas d'où l'on vient est sous les yeux, « Mehr dazu » ouvert (`src/lib/zwilling/rueckStelle1225.js`).

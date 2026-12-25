@@ -4,6 +4,7 @@
 //  et refuse le reste avec un des 5 motifs et un commentaire. Clé read_from["kraftstoff:beleg_teilannahme_1128"]
 //  (AUS : aucun bouton). Logique et porte : ../belegTeilannahme.js · protocole serveur 20261128400200.
 // ============================================================
+import FolgenTor from "../../zwillingFolgen/FolgenTor.jsx"; import { folgeFuer } from "../../zwillingFolgen/folge.js";   // A4 25.12 : die Folge vor jeder Geste
 import { useState } from "react"; import { kfWort } from "../kfWort.js";
 import { tt } from "../../../i18n.js";   import "./belegWahl.css";   import "./belegKommentar.css";   // B1+B5 (M3 b15n) : les lignes de choix, bornées à .kf-wahl-liste
 import { euro } from "../../../lib/format.js";
@@ -62,6 +63,7 @@ export function BelegTeilannahmeDialog({ a, beleg, onBestaetigen = async () => {
           <label className="lbl" htmlFor="kbt-kommentar">{tt("Kommentar")} <span className="hint kf-lbl-zusatz">({tt("freiwillig")})</span></label>
           <textarea id="kbt-kommentar" className="inp ta" rows={3} value={f.kommentar} data-feld="kommentar"
             onChange={(e) => setF((x) => ({ ...x, kommentar: e.target.value }))} style={{ width: "100%", boxSizing: "border-box" }} />
+          {a && beleg && String(f.betrag).trim() ? <FolgenTor geste="haus" folge={folgeFuer("kf_beleg_teil", { a: { ...a, beleg }, betrag: f.betrag })} /> : null}
           <div className="btn-row" style={BLATT_FUSS}>
             <button type="button" className="btn-ghost" onClick={onClose} disabled={busy}>{tt("Abbrechen")}</button>
             <button type="button" className="btn-prim" onClick={bestaetigen} disabled={busy} data-knopf="teilannahme" data-anker="kraftstoff.beleg-teilannahme-bestaetigen">

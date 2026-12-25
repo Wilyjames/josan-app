@@ -14,7 +14,8 @@
 import { useEffect, useRef, useState } from "react";
 import Bestaetigen from "./Bestaetigen.jsx";
 import { frageHostSetzen } from "../lib/frage.js";
-import { einmalAufloesen, warteschlangeOhne } from "./frageHostWarteschlange.js";
+import { einmalAufloesen, warteschlangeOhne } from "./frageHostWarteschlange.js"; import { faul } from "./FaulerBildschirm.jsx";
+const FolgenHaus = faul(() => import("../modules/zwillingFolgen/FolgenHaus.jsx"), { still: true });   // A4 25.12 : was die Geste auslöst, und die Lösung (zwillingFolgen/folge.js) ; ohne `folgen` : nichts geladen
 
 export default function FrageHost() {
   const [liste, setListe] = useState([]);
@@ -70,6 +71,7 @@ export default function FrageHost() {
       geheimnis={aktuelle.geheimnis || null} ic={aktuelle.ic || null}
       onOk={(freitext) => antworten(true, freitext)}
       onAbbrechen={() => antworten(false)} zurueckSchliesst
+      folgen={aktuelle.folgen ? ({ ok, weg }) => <FolgenHaus folge={aktuelle.folgen} sofort onTun={(fo) => { Object.assign(aktuelle.folgen, { weg: fo.weg }); const r = ok(); if (r === false) Object.assign(aktuelle.folgen, { weg: null }); return r; }} onStatt={weg} /> : null}
     />
   );
 }

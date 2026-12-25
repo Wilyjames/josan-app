@@ -6,7 +6,7 @@
 //  garde ainsi UN seul contenu, partagé par la vue v1 et le module.
 // ============================================================
 import { useEffect, useMemo, useRef, useState } from "react"; import { bandKontextSetzen } from "../zwillingRegler/verhalten/bandKontext.js"; /* Z1 F5b Fähigkeit 9 (13.12) */ import { lnPapierMehrfachAblegen, lnPapierMehrfachText } from "../../lib/lnPapierMehrfach.js"; import { ablageZiele as ablageZieleP3, lnPlanMarkeSetzen as lnPlanMarkeP3 } from "../dateien/logic.js";   // HOTFIX LN-PAPIER phase 3 (ligne neutre : fichier cité par numéro de ligne)
-import { useQuery } from "@tanstack/react-query"; import { notierteTage, bleibtAbgelehntText } from "./abgelehnteTage.js";
+import { useQuery } from "@tanstack/react-query"; import { schalterAn } from "../../lib/schalterKarte.js"; import { BILD_ZUERST_SCHALTER } from "../../lib/bildZuerst1225.js"; import { notierteTage, bleibtAbgelehntText } from "./abgelehnteTage.js";
 import { queryClient } from "../../data/queryClient.js"; import { lnAusgabeRueckgabe } from "./ausgabeRueckgabe.js";
 import { prepFile, saveFile } from "../../lib/files.js"; import { lnPapierDatei, lnPapierErhaltenDarf, lnFotosAlsPdf } from "../../lib/lnPapier.js"; /* 23.10.2026 · Wortlaut « uniquement et exclusivement en pdf » : un ecran n'est pas une garde, et ce hook est l'etage que TOUT appelant du module traverse avant le magasin */ import { nurPdfPruefen } from "../../lib/dokument/nurPdf.js";
 import { uid, clean, euro } from "../../lib/format.js"; import { sakraMaIdAktiv } from "../../lib/sakraMaId.js";   /* n°148 : la clé se lit ici, ln/logic.js reste pur */
@@ -51,8 +51,8 @@ export function useMaLnOffen({ data, name, antraege = null, maId = "" } = {}) { 
     queryKey: ["ln", "state"],
     queryFn: () => lnRepository.list(),
   });
-  return useMemo(() => (data && Array.isArray(data.weeks)
-    ? lnOffenFuerMa({ data, name, lnState: q.data || {}, antraege, maId: sakraMaIdAktiv(maId) ? maId : "" }) : null), [data, name, antraege, q.data, maId]);
+  const wartet = !q.data && q.fetchStatus === "fetching" && schalterAn(BILD_ZUERST_SCHALTER); return useMemo(() => (!wartet && data && Array.isArray(data.weeks)   // MA-TELEFON 25.12 : avant la réponse, « rien n'est lu » ne dit plus « tout manque » (et ne déplie plus toutes les semaines avant la première image) ; hors ligne : comme hier
+    ? lnOffenFuerMa({ data, name, lnState: q.data || {}, antraege, maId: sakraMaIdAktiv(maId) ? maId : "" }) : null), [data, name, antraege, q.data, maId, wartet]);
 }
 
 export function useSakraLn(data, name, { onSync, antraege = null } = {}) {

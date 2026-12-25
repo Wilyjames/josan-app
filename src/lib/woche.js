@@ -1232,7 +1232,7 @@ export function nextShifts(data,name,now=new Date(),mitAbgesagten=false){
   // jour qu'on ne sait pas lire n'est pas le 1er janvier 1970 : il n'est pas
   // une Schicht, et il se tait (meme regle que `dayDate` lui-meme, qui refuse
   // plutot que de fabriquer une Date invalide).
-  return allEinsaetze(data).filter(e=>gleicherName(e.name,name)&&e.monday&&(geplanteSchicht(e)||(mitAbgesagten&&niemandVorOrt(e.status)))).map(e=>{
+  return allEinsaetzeGemerkt(data).filter(e=>gleicherName(e.name,name)&&e.monday&&(geplanteSchicht(e)||(mitAbgesagten&&niemandVorOrt(e.status)))).map(e=>{
     const d=dayDate(e.monday,e.tag);if(!d)return null;
     const[von]=splitUhrzeit(e.uhrzeit);const t=parseHM(von||abZeit(e.uhrzeit)||"07:00");   // audit 11.11 (mod-lib M1) : « ab 09:00 » commence à 09:00, pas à 07:00
     const start=new Date(d);start.setHours(Math.floor(t/60),t%60,0,0);return{...e,start};})

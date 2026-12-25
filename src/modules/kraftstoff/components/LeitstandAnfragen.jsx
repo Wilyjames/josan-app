@@ -6,6 +6,7 @@
 //  ÉDITABLE, pièce jointe — actions Annehmen (notiz Pflicht) /
 //  Ablehnen (grund Pflicht).
 // ============================================================
+import FolgenTor from "../../zwillingFolgen/FolgenTor.jsx"; import { folgeFuer } from "../../zwillingFolgen/folge.js";   // A4 25.12 : die Folge vor jeder Geste
 import { bezug } from "../../gemeinsam/barrierefrei.js"; import { kfWort } from "../kfWort.js"; import { fuelreqWartet } from "../offlineVorbehalt.js"; import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js"; import { useState, useRef } from "react"; import FreigabeFahrten from "./FreigabeFahrten.jsx"; import { tageVorAnnehmenAn } from "../tageVorAnnehmenSchalter.js";   /* T44 HF3.b : le choix des jours AVANT « Annehmen », ÉTEINT */ import ZeitOrdnungWahl from "./ZeitOrdnungWahl.jsx"; import { useZeitOrdnung } from "../ordnungMerken.js"; import { anfragenNachZeit, chronoAn } from "../zeitOrdnung.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import TagAbsageGruende from "./TagAbsageGruende.jsx"; import { tagAbsageAn, abgesagteTage } from "../tagAbsage.js";   /* T45.2 : le motif de chaque jour non accordé (AUS kraftstoff:tag_absage_grund_1119) — ligne neuve après la l.9 (zones M3.lots e8dj) */
 import { useQuery } from "@tanstack/react-query";
@@ -152,7 +153,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
     // Pflicht à l'écran : on la RAPPELLE, on ne la redemande pas.
     // PAS de mot d'irréversibilité : la décision se reprend — les deux portes
     // de retour (`wiederOeffnen`, `korrigieren`) sont dans ce même fichier.
-    if (!await frage({
+    if (!await frage({ folgen: folgeFuer("kf_frei", { a, betrag: b }),
       titel: tt("Anfrage freigeben?"),
       text: `${wer} · ${schichtLabel} · ${euro(b)}`,
       details: [
@@ -203,7 +204,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
     // boîte le relit au décideur au lieu d'ouvrir un second champ pour le même
     // texte. Redemander ce qui vient d'être écrit est la meilleure façon
     // d'apprendre à valider sans lire.
-    if (!await frage({
+    if (!await frage({ folgen: folgeFuer("kf_nein", { a }),
       titel: tt("Anfrage ablehnen?"),
       text: `${wer} · ${schichtLabel} · ${a.betragVorschlag != null ? euro(a.betragVorschlag) : "—"}`,
       details: [
@@ -463,6 +464,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
             <textarea {...bezug("kfl-1").feld} className="inp ta" rows={2} value={revGrund}
               placeholder={tt("Begründung")}
               onChange={(e) => setRevGrund(e.target.value)} />
+            <FolgenTor geste="haus" folge={a.status === "abgelehnt" ? folgeFuer("kf_wieder", { a }) : folgeFuer("kf_korrigieren", { a, betrag: revBetrag })} />
             <div className="kf-lt-akt">
               <button className="bst-ok" disabled={busy || !clean(revGrund)}
                 title={clean(revGrund) ? "" : tt("Grund ist Pflicht")}
