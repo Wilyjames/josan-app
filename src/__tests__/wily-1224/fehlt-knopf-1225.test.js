@@ -1,6 +1,6 @@
 // S5 25.12.2026 — was auf einer Karte fehlt, steht als Knopf da : der ganze Satz mit dem Wert, vorher gelesen.
 import { describe, it, expect } from "vitest";
-import { fehlArt, fehltKnoepfe, einmalLesen, kandidaten } from "../../modules/assistent/fehltKnopf1225.js";
+import { fehlArt, fehltKnoepfe, einmalLesen, kandidaten, istWert, wertAufKarte } from "../../modules/assistent/fehltKnopf1225.js";
 const jetzt = new Date("2026-12-25T10:00:00Z");
 const karte = (text, zeilen = [], titel = "T") => ({ titel, blockiert: true, auftrag: { schritte: [] }, entwurf: { zeilen }, pruefungen: [{ art: "halt", stand: "verweigert", text }] });
 const gut = (titel = "T") => ({ titel, blockiert: false, auftrag: { schritte: [{}] }, entwurf: { zeilen: [] }, pruefungen: [] });
@@ -32,4 +32,19 @@ describe("fehltKnopf1225", () => {
     expect(await fehltKnoepfe({ ...b, pruefungen: [{ ...b.pruefungen[0], fertig: true }] }, "x", { lies, jetzt })).toEqual([]);
   });
   it("jede Quelle einmal", async () => { let n = 0; const q = einmalLesen({ a: async (x) => { n += 1; return x; } }); await q.a(1); await q.a(1); await q.a(2); expect(n).toBe(2); });
+  it("« Welche Woche? » : diese, letzte, nächste", async () => {
+    const b = karte("Welche Woche? Zum Beispiel: KW 52"), lies = async (x) => (/KW 5[1-3]$/u.test(x) ? gut() : b); expect((await fehltKnoepfe(b, "Ordne den Scan der Baustelle Testdorf BÜ zu", { lies, jetzt })).map((x) => x.text)).toEqual(["Diese Woche, KW 52", "Letzte Woche, KW 51", "Nächste Woche, KW 53"]);
+  });
+  it("der getippte Wert gehört auf die Karte, die gefragt hat", async () => {
+    const b = karte("Für welche Baustelle?"), lies = async (x) => (/ in Musterstadt Gbf$/u.test(x) ? gut() : karte("Für welche Baustelle?")), welt = { data: { weeks: [{ blocks: [{ titles: ["Musterstadt Gbf"] }] }] } };
+    expect(await wertAufKarte(b, "Fordere die Unterschrift des Kunden an", "Musterstadt Gbf", { lies, welt })).toBe("Fordere die Unterschrift des Kunden an in Musterstadt Gbf");
+    expect(await wertAufKarte(b, "Fordere die Unterschrift des Kunden an", "Nirgendwo", { lies, welt })).toBe(null);
+    expect(await wertAufKarte({ ...b, wahl: [{ text: "Morgen", frage: "Plane Enno morgen ein" }] }, "Plane Enno ein", "morgen", { lies })).toBe("Plane Enno morgen ein");
+    for (const q of ["KW 52", "Musterstadt Gbf", "am Freitag", "300 Euro"]) expect(istWert(q), q).toBe(true); for (const q of ["Wer fehlt heute?", "nein", "danke", "zeig mir den Plan", "ja"]) expect(istWert(q), q).toBe(false);
+  });
+  it("eine fertige Karte : « KW 52 » meint sie, nie eine ältere Frage", async () => {
+    const fertig = (kw) => ({ titel: "Scan zuordnen", auftrag: { id: "x" }, entwurf: { zeilen: [["Zeitraum", kw === 52 ? "21.12.2026 bis 27.12.2026" : `KW-${kw}`]] } }), lies = async (x) => fertig(Number((/KW (\d+)$/u.exec(x) || [])[1] || 52)), satz = "Ordne einen Scan der Baustelle Musterstadt Gbf zu", taub = async () => fertig(52);
+    expect(await wertAufKarte(fertig(52), satz, "KW 52", { lies })).toBe(`${satz} in KW 52`); expect(await wertAufKarte(fertig(52), satz, "KW 51", { lies })).toBe(`${satz} in KW 51`);
+    expect(await wertAufKarte(fertig(52), satz, "KW 51", { lies: taub })).toBe(null); expect(await wertAufKarte(fertig(52), satz, "Enno Sandmark", { lies })).toBe(null); expect(await wertAufKarte(fertig(52), satz, "wetter morgen", { lies })).toBe(null);
+  });
 });

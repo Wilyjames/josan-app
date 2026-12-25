@@ -81,7 +81,7 @@ const UHR = /\bum\s+(\d{1,2})(?:[:.](\d{2}))?\s*(?:uhr)?(?=[\s,.:;]|$)/iu;
 async function terminLesen(o) {
   const bsp = "Zum Beispiel: Bereite den Kundentermin für Hanau am 12.01.2027 um 10 Uhr vor"; const projekte = await o.lesen.pjProjekte(); if (!projekte) return { halt: "Die Projekte sind nicht gelesen. Es wird nichts angelegt." }; const { kopf, text } = teilen(o.satz);
   const r = einProjekt(kopf, projekte.filter((p) => p && !p.archiviert && !p.geloescht), bsp); if (r.halt) return r; const p = r.projekt; const t = new RegExp(`(?:^|\\s)(${TAGWORT})(?=[\\s,.:;]|$)`, "iu").exec(kopf); const tag = t ? tagLesen(t[1], o.jetzt) : null; const u = UHR.exec(kopf); const uhr = u && Number(u[1]) < 24 && Number(u[2] || 0) < 60 ? `${u[1].padStart(2, "0")}:${u[2] || "00"} Uhr` : "";
-  const zeilen = kopfZeilen(p); if (!tag) return { halt: `${t ? "Dieser Tag ist schon vorbei." : "Es fehlt der Tag."} ${bsp}`, zeilen };
+  const zeilen = kopfZeilen(p), gesagt = orteImSatz(kopf, o.welt)[0]; if (gesagt && !zeilen.some(([, w]) => txt(w).includes(gesagt))) zeilen.push(["Baustelle", gesagt]); if (!tag) return { halt: `${t ? "Dieser Tag ist schon vorbei." : "Es fehlt der Tag."} ${bsp}`, zeilen };
   const weeks = await planWochen(o); if (!weeks) return { halt: PLAN_FEHLT, zeilen }; const x = await offenePunkte(o, p, weeks); if (!x) return { halt: "Die Nachträge oder die Rechnungen sind nicht gelesen. Es wird nichts angelegt.", zeilen };
   const nt = x.nachtraege.filter((n) => n && n.projektId === p.id && ["erfasst", "pruefung", "eingereicht"].includes(n.status)).map((n) => `${txt(n.nr)} ${txt(n.betreff)}, ${euro(n.betrag || 0)}`);
   const punkte = [["Noch offen", x.offen.length ? kurz(x.offen, 8) : "nichts"], ...(nt.length ? [["Nachträge ohne Entscheidung", kurz(nt)]] : []), ...(text ? [["Notiz", text]] : [])];
@@ -135,7 +135,7 @@ export function akteTueren() {
     [AKTE_TUER.TERMIN]: async ({ titel, beschreibung, bis, baustelle, profil, ruf } = {}) => { const t = await (await koord()).todoSpeichern({ titel, beschreibung, baustelle, besitzerRolle: profil, deadline: bis, prioritaet: "wichtig", quelle: "selbst", clientRequestId: ruf }); return { ok: true, id: t.id }; },
     kundenterminWeg: async ({ titel, beschreibung, bis, profil, ergebnis } = {}) => {
       const r = await koord(); const s = await r.uebersicht({ drole: profil }); if (s.leseFehler) return nein("nicht_gelesen", "Die Aufgaben sind nicht gelesen. Es wird nichts geändert."); const t = projektBesitz(s.todos, (ergebnis || {}).id); if (!t) return nein("weg", "Diese Aufgabe gibt es nicht mehr.");
-      if (t.status !== "offen" || t.titel !== titel || txt(t.beschreibung) !== txt(beschreibung) || t.deadline !== bis) return nein("geaendert", "Diese Aufgabe wurde inzwischen geändert. Es wird nichts gelöscht."); await r.todoLoeschen(t.id, RUECKNAHME, { rolle: profil }); return { ok: true };
+      if (t.status !== "offen" || t.titel !== titel || txt(t.beschreibung) !== txt(beschreibung) || t.deadline !== bis) return nein("geaendert", "Diese Aufgabe wurde inzwischen geändert. Es wird nichts gelöscht."); await r.todoLoeschen(t.id, RUECKNAHME, t.quelle === "selbst" && t.besitzerRolle === profil ? {} : { rolle: profil }); return { ok: true };
     },
   };
 }

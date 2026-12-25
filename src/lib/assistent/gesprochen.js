@@ -236,7 +236,7 @@ const TELEFON = [
 /** Les mêmes tournures dites par un Mitarbeiter : toujours sur lui. */
 const ALLTAG_MA = [...maMehr({ B, Z, ZEIT: WANN_MEHR }),
   B(`(?:habe|arbeite|muss|mache|bin) ich${WANN_MEHR}(?: noch| eine| mal| wieder)* ?(?:nachtschichten|nachtschicht|nachts|in der nacht|nachtdienst)(?: arbeiten| gehabt)?${WANN_MEHR}`, Z("ma-f1", "$1$2")),
-  B(`(?:wie viele|welche) (?:nächte|nachtschichten|schichten) (?:habe|mache|arbeite|muss) ich${WANN_MEHR}(?: noch)?${WANN_MEHR}(?: arbeiten)?`, Z("ma-f1", "$1$2")),
+  B(`(?:wie viele|welche) (?:nächte|nachtschichten|nachtstunden|schichten) (?:habe|hatte|mache|arbeite|muss) ich${WANN_MEHR}(?: noch)?${WANN_MEHR}(?: arbeiten)?`, Z("ma-f1", "$1$2")),
   B(`(?:bin|mache|arbeite) ich${WANN_MEHR}(?: der| als| ein)? (?:sakra|sipo|sicherungsposten|sicherungsaufsicht|sas|büp|helfer)${WANN_MEHR}`, Z("ma-f1", "$1$2")),
   B(`als was (?:arbeite|bin) ich${WANN_MEHR}(?: eingeteilt| eingeplant)?`, Z("ma-f1", "$1")),
   B(`(?:wann|um wie viel uhr) (?:muss|fange|beginne|starte|soll) ich${WANN_MEHR}(?: mit der arbeit| arbeiten)?(?: anfangen| an| beginnen| da sein| auf der baustelle sein)?`, Z("ma-f1", "$1")),

@@ -1,4 +1,5 @@
 // JOSAN · les questions neuves sur LES CHOSES (S1, 24.12.2026) : véhicules, maisons, matériel, projets, clients. Chaque champ se demande ; un champ qui n'existe pas se dit. Lecture seule.
+import { massgeblicheFrist } from "../../../../../modules/koordination/logic.js"; import { istOffeneAufgabe } from "../../../../../modules/todo/logic.js";
 import { fahrzeugFuerMitarbeiterAm, mitarbeiterFuerFahrzeugAm, ereignisTypLabel } from "../../../../../modules/fuhrpark/logic.js";
 import { mietKosten, istArchiviert } from "../../../../../modules/material/miete.js";
 import { satz, zahlWort, txt, liste, lebt, datum, tagWort, spanne, plusTage, beruehrt, inZeit, einmal, nameVon, aktive, schichtenIn, leerImFeld, siehtNicht, uhr, zahl, euro, rueckfrage } from "../werkzeug.js";
@@ -12,6 +13,13 @@ const schluessel = (x) => (/^(?:⇢\S+\s+)?([a-z]+)/.exec(txt(x.f.text)) || [])[
 // ------------------------------------------------------------ véhicules
 const FZ = { view: "fzliste" }, EREIGNIS = { view: "fzereignis" }, STATUS = { verfuegbar: "verfügbar", werkstatt: "in der Werkstatt", ausgemustert: "ausgemustert", gesperrt: "gesperrt" };
 const autos = (x) => liste(x.q.fuhrpark.fahrzeuge).filter(lebt);
+/** « kombi drei und kombi vier », « die hundert fünf » : alle Fahrzeuge, die im Satz stehen (Z0 25.12). */
+export function autosDer(x) {
+  const Z = { eins: 1, zwei: 2, drei: 3, vier: 4, funf: 5, sechs: 6, sieben: 7, acht: 8, neun: 9, zehn: 10, elf: 11, zwolf: 12 }, w = Object.keys(Z).join("|");
+  const t = ` ${wortlaut(x)} `.replace(new RegExp(` (?:ein)?hundert ?(?:und ?)?(${w})(?= )`, "g"), (g, k) => ` ${100 + Z[k]}`).replace(new RegExp(` (${w})(?= )`, "g"), (g, k) => ` ${Z[k]}`);
+  const l = autos(x).filter((v) => { const n = /^\S+ \d+/.exec(flachWorte(v.name)), k = flachWorte(v.kennzeichen), nr = (/(\d{2,})$/.exec(k) || [])[1]; return (n && t.includes(` ${n[0]} `)) || (k && t.includes(` ${k} `)) || (nr && new RegExp(` ${nr} (?!euro|liter|km|kilometer|prozent)`).test(t)); });
+  if (l.length) return l; const e = autoDer(x); return e ? [e] : [];
+}
 export function autoDer(x) { const t = ` ${wortlaut(x)} `, k = autos(x).find((v) => { const z = flachWorte(v.kennzeichen); return z && t.includes(` ${z} `); }); return k || dingDer(x, autos(x), (v) => v.name || [v.marke, v.modell].filter(Boolean).join(" ")) || autos(x).find((v) => x.f.fahrzeug && [v.kennzeichen, v.name].includes(x.f.fahrzeug)) || null; }
 const fahrerName = (x, v) => (v.mitarbeiterId ? nameVon(x, v.mitarbeiterId) : "");
 function fahrzeug(x) {
@@ -139,11 +147,15 @@ function miete(x) {
   if (/bis wann|ende|ruckgabe|zuruck/.test(t)) return satz(l.length === 1 ? `${txt(l[0].bezeichnung)}: ${ende(l[0]) ? `gemietet bis ${datum(ende(l[0]))}` : `gemietet seit ${datum(l[0].beginn)}, ein Ende ist nicht eingetragen`}.` : `${zahlWort(l.length, "Miete läuft", "Mieten laufen")}.`, l.map(zeile), { ziel, ...g });
   return satz(!geld ? `${zahlWort(l.length, "Miete läuft", "Mieten laufen")}.` : l.length === 1 ? `${txt(l[0].bezeichnung)}: ${+l[0].preis ? `${euro(+l[0].preis)} ${PREISART[l[0].preisArt] || ""}${mal(l[0]) > 1 ? ` und Stück (${mal(l[0])} Stück)` : ""}, bis heute ${euro(K(l[0]))}` : "ohne eingetragenen Preis"}.` : `${zahlWort(l.length, "Miete läuft", "Mieten laufen")}, zusammen etwa ${euro(Math.round(l.reduce((s, m) => s + jeMonat(m), 0) * 100) / 100)} im Monat, bis heute ${euro(Math.round(l.reduce((s, m) => s + K(m), 0) * 100) / 100)}.`, l.map(zeile), { ziel, ...g });
 }
+const artikelIn = (x, t) => artikelDer({ ...x, f: { ...x.f, text: txt(t), roh: "" } });
 function bestellung(x) {
   const V = x.q.verwaltung, a = artikelDer(x), t = wortlaut(x), l = liste(V && V.psaBestellungen || (V && V.bestellungen)).filter(lebt); if (a && /preis|kost|neu/.test(t) && !/bestell/.test(t)) return satz(+a.preis ? `${txt(a.name)}: ${euro(+a.preis)} je ${txt(a.einheit) || "Stück"}.` : `${txt(a.name)}: Es ist kein Preis eingetragen.`, [], { ziel: MAT });
   const offen = l.filter((b) => txt(b.status) !== "geliefert" && txt(b.status) !== "storniert"), zeile = (b) => ({ text: `${txt(b.artikelName)}: ${zahl(+b.menge || 0, 0)} Stück, ${txt(b.status) === "geliefert" ? "geliefert" : "noch nicht da"}${txt(b.lieferant) ? `, bei ${txt(b.lieferant)}` : ""}${datum(b.datum) ? `, vom ${datum(b.datum)}` : ""}`, ziel: MAT }), unter = liste(x.q.material.inventar).filter((k) => lebt(k) && +k.mindest && +k.bestand < +k.mindest);
-  if (a) { return satz(`${txt(a.name)}: Eine Bestellung ist nicht eingetragen. Im Lager sind ${stueck(+a.bestand || 0, a)}${+a.mindest ? `, mindestens ${zahl(+a.mindest, 0)} sollen da sein` : ""}.`, [], { ziel: MAT, grenze: "Bestellungen, Lieferscheine und Lieferanten führt die App nur für Schutzkleidung, nicht für das Lager." }); }
-  return satz(offen.length ? `${zahlWort(offen.length, "Bestellung ist", "Bestellungen sind")} noch nicht geliefert.` : "Es ist keine offene Bestellung eingetragen.", [...offen.map(zeile), ...unter.map((k) => ({ text: `Unter dem Mindestbestand: ${txt(k.name)}, ${stueck(+k.bestand || 0, k)} von ${zahl(+k.mindest, 0)}`, ziel: MAT }))], { ziel: MAT, max: 15, grenze: "Bestellungen führt die App nur für Schutzkleidung. Für das Lager gibt es Bestand und Mindestbestand, keinen Liefertermin." });
+  // Eine Bestellung für das Lager ist in der App eine Aufgabe (« 12 × Absperrbake nachbestellen », rsMaterial.bestellenLesen) : Z0 25.12.
+  const LG = liste(x.q.kooListe && x.q.kooListe.todos).filter((k) => lebt(k) && istOffeneAufgabe(k) && /bestell|lieferung/i.test(txt(k.titel)) && (txt(k.besitzerRolle) === "material" || artikelIn(x, k.titel))).filter((k) => !a || (artikelIn(x, k.titel) || {}).id === a.id), frist = (k) => datum(tagAus(massgeblicheFrist(k) || "")), lgZeile = (k) => ({ text: `${txt(k.titel)}${frist(k) ? `, bis ${frist(k)}` : ""}`, ziel: { view: "todos" } });
+  if (LG.length) return satz(`${a ? `${txt(a.name)}: ` : ""}Ja, ${zahlWort(LG.length + (a ? 0 : offen.length), "Bestellung ist", "Bestellungen sind")} noch offen: ${txt(LG[0].titel)}${frist(LG[0]) ? `, bis ${frist(LG[0])}` : ""}${LG.length > 1 ? " und weitere" : ""}.`, [...LG.map(lgZeile), ...(a ? [] : offen.map(zeile))], { ziel: { view: "todos" }, max: 15, grenze: "Eine Bestellung für das Lager steht als Aufgabe da. Ist die Ware gekommen, buch den Eingang." });
+  if (a) { return satz(`${txt(a.name)}: Eine Bestellung ist nicht eingetragen. Im Lager sind ${stueck(+a.bestand || 0, a)}${+a.mindest ? `, mindestens ${zahl(+a.mindest, 0)} sollen da sein` : ""}.`, [], { ziel: MAT, grenze: "Lieferscheine und Lieferanten führt die App nur für Schutzkleidung. Eine Bestellung für das Lager steht als Aufgabe da." }); }
+  return satz(offen.length ? `${zahlWort(offen.length, "Bestellung ist", "Bestellungen sind")} noch nicht geliefert.` : "Es ist keine offene Bestellung eingetragen.", [...offen.map(zeile), ...unter.map((k) => ({ text: `Unter dem Mindestbestand: ${txt(k.name)}, ${stueck(+k.bestand || 0, k)} von ${zahl(+k.mindest, 0)}`, ziel: MAT }))], { ziel: MAT, max: 15, grenze: "Gezählt sind Schutzkleidung und die offenen Aufgaben zum Bestellen für das Lager." });
 }
 function psaBestand(x) {
   const V = x.q.verwaltung, l = liste(V.psaArtikel || V.psa).filter(lebt), w = wortlaut(x).split(" "), art = ["helm", "jacke", "schuh", "stiefel", "handschuh", "weste", "hose"].find((k) => w.some((y) => y.includes(k))), ziel = { view: "psakleidung" }, gr = (/\b(xs|s|m|l|xl|xxl|xxxl)\b/.exec(w.join(" ")) || /grosse (\d{2})/.exec(w.join(" ")) || [])[1], h = l.filter((a) => (!art || flachWorte(a.name).includes(art)) && (!gr || !txt(a.groesse) || flachWorte(a.groesse).split(" ").includes(gr)));
@@ -218,7 +230,7 @@ export const DINGE = {
   "mat-f22": { ...N, ohnePerson: true, titel: "Wert des Lagers", quelle: "Material (Bestand und Preis)", ansicht: "material", braucht: ["material"], leser: lagerwert },
   "mat-f23": { ...N, titel: "Letzte Buchungen im Lager", quelle: "Material (Bewegungen)", ansicht: "material", braucht: ["material", "stammdaten"], leser: buchungen },
   "mat-f24": { ...N, ohnePerson: true, titel: "Material auf einer Baustelle", quelle: "Material (Ausgaben und Rückgaben)", ansicht: "material", braucht: ["material"], leser: aufBaustelle },
-  "mat-f25": { ...N, ohnePerson: true, titel: "Bestellungen", quelle: "Material und Verwaltung", ansicht: "material", braucht: ["material"], gern: ["verwaltung"], gernNur: { verwaltung: ["chefin", "master", "verwaltung"] }, leser: bestellung },
+  "mat-f25": { ...N, ohnePerson: true, titel: "Bestellungen", quelle: "Material und Verwaltung", ansicht: "material", braucht: ["material"], gern: ["verwaltung", "kooListe"], gernNur: { verwaltung: ["chefin", "master", "verwaltung"], kooListe: ["material", "chefin", "master"] }, leser: bestellung },
   "pers-f38": { ...N, ohnePerson: true, titel: "Bestand der Schutzkleidung", quelle: "Verwaltung (PSA)", ansicht: "psakleidung", braucht: ["verwaltung"], leser: psaBestand },
   "pro-f20": { ...N, ohnePerson: true, titel: "Angaben zu einem Projekt", quelle: "Projekte, Wochenplan, Statistik", ansicht: "projekte", braucht: ["projekteListe", "plan"], gern: ["wirtschaftBild", "projekteLv"], leser: projekt },
   "pro-f21": { ...N, ohnePerson: true, titel: "Projekte nach Stunden, Budget und Ende", quelle: "Projekte und Wochenplan", ansicht: "projekte", braucht: ["projekteListe", "plan"], leser: projekteListe },
