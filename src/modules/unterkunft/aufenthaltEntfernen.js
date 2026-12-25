@@ -24,15 +24,19 @@ import { UNTERKUNFT_KEY, UNTERKUNFT_BELEGUNG_EMPFAENGER } from "./repository.js"
 export const aufenthaltKuenftig = (b, heute = heuteIso()) =>
   !!(b && clean(b.von) && clean(b.von).slice(0, 10) > clean(heute).slice(0, 10));
 
+/** Commence aujourd'hui : personne n'y a encore passé une nuit. */
+export const ohneNacht = (b, heute = heuteIso()) => !!(b && clean(b.von).slice(0, 10) === clean(heute).slice(0, 10));
+
 const _roh = {
-  async aufenthaltEntfernen(id, belegungId, grund, akteur, { heute = heuteIso() } = {}) {
+  async aufenthaltEntfernen(id, belegungId, grund, akteur, { heute = heuteIso(), rueckweg = false } = {}) {
     if (!clean(grund)) throw new Error("Grund ist Pflicht.");
     const s = await sGet(UNTERKUNFT_KEY, {});
     const alt = Array.isArray(s.unterkuenfte) ? s.unterkuenfte : [];
     const u = alt.find((x) => x && x.id === id);
     const b = u && (u.belegungen || []).find((x) => x && x.id === belegungId);
     if (!b) return null;   // déjà retiré : un rejeu n'écrit rien
-    if (!b.still && !aufenthaltKuenftig(b, heute))   // T4 24.12 : réservé, jamais annoncé → personne n'y a dormi sur ordre, il se reprend aussi le jour même
+    //  25.12 (ZWILLING-SMART-4) : « Rückgängig » d'un appui du jour même — le séjour commence aujourd'hui, aucune nuit n'est passée : il se reprend, et la personne l'apprend (la cloche plus bas)
+    if (!b.still && !aufenthaltKuenftig(b, heute) && !(rueckweg && ohneNacht(b, heute)))   // T4 24.12 : réservé, jamais annoncé → personne n'y a dormi sur ordre, il se reprend aussi le jour même
       throw new Error("Der Aufenthalt hat schon begonnen — Auszug setzen statt entfernen.");
     const neu = { ...u, belegungen: u.belegungen.filter((x) => x.id !== belegungId) };
     await sSet(UNTERKUNFT_KEY, { ...s, unterkuenfte: alt.map((x) => (x.id === id ? neu : x)) });

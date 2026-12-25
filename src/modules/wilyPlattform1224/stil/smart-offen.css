@@ -1,0 +1,152 @@
+/* DIE PLATTFORM « SMART + WILY » · CE QUI S'OUVRE DANS « SMART » (25.12.2026, ordre du Chef : « ultra premium et plus raffiné ») : Ersatzpläne,
+   Entscheidungen, Angekündigt, « Das habe ich gelernt », « Ein Ziel, drei Pläne ». Vient après smart-fein.css et ne parle que de `.wpl-offen` dans
+   l'onglet Smart : les mêmes pièces ailleurs (Lage, Entscheidungen, Steuerung) gardent leur habit. Mesures : --jo- et rien d'autre. Aucun mot, aucun geste changé. */
+
+/* ---------- une feuille, un seul bord d'air ---------- */
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen{padding:var(--jo-3) var(--jo-4);border:0;border-radius:var(--jo-r-karte);background:var(--jo-flaeche);box-shadow:var(--jo-schatten);color:var(--jo-text);font-size:var(--jo-14);line-height:var(--jo-zeile);animation-duration:.16s}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen>:is(.zep,.zab,.zne,.v2e,.zne-lohn-auf){margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:inherit}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen>.v2e{gap:0}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .v2e>.v2e-karte{gap:var(--jo-2);padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+/* un geste : un contour, une hauteur ; le bouton plein est réservé à celui qui décide */
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen :is(.btn-ghost,.v2e-knopf,.zne-knopf:not([data-art="text"]),.zne-tun){min-height:var(--jo-knopf);padding:0 1.125rem;border:1px solid var(--jo-kontur);border-radius:var(--jo-r);background:none;box-shadow:none;color:var(--jo-tinte);font-size:var(--jo-14);font-weight:var(--jo-fest);line-height:var(--jo-zeile);letter-spacing:0;transition:background-color var(--jo-takt)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen :is(.btn-ghost,.v2e-knopf,.zne-knopf:not([data-art="text"])):hover:not(:disabled),.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zne-zeile:hover .zne-tun{border-color:var(--jo-kontur);background:var(--jo-hauch)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen :is(.v2e-knopf[data-haupt],.zne-knopf[data-art="prim"]){border-color:transparent;background:var(--jo-tat);color:var(--jo-auf-tat)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .v2e-knopf[data-haupt]:hover:not(:disabled){border-color:transparent;background:var(--jo-tat-hover)}
+.wpl[data-wpl="smart"]:not(#_):not(#_):has(.wpl-offen :is(.v2e-knopf[data-haupt],.zne-knopf[data-art="prim"])) .wpl-nacht-taten>.wpl-nacht-ja{border-color:rgb(255 255 255/.24);background:none;color:#f4f6f9}
+
+/* ---------- Ersatzpläne ---------- */
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zep-kopf>svg,.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zab-kopf>svg{display:none}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen :is(.zep-satz,.zab-satz){color:var(--jo-tinte);font-size:var(--jo-17);font-weight:var(--jo-fest);line-height:var(--jo-zeile)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zep-woche{max-width:46em;margin-top:.25rem;color:var(--jo-text);font-size:var(--jo-14);font-weight:var(--jo-ruhig)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zep-um{margin-top:.25rem;color:var(--jo-leise);font-size:var(--jo-12);font-weight:var(--jo-ruhig)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zep-schon{margin:0 0 .25rem;font-weight:var(--jo-fest)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen :is(.zep-liste,.zep-sblock,.zep-wtage,.zep-fuss,.zab-gruppe,.zab-fuss){margin:var(--jo-2) 0 0;padding:0;border:0}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen :is(.zep-liste li,.zab-gruppe li){gap:0 var(--jo-2);padding:var(--jo-2) 0;border-top:1px solid var(--jo-linie);font-size:var(--jo-14);line-height:var(--jo-zeile)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen :is(.zep-wer,.zab-was){color:var(--jo-tinte);font-size:var(--jo-17);font-weight:var(--jo-fest)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen :is(.zep-weg,.zab-mehr){color:var(--jo-text)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen :is(.zep-offen,.zep-wann,.zab-um){color:var(--jo-leise)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zep-wort{font-size:var(--jo-14);font-weight:var(--jo-ruhig);color:var(--jo-leise)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zep-liste li[data-zustand="bereit"] .zep-wort{color:var(--jo-gut)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zep-liste li[data-zustand="ohne"] .zep-wort{color:var(--jo-spaet)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen :is(.zep-sblock,.zep-wtage,.zab-gruppe) h4{margin:0 0 var(--jo-1);color:var(--jo-leise);font-size:var(--jo-12);font-weight:var(--jo-ruhig);line-height:var(--jo-zeile)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen :is(.zep-sblock,.zab-gruppe[data-gruppe="fehler"]) h4{color:var(--jo-spaet)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zep-sblock .zep-liste{margin:0}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zep-wtage{padding-top:var(--jo-2);border-top:1px solid var(--jo-linie)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zep-wtage li{display:grid;grid-template-columns:6.5rem minmax(0,1fr);gap:0 var(--jo-2);padding:.25rem 0;font-size:var(--jo-14);line-height:var(--jo-zeile)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zep-wtag{color:var(--jo-leise)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zep-wtext{color:var(--jo-text)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zep-wtage li[data-ton="offen"] .zep-wtext{color:var(--jo-tinte);font-weight:var(--jo-fest)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zep-wschwer{grid-column:2;max-width:46em;color:var(--jo-leise)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zep-wschwer b{color:var(--jo-spaet);font-weight:var(--jo-ruhig)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zep-fuss{color:var(--jo-leise);font-size:var(--jo-12)}
+
+/* ---------- Angekündigt ---------- */
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zab-gruppe li:first-child{padding-top:0;border-top:0}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zab-fuss{align-items:center;padding-top:var(--jo-2);border-top:1px solid var(--jo-linie);color:var(--jo-leise);font-size:var(--jo-14);line-height:var(--jo-zeile)}
+
+/* ---------- Entscheidungen : les lignes de « Auch bereit » ---------- */
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen[data-teil="entscheidungen"]{padding-block:var(--jo-1)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen[data-teil="entscheidungen"] .zne{font-size:var(--jo-14);line-height:var(--jo-zeile)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen[data-teil="entscheidungen"] :is(.zne-fall+.zne-fall,.zne-reihe+.zne-reihe,.zne-unten,.zne-lohn-auf){border-top-color:var(--jo-linie)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen[data-teil="entscheidungen"] .zne-kopf+.zne-liste{border-top:0}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen[data-teil="entscheidungen"]>.zne-lohn-auf{border-top:1px solid var(--jo-linie)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen[data-teil="entscheidungen"] .zne-zeile{gap:var(--jo-2);min-height:0;padding:var(--jo-2) 0}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen[data-teil="entscheidungen"] .zne-titel{color:var(--jo-tinte);font-size:var(--jo-17);font-weight:var(--jo-fest);line-height:var(--jo-zeile);letter-spacing:0}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen[data-teil="entscheidungen"] .zne-titel>small{margin:0;color:var(--jo-leise);font-size:var(--jo-14);line-height:var(--jo-zeile)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen[data-teil="entscheidungen"] .zne-fall[data-dringend] .zne-titel>small>b{color:var(--jo-spaet);font-weight:var(--jo-ruhig)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen[data-teil="entscheidungen"] .zne-kopf{min-height:0;margin:0}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen[data-teil="entscheidungen"] .zne-kopf>h2{color:var(--jo-tinte);font-size:var(--jo-17);font-weight:var(--jo-fest);line-height:var(--jo-zeile);letter-spacing:0}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen[data-teil="entscheidungen"] .zne-kopf>span{color:var(--jo-leise);font-size:var(--jo-12)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen[data-teil="entscheidungen"] :is(.zne-knopf[data-art="text"],.zne-mehr>summary){min-height:var(--jo-knopf);color:var(--jo-leise);font-size:var(--jo-14);font-weight:var(--jo-fest);letter-spacing:0}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen[data-teil="entscheidungen"] :is(.zne-knopf[data-art="text"],.zne-mehr>summary):hover{background:none;color:var(--jo-tinte)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen[data-teil="entscheidungen"] :is(.zne-oben,.zne-kurz,.zne-werte,.zne-vorschlag small,.zne-vorschlag em,.zne-ruhe,.zne-nicht){font-size:var(--jo-14);line-height:var(--jo-zeile)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen[data-teil="entscheidungen"] :is(.zne-bis,.zne-reihe b,.zne-vorschlag b,.zne-weg b){font-weight:var(--jo-fest)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen[data-teil="entscheidungen"] :is(.zne-vorschlag,.zne-weg){border-color:transparent;border-radius:var(--jo-r);background:var(--jo-hauch)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen[data-teil="entscheidungen"] .zne-innen :is(b,strong,dt){font-weight:var(--jo-fest)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen[data-teil="entscheidungen"] .zne-vorschlag>b{color:var(--jo-tinte)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen[data-teil="entscheidungen"] .zne-vorschlag>span{color:var(--jo-text);font-weight:var(--jo-ruhig)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen[data-teil="entscheidungen"] .zne-innen{gap:var(--jo-2);padding-bottom:var(--jo-3)}
+
+/* ---------- Das habe ich gelernt : ce qui est vide tient en une ligne ---------- */
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .gl .gl-zahl{display:none}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .gl .gl-kopf{gap:var(--jo-1) var(--jo-2)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .gl .gl-kopf h3{color:var(--jo-tinte);font-size:var(--jo-17);font-weight:var(--jo-fest);line-height:var(--jo-zeile);letter-spacing:0}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .gl .gl-kopf p{color:var(--jo-leise);font-size:var(--jo-14);line-height:var(--jo-zeile)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .gl .v2e-karte{gap:0}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .gl .gl-kopf{padding-bottom:var(--jo-2)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .gl .gl-gruppe{padding:var(--jo-2) 0;border-color:var(--jo-linie)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .gl .gl-gruppe:last-child{padding-bottom:0}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .gl .gl-gruppe>h4{margin:0;color:var(--jo-tinte);font-size:var(--jo-14);font-weight:var(--jo-fest);line-height:var(--jo-zeile);letter-spacing:0}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .gl .gl-gruppe>h4 span{color:var(--jo-leise);font-weight:var(--jo-ruhig)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .gl .gl-gruppe:has(>.gl-leer){flex-flow:row wrap;align-items:baseline;gap:0 var(--jo-2)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .gl .gl-gruppe:has(>.gl-leer)>h4{flex:1 1 12rem;color:var(--jo-text);font-weight:var(--jo-ruhig)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .gl .gl-gruppe:has(>.gl-leer)>h4 span{display:none}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .gl .gl-gruppe:has(>.gl-leer)>details{flex:1 1 100%}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .gl .gl-leer{color:var(--jo-leise);font-size:var(--jo-14)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .gl .gl-zeile{align-items:center;gap:var(--jo-1) var(--jo-2);padding:var(--jo-1) 0;border:0}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .gl .gl-text{gap:0}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .gl .gl-text b{color:var(--jo-text);font-size:var(--jo-14);font-weight:var(--jo-ruhig);line-height:var(--jo-zeile)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .gl .gl-text small{color:var(--jo-leise);font-size:var(--jo-12);line-height:var(--jo-zeile)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .gl .gl-korr{padding:var(--jo-2);border-color:var(--jo-kontur);border-radius:var(--jo-r);background:var(--jo-hauch)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .gl details>summary{color:var(--jo-leise);font-size:var(--jo-14);font-weight:var(--jo-ruhig)}
+
+/* ---------- Ein Ziel, drei Pläne : trois colonnes, le chiffre d'abord ---------- */
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zp .v2e-ueber{display:none}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zp .zp-kopf{gap:0 var(--jo-2)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zp .zp-kopf h3{flex:1 1 100%;color:var(--jo-tinte);font-size:var(--jo-17);font-weight:var(--jo-fest);line-height:var(--jo-zeile);letter-spacing:0}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zp .v2e-leise{color:var(--jo-leise);font-size:var(--jo-14);line-height:var(--jo-zeile)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zp .zp-mitte{gap:var(--jo-2)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zp :is(.v2e-karte,.zp-mitte,.zp-getan)>.v2e-satz{color:var(--jo-text);font-size:var(--jo-14);font-weight:var(--jo-ruhig);line-height:var(--jo-zeile)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zp .zp-drei{gap:var(--jo-2);margin:0}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zp .zp-plan{gap:var(--jo-2);padding:var(--jo-3);border-color:var(--jo-linie);border-radius:var(--jo-r-karte);background:none;transition:border-color var(--jo-takt)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zp .zp-plan[data-gewaehlt]{border-color:var(--jo-tinte);box-shadow:none}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zp .zp-plan>header{align-items:baseline;gap:var(--jo-1)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zp .zp-plan .zp-buchstabe{width:auto;height:auto;border-radius:0;background:none;color:var(--jo-gold);font-size:var(--jo-17);font-weight:var(--jo-fest);line-height:var(--jo-zeile)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zp .zp-titel b{color:var(--jo-tinte);font-size:var(--jo-17);font-weight:var(--jo-fest);line-height:var(--jo-zeile)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zp .zp-titel small{color:var(--jo-leise);font-size:var(--jo-12);line-height:var(--jo-zeile)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zp .zp-plan>.zp-zahl{color:var(--jo-leise);font-size:var(--jo-14);line-height:var(--jo-zeile)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zp .zp-plan>.zp-zahl>b{color:var(--jo-tinte);font-size:var(--jo-28);font-weight:var(--jo-fest);line-height:var(--jo-zeile-titel);letter-spacing:var(--jo-eng)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zp :is(.zp-anders,.zp-leute,.zp-gelernt p,.zp-fuss p,.zp-neu,.zp-da){font-size:var(--jo-14);line-height:var(--jo-zeile)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zp .zp-zeilen>div{padding:var(--jo-1) 0;border-color:var(--jo-linie);font-size:var(--jo-14);line-height:var(--jo-zeile)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zp .zp-zeilen dt{color:var(--jo-leise);font-weight:var(--jo-ruhig)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zp .zp-zeilen dd{color:var(--jo-tinte)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zp .zp-zeilen dd[data-zustand="zu_bestaetigen"]{color:var(--jo-gold)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zp .zp-zeilen dd[data-zustand="nicht_moeglich"]{color:var(--jo-spaet)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zp .zp-zeilen dd[data-zustand="bereit"]{color:var(--jo-gut)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zp details{margin-inline:0;padding-inline:0;border-color:var(--jo-linie)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zp details>summary{color:var(--jo-leise);font-size:var(--jo-14);font-weight:var(--jo-fest)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zp details>summary::before{width:.375rem;height:.375rem;border-width:0 1.5px 1.5px 0;border-color:currentColor}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zp .zp-tag{padding:var(--jo-1) 0;border-color:var(--jo-linie);font-size:var(--jo-14);line-height:var(--jo-zeile)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zp .zp-leute small{font-size:var(--jo-12)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zp :is(.zp-vor,.zp-getan){gap:var(--jo-2);padding:var(--jo-3);border-color:var(--jo-linie);border-radius:var(--jo-r-karte);background:none}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zp .zp-fuss{padding-top:var(--jo-2);border-color:var(--jo-linie)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zp :is(.zp-nachja-titel,.zp-neu,.zp-getan>.v2e-satz){color:var(--jo-tinte);font-size:var(--jo-14);font-weight:var(--jo-fest);line-height:var(--jo-zeile)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zp .zp-nachja li{border-color:var(--jo-linie);font-size:var(--jo-14);line-height:var(--jo-zeile)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zp .zp-nachja li>b{font-weight:var(--jo-fest)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zp .zp-nachja li>:is(small,p){font-size:var(--jo-12);line-height:var(--jo-zeile)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zp .zp-wartet{border:0;border-radius:var(--jo-r-karte);background:var(--jo-hauch);font-size:var(--jo-14)}
+/* le but à changer : une ligne par réglage, les mots alignés */
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zp .zp-ziel{gap:var(--jo-2);padding:var(--jo-1) 0 0}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zp .zp-ziel label{color:var(--jo-leise);font-size:var(--jo-12)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zp .zp-ziel input{min-height:var(--jo-knopf);border-color:var(--jo-kontur);border-radius:var(--jo-r);font-size:var(--jo-14)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zp .zp-gruppe{gap:var(--jo-1) var(--jo-2);font-size:var(--jo-14)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zp .zp-gruppe b{color:var(--jo-tinte);font-weight:var(--jo-fest)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zp .zp-gruppe>span:first-child{color:var(--jo-leise)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zp .zp-ziel .v2e-wahl button{min-height:var(--jo-knopf);min-width:var(--jo-knopf);padding:0 .875rem;border:1px solid var(--jo-kontur);border-radius:var(--jo-r);background:none;color:var(--jo-tinte);font-size:var(--jo-14);font-weight:var(--jo-ruhig)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zp .zp-ziel .v2e-wahl button[aria-pressed="true"]{border-color:var(--jo-tinte);font-weight:var(--jo-fest)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zp .zp-offen-liste{gap:var(--jo-1)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zp .zp-offen-liste>button{padding:var(--jo-1) var(--jo-2);border-color:var(--jo-linie);border-radius:var(--jo-r);background:none}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zp .zp-offen-liste>button[aria-pressed="true"]{border-color:var(--jo-tinte);box-shadow:none}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zp .zp-offen-liste b{font-size:var(--jo-14);font-weight:var(--jo-fest)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zp .zp-offen-liste small{font-size:var(--jo-12)}
+
+@media (max-width:40rem){
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen{padding:var(--jo-2) var(--jo-3)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen[data-teil="entscheidungen"]{padding-block:0}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zep-wtage li{grid-template-columns:5rem minmax(0,1fr)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zep-liste .zep-wort{order:3;flex:1 1 100%}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zp .zp-plan{padding:var(--jo-2)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zp .zp-ziel .v2e-wahl[role="group"]{flex:1 1 100%;flex-wrap:nowrap;gap:.25rem}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zp .zp-ziel .v2e-wahl[role="group"]>button{flex:1 1 0;min-width:0;padding:0}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen .zp .zp-ziel input{max-width:none;font-size:1rem}
+}
