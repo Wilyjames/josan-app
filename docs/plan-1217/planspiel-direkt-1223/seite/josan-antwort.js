@@ -64,7 +64,7 @@ const JOSANHIER = (() => {
     return { titel: b.x.startsWith(b.n) ? b.x : `${b.n}: ${b.x}`, html: !ng && b.g.length ? `<p>Der Grund: ${b.g.map(q => `${KLAR.fkt(q[0])} (${zahl(q[1], 'Schicht', 'Schichten')})`).join(', ')}.</p>` : '', knoepfe: [{ text: `Bahnhof „${b.n}“ ansehen`, tun: 'haus:' + k }], quelle: `${HAUS[k].n}, diese Woche` };
   };
   const alter = n => { if (!/^wie (aktuell|frisch|alt) (ist|sind) (der zwilling|die stadt|das planspiel|die daten|die zahlen)$|^(ist|sind) (die stadt|die daten|die zahlen) aktuell$|^von wann (ist|sind) (der stand|die daten|die zahlen)$/.test(n)) return null; const ng = [...UNGELESEN].length; return { titel: `Gelesen um ${UM} Uhr.`, html: ng ? `<p>Nicht alles ist gelesen. Was fehlt, steht im Haus „${HAUS.zwilling.n}“ mit Namen.</p>` : '', knoepfe: [{ text: `„${HAUS.zwilling.n}“ ansehen`, tun: 'haus:zwilling' }], quelle: 'Stand dieser Stadt' }; };
-  const eigene = text => { const n = flach(text); if (!n) return null; try { for (const [rx, f] of EIGEN) if (rx.test(n)) { const a = f(); if (a) return a; } return bahnhof(n) || alter(n); } catch (e) { console.warn('[planspiel] Josan, eigene Antwort: ' + (e && e.message)); return null; } };
+  const eigene = text => { const n = flach(text); if (!n) return null; try { for (const [rx, f] of EIGEN) if (rx.test(n)) { const a = f(n); if (a) return a; } return bahnhof(n) || alter(n); } catch (e) { console.warn('[planspiel] Josan, eigene Antwort: ' + (e && e.message)); return null; } };
 
   /* ---------- Das Fenster ---------- */
   const HAUSN = (h, r) => (HAUS[h] ? HAUS[h].n + (r ? ', ' + r : '') : 'diese Stadt');
@@ -104,5 +104,6 @@ const JOSANHIER = (() => {
   ACT.josanZu = (n, v) => { zuF(); act('fallId:' + v); };
   ACT.josanDu = n => { const k = Z && Z.a && (Z.a.fragen || [])[n]; if (k) JOSAN.schicken(k.frage); };
   ACT.josanApp = () => { if (GAB) GAB(); };
-  return { da, nimm, eigene, wart, wieder, get stand() { return Z; } };
+  /* dazu: Eine andere Datei der Seite kann eine eigene Antwort anmelden (dossier-telefon.js: „Was fehlt für …?“). Sie bekommt den Satz ohne Umlaute und Zeichen ; null = nicht ihre Frage */
+  return { dazu: (rx, f) => EIGEN.unshift([rx, f]), flach, da, nimm, eigene, wart, wieder, get stand() { return Z; } };
 })();

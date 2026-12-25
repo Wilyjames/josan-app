@@ -140,6 +140,7 @@ bisherige.js
 kurz.js
 ruhe-telefon.js
 blatt.js
+dossier-telefon.js
 drehen.js
 rundgang.js
 wahlknopf.js
