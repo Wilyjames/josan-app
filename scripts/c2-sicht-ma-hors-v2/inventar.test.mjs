@@ -41,6 +41,7 @@ export const BEHANDELT = Object.freeze({
   MaHeuteTor: `porte de Heute (zone ma-design) : ses enfants MeinZwillingPlatz (${CHROMIUM}) et DeinStandKette (${CHROMIUM} ; FUITE homonyme) ; l'en-tête de MaHeute lui-même : ${NICHT}`,
   LageMitarbeiter: `repli « ma.heute=alt » : MeinZwillingPlatz (${CHROMIUM}) ; le reste : ${NICHT}`,
   KraftstoffEinstieg: `Tank : KraftstoffPlanHinweis — ${CHROMIUM} (la ligne, sur les vraies fonctions planFahrtVon/eigeneAnfrageHinweis ; le composant complet rend null sans matrice de distances) ; le reste de KraftstoffAnfrage : ${NICHT}`,
+  JaWarten: `${NICHT} (src/modules/assistent/components/JaWarten1224.jsx rend null : il pose les portes d'un ordre gardé au nom du compte, et dit un refus par toast)`,
   AssistentFrage: "fichier ÉPINGLÉ : réponses texte à un compte MA — à confier à un lot dédié (constat I152)",
   MaPlan: NICHT, Stunden: NICHT, TeamMaB1: NICHT, MaChatSchichten: NICHT, MaTeamKanaele: NICHT, AlleMitarbeiterKanal: NICHT, MaGruppenNachweise: NICHT,
   MaAnschlaege: NICHT, BrettAlsKanal: NICHT, MaDokument: NICHT, MeineUnterschriften: NICHT, MaStellungnahme: NICHT, MaNkErklaerungen: NICHT,

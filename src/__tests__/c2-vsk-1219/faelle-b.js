@@ -50,7 +50,7 @@ export const FAELLE = [
   {
     id: "§6.6", titel: "Rapprocher deux indicateurs (la base affichée, « même périmètre », le reliquat)",
     echt: [{ stand: weltA, schirme: ["tafel", "lageVoll"], muss: [
-      /Gleicher Umfang \(5 Einsätze, 4 Baustellen, Stand 2026-12-15, bis Glied „Geplant“\): Bedarfsdeckung 80,2 % · Einsatzbereitschaft 0 %/,
+      /Gleicher Umfang \(5 Einsätze, 4 Baustellen, Stand 15\.12\.2026, bis Glied „Geplant“\): Bedarfsdeckung 80,2 % · Einsatzbereitschaft 0 %/,
       /Bedarfsdeckung 80,2 % 32,5 Std\. von 40,5 Std\./,                            // les deux chiffres de départ gardés
       /Einsatzbereitschaft 0 % 0 Std\. von 40,5 Std\./,
     ], fest: [/Fenster 2026-12-14 – 2026-12-20 Stand 2026-12-15/] }],                 // la base : fenêtre et date résolues
