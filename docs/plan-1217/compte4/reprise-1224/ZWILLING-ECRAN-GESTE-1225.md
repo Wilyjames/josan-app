@@ -81,25 +81,26 @@ Lot : c4/jumeau2-suite-1224 @ a4be27544a9. Clés existantes (`zwilling:folgen_vo
 | Écran | Geste | Suite dite avant | Solution en un bouton | État |
 |---|---|---|---|---|
 | Unterkunft | une Baustelle sans lit | qui, dès quand | Unterkunft buchen, base relue, retour ; deux autres voies | JOUÉ (1440, 390) |
-| Unterkunft | zieht heute aus | qui n'a plus de lit au plan des quatre semaines, dès quand | Auszug eintragen und in <Haus> buchen ; aucun lit libre : und Aufgabe anlegen | JOUÉ avec Aufgabe (1440) ; avec une maison libre : EXISTE |
+| Unterkunft | zieht heute aus | qui n'a plus de lit au plan des quatre semaines, dès quand | Auszug eintragen und in <Haus> buchen ; aucun lit libre : und Aufgabe anlegen | JOUÉ avec Aufgabe et avec une maison libre (1440) |
 | Unterkunft | Haus löschen | combien de personnes perdent leur lit | la même, la phrase au-dessus des champs | phrase vue (390) ; geste pas pressé |
-| Unterkunft | Aufenthalt entfernen ; Vertrag stornieren | oui | la même | EXISTE |
+| Unterkunft | Aufenthalt entfernen ; Vertrag stornieren | oui | la même | JOUÉ (1440, base relue ; Aufenthalt entfernen aussi à 390) |
 | Unterkunft | Vertrag beenden ; Bett zuweisen | oui (lots d'avant) | oui | EXISTE |
 | Unterkunft | Auszug zurücknehmen ; Zahlungen ; Zuordnung beenden | dans la question de l'app | — | RIEN À RÉGLER : aucun lit ne se perd |
-| Unterkunft | dates « von » et « bis » ; Status « Nicht verfügbar », « Beendet » | seulement si quelqu'un perd son lit ou habite encore là | in <Haus> buchen ou Aufgabe anlegen, retour | Status : JOUÉ (1440) ; dates : EXISTE |
+| Unterkunft | dates « von » et « bis » ; Status « Nicht verfügbar », « Beendet » | seulement si quelqu'un perd son lit ou habite encore là | in <Haus> buchen ou Aufgabe anlegen, retour | Status et date « von » : JOUÉ (1440) |
 | Fahrt | un problème signalé | ce que chaque voie change | Platz frei machen ; Anderen Fahrer nehmen ; Freies Fahrzeug, retour | Platz frei et Anderen Fahrer : JOUÉ (1440, 390, base relue) |
-| Fahrt | beenden, Bestätigung zurücknehmen, löschen | qui n'a plus de trajet, quel jour | … und Aufgabe anlegen, retour | beenden, löschen : JOUÉ (1440) ; Bestätigung zurücknehmen : EXISTE |
+| Fahrt | beenden, Bestätigung zurücknehmen, löschen | qui n'a plus de trajet, quel jour | … und Aufgabe anlegen, retour | JOUÉ, les trois (1440, base relue) |
 | Fahrt | aussteigen ; Vorschlag ablehnen | oui | phrase seule | aussteigen : phrase vue (1440) ; l'autre : EXISTE |
 | Fahrt | Fahrer wechseln | qui il emmène ; s'il roule déjà ailleurs ce jour-là, ou n'a pas de permis | phrase seule | phrase vue (1440) |
 | Fahrt | Treffpunkt, Abfahrt ; durchgeführt | dans la question de l'app | — | RIEN À RÉGLER |
 | QM | une Abweichung ouverte | ce que la Maßnahme change | Maßnahme festlegen, registre relu, retour | JOUÉ (1440, 390) |
 | QM | Maßnahme zurückziehen | il n'en reste aucune | Zurückziehen und neue Maßnahme festlegen, retour | JOUÉ (1440, 390) |
-| QM | Wirksamkeit « nein » | la suite | und neue Maßnahme festlegen | EXISTE |
-| QM | bewerten, sofort, Ursache, Maßnahme, Erledigt, Erklärung, schließen, wieder öffnen | ce qui manque encore après | phrase seule | EXISTE |
+| QM | Wirksamkeit « nein » | la suite | und neue Maßnahme festlegen | « nein » JOUÉ, phrase et bouton vus (1440) ; le bouton à deux gestes pas pressé |
+| QM | bewerten, sofort, Ursache, Maßnahme, Erledigt | ce qui manque encore après | phrase seule | JOUÉ dans l'ordre sur un même cas (1440) ; la phrase raccourcit à chaque pas |
+| QM | Erklärung, schließen, wieder öffnen | ce qui manque encore après | phrase seule | EXISTE : pas pressé ; « schließen » est fermé tant que l'effet n'est pas prouvé |
 | Rechnung | facture impayée | le retard ; rien ne part au client | Beim Kunden nachfassen, retour | JOUÉ (1440, 390) |
 | Rechnung | Baustelle sans facture | ce qui se passera | zuordnen oder schreiben lassen | vue à l'écran, pas pressée ici |
 | Rechnung | Vorschlag ablehnen | la Baustelle reste sans facture | Ablehnen und Aufgabe anlegen, retour | JOUÉ (LN-Management, 1440) |
-| Rechnung | Zuordnung aufheben | jours et montant perdus pour la Baustelle | Aufheben und Aufgabe anlegen | EXISTE |
+| Rechnung | Zuordnung aufheben | jours perdus pour la Baustelle | Aufheben und Aufgabe anlegen | JOUÉ (LN-Management, 1440, base relue) |
 | Rechnung | envoyer à Lexoffice | — | jamais automatique | hors de cette ligne |
 | La ville | chaque geste ci-dessus | les cas ouverts ont leur solution | oui | **MANQUE** : la suite dite avant le geste, dans la ville |
 
