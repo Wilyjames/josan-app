@@ -10,3 +10,8 @@ export const planungNurSetzen = (an) => { forciert = an == null ? null : !!an; }
 export function planungNurAn() { if (forciert !== null) return forciert; try { return schalterAn(PLANUNG_NUR) === true; } catch { return false; } }
 /** Darf dieses Profil einen Vorschlag des Zwillings in den Plan übernehmen ? (zusätzlich zu seinem Schreibrecht) */
 export const darfPlanen = (drole) => !planungNurAn() || PLANER.includes(drole);
+/** FONCTIONS-1, 25.12. (COORD, 14:17) : auch über das Recht von Fuhrpark, Unterkunft oder Fahrgemeinschaft wird geplant. Diese Türen von « Der Zwilling löst » TEILEN ZU : ein Fahrzeug, ein Bett, eine Fahrt.
+ *  Was nur ausführt oder pflegt, was schon geplant ist (Werkstatt, TÜV, Ausgabe aus dem Lager, Auszug, « Richtiges Bett wählen »), bleibt beim Dienst. */
+export const ZUTEILUNG = Object.freeze({ rsBedarfGeben: "fahrzeug", faFahrzeugGeben: "fahrzeug", rsErsatzGeben: "fahrzeug", rsFahrzeugTauschen: "fahrzeug", rsWunschGeben: "fahrzeug", rsFahrtWagen: "fahrzeug", faAuto: "fahrzeug",
+  btFreiesBett: "bett", btUmzug: "bett", wfBettBuchen: "bett", wfFahrten: "fahrt", wfFahrer: "fahrt", faNeuerFahrer: "fahrt", faPlatzFrei: "fahrt" });
+export const teiltZu = (l) => (l && Object.hasOwn(ZUTEILUNG, l.porte) ? ZUTEILUNG[l.porte] : "");
