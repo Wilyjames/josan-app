@@ -103,8 +103,8 @@ export function mundAmt(roh, { welt = null, kontext = null, jetzt = new Date() }
   const drole = kontext && kontext.drole, q = txt(roh); if (!drole || drole === "mitarbeiter" || !q || q.length > 260 || q.startsWith("⇢") || /^leg mir eine aufgabe an:\s/iu.test(q) || /^[^:]{2,60}(?:nachricht|schreib|frag)[^:]{0,60}:\s/iu.test(q)) return null;
   const w = werteImSatz(q, { welt, jetzt }), r = werteImSatz(q, { welt, jetzt, zurueck: true }), hier = { ...w, alleOrte: orteIm(welt), kunde: w.kunde || kundeImSatz(w.s, welt) };
   for (const T of [HAUS_TAFEL, LAGER_TAFEL, REST_TAFEL, AMT_TAFEL]) for (const [profile, wenn, neu, art] of T) {
-    if (profile && !profile.includes(drole)) continue; if (!(typeof wenn === "function" ? wenn(w.s, hier) : wenn.test(w.s))) continue;
-    const s = typeof neu === "string" ? neu : neu(art === "zurueck" ? { ...r, alleOrte: hier.alleOrte } : hier, r, jetzt, drole); if (s && typeof s === "object") return s; const g = txt(s).replace(/\s+/gu, " "); if (!g) continue; return g.toLowerCase() === q.replace(/[?.!]+$/u, "").toLowerCase() ? null : g;
+    if (profile && !profile.includes(drole)) continue; try { if (!(typeof wenn === "function" ? wenn(w.s, hier) : wenn.test(w.s))) continue;
+    const s = typeof neu === "string" ? neu : neu(art === "zurueck" ? { ...r, alleOrte: hier.alleOrte } : hier, r, jetzt, drole); if (s && typeof s === "object") return s; const g = txt(s).replace(/\s+/gu, " "); if (!g) continue; return g.toLowerCase() === q.replace(/[?.!]+$/u, "").toLowerCase() ? null : g; } catch (e) { console.warn("[wily] eine Zeile der Tafel liest nicht :", e && e.message); }   // eine Zeile, die an einem Namen aus den Daten bricht, nimmt nie die ganze Antwort mit
   }
   return null;
 }

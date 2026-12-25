@@ -5,7 +5,7 @@
 //  Hier wird nur gelesen und die Karte gebaut ; geschrieben wird nach dem Ja durch die eine Tür des Plans (lib/assistent/planTuer.js → planOrdre1224.js,
 //  planRaus1224.js). Fehlt etwas oder passt es nicht zum Plan, sagt Wily, was dort steht, und bietet den nächsten passenden Satz an. Nichts wird geraten.
 // ============================================================
-import { txt, klein, maVon, orteImSatz, homonym, kwVon, rufNeu, nein as absage } from "../handelnBueroHilfe.js"; import { personenImSatz } from "../handelnEmpfaenger.js"; import { fremdesWort } from "./haus-hilfe.js"; import { alsFunktion } from "./funktionsWorte.js"; import { antwortBauen } from "./rechnen.js";
+import { txt, klein, maVon, orteImSatz, homonym, kwVon, rufNeu, nein as absage, alsMuster } from "../handelnBueroHilfe.js"; import { personenImSatz } from "../handelnEmpfaenger.js"; import { fremdesWort } from "./haus-hilfe.js"; import { alsFunktion } from "./funktionsWorte.js"; import { antwortBauen } from "./rechnen.js";
 import { planFrei } from "./planFrei.js"; import { anzeigeTag, berlinTag, berlinTagPlus } from "../../../lib/dates.js"; import { glatt, tage, schicht, uhr, funktionen, ersatzFragen } from "./planWorte.js";
 import { ordreVorbereiten, wocheMit, wochenTag, schichtenAmTag, spurDer, uhrTeile, ART } from "../../../lib/assistent/planOrdre1224.js"; import { rausVorbereiten } from "../../../lib/assistent/planRaus1224.js"; import { weekEinsaetze } from "../../../lib/woche.js";
 
@@ -409,7 +409,7 @@ const VORGEZOGEN = /^(?:bitte\s+)?(?:zieh|schieb|verschieb|leg|setz)\S*\s.*(?:\s
 /** Dasselbe mit anderen Worten : ein Satz, den Wily schon kann, mit den Namen aus dem Plan. */
 function andersGesagt(s, welt, jetzt) {
   const weeks = wochen({ welt }); if (!weeks) return null; const P = leute(s, welt).personen, T = tage(s, jetzt), einTag = T && T.iso.length === 1 ? T.iso[0] : null;
-  const ort1 = (p) => klein(s).search(new RegExp(`(?:^|[^\\p{L}])${teile(p.name)[0]}`, "u")), nurDiese = (re) => { const da = new Set([...P.flatMap((p) => teile(p.name)), ...orte(s, welt).flatMap(teile)]); return teile(s).every((w) => da.has(w) || FUELL.test(w) || re.test(w)); };
+  const ort1 = (p) => klein(s).search(new RegExp(`(?:^|[^\\p{L}])${alsMuster(teile(p.name)[0])}`, "u")), nurDiese = (re) => { const da = new Set([...P.flatMap((p) => teile(p.name)), ...orte(s, welt).flatMap(teile)]); return teile(s).every((w) => da.has(w) || FUELL.test(w) || re.test(w)); };
   { const m = KANNST_DU.exec(s), v = m && VERB_IMP[klein(m[2])]; if (v) { const x = `${v[0]} ${m[1]}${v[1]}`; return planOrdre(x, welt) ? x : andersGesagt(x, welt, jetzt); } }
   if (ABLOEST.test(s) && nurPlan(s) && P.length === 2 && einTag && nurDiese(/^(?:ablösen|vertreten|ersetzen|löst|vertritt|ersetzt|ab|soll)$/iu)) { const [neu, weg] = [...P].sort((x, y) => ort1(x) - ort1(y)); if (schichtenDer(weeks, weg, einTag).length) return `Ersetze ${weg.name} am ${anzeigeTag(einTag)} durch ${neu.name}`; }
   if (/\b(?:tauschen|wechseln)\b/iu.test(s) && nurPlan(s) && P.length === 2 && einTag && nurDiese(/^(?:sollen|wollen|möchten|plätze|platz|baustellen?|tauschen|wechseln|miteinander)$/iu)) return `Tausche ${P[0].name} und ${P[1].name} am ${anzeigeTag(einTag)}`;

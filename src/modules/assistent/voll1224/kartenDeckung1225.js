@@ -4,7 +4,7 @@
 //  Deux sens : ① chaque chose nommée (véhicule, lieu, article, nombre, taille, sujet, verbe, correction) se retrouve sur la carte ; ② le sujet de la carte se retrouve dans la phrase.
 //  Sinon pas de « Ja » : ce qui manque, et deux ou trois chemins à toucher. Appelé par kartenWache.js, pour toutes les cartes et tous les profils.
 // ============================================================
-import { txt, klein, datumZahlen, tagLesen, TAGWORT, orteImSatz, maVon } from "../handelnBueroHilfe.js"; import { berlinTag, berlinTagPlus, anzeigeTag } from "../../../lib/dates.js";
+import { txt, klein, datumZahlen, tagLesen, TAGWORT, orteImSatz, maVon, alsMuster } from "../handelnBueroHilfe.js"; import { berlinTag, berlinTagPlus, anzeigeTag } from "../../../lib/dates.js";
 import { abteilungFuer } from "../auftragWeiter1225.js"; import { EIGEN } from "../kurzAuftrag1225.js"; import { schriftdeutsch } from "./klartextWorte.js";
 
 const ZIFFER = { eins: 1, ein: 1, zwei: 2, zwo: 2, drei: 3, vier: 4, fünf: 5, funf: 5, sechs: 6, sex: 6, sieben: 7, "sie ben": 7, acht: 8, neun: 9, zehn: 10 };
@@ -77,7 +77,7 @@ export function besser(s, welt, jetzt = new Date(), drole = null) {
   if (/\berinner\S*/u.test(k)) { const z = /\bum\s+(\d{1,2}|\p{L}+?)e?(?![\p{L}\d])/iu.exec(q), n = z ? Number(z[1]) || ZIFFER[klein(z[1])] || ZIFFER[klein(z[1]).replace(/e$/u, "")] : 0, t = new RegExp(`(?:^|[\\s,])(${TAGWORT})(?=$|[\\s,.!?])`, "iu").exec(datumZahlen(q)), was = q.split(/\s*,\s*/u).filter((x) => x && !/erinner/iu.test(x) && !(z && x.includes(z[0]))).join(", "); if (was && (t || n)) out.push({ text: `Erinnern: ${was.slice(0, 40)}`, frage: `Erinnere mich ${t ? t[1] : "heute"}${n ? ` um ${n} Uhr` : ""} an ${was}` }); }
   const kd = /(?:^|,\s*|\ban\s+)(?:der\s+)?(\p{L}[\p{L}\d .&-]{1,40}?)\s+heißt\s+(?:der|die|er|sie|es)\b/iu.exec(q) || /\bkunden?\b.*\bheißt\s+(\p{L}[\p{L}\d .&-]{1,40})(?=$|[,.])/iu.exec(q); if (kd && /\bkunde/u.test(k)) out.push({ text: `Kunde „${txt(kd[1])}“ anlegen`, frage: `Leg den Kunden „${txt(kd[1])}“ an` });
   const fa = /\b(?:schreib|sag|schick)\S*\s+(?:bitte\s+)?(?:an\s+)?alle[nm]?\s+(fahrer\S*|leuten?|kollegen|mitarbeiter\S*)\s*[,:]\s*(.+)$/iu.exec(q); if (fa) out.push({ text: "An alle Mitarbeiter schreiben", frage: allen(fa[2]) });
-  if (/\bsperr/u.test(k) && /\b(?:konto|zugang|account|login)\b/u.test(k)) { const m = maVon(welt).find((x) => x && txt(x.name) && new RegExp(`(?:^|\\s)${klein(txt(x.name)).split(/\s+/u)[0]}s?(?=$|[\\s,.])`, "u").test(k)); if (m) out.push({ text: `Zugang von ${m.name} sperren`, frage: `Sperr den Zugang von ${m.name}` }); }
+  if (/\bsperr/u.test(k) && /\b(?:konto|zugang|account|login)\b/u.test(k)) { const m = maVon(welt).find((x) => x && txt(x.name) && new RegExp(`(?:^|\\s)${alsMuster(klein(txt(x.name)).split(/\s+/u)[0])}s?(?=$|[\\s,.])`, "u").test(k)); if (m) out.push({ text: `Zugang von ${m.name} sperren`, frage: `Sperr den Zugang von ${m.name}` }); }
   if (/^(?:fuhrpark|master)$/u.test(txt(drole)) && /\bsperr/u.test(k) && autos(q).length) { const t = new RegExp(`(?:^|[\\s,])(${TAGWORT})(?=$|[\\s,.!?])`, "iu").exec(datumZahlen(q)), x = schoen(autos(q)[0]); out.push({ text: `Werkstatt-Termin für ${x}`, frage: `Lege einen Werkstatt-Termin für ${x} an${t ? ` am ${t[1]}` : ""}: ${/reifen/u.test(k) ? "Reifen wechseln" : "Werkstatt"}` }); }
   return out.slice(0, 2);
 }

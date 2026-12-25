@@ -33,6 +33,8 @@ export function firmaSetzen() {
 export function fragenFirmaSetzen() { const f = firma(); jetzt = new Date(`${FRAGEN_HEUTE}+01:00`); PERSON = { ...FRAGEN_PERSON }; BUERO = { ...f.buero, jetzt }; MAW = { ...f.ma, jetzt }; }
 const lies2 = (s, d, t) => lies(s, d, t, true);   // die Antwort der Regeln bleibt, die Lesarten stehen als Knöpfe darunter
 export const weltJetzt = () => BUERO;
+/** Dieselben Leser über einer anderen Welt des Büros (namen-zeichen-1225.test.js). */
+export const weltSetzen = (w) => { BUERO = w; };
 export function lies(satz, drole, tiefe = 0, vomLeser = false) {
   const ma = drole === "mitarbeiter", w = ma ? MAW : BUERO, kontext = ma ? { drole: null, person: PERSON } : { drole, person: { name: "Muster Büro" } }, iso = jetzt.toISOString(), W = { welt: w, kontext, jetzt }, wo = woerterDerWelt(w); if (ma && !tiefe) offenMerken("m1", [], true);
   if (/^⇢g:/u.test(String(satz))) { const b = bueroBefehl(satz, W); if (b && b.buero) return { ziel: `g:${b.buero.id}`, art: "karte", text: b.titel || "", ...(b.buero.fremd ? { fremd: true } : {}) }; }
