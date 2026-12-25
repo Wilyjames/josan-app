@@ -14,6 +14,7 @@ import { isoDay } from "../../lib/dates.js";
 import { ERLOES_SCHICHT_KEY, schichtRechnungKarte } from "../ln/erloesSchicht.js";
 import { statistikDatenLaden } from "./hooks.js";
 import { firmenErgebnisse } from "./firmenkosten.js";
+import { abwesendBezahltVon, ohneAbwesendBezahlte } from "./abwesendBezahlt1224.js"; import { abwesendSofortPruefer, freigabenJeAntrag } from "../lohn/abwesendSofort1224.js";
 import { lohnkostenRepository, lohnkostenLaden, lohnkostenServerAn } from "./lohnkosten.js";
 
 /** Une clé lue pour de vrai : sa valeur, `leer` si elle n'existe pas encore, null si la lecture n'a pas abouti (jamais le repli). */
@@ -57,6 +58,16 @@ function ohneArbeit(z, summe) {
 /** Ce que l'entreprise paie sans chantier (Büro, absences, Gemeinkosten, non attribué) : le total de la Statistik moins ses lignes. 25.12.2026 : la ville l'oubliait dans « Kosten ». */
 const ohneBaustelleCt = (res) => Math.round((+((res && res.summe) || {}).kosten || 0) * 100) - ((res && res.zeilen) || []).reduce((a, z) => a + Math.round((+z.kosten || 0) * 100), 0);
 
+/** Keine Schicht wird hier bezahlt gerechnet ; wer krank oder im Urlaub ist, zählt aber wie in der Statistik nicht als Einsatz (sonst bekam seine Baustelle einen Kopf-Tag zu viel Umlage).
+ *  25.12.2026 (Z2). Anträge nicht gelesen : das Bild wie ohne die Regel, wie in der Statistik. Kein Betrag einer Person wird gelesen. */
+async function keineArbeit(T, { weeks, ist, heute }) {
+  const [antraege, verwaltung, abschluesse, durchfuehrung] = await Promise.all([oder(() => T.kv("state:antraege", [])), oder(() => T.kv("state:verwaltung", {})), oder(() => T.kv("state:monatsabschluss", {})), oder(() => T.kv("state:durchfuehrung", {}))]);
+  const tor = () => false, freigaben = freigabenJeAntrag(verwaltung && verwaltung.urlaubFreigaben), weg = Array.isArray(antraege) ? abwesendBezahltVon({ antraege, freigaben, ...(heute ? { heute } : {}) }) : null; if (!weg) return tor;
+  const sofort = abwesendSofortPruefer({ antraege, freigaben, abschluesse, durchfuehrung, ist }), woche = new Map(weeks.filter(Boolean).map((w) => [w.tag, w]));
+  tor.ohneAbwesende = (G) => ohneAbwesendBezahlte({ ...G, weg: weg({ einsaetze: G.all, sd: G.sd, ist: G.ist, befund: G.befund, lohnZaehlt: (e) => !sofort(e, woche.get(e.weekTag) || null) }) });
+  return tor;
+}
+
 /** → { jahre: [{ jahr, zeilen, ohneBaustelle }], forderungen } ; null = une source des coûts n'est pas lue. Aucune année à venir. */
 export async function baustellenKostenLesen({ weeks, rechnreg = null, heute = null, tueren = KOSTEN_TUEREN } = {}) {
   const T = tueren;
@@ -64,7 +75,7 @@ export async function baustellenKostenLesen({ weeks, rechnreg = null, heute = nu
     oder(() => T.kv("state:fuelwk", {})), oder(() => T.kv(ERLOES_SCHICHT_KEY, {})), oder(T.statistik), oder(T.arbeit)]);
   if (!weeks || !sd || !fin || !ist || !fuelwk || !erloesSchicht || !st) return null;
   const data = { weeks, stammdaten: normSd(sd) };
-  const geld = buildGeld(data, normFin(fin), { fuelwk, rechnreg: rechnreg || { rows: [] }, ist, befund: null, lohnZaehlt: () => false, schichtRechnung: schichtRechnungKarte(erloesSchicht) });   // befund: null : les heures confirmées ne servent qu’à la paie, et ici aucune n’est calculée (lohnZaehlt toujours faux)
+  const geld = buildGeld(data, normFin(fin), { fuelwk, rechnreg: rechnreg || { rows: [] }, ist, befund: null, lohnZaehlt: await keineArbeit(T, { weeks, ist, heute }), schichtRechnung: schichtRechnungKarte(erloesSchicht) });   // befund: null : les heures confirmées ne servent qu’à la paie, et ici aucune n’est calculée (lohnZaehlt toujours faux)
   const M = monateJeJahr(geld.all), J = [...M.keys()].filter((j) => !heute || j <= String(heute).slice(0, 4));
   let agregate = arbeit || {};
   const fehlend = J.filter((j) => !agregate[j]).flatMap((j) => M.get(j));   // l'année n'est pas déposée : ses mois, par la fonction serveur (sommes par Baustelle)
