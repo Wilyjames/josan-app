@@ -19,3 +19,8 @@ it("die gesprochenen Regeln lesen jedes Zeitstück, und es ist nie ein Name", as
   const { schriftlich } = await import("../../../gesprochen.js"), W = { baustellen: ["Bahnhof Muster"], personen: ["Max Muster"] };
   for (const [q, r, soll] of [["wer hat bis ende januar urlaub", "verwaltung", "⇢plan-f8 urlaub bis ende januar"], ["wer hat vom 21.12. bis 28.12. urlaub", "verwaltung", "⇢plan-f8 urlaub vom 21.12. bis 28.12."], ["sind über die feiertage alle schichten besetzt", "einsatzleiter", "⇢plan-f6 über die feiertage"], ["welche schichten sind bis ende des monats offen", "einsatzleiter", "⇢plan-f6 bis ende des monats"]]) expect([q, schriftlich(q, W, r).replace(/\s+/g, " ").trim()]).toEqual([q, soll]);
 });
+it("« bis » und « mit » sind nie der Name eines Artikels", () => {
+  const L = ["Jacke bis XXL", "Koffer mit Rollen", "Helm"], n = (q) => nameFinden(q.split(" "), L);
+  expect(n("wer hat bis ende januar urlaub")).toBe(null); expect(n("wer ist mit dem bus unterwegs")).toBe(null);
+  expect(n("wo liegt der koffer").wert).toBe("Koffer mit Rollen");
+});

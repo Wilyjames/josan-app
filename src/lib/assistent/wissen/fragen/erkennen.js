@@ -97,7 +97,7 @@ export function istAuftrag(text) {
 }
 
 // ------------------------------------------------------------ les noms de la maison
-const FUELL = new Set(["der", "die", "das", "den", "von", "und", "bei", "les", "des", "the", "and", "bahnhof", "baustelle", "strecke", "gleis", "haus", "nord", "sud", "sued", "west", "ost", "bruecke", "brucke", "tunnel", "strasse"]);
+const FUELL = new Set(["der", "die", "das", "den", "von", "und", "bei", "les", "des", "the", "and", "bahnhof", "baustelle", "strecke", "gleis", "haus", "nord", "sud", "sued", "west", "ost", "bruecke", "brucke", "tunnel", "strasse", "bis", "mit", "fur", "fuer", "aus", "auf", "ohne", "oder", "ein", "eine"]);
 const HAUS_VOR = new Set(["pension", "hotel", "wohnung", "ferienwohnung", "unterkunft", "hostel", "apartment"]);
 /** Le nom de la liste dit par la phrase : tous ses mots, sinon UN mot qui n'appartient qu'à lui. → { wert, worte } | { mehrere } | null */
 export function nameFinden(worte, liste, { teil = true, sicher = null } = {}) {
