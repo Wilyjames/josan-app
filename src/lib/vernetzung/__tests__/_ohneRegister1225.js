@@ -16,7 +16,7 @@ export const OHNE_REGISTER = Object.freeze({
   "D5.erfahrung.lehreFesthalten": M("Eine Lehre schreibt, wer sie erlebt hat"),
   "D5.geld.lexofficeFreigabe": M("Lexoffice geht nie allein : ein Mensch gibt frei"), "D5.geld.tankbelegZuordnungArchiv": L("Folgt dem Geld-Autopiloten, der aus bleibt"),
   "D5.ketten.auditProbe": M("Eine Probe beginnt ein Mensch"), "D5.ketten.aufnahme": M("Eine neue Person nimmt ein Mensch auf"), "D5.ketten.baustellenende": M("Das Ende einer Baustelle sagt ein Mensch"),
-  "D5.ketten.ersatzAbgelehnt": F("Nach einer Absage startet die nächste Person noch nicht allein"),
+  
   "D5.ketten.ersatzVorbereiten": L("Den Ersatz plant der Zwilling über die Ersatzkette, wenn seine Stufe es sagt"), "D5.ketten.neuerAuftrag": M("Ob ein Auftrag angenommen wird, entscheidet ein Mensch"),
   "D5.leitstand.ausnahmeOption": M("Die Wahl der Leitung"), "D5.leitstand.engpassRegelschleife": M("Welcher Hebel gezogen wird, wählt die Leitung ; gemessen wird von selbst"), "D5.leitstand.vorwarnungMelden": L("Der Server warnt viermal in der Stunde, auch wenn niemand die App offen hat"),
   "D5.leitstand.wocheSichernUndLernen": L("Einmal am Tag, sobald eine Person der Leitung die App offen hat ; fehlende Wochen werden nachgeholt"), "D5.ln.ruecklaufSignal": L("Die Glocke kommt vom Server ; bestätigen muss ein Mensch"), "D5.messung.stundenAbgleich": L("Die offene App misst von selbst"),
