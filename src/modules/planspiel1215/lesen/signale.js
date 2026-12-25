@@ -280,7 +280,7 @@ function startVon(e, q) {
   const titel = ablaufName || z.ablauf;
   const satz = wer || (z.tun === "melden"
     ? `Startet keinen neuen Ablauf. Meldet Schritt ${z.nr} von „${titel}“.`
-    : `Startet „${titel}“, Schritt ${z.nr}.${lohn ? " Lohn-Schritt: grau, startet nie von selbst, nur mit Ja." : ""}`);
+    : `Startet „${titel}“, Schritt ${z.nr}.${lohn ? " Lohn-Schritt: startet nur mit Ja, solange nichts anderes eingestellt ist." : ""}`);
   return { tun: a === null ? null : z.tun, ablauf: z.ablauf, ablaufName, nr: z.nr, lohnSchritt: lohn, satz };
 }
 

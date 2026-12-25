@@ -6,6 +6,8 @@ import { stufeFuer } from "../stufe.js";
 import { vernetzungQuellen, vernetzungLeserKarteSetzen } from "../leser.js";
 import { auftragAusfuehren, jaSagen, JA_SPAETER_TEXT, stufeHandeln } from "../ausfuehren.js";
 import { gesteRegistrieren, _bancGestenLeeren } from "../gesten.js";
+import { laufQuellen } from "../lauf.js";
+import { autopilotStufenSetzen } from "../../autopilot/autopilot.js";
 import { schalterLeserSetzen } from "../../schalterKarte.js";
 
 const PLAN = "D5.fuhrpark.fahrzeugVorschlagUebernehmen", ANDER = "D5.koordination.anfrageAlsAufgabe", AN = { "concept:vernetzung_1217": "an", "vernetzung:ausfuehrer_1217": "an" };
@@ -25,6 +27,13 @@ describe("planung:nur_einsatzleitung_1225 in der App", () => {
     const q = () => vernetzungQuellen({ domaenen: { plan: 4, res: 5 }, lohnWirkung: true, standard: 4 });
     expect(stufeFuer({ ablauf: PLAN, domaene: "res" }, q())).toMatchObject({ wirksam: 3, deckelQuelle: "nur_vorschlag", ohneEinspruch: false }); expect(stufeFuer({ ablauf: "DL.lohn.x", domaene: "lohn" }, q()).wirksam).toBe(3); expect(stufeFuer({ domaene: "plan" }, q()).wirksam).toBe(3);
     expect(stufeFuer({ ablauf: ANDER, domaene: "plan" }, q()).wirksam).toBe(4); konfigSetzen(AN); expect(stufeFuer({ ablauf: PLAN, domaene: "res" }, q()).wirksam).toBe(5); expect(istNurVorschlag(null, "ln")).toBe(false);
+  });
+  it("3 ist der Standard, kein Deckel : ein 4, das jemand eingestellt hat, gilt (Ablauf, Lohn, Bereich) ; eines, das nur geerbt ist, nicht (ordre du Chef, 25.12.)", () => {
+    const q = (x) => vernetzungQuellen({ domaenen: { plan: 4, res: 4 }, lohnWirkung: true, standard: 4, kette: true, ...x }), w = (z, x) => stufeFuer(z, q(x)).wirksam, P = { ablauf: PLAN, domaene: "res" }, LO = { ablauf: "DL.lohn.vorschussAbziehen", domaene: "lohn" };
+    expect([w(P), w(LO)]).toEqual([3, 3]); expect(w(P, { ablauf: { [PLAN]: 4 } })).toBe(4); expect(w(LO, { ablauf: { [LO.ablauf]: 4 } })).toBe(4); expect(w(P, { gewollt: ["res"] })).toBe(4); expect(w(P, { gewollt: ["plan"] })).toBe(3);
+  });
+  it("was der Server als gewollt nennt, kommt bis zur Rechnung der App", () => {
+    konfigSetzen({ ...AN, [K]: "an", "zwilling:autopilot_1214": "an", "zwilling:autopilot_res_1214": "an" }); autopilotStufenSetzen({ res: 4, plan: 4, gewollt: ["res"] }); expect(laufQuellen().gewollt).toEqual(["res"]); autopilotStufenSetzen(null); expect(laufQuellen().gewollt).toEqual([]);
   });
   it("ein Fund wird eine Frage ; lehnt der Server 4 ab, fragt die App mit 3", async () => {
     const rufe = [], anlegen = async (x) => { rufe.push(x.p_stufe); return x.p_stufe > 3 ? { fehler: true, code: "22023" } : { id: "1", status: "wartet_ja" }; };

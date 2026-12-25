@@ -10,7 +10,7 @@
 // ============================================================
 import { ERSATZ_GESTE_ID, ERSATZ_STUFE_SCHALTER } from "../../lib/vernetzung/wirkung/planErsatz1224.js";
 import { schalterAn } from "../../lib/schalterKarte.js";
-import { nurVorschlagAn } from "../../lib/vernetzung/nurVorschlag1225.js";   // 25.12. (ordre du Chef) : niveau 3 au plus, l'app n'installe personne ; ce qui presse se dit quand même
+import { nurVorschlagAn } from "../../lib/vernetzung/nurVorschlag1225.js";   // 25.12. (ordre du Chef) : 3 est le standard, l'app demande ; réglé exprès à 4, elle annonce et installe comme avant. Ce qui presse se dit dans les deux cas
 import { einspruchStundenFuer, schichtBeginn, schichtWoUndWann, wannWort } from "./frist.js"; import { schonAn } from "./schalter.js";
 
 const L = (v) => (Array.isArray(v) ? v : []), txt = (v) => (v == null ? "" : String(v).trim());
@@ -97,7 +97,7 @@ export function eiltSatz(eilt, jetzt = Date.now()) {
   const l = L(eilt); if (!l.length) return "";
   const b = l.map((x) => x.ctx).filter((c) => Number.isFinite(c.beginn)).sort((x, y) => x.beginn - y.beginn)[0];
   const wann = !b ? "" : b.beginn <= jetzt && b.mitUhr ? `Die Schicht hat ${wannWort(b.beginn, jetzt)} begonnen. ` : `Die Schicht beginnt ${wannWort(b.beginn, jetzt, { mitUhr: b.mitUhr })}. `;
-  if (nurVorschlagAn()) return `${wann}Wily setzt niemanden allein ein. Bitte jetzt entscheiden.`;
+  if (nurVorschlagAn()) return `${wann}Wily setzt hier niemanden allein ein. Bitte jetzt entscheiden.`;
   return `${wann}Für eine Einspruchsfrist ist es zu spät: Wily setzt hier niemanden allein ein. Bitte jetzt entscheiden.`;
 }
 /** Une cloche par Schicht à l'Einsatzleitung, sans nom. Même id : la même Schicht ne sonne pas deux fois. → les cloches envoyées. */

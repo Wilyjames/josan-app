@@ -76,17 +76,17 @@ describe("LOT 54 · ① chaque pas de la paie a son geste", () => {
 });
 
 describe("LOT 54 · ② plafonds", () => {
-  it("argent ou envoi 3 « nach Ja », lecture 4, objet 2, le reste 1 avec raison", () => {
+  it("argent : 4 réglable avec Rückgängig, 3 « nach Ja » sans ; seconde paire d'yeux 3 ; lecture 4, objet 2, le reste 1 avec raison (ordre du Chef, 25.12.)", () => {
     const n = { 1: 0, 2: 0, 3: 0, 4: 0 };
     for (const g of LOHN_GESTEN) {
       const d = gesteDeckel(g); n[d] += 1;
-      expect(g.deckelGrund, g.id).toBeTruthy();
-      if (d === 4) expect(g.deckelGrund, g.id).toBe(LOHN_GRUENDE.LESEN);
-      if (d === 3) expect(g.deckelGrund, g.id).toBe(LOHN_GRUENDE.GELD);
-      if (g.ausfuehren && g.deckelGrund === LOHN_GRUENDE.GELD) expect(d, g.id).toBe(3);
+      if (d < 4) expect(g.deckelGrund, g.id).toBeTruthy();
+      if (d === 4) { expect(!!g.ausfuehren && !!g.rueckgaengig, g.id).toBe(true); expect([null, undefined, LOHN_GRUENDE.LESEN], g.id).toContain(g.deckelGrund); }
+      if (d === 3) expect(g.deckelGrund, g.id).toBe(g.vierAugen ? LOHN_GRUENDE.VIER : LOHN_GRUENDE.GELD);
+      if (/lexoffice/i.test(g.id)) expect(d, g.id).toBeLessThan(4);
     }
-    expect(n).toEqual({ 1: 56, 2: 85, 3: 35, 4: 1 });
-    expect(gesteDeckel(gesteVon("lo.DL.lohn.freigabe.freigeben") || LOHN_GESTEN.find((g) => g.id === "lo.DL.lohn.freigabe.freigeben"))).toBe(3);
+    expect(n).toEqual({ 1: 56, 2: 85, 3: 22, 4: 14 });
+    expect(gesteDeckel(gesteVon("lo.DL.lohn.freigabe.freigeben") || LOHN_GESTEN.find((g) => g.id === "lo.DL.lohn.freigabe.freigeben"))).toBe(4);
   });
 });
 
@@ -110,7 +110,7 @@ describe("LOT 54 · ③ les portes existantes", () => {
       const g = gesteVon(id); const e = g.entwurf(ctx);
       const erg = await g.ausfuehren(e, {}); expect(letzter()[0], id).toBe(hin);
       await g.rueckgaengig(e, {}, erg); expect(letzter()[0], id).toBe(zurueck);
-      expect(gesteDeckel(g), id).toBe(3);   // Rückgängig présent, mais l'argent reste « nach Ja »
+      expect(gesteDeckel(g), id).toBe(g.vierAugen ? 3 : 4);   // Rückgängig présent : réglable jusqu'à 4 ; la seconde paire d'yeux reste une personne
     }
     expect(R.rufe.find((r) => r[0] === "lohn.freigeben")[1]).toMatchObject({ monat: "2026-11", lohnRes: { monat: "2026-11" }, stammdaten: { mitarbeiter: [] } });   // sans le mois, la Sperre « ohne Stundensatz » se tait
     const azk = R.rufe.find((r) => r[0] === "azk.zuruecknehmen");
