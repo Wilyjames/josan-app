@@ -51,8 +51,8 @@ export function schichtenLesen(welt, { geplant = new Map() } = {}) {
     const jeFn = new Map(); for (const p of leer) jeFn.set(p.funktion, [...(jeFn.get(p.funktion) || []), p]);
     for (const [f, l] of jeFn) {
       const n = l.length, frueher = rest.filter((z) => z.rolle === f).slice(0, n);
-      const ohneSchein = frueher.filter((z) => nachweis(l[0], z.ressourceId).some((g) => NACHWEIS_NEIN.has(g))).length;
-      if (ohneSchein) { glieder.push(GLIED_VON.person); bed.person_regel = "rot"; gruende.push({ code: "NACHWEIS_FEHLT", text: `${ohneSchein} × ${funktionName(f)}: Nachweis gilt nicht`, bedingung: "person_regel" }); }
+      const ohneWer = frueher.filter((z) => nachweis(l[0], z.ressourceId).some((g) => NACHWEIS_NEIN.has(g))).map((z) => z.ressourceId), ohneSchein = ohneWer.length;
+      if (ohneSchein) { glieder.push(GLIED_VON.person); bed.person_regel = "rot"; gruende.push({ code: "NACHWEIS_FEHLT", text: `${ohneSchein} × ${funktionName(f)}: Nachweis gilt nicht`, bedingung: "person_regel", personen: ohneWer }); }
       const verloren = frueher.length - ohneSchein, nie = n - frueher.length;
       if (verloren) { glieder.push(GLIED_VON.person); gruende.push({ code: "PERSON_FEHLT", text: `${verloren} × ${funktionName(f)} fällt aus`, bedingung: null }); }
       if (nie) { glieder.push(GLIED_VON.posten); gruende.push({ code: "POSTEN_OFFEN", text: `${nie} × ${funktionName(f)} nicht besetzt`, bedingung: null }); }
