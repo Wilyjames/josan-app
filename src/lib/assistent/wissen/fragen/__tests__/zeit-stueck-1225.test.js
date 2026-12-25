@@ -1,5 +1,5 @@
 // MA-1 (25.12.2026) : die Zeit, wie man sie sagt (S1 zeitSpanne1224.js und zeitStueck1225.js zusammen). Heute ist Mittwoch, 16.12.2026. Links der Satz, rechts der Tag, der Monat oder « von bis ».
-import { it, expect } from "vitest"; import { zeitLesen } from "../erkennen.js";
+import { it, expect } from "vitest"; import { zeitLesen, nameFinden } from "../erkennen.js";
 const J = new Date("2026-12-16T10:00:00+01:00"), wann = (q, j = J) => { const z = zeitLesen(q, j); return z.genannt === "tag" ? z.tag : z.genannt === "monat" ? z.monat : z.genannt === "woche" ? `KW ${z.woche.kw}` : z.genannt === "spanne" ? `${z.spanne.von} ${z.spanne.bis}` : null; };
 const T = {
   "am montag": "2026-12-21", "letzten montag": "2026-12-14", "wer war am montag da": "2026-12-14", "vorgestern": "2026-12-14", "in 3 tagen": "2026-12-19", "vor zwei wochen": "KW 49", "samstag in einer woche": "2026-12-26", "am 24.": "2026-12-24", "wer war am 10. da": "2026-12-10", "am dritten januar": "2027-01-03", "vertrag bis 31.12.": "2026-12-16 2026-12-31",
