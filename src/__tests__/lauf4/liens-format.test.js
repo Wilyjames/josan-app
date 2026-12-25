@@ -73,8 +73,9 @@ describe("LAUF 4 · le registre des liens posé : petit, et le même qu'avant", 
     expect(new Set(lecteur.map((x) => J(x))).size, "un lecteur écrit deux fois dans tables.lecteur").toBe(lecteur.length);
     expect(new Set(lecteurs.map((x) => x.join(","))).size, "une liste écrite deux fois dans tables.lecteurs").toBe(lecteurs.length);
     expect(brut.liens.filter((l) => !Number.isInteger(l.lecteurs)).map((l) => l.id).slice(0, 5), "liens qui portent encore leurs lecteurs en clair").toEqual([]);
+    expect(brut.liensSansEcran.filter((l) => !Number.isInteger(l.lecteurs)).length, "liens sans écran qui portent encore leurs lecteurs en clair").toBe(0);
     // chaque entrée des tables sert : pas de table morte
-    const listesCitees = new Set(brut.liens.map((l) => l.lecteurs));
+    const listesCitees = new Set([...brut.liens, ...brut.liensSansEcran].map((l) => l.lecteurs));
     expect(listesCitees.size).toBe(lecteurs.length);
     expect(new Set(lecteurs.flat()).size).toBe(lecteur.length);
     // les ids de liens ne sont plus recopiés sous les fonctions et les portes
