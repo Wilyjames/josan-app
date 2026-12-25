@@ -1,4 +1,5 @@
 // 25.12.2026 · LA LISTE DE SMART POUR LA VILLE (ZWILLING-SMART-1) — les dossiers des étapes, l'un après l'autre, et l'envoi. L'oreille : StadtListe.jsx ; la forme : daten/stadtListe1225.js.
+import { erledigtLesen, schluessel } from "../../components/loesen/erledigt.js";
 import { imLeerlauf } from "../../lib/imLeerlauf.js";
 import { dossierOeffnen } from "../../lib/zwilling/dossier1225.js";
 import { dossierDarf } from "../../lib/zwilling/dossierSpeicher1225.js";
@@ -33,3 +34,7 @@ export function sender(an, ort) {
   let alt = ""; const s = (x) => { const m = harmlos(x), t = JSON.stringify(m); if (t === alt) return false; alt = t; nr += 1; try { an.postMessage({ kanal: KANAL, v: VERSION, art: LISTE, nr, ...m }, ort); } catch { /* la page est partie */ } return true; };
   return s;
 }
+const stelle = (x) => erledigtLesen(schluessel(x.loesen.ursache, x.loesen.dinge, werJetzt()));
+export const geprueft = (x) => { const e = stelle(x); return !!e && !!e.beweis && e.beweis.stand === "geprueft"; };
+/** Ce que la ville remontre après s'être rechargée : le résultat, sa preuve, et le numéro de son retour. */
+export const ergebnis = (x) => { const e = stelle(x) || {}; return { text: e.text || "", beweis: e.beweis ? { stand: e.beweis.stand, satz: e.beweis.satz || "" } : null, zurueck: e.druckNr || "" }; };

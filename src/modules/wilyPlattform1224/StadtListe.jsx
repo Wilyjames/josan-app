@@ -5,7 +5,7 @@
 // ============================================================
 import { useEffect, useMemo, useReducer, useState } from "react";
 import { tt } from "../../i18n.js";
-import { erledigtAbonnieren, erledigtLesen, schluessel } from "../../components/loesen/erledigt.js";
+import { erledigtAbonnieren } from "../../components/loesen/erledigt.js";
 import { werJetzt } from "../../lib/zwilling/loesen/ausfuehren.js";
 import { KANAL, VERSION } from "../../lib/zwilling/loesen/vertrag.js";
 import { vonDerSeite } from "../planspielFassung/geste/vertrag.js";
@@ -17,7 +17,7 @@ import { entscheidungKarte } from "./daten/smartKarten.js";
 import { LEBENDE } from "./daten/smartStand.js";
 import { alleSchritte, dingeVon, LISTE_LESEN, stadtListe, wegSicht } from "./daten/stadtListe1225.js";
 import { getanNachziehen } from "./dossierWeg.js";
-import { dossierReihe, sender } from "./stadtPost1225.js";
+import { dossierReihe, ergebnis, geprueft, sender } from "./stadtPost1225.js";
 
 /** Les Entscheidungen de cette personne : une étape de plus chez Smart, donc ici aussi (daten/smartStand.js, la même source). */
 function useEntscheid(profil) {
@@ -29,7 +29,6 @@ function useEntscheid(profil) {
   }, [profil]);
   return useMemo(() => (!x ? null : x.stand === "laedt" ? { stand: "laedt" } : entscheidungKarte(x.wert)), [x]);
 }
-const geprueft = (x) => { const e = erledigtLesen(schluessel(x.loesen.ursache, x.loesen.dinge, werJetzt())); return !!e && !!e.beweis && e.beweis.stand === "geprueft"; };
 
 /** Dreißig Fälle rechnen nacheinander : ihre Lösungen gehen gesammelt hinaus, nicht dreißigmal die ganze Liste. */
 const SAMMELN_MS = 400;
@@ -40,15 +39,16 @@ export function Liste({ sag }) {
   useEffect(() => erledigtAbonnieren(neu), []);   // un appui dans la ville, son Rückgängig, sa preuve
   const liste = useGemeinsameListe(ctx), entscheidungen = useEntscheid(profil), woche = useMemo(() => wocheFertig(liste, { jetzt: minute * 6e4, loesen: loesenVon, entscheidungen, profil }), [liste, minute, entscheidungen, profil]);
   const reihe = useMemo(() => { let t = null; return dossierReihe({ melden: () => { t ||= setTimeout(() => { t = null; neu(); }, SAMMELN_MS); } }); }, []); useEffect(() => () => reihe.halt(), [reihe]);
-  useEffect(() => { const fertig = woche ? getanNachziehen(alleSchritte(woche)) : []; reihe.setzen(woche ? wegSicht(woche, { fertig }).zeig : []); sag(stadtListe(woche, { fertig, geprueft: new Set(fertig.filter(geprueft).flatMap(dingeVon)), dossierVon: reihe.von, tt })); }, [woche, n, reihe, sag]);
+  useEffect(() => { const fertig = woche ? getanNachziehen(alleSchritte(woche)) : []; reihe.setzen(woche ? wegSicht(woche, { fertig }).zeig : []); sag(stadtListe(woche, { fertig, geprueft: new Set(fertig.filter(geprueft).flatMap(dingeVon)), ergebnis, dossierVon: reihe.von, tt })); }, [woche, n, reihe, sag]);
   return null;
 }
 const DARF = () => darfPlanspiel("lesen");
 export default function StadtListe({ fenster = window, darf = DARF, Inhalt = Liste }) {
-  const [an, setAn] = useState(null);
+  const [an, setAn] = useState(null);   // la même oreille tant que la ville est ouverte : la page se recharge après un appui, la liste et ses calculs restent
   useEffect(() => {
-    let zaehler = 0; const hoeren = (e) => { const d = e.data; if (!d || d.kanal !== KANAL || d.art !== LISTE_LESEN || d.v !== VERSION || !vonDerSeite(e, fenster) || !darf()) return; zaehler += 1; const sag = sender(e.source, fenster.location.origin); setAn({ nr: zaehler, sag }); };
+    let post = null, letzte = null; const sag = (x) => { letzte = x; post(x); };
+    const hoeren = (e) => { const d = e.data; if (!d || d.kanal !== KANAL || d.art !== LISTE_LESEN || d.v !== VERSION || !vonDerSeite(e, fenster) || !darf()) return; post = sender(e.source, fenster.location.origin); if (letzte) post(letzte); else setAn(() => sag); };
     fenster.addEventListener("message", hoeren); return () => fenster.removeEventListener("message", hoeren);
   }, [fenster, darf]);
-  return an ? <Inhalt key={an.nr} sag={an.sag} /> : null;
+  return an ? <Inhalt sag={an} /> : null;
 }
