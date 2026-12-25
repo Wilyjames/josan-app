@@ -1,8 +1,8 @@
 // MA-3 · 24.12.2026 — la source du plan répond de nouveau : l'accueil du bureau relit sa copie tout de suite (avant : jusqu'à 5 minutes « nicht gelesen »).
 import { describe, it, expect, afterEach, vi } from "vitest";
 import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
-import { appStand, _appStandLeeren } from "../appStand.js";
-import { wocheSelbstAnstossen, wocheSelbstNachholen, _wocheSelbstLeeren, V2_WOCHE_SELBST } from "../wocheSelbst1221.js";
+import { appStand, appStandMelden, _appStandLeeren } from "../appStand.js";
+import { wocheSelbstAnstossen, wocheSelbstNachholen, wocheNachziehen, _wocheSelbstLeeren, V2_WOCHE_SELBST } from "../wocheSelbst1221.js";
 import { leseBremse, leseBremseSchalterSetzen, leseBremseVergessen } from "../../../../data/leseBremse.js";
 import { leseWiederDaAnbinden } from "../../../../lib/leseWiederDa.js";
 import { appTorSetzen, _appTorLeeren } from "../../kern/appTor.js";
@@ -33,5 +33,23 @@ describe("la copie du plan de l'accueil", () => {
     wocheSelbstAnstossen({ abstand: 60000 }); await vi.waitFor(() => expect(lesen).toHaveBeenCalledTimes(1));
     expect(await wocheSelbstNachholen(new Set(["chat"]))).toBe(false); const p = wocheSelbstNachholen(PLAN); expect(lesen).toHaveBeenCalledTimes(1); los(); await p;
     expect(lesen).toHaveBeenCalledTimes(2); expect(appStand().weeks).toEqual([]);
+  });
+});
+
+describe("le dépôt commun suit le plan de la coque (Smart recalculait sur une semaine passée)", () => {
+  it("un autre a changé le plan : relu, même si le dépôt venait d'un Wochenplan refermé ; le même plan : rien n'est relu", async () => {
+    const neu = [{ tag: "neu" }], lesen = vi.fn(async () => ({ weeks: neu, antraege: ["krank"] })); welt(lesen);
+    const offen = [{ tag: "alt" }]; appStandMelden({ weeks: offen });
+    expect(await wocheNachziehen(offen)).toBe(true); expect(lesen).not.toHaveBeenCalled();
+    expect(await wocheNachziehen([{ tag: "coque" }])).toBe(true); expect(appStand()).toMatchObject({ weeks: neu, antraege: ["krank"] });
+  });
+  it("la relecture tombe : false, l'ancien dépôt reste (l'appelant garde le plan de la coque)", async () => {
+    welt(vi.fn(async () => null)); const alt = [{ tag: "alt" }]; appStandMelden({ weeks: alt });
+    expect(await wocheNachziehen([{ tag: "coque" }])).toBe(false); expect(appStand().weeks).toBe(alt);
+  });
+  it("une lecture partie avant le changement ne compte pas", async () => {
+    let los; const lesen = vi.fn().mockImplementationOnce(() => new Promise((r) => { los = () => r({ weeks: ["vorher"] }); })).mockImplementation(async () => ({ weeks: ["nachher"] })); welt(lesen);
+    wocheSelbstAnstossen({ sofort: true }); await vi.waitFor(() => expect(lesen).toHaveBeenCalledTimes(1)); const p = wocheNachziehen(["coque"]); los();
+    expect(await p).toBe(true); expect(appStand().weeks).toEqual(["nachher"]);
   });
 });

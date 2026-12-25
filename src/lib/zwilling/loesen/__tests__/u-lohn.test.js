@@ -1,6 +1,7 @@
 // Z4 (24.12.2026) · der Zwilling löst : Lohn-Monat und andere Stunden. Erfundene Welt ; das Haus (Lesen und Schreiben) ist nachgebaut, die Regeln sind die echten.
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { LOESUNGEN, LOHN_LOESEN_TUER, lohnDing } from "../u-lohn.js";
+import { ergebnisRein } from "../ausfuehren.js"; import { knoepfeFuer } from "../register.js";
 import { lohnLoesenTueren } from "../u-lohn-tueren.js";
 
 const JETZT = Date.parse("2026-12-24T12:00:00+01:00"), LO = { drole: "lohn", name: "Test Lohn" }, EL = { drole: "einsatzleiter", name: "Test Leitung" };
@@ -57,6 +58,12 @@ describe("Der Zwilling löst · Lohn", () => {
     const H = haus(); H.monat = async () => null; expect(await lohnLoesenTueren(H).lohnSchrittKann({ dinge: ["haus:lohn"] }, LO)).toBeNull();
   });
   it("ein Schritt, den nur ein Mensch im Lohn entscheidet, öffnet seine Stelle und tut nichts", async () => { const H = haus({ aktuell: "pruefung" }), r = await lohnLoesenTueren(H).lohnNaechsterSchritt({ dinge: ["haus:lohn"] }, LO); expect(H.tat).toEqual([]); expect(r.getan).toEqual([]); expect(r.oeffnen.view).toBe("lohnauto"); });
+  it("Prüfung mit fehlenden Stundensätzen : je Person ihr Knopf, die meisten Schichten zuerst, und die Stelle mit ihrem Monat ; ohne Lücke bleibt nur die Stelle", async () => {
+    const H = haus({ aktuell: "pruefung" }), m = H.monat, rows = [{ name: "Test A", maId: "ma-1", ohneSatz: 2 }, { name: "Test B", ohneSatz: 5 }, { name: "Test C", maId: "ma-3", ohneSatz: 0 }, { name: "Test D", ohneSatz: 1 }]; H.person = async (_sd, A) => (A.name === "Test D" ? null : { id: A.maId || "ma-9", name: A.name }); H.monat = async () => { const x = await m(); return { ...x, D: { ...x.D, res: { rows } } }; };
+    const r = ergebnisRein(await lohnLoesenTueren(H).lohnNaechsterSchritt({ dinge: ["lohnschritt:pruefung"] }, LO), ["lohnschritt:pruefung"]); expect(H.tat).toEqual([]); expect(r.ok).toBe(false); expect(r.text).toMatch(/^3 Personen haben im Lohn-Monat 12\.2026 keinen Stundensatz \(Stand \d\d:\d\d\)\. Trag ihn hier ein\. Nicht im Personal: Test D\.$/u); expect(r.oeffnen).toMatchObject({ view: "lohnauto", monat: "2026-12" });
+    expect(r.weiter.dinge.map((d) => [d.id, d.name])).toEqual([["lohnschritt:satz:ma-9:2026-12-01", "Test B"], ["lohnschritt:satz:ma-1:2026-12-01", "Test A"]]); expect(knoepfeFuer("lohn", [r.weiter.dinge[0]], LO).knoepfe.find((k) => k.haupt)).toMatchObject({ id: "lohn-satz-person", knopf: "Stundensatz eintragen" });
+    rows.length = 0; const leer = ergebnisRein(await lohnLoesenTueren(H).lohnNaechsterSchritt({ dinge: ["lohnschritt:pruefung"] }, LO), ["lohnschritt:pruefung"]); expect(leer.weiter).toBe(undefined); expect(leer.oeffnen.view).toBe("lohnauto");
+  });
   it("nicht gelesen ist nicht « nichts offen » ; ohne Recht wird nichts gelesen und nichts geschrieben", async () => {
     vi.spyOn(console, "warn").mockImplementation(() => {}); const H = haus(); H.monat = async () => { throw new Error("weg"); }; for (const p of ["lohnNaechsterSchritt", "lohnIstAnfordern", "lohnFertigeFreigeben", "lohnStundenEntscheiden"]) { const r = await lohnLoesenTueren(H)[p]({ dinge: ["haus:lohn"], wahl: "ist" }, LO); expect(r.getan, p).toEqual([]); expect(r.text, p).toContain("nicht gelesen"); }
     const G = haus(); G.monat = async () => { throw new Error("darf nicht lesen"); }; for (const l of LOESUNGEN) { const r = await lohnLoesenTueren(G)[l.porte]({ dinge: ["haus:lohn"], entscheidung: "x" }, { ...EL, drole: "verwaltung" }); expect(r.text, l.id).toContain("Dein Profil"); } expect(G.tat).toEqual([]);
