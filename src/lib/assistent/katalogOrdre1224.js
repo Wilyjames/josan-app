@@ -62,12 +62,12 @@ function schirmWort(t) {
 }
 
 /** « Öffne den Bettenbedarf » : un bouton ou un onglet, par son mot clair ou par celui d'avant (klareWorte1225.js, jamais recopié). Un seul écran le porte : il s'ouvre, et la réponse dit le mot
- *  qu'on y lit. Plusieurs (« Postfach ») : rien n'est deviné. « Zeig mir … » veut souvent la liste, pas l'écran : seulement « öffne », « geh », « spring », « wechsle », « bring mich ». */
+ *  qu'on y lit (celui d'avant, 25.12.). Plusieurs (« Postfach ») : rien n'est deviné. « Zeig mir … » veut souvent la liste, pas l'écran : seulement « öffne », « geh », « spring », « wechsle », « bring mich ». */
 const NUR_AUF = /^(?:bitte\s+)?(?:öffne?|oeffne|geh\w*|spring\w*|wechs\w+|bring\s+mich)\s/iu;
 let _knoepfe = null;
 function knopfWort(t) {
   const m = NUR_AUF.test(t) ? OEFFNE.exec(t) : null; if (!m) return null;
-  if (!_knoepfe) { _knoepfe = new Map(); for (const [v, tafel] of Object.entries(JE_SCHIRM)) if (SCHIRM_NAME[v]) for (const [alt, neu] of Object.entries(tafel)) for (const w of [alt, neu]) { const k = eng(w); if (!k) continue; if (!_knoepfe.has(k)) _knoepfe.set(k, new Map()); _knoepfe.get(k).set(v, neu); } }
+  if (!_knoepfe) { _knoepfe = new Map(); for (const [v, tafel] of Object.entries(JE_SCHIRM)) if (SCHIRM_NAME[v]) for (const [alt, neu] of Object.entries(tafel)) for (const w of [alt, neu]) { const k = eng(w); if (!k) continue; if (!_knoepfe.has(k)) _knoepfe.set(k, new Map()); _knoepfe.get(k).set(v, alt); } }
   const da = _knoepfe.get(eng(m[1])); if (!da || da.size !== 1) return null; const [[ansicht, knopf]] = da;
   return { id: null, satz: t, ansicht, regel: null, genau: true, schirm: true, knopf };
 }
