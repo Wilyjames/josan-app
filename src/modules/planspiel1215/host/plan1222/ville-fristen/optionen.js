@@ -7,7 +7,7 @@
 //  Le calcul à rebours est celui de la V2 (v2/resilienz/letzterMoment.js) ; ici on lui donne seulement les vrais objets.
 //  Ce qui n'est pas lu n'est pas déduit, et la ligne le dit (« Fahrt nicht gelesen, nicht abgezogen »).
 // ============================================================
-import { letzterMoment } from "../../../../v2/resilienz/letzterMoment.js";
+import { letzterMoment } from "../../../../v2/resilienz/letzterMoment.js"; import { baldTage } from "../../../../../lib/warnFristen1225.js";
 import { txt, liste, minute, tagesende, datumDe, wannText, restText, dauerText, tagVon, plusTage, istIsoTag } from "./zeit.js";
 
 export const HORIZONT_TAGE = 14, HORIZONT_VERTRAG_TAGE = 30;
@@ -140,7 +140,7 @@ function ausNachweisen(s) {
 }
 
 function ausFuhrpark(s) {
-  const heute = tagVon(s.jetzt), grenze = plusTage(heute, HORIZONT_VERTRAG_TAGE);
+  const heute = tagVon(s.jetzt), grenze = plusTage(heute, baldTage());
   return liste(s.fahrzeuge).filter((f) => istIsoTag(f.tuevBis) && f.tuevBis >= plusTage(heute, -HORIZONT_VERTRAG_TAGE) && f.tuevBis <= grenze && txt(f.maId)).map((f) => zeile({
     id: `tuev|${f.id}`, art: ART.tuev, titel: `TÜV für ${txt(f.name) || "Fahrzeug"}`, baustelle: "", iso: f.tuevBis, wer: "fuhrpark", bis: tagesende(f.tuevBis), ganzerTag: true,
     warum: "Das Fahrzeug ist jemandem zugeordnet", danach: "Danach darf es nicht mehr fahren.", betroffen: [txt(f.id), f.tuevBis], objekte: [{ typ: "fahrzeug", id: f.id, name: txt(f.name), maId: f.maId }], gerechnet: ["TÜV-Datum aus dem Fuhrpark"], dienstStunden: null, ansicht: { view: "fuhrpark" }, ansichtWort: "Fuhrpark" }, s.jetzt));

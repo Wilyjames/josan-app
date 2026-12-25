@@ -355,9 +355,9 @@ export function bettKonfliktSatz(bett, konflikte = []) {
 //  en `86400000 × 7` proposerait un dimanche pour un lundi.
 // ============================================================
 /** La fenêtre de la relance, en heures — le nom que le scénario lui donne. */
-export const NACHFASS_STUNDEN = 168;
+export const NACHFASS_STUNDEN = NACHFASS_TAGE * 24;
 /** La même fenêtre en jours : c'est l'unité dans laquelle on la CALCULE. */
-export const NACHFASS_TAGE = NACHFASS_STUNDEN / 24;
+export { NACHFASS_TAGE };
 
 /** Le jour où la relance échoit pour UNE occupation. Rend "" quand il n'y a
  *  rien à compter — un séjour sans début n'est pas un séjour. */
@@ -763,7 +763,7 @@ export function kostenJeKopf(u, datum, zuordnungen = null, vertraege = null) {
 //  Unterkunft rattachée à un chantier disparu est « devenue inutile après
 //  un changement de planning ».
 // ============================================================
-export const VERTRAG_WARNUNG_TAGE = 60;
+import { VERTRAG_WARNUNG_TAGE, NACHFASS_TAGE } from "../../lib/warnFristen1225.js"; export { VERTRAG_WARNUNG_TAGE };
 // n°255 : le SECOND seuil du module a droit au même statut que le premier —
 // un nom, une valeur par défaut, et un seul endroit où elle est écrite.
 // `verschwendung` le tenait en dur (`quote < 0.5`) pendant que le verdict
