@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { knoepfeFuer, loesungenFuer } from "../register.js";
 import { ersatzVorschlag, ersatzWissenSetzen } from "../u-ersatz.js";
 import { titelVon } from "../u-aufgabe-tueren.js";
-import { darfPlanen, planungNurSetzen } from "../../planungNur1225.js";
+import { darfPlanen, nurPlaner, PLAN_TUEREN, planungNurSetzen } from "../../planungNur1225.js"; import { alleLoesungen, vorschlagSatz } from "../register.js"; import { darfPlanen as stadt } from "../../../../modules/planspielFassung/rechte/planspielRechte.js";
 import { rechteJetzt } from "../../../../modules/zwillingFolgen/FolgenVorGeste.jsx";
 const D = { id: "schicht:2026-12-21:1-2", name: "Süd", tag: "2026-12-23" }, um = new Date("2026-12-22T08:00:00Z"), wer = (drole) => ({ drole, jetzt: um });
 const weg = (n, tag) => ({ kennung: n, namen: [n], folgen: [], rest: 0, schichten: ["w|1|2"], tage: { "w|1|2": tag }, nr: [0] });
@@ -29,4 +29,15 @@ describe("nur die Einsatzleitung plant", () => {
     planungNurSetzen(true); const P = { id: "stoerungen:schirm:schicht:2026-12-21:1-2", name: "1 Posten ohne Person: Süd", tag: "2026-12-23" }; ersatzWissenSetzen("offen", { [P.id]: { wege: [weg("Ada Beispiel", "2026-12-23")] } });
     const l = knoepfeFuer("offen", [P], wer("chefin")).knoepfe; expect(l.some((k) => /einsetzen/.test(k.knopf))).toBe(false); expect(l.map((k) => k.knopf)).toContain("Aufgabe an die Einsatzleitung");
   });
+  it("Bett, Fahrt und Umbuchung gehören dazu ; Zustand, TÜV, Ausgabe und Vertrag nicht ; jede genannte Tür gibt es", () => {
+    planungNurSetzen(true); for (const p of ["btFreiesBett", "wfBettBuchen", "wfFahrten", "faNeuerFahrer", "rsUmbuchen", "pbVormerken"]) expect(nurPlaner(p, {}), p).toBe(true); for (const p of ["btProblemFertig", "rsTuev", "rsAusgeben", "rsRueckgabeAnnehmen", "btVertragBis", "rsFahrzeugWerkstatt", "gibtsnicht", "toString"]) expect(nurPlaner(p, {}), p).toBe(false);
+    const da = new Set(alleLoesungen().map((l) => l.porte)); for (const p of Object.keys(PLAN_TUEREN)) expect(da.has(p), p).toBe(true); planungNurSetzen(false); expect(nurPlaner("btFreiesBett", {})).toBe(false);
+  });
+  it("Fuhrpark : solange die Einsatzleitung dort nicht schreiben darf, behält der Fuhrpark den Knopf ; mit dem Recht geht er an sie", () => { planungNurSetzen(true); expect(nurPlaner("rsBedarfGeben", {})).toBe(false); expect(nurPlaner("rsBedarfGeben", { fuhrpark: ["master", "einsatzleiter"] })).toBe(true); });
+  it("die Unterkunft liest den Vorschlag und gibt ihn an die Einsatzleitung ; die Einsatzleitung bucht", () => {
+    const B = [{ id: "bedarf-ort:Süd", name: "Süd", tag: "2026-12-23" }], u = "bett"; planungNurSetzen(true); const l = knoepfeFuer(u, B, wer("unterkunft")).knoepfe.map((k) => k.knopf); expect(l).toContain("Aufgabe an die Einsatzleitung"); expect(l).not.toContain("Unterkunft buchen");
+    expect(vorschlagSatz(u, B, wer("unterkunft"))).toBe("Vorschlag: Unterkunft buchen. Das entscheidet: Einsatzleitung."); expect(vorschlagSatz(u, B, wer("einsatzleiter"))).toBe(""); expect(knoepfeFuer(u, B, wer("einsatzleiter")).knoepfe.map((k) => k.knopf)).toContain("Unterkunft buchen");
+    planungNurSetzen(false); expect(knoepfeFuer(u, B, wer("unterkunft")).knoepfe.map((k) => k.knopf)).toContain("Unterkunft buchen");
+  });
+  it("die Stadt fragt dieselbe Regel", () => { planungNurSetzen(true); expect(["master", "einsatzleiter", "chefin", "unterkunft"].map((d) => stadt(d))).toEqual([true, true, false, false]); planungNurSetzen(false); expect(stadt("chefin")).toBe(true); });
 });

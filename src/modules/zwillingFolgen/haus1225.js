@@ -36,8 +36,11 @@ export async function hausRechnen(was, daten, { jetzt = new Date(), Q = QUELLEN 
 }
 /** Die Schritte, die dieses Profil schreiben darf. Fehlt das Recht für einen, der zur Lösung gehört, so steht kein Knopf da ; ein Schritt mit `extra` fällt einfach weg. */
 export async function duerfen(schritte) {
-  const [{ alleLoesungen, darf, loesungMit }, { werJetzt }] = await Promise.all([import("../../lib/zwilling/loesen/register.js"), import("../../lib/zwilling/loesen/ausfuehren.js")]), wer = werJetzt(), alle = alleLoesungen();
-  const geht = (s) => { const l = alle.find((x) => x.id === s.loesung) || (loesungMit(s.loesung, s.ursache, s.dinge, wer) || {}).loesung; return !!l && darf(l, wer); }; return L(schritte).every((s) => s.extra || geht(s)) ? L(schritte).filter(geht) : [];
+  const [{ alleLoesungen, darf, loesungMit }, { werJetzt }, { darfPlanen, nurPlaner }] = await Promise.all([import("../../lib/zwilling/loesen/register.js"), import("../../lib/zwilling/loesen/ausfuehren.js"), import("../../lib/zwilling/planungNur1225.js")]), wer = werJetzt(), alle = alleLoesungen();
+  const geht = (s) => { const l = alle.find((x) => x.id === s.loesung) || (loesungMit(s.loesung, s.ursache, s.dinge, wer) || {}).loesung; return !!l && darf(l, wer); }; const l = L(schritte);
+  // wer wohin geht, entscheidet die Einsatzleitung (planungNur1225.js) : aus der Lösung wird ihre Aufgabe
+  const zu = (s) => { const x = alle.find((y) => y.id === s.loesung); return !darfPlanen(wer.drole) && !!x && nurPlaner(x.porte, wer.schreibRechte || undefined); }; if (l.some((s) => !s.extra && zu(s))) { const g = l.filter((s) => !s.extra && zu(s)).map((s) => ({ ursache: s.ursache, loesung: `aufgabe-${s.ursache}`, dinge: s.dinge, einsatzleitung: true })); return g.every((s) => loesungMit(s.loesung, s.ursache, s.dinge, wer)) ? g : []; }
+  return l.every((s) => s.extra || geht(s)) ? l.filter(geht) : [];
 }
 const satzVon = (l) => l.map((t) => txt(t).replace(/\.$/u, "")).filter(Boolean).join(". ") + ".";
 /** Die gewählte Lösung, Schritt für Schritt. Was sie getan hat, steht mit « Rückgängig » im Band der App. `tat` : die Geste des Schirms davor ; sie hat ihren eigenen Rückweg, also sagt der Knopf, dass nur die Lösung zurückgeht (JUMEAU-2 25.12.). */

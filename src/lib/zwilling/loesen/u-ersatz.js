@@ -32,8 +32,6 @@ export function ersatzVorschlag(ursache, dinge) {
 }
 /** Steht die erste Schicht des Vorschlags schon heute an ? Dann gilt die Aufgabe heute. */
 export const vorschlagTag = (ursache, dinge) => (dinge || []).flatMap((d) => L((wissenVon(ursache, d.id) || {}).wege).slice(0, 1).flatMap((w) => Object.values(w.tage || {}))).filter(Boolean).sort()[0] || "";
-/** Meint eine Meldung (« offen », « Vor der Frist » …) eine leere Stelle im Plan ? Dann gehört sie der Einsatzleitung. */
-export const planSache = (ursache, dinge) => ["person", "absage", "doppelt"].includes(ursache) || (MELDUNG.includes(ursache) && (dinge || []).length > 0 && dinge.every((d) => gemeint(ursache, d) && !!wegVon(ursache, d.id)));
 const RECHT = ["plan"];
 /** Eine Meldung oder eine Frist, hinter der eine leere Stelle im Plan steht : dieselben Knöpfe, jetzt schon, nicht erst zur Frist. */
 const MELDUNG = Object.freeze(["termin", "offen", "spaet", "anders"]), POSTEN = /Posten ohne Person|für die niemand eingeteilt|Absage gemeldet|ohne Ersatz/i;
