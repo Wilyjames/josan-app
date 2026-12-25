@@ -1,7 +1,7 @@
 // S2, 25.12.2026 (zweite Prüfung von Z0, 960 Sätze, 318 daneben) — WAS GEMEINT IST, WENN KEIN BEFEHL VORN STEHT. « bruno fährt kombi 4 ab montag », « bus fünfe is fertig », « elif ab januar 18,75 »,
 // « frist nummer 12 eine woche weiter » : der Satz wird zu dem Auftrag, den ein Geste schon liest. Hier entscheidet und schreibt niemand : Rechte, Prüfungen, Karte und Ja bleiben beim Geste.
 // Eine Regel greift nur, wenn sie ALLES hat (Person, Sache, Wert) ; sonst bleibt der Satz, wie er war (« ok, aber erst ab dienstag » ist keine ganze Genehmigung). Für alle Profile dieselben Regeln. PUR.
-import { MEHR, VORNE, frageKlar } from "./klartextMehr1225.js"; import { txt, klein, maVon, orteIm, orteImSatz, TAGWORT, tagLesen } from "../handelnBueroHilfe.js"; import { genannte } from "./kartenWache.js"; import { selbstKorrektur } from "./selbstKorrektur.js"; import { schriftdeutsch, zahlen, mundart, tageKlar, zahlwort, wagenKlar } from "./klartextWorte.js"; import { berlinTag, berlinTagPlus, isoWeek } from "../../../lib/dates.js"; import { DREI } from "./klartextDrei1225.js";
+import { MEHR, VORNE, frageKlar } from "./klartextMehr1225.js"; import { txt, klein, maVon, orteIm, orteImSatz, TAGWORT, tagLesen } from "../handelnBueroHilfe.js"; import { genannte } from "./kartenWache.js"; import { selbstKorrektur } from "./selbstKorrektur.js"; import { schriftdeutsch, zahlen, mundart, tageKlar, zahlwort, wagenKlar } from "./klartextWorte.js"; import { berlinTag, berlinTagPlus, isoWeek } from "../../../lib/dates.js"; import { DREI } from "./klartextDrei1225.js"; import { VIER } from "./klartextVier1225.js";
 
 const D = "\\d{2}\\.\\d{2}\\.\\d{4}", WT = "(?:heute|übermorgen|morgen|gestern|vorgestern|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)", W = "(?:Kastenwagen|Kleinwagen|Kombi|Bus) \\d{1,2}|XX-?UE \\d+|[A-ZÄÖÜ]{1,3}-[A-Z]{1,2} \\d{1,4}", G = "\\d+(?:[.,]\\d+)?";
 const de = (iso) => `${iso.slice(8, 10)}.${iso.slice(5, 7)}.${iso.slice(0, 4)}`, FRAGT = /\?\s*$|^(?:wer|wen|wem|was|welche\S*|wie|wieviel\S*|wo|wohin|wann|warum|wieso|ob|gibt|zeig\S*|nenn\S*|liste|öffne)(?![\p{L}])/iu;
@@ -125,7 +125,7 @@ export function genauer(roh, { jetzt = new Date() } = {}) {
   return klein(s) === klein(q) ? null : s;
 }
 /** Der Satz als klarer Auftrag, oder `null`. S5 : ein Auftrag in Schriftdeutsch, den eine Karte schon liest, bleibt, wie er ist ; sonst helfen auch VORNE und MEHR (klartextMehr1225.js). */
-export const klartext = (roh, z) => lauf(z && z.ordre && klein(mundart(txt(roh))) === klein(txt(roh)) && z.ordre(txt(roh)) ? [...DREI, ...R] : [...VORNE, ...DREI, ...R, ...MEHR], roh, z);
+export const klartext = (roh, z) => lauf(z && z.ordre && klein(mundart(txt(roh))) === klein(txt(roh)) && z.ordre(txt(roh)) ? [...DREI, ...VIER, ...R] : [...VORNE, ...DREI, ...R, ...MEHR], roh, z);
 /** Dieselben Regeln für einen Satz, den ein Geste schon nähme : nur die, die ein falsch gelesenes Wort richtigstellen (klartextDrei1225.js, drittes Feld). */
 export const klartextVor = (roh, z) => lauf(DREI_VOR, roh, z);
 const DREI_VOR = DREI.filter((r) => r[2]);
