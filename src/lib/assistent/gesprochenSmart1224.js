@@ -11,7 +11,7 @@ export const FACH_WORTE = Object.freeze({
   SiPla: "der Sicherungsplan. Er legt fest, wie die Arbeitsstelle gesichert wird. Im Wochenplan steht er am Tag der Baustelle.",
   Sperrpause: "die Zeit, in der das Gleis für die Arbeit gesperrt ist.",
 });
-const imGlossar = (wort) => { const w = klein(wort); return !!w && [...Object.keys(GLOSSAR_MA), ...Object.keys(FACH_WORTE)].some((k) => klein(k) === w || klein(k).split(" ").includes(w)); };
+const imGlossar = (wort) => { const w = klein(wort); return !!w && (/^(?:h?büp|h?buep|sas|hib|sakra|sipo)$/u.test(w) || [...Object.keys(GLOSSAR_MA), ...Object.keys(FACH_WORTE)].some((k) => klein(k) === w || klein(k).split(" ").includes(w))); };
 /** Der gefangene Name ist eine Baustelle des Plans : sonst antwortet, wer bisher geantwortet hat. */
 const istOrt = (wort, { orte = [] } = {}) => { const w = klein(wort); return !!w && orte.some((o) => { const n = klein(o); return n === w || n.startsWith(`${w} `) || n.split(/\s+/).includes(w); }); };   // « Musterstadt » meint « Musterstadt Gbf », wie überall bei Wily
 const OHNE_MACHBAR = ["teamleiter", "einsatzleiter", "statistiker", "kraftstoff", "fuhrpark", "verwaltung", "lohn", "material", "lnb", "unterkunft", "fahrgemeinschaft", "qm"];

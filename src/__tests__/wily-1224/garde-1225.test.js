@@ -24,3 +24,6 @@ it("« 01.11. bis 30.11.2026 » : le début a l'année de la fin", () => {
   expect(t("Stunden vom 01.11. bis 30.11.2026")).toEqual(["2026-11-01", "2026-11-30"]);
   expect(t("Urlaub vom 28.12. bis 03.01.2027")).toEqual(["2026-12-28", "2027-01-03"]);
 });
+it.each(["pause wird abgezogen auch wenn ich keine mache oder wie", "mein urlaub januar ist ja oder nein", "morgen ich arbeit oder frei"])("gefragt, keine Karte : %s", async (q) => {
+  const { tafelSatz } = await import("../../modules/assistent/voll1224/auftragTafel1225.js"); expect(tafelSatz(q, { ...o, kontext: { drole: null, person: { name: "Enno Sandmark" } } })).toBeNull();
+});

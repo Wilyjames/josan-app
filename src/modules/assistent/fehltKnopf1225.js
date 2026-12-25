@@ -83,9 +83,9 @@ export async function fehltKnoepfe(befehl, satz, { lies, welt = null, jetzt = ne
   return (sicher.length ? sicher : halb.filter((x, i, a) => a.findIndex((y) => y.text === x.text) === i)).slice(0, MAX);
 }
 /** Mitten im Satz gefragt (« azk linus stand jetz », « morgen ich arbeit oder frei », « resturlaub cleo ») : das ist die nächste Frage, kein Wert für die offene Karte. */
-const NEUE_FRAGE = /(?:^|\s)(?:oder (?:nicht|nein|frei|wie|was|doch|noch)|stand(?: jetzt?)?$|wieviel\p{L}*|wie viele?|welche[rsnm]?|resturlaub|zeitkonto|stundenkonto|adresse|telefonnummer)(?![\p{L}])|(?:^|\s)(?:wer|wo|wann|warum)$/iu;
+export const NEUE_FRAGE = /(?:^|\s)(?:oder (?:nicht|nein|frei|wie|was|doch|noch)|stand(?: jetzt?)?$|wieviel\p{L}*|wie viele?|welche[rsnm]?|resturlaub|zeitkonto|stundenkonto|adresse|telefonnummer)(?![\p{L}])|(?:^|\s)(?:wer|wo|wann|warum)$/iu;
 /** Der Satz nennt jemand anderen als die Karte : er gehört nicht zu ihr (« weil Linus krank war » bleibt ein Grund). */
-function anderePerson(befehl, wert, art, welt) {
+export function anderePerson(befehl, wert, art, welt) {
   if (art === "person" || art === "mitWem" || /^(?:weil|wegen|für|statt|mit)(?![\p{L}])/iu.test(wert)) return false; const da = klein(zeilenVon(befehl).filter(([k]) => /^(?:Person|Mitarbeiter|Für)/u.test(txt(k))).map(([, w]) => txt(w)).join(" ")); if (!da) return false;
   const worte = klein(wert).split(/[^\p{L}-]+/u); return ((woerterDerWelt(welt) || {}).personen || []).map((x) => klein(x && x.name !== undefined ? x.name : x).split(/\s+/u)).some((n) => n[0] && n[0].length > 2 && worte.includes(n[0]) && !da.includes(n[0]));
 }

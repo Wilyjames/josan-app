@@ -316,7 +316,7 @@ function ausDerTafel(r, q, o, folge) {
 }
 function unterwegsLesen(roh, o = {}, folge = false) {
   if (!kontoHandelnAn() || !o.kontext) return null; const q = txt(roh), z = { jetzt: new Date(), ...o }; if (!q || q.length > 400 || q.startsWith("⇢") || SACHE_FRAGE.test(q)) return null;
-  if (z.kontext.drole && !folge && !z.schonKlar && !z.schonKurz) { const g = grundNach(q, { faden: z.faden || [], ordre: z.ordre }); if (g) return { satz: g, zeigt: q, klar: true }; }   // S2 25.12 : « kommt doch zur Arbeit » nach « Zum Stornieren fehlt der Grund »
+  if (z.kontext.drole && !folge && !z.schonKlar && !z.schonKurz) { const g = grundNach(q, { faden: z.faden || [], ordre: z.ordre, welt: z.welt || null, frage: istFreieFrage }); if (g) return { satz: g, zeigt: q, klar: true }; }   // S2 25.12 : « kommt doch zur Arbeit » nach « Zum Stornieren fehlt der Grund »
   if (z.kontext.drole && z.kontext.drole !== "mitarbeiter" && !folge && klarSchon(q.replace(/[.!]+$/u, ""), z.kontext.drole)) return null;   // S2 25.12 : diese Sätze liest ihre Karte schon genau so
   if (z.kontext.drole && !folge) { const h = hochdeutsch(q, [...maVon(z.welt).map((m) => m && m.name), ...orteIm(z.welt)]); if (h !== q) { const r = unterwegs(h, o); return !r ? { satz: h, zeigt: q } : r.satz ? { ...r, zeigt: q } : r; } }   // A6 25.12 : « bruno wieda jesund ab montach » im Hochdeutschen lesen (berlinisch1225.js)
   if (z.kontext.drole && !folge && !txt((((z.faden || []).at(-1) || {}).f || {}).weiter)) { const n = nurAmSchirm(q, z); if (n) return { klar: true, f: F(n.kopf, { ...n, gesten: nurSichtbar(n.gesten || [], z.kontext) }) }; }

@@ -69,7 +69,7 @@ const ZEILEN = [
   ["wi-f1", ["marge|deckungsbeitrag|rohertrag", "brauch\\w*|will|mocht\\w*|gib|zeig|sag|nenn|wie hoch|was ist"], "mindest\\w*|setz|ander|projekt\\w*", { frage: true }],
   ["pro-f20", ["marge|deckungsbeitrag|gewinn", "projekt", "brauch\\w*|will|mocht\\w*|gib|zeig|sag|nenn"], "mindest\\w*|setz|ander", { frage: true }],
   ["pro-f3", ["stunden", "projekt|p \\d+", MONATSWORT], `${PERSON}|geplant|uberstunden`, { vor: true, nur: ["lnb", "chefin", "master", "projektmanager", "statistiker", "teamleiter", "einsatzleiter"] }],
-  ["plan-f47", ["los", ORT], `nacht|wer|warum|${PERSON}`, { statt: [/\bwas\s+ist\s+los\b/iu, "Wie steht es"], nur: ["chefin", "master", "teamleiter", "einsatzleiter", "projektmanager"], vor: true }],
+  ["plan-f47", ["los", ORT], `nacht|wer|warum|uhr|wann|${PERSON}`, { statt: [/\bwas\s+ist\s+los\b/iu, "Wie steht es"], nur: ["chefin", "master", "teamleiter", "einsatzleiter", "projektmanager"], vor: true }],
   ["koo-f7", ["lns?|l n|leistungsnachweise?s?", "geandert|verandert|anders|bearbeitet", "wer|was"], "trag|plan", { satz: "⇢koo-f7 lnaenderung", nur: ["lnb"], vor: true }],
   // Plan
   ["plan-f22", ["alle|jeder|vollzahlig", "erschienen|aufgetaucht|angetreten|eingetroffen"], "nachricht|bestellung"],
