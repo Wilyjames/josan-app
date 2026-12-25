@@ -45,8 +45,8 @@ it("Unterkunft : am Haus ohne Vertrag ab dem genannten Tag, sonst im laufenden V
   const z3 = await zeileSpeichern({ art: "neu:unterkunft", id: "n0" }, { name: "Haus Drei", datum: "2026-12-01", betrag: "450" }, WER); expect(roh("unterkunft", "unterkuenfte")).toHaveLength(3); await expect(zeileSpeichern({ art: "neu:unterkunft" }, { name: "haus drei", datum: "2026-12-01", betrag: "1" }, WER)).rejects.toThrow("gibt es schon"); await z3(); expect(roh("unterkunft", "unterkuenfte")).toHaveLength(2);
 });
 it("Unterkunft : die eingetragene Miete kommt in der Statistik an", async () => { LAGER.set("state:unterkunft", { unterkuenfte: [] }); LAGER.set("state:unterkunft_vertraege", { vertraege: [] }); expect(await summe("unterkunft")).toBe(0); const z = await zeileSpeichern({ art: "neu:unterkunft" }, { name: "Haus Drei", datum: "2026-12-01", betrag: "450" }, WER); expect(await summe("unterkunft")).toBeGreaterThan(0); await z(); expect(await summe("unterkunft")).toBe(0); });
-it("Schulung und PSA : ergänzen und neu, bis in die Statistik ; eine gelieferte Bestellung bekommt kein totes Feld", async () => {
-  const M = await lesen(); expect(M.psa.eintraege.map(hatFeld)).toEqual([true, false]);
+it("Schulung und PSA : ergänzen und neu, bis in die Statistik ; eine gelieferte Bestellung ohne Betrag nimmt ihn an", async () => {
+  const M = await lesen(); expect(M.psa.eintraege.map(hatFeld)).toEqual([true, true]);
   const z = [await zeileSpeichern(M.schulungen.eintraege[0], { betrag: "80" }, WER), await zeileSpeichern(M.psa.eintraege[0], { betrag: "25" }, WER), await zeileSpeichern({ art: "neu:schulungen" }, { name: "Stapler", datum: "2026-12-05", betrag: "200" }, WER), await zeileSpeichern({ art: "neu:psa" }, { name: "Schuhe", menge: "3", datum: "2026-12-05", betrag: "150" }, WER)];
   expect(roh("verwaltung", "schulungen").map((x) => x.kosten)).toEqual([80, 200]); expect(roh("verwaltung", "psaBestellungen").map((x) => x.betrag)).toEqual([25, 0, 150]); expect(await summe("ausbildung")).toBe(280);
   for (const f of z) await f(); expect(roh("verwaltung", "schulungen").map((x) => x.kosten)).toEqual([0]); expect(roh("verwaltung", "psaBestellungen").map((x) => x.betrag)).toEqual([0, 0]);
@@ -60,4 +60,17 @@ it("Schirm : jedes Wort öffnet die Liste, ein Feld je Artikel ; ohne den Bereic
 it("aus der Lage : das Ziel gilt einmal und öffnet die richtige Liste ; ein fremdes Ziel öffnet nichts", async () => {
   kostenListeZeigen("fuhrpark"); expect([kostenListeNehmen(), kostenListeNehmen()]).toEqual(["fuhrpark", null]); const module = await kostenFehlenLesen({ drole: "chefin", jetzt: JETZT }), html = (ziel, drole = "chefin") => renderToStaticMarkup(<KostenSaisieAnsicht module={module} fehlt={{ liste: [] }} goto={() => {}} drole={drole} ziel={ziel} />);
   expect(html("fuhrpark")).toContain("Neue Fahrzeugrechnung"); expect(html("material").match(/data-art="preis"/g)).toHaveLength(2); expect(html("lohn")).not.toContain("kosten-eintragen\""); expect(html("material", "statistiker")).not.toContain("<input");
+});
+it("PSA schon geliefert, ohne Betrag : er steht danach in der Bestellung und in ihrer Kostenposition, zählt am Tag der Bestellung, und geht zurück", async () => {
+  const e = (await lesen()).psa.eintraege[1]; expect(e).toMatchObject({ id: "p2", geliefert: true }); expect(await summe("psa_kleidung")).toBe(0);
+  const zurueck = await zeileSpeichern(e, { betrag: "31,40" }, WER); expect(await summe("psa_kleidung")).toBe(31.4); const [k] = roh("verwaltung", "kostenPositionen"), b = roh("verwaltung", "psaBestellungen")[1];
+  expect(k).toMatchObject({ betrag: 31.4, datum: "2026-12-04", quelle: "psa_bestellung", quelleId: "p2" }); expect(b).toMatchObject({ betrag: 31.4, status: "geliefert", kostenId: k.id }); expect((await lesen()).psa.eintraege.map((x) => x.id)).toEqual(["p1"]);
+  await zurueck(); expect(await summe("psa_kleidung")).toBe(0); expect(roh("verwaltung", "psaBestellungen")[1]).toMatchObject({ betrag: 0, status: "geliefert" });
+  await zeileSpeichern(e, { betrag: "12" }, WER); expect(roh("verwaltung", "kostenPositionen")).toHaveLength(1); expect(await summe("psa_kleidung")).toBe(12);   // dieselbe Position, nicht zwei
+});
+it("die Statistik zeigt den Betrag sofort : zuerst neu geladen, liest sie trotzdem nicht das alte Fuhrpark und nicht die alte Verwaltung", async () => {
+  queryClient.clear(); const laden = () => queryClient.fetchQuery({ queryKey: ["statistik", "uebersicht"], queryFn: statistikDatenLaden }), betrag = (d) => d.alleKosten.reduce((s, p) => s + (+p.betrag || 0), 0), vorher = betrag(await laden());
+  await zeileSpeichern({ art: "schulung", id: "s1" }, { betrag: "80" }, WER); await zeileSpeichern({ art: "fahrzeug", id: "f1" }, { wofuer: "reparatur", datum: "2026-12-10", betrag: "340" }, WER);
+  queryClient.invalidateQueries({ queryKey: ["statistik"] }); const neu = laden(); for (const k of ["verwaltung", "fuhrpark"]) queryClient.invalidateQueries({ queryKey: [k] });   // die Reihenfolge von useStatistik#refresh
+  expect(Math.round((betrag(await neu) - vorher) * 100) / 100).toBe(420);
 });

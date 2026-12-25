@@ -798,7 +798,7 @@
      "cible": "team_anforderung_stellen (tables team_anforderung, team_anforderung_empfaenger, team_anforderung_verlauf)"
     }
    ],
-   "ecran": "KommTeam › Anforderungen › Neue Anforderung (src/modules/dispoteam/komm/KommTeam.jsx:1147)",
+   "ecran": "KommTeam › Anforderungen › Neue Anforderung (src/modules/dispoteam/komm/KommTeam.jsx:1160)",
    "bouton": "Senden",
    "declencheur": "clic",
    "suivants": [
@@ -807,7 +807,7 @@
     "anforderungen.anforderungZurueckziehen"
    ],
    "profil": "einsatzleiter",
-   "droit": "supabase/migrations/20261108203000_team_anforderungen.sql:277 (team_dispo_konto : profiles.role = 'disposition', actif, pas un Testkonto — supabase/migrations/20261108203000_team_anforderungen.sql:98) ; écran monté par src/modules/dispoteam/komm/KommTeam.jsx:1147 (nurLesen passé, aucune garde darfSchreiben)",
+   "droit": "supabase/migrations/20261108203000_team_anforderungen.sql:277 (team_dispo_konto : profiles.role = 'disposition', actif, pas un Testkonto — supabase/migrations/20261108203000_team_anforderungen.sql:98) ; écran monté par src/modules/dispoteam/komm/KommTeam.jsx:1160 (nurLesen passé, aucune garde darfSchreiben)",
    "peutAussi": [
     "teamleiter",
     "chefin",
@@ -2433,7 +2433,7 @@
    "regler": {
     "wo": [
      "src/modules/autopilotPlanung/tauschAuto.js:63 (autopilotPlanungAn noetig 4, ET TAUSCH_AUTO_FREIGEGEBEN l.21)",
-     "src/modules/autopilotPlanung/schalter.js:39",
+     "src/modules/autopilotPlanung/schalter.js:45",
      "supabase/migrations/20261214130100_autopilot_planung_tausch.sql:22 (trace autopilot_planung_melden)"
     ],
     "granularite": "domaene"
@@ -3742,35 +3742,35 @@
    "schritt": 1,
    "stufe": 1,
    "fall": "nicht gelesen",
-   "brancher": "aucun domaine ne règle ce pas : brancher autopilotDarf('plan', n) côté MA (src/modules/autopilotPlanung/schalter.js:39)"
+   "brancher": "aucun domaine ne règle ce pas : brancher autopilotDarf('plan', n) côté MA (src/modules/autopilotPlanung/schalter.js:45)"
   },
   {
    "ablauf": "D4.antraege.tauschBeantragen",
    "schritt": 1,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "aucun domaine ne règle ce pas : brancher autopilotDarf('plan', n) côté MA (src/modules/autopilotPlanung/schalter.js:39)"
+   "brancher": "aucun domaine ne règle ce pas : brancher autopilotDarf('plan', n) côté MA (src/modules/autopilotPlanung/schalter.js:45)"
   },
   {
    "ablauf": "D4.antraege.tauschBeantragen",
    "schritt": 1,
    "stufe": 3,
    "fall": "nicht gelesen",
-   "brancher": "aucun domaine ne règle ce pas : brancher autopilotDarf('plan', n) côté MA (src/modules/autopilotPlanung/schalter.js:39)"
+   "brancher": "aucun domaine ne règle ce pas : brancher autopilotDarf('plan', n) côté MA (src/modules/autopilotPlanung/schalter.js:45)"
   },
   {
    "ablauf": "D4.antraege.tauschBeantragen",
    "schritt": 1,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "aucun domaine ne règle ce pas : brancher autopilotDarf('plan', n) côté MA (src/modules/autopilotPlanung/schalter.js:39)"
+   "brancher": "aucun domaine ne règle ce pas : brancher autopilotDarf('plan', n) côté MA (src/modules/autopilotPlanung/schalter.js:45)"
   },
   {
    "ablauf": "D4.antraege.tauschBeantragen",
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "aucun domaine ne règle ce pas : brancher autopilotDarf('plan', n) côté MA (src/modules/autopilotPlanung/schalter.js:39)"
+   "brancher": "aucun domaine ne règle ce pas : brancher autopilotDarf('plan', n) côté MA (src/modules/autopilotPlanung/schalter.js:45)"
   },
   {
    "ablauf": "D4.antraege.tauschBeantragen",

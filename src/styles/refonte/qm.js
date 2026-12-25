@@ -335,7 +335,7 @@ ${k(".dok-regeln>summary", D)}{font-size:14px;font-weight:650;color:var(--tinte)
 .shell .vlf .kpis{display:flex;flex-wrap:wrap;gap:1px;padding:0;border:1px solid var(--linie);border-radius:16px;background:var(--linie-weich);overflow:hidden;box-shadow:none}
 .shell .vlf .kpis>.kpi{flex:1 1 calc(25% - 1px);min-width:0;margin:0;border:0;border-radius:0;background:var(--flaeche);box-shadow:none}
 @media (max-width:620px){
- .shell .vlf .kpis>.kpi{flex-basis:calc(50% - 1px)}
+ .shell .vlf .kpis>.kpi{flex-basis:calc(50% - .5rem)}
  .shell .vlf .kpis>.kpi .kv{font-size:var(--fs-xl);overflow-wrap:normal;word-break:normal}
 }
 /* ---- fin ANKER-css-seite-verlauf ---- */

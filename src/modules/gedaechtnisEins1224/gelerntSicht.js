@@ -16,8 +16,9 @@ export const GL_CSS = ".gl .gl-kopf{display:flex;flex-wrap:wrap;align-items:cent
   + ".gl .gl-korr label{display:flex;flex-direction:column;gap:.25rem;font-size:var(--fs-xs);color:var(--tx-muted)}"
   + ".gl .gl-korr input{min-height:2.75rem;padding:0 .75rem;border:1px solid var(--linie);border-radius:.625rem;background:var(--flaeche);color:var(--tinte);font:inherit;font-size:var(--fs-md);max-width:28rem}"
   + ".gl .gl-knoepfe{display:flex;flex-wrap:wrap;gap:.5rem}.gl .gl-fehler{color:var(--st-gefahr);font-size:var(--fs-sm);font-weight:600;margin:0}.gl .gl-ok{color:var(--st-ok);font-size:var(--fs-sm);font-weight:600;margin:0}"
+  + ".gl .gl-frage{align-items:center;justify-content:flex-end}.gl .gl-frage>span{font-size:var(--fs-sm);font-weight:600}"
   + ".gl details>summary{font-size:var(--fs-sm);font-weight:600;min-height:2.75rem;display:flex;align-items:center}"
-  + "@container v2e (max-width:34rem){.gl .gl-zeile{grid-template-columns:minmax(0,1fr)}.gl .gl-zeile>.v2e-knopf{justify-self:start}.gl .gl-zeile>span:empty{display:none}}"
+  + "@container v2e (max-width:34rem){.gl .gl-zeile{grid-template-columns:minmax(0,1fr)}.gl .gl-zeile>.v2e-knopf{justify-self:start}.gl .gl-frage{justify-content:flex-start}.gl .gl-frage>span{flex-basis:100%}.gl .gl-zeile>span:empty{display:none}}"
   + ".gl .gl-leer{margin:0;font-size:var(--fs-sm);color:var(--tx-muted)}";
 
 /** Les groupes dans l'ordre de la liste : [{ quelle, titel, zahl, offen: [...], zu: [...] }] ; une source lue sans ligne reste, avec « noch nichts ». */

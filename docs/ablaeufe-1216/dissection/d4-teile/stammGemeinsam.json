@@ -2190,7 +2190,7 @@
    "regler": {
     "wo": [
      "src/lib/autopilot/autopilot.js:55 (autopilotStufe('verw') — existe, non lu ici)",
-     "src/lib/autopilot/autopilot.js:64 (autopilotDarf)",
+     "src/lib/autopilot/autopilot.js:66 (autopilotDarf)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, réglage par domaine)"
     ],
     "granularite": "domaene"
@@ -2368,7 +2368,7 @@
    "regler": {
     "wo": [
      "src/lib/autopilot/autopilot.js:55 (autopilotStufe('verw') — existe, non lu ici)",
-     "src/lib/autopilot/autopilot.js:64 (autopilotDarf)",
+     "src/lib/autopilot/autopilot.js:66 (autopilotDarf)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, réglage par domaine)"
     ],
     "granularite": "domaene"
@@ -2450,7 +2450,7 @@
    "regler": {
     "wo": [
      "src/lib/autopilot/autopilot.js:55 (autopilotStufe('verw') — existe, non lu ici)",
-     "src/lib/autopilot/autopilot.js:64 (autopilotDarf)",
+     "src/lib/autopilot/autopilot.js:66 (autopilotDarf)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, réglage par domaine)"
     ],
     "granularite": "domaene"
@@ -2561,7 +2561,7 @@
    "regler": {
     "wo": [
      "src/lib/autopilot/autopilot.js:55 (autopilotStufe('verw') — existe, non lu ici)",
-     "src/lib/autopilot/autopilot.js:64 (autopilotDarf)",
+     "src/lib/autopilot/autopilot.js:66 (autopilotDarf)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, réglage par domaine)"
     ],
     "granularite": "domaene"
@@ -2708,7 +2708,7 @@
    "regler": {
     "wo": [
      "src/lib/autopilot/autopilot.js:55 (autopilotStufe('verw') — existe, non lu ici)",
-     "src/lib/autopilot/autopilot.js:64 (autopilotDarf)",
+     "src/lib/autopilot/autopilot.js:66 (autopilotDarf)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, réglage par domaine)"
     ],
     "granularite": "domaene"
@@ -2796,7 +2796,7 @@
    "regler": {
     "wo": [
      "src/lib/autopilot/autopilot.js:55 (autopilotStufe('verw') — existe, non lu ici)",
-     "src/lib/autopilot/autopilot.js:64 (autopilotDarf)",
+     "src/lib/autopilot/autopilot.js:66 (autopilotDarf)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, réglage par domaine)"
     ],
     "granularite": "domaene"
@@ -2878,7 +2878,7 @@
    "regler": {
     "wo": [
      "src/lib/autopilot/autopilot.js:55 (autopilotStufe('plan') — existe, non lu ici)",
-     "src/lib/autopilot/autopilot.js:64 (autopilotDarf)",
+     "src/lib/autopilot/autopilot.js:66 (autopilotDarf)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, réglage par domaine)"
     ],
     "granularite": "domaene"
@@ -2963,7 +2963,7 @@
    "regler": {
     "wo": [
      "src/lib/autopilot/autopilot.js:55 (autopilotStufe('verw') — existe, non lu ici)",
-     "src/lib/autopilot/autopilot.js:64 (autopilotDarf)",
+     "src/lib/autopilot/autopilot.js:66 (autopilotDarf)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, réglage par domaine)"
     ],
     "granularite": "domaene"
@@ -3039,7 +3039,7 @@
    "regler": {
     "wo": [
      "src/lib/autopilot/autopilot.js:55 (autopilotStufe('plan') — existe, non lu ici)",
-     "src/lib/autopilot/autopilot.js:64 (autopilotDarf)",
+     "src/lib/autopilot/autopilot.js:66 (autopilotDarf)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, réglage par domaine)"
     ],
     "granularite": "domaene"
@@ -3115,7 +3115,7 @@
    "regler": {
     "wo": [
      "src/lib/autopilot/autopilot.js:55 (autopilotStufe('verw') — existe, non lu ici)",
-     "src/lib/autopilot/autopilot.js:64 (autopilotDarf)",
+     "src/lib/autopilot/autopilot.js:66 (autopilotDarf)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, réglage par domaine)"
     ],
     "granularite": "domaene"
@@ -3190,7 +3190,7 @@
    "regler": {
     "wo": [
      "src/lib/autopilot/autopilot.js:55 (autopilotStufe('plan') — existe, non lu ici)",
-     "src/lib/autopilot/autopilot.js:64 (autopilotDarf)",
+     "src/lib/autopilot/autopilot.js:66 (autopilotDarf)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, réglage par domaine)"
     ],
     "granularite": "domaene"
@@ -3303,7 +3303,7 @@
    "regler": {
     "wo": [
      "src/lib/autopilot/autopilot.js:55 (autopilotStufe('plan') — existe, non lu ici)",
-     "src/lib/autopilot/autopilot.js:64 (autopilotDarf)",
+     "src/lib/autopilot/autopilot.js:66 (autopilotDarf)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, réglage par domaine)"
     ],
     "granularite": "domaene"
@@ -3388,7 +3388,7 @@
    "regler": {
     "wo": [
      "src/lib/autopilot/autopilot.js:55 (autopilotStufe('plan') — existe, non lu ici)",
-     "src/lib/autopilot/autopilot.js:64 (autopilotDarf)",
+     "src/lib/autopilot/autopilot.js:66 (autopilotDarf)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, réglage par domaine)"
     ],
     "granularite": "domaene"

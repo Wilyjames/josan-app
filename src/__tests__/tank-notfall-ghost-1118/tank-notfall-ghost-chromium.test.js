@@ -58,6 +58,7 @@ describe("Tank MA · « Ohne Anfrage getankt? » : un bouton ghost dans le héro
       const p = B.page;
       await p.setViewportSize({ width: breite, height: 900 });
       await p.waitForTimeout(60);
+      await p.evaluate(() => document.getAnimations().forEach((a) => { try { a.finish(); } catch { /* endlos */ } }));   // 25.12 : la couleur arrivée, pas une image du fondu (machine chargée : 0,2002 au lieu de 0,07)
       const m = await p.evaluate(() => {
         const n = document.querySelector('[data-a="tkNotfall"]'), g = document.querySelector('[data-a="tkNew"]');
         const s = getComputedStyle(n), v = getComputedStyle(n, "::before");

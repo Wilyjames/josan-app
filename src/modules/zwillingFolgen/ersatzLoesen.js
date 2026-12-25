@@ -87,6 +87,12 @@ export async function absagenLesen(schichten, weeks, { bestaetigung = null, msgs
   }
   return aus;
 }
+/** Hat in diesen Schichten schon jemand anderes abgelehnt ? Der Plan trägt den Namen noch, darum hieß es « Davon bleibt nichts offen », obwohl dort eine zweite Stelle leer ist (gesehen an der Bank, 25.12.). → Satz oder "". */
+export async function auchAbgelehnt(ids, ohne, weeks, { jetzt = Date.now(), lesen = absagenLesen } = {}) {
+  const S = kommendeSchichten(weeks, jetzt).filter((s) => ids.includes(s.id)); if (!S.length) return ""; const weg = await lesen(S, weeks), nicht = L(ohne).map(txt).filter(Boolean);
+  const n = [...new Set(Object.values(weg || {}).flat().filter((p) => !nicht.some((x) => x === txt(p.maId) || x === `name:${p.name}` || gleicherName(x, p.name))).map((p) => p.name))]; if (!n.length) return "";
+  return `Auch ${n.length > 2 ? `${n[0]} und ${n.length - 1} weitere` : n.join(" und ")} ${n.length === 1 ? "hat" : "haben"} dort abgelehnt. ${n.length === 1 ? "Diese Stelle braucht" : "Diese Stellen brauchen"} einen eigenen Ersatz.`;
+}
 /** Qui est absent, d'après la règle avec laquelle l'app envoie le plan (genehmigt et pas repris) : un Antrag encore ouvert n'enlève personne, sinon le mauvais nom serait remplacé (vu au banc). */
 const abwesendLeser = async (stand) => { const { abwesenheitsLeser } = await import("../einsatzsteuerung/planSenden.js"), je = new Map(); return async (s, p) => { if (!je.has(s.weekTag)) je.set(s.weekTag, await abwesenheitsLeser({ antraege: L(stand.antraege), monday: stand.weeks.find((w) => txt(w.tag) === s.weekTag).monday })); return !!je.get(s.weekTag)({ name: p.name, maId: p.maId || null, weekTag: s.weekTag, block: s.block, tag: s.tag, pi: p.pi }); }; };
 

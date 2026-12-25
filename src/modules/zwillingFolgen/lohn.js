@@ -94,5 +94,13 @@ export function satzSicht(laeufe, { ab = "", nurZukunft = false } = {}) {
   const d = r2(p.reduce((s, x) => s + x.n - x.v, 0)); return sicht({ zahl: loehne(p.length), was: `ändern sich ${wann}, zusammen ${euro(Math.abs(d))} ${d < 0 ? "weniger" : "mehr"}`, loesung: { da: true, satz: "Schon freigegebene Löhne gibst du danach neu frei." }, teile: p.slice(0, 6).map((x, i) => ({ key: `l${i}`, label: x.name, text: `${euro(x.n)} statt ${euro(x.v)}` })).concat(p.length > 6 ? [{ key: "mehr", label: "", text: `und ${p.length - 6} weitere` }] : []) });
 }
 
+/** Ein geschlossener Monat wird wieder geöffnet. `abw` : abweichungZumSchnappschuss (heute gerechnet gegen das Bild vom Abschluss) ; `ausgezahlt` : "ja", "nein" oder null (nicht gesagt). */
+export function oeffnenSicht({ monat, abw = null, ausgezahlt = null }) {
+  const n = String(monat || ""), folge = /^\d{4}-\d{2}$/.test(n) ? mon(n.endsWith("-12") ? `${+n.slice(0, 4) + 1}-01` : `${n.slice(0, 5)}${String(+n.slice(5) + 1).padStart(2, "0")}`) : "", danach = ausgezahlt === "ja" ? `Der Lohn ist schon ausgezahlt: Was sich ändert, kommt mit dem Lohn für ${folge}.` : ausgezahlt === "nein" ? "Ausgezahlt wird, was der neue Abschluss festhält." : "";
+  const [alt, neu] = abw && abw.auszahlungDifferenz != null ? [abw.auszahlungDamals, abw.auszahlungJetzt] : abw && abw.damals != null && abw.jetzt != null ? [abw.damals, abw.jetzt] : [null, null]; if (alt == null) return danach ? ruhig(danach) : null;
+  const d = r2(neu - alt), art = abw.auszahlungDifferenz != null ? "Auszahlung" : "Brutto"; if (Math.abs(d) < 0.01) return ruhig(`Seit dem Abschluss hat sich nichts geändert: ${euro(alt)} ${art}. Öffne ihn nur, wenn du etwas korrigieren willst.${danach ? ` ${danach}` : ""}`);
+  return sicht({ zahl: euro(Math.abs(d)), was: `${d > 0 ? "mehr" : "weniger"} ${art} als beim Abschluss: heute gerechnet ${euro(neu)} statt ${euro(alt)}. Diesen Betrag hält der neue Abschluss fest${danach ? `. ${danach.replace(/\.$/u, "")}` : ""}`, loesung: { da: true, satz: "Beste Lösung: zuerst prüfen, woher der Unterschied kommt." } });
+}
+
 /** Aus dem Schirm selbst, sofort. */
-export const SOFORT = Object.freeze({ freigabe: freigabeSicht, ruecknahme: ruecknahmeSicht, datev: datevSicht, abschluss: abschlussSicht, klaerung: klaerungSicht, kuerzung: kuerzungSicht, azk: azkSicht, buero_weg: bueroWegSicht, buero_neu: bueroNeuSicht, buero_kondition: bueroKonditionSicht, buero_monat: bueroMonatSicht });
+export const SOFORT = Object.freeze({ freigabe: freigabeSicht, ruecknahme: ruecknahmeSicht, datev: datevSicht, abschluss: abschlussSicht, oeffnen: oeffnenSicht, klaerung: klaerungSicht, kuerzung: kuerzungSicht, azk: azkSicht, buero_weg: bueroWegSicht, buero_neu: bueroNeuSicht, buero_kondition: bueroKonditionSicht, buero_monat: bueroMonatSicht });

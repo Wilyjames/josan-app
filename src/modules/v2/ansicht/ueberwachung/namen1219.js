@@ -84,6 +84,8 @@ export const JOB_NAMEN = Object.freeze({
   "signale-faelle-zu-2": "Meldungen: Erledigtes zurücknehmen (Gespräche, Ziele, Notfälle)",          // signale_faelle_zu_2_1223
   "signale-v2-fuhrpark": "Fuhrpark: TÜV, Führerschein und ADAC gemeinsam prüfen",                    // signale_v2_cron_fusion
   "signale-v2-ln-woche": "Leistungsnachweise: fehlende Nachweise der Woche melden",                  // signale_v2_cron_fusion
+  "zwilling-ereignis-ende": "Zwilling: gemeldete Ereignisse schließen, wenn ihre Sache geregelt ist",          // zwilling_ereignis_ende_1225
+  "zwilling-server-rappel": "Zwilling: Dokumente anfordern und an überfällige Anforderungen erinnern",          // zwilling_server_rappel
   "stufe4-server-lauf": "Zwilling: Aufträge der Verwaltung ohne offenes Fenster ausführen",          // stufe4_lauf
   "tagesbericht-anhang-loeschen": "Tagesbericht: Dateien entfernter Anhänge löschen",                // edge function du même nom
   "v2-lesejournal-purge": "Leseprotokoll: alte Einträge löschen, wenn eine Frist eingestellt ist",   // v2_lesejournal_purgen

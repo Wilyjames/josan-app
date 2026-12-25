@@ -13,7 +13,8 @@ const dateien = alle(DIR);
 // C2-SOLVEUR-REPRISE : + modell/ressourcen.js (préférences, F1 c2-solveur ; n'importe que kern) et personal/suchenSchnell.js
 // (parcours rapide du moteur R-B, F13 c2-perf ; aucun import) — tous deux purs, la règle « verboten » ci-dessous les vérifie.
 const erlaubt = (d) => d.includes("/v2/kern/") || d.includes("/v2/ziel/") || d.endsWith("/v2/personal/motor.js")
-  || d.endsWith("/v2/personal/suchenSchnell.js") || d.endsWith("/v2/modell/ressourcen.js");
+  || d.endsWith("/v2/personal/suchenSchnell.js") || d.endsWith("/v2/modell/ressourcen.js")
+  || d.endsWith("/v2/personal/ruhe1225.js") || d.endsWith("/src/lib/pauseRegel.js");   // 25.12.2026 : le repos et la Pause de la maison (purs ; pauseRegel n'importe rien)
 
 describe("ziel · reinheit", () => {
   for (const f of dateien) it(f.slice(V2.length), () => {
