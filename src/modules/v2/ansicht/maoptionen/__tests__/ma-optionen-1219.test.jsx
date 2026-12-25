@@ -18,8 +18,6 @@ import { V2_MA_OPTIONEN, maOptionenAn } from "../schalter.js";
 import { maOptionen, maOptionenDazu, MaOptionenKarte, ANTRAG_TAB, MAO_CSS } from "../MaOptionen.jsx";
 import { V2_ECRAN_TERRAIN } from "../../terrain/schalter.js";
 import { v2TerrainHeld, V2TerrainMa } from "../../terrain/V2TerrainMa.jsx";
-import { vorParcours } from "../../../../../__tests__/c2-parcours-1222/_komplemente.js";    // css:v2_reiter_ohne_emoji_1222 (P6b, choix (a) COORD2 22.12)
-      // Z2 (23.12, AUS) : un commit d'avant n'a pas ses paires
 
 const WURZEL = path.resolve(__dirname, "../../../../../..");
 const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");
