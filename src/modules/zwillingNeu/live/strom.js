@@ -36,15 +36,30 @@ export function dazu(liste, neu) {
 }
 export const LEER = Object.freeze({ rolle: "", modul: "", konto: "" });
 export const passt = (z, f) => (!f.rolle || z.rolle === f.rolle) && (!f.modul || z.modul === f.modul) && (!f.konto || z.konto === f.konto);
-/** Was am Kopf zu sehen ist, und wie viel danach kam. */
-export function sicht(liste, f = LEER, kopf = null) {
-  const l = liste.filter((z) => passt(z, f)), da = kopf === null ? l : l.filter((z) => z.am <= kopf); return { zeilen: da, danach: l.length - da.length };
+/** Was am Kopf zu sehen ist, und wie viel danach kam. `ab` : davor gehört nichts mehr in das Bild (die letzten fünf Stunden). */
+export function sicht(liste, f = LEER, kopf = null, ab = -Infinity) {
+  const l = liste.filter((z) => z.am >= ab && passt(z, f)), da = kopf === null ? l : l.filter((z) => z.am <= kopf); return { zeilen: da, danach: l.length - da.length };
 }
 const NAH_MS = 5000;
 /** Zehn gleiche Mitteilungen in einem Zug sind eine Zeile : dieselbe Person, dieselbe Aktion, direkt hintereinander. Die anderen stehen darin (`weitere`), keine geht verloren. */
 export function buendeln(zeilen) {
   const aus = []; for (const z of zeilen) { const v = aus[aus.length - 1], l = v && (v.weitere[v.weitere.length - 1] || v); if (l && l.aktion === z.aktion && l.konto === z.konto && l.modul === z.modul && l.am - z.am <= NAH_MS) v.weitere.push(z); else aus.push({ ...z, weitere: [] }); }
   return aus;
+}
+// --- DIE LETZTEN FÜNF STUNDEN (Chef, 25.12.2026, 22:3x : « voir ce qui s'est passé les 5 dernières heures ») ---
+export const FUENF_MS = 5 * 3600000, MIN = 60000;
+/** « gerade eben », « vor 12 Min. », « vor 3 Std. » → [Wort, Zahl] ; der Satz entsteht am Bildschirm. */
+export function vorWann(am, jetzt) { const m = Math.floor(Math.max(0, jetzt - am) / MIN); return m < 1 ? ["gerade eben", null] : m < 60 ? ["vor {n} Min.", m] : ["vor {n} Std.", Math.floor(m / 60)]; }
+/** LES_MS : so lange steht eine neue Zeile, bevor es weitergeht ; eine Leere dauert höchstens SPRUNG_MS, wie lang sie auch war ; ab LEERE_MS wird sie genannt. */
+export const LES_MS = 1800, SPRUNG_MS = 1200, LEERE_MS = 2 * MIN;
+/**
+ * ABSPIELEN OHNE LEERLAUF, ein Schritt. `s` = { k (Zeiger, ms), halt (Rest der Lesezeit), ziel, tempo, leer (die Leere, die gerade verging) } ; `zeiten` : wann etwas geschah, aufsteigend.
+ * Jeder Vorgang wird angehalten, keiner übersprungen, auch wenn ein Schritt lange dauerte. → der neue Zustand ; am Ende k = ende.
+ */
+export function spielSchritt(s, dt, zeiten, ende) {
+  if (s.halt > dt) return { ...s, halt: s.halt - dt };
+  const rest = dt - (s.halt || 0), ziel = zeiten.find((t) => t > s.k && t <= ende) ?? ende, neu = s.ziel !== ziel || !s.tempo, luecke = ziel - s.k, tempo = neu ? luecke / Math.min(SPRUNG_MS, Math.max(200, luecke / 60)) : s.tempo, leer = neu ? (luecke >= LEERE_MS ? luecke : 0) : s.leer, k = s.k + tempo * rest;
+  return k >= ziel ? { k: ziel, halt: ziel === ende ? 0 : LES_MS, ziel: null, tempo: 0, leer } : { k, halt: 0, ziel, tempo, leer };
 }
 /** Die Wahl der Filter : nur, was in den Zeilen vorkommt. → { rolle: [[wert, Wort]], modul, konto } */
 export function wahlen(liste) {

@@ -7,6 +7,7 @@
 //  ROUGE sur la base (T6 bc5ec4aa54) : « an » ne change rien, 4 appels, 7 s.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll, beforeEach, afterEach, vi } from "vitest";
+import { SAMMLER_SCHALTER, FENSTER_MS, FENSTER_SCHWACH_MS } from "../../data/leseSammler.js";
 
 const SCHALTER = "netz:lese_reprise_einmal_1123";
 let SB; let BF;
@@ -40,7 +41,9 @@ afterAll(() => { BF._readFromFuerBank(null); vi.unstubAllGlobals(); vi.unstubAll
 beforeEach(() => { vi.useFakeTimers(); aufrufe.length = 0; t0 = Date.now(); });
 afterEach(() => { vi.useRealTimers(); });
 
-const karte = (wert) => BF._readFromFuerBank(wert === undefined ? { verwaltung: "kv" } : { verwaltung: "kv", [SCHALTER]: wert });
+// 25.12 : le lecteur groupé (netz:lese_sammler_1225, AN) attend sa fenêtre avant chaque départ ; la reprise se mesure sans lui, puis avec lui (dernier bloc)
+const OHNE_SAMMLER = { verwaltung: "kv", [SAMMLER_SCHALTER]: "aus" };
+const karte = (wert, basis = OHNE_SAMMLER) => BF._readFromFuerBank(wert === undefined ? basis : { ...basis, [SCHALTER]: wert });
 const lesen = () => SB.supabase.from("app_state").select("value,version,updated_at").eq("key", "state:verwaltung")
   .setHeader("Authorization", "Bearer " + jwt).maybeSingle();
 async function messen(bisMs, lauf = lesen) {
@@ -128,4 +131,16 @@ describe("n°202 · ce qui n'est PAS rejoué ne change pas (AUS comme AN)", () =
       expect(m.ms).toEqual([0]); expect(m.ergebnis.status).toBe(503);
     }, 30000);
   }
+});
+
+describe("avec le lecteur groupé (AN en production) : autant d'appels, chacun après sa fenêtre", () => {
+  const MIT = { verwaltung: "kv" };   // la clé absente vaut AN
+  it("503 qui dure : 4 appels sous AUS, 2 sous AN, la même erreur ; chaque départ attend au plus sa fenêtre", async () => {
+    antwort = gefallen(503);
+    for (const [wert, pausen] of [["aus", [0, 1000, 2000, 4000]], ["an", [0, 1000]]]) {
+      karte(wert, MIT); const m = await messen(12000);
+      expect(m.ms, wert).toHaveLength(pausen.length); expect(m.ergebnis.status).toBe(503);
+      m.ms.forEach((x, i) => { const warte = x - (i ? m.ms[i - 1] : 0) - pausen[i]; expect(warte, `${wert}, appel ${i + 1}`).toBeGreaterThanOrEqual(FENSTER_MS); expect(warte, `${wert}, appel ${i + 1}`).toBeLessThanOrEqual(FENSTER_SCHWACH_MS); });
+    }
+  }, 30000);
 });
