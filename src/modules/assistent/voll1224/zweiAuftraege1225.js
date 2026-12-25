@@ -13,7 +13,7 @@ const BRIEF = /^(?:bitte\s+)?(?:sag|schreib|schick|teil|informier|frag|richte)\p
 /** Wem etwas gesagt werden soll, wenn der Text fehlt : « sag dene Leit Bescheid », « sag dit dem fahrer ooch », « sag auch meine Leute ». */
 const NUR_WEM = /^(?:bitte\s+)?(?:sag|gib|schreib|informier|teil)\p{L}*\s+(?:(?:das|dit|det|es|des|auch|ooch|bitte|mal)\s+)*(.+?)(?:\s+(?:auch|ooch|bescheid|mit|das|dit|bitte))*$/iu;
 /** « …, trag das ein », « korrigier bitte », « druck se aus », « zeig ma schnell » : gehört zum Satz davor, keine zweite Bitte. */
-const RUECK = /^(?:bitte\s+)?(?:\p{L}+)(?:\s+(?:sie|mir|mal|ma|mer|uns|doch|das|dit|dat|des|dis|es|se|die|ihn|den|schnell|bitte|auf|ein|ei|so|an|vor|aus|fertig|richtig|gleich|rein|nein|raus|ab|zu|sofort|jetzt|danke|nach|um|entsprechend|noch|dann))*$/iu, HAENGT = /^(?:bitte\s+)?(?:\p{L}+)\s+(?:ihn|sie|es|den|die|das)\s+(?:an\s+)?(?:de[mnr]\s+)?\p{L}+[^,]*$/iu;
+const RUECK = /^(?:bitte\s+)?(?:\p{L}+)(?:\s+(?:sie|mir|mal|ma|mer|uns|doch|das|dit|dat|des|dis|es|se|die|ihn|den|schnell|bitte|auf|ein|ei|so|an|vor|aus|fertig|richtig|gleich|rein|nein|nei|nai|eini|nauf|naus|raus|ab|zu|sofort|jetzt|danke|nach|um|entsprechend|noch|dann))*$/iu, HAENGT = /^(?:bitte\s+)?(?:\p{L}+)\s+(?:ihn|sie|es|den|die|das)\s+(?:an\s+)?(?:de[mnr]\s+)?\p{L}+[^,]*$/iu;
 const DING_LINKS = /\b(?:mangel|vertrag|beleg|aufgabe|liste|rechnung|bericht|fotos?|dokument|nachweis|maßnahme|plan|datei|angebot|schein|ln)\b/iu, NIE = /(?:^|\s)(?:nicht|nich|ned|net|nie|kein\p{L}*)(?!\p{L})/iu;
 const NUR_FRAG = /^(?:bitte\s+)?frag/iu;
 const LEUTE = /\b(?:denen|dene|anderen|andern|leuten?|leit|team|kolonne|mannschaft|allen|ihnen|jungs|kollegen)\b/iu;
