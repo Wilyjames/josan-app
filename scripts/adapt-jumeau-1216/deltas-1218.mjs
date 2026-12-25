@@ -38,6 +38,15 @@ export const DELTAS_1218 = Object.freeze([
     dazu: Object.freeze([Object.freeze({ ablaufGanz: false,
       zeile: Object.freeze({ ablauf_id: "projekte_ablauf_projekt_aufsetzen", ablauf_name: "Projekt aufsetzen: anlegen, Baustellen zuordnen, Soll, Preise, Machbarkeit", nr: 7, titel: "Art des Auftrags und Vertragspriorität setzen", profil: "projektmanager", auch: Object.freeze(["master", "chefin"]), frist_werktage: null }) })]),
   }),
+  // LOTS-RESTES 25.12.2026 : « Einsatz-Freigabe-Entscheidung zurücknehmen » (verwaltung/repository.js, D4) a un écran de l'app maintenant (Wily) : un Ablauf et un pas de plus
+  Object.freeze({
+    migration: "20261224017400_jumeau_katalog_einsatz_freigabe",
+    renvois: Object.freeze([]),
+    weg: Object.freeze([]),
+    zeilen: Object.freeze([]),
+    dazu: Object.freeze([Object.freeze({ ablaufGanz: true,
+      zeile: Object.freeze({ ablauf_id: "d4_verwaltung_einsatz_freigabe", ablauf_name: "Einsatz-Freigabe für Urlaub entscheiden", nr: 1, titel: "Einsatz-Freigabe-Entscheidung zurücknehmen", profil: "einsatzleiter", auch: Object.freeze(["chefin", "master"]), frist_werktage: null }) })]),
+  }),
   // S5 + SRV2 24.12.2026 : l'assistant s'appelle Wily. Des noms seulement [champ, posé hier, dans le code] ; aucun pas de plus, aucun de moins.
   Object.freeze({
     migration: "20261224007200_wily_name_1224",
