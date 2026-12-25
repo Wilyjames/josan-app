@@ -166,7 +166,7 @@ export const rohVon = (t) => ROH.get(t) || t;
 export function eigeneFrage(text, woerter = null, drole = null) {
   const t = String(text == null ? "" : text).trim(); if (!drole || t.length < 6 || t.length > 260 || t.startsWith("⇢")) return null;
   const l = EIGENE.filter((x) => !x.nur || x.nur.includes(drole)), f = l.length ? zeichen(t, woerter) : "", z = l.find((x) => passt(x, f)); if (!z) return null;
-  const e = `⇢${z.id} ${z.vorn ? `${z.vorn} ` : ""}${(z.statt ? t.replace(z.statt[0], z.statt[1]) : t).replace(/[?!.\s]*$/u, "").replace(/\s+/g, " ")}${z.rest ? ` ${z.rest}` : ""}`; if (ROH.size > 60) ROH.clear(); ROH.set(e, t); return e;
+  const kern = z.statt ? t.replace(z.statt[0], z.statt[1]) : t, e = `⇢${z.id} ${z.vorn ? `${z.vorn} ` : ""}${kern.replace(/[?!.\s]*$/u, "").replace(/\s+/g, " ")}${z.rest ? ` ${z.rest}` : ""}`; if (ROH.size > 60) ROH.clear(); ROH.set(e, kern); return e;
 }
 /** Diese Sätze klingen für den Leser der Aufträge wie einer (« bestellung … gekommen oder nicht » bestellte nach) : sie fragen nur. Ohne die Namen gelesen : jedes Wort darf der Name sein. */
 export const istFreieFrage = (text) => { const f = `${zeichen(geglaettet(text), null)}${PERSON} `; return [...ZEILEN, ...EIGENE].some((z) => z.frage && z.muss.every((r) => r.test(f)) && !(z.nie && z.nie.test(f.replace(PERSON, "")))); };

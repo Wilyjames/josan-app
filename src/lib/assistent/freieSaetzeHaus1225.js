@@ -23,7 +23,7 @@ export const HAUS_ZEILEN = [
   ["fg-f2", ["nachtschicht|fruhschicht|spatschicht|schicht", "autos?|wagen|fahrt|fahrgelegenheit", "versorgt|alle|platz|haben"], `${P}|stell|mach`, { nur: FG, frage: true }],
   ["fg-f10", ["alle|jeder|leute|wer", "bescheid|bestatigt|gelesen", "abfahrt|abfahrten|fahrt|fahrten|losfahren"], "sag|schreib|schick|gib|sagen|schreiben|noch nicht bestatigt", { nur: FG, frage: true, rest: "#bestaetigt" }],
   ["fg-f3", ["wer", "truppe|fahrgemeinschaft|fahrgemeinschaften|fahrt|fahrten|autos", "umgeschmissen|umgestellt|geandert|verschoben|rausgenommen|geloscht"], "", { nur: FG, frage: true }],
-  ["fz-f4", [P, "fuhrerschein|lappen|fahrerlaubnis", "gultig\\w*|hat|noch"], "fehlt nachricht|schick|schreib|frag", { nur: FG, frage: true, statt: [/,?\s*(?:der|die)\s+soll\s.*$/iu, ""] }],
+  ["fz-f4", [P, "fuhrerschein|lappen|fahrerlaubnis", "gultig\\w*|hat|noch"], "fehlt nachricht|schick|schreib|frag", { nur: FG, frage: true, statt: [/^(.*?)\b(?:führerschein|lappen|fahrerlaubnis)\b.*$/iu, "$1Führerschein"] }],
   ["fz-f20", [AUTO, "tuv|hauptuntersuchung", "ab|gultig\\w*|wann|lauft|bald|bis"], "trag|neuen?|bestanden|durch|termin|bring|wann muss|zum", { nur: [...FG, "kraftstoff", "fuhrpark"], frage: true }],
   // ---- Unterkunft ----
   ["unt-f2", ["bett|betten|zimmer|jemand|einer", "doppelt|zweimal|zwei personen", "gegeben|vergeben|belegt|gebucht|verteilt"], "autos?|beleg\\w*|rechnung", { nur: UK, frage: true, vorn: "doppelt" }],
@@ -44,9 +44,10 @@ export const HAUS_ZEILEN = [
   ["fuel-f7", [BELEG, "altesten?|langsten|am langsten|zuerst"], P, { nur: NUR_KF, frage: true, rest: "#aeltester" }],
   ["fuel-f10", [P, BELEG, "da|eingegangen|angekommen|gekommen|abgegeben|eingereicht|drin", "ob|schon|hat|ist"], "fehlt|falsch|offen", { nur: NUR_KF, frage: true }],
   ["fz-f9", [AUTO, "wie weit|wie ?viele? kilometer|kilometer", "gefahren|tankung|getankt"], "nachtragen|trag|eintragen", { nur: ["kraftstoff", "fuhrpark"], frage: true }],
-  ["fuel-f5", ["kilometerstand|kilometer|km stand", "fehlt|fehlen|ohne|kein\\w*", `tankungen|${BELEG}|tankanfragen`], `${P}|bei welchen`, { nur: NUR_KF, frage: true, rest: "#ohnekm" }],
-  ["wi-f3", ["sprit|kraftstoff|tanken|tankkosten|diesel", "mehr|weniger|teurer|billiger|vergleich\\w*|verglichen", "jahr|monat|letztes|voriges|letzten"], `${P}|${AUTO}|${ORT}|wer`, { nur: KF, frage: true }],
-  ["wi-f3", [`monat|${MONAT}`, "teurer|billiger|hoher|weniger", "als", "raus|kostet|kommt|war|ist"], `${P}|${AUTO}|${ORT}|wer`, { nur: NUR_KF, frage: true, vorn: "Sprit" }],
+  ["fuel-f5", ["kilometerstand|kilometer|km stand", "fehlt|fehlen|ohne|kein\\w*", `tankungen|${BELEG}|tankanfragen`], `${P}|bei welchen belegen`, { nur: NUR_KF, frage: true, rest: "#ohnekm" }],
+  ["fuel-f20", ["sprit|kraftstoff|tanken|tankkosten|diesel", "mehr|weniger|teurer|billiger|vergleich\\w*|verglichen", MONAT], `${P}|${AUTO}|${ORT}|wer|jahr`, { nur: NUR_KF, frage: true, rest: "vergleich" }],
+  ["fuel-f20", [`monat|${MONAT}`, "teurer|billiger|hoher|weniger", "als", "raus|kostet|kommt|war|ist"], `${P}|${AUTO}|${ORT}|wer|jahr`, { nur: NUR_KF, frage: true, vorn: "Sprit", rest: "vergleich" }],
+  ["wi-f3", ["sprit|kraftstoff|tanken|tankkosten|diesel", "mehr|weniger|teurer|billiger|vergleich\\w*|verglichen", "jahr|monat|letztes|voriges|letzten"], `${P}|${AUTO}|${ORT}|wer`, { nur: ["chefin", "master"], frage: true }],
   // ---- Lohn ----
   ["lohn-f8", [P, "azk|zeitkonto|stundenkonto|arbeitszeitkonto", "stand|saldo|wie viel|wieviel"], "korrigier\\w*|buch\\w*|andern?|minus", { nur: NUR_LO, frage: true, vorn: "konto" }],
   ["plan-f40", [P, "fehlen|fehlt|zu wenig", "std|stunden", "\\w*abrechnung"], "bitte|trag\\w*|nachtragen|korrigier\\w*", { nur: NUR_LO, frage: true }],
