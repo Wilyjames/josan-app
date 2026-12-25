@@ -44,17 +44,25 @@ export const sonntagVon = (jetzt = Date.now()) => { const h = berlinTag(new Date
 /** Une ligne de la liste commune compte-t-elle pour cette semaine ? Pressée, ou son jour tombe avant dimanche soir ; rien de daté et rien de pressé : non. Ce qu'un autre décide : non. */
 const dieseWoche = (e, bis) => e && e.meins !== false && !e.entscheidet && (tonVon(e) === "rot" || (/^\d{4}-\d\d-\d\d$/.test(s(e.tag)) && s(e.tag) <= bis));
 /**
+ * Deux lignes de la même sorte ne font qu'UNE étape quand un seul bouton les règle toutes (« Beide erinnern ») ; un bouton qui nomme quelqu'un pour une ligne (« Hanno einsetzen ») garde sa ligne.
  * @param liste    la liste commune (daten/liste.js) ; null : pas là
- * @param loesen   (eintraege) => { ursache, dinge, eigen } | null   (kern/loesen1225.js#loesenVon)
- * @returns null (pas lue) | { ganz, sachen, schritte: [{ id, titel, ort, eintrag, eintraege, dossier, loesen }] } ; `ganz` : tout est lu, le nombre est vrai
+ * @param loesen   (eintraege) => { ursache, dinge, eigen, erste } | null   (kern/loesen1225.js#loesenVon)
+ * @param entscheidungen  la carte « Entscheidungen » de Smart (daten/smartKarten.js) ou null : celles qui sont à cette personne font une étape
+ * @returns null (pas lue) | { ganz, sachen, fehlt, laedt, schritte: [{ id, titel, ort, eintrag, eintraege, dossier, loesen, karte? }] } ; `ganz` : tout est lu, le nombre est vrai
  */
-export function wocheFertig(liste, { jetzt = Date.now(), loesen } = {}) {
-  if (!liste || !Array.isArray(liste.eintraege) || !liste.gelesen) return null; const bis = sonntagVon(jetzt), je = new Map();
-  for (const e of liste.eintraege.filter((x) => dieseWoche(x, bis))) { const l = loesen([e]), k = l && l.eigen ? `${l.ursache}|${e.regel}` : `eintrag:${e.id}`; if (!je.has(k)) je.set(k, []); je.get(k).push(e); }
+export function wocheFertig(liste, { jetzt = Date.now(), loesen, entscheidungen = null } = {}) {
+  if (!liste || !Array.isArray(liste.eintraege) || !liste.gelesen) return null; const bis = sonntagVon(jetzt), je = new Map(), art = new Map();
+  for (const e of liste.eintraege.filter((x) => dieseWoche(x, bis))) { const l = loesen([e]), k = `${l ? l.ursache : ""}|${e.regel}|${s(e.was)}`; if (!art.has(k)) art.set(k, []); art.get(k).push([e, l]); }
+  for (const [k, l] of art) { const q = l.length > 1 && l[0][1] ? loesen(l.map(([e]) => e)) : null, zusammen = l.length > 1 && (l.every(([, x]) => !x) || (q && l.every(([, x]) => x && x.erste === q.erste))); if (zusammen) je.set(k, l.map(([e]) => e)); else for (const [e] of l) je.set(`eintrag:${e.id}`, [e]); }
+  const rang = new Map(liste.eintraege.map((e, i) => [e, i]));
   const themen = new Map(L(liste.gruppen).map((g) => [g.regel, s(g.thema)]));
-  const schritte = [...je].map(([k, l]) => {
-    const e = l[0], q = k.startsWith("eintrag:") ? null : loesen(l), n = q ? q.dinge.length : 1, titel = l.length > 1 && themen.get(e.regel) ? `${themen.get(e.regel)}: ${n}` : s(e.was), ort = l.length > 1 ? "" : [e.wer, e.wo !== e.wer ? e.wo : "", e.wann].map(s).filter(Boolean).join(" · ");
+  const schritte = [...je].sort((a, b) => rang.get(a[1][0]) - rang.get(b[1][0])).map(([k, l]) => {
+    const e = l[0], q = loesen(l), n = l.length, wer = [...new Set(l.map((x) => s(x.wer || x.wo)).filter(Boolean))], titel = n > 1 ? `${themen.get(e.regel) || s(e.was)}: ${n}` : s(e.was);
+    const ort = n > 1 ? `${wer.slice(0, 3).join(", ")}${wer.length > 3 ? ` +${wer.length - 3}` : ""}` : [e.wer, e.wo !== e.wer ? e.wo : "", e.wann].map(s).filter(Boolean).join(" · ");
     return { id: k, titel, ort, eintrag: e, eintraege: l, loesen: q, dossier: q ? dossierOeffnen({ art: q.ursache, titel, ort, dinge: q.dinge, zurueck: { ...HIER, filter: { schritt: k }, scroll: 0 } }) : null };
   });
-  return { ganz: !L(liste.laedt).length && !L(liste.nichtGelesen).length && !liste.vorlaeufig, fehlt: L(liste.nichtGelesen).filter((x) => !L(liste.laedt).includes(x)), laedt: L(liste.laedt).length > 0, sachen: [...je.values()].flat().length, schritte };
+  const E = entscheidungen, eLaedt = !!E && E.stand === "laedt", eFehlt = !!E && E.stand === "ungelesen", pressiert = schritte.filter((x) => tonVon(x.eintrag) === "rot").length;
+  if (E && E.meine > 0) schritte.splice(pressiert, 0, { id: "entscheidungen", titel: E.meine === 1 ? "Eine Entscheidung wartet auf dich" : `${E.meine} Entscheidungen warten auf dich`, ort: "", eintrag: null, eintraege: [], loesen: null, dossier: null, karte: E.id });
+  const laedt = L(liste.laedt).length > 0 || eLaedt, fehlt = [...L(liste.nichtGelesen).filter((x) => !L(liste.laedt).includes(x)), ...(eFehlt ? ["Entscheidungen"] : [])];
+  return { ganz: !laedt && !fehlt.length && !liste.vorlaeufig, fehlt, laedt, sachen: [...je.values()].flat().length, schritte };
 }

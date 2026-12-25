@@ -107,6 +107,7 @@ function Smart(ctx) {
   const { tt, tueren } = ctx, profil = profilVon(ctx), [auf, setAuf] = useState(null), [dossier] = useState(() => mitgebracht()), [pasAuf, setPasAuf] = useState(() => !!dossier && dossier.zurueck.filter.auf === true), packenRef = useRef(null), { nacht, karten, teile, laedt } = useSmart(ctx, { offen: true, halt: pasAuf });
   const um = (id) => setAuf((x) => (x === id ? null : id)), geh = (z) => (tueren && tueren.gehZu ? tueren.gehZu(z) : false);
   const wurzel = useRef(null), da0 = !!nacht && nacht.art !== "laedt"; useEffect(() => (dossier && da0 ? zurHoehe(wurzel.current, dossier.zurueck.scroll) : undefined), [dossier, da0]);
+  const entscheid = useMemo(() => (teile.entscheidungen && teile.entscheidungen.stand === "laedt" ? { stand: "laedt" } : karten.find((k) => k.id === "entscheidungen") || null), [teile.entscheidungen, karten]);
   const mitDossier = dossierAn(), probeAuf = () => { if (!mitDossier) return stadtTuer(ctx); mitgeben(packenRef, "simulation"); return stadtTuer(ctx, { modus: "simulation" }); };
   const ansehen = (d) => { dossierMerken({ ...d, zurueck: { ...d.zurueck, scroll: hoeheVon() } }, werJetzt()); return stadtTuer(ctx, { haus: hausVon(d) }); };
   const tore = TORE.filter((t) => wahr(() => t.da(profil))), gelernt = !!profil && wahr(einGedaechtnisAn);   // à chaque dessin : un droit peut arriver après l'écran (daten/rechtStand.js)
@@ -120,7 +121,7 @@ function Smart(ctx) {
   return (
     <div ref={wurzel} data-anker="wily.smart" data-laedt={laedt ? "" : undefined} data-allein={karten.length === 1 && tore.length === 1 ? "" : undefined}>
       {nacht ? <Nacht ctx={ctx} karte={nacht} roh={teile.plan && teile.plan.wert ? teile.plan.wert.roh : null} auf={pasAuf} setAuf={setPasAuf} packenRef={packenRef} dossier={dossier} /> : null}
-      {mitDossier ? <WegZurNull ctx={ctx} start={dossier ? dossier.zurueck.filter.schritt || null : null} ansehen={stadtZeigen(profil) ? ansehen : null} /> : null}
+      {mitDossier ? <WegZurNull ctx={ctx} start={dossier ? dossier.zurueck.filter.schritt || null : null} ansehen={stadtZeigen(profil) ? ansehen : null} entscheidungen={entscheid} oeffne={(id) => setAuf(id)} /> : null}
       {karten.length || gelernt ? (
         <Abschnitt titel={tt(karten.length ? (nacht ? "Auch bereit" : "Bereit") : "Smart")} {...zuGelernt}>
           {karten.length ? <div className="wpl-blick" data-anker="wily.smart.bereit" data-karten={karten.length}>{karten.map(({ id, ...k }) => <BlickKarte key={id} {...k} bild={null} offen={auf === id} onOeffnen={k.stand === "gelesen" ? () => um(id) : null} />)}</div> : null}

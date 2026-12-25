@@ -8,7 +8,7 @@
 .wpl[data-wpl] .wpl-weg-schritt[data-stand="fertig"]>i{border-color:transparent;background:color-mix(in srgb,var(--st-ok) 14%,transparent);color:var(--st-ok)}
 .wpl[data-wpl] .wpl-weg-schritt>i>.linien-icon{display:block;width:.9375rem;height:.9375rem;stroke-width:2.4}
 .wpl[data-wpl] .wpl-weg-schritt>div{min-width:0}
-.wpl[data-wpl] .wpl-weg-schritt strong{display:block;min-width:0;color:var(--tinte);font-size:calc(var(--fs-lg)*1.0667);font-weight:600;line-height:1.75rem;letter-spacing:-.018em;overflow-wrap:anywhere}
+.wpl[data-wpl] .wpl-weg-schritt strong{display:block;min-width:0;color:var(--tinte);font-size:calc(var(--fs-lg)*1.0667);padding-top:.1875rem;font-weight:600;line-height:1.35;letter-spacing:-.018em;overflow-wrap:anywhere}
 .wpl[data-wpl] .wpl-weg-schritt[data-stand="zu"] strong{font-weight:550}
 .wpl[data-wpl] .wpl-weg-schritt[data-stand="fertig"] strong{color:var(--tx-body);font-weight:500}
 .wpl[data-wpl] .wpl-weg-schritt :is(div,span)>small:not(.loes small){display:block;color:var(--tx-body);font-size:var(--wpl-fs-text);font-weight:400;line-height:1.45}
