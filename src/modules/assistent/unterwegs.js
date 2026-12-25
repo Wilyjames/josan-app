@@ -24,6 +24,7 @@ import { orteImSatz } from "./handelnBueroHilfe.js"; import { satzAufDeutsch } f
 import { weekEinsaetze } from "../../lib/woche.js";
 import { berlinTag, dayDate, isoDay, isoWeek, anzeigeTag, berlinTagPlus } from "../../lib/dates.js";
 
+const FRAGEWORT = /^(?:wer|wen|wem|wessen|was|wann|wo|woher|wohin|wie|wieso|weshalb|warum|welche[mnrs]?|ist|sind|hat|haben|gibt|kann|darf|muss)(?=\s|$)/u;
 const W = (s) => ` ${klein(s).replace(/[^a-z0-9äöüß]+/g, " ").trim()} `;
 const gross = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
 const satzende = (s) => { const t = gross(txt(s).replace(/[.!,;:]+$/u, "")); return t ? (/\?$/u.test(t) ? t : `${t}.`) : ""; };   // une question garde son « ? » seul (avant : « ?. », et le micro ne se rouvrait pas ; T1, 24.12.)
@@ -230,7 +231,8 @@ function antwortDarauf(gesagt, faden, z = {}) { const { welt, ordre } = z;
   }
   if (/^Erinnere mich:/u.test(txt(f.weiter)) && q.split(/\s+/u).length > 5) return null;   // S2 25.12 : « Wann soll ich dich erinnern? » hört auf eine Zeit, nicht auf den nächsten ganzen Satz
   if (f.weiter && !FRAGT.test(q) && !SCHREIB.test(q) && !(!f.weiter.endsWith(": ") && (ordre && ordre(q) || lesen(q, z)))) return { satz: `${f.weiter}${f.weiter.endsWith(": ") ? satzende(q) : txt(q)}`, nochmal: true };
-  const worte = W(k).trim(), treffer = v.filter((c) => W(c.text).includes(` ${worte} `) || klein(c.text).split(/\s+/)[0] === worte.split(" ")[0]); return worte && worte.split(" ").length <= 4 && treffer.length === 1 ? { satz: treffer[0].frage } : null;
+  const worte = W(k).trim(), treffer = v.filter((c) => W(c.text).includes(` ${worte} `) || (!FRAGEWORT.test(worte) && klein(c.text).split(/\s+/)[0] === worte.split(" ")[0]));   // « Wer arbeitet morgen? » ist nicht der Vorschlag « Wer ist heute im Einsatz? », nur weil beide mit « Wer » anfangen
+  return worte && worte.split(" ").length <= 4 && treffer.length === 1 ? { satz: treffer[0].frage } : null;
 }
 
 /** S2 24.12 : la réécriture d'un ordre court (siebenOrdre) ne remplace pas un ordre que Josan lit déjà quand elle en perdrait quelque chose :

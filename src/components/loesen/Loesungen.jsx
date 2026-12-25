@@ -118,7 +118,7 @@ function Stelle({ wer, ursache, alle: roh, onErledigt, klein = false, kleid = "l
   };
   const los = (k, eingabe = "") => lauf(k.id, () => tueren.ausfuehren({ ursache, loesung: k.id, dinge, eingabe, wer: tueren.werJetzt() }), (r) => {
     if (r.neu && lebt.current) setLage((l) => ({ nr: l.nr + 1, geht: l.geht }));   // der Plan war inzwischen anders, neu gerechnet : die Knöpfe nennen jetzt die nächste Lösung
-    if (r.getan.length) { erledigtLegen(ort, r); beweisLegen(ort, r, (b) => { if (b.stand === "offen" && onErledigt) onErledigt({ getan: [], nicht: b.offen, text: b.satz, wiederOffen: true }); }); setAuf(null); } else setSatz({ text: r.text, nein: true, nicht: r.nicht.length > 1 || (r.nicht[0] && ![r.text, "Nicht geändert."].includes(r.nicht[0][1])) ? r.nicht : [] });
+    if (r.getan.length) { erledigtLegen(ort, r); beweisLegen(ort, r, (b) => { if (b.stand === "offen" && onErledigt) onErledigt({ getan: [], nicht: b.offen, text: b.satz, wiederOffen: true }); }); setAuf(null); setAlle(false); } else setSatz({ text: r.text, nein: true, nicht: r.nicht.length > 1 || (r.nicht[0] && ![r.text, "Nicht geändert."].includes(r.nicht[0][1])) ? r.nicht : [] });
   });
   const zurueck = () => lauf("zurueck", () => tueren.zuruecknehmen(fertig.zurueck, fertig.getan, tueren.werJetzt()), (r) => { if (r.getan.length) { beweisWeg(ort); erledigtLegen(ort, null); setSatz({ text: r.text, nein: false, nicht: r.nicht }); } else setSatz({ text: r.text, nein: true, nicht: [] }); });
   const druck = (k) => { setSatz(null); if ((k.eingabe && k.eingabe.length) || k.bestaetigen) setAuf((x) => (x && x.id === k.id ? null : k)); else { setAuf(null); los(k); } };
@@ -143,15 +143,16 @@ function Stelle({ wer, ursache, alle: roh, onErledigt, klein = false, kleid = "l
   // nur weitergeben kann dieses Profil : der Knopf der Seite bleibt der erste, die Aufgabe ist der andere Weg
   const nurAufgabe = knoepfe.length > 0 && loesungenFuer(ursache, dinge, wer, { geht: lage.geht }).every((x) => x.loesung.aufgabe && !x.loesung.haupt); if (!knoepfe.length || (klein && nurAufgabe && sonst)) return sonst;
   const vorn = nurAufgabe && !!neben && !klein;
-  const haupt = knoepfe.find((k) => k.haupt) || knoepfe[0], andere = klein ? [] : knoepfe.filter((k) => k !== haupt), sicht = alle ? andere : einzeln ? [] : andere.length <= ANDERE ? andere : andere.slice(0, ANDERE - 1), taste = (k, klasse) => (
+  const haupt = knoepfe.find((k) => k.haupt) || knoepfe[0], nochmal = einzeln && wieder && /^Noch offen/u.test(beweis.satz),   // schon gedrückt und trotzdem offen : derselbe Druck ist nicht der nächste Schritt. Er steht leise zuletzt hinter « Andere Lösung »
+    andere = klein ? [] : [...knoepfe.filter((k) => k !== haupt), ...(nochmal ? [haupt] : [])], sicht = alle ? andere : einzeln ? [] : andere.length <= ANDERE ? andere : andere.slice(0, ANDERE - 1), taste = (k, klasse) => (
     <button key={k.id} type="button" className={klasse} data-loesung={k.id} title={k === haupt && !klein ? undefined : k.wirkung} disabled={!!laeuft} aria-busy={laeuft === k.id || undefined} aria-expanded={(k.eingabe && k.eingabe.length) || k.bestaetigen ? !!auf && auf.id === k.id : undefined} onClick={(e) => { e.stopPropagation(); druck(k); }}>{klein && !ganz ? k.kurz || k.knopf : k.knopf}</button>);
   return (
     <div className="loes" data-anker="loesen" data-ursache={ursache} data-einzeln={einzeln ? "" : undefined} data-beweis={wieder ? "offen" : undefined}>
       {wieder ? <p className="loes-w nein" role="status"><b>{beweis.satz}</b></p> : null}
       {wieder ? <p className="loes-w" data-loesen="getan">{fertig.text}{fertig.zurueck ? <> <button type="button" className="loes-link" data-loesen="zurueck" disabled={!!laeuft} aria-busy={laeuft === "zurueck" || undefined} onClick={zurueck}>{tt("Rückgängig")}</button></> : null}</p> : null}
       {wo && !wieder ? <p className="loes-w loes-wo" role="status" data-loesen="wo">{wo}</p> : null}
-      {einzeln && !vorn && !auf ? <p className="loes-wirkung">{(wirkungen && wirkungen[haupt.id]) || haupt.wirkung}</p> : null}
-      {einzeln && auf ? null : <div className="loes-haupt">{vorn ? neben : null}{taste(haupt, klein ? kleid : vorn ? "loes-weg" : "loes-ja")}{sicht.map((k) => taste(k, "loes-weg"))}{sicht.length < andere.length ? <button type="button" className="loes-weg" data-loesen="mehr" aria-expanded="false" onClick={() => setAlle(true)}>{tt(einzeln ? "Andere Lösung" : "Mehr")}</button> : null}{vorn ? null : neben}</div>}
+      {einzeln && !vorn && !auf && !nochmal ? <p className="loes-wirkung">{(wirkungen && wirkungen[haupt.id]) || haupt.wirkung}</p> : null}
+      {einzeln && auf ? null : <div className="loes-haupt">{vorn ? neben : null}{nochmal ? null : taste(haupt, klein ? kleid : vorn ? "loes-weg" : "loes-ja")}{sicht.map((k) => taste(k, "loes-weg"))}{sicht.length < andere.length ? <button type="button" className="loes-weg" data-loesen="mehr" aria-expanded="false" onClick={() => setAlle(true)}>{tt(einzeln ? "Andere Lösung" : "Mehr")}</button> : null}{vorn ? null : neben}</div>}
       {auf ? <Eingabe key={auf.id} k={auf} ursache={ursache} dinge={dinge} tueren={tueren} laeuft={!!laeuft} los={los} zu={() => setAuf(null)} /> : klein || vorn || satz ? null : dossierAn() ? <DossierStand ursache={ursache} dinge={dinge} wer={wer} nach={gerechnet} neu={() => setRunde((n) => n + 1)} knopf={haupt.id} wirkung={haupt.wirkung} ohneWirkung={einzeln} /> : einzeln ? null : <p className="loes-w">{haupt.wirkung}</p>}
       {satz ? <p className={satz.nein ? "loes-w nein" : "loes-w"} role="status">{satz.text}</p> : null}
       {satz && satz.nicht.length ? <Offen nicht={satz.nicht} dinge={dinge} /> : null}
