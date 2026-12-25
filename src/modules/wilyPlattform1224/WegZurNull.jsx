@@ -20,16 +20,16 @@ import "./stil/weg.css";
 
 export const WEG_VORN = 3;
 /** Un problème réglé reste à l'écran avec son résultat, même quand la liste ne le porte plus ; « Rückgängig » le remet à sa place. « Noch nicht bestätigt » : fait ici, mais la liste relue le porte encore. */
-export default function WegZurNull({ ctx, start = null, entscheidungen = null, oeffne = null }) {
+export default function WegZurNull({ ctx, start = null, entscheidungen = null, oeffne = null, leer = null }) {
   const liste = useGemeinsameListe(ctx), minute = Math.floor(zeitVon(ctx).getTime() / 6e4), woche = useMemo(() => wocheFertig(liste, { jetzt: minute * 6e4, loesen: loesenVon, entscheidungen }), [liste, minute, entscheidungen]);
-  return woche ? <Weg ctx={ctx} woche={woche} start={start} oeffne={oeffne} /> : null;
+  return woche ? <Weg ctx={ctx} woche={woche} start={start} oeffne={oeffne} leer={leer} /> : leer;
 }
 /** `bank` : des portes comptées, pour les essais seulement. */
-export function Weg({ ctx, woche, start = null, oeffne = null, bank = {}, tuer }) {
+export function Weg({ ctx, woche, start = null, oeffne = null, bank = {}, tuer, leer = null }) {
   const { tt, tueren } = ctx, [fertig, setFertig] = useState([]), [auf, setAuf] = useState(start);
   // réglé ici : seulement CES choses-là ; une nouvelle du même genre arrive, elle est une étape de plus
   const nr = (x) => (x.loesen ? x.loesen.dinge.map((d) => `${x.id}|${d.id}`) : []), getan = new Set(fertig.flatMap(nr)), durch = (x) => !!x.loesen && nr(x).every((id) => getan.has(id)), offen = woche.schritte.filter((x) => !durch(x)), steht = woche.schritte.length - offen.length, n = offen.length, vorn = offen.slice(0, WEG_VORN), offenId = vorn.some((x) => x.id === auf) ? auf : vorn[0] && vorn[0].id;
-  if (!n && !fertig.length && !woche.ganz && (woche.laedt || !woche.fehlt.length)) return null;
+  if (!n && !fertig.length && !woche.ganz && (woche.laedt || !woche.fehlt.length)) return leer;
   const titel = !woche.ganz ? tt("Deine nächsten Schritte") : n ? `${tt("Noch")} ${n}, ${tt("dann ist deine Woche fertig")}` : tt("Diese Woche ist bei dir nichts mehr zu tun");
   const neben = woche.laedt ? tt("Die Liste wird noch gelesen.") : woche.fehlt.length ? `${tt("Nicht gelesen")}: ${woche.fehlt.slice(0, 2).join(", ")}${woche.fehlt.length > 2 ? ` +${woche.fehlt.length - 2}` : ""}` : steht ? `${steht} ${tt("noch nicht bestätigt")}` : "";
   const danach = (x) => (r) => { setFertig((l) => nachDruck(l, x, r)); if (r.zurueckgenommen || r.wiederOffen) setAuf(x.id); else if (nachDruck([], x, r).length) setAuf(null); };

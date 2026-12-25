@@ -45,3 +45,6 @@ Pour une cause sans lecteur (Leistungsnachweis, Rechnung, Lohn …), rien n'est 
 
 ## Dans « Heute » du Mitarbeiter (MA-TELEFON)
 Après l'appui, la ligne réglée garde un « Rückgängig » (`src/modules/maHeute/knopfTun1224.js`, `components/LoesKnopf.jsx`) : PSA, Mitfahrt, Ist-Zeiten, Krankenschein. Seulement là où l'état d'avant revient exactement, par la porte de Wily ; une Schicht confirmée passerait à « unsicher », elle n'a donc pas ce mot. Trop tard ou refusé : la raison est écrite. AUS : comme hier.
+
+## Retour de la ville, et « Smart » sans plan (MA-TELEFON)
+Au retour, « Mehr zur Lage » se rouvre et le cas d'où l'on vient est sous les yeux, « Mehr dazu » ouvert (`src/lib/zwilling/rueckStelle1225.js`). « Smart » sans plan ni carte (Teamleitung) montre « Noch N, dann ist deine Woche fertig » au lieu de « Gerade ist kein Vorschlag offen » ; cette phrase reste quand il n'y a vraiment rien.
