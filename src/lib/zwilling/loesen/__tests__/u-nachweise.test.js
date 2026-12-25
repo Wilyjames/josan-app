@@ -21,8 +21,8 @@ const T = (m) => nachweisTueren(haus(m)), los = (t, r) => t[r.zurueck.porte](r.z
 beforeEach(() => { rufe = []; for (const k of Object.keys(MEM)) delete MEM[k]; for (const k of Object.keys(KARTE)) delete KARTE[k]; setDemo(false); schalterLeserSetzen(() => KARTE); });
 
 it("jede Lösung hat ihre Tür, ihren Knopf und ihre Wirkung ; je Ding und Ursache genau ein Hauptknopf", () => {
-  const t = T(); for (const l of NACHWEIS_LOESUNGEN) { expect(typeof t[l.porte], l.id).toBe("function"); for (const n of [1, 12]) { expect(l.knopf(n).length, l.id).toBeGreaterThan(5); expect(l.wirkung(n).length).toBeGreaterThan(10); } expect(l.args([{ id: "x" }, "x"]).dinge).toEqual(["x"]); }
-  for (const [u, d] of [["ln", ln(0, 1)], ["ln", `ln-woche:${MO}:0:b1`], ["bericht", "tagesbericht:0b1c"], ["durch", `schicht:${MO}:0-1`], ["projekt", "projekt:p1"], ["projekt", "ohne-projekt:b9"]]) { const l = [...ERINNERN, ...NACHWEIS_LOESUNGEN].filter((x) => x.ursache === u && x.passt(u === "ln" ? { id: d } : d)); expect(l.filter((x) => x.haupt), d).toHaveLength(1); }
+  const t = T(); for (const l of NACHWEIS_LOESUNGEN) { expect(typeof t[l.porte], l.id).toBe("function"); for (const n of [1, 12]) { expect(l.knopf(n).length, l.id).toBeGreaterThan(5); expect(l.wirkung(n).length).toBeGreaterThan(10); } expect(l.args([{ id: "x" }, "x"]).dinge).toEqual(["x"]); } expect(new Set([...ERINNERN, ...NACHWEIS_LOESUNGEN].map((l) => l.id)).size).toBe(ERINNERN.length + NACHWEIS_LOESUNGEN.length);
+  for (const [u, d] of [["ln", ln(0, 1)], ["ln", `ln-woche:${MO}:0:b1`], ["bericht", "tagesbericht:0b1c"], ["durch", `schicht:${MO}:0-1`], ["projekt", "projekt:p1"], ["projekt", "ohne-projekt:b9"]]) { const l = [...ERINNERN, ...NACHWEIS_LOESUNGEN].filter((x) => x.ursache === u && x.passt({ id: d })); expect(l.filter((x) => x.haupt), d).toHaveLength(1); }
   expect(NACHWEIS_LOESUNGEN.find((l) => l.id === "bericht-erinnern").passt("tagesbericht:2026-12-14")).toBe(false); expect(dingLesen("wagen:1")).toBe(null); expect(Object.values(NACHWEIS_TUER).every((p) => t[p])).toBe(true);
 });
 it("ln : was nicht geht, steht am Ding ; ohne Recht geht nichts hinaus", async () => {
@@ -77,7 +77,7 @@ it("ln : mit Grund zurückgeben ; dieselben Gründe wie im LN-Management ; ohne 
   const r = await t[N]({ dinge: d, grund: "unterschrift_fehlt", notiz: "Seite 2" }, CH); expect(weg).toEqual([["KW51|0|0", "unterschrift_fehlt", "Seite 2"]]); expect([r.getan, r.zurueck]).toEqual([d, null]);
 });
 it("ln : liegt schon ein Nachweis da, wird nicht erinnert, sondern angenommen", async () => {
-  const wahl = (grund) => NACHWEIS_LOESUNGEN.filter((l) => l.ursache === "ln" && l.passt({ id: ln(0, 0), grund })).map((l) => l.id); expect(wahl("Leistungsnachweis nicht geprüft")).toEqual(["ln-annehmen", "ln-zurueckgeben"]); expect(wahl("Leistungsnachweis fehlt.")).toEqual(["ln-plan"]);
+  const wahl = (grund) => [...ERINNERN, ...NACHWEIS_LOESUNGEN].filter((l) => l.ursache === "ln" && l.passt({ id: ln(0, 0), grund })).map((l) => l.id); expect(wahl("Leistungsnachweis nicht geprüft")).toEqual(["ln-annehmen", "ln-zurueckgeben"]); expect(wahl("Leistungsnachweis fehlt.")).toEqual(["ln-erinnern", "ln-plan"]);
   const k = (grund) => KNOEPFE("ln", [{ id: ln(0, 0), grund }], { drole: "master" }).knoepfe.map((x) => x.id); expect(k("Leistungsnachweis nicht geprüft")).not.toContain("ln-erinnern"); expect(k("Leistungsnachweis fehlt.")[0]).toBe("ln-erinnern");   // eine einzige Erinnerung im Haus (u-erinnern.js)
   const st = { "KW51|0|0": { st: "hochgeladen", ts: "2026-12-14T16:00:00Z", fileId: "f1", wer: "Max Muster" } }, an = [], t = T({ ln: async () => st, lnPruefen: async () => ({ lnAnnehmen: async (a) => { an.push(a.posten.map((p) => p.key)); return { ok: true, neu: a.posten }; }, lnAnnahmeZurueck: async () => ({ ok: true }) }) });
   const r = await t[NACHWEIS_TUER.LN_JA]({ dinge: [ln(0, 0), ln(1, 0)] }, CH); expect(an).toEqual([["KW51|0|0"]]); expect(r.getan).toEqual([ln(0, 0)]); expect(r.nicht[0][1]).toContain("kein eingereichter"); expect((await los(t, r)).nicht).toEqual([]);
@@ -88,4 +88,13 @@ it("ein Rücklauf mit der Nummer des Servers : genau dieses Blatt, angenommen od
   expect(dingLesen(id)).toEqual({ art: "beleg", woche: "KW51", bi: 0, rec: "f1" }); expect(KNOEPFE("ln", [{ id }], { drole: "lnb" }).knoepfe.map((x) => x.id).slice(0, 2)).toEqual(["ln-annehmen", "ln-zurueckgeben"]);
   expect((await t[NACHWEIS_TUER.LN_JA]({ dinge: [id] }, CH)).getan).toEqual([id]); expect(an).toEqual([["KW51|0|0"]]); expect((await t[NACHWEIS_TUER.LN_JA]({ dinge: [id, ln(0, 0)] }, CH)).getan).toHaveLength(2); expect(an).toHaveLength(2);   // dasselbe Blatt zweimal genannt : einmal angenommen
   const r = await t[NACHWEIS_TUER.LN_NEIN]({ dinge: [id], grund: "unleserlich" }, CH); expect(weg).toEqual([["KW51|0|0", "unleserlich"]]); expect(r).toMatchObject({ getan: [id], zurueck: null }); expect((await t[NACHWEIS_TUER.LN_NEIN]({ dinge: [id], grund: "" }, CH)).getan).toEqual([]);
+});
+it("nwWissen : ein Knopf, der sicher nein sagt, wird nicht gezeigt ; der Nachtrag nennt seine Zahl ; geschrieben wird nichts", async () => {
+  const { nachweisWissenSetzen } = await import("../u-nachweise.js"), L = (id) => NACHWEIS_LOESUNGEN.find((l) => l.id === id), p = await projekteRepository.anlegen({ titel: "Hanau", anrs: ["A-1"], sollStunden: { 100: 8 }, kunde: "K", zeitraum: { von: "2026-12-14", bis: "2026-12-15" } }, "x"), d = { id: `projekt:${p.id}`, grund: "Zeitraum: fehlt. Gearbeitet: mehr als im Vertrag" };
+  try {
+    expect(L("projekt-ergaenzen").passt(d)).toBe(true); const t = T({ tagesbericht: async () => ({ standLesen: async () => ({ personen: [{ profil_id: "a", offen: ["2026-12-21"] }, { profil_id: "ich", offen: ["2026-12-21"] }] }) }) }), vor = JSON.stringify(MEM); await t[NACHWEIS_TUER.WISSEN]({ ursache: "projekt", dinge: [d] }, CH); expect(JSON.stringify(MEM)).toBe(vor); expect(L("projekt-nachtrag").passt(d)).toBe(true); expect(L("projekt-nachtrag").knopf(1, [d])).toBe("Nachtrag erfassen");
+    await t[NACHWEIS_TUER.PROJEKT_PLAN]({ dinge: [d.id] }, CH); await t[NACHWEIS_TUER.NACHTRAG]({ dinge: [d.id] }, CH); await t[NACHWEIS_TUER.WISSEN]({ ursache: "projekt", dinge: [d] }, CH); expect(L("projekt-ergaenzen").passt(d)).toBe(false); expect(L("projekt-nachtrag").passt(d)).toBe(false);
+    nachweisWissenSetzen({ [d.id]: { zu: [], n: { "projekt-nachtrag": 3 } } }); expect(L("projekt-nachtrag").knopf(1, [d])).toBe("3 Nachträge erfassen");
+    await t[NACHWEIS_TUER.WISSEN]({ ursache: "bericht", dinge: [{ id: "tagesbericht:a" }, { id: "tagesbericht:ich" }] }, CH); expect(["a", "ich"].map((x) => L("bericht-erinnern").passt({ id: `tagesbericht:${x}` }))).toEqual([true, false]);
+  } finally { nachweisWissenSetzen(null); }
 });

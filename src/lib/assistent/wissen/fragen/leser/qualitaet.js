@@ -95,6 +95,10 @@ export const QUALITAET = {
     titel: "Arbeitsunfälle", ansicht: ["medizinisch", "lohnauto"], quelle: "Verbandbuch (gemeldete Arbeitsunfälle)", darf: darfVerbandbuch, braucht: ["unfaelle"],
     leser(x) {
       const jahr = x.heute.slice(0, 4), z = x.f.zeit.genannt ? zeitraum(x.f) : { von: `${jahr}-01-01`, bis: `${jahr}-12-31`, wort: `Im Jahr ${jahr}` }, l = x.q.unfaelle.filter((u) => inZeit(u.tag, z)), offen = l.filter((u) => u.offen).length, ohne = x.q.unfaelle.filter((u) => !u.tag).length;
+      if (/unfallfrei|seit wann|wie lange|tage?n? seit|letzte[rn]? (?:arbeits)?unfall/iu.test(txt(x.f.roh))) {   // S1 25.12 : « unfallfrei seit wie viel Tagen »
+        const t = x.q.unfaelle.map((u) => txt(u.tag).slice(0, 10)).filter((d) => d && d <= x.heute).sort().pop(), n = t ? Math.round((Date.parse(x.heute) - Date.parse(t)) / 864e5) : 0;
+        return satz(t ? `Der letzte gemeldete Arbeitsunfall war am ${datum(t)}, ${n ? `vor ${zahlWort(n, "Tag", "Tagen")}` : "heute"}.` : "Es ist kein Arbeitsunfall gemeldet.", [], { grenze: `Gezählt sind die Meldungen in der App.${ohne ? ` ${zahlWort(ohne, "Meldung hat", "Meldungen haben")} kein Datum und ${ohne === 1 ? "zählt" : "zählen"} nicht mit.` : ""}` });
+      }
       return satz(l.length ? `${z.wort}: ${zahlWort(l.length, "Arbeitsunfall ist", "Arbeitsunfälle sind")} gemeldet${offen ? `, ${offen} noch nicht fertig bearbeitet` : ""}.` : `${z.wort}: Es ist kein Arbeitsunfall gemeldet.`, [],
         { grenze: `Namen und Einzelheiten nenne ich nicht. Sie stehen im Verbandbuch.${ohne ? ` ${zahlWort(ohne, "Meldung hat", "Meldungen haben")} kein Datum und ${ohne === 1 ? "zählt" : "zählen"} nicht mit.` : ""}` });
     },

@@ -40,7 +40,7 @@ describe("die Wege", () => {
     expect((await mit("offen")).je[D.id].wege[0].g.faelltAus.map((x) => x.name)).toEqual(["Person p3"]); expect((await mit("genehmigt")).je[D.id].wege.flatMap((w) => w.g.faelltAus.map((x) => x.name))).toEqual(expect.arrayContaining(["Person p3", "Person p4"]));
   });
   it("alles besetzt : kein leerer Knopf, der Grund ; die Aufgabe bleibt", async () => {
-    const r = await ersatzWege([D], { standVon: () => voll(), jetzt: JETZT, absagen: ohne }); expect(r.je[D.id]).toEqual({ wege: [], grund: "Hier fehlt niemand mehr." }); ersatzWissenSetzen("person", r.je);
+    const r = await ersatzWege([D], { standVon: () => voll(), jetzt: JETZT, absagen: ohne }); expect(r.je[D.id]).toMatchObject({ wege: [], grund: "Hier fehlt niemand mehr." }); ersatzWissenSetzen("person", r.je);
     expect(knoepfeFuer("person", [D], EL).knoepfe.map((k) => k.id)).toEqual(["aufgabe-person"]);
   });
   it("« 1 Posten ohne Person » als Meldung oder mit Frist : derselbe Knopf ; andere Meldungen nicht", () => {

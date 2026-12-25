@@ -400,14 +400,24 @@ const A5_LOT11 = lot11Zeilen(git) ? LOT11 : "aucun";
 // Vertretung après une décision. Ils sont NOMMÉS ; un ⑥ de plus prouve qu'aucun n'écrit un fichier de calcul de la paie. Leurs mots sont une LISTE FERMÉE
 // [aujourd'hui, base], chacun trouvé au plus le nombre de fois dit ; retirés, l'écran est celui de BASIS_NEU. Tout autre écart reste rouge.
 // (782ae638f47 et 976d306c5db ne sont que dans la version d'après : leurs paires ne retirent rien ici.)
-const SICHT_1223 = ["22b513686c1", "eb1ef0a47ab", "d152033adde", "782ae638f47", "976d306c5db", "0fa44742fe1", "52c0a98857", "e12feab09b", "3e0f3ac431", "d0d7003e93c"];   // MA-3 24.12 : 52c0a98857 (782ae638f47 posé sur h98), e12feab09b (ses imports) · MA-TELEFON 24.12 : le dernier, l'ouverture depuis le Prüfassistent
+const SICHT_1223 = ["22b513686c1", "eb1ef0a47ab", "d152033adde", "782ae638f47", "976d306c5db", "0fa44742fe1", "52c0a98857", "e12feab09b", "3e0f3ac431", "d0d7003e93c", "a9f1d0e2a8"];   // MA-3 24.12 : 52c0a98857 (782ae638f47 posé sur h98), e12feab09b (ses imports) · MA-TELEFON 24.12 : le dernier, l'ouverture depuis le Prüfassistent
 const benannt = (c) => c.startsWith(A5_LOT11) || [...SICHT_1223, WENN_1224, ...PAIE_1224].some((x) => c.startsWith(x));
 const ABW_PAARE = [
   // ZWILLING-SMART-2 25.12 (d0d7003e93c) : « Freigeben und <Name> einsetzen » neben der Entscheidung ; Anzeige und Wochenplan, keine Lohn-Datei
   [/ import \{ FolgenFreigabeTor \} from "\.\.\/\.\.\/zwillingFolgen\/FolgenTor\.jsx";/g, "", 1],
   [/ setBusy\(null\); return true; {3}\/\/ « Freigeben und … einsetzen »[^\n]*/g, "", 1],
-  [/<FolgenFreigabeTor f=\{f\} toast=\{toast\} freigeben=\{\(\) => entscheiden\(f, "freigegeben"\)\} \/>/g, "", 1],
-  [/\{darfEntscheiden && <FolgenFreigabeTor f=\{f\} toast=\{toast\} \/>\}/g, "", 1],
+  [/<FolgenFreigabeTor f=\{f\} toast=\{toast\} freigeben=[^\n]*? \/>(?=<div className="fakt">)/g, "", 1],
+  [/\{darfEntscheiden && <FolgenFreigabeTor f=\{f\} toast=\{toast\} entscheidungZurueck=[^\n]*? \/>\}/g, "", 1],
+  // 25.12, retouche : une solution à l'écran → son bouton d'abord, « Nur freigeben » en blanc ; un seul « Rückgängig ». La porte (einsatzFreigabeEntscheiden / …Zurueckziehen) reçoit les mêmes champs
+  [/ const \[loest, setLoest\] = useState\(\{\}\);[^\n]*/g, "", 1],
+  [/\(f, status, direkt = false\)/g, "(f, status)", 1],
+  [/const ja = direkt \|\| await frage/g, "const ja = await frage", 1],
+  [/\(f, fest = ""\) => /g, "(f) => ", 1],
+  [/const a = fest \? \{ ok: true, text: fest \} : await frage/g, "const a = await frage", 1],
+  [/if \(fest\) \{ setBusy\(null\); return true; \} /g, "", 1],
+  [/className=\{loest\[f\.antragId\] \? "btn-ghost" : "bst-ok"\}/g, 'className="bst-ok"', 1],
+  [/\{loest\[f\.antragId\] \? tt\([^\n]*?\) : tt\("✓ Freigeben — er geht aus der Schicht"\)\}/g, '{tt("✓ Freigeben — er geht aus der Schicht")}', 1],
+  [/ data-fg=\{f\.antragId\}/g, "", 1],
   [/ import WennZahl from "\.\.\/\.\.\/smart\/components\/WennZahl\.jsx";/g, "", 1],
   [/<WennZahl view="abwesenheiten" zahl="Heute abwesend" woche="diese" \/>/g, "", 1],
   [/^import \{ oderLuecke, zahlOderStrich(?:, QUELLE)? \} from "\.\.\/\.\.\/\.\.\/lib\/planUngelesen\.js"; /gm, "", 1],

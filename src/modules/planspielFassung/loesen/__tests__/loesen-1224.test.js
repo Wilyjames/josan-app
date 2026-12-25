@@ -24,6 +24,11 @@ describe("Die Stadt löst · die Post", () => {
     const [r] = await ruf(E, { art: "loesung-tun", nr: 7, ursache: "beleg", loesung: "beleg-erinnern", dinge: D }); expect(r).toMatchObject({ art: "loesung-stand", nr: "7", ok: true, zurueck: true }); expect(JSON.stringify(r)).not.toContain("geheim");
     expect((await ruf(E, { art: "loesung-zurueck", nr: 8, von: 7 }))[0]).toMatchObject({ zurueckgenommen: true, ok: true }); expect(zur[0][0].args.geheim).toBe(1); expect((await ruf(E, { art: "loesung-zurueck", nr: 9, von: 7 }))[0].ok).toBe(false);
   });
+  it("still nachgelesen, ob es noch zurückgeht : Nein mit Grund, sonst bleibt der Knopf ; nichts wird dabei zurückgenommen", async () => {
+    let zu = null, weg = 0; const E = empfangNeu({ wer: () => W, darf: () => true, tun: async (x) => ({ ok: true, getan: x.dinge.map((d) => d.id), nicht: [], text: "frei", namen: [], zurueck: { porte: "p", args: { a: 1 } } }), zurueck: async (z, g) => { weg++; return { ok: true, getan: g, nicht: [], text: "" }; }, kann: async (z) => { expect(z.args.a).toBe(1); return zu ? { geht: false, text: zu } : { geht: true }; } });
+    await ruf(E, { art: "loesung-tun", nr: 7, ursache: "beleg", loesung: "beleg-erinnern", dinge: D }); const frag = async (von = 7) => (await ruf(E, { art: "loesung-zurueck-geht", nr: 8, von }))[0]; expect(await frag()).toMatchObject({ art: "loesung-zurueck-geht", nr: "8", geht: true });
+    zu = "Der Beleg ist da."; expect(await frag()).toMatchObject({ geht: false, text: "Der Beleg ist da." }); expect(await frag(99)).toMatchObject({ geht: true }); expect(weg).toBe(0);
+  });
   it("ohne Recht auf den Zwilling, fremde Fassung, unbekannte Ursache : nichts läuft", async () => {
     let n = 0; const tun = async () => { n++; return {}; }; for (const [E, d] of [[empfangNeu({ wer: () => W, darf: () => false, tun }), {}], [empfangNeu({ wer: () => W, darf: () => true, tun }), { v: 9 }], [empfangNeu({ wer: () => W, darf: () => true, tun }), { ursache: "constructor" }]])
       expect((await ruf(E, { art: "loesung-tun", nr: 1, ursache: "beleg", loesung: "beleg-erinnern", dinge: D, ...d }))[0].ok).toBe(false); expect(n).toBe(0);

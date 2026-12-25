@@ -49,6 +49,12 @@ async function bedarfe(ids, W, namen = {}) {
   } return je;
 }
 const offeneIds = async (ids, namen) => { const W = await WF_HAUS.welt(); if (!W) return null; const je = await bedarfe(ids, W, namen); return ids.filter((id) => je.get(id).length); };
+/** Nach dem Druck (beweis-leser.js) : wer hat hier noch kein Bett ? → Map(id → LAGE), oder null : nicht gelesen. */
+export async function bettLage(dinge) {
+  const W = await WF_HAUS.welt(); if (!W) return null; const aus = new Map();
+  for (const d of L(dinge)) { const l = [...(await bedarfe([d.id], W, { [d.id]: txt(d.name) })).values()].flat(), n = [...new Set(l.map((p) => p.name))]; aus.set(d.id, n.length ? { offen: true, grund: n.length < 4 ? `${n.join(", ")} ${n.length === 1 ? "hat" : "haben"} noch kein Bett.` : `${n.length} Personen haben noch kein Bett.` } : { offen: false, eingetragen: true }); }
+  return aus;
+}
 async function haeuserWahl({ dinge, namen }) {
   const W = await WF_HAUS.welt(); if (!W) return []; const { haeuserInDerNaehe } = await import("../../../modules/unterkunft/ukBedarf.js"), l = [...(await bedarfe(L(dinge), W, namen)).values()].flat(); if (!l.length) return [];
   const p = l[0], tage = [...new Set(l.flatMap((x) => x.tage))].sort(), wer = new Set(l.map((x) => x.maId || x.name)).size;

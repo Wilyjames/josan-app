@@ -65,7 +65,17 @@ describe("compter juste", () => {
     const { z } = eine(w, S(2, 3, { weg: [{ name: "Bernd Muster", maId: "ma-bernd" }] })); expect(z).toMatchObject({ antwort: "gesperrt", offen: 1 }); expect(z.satz).toMatch(/1 abwesend/);
     expect(eine(mit(["Musterstadt", { 3: [["150 SA", "Firma Fremd"]] }]), S(2, 3)).z).toMatchObject({ antwort: "bereit", offen: 0 });
   });
+  it("la solution montrée est jugée, elle, et personne d'autre n'est nommé à sa place ; hors course, le juge choisit", () => {
+    const w = mit(["Musterstadt", { 2: [["100 SI"]] }]); expect(eine(w, S(2, 2)).z.namen).toEqual(["Carla Muster"]); expect(eine(w, S(2, 2, { wahl: [{ name: "Dirk Muster", maId: "ma-dirk" }] })).z).toMatchObject({ antwort: "bedingung", namen: ["Dirk Muster"] }); expect(eine(w, S(2, 2, { wahl: [{ name: "Emil Beispiel", maId: "ma-emil" }] })).z.namen).toEqual(["Carla Muster"]);
+  });
   it("l'absent du plan libère sa place", () => { expect(eine(mit(["Musterstadt", { 3: [["150 SA", "Anna Muster", "ma-anna"]] }]), S(2, 3)).z).toMatchObject({ antwort: "bereit", offen: 1, namen: ["Bernd Muster"] }); });
+  it("deux Kästen au même endroit : chacun compte ses propres places", () => {
+    const w = mit(["Musterstadt", { 3: [["150 SA", "Bernd Muster", "ma-bernd"]] }], ["Musterstadt", { 3: [["150 SA"]] }]), r = dossierMachbarkeit({ ...w, schichten: [S(2, 3), S(3, 3)] }); expect(r.je[S(2, 3).id]).toMatchObject({ antwort: "bereit", offen: 0 }); expect(r.je[S(3, 3).id].offen).toBe(1);
+  });
+  it("la base refuse cette fonction à cette personne : elle n'est ni promise ni « Bereit »", () => {
+    const w = mit(["Musterstadt", { 3: [["150 SA"]] }]); w.sd.mitarbeiter.find((m) => m.id === "ma-bernd").gesperrteFunktionen = ["150"]; expect(eine(w, S(2, 3)).z.antwort).toBe("bereit");
+    schalterLeserSetzen(() => ({ ...Object.fromEntries(AN.map((k) => [k, "an"])), "plan.sperre_serveur": "ein" })); try { const { z } = eine(w, S(2, 3)); expect(z.antwort).toBe("gesperrt"); expect(z.satz).toMatch(/1 ohne gültigen Nachweis/); expect(z.namen).toEqual([]); } finally { schalterLeserSetzen(() => Object.fromEntries(AN.map((k) => [k, "an"]))); }
+  });
   it("la plus mauvaise réponse l'emporte", () => { expect(schlimmste(["bereit", "bedingung"])).toBe("bedingung"); expect(schlimmste(["ungeprueft", "bedingung"])).toBe("ungeprueft"); expect(schlimmste(["gesperrt", "ungeprueft"])).toBe("gesperrt"); expect(schlimmste([])).toBe("ungeprueft"); });
 });
 

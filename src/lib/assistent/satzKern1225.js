@@ -17,6 +17,8 @@ const BEHALTEN = /\b[ap]-?\d{3,6}\b|\b[a-zäöü]{1,3}-[a-z]{1,2} ?\d{1,4}\b/iu;
 const TAGE = "(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonnabend|sonntag)", DATUM = "\\d{1,2}\\.\\s?(?:\\d{1,2}\\.(?:\\d{2,4})?|(?:januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember)(?: \\d{4})?)";
 const NEBEN_HEUTE = new RegExp(`\\b(heute|morgen|gestern|übermorgen|vorgestern)(?:,\\s*(?:(?:am|den|dem)\\s+)?${TAGE})?,?\\s*(?:den |dem |am )?${DATUM}(?:,(?=\\s))?`, "giu");
 const TAG_DATUM = new RegExp(`\\b${TAGE},?\\s+(?:den |dem )?(${DATUM}),?(?=\\s|$|[?.!])`, "giu");
+/** « am Dienstag …, nicht Montag? » : der verneinte Tag ist nicht der gefragte. */
+const NICHT_TAG = new RegExp(`,\\s*(?:also )?nicht (?:am |den )?${TAGE}(?=[\\s,?!.]|$)`, "giu");
 /** Was vor der Frage steht und nichts sagt. Von vorn, immer wieder, bis nichts mehr passt. */
 const EINLEITUNG = [
   /^(?:hallo|hi|hey|moin|servus|grüß gott|guten (?:morgen|tag|abend)|entschuldigung|sorry|bitte|du|wily|josan|sag mal|sag ma|hör mal|pass auf|na|ähm?|öhm?|hm+|also|so|naja|ach|ok|okay|ja|und|aber|eigentlich|übrigens|schnell|kurz|mal|jetzt|ma)[,:!.]*\s+(?=\S+\s+\S)/iu,
@@ -39,7 +41,7 @@ const NOMINAL = [
 const BEFEHLT = / (?:einplanen|eintragen|austragen|anlegen|erstellen|verschicken|schicken|senden|bestellen|zuweisen|krankmelden|stornieren|verschieben|freigeben|ablehnen|genehmigen|markieren|unterbringen|ausbuchen|tauschen|nehmen|geben|zurücksetzen|ersetzen|stellen|absagen|ändern|erhöhen|buchen|erfassen|löschen|kündigen)\s*[.!]?\s*$/iu;
 
 /** Ein Teil zwischen zwei Kommas, der nichts Sachliches sagt. */
-const leer = (teil, woerter) => { if (/^\s*(?:obwohl|außer|ausser|sondern|trotz|ohne|falls)\b/iu.test(teil)) return false; const p = phraseLesen(teil, woerter); return !p.dinge.size && !p.worte.some((w) => sachWort(w) || /\d/.test(w) || monatVon(w) || /^(?:heute|morgen|gestern|vorgestern|ubermorgen|woche|monat|jahr|quartal|sommer|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|wochenende|nachts?|nachste\w*|letzte\w*|monaten|jahren|tagen|wochen)$/.test(w)); };
+const leer = (teil, woerter) => { if (/\b(?:azk|lv|ln|tüv|psa)\b/iu.test(teil) || /^\s*(?:obwohl|außer|ausser|sondern|trotz|ohne|falls)\b/iu.test(teil)) return false; const p = phraseLesen(teil, woerter); return !p.dinge.size && !p.worte.some((w) => sachWort(w) || /\d/.test(w) || monatVon(w) || /^(?:heute|morgen|gestern|vorgestern|ubermorgen|woche|monat|jahr|quartal|sommer|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|wochenende|nachts?|nachste\w*|letzte\w*|monaten|jahren|tagen|wochen)$/.test(w)); };
 const FRAGEWORT = /\b(?:wer|was|wie|wieviele?|wo|wann|wem|wen|wessen|warum|wieso|welche\w*|ob)\b|^(?:hat|haben|ist|sind|kann|können|gibt|muss|darf|war|wurde|läuft|passt|reicht|stimmt) /iu;
 
 /** Die Frage ohne das Drumherum. */
@@ -47,6 +49,7 @@ export function satzKern(text, woerter = null) {
   const roh = String(text == null ? "" : text); if (!roh.trim() || roh.length > 500 || roh.startsWith("⇢") || BEFEHLT.test(roh)) return roh;
   let t = roh.replace(/\s+/g, " ").trim().replace(/,\s*(?:sagen wir(?: mal)?|wie gesagt|wenn (?:es|das) geht|sozusagen|glaub(?:e)? ich|weißt du)\s*,/giu, "");
   t = t.replace(/\s*\(([^()]*)\)/gu, (alles, innen) => (BEHALTEN.test(innen) && !/bereich/i.test(innen) ? ` ${innen.trim()}` : "")).replace(NACH_FRAGE, "?");
+  t = t.replace(NICHT_TAG, "");
   t = t.replace(NEBEN_HEUTE, "$1").replace(TAG_DATUM, "$1").replace(/\bin der (KW \d+), (?=\S)/giu, "in der $1 ");
   for (let i = 0; i < 6; i++) { const v = t; for (const re of EINLEITUNG) t = t.replace(re, (m, g) => (typeof g === "string" ? `${g}, ` : "")); if (t === v) break; }
   for (let i = 0; i < 4; i++) { const v = t; for (const re of SCHLUSS) { const n = t.replace(re, (m, z) => z || ""); if (n.trim().split(" ").length >= 2) t = n; } if (t === v) break; }

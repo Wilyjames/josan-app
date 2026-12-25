@@ -21,7 +21,7 @@ export function dieSache(kopf, liste, titel, { was, welche, bsp }) {
 }
 const GRUND = /[,;.]?\s*\b(?:weil|wegen|denn|grund:?|begründung:?)\s+(.+)$/iu, TEXT = /:\s+(.+)$/u, AUF_TAG = new RegExp(`\\b(?:auf|bis|zum|am)\\s+(?:zum\\s+|den\\s+)?(${TAGWORT})(?=$|[\\s,.;:])`, "iu");
 /** « Vertag X auf Montag, weil … » → { kopf, text, tag }. */
-function zerlegt(satz, jetzt) {
+export function zerlegt(satz, jetzt) {
   const s = datumZahlen(satz), g = GRUND.exec(s), d = !g && TEXT.exec(s), ohne = g ? s.slice(0, g.index) : d ? s.slice(0, d.index) : s, m = AUF_TAG.exec(ohne); return { text: g ? ohneEnde(g[1]) : d ? ohneEnde(d[1]) : "", tag: m ? tagLesen(m[1], jetzt) : null, kopf: m ? `${ohne.slice(0, m.index)} ${ohne.slice(m.index + m[0].length)}` : ohne };
 }
 

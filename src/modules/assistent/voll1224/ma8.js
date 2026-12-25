@@ -2,7 +2,7 @@
 //  MA-3 (24.12.2026) — L'ALLEMAND COURT, DEUXIÈME PARTIE : ce qu'un ordre veut dire quand un mot en cache un autre (« Feierabend vergessen »
 //  n'est pas un Feierabend maintenant). Lues avant celles de ma7.js. Pur : rien n'est lu, rien ne s'écrit ; `null` : une autre phrase.
 // ============================================================
-import { txt, TAGWORT, EIN_TAG, tagLesen } from "../handelnBueroHilfe.js"; import { berlinTag, anzeigeTag, berlinTagPlus } from "../../../lib/dates.js"; import { ausNebensatz } from "../unterwegs.js";
+import { txt, TAGWORT, EIN_TAG, tagLesen } from "../handelnBueroHilfe.js"; import { berlinTag, anzeigeTag, berlinTagPlus } from "../../../lib/dates.js"; import { ausNebensatz } from "../ausNebensatz1225.js";
 
 const gross = (s) => { const t = txt(s).replace(/[\s,.!]+$/u, ""); return t ? `${t[0].toUpperCase()}${t.slice(1)}` : ""; };
 const dispo = (s) => `Schreib der Disposition: ${gross(s)}`, anliegen = (s) => `Mein Anliegen: ${gross(s)}`, baustelle = (s) => `Problem auf der Baustelle: ${gross(s)}`;
