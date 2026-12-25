@@ -76,24 +76,26 @@ const JOSANHIER = (() => {
   const FALLZ = id => FALL.find(f => f.id === id), knopfT = k => { const z = k.ziel || {}, f = z.fall && FALLZ(z.fall); return f ? 'Fall ansehen: ' + KLAR.titel(f) : z.haus && HAUS[z.haus] ? `„${HAUS[z.haus].n}“ ansehen` : wort(k.text); };
   const titelT = a => { const k = (a.knoepfe || []).find(x => x.ziel && x.ziel.fall), f = k && FALLZ(k.ziel.fall), ti = f && String(f.f.ti || ''); return ti && a.titel.startsWith(ti) ? KLAR.titel(f) + rein(a.titel.slice(ti.length).replace(/^: /, '. ')) : wort(a.titel); };
   const feld = () => `<div class="josan-feld"><input id="josanText" type="text" maxlength="300" placeholder="Noch eine Frage …" aria-label="Noch eine Frage an Wily" autocomplete="off"><button data-do="josanFrage:eigen">${ico('chat')}Fragen</button></div><p id="josanSagt" role="status"></p>`;
+  /* Wohin die Antwort geht: in das Fenster, oder an die Stelle, von der die Frage kam (smart-tafel.js). hierher(f) gilt für die nächste Frage und alles, was aus ihrer Antwort folgt */
+  let PLATZ = null, NAECHST = null; const platzDa = () => !!PLATZ && !!PLATZ.da(), zeigF = h => { if (platzDa()) PLATZ.schreib(h); else fenster('Wily', h); }, auf = () => platzDa() || $('fenster').open;
   function malenF() {
     const a = Z.a, frage = `<p class="jofr">${rein(Z.frage)}</p>`;
-    if (Z.stand === 'liest') return fenster('Wily', `<div data-jo="liest">${frage}<div class="sprich" role="status">${ico('chat')}<span>Ich schaue in die Stadt …</span></div></div>`);
+    if (Z.stand === 'liest') return zeigF(`<div data-jo="liest">${frage}<div class="sprich" role="status">${ico('chat')}<span>Ich schaue in die Stadt …</span></div></div>`);
     const kn2 = (a.knoepfe || []).map((k, i) => `<button data-do="josanHin:${i}">${ico('next')}<span>${k.tun ? rein(k.text) : knopfT(k)}</span></button>`).join('') + (a.fragen || []).map((k, i) => `<button data-do="josanDu:${i}">${ico('chat')}<span>${rein(k.text)}</span></button>`).join('');
-    fenster('Wily', `<div data-jo="da">${frage}<div class="sprich">${ico('chat')}<span aria-live="polite">${titelT(a)}</span></div>${a.html || ''}${(a.saetze || []).map(p1).join('')}${(a.karten || []).map(karte).join('')}${(a.grenzen || []).map(t => `<p class="hinw">${ico('info')}<span>${wort(t)}</span></p>`).join('')}${kn2 ? `<div class="pl jokn">${kn2}</div>` : ''}<p class="kleinp joq">Quelle: ${rein(quelleT(a.quelle))}. ${a.gelesen ? `${a.alt ? 'Alter Stand' : 'Gelesen'} ${zeit(a.gelesen)}.` : `Stand ${UM} Uhr.`}${a.alt ? ' Die App liest gerade neu.' : ''}</p>${feld()}<div class="pl"><button data-do="josanApp">${sym('chat', C.mint)}<span>In der App mit Wily weiterfragen</span>${ico('next')}</button></div></div>`);
-    const f = $('fenster'); f.scrollTop = 0;
+    zeigF(`<div data-jo="da">${frage}<div class="sprich">${ico('chat')}<span aria-live="polite">${titelT(a)}</span></div>${a.html || ''}${(a.saetze || []).map(p1).join('')}${(a.karten || []).map(karte).join('')}${(a.grenzen || []).map(t => `<p class="hinw">${ico('info')}<span>${wort(t)}</span></p>`).join('')}${kn2 ? `<div class="pl jokn">${kn2}</div>` : ''}<p class="kleinp joq">Quelle: ${rein(quelleT(a.quelle))}. ${a.gelesen ? `${a.alt ? 'Alter Stand' : 'Gelesen'} ${zeit(a.gelesen)}.` : `Stand ${UM} Uhr.`}${a.alt ? ' Die App liest gerade neu.' : ''}</p>${platzDa() ? '' : feld()}<div class="pl"><button data-do="josanApp">${sym('chat', C.mint)}<span>In der App mit Wily weiterfragen</span>${ico('next')}</button></div></div>`);
+    if (!platzDa()) $('fenster').scrollTop = 0;
   }
   const zeig = a => { Z = { ...Z, stand: 'da', a }; malenF(); };
   /** true: Die Stadt kümmert sich um die Frage. `weiter`: der Weg in den Assistenten, wenn hier keiner antworten kann. */
   function nimm(text, dazu, weiter) {
-    if (!da()) return false; const t = String(text || '').replace(/\s+/g, ' ').trim(); if (!t) return false; clearTimeout(uhr); const nr = ++NR; GAB = () => weiter(t); Z = { frage: t, stand: 'liest', a: null };
+    PLATZ = NAECHST; NAECHST = null; if (!da()) return false; const t = String(text || '').replace(/\s+/g, ' ').trim(); if (!t) return false; clearTimeout(uhr); const nr = ++NR; GAB = () => weiter(t); Z = { frage: t, stand: 'liest', a: null };
     const e = eigene(t); if (e) { zeig(e); return true; }
     malenF(); uhr = setTimeout(() => ab(nr), GEDULD); parent.postMessage({ art: FRAGE, nr, text: t, ...dazu }, location.origin); return true;
   }
   const ab = nr => { if (nr !== NR) return; clearTimeout(uhr); NR++; const w = GAB; Z = null; w(); };
   addEventListener('message', e => {
     const d = e.data; if (parent === window || e.source !== parent || e.origin !== location.origin || !d || d.von !== 'josan-app' || d.art !== STAND || d.nr !== NR || !Z) return;
-    if (!$('fenster').open) { clearTimeout(uhr); NR++; Z = null; return; }   /* das Fenster ist zu: Die Antwort drängt sich nicht auf */
+    if (!auf()) { clearTimeout(uhr); NR++; Z = null; return; }   /* das Fenster ist zu: Die Antwort drängt sich nicht auf */
     clearTimeout(uhr); if (d.stand === 'liest') { uhr = setTimeout(() => ab(d.nr), RECHNET); return; }
     if (d.stand === 'antwort' && d.antwort && d.antwort.titel) zeig(d.antwort); else ab(d.nr);
   });
@@ -102,8 +104,8 @@ const JOSANHIER = (() => {
   const wieder = t => { if (!t) return; NR++; GAB = () => JOSAN.app(t); Z = { frage: t, stand: 'liest', a: null }; zeig(eigene(t) || { titel: 'Das ist gerade nicht gelesen.', quelle: 'diese Stadt' }); };
   ACT.josanHin = n => { const k = Z && Z.a && (Z.a.knoepfe || [])[n]; if (!k) return; if (k.tun) { zuF(); act(k.tun); } else JOSAN.ziel(k.ziel); };
   ACT.josanZu = (n, v) => { zuF(); act('fallId:' + v); };
-  ACT.josanDu = n => { const k = Z && Z.a && (Z.a.fragen || [])[n]; if (k) JOSAN.schicken(k.frage); };
+  ACT.josanDu = n => { if (platzDa()) NAECHST = PLATZ; const k = Z && Z.a && (Z.a.fragen || [])[n]; if (k) JOSAN.schicken(k.frage); };
   ACT.josanApp = () => { if (GAB) GAB(); };
   /* dazu: Eine andere Datei der Seite kann eine eigene Antwort anmelden (dossier-telefon.js: „Was fehlt für …?“). Sie bekommt den Satz ohne Umlaute und Zeichen ; null = nicht ihre Frage */
-  return { dazu: (rx, f) => EIGEN.unshift([rx, f]), flach, da, nimm, eigene, wart, wieder, get stand() { return Z; } };
+  return { hierher: f => { NAECHST = f; }, stelle: (z, f) => { if (!Z) { Z = z; PLATZ = f; GAB = () => JOSAN.app(z.frage); } }, dazu: (rx, f) => EIGEN.unshift([rx, f]), flach, da, nimm, eigene, wart, wieder, get stand() { return Z; } };
 })();
