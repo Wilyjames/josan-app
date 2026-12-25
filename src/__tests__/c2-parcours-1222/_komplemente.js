@@ -54,6 +54,20 @@ export const PARCOURS_KOMPLEMENTE = Object.freeze({
   ]),
   // ressourcen:info_1223 (23.12, AUS) : qui, combien et depuis quand sont dans la ligne du Zwilling ; éteinte, les mots d'hier au caractère
   "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx": Object.freeze([
+    // 25.12.2026 (Chef, d118abb4281) : la semaine choisie en haut vaut dans chaque onglet du Kraftstoff (kopfWoche1225.js)
+    ["import { kopfWocheVon, useWochenFilter, useWechsel } from \"../kopfWoche1225.js\"; ", ""],
+    ["function KraftstoffLeitstand({ kopfWoche = null, wer", "function KraftstoffLeitstand({ wer"],
+    ["  const kopf = kopfWocheVon(kopfWoche), wochenFilter = useWochenFilter(kopf); useWechsel(kopf ? kopf.key : \"\", () => { if (kopf) modulNav.setKw(kopf.key); });   // 25.12.2026 (Chef) : die Woche im Kopf gilt in jedem Reiter\n", ""],
+    ["<KraftstoffPostfach wochenFilter={wochenFilter} ", "<KraftstoffPostfach "],
+    ["<LeitstandAnfragen wochenFilter={wochenFilter} ", "<LeitstandAnfragen "],
+    ["mitarbeiter={mitarbeiter} wochenFilter={wochenFilter} onLexoffice=", "mitarbeiter={mitarbeiter} onLexoffice="],
+    ["drole={drole} wochenFilter={wochenFilter} durchfuehrungNicht=", "drole={drole} durchfuehrungNicht="],
+    ["<LeitstandZuordnung wochenFilter={wochenFilter} ", "<LeitstandZuordnung "],
+    ["<Wochenprognose kopf={kopf} ", "<Wochenprognose "],
+    ["<VerbrauchWoche kopf={kopf} ", "<VerbrauchWoche "],
+    ["<KraftstoffAusgabeRueckgabe ar={ar} kopf={kopf} ", "<KraftstoffAusgabeRueckgabe ar={ar} "],
+    ["<LeitstandLexoffice lt={lt} wochenFilter={wochenFilter} ", "<LeitstandLexoffice lt={lt} "],
+    ["<LeitstandBericht kopf={kopf} ", "<LeitstandBericht "],
     // kraftstoff:nicht_durchgefuehrt_lesen_1224 (24.12, AUS) : une seule lecture du constat ; éteinte, la lecture d'hier
     Object.freeze([" import { nichtDurchgefuehrtAn, nichtDurchgefuehrtLeser } from \"../nichtDurchgefuehrt1224.js\";", ""]),
     Object.freeze(["  // 24.12 (kraftstoff:nicht_durchgefuehrt_lesen_1224, AUS) : une seule lecture du constat, partagée avec les Fragen.\n  // AN et lecture tombée : ni chiffre ni « alles sauber », l'écran dit « nicht gelesen ».\n  const durchfuehrungNicht = nichtDurchgefuehrtLeser(durchQ.data);\n  const durchNichtGelesen = nichtDurchgefuehrtAn() && durchFehlt;\n\n", "  const durchfuehrungNicht = ({ tag, bi, d, pi, name }) => {\n    const wk = (durchQ.data || {})[`${tag}_${name}`];\n    const rec = wk && wk.schichten && wk.schichten[`b${bi}:t${d}:p${pi}`];\n    return !!(rec && rec.status === \"nicht_durchgefuehrt\");\n  };\n"]),
