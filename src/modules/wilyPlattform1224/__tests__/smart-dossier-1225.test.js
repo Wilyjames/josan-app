@@ -36,6 +36,10 @@ describe("die Woche geht mit in die Stadt", () => {
 const e = (id, mehr = {}) => ({ id, regel: "tuev", was: `Sache ${id}`, wer: "Testdorf BÜ", schwere: "orange", tag: "2026-12-26", meins: true, ...mehr }), loesen = (l) => ({ ursache: "fahrzeug", dinge: l.map((x) => ({ id: `fahrzeug:${x.id}` })), eigen: l[0].regel !== "lose", erste: l[0].regel === "posten" && l.length === 1 ? `einsetzen-${l[0].id}` : `alle-${l[0].regel}` });
 const liste = (eintraege, mehr = {}) => ({ gelesen: true, eintraege, laedt: [], nichtGelesen: [], gruppen: [{ regel: "tuev", thema: "TÜV läuft ab" }], ...mehr });
 describe("noch wie viele Schritte, dann ist die Woche fertig", () => {
+  it("der berechnete Fall ohne Namen, Ort und Knopf wiederholt die Meldungen : kein zweiter Schritt ; nennt er etwas, oder steht er allein, bleibt er", () => {
+    const fall = (mehr) => ({ ...e("stunden-ohne-lv"), art: "fall", wer: null, ...mehr }), knopf = (l) => (l.some((x) => x.art === "fall") ? null : loesen(l)), wie = (l) => wocheFertig(liste(l), { jetzt: JETZT, loesen: knopf }).schritte.map((x) => x.eintrag.id);
+    expect([wie([e("a"), fall()]), wie([e("a"), fall({ wo: "Testdorf BÜ" })]), wie([fall()])]).toEqual([["a"], ["a", "stunden-ohne-lv"], ["stunden-ohne-lv"]]);
+  });
   it("die Zeile nennt niemanden, der Knopf kennt die Person : sie steht da ; ohne Namen bleibt es leer", () => {
     const x = { ...e("a"), wer: null }, mit = (namen) => wocheFertig(liste([x]), { jetzt: JETZT, loesen: () => ({ ursache: "nachweis", dinge: namen.map((n, i) => ({ id: `kompass:ma_nicht_planbar:${i}`, name: "Nachweis", ...(n ? { namen: [n] } : {}) })), eigen: true, erste: "x" }) }).schritte[0].ort;
     expect([mit(["Ida Beispiel"]), mit(["Ida Beispiel", "Linus Muster", "Alba Testmann", "Bruno Probe"]), mit([""])]).toEqual(["Ida Beispiel", "Ida Beispiel, Linus Muster, Alba Testmann +1", ""]);
