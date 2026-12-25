@@ -1,7 +1,7 @@
 {
  "_was": "Lignes citées par les lecteurs qui ne tombaient sur aucune ligne du fichier (hors du fichier) : corrigées à la main sur le code (16.12). Appliquées par zusammenfuehren.mjs à tous les champs des befunde.",
  "belege": {
-  "src/lib/ketten/neuerAuftrag.js:150": "src/lib/ketten/neuerAuftrag.js:56",
+  "src/lib/ketten/neuerAuftrag.js:155": "src/lib/ketten/neuerAuftrag.js:57",
   "supabase/migrations/20261113433160_waisen_berechnen_stuendlich.sql:255": "supabase/migrations/20261113433160_waisen_berechnen_stuendlich.sql:21",
   "src/lib/ketten/aufnahme.js:122": "src/lib/ketten/aufnahme.js:22",
   "src/lib/ketten/aufnahme.js:126": "src/lib/ketten/aufnahme.js:51",
@@ -36,7 +36,7 @@
   "src/lib/ketten/eineHand.js:120": "src/lib/ketten/eineHand.js:66",
   "src/lib/ketten/eineHand.js:131": "src/lib/ketten/eineHand.js:60",
   "src/lib/ketten/eineHand.js:138": "src/lib/ketten/eineHand.js:67",
-  "src/lib/autopilot/autopilot.js:91": "src/lib/autopilot/autopilot.js:46",
+  "src/lib/autopilot/autopilot.js:91": "src/lib/autopilot/autopilot.js:49",
   "src/modules/diagnose/clientFehler.js:147": "src/modules/diagnose/clientFehler.js:8",
   "src/modules/diagnose/components/ClientFehlerTafel.jsx:217": "src/modules/diagnose/components/ClientFehlerTafel.jsx:32",
   "src/modules/zwillingRegler/verhalten/schalter.js:126": "src/modules/zwillingRegler/verhalten/schalter.js:6",
@@ -65,7 +65,7 @@
   "src/modules/diagnose/kontoOhneAkte.js:164": "src/modules/diagnose/kontoOhneAkte.js:62",
   "src/modules/zwillingRegler/eineSeite/sollZiele.js:95": "src/modules/zwillingRegler/eineSeite/sollZiele.js:26",
   "src/modules/zwillingRegler/eineSeite/sollZiele.js:97": "src/modules/zwillingRegler/eineSeite/sollZiele.js:28",
-  "src/modules/zwillingRegler/etape5/gesten.js:127": "src/modules/zwillingRegler/etape5/gesten.js:67",
+  "src/modules/zwillingRegler/etape5/gesten.js:127": "src/modules/zwillingRegler/etape5/gesten.js:73",
   "src/modules/zwillingRegler/verhalten/vorhersageRepository.js:112": "src/modules/zwillingRegler/verhalten/vorhersageRepository.js:27",
   "src/modules/zwillingRegler/verhalten/vorhersageRepository.js:128": "src/modules/zwillingRegler/verhalten/vorhersageRepository.js:44",
   "src/modules/zwillingZustand/uploadsVerbunden1214.js:131": "src/modules/zwillingZustand/uploadsVerbunden1214.js:39",

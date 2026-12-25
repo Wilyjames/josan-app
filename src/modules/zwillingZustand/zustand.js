@@ -137,7 +137,7 @@ const abdruck = (m) => JSON.stringify([m.gemessen, m.fakten.map((f) => [f.id, f.
 export function zustandBeobachten(messung, { jetzt = Date.now(), planen = (f, ms) => setTimeout(f, ms) } = {}) {
   if (!messung || !messung.gemessen.length || nichtAllesGeladen()) return false;   // A4 24.12 : une lecture tombée → rien ne part ; le serveur fermait « LN fehlt » pour tous, faute de l'avoir relu ici
   GEMESSEN = messung; const a = abdruck(messung);
-  if (a === letzterAbdruck && !(pulsAn() && letzteZeit > 0 && jetzt - letzteZeit >= PULS_MS)) return false;   // K-R8 : AUS → comme hier
+  if ((a === letzterAbdruck || schonGesagt(messung)) && !(pulsAn() && letzteZeit > 0 && jetzt - letzteZeit >= PULS_MS)) return false;   // K-R8 : AUS → comme hier
   wartend = messung; MELDUNG = "unterwegs"; GEMELDET = false; const nachGeste = jetzt < gesteBis && !!tor && tor.liestNach === true; if (nachGeste) gesteBis = 0; const eilt = gewachsen(messung) || nachGeste;   /* JUMEAU-2 24.12 : après un geste de la personne (décision fermée), la mesure part en secondes comme un fait neuf */   // Z0 23.12 (en bas) : ce que le serveur ne connaît pas encore part en secondes, pas après une minute
   const warte = eilt ? Math.max(SOFORT_RUHE_MS, letzteZeit + SOFORT_ABSTAND_MS - jetzt) : Math.max(0, letzteZeit + MELDEN_MS - jetzt); if (eilt && sofortPlanen(warte, jetzt, planen)) return true;
   if (!zustandBeobachten.geplant) {
@@ -156,12 +156,12 @@ export async function zustandJetztMelden() {
   letzteZeit = Date.now(); wacheAn();
   try {
     const r = await tor("zwilling_fakten_melden", { p_quelle: "kompass", p_herkunft: m.gemessen, p_fakten: m.fakten.map(fuerAlle) });
-    letzterAbdruck = a; GEMELDET = true; GEMELDET_IDS = kennung(m); vorwarnungLos();
+    letzterAbdruck = a; for (const [k, w] of jeRegel(m)) GESAGT.set(k, w); GEMELDET = true; GEMELDET_IDS = kennung(m); vorwarnungLos();
     return r;
   } catch { MELDUNG = "fehler"; abgleichFehler(); nochEinmal(m); return null; }
 }
 /** Bancs : remet la publication à zéro. */
-export function _zustandZuruecksetzen() { gesteBis = 0; clearTimeout(nachholUhr); nachholUhr = null; letzterAbdruck = ""; letzteZeit = 0; wartend = null; zustandBeobachten.geplant = false; tor = null; STAND = null; GEMELDET_IDS = null; ABGLEICH = null; wacheAus(); BEGONNEN = 0; BEENDET = 0; sofortNr += 1; sofortBis = Infinity; sofortZahl = 0; GEMESSEN = null; MELDUNG = "ruhig"; GEMELDET = false; gemeldet = false; vorwarnung = null; if (vorwarnUhr) clearTimeout(vorwarnUhr); vorwarnUhr = null; }
+export function _zustandZuruecksetzen() { gesteBis = 0; clearTimeout(nachholUhr); nachholUhr = null; letzterAbdruck = ""; GESAGT.clear(); letzteZeit = 0; wartend = null; zustandBeobachten.geplant = false; tor = null; STAND = null; GEMELDET_IDS = null; ABGLEICH = null; wacheAus(); BEGONNEN = 0; BEENDET = 0; sofortNr += 1; sofortBis = Infinity; sofortZahl = 0; GEMESSEN = null; MELDUNG = "ruhig"; GEMELDET = false; gemeldet = false; vorwarnung = null; if (vorwarnUhr) clearTimeout(vorwarnUhr); vorwarnUhr = null; }
 // K-R8 (C3, 19.12) — le pouls (utilisé par zustandBeobachten, plus haut) : sous concept:v2_ueberwachung_server_1219 AN, une mesure INCHANGÉE est republiée au plus toutes les 30 min,
 // pour que le gardien serveur (20261219691900) distingue « ohne Messung » d'une situation stable. AUS : seulement quand la mesure change, comme hier.
 export const PULS_MS = 30 * 60 * 1000;
@@ -287,3 +287,9 @@ export function meldungNachholen({ jetzt = Date.now(), planen = setTimeout } = {
   nachholUhr = planen(() => { nachholUhr = null; if (MELDUNG === "fehler") zustandJetztMelden(); }, Math.max(0, letzteZeit + SOFORT_ABSTAND_MS - jetzt));
   return true;
 }
+/** Z1 25.12 (mesuré : page ouverte, Geschäftsführung) — UNE RÈGLE DONT LA SOURCE EST EN ROUTE NE FAIT PAS REPARTIR TOUT LE RESTE. Quand la source d'une règle se relit,
+ *  cette règle manque un instant à la mesure, puis revient ; deux empreintes alternaient, les 106 faits repartaient chaque minute, et la file, « Mein Zwilling » et le
+ *  Stopp se relisaient derrière. Une mesure dont CHAQUE règle est déjà partie, mot pour mot, n'apprend rien au serveur : une règle absente ne ferme rien. */
+const GESAGT = new Map();   // règle → ses faits, tels que publiés en dernier
+function jeRegel(m) { const x = new Map(m.gemessen.map((k) => [k, []])); for (const f of m.fakten) { const k = x.has(f.regel) ? f.regel : "?"; if (!x.has(k)) x.set(k, []); x.get(k).push([f.id, f.titel, f.frist, f.schwere, f.daten.anzahl]); } return new Map([...x].map(([k, l]) => [k, JSON.stringify(l)])); }
+function schonGesagt(m) { return GESAGT.size > 0 && [...jeRegel(m)].every(([k, w]) => GESAGT.get(k) === w); }

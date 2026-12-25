@@ -1218,7 +1218,7 @@
      },
      "ausfuehrung": {
       "1": null,
-      "2": "src/modules/lohn/abzugVerfuegbar.js:64",
+      "2": "src/modules/lohn/abzugVerfuegbar.js:65",
       "3": null,
       "4": null,
       "5": null
@@ -1290,7 +1290,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Lohnbuchhaltung bestätigt einen Fuhrpark-Abzug (Bußgeld/Schaden).",
-    "beleg": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:42"
+    "beleg": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:44"
    },
    "erkennung": {
     "heute": "abzugBestaetigenMitAusweg src/modules/lohn/abzugFolgeMonat.js:36",
@@ -1313,7 +1313,7 @@
       "master"
      ],
      "rechtZeile": "src/lib/roles.js:1436",
-     "schirm": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:42",
+     "schirm": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:44",
      "stufen": {
       "1": "Sagt unter lohn:fuhrpark_abzug_glocke_1121, ob die Benachrichtigung verloren ging.",
       "2": "Regler ohne Wirkung: -",
@@ -1422,7 +1422,7 @@
    "id": "katalog.paie.monatsabschluss",
    "art": "lohn_1",
    "deckel": 1,
-   "beleg": "src/lib/zwilling/katalog.js:153",
+   "beleg": "src/lib/zwilling/katalog.js:154",
    "text_de": "SCHUTZ_ABLAUF paie für monatsabschluss_lohn und jede personal_lohn-Funktion; Niveau gedeckelt auf NIVEAU_SCHUTZ_MAX = 1 (katalog.js:360).",
    "als_regler_de": "Statt fester Kappe einen Regler je Ablauf (Standard 1 = heute): 2 Vorschau mit Vorschlag, 3 Abschluss nach Ja der Lohnbuchhaltung, 4 Abschluss selbst wenn abschlussPruefung grün, 5 lernt Fristen."
   },
@@ -1462,7 +1462,7 @@
    "id": "garde.abzuegeGeladen",
    "art": "garde_0",
    "deckel": 0,
-   "beleg": "src/modules/lohn/abzugSperre.js:21",
+   "beleg": "src/modules/lohn/abzugSperre.js:23",
    "text_de": "Export und Abschluss gesperrt, solange Vorschuss-/Kraftstoff-/Fuhrpark-Abzüge laden oder fehlerhaft sind; ebenso DATEV ohne AZK-Kette (azkAuszahlungRegel.js:224).",
    "als_regler_de": "Keine Stufe: Datenvollständigkeits-Garde, für jede Stufe ≥ 4 Voraussetzung."
   },

@@ -397,7 +397,7 @@
      "schreibt": "fgVorschlagRepository.speichern (Fahrgemeinschaft-Vorschläge) + zwilling_szenario_angewendet",
      "profil": "chefin",
      "auch": [],
-     "rechtZeile": "src/modules/fahrgemeinschaft/repository.js:699",
+     "rechtZeile": "src/modules/fahrgemeinschaft/repository.js:701",
      "schirm": "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:73",
      "stufen": {
       "1": "Regler ohne Wirkung: keine Stufe gelesen.",
@@ -586,7 +586,7 @@
    },
    "signal": {
     "name": "monatsLernen().vorschlag",
-    "beleg": "src/modules/zwillingRegler/q5t7/tempo.js:180"
+    "beleg": "src/modules/zwillingRegler/q5t7/tempo.js:181"
    },
    "schritte": [
     {
@@ -717,7 +717,7 @@
    "id": "ROW.monatsLernen",
    "art": "nie_gelesen",
    "regler": "Autonomiestufe (Katalog) für Gesamt-Soll",
-   "beleg": "src/modules/zwillingRegler/q5t7/tempo.js:180",
+   "beleg": "src/modules/zwillingRegler/q5t7/tempo.js:181",
    "anschluss_de": "Stufe der Monatsschleife lesen; ab Stufe 4 Vorschlag innerhalb Spanne selbst setzen."
   },
   {
@@ -793,7 +793,7 @@
    "id": "S7.stimmeLohnMarke",
    "art": "lohn_markierung",
    "deckel": 1,
-   "beleg": "src/modules/zwillingRegler/raccord7/stimme.js:79",
+   "beleg": "src/modules/zwillingRegler/raccord7/stimme.js:80",
    "text_de": "Beste Aktion einer Regel in ZWILLING_GESCHUETZT wird als schutz lohn gekennzeichnet.",
    "als_regler_de": "Kennzeichnung an den Katalog-Schutz koppeln (katalog.js schutz → Deckel 1)."
   },
@@ -856,7 +856,7 @@
    "marke": "Lohn — D-LOHN"
   },
   {
-   "beleg": "src/modules/zwillingRegler/raccord7/stimme.js:88",
+   "beleg": "src/modules/zwillingRegler/raccord7/stimme.js:89",
    "text_de": "Mitarbeiter-Band schließt Fäden vorschuss, kf-abzug, bussgeld, mat-verlust aus.",
    "marke": "Lohn — D-LOHN"
   }
@@ -970,7 +970,7 @@
    "beleg": "src/modules/zwillingRegler/q6/fgUebernehmen.js:70",
    "schreibt": "fgVorschlagRepository.speichern (Vorschläge eines Tages ersetzt)",
    "profil": "chefin",
-   "rechtZeile": "src/modules/fahrgemeinschaft/repository.js:699"
+   "rechtZeile": "src/modules/fahrgemeinschaft/repository.js:701"
   },
   {
    "id": "n3.prognoseIstMerken",

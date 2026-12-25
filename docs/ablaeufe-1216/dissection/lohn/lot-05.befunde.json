@@ -161,7 +161,7 @@
      "regler": {
       "wo": "katalog",
       "ebene": "ablauf",
-      "beleg": "src/lib/zwilling/katalog.js:153"
+      "beleg": "src/lib/zwilling/katalog.js:154"
      },
      "schutz": "S-freigabe-sperren"
     },
@@ -195,7 +195,7 @@
      "regler": {
       "wo": "katalog",
       "ebene": "ablauf",
-      "beleg": "src/lib/zwilling/katalog.js:153"
+      "beleg": "src/lib/zwilling/katalog.js:154"
      },
      "schutz": "S-katalog-paie-funktion"
     },
@@ -335,7 +335,7 @@
      "regler": {
       "wo": "katalog",
       "ebene": "ablauf",
-      "beleg": "src/lib/zwilling/katalog.js:153"
+      "beleg": "src/lib/zwilling/katalog.js:154"
      },
      "schutz": "S-katalog-paie-funktion"
     }
@@ -470,7 +470,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Änderung einer Einstellung im Lohn-Bereich.",
-    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2055"
+    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2056"
    },
    "erkennung": {
     "heute": null,
@@ -493,7 +493,7 @@
       "master"
      ],
      "rechtZeile": "src/modules/lohn/repository.js:1050",
-     "schirm": "src/modules/lohn/components/LohnBereich.jsx:2055",
+     "schirm": "src/modules/lohn/components/LohnBereich.jsx:2056",
      "stufen": {
       "1": "Regler ohne Wirkung: keine Glocke, kein Fakt – eine Regeländerung mit Geldwirkung bleibt still (anders als VMA/Kondition).",
       "2": "Regler ohne Wirkung: kein Vorschlag.",
@@ -539,7 +539,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Speichern der VMA-Regel in den Konditionen.",
-    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2240"
+    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2241"
    },
    "erkennung": {
     "heute": null,
@@ -562,7 +562,7 @@
       "master"
      ],
      "rechtZeile": "src/modules/lohn/repository.js:748",
-     "schirm": "src/modules/lohn/components/LohnBereich.jsx:2240",
+     "schirm": "src/modules/lohn/components/LohnBereich.jsx:2241",
      "stufen": {
       "1": "Regler ohne Wirkung: Glocke an chefin und lohn (src/modules/lohn/repository.js:806), aber kein Zwilling-Fakt.",
       "2": "Regler ohne Wirkung: kein Vorschlag.",
@@ -603,7 +603,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Eintrag unter ‚Konditionen mit Gültig-ab‘ oder Verlassen eines Feldes der alten Stundenlohn-Tabelle, wenn ein geschlossener Monat getroffen wäre.",
-    "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:124"
+    "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:126"
    },
    "erkennung": {
     "heute": "src/modules/lohn/stundenlohnTabelle.js:96 (stundenlohnWeg entscheidet Grundbestand vs. Kondition)",
@@ -660,7 +660,7 @@
       "master"
      ],
      "rechtZeile": "src/modules/lohn/repository.js:867",
-     "schirm": "src/modules/lohn/components/KonditionenGueltigAb.jsx:124",
+     "schirm": "src/modules/lohn/components/KonditionenGueltigAb.jsx:126",
      "stufen": {
       "1": "Regler ohne Wirkung: Glocken an chefin/lohn, kein Zwilling-Fakt.",
       "2": "Regler ohne Wirkung: kein Vorschlag.",
@@ -706,7 +706,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Rücknahme einer Kondition mit Grund.",
-    "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:134"
+    "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:136"
    },
    "erkennung": {
     "heute": null,
@@ -729,7 +729,7 @@
       "master"
      ],
      "rechtZeile": "src/modules/lohn/repository.js:940",
-     "schirm": "src/modules/lohn/components/KonditionenGueltigAb.jsx:134",
+     "schirm": "src/modules/lohn/components/KonditionenGueltigAb.jsx:136",
      "stufen": {
       "1": "Regler ohne Wirkung: Glocken, kein Zwilling-Fakt.",
       "2": "Regler ohne Wirkung: kein Vorschlag.",
@@ -1530,7 +1530,7 @@
    "id": "RW-katalog-schutz-paie",
    "art": "gelesen_ohne_wirkung",
    "regler": "katalog.js niveau + SCHUTZ_ABLAUF/SCHUTZ_FUNKTION ‚paie‘",
-   "beleg": "src/lib/zwilling/katalog.js:232",
+   "beleg": "src/lib/zwilling/katalog.js:233",
    "anschluss_de": "Der Katalog rechnet für monatsabschluss_lohn und jede personal_lohn-Stufe aktion ‚vorbereiten‘ (Deckel 1), aber kein Lohncode konsumiert diese Aktion; der Deckel ist heute folgenlos, weil der Zwilling in der Paie nichts vorbereitet."
   },
   {
@@ -1553,7 +1553,7 @@
    "id": "S-katalog-paie-ablauf",
    "art": "garde_1",
    "deckel": 1,
-   "beleg": "src/lib/zwilling/katalog.js:153",
+   "beleg": "src/lib/zwilling/katalog.js:154",
    "text_de": "SCHUTZ_ABLAUF monatsabschluss_lohn (und urlaub_antrag) tragen ‚paie‘: jede Stufe höchstens Niveau 1, Aktion ‚vorbereiten‘ (katalog.js:232).",
    "als_regler_de": "Deckel je Ablauf als Regler ‚Paie-Obergrenze‘ (Standard 1 = heute); Stufe 2 = Vorschlag am Lohn-Schirm, Stufe 3 = Freigabe nach Ja über sammelFreigeben(nur), 4/5 nur mit Inhaberfreigabe."
   },
@@ -1561,7 +1561,7 @@
    "id": "S-katalog-paie-funktion",
    "art": "garde_1",
    "deckel": 1,
-   "beleg": "src/lib/zwilling/katalog.js:154",
+   "beleg": "src/lib/zwilling/katalog.js:155",
    "text_de": "SCHUTZ_FUNKTION personal_lohn ‚paie‘: jede Katalog-Stufe der Funktion Personal/Lohn in allen 53 Modellen auf Niveau 1 gedeckelt.",
    "als_regler_de": "Regler je Funktion personal_lohn mit Standard 1; pro Ablauf überschreibbar (z. B. Stundenzettel-Glocke Stufe 4 erlaubt, Freigabe max. 3)."
   },
@@ -1577,7 +1577,7 @@
    "id": "S-monat-zu",
    "art": "lohn_0",
    "deckel": 0,
-   "beleg": "src/modules/lohn/repository.js:477",
+   "beleg": "src/modules/lohn/repository.js:478",
    "text_de": "monatZu (abschlussRepository.istGeschlossen) sperrt Freigabe (src/modules/lohn/repository.js:589), Rücknahme (src/modules/lohn/repository.js:662), VMA (src/modules/lohn/repository.js:759), Kondition (src/modules/lohn/repository.js:881), Sonderfall (sonderfall.js:77), Urlaubskürzung (urlaubKuerzungRepository.js:28) und Zuschlagssätze (zuschlagSaetze.js:150) – für jeden, auch den Menschen.",
    "als_regler_de": "Kein Autonomieregler: bleibt Deckel 0 für Zwilling und Mensch; einziger Ausweg ‚Monat wieder öffnen‘ (Menschengeste)."
   },
@@ -1585,7 +1585,7 @@
    "id": "S-freigabe-sperren",
    "art": "lohn_0",
    "deckel": 0,
-   "beleg": "src/modules/lohn/repository.js:596",
+   "beleg": "src/modules/lohn/repository.js:597",
    "text_de": "Dokument- (src/modules/lohn/repository.js:596), Klärungs- (src/modules/lohn/repository.js:603) und ohne-Satz-Sperre (src/modules/lohn/repository.js:609) verbieten die Freigabe eines Mitarbeiters; Sammelfreigabe gleich (src/modules/lohn/sammelfreigabe.js:133-137).",
    "als_regler_de": "Bleibt harte Bedingung; als Regler nur die Frage, ob der Zwilling bei Wegfall aller Sperren informieren (1) oder vorschlagen (2) darf."
   },
@@ -1617,7 +1617,7 @@
    "id": "S-lohnkosten-geste",
    "art": "garde_geste",
    "deckel": 4,
-   "beleg": "src/modules/statistik/lohnkosten.js:182",
+   "beleg": "src/modules/statistik/lohnkosten.js:179",
    "text_de": "Der automatische Dépôt state:lohnkosten wartet auf erste Geste/Ladefenster (nachLadefenster) und schreibt mit ohneGeste:true, im Team-Modus erst nach gelesenen Rechten; ein abgelehnter Dépôt wird bis Stand-/Rechtewechsel gesperrt (src/modules/statistik/lohnkosten.js:263).",
    "als_regler_de": "Regler ‚Lohnkosten automatisch ablegen‘ mit Standard 4 (heute); 1 = nur Hinweis ‚Aggregat veraltet‘, 3 = Ablegen nach Ja."
   }
@@ -1663,7 +1663,7 @@
    "quelle": "D4",
    "eintrag": "verwaltung.dokumentPruefen: freigabeMeldungen (AV-22) – EL und Lohn erfahren die Entsperrung",
    "ablauf": "DL.lohn.freigabe",
-   "beleg": "src/modules/lohn/repository.js:596"
+   "beleg": "src/modules/lohn/repository.js:597"
   },
   {
    "quelle": "D4",
