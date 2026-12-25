@@ -1835,7 +1835,7 @@
      },
      "ausfuehrung": {
       "1": "src/modules/assistent/handeln.js:183",
-      "2": "src/lib/assistent/wissen/vollHandeln.js:160",
+      "2": "src/lib/assistent/wissen/vollHandeln.js:161",
       "3": "src/modules/assistent/handeln.js:151",
       "4": "Regler ohne Wirkung — rien ne prépare un brouillon sans phrase humaine (stellen AssistentFrage.jsx:446 est le seul départ)",
       "5": "Regler ohne Wirkung — lernenRepository ne fait que réordonner les exemples (lernenRepository.js:87)"
@@ -1853,7 +1853,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "niveau de la ligne du catalogue autonomieVon src/lib/assistent/wissen/vollHandeln.js:108 (zwilling_autonomie_lesen) ; contrôles handeln.js:150 (ArbZG, plan, destinataire)",
+      "daten": "niveau de la ligne du catalogue autonomieVon src/lib/assistent/wissen/vollHandeln.js:109 (zwilling_autonomie_lesen) ; contrôles handeln.js:150 (ArbZG, plan, destinataire)",
       "schwelle": "niveau ≥ 4 ET aucun contrôle « verweigert » ET ArbZG frei ; plan-schreiben seulement sur une ligne libre (planTuerDarf)",
       "sichtbar": "compte rendu AuftragKarte + Verlauf assistent_anfrage_gesendet (src/lib/assistent/auftragLauf.js:268) + ligne Aufträge",
       "zurueck": "rueckgaengigAusfuehren src/lib/assistent/auftragLauf.js:328"
@@ -1867,9 +1867,9 @@
      },
      "ausfuehrung": {
       "1": "src/modules/assistent/components/AuftraegeListe.jsx:79",
-      "2": "src/lib/assistent/wissen/vollHandeln.js:160",
+      "2": "src/lib/assistent/wissen/vollHandeln.js:161",
       "3": "src/modules/assistent/components/AssistentFrage.jsx:620",
-      "4": "Regler ohne Wirkung — gelesen ohne Wirkung : à niveau ≥ 4 la carte attend quand même le Ja (wartetAufJa: true, src/lib/assistent/wissen/vollHandeln.js:153)",
+      "4": "Regler ohne Wirkung — gelesen ohne Wirkung : à niveau ≥ 4 la carte attend quand même le Ja (wartetAufJa: true, src/lib/assistent/wissen/vollHandeln.js:154)",
       "5": "Regler ohne Wirkung — jaMessen écrit la mesure mais ne règle aucun niveau (vollHandelnTueren.js:16)"
      }
     },
@@ -1941,7 +1941,7 @@
    "domaene": "plan",
    "regler": {
     "wo": [
-     "src/lib/assistent/wissen/vollHandeln.js:143 (autonomieAnwenden : niveau de la ligne vs STUFE_NOETIG l.64)",
+     "src/lib/assistent/wissen/vollHandeln.js:144 (autonomieAnwenden : niveau de la ligne vs STUFE_NOETIG l.64)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:139 (zwilling_autonomie_setzen, Chefin)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:107 (zwilling_autonomie_grenze)",
      "src/modules/assistent/handeln.js:63 (josan.handeln)",
@@ -2026,7 +2026,7 @@
    "domaene": "verw",
    "regler": {
     "wo": [
-     "src/lib/assistent/wissen/vollHandeln.js:143",
+     "src/lib/assistent/wissen/vollHandeln.js:144",
      "src/modules/assistent/vollHandelnTueren.js:72 (josan:voll_handeln_1213)"
     ],
     "granularite": "ablauf"
@@ -3101,7 +3101,7 @@
  ],
  "bugs": [
   {
-   "ou": "src/lib/assistent/wissen/vollHandeln.js:153",
+   "ou": "src/lib/assistent/wissen/vollHandeln.js:154",
    "quoi": "À niveau ≥ 4 la carte attend quand même le Ja (wartetAufJa: true) : niveau 4 sans effet."
   },
   {
@@ -3138,7 +3138,7 @@
    "schritt": 2,
    "stufe": 4,
    "fall": "gelesen ohne Wirkung",
-   "brancher": "gelesen ohne Wirkung : à niveau ≥ 4 la carte attend quand même le Ja (wartetAufJa: true, src/lib/assistent/wissen/vollHandeln.js:153)"
+   "brancher": "gelesen ohne Wirkung : à niveau ≥ 4 la carte attend quand même le Ja (wartetAufJa: true, src/lib/assistent/wissen/vollHandeln.js:154)"
   },
   {
    "ablauf": "D4.assistent.auftragMitJa",
@@ -3365,7 +3365,7 @@
    "quoi": "un contrôle verweigert retire le Ja"
   },
   {
-   "ou": "src/lib/assistent/wissen/vollHandeln.js:148",
+   "ou": "src/lib/assistent/wissen/vollHandeln.js:149",
    "plafond": "STUFE_NOETIG",
    "quoi": "ausfuehren exige stufe 3 de la ligne"
   },

@@ -2725,7 +2725,7 @@
   },
   "D5.ketten.ersatzAbgelehnt": {
    "domaene": "netz",
-   "deckel": 1,
+   "deckel": 3,
    "gesten": 1,
    "paie": false
   },

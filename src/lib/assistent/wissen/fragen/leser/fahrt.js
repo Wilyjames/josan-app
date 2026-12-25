@@ -15,7 +15,7 @@ const mehrere = (x) => x.f.zeit.genannt === "woche" || x.f.zeit.genannt === "spa
 const tageDer = (x) => { if (!x.f.zeit.genannt && /#voll/.test(x.f.text)) return Array.from({ length: 7 }, (_, i) => plusTage(x.heute, i)); if (!mehrere(x)) return [tagDer(x)]; const z = zeitraum(x.f), t = []; for (let d = z.von; d <= z.bis; d = plusTage(d, 1)) if (d >= x.heute || z.bis < x.heute) t.push(d); return t; };
 const wort = (x) => (!x.f.zeit.genannt && /#voll/.test(x.f.text) ? "In den nächsten 7 Tagen" : mehrere(x) ? zeitraum(x.f).wort : tagWort(tagDer(x)));
 /** Beide Register, jedes Auto einmal (fahrtenTag1225.js : dieselbe Regel wie der Schirm und Smart). */
-const fahrten = (x, tag) => fahrtenAm(x.q.fahrtListe.gemeinschaften, x.q.fahrtListe.hand, tag, x.heute);
+export const fahrten = (x, tag) => fahrtenAm(x.q.fahrtListe.gemeinschaften, x.q.fahrtListe.hand, tag, x.heute);
 const autoVon = (x, f) => liste(f.mitfahrer).length ? `, dabei: ${liste(f.mitfahrer).map((m) => txt(m.name)).join(", ")}` : ", allein";
 /** Was an dieser Fahrt nicht stimmt, mit derselben Regel wie die Karte im Schirm (fgAktualitaet) : der Plan des Tages und das Fahrzeug. Ohne gelesenen Plan kein Wort dazu. */
 export function probleme(x, f) {

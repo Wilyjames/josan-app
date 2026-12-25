@@ -15,7 +15,7 @@
 //  Cache mémoire best-effort, rafraîchi toutes les 5 minutes —
 //  un rollback d'équipe se propage donc sans action utilisateur.
 // ============================================================
-import { DEMO, schreibQuittungTeamSetzen, offlineSensibelSetzen } from "../lib/storage.js"; import { kollisionSpurSetzen } from "../lib/kollisionSpur.js"; import { fehlerZaehlerSetzen } from "../lib/fehlerZaehler.js"; import { autopilotKarteGekommen } from "../lib/autopilot/autopilot.js"; import { vernetzungKarteGekommen } from "../lib/vernetzung/leser.js"; import "../lib/vernetzung/leserRpc.js";   // C21   // 29.10 Kollisions-Spur (ligne neutre : fichier cité par numéro de ligne)
+import { DEMO, schreibQuittungTeamSetzen, offlineSensibelSetzen } from "../lib/storage.js"; import { betriebswerteMerken, BETRIEBSWERT_KEYS } from "../lib/betriebswerte1225.js"; import { kollisionSpurSetzen } from "../lib/kollisionSpur.js"; import { fehlerZaehlerSetzen } from "../lib/fehlerZaehler.js"; import { autopilotKarteGekommen } from "../lib/autopilot/autopilot.js"; import { vernetzungKarteGekommen } from "../lib/vernetzung/leser.js"; import "../lib/vernetzung/leserRpc.js";   // C21   // 29.10 Kollisions-Spur (ligne neutre : fichier cité par numéro de ligne)
 import { vorLesenNachKarte, vorLesenVorKarte } from "./vorLesenKarte1223.js"; import { istSitzungTot, sitzungTotMelden } from "../lib/sitzung-tot.js"; import { sitzungsPoll, sitzungDa } from "./sitzungsPoll.js";   // 30.10 K1-ABGEMELDET-POLL (ligne neutre)
 import { spiegelStandSetzen } from "./quellenRegister.js"; import { cacheQuelle } from "./queryClient.js"; import { setRollenSchalter } from "../lib/roles.js"; setRollenSchalter(readFromKarte); import { schalterLeserSetzen, schalterWertGemerkt } from "../lib/schalterKarte.js"; schalterLeserSetzen(readFromKarte);   /* T40 B : la règle lit la MÊME carte par le lecteur pur */ import { setMenueSchalterLeser } from "../lib/rechteSpeicher.js"; setMenueSchalterLeser((d) => schalterAn(d) === true);   /* A2-droits-04 : rechte:menue_erst_nach_tabelle (AUS) */ import { perfStartLeserSetzen } from "../lib/imLeerlauf.js"; perfStartLeserSetzen((d) => schalterAn(d) === true);   /* H4 + H6 (41, PERF) : UN SEUL lecteur pour tous les interrupteurs perf:* (perf:start_nach_laden, perf:ma_heute_wartet) — fiches docs/schalter/perf-start-nach-laden.md et perf-ma-heute-wartet.md ; AUS tant que la carte ne dit pas « an » */   // 28.10 EXT-33 A04 : le cache suit la source ; 11.11 U-ROLES-D1 : roles.js reçoit le lecteur de la carte (stammdaten.schreiben_ohne_plan, AUS par défaut)
 
@@ -60,14 +60,14 @@ function ladeKonfig() {
       // rapprochement à la lecture suit l'état des copies serveur
       // (quellenRegister.abgleichBeimLesen), sans aller-retour de plus.
       const { data, error, status } = await mitFrist(supabase.from("app_config")
-        .select("key,value").in("key", ["read_from", "kv_spiegel", "kollision_spur", "schreib_quittung"]));   // 29.10 : + le Schalter de la Kollisions-Spur, même lecture ; 30.10 K3-GPT-S03 : + celui de la Schreib-Quittung
+        .select("key,value").in("key", ["read_from", "kv_spiegel", "kollision_spur", "schreib_quittung", ...BETRIEBSWERT_KEYS]));   // 29.10 : + le Schalter de la Kollisions-Spur, même lecture ; 30.10 K3-GPT-S03 : + celui de la Schreib-Quittung
       // n°339 — BALAYAGE DE FAMILLE : `error` n'était même pas destructuré.
       // Cette lecture repart toutes les 5 minutes ; sur une session morte
       // elle échouait en silence et l'app se rabattait sur 'kv' — la bonne
       // valeur aujourd'hui, mais pour la mauvaise raison, et sans témoin.
       const tot = istSitzungTot(error, status); if (tot) sitzungTotMelden();
       if (error || !Array.isArray(data)) { if (!konfig) konfigSetzen(null); return tot; }   // L-REFUS-6 · T-03 (11.11) : une relecture TOMBÉE (réseau, 5xx) garde la carte déjà lue — sinon 5 min en « kv » en pleine session (lecture ET écriture changent de chemin)   // 30.10 K1-ABGEMELDET-POLL : `true` (401) arrête la relecture, cf. ./sitzungsPoll.js
-      const zeile = (k) => data.find((z) => z && z.key === k);
+      const zeile = (k) => data.find((z) => z && z.key === k); betriebswerteMerken(data);
       konfigGeantwortet = true; konfigSetzen((zeile("read_from") && zeile("read_from").value) || null);   schalterMerken((zeile("read_from") && zeile("read_from").value) || null); bootSchalterMerken((zeile("read_from") && zeile("read_from").value) || null);   // off-l-03 ③ : la dernière valeur LUE des interrupteurs « hors ligne » reste sur l'appareil
       if (konfig && konfig["perf:start_motoren_1223"] === "an") import("../lib/motorReihe1223.js").then((m) => m.verkehrZaehlen(supabase)).catch(() => {});   // Z5 23.12 : les surveillants partent quand l'écran a fini de lire
       vorLesenNachKarte(supabase, konfig); if (konfig && konfig["perf:start_lesen_1223"] === "an") import("../lib/startLesen1223.js").then((m) => m.startFensterAuf(supabase)).catch(() => {});   // Z5 23.12 : le démarrage ne redemande pas ce qu'il vient de lire ; Z4 23.12 : le téléphone du Mitarbeiter lit pendant que le code arrive
