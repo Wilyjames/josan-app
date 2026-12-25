@@ -13,7 +13,7 @@ const autos = (s) => [...new Set([...txt(s).matchAll(FZ)].map((m) => { const z =
 const schoen = (a) => a.replace(/^\p{L}/u, (c) => c.toUpperCase());
 
 /** Les lignes qui répètent la phrase telle quelle ne prouvent pas que la carte l'a comprise. */
-const ECHO = /^(?:satz|notiz)$/iu, FREI = /^(?:text|aufgabe|beschreibung|dein anliegen|dazu|grund|woran|problem|frage|abweichung|nachricht|meldung|bitte)$/iu;
+const ECHO = /^(?:satz|notiz)$/iu, FREI = /^(?:text|aufgabe|beschreibung|dein anliegen|dazu|grund|woran|problem|frage|abweichung|nachricht|meldung|bitte|schaden|panne)$/iu;
 const RELAIS = /nachricht|weitergeben|weitersagen|anliegen|aufgabe|erinner|fragen|anschreiben|sag mir/iu;
 const flach = (x) => (x == null ? [] : typeof x === "object" ? Object.entries(x).flatMap(([n, v]) => (/^(?:satz|frage|roh|lesart)$/iu.test(n) ? [] : flach(v))) : [String(x)]);
 const zeilenVon = (b) => ((b && b.entwurf && b.entwurf.zeilen) || []).filter((z) => Array.isArray(z));
@@ -98,10 +98,11 @@ export function deckung(saetze, b, { welt = null, jetzt = new Date(), kontext = 
     return nein("frage", "Das klingt wie eine Frage. Die Karte hätte aber etwas eingetragen.", dazu);
   }
   const tat = [titel, wert(b, /^was$/iu)].filter(Boolean).join(", "); for (const [t, braucht] of DAZU) if (t.test(tat) && !braucht.test(s)) return nein("verb", `Gelesen habe ich „${wert(b, /^was$/iu) || titel}“, das hast du nicht gesagt.`, besser(s, welt, jetzt, kontext && kontext.drole));
-  if (WEG.test(s) && !relais && !WEG_KARTE.test(K)) return nein("verb", `Du willst etwas wegnehmen, „${titel}“ würde etwas eintragen.`);
+  if (WEG.test(s) && !relais && !WEG_KARTE.test(`${fest} ${wert(b, /^was$/iu)}`)) return nein("verb", `Du willst etwas wegnehmen, „${titel}“ würde etwas eintragen.`);
   if (ZU.test(s) && !relais && AUFMACHEN.test(titel) && !ZU_KARTE.test(`${titel} ${(a.schritte || []).map((x) => x && x.text).join(" ")}`)) return nein("verb", `Du willst etwas schließen, „${titel}“ würde etwas Neues eintragen.`, /mangel|abweichung/iu.test(s) ? [{ text: "Offene Abweichungen zeigen", frage: "Welche Abweichungen sind offen?" }] : []);
   if (SPERR.test(s) && !relais && !SPERR_KARTE.test(K)) return nein("verb", `Du sagst „sperren“, gelesen habe ich „${titel}“.`);
 
+  const tagDort = /:vorbereitet$/u.test(txt(a.id)) ? /^(\d{2})\.(\d{2})\.(\d{4})/u.exec(wert(b, /^(?:tag|datum)$/iu)) : null; if (tagDort) { const t = new RegExp(`(?:^|[\\s,(])(${TAGWORT})(?=$|[\\s,.!?)])`, "iu").exec(datumZahlen(s)), iso = t ? tagLesen(t[1], jetzt) : null; if (iso && iso !== `${tagDort[3]}-${tagDort[2]}-${tagDort[1]}`) return nein("tag", `Du sagst „${t[1]}“, auf der Karte steht der ${tagDort[0]}.`); }   // les cartes préparées ne passent plus par la vieille garde
   for (const x of autos(s)) { const [art, nr] = x.split(" "), z0 = wert(b, /^(?:fahrzeug|auto|wagen)$/iu), z = z0 && !autos(z0).length ? nameZu(z0, welt) : z0, wo = klein(z || K); if (z0 && !z) continue; if (!new RegExp(`${art}\\s*(?:nr\\.?\\s*)?0*${nr}(?!\\d)`, "iu").test(wo.replace(/(kasten|klein)\s+wagen/gu, "$1wagen")) && !(!z && autos(K).includes(x))) return nein("fahrzeug", z ? `Du sagst „${schoen(x)}“, auf der Karte steht ${z.split(" · ")[0]}.` : `Den ${schoen(x)} finde ich in „${titel}“ nicht wieder.`, ma && z ? [{ text: `${schoen(x)}: dem Büro schreiben`, frage: `Schreib dem Büro: ${schoen(x)}: ${selbst}` }, { text: `${z.split(" · ")[0].replace(/\s*\([^)]*\)/gu, "")} ist gemeint`, frage: selbst.replace(FZ, ` ${z.split(" · ")[0].replace(/\s*\([^)]*\)/gu, "")}`).trim() }] : [], { buero: !(ma && z) }); }
   const Wo = ma && welt && welt.ma && Array.isArray(welt.ma.weeks) ? { data: { weeks: welt.ma.weeks } } : welt; for (const ort of orteImSatz(s, Wo)) { const erst = klein(ort).split(/[\s-]+/u)[0]; if (!k.includes(erst)) return nein("ort", `${ort} finde ich in „${titel}“ nicht wieder.`); }
   for (const d of DINGE) if (klein(s).replace(/(absperr|warn|hand|funk)\s+(?=\p{L})/gu, "$1").includes(d) && !eng.includes(d.slice(0, Math.max(4, d.length - 1)))) return nein("artikel", `„${(new RegExp(`\\p{L}*${d}\\p{L}*`, "iu").exec(s) || [d])[0]}“ finde ich in „${titel}“ nicht wieder.`);
