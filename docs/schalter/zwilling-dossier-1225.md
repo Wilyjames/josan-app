@@ -43,14 +43,6 @@ Code : `src/modules/planspielFassung/josan/dossierPost.js`, page `seite/dossier.
 
 Fuhrpark, Material, Unterkunft et Fahrgemeinschaft (`beweis-ressourcen.js`) : jugés par le modèle qui a montré le problème, sur des sources relues. Une chose disparue ne compte comme réglée que si la source la connaît.
 
-Pour une cause sans lecteur (Leistungsnachweis, Rechnung, Lohn …), rien n'est affirmé : la ligne reste comme hier. La liste est dans `beweis-leser.js`.
-
-## Material laut Sicherungsplan (A4, 25.12.2026)
-
-- `planbedarf:<Dossier>` a maintenant sa relecture (`beweis-ressourcen.js`) : tant qu'un article n'est dans aucune Schicht, la fenêtre dit « Noch offen: Im Wochenplan fehlt noch … » et rend ses boutons, aussi après « Bestellung vormerken ».
-- La commande est une tâche à part : réserver le reste ne la ferme plus. Une commande déjà ouverte chez le Material n'est pas notée une deuxième fois, qui que ce soit qui appuie (`bestellt.js`).
-- Le profil Material ne lit pas la liste des Sicherungspläne (`schreiben.plan`) : il voit le besoin dès que les articles sont réservés dans le Wochenplan, ou par la tâche de commande.
-
 Rechnung, Zahlung, Lohn, Stunden, Durchführung, Nachweis et Schulung (`beweis-geld.js`) : jugés par le calcul des portes, sur des sources relues. Une Aufgabe donnée, ou un Termin de Schulung posé, dit ce qui manque encore, jamais « geprüft ».
 
 Pour une cause sans lecteur (Kosten ohne Baustelle, Defizit, Projekt …), rien n'est affirmé : la ligne reste comme hier. La liste est dans `beweis-leser.js`.
@@ -66,3 +58,9 @@ Pour une cause sans lecteur (Kosten ohne Baustelle, Defizit, Projekt …), rien 
 5. C'est à la personne et à son profil : gardé dans la mémoire du compte (`josan_gedaechtnis`), des noms de solutions et un nombre, jamais une chose ni un nom.
 6. « Das habe ich gelernt » (clé `zwilling:ein_gedaechtnis_1224`) le montre et le compte avec le reste, avec « Vergessen ».
 7. La ville : l'ordre appris n'est envoyé qu'à une page qui le demande (`lernt: true`), parce qu'elle doit montrer la raison.
+
+## Material laut Sicherungsplan (A4, 25.12.2026)
+
+- `planbedarf:<Dossier>` a maintenant sa relecture (`beweis-ressourcen.js`) : tant qu'un article n'est dans aucune Schicht, la fenêtre dit « Noch offen: Im Wochenplan fehlt noch … » et rend ses boutons, aussi après « Bestellung vormerken ».
+- La commande est une tâche à part : réserver le reste ne la ferme plus. Une commande déjà ouverte chez le Material n'est pas notée une deuxième fois, qui que ce soit qui appuie (`bestellt.js`).
+- Le profil Material ne lit pas la liste des Sicherungspläne (`schreiben.plan`) : il voit le besoin dès que les articles sont réservés dans le Wochenplan, ou par la tâche de commande.
