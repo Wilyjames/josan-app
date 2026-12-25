@@ -9,7 +9,7 @@ import { darfPlanspiel } from "../rechte/planspielRechte.js";
 import { KANAL, LOEST_SCHALTER, VERSION, URSACHEN, dingeRein, ids } from "../../../lib/zwilling/loesen/vertrag.js";
 import { knoepfeFuer } from "../../../lib/zwilling/loesen/register.js";
 import { ausfuehren, kannZurueck, machbarLesen, wahlLesen, werJetzt, wissenLesen, zuruecknehmen } from "../../../lib/zwilling/loesen/ausfuehren.js";
-import { beweisStarten } from "../../../lib/zwilling/loesen/beweis-lauf.js";
+import { beweisStarten, dossierAn } from "../../../lib/zwilling/loesen/beweis-lauf.js";
 import { schrittWort } from "../../../lib/zwilling/loesen/beweis.js";
 import { erinnertLesen } from "../../../lib/zwilling/loesen/erinnern.js";
 import { pfad as adresseVon, schirmName } from "../direkt/gesten/tabelle.js";
@@ -17,7 +17,7 @@ import { schalterAn } from "../../../lib/schalterKarte.js";
 import { fristText } from "../../../lib/zwilling/dossierLoesungen1225.js";
 
 export const AN_MARKE = "josan-planspiel-loesen-an", ARTEN = Object.freeze(["loesung-lesen", "loesung-wahl", "loesung-tun", "loesung-zurueck", "loesung-nachlesen", "dossier-lesen", "loesung-zurueck-geht"]);
-const dossierAn = () => { try { return schalterAn("zwilling:dossier_1225") === true; } catch { return false; } }, rechner = () => import("../../zwillingFolgen/dossierRechnen.js");
+const rechner = () => import("../../zwillingFolgen/dossierRechnen.js");
 export const loestAn = (an = schalterAn) => { try { return an(LOEST_SCHALTER) === true; } catch { return false; } };
 const TAKT = 20000, MERKEN = 200, txt = (v, n = 80) => (typeof v === "string" || typeof v === "number" ? String(v).slice(0, n) : "");
 
