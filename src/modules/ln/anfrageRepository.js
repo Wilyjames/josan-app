@@ -144,11 +144,13 @@ const _lnAnfrageRepositoryRoh = {
 
   /** Réclamations ouvertes qui concernent CE Mitarbeiter (côté Anträge). */
   async fuerMitarbeiter(maId, name) {
-    const liste = await this.list(); let ln = null; if (lnAnfrageMaErfuelltAn()) { try { ln = await sGet("state:ln", {}); } catch { ln = null; } }   // NUIT 1121, sous ln:anfrage_ma_erfuellt_1121 (AUS : aucune lecture de plus) : state:ln (= LN_KEY, toujours écrit au dépôt) ; sans lecture, rien n'est caché
-    return liste.filter((a) => a.status === "offen" && !lnAnfrageErfuellt(a, ln)   // NUIT 1121 : il a livré APRÈS la demande — sa carte n'est plus « offen » (anfrageErfuellt.js)
-      // n°321 : une réclamation qu'on ne rattache pas est une réclamation que
-      // son destinataire ne voit jamais.
+    // n°321 : une réclamation qu'on ne rattache pas est une réclamation que
+    // son destinataire ne voit jamais.
+    const meine = (await this.list()).filter((a) => a.status === "offen"
       && (a.empfaenger || []).some((e) => (e && e.id && maId ? e.id === maId : !!(e && e.name && gleicherName(e.name, name)))));   // M3 AUDIT C16 (08.12) : un destinataire qui porte une id se reconnaît à son id — son homonyme (autre id) ne voit plus la demande ; le nom ne décide que sans id
+    if (!meine.length) return meine;   // K7 25.12.2026 : rien d'ouvert pour cette personne → state:ln, que l'ouverture vient de lire, n'est pas relu
+    let ln = null; if (lnAnfrageMaErfuelltAn()) { try { ln = await sGet("state:ln", {}); } catch { ln = null; } }   // NUIT 1121, sous ln:anfrage_ma_erfuellt_1121 (AUS : aucune lecture de plus) : state:ln (= LN_KEY, toujours écrit au dépôt) ; sans lecture, rien n'est caché
+    return meine.filter((a) => !lnAnfrageErfuellt(a, ln));   // NUIT 1121 : il a livré APRÈS la demande — sa carte n'est plus « offen » (anfrageErfuellt.js)
   },
 };
 // Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin

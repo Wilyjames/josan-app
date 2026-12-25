@@ -6,8 +6,10 @@
 //    offen      die Quelle ist gelesen, das Problem steht noch (wieder) da   die Knöpfe kommen zurück, die Sache steht wieder oben
 //    ungelesen  die Quelle ließ sich nicht lesen                            nie ein Erfolg : « Noch nicht nachgelesen » mit « Neu lesen »
 //  Vier Schritte, jeder für sich : eingetragen, gesendet, zugesagt, geprüft. Was niemand gelesen hat, steht nicht da.
-//  LAGE je Sache (vom Leser) : { offen: true | false, grund?, eingetragen?, gesendet?, zugesagt? } (true | false ; fehlt : hier gibt es diesen Schritt nicht) ; null : nicht gelesen.
+//  LAGE je Sache (vom Leser) : { offen: true | false, grund?, wartet? (getan, es hängt nur noch an jemandem), eingetragen?, gesendet?, zugesagt? } (true | false ; fehlt : hier gibt es diesen Schritt nicht), weiter: true (wer gedrückt hat, kann hier selbst weitermachen : die Knöpfe kommen auch nach einer Bitte zurück) ; null : nicht gelesen.
+//  `rest` (beweis-rest.js) : die Person steht im Plan, aber ihre Fahrt oder ihr Bett fehlt noch : { fehlt, unklar }. Dann heißt der Satz nicht « Gelöst ».
 // ============================================================
+import { restSatz } from "./beweis-rest.js";
 import { uhr } from "./vertrag.js";
 
 export const DOSSIER_SCHALTER = "zwilling:dossier_1225";
@@ -15,7 +17,7 @@ export const SCHRITTE = Object.freeze(["eingetragen", "gesendet", "zugesagt", "g
 const JA = { eingetragen: "Eingetragen", gesendet: "Gesendet", zugesagt: "Zugesagt", geprueft: "Geprüft" }, NEIN = { eingetragen: "Noch nicht eingetragen", gesendet: "Noch nicht gesendet", zugesagt: "Zusage fehlt", geprueft: "Noch nicht gelöst" };
 export const schrittWort = (s) => (s.da ? JA : NEIN)[s.id];
 /** Diese Türen lösen das Problem nicht selbst, sie bitten jemanden darum (oder das Auto steht jetzt in der Werkstatt, das Material ist neu ausgegeben, die Bestellung läuft) : danach ist « noch offen » kein Fehler, sondern Warten. */
-const BITTET = /Erinnern$|Anfordern$|Fragen$|Frage$|Nachfragen$|Nochmal$|Aufgabe$|Uebergeben$|Zustaendig$|Senden$|Einladen$|^aufgabeGeben$|^hinweisGeben$|Zurueckfordern$|Werkstatt$|ProblemNehmen$|^rsUebergabe(?:Neu|Doch)$|^rsPsaBestellt$/;
+const BITTET = /Erinnern$|Anfordern$|Fragen$|Frage$|Nachfragen$|Nochmal$|Aufgabe$|Uebergeben$|Zustaendig$|Senden$|Einladen$|^aufgabeGeben$|^hinweisGeben$|Zurueckfordern$|Werkstatt$|ProblemNehmen$|^rsUebergabe(?:Neu|Doch)$|^rsPsaBestellt$|^geldRechnungLoesen$|^lohnNaechsterSchritt$/;
 export const bittetNur = (porte) => BITTET.test(String(porte || ""));
 
 const alle = (l, k) => { const da = l.map((x) => x[k]).filter((x) => x === true || x === false); return da.length ? da.every(Boolean) : null; };
@@ -26,11 +28,12 @@ const alle = (l, k) => { const da = l.map((x) => x[k]).filter((x) => x === true 
  */
 export function beweisAus({ ids = [], lagen = null, porte = "", am = new Date(), vor = null } = {}) {
   const l = ids.map((id) => [id, (lagen && lagen.get(id)) || null]), da = l.filter(([, x]) => x && typeof x.offen === "boolean"), offen = da.filter(([, x]) => x.offen), zeit = uhr(am), fehlt = l.length - da.length;
-  const warFertig = !!vor && (vor.stand === "geprueft" || vor.warFertig === true), stand = offen.length && (warFertig || !bittetNur(porte)) ? "offen" : fehlt || !l.length ? "ungelesen" : offen.length ? "wartet" : "geprueft";
+  const warFertig = !!vor && (vor.stand === "geprueft" || vor.warFertig === true), stand = offen.length && (warFertig || !(bittetNur(porte) || offen.every(([, x]) => x.wartet === true)) || offen.some(([, x]) => x.weiter === true)) ? "offen" : fehlt || !l.length ? "ungelesen" : offen.length ? "wartet" : "geprueft";
   const x = da.map(([, y]) => y), schritte = ["eingetragen", "gesendet", "zugesagt"].map((id) => ({ id, da: alle(x, id) })).filter((s) => s.da !== null);
   const gruende = [...new Set(offen.map(([, y]) => y.grund).filter(Boolean))], grund = gruende.slice(0, 2).join(" ") || "Das Problem steht noch da.";
-  const satz = stand === "geprueft" ? `Gelöst um ${vor && vor.stand === "geprueft" ? vor.zeit : zeit} · geprüft` : stand === "offen" ? `${warFertig ? "Wieder offen" : "Noch offen"}: ${grund}` : stand === "wartet" ? grund : "Noch nicht nachgelesen. Ob es gelöst ist, steht noch nicht fest.";
-  return { stand, satz, zeit: stand === "geprueft" && vor && vor.stand === "geprueft" ? vor.zeit : zeit, gelesen: zeit, warFertig: warFertig || stand === "geprueft", offen: offen.map(([id, y]) => [id, y.grund || "Das Problem steht noch da."]), schritte: [...schritte, { id: "geprueft", da: stand === "geprueft" }] };
+  const sammeln = (k) => ["Fahrt", "Bett"].filter((w) => x.some((y) => y.rest && (y.rest[k] || []).includes(w))), fehltNoch = sammeln("fehlt"), rest = stand === "geprueft" ? restSatz({ fehlt: fehltNoch, unklar: sammeln("unklar").filter((w) => !fehltNoch.includes(w)) }) : "";
+  const satz = rest || (stand === "geprueft" ? `Gelöst um ${vor && vor.stand === "geprueft" ? vor.zeit : zeit} · geprüft` : stand === "offen" ? `${warFertig ? "Wieder offen" : "Noch offen"}: ${grund}` : stand === "wartet" ? grund : "Noch nicht nachgelesen. Ob es gelöst ist, steht noch nicht fest.");
+  return { stand, satz, ...(rest ? { rest } : {}), zeit: stand === "geprueft" && vor && vor.stand === "geprueft" ? vor.zeit : zeit, gelesen: zeit, warFertig: warFertig || stand === "geprueft", offen: offen.map(([id, y]) => [id, y.grund || "Das Problem steht noch da."]), schritte: [...schritte, { id: "geprueft", da: stand === "geprueft" }] };
 }
 
 /** Wann wieder gelesen wird, in ms ; null : nicht mehr. `n` : wievielte Lesung seit dem letzten anderen Stand. */

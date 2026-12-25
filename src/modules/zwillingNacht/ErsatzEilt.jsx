@@ -16,7 +16,7 @@ const CSS = `.zee{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;ma
 .zee b{display:block;font-weight:700}
 .zee .zee-tun{display:flex;flex-wrap:wrap;gap:8px;flex:none}
 .zee .zee-fehl{display:block;margin-top:4px;color:var(--zn-rot)}
-.zee button{flex:none;min-height:36px;margin:0;padding:0 16px;border-radius:8px;font-size:.875rem;white-space:nowrap}
+.zee button{flex:none;min-height:36px;margin:0;padding:0 16px;border-radius:8px;font-size:var(--fs-md);white-space:nowrap}
 .zee .zee-oder{display:flex;flex:1 1 100%;flex-wrap:wrap;align-items:center;gap:8px;margin-left:36px;padding-top:10px;border-top:1px solid var(--linie-weich);font-size:var(--fs-sm);color:var(--tx-muted)}
 .zee .zee-wer{display:block;font-weight:600}
 @media (max-width:620px){.zee{padding:12px 14px}.zee .zee-tun{flex:1 1 100%}.zee .zee-oder{margin-left:0}.zee button{flex:1 1 100%;min-height:44px;justify-content:center;white-space:normal}.zee .zee-oder>span{flex:1 1 100%}.zee .zee-oder button{flex:1 1 auto;padding:0 12px}}`;

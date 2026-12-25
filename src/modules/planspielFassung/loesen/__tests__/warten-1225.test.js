@@ -1,7 +1,10 @@
 // JUMEAU-3 (25.12.2026) · ein Druck ohne Netz : er wartet, geht einmal raus, nie zweimal. Données inventées, rien d'écrit au serveur.
-import { describe, it, expect, beforeEach, vi } from "vitest";
+import { describe, it, expect, afterEach, beforeEach, vi } from "vitest";
 import { empfangNeu, loesenAnschliessen } from "../empfang.js";
 import { ANGEFANGEN, LOESEN_DA, LOESEN_WARTET, UNKLAR, loesenWarten, netzTraegt, wartenBench, wartenStatt, wartenWeg, wartetFuer } from "../warten1225.js";
+import { dossierSetzen } from "../../../../lib/zwilling/loesen/beweis-lauf.js";
+import { dossierMerken } from "../../../../lib/zwilling/dossierSpeicher1225.js";
+import { ausDerStadt, erledigtLeer, erledigtLesen, schluessel } from "../../../../components/loesen/erledigt.js";
 import { KANAL } from "../../../../lib/zwilling/loesen/vertrag.js";
 import { LISTEN } from "../../../../data/wartelistenWecken.js";
 
@@ -38,6 +41,21 @@ describe("Druck ohne Netz", () => {
   it("auch wenn die Stadt zu ist : die App weckt diese Liste", () => { expect(LISTEN.map((x) => x[0])).toContain(LOESEN_WARTET); });
 });
 
+// ZWILLING-SMART-2 : der Druck lief erst nach dem Netz, er steht trotzdem in Smart
+describe("Gesendet, wenn das Netz wieder da ist", () => {
+  const wer = { drole: "chefin", id: "k1", name: "Testleitung", jetzt: new Date() }, S = [{ id: "schicht:1-2", name: "Süd" }], Q = { nr: "7", ursache: "absage", loesung: "x", dinge: S, eingabe: "" };
+  beforeEach(() => { erledigtLeer(); wartenBench({ netz: async () => netz, wer: () => wer, tun: async (x) => antwort(x) }); dossierSetzen(true); dossierMerken({ art: "person", titel: "Süd: ein Posten fehlt", ort: "", dinge: S, zurueck: { view: "assistent", reiter: "smart", filter: { schritt: "eintrag:9" } } }, wer); });
+  afterEach(() => { dossierMerken(null, wer); dossierSetzen(null); erledigtLeer(); });
+  const senden = async () => { await wartenStatt(Q); expect(da).toEqual([]); netz = true; await loesenWarten.nachholen(); };
+  it("die Stadt ist zu : das Ergebnis liegt an der Stelle des Dossiers", async () => { await senden(); const ort = schluessel("person", S, wer); expect(da[0].ort).toBe(ort); expect(erledigtLesen(ort)).toMatchObject({ ok: true, text: "Erinnert" }); expect(ausDerStadt(erledigtLesen(ort).stadt.dossier)).toHaveLength(1); });
+  it("die Stadt ist offen : « Rückgängig » dort nimmt es auch in Smart weg", async () => {
+    await senden(); const E = empfangNeu({ wer: () => wer, darf: () => true, ohneNetz: () => false, zurueck: async (_z, g) => ({ ok: true, getan: g, nicht: [], text: "Zurück" }) }), x = da[0]; await E.gesendet(x.id, x.r, () => {}, x.ort);
+    await E({ kanal: KANAL, v: 1, art: "loesung-zurueck", nr: "9", von: x.id }, () => {}); expect(erledigtLesen(x.ort)).toBe(null); });
+  it("die App hat nein gesagt, oder der Schalter ist aus : nichts steht als getan da", async () => {
+    antwort = () => ({ ok: false, getan: [], nicht: [["schicht:1-2", "Süd"]], text: "Nein", namen: [], zurueck: null }); await senden(); expect(da[0].ort).toBe(""); expect(erledigtLesen(schluessel("person", S, wer))).toBe(null);
+    antwort = (x) => ({ ok: true, getan: x.dinge.map((d) => d.id), nicht: [], text: "Erinnert", namen: [], zurueck: null }); dossierSetzen(false); netz = false; da.length = 0; await wartenStatt({ ...Q, nr: "8", loesung: "y" }); netz = true; await loesenWarten.nachholen(); expect(da.at(-1)).toMatchObject({ ort: "", r: { ok: true } }); });
+});
+
 describe("Die Post", () => {
   const ruf = (E, d) => { const l = []; return E({ kanal: KANAL, v: 1, ...d }, (m) => l.push(m)).then(() => l); }, teile = { wer: () => W, darf: () => true, erinnert: async () => ({}), machbar: async () => null, wissen: async () => false };
   it("tun ohne Netz → loesung-wartet ; lesen sagt es wieder ; weg nimmt es heraus", async () => {
@@ -54,5 +72,10 @@ describe("Die Post", () => {
     const F = new EventTarget(); F.location = { origin: "http://x" }; const post = [], q = { postMessage: (m) => post.push(m) }; F.document = {}; const E = empfangNeu({ ...teile, ohneNetz: () => false }); const seen = [];
     await E.gesendet("7-abc", { ok: true, getan: ["anfrage:1"], nicht: [], text: "Erinnert", namen: [], zurueck: { porte: "p", args: {} } }, (m) => seen.push(m)); expect(seen[0]).toMatchObject({ art: "loesung-stand", nr: "7-abc", ok: true, zurueck: true });
     expect(typeof loesenAnschliessen({ fenster: F, annehmen: E })).toBe("function"); expect(q && post).toEqual([]);
+  });
+  it("während das Netz gefragt wird (und wenn der Knopf erscheint), wird schon gelesen ; ohne Netz nicht, und geschrieben wird erst nach dem Ja", async () => {
+    const lauf = []; let ohne = false; const E = empfangNeu({ ...teile, ohneNetz: () => ohne, vorab: async () => { lauf.push("vorab"); }, warten: async () => { lauf.push("netz"); return null; }, tun: async () => { lauf.push("tun"); return antwort({ dinge: D }); } });
+    await ruf(E, { art: "loesung-tun", ...P }); expect(lauf).toEqual(["vorab", "netz", "tun"]); lauf.length = 0; ohne = true; await ruf(E, { art: "loesung-tun", ...P }); expect(lauf).not.toContain("vorab");
+    const offen = [], L = empfangNeu({ ...teile, ohneNetz: () => ohne, vorabOffen: (x) => { offen.push(x.dinge.length); } }), { nr, ursache, dinge } = P; await ruf(L, { art: "loesung-lesen", nr, ursache, dinge }); expect(offen).toEqual([]); ohne = false; await ruf(L, { art: "loesung-lesen", nr, ursache, dinge }); expect(offen).toEqual([dinge.length]);
   });
 });

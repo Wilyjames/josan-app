@@ -28,6 +28,6 @@ export function gruppenAus(g, QUELLEN) {
     return { quelle: q, titel: QUELLEN[q] || q, zahl: g.jeQuelle[q] || 0, offen: l.filter((e) => e.zaehlt), zu: l.filter((e) => !e.zaehlt) };
   });
 }
-export const KORR_WORT = { lehre_schliessen: "Stimmt nicht mehr", lehre_oeffnen: "Gilt wieder", wily_zuruecksetzen: "Zurücksetzen" };
-export const KORR_JA = { lehre_schliessen: "Lehre schließen", lehre_oeffnen: "Lehre wieder öffnen", wily_zuruecksetzen: "Ja, zurücksetzen" };
-export const KORR_SATZ = { lehre_schliessen: "Die Lehre wird geschlossen und nicht mehr vorgeschlagen. Sie bleibt mit ihrem Grund lesbar.", lehre_oeffnen: "Die Lehre gilt wieder und wird wieder vorgeschlagen.", wily_zuruecksetzen: "Wily zeigt diese Beispiele wieder wie vorher." };
+export const KORR_WORT = { lehre_schliessen: "Stimmt nicht mehr", lehre_oeffnen: "Gilt wieder", wily_zuruecksetzen: "Zurücksetzen", knoepfe_vergessen: "Vergessen" };
+export const KORR_JA = { lehre_schliessen: "Lehre schließen", lehre_oeffnen: "Lehre wieder öffnen", wily_zuruecksetzen: "Ja, zurücksetzen", knoepfe_vergessen: "Ja, vergessen" };
+export const KORR_SATZ = { lehre_schliessen: "Die Lehre wird geschlossen und nicht mehr vorgeschlagen. Sie bleibt mit ihrem Grund lesbar.", lehre_oeffnen: "Die Lehre gilt wieder und wird wieder vorgeschlagen.", wily_zuruecksetzen: "Wily zeigt diese Beispiele wieder wie vorher.", knoepfe_vergessen: "Die Lösungen stehen wieder in der Reihenfolge vom Anfang." };

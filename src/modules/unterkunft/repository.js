@@ -871,7 +871,7 @@ const _roh = {
    *  fabrique pas un refus à partir d'une absence de donnée, comme
    *  `monatSperrePruefen` juste au-dessus.
    * ============================================================ */
-  async nachfassBestaetigen(id, belegungId, { akteur = null, rolle = "", schreibRechte } = {}) {
+  async nachfassBestaetigen(id, belegungId, { akteur = null, rolle = "", schreibRechte, zurueckAuf } = {}) {   // `zurueckAuf` (25.12.) : la date de regard d'avant, « Rückgängig »
     const r = clean(rolle);
     if (r && !darfSchreiben("unterkunft", r, schreibRechte))
       throw new Error("Nur die Unterkunft darf eine Belegung nachfassen.");
@@ -879,7 +879,7 @@ const _roh = {
     const u = alt.find((x) => x.id === id);
     const b = u && (u.belegungen || []).find((x) => x.id === belegungId);
     if (!b) throw new Error("Belegung nicht gefunden.");
-    const nb = { ...b, nachgefasstAm: heuteIso() };
+    const nb = { ...b, nachgefasstAm: zurueckAuf === undefined ? heuteIso() : zurueckAuf };
     const neu = { ...u, belegungen: u.belegungen.map((x) => (x.id === belegungId ? nb : x)) };
     await sSet(UNTERKUNFT_KEY, { unterkuenfte: alt.map((x) => (x.id === u.id ? neu : x)) });
     // n°158, « kein Akt ohne Spur » : avant → après de l'ÉCHÉANCE, parce
@@ -887,7 +887,7 @@ const _roh = {
     // moyen. `nachfass_bestaetigt` est déclaré dans AKTION_LABEL.
     await logEreignis({ domaene: "unterkunft", aktion: "nachfass_bestaetigt", akteur, ref: id,
       vorher: nachfassFaelligAm(b) || "—", nachher: nachfassFaelligAm(nb),
-      grund: `Belegung weiterhin aktuell — nächste Nachfrage nach ${NACHFASS_STUNDEN} h`,
+      grund: zurueckAuf === undefined ? `Belegung weiterhin aktuell — nächste Nachfrage nach ${NACHFASS_STUNDEN} h` : "Bestätigung zurückgenommen",
       details: { haus: u.name, wer: b.name || b.maId, bett: clean(b.bett) || null,
         von: b.von, bis: b.bis || "offen" } });
     // §11.1 — l'émetteur retire, avec l'id qu'il avait utilisé.

@@ -2,7 +2,7 @@
 // einen Aufenthalt verlängern, die Adresse der Unterkunft schicken, jemanden in ein Auto setzen oder herausnehmen, den Fahrer wechseln,
 // allen Fahrern oder einer Person die Abfahrt schreiben. Jede Tür ist die des Bildschirms : sie prüft das Recht und den geschlossenen Monat ; nichts geht ohne « Ja ».
 import { anzeigeTag, berlinTag, berlinTagPlus } from "../../../lib/dates.js"; import { gleicherName } from "../../../lib/format.js";
-import { txt, klein, nein, stand, nachrichten, tagLesen, TAGWORT, orteIm, RUECKNAHME } from "../handelnBueroHilfe.js";
+import { txt, klein, nein, stand, nachrichten, tagLesen, TAGWORT, orteIm, orteImSatz, RUECKNAHME } from "../handelnBueroHilfe.js";
 import { kurz, spanne, profil, leuteIm } from "./haus-hilfe.js"; import { hausIm } from "./haus-unterkunft.js";
 
 export const A5_TUER = Object.freeze({ LAENGER: "unterkunftVerlaengern", MITFAHRER: "fahrtMitfahrerSetzen", FAHRER: "fahrtFahrerSetzen", NEU: "unterkunftAnlegen" });
@@ -58,7 +58,7 @@ async function adresseLesen(o) {
   }
   if (!post.length) return { halt: `${ohne.join(", ")}: in keiner Unterkunft eingetragen, die noch läuft. Es gibt keine Adresse zu schicken.` };
   const leer = post.filter((x) => x.ohneAdresse); if (leer.length === post.length) return { halt: `Bei ${kurz([...new Set(leer.map((x) => x.haus))])} ist keine Adresse eingetragen. Trag sie in der Unterkunft ein, dann schicke ich sie.` };
-  const r = nachrichten(post.filter((x) => !x.ohneAdresse), { ...o, zeilen: [], mitText: false }); return { ...r, offen: [...(r.offen || []), ...(ohne.length ? [`Ohne Unterkunft, bekommt nichts: ${ohne.join(", ")}`] : []), ...(leer.length ? [`Ohne eingetragene Adresse, bekommt nichts: ${leer.map((x) => x.name).join(", ")}`] : [])] };
+  const r = nachrichten(post.filter((x) => !x.ohneAdresse), { ...o, zeilen: [], mitText: false }); return { ...r, offen: [...(r.offen || []), ...(/schlüssel|\bcode\b/iu.test(o.satz) ? ["Der Code für den Schlüssel geht nicht mit: Er steht nicht in der App. Schick ihn bitte selbst."] : []), ...(ohne.length ? [`Ohne Unterkunft, bekommt nichts: ${ohne.join(", ")}`] : []), ...(leer.length ? [`Ohne eingetragene Adresse, bekommt nichts: ${leer.map((x) => x.name).join(", ")}`] : [])] };
 }
 
 // ---- Unterkunft : eine neue anlegen -------------------------------------------------------
@@ -113,7 +113,8 @@ async function wegLesen(o) {
   const A = await autos(o, personen); if (!A) return { halt: FG_NICHT }; const { tag, l } = A; const zeilen = [["Tag", anzeigeTag(tag)]];
   // « Nimm Erika Beispiel aus dem Auto von Max Muster » : Max Muster nennt das Auto, er steigt nicht aus
   const i = o.satz.search(/\baus\s+de[mr]\s+\S+\s+von\s/iu), hinten = i >= 0 ? o.satz.slice(i) : "", wessen = hinten ? personen.filter((p) => hinten.includes(p.name) || hinten.includes(p.name.split(/\s+/)[0])) : [], gehen = wessen.length && wessen.length < personen.length ? personen.filter((p) => !wessen.includes(p)) : personen;
-  const drin = l.filter((f) => (gehen === personen || wessen.some((p) => leute(f).some((x) => gleich(x, p)))) && gehen.some((p) => leute(f).some((x) => gleich(x, p)))); const vonHand = drin.length ? null : await (await import("./haus-a5d.js")).handFahrt(o, A, gehen, false); if (vonHand) return vonHand; if (!drin.length) return { zeilen, halt: gehen === personen ? `${personen.map((p) => p.name).join(", ")}: am ${anzeigeTag(tag)} in keiner bestätigten Fahrgemeinschaft.` : `${gehen.map((p) => p.name).join(", ")} fährt am ${anzeigeTag(tag)} nicht bei ${wessen.map((p) => p.name).join(", ")} mit.` };
+  const wm = /(?:^|\s)(\p{L}*(?:bus|kombi|wagen|transporter|sprinter)\s+\d+)(?![\p{L}\d])/iu.exec(o.satz), wagenWort = wm ? wm[1].charAt(0).toUpperCase() + wm[1].slice(1) : "";
+  const drin = l.filter((f) => (gehen === personen || wessen.some((p) => leute(f).some((x) => gleich(x, p)))) && gehen.some((p) => leute(f).some((x) => gleich(x, p)))); const vonHand = drin.length ? null : await (await import("./haus-a5d.js")).handFahrt(o, A, gehen, false); if (vonHand) return vonHand; if (!drin.length) return { zeilen, halt: gehen === personen ? `${personen.map((p) => p.name).join(", ")}: am ${anzeigeTag(tag)} in keiner bestätigten Fahrgemeinschaft${wagenWort ? `, auch nicht im ${wagenWort}` : ""}.` : `${gehen.map((p) => p.name).join(", ")} fährt am ${anzeigeTag(tag)} nicht bei ${wessen.map((p) => p.name).join(", ")} mit.` };
   if (drin.length > 1) return { zeilen, halt: `Das betrifft mehrere Autos: ${kurz(drin.map((f) => txt((f.fahrer || {}).name) || "Fahrer offen"))}. Nenn bitte eine Person.` };
   const f = drin[0]; const raus = gehen.filter((p) => leute(f).some((x) => gleich(x, p))); zeilen.push(["Auto", autoWort(f)], ["Fährt nicht mehr mit", raus.map((p) => p.name).join(", ")]);
   const fahrer = raus.find((p) => gleich(f.fahrer, p)); if (fahrer) { const ersatz = (f.mitfahrer || []).find((x) => !raus.some((p) => gleich(x, p))); return { zeilen, halt: `${fahrer.name} ist der Fahrer dieses Autos. Das geht: ${ersatz ? `Mach ${txt(ersatz.name)} am ${anzeigeTag(tag)} zum Fahrer, danach nimm ${fahrer.name} heraus.` : "Prüfe die Fahrten gegen den Plan, dann schlägt Wily einen Ersatz vor."}` }; }
@@ -125,8 +126,8 @@ async function wegLesen(o) {
 const BSP_FAHRER = "Zum Beispiel: Mach Max Muster morgen zum Fahrer";
 async function fahrerLesen(o) {
   const { personen, halt } = leuteIm(o.satz, o); if (halt) return { halt }; if (!personen.length) return { halt: `Wen? ${BSP_FAHRER}` };
-  const A = await autos(o, personen); if (!A) return { halt: FG_NICHT }; const { tag, l } = A; const zeilen = [["Tag", anzeigeTag(tag)]];
-  const drin = l.filter((f) => personen.some((p) => leute(f).some((x) => gleich(x, p)))); if (!drin.length) return { zeilen, halt: `${personen[0].name} sitzt am ${anzeigeTag(tag)} in keiner bestätigten Fahrgemeinschaft. Das geht: zuerst ${personen[0].name} in ein Auto setzen. ${BSP_DAZU.replace("Max Muster", personen[0].name)}` };
+  const A = await autos(o, personen); if (!A) return { halt: FG_NICHT }; const { tag, l } = A; const zeilen = [["Tag", anzeigeTag(tag)]], hin = orteImSatz(o.satz, o.welt);
+  const drin = l.filter((f) => (!hin.length || hin.includes(txt(f.baustelle))) && personen.some((p) => leute(f).some((x) => gleich(x, p)))); if (!drin.length) return { zeilen, halt: `${personen[0].name} sitzt am ${anzeigeTag(tag)} in keiner bestätigten Fahrgemeinschaft${hin.length ? ` nach ${hin.join(", ")}` : ""}. Das geht: zuerst ${personen[0].name} in ein Auto setzen. ${BSP_DAZU.replace("Max Muster", personen[0].name)}` };
   if (drin.length > 1) return { zeilen, halt: `Das betrifft mehrere Autos: ${kurz(drin.map((f) => txt((f.fahrer || {}).name) || "Fahrer offen"))}. Nenn bitte nur die Person, die fahren soll.` };
   const f = drin[0]; const neu = personen.find((p) => !gleich(f.fahrer, p) && leute(f).some((x) => gleich(x, p))); zeilen.push(["Auto", autoWort(f)]);
   if (!neu) return { zeilen, halt: `${txt((f.fahrer || {}).name)} ist schon der Fahrer dieses Autos.` };

@@ -62,7 +62,9 @@ describe("A15 ③ · Version der Bestätigung im Signal", () => {
     for (const p of ["src/modules/bestaetigung/hooks.js", "src/modules/v2/anschluss/SignalMarken.jsx"]) {
       const b = base(p);
       if (b == null) continue;   // clone superficiel : la base n'est pas lisible ici
-      expect(readFileSync(join(process.cwd(), p), "utf8").split("\n").length, p).toBe(b.split("\n").length);
+      // 25.12 : « Offene Zusagen » du Zwilling (zusagenMelden) tient sur la dernière ligne du Hook, nommée mot pour mot ; aucune ligne de plus
+      const jetzt = readFileSync(join(process.cwd(), p), "utf8").split("\n"); if (p.endsWith("hooks.js")) expect(jetzt.filter((x) => x.includes("useEffect(() => { zusagenMelden(tag, stand.laedt || !q.isSuccess ? null : stand); }, [tag, stand, q.isSuccess]); return stand;"))).toHaveLength(1);
+      expect(jetzt.length, p).toBe(b.split("\n").length);
     }
     const q = readFileSync(join(process.cwd(), "src/modules/v2/quellen/bestaetigungVersion.js"), "utf8");
     expect(q).not.toMatch(/^\s*import\s/m);

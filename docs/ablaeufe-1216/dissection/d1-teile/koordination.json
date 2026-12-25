@@ -2319,6 +2319,13 @@
         "src/modules/koordination/repository.js:2166"
       ],
       "raison": "démo : seedeDemoKoordination écrit les todos/ziele/berichte de démonstration (App.jsx:1473/3009)"
+    },
+    {
+      "id": "koordination.rueckweg1224",
+      "appels": [
+        "src/modules/koordination/repository.js:2263"
+      ],
+      "raison": "« Rückgängig » des tâches, objectifs, rapports, décisions et reports : l'image d'avant se remet si rien n'a changé depuis (rueckweg1224.js)"
     }
   ],
   "nonEcritures": [

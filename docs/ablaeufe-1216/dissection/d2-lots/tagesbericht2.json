@@ -582,12 +582,17 @@
    ]
   },
   "src/modules/tagesbericht/diktat.js": {
-   "lignes": 136,
+   "lignes": 137,
    "tranches": [
     [
      1,
      136,
      "Dictée sur l'appareil seulement (processLocally vérifié avant start, jamais de repli en ligne), langue de-DE fixe ; accord par appareil localStorage « tagesbericht:diktat » (zustimmungSetzen :81, abonnés prévenus) ; aucun son gardé, texte livré à onText seulement. Écriture = préférence locale (technique)."
+    ],
+    [
+     137,
+     137,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : le chemin du moteur sur l'appareil (diktatGeraet), sa permission demandée et retenue sur l'appareil."
     ]
    ]
   },

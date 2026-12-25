@@ -108,7 +108,7 @@ export const LN = {
       const offen = l.map((d) => ({ d, darf: dossierDarfRaus(d).darf, fehlt: luecken(d) })), zu = offen.filter((o) => !o.darf);
       const sagt = (o) => (o.fehlt.length ? `es fehlt: ${o.fehlt.join(", ")}` : "alles da");
       const kopf = l.length === 1 ? `${l[0].titel}: ${offen[0].fehlt.length ? `Dem Entwurf fehlt ${offen[0].fehlt.join(", ")}. ${zu.length ? "So geht er nicht hinaus." : "Der Versand ist trotzdem möglich."}` : "Dem Entwurf fehlt nichts, er kann hinausgehen."}`
-        : `${wo}: ${zu.length ? `${zahlWort(zu.length, "Entwurf kann", "Entwürfe können")} noch nicht hinausgehen` : offen.some((o) => o.fehlt.length) ? `Kein Entwurf ist gesperrt, aber bei ${offen.filter((o) => o.fehlt.length).length} fehlt noch etwas` : "Allen Entwürfen fehlt nichts"} (${l.length} offen).`;
+        : `${wo}: ${zu.length ? `${zahlWort(zu.length, "Entwurf kann", "Entwürfe können")} noch nicht hinausgehen (${l.length} offen).` : offen.some((o) => o.fehlt.length) ? `${zahlWort(l.length, "Entwurf ist", "Entwürfe sind")} offen, bei ${offen.filter((o) => o.fehlt.length).length} fehlt noch etwas.` : `${zahlWort(l.length, "Entwurf ist", "Entwürfe sind")} offen, es fehlt nichts.`}`;
       return satz(kopf, offen.map((o) => ({ text: `${o.d.titel}${o.d.zeitraum ? `, ${spanne(o.d.zeitraum.von, o.d.zeitraum.bis)}` : ""}: ${sagt(o)}`, ziel: LNZ })), { ziel: LNZ, grenze: "Ob das Formular des Kunden passt, prüfe ich hier nicht." });
     },
   },

@@ -166,8 +166,8 @@ export function AufgabeDetail({ t, todos, profil, akteur, now, busy, onBefehl, o
         <div><dt>{tt("Verantwortlich")}</dt>
           <dd><TodoIc e={DROLE_IC[t.besitzerRolle] || ""} />{clean(t.besitzerName) || rolleLabel(t.besitzerRolle)}</dd></div>
         <div><dt>{tt("Gegeben von")}</dt><dd>{(clean(t.gesetztVon) || clean(t.zugewiesenVon)) ? rolleLabel(clean(t.gesetztVon) || clean(t.zugewiesenVon)) : tt("niemand — selbst gesetzt")}</dd></div>
-        <div><dt>{tt("Baustelle")}</dt><dd>{clean(t.baustelle) || tt("zu ergänzen")}</dd></div>
-        <div><dt>{tt("Schicht")}</dt><dd>{clean(t.sid) || tt("zu ergänzen")}</dd></div>
+        {(clean(t.baustelle) || t.refTabelle !== "zwilling") && <div><dt>{tt("Baustelle")}</dt><dd>{clean(t.baustelle) || tt("zu ergänzen")}</dd></div>}{/* V7 : une tâche du Zwilling porte sa chose, pas un chantier à compléter */}
+        {(clean(t.sid) || t.refTabelle !== "zwilling") && <div><dt>{tt("Schicht")}</dt><dd>{clean(t.sid) || tt("zu ergänzen")}</dd></div>}
       </dl>
 
       {clean(t.beschreibung)

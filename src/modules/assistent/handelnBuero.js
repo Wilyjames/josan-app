@@ -117,7 +117,7 @@ async function aufgabeLesen(o0) {
   const { darfAufgabeZuweisen } = await import("../koordination/logic.js");
   if (!darfAufgabeZuweisen(o.kontext.drole)) return { halt: "Dein Profil schlägt Aufgaben vor, es weist keine zu.", zeilen, weiter: fragenStatt(an, titel, bis) };
   const { fristPflichtFuerAuftrag } = await import("../koordination/logic.js");
-  if (!bis && fristPflichtFuerAuftrag({ quelle: "zugewiesen", zugewiesenVon: o.kontext.drole, besitzerRolle: an })) return { halt: `Eine zugewiesene Aufgabe braucht einen Termin. Sag zum Beispiel: Weise ${p ? p.person.name : `der ${DROLE_LABEL[an]}`} eine Aufgabe zu: ${titel}, bis Freitag`, zeilen: [...zeilen, ["Aufgabe", titel]] };   // la même règle que la porte (K23.9, sous sa clé) : dite avant le « Ja », pas après
+  if (!bis && fristPflichtFuerAuftrag({ quelle: "zugewiesen", zugewiesenVon: o.kontext.drole, besitzerRolle: an })) return { halt: `Eine zugewiesene Aufgabe braucht einen Termin. Sag zum Beispiel: Weise ${p ? p.person.name : `der ${DROLE_LABEL[an]}`} eine Aufgabe zu: ${titel}, bis Freitag`, zeilen: [...zeilen, ["Aufgabe", titel]], weiter: (await import("./aufgabeSache1225.js")).terminWahl(o.satz) };   // la même règle que la porte (K23.9, sous sa clé) : dite avant le « Ja », pas après
   return { zeilen: [...zeilen, ["Aufgabe", titel], ["Bis", bis ? anzeigeTag(bis) : "ohne Frist"]], ...(bis ? {} : { offen: ["Du hast keinen Termin genannt. Mit „bis Freitag“ am Ende bekommt die Aufgabe eine Frist."] }), schritt: { porte: BUERO_TUER.AUFGABE, args: { an, titel, bis, ruf: rufNeu(), profil: o.kontext.drole, ...(p ? { person: p.person } : {}) }, text: `Die Aufgabe an ${p ? p.person.name : DROLE_LABEL[an]} geben` } };
 }
 
@@ -186,7 +186,7 @@ async function rueckgabeLesen(o) {
 async function besatzungLesen(o) {
   const q = o.welt && o.welt.wissen ? o.welt.wissen.r_fahrgemeinschaften : null; if (!Array.isArray(q)) return { halt: "Die Fahrgemeinschaften sind nicht gelesen. Es wird nichts gesendet." };
   const d = /^(.*?),?\s+(dass\s+.+)$/iu.exec(o.satz), i = o.satz.search(/:\s/u);   // A5 24.12 : « Schreib den Mitfahrern, dass es morgen um fünf losgeht » : le texte est dit, il part tel quel
-  const kopf = i > 0 ? o.satz.slice(0, i) : d ? `${d[1]} ${(/\b(?:heute|morgen|übermorgen|am\s+\p{Lu}\p{L}+|am\s+\d{1,2}\.\d{1,2}\.)/iu.exec(d[2]) || [""])[0]}` : o.satz; const roh = i > 0 ? txt(o.satz.slice(i + 1)) : d ? ausNebensatz(d[2]) : ""; const eigen = roh ? roh.charAt(0).toUpperCase() + roh.slice(1) : ""; const p = periodeLesen(kopf, o.jetzt); const heute = berlinTag(o.jetzt);
+  const kopf = i > 0 ? o.satz.slice(0, i) : d ? `${d[1]} ${(/\b(?:(?:heute|morgen|übermorgen)(?!\p{L})|am\s+\p{Lu}\p{L}+|am\s+\d{1,2}\.\d{1,2}\.)/iu.exec(d[2]) || [""])[0]}` : o.satz; const roh = i > 0 ? txt(o.satz.slice(i + 1)) : d ? ausNebensatz(d[2]) : ""; const eigen = roh ? roh.charAt(0).toUpperCase() + roh.slice(1) : ""; const p = periodeLesen(kopf, o.jetzt); const heute = berlinTag(o.jetzt);
   const { personen, mehrdeutig } = personenImSatz(kopf, maVon(o.welt)); if (mehrdeutig.length) return { halt: homonym(mehrdeutig) };
   const leute = (f) => [f.fahrer, ...(f.mitfahrer || [])].filter((x) => x && txt(x.name)); const tag = (f) => txt(f.datum).slice(0, 10);
   const l = q.filter((f) => f && !f.deletedAt && ["Bestätigt", "Problem", "Änderung erforderlich"].includes(f.status || "Bestätigt") && tag(f) >= heute && (!p || (tag(f) >= p.von && tag(f) <= p.bis)) && (personen.length ? personen.every((x) => leute(f).some((y) => klein(y.name) === klein(x.name))) : txt(f.baustelle) && klein(kopf).includes(klein(f.baustelle)))).sort((a, b) => tag(a).localeCompare(tag(b)));
@@ -269,7 +269,7 @@ const EMPFAENGER = new Set(["ist", "beleg", "ln", "rueckgabe"]);
 const ohneSchlusspunkt = (s) => (/:\s/u.test(s) || /\d\.\s*$/u.test(s) ? s : s.replace(/[\s.!]+$/u, ""));
 /** Première passe, synchrone. `null` : une autre phrase, ou AUS. */
 export function bueroBefehl(roh, { welt = null, kontext = null, jetzt = new Date() } = {}) {
-  if (!kontoHandelnAn() || !kontext) return null; if (!kontext.drole) { if (!welt || !welt.ma) return null; const m = maSatzAufDeutsch(roh), sm = datumZahlen(m || roh); return maBefehl(sm, { welt }, { STUFE, VERLAUF }) || bueroFuerMa(sm); }   // l'app du Mitarbeiter : ses gestes à lui, pour lui
+  if (!kontoHandelnAn() || !kontext || /^\s*⇢/u.test(String(roh || ""))) return null; if (!kontext.drole) { if (!welt || !welt.ma) return null; const m = maSatzAufDeutsch(roh), sm = datumZahlen(m || roh); return maBefehl(sm, { welt }, { STUFE, VERLAUF }) || bueroFuerMa(sm); }   // l'app du Mitarbeiter : ses gestes à lui, pour lui
   const d = satzAufDeutsch(roh, { namen: maVon(welt).map((m) => m && m.name), orte: orteIm(welt) });   // fr, en, tr, pl, ro : la même phrase en allemand, puis les mêmes règles
   const satz = ohneSchlusspunkt(datumZahlen(d ? d.satz : roh)); if (ICH.test(satz)) return null; const was = planWas(satz) || (bedarfSatz(satz, welt) ? "Baustelle planen" : null); const menue = (() => { try { return ansichtenVon(kontext.drole) || []; } catch { return []; } })();
   const hand = was || (menue.includes("plan") && darf(["plan"], kontext)) ? null : planHand(satz, welt);   // S1 24.12 : « Plane Max … », « Tausche … » demandaient d'abord des détails à qui n'écrit pas le plan
@@ -312,6 +312,7 @@ export async function bueroLesen(befehl, { welt = null, kontext = null, jetzt = 
   }
   // Un profil qui propose sans attribuer (QM) : tout geste qui finirait par donner une tâche le dit AVANT le « Ja », pas après un envoi à moitié fait.
   if (!r.halt && [...(r.schritte || []), ...(r.schritt ? [r.schritt] : [])].some((x) => x && x.porte === "aufgabeAnlegen")) { const { darfAufgabeZuweisen } = await import("../koordination/logic.js"); if (!darfAufgabeZuweisen(kontext && kontext.drole)) { const x = [...(r.schritte || []), ...(r.schritt ? [r.schritt] : [])].find((y) => y && y.porte === "aufgabeAnlegen"), a = (x && x.args) || {}; r = { halt: "Dein Profil schlägt Aufgaben vor, es weist keine zu.", zeilen: r.zeilen, weiter: fragenStatt(a.an, txt(a.titel), a.bis) }; } }
+  for (const x of r.halt ? [] : [...(r.schritte || []), ...(r.schritt ? [r.schritt] : [])]) if (x && x.porte === "aufgabeAnlegen" && x.args && !x.args.sachen) { const S = await import("./aufgabeSache1225.js"), l = await S.sacheFinden({ titel: x.args.titel, an: x.args.an, drole: kontext && kontext.drole, jetzt }); if (l.length) { x.args.sachen = l; r.zeilen = [...(r.zeilen || []), ["Betrifft", S.sacheWort(l)]]; } }   // V7 25.12. : die Aufgabe trägt ihre Sache, der Dienst findet dort die Knöpfe
   { const a = (r.zeilen || []).find((z) => Array.isArray(z) && z[0] === "Aufgabe"); if (a) dasMerken(a[1]); }   // Z0 24.12 : die Aufgabe dieser Karte ist ab jetzt « das »
   const pruefungen = [...(r.halt && !nurVorbereitet ? [] : autonomie), ...(r.offen || []).map((text) => ({ art: "offen", stand: "offen", text })), ...(r.halt ? [{ art: "halt", stand: nurVorbereitet && !b.fremd ? "offen" : "verweigert", text: r.halt, ...(r.fertig ? { fertig: true } : {}) }] : [])];
   const entwurf = { art: "buero", zeilen: r.zeilen || [] }; if (r.antwort) return { ...befehl, blockiert: true, entwurf, pruefungen: [], antwort: r.antwort };   // un calcul : la réponse remplace la carte, rien n'attend un « Ja »
@@ -367,8 +368,8 @@ export function mitBueroTueren(tueren) {
       const keys = (ergebnis && ergebnis.keys) || []; if (!keys.length) return nein("nichts", "Eine Erinnerung an eine ältere Anforderung lässt sich nicht zurücknehmen.");
       const repo = await lnR(); for (const key of keys) await repo.erledigen({ key, grund: RUECKNAHME }); return { ok: true };
     },
-    [BUERO_TUER.AUFGABE]: async ({ an, titel, bis, profil, ruf, person } = {}) => {
-      const t = await (await koord()).todoSpeichern({ titel, besitzerRolle: an, ...(person ? { besitzerName: person.name, ...(person.kontoId ? { besitzerId: person.kontoId } : {}), status: "zugewiesen" } : {}), deadline: bis, prioritaet: "wichtig", quelle: "zugewiesen", zugewiesenVon: profil, gesetztVon: profil, clientRequestId: ruf || null });
+    [BUERO_TUER.AUFGABE]: async ({ an, titel, bis, profil, ruf, person, sachen } = {}) => {
+      const t = await (await koord()).todoSpeichern({ titel, ...(sachen && sachen.length ? (await import("./aufgabeSache1225.js")).sacheFeld(sachen) : {}), besitzerRolle: an, ...(person ? { besitzerName: person.name, ...(person.kontoId ? { besitzerId: person.kontoId } : {}), status: "zugewiesen" } : {}), deadline: bis, prioritaet: "wichtig", quelle: "zugewiesen", zugewiesenVon: profil, gesetztVon: profil, clientRequestId: ruf || null });
       return { ok: true, id: t.id, hinweis: t.glockeFehler ? "Die Aufgabe steht, aber die Abteilung ist noch nicht benachrichtigt." : null };
     },
     aufgabeWeg: async ({ profil, ergebnis } = {}) => {

@@ -41,6 +41,7 @@ export const BEHANDELT = Object.freeze({
   MaHeuteTor: `porte de Heute (zone ma-design) : ses enfants MeinZwillingPlatz (${CHROMIUM}) et DeinStandKette (${CHROMIUM} ; FUITE homonyme) ; l'en-tête de MaHeute lui-même : ${NICHT}`,
   LageMitarbeiter: `repli « ma.heute=alt » : MeinZwillingPlatz (${CHROMIUM}) ; le reste : ${NICHT}`,
   KraftstoffEinstieg: `Tank : KraftstoffPlanHinweis — ${CHROMIUM} (la ligne, sur les vraies fonctions planFahrtVon/eigeneAnfrageHinweis ; le composant complet rend null sans matrice de distances) ; le reste de KraftstoffAnfrage : ${NICHT}`,
+  JaWarten: `${NICHT} (src/modules/assistent/components/JaWarten1224.jsx rend null : il pose les portes d'un ordre gardé au nom du compte, et dit un refus par toast)`,
   AssistentFrage: "fichier ÉPINGLÉ : réponses texte à un compte MA — à confier à un lot dédié (constat I152)",
   MaPlan: NICHT, Stunden: NICHT, TeamMaB1: NICHT, MaChatSchichten: NICHT, MaTeamKanaele: NICHT, AlleMitarbeiterKanal: NICHT, MaGruppenNachweise: NICHT,
   MaAnschlaege: NICHT, BrettAlsKanal: NICHT, MaDokument: NICHT, MeineUnterschriften: NICHT, MaStellungnahme: NICHT, MaNkErklaerungen: NICHT,
@@ -50,6 +51,7 @@ export const BEHANDELT = Object.freeze({
   NotificationBell: NICHT, PushOptIn: "réglage du téléphone, aucune donnée de personne", GeraeteBerechtigungen: "réglage du téléphone, aucune donnée de personne",
   JosanBand: NICHT, JosanKnopf: NICHT, JosanWahl: "bouton de choix, aucune donnée", TutorialAnstoss: "tutoriel, aucune donnée de personne",
   SitzungsWache: "garde de session, aucune donnée", LinienLogo: "logo", MaNav: "barre d'onglets", MaCab: "pastilles (compteurs)",
+  NachErstemBild: "attend que le premier écran soit peint, puis rend son enfant (la bande MaZwilling, traitée plus haut) ; aucune donnée",
   LeseFehlerHinweis: "message d'erreur de lecture", DatumFeld: "champ de date", DateiVorschau: NICHT,
 });
 

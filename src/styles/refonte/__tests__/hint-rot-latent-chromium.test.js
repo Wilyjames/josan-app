@@ -107,6 +107,8 @@ const APP_IMP = (() => {
   return m;
 })();
 const appFn = (zeileApp) => [...APP_DEF.values()].find((d) => zeileApp >= d.von && zeileApp <= d.bis)?.name;
+/** 25.12 (Z3) — ces fichiers ouvrent leur propre racine React, enfant direct de <body> : aucun sélecteur `.racine .hint` ne les atteint, d'où qu'on les appelle. */
+const AM_BODY = ["src/modules/kraftstoff/belegSelbst1224.jsx"];
 /** Tout ce qui est atteignable depuis `starts` ("file:src/…" ou "app:Nom") ; App.jsx n'est jamais parcouru en entier. */
 function erreichbar(starts, { paie = false } = {}) {   // M9 30.11 : `paie` (avenant PAIE) parcourt aussi les chemins et noms de paie
   const gesehen = new Set(); const q = [...starts]; const dateien = new Set(); const appFns = new Set();
@@ -119,6 +121,7 @@ function erreichbar(starts, { paie = false } = {}) {   // M9 30.11 : `paie` (ave
       else if (APP_IMP.has(n)) q.push("file:" + APP_IMP.get(n));
     } else if (k.startsWith("file:")) {
       const f = k.slice(5); if ((!paie && PAIE.test(f)) || /^src\/styles/.test(f)) continue;
+      if (AM_BODY.includes(f)) continue;   // monté sur document.body : sous aucune racine (gardé et mesuré plus bas)
       dateien.add(f);
       for (const { ziel, namen } of importe(f)) { if (ziel === APP) namen.forEach((n) => q.push("app:" + n)); else q.push("file:" + ziel); }
     }
@@ -297,7 +300,8 @@ async function messen(k) {
     const fehlerVon = (inp) => { const s = inp.nextElementSibling; return s && s.matches(".zahl-feld-fehler") ? s : null; };
     const probe = (fam) => { const sp = document.createElement("span"); sp.textContent = "Keine gültige Zahl"; sp.style.cssText = `font:600 16px ${fam};position:absolute;white-space:nowrap`; document.body.append(sp); const w = sp.getBoundingClientRect().width; sp.remove(); return w; };
     const zeuge = fehlerVon(document.querySelector('[data-probe="zeuge"]'));
-    return {
+    const ort = document.createElement("div"); ort.innerHTML = '<div class="hint rot" role="alert">Nicht gespeichert</div>'; document.body.append(ort); const amBody = lesen(ort.firstChild); ort.remove();
+    return { amBody,
       inter: { geladen: [...document.fonts].some((f) => f.family.replace(/['"]/g, "") === "Inter" && f.status === "loaded"), check: document.fonts.check("600 16px Inter"),
         familie: getComputedStyle(zeuge).fontFamily, breiteInter: probe("Inter, monospace"), breiteRepli: probe("monospace") },
       ref: lesen(document.getElementById("ref-rot")), zeuge: { ...lesen(zeuge), pfad: pfad(zeuge) },
@@ -382,6 +386,12 @@ const spez = (sel) => {
 const regeln = (feuille) => [...feuille.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/([^{}]+)\{([^{}]*)\}/g)].map((x) => ({ sel: x[1].split(",").map((s) => s.trim()), dekl: x[2].trim() }));
 
 describe("③ garde statique : le recensement, les lignes citées, les règles", () => {
+  it("« Beleg selbst eintragen » s'ouvre sur document.body, hors de chaque racine ; son erreur y est celle du témoin", async (ctx) => {
+    for (const f of AM_BODY) { const q = quelle(f); expect(q).toMatch(/const ort = document\.createElement\("div"\);[^\n]*document\.body\.appendChild\(ort\);[^\n]*createRoot\(ort\)/); expect(q.match(/createRoot\(/g)).toHaveLength(1); expect(q).not.toMatch(/createPortal|className/); }
+    if (!c.browser) return ctx.skip(c.grund);
+    for (const k of KONTEXTE) { const m = await gemessen(k); for (const p of ["farbe", "fond", "rand", "gras"]) expect(m.amBody[p], `${k.name} : ${p}`).toEqual(m.ref[p]); }
+  }, 90000);
+
   it("les montages de chaque racine (className qui la porte, dans tout src hors PAIE) sont ceux du recensement", () => {
     for (const r of RACINES) expect(montages(r.jeton), `${r.name} : un nouveau montage → l'ajouter aux points de départ de ce banc`).toEqual([...r.montages].sort());
     for (const [z, fn] of Object.entries(RACINES.find((r) => r.appMontages).appMontages)) expect(appFn(+z), `App.jsx:${z}`).toBe(fn);

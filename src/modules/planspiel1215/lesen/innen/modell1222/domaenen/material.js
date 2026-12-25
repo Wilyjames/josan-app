@@ -318,11 +318,11 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
   }
 
   // 4 · les retours. Freigeben n'est possible que si la personne porte encore cette quantité sur cette Baustelle : la même porte que
-  //     material/repository.js#rueckgabeEntscheiden (« bereits zurückgebucht … bitte ablehnen »). On ne ferme que ce qui est sûr.
+  //     material/repository.js#rueckgabeEntscheiden (« bereits zurückgebucht … bitte ablehnen ») ; une sortie sans numéro se reconnaît au nom, comme là-bas. On ne ferme que ce qui est sûr.
   const nochBei = (r) => {
     const m = menge(r.menge), s = stand.get(txt(r.artikelId)); if (m == null || !s || !BW) return null;
     const ort = s.je.get(norm(r.baustelle)), da = ort ? ort.menge : 0, id = txt(r.maId), name = norm(r.maName); if (!id && !name) return da >= m;
-    const eigen = BW.filter((b) => b.typ === "ausgabe" && !b.storniert && !b.fehlgeschlagen && txt(b.artikelId) === txt(r.artikelId) && norm(b.baustelle) === norm(r.baustelle) && (id ? txt(b.empfaengerId) === id : norm(b.empfaenger) === name)).reduce((n, b) => n + (menge(b.menge) || 0), 0);
+    const eigen = BW.filter((b) => b.typ === "ausgabe" && !b.storniert && !b.fehlgeschlagen && txt(b.artikelId) === txt(r.artikelId) && norm(b.baustelle) === norm(r.baustelle) && ((id && txt(b.empfaengerId) === id) || (name && (!id || !txt(b.empfaengerId)) && norm(b.empfaenger) === name))).reduce((n, b) => n + (menge(b.menge) || 0), 0);
     return Math.min(da, eigen) >= m;
   };
   for (const r of liste(RG)) {
@@ -330,7 +330,7 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
     if (!txt(r.id) || !(P.team || P.sicht(r.maId)) || (!offen && !inWoche(tagAus(r.entschiedenAm || r.geprueftAm || r.createdAt)))) continue;
     const tage = t && tag ? tageBis(t, tag) : null, zurueck = !frei && nochBei(r) === false, tun = P.team ? geste(offen ? (zurueck ? G.ablehnen : G.pruefen) : zurueck ? null : G.neuEntscheiden) : [];
     objekte.push(objekt({
-      id: `rueckgabe:${txt(r.id)}`, art: "material", name: `${nameVon(id)} von ${wer}`, stufe: "rueckgabe", zustand: offen ? "offen" : frei ? "ok" : "ohne", grund: offen && zurueck ? "Diese Menge ist nicht mehr bei der Person: Freigeben geht nicht, bitte ablehnen." : offen ? `Wartet auf die Prüfung${tage > 0 ? `, seit ${mehr(tage, "Tag", "Tagen")}` : ""}.` : frei ? "Freigegeben und zurück im Lager." : "Abgelehnt, das Material bleibt bei der Person.",
+      id: `rueckgabe:${txt(r.id)}`, art: "material", name: `${nameVon(id)} von ${wer}`, stufe: "rueckgabe", zustand: offen ? "offen" : frei ? "ok" : "ohne", grund: offen && zurueck ? "Diese Menge ist nicht mehr bei der Person: Freigeben geht nicht, bitte ablehnen." : offen ? `Noch nicht geprüft${tage > 0 ? `, seit ${mehr(tage, "Tag", "Tagen")}` : ""}.` : frei ? "Freigegeben und zurück im Lager." : "Abgelehnt, das Material bleibt bei der Person.",
       verantwortlich: "Material", links: [id && `artikel:${id}`, bauLink(r.baustelle), P.link(r.maId)], bedingungen: [offen && nochBei(r) != null && bed("draussen", zurueck ? "Schon zurückgebucht" : "Die Menge ist noch bei der Person", zurueck ? "blockiert" : "ok"), bed("foto", txt(r.fotoId) ? "Foto liegt vor" : "Kein Foto", !!txt(r.fotoId)), bed("geprueft", offen ? "Noch nicht geprüft" : frei ? "Freigegeben" : "Abgelehnt", offen ? false : frei ? "ok" : null)],
       geplant: `${menge(r.menge) == null ? "Menge nicht eingetragen" : viel(menge(r.menge), id)} zurück ins Lager.`, getan: `Gemeldet${t ? ` am ${datumDe(t)}` : ""}.`, beweise: txt(r.fotoId) ? "Foto der Rückgabe." : "Kein Foto.", fehlt: offen ? "Die Prüfung im Lager." : "Nichts.", gesten: tun,
     }));

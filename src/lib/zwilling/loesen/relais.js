@@ -10,27 +10,34 @@ import { dossierAn } from "./beweis-lauf.js";
 import { DIENST } from "./vertrag.js";
 import { wann } from "./erinnern.js";
 
-export const RELAIS_REF = "zwilling";
+export const RELAIS_REF = "zwilling"; const MELDUNG = "=";
 const MAX = 200, AUSFUEHRLICH = 10, L = (l) => (Array.isArray(l) ? l.filter(Boolean) : []), txt = (v) => String(v == null ? "" : v).replace(/[\t\n]+/gu, " ").trim();
 /** Die Sachen eines Drucks : die der Tür, und die Meldungen, unter denen die Seite sie kennt. */
 export function relaisVon(ursache, dinge) {
   const m = new Map(), dazu = (u, d, id) => { const k = `${u}|${id}`; if (!/^aufgabe:/u.test(id) && !m.has(k)) m.set(k, { u, id, zu: d.id, name: txt(d.name).slice(0, 80), grund: txt(d.grund).slice(0, 160) }); };
-  for (const d of L(dinge)) { dazu(d.u || ursache, d, d.id); for (const v of L(d.von)) dazu(ursache, d, v); } return [...m.values()];
+  for (const d of L(dinge)) { dazu(d.u || ursache, d, d.id); for (const v of L(d.von)) dazu(ursache, d, v); }
+  for (const d of L(dinge)) if (d.statt && L(dinge).filter((x) => x.statt && x.statt.id === d.statt.id).length >= d.statt.n) dazu(d.statt.u, d, d.statt.id);   // die Aufgabe trägt nur die Meldung : gelöst ist sie, wenn alles dahinter gelöst ist
+  return [...m.values()];
 }
 /** Was eine Tür in ihre neue Aufgabe schreibt : `...relaisFeld(wer)` ; `nur` : die Sachen dieser einen Aufgabe, wenn eine Tür mehrere schreibt. */
 export function relaisFeld(wer, nur = null, an = dossierAn) {
   const l = L(wer && wer.relais).filter((x) => !nur || nur.includes(x.zu)).slice(0, MAX); if (!l.length || !an()) return {}; const lang = l.length <= AUSFUEHRLICH;
-  return { refTabelle: RELAIS_REF, refId: l.map((x) => [x.u, txt(x.id), ...(lang && (x.name || x.grund) ? [x.name || "", x.grund || ""] : [])].join("\t")).join("\n") };
+  return { refTabelle: RELAIS_REF, refId: l.map((x) => { const nur = x.zu !== undefined && x.zu !== x.id, wort = lang && (x.name || x.grund); return [x.u, txt(x.id), ...(wort || nur ? [wort ? x.name || "" : "", wort ? x.grund || "" : ""] : []), ...(nur ? [MELDUNG] : [])].join("\t"); }).join("\n") };
 }
-/** Eine Aufgabe → ihre Sachen [{ u, id, name, grund }]. */
-export const sachenVon = (t) => (t && t.refTabelle === RELAIS_REF ? String(t.refId || "").split("\n").map((z) => { const [u, id, name = "", grund = ""] = z.split("\t"); return { u, id, name, grund }; }).filter((x) => x.u && x.id) : []);
+/** Eine Aufgabe → ihre Sachen [{ u, id, name, grund, meldung? }] ; `meldung` : nur die Zeile, unter der die Sache daneben gemeldet war. Sie zählt nicht als eigene Sache, sonst ginge die Aufgabe nie zu. */
+export const sachenVon = (t) => (t && t.refTabelle === RELAIS_REF ? String(t.refId || "").split("\n").map((z) => { const [u, id, name = "", grund = "", m = ""] = z.split("\t"); return { u, id, name, grund, ...(m === MELDUNG ? { meldung: true } : {}) }; }).filter((x) => x.u && x.id) : []);
 
 export const OFFEN = Object.freeze(["offen", "zugewiesen", "in_arbeit", "blockiert", "unzureichend"]);
 /** Nach diesen Türen ist die Sache selbst zu Ende. Bitten, weitergeben, erinnern, eine neue Frist, ein Zwischenschritt stehen nicht hier : dann bleibt die Aufgabe offen. */
-const LOEST = new Set(`planZusageBestaetigen planZusageErsatz ersatzEinsetzen rsBelegFreigeben rsBelegAblehnen rsBelegSelbst rsBelegVerloren rsTankgeldFrei rsTankgeldNein rsRueckgabeAnnehmen rsRueckgabeBuchen rsTuev rsSchein rsVersicherung rsFahrzeugBereit
+export const LOEST = new Set(`planZusageBestaetigen planZusageErsatz ersatzEinsetzen rsBelegFreigeben rsBelegAblehnen rsBelegSelbst rsBelegVerloren rsTankgeldFrei rsTankgeldNein rsRueckgabeAnnehmen rsRueckgabeBuchen rsTuev rsSchein rsVersicherung rsFahrzeugBereit
   rsBedarfGeben rsWunschGeben rsWunschNein rsLieferung rsRepariert vwNachweisDatum vwNachweisGeprueft vwAntragGenehmigen vwAntragAblehnen lohnSatzEintragen lohnPnrEintragen lohnVorschussEntscheiden lohnAbzuegeEntscheiden lohnKlaerungGeklaert lohnBezahltBestaetigen
-  geldRechnungBezahlt geldKostenEntscheiden geldKostenBaustelle nwLnAnnehmen nwNichtStattgefunden nwProjektAnlegen nwProjektZuordnen nwProjektErgaenzen nwNachtrag pbVormerken ukMietende wfBettBuchen wfKeinBett wfAuszug fahrtenPlanen stammAdresse stammAdressePlan`.split(/\s+/u));
-export const loestWirklich = (porte) => LOEST.has(String(porte || ""));
+  geldRechnungBezahlt geldKostenEntscheiden geldKostenBaustelle nwLnAnnehmen nwNichtStattgefunden nwProjektAnlegen nwProjektZuordnen nwProjektErgaenzen nwNachtrag pbVormerken ukMietende wfBettBuchen wfKeinBett wfAuszug stammAdresse stammAdressePlan
+  btFreiesBett btGilt btProblemFertig btUmzug btVertragAuszug btVertragBis btVertragEnde wfWohntNoch wfZeileAdresse wfZeileStart stammStartadresse bueroAkteVerbinden bueroDoppeltSchliessen bueroZugangSperren faAuto faFahrzeugGeben faProblemKlar faVorschlagWeg faZusageEintragen
+  geldRechnungNummer lohnMonatSchliessen nwDurchgefuehrt nwProjektWert planSakra planUhrzeit rsAusbuchen rsMeldungAusgeben rsMeldungWeg rsMieteBis rsMieteZurueck rsReparaturFrei rsRueckgabeAblehnen rsStueckStorno rsUebergabeNicht rsUmbuchen rsVerloren rsVerlustAblehnen rsVerlustUebernehmen
+  rsFahrtWagen rsFahrzeugWeg meldungBestaetigen meldungGelesen nachrichtAntworten nachrichtLesen schrittErledigen vorgangErsatz vorgangGeklaert`.split(/\s+/u));
+/** Türen mit mehreren Schritten : hier zählt der Knopf. */
+export const LOEST_KNOPF = new Set("nk-massnahme nk-massnahme-eigene nk-schliessen unfall-fertig schulung-termin massnahme-fertig massnahme-ablehnen recht-geben".split(" "));
+export const loestWirklich = (porte, knopf = "") => LOEST.has(String(porte || "")) || LOEST_KNOPF.has(String(knopf || ""));
 const WEG = ["storniert", "verworfen"], dienst = (p) => txt(DIENST[p]).replace(/^(?:die|den|das) /u, "");
 /** « beim Fuhrpark », « bei der Verwaltung », « bei Kraftstoff » ; « vom … », « von der … », « von … ». */
 const bei = (p, name) => (/^die /u.test(DIENST[p] || "") ? `bei der ${name}` : /^(?:den|das) /u.test(DIENST[p] || "") ? `beim ${name}` : `bei ${name}`), von = (p, name) => bei(p, name).replace(/^beim/u, "vom").replace(/^bei/u, "von");

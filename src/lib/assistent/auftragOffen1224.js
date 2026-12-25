@@ -1,10 +1,11 @@
 // JOSAN · EIN AUFTRAG, DEN WILY NOCH NICHT KANN (Z0, 24.12.2026 ; Prüfung mit 960 neuen Sätzen, WILY-EXAMEN-1224.md).
 // Gemessen : 115 Aufträge bekamen eine Auskunft (« Setz Projekt X auf abgeschlossen » → « Projekt X läuft bis … »), ohne dass jemand sagte, dass nichts geschehen ist.
 // Hier : der Satz ist ein Auftrag, keine Karte hat ihn genommen → Wily sagt zuerst, dass nichts geändert ist, und zeigt darunter, was er gefunden hat. PUR, liest nur Wörter.
+import { istFreieFrage } from "./freieSaetze1225.js";
 import { DATEI } from "./listeDatei1224.js"; import { alsAufgabe, passtDazu } from "./auftragWeiter1225.js";
 const flach = (t) => String(t == null ? "" : t).toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").replace(/\s+/g, " ").trim();
 const VOR = /^(?:(?:hey|hallo|hi|ok|okay|also|so|ach|ja|und|dann|komm|bitte|mal|ma|wily|willy|josan)[,!]?\s+)+/;
-const FRAGT = /\?\s*$|^(?:wurden?|wird|werden|bin|gibbet|gibts|jibts?|jibbet|wat|watt|wen|kann\p{L}* (?:du|sie|ihr)(?: mir| mal| uns| bitte| ma)* (?:sagen|zeigen|nachschauen|nachsehen|erklaeren)|wer|wen|wem|wessen|was|welche[rsnm]?|wie|wieviele?|wo|wohin|woher|wann|warum|wieso|weshalb|gibt|gab|ist|is|sind|sin|war|waren|hat|haben|ham|habe|hab ich|hatte|hatten|kann|koennen|koennte|darf|duerfen|muss|muessen|soll|sollen|sollte|braucht|brauchen|fehlt|fehlen|laeuft|laufen|passt|reicht|kommt|kommen|bei|mit wem|mit was|von wem|in welche[mrns]?|auf welche[mrns]?|zu welche[mrns]?|bis wann|seit wann|ab wann|ob)(?![\p{L}])/u;
+const FRAGT = /\?\s*$|^(?:wurden?|wird|werden|bin|gibbet|gibts|jibts?|jibbet|wat|watt|wen|kann\p{L}* (?:du|sie|ihr)(?: mir| mal| uns| bitte| ma)* (?:sagen|zeigen|nachschauen|nachsehen|erklaeren)|wer|wen|wem|wessen|was|welche[rsnm]?|wie|wieviele?|wo|wohin|woher|wann|warum|wieso|weshalb|gibt|gab|ist|is|sind|sin|war|waren|hat|haben|ham|habe|hab ich|hatte|hatten|kann|koennen|koennte|darf|duerfen|muss|muessen|soll|sollen|sollte|braucht|brauchen|fehlt|fehlen|laeuft|laufen|faehrt|schlaeft|wohnt|arbeitet|passt|reicht|kommt|kommen|bei|mit wem|mit was|von wem|in welche[mrns]?|auf welche[mrns]?|zu welche[mrns]?|bis wann|seit wann|ab wann|ob)(?![\p{L}])/u;
 /** Zeigen, rechnen, vergleichen : das beantwortet Wily, das ist kein Auftrag zum Ändern. */
 const LIEST = /^(?:mach\w* (?:mal |mir |bitte )*(?:den|die|das) [\p{L} -]{3,30} auf(?: bitte)?$|zeige?|sage? mir|sag ma|nenne?|gib mir|gibs? mir|vergleiche?|rechne?|berechne|pruefe?|erklaere?|sortiere?|liste|zaehle?|schaue?|guck|oeffne|geh|finde?|suche?|such mir|lies|fass zusammen|filter\p{L}*|mach mir (?:eine? |ne |mal )*(?:uebersicht|liste|aufstellung|auswertung|vergleich)|mach (?:eine? |ne |mal |ma )*(?:uebersicht|liste|aufstellung|auswertung|vergleich))(?![\p{L}])/u;
 const TUT = /^(?:storno|stornier\w*|loesche?|streiche?|setze?|stelle?|trage?|lege?|schreibe?|schicke?|sende?|genehmige?|lehne?|verschiebe?|schiebe?|tausche?|ordne|buche?|verlaenger\w*|verkuerz\w*|kuendige?|sperre?|entsperre?|weise?|reiche?|haenge?|hole?|nimm|packe?|mach|mache|macht|melde?|reklamier\w*|aendere?|notiere?|erinnere?|verteile?|teile?|plane|plan (?:den|die|das|dem|mir|ma|mal|fuer|eine?|ne)|bestelle?|gib|gebt|warne?|frage?|sag|sage|erfasse?|korrigier\w*|archivier\w*|aktivier\w*|deaktivier\w*|mahne?|erhoehe?|zahle?|ziehe?|ersetze?|kopier\w*|starte?|beende?|schliesse?|vergib|uebertrage?|uebergib|besorge?|reservier\w*|informier\w*|benachrichtige?|tu|tue|bringe?|exportier\w*|drucke?|hake?|markier\w*|bereite?|erstelle?|uebernimm|fordere?|klebe?|fuelle?|uebersetze?|bestaetige?|leite?|hau|raise|order|heb|hebe|gutschrift|kleb|rechnung fuer|aufgabe fuer|massnahme an|termin)(?![\p{L}])/u;
@@ -44,11 +45,12 @@ const mund = (t) => MUND.reduce((x, [re, s]) => x.replace(re, s), t);
 export const istKlarerBefehl = (satz) => istAenderungsauftrag(satz, true);
 /** Ist das ein Auftrag, etwas zu ändern oder zu verschicken ? */
 export function istAenderungsauftrag(satz, streng = false) {
+  if (/^\s*⇢/u.test(String(satz || ""))) return false;   // A5 25.12 : ein Satz mit seiner Frage davor (« ⇢fuel-f7 … ») ist als Frage gelesen
   const t0 = flach(satz).replace(/\s*\([^()]*\)[.\s]*$/, "").replace(VOR, "").replace(/\bach was\b/g, " "); if (!t0 || t0.length > 400) return false;
   if (KANNST.test(t0)) return true;
   if (FRAGT.test(t0)) { if (!/\?\s*$/.test(t0) && HINTEN.test(t0)) return true; if (!/^bei (?!wem|was|welch)|^kommt zurueck |^soll bei /.test(t0)) return false; }   // « Alba kommt nicht, such mir wen und setz den gleich rein »
   else { if (LIEST.test(t0)) return HINTEN.test(t0); if (TUT.test(t0) || HINTEN.test(t0) || NEU.test(t0) || (ENDE.test(t0) && !MODAL.test(t0)) || (GRUND.test(t0) && !MODAL.test(t0))) return true; }
-  if (streng) return false; const t = mund(t0).replace(VOR, ""); if (/\?\s*$/.test(t) || ZEIGT.test(t) || FRAGE_VORN.test(t)) return false; if (IM_SATZ.test(t)) return true;
+  if (streng || istFreieFrage(satz)) return false; const t = mund(t0).replace(VOR, ""); if (/\?\s*$/.test(t) || ZEIGT.test(t) || FRAGE_VORN.test(t)) return false; if (IM_SATZ.test(t)) return true;
   if (UNSICHER.test(t)) return false; if (DAZU.test(t)) return true;
   if (INNEN.test(t) && !/,\s*(?:wo|wie|was)\b/.test(t)) return false;
   if (GRUND2.test(t)) return true; if (GESUCHT.test(t)) return false;

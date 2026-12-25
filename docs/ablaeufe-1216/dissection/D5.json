@@ -145,7 +145,8 @@
     "src/modules/zwillingRegler/eineSeite/EineSeite.jsx:81",
     "src/modules/zwillingRegler/traeger.js:31",
     "src/modules/zwillingRegler/traeger.js:32",
-    "src/modules/zwillingRegler/traeger.js:37"
+    "src/modules/zwillingRegler/traeger.js:37",
+    "src/modules/zwillingRegler/components/VerteilungRegler.jsx:555"
    ]
   },
   {
@@ -14556,7 +14557,7 @@
    "ereignis": {
     "art": "frist_cron",
     "text_de": "Wöchentlicher Kraftstoff-Verbrauch über der Schätzung.",
-    "beleg": "supabase/functions/ks-schaetz-waechter/kern.js:33"
+    "beleg": "supabase/functions/ks-schaetz-waechter/kern.js:31"
    },
    "erkennung": {
     "heute": "Edge-Funktion ks-schaetz-waechter nur bei Aufruf mit Service-Key supabase/functions/ks-schaetz-waechter/index.ts:67",
@@ -14577,7 +14578,7 @@
      "ecran": null,
      "nr": 1,
      "titel_de": "Glocken je Woche einmal schreiben",
-     "beleg": "supabase/functions/ks-schaetz-waechter/index.ts:109",
+     "beleg": "supabase/functions/ks-schaetz-waechter/index.ts:94",
      "schreibt": "RPC ks_schaetz_glocken_fuehren",
      "auch": [
       "kraftstoff"
@@ -14591,7 +14592,7 @@
       "5": "Regler ohne Wirkung: kein Lernen."
      },
      "ausfuehrung": {
-      "1": "supabase/functions/ks-schaetz-waechter/index.ts:109",
+      "1": "supabase/functions/ks-schaetz-waechter/index.ts:94",
       "2": null,
       "3": null,
       "4": null,
@@ -14600,7 +14601,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "global",
-      "beleg": "supabase/functions/ks-schaetz-waechter/kern.js:33"
+      "beleg": "supabase/functions/ks-schaetz-waechter/kern.js:31"
      },
      "schutz": null
     }
@@ -15624,7 +15625,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "supabase/functions/ln-mail/kern.js:260"
+      "beleg": "supabase/functions/ln-mail/kern.js:241"
      },
      "schutz": "ln_verpasst_nur_glocke"
     },
@@ -22523,6 +22524,84 @@
    "wo": [
     "src/modules/zwillingRegler/selbst/SchwellenZahlen.jsx:64"
    ]
+  },
+  {
+   "titel": "Eine Glocke je Person (loesen/erinnern.js)",
+   "grund": "« Erinnern » du Zwilling sans la porte du serveur : une cloche par personne qui nomme toutes ses choses ; reprise par « Rückgängig » ; aucun cran ne monte",
+   "wo": [
+    "src/lib/zwilling/loesen/erinnern.js:52"
+   ]
+  },
+  {
+   "titel": "Kopie auf dem Gerät (loesen/konto-liste.js)",
+   "grund": "la liste gardée du compte (josan_gedaechtnis) a sa copie sur l'appareil ; sans réseau elle attend là",
+   "wo": [
+    "src/lib/zwilling/loesen/konto-liste.js:26"
+   ]
+  },
+  {
+   "titel": "Mitteilungen lesen und beantworten (loesen/post.js)",
+   "grund": "state:msgs : « gelesen » et une réponse par personne, mêmes thèmes du profil et même cloche que Team › Chats ; la réponse non lue se reprend ; encore sans Ablauf : le geste est celui de l'écran, la porte ne fait que l'appeler",
+   "wo": [
+    "src/lib/zwilling/loesen/post.js:13"
+   ]
+  },
+  {
+   "titel": "Verlauf und Glocke der Büro-Türen (loesen/u-buero-tueren.js)",
+   "grund": "chaque porte du bureau laisse sa ligne au Verlauf, sonne une fois et retire sa cloche au retour ; encore sans Ablauf : le geste est celui de l'écran, la porte ne fait que l'appeler",
+   "wo": [
+    "src/lib/zwilling/loesen/u-buero-tueren.js:29",
+    "src/lib/zwilling/loesen/u-buero-tueren.js:30",
+    "src/lib/zwilling/loesen/u-buero-tueren.js:31"
+   ]
+  },
+  {
+   "titel": "Tankbeleg und Leistungsnachweis erinnern (loesen/u-erinnern-tueren.js)",
+   "grund": "la ligne de Verlauf du rappel, et le retour : les demandes de Leistungsnachweis posées par ce rappel se ferment (lnAnfrageRepository.erledigen)",
+   "wo": [
+    "src/lib/zwilling/loesen/u-erinnern-tueren.js:12",
+    "src/lib/zwilling/loesen/u-erinnern-tueren.js:68"
+   ]
+  },
+  {
+   "titel": "Personalnummer und Lohn-Anfragen (loesen/u-lohn-*.js)",
+   "grund": "la Personalnummer manquante passe par la porte de Wily, l'ancienne valeur se remet ; les demandes envoyées aux personnes se retirent au retour ; aucun montant ici ; encore sans Ablauf : le geste est celui de l'écran, la porte ne fait que l'appeler",
+   "wo": [
+    "src/lib/zwilling/loesen/u-lohn-schritte-tueren.js:124",
+    "src/lib/zwilling/loesen/u-lohn-tueren.js:60"
+   ]
+  },
+  {
+   "titel": "Erinnerung an ein Profil (loesen/u-meldungen-tueren.js)",
+   "grund": "une cloche par profil ; les mêmes lignes le même jour remplacent la cloche au lieu d'en ajouter une",
+   "wo": [
+    "src/lib/zwilling/loesen/u-meldungen-tueren.js:61"
+   ]
+  },
+  {
+   "titel": "Glocken und Wochenhaken der Plan-Türen (loesen/u-plan-tueren.js)",
+   "grund": "le rappel sonne et se retire ; le Haken de la semaine (state:conf) suit les réponses une à une, comme l'écran « Unbestätigt » ; encore sans Ablauf : le geste est celui de l'écran, la porte ne fait que l'appeler",
+   "wo": [
+    "src/lib/zwilling/loesen/u-plan-tueren.js:25",
+    "src/lib/zwilling/loesen/u-plan-tueren.js:27",
+    "src/lib/zwilling/loesen/u-plan-tueren.js:43"
+   ]
+  },
+  {
+   "titel": "Fahrzeug, Glocke und Aufgabe der Ressourcen-Türen (loesen/u-ressourcen-tueren.js)",
+   "grund": "un champ du véhicule change par fuhrparkRepository.speichern, refusé si le véhicule a changé ; la cloche et la tâche posées se reprennent ; encore sans Ablauf : le geste est celui de l'écran, la porte ne fait que l'appeler",
+   "wo": [
+    "src/lib/zwilling/loesen/u-ressourcen-tueren.js:22",
+    "src/lib/zwilling/loesen/u-ressourcen-tueren.js:42",
+    "src/lib/zwilling/loesen/u-ressourcen-tueren.js:52"
+   ]
+  },
+  {
+   "titel": "Verlauf der Baustellen-Adresse (loesen/u-stamm-tueren.js)",
+   "grund": "l'adresse d'une Baustelle s'écrit par la même porte que l'écran ; ici sa ligne de Verlauf ; encore sans Ablauf : le geste est celui de l'écran, la porte ne fait que l'appeler",
+   "wo": [
+    "src/lib/zwilling/loesen/u-stamm-tueren.js:18"
+   ]
   }
  ],
  "synthese": {
@@ -22612,10 +22691,10 @@
   "erkennung_fehlt": 69,
   "stufen_speicher_de": [
    "Katalogzeile (zwilling_autonomie, 1–5): gesetzt über RPC zwilling_autonomie_setzen supabase/migrations/20261213090000_zwilling_regler.sql:459 (Regler); gelesen nur vom gemeinsamen Ja der Ketten src/lib/ketten/eineHand.js:66 (ab Stufe 3) und dauerauftragHand src/lib/ketten/eineHand.js:82 (ab Stufe 4); Kern- und zugewiesene Schritte ignorieren die Stufe src/lib/ketten/eineHand.js:67.",
-   "Autopilot-Domäne (1–5): gelesen einmal beim Start über autopilot_stufen_lesen src/lib/autopilot/autopilot.js:49, ausgewertet in autopilotStufe/autopilotDarf src/lib/autopilot/autopilot.js:55; nach einer Änderung am Regler bis zum Neuladen veraltet.",
+   "Autopilot-Domäne (1–5): gelesen einmal beim Start über autopilot_stufen_lesen src/lib/autopilot/autopilot.js:45, ausgewertet in autopilotStufe/autopilotDarf src/lib/autopilot/autopilot.js:51; nach einer Änderung am Regler bis zum Neuladen veraltet.",
    "Netz-Steuerung (0–3, je Funktion oder global): Auswahl nur 0–3 src/modules/tagesbericht/components/NetzSteuerung.jsx:257, angewandt über src/modules/planspiel1215/gesten/netzSteuerung.js:72; Lohn auf 0, Schutz auf 1 gedeckelt src/modules/tagesbericht/components/NetzSteuerung.jsx:261; Stufen 4 und 5 gibt es dort nicht.",
-   "Katalog-Standard: NIVEAU_MAX = 3 src/lib/zwilling/katalog.js:77, ein Schutz deckelt auf 1 src/lib/zwilling/katalog.js:362 — als Konstante, nicht als Regler.",
-   "Stufe 5 „Lernt selbst“ ist in STUFEN als „Noch nicht verfügbar“ beschrieben src/modules/zwillingRegler/etape7/stand.js:109."
+   "Katalog-Standard: NIVEAU_MAX = 3 src/lib/zwilling/katalog.js:76, ein Schutz deckelt auf 1 src/lib/zwilling/katalog.js:360 — als Konstante, nicht als Regler.",
+   "Stufe 5 „Lernt selbst“ ist in STUFEN als „Noch nicht verfügbar“ beschrieben src/modules/zwillingRegler/etape7/stand.js:100."
   ],
   "anschluss_de": [
    "EIN Lesepunkt für die Stufe: eine RPC zwilling_stufe_fuer(ablauf, schritt), die Schritt > Ablauf > Bereich > Standard auflöst und die heutigen vier Speicher (Katalogzeile, Autopilot-Domäne, Netz-Steuerung, katalog.js) zusammenführt; JEDER Ausführer (Ketten-Repository, Netz-Motor, Autopilot-Crons, verhalten/*, Edge-Funktionen) fragt sie vor jedem Schritt — heute lesen 213 von 245 Schritten keine Stufe.",
@@ -23260,7 +23339,7 @@
    "ablauf": "D5.kraftstoff.schaetzWaechter",
    "art": "frist_cron",
    "text_de": "Wöchentlicher Kraftstoff-Verbrauch über der Schätzung.",
-   "beleg": "supabase/functions/ks-schaetz-waechter/kern.js:33",
+   "beleg": "supabase/functions/ks-schaetz-waechter/kern.js:31",
    "erkennung": {
     "heute": "Edge-Funktion ks-schaetz-waechter nur bei Aufruf mit Service-Key supabase/functions/ks-schaetz-waechter/index.ts:67",
     "fehlt_de": "pg_cron + HMAC (Etappe 6, nicht begonnen); planung=tables-Quelle nicht angeschlossen."
@@ -25154,7 +25233,7 @@
    "id": "row.lot09.ksWaechter",
    "art": "server_ignoriert",
    "regler": "Stufe für die Kraftstoff-Glocke des Servers",
-   "beleg": "supabase/functions/ks-schaetz-waechter/kern.js:33",
+   "beleg": "supabase/functions/ks-schaetz-waechter/kern.js:31",
    "anschluss_de": "Nur Schalter kraftstoff:alarm_server; Stufe aus autopilot_stufen_lesen lesen.",
    "lot": 9
   },
@@ -26237,7 +26316,7 @@
    "id": "ln_goldregel_freigabe",
    "art": "garde_freigabe",
    "deckel": 4,
-   "beleg": "supabase/functions/ln-mail/kern.js:128",
+   "beleg": "supabase/functions/ln-mail/kern.js:109",
    "text_de": "Nur freigegebene LN werden gesendet; ln_mail_freigabe_pruefen unmittelbar vor sendMail, sonst Abbruch.",
    "als_regler_de": "Fest als Grenze jeder Stufe belassen (nicht abschaltbar).",
    "lot": 10
@@ -26246,7 +26325,7 @@
    "id": "ln_verpasst_nur_glocke",
    "art": "garde_2",
    "deckel": 2,
-   "beleg": "supabase/functions/ln-mail/kern.js:260",
+   "beleg": "supabase/functions/ln-mail/kern.js:241",
    "text_de": "Termin länger als eine Periode verpasst: nichts geht selbst raus, nur Glocke « Versand nachholen? ».",
    "als_regler_de": "Regler « Verpasste Termine nachholen » Standard 2 (heute), 4 = selbst nachsenden.",
    "lot": 10

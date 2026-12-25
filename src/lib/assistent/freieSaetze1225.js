@@ -5,16 +5,19 @@
 //  Ein neues Wort für dieselbe Sache kommt in die Gruppe, nicht in eine neue Zeile.
 // ============================================================
 import { normalisieren } from "./lesehilfe.js";
-import { mundart } from "./mundart1225.js";
+import { mundart } from "./mundart1225.js"; import { HAUS_ZEILEN } from "./freieSaetzeHaus1225.js";
 
 const flach = (t) => ` ${normalisieren(String(t == null ? "" : t).replace(/ß/g, "ss")).replace(/[^a-z0-9]+/g, " ").trim()} `;
 const TAG = "heute|morgen|ubermorgen|gestern|vorgestern|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonnabend|sonntag|wochenende|woche", WER = "wer|jemand|einer|irgendwer|irgendjemand|leute|welche", AUTO = "(?:bus|kombi|kasten|kastenwagen|kleinwagen|transporter|sprinter|wagen|auto|fahrzeug) \\d+";
 const SCHEIN = "krankmeldung|krankmeldungen|krankenschein|krankschreibung|gelbe[nrs]? (?:schein|zettel)|attest|au|bescheinigung", KLEID = "(?:warn|regen|winter)?(?:jacken?|westen?|hosen?)|helme?|handschuhe?|stiefel|schuhe?|sicherheitsschuhe";
 /** « Er hat sie abgegeben » ist eine Nachricht, « hat er sie abgegeben » eine Frage. */
 const FRAGT = "^ (?:und |aber |also |hey |servus )?(?:hat|ist|sind|haben|wurde|kam|war)\\b|\\?|\\boder (?:nicht|noch nicht|wieder nicht|doch nicht)\\b|\\bob\\b";
+const MONATSWORT = "januar|februar|marz|april|mai|juni|juli|august|september|oktober|november|dezember";
 const PERSON = "PERSON", KUNDE = "KUNDE", ORT = "ORT", HAUS = "HAUS";
 /** [Frage, Gruppen, nie, { nur : Profile, dazu : Wort für den Leser, statt : [weg, neu], frage : nie ein Auftrag, vor : auch vor den genauen Regeln, satz : dieser Satz statt der Frage }] */
 const ZEILEN = [
+  ["plan-f44", ["arbeiten wir|wird gearbeitet|arbeitet ihr|haben wir offen", `${TAG}|januar|feiertag\\w*|weihnachten|silvester|neujahr`], "wer|wie viel\\w*|wieviel\\w*|wo |mit |kunden?|auftraggeber", { vor: true }],
+  ["wi-f30", ["offene posten|offenen posten", "summe|euro|betrag|geld|rechnung\\w*"], "schicht\\w*|leute", { nur: ["statistiker", "chefin", "master", "lohn", "projektmanager"], vor: true }],
   // Plan
   ["plan-f22", ["alle|jeder|vollzahlig", "erschienen|aufgetaucht|angetreten|eingetroffen"], "nachricht|bestellung"],
   ["plan-f8", [`${WER}`, "krankgemeldet|krank gemeldet", `${TAG}|neu`], `${PERSON}|schreib|trag`, { vor: true }],
@@ -57,6 +60,46 @@ const ZEILEN = [
   ["pers-f15", [PERSON, "angefangen|eingetreten|eingestellt|dazugekommen|eintritt|eintrittsdatum", "wann|seit|datum|eintritt|eintrittsdatum"], "schicht|heute|gestern"],
   ["pers-f9", ["wie ?viele?", "angestellt|beschaftigt|festangestellt"], "kunde|teilzeit|minijob"],
   ["pers-f38", [KLEID, "xs|s|m|l|xl|xxl|xxxl|3xl|4xl|3[6-9]|4\\d|5\\d|grosse", "da|dahaben|haben|gibt|lager|vorratig|noch"], `bekommt|gib|${PERSON}|ausgeben|brauche`, { frage: true }],
+  // S1 25.12, in der App gemessen : eine Frage ging an den falschen Leser oder klang wie ein Auftrag
+  ["unt-f10", ["welche\\w*", "haus|unterkunft|pension|wohnung", "teuer\\w*|gunstigste\\w*|billigste\\w*"], "nacht|person|personen|mann|baustelle|leute", { vor: true }],
+  ["fg-f1", ["^ wer", "fahrt|fahren", "nach", ORT], "bus|kombi|kastenwagen|kleinwagen|antrag", { vor: true }],
+  ["ln-f7", ["ln|lns|leistungsnachweise?", "ungepruft\\w*|nicht gepruft|noch prufen|zu prufen"], ORT, { vor: true }],
+  ["qm-f14", ["beina?h\\w*unfall\\w*|beinahe unfall\\w*", "gemeldet|gab|gibt|hatten|war"], "ich|mir", { nur: ["qm", "chefin", "master"], statt: [/^.*?(?=(?:dies|heute|letzte|diese|im |die woche)|$)/iu, "neue Abweichungen "], vor: true, frage: true }],
+  ["ln-f1", ["^ wer", "ln|lns|leistungsnachweise?", "nicht|keine?n?", "abgegeben|eingereicht|geschickt|hochgeladen"], "kunde|unterschrieben", { vor: true }],
+  ["sys-f20", ["konten|konto|zugang|zugange", "nicht\\w* mehr|nich mehr|ausgeschieden|ausgetreten|weg sind|gegangen"], "", { nur: ["master", "chefin"], statt: [/^.*$/u, "ausgeschieden mit Konto"], vor: true }],
+  ["sys-f20", [PERSON, "konto|benutzerkonto", "rolle|rechte|profil"], "gib|nimm", { nur: ["master", "chefin"], vor: true }],
+  ["koo-f4", ["was|welche", "muss|soll", "ich", "entscheiden"], "antrag|antrage|tank\\w*", { nur: ["chefin"], vor: true }],
+  ["pers-f20", ["unbezahlte?[rnms]?", "abwesenheit\\w*|frei|abwesend"], "rechnung\\w*", { vor: true }],
+  ["frei-f7", ["wie ?viele?|wieviele?", "leute|mitarbeiter", "haben wir|gibt es bei uns", "gerade|grad|zur zeit|aktuell|zurzeit|$"], `${TAG}|${ORT}|frei|krank|urlaub|plan|einsatz|geplant|abwesend|konto`, { nur: ["lohn"], vor: true }],
+  ["pers-f9", ["wie ?viele?|wieviele?", "leute|mitarbeiter", "haben wir|gibt es bei uns", "gerade|grad|zur zeit|aktuell|zurzeit|$"], `${TAG}|${ORT}|frei|krank|urlaub|plan|einsatz|geplant|abwesend|konto|dezember|november|januar|unter vertrag`, { nur: ["chefin", "master", "verwaltung", "teamleiter", "einsatzleiter"], vor: true }],
+  ["pers-f7", ["psa|schutzausrustung|schutzkleidung|kleidung", "bestellung|bestellungen|bestellt", "offen|offene|offenen|laufen"], "", { nur: ["verwaltung", "chefin", "master"], vor: true }],
+  ["mat-f3", ["reicht|reichen|genug", "das material|unser material"], "", { vor: true }],
+  ["wi-f35", ["wie ?viele?|wieviele?", "stunden", "noch geplant|noch im plan|noch verplant"], `${PERSON}|${ORT}|${TAG}`, { satz: "⇢wi-f35 Wie viele Ist-Stunden haben wir?", nur: ["statistiker", "chefin", "master"], vor: true }],
+  ["wi-f35", ["wie ?viele?|wieviele?", "ist stunden"], `${PERSON}|nachweis`, { nur: ["statistiker", "chefin", "master"], vor: true }],
+  ["plan-f13", ["wie ?viele?|wieviele?", "einsatze|schichten", "haben wir|gibt es", `${TAG}`], "auto|autos|wagen|offen|frei|bestatigt", { vor: true }],
+  ["nb-f6", ["wie ?viel|was|wieviel", PERSON, "freigegeben|genehmigt"], "", { nur: ["kraftstoff"], vor: true }],
+  ["plan-f22", ["eingecheckt|eingestempelt", "nicht|wer|schon"], "", { vor: true }],
+  ["plan-f31", ["welche\\w*|wo", "baustelle\\w*|muss ich", "nachfassen|nachhaken"], "", { vor: true, frage: true }],
+  ["fz-f20", [AUTO, "schaden|steinschlag|kratzer|beule|delle|panne", "gemeldet|eingetragen", "ja oder nein|oder nicht|schon|\\?"], "ich|mir", { dazu: "schaden", vor: true, frage: true }],
+  ["wi-f30", ["nummer|rechnungsnummer", "letzten?|neuesten?", "rechnung|rechnungen"], "beleg|tank\\w*", { vor: true, frage: true }],
+  ["wi-f30", ["mahnung|mahnungen", "wann", "letzte mal|zuletzt|letztes mal"], "", { vor: true, frage: true }],
+  ["pro-f3", ["stunden", "sind wir|liegen wir", "im soll|uber dem soll|unter dem soll|soll"], "setz\\w*|ander\\w*", { vor: true, frage: true }],
+  ["koo-f7", ["stunden", "ln|leistungsnachweise?|nachweis|nachweise", "uberein\\w*|passen|stimmen|stimmt|gleich"], PERSON, { satz: "⇢koo-f7 lnstunden", nur: ["lnb", "chefin", "master"], vor: true }],
+  // S1 25.12, in der App noch ohne Antwort : das Wort der Person führt zur Frage, die der Leser kennt
+  ["plan-f26", ["bedarfsdeckung|deckungsgrad|deckungsquote|besetzungsgrad"], "", { satz: "⇢plan-f26 Wie viel Prozent der Posten sind besetzt?", nur: ["chefin", "master", "einsatzleiter", "teamleiter"], vor: true }],
+  ["plan-f31", ["warnung|warnungen|scheitern|schiefgehen|schief gehen|kippen", "plan|wie ?viele?|wieviele?|welche|wo|gibt es"], `konto|lager|wetter|system|auto|${ORT}`, { satz: "⇢plan-f31 Wo gibt es Probleme im Plan?", nur: ["chefin", "master", "einsatzleiter", "teamleiter"], vor: true, frage: true }],
+  ["plan-f31", ["risiko|risiken|gefahrdet", "baustelle|baustellen|plan|schichten"], `kunde|projekt\\w*|auftrag\\w*|${ORT}`, { satz: "⇢plan-f31 Wo gibt es Probleme im Plan?", nur: ["chefin", "master", "einsatzleiter", "teamleiter"], vor: true, frage: true }],
+  ["plan-f10", ["was|welche", "anders", "als geplant|als im plan"], `${PERSON}|kosten|stunden|gearbeitet`, { satz: "⇢plan-f10 Was hat sich im Plan geändert?", nur: ["chefin", "master", "einsatzleiter", "teamleiter"], vor: true, frage: true }],
+  ["plan-f8", [WER, "nicht verfugbar|unverfugbar"], `auto|autos|wagen|${ORT}|${TAG}`, { statt: [/nicht verfügbar|unverfügbar/iu, "diese Woche abwesend"], vor: true, frage: true }],
+  ["plan-f8", [WER, "nicht verfugbar|unverfugbar"], `auto|autos|wagen|${ORT}`, { statt: [/nicht verfügbar|unverfügbar/iu, "abwesend"], vor: true, frage: true }],
+  ["plan-f1", ["wie ?viele?|wieviele?", "aktive[nr]?|beschaftigte", "mitarbeiter|leute|personen", MONATSWORT], `neue?|${ORT}`, { nur: ["statistiker"], statt: [/^.*?(?=\b(?:im|in)\b)/iu, "Wie viele Mitarbeiter haben gearbeitet "], vor: true }],
+  ["lohn-f30", ["grundlohn", PERSON], "stunde|stundensatz|setz\\w*|ander\\w*", { statt: [/grundlohn/iu, "Lohn"], vor: true }],
+  ["pers-f11", ["wie|welche", "heisst|lautet|ist", "e mail|email|mailadresse|mail", PERSON], "schick\\w*|schreib\\w*|sende?|neue?", { statt: [/^.*?(?=\b(?:von|vom)\b)/iu, "Welche E-Mail-Adresse steht bei der Person "], vor: true, frage: true }],
+  ["qm-f12", ["sofortmassnahme|sofortmassnahmen"], "", { satz: "⇢qm-f12 Welche Maßnahmen sind offen?", nur: ["qm", "chefin", "master"], vor: true }],
+  ["fg-f3", ["fahrt|fahrten|abholung|abholungen", "weich\\w*|abweich\\w*|passen|passt", "plan|ab"], "", { satz: "⇢fg-f3 Welche Fahrt ist nach einer Planänderung zu prüfen?", nur: ["fuhrpark", "fahrgemeinschaft", "chefin", "master", "einsatzleiter"], vor: true }],
+  ["pro-f3", ["wie ?viel|wieviel|was", "abgerufen|verbraucht"], `${PERSON}|material|diesel|sprit|lv|position|auftrags?|prozent|budget\\w*`, { satz: "⇢pro-f3 Wie viele Stunden sind vom Auftrag verbraucht?", nur: ["projektmanager"], vor: true }],
+  ["koo-f7", ["anhangerkupplung\\w*|anhaengerkupplung\\w*|ahk|verbandskasten|verbandkasten|feuerloscher|warndreieck|winterreifen"], "bestell\\w*|abgelaufen|wo ist|wo is|lager", { satz: "⇢koo-f7 autoausstattung", nur: ["fuhrpark", "chefin", "master", "einsatzleiter", "fahrgemeinschaft"], vor: true }],
+  ["koo-f7", ["nachtzuschlag|sonntagszuschlag|feiertagszuschlag|zuschlag|zuschlage", "rechnung|rechnungen", "drauf|drin|dabei|enthalten|mit drauf"], "", { satz: "⇢koo-f7 zuschlagrechnung", nur: ["lnb", "chefin", "master", "statistiker"], vor: true }],
   // Aufgaben, Meldungen
   ["zw-f1", ["wartet|warten|liegt", "auf mich|bei mir|mein ja|meine freigabe", "alles|was|heute|noch"], "antrag|antrage|nachricht|freigaben|entscheidungen", { nur: ["chefin"] }],
   ["kom-f1", ["neues|neuigkeiten", "buro|chat|zentrale"], "auto|mitarbeiter"],
@@ -121,7 +164,8 @@ const ZEILEN = [
   ["unt-f2", [HAUS, "betten?|zimmer|platze?", "leere?|freie?n?|unbelegte?|ubrig"], "trag|buch", { frage: true }],
   ["unt-f3", [PERSON, "zimmer|bett|unterkunft|haus|wohnung", "raus|ausgezogen|abgereist|weg", FRAGT], "trag|schick", { frage: true }],
   ["mat-f25", ["bestellung|bestellt|bestellte", "gekommen|angekommen|geliefert|eingetroffen|da", FRAGT], "stiefel fur", { frage: true }],
-].map(([id, muss, nie, o = {}]) => ({ id, muss: muss.map(re), nie: nie ? re(nie) : null, ...o }));
+].map(zeile), EIGENE = HAUS_ZEILEN.map(zeile);
+function zeile([id, muss, nie, o = {}]) { return { id, muss: muss.map(re), nie: nie ? re(nie) : null, ...o }; }
 function re(q) { return /^\^|\\b/.test(q) ? new RegExp(q) : new RegExp(` (?:${q}) `); }
 
 /** Das Büro mischt englische Wörter hinein (« staffing gaps », « overdue invoices kunde drei »). Nur in einem Satz, der sonst deutsch ist ; ein ganzer englischer Satz geht seinen eigenen Weg. */
@@ -130,9 +174,17 @@ const DEUTSCH = /(?:^|\s)(?:der|die|das|den|dem|ist|sind|hat|haben|wer|was|wann|
 const denglisch = (t) => (DEUTSCH.test(t) && !ENGLISCH.test(t) ? DENGLISCH.reduce((x, [r, d]) => x.replace(r, d), t) : t);
 /** « Es tut mir leid, dass ich so spät noch frage, aber … », « Morgen Wily, … » : Höflichkeit und Gruß sind keine Zeit und kein Auftrag. */
 const HOEFLICH = [/^\s*(?:guten\s+)?(?:morgen|moin|morjen|abend|tag|servus|hallo|hey)[,!]?\s+(?:wily|josan)\b[,!:.]*\s+(?=\S+\s+\S)/iu, /^\s*(?:es tut mir leid|tut mir leid|entschuldig\p{L}*|verzeih\p{L}*|sorry|pardon)(?=[\s,])[^?]*?,\s*(?:aber\s+)?(?=(?:wer|was|wann|wo|wie|welche\p{L}*|ist|sind|hat|haben|gibt|kann|können|darf|muss|bis|ab|warum)\s)/iu, /^\s*(?:mir ist (?:gerade )?entfallen|ich (?:bin|bin mir) (?:gerade )?nicht sicher|der kunde möchte es genau wissen|ich weiß es nicht mehr)\s*,\s*(?=\S+\s+\S)/iu];
-const TAUSCH = [[/\bzwischen den tagen\b/giu, "zwischen den Jahren"], [/\btop (zwei|drei|vier|fünf|zehn)\b/giu, (_, z) => `top ${{ zwei: 2, drei: 3, vier: 4, "fünf": 5, zehn: 10 }[z.toLowerCase()]}`], [/\btop (\d+) kunde\b/giu, "top $1 Kunden"]];
+const TAUSCH = [[/\b(?:seinen|ihren|den)\s+letzten\s+freien\s+tag\b/giu, "zuletzt frei"], [/\b(quartal)\b(.*)\b((?:zum|dem|mit dem|gegen das)\s+(?:ersten|zweiten|dritten|vierten))(?!\s+quartal)(?=$|[\s?.!,])/giu, "$1$2$3 Quartal"], [/\b(?:dieses|das) jahr mehr als (?:fünf ?und ?zwanzig|25)\b/giu, "dieses Jahr mehr Umsatz als 2025"], [/\bzwischen (?:de[nr]?|die|da) jahr(?:e[nr]?)?(?![\p{L}])/giu, "zwischen den Jahren"], [/\bzwischen den tagen\b/giu, "zwischen den Jahren"], [/\btop (zwei|drei|vier|fünf|zehn)\b/giu, (_, z) => `top ${{ zwei: 2, drei: 3, vier: 4, "fünf": 5, zehn: 10 }[z.toLowerCase()]}`], [/\btop (\d+) kunde\b/giu, "top $1 Kunden"]];
+/** « die Modellinger », « im Tunnel » : die Baustelle, wenn es nur eine so gibt. */
+function ortKlar(t, woerter) {
+  const l = ((woerter || {}).baustellen || []).map(String).filter(Boolean), wort = (n) => n.split(/\s+/u)[0]; if (!l.length) return t;
+  let neu = t; for (const n of l) { const w = wort(n), arten = [w.replace(/en$/iu, ""), w.replace(/stadt$/iu, "städt"), w, w.replace(/hausen$/iu, "häus")].map((x) => `${x}ern?`); if (w.length > 4 && l.filter((x) => wort(x) === w).length === 1) neu = neu.replace(new RegExp(`(^|\\s)(?:die|den|der)\\s+(?:${arten.map((x) => x.replace(/[.*+^${}()|[\]\\]/gu, "\\$&")).join("|")})(?![\\p{L}-])`, "iu"), (g, v) => `${v}die Leute in ${n}`); }
+  const tunnel = l.filter((n) => /\stunnel$/iu.test(n)); return tunnel.length === 1 && !l.some((n) => neu.toLowerCase().includes(wort(n).toLowerCase())) ? neu.replace(/(^|\s)(im|den|dem|zum|am)\s+tunnel(?![\p{L}])/iu, (g, v, p) => `${v}${/^(?:im|am)$/iu.test(p) ? "in " : /^zum$/iu.test(p) ? "nach " : ""}${tunnel[0]}`) : neu;
+}
+/** S1 25.12 : « vom 01.01. bis 24.12.2026 » : das Jahr am Ende gilt für beide Tage ; sonst las die App Januar 2027. Der Anfang liegt nie nach dem Ende. */
+const jahrDazu = (text) => String(text == null ? "" : text).replace(/(\b\d{1,2})\.(\d{1,2})\.(\s*(?:bis(?:\s+zum)?|–|-)\s*)(\d{1,2})\.(\d{1,2})\.(20\d{2})/giu, (g, t, m, bis, t2, m2, j) => `${t}.${m}.${+m > +m2 || (+m === +m2 && +t > +t2) ? +j - 1 : j}${bis}${t2}.${m2}.${j}`);
 /** Dialekt, Verbesserung, Höflichkeit, englische Wörter : danach steht der Satz so da, wie ihn die Leser kennen. */
-export const geglaettet = (text, woerter = null) => TAUSCH.reduce((t, [a, b]) => t.replace(a, b), denglisch(verbessert(HOEFLICH.reduce((t, r) => t.replace(r, ""), mundart(text, woerter)))));
+export const geglaettet = (text, woerter = null) => ortKlar(TAUSCH.reduce((t, [a, b]) => t.replace(a, b), denglisch(verbessert(HOEFLICH.reduce((t, r) => t.replace(r, ""), mundart(jahrDazu(text), woerter))))), woerter);
 
 const teile = (l) => new Set((l || []).flatMap((n) => flach(n).trim().split(" ")).filter((w) => w.length > 2 && !/^\d+$/.test(w)));
 /** Der flache Satz ; wer, welcher Kunde und welches Haus darin stehen, steht als Zeichen am Ende. Ein Wort aus dem Namen eines Hauses (« Pension Probe ») ist keine Person. */
@@ -152,10 +204,22 @@ export function freieFrage(text, woerter = null, drole = null, nurVor = false) {
   if (z.satz) return z.satz;
   return `⇢${z.id} ${z.dazu ? `${z.dazu} ` : ""}${z.statt ? t.replace(z.statt[0], z.statt[1]).replace(/\s+/g, " ").trim() : t}`;
 }
+const ROH = new Map();
+/** Der Satz der Person zu « ⇢Frage Satz » : die Leser prüfen darin Fürwörter und Reihenfolge ; ohne ihn lasen sie den Namen der Frage mit. */
+export const rohVon = (t) => ROH.get(t) || t;
+/** A5 25.12 : die Zeilen eines Profils (freieSaetzeHaus1225.js) gehen dort vor allen anderen. → « ⇢Frage Satz » oder null. */
+export function eigeneFrage(text, woerter = null, drole = null) {
+  const t = String(text == null ? "" : text).trim(); if (!drole || t.length < 6 || t.length > 260 || t.startsWith("⇢")) return null;
+  const l = EIGENE.filter((x) => !x.nur || x.nur.includes(drole)), f = l.length ? zeichen(t, woerter) : "", z = l.find((x) => passt(x, f)); if (!z) return null;
+  const kern = z.statt ? t.replace(z.statt[0], z.statt[1]) : t, e = `⇢${z.id} ${z.vorn ? `${z.vorn} ` : ""}${kern.replace(/[?!.\s]*$/u, "").replace(/\s+/g, " ")}${z.rest ? ` ${z.rest}` : ""}`; if (ROH.size > 60) ROH.clear(); ROH.set(e, kern); return e;
+}
 /** Diese Sätze klingen für den Leser der Aufträge wie einer (« bestellung … gekommen oder nicht » bestellte nach) : sie fragen nur. Ohne die Namen gelesen : jedes Wort darf der Name sein. */
-export const istFreieFrage = (text) => { const f = `${zeichen(geglaettet(text), null)}${PERSON} `; return ZEILEN.some((z) => z.frage && z.muss.every((r) => r.test(f)) && !(z.nie && z.nie.test(f.replace(PERSON, "")))); };
+/** « Ändere die Telefonnummer von … auf … » trug alle Wörter einer Frage und verlor seine Karte : ein Befehl am Anfang bleibt ein Befehl. */
+const BEFIEHLT = /^\s*(?:bitte\s+)?(?:änder|trag|setz|lösch|streich|stornier|korrigier|berichtig|erfass|buch|weise?\s|verschieb|verleg|verlänger|kündig|melde?\s|notier|genehmig|lehn|bestell|sperr|plane?\s|nimm|entfern|gib\s(?!mir|uns|es)|mach\s(?!mir|uns)|leg\s|schick\s(?!mir|uns)|schreib\s|erinner)[^?]*$/iu, DOCH_FRAGE = /(?:^|[^\p{L}])(?:ob|oder|wer|wie|wann|wo|warum|welche[rnms]?|wieso|liste|übersicht)(?![\p{L}])/iu;
+export const istFreieFrage = (text) => { if (BEFIEHLT.test(String(text || "")) && !DOCH_FRAGE.test(String(text))) return false; const f = `${zeichen(geglaettet(text), null)}${PERSON} `; return [...ZEILEN, ...EIGENE].some((z) => z.frage && z.muss.every((r) => r.test(f)) && !(z.nie && z.nie.test(f.replace(PERSON, "")))); };
 
-const TAGNAME = "montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonnabend|sonntag|heute|morgen|übermorgen|gestern", MONATE = "januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember", NEIN = "(?:ne+|nein|nö|äh+|ah na|na|quatsch|falsch|sorry|halt|moment|stopp)";
-const BESSER = [TAGNAME, MONATE].map((l) => new RegExp(`\\b(${l})\\b([^,.?!]{0,30}?)[,.]?\\s+(?:${NEIN}[,.]?\\s+)+(?:(?:warte|quatsch|doch|nicht|am|den|im|ich mein(?:e|te)?)[,.]?\\s+)*(${l})\\b(?:,?\\s+(?:mein(?:e|te)? ich|natürlich))?`, "giu"));
-/** Wer sich verbessert, meint das Letzte : « am Montag draußen, ne, Dienstag mein ich » → « am Dienstag draußen ». */
-export const verbessert = (text) => BESSER.reduce((t, r) => t.replace(r, "$3$2"), String(text == null ? "" : text));
+const TAGNAME = "montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonnabend|sonntag|heute|morgen|übermorgen|gestern", MONATE = "januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember", NEIN = "(?:ne+|nein|nö|nee|äh+|ah na|na|quatsch|falsch|sorry|halt|moment|stopp|warte|wart|besser|lieber|sagen wir|ich mein(?:e|te)?|ich korrigiere|das heißt nein|oder lass es|oder ne(?:in)?)";
+const WAGENNR = "(?:kastenwagen|kleinwagen|kombi|bus|transporter|sprinter)\\s+\\d{1,3}", TAGNR = "\\d{1,2}\\.(?!\\d)(?:\\s?(?:januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember))?";
+const BESSER = [TAGNAME, MONATE, WAGENNR, TAGNR].map((l) => new RegExp(`\\b(${l})(?![\\p{L}\\d])((?:(?!\\b(?:${l})(?![\\p{L}\\d]))[^,.?!]){0,30}?)[,.]?\\s+(?:${NEIN}[,.]?\\s+)+(?:(?:warte|quatsch|doch|nicht|am|den|im|vom|der|die|dem|das|oder|ich mein(?:e|te)?)[,.]?\\s+)*(${l})(?![\\p{L}\\d])(?:,?\\s+(?:mein(?:e|te)? ich|natürlich|sein))?`, "giu"));
+/** Wer sich verbessert, meint das Letzte : « am Montag draußen, ne, Dienstag mein ich » → « am Dienstag draußen » ; auch Fahrzeuge und Tage (« am 12. Januar, ne wart, am 13. »). */
+export const verbessert = (text) => BESSER.reduce((t, r) => t.replace(r, (g, a, mitte, b) => `${/^\d{1,2}\.$/u.test(b) && /\p{L}/u.test(a) ? `${b} ${a.replace(/^\d{1,2}\.\s?/u, "")}` : b}${mitte}`), String(text == null ? "" : text)).replace(/,?\s*\bnicht\s+(?:der|die|das|den)\s+(?:von|vom|am)\s+[^,]{2,20},\s*sondern\s+(?:der|die|das|den)\s+(?=von|vom|am)/giu, " ");

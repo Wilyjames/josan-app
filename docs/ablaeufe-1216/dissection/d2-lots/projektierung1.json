@@ -760,6 +760,26 @@
      "planKontrolle (Soll aus Plan, Verdikt je Schicht die den Plan nennt); anlegen: darf = updateWeek && darfSchreiben('plan',drole) :61, schichtAusPlan ohne Personal (Fehler bei Datum außerhalb Geltung/beispiel), updateWeek(r.weekTag,r.mutator) :67, logEreignis plan/kasten_angelegt quelle projektierung :71, Toast; SchichtenSerie hinter schichtenSerieAn; Vorgaben-Tabellen Personal/Material; keine Glocke an Dispo · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ]
    ]
+  },
+  "src/modules/projektierung/materialAufgabe1225.js": {
+   "lignes": 41,
+   "tranches": [
+    [
+     1,
+     41,
+     "Neuf, lu en entier le 25.12 : une tâche ouverte « Material bereitstellen » par numéro de plan, avec quantité, jour et lieu, par koordinationRepository.todoSpeichern ; clé éteinte : rien."
+    ]
+   ]
+  },
+  "src/modules/projektierung/planBedarf1225.js": {
+   "lignes": 40,
+   "tranches": [
+    [
+     1,
+     40,
+     "Neuf, lu en entier le 25.12 : le matériel qu'un plan demande, en court, et ce qui en reste ouvert ; pur."
+    ]
+   ]
   }
  },
  "gestes": [
@@ -885,7 +905,7 @@
      "cible": "logEreignis domaine plan, aktion schicht_geaendert, quelle projektierung, positionen"
     }
    ],
-   "ecran": "BesetzungAbgleich (src/modules/projektierung/components/BesetzungAbgleich.jsx:115) monté par ProjektierungBereich (src/modules/projektierung/components/ProjektierungBereich.jsx:804), onglet Abgleich",
+   "ecran": "BesetzungAbgleich (src/modules/projektierung/components/BesetzungAbgleich.jsx:115) monté par ProjektierungBereich (src/modules/projektierung/components/ProjektierungBereich.jsx:814), onglet Abgleich",
    "bouton": "« N offene Positionen im Wochenplan anlegen »",
    "declencheur": "clic",
    "suivants": [],
@@ -1148,7 +1168,7 @@
      "cible": "registerRepository.ablegen fiche ausgangsdokument + zeigerSetzenViele vers les Kästen du plan"
     }
    ],
-   "ecran": "DossierPdfKnopf (src/modules/projektierung/components/DossierPdfKnopf.jsx:40) et ErgebnisSeite (src/modules/projektierung/components/ErgebnisSeite.jsx:63) via onPdf = ProjektierungBereich.pdfAblegen (src/modules/projektierung/components/ProjektierungBereich.jsx:571-571)",
+   "ecran": "DossierPdfKnopf (src/modules/projektierung/components/DossierPdfKnopf.jsx:40) et ErgebnisSeite (src/modules/projektierung/components/ErgebnisSeite.jsx:63) via onPdf = ProjektierungBereich.pdfAblegen (src/modules/projektierung/components/ProjektierungBereich.jsx:581-581)",
    "declencheur": "clic",
    "profil": "einsatzleiter",
    "peutAussi": [

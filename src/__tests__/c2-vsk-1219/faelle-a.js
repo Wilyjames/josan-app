@@ -36,7 +36,7 @@ export const FAELLE = [
   {
     id: "§1.2", titel: "Les quatre décisions (tenir le service : prêtes, fragiles, empêchées, à vérifier ; accepter ; rétablir)",
     echt: [{ stand: weltA, schirme: ["lageVoll", "krise", "dossier"], muss: [
-      /blockiert 1 nicht möglich Baustelle Ost Mi 16\.12\., 6–14 Uhr/,           // empêchée
+      /nicht möglich 1 nicht möglich Baustelle Ost Mi 16\.12\., 6–14 Uhr/,           // empêchée
       /fragil 2 zu bestätigen/,                                                  // à vérifier
       /bereit 0/,                                                                // prêtes : aucune (sources manquantes)
       /Was fehlt Ost · Mi 16\.12\., 6–14 Uhr: 1 × 150/,                          // accepter / rétablir : la ressource manquante datée
@@ -50,7 +50,7 @@ export const FAELLE = [
     echt: [{ stand: weltA, schirme: ["vergleich", "krise"], muss: [
       /P0 · Plan wie gelesen Verdikt nicht möglich 5 von 5 Schichten nicht bereit\. Std\. möglich, wenn bestätigt 65 Std\. Teams vollständig 4 von 5 Posten besetzt 9 von 10/,
       /P1 · mit Verstärkung je offenem Posten Verdikt zu bestätigen 5 von 5 Schichten nicht bereit\. Std\. möglich, wenn bestätigt 81 Std\. Teams vollständig 5 von 5 Posten besetzt 10 von 10 Änderung 1 Verstärkung angenommen, nichts gespeichert/,
-    ], fest: [/Rückfall: P0 · Plan wie gelesen: gilt, solange niemand eine Verstärkung zusagt\./, /Josan bucht und teilt nie selbst ein\./] }],
+    ], fest: [/Rückfall: P0 · Plan wie gelesen: gilt, solange niemand eine Verstärkung zusagt\./, /Wily bucht und teilt nie selbst ein\./] }],
     fehlt: [{ stand: null, schirme: ["vergleich", "krise"], muss: [...LEER_ECHT, /Diese Woche: nicht gelesen\./] }],
   },
   {

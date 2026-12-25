@@ -27,18 +27,23 @@ export const ABTEILUNG = Object.freeze([
   ["kraftstoff", /\bkraftstoff(?:abteilung)?\b|\btankstelle\b/iu], ["material", /\bmaterial(?:wirtschaft|abteilung)?\b|\blager\b/iu], ["lnb", /\bln-?management\b|\bln-?abteilung\b/iu], ["projektmanager", /\bprojektmanage(?:r|ment)\b/iu],
   ["unterkunft", /\bunterkunft(?:sabteilung)?\b/iu], ["fahrgemeinschaft", /\bfahrgemeinschaft(?:en)?\b/iu], ["qm", /\bqualitäts?management\b|\bqualitaetsmanagement\b|\bqm\b/iu], ["statistiker", /\bstatistik(?:er)?\b/iu],
   ["teamleiter", /\bteamleit(?:er|ung)\b/iu], ["chefin", /\bgeschäftsführung\b|\bgeschaeftsfuehrung\b|\bchef(?:in)?\b/iu], ["master", /\badministrator(?:in)?\b/iu]]);
+/** « Aufgabe an den Fuhrpark: … », « Gib der Verwaltung eine Aufgabe: … » : der Auftrag ist fertig. Was nach dem Doppelpunkt steht, ist der Titel, kein neuer Satz (FONCTIONS-1 25.12. : « Führerschein von … anfordern » wurde sonst zu einer Nachricht an die Person). */
+export const FERTIGE_AUFGABE = /^(?:bitte\s+)?(?:(?:weis|gib|erteil|stell|leg)\S*\s(?!mir\b|uns\b)[^:]*\baufgabe\b[^:]*|(?:neue\s+)?aufgabe\s+(?:an|für)\s(?!mich\b|uns\b)[^:]*):\s/iu;
 /** Le service nommé, un seul ; deux services dans la tête de phrase : aucun. */
 export function abteilungIm(kopf) {
   const l = ABTEILUNG.filter(([, re]) => re.test(kopf)).map(([p]) => p);
   return l.length === 1 ? l[0] : null;
 }
-export const TAGWORT = "(?:heute|morgen|übermorgen|(?:nächsten?\\s+|kommenden?\\s+)?(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)|\\d{1,2}\\.\\d{1,2}\\.(?:\\d{2,4})?)";
+/** Das Wort endet dort, wo es endet : « Morgental » ist ein Name, nicht « morgen » (S2 25.12 : eine Schulung bekam so ein falsches Datum) ; « Montagfrüh » bleibt ein Tag. */
+export const TAGWORT = "(?:(?:heute|morgen|übermorgen|(?:nächsten?\\s+|kommenden?\\s+)?(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag))(?=$|[^\\p{L}]|früh|abend|mittag|vormittag|nachmittag|nacht)|\\d{1,2}\\.\\d{1,2}\\.(?:\\d{2,4})?)";
 const MONATE = ["jan(?:uar)?", "feb(?:ruar)?", "märz|maerz", "apr(?:il)?", "mai", "juni", "juli", "aug(?:ust)?", "sept?(?:ember)?", "okt(?:ober)?", "nov(?:ember)?", "dez(?:ember)?"];
 const MIT_MONAT = new RegExp(`\\b(\\d{1,2})\\.\\s*(${MONATE.join("|")})(?![\\p{L}])\\.?(?:\\s+(20\\d{2}))?`, "giu");
+/** S1 25.12 : « stell die Abfahrten …, Silvester » bekam den Tag von heute. Der Name des Tages ist sein Datum. */
+const FESTTAG = /\b(?:silvester|heiligabend|neujahr)(?![\p{L}-])(?!\s*(?:nacht|abend|party|feier))/giu;
 /** « vom 11. bis 15. Januar » → « vom 11.01. bis 15.01. » : les lecteurs ne connaissent que des chiffres. Le texte après « : » reste tel qu'il est dit. */
 export function datumZahlen(satz) {
   const s = txt(satz), i = s.search(/:\s/u), kopf = i > 0 ? s.slice(0, i) : s, rest = i > 0 ? s.slice(i) : "";
-  const zahl = kopf.replace(MIT_MONAT, (_, t, m, j) => `${t.padStart(2, "0")}.${String(MONATE.findIndex((x) => new RegExp(`^(?:${x})$`, "iu").test(m)) + 1).padStart(2, "0")}.${j || ""}`);
+  const zahl = kopf.replace(FESTTAG, (w) => (/^s/iu.test(w) ? "31.12." : /^h/iu.test(w) ? "24.12." : "01.01.")).replace(MIT_MONAT, (_, t, m, j) => `${t.padStart(2, "0")}.${String(MONATE.findIndex((x) => new RegExp(`^(?:${x})$`, "iu").test(m)) + 1).padStart(2, "0")}.${j || ""}`);
   return zahl.replace(/(^|[^\d.])(\d{1,2})\.(\s*(?:bis(?:\s+zum)?|und|-|–)\s*\d{1,2}\.(\d{1,2})\.(\d{4})?)/giu, (_, v, t, r, m, j) => `${v}${t.padStart(2, "0")}.${m.padStart(2, "0")}.${j || ""}${r}`) + rest;
 }
 /** Z0 24.12 — « Weise die Aufgabe „Adresse erfassen“ der Verwaltung zu » : le titre entre guillemets vaut le texte après « : ». Une phrase qui a déjà son « : » reste telle quelle. */
