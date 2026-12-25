@@ -16,7 +16,12 @@ export function zielRein(z) {
   const r = { art: z.art, id: txt(z.id, 300), name: txt(z.name, 120) }; if (z.art === "problem") r.dienste = [...new Set(L(z.dienste).map((d) => txt(d, 40)).filter((d) => /^[a-z_]{2,40}$/.test(d)))].slice(0, 20);
   return r.id || r.name ? r : null;
 }
-/** @param o { mitarbeiter, profile (dispoProfiles), faeden (wochenFaeden), ich: Adresse, wort(drole) } */
+/** Die aktiven Konten des Büros mit ihrem Namen aus state:dispoprofiles (Karte Adresse → Angaben) ; ohne Namen der Teil vor dem @. */
+export function kollegen(konten, namen) {
+  const je = new Map(Object.entries(namen && typeof namen === "object" ? namen : {}).map(([k, v]) => [klein(k), v]));
+  return L(konten).filter((k) => k && k.aktiv !== false).map((k) => { const n = je.get(klein(k.email)) || {}; return { email: klein(k.email), drole: k.drole, name: txt(n.name) || txt([n.vorname, n.nachname].filter(Boolean).join(" ")) }; });
+}
+/** @param o { mitarbeiter, profile (kollegen(…)), faeden (wochenFaeden), ich: Adresse, wort(drole) } */
 export function zielZuFaden(roh, { mitarbeiter = [], profile = [], faeden = [], ich = "", wort = (d) => DROLE_LABEL[d] || "" } = {}) {
   const z = zielRein(roh); if (!z) return { satz: "Das lässt sich hier nicht öffnen.", titel: "Team" };
   const titel = z.name || "Team", buero = L(profile).filter((p) => p && txt(p.email) && p.aktiv !== false && klein(p.email) !== klein(ich)), dm = (p) => ({ faden: "dm:" + klein(p.email), name: [txt(p.name) || txt(p.email).split("@")[0], wort(p.drole)].filter(Boolean).join(", ") }), eins = (l, leer) => (l.length === 1 ? { faden: l[0].faden, titel } : l.length ? { wahl: l, titel } : { satz: leer, titel });

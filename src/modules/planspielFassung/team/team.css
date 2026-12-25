@@ -18,3 +18,8 @@
 .ts-nur-ohr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media (max-width:720px){.ts{inset:0;width:auto;border:0;border-radius:0;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}.ts-kopf button{padding:0 10px}}
 @media (prefers-reduced-motion:no-preference){.ts{animation:ts-auf .18s ease-out}@keyframes ts-auf{from{opacity:0;transform:translateX(12px)}}}
+/* Team hält sonst rechts Platz für den Knopf « Wily » frei ; über der Stadt steht er nicht. !important : jene Regel ist mit :has() schwerer. */
+.ts-team #komm-maquette.teamapp #form{padding-right:12px!important}
+.ts-team #komm-maquette.teamapp .km-postfach-voll .dispo-chat .chat-input{padding-right:12px!important}
+.ts-team #komm-maquette.teamapp .km-postfach-voll .dispo-chat .sec-b>.hint:last-child{margin-right:12px!important}
+.ts-team #komm-maquette.teamapp #form .crow{padding-right:0!important}

@@ -1,10 +1,10 @@
 // TEAM IN DER STADT · DER ECHTE TEAM-SCHIRM, SO SCHMAL WIE EIN TELEFON (JUMEAU-2, 25.12.2026). Seine Regeln fragen nach der Breite des FENSTERS ; hier steht er in einer Spalte daneben.
 // Solange die Spalte offen ist, bekommen genau die @media-Blöcke, die nur Team meinen, das Urteil für die Spalte statt für das Fenster ; beim Schließen das alte zurück. Kein zweites Stilblatt, keine Kopie.
-const TEAM = /\.teamapp|#komm-maquette|\.km-|\[data-komm/, MASS = /\((min|max)-(width|height):\s*([\d.]+)(px|rem|em)\)/g;
+const TEAM = /\.teamapp|#komm-maquette|\.km-|\[data-komm/, MASS = /\((min|max)-(width|height):\s*([\d.]+)(px|rem|em)\)/g, BEREICH = /\((width|height)\s*([<>])=\s*([\d.]+)(px|rem|em)\)/g;   // der Bau schreibt (width<=720px) statt (max-width: 720px)
 /** Rein : gilt diese Bedingung in einem Fenster von b × h ? null : sie fragt (auch) nach anderem, dann bleibt sie, wie sie ist. */
 export function gilt(text, b, h, rem = 16) {
-  let fremd = false; const teile = String(text).split(",").map((t) => { const rest = t.replace(MASS, "").replace(/\band\b|\bscreen\b|\ball\b|\bonly\b/g, "").trim(); if (rest) fremd = true; return [...t.matchAll(MASS)].every(([, m, w, n, e]) => { const g = Number(n) * (e === "px" ? 1 : rem), ist = w === "width" ? b : h; return m === "min" ? ist >= g : ist <= g; }); });
-  return fremd || !/-(width|height)/.test(text) ? null : teile.some(Boolean);
+  const klar = String(text).replace(BEREICH, (_, w, z, n, e) => `(${z === "<" ? "max" : "min"}-${w}: ${n}${e})`); let fremd = false; const teile = klar.split(",").map((t) => { const rest = t.replace(MASS, "").replace(/\band\b|\bscreen\b|\ball\b|\bonly\b/g, "").trim(); if (rest) fremd = true; return [...t.matchAll(MASS)].every(([, m, w, n, e]) => { const g = Number(n) * (e === "px" ? 1 : rem), ist = w === "width" ? b : h; return m === "min" ? ist >= g : ist <= g; }); });
+  return fremd || !/-(width|height)/.test(klar) ? null : teile.some(Boolean);
 }
 const nurTeam = (r) => { const l = [...(r.cssRules || [])]; return l.length > 0 && l.every((x) => (x.selectorText ? x.selectorText.split(/,(?![^(]*\))/).every((s) => TEAM.test(s)) : x.cssRules ? nurTeam(x) : false)); };
 /** @returns der Weg zurück */

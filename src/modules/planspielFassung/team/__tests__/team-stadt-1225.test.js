@@ -1,6 +1,6 @@
 // JUMEAU-2 (zwilling:team_1225) : ce que la ville touche ouvre le bon fil, jamais un fil deviné. Tout est inventé.
 import { describe, it, expect, vi } from "vitest";
-import { zielZuFaden } from "../ziel.js";
+import { kollegen, zielZuFaden } from "../ziel.js";
 import { gilt } from "../schmal.js";
 import { gespraechOeffnen, loesungSchreiben } from "../gespraech.js";
 import { filmTeam } from "../../direkt/kern/film.js";
@@ -18,10 +18,12 @@ describe("ein Ziel, ein Faden", () => {
     expect(f({ art: "person", name: "Doppel Name" }).wahl.map((w) => w.faden)).toEqual(["ma:m2", "ma:m3"]); expect(f({ art: "dienst", id: "lohn" }).wahl).toHaveLength(2);
     for (const z of [{ art: "person", name: "Fremd" }, { art: "dienst", id: "material" }, { art: "baustelle", name: "Süd" }, { art: "faden", id: "https://x" }, { art: "problem", id: "x:1", name: "X" }, null, { art: "x", id: "1" }]) { const r = f(z); expect(r.satz).toBeTruthy(); expect(r.faden).toBeUndefined(); }
   });
+  it("ein Kollege heißt wie in seinem Profil ; ein abgeschaltetes Konto bekommt nichts", () => { const k = kollegen([{ email: "A@bank.test", drole: "qm", aktiv: true }, { email: "b@bank.test", drole: "qm", aktiv: false }], { "a@bank.test": { name: "Ali" } }); expect(k).toEqual([{ email: "a@bank.test", drole: "qm", name: "Ali" }]); expect(zielZuFaden({ art: "dienst", id: "qm" }, { profile: k }).faden).toBe("dm:a@bank.test"); });
   it("ein Problem öffnet sein Gespräch mit seinen Diensten", () => expect(f({ art: "problem", id: "niemand:7", name: "Nord braucht zwei", dienste: ["einsatzleiter", "einsatzleiter", "<b>"] }).problem).toEqual({ schluessel: "niemand:7", name: "Nord braucht zwei", dienste: ["einsatzleiter"] }));
 });
 it("die Regeln eines Schirms gelten für die Spalte ; eine andere Frage bleibt, wie sie ist", () => {
   expect(gilt("(max-width: 720px)", 430, 800)).toBe(true); expect(gilt("(min-width: 721px)", 430, 800)).toBe(false); expect(gilt("(min-width: 700px) and (max-width: 1100px)", 430, 800)).toBe(false); expect(gilt("(max-width: 45rem)", 430, 800)).toBe(true);
+  expect(gilt("(width<=720px),(height<=520px) and (width<=1000px)", 430, 800)).toBe(true); expect(gilt("(width >= 721px) and (height >= 521px)", 430, 800)).toBe(false);
   expect(gilt("(max-width: 720px) and (hover: none)", 430, 800)).toBe(null); expect(gilt("(prefers-color-scheme: dark)", 430, 800)).toBe(null);
 });
 describe("die Türen", () => {
