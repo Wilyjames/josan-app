@@ -157,7 +157,7 @@ async function wissen({ dinge }, wer, H) {
 
 export const verwLoesenTueren = (H = VERW_HAUS) => ({
   [VERW_TUER.ANFORDERN]: (a, w) => anfordern(a, w, H), vwAnforderungZurueck: (a, w) => anfordernZurueck(a, w, H), [VERW_TUER.STUECKE]: (a, w) => stuecke(a, w, H), [VERW_TUER.DATUM]: (a, w) => datum(a, w, H), vwDatumZurueck: (a, w) => datumZurueck(a, w, H),
-  [VERW_TUER.GEPRUEFT]: (a, w) => pruefen(a, w, H), vwGeprueftZurueck: ({ dinge, vorher }, w) => pruefen({ dinge }, w, H, "", vorher),
+  [VERW_TUER.GEPRUEFT]: (a, w) => pruefen(a, w, H), vwGeprueftKann: async ({ dinge }, w) => { const S = await stueckeVon(dinge, w, H); return S && dinge.filter((id) => { const x = S.aus.get(id); return !x.grund && txt(x.d && x.d.pruefung && x.d.pruefung.status) !== "geprueft"; }); }, vwGeprueftZurueck: ({ dinge, vorher }, w) => pruefen({ dinge }, w, H, "", vorher),
   [VERW_TUER.GENEHMIGEN]: (a, w) => entscheiden(a, w, H, "genehmigt"), [VERW_TUER.ABLEHNEN]: (a, w) => entscheiden(a, w, H, "abgelehnt"), [VERW_TUER.FRAGEN]: (a, w) => entscheiden(a, w, H, "rueckfrage"), vwAntragZurueck: (a, w) => antragZurueck(a, w, H),
   [VERW_TUER.ANTRAEGE]: (a, w) => offene(a, w, H), [VERW_TUER.ERSATZ]: (a, w) => ersatzAufgabe(a, w, H), [VERW_TUER.WISSEN]: (a, w) => wissen(a, w, H),
 });

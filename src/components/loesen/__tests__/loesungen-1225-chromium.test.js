@@ -3,7 +3,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { chromiumOeffnen, buendeln } from "../../../__tests__/mod-gemeinsam-1111/_chromium.js";
 
 const BUEHNE = `
-import { createElement as h } from "react";
+import { createElement as h, StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import Loesungen from "src/components/loesen/Loesungen.jsx";
 import { erledigtLeer } from "src/components/loesen/erledigt.js";
@@ -19,7 +19,7 @@ window.__zeigen = (p, { drole = "chefin", antwort = null, wahl = [] } = {}) => {
       return { ok: getan.length > 0, getan, nicht: a.nicht, text: getan.length ? "2 Personen erinnert, 23:12" : a.nicht[0][1], namen: getan.length ? ["Alba Testmann"] : [], zurueck: getan.length && !a.ohneZurueck ? { porte: "z", args: {} } : null }; },
     zuruecknehmen: async (z, getan) => { window.__rufe.push(["zurueck", getan]); return { ok: true, getan, nicht: [], text: "Zurückgenommen, 23:13", namen: [], zurueck: null, zurueckgenommen: true }; } };
   window.__root = createRoot(document.getElementById("wurzel"));
-  const zeichnen = (n) => window.__root.render(h("div", { key: "a", "data-n": n }, h(Loesungen, { ...p, key: n, tueren, sonst: h("button", { id: "gestern" }, "Öffnen"), onErledigt: (r) => window.__erledigt.push(r) }))); window.__neu = () => zeichnen("zweites"); zeichnen("erstes");
+  const zeichnen = (n) => window.__root.render(h(StrictMode, null, h("div", { key: "a", "data-n": n }, h(Loesungen, { ...p, key: n, tueren, sonst: h("button", { id: "gestern" }, "Öffnen"), onErledigt: (r) => window.__erledigt.push(r) })))); window.__neu = () => zeichnen("zweites"); zeichnen("erstes");
 };`;
 let c, skript, page;
 beforeAll(async () => { c = await chromiumOeffnen(); if (c.browser) { skript = await buendeln(BUEHNE); page = await c.browser.newPage(); await page.route(/^(https?|wss?):\/\//, (r) => r.abort()); await page.setContent('<!doctype html><html lang="de"><body><div id="wurzel"></div></body></html>'); await page.addScriptTag({ content: skript }); } }, 240000);
@@ -70,4 +70,18 @@ describe("was die Lösung noch wissen will", () => {
   it("eine Rückfrage nur, wo der Vertrag sie nennt", async () => {
     if (!browser()) return; await zeigen({ ursache: "defekt", dinge: [{ id: "defekt:a" }] }); await knopf("Endgültig löschen").click(); expect((await lesen()).text).toContain("Wirklich löschen?"); expect((await lesen()).rufe).toEqual([]); await page.locator(".loes-feld .loes-ja").click(); await page.getByText("23:12").first().waitFor(); expect((await lesen()).rufe).toHaveLength(1);
   });
+});
+
+describe("« Ja » zu Wily drückt denselben Knopf", () => {
+  const ruhe = () => page.waitForTimeout(250);
+  it("einmal, auch in StrictMode, neu gezeichnet, neu eingehängt oder noch im Lauf ; dasselbe Ergebnis, dasselbe Rückgängig", async () => {
+    if (!browser()) return; await zeigen({ ...ZUSAGEN, druecken: "zusage-erinnern" }); await page.evaluate(() => window.__neu()); await page.getByText("2 Personen erinnert, 23:12").waitFor(); await page.evaluate(() => window.__neu()); await ruhe();
+    let l = await lesen(); expect(l.rufe).toEqual([["tun", "zusage-erinnern", ["schicht:2026-12-21:1-3", "schicht:2026-12-21:0-4"], ""]]); expect(l.erledigt).toHaveLength(1);
+    await knopf("Rückgängig").click(); await page.getByText("Zurückgenommen, 23:13").waitFor(); await page.evaluate(() => window.__neu()); await ruhe(); l = await lesen(); expect(l.rufe).toHaveLength(2); expect(await knopf("2 Personen jetzt erinnern").count()).toBe(1);
+  });
+  it("mit Rückfrage oder Feld : nur die Frage geht auf", async () => {
+    if (!browser()) return; await zeigen({ ursache: "defekt", dinge: [{ id: "defekt:a" }], druecken: "test-fragt" }); await page.locator(".loes-feld").waitFor(); await ruhe(); expect((await lesen()).text).toContain("Wirklich löschen?"); expect((await lesen()).rufe).toEqual([]);
+    await zeigen({ ursache: "zahlung", dinge: [{ id: "rechnung:ue-1" }], druecken: "zahlung-bezahlt" }); await page.locator('input[type="date"]').waitFor(); await ruhe(); expect((await lesen()).rufe).toEqual([]);
+  });
+  it("eine Lösung, die dieses Profil nicht hat : nichts", async () => { if (!browser()) return; await zeigen({ ursache: "zahlung", dinge: [{ id: "rechnung:ue-1" }], druecken: "zahlung-bezahlt" }, { drole: "fuhrpark" }); await ruhe(); expect((await lesen()).rufe).toEqual([]); expect(await page.locator(".loes-feld").count()).toBe(0); expect(await page.locator("#wurzel button").count()).toBeGreaterThan(0); });
 });

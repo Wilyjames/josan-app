@@ -18,7 +18,8 @@
 //    recht         ['kraftstoff', …] un de ces droits d'écriture suffit (lib/roles.js#darfSchreiben) ; null : tout profil du bureau
 //    darf(wer)     facultatif : un droit qui n'est pas un domaine d'écriture (le Stand des Tagesberichte), en plus de `recht`
 //    passt(ding, wer)   facultatif : cette solution vaut-elle pour cette chose (et pour ce profil) ? (« pruefen » : anfrage:… ou ln:…)
-//    wissen        facultatif : le nom d'une porte qui LIT seulement et calcule d'avance ; les boutons sont montrés tout de suite, puis refaits avec les noms (« … einsetzen »)
+//    kann          facultatif : le nom d'une porte qui LIT seulement : ({ dinge: [id], namen }) → [id] où l'appui peut aboutir ; null : on ne sait pas, le bouton reste (JUMEAU-2, 25.12). Un bouton qui ne peut rien faire
+//                  quitte l'écran dès que la réponse est là ; pareil quand le choix d'un FELD « wahl » est vide
 //    porte         le nom d'une porte de TUEREN
 //    args(dinge, { eingabe })   ce que la porte reçoit. Absent : { dinge: [id] , eingabe }
 //    eingabe       facultatif : une valeur donnée sur place. Un FELD, ou une liste de FELD (alors eingabe = { [id]: valeur })
@@ -87,8 +88,8 @@ export function dingRein(d) {
 }
 export const dingeRein = (l) => { const m = new Map(); for (const d of Array.isArray(l) ? l.slice(0, MAX_DINGE) : []) { const r = dingRein(d); if (r && !m.has(r.id)) m.set(r.id, r); } return [...m.values()]; };
 export const ids = (dinge) => (dinge || []).map((d) => d.id);
-/** Combien de personnes derrière ces choses (id d'abord, sinon le nom) ; 0 : on ne sait pas, le bouton compte alors les choses. */
-export const personenZahl = (dinge) => new Set((dinge || []).flatMap((d) => (d.leute && d.leute.length ? d.leute : d.namen || []))).size;
+/** Combien de personnes derrière ces choses (id d'abord, sinon le nom) ; 0 : on ne sait pas, le bouton compte alors les choses. UNE chose sans personne connue suffit : « 4 Personen » écrivait à 8 (appuyé le 25.12). */
+export const personenZahl = (dinge) => { const l = (dinge || []).map((d) => (d.leute && d.leute.length ? d.leute : d.namen || [])); return l.every((x) => x.length) ? new Set(l.flat()).size : 0; };
 export const viele = (n, ein, mehr) => `${n.toLocaleString("de-DE")} ${n === 1 ? ein : mehr}`;
 export const uhr = (d = new Date()) => d.toLocaleTimeString("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit" });
 /** Rien n'est écrit, et chaque chose dit pourquoi. */
