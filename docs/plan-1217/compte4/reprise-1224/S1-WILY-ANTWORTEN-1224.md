@@ -42,6 +42,14 @@ App montée, monde inventé, clés de production allumées. 507 phrases libres +
 - Mesure au banc de calcul, par S1 : les 31 phrases parlées que Z0 m’avait rendues, 26 vont au bon sujet. Sur 40 phrases neuves écrites par S1, 29 justes au premier essai. S1 connaît le code ; seul le passage de Z0 compte.
 - Encore faux ou non lu : un prénom mal entendu sans parenté de son (« george », « elfe », « pit »).
 
+## 25.12., passage 3 de Z0 : les 149 phrases (branche c4/josan-fragen-1224)
+- Mesure de Z0 sur le train 43. Rejouées au banc sur 565a009b231, une partie était déjà réglée ; depuis, 47 réponses ont encore changé, relues par S1. Seul le prochain passage de Z0, avec des phrases neuves, dira le vrai chiffre.
+- **Les trois réponses fausses** : « Montag noch frei » donnait déjà le bon lundi ; un Leistungsnachweis « am Dienstag » est maintenant le mardi passé ; les coûts d'un projet disent « Die Arbeitskosten kommen noch dazu ».
+- **Trouvé en route** : « Joris und Piet » donnait deux fois Piet ; « bei P-9001 » était lu comme une plaque de voiture ; la question sur le dégât d'un véhicule donnait la panne d'un autre ; « Stunden SAS bei Kunde Zwei » comptait toutes les fonctions.
+- **« Mein Urlaub » depuis le bureau** : la demande de la personne qui parle, ou « Zu deinem Konto finde ich keine Personalakte ». Avant : la liste de tous.
+- **Pour le Chef, des droits, rien n'est changé** : G25 et autres examens ne sont dits à aucun profil, même à la Verwaltung et à l'Administrator ; les Arbeitsunfälle sont refusés au Qualitätsmanagement ; le solde des heures (AZK) n'est lu à personne.
+- **Reste** : comparer les heures du LN et celles de la présence, LN en double, moyenne des contrôles, durée d'un défaut, taux de LN en retard, prévision du chiffre d'affaires, coûts d'un logement par nuit et par personne, prix d'une position du LV.
+
 ## Reste
 - Rejouer les 1339 phrases connues dans l'app montée sur ce sha.
 - Dernière augmentation de salaire avec sa date : pas encore lue.
