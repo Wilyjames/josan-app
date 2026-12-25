@@ -493,3 +493,5 @@ Restes : AZK (l'app ne calcule pas le solde) ; numéro de l'Aufsicht (pas dans l
 **25.12., 21:20** 7794e5be884f à 931f5d5ad819 : j'avais écrasé voll1224/maAlltag1225.js (il existait déjà). Réparé en 64ecbd592088 : l'ancien fichier est revenu, le mien s'appelle maBitten1225.js. 29 phrases de plus (fautes de frappe, dialecte) dans tl-karten5-1225.txt et tlVier1225.js. Grande série en cours sur 64ecbd592088.
 
 **25.12., 22:00** 9e lot rendu : 004968fdeddb, remplace 7794e5be884f. Listes : tlVier1225.js, maBitten1225.js, essais tl-karten5-1225.txt et ma-alltag-1225.test.js. Avant de créer un fichier : regarder si le nom existe déjà.
+
+**25.12., 22:30** Tête finale du lot : ece10d1fa50b (remplace 004968fdeddb). Reste : 38 phrases de MA-3b, presque toutes envoyées à la Disposition au lieu de leur carte ; le Teamleiter à l'aveugle, environ 1 sur 3 encore à côté ; « zimmer mit wem » montre l'Unterkunft, pas le nom.
