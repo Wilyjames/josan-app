@@ -7,12 +7,14 @@
 //   · ce qui engage l'argent ou un envoi (Freigabe, Abzug, Vorschuss, Sonderfall, AZK, Kondition, Monat schließen/öffnen,
 //     Klärung fragen/entscheiden/freigeben/verwerfen, Büro-Stunden prüfen/löschen) : 3, « nur nach Ja » — jamais 4 sans Ja,
 //     même quand la porte a un Rückgängig ;
+//   · 25.12. (ordre du Chef : la paie se règle dans tous les modes) : les pas que le Zwilling prépare lui-même (mitMonat) et qui se défont vont jusqu'à 4,
+//     si quelqu'un a posé 4 exprès sur leur Ablauf ; le standard reste 3. Ce qui part hors de l'app (Lexoffice, DATEV) : jamais ;
 //   · lecture et contrôle sans écriture (Sperren der Freigabe prüfen) : jusqu'à 4 (Rückgängig = rien à défaire).
 //  Les portes de la paie sont chargées À LA DEMANDE (import dynamique, seulement quand un ordre s'exécute) : la paie
 //  n'entre dans aucun morceau commun ; clé vernetzung:wirkung_lohn_1217 AUS → ce fichier n'est même pas enregistré.
 // ============================================================
 import { wer } from "../wer.js";
-import { mitMonat, monatFuerFreigabe, rolleJetzt, sammelFreigeben } from "./paieMonat1223.js";
+import { darfAbschluss, mitMonat, monatFuerFreigabe, monatSchliessen, monatWiederAuf, rolleJetzt, sammelFreigeben, sammelZurueck } from "./paieMonat1223.js";
 const txt = (v) => (v == null ? "" : String(v).trim());
 const GRUND = "Vorschlag des Zwillings";
 const RUECK = "Rückgängig (Zwilling)";
@@ -70,9 +72,9 @@ export const LOHN_REPRISE = Object.freeze({
     async (e, ctx) => { await (await lohn()).freigeben({ monat: e.monat, mitarbeiterId: e.mitarbeiterId, name: e.name, akteur: wer(ctx), drole: rolleJetzt(e, ctx), ...(await monatFuerFreigabe(e.monat)) }); return { monat: e.monat, mitarbeiterId: e.mitarbeiterId }; },
     async (e, ctx) => { await (await lohn()).freigabeZuruecknehmen({ monat: e.monat, mitarbeiterId: e.mitarbeiterId, grund: RUECK, akteur: wer(ctx), drole: rolleJetzt(e, ctx) }); }),
   "lo.DL.lohn.freigabe.freigabeZuruecknehmen": FREIGABE_ZURUECK,
-  // Z4 (23.12.) : alle bereiten Personen eines Monats in einem Ja ; der Abschluss und die Datei für DATEV bleiben ein Vorschlag, die Person macht sie im Lohn-Bereich
-  "lo.DL.lohn.sammelFreigabe.sammelFreigeben": mitMonat("freigabe", geld("Lohn für alle freigeben, die bereit sind", MONAT, (e, ctx) => sammelFreigeben(e, ctx, wer(ctx)))),
-  "lo.DL.lohn.monatAbschluss.monatSchliessen": { entwurf: MONAT, text: "Lohn-Monat abschließen" },
+  // Z4 (23.12.) : alle bereiten Personen eines Monats in einem Ja ; die Datei für DATEV bleibt ein Vorschlag : sie landet auf dem Gerät der Person, die sie erstellt
+  "lo.DL.lohn.sammelFreigabe.sammelFreigeben": mitMonat("freigabe", { ...geld("Lohn für alle freigeben, die bereit sind", MONAT, (e, ctx) => sammelFreigeben(e, ctx, wer(ctx)), (e, ctx, erg) => sammelZurueck(e, ctx, wer(ctx), erg, RUECK)), rueckGeht: (erg) => !!erg.am }),
+  "lo.DL.lohn.monatAbschluss.monatSchliessen": mitMonat("abschluss", { ...geld("Lohn-Monat abschließen", MONAT, (e, ctx) => monatSchliessen(e, ctx, wer(ctx)), (e, ctx, erg) => monatWiederAuf(e, ctx, wer(ctx), erg)), rueckGeht: (erg) => !!erg.am }, darfAbschluss),
   "lo.DL.lohn.lohnExport.datevExport": { entwurf: MONAT, text: "Datei für DATEV erstellen" },
   "lo.DL.lohn.freigabeZuruecknehmen.freigabeZuruecknehmen": FREIGABE_ZURUECK,
   // ---------- Klärung ----------
@@ -137,7 +139,8 @@ export const LOHN_REPRISE = Object.freeze({
   "lo.DL.lohn.kraftstoffAbzugEntscheiden.lohnabzugStornieren": geld("Lohnabzug des Kraftstoffs zurücknehmen", (c) => ({ id: txt(c.id), grund: txt(c.grund) || GRUND, rolle: rolle(c) }),
     async (e, ctx) => { await (await kraftstoff()).lohnabzugStornieren({ id: e.id, grund: e.grund, bearbeiter: wer(ctx), rolle: rolleJetzt(e, ctx) }); return { id: e.id }; }),
   "lo.DL.lohn.fuhrparkAbzugEntscheiden.fuhrparkAbzugBestaetigen": mitMonat("fuhrpark", geld("Lohnabzug des Fuhrparks bestätigen", (c) => ({ id: txt(c.id), monat: txt(c.monat) || null, rolle: rolle(c) }),
-    async (e, ctx) => { await (await fuhrparkAbzug()).bestaetigen({ id: e.id, monat: e.monat, bearbeiter: wer(ctx), rolle: rolleJetzt(e, ctx) }); return { id: e.id }; })),
+    async (e, ctx) => { await (await fuhrparkAbzug()).bestaetigen({ id: e.id, monat: e.monat, bearbeiter: wer(ctx), rolle: rolleJetzt(e, ctx) }); return { id: e.id }; },
+    async (e, ctx) => { await (await fuhrparkAbzug()).zuruecknehmen({ id: e.id, grund: RUECK, bearbeiter: wer(ctx), rolle: rolleJetzt(e, ctx) }); })),
   "lo.DL.lohn.fuhrparkAbzugEntscheiden.fuhrparkAbzugAblehnen": geld("Lohnabzug des Fuhrparks ablehnen", (c) => ({ id: txt(c.id), grund: txt(c.grund) || GRUND, rolle: rolle(c) }),
     async (e, ctx) => { await (await fuhrparkAbzug()).ablehnen({ id: e.id, grund: e.grund, bearbeiter: wer(ctx), rolle: rolleJetzt(e, ctx) }); return { id: e.id }; }),
   "lo.DL.lohn.vorschussAbziehen.vorschussAbziehen": VORSCHUSS,

@@ -11,7 +11,7 @@ describe("Fuhrpark", () => {
     ["Wann war die letzte Inspektion von MU-ST 1?", "fz-f10", "MU-ST 1 (Sprinter): Zuletzt Wartung am 02.12.2026"],
     ["Welche Fahrzeuge sind gemietet?", "koo-f7", "führt die App nicht"], ["Wann muss der Mietwagen zurück?", "koo-f7", "wann es zurück muss"],
     ["Wie viele Autos haben wir?", "fz-f8", "Im Fuhrpark sind 4 Fahrzeuge.", "Werkstatt: 1"],
-    ["Welche Autos stehen am Wochenende?", "fz-f1", "Wochenende (19.12.2026 und 20.12.2026): 1 Fahrzeug ist frei.", "Frei: MU-ST 2 (Caddy)"],
+    ["Welche Autos stehen am Wochenende?", "fz-f1", "Wochenende (19.12.2026 und 20.12.2026): MU-ST 2 (Caddy) ist frei"],
     ["Welches Auto wird kaum benutzt?", "fz-f6", "Am wenigsten vergeben in den letzten 28 Tagen: MU-ST 2 (Caddy), MU-ST 3 (Vito), an keinem Tag.", "MU-ST 1 (Sprinter): an 28 von 28 Tagen", "misst die App nicht"],
     ["Wie hoch ist der Verbrauch der Fahrzeuge?", "fz-f15", "erbrauch"], ["Wie hoch ist der Verbrauch vom Sprinter?", "fz-f15", "MU-ST 1 (Sprinter)"],
     // wie bisher

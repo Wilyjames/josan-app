@@ -49,7 +49,7 @@ async function spaeterLesen(o) {
   const bsp = (w) => `Später: ${w ? `${w}, ` : ""}Nummer 1`, r = lageWahl(txt(m[1] || m[2] || m[3] || m[4]).replace(/^(?:die\s+)?sache\s+/iu, "").replace(/[„“”"»«]/gu, ""), l);
   if (!r.eintrag) return { halt: r.keine ? `Dazu steht nichts in deiner Lage. Dort steht: ${auswahl(l, bsp(""))}` : `Welche Sache soll warten? ${auswahl(r.mehrere, bsp(r.rest))}` };
   const e = r.eintrag, f = (e.spaeter || []).filter((x) => x && txt(x.id)); if (!f.length) return { halt: "Diese Sache lässt sich nicht verschieben.", zeilen: [["Sache", zeile(e)]] };
-  return { zeilen: [["Sache", zeile(e)], ["Kommt wieder", "morgen früh, oder sofort, wenn sich etwas ändert"]], offen: ["Die Sache bleibt offen. Sie verschwindet nur bis morgen aus deiner Lage."],
+  const nr = NUMMER.exec(o.satz); return { zeilen: [["Sache", `${nr ? `Nummer ${nr[1]}: ` : ""}${zeile(e)}`], ["Kommt wieder", "morgen früh, oder sofort, wenn sich etwas ändert"]], offen: ["Die Sache bleibt offen. Sie verschwindet nur bis morgen aus deiner Lage."],
     schritt: { porte: LAGE_TUER.SPAETER, args: { fakten: f, wer: txt(o.kontext.person && o.kontext.person.name) || drole }, text: "Die Sache bis morgen früh aus der Lage nehmen" } };
 }
 export const LAGE_GESTEN = Object.freeze([{ id: "lage-spaeter", titel: "Später", auftrag: "aufgabe-zuweisen", ansichten: null, re: SPAETER, passt: (s, welt, k) => !/\b(?:entscheidung|kompass)/iu.test(s) && (!k || (k.drole !== "mitarbeiter" && !(k.drole === "fahrgemeinschaft" && /\b(?:auto|wagen|bus)\b/iu.test(s)))), lesen: spaeterLesen }]);

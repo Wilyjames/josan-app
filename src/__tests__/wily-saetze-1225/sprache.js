@@ -6,4 +6,5 @@ export default [
   ["lohn", "sag amol, wer war denn die woch krank gmeldet", "plan-f8"],
   ["master", "Stell die Planung auf automatisch", "g:regler_stufe"],
   ["lohn", "Lohn auf automatisch stellen", "g:regler_stufe"],
+  ["lnb", "Nimm die Freigabe vom Leistungsnachweis Testdorf zurück", "g:ln_frei_weg"],
 ];

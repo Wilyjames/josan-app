@@ -18,11 +18,13 @@ export function hausIm(satz, haeuser) {
   const teil = l.filter((u) => w(u).split(" ").some((x) => x.length >= 4 && !ALLGEMEIN.test(x) && s.includes(` ${x} `)));
   return teil.length > 1 ? { viele: teil } : teil.length ? { haus: teil[0], wort: w(teil[0]).split(" ").find((x) => x.length >= 4 && !ALLGEMEIN.test(x) && s.includes(` ${x} `)) } : fastHaus(s, l, w);
 }
+/** A5 25.12 : « in Pension », und nur ein Haus ist eine Pension. */
+function einzige(s, l, w) { const m = / (?:in|im|aus|von|der|dem|die|das) (pension|hotel|gasthof|ferienhaus) (?=$|(?:ab|und|bis|vom|von|am|ein|aus|raus|heute|morgen|für) )/u.exec(s), t = m ? l.filter((u) => w(u).split(" ").includes(m[1])) : []; return t.length === 1 ? { haus: t[0], wort: m[1] } : null; }
 /** S5 25.12 : « wohnung model », « übungs blick » : ein Buchstabe daneben oder getrennt gesprochen, und nur ein Haus passt. */
 function fastHaus(s, l, w) {
   const teile = s.trim().split(" "), worte = [...teile.map((x) => [x, x]), ...teile.slice(1).map((x, i) => [teile[i] + x, `${teile[i]} ${x}`])];
   const treffer = l.flatMap((u) => { const eigen = w(u).split(" ").filter((x) => x.length >= 5 && !ALLGEMEIN.test(x)), t = worte.find(([x]) => eigen.some((y) => einDaneben(x, y))); return t ? [{ haus: u, wort: t[1] }] : []; });
-  return treffer.length === 1 ? treffer[0] : {};
+  return treffer.length === 1 ? treffer[0] : einzige(s, l, w) || {};
 }
 function einDaneben(a, b) { if (a === b) return true; if (Math.abs(a.length - b.length) > 1 || Math.min(a.length, b.length) < 5) return false; let i = 0; while (i < a.length && a[i] === b[i]) i += 1; return a.slice(i + 1) === b.slice(i + 1) || a.slice(i) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i); }
 const mehrere = (l) => ({ halt: "Mehrere Unterkünfte passen. Nenn bitte den ganzen Namen.", zeilen: [["Passen", kurz(l.map((u) => txt(u.name)))]] });
@@ -50,7 +52,11 @@ async function buchenLesen(o) {
   const u = h.haus; if (["Beendet", "Nicht verfügbar"].includes(u.status)) return { halt: `${txt(u.name)} steht auf „${u.status}“.`, zeilen };
   if (bettM && personen.length > 1) return { halt: "Ein Bett kannst du nur für eine Person nennen. Ohne Bett bleibt die Wahl im Haus frei.", zeilen }; const bett = bettM ? bettM[1].toUpperCase() : "";
   if (bett && !L.bettenNamen(u).some((x) => klein(x) === klein(bett))) return { halt: `Das Bett ${bett} gibt es in ${txt(u.name)} nicht.`, zeilen };
-  const hier = personen.filter((p) => (u.belegungen || []).some((b) => b && gleiche(b, p) && L.zeitraumUeberlappt(b.von, b.bis, v.von, v.bis))); if (hier.length) return { halt: `In diesem Zeitraum schon dort eingetragen: ${hier.map((p) => p.name).join(", ")}. Es wird nichts doppelt gebucht.`, zeilen };
+  const hier = personen.filter((p) => (u.belegungen || []).some((b) => b && gleiche(b, p) && L.zeitraumUeberlappt(b.von, b.bis, v.von, v.bis))); if (hier.length) {   // A5 25.12 : « bis Freitag » gesagt, eingetragen bis Dienstag : das Ende steht da, und der Satz, der verlängert
+    const p = hier[0], b = (u.belegungen || []).filter((x) => x && gleiche(x, p) && L.zeitraumUeberlappt(x.von, x.bis, v.von, v.bis)).sort((x, y) => txt(y.bis || "9999").localeCompare(txt(x.bis || "9999")))[0], ende = txt(b && b.bis).slice(0, 10), kurzer = hier.length === 1 && ende && v.bis && ende < v.bis;
+    if (kurzer) { const kopf = `${p.name} wohnt dort schon, aber nur bis ${anzeigeTag(ende)}.`, satz = `Verlängere die Unterkunft von ${p.name} bis ${anzeigeTag(v.bis)}`; return { zeilen, halt: `${kopf} Soll der Aufenthalt länger gehen, sag: ${satz}`, weiter: { sprache: "de", art: "praezisierung", kurz: true, saetze: [{ text: kopf, kopf: true }, { text: "Soll ich verlängern?" }], gesten: [], vorschlaege: [{ text: `Bis ${anzeigeTag(v.bis)} verlängern`, frage: satz }] } }; }
+    return { halt: `In diesem Zeitraum schon dort eingetragen: ${hier.map((x) => x.name).join(", ")}. Es wird nichts doppelt gebucht.`, zeilen };
+  }
   const da = L.platzBelegung(u, { von: v.von, bis: v.bis }); const plaetze = Number(u.plaetze) || 0; zeilen.push(...(bett ? [["Bett", bett]] : []), ...(v.bis ? [["Nächte", `${naechteZahl(v)}, mit dem letzten Tag`]] : []), ["Belegt", plaetze ? `${da} von ${plaetze}, danach ${da + personen.length} von ${plaetze}` : `${da}, Plätze nicht eingetragen`]);
   const offen = []; if (plaetze && da + personen.length > plaetze) offen.push(`Das Haus ist dann überbelegt: ${da + personen.length} Personen auf ${plaetze} Plätzen.`);
   for (const p of personen) { const k = L.hausKonflikte(q, { maId: p.maId, name: p.name, von: v.von, bis: v.bis }, { ausserHaus: u.id }); if (k.length) offen.push(`${p.name} ist in dieser Zeit auch hier eingetragen: ${k.map((x) => `${x.haus} (${spanne({ von: x.von, bis: x.bis })})`).join(", ")}. Das kostet zweimal Miete.`); }

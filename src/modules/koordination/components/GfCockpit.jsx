@@ -45,7 +45,7 @@ import { useFuhrpark } from "../../fuhrpark/hooks.js";
 import { useVerwaltung } from "../../verwaltung/hooks.js";
 import { useLeitstand } from "../../kraftstoff/hooks.js";
 import { useUnbestaetigt } from "../../bestaetigung/hooks.js";
-import { kfzKostenSumme, wartungFaellig } from "../../fuhrpark/logic.js";
+import { kfzKostenSumme, wartungFaellig } from "../../fuhrpark/logic.js"; import { kachelGeld } from "../kachelFuhrparkGanz1225.js";
 import { kostenSumme, nichtPlanbar, laeuftAbListe } from "../../verwaltung/logic.js";
 import { belegFehlt } from "../../kraftstoff/logic.js";
 import { lnManagementListe, mgmtBilanz, eskalierteLn } from "../../ln/management.js"; import { useLnDokumente } from "../../ln/useLnDokumente1225.js";
@@ -289,13 +289,13 @@ import { useRechnregEineQuelle } from "../../ln/useRechnregEineQuelle1213.js"; /
     // Digest Leitung (P8) : materiel dehors alors que l'Einsatz est fini.
     const matUeberfaellig = offeneRueckgaben(mat.inventar, mat.bewegungen, (data && data.weeks) || [], new Date(), mat.rueckgaben)
       .filter((o) => o.ueberfaellig).length;
-    const tuevFaellig = wartungFaellig(fp.fahrzeuge).length;
+    const tuevFaellig = wartungFaellig(fp.fahrzeuge).length; const kg = kachelGeld({ res: jahr && jahr.res, kfz, verwaltung: verwaltungKosten });   // 25.12. (gf:kachel_fuhrpark_ganz_1225)
     let kachelDaten = null; const abteilungsKacheln = (d) => abteilungsKachelnAlle((kachelDaten = d));   // gf38 L2 (13.11) : les mêmes données, retenues pour la Kontrolle je Abteilung (gfKontrolle.js) ; aucune lecture de plus
     const kacheln = abteilungsKacheln({ lvLose: lvCockpitStand(lvQ.data),
       einsatz: kachelNichtGemessenAn() ? { schichten: week ? einsatzKachelSchichten(week) : undefined, unbestaetigt: (week && !ub.laedt) ? (ub.badge || 0) : undefined } : { schichten: week ? computeWeek(week).schichten : 0, unbestaetigt: ub.badge || 0 }, ...(kachelNichtGemessenAn() ? { nichtGemessen: true } : {}),   // GF-07 K23.16 / GF-08 K23.17 : sous « an », les Schichten prévues, et non mesuré reste undefined (comme bestaetigungOffen) ; AUS = la ligne d'avant
       kraftstoff: { betrag: kraftstoff, offen: kraftstoffOffen, belegeFehlen },
-      fuhrpark: { kfzKosten: kfz, fahrzeuge: (fp.fahrzeuge || []).length, tuevFaellig },
-      verwaltung: { kosten: verwaltungKosten, nichtPlanbar: npl.length, dokLaeuftAb: dokAb.length },
+      fuhrpark: { kfzKosten: kg.kfz, fahrzeuge: (fp.fahrzeuge || []).length, tuevFaellig },
+      verwaltung: { kosten: kg.verwaltung, nichtPlanbar: npl.length, dokLaeuftAb: dokAb.length },
       // BUGS-947 S140-7 — LES HEURES NE DEPENDENT PAS DU TARIF. `stunden`
       // etait calcule `lohn ? ... : 0` : quand aucun taux horaire n'est saisi,
       // `lohn` vaut 0 et la tuile annoncait « 0 h » pour des hommes qui

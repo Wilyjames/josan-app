@@ -65680,3 +65680,52 @@ nachricht-senden	s5	sag ihm der schlüssel liegt im kasten
 g:fg_neu	s5	die runde enno linus arvid jeden tag die ganze kw 1, enno am steuer
 fg-f5	s5	wer fährt am montag nach testdorf und hat noch platz
 josan-wache	s5	erinner mich morgn früh um siebne an die fahrerliste
+g:zeiten-freigeben	gesehen	Zeite vun geschdern sin all ok, gib se frei
+g:po_wer_frei	gesehen	welche si sind dienstag frei
+ohne:Ersatz suchen	gesehen	such wen für arvid dienstag und plan ihn gleich ein
+g:krank_eintragen	gesehen	gesa ist ab montag krank
+g:po_wer_frei	gesehen	welcher sakra hat morgen zeit
+ohne:Ersatz suchen	gesehen	romy fehlt freitag in testdorf wer kann
+g:po_tausch	gesehen	dreh nico und piet am mittwoch um
+ohne:Ersatz suchen	gesehen	wer passt als ersatz für silas am samstag
+g:po_wer_frei	gesehen	brauch nen helfer für donnerstag, wer ist frei
+g:po_tausch	gesehen	am montag bitte elif und cleo andersrum
+g:po_tausch	gesehen	bruno und cleo tauschen mittwoch
+ohne:Ersatz suchen	gesehen	falk is krank, montag brauch ich ersatz in probeheim
+g:po_tausch	gesehen	können hanno und cleo am 30.12. tauschen
+ohne:Ersatz suchen	gesehen	hab keinen für oda am dienstag, hilf mir
+g:fz_neu	gesehen	leg neuen wagen an kasten wagen neun kennzeichen x x strich u e eins null acht
+g:po_tausch	gesehen	tausch bruno gegen mila am donnerstag
+ohne:Ersatz suchen	gesehen	dario is raus ich brauch nen neuen
+g:krank_eintragen	gesehen	joris hat sich krank gemeldet
+g:krank_eintragen	gesehen	mila liegt mit fieber im bett kommt nicht
+g:krank_eintragen	gesehen	da enno is grank gschriem bis freidog
+fg-f22	gesehen	Wie viele Kilometer sind es von Pension Probe bis Testdorf BÜ?
+fz-f6	gesehen	jetz isch dr Bus 5 en dr Werkstatt, wer war do am Mondag drin eiteilt
+g:aufgabe_stand	gesehen	ich hab gemacht das mit die weihnachtspost, fertig
+g:urlaub_entscheiden	gesehen	dem Linus sei Urlaub isch ok, mach nei
+g:urlaub_entscheiden	gesehen	Noi, dr Arvid kriegt da net frei zwischa de Johr, do brauch i den
+g:fz_neu	gesehen	leg a neus auto o, kombi neun, kennzeicha xx ue 108
+g:nk-mangel	gesehen	dr Bauleiter isch narret, leg a Beschwerde a für Testdorf, Poschta z spät komma
+g:fg_stopp	gesehen	dr Arvid soll d Alba onderwegs no auflesa om dreiviertl sechse
+g:mm_neu	gesehen	leg n neuen artikel an, kabeltrommel fünfzich meter, drei stück
+wi-f32	gesehen	mach ne liste alle baustellen wo wa drauf zahlen
+plan-f44	gesehen	wo schaffet dia Leut am Montag überall
+wi-f10	gesehen	wieviel Geld schtoht no drauße
+g:bs_rein	gesehen	trag mir für heute bitte acht stunden ein
+sm-f17	gesehen	was muss i heut no freigebe
+g:tankbeleg-zuordnen	gesehen	bei der tankung vom arvid am montag fehlt die baustelle das war probe heim
+ma_ist	gesehen	heute arbeiten von sechs bis halb drei, pause halbe stunde, schreiben bitte
+g:urlaub_entscheiden	gesehen	Nemm de Urlaub vum Piet an, awwer nur bis zum Dreißigschte
+sm-f17	gesehen	liecht noch wat zur freijabe bei mir
+fg-f2	gesehen	hot dr Arvid morga scho en Fahrer oder net
+pers-f37	gesehen	Wer hat die Unterweisung für 2026 noch nicht unterschrieben?
+g:fz_tuev	gesehen	tüv für da kombi drei isch durch, neu bis dezember 28
+nachricht-senden	gesehen	Schreib Joris dass sein Beleg vom Dienstag fehlt
+g:fg_stopp	gesehen	zwischenstopp in testdorf rein, da steigt elif zu
+g:fz_schaden	gesehen	der wagen hat nen platten, meld das
+g:team	gesehen	sperrpause verschoben, geht erst um 23 uhr los statt zehn, sag allen bescheid
+g:korb_holen	gesehen	hol die gelöschte Datei Versicherungsschein Bus 6 ausm Papierkorb zurück
+zw-f1	gesehen	Wer wartet im Moment auf mich?
+g:urlaub_entscheiden	gesehen	Urlaub von Joris ablehnen, in der Woche drei hab ich keinen SA sonst
+g:fg_wagen	gesehen	nimm statt kombi 3 den bus 6 für die fahrt am mittwoch nach modellingen
