@@ -46,7 +46,7 @@ describe("die Schritte des Lohn-Monats lösen, bis in den Speicher", () => {
   });
   it("Vorschuss : genehmigen und zurück ; ablehnen mit Grund", async () => {
     const { sonstigeAntraegeRepository: A } = await import("../../../../modules/antraege/repository.js"), leg = () => sSet("state:sonstige_antraege", { antraege: [{ id: "v1", typ: "vorschuss", mitarbeiterId: "ma-0", name: LEUTE[0], betrag: 100, status: "beantragt", createdAt: "2026-12-10T10:00:00.000Z" }] }), st = async () => (await A.uebersicht()).antraege.map((x) => x.status), d = ding("vorschuss", "1 Vorschuss ist nicht entschieden");
-    await leg(); const r = await druck("lohn-vorschuss-ja", d); expect(r.text, JSON.stringify(r)).toContain("1 Vorschuss genehmigt"); expect(r.namen).toEqual([LEUTE[0]]); expect(await st()).toEqual(["genehmigt"]); expect((await zurueck(r, d)).ok).toBe(true); expect(await st()).not.toEqual(["genehmigt"]);
+    await leg(); const r = await druck("lohn-vorschuss-ja", d); expect(r.text, JSON.stringify(r)).toContain("1 Vorschuss genehmigt"); expect(r.namen).toEqual([LEUTE[0]]); expect(await st()).toEqual(["genehmigt"]); expect((await zurueck(r, d)).ok).toBe(true); expect(await st()).toEqual(["pruefung"]); expect((await druck("lohn-vorschuss-ja", d)).text).toContain("1 Vorschuss genehmigt");
     await leg(); expect((await druck("lohn-vorschuss-nein", d, "Der letzte ist offen")).ok).toBe(true); expect(await st()).toEqual(["abgelehnt"]);
   });
   it("genehmigter Vorschuss : der offene Rest geht vom Lohn ab, und zurück", async () => {
@@ -56,6 +56,17 @@ describe("die Schritte des Lohn-Monats lösen, bis in den Speicher", () => {
   it("Abschluss und DATEV : was fehlt, steht da, und nichts ist geschrieben", async () => {
     const r = await druck("lohn-abschluss", ding("abschluss")); expect(r.ok).toBe(false); expect(r.text).toContain("noch nicht fertig"); expect(r.text).toMatch(/\d/u); expect((await sGet("state:monatsabschluss", {}))["2026-12"]).toBeUndefined();
     const x = await druck("lohn-datev", ding("datev")); expect(x.ok).toBe(false); expect(x.text).toContain("noch kein Lohn freigegeben");
+  });
+  it("DATEV-Personalnummer : wem sie fehlt, eintragen, doppelt geht nicht, zurück", async () => {
+    const d = ding("datev"), nr = async () => (await sGet("app:stammdaten", {})).mitarbeiter.map((m) => m.datevPersonalnr || ""), w = () => wahlLesen({ ursache: "lohn", loesung: "lohn-pnr", feld: "person", dinge: [d], wer: wer() });
+    expect(knoepfeFuer("lohn", [d], wer()).knoepfe.map((x) => x.id).slice(0, 2)).toEqual(["lohn-datev", "lohn-pnr"]); expect((await w()).map((x) => x[1]).sort()).toEqual([...LEUTE].sort());
+    const r = await druck("lohn-pnr", d, { person: "ma-0", nummer: "41" }); expect(r.text, JSON.stringify(r)).toContain("Personalnummer eingetragen"); expect(await nr()).toEqual(["41", ""]); expect((await w()).map((x) => x[0])).toEqual(["ma-1"]);
+    expect((await druck("lohn-pnr", d, { person: "ma-1", nummer: "41" })).ok).toBe(false); expect((await druck("lohn-pnr", d, { person: "ma-1", nummer: "1.5" })).ok).toBe(false); expect(await nr()).toEqual(["41", ""]);
+    expect((await zurueck(r, d)).ok).toBe(true); expect(await nr()).toEqual(["", ""]);
+  });
+  it("schwere Auffälligkeit : nennt sie und führt hin, ändert nichts", async () => {
+    const { SCHRITT_HAUS, lohnSchrittTueren } = await import("../u-lohn-schritte-tueren.js"), geste = { text: "Auffälligkeiten prüfen", view: "lohnmonat" }, H = { ...SCHRITT_HAUS, monat: async () => ({ D: { monat: "2026-12", anomalien: [{ name: LEUTE[0], schwere: "hoch", text: "doppelte Stunden" }, { name: LEUTE[1], schwere: "mittel", text: "x" }] }, kette: { schritte: [{ id: "pruefung", stand: "haengt", geste }] } }) };
+    const d = ding("pruefung", "1 schwere Auffälligkeit"); expect(knoepfeFuer("lohn", [d], wer()).knoepfe[0].id).toBe("lohn-auffaellig"); const r = await lohnSchrittTueren(H).lohnAuffaelligAnsehen({ dinge: [d.id] }, wer()); expect(r).toMatchObject({ getan: [], text: `${LEUTE[0]}: doppelte Stunden`, oeffnen: geste });
   });
   it("Auszahlung : nur die Administration ; bezahlt eingetragen und zurück", async () => {
     const { SCHRITT_HAUS, lohnSchrittTueren } = await import("../u-lohn-schritte-tueren.js"), rufe = [], H = { ...SCHRITT_HAUS, monat: async () => ({ D: { monat: "2026-12" }, kette: { schritte: [{ id: "auszahlung", stand: "offen", bereite: [{ id: "ma-0", name: LEUTE[0] }] }] } }), auszahlung: async () => ({ darfAuszahlung: (p) => p === "master", auszahlungBestaetigen: async (a) => { rufe.push(a); return { n: 1 }; }, auszahlungZuruecknehmen: async (a) => { rufe.push(a); return { n: 1 }; } }) }, T = lohnSchrittTueren(H), d = ["lohnschritt:auszahlung"];

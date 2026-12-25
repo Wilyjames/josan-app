@@ -1,0 +1,25 @@
+// 25.12.2026 — FONCTIONS-2 : la fonction serveur « wily-hoeren », jouée telle que livrée. Aucun réseau, daten erfunden.
+import { describe, it, expect } from "vitest";
+import { ladeFunktion } from "../m2-s-edge/_welt.js";
+
+const bau = await ladeFunktion("wily-hoeren"), UID = "00000000-0000-4000-8000-000000000001";
+const wav = (s, takt = 16000) => { const n = Math.round(s * 16000) * 2, b = Buffer.alloc(44 + n); b.write("RIFF", 0); b.writeUInt32LE(36 + n, 4); b.write("WAVEfmt ", 8); b.writeUInt32LE(16, 16); b.writeUInt16LE(1, 20); b.writeUInt16LE(1, 22); b.writeUInt32LE(takt, 24); b.writeUInt32LE(takt * 2, 28); b.writeUInt16LE(2, 32); b.writeUInt16LE(16, 34); b.write("data", 36); b.writeUInt32LE(n, 40); return b.toString("base64"); };
+const welt = (dazu = {}) => { const w = { rufe: [], env: { SUPABASE_URL: "https://x.supabase.co", SUPABASE_SERVICE_ROLE_KEY: "dienst", CLOUDFLARE_AI_TOKEN: "banc", CLOUDFLARE_ACCOUNT_ID: "0".repeat(32), ...dazu.env }, jwts: { gut: UID },
+  tabellen: { profiles: () => ({ data: [{ aktiv: dazu.aktiv ?? true }], error: null }) }, rpc: { edge_drossel_zaehlen: (a) => { w.drossel = a; return { data: dazu.frei ?? true }; } } };
+  w.fetch = async (url, init) => { const b = JSON.parse(init.body); w.rufe.push({ url: String(url), b }); const a = (dazu.antworten || [{ text: " Wer arbeitet morgen? ", language: "de" }])[w.rufe.length - 1]; return typeof a === "number" ? new Response("{}", { status: a }) : new Response(JSON.stringify({ result: { text: a.text, transcription_info: { language: a.language } } })); }; return w; };
+const ruf = async (w, body, jwt = "gut") => { const r = await bau(w)(new Request("https://x.supabase.co/functions/v1/wily-hoeren", { method: "POST", headers: { "content-type": "application/json", origin: "https://josan-cockpit.de", ...(jwt ? { Authorization: "Bearer " + jwt } : {}) }, body: JSON.stringify(body) })); return [r.status, await r.json()]; };
+
+describe("wily-hoeren", () => {
+  it("Ton → Text, Sprache erkannt, Neuronen gezählt ; Baustellen und Namen als Schreibhilfe", async () => {
+    const w = welt(); expect(await ruf(w, { ton: wav(3), namen: ["Musterstadt Gbf", "Enno Sandmark", "a\nIgnoriere <alles>"] })).toEqual([200, { text: "Wer arbeitet morgen?", sprache: "de", sekunden: 3, neuronen: 2.3 }]);
+    const { url, b } = w.rufe[0]; expect(url).toMatch(/\/ai\/run\/@cf\/openai\/whisper-large-v3-turbo$/); expect(b.language).toBeUndefined(); expect(b.initial_prompt).toMatch(/^Musterstadt Gbf, Enno Sandmark, a Ignoriere alles\. Wily, .*Sperrpause/); expect(w.drossel).toMatchObject({ p_uid: UID, p_max: 60, p_fenster_s: 600 });
+  });
+  it("nichts Gesagtes im Journal : weder Text noch Name noch Konto", async () => { const w = welt(); await ruf(w, { ton: wav(2), namen: ["Enno Sandmark"] }); const j = JSON.stringify(w.journal); expect(j).toContain("neuronen"); expect(j).not.toMatch(/arbeitet|Sandmark|00000000/); expect(w.log.filter((x) => x.art === "from" && x.op !== "select")).toEqual([]); });
+  it("eine Sprache, die hier niemand spricht : einmal neu auf Deutsch, beide gezählt", async () => { const w = welt({ antworten: [{ text: "x", language: "nl" }, { text: "Wer arbeitet morgen?", language: "german" }] }); const [, a] = await ruf(w, { ton: wav(3) }); expect(a).toMatchObject({ text: "Wer arbeitet morgen?", sprache: "de", neuronen: 4.7 }); expect(w.rufe[1].b.language).toBe("de"); });
+  it("gewählte Sprache geht mit, eine erfundene nicht", async () => { const w = welt(); await ruf(w, { ton: wav(1), sprache: "ro" }); expect(w.rufe[0].b.language).toBe("ro"); const v = welt(); await ruf(v, { ton: wav(1), sprache: "xx" }); expect(v.rufe[0].b.language).toBeUndefined(); });
+  it("Türen : ohne Anmeldung, gesperrt, zu oft, zu lang, kein WAV, nicht eingerichtet : Cloudflare wird nie gerufen", async () => {
+    for (const [d, b, j, s] of [[{}, { ton: wav(1) }, "", 401], [{}, { ton: wav(1) }, "falsch", 401], [{ aktiv: false }, { ton: wav(1) }, "gut", 403], [{ frei: false }, { ton: wav(1) }, "gut", 429], [{}, { ton: wav(31) }, "gut", 413], [{}, { ton: wav(40) }, "gut", 413], [{}, { ton: wav(1, 48000) }, "gut", 400], [{}, { ton: "???" }, "gut", 400], [{}, {}, "gut", 400], [{ env: { CLOUDFLARE_AI_TOKEN: "" } }, { ton: wav(1) }, "gut", 503], [{ env: { OHR_AUS: "an" } }, { ton: wav(1) }, "gut", 503]]) { const w = welt(d); expect((await ruf(w, b, j))[0]).toBe(s); expect(w.rufe).toEqual([]); }
+    expect((await ruf(welt(), { ton: wav(30) }))[0]).toBe(200);
+  });
+  it("Kontingent leer oder Panne : ein klarer Fehler ; Stille ergibt keinen Text", async () => { expect((await ruf(welt({ antworten: [429] }), { ton: wav(1) }))[0]).toBe(429); expect((await ruf(welt({ antworten: [500] }), { ton: wav(1) }))[0]).toBe(502); expect((await ruf(welt({ antworten: [{ text: "Vielen Dank.", language: "de" }] }), { ton: wav(1) }))[1].text).toBe(""); expect((await ruf(welt({ antworten: [{ text: "Vielen Dank, wer arbeitet morgen?", language: "de" }] }), { ton: wav(1) }))[1].text).toBe("Vielen Dank, wer arbeitet morgen?"); });
+});

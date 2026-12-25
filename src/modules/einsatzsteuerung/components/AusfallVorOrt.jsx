@@ -50,8 +50,8 @@ export default function AusfallVorOrt({ b, d, datum, nurLesen, onAntwort }) {
           <div className="avo-z" key={k} data-stand={nein ? "nein" : ja ? "ja" : "offen"}>
             <span className="avo-n">{name}</span>
             <div className="seg avo-w" role="radiogroup" aria-label={`${tt("War vor Ort?")} ${name}`}>
-              <button type="button" role="radio" aria-checked={nein} className={nein ? "on" : ""} disabled={nurLesen} onClick={() => waehlen(k, false)}>{tt("Nein")}</button>
-              <button type="button" role="radio" aria-checked={ja} className={ja ? "on" : ""} disabled={nurLesen} onClick={() => waehlen(k, true)}>{tt("Ja")}</button>
+              <button type="button" role="radio" aria-checked={nein} className={nein ? "on" : ""} disabled={nurLesen} title={nurLesen ? tt("Hier kannst du nur lesen") : ""} onClick={() => waehlen(k, false)}>{tt("Nein")}</button>
+              <button type="button" role="radio" aria-checked={ja} className={ja ? "on" : ""} disabled={nurLesen} title={nurLesen ? tt("Hier kannst du nur lesen") : ""} onClick={() => waehlen(k, true)}>{tt("Ja")}</button>
             </div>
             {ja && <span className="avo-h">
               <ZeitFeld className="inp" value={von} disabled={nurLesen} aria-label={`${tt("Abwesend von")} ${name}`} leerText={tt("von")} onChange={(x) => zeit(k, "von", x.target.value)} />
