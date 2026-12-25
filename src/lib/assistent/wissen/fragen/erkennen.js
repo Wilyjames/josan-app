@@ -150,7 +150,7 @@ const WOCHENENDE = /\b(wochenende|week[- ]?end|hafta sonu|weekend\w*)\b/;
 /** Une phrase au passé (allemand) : son jour de la semaine est derrière nous. */
 /** S1 25.12 (Z0) : « LN Probeheim am Dienstag unterschrieben? » meint den Dienstag, der war ; ein Nachweis entsteht nach der Schicht. */
 const LN_TAG = /\b(?:ln|lns|leistungsnachweise?s?)\b/;
-export const VORBEI = /\b(hat|hast|haben|gibt|gab|sind|ist)\b.*\bschon (?:n?en |eine?n? |der |den |die |alle )?(?:ln|lns|leistungsnachweise?)\b|\b(letzte[nrs]?|vergangene[nrs]?) (montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonnabend|sonntag)\b|\b(war|waren|hatte|hatten)\b|\b(hat|haben|ist|sind)\b.*\b(gearbeitet|gefahren|gefehlt|ausgefallen|gekommen|gewesen|abgesagt|getankt|gemacht|passiert|ausgegeben|bekommen|verdient|eingegangen|geschlafen|angekommen|eingereicht|reingekommen|gearbeitet)\b|\b(montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag) (gearbeitet|gefahren|angekommen)\b|\bvon (montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag) (angekommen|da|drin)\b/;
+export const VORBEI = /\b(hat|hast|haben|gibt|gab|sind|ist)\b.*\bschon (?:n?en |eine?n? |der |den |die |alle )?(?:ln|lns|leistungsnachweise?)\b|\b(letzte[nrs]?|vergangene[nrs]?) (montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonnabend|sonntag)\b|\b(war|waren|hatte|hatten)\b|\b(hat|haben|ist|sind)\b.*\b(unterschrieben|gearbeitet|gefahren|gefehlt|ausgefallen|gekommen|gewesen|abgesagt|getankt|gemacht|passiert|ausgegeben|bekommen|verdient|eingegangen|geschlafen|angekommen|eingereicht|reingekommen|gearbeitet)\b|\b(montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag) (gearbeitet|gefahren|angekommen)\b|\bvon (montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag) (angekommen|da|drin)\b/;
 const montagVon = (iso) => { const d = mittag(iso); return berlinTagPlus(iso, -((d.getDay() + 6) % 7)); };
 const wocheAus = (montag) => { const d = mittag(montag); return { montag, sonntag: berlinTagPlus(montag, 6), kw: isoWeek(d), jahr: isoJahr(d) }; };
 /** L'année non dite : celle qui met le jour le plus près d'aujourd'hui ; la réponse écrit toujours la date entière. */
@@ -175,6 +175,7 @@ function nurTag(text, n, heute) {
   return wahl ? { roh: m[0].toLowerCase(), tag: t, monat: wahl.getMonth() + 1, jahr: wahl.getFullYear() } : null;
 }
 export function zeitLesen(text, jetzt) {
+  text = String(text == null ? "" : text).replace(/(^|[^\p{L}])hätte(n|st|t)?(?=$|[^\p{L}])/giu, "$1haben");   // MA-1 25.12 : « wie viele Betten hätten wir am Montag » fragt nach vorn, « hatten » nach hinten
   const n = flach(text), heute = berlinTag(jetzt ? new Date(jetzt) : new Date());
   const z = { heute, tag: null, woche: wocheAus(montagVon(heute)), monat: heute.slice(0, 7), monate: [], tage: null, genannt: null, spur: null };
   const g = zeitAus(text, jetzt) || {}; z.spur = g.spur || null;
