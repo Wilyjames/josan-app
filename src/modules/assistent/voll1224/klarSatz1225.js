@@ -54,6 +54,8 @@ const TAFEL = [
   [X("(?:trag|übernimm|übernehm)\\p{L}*\\s+die\\s+(?:stunden|zeiten|arbeitszeit(?:en)?)\\s+von\\s+(.+?)\\s+(?:so\\s+)?wie\\s+(?:im\\s+plan|geplant)(?:\\s+ein)?"), "Übernimm die Planzeit von $1 als Ist"],
   [X("trag\\p{L}*\\s+die\\s+anwesenheit\\s+ein:\\s+(.+?)\\s+war\\s+(.+?)\\s+(nicht\\s+)?da"), "Trag $1 $2 als $3anwesend ein"],
   [X("(?:sag|teil|schreib)\\p{L}*\\s+allen(?:\\s+mit)?,?\\s+dass\\s+die\\s+(?:lohn)?abrechnung(?:en)?\\s+(?:da|fertig)\\s+(?:ist|sind)"), "Schick allen die Lohnabrechnung", ["lohn"]],
+  // Bewertung
+  [X("gib\\p{L}*\\s+(.+?)\\s+(?:in|bei)\\s+der\\s+bewertung\\s+(.+)"), "Trag bei $1 in die Bewertung ein: $2"],
   // Wily selbst
   [X("merk\\p{L}*\\s+dir\\s+das\\s+wort:?\\s+(\\S+)\\s+(?:heißt|ist|bedeutet|meint)\\s+(.+)"), "Merk dir das Wort $1 für $2"],
 ];
