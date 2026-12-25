@@ -563,3 +563,21 @@ Sur les phrases de Z0, dites comme sur un chantier, il ne gagne presque rien (51
 Limite : 709 des 855 paires gardent la note donnée au même texte lors d'une lecture précédente. Une faute de mon banc est corrigée : la première question de chaque profil était parfois lue à la place du résumé du matin ; ces phrases ont été rejouées.
 Le profil le plus faible est Leistungsnachweise : 3 justes sur 40. Z0 le répare maintenant.
 Phrases fausses par fenêtre : `wily-fehler/A-COTE-282.md`. Il reste 600 phrases que personne n'a vues.
+
+
+### 11:07 · 176 phrases que personne n'a vues (10 par profil, 18 pour Mitarbeiter et Teamleiter), sans IA
+Tête mesurée : f1471d86410 (lot Z0 e8833f20faa, lecteur b47e6cccab9, zug47).
+
+| | justes | « Meinst du » avec la bonne réponse | refus juste | « rien fait » | pas compris | à côté |
+|---|---|---|---|---|---|---|
+| lecteur éteint | 50 (28 %) | 8 | 9 | 27 | 21 | 61 (35 %) |
+| lecteur allumé | 52 (30 %) | 9 | 9 | 25 | 22 | 59 (34 %) |
+| dont 70 questions, éteint | 27 | 2 | 3 | 0 | 14 | 24 |
+| dont 91 ordres, éteint | 16 | 6 | 6 | 27 | 5 | 31 |
+
+Bien servis (juste, bonne question ou refus juste) : 67 puis 70 sur 176. **L'ordre du Chef est 95 sur 100 : on en est loin.**
+Le meilleur : Mitarbeiter, 12 justes sur 18 (14 bien servis), après le travail de MA-3. Les plus bas : Einsatzleitung 0 sur 10, Fuhrpark, Leistungsnachweise et Administrator 1 sur 10.
+**Le lecteur entraîné** : 3 justes gagnées, 1 perdue, aucune carte dangereuse de plus, aucun bouton qui fait le contraire (11 boutons : 3 exacts, 6 à moitié, 2 à côté). Il ne nuit presque plus, mais il n'apporte presque rien sur des phrases neuves.
+Trois cartes à réparer, présentes avec et sans lui : « i brauch für samstag en neunsitzer » propose un Urlaub (Fuhrpark) ; « joris und bruno tauschen zimmer » n'écrit qu'une tâche ; « ich krank bis montag » n'inscrit que le lundi (a5-krank-bis-1225 le répare sans doute, pas rejoué).
+**Ce que ces chiffres disent** : à chaque vague les phrases réparées passent, et les suivantes tombent au même endroit (34 %, 33 %, 28 % sur trois tirages différents). Ajouter des phrases aux règles ne fait pas monter ce chiffre. Causes qui reviennent dans plusieurs profils : la correction en route (« ab Montag, ne halt, ab Dienstag »), « ich / mein » lu comme tout le monde, la deuxième demande perdue, « an alle » sans destinataire, l'ordre qui reçoit une réponse de question. L'essai avec l'IA (01:04 cette nuit, 60 questions au plus) dira ce qu'elle rattrape.
+Phrases ratées par fenêtre : `wily-fehler/A-COTE-176.md`. Il reste 424 phrases neuves.

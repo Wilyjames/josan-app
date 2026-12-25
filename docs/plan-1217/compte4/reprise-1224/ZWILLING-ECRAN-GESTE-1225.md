@@ -10,11 +10,11 @@ Pièces : `FolgenTor` (avant un geste que le moteur calcule), `ZwillingHier` (un
 | Anträge | Urlaub genehmigen sans Ersatz | oui | la question part à l'Einsatzleitung | oui | FINI (390) |
 | Anträge | Krankmeldung bestätigen | oui | Genehmigen und Ersatz übernehmen | oui | EXISTE |
 | Anträge | Urlaub ou Krank le jour même, Schicht déjà commencée | oui : « Die Schicht von heute hat schon begonnen … » | non : le moteur ne calcule que les Schichten à venir | non | Phrase FINIE (1cd8f02b94c, 390 clair, 1440 sombre) ; MANQUE l'Ersatz pour une Schicht en cours |
-| Anträge | Ablehnen | non | rien à régler : l'homme reste au plan | non | MANQUE : dire « bleibt im Plan » |
+| Anträge | Ablehnen (Urlaub, Krank) | oui, dans la question : « … bleibt im Plan: Sa 26.12. … » | rien à régler | non | FINI (abd51396e95, chefin, 390 clair, 1440 sombre) |
 | Anträge | Schichttausch genehmigen | oui | tauschen, lit et voiture suivent, retour | oui | EXISTE |
-| Anträge | Entscheidung zurücknehmen | non | non | non | MANQUE |
-| Abwesenheiten | Einsatz freigeben | oui | Freigeben und einsetzen, retour | non | EXISTE ; MANQUE « Im Zwilling » |
-| Abwesenheiten | Freigabe ablehnen, zurücknehmen | non | non | non | MANQUE |
+| Anträge | Entscheidung zurücknehmen, stornieren | oui, dans la question : où la personne reste au plan, qui continue à la remplacer | non : retirer l'Ersatz reste un geste à part | non | FINI (abd51396e95, chefin, 390 clair, 1440 sombre) |
+| Abwesenheiten | Einsatz freigeben | oui | Freigeben und einsetzen, retour | oui (abd51396e95) | FINI (einsatzleiter, 390 clair, 1440 clair et sombre, base relue) |
+| Abwesenheiten | Freigabe ablehnen, zurücknehmen | oui : la question d'« ablehnen » le disait déjà ; « zurücknehmen » nomme maintenant l'Ersatz qui reste | non | oui, tant que la demande est ouverte | FINI (abd51396e95, 1440 clair) |
 | Wochenplan | Person entfernen, Schicht leeren, Uhrzeit | oui, dans le bandeau juste après le geste, avec « Rückgängig » | oui | oui | EXISTE |
 | Wochenplan | Schicht stornieren | oui, sur demande (« Was löst eine Absage aus? ») | non : l'équipe est encore prise | oui | EXISTE |
 | Wochenplan | Person kopieren, zwei Orte | oui | oui | oui | EXISTE |
@@ -27,7 +27,7 @@ Pièces : `FolgenTor` (avant un geste que le moteur calcule), `ZwillingHier` (un
 | Bestätigungen | Alle erinnern | un appui, sans question | « n Personen erinnert, heure · geprüft », Rückgängig (messages, cloches, compteur) | non | FINI (c4f4ac83dab, einsatzleiter, 390 clair, 1440 sombre, base relue ; cloches pas vérifiables au banc) |
 | Bestätigungen | Planungsfall d'une absence | oui | la personne nommée « einsetzen », le Fall est entschieden avec, retour des deux ; « Ist geklärt » derrière « Andere Lösung » | oui | FINI (c4f4ac83dab, einsatzleiter, 390 clair, 1440 sombre, base relue) ; « Im Zwilling » et « geprüft » FINI (feba9258e9c) |
 | Präsenz | Person fehlt | oui | Ersatz einsetzen | oui | EXISTE |
-| Präsenz | Kontrolle abschließen, wieder öffnen | non | non | non | MANQUE |
+| Präsenz | Kontrolle abschließen, wieder öffnen | oui : la question de l'écran dit déjà tout (Lohn, Sperre) ; relu dans le code, la ligne d'avant était fausse | rien à régler | non | EXISTE |
 | LN | Tage ohne LN | oui | relancer la personne, retour | oui | FINI (1cd8f02b94c, 390 clair, 1440 sombre) |
 | LN | prüfen, ablehnen, Pflicht quittieren | non | dans Smart et la ville seulement | non | **MANQUE** dans l'écran |
 
