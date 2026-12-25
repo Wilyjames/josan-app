@@ -433,7 +433,7 @@ export function personUrteil(K, x, { bett = undefined } = {}) {
     dazu("anwesend", weg.length ? `Abwesend am ${tage(weg)}` : unklar ? `Verfügbar: ${NG}` : "Verfügbar: an allen Tagen", wegNoch.length ? "blockiert" : weg.length ? "offen" : unklar ? "ohne" : "ok");
     const ja = E.filter(([, p]) => p.bestaetigt === "bestaetigt").length, nein = E.filter(([, p]) => p.bestaetigt === "abgelehnt"), leer = E.filter(([, p]) => p.bestaetigt == null).length;
     dazu("bestaetigt", nein.length ? `Bestätigt: abgelehnt am ${tage(nein)}` : leer === n ? `Bestätigt: ${NG}` : `Bestätigt: ${ja} von ${n}`,
-      nein.some(([s]) => !s.vorbei) ? "blockiert" : nein.length || ja + leer < n ? "offen" : leer ? "ohne" : "ok");
+      nein.some(([s]) => !s.vorbei) ? "blockiert" : ja + nein.length + leer < n ? "offen" : leer ? "ohne" : "ok");   // eine Absage ist eine Antwort : ist die Schicht vorbei, ist daran nichts mehr offen (JUMEAU-2, 25.12.)
     const dop = E.filter(([, p]) => p.doppelt);
     if (dop.length) dazu("doppelt", `Zwei Schichten gleichzeitig am ${tage(dop)}`, dop.some(([s]) => !s.vorbei) ? "blockiert" : "offen");
     const zu = E.filter(([s, p]) => !s.vorbei && p.nachweisZu === "ungueltig");
