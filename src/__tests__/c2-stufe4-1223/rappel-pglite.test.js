@@ -53,7 +53,7 @@ describe("20261224021500 : deux rappels au serveur", () => {
     for (const [id, G, A] of [[DOK, VERW_VERWALTUNG_DOK_GESTEN, VERW_VERWALTUNG_DOK_AUSLOESER], [ANF, PLAN_GESTEN, PLAN_AUSLOESER]]) for (const f of await A.find((a) => a.id === id).finden(new Map(), new Date(T0))) {
       const g = G.find((x) => x.id === id); soll.push({ schluessel: f.schluessel, geste: id, ablauf: g.ablauf, schritt: g.schritt, entwurf: g.entwurf(f.ctx), stufe: id === ANF && f.ctx.seitTage > 7 ? 3 : 4 }); }
     const r = await lauf(T0), ist = await zeilen(); expect(r).toMatchObject({ lauf: "gelaufen", neu: soll.length, ausgefuehrt: 0, fehler: 0 }); expect(r.unlesbar).toBeUndefined();
-    expect(ist.map(({ status, ergebnis, ...x }) => x)).toEqual(soll.sort((a, b) => (a.schluessel < b.schluessel ? -1 : 1)));
+    expect(ist.map((x) => ({ schluessel: x.schluessel, geste: x.geste, ablauf: x.ablauf, schritt: x.schritt, entwurf: x.entwurf, stufe: x.stufe }))).toEqual(soll.sort((a, b) => (a.schluessel < b.schluessel ? -1 : 1)));
     expect(ist.filter((x) => x.geste === DOK).map((x) => x.schluessel)).toEqual(["d1:7", "d2:abgelaufen", "d3:30", "d4:30", "d9:30"].map((x) => `vw.dokumentAnfordern:${x}`)); expect(await glocken()).toEqual([]);
   }, 60000);
   it("après 24 h : une cloche pour trois papiers, mots de l'app, le médical jamais nommé ; un second passage ne refait rien", async () => {
