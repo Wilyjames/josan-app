@@ -224,6 +224,7 @@ const DYNAMISCHE_STELLEN = [
   // d'énumérer dans localStorage même, filtrées par le préfixe demandé. Il
   // n'écrit rien et ne fabrique aucun nom : aucune clef neuve ne peut en
   // sortir.
+  "lib/stimme/erlaubnis1225.js  key",   // COORD 25.12.2026 : la permission du micro, clé donnée par l'appelant (une seule, écrite en clair chez lui), « ja » ou rien
   "lib/storage.js  k",
   "lib/storage.js  key",
   // 16.10.2026 (BUGS-947) : le magasin hors ligne du LN (platteLesen/
