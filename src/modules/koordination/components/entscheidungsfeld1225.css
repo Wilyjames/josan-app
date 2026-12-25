@@ -1,0 +1,72 @@
+/* 25.12.2026 · « Entscheidungen » (ordre du Chef : ultra premium) : eine Zeile je Sache — was, wo und wie lange, rechts der eine Knopf.
+   Grund, Angaben und die anderen Gesten stehen da, sobald man die Zeile antippt. Maße : public/fonts/josan-1.css (--jo-). */
+.shell .content .ef:not(#_) .ef-liste { gap: 0; border: 0; }
+.shell .content .ef:not(#_) .ef-e { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 9rem; align-items: center; gap: 0 var(--jo-3); margin: 0; padding: var(--jo-2) var(--jo-3); border: 0; border-radius: 0; background: var(--jo-flaeche); box-shadow: none; }
+.shell .content .ef:not(#_) .ef-e::before { content: none; }
+.shell .content .ef:not(#_) .ef-e + .ef-e { border-top: 1px solid var(--jo-linie); }
+.shell .content .ef:not(#_) .ef-e:first-child { border-radius: var(--jo-r-karte) var(--jo-r-karte) 0 0; }
+.shell .content .ef:not(#_) .ef-e:last-child { border-radius: 0 0 var(--jo-r-karte) var(--jo-r-karte); }
+.shell .content .ef:not(#_) .ef-e:only-child { border-radius: var(--jo-r-karte); }
+.shell .content .ef:not(#_) .ef-e > .ef-e-kopf { grid-area: 1 / 1; margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .5rem; min-width: 0; padding: 0; border: 0; background: none; }
+.ef:not(#_) .ef-e .ef-ic { display: none; }
+.ef:not(#_) .ef-e .ef-e-t { flex: 0 1 auto; min-width: 0; color: var(--jo-tinte); font-size: var(--jo-17); font-weight: var(--jo-fest); line-height: 1.35; letter-spacing: 0; overflow-wrap: anywhere; }
+.ef:not(#_) .ef-e .ef-zahl { min-width: 0; padding: 0; border: 0; background: none; color: var(--jo-leise); font-family: inherit; font-size: var(--jo-14); font-weight: var(--jo-ruhig); }
+.ef:not(#_) .ef-e .ef-zahl::before { content: "× "; }
+.ef:not(#_) .ef-e-kopf .ef-chip { padding: 0; border: 0; background: none; color: var(--jo-leise); font-size: var(--jo-12); font-weight: var(--jo-fest); letter-spacing: 0; text-transform: none; }
+.ef:not(#_) .ef-e-kopf .ef-chip.ef-orange { display: none; }   /* « Offen » : alles hier ist offen */
+.ef:not(#_) .ef-e-kopf .ef-chip.ef-rot { color: var(--jo-spaet); }
+.ef:not(#_) .ef-e .ef-auf { flex: 1 0 100%; display: block; width: 100%; min-height: 0; margin: 0; padding: .125rem 0 0; border: 0; background: none; box-shadow: none; color: var(--jo-text); font: inherit; font-size: var(--jo-14); line-height: var(--jo-zeile); text-align: start; cursor: pointer; }
+.ef:not(#_) .ef-e .ef-auf::after { content: ""; position: absolute; inset: 0; }   /* die ganze Zeile antwortet ; der Knopf liegt darüber */
+.ef:not(#_) .ef-e .ef-auf:focus-visible { outline: none; }
+.ef:not(#_) .ef-e .ef-auf:focus-visible::after { outline: 2px solid var(--fokus); outline-offset: -2px; border-radius: var(--jo-r); }
+.ef:not(#_) .ef-e .ef-auf > small { font-size: inherit; }
+.ef:not(#_) .ef-e > :is(.ef-objekte, .ef-grund, .ef-gitter, .ef-betroffen, .ef-hinweis, .ef-box) { position: relative; grid-column: 1 / -1; }
+.ef:not(#_) .ef-e:not([data-auf]) > :is(.ef-objekte, .ef-grund, .ef-gitter, .ef-betroffen) { display: none; }
+.ef:not(#_) .ef-e > .ef-objekte { display: none; }
+.ef:not(#_) .ef-e > .ef-hinweis { margin: .25rem 0 0; padding: 0; border: 0; background: none; color: var(--jo-gut); font-size: var(--jo-14); }
+.ef:not(#_) .ef-e > .ef-grund { max-width: 70ch; margin: var(--jo-2) 0 0; color: var(--jo-text); font-size: var(--jo-14); line-height: var(--jo-zeile); }
+.ef:not(#_) .ef-e > .ef-gitter { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: var(--jo-2) var(--jo-3); margin: var(--jo-2) 0 0; padding: 0; border: 0; background: none; }
+.ef:not(#_) .ef-e:not([data-auf]) > .ef-gitter { display: none; }
+.ef:not(#_) .ef-gitter .ef-paar { min-width: 0; padding: 0; border: 0; border-radius: 0; background: none; }
+.ef:not(#_) .ef-gitter dt { color: var(--jo-leise); font-size: var(--jo-12); font-weight: var(--jo-ruhig); line-height: var(--jo-zeile); letter-spacing: 0; text-transform: none; }
+.ef:not(#_) .ef-gitter dd { margin: 0; color: var(--jo-tinte); font-size: var(--jo-14); line-height: var(--jo-zeile); }
+/* rechts : der eine Knopf ; die anderen Gesten erst, wenn die Zeile offen ist, als leise Reihe */
+.ef:not(#_) .ef-e > .ef-akt { display: contents; }
+.shell .content .ef:not(#_) .ef-akt > .ef-btn { position: relative; z-index: 1; display: none; justify-self: start; width: auto; min-height: var(--jo-knopf); margin: 0; padding: 0; border: 0; border-radius: .25rem; background: none; box-shadow: none; color: var(--jo-text); font-size: var(--jo-14); font-weight: var(--jo-fest); letter-spacing: 0; }
+.shell .content .ef:not(#_) .ef-akt > .ef-btn:hover:not(:disabled) { background: none; color: var(--jo-tinte); text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 1px; }
+.shell .content .ef:not(#_) .ef-akt > .ef-btn.ef-btn-stark { grid-area: 1 / 2; display: inline-flex; align-items: center; justify-content: center; justify-self: stretch; padding: 0 var(--jo-2); border: 1px solid var(--jo-kontur); border-radius: var(--jo-r); color: var(--jo-tinte); text-decoration: none; transition: background-color var(--jo-takt); }
+.shell .content .ef:not(#_) .ef-akt > .ef-btn.ef-btn-stark:hover:not(:disabled) { background: var(--jo-hauch); text-decoration: none; }
+.shell .content .ef:not(#_) .ef-e:first-child .ef-btn.ef-btn-stark:not(:disabled) { border-color: var(--jo-tat); background: var(--jo-tat); color: var(--jo-auf-tat); }
+.shell .content .ef:not(#_) .ef-e:first-child .ef-btn.ef-btn-stark:hover:not(:disabled) { background: var(--jo-tat-hover); }
+.shell .content .ef:not(#_) .ef-e[data-auf] > .ef-akt { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0 var(--jo-3); margin-top: var(--jo-1); }
+.shell .content .ef:not(#_) .ef-e[data-auf] > .ef-akt > .ef-btn { display: inline-flex; align-items: center; }
+.shell .content .ef:not(#_) .ef-e[data-auf] > .ef-akt > .ef-btn.ef-btn-stark { position: absolute; inset: var(--jo-2) var(--jo-3) auto auto; width: 9rem; justify-content: center; }
+.ef:not(#_) .ef-btn:disabled { opacity: .5; cursor: default; }
+.shell .content .ef:not(#_) .ef-kopf { position: static; border: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.ef:not(#_) .ef-h3 { font-size: var(--jo-28); font-weight: var(--jo-fest); letter-spacing: var(--jo-eng); line-height: var(--jo-zeile-titel); }
+.ef:not(#_) .ef-fuss { border: 0; color: var(--jo-leise); font-size: var(--jo-12); }
+@media (max-width: 40rem) {
+  .shell .content .ef:not(#_) .ef-e { grid-template-columns: minmax(0, 1fr) 6.5rem; gap: 0 var(--jo-2); padding: var(--jo-2); }
+  .shell .content .ef:not(#_) .ef-akt > .ef-btn.ef-btn-stark { padding-inline: .5rem; }
+  .shell .content .ef:not(#_) .ef-e[data-auf] > .ef-akt > .ef-btn.ef-btn-stark { inset: var(--jo-2) var(--jo-2) auto auto; width: 6.5rem; }
+}
+/* die Frage unter der Zeile : kein Kasten im Kasten */
+.shell .content .ef:not(#_) .ef-e > .ef-box { z-index: 1; margin: var(--jo-2) 0 0; padding: var(--jo-2) 0 0; border: 0; border-top: 1px solid var(--jo-linie); border-radius: 0; background: none; }
+.shell .content .ef:not(#_) .ef-box .ef-box-l { color: var(--jo-tinte); font-size: var(--jo-14); font-weight: var(--jo-fest); }
+.shell .content .ef:not(#_) .ef-box .ef-btn { min-height: var(--jo-knopf); padding: 0 var(--jo-2); border: 1px solid var(--jo-kontur); border-radius: var(--jo-r); background: none; box-shadow: none; color: var(--jo-tinte); font-size: var(--jo-14); font-weight: var(--jo-fest); }
+.shell .content .ef:not(#_) .ef-box .ef-btn.ef-btn-stark:not(:disabled) { border-color: var(--jo-tat); background: var(--jo-tat); color: var(--jo-auf-tat); }
+.shell .content .ef:not(#_) .ef-box .ef-box-f:has(> button) { padding: 0; border: 0; background: none; box-shadow: none; }
+/* « Entscheidungen mit Lösungsweg », « Lohn » : dieselbe Liste */
+.zne:not(#_) .zne-kopf h2 { color: var(--jo-tinte); font-size: var(--jo-17); font-weight: var(--jo-fest); letter-spacing: 0; }
+.zne:not(#_) .zne-kopf span { color: var(--jo-leise); font-size: var(--jo-14); }
+.zne:not(#_) .zne-liste { border: 0; border-radius: var(--jo-r-karte); }
+.zne:not(#_) .zne-fall + .zne-fall { border-top: 1px solid var(--jo-linie); }
+.zne:not(#_) .zne-fall::before { content: none; }
+.zne:not(#_) .zne-zeile { gap: var(--jo-3); min-height: 4.5rem; padding: var(--jo-1) var(--jo-3); }
+.zne:not(#_) .zne-titel { font-size: var(--jo-17); font-weight: var(--jo-fest); line-height: 1.35; }
+.zne:not(#_) .zne-titel > small { margin-top: .125rem; color: var(--jo-text); font-size: var(--jo-14); font-weight: var(--jo-ruhig); line-height: var(--jo-zeile); }
+.zne:not(#_) .zne-titel > small > b { font-weight: var(--jo-ruhig); }
+.zne:not(#_) .zne-fall[data-dringend] .zne-titel > small > b { color: var(--jo-spaet); }
+.zne:not(#_) .zne-tun { justify-content: center; min-width: 9rem; min-height: var(--jo-knopf); padding: 0 var(--jo-2); border-color: var(--jo-kontur); border-radius: var(--jo-r); color: var(--jo-tinte); font-size: var(--jo-14); font-weight: var(--jo-fest); }
+.zne:not(#_) .zne-zeile:hover .zne-tun { background: var(--jo-hauch); }
+@media (max-width: 40rem) { .zne:not(#_) .zne-zeile { padding-inline: var(--jo-2); gap: var(--jo-2); } .zne:not(#_) .zne-tun { min-width: 6.5rem; padding-inline: .75rem; } }
