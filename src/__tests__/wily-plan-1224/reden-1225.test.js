@@ -1,6 +1,6 @@
 // A1 · 25.12.2026 — Wochenplan, Einsatz, Bestätigung, Anträge : frei gesagt (planReden1225.js, antragReden1225.js, redeWorte1225.js). Heute : Donnerstag, 24.12.2026. Namen erfunden.
 import { it, expect } from "vitest";
-import { planReden, zerlegen } from "../../modules/assistent/voll1224/planReden1225.js"; import { antragReden, lageReden, teamReden } from "../../modules/assistent/voll1224/antragReden1225.js"; import { zugehoert } from "../../modules/assistent/voll1224/redeWorte1225.js";
+import { planReden, planZuerst, zerlegen } from "../../modules/assistent/voll1224/planReden1225.js"; import { antragReden, lageReden, teamReden } from "../../modules/assistent/voll1224/antragReden1225.js"; import { zugehoert } from "../../modules/assistent/voll1224/redeWorte1225.js";
 const N = ["Enno Sandmark", "Linus Tannreich", "Arvid Brachfeld", "Sverre Morgental", "Joris Fernbach", "Alba Testmann", "Bruno Probst-Probe", "Cleo Musterfeld", "Dario Beispiel", "Elif Übungsberg", "Piet Entwurf"], ORTE = ["Musterstadt Gbf", "Beispielhausen Bf", "Testdorf BÜ", "Probeheim Strecke", "Modellingen Hbf", "Übungstal Tunnel"];
 const welt = { data: { stammdaten: { mitarbeiter: N.map((name, i) => ({ id: `m${i}`, name })) }, weeks: [{ monday: "2026-12-20T23:00:00Z", blocks: ORTE.map((t) => ({ titles: [t], days: [], pers: [] })) }] } }, jetzt = new Date("2026-12-24T09:00:00+01:00");
 const o = (drole) => ({ welt, kontext: { drole }, jetzt }), plan = (q) => planReden(q, o("einsatzleiter")), antrag = (q, d = "verwaltung") => antragReden(q, o(d));
@@ -46,4 +46,13 @@ it("Fragen, andere Bereiche und Vergangenes lösen keine Plan-Karte aus", () => 
 it("Tag, Woche, Uhrzeit : das nächste Datum, das kommt ; Namen und Orte bleiben", () => {
   expect(zerlegen("Enno vom 4. bis 6. Januar", { welt, jetzt }).T).toEqual(["2027-01-04", "2027-01-06"]); expect(zerlegen("Freitag, den ersten", { welt, jetzt }).T).toEqual(["2027-01-01"]); expect(zerlegen("Gbf 5.1 uhrzeit 6-15 uhr", { welt, jetzt })).toMatchObject({ T: ["2027-01-05"], U: ["06:00", "15:00"] });
   expect(zugehoert("testdrof verlängrn", welt)).toBe("testdorf verlängern"); expect(zugehoert("Schmeißen wir den Platz", welt)).toBe("streichen wir den Platz");
+});
+
+it("aus den Prüfungen : ausfallen lassen, verantwortlich vor Ort, zugesagt?, erinnern, neuer Einsatz, zwei Dinge", () => {
+  const zu = (q) => planZuerst(q, o("einsatzleiter")) || plan(q);
+  for (const [q, s] of [["Lass Testdorf am Montag ausfallen", "Sag die Schicht in Testdorf BÜ am 28.12.2026 ab"], ["Hod da Bruno scho zuagsagt fürn Mittwoch?", "Hat Bruno Probst-Probe den Einsatz am 30.12.2026 bestätigt?"], ["Leg nen neuen Einsatz an: Übungstal Tunnel, 5. Januar, 22 bis 6 Uhr, drei SI und een SA", "Leg in Übungstal Tunnel am 05.01.2027 3 SI und 1 SA als Posten an, 22:00 bis 06:00 Uhr"]]) expect(zu(q), q).toBe(s);
+  expect(zu("Erinner alle die für Montag noch nicht zugesagt haben").chips[0].frage).toBe("Erinnere alle, die noch nicht bestätigt haben, KW 53.");
+  const v = zu("Mach den Arvid zum Verantwortlichen vor Ort in Beispielhausen am Dienstag"); expect(v.kopf).toMatch(/verantwortlich/u); expect(v.chips.every((c) => /^Schreib /u.test(c.frage))).toBe(true);   // nie versetzen
+  expect(zu("Piet krank heute und morgen, such mir gleich nen Ersatz für morgen").chips.map((c) => c.frage)).toEqual(["Trag eine Krankmeldung für Piet Entwurf ein, vom 24.12.2026 bis 25.12.2026", "Such Ersatz für Piet Entwurf am 25.12.2026"]);
+  expect(antrag("Alba hat grad angerufen, krank ab morgen, erstmal bis Montag", "einsatzleiter")).toBe("Trag eine Krankmeldung für Alba Testmann ein, vom 25.12.2026 bis 28.12.2026");
 });
