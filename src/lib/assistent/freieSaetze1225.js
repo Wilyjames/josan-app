@@ -95,7 +95,7 @@ const ZEILEN = [
   ["pers-f11", ["wie|welche", "heisst|lautet|ist", "e mail|email|mailadresse|mail", PERSON], "schick\\w*|schreib\\w*|sende?|neue?", { statt: [/^.*?(?=\b(?:von|vom)\b)/iu, "Welche E-Mail-Adresse steht bei der Person "], vor: true, frage: true }],
   ["qm-f12", ["sofortmassnahme|sofortmassnahmen"], "", { satz: "⇢qm-f12 Welche Maßnahmen sind offen?", nur: ["qm", "chefin", "master"], vor: true }],
   ["fg-f3", ["fahrt|fahrten|abholung|abholungen", "weich\\w*|abweich\\w*|passen|passt", "plan|ab"], "", { satz: "⇢fg-f3 Welche Fahrt ist nach einer Planänderung zu prüfen?", nur: ["fuhrpark", "fahrgemeinschaft", "chefin", "master", "einsatzleiter"], vor: true }],
-  ["pro-f3", ["wie ?viel|wieviel|was", "abgerufen|verbraucht"], `${PERSON}|material|diesel|sprit|lv|position`, { satz: "⇢pro-f3 Wie viele Stunden sind vom Auftrag verbraucht?", nur: ["projektmanager"], vor: true }],
+  ["pro-f3", ["wie ?viel|wieviel|was", "abgerufen|verbraucht"], `${PERSON}|material|diesel|sprit|lv|position|auftrags?|prozent|budget\\w*`, { satz: "⇢pro-f3 Wie viele Stunden sind vom Auftrag verbraucht?", nur: ["projektmanager"], vor: true }],
   ["koo-f7", ["nachtzuschlag|sonntagszuschlag|feiertagszuschlag|zuschlag|zuschlage", "rechnung|rechnungen", "drauf|drin|dabei|enthalten|mit drauf"], "", { satz: "⇢koo-f7 zuschlagrechnung", nur: ["lnb", "chefin", "master", "statistiker"], vor: true }],
   // Aufgaben, Meldungen
   ["zw-f1", ["wartet|warten|liegt", "auf mich|bei mir|mein ja|meine freigabe", "alles|was|heute|noch"], "antrag|antrage|nachricht|freigaben|entscheidungen", { nur: ["chefin"] }],
