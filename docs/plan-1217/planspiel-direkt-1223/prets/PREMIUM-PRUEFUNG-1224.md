@@ -152,6 +152,9 @@ Regardé en images dans l'app montée, données inventées. Images : captures/pr
 | Einstellungen (bureau) au téléphone | CSS-BUERO, 9543020dcb3c | **OUI**, 390, jugé sur l'image | | dit à CSS-BUERO |
 | Ville : Zahlung (page 447e506d5535) | LOTS-VILLE | **OUI**, 390, jugé sur l'image | le titre sortait de l'écran après l'appui : refait par LOTS-VILLE | dit à LOTS-VILLE |
 | Premier bouton à 360 (l63), cloche, heures confirmées, leçon (l64) | JUMEAU-3, page bc5ed70e026 et app 48085622d59 | **OUI**, 390, l63 aussi à 360, jugé sur l'image | | dit à JUMEAU-3 |
+| Bande « Live » (Mein digitaler Zwilling) | SMART-2, 1a5e1649749 ; habit : MA-TELEFON, c448bf5bb90 | **OUI**, 390 et 360, clair et sombre | détail en une seule colonne très longue, « Öffnen » au milieu de sa ligne : refait par moi | clé zwilling:live_1225 |
+| Wily : carte avec « Ja » et « Nein », « Oder meinst du » | MA-TELEFON, c448bf5bb90 | **OUI**, 390 et 360, clair et sombre | le haut de la carte et « Oder meinst du » étaient hors de l'écran : refait par moi. Une carte très longue (congé, cinq lignes et plus) garde « Ja » visible, mais son haut défile | sans clé |
+| « Falsch verstanden? » et « Was hast du gemeint? » | SMART-4, 2fa16974fea ; habit : MA-TELEFON, c448bf5bb90 | **OUI**, 390 sombre et 360 clair | deux onglets l'un sous l'autre, bouton brun : refait par moi | clé josan:wily_trainieren_1225 |
 <!-- /Telefon -->
 
 <!-- Büro -->
