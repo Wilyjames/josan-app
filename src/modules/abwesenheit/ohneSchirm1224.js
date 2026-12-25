@@ -103,12 +103,12 @@ async function istOffen(a, data) {
  *  LA DÉCISION. `erwartet` : le statut montré sur la carte. `status` : genehmigt, abgelehnt, storniert, eingereicht.
  *  Rend `{ ok, nachher, vorher, worte }` ou `{ ok:false, code, text }` ; une panne du réseau se lève (l'appelant la juge).
  */
-export async function entscheideAbwesenheit({ id, status, grund = "", erwartet, drole, data }) {
+export async function entscheideAbwesenheit({ id, status, grund = "", erwartet, drole, data, vorschlag = null }) {
   const alt = (await abwesenheitTor.liste()).find((x) => x && x.id === id);
   if (!alt) return nein("weg", ANTRAG_FEHLT_MELDUNG); if (alt.status !== erwartet) return nein("geaendert", ANTRAG_UEBERHOLT_MELDUNG);
   if (!darfAbwesenheitEntscheiden(drole, alt.typ)) return nein("recht", "Das entscheidet eine andere Abteilung.");
   if (ENTSCHEIDER[alt.typ] && (status === "genehmigt") !== (alt.status === "genehmigt")) { const zu = await monatsFrage({ von: alt.von, bis: alt.bis, drole, grund }); if (zu) return nein("monat_zu", zu.text); }
-  const tor = await abwesenheitTor.entscheiden({ id, status, grund, schreibe: antraegeSchreiben }, { vorher: erwartet });
+  const tor = await abwesenheitTor.entscheiden({ id, status, grund, vorschlag, schreibe: antraegeSchreiben }, { vorher: erwartet });
   if (tor.ueberholt || tor.fehlt) return nein("geaendert", tor.meldung);
   if (tor.rueckfrage) return nein("doppelt", `${ueberschneidungZeitraum(tor.konflikt)}: ${ueberschneidungWort(tor.konflikt)}. Es ist nichts geändert.`);
   if (!tor.ok) return nein("nicht_gespeichert", "Der Server hat die Änderung abgelehnt."); if (tor.unveraendert) return { ok: true, vorher: erwartet, nachher: alt, worte: [] };

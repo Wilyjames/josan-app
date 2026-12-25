@@ -162,7 +162,7 @@ async function jeFall(faelle, { von, bis, wort }, tun) {
 }
 const rand = (faelle) => ({ von: faelle.map((f) => f.ab).sort()[0], bis: faelle.map((f) => f.bis).sort().at(-1) });
 export const abwesenheitTueren = () => ({
-  [ABWESEND_TUER.ENTSCHEIDEN]: async ({ faelle = [], status, grund = "", profil } = {}) => { const k = await kern(); return jeFall(faelle, { ...rand(faelle), wort: GETAN[status] }, (f, data) => k.entscheideAbwesenheit({ id: f.id, status, grund, erwartet: f.erwartet, drole: profil, data })); },
+  [ABWESEND_TUER.ENTSCHEIDEN]: async ({ faelle = [], status, grund = "", profil, vorschlag = null } = {}) => { const k = await kern(); return jeFall(faelle, { ...rand(faelle), wort: GETAN[status] }, (f, data) => k.entscheideAbwesenheit({ id: f.id, status, grund, vorschlag, erwartet: f.erwartet, drole: profil, data })); },
   abwesenheitEntscheidenZurueck: async ({ faelle = [], profil, ergebnis } = {}) => {
     const getan = ((ergebnis && ergebnis.getan) || []).filter((g) => g.vorher && g.vorher !== g.nachher); if (!getan.length) return nein("nichts", "Hier ist nichts zurückzunehmen."); const k = await kern(), je = new Map(faelle.map((f) => [f.id, f]));
     return jeFall(getan.map((g) => ({ ...je.get(g.id), ...g })), { ...rand(getan.map((g) => je.get(g.id))), wort: "Zurückgenommen" }, (f, data) => k.entscheideAbwesenheit({ id: f.id, status: f.vorher, grund: RUECKNAHME, erwartet: f.nachher, drole: profil, data }));
