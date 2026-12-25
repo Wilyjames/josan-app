@@ -22,7 +22,7 @@ import { mitteilungNotif } from "../notifications/ereignisse.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { INVITE_AN_MITARBEITER, themenSatz } from "../schale/mitteilung-themen.js";
 import { sortiereChatListe } from "./chatListe.js";
-import { ChatLeer, MaTon } from "./components/MitteilungenChatTeile.jsx";
+import { ChatLeer, MaTon } from "./components/MitteilungenChatTeile.jsx"; import PlanVorher from "./components/PlanVorher.jsx";
 import { eigeneNachricht } from "./eigeneNachricht.js"; import { quittungAuto } from "../../lib/quittungAuto.js";   // A3-app-T5-03, sous interrupteur AUS · G4.8 : la quittance refusée hors ligne ne boucle plus (komm:quittung_einmal_1130, même ligne : les numéros de ligne restent)
 import { Avatar, Empty, I, SchwarzesBrett } from "../../legacy/App.jsx";
 const {useEffect,useRef,useState}=React;
@@ -200,7 +200,7 @@ export function MsgsView({data,msgs,setMsgs,toast,topics,drole,dispoProfiles,pul
             ?<span className="ist-form ed"><textarea className="inp cell chat-ta-ed" rows={2} value={editTxt} onChange={e=>setEditTxt(e.target.value)}/>
               <button className="linkbtn" onClick={()=>{const t=clean(editTxt);if(!t)return;setMsgs(p=>(p||[]).map(x=>x.id===m.id?{...x,text:t,edit:new Date().toISOString()}:x));setEditId(null);}}>OK</button>
               <button className="linkbtn" aria-label={tt("Abbrechen")} onClick={()=>setEditId(null)}>✕</button></span>
-            :<div className="bub-t">{m.text}{m.edit&&<i className="fns" style={{fontSize:"var(--fs-3xs)"}}> ({tt("bearbeitet")})</i>}</div>}
+            :<div className="bub-t">{m.text}{m.edit&&<i className="fns" style={{fontSize:"var(--fs-3xs)"}}> ({tt("bearbeitet")})</i>}<PlanVorher m={m}/></div>}
           <div className="bub-m"><i className="topic-chip" style={{"--tc":TOPIC_C[msgTopic(m)]}}>{tt(TOPICS[msgTopic(m)])}</i>{new Date(m.ts).toLocaleTimeString(activeLocale(),{hour:"2-digit",minute:"2-digit"})}
             {frisch&&editId!==m.id&&<span className="msg-editbar"><button className="linkbtn" style={{marginLeft:8,fontSize:"var(--fs-xxs)"}} onClick={()=>{setEditId(m.id);setEditTxt(m.text);}}>✎ {tt("bearbeiten")}</button>
               <button className="linkbtn del" style={{fontSize:"var(--fs-xxs)"}} onClick={async()=>{if(await frage({titel:tt("Diese Nachricht löschen?"),text:String(m.text||"").slice(0,140)}))setMsgs(p=>(p||[]).filter(x=>x.id!==m.id));}}>🗑 {tt("löschen")}</button></span>}</div>

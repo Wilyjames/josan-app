@@ -223,7 +223,7 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/planspiel1215/gesten/soll.js:162",
+    "src/modules/planspiel1215/gesten/soll.js:161",
     "src/modules/zwillingRegler/eineSeite/SollZiele.jsx:102",
     "src/modules/zwillingRegler/eineSeite/sollZiele.js:28",
     "src/modules/zwillingRegler/leitstand/Leitstand.jsx:171",
@@ -1794,6 +1794,30 @@
     "src/lib/erfahrung/repository.js:94",
     "src/lib/erfahrung/repository.js:235",
     "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:507"
+   ]
+  },
+  {
+   "id": "erfahrung.lehre_bestaetigen",
+   "titel": "Lehre prüfen: « Stimmt noch » und « Rückgängig »",
+   "schreibt": "KV (LEHREN_KEY), Verlauf lehre_bestaetigt / lehre_bestaetigung_zurueck ; zieht die Glocke lektion_revision zurück, wenn es die letzte war",
+   "ecran": "Lage › Das habe ich gelernt (Gelernt1224.jsx, « Stimmt noch »)",
+   "ausloeser": "clic",
+   "profil": "teamleiter",
+   "recht": "src/lib/roles.js:1740 (erfahrung : master, chefin, teamleiter)",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "folge": [
+    "erfahrung.lehre_schliessen"
+   ],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "src/lib/erfahrung/repository.js:264",
+    "src/lib/gedaechtnisEins1224/lesen.js:49"
    ]
   },
   {
@@ -3882,7 +3906,7 @@
    "notiz": "D5bis, Lot 3",
    "aktiv": true,
    "wo": [
-    "src/modules/planspiel1215/gesten/fristen.js:74"
+    "src/modules/planspiel1215/gesten/fristen.js:73"
    ]
   },
   {
@@ -3920,7 +3944,7 @@
    "notiz": "D5bis, Lot 3",
    "aktiv": true,
    "wo": [
-    "src/modules/planspiel1215/gesten/soll.js:181"
+    "src/modules/planspiel1215/gesten/soll.js:180"
    ]
   },
   {
@@ -9504,7 +9528,7 @@
      "regler": {
       "wo": "autopilot_stufen_lesen",
       "ebene": "bereich",
-      "beleg": "src/modules/autopilotPlanung/schalter.js:41"
+      "beleg": "src/modules/autopilotPlanung/schalter.js:47"
      },
      "schutz": "S.tausch.freigabe_false"
     },
@@ -10752,7 +10776,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/lib/erfahrung/repository.js:251"
+      "beleg": "src/lib/erfahrung/repository.js:275"
      },
      "schutz": null
     },
@@ -10786,7 +10810,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/lib/erfahrung/repository.js:251"
+      "beleg": "src/lib/erfahrung/repository.js:275"
      },
      "schutz": null
     }
@@ -22577,6 +22601,14 @@
    "grund": "une cloche par profil ; les mêmes lignes le même jour remplacent la cloche au lieu d'en ajouter une",
    "wo": [
     "src/lib/zwilling/loesen/u-meldungen-tueren.js:61"
+   ]
+  },
+  {
+   "titel": "« Fährt täglich » an der Stelle einer Entscheidung, die schon da ist (loesen/u-wohnen-fahrt-tueren.js)",
+   "grund": "remplace : l'ancienne décision du Wohnen est reprise puis la neuve posée par la même porte de la Unterkunft ; la neuve refusée ou « Rückgängig » : l'ancienne revient",
+   "wo": [
+    "src/lib/zwilling/loesen/u-wohnen-fahrt-tueren.js:31",
+    "src/lib/zwilling/loesen/u-wohnen-fahrt-tueren.js:34"
    ]
   },
   {

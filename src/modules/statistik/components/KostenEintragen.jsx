@@ -31,7 +31,7 @@ function Zeile({ e, name, zusatz, autos, drole, schreibRechte, weiter, gespeiche
   return (
     <li className={`ke-zeile${F.length > 1 ? " ke-mehr" : ""}`} data-stand={stand.art} data-art={e.art}>
       <span className="ke-name">{hin ? <button type="button" onClick={hin}>{name}</button> : <b>{name}</b>}{zusatz ? <small>{zusatz}</small> : null}</span>
-      {fertig ? <span className="ke-fertig"><b>{euro(betragLesen(w.betrag))}</b> <span>{[w.name, tt(e.art.endsWith("psa") ? "gespeichert, zählt ab der Lieferung" : "gespeichert")].filter(Boolean).join(", ")}</span></span>
+      {fertig ? <span className="ke-fertig"><b>{euro(betragLesen(w.betrag))}</b> <span>{[w.name, tt(e.art.endsWith("psa") && !e.geliefert ? "gespeichert, zählt ab der Lieferung" : "gespeichert")].filter(Boolean).join(", ")}</span></span>
         : <span className="ke-felder">{F.map((f) => <Feld key={f.k} f={f} name={name} wert={w[f.k]} wahl={(autos || []).map((a) => [a.id, a.name])} falsch={stand.art === "fehler" && stand.feld === f.k} sperre={laeuft} meldungId={meldungId} enter={enter}
           setzen={(v) => { setW((a) => ({ ...a, [f.k]: v })); if (stand.art !== "offen" || stand.text) setStand({ art: "offen" }); }} />)}</span>}
       <span className="ke-tat">{fertig ? <button type="button" className="btn" data-anker="statistik.kosten-eintragen-zurueck" onClick={zurueck}>{tt("Rückgängig")}</button>

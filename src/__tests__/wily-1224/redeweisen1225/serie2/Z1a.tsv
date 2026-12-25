@@ -1,0 +1,940 @@
+mt_lieferschein	mundart	Druck mer halt amol en Lieferschei für Modellingen aus	ort=Modellingen Hbf
+mt_lieferschein	mundart	hau ma an Liefaschein für Testdorf raus, der Fahrer wartt scho	ort=Testdorf BÜ
+mt_lieferschein	mundart	Kannste eben nen Lieferschein für Übungstal ausm Drucker jagen	ort=Übungstal Tunnel
+mt_lieferschein	mundart	isch bräucht ma de Lieferschein für Beispielhause uff Papier	ort=Beispielhausen Bf
+mt_lieferschein	mundart	Mok mi mol den Leverschien för Probeheim klor	ort=Probeheim Strecke
+mt_lieferschein	diktat	liefer schein für muster stadt bitte ausdrucken	ort=Musterstadt Gbf
+mt_lieferschein	diktat	ähm druck mal den lieferschein nee also den für testdorf bü	ort=Testdorf BÜ
+mt_lieferschein	diktat	druck liefer schein modell ingen haupt bahnhof	ort=Modellingen Hbf
+mt_lieferschein	diktat	lieber schein für das material nach übungs tal drucken	ort=Übungstal Tunnel
+mt_lieferschein	ohnewort	Der Fahrer nach Probeheim braucht was Schriftliches zum Material, das er dem Polier in die Hand drückt	ort=Probeheim Strecke
+mt_lieferschein	ohnewort	Die Gitter gehen gleich nach Beispielhausen und ich hab nix zum Mitgeben zum Unterschreiben	ort=Beispielhausen Bf
+mt_lieferschein	ohnewort	in Musterstadt wollen sie beim Abladen nen Zettel sehen was alles auf dem Wagen ist	ort=Musterstadt Gbf
+mt_lieferschein	ohnewort	Ohne Begleitpapier fürs Material nach Modellingen kommt der Joris nicht vom Hof	ort=Modellingen Hbf
+mt_lieferschein	wenigdeutsch	Papier für Material Testdorf bitte drucken du	ort=Testdorf BÜ
+mt_lieferschein	wenigdeutsch	Lieferschein Übungstal ich brauchen, Drucker bitte	ort=Übungstal Tunnel
+mt_lieferschein	rede	Du Wily, ich steh grad am Lager und der Wagen ist voll, druckst du mir noch schnell den Lieferschein für Probeheim	ort=Probeheim Strecke
+mt_lieferschein	rede	Morgen früh um sechs geht die Fuhre los, deswegen hätt ich gern heute noch den Lieferschein für Beispielhausen gedruckt, danke dir	ort=Beispielhausen Bf
+mt_lieferschein	kurz	Lieferschein Musterstadt drucken	ort=Musterstadt Gbf
+mt_lieferschein	zwei	Druck den Lieferschein für Modellingen und buch danach zwei Helme als geliefert ins Lager	ort=Modellingen Hbf
+mt_lieferschein	fehlt	Druck mir mal bitte einen Lieferschein aus	fragt=ort
+fz_bussgeld	mundart	Der Kombi 4 isch blitzt worde, 40 Euro vom 21.12., schreib des Bußgeld nei	wagen=Kombi 4; betrag=40; wann=21.12.2026
+fz_bussgeld	mundart	Trag ma a Strafzettl für an Bus 6 ei, fuchzehn Euro fürs Falschparkn am Montag	wagen=Bus 6; betrag=15; wann=21.12.2026
+fz_bussgeld	mundart	Kombi 3 hätt e Knöllche, 55 Euro, drag dat ens en	wagen=Kombi 3; betrag=55
+fz_bussgeld	mundart	Schreib ma det Bußjeld uff, Kleinwagen 7, dreißich Mäuse, Handy am Ohr	wagen=Kleinwagen 7; betrag=30
+fz_bussgeld	mundart	Fürn Kastenwagen 2 ham mer ä Knöllschen, zwanzsch Euro, drachs ei	wagen=Kastenwagen 2; betrag=20
+fz_bussgeld	diktat	buß geld für den kasten wagen eins sechzig euro am achtzehnten zwölften	wagen=Kastenwagen 1; betrag=60; wann=18.12.2026
+fz_bussgeld	diktat	trag ein busgeld kombi drei fünfundzwanzig euro rote ampel	wagen=Kombi 3; betrag=25; text=rote Ampel
+fz_bussgeld	diktat	ähm der bus fünf hat nen straf zettel über zehn euro trag den ein	wagen=Bus 5; betrag=10
+fz_bussgeld	diktat	klein wagen acht buse geld siebzig euro zu schnell gestern	wagen=Kleinwagen 8; betrag=70; wann=23.12.2026; text=zu schnell
+fz_bussgeld	ohnewort	Post vom Ordnungsamt, der Kombi 4 ist mit 19 drüber geblitzt worden, kostet 70 Euro	wagen=Kombi 4; betrag=70
+fz_bussgeld	ohnewort	Hinterm Wischer vom Bus 6 klemmte heut früh ein Zettel, 20 Euro weil er im Halteverbot stand	wagen=Bus 6; betrag=20; wann=24.12.2026
+fz_bussgeld	ohnewort	die stadt will 35 euro weil kleinwagen 7 ohne parkschein rumstand	wagen=Kleinwagen 7; betrag=35
+fz_bussgeld	ohnewort	Am 22. hat es den Kastenwagen 2 auf der Landstraße geblitzt, 50 Euro sollen wir zahlen	wagen=Kastenwagen 2; betrag=50; wann=22.12.2026
+fz_bussgeld	wenigdeutsch	Polizei Strafe Kombi 3 vierzig Euro, du schreiben	wagen=Kombi 3; betrag=40
+fz_bussgeld	wenigdeutsch	Auto Bus 5 Blitz gemacht, 30 Euro bezahlen muss, eintragen	wagen=Bus 5; betrag=30
+fz_bussgeld	rede	Grüß dich, mir ist da gerade ein Bescheid auf den Tisch geflattert, Kombi 4, 25 Euro, falsch geparkt, nimm das bitte ins System auf	wagen=Kombi 4; betrag=25; text=falsch geparkt
+fz_bussgeld	rede	Also der Arvid hat mir grad gebeichtet, dass er mit dem Kleinwagen 8 geblitzt wurde, 30 Euro, bitte vermerk das Bußgeld	wagen=Kleinwagen 8; betrag=30; wer=Arvid Brachfeld
+fz_bussgeld	kurz	Knöllchen Bus 6, 15 Euro	wagen=Bus 6; betrag=15
+fz_bussgeld	zwei	Erfass 20 Euro Bußgeld für den Kastenwagen 1 und frag danach den Führerschein von Joris an	wagen=Kastenwagen 1; betrag=20
+fz_bussgeld	fehlt	Trag ein Bußgeld für den Kombi 3 ein	fragt=betrag
+fz_notiz	mundart	Schreib beim Kombi 4 dazue, dass d Heizung nimme richtig goht	wagen=Kombi 4; text=Heizung geht nicht richtig
+fz_notiz	mundart	Mach ma a Notiz an Bus 5, des Radio spinnt	wagen=Bus 5; text=Radio spinnt
+fz_notiz	mundart	Vermerk ma bei dä Kastenwagen 2, dat hinten en Spanngurt fehlt	wagen=Kastenwagen 2; text=Spanngurt fehlt
+fz_notiz	mundart	schreib ma beim Bus 6 uff det die Scheibenwischa quietschen	wagen=Bus 6; text=Scheibenwischer quietschen
+fz_notiz	mundart	Tu mal beim Kleinwagen 7 notieren, dat der Aschenbecher voll is und stinkt	wagen=Kleinwagen 7; text=Aschenbecher voll und stinkt
+fz_notiz	diktat	no tiz am kombi drei ähm der wischer wasser behälter ist leer	wagen=Kombi 3; text=Wischwasserbehälter leer
+fz_notiz	diktat	schreib bei kasten wagen eins die not iz verbandskasten abgelaufen	wagen=Kastenwagen 1; text=Verbandskasten abgelaufen
+fz_notiz	diktat	klein wagen acht notiz winter reifen liegen hinten drin	wagen=Kleinwagen 8; text=Winterreifen liegen hinten drin
+fz_notiz	diktat	beim bus fünf vermerken zweit schlüssel ist beim linus	wagen=Bus 5; text=Zweitschlüssel ist bei Linus
+fz_notiz	ohnewort	Beim Kombi 4 sollte jeder wissen, der ihn nimmt, dass der Sitz vorne klemmt	wagen=Kombi 4; text=Sitz vorne klemmt
+fz_notiz	ohnewort	Nur damits irgendwo steht: im Bus 6 liegt noch die Leiter vom Kunde Zwei	wagen=Bus 6; text=Leiter von Kunde Zwei liegt drin
+fz_notiz	ohnewort	Kastenwagen 2 riecht innen nach Diesel, halt das am Auto fest damit der Nächste Bescheid hat	wagen=Kastenwagen 2; text=riecht nach Diesel
+fz_notiz	ohnewort	der Kombi 3 hat nur noch halbes AdBlue, häng das an den Wagen dran	wagen=Kombi 3; text=nur noch halbes AdBlue
+fz_notiz	wenigdeutsch	Bus 5 Tür hinten schwer zumachen, schreib bei Auto	wagen=Bus 5; text=Tür hinten geht schwer zu
+fz_notiz	wenigdeutsch	Kleinwagen 7 Licht innen nix gehen, Notiz bitte	wagen=Kleinwagen 7; text=Innenlicht geht nicht
+fz_notiz	rede	Du, bevor ichs wieder vergesse, häng bitte beim Kastenwagen 1 eine Notiz dran, dass die Anhängerkupplung neu gefettet ist	wagen=Kastenwagen 1; text=Anhängerkupplung neu gefettet
+fz_notiz	rede	Hallo Wily, der Sverre hat mir eben erzählt, im Kombi 4 fehlt das Warndreieck, schreib das doch als Hinweis ans Fahrzeug	wagen=Kombi 4; text=Warndreieck fehlt
+fz_notiz	kurz	Notiz Bus 6: Fußmatte fehlt	wagen=Bus 6; text=Fußmatte fehlt
+fz_notiz	zwei	Notier beim Kombi 3, dass der Tankdeckel hakt, und sag den Werkstatt-Termin vom Bus 5 ab	wagen=Kombi 3; text=Tankdeckel hakt
+fz_notiz	fehlt	Ich will was ans Auto schreiben: Navi braucht ein Update	fragt=wagen
+fz_doppelt	mundart	Beim Bus 6 steht der Schade zwoimol drin, schmeiß oin raus	wagen=Bus 6
+fz_doppelt	mundart	Die Schadnsmeldung vom Kombi 4 is doppelt, lösch oane	wagen=Kombi 4
+fz_doppelt	mundart	Dä Schade am Kastewage 2 es zweimol jemeldet, hau eine fott	wagen=Kastenwagen 2
+fz_doppelt	mundart	Bei Kleinwagen 7 ham se den Schaden doppelt anjelegt, weg mit een davon	wagen=Kleinwagen 7
+fz_doppelt	mundart	Nu, dor Schaden am Kombi 3 steht zweema drinne, mach een weg	wagen=Kombi 3
+fz_doppelt	diktat	lösch die dop pelte schadens meldung beim kasten wagen eins	wagen=Kastenwagen 1
+fz_doppelt	diktat	schaden meldung bus fünf ist doppelt ähm eine löschen	wagen=Bus 5
+fz_doppelt	diktat	kleinwagen acht doppel te meldung vom schaden entfernen	wagen=Kleinwagen 8
+fz_doppelt	diktat	die zweite schadens mel dung am kombi vier kann weg	wagen=Kombi 4
+fz_doppelt	ohnewort	Sverre und Alba haben beide denselben Kratzer am Kombi 3 gemeldet, einmal reicht	wagen=Kombi 3
+fz_doppelt	ohnewort	Beim Bus 6 sieht es aus als hätten wir zwei kaputte Spiegel, ist aber nur einer	wagen=Bus 6
+fz_doppelt	ohnewort	Ich hab den Steinschlag vom Kastenwagen 2 aus Versehen zweimal abgeschickt	wagen=Kastenwagen 2
+fz_doppelt	ohnewort	Am Kleinwagen 7 taucht die Delle in der Liste gleich doppelt auf, das stört	wagen=Kleinwagen 7
+fz_doppelt	wenigdeutsch	Bus 5 kaputt Meldung zwei mal, eine weg bitte	wagen=Bus 5
+fz_doppelt	wenigdeutsch	Schaden Kombi 4 ist doppel geschrieben, ein löschen	wagen=Kombi 4
+fz_doppelt	rede	Guten Morgen, ich hab beim Durchschauen gesehen, dass der Schaden vom Kastenwagen 1 zweimal drinsteht, nimm bitte den überzähligen raus	wagen=Kastenwagen 1
+fz_doppelt	rede	Weil der Empfang draußen so schlecht war, ist meine Schadensmeldung zum Kleinwagen 8 zweimal angekommen, kannst du die eine entfernen	wagen=Kleinwagen 8
+fz_doppelt	kurz	Doppelschaden Kombi 3 löschen	wagen=Kombi 3
+fz_doppelt	zwei	Entfern beim Bus 6 die doppelte Schadensmeldung und gib dann den Bus 5 wieder frei	wagen=Bus 6
+fz_doppelt	fehlt	Da ist eine Schadensmeldung doppelt, lösch die mal	fragt=wagen
+fz_tausch_zwei	mundart	Dr Arvid und dr Joris sollet ihre Fahrzeug tausche	wer=Arvid Brachfeld; wer2=Joris Fernbach
+fz_tausch_zwei	mundart	Tausch ma de Autos vom Sverre und vom Piet, de zwoa solln wechseln	wer=Sverre Morgental; wer2=Piet Entwurf
+fz_tausch_zwei	mundart	Dat Alba un dä Bruno sulle de Autos tuusche	wer=Alba Testmann; wer2=Bruno Probst-Probe
+fz_tausch_zwei	mundart	Lass ma Cleo und Dario ihre Karrn tauschn, wa	wer=Cleo Musterfeld; wer2=Dario Beispiel
+fz_tausch_zwei	mundart	Tu die Wagen vonne Elif und vom Linus umdrehen, jeder kricht den andern seinen	wer=Elif Übungsberg; wer2=Linus Tannreich
+fz_tausch_zwei	diktat	tausch die autos von enno und ar wid	wer=Enno Sandmark; wer2=Arvid Brachfeld
+fz_tausch_zwei	diktat	fahr zeuge tauschen ähm linus und joris	wer=Linus Tannreich; wer2=Joris Fernbach
+fz_tausch_zwei	diktat	der sverre kriegt das auto vom pit und pit das vom sverre	wer=Sverre Morgental; wer2=Piet Entwurf
+fz_tausch_zwei	diktat	alba und kleo autos gegen einander tauschen	wer=Alba Testmann; wer2=Cleo Musterfeld
+fz_tausch_zwei	ohnewort	Bruno will lieber das Auto vom Dario fahren und der Dario ist mit Brunos zufrieden	wer=Bruno Probst-Probe; wer2=Dario Beispiel
+fz_tausch_zwei	ohnewort	Ab jetzt sitzt Elif in Ennos Wagen und Enno in ihrem	wer=Elif Übungsberg; wer2=Enno Sandmark
+fz_tausch_zwei	ohnewort	Joris und Cleo haben die Schlüssel untereinander gewechselt, pass das an	wer=Joris Fernbach; wer2=Cleo Musterfeld
+fz_tausch_zwei	ohnewort	Der Linus hat den falschen für sein Werkzeug und Arvid auch, andersrum passt es	wer=Linus Tannreich; wer2=Arvid Brachfeld
+fz_tausch_zwei	wenigdeutsch	Enno Auto für Piet, Piet Auto für Enno	wer=Enno Sandmark; wer2=Piet Entwurf
+fz_tausch_zwei	wenigdeutsch	Alba und Sverre Auto wechseln zusammen bitte	wer=Alba Testmann; wer2=Sverre Morgental
+fz_tausch_zwei	rede	Hör mal, der Dario hat Rücken und kommt in den hohen Wagen nicht rein, also lass ihn mit Elif das Fahrzeug tauschen	wer=Dario Beispiel; wer2=Elif Übungsberg
+fz_tausch_zwei	rede	Die beiden haben mich gerade zusammen gefragt und ich finds okay, Bruno und Joris dürfen ihre Autos tauschen, trag das ein	wer=Bruno Probst-Probe; wer2=Joris Fernbach
+fz_tausch_zwei	kurz	Autotausch Cleo Linus	wer=Cleo Musterfeld; wer2=Linus Tannreich
+fz_tausch_zwei	zwei	Lass Arvid und Piet die Wagen wechseln und fordere danach von beiden das Protokoll an	wer=Arvid Brachfeld; wer2=Piet Entwurf
+fz_tausch_zwei	fehlt	Der Enno soll mit jemandem das Auto tauschen	fragt=wer2
+beleg	mundart	Hol mr vom Joris den Tankzettel, der hot no koin abgäbe	wer=Joris Fernbach
+beleg	mundart	Der Piet soll endlich sein Tankbeleg herschickn, frog eam	wer=Piet Entwurf
+beleg	mundart	Frach ma bei de Alba nach däm Tankzeddel	wer=Alba Testmann
+beleg	mundart	Sach dem Dario er soll die Tankquittung rüberschieben	wer=Dario Beispiel
+beleg	mundart	Die Cleo soll uns ma ihrn Tankbeleg nachreichn, fordor dn ma an	wer=Cleo Musterfeld
+beleg	diktat	tank beleg von li nus anfordern	wer=Linus Tannreich
+beleg	diktat	fordere die fehlenden tank belege an punkt	-
+beleg	diktat	ähm der arvid fordere den tankbeleg an von dem	wer=Arvid Brachfeld
+beleg	diktat	tank quittung bei bruno probst probe anfragen	wer=Bruno Probst-Probe
+beleg	ohnewort	Vom Enno liegt die Abbuchung da aber kein Zettel von der Tankstelle	wer=Enno Sandmark
+beleg	ohnewort	Elif hat getankt und die Quittung wohl noch in der Jackentasche, die brauch ich	wer=Elif Übungsberg
+beleg	ohnewort	Bei einigen fehlt für den Monatsabschluss noch der Nachweis vom Tanken, die sollen liefern	-
+beleg	ohnewort	Ohne die Quittung vom Sverre kann ich die Tankung nicht abhaken, der muss die bringen	wer=Sverre Morgental
+beleg	wenigdeutsch	Joris Zettel Tanken wo? Du fragen ihn schicken	wer=Joris Fernbach
+beleg	wenigdeutsch	Piet muss geben Papier von Benzin, sag ihm	wer=Piet Entwurf
+beleg	rede	Du, der Steuerberater drängelt schon wieder, schreib bitte alle an, bei denen noch Tankbelege fehlen, die sollen die nachliefern	-
+beleg	rede	Ich hab den Dario gestern an der Zapfsäule gesehen, aber hier ist nichts angekommen, forder bitte den Beleg bei ihm an	wer=Dario Beispiel
+beleg	kurz	Tankbeleg Alba anfordern	wer=Alba Testmann
+beleg	zwei	Fordere von Cleo den Tankbeleg an und frag sie auch nach dem Kilometerstand	wer=Cleo Musterfeld
+beleg	fehlt	Fordere mal den Tankbeleg an, du weißt schon	fragt=wer
+fahrzeug	mundart	Gib em Linus ab morge de Kombi 3, der brauchtn jetzt	wer=Linus Tannreich; wagen=Kombi 3; wann=25.12.2026
+fahrzeug	mundart	Da Arvid kriagt ab Montog den Bus 6, trag des ei	wer=Arvid Brachfeld; wagen=Bus 6; wann=28.12.2026
+fahrzeug	mundart	Dat Cleo kritt vun hück an der Kleinwage 8	wer=Cleo Musterfeld; wagen=Kleinwagen 8; wann=24.12.2026
+fahrzeug	mundart	De Piet schall den Kastenwagen 2 kriegen, vun den 4. Januar af	wer=Piet Entwurf; wagen=Kastenwagen 2; wann=04.01.2027
+fahrzeug	mundart	Weis im Dario dn Kombi 4 zu, ab heide	wer=Dario Beispiel; wagen=Kombi 4; wann=24.12.2026
+fahrzeug	diktat	gib der alba test mann den bus fünf ab ersten januar	wer=Alba Testmann; wagen=Bus 5; wann=01.01.2027
+fahrzeug	diktat	fahrzeug zu weisen joris klein wagen sieben	wer=Joris Fernbach; wagen=Kleinwagen 7
+fahrzeug	diktat	sverre kriegt den kast den wagen eins ab achtundzwanzigsten zwölften	wer=Sverre Morgental; wagen=Kastenwagen 1; wann=28.12.2026
+fahrzeug	diktat	ähm bruno bekommt also den kombi drei ab morgen	wer=Bruno Probst-Probe; wagen=Kombi 3; wann=25.12.2026
+fahrzeug	ohnewort	Elif hat die neue Stelle draußen und braucht den Bus 6 für sich	wer=Elif Übungsberg; wagen=Bus 6
+fahrzeug	ohnewort	Der Kleinwagen 7 steht nur rum, der Enno kann den ab Montag haben	wer=Enno Sandmark; wagen=Kleinwagen 7; wann=28.12.2026
+fahrzeug	ohnewort	Schlüssel vom Kombi 4 hängt ab heute bei Linus, so soll es auch drinstehen	wer=Linus Tannreich; wagen=Kombi 4; wann=24.12.2026
+fahrzeug	ohnewort	Ab dem 2. Januar ist der Kastenwagen 2 dem Joris seiner	wer=Joris Fernbach; wagen=Kastenwagen 2; wann=02.01.2027
+fahrzeug	wenigdeutsch	Arvid neu Auto Kleinwagen 8, du geben	wer=Arvid Brachfeld; wagen=Kleinwagen 8
+fahrzeug	wenigdeutsch	Kombi 3 für Cleo, ab Montag sie fahren	wer=Cleo Musterfeld; wagen=Kombi 3; wann=28.12.2026
+fahrzeug	rede	Wily, der Piet fängt nach den Feiertagen in Modellingen an und kommt sonst nicht hin, teil ihm den Bus 5 ab dem 28. zu	wer=Piet Entwurf; wagen=Bus 5; wann=28.12.2026
+fahrzeug	rede	Hallo, ich habs gerade mit dem Dario besprochen, ab sofort übernimmt er den Kastenwagen 1, mach die Zuweisung bitte fertig	wer=Dario Beispiel; wagen=Kastenwagen 1
+fahrzeug	kurz	Alba bekommt Kombi 4	wer=Alba Testmann; wagen=Kombi 4
+fahrzeug	zwei	Weis Sverre den Bus 6 zu und fordere dann seine Unterschrift für die Übernahme an	wer=Sverre Morgental; wagen=Bus 6
+fahrzeug	fehlt	Der Bruno soll ab Montag ein bestimmtes Auto kriegen, trag ihn ein	fragt=wagen
+rueckgabe	mundart	Dr Sverre soll endlich s Material zrückbrenge, mahn den amol	wer=Sverre Morgental
+rueckgabe	mundart	Mahn an Joris, der hot des Zeig oiwei no ned zruckbrocht	wer=Joris Fernbach
+rueckgabe	mundart	Tritt dem Piet mal auffe Füße, der hat die Sachen noch nich abjejeben	wer=Piet Entwurf
+rueckgabe	mundart	Dä Dario hät sing Zeuch noch nit zeröckjebraht, mahn dä	wer=Dario Beispiel
+rueckgabe	mundart	Schubs ma de Alba an, die hat ihr Kram noch ned zurückgegebn	wer=Alba Testmann
+rueckgabe	diktat	mahne die rück gabe von ar wid an	wer=Arvid Brachfeld
+rueckgabe	diktat	rückgabe an mahnen kleo muster feld	wer=Cleo Musterfeld
+rueckgabe	diktat	ähm der bruno soll mal mahnen den wegen rückgabe	wer=Bruno Probst-Probe
+rueckgabe	diktat	elif soll das material zurück geben mahn sie an punkt	wer=Elif Übungsberg
+rueckgabe	ohnewort	Die zwei Lampen die Enno seit drei Wochen hat sind immer noch nicht wieder hier, erinner ihn	wer=Enno Sandmark
+rueckgabe	ohnewort	Linus hockt noch auf dem Rottenwarngerät obwohl der Einsatz längst rum ist, mach Druck	wer=Linus Tannreich
+rueckgabe	ohnewort	Von der Elif kommt und kommt nix zurück, sie soll eine Erinnerung kriegen	wer=Elif Übungsberg
+rueckgabe	ohnewort	Wo bleiben Joris seine Warnwesten, der war längst fällig, schreib ihm das	wer=Joris Fernbach
+rueckgabe	wenigdeutsch	Sverre Lampe nicht zurück, du ihm sagen bringen	wer=Sverre Morgental
+rueckgabe	wenigdeutsch	Piet Material noch haben, Erinnerung schicken bitte	wer=Piet Entwurf
+rueckgabe	rede	Du, wir brauchen die Sachen am Montag selber wieder, also mahn bitte den Dario an, dass er endlich alles zurückbringt	wer=Dario Beispiel
+rueckgabe	rede	Ich hab gerade Inventur gemacht und bei Alba steht noch einiges offen, schick da bitte eine Mahnung zur Rückgabe raus	wer=Alba Testmann
+rueckgabe	kurz	Rückgabe Arvid anmahnen	wer=Arvid Brachfeld
+rueckgabe	zwei	Mahne bei Cleo die Rückgabe an und setz den Bestand von Handlampe auf 7	wer=Cleo Musterfeld
+rueckgabe	fehlt	Schick mal eine Mahnung raus, dass das Material zurück muss	fragt=wer
+mm_alles_lager	mundart	Alles wo z Modellinge liegt, buch zrück ins Lager	ort=Modellingen Hbf
+mm_alles_lager	mundart	Des ganze Glump aus Übungstal ghört wieder ins Loger	ort=Übungstal Tunnel
+mm_alles_lager	mundart	Hol dat komplette Zeuch vun Beispielhause zeröck en et Lager	ort=Beispielhausen Bf
+mm_alles_lager	mundart	Buch den janzen Krempel aus Probeheim wieda int Lager	ort=Probeheim Strecke
+mm_alles_lager	mundart	Allet Jedöns von Musterstadt kommt zurück auf Lager, mach dat ma	ort=Musterstadt Gbf
+mm_alles_lager	diktat	alles material aus test dorf zurück ins lager	ort=Testdorf BÜ
+mm_alles_lager	diktat	bring alles aus modell ingen zu rück ins la ger	ort=Modellingen Hbf
+mm_alles_lager	diktat	ähm übungstal komplett zurück buchen aufs lager	ort=Übungstal Tunnel
+mm_alles_lager	diktat	beispiel hausen alles material retour ins lager punkt	ort=Beispielhausen Bf
+mm_alles_lager	ohnewort	Probeheim ist fertig, die Baustelle ist geräumt und alles steht wieder bei uns im Regal	ort=Probeheim Strecke
+mm_alles_lager	ohnewort	In Musterstadt ist seit gestern Feierabend für immer, da liegt kein Stück mehr, alles ist wieder daheim	ort=Musterstadt Gbf
+mm_alles_lager	ohnewort	Testdorf wurde abgebaut, der LKW hat jedes Teil wieder in die Halle gefahren	ort=Testdorf BÜ
+mm_alles_lager	ohnewort	Modellingen ist abgeschlossen, da soll im System nichts mehr draußen stehen	ort=Modellingen Hbf
+mm_alles_lager	wenigdeutsch	Übungstal fertig, alle Sachen zurück Lager	ort=Übungstal Tunnel
+mm_alles_lager	wenigdeutsch	Beispielhausen Material alles wieder Halle, buchen	ort=Beispielhausen Bf
+mm_alles_lager	rede	Also der Einsatz in Testdorf ist vorbei und die Jungs haben alles eingeladen, buch bitte den kompletten Bestand von dort zurück ins Lager	ort=Testdorf BÜ
+mm_alles_lager	rede	Wily, Kunde Eins hat die Baustelle in Probeheim abgesagt, deshalb nimm sämtliches Material von da wieder ins Lager rein	ort=Probeheim Strecke
+mm_alles_lager	kurz	Musterstadt komplett zurück	ort=Musterstadt Gbf
+mm_alles_lager	zwei	Buch alles aus Beispielhausen zurück ins Lager und druck danach einen Lieferschein für Testdorf	ort=Beispielhausen Bf
+mm_alles_lager	fehlt	Das ganze Material von der Baustelle soll wieder ins Lager	fragt=ort
+fz_behoben	mundart	Am Kombi 4 isch d Scheibe gmacht, dr Schade ka weg	wagen=Kombi 4; text=Scheibe
+fz_behoben	mundart	Da Auspuff am Bus 5 is gricht, hak den Schodn ob	wagen=Bus 5; text=Auspuff
+fz_behoben	mundart	Dä Spiejel vum Kastewage 2 es widder heil, Schade erledich	wagen=Kastenwagen 2; text=Spiegel
+fz_behoben	mundart	Die Beule am Kleinwagen 7 is rausjekloppt, kannste als erledigt markiern	wagen=Kleinwagen 7; text=Beule
+fz_behoben	mundart	Dat Lock in de Stoßstang vun Bus 6 is flickt, Schaden af	wagen=Bus 6; text=Stoßstange
+fz_behoben	diktat	schaden am kombi drei ist be hoben	wagen=Kombi 3
+fz_behoben	diktat	der kratzer beim kasten wagen eins ist weg poliert schaden erledigt	wagen=Kastenwagen 1; text=Kratzer
+fz_behoben	diktat	ähm klein wagen acht rück licht repariert erledigt	wagen=Kleinwagen 8; text=Rücklicht
+fz_behoben	diktat	bus fünf batterie getauscht schaden kann zu	wagen=Bus 5; text=Batterie
+fz_behoben	ohnewort	Der Kombi 4 springt wieder an wie neu, die Meldung von letzter Woche ist damit durch	wagen=Kombi 4
+fz_behoben	ohnewort	Werkstatt hat angerufen, die Tür vom Bus 6 schließt wieder sauber	wagen=Bus 6; text=Tür
+fz_behoben	ohnewort	Beim Kastenwagen 2 hat der Sverre die Lampe selbst gewechselt, leuchtet wieder	wagen=Kastenwagen 2; text=Lampe
+fz_behoben	ohnewort	Kleinwagen 7 bremst wieder ohne Geräusch, den offenen Punkt kannst du zumachen	wagen=Kleinwagen 7; text=Bremse
+fz_behoben	wenigdeutsch	Kombi 3 Reifen neu, Problem fertig	wagen=Kombi 3; text=Reifen
+fz_behoben	wenigdeutsch	Kastenwagen 1 kaputt nix mehr, ist repariert	wagen=Kastenwagen 1
+fz_behoben	rede	Hallo, ich hab gerade den Kleinwagen 8 abgeholt, die Kupplung ist gemacht, setz den Schaden bitte auf behoben	wagen=Kleinwagen 8; text=Kupplung
+fz_behoben	rede	Kurze gute Nachricht zum Feierabend, der Steinschlag am Bus 5 wurde heute Mittag ausgebessert, der Eintrag kann geschlossen werden	wagen=Bus 5; text=Steinschlag
+fz_behoben	kurz	Bus 6 wieder heil	wagen=Bus 6
+fz_behoben	zwei	Setz den Schaden am Kombi 3 auf erledigt und trag dafür 90 Euro Kosten ein	wagen=Kombi 3
+fz_behoben	fehlt	Der Schaden ist repariert, kannst du abhaken	fragt=wagen
+fz_ab	mundart	Ab em 4. Januar fährt dr Joris fescht de Bus 5	wer=Joris Fernbach; wagen=Bus 5; wann=04.01.2027
+fz_ab	mundart	Vo morgn o ghört da Kombi 3 fest zum Piet	wer=Piet Entwurf; wagen=Kombi 3; wann=25.12.2026
+fz_ab	mundart	Vun Mondaach aan hät dat Elif der Kleinwage 7 für immer	wer=Elif Übungsberg; wagen=Kleinwagen 7; wann=28.12.2026
+fz_ab	mundart	Ab erstm Januar kricht dat Cleo den Bus 6, un zwa dauerhaft	wer=Cleo Musterfeld; wagen=Bus 6; wann=01.01.2027
+fz_ab	mundart	Von heide an grischt dor Bruno dn Kastenwaachen 2 fest	wer=Bruno Probst-Probe; wagen=Kastenwagen 2; wann=24.12.2026
+fz_ab	diktat	ab montag dauer haft kombi vier für alba	wer=Alba Testmann; wagen=Kombi 4; wann=28.12.2026
+fz_ab	diktat	ar wid kriegt ab ersten ersten den klein wagen acht fest	wer=Arvid Brachfeld; wagen=Kleinwagen 8; wann=01.01.2027
+fz_ab	diktat	sverre ab morgen immer kasten wagen eins	wer=Sverre Morgental; wagen=Kastenwagen 1; wann=25.12.2026
+fz_ab	diktat	ähm der dario ab elften januar den bus fünf dauerhaft	wer=Dario Beispiel; wagen=Bus 5; wann=11.01.2027
+fz_ab	ohnewort	Enno hat ab Januar keine Fahrgemeinschaft mehr und behält deshalb den Kombi 3 ab dem 4. auf Dauer	wer=Enno Sandmark; wagen=Kombi 3; wann=04.01.2027
+fz_ab	ohnewort	Der Bus 6 soll ab übermorgen Linus sein Stammwagen sein	wer=Linus Tannreich; wagen=Bus 6; wann=26.12.2026
+fz_ab	ohnewort	Ab Montag ist der Kleinwagen 7 Joris sein Auto, ohne Enddatum	wer=Joris Fernbach; wagen=Kleinwagen 7; wann=28.12.2026
+fz_ab	ohnewort	Piet hat ab dem 15. Januar seinen festen Wagen, nämlich den Kombi 4	wer=Piet Entwurf; wagen=Kombi 4; wann=15.01.2027
+fz_ab	wenigdeutsch	Elif ab Montag immer Auto Kombi 3	wer=Elif Übungsberg; wagen=Kombi 3; wann=28.12.2026
+fz_ab	wenigdeutsch	Cleo von morgen Kastenwagen 2 behalten für lange	wer=Cleo Musterfeld; wagen=Kastenwagen 2; wann=25.12.2026
+fz_ab	rede	Du, wir haben beschlossen, dass Alba den Kleinwagen 8 nicht mehr nur tageweise bekommt, sondern ab dem 1. Februar dauerhaft, trag das ein	wer=Alba Testmann; wagen=Kleinwagen 8; wann=01.02.2027
+fz_ab	rede	Weil er jetzt Teamleiter in Modellingen wird, soll der Arvid ab nächstem Montag durchgehend den Bus 5 bekommen, mach das bitte	wer=Arvid Brachfeld; wagen=Bus 5; wann=28.12.2026
+fz_ab	kurz	Kombi 4 ab Montag Bruno	wer=Bruno Probst-Probe; wagen=Kombi 4; wann=28.12.2026
+fz_ab	zwei	Gib Dario ab dem 4. Januar fest den Kastenwagen 1 und fordere seinen Führerschein an	wer=Dario Beispiel; wagen=Kastenwagen 1; wann=04.01.2027
+fz_ab	fehlt	Sverre kriegt den Kombi 4 dauerhaft ab einem Tag, trag das ein	fragt=wann
+kb_projekt	mundart	Dem Arvid sei Tankzettel ghört uff Projekt Übung Zwei	wer=Arvid Brachfeld; text=Projekt Übung Zwei
+kb_projekt	mundart	Buach den Tankbeleg vom Joris aufs Projekt Übung Drei	wer=Joris Fernbach; text=Projekt Übung Drei
+kb_projekt	mundart	Dä Tankzeddel vum Alba küt op Projekt Übung Eins	wer=Alba Testmann; text=Projekt Übung Eins
+kb_projekt	mundart	Pack ma die Tankquittung von Piet uff Projekt Übung Zwee	wer=Piet Entwurf; text=Projekt Übung Zwei
+kb_projekt	mundart	Schieb dn Tankbeleg vom Sverre nüber offs Brojekt Übung Drei	wer=Sverre Morgental; text=Projekt Übung Drei
+kb_projekt	diktat	tank beleg linus auf projekt übung zwei buchen	wer=Linus Tannreich; text=Projekt Übung Zwei
+kb_projekt	diktat	buch den tank beleg von kleo auf pro jekt übung eins	wer=Cleo Musterfeld; text=Projekt Übung Eins
+kb_projekt	diktat	ähm tankbeleg dario projekt übung drei	wer=Dario Beispiel; text=Projekt Übung Drei
+kb_projekt	diktat	den beleg vom tanken von elif zum projekt übung zwei zu ordnen	wer=Elif Übungsberg; text=Projekt Übung Zwei
+kb_projekt	ohnewort	Bruno hat den Sprit für Projekt Übung Eins verfahren, sein Tankzettel soll da landen	wer=Bruno Probst-Probe; text=Projekt Übung Eins
+kb_projekt	ohnewort	Was Enno gestern getankt hat, muss Projekt Übung Drei bezahlen	wer=Enno Sandmark; wann=23.12.2026; text=Projekt Übung Drei
+kb_projekt	ohnewort	Die Quittung von Joris gehört kostenmäßig zu Projekt Übung Eins, nirgends sonst	wer=Joris Fernbach; text=Projekt Übung Eins
+kb_projekt	ohnewort	Albas Tankfüllung rechnen wir über Projekt Übung Zwei ab	wer=Alba Testmann; text=Projekt Übung Zwei
+kb_projekt	wenigdeutsch	Tankzettel Arvid für Projekt Übung Drei machen	wer=Arvid Brachfeld; text=Projekt Übung Drei
+kb_projekt	wenigdeutsch	Piet Benzin Papier gehört Projekt Übung Eins	wer=Piet Entwurf; text=Projekt Übung Eins
+kb_projekt	rede	Hallo Wily, der Sverre war die ganze Woche nur für das eine Projekt unterwegs, leg seinen Tankbeleg bitte auf Projekt Übung Zwei	wer=Sverre Morgental; text=Projekt Übung Zwei
+kb_projekt	rede	Ich sitze gerade über der Abrechnung für Kunde Zwei, ordne bitte den Tankbeleg von Linus dem Projekt Übung Drei zu	wer=Linus Tannreich; text=Projekt Übung Drei
+kb_projekt	kurz	Elifs Tankbeleg: Projekt Eins	wer=Elif Übungsberg; text=Projekt Übung Eins
+kb_projekt	zwei	Buch Darios Tankbeleg auf Projekt Übung Zwei und gib ihn anschließend frei	wer=Dario Beispiel; text=Projekt Übung Zwei
+kb_projekt	fehlt	Der Tankbeleg von Cleo muss noch auf ein Projekt	fragt=text
+kb_woche_frei	mundart	Gib älle Tankzettel von dere Woch frei, wo nix auffällig isch	wann=KW 52
+kb_woche_frei	mundart	De Tankbelege vo da Woch, de sauber san, kannst olle freigebn	wann=KW 52
+kb_woche_frei	mundart	Alle Tankzeddele ohne Theater us dä Woch durchwinke	wann=KW 52
+kb_woche_frei	mundart	Winkste ma alle normalen Tankbelege von die Woche durch	wann=KW 52
+kb_woche_frei	mundart	Gib dr Wochen ihre unaufällschen Dankbeleje alle frei	wann=KW 52
+kb_woche_frei	diktat	alle un auffälligen tank belege der woche frei geben	wann=KW 52
+kb_woche_frei	diktat	gib die tankbelege ohne auf fällig keit von dieser woche frei	wann=KW 52
+kb_woche_frei	diktat	ähm die woche also alle sauberen belege freigeben tanken	wann=KW 52
+kb_woche_frei	diktat	kalender woche zwei und fünfzig alle tank belege ohne mecker frei	wann=KW 52
+kb_woche_frei	ohnewort	Bei den Tankungen dieser Woche muss ich nur die komischen anschauen, der Rest kann so durch	wann=KW 52
+kb_woche_frei	ohnewort	Alles was beim Tanken die Woche über normal aussieht, braucht keinen zweiten Blick mehr, abhaken	wann=KW 52
+kb_woche_frei	ohnewort	Ich will vor Weihnachten die glatten Spritbelege der Woche vom Tisch haben	wann=KW 52
+kb_woche_frei	ohnewort	Wo diese Woche nichts rot markiert ist bei den Tankzetteln, das ist in Ordnung so	wann=KW 52
+kb_woche_frei	wenigdeutsch	Tank Zettel Woche alle gut, du OK machen	wann=KW 52
+kb_woche_frei	wenigdeutsch	Diese Woche Benzin Belege normal alle freigeben	wann=KW 52
+kb_woche_frei	rede	Du, ich hab heute wirklich keine Zeit jeden einzeln zu klicken, gib bitte gesammelt alle unauffälligen Tankbelege dieser Woche frei	wann=KW 52
+kb_woche_frei	rede	Bevor ich in den Feierabend gehe, mach mir noch die Tankbelege der laufenden Woche frei, aber nur die ohne Auffälligkeit	wann=KW 52
+kb_woche_frei	kurz	Wochenbelege pauschal freigeben	wann=KW 52
+kb_woche_frei	zwei	Gib die unauffälligen Tankbelege der Woche frei und archivier dann die KW 51	wann=KW 52
+kb_woche_frei	fehlt	Gib die unauffälligen Tankbelege frei	fragt=wann
+kb_nachsehen	mundart	Den Tankzettel vom Joris merk dr, do guck i nomol nach	wer=Joris Fernbach
+kb_nachsehen	mundart	Markier an Tankbeleg vom Arvid, der kimmt ma spanisch vor	wer=Arvid Brachfeld
+kb_nachsehen	mundart	Dä Beleg vum Dario tanke, dä is kumisch, heff dä för späder op	wer=Dario Beispiel
+kb_nachsehen	mundart	Mach ma'n Fähnchen an Albas Tankzettel, da stimmt wat nich	wer=Alba Testmann
+kb_nachsehen	mundart	Dn Dankbeleg vom Linus merk mor vor, den guck mor uns nochema an	wer=Linus Tannreich
+kb_nachsehen	diktat	mark ier den tank beleg von sverre zum nach sehen	wer=Sverre Morgental
+kb_nachsehen	diktat	tankbeleg kleo als auf fällig markieren	wer=Cleo Musterfeld
+kb_nachsehen	diktat	ähm den beleg vom bruno tanken merken zum prüfen später	wer=Bruno Probst-Probe
+kb_nachsehen	diktat	elif tank beleg auffällig setzen punkt	wer=Elif Übungsberg
+kb_nachsehen	ohnewort	Hundertvierzig Liter beim Enno in einen Kleinwagen, das will ich mir noch genauer anschauen	wer=Enno Sandmark
+kb_nachsehen	ohnewort	Bei Piets Tankquittung passt die Uhrzeit nicht, leg sie mir auf Wiedervorlage	wer=Piet Entwurf
+kb_nachsehen	ohnewort	Irgendwas an Joris seiner Tankrechnung ist schief, noch nicht entscheiden, nur vormerken	wer=Joris Fernbach
+kb_nachsehen	ohnewort	Arvid hat am Sonntag getankt, komisch, das soll mir später nicht durchrutschen	wer=Arvid Brachfeld
+kb_nachsehen	wenigdeutsch	Dario Tankzettel komisch, später gucken, merken	wer=Dario Beispiel
+kb_nachsehen	wenigdeutsch	Alba Beleg Benzin nicht sicher richtig, Zeichen machen	wer=Alba Testmann
+kb_nachsehen	rede	Ich weiß noch nicht, ob das stimmt, was der Linus da getankt hat, markier den Beleg bitte erstmal nur zum Nachsehen	wer=Linus Tannreich
+kb_nachsehen	rede	Wily, die Summe auf Cleos Tankbeleg kommt mir ziemlich hoch vor, setz da einen Merker, ich prüfe das nach den Feiertagen	wer=Cleo Musterfeld
+kb_nachsehen	kurz	Sverres Tankbeleg vormerken	wer=Sverre Morgental
+kb_nachsehen	zwei	Markier Brunos Tankbeleg als auffällig und frag ihn nach dem Kilometerstand	wer=Bruno Probst-Probe
+kb_nachsehen	fehlt	Einen Tankbeleg will ich zum Nachsehen markieren, der ist seltsam	fragt=wer
+fz_fahrt	mundart	Für d Fahrt noch Modellinge brauchts e anders Auto	ort=Modellingen Hbf
+fz_fahrt	mundart	De Fuhr auf Übungstal muaß mit am andern Wogn fohrn	ort=Übungstal Tunnel
+fz_fahrt	mundart	Die Tour no Testdörp bruukt en anner Auto	ort=Testdorf BÜ
+fz_fahrt	mundart	Setz bei de Fahrt nach Beispielhause e anneres Audo ei	ort=Beispielhausen Bf
+fz_fahrt	mundart	Für die Fuhre nach Musterstadt nehmwa nen andern Wagen, stell dat um	ort=Musterstadt Gbf
+fz_fahrt	diktat	fahrt nach probe heim anderes fahr zeug	ort=Probeheim Strecke
+fz_fahrt	diktat	gib der fahrt modell ingen ein an deres auto	ort=Modellingen Hbf
+fz_fahrt	diktat	ähm die morgige fahrt nach testdorf anderen wagen nehmen	ort=Testdorf BÜ; wann=25.12.2026
+fz_fahrt	diktat	bei der fahrt übungs tal den wagen wechseln auf bus sechs	ort=Übungstal Tunnel; wagen=Bus 6
+fz_fahrt	ohnewort	Nach Beispielhausen fahren am Montag sechs Leute mit, da reicht der eingeteilte Kleine nicht, nehmt was Größeres	ort=Beispielhausen Bf; wann=28.12.2026
+fz_fahrt	ohnewort	Die Karre für die Musterstadt-Tour macht Geräusche, die Truppe soll in was anderem hinfahren	ort=Musterstadt Gbf
+fz_fahrt	ohnewort	Der geplante Wagen für die Fahrt nach Probeheim steht morgen in der Werkstatt, also braucht die Tour Ersatz	ort=Probeheim Strecke; wann=25.12.2026
+fz_fahrt	ohnewort	Fahrt Modellingen lieber mit dem Bus 5 statt mit dem eingetragenen	ort=Modellingen Hbf; wagen=Bus 5
+fz_fahrt	wenigdeutsch	Fahrt Testdorf anderes Auto bitte, das nicht gut	ort=Testdorf BÜ
+fz_fahrt	wenigdeutsch	Morgen Übungstal fahren, andere Auto nehmen	ort=Übungstal Tunnel; wann=25.12.2026
+fz_fahrt	rede	Du, die Fahrgemeinschaft nach Beispielhausen beschwert sich, dass die Heizung im Wagen nicht geht, gib der Fahrt bitte ein anderes Fahrzeug	ort=Beispielhausen Bf
+fz_fahrt	rede	Wily, für die Fahrt am Montag nach Musterstadt hätte ich lieber den Kombi 4 drin, ändere bitte das Fahrzeug der Tour	ort=Musterstadt Gbf; wann=28.12.2026; wagen=Kombi 4
+fz_fahrt	kurz	Probeheim-Fahrt: anderer Wagen	ort=Probeheim Strecke
+fz_fahrt	zwei	Tausch bei der Fahrt nach Modellingen das Fahrzeug aus und sag danach Piet wegen dem Protokoll Bescheid	ort=Modellingen Hbf
+fz_fahrt	fehlt	Die eine Fahrt braucht ein anderes Auto	fragt=ort
+fz_frei	mundart	Guck dass dr Arvid irgend e freis Auto kriegt	wer=Arvid Brachfeld
+fz_frei	mundart	Da Piet braucht wos zum Fohrn, gib eam wos grad frei is	wer=Piet Entwurf
+fz_frei	mundart	Jiv däm Alba irjend e Auto wat noch frei is	wer=Alba Testmann
+fz_frei	mundart	Der Joris steht ohne Karre da, such dem ne freie raus	wer=Joris Fernbach
+fz_frei	mundart	Teil dn Leudn ohne Auto was Freies zu, alln	-
+fz_frei	diktat	gib linus ein freies auto	wer=Linus Tannreich
+fz_frei	diktat	allen ohne wagen ein freies fahr zeug zu teilen	-
+fz_frei	diktat	ähm cleo braucht irgend ein freies auto	wer=Cleo Musterfeld
+fz_frei	diktat	sverre frei es fahrzeug zuteilen ab montag	wer=Sverre Morgental; wann=28.12.2026
+fz_frei	ohnewort	Dario muss morgen auf die Baustelle und hat nix unterm Hintern, egal welcher, Hauptsache er steht nicht rum	wer=Dario Beispiel; wann=25.12.2026
+fz_frei	ohnewort	Elif ist gerade zu Fuß unterwegs, irgendwas wird doch auf dem Hof stehen	wer=Elif Übungsberg
+fz_frei	ohnewort	Bruno hat noch keinen Wagen, welcher ist mir wurscht	wer=Bruno Probst-Probe
+fz_frei	ohnewort	Am Montag soll keiner mehr ohne fahrbaren Untersatz sein, verteil was rumsteht	wann=28.12.2026
+fz_frei	wenigdeutsch	Enno kein Auto, geben eins was frei	wer=Enno Sandmark
+fz_frei	wenigdeutsch	Arvid braucht Wagen, egal welche, frei	wer=Arvid Brachfeld
+fz_frei	rede	Hör mal, der Piet ist ab heute wieder im Dienst und hat kein Fahrzeug, such ihm bitte eins von den freien raus	wer=Piet Entwurf; wann=24.12.2026
+fz_frei	rede	Ein paar von den Leuten draußen haben noch gar kein Auto, sei so gut und gib jedem davon eines, das gerade frei ist	-
+fz_frei	kurz	Freies Auto für Joris	wer=Joris Fernbach
+fz_frei	zwei	Teil Alba ein freies Fahrzeug zu und forder dann die Unterschrift für die Übernahme an	wer=Alba Testmann
+fz_frei	fehlt	Gib ihm irgendein freies Auto	fragt=wer
+fz_repvor	mundart	D Reparatur vom Kombi 4 koscht 650 Euro, leg se dr Chefin zum Absegne na	wagen=Kombi 4; betrag=650
+fz_repvor	mundart	Reich de Reparatur vom Bus 6 zur Freigab ei, so 1200 Euro	wagen=Bus 6; betrag=1200
+fz_repvor	mundart	Die Reparatur vum Kastewage 2 muss noch afjesäänt wede, 300 Euro, leg se vür	wagen=Kastenwagen 2; betrag=300
+fz_repvor	mundart	Schick ma die Reparatur vom Kleinwagen 7 zum Abnicken hoch, 250 Öcken	wagen=Kleinwagen 7; betrag=250
+fz_repvor	mundart	Legg de Reperatur vun dn Bus 5 to'n Afteken vör, 900 Euro	wagen=Bus 5; betrag=900
+fz_repvor	diktat	leg die rep aratur von kombi drei für vier hundert euro zur frei gabe vor	wagen=Kombi 3; betrag=400
+fz_repvor	diktat	reparatur kasten wagen eins zur freigabe vorlegen	wagen=Kastenwagen 1
+fz_repvor	diktat	ähm klein wagen acht reparatur siebenhundert euro freigabe anfragen	wagen=Kleinwagen 8; betrag=700
+fz_repvor	diktat	bus sechs reparatur vor legen auspuff dreihundert fünfzig	wagen=Bus 6; betrag=350; text=Auspuff
+fz_repvor	ohnewort	Die Werkstatt will 1100 Euro für die Bremsen am Bus 5, das muss erst jemand oben absegnen	wagen=Bus 5; betrag=1100; text=Bremsen
+fz_repvor	ohnewort	Kostenvoranschlag für Kombi 4 ist da, 520 Euro, ohne Okay fangen die nicht an, hol das ein	wagen=Kombi 4; betrag=520
+fz_repvor	ohnewort	Für die Windschutzscheibe vom Kastenwagen 2 brauchen wir das Ja der Chefin, 480 Euro	wagen=Kastenwagen 2; betrag=480; text=Windschutzscheibe
+fz_repvor	ohnewort	Am Kleinwagen 7 soll für 200 Euro was gemacht werden, ich darf das nicht allein entscheiden, stell es zur Genehmigung	wagen=Kleinwagen 7; betrag=200
+fz_repvor	wenigdeutsch	Kombi 3 Werkstatt 600 Euro, Chef fragen ob OK	wagen=Kombi 3; betrag=600
+fz_repvor	wenigdeutsch	Reparatur Kastenwagen 1 bitte zu Chefin für erlauben	wagen=Kastenwagen 1
+fz_repvor	rede	Die Werkstatt hat eben durchgerufen, die Lichtmaschine vom Kleinwagen 8 kostet 450 Euro, leg das bitte zur Freigabe vor	wagen=Kleinwagen 8; betrag=450; text=Lichtmaschine
+fz_repvor	rede	Du, bevor wir da irgendwas beauftragen, soll die Chefin drüberschauen, also die Reparatur am Bus 6 für 2000 Euro zur Freigabe einreichen	wagen=Bus 6; betrag=2000
+fz_repvor	kurz	Reparatur Bus 5 vorlegen	wagen=Bus 5
+fz_repvor	zwei	Leg die Reparatur vom Kombi 4 über 330 Euro zur Freigabe vor und setz den Werkstatt-Termin auf den 14.01.	wagen=Kombi 4; betrag=330
+fz_repvor	fehlt	Die Reparatur für 700 Euro soll zur Freigabe	fragt=wagen
+fz_repfrei	mundart	D Reparatur vom Kombi 4 isch genehmigt, gib se frei	wagen=Kombi 4
+fz_repfrei	mundart	Die Reparatur vom Bus 6 passt, des derfn de macha, gib frei	wagen=Bus 6
+fz_repfrei	mundart	Dä Reparatur vum Kastewage 2 jiv ich ming Okay, maach frei	wagen=Kastenwagen 2
+fz_repfrei	mundart	Die sollen den Kleinwagen 7 reparieren, is abjenickt, stell dat uff frei	wagen=Kleinwagen 7
+fz_repfrei	mundart	De Reperatur vun Bus 5 geiht klor, gev de free	wagen=Bus 5
+fz_repfrei	diktat	gib die rep aratur von kombi drei frei	wagen=Kombi 3
+fz_repfrei	diktat	reparatur kasten wagen eins frei geben	wagen=Kastenwagen 1
+fz_repfrei	diktat	ähm klein wagen acht die reparatur genehmigt freigeben	wagen=Kleinwagen 8
+fz_repfrei	diktat	bus sechs reparatur ist okay frei gabe erteilen	wagen=Bus 6
+fz_repfrei	ohnewort	Die Werkstatt wartet beim Bus 5 nur noch auf unser Ja, und das haben sie hiermit	wagen=Bus 5
+fz_repfrei	ohnewort	Ich hab mir die Kosten für Kombi 4 angeschaut, das zahlen wir, die können loslegen	wagen=Kombi 4
+fz_repfrei	ohnewort	Kastenwagen 2 darf gemacht werden, der Preis ist in Ordnung	wagen=Kastenwagen 2
+fz_repfrei	ohnewort	Von mir aus kann die Werkstatt am Kleinwagen 7 anfangen zu schrauben	wagen=Kleinwagen 7
+fz_repfrei	wenigdeutsch	Kombi 3 reparieren ja, ich sage OK	wagen=Kombi 3
+fz_repfrei	wenigdeutsch	Werkstatt Kastenwagen 1 darf machen, frei	wagen=Kastenwagen 1
+fz_repfrei	rede	Ich hab gerade mit der Chefin telefoniert, sie ist einverstanden, also gib bitte die vorgelegte Reparatur vom Kleinwagen 8 frei	wagen=Kleinwagen 8
+fz_repfrei	rede	Wily, wir brauchen den Bus 6 dringend nach Neujahr wieder, deshalb die Reparatur jetzt bitte sofort freigeben	wagen=Bus 6
+fz_repfrei	kurz	Reparatur Bus 5 genehmigt	wagen=Bus 5
+fz_repfrei	zwei	Gib die Reparatur vom Kombi 4 frei und gib Joris solange den Kleinwagen 8	wagen=Kombi 4
+fz_repfrei	fehlt	Die Reparatur kannst du freigeben	fragt=wagen
+fz_werkstatt	mundart	Dr Bus 6 muss en d Werkstatt, gib en na	wagen=Bus 6
+fz_werkstatt	mundart	Da Kombi 3 ghört in d Werkstod, schaff an hi	wagen=Kombi 3
+fz_werkstatt	mundart	Dä Kastewage 2 kütt jetz en de Werkstatt	wagen=Kastenwagen 2
+fz_werkstatt	mundart	Pack den Kleinwagen 7 ma inne Werkstatt	wagen=Kleinwagen 7
+fz_werkstatt	mundart	Dor Gombi 4 muss nübor in de Werkstadd	wagen=Kombi 4
+fz_werkstatt	diktat	bring den bus fünf in die werk statt	wagen=Bus 5
+fz_werkstatt	diktat	kasten wagen eins in die werkstatt geben	wagen=Kastenwagen 1
+fz_werkstatt	diktat	ähm klein wagen acht der geht jetzt in die werk stadt	wagen=Kleinwagen 8
+fz_werkstatt	diktat	kombi drei ab in die werkstatt punkt	wagen=Kombi 3
+fz_werkstatt	ohnewort	Beim Kombi 4 qualmts unter der Haube, der muss zum Schrauber, stell ihn auf Werkstatt	wagen=Kombi 4
+fz_werkstatt	ohnewort	Ich hab den Bus 6 gerade beim Mechaniker auf den Hof gestellt, der bleibt da	wagen=Bus 6
+fz_werkstatt	ohnewort	Kastenwagen 2 ist jetzt beim Autohaus zum Richten	wagen=Kastenwagen 2
+fz_werkstatt	ohnewort	Der Kleinwagen 7 steht ab heute auf der Hebebühne, kann keiner nehmen weil er repariert wird	wagen=Kleinwagen 7; wann=24.12.2026
+fz_werkstatt	wenigdeutsch	Bus 5 kaputt, jetzt Werkstatt fahren, schreib	wagen=Bus 5
+fz_werkstatt	wenigdeutsch	Kombi 3 zum Mechaniker bringen	wagen=Kombi 3
+fz_werkstatt	rede	Du, der Kastenwagen 1 macht so komische Geräusche beim Schalten, ich bring ihn jetzt weg, setz ihn auf in der Werkstatt	wagen=Kastenwagen 1
+fz_werkstatt	rede	Hallo Wily, der Linus liefert gleich den Kleinwagen 8 beim Reifenhändler zur Reparatur ab, trag ein, dass der in der Werkstatt ist	wagen=Kleinwagen 8
+fz_werkstatt	kurz	Kombi 4 Werkstatt	wagen=Kombi 4
+fz_werkstatt	zwei	Gib den Bus 6 in die Werkstatt und such Arvid solange ein freies Auto	wagen=Bus 6
+fz_werkstatt	fehlt	Einer von den Wagen muss in die Werkstatt, gib den rein	fragt=wagen
+fz_tuev	mundart	Dr Kombi 3 hot TÜV bis 14.01.2029, trag des ei	wagen=Kombi 3; wann=14.01.2029
+fz_tuev	mundart	Da Bus 5 hod an neia TÜV, güitig bis Dezemba 2027	wagen=Bus 5; wann=12.2027
+fz_tuev	mundart	Dä Kleinwage 7 hät TÜV kräje, bes März 2029	wagen=Kleinwagen 7; wann=03.2029
+fz_tuev	mundart	Der Kombi 4 is durchn TÜV jekommen, gilt bis 30.06.2028, schreib dat rin	wagen=Kombi 4; wann=30.06.2028
+fz_tuev	mundart	Dor Bus 6 hat dn TÜV bis zum 1. Febrewar 2029	wagen=Bus 6; wann=01.02.2029
+fz_tuev	diktat	neuer tüf kasten wagen zwei gilt bis achtzehnten zwölften zweitausend acht und zwanzig	wagen=Kastenwagen 2; wann=18.12.2028
+fz_tuev	diktat	tüv von klein wagen acht neu bis mai zwei tausend neun und zwanzig	wagen=Kleinwagen 8; wann=05.2029
+fz_tuev	diktat	ähm der tüv kombi drei also gültig bis juni achtundzwanzig	wagen=Kombi 3; wann=06.2028
+fz_tuev	diktat	trag tüv ein kasten wagen eins bis zehnten januar zwanzig neun und zwanzig	wagen=Kastenwagen 1; wann=10.01.2029
+fz_tuev	ohnewort	Bus 5 hat heute die neue Plakette bekommen, hält bis Dezember 2028	wagen=Bus 5; wann=12.2028
+fz_tuev	ohnewort	Die Hauptuntersuchung vom Kombi 4 ist bestanden, nächste erst wieder am 24.12.2028	wagen=Kombi 4; wann=24.12.2028
+fz_tuev	ohnewort	Kleinwagen 7 war bei der Prüfstelle, ohne Mängel, Ruhe bis April 2029	wagen=Kleinwagen 7; wann=04.2029
+fz_tuev	ohnewort	Auf dem Kennzeichen vom Bus 6 klebt jetzt 2028 im Oktober	wagen=Bus 6; wann=10.2028
+fz_tuev	wenigdeutsch	Kombi 3 TÜV neu, bis 2029 Januar	wagen=Kombi 3; wann=01.2029
+fz_tuev	wenigdeutsch	Kastenwagen 2 TÜV gemacht gut bis 15.03.2028	wagen=Kastenwagen 2; wann=15.03.2028
+fz_tuev	rede	Ich komm gerade von der Prüfstelle zurück, alles gut gegangen, beim Kastenwagen 1 gilt der TÜV jetzt bis zum 23.12.2027	wagen=Kastenwagen 1; wann=23.12.2027
+fz_tuev	rede	Wily, hier liegt der Prüfbericht vom Kleinwagen 8 auf dem Schreibtisch, trag bitte den neuen TÜV bis August 2028 ein	wagen=Kleinwagen 8; wann=08.2028
+fz_tuev	kurz	TÜV Bus 6: 11.2028	wagen=Bus 6; wann=11.2028
+fz_tuev	zwei	Trag beim Kombi 4 den TÜV bis Juli 2028 ein und setz ihn wieder auf verfügbar	wagen=Kombi 4; wann=07.2028
+fz_tuev	fehlt	Der Bus 5 hat neuen TÜV, trag das mal ein	fragt=wann
+fz_unterschrift	mundart	Dr Sverre soll für d Übernahme no unterschreibe, fordr des a	wer=Sverre Morgental
+fz_unterschrift	mundart	Hoi da vom Arvid de Unterschrift für die Übernahm	wer=Arvid Brachfeld
+fz_unterschrift	mundart	Dat Alba muss noch för de Övernahm ungerschrieve, frach dat ens aan	wer=Alba Testmann
+fz_unterschrift	mundart	Der Dario hat die Übernahme vom Auto noch nich unterkritzelt, lass den ma	wer=Dario Beispiel
+fz_unterschrift	mundart	Dor Piet soll ma seine Underschrift für die Ibornahme nachliefern	wer=Piet Entwurf
+fz_unterschrift	diktat	unter schrift von linus für die über nahme anfordern	wer=Linus Tannreich
+fz_unterschrift	diktat	fordere die unterschrift für die übernahme von kasten wagen zwei an	wagen=Kastenwagen 2
+fz_unterschrift	diktat	ähm kleo muss noch unter schreiben übernahme fahrzeug	wer=Cleo Musterfeld
+fz_unterschrift	diktat	übernahme unterschrift kombi drei anfordern	wagen=Kombi 3
+fz_unterschrift	ohnewort	Enno hat den Wagen schon, aber dass er ihn übernommen hat, hab ich nirgends schriftlich	wer=Enno Sandmark
+fz_unterschrift	ohnewort	Beim Bus 6 fehlt noch das Gekrakel vom neuen Fahrer auf der Übergabe	wagen=Bus 6
+fz_unterschrift	ohnewort	Joris soll bestätigen mit Unterschrift, dass er das Auto von uns bekommen hat	wer=Joris Fernbach
+fz_unterschrift	ohnewort	Elif fährt rum ohne die Übergabe abgezeichnet zu haben, das geht so nicht	wer=Elif Übungsberg
+fz_unterschrift	wenigdeutsch	Bruno Auto nehmen, Unterschrift fehlt, du holen	wer=Bruno Probst-Probe
+fz_unterschrift	wenigdeutsch	Sverre muss Name schreiben für Auto Übernahme, schicken ihm	wer=Sverre Morgental
+fz_unterschrift	rede	Du, die Versicherung will im Schadensfall sehen, wer den Wagen hat, also hol bitte von Arvid die Unterschrift zur Übernahme ein	wer=Arvid Brachfeld
+fz_unterschrift	rede	Ich hab dem Piet gestern den Schlüssel in die Hand gedrückt und das Unterschreiben vergessen, fordere das bitte digital bei ihm an	wer=Piet Entwurf
+fz_unterschrift	kurz	Übernahme-Unterschrift Alba holen	wer=Alba Testmann
+fz_unterschrift	zwei	Fordere bei Dario die Unterschrift für die Übernahme an und auch gleich seinen Führerschein	wer=Dario Beispiel
+fz_unterschrift	fehlt	Da fehlt noch eine Unterschrift für eine Übernahme, fordere die an	fragt=wer
+fz_schein	mundart	Dr Linus soll sein Führerschei herzeige, fordr en a	wer=Linus Tannreich
+fz_schein	mundart	Vom Piet brauch ma no an Führerschein, frog den o	wer=Piet Entwurf
+fz_schein	mundart	Dat Cleo soll ens singe Lappe erschicke	wer=Cleo Musterfeld
+fz_schein	mundart	Sach dem Bruno er soll ma seine Fleppe fotografiern und herschicken	wer=Bruno Probst-Probe
+fz_schein	mundart	Dor Arvid soll ma dn Fiehrorschein rübersendn	wer=Arvid Brachfeld
+fz_schein	diktat	führer schein von alba anfordern	wer=Alba Testmann
+fz_schein	diktat	fordere den führerschein von ab dario an	wer=Dario Beispiel
+fz_schein	diktat	ähm sverre soll führ er schein hoch laden	wer=Sverre Morgental
+fz_schein	diktat	enno führerschein an fordern punkt	wer=Enno Sandmark
+fz_schein	ohnewort	Elif hat uns noch nie eine Fahrerlaubnis vorgelegt, die brauch ich von Elif	wer=Elif Übungsberg
+fz_schein	ohnewort	Bevor Joris den Bus bewegt, will ich seine Fahrerlaubnis sehen, er soll sie schicken	wer=Joris Fernbach
+fz_schein	ohnewort	In Cleos Akte ist kein Foto vom Lappen, das muss Cleo nachholen	wer=Cleo Musterfeld
+fz_schein	ohnewort	Ich weiß gar nicht ob Piet fahren darf, lass ihn den Nachweis einreichen	wer=Piet Entwurf
+fz_schein	wenigdeutsch	Linus Fahrerkarte Auto zeigen, du ihm sagen schicken Führerschein	wer=Linus Tannreich
+fz_schein	wenigdeutsch	Arvid Führerschein nicht da, bitte fragen er	wer=Arvid Brachfeld
+fz_schein	rede	Hallo Wily, der Bruno ist neu und soll ab Januar einen Wagen bekommen, fordere vorher bitte seinen Führerschein bei ihm an	wer=Bruno Probst-Probe
+fz_schein	rede	Die halbjährliche Kontrolle steht an und von Dario hab ich nichts Aktuelles, schreib ihm, dass er den Führerschein vorlegen soll	wer=Dario Beispiel
+fz_schein	kurz	Führerschein Alba anfordern	wer=Alba Testmann
+fz_schein	zwei	Fordere Sverres Führerschein an und leg für ihn einen Werkstatt-Termin beim Kombi 3 am 12.01. an	wer=Sverre Morgental
+fz_schein	fehlt	Forder mal den Führerschein an	fragt=wer
+fz_tausch	mundart	Dr Joris braucht e anders Auto, dausch ems	wer=Joris Fernbach
+fz_tausch	mundart	Tausch an Bus 5 gega an Bus 6	wagen=Bus 5
+fz_tausch	mundart	Jiv däm Piet e ander Auto, met dämm kütt hä nit klar	wer=Piet Entwurf
+fz_tausch	mundart	Die Alba will ne andre Karre, wechsel dat ma	wer=Alba Testmann
+fz_tausch	mundart	Dausch ma den Gombi 4 gegen dn Gleenwaachen 7	wagen=Kombi 4
+fz_tausch	diktat	tausch kombi drei gegen kasten wagen zwei	wagen=Kombi 3
+fz_tausch	diktat	gib dem ar wid ein anderes fahr zeug	wer=Arvid Brachfeld
+fz_tausch	diktat	ähm linus anderes auto tauschen	wer=Linus Tannreich
+fz_tausch	diktat	klein wagen acht tauschen gegen kombi vier	wagen=Kleinwagen 8
+fz_tausch	ohnewort	Sverre passt mit seinen zwei Metern nicht in den Kleinen, der muss was anderes kriegen	wer=Sverre Morgental
+fz_tausch	ohnewort	Elif hat in ihrem Wagen dauernd beschlagene Scheiben und will nicht mehr damit	wer=Elif Übungsberg
+fz_tausch	ohnewort	Der Bus 6 soll raus und dafür der Kombi 3 rein	wagen=Bus 6
+fz_tausch	ohnewort	Cleo braucht was mit Ladefläche statt der jetzigen Kiste	wer=Cleo Musterfeld
+fz_tausch	wenigdeutsch	Dario altes Auto nix gut, andere Auto bitte	wer=Dario Beispiel
+fz_tausch	wenigdeutsch	Kombi 4 weg, Kastenwagen 1 nehmen, wechseln	wagen=Kombi 4
+fz_tausch	rede	Du, der Bruno sagt, sein Auto frisst Öl ohne Ende, sei so nett und tausch es ihm gegen ein anderes aus	wer=Bruno Probst-Probe
+fz_tausch	rede	Weil am Montag das ganze Gestänge mit muss, tauschen wir den Kleinwagen 7 besser gegen den Kastenwagen 2, stell das bitte um	wagen=Kleinwagen 7
+fz_tausch	kurz	Anderes Auto für Enno	wer=Enno Sandmark
+fz_tausch	zwei	Tausch Joris sein Fahrzeug aus und trag beim alten einen Schaden an der Tür ein	wer=Joris Fernbach
+fz_tausch	fehlt	Tausch mal das Fahrzeug	fragt=wer
+fz_statt	mundart	Dr Arvid kriegt statt em Bus 5 de Kombi 3	wer=Arvid Brachfeld; wagen=Kombi 3
+fz_statt	mundart	Gib am Sverre an Bus 6 anstatt am Kleinwagn 7	wer=Sverre Morgental; wagen=Bus 6
+fz_statt	mundart	Dat Alba kritt för dä Kombi 4 jetz dä Kastewage 2	wer=Alba Testmann; wagen=Kastenwagen 2
+fz_statt	mundart	Der Piet soll nich mehr den Kleinwagen 8 haben sondern den Kombi 4	wer=Piet Entwurf; wagen=Kombi 4
+fz_statt	mundart	Schtatt dn Gombi 3 grischt dor Linus dn Bus 5	wer=Linus Tannreich; wagen=Bus 5
+fz_statt	diktat	gib dario statt dem klein wagen sieben den kombi drei	wer=Dario Beispiel; wagen=Kombi 3
+fz_statt	diktat	elif anstelle von bus sechs den kasten wagen eins	wer=Elif Übungsberg; wagen=Kastenwagen 1
+fz_statt	diktat	ähm kleo statt kombi vier klein wagen acht	wer=Cleo Musterfeld; wagen=Kleinwagen 8
+fz_statt	diktat	bruno kriegt den bus fünf stadt den kombi drei	wer=Bruno Probst-Probe; wagen=Bus 5
+fz_statt	ohnewort	Enno kommt mit dem Bus 6 nicht in die Tiefgarage, der Kleinwagen 7 wäre für ihn richtig	wer=Enno Sandmark; wagen=Kleinwagen 7
+fz_statt	ohnewort	Joris soll den Kombi 3 abgeben und dafür den Bus 6 nehmen	wer=Joris Fernbach; wagen=Bus 6
+fz_statt	ohnewort	Für Arvid ist der Kastenwagen 2 zu groß, lieber den Kombi 4 für ihn	wer=Arvid Brachfeld; wagen=Kombi 4
+fz_statt	ohnewort	Sverre hat eigentlich den Kombi 4, soll aber den Kastenwagen 1 bekommen	wer=Sverre Morgental; wagen=Kastenwagen 1
+fz_statt	wenigdeutsch	Alba nicht Kleinwagen 7, Alba jetzt Bus 5	wer=Alba Testmann; wagen=Bus 5
+fz_statt	wenigdeutsch	Piet altes Kombi 3 weg, neu Kombi 4 bekommen	wer=Piet Entwurf; wagen=Kombi 4
+fz_statt	rede	Hör zu, der Linus muss ab morgen Gitter transportieren, gib ihm deshalb den Kastenwagen 2 anstelle vom Kleinwagen 8	wer=Linus Tannreich; wagen=Kastenwagen 2; wann=25.12.2026
+fz_statt	rede	Ich habs mir anders überlegt, Dario bekommt nicht den Bus 6, sondern den Kombi 3, ändere das bitte entsprechend	wer=Dario Beispiel; wagen=Kombi 3
+fz_statt	kurz	Elif: Kombi 4 statt Bus	wer=Elif Übungsberg; wagen=Kombi 4
+fz_statt	zwei	Gib Cleo den Kombi 3 statt dem Bus 5 und sperr den Bus wegen der Bremse	wer=Cleo Musterfeld; wagen=Kombi 3
+fz_statt	fehlt	Gib Bruno statt dem Kombi 4 einen anderen bestimmten Wagen, den ich meine	fragt=wagen
+rr_vorschlag	mundart	Den Vorschlag bei de Warnleuchte nemm mr so, übernehm den	text=Warnleuchte
+rr_vorschlag	mundart	Bei de Helm passt der Vorschlag, nimm an	text=Helm
+rr_vorschlag	mundart	Dä Vürschlaach för de Warnweste jeht in Ordnung, övvernemm dä	text=Warnweste
+rr_vorschlag	mundart	Mach dat so wie vorjeschlagen bei die Handlampen	text=Handlampe
+rr_vorschlag	mundart	Bei de Absperrgittor nähm mor dn Vorschlach	text=Absperrgitter
+rr_vorschlag	diktat	über nimm den vor schlag für das rotten warn gerät	text=Rottenwarngerät
+rr_vorschlag	diktat	vorschlag absperr bake übernehmen	text=Absperrbake
+rr_vorschlag	diktat	ähm den vorschlag beim material die warn leuchte annehmen	text=Warnleuchte
+rr_vorschlag	diktat	hand lampe vorschlag passt über nehmen	text=Handlampe
+rr_vorschlag	ohnewort	Was das System bei den Absperrbaken empfiehlt, so machen wir das	text=Absperrbake
+rr_vorschlag	ohnewort	Die vorgeschlagene Menge bei den Westen ist vernünftig, setz das um	text=Warnweste
+rr_vorschlag	ohnewort	Bin mit dem einverstanden, was beim Helm vorgeschlagen wird	text=Helm
+rr_vorschlag	ohnewort	Die Empfehlung zu den Gittern kannst du einfach befolgen	text=Absperrgitter
+rr_vorschlag	wenigdeutsch	Vorschlag Rottenwarngerät gut, ja machen	text=Rottenwarngerät
+rr_vorschlag	wenigdeutsch	Lampe Vorschlag ich will nehmen	text=Handlampe
+rr_vorschlag	rede	Ich hab mir gerade die Materialvorschläge angeschaut, den bei den Warnleuchten finde ich sinnvoll, übernimm den bitte so	text=Warnleuchte
+rr_vorschlag	rede	Du, rechnen muss ich da nicht selber, nimm bei den Absperrbaken einfach den Vorschlag, der angezeigt wird	text=Absperrbake
+rr_vorschlag	kurz	Vorschlag Helm übernehmen	text=Helm
+rr_vorschlag	zwei	Übernimm den Vorschlag für die Warnwesten und setz den Preis vom Helm auf 18 Euro	text=Warnweste
+rr_vorschlag	fehlt	Den Vorschlag beim Material kannst du übernehmen	fragt=text
+rr_beleg_weg	mundart	Vom Joris isch dr Tankzettel doppelt, schmeiß oin weg	wer=Joris Fernbach
+rr_beleg_weg	mundart	Lösch an Arvid sein doppeltn Tankbeleg	wer=Arvid Brachfeld
+rr_beleg_weg	mundart	Dä zweite Tankzeddel vum Piet kann en de Tonn, es derselbe	wer=Piet Entwurf
+rr_beleg_weg	mundart	Kloppste den doppelten Tankbeleg vonne Alba wech	wer=Alba Testmann
+rr_beleg_weg	mundart	Dn doppeldn Dankzeddl vom Dario gannst löschn	wer=Dario Beispiel
+rr_beleg_weg	diktat	ver wirf den doppelten beleg von linus	wer=Linus Tannreich
+rr_beleg_weg	diktat	lösch den tank beleg vom einund zwanzigsten zwölften von sverre ist doppelt	wer=Sverre Morgental; wann=21.12.2026
+rr_beleg_weg	diktat	ähm kleo tankbeleg doppelt weg damit	wer=Cleo Musterfeld
+rr_beleg_weg	diktat	tankbeleg bruno probst probe zwei mal drin einen löschen	wer=Bruno Probst-Probe
+rr_beleg_weg	ohnewort	Elif hat dieselbe Quittung zweimal fotografiert, eine davon muss raus	wer=Elif Übungsberg
+rr_beleg_weg	ohnewort	Ennos Tankung vom Montag steht zweimal da, getankt wurde nur einmal	wer=Enno Sandmark; wann=21.12.2026
+rr_beleg_weg	ohnewort	Gleiche Uhrzeit, gleiche Liter, zweimal Joris, das Duplikat soll verschwinden	wer=Joris Fernbach
+rr_beleg_weg	ohnewort	Beim Arvid hat die App den Zettel zweimal hochgeladen, den Überzähligen brauchen wir nicht	wer=Arvid Brachfeld
+rr_beleg_weg	wenigdeutsch	Piet Tankzettel zwei gleich, eine wegmachen	wer=Piet Entwurf
+rr_beleg_weg	wenigdeutsch	Alba Beleg Benzin doppelt, bitte löschen	wer=Alba Testmann
+rr_beleg_weg	rede	Mir ist beim Prüfen aufgefallen, dass Dario den Beleg vom 22. zweimal eingereicht hat, wirf die Kopie bitte raus	wer=Dario Beispiel; wann=22.12.2026
+rr_beleg_weg	rede	Der Linus hat mir gesagt, er habe aus Versehen zweimal auf Senden gedrückt, also lösch bitte seinen doppelten Tankbeleg	wer=Linus Tannreich
+rr_beleg_weg	kurz	Doppelbeleg Sverre löschen	wer=Sverre Morgental
+rr_beleg_weg	zwei	Verwirf Cleos doppelten Tankbeleg und gib den anderen frei	wer=Cleo Musterfeld
+rr_beleg_weg	fehlt	Ein Tankbeleg ist doppelt drin, lösch den	fragt=wer
+rr_archiv	mundart	Pack d Woch KW 50 ins Archiv	wann=KW 50
+rr_archiv	mundart	De letzte Woch kannst archiviern	wann=KW 51
+rr_archiv	mundart	Dun de Woch 49 en et Archiv	wann=KW 49
+rr_archiv	mundart	Mach ma die 51 zu und ab ins Archiv damit	wann=KW 51
+rr_archiv	mundart	Dä gannst de KW 48 weschräum ins Archiv	wann=KW 48
+rr_archiv	diktat	archi vier die woche kalender woche ein und fünfzig	wann=KW 51
+rr_archiv	diktat	ka we fünfzig ins archiv	wann=KW 50
+rr_archiv	diktat	ähm die vorige woche bitte archivieren	wann=KW 51
+rr_archiv	diktat	woche neun und vierzig ar chiv punkt	wann=KW 49
+rr_archiv	ohnewort	Die KW 51 ist beim Sprit durchgeprüft und abgerechnet, die will ich nicht mehr in der Liste sehen	wann=KW 51
+rr_archiv	ohnewort	Mit der 50. Woche sind wir beim Tanken fertig, weg in die Ablage	wann=KW 50
+rr_archiv	ohnewort	Letzte Woche ist erledigt, räum die aus der Übersicht in den Ordner für Altes	wann=KW 51
+rr_archiv	ohnewort	Alles aus KW 47 ist bezahlt und geklärt, das Kapitel kann zu und weggelegt werden	wann=KW 47
+rr_archiv	wenigdeutsch	Woche 51 fertig, Archiv machen	wann=KW 51
+rr_archiv	wenigdeutsch	Alte Woche KW 50 weg ins Archiv bitte	wann=KW 50
+rr_archiv	rede	So, die Abrechnung für die vergangene Woche ist beim Steuerbüro durch, du kannst die KW 51 jetzt ins Archiv verschieben	wann=KW 51
+rr_archiv	rede	Damit die Liste nach Weihnachten übersichtlich bleibt, archivier mir bitte noch heute die komplette Kalenderwoche 49	wann=KW 49
+rr_archiv	kurz	KW 51 archivieren	wann=KW 51
+rr_archiv	zwei	Archivier die KW 50 und exportier danach die Tankungen vom Dezember	wann=KW 50
+rr_archiv	fehlt	Archivier mir eine Woche, die ist fertig	fragt=wann
+ke_export	mundart	Zieh mr die Tankunge vom Oktober als Datei raus	wann=10.2026
+ke_export	mundart	I brauch de Tankungen vom November als Excel	wann=11.2026
+ke_export	mundart	Maach mer en Datei met alle Tankunge vum Dezember	wann=12.2026
+ke_export	mundart	Hau mir die Tankungen von September ma inne Tabelle	wann=09.2026
+ke_export	mundart	Gib mor de Dankungen vom ganzn Jahr als Dadei	wann=2026
+ke_export	diktat	exportiere die tank ungen von dezember als datei	wann=12.2026
+ke_export	diktat	tankungen november ex port	wann=11.2026
+ke_export	diktat	ähm mach ne excel liste mit den tankungen vom oktober	wann=10.2026
+ke_export	diktat	alle tankungen dieses jahr als ce es vau datei	wann=2026
+ke_export	ohnewort	Das Steuerbüro will schwarz auf weiß, was wir im November getankt haben, am besten zum Weiterschicken	wann=11.2026
+ke_export	ohnewort	Für Kunde Drei brauch ich den ganzen Sprit vom Oktober in einer Tabelle die ich anhängen kann	wann=10.2026
+ke_export	ohnewort	Ich will die Dezember-Tankerei am Rechner selber durchrechnen, gib mir was zum Öffnen in Excel	wann=12.2026
+ke_export	ohnewort	Alles was diesen Monat in die Tanks ging, hätte ich gern zum Runterladen	wann=12.2026
+ke_export	wenigdeutsch	Tanken alle November in Computer Datei bitte	wann=11.2026
+ke_export	wenigdeutsch	Excel Benzin Dezember, du machen	wann=12.2026
+ke_export	rede	Du, die Chefin fragt nach Zahlen zum Sprit, stell mir bitte alle Tankungen aus dem September als Datei zusammen	wann=09.2026
+ke_export	rede	Zum Jahresabschluss wäre es super, wenn ich sämtliche Tankungen von Oktober bis Dezember als eine Datei bekommen könnte	wann=01.10.2026-31.12.2026
+ke_export	kurz	Tankdaten Dezember exportieren	wann=12.2026
+ke_export	zwei	Exportier die Tankungen vom November und schick die Belege vom Dezember an Lexoffice	wann=11.2026
+ke_export	fehlt	Mach mir eine Datei mit den Tankungen	fragt=wann
+ke_km	mundart	Dr Bus 5 hot jetzt 88300 auf em Tacho	wagen=Bus 5; menge=88300
+ke_km	mundart	Da Kombi 4 steht bei 45210 Kilometa	wagen=Kombi 4; menge=45210
+ke_km	mundart	Dä Kastewage 2 hät 132000 op der Uhr	wagen=Kastenwagen 2; menge=132000
+ke_km	mundart	Kleinwagen 7 hat jetz 23980 runter, schreib dat auf	wagen=Kleinwagen 7; menge=23980
+ke_km	mundart	Dor Bus 6 hat dorzeit 97450 Gilomedor	wagen=Bus 6; menge=97450
+ke_km	diktat	kombi drei kilo meter stand ein und sechzig tausend fünf hundert	wagen=Kombi 3; menge=61500
+ke_km	diktat	klein wagen acht km stand 12040	wagen=Kleinwagen 8; menge=12040
+ke_km	diktat	ähm kasten wagen eins steht bei hundert neunundvierzig tausend	wagen=Kastenwagen 1; menge=149000
+ke_km	diktat	trag bus fünf neun und achtzig tausend kilometer ein	wagen=Bus 5; menge=89000
+ke_km	ohnewort	Hab grad beim Kombi 4 aufs Tacho geschaut, 46002	wagen=Kombi 4; menge=46002
+ke_km	ohnewort	Der Kleinwagen 7 hat die 25000 voll	wagen=Kleinwagen 7; menge=25000
+ke_km	ohnewort	Am Armaturenbrett vom Bus 6 leuchtet 98100 heute	wagen=Bus 6; menge=98100; wann=24.12.2026
+ke_km	ohnewort	Gestern Abend beim Abstellen zeigte der Kastenwagen 2 genau 133417	wagen=Kastenwagen 2; menge=133417; wann=23.12.2026
+ke_km	wenigdeutsch	Kombi 3 Kilometer 62000 jetzt	wagen=Kombi 3; menge=62000
+ke_km	wenigdeutsch	Auto Kleinwagen 8, Zahl Tacho 13500	wagen=Kleinwagen 8; menge=13500
+ke_km	rede	Ich sitze noch im Kastenwagen 1 auf dem Hof, der Tacho sagt 150230, halt das bitte als aktuellen Stand fest	wagen=Kastenwagen 1; menge=150230
+ke_km	rede	Wily, fürs Fahrtenbuch solltest du wissen, dass der Bus 5 nach der Tour heute bei 90115 Kilometern angekommen ist	wagen=Bus 5; menge=90115; wann=24.12.2026
+ke_km	kurz	Kombi 4: 46500 km	wagen=Kombi 4; menge=46500
+ke_km	zwei	Trag beim Bus 6 den Kilometerstand 98700 ein und vermerk einen Ölwechsel von heute	wagen=Bus 6; menge=98700
+ke_km	fehlt	Ich will den Kilometerstand vom Kleinwagen 7 eintragen	fragt=menge
+ke_falsch	mundart	Beim Piet seim Tankzettel stimmt dr Betrag et, des send 62 Euro	wer=Piet Entwurf; betrag=62
+ke_falsch	mundart	Dem Joris sei Tankbeleg is foisch, des war a ondas Datum, da 21.	wer=Joris Fernbach; wann=21.12.2026
+ke_falsch	mundart	Bei däm Beleg vum Dario es dr falsche Wage, dat wor dr Bus 6	wer=Dario Beispiel; wagen=Bus 6
+ke_falsch	mundart	Der Tankbeleg vom Sverre is verkehrt, det warn 40 Liter nich 140	wer=Sverre Morgental; menge=40
+ke_falsch	mundart	Am Tankzeddl vom Linus is der Waachen falsch, das war dor Gleenwaachen 7	wer=Linus Tannreich; wagen=Kleinwagen 7
+ke_falsch	diktat	tank beleg alba falsch es war kombi drei statt kombi vier	wer=Alba Testmann; wagen=Kombi 3
+ke_falsch	diktat	beim beleg von ar wid stimmt der betrag nicht sind acht und fünfzig euro	wer=Arvid Brachfeld; betrag=58
+ke_falsch	diktat	ähm der tankbeleg von kleo datum falsch war am neunzehnten zwölften	wer=Cleo Musterfeld; wann=19.12.2026
+ke_falsch	diktat	korrigier tankbeleg bruno war der kasten wagen zwei	wer=Bruno Probst-Probe; wagen=Kastenwagen 2
+ke_falsch	ohnewort	Elif hat nicht den Kleinwagen 8 betankt sondern den Bus 5, so wie es drinsteht kann es nicht bleiben	wer=Elif Übungsberg; wagen=Bus 5
+ke_falsch	ohnewort	Bei Enno stehen 95 Euro, auf der Quittung sind aber 59	wer=Enno Sandmark; betrag=59
+ke_falsch	ohnewort	Die App hat bei Joris Super gelesen, es war Diesel, bitte richtigstellen am Zettel	wer=Joris Fernbach; text=Diesel
+ke_falsch	ohnewort	Piets Tankung wurde dem Kombi 4 angehängt, der stand aber den ganzen Tag in Modellingen, es war der Bus 6	wer=Piet Entwurf; wagen=Bus 6
+ke_falsch	wenigdeutsch	Linus Tankzettel falsch Auto, richtig Kombi 3	wer=Linus Tannreich; wagen=Kombi 3
+ke_falsch	wenigdeutsch	Alba Beleg Geld falsch, nur 30 Euro richtig	wer=Alba Testmann; betrag=30
+ke_falsch	rede	Du, der Sverre hat mich angerufen, auf seinem Tankbeleg ist was schiefgelaufen, die Summe war 71 Euro, änder das bitte	wer=Sverre Morgental; betrag=71
+ke_falsch	rede	Beim Abgleich ist mir aufgefallen, dass der Beleg von Dario nicht stimmt, er hat den Kastenwagen 1 getankt und keinen anderen	wer=Dario Beispiel; wagen=Kastenwagen 1
+ke_falsch	kurz	Arvids Beleg: falscher Wagen	wer=Arvid Brachfeld
+ke_falsch	zwei	Berichtige bei Cleos Tankbeleg den Betrag auf 44 Euro und gib ihn dann frei	wer=Cleo Musterfeld; betrag=44
+ke_falsch	fehlt	Der Tankbeleg von Bruno ist falsch, korrigier den	fragt=text
+ke_eigen	mundart	Dr Joris hot heit für 60 Euro tankt	wer=Joris Fernbach; betrag=60; wann=24.12.2026
+ke_eigen	mundart	Da Arvid hod gestan fia 45 Euro tankt, trog des ei	wer=Arvid Brachfeld; betrag=45; wann=23.12.2026
+ke_eigen	mundart	Dat Alba hät för 70 Euro jetank	wer=Alba Testmann; betrag=70
+ke_eigen	mundart	Der Piet hat vorhin für nen Fuffi jetankt	wer=Piet Entwurf; betrag=50; wann=24.12.2026
+ke_eigen	mundart	Dor Dario had heide fir 80 Euro gedangd	wer=Dario Beispiel; betrag=80; wann=24.12.2026
+ke_eigen	diktat	linus hat für fünf und dreißig euro ge tankt	wer=Linus Tannreich; betrag=35
+ke_eigen	diktat	sverre heute getankt neunzig euro	wer=Sverre Morgental; betrag=90; wann=24.12.2026
+ke_eigen	diktat	ähm kleo hat getankt für vierzig am montag	wer=Cleo Musterfeld; betrag=40; wann=21.12.2026
+ke_eigen	diktat	bruno tank ung fünf und fünfzig euro ein tragen	wer=Bruno Probst-Probe; betrag=55
+ke_eigen	ohnewort	Elif war eben an der Zapfsäule, 48 Euro sind durchgelaufen	wer=Elif Übungsberg; betrag=48; wann=24.12.2026
+ke_eigen	ohnewort	Beim Enno sind gestern 65 Euro in den Tank gewandert	wer=Enno Sandmark; betrag=65; wann=23.12.2026
+ke_eigen	ohnewort	Joris hat den Kombi 3 vollgemacht, 77 Euro aus eigener Tasche vorgestreckt an der Tanke	wer=Joris Fernbach; betrag=77; wagen=Kombi 3
+ke_eigen	ohnewort	Vom Arvid hab ich die Info, 30 Liter Diesel heute in den Bus 6	wer=Arvid Brachfeld; menge=30; wagen=Bus 6; wann=24.12.2026
+ke_eigen	wenigdeutsch	Alba Benzin kaufen 25 Euro heute	wer=Alba Testmann; betrag=25; wann=24.12.2026
+ke_eigen	wenigdeutsch	Piet tanken gestern, 52 Euro, du schreiben	wer=Piet Entwurf; betrag=52; wann=23.12.2026
+ke_eigen	rede	Hallo, der Dario hat keine App dabei, aber er sagt, er habe heute Morgen für 68 Euro getankt, nimm das bitte auf	wer=Dario Beispiel; betrag=68; wann=24.12.2026
+ke_eigen	rede	Damit es nicht verloren geht, der Linus hat auf dem Rückweg von Testdorf für 73 Euro Sprit geholt, erfass das	wer=Linus Tannreich; betrag=73
+ke_eigen	kurz	Sverre: 50 Euro getankt	wer=Sverre Morgental; betrag=50
+ke_eigen	zwei	Trag ein, dass Cleo für 62 Euro getankt hat, und ordne das Projekt Übung Eins zu	wer=Cleo Musterfeld; betrag=62
+ke_eigen	fehlt	Bruno hat heute getankt, trag das ein	fragt=betrag
+tankbeleg-setzen	mundart	Dem Joris sei Tankzettel ghört uff Modellinge	wer=Joris Fernbach; ort=Modellingen Hbf
+tankbeleg-setzen	mundart	Buach an Beleg vom Alba auf Übungstal	wer=Alba Testmann; ort=Übungstal Tunnel
+tankbeleg-setzen	mundart	Dä Beleg vum Arvid küt op Beispielhause	wer=Arvid Brachfeld; ort=Beispielhausen Bf
+tankbeleg-setzen	mundart	Pack Piets Tankzettel ma uff Probeheim	wer=Piet Entwurf; ort=Probeheim Strecke
+tankbeleg-setzen	mundart	Dn Zeddl vom Dario schiebst off Musterstadd	wer=Dario Beispiel; ort=Musterstadt Gbf
+tankbeleg-setzen	diktat	buch den beleg von linus auf test dorf	wer=Linus Tannreich; ort=Testdorf BÜ
+tankbeleg-setzen	diktat	kleo beleg auf modell ingen buchen	wer=Cleo Musterfeld; ort=Modellingen Hbf
+tankbeleg-setzen	diktat	ähm der beleg von bruno gehört zu übungs tal	wer=Bruno Probst-Probe; ort=Übungstal Tunnel
+tankbeleg-setzen	diktat	elif tank beleg baustelle probe heim	wer=Elif Übungsberg; ort=Probeheim Strecke
+tankbeleg-setzen	ohnewort	Enno hat für die Fahrerei nach Beispielhausen getankt, da soll der Zettel hin	wer=Enno Sandmark; ort=Beispielhausen Bf
+tankbeleg-setzen	ohnewort	Die Kosten von Sverres Quittung soll Musterstadt tragen	wer=Sverre Morgental; ort=Musterstadt Gbf
+tankbeleg-setzen	ohnewort	Was Joris getankt hat, war alles für die Schranke in Testdorf	wer=Joris Fernbach; ort=Testdorf BÜ
+tankbeleg-setzen	ohnewort	Albas Sprit zählt zur Baustelle Modellingen und nicht irgendwohin	wer=Alba Testmann; ort=Modellingen Hbf
+tankbeleg-setzen	wenigdeutsch	Arvid Tankzettel für Baustelle Übungstal machen	wer=Arvid Brachfeld; ort=Übungstal Tunnel
+tankbeleg-setzen	wenigdeutsch	Piet Beleg gehört Testdorf, du tun	wer=Piet Entwurf; ort=Testdorf BÜ
+tankbeleg-setzen	rede	Ich geh gerade die Baustellenkosten durch und da fehlt was, setz bitte den Tankbeleg von Dario auf Probeheim	wer=Dario Beispiel; ort=Probeheim Strecke
+tankbeleg-setzen	rede	Wily, der Linus war die letzten Tage nur am Bahnhof in Musterstadt, häng seinen Beleg deshalb an diese Baustelle	wer=Linus Tannreich; ort=Musterstadt Gbf
+tankbeleg-setzen	kurz	Cleos Beleg auf Beispielhausen	wer=Cleo Musterfeld; ort=Beispielhausen Bf
+tankbeleg-setzen	zwei	Buch Brunos Beleg auf Testdorf und verlänger die Miete vom Bauzaun bis 31.01.	wer=Bruno Probst-Probe; ort=Testdorf BÜ
+tankbeleg-setzen	fehlt	Der Beleg von Elif muss noch auf eine Baustelle	fragt=ort
+kb_karte	mundart	Sperr d Tankkart vom Bus 5, die isch fort	wagen=Bus 5; text=verloren
+kb_karte	mundart	De Tankkartn vom Kombi 4 muaß gsperrt wern, gstoin	wagen=Kombi 4; text=gestohlen
+kb_karte	mundart	Dä Tankkaat vum Kastewage 2 is kapott, sperr die	wagen=Kastenwagen 2; text=kaputt
+kb_karte	mundart	Mach ma die Tankkarte von Kleinwagen 7 dicht, die is weg	wagen=Kleinwagen 7; text=weg
+kb_karte	mundart	Die Tankgarde vom Bus 6 sperrste ma, die findet geener mehr	wagen=Bus 6; text=nicht auffindbar
+kb_karte	diktat	sperr die tank karte von kombi drei verloren	wagen=Kombi 3; text=verloren
+kb_karte	diktat	tankkarte kasten wagen eins sperren	wagen=Kastenwagen 1
+kb_karte	diktat	ähm klein wagen acht tank karte bitte sperren wurde geklaut	wagen=Kleinwagen 8; text=geklaut
+kb_karte	diktat	die tank garte vom bus fünf blockieren	wagen=Bus 5
+kb_karte	ohnewort	Arvid findet die Karte zum Tanken vom Kombi 4 nirgends, nicht dass da einer auf unsere Kosten volllädt	wagen=Kombi 4; text=verloren
+kb_karte	ohnewort	Beim Bus 6 ist das Portemonnaie mit der Tankkarte aus dem Handschuhfach verschwunden	wagen=Bus 6; text=verschwunden
+kb_karte	ohnewort	Mit der Karte vom Kastenwagen 2 soll ab sofort keiner mehr zahlen können	wagen=Kastenwagen 2
+kb_karte	ohnewort	Die Plastikkarte für Sprit vom Kleinwagen 7 ist in den Gully gefallen	wagen=Kleinwagen 7; text=in den Gully gefallen
+kb_karte	wenigdeutsch	Tankkarte Kombi 3 weg, zumachen bitte	wagen=Kombi 3; text=weg
+kb_karte	wenigdeutsch	Kastenwagen 1 Karte tanken gestohlen, stopp machen	wagen=Kastenwagen 1; text=gestohlen
+kb_karte	rede	Hör mal, der Sverre hat die Tankkarte vom Kleinwagen 8 irgendwo an der Autobahn liegen lassen, sperr die bitte sofort	wagen=Kleinwagen 8; text=liegen gelassen
+kb_karte	rede	Sicherheitshalber, bis wir wissen wo sie steckt, möchte ich die Tankkarte vom Bus 5 gesperrt haben, kümmerst du dich	wagen=Bus 5
+kb_karte	kurz	Tankkarte Bus 6 sperren	wagen=Bus 6
+kb_karte	zwei	Sperr die Tankkarte vom Kombi 4 und trag am selben Wagen den Schaden an der Scheibe ein	wagen=Kombi 4
+kb_karte	fehlt	Die Tankkarte ist weg, sperr sie	fragt=wagen
+kb_papierkorb	mundart	Hol mr den glöschte Tankzettel vom Joris wieder her	wer=Joris Fernbach
+kb_papierkorb	mundart	An Arvid sein Tankbeleg hob i glöscht, hoi an zruck	wer=Arvid Brachfeld
+kb_papierkorb	mundart	Dä fottjeschmessene Beleg vum Alba muss widder her	wer=Alba Testmann
+kb_papierkorb	mundart	Kram ma den jelöschten Tankzettel vom Piet wieder raus	wer=Piet Entwurf
+kb_papierkorb	mundart	Den Dankbeleg vom Dario, den mor gelöscht ham, hol nochema zurigg	wer=Dario Beispiel
+kb_papierkorb	diktat	stell den ge löschten tank beleg wieder her	-
+kb_papierkorb	diktat	gelöschten beleg von linus wieder holen	wer=Linus Tannreich
+kb_papierkorb	diktat	ähm der tankbeleg von sverre aus dem papier korb zurück	wer=Sverre Morgental
+kb_papierkorb	diktat	tank beleg kleo wieder her stellen	wer=Cleo Musterfeld
+kb_papierkorb	ohnewort	Ich Depp hab Brunos Tankquittung weggeworfen und die war gar nicht doppelt	wer=Bruno Probst-Probe
+kb_papierkorb	ohnewort	Im Papierkorb liegt Elifs Zettel vom Tanken, der gehört wieder in die Liste	wer=Elif Übungsberg
+kb_papierkorb	ohnewort	Das Löschen von Ennos Beleg eben war ein Versehen, mach das rückgängig	wer=Enno Sandmark
+kb_papierkorb	ohnewort	Der Tankbeleg den ich gestern entfernt habe wird doch noch gebraucht	wann=23.12.2026
+kb_papierkorb	wenigdeutsch	Joris Zettel tanken weg gemacht falsch, zurück bitte	wer=Joris Fernbach
+kb_papierkorb	wenigdeutsch	Gelöschte Beleg Benzin ich will wieder	-
+kb_papierkorb	rede	Mist, mir ist beim Aufräumen der Tankbeleg von Alba mit rausgerutscht, kannst du den bitte aus dem Papierkorb zurückholen	wer=Alba Testmann
+kb_papierkorb	rede	Der Steuerberater vermisst eine Tankung, die wir wohl gelöscht haben, es ging um Arvid, stell den Beleg wieder her	wer=Arvid Brachfeld
+kb_papierkorb	kurz	Piets gelöschten Beleg zurückholen	wer=Piet Entwurf
+kb_papierkorb	zwei	Stell Darios gelöschten Tankbeleg wieder her und buch ihn auf Projekt Übung Drei	wer=Dario Beispiel
+kb_papierkorb	fehlt	Hol den gelöschten Tankbeleg zurück, ich hab mehrere rausgeworfen und brauch nur einen	fragt=wer
+kb_doppelt	mundart	Beim Joris sein zwoite Zettel passt, der hot zwoimol tankt, gib en frei	wer=Joris Fernbach
+kb_doppelt	mundart	An doppeltn Beleg vom Arvid lehnst ob, des war nur oamoi	wer=Arvid Brachfeld; text=ablehnen
+kb_doppelt	mundart	Dat Piet hät werklich zweimol jetank, dä zweite Beleg es joot	wer=Piet Entwurf; text=freigeben
+kb_doppelt	mundart	Den zweeten Beleg von Dario lehnste ab, der is bloß doppelt jeknipst	wer=Dario Beispiel; text=ablehnen
+kb_doppelt	mundart	Dn zweedn Zeddl vom Linus gannst freigäbn, der hat ehm zweema gedangd	wer=Linus Tannreich; text=freigeben
+kb_doppelt	diktat	gib den zweiten beleg von elif frei weil zwei mal getankt	wer=Elif Übungsberg; text=freigeben
+kb_doppelt	diktat	lehne den doppelten tank beleg von enno ab	wer=Enno Sandmark; text=ablehnen
+kb_doppelt	diktat	ähm der doppelt verdacht bei sverre ist keiner freigeben	wer=Sverre Morgental; text=freigeben
+kb_doppelt	diktat	doppelten beleg kleo ab lehnen	wer=Cleo Musterfeld; text=ablehnen
+kb_doppelt	ohnewort	Bei Bruno meckert das System wegen zweimal am selben Tag, aber Bruno ist hin und zurück gefahren und hat beide Male bezahlt	wer=Bruno Probst-Probe; text=freigeben
+kb_doppelt	ohnewort	Die Warnung bei Alba stimmt, das ist ein und dieselbe Quittung, der zweite zählt nicht	wer=Alba Testmann; text=ablehnen
+kb_doppelt	ohnewort	Elif hat vormittags den Bus und nachmittags den Kombi vollgemacht, beide Zettel sind echt	wer=Elif Übungsberg; text=freigeben
+kb_doppelt	ohnewort	Was beim Piet als Doppel gemeldet ist, zahlen wir nicht zweimal	wer=Piet Entwurf; text=ablehnen
+kb_doppelt	wenigdeutsch	Joris zwei mal tanken richtig, zweite Zettel OK	wer=Joris Fernbach; text=freigeben
+kb_doppelt	wenigdeutsch	Arvid doppelt Beleg nein, zweite nicht nehmen	wer=Arvid Brachfeld; text=ablehnen
+kb_doppelt	rede	Ich hab den Dario gefragt, er musste wegen der langen Strecke tatsächlich zweimal tanken, also den zweiten Beleg bitte durchlassen	wer=Dario Beispiel; text=freigeben
+kb_doppelt	rede	Du, bei dem als doppelt markierten Zettel von Linus sind Zeit und Betrag identisch, den lehn bitte ab, das reicht einmal	wer=Linus Tannreich; text=ablehnen
+kb_doppelt	kurz	Ennos Doppelbeleg ablehnen	wer=Enno Sandmark; text=ablehnen
+kb_doppelt	zwei	Gib den zweiten Beleg von Sverre frei, er hat zweimal getankt, und frag ihn nach dem Kilometerstand	wer=Sverre Morgental; text=freigeben
+kb_doppelt	fehlt	Der doppelt gemeldete Beleg ist in Ordnung, gib den frei	fragt=wer
+kb_km	mundart	Frog mol dr Joris, wie viel Kilometer er druff hot	wer=Joris Fernbach
+kb_km	mundart	Frog an Piet nochm Kilometerstand	wer=Piet Entwurf
+kb_km	mundart	Dat Alba soll ens sage, wat dr Tacho zeich, frach dat	wer=Alba Testmann
+kb_km	mundart	Hak ma beim Bruno nach, wat der auffem Tacho hat	wer=Bruno Probst-Probe
+kb_km	mundart	Dor Sverre soll ma dn Gilomedorstand durchgäbn, frach den	wer=Sverre Morgental
+kb_km	diktat	frag linus nach dem kilo meter stand	wer=Linus Tannreich
+kb_km	diktat	nach dem kilometer stand bei ar wid fragen	wer=Arvid Brachfeld
+kb_km	diktat	ähm kleo soll mir den ka em stand schicken	wer=Cleo Musterfeld
+kb_km	diktat	dario kilometer stand an fragen punkt	wer=Dario Beispiel
+kb_km	ohnewort	Bei Elifs letzter Tankung fehlt der Tachowert, den soll Elif nachliefern	wer=Elif Übungsberg
+kb_km	ohnewort	Ich brauch vom Enno die Zahl vom Tacho und hab sie nicht	wer=Enno Sandmark
+kb_km	ohnewort	Joris hat beim Tanken die Kilometer nicht angegeben, hak da nach	wer=Joris Fernbach
+kb_km	ohnewort	Ohne den Stand aus Piets Wagen kann ich den Verbrauch nicht rechnen, Piet soll ihn melden	wer=Piet Entwurf
+kb_km	wenigdeutsch	Alba wie viel Kilometer Auto? Du fragen	wer=Alba Testmann
+kb_km	wenigdeutsch	Bruno Zahl Tacho schicken bitte sagen ihm	wer=Bruno Probst-Probe
+kb_km	rede	Wily, für die Verbrauchsrechnung fehlt mir noch was, schreib doch bitte dem Sverre, dass er den aktuellen Kilometerstand durchgibt	wer=Sverre Morgental
+kb_km	rede	Der Linus ist gerade draußen beim Wagen, nutz das und frag bei ihm ab, was der Kilometerzähler im Moment anzeigt	wer=Linus Tannreich
+kb_km	kurz	Kilometerfrage an Arvid	wer=Arvid Brachfeld
+kb_km	zwei	Frag Cleo nach dem Kilometerstand und fordere auch gleich den Tankbeleg an	wer=Cleo Musterfeld
+kb_km	fehlt	Frag mal nach dem Kilometerstand	fragt=wer
+kb_verlust	mundart	Dr Joris hot sein Tankzettel verlore, trag des ei	wer=Joris Fernbach
+kb_verlust	mundart	Am Piet is da Tankbeleg obhandn kemma	wer=Piet Entwurf
+kb_verlust	mundart	Dat Alba hät dr Tankzeddel verschlampt, schriev dat op	wer=Alba Testmann
+kb_verlust	mundart	Der Dario hat den Tankzettel verbummelt, mach ma nen Verlust rein	wer=Dario Beispiel
+kb_verlust	mundart	Dor Linus sei Dankbeleg is fudsch, dräg das ei	wer=Linus Tannreich
+kb_verlust	diktat	beleg verlust für sverre ein tragen	wer=Sverre Morgental
+kb_verlust	diktat	der beleg von ar wid ist verloren weil nass geworden	wer=Arvid Brachfeld; text=nass geworden
+kb_verlust	diktat	ähm kleo tank beleg weg verloren	wer=Cleo Musterfeld
+kb_verlust	diktat	bruno beleg verlust wind hat ihn weg geweht	wer=Bruno Probst-Probe; text=vom Wind weggeweht
+kb_verlust	ohnewort	Elif hat die Tankquittung mit der Hose in die Waschmaschine gesteckt, da ist nur noch Brei	wer=Elif Übungsberg; text=mitgewaschen
+kb_verlust	ohnewort	Von Ennos Tankung gibt es keinen Zettel und es wird auch nie einen geben, die Tankstelle druckt nicht nach	wer=Enno Sandmark; text=kein Nachdruck möglich
+kb_verlust	ohnewort	Joris sein Hund hat die Quittung gefressen	wer=Joris Fernbach; text=vom Hund gefressen
+kb_verlust	ohnewort	Piet hat überall gesucht, der Zettel von der Tanke taucht nicht mehr auf	wer=Piet Entwurf
+kb_verlust	wenigdeutsch	Alba Papier tanken nicht finden, ist weg	wer=Alba Testmann
+kb_verlust	wenigdeutsch	Dario Beleg kaputt Regen, nicht mehr haben	wer=Dario Beispiel; text=Regen
+kb_verlust	rede	Du, der Linus hat mir gerade ganz zerknirscht erzählt, dass sein Beleg beim Aussteigen in den Gleisschotter gefallen ist, nimm das als Verlust auf	wer=Linus Tannreich; text=in den Schotter gefallen
+kb_verlust	rede	Weil wir nicht länger warten wollen, halte bitte fest, dass Sverres Tankbeleg verloren gegangen ist, er findet ihn nicht	wer=Sverre Morgental
+kb_verlust	kurz	Belegverlust Arvid eintragen	wer=Arvid Brachfeld
+kb_verlust	zwei	Trag für Cleo einen Belegverlust ein und sperr die Tankkarte vom Kombi 3	wer=Cleo Musterfeld
+kb_verlust	fehlt	Da ist ein Tankbeleg verloren gegangen, trag den Verlust ein	fragt=wer
+kb_wieder	mundart	Mach dem Joris sei Tankzettel nomol uff, do stimmt was et	wer=Joris Fernbach
+kb_wieder	mundart	An Beleg vom Arvid muaßt wieda aufmacha	wer=Arvid Brachfeld
+kb_wieder	mundart	Dä Beleg vum Piet maach noch ens op, dä wor zu flöck durch	wer=Piet Entwurf
+kb_wieder	mundart	Klapp ma den Beleg von Alba wieder auf, Datum is krumm	wer=Alba Testmann; text=Datum falsch
+kb_wieder	mundart	Dn Zeddl vom Dario machste nochema off, falscher Waachen	wer=Dario Beispiel; text=falscher Wagen
+kb_wieder	diktat	öffne den beleg von sverre wieder betrag falsch	wer=Sverre Morgental; text=Betrag falsch
+kb_wieder	diktat	beleg linus wieder auf machen	wer=Linus Tannreich
+kb_wieder	diktat	ähm kleo beleg neu öffnen war zu früh freigegeben	wer=Cleo Musterfeld; text=zu früh freigegeben
+kb_wieder	diktat	den abgehakten beleg von bruno wieder öffnen	wer=Bruno Probst-Probe
+kb_wieder	ohnewort	Elifs Tankbeleg hab ich vorschnell abgenickt, ich muss da nochmal ran	wer=Elif Übungsberg
+kb_wieder	ohnewort	Die Freigabe von Ennos Tankzettel nehm ich zurück, er soll wieder offen sein	wer=Enno Sandmark
+kb_wieder	ohnewort	Bei Joris hatte ich abgelehnt, jetzt kam eine Erklärung, der Zettel muss wieder auf den Tisch	wer=Joris Fernbach
+kb_wieder	ohnewort	Arvids erledigter Beleg hat einen Zahlendreher, so darf der nicht abgeschlossen bleiben	wer=Arvid Brachfeld; text=Zahlendreher
+kb_wieder	wenigdeutsch	Alba Zettel schon fertig, bitte wieder offen	wer=Alba Testmann
+kb_wieder	wenigdeutsch	Piet Beleg nochmal aufmachen, ich falsch gedrückt	wer=Piet Entwurf
+kb_wieder	rede	Wily, die Lohnbuchhaltung hat eine Rückfrage zu Dario, sei so gut und öffne seinen bereits entschiedenen Tankbeleg noch einmal	wer=Dario Beispiel
+kb_wieder	rede	Ich hab gemerkt, dass bei Sverre der falsche Liter-Wert bestätigt wurde, deshalb den Beleg bitte wieder aufmachen	wer=Sverre Morgental; text=Liter falsch
+kb_wieder	kurz	Linus' Beleg wieder öffnen	wer=Linus Tannreich
+kb_wieder	zwei	Öffne Cleos Tankbeleg wieder und buch ihn dann auf Projekt Übung Zwei	wer=Cleo Musterfeld
+kb_wieder	fehlt	Mach den Beleg nochmal auf, der war falsch	fragt=wer
+kb_entscheiden	mundart	Dem Joris sei Tankzettel passt, gib en frei	wer=Joris Fernbach
+kb_entscheiden	mundart	An Beleg vom Piet lehnst ob, des war privat	wer=Piet Entwurf; text=ablehnen
+kb_entscheiden	mundart	Dä Tankbeleg vum Arvid kannste durchwinke	wer=Arvid Brachfeld; text=freigeben
+kb_entscheiden	mundart	Den Zettel von Dario winkste durch, is okee	wer=Dario Beispiel; text=freigeben
+kb_entscheiden	mundart	Dn Dankbeleg vom Linus nimmste nich an, der is unleserlich	wer=Linus Tannreich; text=ablehnen
+kb_entscheiden	diktat	gib den beleg von al ba test mann frei	wer=Alba Testmann; text=freigeben
+kb_entscheiden	diktat	tankbeleg sverre genehmigen	wer=Sverre Morgental; text=freigeben
+kb_entscheiden	diktat	ähm kleo tank beleg ab lehnen	wer=Cleo Musterfeld; text=ablehnen
+kb_entscheiden	diktat	bruno probst probe beleg frei geben punkt	wer=Bruno Probst-Probe; text=freigeben
+kb_entscheiden	ohnewort	Bei Elifs Tankquittung ist alles sauber, das können wir so bezahlen	wer=Elif Übungsberg; text=freigeben
+kb_entscheiden	ohnewort	Ennos Zettel zeigt Zigaretten und Energydrinks mit drauf, so nehm ich den nicht an	wer=Enno Sandmark; text=ablehnen
+kb_entscheiden	ohnewort	Ich hab Joris seinen Tankbeleg geprüft, von mir aus geht der durch	wer=Joris Fernbach; text=freigeben
+kb_entscheiden	ohnewort	Den Spritzettel von Alba kriegt Alba zurück, damit wird das nix	wer=Alba Testmann; text=ablehnen
+kb_entscheiden	wenigdeutsch	Arvid Beleg tanken gut, ja	wer=Arvid Brachfeld; text=freigeben
+kb_entscheiden	wenigdeutsch	Piet Zettel OK machen bitte	wer=Piet Entwurf; text=freigeben
+kb_entscheiden	rede	Der Dario wartet auf sein Geld und ich sehe keinen Grund zu zögern, gib also bitte seinen Tankbeleg frei	wer=Dario Beispiel; text=freigeben
+kb_entscheiden	rede	Du, auf dem Foto von Linus erkennt man weder Betrag noch Datum, lehn den Beleg bitte ab, er soll neu fotografieren	wer=Linus Tannreich; text=ablehnen
+kb_entscheiden	kurz	Sverres Tankbeleg freigeben	wer=Sverre Morgental; text=freigeben
+kb_entscheiden	zwei	Gib Cleos Tankbeleg frei und schalt danach die Aufrechnung für Bruno ein	wer=Cleo Musterfeld; text=freigeben
+kb_entscheiden	fehlt	Den Tankbeleg kannst du freigeben	fragt=wer
+kg_fehlgeld	mundart	Beim Joris fehlt nix, s Geld war do, nemm des zrück	wer=Joris Fernbach
+kg_fehlgeld	mundart	Des fehlende Göid beim Arvid nimmst zruck, war oiss do	wer=Arvid Brachfeld
+kg_fehlgeld	mundart	Beim Piet dat Jeld wat fählt, nemm dat zeröck, et es opjetauch	wer=Piet Entwurf
+kg_fehlgeld	mundart	Beim Dario hat sich die Kohle wiederjefunden, Fehlbetrag zurücknehmen	wer=Dario Beispiel
+kg_fehlgeld	mundart	Bei dor Alba fählt doch nischt, nimm das Fählgäld widdor raus	wer=Alba Testmann
+kg_fehlgeld	diktat	nimm das fehlende geld bei linus zurück war doch da	wer=Linus Tannreich
+kg_fehlgeld	diktat	fehlgeld sverre zurück nehmen	wer=Sverre Morgental
+kg_fehlgeld	diktat	ähm kleo fehlendes geld streichen war ein irrtum	wer=Cleo Musterfeld
+kg_fehlgeld	diktat	bei bruno fehl geld wieder zurück ziehen	wer=Bruno Probst-Probe
+kg_fehlgeld	ohnewort	Elif schuldet uns doch nichts, ich hab den Betrag auf dem Kontoauszug gefunden, der als fehlend drinsteht	wer=Elif Übungsberg
+kg_fehlgeld	ohnewort	Ich habe mich bei Enno verrechnet, die Kasse stimmt, der rote Eintrag ist Quatsch	wer=Enno Sandmark
+kg_fehlgeld	ohnewort	Das Geld, das wir bei Joris vermisst haben, lag im Umschlag in der Schublade	wer=Joris Fernbach
+kg_fehlgeld	ohnewort	Bei Arvid war die Meldung über den fehlenden Betrag falscher Alarm	wer=Arvid Brachfeld
+kg_fehlgeld	wenigdeutsch	Piet Geld nicht fehlen, alles da, weg machen	wer=Piet Entwurf
+kg_fehlgeld	wenigdeutsch	Alba Geld gefunden, Fehler löschen bitte	wer=Alba Testmann
+kg_fehlgeld	rede	Hallo, ich muss was geradebiegen, beim Dario ist nachträglich alles aufgetaucht, nimm das als fehlend vermerkte Geld bitte zurück	wer=Dario Beispiel
+kg_fehlgeld	rede	Der Linus war ziemlich sauer und hatte recht, die Summe war doch vorhanden, also bitte den Fehlbetrag bei ihm aufheben	wer=Linus Tannreich
+kg_fehlgeld	kurz	Fehlgeld Sverre zurücknehmen	wer=Sverre Morgental
+kg_fehlgeld	zwei	Nimm bei Cleo das fehlende Geld zurück und archivier anschließend die KW 51	wer=Cleo Musterfeld
+kg_fehlgeld	fehlt	Das fehlende Geld war doch da, nimm es zurück	fragt=wer
+kg_rueck	mundart	Dr Joris hot s Tankgeld zrückzahlt	wer=Joris Fernbach
+kg_rueck	mundart	Da Arvid hod des Tankgöid zruckzoit, hak des ob	wer=Arvid Brachfeld
+kg_rueck	mundart	Dat Piet hät dat Spritjeld berappt, maach en Hoke dran	wer=Piet Entwurf
+kg_rueck	mundart	Die Alba hat die Spritkohle wieder abjedrückt	wer=Alba Testmann
+kg_rueck	mundart	Dor Linus had sei Dankgäld zurigggegäbn	wer=Linus Tannreich
+kg_rueck	diktat	dario hat das tank geld zurück gezahlt	wer=Dario Beispiel
+kg_rueck	diktat	rück zahlung sverre erledigt	wer=Sverre Morgental
+kg_rueck	diktat	ähm kleo hat bezahlt das tankgeld zurück	wer=Cleo Musterfeld
+kg_rueck	diktat	bruno tank geld ist wieder da rückzahlung ab haken	wer=Bruno Probst-Probe
+kg_rueck	ohnewort	Elif hat mir gerade die Scheine für den privaten Sprit auf den Tisch gelegt	wer=Elif Übungsberg
+kg_rueck	ohnewort	Auf dem Konto ist die Überweisung von Enno für das Benzin eingegangen	wer=Enno Sandmark
+kg_rueck	ohnewort	Mit Joris sind wir wegen der Tankerei quitt, das Geld ist da	wer=Joris Fernbach
+kg_rueck	ohnewort	Arvid schuldet uns vom Tanken keinen Cent mehr, hat eben bar beglichen	wer=Arvid Brachfeld
+kg_rueck	wenigdeutsch	Piet Geld Benzin zurück geben, fertig	wer=Piet Entwurf
+kg_rueck	wenigdeutsch	Alba hat bezahlt tanken Geld an Büro	wer=Alba Testmann
+kg_rueck	rede	Kurz zur Info, der Sverre kam eben vorbei und hat die offene Rückzahlung fürs Tanken beglichen, setz das auf erledigt	wer=Sverre Morgental
+kg_rueck	rede	Ich hab beim Kontoabgleich gesehen, dass Dario überwiesen hat, die Tankgeld-Rückforderung kann damit abgeschlossen werden	wer=Dario Beispiel
+kg_rueck	kurz	Linus hat zurückgezahlt	wer=Linus Tannreich
+kg_rueck	zwei	Vermerk, dass Cleo das Tankgeld zurückgezahlt hat, und schalt Cleos Aufrechnung wieder aus	wer=Cleo Musterfeld
+kg_rueck	fehlt	Das Tankgeld wurde zurückgezahlt, trag das ein	fragt=wer
+kg_fordern	mundart	Hol s Tankgeld vom Joris zrück, der soll zahle	wer=Joris Fernbach
+kg_fordern	mundart	Da Piet muaß des Tankgöid zruckzoin, forder des ei	wer=Piet Entwurf
+kg_fordern	mundart	Dat Arvid soll dat Spritjeld widder erusrücke, fordr dat aan	wer=Arvid Brachfeld
+kg_fordern	mundart	Sach der Alba, wir wolln die Spritkohle zurück	wer=Alba Testmann
+kg_fordern	mundart	Dor Dario soll uns das Dankgäld widdorgäbn, forder das ma	wer=Dario Beispiel
+kg_fordern	diktat	fordere das tank geld von linus zurück	wer=Linus Tannreich
+kg_fordern	diktat	rück zahlung bei sverre anfordern	wer=Sverre Morgental
+kg_fordern	diktat	ähm kleo muss tankgeld zurück zahlen anfordern	wer=Cleo Musterfeld
+kg_fordern	diktat	bruno probst probe tank geld zurück verlangen	wer=Bruno Probst-Probe
+kg_fordern	ohnewort	Elif hat auf Firmenkarte privat getankt, das Geld will ich wiederhaben	wer=Elif Übungsberg
+kg_fordern	ohnewort	Enno hat am Sonntag auf unsere Kosten sein eigenes Auto gefüllt, das geht auf seine Rechnung, er soll es erstatten	wer=Enno Sandmark
+kg_fordern	ohnewort	Joris steht noch mit der Spritsumme bei uns in der Kreide, erinner ihn offiziell ans Zurückzahlen	wer=Joris Fernbach
+kg_fordern	ohnewort	Die Tankung von Piet war nicht dienstlich, den Betrag soll Piet uns überweisen	wer=Piet Entwurf
+kg_fordern	wenigdeutsch	Arvid Benzin privat, Geld zurück geben muss	wer=Arvid Brachfeld
+kg_fordern	wenigdeutsch	Alba soll bezahlen Tankgeld an Firma, schreiben	wer=Alba Testmann
+kg_fordern	rede	Du, ich hab mit der Chefin gesprochen, die private Fahrt übernimmt die Firma nicht, fordere das Tankgeld bitte von Dario zurück	wer=Dario Beispiel
+kg_fordern	rede	Nach Prüfung der Belege ist klar, dass Linus das aus eigener Tasche tragen muss, schick ihm die Rückzahlungsaufforderung	wer=Linus Tannreich
+kg_fordern	kurz	Tankgeld von Sverre einfordern	wer=Sverre Morgental
+kg_fordern	zwei	Fordere von Cleo das Tankgeld zurück und lehn den zugehörigen Beleg ab	wer=Cleo Musterfeld
+kg_fordern	fehlt	Das Tankgeld müssen wir zurückfordern, mach das	fragt=wer
+kg_aufrechnung	mundart	Schalt die Aufrechnung beim Joris ei	wer=Joris Fernbach; text=ein
+kg_aufrechnung	mundart	Beim Piet drahst de Aufrechnung auf	wer=Piet Entwurf; text=ein
+kg_aufrechnung	mundart	Maach dä Oprechnung beim Alba us	wer=Alba Testmann; text=aus
+kg_aufrechnung	mundart	Knips ma beim Dario die Aufrechnung an	wer=Dario Beispiel; text=ein
+kg_aufrechnung	mundart	Dor Linus grischt de Uffrächnung, schalt die ein	wer=Linus Tannreich; text=ein
+kg_aufrechnung	diktat	schalt die auf rechnung für sverre ein	wer=Sverre Morgental; text=ein
+kg_aufrechnung	diktat	aufrechnung ar wid an	wer=Arvid Brachfeld; text=ein
+kg_aufrechnung	diktat	ähm bei kleo die auf rechnung aus schalten	wer=Cleo Musterfeld; text=aus
+kg_aufrechnung	diktat	auf rechnung bruno aktivieren punkt	wer=Bruno Probst-Probe; text=ein
+kg_aufrechnung	ohnewort	Was Elif uns fürs Tanken schuldet, soll künftig gleich verrechnet werden statt dass wir hinterherlaufen	wer=Elif Übungsberg; text=ein
+kg_aufrechnung	ohnewort	Bei Enno wollen wir die offenen Beträge gegenrechnen	wer=Enno Sandmark; text=ein
+kg_aufrechnung	ohnewort	Joris will nicht mehr, dass seine Schulden automatisch verrechnet werden, nimm das raus	wer=Joris Fernbach; text=aus
+kg_aufrechnung	ohnewort	Die Gegenrechnung bei Arvid soll ab jetzt laufen	wer=Arvid Brachfeld; text=ein
+kg_aufrechnung	wenigdeutsch	Piet Geld verrechnen automatisch, anmachen	wer=Piet Entwurf; text=ein
+kg_aufrechnung	wenigdeutsch	Alba Aufrechnung nein mehr, aus bitte	wer=Alba Testmann; text=aus
+kg_aufrechnung	rede	Wir haben das schriftliche Einverständnis vom Dario bekommen, du darfst also die Aufrechnung bei ihm jetzt scharf schalten	wer=Dario Beispiel; text=ein
+kg_aufrechnung	rede	Du, der Linus zahlt lieber selber per Überweisung, deaktivier deshalb bitte bei ihm die Aufrechnung wieder	wer=Linus Tannreich; text=aus
+kg_aufrechnung	kurz	Aufrechnung Sverre ein	wer=Sverre Morgental; text=ein
+kg_aufrechnung	zwei	Stell bei Cleo die Aufrechnung an und fordere das Tankgeld von Cleo zurück	wer=Cleo Musterfeld; text=ein
+kg_aufrechnung	fehlt	Schalt mal die Aufrechnung ein	fragt=wer
+kg_klasse	mundart	Dem Joris sei Tankanfrag war nach Plan, ordn se so ei	wer=Joris Fernbach; text=laut Plan
+kg_klasse	mundart	De Tankausgab vom Piet is außaplanmäßig, stufs so ei	wer=Piet Entwurf; text=außerplanmäßig
+kg_klasse	mundart	Dä Arvid sing Tankanfroch löp unger laut Plan	wer=Arvid Brachfeld; text=laut Plan
+kg_klasse	mundart	Sortier die Tankanfrage vonne Alba als laut Plan ein	wer=Alba Testmann; text=laut Plan
+kg_klasse	mundart	Dn Dario seine Dankanfrache gehärt zu nich nach Plan	wer=Dario Beispiel; text=nicht nach Plan
+kg_klasse	diktat	ordne die tank anfrage von linus als laut plan ein	wer=Linus Tannreich; text=laut Plan
+kg_klasse	diktat	sverre ausgabe tanken außer plan mäßig	wer=Sverre Morgental; text=außerplanmäßig
+kg_klasse	diktat	ähm die anfrage von kleo einordnen war geplant	wer=Cleo Musterfeld; text=laut Plan
+kg_klasse	diktat	bruno tank anfrage un geplant kategorisieren	wer=Bruno Probst-Probe; text=ungeplant
+kg_klasse	ohnewort	Dass Elif tanken musste, war vorher so vorgesehen, das soll auch so vermerkt sein	wer=Elif Übungsberg; text=laut Plan
+kg_klasse	ohnewort	Mit Ennos Sprit diese Woche hatte keiner gerechnet, das läuft als Sonderfall	wer=Enno Sandmark; text=ungeplant
+kg_klasse	ohnewort	Die Fahrt von Joris stand im Wochenplan, also zählt seine Tankanfrage auch dazu	wer=Joris Fernbach; text=laut Plan
+kg_klasse	ohnewort	Albas Spritausgabe war nirgends eingeplant, häng ihr das entsprechende Etikett an	wer=Alba Testmann; text=ungeplant
+kg_klasse	wenigdeutsch	Piet tanken war Plan, so schreiben Art	wer=Piet Entwurf; text=laut Plan
+kg_klasse	wenigdeutsch	Arvid Benzin extra, nicht Plan, Gruppe machen	wer=Arvid Brachfeld; text=nicht nach Plan
+kg_klasse	rede	Für die Auswertung brauch ich die richtige Kategorie, die Tankanfrage von Dario gehört unter laut Plan, stell das bitte ein	wer=Dario Beispiel; text=laut Plan
+kg_klasse	rede	Weil Kunde Zwei kurzfristig umdisponiert hat, stuf die Spritausgabe von Linus bitte als außerplanmäßig ein	wer=Linus Tannreich; text=außerplanmäßig
+kg_klasse	kurz	Sverres Anfrage: laut Plan	wer=Sverre Morgental; text=laut Plan
+kg_klasse	zwei	Ordne Cleos Tankanfrage als laut Plan ein und gib sie dann frei	wer=Cleo Musterfeld; text=laut Plan
+kg_klasse	fehlt	Ordne die Tankanfrage von Bruno ein	fragt=text
+kg_woche	mundart	Die Woch KW 50 war deier, weil mr oft nach Modellinge gfahre send, schreib des als Begründung	wann=KW 50; text=viele Fahrten nach Modellingen
+kg_woche	mundart	Begründ de 51 mit dem Schnee, mia san ständig im Stau gstandn	wann=KW 51; text=Schnee, Stau
+kg_woche	mundart	För de Woch 49 schriev als Jrund: Umleitung üwwerall	wann=KW 49; text=Umleitungen
+kg_woche	mundart	Schreib bei die Woche 52 rin, dat wir Nachtschichten hatten und deswegen mehr jefahren sind	wann=KW 52; text=Nachtschichten
+kg_woche	mundart	Bei dor KW 48 begrindste das mid zwee Baustelln gleichzeidch	wann=KW 48; text=zwei Baustellen gleichzeitig
+kg_woche	diktat	begründe die woche ka we ein und fünfzig viele fahrten	wann=KW 51; text=viele Fahrten
+kg_woche	diktat	woche fünfzig begründung teurer diesel	wann=KW 50; text=teurer Diesel
+kg_woche	diktat	ähm für letzte woche als grund not einsatz tunnel	wann=KW 51; text=Noteinsatz Tunnel
+kg_woche	diktat	diese woche begründen feier tags bereitschaft	wann=KW 52; text=Feiertagsbereitschaft
+kg_woche	ohnewort	Die Spritkosten in der KW 49 sehen wild aus, da waren wir dreimal umsonst draußen weil Kunde Eins verschoben hat, das soll dabeistehen	wann=KW 49; text=Kunde Eins hat verschoben
+kg_woche	ohnewort	Falls jemand fragt warum die 51. Woche so hoch ist: Ersatzfahrten wegen kaputtem Bus	wann=KW 51; text=Ersatzfahrten wegen kaputtem Bus
+kg_woche	ohnewort	In KW 50 sind wir wegen der Sperrpause rund um die Uhr gependelt, halt das zur Woche fest	wann=KW 50; text=Sperrpause, Pendelfahrten
+kg_woche	ohnewort	Der hohe Verbrauch diese Woche kommt von den Leerlaufstunden bei Frost, das gehört erklärt	wann=KW 52; text=Leerlauf bei Frost
+kg_woche	wenigdeutsch	Woche 51 viel Geld Benzin weil weit fahren, schreib Grund	wann=KW 51; text=weite Fahrten
+kg_woche	wenigdeutsch	KW 50 warum teuer: viele Leute holen, das notieren	wann=KW 50; text=viele Leute abgeholt
+kg_woche	rede	Die Chefin wird bestimmt nachhaken, also leg zur Kalenderwoche 48 bitte als Begründung ab, dass wir Material doppelt transportieren mussten	wann=KW 48; text=Material doppelt transportiert
+kg_woche	rede	Damit die Zahlen verständlich sind, ergänz bei der vergangenen Woche, dass zusätzlich nach Übungstal gefahren werden musste	wann=KW 51; text=zusätzliche Fahrten Übungstal
+kg_woche	kurz	KW 51 begründen: Winterdienst	wann=KW 51; text=Winterdienst
+kg_woche	zwei	Begründe die KW 50 mit den vielen Nachtfahrten und archivier sie danach	wann=KW 50; text=viele Nachtfahrten
+kg_woche	fehlt	Begründe mir die Woche KW 51	fragt=text
+mm_miete	mundart	D Miete für d Warnleuchte verlängre mr bis 31.01.2027	text=Warnleuchte; wann=31.01.2027
+mm_miete	mundart	Des Mietzeig mitm Rottenwarngerät verlängerst bis zum 8. Januar	text=Rottenwarngerät; wann=08.01.2027
+mm_miete	mundart	Dä Bauzaun hammer länger nüdich, Miet bes 28. Februar	text=Bauzaun; wann=28.02.2027
+mm_miete	mundart	Die jemieteten Absperrbaken behalten wa bis 22.01., verlänger ma	text=Absperrbake; wann=22.01.2027
+mm_miete	mundart	De Miede vom Bauzaun machsde länger bis Ende März	text=Bauzaun; wann=31.03.2027
+mm_miete	diktat	ver längere die miete vom bau zaun bis fünfzehnten ersten	text=Bauzaun; wann=15.01.2027
+mm_miete	diktat	miet material absperr gitter verlängern bis zwanzigsten januar	text=Absperrgitter; wann=20.01.2027
+mm_miete	diktat	ähm die miete für die hand lampen bis ende januar verlängern	text=Handlampe; wann=31.01.2027
+mm_miete	diktat	rotten warn gerät miete länger bis fünften februar	text=Rottenwarngerät; wann=05.02.2027
+mm_miete	ohnewort	Der geliehene Bauzaun bleibt stehen bis 30.01., die Baustelle zieht sich	text=Bauzaun; wann=30.01.2027
+mm_miete	ohnewort	Die Leihleuchten müssen noch nicht zurück, wir brauchen die bis 12. Januar	text=Warnleuchte; wann=12.01.2027
+mm_miete	ohnewort	Vom Verleih die Gitter sollten eigentlich heute weg, wird aber erst der 4. Januar	text=Absperrgitter; wann=04.01.2027
+mm_miete	ohnewort	Kunde Drei hängt zwei Wochen dran, also behalten wir die gemieteten Baken bis 29.01.	text=Absperrbake; wann=29.01.2027
+mm_miete	wenigdeutsch	Zaun Miete länger bis 15.02. machen	text=Bauzaun; wann=15.02.2027
+mm_miete	wenigdeutsch	Gerät Warnung geliehen, noch behalten bis 10. Januar	text=Rottenwarngerät; wann=10.01.2027
+mm_miete	rede	Du, die Arbeiten in Modellingen dauern länger als gedacht, verlänger bitte die Miete für den Bauzaun bis zum 19. Februar	text=Bauzaun; wann=19.02.2027
+mm_miete	rede	Der Vermieter hat angerufen und will wissen wie lange noch, trag ein, dass wir die Warnleuchten bis 26.01. weitermieten	text=Warnleuchte; wann=26.01.2027
+mm_miete	kurz	Bauzaunmiete bis 31.01.	text=Bauzaun; wann=31.01.2027
+mm_miete	zwei	Verlänger die Miete der Absperrgitter bis 18.01. und bestell 10 Absperrbaken nach	text=Absperrgitter; wann=18.01.2027
+mm_miete	fehlt	Verlänger die Miete vom Bauzaun	fragt=wann
+mm_neu	mundart	Leg mr en neue Artikel a: Erdungsstange, 6 Stück	text=Erdungsstange; menge=6
+mm_neu	mundart	Legst an neia Artikl o, Kabelbinder, Bestand 500	text=Kabelbinder; menge=500
+mm_neu	mundart	Maach ne neue Artikel: Flatterband, 30 Rolle	text=Flatterband; menge=30
+mm_neu	mundart	Nimm ma Gehörschutz als neuen Artikel auf, 40 ham wa da	text=Gehörschutz; menge=40
+mm_neu	mundart	Läch mor ma ä neien Ardiggl an, Schdromaggregad, 2 Stick	text=Stromaggregat; menge=2
+mm_neu	diktat	leg den artikel kabel brücke an bestand zehn	text=Kabelbrücke; menge=10
+mm_neu	diktat	neuer artikel schnee schaufel fünf stück	text=Schneeschaufel; menge=5
+mm_neu	diktat	ähm artikel anlegen funk gerät acht	text=Funkgerät; menge=8
+mm_neu	diktat	neuen arti kel signal horn anlegen zwölf	text=Signalhorn; menge=12
+mm_neu	ohnewort	Wir haben jetzt erstmals Regenjacken gekauft, 25 Stück, die gibt es im Lager noch gar nicht in der Liste	text=Regenjacke; menge=25
+mm_neu	ohnewort	Die Verlängerungskabel stehen nirgends im System, sind aber 7 Stück im Regal, nimm die auf	text=Verlängerungskabel; menge=7
+mm_neu	ohnewort	Ab heute führen wir auch Pylonen im Lager, Anfang sind 60	text=Pylone; menge=60
+mm_neu	ohnewort	Für die Stirnlampen gibt es noch keinen Eintrag, 15 sind gekommen	text=Stirnlampe; menge=15
+mm_neu	wenigdeutsch	Neue Sache Feuerlöscher, 4 Stück, in Liste machen	text=Feuerlöscher; menge=4
+mm_neu	wenigdeutsch	Artikel neu Hammer, haben 3, du anlegen	text=Hammer; menge=3
+mm_neu	rede	Hallo, der Kollege hat beim Großhändler Sandsäcke mitgebracht, die hatten wir noch nie, leg den Artikel an mit 100 Stück	text=Sandsack; menge=100
+mm_neu	rede	Damit wir sie auch ausgeben können, brauch ich im Materialstamm neu die Kniematten, vorhanden sind davon neun	text=Kniematte; menge=9
+mm_neu	kurz	Neuartikel Leiter, 2 Stück	text=Leiter; menge=2
+mm_neu	zwei	Leg den Artikel Spanngurt mit Bestand 20 an und setz den Preis auf 6 Euro	text=Spanngurt; menge=20
+mm_neu	fehlt	Leg bitte einen neuen Artikel an, Bestand 10	fragt=text

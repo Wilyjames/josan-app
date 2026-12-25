@@ -9,7 +9,7 @@
 //  déjà lire (`satz`). Rien sur l'absence d'un collègue : elle ne se montre pas ici. Une question reste une question : null, le chemin d'hier.
 // ============================================================
 import { tagGesagt } from "./voll1224/maFrage1225.js";
-import { notfallJetzt, beinaheUnfall, BEINAHE_KOPF } from "./unterwegsUnfall.js";
+import { notfallJetzt, beinaheUnfall, beinaheKopf } from "./unterwegsUnfall.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 import { berlinTag, berlinTagPlus, dayDate, isoDay } from "../../lib/dates.js";
 import { LN_AKZEPTIERT_ST } from "../ln/logic.js";
@@ -32,6 +32,8 @@ function meineSchicht(welt, person, iso) {
 }
 const schichtTaste = (s) => (s ? { id: "schicht", art: "navigation", ziel: s.ziel, text: "Schicht öffnen" } : null);
 
+/** S5 25.12 : « Wo sind meine Leistungsnachweise? » fragt nach allen (ma-f25), nicht nach dem von heute. */
+const LN_ALLE = /^(?!.*\bheute\b).*\bmeine\s+(?:leistungsnachweise|lns?)(?!\p{L})/iu;
 /** Le Leistungsnachweis de SA journée, tel que sa Mappe le tient ; la mappe pas lue se dit. */
 function lnHeute(welt) {
   const m = welt && welt.mappe; if (!m || m.gemessen === false || !Array.isArray(m.schichten)) return F("Der Leistungsnachweis von heute lädt gerade nicht.", { mehr: ["Das heißt nicht, dass er fehlt."] });
@@ -48,7 +50,7 @@ function lnHeute(welt) {
 const FRAGE = /^(?:und\s+)?(?:(?:wer|wen|wem|wie|wieviel\S*|was|wann|wo|wohin|woher|warum|wieso|welche\S*)\b|(?:gibt|hat|hab(?:e|en)?|ist|sind|bin|muss|kann|können|darf|soll|bekomm\S*|krieg\S*|steht|läuft|arbeite|fahre?)\s+(?:ich|wir|du|ihr|er|sie|es|man|jemand|der|die|das|mein\S*|unser\S*)\b)/iu;
 const ICH = /\b(?:ich|wir|mich|uns)\b/iu;
 const KRANK = /\bkrank\S*\b/iu;
-const ANDERER_KRANK = /^(?:bitte\s+)?(?:meld\S*|trag\S*|mach\S*|schreib\S*)\s+(?!mich\b|uns\b)(?:bitte\s+)?\S+.*\bkrank/iu;
+const ANDERER_KRANK = /^(?!.*(?:^|\s)(?:mich|mir|mi|bin|ich\s+hab\S*|uns)(?=[\s,.!]|$))(?:bitte\s+)?(?:ich\s+)?(?:meld\S*|trag\S*|mach\S*|schreib\S*)\s+(?:bitte\s+|mal\s+)*(?!(?:bitte|mal|ab|heute|morgen|übermorgen|krank\S*|dass|dem|der|ins?|das|die|eine|am)(?!\p{L}))\S+.*(?:^|\s)krank/iu;   // MA-3 25.12 : der trainierte Leser machte daraus « Ich bin krank », für den, der spricht
 const NICHT_KRANK = /\bnicht\s+krank\b/iu;
 const FERTIG = /\b(?:feierabend|schichtende|arbeitsende)\b|\b(?:wir|ich|bin|sind)\b.*\bfertig\b|^fertig\b|\b(?:schicht|arbeit)\s+(?:ist\s+)?(?:vorbei|zu\s+ende|aus|fertig)\b|\bschluss\s+für\s+heute\b/iu;
 const NICHT_FERTIG = /\b(?:nicht|noch\s+nicht|nie)\s+(?:ganz\s+)?fertig\b|\bfertig\s+(?:gemacht|machen|werden)\b|\bfix\s+und\s+fertig\b/iu;
@@ -78,6 +80,8 @@ const LOHN_WIEVIEL = /^(?:wie\s*viel\s+(?:geld|lohn|gehalt|verdien\S*)\b.*|was\s
 /** « Ich brauche morgen frei » : der Tag geht mit in den Antrag (S5 24.12 ; vorher fragte Wily noch einmal danach). */
 const TAG_FREI = /(?:^|\s)((?:über)?morgen(?!s)|(?:am\s+)?(?:nächsten?\s+|kommenden?\s+)?(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag))(?=\s|$)/iu, ZIFFERN = /\d{1,2}\.\d{1,2}\./u;
 /** « Meine Stunden stimmen nicht » : wo man es richtig stellt, nicht noch einmal die Summe. « Wo trage ich meine Stunden ein? » */
+/** « Ich möchte meine Stunden am 15.12.2026 eintragen » : nur mit genanntem Tag, ohne Uhrzeit. */
+const STUNDEN_TAG = /^(?:bitte\s+)?(?:(?:ich\s+)?(?:möchte|will|muss|würde\s+gern\p{L}*)\s+)?(?:noch\s+)?(?:meine\s+|die\s+)?(?:arbeits)?(?:stunden|zeiten|zeit)\s+(?:für\s+(?:den\s+)?|vom\s+|am\s+|von\s+)?(heute|gestern|vorgestern|\d{1,2}\.\d{1,2}\.(?:\d{4})?|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)\s+(?:eintragen|nachtragen|erfassen|melden|aufschreiben)[.!]*$/iu;
 const STUNDEN_FALSCH = /\b(?:stunden\S*|zeit(?:en)?)\b.*\b(?:stimm\S*\s+(?:\S+\s+)?nicht|falsch|fehlerhaft|nicht\s+richtig)\b|^(?:mir|bei\s+mir)\s+fehlen\s+(?:\S+\s+)?stunden\b/iu, STUNDEN_WO = /^(?:wo|wie)\b.*\b(?:trag\S*|schreib\S*|erfass\S*|meld\S*)\s+(?:ich\s+)?.*\b(?:stunden|arbeitszeit(?:en)?|zeiten)\b/iu;
 const RATLOS = /^(?:ich\s+)?(?:versteh\S*\s+(?:das|es|dich|die\s+app)?\s*(?:nicht|nichts)|weiß\s+nicht(?:\s+weiter)?|komme?\s+nicht\s+weiter|brauche?\s+hilfe)[.!]*$|^hilf\s+mir[.!]*$/iu;
 const ANRUFEN = /\b(?:büro|dispo\S*|chef\S*|einsatzleit\S*|jemand\S*|verwaltung)\b.*\b(?:telefonier\S*|anrufen|sprechen|erreichen)\b/iu;
@@ -104,7 +108,7 @@ export function unterwegsMa(q, { welt = null, kontext, jetzt = new Date(), folge
   const problem = s ? "Öffne deine Schicht und tippe auf „Problem auf dieser Baustelle melden“." : "Geh auf Team, „Anträge & Belege“, „Problem melden“."; const melden = [schichtTaste(s), TEAM];
 
   if (/^Problem auf der Baustelle: Beinahe-Unfall\./u.test(q)) return null;
-  if (beinaheUnfall(q)) return { f: F(BEINAHE_KOPF, { mehr: ["Eingetragen ist noch nichts."], frage: "Soll ich es der Einsatzleitung melden?", chips: [{ text: "Ja, melden", frage: `Problem auf der Baustelle: Beinahe-Unfall. ${txt(q).replace(/[\s,]*\bschreib\S*\s+(?:das|es)\s+auf\b.*$/iu, "").replace(/^(?:Problem auf der Baustelle: )?Beinahe-Unfall\. /iu, "")}` }], gesten: melden }) };
+  if (beinaheUnfall(q)) return { f: F(beinaheKopf(q), { mehr: ["Eingetragen ist noch nichts."], frage: "Soll ich es der Einsatzleitung melden?", chips: [{ text: "Ja, melden", frage: `Problem auf der Baustelle: Beinahe-Unfall. ${txt(q).replace(/[\s,]*\bschreib\S*\s+(?:das|es|des|dat)\s+auf\b.*$/iu, "").replace(/^(?:Problem auf der Baustelle: )?Beinahe-Unfall\. /iu, "")}` }], gesten: melden }) };
   if ((UNFALL.test(q) || notfallJetzt(q)) && !FRAGE.test(q)) return { f: F("Zuerst helfen. Bei einer schweren Verletzung sofort 112 anrufen.", { mehr: ["Danach melden: im Bereich Team oben auf „Unfall“."], chips: [{ text: "Unfall melden", frage: "Arbeitsunfall melden" }], gesten: [TEAM] }) };   /* Z0 24.12 : die Karte « Arbeitsunfall melden » (ma6.js) steht gleich darunter */
   const da = warumDa(q, { maId: person.maId, F, heute: zu("heute", "Heute öffnen") }); if (da) return { f: da };
   const kommt = KOMME.exec(q.replace(/[.!]+$/u, "")); if (kommt) return { satz: `Bestätige meine Schicht ${/morgen|heute/iu.test(kommt[1]) ? kommt[1].toLowerCase() : `am ${kommt[1]}`}` };
@@ -120,6 +124,7 @@ export function unterwegsMa(q, { welt = null, kontext, jetzt = new Date(), folge
   if (HAUS_SACHE.test(q)) return { f: F("Das klärt das Büro.", { frage: "Soll ich es melden?", chips: [{ text: "Ja, melden", frage: `Schreib dem Büro: ${q}`, sofort: true }], gesten: [TEAM] }) };
   if (UNTERLAGEN.test(q) && !/\b(?:schicht|morgen|heute)\b/iu.test(q)) return { satz: "Welche Nachweise fehlen mir?" };
   if (STUNDEN_FALSCH.test(q)) return { f: F("Das kannst du selbst richtigstellen, Tag für Tag.", { mehr: ["Öffne „Stunden“, tippe auf den Tag und trag Beginn und Ende ein. Das Büro prüft es.", "Ist der Monat schon abgeschlossen? Dann frag auf der Schichtkarte bei der Lohnabteilung an."], gesten: [zu("stunden", "Stunden öffnen")], chips: [{ text: "Wie viele Stunden habe ich diesen Monat?", frage: "Wie viele Stunden habe ich diesen Monat?" }] }) };
+  { const m = STUNDEN_TAG.exec(q); if (m) return { satz: `Melde meine Ist-Zeiten ${/^(?:heute|gestern|vorgestern)$/iu.test(m[1]) ? `für ${m[1].toLowerCase()}` : `am ${m[1].replace(/^am\s+/iu, "")}`}` }; }   // MA-3 25.12 (S5) : der Tag ist genannt, die Karte fragt nur noch nach Beginn und Ende ; vorher ging eine Nachricht an die Disposition
   if (STUNDEN_WO.test(q)) return { f: F("Deine Zeiten trägst du selbst ein.", { mehr: ["Öffne „Stunden“, tippe auf den Tag und dann auf „Zeiten erfassen“."], gesten: [zu("stunden", "Stunden öffnen")] }) };
   if (folge && /^danke[.!]*$/iu.test(q)) return { f: F("Gern.") };
   if (TOILETTE.test(q)) return { f: F("Wo die Toilette ist, steht nicht in der App.", { mehr: ["Frag auf der Baustelle einen Kollegen."] }) };
@@ -138,16 +143,16 @@ export function unterwegsMa(q, { welt = null, kontext, jetzt = new Date(), folge
     if (TEAMFRAGE.test(q) && !CHEF.test(q) && !/\bansprechpartner\b/iu.test(q)) return { satz: iso === heute ? "Mit wem arbeite ich heute?" : "Mit wem arbeite ich morgen?" };
     if (CHEF.test(q)) return { satz: "Wen kann ich anrufen?" };
     if (GELDFRAGE.test(q) && !/^wann kommt mein geld/iu.test(q)) return { satz: "Wann kommt mein Geld?" };
-    if (LN.test(q) && /^(?:wo|was|ist|muss)\b/iu.test(q) && !/\b(?:bedeutet|heißt|gestern|woche|monat)\b/iu.test(q)) return { f: lnHeute(welt) };
+    if (LN.test(q) && !LN_ALLE.test(q) && /^(?:wo|was|ist|muss)\b/iu.test(q) && !/\b(?:bedeutet|heißt|gestern|woche|monat)\b/iu.test(q)) return { f: lnHeute(welt) };
     const frei = FREIFRAGE.exec(q); if (frei && /\S/.test(frei[1] + frei[2])) return { satz: `Muss ich ${txt(`${frei[1]} ${frei[2]}`.replace(/[?!]|(^|[^\d])\./g, "$1")).replace(/\s+/g, " ")} arbeiten?` };
     return null;
   }
-  if (ANDERER_KRANK.test(q)) return { f: F("Krank melden kann sich jeder nur selbst, in seiner App.", { mehr: [`Kommt jemand nicht zur Schicht? ${problem}`], gesten: melden }) };
+  if (ANDERER_KRANK.test(q)) return { klar: true, f: F("Krank melden kann sich jeder nur selbst, in seiner App.", { mehr: [`Kommt jemand nicht zur Schicht? ${problem}`], gesten: melden }) };
   if (CHEF.test(q)) return { satz: "Wen kann ich anrufen?" };
   if (NICHT_KRANK.test(q)) return { f: F("Dann sag es gleich der Einsatzleitung.", { mehr: [problem], gesten: melden }) };
   if (KRANK.test(q)) return null;   // « Bin krank » : Josan öffnet die Krankmeldung, wie bisher
   if (URLAUB.test(q) || WUNSCH_URLAUB.test(q)) { const t = ZIFFERN.test(q) ? null : TAG_FREI.exec(q); return { satz: t ? `Beantrage Urlaub für ${t[1].replace(/^am\s+/iu, "")}` : "Urlaub beantragen" }; }
-  if (STUNDEN.test(q)) return { f: F("Deine Zeiten trägst du selbst ein.", { mehr: [s && iso === heute ? "Öffne deine Schicht und trag Beginn und Ende ein." : "Öffne „Stunden“, tippe auf den Tag und dann auf „Zeiten erfassen“."], gesten: [s && iso === heute ? schichtTaste(s) : null, zu("stunden", "Stunden öffnen")] }) };
+  if (STUNDEN.test(q)) return { f: F("Deine Zeiten trägst du selbst ein.", { mehr: [s && iso === heute ? "Öffne deine Schicht und trag Beginn und Ende ein." : "Öffne „Stunden“, tippe auf den Tag und dann auf „Zeiten erfassen“."], gesten: [s && iso === heute ? schichtTaste(s) : null, zu("stunden", "Stunden öffnen")], ...(s && iso === heute ? { chips: [{ text: "Hier melden", frage: "Melde meine Ist-Zeiten für heute" }] } : {}) }) };
   if (SPAETER.test(q) && (ICH.test(q) || /^(?:bin|sind|komme?|kommen|steh\S*|hab\S*|verschlafen|stau)\b/iu.test(q))) return { f: F("Verstanden, du kommst später.", { mehr: [`Sag es der Einsatzleitung. ${problem}`], gesten: melden }) };
   if (FERTIG.test(q) && !NICHT_FERTIG.test(q) && s && iso === heute && !/^ich mache feierabend\b|\bum\b|\d|\b(?:wann|bald|gleich|später|erst|aber)\b/iu.test(q)) return { satz: "Ich mache Feierabend" };   // MA-3 24.12 : die Karte macht es, der Knopf bleibt
   if (FERTIG.test(q) && !NICHT_FERTIG.test(q)) return { f: F("Feierabend meldest du oben auf dieser Seite mit dem Knopf „Feierabend“.", { mehr: ["Der Knopf ist da, wenn du dich vor Ort gemeldet hast.", /\bum\b|\d/iu.test(q) ? "War die Zeit anders als im Plan? Trag sie in deiner Schicht ein." : ""], gesten: [schichtTaste(s)] }) };
@@ -156,7 +161,7 @@ export function unterwegsMa(q, { welt = null, kontext, jetzt = new Date(), folge
   if (LEUTE.test(q)) return { f: F("Leute teilt die Einsatzleitung ein.", { mehr: [`Sag ihr, wie viele fehlen. ${problem}`], gesten: melden }) };
   if (ICH.test(q) || /^(?:bin|kann|komme?|schaffe?|falle?)\b/iu.test(q)) if (KOMMT_NICHT.test(q) && TAGWORT.test(q)) { const w = /\b(?:am\s+)?((?:nächste[nr]?\s+)?(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag))\b/iu.exec(q), wt = w ? `am ${w[1].replace(/\p{L}+$/u, (x) => `${x[0].toUpperCase()}${x.slice(1).toLowerCase()}`)}` : !tage && tagGesagt(q) ? tagGesagt(q) : iso === heute ? "heute" : tage === 2 ? "übermorgen" : "morgen"; return { f: F(iso === heute || w ? `Verstanden, du kommst ${wt} nicht.` : "Verstanden, du kommst nicht.", { frage: "Bist du krank?", chips: [{ text: "Ja, krank melden", frage: wt === "heute" ? "Ich bin krank" : `Ich bin ab ${wt.replace(/^am /u, "")} krank` }, { text: "Nein, nicht krank", frage: wt === "heute" ? "Ich bin nicht krank und komme nicht" : `Ich bin nicht krank und komme ${wt} nicht` }], gesten: melden }) }; }   /* MA-3 24.12 : der gesagte Tag bleibt, auch in den zwei Knöpfen ; vorher galt immer heute */
   if (PAUSE.test(q)) return { f: F("Die Pause musst du nicht melden.", { mehr: ["Sie wird nach der Pausenregel abgezogen. Welche gilt, steht bei „Stunden“."], gesten: [zu("stunden", "Stunden öffnen")] }) };
-  if (KUNDE_SIGN.test(q) || (LN.test(q) && !/\bfehlt\s+mir\b|\b(?:gestern|vorgestern|woche|monat)\b|\bam\s+\p{L}*(?:\d|tag\b|mittwoch)/iu.test(q))) return { f: lnHeute(welt) };
+  if (KUNDE_SIGN.test(q) || (LN.test(q) && !LN_ALLE.test(q) && !/\bfehlt\s+mir\b|\b(?:gestern|vorgestern|woche|monat)\b|\bam\s+\p{L}*(?:\d|tag\b|mittwoch)/iu.test(q))) return { f: lnHeute(welt) };
   if (DING_FEHLT.test(q) && !/^Problem auf der Baustelle:|(?:^|\s)(?:sakra|sipo|posten|sicherungsaufsicht|aufsicht|polier|kollege|teamleiter)(?!\p{L})/iu.test(q)) {   /* ein Mensch ist kein Material */ const n = dingIm(q); if (n && !KEIN_DING.test(n)) return { f: F("Das meldest du der Materialwirtschaft.", { mehr: ["Geh auf Team, „Anträge & Belege“, „Problem melden“, „Material“.", "Hattest du es selbst ausgeliehen? Dann melde den Verlust im Bereich Material."], gesten: [TEAM, zu("material", "Material öffnen")] }) }; }
   return null;
 }

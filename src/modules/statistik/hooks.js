@@ -170,8 +170,8 @@ export function monatsSpanne(von, bis) {
 // (Lignes neutres : le corps garde ses numéros, que le registre des liens cite.)
 export async function statistikDatenLaden() {
   // Wortlaut §20 : « le statistiker doit avoir en sa possession TOUT LES
-  // KOSTEN ». Six domaines produisent de l'argent — on les lit tous.
-  const [st, vw, fp, mat, fuelreq, tbZuordnung, sd, uk, ukZu, ukVer, ukZahl, finanzen, abzuege, abschluss] = await Promise.all([
+  // KOSTEN ». Six domaines produisent de l'argent — on les lit tous. 25.12.2026 : `await null` laisse d'abord marquer toutes les files périmées ; la Statistik, relancée la première, relisait sinon le vieux Fuhrpark et la vieille Verwaltung (gardés 30 s)
+  await null; const [st, vw, fp, mat, fuelreq, tbZuordnung, sd, uk, ukZu, ukVer, ukZahl, finanzen, abzuege, abschluss] = await Promise.all([
     statistikRepository.uebersicht(),
     queryClient.fetchQuery({ queryKey: ["verwaltung", "uebersicht"], queryFn: () => verwaltungRepository.uebersicht() }), // W2 P12 (26.10.2026) : la requête CANONIQUE de la source,
     queryClient.fetchQuery({ queryKey: ["fuhrpark", "uebersicht"], queryFn: () => fuhrparkRepository.uebersicht() }), // partagée avec l'écran du domaine : une invalidation

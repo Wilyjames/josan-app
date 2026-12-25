@@ -75,8 +75,12 @@ histoire_complete() {
   if [ "$(git rev-parse --is-shallow-repository 2>/dev/null)" != "true" ]; then
     return 0
   fi
-  echo "session-start : git fetch --unshallow (clone superficiel, sinon ~20 faux rouges)…"
-  if git fetch --unshallow --quiet origin; then
+  # 25.12.2026 : l'histoire entière pesait plus de 7 Go. Le fetch était coupé avant
+  # la fin, laissait 7 Go (tmp_pack_*) à chaque reprise, et npm ci ne venait jamais.
+  # `blob:none` : tous les commits, les fichiers anciens viennent quand on les lit
+  # (57 s, 300 Mo). `timeout` l'arrête en douceur : git efface alors ses restes.
+  echo "session-start : histoire légère (clone superficiel, sinon ~20 faux rouges)…"
+  if timeout 300 git fetch --unshallow --filter=blob:none --quiet origin; then
     echo "session-start : histoire complète."
   else
     echo "session-start : unshallow en ECHEC — les essais à ancre git seront rouges SANS etre un defaut d'app."

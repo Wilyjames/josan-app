@@ -30,10 +30,15 @@ describe("Unterkunft", () => {
 });
 describe("Fahrgemeinschaft", () => {
   const f = { id: "f1", datum: DI, baustelle: "Testort Bf", status: "Bestätigt", fahrer: { maId: "a", name: "Ada Alt" }, mitfahrer: [{ maId: "b", name: "Bo Bach" }] }, w = { weeks, heute, fgs: [f] };
+  it("ablehnen : wer ohne gültigen Führerschein ohne Fahrt bleibt, wird genannt, mit einem Schritt ; sonst kein geratenes « jede für sich »", () => {
+    const n = (scheine) => vierFolge("fg_nein", { v: f }, { ...w, scheine }), alle = n({}); expect(alle).toMatchObject({ zahl: "2", knopf: "Aufgabe anlegen" }); echt(alle); expect(alle.schritte[0].loesung).toBe("aufgabe-fahrt"); expect(alle.was).toContain("keinen gültigen Führerschein");
+    expect(n(null)).toMatchObject({ art: "ruhig" }); expect(n(null).satz).toContain("2 Personen haben dann keine gemeinsame Fahrt"); expect(vierFolge("fg_nein", { v: { ...f, datum: "2020-01-01" } }, { ...w, scheine: {} }).art).toBe("ruhig");
+  });
   it("auflösen : nur wer dort arbeitet, zählt ; vorbei : ruhig ; Woche nicht gelesen : nichts", () => {
     const s = vierFolge("fg_aufloesen", { f }, w); expect(s).toMatchObject({ zahl: "2", knopf: "Aufgabe anlegen" }); echt(s); expect(vierFolge("fg_aufloesen", { f: { ...f, mitfahrer: [], fahrer: { name: "Zed" } } }, w).art).toBe("ruhig"); expect(vierFolge("fg_aufloesen", { f: { ...f, datum: "2020-01-01" } }, w).satz).toContain("vorbei"); expect(vierFolge("fg_aufloesen", { f: { ...f, datum: "2099-01-01" } }, w)).toBeNull();
   });
   it("aussteigen, Fahrer wechseln, Vorschlag ablehnen", () => {
+    for (const s of [vierFolge("fg_aussteigen", { f, person: f.mitfahrer[0] }, w), vierFolge("fg_fahrer", { f, neu: f.mitfahrer[0] }, w)]) { expect(s).toMatchObject({ knopf: "Aufgabe anlegen" }); expect(s.schritte[0].loesung).toBe("aufgabe-fahrt"); echt(s); }
     expect(vierFolge("fg_aussteigen", { f, person: f.mitfahrer[0] }, w).zahl).toBe("Bo Bach"); expect(vierFolge("fg_aussteigen", { f, person: { name: "Zed" } }, w).art).toBe("ruhig"); expect(vierFolge("fg_fahrer", { f, neu: f.mitfahrer[0] }, w).zahl).toBe("Ada Alt");
     expect(vierFolge("fg_fahrer", { f, neu: { maId: "z", name: "Zed" } }, { ...w, fgs: [f, { ...f, id: "f2", baustelle: "Nord", fahrer: { maId: "z", name: "Zed" }, mitfahrer: [] }] }).was).toContain("schon nach Nord"); expect(vierFolge("fg_fahrer", { f, neu: f.mitfahrer[0] }, { ...w, scheine: {} }).was).toBe("hat keinen Führerschein in der App"); expect(vierFolge("fg_nein", { v: { ...f, kmErsparnis: 41.6 } }, w).satz).toContain("42 km");
   });
@@ -49,5 +54,12 @@ describe("Abweichung und Rechnung", () => {
   it("der Knopf steht auch da, wenn der Schritt eine Aufgabe ist", async () => { const V = await import("../../../lib/verlauf.js"); V.setVerlaufAkteur({ drole: "lnb", name: "T" }); expect((await duerfen(vierFolge("re_nein", { e: { title: "Testort Bf" } }).schritte)).length).toBe(1); V.setVerlaufAkteur(null); });
   it("jede Geste, die ein Schirm nennt, gibt es", async () => {
     const fs = await import("node:fs"), l = ["unterkunft/components/UnterkunftHaeuser.jsx", "unterkunft/components/UnterkunftVertraege.jsx", "fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx", "fahrgemeinschaft/components/FgVorschlaege.jsx", "audit/components/NkRegister.jsx", "ln/hooks.js"].flatMap((p) => [...fs.readFileSync(`src/modules/${p}`, "utf8").matchAll(/"((?:uk|fg|nk|re)_[a-z_]+)"/gu)].map((m) => m[1])).filter((x) => !/^re_[a-z]+_/u.test(x)); expect(VIER_GESTEN.filter((g) => !l.includes(g))).toEqual([]);
+  });
+  it("nach der Geste des Schirms geht nur die Lösung zurück, und das steht da", async () => {
+    const { wegGehen } = await import("../haus1225.js"), { getanVon } = await import("../getan.js"), { direktZurueck } = await import("../direkt.js");
+    const tun = { ausfuehren: async () => ({ ok: true, text: "In deinen Aufgaben", getan: ["x"], nicht: [], zurueck: { porte: "p" } }), zuruecknehmen: async () => ({ ok: true }) }, S = [{ ursache: "rechnung", loesung: "aufgabe-rechnung", dinge: ["x"] }];
+    await wegGehen(S, { tun, zeigen: () => {}, id: "a", tat: "Aufheben" }); expect(getanVon("a").knopf).toBe("Aufgabe zurücknehmen"); await direktZurueck("a", getanVon("a")); expect(getanVon("a").text).toBe("Die Aufgabe ist zurückgenommen. „Aufheben“ bleibt.");
+    await wegGehen([{ ursache: "bett", loesung: "bett-buchen", dinge: ["x"] }], { tun, zeigen: () => {}, id: "b", tat: "Löschen" }); expect(getanVon("b").knopf).toBe("Lösung zurücknehmen");
+    await wegGehen(S, { tun, zeigen: () => {}, id: "c" }); expect(getanVon("c").knopf).toBe("Rückgängig"); await direktZurueck("c", getanVon("c")); expect(getanVon("c").text).toBe("Zurückgenommen.");
   });
 });

@@ -2965,168 +2965,168 @@
    "schritt": 1,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.glockeMaQuittieren",
    "schritt": 1,
    "stufe": 3,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.glockeMaQuittieren",
    "schritt": 1,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.glockeMaQuittieren",
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.glockeMaQuittieren",
    "schritt": 2,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.glockeMaQuittieren",
    "schritt": 2,
    "stufe": 3,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.glockeMaQuittieren",
    "schritt": 2,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.glockeMaQuittieren",
    "schritt": 2,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.glockeMaQuittieren",
    "schritt": 3,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.glockeMaQuittieren",
    "schritt": 3,
    "stufe": 3,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.glockeMaQuittieren",
    "schritt": 3,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.glockeMaQuittieren",
    "schritt": 3,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.glockeMaQuittieren",
    "schritt": 4,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.glockeMaQuittieren",
    "schritt": 4,
    "stufe": 3,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.glockeMaQuittieren",
    "schritt": 4,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.glockeMaQuittieren",
    "schritt": 4,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.glockeMaQuittieren",
    "schritt": 5,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.glockeMaQuittieren",
    "schritt": 5,
    "stufe": 3,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.glockeMaQuittieren",
    "schritt": 5,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.glockeMaQuittieren",
    "schritt": 5,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.schichtAvisEntscheiden",
    "schritt": 1,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.schichtAvisEntscheiden",
    "schritt": 1,
    "stufe": 3,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.schichtAvisEntscheiden",
    "schritt": 1,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.schichtAvisEntscheiden",
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.schichtAvisEntscheiden",
@@ -3161,308 +3161,308 @@
    "schritt": 1,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.quittungKorrigieren",
    "schritt": 1,
    "stufe": 3,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.quittungKorrigieren",
    "schritt": 1,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.quittungKorrigieren",
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.quittungKorrigieren",
    "schritt": 2,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.quittungKorrigieren",
    "schritt": 2,
    "stufe": 3,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.quittungKorrigieren",
    "schritt": 2,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.quittungKorrigieren",
    "schritt": 2,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.quittungKorrigieren",
    "schritt": 3,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.quittungKorrigieren",
    "schritt": 3,
    "stufe": 3,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.quittungKorrigieren",
    "schritt": 3,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.quittungKorrigieren",
    "schritt": 3,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.quittungKorrigieren",
    "schritt": 4,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.quittungKorrigieren",
    "schritt": 4,
    "stufe": 3,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.quittungKorrigieren",
    "schritt": 4,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.quittungKorrigieren",
    "schritt": 4,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.glockeDispoBearbeiten",
    "schritt": 1,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.glockeDispoBearbeiten",
    "schritt": 1,
    "stufe": 3,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.glockeDispoBearbeiten",
    "schritt": 1,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.glockeDispoBearbeiten",
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.glockeDispoBearbeiten",
    "schritt": 2,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.glockeDispoBearbeiten",
    "schritt": 2,
    "stufe": 3,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.glockeDispoBearbeiten",
    "schritt": 2,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.glockeDispoBearbeiten",
    "schritt": 2,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.glockeDispoBearbeiten",
    "schritt": 3,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.glockeDispoBearbeiten",
    "schritt": 3,
    "stufe": 3,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.glockeDispoBearbeiten",
    "schritt": 3,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.glockeDispoBearbeiten",
    "schritt": 3,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.glockeDispoBearbeiten",
    "schritt": 4,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.glockeDispoBearbeiten",
    "schritt": 4,
    "stufe": 3,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.glockeDispoBearbeiten",
    "schritt": 4,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.glockeDispoBearbeiten",
    "schritt": 4,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.glockeDispoBearbeiten",
    "schritt": 5,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.glockeDispoBearbeiten",
    "schritt": 5,
    "stufe": 3,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.glockeDispoBearbeiten",
    "schritt": 5,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.glockeDispoBearbeiten",
    "schritt": 5,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.glockeDispoBearbeiten",
    "schritt": 6,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.glockeDispoBearbeiten",
    "schritt": 6,
    "stufe": 3,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.glockeDispoBearbeiten",
    "schritt": 6,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.glockeDispoBearbeiten",
    "schritt": 6,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.meldungAnDispo",
    "schritt": 1,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.meldungAnDispo",
    "schritt": 1,
    "stufe": 3,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.meldungAnDispo",
    "schritt": 1,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.meldungAnDispo",
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.meldungAnDispo",
@@ -3497,112 +3497,112 @@
    "schritt": 1,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.pushEinrichten",
    "schritt": 1,
    "stufe": 3,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.pushEinrichten",
    "schritt": 1,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.pushEinrichten",
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.pushEinrichten",
    "schritt": 2,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.pushEinrichten",
    "schritt": 2,
    "stufe": 3,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.pushEinrichten",
    "schritt": 2,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.pushEinrichten",
    "schritt": 2,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.pushEinrichten",
    "schritt": 3,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.pushEinrichten",
    "schritt": 3,
    "stufe": 3,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.pushEinrichten",
    "schritt": 3,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.pushEinrichten",
    "schritt": 3,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.pushEinrichten",
    "schritt": 4,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.pushEinrichten",
    "schritt": 4,
    "stufe": 3,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.pushEinrichten",
    "schritt": 4,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.pushEinrichten",
    "schritt": 4,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-66) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:55-68) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
   },
   {
    "ablauf": "D4.notifications.sitzungZustellung",

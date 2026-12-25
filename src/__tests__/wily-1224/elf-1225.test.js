@@ -31,3 +31,8 @@ it("eine Datei aus vielen : PDF und Foto hintereinander, was fehlt, wird genannt
   const r = await zusammenlegen([{ fileId: "x" }, { fileId: "y" }, { fileId: "weg", titel: "Testdorf BÜ" }], { lesen: async (i) => F[i] || null, bild: async () => pdf(1) }); expect([r.drin, r.nicht.map((x) => x.titel), (await PDFDocument.load(r.bytes)).getPageCount()]).toEqual([2, ["Testdorf BÜ"], 3]);
   expect((await zusammenlegen([{ fileId: "weg" }], { lesen: async () => null })).bytes).toBe(null); expect((await elf1225Tueren().lnSammelPdf({ posten: [], profil: "fahrgemeinschaft" })).ok).toBe(false); expect((await elf1225Tueren().materialLieferschein({ ort: "Probeheim Strecke", profil: "fahrgemeinschaft" })).ok).toBe(false);
 });
+
+it("die Abweichung behält, wann es war (A5)", () => {
+  expect(satz("nu, schreib uff dass de Alba ohne Weste am Gleis stand, heute früh, Testdorf", "qm")).toBe("Leg einen Mangel in Testdorf BÜ an: Alba Testmann war ohne Warnweste am Gleis, heute früh");
+  expect(satz("Schreib auf, dass Alba in Testdorf ohne Helm gearbeitet hat", "qm")).toBe("Leg einen Mangel in Testdorf BÜ an: Alba Testmann war ohne Helm am Gleis");
+});

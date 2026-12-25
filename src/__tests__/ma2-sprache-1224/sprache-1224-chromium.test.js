@@ -7,7 +7,7 @@ let B = null, page = null;
 beforeAll(async () => { B = await chromiumOeffnen(); if (!B.browser) return; page = await B.seite(await szeneBauen({ ressourcen: true })); await page.waitForFunction(() => window.__bereit === true); }, 120000);
 afterAll(async () => { if (B && B.browser) await B.browser.close(); });
 const SAETZE = {
-  fuhrpark: [["tüv caddy", /Caddy.*TÜV.*10\.01\.2028/], ["wer sitzt grad im sprinter", /Sprinter\) fährt mit Max Muster/], ["caddy an anna musterfrau ab montag", /Fahrzeug zuweisen.*Anna Musterfrau/]],
+  fuhrpark: [["tüv caddy", /Caddy.*TÜV.*10\.01\.2028/], ["wer sitzt grad im sprinter", /Sprinter\) fährt mit Max Muster/], ["caddy an anna musterfrau ab montag", /Fahrzeug (?:zuweisen|ab einem Tag).*Anna Musterfrau/]],
   material: [["hamwa noch absperrband", /Absperrband 3 Rollen im Lager/], ["bestell 20 warnbaken", /Material nachbestellen.*Warnbake/]],
   unterkunft: [["wo pennt max", /Max Muster wohnt.*Haus Muster/], ["is die miete bezahlt", /2 Mieten sind offen/]],
   fahrgemeinschaft: [["freie plätze", /2 Plätze sind noch frei/], ["anna fährt morgen bei max mit", /Mitfahrer eintragen/]],

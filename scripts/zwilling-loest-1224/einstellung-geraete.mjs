@@ -1,6 +1,6 @@
 // ZWILLING-SMART-3 · 25.12.2026 — REGLER-100 n° 2 in der montierten App (erfundene Welt, Schlüssel zwilling:einstellung_sofort_1225) : ein Gerät stellt eine Frist, zwei andere folgen ohne Neuladen.
 // Das Signal ist das echte des Servers (Migration 20261224019300) : realtime.send schreibt hier in eine Liste, die Bank stellt es den Geräten zu, die das Thema abonniert haben. SCHLUESSEL=aus : die Gegenprobe.
-//  KARTE=<cles.tsv> BANK_TMP=<dossier> DIST=<dist> [BREITE=390] [SCHLUESSEL=aus] node scripts/zwilling-loest-1224/einstellung-geraete.mjs <dossier>
+//  KARTE=<cles.tsv> BANK_TMP=<dossier> DIST=<dist> [BREITE=390] [SCHLUESSEL=aus] [ZWEITES=chefin] node scripts/zwilling-loest-1224/einstellung-geraete.mjs <dossier>
 import fs from "node:fs"; import path from "node:path";
 import { bankStarten } from "../planspiel-abnahme-1222/bank.mjs";
 const [aus = "geraete"] = process.argv.slice(2), B = Number(process.env.BREITE) || 1440, AN = process.env.SCHLUESSEL !== "aus", K = "zwilling:einstellung_sofort_1225", THEMA = "zwilling_einstellung", L = {}; fs.mkdirSync(aus, { recursive: true });
@@ -19,7 +19,7 @@ const foto = async (s, n) => { for (const d of [false, true]) { await s.page.eva
 const setze = async (s, w) => { await s.page.locator(`${ZEILE} [data-geste="frist-waehlen"]`).click(); if (w == null) await s.page.getByRole("button", { name: "Auf Standard zurück" }).click(); else { await s.page.getByRole("textbox", { name: "Wert" }).fill(String(w)); await s.page.locator('[data-geste="frist-speichern"]').click(); } await s.ruhig(8000); };
 const zahl = (s, n) => s.rufe.filter((r) => String(r[1]).includes(n)).length;
 try {
-  const a = await auf({ drole: "chefin", breite: B }), b = await auf({ drole: "chefin", breite: 390 }), c = await auf({ drole: "einsatzleiter", breite: B });
+  const a = await auf({ drole: "chefin", breite: B }), b = await auf({ drole: process.env.ZWEITES || "master", breite: 390 }), c = await auf({ drole: "einsatzleiter", breite: B });
   await fristen(a); await fristen(b); await c.geh("/assistent"); await c.page.evaluate(() => { const x = document.querySelector('[data-anker="assistent.reiter-smart"]'); if (x) x.click(); }); await c.ruhig(20000, 3000);
   L.vorher = [await wert(a), await wert(b)]; gut("ohne Einstellung zeigen beide den Standard", /72/.test(L.vorher[0]) && /72/.test(L.vorher[1]), JSON.stringify(L.vorher)); await q("delete from realtime.probe");
   gut("wer zuhört", geraete.every((s) => s.kanaele.has(`realtime:${THEMA}`) === AN), JSON.stringify(geraete.map((s) => s.kanaele.has(`realtime:${THEMA}`))));

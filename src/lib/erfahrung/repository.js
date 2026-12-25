@@ -38,7 +38,7 @@ import { queryClient } from "../../data/queryClient.js";
 import { DROLE_LABEL, istProfil } from "../roles.js";
 import {
   LEHREN_KEY, LEHREN_BEREICH, lehrePruefen, lehreId, normGeltung, normQuelle,
-  lehreGelesen, lehreStand, naechsterRang, lehreRefus,
+  lehreGelesen, lehreStand, bestaetigtAm, naechsterRang, lehreRefus,
 } from "./lehren.js";
 
 import { darfAlleLehren, lehrenEigeneAn, lehreMeine, meinKonto, nurEigeneLehren } from "./lehrenEigen1224.js";
@@ -240,7 +240,31 @@ const _lehrenRoh = {
     invalidiere();
     return { art: "wiedergeoeffnet", lehre: gelesen(neu) };
   },
+
+  /**
+   * ④ « STIMMT NOCH » (JUMEAU-3, 25.12.2026) : la leçon reste active, sa prochaine prüfung repart d'aujourd'hui.
+   *  Le retour ajoute un événement, il n'efface pas la confirmation. @rueckweg lehreBestaetigungZurueck
+   *  Aucune cloche neuve : la question elle-même disparaît (ou revient) là où elle se lit.
+   *  @leser bestaetigtAm src/lib/erfahrung/lehreRevision1225.js
+   */
+  async lehreBestaetigen({ id, von = null, drole = null, jetzt = null } = {}) { return pruefung(id, "bestaetigt", { von, drole, jetzt }); },
+  /** Le retour de ④ : la question revient dans « Das habe ich gelernt ».
+   *  @leser bestaetigtAm src/lib/erfahrung/lehreRevision1225.js */
+  async lehreBestaetigungZurueck({ id, zu, von = null, drole = null, jetzt = null } = {}) { return pruefung(id, "bestaetigung_zurueck", { von, drole, jetzt, zu }); },
 };
+async function pruefung(id, art, { von, drole, jetzt, zu = null }) {
+  const rohAlt = await sGet(LEHREN_KEY, null); if (rohAlt == null && !frischGelesen(LEHREN_KEY)) return lehreRefus("speicher_stumm");
+  const alt = nurListe(rohAlt), l = findeL(alt, id); if (!l) return lehreRefus("unbekannte_lehre", { id: txt(id) || null });
+  if (fremde(l)) return lehreRefus("nicht_eigene"); if (lehreStand(l) === "geschlossen") return lehreRefus("schon_geschlossen");
+  const { person, rolle } = handelnde(von, drole), am = txt(jetzt) || new Date().toISOString();
+  //  Second clic, second onglet : la réponse du même jour (ou le même retour) est déjà là. Rien de plus au magasin ni au Verlauf.
+  const schon = zu ? (nurListe(l.ereignisse).find((e) => e && e.art === art && txt(e.zu) === txt(zu)) || {}).am : art === "bestaetigt" && String(bestaetigtAm(l) || "").slice(0, 10) === am.slice(0, 10) ? bestaetigtAm(l) : null;
+  if (schon) return { art, am: schon, unveraendert: true, lehre: gelesen(l) };
+  const neu = { ...l, ereignisse: [...nurListe(l.ereignisse), { art, am, von: person || null, rolle: rolle || null, ...(zu ? { zu: txt(zu) } : {}) }] };
+  await sSet(LEHREN_KEY, alt.map((x) => (x.id === l.id ? neu : x)));
+  await spure({ aktion: art === "bestaetigt" ? "lehre_bestaetigt" : "lehre_bestaetigung_zurueck", akteur: person, rolle: DROLE_LABEL[rolle] || rolle, ref: l.id, details: { bereich: l.bereich } });
+  invalidiere(); return { art, am, lehre: gelesen(neu) };
+}
 
 export const _lehrenRepositoryRoh = _lehrenRoh;
 
@@ -250,7 +274,7 @@ export const _lehrenRepositoryRoh = _lehrenRoh;
 const nurEigeneLehren0 = () => nurEigeneLehren();
 export const lehrenRepository = seriellesRepository(LEHREN_KEY, _lehrenRoh, {
   nurLesen: ["liste", "holen"],
-  wache: torWache("erfahrung", { auch: { lehreSchreiben: nurEigeneLehren0, lehreSchliessen: nurEigeneLehren0, lehreWiederoeffnen: nurEigeneLehren0 } }),
+  wache: torWache("erfahrung", { auch: { lehreSchreiben: nurEigeneLehren0, lehreSchliessen: nurEigeneLehren0, lehreWiederoeffnen: nurEigeneLehren0, lehreBestaetigen: nurEigeneLehren0, lehreBestaetigungZurueck: nurEigeneLehren0 } }),
 });
 
 /** Le domaine, nommé pour les bancs et les écrans. */

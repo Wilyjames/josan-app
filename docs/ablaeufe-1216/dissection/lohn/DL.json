@@ -343,7 +343,7 @@
    8
   ],
   "fichiers": 306,
-  "lignes": 56235
+  "lignes": 56239
  },
  "gestes": [
   {
@@ -1163,7 +1163,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "lohn",
-   "recht": "src/modules/lohn/fuhrparkAbzug.js:131",
+   "recht": "src/modules/lohn/fuhrparkAbzug.js:151",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -1181,7 +1181,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "lohn",
-   "recht": "src/modules/lohn/fuhrparkAbzug.js:131",
+   "recht": "src/modules/lohn/fuhrparkAbzug.js:151",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -6600,7 +6600,7 @@
       "mitarbeiter (Glocke)",
       "fuhrpark (Glocke)"
      ],
-     "rechtZeile": "src/modules/lohn/fuhrparkAbzug.js:131",
+     "rechtZeile": "src/modules/lohn/fuhrparkAbzug.js:151",
      "stufen": {
       "1": "Regler ohne Wirkung: kein Code informiert vor der Geste; der Zwilling muesste eine Glocke/Kachel an dispo:lohn senden.",
       "2": "Vorschlag des Fuhrparks mit Beleg in der Liste.",
@@ -6631,7 +6631,7 @@
      "beleg": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:49",
      "schreibt": "state:lohnabzug_fuhrpark (abgelehnt) + Glocke",
      "auch": [],
-     "rechtZeile": "src/modules/lohn/fuhrparkAbzug.js:131",
+     "rechtZeile": "src/modules/lohn/fuhrparkAbzug.js:151",
      "stufen": {
       "1": "Regler ohne Wirkung: kein Code informiert vor der Geste; der Zwilling muesste eine Glocke/Kachel an dispo:lohn senden.",
       "2": "Regler ohne Wirkung: kein Vorschlag wird vorbereitet; der Zwilling muesste den Entwurf der Geste vorbefuellen.",

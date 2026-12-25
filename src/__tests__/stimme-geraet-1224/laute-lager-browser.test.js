@@ -22,9 +22,9 @@ afterAll(async () => { await b?.close(); srv?.close(); });
 it("la liste dit les fichiers servis ; gardés une fois, contrôlés, rendus hors réseau", async () => {
   for (const s of [LISTE.motor, ...LISTE.teile]) { const x = fs.readFileSync(path.join("public", LISTE.basis, s.datei)); expect(x.length).toBe(s.bytes); expect(x.length).toBeLessThan(25 * 1024 * 1024); expect(createHash("sha256").update(x).digest("hex")).toBe(s.sha); }
   const c = await b.newContext(), p = await c.newPage(); await p.goto(basis); expect(await p.evaluate(() => G.stand())).toMatchObject({ kann: true, da: false }); expect(n).toEqual([]);
-  expect(await p.evaluate(() => G.datei("espeak-ng.js").catch((e) => e.code))).toBe("fehlt");
-  kaputt = true; expect(await p.evaluate(() => G.laden().catch((e) => e.code))).toBe("beschaedigt"); kaputt = false; expect((await p.evaluate(() => G.stand())).da).toBe(false); await p.waitForTimeout(3000);
+  expect(await p.evaluate(() => G.datei("espeak-ng.wasm").catch((e) => e.code))).toBe("fehlt");
+  kaputt = true; expect(await p.evaluate(() => G.laden().catch((e) => e.code))).toBe("beschaedigt"); kaputt = false; expect((await p.evaluate(() => G.stand())).da).toBe(false); await p.waitForTimeout(3000); await p.evaluate(() => G.loeschen());   // l'autre fichier a pu arriver au dernier essai, après la panne
   n = []; await p.evaluate(() => G.laden()); expect(n.length).toBe(2); await c.route("**/stimme/**", (r) => r.abort()); await p.reload();
-  expect(await p.evaluate(async (d) => Promise.all(d.map(async (x) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", await (await G.datei(x)).arrayBuffer()))].map((y) => y.toString(16).padStart(2, "0")).join(""))), ["espeak-ng.js", "espeak-ng.wasm"])).toEqual([LISTE.motor.sha, LISTE.teile[0].sha]);
+  expect(await p.evaluate(async (d) => Promise.all(d.map(async (x) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", await (await G.datei(x)).arrayBuffer()))].map((y) => y.toString(16).padStart(2, "0")).join(""))), [LISTE.motor.datei, "espeak-ng.wasm"])).toEqual([LISTE.motor.sha, LISTE.teile[0].sha]);
   expect(n.length).toBe(2); expect(await p.evaluate(async () => { await G.loeschen(); return (await G.stand()).da; })).toBe(false); await c.close();
 }, 60000);

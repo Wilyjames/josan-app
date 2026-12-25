@@ -23,7 +23,7 @@ const NUMMER = /\b(?:nummer|nr\.?)\s*(\d{1,2})\b/iu;
 /** Un seul dossier : le titre entier ou son début entre guillemets, sinon la Baustelle, sinon les mots dits, « Nummer 2 » dans la liste montrée ; un seul dossier possible et rien de nommé : celui-là. */
 export function vorgangWahl(kopf, l) {
   const k = klein(kopf.replace(/["„“”»«]/gu, "")), gesagt = klein((/["„“»«]([^"„“”»«]{4,})["“”»«]/u.exec(kopf) || [])[1]);
-  const stufen = [(n) => klein(n.titel).length > 3 && (k.includes(klein(n.titel)) || (gesagt && klein(n.titel).includes(gesagt))), (n) => ortVon(n) && k.includes(klein(ortVon(n))), (n) => { const w = worte(kopf); return w.some((x) => enthaelt(`${ortVon(n)} ${txt(n.titel)}`, x)); }];
+  const stufen = [(n) => klein(n.titel).length > 3 && (k.includes(klein(n.titel)) || (gesagt && klein(n.titel).includes(gesagt))), (n) => ortVon(n) && k.includes(klein(ortVon(n))), (n) => { const w = worte(kopf); return w.some((x) => enthaelt(`${ortVon(n)} ${txt(n.titel)} ${L(n.massnahmen).map((m) => txt(m && (m.text || m.titel || m.beschreibung))).join(" ")}`, x)); }];
   let t = []; for (const f of stufen) { t = l.filter(f); if (t.length) break; }
   if (t.length > 1) { const w = worte(kopf), p = t.map((n) => ({ n, z: w.filter((x) => enthaelt(`${ortVon(n)} ${txt(n.titel)}`, x)).length })), z = Math.max(...p.map((x) => x.z)); t = p.filter((x) => x.z === z).map((x) => x.n); }
   const nr = NUMMER.exec(kopf), liste = t.length ? t : l; if (nr && liste.length > 1) { const n = liste[Number(nr[1]) - 1]; if (n) return { n }; }

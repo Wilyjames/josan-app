@@ -57,7 +57,7 @@ export default function MaterialBlattBs({ mein = [], artikelVon = () => null, on
                       {m.name + " · " + m.menge + " " + ((a && a.einheit) || m.einheit || "Stück")}
                     </b>
                     <small>
-                      {(a ? matArtikelCode(a) : m.artikelId) + (m.seit ? " · seit " + kurzTag(m.seit) : "") + (m.rueckgabeBis ? " · zurück bis " + berlinDatum(m.rueckgabeBis) : "")}
+                      {[a ? matArtikelCode(a) : m.artikelId && m.artikelId !== "undefined" ? m.artikelId : "ohne Nummer", m.seit && "seit " + kurzTag(m.seit), m.rueckgabeBis && "zurück bis " + berlinDatum(m.rueckgabeBis)].filter(Boolean).join(" · ")}
                     </small>
                   </span>
                   <svg className="mx-i mx-chev" viewBox="0 0 24 24" aria-hidden="true">
