@@ -82,7 +82,7 @@ export function besser(s, welt, jetzt = new Date(), drole = null) {
 /**
  *  @returns `null` : tout est sur la carte · sinon { art, text, wege }
  */
-export function deckung(saetze, b, { welt = null, jetzt = new Date(), kontext = null, leute = [], genannte = () => [] } = {}) {
+export function deckung(saetze, b, { welt = null, jetzt = new Date(), kontext = null, leute = [], genannte = () => [], roh = null } = {}) {
   const worte = (saetze || []).map((x) => txt(x).replace(TACH, "$1tag")).filter(Boolean), s = worte.join(" . "), selbst = worte.at(-1) || ""; if (!s || !b || !b.auftrag) return null;
   const a = b.auftrag, titel = txt(b.titel || a.titel), Z = zeilenVon(b), ma = !(kontext && kontext.drole);
   const nein = (art, text, dazu = [], o = {}) => ({ art, text, wege: wege(selbst, { kontext, jetzt, dazu, ...o }) });
@@ -108,8 +108,8 @@ export function deckung(saetze, b, { welt = null, jetzt = new Date(), kontext = 
   for (const [name, re, ok] of SACHEN) if (re.test(s) && !ok.test(K)) return nein("sache", `„${name}“ finde ich in „${titel}“ nicht wieder.`, besser(s, welt, jetzt, kontext && kontext.drole));
   const gr = /(?:^|[\s,])(x{1,3}\s?l|xs)(?=[\s,.!]|$)/iu.exec(s); if (gr && !eng.includes(klein(gr[1]).replace(/\s/gu, ""))) return nein("zahl", `Die Größe ${gr[1].replace(/\s/gu, "").toUpperCase()} fehlt auf der Karte.`);
 
-  const w = WENDE.exec(selbst); if (w) {
-    const danach = selbst.slice(w.index + w[0].length), n = /^(\d{1,2})\.?(?=[\s,.!]|$)/u.exec(danach), t = new RegExp(`^(${TAGWORT})(?=$|[\\s,.!?])`, "iu").exec(datumZahlen(danach)), iso = t ? tagLesen(t[1], jetzt) : null;
+  const wort = txt(roh) || selbst, w = WENDE.exec(wort); if (w) {
+    const danach = wort.slice(w.index + w[0].length), n = /^(\d{1,2})\.?(?=[\s,.!]|$)/u.exec(danach), t = new RegExp(`^(${TAGWORT})(?=$|[\\s,.!?])`, "iu").exec(datumZahlen(danach)), iso = t ? tagLesen(t[1], jetzt) : null;
     if (n && !iso && !new RegExp(`(?:^|\\D)0?${n[1]}(?!\\d)`, "u").test(K)) return nein("korrektur", `Du hast dich verbessert, ${n[0].trim()} steht nicht auf der Karte.`);
     if (relais && WENDE.test(` ${text}`) && text) return nein("korrektur", "Dein Versprecher würde mitgeschickt. Sag mir bitte nur den richtigen Satz.");
   }

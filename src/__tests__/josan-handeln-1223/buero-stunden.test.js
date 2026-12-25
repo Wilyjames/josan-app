@@ -1,0 +1,23 @@
+// S2, 25.12.2026 — Büro-Stunden durch den Satz : eintragen, korrigieren, löschen, Monat zu und auf ; jedes geht zurück. Echte Türen, erfundene Welt.
+import { it, expect, vi, beforeEach } from "vitest"; import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
+const KARTE = {}; vi.mock("../../data/backendFlag.js", async (o) => ({ ...(await o()), readFromKarte: () => KARTE, schalterAn: (k) => KARTE[k] === "an" }));
+vi.mock("../../supabase.js", () => ({ supabase: { rpc: async () => ({ data: null, error: null }), auth: { getSession: async () => ({ data: { session: null } }) } } }));
+schalterLeserSetzen(() => KARTE); const { MEM, setDemo } = await import("../../lib/storage.js"), { bueroBefehl, bueroLesen, mitBueroTueren } = await import("../../modules/assistent/handelnBuero.js"), { auftragAusfuehren, rueckgaengigAusfuehren } = await import("../../lib/assistent/auftragLauf.js");
+const JETZT = new Date("2026-12-24T11:00:00Z"), WELT = { wissen: {}, file: {}, data: { stammdaten: { mitarbeiter: [{ id: "m1", name: "Max Muster" }, { id: "m2", name: "Erika Beispiel" }] }, weeks: [] } }, K = (drole) => ({ drole, person: { name: "Eva Probe" } }), T = () => mitBueroTueren({ sende: async () => ({}), gehZu: () => {} });
+const karte = async (s, d = "lohn") => { const b = bueroBefehl(s, { welt: WELT, kontext: K(d), jetzt: JETZT }); return b && b.buero ? bueroLesen(b, { welt: WELT, kontext: K(d), jetzt: JETZT }) : b; }, id = (b) => b && b.buero && b.buero.id, grund = (b) => (b.pruefungen.at(-1) || {}).text || "", gut = (b) => expect(b.blockiert, grund(b)).toBe(false);
+const ja = async (b) => { gut(b); const l = await auftragAusfuehren(b.auftrag, { akteur: { name: "Eva Probe", rolle: "lohn" }, tueren: T(), speicher: null, frage: "x" }); expect(l.ok, JSON.stringify(l.bericht)).toBe(true); return l; }, los = async (l) => { const r = await rueckgaengigAusfuehren(l, { tueren: T(), akteur: { name: "Eva Probe", rolle: "lohn" } }); expect(r.ok, JSON.stringify(r.bericht)).toBe(true); };
+const da = () => (MEM["state:buero"] || []).filter((e) => !e.geloescht).map((e) => [e.maId, e.datum, e.stunden]);
+beforeEach(() => { for (const k of Object.keys(MEM)) delete MEM[k]; for (const k of Object.keys(KARTE)) delete KARTE[k]; Object.assign(KARTE, { "josan:zwilling_eins_1223": "an" }); schalterLeserSetzen(() => KARTE); setDemo(false); MEM["state:buero"] = []; MEM["state:bueroabschluss"] = {}; });
+
+it("eintragen : Stunden oder Uhrzeiten, der gesagte Tag ; zurück löscht es", async () => {
+  const b = await karte("Trag 8 Bürostunden für Erika Beispiel am 22.12. ein"); expect(id(b)).toBe("bs_rein"); const l = await ja(b); expect(da()).toEqual([["m2", "2026-12-22", 8]]); await los(l); expect(da()).toEqual([]);
+  const c = await karte("Max war gestern 8 bis 12 Uhr im Büro"); expect(id(c)).toBe("bs_rein"); await ja(c); expect(da()).toEqual([["m1", "2026-12-23", 4]]); expect(grund(await karte("Trag Bürostunden für Max Muster am 22.12. ein"))).toContain("Wie viele Stunden"); expect((await karte("Trag 8 Bürostunden für Max Muster ein", "fuhrpark")).blockiert).toBe(true);
+});
+it("korrigieren und löschen verlangen den Grund ; beides geht zurück", async () => {
+  await ja(await karte("Trag 8 Bürostunden für Max Muster am 22.12. ein")); expect(grund(await karte("Korrigier die Bürostunden von Max Muster am 22.12. auf 6"))).toContain("Warum?"); const k = await karte("Korrigier die Bürostunden von Max Muster am 22.12. auf 6: früher gegangen"); expect(id(k)).toBe("bs_anders"); const l = await ja(k); expect(da()).toEqual([["m1", "2026-12-22", 6]]); await los(l); expect(da()).toEqual([["m1", "2026-12-22", 8]]);
+  const w = await karte("Lösch die Bürostunden von Max Muster am 22.12.: doppelt"); expect(id(w)).toBe("bs_weg"); const x = await ja(w); expect(da()).toEqual([]); await los(x); expect(da()).toHaveLength(1);
+});
+it("Büro-Monat : schließen und öffnen ; Fragen bleiben Fragen", async () => {
+  const z = await karte("Schließ den Büro-Monat November ab"); expect(id(z)).toBe("bs_monat_zu"); const l = await ja(z); expect(MEM["state:bueroabschluss"]["2026-11"].status).toBe("geschlossen"); expect(grund(await karte("Schließ den Büro-Monat November ab"))).toContain("schon geschlossen"); const o = await karte("Öffne den Büro-Monat November wieder: Stunden fehlen"); expect(id(o)).toBe("bs_monat_auf"); const m = await ja(o); await los(m); await los(l); expect(MEM["state:bueroabschluss"]["2026-11"].status).toBe("offen");
+  expect(grund(await karte("Schließ den Büro-Monat Dezember ab"))).toContain("läuft noch"); for (const s of ["Wie viele Bürostunden hat Max Muster?", "Wer war gestern im Büro?", "Zeig die Bürostunden von Max Muster"]) expect(String(id(await karte(s))), s).not.toMatch(/^bs_/u);
+});

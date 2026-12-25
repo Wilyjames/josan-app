@@ -2,7 +2,7 @@
 //  WILY · LES GESTES DU JUMEAU AU FUHRPARK, DITS EN UNE PHRASE (A4, 25.12.2026) — « Gib Max ein freies Auto », « Setz für die Fahrt nach Hanau ein anderes Auto ein », TÜV, Werkstatt, Reparatur, Unterschrift, Führerschein, Tausch.
 //  Ici, seulement : quelle chose est dite, et la carte. Le geste est celui du bouton (lib/zwilling/loesen/u-ressourcen.js) : même porte, mêmes contrôles, même retour. Rien n'est réglé une seconde fois.
 // ============================================================
-import { anzeigeTag } from "../../../lib/dates.js"; import { fahrzeugeImSatz, fahrzeugWort } from "../../../lib/assistent/fahrzeugImSatz.js";
+import { anzeigeTag, berlinTag } from "../../../lib/dates.js"; import { fahrzeugeImSatz, fahrzeugWort } from "../../../lib/assistent/fahrzeugImSatz.js";
 import { txt, klein, nein, tagLesen } from "../handelnBueroHilfe.js"; import { holen, recht } from "./rsLesen.js"; import { antwortBauen } from "./rechnen.js";
 
 const L = (l) => (Array.isArray(l) ? l.filter(Boolean) : []), rein = (s) => txt(s).replace(/[.!]+$/u, ""), AUTO = "(?:\\p{L}*fahrzeuge?|\\p{L}*autos?|\\p{L}*wagen|bus(?:se)?|transporter)", E = "(?!\\p{L})", V = "^(?:bitte\\s+)?";
@@ -45,7 +45,7 @@ async function fahrtLesen(o) {
 }
 async function tuevLesen(o) {
   const x = await wagen(o); if (x.halt) return x; const m = /(\d{1,2})\.(\d{1,2})\.(\d{4})?/u.exec(o.satz), mj = /(?:^|\s)(\d{1,2})[/.](\d{4})(?!\d)/u.exec(o.satz), z2 = (n) => String(n).padStart(2, "0"), tag = m ? (m[3] ? `${m[3]}-${z2(m[2])}-${z2(m[1])}` : tagLesen(m[0], o.jetzt)) : mj ? new Date(Date.UTC(+mj[2], +mj[1], 0)).toISOString().slice(0, 10) : null;
-  const zeilen = [["Fahrzeug", fahrzeugWort(x.f)], ["TÜV bisher", x.f.tuevBis ? anzeigeTag(txt(x.f.tuevBis).slice(0, 10)) : "nicht eingetragen"]]; return tag ? { zeilen: [...zeilen, ["TÜV neu", anzeigeTag(tag)]], schritt: schritt(o, "fahrzeug", "fahrzeug-tuev", [`fahrzeug:${x.f.id}`], tag, "Den neuen TÜV eintragen") } : { halt: `Bis wann gilt er? Zum Beispiel: Der TÜV von ${fahrzeugWort(x.f)} ist gültig bis 01.12.2028`, zeilen };
+  const zeilen = [["Fahrzeug", fahrzeugWort(x.f)], ["TÜV bisher", x.f.tuevBis ? anzeigeTag(txt(x.f.tuevBis).slice(0, 10)) : "nicht eingetragen"]]; if (tag && tag < berlinTag(o.jetzt)) return { halt: `Der ${anzeigeTag(tag)} ist schon vorbei. Bis wann gilt der neue TÜV?`, zeilen }; return tag ? { zeilen: [...zeilen, ["TÜV neu", anzeigeTag(tag)]], schritt: schritt(o, "fahrzeug", "fahrzeug-tuev", [`fahrzeug:${x.f.id}`], tag, "Den neuen TÜV eintragen") } : { halt: `Bis wann gilt er? Zum Beispiel: Der TÜV von ${fahrzeugWort(x.f)} ist gültig bis 01.12.2028`, zeilen };
 }
 const einfach = (loesung, text, ursache = "fahrzeug", mehr = () => ({})) => async (o) => { const x = await wagen(o); if (x.halt) return x; const h = halter(x.q, x.f), m = mehr(x, o); if (m.halt) return { halt: m.halt, zeilen: [["Fahrzeug", fahrzeugWort(x.f)]] }; return { zeilen: [["Fahrzeug", fahrzeugWort(x.f)], ...(h ? [["Fährt gerade", h]] : []), ...L(m.zeilen)], ...(m.offen ? { offen: m.offen } : {}), schritt: schritt(o, ursache, loesung, [`fahrzeug:${x.f.id}`], m.eingabe || "", text, !!m.fest) }; };
 const werkstattLesen = einfach("fahrzeug-werkstatt", "Das Fahrzeug auf Werkstatt setzen", "fahrzeug", () => ({ offen: ["Bis es wieder fahrbereit gemeldet ist, wird es nicht vergeben."] }));

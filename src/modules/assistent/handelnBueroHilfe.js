@@ -124,3 +124,6 @@ export function nachrichten(leute, { kontext, welt, erinnern = false, zeilen, mi
   return { offen, zeilen: [...zeilen, ...(mitText ? [[ziel.length === 1 ? "An" : `An (${ziel.length})`, ziel.map((p) => p.name).join(", ")], ["Text", ziel[0].text]] : ziel.map((p) => [p.name, p.text]))],
     schritte: ziel.map((p) => ({ porte: "sende", args: { id: `josan-nachricht:${lauf}:${p.id}`, an: `ma:${p.id}`, anName: p.name, typ: erinnern ? "erinnerung" : "mitteilung", titel, text: p.text, betreff: p.text }, text: `Senden an ${p.name}` })) };
 }
+
+/** Der Punkt am Satzende geht weg, der eines Datums bleibt : « … am 28.12. » */
+export const ohneEndpunkt = (s) => { const t = txt(s).replace(/[\s!]+$/u, ""); return /(?:^|\D)\d{1,2}\.\d{1,2}\.$/u.test(t) ? t : t.replace(/[\s.!]+$/u, ""); };

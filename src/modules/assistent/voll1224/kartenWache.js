@@ -3,7 +3,7 @@
 //  Une carte se montre seulement si elle porte ce que la phrase nomme : la personne, l'argent, le jour, et le verbe (löschen, ablehnen, freigeben …).
 //  Sinon pas de carte : une phrase calme dit ce qui a été compris et ce qui manque, et que rien n'est fait. Rien ne s'écrit ici.
 // ============================================================
-import { txt, klein, datumZahlen, tagLesen, TAGWORT, maVon } from "../handelnBueroHilfe.js"; import { antwortBauen } from "./rechnen.js"; import { berlinTag, berlinTagPlus, anzeigeTag } from "../../../lib/dates.js"; import { uhrzeitIm, uhrzeitDort } from "./planFrei.js"; import { besser, deckung, wege, TACH } from "./kartenDeckung1225.js";
+import { txt, klein, datumZahlen, tagLesen, TAGWORT, maVon } from "../handelnBueroHilfe.js"; import { antwortBauen } from "./rechnen.js"; import { selbstKorrektur } from "./selbstKorrektur.js"; import { berlinTag, berlinTagPlus, anzeigeTag } from "../../../lib/dates.js"; import { uhrzeitIm, uhrzeitDort } from "./planFrei.js"; import { besser, deckung, wege, TACH } from "./kartenDeckung1225.js";
 
 const worte = (s) => txt(s).split(/[^\p{L}\d'-]+/u).filter(Boolean);
 /** Les personnes dites : nom entier, prénom (aussi au génitif), « Herr/Frau X ». Un prénom porté par plusieurs : l'une d'elles suffit. → [[noms possibles], …] */
@@ -45,7 +45,7 @@ const TAGE_RE = new RegExp(`(?:^|[\\s,(])(bis\\s+(?:zum\\s+)?|ab\\s+(?:dem\\s+)?
 const kurz = (iso) => `${iso.slice(8, 10)}.${iso.slice(5, 7)}.`;
 /** Die Tage im Satz mit ihrem Wort ; ein Wort, das keinen Tag ergibt, zählt nicht. */
 function tage(satz, jetzt) { return [...datumZahlen(satz).matchAll(TAGE_RE)].map((m) => ({ vor: klein(m[1] || "").split(" ")[0], wort: txt(m[2]), iso: /\d/u.test(m[2]) ? null : tagLesen(m[2], jetzt), zahl: /^(\d{1,2})\.(\d{1,2})\./u.exec(m[2]) })).map((t) => ({ ...t, tm: t.zahl ? `${t.zahl[1].padStart(2, "0")}.${t.zahl[2].padStart(2, "0")}.` : t.iso ? kurz(t.iso) : null })).filter((t) => t.tm); }
-const tmIn = (s) => new Set([...txt(s).matchAll(/(?:^|[^\d.])(\d{1,2})\.(\d{1,2})\.(?!\d{3}(?!\d))/gu)].map((m) => `${m[1].padStart(2, "0")}.${m[2].padStart(2, "0")}.`).concat([...txt(s).matchAll(/\b\d{4}-(\d{2})-(\d{2})\b/gu)].map((m) => `${m[2]}.${m[1]}.`)));
+const tmIn = (s) => new Set([...txt(s).matchAll(/(?:^|[^\d.])(\d{1,2})\.(\d{1,2})(?:\.(?!\d{3}(?!\d))|(?=\s*(?:·|$)))/gu)].map((m) => `${m[1].padStart(2, "0")}.${m[2].padStart(2, "0")}.`).concat([...txt(s).matchAll(/\b\d{4}-(\d{2})-(\d{2})\b/gu)].map((m) => `${m[2]}.${m[1]}.`)));
 
 /** App des Mitarbeiters (MA-3 25.12) : « die Stunden von Dienstag » ist der letzte Dienstag, « Freitag frei », gesagt an einem Freitag, der nächste ; die Karte zeigt das Datum, und es ist derselbe Wochentag. */
 const gleicherWochentag = (t, b, k) => /^ma_/u.test(txt(b.buero && b.buero.id)) && /(?:tag|mittwoch)$/iu.test(t.wort) && [...k.matchAll(/\b(\d{2})\.(\d{2})\.(\d{4})\b/gu)].some((m) => new Date(`${m[3]}-${m[2]}-${m[1]}T12:00:00Z`).getUTCDay() === new Date(`${t.iso}T12:00:00Z`).getUTCDay());
@@ -53,10 +53,10 @@ const gleicherWochentag = (t, b, k) => /^ma_/u.test(txt(b.buero && b.buero.id)) 
  *  @param saetze  was die Person gesagt hat (der Satz, und davor ihre eigenen Worte, wenn Wily ihn umgeschrieben hat)
  *  @returns `null` : die Karte passt · sonst was fehlt, als Satz
  */
-export function kartenLuecke(saetze, b, o = {}) { if (!b || !b.auftrag || b.blockiert || b.antwort || b.schirm) return null; saetze = (saetze || []).map((x) => (x ? txt(x).replace(TACH, "$1tag") : x)); const neu = () => deckung(saetze, b, { ...o, leute: leuteDort(o.welt), genannte }); const url = /^urlaub-beantragen/u.test(txt(b.auftrag.id)); if (url && !besser(saetze.filter(Boolean).at(-1), o.welt, o.jetzt).some((x) => /vom \d/u.test(x.frage))) return neu(); return (url && neu()) || alteLuecke(saetze, b, o) || neu(); }   // Z0 25.12 : dazu alles andere, was der Satz nennt (kartenDeckung1225.js)
+export function kartenLuecke(saetze, b, o = {}) { if (!b || !b.auftrag || b.blockiert || b.antwort || b.schirm) return null; saetze = (saetze || []).map((x) => (x ? txt(x).replace(TACH, "$1tag") : x)); const roh = saetze.filter(Boolean).at(-1); saetze = saetze.map((x) => (x ? selbstKorrektur(x, o.welt || null) || x : x)); const neu = () => deckung(saetze, b, { ...o, roh, leute: leuteDort(o.welt), genannte }); const url = /^urlaub-beantragen/u.test(txt(b.auftrag.id)); if (url && !besser(saetze.filter(Boolean).at(-1), o.welt, o.jetzt).some((x) => /vom \d/u.test(x.frage))) return neu(); return (url && neu()) || alteLuecke(saetze, b, o) || neu(); }   // Z0 25.12 : dazu alles andere, was der Satz nennt (kartenDeckung1225.js)
 const leuteDort = (welt) => (welt && welt.ma && Array.isArray(welt.ma.stamm) ? welt.ma.stamm : maVon(welt));
 function alteLuecke(saetze, b, { welt = null, jetzt = new Date() } = {}) {
-  if (/^(?:oeffnen|zeigen)/u.test(txt(b.auftrag.id))) return null; const s = (saetze || []).map(txt).filter(Boolean).join(" . "), k = kartenText(b), kk = klein(k); if (!s) return null;   // une carte encore fermée dit elle-même ce qui lui manque : elle ne fait rien
+  if (/^(?:oeffnen|zeigen)|:vorbereitet$/u.test(txt(b.auftrag.id))) return null; const s = (saetze || []).map(txt).filter(Boolean).join(" . "), k = kartenText(b), kk = klein(k); if (!s) return null;   // une carte encore fermée dit elle-même ce qui lui manque : elle ne fait rien
  
   if (/\b(?:dem|der)\s+fahrer(?:in)?\b/iu.test(s) && !/\bder\s+fahrer\s+(?:und|oder)/iu.test(s) && (b.auftrag.schritte || []).filter((x) => x && x.args && /^ma:/u.test(txt(x.args.an))).length > 1) return { art: "empfaenger", text: "Du meinst eine Person, ich habe mehrere gefunden." };
   if (NACHRICHT(b)) {
