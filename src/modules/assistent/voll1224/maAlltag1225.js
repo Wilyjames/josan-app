@@ -2,9 +2,19 @@
 //  APP DES MITARBEITERS, NEUE LISTE (MA-3, 25.12.2026, 72 Sätze ohne Vorlage). PUR. Erster Blick von maReichB1225.js.
 //  → null · Text des klaren Satzes
 // ============================================================
+import { anzeigeTag, berlinTag, berlinTagPlus } from "../../../lib/dates.js"; import { ausNebensatz } from "../ausNebensatz1225.js";
 const R = (x) => new RegExp(x, "iu"), WT = "montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag", STD = { sechs: 6, sieben: 7, acht: 8, neun: 9, zehn: 10, elf: 11, zwölf: 12 };
 const gross = (t) => { const x = String(t).trim(); return x ? x[0].toUpperCase() + x.slice(1) : ""; };
-export function maAlltag(s, jetzt = new Date()) {
+/** « jorris » meint Joris : ein Buchstabe daneben, und nur eine Person passt. */
+function einBuchstabe(a, b) { if (Math.abs(a.length - b.length) > 1) return false; let i = 0; while (i < a.length && a[i] === b[i]) i += 1; const x = a.slice(i), y = b.slice(i); return x.slice(1) === y.slice(1) || x === y.slice(1) || x.slice(1) === y; }
+function fastName(wort, namen) { const w = String(wort).toLowerCase(), l = [...new Set((namen || []).filter((n) => n && w.length > 3 && einBuchstabe(w, String(n).split(/\s+/u)[0].toLowerCase())))]; return l.length === 1 ? l[0] : ""; }
+const STUNDE = "(\\d{1,2}|sechs|sieben|acht|neun|zehn|elf|zwölf|eins?|zwei|drei|vier|fünf)", zahl = (w) => ({ ...STD, ein: 1, eins: 1, zwei: 2, drei: 3, vier: 4, fünf: 5 }[String(w).toLowerCase()] || Number(w));
+/** « den 31. » : der nächste 31., als volles Datum ; so liest ihn die Karte. */
+function volles(t, jetzt) {
+  const x = /^(\d{1,2})\.\s*(?:(\d{1,2})\.?)?$/u.exec(t), heute = berlinTag(jetzt); if (!x) return t;
+  for (let i = 0; i < 400; i += 1) { const d = berlinTagPlus(heute, i); if (Number(d.slice(8)) === Number(x[1]) && (!x[2] || Number(d.slice(5, 7)) === Number(x[2]))) return anzeigeTag(d); } return t;
+}
+export function maAlltag(s, jetzt = new Date(), namen = []) {
   let m; const nimm = (x) => (m = R(x).exec(s)), BALD = `(heute\\s+abend|heute|morgen|übermorgen|später|nachher|bald|(?:am\\s+)?(?:${WT}))`;
   //  Der Schein kommt später : das ist eine Nachricht und keine Krankmeldung für morgen. Und ein verschobener Urlaub ist kein zweiter Urlaub.
   if (nimm(`^(?:schreib\\s+der\\s+disposition:\\s+)?(?:(?:die|den|meine[n]?)\\s+)?(?:au|krankmeldung|krankschreibung|krankenschein|schein)(?:\\s+vom\\s+arzt)?\\s+(?:schick|reich|bring|geb|kriegt|kommt|lad)\\p{L}*\\s+(?:ich\\s+|ihr\\s+)?(?:euch\\s+)?(?:erst\\s+)?${BALD}(?:\\s+(?:nach|vorbei|ab|hoch|rein))?$`) || nimm(`^(?:schreib\\s+der\\s+disposition:\\s+)?(?:ich\\s+)?(?:schick|reich|bring|geb|lad)\\p{L}*\\s+(?:euch\\s+)?(?:die|den|meine[n]?)\\s+(?:au|krankmeldung|krankschreibung|krankenschein|schein)(?:\\s+vom\\s+arzt)?\\s+(?:erst\\s+)?${BALD}(?:\\s+(?:nach|vorbei|ab|hoch|rein))?$`)) return `Schreib der Disposition: Das Papier vom Arzt kommt ${m[1].toLowerCase().replace(new RegExp(`(${WT})`, "u"), gross)}`;
@@ -25,6 +35,17 @@ export function maAlltag(s, jetzt = new Date()) {
   //  Geld : vor dem Fest, und was einer ausgelegt hat
   if (nimm("^(?:kann|könnt\\p{L}*|darf)\\s+ich\\s+(?:bitte\\s+|schon\\s+|mal\\s+|vielleicht\\s+)*(\\d{2,4})\\s*(?:euro|€)\\s+(?:haben|bekommen|kriegen|vorab|im\\s+voraus)\\b.*$")) return `Ich brauche einen Vorschuss von ${m[1]} Euro`;
   if (!R("\\b(?:tank|diesel|benzin|super)\\p{L}*|\\bliter\\b").test(s) && nimm("^(?:ich\\s+)?(?:hab|habe)\\s+(?:heute\\s+|gestern\\s+)?(?:(?:ein|das|den|die|eine|nen|ne)\\s+)?((?:park|maut|bahn|zug|bus|park-?haus)[\\p{L}-]*(?:ticket|schein|gebühr|karte)?|werkzeug|material|schrauben|hotel)\\s+(?:selbst\\s+|selber\\s+)?(?:bezahlt|ausgelegt|gekauft)\\s*,?\\s*(?:für\\s+)?(\\d{1,4}(?:[.,]\\d{1,2})?)\\s*(?:euro|€)$")) return `Mein Anliegen: Ich habe ${gross(m[1])} selbst bezahlt, ${m[2]} Euro`;
+  //  Wann einer angefangen und aufgehört hat ; ein Ende vor dem Anfang ist nachmittags
+  if (nimm(`^(?:ich\\s+(?:hab|habe)\\s+)?(heute|gestern|vorgestern)?\\s*(?:hab|habe)?\\s*(?:ich\\s+)?(?:(heute|gestern|vorgestern)\\s+)?um\\s+${STUNDE}(?:\\s*uhr)?\\s+angefangen\\s+und\\s+(?:um\\s+|bis\\s+)?${STUNDE}(?:\\s*uhr)?\\s+(?:aufgehört|fertig|schluss\\s+gemacht|heim\\p{L}*|gegangen|gearbeitet)$`)) { const a = zahl(m[3]), e0 = zahl(m[4]), e = e0 <= a && e0 < 12 ? e0 + 12 : e0; return `Melde meine Ist-Zeiten für ${(m[1] || m[2] || "heute").toLowerCase()}: ${String(a).padStart(2, "0")}:00 bis ${String(e).padStart(2, "0")}:00`; }
+  if (nimm("^(?:ich\\s+(?:wollt|wollte|möchte|will|würde)\\s+(?:gern\\p{L}*\\s+)?)(?:am\\s+|den\\s+)(\\d{1,2}\\.(?:\\s*\\d{1,2}\\.)?)\\s+(?:frei\\s?nehmen|frei\\s+haben|urlaub\\s+nehmen)(?:[\\s,]+(?:stell|mach|reich)\\p{L}*\\s.*)?$") || nimm("^von\\s+meinen\\s+(?:rest\\p{L}*|urlaubs)?tagen\\s+(?:möchte|will|würde)\\s+ich\\s+(?:gern\\p{L}*\\s+)?(?:den\\s+|am\\s+)(\\d{1,2}\\.(?:\\s*\\d{1,2}\\.)?)\\s+(?:nehmen|frei\\p{L}*|haben)$")) return `Ich möchte Urlaub am ${volles(m[1], jetzt)}`;
+  if (nimm("^(?:ich\\s+)?(?:flieg|fahr|reis|bin)\\p{L}*\\s+(vom\\s+\\d{1,2}\\.(?:\\s*\\p{L}+)?\\s+bis\\s+(?:zum\\s+)?\\d{1,2}\\.\\s*(?:\\p{L}+|\\d{1,2}\\.))\\s+.*\\b(?:nicht\\s+eingeplant|freien\\s+tagen|urlaub)\\b.*$")) return `Ich möchte Urlaub ${m[1]}`;
+  if (nimm("^(?:ein\\s+)?andere[rs]?\\s+(?:ort|baustelle|zeit|uhrzeit|kunde|auftrag|fahrzeug)\\s+als\\s+(?:geplant|im\\s+plan|vorgesehen)$")) return `Melde eine Abweichung: ${gross(s)}`;
+  if (nimm("^(?:ich\\s+)?bin\\s+am\\s+(\\d{1,2})\\.\\s*(\\d{1,2})\\.?\\s+(?:nicht|nich|net)\\s+(?:verfüg\\p{L}*|da|dabei|einsetzbar)$")) return `Ich bin am ${m[1].padStart(2, "0")}.${m[2].padStart(2, "0")}. nicht verfügbar`;
+  if (nimm("^wer\\s+(?:die|den|das)\\s+(?:schichten?|plan|leute)\\s+(?:einteilt|macht|plant|schreibt)\\s*,?\\s+(?:muss|soll|sollte)\\s+(?:das\\s+)?(?:erfahren|wissen)\\s*,?\\s+dass\\s+(.{6,})$")) return `Schreib der Disposition: ${gross(ausNebensatz(`dass ${m[1]}`))}`;
+  { const ruf = namen.map((n) => String(n || "").split(/\s+/u)[0]).filter((x) => x.length > 2), N = ruf.length ? `(${[...new Set(ruf)].map((x) => x.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&")).join("|")})` : "(?!)";
+    if (nimm(`^(?:von|vom)\\s+${N}\\s+(?:ist\\s+)?(?:weit\\s+und\\s+breit\\s+)?(?:keine\\s+spur|nichts\\s+zu\\s+sehen)(?:[\\s,].*)?$`)) return `${gross(m[1])} ist nicht da`;
+    if (nimm(`^(?:sag|sog|schreib)(?:['’]?m|\\s+dem|\\s+der|\\s+an)?\\s+${N}\\s*,\\s*(?:i|ich)\\s+(.{4,})$`)) return `Schreib ${gross(m[1])}: Ich ${m[2].replace(/^wart(?=\s)/iu, "warte").replace(/^komm(?=\s)/iu, "komme").replace(/^steh(?=\s)/iu, "stehe")}`;
+    if (nimm("^(?:sag|schreib)\\s+(?:dem\\s+|der\\s+)?(\\p{L}{4,})\\s*,?\\s+(?:dass\\s+)?(.{5,})$") && !R(`^${N}$`).test(m[1])) { const w = fastName(m[1], namen); if (w && !/^(?:team|büro|chef|allen|alle|denen|jedem|jeder|keinem|euch|dispo|mein|meine[mnr]?|unser\p{L}*|bitte|ihnen)$/iu.test(m[1])) return `Schreib ${w}: ${gross(m[2].replace(/(^|\s)is(?=\s)/giu, "$1ist").replace(/^(?:er|sie)\s+soll\s+/iu, "Bitte "))}`; } }
   //  Auf der Baustelle fehlt jemand ; ein Kurs ist geschafft
   if (nimm("^(?:es\\s+|uns\\s+|hier\\s+)?fehl(?:t|en)\\s+(?:uns\\s+|hier\\s+|noch\\s+)*((?:ein|eine|der|die|zwei|\\d)\\s+(?:sicherungsposten|sipo|sakra|sicherungsaufsicht|bediener|posten|büp|mann|leute))$")) return `Problem auf der Baustelle: Es ${/^(?:zwei|\d)/iu.test(m[1]) ? "fehlen" : "fehlt"} ${m[1]}`;
   if (nimm("^(?:ich\\s+)?(?:hab|habe)\\s+(?:heute\\s+|gestern\\s+|endlich\\s+)?((?:den|die|das|meinen|meine)\\s+[\\p{L}\\s-]{2,40}?(?:kurs|prüfung|lehrgang|schulung|schein|führerschein))\\s+(?:bestanden|geschafft|gemacht|fertig)$") && !/krank/iu.test(m[1])) return `Mein Anliegen: Ich habe ${m[1]} bestanden`;

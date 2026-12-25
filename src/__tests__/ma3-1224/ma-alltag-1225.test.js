@@ -30,6 +30,16 @@ it.each([
   ["reifen platt auf der a5", "g:ma_panne"],
   ["bettwäsche fehlt", "g:ma_unterkunft"],
   ["krankschreibung verlängert bis 10.1.", "g:ma_schein"],
+  ["Also gestern hab ich um acht angefangen und um fünf aufgehört", "g:ma_ist"],
+  ["Von meinen Resttagen möchte ich den 30. nehmen", "g:ma_urlaub"],
+  ["Anderer Ort als geplant", "g:ma_abweichung"],
+  ["Wer die Schichten einteilt, muss erfahren, dass der Kunde hier bis 18 Uhr verlängern will", "g:ma_nachricht"],
+  ["sag jorris tor is offen", "g:ma_kollege"],
+  ["sag bruno ich warte am tor", "g:ma_kollege"],
 ])("%s", (satz, ziel) => { expect(lies(pfaelzisch(satz, []), "mitarbeiter").ziel).toBe(ziel); });
 it("der Grund steht auf dem Antrag, der Tag bleibt", () => { expect(maAlltag("brauch frei am montag wegen umzug")).toBe("Ich möchte Urlaub am montag: Umzug"); expect(maAlltag("ich schaffs morgen erst auf acht")).toBe("Ich komme morgen später, um 8 Uhr"); });
 it("getankt ist kein Anliegen", () => { expect(maAlltag("hab getankt 60 liter 98 euro")).toBe(null); });
+it("ein Buchstabe daneben : nur, wenn genau eine Person passt ; ein Datum ohne Monat wird voll", () => {
+  const D = new Date("2026-12-24T09:00:00+01:00"); expect(maAlltag("sag jorris tor is offen", D, ["Joris Fernbach", "Enno Sandmark"])).toBe("Schreib Joris Fernbach: Tor ist offen"); expect(maAlltag("sag jorris tor is offen", D, ["Joris Fernbach", "Jorrit Beispiel"])).toBe(null);
+  expect(maAlltag("sag denen tor is offen", D, ["Dennen Muster"])).toBe(null); expect(maAlltag("von meinen resttagen möchte ich den 3. nehmen", D)).toBe("Ich möchte Urlaub am 03.01.2027");
+});
