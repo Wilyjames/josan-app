@@ -437,3 +437,19 @@ Wily : « lädt gerade nicht » au lieu de « ist gerade nicht gelesen », « Ar
 Les 14 ratées par genre : nouvelle racontée sans ordre 5, chose prise pour une personne 3, jour sans mois 3, question courte 2, auto pris pour chantier 1. Réparées.
 Mesure avant réparation, séries neuves : 49 phrases → 34 justes ; 43 phrases → 35 justes ou bonne question.
 **Examen de Z0 sur le 43, sans IA : 27 justes sur 60.** C'est le vrai chiffre. Suite en cours, les deux cartes dangereuses d'abord (la question « mon Krankenschein est arrivé ? » et « voici la photo du médecin » ouvraient une nouvelle Krankmeldung).
+
+## Examen de Z0 sur le train 43 (25.12., tête f48ac52509a)
+Les 61 phrases ratées rejouées. Lues maintenant par le sujet, puis le jour, sans regarder l'ordre des mots (`voll1224/maFrage1225.js`).
+
+| Genre | Avant | Maintenant |
+|---|---|---|
+| Question ou photo du Krankenschein | nouvelle Krankmeldung pour aujourd'hui | « Ist mein Krankenschein angekommen? », ou envoi de la photo |
+| Krank, Schein kommt morgen | malade demain | malade aujourd'hui |
+| Dates et heures en lettres | pas lues | 08.02. bis 19.02., bis 18 Uhr, morgen um 4:30 |
+| Jour demandé | aujourd'hui | le jour dit ; pour des heures, le dernier de ces jours |
+| Autre Baustelle, G25, SiPo-Ausweis | la sienne, d'autres Nachweise | « steht nicht in deinem Plan / Profil », et qui le sait |
+| Kleinwagen 8 abîmé | carte sur sa propre voiture | message au bureau |
+
+Ce que l'app ne sait pas, et Wily le dit : le salaire d'un autre, l'argent de la firme, la pointure, où se garer, pourquoi le salaire a baissé, si les vêtements sont arrivés.
+Reste : les phrases à deux demandes (« heute keiner holt mich, ich fahr mit eigene auto, sag Sverre … ») partent entières au bureau, pas à Sverre. Le montant d'un Feiertagszuschlag n'est pas dit.
+Ces phrases sont maintenant connues : seul le prochain examen de Z0 dit le vrai chiffre.
