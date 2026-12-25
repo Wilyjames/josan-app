@@ -41,9 +41,14 @@ export const BEINAHE_KOPF = "Geht sofort aus dem Gleis und sagt es dem Teamleite
 export function notfallZuerst(roh, o = {}) { const n = notfallLesen(txt(roh), o); return !n.stufe ? null : n.sprache === "de" ? hilfe(roh, n.stufe, o) : { ...inSprache(hilfe(roh, n.stufe, o), n.sprache, n.stufe, o.drole), sprache: n.sprache }; }
 /** Niemand verstand den Satz, aber er nennt einen Körperteil oder Schmerzen : 112 und die Frage, statt « nicht verstanden » (25.12.2026). */
 export function verdachtZeigen(roh, o = {}) { const s = notfallVerdacht(txt(roh)); return !s ? null : s === "de" ? hilfe(roh, 1, o) : inSprache(hilfe(roh, 1, o), s, 1, o.drole); }
-function hilfe(roh, st, { drole = null, jetzt = new Date() } = {}) {
+/** « mach Unfall auf und such mir Ersatz für morgen » : das Zweite geht nicht verloren (A5 25.12) ; wer genannt ist, steht in der Aufgabe. */
+function ersatzDazu(r, q, namen) {
+  if (!r) return r; const k = ` ${q.toLowerCase().replace(/[^\p{L}\d]+/gu, " ")} `, wer = (namen || []).filter((n) => n && k.includes(` ${n.toLowerCase().split(/\s+/u)[0]} `)), eine = wer.length === 1 ? wer[0] : "", tag = /\b(?:morgen|morjen|morje|moin)\b/iu.test(q) ? "morgen" : /\bübermorgen\b/iu.test(q) ? "übermorgen" : "heute";
+  const chips = (r.chips || []).map((c) => (eine ? { ...c, frage: c.frage.replace("Es gab einen Unfall", `Es gab einen Unfall, betroffen ist ${eine}`) } : c)); return { ...r, chips: /\bersatz|\bvertret|\beinspringen\b/iu.test(q) ? [...chips, { text: "Dann Ersatz suchen", frage: `Wer ist ${tag} frei?` }] : chips };
+}
+function hilfe(roh, st, { drole = null, jetzt = new Date(), namen = [] } = {}) {
   const q = txt(roh); const heute = anzeigeTag(berlinTag(jetzt)), satz = q.replace(/[\s.!?]+$/u, "").replace(/^\p{Ll}/u, (c) => c.toUpperCase());
-  if (st === 2) return drole ? unfallGemeldet(WAGEN.test(q) ? "Es gab einen Unfall mit dem Auto" : "Es gab einen Unfall", { jetzt }) : { kopf: "Zuerst helfen. Bei einer schweren Verletzung sofort 112 anrufen.", mehr: ["Danach melden: im Bereich Team oben auf „Unfall“."], chips: [{ text: "Unfall melden", frage: /\b(?:mich|mir|mi|ich|i|ick|mein\p{L}*)\b|^(?:bin|hab\p{L}*)\b/iu.test(q) && !/\b(?:kolleg\p{L}*|jemand|einer|mann|frau)\b/iu.test(q) ? `Unfall: ${satz}` : "Arbeitsunfall melden" }], team: true };
+  if (st === 2) return drole ? ersatzDazu(unfallGemeldet(WAGEN.test(q) ? "Es gab einen Unfall mit dem Auto" : "Es gab einen Unfall", { jetzt }), q, namen) : { kopf: "Zuerst helfen. Bei einer schweren Verletzung sofort 112 anrufen.", mehr: ["Danach melden: im Bereich Team oben auf „Unfall“."], chips: [{ text: "Unfall melden", frage: /\b(?:mich|mir|mi|ich|i|ick|mein\p{L}*)\b|^(?:bin|hab\p{L}*)\b/iu.test(q) && !/\b(?:kolleg\p{L}*|jemand|einer|mann|frau)\b/iu.test(q) ? `Unfall: ${satz}` : "Arbeitsunfall melden" }], team: true };
   return { kopf: "Ist jemand verletzt oder in Gefahr? Dann zuerst helfen und 112 anrufen.", mehr: ["Eingetragen ist noch nichts."], frage: "Ist jemand verletzt?",
     chips: [{ text: "Ja, verletzt", frage: "Es gab einen Unfall" }, drole ? { text: "Nein, an die Einsatzleitung", frage: `Weise der Einsatzleitung eine Aufgabe zu: ${satz}, bis ${heute}` } : { text: "Nein, nur ein Problem", frage: `Problem auf der Baustelle: ${satz}` }] };
 }
