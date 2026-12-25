@@ -24,4 +24,11 @@ describe('planspielFassung · direkt · kosten, jedes Mal neu gelesen', () => {
   it('ein Passage liest die Wirtschaft einmal, der nächste wieder; nie über den Merker des Tages', async () => {
     const K = kontext(); await teil.rechne(K); await teil.rechne(K); expect(M.gelesen).toBe(1); await passage(); expect(M.gelesen).toBe(2); expect(M.gemerkt).toBe(0)
   })
+  it('eine Baustelle, die nur im Wochenplan steht, hat ihre gemessene Strecke: unter der Adresse aus dem Plan oder unter ihrem Namen', async () => {
+    const { distanzSchluessel, MATRIX_ART } = await import('../../../einsatzsteuerung/logic.js'), k = (nach) => distanzSchluessel({ art: MATRIX_ART.MA_BAU, von: 'Weg 9', nach }), e = (km) => ({ km, lage: 'gemessen', quelle: 'Übung', am: '2026-12-01' })
+    M.kv['app:stammdaten'].mitarbeiter = [{ id: 'm2', name: 'Probe Person', start: 'Weg 9' }]; M.kv['state:distanzmatrix'] = { eintraege: { [k('Abzweig 5')]: e(37), [k('Weg 1')]: e(12), [k('Halle Probe')]: e(8) } }
+    const lauf = async (weeks) => (await teil.rechne({ ...kontext(), Q: { leitstand: { weeks } } })).KOSTENWELT.kmMatrix, block = (ort, addr) => ({ titles: [ort], days: [{}], addr })
+    expect(await lauf([])).toEqual([['m2', 'Probe Nord', 12]])
+    expect(await lauf([{ monday: '2026-12-21', blocks: [block('Lindental Probe', 'Abzweig 5'), block('Halle Probe', ''), block('Probe Nord', 'Weg 1'), block('Ohne Strecke', 'Weg 77')] }])).toEqual([['m2', 'Probe Nord', 12], ['m2', 'lindental probe', 37], ['m2', 'halle probe', 8]])
+  })
 })

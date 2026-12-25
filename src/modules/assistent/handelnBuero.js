@@ -6,7 +6,7 @@
 //  Pas lu n'est pas « rien » : c'est dit, et rien ne part. L'échelle d'autonomie reste devant : sous sa Stufe, Josan prépare seulement.
 //  Le plan : Josan passe la phrase au Planungsassistent (planenSmart), qui calcule, montre et demande le oui ; pas de second moteur ici.
 // ============================================================
-import { werteKlar, werteKommenMit } from "./voll1224/werteKlar1225.js";
+import { richtigRum } from "./voll1224/gegenteil1225.js"; import { werteKlar, werteKommenMit } from "./voll1224/werteKlar1225.js";
 import { nurMitKonto } from "./voll1224/kontoDa1225.js"; import { einmalLesen } from "./fehltKnopf1225.js"; import { gehoertIhm } from "./voll1224/gestenSperre1225.js"; import { ausNebensatz } from "./ausNebensatz1225.js"; import { ersatzFragen } from "./voll1224/planWorte.js";
 import { dasMerken, dasBekannt } from "../../lib/assistent/dasBezug1224.js";
 import { kontoHandelnAn } from "./handelnKonto.js";
@@ -23,7 +23,7 @@ import { SELBST_GESTEN, selbstTueren } from "./voll1224/selbst.js"; import { LAG
 import { GESTEN_MEHR, LESEN_MEHR, MEHR_ZURUECK, mehrTueren } from "./handelnBueroMehr.js"; import { GESTEN_DRITTE, LESEN_DRITTE, DRITTE_ZURUECK, dritteTueren } from "./handelnBueroDritte.js"; import { HAUS_GESTEN, HAUS_LESEN, hausTueren } from "./voll1224/haus.js"; import { gibtNicht } from "./voll1224/drei1225.js"; import { VORNE1225_GESTEN, PROJEKT_GESTEN, QM_VOR, PROJEKT_LESEN, projektTueren } from "./voll1224/projekt.js"; import { GELD_GESTEN, GELD_LESEN, geldTueren } from "./voll1224/geld.js"; import { MA_GESTEN, MA_LESEN, maBefehl } from "./voll1224/ma.js"; import { maTueren } from "./voll1224/maTueren.js";
 export { abteilungIm, periodeLesen } from "./handelnBueroHilfe.js";
 import { mitQuelle } from "./voll1224/rsLesen.js"; import { korbFrage } from "./voll1224/korb1224.js"; import { reglerFrage } from "./voll1224/regler1225.js"; import { RESSOURCEN_LESEN, ressourcenTueren } from "./handelnRessourcen.js";   // N3 : Fuhrpark, Kraftstoff, Material
-import { PERSONAL_GESTEN, PERSONAL_VOR, personalTueren } from "./voll1224/personal.js"; import { GRUPPEN1225_GESTEN } from "./voll1224/gruppen1225.js";
+import { PERSONAL_GESTEN, PERSONAL_VOR, personalTueren } from "./voll1224/personal.js"; import { schriftdeutsch } from "./voll1224/klartextWorte.js"; import { GRUPPEN1225_GESTEN } from "./voll1224/gruppen1225.js";
 import { TEAM_GESTEN } from "./voll1224/teamBescheid.js"; import { PO_GESTEN, freiFuerAndere, werFreiFrage } from "./voll1224/planOrdres.js";
 
 export const BUERO_TUER = Object.freeze({ BITTEN: "bittenStellen", LN: "lnAnmahnen", AUFGABE: "aufgabeAnlegen", FRIST: "aufgabeFrist", FRAGEN: "abteilungFragen", FAHRZEUG: "fahrzeugPeriode", PLAN: "planSatz" });
@@ -283,10 +283,20 @@ const EMPFAENGER = new Set(["ist", "beleg", "ln", "rueckgabe"]);
 const ohneSchlusspunkt = (s) => (/:\s/u.test(s) || /\d\.\s*$/u.test(s) ? s : s.replace(/[\s.!]+$/u, ""));
 /** « Kopier die KW 52 nach KW 53 », « Kopiere die Woche 52 auf die nächste » : der Plan kopiert um sieben Tage (`copyWeek`), und nie in eine Woche, die es schon gibt. Rend die KW, die schon da ist, sonst `null`. */
 function kopieZielDa(satz, w, welt) { const n = [...satz.matchAll(/\b(?:kw|woche)\s*(\d{1,2})\b/giu)].map((m) => Number(m[1])), i = (x) => Date.parse(String(x && x.monday)) / 864e5, da = w && ((welt && welt.data && welt.data.weeks) || []).find((x) => Math.abs(i(x) - i(w) - 7) < 0.2); return da && (n.length < 2 || n[1] === Number(kwVon(da))) ? kwVon(da) : null; }
+/** COORD 25.12 : « ⇢g:<Karte> <gesagter Satz> » — der trainierte Leser nennt die Karte, sie liest den gesagten Satz selbst. Kein Umweg über eine Wendung, die eine Regel kennt ; Rechte, Kartenwache und « Ja » bleiben davor. */
+const DIREKT = /^\s*⇢g:(\S+)\s+(\S[\s\S]*)$/u;
+export const direktKennt = (id) => GESTEN.some((x) => x.id === id) || MA_GESTEN.some((x) => x.id === id);
+function direktBefehl(id0, gesagt, { welt, kontext, jetzt }) {
+  const da = richtigRum(id0, gesagt), id = da !== id0 && direktKennt(da) ? da : id0;   // S5 25.12 : « Rückgabe Schutzbrille » ist nie die Ausgabe (voll1224/gegenteil1225.js)
+  if (!kontext.drole) return welt && welt.ma ? maBefehl(werteKlar(gesagt, { jetzt, welt }), { welt, id }, { STUFE, VERLAUF }) : null;
+  const g = GESTEN.find((x) => x.id === id); if (!g) return null; const satz = ohneSchlusspunkt(datumZahlen(werteKlar(schriftdeutsch(gesagt, jetzt), { jetzt, welt }))); let menue = []; try { menue = ansichtenVon(kontext.drole) || []; } catch { /* kein Menü */ }
+  return gestenKarte(g, { satz, roh: gesagt, welt, kontext, menue });
+}
 /** Première passe, synchrone. `null` : une autre phrase, ou AUS. */
 /** S5 25.12 : der Satz des Katalogs an der Stelle des gesagten (« Einbehaltung für Alba vorschlagen » → « Schlag eine Einbehaltung vor »), mit der Person und dem Tag, die gesagt sind. */
 export function katalogBefehl(satz, roh, o = {}) { const id = (s) => ((bueroBefehl(s, o) || {}).buero || {}).id || null; return bueroBefehl(werteKommenMit(werteKlar(roh, o), satz, { ...o, karte: id }), o); }
 export function bueroBefehl(roh, { welt = null, kontext = null, jetzt = new Date() } = {}) {
+  const direkt = kontoHandelnAn() && kontext ? DIREKT.exec(String(roh || "")) : null; if (direkt) return direktBefehl(direkt[1], direkt[2], { welt, kontext, jetzt });
   if (!kontoHandelnAn() || !kontext || /^\s*⇢/u.test(String(roh || ""))) return null; if (!kontext.drole) { if (!welt || !welt.ma) return null; const m = maSatzAufDeutsch(roh), sm = datumZahlen(m || roh); return maBefehl(sm, { welt }, { STUFE, VERLAUF }) || bueroFuerMa(sm); }   // l'app du Mitarbeiter : ses gestes à lui, pour lui
   const d = satzAufDeutsch(roh, { namen: maVon(welt).map((m) => m && m.name), orte: orteIm(welt) });   // fr, en, tr, pl, ro : la même phrase en allemand, puis les mêmes règles
   const satz = ohneSchlusspunkt(datumZahlen(d ? d.satz : roh)); if (ICH.test(satz)) return null; const was = planWas(satz) || (bedarfSatz(satz, welt) ? "Baustelle planen" : null); const menue = (() => { try { return ansichtenVon(kontext.drole) || []; } catch { return []; } })();
@@ -305,9 +315,13 @@ export function bueroBefehl(roh, { welt = null, kontext = null, jetzt = new Date
       auftrag: { id: "oeffnen", titel, stufe: STUFE.ZEIGEN, schritte: [{ porte: BUERO_TUER.PLAN, args: { satz: planSatzFuer(satz, w), weekTag: w ? w.tag : null, ...(ja ? { ja: true } : {}) }, text: t }], vorschau: [t, VERLAUF] } };
   }
   const g = GESTEN.find((x) => x.re.test(satz) && (!x.passt || x.passt(satz, welt, kontext)) && gehoertIhm(x.id, satz)); if (!g) return null;
+  return gestenKarte(g, { satz, unklar: d && d.unklar[0], roh, welt, kontext, menue });
+}
+/** Die Karte einer Geste : wer darf, was fehlt, noch nichts gelesen. */
+function gestenKarte(g, { satz, unklar = null, roh, welt, kontext, menue }) {
   const schirm = (g.ansichten || g.schirme || []).find((a) => menue.includes(a)) || null;
   const platz = `${g.titel}: was passiert, steht auf der Karte`;
-  const b = { titel: g.titel, fehlt: [], lesart: { roh: satz }, buero: { id: g.id, satz, unklar: (d && d.unklar[0]) || ((EMPFAENGER.has(g.id) || g.alle) ? unbekannt(satz, welt) : null), fremd: (!!g.ansichten && !schirm) || (!!g.recht && !darf(g.recht, kontext)) || (!!g.wer && !g.wer(kontext.drole)) }, wartetAufJa: true, entwurf: { art: "buero", zeilen: [] }, pruefungen: [],
+  const b = { titel: g.titel, fehlt: [], lesart: { roh: satz }, buero: { id: g.id, satz, unklar: unklar || ((EMPFAENGER.has(g.id) || g.alle) ? unbekannt(satz, welt) : null), fremd: (!!g.ansichten && !schirm) || (!!g.recht && !darf(g.recht, kontext)) || (!!g.wer && !g.wer(kontext.drole)) }, wartetAufJa: true, entwurf: { art: "buero", zeilen: [] }, pruefungen: [],
     auftrag: { id: g.auftrag, titel: g.titel, stufe: g.stufe || STUFE.AUSFUEHREN, schritte: [{ porte: "", args: {}, text: platz }], vorschau: [platz, VERLAUF] } };
   const v = vollBefehl(b, { welt, schirm });
   return { ...v, blockiert: true, entwurf: b.entwurf, pruefungen: [...(v.pruefungen || []).filter((p) => p.art === "autonomie"), { art: "buero", stand: "offen", laeuft: true, text: "Wily liest nach …" }] };

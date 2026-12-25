@@ -111,7 +111,7 @@ describe("chaque sorte : Übernehmen, relu chez le serveur, Rückgängig, relu",
     await plan("aus"); expect(await versuch()).toMatchObject({ ok: false, code: "23514" });
   }, 90000);
   it("Frist : Betrieb, Baustelle, profil", async () => {
-    await hin("frist.objektiv.ln_3t", 4, V);
+    await hin("frist.objektiv.ln_3t", (r) => (r.heute.wert === 4 ? 5 : 4), V);   // 018300 a déjà réglé 4
     await hin("Baustelle", 2, V, (k) => reglerNurFuer(k, reglerNach(k, "frist.objektiv.ln_3t"), { projekt: "Banc-Baustelle" }));
     await hin("Profil", 6, V, (k) => reglerNurFuer(k, reglerNach(k, "frist.objektiv.ln_3t"), { profil: "lnb" }));
   }, 90000);
