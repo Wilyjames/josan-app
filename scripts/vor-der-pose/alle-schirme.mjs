@@ -17,7 +17,7 @@ const HAUPT = "lage mein_zwilling assistent plan ln antr abwesenheiten lohnauto 
 const GANZ = { boese: ["master"], leer: [] }, LEER = ["master", "lohn", "mitarbeiter"], ALLES = process.argv.includes("--alles");
 const ANKUNFT = 3000;
 const karte = path.resolve(karteRoh), sek = () => Math.round((Date.now() - T0) / 1000), bilder = arg("bilder") && path.resolve(arg("bilder"));
-const { bankStarten, appBauen, weltHolen, KONTEN, WURZEL } = await import("../planspiel-abnahme-1222/bank.mjs"); const { weltBoese } = await import("./welt-boese.mjs"); const { prodRechtePosen } = await import("../c2-rollen16/prod-rechte.mjs"); const { ansichtenVon } = await import("../../src/lib/roles.js");
+const { bankStarten, appBauen, KONTEN, WURZEL } = await import("../planspiel-abnahme-1222/bank.mjs"); const { weltBoese } = await import("./welt-boese.mjs"); const { prodRechtePosen } = await import("../c2-rollen16/prod-rechte.mjs"); const { ansichtenVon } = await import("../../src/lib/roles.js");
 
 // ---------- un essai parmi plusieurs : sa base, son navigateur ; le parent lui donne un profil après l'autre ----------
 if (process.argv.includes("--kind")) {
@@ -69,11 +69,12 @@ const NURP = liste("profile"), welten = arg("welt") ? [arg("welt")] : ["boese", 
 const LANG = ["master", "qm", "chefin", "teamleiter", "lohn", "einsatzleiter"], rang = (d) => (LANG.includes(d) ? LANG.indexOf(d) : 99);
 const profile = [...new Set(KONTEN.filter((k) => !k.person).map((k) => k.drole))].filter((d) => !NURP.length || NURP.includes(d)).sort((a, b) => rang(a) - rang(b));
 const schlange = welten.flatMap((welt) => profile.filter((d) => welt === "boese" || ALLES || NURP.length || LEER.includes(d)).map((drole) => ({ drole, welt }))), ergebnis = [], teile = Math.max(1, Math.min(schlange.length, Number(arg("teile", Math.max(1, Math.min(5, os.cpus().length + 1))))));
-await Promise.all(Array.from({ length: teile }, () => new Promise((ok) => {
+await Promise.all(Array.from({ length: teile }, (_, nr) => new Promise((ok) => {
+  let meine = nr ? "boese" : "leer"; const naechste = () => { const i = schlange.findIndex((x) => x.welt === meine), x = schlange.splice(Math.max(0, i), 1)[0] || null; if (x) meine = x.welt; return x; };   // chacun garde son monde tant qu'il y a du travail : en changer coûte dix secondes
   const kind = spawn(process.execPath, [new URL(import.meta.url).pathname, karte, "--kind", "--dist", dist, ...(ALLES ? ["--alles"] : []), ...["schirme", "breite", "bilder"].flatMap((n) => (arg(n) ? ["--" + n, arg(n)] : []))], { cwd: process.cwd(), stdio: ["ignore", "ignore", "pipe", "ipc"] });
   let akt = null, laut = "", uhr = null, ort = "", hing = false; kind.stderr.on("data", (d) => { laut = (laut + d).slice(-900); });
   const wache = () => { clearTimeout(uhr); uhr = setTimeout(() => { hing = true; kind.kill("SIGKILL"); }, 60000); };   // un écran qui ne finit pas en 60 s : cet essai s'arrête, son nom est dit
-  const weiter = () => { clearTimeout(uhr); akt = schlange.shift() || null; if (!akt) { kind.kill("SIGKILL"); return ok(); } wache(); kind.send(akt); };
+  const weiter = () => { clearTimeout(uhr); akt = naechste(); if (!akt) { kind.kill("SIGKILL"); return ok(); } wache(); kind.send(akt); };
   kind.on("message", (m) => { if (m.wo) { ort = m.wo; return wache(); } if (m !== "bereit" && m.abbruch && !m.nochmal) { sage(`${m.drole} : arrêt, un second essai`); schlange.unshift({ drole: m.drole, welt: m.welt, nochmal: true }); } else if (m !== "bereit") { ergebnis.push(m); sage(`${m.drole} (${m.welt === "leer" ? "listes vides" : "valeurs manquantes"}) : ${m.abbruch ? "ARRÊT" : `${m.schirme.length} écrans, ${m.fehler.length} faute(s), ${m.sek} s${m.rest ? " ; la page entière tombe, le reste n'est pas ouvert" : ""}`}`); akt = null; } weiter(); });
   kind.on("exit", () => { clearTimeout(uhr); if (akt) ergebnis.push({ ...akt, abbruch: `${hing ? "plus de réponse depuis 60 s" : "le processus s'est arrêté"}, dernier écran « ${ort} » : ${laut.slice(-400)}` }); ok(); });
 })));
