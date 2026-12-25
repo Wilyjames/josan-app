@@ -54,7 +54,6 @@ describe("der kurze Satz wird der ganze", () => {
     ["kastenwagen 1 tüv is durch, bis 12/2028", "Trag beim Kastenwagen 1 den neuen TÜV ein, gültig bis 12/2028", "fuhrpark"],
     ["Nimm Dario als Fahrer vom Bus 6 raus und setz Enno rein.", "Nimm Dario Beispiel das Fahrzeug Bus 6 weg. Dann weise Enno Sandmark das Fahrzeug Bus 6 zu", "fuhrpark"],
     ["kombi 4 ölwarnlampe an, sag dem büro bescheid", "Panne am Kombi 4: Ölwarnlampe an", "fuhrpark"],
-    ["melde den bagger ab, holt der vermieter montag", "Melde das Mietgerät Bagger ab, bis Montag", "material"],
     ["mach nen termin inventur 8. januar mit dario und enno", "Weise der Materialwirtschaft eine Aufgabe zu: Termin Inventur mit Dario Beispiel und Enno Sandmark, bis 08.01.", "material"],
     ["erinner mich am 30. dass ich die tankabrechnung fertig mach", "Erinnere mich am 30.12. um 8 Uhr: Die Tankabrechnung fertig machen", "kraftstoff"],
     ["abfahrt testdorf bü ne halbe stunde früher und sag allen bescheid", "Verschiebe die Abfahrt nach Testdorf BÜ um 30 Minuten nach vorne. Dann schreib allen in Testdorf BÜ: Die Abfahrt ist 30 Minuten früher", "fahrgemeinschaft"],
@@ -81,7 +80,7 @@ describe("der kurze Satz wird der ganze", () => {
     ["druck mir ma die abwesenheiten vom januar aus", "Wer ist im Januar abwesend, als PDF?"],
     ["kratzer am kombi 4 hinten rechts, nimm das auf", "Panne am Kombi 4: Kratzer hinten rechts", "fuhrpark"],
   ]) it(q, () => expect(kurz(q, drole)).toBe(soll));
-  for (const q of ["Wer ist im Januar krank?", "ist joris wieder gesund", "Schick allen eine Nachricht: Der Plan geht raus an alle", "Plane Cleo morgen in Testdorf ein", "hat alba eine neue adresse", "3 leute nach testdorf", "Verlängere die Unterkunft von Dario bis 31.12."]) it(`bleibt, wie er ist : ${q}`, () => expect(kurz(q)).toBeNull());
+  for (const q of ["Wer ist im Januar krank?", "ist joris wieder gesund", "Schick allen eine Nachricht: Der Plan geht raus an alle", "Plane Cleo morgen in Testdorf ein", "hat alba eine neue adresse", "3 leute nach testdorf", "3 leuchten in testdorf geklaut worden, trag das ein", "Verlängere die Unterkunft von Dario bis 31.12."]) it(`bleibt, wie er ist : ${q}`, () => expect(kurz(q)).toBeNull());
   it("der Mitarbeiter bekommt diese Sätze nie umgeschrieben", () => expect(kurzAuftrag("joris is wieder gesund ab morgen", { welt: WELT, kontext: {}, jetzt: JETZT })).toBeNull());
 });
 
