@@ -15,7 +15,7 @@ const VON = { mitarbeiter: 'mitarbeiter', einsatzleiter: 'einsatzleitung', admin
 const DROLE = { administrator: 'master', ln_manager: 'lnb' }
 /* Lohn: dieselben Bereiche wie lesen/fil.js (dort nicht ausgeführt), dazu die hinterlegten Lohnkosten */
 const LOHN = new Set(['zeitbefund', 'geld', 'steuerfaelle', 'abschluss', 'monatsabschluss', 'bueroabschluss', 'lohnfreigabe', 'erloeszuordnung'])
-const istLohn = (dom, akt) => LOHN.has(dom) || /^lohn/.test(dom) || akt === 'lohnkosten_hinterlegt'
+export const istLohn = (dom, akt) => LOHN.has(dom) || /^lohn/.test(dom) || akt === 'lohnkosten_hinterlegt'
 const ERSATZ = { schaden_gemeldet: 'Schaden gemeldet', problem_gemeldet: 'Problem gemeldet', schicht_bestaetigt: 'Schicht bestätigt', schicht_abgelehnt: 'Schicht abgelehnt', schicht_pendeln: 'Schicht beantwortet: pendelt', plan_woche_ersetzt: 'Woche im Plan ersetzt', plan_material_zugeordnet: 'Material im Plan zugeordnet', vertrag_kontingent_freigabe: 'Stundenkontingent freigegeben', vertrag_kontingent_freigabe_zurueck: 'Freigabe des Stundenkontingents zurückgenommen', ausstand_automatisch_beiseitegelegt: 'Ausstehende Änderung beiseitegelegt' }
 const zahl = (n, eins, mehr) => `${n} ${n === 1 ? eins : mehr}`
 const klein = (n) => String(n || '').toLowerCase().replace(/\s+/g, ' ').trim()

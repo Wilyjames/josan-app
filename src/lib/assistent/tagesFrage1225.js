@@ -33,7 +33,7 @@ export function tagImSatz(satz, jetzt = new Date()) {
     if (!echt(jahr, mo, t)) continue;
     return { zeit: `am ${zwei(t)}.${zwei(mo)}.${jahr}`, rest: `${s.slice(0, m.index)} ${s.slice(m.index + m[0].length)}` };
   }
-  const m = ZEIT.exec(s); if (!m) return null; let z = m[0].replace(/^[^\p{L}]+/u, "").trim(); const kern = z.replace(/^(?:für|on|le|la)\s+/iu, ""); for (const [r, w] of FREMD) if (r.test(kern)) z = w;
+  const m = ZEIT.exec(s); if (!m) return null; let z = m[0].replace(/^[^\p{L}\d]+/u, "").trim(); const kern = z.replace(/^(?:für|on|le|la)\s+/iu, ""); for (const [r, w] of FREMD) if (r.test(kern)) z = w;
   return { zeit: z.toLowerCase(), rest: `${s.slice(0, m.index)} ${s.slice(m.index + m[0].length)}` };
 }
 
