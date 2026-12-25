@@ -25,8 +25,11 @@ function raus(satz, P) {
 }
 const uhr = (h, m) => `${Number(h)}:${m || "00"} Uhr`;
 /** @param klar  derselbe Satz in Schriftdeutsch (fehlt er, gilt der gesagte). */
+/** « 11 januar bis 15 », « 11 bis 15 januar » (gesprochen, ohne Punkte) → « 11. Januar bis 15. Januar ». */
+const TM = new RegExp(`(?<v>\\d{1,2})\\.?\\s+(?<m>${MONAT})\\s+bis\\s+(?:zum\\s+)?(?<b>\\d{1,2})\\.?(?![\\d:.])(?!\\s+(?:${MONAT}|uhr))`, "iu"), MT = new RegExp(`(?<v>\\d{1,2})\\.?\\s+bis\\s+(?:zum\\s+)?(?<b>\\d{1,2})\\.?\\s+(?<m>${MONAT})(?![\\p{L}])`, "iu");
+const tagMonat = (k) => k.replace(TM, "$<v>. $<m> bis $<b>. $<m>").replace(MT, "$<v>. $<m> bis $<b>. $<m>").replace(new RegExp(`(?<v>\\d{1,2})\\s+(?<m>${MONAT})(?![\\p{L}])`, "giu"), "$<v>. $<m>");
 export function marken(roh, woerter = {}, klar = null) {
-  const s = txt(roh), k = txt(klar || roh), W = woerter || {}, M = {}, P = treffer(W.personen, s); if (P[0]) M.p = P[0]; if (P[1]) M.q = P[1]; if (P.length === 2) { const r = raus(s, P); M.r = r; M.e = P.find((x) => x !== r); }
+  const s = txt(roh), k = tagMonat(txt(klar || roh)), W = woerter || {}, M = {}, P = treffer(W.personen, s); if (P[0]) M.p = P[0]; if (P[1]) M.q = P[1]; if (P.length === 2) { const r = raus(s, P); M.r = r; M.e = P.find((x) => x !== r); }
   const o = treffer(W.baustellen, s); if (o[0]) M.o = o[0]; const kd = treffer(W.kunden, s); if (kd[0]) M.k = kd[0];
   const f = /(?:^|[^\p{L}])((?:bus|kombi|kasten(?:wagen)?|kleinwagen|transporter|sprinter|lkw|pkw)\s*\d+|[A-ZÄÖÜ]{1,3}[- ][A-Z]{1,2}\s?\d{1,4})(?![\p{L}\d])/iu.exec(k); if (f) M.f = f[1][0].toUpperCase() + f[1].slice(1);
   const h = /(?:^|[^\p{L}])((?:pension|haus|wohnung|hotel|gasthof|ferienhaus|ferienwohnung)\s+(?!in\b|von\b|am\b|ist\b|der\b|die\b|wo\b|für\b)[\p{L}]{3,})/iu.exec(s); if (h) M.h = h[1].replace(/(^|\s)(\p{L})/gu, (_, a, b) => a + b.toUpperCase());
