@@ -115,6 +115,8 @@ const MA_TELEFON_SENDEN = [
 ];
 // Changées APRÈS ce lot, sans lien avec lui (A5 et SRV1, 23.12.2026 : objet d'un fil neuf, cloches) : liste fermée, par le début exact de la ligne.
 const SPAETER = [
+  // A1 25.12 (COORD) : un Vorschuss se refuse sans motif, le Tausch non (antraege/ohneGrund.js)
+  'import { euro, clean } from "../../../lib/format.js"; import { ohneGrundOk', ': !clean(notiz) ? tt("Der Mitarbeiter wird benachrichtigt.', 'try { await sa.antragBearbeiten({ id: a.id, status, notiz: status === "abgelehnt" && ohneGrundOk(a.typ)', '<button className="btn-ghost sm" disabled={!dateiGeprueft || !(clean(notiz) || ohneGrundOk(a.typ))}', ': (!(clean(notiz) || ohneGrundOk(a.typ)) ? tt("Eine Ablehnung braucht einen Grund',
   'import DateiVorschau from "../../../components/DateiVorschau.jsx"; import { TauschGetanTor }', '{typ === "tausch" && <TauschGetanTor />}',   // 25.12 (zwilling:loest_alles_1224) : ce que « einsetzen » a fait, et son Rückgängig
   'onClick={() => wrap("genehmigt")} data-geste="antrag-genehmigen">', 'onClick={() => wrap("abgelehnt")} data-geste="antrag-ablehnen">', 'data-geste="antrag-tausch-eintragen" data-id={a.id} onClick={umsetzen}>',   // T2 lot 20, 24.12 : le bouton porte son nom de geste, rien d'autre
   "import WartetAufNetz from ", "<span className={\"kf-chip \" + st.farbe}>{tt(st.label)}</span><WartetAufNetz ",   // A5 24.12 : la carte tranchée porte « noch nicht beim Server »

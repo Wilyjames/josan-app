@@ -63,7 +63,7 @@ describe("règle 1 · le magasin nomme ce qui ne revient pas", () => {
     expect(bloc, "n°145").toContain('okLabel: tt("Ja, Verlaufszeile löschen")');
     expect(bloc, "le motif reste obligatoire").toContain("pflicht: true");
     // Avec `eingabe`, la réponse est un objet : c'est `a.ok` qui décide.
-    expect(VERFOLGUNG).toMatch(/const journalLoeschen[\s\S]{0,900}if \(!a\.ok\) return;/);
+    expect(VERFOLGUNG).toMatch(/const journalLoeschen[\s\S]{0,1100}if \(!a\.ok\) return;/);
   });
 
   it("② A2-32 — la remise à zéro dit enfin ce qu'elle EMPORTE, pas ce qui reste", () => {

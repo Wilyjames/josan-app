@@ -48,5 +48,13 @@
 /* Rückmeldung erfassen am Telefon : le jour gardait 180 px, le « ✕ » sortait de la carte (MA-TELEFON, 24.12.). */
 @media (max-width: 640px) { .ub-erf.ub-erf .ub-erf-s > span { min-width: 0; } }
 /* 25.12 · « Einsatz freigeben » encore ouvert : le bouton qui règle tout est le seul doré, au-dessus de la décision seule. */
-.zfg.zfg.zfg[data-geste="freigabe"][data-art="folgen"]:has(+ .fakt) .zfg-tun button:not(.zfg-frist button) { border-color: transparent; background: var(--akzent); color: var(--rf-k-nacht, var(--tinte)); }
+.zfg.zfg.zfg[data-geste="freigabe"][data-art="folgen"]:has(+ .fakt) .zfg-tun button:not(.zfg-frist button) { border-color: transparent; background: var(--akzent); color: var(--akzent-tinte); }
 .zfg.zfg.zfg[data-geste="freigabe"][data-art="folgen"]:has(+ .fakt) { margin-bottom: 0; }
+/* 25.12 · Fuhrpark, Kraftstoff, Material, dans la question de la maison : la phrase coule d'un trait, le bouton qui règle tout est le seul doré ; le geste seul reste possible, sans remplissage (le rouge d'un geste grave ne change pas). */
+.frage-box .zfg.zfg.zfg .zfg-satz { display: block; }
+.frage-box .zfg.zfg.zfg .zfg-satz > * { display: inline; }
+.frage-box .zfg.zfg.zfg .zfg-satz > * + *::before { content: " "; }
+.frage-box .zfg.zfg.zfg .zfg-tun { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
+.zfg.zfg.zfg:is([data-geste^="mat_"], [data-geste^="fz_"], [data-geste^="kf_"]) .zfg-tun button[data-geste="folgen-uebernehmen"] { min-height: 44px; padding: 10px 14px; border-color: transparent; background: var(--akzent); color: var(--akzent-tinte); text-align: center; text-wrap: balance; }
+.frage-box:has(.zfg [data-geste="folgen-uebernehmen"]) > .m-actions > .btn-prim:not([style*="background"], [data-gefahr]) { border: 1px solid var(--linie); background: var(--flaeche); color: var(--tinte); box-shadow: none; }
+div:has(> .zfg:is([data-geste^="mat_"], [data-geste^="fz_"], [data-geste^="kf_"]) [data-geste="folgen-uebernehmen"]) ~ .btn-prim:not([style*="background"], [data-gefahr]) { border: 1px solid var(--linie); background: var(--flaeche); color: var(--tinte); box-shadow: none; }

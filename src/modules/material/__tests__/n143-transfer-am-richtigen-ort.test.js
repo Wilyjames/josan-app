@@ -46,7 +46,7 @@ describe("n°143 · le formulaire est extrait, pas dupliqué", () => {
     // divergeront. On extrait, on n'copie pas.
     const n = (VUE.match(/placeholder=\{tt\("Ziel-Baustelle"\)\}/g) || []).length;
     expect(n, "un seul champ Ziel-Baustelle dans tout le fichier").toBe(1);
-    const m = (VUE.match(/\}\}>\{tt\("Transferieren"\)\}<\/button>/g) || []).length;
+    const m = (VUE.match(/>\{tt\("Transferieren"\)\}<\/button>/g) || []).length;
     expect(m, "un seul bouton de soumission").toBe(1);
   });
 });

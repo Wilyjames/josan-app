@@ -2800,7 +2800,7 @@
      "cible": "state:rechnungzuordnung abgelehnt via rechnungRepository.ablehnen (lot ln3)"
     }
    ],
-   "ecran": "RechnungAbgleich src/modules/ln/components/RechnungAbgleich.jsx:412",
+   "ecran": "RechnungAbgleich src/modules/ln/components/RechnungAbgleich.jsx:416",
    "bouton": "« Vorschlag ablehnen » + Grund",
    "droit": "src/modules/ln/hooks.js:1166 vorabUrteil('ln','ablehnen') → src/lib/roles.js:1159",
    "ereignis": {
@@ -2864,7 +2864,7 @@
      "cible": "state:rechnungzuordnung trace retirée (lot ln3)"
     }
    ],
-   "ecran": "RechnungAbgleich src/modules/ln/components/RechnungAbgleich.jsx:464",
+   "ecran": "RechnungAbgleich src/modules/ln/components/RechnungAbgleich.jsx:468",
    "bouton": "« Vorschlag wiederherstellen »",
    "droit": "rechnungRepository (lot ln3) ; écran darfSchreiben RechnungAbgleich.jsx:431 → src/lib/roles.js:1159",
    "ereignis": {
@@ -2946,7 +2946,7 @@
      "cible": "rechnr + RE retirés (rechnungImPlanSetzen)"
     }
    ],
-   "ecran": "RechnungAbgleich src/modules/ln/components/RechnungAbgleich.jsx:489",
+   "ecran": "RechnungAbgleich src/modules/ln/components/RechnungAbgleich.jsx:493",
    "bouton": "« Zuordnung aufheben » + Grund",
    "droit": "src/modules/ln/hooks.js:1221 vorabUrteil('dateien','aufheben') → src/lib/roles.js:1338",
    "ereignis": {
@@ -3019,7 +3019,7 @@
      "cible": "b.rechnr + days[d].re"
     }
    ],
-   "ecran": "RechnungAbgleich src/modules/ln/components/RechnungAbgleich.jsx:164 (Zeitraum) et :180 (A-Nummer)",
+   "ecran": "RechnungAbgleich src/modules/ln/components/RechnungAbgleich.jsx:166 (Zeitraum) et :180 (A-Nummer)",
    "bouton": "« Zuordnen » (Rechnung aus dem Ausgang)",
    "droit": "rechnungRepository (lot ln3) ; écran darfSchreiben RechnungAbgleich.jsx → src/lib/roles.js:1159",
    "ereignis": {
@@ -3599,7 +3599,8 @@
     "src/modules/ln/managementRepository.js:1476",
     "src/modules/ln/managementRepository.js:1489",
     "src/modules/ln/managementRepository.js:1525",
-    "src/modules/ln/kanalRepository.js:247"
+    "src/modules/ln/kanalRepository.js:247",
+    "src/modules/ln/managementRepository.js:1462"
    ],
    "raison": "Semis de démonstration (state:ln, aperçus file:, Tankbelege state:fuelreq/state:tankbelegzuordnung, Verlauf de démo, canal Sakra) : aucune valeur métier."
   },

@@ -1,7 +1,7 @@
 {
  "regel": "n°46 / n°48 — NON PROUVÉ (PGlite) : hors suite par défaut, la garde les refuse si on les lance",
  "quelle": "docs/c3/garde-pglite-1219-bancs.txt",
- "anzahl": 1950,
+ "anzahl": 1951,
  "pfade": [
   "scripts/c2-403/__tests__/c2-403-c2.test.mjs",
   "scripts/c2-403/__tests__/c2-403-erschoepft.test.mjs",
@@ -1149,6 +1149,7 @@
   "src/__tests__/smart-srv/auftragsbuch-pglite.test.js",
   "src/__tests__/smart-srv/dauerauftrag-anon-pglite.test.js",
   "src/__tests__/smart-srv/dauerauftrag-pglite.test.js",
+  "src/__tests__/smart-srv/gedaechtnis-geprueft-1225-pglite.test.js",
   "src/__tests__/smart-srv/gedaechtnis-loesungen-1225-pglite.test.js",
   "src/__tests__/smart-srv/josan-band-messung-1223-pglite.test.js",
   "src/__tests__/smart-srv/josan-gedaechtnis-pglite.test.js",

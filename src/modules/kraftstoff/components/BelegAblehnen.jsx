@@ -4,6 +4,7 @@
 //  une trace n'existe que si un refus a eu lieu). Logique pure et porte : ../belegAblehnen.js.
 //  Protocole serveur : 20261128180000.
 // ============================================================
+import FolgenTor from "../../zwillingFolgen/FolgenTor.jsx"; import { folgeFuer } from "../../zwillingFolgen/folge.js";   // A4 25.12 : die Folge vor jeder Geste
 import { useEffect, useRef, useState } from "react"; import { kfWort } from "../kfWort.js";
 import { tt } from "../../../i18n.js";   import "./belegWahl.css";   import "./belegKommentar.css";   // B1+B5 (M3 b15n) : les lignes de choix, bornées à .kf-wahl-liste
 import { euro, tsLabel } from "../../../lib/format.js";
@@ -59,6 +60,7 @@ export function BelegAblehnenDialog({ a, beleg, onBestaetigen = async () => {}, 
           <textarea id="kba-kommentar" className="inp ta" rows={3} value={f.kommentar} data-feld="kommentar"
             placeholder={tt("z. B. Betrag auf dem Foto nicht lesbar — bitte neu fotografieren")}
             onChange={(e) => setF((x) => ({ ...x, kommentar: e.target.value }))} style={{ width: "100%", boxSizing: "border-box" }} />
+          {a && beleg ? <FolgenTor geste="haus" folge={folgeFuer("kf_beleg_nein", { a: { ...a, beleg } })} /> : null}
           <div className="btn-row" style={BLATT_FUSS}>
             <button type="button" className="btn-ghost" onClick={onClose} disabled={busy}>{tt("Abbrechen")}</button>
             <button type="button" className="btn-prim" onClick={bestaetigen} disabled={busy} data-knopf="ablehnen" data-anker="kraftstoff.beleg-ablehnen-bestaetigen">
