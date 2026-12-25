@@ -22,6 +22,7 @@ import { gestenAlle } from "./gesten.js";
 import { stufeHandeln, AUFTRAG_PORTEN } from "./ausfuehren.js";
 import { vorabRpc, REGEL } from "../refusVorab1218.js";
 import { anfrageQuellen, wirkungAn } from "./lauf.js";
+import { angabenAn, fehlendeAngaben } from "./angaben1225.js";
 
 const txt = (v) => (v == null ? "" : String(v).trim());
 /** LOT 55 : les champs simples d'un objet (nombre, texte, booléen, null) — ce qu'un brouillon peut porter. */
@@ -86,6 +87,8 @@ export async function ereignisMelden({ art, ref, ablauf, ausgeloestVon = null, o
     if (f.paie && !wirkungAn("lohn")) { folgen.push({ folge: f.nach, tun: "paie", stufe: 0 }); continue; }   // LOT 54 : clé vernetzung:wirkung_lohn_1217 AN → la suite de paie part comme les autres
     const g = gestenAlle().find((x) => x.ablauf === f.nach && x.schritt === f.schritt);
     if (!g) { folgen.push({ folge: f.nach, tun: "ohne_geste", stufe: null }); continue; }
+    const fehlt = angabenAn() ? fehlendeAngaben(g, { ...einfach(objekt), ereignis: { art: t, ref: r, von: a } }) : [];   // vernetzung:angaben_1225 (AUS : rien) : une suite sans ses données ne laisse pas d'ordre vide
+    if (fehlt.length) { folgen.push({ folge: f.nach, tun: "ohne_angaben", stufe: null, fehlt }); continue; }
     const h = await stufeHandeln({ geste: g.id, ablauf: f.nach, schritt: f.schritt, ausgeloestVon: a,
       schluessel: `ereignis:${a}:${r}:${f.nach}`.slice(0, 300), ctx: { ...einfach(objekt), ereignis: { art: t, ref: r, von: a } },
       deckel: f.kreis ? KREIS_DECKEL : null }, quellen, porten);

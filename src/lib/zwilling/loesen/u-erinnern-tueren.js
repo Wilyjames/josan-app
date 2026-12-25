@@ -32,14 +32,15 @@ export function stelleVon(id, jetzt = new Date()) {
   const m = /^(?:ln|schicht):(?:(\d{4}-\d\d-\d\d):)?(\d+)-(\d)$/.exec(txt(id)); if (!m) return null; if (m[1]) return { montag: m[1], bi: +m[2], d: +m[3] };
   const t = new Date(`${berlinTag(jetzt)}T12:00:00`); t.setDate(t.getDate() - ((t.getDay() + 6) % 7)); return { montag: isoDay(t), bi: +m[2], d: +m[3] };
 }
-/** Frisch gelesen : wo der Nachweis fehlt und wer ihn schuldet ; null : nicht gelesen. */
-async function lnFehlt(dinge, wer) {
+/** Frisch gelesen : wo der Nachweis fehlt und wer ihn schuldet ; null : nicht gelesen. `montage` : dazu jede Baustelle dieser Wochen (Vernetzung, lnFehlt1225.js). */
+export async function lnFehlt(dinge, wer, montage = []) {
   const [{ planungRepository, wochenLesen }, M, { lnRepository }, { stammdatenLesen }, { lnVorhanden }, { schichtBeendet }] = await Promise.all([import("../../../data/repositories/planung.js"), import("../../../modules/ln/management.js"), import("../../../modules/ln/repository.js"), import("../../lohnsaetze.js"), import("../../../modules/ln/logic.js"), import("../../../modules/abschluss/offen.js")]);
-  const ort = new Map(dinge.map((id) => [id, stelleVon(id, wer.jetzt)])), monate = new Set([...ort.values()].filter(Boolean).map((s) => s.montag)), tags = await planungRepository.listWeeks();
+  const ort = new Map(dinge.map((id) => [id, stelleVon(id, wer.jetzt)])), monate = new Set([...[...ort.values()].filter(Boolean).map((s) => s.montag), ...montage]), tags = await planungRepository.listWeeks();
   const montag = (t) => { const m = montagVonWeekTag(t); return m ? isoDay(new Date(m)) : ""; }, brauch = L(tags).filter((t) => monate.has(montag(t))), [wochen, ln, sd] = await Promise.all([wochenLesen(brauch, { basis: false }), lnRepository.list(), stammdatenLesen()]);
   if (!wochen || !ln || !sd) return null;
   const je = new Map(L(wochen).map((w) => [isoDay(montagLokal(w.monday)), w])), boxen = new Map(), nicht = [], los = [];
-  for (const id of dinge) {
+  for (const m of montage) L((je.get(m) || {}).blocks).forEach((_, bi) => { const id = `ln-woche:${m}:${bi}:`; ort.set(id, stelleVon(id, wer.jetzt)); });
+  for (const id of ort.keys()) {
     const s = ort.get(id), w = s && je.get(s.montag); if (!w) { nicht.push([id, s ? "Diese Woche ist gerade nicht gelesen." : "Zu dieser Sache ist keine Schicht genannt."]); continue; }
     if (!boxen.has(w)) boxen.set(w, new Map(M.lnBaustellenboxen(w, ln, sd, null).map((b) => [b.bi, b]))); const b = boxen.get(w).get(s.bi), tage = !b ? [] : b.tage.filter((x) => b.zaehlendTage.includes(x.d) && (s.d === null || x.d === s.d)), isoT = (x) => isoDay(dayDate(w.monday, x.d));
     if (!tage.length) { nicht.push([id, "Diese Schicht braucht keinen Nachweis mehr."]); continue; } const vorbei = tage.filter((x) => { const [von, bis] = txt(x.uhrzeit).split(/\s*[-–]\s*/); return schichtBeendet(isoT(x), von, bis, wer.jetzt.getTime()); });   // heute zählt, sobald das Ende der Schicht vorbei ist, wie in der Stadt
@@ -47,7 +48,7 @@ async function lnFehlt(dinge, wer) {
     const fehlt = b.needsLn ? vorbei.filter((x) => !lnVorhanden(x.lnStatus) && x.lnStatus !== "eingereicht") : [];
     if (!fehlt.length) { nicht.push([id, vorbei.some((x) => x.lnStatus === "eingereicht") ? "Der Nachweis ist eingereicht und wartet auf die Prüfung." : "Der Nachweis ist schon da."]); continue; }
     const v = M.verantwortlicheDerBox(w, b.bi, sd), wen = v.personen.filter((p) => p.id); if (!wen.length) { nicht.push([id, `Keine eindeutige Person für ${b.title} gefunden.`]); continue; }
-    los.push({ id, b, w, tag: fehlt.map((x) => anzeigeTag(isoT(x))).join(", "), wen, team: v.ganzesTeam });
+    los.push({ id, b, w, tag: fehlt.map((x) => anzeigeTag(isoT(x))).join(", "), wen, team: v.ganzesTeam, ende: isoT(tage[tage.length - 1]), vorbei: vorbei.length === tage.length });
   }
   return { los, nicht };
 }
