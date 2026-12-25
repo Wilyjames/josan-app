@@ -181,7 +181,7 @@ header:has(#zband.d-aus) .tour .kurz{position:absolute;width:1px;height:1px;over
 #rahmen:not(.voll) #werte .wert{height:48px;padding:7px var(--a2) 0;border:0;box-shadow:none;white-space:nowrap}
 #rahmen:not(.voll) #werte .wert small{font-size:12px;line-height:14px;margin:0;color:var(--txt3)}#rahmen:not(.voll) #werte .wert b{font-size:17px;line-height:20px;font-weight:600}
 #rahmen:not(.voll) #werkzeug{top:0;right:0;padding:0;gap:0;border:0;background:none;box-shadow:none}#rahmen:not(.voll) #werkzeug .zoomk,#rahmen:not(.voll) #werkzeug i{display:none}#rahmen:not(.voll) #werkzeug button,#rahmen:not(.voll) #werkzeug .wt{width:44px;height:44px;padding:0}
-#rahmen:not(.voll) #zeit{left:var(--a2);right:var(--a2);bottom:8px;height:52px;padding:0 var(--a2);gap:var(--a2);border:1px solid var(--haar);background:var(--p1)}#rahmen:not(.voll) #los{width:40px;height:40px}#rahmen:not(.voll) .uhr b{font-size:17px}#rahmen:not(.voll) .tempo{min-width:44px;height:44px;border:0;background:none}#rahmen:not(.voll) .zurueck{display:none}#rahmen:not(.voll) .marken button{font-size:12px}
+#rahmen:not(.voll) #zeit{left:var(--a2);right:var(--a2);bottom:8px;height:52px;padding:0 var(--a2);gap:var(--a2);border:1px solid var(--haar);background:var(--p1)}#rahmen:not(.voll) #los{width:40px;height:40px}#rahmen:not(.voll) .uhr b{font-size:17px}#rahmen:not(.voll) .tempo{min-width:44px;height:44px;border:0;background:none}#rahmen:not(.voll) .zurueck{width:44px;height:44px;flex:none}#rahmen:not(.voll) .marken button{font-size:12px}
 #rahmen:not(.voll) #innenKopf{padding:0 var(--a3)}
 #rahmen:not(.voll) #tafelR>.teil:first-child>.mini[data-do=raus]:first-child{display:none}
 #rahmen:not(.voll) header>nav{margin:0 auto;height:44px;padding:0;border:0;background:none;display:flex}

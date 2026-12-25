@@ -17,6 +17,7 @@ html.ruhe #rahmen #werkzeug :is([data-do=suche],[data-do=ebenen]){display:none} 
 /* „Vollbild“ steht immer oben rechts auf der Karte (Chef, 25.12.) */
 html.ruhe #rahmen #werkzeug .wt{order:-1;color:var(--txt)}
 html.ruhe #rahmen.voll:not(.tafel) #werkzeug [data-do=suche]{display:inline-flex;margin-top:var(--a2)}   /* das Blatt mit dem Suchfeld ist zu */
+html.ruhe #rahmen.voll .rechts>#ruheMehr{display:inline-flex;min-width:44px;min-height:44px}   /* Ebenen, Legende, Mitteilungen: auch im Vollbild nur über „Mehr“ */
 html.ruhe #rahmen #werkzeug,html.ruhe #rahmen.voll #werkzeug{flex-direction:column;right:var(--a2)}
 html.ruhe #rahmen[data-modus="0"] #werkzeug,html.ruhe #rahmen.voll[data-modus="0"] #werkzeug{top:calc(var(--ob,0px) + var(--a2))}
 html.ruhe #rahmen #werkzeug button{background:#0b1724cc;border:1px solid var(--haar)}
