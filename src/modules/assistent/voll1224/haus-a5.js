@@ -3,7 +3,7 @@
 // allen Fahrern oder einer Person die Abfahrt schreiben. Jede Tür ist die des Bildschirms : sie prüft das Recht und den geschlossenen Monat ; nichts geht ohne « Ja ».
 import { anzeigeTag, berlinTag, berlinTagPlus } from "../../../lib/dates.js"; import { gleicherName } from "../../../lib/format.js";
 import { txt, klein, nein, stand, nachrichten, tagLesen, TAGWORT, orteIm, orteImSatz, RUECKNAHME } from "../handelnBueroHilfe.js";
-import { kurz, spanne, profil, leuteIm } from "./haus-hilfe.js"; import { hausIm } from "./haus-unterkunft.js";
+import { antwortBauen } from "./rechnen.js"; import { kurz, spanne, profil, leuteIm } from "./haus-hilfe.js"; import { hausIm } from "./haus-unterkunft.js";
 
 export const A5_TUER = Object.freeze({ LAENGER: "unterkunftVerlaengern", MITFAHRER: "fahrtMitfahrerSetzen", FAHRER: "fahrtFahrerSetzen", NEU: "unterkunftAnlegen" });
 const UK_NICHT = "Die Unterkünfte sind nicht gelesen. Es wird nichts geändert."; const FG_NICHT = "Die Fahrgemeinschaften sind nicht gelesen. Es wird nichts geändert."; const GRUND = "Von Wily, auf Anweisung";
@@ -136,6 +136,11 @@ async function fahrerLesen(o) {
   const A = await autos(o, personen); if (!A) return { halt: FG_NICHT }; const { tag, l } = A; const zeilen = [["Tag", anzeigeTag(tag)]], hin = orteImSatz(o.satz, o.welt);
   // A5 25.12 : « Setz Enno als Fahrer statt Sverre ein » : Enno sitzt noch nicht im Auto, Sverre fährt nicht mehr mit
   const st = /\bstatt\s+(?:von\s+|de[mrs]\s+)?(.+)$/iu.exec(o.satz), weg = st && personen.length === 2 ? personen.find((p) => st[1].includes(p.name)) : null, er = weg && personen.find((p) => p !== weg);
+  // A4 25.12 : « Linus kann morgen nicht ans Steuer » : wer dann fährt, wählt man unter denen, die im Auto sitzen
+  if (st && personen.length === 1 && st[1].includes(personen[0].name)) {
+    const p = personen[0], f = l.find((x) => gleich(x.fahrer, p) && (!hin.length || hin.includes(txt(x.baustelle)))); if (!f) return { zeilen, halt: `${p.name} fährt am ${anzeigeTag(tag)} kein Auto einer bestätigten Fahrgemeinschaft.` };
+    const mit = (f.mitfahrer || []).map((x) => txt(x.name)).filter(Boolean); return { zeilen: [], antwort: antwortBauen(`Wer soll am ${anzeigeTag(tag)} statt ${p.name} fahren?`, { mehr: [mit.length ? `Im Auto sitzen: ${mit.join(", ")}.` : "Im Auto sitzt sonst niemand. Nenn den neuen Fahrer.", "Es ist noch nichts geändert."], chips: mit.slice(0, 4).map((n) => ({ text: n, frage: `Mach ${n} am ${anzeigeTag(tag)} zum Fahrer` })) }) };
+  }
   if (weg && er) {
     const seine = l.filter((f) => gleich(f.fahrer, weg) && (!hin.length || hin.includes(txt(f.baustelle)))); if (!seine.length) return { zeilen, halt: `${weg.name} fährt am ${anzeigeTag(tag)} kein Auto einer bestätigten Fahrgemeinschaft.` };
     if (seine.length > 1) return { zeilen, halt: `Das betrifft mehrere Autos: ${kurz(seine.map((f) => txt(f.baustelle) || "ohne Baustelle"))}. Nenn bitte die Baustelle.` };

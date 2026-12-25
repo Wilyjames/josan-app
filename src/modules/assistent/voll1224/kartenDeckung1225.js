@@ -8,8 +8,8 @@ import { txt, klein, datumZahlen, tagLesen, TAGWORT, orteImSatz, maVon } from ".
 import { abteilungFuer } from "../auftragWeiter1225.js"; import { EIGEN } from "../kurzAuftrag1225.js"; import { schriftdeutsch } from "./klartextWorte.js";
 
 const ZIFFER = { eins: 1, ein: 1, zwei: 2, zwo: 2, drei: 3, vier: 4, fünf: 5, funf: 5, sechs: 6, sex: 6, sieben: 7, "sie ben": 7, acht: 8, neun: 9, zehn: 10 };
-const FZ = /(?:^|[^\p{L}])((?:kasten|klein)\s?wagen|kombi|bus|transporter|sprinter|caddy|vito|crafter|lkw)\s*(?:nr\.?\s*|nummer\s+)?(\d{1,3}|sie\s?ben|eins|zwei|zwo|drei|vier|fünf|funf|sechs|sex|acht|neun|zehn)(?![\p{L}\d])/giu;
-const autos = (s) => [...new Set([...txt(s).matchAll(FZ)].map((m) => { const z = klein(m[2]).replace(/\s+/gu, " "); return `${klein(m[1]).replace(/\s+/gu, "")} ${ZIFFER[z] || ZIFFER[z.replace("sieben", "sie ben")] || (Number(z) || z)}`; }))];
+const FZ = /(?:^|[^\p{L}])((?:kasten|klein)\s?wagen|kasten|kombi|bus|transporter|sprinter|caddy|vito|crafter|lkw)\s*(?:nr\.?\s*|nummer\s+)?(\d{1,3}|sie\s?ben|eins|zwei|zwo|drei|vier|fünf|funf|sechs|sex|acht|neun|zehn)(?![\p{L}\d])/giu;
+const autos = (s) => [...new Set([...txt(s).matchAll(FZ)].map((m) => { const z = klein(m[2]).replace(/\s+/gu, " "); return `${klein(m[1]).replace(/\s+/gu, "").replace(/^kasten$/u, "kastenwagen")} ${ZIFFER[z] || ZIFFER[z.replace("sieben", "sie ben")] || (Number(z) || z)}`; }))];
 const schoen = (a) => a.replace(/^\p{L}/u, (c) => c.toUpperCase());
 
 /** Les lignes qui répètent la phrase telle quelle ne prouvent pas que la carte l'a comprise. */
@@ -23,7 +23,7 @@ const wert = (b, re) => txt((zeilenVon(b).find((z) => re.test(txt(z[0]))) || [])
 export const TACH = /\b(mon|diens|donners|frei|sams|sonn)tach\b/giu;
 /** Un mot de la phrase, et ce qui le couvre sur la carte. La première règle qui manque parle. */
 const SACHEN = Object.freeze([
-  ["Urlaub", /\burlaub/iu, /urlaub|\bfrei|antrag|abwesen/iu], ["Rolle", /\brollen?\b/iu, /rolle|recht/iu], ["Katalog", /\bkatalog\b/iu, /katalog|artikel/iu], ["TÜV", /\btüv\b/iu, /tüv|hauptuntersuchung|werkstatt/iu], ["Reifen", /\breifen/iu, /reifen|werkstatt|panne|schaden/iu],
+  ["Urlaub", /\burlaub/iu, /urlaub|\bfrei|antrag|abwesen/iu], ["Rolle", /(?:^|[^\d\s])\s*\brollen?\b/iu, /rolle|recht|nachbestell|material|artikel/iu], ["Katalog", /\bkatalog\b/iu, /katalog|artikel/iu], ["TÜV", /\btüv\b/iu, /tüv|hauptuntersuchung|werkstatt/iu], ["Reifen", /\breifen/iu, /reifen|werkstatt|panne|schaden/iu],
   ["Code", /\b(?:schlüssel|tür|zugangs?)[\s-]?code\b/iu, /code/iu], ["Betriebsarzt", /\b(?:betriebs)?arzt\b/iu, /arzt|krank|attest|schein/iu], ["Vorschuss", /\bvorschuss/iu, /vorschuss/iu], ["Schulung", /\b(?:schulung|unterweisung|kurs)\b/iu, /schulung|unterweis|kurs|nachweis/iu], ["Vorlage", /\b(?:vorlage|template)\b/iu, /vorlage|vorleg|muster/iu], ["Passwort", /\bpasswort/iu, /passwort|zugang/iu], ["PDF", /\bpdf\b/iu, /pdf|druck|datei|speicher/iu], ["verschieben", /\bverschieb/iu, /verschieb|verleg|kommt von|uhrzeit|termin|tag\b.*neu|neu\w*\s+tag|frist|wird\s+\d/iu], ["rückgängig", /\brückgängig/iu, /rückgängig|zurück|wieder/iu]]);
 const DINGE = ["warnjack", "warnwest", "jacke", "weste", "hose", "stiefel", "schuh", "helm", "handschuh", "megafon", "handlampe", "lampe", "leuchte", "gitter", "bake", "bagger", "funkgerät", "warngerät", "warnhorn", "signalhorn", "verbandskasten", "feuerlöscher", "pavillon", "aggregat"];
 /** Ce que fait la carte (son titre) doit avoir été dit. */

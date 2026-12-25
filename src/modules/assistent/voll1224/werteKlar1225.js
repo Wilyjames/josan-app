@@ -75,7 +75,7 @@ export function ganzeWoerter(s, welt = null) {
   let t = s; for (const [z, re] of GETRENNT) t = t.replace(re, (m, v) => v + z);
   t = t.replace(FREI_TAG, (m, v, w) => `${v}${w}Freitag`).replace(ORDNUNG, (m, v, w, e, z, o) => `${v}${w}${o ? ORD[o] : (/^zw/u.test(z) ? 20 : 30) + EINS[e]}.`); return welt ? ortGanz(t, welt) : t;
 }
-const BRIEF = /^(?:bitte\s+)?(?:sag|schreib|schick|teil|informier|richte)\p{L}*(?!\p{L})(?!\s+bei\s)/iu;   // « Schreib bei Bus 6 die Notiz » ist keine Nachricht
+const BRIEF = /^(?:bitte\s+)?(?:sag|schreib|schick|teil|informier|richte)\p{L}*(?!\p{L})(?!\s+(?:bei|beim)\s)/iu;   // « Schreib bei Bus 6 die Notiz » ist keine Nachricht
 /** Der Satz mit klarem Tag und klarem Wagen ; derselbe Satz, wenn nichts zu klären ist. */
 export function werteKlar(roh, { jetzt = new Date(), welt = null, datum = true } = {}) {   // datum: false in der App des Mitarbeiters : seine Leser kennen « am 30. », nicht « am 30.12.2026 » (Z0 25.12)
   const q = txt(roh); { const f = /^(⇢\S+\s+)(.+)$/u.exec(q); if (f) return f[1] + werteKlar(f[2], { jetzt, welt, datum }); }   // die Frage hinter ihrer Marke wird genauso geklärt
@@ -134,6 +134,8 @@ export function wagenStatt(q, leute) {
 }
 
 const TEIL = /^(.*?)(\s+(?:ein|aus|ab|zu|frei|zurück|vor|weg|an|auf|um|mit|raus|heraus|mitnimmt))$/iu, UNBESTIMMT = /(?:^|\s)(?:eine?[nr]?|aller\s+mitarbeiter|die\s+fahrten)(?=\s|$)/iu;
+/** « alle in die Pension, nur Joris nicht » : Joris ist gerade nicht gemeint. */
+const AUSSER = /(?:nur|bloß)\s+(?:de[rmn]\s+|die\s+)?\p{L}+(?:\s+\p{L}+)?\s+nicht(?!\p{L})|(?:^|\s)außer\s/iu;
 /** Diese Karten lesen eine Baustelle, und ihr kurzer Satz nennt keine. */
 const MIT_ORT = /^(?:fg_|tankbeleg-|scanzu$|machbar|auditprobe$|bedarf$)/u;
 const hinein = (n, wort) => { const [k, rest] = kopfRest(n), kk = k.replace(/[\s.!]+$/u, ""), e = TEIL.exec(kk); return [...(e ? [`${e[1]} ${wort}${e[2]}${rest}`] : []), `${kk} ${wort}${rest}`]; };
@@ -142,7 +144,7 @@ export function werteKommenMit(roh, neu, z = {}) {
   let n = txt(neu); const { karte = null, welt = null } = z; if (!karte || !n || n.startsWith("⇢") || /\?\s*$/u.test(n) || /\.\s+Dann\s/u.test(n)) return n; const id = karte(n);
   if (id) {
     if (/(?:^|\s)der\s+woche(?!\p{L})/iu.test(n) && !/kw\s*\d/iu.test(n)) { const k = kopfRest(txt(roh))[0], kw = /(?:^|\s)(?:kw|woche)\s*(\d{1,2})(?!\d)/iu.exec(k), neuW = kw ? `der KW ${kw[1]}` : /(?:nächste|kommende)[nr]?\s+woche/iu.test(k) ? "der nächsten Woche" : null, p = neuW && n.replace(/der\s+woche(?!\p{L})/iu, neuW); if (p && karte(p) === id) n = p; }   // « Fahrten nächste Woche vorbereiten »
-    const l = genannte(kopfRest(txt(roh))[0], maVon(welt)); if (l.length === 1 && l[0].length === 1 && UNBESTIMMT.test(n) && !genannte(n, maVon(welt)).length) n = [n.replace(/aller\s+mitarbeiter/iu, `von ${l[0][0]}`), ...hinein(n, `für ${l[0][0]}`), ...hinein(n, `von ${l[0][0]}`)].find((p) => p !== n && karte(p) === id) || n;
+    const l = genannte(kopfRest(txt(roh))[0], maVon(welt)); if (l.length === 1 && l[0].length === 1 && !AUSSER.test(txt(roh)) && UNBESTIMMT.test(n) && !genannte(n, maVon(welt)).length) n = [n.replace(/aller\s+mitarbeiter/iu, `von ${l[0][0]}`), ...hinein(n, `für ${l[0][0]}`), ...hinein(n, `von ${l[0][0]}`)].find((p) => p !== n && karte(p) === id) || n;
     if (MIT_ORT.test(id)) { const O = orteImSatz(kopfRest(txt(roh))[0], welt); if (O.length === 1 && !orteImSatz(n, welt).length) n = hinein(n, `${/^fg_/u.test(id) ? "nach" : "in"} ${O[0]}`).find((p) => karte(p) === id) || n; }
   }
   return tagKommtMit(roh, n, z);
