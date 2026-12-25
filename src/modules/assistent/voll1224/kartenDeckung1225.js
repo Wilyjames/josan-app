@@ -41,7 +41,7 @@ const FRAGT = /\bstimmt\s+(?:das|dat|des|dit|es)\b|\b(?:oder|oda|odda)\s+(?:wat|
 const klar = (s, jetzt) => { const w = txt(s).replace(/\bzum\s+(?:x-?|\p{L}+)t?[ea]?n?\s+ma(?:l|le)?(?![\p{L}])/giu, " ").replace(/(^|[^\p{L}])kaschta(?=\s)/giu, "$1kasten").replace(/(^|[^\p{L}])(kaschta|kasta|kasten|kombi|klein)(?:waga|wage|wogn)(?![\p{L}])/giu, (_, v, a) => `${v}${/^kas/iu.test(a) ? "kasten" : a}wagen`), z = schriftdeutsch(w, jetzt); return schriftdeutsch(z.replace(new RegExp(`(^|[^\\d.])(\\d{1,2})\\.?\\s+(${MONATE})\\s+bis\\s+(\\d{1,2})(?![\\d.:]|\\s*uhr)`, "giu"), "$1$2. $3 bis $4. $3"), jetzt); };
 const WILL = /(?:\b|\B(?=[äöüÄÖÜ]))(?:schreib|sag|frag|teil|schick|send|meld|trag|mach|bestell|erinner|setz|leg|gib|nimm|stell|bitte\s+\p{L}+en|bestätig|lösch|änder|plan(?:e|\s+\p{Lu}))/iu;
 /** « ne wart, am 13. » : après le mot qui corrige, un jour ou un nombre seul. */
-const WENDE = /(?:^|[\s,.])(?:ne+|nein|noi|naa?|nö|quatsch|halt|stopp|korrektur|ich\s+mein(?:e|te)?)[\s,.]+(?:(?:wart\w*|nein|doch|quatsch|lieber|besser|halt|moment)[\s,.]+)*(?:(?:am|um|auf|für|den|die|vom|bis)\s+)*/iu;
+export const WENDE = /(?:^|[\s,.])(?:ne(?!\s+(?!wart|nein|doch|quatsch|lieber|besser|halt|moment|am|um|auf|für|den|die|vom|bis|ab|erst|\p{L}+tag|mittwoch)\p{L}{2,})|nee+|nein|noi|naa?|nö|quatsch|halt|stopp|korrektur|ich\s+mein(?:e|te)?)[\s,.]+(?:(?:wart\w*|nein|doch|quatsch|lieber|besser|halt|moment)[\s,.]+)*(?:(?:am|um|auf|für|den|die|vom|bis)\s+)*/iu;
 const OEFFNET = /öffn|\b(?:zeig|aufmach|aufrufen|geh\s|wechsel|spring|ansehen|anschauen|anzeigen|guck|schau|wo\s+(?:finde|steht|sehe|ist))|\bmach\S*\s.*\bauf\b|\bruf\S*\s.*\bauf\b/iu;
 
 const zahlenIn = (s) => new Set([...txt(s).matchAll(/\d+/gu)].map((m) => Number(m[0])));
