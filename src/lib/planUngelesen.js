@@ -25,6 +25,7 @@ export const PLAN_UNGELESEN_TEXT = "Dein Plan konnte gerade nicht geladen werden
 
 const OFFEN = new Set();   // die Wochen (Tag), die nicht gelesen werden konnten
 const HOERER = new Set();
+let takte = () => PLAN_NACHLESEN_MS; export function planNachleseTakteSetzen(f) { takte = f; }   // 25.12 (netz:letzter_stand_1225) : planung.js stellt hier 5, 10, 20, 40, dann alle 60 s ein
 let leerGekommen = false, jeGelesen = false;   // siehe planLeerMelden
 let stand = 0, versuch = 0, uhr = null, heuteFehlte = false;
 const sagen = () => { stand += 1; for (const f of [...HOERER]) { try { f(); } catch { /* ein Hörer bricht nichts */ } } };
@@ -37,7 +38,7 @@ function planen() {
     versuch += 1;
     if (online()) { try { await planNeuLesen(); } catch { /* der Stand entscheidet */ } }
     uhr = null; planen();
-  }, PLAN_NACHLESEN_MS[Math.min(versuch, PLAN_NACHLESEN_MS.length - 1)]);
+  }, takte()[Math.min(versuch, takte().length - 1)]);
   if (uhr && typeof uhr.unref === "function") uhr.unref();   // nur Node (Bänke) : der Lauf wartet nicht darauf
 }
 

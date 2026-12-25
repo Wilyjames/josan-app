@@ -12,7 +12,7 @@ import { useMaGruppe, NICHT_IN_ANSICHT } from "./useMaGruppe.js";
 import { teamNamen, nameFuer } from "../dispoteam/komm/teamNamen.js";   // HOTFIX 10.11 (Proprietaire : « chez les Mitarbeiter, ça prend toujours l'e-mail ») : noms complets (112400/112500)
 import TeamSakra, { NUR_LESEN_SENDEN } from "./TeamSakra.jsx";
 import { maSakraAnsicht } from "./maSakraAnsicht.js";
-import { useSakraKanal } from "../ln/hooks.js";
+import { useSakraKanal } from "../ln/hooks.js"; import { FADEN_SAKRA, anhangFehlerText, fadenAnhangAblegen, textFuerDatei } from "../chat/teamAnhang1225.js";
 import TeamBrett from "./TeamBrett.jsx";
 import { maBrettAnsicht } from "./maBrettAnsicht.js";
 import { useAnschlaege } from "../anschlaege/hooks.js";
@@ -107,7 +107,7 @@ function SakraSchirm({ me, buero = null, nurLesen, baustelle, jetzt, onZurueck }
     [k.nachrichten, k.michId, name, baustelle, uhr]);
   const [text, setText] = useTeamEntwurf(nurLesen || !meId ? null : "sakra:" + meId);   // t-mateam PR-ma-c-06
   const [laeuft, setLaeuft] = useState(false);
-  const [hinweis, setHinweis] = useState(null);
+  const [hinweis, setHinweis] = useState(null); const [datei, setDatei] = useState(null);
   const ungelesen = k.bilanz ? k.bilanz.ungelesen : 0;
   const { alsGelesen } = k;
   // Ouvrir le canal le marque lu — c'est une écriture : jamais en viewAs.
@@ -118,12 +118,12 @@ function SakraSchirm({ me, buero = null, nurLesen, baustelle, jetzt, onZurueck }
     try {
       await einmalSenden(sendetRef, async () => {
         setLaeuft(true);
-        try { await k.senden(t.trim()); setText((jetzt) => brouillonNachSenden(t, jetzt)); setHinweis(null); }   /* t-mateam PR-ma-c-07 */
+        try { const d = datei ? await fadenAnhangAblegen(FADEN_SAKRA, datei) : null; await k.senden(t.trim() || (datei ? textFuerDatei(datei) : ""), d ? { dateien: [d] } : {}); setText((jetzt) => brouillonNachSenden(t, jetzt)); setDatei(null); setHinweis(null); }   /* t-mateam PR-ma-c-07 */
         finally { setLaeuft(false); }
       });
-    } catch { setHinweis("Senden fehlgeschlagen. Bitte erneut versuchen."); }
+    } catch (e) { setHinweis((datei && anhangFehlerText(e)) || "Senden fehlgeschlagen. Bitte erneut versuchen."); }
   };
-  return <TeamSakra ansicht={ansicht} text={text} laeuft={laeuft} hinweis={hinweis} nurLesen={nurLesen}
+  return <TeamSakra datei={datei} onDatei={setDatei} ansicht={ansicht} text={text} laeuft={laeuft} hinweis={hinweis} nurLesen={nurLesen}
     onText={setText} onSenden={onSenden} onZurueck={onZurueck} />;
 }
 

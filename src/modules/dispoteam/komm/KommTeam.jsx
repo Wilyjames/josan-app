@@ -34,7 +34,7 @@ import { hakenStand, reaktionenListe, zitatBauen, tagUndZeit } from "../modern.j
 import { teamZitatVon, zitateEinmischen } from "../../chat/teamZitate.js";   // 09.11 KOMM-12 · lot ② : répondre à un message d'Alle ou d'un groupe
 import { useSichtbar, useMinute, feldHoehe } from "../hooks.js";
 import { dispoGruppeRepository, gruppeInhalt, gruppeInfo, gruppeHaken, gruppeUngelesen, gruppeZuLesen, stabileId, GRUPPE_ARTEN } from "../gruppe.js";
-import { useDispoGruppe, gruppeAnkuendigen, gruppeLaden } from "../gruppeSpeicher.js"; import { josanVomKopf } from "./josanKopf.js"; import { JosanMarke } from "../../smart/components/JosanBand.jsx";
+import { useDispoGruppe, gruppeAnkuendigen, gruppeLaden, gruppeUnklar } from "../gruppeSpeicher.js"; import { alleZeigen, gruppenZeigen, gruppeZeigen, FADEN } from "../../chat/letzterFaden1225.js"; import { letzterStandAn, nichtsGehoert, standVom, standZeit } from "../../../lib/letzterStand1225.js"; import { useNachlesen, useStandTakt } from "../../../lib/letzterStandHook1225.js"; import { kanalWarten } from "../../chat/kanalWarten.js"; import { useWartende } from "../../../lib/wartelisteHook.js"; import { wartendeEintraege, wartenKann, wartenMs } from "./kommWarten1225.js"; import { josanVomKopf } from "./josanKopf.js"; import { JosanMarke } from "../../smart/components/JosanBand.jsx";
 import { teamServer } from "../../chat/teamRechte.js";
 import { alleKanalZustand, alleKanalText, alleSendenSchritt, neueAlleId } from "../../chat/alleKanal.js"; import { alleTestkontoAn, alleTestkontoSperre, alleSendeFehler } from "../../chat/alleTestkonto.js";   /* 18.11 HOTFIX Alle/Testkonto (team:alle_testkonto_hinweis, AUS) */ import GeburtstagKarte from "../../chat/components/GeburtstagKarte.jsx"; import { geburtstageHeute, ichSchluessel, glueckwunschId, glueckwunschText, berlinTag as berlinTagKurz, schonGratuliert, feierTexte } from "../../chat/geburtstagFeier.js"; import { glueckwunschSelbstAn, vorschlag as gebVorschlag, andereVorschlaege, fokusAmEnde, vorschlaegeZeigen } from "../../chat/geburtstagSelbst.js";   /* 19.11 HOTFIX (Proprietaire) : le vœu s'écrit soi-même (chat:glueckwunsch_selbst_1119, AUS) */
 import { gruppenServer, gruppenText, neueGruppenNachrichtId, bestaetigungZustand, darfBestaetigungVerlangen } from "../../chat/gruppen.js";
@@ -291,7 +291,7 @@ function Blase({ e, istGruppe, busy, onReagieren, onAntwort, onErledigt, reaktOf
         {m.verweis && m.text && <VerweisKnopf v={m.verweis} quellen={quellen} mitText />}
         {(m.due || ((ty === "task" || ty === "rem") && m.erledigt)) && <div className="subl">{m.due && <span className="due"><Ic n="clockt" />{m.due}</span>}{(ty === "task" || ty === "rem") && m.erledigt && <span className="km-ok"><Ic n="check" />{tt("Erledigt")}</span>}</div>}
         {ty === "q" && m.antwort && <div className="answers"><div><b>{tt("Antwort")}:</b> {m.antwort}</div></div>}
-        <span className="meta">{m.bearbeitet && <span className="km-bearbeitet" data-anker="team.bearbeitet">{tt("Bearbeitet")}</span>}{uhr(m.ts)}{mein && m.stand && <Tick stand={m.stand} />}</span>
+        <span className="meta">{m.bearbeitet && <span className="km-bearbeitet" data-anker="team.bearbeitet">{tt("Bearbeitet")}</span>}{m.wartet ? <span role="status" data-anker="team.wartet">{m.wartetFehler ? tt("Nicht gesendet") + ": " + tt(m.wartetFehler) + " " : tt("wartet auf Netz") + " · "}</span> : null}{m.wartetFehler ? <button type="button" style={{ border: 0, background: "none", color: "inherit", font: "inherit", textDecoration: "underline", minHeight: 44 }} onClick={() => kanalWarten.verwerfen(m.id)}>{tt("Entfernen")}</button> : uhr(m.ts)}{mein && m.stand && <Tick stand={m.stand} />}</span>
         {ty === "q" && !mein && !m.antwortGesehen && (m.optionen || []).length > 0 && <div className="qr">{m.optionen.map((o) => <button key={o} type="button" disabled={busy} title={busy ? tt("Wird gespeichert …") : ""} onClick={() => onAntwort(m.roh, o)}>{o}</button>)}</div>}
         {m.best && m.best.art === "offen" && <div className="qr"><button type="button" disabled={busy} title={busy ? tt("Wird gespeichert …") : ""} onClick={() => onErledigt(m.roh, "bestaetigen")} data-anker="team.gruppe.bestaetigen"><Ic n="check" />{tt("Gelesen und verstanden — bestätigen")}</button></div>}
         {m.best && m.best.art !== "offen" && <div className="subl"><span className="km-ok"><Ic n="check" />{m.best.art === "erledigt" ? tt("Bestätigt") : m.best.zahl + " " + tt("Bestätigungen")}</span></div>}
@@ -486,7 +486,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
   };
   // --- Gruppen (team_gruppen, 20261108203200) : le serveur juge (membre, Verwalter, Bestätigung). ---
   const [gStand, setGStand] = useState(null);
-  const gLaden = useCallback(() => gruppenServer.meine().then((r) => setGStand(r || null), () => setGStand(null)), []);
+  const gLaden = useCallback(() => gruppenZeigen().then((r) => setGStand(r || null), (e) => setGStand((alt) => (letzterStandAn() && nichtsGehoert(e) ? alt : null))), []);
   useEffect(() => { gLaden(); }, [gLaden]);
   const [gOffen, setGOffen] = useState(null); const [gVerw, setGVerw] = useState(false); const [dgVerw, setDgVerw] = useState(false);
   // 09.11 KOMM-12 (Proprietaire : « changer la photo de ce groupe et même le renommer ») — « Alle Mitarbeiter » (20261109110700 ; sans elle : le nom d'avant, aucun geste)
@@ -545,7 +545,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
   const ungelesen = useMemo(() => ungelesenJeAbsender(dispoMsgs, ich), [dispoMsgs, ich]);
   // KOMM-12 ⑦c (112500, Proprietaire : « T. Yaffo, Y. Foko… » — « Corrige ») : le nom saisi par chaque compte Dispo (team_anzeigename),
   // relu quand un message ou un membre arrive ; il remplace le nom tiré de l'adresse dans Ganzes Team et dans les lignes de personnes.
-  const gruppe0 = useDispoGruppe();
+  useStandTakt(); const gruppeRoh = useDispoGruppe(), teamUnklar = letzterStandAn() && !nurLesen && gruppeUnklar(), gruppe0 = useMemo(() => (teamUnklar ? { ...gruppeRoh, unklar: true } : gruppeRoh), [gruppeRoh, teamUnklar]);
   const [dgNamenRoh, setDgNamen] = useState(null), [namenNeu, setNamenNeu] = useState(0);
   const dgStand = gruppe0.bereit ? (gruppe0.nachrichten || []).length + ":" + (gruppe0.mitglieder || []).length : "";
   useEffect(() => { if (!dgStand || nurLesen) return undefined; let weg = false; teamNamen.lesen("dispo_gruppe").then((r) => { if (!weg && r) setDgNamen(r); }); return () => { weg = true; }; }, [dgStand, namenNeu, nurLesen]);
@@ -589,9 +589,9 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
   // --- Alle Mitarbeiter (team_alle_*) : le même fil que l'app MA. ---
   const [alleAntwort, setAlleAntwort] = useState(undefined);
   const [alleZit, setAlleZit] = useState(null);   // 09.11 KOMM-12 · lot ② : { id : citation } (team_alle_zitate) ; null = sans citations
-  const alleLaden = useCallback(() => { kommServer.alleZitate({ nurLesen }).then((z) => setAlleZit(z || null), () => setAlleZit(null)); return alleLesenBehalten(() => teamServer.alleLesen(null), setAlleAntwort); }, [nurLesen]);   // 11.11 (rev H1) : eine Panne leert « Alle Mitarbeiter » nicht mehr
+  const alleLaden = useCallback(() => { kommServer.alleZitate({ nurLesen }).then((z) => setAlleZit(z || null), () => setAlleZit(null)); return alleLesenBehalten(alleZeigen, setAlleAntwort); }, [nurLesen]);   // 11.11 (rev H1) : eine Panne leert « Alle Mitarbeiter » nicht mehr
   useEffect(() => { alleLaden(); }, [alleLaden]);
-  const alleZ = alleKanalZustand(alleAntwort, { nurLesen });
+  const alleUnklar = letzterStandAn() && !nurLesen && alleAntwort === undefined, alleZ = alleUnklar ? { ...alleKanalZustand(null), mitglied: true, darfLesen: true, darfSchreiben: true } : alleKanalZustand(alleAntwort, { nurLesen });   // 25.12 : ohne Antwort kein Schloss, der Server urteilt beim Senden
   // 10.11 KOMM-12 (Proprietaire : « un anniversaire doit être célébré dans le groupe où il y a tout le monde, avec un très beau
   // message en allemand ») : la carte de fête en tête du fil Alle et dans l'aperçu de sa ligne ; le vœu est un message
   // ordinaire au nom de qui clique (geburtstagFeier.js), un par collègue et par jour.
@@ -654,8 +654,8 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
     return () => { weg = true; };
   }, [gId]);   // eslint-disable-line react-hooks/exhaustive-deps
   const [gZit, setGZit] = useState(null);   // 09.11 KOMM-12 · lot ② : { g, karte } — les citations du groupe ouvert
-  const gOeffnen = useCallback((id) => { if (!nurLesen) gruppenServer.zitate(id).then((karte) => setGZit({ g: id, karte: karte || null }), () => setGZit(null)); return gruppenServer.lesen(id).then((r) => { if (gIdRef.current === id) setGOffen(r || false); }, () => { if (gIdRef.current === id) setGOffen(false); }); }, [nurLesen]);   // 11.11 (Audit K2) : die Antwort einer ANDEREN Gruppe überschreibt die offene nicht mehr
-  useEffect(() => { if (gId) gOeffnen(gId); }, [gId, gOeffnen]);
+  const gOeffnen = useCallback((id) => { if (!nurLesen) gruppenServer.zitate(id).then((karte) => setGZit({ g: id, karte: karte || null }), () => setGZit(null)); return gruppeZeigen(id).then((r) => { if (gIdRef.current === id) setGOffen(r || false); }, (e) => { if (gIdRef.current === id) setGOffen((alt) => (letzterStandAn() && nichtsGehoert(e) ? (alt && alt.id === id ? alt : null) : false)); }); }, [nurLesen]);   // 11.11 (Audit K2) : die Antwort einer ANDEREN Gruppe überschreibt die offene nicht mehr
+  useEffect(() => { if (gId) gOeffnen(gId); }, [gId, gOeffnen]); /* 25.12 (netz:letzter_stand_1225) : Netz zurück oder späte Antwort → nur diese Fäden neu ; was auf dem Gerät wartet, steht im Faden */ const nachlesen = (a) => { if (a.has(FADEN.team) && meinIch.email) gruppeLaden(meinIch, dispoProfiles).catch(() => {}); if (a.has(FADEN.alle)) alleLaden(); if (a.has(FADEN.gruppen)) gLaden(); if (gId && a.has(FADEN.gruppe(gId))) gOeffnen(gId); }; useNachlesen(nachlesen); const wartend = useWartende(kanalWarten, () => { if (letzterStandAn()) nachlesen(new Set([FADEN.team, FADEN.alle, ...(gId ? [FADEN.gruppe(gId)] : [])])); });
   const kf = useMemo(() => (kollege ? { email: kollege.email, id: kollege.id, kontoId: kollege.kontoId, name: kollege.name, drole: kollege.drole, kennung: kollege.kennung } : null),
     [kollege && kollege.email, kollege && kollege.id]);   // eslint-disable-line react-hooks/exhaustive-deps
   const dmMsgs = useMemo(() => (kf ? zitatWegMarkieren(faden(dispoMsgs, ich, kf, jetzt)) : []), [dispoMsgs, ich, kf, jetzt]);   // rev B5 : Zitat einer zurückgenommenen Nachricht
@@ -703,7 +703,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
     eintraege = blasen(alle, { istMein: (m) => (m._d && (m._d.event || m._d.poll) ? m._mein : istMeinDm(m)), jetzt });
     untertitel = mitgliederZeile((gruppe.mitglieder || []).filter((x) => em(x.email) !== em(ich.email)).map((x) => ({ name: x.name, rolle: x.drole ? DROLE_LABEL[x.drole] || "" : "" })), tt); // audit 10.11 écrans m5 : homonymes distingués
     sys = tt("Nur Mitglieder dieses Teams sehen diese Nachrichten.") + " " + tt("Alles, was hier geschrieben wird, sieht das ganze Dispo-Team.");
-    if (!gruppe.bereit) sperre = tt("Die Gruppe ist gerade nicht lesbar.");
+    if (!gruppe.bereit && !teamUnklar) sperre = tt("Die Gruppe ist gerade nicht lesbar.");
   } else if (cur === FIX.alle) {
     istGruppe = true; arten = alleTyp ? ["nachricht", "erinnerung"] : ["nachricht"];
     eintraege = blasen(zitateEinmischen(alleInfo.nachrichten, alleZit).map((n0) => {
@@ -741,7 +741,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
     untertitel = kollege.online ? tt("online") : kollege.zuletzt ? tt("zuletzt online") + " " + tagUndZeit(kollege.zuletzt, jetzt) : tt(DROLE_LABEL[kollege.drole] || "Disposition");
     sys = tt("Nur Mitglieder dieses Chats sehen diese Nachrichten."); if (kollege.ehemalig) sperre = tt("Nicht mehr in der Disposition — dieses Gespräch ist nur noch zu lesen.");   // 11.11 (Audit K4) : die Regel von logic.js teamGruppen (« nur lesen »), wie im alten Fenster
   }
-  if (nurLesen && !sperre) sperre = tt("Nur-Ansicht: hier wird nichts geschrieben.");
+  /* 25.12 (netz:letzter_stand_1225) : was auf dem Gerät wartet, unten im Faden ; unter dem Namen steht, von wann er ist */ const standArt = cur === FIX.team ? FADEN.team : cur === FIX.alle ? FADEN.alle : gId ? FADEN.gruppe(gId) : ""; if (standArt && letzterStandAn() && !nurLesen) { const w = wartendeEintraege(wartend, { art: standArt, da: eintraege, ich, jetzt }); if (w.length) eintraege = [...eintraege, ...w]; const vom = standVom(standArt), fehltNoch = cur === FIX.team ? teamUnklar : cur === FIX.alle ? alleUnklar : !gOffen; if (vom) untertitel = tt("Stand") + " " + standZeit(vom, jetzt).replace(/^heute, /, "") + " · " + tt("kein Netz"); else if (fehltNoch) untertitel = tt("Nachrichten werden geladen …"); } if (nurLesen && !sperre) sperre = tt("Nur-Ansicht: hier wird nichts geschrieben.");
   // KOMM-12 ⑥ (112200) : « Bearbeiten » (l'auteur, un texte, 15 minutes) et la marque « Bearbeitet » — Ganzes Team, Alle, groupes Team.
   const bearbQuelle = nurLesen || sperre ? "" : cur === FIX.team ? "dispo_gruppe" : cur === FIX.alle ? "alle" : gId ? "gruppe" : "";
   const bearbSchluessel = bearbQuelle === "gruppe" ? "g:" + gId : bearbQuelle;
@@ -843,7 +843,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
       const eingabe = { text: art === "empfehlung" ? rest.join("\n").trim() : text, art, titel: art === "empfehlung" ? titel : "", verweis: art === "verweis" ? verweis : null, zitat: zitat || null, dringend: !!dringend };
       return mit(async () => {
         if (datei) { const mitText = { ...eingabe, text: eingabe.text || (art === "empfehlung" ? "" : textFuerDatei(datei)) }, id = stabileId(gruppeId.current, [eingabe, dateiZeichen(datei)], neueId); await anhangMit("dispo", id, gruppeInhalt(mitText), datei, () => dispoGruppeRepository.senden(meinIch, id, mitText)); }
-        else await dispoGruppeRepository.senden(meinIch, stabileId(gruppeId.current, eingabe, neueId), eingabe);
+        else if (wartenKann()) { const inhalt = dispoGruppeRepository.inhalt(meinIch, eingabe), w = await kanalWarten.sendenOderWarten({ id: stabileId(gruppeId.current, eingabe, neueId), art: "team", inhalt, text: inhalt.text || inhalt.titel || "", am: new Date().toISOString() }, { frist: wartenMs }); if (w && w.wartet) { gruppeId.current.id = null; return; } } else await dispoGruppeRepository.senden(meinIch, stabileId(gruppeId.current, eingabe, neueId), eingabe);
         gruppeId.current.id = null; gruppeAnkuendigen(); await gruppeLaden();
       }, "Nicht gesendet");
     }
@@ -852,9 +852,9 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
       if (!t) { if (toast) toast(tt("Nachricht zu lang"), "warn"); return false; }
       const geb = gebAktiv(), aId = geb ? geb.id : stabileId(alleId.current, [t, art, due, !!dringend, zitat && zitat.id, ...(datei ? [dateiZeichen(datei)] : [])], neueAlleId);   /* 19.11 HOTFIX : le vœu écrit depuis la carte porte l'id geb-… */   // 11.11 (Audit K9) : die Id hängt am Inhalt — ein GEÄNDERTER Text nach einem Fehlversuch ist eine neue Nachricht
       const wie = alleTyp ? { art: art === "erinnerung" ? "erinnerung" : "nachricht", frist: art === "erinnerung" ? faelligAus(due, jetzt) : "", dringend: !!dringend } : {};
-      const server = { alleSenden: (id, tx) => kommServer.alleSenden(id, { ...alleInhalt(tx, wie), ...(zitat && zitat.id ? { zitat: zitat.id } : {}) }, { nurLesen }).catch((e) => { throw alleSendeFehler(e, { an: alleTkAn, email: ich.email }); }) };
+      const alleTuer = (id, inhalt, o) => (wartenKann() && !nurLesen && !datei ? kanalWarten.sendenOderWarten({ id, art: "alle", inhalt, text: inhalt.text, am: new Date().toISOString() }, { frist: wartenMs }) : kommServer.alleSenden(id, inhalt, o)), server = { alleSenden: (id, tx) => alleTuer(id, { ...alleInhalt(tx, wie), ...(zitat && zitat.id ? { zitat: zitat.id } : {}) }, { nurLesen }).catch((e) => { throw alleSendeFehler(e, { an: alleTkAn, email: ich.email }); }) };
       if (datei) return mit(async () => { await anhangMit("alle", aId, { ...alleInhalt(t, wie), ...(zitat && zitat.id ? { zitat: zitat.id } : {}) }, datei, () => alleSendenSchritt({ server, zustand: alleZ, text: t, id: aId })); if (geb) setGebEntw(null); else alleId.current.id = null; await alleLaden(); }, "Die Nachricht konnte nicht gesendet werden.");
-      return mit(async () => { const r = await alleSendenSchritt({ server, zustand: alleZ, text: t, id: aId }); if (r.gesendet) { if (geb) setGebEntw(null); else alleId.current.id = null; await alleLaden(); } }, "Die Nachricht konnte nicht gesendet werden.");
+      return mit(async () => { const r = await alleSendenSchritt({ server, zustand: alleZ, text: t, id: aId }); if (r.gesendet) { if (geb) setGebEntw(null); else alleId.current.id = null; if (!(r.antwort && r.antwort.wartet)) await alleLaden(); } }, "Die Nachricht konnte nicht gesendet werden.");
     }
     if (gId) {
       const t = gruppenText(text || (datei ? textFuerDatei(datei) : ""));
@@ -864,8 +864,8 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
         const b = !!best && darfBestaetigungVerlangen(g0), z = zitat && zitat.id ? zitat.id : null, d = gruppeDringendOk(g0) && !!dringend;
         await anhangMit("gruppe:" + gId, id, { text: t, ...(z ? { zitat: z } : {}), ...(b ? { bestaetigung: true } : {}), ...(d ? { dringend: true } : {}) }, datei, () => gruppenServer.senden(gId, id, t, b, z, d));
         gSendeId.current.id = null; await gOeffnen(gId); await gLaden();
-      }, "Nicht gesendet");
-      return mit(async () => { await gruppenServer.senden(gId, stabileId(gSendeId.current, [gId, t, !!best, zitat && zitat.id, !!dringend], neueGruppenNachrichtId), t, !!best && darfBestaetigungVerlangen(gOffen && gOffen.id === gId ? gOffen : null), zitat && zitat.id ? zitat.id : null, gruppeDringendOk(gOffen && gOffen.id === gId ? gOffen : null) && !!dringend); gSendeId.current.id = null; await gOeffnen(gId); await gLaden(); }, "Nicht gesendet");
+      }, "Nicht gesendet");   // Datei in einer Gruppe
+      return mit(async () => { if (wartenKann()) { const g0 = gOffen && gOffen.id === gId ? gOffen : null, w = await kanalWarten.sendenOderWarten({ id: stabileId(gSendeId.current, [gId, t, !!best, zitat && zitat.id, !!dringend], neueGruppenNachrichtId), art: "gruppe", gruppe: gId, text: t, bestaetigung: (!!best && darfBestaetigungVerlangen(g0)) || null, zitat: zitat && zitat.id ? zitat.id : null, dringend: (gruppeDringendOk(g0) && !!dringend) || null, am: new Date().toISOString() }, { frist: wartenMs }); if (w && w.wartet) { gSendeId.current.id = null; return; } } else await gruppenServer.senden(gId, stabileId(gSendeId.current, [gId, t, !!best, zitat && zitat.id, !!dringend], neueGruppenNachrichtId), t, !!best && darfBestaetigungVerlangen(gOffen && gOffen.id === gId ? gOffen : null), zitat && zitat.id ? zitat.id : null, gruppeDringendOk(gOffen && gOffen.id === gId ? gOffen : null) && !!dringend); gSendeId.current.id = null; await gOeffnen(gId); await gLaden(); }, "Nicht gesendet");
     }
     if (!kollege) return false;
     const eingabe = {
