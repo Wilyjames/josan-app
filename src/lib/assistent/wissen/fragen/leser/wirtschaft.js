@@ -141,10 +141,11 @@ export const WIRTSCHAFT = {
     titel: "Kosten ohne Zuordnung", quelle: "Statistik (Zuordnung der Kosten)", braucht: ["wirtschaftKosten"], gern: ["plan"],
     leser(x) {
       const { positionen, zuordnungen, einstellungen } = x.q.wirtschaftKosten, eins = allEinsaetze({ weeks: x.weeks }), z = x.f.zeit.genannt ? zeitraum(x.f) : null;
-      const orte = [...new Map(eins.filter((e) => txt(e.baustelle) && e.baustelle !== "—").map((e) => [`${e.baustelle}|${txt(e.anr)}`, { baustelle: txt(e.baustelle), anr: txt(e.anr) }])).values()];
+      const gemein = /gemeinkosten|overhead/iu.test(txt(x.f.text)) || /gemeinkosten|overhead/iu.test(txt(x.f.roh)); const orte = [...new Map(eins.filter((e) => txt(e.baustelle) && e.baustelle !== "—").map((e) => [`${e.baustelle}|${txt(e.anr)}`, { baustelle: txt(e.baustelle), anr: txt(e.anr) }])).values()];
       const offen = kostenZuordnungListe({ kostenPositionen: unterkunftBelegungenAufloesen(positionen, eins), decisions: zuordnungen, einstellungen, baustellen: orte })
-        .filter((k) => k.status === "vorschlag" && (!z || inZeit(k.datum, z)));
+        .filter((k) => k.status === "vorschlag" && (!gemein || k.nichtUmlegen) && (!z || inZeit(k.datum, z)));
       const wann = z ? `${z.wort}: ` : "";
+      if (gemein) { const g = runden(offen.reduce((t, k) => t + (Number(k.betrag) || 0), 0)); return satz(offen.length ? `${wann}${euro(g)} Gemeinkosten, das sind Kosten, die auf keine Baustelle verteilt werden.` : `${wann}Es sind keine Gemeinkosten gebucht.`, offen.map((k) => ({ text: `${txt(kostenPositionLabel(k)).replace(/\s*\[[^\]]+\]$/, "")}: ${euro(Number(k.betrag) || 0)}, ${datum(k.datum)}`, ziel: ZUORD })), { ziel: ZUORD, max: 10, grenze: OHNE_LOHN }); }   // S1 25.12
       if (!offen.length) return satz(`${wann}Alle Kosten sind zugeordnet.`, [], { ziel: ZUORD, grenze: OHNE_LOHN });
       const fest = offen.filter((k) => k.satzModus !== "satz"), s = runden(fest.reduce((t, k) => t + (Number(k.betrag) || 0), 0));
       return satz(`${wann}${zahlWort(offen.length, "Kostenposition ist", "Kostenpositionen sind")} noch nicht zugeordnet, zusammen ${euro(s)}.`,
