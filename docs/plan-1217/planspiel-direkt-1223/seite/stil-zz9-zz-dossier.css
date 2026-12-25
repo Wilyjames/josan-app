@@ -24,7 +24,7 @@ html.dos #rahmen>#motoren .mvgr.zu>button:not(.mvgk){display:none}
 #wandel p{margin:0;padding-right:var(--a3);font-size:12.5px;line-height:18px;color:var(--txt2)}
 #rahmen:has(#modi [data-do="modus:2"].an) #wandel{top:104px}
 #rahmen.voll #wandel{top:calc(var(--kopf) + 12px)}#rahmen.voll:has(#modi [data-do="modus:2"].an) #wandel{top:calc(var(--kopf) + 92px)}
-.drin #wandel{display:none}
+.drin #wandel{z-index:6;left:50%;transform:translateX(-50%);max-width:calc(100% - 420px)}@media(max-width:950px){#rahmen .drin #wandel,#rahmen.drin #wandel,.drin #wandel{display:none}}
 @media(max-width:950px){#rahmen #wandel{left:8px;right:8px;top:calc(var(--ob,0px) + 58px);width:max-content;max-width:calc(100% - 16px)}#wandel button{height:44px}}
 /* 4 · Nichts bewegt sich ohne Ereignis. Nach einer Wahl: zuerst der Ort (180 ms), dann die Wege, zuletzt das Ergebnis. Danach steht alles. */
 html.dos .zieht{animation-iteration-count:3}
@@ -35,3 +35,5 @@ html.dos #boden.neu>g[transform]{animation:dosauf .18s ease-out both}
 html.dos .steht #boden.neu>g[transform]{animation:none}
 /* „Neue Daten sind da“ und „n Änderungen“ stehen unter der Taste, nie auf ihr */
 @media(min-width:951px){html.dos #rahmen:not(.voll):has(#wandel:not([hidden])) #zband :is(.dda,.dwas){left:76px;top:calc(100% + var(--mvb,0px) + 80px)}html.dos #rahmen:not(.voll):has(#modi [data-do="modus:2"].an):has(#wandel:not([hidden])) #zband :is(.dda,.dwas){top:calc(100% + var(--mvb,0px) + 164px)}}
+/* Am Telefon steht im Dossier nichts über der Taste: Sie rückt unter die Leiste und lässt die Schilder der Stadt frei (LOTS-VILLE, 25.12.2026) */
+@media(max-width:760px){#rahmen.dostel:not(.voll):not(:has(#modi [data-do="modus:2"].an)) #wandel{top:calc(var(--ob,0px) + 4px);padding:0}}

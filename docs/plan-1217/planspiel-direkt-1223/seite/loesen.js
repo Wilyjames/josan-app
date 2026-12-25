@@ -18,13 +18,13 @@ const LOESEN = (() => {
   const schluessel = (u, l) => { let h = 7; for (const x of l) h = (h * 31 + x) >>> 0; return `${u}-${l.length}-${h.toString(36)}`; };
   /* Neue Daten kommen in einem neuen Rahmen an (A4, 25.12.2026): Das Ergebnis des letzten Drucks und sein „Rückgängig“ gehen mit, solange eine der Sachen noch dasteht. */
   let MIT = []; const mitgebracht = (u, D) => { const da = new Set(D.map(x => x.id)), q = MIT.find(x => x.u === u && Date.now() - x.fertig.um < 120000 && x.ids.some(i => da.has(i))); return q ? q.fertig : null; };
-  const raus = () => [...Z.values()].filter(z => z.fertig && (z.fertig.ok || z.fertig.zurueckgenommen) && Date.now() - z.fertig.um < 120000).map(z => ({ u: z.u, ids: z.dinge.map(x => x.id), fertig: z.fertig })), ruht = () => !SCHRITT && ![...Z.values()].some(z => z.laeuft);
-  function zoneVon(u, l, fall) {
-    const k = schluessel(u, l) + (fall ? '-' + String(fall.id).replace(/[^a-z0-9]/gi, '') : ''); let z = Z.get(k); if (z && z.q === quelle()) return z;
-    const D = l.flatMap(dinge), alt = z; if (!D.length && fall) D.push({ id: 'fall:' + fall.id, name: klar(fall.f.ti, 200) }); if (!D.length) return null;
+  const raus = () => [...Z.values()].filter(z => z.fertig && (z.fertig.ok || z.fertig.zurueckgenommen || L(z.fertig.nicht).length) && Date.now() - z.fertig.um < 120000).map(z => ({ u: z.u, ids: z.dinge.map(x => x.id), fertig: z.fertig })), ruht = () => !SCHRITT && ![...Z.values()].some(z => z.laeuft);
+  function zoneVon(u, l, fall, roh = []) {   /* roh: Dinge der App ohne Zeile in der Stadt (ein ganzer Ort, die kommende Woche), aus dem Dossier */
+    const k = schluessel(u, l) + (roh.length ? '-r' + schluessel('', roh.flatMap(x => [...String(x.id)].map(c => c.charCodeAt(0)))).slice(1) : '') + (fall ? '-' + String(fall.id).replace(/[^a-z0-9]/gi, '') : ''); let z = Z.get(k); if (z && z.q === quelle()) return z;
+    const D = l.flatMap(n => dinge(n)).concat(roh), alt = z; if (!D.length && fall) D.push({ id: 'fall:' + fall.id, name: klar(fall.f.ti, 200) }); if (!D.length) return null;
     z = { k, u, l, q: quelle(), dinge: D, von: new Map(l.map(d => [d, dinge(d).map(x => x.id)])), knoepfe: null, zeilen: {}, schon: {}, fertig: alt && alt.fertig && !alt.fertig.wartet && Date.now() - alt.fertig.um < 120000 ? alt.fertig : mitgebracht(u, D),   /* neue Daten: Das Ergebnis bleibt noch zwei Minuten stehen */
       laeuft: alt ? alt.laeuft : '' }; if (z.fertig && z.fertig.einzeln) { const w = new Set(z.fertig.getan); z.rest = D.filter(x => !w.has(x.id)); } Z.set(k, z); if (Z.size > 40) Z.delete(Z.keys().next().value);
-    senden('loesung-lesen', { ursache: u, dinge: D }, { z, art: 'lesen' }); return z;
+    senden('loesung-lesen', { ursache: u, dinge: D, lernt: true }, { z, art: 'lesen' }); return z;
   }
   /* ---------- Was man sieht ---------- */
   const heute = am => { const t = x => x.toLocaleDateString('de-DE', { timeZone: 'Europe/Berlin' }), d = new Date(am); return !isNaN(d) && t(d) === t(new Date()); };
@@ -49,6 +49,8 @@ const LOESEN = (() => {
   /* Höchstens drei Knöpfe auf einmal: der volle und seine Nachbarn. Sind es mehr, bleibt einer daneben, der Rest liegt unter „Weitere Möglichkeiten“ (CSS-BUERO, 25.12.2026) */
   const knopfT = (z, q) => `<button class="${q.haupt ? 'loes-ja' : 'loes-weg'}" data-do="loesung:${z.k}:${q.id}" title="${rein(q.wirkung)}"${z.laeuft === q.id ? ' aria-busy="true"' : ''}>${rein(q.knopf)}</button>`;
   const knoepfeT = z => { const l = z.knoepfe, vorn = l.length > 3 ? 2 : 3, r = l.slice(vorn); return l.slice(0, vorn).map(q => knopfT(z, q)).join('') + (r.length ? `<button class="loes-mehr" data-do="loesungMehr:${z.k}" aria-expanded="${!!z.mehr}">Weitere Möglichkeiten (${r.length})${ico('next')}</button>${z.mehr ? r.map(q => knopfT(z, q)).join('') : ''}` : ''); };
+  /* Was die Person hier meist wählt, steht vorn, und sie kann es vergessen lassen (SMART-3, gelernt.js) */
+  const lerntT = z => { const q = L(z.knoepfe)[0]; return q && q.gelernt ? `<p class="loes-w">${rein(q.gelernt)} <button class="loes-link" data-do="loesungVergessen:${z.k}">Vergessen</button></p>` : ''; };
   /* Der Beweis: Die App liest nach dem Druck selbst nach (ZWILLING-SMART-3, vertrag.js: loesung-beweis). Eine misslungene Lesung ist nie ein Erfolg ; ohne Nachricht steht hier nichts */
   const beweisT = f => { const b = f.beweis; if (!b || !b.satz) return ''; const w = b.schritte.map(q => q && q.wort).filter(q => q && !String(b.satz).toLowerCase().includes(String(q).toLowerCase()));   /* was der Satz schon sagt, steht nicht noch einmal darunter */
      return `<small class="loes-bw" data-stand="${rein(b.stand)}"><b>${rein(b.satz)}</b>${w.length ? `<span>${w.slice(0, 6).map(rein).join(' · ')}</span>` : ''}${b.stand === 'ungelesen' ? `<button class="loes-mehr" data-do="loesungNach:${f.nr}">Neu lesen</button>` : ''}</small>`; };
@@ -58,25 +60,26 @@ const LOESEN = (() => {
     if (SCHRITT && SCHRITT.z === z) return schrittT(SCHRITT); const f = z.fertig; if (f && f.wartet) return wartetT(z, f);
     const hin = f && f.oeffnen ? `<div class="loes-haupt"><button class="loes-ja" data-do="loesungOeffnen:${f.nr}">${rein(f.oeffnen.text)}</button></div>` : '';
     if (hin && !f.ok) return `<p class="loes-w" role="status">${rein(f.text)}</p>${hin.replace('</div>', (z.knoepfe ? knoepfeT({ ...z, knoepfe: z.knoepfe.map(q => ({ ...q, haupt: false })) }) : '') + '</div>')}`;   /* hier entscheidet nur ein Mensch: der Satz und die Tür dorthin */
-    const getan = !f || !f.ok ? '' : `<div class="loes fertig" role="status"><i></i><p><b>${rein(f.text)}</b>${namenT(f.namen)}${f.hinweis ? `<small>${rein(f.hinweis)}</small>` : ''}${beweisT(f)}</p>${f.zurueck ? `<button class="loes-weg" data-do="loesungZurueck:${f.nr}"${z.laeuft ? ' aria-busy="true"' : ''}>Rückgängig</button>` : ''}</div>${f.nicht.length ? (f.einzeln || f.zurueckNein ? nichtT(f.nicht) : restT(z, f)) : ''}${hin}`;
+    const getan = !f || !f.ok ? '' : `<div class="loes fertig${f.beweis && f.beweis.stand === 'offen' ? ' nochoffen' : ''}" role="status"><i></i><p><b>${rein(f.text)}</b>${namenT(f.namen)}${f.hinweis ? `<small>${rein(f.hinweis)}</small>` : ''}${beweisT(f)}</p>${f.zurueck ? `<button class="loes-weg" data-do="loesungZurueck:${f.nr}"${z.laeuft ? ' aria-busy="true"' : ''}>Rückgängig</button>` : ''}</div>${f.nicht.length ? (f.einzeln || f.zurueckNein ? nichtT(f.nicht) : restT(z, f)) : ''}${hin}`;
     if (getan && f.beweis && f.beweis.stand === 'offen') return getan + (z.knoepfe ? `<div class="loes-haupt">${knoepfeT(z)}</div>` : '');   /* nachgelesen und noch offen: die Knöpfe kommen zurück */
     if (getan && !(f.einzeln && L(z.rest).length)) return getan;   /* nach dem Knopf einer Zeile bleibt oben der Knopf für die übrigen */
     if (getan) return getan + (z.knoepfe ? `<div class="loes-haupt">${knoepfeT(z)}</div>` : '');
     if (!z.knoepfe) return ''; const hs = Object.values(z.schon).filter(q => heute(q.am)), n = hs.length, b = z.knoepfe[0], neu = Object.values(z.schon).sort((a, c) => (a.am < c.am ? 1 : -1))[0];
-    return `<div class="loes-haupt">${knoepfeT(z)}</div>${f && !f.ok && !f.zurueckgenommen ? (f.nicht.length ? nichtT(f.nicht) : `<p class="loes-w nein" role="status">${rein(f.text)}</p>`) : n ? `<p class="loes-w">${n === z.dinge.length ? 'Heute schon ' + tat(hs) : `${n} von ${z.dinge.length} heute schon ${tat(hs)}`}, zuletzt von ${rein(neu.von)}.</p>` : b ? `<p class="loes-w">${f && f.zurueckgenommen ? rein(f.text).replace(/\.$/, '') + '. ' : ''}${rein(b.wirkung)}</p>` : ''}`;
+    return `<div class="loes-haupt">${knoepfeT(z)}</div>${lerntT(z)}${f && !f.ok && !f.zurueckgenommen ? (f.nicht.length ? nichtT(f.nicht) : `<p class="loes-w nein" role="status">${rein(f.text)}</p>`) : z.satz ? `<p class="loes-w">${rein(z.satz)}</p>` : n ? `<p class="loes-w">${n === z.dinge.length ? 'Heute schon ' + tat(hs) : `${n} von ${z.dinge.length} heute schon ${tat(hs)}`}, zuletzt von ${rein(neu.von)}.</p>` : b ? `<p class="loes-w">${f && f.zurueckgenommen ? rein(f.text).replace(/\.$/, '') + '. ' : ''}${rein(b.wirkung)}</p>` : ''}`;
   }
   function innenZ(z, d) {
-    const l = z.von.get(d) || [], s = l.map(x => z.schon[x]).filter(Boolean)[0], b = l.length ? L(z.zeilen[l[0]])[0] : null; if (s && heute(s.am)) return `<span class="loes-s" title="${rein(s.von)}">${rein(s.wort)}</span>`; if (!b) return '';
-    return `<button class="loes-z" data-do="loesungZ:${z.k}:${d}:${b.id}" title="${rein(b.knopf)}"${z.laeuft === d + ':' + b.id ? ' aria-busy="true"' : ''}>${rein(b.kurz)}</button>`;
+    const l = z.von.get(d) || [], s = l.map(x => z.schon[x]).filter(Boolean)[0], b = l.length ? L(z.zeilen[l[0]])[0] : null; const wort = s && (heute(s.am) || s.relais) ? `<span class="loes-s" title="${rein(s.von)}">${rein(s.wort)}</span>` : ''; if (!b || (wort && !s.offen)) return wort;
+    return wort + `<button class="loes-z" data-do="loesungZ:${z.k}:${d}:${b.id}" title="${rein(b.knopf)}"${z.laeuft === d + ':' + b.id ? ' aria-busy="true"' : ''}>${rein(b.kurz)}</button>`;
   }
   /* Dieselbe Zone kann im Fenster und auf der Karte der Sache liegen: Es gilt die, die man sieht */
   const zeigt = z => { const l = [...document.querySelectorAll(`[data-loes="${z.k}"]`)]; return l.find(e => e.getClientRects().length) || l[0] || null; };
-  function malen(z) { document.querySelectorAll(`[data-loes="${z.k}"]`).forEach(e => { e.innerHTML = innen(z); e.hidden = !e.innerHTML; }); document.querySelectorAll(`[data-loesz^="${z.k}:"]`).forEach(e => { e.innerHTML = innenZ(z, +e.dataset.loesz.split(':')[1]); }); }
-  function zone(u, l, fall) { if (!da() || !u) return ''; const z = zoneVon(u, l, fall), h = z ? innen(z) : ''; return z ? `<div class="loes" data-loes="${z.k}"${h ? '' : ' hidden'}>${h}</div>` : ''; }
+  function malen(z) { document.querySelectorAll(`[data-loes="${z.k}"]`).forEach(e => { e.innerHTML = innen(z); e.hidden = !e.innerHTML; e.dataset.leer = leer(z); }); document.querySelectorAll(`[data-loesz^="${z.k}:"]`).forEach(e => { e.innerHTML = innenZ(z, +e.dataset.loesz.split(':')[1]); }); }
+  const leer = z => (z.knoepfe && !z.knoepfe.length && !z.fertig ? '1' : '');   /* die App hat geantwortet: dafür gibt es keinen Knopf */
+  function zone(u, l, fall, roh) { if (!da() || !u) return ''; const z = zoneVon(u, l, fall, roh), h = z ? innen(z) : ''; return z ? `<div class="loes" data-leer="${leer(z)}" data-loes="${z.k}"${h ? '' : ' hidden'}>${h}</div>` : ''; }
   function zeile(u, d, html, l) { if (!da() || !u || !(d >= 0) || !dinge(d).length) return html; const z = zoneVon(u, l); return z ? `<div class="loes-r">${html}<span class="loes-p" data-loesz="${z.k}:${d}">${innenZ(z, d)}</span></div>` : html; }
   /* ---------- Der Druck ---------- */
   function los(z, b, D, eingabe, an) {
-    if (z.laeuft) return; z.laeuft = an; z.fertig = null; malen(z); const nr = senden('loesung-tun', { ursache: z.u, loesung: b.id, dinge: D, ...(eingabe == null ? {} : { eingabe }) }, { z, art: 'tun', loesung: b.id, einzeln: an !== b.id });
+    if (z.laeuft) return; z.laeuft = an; z.fertig = null; malen(z); const nr = senden('loesung-tun', { ursache: z.u, loesung: b.id, dinge: D, ...(an !== b.id ? { zeile: true } : {}), ...(eingabe == null ? {} : { eingabe }) }, { z, art: 'tun', loesung: b.id, einzeln: an !== b.id });
     const warten = () => { const r = RUF.get(nr); if (r && r.wartet) return; if (r && Date.now() - (r.lebt || 0) < GEDULD) return setTimeout(warten, GEDULD); if (r) { z.laeuft = ''; z.fertig = { ok: false, nicht: [], text: 'Die App hat noch nicht geantwortet. Ob es geschrieben ist, siehst du nach dem Neuladen hier.', namen: [] }; malen(z); } }; setTimeout(warten, GEDULD);
   }
   function drueck(z, b, D, an) {
@@ -86,6 +89,7 @@ const LOESEN = (() => {
   const nurDie = (z, ids) => { const s = new Set(ids); return z.dinge.filter(x => s.has(x.id)); };
   ACT.loesung = (n, v, w, s) => { const t = s.split(':'), z = Z.get(t[1]), b = z && L(z.knoepfe).find(q => q.id === t[2]); if (b) drueck(z, b, nurDie(z, b.dinge), b.id); };
   ACT.loesungZ = (n, v, w, s) => { const t = s.split(':'), z = Z.get(t[1]), l = z ? z.von.get(+t[2]) || [] : [], b = l.length ? L(z.zeilen[l[0]]).find(q => q.id === t[3]) : null; if (b) drueck(z, b, nurDie(z, l), t[2] + ':' + b.id); };
+  ACT.loesungVergessen = (n, v, w, s) => { const z = Z.get(s.slice(17)), b = z && L(z.knoepfe)[0]; if (b) senden('loesung-vergessen', { ursache: z.u, loesung: b.id, dinge: z.dinge }, { z, art: 'lesen' }); };
   ACT.loesungMehr = (n, v, w, s) => { const z = Z.get(s.slice(12)); if (!z) return; z.mehr = !z.mehr; malen(z); const b = zeigt(z), k = b && b.querySelector('.loes-mehr'); if (k) k.focus(); };
   ACT.loesungNach = (n, v, w, s) => { const nr = s.slice(12), z = [...Z.values()].find(q => q.fertig && q.fertig.nr === nr); if (!z) return; z.fertig = { ...z.fertig, beweis: { ...z.fertig.beweis, stand: 'liest', satz: 'Wird nachgelesen …' } }; malen(z); parent.postMessage({ kanal: KANAL, v: 1, art: 'loesung-nachlesen', nr: 'n' + (++NR), von: nr }, location.origin); };
   /* Die Wahl sagt es schon: Der volle Knopf nennt, was er eintragen wird (wahl: [Wert, Wort, Zusatz, Knopf]) */
@@ -102,12 +106,14 @@ const LOESEN = (() => {
   const FRAGT = new Set(); setInterval(() => { if (document.hidden || !da()) return; for (const z of Z.values()) { const f = z.fertig; if (f && f.ok && f.zurueck && !z.laeuft && !FRAGT.has(f.nr) && zeigt(z)) { FRAGT.add(f.nr); setTimeout(() => FRAGT.delete(f.nr), 30000); senden('loesung-zurueck-geht', { von: f.nr }, { z, art: 'geht', von: f.nr }); } } }, 4000);
   window.addEventListener('message', e => {
     const d = e.data; if (e.origin !== location.origin || e.source !== window.parent || !d || d.kanal !== KANAL || !/^loesung-/.test(d.art)) return;
-    if (d.art === 'loesung-beweis') { const z = [...Z.values()].find(q => q.fertig && q.fertig.nr === d.von); if (z && !z.fertig.zurueckgenommen) { z.fertig = { ...z.fertig, beweis: { stand: String(d.stand || ''), satz: String(d.satz || ''), schritte: L(d.schritte), offen: L(d.offen) } }; malen(z); } return; }
+    if (d.art === 'loesung-beweis') { const z = [...Z.values()].find(q => q.fertig && q.fertig.nr === d.von); if (z && !z.fertig.zurueckgenommen) {
+      if (d.stand === 'offen' && (z.fertig.beweis || {}).stand !== 'offen') { const o = new Map(L(d.offen)); z.dinge = z.dinge.map(x => (o.has(x.id) ? { ...x, grund: String(o.get(x.id)) } : x)); z.knoepfe = null; senden('loesung-lesen', { ursache: z.u, dinge: z.dinge.filter(x => o.has(x.id)), lernt: true }, { z, art: 'rest' }); }   /* das Problem heißt jetzt anders („nicht angekommen“): Die Knöpfe von vorher passen nicht mehr */
+      z.fertig = { ...z.fertig, beweis: { stand: String(d.stand || ''), satz: String(d.satz || ''), schritte: L(d.schritte), offen: L(d.offen) } }; malen(z); } return; }
     if (!RUF.has(d.nr)) return; const r = RUF.get(d.nr), z = r.z;
     if (d.art === 'loesung-knoepfe') { z.knoepfe = L(d.knoepfe); z.zeilen = { ...z.zeilen, ...d.zeilen }; if (!SCHRITT || SCHRITT.z !== z) malen(z); return; }   /* kommt zweimal, wenn die App erst rechnet: Was gerade getippt wird, bleibt */
     if (d.art === 'loesung-zurueck-geht') { RUF.delete(d.nr); FRAGT.delete(r.von); const v = z.fertig; if (d.geht !== false || !v || v.nr !== r.von || !v.zurueck || z.laeuft) return; z.fertig = { ...v, zurueck: false, nicht: [...L(v.nicht), ['', String(d.text || 'Das lässt sich nicht mehr zurücknehmen.')]] }; return malen(z); }
     if (d.art === 'loesung-laeuft') { r.lebt = Date.now(); return; }
-    if (d.art === 'loesung-schon') { RUF.delete(d.nr); z.schon = { ...d.schon, ...z.schon }; return malen(z); }
+    if (d.art === 'loesung-schon') { RUF.delete(d.nr); z.schon = { ...d.schon, ...z.schon }; z.satz = String(d.satz || ''); return malen(z); }
     if (d.art === 'loesung-wartet') {   /* beim Druck oder beim Lesen: Er wartet, oder die App hat inzwischen nein gesagt */
       const q = r.art === 'lesen' ? { z, art: 'tun', einzeln: L(d.dinge).length < z.dinge.length } : r; if (r.art !== 'lesen') { RUF.delete(d.nr); z.laeuft = ''; } if (d.fehler) { z.fertig = { nr: d.von, ok: false, getan: [], nicht: [], namen: [], text: String(d.fehler), um: Date.now() }; } else { RUF.set(d.von, { ...q, wartet: 1 }); z.fertig = { nr: d.von, wartet: true, ok: false, getan: [], nicht: [], namen: [], text: String(d.text || 'Wartet auf das Netz'), um: Date.now() }; } return malen(z);
     }
