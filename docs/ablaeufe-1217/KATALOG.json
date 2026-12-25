@@ -29379,7 +29379,7 @@
    ],
    "endSignal": {
     "was": "cloche lv-verbrauch:<projekt>:<los>:<rôle> (wichtig/kritisch) au projektmanager et à la chefin",
-    "beleg": "src/modules/projekte/lvVerbrauchLauf1213.js:19"
+    "beleg": "src/modules/projekte/lvVerbrauchLauf1213.js:23"
    },
    "weiter": [
     "projekte.ablauf.nachtragBeantragen"
@@ -29830,7 +29830,7 @@
    "ereignis": {
     "art": "signal",
     "was": "cloches lv_alarm / lv-verbrauch / mehrleistung_gemeldet / mehrleistung_bestaetigt",
-    "beleg": "src/modules/projekte/lvVerbrauchLauf1213.js:19"
+    "beleg": "src/modules/projekte/lvVerbrauchLauf1213.js:23"
    },
    "schritte": [
     {
