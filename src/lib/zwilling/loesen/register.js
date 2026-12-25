@@ -22,9 +22,11 @@ export const loesungenSetzen = (l) => { ALLE = l; };
 export const darf = (l, wer) => { try { return (!l.darf || !!l.darf(wer)) && (l.recht === null || l.recht.some((r) => darfSchreiben(r, wer.drole, wer.schreibRechte || schreibRechteAktuell() || undefined))); } catch { return false; } };
 const passend = (l, dinge, wer) => (l.passt ? dinge.filter((d) => { try { return !!l.passt(d, wer); } catch { return false; } }) : dinge);
 
+/** « Anderer Grund » : ces boutons passent la main ; la chose elle-même, quand elle est connue, a mieux. */
+const ALLGEMEIN = new Set(["anders", "kenntnis"]);
 /** Les choses telles qu'on agit dessus : une alerte sans bouton à elle devient sa chose (meldung.js), avec la cause de cette chose (`u`). */
 function sachen(ursache, l0, wer) {
-  return jedeEinmal(l0.flatMap((d) => { if (alleLoesungen().some((l) => l.ursache === ursache && passend(l, [d], wer).length)) return [{ ...d, u: ursache }]; const g = gemeintVon(ursache, d); return g.length ? g : [{ ...d, u: ursache }]; }));
+  return jedeEinmal(l0.flatMap((d) => { const g = gemeintVon(ursache, d); if (!(g.length && ALLGEMEIN.has(ursache)) && alleLoesungen().some((l) => l.ursache === ursache && passend(l, [d], wer).length)) return [{ ...d, u: ursache }]; return g.length ? g : [{ ...d, u: ursache }]; }));
 }
 /**
  * Les solutions d'une cause pour ce profil et ces choses : la principale d'abord. Chaque entrée : { loesung, dinge } ; `dinge` = celles où elle vaut.
