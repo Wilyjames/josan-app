@@ -24,7 +24,7 @@ try {
   aus.faelle = await R.evaluate(() => Object.fromEntries(['gf', 'el', 'fp', 'uk', 'lo'].map((k) => { S.profil = k; return [k, faelle().map((f) => [f.id, f.f.ti, f.f.z])] })))
   // les Wege calculés par la page elle-même (son Worker), tels qu'elle les nomme
   await R.evaluate(() => { S.profil = 'gf' })
-  for (const id of Object.keys(D.d3.kern.faelle)) aus.wege[id] = await R.evaluate(async (id) => { act('fallId:' + id); for (let i = 0; i < 100; i++) { const r = window.R ? window.R.fall(id) : null; if (opts().length || (r && r.gelesen)) break; await new Promise((g) => setTimeout(g, 100)) } return opts().map((o) => [o.n, o.t]) }, id)
+  for (const id of Object.keys(D.d3.kern.faelle)) aus.wege[id] = await R.evaluate(async (id) => { act('fallId:' + id); for (let i = 0; i < 100; i++) { const r = window.R ? window.R.fall(id) : null; if (r && r.gelesen) break; /* gerechnet, nicht die mitgelieferte Vorberechnung: die steht schon vorher da */ await new Promise((g) => setTimeout(g, 100)) } return opts().map((o) => [o.n, o.t]) }, id)
   // l'expérience avec chaque personne, dans les mots de la page
   /* global GED */
   aus.erfahrung = await R.evaluate((l) => Object.fromEntries(l.map((i) => [i, (GED.erfahrung(+i) || {}).satz || null])), Object.keys(D.d3.ged.p))

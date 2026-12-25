@@ -2,7 +2,7 @@
 import { afterAll, beforeAll, expect, it } from "vitest";
 import { bloecke, kasten, KARTE, materialWerkzeuge, MI, MO, TAG, voll } from "../../planspiel1215/host/plan1222/simkern/__tests__/_woche.js";
 import { _readFromFuerBank } from "../../../data/backendFlag.js"; import { v2WerkzeugeSetzen, _werkzeugeLeeren } from "../../v2/anschluss/werkzeugTor.js"; import { fahrzeugNutzungssperre } from "../../fuhrpark/logic.js";
-import { _workerFabrik, sucheFuer } from "../rechnen.js"; import { ersatzWege, SCHON } from "../ersatzLoesen.js";
+import { _workerFabrik, sucheFuer } from "../rechnen.js"; import { ersatzWege, NUR_MITTEL } from "../ersatzLoesen.js";
 let z; beforeAll(() => { _readFromFuerBank(KARTE); v2WerkzeugeSetzen({ fahrzeugNutzungssperre, ...materialWerkzeuge }); z = _workerFabrik(null); }); afterAll(() => { _readFromFuerBank({}); _werkzeugeLeeren(); z(); });
 const JETZT = Date.parse("2026-12-20T08:00:00Z"), OST = `${TAG}|3|0`, wer = (r) => JSON.stringify(r.optionen.map((o) => o.personen || o));
 /** Montag früh fehlt in « Ost » eine Person für `fkt` ; frei sind an dem Tag nur die genannten. */
@@ -15,7 +15,7 @@ it("sein Nachweis gilt in der Nachtschicht nicht, im Plan steht er trotzdem : vo
   for (const frei of [["p6", "p7"], ["p7"]]) { const st = welt("SAKRA", frei, "p7"); st.sd.mitarbeiter = st.sd.mitarbeiter.map((m) => (m.id === "p7" ? { ...m, gesperrteFunktionen: ["100"] } : m));
   for (const mehrere of [true, false]) { const x = (await ersatzWege([{ id: "schicht:2026-12-21:3-0", name: "Ost", tag: MO }], { standVon: () => st, jetzt: JETZT, absagen: async () => ({}), mehrere })).je["schicht:2026-12-21:3-0"]; expect([...new Set(x.wege.flatMap((w) => w.namen))]).toEqual(frei.includes("p6") ? ["Person p6"] : []); } }
 });
-it("alle sind da, nur das Fahrzeug des Teams fällt aus : hier fehlt niemand", async () => {
+it("alle sind da, nur das Fahrzeug des Teams fällt aus : hier fehlt niemand, und das Fahrzeug steht dabei", async () => {
   const F = voll().fuhrpark, st = voll({ fuhrpark: { ...F, fahrzeuge: F.fahrzeuge.map((f) => (f.id === "F1" ? { ...f, status: "werkstatt" } : f)) } });
-  expect((await ersatzWege([{ id: "schicht:2026-12-21:1-2", name: "Süd", tag: MI }], { standVon: () => st, jetzt: JETZT, absagen: async () => ({}) })).je["schicht:2026-12-21:1-2"]).toMatchObject({ wege: [], grund: SCHON });
+  expect((await ersatzWege([{ id: "schicht:2026-12-21:1-2", name: "Süd", tag: MI }], { standVon: () => st, jetzt: JETZT, absagen: async () => ({}) })).je["schicht:2026-12-21:1-2"]).toMatchObject({ wege: [], grund: NUR_MITTEL });
 });
