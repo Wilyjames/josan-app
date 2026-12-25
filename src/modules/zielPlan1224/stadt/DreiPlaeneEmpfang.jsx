@@ -24,8 +24,8 @@ export function DreiPlaeneBlatt({ offen = true, onZu, mitDossier = false, inhalt
     </dialog>, document.body);
 }
 export default function DreiPlaeneEmpfang() {
-  const [mitDossier, setDossier] = useState(false);
-  const [stand, setStand] = useState("");   // "" : rien · "auf" · "gemerkt" : fermée, mais un plan vient d'être écrit et son « Rückgängig » reste au même endroit
-  useEffect(() => dreiPlaeneAnschliessen((d) => { setStand((s) => { if (!s) setDossier(d === true); return "auf"; }); }), []);   // un « Rückgängig » qui attend garde sa feuille
-  return stand ? <DreiPlaeneBlatt mitDossier={mitDossier} offen={stand === "auf"} onZu={(merken) => setStand(merken ? "gemerkt" : "")} /> : null;
+  const [was, setWas] = useState({ mitDossier: false, ziel: null, nr: 0 });
+  const [stand, setStandBild] = useState(""), jetzt = useRef(""), setStand = (x) => { jetzt.current = x; setStandBild(x); };   // "" : rien · "auf" · "gemerkt" : fermée, mais un plan vient d'être écrit et son « Rückgängig » reste au même endroit
+  useEffect(() => dreiPlaeneAnschliessen((d, ziel = null) => { const wartet = jetzt.current === "gemerkt"; if (!wartet && (ziel || !jetzt.current)) setWas((w) => ({ mitDossier: d === true, ziel, nr: w.nr + 1 })); setStand("auf"); return wartet ? "wartet" : "auf"; }), []);   // un « Rückgängig » qui attend garde sa feuille
+  return stand ? <DreiPlaeneBlatt mitDossier={was.mitDossier} inhalt={<ZielPlanHost key={was.nr} mitDossier={was.mitDossier} ziel={was.ziel} />} offen={stand === "auf"} onZu={(merken) => setStand(merken ? "gemerkt" : "")} /> : null;
 }

@@ -87,12 +87,12 @@ describe("les deux gestes", () => {
     const ohne = await _zielLesenMit({ ...O("Baustelle X, 3 Leute, KW 49"), kontext: { drole: "einsatzleiter", person: { name: "Testleitung" } } }, { stand: STAND }); expect(JSON.stringify(ohne.antwort)).not.toMatch(/Kosten:|€/);
   });
   it("mot manquant, semaine non chargée : un arrêt clair, aucun calcul gardé", async () => {
+    expect((await NIMM.lesen(O("Nimm Plan B"))).halt).toMatch(/^Ich habe gerade keine Pläne für dich gerechnet/);
     expect((await ZIEL.lesen(O("Baustelle X, 3 Leute"))).halt).toMatch(/^Es fehlt noch: Kalenderwoche/);
     const F = O("Baustelle X, 3 Leute, KW 49"), nur = { ...STAND, weeks: STAND.weeks.filter((w) => montagVon(w) !== "2026-11-30") }, da = STAND.weeks.find((w) => montagVon(w) === "2026-11-30"), geholt = [];
     expect((await _zielLesenMit(F, { stand: nur, laden: async () => ({ ok: false, fehlt: true, text: "Diese Woche ist im Wochenplan noch nicht angelegt. Lege sie dort an, dann rechne ich die drei Pläne." }) })).halt).toMatch(/^Die KW 49 .* ist im Wochenplan noch nicht angelegt/);
     //  SMART-4, 25.12. : Wily lit la semaine du but lui-même, puis donne ses trois plans
     const r = await _zielLesenMit(F, { stand: nur, laden: async (m) => { geholt.push(m); return { ok: true, woche: da }; } }); expect(geholt).toEqual(["2026-11-30"]); expect(r.antwort.vorschlaege.map((v) => v.text)).toEqual(["Nimm Plan A", "Nimm Plan B", "Nimm Plan C"]);
-    expect((await NIMM.lesen(O("Nimm Plan B"))).halt).toMatch(/^Ich habe gerade keine Pläne für dich gerechnet/);
   });
   it("« Nimm Plan B » après le but : la carte « Ja » avec un seul pas ; d'une autre personne ou après 10 minutes : rien", async () => {
     await _zielLesenMit(O("Baustelle X, 3 Leute, KW 49"), { stand: STAND });
