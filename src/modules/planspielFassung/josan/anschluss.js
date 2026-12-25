@@ -18,6 +18,7 @@ import { zwillingEinsAn } from "./schalter.js";
 import { auftragLegen } from "../../assistent/auftragPost.js";
 import { loesungAn } from "../../../lib/assistent/wissen/fragen/loesungSchalter1224.js";
 import { vorschlagNehmen, fallAus, fallLegen, zielSehen, zielErledigt, ZIEL_ART, ZIEL_DA } from "./post.js";
+import { dossierAn, dossierHeim, DOSSIER_ZURUECK } from "./dossierPost.js";
 
 export const JOSAN_FRAGE = "josan-frage";
 export const JOSAN_ANTWORT = "josan-antwort";
@@ -50,6 +51,7 @@ export function josanAnschliessen({ rahmen, fenster = window, oeffnen = assisten
   };
   const hoeren = (e) => {
     if (e.origin === fenster.location.origin && e.data && (e.data.art === ZIEL_DA || e.data.art === "gezeigt")) { if (einsAn()) zielHoeren(e); return; }
+    if (e.origin === fenster.location.origin && e.data && e.data.kanal === "josan-planspiel" && e.data.art === DOSSIER_ZURUECK) { const r = rahmen(); if (r && e.source === r && dossierAn()) import("../../../lib/zwilling/loesen/ausfuehren.js").then((m) => m.werJetzt(), () => null).then((w) => dossierHeim(e.data.dossier, fenster, w)); return; }
     if (e.origin !== fenster.location.origin || !e.data || e.data.art !== JOSAN_FRAGE) return;
     const seite = rahmen(); if (!seite || e.source !== seite) return;
     const text = frageAus(e.data), auftrag = text && loesungAn() ? vorschlagNehmen(text) : "", ok = !!text && (auftrag ? oeffnen(auftrag, fenster, (satz) => auftragLegen({ satz })) : oeffnen(text, fenster)) === true; if (ok && einsAn()) fallLegen(fallAus(e.data));

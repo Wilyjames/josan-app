@@ -4,6 +4,7 @@ import { voll, KARTE, materialWerkzeuge, SUED, MI, TAG } from "../../planspiel12
 import { _readFromFuerBank } from "../../../data/backendFlag.js"; import { v2WerkzeugeSetzen, _werkzeugeLeeren } from "../../v2/anschluss/werkzeugTor.js"; import { fahrzeugNutzungssperre } from "../../fuhrpark/logic.js";
 import { _workerFabrik } from "../rechnen.js"; import { ersatzWege } from "../ersatzLoesen.js"; import { ersatzWissenSetzen, wegeHinter } from "../../../lib/zwilling/loesen/u-ersatz.js";
 import { knoepfeFuer } from "../../../lib/zwilling/loesen/register.js"; import { dossierOeffnen, dossierWahl } from "../../../lib/zwilling/dossier1225.js"; import { effektVon, fristAus, fristText, loesungenAus, momentVon, tagWort } from "../../../lib/zwilling/dossierLoesungen1225.js";
+import { ohneFunktionLeser } from "../../../lib/zwilling/dossierMachbarkeit1225.js"; import { dokumenteVon } from "../nachweise1225.js"; import { funktionsCode } from "../../../lib/funktionen.js";
 import { dossierLoesungen, dossierMachbar, dossierMitLoesungen, dossierRechnen } from "../dossierRechnen.js";
 const JETZT = Date.parse("2026-12-21T08:00:00Z"), EL = { drole: "einsatzleiter", name: "Test", jetzt: new Date(JETZT) }, ohne = async () => ({}), WEST = `${TAG}|2|3`;
 let z; beforeAll(() => { _readFromFuerBank(KARTE); v2WerkzeugeSetzen({ fahrzeugNutzungssperre, ...materialWerkzeuge }); z = _workerFabrik(null); }); afterAll(() => { _readFromFuerBank({}); _werkzeugeLeeren(); z(); }); beforeEach(() => ersatzWissenSetzen("", null));
@@ -16,6 +17,13 @@ describe("V1 : déjà résolu, il ne manque que l'appui", () => {
     const st = leer(voll(), 1, "Person p3"), gezeigt = [], d = await dossierLoesungen(dossierOeffnen({ art: "person", dinge: [D] }), { ...uhr, wissen: wissenAus(st), zeigen: (x) => gezeigt.push(x) });
     expect(gezeigt).toHaveLength(2); expect(gezeigt[0].loesungen[0].knopf).toBe("Beste Lösung übernehmen"); expect(d.loesungen.length).toBeGreaterThanOrEqual(2); expect(d.loesungen.filter((x) => x.beste)).toHaveLength(1); expect(d.loesungen[0].knopf).toMatch(/^Person p\d einsetzen$/);
     expect(d.loesungen[0].wirkung).toMatch(/^Mittwoch besetzt.* · 1 Person informiert$/); expect(d.loesungen.map((x) => x.id)).toEqual(knoepfeFuer("person", [D], EL).knoepfe.slice(0, d.loesungen.length).map((k) => k.id));
+  });
+  it("ni la fonction ni un titre : la personne n'est jamais proposée, le moteur cherche la suivante ; clé éteinte : comme hier", async () => {
+    const st = leer(voll(), 1, "Person p3"), frag = async (mehr) => (await ersatzWege([D], { standVon: () => st, jetzt: JETZT, absagen: ohne, mehrere: true, ...mehr })).je[D.id].wege, erst = await frag(), P = erst[0].g.schichten[0].personen[0], leser = ohneFunktionLeser(st.sd.mitarbeiter, dokumenteVon(st));
+    expect(leser(funktionsCode(P.funktion), MI)({ maId: P.id, name: P.name })).toBe("");
+    st.sd = { ...st.sd, mitarbeiter: st.sd.mitarbeiter.map((m) => (m.name === P.name ? { ...m, funktionen: ["375 Bahnerder"] } : m)) }; st.maFunktionen = { ...(st.maFunktionen || {}), [P.id]: ["375"] }; st.qualis = (st.qualis || []).filter((q) => !JSON.stringify(q).includes(P.name) && !JSON.stringify(q).includes(`"${P.id}"`));
+    expect(ohneFunktionLeser(st.sd.mitarbeiter, dokumenteVon(st))(funktionsCode(P.funktion), MI)({ maId: P.id, name: P.name })).toBe("ohne");
+    const neu = await frag(); expect(neu.length).toBeGreaterThan(0); expect(neu.flatMap((w) => w.namen)).not.toContain(P.name); expect((await frag({ mehrere: false })).length).toBeGreaterThan(0);
   });
   it("deux Schichten : deux autres solutions communes, jamais la même personne deux fois à la même heure, et l'appui envoie leur nom exact", async () => {
     const st = leer(leer(voll(), 1, "Person p3"), 2, "Person p1"), d = await dossierLoesungen(dossierOeffnen({ art: "person", dinge: [D, E] }), { ...uhr, wissen: wissenAus(st) }); expect(d.loesungen[0].wirkung).toMatch(/^2 Schichten besetzt/);

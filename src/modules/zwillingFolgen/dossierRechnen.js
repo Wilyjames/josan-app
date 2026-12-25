@@ -13,6 +13,7 @@ import { effektVon, fristAus, loesungenAus } from "../../lib/zwilling/dossierLoe
 import { ANTWORT, ANTWORT_WORT, dossierMachbarkeit, schlimmste } from "../../lib/zwilling/dossierMachbarkeit1225.js";
 import { berlinTag, berlinTagPlus } from "../../lib/dates.js";
 import { absagenLesen, ersatzVergessen, kommendeSchichten, schichtenVon } from "./ersatzLoesen.js";
+import { dokumenteVon, nachweiseLesen } from "./nachweise1225.js";
 import { standLesen, mitFernenWochen, nachweiseVergessen, sucheFuer } from "./rechnen.js";
 
 /** Les causes qui parlent d'une Schicht du plan. Une annonce (« termin », « offen »…) n'en parle que si la recherche y a trouvé une place vide ; un Leistungsnachweis porte aussi le nom d'une Baustelle, sans être une Schicht à remplir. */
@@ -78,10 +79,3 @@ async function mittelLesen(stand, S, jetzt) {
 }
 /** « Neu lesen » : ce qui a échoué repart vers le serveur, et rien de gardé ne répond à sa place. */
 export async function dossierNeuLesen() { ersatzVergessen(); nachweiseVergessen(); const F = await import("../../lib/leseFehler.js"); return F.zustandNeuLesen([...Object.keys(FACH), "state:verwaltung", "app:stammdaten"]); }
-/** Les Nachweise comme le Wochenplan les juge : le dossier de la Verwaltung, avec ses fonctions ; ce que ce profil ne voit pas (médical), le serveur le juge par oui ou non (medizinVorab : demander, attendre, rejouer). */
-async function nachweiseLesen(stand) {
-  const [st, M] = await Promise.all([import("../../lib/storage.js"), import("../verwaltung/medizinUrteil.js")]), vw = await st.sGet("state:verwaltung", null), da = vw && typeof vw === "object" && !Array.isArray(vw) ? vw : null;
-  return { dokumente: dokumenteVon(da ? { ...stand, ...Object.fromEntries(["maDokumente", "dokumentTypen", "schulungen", "maFunktionen"].filter((k) => da[k]).map((k) => [k, da[k]])) } : stand), urteilen: M.medizinVorab, offen: () => M.medizinLage() !== null };
-}
-/** Le dossier personnel que l'app a déjà lu ; une part non lue reste null, le juge la nomme. */
-const dokumenteVon = (st) => { const f = (k) => (Array.isArray(st[k]) ? st[k] : null), o = { maDokumente: f("maDokumente"), dokumentTypen: f("dokumentTypen"), schulungen: f("schulungen"), qualis: f("qualis") }; return Object.values(o).some(Boolean) ? { ...o, ...(st.maFunktionen ? { maFunktionen: st.maFunktionen } : {}) } : null; };

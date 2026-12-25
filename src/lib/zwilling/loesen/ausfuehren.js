@@ -61,6 +61,11 @@ export async function zuruecknehmen(zurueck, getan, wer = werJetzt()) {
   const r = await rufen(zurueck.porte, zurueck.args, wer, dinge, merken), alles = roh && Array.isArray(roh.getan) && roh.getan.length && !roh.getan.some((x) => da.has(String(x))) && !(roh.nicht || []).length;
   return { ...(alles ? { ...r, ok: true, getan: ids(dinge), nicht: [], text: txt(roh.text) || r.text } : r), zurueckgenommen: true };   // une porte peut compter ses propres pièces (cinq Kosten d'une ligne) : si tout est revenu, la ligne aussi
 }
+/** Geht es noch zurück ? Die Tür « <porte>Kann » liest nach, bevor jemand drückt. → { geht, text } ; ohne solche Tür oder ungelesen : der Knopf bleibt, und der Druck prüft selbst. */
+export async function kannZurueck(zurueck, wer = werJetzt()) {
+  const f = zurueck && (await tueren())[`${zurueck.porte}Kann`]; if (typeof f !== "function") return { geht: true };
+  try { const r = await f(zurueck.args, wer); return r && r.geht === false ? { geht: false, text: rein(r.text) } : { geht: true }; } catch (e) { console.warn("[zwilling-loesen]", zurueck.porte, e && e.message); return { geht: true }; }
+}
 /** Les choix d'un FELD « wahl » : [[valeur, mot, raison?]] */
 export async function wahlLesen({ ursache, loesung, feld = 0, dinge: roh, wer = werJetzt() }) {
   const dinge = dingeRein(roh), q = loesungMit(loesung, ursache, dinge, wer), l = q && felder(q.loesung), f = l && (l.find((x, i) => (x.id || `f${i}`) === feld) || l[0]); if (!f) return [];
