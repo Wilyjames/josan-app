@@ -45,7 +45,7 @@
       const L2 = (s, u0, u1, w0, w1, f2) => { const q = (u, w) => { const e = misch(a, b, u) * w * s; return p(misch(v0, v1, u), e, misch(h0, h1, u)); }; L.flaeche(c, [q(u0, w0), q(u0, w1), q(u1, w1), q(u1, w0)], f2); };
       if (i === 0) for (const s of [-1, 1]) L2(s, .42, .98, .8, .97, z.bremst > .02 ? `rgb(${misch(150, 255, z.bremst) | 0},${misch(26, 70, z.bremst) | 0},${misch(24, 48, z.bremst) | 0})` : ton('#9c2a24', 1 + .9 * Li.nacht, Li));
       if (i === n - 2 || i === n - 3) { if (i === n - 2) ein(.42, .78, .55, ton('#1d2732', 1, Li)); }
-      if (i === n - 3 || i === n - 2) for (const s of [-1, 1]) { const u = i === n - 3 ? [0, 1] : [0, .22]; L2(s, u[0], u[1], .6, .95, Li.nacht > .1 ? `rgba(255,${misch(240, 246, Li.nacht) | 0},${misch(214, 226, Li.nacht) | 0},1)` : ton('#dfeaf0', 1.06, Li)); }
+      if (i === n - 3 || i === n - 2) for (const s of [-1, 1]) { const u = i === n - 3 ? [0, 1] : [0, .22]; L2(s, u[0], u[1], .6, .95, (() => { const e = klemm(Li.nacht * 1.6) * (z.licht == null ? 1 : z.licht), k = [223, 234, 240].map((v, j) => misch(v * misch(1.06, [.42, .48, .6][j], Li.nacht), [255, 244, 222][j], e) | 0); return `rgb(${k.map(v => Math.min(255, v)).join()})`; })()); }
     }]); }
     for (const s of [-1, 1]) if (R.sicht(0, s, 0) > 0) T.push([R.t(0, s * F.b, 1), () => {
      const unten = [P[0], P[1], P[6], P[7], P[8], P[9]], oben = [P[1], P[2], P[3], P[4], P[5], P[6]], q = (v, h, e = 0) => p(v, s * (ECK(h, F) + e), h), hu = R.hell(0, s, 0, Li), ho = R.hell(0, s, .28, Li);
@@ -64,7 +64,7 @@
     }]);
     T.sort((a, b) => a[0] - b[0]); /* Seiten nach vorn und hinten, das Dach zuletzt */ for (const q of T) q[1]();
     /* Blendung der Scheinwerfer, wenn sie zu uns zeigen */
-    const vz = R.sicht(1, 0, 0); if (Li.nacht > .05 && vz > .1 && z.licht !== 0) { c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha *= Li.nacht * klemm(vz * 1.6); for (const s of [-1, 1]) { const o = p(P[8][0], s * .76, F.licht); c.save(); c.translate(o[0], o[1]); c.scale(m, m); c.fillStyle = verlauf(c, 'glanz', g0 => { const g = g0.createRadialGradient(0, 0, .02, 0, 0, .85); g.addColorStop(0, 'rgba(255,244,214,.95)'); g.addColorStop(.25, 'rgba(255,232,184,.32)'); g.addColorStop(1, 'rgba(255,226,170,0)'); return g; }); c.beginPath(); c.arc(0, 0, .85, 0, PI2); c.fill(); c.restore(); } c.restore(); }
+    const vz = R.sicht(1, 0, 0); if (Li.nacht > .05 && vz > .1 && z.licht !== 0) { c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha *= Li.nacht * klemm(vz * 1.6) * (z.licht == null ? 1 : z.licht); for (const s of [-1, 1]) { const o = p(P[8][0], s * .76, F.licht); c.save(); c.translate(o[0], o[1]); c.scale(m, m); c.fillStyle = verlauf(c, 'glanz', g0 => { const g = g0.createRadialGradient(0, 0, .02, 0, 0, .85); g.addColorStop(0, 'rgba(255,244,214,.95)'); g.addColorStop(.25, 'rgba(255,232,184,.32)'); g.addColorStop(1, 'rgba(255,226,170,0)'); return g; }); c.beginPath(); c.arc(0, 0, .85, 0, PI2); c.fill(); c.restore(); } c.restore(); }
   };
   /* Bagger: fährt auf Ketten, arbeitet in einem Zug von 14 Sekunden: graben, heben, schwenken, kippen, zurück. Werte: Schwenk, Löffel voraus, Löffel hoch, Löffelwinkel */
   const ZUG = [[0, 0, 4.6, .35, .5], [.1, 0, 4.7, -.05, .3], [.27, 0, 3, -.05, 1.5], [.38, 0, 3, 1.75, 1.9], [.56, 1.35, 3.7, 2, 1.9], [.65, 1.35, 3.9, 2, .1], [.72, 1.35, 3.9, 2, .1], [.9, 0, 4.4, 1.3, .4], [1, 0, 4.6, .35, .5]];

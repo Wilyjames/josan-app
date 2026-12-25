@@ -1,0 +1,3 @@
+/* Die Figuren des Zeitfilms auf einer Fläche (leben-film.js). Die einzelnen Figuren aus film-szene.js bleiben im Blatt, sind aber nicht zu sehen. */
+#leben{position:absolute;left:0;top:0;pointer-events:none}
+html.leben #film{visibility:hidden}

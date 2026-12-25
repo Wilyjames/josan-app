@@ -27,6 +27,8 @@
       const t = z.zeit + zufall(z.keim, 3) * 40, h = Math.sin(t * 1.4) * .006, k = (t % 11) / 11, tr = sanft((k - .1) / .1) * (1 - sanft((k - .28) / .1)), um = Math.sin(t * .24) * .55 * (1 - tr);
       return knochen([-.08, 0, .5], [.05 + .02 * tr, 0, 1.05 + h], [.3, -.16, .56], [misch(.32, .2, tr), misch(.14, .05, tr), misch(.62, 1.17, tr)], [.42, -.14, 0, 0], [.46, .15, 0, 0], [.09 - .03 * tr, 0, 1.27 + h], 0, { um, becher: 1, kiste: 1 });
     },
+    /* Schlaf: liegt im Bett, die Decke hebt und senkt sich */
+    liegt(z) { const h = Math.sin((z.zeit + zufall(z.keim, 3) * 40) * 1.1) * .012; return knochen([0, 0, .52], [-.5, 0, .54 + h], [-.06, -.27, .55], [-.06, .27, .55], [.88, -.11, .6, -1.2], [.88, .11, .6, -1.2], [-.8, 0, .6], 0, { bett: 1 + h }); },
     arbeitet(z) { return (WERK[z.werkzeug] || WERK.schaufel)(z, z.zeit + zufall(z.keim, 4) * 20); },
   };
   /* Kurve durch feste Stellen: [[zeit, wert…], …], weich dazwischen, am Ende wieder am Anfang */
@@ -64,7 +66,7 @@
     const alt = (HALTUNG[z.vorher] || HALTUNG.steht)(z), J = { alt, m, neu: jetzt, um: misch(alt.um || 0, jetzt.um || 0, m), dreh: misch(alt.dreh, jetzt.dreh, m) };
     for (const k of TEILE) J[k] = mitte(alt[k], jetzt[k], m);
     /* das Gerät gehört zu einer der beiden Haltungen: es bleibt in der Hand und blendet aus oder ein */
-    for (const q of [alt, jetzt]) for (const k of ['stiel', 'blatt', 'maschine', 'fahne', 'tafel', 'becher', 'kiste']) if (q[k] && !J[k]) { J[k] = q[k]; J['a_' + k] = alt[k] && jetzt[k] ? 1 : q === alt ? 1 - m : m; }
+    for (const q of [alt, jetzt]) for (const k of ['stiel', 'blatt', 'maschine', 'fahne', 'tafel', 'becher', 'kiste', 'bett']) if (q[k] && !J[k]) { J[k] = q[k]; J['a_' + k] = alt[k] && jetzt[k] ? 1 : q === alt ? 1 - m : m; }
     return J;
   };
   const HAUT = ['#e9b48f', '#d79b75', '#a8714e', '#f0c4a4', '#7c5138'], HAAR = ['#2a211c', '#4a3526', '#7a5a3c', '#1b1a1d', '#8d8478'];
@@ -102,6 +104,7 @@
     mit('tafel', J.tafel || 0, ([v, r, h]) => { const q = [R.p(v - .06, r - .15, h - .05), R.p(v - .06, r + .15, h - .05), R.p(v + .07, r + .15, h + .07), R.p(v + .07, r - .15, h + .07)]; L.flaeche(c, q, ton('#1c2530', 1, Li)); c.lineWidth = .02 * m; c.strokeStyle = `rgba(170,215,235,${.45 + .4 * Li.nacht})`; c.stroke(); });
     if (J.becher) { const a = J.ar[2]; mit('becher', [a[0] + .1, a[1] + .05, a[2]], () => st([[a[0] + .05, a[1], a[2] - .02], [a[0] + .05, a[1], a[2] + .09]], .075, ton('#e9e2d2', 1, Li))); }
     if (J.kiste) mit('kiste', [-.4, 0, -.6], () => L.quader(c, R, Li, -.33, .13, -.27, .27, 0, .4, '#8a7a63'));
+    if (J.bett) { mit('bett', [-3, 0, -3], () => { L.quader(c, R, Li, -1, 1.02, -.44, .44, .12, .4, '#6f665a'); L.quader(c, R, Li, -.98, 1, -.42, .42, .4, .47, '#e4e2dc'); L.quader(c, R, Li, -.95, -.62, -.3, .3, .47, .54, '#f3f1ec'); }); mit('bett', [3, 0, 3], h => L.quader(c, R, Li, -.42, 1, -.41, .41, .47, .66 * h, '#7d8ea3', .06)); }
     T.sort((a, b) => a[0] - b[0]); for (const q of T) q[1]();
   };
 }

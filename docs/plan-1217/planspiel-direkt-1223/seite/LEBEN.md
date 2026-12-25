@@ -26,6 +26,14 @@ Dessin sur UN canvas transparent au-dessus de la carte (une forme SVG par membre
 
 - `x, y, k` en pixels du canvas ; `dichte` = pixels du canvas par pixel d'écran, **2 au plus** (à 3, le canvas coûte deux fois plus).
 
+## Raccord avec le film (`leben-film.js`, clé `zwilling:zeitfilm_1225`)
+Lit `FILM` et `FILMSZ`, dessine sur `#leben`, cache `#film`. Retirer la ligne de `reihenfolge.txt` rend les figures de `film-szene.js`.
+- `faehrt` avec un véhicule connu : la personne est dedans. Sans véhicule connu : un véhicule gris sans ligne.
+- `schlaeft` : la figure s'efface, elle est dans la maison ; son étiquette reste. La posture `liegt` existe.
+- Lieu qui change sans trajet connu : fondu, aucun trajet inventé.
+- Baustelle au travail : un mât de lumière. C'est un décor, pas une donnée.
+- Si les images dépassent 21 ms en moyenne, la finesse baisse (2, 1,5, 1).
+
 ## Preuve
 `node abnahme/test-90-leben.mjs`
 
