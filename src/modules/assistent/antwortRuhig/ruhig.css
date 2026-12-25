@@ -124,7 +124,8 @@
 .ja.ja-gross.ja-ruhig:not(#_):not(.wpl *)>.ja-fuss{margin-block:.875rem 0;text-align:center}
 
 /* au bureau, tous les boutons d'une réponse font 36 px ; au doigt, 44 */
-@media screen and (min-width:641px){.ja-ruhig:not(#_) .jr-loest .loes button:is(.loes-ja,.loes-weg),.ja-ruhig:not(#_) .jr-tun>.jr-knopf{height:auto;min-height:2.25rem;padding:0 .875rem;font-size:var(--fs-md)}}
+@media screen and (min-width:641px){.ja-ruhig:not(#_) .jr-loest .loes button:is(.loes-ja,.loes-weg),.ja-ruhig:not(#_) .jr-tun>.jr-knopf{height:auto;min-height:2.25rem;padding:0 .875rem;font-size:var(--fs-md)}
+.ja-ruhig:not(#_) .jr .jr-klein{height:auto;min-height:2rem}}
 
 @container (max-width:32rem){
 .jr-liste.rechts .jr-teil:last-child{text-align:start}
