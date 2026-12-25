@@ -130,6 +130,11 @@ Comment je regarde : l'app de production (h176, 2cb1d990d49) montée dans un vra
 | 120 | L'annonce « Lektion » allait à deux profils sans droit de répondre : elle va à la Teamleitung, les droits n'ont pas bougé | | | **fait** |
 | 121 | « Bestätigte Stunden dieser Woche » : ce qui a changé depuis, bouton et Rückgängig joués, 1440 et 390 | | | **fait** |
 | 122 | vorfall, entwurf, aufenthaltGrenze : une fonction plus neuve fait la même chose, images l64-gleich-* | | | **fait** |
+| 123 | Machbarkeit, Ziel, Empfehlung contre un calcul à part : 41 cas à l'écran aux deux largeurs, 70 000 semaines au hasard ; neuf fautes réparées | | | **fait** |
+| 124 | Wirkung : 24 cas à l'écran, 30 000 événements au hasard ; cinq fautes réparées (Schicht en cours, voiture partagée, voiture trop petite, voiture d'un absent) | | | **fait** |
+| 125 | Fristen : 29 cas à l'écran ; un Schein échu disait « läuft heute ab », une assurance finie attendait le jour du TÜV | | | **fait** |
+| 126 | Le moteur calcule quatre fois plus vite, même réponse ; au bureau Machbarkeit au premier clic : 0,3 s au lieu de 0,66 s, but 0,2 s | | | **fait**, but pas encore atteint |
+| 127 | CSS-BUERO : « Rückgängig » avec son écart, heures « 07:00–15:00 Uhr » sur la carte des heures | | | **fait** |
 
 ## Ce qui marche (joué à l'écran)
 - « Alles anhalten » → « Ja, alles anhalten » : les dix Bereiche passent à « steht still », dix écritures au serveur ; « Wieder starten » les remet, dix écritures. Administrator, 1440.
