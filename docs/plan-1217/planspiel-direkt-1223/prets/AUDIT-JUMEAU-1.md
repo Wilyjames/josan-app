@@ -165,3 +165,4 @@ Banc : l'app h176 montée, base inventée, clés de production (`lots-ville/kart
 | « Einstellungen » : 4 235 valeurs rangées par sorte technique, sans l'effet | CORRIGÉ (page b23b81c141d, app 7a6bda6338c, pas encore en ligne) : par sujet, recherche, standard et effet visibles ; images einstellungen-themen-*.png |
 | Réglage enregistré : la ville gardait l'ancienne valeur | CORRIGÉ (app 7a6bda6338c, pas encore en ligne) : banc, 5 mesures, 4,9 à 6,3 s entre l'appui et la nouvelle valeur ; sans la correction, rien après 70 s (1 mesure) |
 | Temps jusqu'aux boutons d'une cause | MESURÉ au banc, 5 causes, 5 fois chacune : 20 à 45 ms. Pas de mesure avant, pas de mesure en production |
+| « Ab wie vielen Fällen darf der Zwilling mehr allein? » absent de la ville | CORRIGÉ (26ea7972071, pas encore en ligne) : trois lignes sous « Der Zwilling » |
