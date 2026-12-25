@@ -93,11 +93,16 @@ describe("demander ce qui manque", () => {
   });
   it("LN : seulement les chantiers finis, à qui en répond ; le retour ferme la demande neuve, pas une ancienne", async () => {
     const b = await karte("Mahne die fehlenden Leistungsnachweise an."); expect(b.blockiert).toBe(false);
-    expect(b.entwurf.zeilen).toContainEqual(["Hanau, 15.12.2026 bis 16.12.2026", "Max Muster"]); expect(JSON.stringify(b.entwurf)).not.toContain("Fulda");
+    expect(b.entwurf.zeilen).toContainEqual(["Hanau, 15.12.2026 bis 16.12.2026", "Max Muster; fehlt: 15.12., 16.12."]); expect(JSON.stringify(b.entwurf)).not.toContain("Fulda");
     const lauf = await ja(b); expect(lauf.ok).toBe(true); const l = await lnAnfrageRepository.list(); expect(l).toHaveLength(1); expect(l[0]).toMatchObject({ status: "offen", titel: "Hanau", von: "2026-12-15", wer: "Mia Master", empfaenger: [{ id: "m1", name: "Max Muster" }] });
     const noch = await ja(b); expect(noch.bericht[0].ergebnis).toMatchObject({ keys: [], hinweis: "War schon angefordert, jetzt erinnert: Hanau" }); expect((await lnAnfrageRepository.list())).toHaveLength(1); expect((await zurueck(noch)).ok).toBe(false);
     expect((await zurueck(lauf)).ok).toBe(true); expect((await lnAnfrageRepository.list())[0].status).toBe("erledigt");
     expect(grund(await karte("Mahne den Leistungsnachweis von Erika Beispiel an"))).toContain("fehlt kein Leistungsnachweis");
+  });
+  it("LN : wer schon abgegeben hat, wird nicht gemahnt ; ein abgelehnter Tag fehlt weiter (Z0, 25.12.)", async () => {
+    const { lnKey } = await import("../../modules/ln/logic.js"), st = (a, b) => { const l = {}; for (const w of WELT.data.weeks) (w.blocks || []).forEach((_, bi) => { l[lnKey(w.tag, bi, 1)] = { st: a, fileId: "f1", ts: "2026-12-16T10:00:00Z" }; l[lnKey(w.tag, bi, 2)] = { st: b, fileId: "f2", ts: "2026-12-16T10:00:00Z" }; }); return l; };
+    const alle = await karte("Mahne die fehlenden Leistungsnachweise an.", { lesen: { ln: async () => st("hochgeladen", "hochgeladen") } }); expect(alle.blockiert).toBe(true); expect(grund(alle)).toContain("wartet auf die Prüfung");
+    const eins = await karte("Mahne die fehlenden Leistungsnachweise an.", { lesen: { ln: async () => st("hochgeladen", "abgelehnt") } }); expect(eins.entwurf.zeilen).toContainEqual(["Hanau, 15.12.2026 bis 16.12.2026", "Max Muster; fehlt: 16.12."]);
   });
 });
 

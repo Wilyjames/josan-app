@@ -27,3 +27,7 @@ it("gefährliche Karten aus der Prüfung : die Tage der Krankmeldung, ein Austri
   expect(k("arvid krank ab heute drei tage mach rein", "verwaltung")).toBe("Melde Arvid Brachfeld krank vom 24.12.2026 bis 26.12.2026"); expect(k("arvid ist ab morgen krank, 2 tage", "einsatzleiter")).toBe("Melde Arvid Brachfeld krank vom 25.12.2026 bis 26.12.2026"); expect(String(k("arvid ist schon seit drei tage krank", "verwaltung"))).not.toMatch(/krank vom/u);
   expect(k("arvid hört auf ende januar, mach austritt", "verwaltung")).toBe("Arvid Brachfeld hört zum 31.01.2027 auf");
 });
+it("Nachweise für einzelne Tage : die Tage bleiben im Satz ; eine neue Rolle legt niemand an", async () => {
+  expect(k("leg für testdorf montag bis mittwoch die lns an")).toMatch(/^Bereite die Leistungsnachweise der KW \d+ für Testdorf BÜ vor, Montag bis Mittwoch$/u);
+  const { nichtHier } = await import("../../modules/assistent/voll1224/bueroSaetze.js"), r = (d) => nichtHier("Bitte richte eine neue Rolle „Praktikant“ ein", { welt, jetzt, kontext: { drole: d } }); expect(r("master").kopf).toMatch(/nichts geändert/u); expect(r("verwaltung")).toBe(null);
+});

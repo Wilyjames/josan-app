@@ -261,9 +261,8 @@ export function terminAnzeige(t) {
   };
 }
 
-/** Pièce jointe dans un groupe : le serveur 240500 n'est pas livré (B.k7). Tant que c'est `false`, le bouton
- *  reste visible et dit « bald » — aucun envoi, aucun faux envoi. */
-export const GRUPPE_ANHANG_SERVER = false;
+/** Pièce jointe dans un groupe : le serveur la porte (20261111410000). 25.12.2026, ordre du Chef : ouvert — chat/teamAnhang1225.js. */
+export const GRUPPE_ANHANG_SERVER = true;
 
 /** B12 · la clé du fil pour les Umfragen (240400) : groupe Dispo, groupe team, DM (les deux profils, ids triés). "" = pas de sondage ici. */
 export function umfrageFaden({ cur = "", gruppeId = "", ichId = "", kollegeId = "" } = {}) {

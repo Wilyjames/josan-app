@@ -224,6 +224,7 @@ src/modules/projekte/akteVerbundenWelt.js
 src/modules/projekte/akteVerlaufAbfrage.js
 src/modules/projekte/aktenAbfrage.js
 src/modules/projekte/alarmZentrale.js
+src/modules/projekte/auftragGeaendert1225.js
 src/modules/projekte/auftragssumme1224.js
 src/modules/projekte/behinderungKandidaten.js
 src/modules/projekte/components/AbrufRechnungVorschlag.jsx

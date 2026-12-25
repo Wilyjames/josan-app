@@ -874,7 +874,7 @@ const _fahrgemeinschaften = {
 
   /** Modifier une FG traitée (conducteur, Treffpunkt, heure…) — tracé
    *  ancien → nouveau, participants prévenus (§13/§14). */
-  async aendern(id, patch, akteur) {
+  async aendern(id, patch, akteur, { altFahrer = null } = {}) {   // altFahrer : zweiter Schritt eines Fahrerwechsels, die Fahrt läuft noch auf den bisherigen Fahrer
     const alt = await _fahrgemeinschaften.liste();
     const fg = alt.find((x) => x.id === id);
     if (!fg) throw new Error("Fahrgemeinschaft nicht gefunden.");
@@ -900,7 +900,7 @@ const _fahrgemeinschaften = {
     const fehler = fgFehler(neu);
     if (fehler) throw new Error(fehler);
     if (patch && "fahrzeugId" in patch) fahrzeugPruefen(neu.fahrzeugId, patch.fahrzeuge);
-    if (neu.status === "Bestätigt") { pruefeKollision(alt, neu, id); await fahrtenKollisionPruefen(neu, fg.fahrer); }
+    if (neu.status === "Bestätigt") { pruefeKollision(alt, neu, id); await fahrtenKollisionPruefen(neu, altFahrer || fg.fahrer); }
     await sSet(FAHRGN_KEY, { fahrgemeinschaften: alt.map((x) => (x.id === id ? neu : x)) });
     await logEreignis({ domaene: "fahrgemeinschaft", aktion: "geaendert", akteur, ref: id,
       vorher: `${fg.fahrer.name} · ${fg.abfahrtZeit || fg.uhrzeit || ""} · ${fg.treffpunkt || ""}`,

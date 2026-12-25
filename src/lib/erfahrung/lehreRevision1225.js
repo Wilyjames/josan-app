@@ -7,11 +7,11 @@
 import { lektionenFaellig, lektionSignalName, revisionVon } from "../../modules/v2/gedaechtnis/voreinstellung.js";
 import { v2LektionRevisionAn } from "../../modules/v2/gedaechtnis/lektionSchalter.js";
 import { tagVon } from "../../modules/v2/kern/zeit.js";
-import { lehreStand } from "./lehren.js";
+import { bestaetigtAm, lehreStand } from "./lehren.js";
 
 const minute = (iso) => { const t = Date.parse(String(iso || "")); return Number.isFinite(t) ? Math.floor(t / 60000) : null; };
 /** Der letzte Tag, an dem jemand für diese Lehre stand : festgehalten, wieder geöffnet oder bestätigt. */
-const zuletzt = (l) => [l.am, l.geprueftAm, ...(l.ereignisse || []).filter((e) => e && e.art === "wiedergeoeffnet").map((e) => e.am)].map(minute).filter((x) => x != null).sort((a, b) => b - a)[0] ?? null;
+const zuletzt = (l) => [l.am, bestaetigtAm(l), ...(l.ereignisse || []).filter((e) => e && e.art === "wiedergeoeffnet").map((e) => e.am)].map(minute).filter((x) => x != null).sort((a, b) => b - a)[0] ?? null;
 /** Der Tag der nächsten Prüfung (JJJJ-MM-TT) ; null : geschlossen, oder ohne lesbares Datum. */
 export function revisionTag(l) { const z = l && lehreStand(l) !== "geschlossen" ? zuletzt(l) : null, r = z == null ? null : revisionVon(z); return r == null ? null : tagVon(r); }
 /** Die Lehren, die heute zu prüfen sind, die älteste zuerst. */

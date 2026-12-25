@@ -9,7 +9,7 @@ import { txt } from "./handelnBueroHilfe.js"; import { notfallStufe, notfallLese
 
 const UNFALL = /\b(?:arbeitsunfall|unfall|verunglückt|verletzt|schwerverletzt|verletzung|blutet|gestürzt|ohnmächtig|bewusstlos|stromschlag|notruf|notarzt|krankenwagen|rettungswagen)\b/iu;
 const SACHE = /\b(?:\p{L}*(?:regeln?|vorschrift(?:en)?|pflicht(?:en)?|gesetz\p{L}*|zeit(?:en)?|frist(?:en)?|pausen?))\b/iu;   // « Die Ruhezeit ist verletzt » n'est pas un blessé
-const KEINER = /\bkeine[nr]?\s+(?:\p{L}+\s+)?(?:arbeits)?unfall\b|\b(?:niemand|keiner|nicht|nie)\b.*\bverletzt\b/iu;
+const KEINER = /\bkein(?:e[nr]?)?\s+(?:\p{L}+\s+)?(?:arbeits)?unfall\b|\b(?:niemand|keiner|nicht|nie)\b.*\bverletzt\b/iu;
 const LISTE = /\bwurden?\s+(?:da\s+|hier\s+|schon\s+)*(?:was|etwas|welche[rsnm]?|einer|einen)\b.*\bgemeldet\b|\b(?:meldungen|bericht)\b|^(?:bitte\s+)?(?:zeig\S*|öffn\S*|such\S*|find\S*|list\S*|gab|gibt|hat|hatte\S*|haben|ist|sind|war\S*|wer|wie|wieviel\S*|wann|wo|warum|welche\S*)\b|\?\s*$|\b(?:statistik|verbandbuch|unfallanzeige|unfallversicherung|berufsgenossenschaft|unfallverhütung|schulung|unterweisung)\b/iu;
 const RAT = /^was\b.*\b(?:mach\S*|tun|tue|muss|soll\S*)\b|^wie\s+melde\S*\b/iu;
 const WAGEN = /\b(?:auto|wagen|fahrzeug|bus|transporter|sprinter|lkw|kombi|verkehrsunfall|autounfall)\b/iu;
@@ -41,18 +41,22 @@ export const BEINAHE_KOPF = "Geht sofort aus dem Gleis und sagt es dem Teamleite
 export function notfallZuerst(roh, o = {}) { const n = notfallLesen(txt(roh), o); return !n.stufe ? null : n.sprache === "de" ? hilfe(roh, n.stufe, o) : { ...inSprache(hilfe(roh, n.stufe, o), n.sprache, n.stufe, o.drole), sprache: n.sprache }; }
 /** Niemand verstand den Satz, aber er nennt einen Körperteil oder Schmerzen : 112 und die Frage, statt « nicht verstanden » (25.12.2026). */
 export function verdachtZeigen(roh, o = {}) { const s = notfallVerdacht(txt(roh)); return !s ? null : s === "de" ? hilfe(roh, 1, o) : inSprache(hilfe(roh, 1, o), s, 1, o.drole); }
+/** « mach Unfall auf und such mir Ersatz für morgen » : das Zweite geht nicht verloren (A5 25.12). Name und Verletzung bleiben draußen, wie bisher. */
+function ersatzDazu(r, q) {
+  if (!r || !/ersatz|vertret|einspringen/iu.test(q)) return r; const tag = /übermorgen/iu.test(q) ? "übermorgen" : /(?:^|\s)(?:morgen|morjen|morje|moin)(?!\p{L})/iu.test(q) ? "morgen" : "heute"; return { ...r, chips: [...(r.chips || []), { text: "Dann Ersatz suchen", frage: `Wer ist ${tag} frei?` }] };
+}
 function hilfe(roh, st, { drole = null, jetzt = new Date() } = {}) {
   const q = txt(roh); const heute = anzeigeTag(berlinTag(jetzt)), satz = q.replace(/[\s.!?]+$/u, "").replace(/^\p{Ll}/u, (c) => c.toUpperCase());
-  if (st === 2) return drole ? unfallGemeldet(WAGEN.test(q) ? "Es gab einen Unfall mit dem Auto" : "Es gab einen Unfall", { jetzt }) : { kopf: "Zuerst helfen. Bei einer schweren Verletzung sofort 112 anrufen.", mehr: ["Danach melden: im Bereich Team oben auf „Unfall“."], chips: [{ text: "Unfall melden", frage: /\b(?:mich|mir|mi|ich|i|ick|mein\p{L}*)\b|^(?:bin|hab\p{L}*)\b/iu.test(q) && !/\b(?:kolleg\p{L}*|jemand|einer|mann|frau)\b/iu.test(q) ? `Unfall: ${satz}` : "Arbeitsunfall melden" }], team: true };
+  if (st === 2) return drole ? ersatzDazu(unfallGemeldet(WAGEN.test(q) ? "Es gab einen Unfall mit dem Auto" : "Es gab einen Unfall", { jetzt }), q) : { kopf: "Zuerst helfen. Bei einer schweren Verletzung sofort 112 anrufen.", mehr: ["Danach melden: im Bereich Team oben auf „Unfall“."], chips: [{ text: "Unfall melden", frage: /\b(?:mich|mir|mi|ich|i|ick|mein\p{L}*)\b|^(?:bin|hab\p{L}*)\b/iu.test(q) && !/\b(?:kolleg\p{L}*|jemand|einer|mann|frau)\b/iu.test(q) ? `Unfall: ${satz}` : "Arbeitsunfall melden" }], team: true };
   return { kopf: "Ist jemand verletzt oder in Gefahr? Dann zuerst helfen und 112 anrufen.", mehr: ["Eingetragen ist noch nichts."], frage: "Ist jemand verletzt?",
     chips: [{ text: "Ja, verletzt", frage: "Es gab einen Unfall" }, drole ? { text: "Nein, an die Einsatzleitung", frage: `Weise der Einsatzleitung eine Aufgabe zu: ${satz}, bis ${heute}` } : { text: "Nein, nur ein Problem", frage: `Problem auf der Baustelle: ${satz}` }] };
 }
 
 /** @returns null (la phrase d'hier) · { kopf, mehr, frage, chips } */
 export function unfallGemeldet(roh, { jetzt = new Date() } = {}) {
-  const q = txt(roh); if (beinaheUnfall(q)) return { kopf: BEINAHE_KOPF, mehr: ["Eingetragen ist noch nichts."], frage: "Soll ich dem Qualitätsmanagement Bescheid geben?",
+  const q = txt(roh).replace(/^(?:sag|sach|sog|sa)\s*(?:mir\s+)?(?:mal|ma|mol|amol)?\s*,?\s+(?=(?:wer|wann|wo|wie|warum|was)\s)/iu, "");   /* « sach ma wer war Aufsicht beim Unfall » fragt */ if (beinaheUnfall(q)) return { kopf: BEINAHE_KOPF, mehr: ["Eingetragen ist noch nichts."], frage: "Soll ich dem Qualitätsmanagement Bescheid geben?",
     chips: [{ text: "Ja, QM", frage: `Weise dem Qualitätsmanagement eine Aufgabe zu: Es gab einen Beinahe-Unfall, bitte sofort bei mir melden und den Fall aufnehmen, bis ${anzeigeTag(berlinTag(jetzt))}` }] };
-  if (/\bunfall\p{L}*\b/iu.test(q) && /\b(?:abschlie(?:ß|ss)\p{L}*|(?:an|bei)\s+(?:die|der|de)\s+(?:bg|berufsgenossenschaft)|unfallanzeige|(?:unfall)?bericht)(?!\p{L})/iu.test(q) && !notfallJetzt(q)) return null;   // A5 25.12 : « ist der Unfall schon an die BG gemeldet » fragt nach den Papieren
+  if (/\bunfall\p{L}*\b/iu.test(q) && /\b(?:abschlie(?:ß|ss)\p{L}*|(?:an|bei)\s+(?:die|der|de)\s+(?:bg|berufsgenossenschaft)|unfallanzeige|(?:unfall)?bericht|(?:kfz-?\s*)?versicherung\p{L}*)(?!\p{L})/iu.test(q) && !notfallJetzt(q)) return null;   // A5 25.12 : « ist der Unfall schon an die BG gemeldet » fragt nach den Papieren
   if (/\b(?:regel|vorschrift|ruhezeit|pausenzeit|arbeitszeit|gesetz|pflicht|frist)\p{L}*\s+(?:ist\s+|wurde\s+|sind\s+)?verletzt\b/iu.test(q) && !/\b(?:blut\p{L}*|bewusstlos|unfall|gestürzt|ohnmächtig|kolleg\p{L}*|jemand|einer|mann|frau)\b/iu.test(q)) return null;   // 25.12 : verletzt ist eine Regel, kein Mensch ; steht ein Mensch im Satz, gilt die Hilfe
   if (!notfallJetzt(q) && (!(UNFALL.test(q) || /\b(?:verkehrs|auto)unfall\b/iu.test(q)) || KEINER.test(q) || (/\bverletzt\b/iu.test(q) && SACHE.test(q)) || (LISTE.test(q) && !RAT.test(q)))) return null;
   const heute = anzeigeTag(berlinTag(jetzt)), wagen = WAGEN.test(q);

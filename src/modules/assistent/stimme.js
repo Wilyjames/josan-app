@@ -20,7 +20,7 @@
 //  `false` = le navigateur ne porte pas l'API, `true` = portée.
 // ============================================================
 import { schalterAn } from "../../lib/schalterKarte.js";
-import { wily } from "./stimmeWily.js";
+import { wily } from "./stimmeWily.js"; import { bereitAn } from "../../lib/stimme/bereit1225.js";
 import { erlaubt, erlauben } from "../../lib/stimme/erlaubnis1225.js";
 
 export const STIMME_KEY = "josan:assistent:stimme";
@@ -369,7 +369,7 @@ export function vorlesen(text, { sprache = "de", w = fenster(), onFehler = null,
           onFehler: () => { vorlesen(text, { sprache, w, onFehler, onEnde, onStimme, eigene: null }); },
         });
         if (ok) { if (onStimme) { try { onStimme({ art: "mann", name: "Thorsten", fern: false, eigen: true }); } catch { /* l'appelant ne casse pas la voix */ } } return true; }
-      } else if (netzFrei(w)) { try { s.holen(); } catch { /* das Laden darf das Vorlesen nicht stören */ } }   // im WLAN : von selbst
+      } else if (bereitAn()) { /* josan:stimme_bereit_1225 : sie kommt im Hintergrund ; bis dahin die Stimme des Geräts, ohne Knopf */ } else if (netzFrei(w)) { try { s.holen(); } catch { /* das Laden darf das Vorlesen nicht stören */ } }   // im WLAN : von selbst
       else if (onLaden) {   // sonst NIE, ohne es zu sagen : der Schirm bietet es an (« Wilys Stimme laden, 34 MB, einmal »)
         const bieten = () => { if (s.da() === false && s.kann()) { try { onLaden(s.mb()); } catch { /* l'appelant ne casse pas la voix */ } } };
         if (s.da() === null && w && typeof w.setTimeout === "function") w.setTimeout(bieten, 700); else bieten();
@@ -452,8 +452,8 @@ export function vorlesenVorbereiten(sprache = "de", w = fenster(), eigene = wily
   if (String(sprache || "de").slice(0, 2) !== "de" || !schalterAn(WILY_STIMME_SCHALTER)) return false;
   try {
     const s = eigene(w); if (!s) return false; const d = s.da();
-    if (d === true) { s.bereit().catch(() => {}); return true; }
-    if (d === false && s.kann() && netzFrei(w)) { s.holen().catch(() => {}); return false; }   // im WLAN lädt die Stimme von selbst, sobald eine Frage abgeht
+    if (d === true) { s.bereit().then(() => s.nachholen && s.nachholen(!bereitAn() && netzFrei(w))).catch(() => {}); return true; }
+    if (d === false && s.kann() && netzFrei(w) && !bereitAn()) { s.holen().catch(() => {}); return false; }   // im WLAN lädt die Stimme von selbst, sobald eine Frage abgeht
     if (d === null && nochmal && w && typeof w.setTimeout === "function") w.setTimeout(() => vorlesenVorbereiten(sprache, w, eigene, false), 600);
   } catch { /* keine eigene Stimme : die Stimme des Geräts liest */ }
   return false;

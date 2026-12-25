@@ -14,3 +14,8 @@
 .abn-loesen{align-self:stretch;min-width:0;display:grid;gap:.5rem}
 .abn-loesen .loes.loes{margin:0}
 .zn-zeile>.abn-loesen{grid-column:1/-1;margin:.125rem 0 .625rem}
+/* 25.12. : le niveau de chaque Ablauf de paie, un choix par ligne ; le nom à gauche quand la place y est, au-dessus au téléphone */
+.abn .abn-lohn-selbst{display:flex;flex-direction:column;gap:.5rem}
+.abn-lohn-selbst li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.375rem .75rem;min-width:0}
+.abn-lohn-selbst li>b{flex:1 1 12rem}
+.abn-lohn-selbst .abn-reihe{flex-wrap:wrap}

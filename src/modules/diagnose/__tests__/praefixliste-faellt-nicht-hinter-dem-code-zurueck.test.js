@@ -358,7 +358,13 @@ const DYNAMISCHE_STELLEN = [
   "modules/tagesbericht/schrift.js  key",
   // 23.12.2026 (Z3) : la même ABLAGE de geste/vertrag.js (« josan-planspiel-geste », admise), déposée par la feuille d'une Entscheidung et prise une fois — lu, sain.
   // 25.12.2026 (ZWILLING-SMART-4) : le petit drapeau « la ville sait montrer les trois plans », un nom écrit en clair dans schalter.js ; posé à l’ouverture de la page, retiré à la sortie — lu, sain.
+  // 25.12.2026 (JUMEAU-3) : les heures confirmées d'une semaine, par profil, sur cet appareil ; ni nom, ni argent — lu, sain.
+  "modules/v2/ansicht/zwilling/StundenSeit1225.jsx  k",
+  "modules/v2/ansicht/zwilling/StundenSeit1225.jsx  k",
   "modules/zielPlan1224/stadt/empfang.js  MARKE",
+  // 25.12.2026 (JUMEAU-3) : la dernière réponse « bereit » par Schicht, préfixe fixe « josan:zwilling:machbar-vorher » et compte ; un mot et une heure — lu, sain.
+  "modules/zwillingFolgen/machbarVorher1225.js  o",
+  "modules/zwillingFolgen/machbarVorher1225.js  o",
   "modules/zwillingNeu/entscheidung/anschluss.js  ABLAGE",
   // 13.12.2026 (Z1 fusion, Q6 l.166) : q6/weitere.js `setzen(k, v)` / `nehmen(k)` ne reçoivent que PROJEKT_KEY
   //  « zwilling:projekt_vorlage » et NETZ_KEY « zwilling:netz_reiter » (sessionStorage, lus une fois puis ôtés) — lu, sain.
