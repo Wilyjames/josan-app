@@ -66,7 +66,7 @@ export function kartenLuecke(saetze, b, { welt = null, jetzt = new Date() } = {}
   const Z = zahlen(k); for (const g of betraege(s)) if (!Z.has(g.n)) return { art: "betrag", text: `Den Betrag ${g.wort} finde ich in „${txt(b.titel)}“ nicht wieder.` };
   const T = tmIn(k), D = tage(s, jetzt), heute = berlinTag(jetzt);
   for (const t of D) {
-    const wie = [t.tm, t.wort, ...(t.iso === heute ? ["heute", "sofort", "jetzt"] : t.iso === berlinTagPlus(heute, 1) ? ["morgen"] : [])]; if (!T.has(t.tm) && !wie.some((w) => kk.includes(klein(w)))) return { art: "tag", text: `„${t.vor ? `${t.vor} ` : ""}${t.wort}“ finde ich in „${txt(b.titel)}“ nicht wieder.` };
+    const wie = [t.tm, t.wort, ...(t.iso === heute ? ["heute", "sofort", "jetzt"] : t.iso === berlinTagPlus(heute, 1) ? ["morgen"] : [])]; if (!T.has(t.tm) && !(t.vor === "bis" && t.iso === heute && klein(t.wort) !== "heute" && T.has(kurz(berlinTagPlus(heute, 7)))) && !wie.some((w) => kk.includes(klein(w)))) return { art: "tag", text: `„${t.vor ? `${t.vor} ` : ""}${t.wort}“ finde ich in „${txt(b.titel)}“ nicht wieder.` };
     if (t.vor === "bis" && !D.some((x) => x.tm === t.tm && x.vor === "ab") && new RegExp(`\\bab\\s+(?:dem\\s+)?${t.tm.replace(/\./gu, "\\.")}`, "iu").test(k) && !new RegExp(`\\bbis\\s+(?:zum\\s+)?${t.tm.replace(/\./gu, "\\.")}`, "iu").test(k)) return { art: "tag", text: `Du sagst „bis ${anzeigeTag(t.wort)}“, gelesen habe ich „ab“.` };
   }
   if (/^plan-schreiben/u.test(txt(b.auftrag.id)) && !VERGANGEN.test(s) && !D.some((t) => t.zahl)) { const a = ((b.auftrag.schritte || [])[0] || {}).args || {}, iso = txt(a.iso || (a.zeit && a.zeit.iso)); if (/^\d{4}-\d{2}-\d{2}$/u.test(iso) && iso < heute) return { art: "vorbei", text: `Der ${anzeigeTag(iso)} ist vorbei.` }; }
