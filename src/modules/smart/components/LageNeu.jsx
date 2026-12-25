@@ -12,7 +12,8 @@ import LageGruss from "./LageGruss.jsx";
 import { GelerntHost } from "../../gedaechtnisEins1224/GelerntHost.jsx";   // ZWILLING-SMART-4 24.12 : « 12 Sachen gelernt » sous « Bei dir » (clé zwilling:ein_gedaechtnis_1224)
 import { HORIZONT } from "../../../lib/smart/lage.js";
 import { hin, Zn, ZnAbschnitt, ZnAndere, ZnGruppen, ZnKnopf, ZnListe, ZnUngelesen, ZnZeit } from "../../zwillingNeu/kern/Karten.jsx";
-import { tonVon } from "../../zwillingNeu/kern/ton.js"; import { bestandVon, standSatz } from "../lageStand.js"; import { einfachSatz } from "../../../components/zeilenWorte.js"; import { zwillingEinsAn } from "../../planspielFassung/josan/schalter.js"; import { LageBestand } from "../lageBestand1224.js"; import { auftragFuer } from "../profil/auftrag.js"; import { tatVon } from "../josanTat.js"; import { auftragLegen } from "../../assistent/auftragPost.js"; import { sucheVon, zeigen } from "../../zwillingNeu/kern/zeigen.js"; import { falteAnmelden } from "../../../lib/hotfixEntlasten1215.js";
+import { tonVon } from "../../zwillingNeu/kern/ton.js"; import { bestandVon, standSatz } from "../lageStand.js"; import { einfachSatz, mitlesenStand } from "../../../components/zeilenWorte.js"; import { zwillingEinsAn } from "../../planspielFassung/josan/schalter.js"; import { LageBestand } from "../lageBestand1224.js"; import { auftragFuer } from "../profil/auftrag.js"; import { tatVon } from "../josanTat.js"; import { auftragLegen } from "../../assistent/auftragPost.js"; import { sucheVon, zeigen } from "../../zwillingNeu/kern/zeigen.js"; import { falteAnmelden } from "../../../lib/hotfixEntlasten1215.js";
+import Loesungen from "../../../components/loesen/Loesungen.jsx"; import ImZwilling from "../../../components/loesen/ImZwilling.jsx"; import { loesenVon } from "../../zwillingNeu/kern/loesen1225.js";
 import { punktVon } from "../../zwillingNeu/kern/info.js"; import { gruppenSatz, reihenWort } from "../../zwillingNeu/kern/gruppe.js"; import { sachen } from "../../zwillingNeu/kern/liste.js"; import { InfoAntworten } from "../../gemeinsam/info/InfoZeile.jsx"; import { dispoHeute } from "../../../lib/smart/startTag.js";
 import { dimensionenVon, horizonteVon, lageSatz, lageStart, orteText, stellenVon } from "../lageListe.js";
 import { leerSatz, zahlOderStrich } from "../../../lib/planUngelesen.js"; import { usePlanUngelesen } from "../../../lib/planUngelesenHook.js";
@@ -34,6 +35,7 @@ function Ursache({ u, erste, oeffnen, jetzt }) {
   const e = u.eintraege[0], n = u.eintraege.length, stellen = n > 1 ? stellenVon(u.eintraege) : [], sicht = alle ? stellen : stellen.slice(0, GLEICH), satz = n > 1 ? gruppenSatz(e.regel, e.zustand, u.eintraege.reduce((z, x) => z + sachen(x), 0)) : null, titel = satz ? tt(satz) : n > 1 ? `${n} × ${tt(e.was)}` : tt(e.was);
   const leute = n > 1 ? new Set(u.eintraege.map((x) => x.person).filter((x) => x && !u.eintraege.some((y) => y.wo === x))).size : 0, ort = [leute > 1 ? `${leute} ${tt("Personen")}` : null, n > 1 ? orteText(u.eintraege) : e.wo && e.was.includes(e.wo) ? null : e.wo, n > 1 ? null : e.wann].filter(Boolean).join(" · ");
   const erst = n > 1 ? [...u.eintraege].sort((a, b) => String(a.tag || "9").localeCompare(String(b.tag || "9")))[0] : e, jeTag = new Set(u.eintraege.map((x) => x.bis || "")).size;
+  const loesen = loesenVon(u.eintraege);
   const punkt = mehr ? { ...punktVon(e, jetzt), ...(n > 1 ? { wen: [`${n} Fälle`, leute > 1 ? `${leute} Personen` : null, orteText(u.eintraege, 4)].filter(Boolean).join(" · ") } : {}) } : null;
   return (
     <li className="lgn-ursache" data-ton={tonVon(e)} data-eintrag={e.id} data-anzahl={n}>
@@ -44,11 +46,12 @@ function Ursache({ u, erste, oeffnen, jetzt }) {
       {n > 1 ? <ul className="lgn-reihen">{sicht.map(({ e: x, n: k }) => <li key={x.id}><button type="button" className="lgn-reihe" data-ton={tonVon(x)} data-eintrag={x.id} data-anzahl={k} onClick={() => hin(oeffnen, x, sucheVon(x))}>
         <span><b>{x.person || x.wo || tt(x.was)}</b><small>{[k > 1 ? `${k} ${tt("Fälle")}` : null, x.person && x.wo !== x.person ? x.wo : null, x.wann || (x.bis ? `${tt(ueberfaellig(x) ? "seit" : "bis")} ${x.bis}` : null), tt(x.geste)].filter(Boolean).join(" · ")}</small></span><i aria-hidden="true">›</i></button></li>)}</ul> : null}
       <div className="lgn-tun">
-        {n === 1 ? <ZnKnopf haupt={erste} onClick={() => (ohneDossier(e) ? setMehr(true) : hin(oeffnen, e, sucheVon(e)))}>{tt(e.geste)}</ZnKnopf>
+        {loesen ? <Loesungen klein={!loesen.eigen} kleid="zn-knopf" ursache={loesen.ursache} dinge={loesen.dinge} /> : null}
+        {n === 1 ? <ZnKnopf haupt={erste && !(loesen && loesen.eigen)} onClick={() => (ohneDossier(e) ? setMehr(true) : hin(oeffnen, e, sucheVon(e)))}>{tt(e.geste)}</ZnKnopf>
           : stellen.length > GLEICH ? <ZnKnopf aria-expanded={alle} onClick={() => setAlle((x) => !x)}>{alle ? tt("Weniger zeigen") : [tt("Alle"), stellen.length, tt(reihenWort(stellen.map((x) => x.e))), tt("zeigen")].filter(Boolean).join(" ")}</ZnKnopf> : null}
         <button type="button" className="zn-mehrdazu" aria-expanded={mehr} aria-controls={mehr ? id : undefined} aria-label={`${tt(mehr ? "Weniger dazu" : "Mehr dazu")}: ${titel}`} onClick={() => setMehr((x) => !x)}>{tt(mehr ? "Weniger dazu" : "Mehr dazu")}</button>
       </div>
-      {mehr ? <InfoAntworten id={id} punkt={punkt} oeffnen={oeffnen} ohne={["folge"]} /> : null}
+      {mehr ? <><InfoAntworten id={id} punkt={punkt} oeffnen={oeffnen} ohne={["folge"]} />{loesen ? <div className="lgn-tun"><ImZwilling loesen={loesen} titel={titel} ort={ort} /></div> : null}</> : null}
     </li>
   );
 }
@@ -165,7 +168,7 @@ export default function LageNeu({ liste, jetzt, name = "", auftraege, lektionen,
   const start = useMemo(() => (nochNicht || !mehr ? [] : lageStart(l, jetzt)), [l, nochNicht, mehr, jetzt]), satz = nochNicht || !mehr ? "" : lageSatz(start, tagVon(plan, zeit));
   // ouverte : les mots de « Was jetzt bei dir liegt » (MeinZwillingNeu.jsx) ; fermée : ce qui presse
   const zeilen = da && auf && !alle && karten.length > l.vorn.length ? `${l.vorn.length} ${tt("von")} ${karten.length} ${tt("Karten")}` : null;
-  const stand = standSatz(l, { zeilen }); const einfach = zwillingEinsAn() && da && !zeilen && !nochNicht && bestand && bestand.offen ? einfachSatz(bestand, { mitlesen: !(l.laedt && l.laedt.length) && karten.every((e) => e && e.meins === false) }) : "";   // Z0 24.12 (COORD) : die einfache Phrase ersetzt die Zahlenzeile, nichts kommt oben dazu
+  const stand = standSatz(l, { zeilen }); const einfach = zwillingEinsAn() && da && !zeilen && !nochNicht && bestand && bestand.offen ? einfachSatz(bestand, mitlesenStand(karten, !(l.laedt && l.laedt.length))) : "";   // Z0 24.12 (COORD) : die einfache Phrase ersetzt die Zahlenzeile, nichts kommt oben dazu
   // Une tuile ou un lien va à un endroit rangé dans « Mehr zur Lage » : le bloc s'ouvre d'abord, puis l'endroit vient sous les yeux dès qu'il est là.
   useEffect(() => { let ziel = ""; return falteAnmelden({
     enthaelt: (a) => { ziel = a; return a === "lage.liegt" || (/^(zwilling|lage|start|v2)\./.test(a) && !hatAnker(a)); },

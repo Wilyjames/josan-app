@@ -145,6 +145,8 @@ describe("③ les hôtes contre h90", () => {
     let t = ohneReiterEmoji(vorParcours(p, readFileSync(join(WURZEL, p), "utf8")), p);
     if (p.endsWith("/DatencenterView.jsx")) { const basis = git("show", `${BASIS}:${p}`); for (const [neu, alt] of HOTE.DatencenterView.liste) if (!basis.includes(neu)) t = t.replace(neu, () => alt); }   // une paire déjà dans la base (nichtGelesen, 22.12) n'est pas un ajout ;   // liste fermée de C3-DOSSIER-AUDIT, chaque paire prouvée là-bas
     if (p === "src/modules/ma-design/MaKopfTor.jsx") t = ohneHerkunft(t);   // 23.12 : f22dbf46ff9, fc6e877d2fd, 624f0cf1932
+    // MA-TELEFON 25.12 : les mots clairs de l'app (lib/maWorte1225.js, clé ma:klare_worte_1225), remis à leur forme d'hier
+    if (p.endsWith("/ProfilMaquette.jsx")) t = t.replace(' import { maWort, maWorteAn } from "../../lib/maWorte1225.js";', "").replaceAll('tt(maWort("Ich komme", "Fahrt bestätigen"))', 'tt("Ich komme")').replace('{maWort("Wie im Haus", "Zurücksetzen")}', "Wie im Haus").replace('tt("Push ist aktiv") : maWorteAn() ? "Mitteilungen einschalten" :', '"Push ist aktiv" :');
     for (const [neu, alt, n] of FREMD[p] || []) { expect(t.split(neu).length - 1, `${p} : ${neu}`).toBe(n); t = t.split(neu).join(alt); }
     return t;
   };

@@ -1,0 +1,107 @@
+/* CSS-BUERO · 25.12.2026 (ordre du Chef) — LES GRANDS ÉCRANS DU BUREAU, SANS RIEN DE COUPÉ.
+   ① Le menu de gauche ne glisse jamais de côté (il débordait d'un pixel : le navigateur montrait une barre).
+   ② Une liste courte (30 lignes, un tableau de 40) prend sa hauteur : la page défile, pas une boîte dans la page ;
+      aucune dernière ligne n'est tranchée. Les longues listes gardent leur cadre.
+   ③ Lohn-Freigabe : des colonnes fixes ; date, Baustelle, client, semaine et geste tombent les uns sous les autres. */
+@media screen and (min-width: 1021px) {
+  .side .side-nav.side-nav { overflow-x: hidden; }
+
+  .shell .content :is(.table-scroll, .tbl-wrap, .table-scroll > .tbl):not(#_):not(.stamm-schirm *, .rf-komm-antr *, .dz-tabelle > *):not(:has(tbody > tr:nth-child(41))) { max-height: none; }
+  .shell .content .sec-b:not(#_):not(.stamm-schirm *, .rf-komm-antr *):not(:has(> :nth-child(31))) { max-height: none; }
+
+  .rf-lohn-monat .sec.no-print > .sec-b:has(> .drow > .linkbtn) { padding-block: 4px 8px; }
+  .rf-lohn-monat .sec.no-print > .sec-b:has(> .drow:nth-child(31)) { max-height: 572px; scroll-snap-type: y mandatory; }
+  .rf-lohn-monat .sec.no-print > .sec-b > .drow.drow { display: grid; grid-template-columns: 6.5rem minmax(0, 5fr) minmax(0, 3fr) 6.5rem 6rem; column-gap: 16px; align-items: center; min-height: 40px; padding: 0; border-bottom: 1px solid var(--linie-weich); scroll-snap-align: start; }
+  .rf-lohn-monat .sec.no-print > .sec-b > .drow.drow > * { width: auto; min-width: 0; margin: 0; text-align: left; }
+  .rf-lohn-monat .sec.no-print > .sec-b > .drow.drow > :is(.fns:nth-child(4), .linkbtn) { text-align: right; justify-self: end; white-space: nowrap; }
+}
+
+@media screen and (min-width: 1021px) {
+  /* Bestätigungen · Stand der ganzen Woche : la liste entière, pas une boîte. */
+  .shell .content :is(.feed-scroll, .uke-liste):not(#_):not(:has(> :nth-child(31))) { max-height: none; }
+  /* Lohn-Monat : la barre d'outils tient sur une ligne. */
+  .rf-lohn-monat .plan-toolbar > .inp.search { flex: 1 1 130px; width: auto; min-width: 130px; max-width: 280px; }
+  /* Stundenlöhne : les treize fonctions tiennent dans la carte, le nom sur deux lignes au plus. */
+  .shell .content .tarif-matrix.tarif-matrix :is(th, td):not(:first-child) { padding-inline: 4px; }
+  /* Monatsabschluss · Was den Abschluss aufhält : une liste, pas des boîtes dans une boîte. */
+  .shell .content [data-anker="abschluss.hindernisse"].tb-auftrag { border: 0; border-top: 1px solid var(--linie-weich); border-radius: 0; box-shadow: none; background: none; padding: 16px 0 0; }
+  .shell .content [data-anker="abschluss.hindernisse"] .tb-auftrag-uebersicht { display: block; margin: 8px 0 0; padding: 0; }
+  .shell .content [data-anker="abschluss.hindernisse"] .tb-auftrag-uebersicht > li { display: grid; grid-template-columns: 12rem 6rem minmax(0, 1fr); column-gap: 16px; align-items: baseline; min-height: 0; margin: 0; padding: 10px 0; border: 0; border-top: 1px solid var(--linie-weich); border-radius: 0; background: none; box-shadow: none; text-align: left; }
+  .shell .content [data-anker="abschluss.hindernisse"] .tb-auftrag-uebersicht > li > * { margin: 0; text-align: left; justify-self: start; }
+  .shell .content [data-anker="abschluss.hindernisse"] .tb-auftrag-uebersicht .tb-auftrag-zustand { padding: 0; border: 0; background: none; font-variant-numeric: tabular-nums; }
+}
+@media screen and (min-width: 1600px) {
+  /* Kraftstoff : deux Anfragen côte à côte commencent à la même hauteur, avec de l'air entre elles. */
+  .shell .content .rf-kraft .kf-liste.kf-liste { column-gap: 40px !important; }
+  .shell .content .rf-kraft .kf-liste.kf-liste > .kf-item[data-anker="kraftstoff.anfrage"]:nth-child(-n + 2) { padding: 4px 0 16px !important; border-top: 0 !important; }
+}
+
+@media screen and (min-width: 1021px) {
+  /* Aufgaben, Überwachung, Wochen-Übersicht : la page défile, pas la liste (Eskalationen et Entscheidungen, très longues, gardent leur cadre). */
+  .shell .content .kf-liste:not(#_):not(.esk-liste, .ef-liste, .rf-komm-antr *):not(:has(> :nth-child(31))) { max-height: none; }
+  .shell .content .matrix-scroll:not(#_):not(.wochenplan *):not(:has(tbody > tr:nth-child(41))) { max-height: none; }
+  /* Vertragliche Wochenstunden : tout sur une ligne, aussi à 1280. */
+  .shell .content [data-testid="vws-zeile"] > .kf-lt-akt:not(#_) { display: flex; flex-flow: row nowrap; align-items: center; justify-content: flex-start; gap: 12px; margin: 0; padding: 0; }
+  .shell .content [data-testid="vws-zeile"] label:not(#_) { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 6px; white-space: nowrap; }
+  .shell .content [data-testid="vws-zeile"] .w-menge:not(#_) { width: 3.75rem; min-width: 0; }
+  .shell .content [data-testid="vws-zeile"] .datum-feld:not(#_) { width: 9.25rem; min-width: 0; }
+  /* Überwachung : la Abteilung et le Stand restent ensemble, à droite. */
+  .shell .content .koo-liste-w .kf-item-h:not(#_) { display: flex; flex-wrap: nowrap; align-items: baseline; gap: 8px; }
+  .shell .content .koo-liste-w .kf-item-h > .kf-item-t { flex: 0 1 auto; min-width: 0; }
+  .shell .content .koo-liste-w .kf-item-h > .kf-chip { flex: 0 0 auto; }
+}
+@media screen and (min-width: 1440px) {
+  /* Une liste sur deux colonnes : la fin de l'une ne touche plus le début de l'autre. */
+  .shell .content .kf-liste:not(#_):not(.pj-zeilen) { column-gap: 40px; }
+  .shell .content .zvh .zvh-liste { column-gap: 40px; }
+  /* Eskalationen : libellé et valeur ont la place de leur texte. */
+  .shell .content .esk-liste .d4-gitter { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 24px; }
+  /* Wochenbilanz et Wochen-Übersicht : un nom, une ligne. */
+  .shell .content .wb-bilanz .drow > .w150:not(#_) { flex: 0 0 20rem; width: 20rem; max-width: none; }
+}
+@media screen and (min-width: 1600px) {
+  /* Datencenter : la Baustelle sur une ou deux lignes, les gestes sur une. */
+  .shell .content .dz-tabelle tbody td:nth-child(3) { min-width: 21rem; }
+  .shell .content .dz-tabelle tbody td:nth-child(6) { min-width: 11rem; }
+  .shell .content .dz-tabelle tbody td:nth-child(2) { max-width: 16rem; overflow-wrap: break-word; }
+}
+@media screen and (min-width: 1800px) {
+  /* Alle Aufgaben : tous les filtres sur une ligne. */
+  .shell .content .taa-filter > .taa-f { flex: 1 1 0; min-width: 7rem; }
+  .shell .content .taa-filter > .taa-f.wide { flex-grow: 1.8; }
+  .shell .content .taa-filter > .taa-f > * { max-width: 100%; }
+}
+@media screen and (min-width: 1600px) {
+  /* Deux colonnes : la première ligne commence à la même hauteur des deux côtés, sous le même filet. */
+  .shell .content .kf-liste:not(#_):not(.pj-zeilen, .taa-gruppen, .rf-kraft *) > .kf-item:nth-child(-n + 2) { padding-top: 12px; border-top: 1px solid var(--linie-weich); }
+  /* Fuhrpark, Material, Stammdaten : date, Kennzeichen et geste entiers. */
+  .shell .content [data-anker="fzbedarf-woche"] .tbl td:nth-child(3):not([colspan]) { min-width: 13rem; }
+  .shell .content [data-anker="fzbedarf-woche"] .tbl td:nth-child(4) { white-space: nowrap; }
+}
+@media screen and (min-width: 1021px) {
+  .shell .content .stamm-schirm td > .btn-ghost.sm { white-space: nowrap; }
+}
+@media screen and (min-width: 1800px) {
+  /* Rentabilität : la Baustelle sur deux lignes, plus sur quatre. */
+  .shell .content .st-rent :is(th, td):not(:first-child) { padding-inline: 6px; }
+}
+@media screen and (min-width: 1021px) {
+  /* Une liste de choix dans un titre de carte garde une largeur de liste. */
+  .shell .content .sec-h > .jw.w-kurz:not(#_) { flex: 0 1 18rem; width: 18rem; }
+}
+@media screen and (min-width: 1021px) and (max-width: 1599px) {
+  .shell .content [data-testid="vws-zeile"] > .kf-lt-akt:not(#_) { display: grid; grid-template-columns: max-content max-content; gap: 6px 12px; }
+  .shell .content [data-testid="vws-zeile"] > .kf-lt-akt > label:nth-of-type(2) { grid-row: 2; grid-column: 1 / -1; }
+  .shell .content [data-testid="vws-zeile"] > .kf-lt-akt > .btn { grid-row: 1; grid-column: 2; }
+}
+@media screen and (min-width: 1021px) {
+  .shell .content [data-testid="vertrags-wochenstunden"] :is(th, td):not(:first-child) { padding-inline: 6px; }
+  .shell .content .matrix-scroll:not(.wochenplan *) .matrix td.stick.b { white-space: nowrap; }
+  /* Le nom porte la ligne : il se lit aussi en sombre. */
+  .shell .content :is(.wb-bilanz, .rf-lohn-monat) .drow > .b.w150 { color: var(--tinte); }
+}
+@media screen and (min-width: 1021px) {
+  /* Rentabilität : la Baustelle reste en place, le reste défile dans sa boîte. */
+  .shell .content .st-rent :is(th, td):first-child:not(#_):not([colspan]) { position: sticky; left: 0; z-index: 1; width: 22rem; min-width: 22rem; max-width: 22rem; background: var(--flaeche); box-shadow: 1px 0 0 var(--linie-weich); }
+  .shell .content .st-rent thead th:first-child:not(#_) { z-index: 3; background: var(--tbl-kopf, var(--flaeche)); }
+}

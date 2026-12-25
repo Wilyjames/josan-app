@@ -52,6 +52,10 @@ import { beweiseLaden, SEITEN, LAUF4_DIR } from "../../../scripts/v10/lauf4/regi
  *  avec le domaine dont il relève, parce que c'est à ce domaine que sa
  *  réparation appartient. */
 const CONNUS = new Map(Object.entries({
+  // 25.12.2026 (A6) : le motif d'entscheidungSchliessen est facultatif (décision du 24.12. 12:40, « G0 » au registre) ; schichtStorniert est un effet de l'annulation d'une Schicht, son verrou de mois est celui de la porte qui l'appelle (M2 → M3 au registre).
+  // Remplaçants au Drehbuch : 2026-11-28|master|ohne-g0|… et 2026-12-03|einsatzleiter|ohne-m3|…, PAS ENCORE REJOUÉS par le joueur du banc (dette nommée ici).
+  "2026-11-28|master|ohne-grund|koordinationRepository.entscheidungSchliessen#kontrolle": "koordination (24.12 : motif facultatif, remplaçant ohne-g0 non rejoué)",
+  "2026-12-04|einsatzleiter|ohne-m2|sonstigeAntraegeRepository.schichtStorniert#kontrolle": "antraege (25.12 : M2 → M3, remplaçant ohne-m3 non rejoué)",
   // Jour 2026-12-04, gestes « ohne-m2 » : morts parce que le TRAIN 5 a couvert
   // ces portes, ce qui les a fait sortir du bloc `ohne` du générateur.
   "2026-12-04|unterkunft|ohne-m2|unterkunftRepository.aendern#kontrolle": "unterkunft (train 5)",

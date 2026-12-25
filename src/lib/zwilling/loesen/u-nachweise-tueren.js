@@ -4,7 +4,7 @@
 //  tür(args, wer) → { getan: [id], nicht: [[id, Grund]], text, zurueck: { porte, args } | null } ; wer = { drole, name, schreibRechte }
 // ============================================================
 import { darfSchreiben } from "../../roles.js"; import { berlinTag, berlinTagPlus, anzeigeTag, isoWeek, isoDay, dayDate } from "../../dates.js"; import { weekEinsaetze } from "../../woche.js";
-import { NACHWEIS_TUER, dingLesen, nachweisWissenSetzen } from "./u-nachweise.js";
+import { LN_GRUND, NACHWEIS_TUER, dingLesen } from "./u-nachweise.js";
 
 const L = (l) => (Array.isArray(l) ? l.filter(Boolean) : []), txt = (v) => String(v == null ? "" : v).trim(), klein = (v) => txt(v).toLowerCase(), wort = (e) => txt((e && e.message) || e) || "Unbekannter Fehler";
 const viele = (n, ein, mehr) => `${n} ${n === 1 ? ein : mehr}`, uhr = () => new Date().toLocaleTimeString("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit" }), nichts = (dinge, grund) => ({ getan: [], nicht: L(dinge).map((id) => [id, grund]), text: grund, zurueck: null });
@@ -13,7 +13,6 @@ const KEIN_RECHT = "Dein Profil darf das nicht schreiben. Gib es als Aufgabe wei
 /** `gut` : je Ding, was gelang ; jedes Ding einzeln, ein Fehler hält die anderen nicht auf. */
 async function einzeln(dinge, tun) { const getan = [], nicht = []; for (const id of L(dinge)) { try { const g = await tun(id); if (g) nicht.push([id, g]); else getan.push(id); } catch (e) { nicht.push([id, wort(e)]); } } return { getan, nicht }; }
 const fertig = (r, text, zurueck = null) => ({ ...r, text: r.getan.length ? `${text}, ${uhr()}` : (r.nicht[0] || [])[1] || "Es wurde nichts geändert.", zurueck: r.getan.length ? zurueck : null });
-const neueId = () => (globalThis.crypto && crypto.randomUUID ? crypto.randomUUID() : "10000000-1000-4000-8000-100000000000".replace(/[018]/g, (c) => (Number(c) ^ (Math.random() * 16) >> (Number(c) / 4)).toString(16)));
 
 /** Was die Türen lesen und schreiben (Bänke : eigene, nie die echte Datenbank). */
 export const NACHWEIS_HAUS = Object.freeze({
@@ -21,9 +20,6 @@ export const NACHWEIS_HAUS = Object.freeze({
   async plan() { const { planungRepository, wochenLesen } = await import("../../../data/repositories/planung.js"), { sGet } = await import("../../storage.js"), [w, sd] = await Promise.all([planungRepository.listWeeks().then((t) => wochenLesen(L(t), { basis: false })), sGet("app:stammdaten", null)]); return w && w.some(Boolean) && sd ? { weeks: w.filter(Boolean), sd } : null; },
   async ln() { return (await import("../../../modules/ln/repository.js")).lnRepository.list(); },
   async anfragen() { return (await import("../../../modules/ln/anfrageRepository.js")).lnAnfrageRepository; },
-  async sende(n) { return (await import("../../../modules/notifications/repository.js")).notificationsRepository.sende(n); },
-  async erinnern(p) { const { supabase } = await import("../../../supabase.js"), { data, error } = await supabase.rpc("zwilling_erinnern_1224", p); if (error) throw error; return data; },
-  async erinnernZurueck(lauf) { const { supabase } = await import("../../../supabase.js"), { error } = await supabase.rpc("zwilling_erinnern_zurueck_1224", { p_lauf: lauf }); if (error) throw error; },
   async lnVorbereiten() { const [{ LN_GESTEN, lnTueren }, { PROJEKT_LESEN }] = await Promise.all([import("../../../modules/assistent/voll1224/projektLn.js"), import("../../../modules/assistent/voll1224/projekt.js")]); return { lesen: LN_GESTEN[0].lesen, tueren: lnTueren(), quellen: PROJEKT_LESEN }; },
   async lnPruefen() { return (await import("../../../modules/assistent/voll1224/lnPruefen.js")).lnpTueren(); },
   async tagesbericht() { return (await import("../../../modules/tagesbericht/repository.js")).tagesberichtRepository; },
@@ -53,25 +49,6 @@ async function kaesten(dinge, H) {
     return { w, box, wann: t.d != null ? anzeigeTag(isoDay(dayDate(w.monday, t.d))) : `KW ${kw(montagVon(w))}` };
   } };
 }
-async function lnErinnern({ dinge }, wer, H) {
-  if (!darf(["ln", "ln_anforderung"], wer)) return nichts(dinge, KEIN_RECHT); const K = await kaesten(dinge, H); if (!K) return nichts(dinge, UNGELESEN); const { verantwortlicheDerBox } = await import("../../../modules/ln/management.js");
-  const vorher = new Set(L(await K.repo.list()).filter((a) => a.status === "offen").map((a) => a.key)), gestellt = new Map(), lauf = neueId(), zeilen = [], namen = new Set();
-  const r = await einzeln(dinge, async (id) => {
-    const x = K.von(id); if (x.grund) return x.grund; const v = verantwortlicheDerBox(x.w, x.box.bi, K.P.sd), an = v.personen.filter((p) => p.id); if (!an.length) return "Hier ist keine Person mit Akte eingeteilt, die ihn abgeben kann."; const b = x.box;
-    if (!gestellt.has(b.key)) gestellt.set(b.key, await K.repo.anfordern({ key: b.key, tag: x.w.tag, bi: b.bi, titel: b.title, anr: b.anr, von: b.von ? isoDay(b.von) : null, bis: b.bis ? isoDay(b.bis) : null, wer: wer.name, empfaenger: an.map(({ id: i, name }) => ({ id: i, name })), ganzesTeam: v.ganzesTeam, clientRequestId: `zwilling:${lauf}:${b.key}`, ohneGlocke: true }));
-    for (const p of an) { namen.add(txt(p.name)); zeilen.push({ ding: id, an: `ma:${p.id}`, text: `${b.title}, ${x.wann}`, glocke: `ln-anfrage:${gestellt.get(b.key).id}:${p.id}` }); } return "";
-  });
-  if (!zeilen.length) return fertig(r, ""); let gemeinsam = true;
-  try { await H.erinnern({ p_lauf: lauf, p_ursache: "ln", p_dinge: zeilen, p_meldung: { typ: "ln_angefordert", titel: "Leistungsnachweis fehlt", titel_mehr: "{n} Leistungsnachweise fehlen", kopf: "Bitte Foto hochladen:", prioritaet: "wichtig", ziel: { tab: "antr", bereich: "ln" } } }); }
-  catch { // die gemeinsame Erinnerung steht am Server noch nicht : je Person dieselbe eine Glocke von hier
-    gemeinsam = false; const je = new Map(); for (const z of zeilen) je.set(z.an, [...new Set([...(je.get(z.an) || []), z.text])]);
-    for (const [an, l] of je) { try { await H.sende({ id: `ln-erinnern:${lauf}:${an.slice(3)}`, an, typ: "ln_angefordert", prioritaet: "wichtig", titel: l.length === 1 ? "Leistungsnachweis fehlt" : `${l.length} Leistungsnachweise fehlen`, text: `Bitte Foto hochladen:\n${l.slice(0, 12).map((x) => `• ${x}`).join("\n")}${l.length > 12 ? `\nund ${l.length - 12} weitere` : ""}`, ziel: { tab: "antr", bereich: "ln" } }); } catch (e) { return { getan: [], nicht: L(dinge).map((id) => [id, wort(e)]), text: "Die Nachricht ging nicht hinaus.", zurueck: null }; } }
-  }
-  const neu = [...gestellt.keys()].filter((k) => !vorher.has(k)); return { ...fertig(r, `${viele(namen.size, "Person", "Personen")} erinnert: ${[...namen].slice(0, 6).join(", ")}${namen.size > 6 ? ` und ${namen.size - 6} weitere` : ""}`, gemeinsam || neu.length ? { porte: "nwLnErinnernZurueck", args: { dinge: r.getan, lauf: gemeinsam ? lauf : null, keys: neu } } : null), namen: [...namen] };
-}
-async function lnErinnernZurueck({ dinge, lauf, keys }, wer, H) {
-  try { if (lauf) await H.erinnernZurueck(lauf); const repo = await H.anfragen(); for (const key of L(keys)) await repo.erledigen({ key, grund: RUECK }); } catch (e) { return nichts(dinge, wort(e)); } return { getan: L(dinge), nicht: [], text: `Zurückgenommen, ${uhr()}`, zurueck: null };
-}
 /** Der Satz, den Wily dafür schon kann, je Baustelle und Woche einmal. */
 async function lnVorbereiten({ dinge }, wer, H) {
   if (!darf(["dateien"], wer)) return nichts(dinge, KEIN_RECHT); const K = await kaesten(dinge, H); if (!K) return nichts(dinge, UNGELESEN); const G = await H.lnVorbereiten(), je = new Map(), neu = []; let n = 0;
@@ -92,6 +69,16 @@ async function lnAnnehmen({ dinge }, wer, H) {
     const a = await t.lnAnnehmen({ posten: je.map(([key, e]) => ({ key, st: e.rec.st || "", ts: txt(e.rec.ts), fileId: e.rec.fileId || null, titel: e.title, iso: isoDay(e.dd), weekTag: w.tag, bi: e.bi, d: e.d })), von: wer.name }); if (!a.ok) return a.refus.text; neu.push(...a.neu); return "";
   });
   return fertig(r, neu.length === 1 ? "Leistungsnachweis angenommen" : `${neu.length} Leistungsnachweise angenommen`, { porte: "nwLnAnnehmenZurueck", args: { dinge: r.getan, neu } });
+}
+/** Zurück an den, der ihn geschickt hat : die Tür des LN-Managements, mit Grund. Eine Nachricht geht raus, darum kein « Rückgängig ». */
+async function lnZurueckgeben({ dinge, grund, notiz = "" }, wer, H) {
+  if (!darf(["ln"], wer)) return nichts(dinge, KEIN_RECHT); if (!LN_GRUND.some(([k]) => k === grund)) return nichts(dinge, "Bitte wählen, was nicht stimmt."); if (grund === "sonstiges" && !txt(notiz)) return nichts(dinge, "Bitte in die Notiz schreiben, was nicht stimmt.");
+  const [P, st, { lnManagementListe }] = await Promise.all([H.plan(), H.ln(), import("../../../modules/ln/management.js")]); if (!P || !st) return nichts(dinge, UNGELESEN); const t = await H.lnPruefen();
+  const r = await einzeln(L(dinge).slice(0, 1), async (id) => {
+    const x = dingLesen(id), w = x && x.montag && wocheVon(P, x.montag); if (!w) return WEG; const l = lnManagementListe(w, st, P.sd).filter((e) => e.bi === x.bi && (x.d == null || e.d === x.d) && e.rec && e.lnStatus === "eingereicht"), je = [...new Map(l.map((e) => [e.gedecktVon || e.key, e])).entries()]; if (!je.length) return "Hier wartet kein eingereichter Leistungsnachweis mehr."; if (je.length > 1) return "Hier warten mehrere Leistungsnachweise. Bitte den einzelnen Tag wählen.";
+    const [key, e] = je[0], a = await t.lnZurueckgeben({ posten: [{ key, st: e.rec.st || "", ts: txt(e.rec.ts), fileId: e.rec.fileId || null, titel: e.title, iso: isoDay(e.dd), weekTag: w.tag, bi: e.bi, d: e.d }], grundId: grund, note: txt(notiz), von: wer.name }); return a.ok ? "" : a.refus.text;
+  });
+  return fertig(r, "Leistungsnachweis zurückgegeben", null);
 }
 async function lnAnnehmenZurueck({ dinge, neu }, wer, H) { const a = await (await H.lnPruefen()).lnAnnahmeZurueck({ ergebnis: { neu }, profil: wer.drole, schreibRechte: wer.schreibRechte, von: wer.name }); return a.ok ? { getan: L(dinge), nicht: [], text: `Zurückgenommen, ${uhr()}`, zurueck: null } : nichts(dinge, a.refus.text); }
 
@@ -155,17 +142,12 @@ async function projektZuordnen({ dinge, projekt }, wer, H) {
   const r = await einzeln(dinge, async (id) => { const f = ausPlan(P.weeks, (e) => klein(e.baustelle) === klein(ort(id))); if (!f) return WEG; await patch(repo, z[0].id, (p) => ({ baustellen: eins([...L(p.baustellen), ...f.baustellen]), anrs: eins([...L(p.anrs), ...f.anrs]) }), wer, davor); return ""; });
   return fertig(r, `Gehört jetzt zu ${txt(z[0].titel) || txt(z[0].pnr)}`, { porte: "nwProjektZurueck", args: { dinge: r.getan, davor } });
 }
-/** Was der Plan einem Projekt noch geben kann ; null : der Plan kennt es nicht, {} : nichts Neues. */
-function projektNeu(P, p, gehoertZuProjekt, was = new Set()) {
-  const titel = klein(p.titel), f = ausPlan(P.weeks, (e) => gehoertZuProjekt(p, e) || (titel && klein(e.baustelle) === titel)); if (!f) return null; const z = p.zeitraum || {}, n = {};
-  if (!z.von || !z.bis) { n.zeitraum = { ...z, von: z.von || f.von, bis: z.bis || f.bis }; was.add("Zeitraum"); } if (!txt(p.kunde) && f.kunden.length === 1) { n.kunde = f.kunden[0]; was.add("Kunde"); } if (!txt(p.pnr) && f.pnrs.length === 1) { n.pnr = f.pnrs[0]; was.add("Projekt-Nr."); }
-  if (f.anrs.some((a) => !L(p.anrs).some((b) => klein(b) === klein(a)))) { n.anrs = eins([...L(p.anrs), ...f.anrs]); was.add("A-Nummern"); } if (f.baustellen.some((a) => !L(p.baustellen).some((b) => klein(b) === klein(a)))) { n.baustellen = eins([...L(p.baustellen), ...f.baustellen]); was.add("Baustellen"); }
-  return n;
-}
 async function projektErgaenzen({ dinge }, wer, H) {
   if (!darf(["projekte"], wer)) return nichts(dinge, KEIN_RECHT); const [P, repo] = await Promise.all([H.plan(), H.projekte()]); if (!P) return nichts(dinge, UNGELESEN); const { gehoertZuProjekt } = await import("../../../modules/projekte/logic.js"), davor = [], was = new Set();
   const r = await einzeln(dinge, async (id) => {
-    const p = L(await repo.liste()).find((x) => txt(x.id) === dingLesen(id).schluessel); if (!p) return "Dieses Projekt gibt es nicht mehr."; const n = projektNeu(P, p, gehoertZuProjekt, was); if (!n) return "Im Plan steht nichts zu diesem Projekt. Trag Nummer oder Zeitraum im Schirm Projekte ein.";
+    const p = L(await repo.liste()).find((x) => txt(x.id) === dingLesen(id).schluessel); if (!p) return "Dieses Projekt gibt es nicht mehr."; const titel = klein(p.titel), f = ausPlan(P.weeks, (e) => gehoertZuProjekt(p, e) || (titel && klein(e.baustelle) === titel)); if (!f) return "Im Plan steht nichts zu diesem Projekt. Trag Nummer oder Zeitraum im Schirm Projekte ein."; const z = p.zeitraum || {}, n = {};
+    if (!z.von || !z.bis) { n.zeitraum = { ...z, von: z.von || f.von, bis: z.bis || f.bis }; was.add("Zeitraum"); } if (!txt(p.kunde) && f.kunden.length === 1) { n.kunde = f.kunden[0]; was.add("Kunde"); } if (!txt(p.pnr) && f.pnrs.length === 1) { n.pnr = f.pnrs[0]; was.add("Projekt-Nr."); }
+    if (f.anrs.some((a) => !L(p.anrs).some((b) => klein(b) === klein(a)))) { n.anrs = eins([...L(p.anrs), ...f.anrs]); was.add("A-Nummern"); } if (f.baustellen.some((a) => !L(p.baustellen).some((b) => klein(b) === klein(a)))) { n.baustellen = eins([...L(p.baustellen), ...f.baustellen]); was.add("Baustellen"); }
     if (!Object.keys(n).length) return "Der Plan weiß hier nichts Neues. Was fehlt, steht im Projekt."; await patch(repo, p.id, () => n, wer, davor); return "";
   });
   return fertig(r, `Ergänzt: ${[...was].join(", ")}`, { porte: "nwProjektZurueck", args: { dinge: r.getan, davor } });
@@ -175,15 +157,15 @@ async function projektZurueck({ dinge, davor }, wer, H) {
   for (const x of [...L(davor)].reverse()) { try { await repo.aendern(x.id, (p) => { if (Object.keys(x.nach).some((k) => !gleich(p[k], x.nach[k]))) throw new Error("Dieses Projekt wurde inzwischen geändert. Es wird nichts überschrieben."); return Object.fromEntries(Object.entries(x.vor).map(([k, v]) => [k, v == null ? (["anrs", "baustellen"].includes(k) ? [] : ["zeitraum", "budget", "sollStunden"].includes(k) ? {} : "") : v])); }, wer.name); } catch (e) { grund = wort(e); break; } }
   return grund ? nichts(dinge, grund) : { getan: L(dinge), nicht: [], text: `Zurückgenommen, ${uhr()}`, zurueck: null };
 }
-const NT_ARTEN = ["stunden", "funktion_fremd", "material"];
 async function nachtrag({ dinge }, wer, H) {
-  if (!darf(["nachtrag"], wer)) return nichts(dinge, KEIN_RECHT); const [P, repo] = await Promise.all([H.plan(), H.projekte()]); if (!P) return nichts(dinge, UNGELESEN); const [{ projektIst, nachtragKandidaten }, alle, kataloge] = await Promise.all([import("../../../modules/projekte/logic.js"), repo.nachtraege(), repo.kataloge()]), neu = [];
+  if (!darf(["nachtrag"], wer)) return nichts(dinge, KEIN_RECHT); const [P, repo] = await Promise.all([H.plan(), H.projekte()]); if (!P) return nichts(dinge, UNGELESEN); const [{ projektIst, nachtragKandidaten }, alle, kataloge] = await Promise.all([import("../../../modules/projekte/logic.js"), repo.nachtraege(), repo.kataloge()]), neu = [], orte = new Set();   // die Nummern zählen je Projekt
+ 
   const r = await einzeln(dinge, async (id) => {
     const p = L(await repo.liste()).find((x) => txt(x.id) === dingLesen(id).schluessel); if (!p) return "Dieses Projekt gibt es nicht mehr."; const katalogKunde = (kataloge || {})[p.kunde] || {}, ist = projektIst({ weeks: P.weeks, projekt: p, katalogKunde, heute: berlinTag(H.jetzt()) });
-    const l = nachtragKandidaten({ projekt: p, ist, katalogKunde, vorhandene: L(alle) }).filter((k) => NT_ARTEN.includes(k.typ)); if (!l.length) return "Hier liegt nichts über dem Vertrag. Es fehlt eher eine Angabe im Projekt.";
-    for (const k of l) { const n = await repo.nachtragErfassen({ projektId: p.id, ref: k.ref, typ: k.typ, betreff: k.betreff, menge: k.menge, einheit: k.einheit, betrag: k.betrag, begruendung: k.detail || "" }, wer.name); if (!n.schonVorhanden) neu.push({ id: n.id, nr: n.nr }); } return "";
+    const l = nachtragKandidaten({ projekt: p, ist, katalogKunde, vorhandene: L(alle) }).filter((k) => ["stunden", "funktion_fremd", "material"].includes(k.typ)); if (!l.length) return "Hier liegt nichts über dem Vertrag. Es fehlt eher eine Angabe im Projekt.";
+    for (const k of l) { const n = await repo.nachtragErfassen({ projektId: p.id, ref: k.ref, typ: k.typ, betreff: k.betreff, menge: k.menge, einheit: k.einheit, betrag: k.betrag, begruendung: k.detail || "" }, wer.name); if (!n.schonVorhanden) { neu.push({ id: n.id, nr: n.nr }); orte.add(p.id); } } return "";
   });
-  return fertig(r, `${viele(neu.length, "Nachtrag", "Nachträge")} erfasst${neu.length ? `: ${neu.map((n) => n.nr).filter(Boolean).join(", ")}` : ""}`, neu.length ? { porte: "nwNachtragWeg", args: { dinge: r.getan, neu } } : null);
+  return fertig(r, `${viele(neu.length, "Nachtrag", "Nachträge")} erfasst${!neu.length ? "" : orte.size > 1 ? ` bei ${orte.size} Projekten` : `: ${neu.map((n) => n.nr).filter(Boolean).join(", ")}`}`, neu.length ? { porte: "nwNachtragWeg", args: { dinge: r.getan, neu } } : null);
 }
 /** Zurück : nur, was seither niemand weitergeführt hat. */
 async function nachtragWeg({ dinge, neu }, wer, H) {
@@ -205,21 +187,7 @@ async function projektWert({ dinge, feld, wert }, wer, H) {
   return fertig(r, feld === "bis" ? `Läuft jetzt bis ${anzeigeTag(txt(wert))}` : feld === "budget" ? "Vertragswert eingetragen" : "Vertragsstunden eingetragen", { porte: "nwProjektZurueck", args: { dinge: r.getan, davor } });
 }
 
-/** Liest nur, bevor gedrückt wird : welcher Knopf hier sicher nein sagt, und wie viele Nachträge es werden (u-nachweise.js#nachweisWissenSetzen). */
-async function wissen({ ursache, dinge }, wer, H) {
-  const l = L(dinge).map((d) => (typeof d === "object" ? txt(d.id) : txt(d))), je = {};
-  if (ursache === "bericht") {
-    if (!(await H.darfStand(wer.drole))) return { gelesen: 0 }; const repo = await H.tagesbericht(), ich = await H.konto(), heute = berlinTag(H.jetzt()), s = await repo.standLesen({ von: berlinTagPlus(heute, -30), bis: heute }); if (!s || s.fehler) return { gelesen: 0 }; const { standListe } = await import("../../../modules/tagesbericht/erinnerung.js"), { verzug } = standListe(s);
-    for (const id of l) { const t = dingLesen(id); if (!t || t.art !== "tagesbericht") continue; const z = verzug.find((x) => x.profil_id === t.schluessel); je[id] = { zu: !z || z.heute_erinnert || (ich && z.profil_id === ich.id) ? ["bericht-erinnern"] : [] }; }
-  } else {
-    const meine = l.filter((id) => (dingLesen(id) || {}).art === "projekt"); if (!meine.length) return { gelesen: 0 }; const [P, repo] = await Promise.all([H.plan(), H.projekte()]); if (!P) return { gelesen: 0 }; const [{ projektIst, nachtragKandidaten, gehoertZuProjekt }, alle, kataloge, da] = await Promise.all([import("../../../modules/projekte/logic.js"), repo.nachtraege(), repo.kataloge(), repo.liste()]);
-    for (const id of meine) { const p = L(da).find((x) => txt(x.id) === dingLesen(id).schluessel); if (!p) continue; const neu = projektNeu(P, p, gehoertZuProjekt), katalogKunde = (kataloge || {})[p.kunde] || {}, ist = projektIst({ weeks: P.weeks, projekt: p, katalogKunde, heute: berlinTag(H.jetzt()) }), n = nachtragKandidaten({ projekt: p, ist, katalogKunde, vorhandene: L(alle) }).filter((k) => NT_ARTEN.includes(k.typ)).length;
-      je[id] = { zu: [...(neu && Object.keys(neu).length ? [] : ["projekt-ergaenzen"]), ...(n ? [] : ["projekt-nachtrag"])], n: { "projekt-nachtrag": n } }; }
-  }
-  nachweisWissenSetzen(je); return { gelesen: Object.keys(je).length };
-}
-
-const N = NACHWEIS_TUER, alle = { [N.LN]: lnErinnern, nwLnErinnernZurueck: lnErinnernZurueck, [N.WISSEN]: wissen, [N.LN_PLAN]: lnVorbereiten, [N.LN_JA]: lnAnnehmen, nwLnAnnehmenZurueck: lnAnnehmenZurueck, nwLnVorbereitenZurueck: lnVorbereitenZurueck, [N.BERICHT]: berichtErinnern, [N.DURCH]: durchgefuehrt, [N.NICHT]: nichtStattgefunden, nwDurchZurueck: durchZurueck, [N.PROJEKT_NEU]: projektAnlegen, nwProjektWeg: projektWeg, [N.PROJEKT_ZU]: projektZuordnen, [N.PROJEKT_PLAN]: projektErgaenzen, nwProjektZurueck: projektZurueck, [N.NACHTRAG]: nachtrag, nwNachtragWeg: nachtragWeg, [N.WERT]: projektWert, nwProjektWahl: async (_, wer, H) => ({ wahl: (await projektWahl(H)).map((p) => [p.id, p.name]) }) };
+const N = NACHWEIS_TUER, alle = { [N.LN_PLAN]: lnVorbereiten, [N.LN_JA]: lnAnnehmen, [N.LN_NEIN]: lnZurueckgeben, nwLnAnnehmenZurueck: lnAnnehmenZurueck, nwLnVorbereitenZurueck: lnVorbereitenZurueck, [N.BERICHT]: berichtErinnern, [N.DURCH]: durchgefuehrt, [N.NICHT]: nichtStattgefunden, nwDurchZurueck: durchZurueck, [N.PROJEKT_NEU]: projektAnlegen, nwProjektWeg: projektWeg, [N.PROJEKT_ZU]: projektZuordnen, [N.PROJEKT_PLAN]: projektErgaenzen, nwProjektZurueck: projektZurueck, [N.NACHTRAG]: nachtrag, nwNachtragWeg: nachtragWeg, [N.WERT]: projektWert, nwProjektWahl: async (_, wer, H) => ({ wahl: (await projektWahl(H)).map((p) => [p.id, p.name]) }) };
 /** Die Türen, je Name eine ; `H` nur für die Bänke. */
 export const nachweisTueren = (H = NACHWEIS_HAUS) => Object.fromEntries(Object.entries(alle).map(([k, f]) => [k, (args, wer) => f(args || {}, wer || {}, H)]));
 export const TUEREN = nachweisTueren();

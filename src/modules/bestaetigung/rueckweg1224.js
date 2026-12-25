@@ -13,7 +13,6 @@ import { bildVon, zurueckAus, sagbar, RUECK_TEXT } from "../../lib/rueckBild1224
 import { schichtenGlockenErledigen } from "../notifications/repository.js";
 import { CONF2_KEY, RUECK_KEY, FAELLE_KEY, bestaetigungTueren1224 } from "./repository.js";
 import { wKeySuchen } from "./homonymSchluessel.js";
-import { offeneEinsaetze } from "./zurueckGlocke.js";
 
 const arr = (x) => (Array.isArray(x) ? x : []);
 const beantwortet = (e) => !!(e && e.st && e.st !== "offen");
@@ -23,6 +22,7 @@ const spure = (e) => logEreignis({ domaene: "bestaetigung", ...e }).catch(() => 
 const confZurueck = (jetzt, bild) => { if (bild.weg && jetzt) throw sagbar(RUECK_TEXT.geaendert); return zurueckAus(jetzt, bild); };
 async function glockenStill(tag, name, schichten) {
   try {
+    const { offeneEinsaetze } = await import("./zurueckGlocke.js");   // à la demande, comme repository.js : l'écran de confirmation n'en a pas besoin au démarrage
     const { eins, maId } = await offeneEinsaetze({ tag, name, schichtKeys: Object.keys(schichten || {}).filter((k) => beantwortet(schichten[k])) });
     if (maId && eins.length) await schichtenGlockenErledigen(eins.map((e) => ({ maId, ziel: { weekTag: tag, block: e.block, tag: e.tag } })));
   } catch (e) { console.warn("[bestaetigung] Glocke nach Rückgängig", e); }

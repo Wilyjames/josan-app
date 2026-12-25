@@ -99,7 +99,7 @@ export function teileOrdre(q, istOrdre, welt = null) {
   const s = txt(q); if (s.length > 600 || /\?\s*$/u.test(s) || !TUN.test(s) || ersatzFragen(s)) return null; const c = s.search(/:\s/u);
   for (const m of s.matchAll(WEICH)) {
     const wort = /^[\p{L}\d]/u.test(m[0]) ? /^[\p{L}\d]+[)“"]?/u.exec(m[0])[0].length : 0, l = txt(s.slice(0, m.index + wort)); let r = txt(s.slice(m.index + m[0].length)); if (c >= 0 && m.index > c && !/und\s+(?:dann|danach|außerdem|anschließend)|[.!;]\s+(?:und|dann|danach|außerdem|anschließend)\s/iu.test(m[0])) continue;
-    if (!TUN.test(l) || !TUN.test(r) || !istOrdre(l)) continue; const p = personenImSatz(l.split(/:\s/u)[0], leuteVon(welt)), kopf = r.split(/:\s/u)[0]; if (p.personen.length === 1 && /\b(?:ihn|ihm|ihr)\b/iu.test(kopf)) r = r.replace(/\b(?:ihn|ihm|ihr)\b/iu, () => p.personen[0].name);
+    if (!TUN.test(l) || !TUN.test(r) || !istOrdre(l) || (/\bersatz\b/iu.test(l) && /^(?:plan|setz|trag|teil)\S*\s+(?:ihn|ihm|sie|den|die)\b.*\b(?:ein|rein)[\s.!]*$/iu.test(r))) continue; const p = personenImSatz(l.split(/:\s/u)[0], leuteVon(welt)), kopf = r.split(/:\s/u)[0]; if (p.personen.length === 1 && /\b(?:ihn|ihm|ihr)\b/iu.test(kopf)) r = r.replace(/\b(?:ihn|ihm|ihr)\b/iu, () => p.personen[0].name);
     const mehr = teileOrdre(r, istOrdre, welt) || (istOrdre(r) || istBescheid(r) ? [r] : null); if (mehr) return [l, ...mehr];
   }
   return null;

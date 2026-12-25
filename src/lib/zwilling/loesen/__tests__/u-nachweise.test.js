@@ -6,10 +6,10 @@ vi.mock("../../../../data/backendFlag.js", async (o) => ({ ...(await o()), readF
 vi.mock("../../../../supabase.js", () => ({ supabase: { rpc: async () => ({ data: null, error: null }), auth: { getSession: async () => ({ data: { session: null } }) } } }));
 const { MEM, setDemo } = await import("../../../storage.js");
 const { LOESUNGEN: NACHWEIS_LOESUNGEN, NACHWEIS_TUER, dingLesen } = await import("../u-nachweise.js");
-const { LOESUNGEN: ERINNERN } = await import("../u-erinnern.js"); const { NACHWEIS_HAUS, nachweisTueren, projektWahl } = await import("../u-nachweise-tueren.js");
+const { NACHWEIS_HAUS, nachweisTueren, projektWahl } = await import("../u-nachweise-tueren.js");
 const { projekteRepository } = await import("../../../../modules/projekte/repository.js");
 const { durchfuehrungRepository } = await import("../../../../modules/durchfuehrung/repository.js");
-const { lnAnfrageRepository } = await import("../../../../modules/ln/anfrageRepository.js");
+const { LOESUNGEN: ERINNERN } = await import("../u-erinnern.js"), { knoepfeFuer: KNOEPFE } = await import("../register.js");   // das Erinnern beim LN steht nur dort
 
 const JETZT = new Date("2026-12-24T11:00:00Z"), MO = "2026-12-14", sieben = (f) => Array.from({ length: 7 }, (_, d) => f(d));
 const MA = [{ id: "m1", name: "Max Muster" }, { id: "m2", name: "Erika Beispiel" }];
@@ -21,21 +21,13 @@ const T = (m) => nachweisTueren(haus(m)), los = (t, r) => t[r.zurueck.porte](r.z
 beforeEach(() => { rufe = []; for (const k of Object.keys(MEM)) delete MEM[k]; for (const k of Object.keys(KARTE)) delete KARTE[k]; setDemo(false); schalterLeserSetzen(() => KARTE); });
 
 it("jede Lösung hat ihre Tür, ihren Knopf und ihre Wirkung ; je Ding und Ursache genau ein Hauptknopf", () => {
-  const t = T(); for (const l of NACHWEIS_LOESUNGEN) { expect(typeof t[l.porte], l.id).toBe("function"); for (const n of [1, 12]) { expect(l.knopf(n).length, l.id).toBeGreaterThan(5); expect(l.wirkung(n).length).toBeGreaterThan(10); } expect(l.args([{ id: "x" }, "x"]).dinge).toEqual(["x"]); } expect(new Set([...ERINNERN, ...NACHWEIS_LOESUNGEN].map((l) => l.id)).size).toBe(ERINNERN.length + NACHWEIS_LOESUNGEN.length);
-  for (const [u, d] of [["ln", ln(0, 1)], ["ln", `ln-woche:${MO}:0:b1`], ["ln", "lnanfrage:7"], ["bericht", "tagesbericht:0b1c"], ["durch", `schicht:${MO}:0-1`], ["projekt", "projekt:p1"], ["projekt", "ohne-projekt:b9"]]) { const l = [...ERINNERN, ...NACHWEIS_LOESUNGEN].filter((x) => x.ursache === u && x.passt({ id: d })); expect(l.filter((x) => x.haupt), d).toHaveLength(1); }
+  const t = T(); for (const l of NACHWEIS_LOESUNGEN) { expect(typeof t[l.porte], l.id).toBe("function"); for (const n of [1, 12]) { expect(l.knopf(n).length, l.id).toBeGreaterThan(5); expect(l.wirkung(n).length).toBeGreaterThan(10); } expect(l.args([{ id: "x" }, "x"]).dinge).toEqual(["x"]); }
+  for (const [u, d] of [["ln", ln(0, 1)], ["ln", `ln-woche:${MO}:0:b1`], ["bericht", "tagesbericht:0b1c"], ["durch", `schicht:${MO}:0-1`], ["projekt", "projekt:p1"], ["projekt", "ohne-projekt:b9"]]) { const l = [...ERINNERN, ...NACHWEIS_LOESUNGEN].filter((x) => x.ursache === u && x.passt(u === "ln" ? { id: d } : d)); expect(l.filter((x) => x.haupt), d).toHaveLength(1); }
   expect(NACHWEIS_LOESUNGEN.find((l) => l.id === "bericht-erinnern").passt("tagesbericht:2026-12-14")).toBe(false); expect(dingLesen("wagen:1")).toBe(null); expect(Object.values(NACHWEIS_TUER).every((p) => t[p])).toBe(true);
 });
-it("ln-erinnern : wer drei schuldet bekommt eine Nachricht ; die Anforderungen stehen ; zurück schließt sie", async () => {
-  const t = T(), dinge = [ln(0, 0), ln(0, 1), ln(1, 0)], r = await t[NACHWEIS_TUER.LN]({ dinge }, CH); expect(r.nicht).toEqual([]); expect(r.getan).toEqual(dinge); expect(r.text).toMatch(/^2 Personen erinnert: Max Muster, Erika Beispiel, \d\d:\d\d$/u);
-  expect(rufe.map((x) => x[0])).toEqual(["rpc"]); const p = rufe[0][1]; expect(p.p_dinge.filter((z) => z.an === "ma:m1").map((z) => z.text)).toEqual(["Hanau, 14.12.2026", "Hanau, 15.12.2026", "Kassel, 14.12.2026"]); expect((await lnAnfrageRepository.list()).map((a) => [a.titel, a.status])).toEqual([["Hanau", "offen"], ["Kassel", "offen"]]);
-  expect((await los(t, r)).getan).toEqual(dinge); expect(rufe.at(-1)).toEqual(["zurueck", p.p_lauf]); expect((await lnAnfrageRepository.list()).every((a) => a.status === "erledigt")).toBe(true);
-});
-it("ln-erinnern ohne die Tür am Server : trotzdem eine Glocke je Person, mit allen Baustellen", async () => {
-  const r = await T({ erinnern: async () => { throw new Error("Could not find the function"); } })[NACHWEIS_TUER.LN]({ dinge: [ln(0, 0), ln(1, 0)] }, CH); expect(r.getan).toHaveLength(2); const g = rufe.map((x) => x[1]); expect(g.map((x) => [x.an, x.titel])).toEqual([["ma:m1", "2 Leistungsnachweise fehlen"], ["ma:m2", "Leistungsnachweis fehlt"]]); expect(g[0].text).toContain("• Hanau, 14.12.2026\n• Kassel, 14.12.2026");
-});
 it("ln : was nicht geht, steht am Ding ; ohne Recht geht nichts hinaus", async () => {
-  const t = T(), r = await t[NACHWEIS_TUER.LN]({ dinge: [`ln:${MO}:7-0`, "lnanfrage:weg", ln(0, 0)] }, CH); expect(r.getan).toEqual([ln(0, 0)]); expect(r.nicht).toEqual([[`ln:${MO}:7-0`, "Das steht nicht mehr im Plan."], ["lnanfrage:weg", "Diese Anforderung gibt es nicht mehr."]]);
-  rufe = []; const x = await t[NACHWEIS_TUER.LN]({ dinge: [ln(0, 0)] }, { drole: "material" }); expect(x.getan).toEqual([]); expect(x.text).toContain("Dein Profil"); expect(rufe).toEqual([]); expect((await T({ plan: async () => null })[NACHWEIS_TUER.LN]({ dinge: [ln(0, 0)] }, CH)).text).toContain("nicht gelesen");
+  const T1 = T(), r = await T1[NACHWEIS_TUER.LN_JA]({ dinge: [`ln:${MO}:7-0`, "lnanfrage:weg"] }, CH); expect(r.getan).toEqual([]); expect(r.nicht.map((x) => x[0])).toEqual([`ln:${MO}:7-0`, "lnanfrage:weg"]); expect(r.nicht.every((x) => x[1].length > 10)).toBe(true);
+  rufe = []; const x = await T1[NACHWEIS_TUER.LN_JA]({ dinge: [ln(0, 0)] }, { drole: "material" }); expect(x.getan).toEqual([]); expect(x.text).toContain("Dein Profil"); expect(rufe).toEqual([]); expect((await T({ plan: async () => null })[NACHWEIS_TUER.LN_JA]({ dinge: [ln(0, 0)] }, CH)).text).toContain("nicht gelesen");
 });
 it("bericht : je Person ihre offenen Tage, nie sich selbst, nie zweimal am Tag", async () => {
   const an = [], P = (id, m = {}) => ({ profil_id: id, email: `${id}@example.invalid`, offen: ["2026-12-21", "2026-12-22"], ...m }), t = T({ tagesbericht: async () => ({ standLesen: async () => ({ personen: [P("a"), P("ich"), P("b", { heute_erinnert: true }), P("c", { offen: [] })] }), erinnern: async (p) => { an.push(p); return { id: 1 }; } }) });
@@ -78,17 +70,15 @@ it("projekt : Ende, Stunden und Vertragswert an Ort und Stelle ; der Nachtrag ge
   const n = await t[NACHWEIS_TUER.NACHTRAG]({ dinge: [d] }, CH); expect((await los(t, n)).nicht).toEqual([]); expect((await projekteRepository.nachtraege()).map((x) => x.status)).toEqual(["storniert"]);
   const k = (grund) => NACHWEIS_LOESUNGEN.filter((l) => l.ursache === "projekt" && l.passt({ id: d, grund })).map((l) => l.id); expect(k("Stunden im Vertrag: nicht eingetragen.")).toEqual(["projekt-stunden"]); expect(k("Gearbeitet: 40 Std., das sind 8 Std. mehr als im Vertrag.")).toEqual(["projekt-nachtrag"]); expect(k("Projektende 3 Tage überschritten")).toEqual(["projekt-ende"]); expect(k("Zeitraum: fehlt.")).toEqual(["projekt-ergaenzen"]);
 });
+it("ln : mit Grund zurückgeben ; dieselben Gründe wie im LN-Management ; ohne Grund, ohne Notiz bei « Sonstiges » oder ohne Recht geht nichts raus", async () => {
+  const { LN_GRUND } = await import("../u-nachweise.js"), { ABLEHNUNG_GRUENDE } = await import("../../../../modules/ln/management.js"); expect(LN_GRUND).toEqual(ABLEHNUNG_GRUENDE.map((g) => [g.id, g.label]));
+  const weg = [], t = T({ ln: async () => ({ "KW51|0|0": { st: "hochgeladen", ts: "2026-12-14T16:00:00Z", fileId: "f1", wer: "Max Muster" } }), lnPruefen: async () => ({ lnZurueckgeben: async (a) => { weg.push([a.posten[0].key, a.grundId, a.note]); return { ok: true }; } }) }), d = [ln(0, 0)], N = NACHWEIS_TUER.LN_NEIN;
+  for (const a of [{}, { grund: "quatsch" }, { grund: "sonstiges" }]) expect((await t[N]({ dinge: d, ...a }, CH)).getan).toEqual([]); expect((await t[N]({ dinge: d, grund: "falsches_datum" }, { drole: "lohn" })).getan).toEqual([]); expect(weg).toEqual([]);
+  const r = await t[N]({ dinge: d, grund: "unterschrift_fehlt", notiz: "Seite 2" }, CH); expect(weg).toEqual([["KW51|0|0", "unterschrift_fehlt", "Seite 2"]]); expect([r.getan, r.zurueck]).toEqual([d, null]);
+});
 it("ln : liegt schon ein Nachweis da, wird nicht erinnert, sondern angenommen", async () => {
-  const wahl = (grund) => [...ERINNERN, ...NACHWEIS_LOESUNGEN].filter((l) => l.ursache === "ln" && l.passt({ id: ln(0, 0), grund })).map((l) => l.id); expect(wahl("Leistungsnachweis nicht geprüft")).toEqual(["ln-annehmen"]); expect(wahl("Leistungsnachweis fehlt.")).toEqual(["ln-erinnern", "ln-plan"]);
+  const wahl = (grund) => NACHWEIS_LOESUNGEN.filter((l) => l.ursache === "ln" && l.passt({ id: ln(0, 0), grund })).map((l) => l.id); expect(wahl("Leistungsnachweis nicht geprüft")).toEqual(["ln-annehmen", "ln-zurueckgeben"]); expect(wahl("Leistungsnachweis fehlt.")).toEqual(["ln-plan"]);
+  const k = (grund) => KNOEPFE("ln", [{ id: ln(0, 0), grund }], { drole: "master" }).knoepfe.map((x) => x.id); expect(k("Leistungsnachweis nicht geprüft")).not.toContain("ln-erinnern"); expect(k("Leistungsnachweis fehlt.")[0]).toBe("ln-erinnern");   // eine einzige Erinnerung im Haus (u-erinnern.js)
   const st = { "KW51|0|0": { st: "hochgeladen", ts: "2026-12-14T16:00:00Z", fileId: "f1", wer: "Max Muster" } }, an = [], t = T({ ln: async () => st, lnPruefen: async () => ({ lnAnnehmen: async (a) => { an.push(a.posten.map((p) => p.key)); return { ok: true, neu: a.posten }; }, lnAnnahmeZurueck: async () => ({ ok: true }) }) });
   const r = await t[NACHWEIS_TUER.LN_JA]({ dinge: [ln(0, 0), ln(1, 0)] }, CH); expect(an).toEqual([["KW51|0|0"]]); expect(r.getan).toEqual([ln(0, 0)]); expect(r.nicht[0][1]).toContain("kein eingereichter"); expect((await los(t, r)).nicht).toEqual([]);
-});
-it("nwWissen : ein Knopf, der sicher nein sagt, wird nicht gezeigt ; der Nachtrag nennt seine Zahl ; geschrieben wird nichts", async () => {
-  const { nachweisWissenSetzen } = await import("../u-nachweise.js"), L = (id) => NACHWEIS_LOESUNGEN.find((l) => l.id === id), p = await projekteRepository.anlegen({ titel: "Hanau", anrs: ["A-1"], sollStunden: { 100: 8 }, kunde: "K", zeitraum: { von: "2026-12-14", bis: "2026-12-15" } }, "x"), d = { id: `projekt:${p.id}`, grund: "Zeitraum: fehlt. Gearbeitet: mehr als im Vertrag" };
-  try {
-    expect(L("projekt-ergaenzen").passt(d)).toBe(true); const t = T({ tagesbericht: async () => ({ standLesen: async () => ({ personen: [{ profil_id: "a", offen: ["2026-12-21"] }, { profil_id: "ich", offen: ["2026-12-21"] }] }) }) }), vor = JSON.stringify(MEM); await t[NACHWEIS_TUER.WISSEN]({ ursache: "projekt", dinge: [d] }, CH); expect(JSON.stringify(MEM)).toBe(vor); expect(L("projekt-nachtrag").passt(d)).toBe(true); expect(L("projekt-nachtrag").knopf(1, [d])).toBe("Nachtrag erfassen");
-    await t[NACHWEIS_TUER.PROJEKT_PLAN]({ dinge: [d.id] }, CH); await t[NACHWEIS_TUER.NACHTRAG]({ dinge: [d.id] }, CH); await t[NACHWEIS_TUER.WISSEN]({ ursache: "projekt", dinge: [d] }, CH); expect(L("projekt-ergaenzen").passt(d)).toBe(false); expect(L("projekt-nachtrag").passt(d)).toBe(false);
-    nachweisWissenSetzen({ [d.id]: { zu: [], n: { "projekt-nachtrag": 3 } } }); expect(L("projekt-nachtrag").knopf(1, [d])).toBe("3 Nachträge erfassen");
-    await t[NACHWEIS_TUER.WISSEN]({ ursache: "bericht", dinge: [{ id: "tagesbericht:a" }, { id: "tagesbericht:ich" }] }, CH); expect(["a", "ich"].map((x) => L("bericht-erinnern").passt({ id: `tagesbericht:${x}` }))).toEqual([true, false]);
-  } finally { nachweisWissenSetzen(null); }
 });

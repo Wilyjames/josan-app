@@ -303,6 +303,7 @@ describe("S10-KONF2 ③ le câblage de l'écran", () => {
   });
 
   it("`vormerkenWeek` ne jette jamais — une sortie de page ne tombe pas sur elle-même", async () => {
+    await vi.dynamicImportSettled();   // 25.12 : l'essai d'avant charge encore le client (Verlauf) ; fini APRÈS le nouveau `window`, il y posait un magasin
     vi.resetModules();
     vi.stubGlobal("window", {}); vi.stubGlobal("localStorage", stubLocalStorage());
     vi.spyOn(console, "warn").mockImplementation(() => {});

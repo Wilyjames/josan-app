@@ -29,7 +29,7 @@
 //  NICHTS WIRD GESCHRIEBEN, KEIN SATZ UMGERECHNET. Die Abweichungsliste ist
 //  nur lesend ; die Lohnrechnung bleibt Cent für Cent, wie sie war.
 // ============================================================
-import { satzHerkunft } from "../../lib/lohn.js";
+import { anzeigeTag } from "../../lib/dates.js"; import { satzHerkunft } from "../../lib/lohn.js";
 import { satzAm, sdAm, konditionTag, konditionenNorm, konditionenAngewandt } from "./konditionen.js";
 
 const liste = (k) => (k === undefined ? konditionenAngewandt() : k);
@@ -91,7 +91,7 @@ const zahl = (v) => String(Math.round(Number(v) * 100) / 100).replace(".", ",");
 export function matrixZelle(sd, maId, funktion, datum, konditionen) {
   const s = stundensatzAm(sd, maId, funktion, datum, konditionen);
   if (s.satz == null) return { ...s, text: "·", klasse: "satz-leer", titel: "kein Stundensatz" };
-  const herkunft = s.quelle === "stundenlohn" ? `Stundenlöhne, gültig ab ${s.gueltigAb}` : "alte Matrix (kein datierter Stundenlohn)";
+  const herkunft = s.quelle === "stundenlohn" ? `Stundenlöhne, gültig ab ${anzeigeTag(s.gueltigAb)}` : "alte Matrix (kein datierter Stundenlohn)";
   const altText = s.ueberschreibt ? ` · alte Matrix: ${zahl(s.alt)}` : "";
   if (Number(s.satz) === 0) return { ...s, text: "0 €", klasse: "satz-null", titel: `0 €/h — ${herkunft}${altText}` };
   if (s.geerbt) return { ...s, text: `${zahl(s.satz)} (Std.)`, klasse: "satz-geerbt", titel: `Std.-Satz + Zusatz — ${herkunft}${altText}` };

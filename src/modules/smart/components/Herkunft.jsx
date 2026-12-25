@@ -18,6 +18,8 @@
 import { useEffect, useRef, useState } from "react"; import { langDruck } from "../langDruck.js"; import { euro } from "../../../lib/format.js"; import { zwillingEinsAn } from "../../planspielFassung/josan/schalter.js";   // S4-VERBUNDEN 23.12 : appui long sur le nombre (AUS : rien)
 import { tt } from "../../../i18n.js";
 import { HERKUNFT_STAND, fehlendeQuellen } from "../../../lib/smart/herkunft.js"; import { warumErstesAn } from "../warumErstes.js"; import { HerkunftZeitleiste } from "./WarumErstes.jsx";   // N4 13.12 · ligne 208 (zwilling:warum_erstes_1213, AUS : rien)
+import { zeitPunkt } from "../../../lib/zeitPunkt1225.js";
+const FILTER_WORT = Object.freeze({ datum: "Datum", von: "Von", bis: "Bis", funktion: "Funktion", ort: "Ort", kw: "KW", jahr: "Jahr", kunde: "Kunde", baustelle: "Baustelle", name: "Name", profil: "Profil", woche: "Woche", stichtag: "Stichtag", mass: "Messwert" });
 
 /** Le mot de l'état, pour l'œil : mesuré, en partie, pas mesuré. */
 const STAND_WORT = Object.freeze({
@@ -37,8 +39,8 @@ const datumZeit = (iso) => {
 
 const zahlText = (z) => (z === null || z === undefined || !Number.isFinite(Number(z)) ? "—" : String(z));
 
-export default function Herkunft({ herkunft, titel = "", onSimulation = null, erstes = null, druckAuf = "" }) {
-  const [offen, setOffen] = useState(false); const ort = useRef(null), da = !!herkunft;
+export default function Herkunft({ herkunft, titel = "", onSimulation = null, erstes = null, druckAuf = "", gleichOffen = false }) {
+  const [offen, setOffen] = useState(gleichOffen === true); const ort = useRef(null), da = !!herkunft;
   // Au téléphone, l'appui long sur le nombre (ce qui entoure le bouton, ou `druckAuf` : son sélecteur) ouvre la même explication.
   useEffect(() => (da && ort.current && zwillingEinsAn() ? langDruck(druckAuf ? ort.current.parentElement.parentElement.querySelector(druckAuf) : ort.current.parentElement, () => setOffen(true)) : undefined), [da, druckAuf]);
   if (!herkunft) return null;
@@ -77,7 +79,7 @@ export default function Herkunft({ herkunft, titel = "", onSimulation = null, er
               {herkunft.tabelle ? (<><dt>{tt("Gelesen aus")}</dt><dd data-anker="herkunft.tabelle">{herkunft.tabelle}</dd></>) : null}
               {herkunft.datum ? (<><dt>{tt("Stand")}</dt><dd data-anker="herkunft.datum">{datumZeit(herkunft.datum)}</dd></>) : null}
               {herkunft.filter && herkunft.filter.length ? (
-                <><dt>{tt("Filter")}</dt><dd data-anker="herkunft.filter">{herkunft.filter.map((x) => `${tt(x.feld)}: ${x.text || x.wert}`).join(" · ")}</dd></>
+                <><dt>{tt("Filter")}</dt><dd data-anker="herkunft.filter">{herkunft.filter.map((x) => `${tt(FILTER_WORT[x.feld] || x.feld)}: ${x.text || (/^\d{4}-\d\d-\d\d/.test(String(x.wert)) ? zeitPunkt(x.wert) : x.wert)}`).join(" · ")}</dd></>
               ) : null}
             </dl>
           ) : null}

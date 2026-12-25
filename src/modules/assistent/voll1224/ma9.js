@@ -5,7 +5,7 @@
 import { txt, klein } from "../handelnBueroHilfe.js"; import { kahl } from "./ma4.js";
 
 export const MA9_TUER = Object.freeze({ AUSHANG: "maAushangGelesen", ERLEDIGT: "maAnfrageErledigt", PSA: "maPsaDa" });
-const PROFIL_FEHLT = { halt: "Dein Profil ist gerade nicht gelesen. Es wird nichts gesendet." }, NICHT_GELESEN = "ist gerade nicht gelesen. Es wird nichts gesendet.";
+const PROFIL_FEHLT = { halt: "Dein Profil lädt gerade nicht. Es wird nichts gesendet." }, NICHT_GELESEN = "lädt gerade nicht. Es wird nichts gesendet.";
 const kurz = (s, n = 400) => { const t = txt(s).replace(/\s+/gu, " "); return t.length > n ? `${t.slice(0, n)} …` : t; };
 const LEER = new Set("ich habe hab den die das der ist sind alle aushang aushänge aufgabe checkliste gelesen verstanden erledigt fertig gemacht bestätigen bestätige und vom von zum zur mit auf ein eine neue neuen".split(" "));
 /** Ce que la phrase nomme : la ligne dont le titre porte un de ses mots. */
@@ -35,8 +35,8 @@ async function aufgabeLesen(o) {
 const PSA = /^(?:(?:ich\s+habe\s+)?(?:meine|die|alle)?\s*(?:psa|schutzausrüstung|schutzkleidung)\b.*\b(?:vollständig|komplett|ok|okay|in\s+ordnung|geprüft|angelegt|angezogen|dabei|an)(?![\p{L}])|ich\s+habe\s+(?:helm|weste|warnweste)\b.*\b(?:an|dabei|auf))$/iu;
 async function psaLesen(o) {
   const M = o.welt && o.welt.ma, [{ meine }, { berlinTag, anzeigeTag }, { psaFuer }] = await Promise.all([import("./ma.js"), import("../../../lib/dates.js"), import("../../../lib/psa.js")]); const alle = M ? meine(M) : null; if (!alle) return { halt: `Dein Plan ${NICHT_GELESEN}` };
-  const h = berlinTag(o.jetzt), heute = alle.filter((x) => x.tag === h); if (!heute.length) return { halt: "Heute hast du keine Schicht. Die PSA bestätigst du am Tag der Schicht." }; const da = await o.lesen.maPsaDa(); if (!da) return { halt: `Deine PSA ${NICHT_GELESEN}` };
-  const offen = heute.filter((x) => !da[x.e.id]); if (!offen.length) return { halt: "Deine PSA ist für heute schon bestätigt.", fertig: true }; const teile = (() => { try { return psaFuer(M.stammdaten || {}, offen[0].e.funktion) || []; } catch { return []; } })().map((x) => txt(x && x.name ? x.name : x)).filter(Boolean);
+  const h = berlinTag(o.jetzt), heute = alle.filter((x) => x.tag === h); if (!heute.length) return { halt: "Heute hast du keine Schicht. Deine Schutzausrüstung (PSA) bestätigst du am Tag der Schicht." }; const da = await o.lesen.maPsaDa(); if (!da) return { halt: `Deine PSA ${NICHT_GELESEN}` };
+  const offen = heute.filter((x) => !da[x.e.id]); if (!offen.length) return { halt: "Deine Schutzausrüstung (PSA) ist für heute schon bestätigt.", fertig: true }; const teile = (() => { try { return psaFuer(M.stammdaten || {}, offen[0].e.funktion) || []; } catch { return []; } })().map((x) => txt(x && x.name ? x.name : x)).filter(Boolean);
   return { zeilen: [...offen.map((x) => ["Schicht", [anzeigeTag(x.tag), txt(x.e.von) && txt(x.e.bis) ? `${x.e.von}–${x.e.bis}` : "", txt(x.e.baustelle)].filter(Boolean).join(" · ")]), ...(teile.length ? [["Dazu gehört", teile.join(", ")]] : [])], schritte: offen.map((x) => ({ porte: MA9_TUER.PSA, args: { schicht: x.e.id }, text: `PSA vollständig bestätigen: ${txt(x.e.baustelle) || "heutige Schicht"}` })) };
 }
 
@@ -75,12 +75,12 @@ export function ma9Tueren(K, tuer, nein) {
   const teile = () => Promise.all([import("../../anschlaege/repository.js"), import("../../anschlaege/hooks.js")]);
   const neuLesen = () => neu(["anschlaege"], ["anforderungen"], ["team", "fuer-dich"]);
   const gelesen = async (a) => {
-    const id = await wer(); if (!id) return nein("kein_profil", "Dein Profil ist gerade nicht gelesen. Es ist nichts gesendet."); const [{ anschlaegeRepository }, { anschlagGlockenIds }] = await teile(); await anschlaegeRepository.alsGelesen({ id: a.id, leserId: id, stand: a.stand });
+    const id = await wer(); if (!id) return nein("kein_profil", "Dein Profil lädt gerade nicht. Es ist nichts gesendet."); const [{ anschlaegeRepository }, { anschlagGlockenIds }] = await teile(); await anschlaegeRepository.alsGelesen({ id: a.id, leserId: id, stand: a.stand });
     const [{ notificationsRepository }, { aushangAnforderungSchliessen }] = await Promise.all([import("../../notifications/repository.js"), import("../../anschlaege/anforderungSchliessen.js")]); Promise.resolve().then(() => notificationsRepository.zurueckziehenAlle(anschlagGlockenIds(a.id, [`ma:${id}`]))).catch(() => {}); aushangAnforderungSchliessen({ anschlagId: a.id }).catch(() => {}); await neuLesen(); return { ok: true, id: a.id };
   };
   const zurueck = async (a) => { const id = await wer(); const [{ anschlaegeRepository }] = await teile(); await anschlaegeRepository.lesungZuruecknehmen({ id: a.id, leserId: id, grund: "Über Wily zurückgenommen", von: K.name, vonRolle: null }); await neuLesen(); return { ok: true }; };
   const erledigt = async (a) => { try { const { anforderungenRepository } = await import("../../anforderungen/anforderungen.js"); await anforderungenRepository.antworten(a.id, a.antwort || {}); } catch (e) { return nein("nicht_gesendet", txt(e && e.message) || "Das ist nicht gespeichert. Bitte noch einmal versuchen."); } await neuLesen(); return { ok: true, id: a.id }; };
-  const psa = async (a) => { const { knopfTun } = await import("../../maHeute/knopfTun1224.js"), r = await knopfTun({ tun: "psa", schicht: a.schicht }); return r.ok ? { ok: true, id: a.schicht, ...(r.wartet ? { hinweis: r.text } : {}) } : nein("nicht_gespeichert", txt(r.text) || "Die PSA ist nicht gespeichert."); };
-  const psaWeg = async (a) => { const [{ knopfHost }, { rueckmeldung }] = await Promise.all([import("../../maHeute/knoepfe1224.js"), import("../../../lib/ehrlicheRueckmeldung.js")]), h = knopfHost(); if (!h || !h.psaq || !h.setPsaq) return nein("nicht_gelesen", "Deine PSA ist gerade nicht gelesen."); const r = await rueckmeldung(h.setPsaq({ ...h.psaq, [a.schicht]: undefined }), "state:psaq"); return r.ok ? { ok: true } : nein("nicht_gespeichert", "Das ist nicht gespeichert."); };
+  const psa = async (a) => { const { knopfTun } = await import("../../maHeute/knopfTun1224.js"), r = await knopfTun({ tun: "psa", schicht: a.schicht }); return r.ok ? { ok: true, id: a.schicht, ...(r.wartet ? { hinweis: r.text } : {}) } : nein("nicht_gespeichert", txt(r.text) || "Deine Schutzausrüstung (PSA) ist nicht gespeichert."); };
+  const psaWeg = async (a) => { const [{ knopfHost }, { rueckmeldung }] = await Promise.all([import("../../maHeute/knoepfe1224.js"), import("../../../lib/ehrlicheRueckmeldung.js")]), h = knopfHost(); if (!h || !h.psaq || !h.setPsaq) return nein("nicht_gelesen", "Deine Schutzausrüstung (PSA) lädt gerade nicht."); const r = await rueckmeldung(h.setPsaq({ ...h.psaq, [a.schicht]: undefined }), "state:psaq"); return r.ok ? { ok: true } : nein("nicht_gespeichert", "Das ist nicht gespeichert."); };
   return { maPsaDa: tuer(psa), maPsaWeg: tuer(psaWeg), maAushangGelesen: tuer(gelesen), maAushangZurueck: tuer(zurueck), maAnfrageErledigt: tuer(erledigt) };
 }

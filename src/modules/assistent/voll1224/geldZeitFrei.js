@@ -4,7 +4,7 @@
 import { txt, klein, nein, kwIm, maVon, homonym } from "../handelnBueroHilfe.js"; import { personenImSatz } from "../handelnEmpfaenger.js"; import { wer, kurz } from "./geldHilfe.js"; import { anzeigeTag, berlinTag, berlinTagPlus, isoWeek } from "../../../lib/dates.js";
 import { grundIm, ohneGrund, tagVergangen, zahlText } from "./geldZeitWorte.js"; import { NICHT, schichtenAm, stempel, basis } from "./geldZeiten.js";
 
-export const ZEITFREI_TUER = "istZeitenFreigeben";
+export const ZEITFREI_TUER = "istWocheFreigeben1225";
 const AUSSER = /[,\s]+(?:außer|ausser|bis\s+auf|ohne|nur\s+nicht|aber\s+nicht|nicht\s+aber)\s+(?!.*\bgrund\b)(.+)$/iu, ZEITWORT = /\b(?:stunden|ist-?zeit(?:en)?|arbeitszeit(?:en)?|zeiten|stundenzettel)\b/iu;
 const montagVon = (iso) => berlinTagPlus(iso, -((new Date(`${iso}T12:00:00Z`).getUTCDay() + 6) % 7));
 /** Tag, KW, « letzte Woche », « diese Woche » : { von, bis } in der Vergangenheit ; null : nicht gesagt. */
@@ -31,7 +31,7 @@ async function freiLesen(o) {
     schritt: { porte: ZEITFREI_TUER, args: { ab: v.von, bis: v.bis, weekTag: S.weekTag, ids: offen.map((z) => [z.id, stempel(z)]), grund: grundIm(o.satz), ...wer(o) }, text: offen.length === 1 ? `Die Ist-Zeit von ${offen[0].person.name} am ${anzeigeTag(offen[0].tag)} freigeben` : `${offen.length} Ist-Zeiten freigeben` } };
 }
 export const ZEITFREI_GESTEN = Object.freeze([{ id: "zeiten-freigeben", titel: "Ist-Zeiten freigeben", auftrag: "aufgabe-zuweisen", ansichten: ["zeit", "cockpit", "lohnauto", "durchfuehrung", "ln"], recht: null, alle: false,
-  re: /^(?:bitte\s+)?(?:(?:gib|gebe?)\b.*\bfrei(?=[\s,.!]|$)|(?:genehmig|bestätig)\S*\s.*\b(?:stunden|ist-?zeit(?:en)?|zeiten)\b)|\b(?:stunden|ist-?zeiten?|zeiten)\b.*\bfreigeben\b/iu, passt: (s) => ZEITWORT.test(s) && !/\?\s*$/u.test(s) && !/\b(?:urlaub|überstunden|lohn|konto|antrag|anfrage|tank\p{L}*|karte)\b/iu.test(s), lesen: freiLesen }]);
+  re: /^(?:bitte\s+)?(?:(?:gib|gebe?)\b.*\bfrei(?=[\s,.!]|$)|(?:genehmig|bestätig)\S*\s.*\b(?:stunden|ist-?zeit(?:en)?|zeiten)\b)|\b(?:stunden|ist-?zeiten?|zeiten)\b.*\bfreigeben\b/iu, passt: (s) => (/\b(?:kw|woche)\b|\baußer\b|\bohne\b/iu.test(s) || !/\d{1,2}\.\d{1,2}\./u.test(s)) && ZEITWORT.test(s) && !/\?\s*$/u.test(s) && !/\b(?:urlaub|überstunden|lohn|konto|antrag|anfrage|tank\p{L}*|karte)\b/iu.test(s), lesen: freiLesen }]);
 
 const repo = async () => (await import("../../zeitbefund/repository.js")).zeitbefundRepository, kanalVon = (p) => (["lohn", "lnb"].includes(p) ? p : "einsatzleiter");
 /** Schreibt die Marke Schicht für Schicht ; was nicht ging, wird mit Namen gesagt. */
@@ -45,7 +45,7 @@ export const zeitFreiTueren = () => ({
     const l = ids.map(([id, s]) => S.zeilen.find((z) => z.id === id && stempel(z) === s)), neu = l.filter((z) => !z).length, r = await marken(l.filter(Boolean).map((z) => ({ z, marke: IST_MARKE_OK })), { profil, von, grund }); if (!r.gut.length) return nein("nicht_moeglich", r.weg[0] || "Diese Schichten haben sich inzwischen geändert. Es wurde nichts gemacht.");
     return { ok: true, frei: r.gut.map((z) => ({ id: z.id, marke: z.ist.abgleich ?? null, ist: [z.ist.von, z.ist.bis] })), hinweis: [neu ? `${neu} inzwischen geändert und darum nicht freigegeben` : "", r.weg.length ? `Nicht freigegeben: ${kurz(r.weg)}` : ""].filter(Boolean).join(". ") || null };
   },
-  istZeitenFreigebenZurueck: async ({ ab, bis, weekTag, profil, von, ergebnis } = {}) => {
+  istWocheFreigeben1225Zurueck: async ({ ab, bis, weekTag, profil, von, ergebnis } = {}) => {
     const g = (ergebnis && ergebnis.frei) || []; if (!g.length) return nein("nichts", "Hier ist nichts zurückzunehmen."); const { IST_MARKE_OK } = await import("../../zeitbefund/abrechnung.js"), S = await schichtenAm(ab, null, weekTag, bis); if (!S) return nein("nicht_gelesen", NICHT);
     const l = g.map((x) => ({ marke: x.marke, z: S.zeilen.find((z) => z.id === x.id && z.ist && z.ist.abgleich === IST_MARKE_OK && z.ist.von === x.ist[0] && z.ist.bis === x.ist[1]) })), r = await marken(l.filter((x) => x.z), { profil, von, grund: "Freigabe zurückgenommen" }); return r.gut.length === g.length ? { ok: true } : nein("teilweise", `${g.length - r.gut.length} von ${g.length} Zeiten blieben freigegeben. ${kurz(r.weg)}`.trim());
   },

@@ -130,6 +130,11 @@ describe("③ l'inventaire des plumes directes des six clés est celui qui a ét
       // hf/1128 · AUDITÉE (LOHN) : la porte antwortDurchIstzeit dans son propre repository — torWache("durchfuehrung")
       // (refusée aux trois profils, cas ci-dessus), puis rôle de session « lohn » et clé lohn:ist_schritte_schreiben_1117 (AUS).
       "src/modules/bestaetigung/istzeitTor.js": 1,
+      // 25.12.2026 · AUDITÉES (LOTS-RESTES) : le retour d'une semaine (rueckweg1224.js) passe par seriellesRepository + torWache("bestaetigung") ; le
+      // Haken de la semaine posé par « Zusage eintragen » du Zwilling (u-plan-tueren.js) vient APRÈS darf("bestaetigung") et la commande rueckmeldungErfassen
+      // (rechte.fehler) — les trois profils n'ont pas ce domaine : cas ci-dessous.
+      "src/modules/bestaetigung/rueckweg1224.js": 3,
+      "src/lib/zwilling/loesen/u-plan-tueren.js": 2,
       "src/modules/durchfuehrung/repository.js": 3,      // durchfuehrungRepository (Zeiterfassung, Sakra MA)
       "src/modules/zeitbefund/repository.js": 6,         // Zeiterfassung (vue durchfuehrung), setIst/setAnwesen
       // 24.12.2026 · AUDITÉE (A6) : Josan confirme une Krankmeldung (state:ist revient à « offen », comme l'écran antr) — `darfAbwesenheitEntscheiden`
@@ -142,6 +147,26 @@ describe("③ l'inventaire des plumes directes des six clés est celui qui a ét
       ...(fs.existsSync(path.join(ROOT, "src/modules/bestaetigung/verdiktSetter.js")) ? { "src/modules/bestaetigung/verdiktSetter.js": 1 } : {}),
     });
   });
+});
+
+describe("③b les plumes du 24.12 : refusées aux trois profils, avant le magasin", () => {
+  for (const d of DROLES) {
+    it(`${d} : « Zusage eintragen » et son retour ne lisent ni n'écrivent rien`, async () => {
+      const ruf = [], haus = new Proxy({}, { get: (_, k) => (...a) => { ruf.push([k, a]); return k === "jetzt" ? new Date("2026-12-23T09:00:00Z") : null; } });
+      const { PLAN_LOESEN } = await import("../../lib/zwilling/loesen/u-plan.js"), { planLoesenTueren } = await import("../../lib/zwilling/loesen/u-plan-tueren.js");
+      const t = planLoesenTueren(haus), wer = { drole: d, name: "Fiktiv Disponent", haus: { tueren: {}, welt: { data: { weeks: [] } } } };
+      for (const p of [PLAN_LOESEN.BESTAETIGEN, PLAN_LOESEN.BESTAETIGT_ZURUECK]) {
+        const r = await t[p]({ dinge: ["x"], posten: [{ id: "r1", weekTag: "KW52", name: "A", ding: "x" }] }, wer);
+        expect(r.getan, p).toEqual([]); expect(r.text, p).toMatch(/Dein Profil darf das nicht schreiben/);
+      }
+      expect(ruf).toEqual([]);
+    });
+    it(`${d} : le retour d'une semaine est refusé à la porte`, async () => {
+      const { bestaetigungRueckweg } = await import("../../modules/bestaetigung/rueckweg1224.js");
+      setVerlaufAkteur({ name: "Fiktiv Disponent", rolle: d, drole: d });
+      try { await expect((async () => bestaetigungRueckweg.wocheZurueckstellen({ tag: "KW52", name: "A", k: "x", bild: {}, grund: "Test" }))()).rejects.toThrow(/Keine Berechtigung/); } finally { setVerlaufAkteur(null); }
+    });
+  }
 });
 
 describe("④ PlanEdit (le seul hôte visible) et le chargement ne posent rien pour eux", () => {

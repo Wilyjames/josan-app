@@ -11,5 +11,8 @@ const AN_ALLE = /^(?:bitte\s+)?(?:schick\S*|schreib\S*|send\S*|sag\S*|gib|inform
 const EIGENER_AUFTRAG = /:\s*\S|\?\s*$|bestätig|nachweis|unterweis|abgelaufen|\btausch|\bplan\b|\balle\s+an[\s,]+(?:deren|bei\s+denen|die|mit)\b|\bdie\s+(?:noch|nicht|heute|morgen|keine?n?)\b/iu;
 /** « Gib alle Löhne im November frei », « Schick allen ihre Lohnabrechnung » : « alle » vor einem Nomen ist kein Empfänger, und die Abrechnung hat ihren eigenen Auftrag (A5, 24.12.). */
 const ALLE_VOR_NOMEN = /^(?:bitte\s+)?\S+\s+(?:bitte\s+)?(?:mal\s+)?alle\s+(?!(?:in|auf|bei|von|vom|im|am|an|für|aus|zusammen|bitte|heute|morgen|übermorgen|kollegen|kolleginnen|leute|mitarbeiter|jungs|männer|frauen|bescheid|dass|eine|die|den|das)\b)\p{L}/iu, LOHN_AUFTRAG = /abrechnung|\bl[oö]hn\S*\b.*\bfrei/iu;
+/** S5 24.12.2026 : « Schreib allen: Frohe Weihnachten », « Sag allen Mitarbeitern, dass … » : toute la maison, sans Baustelle, équipe ni maison nommée. → le texte, « » s'il manque, ou `null`. */
+const AN_HAUS = /^(?:bitte\s+)?(?:schick\S*|schreib\S*|send\S*|sag\S*|gib|informier\S*|benachrichtig\S*|teil\S*)\s+(?:bitte\s+)?(?:mal\s+)?(?:an\s+)?(allen?)(\s+(?:mitarbeitern?|mitarbeiterinnen|leuten?|kollegen|beschäftigten|in\s+der\s+firma))?(?:\s+(?:bitte|eine|kurze|nachricht|mitteilung|bescheid|mit))*(?:\s*:\s*|\s*,\s*(?=dass\b)|\s+(?=dass\b)|[.!]*$)(.*)$/iu;
+export function anHaus(q) { const m = AN_HAUS.exec(txt(q)); return m ? { text: txt(m[3]), ganz: !!m[2] } : null; }
 export const anAlle = (q) => AN_ALLE.test(txt(q)) && !EIGENER_AUFTRAG.test(txt(q)) && !ALLE_VOR_NOMEN.test(txt(q)) && !LOHN_AUFTRAG.test(txt(q));
 export const kolonneSatz = (q) => ANDERER_KRANK_SATZ.test(txt(q)) || anAlle(q);

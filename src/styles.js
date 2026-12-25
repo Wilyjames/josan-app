@@ -1835,7 +1835,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
  .rowbtns,.fin-form,.mat-msg,.addr-row,.hinweis-row{flex-wrap:wrap}
  select.inp,.tsel,.inp{max-width:100%}
  /* ---- Tiroir mobile élégant : sections toujours dépliées (fini les taps), gros boutons ---- */
- .side.no-print{position:fixed!important;top:0;left:0;right:auto;bottom:0;width:86vw;max-width:344px;height:100dvh;flex-direction:column!important;align-items:stretch;transform:translateX(-106%);transition:transform .32s cubic-bezier(.32,.72,0,1);z-index:9000;overflow:hidden;padding:0;box-shadow:none;border-top:none;gap:0}
+ .side.no-print{position:fixed!important;top:0;left:0;right:auto;bottom:0;width:86vw;max-width:21.5rem;height:100dvh;flex-direction:column!important;align-items:stretch;transform:translateX(-106%);transition:transform .32s cubic-bezier(.32,.72,0,1);z-index:9000;overflow:hidden;padding:0;box-shadow:none;border-top:none;gap:0}
  .side.open{transform:translateX(0)!important}
  /* 30.09.2026 : l ombre ne vit qu avec le tiroir OUVERT. Ferme, il sort de
     106 %, mais son ombre (26 px de decalage, 64 px de flou) debordait sur
@@ -20913,19 +20913,7 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
  --kurve-rand:rgba(0,0,0,.55);
  --kurve-licht:rgba(255,255,255,.07);
 }
-@media screen and (min-width:1021px){
- .app-bg::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:40;
-  border-radius:var(--kurve-rund);
-  box-shadow:
-   inset 0 1px 0 var(--kurve-licht),
-   inset 0 0 var(--kurve-tiefe) calc(var(--kurve-tiefe) / -5) var(--kurve-rand),
-   inset var(--kurve-seite) 0 var(--kurve-tiefe) calc(var(--kurve-seite) - var(--kurve-tiefe)) var(--kurve-rand),
-   inset calc(var(--kurve-seite) * -1) 0 var(--kurve-tiefe) calc(var(--kurve-seite) - var(--kurve-tiefe)) var(--kurve-rand)}
- .side::after{content:"";position:absolute;inset:0;pointer-events:none;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),inset 0 70px 90px -80px rgba(255,255,255,.09),inset 0 -90px 120px -110px rgba(0,0,0,.6)}
-}
-@media screen and (min-width:1900px){:root{--kurve-tiefe:180px;--kurve-seite:120px}}
-@media screen and (min-width:2400px){:root{--kurve-tiefe:220px;--kurve-seite:200px}}
+/* 25.12.2026, Chef : « enleve l effet cockpit ». Le voile de bord, les coins de dalle et les montants du menu sont retires. */
 /* ---- fin WORTLAUT 489 ---- */
 
 /* ============================================================

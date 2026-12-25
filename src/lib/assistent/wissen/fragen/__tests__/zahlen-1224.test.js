@@ -10,6 +10,11 @@ describe("Zahlen, die einmal falsch waren", () => {
     expect(kopf("chefin", "Wie viele Schichten hatten wir im letzten Quartal?", d)).not.toContain("KW 51");
   });
   it("die Stunden der Woche : zwei Leser, eine Zahl", () => { const a = zahlIn(kopf("chefin", "Wie viele Stunden sind diese Woche geplant?")), b = zahlIn(kopf("chefin", "Wie viele Stunden hat diese Woche jeder gearbeitet, zusammen?")); expect(a).toBeGreaterThan(0); expect(b).toBeLessThanOrEqual(a); });
+  it("die letzte Erhöhung : der Tag, der neue und der alte Satz ; ohne das Recht nichts", () => {
+    for (const d of ["lohn", "chefin", "master"]) for (const t of ["Wann war die letzte Lohnerhöhung von Max Muster?", "Wann hat Max Muster zuletzt mehr Geld bekommen?"]) expect([d, t, kopf(d, t)]).toEqual([d, t, expect.stringMatching(/^Max Muster bekommt seit 01\.10\.2026 .*16,50 €.*15,80 €/)]);
+    for (const d of ["einsatzleiter", "verwaltung", "statistiker"]) expect(text(frag(d, "Wann war die letzte Lohnerhöhung von Max Muster?") || {}), d).not.toMatch(/€/);
+    expect(kopf("lohn", "Ist der Lohn von Max Muster schon bezahlt?")).not.toContain("je Stunde");
+  });
   it("ein Mensch zählt einmal, auch wenn sein Name zweimal anders geschrieben ist", () => {
     const w = welt(), weeks = JSON.parse(JSON.stringify(w.data.weeks)), k51 = weeks.find((k) => k.tag === "KW51"), n = +/(\d+) Person/.exec(kopf("chefin", "Wer arbeitet am Donnerstag?"))[1];
     for (const b of k51.blocks) for (const p of b.pers || []) p.perDay = (p.perDay || []).map((z, d) => (z && z.name === "Max Muster" && d === 3 && b === k51.blocks[0] ? { ...z, name: "Max  Muster" } : z));

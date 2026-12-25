@@ -400,9 +400,14 @@ const A5_LOT11 = lot11Zeilen(git) ? LOT11 : "aucun";
 // Vertretung après une décision. Ils sont NOMMÉS ; un ⑥ de plus prouve qu'aucun n'écrit un fichier de calcul de la paie. Leurs mots sont une LISTE FERMÉE
 // [aujourd'hui, base], chacun trouvé au plus le nombre de fois dit ; retirés, l'écran est celui de BASIS_NEU. Tout autre écart reste rouge.
 // (782ae638f47 et 976d306c5db ne sont que dans la version d'après : leurs paires ne retirent rien ici.)
-const SICHT_1223 = ["22b513686c1", "eb1ef0a47ab", "d152033adde", "782ae638f47", "976d306c5db", "0fa44742fe1", "52c0a98857", "e12feab09b", "3e0f3ac431"];   // MA-3 24.12 : 52c0a98857 (782ae638f47 posé sur h98), e12feab09b (ses imports) · MA-TELEFON 24.12 : le dernier, l'ouverture depuis le Prüfassistent
+const SICHT_1223 = ["22b513686c1", "eb1ef0a47ab", "d152033adde", "782ae638f47", "976d306c5db", "0fa44742fe1", "52c0a98857", "e12feab09b", "3e0f3ac431", "d0d7003e93c"];   // MA-3 24.12 : 52c0a98857 (782ae638f47 posé sur h98), e12feab09b (ses imports) · MA-TELEFON 24.12 : le dernier, l'ouverture depuis le Prüfassistent
 const benannt = (c) => c.startsWith(A5_LOT11) || [...SICHT_1223, WENN_1224, ...PAIE_1224].some((x) => c.startsWith(x));
 const ABW_PAARE = [
+  // ZWILLING-SMART-2 25.12 (d0d7003e93c) : « Freigeben und <Name> einsetzen » neben der Entscheidung ; Anzeige und Wochenplan, keine Lohn-Datei
+  [/ import \{ FolgenFreigabeTor \} from "\.\.\/\.\.\/zwillingFolgen\/FolgenTor\.jsx";/g, "", 1],
+  [/ setBusy\(null\); return true; {3}\/\/ « Freigeben und … einsetzen »[^\n]*/g, "", 1],
+  [/<FolgenFreigabeTor f=\{f\} toast=\{toast\} freigeben=\{\(\) => entscheiden\(f, "freigegeben"\)\} \/>/g, "", 1],
+  [/\{darfEntscheiden && <FolgenFreigabeTor f=\{f\} toast=\{toast\} \/>\}/g, "", 1],
   [/ import WennZahl from "\.\.\/\.\.\/smart\/components\/WennZahl\.jsx";/g, "", 1],
   [/<WennZahl view="abwesenheiten" zahl="Heute abwesend" woche="diese" \/>/g, "", 1],
   [/^import \{ oderLuecke, zahlOderStrich(?:, QUELLE)? \} from "\.\.\/\.\.\/\.\.\/lib\/planUngelesen\.js"; /gm, "", 1],
@@ -430,8 +435,13 @@ const abwZurueck = (t) => ABW_PAARE.reduce((x, [neu, alt, n]) => { const da = [.
 // du Vorschuss vue à l'ouverture ; 7ab161baf08 : « Zu viel abgezogen: zurückzahlen » (lohn:abzug_erstattung_1224, éteinte). Les deux derniers changent des
 // fichiers de la paie, avec leurs propres essais (paie-1224-*) ; ils ne sont pas du lot M9. Leurs mots sont une LISTE FERMÉE, chacun une fois.
 const WENN_1224 = "2986081cec5";   // S5 24.12 : « Was wäre, wenn … » neben « Heute abwesend » ; der Commit berührt keine Lohn-Datei (⑥, nächster Test)
-const PAIE_1224 = ["20f6f6e22e8", "94c75a6f82f", "7ab161baf08"];
+const PAIE_1224 = ["20f6f6e22e8", "94c75a6f82f", "7ab161baf08", "106adf3a97e"];   // 25.12 (K7) : 106adf3a97e, Pfändung, Kurzarbeit et Schlechtwetter (3 clés, éteintes à la livraison), avec ses essais (ausfall-motive-1224, ausfall-vor-ort-1224, pfaendung-1224)
 const LAT_PAARE = [
+  // 106adf3a97e (25.12) : la carte « Pfändungen » et sa lecture ; le site M9 (l. 473) n'est pas touché
+  ["import PfaendungTeil from \"./PfaendungTeil.jsx\"; import { pfaendungAn, pfaendungRepository, PFAENDUNG_QK } from \"../pfaendung.js\"; ", ""],
+  [", pfQ = useQuery({ queryKey: PFAENDUNG_QK, queryFn: () => pfaendungRepository.stand(), enabled: pfaendungAn() })", ""],
+  [", pfaendungen: pfQ.data || null", ""],
+  ["<PfaendungTeil sd={sd} drole={drole} bearbeiter={bearbeiter} toast={toast} />", ""],
   ["hrparkAbzuegeTeil.jsx\"; import ZuVielAbgezogenTeil from \"./ZuVielAbgezogenTeil.jsx\"; import { erstattetSumme, erstattungen } from \"../../kraftstoff/erstattung1224.js\";   // T07", "hrparkAbzuegeTeil.jsx\";   // T07"],
   ["euro(l.gekuerzt)}` : \"\"}{erstattungen(l).map((e) => ` · ↩ ${euro(e.betrag)} ${tt(\"zurück mit Lohn\")} ${anzeigeDatum(e.monat)}`).join(\"\")}", "euro(l.gekuerzt)}` : \"\"}"],
   [" => s + (+l.betrag || 0) - erstattetSumme(l), 0);", " => s + (+l.betrag || 0), 0);"],

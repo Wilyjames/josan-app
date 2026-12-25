@@ -10,7 +10,7 @@ import { darfSchreiben, schreibRechteAktuell } from "../../../../roles.js";
 import { checkinRef } from "../../../../../modules/antraege/logic.js";
 import { abwesenheitsListe } from "../../../../../modules/abwesenheit/logic.js";
 import { teile } from "../erkennen.js";
-import { satz, zahlWort, zeitraum, wochenIn, schichtenIn, beruehrt, istOrt, istPerson, tagWort, uhr, txt, liste, lebt, einmal, aktive, rueckfrage, nichtGelesen } from "../werkzeug.js";
+import { satz, zahlWort, zeitraum, wochenIn, schichtenIn, beruehrt, istOrt, istPerson, tagWort, uhr, txt, liste, lebt, einmal, aktive, rueckfrage, nichtGelesen, einTag } from "../werkzeug.js";
 
 const PLAN = { view: "plan" };
 const nachTag = (a, b) => a.iso.localeCompare(b.iso) || txt(a.von).localeCompare(txt(b.von)), ortWort = (x) => (x.f.baustelle ? ` auf ${x.f.baustelle}` : "");
@@ -49,7 +49,7 @@ export const EINSATZ = {
   "plan-f22": {   // « Vor Ort » vom Telefon der Person ; der Server gibt es nur, wer den Plan schreiben darf (ma_status_lesen)
     titel: "Vor Ort gemeldet", quelle: "Wochenplan und die Meldung „Vor Ort“ aus der App der Mitarbeiter", ansicht: "plan", darf: (drole) => !!drole && darfSchreiben("plan", drole, schreibRechteAktuell()) === true, braucht: ["plan", "checkin"],
     leser(x) {
-      const tag = x.f.zeit.genannt === "tag" ? x.f.zeit.tag : x.heute, z = { von: tag, bis: tag, wort: tagWort(tag) }, leer = ohneWoche(x, z); if (leer) return leer;
+      const tag = einTag(x) || x.heute, z = { von: tag, bis: tag, wort: tagWort(tag) }, leer = ohneWoche(x, z); if (leer) return leer;
       if (tag > x.heute) return satz(`${z.wort}: Dieser Tag kommt erst noch. Vorher kann sich niemand vor Ort melden.`, [], { ziel: PLAN });
       const jetzt = tag < x.heute ? 9999 : minuten(berlinUhr(x.jetzt)), karte = new Map(x.q.checkin.map((c) => [c.ref, c])), alle = schichtenIn(x, z).filter((e) => istOrt(x, e.baustelle) && istPerson(x, e.name, e.maId)).sort(nachTag);
       if (!alle.length) return satz(`${z.wort}${ortWort(x)}: ${x.f.person ? `${x.f.person} hat` : "Es ist"} keine Schicht${x.f.person ? "" : " geplant"}.`, [], { ziel: PLAN });
@@ -70,6 +70,11 @@ export const EINSATZ = {
     titel: "Eine Funktion an einem Tag", quelle: "Wochenplan, Funktionen, Abwesenheiten", ansicht: "plan", braucht: ["plan", "stammdaten"], gern: ["antraege", "verwaltung", "maVerfuegbar"],
     leser(x) {
       const code = funktionIm(x.f.text); if (!code) return rueckfrage("Welche Funktion?", ["100", "150", "325"].map((c) => funktionsLabel(c)));
+      if (x.f.person && /\bkann\b/i.test(x.f.text)) {   // « Kann Cleo auch BüP machen? » : eine Person, eine Funktion
+        const m = x.leute.find((y) => gleicherName(y.name, x.f.person)), zuP = x.q.verwaltung && x.q.verwaltung.maFunktionen; if (!m) return null;
+        const hatP = einmal((zuP ? bestaetigteFunktionen(m, zuP).codes : liste(m.funktionen)).map((f) => txt(funktionsCode(f)))), ja = hatP.includes(txt(code));
+        return satz(`${ja ? "Ja" : "Nein"}, bei ${x.f.person} ist ${funktionsLabel(code)} ${ja ? "" : "nicht "}als Funktion eingetragen.`, hatP.filter((c) => c !== txt(code)).map((c) => ({ text: `Eingetragen ist: ${funktionsLabel(c)}`, ziel: PLAN })), { ziel: PLAN, grenze: "Ob die Nachweise noch gültig sind, prüfst du beim Einplanen." });
+      }
       const z = zeitraum(x.f, "tag"), leer = ohneWoche(x, z); if (leer) return leer;
       const wort = funktionsLabel(code), im = schichtenIn(x, z).filter((e) => istOrt(x, e.baustelle)), als = im.filter((e) => [e.funktion, e.zweitfunktion].some((f) => txt(f) && funktionsCode(f) === code)).sort(nachTag);
       if (!/frei(?!tag)|verfügbar/i.test(x.f.text)) return satz(`${z.wort}${ortWort(x)}: ${als.length ? zahlWort(einmal(als.map((e) => e.name)).length, "Person ist", "Personen sind") : "Niemand ist"} als ${wort} eingeplant.`, als.map((e) => ({ text: `${e.name}: ${[z.von === z.bis ? "" : tagWort(e.iso), txt(e.baustelle), uhr(e)].filter(Boolean).join(", ")}`, ziel: PLAN })), { ziel: PLAN, max: 30 });

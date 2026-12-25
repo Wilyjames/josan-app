@@ -47,6 +47,8 @@ const kurz = (iso) => `${iso.slice(8, 10)}.${iso.slice(5, 7)}.`;
 function tage(satz, jetzt) { return [...datumZahlen(satz).matchAll(TAGE_RE)].map((m) => ({ vor: klein(m[1] || "").split(" ")[0], wort: txt(m[2]), iso: /\d/u.test(m[2]) ? null : tagLesen(m[2], jetzt), zahl: /^(\d{1,2})\.(\d{1,2})\./u.exec(m[2]) })).map((t) => ({ ...t, tm: t.zahl ? `${t.zahl[1].padStart(2, "0")}.${t.zahl[2].padStart(2, "0")}.` : t.iso ? kurz(t.iso) : null })).filter((t) => t.tm); }
 const tmIn = (s) => new Set([...txt(s).matchAll(/(?:^|[^\d.])(\d{1,2})\.(\d{1,2})(?:\.(?!\d{3}(?!\d))|(?=\s*(?:·|$)))/gu)].map((m) => `${m[1].padStart(2, "0")}.${m[2].padStart(2, "0")}.`).concat([...txt(s).matchAll(/\b\d{4}-(\d{2})-(\d{2})\b/gu)].map((m) => `${m[2]}.${m[1]}.`)));
 
+/** App des Mitarbeiters (MA-3 25.12) : « die Stunden von Dienstag » ist der letzte Dienstag, « Freitag frei », gesagt an einem Freitag, der nächste ; die Karte zeigt das Datum, und es ist derselbe Wochentag. */
+const gleicherWochentag = (t, b, k) => /^ma_/u.test(txt(b.buero && b.buero.id)) && /(?:tag|mittwoch)$/iu.test(t.wort) && [...k.matchAll(/\b(\d{2})\.(\d{2})\.(\d{4})\b/gu)].some((m) => new Date(`${m[3]}-${m[2]}-${m[1]}T12:00:00Z`).getUTCDay() === new Date(`${t.iso}T12:00:00Z`).getUTCDay());
 /**
  *  @param saetze  was die Person gesagt hat (der Satz, und davor ihre eigenen Worte, wenn Wily ihn umgeschrieben hat)
  *  @returns `null` : die Karte passt · sonst was fehlt, als Satz
@@ -66,7 +68,7 @@ export function kartenLuecke(saetze, b, { welt = null, jetzt = new Date() } = {}
   const Z = zahlen(k); for (const g of betraege(s)) if (!Z.has(g.n)) return { art: "betrag", text: `Den Betrag ${g.wort} finde ich in „${txt(b.titel)}“ nicht wieder.` };
   const T = tmIn(k), D = tage(s, jetzt), heute = berlinTag(jetzt);
   for (const t of D) {
-    const wie = [t.tm, t.wort, ...(t.iso === heute ? ["heute", "sofort", "jetzt"] : t.iso === berlinTagPlus(heute, 1) ? ["morgen"] : [])]; if (!T.has(t.tm) && !wie.some((w) => kk.includes(klein(w)))) return { art: "tag", text: `„${t.vor ? `${t.vor} ` : ""}${t.wort}“ finde ich in „${txt(b.titel)}“ nicht wieder.` };
+    const wie = [t.tm, t.wort, ...(t.iso === heute ? ["heute", "sofort", "jetzt"] : t.iso === berlinTagPlus(heute, 1) ? ["morgen"] : [])]; if (!T.has(t.tm) && !wie.some((w) => kk.includes(klein(w))) && !(t.iso && gleicherWochentag(t, b, k))) return { art: "tag", text: `„${t.vor ? `${t.vor} ` : ""}${t.wort}“ finde ich in „${txt(b.titel)}“ nicht wieder.` };
     if (t.vor === "bis" && !D.some((x) => x.tm === t.tm && x.vor === "ab") && new RegExp(`\\bab\\s+(?:dem\\s+)?${t.tm.replace(/\./gu, "\\.")}`, "iu").test(k) && !new RegExp(`\\bbis\\s+(?:zum\\s+)?${t.tm.replace(/\./gu, "\\.")}`, "iu").test(k)) return { art: "tag", text: `Du sagst „bis ${anzeigeTag(t.wort)}“, gelesen habe ich „ab“.` };
   }
   if (/^plan-schreiben/u.test(txt(b.auftrag.id)) && !VERGANGEN.test(s) && !D.some((t) => t.zahl)) { const a = ((b.auftrag.schritte || [])[0] || {}).args || {}, iso = txt(a.iso || (a.zeit && a.zeit.iso)); if (/^\d{4}-\d{2}-\d{2}$/u.test(iso) && iso < heute) return { art: "vorbei", text: `Der ${anzeigeTag(iso)} ist vorbei.` }; }
