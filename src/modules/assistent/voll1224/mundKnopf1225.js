@@ -51,9 +51,20 @@ function lnSchirm(q, w) {
   if (/vorschau/iu.test(q) && /mail|versand|echt/iu.test(q)) return { id: "ln_vorschau", f: { kopf: "Die Vorschau steht auf der Karte, bevor etwas hinausgeht: an wen, Betreff und welche Leistungsnachweise.", chips: [{ text: "Karte mit Vorschau", frage: "Schick die Leistungsnachweise per E-Mail an den Kunden" }] } };
   return null;
 }
+/** Klar gemeint, aber ohne Baustelle oder ohne das Wort « Leistungsnachweis » : die Karte, oder die Baustellen als Knöpfe. */
+function ohneWort(q, w, drole) {
+  const orte = (kopf, bau) => ({ kopf, chips: (w.alleOrte || []).slice(0, 4).map((o) => ({ text: o, frage: bau(o) })) }), blatt = /(?:^|\s)(?:blatt|zettel|nachweise?|leistungsnachweise?|lns?)(?!\p{L})/iu.test(q);
+  if (/^wer\s+noch\s+kein\p{L}*\s/iu.test(q) && blatt && /erinner|anmahn|gemahnt|mahnung/iu.test(q) && !w.ort) return { id: "ln", satz: "Mahne die fehlenden Leistungsnachweise an" };
+  if (/offene?n?\s+(?:kosten|koschta|koschten|koste)(?!\p{L})/iu.test(q) && /(?:^|\s)ordn\p{L}*\s|zuordn|verteil/iu.test(q) && !w.ort) return { id: "kosten-zuordnen", satz: "Ordne die offenen Kosten zu" }; if (!LNM.includes(drole) || w.ort || w.wer || /(?:^|\s)(?:in|für|aus|bei|von|Leistungsnachweis|LN|ln|Nachweis)\s+(?!Kunde)\p{Lu}\p{Ll}/u.test(q)) return null;
+  if (!/\d{2}/u.test(q)) {
+    if (/kunde\p{L}*\s.*(?:abgelehnt|nicht\s+(?:genommen|angenommen|unterschrieben))/iu.test(q) && blatt && !/^(?:hat|haben|ist)\s/iu.test(q)) return { id: "dk_abgelehnt", f: orte("Welchen Leistungsnachweis hat der Kunde abgelehnt?", (o) => `Der Kunde hat den Leistungsnachweis ${o} abgelehnt`) };
+  if (/falsche[rsn]?\s+(?:scan|datei|foto|bild|pdf)(?!\p{L})/iu.test(q) && /(?:^|\s)(?:weg|raus|lösch\p{L}*|entfern\p{L}*)(?!\p{L})/iu.test(q) && !/rechnung|vertrag|fahrzeug|auto|unterkunft|tank/iu.test(q)) return { id: "ln-datei", f: orte("Bei welchem Leistungsnachweis liegt die falsche Datei?", (o) => `Lösch die Datei vom Leistungsnachweis ${o}: Falsche Datei`) };
+  }
+  const kw = drole === "lnb" && /^(?:mach|öffne|sperr|schließ)\p{L}*\s+die\s+(?:kw\s+)?(\d{1,2})\s+(?:wieder\s+|nochmal\s+|bitte\s+)*auf(?!\p{L})/iu.exec(q); return kw && +kw[1] > 0 && +kw[1] < 54 ? { id: "ln_woche_auf", satz: `Öffne die KW ${+kw[1]} bei den Leistungsnachweisen wieder` } : null;
+}
 /** Fragt es wie eine Frage und meint doch einen Knopf : rechnen, PDF der Rechnung, Vorschau der E-Mail. */
 export function vorabSatz(roh, { drole, w }) {
-  const q = putz(roh).replace(/\?$/u, ""); return (BUERO.includes(drole) && szenario(q)) || (/pdf|original/iu.test(q) && (LNM.includes(drole) || drole === "statistiker") && lexoffice(q, w)) || (/vorschau/iu.test(q) && LNM.includes(drole) && lnSchirm(q, { ...w, L: w.L || /(?:^|\s|-)ln(?=[\s-]|$)/iu.test(q) })) || null;
+  const q = putz(roh).replace(/\?$/u, ""); return ohneWort(q, w, drole) || (BUERO.includes(drole) && szenario(q)) || (/pdf|original/iu.test(q) && (LNM.includes(drole) || drole === "statistiker") && lexoffice(q, w)) || (/vorschau/iu.test(q) && LNM.includes(drole) && lnSchirm(q, { ...w, L: w.L || /(?:^|\s|-)ln(?=[\s-]|$)/iu.test(q) })) || null;
 }
 export function restSatz(roh, { drole, w, namen = [] } = {}) {
   const q = putz(putz(roh).replace(/\?+$/u, "").replace(/^(?:kannst|könntest|würdest)\s+du\s+/iu, "")); if (/^(?:wie\s+viele?|welche[rsnm]?|warum|wieso|wann|wer|wo)\s/iu.test(q)) return null; const frage = /^(?:was|wie)\s/iu.test(q);

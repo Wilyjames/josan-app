@@ -48,3 +48,6 @@ Der Zeitbefund von Cleo Musterfeld ist erledigt
 Leg einen neuen Befund für Musterstadt Gbf an: Zu viele Fahrten
 Welcher Befund ist offen
 Musterstadt Kontrolle nicht gut, Feuer Löscher alt, neu Befund
+Der Kunde hat angerufen und nicht aufgelegt
+Mach die 2 Fenster im Lager wieder auf
+mach die 3 autos wieder auf

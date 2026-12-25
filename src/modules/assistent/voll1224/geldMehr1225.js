@@ -23,7 +23,7 @@ async function wegLesen(o) {
   const { kopf, grund } = grundIm(o.satz), name = (k) => txt(k.bezeichnung) || txt(k.kategorieFrei) || txt(k.kategorie), r = l.filter((k) => klein(kopf).includes(klein(name(k)))), zeile = (k) => `${name(k)}, ${euro(k.betrag)}, ${taktWort(k.rhythmus)}, seit ${anzeigeTag(txt(k.datum).slice(0, 10))}`;
   if (r.length !== 1) return { halt: `${r.length ? "Mehrere passen." : ""} Welche Kosten? ${bsp}`.trim(), zeilen: [["Laufend", [...new Set((r.length ? r : l).map(name))].slice(0, 6).join(" · ")]] }; const k = r[0], zeilen = [["Baustelle", zeile(k)]];
   if (!grund) return grundWahl("Es fehlt etwas.", zeilen, bsp, ["Vertrag beendet", "Falsch eingetragen", "Doppelt eingetragen"]);
-  return { zeilen: [["Kosten", zeile(k)], ["Grund", grund]], offen: ["Der Betrag zählt danach in keinem Monat mehr, auch in den vergangenen nicht. Er liegt im Papierkorb und lässt sich zurückholen."], schritt: { porte: MEHR1225_TUER.WEG, args: { id: k.id, grund, profil: o.kontext.drole }, text: "Die laufenden Kosten entfernen" } };
+  return { zeilen: [["Kosten", zeile(k)], ["Grund", grund]], offen: ["Der Betrag zählt danach in keinem Monat mehr, auch in den vergangenen nicht. Er liegt im Papierkorb und lässt sich zurückholen."], schritt: { porte: MEHR1225_TUER.WEG, args: { id: k.id, grund, profil: o.kontext.drole }, text: "Die laufenden Kosten beenden und entfernen" } };
 }
 const ART = [["datev", /\bdatev\b|buchungsstapel/iu, "DATEV-Datei"], ["excel", /\bexcel|xlsx?\b/iu, "Excel"], ["csv", /\bcsv\b/iu, "CSV"], ["pdf", /\bpdf\b/iu, "PDF"]];
 async function exportLesen(o) {
