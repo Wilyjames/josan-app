@@ -139,7 +139,8 @@ function pSim() {
   }
   /* ---------- Vom Ziel her (Motor 1) ---------- */
   if (S.sim === 1) {
-    const q = zielSchritte(), Zl = ZIELE(), zName = y => (!y ? 'die Woche hält' : y.id === 'woche' ? 'die ganze Woche hält' : y.id === 'tage3' ? 'die nächsten 3 Tage halten' : y.id === 'naechte3' ? 'die nächsten 3 Nächte halten' : y.t.replace(/^„|“ hält$/g, '') + ' hält'), kopfZ = kopfT('Was braucht es, damit ' + zName(MZ()) + '?', 'Du nennst das Ziel, der Zwilling sucht die wenigsten Schritte dorthin.') + anBand('neu');
+    const Zl = ZIELE(); if (Zl) R.eil({ art: 'ziel', zid: MZ().id });   /* das offene Ziel vor allen anderen Fragen */
+    const q = zielSchritte(), zName = y => (!y ? 'die Woche hält' : y.id === 'woche' ? 'die ganze Woche hält' : y.id === 'tage3' ? 'die nächsten 3 Tage halten' : y.id === 'naechte3' ? 'die nächsten 3 Nächte halten' : y.t.replace(/^„|“ hält$/g, '') + ' hält'), kopfZ = kopfT('Was braucht es, damit ' + zName(MZ()) + '?', 'Du nennst das Ziel, der Zwilling sucht die wenigsten Schritte dorthin.') + anBand('neu');
     if (!q) { const z = ZIEL(); return kopfZ + teil(z && !z.gelesen ? `<p>${z.grund}</p>` : warteT('Das Ziel wird rückwärts gerechnet …'), 'fuell') + ende(''); }
     const { z, H, hmax, k } = q, jetzt = z.jetzt, bis = q.n.length ? Math.min(...q.n.map(ANFAHRT.bis)) : null, kost = k.i.length ? KOSTEN.von({ wahl: q.n }) : null, klein = q.pool.length ? Math.min(...q.pool.map(s => s.min)) : 0, D = q.q.deckel || null, gf = KOSTEN.darf(), kv = q.n.length ? KOSTEN.von({ wahl: q.n }) : null, Z0 = AN.zahl() ? R.basis({ art: 'ziel', zid: z.zid }) : null;
     const offB = x => [...new Set(x.s.map(s => (String(s.text).match(/noch zu bestätigen: (.*)$/) || [])[1]).filter(Boolean))];
