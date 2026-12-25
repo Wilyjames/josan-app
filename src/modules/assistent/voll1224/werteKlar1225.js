@@ -50,7 +50,7 @@ function fast(a, b) { if (Math.abs(a.length - b.length) > 1) return false; let i
 /** « probe heim strecke » : das Diktat trennt den Namen einer Baustelle ; ein Wort des Namens, das nur zerteilt im Satz steht, wird wieder eins (S2 25.12, Z0 b19 : « Probe » wurde zur Person Probst-Probe). */
 function ortZusammen(s, orte) {
   const da = new Set((s.toLowerCase().match(/\p{L}+/gu) || [])); let neu = s;
-  for (const o of new Set(orte.flatMap((x) => x.split(/[\s\-/]+/u)).filter((x) => x.length > 6 && !da.has(klein(x))))) for (let i = 3; i <= o.length - 3; i++) { const re = new RegExp(`(^|[^\\p{L}])${o.slice(0, i)}\\s+${o.slice(i)}(?!\\p{L})`, "iu"); if (re.test(neu)) { neu = neu.replace(re, (_, v) => `${v}${o}`); break; } }
+  for (const o of new Set(orte.flatMap((x) => x.split(/[\s\-/]+/u)).filter((x) => x.length > 6 && !da.has(klein(x))))) for (let i = 3; i <= o.length - 3; i++) { const re = new RegExp(`(^|[^\\p{L}])${o.slice(0, i).replace(/[.*+?^${}()|[\]\\]/gu, "\\$&")}\\s+${o.slice(i).replace(/[.*+?^${}()|[\]\\]/gu, "\\$&")}(?!\\p{L})`, "iu"); if (re.test(neu)) { neu = neu.replace(re, (_, v) => `${v}${o}`); break; } }
   return neu;
 }
 export function ortKlar(s0, welt) {
