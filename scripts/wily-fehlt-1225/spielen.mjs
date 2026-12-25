@@ -30,7 +30,7 @@ const anders = (a, b) => { const z = []; for (const t of Object.keys(b)) for (co
 const sitzungen = {};
 /** Un cliché inventé, dessiné par le navigateur : une feuille, ou une chambre. */
 const bildDatei = async (p, titel) => { const x = await p.context().newPage(); await x.setViewportSize({ width: 900, height: 1200 }); await x.setContent(`<body style="margin:60px;font:28px sans-serif;background:#f6f3ec"><h1>${titel}</h1><p>Übung, alles erfunden</p><hr><p style="margin-top:700px;font:italic 40px serif">~ Muster ~</p>`); const buffer = await x.screenshot({ type: "jpeg", quality: 80 }); await x.close(); return { name: "foto-uebung.jpg", mimeType: "image/jpeg", buffer }; }; let nr = 0;
-const zeig = (t, z, n = 14) => { console.log(`   ${t} : ${z.length} changement(s)`); for (const x of z.slice(0, n)) console.log("      " + x); if (z.length > n) console.log(`      … ${z.length - n} de plus`); };
+const EIGEN = /^app_state\/(state|file|plan)/, zeig = (t, alle, n = 14) => { const z = alle.filter((x) => EIGEN.test(x) && !/state:(notifv2|verlauf|aufgabenerinnerung|smart-bilanz)|\.audit\.|\.key :/.test(x)); console.log(`   ${t} : ${z.length} changement(s)`); for (const x of z.slice(0, n)) console.log("      " + x); if (z.length > n) console.log(`      … ${z.length - n} de plus`); };
 for (const [n, rolle, satz] of LISTE) {
   try {
     const s = sitzungen[rolle] || (sitzungen[rolle] = await bank.sitzung({ drole: rolle, breite, planspiel: false, skala: arg("bilder") ? 2 : 1 })), p = s.page; nr++;
@@ -47,10 +47,12 @@ for (const [n, rolle, satz] of LISTE) {
     const ja = p.locator('[data-anker="assistent.befehl.ja"]').filter({ visible: true }).last();
     if (!(await ja.count())) { console.log("   PAS DE « Ja »"); continue; }
     await ja.click(); const datei = p.locator('[data-anker="wily.foto-datei"]'); await Promise.race([datei.waitFor({ state: "attached", timeout: 6000 }).catch(() => {}), /foto|unterschrieben/i.test(satz) ? new Promise(() => {}) : warte(300)]); if (await datei.count()) { await bild("2a-foto-fragen"); await datei.setInputFiles(await bildDatei(p, /unterschrieben/i.test(satz) ? "Leistungsnachweis" : "Zimmer 2")); await p.waitForTimeout(800); await bild("2b-foto-da"); await p.locator('[data-anker="wily.foto-nehmen"]').click(); }
+    for (let i = 0; i < 100 && !/Ausgeführt|Nicht ausgeführt|nicht durchgeführt/.test(await letzte()) && /assistent/.test(p.url()); i++) await warte(250);
     await s.ruhig(15000, 2500); const nach = await foto(); zeig("NACH JA", anders(vor, nach)); console.log("   FIL : " + (await letzte()).slice(-420)); await bild("2-nach-ja");
     const z = p.getByRole("button", { name: /^(?:Ja, )?rückgängig/i }).filter({ visible: true }).last();
     if (!(await z.count())) { console.log("   PAS DE « Rückgängig »"); continue; }
-    await z.click(); await s.ruhig(15000, 2500);
+    await z.click(); for (let i = 0; i < 80 && !/Zurückgenommen|Nicht zurückgenommen/.test(await letzte()); i++) await warte(250);
+    await s.ruhig(15000, 2500);
     zeig("RESTE APRÈS RÜCKGÄNGIG", anders(vor, await foto())); console.log("   FIL : " + (await letzte()).slice(-300)); await bild("3-zurueck");
   } catch (x) { console.log(`\n${n} · ${rolle} · « ${satz} »\n   PANNE DU BANC : ${String(x.stack).slice(0, 500)}`); }
 }

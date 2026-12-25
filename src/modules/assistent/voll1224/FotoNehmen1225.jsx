@@ -19,7 +19,7 @@ export default function FotoNehmen({ titel, text, okLabel, accept = "image/*", m
           {dateien.map((d, i) => <div key={i} style={{ marginTop: 10, textAlign: "center" }}><Bild datei={d} /></div>)}
           <input ref={feld} type="file" accept={accept} multiple={mehrere} hidden data-anker="wily.foto-datei" onChange={(e) => { const l = [...(e.target.files || [])]; e.target.value = ""; if (l.length) setDateien((a) => (mehrere ? [...a, ...l] : l.slice(0, 1))); }} />
         </div>
-        <div className="m-actions">
+        <div className="m-actions" style={{ flexWrap: "wrap", gap: 10, paddingBottom: "calc(16px + env(safe-area-inset-bottom))" }}>
           <button className="btn-ghost" style={{ ...gross, color: "var(--tinte)" }} onClick={() => onFertig(null)}>{tt("Abbrechen")}</button>
           <button ref={knopf} className={dateien.length ? "btn-ghost" : "btn-prim"} style={{ ...gross, ...(dateien.length ? { color: "var(--tinte)" } : {}) }} data-anker="wily.foto-waehlen" onClick={() => feld.current && feld.current.click()}>{dateien.length ? (mehrere ? tt("Noch ein Foto") : tt("Anderes Foto")) : tt("Foto aufnehmen oder wählen")}</button>
           {dateien.length > 0 && <button className="btn-prim" style={gross} data-anker="wily.foto-nehmen" onClick={() => onFertig(dateien)}>{okLabel}</button>}

@@ -272,6 +272,8 @@ function bueroFuerMa(satz) {
 const EMPFAENGER = new Set(["ist", "beleg", "ln", "rueckgabe"]);
 /** « … aus dem Plan. » se lit comme « … aus dem Plan » ; le point d'une date (« am 28.12. ») et la fin d'un texte après « : » restent. */
 const ohneSchlusspunkt = (s) => (/:\s/u.test(s) || /\d\.\s*$/u.test(s) ? s : s.replace(/[\s.!]+$/u, ""));
+/** « Kopier die KW 52 nach KW 53 » : der Plan kopiert um sieben Tage (`copyWeek`), und nie in eine Woche, die es schon gibt. Rend die KW, die schon da ist, sonst `null`. */
+function kopieZielDa(satz, w, welt) { const n = [...satz.matchAll(/\bkw\s*(\d{1,2})\b/giu)].map((m) => Number(m[1])), da = w && wocheFinden(welt, { kw: n.length > 1 ? n[1] : -1 }), i = (x) => Date.parse(String(x.monday)) / 864e5; return da && da !== w && Math.abs(i(da) - i(w) - 7) < 0.2 ? kwVon(da) : null; }
 /** Première passe, synchrone. `null` : une autre phrase, ou AUS. */
 export function bueroBefehl(roh, { welt = null, kontext = null, jetzt = new Date() } = {}) {
   if (!kontoHandelnAn() || !kontext || /^\s*⇢/u.test(String(roh || ""))) return null; if (!kontext.drole) { if (!welt || !welt.ma) return null; const m = maSatzAufDeutsch(roh), sm = datumZahlen(m || roh); return maBefehl(sm, { welt }, { STUFE, VERLAUF }) || bueroFuerMa(sm); }   // l'app du Mitarbeiter : ses gestes à lui, pour lui
@@ -285,6 +287,7 @@ export function bueroBefehl(roh, { welt = null, kontext = null, jetzt = new Date
       return planFremd(was, satz);
     }
     const kw = kwIm(satz) ?? (/\bwoche\s+(\d{1,2})\b/iu.exec(satz) || [])[1]; const w = kw == null ? wocheDesTags(satz, welt, jetzt) : wocheFinden(welt, { kw: Number(kw) }, jetzt);
+    const voll = was === "Woche kopieren" ? kopieZielDa(satz, w, welt) : null; if (voll) return { titel: was, fehlt: [], lesart: { roh: satz }, wartetAufJa: true, blockiert: true, pruefungen: [{ art: "buero", stand: "fehlt", text: `KW ${voll} gibt es im Wochenplan schon. Kopiert wird nur in eine Woche, die noch nicht angelegt ist, damit nichts überschrieben wird. Es wird nichts geändert.` }], entwurf: { art: "plan-satz", zeilen: [["Von", `KW ${kwVon(w)}`], ["Nach", `KW ${voll}, ist schon angelegt`]] }, auftrag: { id: "oeffnen", titel: was, stufe: STUFE.ZEIGEN, schritte: [{ porte: "", args: {}, text: was }], vorschau: [was, VERLAUF] } };   // 25.12. ZWILLING-SMART-4 : bisher sagte es der Plan erst nach dem « Ja »
     const ja = PLAN_MIT_JA.has(was), titel = ja ? "Im Plan ausführen" : "Im Plan vorbereiten";   // un geste : ton Ja ici suffit ; une question : le plan répond là-bas
     const t = ja ? "Im Plan ausführen, mit den Prüfungen des Plans. Braucht er noch eine Entscheidung, fragt er dort" : "Den Satz an den Planungsassistenten geben: dort steht die Vorschau, und dort sagst du Ja";
     return { titel, fehlt: [], lesart: { roh: satz }, wartetAufJa: true, pruefungen: [], entwurf: { art: "plan-satz", zeilen: [["Was", was], ["Satz", satz], ...(w ? [["Woche", `KW ${kwVon(w)}`]] : [])] },
