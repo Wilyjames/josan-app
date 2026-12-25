@@ -16,7 +16,11 @@ export function maWendung(q, { tag = "", uhr = null, kollege = null, worte = "" 
   // Zuerst, was nicht warten darf
   if (/\b(?:strom ?schlag|stromstoss|eine gewischt gekriegt)\b/.test(s) && !hat("was tun wenn|schulung")) return "Es gab einen Unfall";
   if (kollege && /\b(?:ist|is) (?:nicht|noch nicht|immer noch nicht) (?:da|hier|gekommen|aufgetaucht)\b/.test(s)) return `${kollege} ist nicht da`;
+  // krank ab einem Tag : die Karte, die gleich fertig ist
+  if ((m = /^(?:ich bin |bin |ich )?krank ab (heute|morgen|uebermorgen|(?:mon|diens|donners|frei|sams|sonn)tag|mittwoch|\d{1,2}\.\d{1,2}\.?)$/.exec(s))) return `Ich bin krank ab ${/^\d/.test(m[1]) ? `${m[1].replace(/\.$/, "")}.` : m[1] === "uebermorgen" ? "übermorgen" : /^(?:heute|morgen)$/.test(m[1]) ? m[1] : gross(m[1])}`;
+  if (/^(?:hatte |es gab )?(?:einen |ein )?unfall mit (?:dem |unserem |meinem )?(?:auto|bus|wagen|transporter|kombi)$/.test(s)) return { unfallAuto: true };
   // Geld
+  if (/\bgeld (?:fuer|zum|fuers) (?:den |das )?(?:diesel|benzin|sprit|tanken|tank)$/.test(s) && !hat("wann|wo|wie|wieviel")) return "Ich brauche Tankgeld";
   if ((m = /\bbrauch\w* .*?\b(\d{2,4}) ?(?:euro|eur|€)/.exec(s)) && wenig && !hat("tanken|tankgeld|spritgeld|sprit|diesel|benzin|hotel|wann|warum|bekommen|noch|vorher|voraus|vorab|fuer|wegen")) return `Ich brauche einen Vorschuss von ${m[1]} Euro`;
   if (/\b(?:lohn|geld|gehalt) (?:schon )?(?:frueher|eher|vorher)\b/.test(s) && hat("kann|koennen|will|moechte|brauch\\w*")) return "Ich brauche einen Vorschuss";
   if (/\bgetankt\b/.test(s) && !/\beuro \d\d\b/.test(s) && (m = /\b(\d{1,3},\d\d)(?!\d)|\b(\d{1,3}) ?euro/.exec(String(q).toLowerCase())) && !hat("wer|warum|wann|nicht|falsch|ohne|privat")) return `Lade meinen Tankbeleg hoch: ${m[1] || m[2]} Euro`;
@@ -27,6 +31,7 @@ export function maWendung(q, { tag = "", uhr = null, kollege = null, worte = "" 
   if ((m = /^(?:kranke ich|ich kranke|krank) bis (.+)$/.exec(s)) && wenig) return `Ich bin krank bis ${tag ? tag.replace(/^am /u, "") : gross(m[1])}`;
   if (/\bkann ich\b.*\b(?:gehen|los|weg|heim)\b/.test(s) && /\buhr\b|\bfrueher\b|\beher\b/.test(s) && s.split(" ").length > 6) return `Schreib der Disposition: ${worte}`;
   if (kollege && /^kann \w+ mich\b.*\b(?:abholen|mitnehmen|fahren)\b/.test(s)) return `Schreib ${kollege}: Kannst du mich ${tag ? `${tag} ` : ""}${/mitnehmen/.test(s) ? "mitnehmen" : "abholen"}?`;
+  if (!kollege && /^kann \p{L}+ mich\b.*\b(?:abholen|mitnehmen|fahren)$/u.test(s) && !/^kann (?:mich|jemand|wer|man)\b/.test(s)) return `Schreib der Disposition: ${worte}`;   // der Name steht nicht in der Liste : der Satz geht, wie er ist
   if (/\bschulung\b/.test(s) && /\b(?:kann|komme|schaffe)\b/.test(s) && /\bnicht\b/.test(s)) return `Schreib der Disposition: ${worte}`;
   // Urlaub an Tagen einer Woche : das Büro liest beide Tage
   if (/^(?:ich )?(?:will |moechte |brauche )?urlaub (?:naechste|diese|kommende) woche\b/.test(s) && /tag\b|mittwoch/.test(s) && !hat("ist|genehmigt|wer")) return `Mein Anliegen: ${worte}`;
@@ -38,6 +43,7 @@ export function maWendung(q, { tag = "", uhr = null, kollege = null, worte = "" 
   if (/^wo muss ich (?:morgen|heute) hin$/.test(s)) return null;   // das liest der Fragenleser schon
   if (/^wo muss ich (?:morgen |heute |uebermorgen )?(?:frueh |in der frueh )?(?:hin|sein|hinkommen|arbeiten)$/.test(s) || /^wo (?:gehts|geht es|muessen wir|fahren wir) (?:morgen |heute )?(?:hin|los)$/.test(s)) return `Wo arbeite ich ${wt}?`;
   if (!/^wann (?:muss|fange) ich \w+ (?:da sein|an)$/.test(s) && /^(?:wann|um wieviel uhr|um wie viel uhr|wie viel uhr) (?:fange?|faengt|muss|beginne?|geht|gehts|starte?n?)\b.*\b(?:an|los|anfangen|beginnen|da sein|beginne|starten)$/.test(s) && wenig && /\b(?:ich|wir|mal|es|gehts)\b/.test(s) && !hat("schulung|kurs|urlaub|unterweisung|pause")) return `Wann fange ich ${wt} an?`;
+  if (/^ab (?:wann|wieviel uhr|wie viel uhr)\b/.test(s) && tag && wenig) return `Wann fange ich ${wt} an?`;
   if (/\b(?:wie heisst|welche|was ist|auf welcher) (?:die |meine |unsere )?baustelle\b/.test(s) && tag && !wunsch && !hat("fertig|naechste baustelle|immer|abends|jeden|schreiben")) return `Wo arbeite ich ${wt}?`;
   if (/\b(?:schick|zeig|gib)\S* (?:mir )?(?:bitte |mal )*(?:den|meinen|die|meine) ?(?:arbeits|dienst|schicht|wochen)?-?(?:plan|schichten)\b/.test(s) && !kollege && !hat("alle|allen|team|kollegen")) return `Zeig mir meinen Plan ${hat("naechste\\w* woche") ? "nächste Woche" : wt === "heute" && !hat("heute") ? "diese Woche" : wt}`;
   // Stunden und Lohn
@@ -58,6 +64,7 @@ export function maWendung(q, { tag = "", uhr = null, kollege = null, worte = "" 
   // Material
   if ((m = /^(?:mir|uns|hier|es) (?:fehl\w+)(?: (?:noch|uns|hier|mir|heute))* (.+)$/.exec(s)) && /\b(?:lampen?|warnlampen?|funk\w*|absperr\w*|fahnen?|horn|signal\w*|batterien?|kabel|akkus?|schilder|schild|zange\w*|leitern?|huetchen|leitkegel|baender|band)\b/.test(m[1]) && !hat("stunden|geld|lohn|tag|tage")) { const l = String(q).trim().replace(/[?.!\s]+$/u, "").split(/\s+/u), i = l.findIndex((w) => /^fehl/iu.test(w)); let k = i + 1; while (/^(?:noch|uns|hier|mir|heute)$/iu.test(l[k] || "")) k++; return `Melde fehlendes Material: ${l.slice(k).join(" ")}`; }
   if (/^(?:wer hat|wo ist) (?:mein\w*|unser\w*) (\w+)$/.test(s) && !/\b(?:auto|wagen|bus|geld|lohn|urlaub|schicht|plan|kollege|sakra|team|treffpunkt|unterkunft|zimmer|baustelle|chef|treffen|hotel|wohnung|adresse|abrechnung|lohnabrechnung|vertrag|arbeitsvertrag|ausweis|schulung|antrag|krankenschein|tankbeleg|leistungsnachweis|stunden|schluessel)\b/.test(s) && /(?:maschine|bohrer|lampe|zange|leiter|koffer|werkzeug|funkgeraet|akku|flex|hammer|saege|horn|messgeraet)$/.test(s)) return `Schreib der Disposition: ${worte}`;
+  if (/^wo (?:krieg\w*|bekomm\w*|gibt es|find\w*|hol\w*) (?:ich |wir )?(?:neue\w*|andere\w*|frische\w*) /.test(s) && !hat("nummer|adresse|plan|schicht|nachricht\\w*|mitteilung\\w*|baustelle|vertrag|tankkarte")) return `Mein Anliegen: ${worte}`;
   // Anzeige und Bescheid
   if ((m = /^(?:die )?(?:app|anzeige|bildschirm|display) (?:bitte )?(?:auf |in )?(dunkel|hell|schwarz|weiss)(?: machen| stellen| schalten)?$/.exec(s))) return m[1] === "dunkel" || m[1] === "schwarz" ? "Dunkelmodus ein" : "Hellmodus ein";
   if (/\bkomme?n?\b/.test(s) && /\bspaeter\b/.test(s) && /\d+ ?(?:min\w*|std|stunden?)\b|\bstunde\b/.test(s) && !hat("darf|kann|wer|warum|sag|schreib|kollege") && !kollege && !/^(?:ich )?komme?\b/.test(s)) return spaeterSatz(q);
