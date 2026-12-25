@@ -23,7 +23,7 @@ describe("V7 · der Faden", () => {
   it("liegt, zurück, geprüft, zurückgewiesen ; storniert zählt nicht ; die jüngste gilt", () => {
     const S = (t, wer = CHEF) => (relaisStand([].concat(t), "beleg", ["anfrage:a1"], { wer, jetzt: JETZT })["anfrage:a1"] || {}).wort;
     expect(S(todo())).toBe("Liegt bei Kraftstoff seit 10:20"); expect(S(todo(), KRAFT)).toBe("In deinen Aufgaben seit 10:20"); expect(S(todo({ status: "erledigt", erledigtAm: "2026-12-25T10:05:00Z" }))).toBe("Zurück von Kraftstoff, 11:05");
-    expect(S(todo({ status: "geprueft", geprueftAm: "2026-12-25T10:05:00Z" }))).toBe("Zurück von Kraftstoff: geprüft, 11:05"); expect(S(todo({ status: "storniert" }))).toBeUndefined();
+    expect(S(todo({ status: "geprueft", geprueftAm: "2026-12-25T10:05:00Z" }))).toBe("Zurück von Kraftstoff: geprüft, 11:05"); expect(S(todo({ status: "storniert" }))).toBeUndefined(); expect(S(todo({ besitzerRolle: "fuhrpark" }))).toBe("Liegt beim Fuhrpark seit 10:20"); expect(S(todo({ besitzerRolle: "verwaltung", status: "erledigt", erledigtAm: "2026-12-25T10:05:00Z" }))).toBe("Zurück von der Verwaltung, 11:05");
     expect(S([todo({ status: "erledigt", erledigtAm: "2026-12-25T09:30:00Z" }), todo({ id: "t2", createdAt: "2026-12-25T10:00:00Z" })])).toBe("Liegt bei Kraftstoff seit 11:00");
     expect(relaisStand([todo()], "ja", ["anfrage:a1"], { wer: CHEF, jetzt: JETZT })).toEqual({});
   });

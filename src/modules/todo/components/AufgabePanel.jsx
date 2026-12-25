@@ -45,7 +45,7 @@
 //  le registre des pages (F7) puisse les citer sans deviner une position.
 // ============================================================
 import { zahlOderStrich, QUELLE } from "../../../lib/planUngelesen.js"; import { useCallback, useMemo, useState } from "react";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import AufgabeSachen from "../../../components/loesen/AufgabeSachen.jsx";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
 import { dateLabel } from "../../../lib/dates.js";
@@ -172,7 +172,7 @@ export function AufgabeDetail({ t, todos, profil, akteur, now, busy, onBefehl, o
 
       {clean(t.beschreibung)
         ? <p className="aufg-d-text schirm-lese" data-anker="aufgabe-panel-beschreibung">{clean(t.beschreibung)}</p>
-        : null}
+        : null}<AufgabeSachen t={t} />
 
       {/* LA SOURCE. Une table hors catalogue s'écrit telle quelle : l'écran
           dit qu'il ne la connaît pas au lieu de la replier sur une voisine. */}

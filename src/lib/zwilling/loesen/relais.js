@@ -32,15 +32,17 @@ const LOEST = new Set(`planZusageBestaetigen planZusageErsatz ersatzEinsetzen rs
   geldRechnungBezahlt geldKostenEntscheiden geldKostenBaustelle nwLnAnnehmen nwNichtStattgefunden nwProjektAnlegen nwProjektZuordnen nwProjektErgaenzen nwNachtrag ukMietende wfBettBuchen wfKeinBett wfAuszug fahrtenPlanen stammAdresse stammAdressePlan`.split(/\s+/u));
 export const loestWirklich = (porte) => LOEST.has(String(porte || ""));
 const WEG = ["storniert", "verworfen"], dienst = (p) => txt(DIENST[p]).replace(/^(?:die|den|das) /u, "");
+/** « beim Fuhrpark », « bei der Verwaltung », « bei Kraftstoff » ; « vom … », « von der … », « von … ». */
+const bei = (p, name) => (/^die /u.test(DIENST[p] || "") ? `bei der ${name}` : /^(?:den|das) /u.test(DIENST[p] || "") ? `beim ${name}` : `bei ${name}`), von = (p, name) => bei(p, name).replace(/^beim/u, "vom").replace(/^bei/u, "von");
 const zeit = (v) => { const d = new Date(v || ""); return Number.isNaN(d.getTime()) ? null : d; };
 /** Wo die Sache gerade liegt, aus ihrer letzten Aufgabe. → { stand: 'liegt' | 'zurueck' | 'geprueft', dienst, am, von, wort } | null */
 function standVon(t, wer, jetzt) {
   const s = t.status || "offen", wo = dienst(t.besitzerRolle) || txt(t.besitzerName), mein = !!wer && !!t.besitzerRolle && t.besitzerRolle === wer.drole; if (!wo || WEG.includes(s) || t.geloescht) return null; const w = (v) => { const d = zeit(v); return d ? wann(d, jetzt) : ""; }, seit = w(t.nachbesserungAm || t.uebergabeAm || t.createdAt);
-  const kern = { dienst: t.besitzerRolle || "", name: wo, aufgabe: t.id };
-  if (s === "geprueft") return { ...kern, stand: "geprueft", am: t.geprueftAm || t.updatedAt, wort: `Zurück von ${wo}: geprüft, ${w(t.geprueftAm || t.updatedAt)}` };
-  if (s === "erledigt") return { ...kern, stand: "zurueck", am: t.erledigtAm || t.updatedAt, wort: `Zurück von ${wo}, ${w(t.erledigtAm || t.updatedAt)}`, antwort: txt(t.nachweis).slice(0, 160) };
-  if (s === "blockiert") return { ...kern, stand: "zurueck", am: t.blockiertAm || t.updatedAt, wort: `Zurück von ${wo}, ${w(t.blockiertAm || t.updatedAt)}`, antwort: txt(t.blockGrund).slice(0, 160) };
-  return { ...kern, stand: "liegt", am: t.nachbesserungAm || t.uebergabeAm || t.createdAt, wort: mein ? `In deinen Aufgaben seit ${seit}` : `Liegt bei ${wo} seit ${seit}` };
+  const B = bei(t.besitzerRolle, wo), V = von(t.besitzerRolle, wo), kern = { dienst: t.besitzerRolle || "", name: wo, bei: B, vonWem: V, aufgabe: t.id };
+  if (s === "geprueft") return { ...kern, stand: "geprueft", am: t.geprueftAm || t.updatedAt, wort: `Zurück ${V}: geprüft, ${w(t.geprueftAm || t.updatedAt)}` };
+  if (s === "erledigt") return { ...kern, stand: "zurueck", am: t.erledigtAm || t.updatedAt, wort: `Zurück ${V}, ${w(t.erledigtAm || t.updatedAt)}`, antwort: txt(t.nachweis).slice(0, 160) };
+  if (s === "blockiert") return { ...kern, stand: "zurueck", am: t.blockiertAm || t.updatedAt, wort: `Zurück ${V}, ${w(t.blockiertAm || t.updatedAt)}`, antwort: txt(t.blockGrund).slice(0, 160) };
+  return { ...kern, stand: "liegt", am: t.nachbesserungAm || t.uebergabeAm || t.createdAt, wort: mein ? `In deinen Aufgaben seit ${seit}` : `Liegt ${B} seit ${seit}` };
 }
 /** { [ding.id]: STAND } für die Dinge einer Stelle ; die jüngste Aufgabe gilt. */
 export function relaisStand(todos, ursache, dinge, { wer = null, jetzt = new Date() } = {}) {
@@ -59,7 +61,7 @@ export function schonMit(erinnert, relais, jetzt = new Date()) {
 /** Ein Satz für die ganze Stelle : alle Dinge am selben Ort, sonst wie viele. */
 export function relaisSatz(je, anzahl) {
   const l = Object.values(je || {}); if (!l.length) return ""; const w = [...new Set(l.map((x) => x.wort))], a = l.length === 1 && l[0].antwort ? `: ${l[0].antwort}` : ""; if (w.length === 1 && l.length >= anzahl) return `${w[0]}${a}`;
-  const n = new Map(); for (const x of l) { const k = `${x.stand === "liegt" ? "liegt bei" : "zurück von"} ${x.name}`; n.set(k, (n.get(k) || 0) + 1); } return [...n].map(([k, z]) => `${z} ${k}`).join(", ");
+  const n = new Map(); for (const x of l) { const k = x.stand === "liegt" ? `liegt ${x.bei}` : `zurück ${x.vonWem}`; n.set(k, (n.get(k) || 0) + 1); } return [...n].map(([k, z]) => `${z} ${k}`).join(", ");
 }
 /** V7 im Dossier (dossier1225.js, `liegtBei`) : liegt etwas davon bei einem Dienst, steht dort, bei wem und seit wann ; sonst null. */
 export function dossierMitRelais(dossier, je) { if (!dossier) return dossier; const l = L(dossier.dinge).map((d) => (je || {})[d.id]).filter((x) => x && x.stand === "liegt" && x.dienst).sort((a, b) => String(a.am).localeCompare(String(b.am))); return { ...dossier, liegtBei: l.length ? { dienst: l[0].dienst, seit: l[0].am } : null }; }
