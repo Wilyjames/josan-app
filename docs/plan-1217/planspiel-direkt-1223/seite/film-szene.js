@@ -14,6 +14,8 @@ const FILMSZ = (() => {
   /* Anfahren und Bremsen: q = Teil der Zeit → Teil der Strecke, stetig und in beide Richtungen gleich */
   const RA = .12, fahrt = q => { const v = 1 / (1 - RA); return q < RA ? v * q * q / (2 * RA) : q > 1 - RA ? 1 - v * (1 - q) * (1 - q) / (2 * RA) : v * (q - RA / 2); };
   const wann = s => { let a = 0, b = 1; for (let i = 0; i < 22; i++) { const m = (a + b) / 2; if (fahrt(m) < s) a = m; else b = m; } return (a + b) / 2; };
+  /* Die Punkte einer Strecke für die Bewegung: jede Ecke, dazu genug Zwischenpunkte für Anfahren und Bremsen. Einmal je Strecke gerechnet. */
+  const proben = r => { const Q = new Set([0, 1]); for (let k = 1; k < 8; k++) Q.add(k / 8); [.03, .06, .09, .91, .94, .97].forEach(q => Q.add(q)); r.len.slice(1, -1).forEach(v => Q.add(wann(v / r.ges))); return [...Q].sort((x, y) => x - y).map(q => [q, ...Wege.bei(r, fahrt(q)).slice(0, 2)]); };
   /** Wo ist das Ding zur Minute t? → { x, y, o (Deckkraft), d (Blick), s (Stück) } : dieselbe Rechnung, aus der die Bewegung entsteht */
   function lage1(p, t) { const s = FILM.stueck(p, t); if (!s) return null; if (s.weg) { const r = strecke(s.weg, p.id); if (!r) return null; const [x, y, d] = Wege.bei(r, fahrt(Math.max(0, Math.min(1, (t - s.de) / (s.bis - s.de))))); return { x, y, d, o: sicht(p, s), s }; }
     const q = punkt(s.ort, p.id); return q ? { x: q[0], y: q[1], d: 1, o: sicht(p, s), s } : null; }
@@ -24,8 +26,7 @@ const FILMSZ = (() => {
     const l = [], tun = (t, x, y, o) => l.push({ offset: Math.max(0, Math.min(1, (t - W0) / (W1 - W0))), transform: `translate(${x.toFixed(2)}px,${y.toFixed(2)}px)`, opacity: +o.toFixed(3) }), S = p.s.filter(s => s.bis > W0 && s.de < W1); let vor = null;
     S.forEach((s, i) => {
       const a = Math.max(W0, s.de), b = Math.min(W1, s.bis), o = sicht(p, s);
-      if (s.weg) { const r = strecke(s.weg, p.id); if (!r) return; const Q = new Set([0, 1]); for (let k = 1; k < 12; k++) Q.add(k / 12); [.03, .06, .09, .91, .94, .97].forEach(q => Q.add(q)); r.len.slice(1, -1).forEach(v => Q.add(wann(v / r.ges)));
-        const D = s.bis - s.de; for (const q of [...Q].sort((x, y) => x - y)) { const t = s.de + q * D; if (t < a || t > b) continue; const [x, y] = Wege.bei(r, fahrt(q)); tun(t, x, y, o); } if (a > s.de) { const z = lage1(p, a); l.splice(l.findIndex(k => k.offset > 0) < 0 ? l.length : l.findIndex(k => k.offset > 0), 0, { offset: 0, transform: `translate(${z.x.toFixed(2)}px,${z.y.toFixed(2)}px)`, opacity: o }); } if (b < s.bis) { const z = lage1(p, b - 1e-6); tun(b, z.x, z.y, o); } }
+      if (s.weg) { const r = strecke(s.weg, p.id); if (!r) return; const D = s.bis - s.de; for (const [q, x, y] of r.proben || (r.proben = proben(r))) { const t = s.de + q * D; if (t < a || t > b) continue; tun(t, x, y, o); } if (a > s.de) { const z = lage1(p, a); l.splice(l.findIndex(k => k.offset > 0) < 0 ? l.length : l.findIndex(k => k.offset > 0), 0, { offset: 0, transform: `translate(${z.x.toFixed(2)}px,${z.y.toFixed(2)}px)`, opacity: o }); } if (b < s.bis) { const z = lage1(p, b - 1e-6); tun(b, z.x, z.y, o); } }
       else { const q = punkt(s.ort, p.id); if (!q) return; const sprung = vor && !vor.weg && vor.ort !== s.ort, nx = S[i + 1], geht = nx && !nx.weg && nx.ort !== s.ort, m = Math.min(BLENDE, (b - a) / 3); if (sprung) tun(a, q[0], q[1], 0); tun(sprung ? a + m : a, q[0], q[1], o); tun(geht ? b - m : b, q[0], q[1], o); if (geht) tun(b, q[0], q[1], 0); }
       vor = s;
     });
