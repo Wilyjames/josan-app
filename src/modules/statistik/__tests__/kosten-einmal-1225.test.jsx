@@ -20,6 +20,11 @@ describe("VMA : in den Kosten derselbe wie im Lohn-Monat", () => {
     expect(r.lohn).toBe(8); expect(r.kosten).toBe(8); expect(Object.values(r.geld.lohnTeileBy).map((t) => t.vma)).toEqual([4, 4]);
   });
   it("zwei lange Schichten : ein VMA, nicht zwei", () => { const r = beide([block("Nord", "00:00-09:00", ["Probe Eins"]), block("Süd", "10:00-19:00", ["Probe Eins"])]); expect(r.lohn).toBe(8); expect(r.kosten).toBe(8); });
+  it("eine Nachtschicht : VMA und Nachtzuschlag (nicht die Überstunde) kommen als beitragsfrei bis in die Baustelle", () => {
+    const { geld } = beide([block("Nord", "21:00-07:00", ["Probe Eins"])]), t = Object.values(geld.lohnTeileBy)[0]; expect(t.frei).toBe(22.5); expect(t.zu.reduce((s, x) => s + x.eur, 0)).toBe(26.25);   // 6 h Nacht × 15 € × 25 % ; die Überstunde (3,75 €) trägt den Anteil
+   
+    const z = rentabilitaetJeBaustelle({ einsaetze: geld.all, lohnBy: geld.lohnBy, lohnTeile: geld.lohnTeileBy, periode: "monat", ankerIso: "2026-12-07" }).zeilen.find((x) => x.baustelle === "Nord"); expect(z.lohnFrei).toBe(30.5); expect(z.lohn).toBeGreaterThan(z.lohnFrei);
+  });
   it("zwei Personen, je eine Schicht : zwei VMA ; eine zu kurze Schicht : keiner", () => { expect(beide([block("Nord", "07:00-16:30", ["Probe Eins", "Probe Zwei"])])).toMatchObject({ lohn: 16, kosten: 16 }); expect(beide([block("Nord", "07:00-11:00", ["Probe Eins"])])).toMatchObject({ lohn: 0, kosten: 0 }); });
 });
 
@@ -78,5 +83,29 @@ describe("nach einem neuen Stundensatz rechnet auch dieses Gerät neu", () => {
       konditionenAnwenden([]); await warte(); expect(n).toBe(2);
       ab(); konditionenAnwenden([k]); await warte(); expect(n).toBe(2);
     } finally { ab(); konditionenAnwenden(null); }
+  });
+});
+
+describe("Arbeitgeberanteil : nur auf dem, was ihn trägt, und für jedes Profil gleich", () => {
+  const regeln = [{ name: "NZ", typ: "nacht", proz: 25, aktiv: true }, { name: "SZ", typ: "tag", tage: [6], proz: 50, aktiv: true }, { name: "SaZ", typ: "tag", tage: [5], proz: 20, aktiv: true }, { name: "FZ", typ: "feiertag", proz: 125, aktiv: true }];
+  it("Nacht, Sonntag und Feiertag sind frei ; Samstag, Überstunden und was über 25 € liegt nicht", async () => {
+    const { beitragsfreiVon: f } = await import("../../../lib/beitragsfrei1225.js"), z = (name, h, eur, x = {}) => [{ name, h, eur, ...x }];
+    expect(f(z("NZ", 8, 40), { regeln, rate: 20 })).toBe(40);
+    expect(f(z("SZ", 8, 80), { regeln, rate: 20 })).toBe(80);
+    expect(f(z("SaZ", 8, 32), { regeln, rate: 20 })).toBe(0);
+    expect(f(z("ÜZ", 2, 10, { typ: "ueberstunden" }), { regeln, rate: 20 })).toBe(0);
+    expect(f(z("NZ", 8, 60), { regeln, rate: 30 })).toBe(50);                                        // 8 h × 25 € × 25 %
+    expect(f(z("FZ", 8, 320), { regeln, rate: 20, datum: new Date(2026, 9, 3) })).toBe(200);         // 200 % gezahlt, 125 % frei
+    expect(f(z("FZ", 8, 320), { regeln, rate: 20, datum: new Date(2026, 11, 25) })).toBe(240);       // 25.12. : 150 %
+  });
+  it("aus der hinterlegten Summe gelesen : auf den Cent dieselben Kosten, auch für den Lohn ohne Baustelle", async () => {
+    const { agregatVon, mitLohnkosten } = await import("../lohnkosten.js"), { mitArbeitgeber, seauMitArbeitgeber } = await import("../arbeitgeberAnteil1224.js");
+    const zeile = (lohn, x = {}) => ({ baustelle: "Bau A", anzahl: 3, lohn, kosten: lohn, erloes: 500, gewinn: 500 - lohn, ...x, _ct: { lohn: lohn * 100, kosten: lohn * 100, erloes: 50000, gewinn: 50000 - lohn * 100 } }), S = (l) => ({ lohn: l, kosten: l, erloes: 500, gewinn: 500 - l });
+    const mit = { zeilen: [zeile(200, { lohnFrei: 60 })], summe: S(200) }, ohne = { zeilen: [zeile(0)], summe: S(0) }, ag = agregatVon(mit.zeilen, { buero: 1000, kategorien: 50 });
+    expect(ag["Bau A"]).toBe(20000);
+    const a = mitArbeitgeber(mit, 20), b = mitArbeitgeber(mitLohnkosten(ohne, ag).res, 20);
+    expect(a.zeilen[0].lohn).toBe(228); expect(b.zeilen[0].lohn).toBe(228); expect(b.zeilen[0].kosten).toBe(a.zeilen[0].kosten);
+    expect(b.summe.lohn).toBe(a.summe.lohn + seauMitArbeitgeber(1000, 20) + seauMitArbeitgeber(50, 20)); expect(b.summe.kosten).toBe(1488); expect(b.summe.gewinn).toBe(-988);
+    expect(b.summe.seaueSumme).toBe(1260); expect(b.summe.kostenJeBaustelle).toBe(228);
   });
 });

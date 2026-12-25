@@ -3,7 +3,7 @@ import { clean, euro } from "./format.js";
 // calendrier à un Einsatz, qui ne porte qu'un INDEX de jour (0..6) et le lundi de
 // sa semaine. Deux fabricants d'une même date finissent toujours par diverger.
 import { revDate, dayDate, isoDay, tagStart, tagEnde } from "./dates.js";
-import { lohnVoll, maByName, vmaRegelAm, mitUezTagesVorlauf, istEinsatz, konstatOffen } from "./lohn.js"; import { vmaJeTagSammler } from "./vmaJeTag1225.js";
+import { lohnVoll, ZUSCHLAG_DEF, maByName, vmaRegelAm, mitUezTagesVorlauf, istEinsatz, konstatOffen } from "./lohn.js"; import { vmaJeTagSammler } from "./vmaJeTag1225.js"; import { beitragsfreiVon } from "./beitragsfrei1225.js";
 import { allEinsaetze, weekEinsaetze, allEinsaetzeGemerkt } from "./woche.js"; import { weekEinsaetzeGemerkt } from "./weekEinsaetzeCache.js";   /* 23.12 : `planGemerkt` (geldGeteilt1223.js) : les semaines inchangées ne se redéplient pas */ import { lohnMineurAn, LOHN_MINEURS } from "./lohnMineurs.js";   // D1 (13.11) : lohn:uez_je_tag, AUS par défaut
 import { doppelzeilenVon } from "../modules/lohn/doppelzeile.js"; import { distanceKm } from "./geo.js"; import { durchziehen } from "./inSchritten1223.js";
 // R08 (02.09.2026, agents) : la SEULE porte autorisée vers une adresse de
@@ -549,7 +549,7 @@ export function buildGeld(data,fin,opts){return durchziehen(buildGeldSchritte(da
     const L=lohnVoll(sd,uezV.has(e.id)?{...e,uezVorlaufMin:uezV.get(e.id)}:e,e.date,istRec);lohnBy[e.id]=L.total;if(istRec&&istEinsatz(e,istRec,e.date).abrechnung)lohnEntschieden.add(e.id);zuBy[e.id]=L.zu.sum;netBy[e.id]=L.net;rateBy[e.id]=L.rate;
     const vmaR=vmaRegelAm(sd,e.date);
     if(vmaR.modus==="auszahlung"&&L.wirk&&L.wirk.lohn)vmaTage.dazu(e,L.net,vmaR);   // 25.12.2026 : je Person und Tag, wie der Lohn-Monat (vmaJeTag1225.js) ; je Schicht gerechnet fehlte er bei zwei kurzen Schichten und zählte bei zwei langen doppelt
-    lohnTeileBy[e.id]={grund:L.grund,zu:((L.zu&&L.zu.list)||[]).map(z=>({lohnart:z.lohnart,name:z.name,eur:z.eur})),
+    lohnTeileBy[e.id]={grund:L.grund,frei:beitragsfreiVon(L.zu&&L.zu.list,{regeln:((sd&&sd.zuschlaege)||ZUSCHLAG_DEF).regeln,rate:L.rate,datum:e.date}),zu:((L.zu&&L.zu.list)||[]).map(z=>({lohnart:z.lohnart,name:z.name,eur:z.eur})),
       vma:0,vmaLohnart:vmaR.lohnart};}for(const[id,x]of vmaTage.fertig())lohnTeileBy[id].vma=x;yield;
   const regAnrs=new Set(reg.filter(r=>!isRegStorno(r.status)).map(r=>r.anr).filter(Boolean));
   F.rechnungen.forEach(r=>{if(r.anr)regAnrs.add(clean(r.anr));});

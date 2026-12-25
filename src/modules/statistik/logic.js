@@ -779,7 +779,7 @@ export function baustellenBasis({ einsaetze = [], lohnBy = {}, fuelBy = {}, erlo
     const eTag = tagIsoVon(e.date);
     const teile = lohnTeile && lohnTeile[e.id]; person = String(e.maId || clean(e.name).toLowerCase() || e.id);
     if (teile) {
-      lohnLinie(row, lohnMonat, LOHNART_GRUNDLOHN, teile.grund, eTag);
+      row._freiEur = (row._freiEur || 0) + (+teile.vma || 0) + (+teile.frei || 0); lohnLinie(row, lohnMonat, LOHNART_GRUNDLOHN, teile.grund, eTag);   // 25.12.2026 : trägt keinen Arbeitgeberanteil (lib/beitragsfrei1225.js)
       for (const z of (teile.zu || [])) lohnLinie(row, lohnMonat, z.lohnart || LOHNART_GRUNDLOHN, z.eur, eTag);
       // BEFUND LNS-005 : le VMA versé est un coût de main-d'œuvre du chantier,
       // et il entre ici comme toute autre ligne de Lohnart — un arrondi par
@@ -816,7 +816,7 @@ export function baustellenBasis({ einsaetze = [], lohnBy = {}, fuelBy = {}, erlo
     row.tage = row._tage.size; if (row._kopfTage) row.kopfTage = row._kopfTage.size;
     let lohnCt = 0;
     const wiePaie = lohnSchalterAn(RENTABILITAET_WIE_PAIE); if (inCent) for (const c of inCent.get(row).values()) lohnCt += c; else for (const eur of row._lohnLinien.values()) lohnCt += ct(wiePaie ? geldLinie(eur) : eur);   // audit-1111 ⑩ (terrain ba-07 F8) : l'arrondi de la PAIE (geldLinie, lib/lohn.js) — 213,525 → 213,53 comme le Brutto, jamais 213,52
-    row.lohnCt = lohnCt;   if (wiePaie) row.lohnVmaCt = [...row._lohnLinien.entries()].reduce((a, [k, v]) => a + (row._vmaLa && row._vmaLa.has(k.split("|")[1]) ? (inCent ? inCent.get(row).get(k) || 0 : ct(geldLinie(v))) : 0), 0);   // audit-1111 ⑩ : la part VMA de `lohnCt`
+    row.lohnCt = lohnCt; row.lohnFreiCt = Math.min(lohnCt, ct(row._freiEur || 0));   if (wiePaie) row.lohnVmaCt = [...row._lohnLinien.entries()].reduce((a, [k, v]) => a + (row._vmaLa && row._vmaLa.has(k.split("|")[1]) ? (inCent ? inCent.get(row).get(k) || 0 : ct(geldLinie(v))) : 0), 0);   // audit-1111 ⑩ : la part VMA de `lohnCt`
     // R3.4 S1 : chaque ligne (mois, Lohnart) se rend à ses jours au centime —
     // la somme des jours vaut `ct(ligne)`, donc Σ jours = `lohnCt`.
     for (const [k, jt] of row._lohnTage || new Map()) {
@@ -1528,7 +1528,7 @@ export function rentabilitaetJeBaustelle({
     const sonstigeRestCt = r.sonstigeCt - (r.kfzCt || 0);   // R3.4 S2 : l'Unterkunft n'est plus dans `sonstigeCt`
     return {
       baustelle: r.baustelle, kunde: r.kunde, anr: r.anr,
-      lohn: eur2(r.lohnCt), kraftstoff: eur2(r.kraftstoffCt), ...(r.kraftstoffOffen ? { kraftstoffOffen: r.kraftstoffOffen } : {}), ...(lohnSchalterAn(RENTABILITAET_WIE_PAIE) ? { lohnVma: eur2(r.lohnVmaCt || 0) } : {}),   // audit-1111 ⑩ : le Lohn de la Rentabilität INCLUT le VMA versé — l'écran le dit
+      lohn: eur2(r.lohnCt), ...(r.lohnFreiCt ? { lohnFrei: eur2(r.lohnFreiCt) } : {}), kraftstoff: eur2(r.kraftstoffCt), ...(r.kraftstoffOffen ? { kraftstoffOffen: r.kraftstoffOffen } : {}), ...(lohnSchalterAn(RENTABILITAET_WIE_PAIE) ? { lohnVma: eur2(r.lohnVmaCt || 0) } : {}),   // audit-1111 ⑩ : le Lohn de la Rentabilität INCLUT le VMA versé — l'écran le dit
       material: eur2(r.materialCt), sonstige: eur2(r.sonstigeCt),
       pauschalUmlage: eur2(r.pauschalCt),
       unterkunft: eur2(unterkunftCt), kfz: eur2(kfzCt),
