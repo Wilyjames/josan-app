@@ -7,6 +7,7 @@
 //   · `verstanden` dit les cases comprises ; `frageStand` porte la question suivante (« und am Samstag? »).
 //  welt.fragen = { nom ou « nom|case » : { wert, stand } }, rempli par modules/assistent/wissen/fragenLaden.js. PUR ici.
 // ============================================================
+import { aehnlich, aehnlichSicher, zweiNahe } from "../../aehnlich1225.js";
 import { ansichtenVon } from "../../../roles.js";
 import { BUERO_PROFILE } from "../szenario.js";
 import { readFromKarte } from "../../../schalterKarte.js";
@@ -14,7 +15,7 @@ import { berlinTag } from "../../../dates.js";
 import { zielFuerId } from "../../../smart/katalogZiel1214.js";
 import { SMART_KATALOG } from "../../../smart/katalog.js";
 import { FRAGEN_NEU } from "../../../smart/katalogNeu1223.js";
-import { erkennen, istAuftrag, naechste, nameFinden, teile, flach, FIRMA } from "./erkennen.js";
+import { erkennen, istAuftrag, waereWenn, naechste, nameFinden, teile, flach, FIRMA } from "./erkennen.js";
 import { panne } from "../../selbstLesen1224.js"; import { LESER } from "./leser/index.js"; import { auftragAmEnde, rechtSetzen, themaWaehlen, themenNah, lose, sicher } from "../../themaWahl1224.js"; import { themaSatz } from "../../themenSatz1224.js"; import { freiFinden } from "./leser/frei.js";
 import { schreibRollen } from "../../../roles.js"; import { chipFuellen } from "../../chipSatz1225.js"; import { statFrage, statFolge, statSchluessel, brauchtGeld, brauchtStunden } from "./statFrage1224.js"; import { txt, liste, zeitpunkt, sehenKann, zeitraum, plusTage, datum } from "./werkzeug.js";
 import { bueroZiel } from "../../bueroVerstehen1224.js"; import { nachfrageFuer } from "./nachfrage1224.js"; import { geldSchluessel, geldUmleiten } from "./geldZeit1224.js"; import { betriebFrage, betriebFolge, betriebSchluessel, betriebStark, BETRIEB_STATT } from "./betriebFrage1225.js"; import { betriebRechte } from "../../../../modules/statistik/betriebLesen1225.js"; import { ausweg } from "./ausweg1224.js"; import { wasJetzt } from "./folgen.js"; import { loesungFuer } from "./loesung1224.js"; import { nurOffene } from "./leser/zahl1224.js"; export { folgeLesen, gemerkt } from "./faden1224.js";
@@ -264,12 +265,19 @@ export function freiStellen(text, kontext = null, welt = null, { roh = text } = 
   return id ? fragenStellen(`⇢${id} ${satzText}`, kontext, welt, { roh }) : loser();
 }
 
+/** MA-1 25.12 : keine Regel kennt die Wendung ; der Satz wird mit dem Satzbuch verglichen (aehnlich1225.js). Nur im Büro, nie für einen Auftrag. */
+const naheFragen = (text, kontext, welt) => { const q = txt(text).replace(/^⇢\S+\s*/, ""), drole = kontext && kontext.drole; return !drole || q.length < 5 || q.length > 260 || istAuftrag(q) || auftragAmEnde(q) || waereWenn(q) ? [] : aehnlich(q, woerterVon(welt || {}), drole, (id) => darfFrage(id, kontext)); };
+/** Sagt der Satz, was zu tun ist, bekommt er nie eine Auskunft als Antwort (« Kontrolle morgen streichen »). */
+const TU_ETWAS = /(?:^|[\s,])(?:mach\S*|streich\S*|stell|stelle|trag|trage|bestell|bestelle|nimm|nimmt|pack|schick|schicke|setz|setze|lösch\S*|gib|buch|buche|exportier\S*|abschließen|rückgängig|stopp?|vermerk\S*|erinner\S*|bitte\s+(?:in|auf|an)|ändern|eintragen|austragen|freigeben|raus\s+aus)(?=$|[\s,.!])/iu;
+export function naheStellen(text, kontext = null, welt = null, { roh = text } = {}) { const id = TU_ETWAS.test(roh) && !/\?\s*$/u.test(roh) ? null : aehnlichSicher(naheFragen(roh, kontext, welt)); return id ? fragenStellen(`⇢${id} ${roh}`, kontext, welt, { roh }) : null; }
+
 /** Rien n'est sûr : les questions les plus proches, à toucher, seulement celles que ce profil peut poser ; aucune : null (le refus d'hier). */
 export function fragenVorschlaege(text, kontext, welt = null) {
   const drole = (kontext && kontext.drole) || null, w = welt ? woerterVon(welt) : null, nah = istAuftrag(text) || auftragAmEnde(text) ? [] : themenNah(text, { woerter: w, ma: !drole, drole }), ganz = (d, l) => { const k = teile(d); return liste(l).find((n) => k.every((x) => teile(n).some((y) => y === x || y === x.replace(/s$/, "")))) || null; };
   const vor = [...new Set(nah.map((n) => { const N = { ...n.namen }; if (w) for (const [k, l] of [["P", w.personen], ["B", w.baustellen], ["K", w.kunden], ["H", w.haeuser]]) if (N[k]) N[k] = ganz(N[k], l) || N[k]; if (N.F) N.F = N.F.replace(/^./, (c) => c.toUpperCase()); if (N.J) N.J = N.J.replace(/(^|\s)(\p{L})/gu, (a, b, c) => b + c.toUpperCase()); return themaSatz(n.schluessel, N) || (KATALOG.get(n.id) || {}).satz || null; }).filter(Boolean))].slice(0, 2);
   const N = {}; if (w) { const W = teile(text); for (const [k, l] of [["P", w.personen], ["B", w.baustellen], ["K", w.kunden], ["H", w.haeuser], ["F", w.fahrzeuge], ["J", w.projekte], ["M", w.artikel]]) { const x = liste(l).length ? nameFinden(W, l) : null; if (x && x.wert) N[k] = x.wert; } }   // COORD, Punkt 3 : der Tag, die Person und der Ort, die schon gesagt sind, stehen im Vorschlag
   const mach = (l) => [...new Set(l.map((t) => chipFuellen(t, text, N)))].map((t) => ({ art: "frage", text: t, ersetzen: t }));
+  const nahe = zweiNahe(naheFragen(text, kontext, welt)).map((id) => (KATALOG.get(id) || {}).satz).filter(Boolean); if (nahe.length === 2) return mach([...new Set([...nahe, ...vor])].slice(0, 3));   // MA-1 25.12 : zuerst, was dem Satz am nächsten ist
   if (vor.length === 2) return mach(vor);
   const ids = naechste(text, { ma: !(kontext && kontext.drole), max: 6 }).filter((id) => darfFrage(id, kontext)).slice(0, 3);
   const alle = [...new Set([...vor, ...ids.map((id) => KATALOG.get(id).satz)])].slice(0, 3); return alle.length ? mach(alle) : null;
