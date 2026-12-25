@@ -136,3 +136,8 @@ select (select count(*) from pg_proc p where p.pronamespace = 'public'::regnames
 -- Z1 · 20261224016400 : attendu « 6 », puis « true »
 select (select count(*) from pg_proc p where p.pronamespace = 'public'::regnamespace and position('20261224016400' in p.prosrc) > 0) as einmal,
   has_function_privilege('authenticated', 'public.planspiel_zeilen_vergleich_alle_1225(text[])', 'execute') and not has_function_privilege('anon', 'public.planspiel_zeilen_vergleich_alle_1225(text[])', 'execute') as rechte;
+
+-- Z1 · 20261224016500, 016600, 016700 : attendu « 2 », « true », « Ersatz jetzt entscheiden »
+select (select count(*) from pg_proc p where p.pronamespace = 'public'::regnamespace and position('20261224016500' in p.prosrc) > 0) as faecher,
+  (select position('20261224016600' in p.prosrc) > 0 from pg_proc p where p.oid = 'public.signale_v2_vor_einfuegen()'::regprocedure) as berlin,
+  (select n.name from public.signal_namen_1223() n where n.typ = 'ersatz_eilt') as name;

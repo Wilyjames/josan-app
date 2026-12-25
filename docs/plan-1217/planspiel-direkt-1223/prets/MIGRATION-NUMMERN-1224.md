@@ -208,3 +208,6 @@ Prendre le prochain numéro libre, écrire sa ligne, pousser. Un numéro donné 
 | 20261224016000 | zwilling_erinnern_1224 (rappel groupé, une cloche par personne ; table fermée `zwilling_erinnert_1224`) | Z1, c4/z1-erinnern-1224, donné par COORD |
 | 20261224015800 | plaene_behalten_zwei_1224 (douze fonctions gardent leur plan ; Mein Zwilling, les absents à remplacer et les cloches retirées plus vite) | Z1, c4/z1-mein-zwilling-1224, donné par COORD |
 | 20261224016400 | einmal_rechnen_1225 (porteurs, droits de l'ouverture, tâches d'un Ablauf : calculés une fois) | Z1, c4/z1-einmal-rechnen-1224, donné par COORD |
+| 20261224016500 | ablauf_faecher_1225 (les tâches de chaque Ablauf dans leur propre casier) | Z1, c4/z1-memoire-1225 |
+| 20261224016600 | glocke_tag_berlin_1225 (la cloche sans identifiant suit le jour de Berlin) | Z1, c4/z1-memoire-1225 |
+| 20261224016700 | signal_name_ersatz_eilt_1225 (une ligne dans signal_namen_1223) | Z1, c4/z1-memoire-1225 |
