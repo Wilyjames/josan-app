@@ -8770,7 +8770,7 @@
    "appels": [
     "src/modules/dispoteam/components/DispoTeamPanel.jsx:371",
     "src/modules/dispoteam/komm/KommTeam.jsx:796",
-    "src/modules/dispoteam/komm/KommTeam.jsx:1020",
+    "src/modules/dispoteam/komm/KommTeam.jsx:1028",
     "src/modules/dispoteam/nachrichtenRepository.js:76",
     "src/modules/dispoteam/nachrichtenRepository.js:278"
    ],
@@ -8780,7 +8780,7 @@
      "cible": "dispo_nachricht_vermerken (gelesen, antwort_gesehen)"
     }
    ],
-   "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74 ; Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1070 ; Dispo-Team-Fenster › Gespräch (DispoTeamPanel.Gespraech) src/modules/dispoteam/components/DispoTeamPanel.jsx:313",
+   "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74 ; Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1078 ; Dispo-Team-Fenster › Gespräch (DispoTeamPanel.Gespraech) src/modules/dispoteam/components/DispoTeamPanel.jsx:313",
    "profil": "einsatzleiter",
    "droit": "src/lib/roles.js:1556 (schreiben.nachrichten, garde torWache(\"nachrichten\") src/modules/dispoteam/nachrichtenRepository.js:256)",
    "peutAussi": [
@@ -8982,7 +8982,7 @@
    "titre_de": "Frage eines Kollegen beantworten",
    "appels": [
     "src/modules/dispoteam/components/DispoTeamPanel.jsx:487",
-    "src/modules/dispoteam/komm/KommTeam.jsx:974",
+    "src/modules/dispoteam/komm/KommTeam.jsx:982",
     "src/modules/dispoteam/nachrichtenRepository.js:76",
     "src/modules/dispoteam/nachrichtenRepository.js:278"
    ],
@@ -9037,9 +9037,9 @@
    "appels": [
     "src/modules/dispoteam/components/DispoTeamPanel.jsx:489",
     "src/modules/dispoteam/components/DispoTeamPanel.jsx:490",
-    "src/modules/dispoteam/komm/KommTeam.jsx:980",
-    "src/modules/dispoteam/komm/KommTeam.jsx:981",
-    "src/modules/dispoteam/komm/KommTeam.jsx:982",
+    "src/modules/dispoteam/komm/KommTeam.jsx:988",
+    "src/modules/dispoteam/komm/KommTeam.jsx:989",
+    "src/modules/dispoteam/komm/KommTeam.jsx:990",
     "src/modules/dispoteam/nachrichtenRepository.js:76",
     "src/modules/dispoteam/nachrichtenRepository.js:278"
    ],
@@ -9363,7 +9363,7 @@
    "appels": [
     "src/modules/dispoteam/components/DispoGruppe.jsx:57",
     "src/modules/dispoteam/komm/KommTeam.jsx:803",
-    "src/modules/dispoteam/komm/KommTeam.jsx:1002",
+    "src/modules/dispoteam/komm/KommTeam.jsx:1010",
     "src/modules/dispoteam/gruppe.js:207",
     "src/modules/dispoteam/gruppe.js:228",
     "src/modules/dispoteam/gruppe.js:235"
@@ -9374,7 +9374,7 @@
      "cible": "dispo_gruppe_vermerken (gelesen)"
     }
    ],
-   "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74 ; Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1070 ; Dispo-Team-Fenster › Gruppe Dispo (DispoGruppe) src/modules/dispoteam/components/DispoGruppe.jsx:29",
+   "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74 ; Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1078 ; Dispo-Team-Fenster › Gruppe Dispo (DispoGruppe) src/modules/dispoteam/components/DispoGruppe.jsx:29",
    "profil": "einsatzleiter",
    "droit": "supabase/migrations/20261106150100_dispoteam_gruppe.sql:155 (dispo_gruppe_* : membre du groupe Dispo = compte Dispo actif, auth.uid())",
    "peutAussi": [
@@ -9498,7 +9498,7 @@
    "titre_de": "Ganzes Team stummschalten / Stummschaltung aufheben",
    "appels": [
     "src/modules/dispoteam/components/DispoGruppe.jsx:88",
-    "src/modules/dispoteam/komm/KommTeam.jsx:965",
+    "src/modules/dispoteam/komm/KommTeam.jsx:973",
     "src/modules/dispoteam/gruppe.js:224",
     "src/modules/dispoteam/gruppe.js:228",
     "src/modules/dispoteam/gruppe.js:237"
@@ -9579,7 +9579,7 @@
    "id": "dispoteam.gruppeProfilSetzen",
    "titre_de": "Name, Beschreibung und Bild des Ganzen Teams ändern",
    "appels": [
-    "src/modules/dispoteam/komm/KommTeam.jsx:1267",
+    "src/modules/dispoteam/komm/KommTeam.jsx:1275",
     "src/modules/dispoteam/komm/DispoGruppeProfil.jsx:40",
     "src/modules/dispoteam/gruppe.js:183",
     "src/modules/dispoteam/gruppe.js:228",
@@ -9608,7 +9608,7 @@
    "id": "dispoteam.gruppeErinnerungErledigt",
    "titre_de": "Erinnerung im Ganzen Team als erledigt markieren",
    "appels": [
-    "src/modules/dispoteam/komm/KommTeam.jsx:976",
+    "src/modules/dispoteam/komm/KommTeam.jsx:984",
     "src/modules/dispoteam/kommServer.js:24",
     "src/modules/dispoteam/kommServer.js:193",
     "src/modules/dispoteam/gruppe.js:220"
@@ -9751,7 +9751,7 @@
    "titre_de": "« Alle Mitarbeiter » als gelesen vermerken",
    "appels": [
     "src/modules/dispoteam/komm/KommTeam.jsx:807",
-    "src/modules/dispoteam/komm/KommTeam.jsx:999"
+    "src/modules/dispoteam/komm/KommTeam.jsx:1007"
    ],
    "ecrit": [
     {
@@ -9759,7 +9759,7 @@
      "cible": "team_alle_gelesen_setzen (teamServer.alleGelesen)"
     }
    ],
-   "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74 ; Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1070",
+   "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74 ; Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1078",
    "profil": "einsatzleiter",
    "droit": "supabase/migrations/20261108202200_team_t2i_alle_mitarbeiter.sql:135 (team_alle_gelesen_setzen, team_alle_mitglied)",
    "peutAussi": [
@@ -9834,7 +9834,7 @@
    "id": "dispoteam.alleErledigt",
    "titre_de": "Erinnerung in « Alle Mitarbeiter » als erledigt markieren (persönlich)",
    "appels": [
-    "src/modules/dispoteam/komm/KommTeam.jsx:975",
+    "src/modules/dispoteam/komm/KommTeam.jsx:983",
     "src/modules/dispoteam/kommServer.js:24",
     "src/modules/dispoteam/kommServer.js:168"
    ],
@@ -9947,7 +9947,7 @@
    "id": "dispoteam.alleProfilSetzen",
    "titre_de": "Name und Bild von « Alle Mitarbeiter » ändern",
    "appels": [
-    "src/modules/dispoteam/komm/KommTeam.jsx:1270"
+    "src/modules/dispoteam/komm/KommTeam.jsx:1278"
    ],
    "ecrit": [
     {
@@ -10060,7 +10060,7 @@
    "id": "dispoteam.teamGruppeVerlassen",
    "titre_de": "Team-Gruppe verlassen",
    "appels": [
-    "src/modules/dispoteam/komm/KommTeam.jsx:967"
+    "src/modules/dispoteam/komm/KommTeam.jsx:975"
    ],
    "ecrit": [
     {
@@ -10134,7 +10134,7 @@
    "id": "dispoteam.teamGruppeBestaetigen",
    "titre_de": "Nachricht mit Lesebestätigung bestätigen",
    "appels": [
-    "src/modules/dispoteam/komm/KommTeam.jsx:978"
+    "src/modules/dispoteam/komm/KommTeam.jsx:986"
    ],
    "ecrit": [
     {
@@ -10172,7 +10172,7 @@
    "titre_de": "Team-Gruppe als gelesen vermerken",
    "appels": [
     "src/modules/dispoteam/komm/KommTeam.jsx:653",
-    "src/modules/dispoteam/komm/KommTeam.jsx:1004",
+    "src/modules/dispoteam/komm/KommTeam.jsx:1012",
     "src/modules/dispoteam/kommServer.js:24",
     "src/modules/dispoteam/kommServer.js:129"
    ],
@@ -10182,7 +10182,7 @@
      "cible": "team_gruppe_gelesen_setzen"
     }
    ],
-   "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74 ; Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1070",
+   "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74 ; Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1078",
    "profil": "einsatzleiter",
    "droit": "supabase/migrations/20261108260950_team_gruppen_liste.sql:44 (team_gruppe_gelesen_setzen)",
    "peutAussi": [
@@ -10211,7 +10211,7 @@
    "id": "dispoteam.nachrichtAnheften",
    "titre_de": "Nachricht im Ganzen Team oder Direktchat anheften / lösen",
    "appels": [
-    "src/modules/dispoteam/komm/KommTeam.jsx:969",
+    "src/modules/dispoteam/komm/KommTeam.jsx:977",
     "src/modules/dispoteam/kommServer.js:24",
     "src/modules/dispoteam/kommServer.js:202"
    ],
@@ -10227,7 +10227,7 @@
    ],
    "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74 (Nachrichtenmenü)",
    "profil": "teamleiter",
-   "droit": "src/modules/dispoteam/komm/KommTeam.jsx:969 (rechtOderStandard schreiben.chat_anheften, standard master/chefin/teamleiter) ; supabase/migrations/20261108240000_team_dispo_anheften.sql:226",
+   "droit": "src/modules/dispoteam/komm/KommTeam.jsx:977 (rechtOderStandard schreiben.chat_anheften, standard master/chefin/teamleiter) ; supabase/migrations/20261108240000_team_dispo_anheften.sql:226",
    "peutAussi": [
     "chefin",
     "master"
@@ -10252,7 +10252,7 @@
    "id": "dispoteam.umfrageAnlegen",
    "titre_de": "Umfrage in einem Dispo-Faden erstellen",
    "appels": [
-    "src/modules/dispoteam/komm/KommTeam.jsx:972",
+    "src/modules/dispoteam/komm/KommTeam.jsx:980",
     "src/modules/dispoteam/kommServer.js:24",
     "src/modules/dispoteam/kommServer.js:219",
     "src/modules/dispoteam/komm/KommMenue.jsx:51"
@@ -10292,7 +10292,7 @@
    "id": "dispoteam.umfrageAbstimmen",
    "titre_de": "In einer Umfrage abstimmen",
    "appels": [
-    "src/modules/dispoteam/komm/KommTeam.jsx:970",
+    "src/modules/dispoteam/komm/KommTeam.jsx:978",
     "src/modules/dispoteam/kommServer.js:24",
     "src/modules/dispoteam/kommServer.js:233"
    ],
@@ -10332,7 +10332,7 @@
    "id": "dispoteam.umfrageBeenden",
    "titre_de": "Eigene Umfrage beenden",
    "appels": [
-    "src/modules/dispoteam/komm/KommTeam.jsx:971",
+    "src/modules/dispoteam/komm/KommTeam.jsx:979",
     "src/modules/dispoteam/kommServer.js:24",
     "src/modules/dispoteam/kommServer.js:239"
    ],
@@ -10371,7 +10371,7 @@
    "id": "dispoteam.terminZusagen",
    "titre_de": "Termin im Faden zusagen / Zusage zurückziehen",
    "appels": [
-    "src/modules/dispoteam/komm/KommTeam.jsx:973",
+    "src/modules/dispoteam/komm/KommTeam.jsx:981",
     "src/modules/dispoteam/kommServer.js:24",
     "src/modules/dispoteam/kommServer.js:245"
    ],
@@ -10522,7 +10522,7 @@
    "id": "dispoteam.dmStummSchalten",
    "titre_de": "Direktchat stummschalten / aufheben",
    "appels": [
-    "src/modules/dispoteam/komm/KommTeam.jsx:966",
+    "src/modules/dispoteam/komm/KommTeam.jsx:974",
     "src/modules/dispoteam/komm/dmStumm.js:11",
     "src/modules/dispoteam/komm/dmStumm.js:17",
     "src/modules/dispoteam/komm/dmStumm.js:21"
@@ -10566,7 +10566,7 @@
    "id": "dispoteam.chatArchivieren",
    "titre_de": "Chat für mich archivieren / zurückholen",
    "appels": [
-    "src/modules/dispoteam/komm/KommTeam.jsx:1036",
+    "src/modules/dispoteam/komm/KommTeam.jsx:1044",
     "src/modules/dispoteam/komm/chatArchiv.js:17",
     "src/modules/dispoteam/komm/chatArchiv.js:26",
     "src/modules/dispoteam/komm/chatArchiv.js:32"
@@ -10581,7 +10581,7 @@
      "cible": "demo:team-chat-archiv (DEMO)"
     }
    ],
-   "ecran": "Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1070",
+   "ecran": "Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1078",
    "profil": "einsatzleiter",
    "droit": "supabase/migrations/20261109112000_komm12_chat_archiv.sql:52 (personnel)",
    "peutAussi": [
@@ -10610,7 +10610,7 @@
    "id": "dispoteam.chatMerken",
    "titre_de": "Chat anheften oder zu Favoriten hinzufügen (für mich)",
    "appels": [
-    "src/modules/dispoteam/komm/KommTeam.jsx:1041",
+    "src/modules/dispoteam/komm/KommTeam.jsx:1049",
     "src/modules/dispoteam/komm/chatMerker.js:19",
     "src/modules/dispoteam/komm/chatMerker.js:62"
    ],
@@ -10620,7 +10620,7 @@
      "cible": "team_chat_merker_setzen"
     }
    ],
-   "ecran": "Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1070",
+   "ecran": "Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1078",
    "profil": "einsatzleiter",
    "droit": "supabase/migrations/20261109112300_komm12_chat_merker.sql:40 (personnel, 3 au plus)",
    "peutAussi": [
@@ -10690,7 +10690,7 @@
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/dispoteam/komm/MaFaden.jsx:44",
+     "ou": "src/modules/dispoteam/komm/MaFaden.jsx:46",
      "quoi": "mitteilungNotif an ma:<id> (notificationsRepository.sendeAlle, best-effort)",
      "devrait": false
     }
@@ -10704,7 +10704,7 @@
    "id": "dispoteam.maNachrichtSenden",
    "titre_de": "Nachricht an einen Mitarbeiter senden (Thema)",
    "appels": [
-    "src/modules/dispoteam/komm/MaFaden.jsx:41"
+    "src/modules/dispoteam/komm/MaFaden.jsx:43"
    ],
    "ecrit": [
     {
@@ -10712,7 +10712,7 @@
      "cible": "state:msgs (setMsgs, App.jsx)"
     }
    ],
-   "ecran": "Team › Mitarbeiter-Faden (MaFaden) src/modules/dispoteam/komm/MaFaden.jsx:22",
+   "ecran": "Team › Mitarbeiter-Faden (MaFaden) src/modules/dispoteam/komm/MaFaden.jsx:23",
    "profil": "einsatzleiter",
    "droit": "src/lib/roles.js:1028 (ROLE_TOPICS : thèmes permis du profil) ; setter state:msgs (App.jsx setMsgs)",
    "peutAussi": [
@@ -10742,9 +10742,9 @@
    "id": "dispoteam.maFadenGelesen",
    "titre_de": "Nachrichten eines Mitarbeiters als gelesen vermerken",
    "appels": [
-    "src/modules/dispoteam/komm/MaFaden.jsx:30",
-    "src/modules/dispoteam/komm/KommTeam.jsx:1009",
-    "src/modules/dispoteam/komm/KommTeam.jsx:1031"
+    "src/modules/dispoteam/komm/MaFaden.jsx:31",
+    "src/modules/dispoteam/komm/KommTeam.jsx:1017",
+    "src/modules/dispoteam/komm/KommTeam.jsx:1039"
    ],
    "ecrit": [
     {
@@ -10752,7 +10752,7 @@
      "cible": "state:msgs (rd:true, setMsgs)"
     }
    ],
-   "ecran": "Team › Mitarbeiter-Faden src/modules/dispoteam/komm/MaFaden.jsx:22 ; Team › Chat-Menü / Linkes Menü src/modules/dispoteam/komm/KommTeam.jsx:1077",
+   "ecran": "Team › Mitarbeiter-Faden src/modules/dispoteam/komm/MaFaden.jsx:23 ; Team › Chat-Menü / Linkes Menü src/modules/dispoteam/komm/KommTeam.jsx:1085",
    "profil": "einsatzleiter",
    "droit": "src/lib/roles.js:1028 (ROLE_TOPICS) ; setter state:msgs",
    "peutAussi": [
@@ -10781,7 +10781,7 @@
    "id": "dispoteam.baustellenChatGelesen",
    "titre_de": "Baustellen-Chat als gelesen markieren",
    "appels": [
-    "src/modules/dispoteam/komm/KommTeam.jsx:1012"
+    "src/modules/dispoteam/komm/KommTeam.jsx:1020"
    ],
    "ecrit": [
     {
@@ -10789,7 +10789,7 @@
      "cible": "chatRepository.alsGelesen"
     }
    ],
-   "ecran": "Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1070",
+   "ecran": "Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1078",
    "profil": "einsatzleiter",
    "droit": "src/lib/roles.js:198 (DISPO_ALLOW showroom = vue Team, tous les profils Dispo ; RPC personnelle auth.uid())",
    "peutAussi": [
@@ -10818,7 +10818,7 @@
    "id": "dispoteam.postfachArchivieren",
    "titre_de": "Unterhaltung des Abteilungs-Postfachs archivieren",
    "appels": [
-    "src/modules/dispoteam/komm/KommTeam.jsx:1133"
+    "src/modules/dispoteam/komm/KommTeam.jsx:1141"
    ],
    "ecrit": [
     {
@@ -10865,7 +10865,7 @@
    "id": "dispoteam.anforderungenErinnern",
    "titre_de": "Alle überfälligen Anforderungen erinnern",
    "appels": [
-    "src/modules/dispoteam/komm/KommTeam.jsx:1158"
+    "src/modules/dispoteam/komm/KommTeam.jsx:1166"
    ],
    "ecrit": [
     {
@@ -10947,7 +10947,7 @@
    "titre_de": "Mitteilungen (Glocke) als gelesen markieren",
    "appels": [
     "src/modules/dispoteam/komm/KommTeam.jsx:810",
-    "src/modules/dispoteam/komm/KommTeam.jsx:1138",
+    "src/modules/dispoteam/komm/KommTeam.jsx:1146",
     "src/modules/dispoteam/komm/KommRubriken.jsx:56"
    ],
    "ecrit": [
@@ -21294,12 +21294,12 @@
     {
      "geste": "dispoteam.chatArchivieren",
      "profil": "einsatzleiter",
-     "ecran": "Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1070"
+     "ecran": "Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1078"
     },
     {
      "geste": "dispoteam.chatMerken",
      "profil": "einsatzleiter",
-     "ecran": "Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1070"
+     "ecran": "Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1078"
     },
     {
      "geste": "dispoteam.dmStummSchalten",
@@ -21314,7 +21314,7 @@
     {
      "geste": "dispoteam.baustellenChatGelesen",
      "profil": "einsatzleiter",
-     "ecran": "Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1070"
+     "ecran": "Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1078"
     },
     {
      "geste": "dispoteam.mitteilungGelesen",
@@ -21380,12 +21380,12 @@
     {
      "geste": "dispoteam.maFadenGelesen",
      "profil": "einsatzleiter",
-     "ecran": "Team › Mitarbeiter-Faden src/modules/dispoteam/komm/MaFaden.jsx:22"
+     "ecran": "Team › Mitarbeiter-Faden src/modules/dispoteam/komm/MaFaden.jsx:23"
     },
     {
      "geste": "dispoteam.maNachrichtSenden",
      "profil": "einsatzleiter",
-     "ecran": "Team › Mitarbeiter-Faden (MaFaden) src/modules/dispoteam/komm/MaFaden.jsx:22"
+     "ecran": "Team › Mitarbeiter-Faden (MaFaden) src/modules/dispoteam/komm/MaFaden.jsx:23"
     }
    ],
    "weiter": [],
@@ -25432,7 +25432,7 @@
   },
   {
    "ecran": "Mitarbeiter-Faden (MaFaden)",
-   "ou": "src/modules/dispoteam/komm/MaFaden.jsx:22",
+   "ou": "src/modules/dispoteam/komm/MaFaden.jsx:23",
    "profils_vue": [
     "master",
     "chefin",

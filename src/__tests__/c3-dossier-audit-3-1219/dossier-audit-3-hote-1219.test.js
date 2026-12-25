@@ -7,7 +7,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, it, expect } from "vitest";
-import { HOTE, vorher, diffFremd, basis, hoteDiff, prodSha, ESSAI_REF } from "./_hoteKomplemente.js";
+import { HOTE, vorher, diffFremd, blockZeilen, basis, hoteDiff, prodSha, ESSAI_REF } from "./_hoteKomplemente.js";
 
 const WURZEL = path.resolve(__dirname, "../../..");
 const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");
@@ -37,7 +37,7 @@ for (const [name, { datei, liste }] of Object.entries(HOTE)) {
   describe(`${name} : seulement ses compléments connus`, () => {
     it("chaque complément présent exactement une fois ; le diff depuis la base ne porte que la liste ; aucun complément superflu", () => {
       const t = lies(datei);
-      expect(vorher(t, liste, name).split("\n")).toHaveLength(t.split("\n").length);
+      expect(vorher(t, liste, name).split("\n")).toHaveLength(t.split("\n").length - blockZeilen(liste));
       const d = echt(datei);
       expect(d.length, `${name} : le lot doit avoir changé ce fichier`).toBeGreaterThan(0);
       expect(diffFremd(d, liste)).toEqual([]);

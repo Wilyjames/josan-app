@@ -4,8 +4,8 @@
 //  Épinglé, pastille du jour, lieu : team-b2.css (jetons MA seuls). Données : maSakraAnsicht.
 //  Le Sakra écrit au canal ; en viewAs (nurLesen) rien ne part et la saisie dit pourquoi.
 // ============================================================
-import { Fragment } from "react";
-import { TeamB2Icon as I } from "./teamB2Icons.jsx";
+import { Fragment, useRef } from "react";
+import { TeamB2Icon as I } from "./teamB2Icons.jsx"; import TeamAnhang from "../chat/components/TeamAnhang.jsx"; import { FADEN_SAKRA, ohneDateiname } from "../chat/teamAnhang1225.js";   // Z3 25.12. : photo et document dans le canal
 import WaEmoji from "../chat/components/WaEmoji.jsx";   // HOTFIX 10.11 (Proprietaire) : la saisie comme WhatsApp — 🙂 à gauche dans la pilule
 // MA-13 · 09.11.2026 : le MÊME rendu de message que les autres fils de Team MA
 import NachrichtText from "../maTeamB1/NachrichtText.jsx";
@@ -13,7 +13,8 @@ import NachrichtText from "../maTeamB1/NachrichtText.jsx";
 export const NUR_LESEN_SENDEN = "Nur lesen: Aus dieser Ansicht wird nichts gesendet.";
 
 export default function TeamSakra({ ansicht: a, text = "", laeuft = false, hinweis = null, nurLesen = false,
-  onText = () => {}, onSenden = () => {}, onZurueck = undefined }) {
+  datei = null, onDatei = null, onText = () => {}, onSenden = () => {}, onZurueck = undefined }) {
+  const wahl = useRef(null);
   if (!a) return null;
   const gesperrt = nurLesen || laeuft;
   return (
@@ -32,7 +33,7 @@ export default function TeamSakra({ ansicht: a, text = "", laeuft = false, hinwe
             <div className={"mx-bm" + (n.mein ? " me mx-me" : "")} data-mid={n.id}>
               {!n.mein && n.erste && <div className="mx-who" style={{ color: n.farbe }}>{n.wer}{n.rolle && <small>{" · " + n.rolle}</small>}</div>}
               <div className="mx-bb">
-                <span className="mx-txt"><NachrichtText text={n.text} /></span>
+                <span className="mx-txt">{(n.anhaenge || []).map((x) => <TeamAnhang key={x.id} ort={FADEN_SAKRA} id={x.id} a={x} />)}<NachrichtText text={ohneDateiname(n.text, (n.anhaenge || [])[0])} /></span>
                 {n.bezug && <span className="mx-b2-ort"><I id="ort" />{n.bezug}</span>}
                 <span className="mx-tm2">{n.zeit}</span>
               </div>
@@ -44,12 +45,16 @@ export default function TeamSakra({ ansicht: a, text = "", laeuft = false, hinwe
       {nurLesen ? (
         <div className="mx-ro" role="note" title={NUR_LESEN_SENDEN}><I id="schloss" />{"Nur lesen · aus dieser Ansicht wird nichts gesendet"}</div>
       ) : (
-      <form className="mx-comp mx-wa-comp" onSubmit={(e) => { e.preventDefault(); if (text.trim() && !nurLesen) onSenden(text); }}>
+      <>{datei && <div className="tanh-band" data-anker="team.sakra.anhang.band"><span><b>{"Anhang"}</b> <small>{datei.name}</small></span>
+        <button type="button" aria-label="Anhang entfernen" disabled={laeuft} onClick={() => onDatei(null)}>{"✕"}</button></div>}
+      <form className="mx-comp mx-wa-comp" onSubmit={(e) => { e.preventDefault(); if ((text.trim() || datei) && !nurLesen) onSenden(text); }}>
         <WaEmoji gesperrt={gesperrt} onWahl={(x) => onText(String(text || "") + x)} />
         <input type="text" value={text} onChange={(e) => onText(e.target.value)} disabled={gesperrt} aria-label="Nachricht"
           title={nurLesen ? NUR_LESEN_SENDEN : undefined} placeholder={nurLesen ? "Nur lesen" : "Nachricht"} />
-        <button type="submit" className="mx-sendb" aria-label="Senden" disabled={gesperrt || !text.trim()}><I id="senden" /></button>
-      </form>
+        {onDatei && <><button type="button" className="mx-ib0 mx-wa-klammer" aria-label="Foto oder Dokument anhängen" title="Foto oder Dokument anhängen" disabled={gesperrt} onClick={() => wahl.current && wahl.current.click()} data-anker="team.sakra.anhang"><I id="klammer" /></button>
+          <input ref={wahl} type="file" hidden data-anker="team.sakra.datei" onChange={(e) => { const f = e.target.files && e.target.files[0]; if (f) onDatei(f); e.target.value = ""; }} /></>}
+        <button type="submit" className="mx-sendb" aria-label="Senden" disabled={gesperrt || !(text.trim() || datei)}><I id="senden" /></button>
+      </form></>
       )}
     </div>
   );

@@ -16,7 +16,7 @@ import { fileURLToPath } from "node:url";
 
 const RACINE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const ZIEL = "src/modules/planspiel1215/lesen/pupitre.gen.json";
-const DOMAENEN = ["verw", "plan", "terrain", "res", "komm", "netz", "geld", "ln", "projekte", "notation"];
+const DOMAENEN = ["verw", "plan", "terrain", "res", "komm", "netz", "geld", "ln", "projekte", "notation", "lohn"];   // lohn : 25.12. (ordre du Chef) : la paie se règle dans tous les modes, l'écran montre donc ses vrais plafonds
 const TUEREN = ["vernetzung:admin_tuer_1217", "vernetzung:entwurf_objekt_1217", "vernetzung:ich_1217"];
 const PROFILE = ["chefin", "master", "teamleiter", "einsatzleiter", "unterkunft", "fahrgemeinschaft", "statistiker", "projektmanager", "lohn", "kraftstoff", "fuhrpark", "verwaltung", "material", "lnb", "qm"];
 

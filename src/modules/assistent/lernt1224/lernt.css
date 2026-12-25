@@ -37,5 +37,5 @@
 .wlt .wlt-stand { display: flex; flex-wrap: wrap; gap: var(--sp-4) var(--sp-6, 2.5rem); margin: var(--sp-3) 0 var(--sp-4); }
 .wlt .wlt-stand div { display: flex; flex-direction: column; min-width: 8rem; }
 .wlt .wlt-stand dt, .wlt .wlt-stand small { font-size: var(--fs-sm); color: var(--tx-muted); }
-.wlt .wlt-stand dd { margin: 0; font-size: 1.75rem; line-height: 1.2; font-weight: 600; font-variant-numeric: tabular-nums; }
-.wlt .wlt-zwischen { margin: var(--sp-5, 1.5rem) 0 0; font-size: 1rem; }
+.wlt .wlt-stand dd { margin: 0; font-size: var(--fs-4xl); line-height: 1.2; font-weight: 600; font-variant-numeric: tabular-nums; }
+.wlt .wlt-zwischen { margin: var(--sp-5, 1.5rem) 0 0; font-size: var(--fs-lg); }
