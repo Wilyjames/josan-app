@@ -20,6 +20,11 @@ describe("O5 : qui n'a pas encore répondu, et combien de Zusagen", () => {
     const o = (id, antwortFehlt) => ({ id, stufe: "bestaetigung", zustand: "offen", ...(antwortFehlt ? { antwortFehlt } : {}) });
     expect(zusagenOffen([o("a", []), o("b", ["x"]), o("c")]).map((x) => x.id)).toEqual(["b", "c"]);
   });
+  it("une Schicht refusée et déjà passée ne laisse rien d'ouvert ; à venir, elle bloque (JUMEAU-2, 25.12.)", () => {
+    expect(urteil([s(1, true), p("abgelehnt")], [s(4, false), p("bestaetigt")]).zustand).toBe("ok");
+    expect(urteil([s(1, true), p("abgelehnt")], [s(4, false), p("offen")]).zustand).toBe("offen");
+    expect(urteil([s(1, true), p("bestaetigt")], [s(4, false), p("abgelehnt")]).zustand).toBe("blockiert");
+  });
   it("le cas dit les Zusagen et les Schichten", async () => {
     const w = faelleWelt("2026-12-22"), leute = w.werte.BAU.mitarbeiter.m.objekte, otto = leute.find((x) => x.name === "Otto Offen"), sid = otto.links[0];
     otto.antwortFehlt = [sid]; leute.push({ ...otto, id: "mitarbeiter:p2", name: "Ida Offen", stunden: 5 });
