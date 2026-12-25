@@ -68,7 +68,7 @@ const LOESEN = (() => {
     if (getan && f.beweis && f.beweis.stand === 'offen') return getan + (z.knoepfe ? `<div class="loes-haupt">${knoepfeT(z)}</div>` : '');   /* nachgelesen und noch offen: die Knöpfe kommen zurück */
     if (getan && !(f.einzeln && L(z.rest).length)) return getan;   /* nach dem Knopf einer Zeile bleibt oben der Knopf für die übrigen */
     if (getan) return getan + (z.knoepfe ? `<div class="loes-haupt">${knoepfeT(z)}</div>` : '');
-    if (!z.knoepfe) return ''; const hs = Object.values(z.schon).filter(q => heute(q.am)), n = hs.length, b = z.knoepfe[0], neu = Object.values(z.schon).sort((a, c) => (a.am < c.am ? 1 : -1))[0];
+    if (!z.knoepfe) return f && f.zurueckgenommen ? `<p class="loes-w" role="status">${rein(f.text)}</p>` : ''; const hs = Object.values(z.schon).filter(q => heute(q.am)), n = hs.length, b = z.knoepfe[0], neu = Object.values(z.schon).sort((a, c) => (a.am < c.am ? 1 : -1))[0];
     return `<div class="loes-haupt">${knoepfeT(z)}</div>${lerntT(z)}${f && !f.ok && !f.zurueckgenommen ? (f.nicht.length ? nichtT(f.nicht) : `<p class="loes-w nein" role="status">${rein(f.text)}</p>`) : z.satz ? `<p class="loes-w">${rein(z.satz)}</p>` : n ? `<p class="loes-w">${n === z.dinge.length ? 'Heute schon ' + tat(hs) : `${n} von ${z.dinge.length} heute schon ${tat(hs)}`}, zuletzt von ${rein(neu.von)}.</p>` : b && !(DOS.an && z.knoepfe.length > 1 && !z.mehr && !(f && f.zurueckgenommen)) /* was der volle Knopf bewirkt, steht hinter „Mehr“ und beim Zeigen am Knopf */ ? `<p class="loes-w">${f && f.zurueckgenommen ? rein(f.text).replace(/\.$/, '') + '. ' : ''}${rein(b.wirkung)}</p>` : ''}`;
   }
   function innenZ(z, d) {
@@ -141,6 +141,8 @@ const LOESEN = (() => {
   });
   /* „Rückgängig“ kam von anderer Stelle (Tafel Smart, nach dem Neuladen): Hier steht das alte Ergebnis nicht weiter */
   const vergiss = nr => { MIT = MIT.filter(q => q.fertig.nr !== nr); for (const z of Z.values()) if (z.fertig && z.fertig.nr === nr) { L(z.fertig.getan).forEach(x => { delete z.schon[x]; WEG.delete(z.u + '|' + x); }); z.fertig = null; z.knoepfe = null; senden('loesung-lesen', { ursache: z.u, dinge: z.dinge, lernt: true }, { z, art: 'lesen' }); malen(z); } };
-  return { vergiss, neu: malen, da, zone, zeile, bleibt, dinge, ruht, offen, raus, nimm: l => { MIT = L(l).filter(x => x.fertig); L(l).forEach(x => L(x.weg).forEach(q => WEG.set(q[0], q[1]))); }, sorte: so => { const q = quelle(); return (q && q.s && q.s[so]) || ''; }, zonen: Z };
+  /* Was in den letzten zwei Minuten hier getan wurde, für ein Fenster, das nach der neuen Lesung wieder aufgeht: [{ u, ids }] */
+  const frisch = u => MIT.filter(q => q.fertig.ok && Date.now() - q.fertig.um < 120000 && (!u || q.u === u)).map(q => ({ u: q.u, ids: q.ids }));
+  return { vergiss, frisch, neu: malen, da, zone, zeile, bleibt, dinge, ruht, offen, raus, nimm: l => { MIT = L(l).filter(x => x.fertig); L(l).forEach(x => L(x.weg).forEach(q => WEG.set(q[0], q[1]))); }, sorte: so => { const q = quelle(); return (q && q.s && q.s[so]) || ''; }, zonen: Z };
 })();
 window.LOESEN = LOESEN;
