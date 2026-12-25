@@ -168,6 +168,7 @@ Compte à ce stade : **données vraiment lues 2 · champs lus et vides 1 (« noc
 | Fahrgemeinschaft : Zusage d'un passager, voiture sans TÜV, proposition dépassée, problème signalé, voiture manquante | seulement « Aufgabe an … » | cinq vrais boutons, joués dans la base. Sans retour : une voiture sans TÜV ne revient pas, et un Vorschlag tant que sa corbeille est éteinte | app abe41340885 | **fermé** |
 | « Plan senden » | « Dein Profil darf das nicht schreiben », alors que si | la réponse déjà lue n'est plus effacée par une autre lecture ; joué : « Plan an 1 Person gesendet » | app abe41340885 | **fermé** |
 | « Ist ausgezogen », « Startadresse eintragen », « Fahrt eintragen » | jamais joués au banc | les trois joués, écrits et repris | app abe41340885 | **fermé** |
-| « Uhrzeit: fehlt » sur une Baustelle | classé « Zusage fehlt » ; la Schicht, elle, a le bon bouton | — | — | **ouvert** |
-| « Anderes Auto nehmen » après un échange de voiture repris | la voiture libre ne se proposait plus ; joué dans un monde neuf, c'est bon | à regarder : la reprise laisse peut-être un jour occupé | — | **ouvert** |
+| « Uhrzeit: fehlt » sur une Baustelle | classé « Zusage fehlt » ; à sa vraie cause, écrit et repris depuis la Baustelle | — | app 8fde5db1de0, page bf4e8d51588 | **fermé** |
+| « Anderes Auto nehmen » après un échange de voiture repris | la voiture libre ne se proposait plus | le jour où elle est rendue ne compte plus comme occupé (même règle que « Fährt heute ») ; l'enchaînement échange puis reprise n'est pas rejoué | app 8fde5db1de0 | **corrigé, à rejouer** |
 | Une Aufgabe seule | sa carte dit « 5 Aufgaben sind überfällig · Dran: Fuhrpark » : c'est la phrase du groupe | — | — | **ouvert** |
+| V3 : après « alle erinnern », seulement « 6-mal: … » | on ne savait ni combien, ni qui, ni quoi faire | « Noch 6 offen », la raison, les noms, un bouton pour tous les autres | page bf4e8d51588 | **fermé** |
