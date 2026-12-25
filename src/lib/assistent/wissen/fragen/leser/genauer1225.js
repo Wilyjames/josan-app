@@ -81,7 +81,19 @@ function meisteStunden(x) {
   if (!r.length) return satz(`${vor}${wo}: Niemand hat dort eine Schicht im Plan.`, [], { ziel: PLAN }); const oben = r.filter((e) => Math.abs(e.h - r[0].h) < 0.05).map((e) => e.name);
   return satz(`${vor}${wo[0].toUpperCase()}${wo.slice(1)}: Am meisten gearbeitet ${oben.length > 1 ? "haben" : "hat"} ${oben.length > 1 ? `${oben.slice(0, -1).join(", ")} und ${oben.at(-1)}` : oben[0]}, ${oben.length > 1 ? "je " : ""}${std(r[0].h)} in ${zahlWort(r[0].n, "Schicht", "Schichten")}.`, r.map((e) => ({ text: `${e.name}: ${std(e.h)}`, ziel: PLAN })), { ziel: PLAN, max: 20, grenze: "Aus dem Wochenplan, ohne Pausen." });
 }
+/** « wie lange arbeiten wir schon in Testdorf » : der erste Tag dort und wie viele Arbeitstage seitdem. */
+function seitWannDort(x) {
+  if (!x.f.baustelle || !sagt(x, "#seitwann")) return null; const l = [...new Set(schichtenIn(x, { von: "2000-01-01", bis: x.heute }).filter((e) => istOrt(x, e.baustelle) && (!e.wirk || e.wirk.zaehlt)).map((e) => e.iso))].sort();
+  return l.length ? satz(`${x.f.baustelle}: seit ${datum(l[0])}, bis heute ${zahlWort(l.length, "Arbeitstag", "Arbeitstage")}.`, [], { ziel: PLAN, grenze: "Aus dem Wochenplan, so weit er hier geladen ist." }) : satz(`${x.f.baustelle}: Bis heute war dort keine Schicht im Plan.`, [], { ziel: PLAN });
+}
+/** « was kostet uns ein Tag in Musterstadt » : dieselben Kosten wie auf der Seite, geteilt durch die Arbeitstage dort. */
+function kostenJeTag(x, a) {
+  if (!a || !x.f.baustelle || !gesagt(x, / (?:ein|einen|pro|je|jeder|jeden) (?:arbeits)?tag /) || !gesagt(x, / (?:kost\w*|teuer) /)) return a; const m = /(-?[\d.]+,\d\d) €/u.exec(txt(a.kopf)), j = /(\d{4})/u.exec(txt(a.kopf)); if (!m || !j || !x.q.plan) return a;
+  const z = x.f.zeit.genannt ? zeitraum(x.f) : { von: `${j[1]}-01-01`, bis: x.heute }, T = new Set(schichtenIn(x, { von: z.von, bis: z.bis < x.heute ? z.bis : x.heute }).filter((e) => istOrt(x, e.baustelle) && (!e.wirk || e.wirk.zaehlt)).map((e) => e.iso)).size, k = Number(m[1].replace(/\./gu, "").replace(",", ".")); if (!T || !(k > 0)) return a;
+  return { ...a, kopf: `${x.f.baustelle}: im Schnitt ${euro(k / T)} am Tag.`, kern: undefined, zeilen: [{ text: `${txt(a.kopf)}`, ziel: { view: "rentab" } }, { text: `${zahlWort(T, "Arbeitstag", "Arbeitstage")} im Plan`, ziel: PLAN }, ...liste(a.zeilen)], grenze: `Alle bekannten Kosten, geteilt durch die Tage mit Schicht.${a.grenze ? ` ${txt(a.grenze)}` : ""}` };
+}
 const ZUSATZ = {
+  "wi-f35": (x, lies) => kostenJeTag(x, lies(x)),
   "wi-f1": (x, lies) => jeBaustelle(x, lies) || lies(x),
   "wi-f2": (x, lies) => jeBaustelle(x, lies) || lies(x),
   "unt-f10": (x, lies) => unterkunftJahr(x) || lies(x),
@@ -90,9 +102,9 @@ const ZUSATZ = {
   "pro-f10": (x, lies) => kundeVomOrt(x) || lies(x),
   "plan-f23": (x, lies) => (sagt(x, "#brauchtort") && funktionenAm(x)) || lies(x),
   "nb-f1": (x, lies) => letzteSchicht(x) || lies(x),
-  "plan-f40": (x, lies) => meisteStunden(x) || stundenGesamt(x) || lies(x),
+  "plan-f40": (x, lies) => seitWannDort(x) || meisteStunden(x) || stundenGesamt(x) || lies(x),
   "pro-f3": (x, lies) => stundenGesamt(x) || lies(x),
   "qm-f10": (x, lies) => mitMangel(x, lies(x)),
 };
-const GERN = { "wi-f1": ["projekteListe"], "wi-f2": ["projekteListe"], "plan-f22": ["antraege"], "pro-f10": ["projekteListe"], "plan-f40": ["projekteListe"] };
+const GERN = { "wi-f1": ["projekteListe"], "wi-f2": ["projekteListe"], "plan-f22": ["antraege"], "pro-f10": ["projekteListe"], "plan-f40": ["projekteListe"], "wi-f35": ["plan"] };
 export const mitGenauer = (alle) => Object.fromEntries(Object.entries(ZUSATZ).filter(([id]) => alle[id]).map(([id, z]) => { const L = alle[id]; return [id, { ...L, ...(GERN[id] ? { gern: [...new Set([...(L.gern || []), ...GERN[id].filter((n) => !(L.braucht || []).includes(n))])] } : {}), leser(x) { return z(x, (y) => L.leser.call(L, y)); } }]; }));
