@@ -18,7 +18,7 @@ export const TUEREN = {
   async aufgabeZurueck({ id, dinge }, wer) {
     const repo = await koordination(), s = await repo.uebersicht({ drole: wer.drole }); if (!s || s.leseFehler) return nichts(dinge, "Gerade nicht gelesen. Es wurde nichts geändert.");
     const t = L(s.todos).find((x) => x.id === id); if (!t) return nichts(dinge, "Diese Aufgabe gibt es nicht mehr."); if (!["offen", "zugewiesen"].includes(t.status)) return nichts(dinge, "Diese Aufgabe wird schon bearbeitet.");
-    await repo.todoLoeschen(id, RUECK, { rolle: wer.drole }); const { aufgabeZugewiesenId } = await import("../../../modules/notifications/aufgabeZugewiesenId.js"); try { await (await glocke()).zurueckziehen(aufgabeZugewiesenId(id, t.besitzerRolle)); } catch { /* die Aufgabe ist weg ; ihre Meldung führt dann ins Leere, mehr nicht */ } return { getan: dinge, nicht: [], text: `Aufgabe zurückgenommen, ${uhr(wer.jetzt)}`, zurueck: null };
+    await repo.todoLoeschen(id, RUECK, { rolle: wer.drole, eigene: true }); const { aufgabeZugewiesenId } = await import("../../../modules/notifications/aufgabeZugewiesenId.js"); try { await (await glocke()).zurueckziehen(aufgabeZugewiesenId(id, t.besitzerRolle)); } catch { /* die Aufgabe ist weg ; ihre Meldung führt dann ins Leere, mehr nicht */ } return { getan: dinge, nicht: [], text: `Aufgabe zurückgenommen, ${uhr(wer.jetzt)}`, zurueck: null };
   },
   async hinweisGeben({ dinge, an, ursache, namen }, wer) {
     if (!DIENST[an]) return nichts(dinge, "Dafür gibt es keinen Dienst."); const id = `zwilling-hinweis:${ursache}:${wer.jetzt.getTime().toString(36)}`;
