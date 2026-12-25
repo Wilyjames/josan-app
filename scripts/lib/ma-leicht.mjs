@@ -22,7 +22,7 @@
 import { parseAst } from "vite";
 import fs from "node:fs";
 import path from "node:path";
-import { appSchneiden, umwegeSparen, indexAufloesen, leserNamen, leserUmschreiben, LESER, APP_DISPO, APP_MA, APP_SPAET, WIRKEN } from "./app-teile.mjs";   // START-APP-TEILE 24.12.2026 : App.jsx en quatre morceaux
+import { appSchneiden, umwegeSparen, indexAufloesen, leserNamen, leserSpaeter, leserUmschreiben, LESER, APP_DISPO, APP_MA, APP_SPAET, WIRKEN } from "./app-teile.mjs";   // START-APP-TEILE 24.12.2026 : App.jsx en quatre morceaux
 
 export const MA_LEICHT_AN = () => typeof process !== "undefined" && !!process.env && process.env.VITE_PERF_MA_LEICHT_1223 === "an";
 
@@ -184,7 +184,8 @@ export function maLeichtPlugin({ wurzel = process.cwd(), an = MA_LEICHT_AN() } =
   const lies = (s) => fs.readFileSync(W + s, "utf8");
   // qui lit encore un nom dans App.jsx : les écrans connus (LESER) avec leur morceau, tout autre fichier au noyau
   const gelesen = () => { const aus = { kern: [], dispo: [], ma: [], spaet: [] }; for (const f of fs.readdirSync(W + "/src", { recursive: true })) { const s = "/src/" + norm(f); if (!/\.jsx?$/.test(s) || /__tests__|\.test\./.test(s)) continue;
-    const c = lies(s); if (/from\s*"[^"]*\/legacy\/App\.jsx"/.test(c)) aus[LESER[s] || "kern"].push(...leserNamen(c).map((x) => x.name)); } return aus; };
+    const c = lies(s); if (/from\s*"[^"]*\/legacy\/App\.jsx"/.test(c)) aus[LESER[s] || "kern"].push(...leserNamen(c).map((x) => x.name));
+    if (s !== MA_LADER && !APP_LADER.includes(s) && /import\(\s*"[^"]*\/legacy\/App\.jsx"/.test(c)) aus[LESER[s] || "kern"].push(...leserSpaeter(c).flatMap((x) => x.namen)); } return aus; };   // 25.12 : aussi les noms pris au clic
   const appTeile = () => app || (app = { quelle: lies(APP), ...appSchneiden(umschreiben(appQuelle(lies(APP), (q) => lies0(ziel(APP, q))), APP, G.get(APP), relativ(APP, TOR)).code, { wirken: WIRKEN, gelesen: gelesen() }) });
   const sammel = (von, roh) => { const liste = [...new Map(roh.map((x) => [x.key, x])).values()]; return liste.map((x, i) => `import { ${x.name} as t${i} } from ${JSON.stringify(relativ(von, x.quelle))};`).join("\n")
     + `\nexport const TEILE = { ${liste.map((x, i) => `${JSON.stringify(x.key)}: t${i}`).join(", ")} };\n`; };
