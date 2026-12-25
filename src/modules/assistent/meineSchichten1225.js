@@ -1,4 +1,4 @@
-// WILY · DIE SCHICHTEN EINER PERSON (aus maHeute.js, unverändert, A5, 25.12.2026). Eine eigene Datei : maFrage1225.js braucht sie, ohne alle Karten der Mitarbeiter zu laden. PUR.
+// Eigene Datei (MA-3, 25.12.2026) : maHeute.js liest voll1224/ma.js, und ma.js führt zurück zu maFrage1225.js. Mit dem Import von dort startete ma.js halb geladen.
 import { weekEinsaetze } from "../../lib/woche.js"; import { dayDate, revDate } from "../../lib/dates.js";
 
 /** Les Schichten de CETTE personne dans les semaines lues, datées, triées.

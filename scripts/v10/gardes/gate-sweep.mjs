@@ -2748,8 +2748,15 @@ export function gruendePrueferVon(wurzel = SRC) {
 //  qui s'appelle `monatPruefen` sans rien verifier n'entre pas, et
 //  `lnZeitraumVerriegelt` entre parce que son corps consulte le verrou.
 // ============================================================
+//
+//  25.12.2026 (A6) — UN NOM NE VAUT QUE LA OU IL S'ATTEINT. `schreiben` est ne le 24.12. dans u-plan-tueren.js et porte le
+//  verrou du mois ; auditMappe.js, nachrichtenRepository.js et la regle des documents ont CHACUN leur propre `schreiben`,
+//  sans mois : seize cellules CLOSED MONTH passaient de « ohne » a un vert faux (la messagerie du bureau « gelee par la
+//  paie »). Une fonction non exportee ne vaut donc que dans SON fichier ; une exportee, partout sauf dans un fichier qui
+//  definit lui-meme ce nom sans le verrou. `fuer(datei)` rend l'expression de ce fichier.
+// ============================================================
 export function monatsPrueferVon(wurzel = SRC) {
-  const namen = new Set();
+  const da = new Map();   // nom → { frei : exportee quelque part, orte : fichiers dont la definition porte le verrou }
   for (const p of quellDateien(wurzel)) {
     const text = readFileSync(p, "utf8");
     if (!IDIOM.monat.test(text)) continue;
@@ -2762,6 +2769,14 @@ export function monatsPrueferVon(wurzel = SRC) {
     // de la maison — jamais par une fenetre de soixante lignes, qui deborde
     // sur la voisine et ramasse `const q = (` parce qu'un verrou passe plus
     // bas (premier essai du 16.10 : 311 noms, dont `a`, `S` et `ws`).
+    // Une seconde definition sur la meme ligne (`export const …; export async function monatZu(…)`, lohn/repository.js) echappe
+    // a `hilfsFunktionen` : on la lit ici, corps borne par ses accolades.
+    const alles = nz.join("\n");
+    for (const m of alles.matchAll(/;[ \t]*export (?:(?:async )?function (\w{4,})\s*\(|const (\w{4,})\s*=\s*(?:async\s*)?\([^()]*\)\s*=>)/g)) {
+      const name = m[1] || m[2]; let i = alles.indexOf("{", m[1] ? alles.indexOf(")", m.index) : m.index + m[0].length), n = 0; if (i < 0) continue; const ab = i;
+      for (; i < alles.length; i++) { if (alles[i] === "{") n++; else if (alles[i] === "}" && --n === 0) break; }
+      if (IDIOM.monat.test(alles.slice(ab, i))) { const x = da.get(name) || { frei: false, orte: new Set() }; da.set(name, x); x.orte.add(p); x.frei = true; }
+    }
     for (const [name, fn] of hilfsFunktionen(zeilen, nz)) {
       if (name.length < 4) continue;                  // ni `q`, ni `ab`, ni `st`
       // UN CORPS A ACCOLADES, et la raison est mesuree : `hilfsFunktionen`
@@ -2771,12 +2786,20 @@ export function monatsPrueferVon(wurzel = SRC) {
       // `gleich`, `akteurName`, `WhatsAppExport`.
       if (!/\{/.test(nz[fn.zeile - 1] || "")) continue;
       const koerper = nz.slice(fn.zeile - 1, fn.bis).join("\n");
-      if (IDIOM.monat.test(koerper)) namen.add(name);
+      if (!IDIOM.monat.test(koerper)) continue;
+      const x = da.get(name) || { frei: false, orte: new Set() }; da.set(name, x); x.orte.add(p);
+      if (/^\s*export\b/.test(nz[fn.zeile - 1] || "") || new RegExp(`\\bexport\\s*\\{[^}]*\\b${name}\\b`).test(text)) x.frei = true;
     }
   }
   // La porte elle-meme ne s'auto-satisfait pas : `hilfsFunktionen` ne lit que
   // les fonctions de premier niveau, jamais les methodes d'un magasin.
-  return namen.size ? new RegExp("\\b(?:" + [...namen].join("|") + ")\\s*\\(") : null;
+  const je = new Map();
+  return { fuer(datei) {
+    if (je.has(datei)) return je.get(datei);
+    const text = readFileSync(datei, "utf8"), eigen = (n) => new RegExp(`\\b(?:function|const|let|var)\\s+${n}\\b`).test(text);
+    const namen = [...da].filter(([n, x]) => x.orte.has(datei) || (x.frei && !eigen(n))).map(([n]) => n);
+    const re = namen.length ? new RegExp("\\b(?:" + namen.join("|") + ")\\s*\\(") : null; je.set(datei, re); return re;
+  } };
 }
 
 /** LES APPELS D'UNE PORTE DEPUIS UN AUTRE FICHIER. Une porte déclarée
@@ -2954,7 +2977,7 @@ function balayenMit(wurzel, opt) {
       tore.push(...portenAusRepo(repo, {
         zeilen, nz, objekte, funktionen, wachen, glocken, wacheAlias, fremdRecht,
         rel, p, text, rufer, monatsModule, ohneSpur, gruendePruefer, rechtePruefer,
-        monatsPruefer, opt, huelle,
+        monatsPruefer: monatsPruefer.fuer(p), opt, huelle,
       }));
     }
   }
@@ -2978,7 +3001,7 @@ function balayenMit(wurzel, opt) {
     tore.push(...portenAusRepo(repo, {
       zeilen, nz, objekte, funktionen, wachen, glocken, wacheAlias, fremdRecht,
       rel, p: repo.datei, text, rufer, monatsModule, ohneSpur, gruendePruefer, rechtePruefer,
-      monatsPruefer, opt, huelle,
+      monatsPruefer: monatsPruefer.fuer(repo.datei), opt, huelle,
     }));
   }
   tore.sort((a, b) => (a.modul + a.porte).localeCompare(b.modul + b.porte));
@@ -3341,6 +3364,11 @@ export const KRITERIEN = JSON.stringify({
     "jsxGesehen", "zweiterKlickZustand", "kennungStabil", "rueckwegGemessen",
     "fassadeSchreibt", "monatSoeur", "appuiOhneFenster", "reinerEntscheid",
     "korpusOhneRang", "anhaengenGeklammert", "harteLoeschung", "nurLesenGarde",
+    //  · `monatErreichbar` (25.12.2026, A6) — le nom d'un appui au verrou du mois ne vaut que la ou il s'atteint
+    //    (son fichier, ou une exportation) : `monatsPrueferVon`. Mesure : seize verts faux ecartes avant d'entrer
+    //    (messagerie, Audit-Mappe, regle des documents), CINQ verts faux retires (nachtragTerrain, dont `pruefen`
+    //    juge le DROIT et portait le nom d'un autre `pruefen`).
+    "monatErreichbar",
     //  · `rueckwegGrenze` (18.10, train 4) — la declaration @rueckweg ne
     //    deborde plus sur la porte voisine : la lecture remonte depuis la
     //    porte, traverse vides et commentaires, et la premiere ligne de CODE

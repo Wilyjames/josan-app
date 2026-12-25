@@ -38,7 +38,7 @@ const AUFTRAG = /^(?:bitte )?(?:trag|mach|leg|setz|schreib|schick|sag|gib|bestel
 /** Chaque règle : (t : la phrase aplatie, d : { roh, p : la personne, zeit }) → « ⇢id … » ou null. */
 const REGELN = [
   // la santé : la date chez qui la lit déjà à l'écran, jamais un avis médical
-  (t, d) => (ARZT.test(t) && !/\bneu gultig\b/.test(t) ? Z("pers-f1", `vorsorge ${(/\bg ?(\d\d)\b/.exec(t) || [])[1] ? `G${/\bg ?(\d\d)\b/.exec(t)[1]} ` : ""}${d.p ? "" : d.zeit}`, d.p) : null),
+  (t, d) => (ARZT.test(t) && !/\bneu gultig\b|\bunfall/.test(t) ? Z("pers-f1", `vorsorge ${(/\bg ?(\d\d)\b/.exec(t) || [])[1] ? `G${/\bg ?(\d\d)\b/.exec(t)[1]} ` : ""}${d.p ? "" : d.zeit}`, d.p) : null),
   (t, d) => (/\b(?:krankmeldung|bescheinigung|attest|au|zettel)\b.*\bfehl|\bfehl\w*\b.*\b(?:krankmeldung(?:en)?|attest|bescheinigung (?:vom|von einem) arzt|arztliche bescheinigung|au)\b|\bkrank\w* ohne (?:schein|zettel|attest|au|bescheinigung|krankmeldung)\b/.test(t) ? Z("pers-f22", d.zeit, d.p) : null),
   // Anträge
   (t, d) => (/\burlaubsantr\w+\b/.test(t) && /\b(?:liegen|liegt|rum|offen\w*|da|warte\w*|neue?|noch)\b/.test(t) && !/\b(?:abgelehnt|genehmigt|von mir)\b/.test(t) ? Z("pers-f6", "nur Urlaub", d.p) : null),

@@ -1,5 +1,6 @@
 // JOSAN · Fragen des Katalogs, die ohne Antwort blieben (S1-FRAGEN, 24.12.2026) : Kilometerstand, Werkstatt, ausgegebene Schutzausrüstung, verschickte Leistungsnachweise, Verpflegung, abgelegte Abrechnung,
 // unwirksame Maßnahme, Kosten eines Monats ; und für den Mitarbeiter sein Material, seine Schutzausrüstung und seine Nummern. Was die App nicht führt, sagt die Antwort: nie eine 0 dafür.
+import { rechnungen } from "./geld1224.js";
 import { KEINE_RECHNUNG } from "./mehrGeld.js";
 import { letztesProtokoll, ereignisTypLabel, statusInfo } from "../../../../../modules/fuhrpark/logic.js";
 import { nkSichtbarFuer, nkStatus } from "../../../../audit/nichtkonformitaeten.js";
@@ -101,8 +102,9 @@ export const REST = {
   },
   "wi-f9": { titel: "Kosten eines Monats", quelle: "Statistik (Kosten-Inventar): alle Kostenpositionen der Abteilungen", ansicht: "statkosten", braucht: ["wirtschaftKosten"], gern: ["plan"], leser: monatsKostenAntwort },
   "wi-f10": {   // « offen » heißt in der ganzen App: noch nicht bezahlt (zahlen.js) ; Beträge nennt Josan hier nicht
-    titel: "Offene Rechnungen", quelle: "Rechnungsausgang", ansicht: ["finanzen", "ln"], braucht: ["rechnungen"],
+    titel: "Offene Rechnungen", quelle: "Rechnungsausgang", ansicht: ["finanzen", "ln"], braucht: ["rechnungen"], gern: ["projekteListe"],
     leser(x) {
+      if (x.f.kunde) return rechnungen(x);   // Z0 25.12 : « Kunde Eins: Keine Rechnung ist offen » war falsch ; die Rechnung nennt oft nur die Baustelle, das Projekt nennt den Kunden
       const ziel = { view: (x.menu || []).includes("finanzen") ? "finanzen" : "ln" }, nurSpaet = /berf(ä|a)llig/.test(x.f.text || ""), passt = (r) => istOrt(x, r.baustelle) && (!x.f.kunde || r.kunde.toLowerCase() === x.f.kunde.toLowerCase());
       if (!liste(x.q.rechnungen).length) return KEINE_RECHNUNG(ziel);
       const da = liste(x.q.rechnungen).filter(passt), spaet = da.filter((r) => r.stufe === "ueberfaellig").sort((a, b) => a.faellig.localeCompare(b.faellig)), wartet = da.filter((r) => r.stufe === "offen").sort((a, b) => (a.faellig || "9").localeCompare(b.faellig || "9")), l = nurSpaet ? spaet : [...spaet, ...wartet], wo = x.f.kunde || x.f.baustelle ? `${x.f.kunde || x.f.baustelle}: ` : "";

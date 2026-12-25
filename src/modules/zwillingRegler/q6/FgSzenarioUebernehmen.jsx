@@ -10,7 +10,7 @@
 //  Clé zwilling:q6_konzept_1213 — AUS : rien n'est rendu (FgSzenarien d'hier, à l'octet). Aucun nom ne part au serveur :
 //  seulement une empreinte des groupes.
 // ============================================================
-import { useEffect, useState } from "react";
+import { anzeigeTag } from "../../../lib/dates.js"; import { useEffect, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { q6An } from "./schalter.js";
 import { fgAnalyse } from "../../fahrgemeinschaft/logic.js";
@@ -37,7 +37,7 @@ export function FgSzenarioUebernehmen({ erg, eingabeBauen, regeln = {}, porten =
     setLaeuft(true);
     try {
       const ein = eingabeBauen();
-      const x = await fgFragen({ s, eingabe: ein, analyse, P: await P(), titel: `${tt("Fahrgemeinschaft")} ${ein.baustelle} · ${ein.datum} · ${tt("Szenario")} ${s.id}` });
+      const x = await fgFragen({ s, eingabe: ein, analyse, P: await P(), titel: `${tt("Fahrgemeinschaft")} ${ein.baustelle} · ${anzeigeTag(ein.datum)} · ${tt("Szenario")} ${s.id}` });
       if (x.refus) await refus(x.refus);
       else if (x.id) setRueck({ id: x.id, s, gruppen: x.gruppen });
       else setRueck({ text: x.text, ton: "warn" });
