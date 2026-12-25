@@ -20,7 +20,6 @@ export const SCHRITT_HAUS = Object.freeze({
   async lohn5() { const m = await import("../../../modules/assistent/voll1224/geldLohnA5.js"); return { datev: m.LOHN5_GESTEN.find((g) => g.id === "datev-datei").lesen, tueren: m.lohn5Tueren() }; },
   async monatText(m) { return (await import("../../../modules/assistent/voll1224/geldHilfe.js")).monatText(m); },
   async pnr() { const [{ datevPnrPruefliste }, { datevPrueflingeZeilen }, { datevPnrSetzen }] = await Promise.all([import("../../datevPersonalnr.js"), import("../../../modules/lohn/lohnBereichFiche.js"), import("../../../modules/assistent/voll1224/personalAkte.js")]); return { fehlt: (D) => datevPnrPruefliste(datevPrueflingeZeilen(D.sd, L(D.res && D.res.rows)), D.sd).filter((x) => x.maId), setzen: datevPnrSetzen }; },
-  async personId(sd, A) { return A.maId || (await import("../../../modules/lohn/lohnGruppeMaId.js")).lohnZeileFreigabeId(sd, A.name, A); },
   async kraftstoff() { return (await import("../../../modules/kraftstoff/repository.js")).kraftstoffRepository; },
   async fuhrpark() { return (await import("../../../modules/lohn/fuhrparkAbzug.js")).fuhrparkAbzugRepository; },
   async antraege() { return import("../../../modules/antraege/logic.js"); },

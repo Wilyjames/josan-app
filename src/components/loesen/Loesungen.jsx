@@ -18,7 +18,7 @@ import { bilanz } from "../../lib/zwilling/bilanz1225.js";
 import DatumFeld from "../DatumFeld.jsx"; import ZeitFeld from "../ZeitFeld.jsx"; import JosanWahl from "../../modules/gemeinsam/JosanWahl.jsx";
 import DossierStand from "./DossierStand.jsx"; import { dossierAn } from "./schalter.js";
 import { beweisLegen, beweisNeu, beweisWeg, einmalDruecken, erledigtAbonnieren, erledigtLegen, erledigtLesen, laeuftHier, laeuftSetzen, schluessel } from "./erledigt.js";
-import Beweis, { Schritte } from "./Beweis.jsx";
+import WoWeiter from "./WoWeiter.jsx"; import Beweis, { Schritte } from "./Beweis.jsx";
 import "../../modules/smart/loesen1224.css"; import "./loesungen.css";
 
 /** So viele Vorschläge stehen als Knöpfe da : ein Tipp, fertig ; darüber eine Auswahlliste. */
@@ -118,7 +118,7 @@ function Stelle({ wer, ursache, alle: roh, onErledigt, klein = false, kleid = "l
   };
   const los = (k, eingabe = "") => lauf(k.id, () => tueren.ausfuehren({ ursache, loesung: k.id, dinge, eingabe, wer: tueren.werJetzt() }), (r) => {
     if (r.neu && lebt.current) setLage((l) => ({ nr: l.nr + 1, geht: l.geht }));   // der Plan war inzwischen anders, neu gerechnet : die Knöpfe nennen jetzt die nächste Lösung
-    if (r.getan.length) { erledigtLegen(ort, r); beweisLegen(ort, r, (b) => { if (b.stand === "offen" && onErledigt) onErledigt({ getan: [], nicht: b.offen, text: b.satz, wiederOffen: true }); }); setAuf(null); } else setSatz({ text: r.text, nein: true, nicht: r.nicht.length > 1 || (r.nicht[0] && r.nicht[0][1] !== r.text) ? r.nicht : [] });
+    if (r.getan.length) { erledigtLegen(ort, r); beweisLegen(ort, r, (b) => { if (b.stand === "offen" && onErledigt) onErledigt({ getan: [], nicht: b.offen, text: b.satz, wiederOffen: true }); }); setAuf(null); } else if (r.weiter || r.oeffnen) { setAuf(null); setSatz({ text: r.text, nein: false, nicht: [], weiter: r.weiter || null, oeffnen: r.oeffnen || null }); } else setSatz({ text: r.text, nein: true, nicht: r.nicht.length > 1 || (r.nicht[0] && r.nicht[0][1] !== r.text) ? r.nicht : [] });
   });
   const zurueck = () => lauf("zurueck", () => tueren.zuruecknehmen(fertig.zurueck, fertig.getan, tueren.werJetzt()), (r) => { if (r.getan.length) { beweisWeg(ort); erledigtLegen(ort, null); setSatz({ text: r.text, nein: false, nicht: r.nicht }); } else setSatz({ text: r.text, nein: true, nicht: [] }); });
   const druck = (k) => { setSatz(null); if ((k.eingabe && k.eingabe.length) || k.bestaetigen) setAuf((x) => (x && x.id === k.id ? null : k)); else { setAuf(null); los(k); } };
@@ -155,6 +155,7 @@ function Stelle({ wer, ursache, alle: roh, onErledigt, klein = false, kleid = "l
       {auf ? <Eingabe key={auf.id} k={auf} ursache={ursache} dinge={dinge} tueren={tueren} laeuft={!!laeuft} los={los} zu={() => setAuf(null)} /> : klein || vorn || satz ? null : dossierAn() ? <DossierStand ursache={ursache} dinge={dinge} wer={wer} nach={gerechnet} neu={() => setRunde((n) => n + 1)} knopf={haupt.id} wirkung={haupt.wirkung} ohneWirkung={einzeln} /> : einzeln ? null : <p className="loes-w">{haupt.wirkung}</p>}
       {satz ? <p className={satz.nein ? "loes-w nein" : "loes-w"} role="status">{satz.text}</p> : null}
       {satz && satz.nicht.length ? <Offen nicht={satz.nicht} dinge={dinge} /> : null}
+      {satz && (satz.weiter || satz.oeffnen) ? <WoWeiter weiter={satz.weiter} oeffnen={satz.oeffnen} drole={wer.drole} Loesungen={Loesungen} tueren={tueren} /> : null}
     </div>
   );
 }

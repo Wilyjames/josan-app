@@ -33,6 +33,7 @@ export const LOHN_HAUS = Object.freeze({
   async freigaben() { return (await import("../../../modules/assistent/voll1224/geldLohnA5.js")).lohn5Tueren(); },
   async abrechnen(p) { return (await import("../../../modules/lohn/stunden1224/setzen.js")).gruppeAbrechnen(p); },
   async zeitbefund() { return (await import("../../../modules/zeitbefund/repository.js")).zeitbefundRepository; },
+  async personId(sd, A) { return A.maId || (await import("../../../modules/lohn/lohnGruppeMaId.js")).lohnZeileFreigabeId(sd, A.name, A); },
   async koordination() { return (await import("../../../modules/koordination/repository.js")).koordinationRepository; },
 });
 export async function lohnLesen(H, wer) { let M; try { M = await H.monat(wer.drole); } catch (e) { console.warn("[loesen-lohn]", wort(e).slice(0, 160)); return null; } return M && M.D && M.D.darf !== false && M.kette ? M : null; }
@@ -77,6 +78,9 @@ const montagVon = (iso) => { const d = new Date(`${iso}T12:00:00Z`); d.setUTCDat
 
 // ---------- der nächste Schritt ----------
 const BEI = { abwesenheit: ["verwaltung", "die Verwaltung"], stunden: ["einsatzleiter", "die Einsatzleitung"] };
+const hin = (geste, monat) => (geste ? { ...geste, monat } : null);
+/** Wem in diesem Lohn-Monat der Stundensatz fehlt, die meisten Schichten zuerst ; das Ding ist das der Statistik (u-lohn-schritte.js#satzDing) : ein Knopf je Person. */
+async function ohneSatz(H, D) { const l = []; for (const A of L(D.res && D.res.rows).filter((x) => +x.ohneSatz > 0)) { const id = txt(await H.personId(D.sd, A)); if (id) l.push({ id: `lohnschritt:satz:${id}:${D.monat}-01`, name: txt(A.name), grund: "Stundensatz fehlt", n: +A.ohneSatz }); } return l.sort((a, b) => b.n - a.n || a.name.localeCompare(b.name, "de")).map(({ n: _n, ...d }) => d); }
 async function schritt({ dinge }, wer, H) {
   if (!darf(wer)) return nichts(dinge, KEIN_RECHT); const M = await lohnLesen(H, wer); if (!M) return nichts(dinge, UNGELESEN);
   const gewaehlt = L(dinge).map(lohnDing).find((x) => x.art === "schritt"), K = M.kette, akt = K.aktuell && typeof K.aktuell === "object" ? K.aktuell.id : K.aktuell, s = L(K.schritte).find((x) => x.id === (gewaehlt ? gewaehlt.schluessel : akt)), mt = monatWort(M.D.monat);
@@ -88,7 +92,8 @@ async function schritt({ dinge }, wer, H) {
     if (best.length) return gefragt(dinge, await anfragen(H, "bestaetigung", best), "der Bestätigung");
   }
   const an = BEI[s.id]; if (an) return aufgabeGeben(H, wer, dinge, { an: an[0], dienst: an[1], titel: `Lohn-Monat ${mt}: ${s.id === "abwesenheit" ? "Anträge auf Urlaub, Krankheit und Abwesenheit entscheiden" : "offene Stunden und Leistungsnachweise entscheiden"}` });
-  return { getan: [], nicht: [], text: `Als Nächstes: ${s.name}. ${L(s.grund)[0] || ""}`.trim(), zurueck: null, oeffnen: s.geste || null };
+  if (s.id === "pruefung") { const l = await ohneSatz(H, M.D); if (l.length) return { getan: [], nicht: [], text: `${viele(l.length, "Person hat", "Personen haben")} im Lohn-Monat ${mt} keinen Stundensatz. Trag ihn hier ein.`, zurueck: null, weiter: { ursache: "lohn", dinge: l }, oeffnen: hin(s.geste, M.D.monat) }; }
+  return { getan: [], nicht: [], text: `Als Nächstes: ${s.name}. ${L(s.grund)[0] || ""}`.trim(), zurueck: null, oeffnen: hin(s.geste, M.D.monat) };
 }
 
 // ---------- Freigabe ----------
