@@ -60,18 +60,14 @@ Sätze: 1590, richtig: 1539, falsch: 51. Nicht aus dem Code lesbar: 96.
 | fg_angaben | Setz den Treffpunkt nach Bahnhof Muster am 18.12.2026 auf Bahnhof | andere Karte: ohne:Im Plan schreiben (Im Plan schreiben) | master, chefin, einsatzleiter | Tafel |
 | uk_auszug | Max Muster zieht am 18.12.2026 aus | antwortet: „Das habe ich. / Auf welche Baustelle soll Max Muster?“ | master, chefin, einsatzleiter, verwaltung | Tafel |
 
-## K7 · Personal, Verwaltung, Dokumente, QM, Audit: 9
+## K7 · Personal, Verwaltung, Dokumente, QM, Audit: 4 (quatre lignes réparées, K7 2f87ab0f7fb ; « Nachweis » sans date : Wily demande la date)
 
 | Auftrag | Satz | was Wily tut | Profil | Quelle |
 |---|---|---|---|---|
-| g:bw-loeschen | Lösche den Vorfall in Bahnhof Muster | andere Karte: g:po_frei (Aus dem Plan nehmen) | alle | Sauberer Satz |
 | g:dokument_pflicht | Mach den Nachweis zur Pflicht | andere Karte: g:sch-pflicht (Pflicht einer Schulung) | teamleiter, einsatzleiter, statistiker, kraftstoff, fuhrpark, lohn, material, lnb, projektmanager, unterkunft, fahrgemeinschaft, qm | Sauberer Satz |
 | g:funktion_aendern | Trag bei Max Muster die Funktion ein | sagt, dass es nichts tut | teamleiter, einsatzleiter, statistiker, kraftstoff, fuhrpark, lohn, material, lnb, projektmanager, unterkunft, fahrgemeinschaft, qm | Sauberer Satz |
-| g:nachweis_eintragen | Trag für Max Muster einen Nachweis ein: Sipo-Schein | andere Karte: ln-vorbereiten (Leistungsnachweise vorbereiten) | alle | Sauberer Satz |
-| g:nachweis_eintragen | Trag für Max Muster einen Nachweis ein | andere Karte: ln-vorbereiten (Leistungsnachweise vorbereiten) | alle | Sauberer Satz |
 | funktion_aendern | Nimm Max Muster die Funktion SAKRA weg: weil es so ist | sagt, dass es nichts tut | teamleiter, einsatzleiter, statistiker, kraftstoff, fuhrpark, lohn, material, lnb, projektmanager, unterkunft, fahrgemeinschaft, qm | Tafel |
 | funktion_aendern | Trag die Funktion SAKRA bei Max Muster ein | andere Karte: g:po_funktion (Funktion ändern) | teamleiter, einsatzleiter, statistiker, kraftstoff, fuhrpark, lohn, material, lnb, projektmanager, unterkunft, fahrgemeinschaft, qm | Tafel |
-| bw-loeschen | Lösche den Vorfall in Bahnhof Muster: weil es so ist | andere Karte: g:po_frei (Aus dem Plan nehmen) | alle | Tafel |
 
 ## MA-3 · App Mitarbeiter und Teamleiter: 6
 
