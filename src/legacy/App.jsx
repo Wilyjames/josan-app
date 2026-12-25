@@ -376,7 +376,7 @@ import { hinweisSetzen as zusatzHinweisSetzen,
 import { treffpunktTeile, treffpunktRoute, treffpunktLinkLabel } from "../lib/treffpunkt.js"; import { MaLnZeile, MaTreffpunkt, MaErinnerungen, MaFreieTage, MaIcon } from "../modules/ma/maPlanSchirm.jsx"; import { cbarKlasse, ohneEmoji } from "../modules/ma/maPlanLogik.js"; import { lnZiel } from "../modules/ma/lnZiel.js";   import { MaWocheKalender } from "../modules/ma/maWocheKalender.jsx"; import { wochenBlickTage, naechsteAktion, startZeit } from "../modules/ma/maPlanLogik.js"; import { MQ2 } from "../modules/maDesign2/mq.js"; import { Stunden } from "../modules/maDesign2/stunden/Stunden.jsx"; import { Plan } from "../modules/maDesign2/plan/Plan.jsx"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/ma/MaPlan.jsx */   // r363.7 · MA-PLAN : die ruhigen Zeilen des Plan-Schirms · 03.11. : MA-Woche (Kalender + nächste Aktion)
 import { planungRepository, planBasisUebernehmen, istRechtRefus, planungBackendBereit, wochenLesen, planBasis } from "../data/repositories/planung.js"; import PlanSpeicherWartet from "../components/PlanSpeicherWartet.jsx"; import LadeWache from "../components/LadeWache.jsx"; import StartLetzterPlan from "../components/StartLetzterPlan.jsx"; const BootWache=()=><LadeWache kompakt>{null}</LadeWache>;   // K4-MA-SPINNER (Hotfix 15) : der Boot-Schirm spricht nach ≈ 10 s (Grund + Neu laden), ohne das Laden abzubrechen
 import { maPasst } from "../lib/maSuche.js"; // 25.10 (Proprietaire) : SAP-Nr. et Share-ID se LISENT du Wochenplan — plus de champ de fiche, donc plus de `kennungWert` ici (import en fin de ligne existante, 1:1)
-import { queryClient } from "../data/queryClient.js";
+import { queryClient } from "../data/queryClient.js"; import { lnStartWertSetzen } from "../lib/lnStartWert1225.js";
 import { useQuery } from "@tanstack/react-query";
 import NotificationBell from "../modules/notifications/components/NotificationBell.jsx"; import PushOptIn from "../modules/notifications/components/PushOptIn.jsx"; import NotifyAbweisung from "../modules/notifications/components/NotifyAbweisung.jsx";   import GeraeteBerechtigungen from "../modules/geraet/GeraeteBerechtigungen.jsx";   /* Wortlaut 460 (12.11, M2.reste-non-fait) : AUS geraet:berechtigungen = rend null */
 // W5 (30.09.2026, clause 241 ①) : `zuweisungIstNeuAufDerZelle` n'est plus
@@ -1599,7 +1599,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     setAbschlussS(vAbschluss);
     setQualisS(qualisAusLesung(vQualis,frischGelesen("state:qualis")));   // B3 : absent = [] · tombé = null
     setRechnregS(vRechnreg);
-    setLnStateS(vLn);
+    setLnStateS(vLn);lnStartWertSetzen(queryClient,vLn,frischGelesen("state:ln"));   // 25.12 : une seule lecture de state:ln à l'ouverture
     setIstS(vIst);
     setVerfS(vVerf);
     setBrettS(vBrett);
