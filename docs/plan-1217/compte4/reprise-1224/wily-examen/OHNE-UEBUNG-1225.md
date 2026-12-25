@@ -1,0 +1,107 @@
+# Gestes de Wily sans aucune phrase d'entraînement
+
+Z0, 25.12.2026, sur la tête du 53 à dbdcdf84790 : ces gestes existent dans l'app mais n'ont pas de classe dans `scripts/wily-trainiert-1225/saetze.tsv`. Le lecteur ne peut donc jamais les choisir.
+
+- g:po_reicht | Aus dem Plan nehmen
+- g:po_versatz | Uhrzeit der Schicht ändern
+- g:po_person_zeit | Uhrzeit der Schicht ändern
+- g:po_posten_weg | Offenen Posten wegnehmen
+- g:po_wieder | Absage zurücknehmen
+- g:po_posten | Posten im Plan anlegen
+- g:regler_frage | Einstellung zeigen
+- g:regler_setzen | Einstellung ändern
+- g:regler_stufe | Einstellung zeigen
+- g:mt_lieferschein | Lieferschein drucken
+- g:ln_sammel | Leistungsnachweise in einer Datei
+- g:fz_bussgeld | Bußgeld eintragen
+- g:baustelle_adresse | Adresse der Baustelle
+- g:gibt_nicht | So geht es hier
+- g:person_name | Name ändern
+- g:bericht_anhang | Anhang entfernen
+- g:datei_neu | Neues Dokument anfordern
+- g:buero_kondition | Büro-Kondition eintragen
+- g:wirkung | Wirkung einer Maßnahme eintragen
+- g:lnmail_adresse | E-Mail-Adresse des Kunden
+- g:lnmail_senden | Leistungsnachweise an den Kunden senden
+- g:ln_erhalten | Leistungsnachweis per WhatsApp erhalten
+- g:dk_feld | Angabe im Leistungsnachweis ändern
+- g:ln_phase | Stand des Leistungsnachweises
+- g:gr_vorarbeiter | An alle Vorarbeiter schreiben
+- g:gr_massnahme | An Maßnahmen erinnern
+- g:gr_tag | An alle von einem Tag schreiben
+- g:verwaltung_zurueckholen | Aus dem Papierkorb holen
+- g:checkin_korrigieren | Check-in korrigieren
+- g:krank_gesagt | Krankmeldung eintragen
+- g:urlaub_vorbereiten | Urlaub genehmigen
+- g:urlaub_kurz | Urlaub eintragen
+- g:antrag_wieder_pruefen | Entscheidung zurücknehmen
+- g:frist-das | Aufgabe verschieben
+- g:verlauf-leeren | Verlauf leeren
+- g:frage-merken | Frage merken
+- g:ki-schalten | KI schalten
+- g:wort-merken | Wort ins Wörterbuch
+- g:lage-spaeter | Später
+- g:nk-mangel | Abweichung erfassen
+- g:nk-f-zurueck | Frage zurückziehen
+- g:sch-hol | Schulung zurückholen
+- g:bw-punkt-weg | Eintrag der Bewertung zurücknehmen
+- g:aufgabe-mir | Aufgabe für dich
+- g:regel-standard | Notenregeln auf Standard
+- g:regel-note | Notenregel ändern
+- g:mm_alles_lager | Alles Material zurück ins Lager
+- g:fz_behoben | Schaden behoben
+- g:fz_ab | Fahrzeug ab einem Tag
+- g:kb_projekt | Tankbeleg zuordnen
+- g:kb_woche_frei | Unauffällige Belege freigeben
+- g:kb_nachsehen | Beleg zum Nachsehen merken
+- g:fz_werkstatt | In die Werkstatt geben
+- g:fz_schein | Führerschein anfordern
+- g:fz_statt | Fahrzeug tauschen
+- g:rr_archiv | Woche archivieren
+- g:ke_km | Kilometerstand
+- g:tankbeleg-setzen | Tankbeleg zuordnen
+- g:kb_papierkorb | Tankbeleg wiederherstellen
+- g:kg_fehlgeld | Fehlendes Geld zurücknehmen
+- g:kg_aufrechnung | Aufrechnung schalten
+- g:kg_woche | Woche begründen
+- g:mm_neu | Artikel anlegen
+- g:mm_storno | Verlust stornieren
+- g:mm_bestand | Bestand ändern
+- g:mm_verbrauch | Verbrauch buchen
+- g:mm_art | Verbrauchsmaterial
+- g:fz_arbeit | Wartung eintragen
+- g:fm_termin | Werkstatt-Termin verschieben
+- g:fm_neu | Fahrzeug anlegen
+- g:fm_tuev | TÜV eintragen
+- g:fm_kontrolle | Führerschein geprüft
+- g:ausgabe | Material ausgeben
+- g:ln_foto | Unterschriebenen Leistungsnachweis ablegen
+- g:uk_foto | Foto zur Unterkunft
+- g:uk_bett_tausch | Betten tauschen
+- g:fg_tausch | Plätze in den Autos tauschen
+- g:uk_absagen | Betten absagen
+- g:fg_erinnern | An die Fahrt erinnern
+- g:fg_abholen | Unterwegs abholen
+- g:pj_baustelle | Baustelle zum Projekt
+- g:fg_problem_ok | Fahrt-Problem geklärt
+- g:uk_storno_haus | Betten absagen
+- g:pl_raus | Person aus dem Plan nehmen
+- g:zp_ziel | Ein Ziel, drei Pläne
+- g:zp_nimm | Plan übernehmen
+- g:person_notfall | Notfallkontakt eintragen
+- g:kunde_sperre | Kunde sperren
+- g:kunde_regel | Regel für einen Kunden
+- g:tb-auftrag | Auftrag übernehmen
+- g:tb-hinweis | Datenschutzhinweis bestätigen
+- g:tb-vorschlag | Vorschlag im Tagesbericht
+- g:tb-schwarz | Tagesbericht schwärzen
+- g:bs_monat_auf | Büro-Monat öffnen
+- g:sonderfall-neu | Sonderfall eintragen
+- g:klaerung-neu | Klärung eröffnen
+- g:sonderfall-weg | Sonderfall aufheben
+- g:stunden-abrechnen | Stunden abrechnen
+- g:abrechnung-weg | Abgerechnete Stunden zurücknehmen
+- g:abrechnung-gesehen | Abgerechnete Stunden als gesehen markieren
+- g:planungsfall | Planungsfall abschließen
+- g:ma_abteilung | Nachricht an eine Abteilung
+- g:ma_selbst | Das machst du selbst

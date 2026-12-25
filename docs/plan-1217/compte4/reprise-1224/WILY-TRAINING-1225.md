@@ -1,0 +1,17 @@
+# Wily : entraînement sans IA, jusqu'à 95 % (conduit par COORD, ordre du Chef du 25.12., 15:20)
+
+Mesure : 2 030 phrases libres (1 sur 5 des 10 060 de S5), jamais montrées au lecteur, passées par le chemin entier de Wily, IA éteinte.
+Elles viennent des mêmes rédacteurs que les phrases apprises : le chiffre de Z0, sur des phrases d'autres mains, sera plus bas. Seul celui de Z0 décide.
+
+| Passage | Bonne carte tout de suite | + bonne carte en bouton ou en question | Autre carte (dangereux) |
+|---|---|---|---|
+| Départ, lecteur éteint | – | 416 (20,5 %) | 163 |
+| Départ, lecteur d'avant | – | 668 (32,9 %) | 162 |
+| 1. 8 030 phrases apprises + chemin direct vers la carte | – | 991 (48,8 %) | 145 |
+| 2. seuils réglés | 1 118 (55,1 %) | 1 422 (70,0 %) | 154 |
+| 3. le lecteur parle aussi quand une règle a récrit la phrase | 1 147 (56,5 %) | 1 510 (74,4 %) | 127 |
+
+Le lecteur seul : 61,6 → 74,8 % en premier, 74,7 → 89,7 % dans les trois premiers.
+
+Pas encore vérifié : que les questions (pas les ordres) n'ont rien perdu ; les valeurs lues sur la carte (qui, quand, combien) ; l'app montée.
+La clé `josan:wily_trainiert_1225` reste éteinte jusqu'au verdict de Z0. Branche : `c4/wily95-1225`.
