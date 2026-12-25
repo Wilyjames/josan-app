@@ -34,7 +34,7 @@
 .wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht-weg>li{grid-template-columns:5.75rem minmax(0,1fr);gap:0 var(--jo-2);align-items:baseline;padding:0}
 .wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht-weg>li:not(:last-child)::before,.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht-weg>li:not([data-gut])>i{display:none}
 .wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht-weg small{grid-column:1;grid-row:1;color:#93a4b8;font-size:var(--jo-12);line-height:var(--jo-zeile);white-space:nowrap}
-.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht-weg b{grid-column:2;color:#f4f6f9;font-size:var(--jo-17);font-weight:var(--jo-fest);line-height:var(--jo-zeile);letter-spacing:0}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht-weg b{grid-column:2;grid-row:1;color:#f4f6f9;font-size:var(--jo-17);font-weight:var(--jo-fest);line-height:var(--jo-zeile);letter-spacing:0}
 .wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht-weg span{grid-column:2;color:#b9c6d5;font-size:var(--jo-14);line-height:var(--jo-zeile)}
 .wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht-weg>li[data-gut]>i{position:static;grid-column:2;grid-row:1;justify-self:end;align-self:center;width:1.125rem;height:1.125rem;background:none;color:#7fe0c4;box-shadow:none}
 .wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht-weg>li[data-gut] b{padding-inline-end:1.75rem;color:#b9c6d5;font-size:var(--jo-14);font-weight:var(--jo-ruhig)}
@@ -66,6 +66,7 @@
 .wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-weg-zeile>.linien-icon{color:var(--jo-leise)}
 .wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-weg-rest{margin:var(--jo-2) 0 0;color:var(--jo-leise);font-size:var(--jo-14)}
 .wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-weg .loes button:is(.loes-ja,.loes-weg){min-height:var(--jo-knopf);border-radius:var(--jo-r);font-size:var(--jo-14);font-weight:var(--jo-fest);letter-spacing:0;box-shadow:none}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-weg .loes .loes-wirkung+.loes-haupt{margin-top:var(--jo-1)}
 .wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-weg .loes button.loes-ja{border-color:transparent;background:var(--jo-tat);color:var(--jo-auf-tat)}
 .wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-weg .loes button.loes-ja:hover{background:var(--jo-tat-hover)}
 /* la carte d'encre porte déjà LE bouton plein de l'écran : ici le premier geste a un contour */
@@ -77,15 +78,14 @@
 .wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-blick .wpl-karte{min-height:0;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible}
 .wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-blick .wpl-karte+.wpl-karte{border-top:1px solid var(--jo-linie)}
 .wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-blick .wpl-karte:not([data-still]):hover{border-color:var(--jo-linie);box-shadow:none;transform:none}
-.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-blick .wpl-karte .wpl-karte-tor.wpl-karte-tor{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center;gap:0 var(--jo-2);padding:var(--jo-2) 0}
-.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-karte-tor.wpl-karte-tor>.wpl-karte-ueber{display:none}
-.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-karte-tor.wpl-karte-tor>.wpl-karte-zahl{grid-column:1;grid-row:1;display:block;margin:0;color:var(--jo-tinte);font-size:var(--jo-17);font-weight:var(--jo-fest);line-height:var(--jo-zeile);letter-spacing:0}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-blick .wpl-karte .wpl-karte-tor.wpl-karte-tor{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto;align-items:center;gap:0 var(--jo-2);padding:var(--jo-2) 0}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-karte-tor.wpl-karte-tor>.wpl-karte-ueber{grid-column:1;grid-row:1;padding:0;color:var(--jo-leise);font-size:var(--jo-12);font-weight:var(--jo-ruhig);line-height:var(--jo-zeile);letter-spacing:0;text-transform:none}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-karte-tor.wpl-karte-tor>.wpl-karte-zahl{grid-column:1;grid-row:2;display:block;margin:0;color:var(--jo-tinte);font-size:var(--jo-17);font-weight:var(--jo-fest);line-height:var(--jo-zeile);letter-spacing:0}
 .wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-karte-tor.wpl-karte-tor>.wpl-karte-zahl>b{font-size:inherit;font-weight:inherit;line-height:inherit;letter-spacing:0;font-variant-numeric:normal}
-.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-karte-tor.wpl-karte-tor>.wpl-karte-zeile{grid-column:1;grid-row:2;margin:0;color:var(--jo-leise);font-size:var(--jo-14);line-height:var(--jo-zeile)}
-.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-karte-tor.wpl-karte-tor>.wpl-karte-fuss{grid-column:2;grid-row:1/span 2;align-self:center;gap:.375rem;min-height:var(--jo-knopf);margin:0;padding:0;border:0;background:none;color:var(--jo-tinte);font-size:var(--jo-14);font-weight:var(--jo-fest)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-karte-tor.wpl-karte-tor>.wpl-karte-zeile{grid-column:1;grid-row:3;margin:0;color:var(--jo-leise);font-size:var(--jo-14);line-height:var(--jo-zeile)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-karte-tor.wpl-karte-tor>.wpl-karte-fuss{grid-column:2;grid-row:1/span 3;align-self:center;gap:.375rem;min-height:var(--jo-knopf);margin:0;padding:0;border:0;background:none;color:var(--jo-tinte);font-size:var(--jo-14);font-weight:var(--jo-fest)}
 .wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-karte-fuss.wpl-karte-fuss>.linien-icon{color:var(--jo-leise)}
 .wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-karte-tor.wpl-karte-tor:hover>.wpl-karte-fuss{background:none}
-.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-karte:is([data-stand="ungelesen"],[data-stand="laedt"]) .wpl-karte-ueber.wpl-karte-ueber{display:block;padding:0;color:var(--jo-tinte);font-size:var(--jo-17);font-weight:var(--jo-fest);line-height:var(--jo-zeile);letter-spacing:0;text-transform:none}
 .wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-offen{margin-top:var(--jo-2);border-radius:var(--jo-r-karte)}
 
 /* ---------- calculer soi-même : deux lignes calmes, le geste à droite ---------- */
@@ -107,8 +107,8 @@
 .wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht :is(.wpl-nacht-links,.wpl-nacht-weg){flex:none}
 .wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht-taten>button{flex:1 1 100%}
 .wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht-taten>.wpl-nacht-neben{margin-bottom:calc(var(--jo-1)*-1)}
-.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht-weg{padding-top:var(--jo-3);border-top:1px solid rgb(255 255 255/.08)}
-.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht-weg>li{grid-template-columns:5.25rem minmax(0,1fr);gap:0 .75rem}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht:is([data-wege],.x) .wpl-nacht-weg{padding-top:var(--jo-3);border-top:1px solid rgb(255 255 255/.08)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-nacht-weg>li{grid-template-columns:4.5rem minmax(0,1fr);gap:0 .75rem}
 .wpl[data-wpl="smart"]:not(#_):not(#_) :is(.wpl-weg,.wpl-blick.wpl-blick){padding-inline:var(--jo-3)}
 .wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-tor{padding:var(--jo-3)}
 .wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-tor-wort{grid-template-columns:minmax(0,1fr)}
