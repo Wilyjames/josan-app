@@ -118,7 +118,7 @@ export const FUEHRT_NICHT = Object.freeze({
   ausbezahlteueber: ["Ob Überstunden ausbezahlt oder gutgeschrieben wurden, führt die App nicht getrennt.", "Der Stand steht im Stundennachweis der Person, in der Zeile „AZK“."],
   naehe: ["Wer in der Nähe einer Person wohnt, sage ich nicht.", "Private Adressen nenne ich nicht. Passende Mitfahrten schlägt die Seite Fahrgemeinschaft vor."],
   baufotos: ["Fotos einer Baustelle zeige ich hier nicht.", "Sie stehen in der Dokumentation der Baustelle, mit Datum und Namen, auch die aus dem Bautagebuch."],
-  wartezeitunterschrift: ["Wie lange ein Kunde bis zur Unterschrift braucht, rechnet die App nicht aus.", "Welche Leistungsnachweise auf die Unterschrift warten, sage ich dir."],
+  wartezeitunterschrift: ["Wie lange ein Kunde bis zur Unterschrift braucht, misst die App nicht.", "Welche Leistungsnachweise auf die Unterschrift warten, sage ich dir."],
   kundezeiten: ["Ob der Kunde die Zeiten einer Schicht bestätigt hat, führt die App nicht.", "Ob unsere Leute zugesagt haben, sage ich dir. Was der Kunde unterschreibt, steht im Leistungsnachweis."],
   lnaenderung: ["Wer einen Leistungsnachweis geändert hat, lese ich hier nicht.", "Den Stand jedes Nachweises sage ich dir: eingereicht, geprüft, angenommen oder abgelehnt."],
   stornorechnung: ["Stornierte Rechnungen und Gutschriften führt die App nicht.", "Sie stehen in Lexoffice. Offene, überfällige und bezahlte Rechnungen sage ich dir."],

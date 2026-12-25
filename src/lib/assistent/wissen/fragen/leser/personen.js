@@ -10,7 +10,7 @@ import { funktionsLabel } from "../../../../funktionen.js";
 import { ding, satz, zahlWort, zeitraum, schichtenIn, wochenIn, inZeit, istOrt, istPerson, datum, tagWort, txt, liste, lebt, einmal, zaehlen, euro, zahl, aktive, nameVon, plusTage, rueckfrage, zeitpunkt, sehenKann, siehtNicht, wartetSeit, leerImFeld } from "../werkzeug.js";
 import { BUERO_PROFILE } from "../../szenario.js";
 import { istBuero } from "../../../../einsatzbereich.js";
-import { liestGesundheit } from "../../../../../modules/verwaltung/medizinSicht.js"; import { kontaktVon } from "./alltag.js"; import { freieNachweise } from "./nachweise1224.js";
+import { kontaktVon } from "./alltag.js"; import { freieNachweise } from "./nachweise1224.js";
 import { vorsorge, standUrlaub, psaBestand } from "./verwaltung1224.js"; import { gleicherName } from "../../../../format.js";
 import { gesperrte, gruendeFuer, nurAls } from "../../planbar1224.js"; import { scheineZwischen } from "../../../../../modules/verwaltung/scheineEnde1224.js";
 
@@ -57,7 +57,7 @@ export const PERSONEN = {
   "pers-f1": {
     titel: "Nachweise", quelle: "Verwaltung (Nachweise der Mitarbeiter), dazu die selbst eingetragenen", braucht: ["verwaltung", "stammdaten"], ansichtFrei: NUR_SCHEINE, gern: ["qualis"],
     leser(x) {
-      const arzt = /untersuchung|vorsorge/i.test(x.f.text || ""), darfArzt = arzt && liestGesundheit(x.drole) && x.menu.includes("dokumente"), auchSchein = arzt && /\b(?:sipo|schein\w*|ausweis\w*|erste hilfe|führerschein\w*)\b/i.test(x.f.roh || x.f.text || ""); if (arzt && !darfArzt && !auchSchein) return vorsorge(x);   // S1 25.12 (Z0) : wer Gesundheits-Nachweise in seinem Bereich liest, bekommt Name und Datum ; alle anderen den Hinweis
+      const arzt = /untersuchung|vorsorge/i.test(x.f.text || ""), auchSchein = arzt && /\b(?:sipo|schein\w*|ausweis\w*|erste hilfe|führerschein\w*)\b/i.test(x.f.roh || x.f.text || ""); if (arzt && !auchSchein) return vorsorge(x);   // S1 25.12 (Z0) : « SiPo oder G25 » : der SiPo-Schein wird genannt, zur Untersuchung steht der Hinweis dabei ; Name und Datum einer Untersuchung nennt Wily in keinem Profil
       if (/ungeprüft|nicht geprüft/i.test(x.f.text || "")) {   // la règle du Prüfbüro du Zwilling (dokumentPruefung), sans la santé, comme lui
         const v0 = x.q.verwaltung, je = new Map(liste(v0.dokumentTypen).filter((t) => !istMedizinisch(t.kategorie)).map((t) => [t.id, t])), da = new Set(aktive(x).map((m) => txt(m.id)));
         const l = liste(v0.maDokumente).filter((d) => lebt(d) && je.has(d.typId) && da.has(txt(d.mitarbeiterId)) && ["ungeprueft", "unklar"].includes(dokumentPruefung(d)) && istPerson(x, "", d.mitarbeiterId)).sort((a, b) => txt(a.createdAt).localeCompare(txt(b.createdAt)));
@@ -70,12 +70,8 @@ export const PERSONEN = {
       }
       const v = x.q.verwaltung, z = frist(x), aktiv = new Set(aktive(x).map((m) => txt(m.id)));
       // Tout ce qui a une échéance dans la fenêtre, avec la règle « un exemplaire plus long couvre » de la Verwaltung : laeuftAbListe reçoit une fenêtre d'alerte assez large.
-      const ohneArzt = darfArzt ? (auchSchein ? "Mit Gesundheits-Nachweisen." : "Nur Gesundheits-Nachweise.") : arzt ? vorsorge(x).kopf + " " + vorsorge(x).grenze : "Ohne Gesundheits-Nachweise.", schein = fragtSchein(x) && !(arzt && !auchSchein), typen = liste(v.dokumentTypen).filter((t) => (istMedizinisch(t.kategorie) ? darfArzt : !(arzt && !auchSchein) && !(schein && KEIN_SCHEIN.has(t.kategorie)))).filter((t, i, l) => { const g = arzt && !auchSchein && (/\bg\s?(\d\d)\b/i.exec(x.f.roh || x.f.text || "") || [])[1]; return !g || !l.some((y) => new RegExp(`g\\s?${g}(?!\\d)`, "iu").test(txt(y.name))) || new RegExp(`g\\s?${g}(?!\\d)`, "iu").test(txt(t.name)); }).map((t) => ({ ...t, warnungTage: [400] }));
-      const l = laeuftAbListe(liste(v.maDokumente).filter((d) => aktiv.has(txt(d.mitarbeiterId)) && typen.some((t) => t.id === d.typId)), typen, x.leute, x.jetzt).concat(arzt && !auchSchein ? [] : freieNachweise(x).filter((n) => n.bis && n.bis <= plusTage(x.heute, 400)).map((n) => ({ frei: true, maName: n.maName, mitarbeiterId: n.maId, typName: n.name, ablaufAm: n.bis, tage: Math.round((Date.parse(n.bis) - Date.parse(x.heute)) / 864e5) }))).filter((d) => istPerson(x, d.maName, d.mitarbeiterId));
-      if (darfArzt && !auchSchein && (x.f.person || !liste(v.maDokumente).some((d) => lebt(d) && typen.some((t) => t.id === d.typId)))) {   // eine Person : ihr Datum, auch wenn es noch weit weg ist
-        const D = liste(v.maDokumente).filter((d) => lebt(d) && typen.some((t) => t.id === d.typId) && istPerson(x, "", d.mitarbeiterId)).sort((a, b) => txt(b.ablaufAm).localeCompare(txt(a.ablaufAm)));
-        return satz(D.length ? `${x.f.person}: ${txt((typen.find((t) => t.id === D[0].typId) || {}).name)}${datum(D[0].ablaufAm) ? ` gilt bis ${datum(D[0].ablaufAm)}` : ", ohne Ablaufdatum"}.` : `${x.f.person ? `${x.f.person}: ` : ""}Es ist kein Gesundheits-Nachweis eingetragen.`, D.slice(1).map((d) => ({ text: `${txt((typen.find((t) => t.id === d.typId) || {}).name)}${datum(d.ablaufAm) ? `, bis ${datum(d.ablaufAm)}` : ""}`, ziel: DOK })), { ziel: DOK, grenze: ohneArzt });
-      }
+      const ohneArzt = arzt ? `${vorsorge(x).kopf} ${vorsorge(x).grenze}` : "Ohne Gesundheits-Nachweise.", schein = fragtSchein(x), typen = liste(v.dokumentTypen).filter((t) => !istMedizinisch(t.kategorie) && !(schein && KEIN_SCHEIN.has(t.kategorie))).map((t) => ({ ...t, warnungTage: [400] }));
+      const l = laeuftAbListe(liste(v.maDokumente).filter((d) => aktiv.has(txt(d.mitarbeiterId)) && typen.some((t) => t.id === d.typId)), typen, x.leute, x.jetzt).concat(freieNachweise(x).filter((n) => n.bis && n.bis <= plusTage(x.heute, 400)).map((n) => ({ frei: true, maName: n.maName, mitarbeiterId: n.maId, typName: n.name, ablaufAm: n.bis, tage: Math.round((Date.parse(n.bis) - Date.parse(x.heute)) / 864e5) }))).filter((d) => istPerson(x, d.maName, d.mitarbeiterId));
       const bald = l.filter((d) => d.tage >= 0 && inZeit(d.ablaufAm, z)), weg = l.filter((d) => d.tage < 0);
       const zeile = (d) => ({ text: `${d.maName}: ${d.typName}, bis ${datum(d.ablaufAm)} (${tageWort(d.tage)})`, ziel: DOK, ...ding(!d.frei && txt(d.id) && `dokument:${txt(d.id)}`, `${d.maName}, ${d.typName}`, { id: d.mitarbeiterId, name: d.maName }) });
       // Le plus pressé d'abord (INFO-STANDARD §2) : ce qui est déjà périmé, puis la prochaine échéance.

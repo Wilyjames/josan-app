@@ -584,7 +584,7 @@
 {"schluessel":"ausbezahlteueber","satz":null,"kopf":"Ob Überstunden ausbezahlt oder gutgeschrieben wurden, führt die App nicht getrennt.","statt":"Der Stand steht im Stundennachweis der Person, in der Zeile „AZK“."},
 {"schluessel":"naehe","satz":"Wer wohnt in der Nähe von Max Muster?","kopf":"Wer in der Nähe einer Person wohnt, sage ich nicht.","statt":"Private Adressen nenne ich nicht. Passende Mitfahrten schlägt die Seite Fahrgemeinschaft vor."},
 {"schluessel":"baufotos","satz":null,"kopf":"Fotos einer Baustelle zeige ich hier nicht.","statt":"Sie stehen in der Dokumentation der Baustelle, mit Datum und Namen, auch die aus dem Bautagebuch."},
-{"schluessel":"wartezeitunterschrift","satz":null,"kopf":"Wie lange ein Kunde bis zur Unterschrift braucht, rechnet die App nicht aus.","statt":"Welche Leistungsnachweise auf die Unterschrift warten, sage ich dir."},
+{"schluessel":"wartezeitunterschrift","satz":null,"kopf":"Wie lange ein Kunde bis zur Unterschrift braucht, misst die App nicht.","statt":"Welche Leistungsnachweise auf die Unterschrift warten, sage ich dir."},
 {"schluessel":"kundezeiten","satz":null,"kopf":"Ob der Kunde die Zeiten einer Schicht bestätigt hat, führt die App nicht.","statt":"Ob unsere Leute zugesagt haben, sage ich dir. Was der Kunde unterschreibt, steht im Leistungsnachweis."},
 {"schluessel":"lnaenderung","satz":null,"kopf":"Wer einen Leistungsnachweis geändert hat, lese ich hier nicht.","statt":"Den Stand jedes Nachweises sage ich dir: eingereicht, geprüft, angenommen oder abgelehnt."},
 {"schluessel":"stornorechnung","satz":null,"kopf":"Stornierte Rechnungen und Gutschriften führt die App nicht.","statt":"Sie stehen in Lexoffice. Offene, überfällige und bezahlte Rechnungen sage ich dir."},
