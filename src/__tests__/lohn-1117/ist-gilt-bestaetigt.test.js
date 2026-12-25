@@ -93,7 +93,7 @@ describe("Istzeit libérée = Schicht confirmée (« nur bestätigt »)", () => 
     expect(namen(res)).toEqual([]);
     expect(res.abgelehntMitIst.map((x) => [x.name, x.stand])).toEqual([[A, "geaendert"]]);   // B : Istzeit non libérée → pas de signal
     const an = lohnAnomalien(lohnZeilenAus({ res, statusMap: k, sd }), null, "2026-10-31").filter((a) => a.typ === "abgelehnt_mit_istzeit");
-    expect(an.map((a) => [a.name, a.schwere, a.text])).toEqual([[A, "mittel", "2026-10-12: Schicht geändert, aber Istzeit freigegeben — bitte bestätigen"]]);
+    expect(an.map((a) => [a.name, a.schwere, a.text])).toEqual([[A, "mittel", "12.10.2026: Schicht geändert, aber Istzeit freigegeben — bitte bestätigen"]]);
   });
   it("le signal ne se perd pas : les appels de lohnAnomalien du module Lohn reçoivent la liste NON FILTRÉE de lohnZeilenAus", () => {
     const panel = quelle("modules/lohn/components/PruefassistentPanel.jsx"), bereich = quelle("modules/lohn/components/LohnBereich.jsx");
