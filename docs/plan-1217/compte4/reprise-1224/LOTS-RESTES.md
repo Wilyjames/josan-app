@@ -113,3 +113,10 @@ Méthode : une réparation = une petite branche sur la version en ligne, essais 
 - Piège : une ligne citée fausse le jour où elle est commitée se décale à chaque passage (cas de korrekturen.json, réparé).
 - En cours, second lot du 45 (c4/zug44-rouges-2-1225) : portes de l'app du Mitarbeiter, euro(), clé de la cloche « Rückgabe wieder offen », ma-optionen court, rouges des lots neufs.
 - Reste après lui : sept rouges anciens de tests/ablaeufe-1216 (relevés D1, D2, D5 et preuve de lecture à compléter à la main).
+
+## 25.12., 08:30
+- **552c49615af** (c4/zug44-rouges-2-1225, sur zug46 4a4602f2c71b) : les six rouges du 46, le second lot du 45, la migration 20261224017900. Construction bonne, voisins verts.
+- **Les bancs Chromium** assemblaient presque toute l'app en un script de 89 Mo : « Target crashed », « Worker exited », setContent 30 s ne disaient rien de l'écran. Depuis : des morceaux séparés, livrés à la demande (src/__tests__/mod-gemeinsam-1111/_teile.js). Un banc n'a rien à changer ; `buendeln(q, { umgebung })` pour une adresse inventée ; `{ einStueck: true }` seulement pour lire l'ordre des inits.
+- Une porte d'écriture neuve et gardée arrête register-vor-zug tant qu'elle n'a pas sa fiche dans scripts/v10/lauf4/kontrollen.mjs.
+- Un pas de plus au catalogue demande : son delta (scripts/adapt-jumeau-1216/deltas-1218.mjs + migration) et son nom dans GESTEN_SEIT (univers-nur-bild-aus-1220).
+- En cours : les sept rouges de tests/ablaeufe-1216.
