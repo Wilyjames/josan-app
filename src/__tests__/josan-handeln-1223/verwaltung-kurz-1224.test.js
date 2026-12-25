@@ -145,3 +145,14 @@ describe("Z0, 25.12.2026 : durch den ganzen Weg von Wily", () => {
     expect(JSON.stringify(weg("dario krank ab heute drei tage mach rein", k))).toContain("Melde Dario Beispiel krank ab heute für drei Tage");
   });
 });
+describe("Z0, 25.12.2026, zweite Prüfung : der Name, das Thema und der Tag sind schon gesagt", () => {
+  const karte = async (q) => { const b = await sag(q); return b ? JSON.stringify([b.blockiert, b.entwurf]) : satzVon(q, V); };
+  for (const [q, ...teile] of [
+    ["Leg bitte einen neuen Mitarbeiter an: Max Neuprobe, Beginn vierter Januar.", "Max Neuprobe", "04.01.2027"],
+    ["Mach eine neue Akte für Bernd Neuling", "Bernd Neuling"],
+    ["Trag für Enno am elften Januar die Erste-Hilfe-Schulung ein.", "Enno Sandmark", '"Erste Hilfe"', "11.01.2027"],
+    ["trag enno am 11.01. brandschutzschulung ein", "Enno Sandmark", "Brandschutzschulung", "11.01.2027"],
+    ["dario fängt erst am elften januar an", "Dario Beispiel", "Eintritt neu", "11.01.2027"],
+  ]) it(q, async () => { const k = await karte(q); expect(k.startsWith("[false")).toBe(true); for (const t of teile) expect(k).toContain(t); });
+  it("ohne Thema wird gefragt ; ohne Namen wird gefragt ; der offene Urlaub ist eine Frage", async () => { expect(await karte("Trag für Enno am 11.01. eine Schulung ein")).toContain("fehlt"); expect(satzVon("welche urlaub ich noch nicht geantwortet", V)).toBe("Welche Urlaubsanträge sind offen?"); expect(personalOrdre("dario fängt um 6 uhr am 11.01. an", { welt: WELT, kontext: V, jetzt: JETZT })).toBe(null); });
+});
