@@ -1,6 +1,6 @@
 // MA-3 · 25.12.2026 — neue Sätze der Mitarbeiter, gelesen wie auf dem Schirm (maAlltag1225.js).
 import { it, expect, beforeAll, afterAll } from "vitest"; import { schalterLeserSetzen } from "../../lib/schalterKarte.js"; import { _readFromFuerBank } from "../../data/backendFlag.js";
-import { lies, laden, firmaSetzen, KARTE } from "../wily-1224/_lies1225.js"; import { maAlltag } from "../../modules/assistent/voll1224/maAlltag1225.js";
+import { lies, laden, firmaSetzen, KARTE } from "../wily-1224/_lies1225.js"; import { maAlltag } from "../../modules/assistent/voll1224/maAlltagNeu1225.js";
 const K = { ...KARTE, "josan:wissen_voll_1213": "an" };
 beforeAll(async () => { schalterLeserSetzen(() => K); _readFromFuerBank(K); firmaSetzen(); await laden(); }, 60000); afterAll(() => { _readFromFuerBank({}); });
 it.each([
