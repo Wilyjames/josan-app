@@ -52,12 +52,9 @@ export function startWacheEntscheid({ bootSichtbar = false, durchNotausgang = fa
 export function hilfeZeigen(doc, { onAbmelden = null, takt = 1000 } = {}) {
   if (!doc || !doc.body || doc.querySelector("[data-anker='start.wache']") || kopieDa(doc)) return () => {};   // MA-3 24.12 : son plan gardé est à l'écran, l'app attend le serveur ; « Neu laden » vient avec la LadeWache
   const box = doc.createElement("div");
-  box.setAttribute("role", "alert");
+  box.setAttribute("role", "status");
   box.setAttribute("data-anker", "start.wache");
   box.setAttribute("style", "position:fixed;left:16px;right:16px;bottom:16px;z-index:40;margin:0 auto;max-width:420px;box-sizing:border-box;background:#0A1523;border:1px solid rgba(212,188,133,.4);border-radius:16px;padding:16px;text-align:center;color:#D8DFE9;font:600 var(--fs-lg,15px)/1.5 system-ui,sans-serif;box-shadow:0 12px 40px rgba(0,0,0,.45)");
-  const t = doc.createElement("div");
-  t.setAttribute("style", "margin-bottom:12px");
-  t.textContent = "Der Start hängt? Abmelden und erneut anmelden.";
   const k = doc.createElement("button");
   k.type = "button";
   k.textContent = "Abmelden";
@@ -65,7 +62,7 @@ export function hilfeZeigen(doc, { onAbmelden = null, takt = 1000 } = {}) {
   if (typeof onAbmelden === "function") k.addEventListener("click", onAbmelden);
   const haelt = geraetHaeltText();   // A1 23.12 : une saisie gardée se dit ici aussi, le serveur est peut-être en panne
   if (haelt) { const h = doc.createElement("div"); h.setAttribute("data-anker", "start.wache.gehalten"); h.setAttribute("style", "margin-bottom:12px;font-weight:500"); h.textContent = haelt; box.appendChild(h); }
-  box.appendChild(t); box.appendChild(k);
+  box.appendChild(k);   // 25.12.2026 (Chef) : kein Satz mehr, nur der Knopf
   doc.body.appendChild(box);
   // 11.11.2026 : au téléphone (390×667, 360×560) le bandeau, fixé en bas, recouvrait le bouton « Neu laden » de
   // l'écran de démarrage — il ne restait que « Abmelden ». S'il touche un bouton de cet écran, il monte en haut

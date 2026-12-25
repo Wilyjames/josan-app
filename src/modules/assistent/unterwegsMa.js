@@ -33,12 +33,12 @@ const schichtTaste = (s) => (s ? { id: "schicht", art: "navigation", ziel: s.zie
 
 /** Le Leistungsnachweis de SA journée, tel que sa Mappe le tient ; la mappe pas lue se dit. */
 function lnHeute(welt) {
-  const m = welt && welt.mappe; if (!m || m.gemessen === false || !Array.isArray(m.schichten)) return F("Der Leistungsnachweis von heute ist gerade nicht gelesen.", { mehr: ["Das heißt nicht, dass er fehlt."] });
+  const m = welt && welt.mappe; if (!m || m.gemessen === false || !Array.isArray(m.schichten)) return F("Der Leistungsnachweis von heute lädt gerade nicht.", { mehr: ["Das heißt nicht, dass er fehlt."] });
   if (!m.schichten.length) return F("Heute hast du keine Schicht, also auch keinen Leistungsnachweis.", { gesten: [zu("plan", "Plan öffnen")] });
   if (!m.istSakra) return F("Den Leistungsnachweis macht der Sakra.", { mehr: ["Du musst nichts abgeben."] });
   const teile = m.schichten.map((x) => { const e = x.einsatz || {}, n = x.nachweis || {}, d = ((x.dokumente && x.dokumente.liste) || []).find((y) => y && y.wort === "Leistungsnachweis"), ort = txt(e.baustelle) || "deine Schicht";
     const da = n.zustand && LN_AKZEPTIERT_ST.includes(n.zustand), offen = n.gemessen && n.pflichtig && !da;
-    return { text: !n.gemessen ? `${ort}: gerade nicht gelesen.` : da ? `${ort}: angenommen.` : offen ? `${ort}: noch abzugeben.` : `${ort}: keiner nötig.`, offen,
+    return { text: !n.gemessen ? `${ort}: lädt gerade nicht.` : da ? `${ort}: angenommen.` : offen ? `${ort}: noch abzugeben.` : `${ort}: keiner nötig.`, offen,
       geste: d ? { id: `ln-${d.id}`, art: "navigation", ziel: { dokument: d.id }, text: "Leistungsnachweis öffnen" } : offen ? { id: "ln", art: "navigation", ziel: { tab: "antr", bereich: "ln" }, text: "Zum Leistungsnachweis" } : null }; });
   return F(teile.some((t) => t.offen) ? "Der Leistungsnachweis von heute ist noch offen." : "Beim Leistungsnachweis ist heute nichts offen.", { mehr: teile.map((t) => t.text), gesten: teile.map((t) => t.geste) });
 }
@@ -95,15 +95,19 @@ const FREIFRAGE = /^(?:hab\S*|bin)\s+ich\b(.*?)\b(?:frei)\b(.*)$/iu;
 const GELDFRAGE = /^wann\s+(?:krieg\S*|bekomm\S*|kommt|gibt)\b.*\b(?:geld|lohn|gehalt)\b/iu;
 
 /** La phrase d'une personne sans profil de bureau. `null` : le chemin d'hier. */
+/** MA-3 : die Sprache der App lässt sich nicht umstellen (die Spalte ist seit 26.10. weg) ; Wily versteht sechs. */
+const UMSTELLEN = /\b(?:app|sprache|plan|stell|mach|schreib\S*)\b.*\b(?:auf|in)\s+(türkisch|polnisch|rumänisch|englisch|französisch|bulgarisch|russisch|ukrainisch|arabisch|kroatisch|serbisch|spanisch|italienisch|portugiesisch|albanisch|kurdisch)(?![\p{L}])|\bsprache\b.*\b(?:ändern|umstellen|wechseln|einstellen)\b/iu, SPRICHT = /^(?:türkisch|polnisch|rumänisch|englisch|französisch)$/iu;
 export function unterwegsMa(q, { welt = null, kontext, jetzt = new Date(), folge = false } = {}) {
   const person = (kontext && kontext.person) || null; if (!person || !txt(person.name)) return null;
   const heute = berlinTag(jetzt), tage = /übermorgen/iu.test(q) ? 2 : /\bmorgen\b/iu.test(q) && !/\bheute\b/iu.test(q) ? 1 : 0, iso = tage ? berlinTagPlus(heute, tage) : heute, s = meineSchicht(welt, person, iso);
   const problem = s ? "Öffne deine Schicht und tippe auf „Problem auf dieser Baustelle melden“." : "Geh auf Team, „Anträge & Belege“, „Problem melden“."; const melden = [schichtTaste(s), TEAM];
 
-  if (beinaheUnfall(q)) return { f: F(BEINAHE_KOPF, { mehr: [`Danach melden: ${problem}`, "Eingetragen ist noch nichts."], gesten: melden }) };
+  if (/^Problem auf der Baustelle: Beinahe-Unfall\./u.test(q)) return null;
+  if (beinaheUnfall(q)) return { f: F(BEINAHE_KOPF, { mehr: ["Eingetragen ist noch nichts."], frage: "Soll ich es der Einsatzleitung melden?", chips: [{ text: "Ja, melden", frage: `Problem auf der Baustelle: Beinahe-Unfall. ${txt(q).replace(/[\s,]*\bschreib\S*\s+(?:das|es)\s+auf\b.*$/iu, "").replace(/^(?:Problem auf der Baustelle: )?Beinahe-Unfall\. /iu, "")}` }], gesten: melden }) };
   if ((UNFALL.test(q) || notfallJetzt(q)) && !FRAGE.test(q)) return { f: F("Zuerst helfen. Bei einer schweren Verletzung sofort 112 anrufen.", { mehr: ["Danach melden: im Bereich Team oben auf „Unfall“."], chips: [{ text: "Unfall melden", frage: "Arbeitsunfall melden" }], gesten: [TEAM] }) };   /* Z0 24.12 : die Karte « Arbeitsunfall melden » (ma6.js) steht gleich darunter */
   const da = warumDa(q, { maId: person.maId, F, heute: zu("heute", "Heute öffnen") }); if (da) return { f: da };
   const kommt = KOMME.exec(q.replace(/[.!]+$/u, "")); if (kommt) return { satz: `Bestätige meine Schicht ${/morgen|heute/iu.test(kommt[1]) ? kommt[1].toLowerCase() : `am ${kommt[1]}`}` };
+  const spr = UMSTELLEN.exec(q); if (spr && !/:\s/u.test(q)) { const w = spr[1] ? `${spr[1][0].toUpperCase()}${spr[1].slice(1).toLowerCase()}` : ""; return { f: F("Die App gibt es nur auf Deutsch, auch deinen Plan.", { mehr: ["Umstellen kann man das nicht.", ...(!w || SPRICHT.test(w) ? [`Mit mir kannst du aber ${w ? `auf ${w}` : "in deiner Sprache"} reden. Ich antworte auf Deutsch.`] : [])] }) }; }
   if (q === "Es ist nichts zu melden") return { f: F("Gut. Dann melde ich nichts.") };
   if (/^arbeiten wir bei regen weiter\?$/iu.test(q)) return { f: F("Ob es bei dem Wetter weitergeht, sagt der Sakra auf der Baustelle.") };
   if (RATLOS.test(q)) return { f: F("Kein Problem. Sag mir in einem kurzen Satz, was du brauchst.", { frage: "Zum Beispiel:", chips: [{ text: "Wo arbeite ich morgen?", frage: "Wo arbeite ich morgen?" }, { text: "Wen kann ich anrufen?", frage: "Wen kann ich anrufen?" }, { text: "Was kannst du?", frage: "Was kannst du?" }] }) };
@@ -121,7 +125,7 @@ export function unterwegsMa(q, { welt = null, kontext, jetzt = new Date(), folge
   if (UNTERWEGS.test(q)) return { f: F("Gut. Wenn du da bist, sag: Ich bin vor Ort.", { chips: [{ text: "Ich bin vor Ort", frage: "Ich bin vor Ort" }, { text: "Ich komme später", frage: "Ich komme später" }] }) };
   if (FRAGE.test(q)) {
     if (VERTRAG.test(q) && /^(?:wo|was|wie|wann|welche\S*|hab\S*|ist|kann)\b/iu.test(q)) return { f: F("Deinen Vertrag hat die Verwaltung. In der App steht er nicht.", { frage: "Soll ich das Büro fragen?", chips: [{ text: "Ja, Büro fragen", frage: "Frag das Büro nach meinem Vertrag", sofort: true }] }) };
-    if (WIE_TUN.test(q) && UNFALL.test(q)) return { f: F("Zuerst helfen. Bei einer schweren Verletzung sofort 112 anrufen.", { mehr: ["Danach melden: im Bereich Team oben auf „Unfall“."], gesten: [TEAM] }) };
+    if (WIE_TUN.test(q) && UNFALL.test(q)) return { f: F("Zuerst helfen. Bei einer schweren Verletzung sofort 112 anrufen.", { mehr: ["Danach melden: im Bereich Team oben auf „Unfall“, oder sag es mir."], frage: "Was ist passiert? Zum Beispiel: Ich habe mir in die Hand geschnitten.", gesten: [TEAM] }) };
     if (WIE_TUN.test(q) && /\b(?:panne|schaden|unfallschaden|kratzer|beule)\b/iu.test(q)) return { f: F("Das meldest du dem Fuhrpark.", { mehr: ["Tippe im Bereich Team oben auf „Panne“."], gesten: [TEAM] }) };
     if (WIE_TUN.test(q) && /\bvorschuss\b/iu.test(q)) return { f: F("Einen Vorschuss beantragst du im Bereich Team.", { mehr: ["Tippe dort oben auf „Vorschuss“."], gesten: [TEAM] }) };
     if (DOKUMENTE.test(q)) return { f: F("Deine Dokumente stehen im Profil.", { mehr: ["Dort unter „Meine Nachweise“, auch die von der Verwaltung."], gesten: [PROFIL_TUER], chips: [{ text: "Läuft ein Nachweis von mir ab?", frage: "Läuft ein Nachweis von mir ab?" }] }) };
@@ -149,7 +153,7 @@ export function unterwegsMa(q, { welt = null, kontext, jetzt = new Date(), folge
   if (WAGEN.test(q) && DEFEKT.test(q) && !/\bleer\b|\bnicht\s+(?:mehr\s+)?(?:kaputt|defekt)|\brepariert\b/iu.test(q)) return { f: F("Das meldest du dem Fuhrpark.", { mehr: ["Tippe im Bereich Team oben auf „Panne“.", s ? "Kommst du deshalb nicht zur Schicht? Dann sag es auch der Einsatzleitung." : ""], gesten: [TEAM, zu("profil", "Profil öffnen")] }) };
   if (TANKEN.test(q) && !/\b(?:beleg\S*|quittung|bon|karte|tankkarte)\b/iu.test(q)) return /\bgetankt\b/iu.test(q) ? { f: F("Den Beleg reichst du im Bereich Tank ein, mit Foto.", { mehr: ["Das geht auch, wenn du vorher kein Geld beantragt hast."], gesten: [zu("tank", "Tank öffnen")] }) } : { f: F("Geld zum Tanken beantragst du im Bereich Tank.", { mehr: ["Schon ohne Anfrage getankt? Das geht dort auch, mit Foto vom Beleg."], gesten: [zu("tank", "Tank öffnen")] }) };
   if (LEUTE.test(q)) return { f: F("Leute teilt die Einsatzleitung ein.", { mehr: [`Sag ihr, wie viele fehlen. ${problem}`], gesten: melden }) };
-  if (ICH.test(q) || /^(?:bin|kann|komme?|schaffe?|falle?)\b/iu.test(q)) if (KOMMT_NICHT.test(q) && TAGWORT.test(q)) return { f: F(iso === heute ? "Verstanden, du kommst heute nicht." : "Verstanden, du kommst nicht.", { frage: "Bist du krank?", chips: [{ text: "Ja, krank melden", frage: "Ich bin krank" }, { text: "Nein, nicht krank", frage: "Ich bin nicht krank und komme nicht" }], gesten: melden }) };
+  if (ICH.test(q) || /^(?:bin|kann|komme?|schaffe?|falle?)\b/iu.test(q)) if (KOMMT_NICHT.test(q) && TAGWORT.test(q)) { const w = /\b(?:am\s+)?((?:nächste[nr]?\s+)?(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag))\b/iu.exec(q), wt = w ? `am ${w[1].replace(/\p{L}+$/u, (x) => `${x[0].toUpperCase()}${x.slice(1).toLowerCase()}`)}` : iso === heute ? "heute" : tage === 2 ? "übermorgen" : "morgen"; return { f: F(iso === heute || w ? `Verstanden, du kommst ${wt} nicht.` : "Verstanden, du kommst nicht.", { frage: "Bist du krank?", chips: [{ text: "Ja, krank melden", frage: wt === "heute" ? "Ich bin krank" : `Ich bin ab ${wt.replace(/^am /u, "")} krank` }, { text: "Nein, nicht krank", frage: wt === "heute" ? "Ich bin nicht krank und komme nicht" : `Ich bin nicht krank und komme ${wt} nicht` }], gesten: melden }) }; }   /* MA-3 24.12 : der gesagte Tag bleibt, auch in den zwei Knöpfen ; vorher galt immer heute */
   if (PAUSE.test(q)) return { f: F("Die Pause musst du nicht melden.", { mehr: ["Sie wird nach der Pausenregel abgezogen. Welche gilt, steht bei „Stunden“."], gesten: [zu("stunden", "Stunden öffnen")] }) };
   if (KUNDE_SIGN.test(q) || (LN.test(q) && !/\bfehlt\s+mir\b/iu.test(q))) return { f: lnHeute(welt) };
   if (DING_FEHLT.test(q)) { const n = dingIm(q); if (n && !KEIN_DING.test(n)) return { f: F("Das meldest du der Materialwirtschaft.", { mehr: ["Geh auf Team, „Anträge & Belege“, „Problem melden“, „Material“.", "Hattest du es selbst ausgeliehen? Dann melde den Verlust im Bereich Material."], gesten: [TEAM, zu("material", "Material öffnen")] }) }; }

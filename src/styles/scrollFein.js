@@ -67,17 +67,14 @@ export const SCROLL_FEIN_CSS = `
 // ============================================================
 export const SCROLL_FEIN_VOILE_CSS = `
 @media screen and (min-width:1021px){
- /* L'EFFET COCKPIT (Inhaber 03.11 soir : « c'est penché un peu, ça doit
-    plutôt faire effet cockpit »). Un écran de cockpit est courbé de GAUCHE
-    à DROITE : ses deux montants s'assombrissent à égalité, l'arête haute
-    porte un reflet, le haut et le bas restent nets — rien ne voile ce qu'on
-    lit et rien ne penche d'un côté. La profondeur suit la largeur (5 vw,
-    de 56 à 170 px) : plus l'écran est large, plus il « s'enroule ». */
- .app-bg::after{--cockpit-seite:clamp(56px,5vw,170px);box-shadow:
-  inset 0 1px 0 var(--kurve-licht),
-  inset 0 var(--sp-5) var(--sp-6) calc(var(--sp-5) * -1) var(--kurve-licht),
-  inset var(--cockpit-seite) 0 calc(var(--cockpit-seite) * 1.7) calc(var(--cockpit-seite) * -.8) var(--kurve-rand),
-  inset calc(var(--cockpit-seite) * -1) 0 calc(var(--cockpit-seite) * 1.7) calc(var(--cockpit-seite) * -.8) var(--kurve-rand)}
+ /* L'EFFET COCKPIT, DROIT (Chef, 25.12. : « l'app est toujours penchée … laisse le cockpit mais répare le problème »).
+    L'ombre faisait le tour de la fenêtre entière : son bord gauche tombait sur le menu sombre, où elle ne se voit pas, et la page
+    n'était assombrie et arrondie qu'à droite ; l'œil lisait un écran penché. La dalle courbe est maintenant la PAGE, à côté du menu :
+    même ombre et même coin à gauche et à droite (mesuré au pixel), dans la marge, jamais sur une carte. Le menu garde son dégradé
+    et ne jette plus d'ombre sur la page. */
+ .app-bg::after{box-shadow:inset 0 1px 0 var(--kurve-licht),inset 0 0 calc(var(--sp-5) + var(--sp-6)) calc(var(--sp-2) * -1) var(--kurve-rand)}
+ .app-bg:has(.shell>.side)::after{left:var(--side-w)}
+ .shell>.side{box-shadow:inset -1px 0 0 rgba(194,154,75,.16)}
  html{scroll-padding-top:calc(var(--sp-7) + var(--sp-6))}
 }
 .content .sec-b:empty,.content .sec:not(:has(*)),.content .kf-lt:empty,.content .stk:empty,.content .card:empty,

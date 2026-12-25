@@ -191,6 +191,7 @@ const HAUS = {
     material_offen_nach_austritt | Material fehlt nach dem Austritt | geld
     material_rueckgabe_pruefung | Rückgabe prüfen | person
     material_rueckgabe_abgelehnt | Rückgabe nicht angenommen | person
+    material_rueckgabe_wieder_offen | Rückgabe wird noch einmal geprüft | auskunft
     material_storno | Ausgabe von Material storniert | auskunft
     material_uebergabe_abgelehnt | Übergabe abgelehnt | vortag
     material_uebergabe_fehlgeschlagen | Übergabe hat nicht geklappt | vortag

@@ -1,7 +1,7 @@
 // JOSAN · Rechnungen, Kosten einer Baustelle, LV und Budget, Aufträge und Nachträge (P1, 24.12.2026) : Fragen des Büros, die vorher eine andere Antwort bekamen.
 // Die Zahlen sind die der Bildschirme : Rechnungsausgang (rechnungObjekt), Zahlungseingang (rechnungBezahlt.js), Kosten-Zuordnung (statistik), LV (lvVerbrauch1213.js), Projekt (pjpZahlen).
 // Ein Betrag kommt nur, wenn die Quelle ihn mitgibt : dieselbe Regel wie bei Marge und Umsatz (betraegeSicht). Nie ein Satz je Stunde. PUR.
-import { satz, zahlWort, zeitraum, wochenIn, istOrt, datum, spanne, txt, liste, einmal, euro, zahl, inZeit, beruehrt, rueckfrage, nichtGelesen, plusTage } from "../werkzeug.js";
+import { satz, zahlWort, zeitraum, wochenIn, istOrt, datum, spanne, txt, liste, einmal, euro, zahl, inZeit, beruehrt, rueckfrage, nichtGelesen, plusTage, spitze } from "../werkzeug.js";
 import { teile } from "../erkennen.js";
 import { gehoertZuProjekt, projektIstGemerkt } from "../../../../../modules/projekte/logic.js";
 import { pjpZahlen } from "../../../../../modules/projekte/projektPremium.js";
@@ -110,14 +110,17 @@ function kostenAntwort(x) {
   if (!ort && /^(?:⇢\S+\s+)?teuerste/.test(txt(x.f.text))) {   // « Welche Baustelle ist die teuerste? » (S1) : dieselben zugeordneten Kosten, je Baustelle
     const K = kostenZuordnungListe({ kostenPositionen: unterkunftBelegungenAufloesen(positionen, eins), decisions: zuordnungen, einstellungen, baustellen: orte }).filter((k) => inZeit(k.datum, z)), je = new Map(), lose = K.filter((k) => k.status === "vorschlag").length;
     for (const k of K) if (["automatisch", "bestaetigt", "manuell"].includes(k.status) && k.satzModus !== "satz" && txt(k.zielBaustelle)) je.set(txt(k.zielBaustelle), summe([je.get(txt(k.zielBaustelle)) || 0, Number(k.betrag) || 0]));
-    const l = [...je].sort((a, b) => b[1] - a[1]); return satz(l.length ? `${z.wort}: Am meisten kostet ${l[0][0]}, ${euro(l[0][1])}.` : `${z.wort}: Es sind keiner Baustelle Kosten zugeordnet.`, l.map(([k, n]) => ({ text: `${k}: ${euro(n)}`, ziel: KOSTEN })), { ziel: KOSTEN, max: 20, grenze: [OHNE_LOHN, lose ? `${zahlWort(lose, "Kostenposition", "Kostenpositionen")} aus dieser Zeit ${lose === 1 ? "gehört" : "gehören"} noch zu keiner Baustelle.` : ""].filter(Boolean).join(" ") });
+    const l = [...je].sort((a, b) => b[1] - a[1]); return satz(l.length ? `${z.wort}: Am meisten ${spitze(l, (e) => e[1], (e) => e[0]).n > 1 ? "kosten" : "kostet"} ${spitze(l, (e) => e[1], (e) => e[0]).wort}, ${euro(l[0][1])}.` : `${z.wort}: Es sind keiner Baustelle Kosten zugeordnet.`, l.map(([k, n]) => ({ text: `${k}: ${euro(n)}`, ziel: KOSTEN })), { ziel: KOSTEN, max: 20, grenze: [OHNE_LOHN, lose ? `${zahlWort(lose, "Kostenposition", "Kostenpositionen")} aus dieser Zeit ${lose === 1 ? "gehört" : "gehören"} noch zu keiner Baustelle.` : ""].filter(Boolean).join(" ") });
   }
   if (!ort) return rueckfrage(gesagt(x) ? `„${gesagt(x)}“ finde ich nicht als Baustelle. Welche meinst du?` : "Welche Baustelle meinst du?", einmal(orte.map((o) => o.baustelle)));
-  const K = kostenZuordnungListe({ kostenPositionen: unterkunftBelegungenAufloesen(positionen, eins), decisions: zuordnungen, einstellungen, baustellen: orte }).filter((k) => inZeit(k.datum, z)), da = K.filter((k) => ["automatisch", "bestaetigt", "manuell"].includes(k.status) && istOrt(x, k.zielBaustelle));
+  const ALLE = kostenZuordnungListe({ kostenPositionen: unterkunftBelegungenAufloesen(positionen, eins), decisions: zuordnungen, einstellungen, baustellen: orte }), K = ALLE.filter((k) => inZeit(k.datum, z)), sicher = (l) => l.filter((k) => ["automatisch", "bestaetigt", "manuell"].includes(k.status) && istOrt(x, k.zielBaustelle)), da = sicher(K);
+  // Ein leerer Monat ist nicht „keine Kosten“ : was es sonst gibt, steht dabei (Z0, 25.12.). Ein Vorschlag für diese Baustelle ist noch nicht bestätigt, aber da.
+  const ganz = summe(sicher(ALLE).filter((k) => k.satzModus !== "satz").map((k) => Number(k.betrag) || 0)), vor = ALLE.filter((k) => k.status === "vorschlag" && txt(k.zielBaustelle) && istOrt(x, k.zielBaustelle)), vorSumme = summe(vor.map((k) => Number(k.betrag) || 0));
+  const dazu = [...(ganz ? [{ text: `In allen Monaten zusammen: ${euro(ganz)}`, ziel: KOSTEN }] : []), ...(vor.length ? [{ text: `${zahlWort(vor.length, "Position ist", "Positionen sind")} für diese Baustelle vorgeschlagen, noch nicht bestätigt: ${euro(vorSumme)}`, ziel: KOSTEN }] : [])];
   const fest = da.filter((k) => k.satzModus !== "satz"), je = new Map(); for (const k of fest) je.set(k.kategorie, summe([je.get(k.kategorie) || 0, Number(k.betrag) || 0]));
   const lose = K.filter((k) => k.status === "vorschlag").length, l = [...je].sort((a, b) => b[1] - a[1]);
   const grenze = [OHNE_LOHN, fest.length < da.length ? "Positionen nach Satz stehen nicht in der Summe." : "", lose ? `${zahlWort(lose, "Kostenposition", "Kostenpositionen")} aus dieser Zeit ${lose === 1 ? "gehört" : "gehören"} noch zu keiner Baustelle.` : ""].filter(Boolean).join(" ");
-  return satz(fest.length ? `${ort}, ${z.wort}: ${euro(summe(l.map((k) => k[1])))} Kosten.` : `${ort}, ${z.wort}: Es sind keine Kosten zugeordnet.`, l.map(([k, n]) => ({ text: `${KAT_LABEL[k] || k}: ${euro(n)}`, ziel: KOSTEN })), { ziel: KOSTEN, grenze });
+  return satz(fest.length ? `${ort}, ${z.wort}: ${euro(summe(l.map((k) => k[1])))} Kosten.` : `${ort}, ${z.wort}: Es sind keine Kosten zugeordnet${ganz ? `, in allen Monaten zusammen ${euro(ganz)}` : vor.length ? `, aber ${euro(vorSumme)} sind vorgeschlagen und noch nicht bestätigt` : ""}.`, [...l.map(([k, n]) => ({ text: `${KAT_LABEL[k] || k}: ${euro(n)}`, ziel: KOSTEN })), ...dazu], { ziel: KOSTEN, grenze });
 }
 
 // ---------- LV und Budget ----------
