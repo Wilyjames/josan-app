@@ -6,7 +6,7 @@
 import { supabase } from "../../../supabase.js"; import { gelesenNehmen } from "../../../lib/nurNeues1224.js";
 import { _readFromFuerBank as karteSetzen, schalterAn } from "../../../data/backendFlag.js";
 import { queryClient } from "../../../data/queryClient.js";
-import { frischEreignis } from "../../../lib/frische.js";
+import { frischEreignis, stillZeugnisNehmen } from "../../../lib/frische.js";
 import { rechteLaden, rechteLeihen } from "../../../lib/rechte.js";
 import { setVerlaufAkteur } from "../../../lib/verlauf.js";
 import { medizinProfilSetzen } from "../../verwaltung/medizinUrteil.js";
@@ -61,7 +61,7 @@ export async function motorStarten({ profil, karte, akteur, geliehen, gelesen = 
   senden({ art: "tabellen", t: [...new Set(teile.flatMap((t) => t.tabellen))] });
   return {
     async nachricht(d) {
-      if (d.art === "karte") return E.karte(d.karte);
+      if (d.art === "karte") return E.karte(d.karte); if (d.art === "still") return stillZeugnisNehmen(d.zeugnis);   // Z1 25.12 : ce que le canal de la page atteste inchangé n'est pas relu
       if (d.art === "geliehen") return E.leihe(d.geliehen);
       if (d.art === "los") { gezeigt = gezeigt || !!d.schon; if (d.rechte) E.rechteLeihen(d.rechte); if (vorrat && d.vorrat) oeffnungsFenster(supabase, { vorrat: d.vorrat, schreibtNie: true }); await E.da(); return D.start(); }
       if (d.art === "geaendert") { await E.gehoert(d.tabellen); return D.geaendert(d.tabellen); }

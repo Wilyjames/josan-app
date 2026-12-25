@@ -48,21 +48,36 @@ async function bedarfe(ids, W, namen = {}) {
     je.set(id, l.filter((p) => p.kw === kw).filter((p) => { const k = `${p.id}|${p.kw}`; if (vergeben.has(k)) return false; vergeben.add(k); return true; }));
   } return je;
 }
+/** Nur lesen, für den Beweis nach dem Druck (beweis-ressourcen.js) : → Map(id → [Bedarf]) | null */
+async function wohnBedarf({ dinge: ids, namen }) {
+  const W = await WF_HAUS.welt(); if (!W) return null; const R = await WF_HAUS.entscheidung(), E = R && R.liste ? L(await R.liste()).filter((e) => e && !e.zurueckgenommen && !e.ruecknahmeAm && txt(e.wahl) === "fahrt") : [];   // « fährt täglich » ist entschieden, auch ohne Bett
+  const je = await bedarfe(ids, W, namen); for (const [id, l] of je) je.set(id, l.filter((p) => !E.some((e) => txt(e.mitarbeiterId) === txt(p.maId) && gleich(e.baustelle, p.baustelle) && txt(e.von) <= (txt(p.bis) || "9999") && txt(p.von) <= (txt(e.bis) || "9999")))); return je;
+}
 const offeneIds = async (ids, namen) => { const W = await WF_HAUS.welt(); if (!W) return null; const je = await bedarfe(ids, W, namen); return ids.filter((id) => je.get(id).length); };
+/** Nach dem Druck (beweis-leser.js) : wer hat hier noch kein Bett ? → Map(id → LAGE), oder null : nicht gelesen. */
+export async function bettLage(dinge) {
+  const W = await WF_HAUS.welt(); if (!W) return null; const aus = new Map();
+  for (const d of L(dinge)) { const l = [...(await bedarfe([d.id], W, { [d.id]: txt(d.name) })).values()].flat(), n = [...new Set(l.map((p) => p.name))]; aus.set(d.id, n.length ? { offen: true, grund: n.length < 4 ? `${n.join(", ")} ${n.length === 1 ? "hat" : "haben"} noch kein Bett.` : `${n.length} Personen haben noch kein Bett.` } : { offen: false, eingetragen: true }); }
+  return aus;
+}
 async function haeuserWahl({ dinge, namen }) {
   const W = await WF_HAUS.welt(); if (!W) return []; const { haeuserInDerNaehe } = await import("../../../modules/unterkunft/ukBedarf.js"), l = [...(await bedarfe(L(dinge), W, namen)).values()].flat(); if (!l.length) return [];
   const p = l[0], tage = [...new Set(l.flatMap((x) => x.tage))].sort(), wer = new Set(l.map((x) => x.maId || x.name)).size;
-  return haeuserInDerNaehe({ baustelle: p.baustelle, adresse: p.baustellenAdresse, tage, unterkuenfte: W.haeuser.filter((u) => u && txt(u.name) && !u.deletedAt && !u.archiviert), zuordnungen: W.zuordnungen }).filter((u) => u.plaetze > 0 && u.freiMin >= wer).slice(0, 30).map((u) => [u.id, `${txt(u.name)}, ${u.freiMin} frei`, new Set(l.map((x) => slug(x.baustelle))).size === 1 && u.naeheText !== "weiter weg / unbekannt" ? u.naeheText : ""]);
+  return haeuserInDerNaehe({ baustelle: p.baustelle, adresse: p.baustellenAdresse, tage, unterkuenfte: W.haeuser.filter((u) => u && txt(u.name) && !u.deletedAt && !u.archiviert), zuordnungen: W.zuordnungen }).filter((u) => u.plaetze > 0 && u.freiMin > 0).sort((a, b) => (b.freiMin >= wer) - (a.freiMin >= wer)).slice(0, 30).map((u) => [u.id, u.freiMin >= wer ? `${txt(u.name)}, ${u.freiMin} frei` : `${txt(u.name)}, ${u.freiMin} frei für ${wer} Personen`, new Set(l.map((x) => slug(x.baustelle))).size === 1 && u.naeheText !== "weiter weg / unbekannt" ? u.naeheText : ""]);
 }
 async function bettBuchen({ dinge, namen, eingabe }, wer) {
   const W = await WF_HAUS.welt(); if (!W) return nichts(L(dinge), UNGELESEN); const haus = W.haeuser.find((u) => u.id === txt(eingabe)); if (!haus) return nichts(L(dinge), "Wähl bitte eine Unterkunft aus.");
   const [{ bild }, LOGIK, { rufNeu }] = await Promise.all([import("../../../modules/assistent/voll1224/haus-unterkunft.js"), import("../../../modules/unterkunft/logic.js"), import("../../../modules/assistent/handelnBueroHilfe.js")]), nicht = [], schritte = [], heute = berlinTag(wer.jetzt); let begonnen = false;
-  for (const [id, l] of await bedarfe(L(dinge), W, namen)) {
-    if (!l.length) { nicht.push([id, KEIN_BEDARF]); continue; } const je = new Map(); for (const p of l) { const k = `${p.von}|${p.bis}`; je.set(k, [...(je.get(k) || []), { maId: p.maId, name: p.name }]); }
+  // reicht das Haus nicht für alle, ziehen so viele ein, wie Platz haben ; die anderen nennt der Hinweis, und ihre Zeile bleibt offen
+  const je0 = await bedarfe(L(dinge), W, namen), dabei = new Set(), ohne = new Set(), jeder = (p) => p.maId || p.name, alle = [...je0.values()].flat(), { haeuserInDerNaehe } = await import("../../../modules/unterkunft/ukBedarf.js"), platz = alle.length ? haeuserInDerNaehe({ tage: [...new Set(alle.flatMap((p) => p.tage))].sort(), unterkuenfte: [haus], zuordnungen: W.zuordnungen })[0] : null, frei = platz && platz.plaetze > 0 ? platz.freiMin : Infinity;
+  for (const p of alle) if (dabei.has(jeder(p)) || dabei.size < frei) dabei.add(jeder(p)); else ohne.add(p.name);
+  if (alle.length && !dabei.size) return nichts(L(dinge), `In ${txt(haus.name)} ist kein Bett mehr frei.`);
+  for (const [id, voll] of je0) {
+    if (!voll.length) { nicht.push([id, KEIN_BEDARF]); continue; } const l = voll.filter((p) => dabei.has(jeder(p))); if (!l.length) { nicht.push([id, `In ${txt(haus.name)} war kein Bett mehr frei.`]); continue; } const je = new Map(); for (const p of l) { const k = `${p.von}|${p.bis}`; je.set(k, [...(je.get(k) || []), { maId: p.maId, name: p.name }]); }
     for (const [k, leute] of je) { const [von, bis] = k.split("|"), zeit = { von, bis }, fest = von <= heute; begonnen = begonnen || fest;
       schritte.push({ ding: id, porte: "unterkunftBelegen", wer: leute.map((p) => p.name), fest, args: async () => { const q = await WF_HAUS.haeuser(); if (!q) throw new Error(UNGELESEN); return { unterkunftId: haus.id, haus: txt(haus.name), leute, zeit, bett: "", ruf: rufNeu(), bild: bild(q, haus.id, leute, zeit, LOGIK) }; } }); }
   }
-  return gehen(schritte, nicht, wer, (n) => `${viele(n, "Person wohnt", "Personen wohnen")} in ${txt(haus.name)}`, { hinweis: begonnen ? "Der Aufenthalt beginnt heute. Zieht doch niemand ein, trag bitte einen Auszug ein." : "" });
+  return gehen(schritte, nicht, wer, (n) => `${viele(n, "Person wohnt", "Personen wohnen")} in ${txt(haus.name)}`, { hinweis: [ohne.size ? `Noch ohne Bett: ${[...ohne].slice(0, 4).join(", ")}${ohne.size > 4 ? ` und ${ohne.size - 4} weitere` : ""}.` : "", begonnen ? "Der Aufenthalt beginnt heute. Zieht doch niemand ein, trag bitte einen Auszug ein." : ""].filter(Boolean).join(" ") });
 }
 async function keinBett({ dinge, namen }, wer) {
   const W = await WF_HAUS.welt(); if (!W) return nichts(L(dinge), UNGELESEN); const nicht = [], schritte = [];
@@ -121,7 +136,7 @@ async function zeile({ dinge, namen, strasse, plz, ort }, wer, wohin) {
 }
 
 export const TUEREN = {
-  wfHaeuser: haeuserWahl, wfBettKann: ({ dinge, namen }) => offeneIds(L(dinge), namen), wfBettBuchen: bettBuchen, wfKeinBett: keinBett,
+  wfHaeuser: haeuserWahl, wfWohnBedarf: wohnBedarf, wfBettKann: ({ dinge, namen }) => offeneIds(L(dinge), namen), wfBettBuchen: bettBuchen, wfKeinBett: keinBett,
   wfAufenthaltKann: aufenthaltKann, wfWohntNoch: (a, wer) => aufenthalt(a, wer, ({ u, b }) => ({ porte: "unterkunftAufenthaltBestaetigen", args: { unterkunftId: u.id, belegungId: b.id } }), (n) => `${viele(n, "Person wohnt", "Personen wohnen")} noch dort`), wfAuszug: (a, wer) => aufenthalt(a, wer, auszug(txt(a.eingabe)), () => "Auszug eingetragen"),
   wfFahrten: fahrten, wfFahrerWahl: fahrerWahl, wfFahrer: fahrerNehmen, async wfFahrtenKann({ dinge, namen }, wer) { const W = await WF_HAUS.welt(); if (!W) return null; const gut = []; for (const id of L(dinge)) { const f = await fahrt(id, (namen || {})[id], W, wer); if (!f.grund || f.offen) gut.push(id); } return gut; },
   /** Die Zeile nennt Person oder Baustelle nicht mit Nummer : sie steht im Bedarf. Geschrieben wird durch dieselben Türen (u-stamm-tueren.js). */

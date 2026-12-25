@@ -2476,7 +2476,7 @@
    "ereignis": {
     "art": "signal",
     "was": "Alarm-Zentrale Handlung « ➜ NT jetzt beantragen » (modellLos.alarm)",
-    "erkannt": "src/modules/projekte/alarmZentrale.js:126 (lvAlarmeTracker, cloche par LvWaechter)",
+    "erkannt": "src/modules/projekte/alarmZentrale.js:127 (lvAlarmeTracker, cloche par LvWaechter)",
     "brancher": ""
    },
    "signal_aus": "cloche nt-ein + Verlauf",
@@ -3778,7 +3778,7 @@
    ],
    "autres_lieux": [
     "src/modules/projekte/components/TrackerLos.jsx:126",
-    "src/modules/projekte/components/TrackerLos.jsx:145",
+    "src/modules/projekte/components/TrackerLos.jsx:147",
     "src/modules/projekte/components/TrackerLos.jsx:155"
    ],
    "ecrit": [
@@ -4296,7 +4296,7 @@
    "autres_lieux": [
     "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:318",
     "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:331",
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:334",
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:337",
     "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:345",
     "supabase/migrations/20261203001200_ln_mail.sql:774"
    ],
@@ -4951,7 +4951,7 @@
    ],
    "endSignal": {
     "was": "statut eingereicht : Verlauf nachtrag_eingereicht + cloche NACHTRAG_EINGEREICHT_EMPFAENGER [chefin, statistiker]",
-    "beleg": "src/modules/projekte/repository.js:736-735"
+    "beleg": "src/modules/projekte/repository.js:736-736"
    },
    "weiter": [
     "projekte.ablauf.nachtragEntscheiden"
@@ -5449,7 +5449,7 @@
   },
   {
    "was": "Correction / retrait d'une ligne LN refusé si la ligne a changé entre-temps (geschuetzt)",
-   "ou": "src/modules/projekte/components/TrackerLos.jsx:145"
+   "ou": "src/modules/projekte/components/TrackerLos.jsx:147"
   },
   {
    "was": "clientRequestId contre le doublon de NT-Antrag",
@@ -5604,7 +5604,7 @@
      "cible": "saveFile kontrolle-<ts> (photos, hôte PhaseCSchirme.jsx:1027)"
     }
    ],
-   "ecran": "KontrolleErfassung src/modules/projekte/components/KontrolleErfassung.jsx:226",
+   "ecran": "KontrolleErfassung src/modules/projekte/components/KontrolleErfassung.jsx:234",
    "bouton": "« Erfassung speichern » / choix « In der App ausfüllen »",
    "declencheur": "clic",
    "suivants": [],
@@ -5623,7 +5623,7 @@
    "signaux": [
     {
      "type": "toast",
-     "ou": "src/modules/projekte/components/KontrolleErfassung.jsx:82",
+     "ou": "src/modules/projekte/components/KontrolleErfassung.jsx:83",
      "quoi": "Erfassung gespeichert · NK-Register nachgeführt",
      "devrait": false
     },
@@ -5638,7 +5638,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Bogen saisi en app avec Mängel datés",
-    "erkannt": "src/modules/projekte/components/KontrolleErfassung.jsx:72",
+    "erkannt": "src/modules/projekte/components/KontrolleErfassung.jsx:73",
     "brancher": ""
    },
    "signal_aus": "toast ; écritures NK (herkunft kontrolle) qui alimentent le registre — Verlauf porté par les portes dokumentAblage / NK (hors lot)",
@@ -5659,7 +5659,7 @@
    "stufen": {
     "1": {
      "tut": "Toast au saisissant ; aucune cloche au responsable du Mangel",
-     "pfad": "src/modules/projekte/components/KontrolleErfassung.jsx:82"
+     "pfad": "src/modules/projekte/components/KontrolleErfassung.jsx:83"
     },
     "2": {
      "tut": "Proposition prête dans Mein Zwilling (brouillon du geste)",
@@ -5684,11 +5684,11 @@
   {
    "id": "projekte.kontrolleNachfuehrenAuto",
    "titre_de": "Kontrollbogen dem geänderten Plan automatisch nachführen",
-   "fichier_ligne": "src/modules/projekte/components/KontrolleVorbereiten.jsx:158",
+   "fichier_ligne": "src/modules/projekte/components/KontrolleVorbereiten.jsx:160",
    "appels": [],
    "autres_lieux": [
-    "src/modules/projekte/components/KontrolleVorbereiten.jsx:158",
-    "src/modules/projekte/components/KontrolleVorbereiten.jsx:240"
+    "src/modules/projekte/components/KontrolleVorbereiten.jsx:160",
+    "src/modules/projekte/components/KontrolleVorbereiten.jsx:244"
    ],
    "ecrit": [
     {
@@ -5696,7 +5696,7 @@
      "cible": "dokumentAblage.nachfuehren (hôte PhaseCSchirme : nouvelle version liée, trace Verlauf)"
     }
    ],
-   "ecran": "KontrolleVorbereiten src/modules/projekte/components/KontrolleVorbereiten.jsx:148",
+   "ecran": "KontrolleVorbereiten src/modules/projekte/components/KontrolleVorbereiten.jsx:150",
    "bouton": "aucun (effet) ; manuel : « Kontrollbogen vorbereiten » l.512",
    "declencheur": "événement:plan du Kasten changé (planStaendeDesKastens) pendant que l'écran est ouvert",
    "suivants": [
@@ -5714,13 +5714,13 @@
    "signaux": [
     {
      "type": "toast",
-     "ou": "src/modules/projekte/components/KontrolleVorbereiten.jsx:243",
+     "ou": "src/modules/projekte/components/KontrolleVorbereiten.jsx:247",
      "quoi": "Kontrollbogen vorbereitet (manuel seulement)",
      "devrait": false
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/projekte/components/KontrolleVorbereiten.jsx:132",
+     "ou": "src/modules/projekte/components/KontrolleVorbereiten.jsx:134",
      "quoi": "trace au Verlauf par dokumentAblage.nachfuehren (hôte)",
      "devrait": false
     }
@@ -5729,18 +5729,18 @@
    "ereignis": {
     "art": "db",
     "was": "plan (weeks) du Kasten modifié après la dernière version du Bogen",
-    "erkannt": "src/modules/projekte/components/KontrolleVorbereiten.jsx:151 (nachfuehrEntscheid, écran ouvert)",
+    "erkannt": "src/modules/projekte/components/KontrolleVorbereiten.jsx:153 (nachfuehrEntscheid, écran ouvert)",
     "brancher": "même décision côté Wächter/serveur sur la modification du plan"
    },
    "signal_aus": "nouvelle version du document + Verlauf (porte hôte) ; aucun toast en mode auto",
    "auto": {
     "klasse": "automatisch",
-    "beleg": "src/modules/projekte/components/KontrolleVorbereiten.jsx:148-196 (useEffect, AUS de dokument:nachfuehren_auf_kommando)"
+    "beleg": "src/modules/projekte/components/KontrolleVorbereiten.jsx:150-198 (useEffect, AUS de dokument:nachfuehren_auf_kommando)"
    },
    "stufen": {
     "1": {
      "tut": "Aucun signal : la version suit seule tant que l'écran est ouvert",
-     "pfad": "src/modules/projekte/components/KontrolleVorbereiten.jsx:158"
+     "pfad": "src/modules/projekte/components/KontrolleVorbereiten.jsx:160"
     },
     "2": {
      "tut": "Proposition prête dans Mein Zwilling (brouillon du geste)",
@@ -5752,14 +5752,14 @@
     },
     "4": {
      "tut": "Suivre seul (ce qu'il fait déjà, sans niveau)",
-     "pfad": "src/modules/projekte/components/KontrolleVorbereiten.jsx:148 (automatique sans réglage de niveau)"
+     "pfad": "src/modules/projekte/components/KontrolleVorbereiten.jsx:150 (automatique sans réglage de niveau)"
     },
     "5": {
      "tut": "Apprendre les seuils des corrections mesurées",
      "pfad": "Regler ohne Wirkung (stand.js:100 « Noch nicht verfügbar »)"
     },
     "ref": "keiner",
-    "regler": "aucun niveau ; seule la clé dokument:nachfuehren_auf_kommando (src/lib/dokument/nachfuehrenAufKommando.js:14) le coupe (AN = bouton de la personne)"
+    "regler": "aucun niveau ; seule la clé dokument:nachfuehren_auf_kommando (src/lib/dokument/nachfuehrenAufKommando.js:15) le coupe (AN = bouton de la personne)"
    }
   },
   {

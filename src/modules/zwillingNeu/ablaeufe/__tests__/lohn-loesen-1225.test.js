@@ -1,0 +1,10 @@
+// JUMEAU-2, 25.12.2026 : jeder offene Schritt des Lohn-Monats hat seinen Knopf ; erledigt, wartend, geschlossen : keinen.
+import { describe, expect, it } from "vitest";
+import { lohnLoesen } from "../LohnLoesen.jsx";
+import { fristVon } from "../../../../lib/zwilling/problemDossier1225.js";
+const K = { name: "Lohn-Monat Dezember", bis: "2027-01-15", geschlossen: false }, S = (id, grund, stand = "offen") => ({ id, name: id, stand, grund: [grund] }), LOHN = { drole: "lohn", schreibRechte: ["lohn", "abschluss", "lohn_abzuege"] };
+describe("Lohn-Monat : der Schritt löst sich hier", () => {
+  it("offene Schritte haben eine eigene Lösung", () => { for (const [id, g] of [["stunden", "3 beendete Schichten sind ohne Ist-Zeit"], ["abzuege", "2 Abzüge aus dem Kraftstoff sind nicht entschieden"], ["vorschuss", "1 Vorschuss ist nicht entschieden"], ["pruefung", "165 Schichten haben keinen Stundensatz"], ["freigabe", "12 Personen können jetzt freigegeben werden"], ["abschluss", "Der Monat ist noch offen"], ["datev", "Es gibt noch keine DATEV-Datei für diesen Monat"]]) expect(lohnLoesen(K, S(id, g), LOHN), id).toMatchObject({ ursache: "lohn", dinge: [{ id: `lohnschritt:${id}`, grund: g }] }); });
+  it("fertig, wartet, geschlossen, nur eine Aufgabe : kein Knopf", () => { expect(lohnLoesen(K, S("pruefung", "165 Schichten haben keinen Stundensatz", "fertig"), LOHN)).toBe(null); expect(lohnLoesen(K, S("datev", "", "wartet"), LOHN)).toBe(null); expect(lohnLoesen({ ...K, geschlossen: true }, S("pruefung", "x"), LOHN)).toBe(null); expect(lohnLoesen(K, S("auszahlung", "2 frei"), LOHN)).toBe(null); expect(lohnLoesen(null, null, LOHN)).toBe(null); });
+  it("die Frist ist der Gehaltstag, solange er vor uns liegt", async () => { const d = lohnLoesen(K, S("pruefung", "165 Schichten haben keinen Stundensatz"), LOHN).dinge; expect(await fristVon("lohn", d, "2026-12-25")).toEqual({ am: "2027-01-15", warum: "Dann ist Gehaltstag" }); expect(await fristVon("lohn", d, "2027-01-16")).toBe(null); });
+});

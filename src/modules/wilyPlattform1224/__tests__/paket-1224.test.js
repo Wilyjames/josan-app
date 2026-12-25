@@ -27,11 +27,12 @@ const kurz = (s) => [...s].map((x) => x.split("/").pop()).sort();
 describe("le paquet de la plateforme", () => {
   const { ids, info } = graph(g, F("main.jsx")), p = bootPlan(ids, info, [], [], undefined, undefined, MZ_WURZELN);
   it("il tient le cadre, le catalogue et ce qu'ils partagent ; « Smart », la ville et le Zwilling gardent ce qui n'est qu'à eux", () => {
-    expect(kurz(p.wily)).toEqual(["KatalogSchirm.jsx", "Plattform.jsx", "daten.js", "hilfen.js", "satz.js"]);
+    expect(kurz(p.wily)).toEqual(["KatalogSchirm.jsx", "Plattform.jsx", "daten.js", "hilfen.js"]);
+    expect(p.daten.has(F("satz.js"))).toBe(true);   // 25.12.2026 : partagé avec le Zwilling, il va dans geteilt-daten ; sinon le Zwilling tirait ce paquet, et avec lui l'assistant (3,2 Mo), sur la Lage
     expect(p.mzGeteilt.has(F("satz.js"))).toBe(false); expect(p.mzGeteilt.has(F("nurMz.js"))).toBe(true);
   });
   it("fermé : tout ce qu'il importe est dans l'app, chez l'assistant, au bureau ou chez lui ; donc rien d'autre ne se charge avec « Start »", () => {
-    for (const x of p.wily) for (const y of huelleVon(x, info)) expect(p.huelle.has(y) || p.frage.has(y) || p.buero.has(y) || p.gemein.has(y) || p.wily.has(y), y).toBe(true);
+    for (const x of p.wily) for (const y of huelleVon(x, info)) expect(p.huelle.has(y) || p.frage.has(y) || p.daten.has(y) || p.lauf.has(y) || p.buero.has(y) || p.gemein.has(y) || p.wily.has(y), y).toBe(true);
   });
   it("jamais au démarrage : aucun de ses fichiers n'est dans la coque", () => { for (const x of p.wily) expect(p.huelle.has(x), x).toBe(false); });
   it("sans perf:ma_leicht_1223 : vide, aucun paquet de plus", () => {

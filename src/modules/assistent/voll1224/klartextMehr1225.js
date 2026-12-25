@@ -41,7 +41,6 @@ export const MEHR = [
   [/\bbestand\b|\bgezählt\b/iu, (x) => { const d = ding(x.s), n = /\b(?:ist|sind|auf)\s+(\d{1,4})\b/iu.exec(x.s); return d && n && !x.P.length && /\bgezählt\b|\bsetz|\bbestand\s+\p{L}+\s+ist\b/iu.test(x.s) ? `Setz den Bestand von ${d.a} auf ${n[1]}` : null; }],
   [/\bverlustmeldung\b|\b(?:fehlen|fehlt|weg|verschwunden|geklaut)\b/iu, (x) => { const d = ding(x.s); return d && d.n && x.O.length === 1 && !x.P.length && (/verlustmeldung/iu.test(x.s) || /\b(?:weg|verschwunden|geklaut)\b/iu.test(x.s)) && !/\b(?:lehn|übernimm|bearbeit)/iu.test(x.s) ? `${d.n} ${d.a} sind in ${x.O[0]} verloren gegangen` : null; }],
   [/\b(?:war|waren)\b.*\b(?:falsch|nur)\b/iu, (x) => { const d = ding(x.s), n = /\bnur\s+(\d{1,4})\b/iu.exec(x.s); return d && d.n && n && +n[1] !== d.n && !x.w && lager(x) ? `Korrigiere die Ausgabe der ${d.a}: ${n[1]} statt ${d.n}` : null; }],
-  [/\bvon\b.*\bnach\b/iu, (x) => { const d = ding(x.s); if (!d || !d.n || x.P.length || x.orte.length !== 2) return null; const wo = (o) => x.s.toLowerCase().indexOf(o.split(/[\s-]+/u)[0].toLowerCase()), [a, b] = [...x.orte].sort((p, q) => wo(p) - wo(q)); return `Lager ${d.n} ${d.a} von ${a} nach ${b} um`; }],
   [/^(?!.*\b(?:wer|was|wo|nicht|repariert)\b).*\bkaputt\b/iu, (x) => { const d = ding(x.s), n = /(?:^|\s)(\d+|eine?)\s/iu.exec(x.s); return d && !x.w && !x.P.length && lager(x) && !/bagger|nachbestell|bestell|schmeiß|schmeiss|werf|wirf|repar|entsorg/iu.test(x.s) ? `${d.n || (n && /^\d/u.test(n[1]) ? n[1] : "Eine")} ${d.a} ${d.n > 1 ? "sind" : "ist"} kaputt` : null; }],
   // ---- Personal --------------------------------------------------------------------------------------------------------------------
   [/\b(?:gekündigt|kündigt|kündigung|hört\s+auf)\b/iu, (x) => (x.P.length === 1 && x.d.length === 1 && !/\b(?:nicht|vertrag|unterkunft|miete|wohnung)\b/iu.test(x.s) ? `Kündige ${x.P[0]} zum ${x.d[0]}` : null)],
@@ -53,10 +52,11 @@ export const MEHR = [
   // ---- Leistungsnachweis, Projekt --------------------------------------------------------------------------------------------------
   [/^(?:bitte\s+)?schließ\p{L}*\s.*\bab\b/iu, (x) => { const n = /\b([AP]-\d{3,5})\b/iu.exec(x.s); return n ? `Setz das Projekt ${n[1].toUpperCase()} auf abgeschlossen` : null; }],
   [/\binvoice\b|\brechnung\b.*\braus\b/iu, (x) => { const n = /\b([AP]-\d{3,5})\b/iu.exec(x.s); return n && !/\?/u.test(x.s) ? `Schreib die Rechnung für ${n[1].toUpperCase()}` : null; }],
-  [/\breminder\b|^(?:sei\s+so\s+nett\s+und\s+)?mahn\p{L}*\b/iu, (x) => { const k = /\bkunden?\s+(\p{L}+|\d+)/iu.exec(x.s); return k && !x.P.length ? `Schreib eine Mahnung an Kunde ${gross(({ 1: "eins", 2: "zwei", 3: "drei" })[k[1]] || k[1])}` : null; }],
+  [/\breminder\b|^(?:second|zweite)\s+erinnerung\b.*\bkunde|^(?:sei\s+so\s+nett\s+und\s+)?mahn\p{L}*\b/iu, (x) => { const k = /\bkunden?\s+(\p{L}+|\d+)/iu.exec(x.s); return k && !x.P.length ? `Schreib eine Mahnung an Kunde ${gross(({ 1: "eins", 2: "zwei", 3: "drei" })[k[1]] || k[1])}` : null; }],
 ];
 /** Diese gehen vor den Regeln von S2 : sie wissen mehr (der Artikel, wie er im Lager heißt ; der LN beim LN-Management). */
 export const VORNE = [
+  [/\bvon\b.*\bnach\b/iu, (x) => { const d = ding(x.s); if (!d || !d.n || x.P.length || x.orte.length !== 2 || !/(?:^|\s)(?:gittern?|baken?)(?!\p{L})/iu.test(x.s)) return null; const wo = (o) => x.s.toLowerCase().indexOf(o.split(/[\s-]+/u)[0].toLowerCase()), [a, b] = [...x.orte].sort((p, q) => wo(p) - wo(q)); return `Lager ${d.n} ${d.a} von ${a} nach ${b} um`; }],
   [/\bmindestbestand\b/iu, (x) => { const d = ding(x.s), n = /\bauf\s+(\d{1,4})\b/iu.exec(x.s); return d && n ? `Setz den Mindestbestand von ${d.a} auf ${n[1]}` : null; }],
   [/^(?:bitte\s+)?gib\s+den\s+von\b.*\bfrei\b/iu, (x) => (x.drole === "lnb" && x.P.length === 1 ? `Gib den Leistungsnachweis von ${x.P[0]} frei` : null)],
 ];

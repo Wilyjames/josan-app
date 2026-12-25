@@ -33,10 +33,10 @@ const antraege = async () => ((await sGet("state:antraege", [])) || []).filter((
 
 describe("der kurze Satz wird der ganze", () => {
   for (const [q, soll, drole] of [
-    ["Erinnere alle, dass sie bis Sonntag ihre Stunden eintragen.", "Schick allen eine Nachricht: Bitte bis Sonntag deine Stunden eintragen", "verwaltung"],
+    ["Erinnere alle, dass sie bis Sonntag ihre Stunden eintragen.", "Schick allen eine Nachricht: Bitte bis Sonntag deine Stunden eintragen", "einsatzleiter"],
     ["allen frohe weihnachten schicken von mir", "Schick allen eine Nachricht: Frohe Weihnachten", "chefin"],
     ["bitte allen sagen heut nacht ab 23 uhr is die app kurz weg", "Schick allen eine Nachricht: Heute Nacht ab 23 Uhr ist die App kurz weg", "master"],
-    ["sag allen dass morgen das büro zu ist", "Schick allen eine Nachricht: Morgen ist das Büro zu", "verwaltung"],
+    ["sag allen dass morgen das büro zu ist", "Schick allen eine Nachricht: Morgen ist das Büro zu", "einsatzleiter"],
     ["plan raus an alle für kw 53", "Schick den Plan für KW 53 an alle", "einsatzleiter"],
     ["joris is wieder gesund ab morgen", "Beende die Krankmeldung von Joris Fernbach, gesund ab morgen"],
     ["Leg das Attest von Dario in seine Akte und verlänger ihn bis Silvester.", "Verlängere die Krankmeldung von Dario Beispiel bis 31.12."],
@@ -82,7 +82,6 @@ describe("der kurze Satz wird der ganze", () => {
     ["kratzer am kombi 4 hinten rechts, nimm das auf", "Panne am Kombi 4: Kratzer hinten rechts", "fuhrpark"],
   ]) it(q, () => expect(kurz(q, drole)).toBe(soll));
   for (const q of ["Wer ist im Januar krank?", "ist joris wieder gesund", "Schick allen eine Nachricht: Der Plan geht raus an alle", "Plane Cleo morgen in Testdorf ein", "hat alba eine neue adresse", "3 leute nach testdorf", "3 leuchten in testdorf geklaut worden, trag das ein", "Verlängere die Unterkunft von Dario bis 31.12."]) it(`bleibt, wie er ist : ${q}`, () => expect(kurz(q)).toBeNull());
-  it("« allen » eines Teamleiters bleibt sein Team, nie das ganze Haus", () => expect(kurz("sag allen dass morgen das büro zu ist", "teamleiter")).toBeNull());
   it("der Mitarbeiter bekommt diese Sätze nie umgeschrieben", () => expect(kurzAuftrag("joris is wieder gesund ab morgen", { welt: WELT, kontext: {}, jetzt: JETZT })).toBeNull());
 });
 

@@ -9,11 +9,11 @@
 //  Après le oui, il montre le compte rendu étape par étape, mot pour mot ; et
 //  quand quelque chose se défait, l'aperçu du retour et son propre oui.
 // ============================================================
-import { tt as ttRoh } from "../../../i18n.js"; import { leichteKarte } from "../../../lib/assistent/leicht1224.js";
+import { tt as ttRoh } from "../../../i18n.js"; import { klareKarte, leichteKarte } from "../../../lib/assistent/leicht1224.js";
 import { VERLAUF } from "../handelnBueroHilfe.js"; import { fehltWort } from "../../../lib/assistent/auftragAusSatz.js";
 import { rueckgaengigPlan, SCHRITT_STAND, gefallenerSchritt } from "../../../lib/assistent/auftragLauf.js"; import { kontoHandelnAn } from "../handelnKonto.js";
 
-const leichtTt = (s) => leichteKarte(ttRoh(s));   // MA-1 24.12 : `leicht`, für jemanden, der wenig Deutsch kann
+const leichtTt = (s) => leichteKarte(ttRoh(s));; const klarTt = (s) => klareKarte(ttRoh(s));   // MA-TELEFON 25.12 : `klar`, tout Mitarbeiter : la première carte dit les mêmes mots que les suivantes ; MA-1 24.12 : `leicht`, für jemanden, der wenig Deutsch kann
 const STAND_WORT = Object.freeze({
   [SCHRITT_STAND.DURCH]: "durchgeführt",
   [SCHRITT_STAND.GESCHEITERT]: "nicht durchgeführt",
@@ -67,8 +67,8 @@ function pruefungZahl(p, tt = ttRoh) {
 }
 
 export default function AuftragKarte({ befehl, lauf = null, zurueck = null, stand = "offen", busy = false,
-  onJa = null, onNein = null, onWahl = null, onZurueck = null, gegen = null, onGegen = null, leicht = false }) {
-  const tt = leicht ? leichtTt : ttRoh;
+  onJa = null, onNein = null, onWahl = null, onZurueck = null, gegen = null, onGegen = null, leicht = false, klar = false }) {
+  const tt = leicht ? leichtTt : klar ? klarTt : ttRoh;
   if (!befehl) return null;
   const a = befehl.auftrag;
   const retour = lauf && lauf.ok !== undefined ? rueckgaengigPlan(lauf) : [];

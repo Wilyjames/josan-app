@@ -21,13 +21,10 @@ const FAHRER = /^(?:bitte\s+)?(?:schreib|sag|schick)\p{L}*\s+(?:mal\s+|bitte\s+)
 const REGELN = [
   // « schreib doch dem Piet, oder besser gleich allen, dass … »
   (s) => { const m = ALLE_STATT.exec(s), t = m && !/^(?:fahrer|von|in|aus|auf|bei)/iu.test(m[1]) && anAlle(m[1]); return t ? `Schick allen eine Nachricht: ${t}` : null; },
-  // « Schreib allen Fahrern, die sollen … » : eine Nachricht, nicht die Abfahrt von morgen
-  (s) => { const m = FAHRER.exec(s); if (!m || /\b(?:bescheid|abfahrt|wann|abgeholt|treffpunkt|fahrt)\b/iu.test(m[1]) || !/^(?:die|dass|sie|bitte|se)\s/iu.test(m[1])) return null; const t = anAlle(m[1]); return t ? `Schreib an alle Fahrer: ${t}` : null; },
+  // « Schreib allen Fahrern, wann sie morgen losfahren » : die Abfahrt, nicht ein Text an alle
   (s) => { const m = FAHRER.exec(s), t = m && /^(?:wann|wo|von\s+wo|um\s+wie\s?viel)\b/iu.test(m[1]) && new RegExp(`(?:^|\\s)(${WT})(?!\\p{L})`, "iu").exec(m[1]); return t ? `Sag allen Fahrern für ${/^(?:heute|morgen|übermorgen)$/iu.test(t[1]) ? t[1].toLowerCase() : gross(t[1].toLowerCase())} Bescheid` : null; },
   // « Schick dem Linus eine Nachricht, er soll … »
   (s, x) => { const m = /^(?:bitte\s+)?(?:schick|schreib)\p{L}*\s+(?:mal\s+)?(?:\p{L}{1,3}\s+)?\p{L}+(?:\s+\p{L}+)?\s+(?:a|ne|e|eine)\s+n[oa]chrich?t\s*,\s*(.+)$/iu.exec(s), t = m && x.P.length === 1 && anIhn(m[1]); return t ? `Schick ${x.P[0]} eine Nachricht: ${t}` : null; },
-  // « neues Material in den Katalog, Megafon, Stück, Mindestbestand fünf »
-  (s, x) => { const m = /\b(?:material|artikel)\s+(?:in\s+(?:den\s+|die\s+|das\s+)?)?katalog\b[\s,:]+([^,]+)(.*)$/iu.exec(s); if (!m || x.P.length || !/^(?:bitte\s+)?(?:mach|leg|nimm|trag|tu|pack|erstell)/iu.test(s) || /\b(?:raus|lösch\p{L}*|weg)\b/iu.test(s)) return null; const n = /\bmindestbestand\s+(?:von\s+|ist\s+|auf\s+)?(\d{1,4})\b/iu.exec(m[2]), b = /\b(\d{1,4})\s+(?:stück|stk)\b/iu.exec(m[2]); return `Leg einen neuen Artikel an: ${gross(txt(m[1]))}${b ? `, ${b[1]} Stück` : ""}${n ? `, Mindestbestand ${n[1]}` : ""}`; },
   // « leg mir eine Aufgabe an, 4. Januar, Krankenkasse anrufen »
   (s, x) => { const m = new RegExp(`^(?:bitte\\s+)?(?:leg|mach|erstell)\\p{L}*\\s+mir\\s+(?:mal\\s+)?(?:eine|ne)\\s+aufgabe\\s+(?:an\\s*)?[,:]?\\s*(?:für\\s+(?:den\\s+)?|am\\s+|zum\\s+)?(\\d{2}\\.\\d{2}\\.\\d{4}|\\d{1,2}\\.\\s*(?:${MON})|${WT})\\s*[,:]\\s*(.{4,})$`, "iu").exec(s); if (!m) return null; const t = x.tag(m[1]); return t ? `Erinner mich am ${t} an: ${gross(ohneEnde(m[2]))}` : null; },
   // Urlaub für sich selbst, im Büro : das Formular dafür gibt es nur in der App der Mitarbeiter ; der Wunsch geht mit seinen Tagen an die, die ihn einträgt
@@ -40,11 +37,8 @@ const REGELN = [
   // « welches Auto haben wir nächste Woche »
   (s, x) => { const m = /\bwelche[sn]?\s+(?:auto|fahrzeug|wagen)\s+(?:haben|hat|kriegen|bekommen|fahren)?\s*(?:wir|mein\s+team|mir)?\s*(nächste\s+woche|morgen|heute|diese\s+woche)\s*(?:haben|kriegen|bekommen|fahren)?\s*\??$/iu.exec(s); return m && x.drole === "teamleiter" && !x.P.length ? `Welches Auto hat mein Team ${m[1].toLowerCase()}?` : null; },
 ];
-/** Rollen kopiert Wily nicht : er sagt es und öffnet den richtigen Schirm, statt einen Tag im Plan zu kopieren. */
-const ROLLE = /^(?:bitte\s+)?(?:kopier|duplizier)\p{L}*\s+(?:mal\s+)?(?:die|das|der|den|eine)?\s*rolle\b/iu;
 export function vorrangSatz(roh, { welt = null, jetzt = new Date(), kontext = null } = {}) {
   const q = txt(roh); if (!q || q.length > 260 || !(kontext && kontext.drole) || /["„“]/u.test(q)) return null;
-  if (ROLLE.test(q)) return ["master", "chefin"].includes(kontext.drole) ? { kopf: "Eine Rolle kopieren kann ich nicht.", mehr: ["Rollen und ihre Rechte stellst du unter „Konto“ ein."], gesten: [{ id: "konto", art: "navigation", ziel: { view: "konto" }, text: "Konto öffnen" }] } : { kopf: "Rollen ändert nur der Administrator.", frage: "Soll ich es weitergeben?", chips: [{ text: "Ja, an den Administrator", frage: `Frag den Administrator: ${gross(ohneEnde(q))}` }] };
   const s = ohneEnde(schriftdeutsch(q, jetzt)), G = genannte(s, maVon(welt)); if (G.some((l) => l.length > 1)) return null; const P = G.map((l) => l[0]), O = orteImSatz(s, welt), heute = berlinTag(jetzt);
   const tag = (t) => { if (/^\d{2}\.\d{2}\.\d{4}$/u.test(t)) return t; const m = new RegExp(`^(\\d{1,2})\\.\\s*(${MON})$`, "iu").exec(t); let iso = null; if (m) { const i = MON.split("|").indexOf(m[2].toLowerCase()) + 1, e = `-${String(i).padStart(2, "0")}-${m[1].padStart(2, "0")}`; iso = `${heute.slice(0, 4)}${e}`; if (iso < heute) iso = `${+heute.slice(0, 4) + 1}${e}`; } else iso = tagLesen(klein(t), jetzt); return iso ? iso.split("-").reverse().join(".") : null; };
   const haus = (/\b((?:haus|pension|hotel|wohnung|ferienhaus)\s+\p{L}{3,})/iu.exec(s) || [])[1], w = (/(?:^|\s)((?:bus|kombi|kleinwagen|kastenwagen|transporter)\s+\d{1,3})(?!\d)/iu.exec(s) || [])[1];

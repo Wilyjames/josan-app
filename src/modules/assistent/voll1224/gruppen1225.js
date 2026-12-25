@@ -20,7 +20,7 @@ async function nachweisLesen(o) {
   const eigen = nachDoppel(o.satz); return nachrichten(ziel.map((x) => ({ name: leute.get(x.maId), maId: x.maId, text: eigen || `Dein Nachweis „${x.wort}“ ${x.bis < berlinTag(o.jetzt) ? "ist abgelaufen" : "läuft ab"}: ${anzeigeTag(x.bis)}. Kümmere dich bitte rechtzeitig um die Verlängerung.` })), { kontext: o.kontext, welt: o.welt, erinnern: true, mitText: !!eigen, zeilen: kopf });
 }
 async function fahrerLesen(o) {
-  const text = nachDoppel(o.satz) || txt((/\balle\s+fahrer\p{L}*\s*,?\s*(?:dass\s+)?(.+)$/iu.exec(txt(o.satz)) || [])[1]).replace(/[.!]*$/u, "."); if (text.length < 5) return { halt: "Was soll in der Nachricht stehen? Zum Beispiel: An alle Fahrer: Belege bitte bis Donnerstag abgeben" }; const r = await holen(o, "rsFuhrpark"); if (r.halt) return r; const heute = berlinTag(o.jetzt), da = new Map(maVon(o.welt).map((m) => [txt(m.id), txt(m.name)])), ids = new Set();
+  const text = nachDoppel(o.satz) || txt((/\ballen?\s+fahrer\p{L}*\s*,?\s*(?:dass\s+)?(.+)$/iu.exec(txt(o.satz)) || [])[1]).replace(/[.!]*$/u, "."); if (text.length < 5) return { halt: "Was soll in der Nachricht stehen? Zum Beispiel: An alle Fahrer: Belege bitte bis Donnerstag abgeben" }; const r = await holen(o, "rsFuhrpark"); if (r.halt) return r; const heute = berlinTag(o.jetzt), da = new Map(maVon(o.welt).map((m) => [txt(m.id), txt(m.name)])), ids = new Set();
   for (const z of lebt(r.q.zuordnungen)) if (txt(z.mitarbeiterId) && txt(z.von).slice(0, 10) <= heute && (!z.bis || txt(z.bis).slice(0, 10) >= heute)) ids.add(txt(z.mitarbeiterId)); for (const f of lebt(r.q.fahrzeuge)) if (txt(f.mitarbeiterId)) ids.add(txt(f.mitarbeiterId)); const l = [...ids].filter((i) => da.has(i)).map((i) => ({ maId: i, name: da.get(i), text })); if (!l.length) return { halt: "Heute ist keiner Person ein Fahrzeug zugeordnet." };
   return nachrichten(l, { kontext: o.kontext, welt: o.welt, zeilen: [["Gemeint sind", "alle, die heute ein Fahrzeug haben"]] });
 }
@@ -29,9 +29,9 @@ async function massnahmenLesen(o) {
   if (!l.length) return { halt: "Keine Maßnahme ist gerade überfällig.", fertig: true }; const je = new Map(); for (const { m, ort } of l) { const k = klein(m.verantwortlich); je.set(k, { name: txt(m.verantwortlich), teile: [...((je.get(k) || {}).teile || []), `${txt(m.text)}${ort ? ` (${ort})` : ""}, fällig war ${anzeigeTag(txt(m.frist).slice(0, 10))}`] }); }
   return nachrichten([...je.values()].map((x) => ({ name: x.name, text: `Eine Erinnerung an ${x.teile.length === 1 ? "deine Maßnahme" : "deine Maßnahmen"}: ${x.teile.join(" · ")}. Danke dir.` })), { kontext: o.kontext, welt: o.welt, erinnern: true, mitText: false, zeilen: [["Überfällig", String(l.length)]] });
 }
-const g = (id, titel, ansichten, passt, lesen) => ({ id, titel, auftrag: "erinnern", ansichten, re: /\balle\b/iu, passt: (s) => (SAGEN.test(s) || /^(?:bitte\s+)?an\s+alle\s/iu.test(s)) && !FRAGE.test(s) && passt(s), lesen });
+const g = (id, titel, ansichten, passt, lesen) => ({ id, titel, auftrag: "erinnern", ansichten, re: /\ballen?\b/iu, passt: (s) => (SAGEN.test(s) || /^(?:bitte\s+)?an\s+alle\s/iu.test(s)) && !FRAGE.test(s) && passt(s), lesen });
 export const GRUPPEN1225_GESTEN = Object.freeze([
   g("gr_nachweis", "An einen Nachweis erinnern", ["dokumente"], (s) => /(?:ausweis|schein|nachweis|sipo|erste[-\s]?hilfe|ersthelfer|führerschein|\bg\s?\d{2}\b|sakra|büp)/iu.test(s) && /\b(?:abläuft|ablaufen|abgelaufen|läuft\s+.*ab|ausläuft|auslaufen|fällig)(?!\p{L})/iu.test(s), nachweisLesen),
-  g("gr_fahrer", "An alle Fahrer schreiben", ["fzliste", "fuel", "fzuebersicht"], (s) => /\balle\s+fahrer(?:innen)?(?!\p{L})/iu.test(s), fahrerLesen),
+  g("gr_fahrer", "An alle Fahrer schreiben", ["fzliste", "fuel", "fzuebersicht"], (s) => /\balle\s+fahrer(?:innen)?(?!\p{L})|\ballen\s+fahrer(?:n|innen)\b[^:]*:\s/iu.test(s), fahrerLesen),
   g("gr_massnahme", "An Maßnahmen erinnern", ["abweichungen"], (s) => /maßnahme/iu.test(s) && /überfällig|verspätet|zu\s+spät/iu.test(s), massnahmenLesen),
 ]);
