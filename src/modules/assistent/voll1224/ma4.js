@@ -32,7 +32,7 @@ const SCHON_AB = "Diese Schicht hast du schon abgelehnt. Kannst du doch, sag: Ic
 async function absageLesen(o) {
   const r = await meineKommende(o, { alleImZeitraum: true }); if (r.halt) return r.keine && r.wann ? { halt: `${r.halt} Es gibt nichts abzusagen.` } : r; const { M, liste } = r, st = await standVon(o, liste); if (!st) return { halt: "Deine Bestätigungen laden gerade nicht. Es wird nichts gesendet." };
   const offen = liste.filter((x) => st(x) !== "abgelehnt"), zeilen = liste.map((x) => ["Schicht", nenn(x)]); if (!offen.length) return { halt: SCHON_AB, fertig: true, zeilen };
-  const grund = grundAus(o.satz); if (!grund) return { halt: `Warum kannst du nicht? Die Einsatzleitung braucht den Grund. Zum Beispiel: Ich kann ${txt((EIN_TAG.exec(kahl(o.satz)) || [])[1]).replace(/^(?=\d)/u, "am ") || "morgen"} nicht kommen, weil ich einen Arzttermin habe`, zeilen: [...zeilen, ["Grund", "fehlt"]] };
+  const grund = grundAus(o.satz); if (!grund) return { halt: `Warum kannst du nicht? Die Einsatzleitung braucht den Grund. Zum Beispiel: Ich kann ${txt((EIN_TAG.exec(kahl(o.satz)) || [])[1]).replace(/^(?=\d|\p{L}+(?:tag|woch|abend)$)/iu, "am ").replace(/ \p{Ll}(?=\p{L}+$)/u, (x) => x.toUpperCase()) || "morgen"} nicht kommen, weil ich einen Arzttermin habe`, zeilen: [...zeilen, ["Grund", "fehlt"]] };
   return { zeilen: [...offen.map((x) => ["Schicht", nenn(x)]), ["Grund", grund]], offen: ["Die Einsatzleitung plant dann um."],
     schritte: offen.map((x) => { const nur = st(x) !== "bestaetigt" && (!M.frei || M.frei(x.week)); return { porte: nur ? MA4_TUER.ABLEHNEN : MA4_TUER.ABSAGE, args: { weekTag: x.week.tag, sid: x.e.id, grund, ruf: rufNeu() }, text: `${nur ? "Schicht ablehnen" : "Absagen, die Einsatzleitung informieren"}: ${nenn(x)}` }; }) };
 }
