@@ -131,7 +131,7 @@ const aktenRolle = (drole) => {
   return istProfil(s) ? s : drole;
 };
 
-export const aktenRepository = pontFrueh({
+export const aktenRepository = {
   async list() { return sGet(AKTEN_KEY, null); },
   /** Le registre recousu `{ eintraege, zaehler }`, tel que les écrans le
    *  lisent : les entrées de `state:akten`, les compteurs du carnet. */
@@ -272,7 +272,8 @@ export const aktenRepository = pontFrueh({
     }
     return { neu: erg.neu, mehrdeutig: erg.mehrdeutig, eintrag: erg.eintrag };
   },
-});   // K7 25.12 : la file du pont des Abläufe (pontHoerer.js)
+};
+pontFrueh(aktenRepository);   // K7 25.12 : la file du pont des Abläufe (pontHoerer.js)
 
 // n°56 — les destinataires sont EXPORTES pour qu'un test puisse les lire.
 // Un Nachtrag eingereicht est une recette EN ATTENTE : elle change la

@@ -39,7 +39,7 @@ function pruefen(wache, porte) {
 const invalidiere = async () => { try { await queryClient.invalidateQueries({ queryKey: ["projekte"] }); } catch { /* rien */ } };
 const glocke = (g) => { try { notificationsRepository.sendeAlle([g]).catch(() => {}); } catch { /* une cloche qui échoue ne défait pas le geste */ } };
 
-export const nachtragTerrainRepository = pontFrueh({
+export const nachtragTerrainRepository = {
   async mehrleistungen() { return await sGet(MEHRLEISTUNG_KEY, []); },
 
   /** Pas 1a — l'Einsatzleitung déclare ce qu'elle a fait en plus. */
@@ -150,4 +150,5 @@ export const nachtragTerrainRepository = pontFrueh({
     await invalidiere();
     return n;
   },
-});   // K7 25.12 : la file du pont des Abläufe (pontHoerer.js)
+};
+pontFrueh(nachtragTerrainRepository);   // K7 25.12 : la file du pont des Abläufe (pontHoerer.js)

@@ -26,7 +26,7 @@ export function depotsVorladen() {
   nachApp(() => (imMa() ? schirmDa() : null)).then(inRuhe).then(() => Promise.all([...alle].map((t) => t.laden().catch(() => {})))).catch(() => {});
 }
 
-/** Une porte rend le vrai dépôt à qui veut s'y brancher (lib/vernetzung/pont.js) : `await depot[DEPOT_ECHT]()`. Un dépôt sans porte n'a pas ce champ. */
+/** Une porte rend le vrai dépôt à qui veut s'y brancher (le pont des Abläufe, pont.js) : `await depot[DEPOT_ECHT]()`. Un dépôt sans porte n'a pas ce champ. */
 export const DEPOT_ECHT = Symbol.for("josan.depot.echt");
 
 export function depotTuer(lade) {
