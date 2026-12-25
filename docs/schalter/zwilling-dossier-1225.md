@@ -43,7 +43,9 @@ Code : `src/modules/planspielFassung/josan/dossierPost.js`, page `seite/dossier.
 
 Fuhrpark, Material, Unterkunft et Fahrgemeinschaft (`beweis-ressourcen.js`) : jugés par le modèle qui a montré le problème, sur des sources relues. Une chose disparue ne compte comme réglée que si la source la connaît.
 
-Pour une cause sans lecteur (Werkstatt, Kosten ohne Baustelle …), rien n'est affirmé : la ligne reste comme hier. La liste est dans `beweis-leser.js`.
+Rechnung, Zahlung, Lohn, Stunden, Durchführung, Nachweis et Schulung (`beweis-geld.js`) : jugés par le calcul des portes, sur des sources relues. Une Aufgabe donnée, ou un Termin de Schulung posé, dit ce qui manque encore, jamais « geprüft ».
+
+Pour une cause sans lecteur (Kosten ohne Baustelle, Defizit, Projekt …), rien n'est affirmé : la ligne reste comme hier. La liste est dans `beweis-leser.js`.
 
 6. Une ligne « wieder offen » passe en tête de la liste, chez « Mein digitaler Zwilling » et dans Smart (`zwillingNeu/kern/wiederOben.js`). Aucun nombre ne change.
 

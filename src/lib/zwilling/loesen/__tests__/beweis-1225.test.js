@@ -42,7 +42,7 @@ describe("der Lauf", () => {
   it("eine Lesung, die hängen bleibt, sperrt nichts : nach der Frist ungelesen, und « Neu lesen » geht", async () => {
     vi.useFakeTimers(); try { let n = 0; const s = [], x = await beweisStarten(nl, (b) => s.push(b), { lesen: () => { n += 1; return n < 2 ? new Promise(() => {}) : Promise.resolve(M1({ [nl.dinge[0].id]: { offen: false } })); }, jetzt: () => am }); await vi.advanceTimersByTimeAsync(2000); expect(s.at(-1).stand).toBe("liest"); await vi.advanceTimersByTimeAsync(25000); expect(s.at(-1).stand).toBe("ungelesen"); await x.netz(); expect(s.at(-1).stand).toBe("geprueft"); const m = n; x.netz(); expect(n).toBe(m); x.aus(); } finally { vi.useRealTimers(); }
   });
-  it("eine Ursache ohne Leser : nichts, keine Behauptung", async () => { const f = vi.fn(); expect(await beweisStarten({ ursache: "rechnung", porte: "x", dinge: [{ id: "rechnung:1" }] }, f)).toBe(null); expect(f).not.toHaveBeenCalled(); });
+  it("eine Ursache ohne Leser : nichts, keine Behauptung", async () => { const f = vi.fn(); expect(await beweisStarten({ ursache: "zuordnung", porte: "x", dinge: [{ id: "kosten:1" }] }, f)).toBe(null); expect(f).not.toHaveBeenCalled(); });
 });
 
 describe("die Leser", () => {

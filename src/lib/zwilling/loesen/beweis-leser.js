@@ -3,7 +3,7 @@
 //  Jeder Leser fragt die QUELLE noch einmal und urteilt mit derselben Regel, die das Problem gezeigt hat. Eine gefallene Lesung wirft : daraus wird « nicht gelesen », nie « gelöst ».
 //  Für eine Ursache ohne Leser gibt es keinen Beweis, und die Seite behauptet keinen (leserFuer → null).
 // ============================================================
-import { kennt, ressourcen } from "./beweis-ressourcen.js";
+import { GELD_LESER } from "./beweis-geld.js"; import { kennt, ressourcen } from "./beweis-ressourcen.js";
 
 const L = (x) => (Array.isArray(x) ? x.filter(Boolean) : []), txt = (x) => String(x ?? "").trim();
 const FEHLT = (was) => new Error(`${was} nicht gelesen`);
@@ -93,7 +93,7 @@ const nur = (re) => (dinge) => dinge.length > 0 && dinge.every((d) => re.test(d.
 const LESER = [
   [["person", "absage", "niemand", "doppelt"], nur(PLATZ), posten], [["zusage"], nur(SCHICHT), zusage],
   [["pruefen", "beleg"], nur(/^anfrage:/), anfrage], [["ja", "abwesend"], nur(/^(?:antrag|abwesenheit):/), antrag],
-  [["ln", "pruefen"], nur(/^ln(?:-woche)?:(?:\d{4}-\d\d-\d\d:)?\d+/), nachweisLn],
+  [["ln", "pruefen"], nur(/^ln(?:-woche)?:(?:\d{4}-\d\d-\d\d:)?\d+/), nachweisLn], ...GELD_LESER,
   [["bett"], nur(/^(?:bedarf|bedarf-ort|ohnebett|ohnehaus|unterkunft|zeile):/), bett],
 ];
 /** Fuhrpark, Material, Unterkunft, Fahrgemeinschaft : die Art des Dings entscheidet, nicht die Ursache (beweis-ressourcen.js, A4). */
