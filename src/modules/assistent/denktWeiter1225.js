@@ -27,12 +27,14 @@ export function schichtenIn(person, von, bis, welt) {
 }
 
 const S = (text, satz, an = null, wenn = null) => ({ text, satz, an, wenn }), am = (iso) => anzeigeTag(iso), kurzTag = (iso) => `${iso.slice(8, 10)}.${iso.slice(5, 7)}.`;
+/** « Schichten in dieser Zeit : 2: 28.12.2026, Musterstadt Gbf · … » : die Karte hat sie gezählt, bevor der Plan sie losließ. */
+const schichtTage = (k) => k.zeilen.filter((z) => /^Schicht/u.test(txt(z[0]))).flatMap((z) => [...txt(z[1]).matchAll(DE)].map((m) => `${m[3]}-${m[2]}-${m[1]}`));
 /** Das Bett geht nur weg, wenn der Aufenthalt in diese Tage fällt und nicht lange danach weiterläuft : wer am Montag zurück ist, behält sein Bett. */
-function bettPasst(b, k) { const v = L(b.auftrag.schritte).map((x) => (x.args || {}).vorher).find((x) => x && x.von); if (!v) return true; const von = txt(v.von).slice(0, 10), bis = txt(v.bis).slice(0, 10); return von <= k.bis && (!bis || bis <= berlinTagPlus(k.bis, 3)); }
+function bettPasst(b, k) { const v = L(b.auftrag.schritte).map((x) => (x.args || {}).vorher).find((x) => x && x.von); if (!v) return true; const von = txt(v.von).slice(0, 10), bis = txt(v.bis).slice(0, 10); return von <= k.bis && (bis ? bis <= berlinTagPlus(k.bis, 3) : k.bis >= berlinTagPlus(k.von, 6)); }
 /** Jemand fehlt : seine Schichten brauchen Ersatz, seine Fahrt einen Blick, sein Bett ist frei. */
 function fehlt(k, welt, { krank = false } = {}) {
-  if (!k.person || !k.von) return []; const n = txt(k.person.name), l = schichtenIn(k.person, k.von, k.bis, welt), tage = einmal(l.map((x) => x.iso)).slice(0, TAGE);
-  return [...tage.map((t) => S(`Ersatz für ${n} am ${kurzTag(t)}`, `Such einen Ersatz für ${n} am ${am(t)}`, "einsatzleiter")), ...(tage.length ? [S(`Fahrten am ${kurzTag(tage[0])} anpassen`, `Prüfe die Fahrten nach dem Ersatz am ${am(tage[0])}`, "fahrgemeinschaft")] : []),
+  if (!k.person || !k.von) return []; const n = txt(k.person.name), tage = einmal([...schichtTage(k), ...schichtenIn(k.person, k.von, k.bis, welt).map((x) => x.iso)]).filter((t) => t >= k.heute).sort().slice(0, TAGE);
+  return [...tage.map((t) => S(`Ersatz für ${n} am ${kurzTag(t)}`, `Such einen Ersatz für ${n} am ${am(t)}`, "einsatzleiter")), ...(tage.length ? [S(`${n} aus der Fahrt am ${kurzTag(tage[0])} nehmen`, `Nimm ${n} am ${am(tage[0])} aus der Fahrt`, "fahrgemeinschaft"), S(`Fahrten am ${kurzTag(tage[0])} anpassen`, `Prüfe die Fahrten nach dem Ersatz am ${am(tage[0])}`, "fahrgemeinschaft")] : []),
     S("Bett freigeben", `Storniere das Zimmer von ${n} ab ${am(k.von)}`, "unterkunft", (b) => bettPasst(b, k)), ...(krank ? [S(`${n} an die Bescheinigung erinnern`, `Erinnere ${n} an die Krankmeldung`, "verwaltung")] : [])];
 }
 /** Jemand kommt neu auf eine Schicht : Zusage, Bett, Fahrt. */
@@ -48,7 +50,8 @@ function wagenWeg(k, { unfall = false } = {}) {
 const AUFGABE = (k, was, an) => `Weise ${EIGEN[an]} eine Aufgabe zu: ${was}, bis ${am(berlinTagPlus(k.heute, 2))}`;
 /** Der Leistungsnachweis ist da : jetzt die Rechnung. Rechnungen schreibt ihr in Lexoffice ; Wily legt die Arbeit dorthin, wo sie gemacht wird. */
 const lnDa = (k) => (k.ort ? [S(`Rechnung für ${k.ort} vorbereiten`, AUFGABE(k, `Rechnung für ${k.ort} vorbereiten`, "lnb"), "lnb"), S(`Fehlende Nachweise für ${k.ort} anmahnen`, `Mahne die fehlenden Leistungsnachweise für ${k.ort} an`, "lnb")] : []);
-function neu(k) { const n = k.person && txt(k.person.name); return n ? [S("Zur App einladen", `Lade ${n} zur App ein`, "verwaltung"), S("Unterweisungen zuweisen", `Weise ${n} die Pflichtunterweisungen zu`, "verwaltung")] : []; }
+const zeileVon = (k, re) => txt((k.zeilen.find((z) => re.test(txt(z[0]))) || [])[1]);
+function neu(k) { const n = zeileVon(k, /^Name$/u) || (k.person && txt(k.person.name)); return n ? [S("Zur App einladen", `Lade ${n} zur App ein`, "verwaltung"), S("Unterweisungen zuweisen", `Weise ${n} die Pflichtunterweisungen zu`, "verwaltung"), S("Kleidung und Schutzausrüstung vorbereiten", AUFGABE(k, `Kleidung und Schutzausrüstung für ${n} bereitlegen`, "material"), "material"), S("Verträge und Nachweise einholen", AUFGABE(k, `Vertrag und Nachweise von ${n} einholen`, "verwaltung"), "verwaltung")] : []; }
 function gehtGanz(k) { const n = k.person && txt(k.person.name); return n ? [S("Material zurückfordern", `Mahne die Rückgabe von ${n} an`, "material"), S("Fahrzeug zurücknehmen", `Nimm ${n} das Fahrzeug weg`, "fuhrpark"), S("Auszug eintragen", `${n} zieht am ${am(k.bis || k.heute)} aus`, "unterkunft"), S("Zugang sperren", `Sperr den Zugang von ${n}`, "verwaltung")] : []; }
 
 /** [Karten, (sachen, welt) => nächste Schritte]. Die erste passende Zeile gilt. */
@@ -63,8 +66,8 @@ export const KETTEN = Object.freeze([
   [["uk_buchen", "uk_umzug", "uk_bett"], (k) => (k.person ? [S("Adresse schicken", `Schick ${txt(k.person.name)} die Adresse der Unterkunft`, "unterkunft")] : [])],
   [["fg_neu", "fg_autos", "fg_wagen", "fz_fahrt"], (k) => (k.ort && k.von ? [S("Abfahrt mitteilen", `Sag allen Fahrern am ${am(k.von)} die Abfahrt`, "fahrgemeinschaft")] : [])],
   [["abweichung", "nk-mangel"], (k) => (k.ort ? [S("Maßnahme anlegen", AUFGABE(k, `Maßnahme zur Abweichung in ${k.ort} festlegen`, "qm"), "qm"), S("Auftraggeber informieren", `Bereite die Meldung an den Auftraggeber für ${k.ort} vor: Abweichung aufgenommen`, "qm")] : [])],
-  [["projektneu"], (k) => { const p = (k.zeilen.find((z) => /^(?:Projekt|Name)$/u.test(z[0])) || [])[1]; return p ? [S("Bedarf klären", AUFGABE(k, `Bedarf für ${txt(p)} klären`, "einsatzleiter"), "einsatzleiter")] : []; }],
-  [["projektab"], (k) => (k.ort ? [S("Material zurückholen", AUFGABE(k, `Material von ${k.ort} zurückholen`, "material"), "material"), S("Schlussrechnung vorbereiten", AUFGABE(k, `Schlussrechnung für ${k.ort} vorbereiten`, "lnb"), "lnb")] : [])],
+  [["projektneu"], (k) => { const p = zeileVon(k, /^(?:Projekt|Name)$/u); return p ? [S("Bedarf klären", AUFGABE(k, `Bedarf für ${txt(p)} klären`, "einsatzleiter"), "einsatzleiter")] : []; }],
+  [["projektab"], (k) => { const o = zeileVon(k, /^Projekt$/u) || k.ort; return o ? [S("Material zurückholen", AUFGABE(k, `Material von ${o} zurückholen`, "material"), "material"), S("Schlussrechnung vorbereiten", AUFGABE(k, `Schlussrechnung für ${o} vorbereiten`, "lnb"), "lnb"), S("Betten und Fahrten beenden", AUFGABE(k, `Betten und Fahrten von ${o} beenden`, "unterkunft"), "unterkunft")] : []; }],
   [["mt_bestellen", "psa_bestellen"], (k) => [S("An die Lieferung erinnern", `Erinnere mich am ${am(berlinTagPlus(k.heute, 5))} um 8 Uhr an die Bestellung`)]],
 ]);
 /** Was auf diese Karte folgen kann, noch ungeprüft. */
@@ -74,6 +77,8 @@ export function naechste(befehl, { welt = null, jetzt = new Date() } = {}) {
 }
 
 /** Geld nach draußen, Endgültiges : nie mit « Alles machen », nur mit dem eigenen Knopf. */
+/** Eine Karte, die nur einen Schirm öffnet, trennt das Gespräch : sie kommt zuletzt ; « Geprüft: 0 Fahrten » ist kein nächster Schritt. */
+const OEFFNET = (b) => /:vorbereitet$/u.test(txt((b.auftrag || {}).id)), PLAN = (b) => txt(b.titel) === "Im Plan ausführen", LEER = /^Geprüft: 0 /u;
 const EINZELN = /nicht zurücknehmen|endgültig|lexoffice|überweis/iu;
 /**
  * Die Schritte, deren Karte jetzt geht. `lies(satz)` → die gelesene Karte ({ befehl }) oder null ; so liest dieselbe Stelle wie bei einem gesagten Satz.
@@ -89,7 +94,7 @@ export async function folgenLesen(befehl, { welt = null, kontext = null, jetzt =
       let wahl = []; try { wahl = L(await waehlen(b, satz)); } catch { wahl = []; } if (wahl.length) aus.push({ text, satz, befehl: { ...b, wahl }, wirkung: `Du wählst: ${wahl.map((w) => txt(w.text)).join(", ")}`, alle: false }); continue;
     }
     if (!geht(b) || (s.wenn && b.auftrag && satz === s.satz && !s.wenn(b))) continue; const wirkung = L(b.entwurf && b.entwurf.zeilen).filter((z) => Array.isArray(z) && z[1]).slice(0, 3).map((z) => `${z[0]}: ${z[1]}`).join(", ") || L(b.auftrag.vorschau)[0] || "";
-    aus.push({ text, satz, befehl: b, wirkung, alle: !EINZELN.test(JSON.stringify([b.auftrag.vorschau, b.pruefungen])) });
+    if (LEER.test(wirkung)) continue; aus.push({ text, satz, befehl: b, wirkung: PLAN(b) ? "Wily sucht im Plan und schlägt die Besten vor" : wirkung, plan: PLAN(b), alle: !OEFFNET(b) && !EINZELN.test(JSON.stringify([b.auftrag.vorschau, b.pruefungen])) });
   }
   return aus;
 }
