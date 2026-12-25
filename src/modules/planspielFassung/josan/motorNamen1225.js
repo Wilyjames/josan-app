@@ -11,17 +11,17 @@ import { flach } from './frage.js'
 export const MOTOR_NAMEN_SCHALTER = 'josan:motor_namen_1225'
 export function motorNamenAn(an = schalterAn) { try { return an(MOTOR_NAMEN_SCHALTER) === true } catch { return false } }
 
-/** L'ordre est celui de la ville (`motor:0` à `motor:8`). neu : le nom ; alt : les noms d'hier, sans équivoque ; satz : la phrase de la ville, mot pour mot (seite/ruhe-grund.js `MOTN`, JUMEAU-1) ; kurz : le mot de la barre du 25.12. (ULTRA-PREMIUM-1225.md, ⑤), compris après « öffne » ou « zeig », ou avec « Ansicht », « im Zwilling » ; « zeig mir die Woche » reste le plan ; frei : mots de tous les jours, seulement avec « Motor », « Ansicht » … */
+/** L'ordre est celui de la ville (`motor:0` à `motor:8`). neu : le nom ; alt : les noms d'hier, sans équivoque ; satz : la phrase de la ville, mot pour mot (seite/ruhe-grund.js `MOTN`, JUMEAU-1) ; Les noms du 25.12. (ordre du Chef, relayé par COORD, 07:46) : Wily les dit ; ceux d'avant restent compris. kurz : les mots courts de la barre (ULTRA-PREMIUM-1225.md, ⑤), compris après « öffne » ou « zeig », ou avec « Ansicht », « im Zwilling » ; « zeig mir die Woche » reste le plan ; frei : mots de tous les jours, seulement avec « Motor », « Ansicht » … */
 export const MOTOREN = Object.freeze([
-  { name: 'Wochenziel', kurz: 'Woche', der: 'Das', alt: ['vom Ziel her', 'vom Ziel her rechnen'], frei: ['Ziel', 'Ziele'], satz: 'Wie viele offene Stunden diese Woche noch besetzt werden können und bis wann du entscheiden musst.' },
-  { name: 'Machbarkeit', kurz: 'Prüfung', der: 'Die', alt: ['geht es auf', 'geht das überhaupt'], frei: ['Machbar'], satz: 'Prüft Person, Qualifikation, Ruhezeit, Fahrzeug, Unterkunft und Material für jede Schicht.' },
-  { name: 'Auswirkungen', kurz: 'Wirkung', der: 'Die', viele: true, alt: ['was folgt', 'was folgt daraus'], frei: ['Folgen'], eng: true, satz: 'Welche Vorgänge im Betrieb an einem Ereignis hängen und wer als Nächstes dran ist.' },
-  { name: 'Planempfehlung', kurz: 'Bestplan', der: 'Die', alt: ['der beste Plan', 'Bestplan', 'Best Plan'], frei: ['bester Plan', 'besten Plan', 'beste Plan'], satz: 'Der beste Plan für alle offenen Schichten zusammen, mit Personen und Fahrzeugen.' },
-  { name: 'Ausfallsicherheit', kurz: 'Reserve', der: 'Die', alt: ['was hält es aus', 'was hält der Plan aus'], frei: ['Belastung', 'Belastungstest'], satz: 'Was passiert, wenn eine Person, ein Fahrzeug oder eine Unterkunft ausfällt, und wo der Ersatz fehlt.' },
-  { name: 'Fristenvorschau', kurz: 'Fristen', der: 'Die', alt: ['Fristen Vorschau', 'Vorschau der Fristen'], frei: ['was kommt', 'Vorschau'], satz: 'Was in der nächsten Stunde, heute und in den nächsten 7, 30 und 90 Tagen fällig wird.' },
-  { name: 'Mehrkosten', der: 'Die', viele: true, alt: [], frei: ['Kosten', 'was kostet es'], eng: true, satz: 'Was die Planempfehlung zusätzlich kostet: Fahrten, Unterkunft und Fahrzeugwechsel. Die Kosten eines Projekts stehen bei den Projekten.' },
-  { name: 'Erfahrungswerte', kurz: 'Erfahrung', der: 'Die', viele: true, alt: ['Erfahrungs Werte'], frei: ['Gelernt', 'gelernte', 'Gelerntes'], satz: 'Was aus früheren Zusagen, Absagen und Entscheidungen in die Vorschläge einfließt.' },
-  { name: 'Autopilot-Freigaben', der: 'Die', viele: true, alt: ['Autopilot', 'Autopiloten', 'Freigaben des Autopiloten', 'Freigaben vom Autopiloten', 'Autopilot Freigabe'], frei: [], satz: 'Was der Zwilling selbst vorbereitet hat und auf dein Ja wartet.' },
+  { name: 'Woche', kurz: ['Woche'], der: 'Die', alt: ['Wochenziel', 'vom Ziel her', 'vom Ziel her rechnen'], frei: ['Ziel', 'Ziele'], satz: 'Wie viele offene Stunden diese Woche noch besetzt werden können und bis wann du entscheiden musst.' },
+  { name: 'Machbarkeit', kurz: ['Prüfung'], der: 'Die', alt: ['geht es auf', 'geht das überhaupt'], frei: ['Machbar'], satz: 'Prüft Person, Qualifikation, Ruhezeit, Fahrzeug, Unterkunft und Material für jede Schicht.' },
+  { name: 'Wirkung', kurz: ['Wirkung'], der: 'Die', alt: ['Auswirkungen', 'was folgt', 'was folgt daraus'], frei: ['Folgen'], eng: true, satz: 'Welche Vorgänge im Betrieb an einem Ereignis hängen und wer als Nächstes dran ist.' },
+  { name: 'Empfehlung', kurz: ['Empfehlung'], der: 'Die', alt: ['Planempfehlung', 'der beste Plan', 'Bestplan', 'Best Plan'], frei: ['bester Plan', 'besten Plan', 'beste Plan'], satz: 'Der beste Plan für alle offenen Schichten zusammen, mit Personen und Fahrzeugen.' },
+  { name: 'Absicherung', kurz: ['Absicherung', 'Reserve'], der: 'Die', alt: ['Ausfallsicherheit', 'was hält es aus', 'was hält der Plan aus'], frei: ['Belastung', 'Belastungstest'], satz: 'Was passiert, wenn eine Person, ein Fahrzeug oder eine Unterkunft ausfällt, und wo der Ersatz fehlt.' },
+  { name: 'Fristen', kurz: ['Fristen'], der: 'Die', viele: true, alt: ['Fristenvorschau', 'Fristen Vorschau', 'Vorschau der Fristen'], frei: ['was kommt', 'Vorschau'], satz: 'Was in der nächsten Stunde, heute und in den nächsten 7, 30 und 90 Tagen fällig wird.' },
+  { name: 'Mehrkosten', der: 'Die', viele: true, alt: [], frei: ['Kosten', 'was kostet es'], eng: true, satz: 'Was die Empfehlung zusätzlich kostet: Fahrten, Unterkunft und Fahrzeugwechsel. Die Kosten eines Projekts stehen bei den Projekten.' },
+  { name: 'Erfahrung', kurz: ['Erfahrung'], der: 'Die', alt: ['Erfahrungswerte', 'Erfahrungs Werte'], frei: ['Gelernt', 'gelernte', 'Gelerntes'], satz: 'Was aus früheren Zusagen, Absagen und Entscheidungen in die Vorschläge einfließt.' },
+  { name: 'Autopilot', der: 'Der', alt: ['Autopilot-Freigaben', 'Autopiloten', 'Freigaben des Autopiloten', 'Freigaben vom Autopiloten', 'Autopilot Freigabe'], frei: [], satz: 'Was der Zwilling selbst vorbereitet hat und auf dein Ja wartet.' },
 ].map((m, nr) => Object.freeze({ ...m, nr })))
 
 const ORT = '(?: (?:im|in den) (?:digitalen )?zwilling| (?:in|auf) der stadt)', MARKE = '(?:motor|ansicht|bereich|blick)'
@@ -32,13 +32,13 @@ const HEISST = '(?:was (?:heisst|bedeutet|bedeuten|heissen)(?: denn| eigentlich|
 const ART = '(?: (?:der|die|das|den|dem|unser|unsere|mein|meine))?', ENDE = '(?: (?:bitte|ansehen|sehen|offnen|anzeigen|auf|an))*'
 const eines = (l) => `(?:${[...l].map(flach).sort((a, b) => b.length - a.length).join('|')})`
 const RX = MOTOREN.map((m) => {
-  const klar = eines([m.name, ...m.alt]), alle = eines([m.name, ...m.alt, ...m.frei, ...(m.kurz ? [m.kurz] : [])]), knapp = m.kurz ? `|${OEFFNE}${ART} ${flach(m.kurz)}|${ZEIGE}${m.kurz === 'Woche' ? '' : ART} ${flach(m.kurz)}` : '', wort = `${ART}(?: ${MARKE})?${ART} `
+  const knappe = m.kurz || [], klar = eines([m.name, ...m.alt].filter((x) => !knappe.includes(x))), alle = eines([m.name, ...m.alt, ...m.frei, ...knappe]), knapp = knappe.length ? `|${OEFFNE}${ART} ${eines(knappe)}|${ZEIGE}${knappe[0] === 'Woche' ? '' : ART} ${eines(knappe)}` : '', wort = `${ART}(?: ${MARKE})?${ART} `
   //  Mehrkosten, Auswirkungen (eng) : aussi des mots du métier. « Was sind die Mehrkosten? » demande un montant ; « Was heißt Mehrkosten? » le mot.
   const satz = m.eng ? HEISST : WAS
   return {
     auf: new RegExp(`^(?:${OEFFNE}${wort}${klar}|${ZEIGE}${wort}${m.eng ? `${klar}${ORT}` : klar}|(?:${OEFFNE}|${ZEIGE})${ART} ${MARKE}${ART} ${alle}|(?:${OEFFNE}|${ZEIGE})${ART} ${alle}${ORT}${knapp})${ORT}?${ENDE}$`),
     was: new RegExp(`^(?:${satz}${wort}${klar}|${WAS}${ART} ${MARKE}${ART} ${alle}|${WAS}${ART} ${alle}${ORT})${ORT}?(?: gemeint| gut)?$`),
-    name: m.eng ? null : new RegExp(`^(?:${ART.replace('(?: ', '(?:').replace(/\)\?$/, ') )?')}${flach(m.name)}${ORT}?$`),
+    name: m.eng ? null : new RegExp(`^(?:${ART.replace('(?: ', '(?:').replace(/\)\?$/, ') )?')}${flach(knappe.includes(m.name) ? m.alt[0] : m.name)}${ORT}?$`),
   }
 })
 /** → null (une autre phrase, lue comme hier) ou { nr, art: 'auf' | 'was' }. */

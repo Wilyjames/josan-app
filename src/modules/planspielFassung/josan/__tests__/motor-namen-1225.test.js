@@ -11,11 +11,12 @@ const AN = { "josan:zwilling_eins_1223": "an", "planspiel:fassung_1223": "an", [
 beforeEach(() => schalterKarteSetzen(AN)); afterEach(() => schalterLeserSetzen(null));
 
 describe("la phrase", () => {
-  it("chaque nouveau nom s'ouvre et s'explique", () => {
-    expect(MOTOREN.map((m) => m.name)).toEqual(["Wochenziel", "Machbarkeit", "Auswirkungen", "Planempfehlung", "Ausfallsicherheit", "Fristenvorschau", "Mehrkosten", "Erfahrungswerte", "Autopilot-Freigaben"]);
-    for (const m of MOTOREN) {
-      for (const s of [`Öffne ${m.der.toLowerCase()} ${m.name}`, `öffne ${m.name}`, `Kannst du mir ${m.der.toLowerCase()} ${m.name} öffnen?`, `Zeig mir ${m.der.toLowerCase()} ${m.name} im Zwilling`]) expect(motorFrage(s), s).toEqual({ nr: m.nr, art: "auf" });
-      for (const s of [`Was heißt ${m.name}?`, `Was bedeutet ${m.name}`, `Was ist mit ${m.name} gemeint?`, `Was zeigt der Motor ${m.name}?`]) expect(motorFrage(s), s).toEqual({ nr: m.nr, art: "was" });
+  it("chaque nom s'ouvre ; celui d'avant aussi, et il s'explique", () => {
+    expect(MOTOREN.map((m) => m.name)).toEqual(["Woche", "Machbarkeit", "Wirkung", "Empfehlung", "Absicherung", "Fristen", "Mehrkosten", "Erfahrung", "Autopilot"]);
+    for (const m of MOTOREN) for (const s of [`öffne ${m.name}`, `Öffne ${m.der.toLowerCase()} ${m.name}`, `Zeig mir die Ansicht ${m.name}`, `Zeig ${m.name} im Zwilling`]) expect(motorFrage(s), s).toEqual({ nr: m.nr, art: "auf" });
+    for (const [nr, alt] of ["Wochenziel", "Machbarkeit", "Auswirkungen", "Planempfehlung", "Ausfallsicherheit", "Fristenvorschau", "Mehrkosten", "Erfahrungswerte", "Autopilot-Freigaben"].entries()) {
+      for (const s of [`Öffne ${alt}`, `Kannst du mir die ${alt} öffnen?`, `Zeig mir die ${alt} im Zwilling`]) expect(motorFrage(s), s).toEqual({ nr, art: "auf" });
+      for (const s of [`Was heißt ${alt}?`, `Was bedeutet ${alt}`, `Was ist mit ${alt} gemeint?`, `Was zeigt der Motor ${alt}?`]) expect(motorFrage(s), s).toEqual({ nr, art: "was" });
     }
   });
   it("les anciens noms : ceux de tous les jours seulement quand le Zwilling est nommé", () => {
@@ -23,9 +24,9 @@ describe("la phrase", () => {
     for (const s of ["Öffne die Kosten", "Zeig mir den besten Plan", "Was kommt?", "Was ist das Ziel?", "Was sind die Folgen?", "Öffne das Ziel", "Was brennt?"]) expect(motorFrage(s), s).toBeNull();
   });
   it("les mots courts de la barre (25.12.) : avec « öffne », « zeig », « Ansicht » ou « im Zwilling » ; sinon un mot de tous les jours", () => {
-    for (const [w, nr] of [["Woche", 0], ["Prüfung", 1], ["Wirkung", 2], ["Bestplan", 3], ["Reserve", 4], ["Fristen", 5], ["Mehrkosten", 6], ["Erfahrung", 7], ["Autopilot", 8]]) for (const s of [`Öffne ${w}`, `Öffne die Ansicht ${w}`, `Zeig mir ${w} im Zwilling`]) expect(motorFrage(s), s).toEqual({ nr, art: "auf" });
+    for (const [w, nr] of [["Woche", 0], ["Prüfung", 1], ["Machbarkeit", 1], ["Wirkung", 2], ["Bestplan", 3], ["Empfehlung", 3], ["Absicherung", 4], ["Reserve", 4], ["Fristen", 5], ["Mehrkosten", 6], ["Erfahrung", 7], ["Autopilot", 8]]) for (const s of [`Öffne ${w}`, `Öffne die Ansicht ${w}`, `Zeig mir ${w} im Zwilling`]) expect(motorFrage(s), s).toEqual({ nr, art: "auf" });
     expect(motorFrage("Zeig mir die Fristen")).toEqual({ nr: 5, art: "auf" });
-    for (const s of ["Zeig mir die Woche", "Welche Fristen laufen?", "Wann ist die Prüfung?", "Reserve", "Wer hat Erfahrung?", "Zeig mir die Woche 52", "Öffne die Prüfung von Bus 5"]) expect(motorFrage(s), s).toBeNull();
+    for (const s of ["Zeig mir die Woche", "Welche Fristen laufen?", "Wann ist die Prüfung?", "Reserve", "Wer hat Erfahrung?", "Was ist die Woche?", "Empfehlung", "Fristen", "Zeig mir die Woche 52", "Öffne die Prüfung von Bus 5"]) expect(motorFrage(s), s).toBeNull();
   });
   it("Mehrkosten d'un projet : une question d'argent, jamais la vue", () => {
     for (const s of ["Wie hoch sind die Mehrkosten von Projekt Übung?", "Zeig mir die Mehrkosten von Projekt Übung", "Öffne die Mehrkosten von Baustelle Übung", "Mehrkosten Projekt Übung", "Was sind die Mehrkosten?", "Zeig mir die Mehrkosten", "Mehrkosten", "Mehrkosten eintragen"]) expect(motorFrage(s), s).toBeNull();
@@ -35,8 +36,8 @@ describe("la phrase", () => {
 describe("la réponse", () => {
   const wer = { drole: "chefin" };
   it("« öffne » ouvre la vue ; « was heißt » laisse le bouton à la personne", () => {
-    const auf = []; const f = motorSagt("Öffne die Fristenvorschau", wer, (z) => auf.push(z)); expect(auf).toEqual([{ motor: 5 }]); expect(f.saetze[0].text).toMatch(/^Fristenvorschau: /);
-    const g = motorSagt("Was heißt Ausfallsicherheit?", wer, (z) => auf.push(z)); expect(auf).toHaveLength(1); expect(g.gesten).toEqual([expect.objectContaining({ ziel: { motor: 4 }, text: "Ausfallsicherheit öffnen" })]);
+    const auf = []; const f = motorSagt("Öffne die Fristenvorschau", wer, (z) => auf.push(z)); expect(auf).toEqual([{ motor: 5 }]); expect(f.saetze[0].text).toMatch(/^Fristen: /);
+    const g = motorSagt("Was heißt Ausfallsicherheit?", wer, (z) => auf.push(z)); expect(auf).toHaveLength(1); expect(g.gesten).toEqual([expect.objectContaining({ ziel: { motor: 4 }, text: "Absicherung öffnen" })]);
     expect(zielRein(g.gesten[0].ziel)).toEqual({ motor: 4 }); expect(zielRein({ motor: 9 })).toBeNull(); expect(zielRein({ motor: "1" })).toBeNull();
   });
   it("sans la ville : la phrase, pas de bouton, rien ne s'ouvre ; clé éteinte ou Mitarbeiter : rien", () => {
@@ -46,7 +47,7 @@ describe("la réponse", () => {
     schalterKarteSetzen(AN); expect(motorSagt("Öffne die Fristenvorschau", { person: "m1" })).toBeNull();
   });
   it("dans la ville : elle y va d'elle-même", async () => {
-    expect(await stadtAntwort({ text: "Öffne die Planempfehlung" }, null, null)).toMatchObject({ zeig: { motor: 3 }, knoepfe: [{ text: "Planempfehlung öffnen", ziel: { motor: 3 } }] });
+    expect(await stadtAntwort({ text: "Öffne die Planempfehlung" }, null, null)).toMatchObject({ zeig: { motor: 3 }, knoepfe: [{ text: "Empfehlung öffnen", ziel: { motor: 3 } }] });
     expect((await stadtAntwort({ text: "Was heißt Planempfehlung?" }, null, null)).zeig).toBeUndefined();
   });
 });
