@@ -1014,7 +1014,7 @@ export const AKTION_LABEL = {
   mitfahrer_entfallen: "Mitfahrer entfallen — Mitarbeiter entfernt",
   belegung_beendet: "Belegung beendet",
   ausgabe_offen_nach_austritt: "Ausgabe offen nach Austritt",
-  freigabe_korrigiert: "Freigabe korrigiert",
+  freigabe_korrigiert: "Freigabe korrigiert", freigabe_zurueckgenommen: "Freigabe zurückgenommen",
   lesung_zurueckgenommen: "Lesebestätigung zurückgenommen",
   ln_akzeptanz_zurueckgenommen: "Annahme des Leistungsnachweises zurückgenommen",
   lohnabzug_storniert: "Lohnabzug storniert", lohnabzug_erstattet: "Zu viel abgezogen: zurückgezahlt",
