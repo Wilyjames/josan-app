@@ -130,15 +130,16 @@ describe("③ l'inventaire des plumes directes des six clés est celui qui a ét
       // hf/1128 · AUDITÉE (LOHN) : la porte antwortDurchIstzeit dans son propre repository — torWache("durchfuehrung")
       // (refusée aux trois profils, cas ci-dessus), puis rôle de session « lohn » et clé lohn:ist_schritte_schreiben_1117 (AUS).
       "src/modules/bestaetigung/istzeitTor.js": 1,
+      // 25.12.2026 · AUDITÉES (LOTS-RESTES) : le retour d'une semaine (rueckweg1224.js) passe par seriellesRepository + torWache("bestaetigung") ; le
+      // Haken de la semaine posé par « Zusage eintragen » du Zwilling (u-plan-tueren.js) vient APRÈS darf("bestaetigung") et la commande rueckmeldungErfassen
+      // (rechte.fehler) — les trois profils n'ont pas ce domaine : cas ci-dessous.
+      "src/modules/bestaetigung/rueckweg1224.js": 3,
+      "src/lib/zwilling/loesen/u-plan-tueren.js": 2,
       "src/modules/durchfuehrung/repository.js": 3,      // durchfuehrungRepository (Zeiterfassung, Sakra MA)
       "src/modules/zeitbefund/repository.js": 6,         // Zeiterfassung (vue durchfuehrung), setIst/setAnwesen
       // 24.12.2026 · AUDITÉE (A6) : Josan confirme une Krankmeldung (state:ist revient à « offen », comme l'écran antr) — `darfAbwesenheitEntscheiden`
       // et torWache("abwesenheit") passent avant toute écriture ; les trois profils n'ont ni l'un ni l'autre (cas « ohne Recht », buero-urlaub-1224).
       "src/modules/abwesenheit/ohneSchirm1224.js": 2,   // la file, puis l'écriture
-      // 24.12.2026 · RELUE (Z3) : le Rückgängig d'une réponse (rueckweg1224.js) écrit derrière torWache("bestaetigung"), refusée aux trois profils (cas ci-dessus).
-      "src/modules/bestaetigung/rueckweg1224.js": 3,
-      // 24.12.2026 · RELUE (Z3) : le Wochenhaken de l'envoi du plan (Zwilling löst, u-plan) ; ses portes demandent darfSchreiben du domaine avant d'écrire.
-      "src/lib/zwilling/loesen/u-plan-tueren.js": 2,
       "src/lib/baustelleCascade.js": 3,                  // darfKaskade : sonder.baustelle_ueberall_loeschen
       // 14.11.2026 · AUDITÉE (ASM-40, train 40) : verdiktSetter.js (P18, M3.plan-b) — le seul « appel » trouvé est
       // une CITATION en commentaire (l.5, `spiegelSchreiben("state:wa",n)`) ; le module n'écrit que par le
@@ -146,6 +147,26 @@ describe("③ l'inventaire des plumes directes des six clés est celui qui a ét
       ...(fs.existsSync(path.join(ROOT, "src/modules/bestaetigung/verdiktSetter.js")) ? { "src/modules/bestaetigung/verdiktSetter.js": 1 } : {}),
     });
   });
+});
+
+describe("③b les plumes du 24.12 : refusées aux trois profils, avant le magasin", () => {
+  for (const d of DROLES) {
+    it(`${d} : « Zusage eintragen » et son retour ne lisent ni n'écrivent rien`, async () => {
+      const ruf = [], haus = new Proxy({}, { get: (_, k) => (...a) => { ruf.push([k, a]); return k === "jetzt" ? new Date("2026-12-23T09:00:00Z") : null; } });
+      const { PLAN_LOESEN } = await import("../../lib/zwilling/loesen/u-plan.js"), { planLoesenTueren } = await import("../../lib/zwilling/loesen/u-plan-tueren.js");
+      const t = planLoesenTueren(haus), wer = { drole: d, name: "Fiktiv Disponent", haus: { tueren: {}, welt: { data: { weeks: [] } } } };
+      for (const p of [PLAN_LOESEN.BESTAETIGEN, PLAN_LOESEN.BESTAETIGT_ZURUECK]) {
+        const r = await t[p]({ dinge: ["x"], posten: [{ id: "r1", weekTag: "KW52", name: "A", ding: "x" }] }, wer);
+        expect(r.getan, p).toEqual([]); expect(r.text, p).toMatch(/Dein Profil darf das nicht schreiben/);
+      }
+      expect(ruf).toEqual([]);
+    });
+    it(`${d} : le retour d'une semaine est refusé à la porte`, async () => {
+      const { bestaetigungRueckweg } = await import("../../modules/bestaetigung/rueckweg1224.js");
+      setVerlaufAkteur({ name: "Fiktiv Disponent", rolle: d, drole: d });
+      try { await expect((async () => bestaetigungRueckweg.wocheZurueckstellen({ tag: "KW52", name: "A", k: "x", bild: {}, grund: "Test" }))()).rejects.toThrow(/Keine Berechtigung/); } finally { setVerlaufAkteur(null); }
+    });
+  }
 });
 
 describe("④ PlanEdit (le seul hôte visible) et le chargement ne posent rien pour eux", () => {

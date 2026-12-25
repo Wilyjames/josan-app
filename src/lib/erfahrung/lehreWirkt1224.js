@@ -4,7 +4,7 @@
 // Gelesen wird nur Eindeutiges: ein verneinter Satz, ein anderer Tag, eine Rufzeit oder eine Pause ändern nichts.
 import { schalterAn } from "../schalterKarte.js";
 import { normalisieren, uhrzeitAus } from "../assistent/lesehilfe.js";
-import { postenAus, wochentagAus } from "../planung/planSatz.js";
+import { postenAus, wochentagAus } from "../planung/planSatzLesen.js";
 import { lehrenFuer } from "./lehren.js";
 import { lehreMeine } from "./lehreMeine1224.js";
 

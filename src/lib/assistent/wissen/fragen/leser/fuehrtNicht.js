@@ -75,6 +75,7 @@ export const FUEHRT_NICHT = Object.freeze({
   maillauf: ["Eine Liste der verschickten E-Mails führt die App nicht.", "Verschickte Leistungsnachweise sage ich dir."],
   vertragma: ["Deinen Vertrag kann ich dir hier nicht zeigen.", "Frag im Büro danach. Deine Lohnabrechnungen findest du in deinem Bereich."],
   pausenabzug: ["Ja, bei einer langen Schicht geht die Pause von deiner Arbeitszeit ab.", "Wie viel an einem Tag abgeht, steht auf deinem Blatt „Stunden“. Stimmt etwas nicht, sag es dem Büro."],
+  steuernrma: ["Die Steuernummer und die Sozialversicherungsnummer einer Person führt die App nicht.", "Frag die Lohnbuchhaltung."],
   attestfrist: ["Schick die Bescheinigung vom Arzt, sobald du sie hast.", "Ein Foto reicht: im Bereich Team unter „Anträge & Belege“, dann „Krankmeldung“. Bis wann sie da sein muss, sagt dir das Büro."],
   pause: ["Eine feste Uhrzeit für die Pause steht nicht im Plan.", "Beginn und Ende deiner Schicht sage ich dir. Die Pause regelt der Sakra auf der Baustelle."],
   abfahrt: ["Wann jemand wirklich losgefahren ist, führt die App nicht.", "Die geplante Abfahrt jeder Fahrt sage ich dir. Wer sich vor Ort gemeldet hat, auch."],

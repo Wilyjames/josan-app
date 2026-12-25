@@ -72,7 +72,7 @@ export const zeileNeuAn = () => { try { return schalterAn("josan:zwilling_eins_1
 /** La fonction de sa Schicht la plus proche de ce jour, dans le plan chargé : ce que la personne fait d'habitude. */
 function funktionZuletzt(weeks, ma, ziel) {
   let best = null; (weeks || []).forEach((w, wi) => (w && w.blocks || []).forEach((b) => (b && b.pers || []).forEach((p) => (p && p.perDay || []).forEach((z, d) => {
-    if (!z || !clean(z.funktion) || !(clean(z.maId) ? clean(z.maId) === clean(ma.id) : klein(z.gemeldet) === klein(ma.name))) return; const weit = Math.abs((wi - ziel.wi) * 7 + d - ziel.tag); if (!best || weit < best.weit) best = { weit, f: clean(z.funktion) }; })))); return best ? best.f : null;
+    if (!z || !clean(z.funktion) || !(clean(z.abMaId || (clean(z.abgerechnet) ? "" : z.maId)) ? clean(z.abMaId || z.maId) === clean(ma.id) : klein(z.abgerechnet || z.gemeldet) === klein(ma.name))) return; const weit = Math.abs((wi - ziel.wi) * 7 + d - ziel.tag); if (!best || weit < best.weit) best = { weit, f: clean(z.funktion) }; })))); return best ? best.f : null;
 }
 /** La semaine avec cette ligne de plus (copie) : pour les contrôles qui lisent la cellule, avant le « Ja ». */
 export const wocheMitZeile = (w, r) => (!r || !r.neueZeile ? w : { ...w, blocks: w.blocks.map((b, i) => (i !== r.bi ? b : { ...b, pers: [...(b.pers || []), { perDay: leereZeile().perDay.map((c, d) => (d === r.tag ? { ...c, funktion: r.funktion } : c)) }] })) });

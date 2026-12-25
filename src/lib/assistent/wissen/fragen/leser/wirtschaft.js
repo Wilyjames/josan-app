@@ -167,15 +167,16 @@ export const WIRTSCHAFT = {
     leser(x) {
       const z = zeitraum(x.f, "monat");
       if (!wochenIn(x, z).length) return satz(`${z.wort}: Dafür gibt es noch keinen Wochenplan.`, [], { ziel: MONAT });
-      const l = schichtenIn(x, z).filter((e) => e.wirk && e.wirk.zaehlt && istOrt(x, e.baustelle) && (!x.f.auftrag || klein(e.anr) === klein(x.f.auftrag)) && (!x.f.kunde || klein(e.kunde) === klein(x.f.kunde)));
+      const fkt = (/\b(?:funktion|als) (\d{3})\b/i.exec(txt(x.f.roh || x.f.text)) || /\b(\d{3}) (?:SAS|SA|SI|BÜP|HELFER|HiBa|MO)\b/.exec(txt(x.f.roh)) || [])[1] || (/\bsas\b/i.test(txt(x.f.roh)) ? "300" : ""), mitF = fkt ? ` (Funktion ${fkt})` : "";   // S1 25.12 : « Stunden SAS bei Kunde Zwei » waren alle Funktionen
+      const l = schichtenIn(x, z).filter((e) => e.wirk && e.wirk.zaehlt && istOrt(x, e.baustelle) && (!x.f.auftrag || klein(e.anr) === klein(x.f.auftrag)) && (!x.f.kunde || klein(e.kunde) === klein(x.f.kunde)) && (!fkt || txt(e.funktion).startsWith(fkt)));
       const satzWort = ` ${flachWorte(x.f.roh || x.f.text)} `, ZK = einmal(schichtenIn(x, z).map((e) => txt(e.kunde)).filter((k) => k && satzWort.includes(` ${flachWorte(k)} `)));
       if (ZK.length > 1) { const S = ZK.map((k) => ({ k, h: schichtenIn(x, z).filter((e) => e.wirk && e.wirk.zaehlt && istOrt(x, e.baustelle) && txt(e.kunde) === k).reduce((s, e) => s + (Number(e.net) || 0), 0) })).sort((a, b) => b.h - a.h); return satz(`${z.wort}: ${S.map((e) => `${e.k} ${stunden(e.h)}`).join(", ")}.`, [], { ziel: MONAT, grenze: `Das sind die Stunden aus dem Wochenplan, Pausen abgezogen${z.bis > x.heute ? ", geplante Schichten zählen mit" : ""}.` }); }   // S1 24.12 : zwei Kunden nebeneinander
       const wer = x.f.kunde || x.f.auftrag || x.f.baustelle, min = (xs) => xs.reduce((s, e) => s + (Number(e.net) || 0), 0), je = (xs, von) => { const m = new Map(); for (const e of xs) { const k = von(e); m.set(k, [...(m.get(k) || []), e]); } return [...m].sort((a, b) => min(b[1]) - min(a[1])); };
       const war = l.filter((e) => e.iso <= x.heute), dann = l.filter((e) => e.iso > x.heute);
-      if (!l.length) return satz(`${z.wort}: ${wer ? `Für ${wer} ist` : "Es ist"} keine Schicht im Plan.`, [], { ziel: MONAT });
+      if (!l.length) return satz(`${z.wort}: ${wer ? `Für ${wer} ist` : "Es ist"} keine Schicht${mitF} im Plan.`, [], { ziel: MONAT });
       const nachher = dann.length ? ` Geplant sind noch ${stunden(min(dann))}.` : "", ohne = l.filter((e) => !(Number(e.net) > 0)).length;
       const gruppen = wer ? je(war, (e) => txt(e.baustelle) || "ohne Baustelle") : je(war, (e) => txt(e.kunde) || "Ohne Kunde");
-      return satz(wer ? `${wer} hat im Zeitraum ${z.wort} bisher ${stunden(min(war))} bekommen.${nachher}` : `${z.wort}: bisher ${stunden(min(war))} für ${zahlWort(gruppen.filter(([k]) => k !== "Ohne Kunde").length, "Kunde", "Kunden")}.${nachher}`,
+      return satz(wer ? `${wer} hat im Zeitraum ${z.wort} bisher ${stunden(min(war))}${mitF} bekommen.${nachher}` : `${z.wort}: bisher ${stunden(min(war))} für ${zahlWort(gruppen.filter(([k]) => k !== "Ohne Kunde").length, "Kunde", "Kunden")}.${nachher}`,
         gruppen.map(([k, xs]) => ({ text: `${k}: ${stunden(min(xs))} in ${zahlWort(xs.length, "Schicht", "Schichten")}`, ziel: MONAT })),
         { ziel: MONAT, grenze: `Das sind die Stunden aus dem Wochenplan, Pausen abgezogen.${ohne ? ` ${zahlWort(ohne, "Schicht hat", "Schichten haben")} keine Uhrzeit und zählen nicht mit.` : ""}` });
     },

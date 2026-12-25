@@ -141,6 +141,13 @@ const gestesDuJour = (tag) => new Set(readdirSync(join(LAUF4, "drehbuch"))
   .filter((f) => f.startsWith(`${tag}.`) && f.endsWith(".json"))
   .flatMap((f) => JSON.parse(readFileSync(join(LAUF4, "drehbuch", f), "utf8")).gesten || [])
   .map((g) => g.id));
+/** 25.12.2026 (A6) : les 14 fiches des portes nées le 24.12. Le 28.11, douze gestes de bestaetigungRueckweg passent avant ketteVermerken (572 → 584 ;
+ *  « ohne-grund » d'entscheidungSchliessen devient « ohne-g0 », motif facultatif depuis le 24.12 12:40). Le 26.11, aucun geste neuf n'entre avant fgProblemRepository.melden,
+ *  mais les heures du jour se resserrent et « antrag-gespraech|M02#v3 » se joue juste après lui (432 → 431). Mesuré par ordnen sur les deux arbres ; verdict et écart inchangés. */
+const BESTAETIGUNG_RUECKWEG_28_11 = ["wocheZurueckstellen", "rueckmeldungZurueckstellen", "fallWiederOeffnen"]
+  .flatMap((t) => ["einsatzleiter|passage", "einsatzleiter|ohne-grund", "teamleiter|falscher-akteur", "gf|veraltet"].map((x) => `2026-11-28|${x}|bestaetigungRueckweg.${t}#kontrolle`))
+  .concat("2026-11-28|master|ohne-g0|koordinationRepository.entscheidungSchliessen#kontrolle");
+const STILLE_26_11 = ["unterkunft|passage|unterkunftRepository.stilleMelden", "verwaltung|passage|notificationsRepository.ablaufGesagt"].map((x) => `2026-11-26|${x}#kontrolle`);
 const REMESURE_05_11 = [
   { id: "2026-12-06|einsatzleiter|passage|dokumentationRepository.archivieren#kontrolle", famille: "DOUBLE CLICK",
     avant: { etat: "CONFIRMÉ", rejeu: "FAIL" }, siBanc: DOUBLE_CLICK_SOUS_GRAINE,
@@ -156,6 +163,7 @@ const REMESURE_05_11 = [
       repariert: "05.11.2026 : rejoué PASS, aucun écart — 4121a8004 fait passer l un après l autre les senden de même clef d appelant (clientRequestId|an) : le second relit la cloche du premier et rend l envoi déjà fait ; la pièce passe par archivieren, sérialisé lui aussi ; confirmée FAIL au 15.10 avec <meldungen>, file:doku-* et state:fileindex" } },
   { id: "2026-11-26|mitarbeiter|passage|fgProblemRepository.melden#kontrolle", famille: "IDEMPOTENCE",
     avant: { chaine: 420 }, apres: { chaine: 432 }, siGestes: VORAB_26_11 },
+  { id: "2026-11-26|mitarbeiter|passage|fgProblemRepository.melden#kontrolle", famille: "IDEMPOTENCE", avant: { chaine: 432 }, apres: { chaine: 431 }, siGestes: STILLE_26_11 },
   { id: "2026-11-28|master|passage|dossierRepository.ketteVermerken#kontrolle", famille: "DOUBLE CLICK",
     avant: { chaine: 533 }, apres: { chaine: 539 }, siGestes: VERBRAUCHSART_28_11.concat(DOKUMENTSETZEN_28_11) },
   { id: "2026-11-28|master|passage|dossierRepository.ketteVermerken#kontrolle", famille: "DOUBLE CLICK",
@@ -164,6 +172,7 @@ const REMESURE_05_11 = [
   { id: "2026-11-28|master|passage|dossierRepository.ketteVermerken#kontrolle", famille: "DOUBLE CLICK", avant: { chaine: 565 }, apres: { chaine: 567 }, siGestes: FAKTENGESEHEN_28_11 },
   { id: "2026-11-28|master|passage|dossierRepository.ketteVermerken#kontrolle", famille: "DOUBLE CLICK", avant: { chaine: 567 }, apres: { chaine: 569 }, siGestes: NACHTRAGTERRAIN_28_11 },
   { id: "2026-11-28|master|passage|dossierRepository.ketteVermerken#kontrolle", famille: "DOUBLE CLICK", avant: { chaine: 569 }, apres: { chaine: 572 }, siGestes: FAKTVORSCHLAGEN_28_11 },
+  { id: "2026-11-28|master|passage|dossierRepository.ketteVermerken#kontrolle", famille: "DOUBLE CLICK", avant: { chaine: 572 }, apres: { chaine: 584 }, siGestes: BESTAETIGUNG_RUECKWEG_28_11 },
   { id: "2026-11-28|master|passage|dossierRepository.ketteVermerken#kontrolle", famille: "IDEMPOTENCE",
     avant: { chaine: 533 }, apres: { chaine: 539 }, siGestes: VERBRAUCHSART_28_11.concat(DOKUMENTSETZEN_28_11) },
   { id: "2026-11-28|master|passage|dossierRepository.ketteVermerken#kontrolle", famille: "IDEMPOTENCE",
@@ -172,6 +181,7 @@ const REMESURE_05_11 = [
   { id: "2026-11-28|master|passage|dossierRepository.ketteVermerken#kontrolle", famille: "IDEMPOTENCE", avant: { chaine: 565 }, apres: { chaine: 567 }, siGestes: FAKTENGESEHEN_28_11 },
   { id: "2026-11-28|master|passage|dossierRepository.ketteVermerken#kontrolle", famille: "IDEMPOTENCE", avant: { chaine: 567 }, apres: { chaine: 569 }, siGestes: NACHTRAGTERRAIN_28_11 },
   { id: "2026-11-28|master|passage|dossierRepository.ketteVermerken#kontrolle", famille: "IDEMPOTENCE", avant: { chaine: 569 }, apres: { chaine: 572 }, siGestes: FAKTVORSCHLAGEN_28_11 },
+  { id: "2026-11-28|master|passage|dossierRepository.ketteVermerken#kontrolle", famille: "IDEMPOTENCE", avant: { chaine: 572 }, apres: { chaine: 584 }, siGestes: BESTAETIGUNG_RUECKWEG_28_11 },
 ];
 /** 05.11.2026 (relecture de 88529a6ca) — SANS GRAINE, LE DOUBLE CLICK DU 06.12
  *  N'EST PAS MESURABLE. Rejoué sur le train 18 (instantanés du train), `senden`
