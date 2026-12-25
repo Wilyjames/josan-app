@@ -1,0 +1,31 @@
+/* DIE PLATTFORM « SMART + WILY » · « NOCH 3, DANN IST DIE WOCHE FERTIG » (25.12.2026, WegZurNull.jsx) — une feuille, un fil : le numéro à gauche, l'étape à droite. Une seule est ouverte.
+   Le fil est celui de la carte de nuit, en clair ; les boutons sont ceux de components/loesen (aucune couleur à nous). */
+.wpl[data-wpl] .wpl-weg{display:block;min-width:0;margin:0;padding:.375rem 1.5rem;border:1px solid var(--linie);border-radius:1.375rem;background:var(--flaeche);box-shadow:var(--hg-sh-2,var(--sh-2));list-style:none}
+.wpl[data-wpl] .wpl-weg-schritt{position:relative;display:grid;grid-template-columns:1.75rem minmax(0,1fr);gap:0 1rem;min-width:0;margin:0;padding:1.0625rem 0}
+.wpl[data-wpl] .wpl-weg-schritt+.wpl-weg-schritt{border-top:1px solid var(--linie)}
+.wpl[data-wpl] .wpl-weg-schritt>i{display:grid;place-items:center;width:1.75rem;height:1.75rem;border:1px solid var(--linie-stark,var(--linie));border-radius:50%;color:var(--tx-body);font-size:var(--wpl-fs-note);font-style:normal;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
+.wpl[data-wpl] .wpl-weg-schritt[data-stand="auf"]>i{border-color:var(--akzent);background:var(--akzent);color:var(--akzent-tinte)}
+.wpl[data-wpl] .wpl-weg-schritt[data-stand="fertig"]>i{border-color:transparent;background:color-mix(in srgb,var(--st-ok) 14%,transparent);color:var(--st-ok)}
+.wpl[data-wpl] .wpl-weg-schritt>i>.linien-icon{display:block;width:.9375rem;height:.9375rem;stroke-width:2.4}
+.wpl[data-wpl] .wpl-weg-schritt>div{min-width:0}
+.wpl[data-wpl] .wpl-weg-schritt strong{display:block;min-width:0;color:var(--tinte);font-size:calc(var(--fs-lg)*1.0667);font-weight:600;line-height:1.75rem;letter-spacing:-.018em;overflow-wrap:anywhere}
+.wpl[data-wpl] .wpl-weg-schritt[data-stand="zu"] strong{font-weight:550}
+.wpl[data-wpl] .wpl-weg-schritt[data-stand="fertig"] strong{color:var(--tx-body);font-weight:500}
+.wpl[data-wpl] .wpl-weg-schritt :is(div,span)>small:not(.loes small){display:block;color:var(--tx-body);font-size:var(--wpl-fs-text);font-weight:400;line-height:1.45}
+.wpl[data-wpl] .wpl-weg-schritt>div>p{margin:.25rem 0 0;color:var(--tx-body);font-size:var(--wpl-fs-text);line-height:1.5;text-wrap:pretty}
+.wpl[data-wpl] .wpl-weg-schritt>div>:is(.loes.loes,.loes-ganz){margin:.875rem 0 .25rem}
+.wpl[data-wpl] .wpl-weg-schritt[data-stand="fertig"]>div>:is(.loes.loes,.loes-ganz){margin:.125rem 0 0}
+.wpl[data-wpl] .wpl-weg-zeile{position:static;display:flex;align-items:center;gap:1rem;width:100%;min-height:1.75rem;margin:0;padding:0;border:0;background:none;box-shadow:none;color:inherit;font:inherit;text-align:start;cursor:pointer}
+.wpl[data-wpl] .wpl-weg-zeile::after{content:"";position:absolute;inset:0}   /* toute la ligne répond */
+.wpl[data-wpl] .wpl-weg-zeile>span{flex:1 1 0;min-width:0}
+.wpl[data-wpl] .wpl-weg-zeile>.linien-icon{flex:none;width:1.125rem;height:1.125rem;color:var(--akzent-tx)}
+.wpl[data-wpl] .wpl-weg-zeile:focus-visible{outline:none}
+.wpl[data-wpl] .wpl-weg-zeile:focus-visible::after{outline:.125rem solid var(--fokus);outline-offset:-.125rem;border-radius:.5rem}
+.wpl[data-wpl] .wpl-weg-rest{margin:.75rem .25rem 0;color:var(--tx-muted);font-size:var(--wpl-fs-text);line-height:1.5}
+@media (hover:hover){.wpl[data-wpl] .wpl-weg-schritt[data-stand="zu"]:hover strong{color:var(--akzent-tx)}}
+@media (max-width:40rem){
+.wpl[data-wpl] .wpl-weg{padding:.125rem 1rem;border-radius:1.25rem}
+.wpl[data-wpl] .wpl-weg-schritt{gap:0 .75rem;padding:.9375rem 0}
+.wpl[data-wpl] .wpl-weg-schritt .loes.fertig{grid-template-columns:8px minmax(0,1fr)}
+.wpl[data-wpl] .wpl-weg-schritt .loes.fertig>button{grid-column:2;justify-self:start;margin-top:.5rem}
+}

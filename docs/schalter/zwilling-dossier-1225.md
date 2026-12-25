@@ -8,6 +8,9 @@
   - chaque moteur dit d'abord ce qu'il pense du cas ouvert ; sans réponse, il ne dit rien ;
   - « Jetzt | Danach » : la même carte, une touche, les lieux qui changent s'allument (`seite/dossier-stadt.js`) ; jaune tant qu'une Zusage manque, vert seulement quand rien ne manque ;
   - rien ne bouge sans événement ; mouvement réduit = état final.
+- **AN, dans « Smart »** (`src/modules/wilyPlattform1224/`) :
+  - « Im Zwilling ansehen » et « Probe starten » emportent le dossier (`daten/smartDossier.js`, `dossierWeg.js`) ; au retour, la liste ouverte, les cases décochées et la hauteur de la page sont là ; le plan a changé entre-temps : une phrase le dit, rien n'est repris en silence ;
+  - « Noch 3, dann ist die Woche fertig » (`WegZurNull.jsx`) : trois étapes au plus, une ouverte avec les boutons du registre ; réglée, la suivante s'ouvre seule, le résultat reste avec « Rückgängig ». La liste n'est pas entièrement lue : pas de nombre, et ce qui manque est nommé.
 - D'autres fenêtres lisent la même clé pour leur part (voir le concept).
 
 **Retour** : `aus`. **Bancs** : `src/modules/planspielFassung/direkt/__tests__/dossier-schalter-1225.test.js`, `src/modules/planspielFassung/host/__tests__/host.test.js`.
