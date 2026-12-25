@@ -13,6 +13,8 @@ export const PROJEKT_WIDERRUF = Object.freeze({
   kundenterminAnlegen: { porte: "kundenterminWeg", text: "Den Termin wieder aus deinen Aufgaben nehmen" },
   lnAnnehmen: { porte: "lnAnnahmeZurueck", text: "Die Leistungsnachweise wieder auf „zu prüfen“ setzen" },
   rechnungBezahlt: { porte: "rechnungBezahltWeg", text: "Den Zahlungseingang wieder wegnehmen" },
+  wirtMassnahmeNeu: { porte: "wirtMassnahmeNeuZurueck", text: "Den Vorschlag wieder ablehnen" }, wirtMassnahmeStand: { porte: "wirtMassnahmeStandZurueck", text: "Den Stand der Maßnahme zurücksetzen" },
+  wirtRegel: { porte: "wirtRegelZurueck", text: "Die Regel wieder wie vorher stellen" }, wirtRegelStandard: { porte: "wirtRegelStandardZurueck", text: "Die eigenen Regeln wieder einsetzen" },
   lnAusnahme: { porte: "lnAusnahmeWeg", text: "Die Ausnahme wieder wegnehmen" },
   lnWocheSchliessen: { porte: "lnWocheZuWeg", text: "Die Woche der Leistungsnachweise wieder öffnen" },
   lnWocheOeffnen: { porte: "lnWocheAufWeg", text: "Die Woche der Leistungsnachweise wieder abschließen" },
