@@ -58,7 +58,7 @@ const QMSTADT = (() => {
   const abw = q => RX.test(q.a), nurAn = () => S.profil === 'qm' && S.modus === 1 && !!S.nurAb;
   const schalter = n => (S.profil !== 'qm' ? '' : `<button class="mini qmnur${S.nurAb ? ' an' : ''}" data-do="qmNurAb" aria-pressed="${!!S.nurAb}">${ico(S.nurAb ? 'check' : 'shield')}Nur Abweichungen <b>${tsd(n)}</b></button>`);
   /* ---------- die neun Motoren in seinen Worten: nur, was der Motor wirklich rechnet ---------- */
-  const motorenT = () => fenster('Die neun Motoren', `<div class="liste">${MOTOR.map(([, i], k) => `<button class="zeile folge" data-do="motor:${k}">${sym(i, C.lila)}<strong>${MOTN[k][0]}<small>${MOTN[k][1]}</small></strong><span class="st">${ico('next')}</span></button>`).join('')}</div>`);
+  const motorenT = () => fenster('Die neun Motoren', `<div class="liste">${MOTOR.map(([, i], k) => `<button class="zeile folge" data-do="motor:${k}">${sym(i, C.lila)}<strong>${MOTW(k)}<small>${MOTN[k][1]}</small></strong><span class="st">${ico('next')}</span></button>`).join('')}</div>`);
   const orteL = x => ZAHLEN.zeigen({ titel: `${name(x.k)}: ${tsd(x.l.length)}`, satz: `Stand ${UM} Uhr. Antippen öffnet die Sache.`, l: x.l.map(q => QMLEIT.lz({ q, i: q.i })), fest: 1, zusatz: kn('zu', 'Schließen', 'check') });
   Object.assign(ACT, {
     qmWeg: n => los(n), qmWegZu: () => { S.qmw = null; malen({ alles: true, oben: true }); }, qmSchritt: n => { if (!da()) return; S.qmw = { ...S.qmw, k: Math.max(0, Math.min(3, n)), z: S.ruhig ? 99 : 0, halt: 1 }; malen({ alles: true }); }, qmHier: () => { const x = hier(); return x && x.l.length && orteL(x); },
