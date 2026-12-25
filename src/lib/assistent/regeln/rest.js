@@ -53,4 +53,7 @@ export const ZEILEN = [
   ["fz-f1", ["^ (?:welches|welcher|welche|ist|haben wir|gibt es)", "auto|autos|wagen|fahrzeug|fahrzeuge|bus|busse|kombi", "frei"], "PERSON|bett\\w*|zimmer|haus|parkplatz", { nur: ["unterkunft"], frage: true, zuerst: true, vor: true }],
   ["fz-f7", ["^ (?:welche|welches|sind|ist)", "auto|autos|wagen|fahrzeug|fahrzeuge|bus|busse", "kaputt|defekt"], "PERSON", { nur: ["material"], frage: true, zuerst: true, vor: true }],
   ["pers-f9", ["^ wie ?viele", "mitarbeiter|leute|personen|beschaftigte|angestellte", "haben wir|sind wir|hat die firma|arbeiten hier|arbeiten bei uns"], `PERSON|ORT|${TAG}|krank|urlaub|projekt\\w*|baustelle\\w*|fest|buro|teilzeit|vollzeit|aushilf\\w*|neu\\w*|ohne|mit|als`, { frage: true, zuerst: true, vor: true }],
+  ["plan-f8", ["^ (?:und )?wer", "kommt|ist|erscheint|arbeitet", TAG, "nicht"], "PERSON|ORT|auto|platz|schicht\\w*|noch|fertig|bestatigt|gemeldet|eingeteilt|eingeplant|geplant|verplant|team|truppe|kolonne|mir|mein\\w*", { frage: true, zuerst: true, vor: true }],
+  ["fuel-f20", ["wie ?viel", "getankt|vertankt"], "PERSON|ORT|auto|fahrzeug", { nur: ["material"], frage: true, zuerst: true, vor: true }],
+  ["unt-f16", ["^ welche", "hauser|unterkunfte", "haben wir|gibt es|sind"], "frei|PERSON|ORT|teuer\\w*", { frage: true, zuerst: true, vor: true }],
 ];

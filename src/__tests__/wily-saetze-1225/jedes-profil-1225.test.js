@@ -8,7 +8,8 @@ describe("dieselbe Frage in jedem Profil", () => {
   it.each(ALLE)("%s : die Menschen, das Auto, der Lohn", (d) => {
     expect(ziel("warum fehlt Bruno", d)).toBe("plan-f17"); expect(ziel("wer hat am montag frei", d)).toBe("plan-f2"); expect(ziel("wer fehlt morgen", d)).toBe("plan-f8");
     expect(ziel("welches auto ist morgen frei", d)).toBe("fz-f1"); expect(ziel("wie viele mitarbeiter haben wir", d)).toBe("pers-f9"); expect(ziel("sind die löhne fertig", d)).toBe("lohn-f2"); expect(ziel("wer hat urlaub beantragt", d)).toBe("pers-f6");
-    for (const s of ["wie viele mitarbeiter haben wir", "sind die löhne fertig", "wer hat urlaub beantragt"]) expect(text(s, d), s).not.toMatch(/nicht sicher verstanden|kenne ich nicht/u);
+    expect(ziel("wer kommt am montag nicht", d)).toBe("plan-f8"); expect(ziel("welche häuser haben wir", d)).toBe("unt-f16");
+    for (const s of ["wer kommt am montag nicht", "welche häuser haben wir", "wie viele mitarbeiter haben wir", "sind die löhne fertig", "wer hat urlaub beantragt"]) expect(text(s, d), s).not.toMatch(/nicht sicher verstanden|kenne ich nicht/u);
   });
   it.each(OHNE)("%s : ein anderer Tag ist, wer wo arbeitet ; heute bleibt die eigene Liste", (d) => {
     const u = (s) => (unterwegs(s, { kontext: { drole: d, person: { name: "Muster" } }, faden: [], jetzt: new Date("2026-12-25T18:00:00+01:00") }) || {}).satz;
