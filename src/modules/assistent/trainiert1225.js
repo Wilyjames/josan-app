@@ -70,6 +70,11 @@ const EHRLICH = /^(?:(?:ma_)?[wx]|st):/u, EHRLICH_HEUTE = /^(?:koo-f7|unterwegs|
 /** Die Regeln suchten einen Namen, der keiner ist (« „Doktor“ finde ich nicht »), oder sagen selbst, dass sie nichts taten : das ist keine Lesart. */
 const KEIN_NAME = /^„(?:[^“]*[^\p{L}“])?(?:doktor|arzt|ärztin|zettel|papier|plan|woche?|schicht|chef|büro|wetter|kunde|auto|\p{L}*(?:leuchten?|lampen?|gitter|baken?|helme?|westen?|nummer|beleg|schein|weg|straße))(?![\p{L}])[^“]*“[^“]*finde\s+ich\s+nicht/iu;
 export const namenlos = (y) => { const k = String((y && y.antwort && y.antwort.kopf) || ""); return /^(?:Das habe ich nicht gemacht|Diese Angabe kenne ich nicht)/u.test(k) || KEIN_NAME.test(k); };
+/** « Wer nimmt den Dario mit, und wann holt der ihn ab » : als Ganzes sicher eine Frage, die Hälften nicht : der Satz bleibt ganz. */
+export function bleibtGanz(q, teile, { drole = null, woerter = null } = {}) {
+  if (!drole || !trainiertAn() || !leser || typeof leser.klassen !== "function") return false; const k = (s) => leser.klassen(s, { drole, woerter })[0] || { id: "nix", sicher: 0 };
+  try { const g = k(q); return g.sicher >= 0.75 && /-f\d+$/u.test(g.id) && !teile.every((s) => { const t = k(s); return t.sicher >= Math.min(0.8, g.sicher) && t.id !== "nix"; }); } catch { return false; }
+}
 /** Wily hat den Satz schon geputzt (Mundart, « nein, Mittwoch ») : gelesen wird der geputzte, solange es derselbe Satz ist ; hat eine Regel ihn umgeschrieben, der gesagte. */
 export function geputztLesen(neu, roh) { const a = inhalt(schriftdeutsch(roh, new Date())), b = new Set(inhalt(neu)); return !roh || (a.length && a.filter((w) => b.has(w)).length / a.length >= 0.6) ? neu : roh; }
 /** `heute()` → die Klasse, die Wily ohne das Modell läse (« g:po_ein », « plan-f1 », …), oder null, wenn er nichts versteht. */
@@ -79,6 +84,7 @@ export function gegenprobe(roh, { drole = null, jetzt = new Date(), woerter = nu
     if (!hatInhalt(t)) return null; const gut = l.filter((x) => x.ruf || nichtsErfunden(x.satz, t, { woerter, jetzt })).map((x) => ({ ...x, passt: passt(x, t) })).filter((x) => x.passt !== "nein").map((x) => durch(x, lies)).filter((x) => x.tuer), a = gut[0]; if (!a || a.tuer !== "ja" || a.id !== k[0].id || (zeichen && zeichen(a.ruf || a.satz) === h)) return null;
     const R = (x) => x.ruf || x.satz, regel = gut.find((x) => x !== a && leser.gleich(x.id, h)); merke(a); merke(regel);
     const vor = a.sicher - (k[1] ? k[1].sicher : 0); if ((ohneRecht && a.art === "frage" ? a.sicher >= 0.6 && vor >= 0.4 : a.sicher >= SICHER(a) && vor >= 0.2) && !a.verliert && a.passt === "ja" && a.id !== "ma-f10" && !verliertFilter(a.satz, t) && !(EHRLICH.test(a.id) && a.sicher < 0.95)) return { satz: R(a), ...(regel && !zeichen ? { oder: R(regel) } : {}) };
-    return !zeichen && a.sicher >= 0.5 ? { oder: R(a) } : null;
+    //  Die Regel antwortet wirklich : Knöpfe erst ab 0,5 ; gibt sie den Satz nur weiter oder sagt sie nichts, schon ab der Frageschwelle. Höchstens drei.
+    if (zeichen || a.sicher < (ohneRecht || h === "auftrag" ? (leser.SCHWELLEN || {}).frag || 0.25 : 0.5)) return null; const mehr = gut.filter((x) => x !== a && x !== regel && x.tuer === "ja" && x.sicher >= 0.12 && R(x) !== R(a)); mehr.forEach(merke); return { oder: [a, ...mehr].slice(0, 3).map(R), ...(a.sicher < 0.5 ? { schwach: true } : {}) };
   } catch { return null; }
 }

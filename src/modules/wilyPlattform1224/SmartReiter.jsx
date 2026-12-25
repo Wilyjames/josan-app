@@ -38,6 +38,7 @@ import WegZurNull from "./WegZurNull.jsx";
 
 const Angekuendigt = faul(() => import("../zwillingNeu/mein/Angekuendigt1225.jsx"), { still: true });   // zwilling:angekuendigt_1225 : ce qui part seul, « Einspruch » en un appui
 const Ersatzplaene = faul(() => import("../zwillingNacht/ErsatzplaeneZeile.jsx"), { still: true });
+const Geloest = faul(() => import("../../components/loesen/Geloest.jsx"), { still: true });   // « Zuletzt gelöst », wie in der Lage und in « Mein Zwilling »
 const Bericht = faul(() => import("../zwillingBericht/BerichtZeile.jsx"), { still: true });
 const Gelernt = faul(() => import("../gedaechtnisEins1224/Gelernt1224.jsx"));
 const DreiPlaene = faul(() => import("../zielPlan1224/ZielPlanHost.jsx").then((m) => ({ default: m.ZielPlanHost })));
@@ -132,6 +133,7 @@ function Smart(ctx) {
     <div ref={wurzel} data-anker="wily.smart" data-laedt={laedt ? "" : undefined} data-allein={karten.length === 1 && tore.length === 1 ? "" : undefined}>
       {nacht ? <Nacht ctx={ctx} karte={nacht} roh={teile.plan && teile.plan.wert ? teile.plan.wert.roh : null} auf={pasAuf} setAuf={setPasAuf} onHand={() => setZurueck(false)} packenRef={packenRef} dossier={dossier} /> : null}
       {mitDossier ? <WegZurNull ctx={ctx} start={dossier ? dossier.zurueck.filter.schritt || null : null} entscheidungen={entscheid} oeffne={(id) => setAuf(id)} sonst={leer ? nichts : null} /> : null}
+      {mitDossier ? <Geloest /> : null}
       {an}
       {zeigK.length || gelernt ? (
         <Abschnitt titel={tt(zeigK.length ? (nacht ? "Auch bereit" : "Bereit") : "Smart")} {...zuGelernt}>
