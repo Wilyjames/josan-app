@@ -2,7 +2,7 @@
 import { satz, zahlWort, zeitraum, wochenIn, inZeit, datum, tagWort, plusTage, tagVon, txt, zahl } from "../werkzeug.js";
 import { gleicherName } from "../../../../format.js";
 import { isoDay, dayDate } from "../../../../dates.js";
-import { tage } from "./ln.js";
+import { tage, auchImProjekt } from "./ln.js";
 
 const LNZ = { view: "ln" }, QUELLE = "Wochenplan und LN-Management", JE_TAG = "Gezählt je Tag im geladenen Plan.";
 const ORT = (x) => (x.f.baustelle ? ` für ${x.f.baustelle}` : "");
@@ -11,7 +11,7 @@ const inZ = (x, sonst) => { const z = x.f.zeit.genannt || sonst ? zeitraum(x.f, 
 const je = (l, von) => { const m = new Map(); for (const e of l) { const k = von(e); if (!m.has(k)) m.set(k, []); m.get(k).push(e); } return m; };
 
 export const MEHR_LN = {
-  "ln-f9": {   // « abgeleitet » : fertig vorbereitet, der Kunde muss noch unterschreiben ; abgelehnt mit dem Grund « Unterschrift fehlt » : derselbe Mangel
+  "ln-f9": auchImProjekt({   // « abgeleitet » : fertig vorbereitet, der Kunde muss noch unterschreiben ; abgelehnt mit dem Grund « Unterschrift fehlt » : derselbe Mangel
     titel: "Unterschrift des Kunden", quelle: QUELLE, ansicht: "ln", braucht: ["plan", "lnMagazin"],
     leser(x) {
       const { z, l } = inZ(x), wo = `${z ? `${z.wort}` : "Im geladenen Plan"}${ORT(x)}`;
@@ -19,12 +19,12 @@ export const MEHR_LN = {
         const u = l.filter((e) => e.lnStatus === "unterschrieben"), a = l.filter((e) => e.lnStatus === "akzeptiert").length;
         return satz(`${wo}: ${u.length ? `${zahlWort(u.length, "Leistungsnachweis ist", "Leistungsnachweise sind")} unterschrieben und noch zu prüfen` : "Kein unterschriebener Leistungsnachweis wartet auf die Prüfung"}${a ? `, ${zahlWort(a, "ist", "sind")} schon angenommen` : ""}.`, u.map((e) => ({ text: `${e.title}, ${tagWort(e.iso)}`, ziel: LNZ })), { ziel: LNZ, max: 20, grenze: `${JE_TAG} Bei einem Scan sieht erst die Prüfung, ob unterschrieben ist.` });
       }
-      const f = l.filter((e) => e.iso <= x.heute && (e.lnStatus === "abgeleitet" || (e.lnStatus === "abgelehnt" && e.grundId === "unterschrift_fehlt")));
+      const f = l.filter((e) => e.iso <= x.heute && (e.lnStatus === "abgeleitet" || (e.lnStatus === "abgelehnt" && /unterschrift/i.test(`${e.grundId || ""} ${e.motiv || ""}`))));
       if (!f.length) return satz(`${wo}: Bei keinem Leistungsnachweis ist eine fehlende Unterschrift des Kunden vermerkt.`, [], { ziel: LNZ, grenze: "Ein Nachweis, der noch gar nicht da ist, zählt hier nicht." });
       return satz(`${wo}: ${zahlWort(f.length, "Leistungsnachweis wartet", "Leistungsnachweise warten")} auf die Unterschrift des Kunden. Am längsten ${f[0].title}, ${tagen(seit(x, f[0].iso))}.`,
         f.map((e) => ({ text: `${e.title}, ${tagWort(e.iso)}${e.lnStatus === "abgelehnt" ? ", ohne Unterschrift abgelehnt" : ", liegt zur Unterschrift bereit"}${txt(e.kunde) ? `, Kunde: ${txt(e.kunde)}` : ""}`, ziel: LNZ })), { ziel: LNZ, max: 20, grenze: "Gezählt vom Tag der Schicht an." });
     },
-  },
+  }),
   "ln-f10": {
     titel: "Leistungsnachweise je Person", quelle: QUELLE, ansicht: "ln", braucht: ["plan", "lnMagazin"],
     leser(x) {
@@ -46,7 +46,7 @@ export const MEHR_LN = {
       return satz(`${wo}: ${zahlWort(F.length, "Leistungsnachweis fehlt", "Leistungsnachweise fehlen")}${n ? ` von ${zahlWort(n, "Person", "Personen")}` : ", bei keinem steht ein Verantwortlicher im Plan"}.`, G.map(([k, s]) => ({ text: `${k || "Ohne Verantwortlichen im Plan"}: ${s.length}, der älteste vom ${datum(s[0].iso)} (${s[0].title})`, ziel: LNZ })), { ziel: LNZ, max: 20, grenze: JE_TAG });
     },
   },
-  "ln-f11": {
+  "ln-f11": auchImProjekt({
     titel: "Alle Leistungsnachweise eines Zeitraums", quelle: QUELLE, ansicht: "ln", braucht: ["plan", "lnMagazin"],
     leser(x) {
       const { z, l } = inZ(x, "monat"), n = (f) => l.filter(f).length;
@@ -56,7 +56,7 @@ export const MEHR_LN = {
       return satz(`${z.wort}${ORT(x)}: ${zahlWort(l.length, "Tag braucht", "Tage brauchen")} einen Leistungsnachweis, ${n((e) => e.lnStatus === "akzeptiert")} davon ${n((e) => e.lnStatus === "akzeptiert") === 1 ? "ist" : "sind"} angenommen.`, Z.map(([w, k]) => ({ text: `${k} ${k === 1 && w === "fehlen" ? "fehlt" : k === 1 ? w.replace("kommen", "kommt") : w}${w === "fehlen" && ab ? ` (${ab} abgelehnt)` : ""}`, ziel: LNZ })),
         { ziel: LNZ, grenze: erste && erste > z.von ? `Der geladene Plan beginnt am ${datum(erste)}, davor ist nichts gezählt.` : JE_TAG });
     },
-  },
+  }),
   "ln-f12": {   // die Regel der Glocke « abrechenbar » (ln/abrechenbarGlocke.js) : angenommen, und die Rechnung ist für den Tag noch nicht abgehakt
     titel: "Bereit für die Rechnung", quelle: QUELLE, ansicht: "ln", braucht: ["plan", "lnMagazin"],
     leser(x) {

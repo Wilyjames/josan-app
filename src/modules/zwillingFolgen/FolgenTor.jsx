@@ -9,7 +9,7 @@
 import { useMemo, useState } from "react"; import { faul } from "../../components/FaulerBildschirm.jsx";
 import "./reihen1224.css";
 import { tt } from "../../i18n.js";
-import { folgenVorGesteAn } from "./schalter.js";
+import { folgenVorGesteAn, loestAllesAn } from "./schalter.js"; import { berlinTag } from "../../lib/dates.js";
 import { zweiOrteKommend } from "../../lib/planung/zweiOrte1224.js";
 import { ausPlanAenderung, kopierteZellen } from "./ereignis.js";
 
@@ -52,3 +52,8 @@ function ImBand({ stand }) {
   if (kopie.length) return <FolgenKopie stand={stand} zellen={kopie} />;
   return g ? <Offen still geste={g.geste} daten={g.daten} /> : null;
 }
+
+/** « Einsatz freigeben » (Abwesenheiten) : qui prend les Schichten que la décision vide, et le bouton. Les deux clés allumées, demande ouverte ou freigegeben, pas encore passée ; sinon rien, rien de chargé. */
+const FolgenFreigabe = faul(() => import("./FolgenFreigabe.jsx"), { still: true });
+const freigabeBetrifft = (f, heute) => !!f && !!f.maId && (f.status === "offen" || f.status === "freigegeben") && String(f.bis || f.von || "").slice(0, 10) >= heute;
+export const FolgenFreigabeTor = (p) => (folgenVorGesteAn() && loestAllesAn() && freigabeBetrifft(p.f, berlinTag(new Date())) ? <FolgenFreigabe {...p} /> : null);

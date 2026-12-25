@@ -33,6 +33,11 @@ let db;
 const q = async (t, p) => (await db.query(t, p)).rows;
 const setzen = (k, v) => q("insert into public.app_state (key, value, version) values ($1, $2, 1) on conflict (key) do update set value = excluded.value, version = public.app_state.version + 1", [k, JSON.stringify(v)]);
 const sub = (n) => KONTEN[n].sub;
+const papier = async (id, typ) => {
+  await db.exec("set session_replication_role = replica");
+  await q("insert into public.ma_dokumente (id, mitarbeiter_id, typ_id, ablauf_am) values ($1, $2, $3, (now() at time zone 'Europe/Berlin')::date + 30)", [id, UUID.bert, typ]);
+  await db.exec("set session_replication_role = origin");
+};
 
 beforeAll(async () => {
   db = await basisAufbauen({ ohne: ROT ? DF_OHNE : [] });
@@ -45,13 +50,13 @@ beforeAll(async () => {
     ($2, 'Erste Hilfe (DF4)', 'sonstiges', '{30}', 'df4-eh', '{"kategorie":"sonstiges"}')`, [UUID.tmed, UUID.tfrei]);
   //  JOUR DE BERLIN (bancs datés, A.q-waechter, 11.11.2026) : dokumente_ablauf_pruefen compte au jour de Berlin (301000) ;
   //  `current_date` (session UTC) donnait J-29 entre 00:00 et 02:00 Berlin. Même assertion, échéance posée au jour de Berlin.
-  await q("insert into public.ma_dokumente (id, mitarbeiter_id, typ_id, ablauf_am) values ($1, $3, $4, (now() at time zone 'Europe/Berlin')::date + 30), ($2, $3, $5, (now() at time zone 'Europe/Berlin')::date + 30)",
-    [UUID.dmed, UUID.dfrei, UUID.bert, UUID.tmed, UUID.tfrei]);
   // les destinataires de benachrichtige_rolle (profiles.rolle)
   await q("update public.profiles set rolle = 'einsatzleiter' where id = $1", [sub("einsatzleiter")]);
   await q("update public.profiles set rolle = 'verwaltung' where id = $1", [sub("verwaltung")]);
   await db.exec("set session_replication_role = origin");
-  await q("select public.dokumente_ablauf_pruefen()");
+  //  25.12 : depuis 20261224013700, deux pièces du même tour font UNE cloche-liste. Un tour par pièce garde ici la cloche d'une pièce ; la liste a son cas plus bas.
+  await papier(UUID.dmed, UUID.tmed); await q("select public.dokumente_ablauf_pruefen()");
+  await papier(UUID.dfrei, UUID.tfrei); await q("select public.dokumente_ablauf_pruefen()");
 }, 1800000);
 afterAll(async () => { if (db) await db.close(); });
 
@@ -67,6 +72,18 @@ describe("Ma-2 · la cloche serveur J−30 : l'Einsatzleiter lit notifications e
     expect(e).toHaveLength(2);
     expect(e.join(" | ")).toBe("Ein Nachweis läuft in 30 Tagen ab. | Ein Nachweis läuft in 30 Tagen ab.");
     expect(e.join(" | ")).not.toMatch(/G25|Erste Hilfe/);
+  });
+  it("deux pièces du même tour : une liste, et elle ne nomme aucun type, à personne", async () => {
+    await db.exec("begin");
+    try {
+      await q("delete from public.notifications where typ in ('dokument_ablauf', 'dokument_ablauf_liste')"); await q("delete from public.erinnerungen where ref_tabelle = 'ma_dokumente'"); await q("delete from public.ma_dokumente where id = any($1::uuid[])", [[UUID.dmed, UUID.dfrei]]);
+      await papier("d0000000-0000-4000-8000-0000000004f3", UUID.tmed); await papier("d0000000-0000-4000-8000-0000000004f4", UUID.tfrei);
+      await q("select public.dokumente_ablauf_pruefen()");
+      const l = await q("select titel, text, daten::text d from public.notifications where typ in ('dokument_ablauf', 'dokument_ablauf_liste') and empfaenger_id = any($1::uuid[])", [[sub("verwaltung"), sub("einsatzleiter")]]);
+      expect(l.length).toBeGreaterThanOrEqual(2);
+      expect(l.some((x) => /^2 Dokumente laufen ab/.test(x.titel) || /2 Dokumente/.test(x.text)), JSON.stringify(l)).toBe(true);
+      for (const x of l) expect(`${x.titel} ${x.text} ${x.d}`).not.toMatch(/G25|Erste Hilfe/);
+    } finally { await db.exec("rollback"); }
   });
 });
 

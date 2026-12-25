@@ -6,7 +6,7 @@
 import { euro } from "../../../lib/format.js"; import { txt, klein, rufNeu, periodeLesen } from "../handelnBueroHilfe.js"; import { ausNebensatz } from "../unterwegs.js"; import { personenImSatz } from "../handelnEmpfaenger.js"; import { baustellenPersonal } from "../../../lib/einsatzbereich.js"; import { berlinTag } from "../../../lib/dates.js";
 
 export const MA2_TUER = Object.freeze({ VORSCHUSS: "maVorschuss", TAUSCH: "maTausch", NACHRICHT: "maNachricht", ANLIEGEN: "maAnliegen" });
-const ohneProfil = { halt: "Dein Profil ist gerade nicht gelesen. Es wird nichts gesendet." };
+const ohneProfil = { halt: "Dein Profil lädt gerade nicht. Es wird nichts gesendet." };
 const satz1 = (t) => { const s = txt(t).replace(/[\s.!]+$/u, ""); return s ? `${s[0].toUpperCase()}${s.slice(1)}.` : ""; };
 const nachPunkt = (s) => { const i = s.search(/:\s/u); return i > 0 ? txt(s.slice(i + 1)) : ""; };
 /** Le motif : après « : », ou derrière « weil » / « wegen ». */
@@ -22,7 +22,7 @@ async function vorschussLesen(o) {
 
 // ---- 2. échanger une Schicht ----------------------------------------------------------------
 async function tauschLesen(o) {
-  const M = o.welt && o.welt.ma; if (!M || !txt(M.maId)) return ohneProfil; if (!Array.isArray(M.weeks) || !Array.isArray(M.stamm)) return { halt: "Dein Plan ist gerade nicht gelesen. Es wird nichts gesendet." };
+  const M = o.welt && o.welt.ma; if (!M || !txt(M.maId)) return ohneProfil; if (!Array.isArray(M.weeks) || !Array.isArray(M.stamm)) return { halt: "Dein Plan lädt gerade nicht. Es wird nichts gesendet." };
   const { tauschSchichten } = await o.lesen.maTauschSchichten(); const alle = tauschSchichten({ weeks: M.weeks, me: { id: M.maId, name: M.name }, heute: berlinTag(o.jetzt) }), grund = grundIm(o.satz), kopf = o.satz.replace(/(?::\s|\b(?:weil|wegen|denn)\b).*$/iu, " ");
   const wann = periodeLesen(kopf, o.jetzt), am = wann ? alle.filter((x) => x.datum >= wann.von && x.datum <= wann.bis) : alle, ort = am.filter((x) => klein(kopf).includes(klein(x.baustelle))), l = ort.length ? ort : am;
   const kollegen = baustellenPersonal(M.stamm).filter((m) => txt(m.id) !== txt(M.maId)), P = personenImSatz(kopf, kollegen), wer = P.personen.length === 1 ? P.personen[0] : null; const s = l.length === 1 ? l[0] : null;
@@ -73,12 +73,12 @@ const ABEND_AUS = new RegExp(`^(?:(?:sag|schreib|schick|melde?|erinner)\\S*\\s+(
 function abendZeit(s) { const m = /\b(?:um|gegen|ab)\s+(\d{1,2})(?:[:.]([0-5]\d))?(?:\s*uhr)?\b/iu.exec(s); if (!m) return "19:00"; let h = Number(m[1]); if (h >= 1 && h < 12 && !m[2] && /\babend/iu.test(s)) h += 12; return h > 23 ? null : `${String(h).padStart(2, "0")}:${m[2] || "00"}`; }
 async function abendLesen(o) {
   const M = o.welt && o.welt.ma; if (!M || !txt(M.maId)) return ohneProfil; const uhr = abendZeit(kahl(o.satz)); if (!uhr) return { halt: "Diese Uhrzeit verstehe ich nicht. Zum Beispiel: Sag mir jeden Abend um 19 Uhr, wo ich morgen arbeite" };
-  const zeilen = [["Was", "Wo und wann du morgen arbeitest"], ["Wann", `jeden Tag um ${uhr} Uhr`], ["Wo", "in deiner Glocke, auch wenn die App zu ist"]], da = await o.lesen.maAbend(); if (!da) return { halt: "Deine Daueraufträge sind gerade nicht gelesen. Es wird nichts angelegt.", zeilen };
+  const zeilen = [["Was", "Wo und wann du morgen arbeitest"], ["Wann", `jeden Tag um ${uhr} Uhr`], ["Wo", "in deiner Glocke, auch wenn die App zu ist"]], da = await o.lesen.maAbend(); if (!da) return { halt: "Deine täglichen Nachrichten laden gerade nicht. Es wird nichts angelegt.", zeilen };
   const gleich = da.find((x) => x.rhythmus && x.rhythmus.uhrzeit === uhr); if (gleich) return { halt: `Das läuft schon, jeden Tag um ${uhr} Uhr.`, fertig: true, zeilen };
   return { zeilen, offen: da.length ? [`Bisher um ${txt(da[0].rhythmus && da[0].rhythmus.uhrzeit)} Uhr. Danach gilt nur noch ${uhr} Uhr.`] : [], schritte: [...da.map((x) => ({ porte: "dauerBeenden", args: { satz: ABEND_SATZ, rhythmus: x.rhythmus, ergebnis: { id: x.id } }, text: `Die alte Uhrzeit beenden: ${txt(x.rhythmus && x.rhythmus.uhrzeit)} Uhr` })), { porte: "dauerAnlegen", args: { satz: ABEND_SATZ, rhythmus: { taeglich: true, uhrzeit: uhr } }, text: `Jeden Tag um ${uhr} Uhr klingelt deine Glocke mit deiner Schicht von morgen` }] };
 }
 async function abendAusLesen(o) {
-  const M = o.welt && o.welt.ma; if (!M || !txt(M.maId)) return ohneProfil; const da = await o.lesen.maAbend(); if (!da) return { halt: "Deine Daueraufträge sind gerade nicht gelesen. Es wird nichts geändert." }; if (!da.length) return { halt: "Bei dir läuft keine tägliche Nachricht über deine Schicht." };
+  const M = o.welt && o.welt.ma; if (!M || !txt(M.maId)) return ohneProfil; const da = await o.lesen.maAbend(); if (!da) return { halt: "Deine täglichen Nachrichten laden gerade nicht. Es wird nichts geändert." }; if (!da.length) return { halt: "Bei dir läuft keine tägliche Nachricht über deine Schicht." };
   return { zeilen: [["Was", "Wo und wann du morgen arbeitest"], ["Bisher", `jeden Tag um ${txt(da[0].rhythmus && da[0].rhythmus.uhrzeit)} Uhr`]], schritte: da.map((x) => ({ porte: "dauerBeenden", args: { satz: ABEND_SATZ, rhythmus: x.rhythmus, ergebnis: { id: x.id } }, text: "Die tägliche Nachricht beenden" })) };
 }
 
