@@ -2,10 +2,10 @@
 // « um 9, ich meine 10 Uhr » → 10 Uhr. Ersetzt wird nur Gleiches durch Gleiches : Tag, Uhrzeit, Zahl, Person, Baustelle. Steht nach dem « nein » nichts davon, bleibt der Satz, wie er ist. PUR.
 import { txt, klein, maVon, orteIm, TAGWORT } from "../handelnBueroHilfe.js";
 
-const WENDE = /(?:[\s,.;–-]*(?:\s|,)(?:nein|nee|nö|noi|ne\s+wart(?:e|et)?|ne\s+moment|quatsch|falsch|sorry|korrektur|korrigiere|ich\s+mein(?:e|te)?|besser\s+gesagt|vielmehr|äh+m?\s+nein)|[\s,]*\soder\s+(?:mach\S*|nimm|lieber|besser|doch)|\s*,\s*(?:ne\s+wart(?:e|et)?|ne\s+moment|moment|wart(?:e|et)?|ne|na|nä|noi|nö|doch|äh+m?|besser|lieber|halt|stopp))(?=[\s,:;.–-])[\s,:;.–-]*(?:(?:nein|doch|lieber|besser|ich\s+mein(?:e|te)|halt)(?=[\s,])[\s,]*)*/iu;
+const WENDE = /(?:[\s,.;–-]*(?:\s|,)(?:nein|nee|nö|noi|ne\s+wart(?:e|et)?|ne\s+moment|quatsch|falsch|sorry|korrektur|korrigiere|ich\s+mein(?:e|te)?|besser\s+gesagt|vielmehr|äh+m?\s+nein)|[\s,]*\soder\s+(?:mach\S*|nimm|lieber|besser|doch)|\s*,\s*(?:ne\s+wart(?:e|et)?|ne\s+moment|moment|wart(?:e|et)?|ne|na|nä|noi|nö|doch|äh+m?|besser|lieber|halt|stopp))(?=[\s,:;.–-])[\s,:;.–-]*(?:(?:nein|doch|lieber|besser|ich\s+mein(?:e|te)|halt|quatsch|falsch|stopp|moment|wart(?:e|et)?)(?=[\s,])[\s,]*)*/iu;   // MA-1 25.12 : « ne quatsch, mittwoch »
 const EINHEIT = "€|euro|stück|stk\\.?|uhr|stunden?|std\\.?|minuten?|km|kilometer|liter|l|tage?|nächte|leute|mann|personen|%|prozent", WORT = "zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf|fünfzehn|zwanzig|dreißig";
 const MONAT = "januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember";
-const VOR = "(?:(?:um|am|auf|für|bis|nach|in|den|dem|die|der|mit|an|von|zum|nur|erst|doch)\\s+)?";
+const VOR = "(?:(?:um|am|ab|seit|vom|auf|für|bis|nach|in|den|dem|die|der|mit|an|von|zum|nur|erst|doch)\\s+)?";
 const muster = (w) => w.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&").replace(/\s+/gu, "\\s+");
 const TAG = `(?:${TAGWORT})`, UHR = "\\d{1,2}[:.][0-5]\\d(?:\\s*uhr)?|\\d{1,2}\\s*uhr", ZAHL = `\\d+(?:[.,]\\d+)*(?!\\.?\\d*\\.)`;
 /** Die Arten, in der Reihenfolge der Prüfung : [Name, Muster rechts, Muster links]. */
