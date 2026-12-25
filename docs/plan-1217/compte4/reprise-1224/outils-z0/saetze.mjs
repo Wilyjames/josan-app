@@ -34,7 +34,7 @@ for (const [p, saetze] of je) {
         if (ort() !== daheim || !(await s.page.locator(FELD).count())) await hin();
         const vor = await bild(), feld = s.page.locator(FELD).first(); rufe = []; await feld.fill(q); await feld.press("Enter"); const t0 = Date.now(); let b;
         do { await s.page.waitForTimeout(150); b = ort() === daheim ? await bild() : null; }
-        while (b && b.kn === vor.kn && (b.n === vor.n && b.a === vor.a || /denkt nach|versteht gerade|wird gelesen|wird geprüft|Ich schaue in den Zwilling|noch nicht gelesen. Kommt/.test(b.a) || !b.a) && Date.now() - t0 < (KI ? 20000 : 12000));
+        while (b && (b.kn === vor.kn && (b.n === vor.n && b.a === vor.a || /denkt nach|versteht gerade|wird gelesen|wird geprüft|Ich schaue in den Zwilling|noch nicht gelesen. Kommt/.test(b.a) || !b.a) || b.kn !== vor.kn && /wird geprüft|Wily liest nach/.test(b.k || "")) && Date.now() - t0 < (KI ? 20000 : 12000));
         if (KI && b) { let alt = b, ruhe = 0; while (ruhe < 5 && Date.now() - t0 < 22000) { await s.page.waitForTimeout(200); if (ort() !== daheim) { b = null; break; } b = await bild(); ruhe = b.a === alt.a && b.kn === alt.kn && !/denkt nach/.test(b.a) ? ruhe + 1 : 0; alt = b; } }
         z.ms = Date.now() - t0;
         if (!b) { z.art = "schirm"; z.r = ort(); await s.page.waitForTimeout(600); z.r = ort(); }
