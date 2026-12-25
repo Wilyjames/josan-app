@@ -41,3 +41,24 @@ select monat, gerechnet_am, einsaetze, fehler, fehler_am from public.lohnkosten_
 ## Grenze
 
 Der Plan muss in den Tabellen liegen (`planung = tables`, so in Produktion und Staging). Für einen einzelnen Tag legt der Server nichts ab.
+
+## Nach einer Änderung am Rechnen (neues Paket)
+
+Der Server rechnet jeden Monat ohnehin einmal am Tag. Sofort, nach dem Deploy der Funktion :
+
+```sql
+update public.lohnkosten_server_monate set stand_plan = null, aufgerufen_am = null, gerechnet_am = gerechnet_am - interval '11 minutes';
+```
+
+## Warum jemand keinen Stundensatz hat (25.12.2026, nur Zahlen)
+
+Die Antwort der Funktion nennt je Monat, wie viele Personen Stunden ohne Stundensatz haben : `unbekannt` (Name im Plan, nicht im Personal), `spaeter` (Satz gilt erst ab einem späteren Tag), `buero` (Büro-Personal auf einer Baustelle), `leer` (kein Satz eingetragen).
+
+```sql
+select created, content::jsonb ->> 'monat' as monat, content::jsonb -> 'ohneSatz' as grund from net._http_response
+ where content like '%"ohneSatz"%' order by created desc limit 12;
+```
+
+## Stundenkonto (25.12.2026)
+
+« Ohne Baustelle » war im Oktober negativ, weil einbehaltene Stunden als gesparte Kosten zählten. Eine Stunde kostet jetzt in dem Monat, in dem sie gearbeitet wird (`src/modules/lohn/azkKosten1225.js`). Lohn-Monat und DATEV sind unverändert.

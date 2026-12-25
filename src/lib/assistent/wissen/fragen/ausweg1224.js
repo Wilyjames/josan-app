@@ -2,7 +2,7 @@
 //  JOSAN · DER AUSWEG VOR DEM NEIN (S1, 24.12.2026, nach der zweiten Prüfung von Z0 : 88 mal « gehört nicht zu deinem Bereich » auf die eigene Arbeit). PUR.
 //  Das Recht ändert sich nicht : das verbotene Thema bleibt zu. Sagt ein erlaubtes Thema dasselbe (die Kosten je Monat statt der Tankliste, der Plan statt der Projektkette), antwortet dieses.
 // ============================================================
-const KOSTEN = /\b(kost\w*|gekostet|ausgaben|ausgegeben|geben wir|tankkosten|lohnkosten|teuer|budget)\b/, DAUER = /\b(lauft|laufen|dauert|lange|ende|endet|fertig|beginn|beginnt|stand)\b/, MEINS = /\b(ich|mir|mein\w*|bei mir)\b/;
+const KOSTEN = /\b(kost\w*|gekostet|ausgaben|ausgegeben|geben wir|tankkosten|lohnkosten|teuer|budget)\b/, DAUER = /\b(lauft|laufen|geht|dauert|lange|ende|endet|fertig|beginn|beginnt|stand)\b/, MEINS = /\b(ich|mir|mein\w*|bei mir)\b/;
 /** [verbotenes Thema, was der Satz sagt, was er nennt, erlaubte Themen der Reihe nach] */
 const WEGE = [
   [/^koo-f4$/, MEINS, null, ["sm-f5"]],
