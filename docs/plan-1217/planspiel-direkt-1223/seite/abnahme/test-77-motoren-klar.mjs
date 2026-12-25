@@ -1,0 +1,21 @@
+// Die acht anderen Motoren in der Form von „Vom Ziel zum Plan“ (motoren-klar.js ; Chef, 25.12.2026, 12:45 ; Schalter zwilling:dossier_1225): oben die Frage, darunter die Antwort, höchstens EIN voller Knopf, der Rest unter „Mehr“.
+//   PS_NUR=390 PS_DIREKT=… PS_APP_DATEN=… node abnahme/test-77-motoren-klar.mjs
+import { mitD3, probe } from './lib.mjs';
+if (!process.env.PS_DIREKT) { console.log('Diese Probe läuft an der direkten Seite: PS_DIREKT und PS_APP_DATEN setzen'); process.exit(2); }
+const JARGON = /Restschicht|Lockerung|Überschreitung|Kombination|Schritt gerechnet|\+\d+([.,]\d+)? Std|undefined|NaN|null/, I = [1, 2, 3, 4, 5, 6, 7, 8];
+const ok = await probe('test-77-motoren-klar', null, async T => {
+  const { p, js, pruefe } = T, w = ms => p.waitForTimeout(ms), auf = async i => { await js(i => act('motor:' + i), i); await T.warte(i => MOTV.offen() === i, 30000, i).catch(() => 0); await w(1500); await T.warte(() => { const s = document.querySelector('.zp.mk'); return !s || !s.hasAttribute('data-wartet'); }, 120000).catch(() => 0); await w(300); };
+  const griffe = () => js(() => [...new Set([...document.querySelectorAll('#tafelR [data-do]')].map(e => e.dataset.do))]);
+  mitD3.ruhe = true; delete mitD3.dossier1225; await p.reload(); await w(1500); const alt = {}; for (const i of I) { await auf(i); alt[i] = await griffe(); }
+  pruefe('ohne Schalter bleiben die alten Ansichten', Object.values(alt).every(l => l.length > 3) && await js(() => !document.querySelector('.zp.mk')));
+  mitD3.dossier1225 = true; await p.reload(); await w(1500);
+  for (const i of I) {
+    await auf(i); const z = await js(() => { const t = document.getElementById('tafelR'), s = t.querySelector('.zp.mk'), m = s && s.querySelector('.zp-mehr'), sicht = e => e.checkVisibility(); return { i: s ? +s.dataset.mk : -1, h: (t.querySelector('h2') || {}).textContent, a: ((s && s.querySelector('.mk-a')) || {}).textContent || '', t: s ? [...s.children].filter(e => e !== m).map(e => e.innerText).join('\n') : '', voll: [...t.querySelectorAll('.zp-fuss .haupt,.mk-k .haupt,.loes-ja')].filter(sicht).length, zu: !!m && !m.open, breit: t.scrollWidth > t.clientWidth + 1 }; });
+    pruefe(`${i}: die Frage oben, endet mit „?“`, z.i === i && z.h === await js(i => MKLAR.FRAGE[i], i) && /\?$/.test(z.h), z.h); pruefe(`${i}: die Antwort in höchstens drei Sätzen, kein Fachwort`, z.a.length > 5 && z.a.length < 170 && !JARGON.test(z.t), z.a);
+    pruefe(`${i}: höchstens ein voller Knopf, „Mehr“ ist zu, nichts läuft hinaus`, z.voll <= 1 && z.zu && !z.breit, `${z.voll} ${z.zu} ${z.breit}`); const da = await griffe(), weg = alt[i].filter(d => !da.includes(d) && !/^(legende|loesung|opt:|dingX:)/.test(d)); pruefe(`${i}: unter „Mehr“ fehlt kein Griff von früher`, !weg.length, weg.join());
+    await js(() => document.querySelector('.zp-mehr>summary').click()); await w(300); pruefe(`${i}: „Mehr“ geht auf und bleibt offen, wenn neu gezeichnet wird`, await js(() => { act('mkAlle'); return document.querySelector('.zp-mehr').open; })); await T.bild('m' + i);
+  }
+  await auf(1); pruefe('beim Wechsel ist „Mehr“ wieder zu', await js(() => !document.querySelector('.zp-mehr').open));
+  delete mitD3.ruhe; delete mitD3.dossier1225;
+});
+process.exit(ok ? 0 : 1);

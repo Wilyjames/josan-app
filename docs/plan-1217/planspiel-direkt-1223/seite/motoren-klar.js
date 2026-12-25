@@ -1,0 +1,80 @@
+/* ---------- Die acht anderen Motoren, in derselben Form wie „Vom Ziel zum Plan“ (ziel-plan.js) ----------
+   Auftrag des Chefs, 25.12.2026, 12:45: Wer von der Baustelle kommt, versteht den Bildschirm in fünf Sekunden. Oben die Frage, darunter die Antwort in einem Satz, dann eine Sache mit EINEM vollen Knopf.
+   Alles, was die Ansicht vorher zeigte, steht unverändert unter „Mehr“. Nichts wird hier gerechnet: STUNDEN.gefahr, KOMB, R.halt, VORAUSK, KOSTEN, GED, AUTO, WISSEN. Nichts wird hier geschrieben:
+   Der volle Knopf ist der der Sache selbst (LOESEN.zone, mit „Rückgängig“), oder der Vorschlag geht an die App (INAPP) und wartet dort auf ein Ja. Schalter: zwilling:dossier_1225 (DOS.an). */
+const MKLAR = (() => {
+  if (!DOS.an) return { an: false, offen: () => false };
+  const L = x => (Array.isArray(x) ? x : []), rein = t => String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;'), JZ = () => ZUSATZ.kern.jetzt, sch = n => zahl(n, 'Schicht', 'Schichten'), DE = n => n.toLocaleString('de-DE'), gross = t => t && t[0].toUpperCase() + t.slice(1);
+  const FRAGE = ['', 'Kann die Woche so laufen?', 'Was passiert, wenn niemand handelt?', 'Welcher Plan ist der beste?', 'Was ist, wenn jemand ausfällt?', 'Was muss zuerst fertig werden?', 'Was kostet der Plan zusätzlich?', 'Auf wen kann ich mich verlassen?', 'Was wartet auf mein Ja?'];
+  const offen = () => (S.haus || S.einst || S.live || S.bezug || S.tour ? -1 : MOTV.offen());
+  /* ---- Bauteile ---- */
+  const knopf = (d, t, i = 'next', x = '') => kn(d, t, i, 'haupt', x);
+  /* Die Sache, um die es geht: ihr Name, ihr Tag, ihr Grund, und ihr eigener voller Knopf */
+  const sache = (d, grund = '', wann = '') => { const o = OBJ[d], u = STAU.von(d); if (!o) return ''; const z = u ? LOESEN.zone(u.u, [d]) : ''; return `<div class="mk-s"><p class="mk-n"><b>${o.n}</b><small>${[wann || o.u, grund || o.g].filter(Boolean).join(' · ')}</small></p>${z && !/data-leer="1"/.test(z) ? z : `<div class="mk-k">${knopf('dingX:' + d, 'Ansehen')}</div>`}</div>`; };
+  const rot = () => { const G = STUNDEN.gefahr(); return G ? L(G.rot).filter(x => x.d >= 0 && OBJ[x.d]).sort((a, b) => a.von - b.von) : []; };
+  const wannT = x => (x.von <= JZ() ? 'läuft schon' : `${ZIELP.wann(x.von)}, ${KERN.berlinTeile(x.von).uhr} Uhr`), rotT = x => (x ? sache(x.d, x.gr, gross(wannT(x))) : '');
+  /* Zuerst, was sich noch lösen lässt: die nächste Schicht, die nicht begonnen hat. Läuft eine schon mit einer Lücke, steht sie daneben */
+  const zuerst = r => r.find(x => x.von > JZ()) || r[0], nebenT = (r, x) => { const y = r.find(q => q.von <= JZ() && q !== x); return y ? `${rein(y.bn)} läuft gerade schon: ${rein(y.gr)}.` : ''; };
+  /* Die Sache hinter einer Zeile der Vorschau: dieselbe Schicht, sonst die Sache, die die Zeile selbst nennt. Was schon vorbei ist, wird nicht mehr „zuerst“ fertig */
+  const hinter = r => rot().find(x => x.f && x.f === r.fall) || rot().find(x => x.bn === r.bn && x.von === r.von), nochDa = r => !L(r.l).length || L(r.l).some(x => !x.bis || x.bis > JZ());
+  const LESEN = { a: 'Das wird gerade gerechnet …', wartet: 1 }, OHNE = r => ({ a: `Das lässt sich gerade nicht sagen: ${rein((r && r.grund) || 'Der Wochenplan ist nicht gelesen')}.`.replace(/\.\.$/, '.') });
+  const NAMEN = x => (x.art === 'person' ? NM(x.i) : x.art === 'fahrzeug' ? 'Fahrzeug ' + FZN(x.i) : x.art === 'haus' && x.hn ? 'die Unterkunft ' + x.hn : 'jemand'), DIENST = x => (x.art === 'fahrzeug' ? 'fuhrpark' : x.art === 'haus' ? 'unterkunft' : 'einsatzleiter');
+  const darfPlan = () => INAPP.geht() && !NURLESEN.uebernehmen(), schlimm = () => { const h = R.halt(); return h && h.gelesen && h.p.length ? h.p.slice().sort((a, b) => b.verl - a.verl || b.betr - a.betr)[0] : null; };
+  const plan = () => KOMB()[S.wert || 0] || KOMB()[0];
+  /* ---- Was jeder Motor sagt: { a: Antwort in einem Satz, s: die Sache mit ihrem Knopf, k: voller Knopf, n: ein Satz daneben } ---- */
+  const M = { 1: () => {
+      const w = R.woche(), z = ZIELE(); if (!w || !z) return LESEN; if (!w.gelesen) return OHNE(w); const n = ZIELP.offenVon(z[0]), G = STUNDEN.gefahr() || {}, r = rot();
+      if (n) return { a: `Nein. ${sch(n)} ${n === 1 ? 'ist' : 'sind'} noch nicht gesichert.`, s: rotT(zuerst(r)), n: nebenT(r, zuerst(r)) }; if (r.length) return { a: `Fast. ${sch(r.length)} ${r.length === 1 ? 'braucht' : 'brauchen'} noch etwas.`, s: rotT(zuerst(r)), n: nebenT(r, zuerst(r)) };
+      return { a: `Ja. ${w.lage.d.n === 1 ? 'Die Schicht ist' : `Alle ${DE(w.lage.d.n)} Schichten sind`} gesichert.`, n: G.gelb ? `Bei ${sch(G.gelb)} fehlt noch eine Zusage.` : '' };
+    }, 2: h => {
+      const v = hatFall() ? F() : null, e = RE.m.folgen.e, alt = L(e && e.li).filter(q => /überfällig/.test(q[4] || '')).length, neben = alt ? `Außerdem ${alt === 1 ? 'ist 1 Vorgang' : `sind ${alt} Vorgänge`} im Betrieb schon überfällig.` : ''; if (!v) return { a: 'Gerade ist nichts offen, das andere aufhält.', n: neben };
+      const t = document.createElement('template'); t.innerHTML = h; const m = /(\d+)\s*blockiert oder verloren\s*(\d+)\s*wartet oder betroffen/.exec(t.content.textContent.replace(/\s+/g, ' ')), b = m && !(S.fv >= 0) ? +m[1] : 0, k = m && !(S.fv >= 0) ? +m[2] : 0, r = rot().find(x => x.f === S.fall), d = r ? r.d : v.d;
+      const folge = [b ? `${b === 1 ? '1 Sache steht' : `${b} Sachen stehen`} dann still` : '', k ? `${k === 1 ? '1 wartet' : `${k} warten`}` : ''].filter(Boolean).join(', ');
+      return { a: `${KLAR.titel(v)}.${folge ? ` ${gross(folge)}.` : ''}`, s: r ? rotT(r) : '', k: r ? '' : knopf('mkFall', 'Lösung ansehen'), n: neben };
+    }, 3: () => {
+      const w = R.woche(); if (!w) return LESEN; if (!w.gelesen) return OHNE(w); const r = rot(); if (!w.lage.d.off) return r.length ? { a: 'Es fehlt keine Person. Aber etwas anderes ist noch offen.', s: rotT(zuerst(r)) } : { a: 'Der von heute. Jede Schicht ist besetzt.' };
+      const k = plan(); if (!k) return { a: 'Mit eigenen Leuten geht es nicht. Es fehlt jemand von außen.', s: rotT(zuerst(r)) }; const l = ZIELP.saetze(k.x.wahl), n = k.x.wahl.length, auf = NURLESEN.planen();
+      return { a: `${zahl(l.length, 'Schritt', 'Schritte')}, dann ${n === 1 ? 'ist 1 Schicht' : `sind ${n} Schichten`} mehr gesichert.`, l, n: k.of > .04 ? 'Danach bleibt noch etwas offen: Dafür ist niemand frei.' : 'Danach ist nichts mehr offen, sobald alle zusagen.',
+        k: NURLESEN.uebernehmen() ? '' : INAPP.geht() ? knopf('mkPlan', auf ? 'Aufgabe an Einsatzleitung' : 'So machen', auf ? 'next' : 'check', S.ml ? 'disabled' : '') : knopf('nehmen', 'Ausprobieren') };
+    }, 4: () => {
+      const h = R.halt(); if (!h) return { a: 'Jeder Ausfall wird gerade geprüft …', wartet: 1 }; if (!h.gelesen) return OHNE(h); const x = schlimm(); if (!x) return { a: `Dann hält die Woche. ${DE(h.n)} Ausfälle sind geprüft, für jeden gibt es Ersatz.` }; const g = PKEY[DIENST(x)];
+      return { a: `${gross(rein(NAMEN(x)))} darf nicht ausfallen. ${sch(x.n)} ${x.n === 1 ? 'hängt' : 'hängen'} daran${x.bn.length === 1 ? `: ${rein(x.bn[0])}` : ''}.`, n: x.verl ? 'Für diesen Ausfall reicht der Ersatz nicht ganz.' : 'Ein Ersatz ist gefunden, aber noch nicht gefragt.', k: darfPlan() ? knopf('mkErsatz', `Aufgabe an ${PN[g]}`, 'next', S.ml ? 'disabled' : '') : '' };
+    }, 5: () => {
+      let r = null; const l = [0, 1, 2, 3, 4].map(i => VORAUSK.liste(i).filter(nochDa)); for (const x of l) if (x[0]) { r = x[0]; break; } if (!r) return VORAUSK.alle().rechnet ? LESEN : { a: 'Nichts. In den nächsten 90 Tagen ist keine Frist offen.' }; const n = l[0].length + l[1].length, q = hinter(r), d = !q && !L(r.l).length && OBJ[r.o] && STAU.von(r.o) ? r.o : -1;
+      return { a: `${rein(r.t).replace(/ jetzt: /, ': ')}${q && q.von <= JZ() ? '. Die Schicht läuft schon' : ''}.`, s: q ? rotT(q) : d >= 0 ? sache(d) : '', k: q || d >= 0 ? '' : r.fall && FALLE(r.fall) ? knopf('vfall:' + r.fall, 'Das jetzt lösen') : HAUS[r.haus] ? knopf('haus:' + r.haus, 'Ansehen: ' + HAUS[r.haus].n) : '', n: n > 1 ? `Bis heute Abend sind es ${n} Sachen.` : '' };
+    }, 6: () => {
+      const w = R.woche(); if (!w) return LESEN; if (!w.gelesen) return OHNE(w); const o = plan(); if (!o) return { a: w.lage.d.off ? 'Noch nichts. Es gibt gerade keinen Plan mit eigenen Leuten.' : 'Nichts. Es ist kein neuer Plan nötig.' }; const k = KOSTEN.von(o.x), eur = KOSTEN.darf() && k.eur, F1 = n => zahl(n, 'Fahrt', 'Fahrten');
+      if (k.ohneKm && !k.km && !eur) return { a: `Das lässt sich noch nicht sagen. Bei ${F1(k.ohneKm)} fehlt die Entfernung.`, k: knopf('mkOrt', 'Entfernung eintragen'), n: 'Sie steht im Wochenplan unter „Entfernung korrigieren“.' };
+      return { a: `${eur ? `${k.unvoll ? 'Mindestens ' : ''}${KOSTEN.zahlE(k.eur)}` : `${k.ohneKm ? 'Mindestens ' : ''}${DE(Math.round(k.km))} km Fahrt`} für ${F1(k.fahrten)}.`, n: k.ohneKm ? `Bei ${F1(k.ohneKm)} fehlt noch die Entfernung.` : !KOSTEN.darf() ? 'Beträge sieht nur, wer die Kosten sehen darf.' : '', k: knopf('motor:3', 'Den Plan ansehen') };
+    }, 7: h => {
+      const g = ZUSATZ.ged && ZUSATZ.ged.g; if (!g) return { a: 'Das lässt sich gerade nicht sagen: Die Antworten sind nicht gelesen.' }; const t = WISSEN.von(7).tun.replace(/ Dran: [^.]+\.$/, '');
+      return { a: g.ab ? `Fast alle sagen zu: ${g.ab === 1 ? '1 Absage' : `${DE(g.ab)} Absagen`} in ${DE(g.n)} Antworten.` : `Bis jetzt hat niemand abgesagt, bei ${DE(g.n)} Antworten.`, fast: g.ab / Math.max(1, g.n) < .1, zahlen: g, n: /^Nichts zu ändern/.test(t) ? 'Im besten Plan steht niemand, der oft absagt.' : /^Kein Vorschlag|deshalb anders/.test(t) ? '' : t, k: /data-do="gelerntApp"/.test(h) ? knopf('gelerntApp', 'Ansehen, was gelernt ist') : '' };
+    }, 8: () => {
+      if (AUTO.verdeckt) return { a: 'Der Autopilot ist für dein Profil nicht offen.' }; const t = WISSEN.von(8).tun, Z = ANTWAPP.stand, ad = /^(gf|ad)$/.test(S.profil), me = Z ? Z.gruppen.filter(g => ad || g.wer.includes(S.profil === 'qm' ? 'Qualitätsmanagement' : PN[S.profil])) : null, A = ((ZUSATZ.ged || {}).auto || {}).auftraege, W = A && A.status ? A.status.wartet_ja || 0 : 0;
+      const E = /Einspruch geht nur bis ([^,]+), ([\d:]+) Uhr/.exec(t), ein = E ? `Ein Auftrag läuft am ${E[1].slice(0, 6)} um ${E[2]} Uhr von allein los, wenn niemand widerspricht.` : ''; if (/^Nichts läuft von allein|^Ein Mensch/.test(t)) return { a: t.replace(/ \d+ Auftr[^.]*\.$/, ''), k: me && me.length ? knopf('antwAuf', 'Ja oder Nein sagen') : '' };
+      if (me && me.length) return { a: `${zahl(me.length, 'Frage wartet', 'Fragen warten')} auf dich.`, k: knopf('antwAuf', 'Ja oder Nein sagen'), n: ein }; return { a: 'Nichts wartet auf dich.', n: [W ? `${zahl(W, 'Auftrag wartet', 'Aufträge warten')} auf das Ja von anderen.` : '', ein].filter(Boolean).join(' '), k: W || E ? knopf('mkAuftrag', 'Aufträge ansehen') : '' };
+    } };
+  /* ---- die Ansicht ---- */
+  const ist = k => String(S.dt || '').split(',').includes(k);
+  function bild(i, h) {
+    let q; try { q = M[i](h); } catch (e) { console.warn('[motoren-klar]', i, e); return h; }
+    const e = h.lastIndexOf('<div class="tun'), innen = e < 0 ? h : h.slice(0, e), tun = e < 0 ? '' : h.slice(e).replace(/^<div class="[^"]*"/, '<div class="zp-alt"').replace(/class="haupt"/g, 'class="neben"'), fall = (/<p class="mvfall">[\s\S]*?<\/p>/.exec(h) || [''])[0], zur = i === 2 ? kn('folgenZu', 'Zurück', 'back', 'neben') : i === 8 ? kn('autoZu', 'Zurück', 'back', 'neben') : kn('modus:0', 'Zurück', 'back', 'neben');
+    if (i === 7 && !q.fast && q.zahlen) q.a = `Von ${DE(q.zahlen.n)} Antworten waren ${DE(q.zahlen.ab)} Absagen.`; const l = L(q.l), zeig = ist('mkalle') ? l : l.slice(0, 3);
+    return `<section class="zp mk" data-mk="${i}"${q.wartet ? ' data-wartet' : ''}><div class="zp-kopf"><span class="zp-name">${MOTN[i][0]}</span></div><h2>${FRAGE[i]}</h2><p class="mk-a"${q.wartet ? ' role="status"' : ''}>${q.a}</p>${fall}${l.length ? `<ol class="zp-l">${zeig.map((x, j) => `<li><i>${j + 1}</i><span>${x.t}${x.x ? `<small>${x.x}</small>` : ''}</span></li>`).join('')}${l.length > zeig.length ? `<li class="zp-w"><button type="button" class="mini" data-do="mkAlle">${zahl(l.length - zeig.length, 'weiteren Schritt', 'weitere Schritte')} zeigen${ico('next')}</button></li>` : ''}</ol>` : ''}${q.s || ''}${q.n ? `<p class="zp-neben">${q.n}</p>` : ''}${S.ms ? `<p class="zp-sagt" role="status">${rein(S.ms)}</p>` : ''}`
+      + `<details class="zp-mehr" data-dt="mkmehr" ${ist('mkmehr') ? 'open' : ''}><summary><span>Mehr</span>${ico('next')}</summary><div class="zp-innen">${innen.replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/, '<h3$1>$2</h3>').replace(fall || '\u0000', '')}${tun}</div></details></section><div class="tun simend zp-fuss">${q.k || ''}${zur}</div>`;
+  }
+  const huelle = f => (...a) => { const h = f(...a), i = offen(); return i > 0 && M[i] ? bild(i, h) : h; };
+  pSim = huelle(pSim); pFolgen = huelle(pFolgen); pVoraus = huelle(pVoraus); pVerlauf = huelle(pVerlauf); pAuto = huelle(pAuto);
+  let war = -1; { const t0 = tafelR; tafelR = (...a) => { const i = offen(), v = war; if (i !== war) { war = i; S.ms = ''; S.ml = 0; S.dt = String(S.dt || '').split(',').filter(x => x && x !== 'mkmehr' && x !== 'mkalle').join(); } const o = t0(...a); if (i !== v && typeof BLATT !== 'undefined' && BLATT.an() && (i > 0 || (v > 0 && i !== 0))) setTimeout(() => { if (offen() === i && BLATT.an()) BLATT.setze(i > 0 ? 'gross' : 'halb'); }, 0); /* nach dem Blatt selbst (blatt.js), das bei neuem Inhalt auf halb geht */ return o; }; }
+  /* ---- die Griffe ---- */
+  const dazu = k => { S.dt = [...new Set([...String(S.dt || '').split(',').filter(Boolean), k])].join(); }, setz = o => { Object.assign(S, o); tafelR(); };
+  ACT.mkAlle = () => { dazu('mkalle'); tafelR(); }; ACT.mkFall = () => { S.sim = 0; act('modus:2'); }; ACT.mkOrt = () => GESTEN.hin(['/plan', 'Wochenplan', 0]); ACT.mkAuftrag = () => { dazu('mkmehr'); act('mauto:1'); };
+  /* Der ganze Plan geht an die App ; sie liest neu, zeigt ihre Liste und wartet auf ein Ja. Danach steht das Ergebnis auf dem Bild „Erledigt“ von „Vom Ziel zum Plan“, jeder Schritt mit „Rückgängig“ */
+  const hoert = d => { S.ml = 0; if (d.stand === 'offen') return setz({ ml: 1 }); if (L(d.schritte).length && ['ganz', 'teilweise', 'zurueck', 'nichts'].includes(d.stand)) { act('motor:0'); Object.assign(S, { zp: 2, zs: '', zl: 0, ze: { ruf: d.ruf, stand: d.stand, satz: d.satz, schritte: d.schritte } }); return malen({ alles: true, oben: true }); } return setz({ ms: d.satz || '' }); };
+  ACT.mkPlan = () => { const k = plan(); if (!k) return toast('Der Plan wird noch gerechnet.'); const m = INAPP.botschaft(k, 'Bester Plan', null, ''); if (NURLESEN.planen()) return INAPP.senden(INAPP.auftrag(m, k.x.wahl, 'Bitte planen: der beste Plan für die offenen Schichten'), k.x.fp, hoert); m.titel = 'Der beste Plan'; m.kurz = true; m.frist = Math.min(...k.x.wahl.map(s => s.bis)); INAPP.senden(m, k.x.fp, hoert); };
+  /* Den Ersatz, bevor jemand ausfällt: eine Aufgabe an den Dienst, der ihn besorgen kann */
+  ACT.mkErsatz = () => { const x = schlimm(); if (!x) return; const K = ZUSATZ.kern, o = new Set(x.o), l = L(K.welt.engagements).filter(e => o.has(K.eo[e.engagementId]) && e.segment.bis > JZ()), wo = x.bn.slice(0, 3).join(', '), n = NAMEN(x).replace(/^die /, '');
+    INAPP.senden({ kanal: 'josan-planspiel', v: 1, art: 'uebernehmen', ruf: 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8), titel: 'Ersatz vorbereiten', kurz: true, ...(l.length ? { frist: Math.max(JZ() + 1, Math.min(...l.map(e => e.segment.von))) } : {}), grund: '', stand: new Date(JZ() * 60000).toISOString(), schichten: [], faelltAus: [], offen: [{ profil: DIENST(x), name: 'Ersatz', z: 'f', titel: `Ersatz vorbereiten: ${n}`, text: `Fällt ${n} aus, ${x.n === 1 ? 'steht 1 Schicht' : `stehen ${x.n} Schichten`} still${wo ? `: ${wo}` : ''}. Bitte einen Ersatz fragen und festhalten.`, ids: l.map(e => e.engagementId) }] }, '', hoert); };
+  return { an: true, offen: () => { const i = offen(); return i > 0 && !!M[i]; }, sagt: i => M[i](''), FRAGE };
+})();
+window.MKLAR = MKLAR;
