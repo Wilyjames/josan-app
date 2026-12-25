@@ -159,7 +159,9 @@ const MOTV = (() => {
   const titel = h => { const i = offen(); return i < 0 ? h : h.replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/, (m, a, t) => `<h2${a}>${kurz[i]}</h2><p class="mvsatz">${MOTN[i][1]}</p>${TITEL.test(t.trim()) ? '' : `<p class="mvfrage">${t}</p>`}${fuerFall(i)}`); };
   const huelle = f => (...a) => { const h = f(...a); try { return titel(mit(h)); } catch (e) { return h; } };
   pSim = huelle(pSim); pFolgen = huelle(pFolgen); pVoraus = huelle(pVoraus); pVerlauf = huelle(pVerlauf); pAuto = huelle(pAuto);
-  { const t0 = tafelR; tafelR = oben => { t0(oben); puls(); }; }
+  /* Am Telefon stehen die Reiter einer Ansicht in einer Zeile zum Wischen: Nach jedem Zeichnen ist der gewählte wieder zu sehen. */
+  const reiter = () => { if (!DOS.an || innerWidth > 950) return; document.querySelectorAll('#tafelR .fkt').forEach(f => { const b = f.querySelector('.an'); if (b) f.scrollLeft = b.offsetLeft - f.offsetLeft - (f.clientWidth - b.offsetWidth) / 2; }); };
+  { const t0 = tafelR; tafelR = oben => { t0(oben); puls(); reiter(); }; }
   /* jede Antwort des Rechners kann ein Schild ändern, auch wenn sonst alles gleich blieb */
   R.hoerer.push(() => { sig = ''; puls(); });
   /* zu einer Stelle der Ansicht gehen: aufklappen, hinrollen, kurz zeigen */

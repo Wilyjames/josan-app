@@ -14,3 +14,17 @@ html.dos #tafelR .tun{border-top-color:transparent}
 html.dos #tafelR .tun :is(.haupt,.neben){border-radius:var(--jo-r);font-weight:var(--jo-fest)}
 html.dos #tafelR .tun .neben{border-color:transparent;background:var(--jo-hauch);box-shadow:none;color:var(--jo-text)}
 html.dos #tafelR .tun .neben:hover{color:var(--jo-tinte)}
+/* Die Reiter einer Ansicht (Einstellungen, Autopilot, Verlauf, Vorschau): so breit wie ihr Wort, hintereinander. Am Telefon eine Zeile zum Wischen, der gewählte Reiter ist immer zu sehen (motoren-vorn.js) ; so steht der Inhalt vorn, nicht die Knöpfe. */
+html.dos #tafelR.modi .fkt{display:flex;flex-wrap:wrap;gap:4px;margin:12px -8px 0;padding:0}
+html.dos #tafelR.modi .fkt button,html.dos #tafelR .fkt>button:last-child:nth-child(odd){flex:none;width:auto;max-width:100%;min-height:32px;gap:6px;padding:0 10px;border-radius:var(--jo-r);font-size:var(--jo-12);white-space:nowrap}
+html.dos #tafelR.modi .fkt button.an{font-weight:var(--jo-fest);box-shadow:none}
+html.dos #tafelR.modi .fkt .ico{display:none}
+html.dos #tafelR .teil.eng:has(>.fkt:last-child){padding-bottom:12px}
+@media(max-width:950px){
+html.dos #tafelR.modi .fkt{flex-wrap:nowrap;margin:8px -24px 0;padding:0 16px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#0000,#000 16px calc(100% - 40px),#0000);mask:linear-gradient(90deg,#0000,#000 16px calc(100% - 40px),#0000)}
+html.dos #tafelR.modi .fkt::-webkit-scrollbar{display:none}
+html.dos #tafelR.modi .fkt button,html.dos #tafelR .fkt>button:last-child:nth-child(odd){min-height:44px;font-size:var(--jo-14)}
+html.dos #tafelR.modi .fkt::after{content:"";flex:0 0 24px}
+}
+/* Der Kalender im Verlauf: eine ruhige Fläche statt Rahmen im Rahmen */
+html.dos #tafelR.modi .vtag{border-color:transparent;background:var(--jo-hauch);border-radius:var(--jo-r)}
