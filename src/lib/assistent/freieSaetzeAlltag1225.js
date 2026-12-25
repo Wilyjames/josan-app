@@ -82,4 +82,5 @@ export const ALLTAG_ZEILEN = [
   ["koo-f6", ["ziele|zielen|ziel", "wie weit|wie stehen|wie steht|stand|erreicht|geschafft"], `${P}|${ORT}|projekt\\w*`, { nur: [...CHEF, "statistiker", "einsatzleiter", "projektmanager", "teamleiter", "qm"], satz: "⇢koo-f6 Wie stehen die Ziele dieser Woche?", vor: true }],
   ["lohn-f6", ["weniger|zu wenig|kurzer", "gearbeitet|stunden", "als geplant|als im plan|unter plan"], `${ORT}|leute|personen|budget`, { nur: ["lohn", ...CHEF, "statistiker", "einsatzleiter"], vor: true }],
   ["plan-f31", ["kunde|kunden|auftraggeber", "nervt|nerven|argert|argern|macht stress|macht arger|schwierig\\w*"], KU, { nur: [...CHEF, "statistiker", "einsatzleiter", "projektmanager"], satz: "⇢plan-f31 Bei welchem Kunden gibt es die meisten Probleme?", vor: true }],
+  ["fuel-f10", ["neue", "belege|tankbelege|quittungen", "neue belege|neue tankbelege|neue quittungen"], `${P}|leg|anlegen|erfass\\w*|trag|\\d+ liter`, { nur: ["kraftstoff", ...CHEF], frage: true, vor: true }],
 ];
