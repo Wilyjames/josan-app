@@ -282,7 +282,7 @@
       "chefin",
       "master"
      ],
-     "rechtZeile": "src/modules/lohn/sammelfreigabe.js:342",
+     "rechtZeile": "src/modules/lohn/sammelfreigabe.js:338",
      "schirm": "src/modules/lohn/components/SammelFreigabeKnopf.jsx:48",
      "stufen": {
       "1": "Regler ohne Wirkung: Ergebnis nicht als Fakt gemeldet.",
@@ -342,7 +342,7 @@
    ],
    "endSignal": {
     "name": "Glocken lohn_freigabe (sendeAlle)",
-    "beleg": "src/modules/lohn/sammelfreigabe.js:214"
+    "beleg": "src/modules/lohn/sammelfreigabe.js:210"
    },
    "weiter": [],
    "weiter_soll": [
@@ -414,20 +414,20 @@
      "nr": 2,
      "geste": "lohn.sammelZuruecknehmen",
      "titel_de": "Sammel-Rücknahme je Mann sequentiell (Schalter lohn:sammelruecknahme, AUS)",
-     "beleg": "src/modules/lohn/sammelfreigabe.js:293",
+     "beleg": "src/modules/lohn/sammelfreigabe.js:289",
      "schreibt": "wie Schritt 1, je Mann",
      "profil": "lohn",
      "auch": [
       "chefin",
       "master"
      ],
-     "rechtZeile": "src/modules/lohn/sammelfreigabe.js:265",
+     "rechtZeile": "src/modules/lohn/sammelfreigabe.js:261",
      "schirm": "src/modules/lohn/components/SammelRuecknahmeKnopf.jsx:65",
      "stufen": {
       "1": "Regler ohne Wirkung: kein Hinweis.",
       "2": "Regler ohne Wirkung: kein Vorschlag.",
       "3": "Regler ohne Wirkung: keine Ausführung nach Ja.",
-      "4": "Regler ohne Wirkung: Schalter AUS = Tür existiert nicht (src/modules/lohn/sammelfreigabe.js:263).",
+      "4": "Regler ohne Wirkung: Schalter AUS = Tür existiert nicht (src/modules/lohn/sammelfreigabe.js:259).",
       "5": "Regler ohne Wirkung: kein Lernen; anzuschließen wäre eine Auswertung der Rücknahmen/Korrekturen im Verlauf (domaene lohn), um Vorschläge zu gewichten."
      },
      "ausfuehrung": {
@@ -440,7 +440,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/lohn/sammelfreigabe.js:263"
+      "beleg": "src/modules/lohn/sammelfreigabe.js:259"
      },
      "schutz": "S-monat-zu"
     }
@@ -1544,7 +1544,7 @@
    "id": "RW-sammelruecknahme",
    "art": "nie_gelesen",
    "regler": "Schalter lohn:sammelruecknahme (Bank-Override schalter)",
-   "beleg": "src/modules/lohn/sammelfreigabe.js:263",
+   "beleg": "src/modules/lohn/sammelfreigabe.js:259",
    "anschluss_de": "Kein Autonomieregler, sondern Feature-Schalter; als Ablauf-Regler könnte er ‚Sammel-Rücknahme erlaubt‘ (Stufe 3) ausdrücken."
   }
  ],
@@ -1747,10 +1747,10 @@
   },
   {
    "id": "lohn.sammelZuruecknehmen",
-   "beleg": "src/modules/lohn/sammelfreigabe.js:293",
+   "beleg": "src/modules/lohn/sammelfreigabe.js:289",
    "schreibt": "state:lohnfreigabe (je Mann über Einzeltür)",
    "profil": "lohn",
-   "rechtZeile": "src/modules/lohn/sammelfreigabe.js:265"
+   "rechtZeile": "src/modules/lohn/sammelfreigabe.js:261"
   },
   {
    "id": "lohn.sonderfallSetzen",

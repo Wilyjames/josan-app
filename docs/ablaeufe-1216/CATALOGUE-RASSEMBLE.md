@@ -923,7 +923,7 @@ Le scan voit 457 gestes. **374** sont repris par une dissection (une ligne de le
 | smart.relaisBeantworten | `src/modules/smart/relaisRepository.js:50` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | smart.radarAblegen | `src/modules/projekte/components/AkteAnsicht.jsx:263` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | smart.dossierWiederOeffnen | `src/legacy/App.jsx:4936` | D4 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
-| assistent.entwurfVorbereiten | `src/modules/assistent/components/AssistentFrage.jsx:520` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| assistent.entwurfVorbereiten | `src/modules/assistent/components/AssistentFrage.jsx:545` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | assistent.befehlAblehnen | `src/modules/assistent/components/AssistentFrage.jsx:610` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | assistent.auftragAusfuehren | `src/modules/assistent/components/AssistentFrage.jsx:603` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | assistent.jaMessen | `src/modules/assistent/vollHandelnTueren.js:41` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
@@ -1453,7 +1453,7 @@ Le scan voit 457 gestes. **374** sont repris par une dissection (une ligne de le
 | q6.ausfallUebernehmen | `src/modules/zwillingRegler/q6/AusfallUebernehmen.jsx:45` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | n3.ereignisStartsLesen | `src/modules/zwillingRegler/q2rest/ereignisStart.js:25` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | q6.fgFragen | `src/modules/zwillingRegler/q6/fgUebernehmen.js:48` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
-| zwillingRegler.verteilungNeuLesen | `src/modules/zwillingRegler/laden.js:60` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| zwillingRegler.verteilungNeuLesen | `src/modules/zwillingRegler/laden.js:69` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | leitstand.gesamtSollSetzen | `src/modules/zwillingRegler/q5t7/TempoKarte.jsx:86` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | q3.vorschlaegeNachziehen | `src/modules/zwillingRegler/q3/nachziehen.js:23` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | zustand.planAenderungMelden | `src/modules/zwillingZustand/planAenderung.js:28` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
@@ -1852,7 +1852,7 @@ Le scan voit 457 gestes. **374** sont repris par une dissection (une ligne de le
 | zwilling.ketteWocheGlocke | `supabase/migrations/20261213650300_zwilling_kette_woche_mahnen.sql:49` | D5 | system |
 | netz.vorschlagZeileSchreiben | `src/lib/zwilling/netzLauf.js:291` | D5 | system |
 | netz.vorschlaegeSchreiben | `supabase/functions/netz-vorschlaege/index.ts:139` | D5 | system |
-| zwillingRegler.verteilungNeuLesen | `src/modules/zwillingRegler/laden.js:60` | D5 | system |
+| zwillingRegler.verteilungNeuLesen | `src/modules/zwillingRegler/laden.js:69` | D5 | system |
 | server.cron.au-fehlt-server | `supabase/migrations/20261130170100_abwesenheit_au_fehlt_cron.sql:36` | D5 | system |
 | server.cron.aufbewahrung-inventar | `supabase/migrations/20261106150300_hygiene_h6_aufbewahrung_register.sql:174` | D5 | system |
 | server.cron.bestaetigung-ep-erinnern | `supabase/migrations/20261107180100_ps03_einsatzplanung_bestaetigung_erinnerung.sql:154` | D5 | system |

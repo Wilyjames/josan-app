@@ -3232,7 +3232,7 @@
    "ecran": "src/modules/lohn/components/SammelFreigabeKnopf.jsx:48",
    "ausloeser": "lecture",
    "profil": "lohn",
-   "recht": "src/modules/lohn/sammelfreigabe.js:342",
+   "recht": "src/modules/lohn/sammelfreigabe.js:338",
    "peutAussi": [
     "chefin",
     "master"
@@ -6451,18 +6451,18 @@
      "ecran": "src/modules/lohn/components/SammelRuecknahmeKnopf.jsx:65",
      "nr": 2,
      "titel_de": "Sammel-Rücknahme je Mann sequentiell (Schalter lohn:sammelruecknahme, AUS)",
-     "beleg": "src/modules/lohn/sammelfreigabe.js:293",
+     "beleg": "src/modules/lohn/sammelfreigabe.js:289",
      "schreibt": "wie Schritt 1, je Mann",
      "auch": [
       "chefin",
       "master"
      ],
-     "rechtZeile": "src/modules/lohn/sammelfreigabe.js:265",
+     "rechtZeile": "src/modules/lohn/sammelfreigabe.js:261",
      "stufen": {
       "1": "Regler ohne Wirkung: kein Hinweis.",
       "2": "Regler ohne Wirkung: kein Vorschlag.",
       "3": "Regler ohne Wirkung: keine Ausführung nach Ja.",
-      "4": "Regler ohne Wirkung: Schalter AUS = Tür existiert nicht (src/modules/lohn/sammelfreigabe.js:263).",
+      "4": "Regler ohne Wirkung: Schalter AUS = Tür existiert nicht (src/modules/lohn/sammelfreigabe.js:259).",
       "5": "Regler ohne Wirkung: kein Lernen; anzuschließen wäre eine Auswertung der Rücknahmen/Korrekturen im Verlauf (domaene lohn), um Vorschläge zu gewichten."
      },
      "ausfuehrung": {
@@ -6475,7 +6475,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/lohn/sammelfreigabe.js:263"
+      "beleg": "src/modules/lohn/sammelfreigabe.js:259"
      },
      "schutz": "S-monat-zu"
     }
@@ -9609,7 +9609,7 @@
       "chefin",
       "master"
      ],
-     "rechtZeile": "src/modules/lohn/sammelfreigabe.js:342",
+     "rechtZeile": "src/modules/lohn/sammelfreigabe.js:338",
      "stufen": {
       "1": "Regler ohne Wirkung: Ergebnis nicht als Fakt gemeldet.",
       "2": "Regler ohne Wirkung: die Vorschau IST ein Vorschlag, aber für den Menschen am Schirm, nicht vom Zwilling ausgelöst.",
@@ -13463,7 +13463,7 @@
    "id": "RW-sammelruecknahme",
    "art": "nie_gelesen",
    "regler": "Schalter lohn:sammelruecknahme (Bank-Override schalter)",
-   "beleg": "src/modules/lohn/sammelfreigabe.js:263",
+   "beleg": "src/modules/lohn/sammelfreigabe.js:259",
    "anschluss_de": "Kein Autonomieregler, sondern Feature-Schalter; als Ablauf-Regler könnte er ‚Sammel-Rücknahme erlaubt‘ (Stufe 3) ausdrücken.",
    "lot": 5
   },
