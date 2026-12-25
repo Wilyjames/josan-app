@@ -33,5 +33,6 @@
 .zp-mehr{margin:18px calc(var(--rand)*-1) 0;border-top:1px solid var(--haar)}
 .zp-mehr>summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:0 var(--rand);list-style:none;cursor:pointer;color:var(--txt3);font-size:13.5px;font-weight:500}
 .zp-mehr>summary::-webkit-details-marker{display:none}.zp-mehr>summary .ico{width:16px;height:16px;transition:transform var(--ruhig)}.zp-mehr[open]>summary .ico{transform:rotate(90deg)}
+.zp-innen .simk,.zp-innen .simk+h3,.zp-innen .mvsatz{display:none}  /* Name und Satz stehen schon oben */
 .zp-alt{display:grid;gap:var(--a2);padding:var(--a4) var(--rand)}
 @media(max-width:950px){.zp{padding-top:4px;padding-bottom:0}.zp-mehr{margin-top:12px}.zp-l{margin-top:10px}.zp-l li{padding:9px 0}.zp h2{font-size:23px;line-height:28px;margin-top:2px}.zp-karten{margin-top:14px}.zp-karte{min-height:68px}}
