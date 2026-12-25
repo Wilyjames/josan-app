@@ -299,7 +299,7 @@ export default function NachtragModellPanel({ projekt = {}, darf = false, darfNa
                   <div className="nm-karte-kopf">
                     <span className="kf-chip grau">{e.ntNr}</span><span className={"kf-chip " + (STATUS_CHIP[e.wort] || "grau")}>{tt(e.wort)}</span>
                     {ueber && <span className="kf-chip rot">{tt("nachfassen")}</span>}
-                    <span className="nm-karte-t">{clean(n.betreff)}</span><b className="nm-karte-betrag tnum" data-testid="nm-betrag">{betragModell(n)}</b>
+                    <span className="nm-karte-t">{betreffAnzeige(clean(n.betreff))}</span><b className="nm-karte-betrag tnum" data-testid="nm-betrag">{betragModell(n)}</b>
                   </div>
                   {(mitMenge || mitGrund) && <div className="nm-karte-felder">
                     {mitMenge && <TrackerMengeGenehmigt n={kartenSicht(n)} value={mengen[n.id]} onChange={(m) => setMengen((x) => ({ ...x, [n.id]: m }))} />}
