@@ -19,7 +19,7 @@ const DOK = (() => {
   /* einmal sagen, was noch nicht gesagt ist */
   function melden(spaeter) {
     const l = ((Z || {}).neu || []).filter(n => !gesagt.has(n.z + n.t)); l.forEach(n => gesagt.add(n.z + n.t)); S.dokGesagt = [...gesagt];
-    if (l.length) setTimeout(() => toast(E(l.length === 1 ? l[0].t : l.length + ' Dokumente sind neu angekommen.'), ['dokumente', 'Ansehen']), spaeter || 0); return l.length;
+    if (l.length) setTimeout(() => toast(E(l.length === 1 ? l[0].t : l.length + ' Dokumente sind neu angekommen.'), ['dokumente', 'Ansehen'], l.length === 1 && /^[xw]$/.test(l[0].c || '') ? 'w' : 'ok'), spaeter || 0); return l.length;
   }
   /* In der Bühne baut sich die Seite mit jeder Lesung neu auf: gemeldet wird erst, wenn sie zu sehen ist, und nur, was die alte Seite noch nicht gesagt hat. */
   if (typeof BUEHNE !== 'undefined' && BUEHNE) setTimeout(() => { const A = window.PSDIREKT; if (!A) return; const alt = A.zeig; A.zeig = (v, war, teil) => { const weiter = alt(v, war, teil); if (!v || !v.s || !Array.isArray(v.s.dokGesagt)) return weiter; gesagt = new Set(v.s.dokGesagt); const sagen = () => melden($('toast').hidden ? 0 : 6600); if (!teil) return sagen(); return () => { if (weiter) weiter(); sagen(); }; }; }, 0);

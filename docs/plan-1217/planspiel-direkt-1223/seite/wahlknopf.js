@@ -4,7 +4,9 @@
 const WAHLK = (() => {
   let L = null, SEL = null, KN = null, an = -1, tippt = '', uhr = 0, nr = 0, seite = null; const alle = document.getElementsByTagName('select'), VIEL = 10;
   const wort = s => { const o = s.options[s.selectedIndex]; return o ? o.textContent : ''; }, knopf = s => s.previousElementSibling && s.previousElementSibling.classList.contains('wknopf') ? s.previousElementSibling : null;
-  function schreib(s) { const b = knopf(s); if (!b) return; const t = wort(s), z = b.firstChild; if (z.textContent !== t) z.textContent = t; b.classList.toggle('wkohne', !s.value); b.disabled = s.disabled; }
+  /* „…, passt zum Blatt“ steht klein in einer eigenen Zeile (CSS-BUERO, 25.12.) */
+  const setze = (e, t) => { const m = /^(.+), (passt zum Blatt)$/.exec(t); e.textContent = m ? m[1] : t; if (m) { const k = document.createElement('small'); k.textContent = m[2]; e.append(k); } };
+  function schreib(s) { const b = knopf(s); if (!b) return; const t = wort(s), z = b.firstChild; if (z.dataset.w !== t) { z.dataset.w = t; setze(z, t); } b.classList.toggle('wkohne', !s.value); b.disabled = s.disabled; }
   function ruest(s) {
     const b = document.createElement('button'), n = 'wk' + ++nr, t = s.parentElement && s.parentElement.querySelector(':scope>span'); b.type = 'button'; b.className = 'wknopf'; b.id = s.id ? s.id + '-wk' : n; b.innerHTML = '<span></span>' + ico('next'); b.firstChild.id = n + 'w';
     if (t) { t.id = t.id || n + 't'; b.setAttribute('aria-labelledby', t.id + ' ' + n + 'w'); } b.setAttribute('aria-haspopup', 'listbox'); b.setAttribute('aria-expanded', 'false'); s.hidden = true; s.dataset.wk = 1; s.before(b); schreib(s);
@@ -16,7 +18,7 @@ const WAHLK = (() => {
   function auf(s) {
     zu(); seite = null; SEL = s; KN = knopf(s); const viele = s.options.length > VIEL, id = KN.id; L = document.createElement('div'); L.className = 'wliste'; L.setAttribute('popover', 'manual');
     L.innerHTML = (viele ? `<input type="text" role="combobox" aria-expanded="true" aria-controls="${id}-l" aria-label="In der Liste suchen" placeholder="Suchen" autocomplete="off">` : '') + `<div role="listbox" id="${id}-l" tabindex="-1" aria-labelledby="${KN.getAttribute('aria-labelledby') || id}"></div><p hidden>Nichts gefunden.</p>`;
-    const li = L.querySelector('[role=listbox]'); [...s.options].forEach((o, i) => { const e = document.createElement('div'); e.id = `${id}-${i}`; e.dataset.i = i; e.setAttribute('role', 'option'); e.setAttribute('aria-selected', String(i === s.selectedIndex)); if (o.disabled) e.setAttribute('aria-disabled', 'true'); const t = document.createElement('span'); t.textContent = o.textContent.replace(/(\d) (?=\S)/g, '$1\u00a0'); e.append(t); if (i === s.selectedIndex) e.insertAdjacentHTML('beforeend', ico('check')); li.append(e); });
+    const li = L.querySelector('[role=listbox]'); [...s.options].forEach((o, i) => { const e = document.createElement('div'); e.id = `${id}-${i}`; e.dataset.i = i; e.setAttribute('role', 'option'); e.setAttribute('aria-selected', String(i === s.selectedIndex)); if (o.disabled) e.setAttribute('aria-disabled', 'true'); const t = document.createElement('span'); setze(t, o.textContent.replace(/(\d) (?=\S)/g, '$1\u00a0')); e.append(t); if (i === s.selectedIndex) e.insertAdjacentHTML('beforeend', ico('check')); li.append(e); });
     (KN.closest('dialog') || document.body).append(L); if (L.showPopover) L.showPopover(); KN.setAttribute('aria-expanded', 'true'); setz(); zeig(li.children[s.selectedIndex]); const f = feld(); (f && !matchMedia('(pointer:coarse)').matches ? f : li).focus({ preventScroll: true });
     if (f) f.addEventListener('input', () => { const q = f.value.trim().toLowerCase(); let n = 0; [...li.children].forEach(e => { e.hidden = !!q && !e.textContent.replace(/\u00a0/g, ' ').toLowerCase().includes(q); if (!e.hidden) n++; }); L.querySelector('p').hidden = n > 0; zeig(eintraege()[0]); });
   }

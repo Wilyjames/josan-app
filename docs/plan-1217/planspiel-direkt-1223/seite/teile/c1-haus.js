@@ -47,7 +47,7 @@ function karteDing(d, wo) {
   if (o.b.length) h += `<h4>Bedingungen</h4><div class="bedl">${o.b.map(q => `<span style="--t:${TC[q[1]]}"><i></i>${q[0]}${q[2] && q[1] !== 'ok' && q[1] !== 's' ? ` <small>${q[2]}</small>` : ''}</span>`).join('')}</div>`;
   h += nurEinsT(o, d); h += WW.knopf('fz', d);
   if (o.w.length) h += `<h4>${o.ab != null || o.a === 'uhr' ? 'Schritte' : 'Weg der Stunde'}</h4><div class="wegz">${o.w.map((q, i) => `<span style="--t:${TC[q[2]]}"><i>${i + 1}</i><b>${q[0]}</b><small>${q[1]}</small></span>`).join('')}</div>`;
-  if (o.q) h += o.q.map((q, i) => q ? `<div class="frz"><small>${FRAGN[i]}</small><span>${q}</span></div>` : '').join('');
+  if (o.q) h += o.q.map((q, i) => q && !(i === 0 && !o.f && /^[wx]$/.test(o.z) && /^Keine Frist eingetragen/.test(q)) /* steht oben unter „Frist“ */ ? `<div class="frz"><small>${FRAGN[i]}</small><span>${q}</span></div>` : '').join('');
   if (o.ab != null) { const f = AB.k[o.ab][3], a = AB.f.filter(q => q[1] === o.ab).slice(0, 6); if (f.length) h += `<h4>Löst danach aus</h4><div class="dinge ohne">${f.slice(0, 8).map(i => `<button data-ziel="${ABO[i]}" style="--t:${C.blau}">${ico('route')}${AB.k[i][0]}</button>`).join('')}</div>`; if (a.length) h += `<h4>Wird ausgelöst von</h4><div class="dinge ohne">${a.map(q => `<button data-ziel="${ABO[q[0]]}" style="--t:${C.blau}">${ico('route')}${AB.k[q[0]][0]}</button>`).join('')}</div>`; }
   if (o.si != null) { const q = SI.l[o.si]; h += `<div class="kv"><span><small>Offen jetzt</small><b>${q[8]}</b></span><span><small>Letzte 30 Tage</small><b>${q[9]}</b></span><span><small>Wie</small><b>${q[2]}</b></span></div>`; if (q[7]) h += `<h4>Startet den Ablauf</h4><div class="dinge ohne"><button ${ABN.has(q[7][1]) ? `data-ziel="${ABO[ABN.get(q[7][1])]}"` : ''} style="--t:${C.blau}">${ico('route')}${q[7][1]}</button></div>`; if (q[11]) h += `<p>Wirkung: ${q[11]}</p>`; }
   if (o.prc) h += `<div class="dinge ohne"><button data-do="profil:${o.prc}" style="--t:${C.gelb}">${ico('user')}Als ${PN[o.prc]} ansehen</button></div>`;
@@ -62,7 +62,7 @@ const loesUrs = (h, karte) => {
   const r = S.raumW === h + ':' + S.raum && HAUS[h] && HAUS[h].r[S.raum] ? new Set(HAUS[h].r[S.raum][3]) : null, w = S.ursW && S.ursW.startsWith(h + ':') ? S.ursW.slice(h.length + 1) : '', q = (w && u.find(x => x.u === w && x.kl !== 'hinweis' && x.kl !== 'termin')) || (r && erst(u.map(x => ({ ...x, l: x.l.filter(d => r.has(d)) })).filter(x => x.l.length))) || erst(u); return q ? { q, r } : null;
 };
 const loesHaus = (h, karte) => {
-  const w = loesUrs(h, karte); if (!w) return ''; const { q, r } = w, z = LOESEN.zone(q.u, q.l), wo = r && q.l.every(d => r.has(d)) ? ` · ${HAUS[h].r[S.raum][0]}` : ''; return z ? `<div class="loes-haus"><h3>${STAU.titel(q.u)} <small>${q.l.length}${wo}</small></h3>${z}</div>` : '';
+  const w = loesUrs(h, karte); if (!w) return ''; const { q, r } = w, w1 = STAU.wovon(q.l).ein /* „5 Personen“ über „Eine von 3 Adressen“ (CSS-BUERO, 25.12.) */, z = LOESEN.zone(q.u, q.l), wo = r && q.l.every(d => r.has(d)) ? ` · ${HAUS[h].r[S.raum][0]}` : ''; return z ? `<div class="loes-haus"><h3>${STAU.titel(q.u)} <small>${q.l.length}${w1 && !STAU.titel(q.u).includes(w1) ? ' ' + w1 : ''}${wo}</small></h3>${z}</div>` : '';
 };
 /* Am Telefon steht der Knopf gleich unter dem Namen des Gebäudes: öffnen, drücken (Ordre vom 25.12.: zwei Handgriffe) */
 const loesOben = matchMedia('(max-width:760px)');
