@@ -1,0 +1,21 @@
+// Z3 · 25.12.2026 — AVANT / APRÈS : ce qui se voyait à l'ouverture dans l'état de référence et ne se voit plus dans l'autre. Les deux dossiers viennent de alle-schirme.mjs --inventar.
+//    node scripts/vor-der-pose/vergleich.mjs <référence> <tête> [--erlaubt fichier.json] [--bekannt fichier.json [--schreiben]] [--voll]
+//  Sortie 1 dès qu'une chose de la référence est cachée par une règle, repliée, coupée ou absente de son écran, et qu'elle n'est pas dans la liste permise (chaque ligne y dit l'ordre du Chef).
+//  --bekannt : les pertes déjà connues et regardées ; seule une perte NEUVE est alors rouge. --schreiben : la liste d'aujourd'hui devient la liste connue.
+import fs from "node:fs"; import path from "node:path";
+const [A, B] = process.argv.slice(2, 4), voll = process.argv.includes("--voll"), ei = process.argv.indexOf("--erlaubt"), erlaubt = ei > 0 ? JSON.parse(fs.readFileSync(process.argv[ei + 1], "utf8")) : [];
+const frei = (schirm, ding) => erlaubt.find((e) => (!e.schirm || new RegExp(e.schirm).test(schirm)) && new RegExp(e.ding).test(ding)), wort = (k) => k.replace(/^[^:]+: /, "").toLowerCase().replace(/[^\p{L}# ]/gu, "").replace(/\s+/g, " ").trim(), DA = new Set(["da", "quer", "kasten"]);
+const aus = [], tief = [];
+for (const f of fs.readdirSync(A).filter((x) => x.endsWith(".json") && fs.existsSync(path.join(B, x)))) { const [a, b] = [A, B].map((d) => JSON.parse(fs.readFileSync(path.join(d, f), "utf8"))), wo = f.slice(0, -5);
+  const je = {}, ueberall = new Map(); for (const [ort, x] of Object.entries(b)) { const v = ort.split(" › ")[0]; for (const [k, d] of Object.entries(x.dinge || {})) { const w = wort(k), m = (je[v] ||= new Map()), e = m.get(w); if (!e || (DA.has(d.z) && !DA.has(e.z))) m.set(w, { ...d, ort }); if (DA.has(d.z) && !ueberall.has(w)) ueberall.set(w, ort); } }
+  const gesehen = new Set();
+  for (const [ort, x] of Object.entries(a)) { const v = ort.split(" › ")[0], hier = {}; for (const [k, d] of Object.entries((b[ort] || {}).dinge || {})) { const w = wort(k); if (!hier[w] || (DA.has(d.z) && !DA.has(hier[w].z))) hier[w] = d; }
+    for (const [k, d] of Object.entries(x.dinge || {})) { if (d.z !== "da") continue; const w = wort(k), s = `${v}|${w}`; if (w.length < 3 || gesehen.has(s)) continue; const h = hier[w]; if (h && DA.has(h.z)) { if (d.y != null && h.y != null && d.y < 1000 && h.y > d.y + 1500) { gesehen.add(s); tief.push({ wo, ort, k, von: d.y, nach: h.y }); } continue; }
+      gesehen.add(s); const n = je[v] && je[v].get(w), art = h ? h.z : n && DA.has(n.z) ? "anderer Reiter" : n ? n.z : ueberall.has(w) ? "anderer Schirm" : "weg"; aus.push({ wo, v, ort, k, art, regel: (h || n || {}).regel || "", jetzt: h ? "" : n ? n.ort : ueberall.get(w) || "", n: d.n, frei: !!frei(v, k) }); } } }
+const zahl = (l, f) => Object.entries(l.reduce((s, x) => ((s[f(x)] = (s[f(x)] || 0) + 1), s), {})).sort((x, y) => y[1] - x[1]).map((e) => e.join(" ")).join(" · ");
+if (voll) for (const v of [...new Set(aus.map((x) => x.v))].sort()) { console.log(`\n### ${v}`); for (const x of aus.filter((y) => y.v === v)) console.log(`${x.frei ? "(voulu) " : ""}${x.art}\t${x.wo}\t${x.ort}\t${x.k}\t${x.regel || x.jetzt}`); }
+if (voll) { console.log("\n### poussé vers le bas (était dans les 1 000 premiers pixels, plus de 1 500 plus bas)"); for (const x of tief) console.log(`${x.wo}\t${x.ort}\t${x.k}\t${x.von} → ${x.nach}`); }
+const bi = process.argv.indexOf("--bekannt"), datei = bi > 0 ? process.argv[bi + 1] : null, name = (x) => `${x.wo.split("-")[1]} ${x.v} | ${wort(x.k)}`, kennt = new Set(datei && fs.existsSync(datei) && !process.argv.includes("--schreiben") ? JSON.parse(fs.readFileSync(datei, "utf8")) : []);
+const schlimm = aus.filter((x) => !kennt.has(name(x))).filter((x) => !x.frei && x.art !== "anderer Reiter" && x.art !== "anderer Schirm"); console.log(`\n${aus.length} choses changées : ${zahl(aus, (x) => x.art)} ; ${tief.length} poussées vers le bas\n${schlimm.length ? "ROUGE" : "VERT"} : ${schlimm.length} choses de la référence ne se voient plus`); if (datei && process.argv.includes("--schreiben")) { fs.writeFileSync(datei, JSON.stringify([...new Set(schlimm.map(name))].sort(), null, 1) + "\n"); process.exit(0); }
+if (datei) for (const x of schlimm) console.log(`NEU  ${x.wo} › ${x.ort} : ${x.k} (${x.art}${x.regel ? `, ${x.regel}` : ""})`);
+process.exit(schlimm.length ? 1 : 0);
