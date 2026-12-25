@@ -19,6 +19,13 @@ const sache = (x) => { let s = x.roh.replace(/[.!]+$/u, "").replace(/^\s*(?:in|a
 const leute = (x) => x.P.filter((n) => klein(x.roh).split(/[^\p{L}-]+/u).includes(klein(n).split(" ")[0]) && !x.O.some((o) => klein(o).split(" ").includes(klein(n).split(" ")[0])));
 
 export const REGELN = [
+  // ── S1 25.12, was die zweite Reihe noch falsch hatte ──
+  // « Tausch Dario und Enno am Dienstag »
+  [/^\s*(?:bitte\s+)?(?:tausche?|wechs(?:el|le))\s/iu, (x) => (x.P.length === 2 && x.tag && !x.O.length && /\sund\s/iu.test(x.s) && !/\b(?:auto|wagen|kombi|bus|zimmer|bett|urlaub|gegen)\b/iu.test(x.s) ? `Tausche ${x.P[0]} und ${x.P[1]} am ${x.tag}` : null), true, PLAN],
+  // « XX-UE 101 braucht Winterreifen », « Bus 5 braucht neue Bremsen »
+  [/\b(?:braucht|benötigt|bräuchte)\b/iu, (x) => { const m = /^\s*(?:(?:der|das|unser)\s+)?(.{4,40}?)\s+(?:braucht|benötigt|bräuchte)\s+(?:bald\s+|dringend\s+|mal\s+)*(?:ne[nu]?\s+)?((?:neue[nrs]?\s+)?[\p{L}-]*(?:reifen|bremsen|bremsbeläge|bremsscheiben|wischer(?:blätter)?|batterie|öl(?:wechsel)?|kühlwasser|scheibe|spiegel|lampen?|birnen?|sicherung|auspuff|kupplung|verbandskasten|feuerlöscher|warndreieck|schneeketten|inspektion|service)\p{L}*)\s*[.!]*$/iu.exec(x.roh); return m && /\b(?:kombi|bus|kastenwagen|kleinwagen|transporter|sprinter|auto|wagen)\b|\b[A-ZÄÖÜ]{1,3}-[A-Z]{1,2}\s?\d/iu.test(m[1]) ? `Weise dem Fuhrpark eine Aufgabe zu: ${gross(m[1])} braucht ${m[2]}` : null; }, true, ["fuhrpark", "chefin", "master", "einsatzleiter", "kraftstoff"]],
+  // « Bei Piet fehlen acht Stunden im Dezember » : keine Auskunft, ein Widerspruch, der geklärt werden muss
+  [/\bstunden\b/iu, (x) => (x.P.length === 1 && !/\?|^\s*(?:wer|wie|warum|welche|trag|änder|setz|zieh)|\b(?:zeitkonto|konto|buch\p{L}*)\b/iu.test(x.s) && /(?:\bfehl(?:en|t)\b|\bzu\s+wenig\b|\bnicht\s+drin\b)/iu.test(x.s) && /\b(?:\d+(?:,\d+)?|eine|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf)\s+stunden?\b/iu.test(x.s) ? `Eröffne eine Klärung für ${x.P[0]}${x.tag ? ` am ${x.tag}` : ""}: ${gross(x.roh.replace(/[.!]+$/u, ""))}` : null), true, LOHN],
   // ── S1 25.12, zweite Reihe (106 nie gesehene Sätze) ──
   // « Kira hat ab 1. Februar einen anderen Nachnamen »
   [/\b(?:ander|neu)e[nr]?\s+(?:nach|familien|haus)?namen?\b/iu, (x) => { const m = /\bab\s+(?:dem\s+)?(\d{1,2}\.)\s*(\d{1,2}\.(?:\d{4})?|\p{L}+)/iu.exec(x.roh), k = m ? MON.replace("marz", "märz").split("|").indexOf(klein(m[2])) : 0, ab = m && [0, k > 0 ? `${m[1]}${String(k).padStart(2, "0")}.` : m[1] + m[2]]; return x.P.length === 1 && /\b(?:hat|bekommt|kriegt|führt|trägt)\b/iu.test(x.s) && !/\?/u.test(x.s) ? `Weise der Verwaltung eine Aufgabe zu: Name ändern bei ${x.P[0]}${ab ? `, gilt ab ${ab[1]}` : ""}` : null; }, true, ["verwaltung", "chefin", "master"]],
