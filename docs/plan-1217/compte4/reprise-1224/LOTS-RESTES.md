@@ -133,3 +133,6 @@ Méthode : une réparation = une petite branche sur la version en ligne, essais 
 - Réparé chez moi : chaque onglet commence par son contenu, les hinweise dessous ; LNW-Vorbereitung, Nach Tag, Ohne LN et Dateien sont entiers au bureau (ECRANS-REVENIR-1225.md).
 - `zeilen-nachziehen.mjs` suit aussi docs/c3/RECETTE-60.md. En réunissant, ne pas garder « la liste du train » pour les relevés D2/D5 : les lignes corrigées à la main s'y perdent (deux fois aujourd'hui). Prendre les deux côtés, puis register-vor-zug.
 - 1 096 fichiers d'essais de listes joués sur la tête intermédiaire : six rouges, réparés et rejoués.
+- 14:50 : **1dbf248c2d6** remplace 5f5d6574207 pour le 52 : huit rouges de plus, `zeilen-nachziehen` pose un repère (zeilen-stand.txt) et ne décale plus deux fois, CSS critique dans la chaîne. Résultat de register-vor-zug : toujours un commit à part.
+- Correction de la ligne au-dessus : trois profils ouvrent le module (chefin, lnb, teamleiter) ; Verwaltung et Einsatzleitung non, ni le 17.12. ni aujourd'hui.
+- Liste vide. Attend une main humaine : Funktionscode 275 de Mühlberg.
