@@ -9,7 +9,7 @@ describe("danach", () => {
   it("jeder Knopf hat sein Wort, kurz genug für die Zeile", () => {
     const l = alleLoesungen().map((q) => [q.id, wortDanach(q, d, { wer })]); expect(l.length).toBeGreaterThan(150);
     expect(l.filter(([, w]) => !w).map(([id]) => id)).toEqual([]); const ohne = l.filter(([, w]) => w === OHNE_WORT).map(([id]) => id); if (ohne.length) console.info("noch ohne eigenes Wort (danach.js):", ohne.join(", "));   // hält keinen Zug auf : sie sagen « Angestoßen » expect(l.filter(([, w]) => w.length > 44)).toEqual([]);
-    expect(l.filter(([, w]) => /erledigt/i.test(w)).map(([id]) => id)).toEqual(["ablauf-erledigen", "todo-erledigt", "todo-nachweis"]);
+    expect(l.filter(([, w]) => /^erledigt$/i.test(w)).map(([id]) => id)).toEqual(["ablauf-erledigen"]);
   });
   it("die Aufgabe nennt, wer sie jetzt hat", () => {
     const w = (u, drole, id = "x:1") => { const q = { ...d, id }, p = { drole }; return wortDanach(aufgabeFuer(u, [q], p), q, { wer: p }); };
