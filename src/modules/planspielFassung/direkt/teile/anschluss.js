@@ -2,6 +2,7 @@
 // Lecture seule. Chaque source est lue pour elle-même : l'une tombe, les autres restent, et la page nomme celle qui manque. Un profil sans l'écran de l'app ne demande rien.
 import { magasin } from '../schluessel.js'
 import { torLaden } from './woche.js'
+import { maStatus } from '../maStatus.js'
 import { readFromKarte } from '../../../../lib/schalterKarte.js'
 import { REGEL, vorabRpc } from '../../../../lib/refusVorab1218.js'
 import { planGeoeffnetAn } from '../../../ma-design/planGeoeffnet1224.js'
@@ -38,7 +39,7 @@ export const teil = {
         ['geoeffnet', 'ma_plan_geoeffnet_lesen', { p_tags: [...new Set((K.IQ.weeks || []).map((w) => w && w.tag).filter(Boolean))] }, planGeoeffnetAn() && sicht.includes('unbest')]].map(async ([q, rpc, p, darf]) => {
         if (!darf) { stand[q] = q === 'geoeffnet' ? 'aus' : 'zu'; return }   // geoeffnet : clé éteinte ou profil qui ne voit pas les Zusagen → rien n'est demandé, rien n'est dit
         if (q === 'josan' && readFromKarte()['smart.dauerauftrag_server'] !== 'ein') { stand[q] = 'aus'; return }   // die App selbst zeigt es dann nicht
-        try { const { data, error } = await (NUR_MIT[q] ? vorabRpc(rpc, NUR_MIT[q], () => K.sb.rpc(rpc, p)) : K.sb.rpc(rpc, p)); stand[q] = error ? zustand(error) : data == null ? 'zu' : 'da'; wert[q] = data } catch (e) { stand[q] = zustand(e) }
+        try { const { data, error } = await (q === 'checkin' ? maStatus(K) : NUR_MIT[q] ? vorabRpc(rpc, NUR_MIT[q], () => K.sb.rpc(rpc, p)) : K.sb.rpc(rpc, p)); stand[q] = error ? zustand(error) : data == null ? 'zu' : 'da'; wert[q] = data } catch (e) { stand[q] = zustand(e) }
       }),
     ]
     los.push(bilanzLesen(K, sicht, (k) => sichtVon(rechte, k)).then(([s, w]) => { stand.bilanz = s; wert.bilanz = w }, (e) => { stand.bilanz = zustand(e) }),
