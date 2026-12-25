@@ -8,8 +8,9 @@ import "../../smart/loesen1224.css"; import "../../../components/loesen/loesunge
 /** @param stand { add, tag, namen, ts, whatsapp } ; onZurueck() : das Board liest neu */
 export default function ErinnertStand({ stand, setMsgs, onZurueck, pruefen = erinnertPruefen, zurueck = erinnertZurueck }) {
   const [beweis, setBeweis] = useState(""), [laeuft, setLaeuft] = useState(false), [fertig, setFertig] = useState(null), [auf, setAuf] = useState(false);
-  useEffect(() => { let da = true; pruefen(stand.add.map((m) => m.id)).then((b) => { if (da) setBeweis(b); }); return () => { da = false; }; }, [stand, pruefen]);
+  useEffect(() => { if (!stand) return undefined; let da = true; pruefen(stand.add.map((m) => m.id)).then((b) => { if (da) setBeweis(b); }); return () => { da = false; }; }, [stand, pruefen]);
   const zurueckNehmen = async () => { if (laeuft) return; setLaeuft(true); const nein = await zurueck(stand, setMsgs); setLaeuft(false); setFertig(nein || `Erinnerung zurückgezogen, ${uhr()}`); if (!/^Die Erinnerung ließ/u.test(nein)) onZurueck(); };
+  if (!stand) return null;
   if (fertig) return <p className="loes-w" role="status" data-anker="bestaetigung.erinnert">{tt(fertig)}</p>;
   return (
     <div className="loes fertig no-print" role="status" data-anker="bestaetigung.erinnert" data-beweis={beweis}><i aria-hidden="true" /><p><b>{viele(stand.namen.length, "Person", "Personen")} {tt("erinnert")}, {uhr(new Date(stand.ts))}</b>
