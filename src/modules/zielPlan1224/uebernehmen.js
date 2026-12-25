@@ -78,12 +78,13 @@ export function auftragAus(plan, ergebnis, stand, { adresse = "" } = {}) {
       z.perDay[d] = { name, maId: txt(x.id) };
     }
   }
+  for (let i = zeilen.length - 1; i >= 0; i -= 1) if (!Object.keys(zeilen[i].perDay).length) zeilen.splice(i, 1);   // des personnes sont déjà là : ce poste n'est pas cherché
   if (ohneName.length) return { ok: false, halt: "Für einen Teil des Teams ist kein Name gelesen. Es wird nichts eingetragen." };
   const uhrzeit = `${k.schicht.von}-${k.schicht.bis}`, personen = new Set(zeilen.flatMap((z) => Object.values(z.perDay).map((x) => x.maId).filter(Boolean)));
   const tagText = tage.map((t) => `${TAGE[index.get(t.tag)]} ${t.datum.slice(0, 6)}`).join(", ");
   // le matériel : seulement si ce chantier a déjà tourné — ce qu'il a porté alors, écrit dans le même Kasten (même écriture, même Rückgängig)
   const mat = materialGebrauchtAus(stand.weeks, k.baustelle, k.woche.montag), material = mat ? mat.artikel : [], addr = adresseVon(stand.weeks, k.baustelle, adresse);
-  const ruf = { baustelle: k.baustelle, uhrzeit, tage: tage.map((t) => index.get(t.tag)), zeilen: zeilen.map(({ funktion, perDay }) => ({ funktion, perDay })) }, platz = platzVerteilen(wocheEntpacken(woche), ruf), wohin = platzText(platz, k.baustelle), neuerKasten = platz.rest.tage.length > 0;
+  const ruf = { baustelle: k.baustelle, uhrzeit, tage: tage.map((t) => index.get(t.tag)), zeilen: zeilen.map(({ funktion, perDay }) => ({ funktion, perDay })), ...(k.kaesten ? { kaesten: k.kaesten } : {}) }, platz = platzVerteilen(wocheEntpacken(woche), ruf), wohin = platzText(platz, k.baustelle), neuerKasten = platz.rest.tage.length > 0;
   if (!platz.fuellen.length && !neuerKasten) return { ok: false, halt: "Dieser Plan bringt keine Person dazu: seine offenen Posten stehen schon im Wochenplan." };
   return { ok: true,
     args: { weekTag: txt(woche.tag), ...ruf, ...(material.length && neuerKasten ? { material } : {}), ...(addr ? { adresse: addr } : {}), gesehen: wocheBild(woche), plan: plan.buchstabe },

@@ -17,15 +17,15 @@
 
 | | nombre |
 |---|---|
-| fichiers lus | 6724 |
-| fonctions qui écrivent | 763 |
-| gestes (atteints par un écran) = Schritte | 453 |
-| tâches du système (aucun écran) | 310 |
-| gestes couverts par un Ablauf | 453 / 453 = 100 % |
-| Abläufe | 135 |
+| fichiers lus | 7192 |
+| fonctions qui écrivent | 798 |
+| gestes (atteints par un écran) = Schritte | 457 |
+| tâches du système (aucun écran) | 341 |
+| gestes couverts par un Ablauf | 457 / 457 = 100 % |
+| Abläufe | 137 |
 | Schritte en titre seul (paie) | 1 |
 
-**Où le droit a été trouvé** : module de l'écran 1, fichier 26, geste 12, chemin du fichier 27, appelant 29, écran Administrator 5, module 352, aucun 1.
+**Où le droit a été trouvé** : module de l'écran 1, fichier 26, geste 14, chemin du fichier 27, appelant 29, écran Administrator 5, module 354, aucun 1.
 
 **Schritte par profil**
 
@@ -36,17 +36,17 @@
 | teamleiter | 2 |
 | einsatzleiter | 47 |
 | statistiker | 15 |
-| kraftstoff | 24 |
+| kraftstoff | 25 |
 | fuhrpark | 21 |
-| verwaltung | 92 |
+| verwaltung | 93 |
 | lohn | 1 |
-| material | 24 |
+| material | 25 |
 | lnb | 24 |
 | projektmanager | 23 |
-| unterkunft | 26 |
-| fahrgemeinschaft | 21 |
+| unterkunft | 27 |
+| fahrgemeinschaft | 20 |
 | qm | 5 |
-| mitarbeiter | 21 |
+| mitarbeiter | 22 |
 | jedes | 93 |
 | — | 1 |
 
@@ -86,7 +86,7 @@
 | Kv | 8. Antrag Loeschen | `src/modules/antraege/repository.js:1248` | `src/legacy/App.jsx:9693` | verwaltung | teamleiter, einsatzleiter, lohn | antraege (module, `src/lib/roles.js:1540`) |
 | Kv | 9. Antrag Wiederherstellen | `src/modules/antraege/repository.js:1306` | `src/modules/antraege/components/SonstigeAntraegeBereich.jsx:330` | verwaltung | teamleiter, einsatzleiter, lohn | antraege (module, `src/lib/roles.js:1540`) |
 | Kv | 10. Checkin Buchen | `src/modules/antraege/repository.js:1566` | `src/modules/antraege/components/MaSonstigeAntraege.jsx:77` | mitarbeiter | — | antraege (module, `src/lib/roles.js:1540`) |
-| Antraege | 1. Seede Demo Sonstige Antraege | `src/modules/antraege/repository.js:1833` | `src/legacy/App.jsx:1475` | verwaltung | teamleiter, einsatzleiter, lohn | antraege (module, `src/lib/roles.js:1540`) |
+| Antraege | 1. Seede Demo Sonstige Antraege | `src/modules/antraege/repository.js:1855` | `src/legacy/App.jsx:1475` | verwaltung | teamleiter, einsatzleiter, lohn | antraege (module, `src/lib/roles.js:1540`) |
 
 ## Module audit
 
@@ -103,11 +103,11 @@
 |  bestaetigung Repository Roh | 2. Zeile Entfernt | `src/modules/bestaetigung/repository.js:601` | `src/legacy/App.jsx:9483` | einsatzleiter | — | bestaetigung (module, `src/lib/roles.js:1101`) |
 |  bestaetigung Repository Roh | 3. Zuruecknehmen | `src/modules/bestaetigung/repository.js:459` | `src/legacy/App.jsx:12825` | einsatzleiter | — | bestaetigung (module, `src/lib/roles.js:1101`) |
 |  rueck Repository Roh | 1. Erfassen | `src/modules/bestaetigung/repository.js:684` | `src/legacy/App.jsx:13314` | einsatzleiter | — | bestaetigung (module, `src/lib/roles.js:1101`) |
-|  rueck Repository Roh | 2. Verwerfen | `src/modules/bestaetigung/repository.js:924` | `src/legacy/App.jsx:3946` | einsatzleiter | — | bestaetigung (module, `src/lib/roles.js:1101`) |
-|  rueck Repository Roh | 3. Fall Erledigt | `src/modules/bestaetigung/repository.js:952` | `src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:520` | einsatzleiter | — | bestaetigung (module, `src/lib/roles.js:1101`) |
-|  rueck Repository Roh | 4. Zuruecknehmen | `src/modules/bestaetigung/repository.js:803` | `src/legacy/App.jsx:12825` | einsatzleiter | — | bestaetigung (module, `src/lib/roles.js:1101`) |
+|  rueck Repository Roh | 2. Verwerfen | `src/modules/bestaetigung/repository.js:932` | `src/legacy/App.jsx:3946` | einsatzleiter | — | bestaetigung (module, `src/lib/roles.js:1101`) |
+|  rueck Repository Roh | 3. Fall Erledigt | `src/modules/bestaetigung/repository.js:960` | `src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:520` | einsatzleiter | — | bestaetigung (module, `src/lib/roles.js:1101`) |
+|  rueck Repository Roh | 4. Zuruecknehmen | `src/modules/bestaetigung/repository.js:811` | `src/legacy/App.jsx:12825` | einsatzleiter | — | bestaetigung (module, `src/lib/roles.js:1101`) |
 | Kv | 1. List | `src/modules/bestaetigung/repository.js:159` | `src/legacy/App.jsx:9006` | einsatzleiter | — | bestaetigung (module, `src/lib/roles.js:1101`) |
-| Bestaetigung | 1. Vor | `src/modules/bestaetigung/repository.js:1118` | `src/legacy/App.jsx:14614` | einsatzleiter | — | bestaetigung (module, `src/lib/roles.js:1101`) |
+| Bestaetigung | 1. Vor | `src/modules/bestaetigung/repository.js:1126` | `src/legacy/App.jsx:14614` | einsatzleiter | — | bestaetigung (module, `src/lib/roles.js:1101`) |
 
 ## Module chat
 
@@ -133,11 +133,11 @@
 
 | Ablauf | Schritt | geste (fichier:ligne) | écran | profil | peut aussi | droit |
 |---|---|---|---|---|---|---|
-|  planung Repository Roh | 1. Praesenz Setzen | `src/data/repositories/planung.js:1059` | `src/legacy/App.jsx:7063` | einsatzleiter | — | plan (fichier, `src/data/repositories/planung.js:708`) |
-|  planung Repository Roh | 2. Praesenz Verlassen | `src/data/repositories/planung.js:1100` | `src/legacy/App.jsx:7065` | einsatzleiter | — | plan (fichier, `src/data/repositories/planung.js:708`) |
+|  planung Repository Roh | 1. Praesenz Setzen | `src/data/repositories/planung.js:1061` | `src/legacy/App.jsx:7063` | einsatzleiter | — | plan (fichier, `src/data/repositories/planung.js:708`) |
+|  planung Repository Roh | 2. Praesenz Verlassen | `src/data/repositories/planung.js:1102` | `src/legacy/App.jsx:7065` | einsatzleiter | — | plan (fichier, `src/data/repositories/planung.js:708`) |
 |  roh | 1. Anlegen | `src/data/repositories/auditMappe.js:180` | `src/modules/audit/components/AuditMappe.jsx:296` | qm | — | audit_mappe (module de l'écran, `src/lib/roles.js:1695`) |
 | Kv | 1. Read Week | `src/data/repositories/planung.js:193` | `src/legacy/App.jsx:1525` | einsatzleiter | — | plan (fichier, `src/data/repositories/planung.js:708`) |
-| Planung | 1. An | `src/data/repositories/planung.js:1685` | `src/legacy/App.jsx:717` | einsatzleiter | — | plan (fichier, `src/data/repositories/planung.js:708`) |
+| Planung | 1. An | `src/data/repositories/planung.js:1687` | `src/legacy/App.jsx:717` | einsatzleiter | — | plan (fichier, `src/data/repositories/planung.js:708`) |
 
 ## Module dateien
 
@@ -184,7 +184,7 @@
 
 | Ablauf | Schritt | geste (fichier:ligne) | écran | profil | peut aussi | droit |
 |---|---|---|---|---|---|---|
-|  dokumentation Repository Roh | 1. Regeln Speichern | `src/modules/dokumentation/repository.js:968` | `src/modules/dokumentation/components/DokumentationBereich.jsx:242` | jedes | — | dokumentation (module, `src/lib/roles.js:1504`) |
+|  dokumentation Repository Roh | 1. Regeln Speichern | `src/modules/dokumentation/repository.js:981` | `src/modules/dokumentation/components/DokumentationBereich.jsx:242` | jedes | — | dokumentation (module, `src/lib/roles.js:1504`) |
 
 ## Module durchfuehrung
 
@@ -210,27 +210,27 @@
 
 | Ablauf | Schritt | geste (fichier:ligne) | écran | profil | peut aussi | droit |
 |---|---|---|---|---|---|---|
-|  fahrgemeinschaften | 1. Aendern | `src/modules/fahrgemeinschaft/repository.js:874` | `src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:214` | fahrgemeinschaft | einsatzleiter, fuhrpark | fahrgemeinschaft (module, `src/lib/roles.js:1311`) |
-|  fahrgemeinschaften | 2. Bestaetigung Aufheben | `src/modules/fahrgemeinschaft/repository.js:932` | `src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:497` | fahrgemeinschaft | einsatzleiter, fuhrpark | fahrgemeinschaft (appelant, `src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:234`) |
-|  fahrgemeinschaften | 3. Ablehnung Aufheben | `src/modules/fahrgemeinschaft/repository.js:962` | `src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:505` | fahrgemeinschaft | einsatzleiter, fuhrpark | fahrgemeinschaft (appelant, `src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:234`) |
-|  fahrgemeinschaften | 4. Durchgefuehrt Setzen | `src/modules/fahrgemeinschaft/repository.js:1216` | `src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:486` | fahrgemeinschaft | einsatzleiter, fuhrpark | fahrgemeinschaft (appelant, `src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:234`) |
-|  fahrgemeinschaften | 5. Empfang Bestaetigen | `src/modules/fahrgemeinschaft/repository.js:1247` | `src/legacy/App.jsx:20280` | fahrgemeinschaft | einsatzleiter, fuhrpark | fahrgemeinschaft (module, `src/lib/roles.js:1311`) |
-|  fahrgemeinschaften | 6. Empfang Zurueckziehen | `src/modules/fahrgemeinschaft/repository.js:1292` | `src/legacy/App.jsx:20309` | fahrgemeinschaft | einsatzleiter, fuhrpark | fahrgemeinschaft (module, `src/lib/roles.js:1311`) |
-|  fahrgemeinschaften | 7. Mitfahrt Absagen | `src/modules/fahrgemeinschaft/repository.js:1331` | `src/legacy/App.jsx:20324` | fahrgemeinschaft | einsatzleiter, fuhrpark | fahrgemeinschaft (module, `src/lib/roles.js:1311`) |
-|  fahrgemeinschaften | 8. Storno Kaskade | `src/modules/fahrgemeinschaft/repository.js:1387` | `src/legacy/App.jsx:9034` | fahrgemeinschaft | einsatzleiter, fuhrpark | fahrgemeinschaft (module, `src/lib/roles.js:1311`) |
-|  fahrgemeinschaften | 9. Aktualitaet Pruefen | `src/modules/fahrgemeinschaft/repository.js:1435` | `src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:65` | fahrgemeinschaft | einsatzleiter, fuhrpark | fahrgemeinschaft (appelant, `src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:64`) |
-|  fg Regeln | 1. Setzen | `src/modules/fahrgemeinschaft/repository.js:1524` | `src/legacy/App.jsx:14702` | fahrgemeinschaft | einsatzleiter, fuhrpark | fahrgemeinschaft (module, `src/lib/roles.js:1311`) |
-|  probleme | 1. Melden | `src/modules/fahrgemeinschaft/repository.js:1585` | `src/legacy/App.jsx:20207` | fahrgemeinschaft | einsatzleiter, fuhrpark | fahrgemeinschaft (module, `src/lib/roles.js:1311`) |
-|  probleme | 2. Geklaert | `src/modules/fahrgemeinschaft/repository.js:1609` | `src/modules/fahrgemeinschaft/components/FgProbleme.jsx:36` | fahrgemeinschaft | einsatzleiter, fuhrpark | fahrgemeinschaft (module, `src/lib/roles.js:1311`) |
-|  probleme | 3. Wieder Oeffnen | `src/modules/fahrgemeinschaft/repository.js:1638` | `src/legacy/App.jsx:4936` | fahrgemeinschaft | einsatzleiter, fuhrpark | fahrgemeinschaft (module, `src/lib/roles.js:1311`) |
+|  fahrgemeinschaften | 1. Aendern | `src/modules/fahrgemeinschaft/repository.js:877` | `src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:214` | fahrgemeinschaft | einsatzleiter, fuhrpark | fahrgemeinschaft (module, `src/lib/roles.js:1311`) |
+|  fahrgemeinschaften | 2. Bestaetigung Aufheben | `src/modules/fahrgemeinschaft/repository.js:935` | `src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:497` | fahrgemeinschaft | einsatzleiter, fuhrpark | fahrgemeinschaft (appelant, `src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:234`) |
+|  fahrgemeinschaften | 3. Ablehnung Aufheben | `src/modules/fahrgemeinschaft/repository.js:965` | `src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:505` | fahrgemeinschaft | einsatzleiter, fuhrpark | fahrgemeinschaft (appelant, `src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:234`) |
+|  fahrgemeinschaften | 4. Durchgefuehrt Setzen | `src/modules/fahrgemeinschaft/repository.js:1219` | `src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:486` | fahrgemeinschaft | einsatzleiter, fuhrpark | fahrgemeinschaft (appelant, `src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:234`) |
+|  fahrgemeinschaften | 5. Empfang Bestaetigen | `src/modules/fahrgemeinschaft/repository.js:1250` | `src/legacy/App.jsx:20280` | fahrgemeinschaft | einsatzleiter, fuhrpark | fahrgemeinschaft (module, `src/lib/roles.js:1311`) |
+|  fahrgemeinschaften | 6. Empfang Zurueckziehen | `src/modules/fahrgemeinschaft/repository.js:1295` | `src/legacy/App.jsx:20309` | fahrgemeinschaft | einsatzleiter, fuhrpark | fahrgemeinschaft (module, `src/lib/roles.js:1311`) |
+|  fahrgemeinschaften | 7. Mitfahrt Absagen | `src/modules/fahrgemeinschaft/repository.js:1334` | `src/legacy/App.jsx:20324` | fahrgemeinschaft | einsatzleiter, fuhrpark | fahrgemeinschaft (module, `src/lib/roles.js:1311`) |
+|  fahrgemeinschaften | 8. Storno Kaskade | `src/modules/fahrgemeinschaft/repository.js:1390` | `src/legacy/App.jsx:9034` | fahrgemeinschaft | einsatzleiter, fuhrpark | fahrgemeinschaft (module, `src/lib/roles.js:1311`) |
+|  fahrgemeinschaften | 9. Aktualitaet Pruefen | `src/modules/fahrgemeinschaft/repository.js:1438` | `src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:65` | fahrgemeinschaft | einsatzleiter, fuhrpark | fahrgemeinschaft (appelant, `src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:64`) |
+|  fg Regeln | 1. Setzen | `src/modules/fahrgemeinschaft/repository.js:1527` | `src/legacy/App.jsx:14702` | fahrgemeinschaft | einsatzleiter, fuhrpark | fahrgemeinschaft (module, `src/lib/roles.js:1311`) |
+|  probleme | 1. Melden | `src/modules/fahrgemeinschaft/repository.js:1588` | `src/legacy/App.jsx:20207` | fahrgemeinschaft | einsatzleiter, fuhrpark | fahrgemeinschaft (module, `src/lib/roles.js:1311`) |
+|  probleme | 2. Geklaert | `src/modules/fahrgemeinschaft/repository.js:1612` | `src/modules/fahrgemeinschaft/components/FgProbleme.jsx:36` | fahrgemeinschaft | einsatzleiter, fuhrpark | fahrgemeinschaft (module, `src/lib/roles.js:1311`) |
+|  probleme | 3. Wieder Oeffnen | `src/modules/fahrgemeinschaft/repository.js:1641` | `src/legacy/App.jsx:4936` | fahrgemeinschaft | einsatzleiter, fuhrpark | fahrgemeinschaft (module, `src/lib/roles.js:1311`) |
 |  roh | 1. Anlegen | `src/modules/fahrgemeinschaft/repository.js:116` | `src/legacy/App.jsx:4902` | fahrgemeinschaft | einsatzleiter, fuhrpark | fahrgemeinschaft (module, `src/lib/roles.js:1311`) |
 |  roh | 2. Aendern | `src/modules/fahrgemeinschaft/repository.js:153` | `src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:214` | fahrgemeinschaft | einsatzleiter, fuhrpark | fahrgemeinschaft (module, `src/lib/roles.js:1311`) |
 |  roh | 3. Einsteigen | `src/modules/fahrgemeinschaft/repository.js:281` | `src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:236` | fahrgemeinschaft | einsatzleiter, fuhrpark | fahrgemeinschaft (module, `src/lib/roles.js:1311`) |
 |  roh | 4. Aussteigen | `src/modules/fahrgemeinschaft/repository.js:306` | `src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:441` | fahrgemeinschaft | einsatzleiter, fuhrpark | fahrgemeinschaft (module, `src/lib/roles.js:1311`) |
 |  roh | 5. Loeschen | `src/modules/fahrgemeinschaft/repository.js:230` | `src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:477` | fahrgemeinschaft | einsatzleiter, fuhrpark | fahrgemeinschaft (module, `src/lib/roles.js:1311`) |
 |  roh | 6. Wiederherstellen | `src/modules/fahrgemeinschaft/repository.js:353` | `src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:113` | fahrgemeinschaft | einsatzleiter, fuhrpark | fahrgemeinschaft (module, `src/lib/roles.js:1311`) |
-|  vorschlaege | 1. Speichern | `src/modules/fahrgemeinschaft/repository.js:699` | `src/legacy/App.jsx:898` | fahrgemeinschaft | einsatzleiter, fuhrpark | fahrgemeinschaft (module, `src/lib/roles.js:1311`) |
-|  vorschlaege | 2. Entfernen | `src/modules/fahrgemeinschaft/repository.js:743` | `src/legacy/App.jsx:16066` | fahrgemeinschaft | einsatzleiter, fuhrpark | fahrgemeinschaft (module, `src/lib/roles.js:1311`) |
+|  vorschlaege | 1. Speichern | `src/modules/fahrgemeinschaft/repository.js:701` | `src/legacy/App.jsx:898` | fahrgemeinschaft | einsatzleiter, fuhrpark | fahrgemeinschaft (module, `src/lib/roles.js:1311`) |
+|  vorschlaege | 2. Entfernen | `src/modules/fahrgemeinschaft/repository.js:746` | `src/modules/maDesign2/plan/Plan.jsx:729` | mitarbeiter | — | fahrgemeinschaft (module, `src/lib/roles.js:1311`) |
 
 ## Module fuhrpark
 
@@ -271,18 +271,18 @@
 | Koordination | 5. Todo Organisation Akzeptieren | `src/modules/koordination/repository.js:791` | `src/modules/koordination/components/TeamleiterBereich.jsx:1548` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
 | Koordination | 6. Todo Nachricht | `src/modules/koordination/repository.js:835` | `src/modules/koordination/components/TeamleiterBereich.jsx:925` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
 | Koordination | 7. Todo Loeschen | `src/modules/koordination/repository.js:872` | `src/modules/koordination/components/TeamleiterBereich.jsx:901` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
-| Koordination | 8. Uebernehmen | `src/modules/koordination/repository.js:960` | `src/legacy/App.jsx:2208` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
-| Koordination | 9. Ziel Rueckmelden | `src/modules/koordination/repository.js:1078` | `src/modules/koordination/components/MeineZiele.jsx:252` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
-| Koordination | 10. Ziel Status | `src/modules/koordination/repository.js:1126` | `src/modules/koordination/components/TeamleiterBereich.jsx:1351` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
-| Koordination | 11. Bericht Archivieren | `src/modules/koordination/repository.js:1438` | `src/modules/koordination/components/GfCockpit.jsx:873` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
-| Koordination | 12. Bericht Wiederherstellen | `src/modules/koordination/repository.js:1460` | `src/modules/koordination/components/GfCockpit.jsx:888` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
-| Koordination | 13. Bericht Status Setzen | `src/modules/koordination/repository.js:1503` | `src/modules/koordination/components/GfCockpit.jsx:823` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
-| Koordination | 14. Bericht Anlage Nachreichen | `src/modules/koordination/repository.js:1641` | `src/modules/koordination/components/GfCockpit.jsx:913` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
-| Koordination | 15. Bericht Anlage Entfernen | `src/modules/koordination/repository.js:1690` | `src/modules/koordination/components/GfCockpit.jsx:916` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
-| Koordination | 16. Bericht Loeschen | `src/modules/koordination/repository.js:1712` | `src/modules/koordination/components/GfCockpit.jsx:859` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
-| Koordination | 17. Entscheidung Aufschub Zuruecknehmen | `src/modules/koordination/repository.js:1923` | `src/modules/zwillingRegler/verhalten/GedaechtnisZwilling.jsx:45` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
-| Koordination | 18. Entscheidung Zuruecknehmen | `src/modules/koordination/repository.js:1953` | `src/modules/zwillingRegler/verhalten/GedaechtnisZwilling.jsx:46` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
-| Koordination | 19. Vor | `src/modules/koordination/repository.js:2089` | `src/legacy/App.jsx:14614` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
+| Koordination | 8. Uebernehmen | `src/modules/koordination/repository.js:963` | `src/legacy/App.jsx:2208` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
+| Koordination | 9. Ziel Rueckmelden | `src/modules/koordination/repository.js:1081` | `src/modules/koordination/components/MeineZiele.jsx:252` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
+| Koordination | 10. Ziel Status | `src/modules/koordination/repository.js:1129` | `src/modules/koordination/components/TeamleiterBereich.jsx:1351` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
+| Koordination | 11. Bericht Archivieren | `src/modules/koordination/repository.js:1441` | `src/modules/koordination/components/GfCockpit.jsx:873` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
+| Koordination | 12. Bericht Wiederherstellen | `src/modules/koordination/repository.js:1463` | `src/modules/koordination/components/GfCockpit.jsx:888` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
+| Koordination | 13. Bericht Status Setzen | `src/modules/koordination/repository.js:1506` | `src/modules/koordination/components/GfCockpit.jsx:823` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
+| Koordination | 14. Bericht Anlage Nachreichen | `src/modules/koordination/repository.js:1644` | `src/modules/koordination/components/GfCockpit.jsx:913` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
+| Koordination | 15. Bericht Anlage Entfernen | `src/modules/koordination/repository.js:1693` | `src/modules/koordination/components/GfCockpit.jsx:916` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
+| Koordination | 16. Bericht Loeschen | `src/modules/koordination/repository.js:1715` | `src/modules/koordination/components/GfCockpit.jsx:859` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
+| Koordination | 17. Entscheidung Aufschub Zuruecknehmen | `src/modules/koordination/repository.js:1926` | `src/modules/zwillingRegler/verhalten/GedaechtnisZwilling.jsx:45` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
+| Koordination | 18. Entscheidung Zuruecknehmen | `src/modules/koordination/repository.js:1956` | `src/modules/zwillingRegler/verhalten/GedaechtnisZwilling.jsx:46` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
+| Koordination | 19. Vor | `src/modules/koordination/repository.js:2092` | `src/legacy/App.jsx:14614` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
 
 ## Module kraftstoff
 
@@ -299,10 +299,11 @@
 | Kv | 9. Lohnabzug Ablehnen | `src/modules/kraftstoff/repository.js:2096` | `src/legacy/App.jsx:6010` | verwaltung | teamleiter, einsatzleiter, material, unterkunft, projektmanager | anschlaege (appelant, `src/legacy/App.jsx:6139`) |
 | Kv | 10. Erinnern | `src/modules/kraftstoff/repository.js:2539` | `src/legacy/App.jsx:13074` | kraftstoff | — | kraftstoff (module, `src/lib/roles.js:1255`) |
 | Kv | 11. Ablehnen | `src/modules/kraftstoff/repository.js:1625` | `src/legacy/App.jsx:6010` | verwaltung | teamleiter, einsatzleiter, material, unterkunft, projektmanager | anschlaege (appelant, `src/legacy/App.jsx:6139`) |
-| Lexoffice Status | 1. Lexoffice Freigeben | `src/modules/kraftstoff/lexofficeStatus.js:186` | `src/modules/kraftstoff/components/LexofficeStatus.jsx:141` | kraftstoff | — | kraftstoff (module, `src/lib/roles.js:1255`) |
-| Lexoffice Status | 2. Lexoffice Erneut Freigeben | `src/modules/kraftstoff/lexofficeStatus.js:202` | `src/modules/kraftstoff/components/LexofficeStatus.jsx:142` | kraftstoff | — | kraftstoff (module, `src/lib/roles.js:1255`) |
-| Lexoffice Status | 3. Lexoffice Bearbeiten | `src/modules/kraftstoff/lexofficeStatus.js:218` | `src/modules/kraftstoff/components/LexofficeStatus.jsx:143` | kraftstoff | — | kraftstoff (module, `src/lib/roles.js:1255`) |
-| Lexoffice Vorschau1214 | 1. Lexoffice Vorschau Senden | `src/modules/kraftstoff/lexofficeVorschau1214.js:146` | `src/modules/kraftstoff/components/LexofficeStatus.jsx:141` | kraftstoff | — | kraftstoff (module, `src/lib/roles.js:1255`) |
+| Lexoffice Status | 1. Lexoffice Freigeben | `src/modules/kraftstoff/lexofficeStatus.js:193` | `src/modules/kraftstoff/components/LexofficeStatus.jsx:153` | kraftstoff | — | kraftstoff (module, `src/lib/roles.js:1255`) |
+| Lexoffice Status | 2. Lexoffice Erneut Freigeben | `src/modules/kraftstoff/lexofficeStatus.js:209` | `src/modules/kraftstoff/components/LexofficeStatus.jsx:154` | kraftstoff | — | kraftstoff (module, `src/lib/roles.js:1255`) |
+| Lexoffice Status | 3. Lexoffice Wieder Bereit | `src/modules/kraftstoff/lexofficeStatus.js:225` | `src/modules/kraftstoff/components/LexofficeStatus.jsx:185` | kraftstoff | — | kraftstoff (module, `src/lib/roles.js:1255`) |
+| Lexoffice Status | 4. Lexoffice Bearbeiten | `src/modules/kraftstoff/lexofficeStatus.js:241` | `src/modules/kraftstoff/components/LexofficeStatus.jsx:155` | kraftstoff | — | kraftstoff (module, `src/lib/roles.js:1255`) |
+| Lexoffice Vorschau1214 | 1. Lexoffice Vorschau Senden | `src/modules/kraftstoff/lexofficeVorschau1214.js:146` | `src/modules/kraftstoff/components/LexofficeStatus.jsx:153` | kraftstoff | — | kraftstoff (module, `src/lib/roles.js:1255`) |
 | Kraftstoff | 1. Vor | `src/modules/kraftstoff/repository.js:3210` | `src/legacy/App.jsx:14614` | kraftstoff | — | kraftstoff (module, `src/lib/roles.js:1255`) |
 | Roh | 1. Anfrage Korrigieren | `src/modules/kraftstoff/maNachtraeglich.js:112` | `src/modules/maB3/TankNachtraeglich.jsx:122` | mitarbeiter | — | kraftstoff (module, `src/lib/roles.js:1255`) |
 | Roh | 2. Anfrage Zurueckziehen | `src/modules/kraftstoff/maNachtraeglich.js:143` | `src/modules/maB3/TankNachtraeglich.jsx:129` | mitarbeiter | — | kraftstoff (module, `src/lib/roles.js:1255`) |
@@ -350,14 +351,14 @@
 |  ketten Roh | 2. Schritt Wiederholen | `src/lib/ketten/repository.js:969` | `src/modules/ketten/components/ErsatzKetteHost.jsx:241` | einsatzleiter | teamleiter | kette (chemin du fichier, `src/lib/roles.js:1721`) |
 |  ketten Roh | 3. Abbrechen | `src/lib/ketten/repository.js:1088` | `src/modules/ketten/components/ErsatzKetteHost.jsx:267` | einsatzleiter | teamleiter | kette (chemin du fichier, `src/lib/roles.js:1721`) |
 |  ketten Roh | 4. Freigeben | `src/lib/ketten/repository.js:773` | `src/modules/ketten/components/ErsatzKetteHost.jsx:243` | einsatzleiter | teamleiter | kette (chemin du fichier, `src/lib/roles.js:1721`) |
-|  lehren Roh | 1. Lehre Schliessen | `src/lib/erfahrung/repository.js:182` | `src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:501` | teamleiter | — | erfahrung (chemin du fichier, `src/lib/roles.js:1740`) |
-|  lehren Roh | 2. Lehre Wiederoeffnen | `src/lib/erfahrung/repository.js:212` | `src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:507` | teamleiter | — | erfahrung (chemin du fichier, `src/lib/roles.js:1740`) |
-|  nk Roh | 1. Liste | `src/lib/audit/nichtkonformitaeten.js:519` | `src/modules/audit/components/AuditKennzahlen.jsx:67` | qm | teamleiter | nichtkonformitaet (fichier, `src/lib/audit/nichtkonformitaeten.js:391`) |
+|  lehren Roh | 1. Lehre Schliessen | `src/lib/erfahrung/repository.js:186` | `src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:501` | teamleiter | — | erfahrung (chemin du fichier, `src/lib/roles.js:1740`) |
+|  lehren Roh | 2. Lehre Wiederoeffnen | `src/lib/erfahrung/repository.js:217` | `src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:507` | teamleiter | — | erfahrung (chemin du fichier, `src/lib/roles.js:1740`) |
+|  nk Roh | 1. Liste | `src/lib/audit/nichtkonformitaeten.js:519` | `src/modules/audit/components/AuditKennzahlen.jsx:68` | qm | teamleiter | nichtkonformitaet (fichier, `src/lib/audit/nichtkonformitaeten.js:391`) |
 | Ablage | 1. Setze | `src/lib/dokument/ablage.js:245` | `src/modules/ln/components/LnPostfach.jsx:1282` | verwaltung | teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, lohn | dateien (chemin du fichier, `src/lib/roles.js:1338`) |
-| Backup | 1. Tabellen Fotografieren | `src/lib/backup.js:966` | `src/modules/diagnose/components/DiagnoseView.jsx:1091` | master | — | sonder.werksreset (fichier, `src/lib/backup.js:1045`) |
-| Backup | 2. Sicherung Ablegen | `src/lib/backup.js:1020` | `src/modules/diagnose/components/DiagnoseView.jsx:1091` | master | — | sonder.werksreset (fichier, `src/lib/backup.js:1045`) |
-| Backup | 3. Dashboards Zuruecksetzen | `src/lib/backup.js:1048` | `src/modules/diagnose/components/DiagnoseView.jsx:825` | master | — | sonder.werksreset (fichier, `src/lib/backup.js:1045`) |
-| Backup | 4. Backup Wiederherstellen | `src/lib/backup.js:1656` | `src/modules/diagnose/components/DiagnoseView.jsx:780` | master | — | sonder.werksreset (fichier, `src/lib/backup.js:1045`) |
+| Backup | 1. Tabellen Fotografieren | `src/lib/backup.js:967` | `src/modules/diagnose/components/DiagnoseView.jsx:1091` | master | — | sonder.werksreset (fichier, `src/lib/backup.js:1046`) |
+| Backup | 2. Sicherung Ablegen | `src/lib/backup.js:1021` | `src/modules/diagnose/components/DiagnoseView.jsx:1091` | master | — | sonder.werksreset (fichier, `src/lib/backup.js:1046`) |
+| Backup | 3. Dashboards Zuruecksetzen | `src/lib/backup.js:1049` | `src/modules/diagnose/components/DiagnoseView.jsx:825` | master | — | sonder.werksreset (fichier, `src/lib/backup.js:1046`) |
+| Backup | 4. Backup Wiederherstellen | `src/lib/backup.js:1657` | `src/modules/diagnose/components/DiagnoseView.jsx:780` | master | — | sonder.werksreset (fichier, `src/lib/backup.js:1046`) |
 | Baustelle Cascade | 1. Verwaiste Baustellendaten Bereinigen | `src/lib/baustelleCascade.js:3034` | `src/modules/diagnose/components/DiagnoseView.jsx:988` | einsatzleiter | — | plan (fichier, `src/lib/baustelleCascade.js:135`) |
 | Duplikation Schreiben | 1. Duplikation Schreiben | `src/lib/duplikationSchreiben.js:44` | `src/legacy/App.jsx:8605` | einsatzleiter | — | plan (chemin du fichier, `src/lib/roles.js:1096`) |
 | Files | 1. Save File | `src/lib/files.js:40` | `src/legacy/App.jsx:13858` | verwaltung | teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, lohn | dateien (chemin du fichier, `src/lib/roles.js:1338`) |
@@ -394,11 +395,11 @@
 |  roh | 3. Fragen | `src/modules/ln/klaerung.js:67` | `src/legacy/App.jsx:17226` | lnb | — | ln (module, `src/lib/roles.js:1159`) |
 |  roh | 4. Antworten | `src/modules/ln/klaerung.js:117` | `src/legacy/App.jsx:11705` | lnb | — | ln (module, `src/lib/roles.js:1159`) |
 |  roh | 5. Ln Drehen | `src/modules/ln/lnDrehen.js:74` | `src/modules/ln/components/LnDrehAnsicht.jsx:71` | lnb | — | ln (module, `src/lib/roles.js:1159`) |
-|  roh | 6. Entfernen | `src/modules/ln/erloesSchichtRepository.js:49` | `src/legacy/App.jsx:16066` | lnb | — | ln (module, `src/lib/roles.js:1159`) |
+|  roh | 6. Entfernen | `src/modules/ln/erloesSchichtRepository.js:49` | `src/modules/ln/components/ErloesSchirm.jsx:73` | lnb | — | ln (module, `src/lib/roles.js:1159`) |
 |  roh | 7. Abschliessen | `src/modules/ln/klaerung.js:146` | `src/modules/ln/components/EintragKarte.jsx:264` | lnb | — | ln (module, `src/lib/roles.js:1159`) |
 | Klaerung | 1. Vor | `src/modules/ln/klaerung.js:187` | `src/legacy/App.jsx:14614` | lnb | — | ln (module, `src/lib/roles.js:1159`) |
 | Kv | 1. Einreichen | `src/modules/ln/repository.js:71` | `src/legacy/App.jsx:21432` | lnb | — | ln (module, `src/lib/roles.js:1159`) |
-| Kv | 2. Entfernen | `src/modules/ln/repository.js:190` | `src/legacy/App.jsx:16066` | lnb | — | ln (module, `src/lib/roles.js:1159`) |
+| Kv | 2. Entfernen | `src/modules/ln/repository.js:190` | `src/modules/ln/components/SakraLnBereich.jsx:146` | lnb | — | ln (module, `src/lib/roles.js:1159`) |
 | Management | 1. T | `src/modules/ln/managementRepository.js:1511` | `src/modules/ln/components/LnManagementView.jsx:536` | lnb | — | ln (module, `src/lib/roles.js:1159`) |
 | Management | 2. Ln Art Setzen | `src/modules/ln/managementRepository.js:1692` | `src/modules/ln/components/EintragKarte.jsx:156` | lnb | — | ln (module, `src/lib/roles.js:1159`) |
 | Ln | 1. Spiegle Ln Rec | `src/modules/ln/repository.js:436` | `src/modules/ln/components/LnDrehAnsicht.jsx:71` | lnb | — | ln (module, `src/lib/roles.js:1159`) |
@@ -414,24 +415,25 @@
 | Kv | 4. Wort | `src/modules/material/repository.js:710` | `src/legacy/App.jsx:9280` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
 | Kv | 5. Inventar Speichern | `src/modules/material/repository.js:776` | `src/legacy/App.jsx:15548` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
 | Kv | 6. Inventar Loeschen | `src/modules/material/repository.js:869` | `src/legacy/App.jsx:15579` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
-| Kv | 7. Bewegung Buchen | `src/modules/material/repository.js:923` | `src/modules/material/components/MaterialMaBereich.jsx:584` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
+| Kv | 7. Bewegung Buchen | `src/modules/material/repository.js:923` | `src/modules/material/components/MaterialMaBereich.jsx:585` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
 | Kv | 8. Bewegung Loeschen | `src/modules/material/repository.js:1177` | `src/modules/material/components/MaterialVerfolgung.jsx:544` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
 | Kv | 9. Bewegungen Leeren | `src/modules/material/repository.js:1210` | `src/modules/material/components/MaterialVerfolgung.jsx:566` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
-| Kv | 10. Uebergabe Bestaetigen | `src/modules/material/repository.js:1256` | `src/modules/material/components/MaterialMaBereich.jsx:348` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
+| Kv | 10. Uebergabe Bestaetigen | `src/modules/material/repository.js:1256` | `src/modules/material/components/MaterialMaBereich.jsx:349` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
 | Kv | 11. Fehlschlag Verbuchen | `src/modules/material/repository.js:1412` | `src/modules/material/components/MaterialVerfolgung.jsx:179` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
 | Kv | 12. Fehlschlag Aufheben | `src/modules/material/repository.js:1534` | `src/modules/material/components/MaterialVerfolgung.jsx:1501` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
 | Kv | 13. Ausgabe Stornieren | `src/modules/material/repository.js:1758` | `src/modules/material/components/MaterialVerfolgung.jsx:508` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
 | Kv | 14. Qr Einzel Kategorie Setzen | `src/modules/material/repository.js:1823` | `src/modules/material/components/MaterialVerfolgung.jsx:1748` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
-| Kv | 15. Rueckgabe Einreichen | `src/modules/material/repository.js:1876` | `src/modules/material/components/MaterialMaBereich.jsx:596` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
+| Kv | 15. Rueckgabe Einreichen | `src/modules/material/repository.js:1876` | `src/modules/material/components/MaterialMaBereich.jsx:597` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
 | Kv | 16. Rueckgabe Entscheiden | `src/modules/material/repository.js:1928` | `src/modules/material/components/MaterialVerfolgung.jsx:664` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
-| Kv | 17. Rueckgabe Neu Entscheiden | `src/modules/material/repository.js:2058` | `src/modules/material/components/MaterialVerfolgung.jsx:687` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
-| Kv | 18. Bewegung Menge Korrigieren | `src/modules/material/repository.js:2185` | `src/modules/material/components/MaterialVerfolgung.jsx:729` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
-| Kv | 19. Storno Aufheben | `src/modules/material/repository.js:2470` | `src/modules/material/components/MaterialVerfolgung.jsx:768` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
-| Kv | 20. Verlust Feststellen | `src/modules/material/repository.js:2655` | `src/modules/material/components/VerlustMelden.jsx:76` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
-| Kv | 21. Verlust Nachtraeglich Stornieren | `src/modules/material/repository.js:2708` | `src/modules/material/components/VerlustMelden.jsx:95` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
-| Material | 1. S Set | `src/modules/material/repository.js:3231` | `src/legacy/App.jsx:1509` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
-| Material | 2. Lesen | `src/modules/material/repository.js:3763` | `src/legacy/App.jsx:4434` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
-| Verlust Ma Kv | 1. Verlust Ma Entscheiden | `src/modules/material/repository.js:3673` | `src/modules/material/components/VerlustMelden.jsx:146` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
+| Kv | 17. Rueckgabe Neu Entscheiden | `src/modules/material/repository.js:2075` | `src/modules/material/components/MaterialVerfolgung.jsx:687` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
+| Kv | 18. Bewegung Menge Korrigieren | `src/modules/material/repository.js:2202` | `src/modules/material/components/MaterialVerfolgung.jsx:729` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
+| Kv | 19. Storno Aufheben | `src/modules/material/repository.js:2487` | `src/modules/material/components/MaterialVerfolgung.jsx:768` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
+| Kv | 20. Verlust Feststellen | `src/modules/material/repository.js:2672` | `src/modules/material/components/VerlustMelden.jsx:78` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
+| Kv | 21. Verlust Nachtraeglich Stornieren | `src/modules/material/repository.js:2725` | `src/modules/material/components/VerlustMelden.jsx:97` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
+| Papierkorb1224 | 1. Wiederherstellen | `src/modules/material/papierkorb1224.js:60` | `src/modules/material/components/Papierkorb1224.jsx:21` | material | einsatzleiter | material (geste, `src/modules/material/papierkorb1224.js:62`) |
+| Material | 1. S Set | `src/modules/material/repository.js:3249` | `src/legacy/App.jsx:1509` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
+| Material | 2. Lesen | `src/modules/material/repository.js:3782` | `src/legacy/App.jsx:4434` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
+| Verlust Ma Kv | 1. Verlust Ma Entscheiden | `src/modules/material/repository.js:3692` | `src/modules/material/components/VerlustMelden.jsx:149` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
 
 ## Module notation
 
@@ -458,9 +460,9 @@
 | Kv | 2. Schreiben | `src/modules/notifications/repository.js:899` | `src/legacy/App.jsx:15984` | jedes | — | meldungen (module, `src/lib/roles.js:1748`) |
 | Kv | 3. Schreiben | `src/modules/notifications/repository.js:977` | `src/legacy/App.jsx:15984` | jedes | — | meldungen (module, `src/lib/roles.js:1748`) |
 | Kv | 4. Schreiben | `src/modules/notifications/repository.js:1038` | `src/legacy/App.jsx:15984` | jedes | — | meldungen (module, `src/lib/roles.js:1748`) |
-| Kv | 5. Entfernen | `src/modules/notifications/repository.js:853` | `src/legacy/App.jsx:16066` | jedes | — | meldungen (module, `src/lib/roles.js:1748`) |
+| Kv | 5. Entfernen | `src/modules/notifications/repository.js:853` | `src/modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx:66` | jedes | — | meldungen (module, `src/lib/roles.js:1748`) |
 | Nicht Stoeren | 1. Nicht Stoeren Setzen | `src/modules/notifications/nichtStoeren.js:27` | `src/modules/notifications/components/PushOptIn.jsx:143` | jedes | — | meldungen (module, `src/lib/roles.js:1748`) |
-| Notifications | 1. Senden | `src/modules/notifications/repository.js:2525` | `src/modules/dispoteam/komm/MaFaden.jsx:78` | mitarbeiter | — | meldungen (module, `src/lib/roles.js:1748`) |
+| Notifications | 1. Senden | `src/modules/notifications/repository.js:2583` | `src/modules/dispoteam/komm/MaFaden.jsx:78` | mitarbeiter | — | meldungen (module, `src/lib/roles.js:1748`) |
 | Notifications | 2. Glocken Nachholen | `src/modules/notifications/repository.js:43` | `src/legacy/App.jsx:1797` | jedes | — | meldungen (module, `src/lib/roles.js:1748`) |
 | Notifications | 3. Seede Demo Notifications | `src/modules/notifications/repository.js:205` | `src/legacy/App.jsx:1481` | jedes | — | meldungen (module, `src/lib/roles.js:1748`) |
 | Tables | 1. Letzte Lesemarkierung Zuruecknehmen | `src/modules/notifications/repository.js:1491` | `src/modules/notifications/components/NotificationBell.jsx:265` | jedes | — | meldungen (module, `src/lib/roles.js:1748`) |
@@ -536,24 +538,24 @@
 |  befunde | 1. Befund Anlegen | `src/modules/statistik/befunde.js:127` | `src/modules/statistik/components/Wirtschaft.jsx:353` | statistiker | — | kosten (module, `src/lib/roles.js:1374`) |
 |  befunde | 2. Befund Abschliessen | `src/modules/statistik/befunde.js:217` | `src/modules/statistik/components/Wirtschaft.jsx:755` | statistiker | — | kosten (module, `src/lib/roles.js:1374`) |
 |  befunde | 3. Aufgabe Verknuepfen | `src/modules/statistik/befunde.js:284` | `src/modules/statistik/components/Wirtschaft.jsx:728` | statistiker | — | kosten (module, `src/lib/roles.js:1374`) |
-|  entscheidungen | 1. Vorschlagen | `src/modules/statistik/entscheidungen.js:75` | `src/modules/statistik/components/WirtschaftCockpit.jsx:572` | statistiker | — | kosten (module, `src/lib/roles.js:1374`) |
-|  entscheidungen | 2. Korrigieren | `src/modules/statistik/entscheidungen.js:191` | `src/modules/statistik/components/WirtschaftCockpit.jsx:655` | statistiker | — | kosten (module, `src/lib/roles.js:1374`) |
-|  entscheidungen | 3. Wirkung Erfassen | `src/modules/statistik/entscheidungen.js:276` | `src/modules/statistik/components/WirtschaftCockpit.jsx:981` | statistiker | — | kosten (module, `src/lib/roles.js:1374`) |
+|  entscheidungen | 1. Vorschlagen | `src/modules/statistik/entscheidungen.js:75` | `src/modules/statistik/components/WirtschaftCockpit.jsx:573` | statistiker | — | kosten (module, `src/lib/roles.js:1374`) |
+|  entscheidungen | 2. Korrigieren | `src/modules/statistik/entscheidungen.js:191` | `src/modules/statistik/components/WirtschaftCockpit.jsx:656` | statistiker | — | kosten (module, `src/lib/roles.js:1374`) |
+|  entscheidungen | 3. Wirkung Erfassen | `src/modules/statistik/entscheidungen.js:276` | `src/modules/statistik/components/WirtschaftCockpit.jsx:982` | statistiker | — | kosten (module, `src/lib/roles.js:1374`) |
 |  regeln | 1. Setzen | `src/modules/statistik/entscheidungen.js:374` | `src/modules/statistik/components/WirtschaftCockpit.jsx:284` | statistiker | — | kosten (appelant, `src/modules/statistik/components/WirtschaftCockpit.jsx:296`) |
 |  regeln | 2. Zuruecksetzen | `src/modules/statistik/entscheidungen.js:411` | `src/modules/statistik/components/WirtschaftCockpit.jsx:314` | statistiker | — | kosten (module, `src/lib/roles.js:1374`) |
 | Kv | 1. Kostenmodell Setzen | `src/modules/statistik/repository.js:192` | `src/legacy/App.jsx:9693` | statistiker | — | kosten (module, `src/lib/roles.js:1374`) |
 | Kv | 2. Kostenmodell Zuruecksetzen | `src/modules/statistik/repository.js:238` | `src/legacy/App.jsx:9693` | statistiker | — | kosten (module, `src/lib/roles.js:1374`) |
 | Kv | 3. Zuordnung Setzen | `src/modules/statistik/repository.js:264` | `src/legacy/App.jsx:9693` | statistiker | — | kosten (module, `src/lib/roles.js:1374`) |
-| Kv | 4. Eigene Kosten Speichern | `src/modules/statistik/repository.js:584` | `src/modules/statistik/components/StatistikBereich.jsx:1537` | statistiker | — | kosten (module, `src/lib/roles.js:1374`) |
-| Kv | 5. Eigene Kosten Loeschen | `src/modules/statistik/repository.js:683` | `src/modules/statistik/components/StatistikBereich.jsx:1573` | statistiker | — | kosten (module, `src/lib/roles.js:1374`) |
-| Kv | 6. Eigene Kosten Wiederherstellen | `src/modules/statistik/repository.js:738` | `src/modules/statistik/components/StatistikBereich.jsx:1586` | statistiker | — | kosten (module, `src/lib/roles.js:1374`) |
+| Kv | 4. Eigene Kosten Speichern | `src/modules/statistik/repository.js:584` | `src/modules/statistik/components/StatistikBereich.jsx:1538` | statistiker | — | kosten (module, `src/lib/roles.js:1374`) |
+| Kv | 5. Eigene Kosten Loeschen | `src/modules/statistik/repository.js:683` | `src/modules/statistik/components/StatistikBereich.jsx:1574` | statistiker | — | kosten (module, `src/lib/roles.js:1374`) |
+| Kv | 6. Eigene Kosten Wiederherstellen | `src/modules/statistik/repository.js:738` | `src/modules/statistik/components/StatistikBereich.jsx:1587` | statistiker | — | kosten (module, `src/lib/roles.js:1374`) |
 | Statistik | 1. Datev Einstellungen Setzen | `src/modules/statistik/repository.js:996` | `src/modules/statistik/components/DatevEinstellungen.jsx:40` | statistiker | — | kosten (module, `src/lib/roles.js:1374`) |
 
 ## Module tagesbericht
 
 | Ablauf | Schritt | geste (fichier:ligne) | écran | profil | peut aussi | droit |
 |---|---|---|---|---|---|---|
-| Ablauf | 1. Schreiben | `src/modules/tagesbericht/ablaufRepository.js:85` | `src/modules/tagesbericht/components/AblaufVerwaltung.jsx:153` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
+| Ablauf | 1. Schreiben | `src/modules/tagesbericht/ablaufRepository.js:85` | `src/modules/tagesbericht/components/AblaufVerwaltung.jsx:154` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
 | Anhang | 1. Archivieren | `src/modules/tagesbericht/anhangRepository.js:138` | `src/modules/tagesbericht/components/AnhaengeBlock.jsx:92` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
 | Dialog | 1. Punkte Offen | `src/modules/tagesbericht/dialogRepository.js:101` | `src/modules/tagesbericht/components/NurLesen.jsx:19` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
 | Einstufung | 1. Einstufen | `src/modules/tagesbericht/netzVorschlaege.js:477` | `src/modules/tagesbericht/components/NetzSchutzEinstufung.jsx:83` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
@@ -566,8 +568,8 @@
 | Kette | 1. Anwenden | `src/modules/tagesbericht/zwillingEskalation.js:50` | `src/modules/tagesbericht/components/EskalationKetteTeil.jsx:141` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
 | Kette | 2. Zurueck | `src/modules/tagesbericht/zwillingEskalation.js:55` | `src/modules/tagesbericht/components/EskalationKetteTeil.jsx:155` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
 | Leitung | 1. Entscheiden | `src/modules/tagesbericht/netzVorschlaege.js:508` | `src/modules/tagesbericht/components/EntlastungKarte.jsx:118` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
-| Lernen | 1. Annehmen | `src/modules/tagesbericht/repository.js:454` | `src/modules/tagesbericht/components/NetzCockpit.jsx:226` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
-| Lernen | 2. Ablehnen | `src/modules/tagesbericht/repository.js:478` | `src/modules/tagesbericht/components/PersonLeser.jsx:77` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
+| Lernen | 1. Annehmen | `src/modules/tagesbericht/repository.js:421` | `src/modules/tagesbericht/components/NetzCockpit.jsx:226` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
+| Lernen | 2. Ablehnen | `src/modules/tagesbericht/repository.js:445` | `src/modules/tagesbericht/components/PersonLeser.jsx:77` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
 | Netz | 1. Entscheiden | `src/modules/tagesbericht/netzVorschlaege.js:63` | `src/modules/tagesbericht/components/EntlastungKarte.jsx:118` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
 | Quittung | 1. Quittieren | `src/modules/tagesbericht/uebergabeQuittung.js:79` | `src/modules/tagesbericht/components/UebergabeNotiz.jsx:48` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
 | Reglage | 1. Anwenden | `src/modules/tagesbericht/rejeuReglageDienst.js:53` | `src/modules/tagesbericht/components/NetzRegelTest.jsx:247` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
@@ -586,18 +588,18 @@
 | Steuerung | 4. Zurueck | `src/modules/tagesbericht/netzVorschlaege.js:443` | `src/modules/planspiel1215/host/pupitre/MotorPult.jsx:25` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
 | Stufe3 | 1. Uebernehmen | `src/modules/tagesbericht/stufe3Vorschlag.js:104` | `src/modules/tagesbericht/components/Stufe3VorschlagKarte.jsx:110` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
 | Stufe3 | 2. Zuruecksetzen | `src/modules/tagesbericht/stufe3Vorschlag.js:110` | `src/modules/tagesbericht/components/Stufe3VorschlagKarte.jsx:122` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
-| Tagesbericht | 1. Stamm Schreiben | `src/modules/tagesbericht/repository.js:237` | `src/modules/tagesbericht/components/StammEditor.jsx:165` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
-| Tagesbericht | 2. Erinnern | `src/modules/tagesbericht/repository.js:249` | `src/modules/tagesbericht/components/ErfassungsStand.jsx:63` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
-| Tagesbericht | 3. Zahl | `src/modules/tagesbericht/repository.js:297` | `src/modules/tagesbericht/components/NetzCockpit.jsx:370` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
-| Tagesbericht | 4. Auftrag Abteilung Setzen | `src/modules/tagesbericht/repository.js:335` | `src/modules/tagesbericht/components/AuftraegeLeitung.jsx:98` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
-| Tagesbericht | 5. Auftrag Anlegen | `src/modules/tagesbericht/repository.js:341` | `src/modules/tagesbericht/components/AuftraegeLeitung.jsx:114` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
-| Tagesbericht | 6. Mein Zwilling Profil Lesen | `src/modules/tagesbericht/repository.js:360` | `src/modules/tagesbericht/components/MeinZwilling.jsx:74` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
-| Tagesbericht | 7. Auftrag Uebernehmen | `src/modules/tagesbericht/repository.js:370` | `src/modules/tagesbericht/components/MeinZwilling.jsx:123` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
+| Tagesbericht | 1. Stamm Schreiben | `src/modules/tagesbericht/repository.js:204` | `src/modules/tagesbericht/components/StammEditor.jsx:165` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
+| Tagesbericht | 2. Erinnern | `src/modules/tagesbericht/repository.js:216` | `src/modules/tagesbericht/components/ErfassungsStand.jsx:63` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
+| Tagesbericht | 3. Zahl | `src/modules/tagesbericht/repository.js:264` | `src/modules/tagesbericht/components/NetzCockpit.jsx:370` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
+| Tagesbericht | 4. Auftrag Abteilung Setzen | `src/modules/tagesbericht/repository.js:302` | `src/modules/tagesbericht/components/AuftraegeLeitung.jsx:98` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
+| Tagesbericht | 5. Auftrag Anlegen | `src/modules/tagesbericht/repository.js:308` | `src/modules/tagesbericht/components/AuftraegeLeitung.jsx:114` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
+| Tagesbericht | 6. Mein Zwilling Profil Lesen | `src/modules/tagesbericht/repository.js:327` | `src/modules/tagesbericht/components/MeinZwilling.jsx:74` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
+| Tagesbericht | 7. Auftrag Uebernehmen | `src/modules/tagesbericht/repository.js:337` | `src/modules/tagesbericht/components/MeinZwilling.jsx:123` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
 | Uebergabe | 1. Schreiben | `src/modules/tagesbericht/uebergabe.js:80` | `src/modules/tagesbericht/components/UebergabeNotiz.jsx:85` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
 | Verantwortung | 1. Anwenden | `src/modules/tagesbericht/zwillingEskalationVerantwortung.js:51` | `src/modules/tagesbericht/components/EskalationVerantwortungKarte.jsx:131` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
 | Verantwortung | 2. Zurueck | `src/modules/tagesbericht/zwillingEskalationVerantwortung.js:56` | `src/modules/tagesbericht/components/EskalationVerantwortungKarte.jsx:142` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
 | Verbindungen | 1. Entscheiden | `src/modules/tagesbericht/netzVorschlaege.js:392` | `src/modules/tagesbericht/components/EntlastungKarte.jsx:118` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
-| Vertretung Rpc | 1. Kann Nicht | `src/modules/tagesbericht/repository.js:532` | `src/modules/tagesbericht/components/MeineVertretung.jsx:292` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
+| Vertretung Rpc | 1. Kann Nicht | `src/modules/tagesbericht/repository.js:499` | `src/modules/tagesbericht/components/MeineVertretung.jsx:292` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
 | Zielgespraech Termin | 1. Termin Vorschlagen | `src/modules/tagesbericht/zielgespraechTermin.js:82` | `src/modules/tagesbericht/components/ZielgespraechTermin.jsx:41` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
 
 ## Module unterkunft
@@ -605,31 +607,32 @@
 | Ablauf | Schritt | geste (fichier:ligne) | écran | profil | peut aussi | droit |
 |---|---|---|---|---|---|---|
 |  marken | 1. Setzen | `src/modules/unterkunft/elMarke.js:77` | `src/legacy/App.jsx:14702` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
-|  regeln | 1. Setzen | `src/modules/unterkunft/repository.js:1993` | `src/legacy/App.jsx:14702` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
+|  regeln | 1. Setzen | `src/modules/unterkunft/repository.js:2005` | `src/legacy/App.jsx:14702` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
 |  roh | 1. Anlegen | `src/modules/unterkunft/repository.js:147` | `src/legacy/App.jsx:4902` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
 |  roh | 2. Aendern | `src/modules/unterkunft/repository.js:183` | `src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:214` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
-|  roh | 3. Belegung Aendern | `src/modules/unterkunft/repository.js:510` | `src/modules/unterkunft/components/UnterkunftHaeuser.jsx:335` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
-|  roh | 4. Wer | `src/modules/unterkunft/repository.js:599` | `src/legacy/App.jsx:3902` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
-|  roh | 5. Zahlung Loeschen | `src/modules/unterkunft/repository.js:718` | `src/modules/unterkunft/components/UnterkunftHaeuser.jsx:658` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
-|  roh | 6. Belegung Wieder Oeffnen | `src/modules/unterkunft/repository.js:806` | `src/modules/unterkunft/components/UnterkunftHaeuser.jsx:615` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
-|  roh | 7. Nachfass Bestaetigen | `src/modules/unterkunft/repository.js:863` | `src/modules/unterkunft/components/UnterkunftUebersicht.jsx:283` | unterkunft | einsatzleiter, verwaltung | unterkunft (geste, `src/modules/unterkunft/repository.js:865`) |
-|  roh | 8. Freigeben | `src/modules/unterkunft/repository.js:740` | `src/modules/unterkunft/components/UnterkunftHaeuser.jsx:591` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
+|  roh | 3. Belegung Aendern | `src/modules/unterkunft/repository.js:521` | `src/modules/unterkunft/components/UnterkunftHaeuser.jsx:335` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
+|  roh | 4. Wer | `src/modules/unterkunft/repository.js:610` | `src/legacy/App.jsx:3902` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
+|  roh | 5. Zahlung Loeschen | `src/modules/unterkunft/repository.js:729` | `src/modules/unterkunft/components/UnterkunftHaeuser.jsx:658` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
+|  roh | 6. Belegung Wieder Oeffnen | `src/modules/unterkunft/repository.js:817` | `src/modules/unterkunft/components/UnterkunftHaeuser.jsx:615` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
+|  roh | 7. Nachfass Bestaetigen | `src/modules/unterkunft/repository.js:874` | `src/modules/unterkunft/components/UnterkunftUebersicht.jsx:283` | unterkunft | einsatzleiter, verwaltung | unterkunft (geste, `src/modules/unterkunft/repository.js:876`) |
+|  roh | 8. Freigeben | `src/modules/unterkunft/repository.js:751` | `src/modules/unterkunft/components/UnterkunftHaeuser.jsx:591` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
 |  roh | 9. Loeschen | `src/modules/unterkunft/repository.js:228` | `src/modules/einsatzsteuerung/components/SaatPanel.jsx:247` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
-|  vertraege | 1. Anlegen | `src/modules/unterkunft/repository.js:1512` | `src/legacy/App.jsx:4902` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
-|  vertraege | 2. Aendern | `src/modules/unterkunft/repository.js:1553` | `src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:214` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
-|  vertraege | 3. Wieder Oeffnen | `src/modules/unterkunft/repository.js:1589` | `src/legacy/App.jsx:4936` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
-|  vertraege | 4. Beenden | `src/modules/unterkunft/repository.js:1621` | `src/modules/unterkunft/components/UnterkunftVertraege.jsx:90` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
-|  vertraege | 5. Stornieren | `src/modules/unterkunft/repository.js:1684` | `src/modules/unterkunft/components/UnterkunftVertraege.jsx:106` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
-|  zahlungen Neu | 1. Erfassen | `src/modules/unterkunft/repository.js:1809` | `src/legacy/App.jsx:13314` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
-|  zahlungen Neu | 2. Klaerung | `src/modules/unterkunft/repository.js:1876` | `src/modules/unterkunft/components/UnterkunftVertraege.jsx:185` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
-|  zahlungen Neu | 3. Korrigieren | `src/modules/unterkunft/repository.js:1906` | `src/modules/unterkunft/components/UnterkunftVertraege.jsx:226` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
-|  zahlungen Neu | 4. Loeschen | `src/modules/unterkunft/repository.js:1959` | `src/modules/einsatzsteuerung/components/SaatPanel.jsx:247` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
-|  zuordnungen | 1. Anlegen | `src/modules/unterkunft/repository.js:1289` | `src/legacy/App.jsx:4902` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
-|  zuordnungen | 2. Aendern | `src/modules/unterkunft/repository.js:1343` | `src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:214` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
-|  zuordnungen | 3. Wieder Oeffnen | `src/modules/unterkunft/repository.js:1460` | `src/legacy/App.jsx:4936` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
-|  zuordnungen | 4. Beenden | `src/modules/unterkunft/repository.js:1372` | `src/modules/unterkunft/components/UnterkunftVertraege.jsx:90` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
-| Unterkunft | 1. Unterkunft Problem Uebernehmen | `src/modules/unterkunft/repository.js:2654` | `src/modules/unterkunft/components/UkProbleme.jsx:41` | unterkunft | einsatzleiter, verwaltung | unterkunft (geste, `src/modules/unterkunft/repository.js:2655`) |
-| Unterkunft | 2. Unterkunft Problem Erledigen | `src/modules/unterkunft/repository.js:2673` | `src/modules/unterkunft/components/UkProbleme.jsx:31` | unterkunft | einsatzleiter, verwaltung | unterkunft (geste, `src/modules/unterkunft/repository.js:2674`) |
+|  vertraege | 1. Anlegen | `src/modules/unterkunft/repository.js:1524` | `src/legacy/App.jsx:4902` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
+|  vertraege | 2. Aendern | `src/modules/unterkunft/repository.js:1565` | `src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:214` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
+|  vertraege | 3. Wieder Oeffnen | `src/modules/unterkunft/repository.js:1601` | `src/legacy/App.jsx:4936` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
+|  vertraege | 4. Beenden | `src/modules/unterkunft/repository.js:1633` | `src/modules/unterkunft/components/UnterkunftVertraege.jsx:90` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
+|  vertraege | 5. Stornieren | `src/modules/unterkunft/repository.js:1696` | `src/modules/unterkunft/components/UnterkunftVertraege.jsx:106` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
+|  zahlungen Neu | 1. Erfassen | `src/modules/unterkunft/repository.js:1821` | `src/legacy/App.jsx:13314` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
+|  zahlungen Neu | 2. Klaerung | `src/modules/unterkunft/repository.js:1888` | `src/modules/unterkunft/components/UnterkunftVertraege.jsx:185` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
+|  zahlungen Neu | 3. Korrigieren | `src/modules/unterkunft/repository.js:1918` | `src/modules/unterkunft/components/UnterkunftVertraege.jsx:226` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
+|  zahlungen Neu | 4. Loeschen | `src/modules/unterkunft/repository.js:1971` | `src/modules/einsatzsteuerung/components/SaatPanel.jsx:247` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
+|  zuordnungen | 1. Anlegen | `src/modules/unterkunft/repository.js:1301` | `src/legacy/App.jsx:4902` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
+|  zuordnungen | 2. Aendern | `src/modules/unterkunft/repository.js:1355` | `src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:214` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
+|  zuordnungen | 3. Wieder Oeffnen | `src/modules/unterkunft/repository.js:1472` | `src/legacy/App.jsx:4936` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
+|  zuordnungen | 4. Beenden | `src/modules/unterkunft/repository.js:1384` | `src/modules/unterkunft/components/UnterkunftVertraege.jsx:90` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
+| Papierkorb1224 | 1. Haus In Den Korb | `src/modules/unterkunft/papierkorb1224.js:44` | `src/modules/einsatzsteuerung/components/SaatPanel.jsx:247` | unterkunft | einsatzleiter, verwaltung | unterkunft (geste, `src/modules/unterkunft/papierkorb1224.js:67`) |
+| Unterkunft | 1. Unterkunft Problem Uebernehmen | `src/modules/unterkunft/repository.js:2666` | `src/modules/unterkunft/components/UkProbleme.jsx:41` | unterkunft | einsatzleiter, verwaltung | unterkunft (geste, `src/modules/unterkunft/repository.js:2667`) |
+| Unterkunft | 2. Unterkunft Problem Erledigen | `src/modules/unterkunft/repository.js:2685` | `src/modules/unterkunft/components/UkProbleme.jsx:31` | unterkunft | einsatzleiter, verwaltung | unterkunft (geste, `src/modules/unterkunft/repository.js:2686`) |
 
 ## Module v2
 
@@ -657,22 +660,23 @@
 | Kv | 12. Schulung Speichern | `src/modules/verwaltung/repository.js:1790` | `src/modules/verwaltung/components/VerwaltungBereich.jsx:1522` | verwaltung | — | verwaltung (module, `src/lib/roles.js:1746`) |
 | Kv | 13. Schulung Loeschen | `src/modules/verwaltung/repository.js:1934` | `src/modules/verwaltung/components/VerwaltungBereich.jsx:1553` | verwaltung | — | verwaltung (module, `src/lib/roles.js:1746`) |
 | Kv | 14. Schulung Wiederherstellen | `src/modules/verwaltung/repository.js:1967` | `src/modules/verwaltung/components/VerwaltungBereich.jsx:1721` | verwaltung | — | verwaltung (module, `src/lib/roles.js:1746`) |
-| Kv | 15. Urlaub Vorlage Setzen | `src/modules/verwaltung/repository.js:2451` | `src/modules/verwaltung/components/VerwaltungBereich.jsx:1788` | verwaltung | — | verwaltung (module, `src/lib/roles.js:1746`) |
-| Kv | 16. Urlaub Vorlage Entfernen | `src/modules/verwaltung/repository.js:2485` | `src/modules/verwaltung/components/VerwaltungBereich.jsx:1932` | verwaltung | — | verwaltung (module, `src/lib/roles.js:1746`) |
-| Kv | 17. Uebertrag Verfall Buchen | `src/modules/verwaltung/repository.js:2510` | `src/modules/verwaltung/components/VerwaltungBereich.jsx:1830` | verwaltung | — | verwaltung (module, `src/lib/roles.js:1746`) |
-| Kv | 18. Uebertrag Verfall Aufheben | `src/modules/verwaltung/repository.js:2536` | `src/modules/verwaltung/components/VerwaltungBereich.jsx:2165` | verwaltung | — | verwaltung (module, `src/lib/roles.js:1746`) |
-| Kv | 19. Kosten Speichern | `src/modules/verwaltung/repository.js:2874` | `src/modules/verwaltung/components/VerwaltungBereich.jsx:2207` | verwaltung | — | verwaltung (module, `src/lib/roles.js:1746`) |
-| Kv | 20. Kosten Loeschen | `src/modules/verwaltung/repository.js:2938` | `src/modules/verwaltung/components/VerwaltungBereich.jsx:2249` | verwaltung | — | verwaltung (module, `src/lib/roles.js:1746`) |
-| Kv | 21. Kosten Wiederherstellen | `src/modules/verwaltung/repository.js:2987` | `src/modules/verwaltung/components/VerwaltungBereich.jsx:2454` | verwaltung | — | verwaltung (module, `src/lib/roles.js:1746`) |
-| Kv | 22. Funktionen Setzen | `src/modules/verwaltung/repository.js:3027` | `src/modules/verwaltung/components/VerwaltungBereich.jsx:1099` | verwaltung | — | verwaltung (module, `src/lib/roles.js:1746`) |
-| Kv | 23. Psa Artikel Speichern | `src/modules/verwaltung/repository.js:3069` | `src/modules/verwaltung/components/VerwaltungBereich.jsx:2713` | verwaltung | — | verwaltung (module, `src/lib/roles.js:1746`) |
-| Kv | 24. Psa Artikel Loeschen | `src/modules/verwaltung/repository.js:3125` | `src/modules/verwaltung/components/VerwaltungBereich.jsx:2731` | verwaltung | — | verwaltung (module, `src/lib/roles.js:1746`) |
-| Kv | 25. Psa Artikel Wiederherstellen | `src/modules/verwaltung/repository.js:3149` | `src/modules/verwaltung/components/VerwaltungBereich.jsx:2961` | verwaltung | — | verwaltung (module, `src/lib/roles.js:1746`) |
-| Kv | 26. Psa Bestellung Speichern | `src/modules/verwaltung/repository.js:3180` | `src/modules/verwaltung/components/VerwaltungBereich.jsx:2736` | verwaltung | — | verwaltung (module, `src/lib/roles.js:1746`) |
-| Kv | 27. Psa Bestellung Liefern | `src/modules/verwaltung/repository.js:3221` | `src/modules/verwaltung/components/VerwaltungBereich.jsx:2743` | verwaltung | — | verwaltung (module, `src/lib/roles.js:1746`) |
-| Kv | 28. Psa Lieferung Stornieren | `src/modules/verwaltung/repository.js:3263` | `src/modules/verwaltung/components/VerwaltungBereich.jsx:2933` | verwaltung | — | verwaltung (module, `src/lib/roles.js:1746`) |
-| Kv | 29. Psa Bestellung Loeschen | `src/modules/verwaltung/repository.js:3299` | `src/modules/verwaltung/components/VerwaltungBereich.jsx:2760` | verwaltung | — | verwaltung (module, `src/lib/roles.js:1746`) |
-| Kv | 30. Psa Bestellung Wiederherstellen | `src/modules/verwaltung/repository.js:3361` | `src/modules/verwaltung/components/VerwaltungBereich.jsx:2985` | verwaltung | — | verwaltung (module, `src/lib/roles.js:1746`) |
+| Kv | 15. Einsatz Freigabe Zurueckziehen | `src/modules/verwaltung/repository.js:2396` | `src/modules/assistent/components/AssistentFrage.jsx:596` | verwaltung | — | verwaltung (module, `src/lib/roles.js:1746`) |
+| Kv | 16. Urlaub Vorlage Setzen | `src/modules/verwaltung/repository.js:2451` | `src/modules/verwaltung/components/VerwaltungBereich.jsx:1788` | verwaltung | — | verwaltung (module, `src/lib/roles.js:1746`) |
+| Kv | 17. Urlaub Vorlage Entfernen | `src/modules/verwaltung/repository.js:2485` | `src/modules/verwaltung/components/VerwaltungBereich.jsx:1932` | verwaltung | — | verwaltung (module, `src/lib/roles.js:1746`) |
+| Kv | 18. Uebertrag Verfall Buchen | `src/modules/verwaltung/repository.js:2510` | `src/modules/verwaltung/components/VerwaltungBereich.jsx:1830` | verwaltung | — | verwaltung (module, `src/lib/roles.js:1746`) |
+| Kv | 19. Uebertrag Verfall Aufheben | `src/modules/verwaltung/repository.js:2536` | `src/modules/verwaltung/components/VerwaltungBereich.jsx:2165` | verwaltung | — | verwaltung (module, `src/lib/roles.js:1746`) |
+| Kv | 20. Kosten Speichern | `src/modules/verwaltung/repository.js:2874` | `src/modules/verwaltung/components/VerwaltungBereich.jsx:2207` | verwaltung | — | verwaltung (module, `src/lib/roles.js:1746`) |
+| Kv | 21. Kosten Loeschen | `src/modules/verwaltung/repository.js:2938` | `src/modules/verwaltung/components/VerwaltungBereich.jsx:2249` | verwaltung | — | verwaltung (module, `src/lib/roles.js:1746`) |
+| Kv | 22. Kosten Wiederherstellen | `src/modules/verwaltung/repository.js:2987` | `src/modules/verwaltung/components/VerwaltungBereich.jsx:2454` | verwaltung | — | verwaltung (module, `src/lib/roles.js:1746`) |
+| Kv | 23. Funktionen Setzen | `src/modules/verwaltung/repository.js:3027` | `src/modules/verwaltung/components/VerwaltungBereich.jsx:1099` | verwaltung | — | verwaltung (module, `src/lib/roles.js:1746`) |
+| Kv | 24. Psa Artikel Speichern | `src/modules/verwaltung/repository.js:3069` | `src/modules/verwaltung/components/VerwaltungBereich.jsx:2713` | verwaltung | — | verwaltung (module, `src/lib/roles.js:1746`) |
+| Kv | 25. Psa Artikel Loeschen | `src/modules/verwaltung/repository.js:3125` | `src/modules/verwaltung/components/VerwaltungBereich.jsx:2731` | verwaltung | — | verwaltung (module, `src/lib/roles.js:1746`) |
+| Kv | 26. Psa Artikel Wiederherstellen | `src/modules/verwaltung/repository.js:3149` | `src/modules/verwaltung/components/VerwaltungBereich.jsx:2961` | verwaltung | — | verwaltung (module, `src/lib/roles.js:1746`) |
+| Kv | 27. Psa Bestellung Speichern | `src/modules/verwaltung/repository.js:3180` | `src/modules/verwaltung/components/VerwaltungBereich.jsx:2736` | verwaltung | — | verwaltung (module, `src/lib/roles.js:1746`) |
+| Kv | 28. Psa Bestellung Liefern | `src/modules/verwaltung/repository.js:3221` | `src/modules/verwaltung/components/VerwaltungBereich.jsx:2743` | verwaltung | — | verwaltung (module, `src/lib/roles.js:1746`) |
+| Kv | 29. Psa Lieferung Stornieren | `src/modules/verwaltung/repository.js:3263` | `src/modules/verwaltung/components/VerwaltungBereich.jsx:2933` | verwaltung | — | verwaltung (module, `src/lib/roles.js:1746`) |
+| Kv | 30. Psa Bestellung Loeschen | `src/modules/verwaltung/repository.js:3299` | `src/modules/verwaltung/components/VerwaltungBereich.jsx:2760` | verwaltung | — | verwaltung (module, `src/lib/roles.js:1746`) |
+| Kv | 31. Psa Bestellung Wiederherstellen | `src/modules/verwaltung/repository.js:3361` | `src/modules/verwaltung/components/VerwaltungBereich.jsx:2985` | verwaltung | — | verwaltung (module, `src/lib/roles.js:1746`) |
 | Psa Ausgabe Bestand | 1. Psa Artikel Ausgabe Buchen Kv | `src/modules/verwaltung/psaAusgabeBestand.js:175` | `src/modules/verwaltung/components/VerwaltungBereich.jsx:2743` | verwaltung | — | verwaltung (module, `src/lib/roles.js:1746`) |
 
 ## Module zeitbefund

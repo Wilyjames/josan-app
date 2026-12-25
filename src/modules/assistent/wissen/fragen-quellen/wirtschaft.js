@@ -30,6 +30,11 @@ export const QUELLEN = {
     const [geld, stunden] = await Promise.all([geldJa ? import("../../../statistik/zeitraumLesen1224.js").then((m) => m.zeitraeumeLesen({ zeiten, jePerson: siehtLohnJePerson(drole), positionen: spec.je === "art" })) : {}, stdJa ? import("../../../statistik/stundenZeit1224.js").then((m) => m.stundenLesen({ zeiten, heute })) : {}]);
     return geld && stunden ? { geld, stunden } : null;
   },
+  /** Z2 25.12 : Krankenstand, Unfälle, Kosten je Fahrzeug, Zahlungsdauer oder Schichtliste (wi-f36) ; die Rechte prüft die Tür der Statistik. */
+  async betriebZahlen(ctx, f) {
+    const { betriebFrage, betriebZeiten } = await import("../../../../lib/assistent/wissen/fragen/betriebFrage1225.js"), s = f.betrieb || betriebFrage(f); if (!s) return null; const { betriebLesen } = await import("../../../statistik/betriebLesen1225.js"), n = (art) => (s.namen.find((x) => x.art === art) || {}).n || null;
+    return (await betriebLesen({ drole: ctx && ctx.drole, themen: [s.thema], zeiten: betriebZeiten(s, f.zeit.heute), heute: f.zeit.heute, wer: s.thema === "schichten" ? { person: s.person, baustelle: n("baustelle"), kunde: n("kunde") } : {} }))[s.thema];
+  },
   /** Z0 24.12 (Recht 9) : die Mieten mit den Preisen, die der Server DIESEM Konto gibt (mietpreise1224.js) ; ohne Kaution, ohne Vermieter, ohne Mietschein. */
   async mietmaterial() {
     const [{ sGetStand }, { mitMietpreisen }] = await Promise.all([import("../../../../lib/storage.js"), import("../../../statistik/mietpreise1224.js")]);
