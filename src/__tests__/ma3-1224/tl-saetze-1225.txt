@@ -24,7 +24,7 @@ frist,frist-das|kann die aufgabe bis donnerstag warten
 ablehnen|die aufgabe ist nicht meine, lehn ab
 ablehnen|aufgabe ablehnen, keine zeit
 krank_eintragen,krank_gesagt,aufgabe|max ist krank
-krank_eintragen,krank_gesagt,aufgabe|max muster hat sich krank gemeldet bis freitag
+krank_eintragen,krank_gesagt,krank_lang,aufgabe|max muster hat sich krank gemeldet bis freitag
 krank_eintragen,krank_gesagt,aufgabe|trag max krank ein für morgen
 krank_eintragen,krank_gesagt,aufgabe|anna is krank heute kommt net
 krank_eintragen,krank_gesagt,aufgabe|ben ist ab morgen krank geschrieben

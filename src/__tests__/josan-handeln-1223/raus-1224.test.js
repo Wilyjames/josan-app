@@ -25,7 +25,7 @@ it("die Sätze treffen die richtige Karte, andere nicht", () => {
   expect(kurzSatz("Setz Max morgen in Kandel ein")).toEqual({ satz: "Plane Max morgen in Kandel ein" });
 });
 it("aus dem Plan : nur die Namen gehen, die Person bekommt Bescheid, das Rückgängig stellt alles her", async () => {
-  const vorher = structuredClone(weeks), k = await lies("Nimm Max am 28.12.2026 aus dem Plan"); expect(k.zeilen).toEqual([["Person", "Max Muster"], ["Wann", "28.12.2026"], ["Baustelle", "Hanau (SIPO)"]]); expect(k.schritt.porte).toBe("planSchreiben");
+  const vorher = structuredClone(weeks), k = await lies("Nimm Max am 28.12.2026 aus dem Plan"); expect(k.zeilen).toEqual([["Person", "Max Muster"], ["Wann", "28.12.2026"], ["Baustelle", "Hanau (SIPO)"], ["Was", "Aus dem Plan herausnehmen"]]); expect(k.schritt.porte).toBe("planSchreiben");
   const r = await planSchreibenTuer(h)({ ...k.schritt.args, von }); expect([Z(0).gemeldet, Z(0).abgerechnet, Z(0).maId, Z(0).funktion, Z(0).auto]).toEqual(["", "", "", "SIPO", true]); expect(weeks[0].blocks[0].pers[0].perDay[1].gemeldet).toBe("Max Muster");
   expect(post.map((n) => [n.an, n.typ])).toEqual([["ma:m1", "schicht_entfernt"]]); expect(spur.map((s) => [s.aktion, s.vorher, s.nachher, s.details.freigegebenVon])).toEqual([["schicht_entfernt", "Max Muster", null, von]]);
   await planZuruecknehmenTuer(h)({ ergebnis: r, von }); expect(weeks).toEqual(vorher);

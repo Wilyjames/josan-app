@@ -1739,8 +1739,8 @@
    "id": "chat.alleSenden",
    "titre_de": "Nachricht an „Alle Mitarbeiter“ senden",
    "appels": [
-    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:100",
-    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:204",
+    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:101",
+    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:207",
     "src/modules/chat/alleKanal.js:65",
     "src/modules/chat/teamRechte.js:43",
     "src/modules/chat/teamRechte.js:65",
@@ -1752,7 +1752,7 @@
      "cible": "team_alle_senden / team_alle_zitat_senden (team_alle_nachrichten)"
     }
    ],
-   "ecran": "AlleMitarbeiterKanal (src/modules/chat/components/AlleMitarbeiterKanal.jsx:41)",
+   "ecran": "AlleMitarbeiterKanal (src/modules/chat/components/AlleMitarbeiterKanal.jsx:42)",
    "declencheur": "clic",
    "profil": "mitarbeiter",
    "droit": "serveur team_alle_mitglied (tout compte actif disposition ou mitarbeiter, hors compte de test) supabase/migrations/20261108202200_team_t2i_alle_mitarbeiter.sql:64 ; écran darfSchreiben = membre et pas nurLesen src/modules/chat/alleKanal.js:40 — aucun droit de rôle vérifié (geste ouvert à tout membre)"
@@ -1773,9 +1773,9 @@
    "id": "chat.alleGratulieren",
    "titre_de": "Geburtstagsglückwunsch in „Alle“ senden",
    "appels": [
-    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:127",
-    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:131",
-    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:131",
+    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:128",
+    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:132",
+    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:132",
     "src/modules/chat/components/GeburtstagKarte.jsx:25",
     "src/modules/chat/teamRechte.js:65"
    ],
@@ -1799,7 +1799,7 @@
    "id": "chat.alleGelesen",
    "titre_de": "„Alle“-Nachrichten als gelesen markieren",
    "appels": [
-    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:67",
+    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:68",
     "src/modules/chat/teamRechte.js:70"
    ],
    "ecrit": [
@@ -1808,7 +1808,7 @@
      "cible": "team_alle_gelesen_setzen (team_alle_gelesen)"
     }
    ],
-   "ecran": "AlleMitarbeiterKanal (src/modules/chat/components/AlleMitarbeiterKanal.jsx:64)",
+   "ecran": "AlleMitarbeiterKanal (src/modules/chat/components/AlleMitarbeiterKanal.jsx:65)",
    "declencheur": "ouverture d'écran",
    "profil": "mitarbeiter",
    "droit": "serveur team_alle_mitglied (tout compte actif disposition ou mitarbeiter, hors compte de test) supabase/migrations/20261108202200_team_t2i_alle_mitarbeiter.sql:64 ; écran darfSchreiben = membre et pas nurLesen src/modules/chat/alleKanal.js:40 — aucun droit de rôle vérifié (geste ouvert à tout membre) ; jamais en nurLesen (l.65)"
@@ -1822,8 +1822,8 @@
    "id": "chat.alleZurueckziehen",
    "titre_de": "Eigene „Alle“-Nachricht zurückziehen",
    "appels": [
-    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:140",
-    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:159",
+    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:141",
+    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:160",
     "src/modules/chat/teamRechte.js:71"
    ],
    "ecrit": [
@@ -1832,7 +1832,7 @@
      "cible": "team_alle_zurueckziehen"
     }
    ],
-   "ecran": "AlleMitarbeiterKanal › Bulle (src/modules/chat/components/AlleMitarbeiterKanal.jsx:158)",
+   "ecran": "AlleMitarbeiterKanal › Bulle (src/modules/chat/components/AlleMitarbeiterKanal.jsx:159)",
    "declencheur": "clic",
    "profil": "mitarbeiter",
    "droit": "serveur team_alle_mitglied (tout compte actif disposition ou mitarbeiter, hors compte de test) supabase/migrations/20261108202200_team_t2i_alle_mitarbeiter.sql:64 ; écran darfSchreiben = membre et pas nurLesen src/modules/chat/alleKanal.js:40 — aucun droit de rôle vérifié (geste ouvert à tout membre) ; auteur seul (n.mein, l.154)"
@@ -3181,10 +3181,10 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "Ouverture du fil Alle / anniversaire du jour (team_alle_geburtstage_heute)",
-    "ou": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:84"
+    "ou": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:85"
    },
    "erkennung": {
-    "heute": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:80 (relecture 30 s) ; src/modules/chat/geburtstagFeier.js:87 (anniversaires du jour, lecture)",
+    "heute": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:81 (relecture 30 s) ; src/modules/chat/geburtstagFeier.js:87 (anniversaires du jour, lecture)",
     "brancher": "cron serveur matinal qui pose l'événement « Geburtstag heute » (aujourd'hui seule la carte à l'ouverture)"
    },
    "signal_aus": [
@@ -3209,7 +3209,7 @@
      "profil": "mitarbeiter",
      "ecran": "AlleMitarbeiterKanal",
      "auto": "automatisch",
-     "auto_beleg": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:67 (quittance de tout non-lu à chaque lecture)",
+     "auto_beleg": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:68 (quittance de tout non-lu à chaque lecture)",
      "stufen": {
       "1": "compter le non-lu",
       "2": "aucun",
@@ -3221,7 +3221,7 @@
       "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm ») ; le code agit toujours seul",
       "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm ») ; le code agit toujours seul",
       "3": "Regler ohne Wirkung — niveau 3 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm ») ; le code agit toujours seul",
-      "4": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:67 (quittance de tout non-lu à chaque lecture)",
+      "4": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:68 (quittance de tout non-lu à chaque lecture)",
       "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm ») ; le code agit toujours seul"
      }
     },
@@ -3235,7 +3235,7 @@
       "daten": "fil Alle et compteurs src/modules/chat/alleKanal.js:28",
       "schwelle": "jamais un message au nom d'une personne",
       "sichtbar": "message dans le fil",
-      "zurueck": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:140 (zurückziehen)"
+      "zurueck": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:141 (zurückziehen)"
      },
      "stufen": {
       "1": "aucun",
@@ -3247,7 +3247,7 @@
      "ausfuehrung": {
       "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
       "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
-      "3": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:100 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
+      "3": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:101 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
       "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
       "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)"
      },
@@ -4398,28 +4398,28 @@
    "schritt": 2,
    "stufe": 1,
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/components/AlleMitarbeiterKanal.jsx:100 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/components/AlleMitarbeiterKanal.jsx:101 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
   },
   {
    "ablauf": "D4.chat.alleKanal",
    "schritt": 2,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/components/AlleMitarbeiterKanal.jsx:100 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/components/AlleMitarbeiterKanal.jsx:101 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
   },
   {
    "ablauf": "D4.chat.alleKanal",
    "schritt": 2,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/components/AlleMitarbeiterKanal.jsx:100 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/components/AlleMitarbeiterKanal.jsx:101 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
   },
   {
    "ablauf": "D4.chat.alleKanal",
    "schritt": 2,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/components/AlleMitarbeiterKanal.jsx:100 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/components/AlleMitarbeiterKanal.jsx:101 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
   },
   {
    "ablauf": "D4.chat.alleModeration",

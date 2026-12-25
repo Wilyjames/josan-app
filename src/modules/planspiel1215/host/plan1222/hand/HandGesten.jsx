@@ -19,7 +19,7 @@ function Auswahl({ feld, werte, wert, onWahl, porten }) {
   const liste = gelesen && gelesen.k === feld.k && gelesen.sig === sig && gelesen.porten === porten ? gelesen.liste : undefined;   // une autre question : « wird gelesen », jamais la liste d'avant
   useEffect(() => { let da = true; const setListe = (l) => setGelesen({ k: feld.k, sig, porten, liste: l }); feld.laden({ heute: () => isoVon(porten.jetzt()), ...porten }, werte).then((l) => da && setListe(l), () => da && setListe(null)); return () => { da = false; }; }, [feld.k, sig, porten]);   // eslint-disable-line react-hooks/exhaustive-deps
   if (wert) return <div className="hd-feld"><span className="hd-neben">{feld.name}</span><Gesten><strong>{wert.name}</strong><Knopf onClick={() => onWahl(null)}>Ändern</Knopf></Gesten></div>;
-  const s = such.trim().toLowerCase(), treffer = (liste || []).filter((o) => !s || o.name.toLowerCase().includes(s)), nah = treffer.slice(0, ZEIGEN);
+  const s = such.trim().toLowerCase(), treffer = (liste || []).filter((o) => !s || String(o.name || "").toLowerCase().includes(s)), nah = treffer.slice(0, ZEIGEN);
   return (
     <div className="hd-feld">
       <label htmlFor={id}>{feld.name}</label>

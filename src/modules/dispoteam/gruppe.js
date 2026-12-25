@@ -261,7 +261,7 @@ export const dispoGruppeRepository = {
   /** Was gesendet würde, geprüft wie in `senden`. */
   inhalt(ich, eingabe) { if (!ich || istTestkonto(ich.email)) throw new Error("Testkonten nehmen nicht am Dispo-Team teil"); return gruppeInhalt(eingabe); },
   /** Der fertige Inhalt aus der Warteliste (chat/kanalWarten.js) : dieselbe Tür, dieselbe Id. */
-  sendenRoh: (id, inhalt) => server.senden(null, id, inhalt),
+  sendenRoh: (id, inhalt) => weg().senden(null, id, inhalt),
   /** EINE Schreibung für alle Ids (zugestellt, oder gelesen). Nichts zu tun → nichts. */
   async vermerken(ich, ids, gelesen = false) { if (liste(ids).length) await weg().vermerken(ich, liste(ids), gelesen); },
   /** Meine Reaktion umschalten ; die Glocke NUR an den Autor (dieselben Regeln wie im Zweiergespräch :
