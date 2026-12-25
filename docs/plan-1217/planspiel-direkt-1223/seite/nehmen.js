@@ -121,14 +121,15 @@ const NEHMEN = (() => {
   }
   const schritteH = o => (o.x.wahl.length ? o.x.wahl.slice(0, 24).map((s, i) => `<div class="log" style="--t:${C.lila}"><time>${i + 1}.</time>${ico(s.bes.length ? 'user' : 'car')}<span><b>${s.bn}</b> · ${zeitW(s.von, s.bis)}<br><small>${[...s.bes.map(q => NM(q.p) + ' (' + klarF(q.fn) + ') springt ein'), s.fz && s.fz.art !== 'bleibt' ? 'Fahrzeug ' + FZN(s.fz.f) : ''].filter(Boolean).join(' · ')} · ${ANFAHRT.std1(s)}</small></span></div>`).join('') : o.s.slice(0, 12).map((q, i) => `<div class="log" style="--t:${C.lila}"><time>${i + 1}.</time>${ico('check')}<span>${klarF(q[0])}</span></div>`).join(''));
   /* ---------- 1 · Der Vorschlag im Fenster ---------- */
-  function oeffnen() {
+  /* dann(V): der gewählte Vorschlag, ohne das Fenster (INAPP.planAuf) */
+  function oeffnen(dann) {
     let f, r, i, l, kurz, fall = null;
     if (S.modus === 2 && S.sim === 3) { f = { art: 'woche' }; r = R.woche(); l = KOMB(); i = Math.min(S.wert, l.length - 1); kurz = l[i] ? l[i].t : ''; }
-    else if (S.modus === 2 && S.sim === 1) { const q = zielSchritte(); if (!q || !q.n.length) return toast('Für dieses Ziel ist kein Schritt gerechnet.'); f = { art: 'bau', zid: q.z.zid, ids: q.n.map(s => s.id).sort() }; r = R.hole(f); if (!r) { toast('Die gewählten Schritte werden für die Übernahme geprüft …'); const h = () => { R.hoerer.splice(R.hoerer.indexOf(h), 1); if (R.hole(f)) oeffnen(); }; R.hoerer.push(h); return; } l = wegeVon(r, f); i = 0; kurz = 'Ziel +' + komma(q.H) + ' Std.'; }
+    else if (S.modus === 2 && S.sim === 1) { const q = zielSchritte(); if (!q || !q.n.length) return toast('Für dieses Ziel ist kein Schritt gerechnet.'); f = { art: 'bau', zid: q.z.zid, ids: q.n.map(s => s.id).sort() }; r = R.hole(f); if (!r) { toast('Die gewählten Schritte werden für die Übernahme geprüft …'); const h = () => { R.hoerer.splice(R.hoerer.indexOf(h), 1); if (R.hole(f)) oeffnen(dann); }; R.hoerer.push(h); return; } l = wegeVon(r, f); i = 0; kurz = 'Ziel +' + komma(q.H) + ' Std.'; }
     else { if (!hatFall()) return; fall = S.fall; l = opts(); i = Math.min(S.opt, l.length - 1); kurz = VORS(i); if (GERECHNET(fall)) { f = { art: 'fall', id: fall }; r = RF(); } else { f = null; r = { gelesen: true }; } }
     if (!r) return toast('Die Rechnung läuft noch. Gleich geht es weiter.'); const o = l[i]; if (!o) return toast('Hier gibt es keinen Vorschlag zum Übernehmen.'); if (o.x.umsonst) return toast('Niemand käme noch vor dem Ende an. Ist jemand schon näher, trage die Fahrzeit ein.');
     const da = AN.genommen.find(g => g.fp === o.x.fp && g.fall === fall && !g.verfallen); if (da) return zeig(AN.genommen.indexOf(da));
-    V = { f, i, o, kurz, fall, rolle: f ? '' : F().werc, fassung: AN.nr, fp: o.x.fp, wer: 'du', alt: l.filter(x => x !== o).map((x, k) => x.n + (x.std == null ? '' : ' (' + std(x.std) + ')')) }; vFenster();
+    V = { f, i, o, kurz, fall, rolle: f ? '' : F().werc, fassung: AN.nr, fp: o.x.fp, wer: 'du', alt: l.filter(x => x !== o).map((x, k) => x.n + (x.std == null ? '' : ' (' + std(x.std) + ')')) }; if (typeof dann === 'function') { const v = V; V = null; return dann(v); } vFenster();
   }
   const pzeile = q => zeile(q[1] === 'f' ? 'x' : q[1], q[0] + ' · ' + ZW[q[1]], klarF(q[2]));
   /* Was das Ja hier wirklich tut. Solange die App den letzten Schritt nicht freigegeben hat, steht es zuerst da, mit dem Weg zum Bildschirm, auf dem es wirklich geschieht. */
@@ -392,10 +393,10 @@ const NEHMEN = (() => {
     return { ok: true, index: ausfuehren(i, w, true) };
   }
   los.statisch = true;   /* auch Fälle ohne gerechnete Stunden (Handgriffe der App) */
-  ACT.nehmen = oeffnen; ACT.ja = ja; ACT.rueck = () => zurueck(); ACT.nzurueck = n => zurueck(n); ACT.nehmenZeig = n => zeig(n); ACT.antwort = (n, v, w, s) => antwort(n, +w, s.split(':')[3] === '1'); ACT.nweiter = (n, v, w) => weiter(n, +w);
+  ACT.nehmen = () => oeffnen(); ACT.ja = ja; ACT.rueck = () => zurueck(); ACT.nzurueck = n => zurueck(n); ACT.nehmenZeig = n => zeig(n); ACT.antwort = (n, v, w, s) => antwort(n, +w, s.split(':')[3] === '1'); ACT.nweiter = (n, v, w) => weiter(n, +w);
   /* nbed:<Übernahme>:<ok|x|los>:<Schlüssel der Bedingung> · nklar:<Übernahme> */
   ACT.nbed = (n, v, w, s) => klaeren(n, s.split(':').slice(3).join(':'), w); ACT.nklar = n => alleKlaeren(n);
   ACT.probeWeg = (n, v, w) => { AN.setze(v, +w, 1); if (V) vFenster(); };
   ACT.neuAnsehen = () => { const f = V && V.f; V = null; zuF(); S.haus = ''; S.einst = ''; if (f && f.art === 'woche') S.sim = 3; else if (f && f.art === 'bau') S.sim = 1; else S.sim = 0; S.opt = Math.max(0, rat()); if (S.modus === 2) malen({ alles: true, oben: true }); else modus(2); };
-  return { oeffnen, ja, zurueck, alleZurueck, zeig, block, von, los, sicherIds, zugesagtIds, minuten, pruefliste, personen, antwort, weiter, STUFEN, bedingungen, lage, machbar, klaeren, alleKlaeren, standVon, wocheTeil, bedMit, verlust, sperrKurz, kurzVon, kartenStand, stundenSatz, werte: werteVon, bahnhof, logistik, ampel, loeser, dauerT, ZW, ZF, SECHS, get vorschlag() { return V; } };
+  return { oeffnen, mit: f => oeffnen(f), ja, zurueck, alleZurueck, zeig, block, von, los, sicherIds, zugesagtIds, minuten, pruefliste, personen, antwort, weiter, STUFEN, bedingungen, lage, machbar, klaeren, alleKlaeren, standVon, wocheTeil, bedMit, verlust, sperrKurz, kurzVon, kartenStand, stundenSatz, werte: werteVon, bahnhof, logistik, ampel, loeser, dauerT, ZW, ZF, SECHS, get vorschlag() { return V; } };
 })();

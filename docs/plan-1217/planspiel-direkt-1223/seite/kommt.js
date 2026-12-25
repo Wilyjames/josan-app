@@ -32,7 +32,7 @@ const zahlenZustand = () => S.modus === 3 && !S.live ? { k: 'best', t: UM + ' Uh
 
 /* ---------- Zustandszeile über der Karte: Verbindung, Datum der Kopie, was man sieht ---------- */
 /* EINE Zeile sagt, was du siehst (oben im Kopf). „Jetzt“: Verbindung und Uhrzeit ; sonst nur der Name der Ansicht. n, t, kn: das Wort, die Zeit und das kurze Wort fürs Telefon. */
-const ANSICHTW = () => S.live ? ['Wiedergabe', '', 'wdg'] : S.modus === 1 ? ['Aufzeichnung', '', 'wdg'] : S.modus === 2 ? ['Probe', 'nichts wird geändert', 'probe'] : S.modus === 3 ? ['Vorhersage', 'noch nicht passiert', 'vor'] : null;
+const ANSICHTW = () => S.live ? ['Wiedergabe', '', 'wdg'] : S.modus === 1 ? ['Aufzeichnung', '', 'wdg'] : S.modus === 2 ? (S.sim === 1 && S.zp === 2 && S.ze ? ['In der App', S.ze.schritte.some(s => s.stand === 'erledigt') ? 'gespeichert' : 'zurückgenommen', 'probe'] : ['Probe', 'nichts wird geändert', 'probe']) : S.modus === 3 ? ['Vorhersage', 'noch nicht passiert', 'vor'] : null;
 const zeile = (z, n, t, kn, titel, tat, punkt) => { const a = ANSICHTW(), k = a ? a[2] : z.k; return `<button class="zb1" data-do="${tat}" title="${titel}"><span class="zchip k-${k}">${a ? zico(k) : punkt || zico(k)}<b>${a ? a[0] : `<i class="lw">${n}</i><i class="kw">${kn}</i>`}</b>${a ? (a[1] ? `<span class="lw">${a[1]}</span>` : '') : `<span>${t}</span>`}</span></button>`; };
 const seitText = s => 'seit ' + Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0') + ' Min.';
 function zband() {
