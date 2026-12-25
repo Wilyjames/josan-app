@@ -69,9 +69,11 @@ const FILMSZ = (() => {
   { const alt = unter; unter = (cx, cy, dick) => { const x = (cx - S.ox) / S.scale, y = (cy - S.oy) / S.scale, r = Math.max(9, (dick ? 20 : 12) / S.scale), t = FILM.t(); let b = null, bd = r; F.forEach(f => { const q = lage1(f.p, t); if (!q || q.o < .1) return; const d = Math.hypot(q.x - x, q.y - 10 - y); if (d < bd) { const zu = O[f.p.id] || O[q.s.ort || q.s.weg.nach]; if (!zu) return; bd = d; b = { ...zu, x: q.x, y: q.y, film: q.s }; } }); if (b) return { o: b, n: 1, x, y }; const u = alt(cx, cy, dick); return u && /^(ma|fz)\./.test(u.o.id) ? null : u; }; }
   { const alt = zeige; zeige = (cx, cy) => { alt(cx, cy); const h = $('hinweis'); if (h.hidden || cx == null) return; const u = unter(cx, cy); if (u && u.o.film && u.o.film.text) { const s = h.querySelector('small') || h.appendChild(document.createElement('small')); s.textContent = u.o.film.text; } }; }
   { const alt = lage; lage = (...a) => { const r = alt(...a); groesse(); return r; }; }
+  /* Jede geschriebene Zeile der App (Journal, dazu was es nicht hält). Sagt eine Zeile aus dem Antrag selbst, was es ist (Krankmeldung), fällt die gleiche allgemeine Zeile des Journals weg: eine Hand, eine Geste */
+  let verlauf = []; function lesenVerlauf(K) { let l = []; try { l = PISTEN.ausVerlauf({ FAKT, EVT, RE, HORT, MA, gesten: (K.film || {}).gesten }); } catch (e) { console.warn('Film, Verlauf', e); } const S1 = l.filter(g => g.statt).map(g => [new RegExp('^' + g.statt + '$'), g]); return S1.length ? l.filter(e => e.statt || !S1.some(([re, g]) => re.test(e.art) && Math.abs(e.zeit - g.zeit) < 1.5 && (e.von === g.von || e.nach === g.nach || !/^ma\./.test(e.von)))) : l; }
   function bauen() {
     const K = ZUSATZ.kern; if (!K || !K.welt) return;
-    FILM.pisten(PISTEN.bauen({ kern: K, naechste: K.naechste && K.naechste.kern, stadt: { ma: MA, bs: BS, fz: DATEN.fz }, kmh: AN.kmh, puffer: FPUFFER() })); if (!FILM.alle.length) return;
+    verlauf = lesenVerlauf(K); FILM.pisten(PISTEN.bauen({ kern: K, naechste: K.naechste && K.naechste.kern, stadt: { ma: MA, bs: BS, fz: DATEN.fz }, kmh: AN.kmh, puffer: FPUFFER(), jetzt: FILM.jetzt(), verlauf })); if (!FILM.alle.length) return;
     WEGE.clear(); plaetze(); hinstellen(); groesse(); FILM.live(); if (!R) R = requestAnimationFrame(takt1);
   }
   /* ---- Eine neue Lesung baut die Seite neu auf: Uhr, Tempo und die letzten Orte gehen mit (S.film, siehe sicht() in e1-direkt.js). Wer woanders ist als eben, gleitet hin ---- */
@@ -79,7 +81,7 @@ const FILMSZ = (() => {
   Object.defineProperty(S, 'film', { enumerable: true, configurable: true, get() { const t = FILM.t(), o = {}; F.forEach(f => { const q = lage1(f.p, t); if (q) o[nameVon(f.p)] = [Math.round(q.x), Math.round(q.y)]; }); return { t, am: Date.now(), tempo: FILM.tempo, lauf: FILM.lauf, folgt: FILM.folgt, o }; },
     set(v) { if (!v || !F.size) return; if (v.folgt) FILM.live(); else FILM.setzen(v.t + (v.lauf ? (Date.now() - v.am) / 60000 * v.tempo : 0), v); const t = FILM.t(); F.forEach(f => { const a = (v.o || {})[nameVon(f.p)], q = lage1(f.p, t); if (a && q && Math.hypot(a[0] - q.x, a[1] - q.y) > 6) f.in.animate([{ translate: `${a[0] - q.x}px ${a[1] - q.y}px` }, { translate: '0 0' }], { duration: 600, easing: 'cubic-bezier(.3,0,.2,1)' }); }); } });
   BEW.push(bauen);
-  return { an: true, F, lage: (id, t) => { const p = FILM.piste(id); return p && lage1(p, t); }, bauen, mass: () => { const r = { bilder: bilderN, lang }; bilderN = 0; lang = 0; return r; }, fenster: () => [W0, W1], punkt, fahrt };
+  return { an: true, F, get verlauf() { return verlauf; }, lage: (id, t) => { const p = FILM.piste(id); return p && lage1(p, t); }, bauen, mass: () => { const r = { bilder: bilderN, lang }; bilderN = 0; lang = 0; return r; }, fenster: () => [W0, W1], punkt, fahrt };
 })();
 window.FILMSZ = FILMSZ;
 /* ---------- Der Zeitregler: ein Tag von 0 bis 24 Uhr, stufenlos ---------- */

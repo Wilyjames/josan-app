@@ -13,29 +13,30 @@ Règle du Chef : une animation représente un événement réel de l'app. Aucune
 - Pas de véhicule connu pour une Fahrt : la personne est montrée seule en chemin, aucun véhicule n'est inventé.
 
 ## Pour JUMEAU-1 : un geste en direct
-`LEBENFILM.melden([{ id, art, zeit, ort | wer, quelle: { art, id, zeit }, text }])` : joue tout de suite, reste dans le film quand on recule. Sans `quelle`, rien n'est joué. La même liste peut venir de `kern.film.gesten`. `LEBENFILM.melden()` sans liste : relire les pistes.
+`LEBENFILM.melden([{ id, art, zeit, ort | wer, quelle: { art, id, zeit }, text }])` : joue tout de suite, reste dans le film quand on recule. Sans `quelle`, rien n'est joué. Les gestes de l'app (journal et `kern.film.gesten`) arrivent par `FILMSZ.verlauf` ; `LEBEN.wasFuer(aktion)` dit quel dessin joue une action du journal. `LEBENFILM.melden()` sans liste : relire les pistes.
 `LEBENFILM.sicht()` : ce qui est à l'écran, avec la source de chaque chose. `LEBENFILM.rechner()` : le même calcul dans la page.
 
 ## Geste × animation × source
 | Geste de l'app | `art` | Ce qu'on voit | Source aujourd'hui |
 |---|---|---|---|
-| Check-in | `checkin` | flèche dans la porte | piste personne (`ist` ; sinon laut Plan, futur seulement) |
+| Check-in | `checkin` | flèche dans la porte | piste personne : « vor Ort » ou Anwesenheit signalés (`kern.film.meldungen`), sinon `ist`. Arrivé et pas encore fini = au travail, gemeldet |
 | Check-out | `checkout` | flèche hors de la porte | piste personne |
 | Fahrt startet | `fahrt_start` | la voiture part + trajet sur la route | piste véhicule ou personne, laut Plan |
 | Fahrt kommt an | `fahrt_an` | la voiture arrive, drapeau | piste véhicule ou personne, laut Plan |
 | Fahrzeug in die Werkstatt | `werkstatt` | clé qui tourne | piste véhicule, si le début est connu |
-| Bett gebucht / frei | `bett_gebucht` / `bett_frei` | couverture posée / retirée | piste lit (jour connu, heure conventionnelle 12:00, donc laut Plan) |
+| Bett gebucht / frei | `bett_gebucht` / `bett_frei` | couverture posée / retirée | journal, à l'heure de la réservation (la piste ne connaît que le jour) |
 | Material ausgegeben / zurück | `material_aus` / `material_zurueck` | caisse qui sort / rentre | piste matériel (réservations) |
-| LN geschickt / unterschrieben | `ln_geschickt` / `ln_unterschrieben` | feuille qui part / signature | `kern.film.vorgaenge` art ln |
+| LN geschickt / angenommen | `ln_geschickt` / `ln_angenommen` | feuille qui part / coche | `kern.film.vorgaenge` art ln |
 | Nachricht | `nachricht` | bulle, trois points | `vorgaenge` art nachricht |
 | Aufgabe gegeben / erledigt | `aufgabe` / `aufgabe_erledigt` | case, plus / coche | `vorgaenge` art aufgabe |
 | Auftrag des Zwillings | `auftrag` | deux anneaux d'or se rejoignent | `vorgaenge` art auftrag |
-| Krankmeldung | `krank` | personne, croix | **manque** : à livrer par `gesten` |
-| Ersatz eingesetzt | `ersatz` | l'un s'efface, l'autre arrive, or | **manque** |
-| Schaden gemeldet | `schaden` | triangle qui tremble | **manque** |
-| Tankbeleg | `tanken` | la pompe se remplit | **manque** |
-| Antrag gestellt / genehmigt | `antrag` / `antrag_genehmigt` | feuille, ? / coche | **manque** (ou `vorgaenge` art antrag) |
+| Krankmeldung / bestätigt | `krank` / `krank_bestaetigt` | personne, croix / coche | Anträge de l'app (`krankmeldung_eingereicht`, `_genehmigt`), heure du dépôt et de la décision ; jamais le motif |
+| Ersatz eingesetzt | `ersatz` | l'un s'efface, l'autre arrive, or | journal `schicht_getauscht`, `tausch_umgesetzt` |
+| Schaden gemeldet | `schaden` | triangle qui tremble | journal `schaden_gemeldet`, `material_schaden`, `panne_gemeldet`, `problem_gemeldet`, `material_verlust` |
+| Tankbeleg | `tanken` | la pompe se remplit | journal `tankbeleg_eingereicht`, `_teil_eingereicht`, `_direkt_angelegt`, `beleg_ergaenzt` |
+| Antrag gestellt / genehmigt / abgelehnt | `antrag` / `antrag_genehmigt` / `antrag_abgelehnt` | feuille, ? / coche / croix | Anträge de l'app, sinon le journal |
 
 ## Preuve
 `abnahme/test-90-leben.mjs` (dessins purs) et `abnahme/test-91-leben-film.mjs` (page directe) : chaque figure et chaque geste contre sa ligne, chaque Fahrt a sa figure, aucun véhicule sur une maison ou dans le fleuve, même image en avant et en arrière, message joué en moins de 2 s, page bloquée 1,2 s, 50 images par seconde.
+`abnahme/daten-film.json` : une lecture de l'app entière, monde inventé (offene Check-ins, 3 Krankmeldungen, Ersatz, Schaden, Tankbeleg, Antrag). `stand` : gemeldet = plein, geplant = plus clair, nicht_gemeldet = personne pas dessinée, la Baustelle le dit.
 Pas vérifié : un vrai téléphone.

@@ -21,7 +21,7 @@ const LEBENFILM = (() => {
   }
   let W = null, el = null, FL = [], vorn = -1, wartet = null, nummer = 0, letzte = { l: [], g: [] }, massFrage = [], ruheSeit = 0, zuletzt = '', D = null, hell = -1; const RAND = .12;
   const kamera = () => { if ($('welt').classList.contains('flug')) { const m = new DOMMatrixReadOnly(getComputedStyle($('welt')).transform); return { x: m.e, y: m.f, k: m.a }; } return { x: S.ox, y: S.oy, k: S.scale }; };
-  const daten = () => { const orte = {}; for (const [id, o] of Object.entries(O)) if (Number.isFinite(o.x)) orte[id] = [o.x, o.y]; const K = typeof ZUSATZ !== 'undefined' && ZUSATZ.kern && ZUSATZ.kern.film; return { pisten: FILM.alle, orte, gesten: [...((K && K.gesten) || []), ...EXTRA] }; };
+  const daten = () => { const orte = {}; for (const [id, o] of Object.entries(O)) if (Number.isFinite(o.x)) orte[id] = [o.x, o.y]; return { pisten: FILM.alle, orte, verlauf: FILMSZ.verlauf || [], gesten: EXTRA } /* die Gesten der App (kern.film.gesten) stehen schon im Verlauf : film-szene.js#lesenVerlauf */; };
   /** Eine Zeile der App ist eben angekommen: { id, art, zeit, ort | wer, quelle: { art, id, zeit }, text } ; ohne quelle bleibt sie weg. Sie spielt sofort und bleibt im Film. Ohne Liste: die Pisten neu lesen */
   const EXTRA = [], melden = l => { for (const g of [].concat(l || [])) if (!EXTRA.some(x => x.id === g.id && x.zeit === g.zeit)) EXTRA.push(g); if (W) { uhrHin(); W.postMessage({ a: 'daten', d: daten() }); } D = null; };
   const stadt = () => Object.fromEntries(Object.entries(O).map(([id, o]) => [id, { id, art: o.art, x: o.x, y: o.y, aa: o.aa, hh: o.hh }]));
