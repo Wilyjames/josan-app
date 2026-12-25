@@ -7,6 +7,7 @@
 //   · `verstanden` dit les cases comprises ; `frageStand` porte la question suivante (« und am Samstag? »).
 //  welt.fragen = { nom ou « nom|case » : { wert, stand } }, rempli par modules/assistent/wissen/fragenLaden.js. PUR ici.
 // ============================================================
+import { darfKrankZahl } from "./leser/mehrLohn.js";
 import { istKatalogSatz } from "../../katalogWort1225.js";
 import { aehnlich, aehnlichSicher, zweiNahe } from "../../aehnlich1225.js";
 import { ansichtenVon } from "../../../roles.js";
@@ -144,6 +145,7 @@ function betriebStatt(f, text, roh, { namen, woerter, jetzt, alt = null }, konte
 /** « Welchen Umsatz haben wir mit <Name>? » */
 const UMSATZ_MIT = /^(?:(?:Welchen|Wie viel) Umsatz (?:haben|machen|hatten) wir mit|Wie viel Umsatz (?:macht|bringt)) (?:dem Kunden |der Kunde |der Firma |die Firma )?(?!(?:Woche|Monat|Jahr|Quartal|Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember|Rechnung|Nachtr|Kunde|Auftr|Material|Baustell|Miet|Steuer|Mehrwert|Personal|Projekt|Leistung|Sicherung)\p{L}*)(\p{Lu}[\p{L}\d-]{2,}(?: \p{Lu}[\p{L}\d-]*)*)\?*$/u;
 export function fragenStellen(text, kontext = null, welt0 = null, { vorher = null, tages = null, roh = text, anders = false } = {}) {
+  if (kontext && kontext.drole && /^⇢koo-f7 #?krankheit\b/u.test(String(text)) && darfKrankZahl(kontext.drole)) return fragenStellen(`⇢pers-f32 ${String(roh || "").replace(/^⇢\S+\s*/u, "")}`, kontext, welt0, { vorher, tages, roh, anders });   // COORD 26.12 : Wily sagt, was der Schirm dieses Profils zeigt ; wer die Krankmeldungen liest, bekommt die Zahl der Tage
   const welt = welt0 || {}, ma = !(kontext && kontext.drole), jetzt = welt.jetzt ? new Date(welt.jetzt) : new Date();
   const woerter = woerterVon(welt), klammer = (/〔([^〕]*)〕/.exec(text) || [])[1], namen = [...(klammer ? namenImSatz(`hat ${klammer}`, woerter.personen).flatMap((n) => n.worte) : []), ...namenImSatz(text, woerter.personen).flatMap((n) => n.worte)];
   if (!ma && /^⇢plan-f(?:5\d|6\d|7[0-2])\s/u.test(String(text))) { const g = erkennen("⇢plan-f50", { woerter, jetzt, saetze: SAETZE }); return g ? frageAntworten({ ...g, text, roh, personen: woerter.personen }, kontext, welt, jetzt) : null; }   // Z0 25.12 : die Frage an den Plan, Wort für Wort gelesen (lib/assistent/planFrage1225.js) ; ihr Leser liest den Satz selbst
