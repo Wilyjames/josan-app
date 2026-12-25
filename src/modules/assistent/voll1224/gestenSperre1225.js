@@ -5,6 +5,7 @@ const SPERRE = {
   einsatz_freigeben: /\b(?:sicherungsplan|leistungsnachweis|ln|rechnung|bestellung|dokument)\p{L}*/iu,
   verwaltung_zurueckholen: /\bfreigabe\b/iu,
   urlaub_eintragen: /\b(?:maßnahme|aufgabe|beleg|projekt|audit)\b.*(?:\b|\B(?=[äöüÄÖÜ]))(?:weiter|an|übergib|übernimmt)\b/iu,
+  person_name: /vom\s+namen(?!\p{L})/iu,
   person_feld: /\b(?:mahnung|kunden?|rechnung|artikel|fahrzeug|baustelle|unterkunft|vermieter)\b|\bbei\s+(?:fwd|infrago|fsg|db)\b/iu,
   termin: /(?:\b|\B(?=[äöüÄÖÜ]))(?:liste|übersicht|pdf|excel|ausdrucken|sag\S*\s.*\bab|absagen|storn\S*|streich\S*|lösch\S*)\b|\btüv\b.*\b(?:gültig|bis)\b/iu,
   fg_autos: /\b(?:liste|kennzeichen|tüv)\b/iu,
