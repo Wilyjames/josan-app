@@ -105,3 +105,11 @@ Méthode : une réparation = une petite branche sur la version en ligne, essais 
 - Piège de vitest : deux `import()` du même module factice en même temps, le second reçoit le vrai. Vu dans l4-sauvegarde ; factice posé aussi sur `@supabase/supabase-js`.
 - `start-ma-leicht.test.js` construit l'app (7,6 Go) : toujours seul.
 - En cours : la grande série entière sur la tête réunie, en 24 tranches.
+
+## 25.12., 06:00
+- **6cf38834862** (listes, pris pour le 44) ; **c18101600fe** puis **e144a234e8b** (c4/zug45-listen-1225 : listes, migration 20261224017500, pour le 45).
+- Une seule commande refait toutes les listes qui citent le code, environ 2 min : `node scripts/register-vor-zug.mjs` (relevés en commit d'abord).
+- zeilen-nachziehen : 18 s au lieu de 2 min ; un `git diff` par commit cité, les textes par `git cat-file --batch`.
+- Piège : une ligne citée fausse le jour où elle est commitée se décale à chaque passage (cas de korrekturen.json, réparé).
+- En cours, second lot du 45 (c4/zug44-rouges-2-1225) : portes de l'app du Mitarbeiter, euro(), clé de la cloche « Rückgabe wieder offen », ma-optionen court, rouges des lots neufs.
+- Reste après lui : sept rouges anciens de tests/ablaeufe-1216 (relevés D1, D2, D5 et preuve de lecture à compléter à la main).

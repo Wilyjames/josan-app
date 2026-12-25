@@ -143,3 +143,5 @@ Zwilling-Steuerung : mesurée par Z2, pas par moi (7 217 → 8 565 à 360, 3 902
 - b70b7d8b3c1 : Datencenter tient à 1280, « Mein digitaler Zwilling » aligné (gestes, dates, « Wieder offen » sous le titre).
 - 51d3dab780d : QM au téléphone et à la tablette, plus de barre de couleur à gauche (chiffres, lignes, cartes d'Abweichung). Une seule feuille : schirm1225.css. Vu à 390 clair et sombre ; 194 tests liés verts ; suite entière non jouée.
 - Z3 « zvh-fn-b » : forme acceptée (ligne à part, encre neutre) ; pas encore vue avec un vrai bouton dans mes images.
+- 26a1c5a07c5 : volet de Wily au téléphone, « Andere Lösung » à gauche (ma règle le centrait). Vu à 390 clair, réuni avec MAQUETTE 81b43a11a4e.
+- 36220533872 : QM, bouton de ligne « zvh-fn » au téléphone comme au bureau (44 px, rayon 8), « Begründung » au même bord, plus de trait de couleur en haut des trois cartes. Vu à 390 (clair, sombre) et 1440 clair, réuni avec MAQUETTE et Z3. Regardé : Z3 zvh-fn-b OUI ; JUMEAU-3 l48, l49 OUI.

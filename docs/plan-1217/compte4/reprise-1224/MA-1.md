@@ -211,3 +211,8 @@ Lot `aad327a88ce` (`c4/ma-buero-worte-1224`, contient zug41-stand-2326).
 - Sur ces 92 phrases, ces phrases n'étant pas dans le livre : la bonne question est première 61 fois, dans les deux premières 70 fois. Assez sûr pour répondre seul : 29 fois, dont 1 faux. **Attention** : j'avais lu ces phrases avant d'écrire le livre, donc ce chiffre est trop beau. La vraie mesure : les 40 phrases neuves de Z0.
 - Temps : 0,2 seconde une seule fois à la première phrase inconnue, puis moins d'une milliseconde (mesuré ici, pas sur un téléphone).
 - Pas couvert : l'app du Mitarbeiter, les ordres, une règle existante qui répond à côté (les 12).
+
+## 25.12. · la vraie mesure : 11 sur 40, et ce qui change
+- Z0 a posé 40 phrases neuves sur le train 45 : **11 justes, 2 « Meinst du … ? » avec la bonne question, 2 bons refus, 13 fausses, 12 pas comprises**. Le livre de phrases seul ne suffit pas.
+- Fait : 27f05d14ce8, dans « À poser » : deux questions en une, faux départs, sons, plage de dates, mois gardé.
+- En cours (demande de COORD) : un petit lecteur entraîné, dans l'app, sans réseau : `src/lib/assistent/trainiert/leser1225.js`, clé `josan:wily_trainiert_1225`. S1 le branche ; je fais les phrases, l'entraînement et les poids.
