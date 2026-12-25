@@ -17,7 +17,7 @@ import { relaisLesen, relaisSatz } from "../../lib/zwilling/loesen/relais.js";
 import { mitGemeint } from "../../lib/zwilling/loesen/meldung.js";
 import { bilanz } from "../../lib/zwilling/bilanz1225.js";
 import DatumFeld from "../DatumFeld.jsx"; import ZeitFeld from "../ZeitFeld.jsx"; import JosanWahl from "../../modules/gemeinsam/JosanWahl.jsx";
-import { ersatzGrund, ersatzVorschlag } from "../../lib/zwilling/loesen/u-ersatz.js"; import DossierStand from "./DossierStand.jsx"; import { dossierAn } from "./schalter.js";
+import { ersatzGrund } from "../../lib/zwilling/loesen/u-ersatz.js"; import DossierStand from "./DossierStand.jsx"; import { dossierAn } from "./schalter.js";
 import { beweisLegen, beweisNeu, beweisWeg, einmalDruecken, erledigtAbonnieren, erledigtLegen, erledigtLesen, laeuftHier, laeuftSetzen, schluessel, weiterLegen, weiterLesen, wiederSatz } from "./erledigt.js";
 import WoWeiter from "./WoWeiter.jsx"; import Beweis, { Schritte } from "./Beweis.jsx";
 import "../../modules/smart/loesen1224.css"; import "./loesungen.css";
@@ -169,7 +169,7 @@ function Stelle({ wer, ursache, alle: roh, onErledigt, klein = false, kleid = "l
       {wo && !wieder ? <p className="loes-w loes-wo" role="status" data-loesen="wo">{wo}</p> : null}
       {knapp && !auf ? <>{satz1 ? <p className="loes-wirkung">{satz1}{dazu.length ? <> <button type="button" className="loes-link loes-einzelheiten" data-loesen="einzelheiten" aria-expanded={mehrAuf} onClick={(e) => { e.stopPropagation(); setMehrAuf(!mehrAuf); }}>{tt("Einzelheiten")}</button></> : null}</p> : null}{mehrAuf ? dazu.map((x) => <p key={x} className="loes-wirkung loes-mehr">{x}</p>) : null}</>
         : einzeln && !vorn && !auf && !nochmal ? <p className="loes-wirkung">{wirkung}</p> : null}
-      {nurAufgabe && gerechnet && !klein && !satz && (ersatzGrund(ursache, dinge) || ersatzVorschlag(ursache, dinge)) ? <p className="loes-w" role="status" data-loesen="warum">{ersatzGrund(ursache, dinge) || ersatzVorschlag(ursache, dinge)}</p> : null}
+      {nurAufgabe && gerechnet && !klein && !satz && ersatzGrund(ursache, dinge) ? <p className="loes-w" role="status" data-loesen="warum">{ersatzGrund(ursache, dinge)}</p> : null}
       {einzeln && auf ? null : <div className="loes-haupt">{vorn ? neben : null}{nochmal ? null : taste(haupt, klein ? kleid : vorn ? "loes-weg" : "loes-ja")}{sicht.map((k) => taste(k, "loes-weg"))}{einzeln && !vorn ? (mehr || neben ? <span className="loes-leise">{mehr}{neben}</span> : null) : <>{mehr}{vorn ? null : neben}</>}</div>}
       {auf ? <Eingabe key={auf.id} k={auf} ursache={ursache} dinge={dinge} tueren={tueren} laeuft={!!laeuft} los={los} zu={() => setAuf(null)} /> : klein || vorn || satz ? null : dossierAn() ? <DossierStand ursache={ursache} dinge={dinge} wer={wer} nach={gerechnet} neu={() => setRunde((n) => n + 1)} knopf={haupt.id} wirkung={haupt.wirkung} gewaehlt={!!zuerst && haupt.id === zuerst} ohneWirkung={einzeln} /> : einzeln ? null : <p className="loes-w">{haupt.wirkung}</p>}
       {haupt.gelernt && !klein ? <p className="loes-w loes-lernt" data-loesen="gelernt"><span>{haupt.gelernt}</span><button type="button" className="loes-weg" disabled={!!laeuft} onClick={(e) => { e.stopPropagation(); druckVergessen({ ursache, dinge, wer, geht: lage.geht }); setAuf(null); setMerk(merkzettel(wer)); }}>{tt("Vergessen")}</button></p> : null}

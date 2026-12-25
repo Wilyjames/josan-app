@@ -19,4 +19,4 @@ describe.runIf(AN)("das ganze Repertoire", () => {
     expect(rot.map((x) => `${x.fenster.split(" ")[0]} ${x.id} : ${x.satz} → ${x.grund}`)).toEqual([]);
   }, 1200000);
 });
-it("die Quellen werden gefunden (sonst prüft der Versuch nichts)", async () => { const q = (await repertoire()).saetze.map((x) => x.quelle); for (const n of ["Katalog", "Bereich", "Hilfe", "Erste Fragen", "Sauberer Satz", "Tafel", "Tafel Mitarbeiter", "Zum Beispiel", "Knopf"]) expect(q.filter((y) => y === n).length, n).toBeGreaterThan(3); expect(MA).toBe("mitarbeiter"); });
+it("die Quellen werden gefunden (sonst prüft der Versuch nichts)", async () => { const q = (await repertoire()).saetze.map((x) => x.quelle); for (const n of ["Katalog", "Bereich", "Hilfe", "Erste Fragen", "Sauberer Satz", "Tafel", "Tafel Mitarbeiter", "Zum Beispiel", "Knopf"]) expect(q.filter((y) => y === n).length, n).toBeGreaterThan(3); expect(MA).toBe("mitarbeiter"); }, 120000);

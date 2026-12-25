@@ -5,7 +5,7 @@
 //  Ein neues Wort für dieselbe Sache kommt in die Gruppe, nicht in eine neue Zeile.
 // ============================================================
 import { normalisieren } from "./lesehilfe.js";
-import { mundart } from "./mundart1225.js"; import { HAUS_ZEILEN } from "./freieSaetzeHaus1225.js"; import { ALLTAG_ZEILEN } from "./freieSaetzeAlltag1225.js"; import { LEITUNG_ZEILEN } from "./freieSaetzeLeitung1225.js";
+import { mundart } from "./mundart1225.js"; import { HAUS_ZEILEN } from "./freieSaetzeHaus1225.js"; import { ALLTAG_ZEILEN } from "./freieSaetzeAlltag1225.js"; import { LEITUNG_ZEILEN } from "./freieSaetzeLeitung1225.js"; import { MODUL_ZEILEN } from "./regeln/index.js";
 
 const flach = (t) => ` ${normalisieren(String(t == null ? "" : t).replace(/ß/g, "ss")).replace(/[^a-z0-9]+/g, " ").trim()} `;
 const TAG = "heute|morgen|ubermorgen|gestern|vorgestern|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonnabend|sonntag|wochenende|woche", WER = "wer|jemand|einer|irgendwer|irgendjemand|leute|welche", AUTO = "(?:bus|kombi|kasten|kastenwagen|kleinwagen|transporter|sprinter|wagen|auto|fahrzeug) \\d+";
@@ -18,6 +18,7 @@ const TEAM = "(?:mein|unser)\\w* (?:team|truppe|mannschaft|kolonne|leute|jungs)"
 const PERSON = "PERSON", KUNDE = "KUNDE", ORT = "ORT", HAUS = "HAUS";
 /** [Frage, Gruppen, nie, { nur : Profile, dazu : Wort für den Leser, statt : [weg, neu], frage : nie ein Auftrag, vor : auch vor den genauen Regeln, satz : dieser Satz statt der Frage }] */
 const ZEILEN = [
+  ...MODUL_ZEILEN.filter((z) => z[3] && z[3].zuerst),
   // S5 25.12 : mein Team, montags und freitags, der letzte und der doppelte LN, das LV (leser/team1225.js)
   ["fg-f1", [TEAM, "welche\\w*|was fur|womit|kennzeichen", "autos?|wagen|bus|fahrzeuge?|kennzeichen|womit"], "tuv|werkstatt|frei|kosten", { nur: ["teamleiter", "einsatzleiter"], dazu: "team", vor: true, frage: true }],
   ["plan-f8", [TEAM, "anwesenheit\\w*|anwesend|gefehlt|fehlzeiten|fehltage|fehlt|abwesend\\w*", "monat|woche|wochen|jahr|januar|februar|marz|april|mai|juni|juli|august|september|oktober|november|dezember"], "krank\\w*|auto|autos", { nur: ["teamleiter", "einsatzleiter"], dazu: "teamzeit", vor: true, frage: true }],
@@ -235,7 +236,7 @@ const ZEILEN = [
   ["mat-f9", ["ersatz|ersatzgerat", GERAET], `${AUTO}|bestell`, { nur: ["material"], frage: true, vor: true, dazu: "#ersatz" }],
   ["fuel-f20", ["zweimal|2 mal|zwei mal|doppelt|mehrmals", "getankt|vollgetankt|tankung|tankungen"], "verdachtig\\w*|auffallig\\w*", { nur: TANKEN, vor: true, dazu: "#doppelt" }],   // « … oder sonst was Verdächtiges » : die ganze Prüfung (fuel-f5) ; ein « Nein, nie zweimal » verschwieg die auffällige Anfrage
   ["fuel-f20", ["summe|zusammen|insgesamt|gesamt", "diesel|sprit|kraftstoff|benzin|getankt|tanken|tankkosten", AUTOWORT], "liter|verbrauch", { nur: TANKEN, vor: true }],
-  ...ALLTAG_ZEILEN,
+  ...ALLTAG_ZEILEN, ...MODUL_ZEILEN.filter((z) => !(z[3] && z[3].zuerst)),
 ].map(zeile), EIGENE = [...HAUS_ZEILEN, ...LEITUNG_ZEILEN].map(zeile);
 function zeile([id, muss, nie, o = {}]) { return { id, muss: muss.map(re), nie: nie ? re(nie) : null, ...o }; }
 function re(q) { return /^\^|\\b/.test(q) ? new RegExp(q) : new RegExp(` (?:${q}) `); }

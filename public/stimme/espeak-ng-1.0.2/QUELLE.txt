@@ -13,3 +13,5 @@ espeak-worker.js ist das Programm, das espeak-ng in einem eigenen Worker startet
 Die App spricht mit diesem Worker nur über Nachrichten: Text hinein, Laute heraus. Kein Ton und kein Text verlässt das Gerät.
 
 Wer den Quelltext haben möchte, findet ihn unter den Adressen oben; auf Anfrage schicken wir ihn auch zu.
+
+espeak-lager-….js ist espeak-ng.js, unverändert, und darunter der Start für das Gerät ohne Netz (scripts/stimme/laute-arbeiter.js). Es steht unter derselben Lizenz (GPL-3.0-or-later).

@@ -104,7 +104,7 @@ export function Sofort({ quelle, onZu, pruefen = null, uebergeben = null, jetzt 
         if (!lebt) return;
         setLage({ pr, stand, sicht: { ...sicht, ...(sicht.kannNehmen && selbst && andereAn() ? { direkt: direktWeg(sicht.pr.plan, { name: namenAus(stand) }) } : {}), ...(selbst || !sicht.andere ? {} : { andere: sicht.andere.filter((o) => o.art !== "person") }) } });
         if (sicht.kannNehmen && selbst) { const an = await ST.ersatzAnkuendigen(sicht.pr.plan, { weeks: stand && stand.weeks, jetzt: ms });
-          if (an.eilt && an.eilt.length) { if (lebt) setEilt(ST.eiltSatz(an.eilt, ms)); ST.ersatzEiltMelden(an.eilt, { jetzt: ms }).catch((e) => console.warn("[ersatz] Glocke nicht gesendet", e)); }   // lot 6c : trop tard pour agir seul
+          if (an.eilt && an.eilt.length) { if (lebt) setEilt(ST.eiltSatz(an.eilt, ms, { stufe: an.stufe })); ST.ersatzEiltMelden(an.eilt, { jetzt: ms, stufe: an.stufe }).catch((e) => console.warn("[ersatz] Glocke nicht gesendet", e)); }   // lot 6c : trop tard pour agir seul
           if (lebt && an.angekuendigt.length) setAn({ liste: an.angekuendigt, satz: ST.ankuendigungSatz(an.angekuendigt, ms) }); }
       } catch (f) { console.warn("[nacht-probe] Ersatzplan nicht gerechnet", f); if (lebt) onZu(); }
     })();
