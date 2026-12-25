@@ -10,7 +10,7 @@ import { kartenPuces } from "../maKartenPuces.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
-import { clean } from "../../../lib/format.js"; import { zustandWort } from "../baustelleArtikelweise.js"; import { materialPlanMonatStopp } from "../logic.js"; import { abschlussRepository } from "../../abschluss/repository.js"; import { einheitZusatz } from "../materialName.js";   // SIM5 ABW-X04 : la cloture du mois avant la Planmenge ; §17.23 : le mot d'unité, une seule autorité
+import { clean } from "../../../lib/format.js"; import { zustandWort } from "../baustelleArtikelweise.js"; import { materialPlanMonatStopp } from "../logic.js"; import { abschlussRepository } from "../../abschluss/repository.js"; import { artikelNameOder, einheitZusatz } from "../materialName.js";   // SIM5 ABW-X04 : la cloture du mois avant la Planmenge ; §17.23 : le mot d'unité, une seule autorité
 import { effektiveZelle } from "../../../lib/woche.js";
 import { berlinZeit } from "../../../lib/dates.js"; import { useBaustellenQrDeep } from "../baustellenQr.js"; import { BaustellenAusgabeSheet } from "./BaustellenQr.jsx";   // Meldung 11 : Ausgabe-QR je Baustelle
 import { prepFile, saveFile } from "../../../lib/files.js"; import { dateiFuerAnsicht } from "../../../lib/dateiGemerkt.js";   // 18.11 lenteur : les deux photos AFFICHÉES au montage (perf:datei_ansicht_merken, AUS = getFile tel quel)
@@ -248,7 +248,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
               nombre que la porte plafonne : rien à plafonner en silence. */}
           <div className="ma-mat-grid">{uebergaben.map((b)=>{const a=inventar.find((x)=>x.id===b.artikelId);
             const draussen=uebergabeUnterwegsMenge(b, bewegungen);return <article className="ma-mat-card" key={b.id}>
-            <div className="ma-mat-card-top"><span className="ma-mat-card-icon">{secIkone("📦")}</span><div><b>{a?.name||b.artikelId}</b><small>{b.baustelle}</small></div><strong className="ma-mat-qty">{draussen}{einheitWortAuf(a)}</strong></div>
+            <div className="ma-mat-card-top"><span className="ma-mat-card-icon">{secIkone("📦")}</span><div><b>{artikelNameOder(a, b.artikelId)}</b><small>{b.baustelle}</small></div><strong className="ma-mat-qty">{draussen}{einheitWortAuf(a)}</strong></div>
             <div className="ma-mat-handover-info">
               <b>{tt("Vom Lager übermittelt")}</b>
               <span>{tt("Zustand bei Ausgabe")}: <strong>{tt(zustandWort(b.zustand || "einsatzbereit"))}</strong></span>
@@ -483,7 +483,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
             {verlauf.map((b) => (
               <div className="ma-mat-history-row" data-anker="material-ma-mein-verlauf" data-id={b.id} key={b.id}>
                 <span className={b.typ === "ausgabe" ? "raus" : "rein"}>{b.typ === "rueckgabe" ? "↩" : b.typ === "pruefung" ? "✓" : "➡"}</span>
-                <div><b>{(inventar.find((x) => x.id === b.artikelId) || {}).name || b.artikelId}</b>
+                <div><b>{artikelNameOder(inventar.find((x) => x.id === b.artikelId), b.artikelId)}</b>
                   <small>{tt(b.typ === "rueckgabe"
                     ? (b.quelle === "storno" ? "Ausgabe storniert"
                       : b.quelle === "fehlschlag" ? "Ausgabe fehlgeschlagen" : maVerlaufWort(b))   /* P004-03 : « nicht angenommen » / « Übergabe abgelehnt » (material/logic.js) */

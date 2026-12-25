@@ -22,7 +22,7 @@ describe("preuve du 25.12.2026", () => {
   it("une absence déjà lue n'interdit pas à la personne la nuit de la veille ; une nouvelle, si", () => {
     const w = welt([schicht("T", MI, "08:00", "16:00", { SI: 1 })], [person("a", ["SI"], { sperren: [tag(MI)] })], { T: [["a", "SI"]] }), e = { id: "x", art: "ausfall", titel: "", personId: "a", von: MI, bis: MI, schichtId: "T" };
     const zeit = (mehr) => anwenden(w, w, [{ ...e, ...mehr }], { sonntag: plusTage(MO, 6), jetzt: berlinMinuten(MO, "05:00") }).stoerung.ohnePersonen;
-    expect(zeit({ gelesen: true })).toEqual([{ id: "a", von: berlinMinuten(MI, "08:00"), bis: berlinMinuten(MI, "16:00") }]); expect(zeit({})).toHaveLength(2);
+    expect(zeit({ gelesen: true })).toEqual([{ id: "a", von: berlinMinuten(MI, "08:00"), bis: berlinMinuten(MI, "16:00") }]); expect(zeit({})).toHaveLength(3);   // avant, la Schicht, après (SMART-2 : absente le matin aussi)
   });
   it("journée coupée : deux petits services le même jour, oui ; un troisième qui dépasse 10 Std., non", () => {
     const w = welt([["06:00", "10:00"], ["11:00", "15:00"], ["16:00", "20:00"]].map(([a, b], i) => schicht(`S${i}`, MI, a, b, { SI: 1 })), [person("a", ["SI"])], { S0: [], S1: [], S2: [] });

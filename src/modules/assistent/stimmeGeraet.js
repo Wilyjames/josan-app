@@ -34,7 +34,7 @@
 //  vorher, aufs Byte. Der Browser-Motor bleibt der zweite Weg.
 // ============================================================
 import { schalterAn } from "../../lib/schalterKarte.js";
-import { dikatVerfuegbar, dikatErlaubt, diktieren } from "./stimme.js";
+import { dikatVerfuegbar, dikatErlaubt, diktieren, vorlesenVorbereiten } from "./stimme.js";
 import * as GERAET from "../../lib/stimme/geraet.js";
 import * as ZWEIT from "../../lib/stimme/zweit.js";
 import { befehl, hausListe, mitKomma, sichereStuecke, sprachListe, zusammen } from "../../lib/stimme/hausSprache.js";
@@ -44,7 +44,7 @@ import { zahlenSchreiben } from "../../lib/stimme/zahlenSprachen.js";
 import { ideen, maStimme } from "../../lib/assistent/maStimme1224.js";
 import { OHR_MAX_S, ohrBereit, ohrHoeren, pausenHoerer } from "./ohrServer.js";
 import { hausSatz, nameErgaenzen, nameGanz } from "../../lib/stimme/hausSatz.js";
-import { bereitAn } from "../../lib/stimme/bereit1225.js"; import { geraetVerfuegbar } from "../../lib/stimme/erlaubnis1225.js"; export { geraetVerfuegbar };
+import * as FLUSS from "../../lib/stimme/gespraech1225.js"; import { bereitAn } from "../../lib/stimme/bereit1225.js"; import { geraetVerfuegbar } from "../../lib/stimme/erlaubnis1225.js"; export { geraetVerfuegbar };
 
 export const GERAET_SCHALTER = "josan:stimme_geraet_1224";
 /** Sprachen, für die ein Modell auf dem Gerät liegt (lib/stimme/geraet-liste.js). */
@@ -269,7 +269,8 @@ export function diktierenGeraet({ sprache = "de", speicher = null, onText, onEnd
   if (geraetVerfuegbar(w) !== true || !hoertSprache(sprache) || !geraet) { if (onEnde) onEnde("nicht_verfuegbar"); return nichts; }
   if (!darf && dikatErlaubt(speicher) !== true) { if (onEnde) onEnde("nicht_erlaubt"); return nichts; }
 
-  let fertig = false, gestoppt = false, verworfen = false, gesagt = false;
+  let fertig = false, gestoppt = false, verworfen = false, gesagt = false; const runde = frei ? null : FLUSS.beginnen(), leiseMs = runde && runde.folge ? FLUSS.FOLGE_MS : STILLE_MS; let behaelt = false, textUm = 0; const pauseFluss = runde ? pausenHoerer({ stilleS: FLUSS.ENDE_S }) : null; if (runde && !motor && !(w.navigator && w.navigator.deviceMemory < 6)) w.setTimeout(() => vorlesenVorbereiten("de", w), 300);   // Wilys Stimme wacht auf, während die Person spricht (nicht auf einem Gerät, das nicht beides tragen kann)
+    // josan:gespraech_fluss_1225 : `runde.folge` : Wily hört von selbst wieder zu ; schweigt die Person, hört er ohne Meldung auf
   let gehoert = "", strom = null, ctx = null, knoten = null, quelle = null, h = null, uhrStille = null, uhrFest = null;   // keine Obergrenze : weder für die Dauer noch für die Länge des Auftrags (COORD, 24.12.)
   let vorher = "", tonS = 0;   // was Vosk wegen der Länge schon abgeschlossen hat ; Sekunden Ton seit seinem letzten Satzende
   let zweitStand = null, sicher = null, wartetZweit = false; const aufnahme = []; let aufnahmeLaenge = 0;   // der Ton des Satzes, für den zweiten Hörer
@@ -295,12 +296,12 @@ const hausHolen = () => (frei && fremd ? null : frei && typeof geraet.vokabeln =
     try { if (abbruch) abbruch.abort(); } catch { /* schon abgebrochen */ }
     try { if (knoten) { knoten.onaudioprocess = null; if (knoten.port) knoten.port.onmessage = null; knoten.disconnect(); } } catch { /* schon getrennt */ }
     try { if (quelle) quelle.disconnect(); } catch { /* schon getrennt */ }
-    try { if (strom) strom.getTracks().forEach((t) => t.stop()); } catch { /* nichts zurückzugeben */ }
+    try { const st = strom; strom = null; if (st && !(behaelt && FLUSS.behalten(st))) st.getTracks().forEach((t) => t.stop()); } catch { /* nichts zurückzugeben */ }
     try { if (ctx && ctx.state !== "closed") ctx.close(); } catch { /* schon zu */ }
     try { if (h) h.zu(); } catch { /* schon zu */ }
   };
   const ende = (g) => {
-    if (fertig || wartetZweit) return;
+    if (fertig || wartetZweit) return; if (g === "fehler:no-speech" && runde && runde.folge) g = "ende"; behaelt = !!runde && !verworfen && !!gehoert.trim() && (g === "ende" || gestoppt);
     if (fernDran && !verworfen && !gesagt && (gehoert.trim() || nurServer) && (g === "ende" || gestoppt) && aufnahmeLaenge > ZWEIT_TAKT * 0.3 && aufnahmeLaenge <= ZWEIT_TAKT * OHR_MAX_S) {
       //  Das Mikrofon geht zu, der Server hört denselben Ton ; antwortet er nicht rechtzeitig, geht es unten weiter wie ohne ihn.
       fernDran = false; wartetZweit = true; aufraeumen(); zustand("genauer", { text: gehoert.trim() ? textAufbereiten(gehoert) : "", server: true });
@@ -364,7 +365,7 @@ const hausHolen = () => (frei && fremd ? null : frei && typeof geraet.vokabeln =
 
   (async () => {
     // ① Das Mikrofon ZUERST : die Frage des Browsers kommt sofort, nicht erst nach dem Laden des Modells.
-    try { strom = await w.navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true } }); }
+    try { strom = (runde && runde.strom) || await w.navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true } }); }
     catch (e) { return ende(mikroGrund(e)); }
     if (fertig || gestoppt) return ende("ende");
 
@@ -381,6 +382,7 @@ const hausHolen = () => (frei && fremd ? null : frei && typeof geraet.vokabeln =
           if ((zweitStand && zweitStand.kann && zweitStand.da) || nimmtAuf) { const k = auf16k(d, takt); aufnahme.push(k); aufnahmeLaenge += k.length; }
           if (server && !h) { const st = pause(d, takt); if (nurServer) { if (st && !gehoertStimme) { gehoertStimme = true; if (uhrStille != null) { w.clearTimeout(uhrStille); uhrStille = null; } } if (st === "fertig" || aufnahmeLaenge >= ZWEIT_TAKT * (OHR_MAX_S - 0.5)) ende("ende"); return; } }
           tonS += d.length / takt; if (h) h.ton(d, takt); else vorrat.push(Float32Array.from(d));
+          if (pauseFluss && h && pauseFluss(d, takt) === "fertig" && gehoert.trim() && !offenesEnde(gehoert) && Date.now() - textUm >= FLUSS.FEST_TEXT_MS) { schluss(); return; }   // der Ton schweigt und der Text steht : nicht noch auf das Satzende von Vosk warten
           if (wartetModell) { const st = pauseBereit(d, takt); if (st && uhrStille != null) { w.clearTimeout(uhrStille); uhrStille = null; } if (st === "fertig" && !frei) schluss(); }
         };
         //  Unter josan:stimme_haus_1224 kommt der Ton vom Tonfaden des Browsers (public/stimme/mikro-1.js) : ein blockierter Schirm verliert nichts. Geht das nicht, der Weg von vorher.
@@ -388,6 +390,7 @@ const hausHolen = () => (frei && fremd ? null : frei && typeof geraet.vokabeln =
           try { await ctx.audioWorklet.addModule("/stimme/mikro-1.js"); if (fertig || gestoppt) { ende("ende"); return false; } knoten = new w.AudioWorkletNode(ctx, "josan-mikro", { channelCount: 1, channelCountMode: "explicit" }); knoten.port.onmessage = (ev) => nimm(ev.data); } catch { knoten = null; }
         }
         if (!knoten) { knoten = ctx.createScriptProcessor(4096, 1, 1); knoten.onaudioprocess = (ev) => nimm(ev.inputBuffer.getChannelData(0)); }
+        if (runde) for (const d of runde.vorlauf.splice(0)) nimm(d);   // womit die Person Wily unterbrochen hat
         quelle.connect(knoten); knoten.connect(ctx.destination);
       } catch { ende("fehler:audio-capture"); return false; }
       return true;
@@ -399,11 +402,11 @@ const hausHolen = () => (frei && fremd ? null : frei && typeof geraet.vokabeln =
       const st = await geraet.stand();
       if (server && (!st || !st.kann || !st.da)) {   // der Server hört ; das Gerät lädt seinen Motor erst, wenn es ihn braucht
         nurServer = true; zustand("hoert"); if (gestoppt) return ende("ende");
-        if (!gehoertStimme) uhrStille = w.setTimeout(() => { uhrStille = null; ende("fehler:no-speech"); }, STILLE_MS); return;
+        if (!gehoertStimme) uhrStille = w.setTimeout(() => { uhrStille = null; ende("fehler:no-speech"); }, leiseMs); return;
       }
       if (!st || !st.kann) return motorFehler({ code: (st && st.grund) || "browser" });
       if (!st.da && bereit) {   // josan:stimme_bereit_1225 : die Person spricht schon ; der Ton wartet auf das Modell
-        wartetModell = true; if (!gestoppt) uhrStille = w.setTimeout(() => { uhrStille = null; ende("fehler:no-speech"); }, STILLE_MS);
+        wartetModell = true; if (!gestoppt) uhrStille = w.setTimeout(() => { uhrStille = null; ende("fehler:no-speech"); }, leiseMs);
         await ladenBisDa(); wartetModell = false; if (uhrStille != null) { w.clearTimeout(uhrStille); uhrStille = null; } if (!motor && (fremd || hoertSprache("fr"))) GERAET.nurSprache(sprache);
       } else if (!st.da) {
         zustand("laedt", { anteil: 0, mb: st.fehltMb });
@@ -416,7 +419,7 @@ const hausHolen = () => (frei && fremd ? null : frei && typeof geraet.vokabeln =
     const hoeren = () => geraet.hoerer({ saetze: nurListe && haus ? haus.saetze : null,   // Rumänisch : das italienische Modell hört nur in den Sätzen des Berufs
       onTeil: (t) => {
         if (fertig || verworfen || !t || (vorher ? `${vorher} ${t}` : t) === gehoert) return;
-        gehoert = vorher ? `${vorher} ${t}` : t; if (uhrStille != null) { w.clearTimeout(uhrStille); uhrStille = null; }
+        gehoert = vorher ? `${vorher} ${t}` : t; textUm = Date.now(); if (uhrStille != null) { w.clearTimeout(uhrStille); uhrStille = null; }
         if (uhrFest != null) w.clearTimeout(uhrFest); uhrFest = w.setTimeout(() => { uhrFest = null; schluss(); }, FEST_MS);
         if (onText) onText(schreiben(gehoert), false);
       },
@@ -446,7 +449,7 @@ const hausHolen = () => (frei && fremd ? null : frei && typeof geraet.vokabeln =
       if (!fertig && nurListe && !haus) return motorFehler({ code: "start" }); if (fertig) return; h = hoeren(); for (const d of vorrat.splice(0)) h.ton(d, takt); if (gestoppt) { h.fertig().then((alles) => { if (fertig) return; if (String(alles || "").trim()) gehoert = String(alles); ende(gehoert.trim() ? "ende" : "fehler:no-speech"); }, motorFehler); return; }
     }
     zustand("hoert");
-    uhrStille = w.setTimeout(() => { uhrStille = null; if (!gehoert.trim()) ende("fehler:no-speech"); }, STILLE_MS);
+    uhrStille = w.setTimeout(() => { uhrStille = null; if (!gehoert.trim()) ende("fehler:no-speech"); }, leiseMs);
   })();
 
   return {

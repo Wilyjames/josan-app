@@ -264,7 +264,7 @@ export default [
   ["qm", "Zieh die Maßnahme Zaun prüfen in Probeheim zurück: doppelt", "g:nk-m-zurueck"],
   ["teamleiter", "Öffne die Abweichung in Musterstadt wieder: Schild ist wieder verdreht", "g:nk-oeffnen"],
   ["chefin", "Schließ die Abweichung in Probeheim", "g:nk-schliessen"],
-  ["qm", "Schließ die Abweichung in Probeheim: Absperrung steht", "g:nk-schliessen"],
+  ["chefin", "Schließ die Abweichung in Probeheim: Absperrung steht", "g:nk-schliessen"],
   ["teamleiter", "Schließ die Abweichung in Probeheim ab", "g:nk-schliessen"],
   ["chefin", "Halte die Sofortmaßnahme zu Probeheim fest: Absperrung sofort ergänzt", "g:nk-sofort"],
   ["qm", "Halte zur Abweichung in Probeheim als Sofortmaßnahme fest: Absperrung ergänzt", "g:nk-sofort"],
