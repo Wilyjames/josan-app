@@ -40,3 +40,8 @@ Règle du Chef : une animation représente un événement réel de l'app. Aucune
 `abnahme/test-90-leben.mjs` (dessins purs) et `abnahme/test-91-leben-film.mjs` (page directe) : chaque figure et chaque geste contre sa ligne, chaque Fahrt a sa figure, aucun véhicule sur une maison ou dans le fleuve, même image en avant et en arrière, message joué en moins de 2 s, page bloquée 1,2 s, 50 images par seconde.
 `abnahme/daten-film.json` : une lecture de l'app entière, monde inventé (offene Check-ins, 3 Krankmeldungen, Ersatz, Schaden, Tankbeleg, Antrag). `stand` : gemeldet = plein, geplant = plus clair, nicht_gemeldet = personne pas dessinée, la Baustelle le dit.
 Pas vérifié : un vrai téléphone.
+
+## Le film n'attend pas la page
+- Deux calculs en arrière-plan : l'un joue le film, l'autre prépare les petites images des figures (`L.vorlage`). Relire une image fraîche fait attendre le navigateur jusqu'à ce que la page soit libre : celui qui joue ne le fait donc jamais, il dessine la figure directement tant que l'image n'est pas arrivée.
+- Les mots des gestes et la lumière des phares sont chargés au départ (`L.schriften`, `L.warm`) pour la même raison.
+- « Noch nicht gemeldet » est écrit par le groupe (`film-gruppen.js`), pas par le dessin. Le dessin est sous les noms de la ville ; un panneau placé sous un geste s'efface le temps du geste.
