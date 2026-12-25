@@ -19,6 +19,8 @@ const LOESEN = (() => {
   /* Neue Daten kommen in einem neuen Rahmen an (A4, 25.12.2026): Das Ergebnis des letzten Drucks und sein „Rückgängig“ gehen mit, solange eine der Sachen noch dasteht. */
   let MIT = []; const mitgebracht = (u, D) => { const da = new Set(D.map(x => x.id)), q = MIT.find(x => x.u === u && Date.now() - x.fertig.um < 120000 && x.ids.some(i => da.has(i))); return q ? q.fertig : null; };
   const raus = () => [...Z.values()].filter(z => z.fertig && (z.fertig.ok || z.fertig.zurueckgenommen || L(z.fertig.nicht).length) && Date.now() - z.fertig.um < 120000).map(z => ({ u: z.u, ids: z.dinge.map(x => x.id), fertig: z.fertig })), ruht = () => !SCHRITT && ![...Z.values()].some(z => z.laeuft);
+  /* Steht gerade eine Rückfrage zu sehen da, oder läuft ein Druck? Dann tauscht die Bühne nicht (JUMEAU-3, 25.12.2026): Am Rechner ist die Auswahl ein Knopf, kein Feld, und die halb ausgefüllte Rückfrage verschwand mit den neuen Daten. Wer sie offen lässt und weitergeht, hält nichts an */
+  const offen = () => { if ([...Z.values()].some(z => z.laeuft)) return true; const e = SCHRITT && zeigt(SCHRITT.z); return !!e && e.getClientRects().length > 0; };
   function zoneVon(u, l, fall, roh = []) {   /* roh: Dinge der App ohne Zeile in der Stadt (ein ganzer Ort, die kommende Woche), aus dem Dossier */
     const k = schluessel(u, l) + (roh.length ? '-r' + schluessel('', roh.flatMap(x => [...String(x.id)].map(c => c.charCodeAt(0)))).slice(1) : '') + (fall ? '-' + String(fall.id).replace(/[^a-z0-9]/gi, '') : ''); let z = Z.get(k); if (z && z.q === quelle()) return z;
     const D = l.flatMap(n => dinge(n)).concat(roh), alt = z; if (!D.length && fall) D.push({ id: 'fall:' + fall.id, name: klar(fall.f.ti, 200) }); if (!D.length) return null;
@@ -133,6 +135,6 @@ const LOESEN = (() => {
     const rest = z.dinge.filter(x => !z.schon[x.id] || !heute(z.schon[x.id].am)); if (f.ok || f.zurueckgenommen) { z.rest = f.zurueckgenommen ? z.dinge : rest; if (z.rest.length && (r.einzeln || f.zurueckgenommen || f.nicht.length)) { if (!f.zurueckgenommen) z.knoepfe = null; senden('loesung-lesen', { ursache: z.u, dinge: z.rest }, { z, art: 'rest' }); } }
     malen(z); if (typeof PROT !== 'undefined' && (f.ok || f.zurueckgenommen)) PROT.neu({ art: f.zurueckgenommen ? 'zurueck' : 'ausfuehrung', titel: 'In der App: ' + rein(f.text), wer: 'du' });
   });
-  return { da, zone, zeile, bleibt, dinge, ruht, raus, nimm: l => { MIT = L(l); }, sorte: so => { const q = quelle(); return (q && q.s && q.s[so]) || ''; }, zonen: Z };
+  return { da, zone, zeile, bleibt, dinge, ruht, offen, raus, nimm: l => { MIT = L(l); }, sorte: so => { const q = quelle(); return (q && q.s && q.s[so]) || ''; }, zonen: Z };
 })();
 window.LOESEN = LOESEN;

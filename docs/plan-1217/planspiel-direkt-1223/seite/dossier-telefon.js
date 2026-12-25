@@ -21,7 +21,7 @@ const DOST = (() => {
       l = (f.f.ob || []).map(d => OBJ[d]).filter(o => o && o.a === 'schicht'), orte = [...new Set(l.map(o => o.n))], ti = f.id ? String(KLAR.titel(f)).replace(/<[^>]+>/g, '') : '', vorn = /^([^:]{2,60}):\s/.exec(ti);
     const tage = [...new Set(h && h.dinge.some(x => x.tag) ? h.dinge.filter(x => x.gewaehlt !== false && x.tag).map(x => x.tag) : l.map(o => tagAus(o.u)).filter(Boolean))].sort(), kommt = tage.filter(t => t >= TAGH), T = kommt.length ? kommt : tage.slice(-1), bis = tagAus(f.f.bis);
     return {
-      ort: wort('ort') || (h && (h.ort || h.titel)) || (vorn ? vorn[1] : orte.length === 1 ? orte[0] : orte.length ? `${orte.length} Orte` : ti),
+      ort: wort('ort') || (h && (h.ort || (h.titel && !/^(Fall|Dossier)$/.test(h.titel) && h.titel) || (h.dinge.find(x => x.name) || {}).name)) || (vorn ? vorn[1] : orte.length === 1 ? orte[0] : orte.length ? `${orte.length} Orte` : ti),
       tag: wort('tag') || (T.length ? vonBis(T) : bis ? `bis ${tagT(bis)}` : tagT(TAGH)),
       wo: $('dossier') && !wort('ort') && !(h && h.ort) ? 'Hier' : '', modus: MODI[S.modus][0], farbe: MODI[S.modus][2], haus: S.haus && HAUS[S.haus] ? HAUS[S.haus].n : '',
     };
@@ -29,11 +29,11 @@ const DOST = (() => {
   /* ---------- Die Zeile oben im Blatt ---------- */
   const B = document.createElement('div'); B.id = 'dosTel'; B.hidden = true; ($('ruheSuche') || $('griff')).insertAdjacentElement('afterend', B);
   const worte = w => `<b>${rein(w.ort)}</b><small><span>${rein(w.tag)}</span><i style="color:${w.farbe}">${w.modus}</i></small>`;
-  /* Kommt das Dossier von einem Bildschirm, steht der Weg zurück als eigene Zeile da, daneben „schließen“: Der Kopf der Tafel, in dem beides liegt, ist hier ausgeblendet */
-  const da = d => $('dossier') && $('dossier').querySelector(`[data-do="${d}"]`), kreuz = () => (da('dosZu') ? `<button type="button" class="dtX" data-do="dosZu" aria-label="Fall schließen">${ico('close')}</button>` : ''), heim = () => { const z = da('dosZurueck'); return z ? `<span class="dtZ"><button type="button" data-do="dosZurueck">${ico('back')}${rein(z.textContent.trim())}</button>${kreuz()}</span>` : ''; };
+  /* Kommt das Dossier von einem Bildschirm, steht der Pfeil zurück vor dem Ort und „schließen“ ganz rechts: alles in einer Zeile (CSS-BUERO, 25.12.), der Name des Bildschirms wird vorgelesen */
+  const da = d => $('dossier') && $('dossier').querySelector(`[data-do="${d}"]`), kreuz = () => (da('dosZu') ? `<button type="button" class="dtX" data-do="dosZu" aria-label="Fall schließen">${ico('close')}</button>` : ''), heim = () => { const z = da('dosZurueck'); return z ? `<button type="button" class="dtX dtB" data-do="dosZurueck" aria-label="${rein(z.textContent.trim())}">${ico('back')}</button>` : ''; };
   let war = ''; function zeile() {
     const auf = offen(); R.classList.toggle('dostel', auf); B.hidden = !auf; if (!auf) { war = ''; return; }
-    const w = was(), weg = !!(w.haus || S.modus) && !$('dossier'), h = `${heim()}<button type="button" class="dtO" data-do="dosHin" aria-label="${rein(`${weg ? 'Zurück zum Dossier' : 'Dossier'}: ${w.ort}, ${w.tag}, ${w.modus}`)}">${weg ? ico('prev') : ''}<span>${worte(w)}</span></button><button type="button" class="dtW" data-do="dosWily">${ico('chat')}Wily</button>${da('dosZurueck') ? '' : kreuz()}`;
+    const w = was(), weg = !!(w.haus || S.modus) && !$('dossier'), h = `${heim()}<button type="button" class="dtO" data-do="dosHin" aria-label="${rein(`${weg ? 'Zurück zum Dossier' : 'Dossier'}: ${w.ort}, ${w.tag}, ${w.modus}`)}">${weg ? ico('prev') : ''}<span>${worte(w)}</span></button><button type="button" class="dtW" data-do="dosWily">${ico('chat')}Wily</button>${kreuz()}`;
     if (h !== war) { war = h; B.innerHTML = h; }
   }
   { const alt = tafelR; tafelR = function (...x) { const o = alt(...x); zeile(); zurueck(); return o; }; }
