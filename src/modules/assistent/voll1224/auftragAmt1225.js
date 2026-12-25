@@ -62,7 +62,7 @@ export const amtStatt = (war, neu) => !war || ALLGEMEIN.has(war) || (TAUSCH[war]
 const D = {
   // ---- QM ------------------------------------------------------------------------------------------------
   notenregel: [N, (s) => X("(?:noten|bewertungs)-?\\s?regeln?|standardregeln?").test(s) || (X("(?:ln\\s+verspätet|tankbeleg\\s+fehlt|zu\\s+spät)").test(s) && X("punkte?|abzug").test(s) && /\d/u.test(s)), (w) => {
-    if (X("standard\\p{L}*|werkseinstellung\\p{L}*|am\\s+anfang|zurück\\p{L}*").test(w.t)) return "Setz die Notenregeln auf Standard zurück";
+    if (X("standard\\p{L}*|werkseinstellung\\p{L}*|am\\s+anfang|zurück\\p{L}*").test(w.t)) return `Setz die Notenregeln auf Standard zurück${w.text ? `: ${w.text}` : ""}`;
     const m = [...w.t.matchAll(/(-|minus\s+)?(\d{1,2}|ein(?:en)?|zwei|drei|vier|fünf|sechs)(?=\s*(?:punkte?)?(?:\s|$|[.,]))/giu)].filter((x) => /^\d/u.test(x[2]) || x[1] || /punkt/iu.test(w.t.slice(x.index, x.index + 14))), vorn = /\b(-?\d)\s*(?:punkte?)?\s+statt/iu.exec(w.t), x = /statt/iu.test(w.t) ? m[0] : m.at(-1), n = vorn ? Math.abs(Number(vorn[1])) : x ? (/^\d/u.test(x[2]) ? Number(x[2]) : zahlwort(klein(x[2]))) : null;
     const regel = /ln\s+(?:ist\s+)?verspätet/iu.test(w.t) ? "LN verspätet" : /tankbeleg\s+fehlt/iu.test(w.t) ? "Tankbeleg fehlt" : ohneEnde((/regel\s+(\p{Lu}[^:]*?)(?=\s+(?:auf|ändern|kostet|soll|ab)(?!\p{L})|:|$)/u.exec(w.t) || [])[1] || "");
     if (!regel) return frage("Welche Notenregel?", "Setz bei der Notenregel ", ["Tankbeleg fehlt", "LN verspätet"]); if (n == null) return frage(`Wie viele Punkte für „${regel}“?`, `Setz bei der Notenregel ${regel} auf `, ["-1 Punkt", "-2 Punkte", "-3 Punkte"]); return `Setz bei der Notenregel ${regel} auf ${/pluspunkt|\bplus\b/iu.test(w.t) ? "" : "-"}${n} Punkte`;
