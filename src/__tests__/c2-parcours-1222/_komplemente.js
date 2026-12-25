@@ -1060,7 +1060,7 @@ export const STD_APP = Object.freeze([
 // Vor ZAHL_OEFFNET : jene Paare zitieren dieselbe Zeile.
 const EIN_EURO_APP = Object.freeze([
   // Z2 (25.12.2026, Chef : « remis comme c'était avant ») : Ist-Zeiten wieder mit ihrer Zahl im Titel ; « Woche » in Kosten & Erlöse beginnt mit dieser Woche
-  ["?<span style={{whiteSpace:\"normal\"}}>{tt(\"nicht berechenbar — Lohn fehlt\")}</span>:", "?tt(\"nicht berechenbar — Lohn fehlt\"):"],   // der Satz passt am Telefon in seine Spalte
+  ["?<span style={{display:\"inline-block\",maxWidth:\"9em\",whiteSpace:\"normal\"}}>{tt(\"nicht berechenbar — Lohn fehlt\")}</span>:", "?tt(\"nicht berechenbar — Lohn fehlt\"):"],   // der Satz passt am Telefon in seine Spalte
   ["const[selW,setSelW]=useState(()=>{const i=weekIndexForDate(data,new Date());return (data.weeks[i]&&data.weeks[i].tag)||weekTags[0]||\"\";});", "const[selW,setSelW]=useState(weekTags[0]||\"\");"],
   ["t={`Ist-Zeiten bestätigen${` (${istOffen.length})`}`}", "t={`Ist-Zeiten bestätigen${istTeil.abweichend.length?` (${istTeil.abweichend.length})`:\"\"}`}"],
   // Z2 (25.12.2026) : eine im Plan anders geschriebene Person steht im Lohn unter ihrem Namen aus dem Personal (lib/namenAusPlan1225.js)
