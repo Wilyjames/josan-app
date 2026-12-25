@@ -10,7 +10,7 @@ export const AKTEN_LESEN = Object.freeze({ qaFreigaben: () => lies("state:qm_fre
 const NUMMER = /\b(?:nummer|nr\.?)\s*(\d{1,2})\b/iu, LEER = /^(?:die|der|das|den|dem|ein|eine|einen|für|zum|zur|von|mit|bei|auf|und|ist|bitte|befund|befunds|dossier|dossiers|aufgabe|lösung|nummer|schließ\p{L}*|bestätig\p{L}*|gib|geb|weiter|schieb\p{L}*|verschieb\p{L}*|leg|lege|mach|ergebnis|nachher|jetzt|an)$/u;
 const worte = (s) => klein(s).split(/[^\p{L}\p{N}]+/u).filter((w) => w.length >= 3 && !LEER.test(w));
 /** Une seule chose de la liste, par les mots dits ou par « Nummer 2 ». */
-function eins(kopf, l, wort, bsp, leer) {
+export function eins(kopf, l, wort, bsp, leer) {
   if (!l.length) return { halt: leer }; const w = worte(kopf), z = l.map((x) => ({ x, n: w.filter((y) => enthaelt(wort(x), y)).length })), max = Math.max(...z.map((y) => y.n)), t = z.filter((y) => y.n === max).map((y) => y.x), nr = NUMMER.exec(kopf);
   if (nr && t[Number(nr[1]) - 1]) return { x: t[Number(nr[1]) - 1] }; if (t.length === 1 && (max > 0 || !w.length)) return { x: t[0] };
   return { halt: `${max > 0 ? "Mehrere passen. Nenn die Nummer." : "Welche Sache meinst du?"} ${bsp}`, zeilen: (max > 0 ? t : l).slice(0, 5).map((x, i) => [`Nummer ${i + 1}`, wort(x)]) };
