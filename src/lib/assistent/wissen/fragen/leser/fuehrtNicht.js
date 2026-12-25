@@ -75,7 +75,7 @@ export const FUEHRT_NICHT = Object.freeze({
   maillauf: ["Eine Liste der verschickten E-Mails führt die App nicht.", "Verschickte Leistungsnachweise sage ich dir."],
   vertragma: ["Deinen Vertrag kann ich dir hier nicht zeigen.", "Frag im Büro danach. Deine Lohnabrechnungen findest du in deinem Bereich."],
   pausenabzug: ["Ja, bei einer langen Schicht geht die Pause von deiner Arbeitszeit ab.", "Wie viel an einem Tag abgeht, steht auf deinem Blatt „Stunden“. Stimmt etwas nicht, sag es dem Büro."],
-  krankzahl: ["Wie viele Tage du krank warst, zähle ich nicht zusammen.", "Deine Krankmeldungen findest du im Bereich Team unter „Anträge & Belege“."],
+  steuernrma: ["Die Steuernummer und die Sozialversicherungsnummer einer Person führt die App nicht.", "Frag die Lohnbuchhaltung."],
   attestfrist: ["Schick die Bescheinigung vom Arzt, sobald du sie hast.", "Ein Foto reicht: im Bereich Team unter „Anträge & Belege“, dann „Krankmeldung“. Bis wann sie da sein muss, sagt dir das Büro."],
   pause: ["Eine feste Uhrzeit für die Pause steht nicht im Plan.", "Beginn und Ende deiner Schicht sage ich dir. Die Pause regelt der Sakra auf der Baustelle."],
   abfahrt: ["Wann jemand wirklich losgefahren ist, führt die App nicht.", "Die geplante Abfahrt jeder Fahrt sage ich dir. Wer sich vor Ort gemeldet hat, auch."],
@@ -102,6 +102,13 @@ export const FUEHRT_NICHT = Object.freeze({
   maauto: ["Den Stand der Firmenautos sehe ich hier nicht.", "Das weiß der Fuhrpark. Welches Auto du hast, sage ich dir."],
   fremderlohn: ["Was andere verdienen, sage ich nicht.", "Deine eigene Abrechnung findest du in deinem Bereich."],
   nachrichtma: ["Deine Nachrichten vom Büro stehen im Chat.", "Neue Nachrichten zeigt die Glocke oben."],
+  speicherplatz: ["Wie viel Speicher frei ist, lese ich hier nicht.", "Die Seite Speicher zeigt, was belegt ist."],
+  umweg: ["Einen Umweg rechne ich hier nicht aus.", "Die Karte, die Wege und passende Mitfahrten zeigt die Seite Fahrgemeinschaft."],
+  uvv: ["Eine UVV-Prüfung führt die App nicht als eigenes Feld.", "Den TÜV jedes Fahrzeugs sage ich dir. Eine Prüfung in der Werkstatt steht als Wartung mit Datum im Fuhrpark."],
+  co2: ["Den Ausstoß von CO2 rechnet die App nicht.", "Getankte Liter und Beträge sage ich dir, soweit sie auf den Belegen stehen."],
+  uploadfehler: ["Eine Liste der Fehler beim Hochladen führt die App nicht.", "Ob das System gerade gesund ist, sage ich dir. Neue Dateien auch."],
+  bestellungwer: ["Bestellungen für Material führt die App nicht, also auch nicht, wer sie freigegeben hat.", "Letzte Buchungen im Lager sage ich dir."],
+  ausbezahlteueber: ["Ob Überstunden ausbezahlt oder gutgeschrieben wurden, führt die App nicht getrennt.", "Der Stand steht im Stundennachweis der Person, in der Zeile „AZK“."],
   naehe: ["Wer in der Nähe einer Person wohnt, sage ich nicht.", "Private Adressen nenne ich nicht. Passende Mitfahrten schlägt die Seite Fahrgemeinschaft vor."],
 });
 const antwort = (x) => {

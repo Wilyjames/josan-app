@@ -14,6 +14,10 @@ import { describe, it, expect, vi, afterEach } from "vitest";
 import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 import { WEEKS, LN_STATE, FAELLE, JETZT } from "./fixtures/conceptReste.js";
+// 25.12.2026 (LOTS-RESTES, défaut vu par MAQUETTE) : « Warum? » ne répète plus la phrase de la ligne. Ce seul tri est mis de côté ici, pour que TOUT le reste
+// se compare encore à l'octet ; ce qu'il retire, et qu'il ne retire rien d'autre, se prouve dans src/lib/__tests__/zeitpunkt-1225.test.jsx.
+vi.mock("../etape5/gesten.js", async (echt) => ({ ...(await echt()), warumZeilen: (k) => k }));
+vi.mock("../../../lib/zeitPunkt1225.js", async (echt) => ({ ...(await echt()), zeitPunkt: (z) => z }));   // de même l'heure brute de la source, écrite « 24.12., 23:50 » depuis le 25.12.
 
 const VORHER = JSON.parse(fs.readFileSync(path.join(__dirname, "fixtures/conceptReste-vorher.json"), "utf8"));
 const BASIS = { "zwilling:stundenkette_1213": "an", "zwilling:profil_regelkreis_1213": "an", "zwilling:modul_band_1213": "an", "zwilling:regler_1213": "an" };

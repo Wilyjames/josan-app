@@ -7,7 +7,7 @@ import { useEffect, useMemo, useReducer } from "react";
 import { useLageListe } from "../../smart/useLageListe.js";
 import { lageNeuAn } from "../../smart/lageListe.js";
 import { bestandVon, standSatz } from "../../smart/lageStand.js";
-import { einfachSatz } from "../../../components/zeilenWorte.js";
+import { einfachSatz, mitlesenStand } from "../../../components/zeilenWorte.js";
 import { zustandStand } from "../../zwillingZustand/zustand.js";
 import { bestandNeu, FRIST_MS } from "../../zwillingNeu/kern/bestand.js";
 import { useZaehltNoch } from "../../zwillingNeu/kern/zahlFertig.js";
@@ -46,17 +46,16 @@ export function zahlHeute(liste) {
 
 /** Rien n'est à cette personne, elle ne fait que voir : la règle de « Mein Überblick » (zwillingNeu/mein/MeinZwillingNeu.jsx, `nurMit`), une fois tout arrivé. */
 export function nurMitlesen(liste) {
-  if (!istGelesen(liste) || ungelesenDer(liste).laedt.length) return false;
-  const karten = Array.isArray(liste.karten) ? liste.karten : liste.eintraege;
-  return karten.length > 0 && karten.every((e) => e && e.meins === false);
+  return istGelesen(liste) && mitlesenVon(liste).mitlesen;
 }
+const mitlesenVon = (liste) => mitlesenStand(Array.isArray(liste.karten) ? liste.karten : liste.eintraege, !ungelesenDer(liste).laedt.length);
 
 /** Les phrases de la maison sur ce nombre : `einfach` = « Bei dir liegen 37 Sachen. 14 davon sind dringend: Fang dort an. »
  *  (rien à elle : « Dir selbst ist nichts zugeteilt. Du siehst … »), coupée en `kopf` (la première phrase) et `rest` (la suite) ;
  *  `stand` = « 37 Zeilen, 14 dringend · 167 Fälle ». */
 export function saetzeDer(liste) {
   if (!istGelesen(liste)) return { einfach: "", kopf: "", rest: "", stand: "" };
-  const b = bestandDer(liste), einfach = b ? einfachSatz(b, { mitlesen: nurMitlesen(liste) }) : "", schnitt = einfach.indexOf(". ");
+  const b = bestandDer(liste), einfach = b ? einfachSatz(b, mitlesenVon(liste)) : "", schnitt = einfach.indexOf(". ");
   return { einfach, kopf: schnitt < 0 ? einfach : einfach.slice(0, schnitt + 1), rest: schnitt < 0 ? "" : einfach.slice(schnitt + 2), stand: standSatz(liste) };
 }
 

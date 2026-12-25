@@ -25,17 +25,21 @@ export function zeitDer(x, sonst = "monat") {
 /** Zwei Zeiten im Vergleich (« Oktober und November », « mehr als letzten Monat ») → [die frühere, die spätere], sonst null. */
 export function zweiZeiten(x) {
   const t = ` ${wortlaut(x)} `, h = x.heute, mk = h.slice(0, 7), M = (k) => { const [j, m] = k.split("-").map(Number); return { art: "monat", von: `${k}-01`, bis: `${k}-${monatsEnde(j, m)}`, wort: monatWort(k) }; }, davor = (k) => plusTage(`${k}-01`, -1).slice(0, 7), laeuft = (z) => (z.von <= h && z.bis >= h ? { ...z, bis: plusTage(h, -1), wort: `${z.wort} bis gestern` } : z);
+  const kw = [...t.matchAll(/ (?:kw|kalenderwoche) (\d{1,2})(?= )/g)].map((m) => +m[1]).filter((n) => n > 0 && n < 54);
+  if (kw.length === 2 && kw[0] !== kw[1] && !/ bis /.test(t)) { const heuteMo = plusTage(h, -((new Date(`${h}T12:00:00`).getDay() + 6) % 7)), nr = (mo) => { const d = new Date(`${plusTage(mo, 3)}T12:00:00`), j = new Date(d.getFullYear(), 0, 1, 12); return Math.floor(Math.round((d - j) / 864e5) / 7) + 1; }; const such = (n) => { for (let i = 0; i < 53; i++) for (const k of i ? [-i, i] : [0]) { const mo = plusTage(heuteMo, k * 7); if (nr(mo) === n) return { art: "woche", von: mo, bis: plusTage(mo, 6), wort: `KW ${n}` }; } return null; }; const p = kw.map(such); if (p.every(Boolean)) return p.sort((a, b) => a.von.localeCompare(b.von)).map(laeuft); }
   const l = [...new Set(x.f.zeit.monate || [])].sort(); if (l.length === 2) return l.map(M).map(laeuft);
-  if (!/ (?:mehr|weniger|vergleich\w*|gegen|gegenuber|statt|besser|schlechter) /.test(t)) return null;
+  if (!/ (?:mehr|weniger|starker|schwacher|hoher|niedriger|vergleich\w*|differenz|unterschied|wie|als|zu|gegen|gegenuber|statt|besser|schlechter) /.test(t)) return null;
+  if (/ (?:letztes|voriges|vergangenes|letzten|vorigen) jahr(?:es)? | vorjahr/.test(t) && !/ wie viele? /.test(t)) { const m = (x.f.zeit.monate || []).length === 1 ? x.f.zeit.monat : null, z = m ? M(m) : { art: "jahr", von: `${h.slice(0, 4)}-01-01`, bis: `${h.slice(0, 4)}-12-31`, wort: h.slice(0, 4) }, jetzt = laeuft(z), alt = (d) => `${+d.slice(0, 4) - 1}${d.slice(4)}`; return [{ ...z, von: alt(z.von), bis: alt(jetzt.bis).replace(/02-29$/, "02-28"), wort: m ? `${monatWort(alt(m))}${jetzt.bis < z.bis ? " bis zum selben Tag" : ""}` : `${+h.slice(0, 4) - 1}${jetzt.bis < z.bis ? " bis zum selben Tag" : ""}` }, jetzt]; }
   if (/ (?:letzten|vorigen|letzter|vergangenen) monat | vormonat/.test(t)) return [M(davor(mk)), laeuft(M(mk))];
   if (/ (?:letzte|vorige|vergangene|letzter) woche | vorwoche/.test(t)) { const mo = plusTage(h, -((new Date(`${h}T12:00:00`).getDay() + 6) % 7)); return [{ art: "woche", von: plusTage(mo, -7), bis: plusTage(mo, -1), wort: "Letzte Woche" }, laeuft({ art: "woche", von: mo, bis: plusTage(mo, 6), wort: "Diese Woche" })]; }
   return l.length === 1 && l[0] < mk && / als /.test(t) ? [M(l[0]), laeuft(M(mk))] : null;
 }
 /** « unter 16 Euro », « über 120 », « mehr als 48 » → { op, zahl } ou null. */
+const ZAHLWORT = { zwei: 2, drei: 3, vier: 4, "fünf": 5, sechs: 6, sieben: 7, acht: 8, neun: 9, zehn: 10, elf: 11, "zwölf": 12, vierzehn: 14, "fünfzehn": 15, zwanzig: 20, dreissig: 30, vierzig: 40, "fünfzig": 50, sechzig: 60, neunzig: 90, hundert: 100 };
 export function schwelle(x) {
-  const t = ` ${String(x.f.roh || x.f.text).toLowerCase().replace(/ß/g, "ss").replace(/(\d)\.(\d{3})/g, "$1$2").replace(/(\d),(\d)/g, "$1.$2")} `, w = { hundert: 100, funfzig: 50, zehn: 10, zwolf: 12, acht: 8 };
-  const m = /(unter|weniger als|kleiner als|über|ueber|mehr als|länger als|laenger als|grösser als|höher als|mindestens|ab|(?:mehr|länger) wie)\s+(\d+(?:\.\d+)?|hundert|zehn|zwölf|acht)/.exec(t) || (/(\d+(?:\.\d+)?|hundert) (?:und mehr|plus)/.exec(t) || []).reduce((a, b, i) => (i === 1 ? [0, "über", b] : a), null);
-  if (!m) return null; const n = +m[2] || w[m[2].replace("ö", "o")] || 0; return n ? { op: /unter|wenig|klein/.test(m[1]) ? "<" : /mindestens|^ab$/.test(m[1]) ? ">=" : ">", zahl: n } : null;
+  const t = ` ${String(x.f.roh || x.f.text).toLowerCase().replace(/ß/g, "ss").replace(/(\d)\.(\d{3})/g, "$1$2").replace(/(\d),(\d)/g, "$1.$2")} `, w = ZAHLWORT;
+  const m = /(unter|weniger als|kleiner als|über|ueber|mehr als|länger als|laenger als|grösser als|höher als|mindestens|ab|(?:mehr|länger) wie)\s+(\d+(?:\.\d+)?|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf|vierzehn|fünfzehn|zwanzig|dreissig|vierzig|fünfzig|sechzig|neunzig|hundert)(?= |[.,?!])/.exec(t) || (/(\d+(?:\.\d+)?|hundert) (?:und mehr|plus)/.exec(t) || []).reduce((a, b, i) => (i === 1 ? [0, "über", b] : a), null);
+  if (!m) return null; const n = +m[2] || w[m[2]] || 0; return n ? { op: /unter|wenig|klein/.test(m[1]) ? "<" : /mindestens|^ab$/.test(m[1]) ? ">=" : ">", zahl: n } : null;
 }
 export const erfuellt = (s, n) => (!s ? true : s.op === "<" ? n < s.zahl : s.op === ">=" ? n >= s.zahl : n > s.zahl);
 export const schwelleWort = (s, einheit) => `${s.op === "<" ? "unter" : s.op === ">=" ? "mindestens" : "über"} ${zahl(s.zahl, Number.isInteger(s.zahl) ? 0 : 2)} ${einheit}`;

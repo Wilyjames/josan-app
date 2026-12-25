@@ -3,7 +3,7 @@ export const RESSOURCEN_WIDERRUF = Object.freeze({
   fahrzeugWegnehmen: { porte: "fahrzeugWegnehmenZurueck", text: "Das Fahrzeug der Person wieder zuordnen" },
   panneEintragen: { porte: "panneEintragenZurueck", text: "Die Panne wieder entfernen" },
   fahrzeugWiederDa: { porte: "fahrzeugWiederDaZurueck", text: "Panne und Status wieder wie vorher setzen" },
-  tankanfrageFreigeben: { porte: "tankanfrageFreigebenZurueck", text: "Die Freigabe auf 0 € setzen" },
+  tankanfrageFreigeben: { porte: "tankanfrageFreigebenZurueck", text: "Die Freigabe zurücknehmen; die Tankanfrage ist dann wieder offen" },
   tankanfrageAblehnen: { porte: "tankanfrageAblehnenZurueck", text: "Die Tankanfrage wieder öffnen" },
   rueckgabeAnnehmen: { porte: "rueckgabeAnnehmenZurueck", text: "Die Annahme aufheben; die Rückgabe gilt dann als abgelehnt" },
   rueckgabeBuchen: { porte: "rueckgabeBuchenZurueck", text: "Die gebuchte Rückgabe wieder entfernen" },
@@ -41,5 +41,8 @@ export const RESSOURCEN_WIDERRUF = Object.freeze({
   mieteStornieren: { porte: "mieteStornierenZurueck", text: "Die Miete wieder öffnen" },
   mietkautionZurueck: { porte: "mietkautionZurueckZurueck", text: "Die Kaution wieder als offen setzen" },
   mieteAnlegen: { porte: "mieteAnlegenZurueck", text: "Das neue Mietmaterial stornieren" },
+  fahrzeugAnlegen1225: { porte: "fahrzeugAnlegen1225Zurueck", text: "Das neue Fahrzeug wieder löschen" },
+  fahrzeugTuevSetzen: { porte: "fahrzeugTuevSetzenZurueck", text: "Das alte TÜV-Datum wieder setzen" },
   fuehrerscheinSetzen1224: { porte: "fuehrerscheinSetzen1224Zurueck", text: "Den Führerschein wieder wie vorher setzen" },
+  zwillingDruck: { porte: "zwillingDruckZurueck", text: "Alles wieder wie vorher setzen" },
 });

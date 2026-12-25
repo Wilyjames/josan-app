@@ -12,8 +12,11 @@ import { berlinTag } from "../../lib/dates.js";
 import { ausfuehren, machbarLesen, wahlLesen, werJetzt, wissenLesen, zuruecknehmen } from "../../lib/zwilling/loesen/ausfuehren.js";
 import { knoepfeFuer, loesungenFuer, loesungMit } from "../../lib/zwilling/loesen/register.js";
 import { dingeRein } from "../../lib/zwilling/loesen/vertrag.js";
-import DatumFeld from "../DatumFeld.jsx";
-import { einmalDruecken, erledigtAbonnieren, erledigtLegen, erledigtLesen, laeuftHier, laeuftSetzen, schluessel } from "./erledigt.js";
+import { bilanz } from "../../lib/zwilling/bilanz1225.js";
+import DatumFeld from "../DatumFeld.jsx"; import JosanWahl from "../../modules/gemeinsam/JosanWahl.jsx";
+import DossierStand from "./DossierStand.jsx"; import { dossierAn } from "./schalter.js";
+import { beweisLegen, beweisNeu, beweisWeg, einmalDruecken, erledigtAbonnieren, erledigtLegen, erledigtLesen, laeuftHier, laeuftSetzen, schluessel } from "./erledigt.js";
+import Beweis from "./Beweis.jsx";
 import "../../modules/smart/loesen1224.css"; import "./loesungen.css";
 
 /** So viele Vorschläge stehen als Knöpfe da : ein Tipp, fertig ; darüber eine Auswahlliste. */
@@ -32,7 +35,7 @@ function Feld({ f, wert, setzen, wahl }) {
   return (
     <label>{tt(f.wort)}
       {f.art === "tag" ? <DatumFeld {...p} /> : f.art === "uhrzeit" ? <input type="time" {...p} /> : f.art === "zahl" ? <input inputMode="decimal" autoComplete="off" {...p} />
-        : f.art === "wahl" ? <select {...p} disabled={!wahl}><option value="">{wahl ? tt("Bitte wählen") : tt("Wird geladen …")}</option>{(wahl || []).map(([v, wort]) => <option key={v} value={v}>{wort}</option>)}</select>
+        : f.art === "wahl" ? <JosanWahl {...p} className="inp" aria-label={tt(f.wort)} disabled={!wahl}><option value="">{wahl ? tt("Bitte wählen") : tt("Wird geladen …")}</option>{(wahl || []).map(([v, wort]) => <option key={v} value={v}>{wort}</option>)}</JosanWahl>
           : <textarea rows={2} {...p} />}
     </label>
   );
@@ -86,16 +89,16 @@ export default function Loesungen({ ursache, dinge: roh, tueren = TUEREN, ...res
 }
 function Stelle({ wer, ursache, alle: roh, onErledigt, klein = false, kleid = "loes-z", ganz = false, sonst = null, neben = null, druecken = "", tueren }) {
   const [dinge] = useState(roh), ort = schluessel(ursache, dinge, wer);
-  const [alle, setAlle] = useState(false), [auf, setAuf] = useState(null), [laeuft, setLaeuft] = useState(""), [satz, setSatz] = useState(null), amWerk = useRef(false), lebt = useRef(true), [lage, setLage] = useState({ nr: 0, geht: null });
+  const [alle, setAlle] = useState(false), [auf, setAuf] = useState(null), [laeuft, setLaeuft] = useState(""), [satz, setSatz] = useState(null), amWerk = useRef(false), lebt = useRef(true), [lage, setLage] = useState({ nr: 0, geht: null }), [gerechnet, setGerechnet] = useState(0), [runde, setRunde] = useState(0);
   useEffect(() => { lebt.current = true; return () => { lebt.current = false; }; }, []);
   const lesen = () => erledigtLesen(ort), fertig = useSyncExternalStore(erledigtAbonnieren, lesen, lesen), knoepfe = useMemo(() => (dinge.length && wer.drole ? knoepfeFuer(ursache, dinge, wer, { zeilen: false, geht: lage.geht }).knoepfe : []), [ursache, dinge, wer.drole, wer.schreibRechte, lage]);   // eslint-disable-line react-hooks/exhaustive-deps -- `wer` trägt die Uhr, sie ändert keinen Knopf
 
   // Wie in der Stadt (planspielFassung/loesen/empfang.js) : erst die Knöpfe, dann lesen, was hier wirklich geht ; ein Knopf, der gleich nein sagt, fällt weg. Eine Zeile einer Liste (`klein`) liest nichts : dort sagt der Druck, was fehlt.
   useEffect(() => {
     if (klein || !dinge.length || !wer.drole) return undefined; let da = true; const w = tueren.werJetzt(), neu = (x) => { if (da && !amWerk.current) setLage((l) => ({ nr: l.nr + 1, geht: l.geht, ...x })); };
-    if (tueren.wissenLesen) tueren.wissenLesen({ ursache, dinge, wer: w }).then((ja) => { if (ja) neu({}); }, () => {}); if (tueren.machbarLesen) tueren.machbarLesen({ ursache, dinge, wer: w }).then((geht) => { if (geht) neu({ geht }); }, () => {});
+    if (tueren.wissenLesen) tueren.wissenLesen({ ursache, dinge, wer: w }).then((ja) => { if (ja) neu({}); }, () => {}).finally(() => { if (da) setGerechnet((n) => n + 1); }); if (tueren.machbarLesen) tueren.machbarLesen({ ursache, dinge, wer: w }).then((geht) => { if (geht) neu({ geht }); }, () => {});
     return () => { da = false; };
-  }, [klein, ursache, dinge, wer.drole, tueren]);
+  }, [klein, ursache, dinge, wer.drole, tueren, runde]);
 
   /** Ein Druck, ein Lauf : der zweite wartet nicht, er fällt weg. */
   const lauf = async (name, tun, danach) => {
@@ -105,22 +108,24 @@ function Stelle({ wer, ursache, alle: roh, onErledigt, klein = false, kleid = "l
     if (onErledigt) onErledigt({ getan: r.getan, nicht: r.nicht, text: r.text, ...(r.zurueckgenommen ? { zurueckgenommen: true } : {}) });
   };
   const los = (k, eingabe = "") => lauf(k.id, () => tueren.ausfuehren({ ursache, loesung: k.id, dinge, eingabe, wer: tueren.werJetzt() }), (r) => {
-    if (r.getan.length) { erledigtLegen(ort, r); setAuf(null); } else setSatz({ text: r.text, nein: true, nicht: r.nicht.length > 1 || (r.nicht[0] && r.nicht[0][1] !== r.text) ? r.nicht : [] });
+    if (r.getan.length) { erledigtLegen(ort, r); beweisLegen(ort, r, (b) => { if (b.stand === "offen" && onErledigt) onErledigt({ getan: [], nicht: b.offen, text: b.satz, wiederOffen: true }); }); setAuf(null); } else setSatz({ text: r.text, nein: true, nicht: r.nicht.length > 1 || (r.nicht[0] && r.nicht[0][1] !== r.text) ? r.nicht : [] });
   });
-  const zurueck = () => lauf("zurueck", () => tueren.zuruecknehmen(fertig.zurueck, fertig.getan, tueren.werJetzt()), (r) => { if (r.getan.length) { erledigtLegen(ort, null); setSatz({ text: r.text, nein: false, nicht: r.nicht }); } else setSatz({ text: r.text, nein: true, nicht: [] }); });
+  const zurueck = () => lauf("zurueck", () => tueren.zuruecknehmen(fertig.zurueck, fertig.getan, tueren.werJetzt()), (r) => { if (r.getan.length) { beweisWeg(ort); erledigtLegen(ort, null); setSatz({ text: r.text, nein: false, nicht: r.nicht }); } else setSatz({ text: r.text, nein: true, nicht: [] }); });
   const druck = (k) => { setSatz(null); if ((k.eingabe && k.eingabe.length) || k.bestaetigen) setAuf((x) => (x && x.id === k.id ? null : k)); else { setAuf(null); los(k); } };
+  const beweis = fertig && fertig.beweis, wieder = !!beweis && beweis.stand === "offen", zeigtFertig = !!fertig && !wieder;   // die Quelle sagt : das Problem steht noch da. Dann stehen auch seine Knöpfe wieder da
   // « Ja » zu Wily : derselbe Druck wie der Finger, also auch dieselbe Rückfrage und dasselbe Feld. Der Merker steht außerhalb der Zeichnung (erledigt.js) : neu gezeichnet oder neu eingehängt drückt nicht noch einmal.
   const ja = druecken && typeof druecken === "object" ? { id: String(druecken.id || ""), nr: String(druecken.nr ?? "") } : { id: druecken || "", nr: "" };
-  useEffect(() => { const k = ja.id ? knoepfe.find((x) => x.id === ja.id) : null; if (k && einmalDruecken(ort, k.id, ja.nr) && !fertig && !laeuftHier(ort)) queueMicrotask(() => druck(k)); else if (druecken && !k && !fertig && knoepfe.length) queueMicrotask(() => setSatz((s) => s || { text: tt("Das geht hier gerade nicht. Wähl bitte, was jetzt passt."), nein: false, nicht: [] })); }, [ja.id, ja.nr, ort, knoepfe.length]);   // eslint-disable-line react-hooks/exhaustive-deps -- nur ein neues « Ja » oder andere Sachen
+  useEffect(() => { const k = ja.id ? knoepfe.find((x) => x.id === ja.id) : null; if (k && einmalDruecken(ort, k.id, ja.nr) && !zeigtFertig && !laeuftHier(ort)) queueMicrotask(() => druck(k)); else if (druecken && !k && !zeigtFertig && knoepfe.length) queueMicrotask(() => setSatz((s) => s || { text: tt("Das geht hier gerade nicht. Wähl bitte, was jetzt passt."), nein: false, nicht: [] })); }, [ja.id, ja.nr, ort, knoepfe.length]);   // eslint-disable-line react-hooks/exhaustive-deps -- nur ein neues « Ja » oder andere Sachen
 
-  if (fertig) {
+  if (zeigtFertig) {
     const rest = fertig.nicht.length ? dinge.filter((d) => fertig.nicht.some(([id]) => id === d.id)) : [], namen = [...new Set(fertig.namen || [])];
     return (
       <div className="loes-ganz" data-anker="loesen">
         <div className="loes fertig" role="status" data-loesen="fertig"><i aria-hidden="true" /><p><b>{fertig.text}</b>{namen.length ? <small>{namen.slice(0, 6).join(", ")}{namen.length > 6 ? ` +${namen.length - 6}` : ""}</small> : null}</p>
           {fertig.zurueck ? <button type="button" className="loes-weg" data-loesen="zurueck" disabled={!!laeuft} aria-busy={laeuft === "zurueck" || undefined} onClick={zurueck}>{tt("Rückgängig")}</button> : null}</div>
+        {beweis ? <Beweis b={beweis} neu={() => beweisNeu(ort)} /> : null}
         {satz ? <p className={satz.nein ? "loes-w nein" : "loes-w"} role="status">{satz.text}</p> : null}
-        {rest.length ? <div className="loes" data-loesen="rest"><Offen nicht={fertig.nicht} dinge={dinge} /></div> : null}
+        {rest.length ? <div className="loes" data-loesen="rest"><p className="loes-w loes-bilanz">{bilanz(fertig).satz}</p><Offen nicht={fertig.nicht} dinge={dinge} /></div> : null}
         {rest.length && rest.length < dinge.length && !klein ? <Loesungen ursache={ursache} dinge={rest} onErledigt={onErledigt} tueren={tueren} /> : null}
       </div>
     );
@@ -131,9 +136,10 @@ function Stelle({ wer, ursache, alle: roh, onErledigt, klein = false, kleid = "l
   const haupt = knoepfe.find((k) => k.haupt) || knoepfe[0], andere = klein ? [] : knoepfe.filter((k) => k !== haupt), sicht = alle || andere.length <= ANDERE ? andere : andere.slice(0, ANDERE - 1), taste = (k, klasse) => (
     <button key={k.id} type="button" className={klasse} data-loesung={k.id} title={k === haupt && !klein ? undefined : k.wirkung} disabled={!!laeuft} aria-busy={laeuft === k.id || undefined} aria-expanded={(k.eingabe && k.eingabe.length) || k.bestaetigen ? !!auf && auf.id === k.id : undefined} onClick={(e) => { e.stopPropagation(); druck(k); }}>{klein && !ganz ? k.kurz || k.knopf : k.knopf}</button>);
   return (
-    <div className="loes" data-anker="loesen" data-ursache={ursache}>
+    <div className="loes" data-anker="loesen" data-ursache={ursache} data-beweis={wieder ? "offen" : undefined}>
+      {wieder ? <p className="loes-w nein" role="status"><b>{beweis.satz}</b></p> : null}
       <div className="loes-haupt">{vorn ? neben : null}{taste(haupt, klein ? kleid : vorn ? "loes-weg" : "loes-ja")}{sicht.map((k) => taste(k, "loes-weg"))}{sicht.length < andere.length ? <button type="button" className="loes-weg" data-loesen="mehr" aria-expanded="false" onClick={() => setAlle(true)}>{tt("Mehr")}</button> : null}{vorn ? null : neben}</div>
-      {auf ? <Eingabe key={auf.id} k={auf} ursache={ursache} dinge={dinge} tueren={tueren} laeuft={!!laeuft} los={los} zu={() => setAuf(null)} /> : klein || vorn || satz ? null : <p className="loes-w">{haupt.wirkung}</p>}
+      {auf ? <Eingabe key={auf.id} k={auf} ursache={ursache} dinge={dinge} tueren={tueren} laeuft={!!laeuft} los={los} zu={() => setAuf(null)} /> : klein || vorn || satz ? null : dossierAn() ? <DossierStand ursache={ursache} dinge={dinge} wer={wer} nach={gerechnet} neu={() => setRunde((n) => n + 1)} wirkung={haupt.wirkung} /> : <p className="loes-w">{haupt.wirkung}</p>}
       {satz ? <p className={satz.nein ? "loes-w nein" : "loes-w"} role="status">{satz.text}</p> : null}
       {satz && satz.nicht.length ? <Offen nicht={satz.nicht} dinge={dinge} /> : null}
     </div>

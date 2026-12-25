@@ -18,13 +18,13 @@ beforeEach(() => {
 const ids = (u, d, w = wer) => knoepfeFuer(u, [d], w).knoepfe.map((x) => x.id);
 describe("Der Zwilling löst · Fahrgemeinschaft", () => {
   it("jedes Ding hat seinen Knopf, jede Tür gibt es", () => {
-    expect(ids("zusage", { id: "fahrgemeinschaft:f1", grund: "Die Zusage fehlt noch von Bo." })).toContain("zusage-fahrt-erinnern"); expect(ids("fahrzeug", { id: "fahrgemeinschaft:f1", grund: "TÜV endet am 01.01.2020, vor der Fahrt." })[0]).toBe("fahrzeug-fahrt-auto");
-    expect(ids("fahrzeug", { id: "vorschlag:v1" })[0]).toBe("fahrzeug-vorschlag-weg"); expect(ids("fahrzeug", { id: "stoerungen:schirm:problem:p1" })[0]).toBe("fahrzeug-problem-geklaert"); expect(ids("fahrzeug", { id: `stoerungen:kompass:fahrzeug_bedarf:fz-bedarf:${heute}:ada-x:${heute}_${morgen}` })[0]).toBe("fahrzeug-bedarf-geben");
+    expect(ids("zusage", { id: "fahrgemeinschaft:f1", grund: "Die Zusage fehlt noch von Bo." })).toContain("zusage-fahrt-erinnern"); expect(ids("fahrzeug", { id: "fahrgemeinschaft:f1", grund: "TÜV endet am 01.01.2020, vor der Fahrt." }).slice(0, 2)).toEqual(["fahrzeug-fahrt-wagen", "fahrzeug-fahrt-auto"]);
+    expect(ids("fahrzeug", { id: "vorschlag:v1" })[0]).toBe("fahrzeug-vorschlag-weg"); expect(ids("fahrzeug", { id: "stoerungen:schirm:problem:p1" })).toContain("fahrzeug-problem-geklaert"); expect(ids("fahrzeug", { id: `stoerungen:kompass:fahrzeug_bedarf:fz-bedarf:${heute}:ada-x:${heute}_${morgen}` }).slice(0, 2)).toEqual(["fahrzeug-bedarf-frei", "fahrzeug-bedarf-geben"]);   // A4 25.12 : der volle Knopf nimmt das passendste freie, die Wahl steht daneben
     for (const [l, T] of [...LOESUNGEN.map((x) => [x, TUEREN]), ...TL.map((x) => [x, TT])]) for (const t of [l.porte, l.kann, l.eingabe && l.eingabe.quelle]) if (t) expect(typeof T[t], t).toBe("function");
   });
   it("Auto : nur eines mit TÜV, das an dem Tag keine andere Fahrt hat ; ein Auto ohne TÜV kommt nicht zurück", async () => {
     expect((await TUEREN.faAutoWahl({ dinge: ["fahrgemeinschaft:f1"] }, wer)).map((x) => x[0])).toEqual(["z2"]); const r = await TUEREN.faAuto({ dinge: ["fahrgemeinschaft:f1"], eingabe: "z2" }, wer);
-    expect(r.getan).toEqual(["fahrgemeinschaft:f1"]); expect(rufe[0]).toMatchObject(["fahrtWagenSetzen", { id: "f1", fahrzeugId: "z2", vorher: { fahrzeugId: "z1" } }]); expect(r.zurueck).toBeNull(); expect((await TUEREN.faAuto({ dinge: ["fahrgemeinschaft:f1"], eingabe: "z3" }, wer)).getan).toEqual([]);
+    expect(r.getan).toEqual(["fahrgemeinschaft:f1"]); expect(rufe[0]).toMatchObject(["fahrtWagenSetzen", { id: "f1", fahrzeugId: "z2", vorher: { fahrzeugId: "z1" } }]); expect(r.zurueck).toBeNull(); expect(r.hinweis).toContain("darf an dem Tag nicht fahren"); expect((await TUEREN.faAuto({ dinge: ["fahrgemeinschaft:f1"], eingabe: "z3" }, wer)).getan).toEqual([]);
   });
   it("Zusage : nur wer noch nicht geantwortet hat ; eintragen und zurück", async () => {
     expect(await TUEREN.faZusageKann({ dinge: ["fahrgemeinschaft:f1", "fahrgemeinschaft:f2"] }, wer)).toEqual(["fahrgemeinschaft:f1"]); const e = await TUEREN.faZusageErinnern({ dinge: ["fahrgemeinschaft:f1"] }, wer); expect(e.namen).toEqual(["Bo"]); expect(rufe[0][1].an).toBe("ma:b"); expect((await TUEREN.faZurueck(e.zurueck.args, wer)).getan).toEqual(["fahrgemeinschaft:f1"]);

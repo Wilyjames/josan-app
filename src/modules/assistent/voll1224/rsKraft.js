@@ -39,7 +39,7 @@ export async function tankLesen(o, { person }) {
   if (muss && !antwort) return { halt: `Erst Tankgeld und Unterkunft vergleichen. Sag das Ergebnis dazu: „keine Unterkunft“, „einmalig“, „Unterkunft folgt“ oder „Fahren ist günstiger“.`, zeilen: [...zeilen, ...(u.p.gruende || []).slice(0, 3).map((g) => ["Warum", txt(g)])], offen };
   if ((hinweise.length || schon) && !grund) return { halt: `Trotzdem freigeben geht nur mit einem Grund. Zum Beispiel: Gib die Tankanfrage von ${wer} frei, weil …`, zeilen, offen };
   const basis = grund || (gesagt != null && a.betragVorschlag != null && Math.abs(gesagt - a.betragVorschlag) >= 0.005 ? "Betrag über Wily geändert" : "Freigegeben über Wily"); const notiz = hinweisNotiz(muss ? u.T.pruefungNotiz(antwort, basis) : basis, hinweise, grund);
-  return { zeilen: [...zeilen, ...(muss ? [["Unterkunft", u.T.pruefungLabel(antwort)]] : []), ["Notiz", basis]], offen: [...offen, `Zurücknehmen setzt die Freigabe auf 0 €. War das Geld schon bei ${wer}, steht es danach als offener Betrag da.`],
+  return { zeilen: [...zeilen, ...(muss ? [["Unterkunft", u.T.pruefungLabel(antwort)]] : []), ["Notiz", basis]], offen: [...offen, `Zurücknehmen geht, solange kein Tankbeleg da ist. Dann ist die Anfrage von ${wer} wieder offen.`],
     schritt: { porte: KF_TUER.JA, args: { ...rest, betrag: +betrag, notiz, doppelGrund: schon ? grund : null }, text: `${euro(betrag)} für ${wer} freigeben` } };
 }
 /** « Zieh Max das Tankgeld vom Lohn ab » : la proposition à la Lohnbuchhaltung, le geste qui existe déjà. */
@@ -56,5 +56,5 @@ export const kfTueren = () => ({
       const neu = ((await R.leitstand()).anfragen || []).find((x) => x && x.id === anfrageId); return neu && neu.status === "angenommen" ? { ok: true, stand: freigabeStand(neu) } : nein("nicht_da", "Die Freigabe ist nicht angekommen. Sieh bitte beim Kraftstoff nach.");
     });
   },
-  tankanfrageFreigebenZurueck: async ({ anfrageId, profil: rolle, schreibRechte, ergebnis, von } = {}) => { const R = await repo(); return schreiben(async () => { await R.freigabeKorrigieren({ anfrageId, betragNeu: 0, grund: RUECKNAHME, bearbeiter: von, rolle, schreibRechte, stand: (ergebnis || {}).stand || null }); return { ok: true }; }); },
+  tankanfrageFreigebenZurueck: async ({ anfrageId, profil: rolle, schreibRechte, ergebnis, von } = {}) => { const R = await repo(); return schreiben(async () => { await R.freigabeZuruecknehmen({ anfrageId, grund: RUECKNAHME, bearbeiter: von, rolle, schreibRechte, stand: (ergebnis || {}).stand || null }); return { ok: true }; }); },
 });
