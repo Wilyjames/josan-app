@@ -54,6 +54,10 @@ describe("Nachweise", () => {
     const r = await druck("nachweis", "nachweis-anfordern", ["schicht:2026-12-28:0-0"]); expect(r.namen).toEqual(["Falk Demowski"]); expect(glocken).toHaveLength(1); expect(glocken[0].text).toContain("SiPo-Schein"); expect(JSON.stringify([glocken, r])).not.toContain("G25");
     expect((await druck("nachweis", "nachweis-anfordern", ["mitarbeiter:pa-ma-03"])).text).toBe("Hier fehlt kein Nachweis mehr."); expect((await druck("nachweis", "nachweis-anfordern", ["dokument:weg"])).text).toContain("nicht mehr in der Personalakte");
   });
+  it("der Knopf liest vorher : nur wer wirklich eine Nachricht bekommt, zählt ; fehlt eine Person, steht keine Personenzahl da", async () => {
+    const D = [{ id: "dokument:d1" }, { id: "dokument:d3" }, { id: "mitarbeiter:pa-ma-03" }]; expect(knoepfeFuer("nachweis", D, V).knoepfe[0].knopf).toBe("3 Nachweise anfordern");
+    expect(await wissenLesen({ ursache: "nachweis", dinge: D, wer: V })).toBe(true); expect(knoepfeFuer("nachweis", D, V).knoepfe[0]).toMatchObject({ knopf: "2 Personen den neuen Nachweis anfordern", n: 2 }); expect(glocken).toHaveLength(0); verwWissenSetzen(null);
+  });
   it("Frist kommt erst : der Vorbote führt zur Meldung dahinter ; ein Vorbote ohne Papier bekommt diesen Knopf nicht", async () => {
     const Z = { id: "vorwarnung:a1", name: "Nachweis fehlt vor einer geplanten Schicht — Erinnerung" }, T = verwLoesenTueren({ ...VERW_HAUS, quellen: async () => new Map([["vorwarnung:a1", "kompass:nachweis_laeuft_ab:dokument:person-pa-ma-03:dt-eh"]]) });
     const r = await T.vwNachweisAnfordern({ dinge: ["vorwarnung:a1", "vorwarnung:weg"] }, V); expect(r).toMatchObject({ getan: ["vorwarnung:a1"], nicht: [["vorwarnung:weg", "Diese Meldung ist nicht mehr offen."]], namen: ["Alba Testmann"] }); expect(glocken[0].text).toContain("Erste Hilfe");

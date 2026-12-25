@@ -19,7 +19,7 @@ import { UEZ_REFERENZ_STANDARD } from "../../../../lohn.js";
 import { dayDate, isoDay } from "../../../../dates.js";
 import { gleicherName } from "../../../../format.js"; import { datevPnrPruefliste } from "../../../../datevPersonalnr.js"; import { istBuero } from "../../../../einsatzbereich.js";
 import { darfLohnGeld } from "./lohnGeld.js"; import { LOHN_PRUEF_REGELN_STANDARD } from "../../../../../modules/lohn/pruefassistent.js";
-import { satz, zahlWort, zeitraum, wochenIn, wochenUm, plusTage, schichtenIn, inZeit, istOrt, istPerson, datum, tagWort, monatWort, txt, liste, einmal, aktive, stunden, rueckfrage, zeitpunkt } from "../werkzeug.js";
+import { satz, zahlWort, zeitraum, wochenIn, wochenUm, plusTage, schichtenIn, inZeit, istOrt, istPerson, datum, tagWort, monatWort, txt, liste, einmal, aktive, stunden, rueckfrage, zeitpunkt, ding, tagDing } from "../werkzeug.js";
 
 const MONAT = { view: "lohnmonat" }, LOHNZ = { view: "lohn" }, AUTO = { view: "lohnauto" };
 const vormonat = (mk) => { const [j, m] = mk.split("-").map(Number); return m === 1 ? `${j - 1}-12` : `${j}-${String(m - 1).padStart(2, "0")}`; };
@@ -114,7 +114,7 @@ export const LOHN = {
       if (!l.length) return satz(`${z.wort}: Es gibt noch keine beendete Schicht im geladenen Plan.`, [], { ziel: AUTO });
       const wer = einmal(fehlt.map((e) => name(e.zb)));
       return satz(fehlt.length || offen.length ? `${z.wort}: ${/freigegeben/i.test(x.f.text) && !offen.length && l.length > fehlt.length ? `Alle ${l.length - fehlt.length} eingetragenen Ist-Zeiten sind freigegeben. ` : ""}${fehlt.length ? `${zahlWort(fehlt.length, "Ist-Zeit fehlt", "Ist-Zeiten fehlen")} von ${zahlWort(wer.length, "Person", "Personen")}` : "Es fehlt keine Ist-Zeit"}${offen.length ? `, ${offen.length} ${offen.length === 1 ? "ist" : "sind"} noch nicht entschieden` : ""}.` : `${z.wort}: Alle ${l.length} Ist-Zeiten sind da.`,
-        [...fehlt, ...offen].map((e) => ({ text: `${name(e.zb)}: ${tagWort(e.zb.tag)}, ${txt(e.zb.plan.baustelle) || "ohne Baustelle"}${e.s === "fehlt" ? "" : `, gemeldet ${e.zb.ist.von}–${e.zb.ist.bis}, Entscheidung offen`}`, ziel: AUTO })), { ziel: AUTO, grenze: "Gezählt sind beendete Schichten. Wer abwesend war, zählt nicht mit." });
+        [...fehlt, ...offen].map((e) => ({ text: `${name(e.zb)}: ${tagWort(e.zb.tag)}, ${txt(e.zb.plan.baustelle) || "ohne Baustelle"}${e.s === "fehlt" ? "" : `, gemeldet ${e.zb.ist.von}–${e.zb.ist.bis}, Entscheidung offen`}`, ziel: AUTO, ...(e.s === "fehlt" && !x.f.person && e.zb.ort ? ding(tagDing("schicht", e.zb.tag, e.zb.ort.bi), `${txt(e.zb.plan.baustelle) || "ohne Baustelle"}, ${tagWort(e.zb.tag)}`) : {}) })), { ziel: AUTO, grenze: "Gezählt sind beendete Schichten. Wer abwesend war, zählt nicht mit." });
     },
   },
   "lohn-f5": {
@@ -225,7 +225,7 @@ export const LOHN = {
     titel: "Offene Lohn-Klärungen", quelle: "Lohn (Klärungen)", ansicht: "lohn", braucht: ["lohnPruefung"],
     leser(x) {
       const mk = x.f.zeit.genannt ? x.f.zeit.monat : null, l = offeneFaelleImMonat(x.q.lohnPruefung.klaerungen, mk).filter((f) => istPerson(x, f.name)).sort((a, b) => txt(a.monat).localeCompare(txt(b.monat))), wo = `${mk ? `${monatWort(mk)}: ` : ""}${x.f.person ? `${x.f.person}: ` : ""}`;
-      return satz(l.length ? `${wo}${zahlWort(l.length, "Lohn-Klärung ist", "Lohn-Klärungen sind")} offen.` : `${wo}Keine Lohn-Klärung ist offen.`, l.map((f) => ({ text: `${[txt(f.name) || "ohne Namen", f.nummer, monatWort(f.monat)].filter(Boolean).join(", ")}${LOHN_KLAERUNG_STATUS.includes(f.status) ? `: ${f.status}` : ""}`, ziel: LOHNZ })), { ziel: LOHNZ, grenze: "Worum es geht, steht nur im Modul Lohn." });
+      return satz(l.length ? `${wo}${zahlWort(l.length, "Lohn-Klärung ist", "Lohn-Klärungen sind")} offen.` : `${wo}Keine Lohn-Klärung ist offen.`, l.map((f) => ({ text: `${[txt(f.name) || "ohne Namen", f.nummer, monatWort(f.monat)].filter(Boolean).join(", ")}${LOHN_KLAERUNG_STATUS.includes(f.status) ? `: ${f.status}` : ""}`, ziel: LOHNZ, ...(f.status === LOHN_KLAERUNG_STATUS[0] ? ding(txt(f.id) && `klaerung:${txt(f.id)}`, txt(f.nummer) || "Klärung") : {}) })), { ziel: LOHNZ, grenze: "Worum es geht, steht nur im Modul Lohn." });
     },
   },
 };

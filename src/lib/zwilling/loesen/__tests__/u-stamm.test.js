@@ -5,8 +5,8 @@ import { adressenImPlan, stammTueren } from "../u-stamm-tueren.js"; import { kno
 
 const jetzt = new Date("2026-12-25T09:00:00Z"), VERW = { drole: "verwaltung", name: "Probe", jetzt }, MAT = { ...VERW, drole: "material" }, LOHN = { ...VERW, drole: "lohn" };
 const D = (p, o, grund = "Es fehlt: Baustellen-Adresse.") => ({ id: `bedarf:${p}:${o}`, name: p, grund });
-const haus = (plan = []) => { const Z = { sd: { mitarbeiter: [{ id: "m1", name: "Tom Muster", start: "" }], baustellenAdr: { "Testdorf BÜ": "Bahnhof" } }, spur: [], stumm: false };
-  Z.T = stammTueren({ wochen: async () => plan, stamm: async () => structuredClone(Z.sd), spur: async (z) => { Z.spur.push(z); }, feld: async (a) => { const m = Z.sd.mitarbeiter[0]; if (m.start !== a.vorher) return { ok: false, refus: { text: "geändert" } }; m.start = a.neu; return { ok: true }; },
+const haus = (plan = []) => { const Z = { sd: { mitarbeiter: [{ id: "m1", name: "Tom Muster", start: "" }], baustellenAdr: { "Testdorf BÜ": "Bahnhof" } }, spur: [], weg: [], stumm: false };
+  Z.T = stammTueren({ wochen: async () => plan, stamm: async () => structuredClone(Z.sd), spur: async (z) => { Z.spur.push(z); }, strecken: async (alt, neu) => { Z.weg.push([alt, neu]); }, feld: async (a) => { const m = Z.sd.mitarbeiter[0]; if (m.start !== a.vorher) return { ok: false, refus: { text: "geändert" } }; m.start = a.neu; return { ok: true }; },
     aendern: async (_p, f) => { const n = f(structuredClone(Z.sd)); if (n.refus) return n; if (!Z.stumm) Z.sd = n; return { ok: true }; } }); tuerenSetzen(Z.T); return Z; };
 const druck = (loesung, dinge, eingabe, wer = VERW) => ausfuehren({ ursache: "adresse", loesung, dinge, eingabe, wer }), kn = (u, l, w) => knoepfeFuer(u, l, w).knoepfe;
 const PLAN = [{ blocks: [{ addr: "Gleisweg 1, 12345 Musterstadt", titles: ["Musterstadt Gbf", "—"] }, { addr: "Weg 2, 23456 Ort", titles: ["A", "B"] }, { addr: "Treffpunkt", titles: ["Testdorf BÜ"] }] }];
@@ -22,7 +22,7 @@ describe("Adresse", () => {
   });
   it("eintragen schreibt Text und Felder, behält den Rest, nennt die Baustelle ; Rückgängig stellt genau den alten Text wieder her", async () => {
     const Z = haus(), l = [D("a", "Testdorf BÜ"), D("b", "Testdorf BÜ")], r = await druck("adresse-eintragen", l, { strasse: "Am Damm 4", plz: "34567", ort: "Testdorf" }); expect(r).toMatchObject({ ok: true, namen: ["Testdorf BÜ"] }); expect(r.getan).toHaveLength(2);
-    expect(Z.sd.baustellenAdr["Testdorf BÜ"]).toBe("Am Damm 4, 34567 Testdorf"); expect(Z.sd.mitarbeiter).toHaveLength(1); await zuruecknehmen(r.zurueck, r.getan, VERW); expect(Z.sd.baustellenAdr["Testdorf BÜ"]).toBe("Bahnhof"); expect(Z.spur).toHaveLength(2);
+    expect(Z.sd.baustellenAdr["Testdorf BÜ"]).toBe("Am Damm 4, 34567 Testdorf"); expect(Z.sd.mitarbeiter).toHaveLength(1); await zuruecknehmen(r.zurueck, r.getan, VERW); expect(Z.sd.baustellenAdr["Testdorf BÜ"]).toBe("Bahnhof"); expect(Z.spur).toHaveLength(2); expect(Z.weg).toEqual([["Bahnhof", "Am Damm 4, 34567 Testdorf"], ["Am Damm 4, 34567 Testdorf", "Bahnhof"]]);
   });
   it("neu, ohne alte Adresse: Rückgängig nimmt den Eintrag weg ; inzwischen geändert: es wird nichts überschrieben", async () => {
     const Z = haus(), e = { strasse: "", plz: "12345", ort: "Neu" }; let r = await druck("adresse-eintragen", [D("a", "Neu Gbf")], e); await zuruecknehmen(r.zurueck, r.getan, VERW); expect(Z.sd.baustellenAdr["Neu Gbf"] || "").toBe("");

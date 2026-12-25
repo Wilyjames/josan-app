@@ -343,7 +343,7 @@ export const THEMEN = [
   ["ma-f42", "", "@krank lange|tage|oft|jahr|viele !frist !bis_wann !abgeben"],
   ["ma-f42", "", "@krank|krankmeldung*|krankenschein*|krankschein*|attest* bekommen|angekommen|foto|da|geschickt !abgeben !gilt"],
   ["ma-f90", "", "krankmeldung*|attest*|krankenschein* abgeben|frist|bis_wann|spatestens", "krankfrist"],
-  ["ma-f90", "", "@minus|plus_stunden +konto", "azk"],
+  ["ma-f5", "", "@minus|plus_stunden +konto"],
   ["ma-f43", "", "feiertag* geld|extra|zulage*|zuschlag*|mehr|feiertagszuschlag* !@fehlt !falsch"],
   ["ma-f90", "", "nacht|sonntag*|nachtarbeit geld|extra|zulage*|zuschlag*|mehr", "zuschlagma"],
   ["ma-f90", "", "pause* abgezogen|abziehen|abzug|zahlt|bezahlt", "pauseabzug"],

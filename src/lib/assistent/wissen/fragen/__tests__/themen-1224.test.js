@@ -265,7 +265,7 @@ export const GEFRAGT = [
   ["ma", "telefon von aufsicht musterstadt brauche", "ma-f22"],
   ["ma", "mein ausweis sipo bis wann gut", "ma-f14"],
   ["ma", "muss ich warnleuchte mitbringen oder is schon da", "ma-f3"],
-  ["ma", "wieviel plus stunden ich hab auf konto", "ma-f90"],
+  ["ma", "wieviel plus stunden ich hab auf konto", "ma-f5"],
   ["ma", "neue jacke wann kommt, ich warte schon lang", "ma-f90"],
   ["ma", "treffpunkt is wo genau bitte karte", "ma-f2"],
   ["ma", "Wie lange war ich dieses Jahr krank?", "ma-f42"],
@@ -288,7 +288,8 @@ export const GEFRAGT = [
   ["chefin", "Wie viele Leute haben wir gerade unter Vertrag?", "pers-f9"],
   ["chefin", "wer pennt grad im haus übungsblick", "unt-f3"],
   ["master", "wer is nächste woche noch nirgends drin", "plan-f2"],
-  ["master", "Steht irgendwo noch ein Auto ohne TÜV rum?", "fz-f22"],
+  ["master", "Steht irgendwo noch ein Auto ohne TÜV rum?", "fz-f3"],   // MA-1 25.12 : gefragt ist der TÜV, nicht das wenig gebrauchte Auto
+ 
   ["master", "ln die seit wochen auf unterschrift warten?", "ln-f9"],
   ["master", "was hab ich noch auf meiner liste", "koo-f20"],
   ["teamleiter", "Wer hat zwischen Weihnachten und Neujahr frei?", "plan-f8"],

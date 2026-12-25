@@ -130,6 +130,8 @@ export const TUEREN = {
     return { ...r, text: r.getan.length ? zeit(`${wieviel(r.getan.length, "Schritt", "Schritte")} erledigt${weiter ? " und weitergegeben" : ""}`, wer) : "Nichts geändert", zurueck: null };
   },
 
+  /** Liest nur : ein Thema, das dieses Profil nicht liest, hat hier weder « Gelesen » noch « Antworten » (JUMEAU-3 25.12) ; alles andere behält seinen Knopf. */
+  async nachrichtMeine({ dinge }, wer) { const ma = L(dinge).filter((id) => (nachrichtVon({ id }) || {}).art === "ma"); if (!ma.length) return null; const da = new Set(await (await post()).mitteilungMeine(ma.map((id) => ({ id })), wer)); return L(dinge).filter((id) => !ma.includes(id) || da.has(id)); },
   async nachrichtLesen({ zeilen }, wer) {
     const T = nachWeg(zeilen), P = await post(), k = konto(wer), ma = T.ma.length ? await P.mitteilungLesen(T.ma, wer) : LEER, po = T.post.length ? await P.postfachLesen(T.post, wer, k) : LEER, N = T.chat.length ? await chat() : null;
     const c = await jeZeile(T.chat, (d) => { const n = nachrichtVon(d); return !n || /^mein/.test(n.art) ? OHNE_WEG : n.art === "neu" ? gruppeGelesen(N) : n.art === "erinnerung" ? N.erledigt(n.id) : N.alleGelesen(n.id); });

@@ -1006,7 +1006,7 @@ header>nav{grid-column:1/-1;grid-row:2;height:44px;padding:0;border-radius:var(-
 .simk .chip{white-space:nowrap}
 .simk time{font-size:12.5px;color:var(--txt2);white-space:nowrap;font-variant-numeric:tabular-nums}
 
-.simk+h2+p b{color:var(--txt);font-weight:640}
+.simk+h2+p b,.simk+h2~.mvsatz~p b{color:var(--txt);font-weight:640}
 .simz{padding-left:0;margin-top:8px;display:inline-flex;align-items:center;gap:6px}
 .simh{align-items:center;margin-bottom:2px}.simh h3{margin:0}.simh .mini{padding-right:0;white-space:nowrap}
 
@@ -2831,7 +2831,7 @@ header:has(#zband.d-aus) .tour .kurz{position:absolute;width:1px;height:1px;over
 /* 23.12. (CSS-BUERO): am niedrigen Telefon nimmt die Zeile „Einsatzleitung, Wochenplan“ der Zeichnung zu viel Höhe */
 @media(max-width:950px) and (max-height:760px){#rahmen #innenKopf:has(.haustabs)+#schnitt{margin-top:-12px}}
 /* ==== Die neun Motoren, vorn (motoren-vorn.js): das Band unter dem Kopf und die Funktionen in jeder Ansicht. Nur Maße aus stil-zz0-grund.css. ==== */
-#motoren{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));background:var(--p1);border-bottom:1px solid var(--haar);min-width:0;z-index:5}
+#motoren{display:grid;grid-template-columns:repeat(9,minmax(min-content,1fr));background:var(--p1);border-bottom:1px solid var(--haar);min-width:0;z-index:5}
 #motoren button{--t:var(--txt3);position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;min-width:0;height:96px;padding:10px var(--a3) var(--a1);border:0;border-radius:0;background:none;color:var(--txt2);text-align:left;font-size:12.5px;line-height:18px;font-weight:450;cursor:pointer}
 #motoren button+button:before{content:'';position:absolute;left:0;top:var(--a3);bottom:var(--a3);width:1px;background:var(--haar)}
 #motoren button:hover{background:var(--hauch)}
@@ -2899,6 +2899,8 @@ header:has(#zband.d-aus) .tour .kurz{position:absolute;width:1px;height:1px;over
 #tafelR .mvw dt{font-size:12.5px;line-height:20px;color:var(--txt3)}
 #tafelR .mvw dd{margin:0;font-size:14px;line-height:20px;color:var(--txt);overflow-wrap:break-word}
 #tafelR .mvw .fe dd{color:var(--gelb,#ffd27a)}
+/* Unter dem Namen einer Ansicht steht in einer Zeile, was sie zeigt ; eine genauere Frage darunter (motoren-vorn.js, titel) */
+.mvsatz{margin:2px 0 0;font-size:12.5px;line-height:18px;color:var(--txt2)}.mvfrage{margin:var(--a3) 0 0;color:var(--txt);font-weight:560}.mvsatz+p:not(.mvfrage){margin-top:var(--a3)}
 /* ==== ÜBERBLICK: die erste Ansicht der Tafel „Jetzt“ (ueberblick.js). Nimmt nur die Maße und Bauteile aus stil-zz0-grund.css. ==== */
 .uebers{display:flex;flex-direction:column;flex:1 0 auto}.uebers>*{order:0;flex:none}.uebers>.fuell{flex:1}
 .uebkopf h2{margin-top:var(--a2)}
@@ -3180,8 +3182,8 @@ html.ruhe #rahmen>.ruhe-leiste,html.ruhe #rechts .ruhe-gl{display:none}
 /* 1 · Die neun Fragen : eine flache Zeile, ein Punkt und ein Wort. Zahl und Satz kommen beim Zeigen, beim Fokus und bei der gewählten Frage. */
 html.ruhe #rahmen:not(.voll){--mvb:41px}
 html.ruhe #rahmen:not(.voll)>#motoren{display:flex;overflow:visible;padding-right:calc(clamp(220px,21vw,320px) + var(--a4)*2)}
-html.ruhe #motoren{justify-content:flex-start;gap:var(--a1);padding:0 var(--a3)}
-html.ruhe #motoren button{flex:0 0 auto;width:auto;min-width:0;height:40px;flex-direction:row;align-items:center;gap:var(--a2);padding:0 var(--a3);overflow:visible}
+html.ruhe #motoren{justify-content:flex-start;gap:0;padding:0 var(--a3)}
+html.ruhe #motoren button{flex:0 0 auto;width:auto;min-width:0;height:40px;flex-direction:row;align-items:center;gap:var(--a2);padding:0 9px;overflow:visible}
 html.ruhe #motoren button+button:before{display:none}
 html.ruhe #motoren button+button:before{top:var(--a2);bottom:var(--a2)}
 html.ruhe #motoren .mvn{flex:0 1 auto;min-width:0}
@@ -3189,13 +3191,13 @@ html.ruhe #motoren .mvn b{font-size:12.5px;line-height:18px;font-weight:500;colo
 html.ruhe #motoren button:hover .mvn b,html.ruhe #motoren button:focus-visible .mvn b,html.ruhe #motoren button[aria-current] .mvn b{color:var(--txt)}
 html.ruhe #motoren .mvs{display:none}
 html.ruhe #motoren button[data-z=ruft]:not([aria-current]):after{display:none}
-html.ruhe #rahmen>#motoren button>.mvz,html.ruhe #rahmen>#motoren button>.mvt{display:none;position:absolute;left:var(--a1);z-index:30;width:232px;box-sizing:border-box;margin:0;background:var(--p2);color:var(--txt2);text-align:left;white-space:normal;pointer-events:none}
-html.ruhe #rahmen>#motoren button>.mvz{top:calc(100% + 6px);height:38px;padding:var(--a3) var(--a3) 0;border-radius:var(--r2) var(--r2) 0 0;box-shadow:var(--licht)}
-html.ruhe #rahmen>#motoren button>.mvt{top:calc(100% + 44px);padding:2px var(--a3) var(--a3);border-radius:0 0 var(--r2) var(--r2);box-shadow:0 18px 28px -14px #000a;font-size:12.5px;line-height:18px;overflow:visible;-webkit-line-clamp:unset}
-/* Nach dem Klick steht die Ansicht offen: Das Feld schließt sich, sonst deckt es ihre Zahlen zu */
-html.ruhe #rahmen>#motoren button:not([aria-current]):is(:hover,:focus-visible)>:is(.mvz,.mvt){display:block}
-/* CSS-BUERO, 24.12. : das Feld eines Motors (Zahl und Satz beim Zeigen) lag über der Meldung oben ; solange es offen ist, steht die Meldung darunter. */
-@media(min-width:641px){html.ruhe #toast{transition:translate .16s ease-out}html.ruhe #rahmen:has(>#motoren button:not([aria-current]):is(:hover,:focus-visible)) #toast{translate:0 88px}}
+html.ruhe #rahmen>#motoren button>:is(.mvz,.mvt){display:none}
+/* Das Feld beim Zeigen und beim Fokus (motoren-vorn.js, blaseAuf) : wie es steht, dann was dieser Motor sagt. Nach dem Klick steht die Ansicht offen, dann ist es zu. */
+#mvblase{position:absolute;z-index:40;width:264px;box-sizing:border-box;padding:var(--a3);border-radius:var(--r2);background:var(--p2);color:var(--txt2);box-shadow:var(--licht),0 18px 28px -14px #000a;font-size:12.5px;line-height:18px;pointer-events:none}
+#mvblase[hidden]{display:none}
+#mvblase p{margin:0}#mvblase .mvbw{display:flex;align-items:center;gap:7px}#mvblase .mvbw b{font-weight:600;color:var(--txt)}#mvblase .mvbw .pkt{flex:none;background:var(--t);color:var(--t)}#mvblase .mvbe{color:var(--txt);margin-bottom:var(--a2)}#mvblase .mvbe:first-letter{text-transform:uppercase}
+/* CSS-BUERO, 24.12. : solange das Feld offen ist, steht die Meldung oben darunter. */
+@media(min-width:641px){html.ruhe #toast{transition:translate .16s ease-out}html.ruhe #rahmen:has(>#mvblase:not([hidden])) #toast{translate:0 120px}}
 /* 2 · Die Namen auf der Stadt : Jedes Gebäude trägt seinen Namen, in seiner Farbe (Ordre du Chef, 24.12., 23:16). Das Aussehen : stil-zz9-zz-schilder.css. */
 /* 3 · Eine Zahl, ein Platz : in « Jetzt » stehen die drei Werte rechts in der Tafel, links oben ruhen sie. Die Legende wohnt in « Ebenen ». */
 html.ruhe #rahmen:has(#modi [data-do="modus:0"].an) #werte{display:none}
@@ -3282,7 +3284,7 @@ html.ruhe #tafelR .ruhe-abc~button.wahl.simw:not(.an){display:none}
 /* 12 · « Ebenen » zeigt, was die Karte zeigt, und die Legende. « Nachsehen » und « Lernen und üben » stehen in « Mehr » (dieselben Befehle) */
 html.ruhe #ebenen #ebAn{display:none}
 }
-@media(min-width:951px) and (max-width:1320px){html.ruhe #rahmen>.ruhe-leiste .ruhe-such{width:36px;padding:0;justify-content:center}html.ruhe #rahmen>.ruhe-leiste .ruhe-such :is(span,kbd){display:none}html.ruhe #rahmen:not(.voll)>#motoren{padding-right:calc(36px + var(--a4)*2);overflow-x:auto}}
+@media(min-width:951px) and (max-width:1560px){html.ruhe #rahmen>.ruhe-leiste .ruhe-such{width:36px;padding:0;justify-content:center}html.ruhe #rahmen>.ruhe-leiste .ruhe-such :is(span,kbd){display:none}html.ruhe #rahmen:not(.voll)>#motoren{padding-right:calc(36px + var(--a4)*2);overflow-x:auto}}
 @media(min-width:951px) and (prefers-reduced-motion:reduce){html.ruhe #zeit .marken button{transition:none}}
 /* 13 · Im Gebäude steht der Satz des Hauses einmal: in der Tafel rechts, nicht noch einmal über der Zeichnung (Bemerkung CSS-BUERO, 24.12.2026) */
 @media(min-width:951px){html.ruhe #rahmen:not(.voll) #innenKopf .antw.hausw{display:none}}
@@ -3457,6 +3459,8 @@ html.ruhe #ueb-b>.split>small,html.ruhe #tafelR .uebwa.ruhe-stumm{display:none!i
 .loes-r>.zeile>.st>.ico:last-child{position:absolute;right:0;top:50%;translate:0 -50%}
 .loes-r .loes-z{min-height:36px;padding:0 var(--a3,12px)}
 .loes-r .loes-s{font-size:12.5px;line-height:18px;font-weight:400;color:var(--txt2,#a9bccb);font-variant-numeric:tabular-nums;white-space:nowrap}
+/* Am Handy steht der Knopf unter der Zeile: Daneben blieb für den Satz nur ein Wort je Zeile (Z4) */
+@media(max-width:640px){.loes-r{grid-template-columns:minmax(0,1fr)}.loes-r>.loes-p:not(:empty){padding:0 0 var(--a3,12px) 42px}.loes-r .loes-z{min-height:44px}}
 @media(prefers-reduced-motion:reduce){:is(.loes,.loes-r) button{transition:none}}
 /* JUMEAU-1 : ein Wert an Ort und Stelle (Rechnungsnummer, Tag, Baustelle), dann derselbe volle Knopf ; der Platz am Zeilenende */
 .loes-e{display:flex;flex-wrap:wrap;align-items:end;gap:var(--a2,8px)}
@@ -3476,6 +3480,8 @@ html.ruhe #ueb-b>.split>small,html.ruhe #tafelR .uebwa.ruhe-stumm{display:none!i
 #rahmen #tafelR .t-kopf>.loes{margin:var(--a4,16px) 0}
 /* „an die Verwaltung übergeben, 00:57“ bricht um, damit der Name der Zeile seinen Platz behält */
 .loes-r .loes-p .loes-s{display:block;max-width:8.5rem;white-space:normal;text-align:right;text-wrap:balance}
+/* Ein Fenster mit „Jetzt lösen“ ist am Schreibtisch 760 px breit: drei Knöpfe stehen in einer Zeile (CSS-BUERO, 25.12.2026). Ist weniger Platz, bleibt es wie jedes Fenster. */
+@media(min-width:951px){#fenster:has(.loes[data-loes]:not([hidden])){width:760px}#fenster .loes-r .loes-p .loes-s{max-width:176px}}
 /* CSS-BUERO · 24.12.2026 · Jedes Gebäude hat seinen Namen und seine Farbe (Auftrag des Chefs, 23:16 und 23:19).
    --p = Farbe des Bereichs, dieselbe wie am Haus (maq/stadt.json, Feld f) ; --t = Stand, wie bisher.
    Ein Schild: die Scheibe in der Farbe mit dem Zeichen, der Name hell in 12 px, rechts ein kleiner Punkt, wenn dort etwas wartet oder hängt.
@@ -3600,12 +3606,25 @@ html.ruhe #rahmen:not([data-modus="0"]) #zband.direkt .dwas{display:none}
 .loes .loes-ja{min-height:48px;font-size:15px}
 :is(.loes,.loes-r) :is(.loes-weg,.loes-z){min-height:44px}
 .loes{gap:var(--a3,12px)}
-.loes-r{gap:0 var(--a2,8px);padding-right:22px}
+/* passt der Knopf nicht neben den Text (« Cleo Musterfeld den Nachweis anfordern »), steht er darunter: der Text behält immer mindestens 11rem */
+.loes-r{display:flex;flex-wrap:wrap;gap:0 var(--a2,8px);padding-right:22px}
+.loes-r>.zeile{flex:1 1 11rem}
+.loes-r>.loes-p{flex:0 1 auto;margin-left:auto;max-width:100%}
+.loes-r>.loes-p>.loes-z{margin-block:4px}
 .loes-r .loes-z{min-width:44px}
 /* die Schrift eines Satzes, den man im Gehen liest */
 :is(#fenster,.loes) .loes-w,.loes.fertig small,.loes-r .loes-s{font-size:13px;line-height:19px}
 /* « erinnert, 23:12 » auf zwei Zeilen: der Text links behält seinen Platz */
 .loes-r .loes-s{white-space:normal;max-width:8ch;text-align:right}
+/* die Karte eines Falls: löst schon ein voller Knopf oben, ist der zweite Weg ein ruhiger Knopf am Ende der Karte und schwebt nicht über dem Text */
+#rahmen #tafelR:has(.loes-ja) .tun:not(.vgtun)>.haupt,#rahmen.voll #tafelR:has(.loes-ja) .tun:not(.vgtun)>.haupt{position:static;margin:var(--a3) var(--rand) var(--a4);background:var(--p1);color:var(--txt);box-shadow:inset 0 0 0 1px #ffffff24}
+/* ein Fenster, ein voller Knopf */
+#fenster:has(.loes-ja) .paar>button:not(.neben){background:none;color:var(--txt);box-shadow:inset 0 0 0 1px #ffffff24}
+/* ein Haus mit Knopf: der Weg zum nächsten Raum schwebt nicht über den Knöpfen, er steht am Ende der Karte */
+#rahmen #tafelR:has(.loes-ja) .tun:not(.vgtun){position:static}
+/* drei und mehr Wege: zwei nebeneinander, gleich breit und gleich hoch; bleibt einer allein, füllt er seine Reihe */
+.loes-haupt:has(>.loes-weg~.loes-weg~.loes-weg)>.loes-weg{flex:1 1 calc(50% - 4px);max-width:none;padding:6px 10px;font-size:13px;line-height:18px}
+#seite .loes-haus .loes:not(.fertig) .loes-haupt:has(>.loes-weg~.loes-weg~.loes-weg)>.loes-weg{flex:1 1 calc(50% - 4px)}
 }
 /* Mit der Stadt sprechen (T1, stadt-sprechen.js): Die Stadt handelt, Josans Antwort rückt an den Rand, damit man die Stadt sieht. Farben, Abstände und Rundungen des Hauses. */
 #fenster.josanrand{position:fixed;inset:96px 24px auto auto;margin:0;width:min(440px,calc(100vw - 48px));max-height:calc(100dvh - 120px);overflow:auto;transform-origin:100% 0}
