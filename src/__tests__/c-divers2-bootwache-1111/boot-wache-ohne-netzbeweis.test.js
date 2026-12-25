@@ -20,7 +20,8 @@ const CODE = fs.readFileSync("public/boot-wache.js", "utf8");
 
 function element(tag) {
   const e = { tag, enfants: [], attrs: {}, ecoute: {}, isConnected: true,
-    setAttribute(k, v) { this.attrs[k] = v; }, appendChild(c) { this.enfants.push(c); return c; },
+    setAttribute(k, v) { this.attrs[k] = v; }, appendChild(c) { this.enfants.push(c); c.parentNode = this; return c; },
+    removeChild(c) { this.enfants = this.enfants.filter((x) => x !== c); c.parentNode = null; },
     addEventListener(t, fn) { (this.ecoute[t] ||= []).push(fn); }, querySelector() { return null; } };
   return e;
 }
@@ -28,9 +29,10 @@ function element(tag) {
 function monde({ onLine, update = async () => {}, regs = 1, controller = {} } = {}) {
   const log = { geloescht: [], reload: 0, folge: [], abgemeldet: 0, hoert: {} };
   const minuteries = [];
-  const boot = element("div");
+  const boot = element("div"); let uhr = 0, takt = null;   // 25.12.2026 : le bouton « Erneut versuchen » vient d'un battement (hors ligne 4 s, sinon une minute)
   const fenster = {
     location: { reload: () => { log.reload++; log.folge.push("reload"); } },
+    Date: { now: () => uhr }, setInterval: (fn) => { takt = fn; return 1; }, clearInterval() {},
     setTimeout: (fn, ms) => { minuteries.push({ fn, ms }); return minuteries.length; },
     addEventListener: (t, fn) => { (log.hoert[t] ||= []).push(fn); },
     document: { getElementById: (id) => (id === "boot0" ? boot : null), createElement: element },
@@ -43,8 +45,7 @@ function monde({ onLine, update = async () => {}, regs = 1, controller = {} } = 
   };
   fenster.window = fenster;
   vm.runInNewContext(CODE, fenster);
-  const wache = minuteries.find((m) => m.ms === 12000);
-  wache.fn();
+  for (const t of [0, 3000, 61_000]) { uhr = t; takt(); }
   const knopf = boot.enfants[0].enfants.find((c) => c.tag === "button");
   const klick = () => knopf.ecoute.click.forEach((fn) => fn());
   return { fenster, log, klick, minuteries };

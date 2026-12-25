@@ -5,7 +5,7 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { START_WACHE_MS, sitzungAbgelaufen, startWacheEntscheid, bootSichtbar, hilfeZeigen } from "../lib/startWache.js";
+import { START_WACHE_MS, sitzungAbgelaufen, startWacheEntscheid, bootSichtbar } from "../lib/startWache.js";
 import { profilWartefrist, profilNotausgang } from "../lib/profil-laden.js";
 
 // Un document minimal (le banc tourne sans DOM) : l'écran de démarrage de
@@ -22,7 +22,7 @@ function fauxDocument() {
   d.body = element();
   d.createElement = () => element();
   d.querySelector = (sel) => {
-    if (sel === ".boot .boot-c") return d.boot ? {} : null;
+    if (sel === ".boot[data-boot='app']") return d.boot ? {} : null;
     if (sel === "#boot0") return null;
     if (sel === "[data-anker='start.wache']") return d.body.kinder.find((k) => k.attrs["data-anker"] === "start.wache") || null;
     return null;
@@ -94,23 +94,6 @@ describe("startWache · tout se tait : reprise de session, profil, lectures de d
   it("sans mémoire de l'appareil : l'écran réseau (qui a son bouton), jamais l'attente", () => {
     const b = simuliere({ gemerktesProfil: null, ladungen: 2 });
     expect(b.ecrans).toEqual(["netz", "netz"]);
-  });
-});
-
-describe("startWache · l'aide quand la session est confirmée", () => {
-  it("offre « Abmelden », se pose une fois, part avec l'écran de démarrage", () => {
-    vi.useFakeTimers();
-    appBoot();
-    const ab = vi.fn();
-    const weg = hilfeZeigen(document, { onAbmelden: ab });
-    hilfeZeigen(document, { onAbmelden: ab });
-    expect(document.body.kinder.length).toBe(1);
-    document.querySelector("[data-anker='start.wache']").kinder[0].click();
-    expect(ab).toHaveBeenCalledTimes(1);
-    document.boot = false;
-    vi.advanceTimersByTime(1500);
-    expect(document.querySelector("[data-anker='start.wache']")).toBe(null);
-    weg();
   });
 });
 

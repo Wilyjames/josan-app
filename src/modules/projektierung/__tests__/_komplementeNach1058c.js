@@ -92,9 +92,21 @@ export const PROJEKTIERUNG_ANTWORT_1224 = Object.freeze([
     "          {!speicher.fehler && speicher.stand && <span data-anker=\"projektierung-gespeichert\">{tt(\"Gespeichert\")}{speicher.stand.geaendert ? <>{\" · \"}<span className=\"tnum\">{berlinZeit(speicher.stand.geaendert)}</span></> : null}</span>}\n"],
 ].map((p) => Object.freeze(p)));
 
+/** 25.12.2026 (68291d86846) : le plan enregistré tient la tâche « Material bereitstellen » ; un jour ou un lieu qui change au Wochenplan la change aussi. */
+export const PROJEKTIERUNG_MATERIAL_1225 = Object.freeze([
+  ["import { PARAMETER } from \"../regelwerk.js\";\nimport { materialAufgabeAbgleichen } from \"../materialAufgabe1225.js\";\nimport { planBedarfAn } from \"../planBedarf1225.js\";\n",
+    "import { PARAMETER } from \"../regelwerk.js\";\n"],
+  ["\n  /** Ändern sich im Wochenplan Tag oder Ort des offenen Plans, ändert sich die Aufgabe « Material bereitstellen » mit ; das Öffnen allein schreibt nichts (materialAufgabe1225.js). */\n  const materialTage = useRef(null), tageKey = dossier && schichten ? `${dossier.id}|${schichten.schichten.map((s) => `${s.datum} ${s.baustelle}`).join(\",\")}` : \"\";\n  useEffect(() => {\n    const war = materialTage.current; materialTage.current = tageKey; if (!tageKey || !war || war === tageKey || war.split(\"|\")[0] !== tageKey.split(\"|\")[0] || !planBedarfAn()) return;\n    const id = dossier.id; kette.current = kette.current.then(async () => { const l = await projektierungRepository.auflisten().catch(() => null), eintrag = l && l.eintraege.find((e) => e.id === id); if (eintrag) await materialAufgabeAbgleichen({ eintrag, weeks, rolle: drole || null }); });\n  }, [tageKey]);   // eslint-disable-line react-hooks/exhaustive-deps\n\n",
+    "\n"],
+  ["        const r = await projektierungRepository.speichern({ dossier: neu, stand: stand.current, akteur, rolle: drole || null, weeks: data && Array.isArray(data.weeks) ? data.weeks : null });\n",
+    "        const r = await projektierungRepository.speichern({ dossier: neu, stand: stand.current, akteur, rolle: drole || null });\n"],
+  ["          setSpeicher({ fehler: null, stand: r.stand });\n          if (r.materialFehlt && toast) toast(tt(\"Der Plan ist gespeichert. Die Aufgabe für das Material ließ sich nicht anlegen. Beim nächsten Speichern versucht es die App noch einmal.\"));\n",
+    "          setSpeicher({ fehler: null, stand: r.stand });\n"],
+].map((p) => Object.freeze(p)));
+
 export function ohneProjektierungNeu(quelle) {
   let s = quelle;
-  for (const [neu, alt] of [...PROJEKTIERUNG_ANTWORT_1224, ...PROJEKTIERUNG_REUNION_1223, ...PROJEKTIERUNG_NACH_1058C]) {
+  for (const [neu, alt] of [...PROJEKTIERUNG_MATERIAL_1225, ...PROJEKTIERUNG_ANTWORT_1224, ...PROJEKTIERUNG_REUNION_1223, ...PROJEKTIERUNG_NACH_1058C]) {
     const n = s.split(neu).length - 1;
     if (n !== 1) throw new Error(`ProjektierungBereich.jsx : ajout trouvé ${n} fois au lieu d'une : ${neu.slice(0, 120)}`);
     s = s.replace(neu, () => alt);

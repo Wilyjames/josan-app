@@ -53,9 +53,11 @@ const wortBei = (e) => (e.woArt === "baustelle" ? ["weitere", "Baustelle", "Baus
 /** Un seul mot pour toutes, sinon null : une Baustelle et une personne ne se comptent pas ensemble. */
 function wortFuer(teile) { const w = teile.map(wortBei); return w.length && w.every((x) => x && x === w[0] || (x && w[0] && x[1] === w[0][1])) ? w[0] : null; }
 const reiheVon = (orte, sicht, wort) => { const mehr = orte.length - sicht; return mehr <= 0 ? orte.join(", ") : `${orte.slice(0, sicht).join(", ")} und ${mehr} ${!wort ? "weitere" : mehr === 1 ? `${wort[0]} ${wort[1]}` : `weitere ${wort[2]}`}`; };
+/** Ein Ort, wie ihn ein Mensch liest : « BS 12 · Funktion 150 » ist « BS 12 », « TEST » ist keiner. */
+export const ortWort = (x) => { const o = s(x).replace(/\s*·\s*Funktion\b.*$/iu, ""); return /^test$/iu.test(o) ? "" : o; };
 /** « Ledermarkt, Mühlfeld » ; à partir de trois, `sicht` noms et le nombre des autres avec leur mot. `max` : jusqu'où tous sont nommés. */
 export function woText(teile, { max = 2, sicht = 1 } = {}) {
-  const mit = teile.filter((e) => s(e.wo)), echt = mit.filter((e) => !/^zuerst: /.test(e.wo)), nimm = echt.length ? echt : mit.slice(0, 1), orte = [...new Set(nimm.map((e) => s(e.wo)))];
+  const mit = teile.filter((e) => ortWort(e.wo)), echt = mit.filter((e) => !/^zuerst: /.test(e.wo)), nimm = echt.length ? echt : mit.slice(0, 1), orte = [...new Set(nimm.map((e) => ortWort(e.wo)))];
   return orte.length ? reiheVon(orte, orte.length <= max ? max : sicht, wortFuer(nimm)) : null;
 }
 /** « Alle 6 Fahrzeuge zeigen » : seulement si chaque ligne en est une autre ; sinon '' (« Alle 6 zeigen »). `reihen` : ce que la liste montre. */

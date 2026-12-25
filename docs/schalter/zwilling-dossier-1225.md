@@ -49,12 +49,14 @@ Pour une cause sans lecteur (Kosten ohne Baustelle, Defizit, Projekt …), rien 
 
 6. Une ligne « wieder offen » passe en tête de la liste, chez « Mein digitaler Zwilling » et dans Smart (`zwillingNeu/kern/wiederOben.js`) ; sous « Alle zeigen », en tête de son groupe. Aucun nombre ne change.
 
+**La personne est placée, son trajet ou son lit manque** (`beweis-rest.js`) : la phrase n'est pas « Gelöst » mais « Person eingeteilt · geprüft. Fahrt fehlt noch. ». Trajet : la règle de la maison Fahrgemeinschaft (Fahrt inscrite, ou « Auto » au plan). Lit : le besoin de la maison Unterkunft. Une source pas lue est dite « nicht gelesen ».
+
 ## Le lendemain (ZWILLING-SMART-3 ; `src/lib/zwilling/loesen/geprueft*.js`, `src/components/loesen/Geloest.jsx`)
 
-1. Une chose réglée puis relue « geprüft » est notée dans la mémoire du compte (liste `geprueft`, migration 20261224017600) : sa cause, son numéro et l'heure. Jamais un nom ni un montant.
+1. Une chose réglée puis relue « geprüft » est notée dans une petite table du serveur (`zwilling_geprueft`, migration 20261224017800) : sa cause, son numéro, l'écran qu'il faut avoir et l'heure. Jamais un nom (il part en empreinte), un montant, ni une raison d'absence. Qui a l'écran la voit, le collègue aussi ; qui ne l'a pas ne la lit pas et n'y écrit pas. Après sept jours, elle est effacée. Sans la migration : seulement sur l'appareil.
 2. Sous la liste, « Zuletzt gelöst » le montre avec l'heure, aussi le lendemain et sur un autre appareil.
 3. Elle revient dans la liste : la source est relue d'abord. Seulement si le problème y est, la ligne dit « Wieder offen: war am … gelöst » et passe en tête.
-4. « Rückgängig » l'enlève. C'est au compte de la personne : un collègue ne voit pas encore ce qu'elle a réglé.
+4. « Rückgängig » l'enlève, pour tous.
 
 ## Il apprend des choix (ZWILLING-SMART-3 ; `src/lib/zwilling/loesen/gelernt*.js`)
 

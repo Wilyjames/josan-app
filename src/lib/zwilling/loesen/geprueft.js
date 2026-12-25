@@ -10,8 +10,12 @@ const txt = (v) => String(v ?? "").trim(), FEHLT = new Set(["person", "absage", 
 /** So viele Zeilen nimmt auch der Server ; die ältesten gehen zuerst. */
 export const HOECHSTENS = 200, LANG = 340;
 const montag = (jetzt) => { const h = berlinTag(jetzt); return berlinTagPlus(h, -((new Date(`${h}T12:00:00Z`).getUTCDay() + 6) % 7)); };
+/** Die Tabelle ist gemeinsam : eine Kennung mit einem Namen (Leerzeichen, Umlaut) oder einem Abwesenheitsgrund geht nur als Prüfsumme hinein. */
+const REIN = /^[A-Za-z0-9_:.|~#-]+$/, GRUND = /krank|urlaub|attest|elternzeit|mutterschutz/i;
+function summe(t) { let a = 0xdeadbeef, b = 0x41c6ce57; for (const z of t) { const c = z.codePointAt(0); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); } a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909); b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909); return `#${(b >>> 0).toString(16).padStart(8, "0")}${(a >>> 0).toString(16).padStart(8, "0")}`; }
+const rein = (d) => (REIN.test(d) && !GRUND.test(d) && d.length <= 300 ? d : summe(d));
 /** « person », « absage » und « niemand » sind dasselbe Problem (hier fehlt jemand). */
-export const merkId = (ursache, id, jetzt = new Date()) => `${FEHLT.has(ursache) ? "person" : ursache}¦${txt(id).replace(/^((?:[\w-]+:)*?(?:schicht|ln|ln-woche|sakra|ohne-sakra):)(?!\d{4}-\d\d-\d\d)(?=\d+(?:-|:|$))/u, (x) => `${x}${montag(jetzt)}:`)}`;
+export const merkId = (ursache, id, jetzt = new Date()) => `${FEHLT.has(ursache) ? "person" : ursache}¦${rein(txt(id).replace(/^((?:[\w-]+:)*?(?:schicht|ln|ln-woche|sakra|ohne-sakra):)(?!\d{4}-\d\d-\d\d)(?=\d+(?:-|:|$))/u, (x) => `${x}${montag(jetzt)}:`))}`;
 export const teile = (id) => { const [ursache, ...r] = txt(id).split("¦"); return { ursache, ding: r.join("¦") }; };
 /** { ids, da: true } : geprüft ; { ids, da: false } : zurückgenommen oder wieder offen. */
 export function anwenden(merk, a, am) {

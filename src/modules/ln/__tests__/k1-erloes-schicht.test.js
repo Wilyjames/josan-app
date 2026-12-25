@@ -199,7 +199,7 @@ describe("⑦ FinanzenView (Kosten & Erlöse) liest dieselbe Schicht-Zuordnung",
     const app = readFileSync(join(process.cwd(), "src", "legacy", "App.jsx"), "utf8");
     const i = app.indexOf("function FinanzenView(");
     expect(i).toBeGreaterThan(-1);
-    const z = app.slice(i).split("\n").find((l) => l.includes("const G=useMemo(()=>buildGeld(")) || "";
+    const z = app.slice(i).split("\n").find((l) => /const G0?=useMemo\(\(\)=>buildGeld\(/.test(l)) || "";
     expect(z).toContain("schichtRechnung:schichtRechnungKarte(ezQ.data)");
     expect(z).toContain("ezQ.data]");
     expect(z).toContain("queryKey:ERLOES_SCHICHT_QK");
