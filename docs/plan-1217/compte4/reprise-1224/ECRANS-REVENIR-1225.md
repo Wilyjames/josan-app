@@ -190,3 +190,29 @@ Semaine en haut, jouée dans chaque onglet de Material (avant, après, retour ; 
 | Mitteilungen (onglet du 02.11.) | retiré par ordre du propriétaire, 08.11., 23:52 : « Mitteilungen löschen partout, Team le remplace » | reste retiré |
 
 Pas regardé : 390, et les autres profils.
+
+### La semaine et le mois dans chaque module (FONCTIONS-2, 25.12., suite de l'ordre « changer les dates pour voir les changements »)
+Joué par des appuis dans l'app construite sur c4/zug50-stand-1132, données inventées, profil Administrator, 1440 ; les modules marqués ² aussi à 390. « Suit » = le contenu change avec la période d'avant et revient exactement le même au retour. L'en-tête ne montre la semaine que sur Wochenplan, Wochenbilanz, WhatsApp, Bestätigungen, Durchführung, Material, Kraftstoff, Leistungsnachweise, comme le 17.12. ; les autres modules ont leur propre choix dans la page, ou n'en ont pas.
+
+| Module | Onglets | Choix | Résultat |
+|---|---|---|---|
+| **Abwesenheiten ²** | Zeiterfassung | aucun : la semaine gardée d'un autre écran, impossible d'en changer (déjà le 17.12.) | **corrigé, 75977d14d57** : ‹ KW ›, sous les onglets ; suit. Image captures/fonctions-2/abwesenheiten-semaine-avant-apres.jpg |
+| Abwesenheiten | Übersicht | mois | suit |
+| Bestätigungen (Kommunikation) ² | Alle, Noch nicht vollständig, Vollständig bestätigt | semaine en haut | suit |
+| WhatsApp ² | la page et chaque personne | semaine en haut | suit |
+| Durchführung ² (Stunden) | Durchführungs-Board, Zeiterfassung | semaine en haut | suit |
+| Wochenbilanz ² | la page | semaine en haut | suit |
+| **Finanzen (Kosten & Erlöse) ²** | Baustellen, Überblick, Rentabilität, Bericht, Stammdaten | Monat et Woche, avec leur liste | suit |
+| **Finanzen ²** | Zeit & Trend | Monat et Woche | la table et la courbe montrent toujours tout ; le mois choisi est surligné, mais la semaine choisie ne se voyait pas : **corrigé, 4d51768bb0c**, une ligne donne ses heures et dit que la table et la courbe montrent tout. Image captures/fonctions-2/finanzen-trend-woche-avant-apres.jpg |
+| **Finanzen ²** | la carte du Zwilling sous chaque onglet | l'année, toujours | elle écrivait « im gewählten Zeitraum » et mesurait l'année : **corrigé, 4d51768bb0c**, elle écrit « im Jahr 2026 ». Les chiffres ne changent pas (sur une seule semaine, la prévision disparaissait) |
+| Controlling | Monat & Statistik ², Rentabilität je Baustelle ² (Tag, Woche, Monat, Quartal, Jahr), Zahlen-Cockpit (semaine et année) | dans la page | suit |
+| Controlling | Kosten-Zuordnung, Kostenmodell, Wirtschaft | pas de période (les champs de date y sont des dates de saisie) | rien à suivre |
+| Tagesberichte ² | Mein Tagesbericht : Jahr, Monat, KW, Tag, jour d'avant | dans la page | suit (Leitwerk : joué par Z1) |
+| Koordination | Überwachung ² : Tag, KW, Monat | dans la page | suit |
+| Koordination | Alle Aufgaben, Meine Aufgaben : calendrier | mois | le mois change ; aucune tâche en novembre dans le monde inventé. Les filtres de dates d'Alle Aufgaben filtrent la liste et le calendrier |
+| Lage | les cartes | semaine | suit |
+| Rechnungen (Baustellen-Postfach) | Leistungsnachweis, Zu tun, Nach Zeitraum, Deckung, Eingang, Projekte | semaine de la Baustelle | suit ; dans Eingang la première flèche passe de « Alle Wochen » à une seule semaine, « Alle Wochen » y ramène |
+| **Rechnungen (Baustellen-Postfach) ²** | Rechnung, Tankbeleg, Foto | semaine de la Baustelle | changer la semaine ramenait à « Leistungsnachweis » : **corrigé, 1a8840e918d**, le choix reste pour la même Baustelle |
+| Datencenter | Dokumente, Dossiers, Zu klären | les deux dates sont celles du « Nachweis-Paket » (un envoi à préparer), pas un filtre | les listes n'ont pas de période, comme le 17.12. |
+| QM | QM-Übersicht, Abweichungen, Audit-Probe | pas de période ; Audit-Mappe : deux dates de l'étape 1 | rien à suivre |
+| Dokumente, Urlaub, Anträge, Bestätigungen (Personal), Berichte, Koordination, Ziele, Wochen-Übersicht, Projekte, Notation, Verlauf, Cockpit | toutes | aucun choix de date, comme le 17.12. | rien à suivre ; la page n'affiche pas de semaine, il n'y a donc rien à y dire |
