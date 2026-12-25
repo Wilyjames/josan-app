@@ -76,12 +76,20 @@ const DIREKTKERN = (() => {
   const sag = t => { if (text) { text.textContent = t; text.hidden = !t; text.className = /…$/.test(t) ? 'baut' : ''; } };
   const melde = () => { if (jetzt && jetzt.api) jetzt.api.lage({ ...jetzt.meta, verbunden: meta.verbunden, laeuft: meta.laeuft, takt: meta.takt, puls: meta.puls }, offen ? { gelesen: offen.meta.gelesen } : null); };
   function weg(r) { clearTimeout(r.frist); r.el.remove(); }
+  /* Der erste Rahmen kommt vor den Daten: Dateien, Stile und Programm liegen dann schon bereit, wenn die erste Lesung eintrifft. Das Programm wartet an der Stelle, an der es seine Daten liest (PSBUEHNE.daten). */
+  let leer = null;
   function lade(p) {
+    const l = leer; leer = null; if (!l) return nimmRahmen(rahmen(), p); nimmRahmen(l.el, p); l.da();
+  }
+  function rahmen() {
     const el = document.createElement('iframe'); el.title = 'JOSAN Digitaler Zwilling'; el.setAttribute('allow', 'fullscreen; clipboard-write'); el.className = 'kommt'; el.setAttribute('aria-hidden', 'true'); el.tabIndex = -1;
+    el.src = SEITE; document.body.appendChild(el); return el;
+  }
+  function nimmRahmen(el, p) {
     neu = { el, p, meta: p.meta, api: null, ab: performance.now(), frist: setTimeout(() => kaputt(el, 'Die Seite hat nicht geantwortet'), GEDULD) };
-    el.src = SEITE; document.body.appendChild(el);
   }
   function kaputt(el, grund) {
+    if (leer && leer.el === el) { leer = null; el.remove(); return console.error('Digitaler Zwilling, leerer Rahmen: ' + grund); }   // dann kommt der Rahmen wie bisher mit den Daten
     if (!neu || neu.el !== el) return; const r = neu; neu = null; weg(r); console.error('Digitaler Zwilling, direkte Daten: ' + grund); if (offen === r.p) offen = null; zwang = 0; { const v = vorab; if (v && v.p === r.p) { vorab = null; v.fertig(null); } }
     if (jetzt) { jetzt.api.gescheitert(r.meta.gelesen); melde(); } else sag('Die Daten konnten nicht angezeigt werden. Bitte lade den Digitalen Zwilling noch einmal.'); anApp({ art: 'fehler', gelesen: r.meta.gelesen, grund: String(grund).slice(0, 200) });
   }
@@ -136,10 +144,12 @@ const DIREKTKERN = (() => {
   });
   const von = w => [neu, jetzt].find(r => r && r.el.contentWindow === w);
   window.PSBUEHNE = {
+    erste: w => !jetzt && !!neu && neu.el.contentWindow === w,   // der erste Aufbau, noch nicht zu sehen
+    daten: w => (leer && leer.el.contentWindow === w ? leer.wenn : null),
     block: (w, k) => von(w).p.b[k], meta: w => von(w).meta,
     bereit: (w, api) => { const r = von(w); if (!r) return; r.api = api; clearTimeout(r.frist);   /* sie hat geantwortet: Ab jetzt darf sie warten, solange der Mensch überlegt oder ein Fenster offen ist */
        if (r === neu) { if (!jetzt || zwang) return tausche(); if (vorab && vorab.p === r.p) vorab.fertig(api, r.meta); schau(); } },
-    kaputt: (w, g) => { const r = von(w); if (r && r === neu) kaputt(r.el, g && g.message ? g.message : g); },
+    kaputt: (w, g) => { const r = leer && leer.el.contentWindow === w ? leer : von(w); if (r && r === leer) return kaputt(r.el, g && g.message ? g.message : g); if (r && r === neu) kaputt(r.el, g && g.message ? g.message : g); },
     nimm: () => { zwang = 1; schau(); }, anApp,
     beruehrt: 0, arbeitet: () => (jetzt && jetzt.api && jetzt.api.arbeitet ? jetzt.api.arbeitet() : ''),   // die App fragt vor einem Neuladen für eine neue Fassung (teile/e1-direkt.js)
     /* den wartenden Stand unsichtbar aufbauen, ohne zu tauschen: fertig(api, meta), oder fertig(null), wenn er nicht aufzubauen ist ; lassen() räumt ihn wieder weg */
@@ -150,4 +160,5 @@ const DIREKTKERN = (() => {
   let takt = Date.now(); setInterval(() => { const n = Date.now(), zu = n - takt - 5000; takt = n; if (zu > 2500 && meta.puls != null) meta.puls = Math.min(n, meta.puls + zu); melde(); }, 5000);
   if (!app) return sag('Bitte öffne den Digitalen Zwilling in der App.');
   anApp({ art: 'bereit' });
+  if (!neu && !jetzt) { let da; const wenn = new Promise(r => { da = r; }); leer = { el: rahmen(), wenn, da }; }
 })();
