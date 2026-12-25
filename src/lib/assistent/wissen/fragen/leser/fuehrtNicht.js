@@ -122,7 +122,7 @@ export const FUEHRT_NICHT = Object.freeze({
   bestellungwer: ["Bestellungen für Material führt die App nicht, also auch nicht, wer sie freigegeben hat.", "Letzte Buchungen im Lager sage ich dir."],
   ausbezahlteueber: ["Ob Überstunden ausbezahlt oder gutgeschrieben wurden, führt die App nicht getrennt.", "Der Stand steht im Stundennachweis der Person, in der Zeile „AZK“."],
   naehe: ["Wer in der Nähe einer Person wohnt, sage ich nicht.", "Private Adressen nenne ich nicht. Passende Mitfahrten schlägt die Seite Fahrgemeinschaft vor."],
-  unterkunftfoto: ["Ein Foto legt Wily nicht in der Unterkunft ab.", "Fotos hängen dort an einem gemeldeten Problem: die Person fügt es in ihrer App bei der Meldung an, du siehst es in der Unterkunft unter „Probleme“."],
+  unterkunftfoto: ["Ein Foto kommt mit einem Satz zur Unterkunft.", "Sag zum Beispiel: Leg ein Foto zu Haus Beispiel. Danach nimmst du es auf oder wählst es aus. Fotos zu einem gemeldeten Problem stehen unter „Probleme“."],
   baufotos: ["Fotos einer Baustelle zeige ich hier nicht.", "Sie stehen in der Dokumentation der Baustelle, mit Datum und Namen, auch die aus dem Bautagebuch."],
   wartezeitunterschrift: ["Wie lange ein Kunde bis zur Unterschrift braucht, misst die App nicht.", "Welche Leistungsnachweise auf die Unterschrift warten, sage ich dir."],
   kundezeiten: ["Ob der Kunde die Zeiten einer Schicht bestätigt hat, führt die App nicht.", "Ob unsere Leute zugesagt haben, sage ich dir. Was der Kunde unterschreibt, steht im Leistungsnachweis."],
