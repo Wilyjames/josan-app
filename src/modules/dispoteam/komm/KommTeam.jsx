@@ -1185,7 +1185,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
           <PersonAv foto={fotoVonAdresse(k.email)} ab={avatarFarbe(k.email)} ini={initialen(wer(k))} label={wer(k)} /><span className="km-on-n">{vornameAnzeige(wer(k))}</span></button>))}</div>}
     </div>
     <div className="list" id="clist">
-      {wilyDa && filter === "alle" && wilyPasst(q) && <WilyZeile offen={wilyAuf && !mobil} onOeffnen={() => oeffnen(WILY_ID)} />}{!q && wartetListe && <OhneAntwort liste={wartetListe} an={filter === "wartet" || filter === "ungelesen"} onWahl={setFilter} />}{!q && zeilenArchiv.length > 0 && <ArchivZeile zahl={zeilenArchiv.filter((z) => z.u > 0).length} onClick={() => panelWahl("archived")} />}
+      {!q && wartetListe && <OhneAntwort liste={wartetListe} an={filter === "wartet" || filter === "ungelesen"} onWahl={setFilter} />}{!q && zeilenArchiv.length > 0 && <ArchivZeile zahl={zeilenArchiv.filter((z) => z.u > 0).length} onClick={() => panelWahl("archived")} />}{wilyDa && filter === "alle" && wilyPasst(q) && <WilyZeile offen={wilyAuf && !mobil} onOeffnen={() => oeffnen(WILY_ID)} />}
       {zeilenSicht.map((z, i) => [(i === 0 || zeilenSicht[i - 1].seite !== z.seite) && <div key={"seite-" + (z.seite || "dispo")} className="km-seite" role="heading" aria-level={3} data-anker={"team.chats.seite." + (z.seite || "dispo")}>{tt(SEITEN[z.seite] || SEITEN.dispo)}</div>, zeileKnopf(z)])}   {/* HOTFIX 09.11 (Proprietaire) : Dispo et Mitarbeiter, deux côtés titrés */}
       {!zeilenSicht.length && <div className="empty-l">{tt(q ? "Keine Chats oder Kontakte gefunden" : "Keine Chats")}</div>}
     </div></>;
