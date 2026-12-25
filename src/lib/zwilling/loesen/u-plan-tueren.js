@@ -168,6 +168,9 @@ async function uhrzeit(a, wer, H) {
   return fertig(r.getan, r.nicht, `${text.length === 1 ? `Eingetragen: ${text[0]}` : `${text.length} Uhrzeiten eingetragen`}, ${uhrVon(H.jetzt())}.`, { zeilen: text, zurueck: planZurueck(erg, r.getan) });
 }
 
+/** Wo es eine frühere (oder nächste) Schicht mit Uhrzeit gibt. */
+async function uhrzeitKann(a, wer, H) { const weeks = wochenVon(wer); return !weeks ? null : a.dinge.filter((id) => { const x = schichtVon(id, weeks, berlinTag(H.jetzt()), (a.namen || {})[id]); return !x.grund && !!letzteUhrzeit(weeks, x); }); }
+
 // ---------- Sakra ----------
 const SAKRA = new Set(["150", "175"]), istSakra = (f) => SAKRA.has(String(funktionsCode(f) || "")), leer = (z) => !txt(z && z.gemeldet) && !txt(z && z.abgerechnet);
 /** Wer hier die Sakra machen kann : zuerst die Freien, in der Reihenfolge des Planungsassistenten, dann wer im Team es darf. Jeder Vorschlag ist schon geprüft. */
@@ -198,7 +201,7 @@ async function zurueck({ ergebnisse, dinge }, wer, H) {
   try { for (const e of [...L(ergebnisse)].reverse()) { const r = await hausVon(wer).tueren.planZuruecknehmen({ ergebnis: e, von: wer.name }); if (r && r.ok === false) throw new Error((r.refus && r.refus.text) || UNGELESEN); n += 1; } } catch (e) { return nichts(dinge, n ? `${n} von ${ergebnisse.length} zurückgenommen. ${wort(e)}` : wort(e)); }
   return { getan: L(dinge), nicht: [], text: `Zurückgenommen, ${uhrVon(H.jetzt())}.`, zurueck: null };
 }
-const T = PLAN_LOESEN, alle = { [T.ERINNERN]: erinnern, [T.BESTAETIGEN]: bestaetigen, [T.BESTAETIGT_ZURUECK]: bestaetigtZurueck, [T.ERSATZ]: ersatz, [T.ERSATZ_LISTE]: ersatzListe, [T.WISSEN]: zusageWissen, [T.SENDEN]: senden, [T.ZEIT]: uhrzeit, [T.SAKRA]: sakra, [T.SAKRA_LISTE]: sakraListe, [T.ZURUECK]: zurueck };
+const T = PLAN_LOESEN, alle = { [T.ERINNERN]: erinnern, [T.BESTAETIGEN]: bestaetigen, [T.BESTAETIGT_ZURUECK]: bestaetigtZurueck, [T.ERSATZ]: ersatz, [T.ERSATZ_LISTE]: ersatzListe, [T.WISSEN]: zusageWissen, [T.SENDEN]: senden, [T.ZEIT]: uhrzeit, planUhrzeitKann: uhrzeitKann, [T.SAKRA]: sakra, [T.SAKRA_LISTE]: sakraListe, [T.ZURUECK]: zurueck };
 /** Die Türen, je Name eine ; `H` nur für die Bänke. */
 export const planLoesenTueren = (H = PLAN_HAUS) => Object.fromEntries(Object.entries(alle).map(([k, f]) => [k, (a, wer) => f(a || {}, wer || {}, H)]));
 export const TUEREN = Object.freeze(planLoesenTueren());

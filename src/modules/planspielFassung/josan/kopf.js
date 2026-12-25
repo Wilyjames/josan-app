@@ -16,6 +16,7 @@ import { stadtSprechenAn } from '../stadtSprechen/schalter.js'
 import { lesenMit, hinZeigen, mitFaellen } from '../stadtSprechen/frage.js'
 import { warumFrage } from './warumFrage1224.js'
 import { fassungGesteAn } from '../geste/schalter.js'
+import { motorNamenAn, motorFrage, motorAntwort } from './motorNamen1225.js'
 
 // réponse, lecture et moteur : chargés à la première question pour le jumeau, jamais avant (clé éteinte : jamais)
 let TEILE = null
@@ -42,6 +43,12 @@ const ENTSCHEIDEN = /^was (muss|soll|darf) ich( heute| jetzt| noch| alles)* ents
 
 /** « Warum steht das hier? » (warum1224.js) : `zuletzt` = la dernière réponse montrée ; « das » en parle. Pour chaque profil du bureau, comme la liste. */
 export const warumSache = (text, kontext, zuletzt = null) => (buero(kontext) ? warumFrage(text, zuletzt) : null)
+
+/** « Öffne die Fristenvorschau », « Was heißt Ausfallsicherheit? » (motorNamen1225.js, clé josan:motor_namen_1225) : la réponse tout de suite ; « öffne » ouvre aussi la vue. Bureau seulement. */
+export function motorSagt(text, kontext, oeffne = stadtOeffnen) {
+  const q = buero(kontext) && motorNamenAn() ? motorFrage(text) : null; if (!q) return null
+  const stadt = darf(kontext), f = motorAntwort(q, { stadt }); if (stadt && q.art === 'auf') oeffne({ motor: q.nr }); return f
+}
 
 /** null : la question d'hier, la réponse d'hier. Sinon { q, fall } ; q null : seulement le cas apporté par la page, dit après la réponse d'hier. */
 export function zwillingFragt(text, kontext, zuletzt = null) {

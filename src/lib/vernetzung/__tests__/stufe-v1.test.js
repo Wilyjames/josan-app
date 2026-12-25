@@ -9,7 +9,7 @@ import { describe, it, expect } from "vitest";
 import { stufeFuer, netzZuStufe, netzDeckel, NETZ_ZU_STUFE, VERNETZUNG_SCHALTER, grundText } from "../stufe.js";
 import { ABLAUF_DOMAENE } from "../domaenen.gen.js";
 import { FAELLE, quellenVon } from "./_faelle-v1.js";
-const V2_LESER = ["src/modules/assistent/wissen/fragen-quellen/zwilling.js", "src/lib/autopilot/autopilot.js", "src/lib/zwilling/katalog.js", "src/modules/tagesbericht/netzSteuerung.js",
+const V2_LESER = ["src/modules/assistent/voll1224/lnPruefen.js" /* Zug 43 : nur, wer angemeldet ist (ich.js) */, "src/modules/assistent/voll1224/zwillingNacht.js" /* JUMEAU-2 : Einspruch, nur auf den Druck « Stoppen » */, "src/modules/zwillingNeu/steuerung/lesen.js", "src/modules/zwillingNeu/steuerung/modell.js" /* JUMEAU-2 : liest die ganze Liste und die Namen der Gesten */, "src/modules/assistent/wissen/fragen-quellen/zwilling.js", "src/lib/autopilot/autopilot.js", "src/lib/zwilling/katalog.js", "src/modules/tagesbericht/netzSteuerung.js",
   "src/modules/zwillingRegler/etape7/ReglerSeite.jsx", "src/modules/zwillingRegler/selbst/selbst.js",
   "src/data/backendFlag.js", "src/modules/zwillingRegler/vernetzung/SchutzRegler.jsx",
   "src/modules/zwillingRegler/vernetzung/KettenRegler.jsx",   // + V4 : l'écran des chaînes
@@ -100,7 +100,7 @@ describe("VERNETZUNG V1 · fichier pur et clé AUS", () => {
   });
   it("la source « Zwilling » de Wily ne fait que LIRE les ordres (24.12.)", () => {
     const t = fs.readFileSync(path.join(RACINE, "src/modules/assistent/wissen/fragen-quellen/zwilling.js"), "utf8");
-    expect([...new Set([...t.matchAll(/AUFTRAG_PORTEN\.(\w+)/g)].map((m) => m[1]))]).toEqual(["lesen"]);
+    expect([...new Set([...t.matchAll(/AUFTRAG_PORTEN\.(\w+)/g)].map((m) => m[1]))]).toEqual(["lesen", "stopp"]); expect([...t.matchAll(/AUFTRAG_PORTEN\.stopp\(([^)]*)\)/g)].map((m) => m[1])).toEqual([""]);   // stopp() ohne Wert liest den Stand, stellt nichts
     expect(t).not.toMatch(/stufeHandeln|auftragAusfuehren|faelligeAusfuehren|jaSagen|neinSagen|AUFTRAG_PORTEN\[/);
   });
   it("plan1222/motor/lesen.js ne fait que LIRE la file : ni oui, ni non, ni ordre posé, ni retour", () => {
