@@ -1,6 +1,6 @@
 // Z0 · 25.12.2026 — Die Frage an den Plan, aus ihren Teilen gelesen : was, worauf, wann. Ein fremdes Wort : nicht diese Frage. Erfundene Namen.
 import { it, describe, expect } from "vitest";
-import { planFrage, nurWerte } from "../../lib/assistent/planFrage1225.js"; import { werteKlar } from "../../modules/assistent/voll1224/werteKlar1225.js"; import { fragenStellen } from "../../lib/assistent/wissen/fragen/index.js";
+import { planFrage, planRechnung, RECHNUNGEN, nurWerte } from "../../lib/assistent/planFrage1225.js"; import { werteKlar } from "../../modules/assistent/voll1224/werteKlar1225.js"; import { fragenStellen } from "../../lib/assistent/wissen/fragen/index.js";
 const NAMEN = ["Enno Sandmark", "Arvid Brachfeld", "Elif Übungsberg", "Cleo Musterfeld", "Falk Demowski"], MA = NAMEN.map((name, i) => ({ id: `m${i}`, name })), jetzt = new Date("2026-12-24T21:30:00Z");
 // Woche → [Baustelle, Uhrzeit, Funktion, { Tag : [Personen] }]
 const kasten = (ort, u, fn, je) => ({ titles: Array.from({ length: 7 }, (_, d) => (je[d] ? ort : "")), days: Array.from({ length: 7 }, (_, d) => (je[d] ? { uhrzeit: u } : {})), pers: Array.from({ length: 3 }, (_, i) => ({ perDay: Array.from({ length: 7 }, (_, d) => { const n = (je[d] || [])[i]; return n === "?" ? { funktion: fn } : n ? { gemeldet: n, maId: `m${NAMEN.indexOf(n)}`, funktion: fn } : {}; }) })) });
@@ -116,7 +116,23 @@ it("wer an dem Tag krank gemeldet ist oder Urlaub hat, wird nicht mitgezählt un
   expect(s2("wer ist am montag frei")).toBe("Montag, 28.12.2026: 2 Personen haben keine Schicht, Elif Übungsberg und Falk Demowski. Abwesend gemeldet und nicht mitgezählt: Arvid Brachfeld.");
   expect(s2("arbeitet cleo am montag")).toMatch(/Cleo Musterfeld ist an dem Tag abwesend gemeldet und steht noch im Plan\.$/u);
 });
-it("Zeit gemeldet, Leute gesucht : nicht der Plan ; genug Leute : wo noch jemand fehlt", () => { for (const q of ["Haben alle ihre Stunden von gestern eingetragen?", "ich bräucht am mittwoch noch zwei leute wer hätt denn da zeit"]) expect(lies(q), q).toBeNull(); for (const [q, was] of [["di wieviel mann brauch ich insgesammt", "anzahl"], ["hab ich am montag genug leute oder fehlt noch wer", "fehlt"], ["wie viele stunden haben wir denn die woche alle zusammen gmacht bis heut", "anzahl"], ["wer steht denn morgen früh alles auf der liste", "wer"]]) expect((lies(q) || {}).was, q).toBe(was); });
+it("Zeit gemeldet, Leute gesucht : nicht der Plan ; genug Leute : wo noch jemand fehlt", () => { for (const q of ["Haben alle ihre Stunden von gestern eingetragen?"])  expect(lies(q), q).toBeNull(); for (const [q, was] of [["ich bräucht am mittwoch noch zwei leute wer hätt denn da zeit", "freiWer"], ["di wieviel mann brauch ich insgesammt", "anzahl"], ["hab ich am montag genug leute oder fehlt noch wer", "fehlt"], ["wie viele stunden haben wir denn die woche alle zusammen gmacht bis heut", "anzahl"], ["wer steht denn morgen früh alles auf der liste", "wer"]]) expect((lies(q) || {}).was, q).toBe(was); });
 it("ein langes Wort aus einem anderen Fach : nicht diese Frage", () => { for (const q of ["mit enno wann hab ich da das letzte mal gespräch gehabt", "hat cleo für januar wunschfrei eingetragen", "hat gestern irgendwo eine schicht länger gedauert als geplant", "hat heute jemand früher feierabend gemacht als geplant", "hat cleo heute mal pause gemacht", "was nehmen wir pro arbeitsstunde ein im november", "wann war die letzte brandschutzübung in musterstadt", "wie viele mitarbeiter sind bei uns beschäftigt"]) expect(lies(q), q).toBeNull(); });
 it("eine Fortsetzung hat nur Zeit, Person oder Baustelle ; ein fremdes Wort ist eine neue Frage", () => { const o = { orte: ORTE, personen: NAMEN, jetzt }; for (const q of ["und am samstag?", "und elif?", "elif", "und in probeheim nachts?"]) expect(nurWerte(q, o), q).toBe(true); for (const q of ["elif jackengröse?", "und der bus 6?", "enno telefon"]) expect(nurWerte(q, o), q).toBe(false); });
 it("wer sich verbessert, meint das Zweite, auch bei Kunde, Auto und Datum", () => { const k = (q) => werteKlar(q, { jetzt, welt: null }); expect(k("mit kunde zwei äh nein kunde drei was haben wir")).toMatch(/^mit kunde drei was/iu); expect(k("wer kommt am dritten nein am vierten januar zurück")).not.toMatch(/dritten|3\./u); expect(k("Kunde zwei und Kunde drei")).toMatch(/zwei und Kunde drei/iu); });
+
+/** Z0 25.12, COORD 23:07 : die geschlossene Liste der Rechnungen. Der trainierte Leser nennt nur die Nummer, Person, Baustelle und Zeit kommen aus dem Satz. */
+describe("Rechnungen mit Nummer und Stichwort", () => {
+  const o = { orte: ["Birkenau Bf", "Kalten Brunn Süd"], personen: ["Jonas Kreidl", "Lea Brandhuber"], jetzt: new Date("2026-12-24T21:30:00Z") };
+  it("die Nummer entscheidet die Rechnung, der Satz den Rest", () => {
+    expect(planRechnung("plan-f68", "kreidl wia vui dog am schdigg", o)).toMatchObject({ was: "stueck", person: "Jonas Kreidl" });
+    expect(planRechnung("plan-f59", "birkenau, geht des no lang", o)).toMatchObject({ was: "letzt", ort: "Birkenau Bf" });
+    expect(planRechnung("plan-f72", "seit wann sind wir in birkenau", o)).toMatchObject({ was: "letzt", erst: true });
+  });
+  it("fehlt die Person, die Baustelle oder die Zeit : keine geratene Antwort", () => {
+    expect(planRechnung("plan-f68", "wie viele tage am stück", o)).toBe(null); expect(planRechnung("plan-f59", "bis wann geht die baustelle", o)).toBe(null); expect(planRechnung("plan-f51", "wann geht es los", o)).toBe(null); expect(planRechnung("plan-f1", "wer arbeitet", o)).toBe(null);
+  });
+  it("jede Nummer hat eine Frage", () => { expect(Object.keys(RECHNUNGEN)).toHaveLength(22); });
+  it.each([["Kreidl: Tage am Stück?", "stueck"], ["welche Baustelle steht morgen still", "ortKeiner"], ["Wann haben wir in Birkenau angefangen?", "letzt"], ["Personalstärke morgen im Einsatz?", "anzahl"], ["wer hätte freitag noch luft", "freiWer"], ["wieviele leute ham wir di draussen", "anzahl"], ["An welchen Tagen arbeitet Lea Brandhuber?", "tage"], ["Baustellen ohne Personal heute?", "ortKeiner"]])("%s", (q, was) => { expect(planFrage(q, o)?.was).toBe(was); });
+  it.each(["wer hat dienstag nachts nichts", "ist stunden kreidl november", "welche baustelle hat zu wenig", "welche Tour startet morgen zuerst?", "ist der Plan für die Woche rund"])("nicht geraten : %s", (q) => { expect(planFrage(q, o)).toBe(null); });
+});
