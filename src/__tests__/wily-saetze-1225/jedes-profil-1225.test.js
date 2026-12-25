@@ -11,6 +11,9 @@ describe("dieselbe Frage in jedem Profil", () => {
     expect(ziel("wer kommt am montag nicht", d)).toBe("plan-f8"); expect(ziel("welche häuser haben wir", d)).toBe("unt-f16");
     for (const s of ["wer kommt am montag nicht", "welche häuser haben wir", "wie viele mitarbeiter haben wir", "sind die löhne fertig", "wer hat urlaub beantragt"]) expect(text(s, d), s).not.toMatch(/nicht sicher verstanden|kenne ich nicht/u);
   });
+  it.each(ALLE)("%s : Haus, Wagen, Projekt, Stunden", (d) => {
+    for (const [q, id] of [["ist die unterkunft in Musterstadt voll", "unt-f2"], ["was ist mit dem Kombi 3", "fz-f20"], ["wann beginnt das projekt Eins", "pro-f20"], ["welche ist-zeiten fehlen", "lohn-f4"], ["wer hat seine stunden nicht abgegeben", "lohn-f4"], ["welche tankbelege fehlen", "fuel-f2"], ["wann hat Bruno feierabend", "plan-f17"], ["brauchen wir am montag noch leute", "plan-f6"]]) expect(ziel(q, d), q).toBe(id);
+  });
   it.each(OHNE)("%s : ein anderer Tag ist, wer wo arbeitet ; heute bleibt die eigene Liste", (d) => {
     const u = (s) => (unterwegs(s, { kontext: { drole: d, person: { name: "Muster" } }, faden: [], jetzt: new Date("2026-12-25T18:00:00+01:00") }) || {}).satz;
     expect(u("was kommt morgen auf uns zu")).toBe("Wer arbeitet morgen?"); expect(u("wer muss übermorgen raus")).toBe("Wer arbeitet übermorgen?"); expect(u("was steht heute an") || "").not.toMatch(/^Wer arbeitet/u);
