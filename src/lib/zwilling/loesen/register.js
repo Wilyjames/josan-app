@@ -62,5 +62,7 @@ export function knoepfeFuer(ursache, dinge, wer, { zeilen = true, geht = null } 
   const l = dingeRein(dinge), je = {}; if (zeilen) for (const d of l) { const z = loesungenFuer(ursache, [d], wer, { zeile: true, geht }); je[d.id] = z.map(knopfVon); }
   const oben = loesungenFuer(ursache, l, wer, { geht }), h = oben.find((x) => x.haupt), fremd = oben.some((x) => x.dinge.some((d) => d.u && d.u !== ursache && x.loesung.ursache !== ursache));
   // Meldungen mit verschiedenen Sachen in einem Fenster : oben der volle Knopf, seine Alternativen und der beste Weg der anderen, höchstens sechs ; alles andere steht auf seiner Zeile
-  return { knoepfe: (fremd && l.length > 1 ? oben.filter((x) => x.haupt || x.loesung.haupt || x.loesung.ursache === h.loesung.ursache).slice(0, OBEN) : oben).map(knopfVon), zeilen: je };
+  const eng = fremd && l.length > 1 ? oben.filter((x) => x.haupt || x.loesung.haupt || x.loesung.ursache === h.loesung.ursache).slice(0, OBEN) : oben;
+  // nie ein einziger Weg : bleibt nur der volle Knopf, steht die Aufgabe daneben (JUMEAU-3, 25.12., « 5 Rückläufe warten »)
+  return { knoepfe: (eng.length > 1 ? eng : [...eng, ...oben.filter((x) => x.loesung.aufgabe && !eng.includes(x))]).map(knopfVon), zeilen: je };
 }

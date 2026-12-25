@@ -32,7 +32,7 @@ function warumPruefen(r, p) {
   if (r.stufe === "vorhanden") return "Bett doppelt belegt";
   if (r.stufe === "andere_baustelle") return "Bett auf einer anderen Baustelle";
   const f = p.fehlt || [];
-  return f.includes("Startadresse") ? "Startadresse fehlt" : f.length ? "Adresse der Baustelle fehlt" : "Entfernung nicht berechnet";
+  return f.includes("Startadresse") ? "Startadresse fehlt" : f.some((x) => /Startadresse$/.test(x)) ? "Postleitzahl der Startadresse fehlt" : f.length ? "Adresse der Baustelle fehlt" : "Entfernung nicht berechnet";
 }
 
 /**
