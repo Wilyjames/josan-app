@@ -50,9 +50,11 @@ function stattdessen(s, namen, welt, jetzt) {
 }
 const gleich = (neu, q) => (klein(neu) === klein(q.replace(/[.!]+$/u, "")) ? null : { satz: neu });
 /** Ce que la phrase veut du plan : `null` (autre chose), { satz } (à relire comme un ordre), ou { frage, wahl } quand il manque la Baustelle. */
+/** Wer nicht fahren kann, fehlt am Steuer, nicht in der Schicht : das liest die Fahrgemeinschaft. */
+const LENKT = /\b(?:(?:am|ans|hinterm)\s+steuer|(?:der|wer|jemand)\s+fährt|\p{L}*fahrer)\b/iu;
 export function planFrei(roh, { welt = null, jetzt = new Date() } = {}) {
   const q = txt(roh); if (!q || q.length > 220 || NICHTS.test(q)) return null; const s = voll(datumZahlen(q)).replace(NACHSATZ, "").trim(); if (FREMD.test(s)) return null;
-  const P = genannte(s, maVon(welt)); if (P.length === 2 && P.every((x) => x.length === 1)) return stattdessen(s, P.map((x) => x[0]), welt, jetzt); if (P.length !== 1 || P[0].length !== 1) return null; const name = P[0][0], tage = tageIm(s, jetzt); if (FAELLT_AUS.test(q)) return ERSATZ.test(q) && tage.length <= 1 ? gleich(`Such einen Ersatz für ${name} am ${de(tage[0] || berlinTag(jetzt))}`, q) : null; const orte = orteImSatz(s, welt), f = funktionIm(s);
+  const P = genannte(s, maVon(welt)); if (P.length === 2 && P.every((x) => x.length === 1)) return stattdessen(s, P.map((x) => x[0]), welt, jetzt); if (P.length !== 1 || P[0].length !== 1) return null; const name = P[0][0], tage = tageIm(s, jetzt); if (FAELLT_AUS.test(q)) return !LENKT.test(q) && ERSATZ.test(q) && tage.length <= 1 ? gleich(`Such einen Ersatz für ${name} am ${de(tage[0] || berlinTag(jetzt))}`, q) : null; const orte = orteImSatz(s, welt), f = funktionIm(s);
   if (RAUS.test(s)) { if (orte.length) return null; if (!tage.length || tage.length > 4) return null; return gleich(tage.map((t) => `Nimm ${name} am ${de(t)} aus dem Plan`).join(". Dann "), q); }
   if (!REIN.test(s) && !(f && orte.length)) return null; if (!tage.length && !orte.length) return null; if (!tage.length) return f && orte.length === 1 ? { frage: `An welchem Tag soll ${name} in ${orte[0]} arbeiten?` } : null; if (tage.length > 4) return { frage: "Mehr als vier Tage auf einmal plane ich nicht. Welche vier zuerst?" };
   if (orte.length > 1) return null; const u = uhrzeitIm(s); if (!orte.length && !f && !u && !/\b(?:einplanen|einsetzen|einteilen|ein|rein)\b/iu.test(s)) return null;
