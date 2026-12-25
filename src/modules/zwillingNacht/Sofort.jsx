@@ -12,7 +12,7 @@ import { verlaufAkteur } from "../../lib/akteurKarte.js";
 import { namenAus, fahrzeugeAus, heuteBerlin } from "../einsatzsteuerung/besterPlan/sicht.js";
 import { merkLesen } from "./merken.js";
 import { panneAusAbwesenheit, panneAusFahrzeug, panneAusHaus, gemerktFuer, sofortSicht, sofortGeste, bettAufgabe, mitWeg, direktWeg } from "./sofort.js";
-import { darfEinsetzen, eiltEinsetzen, eiltZuruecknehmen } from "./eiltTun.js"; import { ENTSCHEIDET } from "../../lib/zwilling/planungNur1225.js";
+import { eiltEinsetzen, eiltZuruecknehmen } from "./eiltTun.js";
 import { eiltGetanMelden } from "./eilt.js";
 import { haeuserAus } from "./sicht.js";
 import { nachtTeilenAn, andereAn } from "./schalter.js";
@@ -62,7 +62,6 @@ export function SofortBild({ sicht, onNehmen, onSpaeter, onUnterkunft = null, on
       {aufgabe && aufgabe !== "laeuft" ? <p className="zes-an" role="status" data-anker="zwilling.ersatzplan-aufgabe">{tt(aufgabe)}</p> : null}
       {ankuendigung ? <p className="zes-an" role="status" data-anker="zwilling.ersatzplan-angekuendigt">{tt(ankuendigung)}</p> : null}
       {eilt ? <p className="zes-an" role="status" data-anker="zwilling.ersatzplan-eilt">{tt(eilt)}</p> : null}
-      {sicht.vorschlag ? <p className="zes-an" role="status" data-anker="zwilling.ersatzplan-entscheidet">{tt(ENTSCHEIDET)}</p> : null}
       {fehler ? <p className="zes-fehler" role="alert">{tt(fehler)}</p> : null}
       {abgesagt && !ankuendigung ? <p className="zes-an" role="status" data-anker="zwilling.ersatzplan-abgesagt">{tt("Nicht eingesetzt. Wily setzt hier niemanden ein.")}</p> : null}
       {getan && !getan.laeuft ? <p className="zes-an" role="status" data-anker="zwilling.ersatzplan-getan">{getan.erg.length ? <><b>{getan.name}</b> {tt("ist eingesetzt. Noch weiß es niemand: Bitte im Wochenplan „Plan senden“.")}</> : tt("Zurückgenommen. Der Wochenplan ist wieder wie vorher.")}</p> : null}
@@ -101,11 +100,11 @@ export function Sofort({ quelle, onZu, pruefen = null, uebergeben = null, jetzt 
         if (!lebt) return;
         if (!sicht) { onZu(); return; }
         // lot 6 : au niveau 4 réglé par le Chef, le remplaçant est annoncé (clé zwilling:ersatz_stufe_1224 ; éteinte : rien n'est chargé)
-        const ST = stufe || (await import("./sofortStufe.js")), selbst = ST.ersatzStufeAn(), darf = darfEinsetzen();   // inscrire d'ici demande le plan prêté par la coque : la même clé
+        const ST = stufe || (await import("./sofortStufe.js")), selbst = ST.ersatzStufeAn();   // inscrire d'ici demande le plan prêté par la coque : la même clé
         if (!lebt) return;
-        setLage({ pr, stand, sicht: { ...sicht, ...(sicht.kannNehmen && selbst && andereAn() ? { direkt: direktWeg(sicht.pr.plan, { name: namenAus(stand) }) } : {}), ...(selbst || !sicht.andere ? {} : { andere: sicht.andere.filter((o) => o.art !== "person") }), ...(sicht.kannNehmen && !darf ? { kannNehmen: false, andere: null, vorschlag: true } : {}) } });   // ordre du Chef, 25.12. 13:18 : pour les autres le plan se lit, l'Einsatzleitung l'inscrit
+        setLage({ pr, stand, sicht: { ...sicht, ...(sicht.kannNehmen && selbst && andereAn() ? { direkt: direktWeg(sicht.pr.plan, { name: namenAus(stand) }) } : {}), ...(selbst || !sicht.andere ? {} : { andere: sicht.andere.filter((o) => o.art !== "person") }) } });
         if (sicht.kannNehmen && selbst) { const an = await ST.ersatzAnkuendigen(sicht.pr.plan, { weeks: stand && stand.weeks, jetzt: ms });
-          if (an.eilt && an.eilt.length) { if (lebt) setEilt(ST.eiltSatz(an.eilt, ms, { nurLesen: !darf })); ST.ersatzEiltMelden(an.eilt, { jetzt: ms }).catch((e) => console.warn("[ersatz] Glocke nicht gesendet", e)); }   // lot 6c : trop tard pour agir seul
+          if (an.eilt && an.eilt.length) { if (lebt) setEilt(ST.eiltSatz(an.eilt, ms)); ST.ersatzEiltMelden(an.eilt, { jetzt: ms }).catch((e) => console.warn("[ersatz] Glocke nicht gesendet", e)); }   // lot 6c : trop tard pour agir seul
           if (lebt && an.angekuendigt.length) setAn({ liste: an.angekuendigt, satz: ST.ankuendigungSatz(an.angekuendigt, ms) }); }
       } catch (f) { console.warn("[nacht-probe] Ersatzplan nicht gerechnet", f); if (lebt) onZu(); }
     })();

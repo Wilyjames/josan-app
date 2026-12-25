@@ -145,6 +145,7 @@ describe("③ l'octet : la prod + un bloc ajouté en fin, aucun appelant", () =>
     const treffer = [];
     const lauf = (d) => { for (const n of fs.readdirSync(d)) { const p = path.join(d, n); if (paie(p) || n === "node_modules") continue; if (fs.statSync(p).isDirectory()) lauf(p); else if (/\.(js|jsx|mjs)$/.test(n) && !/\/__tests__\//.test(p)) { if (/from\s+["'][^"']*lektionSchalter(\.js)?["']|\bschwelle(Adoption|MitSchalter)\(/.test(fs.readFileSync(p, "utf8"))) treffer.push(path.relative(SRC, p)); } } };
     lauf(SRC);
-    expect(treffer.sort()).toEqual(["modules/v2/gedaechtnis/lektion.js", "modules/v2/gedaechtnis/lektionSchalter.js"]);
+    expect(treffer.sort()).toEqual(["lib/erfahrung/lehreRevision1225.js",   // JUMEAU-3, 25.12. : le mot du signal, « Stimmt das noch? »
+      "modules/v2/gedaechtnis/lektion.js", "modules/v2/gedaechtnis/lektionSchalter.js"]);
   });
 });

@@ -39,6 +39,7 @@ export const FRIST = Object.freeze({
   "relance:ln_nachweis": f("Leistungsnachweis: fällig nach der Schicht", "So viele Tage nach der Schicht muss der Leistungsnachweis da sein.", { profil: "lnb", glieder: [5], wirkt: [5, 6] }),   // REGLER-100 (25.12.) : la seule Frist connue sans nom (« Eigene Frist »)
   "relance:signal:daten": f("Störung: Angabe fehlt", "So viele Tage darf eine Angabe fehlen.", { profil: "statistiker", max: 60 }),
   "relance:signal:geld": f("Störung: Geld", "So viele Werktage darf eine Zahlung oder eine Rechnung offen bleiben.", { profil: "statistiker", glieder: [7], wirkt: [7], max: 30 }),
+  "relance:ohne_antwort": f("Nachrichten ohne Antwort", "So viele Tage zurück zeigt die Kommunikation Nachrichten, auf die niemand geantwortet hat.", { profil: "teamleiter", max: 60 }),
   "veraltet:messung": f("Ab wann eine Zahl alt ist", "Nach so vielen Stunden gilt eine Messung als veraltet.", { profil: "master", bed: ["system"], max: 168 }),
   "vorwarnung:bedingung_vorlauf": f("Wie weit voraus geprüft wird", "So viele Tage im Voraus prüft der Zwilling Person, Fahrzeug, Unterkunft und Material.", { profil: "einsatzleiter", bed: ["person_regel", "einweisung", "fahrzeug", "fahrt", "unterkunft", "material", "kraftstoff", "system"], max: 90 }),
 });

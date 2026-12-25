@@ -14,6 +14,7 @@
 //  Fichier PUR sauf la lecture de la carte des clés (schalterKarte.js, lui-même pur) et la RPC de lecture V3 (import dynamique).
 // ============================================================
 import { schalterAn } from "../schalterKarte.js";
+import { istNurVorschlag, nurVorschlagAn } from "./nurVorschlag1225.js";
 import { VERNETZUNG_SCHALTER, QUELLE_TEXT, STUFE_MAX, stufeFuer, netzDeckel } from "./stufe.js";   // LOT 56 : le pont n'est plus importé ici (garde H4 ④) — posé par leserRpc.js via vernetzungKarteHoererSetzen
 
 export const LESER_SCHALTER = "vernetzung:leser_1217";
@@ -109,7 +110,7 @@ export function ketteKarteGekommen(karte, laden = ablaufStufenLaden) {
 export function vernetzungQuellen(extra = {}) {
   const st = ablaufStufen();
   const std = (() => { try { return karte(REAL_STANDARD_SCHALTER) === true; } catch { return false; } })() ? { standard: REAL_STANDARD_STUFE } : {};   // paquet 2 (AUS : rien)
-  return { ...std, ...extra, schutzRegler: schutzRegler(), kette: ketteAn(), ...(st ? { ablauf: Object.fromEntries(Object.entries(st).map(([k, v]) => [k, v.stufe])) } : {}) };
+  return { ...std, ...extra, ...(nurVorschlagAn(karte) ? { nurVorschlag: istNurVorschlag } : {}), schutzRegler: schutzRegler(), kette: ketteAn(), ...(st ? { ablauf: Object.fromEntries(Object.entries(st).map(([k, v]) => [k, v.stufe])) } : {}) };
 }
 
 let karteSchutz = false;

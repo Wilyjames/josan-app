@@ -22,12 +22,6 @@
 - **25.12.** : la phrase dit la vraie raison. Avant, un Ersatz en congé ou sans Nachweis valable donnait « Die Woche oder der Monat ist geschlossen » ; maintenant « Der Ersatz darf für diese Schicht nicht eingeplant werden », et « keine Abwesenheit eingetragen » quand l'absence manque.
 - Le reste du plan (lit, trajet, « Plan senden ») reste à la personne.
 
-## Depuis l'ordre du Chef du 25.12., 13:18 (clé `planung:nur_einsatzleitung_1225` allumée)
-- L'Ersatz n'est plus jamais inscrit seul : aucun ordre annoncé, aucun délai, aucune phrase « wird automatisch ». Tout ce qui est écrit plus haut sur le niveau 4 ne vaut que clé éteinte.
-- La carte « Ersatz jetzt entscheiden » se montre dès le niveau 3 (avant : 4 seulement, elle aurait disparu avec la baisse des niveaux). Elle dit l'heure et « Bitte jetzt entscheiden. » ; la cloche à l'Einsatzleitung dit la même chose.
-- Inscrire, sur la carte comme dans la feuille « Ersatzplan » : Einsatzleitung et Administrator. Les autres lisent le nom proposé et « Das entscheidet: Einsatzleitung. », sans bouton qui écrit.
-- Essais : `src/modules/zwillingNacht/__tests__/nur-vorschlag-1225.test.jsx`.
-
 ## Ce qu'elle ne fait pas
 - Elle ne change aucun niveau : le niveau réglé est lu, jamais écrit. C'est le Chef qui met 4 à l'écran.
 - La migration 20261224011100 ne lève pas le plafond du serveur si un niveau au-dessus de 1 est déjà enregistré pour cet Ablauf : elle le dit dans un avis, et COORD décide.

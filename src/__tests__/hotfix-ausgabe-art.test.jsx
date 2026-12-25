@@ -155,7 +155,7 @@ describe("⑥ l'écran et le Verlauf (câblage)", () => {
   it("le bouton Ausgeben passe par le choix quand l'interrupteur est EIN, sinon bucht wie heute", () => {
     expect(src).toMatch(/import AusgabeArtWahl from "\.\/AusgabeArtWahl\.jsx"/);
     expect(src).toMatch(/data-anker="material-artikel-ausgeben"[\s\S]{0,400}onClick=\{\(\) => ausgabeKlick\(bs, z\)\}/);
-    expect(src).toMatch(/const ausgabeKlick = \(bs, z\) => \(ausgabeAblageFotoAn\(\)/);
+    expect(src).toMatch(/const ausgabeKlick = \(bs, z, fo = null\) => \(ausgabeAblageFotoAn\(\) \? artWahlOeffnen\(bs, z, fo\) : ausgabeArtikel\(bs, z, null, null, fo\)\);/);   // 25.12 : `fo`, la conséquence montrée avant le geste ; sans elle null, comme hier
     expect(src).toMatch(/prepFile\(/);
     expect(src).toMatch(/saveFile\(/);
   });

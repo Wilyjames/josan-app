@@ -1,7 +1,5 @@
 # zwilling:ersatz_server_schreibt_1225 — Der Server setzt den Ersatz selbst ein, wenn kein Büro offen ist
 
-**NE PAS ALLUMER. Ordre du Chef, 25.12.2026, 13:18 : la planification n'est jamais automatique. Le serveur prépare l'Ersatz, l'Einsatzleitung l'inscrit.**
-
 **Clé** : `read_from["zwilling:ersatz_server_schreibt_1225"] = "an"` — **livrée AUS** (absente). Lue par la fonction de bord `zwilling-ersatz` et par les portes de la migration 20261224017200. Elle ne compte que si `zwilling:ersatz_server_1224` et les exécuteurs du Zwilling sont « an ».
 
 **Profil** : kein eigener Bildschirm. Kein neues Recht : seul le service peut appeler ces portes, aucun compte n'est emprunté.

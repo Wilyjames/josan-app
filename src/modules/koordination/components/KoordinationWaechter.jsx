@@ -40,9 +40,9 @@ import { eskalationsFaelligeAufgaben, aufgabePoseur, AUFGABE_ESKALATION_STUNDEN,
 import { aufgabeEskalationNotifikationen, AUFGABE_ESKALATION_PRAEFIX,
   AUFGABE_ESKALATION_TYP } from "../../notifications/ereignisse.js";
 import { notificationsRepository } from "../../notifications/repository.js"; import { istVerweigerung, waechterTor } from "../../notifications/waechterTor.js"; import { fristErinnerungTour, msBisMorgen, aufErsteGeste } from "../../todo/erinnerungsWaechter.js"; import LvWaechter from "../../projekte/components/LvWaechter.jsx";   // lv-lose L4
-import { eskalationServerFuehrt, eskalationServerFuehrtEcht } from "../eskalationServer.js";   // L7 (C43) : sous koordination:eskalation_server_1130, le serveur mène l'escalade
+import { eskalationStunden } from "../../../lib/warnFristen1225.js"; import { eskalationServerFuehrt, eskalationServerFuehrtEcht } from "../eskalationServer.js";   // L7 (C43) : sous koordination:eskalation_server_1130, le serveur mène l'escalade
 
-function KoordinationWaechter({ stunden = AUFGABE_ESKALATION_STUNDEN }) {   // eslint-disable-line react-refresh/only-export-components -- exporté en bas, par nachAnzeige
+function KoordinationWaechter({ stunden = eskalationStunden(AUFGABE_ESKALATION_STUNDEN) }) {   // eslint-disable-line react-refresh/only-export-components -- exporté en bas, par nachAnzeige
   const ko = useKoordination();
   // `null` et non `""` : une signature VIDE est un état légitime (« plus
   // aucune escalade en cours ») — c'est même celui qu'on veut balayer.
