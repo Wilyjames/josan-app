@@ -1,7 +1,7 @@
 // ADAPT-JUMEAU-2 (16.12) — banc du lot 6 : l'App Mitarbeiter, « Mein Zwilling » (tiroir d'hier et Premium), clé
 // concept:jumeau_ablaeufe_1216 (livrée AUS). Données du catalogue tiré du code ; aucune personne, aucun montant, aucune paie.
 //  ⑱ AUS : maKatalog null ; le tiroir (deux rendus) au caractère près, avec et sans la clé (rien n'est chargé au rendu) ;
-//  ⑲ AN : les pas « mitarbeiter » du catalogue (168 ; 252 depuis la pose 1217, 535 Abläufe ; 246 depuis C8 K4 : les 6 pas « Tagesbericht schreiben » sont au bureau ; 247 depuis zug44 : « Notifications: Senden » — recompté pas par pas ci-dessous), groupés par Ablauf, jamais un pas d'un autre profil ; SIGNALE seulement
+//  ⑲ AN : les pas « mitarbeiter » du catalogue (168 ; 252 depuis la pose 1217, 535 Abläufe ; 246 depuis C8 K4 : les 6 pas « Tagesbericht schreiben » sont au bureau ; « Notifications: Senden » (247 au zug44) était un faux pas du scan, une ligne citée avait bougé — recompté pas par pas ci-dessous), groupés par Ablauf, jamais un pas d'un autre profil ; SIGNALE seulement
 //     sous les deux clés ; le rendu : allemand, aucun <select>, ancres neuves, aucun mot de paie.
 import { describe, it, expect, afterEach } from "vitest";
 import { readFileSync } from "node:fs";
@@ -40,11 +40,11 @@ describe("⑱ AUS : le tiroir d'hier", () => {
 });
 
 describe("⑲ AN : ce que le catalogue confie au Mitarbeiter", () => {
-  it("les 247 pas « mitarbeiter », par Ablauf, rien d'un autre profil ; signaux seulement sous les deux clés", () => {
+  it("les 246 pas « mitarbeiter », par Ablauf, rien d'un autre profil ; signaux seulement sous les deux clés", () => {
     const k = maKatalog(AN);
     const soll = NEU.ablaeufe.map((a) => [motorId(a.id), a.schritte.filter((s) => s.profil === "mitarbeiter").map((s) => s.titel)]).filter(([, x]) => x.length);
     expect(k.gesten.map((g) => [g.id, g.schritte])).toEqual(soll);
-    expect(k.gesten.reduce((n, g) => n + g.schritte.length, 0)).toBe(247);
+    expect(k.gesten.reduce((n, g) => n + g.schritte.length, 0)).toBe(246);
     expect(k.signale).toBe(null);
     const ks = maKatalog(AN_SIG);
     expect(ks.signale.length).toBeGreaterThan(0);

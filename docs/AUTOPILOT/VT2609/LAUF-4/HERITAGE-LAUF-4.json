@@ -7083,8 +7083,8 @@
       ],
       "symbole": [
         {
-          "datei": "src/lib/geld.js",
-          "symbol": "vmaEur"
+          "datei": "src/lib/vmaJeTag1225.js",
+          "symbol": "vmaJeTagSammler"
         }
       ],
       "pruefen": "À l'écran, sous lohn : Le total (gesamt) additionne heures et primes (720 €), plus le VMA seulement quand il est versé : en régime hinweis le VMA (70 €) est imprimé mais hors total ; en auszahlung il entre (790 €).",

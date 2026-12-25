@@ -30,3 +30,6 @@ export function beweisZeile(d) {
 /** Ist für alles Gewählte schon etwas getan ? Dann kein zweiter Druck. */
 export const schonGedrueckt = (d) => { const da = new Set(d.beweis.map((b) => b.ding)), l = dossierGewaehlt(d); return l.length > 0 && l.every((x) => da.has(x.id)); };
 export const wirkungenVon = (d) => Object.fromEntries(d.loesungen.filter((x) => x.wirkung).map((x) => [x.id, x.wirkung]));
+
+/** Eine Schicht ohne Leute hat keine offene Zusage, aber auch keine : das heißt nicht « gelöst ». */
+export const geloestIst = (art, m) => !!m && m.offen === false && (art !== "zusage" || m.zugesagt === true);

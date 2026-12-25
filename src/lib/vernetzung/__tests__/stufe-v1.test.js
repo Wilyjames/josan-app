@@ -9,7 +9,7 @@ import { describe, it, expect } from "vitest";
 import { stufeFuer, netzZuStufe, netzDeckel, NETZ_ZU_STUFE, VERNETZUNG_SCHALTER, grundText } from "../stufe.js";
 import { ABLAUF_DOMAENE } from "../domaenen.gen.js";
 import { FAELLE, quellenVon } from "./_faelle-v1.js";
-const V2_LESER = ["src/modules/assistent/voll1224/lnPruefen.js" /* Zug 43 : nur, wer angemeldet ist (ich.js) */, "src/modules/assistent/voll1224/zwillingNacht.js" /* JUMEAU-2 : Einspruch, nur auf den Druck « Stoppen » */, "src/modules/zwillingNeu/steuerung/lesen.js", "src/modules/zwillingNeu/steuerung/modell.js" /* JUMEAU-2 : liest die ganze Liste und die Namen der Gesten */, "src/modules/assistent/wissen/fragen-quellen/zwilling.js", "src/lib/autopilot/autopilot.js", "src/lib/zwilling/katalog.js", "src/modules/tagesbericht/netzSteuerung.js",
+const V2_LESER = ["src/modules/assistent/voll1224/rest1225.js" /* S2, Zug 45 : nur, wer angemeldet ist (ich.js) */, "src/modules/assistent/voll1224/lnPruefen.js" /* Zug 43 : nur, wer angemeldet ist (ich.js) */, "src/modules/assistent/voll1224/zwillingNacht.js" /* JUMEAU-2 : Einspruch, nur auf den Druck « Stoppen » */, "src/modules/zwillingNeu/steuerung/lesen.js", "src/modules/zwillingNeu/steuerung/modell.js" /* JUMEAU-2 : liest die ganze Liste und die Namen der Gesten */, "src/modules/assistent/wissen/fragen-quellen/zwilling.js", "src/lib/autopilot/autopilot.js", "src/lib/zwilling/katalog.js", "src/modules/tagesbericht/netzSteuerung.js",
   "src/modules/zwillingRegler/etape7/ReglerSeite.jsx", "src/modules/zwillingRegler/selbst/selbst.js",
   "src/data/backendFlag.js", "src/modules/zwillingRegler/vernetzung/SchutzRegler.jsx",
   "src/modules/zwillingRegler/vernetzung/KettenRegler.jsx",   // + V4 : l'écran des chaînes

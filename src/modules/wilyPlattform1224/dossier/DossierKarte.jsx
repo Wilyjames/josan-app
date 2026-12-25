@@ -11,7 +11,7 @@ import { dossierLoesen, dossierWahl } from "../../../lib/zwilling/dossier1225.js
 import { dossierAbonnieren, dossierLesen, dossierMerken } from "../../../lib/zwilling/dossierSpeicher1225.js";
 import { werJetzt } from "../../../lib/zwilling/loesen/ausfuehren.js";
 import { dossierNachDruck, fristSatz } from "../../../lib/zwilling/problemDossier1225.js";
-import { MODUS_WORT, alleLesbar, beweisZeile, dingZeile, liegtSatz, schonGedrueckt, uhr, wirkungenVon } from "./sicht.js";
+import { MODUS_WORT, alleLesbar, geloestIst, beweisZeile, dingZeile, liegtSatz, schonGedrueckt, uhr, wirkungenVon } from "./sicht.js";
 
 const ZEIGT = 5, HAUS = { lesen: dossierLesen, merken: dossierMerken, hoeren: dossierAbonnieren, wer: werJetzt, lage: async (art, dinge) => { const L = await import("../../../lib/zwilling/loesen/beweis-leser.js"); return L.leserFuer(art, dinge) ? L.lageLesen(art, dinge) : null; } };
 
@@ -27,7 +27,7 @@ function useSchonGeloest(haus, d) {
   const l = d && d.modus === "jetzt" ? d.dinge.filter((x) => x.gewaehlt) : [], fuer = l.length ? JSON.stringify([d.art, l.map((x) => x.id)]) : "", [r, setR] = useState({ fuer: "", um: "" });
   useEffect(() => {
     if (!fuer || !haus.lage) return undefined; let da = true;
-    haus.lage(d.art, l).then((m) => { if (da && m && l.every((x) => m.get(x.id) && m.get(x.id).offen === false)) setR({ fuer, um: uhr(new Date().toISOString()) }); }).catch((e) => { console.warn("[dossier]", e && e.message); });
+    haus.lage(d.art, l).then((m) => { if (da && m && l.every((x) => geloestIst(d.art, m.get(x.id)))) setR({ fuer, um: uhr(new Date().toISOString()) }); }).catch((e) => { console.warn("[dossier]", e && e.message); });
     return () => { da = false; };
   }, [fuer, haus]);   // eslint-disable-line react-hooks/exhaustive-deps -- `fuer` trägt die Sachen
   return r.fuer === fuer ? r.um : "";

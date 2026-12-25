@@ -7,10 +7,16 @@ import { funktionsCode, normFunktion, FUNKTIONS_KATALOG } from "../../../lib/fun
 const LANG = ["montag", "dienstag", "mittwoch", "donnerstag", "freitag", "samstag", "sonntag"], KURZ = { mo: 0, di: 1, mi: 2, do: 3, fr: 4, sa: 5, so: 6 };
 const K = "(mo|di|mi|do|fr|sa|so)\\.?";
 const FEST = [[/\b(?:silvester|sylvester)(?=nacht|abend|\b)/giu, "31.12. "], [/\bneujahr(?:stag)?\b/giu, "01.01. "], [/\bheilig(?:er\s+)?abend\b/giu, "24.12. "], [/\b(?:ersten?r?\s+weihnachts(?:feier)?tag)\b/giu, "25.12. "], [/\b(?:zweiten?r?\s+weihnachts(?:feier)?tag)\b/giu, "26.12. "]];
+/** Schnell getippte Tage : « mitwoch », « dinstag », « donerstag », « freitach ». Nur diese Worte, sonst bleibt der Satz, wie er ist. */
+const TAG_FALSCH = [["Montag", /\bmon(?:tach|ntag|dag|tg)(?![\p{L}])/giu], ["Dienstag", /\b(?:di(?:nstag|enstach|ensttag|enstg|nstach|estag|ensdag)|deinstag)(?![\p{L}])/giu], ["Mittwoch", /\b(?:mitwoch|mittwooch|mittwoh|mitwochs|mittwoc|mittowch)(?![\p{L}])/giu], ["Donnerstag", /\b(?:don(?:erstag|nertag|nerstach|nerstg|nesrtag|nersatg|nersdag))(?![\p{L}])/giu], ["Freitag", /\bfre(?:itach|ittag|itg|tiag)(?![\p{L}])/giu], ["Samstag", /\b(?:sam(?:stach|stg)|sammstag)(?![\p{L}])/giu], ["Sonntag", /\b(?:sontag|sonntach|sonntg)(?![\p{L}])/giu]];
+/** « testdorf mi 7-15 uhr », « bruno di mi frei » : der kurze Tag allein. « sa » und « so » bleiben, das sind auch andere Worte. */
+const TAG_KURZ = { mo: "montag", di: "dienstag", mi: "mittwoch", do: "donnerstag", fr: "freitag" }, KURZ_RE = /(^|[^\p{L}\p{N}.-])(mo|di|mi|do|fr)(?![\p{L}\p{N}.]|\s+(?:w|lf|bed|hfe|hbü)(?!\p{L}))/giu;
+export const tagKlar = (satz) => TAG_FALSCH.reduce((t, [w, re]) => t.replace(re, (m) => (/^\p{Lu}/u.test(m) ? w : w.toLowerCase())), String(satz ?? ""));
+export const tagKurz = (satz) => String(satz ?? "").replace(KURZ_RE, (_, v, w) => v + TAG_KURZ[w.toLowerCase()]);
 /** Gesprochenes in die Form, die die Leser kennen. Namen bleiben, wie sie gesagt wurden. */
 export function glatt(satz) {
   let s = ` ${datumZahlen(txt(satz))} `; for (const [re, zu] of FEST) s = s.replace(re, zu);
-  s = s.replace(/\bheut\b/giu, "heute").replace(/\bmorgn\b/giu, "morgen").replace(/\bnich\b/giu, "nicht").replace(/\bne\b/gu, "eine").replace(/\bnen\b/gu, "einen").replace(/\b(?:sonnabend)(?=\p{L}*)/giu, "Samstag")
+  s = s.replace(/\bheut\b/giu, "heute").replace(/\bmorgn\b/giu, "morgen").replace(/\bstd\b\.?/giu, "Stunde").replace(/\b(bis|ab)\s+(?:zum\s+)?mittag\b(?!\s+und)/giu, "$1 12 Uhr").replace(/\bnich\b/giu, "nicht").replace(/\bne\b/gu, "eine").replace(/\bnen\b/gu, "einen").replace(/\b(?:sonnabend)(?=\p{L}*)/giu, "Samstag")
     .replace(new RegExp(`\\b(${LANG.join("|")})(nacht|abend|morgen|früh|mittag|vormittag|nachmittag)s?\\b`, "giu"), "$1 $2").replace(new RegExp(`\\b(${LANG.join("|")})s\\b`, "giu"), "$1")
     .replace(/\bheute\s+(?:in\s+der\s+)?nacht\b/giu, "heute nacht").replace(/\bübers?\s+wochenende\b|\bam\s+wochenende\b/giu, "Samstag und Sonntag");
   const lang = (x) => { const w = LANG[KURZ[klein(x).replace(".", "")]]; return w[0].toUpperCase() + w.slice(1); };
@@ -52,7 +58,8 @@ const z2 = (n) => String(n).padStart(2, "0"), UHR = "(\\d{1,2})(?:[:.](\\d{2}))?
 export function uhr(satz) {
   const s = ` ${glatt(satz).replace(/\d{1,2}\.\d{1,2}\.(?:\d{4}|\d{2}(?!\d))?/gu, " # ").replace(/\bkw\s*\d+/giu, " # ")} `; const gut = (h, m) => Number(h) <= 24 && Number(m || 0) < 60;
   const d = new RegExp(`(?:^|[^\\d:.])${UHR}\\s*(?:uhr|h)?\\s*(?:bis|-|–)\\s*${UHR}(?:\\s*uhr|\\s*h\\b|(?=[\\s,.!]))`, "iu").exec(s); if (d && gut(d[1], d[2]) && gut(d[3], d[4])) return { von: `${z2(d[1] % 24)}:${d[2] || "00"}`, bis: `${z2(d[3] % 24)}:${d[4] || "00"}` };
-  const e = new RegExp(`\\b(bis|auf|um|ab|von|gegen)\\s+(?:erst\\s+)?${UHR}(?:\\s*uhr|\\s*h\\b|(?=[\\s,.!]))(?!\\s*(?:leute|mann|personen|posten|x\\b|si\\b|sa\\b|tage|nächte))`, "iu").exec(s); if (!e || !gut(e[2], e[3])) return {}; const t = `${z2(e[2] % 24)}:${e[3] || "00"}`; return klein(e[1]) === "bis" ? { bis: t } : { von: t };
+  const e = new RegExp(`\\b(bis|auf|um|ab|von|gegen)\\s+(?:erst\\s+)?${UHR}(?:\\s*uhr|\\s*h\\b|(?=[\\s,.!]))(?!\\s*(?:leute|mann|personen|posten|x\\b|si\\b|sa\\b|tage|nächte))`, "iu").exec(s); const r = e ? null : new RegExp(`\\b(?:schichtbeginn|beginn|anfang|start|schichtende|ende|schluss|feierabend)\\s+${UHR}\\s*(?:uhr|h\\b|(?=\\s*statt\\s+\\d))`, "iu").exec(s), g = e ? [e[2], e[3]] : r ? [r[1], r[2]] : null;
+  if (!g || !gut(...g)) return {}; const t = `${z2(g[0] % 24)}:${g[1] || "00"}`; return (e && klein(e[1]) === "bis") || (/^(?:um|gegen)$/u.test(e ? klein(e[1]) : "um") && /\b(?:schichtende|ende|schluss|feierabend|fertig)\b/iu.test(s)) ? { bis: t } : { von: t };   // « Schluss um 12 » ist das Ende
 }
 const FN_WORT = new Map([["sicherungsposten", "100"], ["sicherungspostens", "100"], ["sipos", "100"], ["sicherungsposte", "100"], ["sicherungsaufsicht", "150"], ["sicherungsaufsichten", "150"], ["sakras", "150"], ["helfern", "200"], ["bahnerder", "250"], ["bahnübergangsposten", "325"], ["büps", "325"]]);
 const voll = (code) => { const f = FUNKTIONS_KATALOG.find((x) => String(x.code) === String(code)); return f ? `${f.code} ${f.kuerzel}` : null; };

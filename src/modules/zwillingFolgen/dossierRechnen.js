@@ -18,6 +18,8 @@ import { standLesen, mitFernenWochen, nachweiseVergessen, sucheFuer } from "./re
 
 /** Les causes qui parlent d'une Schicht du plan. Une annonce (« termin », « offen »…) n'en parle que si la recherche y a trouvé une place vide ; un Leistungsnachweis porte aussi le nom d'une Baustelle, sans être une Schicht à remplir. */
 const IM_PLAN = new Set(["person", "niemand", "absage", "abwesend", "doppelt", "sakra", "fahrzeug", "bett", "material"]);
+/** Un contrat de logement ou une maison vide n'est pas une Schicht, même avec un jour écrit dessus. */
+const OHNE_SCHICHT = /^(?:vertrag|haus-leer|problem):/u;
 const L = (x) => (Array.isArray(x) ? x : []), txt = (x) => (x == null ? "" : String(x)).trim();
 
 /** Les boutons du moment → le dossier avec `loesungen` et `frist`. Rien n'est lu ici. */
@@ -42,7 +44,7 @@ export async function dossierLoesungen(dossier, { wer = werJetzt(), jetzt = () =
  * @returns {{ …dossierMachbarkeit, dinge: { [ding.id]: { antwort, wort, schichten: [id] } } } | null}
  */
 export async function dossierMachbar(dossier, { standVon = null, jetzt = Date.now(), absagen = null, mitHilfe = true, nachweise = standVon ? async (st) => ({ dokumente: dokumenteVon(st), urteilen: async (f) => f(), offen: () => false }) : nachweiseLesen } = {}) {
-  const d = dossierRein(dossier), l = d ? dossierGewaehlt(d) : []; if (!l.length || !(IM_PLAN.has(d.art) || offenGesamt(d.art, l))) return null; let stand = null; try { stand = await standLesen(standVon); } catch { stand = null; }
+  const d = dossierRein(dossier), l = d ? dossierGewaehlt(d).filter((x) => !OHNE_SCHICHT.test(x.id)) : []; if (!l.length || !(IM_PLAN.has(d.art) || offenGesamt(d.art, l))) return null; let stand = null; try { stand = await standLesen(standVon); } catch { stand = null; }
   const heute = berlinTag(new Date(jetzt)), ungelesen = () => ({ ...dossierMachbarkeit({ schichten: l.map((x) => ({ id: x.id })), jetzt: new Date(jetzt) }), dinge: Object.fromEntries(l.map((x) => [x.id, { antwort: ANTWORT.UNGEPRUEFT, wort: ANTWORT_WORT.ungeprueft, schichten: [] }])) });
   if (!stand) return ungelesen();
   const fern = l.flatMap((x) => { const m = /:(\d{4}-\d\d-\d\d):\d+-([0-6])(?:-\d+)?$/.exec(x.id); return m ? [berlinTagPlus(m[1], Number(m[2]))] : x.tag ? [x.tag] : []; }).filter((t) => t >= heute).map((datum) => ({ datum }));

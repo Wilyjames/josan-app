@@ -50,7 +50,7 @@
 @media screen and (max-width: 640px) { .loes .loes-feld :is(input, select, textarea) { min-height: 44px; font-size: 16px; } }
 /* ein offener Fall : ein Knopf ; die anderen Wege leise daneben */
 .loes[data-einzeln] .loes-wirkung { margin: 0; }
-.loes.loes[data-einzeln] button.loes-weg[data-loesen="mehr"] { padding: 0; border-color: transparent; background: none; color: var(--tx-body); }
+.loes.loes[data-einzeln] button.loes-weg:is([data-loesen="mehr"], [data-dossier="ansehen"]) { padding: 0; border-color: transparent; background: none; color: var(--tx-body); }
 .loes[data-einzeln] .loes-haupt { gap: 4px 12px; }
 /* der Beweis (Beweis.jsx) steht in der Zeile des Ergebnisses ; die Schritte auf Wunsch darunter : voll = gelesen und da, leer = fehlt noch */
 .loes.fertig .loes-gelesen { font-size: 13.5px; line-height: 20px; font-weight: 500; color: var(--tx-muted); }

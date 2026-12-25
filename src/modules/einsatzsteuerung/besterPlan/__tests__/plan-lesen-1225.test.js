@@ -2,7 +2,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 const Z = vi.hoisted(() => ({ stand: null, stoss: 0, nach: null }));
 vi.mock("../../../v2/anschluss/appStand.js", async (o) => ({ ...(await o()), appStand: () => Z.stand }));
-vi.mock("../../../v2/anschluss/wocheSelbst1221.js", async (o) => ({ ...(await o()), wocheSelbstAnstossen: async () => { Z.stoss += 1; Z.stand = Z.nach; return !!Z.nach; } }));
+vi.mock("../../../v2/anschluss/wocheSelbst1221.js", async (o) => ({ ...(await o()), wocheSelbstAnstossen: async () => { Z.stoss += 1; Z.stand = Z.nach; return !!Z.nach; }, standMitWoche: async () => { if (!Z.stand) { Z.stoss += 1; Z.stand = Z.nach; } return Z.stand; } }));
 vi.mock("../../../../lib/v2Zufuhr.js", async (o) => ({ ...(await o()), v2ZusatzLaden: async () => null }));
 import { besterPlanRechnen } from "../rechnen.js";
 import { eingangHolen } from "../../../zwillingNacht/rechnen.js";

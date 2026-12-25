@@ -22,6 +22,17 @@ export function klangAbstand(a, b) {
   let sy = 0; for (const c of y) sy += k(c); return v.at(-1) / Math.max(sx, sy);
 }
 
+/** « gesagt platzhalter » → « gesa platzhalter » : der Nachname steht da, davor klingt es wie der Vorname DIESER Person ; nur dann, und nur wenn kein anderer Vorname besser passt. */
+export function nameErgaenzen(worte, rufe = []) {
+  const w = worte.slice();
+  for (const r of rufe) { if (r.art !== "{P}" || !/\s/.test(r.wert)) continue; const t = r.text.split(" "), nach = r.wert.split(/[\s-]+/).at(-1), vor = r.wert.split(/\s+/)[0];
+    for (let n = t.length - 1; n >= 1; n--) { const ende = t.slice(-n).join(" "); if (grobKlang(ende) !== grobKlang(nach)) continue;
+      const vorn = t.slice(0, t.length - n);
+      for (let i = 1; i + n <= w.length; i++) if (w.slice(i, i + n).join(" ") === ende && w[i - 1] !== vorn.at(-1) && klangAbstand(w[i - 1], vor) <= (w[i - 1].length > 4 ? 0.41 : 0.34) && !rufe.some((q) => q !== r && q.art === "{P}" && q.wert.endsWith(nach) && /\s/.test(q.wert) && klangAbstand(w[i - 1], q.wert.split(/\s+/)[0]) <= klangAbstand(w[i - 1], vor))) { w.splice(i - 1, 1, ...vorn); i += vorn.length + n - 1; } }
+  }
+  return w;
+}
+
 /** Zusammengesetzte Aufträge, wie sie wirklich gesagt werden : nur zum PRÜFEN, nicht für das Ohr (die Liste kennt schon alle Teile). [ ] : darf fehlen ; ( | ) : eines davon. */
 const GANZ = `(plane|setze|trage) {P} [und {P}] {T} [von {Z} bis {Z} uhr] [als (fahrer|sicherungsposten|sicherungsaufsicht|sipo|sakra|helfer)] [in {O}] ein
 (plane|setze) {P} {T} (in|auf|für) {O} [von {Z} bis {Z} uhr] ein

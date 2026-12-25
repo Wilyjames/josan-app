@@ -31167,7 +31167,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:projektierung_index",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/projektierung/repository.js:414"
+      "clefQuelle": "src/modules/projektierung/repository.js:423"
      },
      {
       "was": "état final",
@@ -31202,7 +31202,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:projektierung_index",
-      "clefQuelle": "src/modules/projektierung/repository.js:414"
+      "clefQuelle": "src/modules/projektierung/repository.js:423"
      },
      "endzustand": "l'index porte une ligne par dossier rangé, une seule fois ; la porte ne lit aucune version de l'appelant : le second onglet, rejoué sur l'état frais, refait le même index et le trouve déjà en place"
     }
@@ -31583,7 +31583,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:projektierung_regelwerk",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/projektierung/repository.js:446"
+      "clefQuelle": "src/modules/projektierung/repository.js:455"
      },
      {
       "was": "état final",
@@ -31620,7 +31620,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:projektierung_regelwerk",
-      "clefQuelle": "src/modules/projektierung/repository.js:446"
+      "clefQuelle": "src/modules/projektierung/repository.js:455"
      },
      "endzustand": "la couche rangée reste celle du premier onglet (faUeberstandM 10, version 1) ; le second, qui avait lu la version 0 et apporte d'autres valeurs, est refusé « konflikt » avec la version rangée (gespeichert) : pas d'écrasement silencieux"
     }
@@ -32037,7 +32037,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:projektierung_index",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/projektierung/repository.js:348"
+      "clefQuelle": "src/modules/projektierung/repository.js:357"
      },
      {
       "was": "état final",
@@ -32074,7 +32074,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:projektierung_index",
-      "clefQuelle": "src/modules/projektierung/repository.js:348"
+      "clefQuelle": "src/modules/projektierung/repository.js:357"
      },
      "endzustand": "le dossier rangé reste celui du premier onglet (revision 1) ; le second, qui n'avait rien lu avant cette écriture (stand absent) et apporte un autre contenu, est refusé « konflikt » avec le stand rangé (gespeichert) ; l'écran dit « Dieses Dossier wurde inzwischen an anderer Stelle geändert. Es wird hier nicht mehr gespeichert, bitte neu öffnen. »"
     }
@@ -56098,7 +56098,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/lohn/sammelfreigabe.js:269"
+    "quelle": "src/modules/lohn/sammelfreigabe.js:265"
    },
    "lesen": [
     {
@@ -56120,7 +56120,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/lohn/sammelfreigabe.js:269"
+     "quelle": "src/modules/lohn/sammelfreigabe.js:265"
     }
    ],
    "deckt": [
@@ -62022,7 +62022,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:projektierung_index",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/projektierung/repository.js:387"
+      "clefQuelle": "src/modules/projektierung/repository.js:396"
      },
      {
       "was": "état final",
@@ -62059,7 +62059,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:projektierung_index",
-      "clefQuelle": "src/modules/projektierung/repository.js:387"
+      "clefQuelle": "src/modules/projektierung/repository.js:396"
      },
      "endzustand": "le dossier est supprimé une seule fois ; le second onglet, rejoué sur l'état frais, ne le trouve plus et est refusé « nicht_gefunden » ; une seule ligne projektierung_dossier_geloescht. Si le dossier avait été MODIFIÉ entre-temps au lieu d'être supprimé, le stand périmé serait refusé « konflikt » (l.381) : on ne supprime pas ce qu'un autre vient de changer"
     }
@@ -62446,7 +62446,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:projektierung_regelwerk",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/projektierung/repository.js:471"
+      "clefQuelle": "src/modules/projektierung/repository.js:480"
      },
      {
       "was": "état final",
@@ -62481,7 +62481,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:projektierung_regelwerk",
-      "clefQuelle": "src/modules/projektierung/repository.js:471"
+      "clefQuelle": "src/modules/projektierung/repository.js:480"
      },
      "endzustand": "la couche est vidée une seule fois (version 2) ; le second onglet, rejoué sur l'état frais, ne trouve plus rien à reprendre et ne trace rien. Si un autre onglet avait entre-temps posé d'autres valeurs, la version périmée serait refusée « konflikt » (l.468)"
     }

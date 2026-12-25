@@ -4,9 +4,9 @@ import { heuteIso } from "../../../lib/dates.js";
 import { istEinsatz } from "../../../lib/lohn.js";
 import { controllingInfoAn } from "../wirtschaftLage.js";
 import { eingangLage, monatLage } from "../zahlenLage.js";
-import InfoLage from "./InfoLage.jsx"; import { zahlOeffnetAn } from "../zahlTeile1224.js"; import { lazy, Suspense } from "react";
+import InfoLage from "./InfoLage.jsx"; import { zahlOeffnetAn } from "../zahlTeile1224.js"; import { faul } from "../../../components/FaulerBildschirm.jsx";
 
-const BetriebZahlen = lazy(() => import("./BetriebZahlen.jsx"));   // Z2 25.12 : Krankenstand, Unfälle, Fahrzeuge, Zahlungsdauer, Schichtliste
+const BetriebZahlen = faul(() => import("./BetriebZahlen.jsx"), { still: true });   // Z2 25.12 : Krankenstand, Unfälle, Fahrzeuge, Zahlungsdauer, Schichtliste
 
 const sicher = (f) => { try { return f(); } catch (e) { console.warn("[controlling] Lage nicht lesbar, Kacheln bleiben:", e && e.message); return null; } };
 
@@ -16,7 +16,7 @@ export function MonatInfo({ zeitraum, liste, plan, agg, istVon, drole, goto, chi
     return { ...monatLage({ liste, plan, zeitraum, heute: heuteIso(), ohneIst: istVon ? (e) => !istEinsatz(e, istVon(e), e.date).ist : null, gemeldet: istVon ? (e) => { const r = istVon(e); return !!(r && r.von && r.bis); } : null, doppel: Object.values(je).filter((l) => l.length > 1).flat() }),
       zahlen: [{ was: "Mitarbeiter im Einsatz", wert: agg.maN }, { was: "Baustellen", wert: Object.keys(agg.perB).length }, { was: "Einsätze automatisch geplant", wert: agg.autoN, von: agg.count }] };
   }) : null;
-  return <>{children}{zahlOeffnetAn() ? <Suspense fallback={null}><BetriebZahlen plan={plan} liste={liste} istVon={istVon} zeitraum={zeitraum} drole={drole} goto={goto} /></Suspense> : null}<InfoLage lage={lage} drole={drole} goto={goto} /></>;
+  return <>{children}{zahlOeffnetAn() ? <BetriebZahlen plan={plan} liste={liste} istVon={istVon} zeitraum={zeitraum} drole={drole} goto={goto} /> : null}<InfoLage lage={lage} drole={drole} goto={goto} /></>;
 }
 
 export function EingangInfo({ zeitraum, zeilen, eingegangen, registerDa, drole, goto, children }) {

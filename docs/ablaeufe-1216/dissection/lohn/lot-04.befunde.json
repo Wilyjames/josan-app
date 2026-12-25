@@ -730,22 +730,22 @@
    "ereignis": {
     "art": "db_schreiben",
     "text_de": "state:lohnkonditionen oder state:lohnkonfig ändert sich (eigener Posten oder Realtime eines anderen Postens).",
-    "beleg": "src/modules/lohn/konditionen.js:647"
+    "beleg": "src/modules/lohn/konditionen.js:652"
    },
    "erkennung": {
-    "heute": "src/modules/lohn/konditionen.js:647 lohnMotorNachziehen (Realtime-Refresh)",
+    "heute": "src/modules/lohn/konditionen.js:652 lohnMotorNachziehen (Realtime-Refresh)",
     "fehlt_de": null
    },
    "signal": {
     "name": "Rückgabe true (Schirm rechnet neu), kein Fakt",
-    "beleg": "src/modules/lohn/konditionen.js:658"
+    "beleg": "src/modules/lohn/konditionen.js:663"
    },
    "schritte": [
     {
      "nr": 1,
      "geste": "lohn.konditionenAnwenden",
      "titel_de": "Lebende Versionen über setLohnSdAm in den Lohnmotor setzen",
-     "beleg": "src/modules/lohn/konditionen.js:484",
+     "beleg": "src/modules/lohn/konditionen.js:488",
      "schreibt": "Modulzustand (setLohnSdAm), keine DB",
      "profil": "system",
      "auch": [],
@@ -762,7 +762,7 @@
       "1": null,
       "2": null,
       "3": null,
-      "4": "src/modules/lohn/konditionen.js:656",
+      "4": "src/modules/lohn/konditionen.js:661",
       "5": null
      },
      "regler": {
@@ -961,7 +961,7 @@
    "id": "lohn_konditionen_monat_zu",
    "art": "garde_0",
    "deckel": 0,
-   "beleg": "src/modules/lohn/konditionen.js:532",
+   "beleg": "src/modules/lohn/konditionen.js:537",
    "text_de": "konditionGeschlossenerMonat: eine datierte Version oder ihre Rücknahme, die einen geschlossenen Monat ändern würde, wird gemeldet/abgelehnt.",
    "als_regler_de": "Fester Riegel; ein Zwilling dürfte nur informieren."
   }
@@ -1001,7 +1001,7 @@
    "quelle": "D4",
    "eintrag": "stammGemeinsam: Pausenregel wird unter Lohn › Konditionen geschrieben",
    "ablauf": "DL.lohn.konditionDatiertWirken",
-   "beleg": "src/modules/lohn/konditionen.js:647"
+   "beleg": "src/modules/lohn/konditionen.js:652"
   }
  ],
  "katalog_alt": [

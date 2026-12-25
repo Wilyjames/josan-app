@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { dossierBeweis, dossierOeffnen, dossierWahl } from "../../../lib/zwilling/dossier1225.js";
-import { beweisZeile, dingZeile, liegtSatz, schonGedrueckt, wirkungenVon } from "../dossier/sicht.js";
+import { beweisZeile, dingZeile, geloestIst, liegtSatz, schonGedrueckt, wirkungenVon } from "../dossier/sicht.js";
 import DossierKarte from "../dossier/DossierKarte.jsx";
 
 const D = (mehr = {}) => dossierOeffnen({ art: "beleg", titel: "2 Tankbelege", ort: "Kraftstoff", dinge: [{ id: "auszahlung:1", name: "Beispiel Ben", tag: "2026-12-19" }, { id: "auszahlung:2", name: "Muster Mia", tag: "2026-12-21" }], loesungen: [{ id: "beleg-erinnern", knopf: "Erinnern", wirkung: "Beide bekommen eine Nachricht.", beste: true }], gelesenAm: "2026-12-25T09:00:00Z", ...mehr });
@@ -36,3 +36,7 @@ it("ein Schlüssel der Datenbank steht nie da ; Zeilen ohne Wort werden gezählt
   const h = bild(D({ dinge: [{ id: "x:1", name: "p-rolle-beispiel" }, { id: "x:2" }] })); expect(h).not.toContain("p-rolle"); expect(h).not.toContain("checkbox"); expect(h).toContain("2 Sachen"); expect(dingZeile({ id: "a", name: "Probst-Probe" }).name).toBe("Probst-Probe");
 });
 it("Schalter aus : LadeInhalt lädt die Karte nicht", () => { const q = readFileSync("src/modules/wilyPlattform1224/LadeInhalt.jsx", "utf8"); expect(q).toContain("dossierAn() ? <DossierKarte"); expect(q).not.toMatch(/^import .*DossierKarte/m); });
+it("« Schon gelöst » bei einer Zusage nur, wenn wirklich zugesagt ist : eine Schicht ohne Leute ist es nicht", () => {
+  expect(geloestIst("zusage", { offen: false, gesendet: false })).toBe(false); expect(geloestIst("zusage", { offen: false, zugesagt: true })).toBe(true);
+  expect(geloestIst("beleg", { offen: false })).toBe(true); expect(geloestIst("beleg", { offen: true })).toBe(false); expect(geloestIst("beleg", null)).toBe(false);
+});

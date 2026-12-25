@@ -35,6 +35,7 @@
 [data-wpl-lade-seite] .toasts{right:27.6875rem;left:calc(var(--side-w,17.5rem) + 1.125rem);align-items:flex-end}
 }
 @media screen and (min-width:51.25rem) and (max-width:79.9375rem){[data-wpl-lade-seite] .toasts{right:27.6875rem;left:1.125rem;align-items:flex-end}}
+@media screen and (min-width:80rem){[data-wpl-lade-seite] .pwb.pwb{left:calc(50vw - 5rem);width:min(47.5rem,100vw - 46rem)}}
 @media screen and (max-width:51.1875rem){[data-wpl-lade-seite] .toasts{top:calc(.625rem + env(safe-area-inset-top));bottom:auto}}
 
 /* ---------- la tête ---------- */

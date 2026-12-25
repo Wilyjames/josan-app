@@ -966,7 +966,7 @@
      "cible": "planSchreibenTuer → updateWeek → planungRepository.writeWeekZusammengefuehrt"
     }
    ],
-   "ecran": "AssistentFrage (vue assistent) src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:106",
+   "ecran": "AssistentFrage (vue assistent) src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:109",
    "bouton": "Ja, ausführen",
    "declencheur": "clic",
    "suivants": [
@@ -1010,7 +1010,7 @@
      "cible": "planZuruecknehmenTuer → updateWeek → planungRepository.writeWeekZusammengefuehrt"
     }
    ],
-   "ecran": "AssistentFrage src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:128",
+   "ecran": "AssistentFrage src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:131",
    "bouton": "Ja, rückgängig machen",
    "declencheur": "clic",
    "suivants": [],
@@ -7547,7 +7547,7 @@
    "id": "einsatzsteuerung.planAenderungRueckgaengig",
    "titre_de": "Planänderung rückgängig machen",
    "appels": [
-    "src/modules/einsatzsteuerung/planWirkung/PlanWirkungBand.jsx:135"
+    "src/modules/einsatzsteuerung/planWirkung/PlanWirkungBand.jsx:134"
    ],
    "ecrit": [
     {
@@ -7555,7 +7555,7 @@
      "cible": "planungRepository (semaine du plan, écrite par l'hôte App.jsx via updateWeek/setP/setZusatz/setNachweis/setDay)"
     }
    ],
-   "ecran": "Bandeau « Wirkung dieser Änderung » (PlanWirkungBand src/modules/einsatzsteuerung/planWirkung/PlanWirkungBand.jsx:201, monté par lib/planung/planWirkung.js:155)",
+   "ecran": "Bandeau « Wirkung dieser Änderung » (PlanWirkungBand src/modules/einsatzsteuerung/planWirkung/PlanWirkungBand.jsx:200, monté par lib/planung/planWirkung.js:155)",
    "bouton": "Rückgängig",
    "declencheur": "clic",
    "profil": "einsatzleiter",
@@ -25730,7 +25730,7 @@
   },
   {
    "ecran": "Wirkung dieser Änderung",
-   "ou": "src/modules/einsatzsteuerung/planWirkung/PlanWirkungBand.jsx:201",
+   "ou": "src/modules/einsatzsteuerung/planWirkung/PlanWirkungBand.jsx:200",
    "profils_vue": "après un geste d'écriture du plan",
    "teil": "einsatz"
   },

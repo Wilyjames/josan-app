@@ -11,6 +11,8 @@ import { txt, klein, datumZahlen, maVon, orteIm, TAGWORT } from "./handelnBueroH
 const BEGINN = /^(?:nein|nee|nö|doch|halt|stopp|moment|ach|oh|quatsch|falsch|sorry|korrektur|korrigier\S*|änder\S*|ich\s+mein(?:e|te)|lieber|besser|sondern|stattdessen|mach\s+(?:daraus|es)|es\s+(?:ist|war))(?![\p{L}])[\s,.:!-]*/iu;
 /** MA-3 25.12 : « Warum möchtest du tauschen? » stand offen, « hab strom schlag gekriegt » wurde der Grund des Tauschs. Ein Verletzter, das Ende der Arbeit oder ein Satz über Wily ist nie die fehlende Angabe einer Karte. */
 const EIGEN = /^es\s+gab\s+einen\s+unfall\b|^(?:du\s+)?verstehst\s+(?:mich|das|es)\b|^(?:rede|sprich)\s+|^(?:ich\s+)?(?:mache?\s+)?feierabend\b|^(?:ich\s+)?bin\s+(?:da|fertig|vor\s+ort)$/iu;
+/** Eine Frage ist nie die Antwort auf die Frage der Karte : « wie viele stunden hatte ich letzte woche » stand als « Was nicht stimmt » in einer Karte, bereit zum Senden. */
+const FRAGT = /\?\s*$|^(?:wie|wo|wann|wer|wen|wem|wohin|warum|wieso|welche[rnsm]?|wieviel\S*|muss\s+ich|darf\s+ich|kann\s+ich|habe?\s+ich|bin\s+ich|zeig\S*|schick\S*|schreib\S*|sag|frag)(?![\p{L}])/iu;
 const WEG = /^(?:lass(?:\s+(?:es|das))?|abbrechen|brich\s+ab|vergiss\s+(?:es|das)|nicht\s+(?:senden|machen|ausführen)|doch\s+nicht|gar\s+nicht)(?:\s+bitte)?$/iu;
 const FUELL = /(^|\s)(?:am|um|für|an|bei|in|auf|mit|von|vom|den|der|dem|das|die|erst|schon|bitte|es|ist|soll|sollte|sein|und|doch|lieber|besser|natürlich|uhr|einen?|nur|statt|dessen|sondern|war|gemeint|nach|zum|zur|ab|bis|nicht|ich|meine|meinte|euro|baustelle|sind)(?=$|\s)/giu;
 const HM = "\\d{1,2}(?:[:.][0-5]\\d)?";
@@ -52,7 +54,7 @@ export function korrigiert(q, x, { welt = null } = {}) {
   const nimm = (re) => { const m = re.exec(rest); if (!m) return null; rest = `${rest.slice(0, m.index)} ${rest.slice(m.index + m[0].length)}`; return m; };
   const setz = (re, wert) => { if (re.test(neu.text)) neu.text = neu.text.replace(re, () => wert); else if (re.test(neu.kopf)) neu.kopf = neu.kopf.replace(re, () => wert); else neu.kopf = `${neu.kopf} ${wert}`; };
 
-  const t = /^(?:(?:schreib\S*|der\s+text|text|sag\S*|die\s+nachricht)\b[^:]*):\s*(.+)$/iu.exec(rest); if (t) { neu.text = txt(t[1]); return { satz: fuegen(neu) }; }
+  const t = /^(?:(?:schreib\S*|der\s+text|text|sag\S*|die\s+nachricht)\b[^:]*):\s*(.+)$/iu.exec(rest); if (t && !gesagt && !/^(?:schreib\S*|der\s+text|text|sag\S*|die\s+nachricht)\s*:/iu.test(rest)) return null; /* « schreib Max: ich komme » ist ein neuer Auftrag */ if (t) { neu.text = txt(t[1]); return { satz: fuegen(neu) }; }
   const g = nimm(/\b(?:weil|wegen)\b.*$/iu); if (g) neu.grund = txt(g[0]);
   const e = nimm(EURO); if (e) setz(EURO, txt(e[0]));
   const z = nimm(ZEITRAUM); if (z) { if (ZEITRAUM.test(neu.kopf)) neu.kopf = neu.kopf.replace(ZEITRAUM, () => z[0]); else if (TAG.test(neu.kopf)) neu.kopf = neu.kopf.replace(TAG, (_, v) => `${v}${z[0]}`); else neu.kopf += ` ${z[0]}`; }
@@ -64,7 +66,8 @@ export function korrigiert(q, x, { welt = null } = {}) {
   const ort = orteVon(welt).find((o) => klein(rest).includes(klein(o))); if (ort) { const da = orteVon(welt).find((o) => klein(neu.kopf).includes(klein(o))); neu.kopf = da ? neu.kopf.replace(new RegExp(esc(da), "iu"), () => ort) : `${neu.kopf} in ${ort}`; rest = rest.replace(new RegExp(esc(ort), "iu"), " "); }
   let uebrig = ` ${rest.replace(/[,.;:!-]+/gu, " ")} `; for (let i = 0; i < 3; i += 1) uebrig = uebrig.replace(FUELL, "$1");
   if (uebrig.trim()) {   // une réponse libre à la question posée sur la carte : le motif, ou le texte ; sinon ce n'est pas une correction
-    if (gesagt || rest !== r) return null; if (/^warum\b|\bwarum\s+möchtest\b/iu.test(frage)) { if (EIGEN.test(r) || notfallJetzt(r)) return null; neu.grund = `weil ${r.replace(/^(?:weil|denn|wegen)\s+/iu, "")}`; } else if (/^(?:was|welches\s+material)\b/iu.test(frage) && !alt.text) neu.text = r; else return null;
+    if (gesagt || FRAGT.test(r)) return null; if (rest !== r && !alt.text && /^was\b/iu.test(frage) && r.split(/\s+/u).length > 3) return { satz: fuegen({ ...alt, text: r }) };   // « ich war bis 18 Uhr da » : die Uhrzeit gehört zur Antwort, nicht in den Kopf des Auftrags
+    if (rest !== r) return null; if (/^warum\b|\bwarum\s+möchtest\b/iu.test(frage)) { if (EIGEN.test(r) || notfallJetzt(r)) return null; neu.grund = `weil ${r.replace(/^(?:weil|denn|wegen)\s+/iu, "")}`; } else if (/^(?:was|welches\s+material)\b/iu.test(frage) && !alt.text) neu.text = r; else return null;
   }
   const satz = fuegen(neu); return klein(satz) === klein(fuegen(alt)) ? null : { satz };
 }
@@ -91,18 +94,21 @@ function zusammenKorrigiert(q, x, z) {
 /** Un écran à ouvrir et un ordre qui attend son « Ja » : l'écran passe devant et n'emporte personne ; la carte reste sous les yeux, « ja » la touche. */
 const SCHIRM = /^(?:bitte\s+|dann\s+|(?:josan|w[iy]l+(?:[iy]e?|ey)),?\s+)*(?:öffne|oeffne|zeig|geh)\S*(?![\p{L}])/iu;
 export const teileOrdnen = (l) => { const s = l.filter((t) => SCHIRM.test(t)); return s.length && s.length < l.length ? { l: [...s, ...l.filter((t) => !SCHIRM.test(t))], bleib: true } : { l, bleib: false }; };
-const TUN = /^(?:bitte\s+|dann\s+|(?:josan|w[iy]l+(?:[iy]e?|ey)),?\s+)*(?:(?:schick|send|schreib|sag|gib|teil|informier|meld|beantrag|bestätig|trag|erinner|weis|erstell|mach|leg|plan|verschieb|tausch|such|find|öffne|oeffne|zeig|druck|exportier|lad|lies|prüf|genehmig|lehn|ordne|setz|nimm|stell|stornier|kopier|duplizier|füll|buch|frag|forder|fordr|start|schließ|sperr|berechn|rechn|übersetz|bereit|vergib|verteil|vergleich|halt)\S*|ich\s+(?:brauche|bin|möchte|will|komme|muss)|mein\S*)(?![\p{L}])/iu;
+const TUN = /^(?:bitte\s+|dann\s+|(?:josan|w[iy]l+(?:[iy]e?|ey)),?\s+)*(?:(?:schick|send|schreib|sag|gib|teil|informier|meld|beantrag|bestätig|trag|erinner|weis|erstell|mach|leg|plan|verschieb|tausch|such|find|öffne|oeffne|zeig|druck|exportier|lad|lies|prüf|genehmig|lehn|ordne|setz|nimm|stell|stornier|kopier|duplizier|füll|buch|frag|forder|fordr|start|schließ|sperr|berechn|rechn|übersetz|bereit|vergib|verteil|vergleich|halt|änder|versetz|pack|streich|verlänger|ersetz)\S*|ich\s+(?:brauche|bin|möchte|will|komme|muss)|mein\S*)(?![\p{L}])/iu;
 const LOS = "(?:(?:und|dann|danach|außerdem|anschließend|bitte)\\s+)", STARK = new RegExp(`\\p{L}{2,}[)“"]?[.!;]\\s+${LOS}*|\\d+[.!;]\\s+${LOS}+|,?\\s+und\\s+(?:dann|danach|außerdem|anschließend)\\s+`, "giu"), WEICH = new RegExp(`${STARK.source}|,?\\s+und\\s+|,\\s+(?:dann|danach)\\s+`, "giu");
 /** « sag ihm Bescheid » sans texte : le texte vient de l'ordre d'avant. */
 export const BESCHEID = /^(?:bitte\s+|dann\s+)*(?:sag|gib)\S*\s+(?:bitte\s+)?(?:(ihnen|beiden|den\s+beiden|allen\s+beiden)|(.+?))\s+(?:bitte\s+|auch\s+|noch\s+)*bescheid[\s.!]*$/iu;
 export const istBescheid = (s) => BESCHEID.test(txt(s));
+/** « Setz Kira am Dienstag nach Testdorf und nimm Joris raus » : ohne eigenen Tag gilt für raus und rein der Tag davor (A1). */
+const TAG_IN = new RegExp(`(?:^|\\s)(${TAGWORT})(?=$|[\\s,.!])`, "iu"), RAUS_REIN = /^(?:nimm|hol|setz|pack|plan|trag|mach|gib)\S*\s[^:]*\s(raus|heraus|rein|runter|weg|frei|ein)[\s.!]*$/iu;
+const tagMit = (l, r) => { const t = RAUS_REIN.test(r) && !TAG_IN.test(r) ? TAG_IN.exec(l) : null; return t ? r.replace(/\s(raus|heraus|rein|runter|weg|frei|ein)[\s.!]*$/iu, (_, w) => ` ${/^(?:heute|morgen|übermorgen)$/iu.test(t[1]) ? "" : "am "}${t[1]} ${w}`) : r; };
 /** Un ordre, puis un autre. Après « : » le texte appartient au message : seule une vraie fin (« . Dann … », « und dann … ») l'arrête. `null` : une seule phrase. */
 export function teileOrdre(q, istOrdre, welt = null) {
   const s = txt(q); if (s.length > 600 || /\?\s*$/u.test(s) || !TUN.test(s) || ersatzFragen(s)) return null; const c = s.search(/:\s/u);
   for (const m of s.matchAll(WEICH)) {
     const wort = /^[\p{L}\d]/u.test(m[0]) ? /^[\p{L}\d]+[)“"]?/u.exec(m[0])[0].length : 0, l = txt(s.slice(0, m.index + wort)); let r = txt(s.slice(m.index + m[0].length)); if (c >= 0 && m.index > c && !/und\s+(?:dann|danach|außerdem|anschließend)|[.!;]\s+(?:und|dann|danach|außerdem|anschließend)\s/iu.test(m[0])) continue;
     if (!TUN.test(l) || !TUN.test(r) || !istOrdre(l) || (/\bersatz\b/iu.test(l) && /^(?:plan|setz|trag|teil)\S*\s+(?:ihn|ihm|sie|den|die)\b.*\b(?:ein|rein)[\s.!]*$/iu.test(r))) continue; const p = personenImSatz(l.split(/:\s/u)[0], leuteVon(welt)), kopf = r.split(/:\s/u)[0]; if (p.personen.length === 1 && /\b(?:ihn|ihm|ihr)\b/iu.test(kopf)) r = r.replace(/\b(?:ihn|ihm|ihr)\b/iu, () => p.personen[0].name);
-    const mehr = teileOrdre(r, istOrdre, welt) || (istOrdre(r) || istBescheid(r) ? [r] : null); if (mehr) return [l, ...mehr];
+    r = tagMit(l, r); const mehr = teileOrdre(r, istOrdre, welt) || (istOrdre(r) || istBescheid(r) ? [r] : null); if (mehr) return [l, ...mehr];
   }
   return null;
 }
