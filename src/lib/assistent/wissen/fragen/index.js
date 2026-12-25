@@ -7,6 +7,7 @@
 //   · `verstanden` dit les cases comprises ; `frageStand` porte la question suivante (« und am Samstag? »).
 //  welt.fragen = { nom ou « nom|case » : { wert, stand } }, rempli par modules/assistent/wissen/fragenLaden.js. PUR ici.
 // ============================================================
+import { istKatalogSatz } from "../../katalogWort1225.js";
 import { aehnlich, aehnlichSicher, zweiNahe } from "../../aehnlich1225.js";
 import { ansichtenVon } from "../../../roles.js";
 import { BUERO_PROFILE } from "../szenario.js";
@@ -124,7 +125,7 @@ export function ganzeMonate(text, heute) {
 }
 function statistikStatt(f, text0, roh, { namen, woerter, jetzt, alt = null }, kontext) {
   if (/^⇢wi-f1 nebeneinander\b/.test(String(text0))) return null; const monate = ganzeMonate(text0, berlinTag(jetzt)); if (monate === "" && f && darfFrage(f.id, kontext)) return null; const text = monate || text0; if (f && f.person && f.id === "plan-f40" && darfFrage(f.id, kontext) && !/(?:pro|je|nach) monat|monatlich|tabelle|vergleich|prozent/i.test(text)) return null;   // S1 25.12 : die Tage, die der Satz nennt, und eine Person bleiben beim Leser des Plans
-  const projektStunden = !!f && f.id === "pro-f20" && /\bstunden\b/i.test(text) && !/budget|soll|reich|übrig|rest/i.test(text), weiter = !!(alt && alt.stat); if (!weiter && f && darfFrage(f.id, kontext) && SAETZE.some(([id, t]) => id === f.id && flach(t) === flach(text))) return null;   // der Satz des Katalogs selbst
+  const projektStunden = !!f && f.id === "pro-f20" && /\bstunden\b/i.test(text) && !/budget|soll|reich|übrig|rest/i.test(text), weiter = !!(alt && alt.stat); if (!weiter && f && darfFrage(f.id, kontext) && (istKatalogSatz(roh) || SAETZE.some(([id, t]) => id === f.id && flach(t) === flach(text)))) return null;   // der Satz des Katalogs selbst
   if (f && !STAT_STATT.test(f.id) && !projektStunden && darfFrage(f.id, kontext)) return null; if (!darfFrage("wi-f35", kontext)) return null;
   const nackt = String(text).replace(/^⇢\S+\s*/, "").replace(/[〔〕]/g, " "), g = erkennen(`⇢wi-f35 ${nackt}`, { namen, woerter, jetzt, saetze: SAETZE }); if (!g) return null; g.roh = roh; g.personen = woerter.personen;
   const folge = alt && alt.stat ? statFolge(alt.stat, g, woerter) : null, s = folge || statFrage(g, woerter); if (!s || (f && darfFrage(f.id, kontext) && !s.stark && ((!THEMA_ZAHL.test(f.id) && !projektStunden) || geldUmleiten(f)))) return null; if (!f && !s.stark) { const id = freiFinden(nackt, g.verstanden.filter((v) => v.feld !== "zeit").flatMap((v) => teile(v.text))); if (id && darfFrage(id, kontext)) return null; } const menu = menuVon(kontext.drole); if ((brauchtGeld(s) && !(menu.includes("rentab") && (!f || /^wi-f3[13]$/.test(f.id) || menu.includes("statkosten")))) || (brauchtStunden(s) && !menu.includes("monat"))) return null; const zeitwort = s.zeiten.map((p) => p.wort).join(" und "); return Object.assign(g, { stat: s, unbekannt: null, offen: null, fahrzeug: null, artikel: null, haus: null, verstanden: [...s.namen.map((n) => ({ feld: n.art === "baustelle" ? "ort" : n.art, wert: n.n, text: n.n })), ...(s.warZeit ? [{ feld: "zeit", wert: zeitwort, text: zeitwort }] : [])], person: (s.namen.find((n) => n.art === "person") || {}).n || null });

@@ -13,7 +13,7 @@ const mitSd = (sd) => { const w = welt(); return { ...w, data: { ...w.data, stam
 describe("Alltag · Planung", () => {
   it("wie viele Leute, mit Tag und Ort : dieselbe Frage wie « Wer arbeitet »", () => {
     for (const [t, soll] of [["Wie viele Leute sind morgen auf Baustellen?", "Wer arbeitet morgen?"], ["Wie viele Leute arbeiten am Samstag?", "Wer arbeitet am Samstag?"], ["Wie viele Leute sind morgen in Bahnhof Muster?", "Wer arbeitet morgen auf Bahnhof Muster?"], ["Wie viele Leute sind auf Bahnhof Muster?", "Wer arbeitet auf Bahnhof Muster?"]]) expect(schriftlich(t, W, "chefin"), t).toBe(soll);
-    expect(schriftlich("Wie viele Mitarbeiter haben wir?", W, "chefin")).toBe("Wie viele Mitarbeiter haben wir?");
+    expect(schriftlich("Wie viele Mitarbeiter haben wir?", W, "chefin")).toBe("⇢pers-f9 Wie viele Mitarbeiter haben wir?");
   });
   it("wer arbeitet nachts : die Nächte, nicht der Tag", () => { const e = frag("chefin", "Wer arbeitet diese Woche nachts?"); expect(id(e)).toBe("plan-f9"); expect(e.antwort.kopf).toContain("KW 51"); expect(text(e)).toContain("Beispiel Ben"); });
   it("die Schichten einer Person, mit der Zahl zuerst", () => { const e = frag("chefin", "Wie viele Schichten hat Max Muster diese Woche?"); expect(id(e)).toBe("plan-f13"); expect(e.antwort.kopf).toBe("KW 51 (14.12.2026 bis 20.12.2026): Max Muster hat 5 Schichten im Plan."); expect(e.antwort.zeilen).toHaveLength(5); });
