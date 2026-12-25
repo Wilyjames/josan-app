@@ -22,7 +22,7 @@ export function kastenPfad(tag, eid) { const d = new Date(tag + 'T12:00:00Z'); d
 /** Les cas, une sorte par étape (un générateur, `yield` = ici l'écran peut répondre) : `schritte` dans l'ordre, puis `ergebnis` est complet. L'ordre et les calculs ne dépendent pas des pauses entre deux étapes. */
 export function faelleSchritte({ FW, WO, SP, FUNKNAME, BAU, VORSCHLAG, HEUTEROT, LAGE, ZT, VERLAUF, ABSAGEMSG = null, heute, jetzt }) {
   const { WK, elObj, bauId, ablaufKat, kandidaten, vl, ge, kombi, wannSg: wann } = FW, min = jetzt / 60000, eng = new Map(WO.welt.engagements.map((e) => [e.engagementId, e]))
-  const offen = offeneSchichten(WO.welt, WK, heute, ZT.tagVon), aus = [], sig = (SP.signalVon('team_posten_ohne_loesung') || {}).name || null
+  const offen = offeneSchichten(WO.welt, WK, heute, ZT.tagVon, min), aus = [], sig = (SP.signalVon('team_posten_ohne_loesung') || {}).name || null
   const dauer = (id) => stundenDer(eng.get(id)).eine, ganz = (id, leer) => stundenDer(eng.get(id), leer).ganz, beginn = (x) => { const b = ZT.berlinTeile(x.von); return { text: `${de(b.tag)}, ${b.uhr} Uhr`, iso: `${b.tag}T${b.uhr}` } }
   const naechste = (g) => g.find((x) => x.von > min) || g[0], weitere = (alle, i) => (i === 0 && alle.length > 1 ? `${alle.length - 1} weitere ${alle.length === 2 ? 'Baustelle' : 'Baustellen'} dieser Art` : null)
   const nichtGelesen = [], schritte = [], fall = (sorte, fn) => schritte.push(function* () { try { const g = fn(); if (g && g.next) yield* g } catch (x) { nichtGelesen.push({ sorte, grund: String((x && x.message) || x) }) } })   // une sorte illisible se dit, elle n'emporte pas les autres

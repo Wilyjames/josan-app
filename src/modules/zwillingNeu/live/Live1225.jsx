@@ -13,10 +13,11 @@ import { ansichtenVon } from "../../../lib/roles.js";
 import { berlinTag, berlinTagPlus, berlinTeile, berlinInstant } from "../../../lib/dates.js";
 import { adresseBauen } from "../../../lib/navigation/adresse.js";
 import { gesteOeffnen } from "../../planspielFassung/direkt/gesten/anschluss.js";
-import { stadtOeffnen, stadtZeigen } from "../../planspielFassung/josan/oeffnen.js";
+import { stadtZeigen } from "../../planspielFassung/josan/oeffnen.js";
 import DatumFeld from "../../../components/DatumFeld.jsx"; import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { buendeln, dazu, FUENF_MS, LEER, liveAn, metadaten, MIN, ORT, passt, sicht, spielSchritt, vorWann, wahlen, zeileVon } from "./strom.js";
 import { RAND_MS, rechtVon, VERLAUF } from "./quelle.js";
+import { inDieStadt } from "./stadt.js";
 import "./live1225.css";
 
 const VORN = 4, SEITE = 40, SCHRITT_MS = 100, TEMPO = 60, WIEDER_MS = 3000, RUHE_MS = 60000, GANZ_MS = 600000;   // GANZ_MS : so oft der ganze Tag, für Zeilen eines Geräts, das ohne Netz war ; WIEDER_MS : nach einer Panne, dann immer seltener ; Abspielen : eine Minute je Sekunde
@@ -26,7 +27,7 @@ const dauer = (ms) => { const m = Math.round(ms / MIN), h = Math.floor(m / 60); 
 const tagVon = (iso, plus = 0) => { const [j, m, t] = berlinTagPlus(iso, plus).split("-").map(Number); return +berlinInstant(j, m, t); };
 const PORTEN = {
   quelle: VERLAUF, jetzt: () => Date.now(), sieht: (view, profil) => { try { return (ansichtenVon(profil) || []).includes(view); } catch { return false; } },
-  oeffnen: (view, montag) => gesteOeffnen({ pfad: adresseBauen({ view, montag }) }, window), stadt: (haus) => stadtOeffnen({ haus }), stadtDa: stadtZeigen,
+  oeffnen: (view, montag) => gesteOeffnen({ pfad: adresseBauen({ view, montag }) }, window), stadt: inDieStadt, stadtDa: stadtZeigen,
 };
 
 const NICHTS = Object.freeze({ fuer: null, liste: Object.freeze([]), stand: null });
@@ -72,7 +73,7 @@ function Zeile({ z, alt, auf, onAuf, profil, porten }) {
     {schirm ? <button type="button" className="zlv-knopf" data-geste="live-oeffnen" aria-label={`${tt("Öffnen")}: ${z.modulWort}`} onClick={() => oeffne(() => porten.oeffnen(view, z.montag || null), "Der Bildschirm ließ sich nicht öffnen.")}>{tt("Öffnen")}</button> : null}
     {nein ? <p className="zlv-nein" role="status">{nein}</p> : null}
     {auf ? <div className="zlv-mehr">{z.grund ? <p>{tt("Grund")}: {z.grund}</p> : null}{z.weitere.length ? <ul>{z.weitere.map((x) => <li key={x.id}><time>{uhr(x.am)}</time><span>{[x.sache, x.nachher].filter(Boolean).join(" · ") || x.was}</span></li>)}</ul> : null}<dl>{metadaten(z).map(([k, v], i) => <div key={i}><dt>{tt(k)}</dt><dd>{v}</dd></div>)}</dl>
-      {stadt ? <button type="button" className="zlv-knopf" data-geste="live-stadt" onClick={() => oeffne(() => porten.stadt(haus), "Der Zwilling ließ sich gerade nicht öffnen.")}>{tt("In der Stadt ansehen")}</button> : null}</div> : null}
+      {stadt ? <button type="button" className="zlv-knopf" data-geste="live-stadt" onClick={() => oeffne(() => porten.stadt(haus, z.am), "Der Zwilling ließ sich gerade nicht öffnen.")}>{tt("In der Stadt ansehen")}</button> : null}</div> : null}
   </li>;
 }
 const Wahl = ({ wort, wert, liste, setzen }) => <label className="zlv-wahl"><span>{tt(wort)}</span><JosanWahl value={wert} onChange={(e) => setzen(e.target.value)} aria-label={tt(wort)}><option value="">{tt("Alle")}</option>{liste.map(([k, w]) => <option key={k} value={k}>{w}</option>)}</JosanWahl></label>;
