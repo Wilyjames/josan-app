@@ -24,7 +24,7 @@ describe("Verwaltung", () => {
     ["Ist bei irgendwem die Aufenthaltserlaubnis abgelaufen oder kurz davor?", "pers-f12", "„Aufenthaltstitel“ ist in der Verwaltung nicht als Nachweis angelegt. Deshalb kann ich nicht sagen, wer ihn abgegeben hat."],
     ["erste hilfe schein wer hat den alles, brauch die liste", "pers-f12", "Erste Hilfe: Niemand hat einen gültigen Eintrag."],
     ["Wie viele Leute haben wir im Moment fest angestellt?", "pers-f18", "3 Mitarbeiter sind aktiv, bei 3 fehlt die Vertragsart."],
-    ["ben wie oft krank dies jahr", "koo-f7", "Wie oft eine Person krank war, sage ich nicht."],
+    ["ben wie oft krank dies jahr", "pers-f32", "Beispiel Ben"],
     ["sind zu viele weg an silvester", "plan-f8", "Donnerstag, 31.12.2026: Niemand ist abwesend gemeldet."],
     ["hat der ben den urlaub jetz genehmigt bekommen oder net", "pers-f6", "Der Urlaub von Beispiel Ben vom 21.12.2026 bis 23.12.2026 ist genehmigt."],
     ["welche sprache spricht ben, wegen dem brief", "pers-f15", "Bei Beispiel Ben ist keine Sprache eingestellt, die App ist dann auf Deutsch."],

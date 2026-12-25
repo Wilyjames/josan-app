@@ -40,7 +40,7 @@ export function liegtForm(l) {
   const nochAb = nochOffen(l)
   // Z0 24.12 (COORD) : dieselbe Phrase wie im Kopf von « Mein digitaler Zwilling » und in der Lage, mit den Zahlen der Lage (Zeilen), dann wie viele davon von dir sind
   const best = zwillingEinsAn() && !nochAb ? bestandVon(l) : null, einfach = n && best && best.offen ? einfachSatz(best) : '', zeilen = L(l.karten).length ? l.karten : l.eintraege, mein = einfach ? Math.min(best.offen, zeilen.filter((e) => e.meins !== false).length) : 0
-  const vonDir = !einfach ? '' : !fremd || mein === best.offen ? 'Alle sind von dir.' : mein === 0 ? 'Keine davon ist von dir, du siehst sie nur.' : mein === 1 ? 'Eine davon ist von dir.' : `${mein} davon sind von dir.`
+  const vonDir = !einfach ? '' : !fremd || mein === best.offen ? 'Alle sind von dir.' : mein === 0 ? 'Zuständig dafür sind andere im Betrieb.' : mein === 1 ? 'Eine davon ist von dir.' : `${mein} davon sind von dir.`
   const kopf = einfach ? `${einfach} ${vonDir}` : n ? `${nochAb ? 'Noch nicht alles gelesen. Bisher in deiner Lage:' : 'In deiner Lage:'} ${Z(n, 'Sache', 'Sachen')}, ${wessen}${dringend ? `, ${dringend} dringend` : ''}.` : (l.zahlen || {}).offen == null ? 'Was bei dir liegt, ist gerade nicht gelesen.' : nochAb ? 'Noch nicht alles gelesen. Bisher liegt nichts bei dir.' : 'Bei dir liegt gerade nichts.'
   return { sprache: 'de', art: 'antwort', saetze: [
     { text: kopf, kopf: true }, ...vorn.map((e) => ({ text: '', block: n && fremd === n ? 'zwilling_sieht' : 'zwilling_liegt', karte: karte(e) })),

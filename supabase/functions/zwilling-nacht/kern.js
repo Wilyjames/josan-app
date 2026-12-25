@@ -63,11 +63,12 @@ export async function nachtLauf({ karteLesen, standHolen, nehmen, speichern, sch
 }
 
 /** MESURE À BLANC (clé service ou signature de la base, {"messen":true}) : lit et calcule UNE tranche, n'écrit rien, ne rend que des nombres. Vaut aussi clé éteinte. */
-export async function nachtMessen({ karteLesen, standHolen, heute, tag, ab = 0, jetzt = Date.now, uhr = () => performance.now() }) {
+export async function nachtMessen({ karteLesen, standHolen, heute, tag, ab = 0, vergleich = false, jetzt = Date.now, uhr = () => performance.now() }) {
   const karte = karteNorm(await karteLesen()), t0 = uhr(); vorbereiten(karte);
   const stand = await standHolen({ karte, heute }), t1 = uhr(), EIN = eingangBauen(stand, jetzt()), P = probenVon(EIN, tag, merkNeu()), t2 = uhr();
   const text = JSON.stringify(EIN), t3 = uhr(), s = P.gelesen ? scheibeRechnen(JSON.parse(text), P.proben, tag, ab, { uhr }) : { teile: [], bis: ab }, t4 = uhr(), r = (x) => Math.round(x);
   const zahl = {}; for (const x of s.teile) zahl[x.zustand || "ohne_rechnung"] = (zahl[x.zustand || "ohne_rechnung"] || 0) + 1;
   return { messen: true, gelesen: P.gelesen, wochen: stand.weeks.length, personen: stand.sd.mitarbeiter.length, pannen: P.proben.length, scheibe: { ab, bis: s.bis }, zahl,
-    kb: r(text.length / 1024), ms: { lesen: r(t1 - t0), pannen_finden: r(t2 - t1), scheibe: r(t4 - t3) } };
+    kb: r(text.length / 1024), ms: { lesen: r(t1 - t0), pannen_finden: r(t2 - t1), scheibe: r(t4 - t3) },
+    ...(vergleich ? { tag, plaene: s.teile.filter((x) => x.zustand).map(({ art, id, zustand, plan }) => ({ art, id, zustand, plan })) } : {}) };   // les empreintes que la page garde aussi (merken.js) : ni nom, ni geste
 }

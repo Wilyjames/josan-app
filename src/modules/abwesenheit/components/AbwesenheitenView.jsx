@@ -14,7 +14,7 @@ import { dateLabel } from "../../../lib/dates.js"; import { feiertageZeitraum } 
 import { abwesenheitsListe, heuteAbwesend, krankOhneAU, abwesenheitenFiltern, abwesenheitsNamen, monatsRaster, abwesenheitenCsv,
   auNachreichenFehler, mitAuNachgereicht, AU_ABSCHLUSS_GRUND,
   FREIGABE_WORT, FREIGABE_ZEICHEN, NICHT_VOM_KONTO, monatNormalisiert, tageWort } from "../logic.js"; import { useBerlinTag } from "../useBerlinTag.js"; import { abwesenheitWunsch } from "../../lohn/monatWunsch1223.js"; import StundenTrotzAbwesenheit from "./StundenTrotzAbwesenheit.jsx";
-import { verwaltungRepository, darfEinsatzFreigabe } from "../../verwaltung/repository.js";
+import { verwaltungRepository, darfEinsatzFreigabe } from "../../verwaltung/repository.js"; import { FolgenFreigabeTor } from "../../zwillingFolgen/FolgenTor.jsx";
 import { frage } from "../../../lib/frage.js";
 import { queryClient } from "../../../data/queryClient.js";
 import { prepFile, saveFile, downloadText } from "../../../lib/files.js"; import { csvMitBom } from "../../../lib/export/brand.js";
@@ -141,7 +141,7 @@ function EinsatzFreigaben({ darfEntscheiden, akteur, drole, toast, schreibRechte
         antragId: f.antragId, status, grund: grund[f.antragId] || null, akteur,
         drole, schreibRechte,
       });
-      queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); queryClient.invalidateQueries({ queryKey: ["vertretung"] });
+      queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); queryClient.invalidateQueries({ queryKey: ["vertretung"] }); setBusy(null); return true;   // « Freigeben und … einsetzen » (zwillingFolgen) continue seulement après une vraie décision
     } catch (e) {
       // Le message de la porte, mot pour mot — « Monat 2026-08 ist
       // abgeschlossen … » nomme LE mois, et un refus muet ferait croire au clic.
@@ -240,7 +240,7 @@ function EinsatzFreigaben({ darfEntscheiden, akteur, drole, toast, schreibRechte
                     title={!(grund[f.antragId] || "").trim() ? tt("Grund angeben") : undefined}
                     onClick={() => entscheiden(f, "abgelehnt")}>
                     {tt("✕ Ablehnen — Schicht bleibt")}</button>
-                </div>
+                </div><FolgenFreigabeTor f={f} toast={toast} freigeben={() => entscheiden(f, "freigegeben")} />
               </div>
             ) : (
               <div className="hint" style={{ marginTop: 4 }}>
@@ -296,7 +296,7 @@ function EinsatzFreigaben({ darfEntscheiden, akteur, drole, toast, schreibRechte
                     onClick={() => zuruecknehmen(f)}>
                     {tt("↩ Entscheidung zurücknehmen")}</button>)}
                 {f.zurueckgenommenGrund && <span className="wchip" style={{ marginLeft: 6 }}>
-                  ↩ {tt("zurückgenommen")} · {f.zurueckgenommenVon || "—"}</span>}
+                  ↩ {tt("zurückgenommen")} · {f.zurueckgenommenVon || "—"}</span>}{darfEntscheiden && <FolgenFreigabeTor f={f} toast={toast} />}
               </div>))}
           </div>)}
       </div>

@@ -65,7 +65,7 @@ describe("SMART · CH13 — aucun modèle quand l'interrupteur le dit", () => {
     expect(r && r.satz).toBe(FRAGE);
   });
 
-  it("③ source : un seul appel serveur dans src/modules/assistent, et il passe par la garde", () => {
+  it("③ source : deux appels serveur dans src/modules/assistent (ki.js, et ohrServer.js depuis le 25.12.), et chacun passe par la garde", () => {
     const dir = path.resolve(__dirname, "..");
     const dateien = [];
     const lauf = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) {
@@ -75,7 +75,9 @@ describe("SMART · CH13 — aucun modèle quand l'interrupteur le dit", () => {
     } };
     lauf(dir);
     const mit = dateien.filter((f) => /supabase\.functions|functions\.invoke/.test(fs.readFileSync(f, "utf8")));
-    expect(mit.map((f) => path.basename(f))).toEqual(["ki.js"]);
+    expect(mit.map((f) => path.basename(f)).sort()).toEqual(["ki.js", "ohrServer.js"]);
+    const ohr = fs.readFileSync(path.join(dir, "ohrServer.js"), "utf8"), h = ohr.slice(ohr.indexOf("export async function ohrHoeren"));
+    expect(ohr).toMatch(/ohrServerAn = \(\) => .*KEIN_MODELL/); expect(h.indexOf("ohrServerAn()")).toBeGreaterThan(-1); expect(h.indexOf("ohrServerAn()")).toBeLessThan(h.indexOf("aufruf({"));
     const ki = fs.readFileSync(path.join(dir, "ki.js"), "utf8");
     // La garde est lue AVANT toute pseudonymisation et tout appel.
     const k = ki.slice(ki.indexOf("export async function kiUmschreiben"));

@@ -1,6 +1,7 @@
 // JUMEAU-1 (24.12.2026) · la ville ↔ l'app pour les boutons « lösen » : la forme des identifiants, l'aller, l'appui, le retour. Rien d'écrit.
-import { describe, it, expect } from "vitest";
-import { loesenForm } from "../../direkt/bauer/loesen.js";
+import { describe, it, expect, vi } from "vitest";
+import { loesenForm, teil } from "../../direkt/bauer/loesen.js";
+import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
 import { empfangNeu, loesenAnschliessen, AN_MARKE } from "../empfang.js";
 import { KANAL } from "../../../../lib/zwilling/loesen/vertrag.js";
 
@@ -10,6 +11,9 @@ const ruf = (E, d) => { const l = []; return E({ kanal: KANAL, v: 1, ...d }, (m)
 describe("Die Stadt löst · die Post", () => {
   it("nur offene Dinge bekommen ihre Kennung, mit den Personen dahinter", () => {
     expect(loesenForm({ o: [{ z: "x" }, { z: "ok" }, { z: "w" }, { z: "x" }] }, [[{ o: { id: "anfrage:1", links: ["mitarbeiter:m1", "baustelle:b"] } }], [{ o: { id: "a" } }], [{ o: { id: "ln:1", links: [{ id: "schicht:1" }] } }, { o: { id: "ln:2" } }], []])).toMatchObject({ i: { 0: "anfrage:1", 2: ["ln:1", "ln:2"] }, p: { 0: ["m1"] } });
+  });
+  it("Schalter aus : der Teil liefert leer, nicht nichts ; sonst sagt die Stadt « nicht gelesen » und legt ihre Lesung nicht mehr ab", async () => {
+    schalterLeserSetzen(() => ({})); const r = await teil.rechne({ D1: { o: [] }, DINGE: [] }); for (const w of teil.liefert) expect(r[w]).not.toBe(undefined); expect(r.Z_loesen).toBe(null); schalterLeserSetzen(null);
   });
   it("fragen : die Knöpfe sofort, danach wer schon erinnert hat", async () => {
     const E = empfangNeu({ wer: () => W, darf: () => true, erinnert: async (u, l) => ({ [l[0]]: { wort: "erinnert, 23:12" } }) }), l = await ruf(E, { art: "loesung-lesen", nr: 1, ursache: "beleg", dinge: D });
@@ -35,6 +39,11 @@ describe("Die Stadt löst · die Post", () => {
   });
   it("die Zeile der Stadt nennt ihre Meldungen und den Tag der Schicht ; eine Frist ist kein Tag", () => {
     const f = loesenForm({ o: [{ z: "x" }, { z: "w" }, { z: "w" }] }, [[{ o: { id: "signal:1", auch: ["signal:1", "signal:2"], links: ["schicht:2026-12-28:3-1"] } }], [{ o: { id: "signal:3", frist: "2026-12-30", links: ["schicht:2026-12-28:3-1", "schicht:2026-12-28:3-2"] } }], [{ o: { id: "schicht:2026-12-28:0-6" } }]]);
-    expect(f.a).toEqual({ 0: ["signal:1", "signal:2"] }); expect(f.t).toEqual({ 0: "2026-12-29", 2: "2027-01-03" });
+    expect(f.a).toEqual({ "signal:1": ["signal:1", "signal:2"] }); expect(f.t).toEqual({ 0: "2026-12-29", 2: "2027-01-03" });
+  });
+  it("eine lange Karte : die Seite hört alle 20 Sekunden, dass es läuft ; ein Ziel kommt als Adresse, ein fremdes nicht", async () => {
+    vi.useFakeTimers(); try { let los; const E = empfangNeu({ wer: () => W, darf: () => true, tun: () => new Promise((r) => { los = r; }) }), l = []; const p = E({ kanal: KANAL, v: 1, art: "loesung-tun", nr: 1, ursache: "beleg", loesung: "x", dinge: D }, (m) => l.push(m));
+      await vi.advanceTimersByTimeAsync(45000); expect(l.map((m) => m.art)).toEqual(["loesung-laeuft", "loesung-laeuft"]); los({ ok: false, getan: [], nicht: [], text: "Als Nächstes", namen: [], oeffnen: { text: "Im Lohn ansehen", view: "lohnauto", lohnSeg: "pruefung" } }); await p; await vi.advanceTimersByTimeAsync(60000);
+      expect(l).toHaveLength(3); expect(l[2].oeffnen).toMatchObject({ text: "Im Lohn ansehen", seg: "pruefung" }); expect(l[2].oeffnen.pfad).toMatch(/^\//); } finally { vi.useRealTimers(); }
   });
 });

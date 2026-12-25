@@ -71,8 +71,9 @@ export function mitAusfall(g, r, nameVon, weeks = []) {
   return aus.length ? { ...g, faelltAus: [...(g.faelltAus || []), ...aus] } : g;
 }
 /** Le message de la feuille, une fois le geste fait : « Zuerst die Abwesenheit eintragen » n'est plus à faire, la chaîne vient de l'inscrire. */
+// 25.12. (vu au banc) : « Im Wochenplan eintragen: … » aussi. Le geste vient d'y mettre la personne ; l'Einsatzleitung recevait une Aufgabe pour du travail déjà fait. Ce qui n'a pas pu entrer est dit à part (`selbst`).
 export function ohneAbwesenheitSchritt(g) {
-  return g && Array.isArray(g.offen) ? { ...g, offen: g.offen.filter((x) => !(x && /^Zuerst die Abwesenheit/.test(String(x.text || "")))) } : g;
+  return g && Array.isArray(g.offen) ? { ...g, offen: g.offen.filter((x) => !(x && /^(Zuerst die Abwesenheit|Im Wochenplan eintragen:)/.test(String(x.text || "")))) } : g;
 }
 
 /**

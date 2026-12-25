@@ -1,6 +1,7 @@
 // ============================================================
 //  START-DIFFERENZ 24.12.2026 — après une mise en ligne, le téléphone ne recharge que la différence.
-//  Sur le VRAI public/sw.js, la VRAIE porte (workers/assets-tor.js), la VRAIE reprise (scripts/deploy-alte-assets.mjs).
+//  Sur le VRAI public/sw.js, le VRAI Worker (workers/assets-tor.js), la VRAIE reprise (scripts/deploy-alte-assets.mjs).
+//  25.12.2026 : la différence sort du service de fichiers (/delta/), jamais du Worker (100 000 appels par jour, puis 429).
 // ============================================================
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import crypto from "node:crypto";
@@ -8,9 +9,9 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import zlib from "node:zlib";
-import tor, { deltaVon } from "../../../workers/assets-tor.js";
+import tor from "../../../workers/assets-tor.js";
 import { deltaName, deltaStaemme, deltaSchreiben, deltaDatei } from "../../../scripts/lib/asset-delta.mjs";
-import { uebernehmen, zuUebernehmen, deltaStaemmeAusSw, DELTA_GENERATIONEN } from "../../../scripts/deploy-alte-assets.mjs";
+import { uebernehmen, zuUebernehmen, deltaStaemmeAusSw, deltaAusConfig, aufraeumen, DELTA_GENERATIONEN } from "../../../scripts/deploy-alte-assets.mjs";
 import { maVorrat, MARKE, MARKE_BUILD, MARKE_DELTA } from "../../../scripts/lib/ma-vorrat.mjs";
 import { hartNeuLaden } from "../../lib/hartNeuLaden.js";
 
@@ -53,16 +54,15 @@ function bauen(gross, nr) {
   return Object.keys(f)[0];
 }
 const ASSETS = (dir) => ({ async fetch(r) { const f = path.join(dir, new URL(typeof r === "string" ? r : r.url).pathname); return fs.existsSync(f) && fs.statSync(f).isFile() ? new Response(fs.readFileSync(f), { status: 200 }) : new Response("<!doctype html>", { status: 200, headers: { "content-type": "text/html" } }); } });
-/** Le site publié, vu par un navigateur : il demande en br et ouvre ce qui est compressé. */
-const site = (dir, an = "an") => async (u) => {
-  const url = new URL(typeof u === "string" ? u : u.url, BASIS); const env = { ASSETS: ASSETS(dir), ASSETS_OHNE_LUECKE: "an", ASSETS_BROTLI_1221: "an", ASSETS_DELTA_1224: an };
-  if (!url.pathname.startsWith("/assets/")) return env.ASSETS.fetch(new Request(url));
-  const r = await tor.fetch(new Request(url, { headers: { "accept-encoding": "gzip, br" } }), env);
-  return r.headers.get("content-encoding") === "br" ? new Response(zlib.brotliDecompressSync(Buffer.from(await r.arrayBuffer())), { status: r.status, headers: r.headers }) : r;
+/** Le site publié, comme Cloudflare le sert : un fichier qui existe sort directement ; seul un fichier ABSENT réveille le Worker (compté). */
+const site = (dir, zaehler = { worker: 0 }) => async (u) => {
+  const url = new URL(typeof u === "string" ? u : u.url, BASIS), env = { ASSETS: ASSETS(dir), ASSETS_OHNE_LUECKE: "an", ASSETS_BROTLI_1221: "an" };
+  const f = path.join(dir, url.pathname); if (fs.existsSync(f) && fs.statSync(f).isFile()) return env.ASSETS.fetch(new Request(url));
+  zaehler.worker++; return tor.fetch(new Request(url, { headers: { "accept-encoding": "gzip, br" } }), env);
 };
-async function pose(gross, nr) {
+async function pose(gross, nr, delta = true) {
   const name = bauen(gross, nr); let r = null;
-  if (fs.existsSync(live)) r = await uebernehmen({ dist, basis: BASIS, holen: site(live) });
+  if (fs.existsSync(live)) r = await uebernehmen({ dist, basis: BASIS, holen: site(live), delta });
   fs.rmSync(live, { recursive: true, force: true }); fs.cpSync(dist, live, { recursive: true });
   return { name, r };
 }
@@ -90,38 +90,59 @@ describe("② de la publication au téléphone", () => {
     const A = await pose(a, 1), B = await pose(b, 2);
     expect(B.r.deltas).toEqual([deltaDatei(B.name, abdruck(a))]);
     const klein = fs.statSync(path.join(live, B.r.deltas[0])).size;
-    expect(klein).toBeLessThan(zlib.brotliCompressSync(b).length / 2);
-    const w = worker({ staemme: ["geteilt.js"], da: { [A.name]: a }, netz: site(live) });
+    expect(klein).toBeLessThan(zlib.brotliCompressSync(b).length / 2); const n = { worker: 0 };
+    const w = worker({ staemme: ["geteilt.js"], da: { [A.name]: a }, netz: site(live, n) });
     const res = await w.assetHolen(BASIS + B.name);
     expect(Buffer.from(await res.arrayBuffer()).equals(b)).toBe(true);
     expect(res.headers.get("content-type")).toMatch(/javascript/);
     expect(res.headers.get("x-josan-delta")).toBe(null);
     expect(res.headers.get("cache-control")).toContain("immutable");
-    expect(w.fetch).toHaveBeenCalledTimes(1);   // une seule question
+    expect(w.fetch.mock.calls.map((c) => c[0])).toEqual(["/delta/liste.json", B.r.deltas[0]]);   // la liste, puis la différence ; jamais le fichier entier
+    expect(n.worker).toBe(0);
   });
   it("trois versions de retard : la différence depuis SA version", async () => {
     const p = [paket("a"), paket("bb", "function x1(){}"), paket("c", "function x2(){}"), paket("dd", "function x3(){}")]; const n = [];
     for (let i = 0; i < 4; i++) n.push((await pose(p[i], i)).name);
     const w = worker({ staemme: ["geteilt.js"], da: { [n[0]]: p[0] }, netz: site(live) });
     expect(Buffer.from(await (await w.assetHolen(n[3])).arrayBuffer()).equals(p[3])).toBe(true);
-    expect(w.fetch.mock.calls.length).toBe(1);
+    expect(w.fetch.mock.calls.length).toBe(2);
   });
   it("une copie abîmée sur l'appareil : l'empreinte ne va pas, le fichier entier est demandé", async () => {
     const a = paket("q"), b = paket("Zz", "function neu(){}"); const A = await pose(a, 1), B = await pose(b, 2);
     const kaputt = Buffer.from(a); kaputt[5000] ^= 1;
     const w = worker({ staemme: ["geteilt.js"], da: { [A.name]: kaputt }, netz: site(live) });
     expect(Buffer.from(await (await w.assetHolen(B.name)).arrayBuffer()).equals(b)).toBe(true);
-    expect(w.fetch.mock.calls.map((c) => new URL(c[0], BASIS).search)).toEqual(["?von=" + abdruck(a), ""]);
+    expect(w.fetch.mock.calls.map((c) => new URL(c[0], BASIS).search)).toEqual(["", "", ""]); expect(w.fetch.mock.calls.at(-1)[0]).toBe(B.name);
   });
-  it("version inconnue du serveur, ou clé du Worker sur « aus » : le fichier entier dans la même réponse", async () => {
-    const a = paket("q"), b = paket("Zz"); const A = await pose(a, 1), B = await pose(b, 2);
-    for (const [da, an] of [[{ "/assets/geteilt-FREMD000.js": a }, "an"], [{ [A.name]: a }, "aus"]]) {
-      const w = worker({ staemme: ["geteilt.js"], da, netz: site(live, an) });
-      expect(Buffer.from(await (await w.assetHolen(B.name)).arrayBuffer()).equals(b)).toBe(true);
-      expect(w.fetch).toHaveBeenCalledTimes(1);
+  it("version inconnue du serveur, ou clé ASSETS_DELTA_1224 sur « aus » à la publication : la liste le dit, le fichier entier", async () => {
+    const a = paket("q"), b = paket("Zz"), n = { worker: 0 }; await pose(a, 1); let B = await pose(b, 2);
+    const fragen = async (da) => { const w = worker({ staemme: ["geteilt.js"], da, netz: site(live, n) }); expect(Buffer.from(await (await w.assetHolen(B.name)).arrayBuffer()).equals(b)).toBe(true); return w.fetch.mock.calls.map((c) => c[0]); };
+    expect(await fragen({ "/assets/geteilt-FREMD000.js": a })).toEqual(["/delta/liste.json", B.name]);
+    fs.rmSync(live, { recursive: true, force: true }); const A = await pose(a, 1); B = await pose(b, 2, false);
+    expect(B.r.deltas).toEqual([]); expect(await fragen({ [A.name]: a })).toEqual(["/delta/liste.json", B.name]); expect(n.worker).toBe(0);
+  });
+  it.each([429, 404, 500, "html", "tot", "haengt"])("/delta/ répond %s : l'app s'ouvre avec le fichier entier", async (was) => {
+    const a = paket("q"), b = paket("Zz"); const A = await pose(a, 1), B = await pose(b, 2), echt = site(live);
+    for (const wo of ["/delta/", "/delta/geteilt"]) {   // tout /delta/ refusé, puis la liste lue et la différence refusée
+      vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+      try {
+        const w = worker({ staemme: ["geteilt.js"], da: { [A.name]: a }, netz: async (u) => { if (!String(u).startsWith(wo)) return echt(u); if (was === "tot") throw new TypeError("Failed to fetch"); if (was === "haengt" && wo === "/delta/") return new Promise(() => {}); return was === "html" ? new Response("<!doctype html>", { headers: { "content-type": "text/html" } }) : new Response("Too many requests", { status: typeof was === "number" ? was : 503 }); } });
+        const r = w.assetHolen(B.name); await vi.advanceTimersByTimeAsync(3100);
+        expect(Buffer.from(await (await r).arrayBuffer()).equals(b)).toBe(true); expect(w.fetch.mock.calls.at(-1)[0]).toBe(B.name);
+      } finally { vi.useRealTimers(); }
     }
   });
-  it("rien en cache, ou petit fichier : la demande d'hier, sans « ?von »", async () => {
+  it("trente gros fichiers d'un coup : la liste une seule fois, et le Worker jamais", async () => {
+    const a = paket("q"), b = paket("Zz"); const A = await pose(a, 1), B = await pose(b, 2), n = { worker: 0 };
+    const w = worker({ staemme: ["geteilt.js"], da: { [A.name]: a }, netz: site(live, n) });
+    await Promise.all(Array.from({ length: 30 }, () => w.assetHolen(B.name)));
+    expect(w.fetch.mock.calls.filter((c) => c[0] === "/delta/liste.json")).toHaveLength(1); expect(n.worker).toBe(0);
+  });
+  it("un téléphone qui ne sait pas ouvrir gzip : la demande d'avant, rien de plus", async () => {
+    const a = paket("q"), b = paket("Zz"); const A = await pose(a, 1), B = await pose(b, 2); vi.stubGlobal("DecompressionStream", undefined);
+    try { const w = worker({ staemme: ["geteilt.js"], da: { [A.name]: a }, netz: site(live) }); await w.assetHolen(B.name); expect(w.fetch.mock.calls.map((c) => c[0])).toEqual([B.name]); } finally { vi.unstubAllGlobals(); }
+  });
+  it("rien en cache, ou petit fichier : la demande d'hier, sans la liste", async () => {
     const w = worker({ staemme: ["geteilt.js"], da: { "/assets/klein-AAAAAAAA.js": Buffer.from("1") }, netz: async () => new Response("ok") });
     await w.assetHolen("/assets/geteilt-BBBBBBBB.js"); await w.assetHolen("/assets/klein-BBBBBBBB.js");
     expect(w.fetch.mock.calls.map((c) => c[0])).toEqual(["/assets/geteilt-BBBBBBBB.js", "/assets/klein-BBBBBBBB.js"]);
@@ -144,17 +165,15 @@ describe("② de la publication au téléphone", () => {
   });
 });
 
-describe("③ la porte", () => {
-  const q = (u, h = { "accept-encoding": "br" }, m = "GET") => deltaVon(new Request(BASIS + u, { headers: h, method: m }), true);
-  it("seulement un GET en br, avec des empreintes bien formées, trois au plus", () => {
-    expect(q("/assets/a-BBBBBBBB.js?von=AAAAAAAA.CCCCCCCC")).toEqual(["AAAAAAAA", "CCCCCCCC"]);
-    expect(q("/assets/a-BBBBBBBB.js?von=../../x")).toEqual([]);
-    expect(q("/assets/a-BBBBBBBB.js?von=AAAAAAAA.AAAAAAAA.AAAAAAAA.AAAAAAAA")).toEqual([]);
-    expect(q("/assets/a-BBBBBBBB.js?von=AAAAAAAA", { "accept-encoding": "gzip" })).toEqual([]);
-    expect(q("/assets/a-BBBBBBBB.js?von=AAAAAAAA", { "accept-encoding": "br", range: "bytes=0-1" })).toEqual([]);
-    expect(q("/assets/a-BBBBBBBB.js")).toEqual([]);
+describe("③ rien ne passe par le Worker", () => {
+  it.each(["wrangler.jsonc", "wrangler.staging.jsonc"])("%s : clé « an », et aucun fichier devant lequel le Worker tourne", (f) => {
+    const w = fs.readFileSync(path.join(RACINE, f), "utf8"); expect(deltaAusConfig(w)).toBe(true); expect(deltaAusConfig(w.replace('"ASSETS_DELTA_1224": "an"', '"ASSETS_DELTA_1224": "aus"'))).toBe(false); expect(w).not.toMatch(/"run_worker_first"/);
   });
-  it.each(["wrangler.jsonc", "wrangler.staging.jsonc"])("%s : la clé est « an »", (f) => { expect(fs.readFileSync(path.join(RACINE, f), "utf8")).toMatch(/"ASSETS_DELTA_1224":\s*"an"/); });
+  it("la liste existe toujours, même sans publication préparée, et n'est jamais gardée en copie", () => {
+    expect(JSON.parse(fs.readFileSync(path.join(RACINE, "public/delta/liste.json"), "utf8"))).toEqual({});
+    expect(fs.readFileSync(path.join(RACINE, "public/_headers"), "utf8")).toMatch(/^\/delta\/liste\.json\n\s+Cache-Control: no-store/m);
+    bauen(paket("q"), 1); aufraeumen(dist); expect(fs.readFileSync(path.join(dist, "delta/liste.json"), "utf8")).toBe("{}");
+  });
 });
 
 describe("④ la reprise à la publication", () => {

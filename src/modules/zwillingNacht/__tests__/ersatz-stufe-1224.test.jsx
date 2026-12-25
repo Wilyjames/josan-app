@@ -56,13 +56,21 @@ describe("② l'exécuteur : la main du « Ja », ou rien", () => {
     expect(a.art).toBe("plan.ersatz"); expect(a.werte).toEqual({ weekTag: E.weekTag, block: 0, tag: 1, pi: 2, abwesender: "Person eins", ersatz: "Person zwei", ersatzMaId: "p2" });
     expect(H.handAusfuehren).toHaveBeenCalledTimes(1); expect(H.handAusfuehren.mock.calls[0][1]).toEqual({ ja: true });
   });
-  for (const [stand, satz] of [[STAND.veraltet, NICHT_GESCHRIEBEN.veraltet], [STAND.ohneRecht, NICHT_GESCHRIEBEN.ohne_recht], [STAND.gesperrt, NICHT_GESCHRIEBEN.gesperrt], [STAND.nichtGelesen, NICHT_GESCHRIEBEN.nicht_gelesen], [STAND.fehlt, NICHT_GESCHRIEBEN.angabe_fehlt], [STAND.unbekannt, NICHT_GESCHRIEBEN.sonst]]) {
+  for (const [stand, satz] of [[STAND.veraltet, NICHT_GESCHRIEBEN.veraltet], [STAND.ohneRecht, NICHT_GESCHRIEBEN.ohne_recht], [STAND.gesperrt, NICHT_GESCHRIEBEN.sonst], [STAND.nichtGelesen, NICHT_GESCHRIEBEN.nicht_gelesen], [STAND.fehlt, NICHT_GESCHRIEBEN.angabe_fehlt], [STAND.unbekannt, NICHT_GESCHRIEBEN.sonst]]) {
     it(`« ${stand} » : rien n'est écrit, la phrase fixe le dit`, async () => {
       const H = hand({ plan: stand });
       const f = await ersatzTun(E, { hand: H, stand: STANDW }).catch((x) => x);
       expect(f.sagbar).toBe(true); expect(f.message).toBe(satz); expect(H.handAusfuehren).not.toHaveBeenCalled();
     });
   }
+  it("« gesperrt » dit laquelle de ses raisons, sans nom ; les mots sont ceux de la main de l'app, un mois clos vient du serveur", async () => {
+    const { genauWarum } = await import("../ersatzTun.js"), { ersatz } = await import("../../planspiel1215/host/plan1222/hand/handgriffe/plan.js");
+    const w = { weekTag: "KW", abwesender: "Person eins", ersatz: "Person zwei", ersatzMaId: "p2" }, l = { abwesender: "Person eins", datum: "2026-12-22", funktion: "" }, krank = [{ typ: "krank", status: "genehmigt", name: "Person eins", maId: "p1", von: "2026-12-22", bis: "2026-12-22" }];
+    const f = (o) => ({ fenster: () => ({ updateWeek: () => {}, week: { tag: "KW", monday: "2026-12-21" }, stammdaten: { mitarbeiter: [{ id: "p1", name: "Person eins" }, { id: "p2", name: "Person zwei" }] }, antraege: krank, darf: () => ({ erlaubt: false, gruende: [{ text: "Urlaub genehmigt" }] }), ...o }) });
+    expect(genauWarum("gesperrt", ersatz.pruefen(w, l, f({})))).toBe("nicht_planbar"); expect(genauWarum("gesperrt", ersatz.pruefen(w, l, f({ antraege: [] })))).toBe("ohne_abwesenheit"); expect(genauWarum("gesperrt", ersatz.pruefen(w, { abwesender: "" }, f({})))).toBe("angabe_fehlt");
+    expect(genauWarum("gesperrt", ersatz.pruefen(w, { ...l, abwesender: "Person drei" }, f({})).veraltet)).toBe("veraltet"); expect(genauWarum("fehler", "Monat 2026-12 ist abgeschlossen — keine Änderung mehr möglich.")).toBe("monat_zu");
+    expect(genauWarum("gesperrt", "Etwas Neues")).toBe("sonst"); expect(genauWarum("ohne_recht", "ist abgeschlossen")).toBe("ohne_recht");
+  });
   it("une personne n'est plus dans les Stammdaten, ou la case manque : la main n'est même pas appelée", async () => {
     const H = hand();
     expect((await ersatzTun({ ...E, ersatzMaId: "weg" }, { hand: H, stand: STANDW }).catch((x) => x)).message).toBe(NICHT_GESCHRIEBEN.person);
@@ -301,7 +309,7 @@ describe("⑥ le délai suit le début de la Schicht (COORD, 24.12. 20:15)", () 
     const l = await eiltLesen(schon, { jetzt: spaet.jetzt, teile: async () => T() }); expect(l.length).toBe(1); expect(l[0].wer).toBe("Person eins"); expect(l[0].satz).toMatch(/heute um 14:00 Uhr/); expect(l[0].ersatz).toHaveLength(1); expect(l[0].ersatz[0]).toMatch(/^Person \S+ springt ein · .*14–/);
     expect(await eiltLesen(schon, { jetzt: spaet.jetzt, teile: async () => T([], 3) })).toEqual([]);
     expect(await eiltLesen(schon, { jetzt: spaet.jetzt, teile: async () => T([{ schluessel: `ersatz:${E.weekTag}:0:1:2:p2` }]) })).toEqual([]);
-    const html = renderToStaticMarkup(<ErsatzEiltBild liste={l} onPlan={() => {}} />); expect(html).toMatch(/ersatz-eilt-uebernehmen/); expect(html).toContain("springt ein"); expect(html).toContain(">Ansehen<"); expect(renderToStaticMarkup(<ErsatzEiltBild liste={[]} />)).toBe("");
+    const html = renderToStaticMarkup(<ErsatzEiltBild liste={l} onPlan={() => {}} />); expect(html).toMatch(/ersatz-eilt-uebernehmen/); expect(html).toContain("springt ein"); expect(html).toContain(">Ersatzplan ansehen<"); expect(renderToStaticMarkup(<ErsatzEiltBild liste={[]} />)).toBe("");
   });
   it("aucun poste ouvert à temps : jamais écrit après le début de la Schicht", async () => {
     const H = hand(), f = await ersatzTun(E, { hand: H, stand: STANDW, woche: WOCHE, jetzt: B + 1 }).catch((x) => x);
@@ -327,5 +335,35 @@ describe("la carte « Ersatz jetzt entscheiden » agit elle-même", () => {
     const nein = async (c) => { if (c.n === 2) throw Object.assign(new Error("Nichts geschrieben: Grund."), { sagbar: true }); return { ketteId: "k1" }; }; expect((await eiltEinsetzen(x, { tun: nein })).fehler).toBe("Nur 1 von 2 Schichten sind besetzt. Nichts geschrieben: Grund.");
     const zu = []; expect(await eiltZuruecknehmen(r.erg, { zurueck: async (c) => { zu.push(c.n); } })).toEqual({ rest: [], fehler: "" }); expect(zu).toEqual([2, 1]);
     const h = await eiltZuruecknehmen(r.erg, { zurueck: async (c) => { if (c.n === 1) throw new Error("x"); } }); expect(h.rest).toHaveLength(1); expect(h.fehler).toBeTruthy();
+  });
+  // ordre du Chef de 23:08 : « des alternatives proposées, un bouton et ça va »
+  it("deux autres noms au plus, aussi bien couverts, jamais deux fois le même ; un clic sur un nom inscrit cette personne", async () => {
+    const { andereWege } = await import("../probe.js"), o = (id, offen = 0) => ({ titel: id, lage: { minutenOffen: offen }, aktionen: id ? [{ art: "plan.ersatz", werte: { ersatzMaId: id } }] : [] });
+    expect(andereWege("person", [o("a"), o("a"), o("b", 60), o("c"), o("c"), o(""), o("d"), o("e")]).map((x) => [x.nr, x.titel])).toEqual([[3, "c"], [6, "d"]]); expect(andereWege("person", [o(""), o("b")])).toEqual([]); expect(andereWege("haus", [o("a"), o("b")])).toEqual([]);
+    const y = { ...x, andere: [{ ersatzName: "Person drei", ersatz: ["Person drei springt ein"], eilt: [] }] }, h = bild({ liste: [y] }); expect(h).toMatch(/ersatz-eilt-andere"[^>]*aria-label="Person drei einsetzen"[^>]*>Person drei</); expect(h).toContain("Oder jemand anderes einsetzen"); expect(bild()).not.toContain("Oder jemand anderes");
+    const g = bild({ liste: [], lauf: { [x.key]: { stand: "getan", x: y, statt: y.andere[0] } } }); expect(g).toContain("Person drei springt ein"); expect(g).not.toContain("Person zwei");
+  });
+  it("repris, puis réglé ailleurs (la feuille) : la vieille carte ne reste pas", () => {
+    const lauf = { [x.key]: { stand: "zurueck", x, runde: 2 } }; expect(bild({ liste: [], lauf, runde: 2 })).toContain("Person zwei einsetzen"); expect(bild({ liste: [], lauf, runde: 3 })).toBe("");
+  });
+  it("les mêmes Schichten seulement : un autre chemin qui ne couvre pas la Schicht pressée n'est pas proposé", async () => {
+    const plan = { art: "person", id: "p1", key: "person:p1", tag: "2026-12-22", bis: "2026-12-22", option: { aktionen: [{ art: "plan.ersatz", werte: { weekTag: E.weekTag, block: 0, tag: 1, pi: 2, ersatzMaId: "p2" } }] } };
+    const schon = (andere) => ({ gelesen: true, plaene: [{ ...plan, andere }], stand: { weeks: [WOCHE], ...STANDW } }), jetzt = berlinMs("2026-12-22", "11:30"), wie = (o) => ({ nr: 1, aktionen: plan.option.aktionen.map((a) => (a.art === "plan.ersatz" ? { ...a, werte: { ...a.werte, ...o } } : a)) });
+    const l0 = eiltAus(schon([]), { jetzt }); expect(l0[0].andere).toBe(undefined);
+    expect(eiltAus(schon([wie({ ersatzMaId: "p9" })]), { jetzt })[0].andere[0].eilt[0].ctx.ersatzMaId).toBe("p9"); expect(eiltAus(schon([wie({ ersatzMaId: "p9", pi: 7 })]), { jetzt })[0].andere).toBe(undefined);
+  });
+  it("la feuille : les autres noms ; fait : la phrase et « Rückgängig », sans « Übernehmen » ; annoncé : on peut encore choisir quelqu'un d'autre", async () => {
+    const { SofortBild } = await import("../Sofort.jsx"), { andereNamen } = await import("../sofort.js"), sicht = { zustand: "bereit", titel: "Ersatzplan", satz: "Alter Plan.", karte: null, kannNehmen: true, andere: [{ nr: 3, art: "person", name: "Person drei" }] }, f = (o) => renderToStaticMarkup(<SofortBild sicht={sicht} onAndere={los} onGetanZurueck={los} {...o} />);
+    expect(f()).toMatch(/ersatzplan-andere"[^>]*aria-label="Person drei einsetzen"[^>]*>Person drei</); expect(f({ ankuendigung: "Angekündigt", onAbsagen: los })).toContain("Person drei einsetzen"); const g = f({ getan: { name: "Person drei", erg: [1] } }); expect(g).toContain("ist eingesetzt"); expect(g).not.toContain("Alter Plan."); expect(g).toContain("Rückgängig"); expect(g).not.toContain("Übernehmen"); expect(g).not.toContain("Person drei einsetzen");
+    const a = (id) => ({ nr: 1, aktionen: [{ art: "fahrzeug.zuordnen", werte: { fahrzeugId: id } }] }); expect(andereNamen({ art: "fahrzeug", andere: [a("f1"), a("f2")] }, { fahrzeug: (id) => (id === "f1" ? "M-XX 1" : "") })).toEqual([{ nr: 1, art: "fahrzeug", name: "M-XX 1" }]);
+  });
+  it("la feuille : le bouton dit qui, et l'inscrit ; un véhicule, deux personnes, un autre geste ou un nom inconnu : « Übernehmen » reste", async () => {
+    const { SofortBild } = await import("../Sofort.jsx"), { direktWeg } = await import("../sofort.js"), e = (id) => ({ art: "plan.ersatz", werte: { ersatzMaId: id } }), name = (id) => ({ p1: "Person eins", p2: "Person zwei" })[id] || "";
+    const w = (aktionen, art = "person") => direktWeg({ art, option: { aktionen } }, { name });
+    expect(w([e("p1"), e("p1"), { art: "unterkunft.belegen" }, { art: "plan.senden" }])).toEqual({ nr: 0, art: "person", name: "Person eins" });
+    for (const nein of [w([e("p1"), e("p2")]), w([e("p1"), { art: "fahrzeug.zuordnen" }]), w([e("weg")]), w([]), w([e("p1")], "fahrzeug"), direktWeg({ art: "person" }), direktWeg(null)]) expect(nein).toBe(null);
+    const sicht = { zustand: "bereit", titel: "Ersatzplan", satz: "Plan.", karte: null, kannNehmen: true, direkt: { nr: 0, art: "person", name: "Person eins" } }, f = (o) => renderToStaticMarkup(<SofortBild sicht={sicht} onAndere={los} {...o} />);
+    expect(f()).toMatch(/btn-prim"[^>]*ersatzplan-uebernehmen"[^>]*>Person eins einsetzen</); expect(f()).not.toContain("Übernehmen"); expect(f({ getan: { name: "Person eins", erg: [], laeuft: true } })).toMatch(/ersatzplan-uebernehmen" disabled=""/); expect(f({ getan: { name: "Person eins", erg: [], laeuft: true } })).not.toContain("Zurückgenommen");
+    expect(f({ sicht: { ...sicht, direkt: null } })).toMatch(/ersatzplan-uebernehmen"[^>]*>Übernehmen</);
   });
 });

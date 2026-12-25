@@ -35,7 +35,7 @@ const BUILD = "__BUILD__";
 //  dont l'onglet tourne encore sur le build précédent garde ainsi ses
 //  fichiers ; c'est le build d'il y a trois semaines qui part.
 // ---------------------------------------------------------------------------
-const MAX_ASSETS = 460; // 23.12.2026 : relevée à 460, même règle (401 fichiers après la réunion avec les écrans du Zwilling, de Smart et de Josan). 17.12.2026 : relevée à 400 sur ordre de la Chefin (écrans V2) ; avant : 140. 04.11.2026 (train 5) : 121 fichiers après les écrans de l’audit (Meine Unterschriften, Konto umhängen, Zentrale Mein Konto) — borne relevée, même règle.
+const MAX_ASSETS = 540; // 25.12.2026 : relevée à 540, même règle (461 fichiers après la réunion avec les boutons du Zwilling : la construction du train 42 s’arrêtait). 23.12.2026 : relevée à 460, même règle (401 fichiers après la réunion avec les écrans du Zwilling, de Smart et de Josan). 17.12.2026 : relevée à 400 sur ordre de la Chefin (écrans V2) ; avant : 140. 04.11.2026 (train 5) : 121 fichiers après les écrans de l’audit (Meine Unterschriften, Konto umhängen, Zentrale Mein Konto) — borne relevée, même règle.
 const BUILD_ASSETS = [] /*__BUILD_ASSETS__*/;   // audit2 perf P3 (10.11.2026) : les fichiers /assets/ de CE build, écrits au build (scripts/lib/ma-vorrat.mjs) — le ménage ne les retire qu'en dernier. Sans liste (dev, banc) : la règle d'avant, les plus anciens d'abord.
 /** Décision pure — quelles URL retirer pour repasser sous la borne. */
 function zuVielAssets(urls, max, behalten, vorlagen) {
@@ -59,11 +59,12 @@ async function beschneideCache() {
 //  24.12.2026 · START-DIFFERENZ — APRÈS UNE MISE EN LIGNE, SEULEMENT LA DIFFÉRENCE (docs/schalter/start-differenz-1224.md).
 //
 //  Un gros fichier change de nom à chaque version (geteilt-<empreinte>.js) alors que presque tout y est pareil : ~4 Mo
-//  rechargés au premier démarrage. L'appareil a encore l'ancien. On demande donc le neuf en disant ce qu'on a déjà
-//  (« ?von=<empreintes> ») ; la porte (workers/assets-tor.js) rend la différence si elle existe (en-tête x-josan-delta),
-//  sinon le fichier entier, dans la MÊME réponse : jamais une question de plus. Le fichier refait est contrôlé par son
-//  empreinte SHA-256 ; au moindre écart, le fichier entier est demandé comme avant.
-//  Le petit fichier est écrit par scripts/lib/asset-delta.mjs, à la publication (scripts/deploy-alte-assets.mjs).
+//  rechargés au premier démarrage. L'appareil a encore l'ancien. La publication pose à côté du neuf de petits fichiers
+//  « /delta/<neuf>.von-<empreinte>.gz » et leur liste (/delta/liste.json) : on ne demande que ce qui existe. Tout part du
+//  service de fichiers de Cloudflare, jamais du Worker (25.12.2026 : « ?von= » passait par lui, 100 000 appels par jour,
+//  puis 429 et l'app ne s'ouvrait plus). Liste ou différence absente, lente, refusée (404, 429), fausse, ou téléphone qui
+//  ne sait pas ouvrir gzip : le fichier entier, comme avant. Le fichier refait est contrôlé par son empreinte SHA-256.
+//  Les petits fichiers sont écrits par scripts/lib/asset-delta.mjs, à la publication (scripts/deploy-alte-assets.mjs).
 // ---------------------------------------------------------------------------
 const DELTA_STAEMME = [] /*__DELTA_STAEMME__*/;   // les gros fichiers de ce build, sans leur empreinte (écrit au build, scripts/lib/ma-vorrat.mjs)
 /** Pur — « …/assets/geteilt-BHY4txUl.js » → { stamm: "geteilt.js", marke: "BHY4txUl" } pour un gros fichier ; null sinon. */
@@ -102,30 +103,46 @@ async function deltaBauen(alt, delta) {
   for (let q = 0; q < 32; q++) if (ist[q] !== soll[q]) throw new Error("Abdruck");
   return neu;
 }
+const DELTA_LISTE = "/delta/liste.json", DELTA_FRIST_MS = 3000;   // une liste qui traîne ne retient pas l'ouverture
+let deltaListe = null, deltaListeUm = 0;
+/** { "/assets/geteilt-<neuf>.js": ["<empreinte ancienne>", …] } de la version en ligne ; {} quand elle n'est pas là. Une question par minute au plus, partagée par tous les fichiers. */
+function deltaListeLesen() {
+  if (deltaListe && Date.now() - deltaListeUm < 60000) return deltaListe;
+  deltaListeUm = Date.now(); let uhr;
+  const lesen = fetch(DELTA_LISTE, { cache: "no-store" }).then((r) => (r && r.ok ? r.json() : {})).then((l) => (l && typeof l === "object" ? l : {}));
+  deltaListe = Promise.race([lesen, new Promise((r) => { uhr = setTimeout(() => r({}), DELTA_FRIST_MS); })]).catch(() => ({})).then((l) => { clearTimeout(uhr); return l; });
+  return deltaListe;
+}
+/** Le contenu d'une réponse, gzip ouvert (un serveur qui l'annonce en « content-encoding » l'a déjà fait ouvrir par le navigateur). */
+async function deltaLesen(res) {
+  const b = new Uint8Array(await res.arrayBuffer()); if (b[0] !== 31 || b[1] !== 139) return b;
+  return new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer());
+}
 /** `fetch` d'un fichier de /assets/ : la différence quand l'appareil a une version précédente, sinon le fichier entier. */
 async function assetHolen(req, init) {
   const url = typeof req === "string" ? req : req.url;
   const ziel = deltaTeile(url);
-  if (!ziel) return fetch(req, init);
-  let vorlagen = [];
+  if (!ziel || typeof DecompressionStream !== "function") return fetch(req, init);
   try {
     const c = await caches.open(CACHE);
-    vorlagen = (await c.keys()).filter((r) => { const t = deltaTeile(r.url); return t && t.stamm === ziel.stamm && t.marke !== ziel.marke; }).slice(-3).reverse();
+    const vorlagen = (await c.keys()).filter((r) => { const t = deltaTeile(r.url); return t && t.stamm === ziel.stamm && t.marke !== ziel.marke; }).reverse();
     if (!vorlagen.length) return fetch(req, init);
-    const res = await fetch(url + "?von=" + vorlagen.map((r) => deltaTeile(r.url).marke).join("."), init);
-    const von = res && res.headers.get("x-josan-delta");
-    if (!res || !res.ok) return res;
-    const kopf = new Headers(res.headers); for (const h of ["x-josan-delta", "content-encoding", "content-length", "vary", "etag"]) kopf.delete(h);
-    if (!von) return new Response(res.body, { status: 200, headers: kopf });   // le fichier entier ; sans l'adresse « ?von= » (c'est celle de la demande qui compte pour ses imports)
-    const alt = await c.match(vorlagen.find((r) => deltaTeile(r.url).marke === von));
-    const neu = await deltaBauen(new Uint8Array(await alt.arrayBuffer()), new Uint8Array(await res.arrayBuffer()));
-    kopf.set("cache-control", "public, max-age=31536000, immutable");
-    return new Response(neu, { status: 200, headers: kopf });
+    const pfad = String(url).slice(String(url).indexOf("/assets/")), da = (await deltaListeLesen())[pfad];
+    const vorlage = Array.isArray(da) ? vorlagen.find((r) => da.includes(deltaTeile(r.url).marke)) : null;
+    if (vorlage) {
+      const res = await fetch("/delta/" + pfad.slice(8) + ".von-" + deltaTeile(vorlage.url).marke + ".gz", { ...init, cache: "no-store" });
+      if (!res || !res.ok) throw new Error("Antwort " + (res && res.status));
+      const alt = await c.match(vorlage), kopf = new Headers(alt.headers);
+      const neu = await deltaBauen(new Uint8Array(await alt.arrayBuffer()), await deltaLesen(res));
+      for (const h of ["content-encoding", "content-length", "vary", "etag", "last-modified", "age", "date"]) kopf.delete(h);
+      kopf.set("cache-control", "public, max-age=31536000, immutable");
+      return new Response(neu, { status: 200, headers: kopf });
+    }
   } catch (err) {
     if (init && init.signal && init.signal.aborted) throw err;
-    if (vorlagen.length) console.warn("[sw] Differenz nicht nutzbar, ganze Datei:", ziel.stamm, err && err.message);
-    return fetch(req, init);
+    console.warn("[sw] Differenz nicht nutzbar, ganze Datei:", ziel.stamm, err && err.message);
   }
+  return fetch(req, init);
 }
 
 // Le ménage coûte un parcours du cache : on ne le refait pas à chaque

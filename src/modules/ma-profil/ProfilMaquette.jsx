@@ -25,7 +25,7 @@ import { supabase } from "../../supabase.js";
 import { sGet, schreibFehlerText } from "../../lib/storage.js"; import { leseFehlerFuer } from "../../lib/leseFehler.js";
 import { compressImage, prepFile, getFile, dateiEntfernen, downloadDataUrl, anhangOderOhneNetz } from "../../lib/files.js";
 import { dokumentAbgelaufen, nachweisDateiErlaubt, NACHWEIS_DATEI_TEXT, nachweisPruefung, NACHWEIS_OHNE_NETZ_TEXT, DATEI_NACHGEREICHT_TEXT, DATEI_NACHREICHEN_OHNE_NETZ_TEXT } from "./nachweisStand.js"; import { angeforderteKarten, listeAlsKarte } from "./anforderungKarte.js"; import { nachweisEingangMelden } from "./nachweisEingangGlocke.js"; import { dateiNachreichenMoeglich, nachreichenZiel } from "./nachweisStand.js";   // M9 L5 (30.11) · C40 étape 2 · M9 L5-v2 : ma:nachreichen_unklar_1130
-import { rueckmeldung, WARTET_TEXT } from "../../lib/ehrlicheRueckmeldung.js"; import { normalTitel } from "../../lib/titelV2_1222.js";   // css:v2_titel_normal_ma_1222 (AUS : t tel quel)
+import { rueckmeldung, WARTET_TEXT } from "../../lib/ehrlicheRueckmeldung.js"; import { normalTitel } from "../../lib/titelV2_1222.js"; import { maWort, maWorteAn } from "../../lib/maWorte1225.js";   // css:v2_titel_normal_ma_1222 (AUS : t tel quel)
 import { frage } from "../../lib/frage.js"; import { profilGlockenTypen, lohnNeuFuer } from "./lohnNeuMarke.js";   // nuit 21.11 : bulletin A, clé ma:lohn_neu_marke_1121 (AUS)
 import { MA_ANSICHT_SPERRWORT, DROLE_LABEL } from "../../lib/roles.js";
 import { clean, normTel, formatTel, uid, initials } from "../../lib/format.js";
@@ -665,7 +665,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
         </div>
         <div className="mx-prof-row">
           <small className="mx-hint2">{tt("Diese drei Einstellungen bleiben auf diesem Gerät.")}</small>
-          <button className="mx-btn line sm2" onClick={wieImHaus}>Wie im Haus</button>
+          <button className="mx-btn line sm2" onClick={wieImHaus}>{maWort("Wie im Haus", "Zurücksetzen")}</button>
         </div>
       </div>
     </section>);
@@ -721,7 +721,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
       <Kopf n="glocke" t={tt("BENACHRICHTIGUNGEN")} sub={tt("Push aufs Handy — Schicht-Zuweisungen, Änderungen und Erinnerungen, auch bei geschlossener App.")} />
       <div className="mx-pfs-b">
         <button className="mx-tgl" role="switch" aria-checked={push === "aktiv" ? "true" : "false"} disabled={pushBusy || push === null} title={pushBusy || push === null ? tt("wird geladen …") : undefined} onClick={pushUmschalten}>
-          <span className="mx-grow"><b>{push === "aktiv" ? "Push ist aktiv" : "Push aufs Handy"}</b></span>
+          <span className="mx-grow"><b>{push === "aktiv" ? tt("Push ist aktiv") : maWorteAn() ? "Mitteilungen einschalten" : "Push aufs Handy"}</b></span>
           <span className="mx-switch" aria-hidden="true" aria-checked={push === "aktiv" ? "true" : "false"} />
         </button>
         {ns && ns.moeglich && <button className="mx-tgl" role="switch" aria-checked={ns.an ? "true" : "false"} onClick={nsUmschalten}>
@@ -869,12 +869,12 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
             {!eigeneAbsage && eigenZurueck && <small>{"↩ " + tt("Du hast deine Zusage zurückgezogen") + (eigenZurueck.grund ? ` (${eigenZurueck.grund})` : "") + " — "}<FgWartet id={f.id}>{tt("Die Einsatzleitung organisiert neu.")}</FgWartet></small>}
             {!!abgesprungen.length && <small data-anker="ma-fg-abgesprungen">{"↩ " + tt("Abgesagt") + ": " + abgesprungen.map((x) => `${x.name || "—"}${x.grund && x.eigen ? ` (${x.grund})` : ""}`).join(" · ") + " — " + tt(absageWeiterAn() ? kollegenAbsageWeiterText(f, "Die Einsatzleitung organisiert neu; deine Zusage gilt weiter.") : "Die Einsatzleitung organisiert neu; deine Zusage gilt weiter.")}</small>}
             {!binFahrer && <div className="mx-fg-a">
-              {!nurLesen && !empfangen && lebt && !eigeneAbsage && <button className="mx-btn pri sm2" onClick={() => fgKomme(f)}>✓ {tt("Ich komme")}</button>}
+              {!nurLesen && !empfangen && lebt && !eigeneAbsage && <button className="mx-btn pri sm2" onClick={() => fgKomme(f)}>✓ {tt(maWort("Ich komme", "Fahrt bestätigen"))}</button>}
               {!nurLesen && empfangen && lebt && typeof fahrgemeinschaftenRepository.empfangZurueckziehen === "function" && <button className="mx-btn line sm2" onClick={() => fgZurueck(f)}>↩ {tt("Doch nicht mitfahren")}</button>}
               {!nurLesen && !empfangen && !eigeneAbsage && <button className="mx-btn line sm2" onClick={() => fgAbsagen(f)}>✗ {tt("Kann nicht mitfahren")}</button>}
               {!nurLesen && <button className="mx-lnk" onClick={() => fgMelden(f)}>{tt("Problem melden")}</button>}
             </div>}
-            {binFahrer && !nurLesen && <div className="mx-fg-a">{!empfangen && lebt && !eigeneAbsage && <button className="mx-btn pri sm2" data-anker="ma-profil-fg-fahrer-komme" onClick={() => fgKomme(f)}>✓ {tt("Ich komme")}</button>}<button className="mx-lnk" onClick={() => fgMelden(f)}>{tt("Problem melden")}</button></div>}
+            {binFahrer && !nurLesen && <div className="mx-fg-a">{!empfangen && lebt && !eigeneAbsage && <button className="mx-btn pri sm2" data-anker="ma-profil-fg-fahrer-komme" onClick={() => fgKomme(f)}>✓ {tt(maWort("Ich komme", "Fahrt bestätigen"))}</button>}<button className="mx-lnk" onClick={() => fgMelden(f)}>{tt("Problem melden")}</button></div>}
           </div>;
         }) : fgLeseFehler() ? <div className="mx-none" data-wert="unlesbar">{tt("Die Fahrgemeinschaften konnten nicht geladen werden — die Liste ist also nicht unbedingt leer.")}</div> : (handAn ? null : <div className="mx-none">{tt("Aktuell bist du in keiner bestätigten Fahrgemeinschaft.")}</div>)}
         {/*  FZ-09 — les Fahrten du Handweg : où, quand, avec qui on part. Lecture
