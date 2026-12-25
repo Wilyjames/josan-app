@@ -25,7 +25,7 @@ import { activeLocale } from "../../i18n.js";
 import I from "./Ikon.jsx";
 import NachrichtText from "./NachrichtText.jsx";   // MA-13 : *gras*, liens courts, longs messages repliés
 import TeamVollbildKnopf from "./TeamVollbild.jsx";
-import SpracheAufnahme from "../chat/components/ChatSprache.jsx";   // t-mateam · Team point 3 : le vocal côté Mitarbeiter, dans le fil de Team
+import { namenDesFadens, useChatDiktat } from "../chat/diktat/useChatDiktat.js"; import { ChatDiktatKnopf, ChatDiktatZeile } from "../chat/diktat/ChatDiktat.jsx"; import SpracheAufnahme from "../chat/components/ChatSprache.jsx";   // t-mateam · Team point 3 : le vocal côté Mitarbeiter, dans le fil de Team
 import SpracheInhalt from "./SpracheInhalt.jsx"; import { teamSpracheSenden } from "./teamSprache.js";
 import "./team-sprache.css";
 // A5 (23.12) : la carte d'une Umfrage / d'un Termin se touche ICI — avant, la bulle ne montrait que « 📊 Umfrage: … », sans réponse à toucher
@@ -86,7 +86,7 @@ export default function TeamFil({ aktiv, name, michId, tt = (s) => s, nurLesen =
   const schluesselRef = useRef(null);
   const anhangRef = useRef(null);
   const dateiRef = useRef(null); const kameraRef = useRef(null);
-  const endRef = useRef(null);
+  const endRef = useRef(null); const feldRef = useRef(null); const dikt = useChatDiktat({ setText: setTxt, feld: () => feldRef.current, faden: aktiv.konvId, mitarbeiter: true, namen: () => namenDesFadens(aktiv, name) });
   // t-mateam · Team point 3 : la prise vocale (SpracheAufnahme) ; pendant la prise, la saisie s'efface (comme ChatFil)
   const spracheIdRef = useRef(null); const [sprachPhase, setSprachPhase] = useState("bereit");
   const nimmtAuf = ["startet", "nimmt-auf", "stoppt", "fertig"].includes(sprachPhase);
@@ -172,7 +172,7 @@ export default function TeamFil({ aktiv, name, michId, tt = (s) => s, nurLesen =
           {hinweis && <div className="mx-sysm" role="alert">{tt(hinweis === "archiviert" ? "Dieser Chat ist archiviert." : hinweis.startsWith("fehler:") ? hinweis.slice(7) : MA_ANSICHT_SPERRWORT)}</div>}
           {anhang && <div className="mx-file mx-team-anhang"><I d={KLAMMER} /><span>{anhang.name}</span>
             <button type="button" className="mx-ib0" aria-label={tt("Anhang entfernen")} onClick={() => { setAnhang(null); anhangRef.current = null; }}>{"×"}</button></div>}
-          <div className={"mx-comp mx-wa-comp" + (nimmtAuf ? " mx-team-spricht" : "")}>
+          <ChatDiktatZeile d={dikt} text={txt} /><div className={"mx-comp mx-wa-comp" + (nimmtAuf ? " mx-team-spricht" : "")}>
             {!nimmtAuf && <WaEmoji onWahl={(x) => setTxt((t) => t + x)} />}
             <input ref={kameraRef} type="file" accept="image/*" capture="environment" hidden data-a="w-kamera-datei"
               onChange={(e) => { const f = e.target.files && e.target.files[0]; e.target.value = ""; if (f) { setAnhang(f); anhangRef.current = null; schluesselRef.current = null; } }} />
@@ -180,8 +180,8 @@ export default function TeamFil({ aktiv, name, michId, tt = (s) => s, nurLesen =
               onChange={(e) => { const f = e.target.files && e.target.files[0]; e.target.value = ""; if (f) { setAnhang(f); anhangRef.current = null; schluesselRef.current = null; } }} />
             {!nimmtAuf && <button type="button" className="mx-ib0 mx-wa-klammer" data-a="w-anhang" aria-label={tt("Anhängen")} onClick={() => dateiRef.current && dateiRef.current.click()}><I d={KLAMMER} /></button>}
             {!nimmtAuf && !txt.trim() && <button type="button" className="mx-ib0 mx-wa-kamera" data-a="w-kamera" aria-label={tt("Kamera")} onClick={() => kameraRef.current && kameraRef.current.click()}><I d={KAMERA} /></button>}
-            {!nimmtAuf && <input value={txt} onChange={(e) => setTxt(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); senden(); } }}
-              placeholder={tt("Nachricht")} aria-label={tt("Nachricht")} />}
+            {!nimmtAuf && <input ref={feldRef} value={txt} onChange={(e) => setTxt(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); senden(); } }}
+              placeholder={tt("Nachricht")} aria-label={tt("Nachricht")} />}{!nimmtAuf && <ChatDiktatKnopf d={dikt} zu={busy} />}
             {/* t-mateam · Team point 3 : le micro tant que rien n'est tapé ni joint (un message = un texte OU un vocal) ; pendant la prise, sa barre seule */}
             {(nimmtAuf || (!txt.trim() && !anhang)) && <SpracheAufnahme tt={tt} onSenden={spracheSenden} onPhase={setSprachPhase} />}
             {!nimmtAuf && <button type="button" className="mx-sendb" data-a="w-senden" aria-label={tt("Senden")} disabled={busy || (!txt.trim() && !anhang)} onClick={senden}><I d={SENDEN} /></button>}

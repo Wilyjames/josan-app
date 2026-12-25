@@ -21,6 +21,7 @@ import { aktuellerLeser } from "../v2/anschluss/sicht.js";
 import { besterPlanSicht, gesteAus, namenAus, fahrzeugeAus } from "../einsatzsteuerung/besterPlan/sicht.js";
 import { ereignisseAus, gesteSchluessel } from "./ereignis.js";
 import { folgenSicht } from "./sicht.js";
+import { leiseAn, leiseAus } from "./ketteLeise.js"; import { freigabeMitErsatz } from "./freigabeMit.js";
 import { mitAusfall, nachGeste, gesteStelle, alleAbgelehnt, ersetzteEinsaetze, antragGenehmigt, ohneAbwesenheitSchritt, aufgabeAus, anEinsatzleitung, fristNoetig } from "./kette.js";
 import { merken } from "./getan.js"; import { useWeg, useGetan, direktTun, direktZurueck, namenWort } from "./direkt.js";
 
@@ -213,9 +214,10 @@ export default function FolgenVorGeste({ geste, daten, mehr = null, still = fals
       if (knopf) {   // la chaîne : le geste d'abord (son bouton, ses questions), la feuille de la solution dès qu'il est dans l'app
         const ort = globalThis.location ? globalThis.location.pathname : "", fest = daten;
         const istDa = await gesteIstDa(geste, fest, (g.schichten || []).map((x) => x.id));
-        knopf.click();
+        const antragId = geste === "urlaub" && daten && daten.antrag ? daten.antrag.id : null; leiseAn(antragId); knopf.click();
         const k = await nachGeste({ takt: 1500, istDa, bleibt: () => !globalThis.location || globalThis.location.pathname === ort,
-          dann: () => weg ? direktTun({ id: schluessel, weg, vorab: geste === "bestaetigung" ? "Absage eingetragen" : geste === "krank" ? "Krankmeldung bestätigt" : "Urlaub genehmigt" }) : f({ ...ohneAbwesenheitSchritt(g), titel: `${tt("Ersatz")}: ${plan.titel}`.slice(0, 120) }) });
+          dann: () => weg ? direktTun({ id: schluessel, weg, danach: antragId != null && !weg.rest ? () => freigabeMitErsatz({ antragId, schichten: weg.g.schichten, wer: verlaufAkteur() || {}, schreibRechte: schreibRechteAktuell() }) : null, vorab: geste === "bestaetigung" ? "Absage eingetragen" : geste === "krank" ? "Krankmeldung bestätigt" : "Urlaub genehmigt" }) : f({ ...ohneAbwesenheitSchritt(g), titel: `${tt("Ersatz")}: ${plan.titel}`.slice(0, 120) }) });
+        const gesagt = leiseAus(antragId); if (k.art !== "offen" || !k.wert || k.wert.ok === false || (weg && weg.rest)) for (const [t, art] of gesagt) toast(t, art);   // kein Ersatz : was die Kette verschwiegen hat, gilt
         if (k.art === "offen" && !k.wert) toast(tt(geste === "bestaetigung" ? "Eingetragen. Der Ersatz lässt sich hier gerade nicht übernehmen: er steht in der Einsatzsteuerung." : "Genehmigt. Der Ersatz lässt sich hier gerade nicht übernehmen: er steht in der Einsatzsteuerung."), "err");
         return;
       }

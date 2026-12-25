@@ -7,6 +7,36 @@ import { appStilStellen, kommtNachher } from "./feuillenPlatz1223.js";
 export const APP_STIL_ID = "josan-app-stil";
 let lauf = null, frei = null;
 
+// K7 · 25.12.2026 — perf:css_start_1225 : index.html nomme une feuille de DÉPART (les règles que le code du démarrage peut employer). Sur une page d'accueil elle vient seule ;
+// la feuille entière suit la première image et prend sa place, d'un coup, au même endroit du <head>. Sans la balise : la feuille entière, comme avant.
+export const VOLL_ID = "josan-app-stil-voll", VOLL_NACH_MS = 2500, WIEDER_MS = 4000;
+let teil = false, voll = null, gezeichnet = null; const erstes = {}; const neuErstes = () => { erstes.da = new Promise((r) => { erstes.los = r; }); }; neuErstes();
+/** Une autre page que l'accueil montre un écran tardif : il lui faut la feuille entière, autant la demander tout de suite. */
+const AUF_ACCUEIL = /^\/(?:lage|ma(?:\/(?:plan|heute))?)?\/?$/;
+export function startUrl(doc = document, ort = typeof location === "undefined" ? null : location) {
+  try { const m = doc.querySelector('meta[name="app-stil-start"]'); return m && ort && AUF_ACCUEIL.test(ort.pathname) ? m.getAttribute("content") || null : null; } catch { return null; }
+}
+/** La feuille entière, derrière celle de départ ; lue, elle la remplace. Un échec se redemande. */
+function vollLaden(doc = document) {
+  if (!teil) return lauf || Promise.resolve(true);
+  if (voll) return voll;
+  const alt = doc.getElementById(APP_STIL_ID), el = doc.createElement("link"); el.id = VOLL_ID; el.rel = "stylesheet"; el.media = "not all"; el.href = URL_STIL;
+  voll = new Promise((ja, nein) => {
+    el.addEventListener("load", () => { el.removeAttribute("media"); if (alt) alt.remove(); el.id = APP_STIL_ID; teil = false; ja(true); }, { once: true });
+    el.addEventListener("error", () => { voll = null; el.remove(); setTimeout(() => { vollLaden(doc).catch(() => {}); }, WIEDER_MS); nein(new Error("Failed to fetch dynamically imported module (App-Stil nicht geliefert)")); }, { once: true });
+    if (alt && alt.parentNode) alt.parentNode.insertBefore(el, alt.nextSibling); else appStilStellen(doc.head, el);
+  });
+  voll.catch(() => {});
+  return voll;
+}
+/** Ce qui se charge après le démarrage : pas montré avant la feuille entière. L'app elle-même passe par `faul()` : tant que rien n'est dessiné, personne n'attend (elle s'attendrait elle-même).
+ *  `immer` (les groupes tardifs de l'app, demandés parfois avant son premier dessin, montrés seulement après) : attend d'abord ce dessin. */
+export function mitVollemStil(lade, immer = false) {
+  const modul = lade(), dann = (m) => (teil ? vollLaden().then(() => m) : m);
+  if (!immer) return modul.then((m) => (gezeichnet ? dann(m) : m));
+  modul.catch(() => {}); return erstes.da.then(() => modul).then(dann);
+}
+
 /** Tant que la feuille est éteinte, une feuille ajoutée au <head> se range AVANT elle : au premier dessin, l'ordre est celui d'hier (la feuille de l'app en dernier ; geteilt-ma après elle, feuillenPlatz1223.js). */
 function platzHalten(kopf, el) {
   const eigen = Object.prototype.hasOwnProperty.call(kopf, "appendChild"), vorher = kopf.appendChild;
@@ -18,7 +48,7 @@ function platzHalten(kopf, el) {
   frei = () => { frei = null; if (kopf.appendChild === neu) { if (eigen) kopf.appendChild = vorher; else delete kopf.appendChild; } };
 }
 /** Le premier dessin : la feuille colore, sa place est prise. */
-export function appStilAn(el) { if (frei) frei(); el.removeAttribute("media"); }
+export function appStilAn(el) { if (frei) frei(); el.removeAttribute("media"); if (!gezeichnet) { gezeichnet = true; erstes.los(); if (teil) setTimeout(() => { vollLaden().catch(() => {}); }, VOLL_NACH_MS); } }
 
 /** Le <link>, créé une seule fois. */
 export function appStilLink(doc = document, url = URL_STIL) {
@@ -32,7 +62,8 @@ export function appStilLink(doc = document, url = URL_STIL) {
 export function appStilLaden(doc = typeof document !== "undefined" ? document : null, url = URL_STIL) {
   if (!doc || !doc.head) return Promise.resolve(false);
   if (lauf) return lauf;
-  const el = appStilLink(doc, url);
+  const start = url === URL_STIL ? startUrl(doc) : null; teil = !!start;
+  const el = appStilLink(doc, start || url);
   lauf = new Promise((ja, nein) => {
     el.addEventListener("load", () => ja(true), { once: true });
     el.addEventListener("error", () => { lauf = null; if (frei) frei(); el.remove(); nein(new Error("Failed to fetch dynamically imported module (App-Stil nicht geliefert)")); }, { once: true });
@@ -44,4 +75,4 @@ export function appStilLaden(doc = typeof document !== "undefined" ? document : 
 
 /** Le module de l’app, une fois la feuille lue. */
 export const mitAppStil = (modul) => Promise.all([modul, appStilLaden()]).then(([m]) => m);
-export function _zuruecksetzen() { if (frei) frei(); lauf = null; }
+export function _zuruecksetzen() { if (frei) frei(); lauf = null; teil = false; voll = null; gezeichnet = null; neuErstes(); }
