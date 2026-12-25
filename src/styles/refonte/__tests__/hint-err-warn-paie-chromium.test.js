@@ -403,6 +403,11 @@ const A5_LOT11 = lot11Zeilen(git) ? LOT11 : "aucun";
 const SICHT_1223 = ["22b513686c1", "eb1ef0a47ab", "d152033adde", "782ae638f47", "976d306c5db", "0fa44742fe1", "52c0a98857", "e12feab09b", "3e0f3ac431", "d0d7003e93c", "a9f1d0e2a8"];   // MA-3 24.12 : 52c0a98857 (782ae638f47 posé sur h98), e12feab09b (ses imports) · MA-TELEFON 24.12 : le dernier, l'ouverture depuis le Prüfassistent
 const benannt = (c) => c.startsWith(A5_LOT11) || [...SICHT_1223, WENN_1224, ...PAIE_1224].some((x) => c.startsWith(x));
 const ABW_PAARE = [
+  // b349d31dd13 (25.12) : « zurücknehmen » nennt, wer im Plan bleibt ; ein Satz mehr in der Frage
+  [/ import \{ satzFreigabeZurueck \} from "\.\.\/\.\.\/zwillingFolgen\/bleibtImPlan1225\.js";/g, "", 1],
+  [/toast, schreibRechte = null, weeks = null \}\)/g, "toast, schreibRechte = null })", 1],
+  [/details: \[satzFreigabeZurueck\(f, weeks\)\]\.filter\(Boolean\)\.map\(\(x\) => `\$\{x\}\\n\\n`\)\.join\(""\) \+ tt\(/g, "details: tt(", 1],
+  [/<EinsatzFreigaben weeks=\{\(data && data\.weeks\) \|\| null\} /g, "<EinsatzFreigaben ", 1],
   // ZWILLING-SMART-2 25.12 (d0d7003e93c) : « Freigeben und <Name> einsetzen » neben der Entscheidung ; Anzeige und Wochenplan, keine Lohn-Datei
   [/ import \{ FolgenFreigabeTor \} from "\.\.\/\.\.\/zwillingFolgen\/FolgenTor\.jsx";/g, "", 1],
   [/ setBusy\(null\); return true; {3}\/\/ « Freigeben und … einsetzen »[^\n]*/g, "", 1],
@@ -444,9 +449,22 @@ const abwZurueck = (t) => ABW_PAARE.reduce((x, [neu, alt, n]) => { const da = [.
 // 24.12.2026 (Z5) : trois commits d'A6 touchent aussi les cinq JSX. 20f6f6e22e8 : les jours dans l'unité du compte (affichage) ; 94c75a6f82f : on retire la coupe
 // du Vorschuss vue à l'ouverture ; 7ab161baf08 : « Zu viel abgezogen: zurückzahlen » (lohn:abzug_erstattung_1224, éteinte). Les deux derniers changent des
 // fichiers de la paie, avec leurs propres essais (paie-1224-*) ; ils ne sont pas du lot M9. Leurs mots sont une LISTE FERMÉE, chacun une fois.
+// 25.12 (A6) : « Folgen vor jeder Geste ». Die drei Commits, gelesen : kein Satz, kein Zuschlag, keine Rechnung ändert sich. Außerhalb der Schirme berühren sie in der Paie nur
+// diese vier Dateien : lesen.js (dieselbe Monatsrechnung zur Probe), konditionen.js (die Probe stellt danach den alten Stand her), die Rücklesung und « abgebrochen ». Ein ⑥ hält es fest.
+const FOLGEN_1225 = ["40c5731f7ab", "3b1142641ea", "b349d31dd13"];
+const FOLGEN_PAIE = ["src/modules/lohn/feiertagSchreiben.js", "src/modules/lohn/kette1223/lesen.js", "src/modules/lohn/konditionen.js", "src/modules/lohn/stammdatenRueckleser.js"];
 const WENN_1224 = "2986081cec5";   // S5 24.12 : « Was wäre, wenn … » neben « Heute abwesend » ; der Commit berührt keine Lohn-Datei (⑥, nächster Test)
-const PAIE_1224 = ["20f6f6e22e8", "94c75a6f82f", "7ab161baf08", "106adf3a97e"];   // 25.12 (K7) : 106adf3a97e, Pfändung, Kurzarbeit et Schlechtwetter (3 clés, éteintes à la livraison), avec ses essais (ausfall-motive-1224, ausfall-vor-ort-1224, pfaendung-1224)
+const PAIE_1224 = ["20f6f6e22e8", "94c75a6f82f", "7ab161baf08", "106adf3a97e", ...FOLGEN_1225];   // 25.12 (K7) : 106adf3a97e, Pfändung, Kurzarbeit et Schlechtwetter (3 clés, éteintes à la livraison), avec ses essais (ausfall-motive-1224, ausfall-vor-ort-1224, pfaendung-1224)
 const LAT_PAARE = [
+  // 40c5731f7ab (A6, 25.12) : vor dem « Ja » steht, was der Abzug mit dem Lohn macht ; Anzeige, die Schreibwege bleiben
+  [" import { FolgenLohnTor } from \"../../zwillingFolgen/FolgenTor.jsx\";", ""],
+  ["function AbzugZeile({ l, drole = null, ", "function AbzugZeile({ l, "],
+  ["details: <>{auditFix1208An() && l.monat ?", "details: auditFix1208An() && l.monat ?"],
+  ["}<FolgenLohnTor geste=\"auszahlung\" drole={drole} daten={{ maId: l.maId, name: l.maName || \"\", betrag: l.betrag, monat: l.monat || \"\" }} /></>,", ","],
+  ["details: (zu) => <>{[", "details: ["],
+  [".filter(Boolean).join(\"\\n\")}<FolgenLohnTor geste=\"auszahlung\" drole={drole} onBesser={(s) => { setTeilFuer(a.id); setTeilBetrag(String(s.neu.betrag)); setTeilGrund(\"\"); zu(); }} daten={{ maId: a.mitarbeiterId || \"\", name: a.name || \"\", betrag: teil == null ? offenerRest(a) : teil, teilbar: teil == null, monat: a.abzugFaellig || abzugFaelligkeit(a.entschiedenAm || a.updatedAt || a.createdAt) || \"\" }} /></>,", ".filter(Boolean).join(\"\\n\"),"],
+  ["                          {+teilBetrag > 0 && <FolgenLohnTor geste=\"auszahlung\" drole={drole} onBesser={(s) => setTeilBetrag(String(s.neu.betrag))} daten={{ maId: a.mitarbeiterId || \"\", name: a.name || \"\", betrag: +teilBetrag, teilbar: true, monat: a.abzugFaellig || abzugFaelligkeit(a.entschiedenAm || a.updatedAt || a.createdAt) || \"\" }} />}\n", ""],
+  ["<AbzugZeile key={l.id} l={l} drole={drole} ", "<AbzugZeile key={l.id} l={l} "],
   // 106adf3a97e (25.12) : la carte « Pfändungen » et sa lecture ; le site M9 (l. 473) n'est pas touché
   ["import PfaendungTeil from \"./PfaendungTeil.jsx\"; import { pfaendungAn, pfaendungRepository, PFAENDUNG_QK } from \"../pfaendung.js\"; ", ""],
   [", pfQ = useQuery({ queryKey: PFAENDUNG_QK, queryFn: () => pfaendungRepository.stand(), enabled: pfaendungAn() })", ""],
@@ -461,7 +479,14 @@ const LAT_PAARE = [
   ["    </section><ZuVielAbgezogenTeil bearbeiter={bearbeiter} toast={toast} drole={drole} schreibRechte={schreibRechte} darf={darfZurueck && darfAbzug} /><FuhrparkAbzuegeTeil mona", "    </section><FuhrparkAbzuegeTeil mona"],
 ];
 const latZurueck = (t) => LAT_PAARE.reduce((x, [neu, alt]) => { if (x.split(neu).length > 2) throw new Error(`NON PROUVÉ : ${neu} plus d'une fois`); return x.replace(neu, () => alt); }, t);
-const heim = (rel, t) => (rel === ABW ? abwZurueck(t) : rel === LAT ? latZurueck(t) : t);
+// 3b1142641ea (A6, 25.12) : die Vorschau eines Satzes vor « Übernehmen », drei ganze Zeilen ; satzAbDatum rechnet nur, geschrieben wird wie zuvor
+const ZS_ZEILEN = [
+  "import { FolgenLohnTor } from \"../../zwillingFolgen/FolgenTor.jsx\"; import { regelUnterschied } from \"../../zwillingFolgen/regelFragen.jsx\"; import { satzAbDatum } from \"../zuschlagSaetze.js\";",
+  "  const vorschau = darf && gewaehlt && !sperre && wert !== \"\" && !eingabePruefen(eingabe, { sd, geschlossen }).length ? regelUnterschied(sd, satzAbDatum(sd, eingabe).sd) : null;   // 25.12 (A6) : was der Satz mit dem Lohn macht, vor « Übernehmen »",
+  "        {vorschau && <FolgenLohnTor geste=\"satz\" drole={drole} daten={{ ab, regel: vorschau }} />}",
+];
+const zsZurueck = (t) => ZS_ZEILEN.reduce((x, z) => { if (x.split(`${z}\n`).length > 2) throw new Error(`NON PROUVÉ : ${z} plus d'une fois`); return x.replace(`${z}\n`, () => ""); }, t);
+const heim = (rel, t) => (rel === ABW ? abwZurueck(t) : rel === LAT ? latZurueck(t) : rel === ZS ? zsZurueck(t) : t);
 const strichpunkt = (t) => t.replaceAll(" ; ", "; ").replaceAll("Inhaber-Entscheid : je", "Inhaber-Entscheid: je");
 // Une ligne de la pointe, ramenée à la base : la classe d'avant, sans le commentaire M9 de fin de ligne.
 const zurueck = (l) => l.replace(/\{\/\* M9 \(30\.11\) : [^*]*\*\/\}$/, "").replace(/ {3}\/\/ M9 \(30\.11\) : .*$/, "")
@@ -500,6 +525,13 @@ describe("⑥ garde d'invariance de la paie (condition de la coordination)", () 
       const paie = git("show", "--format=", "--name-only", c, "--", "src", "supabase").trim().split("\n").filter((d) => /lohn|zuschlag|gehalt|abschluss|datev|zeitbefund|spesen/i.test(d));
       expect(paie.filter((d) => !/\/components\/[^/]+\.jsx$|\/__tests__\//.test(d)), c).toEqual([]);
     }
+  });
+  it("les trois commits « Folgen » du 25.12 : dans la paie, des écrans et quatre fichiers nommés ; aucun fichier de calcul de src/lib", (ctx) => {
+    const da = FOLGEN_1225.filter((c) => git("merge-base", "--is-ancestor", c, "HEAD") != null);
+    if (!da.length) return ctx.skip("les commits nommés ne sont pas dans ce dépôt");
+    const alle = [...new Set(da.flatMap((c) => git("show", "--format=", "--name-only", c, "--", "src/lib", "src/modules/lohn", "src/modules/abschluss", "src/modules/zeitbefund", "supabase").trim().split("\n").filter(Boolean)))];
+    const rest = alle.filter((d) => !/\/components\/|\/__tests__\//.test(d)).filter((d) => /^src\/modules|lohn|zuschlag|datev|sql$/i.test(d));
+    expect(rest.sort()).toEqual(FOLGEN_PAIE);
   });
   it("une autre ligne changée dans AbwesenheitenView.jsx reste vue", (ctx) => {
     if (!basisDa) return ctx.skip("une des bases n'est pas dans ce dépôt");
