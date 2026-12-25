@@ -12,6 +12,7 @@ import { dossierVoll, stadtFuer } from "../../modules/planspielFassung/josan/dos
 
 /** `zuerst` : was vorher zugeht (das Blatt), sonst läge es über der Stadt. */
 /** Der Dienst → sein Haus in der Stadt. */
+// eslint-disable-next-line react-refresh/only-export-components
 export const HAUS = Object.freeze({ lohn: "lohn", verwaltung: "verwaltung", einsatzleiter: "wochenplan", fuhrpark: "fuhrpark", fahrgemeinschaft: "fuhrpark", kraftstoff: "kraftstoff", material: "material", lnb: "berichte", teamleiter: "berichte", unterkunft: "unterkunft", qm: "qm" });
 const TUER = { oeffnen: stadtOeffnen, zeigen: stadtFuer, an: dossierAn, wer: werJetzt, bauen: async (q, o) => { const d = await problemDossier(q, o); return d && dossierVoll(d, o.wer); } };
 export default function ImZwilling({ loesen, titel = "", ort = "", zurueck = null, zuerst = null, tuer = TUER, klasse = "zn-knopf" }) {

@@ -28,7 +28,7 @@ const ueberfaellig = (d) => ZAHLUNG.passt(d) && (!txt(d && d.grund) || /überfä
 export const LOESUNGEN = Object.freeze([
   // --- Rechnung fehlt
   { ...RECHNUNG, id: "rechnung-loesen", ursache: "rechnung", haupt: true, einzeln: true, kurz: "Rechnung klären", porte: GELD_TUER.LOESEN,
-    knopf: (n) => n1(n, "Rechnung zuordnen oder schreiben lassen", (z) => `${z} Rechnungen zuordnen oder schreiben lassen`),
+    knopf: (n, dinge) => (L(dinge).some((d) => /^kompass:rechnung_fehlt:aelter\|/u.test(kennung(d))) ? (n === 1 ? "Rechnungen dieser Baustelle zuordnen oder schreiben lassen" : `Rechnungen von ${n} Baustellen zuordnen oder schreiben lassen`) : n1(n, "Rechnung zuordnen oder schreiben lassen", (z) => `${z} Rechnungen zuordnen oder schreiben lassen`)),
     wirkung: () => "Steht die passende Rechnung im Rechnungsausgang, kommt ihre Nummer in den Plan. Für alles andere entsteht eine Aufgabe an das LN-Management: Rechnung schreiben.",
     args: (dinge) => ({ dinge: ids(dinge) }) },
   { ...RECHNUNG, id: "rechnung-nummer", kurz: "Nummer eintragen", ursache: "rechnung", haupt: false, einzeln: true, porte: GELD_TUER.NUMMER, eingabe: [{ id: "nr", art: "text", wort: "Rechnungsnummer" }, { id: "woche", art: "wahl", wort: "Woche", quelle: GELD_TUER.WOCHEN }],

@@ -2,7 +2,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { alleLoesungen, loesungenSetzen } from "../loesen/register.js";
 import { tuerenSetzen } from "../loesen/ausfuehren.js";
-import { bilanz, dossierNachDruck, fristSatz, fristVon, gleicheZusammen, problemDossier } from "../problemDossier1225.js";
+import { bilanz, dossierNachDruck, fristSatz, fristVon, gleicheZusammen, mitTagImNamen, problemDossier } from "../problemDossier1225.js";
 import { dossierLoesen, dossierStand } from "../dossier1225.js";
 import { NUR_VORSCHLAG } from "../loesen/u-verwaltung.js";
 import { NUR_VORSCHLAG_ROLLEN } from "../../../modules/koordination/logic.js";
@@ -32,7 +32,7 @@ describe("die Frist kommt aus echten Daten oder gar nicht", () => {
   it("die nächste vor uns, nie eine vergangene, nie eine geratene", async () => {
     vi.spyOn(console, "warn").mockImplementation(() => {});
     expect(await fristVon("fahrzeug", [{ id: "fahrzeug:f1" }, { id: "fahrzeug:f2" }], "2026-12-25", H)).toEqual({ am: "2026-12-30", warum: "Bis dahin gilt der TÜV" }); expect(await fristVon("fahrzeug", [{ id: "fahrzeug:f2" }], "2026-12-25", H)).toBe(null); expect(await fristVon("abweichung", [{ id: "abweichung:NK-1" }], "2026-12-25", H)).toBe(null);
-    expect(await fristVon("bett", [{ id: "bedarf:m1:X", tag: "2026-12-28" }, { id: "bedarf:m2:X", tag: "2026-12-27" }], "2026-12-25", H)).toMatchObject({ am: "2026-12-27" }); expect(await fristVon("beleg", [{ id: "anfrage:1", tag: "2026-12-28" }], "2026-12-25", H)).toBe(null);
+    expect(await fristVon("person", [{ id: "schicht:2026-12-21:0-6", tag: "2026-12-28" }, { id: "schicht:2026-12-21:1-6", tag: "2026-12-27" }], "2026-12-25", H)).toMatchObject({ am: "2026-12-27" }); expect(await fristVon("beleg", [{ id: "anfrage:1", tag: "2026-12-28" }], "2026-12-25", H)).toBe(null); expect(await fristVon("fahrzeug", [{ id: "schein:a", tag: "2027-01-06" }], "2026-12-25", H)).toBe(null); expect(await fristVon("ln", [{ id: "schicht:2026-12-21:0-6", tag: "2026-12-27" }], "2026-12-25", H)).toBe(null);
     expect(fristSatz({ am: "2026-12-30", warum: "Bis dahin gilt der TÜV" })).toBe("Zeit bis 30.12.2026. Bis dahin gilt der TÜV."); expect(fristSatz(null)).toBe("");
   });
 });
@@ -54,5 +54,14 @@ describe("ein Knopf, der nur nein sagt, steht nicht da", () => {
   it("« 7 Tage mehr » nur mit einer offenen Maßnahme ; nicht gelesen : bleibt", async () => {
     const N = [{ id: "NK-20261201-001", massnahmen: [{ id: "1" }] }, { id: "NK-20261201-002", massnahmen: [{ id: "1", gemeldetAm: "x" }] }, { id: "NK-20261201-003", massnahmen: [{ id: "1" }], abschluss: {} }], ids = N.map((n) => `abweichung:${n.id}`);
     expect(await qualitaetTueren({ nk: { liste: async () => N } }).qualitaetFristKann({ dinge: ids })).toEqual([ids[0]]); expect(await qualitaetTueren({ nk: { liste: async () => { throw new Error("x"); } } }).qualitaetFristKann({ dinge: ids })).toBe(null);
+    expect(await qualitaetTueren({ nk: { liste: async () => N } }).qualitaetSchliessenKann({ dinge: ids })).toEqual([]);
   });
+});
+
+describe("Drei Zeilen mit demselben Namen", () => {
+  it("jede nennt ihren Tag ; ein einziger Name bleibt, wie er ist ; ohne Tag in der Nummer : nichts erfunden", () => {
+    expect(mitTagImNamen([{ id: "ln:2026-12-21:0-0", name: "Beispielhausen Bf" }, { id: "ln:2026-12-21:1-0", name: "Testdorf BÜ" }, { id: "ln:2026-12-21:1-2", name: "Testdorf BÜ" }]).map((d) => [d.name, d.tag])).toEqual([["Beispielhausen Bf", "2026-12-21"], ["Testdorf BÜ, Mo 21.12.", "2026-12-21"], ["Testdorf BÜ, Mi 23.12.", "2026-12-23"]]);
+    expect(mitTagImNamen([{ id: "projekt:1", name: "A" }, { id: "projekt:2", name: "A" }])).toEqual([{ id: "projekt:1", name: "A" }, { id: "projekt:2", name: "A" }]);
+  });
+  it("die Frist einer Schicht steht schon in ihrer Nummer", async () => { expect(await fristVon("person", [{ id: "schicht:2026-12-28:0-1" }], "2026-12-25")).toEqual({ am: "2026-12-29", warum: "An dem Tag beginnt die Arbeit" }); });
 });

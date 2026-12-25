@@ -1,13 +1,13 @@
 // JOSAN UND ZWILLING, EIN KOPF · DIE STADT ÖFFNEN (S7-EINS, 23.12.2026) : le cas déposé, puis l'écran « Mein Zwilling » avec le cadre de la ville ouvert.
-// Qui voit la ville : la règle de son bouton (planspiel1215/host/fassungKnopf1223.jsx#fassungZeigen), jamais plus large.
+// Qui voit la ville : la règle de son bouton (planspiel1215/host/fassungRecht1223.js#fassungFuer), jamais plus large.
 import { adresseBauen } from '../../../lib/navigation/adresse.js'
-import { rechtOderListe1219 } from '../../../lib/rollenRecht1219.js'
-import { fassungAn, PLANSPIEL_LEITUNG } from '../../planspiel1215/host/schalter.js'
+import { fassungFuer } from '../../planspiel1215/host/fassungRecht1223.js'
+import { fassungAn } from '../../planspiel1215/host/schalter.js'
 import { zwillingModulAn, STADT, teilSetzen } from '../../../lib/zwillingModul1224.js'
 import { MARKE } from '../einstieg/telefon.js'
 import { zielLegen, zielErledigt, zielSehen } from './post.js'
 
-export function stadtZeigen(profil, an = fassungAn) { try { return an() === true && rechtOderListe1219('sonder.vollzugriff', profil == null ? '' : String(profil), PLANSPIEL_LEITUNG) === true } catch { return false } }
+export function stadtZeigen(profil, an = fassungAn) { try { return fassungFuer(profil, an) === true } catch { return false } }
 /** false : rien n'est ouvert et rien ne reste déposé. */
 export function stadtOeffnen(ziel, fenster = window) {
   if (!zielLegen(ziel)) return false

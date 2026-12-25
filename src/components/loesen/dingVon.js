@@ -37,10 +37,17 @@ function schichtDing(art) {
 function leereSchicht(rest, e, mem) { const m = /^schicht:([0-9a-f]+)$/.exec(rest), x = m && mem && typeof mem.mitKennwert === "function" ? mem.mitKennwert(m[1]) : null; return x && mem.heute && x.tag >= mem.heute ? { id: `schicht:${isoMontag(x.w, mem)}:${x.bi}-${x.d}`, name: titel(x.b, x.d), tag: x.tag } : null; }
 const nurArt = (...arten) => (id) => (arten.includes(s(id).split(":")[0]) ? { id: s(id) } : null);
 
+/** Der Satz wählt die Knöpfe (loesen/meldung.js) : hier liegt schon ein Blatt, also ein Urteil und keine Erinnerung. */
+const WARTET = "Der Leistungsnachweis wartet auf die Prüfung";
+/** « ln-woche:<Montag>:<Kasten>:<Baustelle> » : eine Baustelle, ihre Woche ; die Türen kennen sie so. */
+const lnWoche = (id, e, mem) => { const m = /^ln-woche:\d{4}-\d\d-\d\d:\d+(?::(.+))?$/.exec(s(id)); return m ? { id: s(id), ...(s(m[1]) ? { name: s(m[1]) } : {}), grund: WARTET } : ((d) => d && { ...d, grund: WARTET })(schichtDing("ln")(id, e, mem)); };
+/** « Probeheim Strecke: Bedarf bestätigt, kein Haus gebucht » : der Fall nennt Häuser oder Entscheidungen, die Sache ist die Baustelle. */
+const ohneHaus = (e) => { const m = /^(.+?): Bedarf bestätigt, kein Haus gebucht$/u.exec(s(e.was)); return m ? { ursache: "bett", dinge: [{ id: `bedarf-ort:${s(m[1])}`, name: s(m[1]) }] } : null; };
+
 /** Regel der Liste → { ursache, ding: Nummer des Fakts → Ding }. `buendel` : eine Nummer, die von Haus aus mehrere Sachen meint und die ihre Tür genau so auflöst. */
 export const REGEL = Object.freeze({
   ln_fehlt: { ursache: "ln", ding: lnDing }, ausfall: { ursache: "person", ding: leereSchicht },
-  ln_ruecklauf_zu_pruefen: { ursache: "pruefen", ding: alsId("ln") }, ln_zuordnung_abweichung: { ursache: "pruefen", ding: alsId("ln") }, ln_scan_ohne_zuordnung: { ursache: "pruefen", ding: alsId("ln") },
+  ln_ruecklauf_zu_pruefen: { ursache: "pruefen", ding: (rest) => ({ id: `ln:${rest}`, grund: WARTET }) }, ln_zuordnung_abweichung: { ursache: "pruefen", ding: alsId("ln") }, ln_scan_ohne_zuordnung: { ursache: "pruefen", ding: alsId("ln") },
   ln_unterschrift_fehlt: { ursache: "pruefen", ding: alsId("ln") }, ln_korrektur_angefordert: { ursache: "pruefen", ding: alsId("ln") }, ln_freigabe_ohne_empfaenger: { ursache: "pruefen", ding: alsId("ln") },
   schicht_unbestaetigt: { ursache: "zusage" }, kraftstoff_offen: { ursache: "pruefen" }, beleg_fehlt: { ursache: "beleg" },
   pflicht_vor_einsatz: { ursache: "nachweis", ding: kompass("pflicht_vor_einsatz") }, nachweis_laeuft_ab: { ursache: "nachweis", ding: kompass("nachweis_laeuft_ab") }, ma_nicht_planbar: { ursache: "nachweis", ding: kompass("ma_nicht_planbar") },
@@ -53,14 +60,17 @@ export const REGEL = Object.freeze({
   unterkunft_fehlt: { ursache: "bett", ding: kompass("unterkunft_fehlt") }, fahrt_nach_planaenderung: { ursache: "fahrt", ding: kompass("fahrt_nach_planaenderung") },
   rechnung_fehlt: { ursache: "rechnung", ding: kompass("rechnung_fehlt"), buendel: true }, rechnung_ueberfaellig: { ursache: "zahlung", ding: alsId("rechnung") },
   lohn_ist_abweichung: { ursache: "stunden", ding: kompass("lohn_ist_abweichung") }, stunden_ohne_lv: { ursache: "projekt", ding: kompass("stunden_ohne_lv") },
-  nk_bewertung_offen: { ursache: "abweichung", ding: kompass("nk_bewertung_offen") }, bg_anzeige_frist: { ursache: "unfall", ding: kompass("bg_anzeige_frist") },
+  lv_alarm: { ursache: "projekt", ding: kompass("lv_alarm") }, lv_waechter: { ursache: "projekt", ding: (rest) => ({ id: `${/^los:[0-9a-f]{16}/.test(rest) ? "assistent" : "kompass"}:lv_waechter:${rest}` }) },
+  abweichung: { ursache: "abweichung", ding: alsId("abweichung") }, nk_bewertung_offen: { ursache: "abweichung", ding: kompass("nk_bewertung_offen") }, bg_anzeige_frist: { ursache: "unfall", ding: kompass("bg_anzeige_frist") },
   traeger_ohne_recht: { ursache: "recht", ding: kompass("traeger_ohne_recht") },
   aufgabe_ueberfaellig: { ursache: "ablauf", ding: alsId("aufgabe") }, aufgabe_blockiert: { ursache: "ablauf", ding: alsId("aufgabe") },   // A1 25.12 : u-vorgang.js
 });
+/** Reine Zähler, deren Sachen loesen/meldung.js selbst nachliest. */
+const MELDUNG = new Set(["schicht_unbestaetigt", "kraftstoff_offen", "beleg_fehlt"]);
 /** Fälle, die nur die Rechnung des Zwillings kennt, und die Sachen, die jeder Fall mitbringt. */
 const FALL = Object.freeze({
   posten: ["person", schichtDing("schicht")], niemand: ["person", schichtDing("schicht")], abwesend: ["person", schichtDing("schicht")], absage_gemeldet: ["absage", schichtDing("schicht")], abgesagt: ["absage", schichtDing("schicht")],
-  schicht_unbestaetigt: ["zusage", schichtDing("schicht")], ln_fehlt: ["ln", schichtDing("ln")], ln_ruecklauf_zu_pruefen: ["pruefen", schichtDing("ln")],
+  schicht_unbestaetigt: ["zusage", schichtDing("schicht")], ln_fehlt: ["ln", schichtDing("ln")], ln_ruecklauf_zu_pruefen: ["pruefen", lnWoche],
   beleg_fehlt: ["beleg", nurArt("anfrage")], kraftstoff_offen: ["pruefen", nurArt("anfrage")], abwesenheit_offen: ["abwesend", nurArt("abwesenheit", "antrag")], fahrzeug_tuev_laeuft_ab: ["fahrzeug", nurArt("fahrzeug")],
   material_nicht_bereit: ["material", nurArt("bedarf", "nichterhalten")],
 });
@@ -82,22 +92,26 @@ const NEIN = (grund) => ({ grund });
 export function dingLage(e, mem = null) {
   if (!e || typeof e !== "object") return NEIN("keine Zeile");
   if (e.art === "ablauf") return ablauf(e);
+  if (e.art === "aufgabe" && L(e.ids).length === 1 && !/[:#]/.test(s(e.ids[0]))) return { ursache: "todo", dinge: [{ id: `aufgabe:${s(e.ids[0])}`, name: s(e.was) }] };   // eine Aufgabe ist genau sie selbst (u-todo.js, u-vorgang.js)
   // ein Vorlauf (« Frist morgen: … ») spricht für die Sache, deren Frist kommt
   const vor = s(e.vor), regel = vor ? vor.split(":")[0] : s(e.regel), T = REGEL[regel] || null, F = FALL[regel] || null; if (!T && !F) return NEIN(`Regel ${regel || "?"}: keine Lösung im Vertrag`);
   const satz = zahlImSatz(e.was), soll = satz ?? gezaehlt(e), teil = new Map(L(e.teile).filter((t) => t && L(t.ids).length).flatMap((t) => t.ids.map((i) => [klein(i), t])));
-  const nummern = einmalig((vor ? [vor] : L(e.ids)).map((i) => s(i).replace(/^(?:kompass|ereignis):/, "")).filter((i) => i.startsWith(`${regel}:`)).map((id) => ({ id })));
+  const nummern = einmalig((vor ? [vor] : L(e.ids)).map((i) => s(i).replace(/^(?:kompass|ereignis|assistent):/, "")).map((i) => (regel === "fahrzeug_bedarf" && i.startsWith("fz-bedarf:") ? `${regel}:${i}` : i)).filter((i) => i.startsWith(`${regel}:`)).map((id) => ({ id })));
   const genannt = nummern.filter((x) => x.id !== `${regel}:${GESAMT}`);
   const wer = (d, t) => { const name = d.name || s(t && (t.person || t.wo)) || s(t && t.was), namen = s(t && t.person) ? [s(t.person)] : null; return { ...d, ...(name ? { name } : {}), ...(namen ? { namen } : {}), ...(s(t && t.tag) ? { tag: s(t.tag) } : {}) }; };
   if (T && T.ding && genannt.length) {
     const allein = genannt.length === 1, dinge = einmalig(genannt.map((x) => { const d = T.ding(x.id.slice(regel.length + 1), e, mem); return d && wer(d, teil.get(klein(x.id)) || (allein ? e : null)); }).filter(Boolean));
-    if (dinge.length === soll || (T.buendel && allein && dinge.length === 1)) return { ursache: T.ursache, dinge };
+    if (dinge.length === soll || (T.buendel && dinge.length === genannt.length && (allein || soll >= dinge.length))) return { ursache: T.ursache, dinge };
   }
   if (F && L(e.objekte).length) {
-    const dinge = einmalig(e.objekte.map((o) => F[1](o, e, mem)).filter(Boolean)).map((d, i, l) => (l.length === 1 ? wer(d, { ...e, was: "" }) : d));
+    const alle = einmalig(e.objekte.map((o) => F[1](o, e, mem)).filter(Boolean)), dazu = regel === "ln_ruecklauf_zu_pruefen" && satz != null && alle.length === satz + 1;   // « Dazu ist ein Tag abgelehnt » : der Fall stellt ihn vorn dazu und zählt ihn nicht (faelle/nachlauf.js#lnPruefen)
+    const dinge = (dazu ? alle.slice(1) : alle).map((d, i, l) => (l.length === 1 ? wer(d, { ...e, was: "" }) : d));
     if (dinge.length && (satz == null || dinge.length === satz)) return { ursache: F[0], dinge: mitNamen(dinge, regel, mem) };
   }
+  if (regel === "unterkunft_fehlt" && !genannt.length) { const x = ohneHaus(e); if (x) return x; }
   if (!genannt.length && T && mem && typeof mem.total === "function") {
     const t = mem.total(regel); if (t && t.n === soll && L(t.dinge).length) return { ursache: T.ursache, dinge: einmalig(t.dinge) };
+    if (!t && MELDUNG.has(regel)) return { ursache: T.ursache, dinge: [{ id: `kompass:${regel}:${GESAMT}`, name: s(e.was) }] };   // die App hält die Liste gerade nicht : die Meldung selbst, loesen/meldung.js liest ihre Sachen nach
     return NEIN(t ? `${soll} gezeigt, ${t.n} gefunden` : "nur eine Zahl, die Sachen dahinter sind nicht gelesen");
   }
   return NEIN(`${soll} gezeigt, die Sachen dahinter nicht genau gefunden`);

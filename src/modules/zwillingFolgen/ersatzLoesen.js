@@ -131,7 +131,7 @@ async function wegeJetzt(dinge, { standVon, jetzt, absagen, anzahl, darf, fahrte
     // qui est déjà promis au premier passage n'est pas promis une deuxième fois
     for (const x of Object.values(je)) for (const s of x.wege[0] ? x.wege[0].g.schichten : []) { const iso = (alle.find((y) => y.id === s.id) || {}).iso; for (const p of s.personen) ev.push({ art: "ausfall", personId: p.id || `name:${p.name}`, von: iso, bis: iso }); }
     const z = ids.length ? await sauber({ ...ohneMaterial, fuhrpark: null, unterkuenfte: null }, ids) : null; if (z && z.r && z.r.gelesen === true) eintragen(z, leer, ["Fahrzeug und Unterkunft bleiben dort zu klären"]); }
-  for (const d of dinge) if (je[d.id]) { const l = von.get(d.id).l; je[d.id].da = Object.fromEntries(l.map((s) => [s.id, s.leute.map((p) => p.name)])); je[d.id].voll = l.length > 0 && l.every((s) => !s.frei) && !faelltAus.length; }   // qui est là au moment du calcul : inzwischen.js dit qui est venu depuis
+  for (const d of dinge) if (je[d.id]) { const l = von.get(d.id).l; je[d.id].da = Object.fromEntries(l.map((s) => [s.id, s.leute.map((p) => p.name)])); je[d.id].wo = Object.fromEntries(l.map((s) => [s.id, [s.bau, s.iso]])); je[d.id].voll = l.length > 0 && l.every((s) => !s.frei) && !faelltAus.length; }   // qui est là au moment du calcul : inzwischen.js dit qui est venu depuis
   return { je, weeks: stand.weeks };
 }
 /** « Einsatz freigeben » : les Schichten que CETTE absence laisse vides, et qui peut les prendre. → { wege, grund?, offen, weeks } | null */
@@ -190,7 +190,7 @@ async function planAn({ weekTag, wi, name, maId }) {
  * @returns {{ getan: [ding], nicht: [[ding, raison]], eingesetzt: [{ name, maId, weekTag, block, tag, pi, baustelle, wi, gesendet }], hinweise: [texte], ergebnisse }}
  */
 export async function wegeTun(auftraege, { hand = handHolen, senden = planAn, drin: schon = [] } = {}) {
-  const gut = new Set(), schlecht = new Map(), eingesetzt = [], hinweise = [], ergebnisse = [], gs = new Map(), aus = new Map(), offen = new Map(), begleit = new Map(), drin = new Set(schon), dazu = new Set();
+  const gut = new Set(), schlecht = new Map(), eingesetzt = [], hinweise = [], ergebnisse = [], gs = new Map(), aus = new Map(), offen = new Map(), begleit = new Map(), drin = new Set(schon), dazu = new Set(), nachholen = new Set();
   for (const { weg } of auftraege) { for (const x of L(weg.begleit)) begleit.set(JSON.stringify([x.aktion.art, x.aktion.werte]), x); for (const s of weg.g.schichten) gs.set(s.id, s); for (const x of L(weg.g.faelltAus)) aus.set(`${x.name}|${x.von}`, x); for (const x of L(weg.g.offen)) offen.set(`${x.profil}|${x.titel || ""}|${x.text}`, x); }
   for (const tag of new Set([...gs.keys()].map((id) => id.split("|")[0]))) {
     const ohnePerson = (l) => l.every((s) => !L(s.personen).length); const { H, U, V, porten } = await hand(tag), schichten = [...gs.values()].filter((s) => s.id.startsWith(`${tag}|`)), f = porten.fenster(), titel = "Ersatz einsetzen", rest = [];
@@ -205,20 +205,24 @@ export async function wegeTun(auftraege, { hand = handHolen, senden = planAn, dr
       const selbst = L(T.selbst).find((x) => x.ziel && x.ziel.weekTag === tag && x.ziel.bi === block && s.personen.some((q) => x.text.startsWith(`${q.name} einplanen`))); nein = nein || (selbst ? `${s.personen.find((q) => selbst.text.startsWith(`${q.name} einplanen`)).name}: ${selbst.grund}` : ""); if (nein) schlecht.set(s.id, nein); else drin.add(s.id);
     }
     // Lit et voiture : quand la personne est vraiment dans toutes ses Schichten, et une seule fois. Refusé : l'Aufgabe du service prend le relais, avec la raison.
-    const dran = [...begleit].filter(([, x]) => x.ids[0].startsWith(`${tag}|`) && x.ids.every((i) => drin.has(i))), klaeren = [];
+    const gebrochen = new Map(), wartet = new Set(), dran = [...begleit].filter(([, x]) => x.ids[0].startsWith(`${tag}|`) && x.ids.every((i) => drin.has(i))), klaeren = [];
     if (eingesetzt.some((x) => x.weekTag === tag)) for (const [k, x] of dran) { begleit.delete(k); if (x.nurAufgabe) { klaeren.push(x); continue; }
-      const p = (await tun([x.aktion], { danach: true }))[0] || {}; if (p.stand === H.STAND.erledigt || schonSo(p.grund)) { if (x.wort) dazu.add(DIENST[x.profil]); continue; } klaeren.push({ ...x, grund: txt(p.grund) }); hinweise.push(`${DIENST[x.profil]}: Aufgabe an die Abteilung`); }
+      const p = (await tun([x.aktion], { danach: true }))[0] || {}; if (p.stand === H.STAND.erledigt || schonSo(p.grund)) { if (x.wort) dazu.add(DIENST[x.profil]); continue; } if (p.stand === H.STAND.wartet) { wartet.add(DIENST[x.profil]); continue; } klaeren.push({ ...x, grund: txt(p.grund) }); gebrochen.set(x.profil, txt(p.grund).replace(/\.$/, "") || "Der Server hat nicht geantwortet"); }
     rest.push(...begleitAufgaben(klaeren, (schichten[0] || {}).bau || "Schicht"));
     // une tâche sans date est refusée par l'app : jusqu'au début de la première Schicht, sinon demain (comme les autres boutons du Zwilling)
     const ab = Math.min(...schichten.map((s) => Number(s.von) * 60000).filter((v) => v > Date.now())), bis = Number.isFinite(ab) ? new Date(ab).toISOString() : berlinTagPlus(berlinTag(new Date()), 1);
     for (const x of rest) if (x.art === H.ART.aufgabe && !x.werte.deadline) x.werte = { ...x.werte, deadline: bis };
     // la solution sans personne neuve (un autre véhicule) : ses pas partent quand même
-    if (rest.length && (eingesetzt.some((x) => x.weekTag === tag) || ohnePerson(schichten))) for (const p of await tun(rest)) if (p.stand === H.STAND.erledigt) { if (p.aktion && p.aktion.art === H.ART.fahrzeug) dazu.add(DIENST.fuhrpark); } else hinweise.push(`${p.titel}: ${txt(p.grund) || "offen"}`);
+    const hat = new Map(); if (rest.length && (eingesetzt.some((x) => x.weekTag === tag) || ohnePerson(schichten))) for (const p of await tun(rest)) if (p.stand === H.STAND.erledigt) { if (p.aktion && p.aktion.art === H.ART.aufgabe) hat.set((p.aktion.objekt || {}).id, "Die Abteilung hat dafür eine Aufgabe"); if (p.aktion && p.aktion.art === H.ART.fahrzeug) dazu.add(DIENST.fuhrpark); } else if (p.stand === H.STAND.wartet && p.aktion && p.aktion.art === H.ART.aufgabe && gebrochen.has((p.aktion.objekt || {}).id)) hat.set(p.aktion.objekt.id, "Die Abteilung bekommt die Aufgabe, sobald wieder Netz da ist"); else hinweise.push(`${p.titel}: ${txt(p.grund) || "offen"}`);
+    // coupé en route (essai 9 de Z4) : ce qui manque, pourquoi, et qui le rattrape. Le plan, lui, est écrit : on ne rejoue jamais tout l'appui.
+    // sans réseau, l'app garde l'écriture et l'envoie elle-même : ni Aufgabe ni « selbst eintragen », ce serait le faire deux fois
+    if (wartet.size) hinweise.push(`${[...wartet].join(" und ")}: noch nicht gesendet, geht von selbst raus, sobald wieder Netz da ist`);
+    for (const [profil, grund] of gebrochen) { hinweise.push(`${DIENST[profil]} nicht eingetragen: ${grund}. ${hat.get(profil) || "Bitte dort selbst eintragen"}`); nachholen.add(profil); }
   }
   for (const [k, x] of new Map(eingesetzt.map((p) => [`${p.weekTag}|${p.maId || klein(p.name)}`, p]))) { let g; try { g = await senden(x); } catch (e) { g = txt(e && e.message) || "nicht gesendet"; } for (const p of eingesetzt) if (`${p.weekTag}|${p.maId || klein(p.name)}` === k) p.gesendet = !g; if (g) hinweise.push(`${x.name} hat den Plan noch nicht: ${g.replace(/\.$/, "")}`); }
   for (const { ding, weg } of auftraege) { const nein = weg.g.schichten.map((s) => schlecht.get(s.id)).find(Boolean); if (nein) { if (!schlecht.has(`d|${ding}`)) schlecht.set(`d|${ding}`, nein); gut.delete(ding); } else gut.add(ding); }
   if (eingesetzt.length || ergebnisse.length) ersatzVergessen();
-  return { getan: [...gut], nicht: auftraege.filter((a) => !gut.has(a.ding)).map((a) => [a.ding, schlecht.get(`d|${a.ding}`) || "Nicht geändert."]), eingesetzt, dazu: [...dazu], hinweise, ergebnisse };
+  return { getan: [...gut], nicht: auftraege.filter((a) => !gut.has(a.ding)).map((a) => [a.ding, schlecht.get(`d|${a.ding}`) || "Nicht geändert."]), eingesetzt, dazu: [...dazu], hinweise, ergebnisse, nachholen: [...nachholen] };
 }
 /** Le seul « Rückgängig » : le dernier pas d'abord ; qui avait déjà reçu son plan apprend qu'il n'est plus attendu. → [raison] de ce qui n'est pas revenu. */
 export async function wegeZurueck({ ergebnisse, eingesetzt }, { hand = handHolen, sagen = null } = {}) {

@@ -5,6 +5,7 @@
 //   ② les tables du Zwilling : le signal vide du serveur (topic « zwilling »), au plus une relecture par ZWILLING_MS, car lire l'app peut
 //      elle-même y écrire : sans cette pause, un passage réveillerait le suivant ;
 //   ③ toute autre table ne sonne jamais. Aucun abonnement inutile n'est ouvert : elle est relue toutes les 5 min (STUMM_MS), tout toutes les 30 min.
+//   ④ l'app a relu un plan elle-même et l'a trouvé changé (« josan:plan-gelesen », zwillingFolgen/inzwischen.js) : ces clés sonnent tout de suite, même si la base n'a rien dit.
 //  Le canal coupé : tout, chaque minute ; son retour, ou celui du réseau : tout, une fois. Un message perdu pendant une coupure n'est jamais rejoué.
 // ============================================================
 import { trifft } from '../direkt/lauf.js'
@@ -62,6 +63,7 @@ export function horchen({ tabellen, wecken, zustand = () => {}, speicher = null,
   }
   const hoer = (z, typ, f) => { if (!z || !z.addEventListener) return; z.addEventListener(typ, f); weg.push(() => z.removeEventListener(typ, f)) }
   hoer(fenster, 'online', () => { klingel(ALLES, 0); melden() }); hoer(fenster, 'offline', melden)
+  hoer(fenster, 'josan:plan-gelesen', (e) => { for (const k of (e && e.detail && e.detail.keys) || []) for (const n of namenAus({ key: String(k) })) if (teil.schluessel.some((x) => trifft(x, n))) klingel(n, 0) })
   hoer(dok, 'visibilitychange', () => { if (sichtbar() && offen.size) { if (timer !== null) abbrechen(timer); timer = planen(leeren, 0) } })
   netzTimer = planen(netz, NETZ_MS); pruefen()
 

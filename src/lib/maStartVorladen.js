@@ -15,10 +15,19 @@ export const MA_START_MODULE = Object.freeze([
   "modules/audit/components/MaAbweichungMelden.jsx",
   "modules/assistent/components/AssistentFrage.jsx",
 ]);
+const GESTEN = ["pointerdown", "touchstart", "keydown"];
+/** Le premier geste de la personne ; sans fenêtre (bancs), tout de suite. */
+export const ersteGeste = (win = typeof window === "undefined" ? null : window) => new Promise((ok) => {
+  if (!win || typeof win.addEventListener !== "function") { ok(); return; }
+  const los = () => { for (const g of GESTEN) win.removeEventListener(g, los, true); ok(); };
+  for (const g of GESTEN) win.addEventListener(g, los, { capture: true, passive: true });
+});
 const LADER = {
   "components/SakraMappe.jsx": () => import("../components/SakraMappe.jsx"),
   "modules/audit/components/MaAbweichungMelden.jsx": () => import("../modules/audit/components/MaAbweichungMelden.jsx"),
-  "modules/assistent/components/AssistentFrage.jsx": () => import("../modules/assistent/components/AssistentFrage.jsx"),
+  // 25.12.2026 (K7) : l'assistant pèse 3,6 Mo et la première page (le plan) ne le montre pas. Il part au premier geste, avant que « Heute » soit ouvert ;
+  // qui arrive directement sur « Heute » ne l'attend pas : l'écran le demande lui-même (App.jsx, faul). Hors ligne il est dans la réserve.
+  "modules/assistent/components/AssistentFrage.jsx": () => ersteGeste().then(() => import("../modules/assistent/components/AssistentFrage.jsx")),
 };
 let gestartet = false;
 let codeGestartet = false;

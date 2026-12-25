@@ -14,7 +14,7 @@ import { WARTET_AUF_NETZ } from "../../lib/assistent/antwortFehlt.js";
 import { ausstehendeSchreibungen } from "../../lib/storage.js";
 import { laufMelden, laufNehmen, laufRuf, NEHMEN_REFUS } from "./handelnKonto.js";
 
-export const JA_WARTET = "josan:wily:ja:warten:";
+import { JA_WARTET, jaDa, jaTorSteht } from "./jaWartenTor.js"; export { JA_WARTET };
 /** Une réponse est là : { id, titel, lauf }. La carte du fil et l'écran l'écoutent. */
 export const JA_DA = "josan:wily-ja";
 const TUEREN = new Set(["maSchichtBestaetigen", "maIstZeit", "maAntragSenden", "maMaterialFehlt", "maAbweichung", "maVorschuss", "maTausch", "maNachricht", "maAnliegen", "maPraesenz", "maTeamDa", "maBautagebuch", "maSchichtAblehnen", "maSchichtNochUnsicher", "maAbsage", "maDochKommen", "maTauschAntwort", "maMitfahrtJa", "maMitfahrtNein", "maMitfahrtProblem", "maTankAnfrage", "maTankAnfrageZurueckziehen", "maBelegVerloren", "maUebergabeAntwort", "maMaterialVerlust", "maZeitMeldung", "maAntragWeg", "maVerfuegbar", "maPanne", "maAutoAnfrage", "maUnterkunftProblem", "maUnfall", "maMeineDaten", "maKollegeFehlt", "maKollegeSchreiben", "maTeamSchreiben", "maNichtStoeren", "maProblem", "maAllesGelesen", "maAushangGelesen", "maPsaDa", "maAnfrageErledigt", "logEreignis"]);
@@ -31,7 +31,10 @@ export const wartetLauf = (auftrag) => ({ ok: false, refus: null, auftragId: nul
 export const grundVon = (lauf) => { const g = gefallenerSchritt(lauf && lauf.bericht); return lauf && lauf.ok ? null : (g && g.refus && g.refus.text) || (lauf && lauf.refus && lauf.refus.text) || null; };
 
 let host = null;   // { tueren, akteur, speicher } : l'app du Mitarbeiter, tant qu'elle est ouverte (JaWarten1224.jsx)
-export const jaHostSetzen = (h) => { host = h; };
+const wartende = new Set();
+export const jaHostSetzen = (h) => { host = h; if (h) { wartende.forEach((f) => f()); wartende.clear(); } };
+/** Les portes se chargent avec l'assistant (jaWartenTor.js) : un « Ja » dit au même instant les attend un peu, il n'est pas perdu. */
+const hostKommt = (ms = 3000) => (host || !jaTorSteht() ? null : new Promise((ok) => { const f = () => { clearTimeout(uhr); ok(); }, uhr = setTimeout(() => { wartende.delete(f); ok(); }, ms); wartende.add(f); }));
 const keinNetz = () => Object.assign(new Error("Failed to fetch"), { frist: true });
 /** Ni refusé, ni fait pour sûr. */
 const OFFEN = new Set([SCHRITT_STAND.WARTET, SCHRITT_STAND.UNKLAR]);
@@ -62,7 +65,8 @@ export const jaWarten = warteliste({ vor: JA_WARTET, verzug: 3000, karte: true, 
 
 /** Après un « Ja » que le serveur n'a pas entendu : gardé → le compte rendu « wartet auf Netz » ; sinon null (le refus d'hier). */
 export async function jaBehalten({ id, auftrag, frage = null, foto = null }) {
-  if (!zweiGeraeteAn() || !host || !id || !kannWarten(auftrag)) return null;
+  if (!zweiGeraeteAn() || !id || !kannWarten(auftrag)) return null;
+  await hostKommt(); if (!host) return null;
   const am = new Date().toISOString(), schritte = auftrag.schritte.map((s) => (MIT_UHR.has(s.porte) ? { ...s, args: { ...s.args, am: (s.args && s.args.am) || am } } : { ...s }));
   for (const s of schritte) if (FOTO.has(s.porte)) {
     const vorab = foto || host.tueren.maFotoVorab;   // `foto` : le bouton de « Heute » l'a déjà fait choisir (knopfTun1224.js), on ne la redemande pas
@@ -71,3 +75,4 @@ export async function jaBehalten({ id, auftrag, frage = null, foto = null }) {
   }
   try { const r = await jaWarten.sendenOderWarten({ id, ruf: laufRuf(id), auftrag: { id: auftrag.id || null, titel: auftrag.titel, stufe: auftrag.stufe || null, schritte }, frage }); return r && r.wartet ? wartetLauf(auftrag) : r && r.lauf ? r.lauf : null; } catch { return null; }
 }
+jaDa();   // l'assistant est chargé : l'écran du Mitarbeiter pose ses portes (jaWartenTor.js)
