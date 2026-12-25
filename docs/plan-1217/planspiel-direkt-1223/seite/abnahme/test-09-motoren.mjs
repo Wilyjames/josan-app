@@ -99,7 +99,8 @@ const lies3 = (T) => T.js(() => {
 });
 
 /* ---------- Motor 1 · vom Ziel her ---------- */
-const lies1 = (T) => T.js(() => {
+const lies1 = async (T) => { await T.warte('!!zielSchritte()', LANG).catch(() => {}); await T.rechnet(LANG); return lies1x(T); };   // die Seite fragt nach dem Neuzeichnen eine zweite Runde ; gelesen wird erst, wenn das Ziel wirklich dasteht
+const lies1x = (T) => T.js(() => {
   const q = zielSchritte(), l = ZIELE() || []; if (!q) return null;
   const z = q.z, K = ZUSATZ.kern, zut = K.welt.personal.zuteilungen, P = id => K.p[+String(id).slice(1)], t = document.getElementById('tafelR').innerText, D = q.q.deckel || null, kv = q.n.length ? KOSTEN.von({ wahl: q.n }) : null;
   /* in den Plandaten nachgezählt: Steht eine einspringende Person zur selben Zeit schon in einer anderen Schicht? */

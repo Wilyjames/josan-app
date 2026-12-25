@@ -20,7 +20,7 @@ const inAnsicht = (T, i) => T.js(i => {
   if (i === 4) { const a = z(/(\d+) (?:Ausfälle reißen|Ausfall reißt) Schichten auf/), b = z(/(\d+) Ausfälle geprüft/); return a && b ? [a[0] + ' von ' + b[0]] : null; }
   if (i === 6) { const m = z(/Die Planempfehlung der Woche.*?([\d.]+,\d\d) €/); return m ? [Math.round(+m[0].replace(/\./g, '').replace(',', '.')).toLocaleString('de-DE') + ' €'] : null; }
   if (i === 7) return z(/(\d+ Personen) haben zuletzt/);
-  if (i === 8) return z(/(\d+)warten auf dein Ja/) /* die Kachel: Zahl und Wort ohne Lücke */;
+  if (i === 8) return z(/(\d+)warten auf ein Ja/) /* die Kachel: Zahl und Wort ohne Lücke */;
   return null;
 }, i);
 /* Vorschau: der Punkt des Schildes steht in einem der fünf Zeiträume */

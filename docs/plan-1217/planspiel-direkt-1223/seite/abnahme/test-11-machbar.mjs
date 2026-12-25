@@ -298,6 +298,10 @@ await probe('test-11', process.argv[2], async (T) => {
   // --- das Fahrzeug: ein gerechneter Weg, der Personen und ein Fahrzeug braucht (gesucht in der Reihenfolge der Fälle)
   let fi = -1, wi = -1; const nF = await T.js(() => faelle().length);
   for (let i = 0; i < nF && fi < 0; i++) { if (!(await T.js((i) => GERECHNET(faelle()[i].id), i))) continue; await T.js((i) => act('fallId:' + faelle()[i].id), i); await rechne('modus:2'); await rechne('sim:0'); wi = await T.js(() => opts().findIndex(o => o.x.f.length && o.x.p.length)); if (wi >= 0) fi = i; }
+  /* Haben alle ein eigenes Fahrzeug, braucht kein Weg eines: Dann fallen in der Probe so lange die Fahrzeuge der Wege aus, bis einer Personen und ein Fahrzeug braucht */
+  for (let i = 0; i < nF && fi < 0; i++) { if (!(await T.js((i) => GERECHNET(faelle()[i].id), i))) continue; await T.js((i) => act('fallId:' + faelle()[i].id), i); await rechne('modus:2'); await rechne('sim:0');
+    wi = await T.wegMitWagen(LANG); if (wi >= 0) fi = i;
+    if (fi < 0) { await T.tu('anleer', 500); await T.rechnet(LANG); } }
   T.pruefe('F12 Es gibt einen gerechneten Vorschlag, der Personen und ein Fahrzeug braucht', fi >= 0, fi >= 0 ? 'Fall ' + (fi + 1) + ', Weg ' + 'ABCDEF'[wi] : 'keiner');
   if (fi >= 0) {
     await T.tu('opt:' + wi); await T.tu('nehmen', 500); await T.tu('ja', 700); await T.rechnet(LANG); const np = await T.js(() => AN.genommen[0].per.length); await T.tu('nehmenZeig:0');
