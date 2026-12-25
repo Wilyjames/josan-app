@@ -15,10 +15,10 @@
 //  TeamPushHinweis — visible seulement tant que les notifications sont désactivées
 //  (règle de Proprietaire, 07.11), sans « Später » enregistré, aucune clé écrite.
 // ============================================================
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { dispoIch } from "../../chat/logic.js";
 import { useDispoPraesenz } from "../hooks.js";
-import { anzeigeName, em } from "../logic.js";
+import { anzeigeName, dtAusstehendNehmen, em } from "../logic.js";
 import { DISPO_ALLOW } from "../../../lib/roles.js";
 import KommTeam from "../komm/KommTeam.jsx";
 import { kommWelt } from "../../../lib/demo/kommWelt.js"; import { eigeneAkte } from "../../../lib/profil-laden.js";
@@ -39,7 +39,7 @@ export default function TeamChat({ nurLesen = false, faden = "", account, drole:
   const ichName = anzeigeName({ name: (dispoIch(email, dispoProfiles) || {}).name, email, drole });   // jamais l'adresse
   const ich = useMemo(() => ({ email, name: ichName, drole: drole || "", kontoId: (account && account.id) || "" }),
     [email, ichName, drole, account]);
-  const praesenz = useDispoPraesenz();
+  const praesenz = useDispoPraesenz(); useState(() => { if (faden) dtAusstehendNehmen(); return 0; });   // 25.12 : der Faden, den die Stadt verlangt, geht vor ; eine alte, nie abgeholte Glocke öffnet hier keinen anderen
   // Le module Aufgaben nomme le porteur par l'adresse en minuscules (App.jsx, vue `todos` : kontoId = emLow(email)).
   const aufgabenIch = useMemo(() => ({ kontoId: email, drole: drole || "", name: ichName }), [email, drole, ichName]);
   const darfTodos = ((DISPO_ALLOW[drole] || [])).includes("todos");

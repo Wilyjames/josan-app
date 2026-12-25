@@ -21,3 +21,7 @@ describe("das Schwarze Brett in Team", () => {
     for (const e of ["button", "input", "textarea", "select", ".inp"]) expect(css).toContain(`.teamapp ${e}:where(:not(.anschlaege *))`);
   });
 });
+import { abwesenheitLage as lageOhneNamen } from "../../modules/verwaltung/personalLage.js";
+describe("Abwesenheiten : eine Krankmeldung ohne Namen", () => {
+  it("heißt « Ohne Namen », nie « undefined »", () => { const t = JSON.stringify(lageOhneNamen({ heute: "2026-12-25", au: [{ von: "2026-12-25", bis: "2026-12-27", tage: 0 }, { name: "Alba Testmann", von: "2026-12-25", bis: "2026-12-27", tage: 1 }] })); expect(t).toContain("Ohne Namen · 25.12."); expect(t).toContain("Alba Testmann · 25.12."); expect(t).not.toContain("undefined"); });
+});

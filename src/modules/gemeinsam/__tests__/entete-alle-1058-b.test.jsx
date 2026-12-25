@@ -168,6 +168,10 @@ describe("n°1058-b · AUS = la base, octet pour octet", () => {
     const rueck = (h) => { const p = [['<p class="mod-kopf-satz">—</p>', '<p class="mod-kopf-satz">Alles erledigt.</p>'], ['aria-label="— offen"><b>—</b>', 'aria-label="0 offen"><b>0</b>']];
       for (const [neu, alt] of p) { expect(h.split(neu).length - 1, neu).toBe(1); h = h.replace(neu, alt); } return h; };
     jetzt.ks_leer = rueck(jetzt.ks_leer);
+    // 25175be92a8 (25.12., Chef : « comme c'était avant ») : le bloc du haut de l'Unterkunft porte de nouveau son nom du 17.12. ; ces trois endroits, chacun une fois
+    const NAME = [['aria-label="Neue Anfragen von Mitarbeitern"', 'aria-label="Eingeplant, noch ohne Unterkunft"'], ['<span class="ukb-anfragen-titel">Neue Anfragen von Mitarbeitern ', '<span class="ukb-anfragen-titel">Eingeplant, noch ohne Unterkunft '],
+      ["Aus dem Plan: eingeplant, noch ohne Unterkunft — diese und die nächsten 3 KW, nach Baustelle und KW.", "Aus dem Plan: diese und die nächsten 3 KW, nach Baustelle und KW."]];
+    for (const k of ["uk_prod", "uk_leer"]) for (const [neu, alt] of NAME) { expect(jetzt[k].split(neu).length - 1, neu).toBe(1); jetzt[k] = jetzt[k].replace(neu, alt); }
     for (const k of Object.keys(basis)) expect(jetzt[k], k).toBe(basis[k]);
     expect(Object.keys(jetzt).sort()).toEqual(Object.keys(basis).sort());
   });

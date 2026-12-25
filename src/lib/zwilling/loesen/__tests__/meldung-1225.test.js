@@ -34,5 +34,12 @@ describe("Der Zwilling löst · die Meldung und ihre Sache", () => {
     expect(await ziel("pruefen", { id: `${K}ln_ruecklauf_zu_pruefen:kl:21.12-27.12.26|1#f-9` })).toEqual([["ln", "ln:2026-12-21:1-2"]]); expect(await ziel("ln", { id: `${K}ln_fehlt:s-1` })).toEqual([["ln", "ln:2026-12-21:1-1"]]); expect(await ziel("ln", { id: "mitarbeiter:x", name: "Test Anna", grund: "Leistungsnachweis offen vom 22.12.2026, 24.12.2026." })).toEqual([["ln", "ln:2026-12-21:1-1"]]); expect(await ziel("ln", { id: "baustelle:Test Nord", grund: "22.12.2026: Leistungsnachweis: abgelehnt." })).toEqual([["ln", "ln:2026-12-21:1-1"]]);
     meldungVergessen(); expect(await meldungLesen("beleg", [{ id: `${K}beleg_fehlt:gesamt` }], { H: { ...H, tanken: async () => { throw new Error("Netz"); } } })).toBe(false); expect(gemeintVon("beleg", { id: `${K}beleg_fehlt:gesamt` })).toEqual([]);
   });
+  it("wissen : fällt ein Knopf nach der ersten Lesung weg, wird der nachrückende auch gelesen (absage → zusage)", async () => {
+    let fehlt = true, offen = true; const l = [], K = { recht: null, einzeln: true, knopf: () => "x", wirkung: () => "w", porte: "p" }, D = [{ id: "mitarbeiter:m1", grund: "Bestätigt: abgelehnt am 22.12.2026." }];
+    loesungenSetzen([{ ...K, id: "absage-a", ursache: "absage", wissen: "wa", passt: () => fehlt }, { ...K, id: "zusage-a", ursache: "zusage", wissen: "wz", passt: () => offen }]);
+    tuerenSetzen({ wa: async () => { l.push("wa"); fehlt = false; }, wz: async () => { l.push("wz"); offen = false; } });
+    expect(await wissenLesen({ ursache: "absage", dinge: D, wer: { drole: "einsatzleiter", jetzt: new Date("2026-12-25T12:00:00Z") } })).toBe(true); expect(l).toEqual(["wa", "wz"]);
+    expect(knoepfeFuer("absage", D, { drole: "einsatzleiter" }).knoepfe.map((k) => k.id)).not.toContain("zusage-a");
+  });
   it("wissen : die Lesung der Sache bekommt die Sache", async () => { const l = []; loesungenSetzen([{ id: "bestand-a", ursache: "bestand", recht: null, einzeln: true, knopf: () => "x", wirkung: () => "w", porte: "p", wissen: "w" }]); tuerenSetzen({ w: async (a) => l.push([a.ursache, a.dinge.map((d) => d.id)]) }); expect(await wissenLesen({ ursache: "lager", dinge: [{ id: `${K}bestand_niedrig:m-1` }], wer: W })).toBe(true); expect(l[0][0]).toBe("bestand"); expect(l[0][1]).toContain("artikel:m-1"); });
 });
