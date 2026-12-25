@@ -131,7 +131,11 @@ export const QUALITAET_HAUS = Object.freeze({
 const PLAN = new Set(["nk-stellungnahme", "schulung-termin"]), LEUTE = new Set(["schulung-termin"]);
 export function qualitaetTueren(haus = QUALITAET_HAUS) {
   const k0 = async (id, wer) => ({ ...haus, akteur: (wer && wer.name) || null, drole: (wer && wer.drole) || null, ...(PLAN.has(id) ? { schichten: await haus.schichten() } : {}), ...(LEUTE.has(id) ? { mitarbeiter: await haus.mitarbeiter() } : {}) });
+  /* Wo der Druck etwas ausrichtet (LOESUNG.kann): eine Frist nur mit offener Maßnahme, Abschließen nur, wenn nichts mehr fehlt. Nicht gelesen → null: der Knopf bleibt stehen. */
+  const kann = (gut) => async ({ dinge } = {}) => { const alle = await (haus.nk || await nkRepo()).liste(); if (!Array.isArray(alle)) return null; const je = new Map(alle.map((n) => [txt(n.id), n])), f = await gut(); return L(dinge).map(idVon).filter((d) => { const n = je.get(nummer(d, "abweichung")); return !!n && !n.abschluss && f(n); }); };
   return {
+    qualitaetFristKann: kann(async () => (n) => lebend(n).some((m) => !m.gemeldetAm)),
+    qualitaetSchliessenKann: kann(async () => { const { nkFehlendeSchritte } = await import("../../audit/nichtkonformitaeten.js"); return (n) => !nkFehlendeSchritte(n).some((x) => x !== "abschluss"); }),
     /** Liest nur : wo wirklich eine Frist läuft, die man verlängern kann. Nicht gelesen : null, der Knopf bleibt. */
     async qualitaetFristKann({ dinge } = {}) { try { const R = haus.nk || (await nkRepo()), je = new Map((await R.liste()).map((n) => [txt(n.id), n])); return L(dinge).map(idVon).filter((d) => { const n = je.get(nummer(d, "abweichung")); return !!n && !n.abschluss && lebend(n).some((m) => !m.gemeldetAm); }); } catch { return null; } },
     async qualitaetTun({ loesung, dinge, eingabe = "", nr = null } = {}, wer = {}) {

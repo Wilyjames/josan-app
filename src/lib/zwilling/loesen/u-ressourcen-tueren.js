@@ -221,6 +221,7 @@ export const TUEREN = {
   async rsZurueck({ schritte }, wer) {
     const T = await HAUS.wily(), w = { profil: wer.drole, schreibRechte: wer.schreibRechte || null, von: wer.name }, gut = new Set(), nicht = [];
     for (const s of [...L(schritte)].reverse()) { const d = L(s.dinge || [s.ding]); try { const r = await T.tueren[s.porte]({ ...s.args, ...w }); if (r && r.ok === false) throw new Error((r.refus && r.refus.text) || "Das ging nicht zurück."); d.forEach((x) => gut.add(x)); } catch (e) { d.forEach((x) => nicht.push([x, wort(e)])); } }
-    const getan = [...gut].filter((x) => !nicht.some(([y]) => y === x)); return { getan, nicht, text: getan.length ? `${n2(getan.length, "Zurückgenommen", `${getan.length}-mal zurückgenommen`)}, ${uhr(wer.jetzt)}` : (nicht[0] || [])[1] || "Es gab nichts zurückzunehmen.", zurueck: null };
+    const getan = [...gut].filter((x) => !nicht.some(([y]) => y === x)); const null0 = L(schritte).length > 0 && L(schritte).every((s) => s.porte === "tankanfrageFreigebenZurueck");   // die Freigabe wird 0 €, die Anfrage ist damit nicht wieder offen: genau das steht da
+    return { getan, nicht, text: getan.length ? `${null0 ? n2(getan.length, "Freigabe auf 0 € gesetzt", `${getan.length} Freigaben auf 0 € gesetzt`) : n2(getan.length, "Zurückgenommen", `${getan.length}-mal zurückgenommen`)}, ${uhr(wer.jetzt)}` : (nicht[0] || [])[1] || "Es gab nichts zurückzunehmen.", zurueck: null };
   },
 };
