@@ -55,7 +55,7 @@ import { durchfuehrungRepository } from "../durchfuehrung/repository.js";
 // qualification — la cloche part vers l'Einsatzleitung, best-effort.
 import { notificationsRepository } from "../notifications/repository.js"; import { schalterAn } from "../../data/backendFlag.js"; import { montagVonWeekTag } from "../../lib/dates.js";   // M2 12.11
 import { tt } from "../../i18n.js";
-import { zurueckInAlteSchluessel, eKey, homonymAn, istGehoertZu, anwesenGehoertZu } from "./adapter.js"; import { tagIsoAus, tagDeutsch } from "./zeitTag.js";   // audit 11.11
+import { zurueckInAlteSchluessel, praesenzBrancheVon, eKey, homonymAn, istGehoertZu, anwesenGehoertZu } from "./adapter.js"; import { tagIsoAus, tagDeutsch } from "./zeitTag.js";   // audit 11.11
 import { ZEITBEFUND_KEY, ZEITBEFUND_QK, zeitbefundId,
   quelleVon, quelleFehler, praesenzStatusFehler, praesenzGrundFehler, sakraFehler,
   korrekturFehler, korrekturKategorieLabel, korrekturKategorieAus, gesehenFehler, nachPlanFehler, IST_DAUER_NULL, IST_IN_DER_ZUKUNFT, BEFUND_IN_DER_ZUKUNFT, tagInDerZukunft, IST_PLAUSIBEL_MAX_MINUTEN, IST_UNPLAUSIBEL_LANG, istBruttoMinuten, gleicheUhrzeit, SAKRA_HEBT_QUALIFIZIERUNG_NICHT_AUF } from "./logic.js"; import { heuteIso, berlinTagPlus } from "../../lib/dates.js";
@@ -449,7 +449,7 @@ const _roh = {
       // decision et passe.
       const vSt = (vorher && typeof vorher === "object" ? clean(vorher.st) : clean(vorher)) || "offen";
       const vG = (vorher && typeof vorher === "object" && clean(vorher.grund)) || "";
-      if (vSt === st && vG === g) { qualifiziertGlockeAus(notificationsRepository, id, vorher, k); return { id, status: st, grund: g || null, schon: true }; } if (erwartet != null && vSt !== (clean(erwartet) || "offen")) throw new Error(tt(PRAESENZ_INZWISCHEN));   // REV-ZB-19 : un autre a qualifié depuis l'écran — rien n'est écrit
+      if (vSt === st && vG === g) { qualifiziertGlockeAus(notificationsRepository, id, vorher, k); return { id, status: st, grund: g || null, schon: true }; } if (erwartet != null && praesenzBrancheVon(vorher).status !== (clean(erwartet) || "offen")) throw new Error(tt(PRAESENZ_INZWISCHEN));   /* 25.12. : « unterwegs », « vorort », « feierabend » vom Telefon sind keine Präsenz, der Schirm zeigt « offen » ; verglichen wird, was er zeigt */   // REV-ZB-19 : un autre a qualifié depuis l'écran — rien n'est écrit
       await spiegelEintrag("state:anwesen", k, st === "offen" ? null
         : { st, ...(g ? { grund: g } : {}), ts, name: clean(person && person.name) });
     }
