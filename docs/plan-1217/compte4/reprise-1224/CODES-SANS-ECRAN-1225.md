@@ -251,3 +251,28 @@ src/styles/wochenplanPremium.js
 - `tagesbericht/kommAutopilot.js` : **branché** avec la carte « Kommunikation » (2ed8dfa9190).
 - `tagesbericht/verteilungDienst.js` : remplacé. Il servait la carte « Verteilung übernehmen », retirée exprès le 13.12. (73e24ccd275, clé zwilling:alt_rueckbau_1213) ; seul un essai l'ouvre encore.
 - `audit/index.js` : porte de module, sans contenu à lui. Les écrans du Audit sont ouverts directement.
+
+## FONCTIONS-2 : src/lib, data, hooks, styles, legacy/nachApp (les 43 lus un par un, 25.12.)
+Aucun de ces fichiers n'est un écran.
+
+| Fichier | Ce que c'est |
+|---|---|
+| App.css, index.css | feuilles du modèle Vite de juillet, jamais montées ; remplacées par src/styles.js |
+| styles/kopfPremium, styles/wochenplanPremium | habillages du 05.11., plus importés ; remplacés par styles/refonte |
+| data/realtimeTabellen | ancien abonnement aux tables ; remplacé par lib/kanalstatus et les canaux d'aujourd'hui (vu dans le code, pas joué) |
+| data/schalterEtatCible, data/stammdatenParitaet | contrôles en lecture seule pour les essais et les scripts, pas pour l'app |
+| hooks/useAppStilDatei1223, useAppStilKritisch1221, lib/appStilLaden1223, legacy/nachApp, lib/depotTuer1225, lib/ohneNetz, lib/xlsxZellen | **branchés à la construction** (scripts/lib les met à la place d'un autre fichier) ; l'inventaire ne le voit pas |
+| lib/dispo/kw41Loeschplan, wocheLeeren, wocheUmschluesseln ; lib/reparatur/r1 à r8 ; lib/planung/notizenWochenwechsel, personenIdentitaet ; lib/ketten/veraltet | **calcul des outils de réparation** lancés à la main (scripts/dispo, scripts/reparatur, scripts/qcm) ; un bouton dans l'app serait dangereux |
+| lib/eingabePorten | essai qui lit le code (aucune saisie ne crie lettre par lettre) |
+| lib/bugs947/seedAusgabe | contenu de l'ancien export HTML, l'export n'existe plus dans l'app |
+| lib/demo/maquetteB1.demodata | données inventées d'une maquette |
+| lib/kaskadeNachholen | vidé exprès le 06.11. (incident) ; remplacé par « Löschung unterbrochen – prüfen » |
+| lib/maKennungen | SAP et Share-ID du Mitarbeiter ; remplacé par la carte de la Schicht (MaSchichtInfo), qui lit le plan |
+| lib/dokument/impakt, lib/dokument/messung | 30, 60, 90 jours ; remplacés par « Nachweise, die vor einer geplanten Schicht ablaufen » et zwillingRegler/etape5/impakt |
+| lib/zwilling/verdrahtung | enveloppe de verdrahtungKern, que les écrans lisent directement |
+| lib/pflichten/index | porte d'entrée du registre ; les écrans importent ses fichiers directement |
+| lib/huelle | dit si l'app tourne dans une enveloppe iOS ; pas encore d'enveloppe |
+| lib/assistent/wissen/fragen/katalogListe1224, lib/assistent/ohrSaetze1224 | listes pour les modèles de S5 et de l'oreille (essais et entraînement) |
+| lib/aufbewahrung | durées de conservation, **sans écran** : jamais branché |
+| lib/planMitteilung | « Plan senden » remplace le message d'avant non lu au lieu d'empiler ; préparé le 06.11., annulé par le coordinateur le même mois (2af9051c6c6) |
+| lib/stimme/lauteLager | la voix de Wily sans réseau, **jamais branché** : hors réseau, c'est la voix du téléphone qui parle |
