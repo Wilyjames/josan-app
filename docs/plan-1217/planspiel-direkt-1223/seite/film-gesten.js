@@ -9,7 +9,7 @@ const FILMG = (() => {
   /** Ein Eintrag → eine Geste. Gleiches zur selben Minute am selben Ort ist EINE Geste mit Zahl ; ihre Einträge stehen darin. */
   function lesen() {
     const m = new Map(); if (NE) FAKT.forEach((q, i) => { const t = WANN(i); if (!Number.isFinite(t)) return; const nach = q.b >= 0 && O['bs.' + q.b] ? 'bs.' + q.b : HORT(q.nach), von = HORT(q.von), k = [Math.floor(t), q.a, von, nach].join('|'), g = m.get(k); if (g) { g.l.push(q); return; } m.set(k, { k, t, z: q.z, von, nach, fig: q.fig, c: C[q.c] || C.blau, l: [q], quelle: quelle(q) }); });
-    L = [...m.values()].sort((a, b) => a.t - b.t); T = L.map(g => g.t);
+    L = [...m.values()].sort((a, b) => a.t - b.t); T = L.map(g => g.t); if (T.length) FILM.abAuch(T[0] - 5);
   }
   const bis = t => { let a = 0, b = T.length; while (a < b) { const m = (a + b) >> 1; if (T[m] <= t) a = m + 1; else b = m; } return a; };
   const satz = g => { const q = g.l[0], n = g.l.length, w = new Set(g.l.map(x => x.m).filter(x => x >= 0)).size, s = VERLAUFK.eintrag(q) || q.l; if (n === 1) return s; return `${s} · ${w > 1 ? w + ' Personen' : n + ' Mal'}`; };
