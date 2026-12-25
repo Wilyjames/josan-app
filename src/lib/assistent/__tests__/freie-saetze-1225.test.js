@@ -12,7 +12,7 @@ it("dieselbe Sache, anders gesagt, findet ihre Frage", () => {
 });
 it("ein Mitarbeiter und ein Auftrag kommen nie hierher", () => {
   expect(schriftlich("wo brennts montag", W, null).startsWith("⇢plan-f31")).toBe(false);
-  for (const q of ["Ben hat den Krankenschein abgegeben", "Bestell zehn Helme in L", "Trag Ben eine neue Telefonnummer ein", "Gib die Aufgabe von Ben an Rosa weiter"]) expect([q, istFreieFrage(q)]).toEqual([q, false]);
+  for (const q of ["Ben hat den Krankenschein abgegeben", "Bestell zehn Helme in L", "Trag Ben eine neue Telefonnummer ein", "Gib die Aufgabe von Ben an Rosa weiter", "Schick dem Ben die Adresse und wo der Schlüssel ist"]) expect([q, istFreieFrage(q)]).toEqual([q, false]);
   for (const q of ["ist die Bestellung schon gekommen", "hat der Ben die Krankmeldung schon abgegeben oder nicht"]) expect([q, istFreieFrage(q)]).toEqual([q, true]);
 });
 it("wer sich verbessert, meint das Letzte", () => {

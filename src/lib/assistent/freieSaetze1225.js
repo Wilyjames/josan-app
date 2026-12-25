@@ -28,13 +28,13 @@ const ZEILEN = [
   ["plan-f8", [PERSON, "krank|krankgeschrieben|gesund|gesundgeschrieben", "wie lange?|bis wann|ab wann|wann"], "stunden|tage war|oft"],
   ["plan-f40", [WER, "meisten|top|ersten funf|ersten drei|spitze", "geschrubbt|geackert|malocht|geschuftet|gerackert|geschafft|geschuftet"], "auto|sprit"],
   // Leute
-  ["pers-f30", ["telefon|telefonnummer|handynummer|handynr|telefonnr|rufnummer|nummer|handy", PERSON], "auftrag|personalnummer|kennzeichen|konto|neue|andern|geandert|trag|eintragen|startpasswort|notfall|ans telefon|am telefon|ans handy", { dazu: "telefon", frage: true }],
+  ["pers-f30", ["telefon|telefonnummer|handynummer|handynr|telefonnr|rufnummer|nummer|handy", PERSON], "schick\\w*|sende?|losch\\w*|auftrag|personalnummer|kennzeichen|konto|neue|andern|geandert|trag|eintragen|startpasswort|notfall|ans telefon|am telefon|ans handy", { dazu: "telefon", frage: true }],
   ["pers-f22", [PERSON, SCHEIN, "abgegeben|eingereicht|geschickt|gebracht|vorgelegt|da|angekommen|hochgeladen", FRAGT], "", { frage: true }],
   ["pers-f6", ["krankmeldung|krankmeldungen", "reingekommen|eingegangen|neue?|reinkommen|gekommen", "heute|gestern|schon|neue?"], `${PERSON}|schreib|trag`, { frage: true }],
   ["pers-f6", ["antrag|antrage|antragen", "liegt|liegen|offen|offene|wartet|warten"], `tank\\w*|kunde|${PERSON}|vorschuss|nachtrag`],
   ["lohn-f11", ["stundenzettel|stundennachweise?", "alle|vollstandig|komplett|fehlt|fehlen", "da|vorhanden|abgelegt|fehlt|fehlen"], PERSON, { nur: ["master", "chefin", "verwaltung"], frage: true }],
   ["pers-f32", [WER, "fehlt|gefehlt|ausgefallen", "ofter|oft|haufig|haufigsten"], "ln|unterschrift|leistungsnachweise?|auto"],
-  ["pers-f30", ["adresse|adress|anschrift|wohnadresse", PERSON], "neue|andern|trag|geandert|baustelle", { dazu: "adresse", frage: true }],
+  ["pers-f30", ["adresse|adress|anschrift|wohnadresse", PERSON], "neue?|ander|andern|trag|geandert|baustelle|schick\\w*|sende?|raus|nemm|nimm|losch\\w*|jetzt|stimmt|unterkunft|haus", { dazu: "adresse", frage: true }],
   ["pers-f14", [PERSON, "darf|kann|ist", "sicherungsaufsicht|aufsicht|sakra|sicherungsposten|bup"], `${TAG}|eingeteilt|geplant|wo|wann|telefon`, { nur: ["einsatzleiter", "teamleiter"], frage: true }],   // die Nachweise sehen beide nicht, die Funktion schon
   ["pers-f31", [PERSON, "darf|kann|ist", "sicherungsaufsicht|aufsicht|sakra|sicherungsposten|bup"], `${TAG}|eingeteilt|geplant|wo|wann|telefon`, { frage: true }],
   ["pers-f15", [PERSON, "angefangen|eingetreten|eingestellt|dazugekommen|eintritt|eintrittsdatum", "wann|seit|datum|eintritt|eintrittsdatum"], "schicht|heute|gestern"],
