@@ -5,7 +5,7 @@ const DU_FORM = { ist: "bist", wird: "wirst", muss: "musst", kann: "kannst", sol
 /** Das Verb der dritten Person in der zweiten ; `""` : kein Verb der Einzahl (dann bleibt der Satz). */
 export const duForm = (v) => { const k = klein(v); return DU_FORM[k] || (/(?:[sßzx]t)$/u.test(k) ? k : /\p{L}{2}t$/u.test(k) ? `${k.slice(0, -1)}st` : ""); };
 /** Klein getippt : « dass der lohn morgen kommt ». Nur Wörter, die sicher ein Hauptwort sind. */
-const KLEIN_HAUPT = /^(dass\s+\p{L}+\s+)(lohn|plan|bus|strom|wasser|chef|chefin|kunde|zug|treffpunkt|urlaub|vertrag|material|geld|heizung|baustelle|schicht|abfahrt|fahrt|büro|lager|auto|schlüssel|abrechnung|ausweis|beleg|vermieter|termin|besprechung|unterkunft)(?=\s)/u;
+const KLEIN_HAUPT = /^(dass\s+\p{L}+\s+)(lohn|plan|bus|strom|wasser|chef|chefin|kunde|zug|treffpunkt|urlaub|vertrag|material|geld|heizung|baustelle|schicht|abfahrt|fahrt|büro|lager|auto|schlüssel|abrechnung|ausweis|beleg|vermieter|termin|besprechung|unterkunft|(?:arbeits)?bescheinigung|krankmeldung|zeugnis|schulung|antrag|vorschuss|nachweis|papiere|unterlagen|dokumente|kleidung)(?=\s)/u;
 /** « dass wir eine Stunde später kommen » → « Wir kommen eine Stunde später ». Seulement derrière un pronom ; sinon la phrase reste. */
 export function ausNebensatz(s, { anPerson = false } = {}) {
   const nach = /^(dass\s+[^,]+),\s+((?:weil|denn|wenn|damit|sonst|sobald|bevor|falls|obwohl)\s+.+)$/iu.exec(txt(s)); if (nach) return `${ausNebensatz(nach[1], { anPerson })}, ${nach[2]}`;   // le verbe de la première phrase, jamais celui de la raison qui suit

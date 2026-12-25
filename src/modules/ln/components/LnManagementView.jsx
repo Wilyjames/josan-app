@@ -60,7 +60,7 @@ import PraesenzKontrolle from "../../durchfuehrung/components/PraesenzKontrolle.
 // index.js` est lu par des lecteurs qui tournent hors navigateur (Z2).
 import Zeiterfassung from "../../zeitbefund/components/Zeiterfassung.jsx";
 // §8.1 — par quoi commencer : priorité, différences, Mehrerlöspotenzial.
-import LnPruefPanel from "./LnPruefPanel.jsx";
+import LnPruefPanel from "./LnPruefPanel.jsx"; import LnHinweise, { hinweiseOben } from "./LnHinweise.jsx"; import "../ln-listen-ganz.css";
 // UPDATE 5 · 29.09.2026 (clause 219) — l'onglet « LNW-Vorbereitung ».
 import LnwTab from "./LnwTab.jsx"; import { lnwAbwesenheitQuelleSetzen } from "../../../lib/lnwPlanEingaben.js"; import PflichtListe from "./PflichtListe.jsx"; import { pflichtListeAn, pflichtTypAn, wocheIndexFuer } from "../pflichtListe.js";
 // 30.09.2026 · Wortlaut 266 (L3) — l'onglet « Postfach ». AUCUNE entrée de
@@ -572,7 +572,7 @@ export default function LnManagementView(props) {
         </div>}
 
       {/* n°110(b) — TOUTES les semaines, pas seulement celle qu'on regarde. */}
-      {fehltAndereWochen.length > 0 &&
+      {hinweiseOben(seg, strukturAn) && fehltAndereWochen.length > 0 &&
         <div className="warn-gross" role="alert">
           <LinienIcon name="alert" size={16} className="warn-ic" /> {fehltAndereWochen.length} {tt("Schicht(en) ohne LN in ANDEREN Wochen — sie warnen weiter beim Mitarbeiter, auch wenn diese Woche vollständig ist.")}
           <div className="hint" style={{ marginTop: 4 }}>
@@ -585,7 +585,7 @@ export default function LnManagementView(props) {
           être couvert. Ne s'affiche que s'il y a quelque chose à dire. */}
       {/* BUGS-947 S154-4 : le Mehrerlöspotenzial lit TOUTES les semaines
           connues, pas la seule semaine affichée. */}
-      <LnPruefPanel liste={mgmt.liste || []} alleWochen={mgmt.alleWochenListe || mgmt.liste || []} />
+      {hinweiseOben(seg, strukturAn) && <LnPruefPanel liste={mgmt.liste || []} alleWochen={mgmt.alleWochenListe || mgmt.liste || []} />}
 
       {/* 09.10.2026 · Wortlaut 526 ① — « le LN-Manager ne reçoit pas le LN
           signé … il y a pas d'écran correspondant ». La cloche du retour mène
@@ -1010,7 +1010,7 @@ export default function LnManagementView(props) {
             catch (err) { return toast && toast(err.message, "err"); }
             setDcBox(null);
           }}
-          onSchliessen={() => setDcBox(null)} />}
+          onSchliessen={() => setDcBox(null)} />}{!hinweiseOben(seg, strukturAn) && <LnHinweise andere={fehltAndereWochen} liste={mgmt.liste || []} alleWochen={mgmt.alleWochenListe || mgmt.liste || []} />}
     </div>);
 }
 

@@ -60,7 +60,6 @@ export const KLARTEXT = new Map(Object.entries({
   "Am Server geprüft, auch ohne offenen Browser": "Wird immer geprüft, auch wenn niemand die App offen hat",
   "Bereich nach dem Namen des Server-Jobs. Ob ein Job wirklich läuft, sagt nur seine letzte Ausführung.": "Ob eine Prüfung wirklich läuft, zeigt nur der Zeitpunkt, an dem sie zuletzt lief.",
   // Dateien
-  "FÜHRERSCHEIN-DATENBANK": "FÜHRERSCHEINE",
   "Rechnungsausgang-Datenbank entfernen?": "Die geladene Liste der Ausgangsrechnungen entfernen?",
   "Dieser Schritt ist unwiderruflich — die Datenbank muss neu hochgeladen werden.": "Das lässt sich nicht zurücknehmen. Danach muss die Liste neu hochgeladen werden.",
   "JSON-Manifest mit Prüfsummen und PDF-Fassung herunterladen": "Verzeichnis der Nachweise herunterladen, dazu das PDF",
@@ -87,7 +86,6 @@ export const KLARTEXT = new Map(Object.entries({
   "Der Typ wandert in den Papierkorb — er behält seine Kennung, kann mit Grund zurückgeholt werden, und die bereits erfassten Dokumente finden ihn dann wieder.": "Der Typ kommt in den Papierkorb. Du kannst ihn mit Grund zurückholen, dann gehören die schon erfassten Dokumente wieder dazu.",
   "Diese Person trägt bereits jede Funktion des Katalogs.": "Diese Person hat schon alle Funktionen aus der Liste.",
   "Keine dieser Funktionen steht im Katalog": "Keine dieser Funktionen steht in der Liste der Funktionen",
-  "Parameter bearbeiten": "Werte ändern",
   "Parameter gespeichert.": "Werte gespeichert.",
   "Die Parameter wurden nicht gespeichert.": "Die Werte wurden nicht gespeichert.",
   "Fahrtkostenregel fehlt (Parameter): ohne sie rechnet die Liste nur mit echten Tank-Anfragen und der Entfernung.": "Die Regel für Fahrtkosten fehlt. Bis sie eingetragen ist, rechnet die Liste nur mit echten Tankanfragen und der Entfernung.",
@@ -112,7 +110,6 @@ export const KLARTEXT = new Map(Object.entries({
   "Zustimmung zum Diktat über den Browser widerrufen": "Zustimmung zum Diktat widerrufen",
   "Diktat über den Browser": "Diktat über dieses Gerät",
   "Karte, Route und « in der Nähe suchen » sind Links : sie öffnen die Adresse im Browser, die App sendet nichts.": "Karte, Route und „In der Nähe suchen“ öffnen die Adresse in einem neuen Fenster. Die App sendet nichts.",
-  "Parameter speichern": "Werte speichern",
   "Das Nachweis-Paket aus dieser Mappe trägt ihren Umfang (die Kästen ihrer Baustellen im Zeitraum) und jedes Glied als Prüfpunkt: Lücken und nicht Gemessenes stehen im Manifest, nichts wird verschwiegen.": "Das Nachweis-Paket enthält alle Baustellen dieser Mappe im Zeitraum. Was fehlt oder nicht gemessen ist, steht im Verzeichnis dabei.",
   "Dieser Browser unterstützt keine Push-Benachrichtigungen. Auf dem iPhone zuerst die App zum Startbildschirm hinzufügen.": "Dieses Gerät kann hier keine Meldungen empfangen. Auf dem iPhone zuerst die App zum Startbildschirm hinzufügen.",
   "Push-Benachrichtigungen sind auf diesem Server gerade nicht in Betrieb — die Glocke in der App zeigt weiterhin alles.": "Meldungen aufs Handy gehen gerade nicht. Die Glocke in der App zeigt weiterhin alles.",

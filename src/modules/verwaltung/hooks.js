@@ -39,7 +39,7 @@ export function useVerwaltung({ buero = false } = {}) {
   const fSicht = freigabenSicht({ data: fq.data, isError: fq.isError });
 
   const vw = useMemo(() => {
-    const refresh = () => queryClient.invalidateQueries({ queryKey: ["verwaltung"] });
+    const refresh = () => { queryClient.invalidateQueries({ queryKey: ["statistik"] }); return queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); };   // 25.12.2026 : Schulung, PSA et Kosten bougent aussi la Statistik (comme fuhrpark et material)
     // r29b, 11.11.2026 — on relit AUSSI après un refus : « inzwischen geändert —
     // bitte neu öffnen » rouvrait sinon la même fiche périmée, sans fin.
     const aktion = (fn) => async (...args) => {

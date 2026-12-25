@@ -50,12 +50,19 @@ function weg(basis, datei) {
   wege.set(k, f); return f;
 }
 
-const liste = git("ls-files", "docs/ablaeufe-1216/dissection").split("\n").filter((f) => /\.(json|md)$/.test(f) && !/PROMPT/.test(f));
+const RELEVES = ["docs/ablaeufe-1216/dissection", "docs/c3/RECETTE-60.md"];   // + la recette : chaque cas cite la ligne de son essai
+const liste = git("ls-files", ...RELEVES).split("\n").filter((f) => /\.(json|md)$/.test(f) && !/PROMPT/.test(f));
 let bewegt = 0; const offen = [];
+/** Le repère : chaque passage y écrit le commit d'où il part. Après un passage, TOUTES les lignes des relevés sont justes dans le code de ce passage ; sans lui, « :567 » devenu
+ *  « :569 » à côté d'un « :565 » devenu « :567 » se lisait comme l'ancien « :567 » (même texte pour git blame) et se décalait une deuxième fois (25.12., trois fois en un jour).
+ *  Une ligne écrite avant un passage se suit donc depuis le dernier passage qui la contient ; une ligne écrite après, depuis son propre commit. */
+const REPERE = "docs/ablaeufe-1216/dissection/zeilen-stand.txt";
+const passages = existsSync(REPERE) ? git("log", "-20", "--no-merges", "--format=%H", "HEAD", "--", REPERE).split("\n").filter(Boolean).map((r) => ({ r, danach: new Set(git("rev-list", "HEAD", "--not", r).split("\n")) })) : [];
+const gueltigIn = (b) => { const p = passages.find((x) => !x.danach.has(b)); return p ? p.r : b; };
 /** Pour chaque ligne du relevé, le commit qui l'a écrite (git blame) : c'est dans le code de CE commit que son numéro est juste. Une ligne pas encore posée : juste aujourd'hui. */
-const basen = async (f) => [...(await gitSpaeter("blame", "--porcelain", "HEAD", "--", f)).matchAll(/^([0-9a-f]{40}) \d+ \d+/gm)].map((m) => m[1]);
+const basen = async (f) => [...(await gitSpaeter("blame", "--porcelain", "HEAD", "--", f)).matchAll(/^([0-9a-f]{40}) \d+ \d+/gm)].map((m) => gueltigIn(m[1]));
 // zuerst alles sammeln, was gebraucht wird ; dann git einmal je Sache fragen
-const schmutzig = new Set(git("status", "--porcelain", "-uno", "--", "docs/ablaeufe-1216/dissection").split("\n").filter(Boolean).map((z) => z.slice(3))), arbeit = [], braucht = new Map();
+const schmutzig = new Set(git("status", "--porcelain", "-uno", "--", ...RELEVES).split("\n").filter(Boolean).map((z) => z.slice(3))), arbeit = [], braucht = new Map();
 await Promise.all(Array.from({ length: 8 }, async (_x, k) => { for (let i = k; i < liste.length; i += 8) {
   const f = liste[i]; if (schmutzig.has(f)) { console.error(`${f} a des changements pas encore posés : laissé tel quel`); continue; }
   const t = readFileSync(f, "utf8"); if (!t.match(ZITAT)) continue; const zeilen = t.split("\n"), von_ = AB ? null : await basen(f);
@@ -72,5 +79,6 @@ for (const [, f, zeilen, von_] of arbeit.sort((a, b) => a[0] - b[0])) {
     const r = `${d}:${a}${b === undefined ? "" : `-${Math.max(a, b)}`}`; if (r !== g) n += 1; return r; })).join("\n");
   bewegt += n; if (n && SCHREIBEN) writeFileSync(f, neu);
 }
+if (SCHREIBEN) writeFileSync(REPERE, `${git("rev-parse", "HEAD").trim()}\n`);
 console.log(`${bewegt} lignes citées ${SCHREIBEN ? "suivies" : "à suivre"} dans ${liste.length} relevés ; ${new Set(offen.map((x) => x.split(" : ")[1])).size} ligne(s) parties, à relire :`);
 for (const x of [...new Set(offen)]) console.log("  " + x);

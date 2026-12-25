@@ -1,0 +1,8 @@
+// Z4 · 25.12.2026 — vernetzung:angaben_1225 in der montierten App : ein Druck (« Nachfassen ») beendet einen Ablauf ; ohne den Schlüssel entsteht ein leerer Auftrag auf Stufe 4, mit ihm keiner.
+//  MIT=0|1 KARTE=<cles.tsv> BANK_TMP=<dossier> DIST=<dist> node scripts/dossier-1225/folge-leer.mjs
+import { bankStarten } from "../planspiel-abnahme-1222/bank.mjs"; import { weltFaelle } from "../planspiel-abnahme-1222/welt-faelle.mjs";
+const mit = process.env.MIT === "1", bank = await bankStarten({ karte: process.env.KARTE, ohne: ["autopilot:geld_1214", ...(mit ? [] : ["vernetzung:angaben_1225"])], dist: process.env.DIST, welt: async (db) => weltFaelle()(db), an: ["zwilling:loest_alles_1224", "zwilling:dossier_1225", ...(mit ? ["vernetzung:angaben_1225"] : [])] });
+const q = async (x, a) => (await bank.db.query(x, a)).rows, s = await bank.sitzung({ drole: "chefin", breite: 1440, planspiel: false }), p = s.page;
+await s.geh("/mein_zwilling"); await s.ruhig(15000, 2000); await p.waitForTimeout(5000);
+const k = p.locator('.zn-zeile button').filter({ hasText: /Nachfassen/, visible: true }).first(); console.log("Knopf", await k.count()); await k.click(); await p.waitForTimeout(4000); await p.waitForTimeout(25000);
+console.log(mit ? "MIT" : "OHNE", "Todos", JSON.stringify(await q("select key, length(value::text) l from public.app_state where key like 'state:todo%' or key = 'state:aufgaben'")), "Journal", JSON.stringify(await q("select * from public.vernetzung_ereignisse").catch((e) => e.message)).slice(0, 700)); console.log("FOLGEN", JSON.stringify(await q("select geste, status, stufe, entwurf, schluessel from public.zwilling_auftraege where schluessel like 'ereignis:%'")).slice(0, 2500)); await s.zu(); await bank.zu(); process.exit(0);

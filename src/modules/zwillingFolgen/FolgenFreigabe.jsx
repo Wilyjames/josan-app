@@ -8,7 +8,7 @@ import { useEffect, useRef, useState } from "react";
 import { tt } from "../../i18n.js";
 import { imLeerlauf } from "../../lib/imLeerlauf.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
-import { FolgenZeile, rechteJetzt } from "./FolgenVorGeste.jsx";
+import { FolgenZeile, rechteJetzt } from "./FolgenVorGeste.jsx"; import HierWennNah from "../../components/loesen/HierWennNah.jsx";
 import { dossierAn } from "../../components/loesen/schalter.js"; import ImZwilling from "../../components/loesen/ImZwilling.jsx"; import { wegSachen } from "./bleibtImPlan1225.js";
 import { merken, getanVon, beiGetan, _getanVergessen } from "./getan.js";
 
@@ -52,20 +52,21 @@ export default function FolgenFreigabe({ f, toast = () => {}, rechte = null, mot
   const M = () => motor || import("./ersatzLoesen.js");
   const lesen = async () => (await M()).freigabeWege(f);
   useEffect(() => beiGetan(() => neu((n) => n + 1)), []);
+  const sieht = R.nehmen || !!R.vorschlag;
   useEffect(() => {
-    if (!R.nehmen || getan) return undefined; let lebt = true;
+    if (!sieht || getan) return undefined; let lebt = true;
     const halt = imLeerlauf(() => lesen().then((r) => { if (lebt) setX(r || null); }, (e) => { console.warn("[freigabe] Ersatz nicht gerechnet", e); if (lebt) setX(null); }), 1500);
     return () => { lebt = false; if (typeof halt === "function") halt(); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [id, f.status, R.nehmen, !!getan]);
+  }, [id, f.status, sieht, !!getan]);
   const loest = !!(R.nehmen && !getan && freigeben && x && x.wege && x.wege[0]), seit = useRef(0);
   useEffect(() => { seit.current = loest ? Date.now() : 0; if (onLoesung) onLoesung(loest); }, [loest]);   // eslint-disable-line react-hooks/exhaustive-deps
   if (getan) return <>{getan.erg && getan.mitEntscheidung && entscheidungZurueck ? <style>{`[data-fg=${JSON.stringify(String(id))}] [data-anker="einsatzleiter-freigabe-zuruecknehmen"]{display:none}`}</style> : null}<FolgenZeile sicht={{ art: "ruhig", satz: getan.text }} geste="freigabe" onNehmen={getan.erg ? async () => {
     if (laeuft) return; setLaeuft(true);
     try { const mo = await M(), bescheid = { ja: [], nein: [] }, nein = await mo.wegeZurueck(getan.erg, { bescheid }); if (!nein.length && getan.mitEntscheidung && entscheidungZurueck && (await entscheidungZurueck()) !== true) { merken(id, null); return; } if (nein.length) { toast(nein[0], "err"); merken(id, { text: `${getan.text} ${nein[0]}` }); } else { toast(`${tt("Zurückgenommen")}${mo.bescheidSatz ? mo.bescheidSatz(bescheid) : ""}.`); setX(undefined); merken(id, null); } } catch (e) { toast((e && e.message) || String(e), "err"); } finally { setLaeuft(false); } } : null} nehmenText={laeuft ? "Einen Moment …" : "Rückgängig"} leise /></>;
-  const w = x && x.wege && x.wege[0], sicht = freigabeSicht(x, { frei, weeks: (x && x.weeks) || [] }); if (!R.nehmen || !sicht) return null;
+  const w = x && x.wege && x.wege[0], sicht = freigabeSicht(x, { frei, weeks: (x && x.weeks) || [] }); if (!sieht || !sicht) return null;
   const nehmen = async () => { if (laeuft || (!frei && Date.now() - seit.current < 600)) return;   /* le bouton vient d'apparaître sous un doigt qui visait l'autre */ setLaeuft(true); try { await freigabeTun({ id, weg: w, frei, freigeben, motor: await M(), merken, toast }); } finally { setLaeuft(false); } };
   const kurz = w ? (w.namen.length === 1 ? w.namen[0] : `${w.namen.length} ${tt("Personen")}`) : "";
   const sachen = w ? wegSachen(w.schichten, x.weeks) : [];
-  return <><FolgenZeile sicht={sicht} geste="freigabe" fall={frei ? "" : "Wenn freigegeben"} nehmenText={laeuft ? "Einen Moment …" : `${frei ? "" : `${tt("Freigeben und")} `}${kurz} ${tt("einsetzen")}`} onNehmen={w && (frei || freigeben) ? nehmen : null} />{sachen.length ? <p className="no-print" style={{ margin: 0 }} data-anker="freigabe.im-zwilling"><ImZwilling loesen={{ ursache: "person", dinge: sachen }} titel="Einsatz freigeben" ort={f.maName || ""} klasse="linkbtn" /></p> : null}</>;
+  return <><FolgenZeile sicht={sicht} geste="freigabe" fall={frei ? "" : "Wenn freigegeben"} nehmenText={laeuft ? "Einen Moment …" : `${frei ? "" : `${tt("Freigeben und")} `}${kurz} ${tt("einsetzen")}`} onNehmen={R.nehmen && w && (frei || freigeben) ? nehmen : null} />{!R.nehmen && w ? <HierWennNah ursache="person" dinge={sachen.map((d) => ({ ...d, fehlt: f.maName || "" }))} titel="Einsatz freigeben" ort={f.maName || ""} /> : sachen.length ? <p className="no-print" style={{ margin: 0 }} data-anker="freigabe.im-zwilling"><ImZwilling loesen={{ ursache: "person", dinge: sachen }} titel="Einsatz freigeben" ort={f.maName || ""} klasse="linkbtn" /></p> : null}</>;
 }

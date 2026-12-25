@@ -2152,12 +2152,6 @@
      "nr": 1,
      "gesteId": "befehle.nachtragEinreichen",
      "profil": "projektmanager"
-    },
-    {
-     "ablauf": "projekte_ablauf_nachtrag_beantragen",
-     "nr": 10,
-     "gesteId": "projekte.nachtragStatusSetzen",
-     "profil": "projektmanager"
     }
    ]
   },
@@ -2207,12 +2201,6 @@
      "nr": 1,
      "gesteId": "befehle.nachtragEinreichen",
      "profil": "projektmanager"
-    },
-    {
-     "ablauf": "projekte_ablauf_nachtrag_beantragen",
-     "nr": 10,
-     "gesteId": "projekte.nachtragStatusSetzen",
-     "profil": "projektmanager"
     }
    ]
   },
@@ -2230,12 +2218,6 @@
      "ablauf": "d1_befehle_nachtrag_einreichen",
      "nr": 1,
      "gesteId": "befehle.nachtragEinreichen",
-     "profil": "projektmanager"
-    },
-    {
-     "ablauf": "projekte_ablauf_nachtrag_beantragen",
-     "nr": 10,
-     "gesteId": "projekte.nachtragStatusSetzen",
      "profil": "projektmanager"
     }
    ]

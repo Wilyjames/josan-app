@@ -34,9 +34,8 @@ export function mundart(roh, { namen = [] } = {}) {
   const inhalt = /:\s+(?=\S)|["„“«]/u.exec(ganz), grenze = inhalt ? inhalt.index : ganz.length, rest = ganz.slice(grenze), bleibt = new Set(namen.flatMap((n) => flach(n).split(/\s+/u)));
   let T = ganz.slice(0, grenze).split(/\s+/u).filter(Boolean).map((x) => { const m = /^([^\p{L}\p{N}]*)(.*?)([^\p{L}\p{N}]*)$/su.exec(x); return { vor: m[1], w: m[2], hin: m[3] }; }); if (!T.length) return ganz;
   const vorher = T.map((t) => t.vor + t.w + t.hin).join(" "), f = (i) => (T[i] ? flach(T[i].w) : "");
-  // ① zerteilt
-  for (let n = 4; n >= 2; n--) for (let i = 0; i + n <= T.length; i++) { const l = T.slice(i, i + n); if (l.slice(0, -1).some((t) => t.hin) || l.some((t) => !t.w || bleibt.has(flach(t.w)))) continue; if (/^(?:wer|wann|warum)$/u.test(flach(l[0].w))) continue;   // « Wer steht … » ist nicht « verstehe »
-    const j = l.map((t) => t.w).join(""), z = ZERTEILT.get(flach(j)) || (j.length >= 8 ? ZERKLANG.get(klang(j)) : null); if (z) T.splice(i, n, { vor: l[0].vor, w: z, hin: l[n - 1].hin }); }
+  // ① zerteilt ; « wer ersetzt » klang wie « verstehe » : ein Fragewort ist nie die erste Hälfte eines gehörten Wortes
+  for (let n = 4; n >= 2; n--) for (let i = 0; i + n <= T.length; i++) { const l = T.slice(i, i + n); if (l.slice(0, -1).some((t) => t.hin) || l.some((t) => !t.w || bleibt.has(flach(t.w)))) continue; const j = l.map((t) => t.w).join(""), z = ZERTEILT.get(flach(j)) || (j.length >= 8 && !/^(?:wer|wen|wem|was|wie|wo|wann|warum|ob)$/iu.test(l[0].w) ? ZERKLANG.get(klang(j)) : null); if (z) T.splice(i, n, { vor: l[0].vor, w: z, hin: l[n - 1].hin }); }
   const buchst = (re, w) => { for (let i = 0; i + re.length <= T.length; i++) if (re.every((x, k) => f(i + k) === x)) T.splice(i, re.length, { vor: T[i].vor, w, hin: T[i + re.length - 1].hin }); };
   buchst(["x", "x", "l"], "XXL"); buchst(["x", "l"], "XL"); buchst(["a", "z", "k"], "AZK"); buchst(["l", "n"], "LN"); buchst(["sie", "ben"], "7"); buchst(["p", "s", "a"], "PSA");
   // ② Mundart

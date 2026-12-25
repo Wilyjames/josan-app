@@ -19,6 +19,7 @@
 //  personne (pour la cloche) et une semaine.
 //  AUS : chaque fonction rend son entrée telle quelle (ou []), donc Josan voll d'aujourd'hui au caractère près.
 // ============================================================
+import { NACHRICHT } from "./planbar1224.js";
 import { schalterAn } from "../../schalterKarte.js";
 import { ansichtenVon, DROLE_LABEL } from "../../roles.js";
 import { STUFE } from "../auftraege.js";
@@ -293,6 +294,7 @@ export const profilLabel = (p) => DROLE_LABEL[p] || txt(p);
 // ------------------------------------------------------------
 const FRAGE_VERBEN = new Set(["zeig", "erklaere"]);
 export function auftragVorWissen(e, text, { zusatz = ["antrag", BUERO_ZUSATZ] } = {}) {
+  if (vollHandelnAn() && e && (e.auftragOffen || (e.antwort && e.antwort.auftragOffen)) && NACHRICHT.test(txt(text))) return true;   // A5 25.12 : « Sag Alba: morgen ist frei » : « noch nichts geändert » ist keine Auskunft, die der Nachricht vorgeht
   if (!vollHandelnAn() || !e || !e.erkannt || !/^wissen:/.test(txt(e.frage)) || /szenario|^wissen:frage_/.test(txt(e.frage))) return false;
   let r = null;
   try { r = auftragAusSatzLesen(text, zusatz); } catch { r = null; }

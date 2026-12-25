@@ -1,19 +1,19 @@
 // ============================================================
 //  PLANUNG UND LOHN SIND IMMER EIN VORSCHLAG (Chef, 25.12.2026) — Schlüssel `planung:nur_einsatzleitung_1225`, derselbe wie auf dem Server ; aus : wie gestern.
-//  Personal, Fahrzeug, Material, Unterkunft, Fahrgemeinschaft : nur die Einsatzleitung (und der Administrator) entscheidet. Jede Karte wartet auf ihren
+//  Personal, Fahrzeug, Bett, Fahrt, Material im Plan : nur die Einsatzleitung (und der Administrator) entscheidet. Jede Karte wartet auf ihren
 //  eigenen Druck : ein « Ja » im selben Satz, ein Knopf davor oder ein « Ja zu allen » führt sie nicht aus. Lohn : ebenso ; wer dort « Ja » sagt, bleibt gleich.
 //  Gelesen wird die TÜR des Schritts, nicht der Satz. Was der Mitarbeiter für sich selbst tut (ma…), Nachrichten und Erinnerungen gehören nicht dazu. PUR.
 // ============================================================
-import { darfPlanen, nurVorschlagAn, tuerArt } from "../../../lib/planungNurEl1225.js"; import { alleLoesungen } from "../../../lib/zwilling/loesen/register.js"; import { antwortBauen } from "./rechnen.js";
+import { darfPlanen, planungNurAn as nurVorschlagAn, tuerArt } from "../../../lib/planungNurEl1225.js"; import { alleLoesungen } from "../../../lib/zwilling/loesen/register.js"; import { antwortBauen } from "./rechnen.js";
 import { ohneEndpunkt } from "../handelnBueroHilfe.js"; import { anzeigeTag, berlinTag, berlinTagPlus } from "../../../lib/dates.js";
 
 /** Diese Karten nennt schon ihr Name, bevor etwas gelesen ist (ein Profil ohne das Recht liest nichts). */
-const PLAN_ID = /^(?:ausgabe|ausgabe_geben|fahrt|fahrtunterkunft|fahrzeug|plan-senden|plan-fremd|ziel|pl_\w+|po_(?:dazu|ein|ersatz|frei|funktion|person_tag|person_zeit|posten|posten_weg|storno|tag|versatz|wieder|zeit|zurueck)|fz_(?:ab|tausch|tausch_zwei|statt|fahrt|frei)|fg_(?:woche|tag)|uk_(?:buchen|bett|bett_tausch|umzug|verlaengern|auszug|einzug|storno|storno_haus))$/u;
+const PLAN_ID = /^(?:fahrt|fahrtunterkunft|fahrzeug|plan-senden|plan-fremd|ziel|pl_\w+|po_(?:dazu|ein|ersatz|frei|funktion|person_tag|person_zeit|posten|posten_weg|storno|tag|versatz|wieder|zeit|zurueck)|fz_(?:ab|tausch|tausch_zwei|statt|fahrt|frei)|fg_(?:woche|tag)|uk_(?:buchen|bett|bett_tausch|umzug|verlaengern|auszug|einzug|storno|storno_haus))$/u;
 
-/** « planung », « lohn » oder null : die strengere Sache zuerst. */
+/** « planung », « lohn », « nebenan » (ausgeben, mieten : das Fach sagt Ja) oder null : die strengere Sache zuerst. */
 export function vorschlagArt(befehl) {
   const l = ((befehl && befehl.auftrag && befehl.auftrag.schritte) || []).map((s) => tuerArt(s && s.porte));
-  return l.includes("planung") ? "planung" : l.includes("lohn") ? "lohn" : null;
+  return l.includes("planung") ? "planung" : l.includes("lohn") ? "lohn" : l.includes("nebenan") ? "nebenan" : null;
 }
 export { darfPlanen, nurVorschlagAn };
 

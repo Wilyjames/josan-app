@@ -44,7 +44,9 @@ const VERGANGEN = /\b(?:gestern|vorgestern|letzte[nrsm]?|vergangene[nrsm]?|vorig
 const TAGE_RE = new RegExp(`(?:^|[\\s,(])(bis\\s+(?:zum\\s+)?|ab\\s+(?:dem\\s+)?)?(${TAGWORT})(?=$|[\\s,.!?)])`, "giu");
 const kurz = (iso) => `${iso.slice(8, 10)}.${iso.slice(5, 7)}.`;
 /** Die Tage im Satz mit ihrem Wort ; ein Wort, das keinen Tag ergibt, zählt nicht. */
-function tage(satz, jetzt) { return [...datumZahlen(satz).matchAll(TAGE_RE)].map((m) => ({ vor: klein(m[1] || "").split(" ")[0], wort: txt(m[2]), iso: /\d/u.test(m[2]) ? null : tagLesen(m[2], jetzt), zahl: /^(\d{1,2})\.(\d{1,2})\./u.exec(m[2]) })).map((t) => ({ ...t, tm: t.zahl ? `${t.zahl[1].padStart(2, "0")}.${t.zahl[2].padStart(2, "0")}.` : t.iso ? kurz(t.iso) : null })).filter((t) => t.tm); }
+/** « nicht heute, morgen früh » : gemeint ist nur der zweite Tag (A6 25.12). */
+const TW = "(?:heute|morgen|übermorgen|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonnabend|sonntag)", NICHT_TAG = new RegExp(`\\b(?:nicht|nich|net|ned)\\s+(?:am\\s+)?${TW}\\s*,?\\s*(?:sondern\\s+|erst\\s+)?(?=(?:am\\s+)?${TW})`, "giu");
+function tage(satz, jetzt) { return [...datumZahlen(satz).replace(NICHT_TAG, " ").matchAll(TAGE_RE)].map((m) => ({ vor: klein(m[1] || "").split(" ")[0], wort: txt(m[2]), iso: /\d/u.test(m[2]) ? null : tagLesen(m[2], jetzt), zahl: /^(\d{1,2})\.(\d{1,2})\./u.exec(m[2]) })).map((t) => ({ ...t, tm: t.zahl ? `${t.zahl[1].padStart(2, "0")}.${t.zahl[2].padStart(2, "0")}.` : t.iso ? kurz(t.iso) : null })).filter((t) => t.tm); }
 const tmIn = (s) => new Set([...txt(s).matchAll(/(?:^|[^\d.])(\d{1,2})\.(\d{1,2})(?:\.(?!\d{3}(?!\d))|(?=\s*(?:·|$)))/gu)].map((m) => `${m[1].padStart(2, "0")}.${m[2].padStart(2, "0")}.`).concat([...txt(s).matchAll(/\b\d{4}-(\d{2})-(\d{2})\b/gu)].map((m) => `${m[2]}.${m[1]}.`)));
 
 /** App des Mitarbeiters (MA-3 25.12) : « die Stunden von Dienstag » ist der letzte Dienstag, « Freitag frei », gesagt an einem Freitag, der nächste ; die Karte zeigt das Datum, und es ist derselbe Wochentag. */
