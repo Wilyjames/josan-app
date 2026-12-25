@@ -376,11 +376,11 @@ export const SIGNALE = Object.freeze([
   // C2-SIGNALE (compte 2, concept 12.3) : les quatre entrées de la vague 1, telles que src/modules/v2/propagation/signalEintraege.js
   // les prépare (V2_SIGNAL_EINTRAEGE), RECOPIÉES ici et non importées (le module n'importe rien, banc ⑦). Sous la clé
   // concept:v2_signal_eintraege_1219 (AUS par défaut) : absentes de toute lecture tant qu'elle n'est pas « an ».
-  // Destinataire = le porteur du pas (③) : la Teamleitung, citée en plus par la vague 1, voit le dossier dans l'app, sans signal.
-  T("lektion_revision", "Lektion zur Revision fällig", null, ["einsatzleiter", "statistiker"], "digest", "Am Revisionstag der Lektion (12 Wochen nach der Annahme, Europe/Berlin), einmal am Tag gesammelt",
+  // Destinataire = le porteur du pas (③) ; la Lektion : la Teamleitung, seule à pouvoir la confirmer (roles.js « erfahrung »).
+  T("lektion_revision", "Lektion zur Revision fällig", null, ["teamleiter"], "digest", "Am Revisionstag der Lektion (12 Wochen nach der Annahme, Europe/Berlin), einmal am Tag gesammelt",
     { moment: { art: "frist" }, frist: { wt: 5 }, schalter: "concept:v2_signal_eintraege_1219", ende: "Lektion bestätigt, angepasst oder zurückgezogen",
       ohneAblauf: "Gedächtnis des Zwillings (concept 15.2): die Revision einer Lektion ist kein Schritt im Katalog.",
-      grund: "Eine Lektion ohne Revision bleibt stillschweigend gültig: der Einsatzleiter entscheidet, die Statistik liefert die Zahlen; eine Information, kein Notfall." }),
+      grund: "Eine Lektion ohne Revision bleibt stillschweigend gültig: gefragt wird, wer Lehren bestätigen darf; eine Information, kein Notfall." }),
   T("v2_falsch_bereit", "Als bereit gemeldet, war es nicht", "d1_app_dossier#4", ["einsatzleiter"], "digest", "Wenn eine als „bereit“ gemeldete Lage sich als nicht bereit erweist, einmal am Tag gesammelt",
     { moment: { art: "daten" }, frist: { wt: 1 }, schalter: "concept:v2_signal_eintraege_1219", ende: "Dossier wieder geöffnet und die Ursache vermerkt",
       grund: "Jede falsche Bereitschaft ist ein Messfehler des Zwillings (concept 18.6, Soll 0): die Einsatzleitung öffnet das Dossier wieder; die GF erst auf der 3. Stufe." }),
