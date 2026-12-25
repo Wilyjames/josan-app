@@ -230,7 +230,7 @@ const TELEFON = [
   B(`wer (?:hat|kommt auf|arbeitet|ist)${WANN_MEHR} (?:mehr als|über) (\\d{1,3}) (?:stunden|std|h)(?: gearbeitet| geplant| im plan| in der woche| pro woche)?${WANN_MEHR}`, Z("plan-f18", "$1$3 mehr als $2 stunden")),
   B(`(?:wo|bei wem|auf welcher baustelle|wer) (?:fehlt|fehlen)${WANN_MEHR}(?: noch)? (?:einer|jemand|eine person|ein mann|leute|personal|wer|noch wer)${WANN_MEHR}`, Z("plan-f6", "$1$2")),
   B(`(?:ist|sind|haben wir) (.+?)${WANN_MEHR}(?: voll| komplett| ganz| vollständig)? (?:besetzt|voll|komplett)${WANN_MEHR}`, Z("plan-f6", "〔$1〕$2$3")),
-  B(`wer war${WANN_MEHR} (?:in|auf|bei) (?:der baustelle )?(.+?)${WANN_MEHR}`, "Wer arbeitet$1$3 auf $2"),
+  B(`wer war${WANN_MEHR} (?:in|auf|bei) (?:der baustelle )?(.+?)${WANN_MEHR}`, "Wer hat$1$3 auf $2 gearbeitet"),   // MA-1 25.12 : « arbeitet am 22. » war der nächste Monat
   B(`(?:wann|um wie viel uhr) (?:fängt|beginnt|startet|geht) (?:die schicht|es|die baustelle|die arbeit)${WANN_MEHR} (?:in|auf|bei) (.+?)${WANN_MEHR}(?: an| los)?`, "Wer arbeitet$1$3 auf $2"),
   B(`wer (?:kommt|fährt)${WANN_MEHR} mit welchem (?:auto|wagen|bus|fahrzeug)${WANN_MEHR} (?:nach|zu|auf|in) (.+?)${WANN_MEHR}`, Z("fg-f1", "〔$3〕$1$2$4")),
 ];
