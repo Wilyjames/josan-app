@@ -71,7 +71,9 @@ const FREI = /urlaub|(?:^|\s)(?:frei\p{L}*|weg|verreis\p{L}*|ferien|heim\p{L}*|h
 const SICHER = (x) => (x.art === "auftrag" ? 0.8 : 0.7);
 /** COORD 25.12, gemessen an 2030 freien Sätzen, die das Modell nicht kannte : ab 0,6 las es 93 von 100 richtig, die Regeln 20 von 100. Wer etwas zu tun gibt und eine Antwort bekäme (oder nichts), bekommt darum früher die Karte ;
  *  gegen eine andere Karte der Regeln muss das Modell sicherer sein. Geschrieben wird erst nach « Ja ». */
-export const LATTE = { stattAntwort: [0.42, 0.12], stattKarte: [0.62, 0.25], knopf: 0.15 };
+/** Z0 und COORD 25.12, 18:25, an Sätzen, die niemand kannte : der Leser spricht nur, wenn Wily nichts fand. Eine Karte, « als Auftrag verstanden » und eine Antwort bleiben stehen ; seine Lesart ist dann höchstens ein Knopf darunter. */
+export const NUR_LEER = { an: true };
+export const LATTE = { stattAntwort: [0.5, 0.3], stattKarte: [0.62, 0.3], knopf: 0.15 };
 const NOTFALL = /unfall|verletz|blut|112|notarzt|krankenwagen|rettung|bewusstlos|gestürzt|gestuerzt|umgekippt|feuer|brennt|strom(?:schlag|unfall)|überfahren|eingeklemmt|hilfe!/iu;
 /** Was die App nicht führt oder nicht tut, sagen die Regeln schon selbst (koo-f7, « unterwegs ») ; die Werkzeuge der Stadt öffnet « oeffnen ». */
 const EHRLICH = /^(?:(?:ma_)?[wx]|st):/u, EHRLICH_HEUTE = /^(?:koo-f7|unterwegs|oeffnen|g:oeffnen)$/u;
@@ -101,9 +103,10 @@ export function gegenprobe(roh, { drole = null, jetzt = new Date(), woerter = nu
     const nurBrief = !!zeichen && /^g:Nachricht an (?:das Büro|die Disposition)$/u.test(h) && !/schreib|sag|nachricht|büro|dispo|bescheid|richt|leitung/iu.test(t);   // App des Mitarbeiters : aus einem Satz, den keine Regel kannte, wurde nur ein Brief ans Büro
     const karteDa = /^(?:g:|auftrag$|ohne:)/u.test(h || "") || (h && !/^(?:offen$|unterwegs$|wissen:|\p{L}+-f\d+$|recht:)/u.test(h));
     const nurAuskunft = a.art === "frage" && karteDa && h !== "auftrag" && !nurBrief && bittet;   // Z0 25.12 : eine Auskunft nimmt der Karte einer Regel nie den Platz ; wer etwas zu tun gibt, behält sie
-    const vor = a.sicher - (k[1] ? k[1].sicher : 0); if ((ohneRecht && a.art === "frage" ? a.sicher >= 0.6 && vor >= 0.4 : a.sicher >= (nurBrief ? 0.55 : SICHER(a)) && vor >= 0.2) && !nurAuskunft && !a.verliert && a.passt === "ja" && a.id !== "ma-f10" && !verliertFilter(a.satz, t) && !(a.art === "frage" && zweiFragen(t)) && !(EHRLICH.test(a.id) && a.sicher < 0.95)) return { satz: R(a), ...(regel && !zeichen ? { oder: R(regel) } : {}) };
+    const steht = NUR_LEER.an && !!h && h !== "offen" && !nurBrief;
+    const vor = a.sicher - (k[1] ? k[1].sicher : 0); if (!steht && (ohneRecht && a.art === "frage" ? a.sicher >= 0.6 && vor >= 0.4 : a.sicher >= (nurBrief ? 0.55 : SICHER(a)) && vor >= 0.2) && !nurAuskunft && !a.verliert && a.passt === "ja" && a.id !== "ma-f10" && !verliertFilter(a.satz, t) && !(a.art === "frage" && zweiFragen(t)) && !(EHRLICH.test(a.id) && a.sicher < 0.95)) return { satz: R(a), ...(regel && !zeichen ? { oder: R(regel) } : {}) };
     const [ab, abst] = karteDa ? LATTE.stattKarte : LATTE.stattAntwort;
-    if (a.art === "auftrag" && a.ruf && bittet && a.passt === "ja" && a.sicher >= ab && vor >= abst) return { satz: R(a), ...(regel && !zeichen ? { oder: R(regel) } : {}) };
+    if (!steht && a.art === "auftrag" && a.ruf && bittet && a.passt === "ja" && a.sicher >= ab && vor >= abst) return { satz: R(a), ...(regel && !zeichen ? { oder: R(regel) } : {}) };
     if (a.art === "auftrag" && a.ruf && bittet) { const mehr = gut.filter((x) => x !== a && x !== regel && x.tuer === "ja" && x.sicher >= 0.08); mehr.forEach(merke); return { oder: [a, ...mehr].slice(0, 3).map(R), ...(a.sicher < 0.5 ? { schwach: true } : {}) }; }
     //  Die Regel antwortet wirklich : Knöpfe erst ab 0,6 ; gibt sie den Satz nur weiter oder sagt sie nichts, schon ab 0,35. Ein Knopf ; ein zweiter nur, wenn er fast so sicher ist (Z0 : 12 von 35 Knöpfen lagen daneben).
     if (zeichen || a.sicher < (ohneRecht || h === "auftrag" ? 0.35 : 0.6)) return null; const mehr = gut.filter((x) => x !== a && x !== regel && x.tuer === "ja" && x.sicher >= Math.max(0.2, a.sicher * 0.6) && R(x) !== R(a)); mehr.forEach(merke); return { oder: [a, ...mehr].slice(0, 2).map(R), ...(a.sicher < 0.5 ? { schwach: true } : {}) };
