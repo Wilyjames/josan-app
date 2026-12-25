@@ -293,12 +293,17 @@
    ]
   },
   "src/modules/maHeute/components/LoesKnopf.jsx": {
-   "lignes": 36,
+   "lignes": 43,
    "tranches": [
     [
      1,
      36,
      "Neuf, lu en entier le 25.12 : le bouton d'une chose qui attend et ce qu'il a fait à la même place ; un deuxième appui pendant l'envoi est avalé ; « wartet » n'est jamais montré comme fait ; la ligne ouvre toujours l'endroit."
+    ],
+    [
+     37,
+     43,
+     "Changement du même jour, relu (diff entier) : RueckKnopf : « Rückgängig » à côté de ce qui vient d'être fait (zwilling:dossier_1225), un seul appui à la fois, la raison dite quand ce n'est plus possible ; la ligne redevient « bereit »."
     ]
    ]
   },
@@ -313,12 +318,17 @@
    ]
   },
   "src/modules/maHeute/knopfTun1224.js": {
-   "lignes": 84,
+   "lignes": 90,
    "tranches": [
     [
      1,
      84,
      "Neuf, lu en entier le 25.12 : l'appui : les gestes de Wily pour le Mitarbeiter (lire, juger, écrire, relire), semaine par semaine pour les Schichten ; sans réseau l'ordre attend sur le téléphone ; jamais une autre Schicht que celle de la ligne, jamais un message à la place du geste."
+    ],
+    [
+     85,
+     90,
+     "Changement du même jour, relu (diff entier) : zurueckVon rend un retour seulement là où l'état d'avant revient exactement (Mitfahrt, Ist-Zeit, Krankenschein, PSA) ; une Schicht confirmée n'en a pas ; en vue empruntée : refus."
     ]
    ]
   }
