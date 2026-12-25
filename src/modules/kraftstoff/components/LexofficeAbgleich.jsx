@@ -54,7 +54,7 @@ export default function LexofficeAbgleich({ toast = null, api = { abgleichen: le
           <span className="kf-chip grau">{tt("Als erledigt markiert")}: {z.erledigt}</span>
           <span className="kf-chip grau">{tt("Wartend")}: {z.wartend}</span>
         </div>
-        <div className="kf-lt-akt no-print">
+        <div className="kf-lt-akt no-print" style={{ marginTop: "var(--sp-3)" }}>
           <button className="bst-ok" data-anker="kraftstoff.lexoffice-abgleichen" disabled={busy} onClick={los}>
             ⇄ {tt("Mit Lexoffice abgleichen")}</button>
         </div>

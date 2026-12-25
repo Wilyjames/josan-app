@@ -101,6 +101,10 @@
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 
+# 25.12.2026 · START-DIFFERENZ : la liste des différences dit ce que CETTE publication a préparé, jamais une copie d'hier.
+/delta/liste.json
+  Cache-Control: no-store
+
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
 
