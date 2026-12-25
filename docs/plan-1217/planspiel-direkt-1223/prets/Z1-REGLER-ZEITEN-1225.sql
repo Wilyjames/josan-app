@@ -73,7 +73,7 @@ tage as (select generate_series(date_trunc('day', now()) - interval '27 days', d
 stand as (select r.regel, t.t, count(f.id) filter (where f.erste_am <= t.t and (f.geschlossen_am is null or f.geschlossen_am > t.t)) n
   from tage t cross join (select distinct regel from public.zwilling_fakten where regel is not null and not geschuetzt) r left join public.zwilling_fakten f on f.regel = r.regel and not f.geschuetzt group by 1, 2),
 ziel as (select regel, min(n) kleinste, round((percentile_cont(0.25) within group (order by n))::numeric, 1) gute_tage, round((percentile_cont(0.5) within group (order by n))::numeric, 1) mitte, max(n) groesste,
-    (array_agg(n order by t desc))[1] heute, count(*) filter (where n = 0) tage_null from stand group by 1),
+    (array_agg(n order by t desc))[1] heute, count(*) filter (where n = 0) tage_null, jsonb_agg(n order by t) reihe from stand group by 1),
 -- 8b · wie viele Tage vor dem Montag der Woche : Plan gesendet, Antwort da
 vorlauf as (select x.w tage, count(*) filter (where ((z.monday::timestamp at time zone 'Europe/Berlin') - z.a) >= make_interval(days => x.w)) gesendet, count(*) filter (where ((z.monday::timestamp at time zone 'Europe/Berlin') - z.b) >= make_interval(days => x.w)) beantwortet, count(*) alle
   from zus z, p, generate_series(0, 7) x(w) where z.a >= p.von group by 1),
@@ -82,5 +82,5 @@ frisch as (select count(*) n, round((percentile_cont(0.5) within group (order by
     count(*) filter (where now() - letzte_am > interval '24 hours') ueber_24 from public.zwilling_fakten where offen and not geschuetzt)
 select jsonb_build_object('am', to_char(now() at time zone 'Europe/Berlin', 'DD.MM.YYYY HH24:MI'), 'tage', 90, 'liste_seit', (select min(erste_am)::date from public.zwilling_fakten),
   'zeiten', (select jsonb_agg(to_jsonb(z) order by z.element, z.quelle) from zeit z), 'meldungen', (select jsonb_agg(jsonb_build_array(typ, n, gelesen, mitte_std, p80_std) order by n desc) from meld),
-  'ziele', (select jsonb_agg(jsonb_build_array(regel, kleinste, gute_tage, mitte, groesste, heute, tage_null) order by regel) from ziel), 'vorlauf', (select jsonb_agg(jsonb_build_array(tage, gesendet, beantwortet, alle) order by tage) from vorlauf), 'frische', (select to_jsonb(f) from frisch f),
+  'ziele', (select jsonb_agg(jsonb_build_array(regel, kleinste, gute_tage, mitte, groesste, heute, tage_null, reihe) order by regel) from ziel), 'vorlauf', (select jsonb_agg(jsonb_build_array(tage, gesendet, beantwortet, alle) order by tage) from vorlauf), 'frische', (select to_jsonb(f) from frisch f),
   'fristen', (select jsonb_agg(jsonb_build_array(art, element, portee, wert, einheit) order by art, element) from public.zwilling_frist where aktiv)) ergebnis;
