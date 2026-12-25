@@ -281,3 +281,23 @@ Comment : 63 écrans, chacun de leurs onglets ouvert par un appui, direction, 14
 | Alle empfangenen Uploads löschen | Empfangene Uploads löschen | 2cff4978d21, 23.12. : le bouton n'efface plus les LN d'office | gardé, sinon il promettrait trop ; avec la case cochée il s'appelle de nouveau « Alle empfangenen … » |
 | Josan-Assistent | Wily | le Chef | gardé |
 **Pas regardé ici** : les autres profils au bureau (Z3 a joué l'Administrator), le téléphone (MA-TELEFON), Lage (Z1), et si les boutons font encore leur travail.
+
+### « In diesen Kosten fehlt », joué mot par mot jusqu'à la Statistik (FONCTIONS-2, 25.12., 3828b0275d1)
+Banc de l'app construite, données inventées, Rentabilität « Jahr » ; à chaque montant, la ligne « Summe » est lue avant et après. Liste sous la ligne : Administrator 1440, Geschäftsführung 390. Écrans ouverts par les mots : Administrator 1440.
+
+| Mot | L'appui ouvre | La Statistik bouge | L'avertissement |
+|---|---|---|---|
+| Fuhrpark (véhicule, facture, réparation) | un champ par ligne ; le nom ouvre Kfz-Kosten avec ce véhicule | **avant : 0 €, le montant n'arrivait qu'à la saisie suivante ; maintenant tout de suite, au centime** | baisse |
+| Versicherung | champ « Beitrag » ; le mot ouvre le formulaire | un mois de la prime (règle d'hier : la prime court sur sa période) | disparaît |
+| Material, article sans prix | un champ par article ; le nom ouvre l'article, champ « Wert » | quantité sortie × prix. L'article comptait déjà au Standardwert (25 €) : un prix plus bas fait baisser les coûts. **La ligne le dit maintenant** | baisse |
+| Material, location sans prix | un champ | jours × prix | disparaît |
+| Unterkunft | un champ ; le nom ouvre la maison | le loyer du mois, au centime | baisse |
+| Schulungen | un champ ; le nom ouvre la ligne | **avant 0 €, maintenant au centime** | disparaît |
+| PSA commandée | un champ | compte à la livraison, la ligne le dit | baisse |
+| PSA déjà livrée | **avant : aucun champ, aucune porte n'acceptait le montant ; maintenant un champ, et « Rückgängig »** | au centime, au jour de la commande | baisse |
+| Lohnsätze | la personne, champ « Std. » | suit | baisse d'une personne |
+| Kraftstoff | la semaine, bouton « berechnen » | selon les trajets | baisse. **Une semaine calculée avec des trajets sans route comptait 0 € et sortait de l'avertissement : elle est maintenant nommée, « Strecken (1 Woche mit Fahrten ohne Route) »** |
+| Weitere Ausgaben | « Eigene Kosten », champ Betrag | pas joué jusqu'à l'enregistrement (la désignation est obligatoire, l'écran le dit) | — |
+| Arbeitgeberanteile | — | pas joué : le taux légal 2026 est toujours là, le mot n'apparaît pas | — |
+
+Le Statistiker lit les noms, sans champ : ses droits n'ont pas changé. Image captures/fonctions-2/kosten-fehlen-avant-apres.jpg.
