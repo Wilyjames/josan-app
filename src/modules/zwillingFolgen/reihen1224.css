@@ -47,3 +47,6 @@
 @media (max-width: 640px) { .zfg.zfg.zfg .zfg-tun button:not(.zfg-frist button) { min-height: 44px; } }
 /* Rückmeldung erfassen am Telefon : le jour gardait 180 px, le « ✕ » sortait de la carte (MA-TELEFON, 24.12.). */
 @media (max-width: 640px) { .ub-erf.ub-erf .ub-erf-s > span { min-width: 0; } }
+/* 25.12 · « Einsatz freigeben » encore ouvert : le bouton qui règle tout est le seul doré, au-dessus de la décision seule. */
+.zfg.zfg.zfg[data-geste="freigabe"][data-art="folgen"]:has(+ .fakt) .zfg-tun button:not(.zfg-frist button) { border-color: transparent; background: var(--akzent); color: var(--rf-k-nacht, var(--tinte)); }
+.zfg.zfg.zfg[data-geste="freigabe"][data-art="folgen"]:has(+ .fakt) { margin-bottom: 0; }
