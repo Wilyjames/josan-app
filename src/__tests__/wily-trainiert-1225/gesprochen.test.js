@@ -5,7 +5,7 @@ it("wer Deutsch lernt, stellt « ich » vor das Verb", () => {
   for (const s of ["Wer weiß, wo ich arbeite", "Sag mir wie viel Urlaub ich habe", "wo wohnt ihr, ich habe", "Wo muss ich morgen hin"]) expect(g(s)).toBe(s);
 });
 it("Tage und Wochen in Mundart, zerteilte Wörter, « zwei und zwanzigsten »", () => {
-  expect(g("is do ener doppelt drin nägschd Woch")).toBe("is do ener doppelt drin nächste Woche"); expect(g("Wer war letscht Woch in Testdorf")).toBe("Wer war letzte Woche in Testdorf"); expect(g("wer hat keine telefon nummer")).toBe("wer hat keine Telefonnummer");
+  expect(g("is do ener doppelt drin nägschd Woch")).toBe("ist da einer doppelt drin nächste Woche"); expect(g("Wer war letscht Woch in Testdorf")).toBe("Wer war letzte Woche in Testdorf"); expect(g("wer hat keine telefon nummer")).toBe("wer hat keine Telefonnummer");
   expect(g("wer war am zwei und zwanzigsten in probeheim")).toContain("am 22. in probeheim"); expect(g("wie ville Urlaub")).toBe("wie viel Urlaub");
 });
 it("« ne quatsch, mittwoch » : das Zweite gilt", () => {
