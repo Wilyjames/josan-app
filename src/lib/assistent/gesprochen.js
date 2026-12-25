@@ -7,7 +7,7 @@
 // ============================================================
 import { wochenWort } from "./wochenWort1225.js";
 import { mitZeitstueck, nameMitZeit } from "./wissen/fragen/zeitStueck1225.js";
-import { freieFrage, eigeneFrage, geglaettet } from "./freieSaetze1225.js"; import { satzKern } from "./satzKern1225.js"; import { lohnKurzFrage } from "./gesprochenLohnKurz1224.js"; import { hausFahrtFrage } from "./gesprochenHausFahrt1224.js";
+import { katalogFest } from "./katalogWort1225.js"; import { freieFrage, eigeneFrage, geglaettet } from "./freieSaetze1225.js"; import { satzKern } from "./satzKern1225.js"; import { lohnKurzFrage } from "./gesprochenLohnKurz1224.js"; import { hausFahrtFrage } from "./gesprochenHausFahrt1224.js";
 import { bueroZiel, ohneArtikel } from "./bueroVerstehen1224.js";
 import { normalisieren } from "./lesehilfe.js";
 import { phraseLesen, themaZiel, wortBekannt, auftragAmEnde } from "./themaWahl1224.js"; import { fastGleich } from "./grammatik.js"; import { unbekannteFrage } from "./wissen/fragen/personFrage.js"; import { SMART_KATALOG } from "../smart/katalog.js"; import { FRAGEN_NEU } from "../smart/katalogNeu1223.js"; import { zwillingDazu } from "./gesprochenZwilling1224.js"; import { verwaltungFrage } from "./gesprochenVerwaltung1224.js"; import { mehrFragen, fremdeFragen } from "./gesprochenMehr.js"; import { maMehr } from "./gesprochenMa1224.js"; import { geldFragen } from "./gesprochenGeld.js"; import { ressourcenFragen } from "./gesprochenRessourcen.js"; import { zahlFragen } from "./gesprochenZahl1224.js"; import { personalFragen } from "./gesprochenPersonal.js"; import { istSieben, siebenFrage, siebenWorte } from "./gesprochenSieben1224.js"; import { nebenFrage } from "./gesprochenNeben1224.js"; import { lohnSaetze } from "./gesprochenLohn.js"; import { hausSaetze } from "./gesprochenHaus.js";
@@ -378,7 +378,8 @@ export function reinerSatz(roh, woerter = null) {
   const m = zusammen(geglaettet(t, woerter), woerter); return BEFEHL.test(` ${flach(m).replace(/[^a-z0-9]+/g, " ").trim()} `) && !/\?/.test(m) && !/^\s*ich (?:möchte|will|habe|hätte) (?:gern\w* )?(?:wissen|gewusst)/iu.test(m) ? m : satzKern(m, woerter);
 }
 /** Les règles d'abord ; puis le sujet lu par idées (themaWahl1224.js) quand il est sûr : aucune règle n'a parlé, ou elle n'a fait que recopier la phrase. Un ordre n'est jamais lu ici. */
-export function schriftlich(gesagt0, woerter = null, drole = null) {
+export function schriftlich(gesagt0, woerter = null, drole = null) { const s = schriftlichFrei(gesagt0, woerter, drole); return drole ? katalogFest(gesagt0, s, drole) : s; }   // S5 25.12 : der Satz des Katalogs, Wort für Wort, bleibt in seinem Bereich
+function schriftlichFrei(gesagt0, woerter = null, drole = null) {
   let text = wochenWort(gesagt0);   // « einundfünfzigste Kalenderwoche » → KW 51
   if (/^⇢[a-z]+-f\d+ /.test(String(text || ""))) return text;   // A5 25.12 : schon gelesen ; ein zweites Mal gelesen bekam « ⇢unt-f2 doppelt … » eine andere Frage davor
   text = reinerSatz(text, woerter);

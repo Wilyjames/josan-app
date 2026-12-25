@@ -235,9 +235,9 @@ const REGEL_GEAENDERT = {
     wort: "monatErreichbar",
     nur: ["mehrleistungBestaetigen", "mehrleistungMelden", "mehrleistungUebernehmen", "mehrleistungWiederOeffnen", "nachtragNachweisErgaenzen"]
       .map((x) => `nachtragTerrainRepository.${x}`),
-    motif: "25.12.2026 (A6) : le nom d'une fonction d'appui au verrou du mois ne vaut que la ou il s'atteint (son fichier, ou "
-      + "une exportation). Cinq verts retires, tous dans nachtragTerrainRepository : leur « pruefen(wache, porte) » juge le "
-      + "DROIT, il portait seulement le nom d'un autre « pruefen » qui lit le mois. Aucun verrou n'a bouge dans le code.",
+    // Deutsch : dieser Text geht in den Katalog src/diagnose/gate-sweep.json (Sprache 1218).
+    motif: "25.12.2026 (A6) : der Name einer Hilfsfunktion der Monatssperre zählt nur dort, wo er erreichbar ist (eigene Datei oder Export). "
+      + "Fünf grüne Zellen sind entfallen, alle in nachtragTerrainRepository : ihr „pruefen(wache, porte)“ prüft das RECHT, es trug nur den Namen eines anderen „pruefen“, das den Monat liest. Keine Sperre im Code hat sich bewegt.",
   },
   "RÜCKWEG": {
     wort: "rueckwegGrenze",

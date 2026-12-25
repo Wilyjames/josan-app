@@ -4,9 +4,335 @@
  "_note": "Engendré par scripts/v10/lauf4/kontrollen.mjs (lot K4) depuis src/diagnose/gate-sweep.json, src/lib/roles.js et la table FAKTEN. Ne pas éditer à la main : relancer le générateur.",
  "gesten": [
   {
-   "id": "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchreiben#kontrolle",
+   "id": "2026-12-08|teamleiter|passage|lehrenRepository.lehreBestaetigen#kontrolle",
    "tag": "2026-12-08",
    "uhr": "2026-12-08T18:00",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreBestaetigen (src/lib/erfahrung/repository.js:250)",
+   "tor": "lehrenRepository.lehreBestaetigen",
+   "torOrt": "src/lib/erfahrung/repository.js:250",
+   "eingabe": {
+    "id": "lehre:ln:1p45fvv",
+    "von": "Teamleitung",
+    "drole": "teamleiter",
+    "jetzt": "2026-12-08T10:00:00.000Z",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:lehren"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "écritures après deux appels en vol",
+      "wert": 1
+     },
+     {
+      "was": "écritures après la répétition du geste",
+      "wert": 1
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "lage",
+     "anker": "gedaechtnis-lehre-stimmt",
+     "ort": "Lage › Das habe ich gelernt › Stimmt das noch? › Stimmt noch"
+    },
+    {
+     "profil": "teamleiter",
+     "schirm": "verlauf",
+     "anker": "verlauf-zeile",
+     "wert": "lehre_bestaetigt"
+    },
+    {
+     "profil": "teamleiter",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "zustand": "absent"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "IDEMPOTENCE",
+    "AUDIT",
+    "MISSING REASON",
+    "NOTIFICATION"
+   ],
+   "pruefungen": [
+    {
+     "porte": "lehrenRepository.lehreBestaetigen",
+     "kontrolle": "GOOD ACTOR",
+     "stand": "gruen",
+     "zeile": "src/lib/erfahrung/repository.js:277",
+     "erwartung": "la porte écrit pour le bon rôle",
+     "ergebnis": "ok"
+    },
+    {
+     "porte": "lehrenRepository.lehreBestaetigen",
+     "kontrolle": "DOUBLE CLICK",
+     "stand": "gruen",
+     "zeile": "src/lib/erfahrung/repository.js:258",
+     "erwartung": "deux appels en vol : une seule écriture",
+     "ergebnis": "ok",
+     "zaehlt": "une seule écriture",
+     "gelesen": "un seul événement bestaetigt et une seule ligne lehre_bestaetigt : la seconde réponse du même jour rend la première, avec unveraendert true"
+    },
+    {
+     "porte": "lehrenRepository.lehreBestaetigen",
+     "kontrolle": "IDEMPOTENCE",
+     "stand": "gruen",
+     "zeile": "src/lib/erfahrung/repository.js:264",
+     "erwartung": "le geste rejoué ne double rien",
+     "ergebnis": "ok",
+     "gelesen": "rejouée le même jour, la porte retrouve la confirmation et sort sans écrire",
+     "quelle": "src/lib/erfahrung/repository.js:262"
+    },
+    {
+     "porte": "lehrenRepository.lehreBestaetigen",
+     "kontrolle": "AUDIT",
+     "stand": "gruen",
+     "zeile": "src/lib/erfahrung/repository.js:265",
+     "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
+     "ergebnis": "ok",
+     "aktion": "lehre_bestaetigt",
+     "quelle": "src/lib/erfahrung/repository.js:265"
+    },
+    {
+     "porte": "lehrenRepository.lehreBestaetigen",
+     "kontrolle": "MISSING REASON",
+     "stand": "ohne",
+     "grund": "G0",
+     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
+     "ergebnis": "ok",
+     "erwartung": "G0 : la porte ne défait rien, aucun motif n'est demandé"
+    },
+    {
+     "porte": "lehrenRepository.lehreBestaetigen",
+     "kontrolle": "NOTIFICATION",
+     "stand": "ohne",
+     "grund": "N7",
+     "bedeutung": "Der LESER ist benannt und geprüft (@leser): die genannten Dateien rufen die Lesefunktion dieser Entscheidung auf — wer sie braucht, liest sie dort; eine Glocke wäre Lärm ohne benannten Empfänger",
+     "ergebnis": "ok",
+     "erwartung": "N7 : aucune cloche neuve ; la question disparaît de « Das habe ich gelernt », et la page retire la cloche lektion_revision quand c'était la dernière (gedaechtnisEins1224/lesen.js)"
+    }
+   ],
+   "deckt": [
+    "kontrolle:lehrenRepository.lehreBestaetigen|GOOD ACTOR",
+    "kontrolle:lehrenRepository.lehreBestaetigen|DOUBLE CLICK",
+    "kontrolle:lehrenRepository.lehreBestaetigen|IDEMPOTENCE",
+    "kontrolle:lehrenRepository.lehreBestaetigen|AUDIT",
+    "kontrolle:lehrenRepository.lehreBestaetigen|MISSING REASON",
+    "kontrolle:lehrenRepository.lehreBestaetigen|NOTIFICATION",
+    "tor:lehrenRepository.lehreBestaetigen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Teamleitung : « Stimmt noch » : une leçon reste active et sa prochaine question repart d'aujourd'hui (un événement bestaetigt dans state:lehren) (lehrenRepository.lehreBestaetigen), passage du geste",
+   "rezept": {
+    "schirm": "lage",
+    "anker": [
+     "gedaechtnis-lehre-stimmt"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/gedaechtnisEins1224/Gelernt1224.jsx:22 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreBestaetigen : ansicht « lage », chemin « Lage › Das habe ich gelernt › Stimmt das noch? › Stimmt noch »"
+   }
+  },
+  {
+   "id": "2026-12-08|statistiker|falscher-akteur|lehrenRepository.lehreBestaetigen#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:01",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreBestaetigen (src/lib/erfahrung/repository.js:250)",
+   "tor": "lehrenRepository.lehreBestaetigen",
+   "torOrt": "src/lib/erfahrung/repository.js:250",
+   "eingabe": {
+    "id": "lehre:ln:1p45fvv",
+    "von": "Statistik",
+    "drole": "statistiker",
+    "jetzt": "2026-12-08T10:00:00.000Z",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:lehren"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Erfahrungsgedächtnis (Lehren)“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "lage",
+     "anker": "gedaechtnis-lehre-stimmt",
+     "ort": "Lage › Das habe ich gelernt › Stimmt das noch? › Stimmt noch"
+    }
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "pruefungen": [
+    {
+     "porte": "lehrenRepository.lehreBestaetigen",
+     "kontrolle": "WRONG ACTOR",
+     "stand": "gruen",
+     "zeile": "src/lib/erfahrung/repository.js:277",
+     "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Erfahrungsgedächtnis (Lehren)“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "sieht": true,
+     "bereich": "erfahrung"
+    }
+   ],
+   "deckt": [
+    "kontrolle:lehrenRepository.lehreBestaetigen|WRONG ACTOR",
+    "tor:lehrenRepository.lehreBestaetigen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Statistik (sans le droit) tente lehrenRepository.lehreBestaetigen : refus, l'action est visible et refusée",
+   "rezept": {
+    "schirm": "lage",
+    "anker": [
+     "gedaechtnis-lehre-stimmt"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/gedaechtnisEins1224/Gelernt1224.jsx:22 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreBestaetigen : ansicht « lage », chemin « Lage › Das habe ich gelernt › Stimmt das noch? › Stimmt noch »"
+   },
+   "nach": [
+    "2026-12-08|teamleiter|passage|lehrenRepository.lehreBestaetigen#kontrolle"
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
+  },
+  {
+   "id": "2026-12-08|gf|veraltet|lehrenRepository.lehreBestaetigen#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:02",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreBestaetigen (src/lib/erfahrung/repository.js:250)",
+   "tor": "lehrenRepository.lehreBestaetigen",
+   "torOrt": "src/lib/erfahrung/repository.js:250",
+   "eingabe": {
+    "id": "lehre:ln:1p45fvv",
+    "von": "Geschäftsführung",
+    "drole": "chefin",
+    "jetzt": "2026-12-08T10:05:00.000Z",
+    "_zweitesOnglet": {
+     "gelesenVor": "2026-12-08|teamleiter|passage|lehrenRepository.lehreBestaetigen#kontrolle"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "collision du magasin",
+      "wert": "Kollision: {key}",
+      "quelle": "src/supabase.js:386",
+      "lacune": "aucune écriture de magasin lue dans src/lib/erfahrung/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
+     },
+     {
+      "was": "état final",
+      "wert": "une seule confirmation, celle du premier onglet ; la seconde, rejouée sur l'état frais, rend la même"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "lage",
+     "anker": "gedaechtnis-lehre-stimmt",
+     "ort": "Lage › Das habe ich gelernt › Stimmt das noch? › Stimmt noch"
+    },
+    {
+     "profil": "gf",
+     "schirm": "lage",
+     "anker": "gedaechtnis-lehre-stimmt",
+     "ort": "Lage › Das habe ich gelernt › Stimmt das noch? › Stimmt noch"
+    }
+   ],
+   "kontrollen": [
+    "STALE VERSION/CAS"
+   ],
+   "pruefungen": [
+    {
+     "porte": "lehrenRepository.lehreBestaetigen",
+     "kontrolle": "STALE VERSION/CAS",
+     "stand": "gruen",
+     "zeile": "src/lib/erfahrung/repository.js:264",
+     "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
+     "ergebnis": "ok",
+     "kollision": {
+      "quelle": "src/supabase.js:386",
+      "reprise": "src/lib/storage.js:1594",
+      "motif": "Kollision: {key}",
+      "lacune": "aucune écriture de magasin lue dans src/lib/erfahrung/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
+     },
+     "endzustand": "une seule confirmation, celle du premier onglet ; la seconde, rejouée sur l'état frais, rend la même"
+    }
+   ],
+   "deckt": [
+    "kontrolle:lehrenRepository.lehreBestaetigen|STALE VERSION/CAS",
+    "tor:lehrenRepository.lehreBestaetigen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit lehrenRepository.lehreBestaetigen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "rezept": {
+    "schirm": "lage",
+    "anker": [
+     "gedaechtnis-lehre-stimmt"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/gedaechtnisEins1224/Gelernt1224.jsx:22 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreBestaetigen : ansicht « lage », chemin « Lage › Das habe ich gelernt › Stimmt das noch? › Stimmt noch »"
+   },
+   "nach": [
+    "2026-12-08|teamleiter|passage|lehrenRepository.lehreBestaetigen#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchreiben#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:03",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -84,7 +410,7 @@
      "porte": "lehrenRepository.lehreSchreiben",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/erfahrung/repository.js:253",
+     "zeile": "src/lib/erfahrung/repository.js:277",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -167,7 +493,7 @@
   {
    "id": "2026-12-08|qm|falscher-akteur|lehrenRepository.lehreSchreiben#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:01",
+   "uhr": "2026-12-08T18:04",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -220,7 +546,7 @@
      "porte": "lehrenRepository.lehreSchreiben",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/erfahrung/repository.js:253",
+     "zeile": "src/lib/erfahrung/repository.js:277",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Erfahrungsgedächtnis (Lehren)“ nicht schreiben",
@@ -264,7 +590,7 @@
   {
    "id": "2026-12-08|gf|veraltet|lehrenRepository.lehreSchreiben#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:02",
+   "uhr": "2026-12-08T18:05",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -368,7 +694,7 @@
   {
    "id": "2026-12-08|teamleiter|passage|todoRepository.aufgabeErinnerungenSenden#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:03",
+   "uhr": "2026-12-08T18:06",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -510,7 +836,7 @@
   {
    "id": "2026-12-08|mitarbeiter|falscher-akteur|todoRepository.aufgabeErinnerungenSenden#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:04",
+   "uhr": "2026-12-08T18:07",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m01"
@@ -587,7 +913,7 @@
   {
    "id": "2026-12-08|gf|veraltet|todoRepository.aufgabeErinnerungenSenden#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:05",
+   "uhr": "2026-12-08T18:08",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -667,7 +993,7 @@
   {
    "id": "2026-12-08|teamleiter|ohne-grund|lehrenRepository.lehreSchliessen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:06",
+   "uhr": "2026-12-08T18:09",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -743,7 +1069,7 @@
   {
    "id": "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchliessen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:07",
+   "uhr": "2026-12-08T18:10",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -811,7 +1137,7 @@
      "porte": "lehrenRepository.lehreSchliessen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/erfahrung/repository.js:253",
+     "zeile": "src/lib/erfahrung/repository.js:277",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -894,7 +1220,7 @@
   {
    "id": "2026-12-08|qm|falscher-akteur|lehrenRepository.lehreSchliessen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:08",
+   "uhr": "2026-12-08T18:11",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -938,7 +1264,7 @@
      "porte": "lehrenRepository.lehreSchliessen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/erfahrung/repository.js:253",
+     "zeile": "src/lib/erfahrung/repository.js:277",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Erfahrungsgedächtnis (Lehren)“ nicht schreiben",
@@ -982,7 +1308,7 @@
   {
    "id": "2026-12-08|gf|veraltet|lehrenRepository.lehreSchliessen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:09",
+   "uhr": "2026-12-08T18:12",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -1081,7 +1407,7 @@
   {
    "id": "2026-12-08|master|rechte-entzug|erfahrung|teamleiter#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:10",
+   "uhr": "2026-12-08T18:13",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -1129,9 +1455,176 @@
    }
   },
   {
+   "id": "2026-12-08|teamleiter|recht-entzogen|lehrenRepository.lehreBestaetigen#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:14",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreBestaetigen (src/lib/erfahrung/repository.js:250)",
+   "tor": "lehrenRepository.lehreBestaetigen",
+   "torOrt": "src/lib/erfahrung/repository.js:250",
+   "eingabe": {
+    "id": "lehre:ln:1p45fvv",
+    "von": "Teamleitung",
+    "drole": "teamleiter",
+    "jetzt": "2026-12-08T10:00:00.000Z",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:lehren"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Erfahrungsgedächtnis (Lehren)“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "lage",
+     "anker": "gedaechtnis-lehre-stimmt",
+     "ort": "Lage › Das habe ich gelernt › Stimmt das noch? › Stimmt noch"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "lehrenRepository.lehreBestaetigen",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "gruen",
+     "zeile": "src/lib/erfahrung/repository.js:277",
+     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Erfahrungsgedächtnis (Lehren)“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "halter": "teamleiter",
+     "bereich": "erfahrung"
+    }
+   ],
+   "deckt": [
+    "kontrolle:lehrenRepository.lehreBestaetigen|LIVE RIGHT REMOVED",
+    "tor:lehrenRepository.lehreBestaetigen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Teamleitung, droit retiré dans la même session, tente lehrenRepository.lehreBestaetigen : refus",
+   "rezept": {
+    "schirm": "lage",
+    "anker": [
+     "gedaechtnis-lehre-stimmt"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/gedaechtnisEins1224/Gelernt1224.jsx:22 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreBestaetigen : ansicht « lage », chemin « Lage › Das habe ich gelernt › Stimmt das noch? › Stimmt noch »"
+   },
+   "nach": [
+    "2026-12-08|master|rechte-entzug|erfahrung|teamleiter#kontrolle"
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "erfahrung"
+    }
+   }
+  },
+  {
+   "id": "2026-12-08|teamleiter|recht-entzogen|lehrenRepository.lehreBestaetigungZurueck#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:15",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreBestaetigungZurueck (src/lib/erfahrung/repository.js:253)",
+   "tor": "lehrenRepository.lehreBestaetigungZurueck",
+   "torOrt": "src/lib/erfahrung/repository.js:253",
+   "eingabe": {
+    "id": "lehre:ln:1p45fvv",
+    "zu": "2026-12-08T10:00:00.000Z",
+    "von": "Teamleitung",
+    "drole": "teamleiter",
+    "jetzt": "2026-12-08T10:01:00.000Z",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:lehren"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Erfahrungsgedächtnis (Lehren)“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "lage",
+     "anker": "gedaechtnis-lehre-zurueck",
+     "ort": "Lage › Das habe ich gelernt › Bestätigt. › Rückgängig"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "lehrenRepository.lehreBestaetigungZurueck",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "gruen",
+     "zeile": "src/lib/erfahrung/repository.js:277",
+     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Erfahrungsgedächtnis (Lehren)“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "halter": "teamleiter",
+     "bereich": "erfahrung"
+    }
+   ],
+   "deckt": [
+    "kontrolle:lehrenRepository.lehreBestaetigungZurueck|LIVE RIGHT REMOVED",
+    "tor:lehrenRepository.lehreBestaetigungZurueck"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Teamleitung, droit retiré dans la même session, tente lehrenRepository.lehreBestaetigungZurueck : refus",
+   "rezept": {
+    "schirm": "lage",
+    "anker": [
+     "gedaechtnis-lehre-zurueck"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/gedaechtnisEins1224/Gelernt1224.jsx:69 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreBestaetigungZurueck : ansicht « lage », chemin « Lage › Das habe ich gelernt › Bestätigt. › Rückgängig »"
+   },
+   "nach": [
+    "2026-12-08|master|rechte-entzug|erfahrung|teamleiter#kontrolle"
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "erfahrung"
+    }
+   }
+  },
+  {
    "id": "2026-12-08|teamleiter|recht-entzogen|lehrenRepository.lehreSchliessen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:11",
+   "uhr": "2026-12-08T18:16",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -1175,7 +1668,7 @@
      "porte": "lehrenRepository.lehreSchliessen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/erfahrung/repository.js:253",
+     "zeile": "src/lib/erfahrung/repository.js:277",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Erfahrungsgedächtnis (Lehren)“ nicht schreiben",
@@ -1217,7 +1710,7 @@
   {
    "id": "2026-12-08|teamleiter|recht-entzogen|lehrenRepository.lehreSchreiben#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:12",
+   "uhr": "2026-12-08T18:17",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -1270,7 +1763,7 @@
      "porte": "lehrenRepository.lehreSchreiben",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/erfahrung/repository.js:253",
+     "zeile": "src/lib/erfahrung/repository.js:277",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Erfahrungsgedächtnis (Lehren)“ nicht schreiben",
@@ -1312,7 +1805,7 @@
   {
    "id": "2026-12-08|teamleiter|recht-entzogen|lehrenRepository.lehreWiederoeffnen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:13",
+   "uhr": "2026-12-08T18:18",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -1356,7 +1849,7 @@
      "porte": "lehrenRepository.lehreWiederoeffnen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/erfahrung/repository.js:253",
+     "zeile": "src/lib/erfahrung/repository.js:277",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Erfahrungsgedächtnis (Lehren)“ nicht schreiben",
@@ -1398,7 +1891,7 @@
   {
    "id": "2026-12-08|master|rechte-rueckgabe|erfahrung|teamleiter#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:14",
+   "uhr": "2026-12-08T18:19",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -1445,6 +1938,8 @@
     "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
    },
    "nach": [
+    "2026-12-08|teamleiter|recht-entzogen|lehrenRepository.lehreBestaetigen#kontrolle",
+    "2026-12-08|teamleiter|recht-entzogen|lehrenRepository.lehreBestaetigungZurueck#kontrolle",
     "2026-12-08|teamleiter|recht-entzogen|lehrenRepository.lehreSchliessen#kontrolle",
     "2026-12-08|teamleiter|recht-entzogen|lehrenRepository.lehreSchreiben#kontrolle",
     "2026-12-08|teamleiter|recht-entzogen|lehrenRepository.lehreWiederoeffnen#kontrolle"
@@ -1453,7 +1948,7 @@
   {
    "id": "2026-12-08|master|rechte-entzug|koordination|teamleiter#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:15",
+   "uhr": "2026-12-08T18:20",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -1503,7 +1998,7 @@
   {
    "id": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.berichtAnlageEntfernen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:16",
+   "uhr": "2026-12-08T18:21",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -1590,7 +2085,7 @@
   {
    "id": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.berichtArchivieren#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:17",
+   "uhr": "2026-12-08T18:22",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -1675,7 +2170,7 @@
   {
    "id": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.berichtGelesen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:18",
+   "uhr": "2026-12-08T18:23",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -1761,7 +2256,7 @@
   {
    "id": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.berichtLoeschen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:19",
+   "uhr": "2026-12-08T18:24",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -1844,7 +2339,7 @@
   {
    "id": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.berichtSpeichern#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:20",
+   "uhr": "2026-12-08T18:25",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -1937,7 +2432,7 @@
   {
    "id": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.berichtStatusSetzen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:21",
+   "uhr": "2026-12-08T18:26",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -2024,7 +2519,7 @@
   {
    "id": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.berichtWiederherstellen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:22",
+   "uhr": "2026-12-08T18:27",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -2110,7 +2605,7 @@
   {
    "id": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.entscheidungAblehnen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:23",
+   "uhr": "2026-12-08T18:28",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -2194,7 +2689,7 @@
   {
    "id": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.entscheidungAufschubZuruecknehmen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:24",
+   "uhr": "2026-12-08T18:29",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -2276,7 +2771,7 @@
   {
    "id": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.entscheidungSchliessen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:25",
+   "uhr": "2026-12-08T18:30",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -2364,7 +2859,7 @@
   {
    "id": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.entscheidungVertagen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:26",
+   "uhr": "2026-12-08T18:31",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -2453,7 +2948,7 @@
   {
    "id": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.entscheidungZuruecknehmen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:27",
+   "uhr": "2026-12-08T18:32",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -2535,7 +3030,7 @@
   {
    "id": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.faktenGesehen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:28",
+   "uhr": "2026-12-08T18:33",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -2625,7 +3120,7 @@
   {
    "id": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.todoLoeschen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:29",
+   "uhr": "2026-12-08T18:34",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -2709,7 +3204,7 @@
   {
    "id": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.todoNachricht#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:30",
+   "uhr": "2026-12-08T18:35",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -2794,7 +3289,7 @@
   {
    "id": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.todoOrganisation#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:31",
+   "uhr": "2026-12-08T18:36",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -2879,7 +3374,7 @@
   {
    "id": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.todoOrganisationAkzeptieren#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:32",
+   "uhr": "2026-12-08T18:37",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -2963,7 +3458,7 @@
   {
    "id": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.todoOrganisationZurueckziehen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:33",
+   "uhr": "2026-12-08T18:38",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -3049,7 +3544,7 @@
   {
    "id": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.todoPruefungAufheben#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:34",
+   "uhr": "2026-12-08T18:39",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -3136,7 +3631,7 @@
   {
    "id": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.todoSpeichern#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:35",
+   "uhr": "2026-12-08T18:40",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -3230,7 +3725,7 @@
   {
    "id": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.todoStatus#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:36",
+   "uhr": "2026-12-08T18:41",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -3318,7 +3813,7 @@
   {
    "id": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.zielRueckmelden#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:37",
+   "uhr": "2026-12-08T18:42",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -3403,7 +3898,7 @@
   {
    "id": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.zielStatus#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:38",
+   "uhr": "2026-12-08T18:43",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -3491,7 +3986,7 @@
   {
    "id": "2026-12-08|teamleiter|recht-entzogen|todoRepository.aufgabeErinnerungenSenden#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:39",
+   "uhr": "2026-12-08T18:44",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -3564,7 +4059,7 @@
   {
    "id": "2026-12-08|teamleiter|recht-entzogen|todoRepository.aufgabeErinnerungenZuruecknehmen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:40",
+   "uhr": "2026-12-08T18:45",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -3638,7 +4133,7 @@
   {
    "id": "2026-12-08|master|rechte-rueckgabe|koordination|teamleiter#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:41",
+   "uhr": "2026-12-08T18:46",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -3713,9 +4208,74 @@
    ]
   },
   {
+   "id": "2026-12-08|teamleiter|ohne-m2|lehrenRepository.lehreBestaetigen#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:47",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreBestaetigen (src/lib/erfahrung/repository.js:250)",
+   "tor": "lehrenRepository.lehreBestaetigen",
+   "torOrt": "src/lib/erfahrung/repository.js:250",
+   "eingabe": {
+    "id": "lehre:ln:1p45fvv",
+    "von": "Teamleitung",
+    "drole": "teamleiter",
+    "jetzt": "2026-12-04T09:00:00.000Z"
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "lage",
+     "anker": "gedaechtnis-lehre-stimmt",
+     "ort": "Lage › Das habe ich gelernt › Stimmt das noch? › Stimmt noch"
+    }
+   ],
+   "kontrollen": [
+    "CLOSED MONTH"
+   ],
+   "pruefungen": [
+    {
+     "porte": "lehrenRepository.lehreBestaetigen",
+     "kontrolle": "CLOSED MONTH",
+     "stand": "ohne",
+     "grund": "M2",
+     "bedeutung": "Das Tor schreibt weder Datum noch Monat noch Betrag: ein geschlossener Monat friert hier nichts ein",
+     "ergebnis": "ok",
+     "erwartung": "M2 : le 04.12, novembre étant clos depuis le 03.12, la réponse passe encore ; la porte note l'instant du geste et ne lit aucun mois"
+    }
+   ],
+   "deckt": [
+    "kontrolle:lehrenRepository.lehreBestaetigen|CLOSED MONTH",
+    "tor:lehrenRepository.lehreBestaetigen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "CLOSED MONTH (M2) de lehrenRepository.lehreBestaetigen : M2 : le 04.12, novembre étant clos depuis le 03.12, la réponse passe encore ; la porte note l'instant du geste et ne lit aucun mois",
+   "rezept": {
+    "schirm": "lage",
+    "anker": [
+     "gedaechtnis-lehre-stimmt"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/gedaechtnisEins1224/Gelernt1224.jsx:22 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreBestaetigen : ansicht « lage », chemin « Lage › Das habe ich gelernt › Stimmt das noch? › Stimmt noch »"
+   },
+   "nach": [
+    "2026-12-08|teamleiter|passage|lehrenRepository.lehreBestaetigen#kontrolle"
+   ]
+  },
+  {
    "id": "2026-12-08|teamleiter|ohne-m2|lehrenRepository.lehreSchreiben#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:42",
+   "uhr": "2026-12-08T18:48",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -3793,7 +4353,7 @@
   {
    "id": "2026-12-08|teamleiter|ohne-m2|todoRepository.aufgabeErinnerungenSenden#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:43",
+   "uhr": "2026-12-08T18:49",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -3846,9 +4406,72 @@
    ]
   },
   {
+   "id": "2026-12-08|teamleiter|ohne-m2|lehrenRepository.lehreBestaetigungZurueck#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:50",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreBestaetigungZurueck (src/lib/erfahrung/repository.js:253)",
+   "tor": "lehrenRepository.lehreBestaetigungZurueck",
+   "torOrt": "src/lib/erfahrung/repository.js:253",
+   "eingabe": {
+    "id": "lehre:ln:1p45fvv",
+    "zu": "2026-12-08T10:00:00.000Z",
+    "von": "Teamleitung",
+    "drole": "teamleiter",
+    "jetzt": "2026-12-04T09:00:00.000Z"
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "lage",
+     "anker": "gedaechtnis-lehre-zurueck",
+     "ort": "Lage › Das habe ich gelernt › Bestätigt. › Rückgängig"
+    }
+   ],
+   "kontrollen": [
+    "CLOSED MONTH"
+   ],
+   "pruefungen": [
+    {
+     "porte": "lehrenRepository.lehreBestaetigungZurueck",
+     "kontrolle": "CLOSED MONTH",
+     "stand": "ohne",
+     "grund": "M2",
+     "bedeutung": "Das Tor schreibt weder Datum noch Monat noch Betrag: ein geschlossener Monat friert hier nichts ein",
+     "ergebnis": "ok",
+     "erwartung": "M2 : le 04.12, novembre étant clos depuis le 03.12, la réponse passe encore ; la porte note l'instant du geste et ne lit aucun mois"
+    }
+   ],
+   "deckt": [
+    "kontrolle:lehrenRepository.lehreBestaetigungZurueck|CLOSED MONTH",
+    "tor:lehrenRepository.lehreBestaetigungZurueck"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "CLOSED MONTH (M2) de lehrenRepository.lehreBestaetigungZurueck : M2 : le 04.12, novembre étant clos depuis le 03.12, la réponse passe encore ; la porte note l'instant du geste et ne lit aucun mois",
+   "rezept": {
+    "schirm": "lage",
+    "anker": [
+     "gedaechtnis-lehre-zurueck"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/gedaechtnisEins1224/Gelernt1224.jsx:69 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreBestaetigungZurueck : ansicht « lage », chemin « Lage › Das habe ich gelernt › Bestätigt. › Rückgängig »"
+   }
+  },
+  {
    "id": "2026-12-08|teamleiter|ohne-m2|lehrenRepository.lehreSchliessen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:44",
+   "uhr": "2026-12-08T18:51",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -3917,7 +4540,7 @@
   {
    "id": "2026-12-08|teamleiter|ohne-m2|lehrenRepository.lehreWiederoeffnen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:45",
+   "uhr": "2026-12-08T18:52",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -3983,7 +4606,7 @@
   {
    "id": "2026-12-08|teamleiter|ohne-m2|todoRepository.aufgabeErinnerungenZuruecknehmen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:46",
+   "uhr": "2026-12-08T18:53",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -4042,9 +4665,352 @@
    }
   },
   {
+   "id": "2026-12-08|teamleiter|passage|lehrenRepository.lehreBestaetigungZurueck#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:54",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreBestaetigungZurueck (src/lib/erfahrung/repository.js:253)",
+   "tor": "lehrenRepository.lehreBestaetigungZurueck",
+   "torOrt": "src/lib/erfahrung/repository.js:253",
+   "eingabe": {
+    "id": "lehre:ln:1p45fvv",
+    "zu": "2026-12-08T10:00:00.000Z",
+    "von": "Teamleitung",
+    "drole": "teamleiter",
+    "jetzt": "2026-12-08T10:01:00.000Z",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:lehren"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "écritures après deux appels en vol",
+      "wert": 1
+     },
+     {
+      "was": "écritures après la répétition du geste",
+      "wert": 1
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "lage",
+     "anker": "gedaechtnis-lehre-zurueck",
+     "ort": "Lage › Das habe ich gelernt › Bestätigt. › Rückgängig"
+    },
+    {
+     "profil": "teamleiter",
+     "schirm": "verlauf",
+     "anker": "verlauf-zeile",
+     "wert": "lehre_bestaetigung_zurueck"
+    },
+    {
+     "profil": "teamleiter",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "zustand": "absent"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "IDEMPOTENCE",
+    "AUDIT",
+    "MISSING REASON",
+    "NOTIFICATION",
+    "RÜCKWEG"
+   ],
+   "pruefungen": [
+    {
+     "porte": "lehrenRepository.lehreBestaetigungZurueck",
+     "kontrolle": "GOOD ACTOR",
+     "stand": "gruen",
+     "zeile": "src/lib/erfahrung/repository.js:277",
+     "erwartung": "la porte écrit pour le bon rôle",
+     "ergebnis": "ok"
+    },
+    {
+     "porte": "lehrenRepository.lehreBestaetigungZurueck",
+     "kontrolle": "DOUBLE CLICK",
+     "stand": "gruen",
+     "zeile": "src/lib/erfahrung/repository.js:258",
+     "erwartung": "deux appels en vol : une seule écriture",
+     "ergebnis": "ok",
+     "zaehlt": "une seule écriture",
+     "gelesen": "un seul événement bestaetigung_zurueck et une seule ligne au Verlauf : le même retour (même zu) rend le premier, avec unveraendert true"
+    },
+    {
+     "porte": "lehrenRepository.lehreBestaetigungZurueck",
+     "kontrolle": "IDEMPOTENCE",
+     "stand": "gruen",
+     "zeile": "src/lib/erfahrung/repository.js:264",
+     "erwartung": "le geste rejoué ne double rien",
+     "ergebnis": "ok",
+     "gelesen": "rejouée avec la même confirmation nommée, la porte retrouve le retour et sort sans écrire",
+     "quelle": "src/lib/erfahrung/repository.js:262"
+    },
+    {
+     "porte": "lehrenRepository.lehreBestaetigungZurueck",
+     "kontrolle": "AUDIT",
+     "stand": "gruen",
+     "zeile": "src/lib/erfahrung/repository.js:265",
+     "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
+     "ergebnis": "ok",
+     "aktion": "lehre_bestaetigung_zurueck",
+     "quelle": "src/lib/erfahrung/repository.js:265"
+    },
+    {
+     "porte": "lehrenRepository.lehreBestaetigungZurueck",
+     "kontrolle": "MISSING REASON",
+     "stand": "ohne",
+     "grund": "G0",
+     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
+     "ergebnis": "ok",
+     "erwartung": "G0 : reprendre sa réponse d'à l'instant ne demande pas de motif ; la page ne montre que « Rückgängig »"
+    },
+    {
+     "porte": "lehrenRepository.lehreBestaetigungZurueck",
+     "kontrolle": "NOTIFICATION",
+     "stand": "ohne",
+     "grund": "N7",
+     "bedeutung": "Der LESER ist benannt und geprüft (@leser): die genannten Dateien rufen die Lesefunktion dieser Entscheidung auf — wer sie braucht, liest sie dort; eine Glocke wäre Lärm ohne benannten Empfänger",
+     "ergebnis": "ok",
+     "erwartung": "N7 : aucune cloche neuve ; la question revient dans « Das habe ich gelernt »"
+    },
+    {
+     "porte": "lehrenRepository.lehreBestaetigen",
+     "kontrolle": "RÜCKWEG",
+     "stand": "gruen",
+     "zeile": "src/lib/erfahrung/repository.js:undefined",
+     "erwartung": "le geste inverse remet l'état d'avant, relu à l'écran : lehrenRepository.lehreBestaetigungZurueck défait l'écriture de lehrenRepository.lehreBestaetigen",
+     "ergebnis": "ok"
+    }
+   ],
+   "deckt": [
+    "kontrolle:lehrenRepository.lehreBestaetigungZurueck|GOOD ACTOR",
+    "kontrolle:lehrenRepository.lehreBestaetigungZurueck|DOUBLE CLICK",
+    "kontrolle:lehrenRepository.lehreBestaetigungZurueck|IDEMPOTENCE",
+    "kontrolle:lehrenRepository.lehreBestaetigungZurueck|AUDIT",
+    "kontrolle:lehrenRepository.lehreBestaetigungZurueck|MISSING REASON",
+    "kontrolle:lehrenRepository.lehreBestaetigungZurueck|NOTIFICATION",
+    "kontrolle:lehrenRepository.lehreBestaetigen|RÜCKWEG",
+    "tor:lehrenRepository.lehreBestaetigungZurueck",
+    "tor:lehrenRepository.lehreBestaetigen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Teamleitung : le « Rückgängig » de « Stimmt noch » : un événement bestaetigung_zurueck qui nomme la confirmation reprise, la question revient (lehrenRepository.lehreBestaetigungZurueck), passage du geste",
+   "rezept": {
+    "schirm": "lage",
+    "anker": [
+     "gedaechtnis-lehre-zurueck"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/gedaechtnisEins1224/Gelernt1224.jsx:69 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreBestaetigungZurueck : ansicht « lage », chemin « Lage › Das habe ich gelernt › Bestätigt. › Rückgängig »"
+   },
+   "nach": [
+    "2026-12-08|teamleiter|passage|lehrenRepository.lehreBestaetigen#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-08|statistiker|falscher-akteur|lehrenRepository.lehreBestaetigungZurueck#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:55",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreBestaetigungZurueck (src/lib/erfahrung/repository.js:253)",
+   "tor": "lehrenRepository.lehreBestaetigungZurueck",
+   "torOrt": "src/lib/erfahrung/repository.js:253",
+   "eingabe": {
+    "id": "lehre:ln:1p45fvv",
+    "zu": "2026-12-08T10:00:00.000Z",
+    "von": "Statistik",
+    "drole": "statistiker",
+    "jetzt": "2026-12-08T10:01:00.000Z",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:lehren"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Erfahrungsgedächtnis (Lehren)“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "lage",
+     "anker": "gedaechtnis-lehre-zurueck",
+     "ort": "Lage › Das habe ich gelernt › Bestätigt. › Rückgängig"
+    }
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "pruefungen": [
+    {
+     "porte": "lehrenRepository.lehreBestaetigungZurueck",
+     "kontrolle": "WRONG ACTOR",
+     "stand": "gruen",
+     "zeile": "src/lib/erfahrung/repository.js:277",
+     "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Erfahrungsgedächtnis (Lehren)“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "sieht": true,
+     "bereich": "erfahrung"
+    }
+   ],
+   "deckt": [
+    "kontrolle:lehrenRepository.lehreBestaetigungZurueck|WRONG ACTOR",
+    "tor:lehrenRepository.lehreBestaetigungZurueck"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Statistik (sans le droit) tente lehrenRepository.lehreBestaetigungZurueck : refus, l'action est visible et refusée",
+   "rezept": {
+    "schirm": "lage",
+    "anker": [
+     "gedaechtnis-lehre-zurueck"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/gedaechtnisEins1224/Gelernt1224.jsx:69 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreBestaetigungZurueck : ansicht « lage », chemin « Lage › Das habe ich gelernt › Bestätigt. › Rückgängig »"
+   },
+   "nach": [
+    "2026-12-08|teamleiter|passage|lehrenRepository.lehreBestaetigungZurueck#kontrolle"
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
+  },
+  {
+   "id": "2026-12-08|gf|veraltet|lehrenRepository.lehreBestaetigungZurueck#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:56",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreBestaetigungZurueck (src/lib/erfahrung/repository.js:253)",
+   "tor": "lehrenRepository.lehreBestaetigungZurueck",
+   "torOrt": "src/lib/erfahrung/repository.js:253",
+   "eingabe": {
+    "id": "lehre:ln:1p45fvv",
+    "zu": "2026-12-08T10:00:00.000Z",
+    "von": "Geschäftsführung",
+    "drole": "chefin",
+    "jetzt": "2026-12-08T10:05:00.000Z",
+    "_zweitesOnglet": {
+     "gelesenVor": "2026-12-08|teamleiter|passage|lehrenRepository.lehreBestaetigungZurueck#kontrolle"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "collision du magasin",
+      "wert": "Kollision: {key}",
+      "quelle": "src/supabase.js:386",
+      "lacune": "aucune écriture de magasin lue dans src/lib/erfahrung/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
+     },
+     {
+      "was": "état final",
+      "wert": "un seul retour, celui du premier onglet ; la confirmation reste lisible dans les événements, elle ne compte plus"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "lage",
+     "anker": "gedaechtnis-lehre-zurueck",
+     "ort": "Lage › Das habe ich gelernt › Bestätigt. › Rückgängig"
+    },
+    {
+     "profil": "gf",
+     "schirm": "lage",
+     "anker": "gedaechtnis-lehre-zurueck",
+     "ort": "Lage › Das habe ich gelernt › Bestätigt. › Rückgängig"
+    }
+   ],
+   "kontrollen": [
+    "STALE VERSION/CAS"
+   ],
+   "pruefungen": [
+    {
+     "porte": "lehrenRepository.lehreBestaetigungZurueck",
+     "kontrolle": "STALE VERSION/CAS",
+     "stand": "gruen",
+     "zeile": "src/lib/erfahrung/repository.js:264",
+     "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
+     "ergebnis": "ok",
+     "kollision": {
+      "quelle": "src/supabase.js:386",
+      "reprise": "src/lib/storage.js:1594",
+      "motif": "Kollision: {key}",
+      "lacune": "aucune écriture de magasin lue dans src/lib/erfahrung/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
+     },
+     "endzustand": "un seul retour, celui du premier onglet ; la confirmation reste lisible dans les événements, elle ne compte plus"
+    }
+   ],
+   "deckt": [
+    "kontrolle:lehrenRepository.lehreBestaetigungZurueck|STALE VERSION/CAS",
+    "tor:lehrenRepository.lehreBestaetigungZurueck"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit lehrenRepository.lehreBestaetigungZurueck depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "rezept": {
+    "schirm": "lage",
+    "anker": [
+     "gedaechtnis-lehre-zurueck"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/gedaechtnisEins1224/Gelernt1224.jsx:69 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreBestaetigungZurueck : ansicht « lage », chemin « Lage › Das habe ich gelernt › Bestätigt. › Rückgängig »"
+   },
+   "nach": [
+    "2026-12-08|teamleiter|passage|lehrenRepository.lehreBestaetigungZurueck#kontrolle"
+   ]
+  },
+  {
    "id": "2026-12-08|teamleiter|ohne-grund|lehrenRepository.lehreWiederoeffnen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:47",
+   "uhr": "2026-12-08T18:57",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -4120,7 +5086,7 @@
   {
    "id": "2026-12-08|teamleiter|passage|lehrenRepository.lehreWiederoeffnen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:48",
+   "uhr": "2026-12-08T18:58",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -4189,7 +5155,7 @@
      "porte": "lehrenRepository.lehreWiederoeffnen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/erfahrung/repository.js:253",
+     "zeile": "src/lib/erfahrung/repository.js:277",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -4283,7 +5249,7 @@
   {
    "id": "2026-12-08|qm|falscher-akteur|lehrenRepository.lehreWiederoeffnen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:49",
+   "uhr": "2026-12-08T18:59",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -4327,7 +5293,7 @@
      "porte": "lehrenRepository.lehreWiederoeffnen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/erfahrung/repository.js:253",
+     "zeile": "src/lib/erfahrung/repository.js:277",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Erfahrungsgedächtnis (Lehren)“ nicht schreiben",
@@ -4371,7 +5337,7 @@
   {
    "id": "2026-12-08|gf|veraltet|lehrenRepository.lehreWiederoeffnen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:50",
+   "uhr": "2026-12-08T19:00",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -4470,7 +5436,7 @@
   {
    "id": "2026-12-08|teamleiter|ohne-grund|todoRepository.aufgabeErinnerungenZuruecknehmen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:51",
+   "uhr": "2026-12-08T19:01",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -4534,7 +5500,7 @@
   {
    "id": "2026-12-08|teamleiter|passage|todoRepository.aufgabeErinnerungenZuruecknehmen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:52",
+   "uhr": "2026-12-08T19:02",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -4689,7 +5655,7 @@
   {
    "id": "2026-12-08|mitarbeiter|falscher-akteur|todoRepository.aufgabeErinnerungenZuruecknehmen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:53",
+   "uhr": "2026-12-08T19:03",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m01"
@@ -4767,7 +5733,7 @@
   {
    "id": "2026-12-08|gf|veraltet|todoRepository.aufgabeErinnerungenZuruecknehmen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:54",
+   "uhr": "2026-12-08T19:04",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -4848,7 +5814,7 @@
   {
    "id": "2026-12-08|teamleiter|ohne-r3|todoRepository.aufgabeErinnerungenSenden#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:55",
+   "uhr": "2026-12-08T19:05",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -4922,9 +5888,89 @@
    }
   },
   {
+   "id": "2026-12-08|teamleiter|ohne-r0|lehrenRepository.lehreBestaetigungZurueck#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T19:06",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreBestaetigungZurueck (src/lib/erfahrung/repository.js:253)",
+   "tor": "lehrenRepository.lehreBestaetigungZurueck",
+   "torOrt": "src/lib/erfahrung/repository.js:253",
+   "eingabe": {
+    "id": "lehre:ln:1p45fvv",
+    "zu": "2026-12-08T10:00:00.000Z",
+    "von": "Teamleitung",
+    "drole": "teamleiter",
+    "jetzt": "2026-12-08T10:01:00.000Z",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:lehren"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "lage",
+     "anker": "gedaechtnis-lehre-zurueck",
+     "ort": "Lage › Das habe ich gelernt › Bestätigt. › Rückgängig"
+    }
+   ],
+   "kontrollen": [
+    "RÜCKWEG"
+   ],
+   "pruefungen": [
+    {
+     "porte": "lehrenRepository.lehreBestaetigungZurueck",
+     "kontrolle": "RÜCKWEG",
+     "stand": "ohne",
+     "grund": "R0",
+     "bedeutung": "Dieses Tor IST ein Rückweg",
+     "ergebnis": "ok",
+     "erwartung": "R0 : la porte défait « Stimmt noch » ; on répond de nouveau par lehreBestaetigen",
+     "ueber": "lehrenRepository.lehreBestaetigen"
+    }
+   ],
+   "deckt": [
+    "kontrolle:lehrenRepository.lehreBestaetigungZurueck|RÜCKWEG",
+    "tor:lehrenRepository.lehreBestaetigungZurueck"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "RÜCKWEG (R0) de lehrenRepository.lehreBestaetigungZurueck : R0 : la porte défait « Stimmt noch » ; on répond de nouveau par lehreBestaetigen",
+   "rezept": {
+    "schirm": "lage",
+    "anker": [
+     "gedaechtnis-lehre-zurueck"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/gedaechtnisEins1224/Gelernt1224.jsx:69 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreBestaetigungZurueck : ansicht « lage », chemin « Lage › Das habe ich gelernt › Bestätigt. › Rückgängig »"
+   },
+   "nach": [
+    "2026-12-08|teamleiter|passage|lehrenRepository.lehreBestaetigungZurueck#kontrolle"
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "lehrenRepository.lehreBestaetigen"
+    }
+   }
+  },
+  {
    "id": "2026-12-08|teamleiter|ohne-r0|lehrenRepository.lehreWiederoeffnen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:56",
+   "uhr": "2026-12-08T19:07",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -5006,7 +6052,7 @@
   {
    "id": "2026-12-08|teamleiter|rueckweg|lehrenRepository.lehreSchreiben#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:57",
+   "uhr": "2026-12-08T19:08",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"

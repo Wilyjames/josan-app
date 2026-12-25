@@ -19,6 +19,13 @@ beforeEach(() => {
 });
 const ZEILE = "zeile:Testort Gleis: 2 Personen ohne Unterkunft";
 describe("Der Zwilling löst · Unterkunft, Fahrt, Adresse", () => {
+  it("umziehen : der alte Aufenthalt endet zuerst, dann wird gebucht ; ohne Ende des alten wird nichts gebucht", async () => {
+    const D = { dinge: ["ohnebett:Ada Muster"], namen: { "ohnebett:Ada Muster": "Ada Muster" } }; W.haeuser[1] = { ...W.haeuser[1], plaetze: 3, belegungen: [{ id: "alt", maId: "a1", name: "Ada Muster", von: berlinTagPlus(heute, -9), bis: "" }] }; const T = await WF_HAUS.tueren(), zu = T.tueren.unterkunftAuszug;
+    expect((await TUEREN.wfBettBuchen({ ...D, eingabe: "h1" }, wer)).getan).toEqual([]); rufe = [];
+    WF_HAUS.haeuser = async () => W.haeuser; expect((await TUEREN.wfBettBuchen({ ...D, eingabe: `h1|h2|${heute}` }, wer)).nicht[0][1]).toContain("noch offen"); expect(rufe.map((x) => x[0])).toEqual(["unterkunftAuszug", "unterkunftAuszugZurueck"]); rufe = [];   // das neue Bett ging nicht : der alte Aufenthalt steht wieder da
+    W = { ...W, haeuser: W.haeuser.map((u) => ({ ...u, belegungen: u.belegungen.map((b) => ({ ...b })) })) }; const lebt = W.haeuser; WF_HAUS.haeuser = async () => lebt; WF_HAUS.tueren = async () => ({ ...T, tueren: { ...T.tueren, unterkunftAuszug: async (a) => { lebt[1].belegungen[0].bis = a.tag; return zu(a); } } });
+    const r = await TUEREN.wfBettBuchen({ ...D, eingabe: `h1|h2|${heute}` }, wer); expect(rufe.map((x) => x[0])).toEqual(["unterkunftAuszug", "unterkunftBelegen"]); expect(rufe[0][1]).toMatchObject({ unterkunftId: "h2", belegungId: "alt", tag: heute }); expect(r.text).toMatch(/^1 Person wohnt in Haus Beispiel/u); expect(r.zurueck.args.schritte.map((x) => x.porte)).toEqual(["unterkunftAuszugZurueck", "unterkunftBelegenZurueck"]);
+  });
   it("jedes Ding der Stadt sagt, was es meint", () => {
     expect(wohnDing("bedarf:a1:Testort Gleis")).toEqual({ art: "bedarf", ma: "a1", ort: "Testort Gleis" }); expect(wohnDing(ZEILE)).toEqual({ art: "bedarf", ort: "Testort Gleis" }); expect(wohnDing("bedarf:Ort|artikel")).toBeNull();
     expect(wohnDing({ id: "ohnehaus:9", name: "Testort Gleis: 2 Personen ohne Unterkunft" }).ort).toBe("Testort Gleis"); expect(wohnDing("signal:x")).toBeNull();
