@@ -5,6 +5,7 @@ import { torLaden } from './woche.js'
 import { readFromKarte } from '../../../../lib/schalterKarte.js'
 import { REGEL, vorabRpc } from '../../../../lib/refusVorab1218.js'
 import { planGeoeffnetAn } from '../../../ma-design/planGeoeffnet1224.js'
+import { planBedarfAn } from '../../../projektierung/planBedarf1225.js'
 /** Ce que « alles lesen » n'ouvre pas : sans le droit de la personne, aucune demande, et l'état dit « zu ». */
 const NUR_MIT = { checkin: REGEL.PLAN_SCHREIBEN, berichte: REGEL.TAGESBERICHT_KURZ }
 const SCHLUESSEL = { plaene: 'state:projektierung_index', koordination: 'state:koordination', notation: 'state:notation', kontrolle: 'state:elkontrolle', faelle: 'state:planungsfaelle', dossiers: 'state:dossiers', akten: 'state:akten',
@@ -23,7 +24,7 @@ async function bilanzLesen(K, sicht, darf) {
 }
 export const teil = {
   name: 'anschluss', braucht: ['IQ'], gern: ['RECHTE'], liefert: ['ANSCHLUSS'],
-  tabellen: [...magasin(Object.values(SCHLUESSEL)), 'ma_checkin_status', 'ma_plan_geoeffnet', 'tagesbericht_tage', 'tagesbericht_eintraege', 'team_alle_nachrichten', 'team_alle_gelesen', 'dispo_gruppe_nachrichten', 'dispo_gruppe_vermerke', 'dispo_gruppe_erledigt', 'smart_vorbereitungen', 'schicht_bestaetigungen', ...magasin(['state:conf', 'state:conf2', 'state:verwaltung'])],
+  tabellen: [...magasin(Object.values(SCHLUESSEL)), 'ma_checkin_status', 'ma_plan_geoeffnet', 'tagesbericht_tage', 'tagesbericht_eintraege', 'team_alle_nachrichten', 'team_alle_gelesen', 'dispo_gruppe_nachrichten', 'dispo_gruppe_vermerke', 'dispo_gruppe_erledigt', 'smart_vorbereitungen', 'schicht_bestaetigungen', ...magasin(['state:conf', 'state:conf2', 'state:verwaltung', 'state:material'])],
   schluessel: Object.values(SCHLUESSEL), kopieSelbst: Object.values(SCHLUESSEL),
   async rechne(K) {
     const [{ sGetStand }, R, { sichtVon, LEITUNG }, { anschlussBauen }, { notationFuerMa, notationRegelnMitStandard }, { dossierSichtbar }] = await Promise.all([import('../../../../lib/storage.js'), import('../../../../lib/roles.js'), import('../rechte.js'), import('../anschluss/dinge.js'), import('../../../notation/logic.js'), import('../../../../lib/smart/dossierBestand.js')])
@@ -43,6 +44,8 @@ export const teil = {
     los.push(bilanzLesen(K, sicht, (k) => sichtVon(rechte, k)).then(([s, w]) => { stand.bilanz = s; wert.bilanz = w }, (e) => { stand.bilanz = zustand(e) }),
       K.sb.auth && K.sb.auth.getSession ? K.sb.auth.getSession().then((r) => { wert.ich = (((r.data || {}).session || {}).user || {}).id || '' }, () => {}) : null)
     await Promise.all(los)
+    // das Lager nur, wenn ein Sicherungsplan Material verlangt ; nicht gelesen: dann steht dort nichts
+    if (stand.plaene === 'da' && (Array.isArray(wert.plaene) ? wert.plaene : []).some((p) => p && p.bedarf) && planBedarfAn() && sichtVon(rechte, 'state:material') !== 'zu') try { const r = await sGetStand('state:material', null); if (!r.gefallen && r.wert && Array.isArray(r.wert.inventar)) wert.lager = r.wert } catch { /* siehe oben */ }
     const N = wert.notation || {}, start = notationRegelnMitStandard(N.regeln).startwert, ev = Array.isArray(N.bewertungEreignisse) ? N.bewertungEreignisse : [], ma = [...new Set(ev.map((x) => x && x.mitarbeiterId).filter(Boolean))]
     const ko = wert.koordination || {}, wort = (r) => R.DROLE_LABEL[r] || ''
     const ANSCHLUSS = anschlussBauen({ weeks: K.IQ.weeks || [], mitarbeiter: K.IQ.mitarbeiter || [], heute: K.heute, montag: K.montag, profil: K.profil, stand, ...wert, ziele: ko.ziele, todos: ko.todos, zieleSehen: sicht.includes('ziele'), alleAufgaben: sicht.includes('todosall'),
