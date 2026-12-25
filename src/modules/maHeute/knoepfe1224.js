@@ -30,7 +30,7 @@ export const KNOEPFE = Object.freeze({
   fg: { wort: "Ich komme", tun: "fahrt" },
   ist: { wort: "Wie geplant gearbeitet", tun: "ist" },
   uebergabe: { wort: "Annehmen", tun: "uebergabe" },
-  bescheinigung: { wort: "Foto senden", tun: "schein" },
+  bescheinigung: { wort: "Foto senden", tun: "schein", foto: true },
   tankbeleg: { wort: "Beleg fotografieren", sprung: TANK },
   unterschreiben: { wort: "Unterschreiben", sprung: UNTERSCHRIFT },
   ln: { wort: "Leistungsnachweis hochladen", sprung: LN, nachTuer: true },
@@ -46,13 +46,19 @@ export function themaVon(id) {
 /** L'identifiant de la Schicht que la ligne nomme (« psa-<id> », « ist-<id> », « praesenz-<id> »). */
 export const schichtVon = (id) => { const m = /^(?:psa|ist|praesenz)-(.+?)(?:-ein)?$/.exec(String(id || "")); return m ? m[1] : null; };
 
+/** Le choix de la photo, ouvert dans l'appui même (après une attente, le téléphone le refuse) ; [] si la personne ferme sans choisir. */
+export function fotoWaehlen() {
+  return new Promise((fertig) => { const el = document.createElement("input"); el.type = "file"; el.accept = "image/*,application/pdf"; el.style.display = "none"; const ende = (l) => { el.remove(); fertig(l); };
+    el.addEventListener("change", () => ende([...(el.files || [])]), { once: true }); el.addEventListener("cancel", () => ende([]), { once: true }); document.body.appendChild(el); el.click(); });
+}
+
 /** Le bouton d'une ligne de Heute, ou null (rien à toucher, vue empruntée, clé éteinte). */
 export function knopfFuer(z, { nurLesen = false, an = maKnoepfeAn() } = {}) {
   if (!an || nurLesen || !z || !z.id) return null; const thema = themaVon(z.id), k = KNOEPFE[thema];
   if (!k) return z.tuer ? { thema, wort: z.knopf || "Öffnen", tuer: z.tuer } : null;
   if (thema === "ist" && /neu erfassen/.test(z.verb || "")) return z.tuer ? { thema, wort: "Zeiten neu eintragen", tuer: z.tuer } : null;   // refusée par le bureau : « wie geplant » serait refusé encore
   if (!k.tun && !k.sprung && !z.tuer) return null;
-  return { thema, wort: k.viele && /^Schichten\b/.test(z.verb || "") ? k.viele : k.wort, tun: k.tun || null, sprung: k.sprung || null, nachTuer: !!k.nachTuer, tuer: z.tuer || null, schicht: schichtVon(z.id), bezug: z.bezug || null };
+  return { thema, wort: k.viele && /^Schichten\b/.test(z.verb || "") ? k.viele : k.wort, tun: k.tun || null, ...(k.foto ? { foto: true } : {}), sprung: k.sprung || null, nachTuer: !!k.nachTuer, tuer: z.tuer || null, zahl: Number(z.anzahl || z.zahl) || 0, schicht: schichtVon(z.id), bezug: z.bezug || null };
 }
 
 /** La demande du bureau (Anforderung) et sa cloche → le même sujet que la ligne de Heute. */
