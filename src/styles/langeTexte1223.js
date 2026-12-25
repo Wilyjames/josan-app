@@ -108,13 +108,10 @@ export const LANGE_TEXTE_1223_CSS = `
  .shell .content .aufg-filter>.aufg-tf>.inp{flex:1 1 0;width:0;min-width:0;max-width:none}
 }
 .zvr-kopf-zeile>.zvr-zu{min-width:var(--tap,44px);min-height:var(--tap,44px)}
-/* ⑨ MA-TELEFON 24.12, téléphone : l'onglet choisi montre d'abord SON contenu. Kraftstoff gardait le même premier écran sur « Belege & Geld »,
-   « Verbrauch & Bericht » et « Einstellungen » ; les avis communs viennent après. La saisie des heures : les gestes qui se font ailleurs sont dits
+/* ⑨ MA-TELEFON 24.12, téléphone : Kraftstoff, les cadres des réglages. (25.12, ordre du Chef « tout remettre comme avant » : l'alerte des
+   Tankbelege qui manquent et « Neu von Mitarbeitern » restent en haut de CHAQUE onglet, comme le 17.12. ; la règle order:9 est retirée.) La saisie des heures : les gestes qui se font ailleurs sont dits
    par leur phrase, pas par des boutons morts. */
 @media (max-width:40rem){
- .shell .kf-lt[data-kf-zentrale]:not([data-kf-gruppe="eingang"]){display:flex;flex-direction:column}
- .shell .kf-lt[data-kf-zentrale]:not([data-kf-gruppe="eingang"])>*{min-width:0;max-width:100%}
- .shell .kf-lt[data-kf-zentrale]:not([data-kf-gruppe="eingang"])>:is(.warn-gross,.kme){order:9}
  .shell .content .kf-einst{padding:var(--sp-4);margin-bottom:var(--sp-3);border:1px solid var(--linie-weich);border-radius:1rem;background:var(--flaeche)}
  .shell .content .kf-einst .kf-einst{padding:var(--sp-4) 0 0;margin:0;border:0;border-top:1px solid var(--linie-weich);border-radius:0;background:none}
  .shell .content .kf-einst>h3{margin:0;font-size:var(--fs-lg);line-height:1.35}
