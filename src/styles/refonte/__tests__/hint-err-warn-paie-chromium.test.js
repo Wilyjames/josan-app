@@ -454,7 +454,7 @@ const abwZurueck = (t) => ABW_PAARE.reduce((x, [neu, alt, n]) => { const da = [.
 const FOLGEN_1225 = ["40c5731f7ab", "3b1142641ea", "b349d31dd13"];
 const FOLGEN_PAIE = ["src/modules/lohn/feiertagSchreiben.js", "src/modules/lohn/kette1223/lesen.js", "src/modules/lohn/konditionen.js", "src/modules/lohn/stammdatenRueckleser.js"];
 const WENN_1224 = "2986081cec5";   // S5 24.12 : « Was wäre, wenn … » neben « Heute abwesend » ; der Commit berührt keine Lohn-Datei (⑥, nächster Test)
-const PAIE_1224 = ["20f6f6e22e8", "94c75a6f82f", "7ab161baf08", "106adf3a97e", ...FOLGEN_1225];   // 25.12 (K7) : 106adf3a97e, Pfändung, Kurzarbeit et Schlechtwetter (3 clés, éteintes à la livraison), avec ses essais (ausfall-motive-1224, ausfall-vor-ort-1224, pfaendung-1224)
+const PAIE_1224 = ["20f6f6e22e8", "94c75a6f82f", "7ab161baf08", "106adf3a97e", "85b09f592f9", ...FOLGEN_1225];   // 25.12 (K7) : 106adf3a97e, Pfändung, Kurzarbeit et Schlechtwetter (3 clés, éteintes à la livraison), avec ses essais (ausfall-motive-1224, ausfall-vor-ort-1224, pfaendung-1224)
 const LAT_PAARE = [
   // 40c5731f7ab (A6, 25.12) : vor dem « Ja » steht, was der Abzug mit dem Lohn macht ; Anzeige, die Schreibwege bleiben
   [" import { FolgenLohnTor } from \"../../zwillingFolgen/FolgenTor.jsx\";", ""],
@@ -486,7 +486,16 @@ const ZS_ZEILEN = [
   "        {vorschau && <FolgenLohnTor geste=\"satz\" drole={drole} daten={{ ab, regel: vorschau }} />}",
 ];
 const zsZurueck = (t) => ZS_ZEILEN.reduce((x, z) => { if (x.split(`${z}\n`).length > 2) throw new Error(`NON PROUVÉ : ${z} plus d'une fois`); return x.replace(`${z}\n`, () => ""); }, t);
-const heim = (rel, t) => (rel === ABW ? abwZurueck(t) : rel === LAT ? latZurueck(t) : rel === ZS ? zsZurueck(t) : t);
+// 85b09f592f9 (A6, 25.12) : une ligne par personne et par raison au-delà de cinq jours, les jours au toucher ; affichage seul, aucun fichier de calcul
+const UAH_PAARE = [
+  ["import { folgenVorGesteAn } from \"../../zwillingFolgen/schalter.js\"; import { urlaubArbeitKonflikte } from \"../arbeitStattUrlaub.js\"; import { useIstFuerUrlaub } from \"../useIstFuerUrlaub.js\";   // B1c (17.11)\n", "import { urlaubArbeitKonflikte } from \"../arbeitStattUrlaub.js\"; import { useIstFuerUrlaub } from \"../useIstFuerUrlaub.js\";   // B1c (17.11)\n"],
+  ["/** A6 (25.12) : 27 Zeilen untereinander waren eine Wand. Ab sechs Tagen eine Zeile je Person und Grund ; ein Druck zeigt ihre Tage. Es fehlt kein Tag. */\nexport function jePerson(konflikte) {\n  const M = new Map(); for (const k of konflikte) { const s = `${k.name}|${k.grund}`, g = M.get(s) || { name: k.name, grund: k.grund, tage: [] }; g.tage.push(k.datum); M.set(s, g); }\n  return [...M.values()].map((g) => ({ ...g, tage: [...g.tage].sort() })).sort((a, b) => b.tage.length - a.tage.length || a.name.localeCompare(b.name));\n}\nconst grundText = (g) => (g === \"gearbeitet\" ? tt(\"gearbeitet: Urlaubstag zählt nicht\") : tt(\"Einsatz-Freigabe abgelehnt: die Schicht bleibt; wird sie gearbeitet, zählt der Tag nicht als Urlaub\"));\n\n", ""],
+  ["      {folgenVorGesteAn() && konflikte.length > 5 ? jePerson(konflikte).map((g) => (\n        <details key={`${g.name}|${g.grund}`} data-grund={g.grund}>\n          <summary style={{ cursor: \"pointer\", padding: \"0.6em 0\" }}><b>{g.name}</b> · {g.tage.length} {tt(g.tage.length === 1 ? \"Tag\" : \"Tage\")}, {datumDe(g.tage[0])}{g.tage.length > 1 ? ` – ${datumDe(g.tage.at(-1))}` : \"\"} — {grundText(g.grund)}</summary>\n          <div style={{ paddingBottom: \"0.6em\" }}>{g.tage.map(datumDe).join(\" · \")}</div>\n        </details>)) : <ul style={{ margin: \"0.3em 0 0\", paddingLeft: \"1.2em\" }}>\n", "      <ul style={{ margin: \"0.3em 0 0\", paddingLeft: \"1.2em\" }}>\n"],
+  ["            {k.name} · {datumDe(k.datum)} — {grundText(k.grund)}\n", "            {k.name} · {datumDe(k.datum)} — {k.grund === \"gearbeitet\"\n              ? tt(\"gearbeitet: Urlaubstag zählt nicht\")\n              : tt(\"Einsatz-Freigabe abgelehnt: die Schicht bleibt; wird sie gearbeitet, zählt der Tag nicht als Urlaub\")}\n"],
+  ["      </ul>}\n", "      </ul>\n"],
+];
+const uahZurueck = (t) => UAH_PAARE.reduce((x, [neu, alt]) => { if (x.split(neu).length > 2) throw new Error(`NON PROUVÉ : ${neu} plus d'une fois`); return x.replace(neu, () => alt); }, t);
+const heim = (rel, t) => (rel === ABW ? abwZurueck(t) : rel === LAT ? latZurueck(t) : rel === ZS ? zsZurueck(t) : rel === UAH ? uahZurueck(t) : t);
 const strichpunkt = (t) => t.replaceAll(" ; ", "; ").replaceAll("Inhaber-Entscheid : je", "Inhaber-Entscheid: je");
 // Une ligne de la pointe, ramenée à la base : la classe d'avant, sans le commentaire M9 de fin de ligne.
 const zurueck = (l) => l.replace(/\{\/\* M9 \(30\.11\) : [^*]*\*\/\}$/, "").replace(/ {3}\/\/ M9 \(30\.11\) : .*$/, "")
