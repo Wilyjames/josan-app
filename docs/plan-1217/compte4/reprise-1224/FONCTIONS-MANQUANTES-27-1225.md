@@ -21,3 +21,15 @@ Beaucoup de fonctions existent déjà ailleurs dans l'app : on les branche, on n
 | 14 | Kunde hat Papier unterschrieben, ich mach Foto, du tust zu Musterstadt | photo du LN signé | SMART-4 | en cours |
 | 15 | joris und bruno tauschen zimmer (noté « falsch ») | échange de deux lits | SMART-4 | en cours |
 | | Lohn, client bloqué, statistique, Unterweisung, Audit, Eintritt, Vertrag, comptes, droits | | S2 | |
+
+## Pris par MA-1 (demande de COORD, 25.12., 12:54) : la carte existe, elle perd une valeur dite
+
+| N° | Phrase (Z0) | Valeur perdue | Qui | État |
+|---|---|---|---|---|
+| M1 | mach für dario pension ab dienstag, nein, ab mittwoch, drei nächte | la pension et les trois nuits | MA-1 | fait, b7e5ea25a1b, joué dans l'app |
+| M2 | absagen drei betten in pension, freitag, kommt doch keiner | annuler, au lieu de lire les conditions | MA-1 | fait, b7e5ea25a1b, joué dans l'app |
+| M3 | Trag für Enno am elften Januar die Erste-Hilfe-Schulung ein. | le thème | MA-1 | fait, b7e5ea25a1b, joué dans l'app |
+| M4 | halber tag urlaub für elif silvester | la demi-journée et le jour | MA-1 | fait, b7e5ea25a1b, joué dans l'app |
+| M5 | erinner älle Fahrer am Sonndich obad an Mondag früh | les destinataires et l'heure | MA-1 | fait, b7e5ea25a1b, joué dans l'app |
+| M6 | Schick ma ne Rundmail an alle, App is Sonntach ab zweeundzwanzich Uhr ne Stunde aus | les destinataires | MA-1 | fait, b7e5ea25a1b, joué dans l'app |
+| M7 | de Bruno is krank, nemm en raus bis Sundach | la maladie et la date de fin | MA-1 | fait, b7e5ea25a1b, joué dans l'app |

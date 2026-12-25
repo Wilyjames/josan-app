@@ -207,3 +207,5 @@ Le téléphone du Mitarbeiter, 360 × 780. Avant = base 3ad4ba9ac80, après = `c
 189. 25.12. Téléphone premium : badges au coin, « Bei dir », Lage et « Mein digitaler Zwilling » avec la chose à gauche et son bouton à droite ; 360, 390, 412, grande police, clair et sombre. c227e13ec9c
 190. 25.12. App du Mitarbeiter comparée au 02.11. et au 17.12. : « Anträge » de nouveau un onglet dans Team et une ligne du menu, « Deine Lage » ouverte dans Heute, « Meine Angaben » dans le Profil, noms d'avant dans la Zeiterfassung du Sakra. c227e13ec9c
 191. 25.12. PSA et Material-Übergabe faits hors réseau, app fermée, rouverte, puis réseau : les deux arrivent une seule fois en 4 s, 390.
+192. 25.12. Leistungsnachweise et Material au téléphone : un seul style de carte, noms entiers, boutons pleins à 44 px ; 390, 360, clair, sombre. 154f9c89d92
+193. 25.12. Kraftstoff et Wochenplan au téléphone : même style ; la barre rouge « incomplet » du plan reste ; 390, 360, clair, sombre. 3c80641805f
