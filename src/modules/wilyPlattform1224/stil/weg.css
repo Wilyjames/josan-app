@@ -29,3 +29,7 @@
 .wpl[data-wpl] .wpl-weg-schritt .loes.fertig{grid-template-columns:8px minmax(0,1fr)}
 .wpl[data-wpl] .wpl-weg-schritt .loes.fertig>button{grid-column:2;justify-self:start;margin-top:.5rem}
 }
+/* rien à faire : ce qui vient et où est le reste, dans la même feuille */
+.wpl[data-wpl] .wpl-weg-dann{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem 1.5rem;padding-block:1.125rem}
+.wpl[data-wpl] .wpl-weg-dann>ul{display:grid;gap:.25rem;flex:1 1 16rem;min-width:0;margin:0;padding:0;list-style:none;color:var(--tx-body);font-size:var(--wpl-fs-text);line-height:1.5}
+.wpl[data-wpl] .wpl-weg+.wpl-weg-dann{margin-top:.75rem}

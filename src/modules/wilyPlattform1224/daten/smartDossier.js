@@ -48,7 +48,7 @@ const dieseWoche = (e, bis) => e && e.meins !== false && !e.entscheidet && (tonV
  * @param liste    la liste commune (daten/liste.js) ; null : pas là
  * @param loesen   (eintraege) => { ursache, dinge, eigen, erste } | null   (kern/loesen1225.js#loesenVon)
  * @param entscheidungen  la carte « Entscheidungen » de Smart (daten/smartKarten.js) ou null : celles qui sont à cette personne font une étape
- * @returns null (pas lue) | { ganz, sachen, fehlt, laedt, schritte: [{ id, titel, ort, eintrag, eintraege, loesen, karte? }] } ; `ganz` : tout est lu, le nombre est vrai
+ * @returns null (pas lue) | { ganz, sachen, fehlt, laedt, spaeter, ohneTag, andere, schritte: [{ id, titel, ort, eintrag, eintraege, loesen, karte? }] } ; `ganz` : tout est lu, le nombre est vrai
  */
 export function wocheFertig(liste, { jetzt = Date.now(), loesen, entscheidungen = null } = {}) {
   if (!liste || !Array.isArray(liste.eintraege) || !liste.gelesen) return null; const bis = sonntagVon(jetzt), je = new Map(), art = new Map();
@@ -64,7 +64,9 @@ export function wocheFertig(liste, { jetzt = Date.now(), loesen, entscheidungen 
   const E = entscheidungen, eLaedt = !!E && E.stand === "laedt", eFehlt = !!E && E.stand === "ungelesen", pressiert = schritte.filter((x) => tonVon(x.eintrag) === "rot").length;
   if (E && E.meine > 0) schritte.splice(pressiert, 0, { id: "entscheidungen", titel: E.meine === 1 ? "Eine Entscheidung wartet auf dich" : `${E.meine} Entscheidungen warten auf dich`, ort: "", eintrag: null, eintraege: [], loesen: null, karte: E.id });
   const laedt = L(liste.laedt).length > 0 || eLaedt, fehlt = [...L(liste.nichtGelesen).filter((x) => !L(liste.laedt).includes(x)), ...(eFehlt ? ["Entscheidungen"] : [])];
-  return { ganz: !laedt && !fehlt.length && !liste.vorlaeufig, fehlt, laedt, sachen: [...je.values()].flat().length, schritte };
+  // ce que « fertig » ne compte pas, et que l'écran dit quand même : plus tard, sans jour fixé, chez d'autres
+  const dabei = new Set([...je.values()].flat()), rest = liste.eintraege.filter((e) => e && !dabei.has(e)), mein = rest.filter((e) => e.meins !== false && !e.entscheidet), spaeter = mein.filter((e) => s(e.tag) > bis).sort((a, b) => s(a.tag).localeCompare(s(b.tag)));
+  return { spaeter: spaeter[0] ? { was: s(spaeter[0].was), tag: s(spaeter[0].tag), zahl: spaeter.length } : null, ohneTag: mein.length - spaeter.length, andere: rest.filter((e) => !mein.includes(e) && tonVon(e) === "rot").length, ganz: !laedt && !fehlt.length && !liste.vorlaeufig, fehlt, laedt, sachen: [...je.values()].flat().length, schritte };
 }
 /** Une étape avec exactement ces choses-là. */
 export const schrittKey = (x) => `${x.id}|${x.loesen ? x.loesen.dinge.map((d) => d.id).sort().join("|") : ""}`;

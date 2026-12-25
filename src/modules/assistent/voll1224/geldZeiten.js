@@ -6,7 +6,7 @@ import { anzeigeTag, berlinTag, dayDate, isoDay } from "../../../lib/dates.js";
 import { grundIm, ohneGrund, stundenIm, tagVergangen, zahlText } from "./geldZeitWorte.js";
 
 export const ZEIT_TUER = Object.freeze({ PLAN: "istNachPlan", RECHNEN: "stundenAbrechnen", RECHNUNG_WEG: "abrechnungWeg", PRAESENZ: "praesenzSetzen", DURCH: "durchfuehrungSetzen", NOTIZ: "zeitKorrekturNotiz", GESEHEN: "abrechnungGesehen", FALL: "planungsfallErledigt" });
-const NICHT = "Die Zeiten sind gerade nicht gelesen. Es wird nichts geändert.", GEAENDERT = "Diese Schicht hat sich inzwischen geändert. Es wurde nichts gemacht.";
+export const NICHT = "Die Zeiten sind gerade nicht gelesen. Es wird nichts geändert.", GEAENDERT = "Diese Schicht hat sich inzwischen geändert. Es wurde nichts gemacht.";
 const uhr = (x) => (x && (x.von || x.bis) ? `${x.von || "?"} bis ${x.bis || "?"}` : "keine"), std = (min) => `${zahlText(min / 60)} Stunden`;
 /** Alles, was ein Zeitbefund braucht, frisch ; null : etwas fehlt. */
 async function magazine() { const [anwesen, ist, durchfuehrung, antraege, conf, zusatz] = await Promise.all([stand("state:anwesen", {}), stand("state:ist", {}), stand("state:durchfuehrung", {}), stand("state:antraege", []), stand("state:conf2", {}), stand("state:zeitbefunde", {})]); return anwesen && ist && durchfuehrung && antraege && conf && zusatz ? { anwesen, ist, durchfuehrung, antraege, conf, zusatz } : null; }
@@ -14,12 +14,12 @@ async function planWoche(tag, weekTag = null) {
   const { planungRepository } = await import("../../../data/repositories/planung.js"); if (weekTag) return planungRepository.readWeek(weekTag, { basis: false });
   const { wochenLesen } = await import("../../../data/repositories/planung.js"), l = await wochenLesen((await planungRepository.listWeeks()) || [], { basis: false }); if (!l) return null; return l.filter(Boolean).find((w) => { const a = isoDay(dayDate(w.monday, 0)), z = isoDay(dayDate(w.monday, 6)); return a <= tag && tag <= z; }) || undefined;
 }
-const stempel = (z) => JSON.stringify([z.id, z.plan && [z.plan.von, z.plan.bis], z.ist && [z.ist.von, z.ist.bis, z.ist.pause ?? null], z.praesenz && z.praesenz.status, z.durchfuehrung && z.durchfuehrung.status, z.abrechnung && z.abrechnung.id]);
+export const stempel = (z) => JSON.stringify([z.id, z.plan && [z.plan.von, z.plan.bis], z.ist && [z.ist.von, z.ist.bis, z.ist.pause ?? null], z.praesenz && z.praesenz.status, z.durchfuehrung && z.durchfuehrung.status, z.abrechnung && z.abrechnung.id]);
 /** Die Schichten eines Tages ; `person` : nur ihre. */
-async function schichtenAm(tag, person, weekTag = null) {
+export async function schichtenAm(tag, person, weekTag = null, bis = null) {
   const [w, M] = await Promise.all([planWoche(tag, weekTag), magazine()]); if (w === null || !M) return null; if (!w) return { zeilen: [], weekTag: null };
   const [{ zeitbefundAus }, { weekEinsaetze }] = await Promise.all([import("../../zeitbefund/adapter.js"), import("../../../lib/woche.js")]), je = new Map(weekEinsaetze(w).map((e) => [`${e.block}|${e.tag}|${e.pi}`, txt(e.maId)]));
-  return { weekTag: w.tag, zeilen: zeitbefundAus({ ...M, week: w }).filter((z) => z && z.tag === tag && z.ort).map((z) => { const maId = txt(z.person && z.person.maId) || je.get(`${z.ort.bi}|${z.ort.d}|${z.ort.pi}`) || ""; return { ...z, person: { ...z.person, maId: maId || null } }; }).filter((z) => !person || (z.person.maId ? z.person.maId === person.maId : klein(z.person.name) === klein(person.name))) };
+  return { weekTag: w.tag, zeilen: zeitbefundAus({ ...M, week: w }).filter((z) => z && z.tag >= tag && z.tag <= (bis || tag) && z.ort).map((z) => { const maId = txt(z.person && z.person.maId) || je.get(`${z.ort.bi}|${z.ort.d}|${z.ort.pi}`) || ""; return { ...z, person: { ...z.person, maId: maId || null } }; }).filter((z) => !person || (z.person.maId ? z.person.maId === person.maId : klein(z.person.name) === klein(person.name))) };
 }
 /** Person und Tag aus dem Satz, und ihre Schichten. */
 async function lage(o, bsp, { alle = false } = {}) {
@@ -31,7 +31,7 @@ async function lage(o, bsp, { alle = false } = {}) {
 /** Genau eine Schicht : bei zweien am selben Tag entscheidet die Baustelle im Satz. */
 function eineSchicht(L) { const mit = L.l.filter((z) => klein(L.satz).includes(klein(z.plan && z.plan.baustelle)) && txt(z.plan && z.plan.baustelle)), l = L.l.length > 1 && mit.length ? mit : L.l; if (l.length === 1) return l[0]; return null; }
 const zwei = (L) => ({ zeilen: L.zeilen, halt: `An diesem Tag sind es ${L.l.length} Schichten: ${kurz([...new Set(L.l.map((z) => txt(z.plan && z.plan.baustelle)))])}. Nenn bitte die Baustelle dazu.` });
-const basis = (z) => ({ sid: z.sid, tag: z.tag, person: z.person, ort: z.ort }), argsVon = (L, z, o) => ({ tag: L.tag, weekTag: L.weekTag, id: z.id, stempel: stempel(z), ...wer(o) });
+export const basis = (z) => ({ sid: z.sid, tag: z.tag, person: z.person, ort: z.ort }), argsVon = (L, z, o) => ({ tag: L.tag, weekTag: L.weekTag, id: z.id, stempel: stempel(z), ...wer(o) });
 const bild = (z) => [["Baustelle", txt(z.plan && z.plan.baustelle) || "ohne Baustelle"], ["Geplant", uhr(z.plan)], ["Ist-Zeit", uhr(z.ist)]];
 async function wieder({ tag, weekTag, id, stempel: s }) { const S = await schichtenAm(tag, null, weekTag); if (!S) return { nein: nein("nicht_gelesen", NICHT) }; const z = S.zeilen.find((x) => x.id === id); return !z || (s != null && stempel(z) !== s) ? { nein: nein("geaendert", GEAENDERT) } : { z }; }
 

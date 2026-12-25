@@ -1,12 +1,12 @@
 // MA-TELEFON · 24.12.2026 — le bouton d'une chose qui attend, et ce qu'il a fait, à la même place (knoepfe1224.js).
 import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
-import { fotoWaehlen, springen } from "../knoepfe1224.js";
+import { fotoWaehlen, springen, wartetMerken, wartetText } from "../knoepfe1224.js";
 import "./loesen1224.css";
 
 /** @param k  knopfFuer(…) ; `onGetan(text)` : la ligne va partir, le parent garde la phrase. */
 export default function LoesKnopf({ k, onGetan = null, klasse = "mx-btn pri", schlicht = false }) {
-  const [s, setS] = useState({ art: "bereit", text: "" }); const lebt = useRef(true); useEffect(() => { lebt.current = true; return () => { lebt.current = false; }; }, []);
+  const [s, setS] = useState(() => { const w = wartetText(k); return w ? { art: "getan", text: w, wartet: true } : { art: "bereit", text: "" }; }); const lebt = useRef(true); useEffect(() => { lebt.current = true; return () => { lebt.current = false; }; }, []);
   if (!k) return null;
   const druecken = async (e) => {
     if (e && e.stopPropagation) e.stopPropagation(); if (s.art === "laeuft" || s.art === "getan") return;
@@ -14,11 +14,11 @@ export default function LoesKnopf({ k, onGetan = null, klasse = "mx-btn pri", sc
     const dateien = k.foto ? await fotoWaehlen() : null; if (dateien && !dateien.length) return;   // fermé sans choisir : rien
     const zahl = k.zahl; setS({ art: "laeuft", text: "" }); let r;   // le total de l'appui : la ligne, elle, recompte pendant ce temps
     try { r = await (await import("../knopfTun1224.js")).knopfTun(k, { dateien, zeige: (n) => { if (lebt.current && k.thema === "bestaetigen") setS({ art: "laeuft", text: "", n, zahl }); } }); } catch { r = { ok: false, text: "Das hat gerade nicht geklappt. Bitte versuch es gleich noch einmal." }; }
-    if (r.ok && onGetan) onGetan(r.text); if (lebt.current) setS({ art: r.ok ? "getan" : "nein", text: r.text || "" });
+    if (r.ok && r.wartet) wartetMerken(k, r.text); if (r.ok && onGetan) onGetan(r.text); if (lebt.current) setS({ art: r.ok ? "getan" : "nein", text: r.text || "", wartet: !!r.wartet });
   };
   return (<>
     {s.art === "getan" ? null : <button type="button" className={klasse} data-anker="loesen.knopf" data-thema={k.thema || undefined} aria-busy={s.art === "laeuft"} disabled={s.art === "laeuft"} title={s.art === "laeuft" ? tt("Wird gerade gesendet …") : undefined} onClick={druecken}>{s.art !== "laeuft" ? tt(k.wort) : s.n ? (s.zahl > 1 ? `${Math.min(s.n, s.zahl)} ${tt("von")} ${s.zahl}` : `${s.n} ${tt("bestätigt")}`) : tt("Einen Moment …")}</button>}
-    {s.text ? <span className={"mx-loes-t " + (s.art === "getan" ? "ok" : "nein")} role={s.art === "nein" ? "alert" : "status"}>{s.art === "getan" && !schlicht ? "✓ " : ""}{tt(s.text)}</span> : null}
+    {s.text ? <span className={"mx-loes-t " + (s.art === "getan" ? "ok" : "nein")} role={s.art === "nein" ? "alert" : "status"}>{s.art === "getan" && !schlicht && !s.wartet ? "✓ " : ""}{tt(s.text)}</span> : null}
   </>);
 }
 

@@ -108,19 +108,22 @@ function Smart(ctx) {
   const um = (id) => setAuf((x) => (x === id ? null : id)), geh = (z) => (tueren && tueren.gehZu ? tueren.gehZu(z) : false);
   const wurzel = useRef(null), da0 = !!nacht && nacht.art !== "laedt"; useEffect(() => (dossier && da0 ? zurHoehe(wurzel.current, dossier.zurueck.scroll) : undefined), [dossier, da0]);
   const entscheid = useMemo(() => (teile.entscheidungen && teile.entscheidungen.stand === "laedt" ? { stand: "laedt" } : karten.find((k) => k.id === "entscheidungen") || null), [teile.entscheidungen, karten]);
-  const mitDossier = dossierAn(), probeAuf = () => { if (!mitDossier) return stadtTuer(ctx); mitgeben(packenRef, "simulation"); return stadtTuer(ctx, { modus: "simulation" }); };
+  // ce profil n'a pas la ville sur un but (oeffnen.js#stadtZeigen) : le même cas, ici, avec ses pas à décocher ; rien n'est écrit avant « Ja »
+  const hierProben = () => { if (nacht && nacht.art === "besser") { setAuf(null); setPasAuf(true); if (wurzel.current) wurzel.current.scrollIntoView({ block: "start", behavior: "smooth" }); return true; } if (karten.some((k) => k.id === "nacht" && k.stand === "gelesen")) { setAuf("nacht"); return true; } return false; };
+  const mitDossier = dossierAn(), probeAuf = () => { if (!mitDossier) return stadtTuer(ctx); if (!stadtZeigen(profil) && hierProben()) return true; mitgeben(packenRef, "simulation"); return stadtTuer(ctx, { modus: "simulation" }); };
   const tore = TORE.filter((t) => wahr(() => t.da(profil))), gelernt = !!profil && wahr(einGedaechtnisAn);   // à chaque dessin : un droit peut arriver après l'écran (daten/rechtStand.js)
   // la pièce reçoit le résultat déjà calculé : `holen` / `lesen` sont ses propres portes (gardées stables, sinon elle relirait à chaque dessin)
   const N = teile.nacht && teile.nacht.wert, B = teile.bericht && teile.bericht.wert, holen = useMemo(() => () => Promise.resolve(N || null), [N]), lesen = useMemo(() => () => Promise.resolve(B ? B.roh : null), [B]);
   const da = auf === "gelernt" ? gelernt : auf === "ziel" ? tore.some((t) => t.id === "ziel") : karten.some((k) => k.id === auf && k.stand === "gelesen"), probe = useMemo(() => inhaltVon(N && N.probe), [N]);
   const stueck = !da ? null : auf === "nacht" ? <Ersatzplaene key={probe} holen={holen} offen /> : auf === "bericht" ? <Bericht lesen={lesen} geh={(view) => geh({ view })} offen />
     : auf === "entscheidungen" ? <EntscheidungenNeu profil={profil} goto={(view, z) => geh({ ...(z || {}), view })} /> : auf === "gelernt" ? <Gelernt profil={profil} drole={profil} /> : <DreiPlaene />;
-  if (!nacht && !karten.length && !tore.length && !gelernt) return <Abschnitt titel={tt("Smart")}><p data-anker="wily.smart.leer">{tt(laedt ? "Wird gerechnet …" : "Gerade ist kein Vorschlag offen.")}</p></Abschnitt>;
+  const leer = !nacht && !karten.length && !tore.length && !gelernt, nichts = <Abschnitt titel={tt("Smart")}><p data-anker="wily.smart.leer">{tt(laedt ? "Wird gerechnet …" : "Gerade ist kein Vorschlag offen.")}</p></Abschnitt>;
+  if (leer && !mitDossier) return nichts;
   const zuGelernt = gelernt ? { tat: tt("Das habe ich gelernt"), onTat: () => um("gelernt") } : {};
   return (
     <div ref={wurzel} data-anker="wily.smart" data-laedt={laedt ? "" : undefined} data-allein={karten.length === 1 && tore.length === 1 ? "" : undefined}>
       {nacht ? <Nacht ctx={ctx} karte={nacht} roh={teile.plan && teile.plan.wert ? teile.plan.wert.roh : null} auf={pasAuf} setAuf={setPasAuf} packenRef={packenRef} dossier={dossier} /> : null}
-      {mitDossier ? <WegZurNull ctx={ctx} start={dossier ? dossier.zurueck.filter.schritt || null : null} entscheidungen={entscheid} oeffne={(id) => setAuf(id)} /> : null}
+      {mitDossier ? <WegZurNull ctx={ctx} start={dossier ? dossier.zurueck.filter.schritt || null : null} entscheidungen={entscheid} oeffne={(id) => setAuf(id)} sonst={leer ? nichts : null} /> : null}
       {karten.length || gelernt ? (
         <Abschnitt titel={tt(karten.length ? (nacht ? "Auch bereit" : "Bereit") : "Smart")} {...zuGelernt}>
           {karten.length ? <div className="wpl-blick" data-anker="wily.smart.bereit" data-karten={karten.length}>{karten.map(({ id, ...k }) => <BlickKarte key={id} {...k} bild={null} offen={auf === id} onOeffnen={k.stand === "gelesen" ? () => um(id) : null} />)}</div> : null}

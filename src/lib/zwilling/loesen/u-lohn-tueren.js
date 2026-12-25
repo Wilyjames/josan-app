@@ -4,6 +4,7 @@
 //  `oeffnen` : { text, view, lohnSeg?, anker? } — hier entscheidet nur ein Mensch im Lohn ; die App öffnet genau diese Stelle.
 //  Gelesen wird frisch, mit der Rechnung des Bildschirms Lohn-Monat (kette1223). Nichts Gelesenes ist « nichts offen » : dann wird nichts geändert.
 // ============================================================
+import { relaisFeld } from "./relais.js";
 import { darfSchreiben } from "../../roles.js"; import { berlinTag, berlinTagPlus } from "../../dates.js"; import { darfLohnKette } from "../../lohnRecht1223.js";
 import { LOHN_LOESEN_TUER as T, lohnDing, schichtDing } from "./u-lohn.js";
 
@@ -134,7 +135,7 @@ async function geklaertZurueck({ id, dinge }, wer, H) { if (!darf(wer)) return n
 // ---------- Aufgabe ----------
 /** Eine Aufgabe außerhalb des Lohns nennt den Monat, nie eine Person und nie einen Betrag. */
 async function aufgabeGeben(H, wer, dinge, { an, dienst, titel }) {
-  const t = await (await H.koordination()).todoSpeichern({ titel, besitzerRolle: an, deadline: berlinTagPlus(berlinTag(new Date(H.jetzt())), 1), prioritaet: "wichtig", quelle: "zugewiesen", zugewiesenVon: wer.drole, gesetztVon: wer.drole, clientRequestId: `zwilling-lohn:${an}:${berlinTag(new Date(H.jetzt()))}:${titel}`.slice(0, 180) });
+  const t = await (await H.koordination()).todoSpeichern({ titel, besitzerRolle: an, deadline: berlinTagPlus(berlinTag(new Date(H.jetzt())), 1), prioritaet: "wichtig", quelle: "zugewiesen", zugewiesenVon: wer.drole, gesetztVon: wer.drole, ...relaisFeld(wer), clientRequestId: `zwilling-lohn:${an}:${berlinTag(new Date(H.jetzt()))}:${titel}`.slice(0, 180) });
   return { getan: L(dinge), nicht: [], text: `Aufgabe an ${dienst}, ${uhr()}`, zurueck: t && t.id ? { porte: "lohnAufgabeZurueck", args: { id: t.id, dinge: L(dinge) } } : null };
 }
 async function aufgabeZurueck({ id, dinge }, wer, H) {
