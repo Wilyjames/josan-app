@@ -175,7 +175,7 @@ export const LANGE_TEXTE_1223_CSS = `
  .shell .content [data-tel-filter][data-tel-filter]>:is(.wide,.conf-pill){order:0}
  .shell .content [data-tel-filter][data-tel-filter][data-zu]>:not(.wide,.conf-pill,.tel-filter-knopf){display:none}
  .shell .content .taa-filter[data-tel-filter]>.taa-f.taa-f:not(.wide){flex:1 1 calc(50% - .5rem);min-width:8rem;max-width:100%}
- .shell .content .sec-b>.kf-lt-akt:has(>:is(.btn-prim,.btn-ghost)+:is(.btn-prim,.btn-ghost))>:is(.btn-prim,.btn-ghost){flex:1 1 auto;margin:0;justify-content:center;text-align:center}
+ .shell .content .sec-b>.kf-lt-akt:not(.dz-leiste):has(>:is(.btn-prim,.btn-ghost)+:is(.btn-prim,.btn-ghost))>:is(.btn-prim,.btn-ghost){flex:1 1 auto;margin:0;justify-content:center;text-align:center}
 }
 /* ⑫ MA-TELEFON 24.12, téléphone, Wochenplan, les personnes d'une Schicht : une carte par personne au lieu d'un tableau replié en deux colonnes
    (en-têtes sans leur colonne, cases vides, logement dit deux fois). Fonction et ×, nom et corbeille, « → » qui part à sa place, logement et auto. */
@@ -217,18 +217,18 @@ export const LANGE_TEXTE_1223_CSS = `
  .shell .content [data-anker="chefin-vorschuss"].kf-lt-akt:has(>button:nth-of-type(3)):not(:has(>button:nth-of-type(4)))>button:first-of-type{grid-column:1/-1}
  .shell .content .rf-komm-antr .antrag-tl-schritt+.antrag-tl-schritt::before{content:none}
 }
-/* ⑭ MA-TELEFON 24.12, téléphone, Lohn-Monat : le tableau reste un tableau (ordre du Chef) ; nom, heures et montant dans l'écran, le nom reste en place, le reste glisse */
+/* ⑭ MA-TELEFON 24.12, téléphone, Lohn-Monat : le tableau reste un tableau (ordre du Chef) ; les colonnes dans l'ordre du 17.12, le nom reste en place, le reste glisse */
 @media (max-width:40rem){
  .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]){display:block;width:max-content;min-width:100%}
  .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) tr{display:flex;width:max-content;min-width:100%}
- .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) tr>:is(th,td):is(th,td){flex:none;box-sizing:border-box;width:5.5rem;max-width:none;min-width:0;padding:.625rem .25rem;white-space:normal;order:3;font-size:var(--fs-sm)}
+ .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) tr>:is(th,td):is(th,td){flex:none;box-sizing:border-box;width:5.5rem;max-width:none;min-width:0;padding:.625rem .25rem;white-space:normal;font-size:var(--fs-sm)}
  .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) tr>th:is(th){letter-spacing:0;text-transform:none;font-size:var(--fs-xs)}
- .shell .content .table-scroll>table.tbl.tbl.tbl.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) tr>:is(th,td):is(th,td):nth-child(1){order:0;width:7.25rem;position:sticky;left:0;z-index:2;padding-inline:.5rem .25rem;overflow-wrap:break-word}
+ .shell .content .table-scroll>table.tbl.tbl.tbl.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) tr>:is(th,td):is(th,td):nth-child(1){width:7.25rem;position:sticky;left:0;z-index:2;padding-inline:.5rem .25rem;overflow-wrap:break-word}
  .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) tr>td:is(td,.b):nth-child(1){background:var(--flaeche)}
- .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) tr>:is(th,td):is(th,td):nth-child(3){order:1;width:5.75rem}
- .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) tr>:is(th,td):is(th,td):nth-child(6){order:2;width:5.75rem}
+ .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) tr>:is(th,td):is(th,td):nth-child(3){width:5.75rem}
+ .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) tr>:is(th,td):is(th,td):nth-child(6){width:5.75rem}
  .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) tr>:is(th,td):is(th,td):nth-child(2){width:4.5rem}
- .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) tr>:is(th,td):is(th,td):nth-child(8){order:4;width:2.5rem}
+ .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) tr>:is(th,td):is(th,td):nth-child(8){width:2.5rem}
  .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) td>.wchip{display:inline-flex;margin:.25rem 0 0!important;padding-inline:.375rem;max-width:100%;border-radius:.625rem;white-space:normal}
  .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) td>.wchip:not(.amber,.red,.ok,.blue){background:var(--flaeche-hoch);border:1px solid var(--linie)}
  .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) .lm-det>td{font-size:var(--fs-xs)}
