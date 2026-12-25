@@ -237,6 +237,12 @@ export const REFONTE_KOORDINATION_CSS = `
  .ko-schirm .sec-b>.hint+div,[data-anker="todo.erinnerungen"] .sec-b>.hint+*{margin-top:10px}
 }
 .aufg :is(.aufg-z-meta,.aufg-d-fakten) .td-ic{display:inline-flex;vertical-align:-.15em;margin-right:4px}
+/* 25.12 · FONCTIONS-1 : au téléphone les six gestes collés en bas couvraient la moitié de la tâche ; ils suivent maintenant la tâche, deux par ligne, et les faits aussi. */
+@media (max-width:620px){
+ .aufg .aufg-detail .aufg-d-befehle{position:static;z-index:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;background:none}
+ .aufg .aufg-detail .aufg-d-befehle>:not(button){grid-column:1/-1}
+ .aufg .aufg-detail .aufg-d-fakten{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 /* 23.12 · CSS-BUERO : « Digitaler Zwilling », dix tuiles sur une ligne : « Entscheidungen » sortait de la sienne à 1440 ; chaque tuile garde au moins son mot. (tagesbericht.js est gardé à l'octet.) */
 @media (min-width:1180px){
  :root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale.zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glieder{grid-template-columns:repeat(10,minmax(min-content,1fr))}
