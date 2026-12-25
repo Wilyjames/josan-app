@@ -38,7 +38,7 @@ const CSS = `.zfg{flex:1 1 100%;grid-column:1 / -1;width:100%;box-sizing:border-
 .zfg-zahl{flex:none;font-size:var(--fs-xl);font-weight:750;line-height:1.2;font-variant-numeric:tabular-nums;color:var(--tinte)}
 .zfg-was{flex:1 1 14rem;min-width:0;font-size:var(--fs-md);line-height:1.4;color:var(--tx-body)}
 .zfg-was b{font-weight:650;color:var(--tinte)}
-.zfg-tun{display:flex;flex-wrap:wrap;gap:8px}
+.zfg-tun{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.frage-det .zfg{white-space:normal;margin-top:12px}.frage-det .zfg-zahl{font-size:var(--fs-lg)}
 .zfg-tun button{min-height:36px;margin:0;justify-content:center;white-space:nowrap}
 .zfg-hinweis{flex:1 1 100%;margin:0;font-size:var(--fs-md);font-weight:600;color:var(--st-gefahr,inherit)}
 .zfg[data-art=ruhig]:has(.zfg-tun){flex-wrap:wrap}.zfg[data-art=ruhig]:has(.zfg-tun)>span{flex:1 1 16rem;min-width:0}
@@ -90,7 +90,7 @@ export const wegWort = (weg, { ohneFolgen = false } = {}) => (weg ? { ...(weg.na
 /** Après l'appui, à la place de la ligne : ce qui est fait, et son retour. */
 export const Getan = ({ id, x, geste, mehr = null }) => <FolgenZeile sicht={{ art: "ruhig", satz: x.text }} geste={geste} mehr={mehr} onNehmen={x.erg ? () => direktZurueck(id, x) : x.weg ? () => merken(id, null) : null} nehmenText={x.weg ? "Lösung wieder zeigen" : x.knopf || "Rückgängig"} leise />;
 /** Ce qui se voit, sans état. `sicht` : sicht.js#folgenSicht ; `plan` : les pas de la solution (besterPlan/sicht.js) ou null ; `mehr` : l'aperçu d'hier. */
-export function FolgenZeile({ sicht, plan = null, geste = "", fall = "", auf = false, onAuf, onNehmen = null, onStadt = null, mehr = null, nehmenText = "Übernehmen", hinweis = "", onZurueck = null, onWeiter = null, weiter = "", frist = null, zwei = null, leise = false, dazu = "" }) {
+export function FolgenZeile({ sicht, plan = null, geste = "", fall = "", auf = false, onAuf, onNehmen = null, onStadt = null, mehr = null, nehmenText = "Übernehmen", hinweis = "", onZurueck = null, onWeiter = null, weiter = "", frist = null, zwei = null, leise = false, dazu = "", knoepfe = null }) {
   if (!sicht) return null;
   if (sicht.art === "rechnet") return (<>
     <style>{CSS}</style>
@@ -107,6 +107,7 @@ export function FolgenZeile({ sicht, plan = null, geste = "", fall = "", auf = f
   </>);
   const zeilen = (plan && plan.zeilen) || [], klaeren = (plan && plan.klaeren) || [];
   const tun = <div className="zfg-tun">
+    {knoepfe}
     {onNehmen && sicht.loesung.da ? <button type="button" className="btn-prim" data-lang={nehmenText.length > 14 ? "" : undefined} data-geste="folgen-uebernehmen" onClick={onNehmen}>{tt(nehmenText)}</button> : null}
     {hinweis ? <p className="zfg-hinweis" role="alert">{tt(hinweis)}</p> : null}
     {!onNehmen && onWeiter && weiter === "frist" && frist ? <label className="zfg-frist" data-anker="zwilling.folgen.frist">{tt("Bis wann?")} <DatumFeld className="inp w-datum" value={frist.wert} onChange={(e) => frist.onWert(e.target.value)} /></label> : null}

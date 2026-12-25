@@ -8085,7 +8085,7 @@
      ],
      "gesteId": "befehle.kostenZuordnen",
      "geste": "src/lib/befehle.metier.js:273",
-     "schirm": "src/modules/statistik/components/StatistikBereich.jsx:455",
+     "schirm": "src/modules/statistik/components/StatistikBereich.jsx:446",
      "rechtZeile": "src/lib/befehle.metier.js:276",
      "ausloeser": {
       "art": "klick"
@@ -35992,9 +35992,9 @@
       "master"
      ],
      "gesteId": "verwaltung.plansperreZelleSetzen",
-     "geste": "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:84",
+     "geste": "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:87",
      "schirm": "src/modules/verwaltung/components/VerwaltungBereich.jsx:510",
-     "rechtZeile": "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:45",
+     "rechtZeile": "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:46",
      "ausloeser": {
       "art": "klick"
      },
@@ -36003,7 +36003,7 @@
        "art": "glocke",
        "typ": "keine Glocke an die Einsatzleitung, obwohl Personen für eine Funktion gesperrt werden",
        "an": [],
-       "beleg": "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:84",
+       "beleg": "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:87",
        "soll": true
       }
      ],
@@ -37809,7 +37809,7 @@
      ],
      "gesteId": "verwaltung.einsatzFreigabeEntscheiden",
      "geste": "src/modules/verwaltung/repository.js:2345",
-     "schirm": "src/modules/zwillingFolgen/FolgenVorGeste.jsx:222",
+     "schirm": "src/modules/zwillingFolgen/FolgenVorGeste.jsx:223",
      "rechtZeile": "src/modules/verwaltung/repository.js:263",
      "ausloeser": {
       "art": "klick"
@@ -37853,7 +37853,7 @@
      ],
      "gesteId": "verwaltung.einsatzFreigabeZurueckziehen",
      "geste": "src/modules/verwaltung/repository.js:2421",
-     "schirm": "src/modules/zwillingFolgen/FolgenVorGeste.jsx:222",
+     "schirm": "src/modules/zwillingFolgen/FolgenVorGeste.jsx:223",
      "rechtZeile": "src/modules/verwaltung/repository.js:2400",
      "ausloeser": {
       "art": "klick"
@@ -38071,8 +38071,8 @@
       "master"
      ],
      "gesteId": "statistik.kostenZuordnen",
-     "geste": "src/modules/statistik/components/StatistikBereich.jsx:455",
-     "schirm": "src/modules/statistik/components/StatistikBereich.jsx:662",
+     "geste": "src/modules/statistik/components/StatistikBereich.jsx:446",
+     "schirm": "src/modules/statistik/components/StatistikBereich.jsx:653",
      "rechtZeile": "src/lib/roles.js:1374",
      "ausloeser": {
       "art": "klick"
@@ -38102,7 +38102,7 @@
       "master"
      ],
      "gesteId": "statistik.alleVorschlaegeAnnehmen",
-     "geste": "src/modules/statistik/components/StatistikBereich.jsx:469",
+     "geste": "src/modules/statistik/components/StatistikBereich.jsx:460",
      "schirm": "src/modules/statistik/components/StatistikBereich.jsx:601",
      "rechtZeile": "src/lib/roles.js:1374",
      "ausloeser": {
@@ -38134,8 +38134,8 @@
       "master"
      ],
      "gesteId": "statistik.zuordnungenEntscheiden",
-     "geste": "src/modules/statistik/components/StatistikBereich.jsx:579",
-     "schirm": "src/modules/statistik/components/StatistikBereich.jsx:605",
+     "geste": "src/modules/statistik/components/StatistikBereich.jsx:570",
+     "schirm": "src/modules/statistik/components/StatistikBereich.jsx:596",
      "rechtZeile": "src/lib/roles.js:1374",
      "ausloeser": {
       "art": "klick"
@@ -38177,8 +38177,8 @@
       "master"
      ],
      "gesteId": "statistik.zuordnungenZuruecksetzen",
-     "geste": "src/modules/statistik/components/StatistikBereich.jsx:543",
-     "schirm": "src/modules/statistik/components/StatistikBereich.jsx:644",
+     "geste": "src/modules/statistik/components/StatistikBereich.jsx:534",
+     "schirm": "src/modules/statistik/components/StatistikBereich.jsx:635",
      "rechtZeile": "src/lib/roles.js:1374",
      "ausloeser": {
       "art": "klick"
@@ -38246,8 +38246,8 @@
       "master"
      ],
      "gesteId": "statistik.eigeneKostenSpeichern",
-     "geste": "src/modules/statistik/components/StatistikBereich.jsx:1540",
-     "schirm": "src/modules/statistik/components/StatistikBereich.jsx:1499",
+     "geste": "src/modules/statistik/components/StatistikBereich.jsx:1531",
+     "schirm": "src/modules/statistik/components/StatistikBereich.jsx:1490",
      "rechtZeile": "src/lib/roles.js:1374",
      "ausloeser": {
       "art": "klick"
@@ -38277,8 +38277,8 @@
       "master"
      ],
      "gesteId": "statistik.eigeneKostenLoeschen",
-     "geste": "src/modules/statistik/components/StatistikBereich.jsx:1576",
-     "schirm": "src/modules/statistik/components/StatistikBereich.jsx:1793",
+     "geste": "src/modules/statistik/components/StatistikBereich.jsx:1567",
+     "schirm": "src/modules/statistik/components/StatistikBereich.jsx:1784",
      "rechtZeile": "src/lib/roles.js:1374",
      "ausloeser": {
       "art": "klick"
@@ -38308,8 +38308,8 @@
       "master"
      ],
      "gesteId": "statistik.eigeneKostenWiederherstellen",
-     "geste": "src/modules/statistik/components/StatistikBereich.jsx:1589",
-     "schirm": "src/modules/statistik/components/StatistikBereich.jsx:1808",
+     "geste": "src/modules/statistik/components/StatistikBereich.jsx:1580",
+     "schirm": "src/modules/statistik/components/StatistikBereich.jsx:1799",
      "rechtZeile": "src/lib/roles.js:1374",
      "ausloeser": {
       "art": "klick"
@@ -38372,8 +38372,8 @@
       "master"
      ],
      "gesteId": "statistik.rechnungZeitraumUebernehmen",
-     "geste": "src/modules/statistik/components/StatistikBereich.jsx:799",
-     "schirm": "src/modules/statistik/components/StatistikBereich.jsx:750",
+     "geste": "src/modules/statistik/components/StatistikBereich.jsx:790",
+     "schirm": "src/modules/statistik/components/StatistikBereich.jsx:741",
      "rechtZeile": "src/lib/roles.js:1374",
      "ausloeser": {
       "art": "klick"
@@ -38403,8 +38403,8 @@
       "master"
      ],
      "gesteId": "statistik.rechnungZeitraumZuruecksetzen",
-     "geste": "src/modules/statistik/components/StatistikBereich.jsx:843",
-     "schirm": "src/modules/statistik/components/StatistikBereich.jsx:907",
+     "geste": "src/modules/statistik/components/StatistikBereich.jsx:834",
+     "schirm": "src/modules/statistik/components/StatistikBereich.jsx:898",
      "rechtZeile": "src/lib/roles.js:1374",
      "ausloeser": {
       "art": "klick"
@@ -38446,8 +38446,8 @@
       "master"
      ],
      "gesteId": "statistik.rechnungZeitraumSetzen",
-     "geste": "src/modules/statistik/components/StatistikBereich.jsx:799",
-     "schirm": "src/modules/statistik/components/StatistikBereich.jsx:750",
+     "geste": "src/modules/statistik/components/StatistikBereich.jsx:790",
+     "schirm": "src/modules/statistik/components/StatistikBereich.jsx:741",
      "rechtZeile": "src/lib/roles.js:1374",
      "ausloeser": {
       "art": "klick"
@@ -38505,7 +38505,7 @@
      ],
      "gesteId": "statistik.datevEinstellungenSetzen",
      "geste": "src/modules/statistik/components/DatevEinstellungen.jsx:40",
-     "schirm": "src/modules/statistik/components/StatistikBereich.jsx:1274",
+     "schirm": "src/modules/statistik/components/StatistikBereich.jsx:1265",
      "rechtZeile": "src/lib/roles.js:1374",
      "ausloeser": {
       "art": "klick"
@@ -45002,7 +45002,7 @@
       "master"
      ],
      "gesteId": "audit.nkErfassen",
-     "geste": "src/modules/audit/components/NkRegister.jsx:252",
+     "geste": "src/modules/audit/components/NkRegister.jsx:250",
      "schirm": "src/legacy/App.jsx:6011",
      "rechtZeile": "src/lib/roles.js:1661",
      "ausloeser": {
@@ -45046,8 +45046,8 @@
       "master"
      ],
      "gesteId": "audit.nkBewerten",
-     "geste": "src/modules/audit/components/NkRegister.jsx:460",
-     "schirm": "src/modules/audit/components/NkRegister.jsx:460",
+     "geste": "src/modules/audit/components/NkRegister.jsx:457",
+     "schirm": "src/modules/audit/components/NkRegister.jsx:457",
      "rechtZeile": "src/lib/roles.js:1662",
      "ausloeser": {
       "art": "klick"
@@ -45085,8 +45085,8 @@
       "master"
      ],
      "gesteId": "audit.nkUrsacheFesthalten",
-     "geste": "src/modules/audit/components/NkRegister.jsx:472",
-     "schirm": "src/modules/audit/components/NkRegister.jsx:472",
+     "geste": "src/modules/audit/components/NkRegister.jsx:469",
+     "schirm": "src/modules/audit/components/NkRegister.jsx:469",
      "rechtZeile": "src/lib/roles.js:1662",
      "ausloeser": {
       "art": "klick"
@@ -45117,8 +45117,8 @@
       "master"
      ],
      "gesteId": "audit.nkErklaerungAnfordern",
-     "geste": "src/modules/audit/components/NkRegister.jsx:478",
-     "schirm": "src/modules/audit/components/NkRegister.jsx:478",
+     "geste": "src/modules/audit/components/NkRegister.jsx:475",
+     "schirm": "src/modules/audit/components/NkRegister.jsx:475",
      "rechtZeile": "src/lib/roles.js:1662",
      "ausloeser": {
       "art": "klick"
@@ -45149,8 +45149,8 @@
       "master"
      ],
      "gesteId": "audit.nkErklaerungZurueckziehen",
-     "geste": "src/modules/audit/components/NkRegister.jsx:448",
-     "schirm": "src/modules/audit/components/NkRegister.jsx:448",
+     "geste": "src/modules/audit/components/NkRegister.jsx:445",
+     "schirm": "src/modules/audit/components/NkRegister.jsx:445",
      "rechtZeile": "src/lib/roles.js:1662",
      "ausloeser": {
       "art": "klick"
@@ -45201,8 +45201,8 @@
       "master"
      ],
      "gesteId": "audit.nkSofortmassnahme",
-     "geste": "src/modules/audit/components/NkRegister.jsx:466",
-     "schirm": "src/modules/audit/components/NkRegister.jsx:466",
+     "geste": "src/modules/audit/components/NkRegister.jsx:463",
+     "schirm": "src/modules/audit/components/NkRegister.jsx:463",
      "rechtZeile": "src/lib/roles.js:1681",
      "ausloeser": {
       "art": "klick"
@@ -45240,8 +45240,8 @@
       "master"
      ],
      "gesteId": "audit.nkMassnahmeHinzufuegen",
-     "geste": "src/modules/audit/components/NkRegister.jsx:484",
-     "schirm": "src/modules/audit/components/NkRegister.jsx:484",
+     "geste": "src/modules/audit/components/NkRegister.jsx:481",
+     "schirm": "src/modules/audit/components/NkRegister.jsx:481",
      "rechtZeile": "src/lib/roles.js:1681",
      "ausloeser": {
       "art": "klick"
@@ -45274,8 +45274,8 @@
       "master"
      ],
      "gesteId": "audit.nkMassnahmeZurueckziehen",
-     "geste": "src/modules/audit/components/NkRegister.jsx:420",
-     "schirm": "src/modules/audit/components/NkRegister.jsx:420",
+     "geste": "src/modules/audit/components/NkRegister.jsx:417",
+     "schirm": "src/modules/audit/components/NkRegister.jsx:417",
      "rechtZeile": "src/lib/roles.js:1681",
      "ausloeser": {
       "art": "klick"
@@ -45307,8 +45307,8 @@
       "master"
      ],
      "gesteId": "audit.nkKorrekturMelden",
-     "geste": "src/modules/audit/components/NkRegister.jsx:414",
-     "schirm": "src/modules/audit/components/NkRegister.jsx:414",
+     "geste": "src/modules/audit/components/NkRegister.jsx:411",
+     "schirm": "src/modules/audit/components/NkRegister.jsx:411",
      "rechtZeile": "src/lib/roles.js:1681",
      "ausloeser": {
       "art": "klick"
@@ -45356,8 +45356,8 @@
       "master"
      ],
      "gesteId": "audit.nkWirksamkeitPruefen",
-     "geste": "src/modules/audit/components/NkRegister.jsx:501",
-     "schirm": "src/modules/audit/components/NkRegister.jsx:501",
+     "geste": "src/modules/audit/components/NkRegister.jsx:498",
+     "schirm": "src/modules/audit/components/NkRegister.jsx:498",
      "rechtZeile": "src/lib/roles.js:1662",
      "ausloeser": {
       "art": "klick"
@@ -45399,8 +45399,8 @@
       "master"
      ],
      "gesteId": "audit.nkSchliessen",
-     "geste": "src/modules/audit/components/NkRegister.jsx:519",
-     "schirm": "src/modules/audit/components/NkRegister.jsx:519",
+     "geste": "src/modules/audit/components/NkRegister.jsx:516",
+     "schirm": "src/modules/audit/components/NkRegister.jsx:516",
      "rechtZeile": "src/lib/roles.js:1683",
      "ausloeser": {
       "art": "klick"
@@ -45437,8 +45437,8 @@
       "master"
      ],
      "gesteId": "audit.nkWiedereroeffnen",
-     "geste": "src/modules/audit/components/NkRegister.jsx:523",
-     "schirm": "src/modules/audit/components/NkRegister.jsx:523",
+     "geste": "src/modules/audit/components/NkRegister.jsx:520",
+     "schirm": "src/modules/audit/components/NkRegister.jsx:520",
      "rechtZeile": "src/lib/roles.js:1683",
      "ausloeser": {
       "art": "klick"
@@ -51542,7 +51542,7 @@
      ],
      "profil": "chefin",
      "gesteId": "regler.stufe5Grenzen",
-     "geste": "src/modules/zwillingRegler/stufe5/stand.js:52",
+     "geste": "src/modules/zwillingRegler/stufe5/stand.js:53",
      "schirm": "src/modules/zwillingRegler/stufe5/Stufe5Zeile.jsx:82",
      "rechtZeile": "src/modules/zwillingRegler/stufe5/Stufe5Zeile.jsx:60",
      "ausloeser": {

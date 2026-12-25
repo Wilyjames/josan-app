@@ -25420,10 +25420,6 @@
     "src/modules/ln/rueckweg1224.js:119",
     "src/modules/ln/rueckweg1224.js:120",
     "src/modules/ln/rueckweg1224.js:121",
-    "src/modules/ln/rueckweg1224.js:131",
-    "src/modules/ln/rueckweg1224.js:132",
-    "src/modules/ln/rueckweg1224.js:133",
-    "src/modules/ln/rueckweg1224.js:135",
     "src/modules/ln/rueckweg1224.js:146",
     "src/modules/ln/rueckweg1224.js:147",
     "src/modules/ln/rueckweg1224.js:148",
@@ -28531,7 +28527,7 @@
   },
   {
    "lot": "projekte2",
-   "text": "Seul réglage d'autonomie réellement LU : la Frist « relance / nachtrag » du Leitstand (src/modules/projekte/nachtragModell.js:79 et :364, q1FristWirkt / q1Portee de src/modules/zwillingRegler/leitstand/fristenWirken.js:214-220, sous zwilling:q1_konzept_1213) — elle règle quand un Nachtrag « Beantragt » devient « nachfassen », mais n'agit qu'à l'écran (aucune cloche) : à ajouter comme Regler « gelesen ohne Wirkung » du domaine projekte."
+   "text": "Seul réglage d'autonomie réellement LU : la Frist « relance / nachtrag » du Leitstand (src/modules/projekte/nachtragModell.js:79 et :364, q1FristWirkt / q1Portee de src/modules/zwillingRegler/leitstand/fristenWirken.js:216-222, sous zwilling:q1_konzept_1213) — elle règle quand un Nachtrag « Beantragt » devient « nachfassen », mais n'agit qu'à l'écran (aucune cloche) : à ajouter comme Regler « gelesen ohne Wirkung » du domaine projekte."
   },
   {
    "lot": "projekte2",

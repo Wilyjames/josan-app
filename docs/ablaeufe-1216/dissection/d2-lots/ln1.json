@@ -947,17 +947,12 @@
    ]
   },
   "src/modules/ln/rueckweg1224.js": {
-   "lignes": 168,
+   "lignes": 151,
    "tranches": [
     [
      1,
      151,
      "Neuf, lu en entier le 24.12.2026 : le retour de chaque ordre du domaine ln ; une porte ne défait que ce qui a été écrit, sinon elle refuse ; motif obligatoire, Verlauf gardé ; mêmes files et mêmes droits que l'aller."
-    ],
-    [
-     152,
-     168,
-     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : ablehnungZuruecknehmen : le refus repart si c'est encore LE nôtre (pruefTs), le Nachweis reprend ce qu'il portait ; miroir, Verlauf, cloches du refus retirées, la personne prévenue. Un nouveau dépôt ou un autre jugement l'arrête."
     ]
    ]
   },
