@@ -26,15 +26,17 @@ export function schichtenIn(person, von, bis, welt) {
   return aus;
 }
 
-const S = (text, satz, an = null, wenn = null) => ({ text, satz, an, wenn }), am = (iso) => anzeigeTag(iso), kurzTag = (iso) => `${iso.slice(8, 10)}.${iso.slice(5, 7)}.`;
+const S = (text, satz, an = null, wenn = null, sonst = null) => ({ text, satz, an, wenn, sonst }), am = (iso) => anzeigeTag(iso), kurzTag = (iso) => `${iso.slice(8, 10)}.${iso.slice(5, 7)}.`;
 /** « Schichten in dieser Zeit : 2: 28.12.2026, Musterstadt Gbf · … » : die Karte hat sie gezählt, bevor der Plan sie losließ. */
 const schichtTage = (k) => k.zeilen.filter((z) => /^Schicht/u.test(txt(z[0]))).flatMap((z) => [...txt(z[1]).matchAll(DE)].map((m) => `${m[3]}-${m[2]}-${m[1]}`));
 /** Das Bett geht nur weg, wenn der Aufenthalt in diese Tage fällt und nicht lange danach weiterläuft : wer am Montag zurück ist, behält sein Bett. */
 function bettPasst(b, k) { const v = L(b.auftrag.schritte).map((x) => (x.args || {}).vorher).find((x) => x && x.von); if (!v) return true; const von = txt(v.von).slice(0, 10), bis = txt(v.bis).slice(0, 10); return von <= k.bis && (bis ? bis <= berlinTagPlus(k.bis, 3) : k.bis >= berlinTagPlus(k.von, 6)); }
+/** Zuerst die Karte mit dem Namen des Besten (planOrdres.js#ersatzLesenKarte) ; steht die Person schon nicht mehr im Plan, sucht der Plan. */
+const ersatz = (n, t) => S(`Ersatz für ${n} am ${kurzTag(t)}`, `Such einen Ersatz für ${n} am ${am(t)} und plan ihn ein`, "einsatzleiter", null, `Such einen Ersatz für ${n} am ${am(t)}`);
 /** Jemand fehlt : seine Schichten brauchen Ersatz, seine Fahrt einen Blick, sein Bett ist frei. */
 function fehlt(k, welt, { krank = false } = {}) {
   if (!k.person || !k.von) return []; const n = txt(k.person.name), tage = einmal([...schichtTage(k), ...schichtenIn(k.person, k.von, k.bis, welt).map((x) => x.iso)]).filter((t) => t >= k.heute).sort().slice(0, TAGE);
-  return [...tage.map((t) => S(`Ersatz für ${n} am ${kurzTag(t)}`, `Such einen Ersatz für ${n} am ${am(t)}`, "einsatzleiter")), ...(tage.length ? [S(`${n} aus der Fahrt am ${kurzTag(tage[0])} nehmen`, `Nimm ${n} am ${am(tage[0])} aus der Fahrt`, "fahrgemeinschaft"), S(`Fahrten am ${kurzTag(tage[0])} anpassen`, `Prüfe die Fahrten nach dem Ersatz am ${am(tage[0])}`, "fahrgemeinschaft")] : []),
+  return [...tage.map((t) => ersatz(n, t)), ...(tage.length ? [S(`${n} aus der Fahrt am ${kurzTag(tage[0])} nehmen`, `Nimm ${n} am ${am(tage[0])} aus der Fahrt`, "fahrgemeinschaft"), S(`Fahrten am ${kurzTag(tage[0])} anpassen`, `Prüfe die Fahrten nach dem Ersatz am ${am(tage[0])}`, "fahrgemeinschaft")] : []),
     S("Bett freigeben", `Storniere das Zimmer von ${n} ab ${am(k.von)}`, "unterkunft", (b) => bettPasst(b, k)), ...(krank ? [S(`${n} an die Bescheinigung erinnern`, `Erinnere ${n} an die Krankmeldung`, "verwaltung")] : [])];
 }
 /** Jemand kommt neu auf eine Schicht : Zusage, Bett, Fahrt. */
@@ -58,7 +60,7 @@ function gehtGanz(k) { const n = k.person && txt(k.person.name); return n ? [S("
 export const KETTEN = Object.freeze([
   [["krank_eintragen", "krank_gesagt", "krank_lang"], (k, w) => fehlt(k, w, { krank: true })],
   [["urlaub_entscheiden", "urlaub_vorbereiten", "urlaub_eintragen", "urlaub_kurz", "antrag_entscheiden", "schulung"], (k, w) => fehlt(k, w)],
-  [["pl_raus", "po_frei", "po_reicht", "po_kann_nicht", "pl_raus_woche"], (k, w) => (k.person && k.von ? [S(`Ersatz für ${txt(k.person.name)} am ${kurzTag(k.von)}`, `Such einen Ersatz für ${txt(k.person.name)} am ${am(k.von)}`, "einsatzleiter"), ...fehlt(k, w).filter((s) => !s.satz.startsWith("Such")), S(`Fahrten am ${kurzTag(k.von)} anpassen`, `Prüfe die Fahrten nach dem Ersatz am ${am(k.von)}`, "fahrgemeinschaft")] : [])],
+  [["pl_raus", "po_frei", "po_reicht", "po_kann_nicht", "pl_raus_woche"], (k, w) => (k.person && k.von ? [ersatz(txt(k.person.name), k.von), ...fehlt(k, w).filter((s) => !s.satz.startsWith("Such")), S(`Fahrten am ${kurzTag(k.von)} anpassen`, `Prüfe die Fahrten nach dem Ersatz am ${am(k.von)}`, "fahrgemeinschaft")] : [])],
   [["po_ein", "po_ersatz", "pl_versetze", "po_person_tag", "ersatz"], (k) => kommt(k)],
   [["fz_kaputt", "fz_schaden"], (k) => wagenWeg(k, { unfall: true })], [["fz_werkstatt", "fz_sperren", "termin", "fz_weg"], (k) => wagenWeg(k).filter((s) => s.text !== "Werkstatt-Termin")],
   [["ln_ja", "ln_foto", "ln_erhalten"], (k) => lnDa(k)],
@@ -89,12 +91,13 @@ export async function folgenLesen(befehl, { welt = null, kontext = null, jetzt =
   const geht = (b) => !!b && !!b.auftrag && !b.blockiert && !b.antwort && L(b.auftrag.schritte).length > 0;
   for (const s of l) {
     if (aus.length >= max) break; let satz = s.satz, text = s.text, b = null; try { b = await lies(satz); } catch { b = null; }
+    if (!geht(b) && s.sonst && !(b && b.fremd)) { try { b = await lies(s.sonst); satz = s.sonst; } catch { b = null; } }
     if (!geht(b) && b && b.fremd && s.an && s.an !== drole && EIGEN[s.an]) { satz = AUFGABE(k, s.satz.replace(/:\s/gu, ", "), s.an); text = `${s.text}: Aufgabe an ${EIGEN[s.an].replace(/^(?:der|dem|den|die) /u, "")}`; try { b = await lies(satz); } catch { b = null; } }
     if (!geht(b) && waehlen && b && b.blockiert && !b.fremd && !b.antwort) {   // nur noch eine Wahl offen (« Welches Fahrzeug? ») : der Knopf öffnet die Karte mit ihrer Auswahl
       let wahl = []; try { wahl = L(await waehlen(b, satz)); } catch { wahl = []; } if (wahl.length) aus.push({ text, satz, befehl: { ...b, wahl }, wirkung: `Du wählst: ${wahl.map((w) => txt(w.text)).join(", ")}`, alle: false }); continue;
     }
     if (!geht(b) || (s.wenn && b.auftrag && satz === s.satz && !s.wenn(b))) continue; const wirkung = L(b.entwurf && b.entwurf.zeilen).filter((z) => Array.isArray(z) && z[1]).slice(0, 3).map((z) => `${z[0]}: ${z[1]}`).join(", ") || L(b.auftrag.vorschau)[0] || "";
-    if (LEER.test(wirkung)) continue; aus.push({ text, satz, befehl: b, wirkung: PLAN(b) ? "Wily sucht im Plan und schlägt die Besten vor" : wirkung, plan: PLAN(b), alle: !OEFFNET(b) && !EINZELN.test(JSON.stringify([b.auftrag.vorschau, b.pruefungen])) });
+    if (LEER.test(wirkung)) continue; aus.push({ text, satz, befehl: b, wirkung: PLAN(b) ? "öffnet den Plan mit den Besten" : wirkung, plan: PLAN(b), alle: !OEFFNET(b) && !PLAN(b) && !EINZELN.test(JSON.stringify([b.auftrag.vorschau, b.pruefungen])) });
   }
   return aus;
 }

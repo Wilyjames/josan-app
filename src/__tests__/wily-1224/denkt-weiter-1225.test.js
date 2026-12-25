@@ -26,14 +26,14 @@ it("das Bett bleibt, wenn der Aufenthalt lange nach der Rückkehr weiterläuft",
 it("eine unbekannte Karte, ein leerer Plan : nichts, kein Fehler", async () => { expect(naechste(karte("gibtsnicht", []), { welt: w, jetzt })).toEqual([]); expect(schichtenIn(p, "2026-12-24", "2026-12-26", {})).toEqual([]); expect(await folgenLesen(karte("krank_eintragen", []), { welt: {}, jetzt, kontext: null, lies: async () => null })).toEqual([]); });
 it("krank : die Schichten der Karte brauchen Ersatz, auch wenn der Plan sie schon losgelassen hat ; ein offenes Bett bleibt bei zwei Tagen", async () => {
   const b = karte("krank_eintragen", [["Person", n], ["Zeitraum", "28.12.2026 bis 29.12.2026"], ["Schichten in dieser Zeit", "2: 28.12.2026, Testdorf BÜ · 29.12.2026, Testdorf BÜ"]]), t = naechste(b, { welt: { ...w, data: { ...w.data, weeks: [] } }, jetzt }).map((s) => s.satz);
-  expect(t.slice(0, 2)).toEqual([`Such einen Ersatz für ${n} am 28.12.2026`, `Such einen Ersatz für ${n} am 29.12.2026`]);
+  expect(t.slice(0, 2)).toEqual([`Such einen Ersatz für ${n} am 28.12.2026 und plan ihn ein`, `Such einen Ersatz für ${n} am 29.12.2026 und plan ihn ein`]);
   const offen = await folgenLesen(b, { welt: w, jetzt, kontext: { drole: "master" }, lies: async (s) => (/Zimmer/u.test(s) ? geht(s, { auftrag: { id: "u", schritte: [{ args: { vorher: { von: "2026-12-20", bis: "" } } }] } }) : null) }); expect(offen).toEqual([]);
 });
 it("nur noch eine Wahl offen : der Knopf öffnet die Karte mit ihrer Auswahl, nie mit « Alles machen » ; « Geprüft: 0 Fahrten » fällt weg", async () => {
   const b = karte("fz_werkstatt", [["Fahrzeug", "Kombi 3"], ["Fährt gerade", n], ["Tag", "24.12.2026"]]), l = await folgenLesen(b, { welt: w, jetzt, kontext: { drole: "fuhrpark" }, lies: async () => ({ blockiert: true, pruefungen: [] }), waehlen: async () => [{ text: "Kombi 4", frage: "x" }] });
   expect(l).toHaveLength(1); expect([l[0].wirkung, l[0].alle, l[0].befehl.wahl.length]).toEqual(["Du wählst: Kombi 4", false, 1]);
   const raus = karte("pl_raus", [["Person", n], ["Wann", "28.12.2026"]]), r = await folgenLesen(raus, { welt: w, jetzt, kontext: { drole: "master" }, lies: async (s) => (/Prüfe die Fahrten/u.test(s) ? geht(s, { entwurf: { zeilen: [["Geprüft", "0 Fahrten"]] } }) : geht(s, /Ersatz/u.test(s) ? { titel: "Im Plan ausführen" } : {})) });
-  expect(r.some((x) => /Fahrten anpassen/u.test(x.text))).toBe(false); expect(r.find((x) => x.plan).wirkung).toMatch(/im Plan/u);
+  expect(r.some((x) => /Fahrten anpassen/u.test(x.text))).toBe(false); const e = r.find((x) => /^Ersatz/u.test(x.text)); expect([e.alle, /und plan ihn ein$/u.test(e.satz)]).toEqual([false, true]);
 });
 // Beim Öffnen : was die Person gleich gefragt hätte.
 const auf = (drole, extra = {}) => oeffnung({ kontext: { drole, person: { name: "Eva Probe" } }, welt: () => w, vorrat: { welt: w.fragen, nachgelesen: { has: () => true }, holen: async () => {} }, ...extra });
