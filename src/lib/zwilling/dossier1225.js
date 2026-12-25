@@ -53,11 +53,14 @@ export function dossierRein(d) {
     liegtBei: beiRein(d.liegtBei), beweis: beweisRein(d.beweis), planFassung: txt(d.planFassung, 120), gelesenAm: moment(d.gelesenAm), modus: MODI.includes(d.modus) ? d.modus : "jetzt", zurueck: zurueckRein(d.zurueck) };
 }
 
+/** La source montre de nouveau une chose « geprueft » : c'est un nouveau problème, sa vieille preuve s'en va. Relue APRÈS cette lecture : la preuve reste. Ce qui est en route (gesendet, zugesagt …) reste aussi. */
+function beweisNoch(beweis, gelesenAm) { const letzte = new Map(); for (const b of beweis) letzte.set(b.ding, b); const seit = gelesenAm ? Date.parse(gelesenAm) : Infinity; return beweis.filter((b) => { const l = letzte.get(b.ding); return l.stand !== "geprueft" || Date.parse(l.am) > seit; }); }
+
 /** Ouvrir : { art, dinge, … }. `vorher` : le dossier déjà en main ; si ce sont les mêmes choses, ce que la personne a choisi (cochées, étapes, variante) reste. → DOSSIER | null */
 export function dossierOeffnen(neu, vorher = null) {
   const d = dossierRein(neu), alt = d && dossierRein(vorher); if (!alt || alt.id !== d.id) return d;
   const wahl = new Map(alt.dinge.map((x) => [x.id, x.gewaehlt]));
-  return { ...d, dinge: d.dinge.map((x) => ({ ...x, gewaehlt: wahl.get(x.id) !== false })), schritteAus: neu.schritteAus ? d.schritteAus : alt.schritteAus, variante: d.variante || alt.variante, beweis: d.beweis.length ? d.beweis : alt.beweis, zurueck: d.zurueck || alt.zurueck };
+  return { ...d, dinge: d.dinge.map((x) => ({ ...x, gewaehlt: wahl.get(x.id) !== false })), schritteAus: neu.schritteAus ? d.schritteAus : alt.schritteAus, variante: d.variante || alt.variante, beweis: d.beweis.length ? d.beweis : beweisNoch(alt.beweis, d.gelesenAm), zurueck: d.zurueck || alt.zurueck };
 }
 
 /**
