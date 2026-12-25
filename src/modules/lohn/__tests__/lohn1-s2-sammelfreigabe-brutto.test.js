@@ -27,7 +27,7 @@ import { berechneLohnMonat } from "../logic.js";
 
 vi.mock("../../notifications/repository.js", async (orig) => {
   const echt = await orig();
-  return { ...echt, notificationsRepository: { ...echt.notificationsRepository, sende: async (n) => n, sendeAlle: async (l) => l, zurueckziehen: async () => {} } };
+  return { ...echt, notificationsRepository: { ...echt.notificationsRepository, sende: async (n) => n, sendeAlle: async (l) => l, zurueckziehen: async () => {}, zurueckziehenAlle: async () => {} } };
 });
 const { lohnRepository, istFreigegeben, freigabeSchluessel } = await import("../repository.js");
 const { lohnSammelRepository } = await import("../sammelfreigabe.js");
@@ -58,7 +58,7 @@ describe("PR-gf-c-07 · la Sammelfreigabe garde le montant libéré", () => {
 describe("S4 · la re-Freigabe en lot après une Rücknahme sonne à nouveau", () => {
   it("les deux cloches d'avant se retirent, la neuve dit « erneut freigegeben »", async () => {
     const { notificationsRepository } = await import("../../notifications/repository.js");
-    const weg = vi.spyOn(notificationsRepository, "zurueckziehen");
+    const weg = vi.spyOn(notificationsRepository, "zurueckziehenAlle");
     const alle = vi.spyOn(notificationsRepository, "sendeAlle");
     const res = RES([8]);
     await lohnRepository.freigeben({ monat: MONAT, mitarbeiterId: MA.id, name: MA.name, akteur: "GF", drole: "chefin", lohnRes: res });
@@ -66,7 +66,7 @@ describe("S4 · la re-Freigabe en lot après une Rücknahme sonne à nouveau", (
     weg.mockClear();
     await lohnSammelRepository.sammelFreigeben({ monat: MONAT, kandidaten: [{ name: MA.name, mitarbeiterId: MA.id }],
       akteur: "GF", drole: "chefin", stammdaten: SD, lohnRes: res });
-    expect(weg.mock.calls.map((c) => c[0]).sort()).toEqual([`lohn-freigabe-zurueck:${freigabeSchluessel(MONAT, MA.id)}`, `lohn-freigabe:${freigabeSchluessel(MONAT, MA.id)}`].sort());
+    expect(weg).toHaveBeenCalledTimes(1); expect(weg.mock.calls.flatMap((c) => c[0]).sort()).toEqual([`lohn-freigabe-zurueck:${freigabeSchluessel(MONAT, MA.id)}`, `lohn-freigabe:${freigabeSchluessel(MONAT, MA.id)}`].sort());
     expect(alle.mock.calls.at(-1)[0][0].text).toContain("erneut freigegeben nach Rücknahme");
   });
 });
