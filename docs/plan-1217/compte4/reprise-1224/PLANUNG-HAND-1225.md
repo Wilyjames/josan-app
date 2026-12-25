@@ -1,3 +1,5 @@
+**ANNULÉ PAR LE CHEF, 25.12. : on n'enlève à personne les droits de son travail.** Fuhrpark attribue ses véhicules, Unterkunft ses lits, Fahrgemeinschaft ses trajets, Material son matériel, Geschäftsführung et Verwaltung comme hier. La clé `planung:hand_nur_einsatzleitung_1225` n'existe pas ; ni code ni migration n'ont été poussés. Le reste de cette page est seulement une trace.
+
 # Planifier à la main : seule l'Einsatzleitung (A5, 25.12.)
 
 Ordre du Chef, 13:18 : « Seul le Einsatzleiter peut planifier, que ce soit le véhicule, le personnel, le matériel, le Unterkunft, le Fahrgemeinschaft ».
