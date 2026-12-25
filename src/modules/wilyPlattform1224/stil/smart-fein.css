@@ -135,7 +135,7 @@
 .wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-weg{padding-block:0}
 .wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-weg-schritt{grid-template-columns:minmax(0,1fr);padding:var(--jo-2) 0}
 .wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-weg-schritt[data-stand="auf"]{padding-block:var(--jo-2) .25rem}
-.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-weg-schritt:not(:only-child)>i{position:absolute;inset-block-start:var(--jo-2);inset-inline-start:0;font-size:var(--jo-14);height:calc(var(--jo-17)*var(--jo-zeile))}
+.wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-weg-schritt:not(:only-child)>i{position:absolute;inset-block-start:var(--jo-2);inset-inline-start:0;margin-top:.0625rem;font-size:var(--jo-14);height:calc(var(--jo-17)*var(--jo-zeile))}
 .wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-weg-schritt:not(:only-child) strong{text-indent:1.375em}
 .wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-weg-schritt>div>:is(.loes.loes,.loes-ganz){margin:var(--jo-1) 0 0}
 .wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-weg .loes .loes-haupt{gap:0 var(--jo-3)}
