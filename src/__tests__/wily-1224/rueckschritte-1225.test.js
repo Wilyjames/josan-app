@@ -97,3 +97,5 @@ it("die Lohnkosten eines Monats kommen aus dem Lohn, wer schon woanders steht wi
   expect(kartenLuecke(["Verschieb Max Muster am 28.12.2026 nach Musterstadt Gbf", "Max Muster am Montag, 28.12.2026, auf der Baustelle Musterstadt Gbf einplanen"], b, o)).toBeNull();
   expect(kartenLuecke(["Verschieb Max Muster am 28.12.2026 nach Musterstadt Gbf"], { ...b, entwurf: { zeilen: [["Person", "Max Muster"], ["Baustelle", "Musterstadt Gbf"], ["Mo 28.12.2026", "150 SA"]] } }, o)).not.toBeNull();
 });
+import { feldGenannt } from "../../lib/assistent/refusRecht1224.js";
+it("wer Projekte nicht sehen darf, hört wer es weiß, nicht « nicht verstanden »", () => { expect(feldGenannt("Welche Projekte laufen?", "frei-f5")).toBe(true); expect(feldGenannt("Was läuft heute?", "frei-f5")).toBe(false); expect(feldGenannt("Welche Fahrten gibt es?", "frei-f6")).toBe(true); });
