@@ -1113,6 +1113,9 @@ const ZUG25_APP = Object.freeze([
   // K7 (25.12.2026) : une seule lecture de state:ln à l'ouverture (src/lib/lnStartWert1225.js)
   Object.freeze([" import { lnStartWertSetzen } from \"../lib/lnStartWert1225.js\";", ""]),
   Object.freeze(["lnStartWertSetzen(queryClient,vLn,frischGelesen(\"state:ln\"));   // 25.12 : une seule lecture de state:ln à l'ouverture", ""]),
+  // 25.12 (perf:ma_erstes_bild_1225) : la bande du bas du Mitarbeiter attend que l'écran soit peint
+  Object.freeze(["import NachErstemBild from \"../lib/nachErstemBild1225.jsx\"; ", ""]),
+  Object.freeze(["<NachErstemBild>{()=>maBand(true)}</NachErstemBild>", "{maBand(true)}"]),
   Object.freeze(["JaWarten=faul(()=>import(\"../modules/assistent/components/JaWarten1224.jsx\"),{still:true}); const ", ""]),
   Object.freeze(["!nurLesen&&<JaWarten name={name} toast={toast} tueren={{maKern:{name,me,nurLesen,data,submit,mutiereAnwesen,verf,setVerf,mutiereStammdaten,setIst,setConf,setMsgs:setMsgsSicht,material:maMat}}}/>}{/* MA-3 24.12 : un « Ja » donné sans réseau part seul, sur tous les onglets */}{", ""]),
   Object.freeze([",ma:{weeks:data.weeks,stammdaten:data.stammdaten||null,stamm:(data.stammdaten&&data.stammdaten.mitarbeiter)||null,name,maId:(me&&me.id)||null,nurLesen,antraege,ist,anwesen,material:maMaterialJeKasten,frei:(w)=>schichtFreigegeben({tag:w.tag,monday:w.monday,name,waState}),fehlt:(d)=>!!(abs&&isAbsent(abs,name,d))}", ""]),
