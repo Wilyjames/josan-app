@@ -62,7 +62,7 @@ const loesUrs = (h, karte) => {
   const r = S.raumW === h + ':' + S.raum && HAUS[h] && HAUS[h].r[S.raum] ? new Set(HAUS[h].r[S.raum][3]) : null, w = S.ursW && S.ursW.startsWith(h + ':') ? S.ursW.slice(h.length + 1) : '', q = (w && u.find(x => x.u === w && x.kl !== 'hinweis' && x.kl !== 'termin')) || (r && erst(u.map(x => ({ ...x, l: x.l.filter(d => r.has(d)) })).filter(x => x.l.length))) || erst(u); return q ? { q, r } : null;
 };
 const loesHaus = (h, karte) => {
-  const w = loesUrs(h, karte); if (!w) return ''; const { q, r } = w, z = LOESEN.zone(q.u, q.l), wo = r && q.l.every(d => r.has(d)) ? ` · ${HAUS[h].r[S.raum][0]}` : ''; return z ? `<div class="loes-haus"><h3>${STAU.titel(q.u)} <small>${q.l.length}${wo}</small></h3>${z}</div>` : '';
+  const w = loesUrs(h, karte); if (!w) return ''; const { q, r } = w, w1 = STAU.wovon(q.l).ein /* „5 Personen“ über „Eine von 3 Adressen“ (CSS-BUERO, 25.12.) */, z = LOESEN.zone(q.u, q.l), wo = r && q.l.every(d => r.has(d)) ? ` · ${HAUS[h].r[S.raum][0]}` : ''; return z ? `<div class="loes-haus"><h3>${STAU.titel(q.u)} <small>${q.l.length}${w1 && !STAU.titel(q.u).includes(w1) ? ' ' + w1 : ''}${wo}</small></h3>${z}</div>` : '';
 };
 /* Am Telefon steht der Knopf gleich unter dem Namen des Gebäudes: öffnen, drücken (Ordre vom 25.12.: zwei Handgriffe) */
 const loesOben = matchMedia('(max-width:760px)');
