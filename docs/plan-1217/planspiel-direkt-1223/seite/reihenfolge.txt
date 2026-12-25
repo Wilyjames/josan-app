@@ -8,6 +8,13 @@ nur-lesen.js
 figuren.js
 haus.js
 wege.js
+# alles, was sich bewegt: Menschen, Fahrzeuge, Licht (reine Rechnung, gezeichnet auf eine Fläche ; LEBEN.md)
+leben-grund.js
+leben-bahn.js
+leben-mensch.js
+leben-fahrzeug.js
+leben-fern.js
+leben-bild.js
 titel-klar.js
 umlaute.js
 stau.js
@@ -108,6 +115,7 @@ film-uhr.js
 film-szene.js
 film-gesten.js
 film-gruppen.js
+leben-film.js
 teile/d1-fenster.js
 teile/d2-befehl.js
 teile/d3-act.js
@@ -158,4 +166,5 @@ drehen.js
 rundgang.js
 wahlknopf.js
 datumfeld.js
+bild-fein.js
 ende.js

@@ -24,6 +24,9 @@ tausch("const CODE='", "const BUEHNE=(()=>{try{return window.parent!==window&&wi
 i, j = prog.index('let PAKET=null;try{'), prog.index('let DATEN,REST,ZUSATZ;try{')
 prog = prog[:i] + prog[j:]
 tausch('holen(PAKET[i])', "(t=>t.trim()[0]==='{'?JSON.parse(wortS(t)):holen(t.trim()))(BUEHNE.block(window,i))", 'Daten lesen')
+tausch('try{[DATEN,REST,ZUSATZ]=await Promise', "try{await BUEHNE.daten(window);[DATEN,REST,ZUSATZ]=await Promise", 'auf die Daten warten')   # der erste Rahmen ist vor den Daten da
+# Beim ersten Aufbau steht noch keine Stadt davor, die jemand bedient: Er gibt den Faden seltener frei und ist früher fertig (25.12.)
+tausch('performance.now()-ATEM<8?', 'performance.now()-ATEM<(BUEHNE.erste(window)?120:8)?', 'Atempause')
 # (2) Uhr, Tag, Woche aus der Lesung
 m = re.search(r"const UM='\d\d:\d\d'(?:,DATUM='[\d.]*',KWH=\d+)?;", prog)   # die Seite trägt Uhr, Tag und Woche selbst aus der Lesung ein
 if not m: sys.exit('ABBRUCH: Die Uhr (UM) ist nicht gefunden')
@@ -70,6 +73,14 @@ nProg, nBuehne = f'direkt-{k8(prog)}.js', f'buehne-{k8(buehne)}.js'
 for alt in os.listdir(ZIEL):
     if re.fullmatch(r'(direkt|buehne)-[0-9a-f]{8}\.js|direkt\.html|stadt\.html|direkt-[0-9a-f]{8}\.css', alt): os.remove(ZIEL + alt)
 stadt = seite.replace(PFAD + ps[0], PFAD + nProg)
+# Telefon: je Bild auch eine Fassung in Schirmgröße (stadt-klein.webp, umland-klein.webp, 1300 Punkte) ; die große kommt nach (bild-fein.js). sizes 1px heißt: immer die kleine, unabhängig von der Dichte des Schirms
+for n in ('stadt', 'umland'):
+    b = open(HIER + n + '-klein.webp', 'rb').read(); nKl = f'{n}klein-{hashlib.sha256(b).hexdigest()[:8]}.webp'; q = re.findall(r'src="(' + PFAD + n + r'-[0-9a-f]{8}\.webp)"', stadt)
+    if len(q) != 1: sys.exit('ABBRUCH: Bild ' + n + ' nicht gefunden')
+    stadt = stadt.replace(f'src="{q[0]}"', f'src="{q[0]}" srcset="{PFAD}{nKl} 1300w, {q[0]} 2600w" sizes="(max-width:620px) 1px, 2600px"')
+    for alt in os.listdir(ZIEL):
+        if re.fullmatch(n + r'klein-[0-9a-f]{8}\.webp', alt): os.remove(ZIEL + alt)
+    open(ZIEL + nKl, 'wb').write(b)
 css = 'html,body{margin:0;height:100%;background:#07121d;color:#b4c8d8;font:15px/1.5 Inter,system-ui,sans-serif}iframe{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:1}iframe.kommt{visibility:hidden;z-index:0;pointer-events:none}iframe.geht{z-index:2;pointer-events:none;opacity:0;transition:opacity .22s ease-out}#buehneText{position:fixed;inset:0;display:grid;place-items:center;padding:2rem;text-align:center}#buehneText{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font-size:14px;color:#a9bccb}#buehneText::before{content:"JOSAN";color:#ffcf80;font-size:20px;font-weight:600;letter-spacing:.2em;text-indent:.2em}#buehneText.baut::after{content:"";width:180px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#61ebc5,transparent) 0 0/90px 2px no-repeat #ffffff14;animation:baut 1.4s ease-in-out infinite}@keyframes baut{from{background-position:-90px 0}to{background-position:270px 0}}@media(prefers-reduced-motion:reduce){#buehneText.baut::after{animation:none;background-position:45px 0}}#buehneText[hidden]{display:none}@media(prefers-reduced-motion:reduce){iframe.geht{transition:none}}'
 nCss = f'direkt-{k8(css)}.css'
 huelle = ('<!DOCTYPE html>\n<html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex, nofollow"><title>JOSAN Planspiel</title>'
