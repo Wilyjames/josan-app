@@ -1,8 +1,8 @@
 // ZWILLING-SMART-4 (25.12.2026) — « Neue Baustelle: Plan A, B oder C » DEPUIS LA VILLE : le bouton, les trois plans, le « Ja », la base relue, « Rückgängig ». Monde inventé.
-//   BANK_TMP=<dossier> node scripts/planspiel-direkt-1223/drei-plaene-stadt-1225.mjs <karte.tsv> <http://127.0.0.1:5199> <dossier de sortie> <profil> <1440|390>
+//   BANK_TMP=<dossier> node scripts/planspiel-direkt-1223/drei-plaene-stadt-1225.mjs <karte.tsv> <http://127.0.0.1:5199 ou un dist> <dossier de sortie> <profil> <1440|390>
 import path from "node:path"; import { bankStarten } from "../planspiel-abnahme-1222/bank.mjs";
 const [, , karte, quelle, aus, drole, br = "1440"] = process.argv, K = '[data-geste="planspiel-reiter-planspiel"]', D = "dialog[data-drei-plaene-stadt]";
-const bank = await bankStarten({ karte, quelle, an: ["planspiel:fassung_1223", "planspiel:fassung_alle_profile_1223", "zwilling:ziel_drei_plaene_1224", "zwilling:drei_plaene_stadt_1225"] });
+const bank = await bankStarten({ karte, ...(/^http/.test(quelle) ? { quelle } : { dist: quelle }), an: ["planspiel:fassung_1223", "planspiel:fassung_alle_profile_1223", "zwilling:ziel_drei_plaene_1224", "zwilling:drei_plaene_stadt_1225"] });
 const s = await bank.sitzung({ drole, breite: Number(br), planspiel: false, skala: 2 }), p = s.page; await s.geh("/mein_zwilling"); await p.waitForSelector(K, { timeout: 60000, state: "attached" }); await s.ruhig(8000); await p.evaluate((k) => document.querySelector(k).click(), K); await p.waitForSelector('.pfh[data-phase="seite"]', { timeout: 180000 });
 const stadt = async (bis = Date.now() + 120000) => { for (;;) { for (const f of p.frames()) if (/\/stadt(\.html)?$/.test(new URL(f.url(), bank.APP).pathname)) try { if (await f.evaluate(() => window.FERTIG === 1 && window.frameElement.className === "")) return f; } catch { /* en échange */ } if (Date.now() > bis) throw new Error("keine Stadt"); await p.waitForTimeout(300); } };
 await stadt(); await s.ruhig(15000); const bild = (n) => p.screenshot({ path: path.join(aus, `drei-${drole}-${br}-${n}.png`) });

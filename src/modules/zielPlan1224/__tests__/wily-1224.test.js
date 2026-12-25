@@ -1,6 +1,7 @@
 // ZWILLING-SMART-4 · 24.12 — T4 lot 4 : « Baustelle X, 12 Leute, KW 2 » dit à Wily ; « Nimm Plan B » ; un Ja, un Rückgängig par le chemin
 // des Aufträge (auftragLauf.js). DONNÉES INVENTÉES (welt4Wochen). Aucun réseau, aucune base.
 import { describe, it, expect, afterEach, beforeEach } from "vitest";
+import { montagVon } from "../montag.js";
 import { gliedern } from "../../../lib/assistent/lesart.js";
 import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
 import { welt4Wochen } from "../../v2/ziel/__tests__/_welt4wochen.js";
@@ -87,7 +88,10 @@ describe("les deux gestes", () => {
   });
   it("mot manquant, semaine non chargée : un arrêt clair, aucun calcul gardé", async () => {
     expect((await ZIEL.lesen(O("Baustelle X, 3 Leute"))).halt).toMatch(/^Es fehlt noch: Kalenderwoche/);
-    expect((await _zielLesenMit(O("Baustelle X, 3 Leute, KW 20"), { stand: STAND })).halt).toMatch(/^Der Wochenplan der KW 20 .* ist noch nicht geladen/);
+    const F = O("Baustelle X, 3 Leute, KW 49"), nur = { ...STAND, weeks: STAND.weeks.filter((w) => montagVon(w) !== "2026-11-30") }, da = STAND.weeks.find((w) => montagVon(w) === "2026-11-30"), geholt = [];
+    expect((await _zielLesenMit(F, { stand: nur, laden: async () => ({ ok: false, fehlt: true, text: "Diese Woche ist im Wochenplan noch nicht angelegt. Lege sie dort an, dann rechne ich die drei Pläne." }) })).halt).toMatch(/^Die KW 49 .* ist im Wochenplan noch nicht angelegt/);
+    //  SMART-4, 25.12. : Wily lit la semaine du but lui-même, puis donne ses trois plans
+    const r = await _zielLesenMit(F, { stand: nur, laden: async (m) => { geholt.push(m); return { ok: true, woche: da }; } }); expect(geholt).toEqual(["2026-11-30"]); expect(r.antwort.vorschlaege.map((v) => v.text)).toEqual(["Nimm Plan A", "Nimm Plan B", "Nimm Plan C"]);
     expect((await NIMM.lesen(O("Nimm Plan B"))).halt).toMatch(/^Ich habe gerade keine Pläne für dich gerechnet/);
   });
   it("« Nimm Plan B » après le but : la carte « Ja » avec un seul pas ; d'une autre personne ou après 10 minutes : rien", async () => {
