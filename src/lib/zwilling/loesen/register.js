@@ -20,6 +20,7 @@ export function alleLoesungen() {
 export const loesungenSetzen = (l) => { ALLE = l; };
 
 export const darf = (l, wer) => { try { return (!l.darf || !!l.darf(wer)) && (l.recht === null || l.recht.some((r) => darfSchreiben(r, wer.drole, wer.schreibRechte || schreibRechteAktuell() || undefined))); } catch { return false; } };
+const HART = /-(?:ablehnen|verloren|nein|auszug|weg)$/u;   // JUMEAU-1, 25.12. : fällt der erste Weg weg, rückt nie ein Nein oder ein Verlust an die erste Stelle, eher die Aufgabe
 const passend = (l, dinge, wer) => (l.passt ? dinge.filter((d) => { try { return !!l.passt(d, wer, dinge); } catch { return false; } }) : dinge);
 
 /** « Anderer Grund » : ces boutons passent la main ; la chose elle-même, quand elle est connue, a mieux. */
@@ -39,8 +40,8 @@ export function loesungenFuer(ursache, dinge, wer, { zeile = false, geht = null 
   const l = alleLoesungen().filter((l) => l1.some((d) => d.u === l.ursache) && darf(l, wer) && (!zeile || l.einzeln || l.nurEinzeln) && (!l.nurEinzeln || (l0.length === 1 && l1.length === 1))).map((l) => ({ loesung: l, dinge: passend(l, l1.filter((d) => d.u === l.ursache), wer).filter((d) => !geht || geht(l, d, zeile)) })).filter((x) => x.dinge.length);
   const auf = aufgabeFuer(ursache, l0, wer), alle = auf && !l.some((x) => x.loesung.aufgabe) ? [...l, { loesung: auf, dinge: l0 }] : l;
   // la principale : la première du fichier ; une autre la remplace si elle règle plus de choses et d'autres choses (9 Nachweise avant 1 TÜV). Dans une fenêtre à plusieurs causes, ses alternatives la suivent
-  const gemischt = l1.some((d) => d.u !== ursache), erste = alle.find((x) => x.loesung.haupt), schon = new Set(erste ? erste.dinge.map((d) => d.id) : []);
-  const beste = alle.reduce((b, x) => (b && x.loesung.haupt && x.dinge.length > b.dinge.length && !x.dinge.some((d) => schon.has(d.id)) ? x : b), erste), i = beste ? alle.indexOf(beste) : Math.max(0, alle.findIndex((x) => !x.loesung.aufgabe));
+  const rang = (x) => (HART.test(x.loesung.id) ? 2 : x.loesung.aufgabe ? 1 : 0), gemischt = l1.some((d) => d.u !== ursache), erste = alle.find((x) => x.loesung.haupt), schon = new Set(erste ? erste.dinge.map((d) => d.id) : []);
+  const beste = alle.reduce((b, x) => (b && x.loesung.haupt && x.dinge.length > b.dinge.length && !x.dinge.some((d) => schon.has(d.id)) ? x : b), erste), i = beste ? alle.indexOf(beste) : alle.reduce((b, x, k) => (rang(x) < rang(alle[b]) ? k : b), 0);
   const nah = (x) => (x.haupt ? 2 : gemischt && x.loesung.ursache === alle[i].loesung.ursache ? 1 : 0); return alle.map((x, k) => ({ ...x, haupt: k === i })).sort((a, b) => nah(b) - nah(a));
 }
 /** Une solution par son nom, pour ce profil ; null : inconnue, ou pas à lui. */
