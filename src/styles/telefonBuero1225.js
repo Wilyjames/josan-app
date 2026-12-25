@@ -3,7 +3,7 @@
 //  jusqu'à 40rem : UN habit pour les pièces que tous les écrans partagent (.sec, .lnp-, .zvh, .zp-, .hint, .empty …).
 //  Avant, dans une seule page : cartes à 18, 16, 14, 12 et 10 px, bords de couleur, cadres en pointillés, un nombre seul sur sa ligne.
 //  Style seulement : aucun mot, aucun bouton, aucune ligne ne change ni ne disparaît. Le bureau garde ses feuilles (CSS-BUERO).
-//  Mesures : public/fonts/josan-1.css (--jo-). `:not(#_)` : passe devant sans !important.
+//  Mesures : public/fonts/josan-1.css (--jo-). `:not(#_)` : passe devant sans forcer la règle.
 // ============================================================
 const W = ".shell .content:not(#_):not(#_):not(#_)";
 export const TELEFON_BUERO_CSS = `
@@ -36,10 +36,11 @@ ${W} :is(.empty,.p12-leer){min-height:0;padding:var(--jo-2);border:0;border-radi
 /* les boutons : une rondeur, une force ; ceux d'une même rangée se tiennent */
 ${W} :is(.btn-ghost,.btn-prim,.btn-gold,.btn-add,.btn-addp,.zvh-k,.lnp-knopf){border-style:solid;border-radius:var(--jo-r);font-weight:var(--jo-fest);letter-spacing:0}
 ${W} :is(.inp,.jw-knopf):not(.such-feld *){border-radius:var(--jo-r)}
-/* deux feuilles plus anciennes posent leur trait et leur marge en !important, ou dans la balise : il faut la même force ici */
-${W} :is(.lnp-gruppe:not(.lnp-gruppe .lnp-gruppe),.mat-engpass){border-width:0!important;padding:var(--jo-2)!important}
+/* le trait doré des arrivées est posé dans la balise, par une variable : ici elle dit « aucun trait » */
+${W} .lnp-gruppe:not(.lnp-gruppe .lnp-gruppe){--ma-eingang-rand:0 solid}
+${W} .mat-engpass{padding:var(--jo-2)}
 /* un avertissement : son signe et sa phrase sur le même fond clair, sans la grosse barre noire */
-${W} .warnrow{margin:0 0 var(--jo-1);padding:var(--jo-2);border-width:0!important;border-radius:var(--jo-r);background:var(--jo-hauch);font-size:var(--jo-14);font-weight:var(--jo-ruhig);line-height:var(--jo-zeile)}
+${W} .warnrow{margin:0 0 var(--jo-1);padding:var(--jo-2);border-width:0;border-radius:var(--jo-r);background:var(--jo-hauch);font-size:var(--jo-14);font-weight:var(--jo-ruhig);line-height:var(--jo-zeile)}
 /* le suivi QR : chaque bien une carte calme, sans bord doré */
 ${W} :is(.tbl.tbl-karten,.tbl-karten .tbl) tbody tr{border-width:0;border-radius:var(--jo-r);background:var(--jo-hauch);box-shadow:none}
 /* les tuiles de nombres : le nombre porte la couleur, pas la boîte */
@@ -95,7 +96,7 @@ ${W} .sec table.st-rent :is(tbody,tfoot)>tr>td{background:none}
 ${W} .bst-card .bst-days{background:var(--jo-flaeche)}
 ${W} .seg2:has(>button:first-child+button:last-child){border-radius:var(--jo-r)}
 ${W} .bst-r{border-top:1px solid var(--jo-linie)}
-${W} .sec input.inp{font-size:1rem}
+${W} .sec input.inp{text-overflow:ellipsis}
 ${W} .sec .kf-liste:has(>.kf-item){gap:var(--jo-1);margin-inline:0}
 ${W} .kf-liste:empty{border:0;box-shadow:none}
 /* un titre long garde ses mots entiers : son bouton passe dessous, à gauche */
