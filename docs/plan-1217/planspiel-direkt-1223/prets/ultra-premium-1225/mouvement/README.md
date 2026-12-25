@@ -1,10 +1,5 @@
-# Le mouvement dans la ville (MAQUETTE, 25.12.2026)
-
-`ville-1440.mp4` et `ville-390.mp4` : 44 s, 60 images par seconde, de midi à 21 h. Données inventées. Les vidéos sont calculées image par image : elles montrent le mouvement, pas la vitesse de l'app.
-
-Code : branche `c4/maquette-leben-1225`, sha `0c5a85eab81edbf04b64b9aff4a0cdc70fa45f4f`, posé sur la page 7c74aa2e553. Fichiers `seite/leben-*.js`, mode d'emploi `seite/LEBEN.md`.
-Raccord avec le film de JUMEAU-1 : `seite/leben-film.js`, même branche, sha 718dfad9a6e23c25067bde4e804bb136f4928367, derrière la clé `zwilling:zeitfilm_1225` (éteinte). `dans-le-film-1440.png` et `dans-le-film-390.png` : la vraie page, données inventées.
-
-À voir : le bus arrive et freine, la porte s'ouvre, sept personnes descendent, vont à leur poste, travaillent, font la pause assises. La pelle creuse. Le soir, les ombres s'allongent, puis phares et lampes.
-
-Mesures et limites : `seite/LEBEN.md`. Essai : `node abnahme/test-90-leben.mjs`, 28 sur 28.
+# Le mouvement dans la vraie ville (MAQUETTE, 25.12.2026)
+Banc d'essai, noms et données inventés. Clé `zwilling:zeitfilm_1225`. Code : branche `c4/maquette-leben-1225`, dossier `seite/`, mode d'emploi `LEBEN.md` (tableau geste × animation × source).
+- `ville-1440.mp4`, `ville-390.mp4` (46 s) : un jour entier ; puis de près : curseur en avant (27 s), en arrière (33 s), saut d'un jour (39 s).
+- `gestes.png` : les 21 gestes, gemeldet et laut Plan. `matin-1440.png`, `midi-1440.png`, `midi-390.png`.
+Dans la vidéo, les messages (Check-in, Krankmeldung, Schaden …) sont mis à la main dans les données d'essai : les pistes ne livrent pas encore Krankmeldung, Ersatz, Schaden, Tankbeleg et Antrag.
