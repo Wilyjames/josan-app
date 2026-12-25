@@ -113,7 +113,7 @@ export const PARCOURS_KOMPLEMENTE = Object.freeze({
     ["\nfunction Band({ view", "\nexport default function ZwillingModulBand({ view"],
     ["\n/** La bande, puis « Im Planspiel zeigen » (PLAN 22.12, T11) : chaque écran connaît son lieu dans la ville. Clé AUS : la bande d'hier. */\nexport default function ZwillingModulBand(p = {}) {\n  const link = !!MODUL_KARTE[p.view] && p.view !== \"mein_zwilling\" && (p.an === undefined ? modulBandAn() : !!p.an) && planLinkAn(p.drole);\n  const band = <Band {...p} />;\n  return link ? <>{band}<PlanLink view={p.view} /></> : band;\n}\n", ""],
   ].map((p) => Object.freeze(p))),
-  "src/modules/tagesbericht/components/NetzCockpit.jsx": Object.freeze([...RECHTE_COCKPIT, ...GELESEN_COCKPIT]),
+  "src/modules/tagesbericht/components/NetzCockpit.jsx": Object.freeze([...RECHTE_COCKPIT, ...GELESEN_COCKPIT, Object.freeze([" import KommAutopilotKarte from \"./KommAutopilotKarte.jsx\";", ""]), Object.freeze(["{sicht.autopilot ? <><AutopilotKarte autopilot={sicht.autopilot} /><KommAutopilotKarte /></> : null}", "{sicht.autopilot ? <AutopilotKarte autopilot={sicht.autopilot} /> : null}"])]),   // Z1 25.12 : die Karte bekommt ihren Schirm
   "src/modules/ln/components/LnManagementView.jsx": Object.freeze([
     [" import ZeitbefundZumLn from \"./ZeitbefundZumLn.jsx\";   // V2 §4.2 [T10] concept:v2_parcours_1222 (AUS : null)", ""],
     ["<ZeitbefundZumLn weeks={data && data.weeks} ist={props.ist} lnState={props.lnState} wi={wi} setWi={props.setWi} setSeg={setSeg} zumLn={(k) => { setSeg(\"offen\"); if (k) zuSchirm(\"ln\", \"tag:\" + k, { extra: { seg: \"offen\" }, aktuelleView: \"ln\" }); }} />", ""],
@@ -586,6 +586,9 @@ export const A3_APP = Object.freeze([
 // A4-RESSOURCEN (23.12, clé ressourcen:platz_1223, AUS) : Material, les Baustellen de la semaine en lignes au téléphone, permis par COORD4 ; prouvé par
 // material/__tests__/a4-woche-zeile-1223. Même règle que A1.
 export const A4_APP = Object.freeze([
+  Object.freeze(["<button type=\"button\" className={seg===\"ar\"?\"on\":\"\"} data-gruppe=\"planung\" data-anker=\"mat-volet-ausgabe-rueckgabe\" title={tt(\"Rückgaben zu prüfen\")} onClick={()=>setSeg(\"ar\")}>{tt(\"Ausgabe · Rückgabe\")}{(n=>n?` (${n})`:\"\")((mat.rueckgaben||[]).filter(r=>r&&r.status===\"pruefung\").length)}</button>", ""]),   // 25.12 (Ordre du Chef) : « Ausgabe · Rückgabe » ist wieder ein Reiter, mit Zahl
+  Object.freeze(["{weekLabel(week)}</div>}{/* K1-AUSGABE-RUECKGABE", "{weekLabel(week)}</div>}<button type=\"button\" className={\"chip-pick\"+(seg===\"ar\"?\" on\":\"\")} data-gruppe=\"planung\" aria-pressed={seg===\"ar\"} data-anker=\"mat-volet-ausgabe-rueckgabe\" onClick={()=>setSeg(seg===\"ar\"?\"woche\":\"ar\")}>⇄ {tt(\"Ausgabe · Rückgabe\")}</button>{/* K1-AUSGABE-RUECKGABE"]),   // 25.12 (Ordre du Chef) : « Ausgabe · Rückgabe » ist wieder ein Reiter, mit Zahl
+  Object.freeze(["{invNach.length?` (${invNach.length})`:\"\"}</button>", "</button>"]),   // 25.12 (Ordre du Chef) : « Ausgabe · Rückgabe » ist wieder ein Reiter, mit Zahl
   Object.freeze(["{b.mat.length>0?<Spalten><div className=\"table-scroll", "{b.mat.length>0?<div className=\"table-scroll"]),   // lot 15 : la table en fiches
   Object.freeze(["</datalist></div></Spalten>:<Empty>{tt(\"Kein Material erfasst.\")}</Empty>}", "</datalist></div>:<Empty>{tt(\"Kein Material erfasst.\")}</Empty>}"]),   // lot 15 : la table en fiches
   Object.freeze([" import { Kurz, Spalten } from \"../modules/gemeinsam/Platz1223.jsx\"; import { blockZeile, wochenTitel } from \"../modules/material/wocheZeile1223.js\";   /* ressourcen:platz_1223 */", ""]),
@@ -1059,6 +1062,10 @@ export const STD_APP = Object.freeze([
 ]);
 // Vor ZAHL_OEFFNET : jene Paare zitieren dieselbe Zeile.
 const EIN_EURO_APP = Object.freeze([
+  // Z2 (25.12.2026, Chef : « remis comme c'était avant ») : Ist-Zeiten wieder mit ihrer Zahl im Titel ; « Woche » in Kosten & Erlöse beginnt mit dieser Woche
+  ["?<span style={{display:\"inline-block\",maxWidth:\"9em\",whiteSpace:\"normal\"}}>{tt(\"nicht berechenbar — Lohn fehlt\")}</span>:", "?tt(\"nicht berechenbar — Lohn fehlt\"):"],   // der Satz passt am Telefon in seine Spalte
+  ["const[selW,setSelW]=useState(()=>{const i=weekIndexForDate(data,new Date());return (data.weeks[i]&&data.weeks[i].tag)||weekTags[0]||\"\";});", "const[selW,setSelW]=useState(weekTags[0]||\"\");"],
+  ["t={`Ist-Zeiten bestätigen${` (${istOffen.length})`}`}", "t={`Ist-Zeiten bestätigen${istTeil.abweichend.length?` (${istTeil.abweichend.length})`:\"\"}`}"],
   // Z2 (25.12.2026) : eine im Plan anders geschriebene Person steht im Lohn unter ihrem Namen aus dem Personal (lib/namenAusPlan1225.js)
   [' import { mitNamenAusStamm } from "../lib/namenAusPlan1225.js";', ""],
   ["const all=useMemo(()=>mitNamenAusStamm(allEinsaetze(data),data.stammdaten).map(", "const all=useMemo(()=>allEinsaetze(data).map("],
@@ -1086,9 +1093,22 @@ const ZUG25_APP = Object.freeze([
   // Zug 47 (25.12) : derselbe Wily in seiner Schublade und hinter der Stadt (fc620e482df, zwilling:wily_antwortet_1225, AUS) : <AssistentFrage> steht als `wily()` vor dem Rahmen, der Rahmen selbst ist Wort für Wort geblieben
   [" import { wilyStadtAn } from \"../modules/planspielFassung/josanStadt/wilyBruecke.js\";", ""],
   ["WilyStadt=faul(()=>import(\"../modules/planspielFassung/josanStadt/WilyStadt.jsx\")),", ""],
-  ["      const wily=(mehr=null)=>(<AssistentFrage {...mehr} ki=", TIROIR_RAHMEN + "          <AssistentFrage ki="],
-  [`}/>);   /* S2 25.12 : le même Wily dans son tiroir et derrière la ville (josanStadt/WilyStadt.jsx) */
-${TIROIR_RAHMEN}          {wily()}</JosanTiroir>{view==="mein_zwilling"&&wilyStadtAn()&&<WilyStadt wily={wily}/>}`, "}/>\n        </JosanTiroir>"],
+  // 25.12 (Z2) : der Rahmen steht seither als `tor(wily)` vor Wily ; erst ihn wegnehmen, dann die Paare darunter
+  [`      const tor=(wily)=>(<div className="jt-tor" data-anker="josan-tiroir.tor">
+        <JosanKnopf zahl={knopfGanz(drole,hier,zaehltNoch,lageNeu&&!!(lageL&&lageL.laedt&&lageL.laedt.length))} beruf={assistentBeruf(drole)} onOeffnen={()=>setJosanTiroir(true)}/>
+        <JosanTiroir offen={josanTiroir} onZu={()=>setJosanTiroir(false)} beruf={assistentBeruf(drole)}
+          kontext={tiroirKontext({schirm:label?tt(label):"",woche:week&&["plan","lage","ln","unbest","material"].includes(view)?weekLabel(week):""})}
+          beifahrer={hier.beifahrer}
+          onGehZu={(a,s)=>{setJosanTiroir(false);bandOeffnen(a,s);}}
+          onSpaeter={bandSpaeter}
+          onDossier={(x)=>{setJosanTiroir(false);setSmartDossier(x&&x.id?x.id:null);}}
+          onLage={()=>{setJosanTiroir(false);go("lage");}}
+          onGanz={()=>{setJosanTiroir(false);go("assistent");}}>{wily()}</JosanTiroir>{view==="mein_zwilling"&&wilyStadtAn()&&<WilyStadt wily={wily}/>}</div>);
+`, ""],
+  ["}/>);   /* S2 25.12 : le même Wily dans son tiroir et derrière la ville (josanStadt/WilyStadt.jsx) */\n      return tor(wily);\n    }}/>}", "}/>\n        </JosanTiroir>\n      </div>;}}/>}"],
+  [TIROIR_RAHMEN.replace("      return <div", "      const tor=(wily)=>(<div").slice(0, -1) + `{wily()}</JosanTiroir>{view==="mein_zwilling"&&wilyStadtAn()&&<WilyStadt wily={wily}/>}</div>);
+      const wily=(mehr=null)=>(<AssistentFrage {...mehr} ki=`, TIROIR_RAHMEN + "          <AssistentFrage ki="],
+  ["}/>);   /* S2 25.12 : le même Wily dans son tiroir et derrière la ville (josanStadt/WilyStadt.jsx) */\n      return tor(wily);\n    }}/>}", "}/>\n        </JosanTiroir>\n      </div>;}}/>}"],
   // Zug 47 (25.12) : vor jeder Geste im Material die Folge (2bc0e14b788, be52fc9fc42, zwilling:folgen_vor_geste_1224) ; Wily ändert einen Namen durch dieselbe Tür (74ba7fd6915)
   ["import { folgeFuer, folgeTun } from \"../modules/zwillingFolgen/folge.js\"; ", ""],
   ["import { umbenennenAnmelden } from \"../modules/stammdaten/umbenennenTuer.js\"; ", ""],
@@ -1227,6 +1247,10 @@ export const WILY_1224 = Object.freeze({ "src/legacy/App.jsx": Object.freeze([
   Object.freeze(['titel={tt("Wily denkt mit")} zahl={josanBeifahrer&&', 'titel={tt("Josan denkt mit")} zahl={josanBeifahrer&&']),
   Object.freeze(['titel={tt("Wily denkt mit")} zahl={josanBandZahl}', 'titel={tt("Josan denkt mit")} zahl={josanBandZahl}']),
   Object.freeze(['titel={tt("Frage an Wily")}', 'titel={tt("Frage an Josan")}']),
+  // Z3 (25.12, essai avant la pose --tief) : une fiche sans nom ne s'écrit plus « undefined »
+  Object.freeze(['${m.name||tt("eine Person ohne Namen")} Geburtstag', '${m.name} Geburtstag']),
+  Object.freeze(['.map(q=>q.name?q:{...q,name:tt("ohne Bezeichnung")}).forEach(qq=>', '.forEach(qq=>']),
+  Object.freeze(['„${z.kat||tt("ohne Art")}', '„${z.kat}']),
 ]), "src/modules/assistent/components/AssistentFrageSpaet.jsx": Object.freeze([
   Object.freeze(['htmlFor="assistent-eingabe">{tt("Frage an Wily")}', 'htmlFor="assistent-eingabe">{tt("Frage an Josan")}']),
   Object.freeze(['aria-label={tt("Frage an Wily")}', 'aria-label={tt("Frage an Josan")}']),

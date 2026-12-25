@@ -94,6 +94,10 @@ export const JOB_NAMEN = Object.freeze({
   "zwilling-stau-waechter": "Zwilling: melden, was nicht weitergeht",                                // zwilling_stau_ticken
   "zwilling-nachpruefung": "Zwilling: Erledigtes schließen",                                         // zwilling_nachpruefung
   "zwilling-ausfall-abgleich": "Zwilling: geregelte Ausfälle schließen",                             // zwilling_ausfall_abgleichen
+  "zwilling-ersatz": "Zwilling: Ersatz prüfen, wenn kein Büro offen ist",                            // zwilling_ersatz_ticken
+  "zwilling-geprueft-weg": "Zwilling: gelöste Meldungen nach sieben Tagen entfernen",                // zwilling_geprueft_weg
+  "tagesbericht-frist-erinnern": "Tagesbericht: an überfällige Fristen erinnern",                   // tagesbericht_frist_erinnern_ticken_1225
+  "zwilling-vorwarnung": "Zwilling: vor einer Frist warnen (heute, morgen)",                         // zwilling_vorwarnung_takt
   "zwilling-ereignis-ausgang": "Zwilling: geregelte Ereignisse schließen",                           // zwilling_ereignis_ausgang_1224
   "zwilling-nacht": "Zwilling: nachts den nächsten Tag durchspielen",                                // zwilling_nacht_ticken
   "server-heilung-waechter": "System: ausgefallene Aufgaben erkennen",                               // server_heilung_waechter

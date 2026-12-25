@@ -78,7 +78,7 @@ export function FahrzeugAkteSheet({ fahrzeug: f, fp, data, maName = (id) => id, 
   const alarme = [fahrzeugNutzungssperre(f), fahrzeugWarnung(f), abw && abw.text, pannen.length ? `${pannen.length} offene Panne(n)` : null].filter(Boolean);
   const oeffne = (x) => setOffen(x); const befristet = befristetZugeordnet(fp.zuordnungen, f, heuteIso());   // A4 23.12
   return (
-    <Modal titel={`${fzS("🗂")}${f.kennzeichen}${f.name ? " · " + f.name : ""}`} onClose={onClose} breit>
+    <Modal titel={`${fzS("🗂")}${[f.kennzeichen || tt("ohne Kennzeichen"), f.name].filter(Boolean).join(" · ")}`} onClose={onClose} breit>
       <div className="fz-akte-kopf" data-anker="fp.akte" data-id={f.id}>
         <div className="fz-akte-kachel"><span>{tt("Fahrer laut Fuhrpark")}</span><b>{f.mitarbeiterId ? maName(f.mitarbeiterId) || "—" : befristet ? tt("kein fester Fahrer") : tt("frei")}</b>{befristet && <small>{tt("bis")} {datumDe(befristet.bis)}: {befristet.name || maName(befristet.maId) || tt("eine Person")}</small>}</div>
         <div className="fz-akte-kachel"><span>{tt("Letztes Protokoll")}</span><b>{letzte ? `${tt(artWort(letzte))} · ${letzte.maName || "—"}` : "—"}</b><small>{letzte ? zeitText(letzte.wann) : ""}</small></div>

@@ -44,5 +44,5 @@ export function namenDavor(q, { welt, kontext, gleich = null } = {}) {
   // Un nom écrit juste mais porté par plusieurs : les questions demandent déjà laquelle ; un ordre, lui, a besoin d'une personne avant de se préparer.
   if (m && (!m.exakt || istAuftrag(q) || alsBefehl(q))) return { e: { erkannt: true, spracheDerFrage: "de", frage: "wissen:frage_name", parameter: {}, fehlend: [], praezisierung: null, refus: null, verstanden: [],
     antwort: { art: "wissen", domain: "frage_name", titel: "Name", quelle: "Stammdaten und Wochenplan", gemessen: true, rueckfrage: true, kopf: m.namen.length === 1 ? `Meinst du ${m.namen[0]}?` : `„${m.von}“: ${(m.felder.length === 1 && WELCHE[m.felder[0]]) || "Wen oder was"} meinst du?`, zeilen: m.saetze } } };
-  return r.ersetzt.length ? { q: r.text } : null;
+  const rein = r.text.replace(/(\([^()]+\))(?:\s+\1)+/gu, "$1"); return r.ersetzt.length && rein !== q ? { q: rein } : null;   // S5 25.12 : ein zweites Lesen hängt « (Übung) » nicht noch einmal an
 }

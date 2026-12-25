@@ -25,7 +25,7 @@ describe("menu de l'avatar · les icônes de la palette, pas d'emoji", () => {
     const learn = renderToStaticMarkup(<Ic n="learn" />), search = renderToStaticMarkup(<Ic n="search" />);
     expect(h).toContain(learn);
     expect(h).toContain(search);
-    expect((h.match(/class="mx-row"/g) || []).length).toBe(3); // Tutorial, Suchen, Frag Josan
+    expect((h.match(/class="mx-row"/g) || []).length).toBe(4); // Anträge (25.12), Tutorial, Suchen, Frag Josan
   });
   it("② les lignes restent des boutons de geste", () => {
     const h = renderToStaticMarkup(<KopfGesten altEl={alt} />);

@@ -1,0 +1,9 @@
+/* 25.12.2026 · A4 (ordre du Chef : « tout doit être remis comme c'était avant ») : chaque écran du 02.11. est de nouveau un onglet visible sous la bande
+   (Material, Material-QR, Unterkunft, Fahrgemeinschaft). Ils passent à la ligne au lieu de se cacher derrière un glissement. */
+.shell .content :is(.mat-mod, .mat-verf) > .plan-toolbar:not(#_) { display: flex; flex-wrap: wrap; border: 0; }
+.shell .content :is(.mat-mod > .plan-toolbar > .mat-reiter, .mat-verf > .plan-toolbar > .seg2, [data-reiter="uk"], [data-reiter="fg"]):not(#_):not(#_) { display: flex; flex-flow: row wrap; flex: none; justify-content: flex-start; align-items: stretch; box-sizing: border-box; width: 100%; max-width: 100%; height: auto; margin: 0; padding: 0; gap: 0 22px; overflow: visible; border: 0; border-bottom: 1px solid var(--linie-weich); border-radius: 0; background: none; box-shadow: none; }
+.shell .content :is(.mat-mod > .plan-toolbar > .mat-reiter, .mat-verf > .plan-toolbar > .seg2, [data-reiter="uk"], [data-reiter="fg"]) > button:not(#_):not(#_) { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 6px; flex: 0 0 auto; width: auto; min-width: max-content; height: auto; min-height: 44px; margin: 0; padding: 0; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none; box-shadow: none; white-space: nowrap; }
+.shell .content :is(.mat-mod > .plan-toolbar > .mat-reiter, .mat-verf > .plan-toolbar > .seg2, [data-reiter="uk"], [data-reiter="fg"]) > button.on:not(#_):not(#_) { border-bottom-color: var(--akzent); color: var(--tinte); }
+@media screen and (max-width: 620px) {
+  .shell .content :is(.mat-mod > .plan-toolbar > .mat-reiter, .mat-verf > .plan-toolbar > .seg2, [data-reiter="uk"], [data-reiter="fg"]):not(#_):not(#_) { gap: 0 16px; }
+}

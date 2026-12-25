@@ -72,3 +72,5 @@ export const LAGE_ERSTE = lageErste({ lesen: () => { buendel(); return schirmLes
 const los = () => { if (!keys()) return; if (vorabUnterwegs()) buendel(); else fensterAuf(); LAGE_ERSTE.frueh(); };
 aufAkteur(los);
 if (typeof window !== "undefined") los();
+// 25.12 (FONCTIONS-1) : das Vorab-Lesen der Kette hing an der Startliste, die der Chef im Zug 45 weggenommen hat ; seitdem rief es niemand mehr. Es prüft selbst, ob diese Öffnung auf die Lage führt.
+if (typeof window !== "undefined" && keys()) import("../zwillingRegler/leitstand/vorab1224.js").catch(() => null);

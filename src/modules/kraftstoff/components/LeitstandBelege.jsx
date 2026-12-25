@@ -6,7 +6,7 @@
 //  OCR côte à côte (écart surligné — le gestionnaire tranche),
 //  saldi des MA + Freischaltung Aufrechnung, chat par transaction.
 // ============================================================
-import FolgenTor from "../../zwillingFolgen/FolgenTor.jsx"; import { folgeFuer } from "../../zwillingFolgen/folge.js";   // A4 25.12 : die Folge vor jeder Geste
+import KopfWocheZeile from "./KopfWocheZeile.jsx"; import FolgenTor from "../../zwillingFolgen/FolgenTor.jsx"; import { folgeFuer } from "../../zwillingFolgen/folge.js";   // A4 25.12 : die Folge vor jeder Geste
 import { Fragment, useEffect, useState } from "react"; import { kfWort } from "../kfWort.js"; import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js"; import Hinweis from "../../../components/Hinweis.jsx"; /* MOBIL-B (30.11.2026) · P2-5 : le `title` au tap et au focus */ import { schalterAn } from "../../../data/backendFlag.js";   // BA-05 : kraftstoff:konto_verwaist_1119 (AUS)
 import { euro, tsLabel } from "../../../lib/format.js"; import { zeitraumText } from "../fehlendeBelege1223.js";
@@ -438,8 +438,8 @@ const PHASEN_UI = [
   ["abgeschlossen", "✓", "ABGESCHLOSSEN"],
 ];
 
-export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisEurL = null, drole, mitarbeiter = [], onLexoffice = null }) {   // onLexoffice : M3 12.12 kraftstoff:lexoffice_tab_1212 (AUS : jamais passé)
-  const phasen = nachPhasen(lt.anfragen);
+export default function LeitstandBelege({ wochenFilter = null, lt, wer, toast, fahrzeuge = [], preisEurL = null, drole, mitarbeiter = [], onLexoffice = null }) {   // onLexoffice : M3 12.12 kraftstoff:lexoffice_tab_1212 (AUS : jamais passé)
+  const gezeigt = wochenFilter ? wochenFilter.nur(lt.anfragen) : lt.anfragen, phasen = nachPhasen(gezeigt);
   const salden = saldenListe((() => { try { return schalterAn("kraftstoff:konto_verwaist_1119") === true; } catch { return false; } })() ? { ...lt, mitarbeiter } : lt);   // BA-05 (clé kraftstoff:konto_verwaist_1119, AUS = sans Stammdaten, comme avant) · INVARIANTS l.173 : le nom vient des Stammdaten, l'orphelin est dit
   const [verlaufVon, setVerlaufVon] = useState(null);
   // BUGS-947 S147-3 : les deux commandes d argent de la section des SOLDES
@@ -478,6 +478,7 @@ export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisE
 
   return (<>
     {belegStellvertretendAn() && istAdmin(drole) && <StellvertretendKontrolle namen={Object.fromEntries((mitarbeiter || []).map((m) => [m.id, m.name]))} karten={lt.anfragen || []} />}
+    <KopfWocheZeile filter={wochenFilter} n={(gezeigt || []).length} von={(lt.anfragen || []).length} />
     {PHASEN_UI.map(([phase, ic, titel]) => {
       const liste = phasen[phase] || [];
       if (phase === "eingereicht")

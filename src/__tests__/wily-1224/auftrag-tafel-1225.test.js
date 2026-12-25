@@ -65,10 +65,15 @@ describe("⑤ der Teamleiter", () => {
 });
 describe("⑥ die zweite Bitte geht nicht verloren (Z0, A-COTE-161)", () => {
   it.each([
-    ["fahrgemeinschaft", "enno fährt morgen statt piet und sag allen bescheid dass es um 5 losgeht", ["enno fährt morgen statt piet", "Schick den Mitfahrern von Enno Sandmark eine Nachricht: Es geht am 25.12.2026 um 5 los"]],
+    ["fahrgemeinschaft", "enno fährt morgen statt piet und sag allen bescheid dass es um 5 losgeht", ["enno fährt morgen statt piet", "Informiere die Besatzung von Enno Sandmark am 25.12.2026: Es geht um 5 los"]],
     ["verwaltung", "urlaub cleo ja machen, urlaub piet nein", ["urlaub cleo ja machen", "Lehn den Urlaub von Piet Entwurf ab"]],
   ])("%s : %s", (d, q, soll) => { const z = zweiBitten(q, { ...o(d), kennt: () => true }); expect(z && z.map((x) => x.satz)).toEqual(soll); });
   it("« urlaub cleo ja machen » ist die Genehmigung", () => { const u = unterwegs("urlaub cleo ja machen", o("verwaltung")); expect(u && u.satz).toBe("Genehmige den Urlaub von Cleo Musterfeld"); expect(karte("Lehn den Urlaub von Piet Entwurf ab", "verwaltung")).toBe("urlaub_entscheiden"); });
   it("« X soll … schreiben und erinner sie am … » ist eine Aufgabe mit Frist", () => { const u = unterwegs("elif soll das angebot übungstal schreiben und erinner sie am mittwoch", o("chefin")); expect(u && u.satz).toBe("Weise Elif Übungsberg eine Aufgabe zu: Angebot übungstal schreiben, bis 30.12.2026"); });
   it("« erinner mich, dass ich nachfrag » : Meldung und Erinnerung", () => { const z = zweiBitten("waschmaschine kaputt in haus übungsblick erinner mich am montag dass ich nachfrag", { ...o("unterkunft"), welt: { ...WELT, wissen: { ...WELT.wissen, r_unterkunft: { unterkuenfte: [{ id: "u1", name: "Haus Übungsblick" }] } } } }); expect(z && z[1].satz).toBe("Erinnere mich am 28.12.2026 an: Nachfragen, Waschmaschine kaputt in haus übungsblick"); });
+  it("« Schick den Mitfahrern von X eine Nachricht » : das ganze Auto, nicht nur X", async () => { const { briefKopf } = await import("../../modules/assistent/fadenRegeln.js"), s = "Schick den Mitfahrern von Enno Sandmark eine Nachricht: Es geht um 5 los"; expect(briefKopf(s)).toBe(null); expect(karte(s, "fahrgemeinschaft")).toBe("besatzung"); });
+  it("wer im Verlauf nur das Eigene liest, hört nie « keiner erfasst », und kann es weitergeben", async () => {
+    const { siehtNurEigenes } = await import("../../modules/assistent/voll1224/werMacht.js"), a = siehtNurEigenes("qm", { satz: "Schreib eine Lektion zur Absperrung für Probeheim Strecke: Absperrung vor Schichtbeginn prüfen", jetzt: JETZT }), knopf = JSON.stringify(a), frage = /Weise dem Qualitätsmanagement eine Aufgabe zu: [^"]+/u.exec(knopf);
+    expect(knopf).toContain("nur die eigenen Einträge"); expect(frage && karte(frage[0], "teamleiter")).toBe("aufgabe");
+  });
 });

@@ -6,7 +6,7 @@
 // ============================================================
 import { useEffect, useState } from "react";
 import { schalterAn } from "../../lib/schalterKarte.js";
-import { planErfahrungAus, planErfahrungWoche, zielPlaeneAus, PLAN_IST_AKTIONEN, PLAN_IST_WOCHEN } from "./planIst.js";
+import { planErfahrungAus, planErfahrungWoche, zielPlaeneAus, PLAN_IST_AKTIONEN, PLAN_IST_WOCHEN } from "./planIst.js"; import { materialGebrauchtAus } from "./gebraucht.js";
 
 const FRISCH_MS = 60000, an = () => schalterAn("zwilling:ein_gedaechtnis_1224") === true;
 //  import() seulement au moment de lire : la chaîne des droits atteint la paie, « Vergleich » montre ces plans et ne la charge pas (garde c2-vergleich-ng-1219)
@@ -33,7 +33,8 @@ export async function planErfahrungHolen(baustelle, heute) {
   try {
     const l = plaene(), alle = await l.p, tag = planErfahrungWoche(alle, baustelle, heute); if (!tag) return null;
     if (!l.wochen.has(tag)) l.wochen.set(tag, Promise.resolve().then(() => P.woche(tag)).catch(() => { l.wochen.delete(tag); return null; }));
-    return planErfahrungAus(alle, await l.wochen.get(tag), baustelle, heute);
+    const w = await l.wochen.get(tag), e = planErfahrungAus(alle, w, baustelle, heute), material = w && e ? materialGebrauchtAus([w], baustelle, heute) : null;
+    return material ? { ...e, material } : e;   // le matériel de cette semaine-là compte aussi quand l'écran ne l'a pas chargée
   } catch { return null; }
 }
 export function usePlanErfahrung(baustelle, heute) {

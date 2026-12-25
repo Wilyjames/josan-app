@@ -140,8 +140,7 @@ class Grenze extends React.Component {
   render() {
     const { fehler } = this.state;
     if (!fehler) return this.props.children;
-    const veraltet = istVeralteterChunk(fehler);
-    if (typeof this.props.warte === "function") return this.props.warte({ gescheitert: !(veraltet && neuladenAngekuendigt()) });   // 25.12.2026 (Ordre du Chef) : au démarrage, l'image reste ; un fichier qui manque montre le seul bouton, sans texte
+    const veraltet = istVeralteterChunk(fehler), w = typeof this.props.warte === "function" ? this.props.warte({ gescheitert: !(veraltet && neuladenAngekuendigt()) }) : null; if (w) return w;   // 25.12.2026 (Ordre du Chef) : au démarrage, l'image reste ; un fichier qui manque montre le seul bouton, sans texte
     if (veraltet && neuladenAngekuendigt()) return (
       <div className="skel-karte skel-lade" aria-busy="true" data-neuladen="laeuft">
         <div className="skel skel-z lang" />

@@ -18,7 +18,7 @@ import { ttFor } from "../../i18n.js"; import { istAenderungsauftrag, NICHTS_GET
 import { woerterDerWelt } from "../../lib/assistent/faktenraum.js";
 import { handbuchSuche, handbuchSaetze } from "../../lib/assistent/handbuch.js"; import { wortNormal } from "../../lib/assistent/worte.js"; import { fragenAn } from "../../lib/assistent/wissen/fragen/schalter.js";
 import { kiBereit } from "./ki.js"; import { pseudonymisieren } from "../../lib/ki/pseudonym.js";
-import { sagbar } from "./trainiert1225.js";
+import { sagbar } from "./trainiert1225.js"; import { eigeneFrage, freieFrage, geglaettet } from "../../lib/assistent/freieSaetze1225.js";
 import { berlinTag } from "../../lib/dates.js";   // SM-11 / T-04
 import { handbuecher } from "../../lib/assistent/handbuch.js"; import { HANDBUECHER as HANDBUECHER_PROD } from "../../lib/assistent/handbuchIndex.js";   // n°112 T-12 (nuit 21.11) : l'index servi (prod, ou titres allemands sous assistent:handbuch_deutsch_titel_1121)
 import { spracheRaten } from "../../lib/assistent/grammatik.js";
@@ -145,6 +145,8 @@ export function kiZuerst(wissen, q, { w0, kontext, sicherHier = false }) {
   if (wissen.istBekannt(text, kontext)) return false; return !sicherHier || wissen.fremdeWorte(text, kontext).length > 0;
 }
 
+/** S5 25.12 : die KI weiß nicht weiter, aber eine geschriebene Zeile (freieSaetze1225.js) kennt genau diesen Satz : dann antwortet Wily, statt Nachbarfragen zu zeigen. */
+export const eigeneZeile = (q, w0, kontext) => { const w = woerterDerWelt(w0), d = (kontext && kontext.drole) || null, g = d ? geglaettet(q, w) : ""; return !!d && !!(freieFrage(g, w, d) || eigeneFrage(g, w, d)); };
 export async function kiNachdenken({ ki, q, w0, kontext = null, sprache, jetzt, gross, zaehler, setFaden, setText, setErgebnis, setReiter, stellen, handbuchStatt, dauerId = null, hier = null }) {
   zaehler.current += 1;
   const id = `a${zaehler.current}`;
@@ -168,7 +170,7 @@ export async function kiNachdenken({ ki, q, w0, kontext = null, sprache, jetzt, 
   //  « Welche Bankverbindung hat Max? » : l'app sait dire pourquoi elle ne l'a pas (fuehrtNicht.js) ; cette phrase est meilleure que « noch nicht ».
   if (r && r.fehlt && hier && hier.lese) { const f7 = (s) => /(?:^|\|)(?:koo-f7|ma-f90)$/.test(hier.lese(s) || ""); if (f7(q)) { setFaden((alt) => alt.filter((x) => x.id !== id)); hier.los(); return; } if (f7(r.fehlt)) { stellen(r.fehlt, { ohneKi: true, kiSatz: { satz: r.fehlt, frage: q }, ersetzt: id, ...dau }); return; } }
   if (r && r.fehlt && !(hier && hier.karte)) { const { naechsteFragen } = await import("../../lib/ki/beispiele1224.js"), f = (sprache === "de" && auftragWeiter(q, { auftragOffen: true }, null, { kontext, jetzt: jetzt || new Date() })) || auftragLiegt(q, kontext, sprache) || fehltAntwort(r.fehlt, sprache, naechsteFragen(pseudonymisieren(q, woerterDerWelt(w0)).text, kontext, 3)); setFaden((alt) => alt.map((x) => (x.id === id ? { ...x, denkt: false, e: { erkannt: true, frage: "ki:fehlt", verstanden: [] }, f } : x))); return; }
-  if (r && r.unklar && hier && hier.fremd) { const f = await nachbarnZeigen({ q, w0, kontext, sprache }).catch(() => null); if (f) { setFaden((alt) => alt.map((x) => (x.id === id ? { ...x, denkt: false, e: { erkannt: true, frage: "ki:unklar", verstanden: [] }, f } : x))); return; } }
+  if (r && r.unklar && hier && hier.fremd && !eigeneZeile(q, w0, kontext)) { const f = await nachbarnZeigen({ q, w0, kontext, sprache }).catch(() => null); if (f) { setFaden((alt) => alt.map((x) => (x.id === id ? { ...x, denkt: false, e: { erkannt: true, frage: "ki:unklar", verstanden: [] }, f } : x))); return; } }
   if (hier) { setFaden((alt) => alt.filter((x) => x.id !== id)); hier.los(); return; }   // l'IA n'a rien d'autre, ou elle ne répond pas : la lecture de Wily, comme sans réseau
   const fH = handbuchStatt();
   if (fH) { setFaden((alt) => alt.map((x) => (x.id === id ? { ...x, denkt: false, f: fH } : x))); return; }

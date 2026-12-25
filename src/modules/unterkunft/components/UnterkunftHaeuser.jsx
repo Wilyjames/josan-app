@@ -5,6 +5,7 @@
 //  verfügbar/Beendet) et type. La 🏠 de l'Einsatztabelle et le
 //  Statistiker lisent ce qui s'écrit ici.
 // ============================================================
+import { folgeFuer, folgeTun, folgeWennSchwer } from "../../zwillingFolgen/folge.js";   // JUMEAU-2 25.12 : was die Geste auslöst, und die Lösung
 import { useState, useRef, useEffect } from "react"; import { gleichzeitigAn, istGleichzeitig } from "../../fuhrpark/gleichzeitig.js"; import GleichzeitigFrage from "../../fuhrpark/components/GleichzeitigFrage.jsx"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import VerbundenKnopf from "../../smart/components/VerbundenKnopf.jsx";   // 24.12 : « Verbunden » sur la carte (josan:zwilling_eins_1223)
 import { tt } from "../../../i18n.js"; import MonatFeld from "../../../components/MonatFeld.jsx";   // N4 (13.12, app-B BAS) : plus de type="month" natif
@@ -329,6 +330,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
   // pour qu'elle reprenne la valeur gardée.
   const [neuZeichnen, setNeuZeichnen] = useState(0);
   const periodeSetzen = async (u, b, feld, wert) => {
+    const fo = await folgeWennSchwer("uk_periode", { id: u.id, belegungId: b.id, feld, wert }, "Ändern"); if (fo && !await frage({ folgen: fo, gefahr: false, titel: tt("Zeitraum ändern?"), text: `${b.name || ""} · ${u.name || ""} · ${tt(feld)} ${datumDe(wert) || tt("offen")}`, okLabel: tt("Ändern") })) { setNeuZeichnen((n) => n + 1); return; }
     try {
       // S98 : déplacer les dates peut créer le même chevauchement que la
       // saisie initiale — même phrase, même absence de refus (règle 15).
@@ -339,7 +341,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
       // et la cloche part (repository) : l'avis meurt avec son problème.
       if (nb && nb.hausWarnung) toast && toast(hausKonfliktSatz(nb.hausKonflikte), "warn");
       else if (nb && nb.bettWarnung) toast && toast(bettKonfliktSatz(nb.bett, nb.bettKonflikte), "warn");
-      else toast && toast(tt("Periode angepasst ✓"));
+      else toast && toast(tt("Periode angepasst ✓")); folgeTun(fo);
     } catch (e) { toast && toast(e.message, "err"); setNeuZeichnen((n) => n + 1); }
   };
   // n°176 — la correction. `aendern` valide, préserve occupations et
@@ -587,22 +589,23 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                         : <span className="tnum">{datumDe(b.bis) || tt("offen")}</span>}</td>
                       <td className="no-print">{b.vorlaeufig ? <span className="dim" data-anker="unterkunft.haeuser.karte.belegung-vorlaeufig">⏳ {tt("Wird gespeichert …")}</span> : darfIchSchreiben && (!b.bis && !aufenthaltKuenftig(b, heute())
                         ? <button className="linkbtn" onClick={() => einmal(aendernLaeuftRef, "freigeben:" + b.id, async () => {   // PR-dispo-c-11 : un geste, une fois
+                          const fo = folgeFuer("uk_auszug", { id: u.id, belegungId: b.id }, "Auszug eintragen"); if (fo && !await frage({ folgen: fo, gefahr: false, titel: tt("Zieht heute aus?"), text: `${b.name || ""} · ${u.name || ""}`, okLabel: tt("Auszug eintragen") })) return;
                           try {
                             await unterkunftRepository.freigeben(u.id, b.id, heute(), akteur);
-                            toast && toast(tt("Freigegeben ✓"));
+                            toast && toast(tt("Freigegeben ✓")); folgeTun(fo);
                           } catch (e) { toast && toast(e.message, "err"); }
                         })}>↩ {tt("zieht heute aus")}</button>
                         /* R34 : un séjour À VENIR n'a pas eu d'Auszug — il se retire. */
                         : aufenthaltKuenftig(b, heute()) ? <button className="linkbtn" data-anker="unterkunft.haeuser.karte.aufenthalt-entfernen"
                           title={tt("Der Aufenthalt hat noch nicht begonnen — er wird entfernt")}
                           onClick={async () => {
-                            const a = await frage({ titel: tt("Aufenthalt entfernen — warum? (Pflicht)"),
+                            const fo = folgeFuer("uk_aufenthalt_weg", { id: u.id, belegungId: b.id }, "Entfernen"); const a = await frage({ folgen: fo, titel: tt("Aufenthalt entfernen — warum? (Pflicht)"),
                               text: `${b.name || ""} · ${datumDe(b.von)} → ${datumDe(b.bis) || tt("offen")}`,
                               eingabe: { label: tt("Grund"), pflicht: true }, okLabel: tt("Aufenthalt entfernen") });
                             if (!a || !a.ok || !String(a.text).trim()) return;
                             try {
                               await aufenthaltRepository.aufenthaltEntfernen(u.id, b.id, a.text, akteur);
-                              toast && toast(tt("Aufenthalt entfernt ✓"));
+                              toast && toast(tt("Aufenthalt entfernt ✓")); folgeTun(fo);
                             } catch (e) { toast && toast(e.message, "err"); }
                           }}>✕ {tt("Aufenthalt entfernen")}</button>
                         /* Le retour : nommé, motivé, tracé — plus « vider le champ ». */
@@ -710,8 +713,9 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                   value={u.status || "Aktiv"}
                   title={tt("Status setzen — Voll wird auch automatisch erkannt")}
                   onChange={async (e) => {
-                    try { await unterkunftRepository.aendern(u.id, { status: e.target.value }, akteur);
-                      toast && toast(tt("Status gesetzt ✓")); }
+                    const status = e.target.value, fo = await folgeWennSchwer("uk_status", { id: u.id, status }, "Setzen"); if (fo && !await frage({ folgen: fo, gefahr: false, titel: tt("Status setzen?"), text: `${u.name || u.id} · ${tt(status)}`, okLabel: tt("Setzen") })) return;
+                    try { await unterkunftRepository.aendern(u.id, { status }, akteur);
+                      toast && toast(tt("Status gesetzt ✓")); folgeTun(fo); }
                     catch (err) { toast && toast(err.message, "err"); }
                   }}>
                   {UNTERKUNFT_STATUS.map((s) => <option key={s} value={s}>{tt(s)}</option>)}
@@ -721,7 +725,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                   // n°124 : on NOMME la maison, on dit ce qu'elle emporte, et
                   // on exige le mot — comme pour une Baustelle. Un logement
                   // supprimé emmène ses contrats et ses affectations.
-                  const a = await frage({
+                  const fo = folgeFuer("uk_weg", { id: u.id }, "Löschen"); const a = await frage({ folgen: fo,
                     titel: tt("Unterkunft wirklich löschen?"), text: u.name || u.id, gefahr: true,
                     // n°125 (c) : le texte disait « Verträge & Zuordnungen
                     // gehen mit ». Les contrats NE partent pas — l'écran
@@ -747,7 +751,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                   if (!a || !a.ok) return;
                   try {
                     const zw = await import("../../zwillingNacht/sofortTor.js").then((m) => m.hausSofortVor(u.id)).catch(() => null); await unterkunftRepository.loeschen(u.id, akteur, a.text); if (zw) zw();   /* T3 (24.12.) : clé zwilling:nacht_probe_1224 AUS → rien */
-                    toast && toast(tt("Gelöscht — Akt im Verlauf dokumentiert."));
+                    toast && toast(tt("Gelöscht — Akt im Verlauf dokumentiert.")); folgeTun(fo);
                   } catch (err) { toast && toast(err.message, "err"); }
                 }}>🗑 {tt("Löschen")}</button>
               </div>}
