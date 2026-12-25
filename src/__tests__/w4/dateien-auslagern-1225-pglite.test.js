@@ -61,6 +61,15 @@ describe("Dateien auslagern", () => {
     await expect(tuer.auslagern("file:a", sha(A))).rejects.toThrow(/ist aus/);
     expect(await wert("file:a")).toBe(A);
   });
+  it("①b der Vergleich ohne Schlüssel (nur SQL) kommt zum selben Urteil wie das Zurücklesen", async () => {
+    const md5 = (t) => createHash("md5").update(t, "utf8").digest("hex");
+    for (const [k, t] of bucket) await q("update storage.objects set metadata=$2::jsonb where name=$1", [k, JSON.stringify({ eTag: `"${md5(t)}"`, size: Buffer.byteLength(t) })]);
+    const sql = fs.readFileSync("scripts/w4-storage/vergleich-ohne-schluessel.sql", "utf8");
+    const urteil = async () => Object.fromEntries((await q(sql)).map((z) => [z.urteil, Number(z.dateien)]));
+    expect(await urteil()).toEqual({ bereit: 3, inhalt_anders: 1, objekt_fehlt: 1, klein_bleibt: 1 });
+    await q("update storage.objects set metadata = metadata || '{\"eTag\":\"\\\"abc-3\\\"\"}' where name='file:a'"); await q("update storage.objects set metadata = metadata || '{\"size\":5}' where name='file:nackt'");
+    expect(await urteil()).toEqual({ bereit: 1, inhalt_anders: 1, objekt_fehlt: 1, klein_bleibt: 1, etag_unklar: 1, groesse_anders: 1 });
+  });
   it("② an : falsche Anzahl schreibt nichts ; nur bewiesen gleiche gehen, der Rest bleibt Byte für Byte", async () => {
     await schalter(true);
     expect((await auslagernLauf({ ...tuer, ja: true, erwartet: 9 })).abbruch).toMatch(/nichts geschrieben/);
