@@ -82,6 +82,13 @@ it("ln : liegt schon ein Nachweis da, wird nicht erinnert, sondern angenommen", 
   const st = { "KW51|0|0": { st: "hochgeladen", ts: "2026-12-14T16:00:00Z", fileId: "f1", wer: "Max Muster" } }, an = [], t = T({ ln: async () => st, lnPruefen: async () => ({ lnAnnehmen: async (a) => { an.push(a.posten.map((p) => p.key)); return { ok: true, neu: a.posten }; }, lnAnnahmeZurueck: async () => ({ ok: true }) }) });
   const r = await t[NACHWEIS_TUER.LN_JA]({ dinge: [ln(0, 0), ln(1, 0)] }, CH); expect(an).toEqual([["KW51|0|0"]]); expect(r.getan).toEqual([ln(0, 0)]); expect(r.nicht[0][1]).toContain("kein eingereichter"); expect((await los(t, r)).nicht).toEqual([]);
 });
+it("ein Rücklauf mit der Nummer des Servers : genau dieses Blatt, angenommen oder mit Grund zurückgegeben", async () => {
+  const id = "ln:kl:KW51|0#f1", st = { "KW51|0|0": { st: "hochgeladen", ts: "2026-12-14T16:00:00Z", fileId: "f1", wer: "Max Muster" }, "KW51|0|1": { st: "hochgeladen", ts: "2026-12-15T16:00:00Z", fileId: "f2", wer: "Max Muster" } }, an = [], weg = [];
+  const t = T({ ln: async () => st, lnPruefen: async () => ({ lnAnnehmen: async (a) => { an.push(a.posten.map((p) => p.key)); return { ok: true, neu: a.posten }; }, lnZurueckgeben: async (a) => { weg.push([a.posten[0].key, a.grundId]); return { ok: true }; } }) });
+  expect(dingLesen(id)).toEqual({ art: "beleg", woche: "KW51", bi: 0, rec: "f1" }); expect(KNOEPFE("ln", [{ id }], { drole: "lnb" }).knoepfe.map((x) => x.id).slice(0, 2)).toEqual(["ln-annehmen", "ln-zurueckgeben"]);
+  expect((await t[NACHWEIS_TUER.LN_JA]({ dinge: [id] }, CH)).getan).toEqual([id]); expect(an).toEqual([["KW51|0|0"]]); expect((await t[NACHWEIS_TUER.LN_JA]({ dinge: [id, ln(0, 0)] }, CH)).getan).toHaveLength(2); expect(an).toHaveLength(2);   // dasselbe Blatt zweimal genannt : einmal angenommen
+  const r = await t[NACHWEIS_TUER.LN_NEIN]({ dinge: [id], grund: "unleserlich" }, CH); expect(weg).toEqual([["KW51|0|0", "unleserlich"]]); expect(r).toMatchObject({ getan: [id], zurueck: null }); expect((await t[NACHWEIS_TUER.LN_NEIN]({ dinge: [id], grund: "" }, CH)).getan).toEqual([]);
+});
 it("nwWissen : ein Knopf, der sicher nein sagt, wird nicht gezeigt ; der Nachtrag nennt seine Zahl ; geschrieben wird nichts", async () => {
   const { nachweisWissenSetzen } = await import("../u-nachweise.js"), L = (id) => NACHWEIS_LOESUNGEN.find((l) => l.id === id), p = await projekteRepository.anlegen({ titel: "Hanau", anrs: ["A-1"], sollStunden: { 100: 8 }, kunde: "K", zeitraum: { von: "2026-12-14", bis: "2026-12-15" } }, "x"), d = { id: `projekt:${p.id}`, grund: "Zeitraum: fehlt. Gearbeitet: mehr als im Vertrag" };
   try {

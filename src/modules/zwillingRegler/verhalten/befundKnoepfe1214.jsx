@@ -20,6 +20,7 @@ export const BEFUND_KNOEPFE_CSS = `
 .zvh-personen li{display:flex;flex-wrap:wrap;gap:0 .5rem;align-items:baseline;min-width:0;overflow-wrap:anywhere}
 .zvh-personen small{color:var(--tx-body)}
 .zvh-fn{display:inline-flex;flex-wrap:wrap;align-items:center;gap:.25rem .375rem}
+.zvh-fn-b{display:flex;margin:.5rem 0;gap:.375rem .625rem;color:var(--tinte)}
 .zvh-fn-k{display:inline-flex;align-items:center;min-height:var(--tap,2.75rem);padding:0 .625rem;border:1px solid currentColor;border-radius:999rem;background:none;color:inherit;font:inherit;font-weight:650;cursor:pointer;text-align:left}
 .zvh-fn-k:hover:not(:disabled){text-decoration:underline}
 .zvh-fn-k:disabled{cursor:default}
@@ -66,7 +67,7 @@ export function GrundKnoepfe({ knoepfe }) {
   if (!knoepfe) return null;
   const liste = Array.isArray(knoepfe.liste) ? knoepfe.liste : [];
   return (
-    <span className="zvh-fn">
+    <span className={knoepfe.zeile ? "zvh-fn zvh-fn-b" : "zvh-fn"}>
       <style>{BEFUND_KNOEPFE_CSS}</style>
       {knoepfe.vor ? <span>{tt(knoepfe.vor)}</span> : null}
       {liste.map((k, i) => (
