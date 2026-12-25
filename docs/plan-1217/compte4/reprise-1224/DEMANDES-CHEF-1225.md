@@ -44,3 +44,11 @@ Clés récentes éteintes : 29 sur 2 109.
 - **Changement de droits** : Ja, Nein, Rückgängig d'une proposition de planification = Einsatzleitung et Administrator (7 comptes) ; les 14 autres comptes du bureau lisent « Das entscheidet: Einsatzleitung. » Paie : qui dit Ja ne change pas.
 - **Pas encore fait** : planifier à la main dans les écrans (A5, clé `planung:hand_nur_einsatzleitung_1225`, livrée éteinte, tableau des gestes par profil avant d'allumer).
 - Règle pour toutes les fenêtres : aucun texte « wird automatisch … » ni délai de 24 h pour un geste de planning ou de paie.
+
+## 14:10 · Wily doit faire tous les Aufträge de son répertoire, toutes ses phrases, et bien plus ; relancer tout ce qui s'est arrêté
+Plan et partage : WILY-ALLE-AUFTRAEGE-1225.md. Fenêtres relancées : A1 (disque vidé, machine neuve), Z1, Z2, A4, K7, S5, SMART-1.
+
+## 14:33 · « Où en est le concept Smart et Wily et leur intégration avec le Zwilling ? »
+- Dix essais du dossier : 9/10 sur le train 49, le dixième vert avec cfab7fdaae2 (en production depuis). Pas encore rejoués ensemble sur le 52 ou le 53, ni avec la clé planning : demandé à Z4, avec une ligne par V1 à V10.
+- Wily, examen neuf de Z0 (14:30, 176 phrases, sans IA) : 37 % juste, 2 cartes dangereuses. But 95 %.
+- Train 53 retenu : grande série 14 269 verts, 12 rouges (S1 : Fuhrpark « ab Montag », rouge aussi dans le 52 en production ; A6 : verwaltung-kurz ; LOTS-RESTES : français visible, s5-lohnauto ; COORD : paquet lohn-server).

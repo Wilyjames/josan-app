@@ -122,6 +122,14 @@ Comment je regarde : l'app de production (h176, 2cb1d990d49) montée dans un vra
 | 112 | Au téléphone, après de nouvelles données, la rangée des étapes d'une maison était à moitié sous la feuille : la page neuve gardait 272 px au lieu de 312. **Après** : 312, mesuré dans quatre maisons | page `blatt.js` | page `7396809cf21` | **fait, à poser** |
 | 113 | Retouches après les OUI de CSS-BUERO et MA-TELEFON : premier bouton de Smart entier à 360 ; « 5 Personen » à côté de « Eine von 3 Adressen » ; phrase double retirée pour le matériel (l55) ; choix « LN zuordnen » sur deux lignes, Frist dite une fois ; bandeau « Zurückgegeben: … Der neue Nachweis fehlt noch. » sans coche verte ; même mot sur la fiche. Images l63 | page, app `dokumente.js` | app `49e60ee9093`, page `bc5ed70e026` | **fait, à poser** |
 | 114 | « Rechnung … Zahlung prüfen » : l'appui « Aufgabe an die Verwaltung » et Rückgängig joués au banc, écrits dans la base | | | **fait** |
+| 115 | Un Nachtrag « genehmigt » ne disait rien à l'Einsatzleitung, à la Fahrgemeinschaft, à l'Unterkunft | | | **fait** |
+| 116 | « Als bereit gemeldet, war es nicht » : dans la liste des signaux, jamais envoyé. Déclenché, « Öffnen », réglé, l'annonce part | | | **fait** |
+| 117 | « Machbarkeitsnachweis neu prüfen » : pareil. Déclenché dans la ville, l'ancienne réponse est à côté de la neuve | | | **fait** |
+| 118 | « Zuletzt gelöst » disait « Schicht besetzt · geprüft » alors qu'une personne manquait de nouveau : relu avant d'être affirmé | | | **fait** |
+| 119 | Une Lehre valait pour toujours : « Stimmt das noch? » après douze semaines, deux boutons, Rückgängig joué, écrit en base | | | **fait** |
+| 120 | L'annonce « Lektion » allait à deux profils sans droit de répondre : elle va à la Teamleitung, les droits n'ont pas bougé | | | **fait** |
+| 121 | « Bestätigte Stunden dieser Woche » : ce qui a changé depuis, bouton et Rückgängig joués, 1440 et 390 | | | **fait** |
+| 122 | vorfall, entwurf, aufenthaltGrenze : une fonction plus neuve fait la même chose, images l64-gleich-* | | | **fait** |
 
 ## Ce qui marche (joué à l'écran)
 - « Alles anhalten » → « Ja, alles anhalten » : les dix Bereiche passent à « steht still », dix écritures au serveur ; « Wieder starten » les remet, dix écritures. Administrator, 1440.

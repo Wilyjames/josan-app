@@ -281,3 +281,62 @@ Comment : 63 écrans, chacun de leurs onglets ouvert par un appui, direction, 14
 | Alle empfangenen Uploads löschen | Empfangene Uploads löschen | 2cff4978d21, 23.12. : le bouton n'efface plus les LN d'office | gardé, sinon il promettrait trop ; avec la case cochée il s'appelle de nouveau « Alle empfangenen … » |
 | Josan-Assistent | Wily | le Chef | gardé |
 **Pas regardé ici** : les autres profils au bureau (Z3 a joué l'Administrator), le téléphone (MA-TELEFON), Lage (Z1), et si les boutons font encore leur travail.
+
+### « In diesen Kosten fehlt », joué mot par mot jusqu'à la Statistik (FONCTIONS-2, 25.12., 3828b0275d1)
+Banc de l'app construite, données inventées, Rentabilität « Jahr » ; à chaque montant, la ligne « Summe » est lue avant et après. Liste sous la ligne : Administrator 1440, Geschäftsführung 390. Écrans ouverts par les mots : Administrator 1440.
+
+| Mot | L'appui ouvre | La Statistik bouge | L'avertissement |
+|---|---|---|---|
+| Fuhrpark (véhicule, facture, réparation) | un champ par ligne ; le nom ouvre Kfz-Kosten avec ce véhicule | **avant : 0 €, le montant n'arrivait qu'à la saisie suivante ; maintenant tout de suite, au centime** | baisse |
+| Versicherung | champ « Beitrag » ; le mot ouvre le formulaire | un mois de la prime (règle d'hier : la prime court sur sa période) | disparaît |
+| Material, article sans prix | un champ par article ; le nom ouvre l'article, champ « Wert » | quantité sortie × prix. L'article comptait déjà au Standardwert (25 €) : un prix plus bas fait baisser les coûts. **La ligne le dit maintenant** | baisse |
+| Material, location sans prix | un champ | jours × prix | disparaît |
+| Unterkunft | un champ ; le nom ouvre la maison | le loyer du mois, au centime | baisse |
+| Schulungen | un champ ; le nom ouvre la ligne | **avant 0 €, maintenant au centime** | disparaît |
+| PSA commandée | un champ | compte à la livraison, la ligne le dit | baisse |
+| PSA déjà livrée | **avant : aucun champ, aucune porte n'acceptait le montant ; maintenant un champ, et « Rückgängig »** | au centime, au jour de la commande | baisse |
+| Lohnsätze | la personne, champ « Std. » | suit | baisse d'une personne |
+| Kraftstoff | la semaine, bouton « berechnen » | selon les trajets | baisse. **Une semaine calculée avec des trajets sans route comptait 0 € et sortait de l'avertissement : elle est maintenant nommée, « Strecken (1 Woche mit Fahrten ohne Route) »** |
+| Weitere Ausgaben | « Eigene Kosten », champ Betrag | pas joué jusqu'à l'enregistrement (la désignation est obligatoire, l'écran le dit) | — |
+| Arbeitgeberanteile | — | pas joué : le taux légal 2026 est toujours là, le mot n'apparaît pas | — |
+
+Le Statistiker lit les noms, sans champ : ses droits n'ont pas changé. Image captures/fonctions-2/kosten-fehlen-avant-apres.jpg.
+
+### Z3, 25.12. : les trois questions de COORD (12:47)
+**1. « Team-Feed » et « Privat »** : retirés le 07.11. (cb076a43c16), quand la page Team a remplacé le Showroom ; le Chef a ensuite fait de Team le seul lieu des messages (08.11., 23:52, App.jsx lignes 4624 et 6270). Rien n'est perdu : « Team-Feed » est la conversation « Ganzes Team », « Privat » ce sont les conversations avec une personne, les deux sont dans la liste à gauche, un clic. Les anciens messages du Showroom sont sous « Archiviert », « Archiv Showroom », lecture seule, deux clics. **Pas remis** : les remettre ferait deux boîtes pour les mêmes messages.
+**2. Leistungsnachweise** : le rangement est un mot du Chef, 03.11. (f40af65adfb) : « optimise et réorganise tout le module … que le LN-Manager se retrouve facilement … n'oublie aucune fonctionnalité ». Les quatorze onglets existent tous, et la production du 17.12. avait déjà ce rangement. **Pas touché.**
+**3. Les douze règles gardées** :
+
+| Ce qui est caché | Où on le voit à la place | Mot du Chef |
+|---|---|---|
+| Stammdaten, téléphone : le corps de chaque section | un appui sur le titre, ou « Alle öffnen » | oui, 24.12. (huit écrans au plus) |
+| « Heute auf den Baustellen », bureau (Lage, Zahlen-Cockpit) | les mêmes Schichten, mêmes identifiants, dans la liste de la Lage, sur la même page | non ; carte faite pour le téléphone, jamais au bureau, ni le 17.12. |
+| La même, bureau (Wochenplan) | la liste de la Lage et le jour dans le Wochenplan | non ; même raison |
+| Mein digitaler Zwilling, téléphone : le bouton des lignes 2 et suivantes | un appui sur la ligne fait la même chose | non ; rien de perdu |
+| Team : « Im Digitalen Zwilling zeigen » | le Zwilling dans le menu ; le même bouton sur les autres pages | non ; il poussait l'en-tête du chat hors de l'écran |
+| Mitarbeiter, Heute : l'ancienne carte « Frage an Wily » | le bouton rond de Wily, en bas | non ; déjà cachée le 17.12. (13.11.) |
+| Mitarbeiter, Heute : l'ancienne citation et l'ancienne porte « Abweichung » | la carte de la Schicht sur la même page | non ; déjà cachée le 17.12. MA-TELEFON vérifie |
+| Berichte, Alle Aufgaben, bureau : le bouton « Filter » | les filtres sont ouverts à côté | non ; rien de perdu |
+| Zwilling-Steuerung : le tableau de comparaison (téléphone) ou ses cartes (bureau) | l'autre forme, au même endroit | non ; deux formes d'une chose |
+| Zwilling-Steuerung, Pilot, téléphone : l'en-tête du tableau | chaque ligne dit son nom à côté de sa valeur | non ; même chose |
+| Einstellungen, bureau : le choix du thème | la liste des thèmes, à gauche | non ; même chose |
+| Projekte : Register et Katalog quand « Projekte » est ouvert | leurs propres onglets, un clic | non ; déjà ainsi le 17.12. |
+
+Aucune des douze n'est à la fois sans mot du Chef et sans autre endroit : rien à remettre ici.
+
+### La semaine et le mois avec les autres profils (FONCTIONS-2, 25.12., joué sur le train 51 avec mon lot des coûts)
+App construite, données inventées, 1440 et 390. Dans chaque onglet : semaine ou mois d'avant, lecture, retour.
+
+| Profil | Écrans joués | Résultat |
+|---|---|---|
+| Geschäftsführung | Wochenplan, Wochenbilanz, WhatsApp, Bestätigungen, Durchführung, Kommunikation, Kraftstoff, Material, Leistungsnachweise, Abwesenheiten, Monat & Statistik, Postfach | suit, revient |
+| Einsatzleitung | Wochenplan, Wochenbilanz, WhatsApp, Bestätigungen, Durchführung, Material, Unterkunft, Fahrgemeinschaft, Abwesenheiten, Fahrten je Fahrzeug, Monat, Postfach | suit, revient |
+| LN-Management | Leistungsnachweise, Wochenplan, Wochenbilanz, Monat, Postfach (WhatsApp, Bestätigungen, Durchführung ne sont pas dans son menu) | suit, revient |
+| Lohn | Lohn (automatisch), Lohn-Monat, Lohnabrechnungen, Wochenplan, Wochenbilanz, Bestätigungen, Durchführung, Kraftstoff, Abwesenheiten, Monat, Postfach | suit, revient |
+| Fuhrpark | Protokolle, Ereignisse, Fahrten, Kfz-Kosten, Fahrgemeinschaft, Auto ↔ Mitarbeiter, Wochenplan, Wochenbilanz, Monat, Postfach ; Fahrzeugliste n'a pas de date | suit, revient ; Protokolle et Kfz-Kosten sont vides dans le monde inventé, le contenu n'a donc pas pu être vu |
+| Material | Material (tous les onglets), Wochenplan, Wochenbilanz, Monat, Postfach ; QR-Verfolgung (l'écran à part) n'a pas de date | suit, revient |
+| Verwaltung | Unterkunft, Abwesenheiten, Kosten, Kfz-Kosten, Wochenplan, Wochenbilanz, Monat, Postfach ; Urlaub n'a pas de date | suit, revient ; Kfz-Kosten vide, comme plus haut |
+
+- **Corrigé, 1fc5cafefb9** : Kraftstoff › Einstellungen n'a pas de date et ne le disait pas ; une autre semaine choisie en haut, il dit « Die Einstellungen gelten für alle Wochen. »
+- Kraftstoff › Rückzahlungen et Lexoffice : le filtre est branché, mais leurs listes sont vides dans le monde inventé.
+- Lohn-Monat : le bloc « Lohnkosten für die Statistik » a sa propre période, à côté du mois de la table, comme avant.
