@@ -153,3 +153,16 @@ Regardé aussi : Lage de la Einsatzleitung, du Teamleiter et de la Geschäftsfü
 **Semaine d'avant, d'après, retour (Z1), 1440, données inventées.** Leitwerk : Übersicht, Kalender, Vertretung et Ziele changent, et reviennent exactement au même contenu. « Berichte » : seule la période change, le monde inventé n'a aucun rapport écrit. Offene Berichte, Entscheidungen & Abläufe, Aufträge, Lernen, Einstellungen, Stammdaten, QM, Audit et Verbandbuch n'ont pas de flèche.
 **Stammdaten, trouvé contre le 02.11. — geste pour COORD.** « Schreibrechte », « Alle Rechte » et « Module je Profil » étaient ouverts le 02.11. Aujourd'hui (et déjà le 17.12.) chacun ne montre que « Rechte anzeigen ». Cause : clé `stamm:rechte_zu` = "an" (12.11., décision de fenêtre). L'éteindre les rouvre tous les trois, vu sur le banc ; aucun code à poser, aucun droit ne change. Prix : la page d'un administrateur monte environ 4 500 textes et champs de plus.
 
+
+### A4 · les onglets, trois dates (Précision de COORD, 09:40)
+| Module | 02.11. | 17.12. (visibles à la fois) | Maintenant, 835e4644d1c |
+|---|---|---|---|
+| Material | 7 onglets et la puce Ausgabe · Rückgabe | 1 ou 2, selon le groupe de la bande | 9 : Woche (bearbeiten) · Ausgabe · Rückgabe (n) · Verlauf · Bestand & Radar (n) · Material-Lage mit Verbrauch · QR-Verfolgung · Lage & Analyse · Lager-Abgleich · Mietmaterial |
+| Material-QR | 6 | 2 | 6 : Übersicht · Prüfung (n) · Vorschläge (n) · Bericht · Journal · Artikel |
+| Unterkunft | 8 | 1 à 3 | 9 (Postfach en plus) |
+| Fahrgemeinschaft | 5 | 1 ou 2 | 5 |
+| Fuhrpark | 11 écrans dans la bande | 11 | 11, rien à remettre |
+
+Cause : les règles « display:none » par groupe de `src/styles/modulPremium.js` (03.11., bundling des Bereiche) ; retirées. La bande du haut ne change pas. Image : bilder-revenir-1225/reiter-vier-module.jpg.
+
+Semaine en haut, jouée dans chaque onglet de Material (avant, après, retour ; `scripts/josan-handeln-1223/kw-je-reiter.mjs`) : « Woche (bearbeiten) » et « Ausgabe · Rückgabe » changent. Verlauf, Bestand & Radar, Material-Lage, QR-Verfolgung, Lage & Analyse, Lager-Abgleich et Mietmaterial ne changent pas. **C'était exactement pareil le 02.11.**, mesuré sur b75e55d61fa avec les mêmes données : rien n'a été perdu ici. Le Verlauf et la QR-Verfolgung ont leur propre choix de période. Les rendre dépendants de la semaine serait du neuf : au Chef de dire. Unterkunft, Fahrgemeinschaft et Material-QR n'avaient pas de semaine en haut le 02.11. non plus.
