@@ -1,7 +1,7 @@
 // WILY · KURZE AUFTRÄGE, WIE MAN SIE IM BÜRO SAGT (A5, 25.12.2026) — aufgerufen von unterwegs.js (clé `josan:zwilling_eins_1223`). PUR.
 // « joris is wieder gesund ab morgen », « enno zwei tage abfeiern 29 und 30 », « plan raus an alle für kw 53 » werden der Satz, den der Auftrag liest. Der Auftrag behält Karte, Recht und « Ja ».
 // Nichts wird dazuerfunden : fehlt ein Name oder ein Tag, bleibt der Satz, wie er ist. Eine Frage ist nie ein Auftrag.
-import { txt, klein, datumZahlen, maVon, orteImSatz } from "./handelnBueroHilfe.js"; import { personenImSatz } from "./handelnEmpfaenger.js"; import { personalOrdre, tageMitMonat } from "./personalOrdre1224.js";
+import { frageMitten } from "../../lib/assistent/frageMitten1225.js"; import { txt, klein, datumZahlen, maVon, orteImSatz } from "./handelnBueroHilfe.js"; import { personenImSatz } from "./handelnEmpfaenger.js"; import { personalOrdre, tageMitMonat } from "./personalOrdre1224.js";
 import { berlinTag, berlinTagPlus } from "../../lib/dates.js"; import { kurzHaus } from "./kurzHaus1225.js"; import { kurzTaeglich } from "./kurzTaeglich1225.js"; import { kurzBuero } from "./kurzBuero1225.js"; import { geglaettet } from "../../lib/assistent/freieSaetze1225.js"; import { woerterDerWelt } from "../../lib/assistent/faktenraum.js";
 
 const WORT = Object.freeze({ is: "ist", nich: "nicht", net: "nicht", ne: "eine", nem: "einem", nen: "einen", n: "einen", ma: "mal", heut: "heute", sin: "sind", dat: "das", bissl: "etwas" });
@@ -126,7 +126,7 @@ function tageKlar(s, jetzt) {
 const mitTermin = (n, drole, jetzt) => { if (!n || !/^Weise .* eine Aufgabe zu:/u.test(n) || /, bis \S/u.test(n) || (EIGEN[drole] && n.startsWith(`Weise ${EIGEN[drole]} `))) return n; const i = berlinTagPlus(berlinTag(jetzt), 7); return `${n}, bis ${i.slice(8, 10)}.${i.slice(5, 7)}.${i.slice(0, 4)}`; };
 /** Der kurze Satz als ganzer Auftrag ; `null` : keiner von diesen, oder er steht schon so da. */
 export function kurzAuftrag(q, z = {}, { nurNeu = false } = {}) {
-  const roh = ohnePunkt(q), drole = z.kontext && z.kontext.drole; if (!drole || drole === "mitarbeiter" || !roh || roh.length > 260 || FRAGT.test(roh) || /^(?:schick|schreib|sag|weise?|leg|frag|erinner)\S*\b[^:]*:\s/iu.test(roh)) return null;
+  const roh = ohnePunkt(q), drole = z.kontext && z.kontext.drole; if (!drole || drole === "mitarbeiter" || !roh || roh.length > 260 || FRAGT.test(roh) || frageMitten(roh) || /^(?:schick|schreib|sag|weise?|leg|frag|erinner)\S*\b[^:]*:\s/iu.test(roh)) return null;
   const worte = woerterDerWelt(z.welt) || {}, l = maVon(z.welt), namen = new Set(l.flatMap((m) => klein(m && m.name).split(/[\s-]+/u))), s = tageKlar(geglaettet(roh.replace(/^(?:jetzt|gerade|achtung|info|wichtig|kurz)\b[^:]{0,30}:\s+/iu, "").replace(/^((?:bitte\s+)?(?:mach|leg|erstell|bild|stell)[^:]{2,50}?(?:truppe|fahrt|gruppe|fahrgemeinschaft|besatzung)[^:]{0,30}):\s+/iu, "$1, "), worte).replace(/[\p{L}']+/gu, (w) => (namen.has(klein(w)) || !Object.hasOwn(WORT, klein(w)) ? w : WORT[klein(w)])).replace(/\s+/gu, " "), z.jetzt || new Date());
   const neu = NEU(s, l.map((m) => klein(m && m.name))); if (neu) return klein(neu) === klein(roh) ? null : neu;
   const P = personenImSatz(s, l); if (P.mehrdeutig.length) return null; const personen = P.personen.map((x) => x.name), d = { roh, z, drole, personen, p: personen.length === 1 ? personen[0] : "", ort: orteImSatz(s, z.welt)[0] || "" };
