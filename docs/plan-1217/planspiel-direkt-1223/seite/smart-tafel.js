@@ -16,11 +16,13 @@ const SMARTTAFEL = (() => {
   const meins = () => !WERICH || !(ZUSATZ.profil && ZUSATZ.profil.ich) || !!WERICH(), da = () => !!M() && meins(), hier = () => da() && S.modus === 0 && S.ueb && !S.haus && !S.live && !S.folgen && !S.einst && !S.auto && !S.tour && !S.bezug && !S.dos;
   /* ---------- Ein Fall ---------- */
   const teile = d => { const l = [], roh = []; L(d.dinge).filter(x => x.gewaehlt !== false).forEach(({ gewaehlt, ...x }) => { const n = DOSSIER.nrVon(x.id); if (n >= 0) { if (!l.includes(n)) l.push(n); } else roh.push(x); }); return { l, roh }; };
-  const zone = f => { if (!f.dossier) return ''; const { l, roh } = teile(f.dossier); return LOESEN.zone(f.ursache || f.dossier.art, l, null, roh); };
+  /* Ein Schritt ohne eigenen Knopf der App: Führt die Stadt denselben Fall mit demselben Titel, trägt er deren Knopf (FONCTIONS-2, 25.12.2026) */
+  const stadtF = f => { const t = String(f.titel).replace(/\.$/, ''); return hatFall() && FALL.find(q => { try { return String(KLAR.titel(q)).replace(/\.$/, '') === t; } catch (e) { return false; } }) || null; };
+  const zone = f => { if (!f.dossier) { const q = stadtF(f); return q ? ZAHLEN.loesFall(q) : ''; } const { l, roh } = teile(f.dossier); return LOESEN.zone(f.ursache || f.dossier.art, l, null, roh); };
   const frist = d => { const x = d && d.frist && new Date(d.frist.am); if (!x || isNaN(x) || x < new Date()) return ''; const o = { timeZone: 'Europe/Berlin' }, tag = q => q.toLocaleDateString('sv-SE', o), u = x.toLocaleTimeString('de-DE', { ...o, hour: '2-digit', minute: '2-digit' }), h = tag(new Date()), m = tag(new Date(Date.now() + 864e5)); return `bis ${tag(x) === h ? 'heute' : tag(x) === m ? 'morgen' : x.toLocaleDateString('de-DE', { ...o, weekday: 'short', day: '2-digit', month: '2-digit' }).replace('.,', '').replace(',', '')} ${u}`; };
   function fallT(f, i, eng) {
     const d = f.dossier, z = eng ? '' : zone(f), ortT = f.titel.split(':')[0], bis = frist(d), uhr = (/\d\d:\d\d$/.exec(bis) || [''])[0], ort = f.ort.split(' · ').filter((t, j) => !(j === 0 && t === ortT) && !(uhr && t.includes(uhr))).join(' · '), /* der Titel nennt den Ort schon, die Frist die Uhrzeit */ wo = [f.warum && rein(f.warum), ort && rein(ort), bis && `<em>${bis}</em>`].filter(Boolean).join(' · '), kopf = `<i>${i + 1}</i><span><strong>${rein(f.titel)}</strong>${wo ? `<small>${wo}</small>` : ''}</span>`, k = rein(f.id);
-    return `<article class="sm-fall${OFFEN.has(f.id) ? ' auf' : ''}" data-smart="${k}">${d ? `<button class="sm-kopf" data-do="smartAuf:${i}">${kopf}${ico('next')}</button>` : `<div class="sm-kopf">${kopf}</div>`}${z}${z ? `<button class="sm-andere" data-do="smartAndere:${i}" aria-expanded="${OFFEN.has(f.id)}">${OFFEN.has(f.id) ? 'Weniger zeigen' : 'Andere Lösung'}</button>` : ''}</article>`;
+    return `<article class="sm-fall${OFFEN.has(f.id) ? ' auf' : ''}" data-smart="${k}">${d ? `<button class="sm-kopf" data-do="smartAuf:${i}">${kopf}${ico('next')}</button>` : `<div class="sm-kopf">${kopf}</div>`}${z}${z && d ? `<button class="sm-andere" data-do="smartAndere:${i}" aria-expanded="${OFFEN.has(f.id)}">${OFFEN.has(f.id) ? 'Weniger zeigen' : 'Andere Lösung'}</button>` : ''}</article>`;
   }
   /* Was hier gerade geregelt wurde, ist in der Liste der App schon weg. Sein Ergebnis und „Rückgängig“ bleiben zwei Minuten stehen (LOESEN.bleibt). */
   const getan = () => { const jetzt = new Set(faelle().flatMap(f => L(f.dossier && f.dossier.dinge).map(x => x.id))), weg = [...GEZEIGT.values()].flat().filter(id => !jetzt.has(id)); const hier = weg.length ? LOESEN.bleibt(weg, []) : '', schon = new Set(hier ? [...GEZEIGT].filter(([, ids]) => ids.some(id => weg.includes(id)) && LOESEN.bleibt(ids, [])).map(([id]) => id) : []); return hier + fertigT(schon); };
@@ -81,6 +83,11 @@ const SMARTTAFEL = (() => {
   document.addEventListener('input', e => { if (e.target.id === 'smartFrage') TEXT = e.target.value; });
   document.addEventListener('keydown', e => { if (e.target.id === 'smartFrage' && e.key === 'Enter' && !e.isComposing) { e.preventDefault(); e.stopPropagation(); fragWily(e.target.value); } }, true);
   BEW.push(() => { TAFEL.push([hier, tafel]); const t0 = tafelR; tafelR = o => { const r = t0(o); danach(); return r; }; lesen(); });
-  return { faelle: () => faelle().map(f => ({ id: f.id, titel: f.titel, dinge: L(f.dossier && f.dossier.dinge).map(x => ({ id: x.id, tag: x.tag })) })), gewaehlt: () => (S.dos && S.dos.hier) || null, da, offen: () => hier() && !ZU, lesen };
+  /** Was Wily zuerst sagt, solange diese Tafel offen ist: ihr erster Fall mit seinem Knopf, nie ein anderer als der, der darüber steht (FONCTIONS-2, 25.12.2026) */
+  const erste = () => { if (!hier() || ZU) return null; const m = M(), f = faelle()[0], punkt = t => (/[.!?…]$/.test(t) ? t : t + '.'); if (m.stand !== 'da') return null;
+    if (!f) return { titel: [m.titel, m.neben, ...L(m.dann)].filter(Boolean).map(punkt).join(' '), quelle: 'deine Liste in Smart' };
+    const wo = f.ort ? f.ort.split(' · ').filter(x => !f.titel.includes(x)).join(' · ') : '', was = punkt(f.titel + (wo ? ', ' + wo : '')), hilfe = /helfen/.test(m.titel);
+    return { titel: hilfe ? `${m.neben ? punkt(m.neben) + ' ' : ''}${m.titel}: ${was}` : `${punkt(m.titel)} Zuerst: ${was}${m.neben ? ' ' + punkt(m.neben) : ''}`, zone: zone(f), tun: f.dossier ? 'smartAuf:0' : stadtF(f) ? 'fallId:' + stadtF(f).id : '', wort: 'Fall ansehen', quelle: 'deine Liste in Smart' }; };
+  return { erste, faelle: () => faelle().map(f => ({ id: f.id, titel: f.titel, dinge: L(f.dossier && f.dossier.dinge).map(x => ({ id: x.id, tag: x.tag })) })), gewaehlt: () => (S.dos && S.dos.hier) || null, da, offen: () => hier() && !ZU, lesen };
 })();
 window.SMARTTAFEL = SMARTTAFEL;
