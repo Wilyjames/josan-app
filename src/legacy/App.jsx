@@ -263,7 +263,7 @@ import { useWoerterbuch, useBilanzWochen, useDossiers } from "../modules/smart/h
 // (Wortlaut 456 ④).
 import { BILANZ_PROFILE } from "../modules/smart/bilanzRepository.js";
 import BilanzWoche from "../modules/smart/components/BilanzWoche.jsx" ; import WirkungVorab from "../modules/zwillingRegler/vorSpeichern/WirkungVorab.jsx";
-import JosanTiroir from "../modules/smart/components/JosanTiroir.jsx" ; import ImpaktVorschau from "../modules/zwillingRegler/etape5/ImpaktVorschau.jsx"; import FolgenTor from "../modules/zwillingFolgen/FolgenTor.jsx"; import MaZwilling from "../modules/zwillingRegler/raccord7/MaZwilling.jsx";   /* Z1 raccordement 7 (13.12) : aperçu d'impact (Einsatztabelle, Urlaub) et bande du MA, clé zwilling:raccord_7_1213 (AUS : rien rendu, rien lu) */
+import JosanTiroir from "../modules/smart/components/JosanTiroir.jsx" ; import ImpaktVorschau from "../modules/zwillingRegler/etape5/ImpaktVorschau.jsx"; import { folgeFuer, folgeTun } from "../modules/zwillingFolgen/folge.js"; import FolgenTor from "../modules/zwillingFolgen/FolgenTor.jsx"; import MaZwilling from "../modules/zwillingRegler/raccord7/MaZwilling.jsx";   /* Z1 raccordement 7 (13.12) : aperçu d'impact (Einsatztabelle, Urlaub) et bande du MA, clé zwilling:raccord_7_1213 (AUS : rien rendu, rien lu) */
 import { wochenbildFaellig, wocheVon } from "../lib/smart/bilanzWoche.js";
 import { josanZahlHier, tiroirKontext } from "../lib/smart/tiroir.js"; import { ganzOderLetzte, knopfGanz, useZaehlen } from "../modules/zwillingNeu/kern/zahlFertig.js";
 import { planZuruecknehmenTuer } from "../lib/assistent/planZurueck.js"; import { planSchreibGemeldet, planBestaetigungTuer, tauschPlanWeiter } from "../modules/assistent/planBestaetigt.js";   /* n°1021 */
@@ -15545,7 +15545,7 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
   // d'acheter. Apres un succes la clef retombe.
   const invRufRef=useRef(null);
   const invRuf=()=>(invRufRef.current=invRufRef.current||("r-"+Math.random().toString(36).slice(2,12)+"-"+Date.now().toString(36)));
-  const invSpeichern=async()=>{try{await mat.inventarSpeichern({...invForm,clientRequestId:invRuf(),rolle:drole||"",schreibRechte:(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null});toast("✓ "+tt("Artikel gespeichert"));invRufRef.current=null;setInvForm(null);}catch(e){toast(tt(e.message),"err");}};
+  const invSpeichern=async(fo=null)=>{try{await mat.inventarSpeichern({...invForm,clientRequestId:invRuf(),rolle:drole||"",schreibRechte:(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null});toast("✓ "+tt("Artikel gespeichert"));folgeTun(fo);invRufRef.current=null;setInvForm(null);}catch(e){toast(tt(e.message),"err");}};
   // n°391 (29.08) — LA BOÎTE NOMME SA CIBLE ET CE QU'ELLE EMPORTE.
   // Elle ne disait que « Artikel wirklich aus dem Inventar entfernen? » dans
   // un tableau de 25 corbeilles identiques. La portée se calcule AVANT la
@@ -15571,12 +15571,12 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
     // efface une preuve. Tout ce qui part est déjà nommé au-dessus ; ce qui
     // manquait, c'est POURQUOI on l'a voulu — la seule chose qu'un lecteur ne
     // pourra jamais reconstituer six mois plus tard.
-    const rep=await frage({titel:tt("Artikel wirklich aus dem Inventar entfernen?"),
+    const fo=folgeFuer("mat_artikel_weg",{artikelId:r.id},"Löschen"),rep=await frage({folgen:fo,titel:tt("Artikel wirklich aus dem Inventar entfernen?"),
       text:`${r.name} · ${tt("Bestand")} ${r.bestand}${r.einheit?" "+r.einheit:""}`,
       details:zeilen.join("\n"),gefahr:true,okLabel:tt("OK, löschen"),
       eingabe:{label:tt("Grund der Löschung (wird protokolliert)"),pflicht:true}});
     if(!rep||!rep.ok)return;
-    try{await mat.inventarLoeschen(r.id,rep.text,verlaufAkteur()?.name||"Material");toast(tt("Artikel entfernt"));}catch(e){toast(tt(String((e&&e.message)||e)),"err");}};
+    try{await mat.inventarLoeschen(r.id,rep.text,verlaufAkteur()?.name||"Material");toast(tt("Artikel entfernt"));folgeTun(fo);}catch(e){toast(tt(String((e&&e.message)||e)),"err");}};
   // Aperçu intégré (DateiVorschau) — les navigateurs bloquent la navigation
   // vers une data:-URL (onglet blanc) → jamais de window.open ici.
   const[matVorschau,setMatVorschau]=useState(null);
@@ -15860,7 +15860,8 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
             <ZahlFeld className="inp" min="0" nachkomma={0} value={invForm.qrAnzahl??""} placeholder={tt("z. B. 10")} onChange={e=>setInvForm({...invForm,qrAnzahl:e.target.value})}/></label>
         </div>
         <div className="kf-lt-akt" style={{marginTop:8}}>
-          <button className="btn-prim fp-einst-btn" data-anker="material-artikel-anlegen" onClick={invSpeichern}>{tt("Speichern")}</button>
+          {invForm.id&&invForm._basis&&String(invForm.bestand)!==String(invForm._basis.bestand??"")&&String(invForm.bestand).trim()?<FolgenTor geste="haus" folge={folgeFuer("mat_bestand",{artikelId:invForm.id,bestand:invForm.bestand},"Speichern")} onTun={(fo) => {invSpeichern(fo);return true;}}/>:null}
+          <button className="btn-prim fp-einst-btn" data-anker="material-artikel-anlegen" onClick={()=>invSpeichern()}>{tt("Speichern")}</button>
           <button className="btn-ghost sm" onClick={()=>setInvForm(null)}>{tt("Abbrechen")}</button></div>
       </div>}
       {inventar.length?<div className="table-scroll"><table className="tbl">
