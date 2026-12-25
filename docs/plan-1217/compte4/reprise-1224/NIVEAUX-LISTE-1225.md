@@ -1,8 +1,97 @@
 # Niveaux en production, 25.12.2026 (lecture seule, aucune donnée de personne)
 
-## a
-```json
-400 {"message":"Failed to run sql query: ERROR:  42703: column k.titel does not exist\nLINE 1: select a.katalog_id, a.stufe, k.titel, k.modul, k.domaene, public.zwilling_autonomie_grenze(k.id) grenze from public.zwilling_autonomie a join public.zwilling_katalog k on k.id=a.katalog_id where a.stufe=2 or a.katalog_id='bdca9bbecc' order by 4,3\n                                      ^\n"}
+## a · niveau 2 (et la Fahrt bdca9bbecc : DÉJÀ à 4 en production)
+```
+816767e15f | 2 | Grenze 5 | aktion | ablaeufe/lib/zwilling (Katalog) | Nachtrag bei einem Projekt: vom Erkennen bis zur Abrechnung
+570320b9c1 | 2 | Grenze 4 | aktion | ablaeufe/lib/zwilling (Katalog) | Neuer Auftrag: vom Angebot bis zum Baustellenstart (Ergänzung zur Kette)
+4e19221872 | 2 | Grenze 4 | aktion | ablaeufe/lib/zwilling (Katalog) | Projekt-Controlling: Budget, Soll/Ist und Rentabilität
+3a8b9f99c7 | 2 | Grenze 4 | aktion | ablaeufe/lib/zwilling (Katalog) | Großprojekt: Wochenstand und Steuerung
+a833080193 | 2 | Grenze 4 | aktion | kommunikation/notifications | Nachtrag <Nr> genehmigt — abrechenbar
+853c43d63c | 2 | Grenze 4 | entscheidung | kommunikation/notifications | Nachtrag eingereicht: <Nr>
+0f9497ef8b | 2 | Grenze 4 | meldung | kommunikation/notifications | LV-Alarm (Budget fast ausgeschöpft)
+c9b1068d9e | 2 | Grenze 4 | meldung | kommunikation/notifications | Projektierung: Erinnerung / Besetzungsabgleich
+d5dbb5a417 | 2 | Grenze 4 | entscheidung | konformitaet/dokumentation | Schwellen speichern
+6761d90a32 | 2 | Grenze 4 | aktion | konformitaet/dokumentation | Dokumentation herunterladen (PDF / ZIP mit Belegen)
+493fea68a3 | 2 | Grenze 4 | aktion | konformitaet/dokumentation | Für den Auftraggeber (PDF)
+7c1b0325f8 | 2 | Grenze 4 | aktion | konformitaet/dokumentation | Senden an …
+872eb3a926 | 2 | Grenze 4 | aktion | konformitaet/dokumentation | Monat archivieren
+fc586ddb5c | 2 | Grenze 4 | meldung | leistung/lib/entscheidungen.js | LV-Budget fast ausgeschöpft — Nachtrag prüfen
+6d7add5cc7 | 2 | Grenze 4 | aktion | leistung/ln | Nachtrag abrechnen …
+adfcb2da0e | 2 | Grenze 4 | aktion | leistung/projekte | Jetzt versenden (nur freigegebene)
+97d18d708e | 2 | Grenze 4 | aktion | leistung/projekte | Erneut senden (mit Grund)
+7fa320b8b6 | 2 | Grenze 4 | entscheidung | leistung/projekte | Verpasste Termine — Versand nachholen?
+9084a07869 | 2 | Grenze 4 | entscheidung | leistung/projekte | Unterschrift Bauüberwacher vorhanden ✓ (Rücklauf einem LN zuordnen) / Verwerfen
+7291efb3c5 | 2 | Grenze 4 | entscheidung | leistung/projekte | Empfänger, Standardnachricht und Versandplan speichern
+5099db80cb | 2 | Grenze 4 | aktion | leistung/projekte | Absender hinzufügen / aktivieren / abwesend melden / Testmail
+3f0cadfeec | 2 | Grenze 4 | entscheidung | leistung/projekte | LN-Modus (Standard / Infrago Büro), LN-Buchstabe, «Unterschrift vor Freigabe erforderlich» setzen
+e73f5c47b3 | 2 | Grenze 4 | aktion | leistung/projekte | Neues Projekt anlegen (auch aus Plan-Nummern ohne Projekt übernehmen)
+6beb79b3cf | 2 | Grenze 4 | aktion | leistung/projekte | Projekt archivieren / Aus dem Archiv holen
+835fea1b81 | 2 | Grenze 4 | entscheidung | leistung/projekte | Projekt löschen (Wort LÖSCHEN + Grund)
+50ef629914 | 2 | Grenze 4 | aktion | leistung/projekte | Baustelle / A-Nummer dem Projekt zuordnen oder entfernen
+b610deae35 | 2 | Grenze 4 | entscheidung | leistung/projekte | Soll-Stunden, Verkaufspreise, Material-Soll und Budget speichern
+d3544fb8c3 | 2 | Grenze 4 | aktion | leistung/projekte | Ist von Hand korrigieren
+06517ae3b5 | 2 | Grenze 4 | entscheidung | leistung/projekte | Kundenkatalog-Preis je Funktion setzen
+b1f574de96 | 2 | Grenze 4 | aktion | leistung/projekte | Als Nachtrag erfassen (Kandidat Mehrstunden/Budget)
+4d9bd84ed1 | 2 | Grenze 4 | aktion | leistung/projekte | Nachtrag frei erfassen / bearbeiten
+e0af30d848 | 2 | Grenze 4 | aktion | leistung/projekte | Nachtrag zur Prüfung geben
+f56da55361 | 2 | Grenze 4 | aktion | leistung/projekte | Nachtrag einreichen (beim Kunden)
+c28db2ac59 | 2 | Grenze 4 | entscheidung | leistung/projekte | Nachtrag genehmigt (Kunde) / abgelehnt (Kunde) — mit genehmigter Menge
+3df4591396 | 2 | Grenze 4 | aktion | leistung/projekte | Nachtrag abgerechnet (Rechnungs-Nr. Pflicht)
+6b697c96c7 | 2 | Grenze 4 | entscheidung | leistung/projekte | Nachtrag stornieren / zurück zu erfasst
+3c1c852982 | 2 | Grenze 4 | aktion | leistung/projekte | Nachweis anhängen / speichern
+9b8e0ebcc7 | 2 | Grenze 4 | aktion | leistung/projekte | Zahlungseingang erfassen (freiwillig)
+83e1cf3eae | 2 | Grenze 4 | aktion | leistung/projekte | PDF (für den Kunden) erzeugen
+d2b04934e9 | 2 | Grenze 4 | aktion | leistung/projekte | Mehrleistung melden (Menge, Fotos)
+4a6424522d | 2 | Grenze 4 | aktion | leistung/projekte | Als Nachtrag erfassen (gemeldete Mehrleistung übernehmen)
+81f3da902f | 2 | Grenze 4 | entscheidung | leistung/projekte | Mehrleistung bestätigen
+112c60b418 | 2 | Grenze 4 | aktion | leistung/projekte | LN / Nachweis beifügen
+ad9168dc7e | 2 | Grenze 4 | aktion | leistung/projekte | LV importieren (Mengenermittlung xlsx) — Prüfen / Übernehmen
+65f82afde3 | 2 | Grenze 4 | aktion | leistung/projekte | LN speichern (Abruf: LN-Nummer + Mengen je Position)
+a436ffb92a | 2 | Grenze 4 | entscheidung | leistung/projekte | Abruf-Vorschlag aus gesendetem LN übernehmen
+639043d34e | 2 | Grenze 4 | entscheidung | leistung/projekte | Nachtrag beantragen (Los fast ausgeschöpft)
+3dd71b4e9e | 2 | Grenze 4 | aktion | leistung/projekte | Nachtrag LV erfassen (Positionen, Mengen, neue NT-Positionen)
+413f0f6447 | 2 | Grenze 4 | aktion | leistung/projekte | Ins Register übernehmen / PDF
+bbb6f7b758 | 2 | Grenze 4 | aktion | leistung/projekte | LN-Zeile korrigieren / entfernen; Rechnung brutto, Bemerkung eintragen
+9e15cdfdf7 | 2 | Grenze 4 | entscheidung | leistung/projekte | Parameter speichern (Alarmschwellen, Projektende …)
+f877e14838 | 2 | Grenze 4 | meldung | leistung/projekte | LV-Alarm: Handlung (NT-Vorschlag je Position)
+71d12d2f6c | 2 | Grenze 4 | meldung | leistung/projekte | Ungeklärte LN-Zeilen / LN ohne bestimmbares Los klären
+b87759d370 | 2 | Grenze 4 | aktion | leistung/projekte | Machbarkeit prüfen / Variante speichern (mit Grund)
+b265b9521c | 2 | Grenze 4 | entscheidung | leistung/projekte | Unter Bedingungen annehmen / Verwerfen
+42a37ff10b | 2 | Grenze 4 | aktion | leistung/projekte | Akte anlegen / Register setzen / konsolidieren
+8684311cef | 2 | Grenze 4 | aktion | leistung/projekte | Audit-Probe / Audit-Paket vorbereiten
+39f918624a | 2 | Grenze 4 | aktion | leistung/projekte | Abschluss vorbereiten
+67763d35ac | 2 | Grenze 4 | aktion | leistung/projekte | Punkt geprüft («Ich habe diesen Punkt vor Ort geprüft») / Prüfung zurücknehmen
+c7d733be5c | 2 | Grenze 4 | aktion | leistung/projekte | Entwurf in das Baustellen-Postfach legen / Neue Version aus dem aktuellen Plan erzeugen
+66c4797f9d | 2 | Grenze 4 | entscheidung | leistung/projekte | Diese Akte nehmen (Baustelle berührt mehrere Akten) / Akte anlegen und Entwurf erzeugen
+d074bd5e4a | 2 | Grenze 4 | aktion | leistung/projekte | Baustellenkontrolle vorbereiten / herunterladen
+4b664b13a7 | 2 | Grenze 4 | entscheidung | leistung/projekte | Vorlage freigeben / Freigabe zurückziehen (QM-Freigabe)
+bb8cac2e06 | 2 | Grenze 4 | aktion | leistung/projekte | Erfassung speichern (Sicherungskräfte, Bemerkungen, Mängel mit Frist und Verantwortlichem)
+832d2c85f3 | 2 | Grenze 4 | aktion | leistung/projektierung | Sicherungsplan (PDF) einlesen / von Hand erfassen
+a88b7464d6 | 2 | Grenze 4 | entscheidung | leistung/projektierung | Hinweis quittieren (mit Bemerkung) / Quittung zurücknehmen
+1d60410632 | 2 | Grenze 4 | aktion | leistung/projektierung | Dossier korrigieren / Eingabe übernehmen
+9d7f4da8f4 | 2 | Grenze 4 | aktion | leistung/projektierung | Zur Planprüfung geben (Planprüfer wählen)
+c0a4ed0c3b | 2 | Grenze 4 | entscheidung | leistung/projektierung | Planprüfung bestätigen
+03beb571c6 | 2 | Grenze 4 | entscheidung | leistung/projektierung | Zurück an den Planer (mit Grund)
+bfd06620ce | 2 | Grenze 4 | aktion | leistung/projektierung | In den Entwurf zurückholen (mit Grund)
+2c932f0355 | 2 | Grenze 4 | entscheidung | leistung/projektierung | Neue Version anlegen (mit Grund)
+74fc3a2d4b | 2 | Grenze 4 | aktion | leistung/projektierung | Dossier duplizieren (als Vorlage) / löschen
+31f255e1d0 | 2 | Grenze 4 | aktion | leistung/projektierung | Unterschreiben / Unterschrift entfernen
+e1a59bdf5c | 2 | Grenze 4 | aktion | leistung/projektierung | An das Lager melden (Materialbedarf)
+448011314a | 2 | Grenze 4 | aktion | leistung/projektierung | Offene Positionen im Wochenplan anlegen / Schicht(en) im Wochenplan anlegen / In den Wochenplan übernehmen
+54a03d37eb | 2 | Grenze 4 | entscheidung | leistung/projektierung | Vorbelegung aus dem Sicherungsplan geprüft
+22c0501f3d | 2 | Grenze 4 | entscheidung | leistung/projektierung | Material-Vorgaben speichern / Rechenregeln speichern / auf Standard zurücksetzen
+20ec9c726b | 2 | Grenze 4 | aktion | leistung/projektierung | Als neues Dossier übernehmen (Import) / Dossier exportieren
+398e14b27e | 2 | Grenze 4 | aktion | leistung/projektierung | Projektierung herunterladen (PDF) — Dossier, Blatt, Einweisung, Aufbauprotokoll
+4a1f8ba8c2 | 2 | Grenze 4 | meldung | leistung/projektierung | Projektierung fehlt: Sicherungsplan …
+df4db68d75 | 2 | Grenze 4 | meldung | leistung/projektierung | Projektierung noch im Entwurf
+5a1189fdb8 | 2 | Grenze 4 | meldung | leistung/projektierung | Projektierung wartet auf die Planprüfung
+3e2996050e | 2 | Grenze 4 | meldung | leistung/projektierung | Sicherungsplan tritt am … außer Kraft
+77e6bf8e25 | 2 | Grenze 4 | meldung | leistung/projektierung | Schicht außerhalb der Gültigkeit
+bdca9bbecc | 4 | Grenze 4 | entscheidung | ressourcen/fahrgemeinschaft | Fahrt anlegen aus erkanntem Vorschlag
+3d96065cf2 | 2 | Grenze 4 | aktion | terrain/bautagebuch | Bautagebuch speichern (Wetter, Leistung, Behinderungen, Mängel, Fotos, Personal)
+ac83524b58 | 2 | Grenze 4 | meldung | terrain/bautagebuch | Bautagebuch: Behinderung gemeldet (bautagebuch_behinderung)
+14ea195683 | 2 | Grenze 4 | entscheidung | terrain/bautagebuch | Vom Server abgelehnt — Verstanden
+1fdeddccb5 | 2 | Grenze 4 | entscheidung | terrain/bautagebuch | an Auftraggeber freigeben (je Element)
 ```
 
 ## b
