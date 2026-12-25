@@ -19,7 +19,8 @@ export function wohnDing(d) {
   return null;
 }
 const ist = (...a) => (d) => { const x = wohnDing(d); return !!x && a.includes(x.art); };
-const fehlt = (re) => (d) => ist("bedarf", "zeile")(d) && (!txt(d.grund) || !/Es fehlt/u.test(d.grund) || re.test(d.grund));
+/** « bedarf:<Person>:<Baustelle> » gehört u-stamm.js (JUMEAU-3 : Straße, PLZ und Ort einzeln, nie über eine schon gute Adresse) ; hier nur die Zeilen ohne Nummer. Sonst stehen zwei Knöpfe für dieselbe Adresse da. */
+const fehlt = (re) => (d) => ist("bedarf", "zeile")(d) && !/^bedarf:/u.test(txt(d.id)) && (!txt(d.grund) || !/Es fehlt/u.test(d.grund) || re.test(d.grund));
 const args = (dinge, { eingabe = "" } = {}) => ({ dinge: dinge.map((d) => d.id), namen: Object.fromEntries(dinge.filter((d) => txt(d.name)).map((d) => [d.id, txt(d.name)])), eingabe });
 const satz = (s) => () => s, UK = { recht: ["unterkunft"], args, einzeln: true }, ADR = { ursache: "adresse", args, einzeln: true, nurEinzeln: true };
 const ADRESSE = { art: "text", wort: "Straße, PLZ und Ort" };
@@ -36,5 +37,5 @@ export const LOESUNGEN = Object.freeze([
   { ursache: "fahrt", recht: ["fahrgemeinschaft"], args, einzeln: true, nurEinzeln: true, id: "fahrt-fahrer", passt: ist("fahrt"), haupt: false, porte: WF_TUER.FAHRER, eingabe: { art: "wahl", wort: "Wer fährt?", quelle: WF_TUER.FAHRER_WAHL }, knopf: satz("Fahrer wählen"), wirkung: satz("Trägt die Fahrt ein. Wer an diesem Tag dort arbeitet und noch keine Fahrt hat, fährt mit, bis das Auto voll ist.") },
 
   { ...ADR, id: "adresse-baustelle", passt: fehlt(/Baustelle/u), kann: WF_TUER.ORT_KANN, recht: null, darf: (wer) => darfBaustellenAdresseBearbeiten(wer && wer.drole), haupt: true, porte: WF_TUER.ORT, eingabe: ADRESSE, knopf: satz("Adresse der Baustelle eintragen"), kurz: "Adresse der Baustelle", wirkung: satz("Gilt für alle, die dort eingeplant sind. Danach rechnet die App, wer ein Bett braucht.") },
-  { ...ADR, id: "adresse-person", passt: fehlt(/Startadresse/u), kann: WF_TUER.START_KANN, recht: null, darf: (wer) => stammGruppeDarf("mitarbeiter", wer && wer.drole, (wer && wer.schreibRechte) || undefined), haupt: true, porte: WF_TUER.START, eingabe: ADRESSE, knopf: satz("Startadresse eintragen"), kurz: "Startadresse", wirkung: satz("Von hier fährt die Person los. Danach rechnet die App, ob sie ein Bett braucht.") },
+  { ...ADR, id: "adresse-start", passt: fehlt(/Startadresse/u), kann: WF_TUER.START_KANN, recht: null, darf: (wer) => stammGruppeDarf("mitarbeiter", wer && wer.drole, (wer && wer.schreibRechte) || undefined), haupt: true, porte: WF_TUER.START, eingabe: ADRESSE, knopf: satz("Startadresse eintragen"), kurz: "Startadresse", wirkung: satz("Von hier fährt die Person los. Danach rechnet die App, ob sie ein Bett braucht.") },
 ]);

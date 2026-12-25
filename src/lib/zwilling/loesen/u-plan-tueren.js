@@ -108,7 +108,7 @@ async function erinnertZurueck({ dinge, glocken, ts, wochen }, wer, H) {
 /** War der Plan noch gar nicht draußen, hilft keine Erinnerung : dann geht er mit demselben Druck raus, und die Person kann zusagen. */
 async function erinnernOderSenden(a, wer, H) {
   const r = await erinnern(a, wer, H); if (r.getan.length || !darf("plan", wer)) return r; const l = await ohneZusage(a, wer, H), d = l ? L(a.dinge).filter((id) => !l.je.has(id) && l.ungesendet.has(id) && !zusageDing(id).alle) : []; if (!d.length) return r;
-  const s = await senden({ dinge: d, namen: a.namen }, wer, H); return s.getan.length ? { ...s, nicht: [...s.nicht, ...r.nicht.filter(([id]) => !d.includes(id))], text: s.text.replace(/^Plan an/u, "Der Plan fehlte noch: an") } : r;
+  const s = await senden({ dinge: d, namen: a.namen }, wer, H); return s.getan.length ? { ...s, worte: Object.fromEntries(s.getan.map((id) => [id, "Plan gesendet"])), nicht: [...s.nicht, ...r.nicht.filter(([id]) => !d.includes(id))], text: s.text.replace(/^Plan an/u, "Der Plan fehlte noch: an") } : r;
 }
 async function bestaetigen(a, wer, H) {
   if (!darf("bestaetigung", wer)) return nichts(a.dinge, KEIN_RECHT); const r = await ohneZusage(a, wer, H, { vergangen: true }); if (!r) return nichts(a.dinge, UNGELESEN);
