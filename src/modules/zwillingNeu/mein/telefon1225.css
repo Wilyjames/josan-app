@@ -10,11 +10,11 @@
 .zn[data-schirm=mein]:not(#_):not(#_) .zn-rolle .zn-zeile-text small b{font-weight:var(--jo-ruhig)}
 .zn[data-schirm=mein]:not(#_):not(#_) .zn-rolle .zn-zeile>.loes:is(:not(.fertig):not(:has(form,.loes-feld,.loes-w))){grid-column:2;max-width:none;margin:0;justify-items:stretch}
 .zn[data-schirm=mein]:not(#_):not(#_) .zn-rolle .zn-zeile>.loes .loes-haupt{width:100%}
-.zn[data-schirm=mein]:not(#_):not(#_) .zn-rolle .zn-zeile :is(.zn-knopf,.loes-ja):not([data-art=haupt]){width:100%;max-width:9.5rem;min-height:var(--jo-knopf);padding:.25rem .75rem;border:1px solid var(--jo-kontur);border-radius:var(--jo-r);background:none;box-shadow:none;color:var(--jo-tinte);font-size:var(--jo-14);font-weight:var(--jo-fest);white-space:normal}
+.zn[data-schirm=mein]:not(#_):not(#_) .zn-rolle .zn-zeile :is(.zn-knopf,.loes-ja):not(:where(.zn-blatt *)):not([data-art=haupt]){width:100%;max-width:9.5rem;min-height:var(--jo-knopf);padding:.25rem .75rem;border:1px solid var(--jo-kontur);border-radius:var(--jo-r);background:none;box-shadow:none;color:var(--jo-tinte);font-size:var(--jo-14);font-weight:var(--jo-fest);white-space:normal}
 }
 /* große Schrift auf schmalem Glas : der Knopf nimmt die Zeile darunter, überall gleich */
 @media screen and (max-width:40rem){@container zn (max-width:20em){
 .zn[data-schirm=mein]:not(#_):not(#_) .zn-rolle .zn-zeile:not(#_){grid-template-columns:minmax(0,1fr);gap:.5rem 0}
 .zn[data-schirm=mein]:not(#_):not(#_) .zn-rolle .zn-zeile>.loes:not(#_):not(#_){grid-column:1}
-.zn[data-schirm=mein]:not(#_):not(#_) .zn-rolle .zn-zeile :is(.zn-knopf,.loes-ja):not(#_){max-width:none}
+.zn[data-schirm=mein]:not(#_):not(#_) .zn-rolle .zn-zeile :is(.zn-knopf,.loes-ja):not(:where(.zn-blatt *)):not(#_){max-width:none}
 }}

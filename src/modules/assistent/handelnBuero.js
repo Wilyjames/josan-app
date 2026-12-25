@@ -6,7 +6,7 @@
 //  Pas lu n'est pas « rien » : c'est dit, et rien ne part. L'échelle d'autonomie reste devant : sous sa Stufe, Josan prépare seulement.
 //  Le plan : Josan passe la phrase au Planungsassistent (planenSmart), qui calcule, montre et demande le oui ; pas de second moteur ici.
 // ============================================================
-import { nurMitKonto } from "./voll1224/kontoDa1225.js"; import { einmalLesen } from "./fehltKnopf1225.js"; import { gehoertIhm } from "./voll1224/gestenSperre1225.js"; import { ausNebensatz } from "./ausNebensatz1225.js"; import { ersatzFragen } from "./voll1224/planWorte.js";
+import { fremdePlanung } from "./voll1224/nurVorschlag1225.js"; import { nurMitKonto } from "./voll1224/kontoDa1225.js"; import { einmalLesen } from "./fehltKnopf1225.js"; import { gehoertIhm } from "./voll1224/gestenSperre1225.js"; import { ausNebensatz } from "./ausNebensatz1225.js"; import { ersatzFragen } from "./voll1224/planWorte.js";
 import { dasMerken, dasBekannt } from "../../lib/assistent/dasBezug1224.js";
 import { kontoHandelnAn } from "./handelnKonto.js";
 import { personenImSatz, wocheFinden } from "./handelnEmpfaenger.js";
@@ -279,8 +279,8 @@ function bueroFuerMa(satz) {
 const EMPFAENGER = new Set(["ist", "beleg", "ln", "rueckgabe"]);
 /** « … aus dem Plan. » se lit comme « … aus dem Plan » ; le point d'une date (« am 28.12. ») et la fin d'un texte après « : » restent. */
 const ohneSchlusspunkt = (s) => (/:\s/u.test(s) || /\d\.\s*$/u.test(s) ? s : s.replace(/[\s.!]+$/u, ""));
-/** « Kopier die KW 52 nach KW 53 » : der Plan kopiert um sieben Tage (`copyWeek`), und nie in eine Woche, die es schon gibt. Rend die KW, die schon da ist, sonst `null`. */
-function kopieZielDa(satz, w, welt) { const n = [...satz.matchAll(/\bkw\s*(\d{1,2})\b/giu)].map((m) => Number(m[1])), da = w && wocheFinden(welt, { kw: n.length > 1 ? n[1] : -1 }), i = (x) => Date.parse(String(x.monday)) / 864e5; return da && da !== w && Math.abs(i(da) - i(w) - 7) < 0.2 ? kwVon(da) : null; }
+/** « Kopier die KW 52 nach KW 53 », « Kopiere die Woche 52 auf die nächste » : der Plan kopiert um sieben Tage (`copyWeek`), und nie in eine Woche, die es schon gibt. Rend die KW, die schon da ist, sonst `null`. */
+function kopieZielDa(satz, w, welt) { const n = [...satz.matchAll(/\b(?:kw|woche)\s*(\d{1,2})\b/giu)].map((m) => Number(m[1])), i = (x) => Date.parse(String(x && x.monday)) / 864e5, da = w && ((welt && welt.data && welt.data.weeks) || []).find((x) => Math.abs(i(x) - i(w) - 7) < 0.2); return da && (n.length < 2 || n[1] === Number(kwVon(da))) ? kwVon(da) : null; }
 /** Première passe, synchrone. `null` : une autre phrase, ou AUS. */
 export function bueroBefehl(roh, { welt = null, kontext = null, jetzt = new Date() } = {}) {
   if (!kontoHandelnAn() || !kontext || /^\s*⇢/u.test(String(roh || ""))) return null; if (!kontext.drole) { if (!welt || !welt.ma) return null; const m = maSatzAufDeutsch(roh), sm = datumZahlen(m || roh); return maBefehl(sm, { welt }, { STUFE, VERLAUF }) || bueroFuerMa(sm); }   // l'app du Mitarbeiter : ses gestes à lui, pour lui
@@ -318,7 +318,7 @@ export async function bueroLesen(befehl, { welt = null, kontext = null, jetzt = 
   const g = GESTEN.find((x) => x.id === b.id) || MA_GESTEN.find((x) => x.id === b.id) || (b.id === "plan-fremd" ? PLAN_GESTE : undefined); const autonomie = (befehl.pruefungen || []).filter((p) => p && p.art === "autonomie");
   const nurVorbereitet = !befehl.auftrag || /:vorbereitet$/.test(txt(befehl.auftrag.id));
   let r;
-  if (b.fremd) r = { halt: "Das gehört nicht zu deinem Bereich.", weiter: weitergeben(g, { satz: b.satz, kontext, jetzt }) };
+  if (b.fremd) r = { halt: "Das gehört nicht zu deinem Bereich.", weiter: fremdePlanung(b.id, { satz: b.satz, kontext, jetzt }) || weitergeben(g, { satz: b.satz, kontext, jetzt }) };
   else if (b.unklar || b.zu) r = { halt: b.zu || unbekanntText(b.unklar) };
   else {
     const lies = async () => { try { return await g.lesen({ satz: b.satz, welt, kontext, jetzt, lesen: { ...STANDARD_LESEN, ...(lesen || {}) } }); } catch { return { halt: NICHT_GELESEN }; } }; r = await lies();

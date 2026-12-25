@@ -56,3 +56,22 @@ describe("zweite Prüfung von Z0 (25.12.)", () => {
   it.each([["Ich habe mein Passwort vergessen", "chefin", "koo-f7"], ["Wer hat noch keine Stunden eingetragen?", "lohn", "lohn-f4"], ["Sind bei Max Muster die Pausen erfasst?", "lohn", "koo-f7"], ["Wo fehlt noch ein Attest?", "verwaltung", "pers-f22"]])("%s (%s)", (s, p, soll) => expect(id(s, p)).toBe(soll));
   it("« stimmt das am Dienstag mit den Stunden » meint den vergangenen Dienstag", async () => { const { VORBEI } = await import("../../lib/assistent/wissen/fragen/erkennen.js"); expect(VORBEI.test("stimmt das am dienstag mit den elf stunden")).toBe(true); });
 });
+describe("siebte Reihe (S1, 25.12.) : nach 74 neuen Sätzen", () => {
+  it.each([["Fehlen am Dienstag Sicherungsposten?", "einsatzleiter", "plan-f6"], ["Wer ist nächste Woche überhaupt nicht eingeteilt?", "einsatzleiter", "plan-f2"], ["Wie viele Nächte hatte Max Muster im November?", "lohn", "plan-f9"], ["Was macht mein Team am Montag?", "teamleiter", "frei-f1"], ["Welcher Schein fehlt noch vom Dienstag?", "teamleiter", "ln-f1"], ["Welchen Wagen nehmen wir morgen?", "teamleiter", "fg-f1"],
+    ["Muss ich noch wem antworten?", "chefin", "kom-f2"], ["Welche Leute haben im November wenig gearbeitet?", "chefin", "plan-f18"], ["Auf welchem Projekt fehlt Personal, fehlen Leute?", "projektmanager", "plan-f6"], ["Gibt es etwas, das ich vor Neujahr klären muss?", "chefin", "koo-f4"], ["Ich habe mein Passwort vergessen", "teamleiter", "koo-f7"]])("%s (%s)", (s, p, soll) => expect(id(s, p)).toBe(soll));
+  it("« weniger als im letzten Monat » bleibt ein Vergleich", async () => { const { unterwegs } = await import("../../modules/assistent/unterwegs.js"); const r = unterwegs("Wer bekommt weniger als im letzten Monat?", { kontext: { drole: "lohn" }, welt: { data: { stammdaten: { mitarbeiter: [] }, weeks: [] } }, faden: [], jetzt: new Date("2026-12-24T09:00:00Z"), ordre: () => false }); expect(String((r || {}).satz || "")).not.toContain("November"); });
+});
+describe("achte Reihe (S1, 25.12. mittags) : nach 82 neuen Sätzen, davon 27 daneben", () => {
+  it.each([["Steht die Firma gut da, läuft es rund?", "chefin", "plan-f28"], ["Was ist im November übrig geblieben?", "chefin", "wi-f34"], ["Gibt es am Freitag noch jemanden als BÜP?", "einsatzleiter", "plan-f29"], ["Ist die nächste Woche schon verschickt?", "einsatzleiter", "plan-f24"],
+    ["Wie viele sind morgen im Einsatz?", "chefin", "frei-f1"], ["Wo hakt es am Dienstag?", "einsatzleiter", "plan-f28"], ["Wer hat den Dienstplan nicht aufgemacht?", "einsatzleiter", "plan-f4"], ["Wer tritt morgen bei mir an?", "teamleiter", "frei-f1"], ["Wie lange war Max Muster gestern da?", "einsatzleiter", "plan-f12"],
+    ["Wo sind unsere Funken?", "material", "mat-f12"], ["Ist beim Sprit etwas verdächtig?", "kraftstoff", "fuel-f5"], ["Welche Baustelle verbraucht die meisten Stunden?", "statistiker", "frei-f1"], ["Warum stocken die Nachweise, wo klemmt es?", "lnb", "ln-f1"], ["Reichen die Wagen am Montag?", "fuhrpark", "fz-f1"], ["Wer ist am Montag ohne Zimmer?", "unterkunft", "unt-f1"]])("%s (%s)", (s, p, soll) => { expect(id(s, p)).toBe(soll); });
+  it("dieselben Wörter für etwas anderes bleiben draußen", () => {
+    for (const [s, p, nicht] of [["Ist die Rechnung schon raus?", "chefin", "plan-f24"], ["Wie viel Material ist heute draußen?", "einsatzleiter", "frei-f1"], ["Reicht das Material am Montag?", "fuhrpark", "fz-f1"], ["Welches Zimmer fehlt noch auf Problem?", "unterkunft", "unt-f1"]]) expect([s, id(s, p)]).not.toEqual([s, nicht]);
+  });
+  it("Aussagen, aus denen eine richtige Karte wird", async () => {
+    const { klartext } = await import("../../modules/assistent/voll1224/klartext1225.js"), z = (drole) => ({ kontext: { drole }, jetzt: new Date("2026-12-25T09:00:00Z"), welt: { data: { stammdaten: { mitarbeiter: W.personen.map((name, i) => ({ id: "m" + i, name })) }, weeks: [{ monday: "2026-12-20T23:00:00Z", blocks: W.baustellen.map((t) => ({ titles: [t], days: [], pers: [] })) }] } } });
+    expect(klartext("Eva braucht noch Spritgeld", z("kraftstoff"))).toBe("Bereite eine Tankanfrage für Eva Beispiel vor");
+    expect(klartext("Wir sind in Musterstadt fertig und machen Feierabend", z("teamleiter"))).toMatch(/^Schick der Einsatzleitung eine Nachricht: Wir sind in Musterstadt Gbf fertig/);
+    expect(klartext("Gib Max Muster 3 Paar Handschuhe aus", z("verwaltung"))).toContain("3 Handschuhe");
+  });
+});
