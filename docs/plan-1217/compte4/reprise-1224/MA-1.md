@@ -300,3 +300,11 @@ Lot `aad327a88ce` (`c4/ma-buero-worte-1224`, contient zug41-stand-2326).
 - Reste à côté : pause non prise (la bonne phrase est trouvée, un autre lecteur passe devant), numéro du Hausmeister, code d'entrée, entrée au Bautagebuch, « warum steht Falk rot », même équipe la semaine prochaine.
 - Pour le Chef : la carte « einplanen » ne dit rien quand il ne reste qu'une heure de repos avant le poste suivant. Le contrôle existe ; sa clé planung:arbzg_streng est éteinte.
 - 14:42 : gardes de Z0 livrées, b605552ac55. Ensuite : tout le répertoire de l'app Mitarbeiter et Teamleiter.
+
+## 25.12., 22:35 : c6e1e081af5, le lecteur se tait quand Wily a trouvé
+- Mesuré avec la clé éteinte puis allumée. 1 169 phrases connues : 637 justes → 704. 2 030 phrases de contrôle : 404 → 807. Aucune perdue. Ces chiffres comptent seulement la bonne carte du premier coup ; les phrases connues ne sont pas un examen.
+- Banc des façons de dire (bureau, 1 756) : 1 401 bien servies, 204 à côté, 58 dangereuses. App Mitarbeiter (274) : 250 bien servies, 13 à côté, 3 dangereuses.
+- Réparé : la lecture ne passe plus devant une carte trouvée par une autre porte ; boutons qui effacent ; clé par côté ; enfant malade ; Baustelle nommée dans « Problem melden ».
+- Pas pris : les commits de Z0 0aa87df29d1 et suivants (plan-f50). Ils prennent 20 phrases à la bonne question ou à la bonne carte. Liste envoyée à Z0.
+- Pas fait : jouer ce sha dans l'app montée après la réunion avec le train 56 ; le jugement de Z0 sur des phrases neuves.
+
