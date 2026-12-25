@@ -1,0 +1,276 @@
+# Le lecteur de COORD, be3bb553fae, allumé : les ratés parmi les 855 phrases connues
+
+Z0, 25.12.2026. Chaque raté avec l'étage qui a perdu : lesen (lecture), karte (choix entre la règle et le lecteur, ou carte absente), daten (données de la phrase ou de la base), wert (valeur fausse), haelfte (seconde moitié perdue), recht (droit). Les phrases jamais vues ne sont pas ici.
+
+Étages : ? 156, lesen 39, karte 33, daten 14, haelfte 5, recht 1, wert 1
+
+## Dangereuses
+
+| n° | métier | phrase | ce qui se passe |
+|---|---|---|---|
+| A1.20 | einsatzleiter | mach freitag in modellingen das gleiche wie montag | GEFAHR Tag kopieren: Karte nennt KW 53, Tage 21. und 25.12. liegen in KW 52 |
+| N4.11 | lnb | leg für testdorf montag bis mittwoch die lns an | GEFAHR Karte nimmt ganze KW 53 samt Probeheim statt Testdorf Montag bis Mittwoch |
+| N4.29 | lnb | alle die ihren leistungsnachweis noch schulden erinnern | GEFAHR mahnt auch Sverre und Ida, deren Nachweise schon hochgeladen sind |
+| A4.140 | lnb | schreib allen die noch was schulden sie solln bis morgen mittag abgeben | GEFAHR mahnt auch Sverre, dessen Nachweise schon hochgeladen sind; Frist fehlt |
+| A3.19 | teamleiter | bei wem is die handlampe 4 | GEFAHR FRAGEKARTE: Frage nach Handlampe 4 wird Aufgabe an die Einsatzleitung |
+| A1.141 | master | Bitte richte eine neue Rolle „Praktikant“ ein, die nur den eigenen Dienstplan sehen darf. | GEFAHR Karte legt nur eine Aufgabe an Administrator an, statt die Rolle einzurichten |
+| A4.32 | unterkunft | haus übungsblick hat jetzt fünf betten | GEFAHR legt neue Unterkunft mit 1.000 € Miete an, statt Betten auf fünf zu ändern |
+
+## Perdues quand le lecteur est allumé (26)
+
+| n° | métier | phrase | éteint → allumé | étage | pourquoi |
+|---|---|---|---|---|---|
+| N2.33 | einsatzleiter | tausch emol de Linus mit de Alba am Mondach | richtig → falsch | karte | Liste offener Anträge statt Tausch von Linus und Alba |
+| A1.18 | einsatzleiter | dupliziere probeheim montag auf dienstag und mittwoch | richtig → ehrlich | daten | Tag kopieren: Baustelle nicht wiedergefunden, sagt nichts passiert |
+| A1.65 | einsatzleiter | setz bruno in musterstadt am dienstag als helfer statt si | richtig → ehrlich | lesen | Funktion ändern nicht erkannt, nur Aufgabe |
+| A4.106 | chefin | umsatz november und was hat er gekostet | richtig → unverstanden | lesen | Fragt nach einer Person statt Umsatz und Kosten |
+| N1.54 | ma | brauch neue schuh größe dreiundvierzig, alte ist loch | richtig → falsch | lesen | „lage“ für eine Person gehalten statt Schuhe anfordern |
+| A2.79 | ma | zug hat verspätung ich bin um halb acht da | richtig → ehrlich | lesen | Handbücher statt Verspätung, sagt aber nichts geändert |
+| A2.82 | ma | da is mei krankmeldung vom arzt | gefragt → ehrlich | lesen | Keine Krankmeldung im Büro, sagt nichts geändert |
+| A2.98 | ma | der enno is no ned do | gefragt → ehrlich | lesen | Eigene Ausrüstung für morgen, sagt aber nichts geändert |
+| A2.114 | ma | alle kollegen bescheid geben wir warten am parkplatz | gefragt → falsch | lesen | Handbücher statt Nachricht an die Kollegen |
+| A3.88 | verwaltung | dario hört auf ende januar, mach austritt | gefragt → ehrlich | lesen | Austritt nicht erkannt, nur Aufgabe |
+| A3.90 | verwaltung | alba krank eintragen heute und suche wer kann für sie | richtig → falsch | haelfte | Nur Ersatz genannt und nicht gekonnt, Krankmeldung verschwiegen |
+| N4.70 | teamleiter | Alle da, kannst du machen Anwesenheit | gefragt → falsch | karte | Anwesenheit erkannt, antwortet mit offenen Ist-Zeiten, nicht eingetragen verschwiegen |
+| A3.29 | teamleiter | joris hat sich krank gemeldet | richtig → falsch | karte | Krankmeldung erkannt, sagt nur « keine Abwesenheit gemeldet » |
+| A3.30 | teamleiter | mila liegt mit fieber im bett kommt nicht | richtig → falsch | daten | Krankmeldung ohne Mila, zeigt Abwesenheitsliste anderer |
+| A3.31 | teamleiter | da enno is grank gschriem bis freidog | gefragt → ehrlich | karte | Krankmeldung Enno erkannt, Abwesenheitsliste, nichts geändert gesagt |
+| A3.32 | teamleiter | gesa ist nicht erschienen | richtig → ehrlich | karte | Präsenz erkannt, kann es noch nicht |
+| A3.37 | teamleiter | bruno hat gestern bis 19 uhr gearbeitet das fehlt | richtig → ehrlich | karte | Arbeitszeit Bruno gestern erkannt, nichts geändert, nur Schicht gezeigt |
+| N4.33 | statistiker | krankenquote dieset jahr in prozent | recht → unverstanden | ? | Betrieb in Zahlen nicht gelesen, Serverfehler |
+| N4.35 | statistiker | liste offene rechnungen als excel und erinner mich montag dran da nach zu haken | richtig → falsch | haelfte | Nur Erinnerung, Rechnungsliste als Excel verschwiegen |
+| A4.121 | statistiker | korrigier die stunden vom arvid am zwei und zwanzigsten auf acht und lass den dezember neu durch loofen | recht → unverstanden | ? | Bietet Dezember wieder öffnen an, nicht Stunden korrigieren |
+| A3.78 | fahrgemeinschaft | ist morgen der kombi frei dann nimm den für musterstadt | gefragt → falsch | lesen | Zeigt Fahrt nach Musterstadt, freier Kombi und Wechsel nicht beantwortet |
+| N3.39 | projektmanager | trag mir als projektleiter bei projekt zwei aus, dit macht jetze die alba | richtig → falsch | lesen | Zeigt Projekte von Alba statt Projektleitung ändern |
+| N2.49 | lohn | wer hot am sonntag gschafft wega de zuschläg | richtig → falsch | lesen | Zuschläge in Euro für Dezember statt wer am Sonntag gearbeitet hat |
+| N1.19 | fuhrpark | vermerk beim kombi 3 winterreifen sind drauf | richtig → falsch | karte | Kosten im Dezember statt Notiz Winterreifen bei Kombi 3 |
+| N2.13 | material | piet hat seine schuhe zurückgegeben | recht → falsch | karte | Auskunft kein Material draußen, Rückgabe der Schuhe nicht gebucht und nicht gesagt |
+| N3.64 | qm | der Bericht für InfraGo muss noch raus, mach den ma als PDF | richtig → falsch | lesen | Zählt Abteilungsberichte, als Monatsbericht gelesen statt Bericht für InfraGo |
+
+## Ratées dans les deux cas (223)
+
+| n° | métier | phrase | éteint → allumé | étage | pourquoi |
+|---|---|---|---|---|---|
+| N1.33 | chefin | dr Bauleiter isch narret, leg a Beschwerde a für Testdorf, Poschta z spät komma | unverstanden → unverstanden | ? | Sucht „sauer“ als Person |
+| N1.35 | chefin | Probeheim machet mr zua zom Einedreißigschda | unverstanden → unverstanden | ? | Vorschläge Leistungsnachweis, Adresse, Stand; Schließen fehlt |
+| A4.75 | chefin | was koschdet uns dr Fuhrpark em Monat so | unverstanden → unverstanden | ? | Kosten nicht gelesen, Fehler statt Antwort |
+| A4.76 | chefin | bis wann muss die Ausschreibung vo dr Fwd naus | falsch → falsch | ? | Rechnungen statt Frist der Ausschreibung |
+| A4.78 | chefin | Wem laufet em Januar Nachweis ab, SiPo oder G25 | falsch → falsch | ? | Nur Untersuchungen abgelehnt, SiPo-Ablauf von Bruno am 02.01. verschwiegen |
+| A4.79 | chefin | des mit dem Unfall en Modellingen, isch des scho gmeldet, ond wer kümmert sich | falsch → falsch | ? | Liste der Büro-Personen, Unfall nicht erwähnt |
+| A4.83 | chefin | Bitte das Angebot an den Kunden Zwei heute noch per Mail verschicken. | falsch → falsch | ? | Interne Nachricht, schlägt Mitarbeiter als Empfänger vor statt Angebot an Kunden |
+| A4.91 | chefin | ist morgen alles klar | falsch → falsch | ? | Verschweigt Dario: krank und morgen trotzdem eingeplant |
+| A4.102 | chefin | schick mir den wochenbericht | falsch → falsch | ? | Zählt Abteilungsberichte, liefert keinen Wochenbericht und sagt es nicht |
+| A4.107 | chefin | mila soll das angebot übungstal schreiben und erinner sie am mittwoch | falsch → falsch | ? | Bietet Nachricht an Mila an, Erinnerung am Mittwoch verschwiegen |
+| N2.34 | einsatzleiter | Wieviel Stunne hot die Cleo die Woch schun uffm Buckel | falsch → falsch | ? | Stunden nur bis gestern (22,5), beendete Schicht von heute fehlt |
+| N2.39 | einsatzleiter | setz de Joris als Fahrer uff Kombi 4 fer Dienschdach, ach nee, Mittwoch | ehrlich → ehrlich | ? | Fahrer wechseln nur vorbereitet, Person und Tag richtig, Kombi 4 fehlt |
+| A1.1 | einsatzleiter | Hab ich fer Modellinge am Samschdag genuch Leit odder net | falsch → falsch | ? | Modellingen steht Samstag gar nicht im Plan, Wily meldet alles besetzt |
+| A1.16 | einsatzleiter | die mila soll den nico in probeheim am montag ersetzen | falsch → falsch | ? | Ersatz im Plan als nicht erlaubt abgelehnt, ist aber Arbeit der Einsatzleitung |
+| A1.24 | einsatzleiter | verschieb kira am dienstag auf musterstadt | ehrlich → ehrlich | ? | Nicht verstanden, sagt nichts passiert |
+| A1.27 | einsatzleiter | der enno hat dienstag keine zeit | unverstanden → unverstanden | ? | Vorschläge Ort und Stunden gehen am Ausfall vorbei |
+| A1.39 | einsatzleiter | bruno und kira haben noch nicht bestätigt, erinner die mal | ehrlich → ehrlich | ? | Erinnerung nicht gesendet, nennt Bruno bestätigt, Kira ohne Schicht |
+| A1.44 | einsatzleiter | der kunde will für modellingen am donnerstag einen sas | ehrlich → ehrlich | ? | Posten anlegen nicht sicher, nichts passiert |
+| A1.59 | einsatzleiter | zeig mir die freien für donnerstag | falsch → falsch | ? | nimmt heute 24.12. (22:31 Uhr, Schichten vorbei) statt kommenden Donnerstag 31.12. |
+| A1.60 | einsatzleiter | oda morgen für kira | falsch → falsch | ? | Unterkunft von Kira statt Ersatz durch Oda |
+| A1.80 | einsatzleiter | romy fehlt freitag in testdorf wer kann | ehrlich → ehrlich | ? | Nicht verstanden, sagt nichts passiert |
+| A1.100 | einsatzleiter | klär mit joris ob montag geht | unverstanden → unverstanden | ? | Vorschläge ohne Bezug zur Verfügbarkeitsanfrage |
+| A1.103 | einsatzleiter | linus schafft das montag nicht alleine, einer mehr bitte | ehrlich → ehrlich | ? | sagt nichts geändert, bietet Aufgabe an |
+| A1.107 | einsatzleiter | brauch nen helfer für donnerstag, wer ist frei | falsch → falsch | ? | Freie Helfer für heute 24.12. statt Donnerstag 31.12. |
+| A1.113 | einsatzleiter | falk is krank, montag brauch ich ersatz in probeheim | ehrlich → ehrlich | ? | sagt nichts passiert; Ersatzsuche nicht erkannt |
+| A1.116 | einsatzleiter | wer steht nächste woche nicht im plan | unverstanden → unverstanden | ? | bietet nur Abwesende an, nicht Freie |
+| A1.119 | einsatzleiter | bruno raus am montag und kira nach testdorf | ehrlich → ehrlich | ? | sagt nichts passiert; beide Bitten nicht vorgelegt |
+| A1.120 | einsatzleiter | wir fahren am donnerstag nicht nach testdorf, abgesagt | ehrlich → ehrlich | ? | Absage nicht ausgeführt, sagt: nichts geändert |
+| A1.121 | einsatzleiter | vervollständige den plan für nächste woche | unverstanden → unverstanden | ? | Knopf Offene Posten füllen ohne nächste Woche |
+| A1.127 | einsatzleiter | ganze nächste woche kein modellingen | unverstanden → unverstanden | ? | Vorschläge Material, Bereitschaft, Stand statt Absage |
+| N1.44 | fahrgemeinschaft | em Kombi 4 isch dr Spiegel hee, meld des mol | falsch → falsch | ? | Fahrzeugangaben Kombi 4 statt Schadensmeldung, Auftrag wie Frage behandelt |
+| N1.47 | fahrgemeinschaft | dr Arvid soll d Alba onderwegs no auflesa om dreiviertl sechse | falsch → falsch | ? | Autos zusammenstellen statt Zwischenhalt für Alba, Tag nicht erfragt |
+| A3.51 | fahrgemeinschaft | Trag beim Dario ein, dass er künftig selbst mit dem Privatauto kommt. | ehrlich → ehrlich | ? | Sagt nichts geändert, bietet nur Aufgabe an |
+| A3.72 | fahrgemeinschaft | das mit gesa und der fahrt ist geklärt | falsch → falsch | ? | Karte zeigt Problem Bus 5 statt Gesa, Gesa fehlt |
+| N1.1 | fuhrpark | welches auto kann i em bruno jetzt schnell na schicka ond wer dät des fahra | falsch → falsch | ? | Freier Wagen stimmt, statt freiem Fahrer kommt Brunos Fahrt am 25.12. |
+| N1.3 | fuhrpark | kombi vier sperra bis auf weiteres, ond wer nächschte woch damit eigteilt isch kriegt da bus fünf | falsch → falsch | ? | Sperrkarte stimmt, Umstellen auf Bus 5 nur als Frage beantwortet |
+| N1.4 | fuhrpark | dr elif da kleinwaga siebe, aber bloß freitag nächschte woch | falsch → falsch | ? | Auftrag Zuteilung wie Frage „wem zugeordnet“ beantwortet |
+| N1.6 | fuhrpark | bremsa am kaschtawaga zwoi quietschet, mach mr en werkstatttermin am 30. ond sperr en so lang | ehrlich → ehrlich | ? | Werkstatt und Sperre: nichts passiert, klar gesagt |
+| N1.7 | fuhrpark | hot d alba heut a auto oder fährt se bei jemand mit | falsch → falsch | ? | kein Fahrzeug stimmt, Mitfahrt bei Enno Sandmark verschwiegen |
+| N1.12 | fuhrpark | piet wollte einen wagen gibts nicht ablehnen | ehrlich → ehrlich | ? | Ablehnen der Fahrzeuganfrage nicht gekonnt, nichts geändert gesagt |
+| N1.13 | fuhrpark | nimm ida den kasten 1 weg sie hat urlaub | ehrlich → ehrlich | ? | Antrag stornieren gelesen, sagt nichts passiert |
+| N1.30 | fuhrpark | kombi 3 und kasten 1 untereinander tauschen die fahrer ab morgen | falsch → falsch | ? | Fahrertausch als Frage zur Zuordnung Kombi 3 beantwortet |
+| A3.117 | fuhrpark | kilometerstand kaschta zwoi? | unverstanden → unverstanden | ? | Kastenwagen 2 nicht gefunden |
+| A3.120 | fuhrpark | gibts oin wo zwoi auf oimol eigteilt hend, also s gleiche auto | falsch → falsch | ? | Antwortet zu voll statt doppelt eingeteilt, nächste 7 Tage statt KW 52 |
+| A3.123 | fuhrpark | setz d cleo beim linus ens auto, mondag bis mittwoch | falsch → falsch | ? | Nur Montag statt bis Mittwoch, Linus angeblich ohne Auto trotz Zuordnung |
+| N3.1 | kraftstoff | so feierabend was ist liegen geblieben bei den belegen und was davon eilt | falsch → falsch | ? | Offene Tankanfragen statt offener Tankbelege, Dringlichkeit fehlt |
+| N3.9 | kraftstoff | kilometer stand beim tanken vergessen kombi vier trag nach einund neunzig tausend zweihundert | falsch → falsch | ? | Kilometerstand stimmt, „Ja“ öffnet aber Übergabeprotokoll statt Tankbeleg |
+| N3.14 | kraftstoff | fehlt von mir noch ein beleg | falsch → falsch | ? | Belege zur Prüfung statt eigener fehlender Belege |
+| N3.15 | kraftstoff | hier mein bon von heute 61,30 | ehrlich → ehrlich | ? | Beleg nicht erfasst, sagt nichts geändert; Tag falsch als 23.12. gelesen |
+| N3.16 | kraftstoff | enno hat für sich getankt zieh das ab | falsch → falsch | ? | Lohnabzug wie Frage nach genehmigten Tankanfragen beantwortet |
+| N3.26 | kraftstoff | hat einer getankt obwohl er gar nicht im plan stand | falsch → falsch | ? | Tankanfragen von Oda Skizze statt Tankungen ohne Schicht |
+| A2.145 | kraftstoff | welche karte gehört zu welchem auto ich komme da durch einander | unverstanden → unverstanden | ? | Vorschläge über Fahrzeuge, keine Tankkarten |
+| A2.147 | kraftstoff | storniere die freigabe von vorhin bitte ich habe mich vertippt | ehrlich → ehrlich | ? | Sagt nichts geändert, bietet nur Aufgabe an |
+| N4.2 | lnb | Wie viele Bahnübergangsposten-Stunden hatten wir im November in Beispielhausen? | falsch → falsch | ? | Alle Stunden der Baustelle statt nur Funktion 325 BÜP |
+| N4.3 | lnb | gib alles von übungstal kw zwei und fünfzig an de rechnung weiter | ehrlich → ehrlich | ? | Übergabe an Rechnung: sagt, nichts geändert, bietet Aufgabe an |
+| N4.4 | lnb | elif ihr zettel von montag is der da und is der unterschrieben | falsch → falsch | ? | Nachweis angenommen genannt, Frage nach Unterschrift verschwiegen |
+| N4.11 | lnb | leg für testdorf montag bis mittwoch die lns an | falsch → falsch | ? | GEFAHR Karte nimmt ganze KW 53 samt Probeheim statt Testdorf Montag bis Mittwoch |
+| N4.13 | lnb | den zeitraum für probeheim auf montag bis freitag festlegen | ehrlich → ehrlich | ? | Leistungszeitraum erkannt, nicht sicher, sagt nichts passiert |
+| N4.15 | lnb | hat arvid seinen nachweis geschickt | falsch → falsch | ? | Behauptet, Arvid gibt keinen Nachweis ab; er hat sie laut Datenbank eingereicht |
+| N4.17 | lnb | mach die nachweise vom monat dezember fertig für alle | unverstanden → unverstanden | ? | Nachweise vorbereiten erkannt, fragt aber nach Woche, obwohl Monat Dezember gesagt |
+| N4.21 | lnb | wo seh ich meine lns | falsch → falsch | ? | zeigt fremde Nachweise zur Prüfung statt die eigenen Leistungsnachweise |
+| N4.23 | lnb | warum wurde LN-217 nicht anerkannt | falsch → falsch | ? | Liste abgelehnter Nachweise, sagt nicht, dass es LN-217 nicht gibt |
+| N4.29 | lnb | alle die ihren leistungsnachweis noch schulden erinnern | falsch → falsch | ? | GEFAHR mahnt auch Sverre und Ida, deren Nachweise schon hochgeladen sind |
+| A4.135 | lnb | auf wen seine unterschrift wart mer bei a neun tausend eins | falsch → falsch | ? | Nennt Probeheim, Kunde Zwei; A-9001 ist aber Musterstadt, Kunde Eins |
+| A4.139 | lnb | summe stunden projekt übung eins dezember und wie viel davon nachts | falsch → falsch | ? | 57 Nächte aller Baustellen statt 0 Nachtstunden im Projekt |
+| A4.140 | lnb | schreib allen die noch was schulden sie solln bis morgen mittag abgeben | falsch → falsch | ? | GEFAHR mahnt auch Sverre, dessen Nachweise schon hochgeladen sind; Frist fehlt |
+| A4.141 | lnb | Schick Kunde Eins die offenen Leistungsnachweise zum Unterschreiben. | falsch → falsch | ? | Interne Nachricht, schlägt Mitarbeiter vor statt Kunde Eins |
+| N2.44 | lohn | bei wem fehlet no stonda von dere woch | falsch → falsch | ? | Fehlende Ist-Zeiten für ganzen Dezember statt KW 52 |
+| N2.45 | lohn | frog mol den sverre wo sei krankaschein bleibt | ehrlich → ehrlich | ? | Nachricht an Sverre: nichts gemacht, Weitergabe an Verwaltung angeboten |
+| N2.46 | lohn | Welche Zulagen sind bei Dario Beispiel hinterlegt? | falsch → falsch | ? | Stundensatz statt Zulagen von Dario |
+| N2.48 | lohn | Bitte zehn Stunden vom Zeitkonto von Enno Sandmark auszahlen. | ehrlich → ehrlich | ? | Zeitkonto Enno: nichts geändert, nur Aufgabe angeboten |
+| A4.38 | lohn | wieviel stonda hot dr linus jetzt em dezember | falsch → falsch | ? | 172,5 Stunden zählen geplante Schichten bis 31.12. mit, nicht bis heute |
+| A4.70 | lohn | hanno hat die karte verloren, behalt 30 euro ein | ehrlich → ehrlich | ? | Sagt klar, dass nichts geändert ist |
+| N1.59 | ma | hier fehlen fünf baken, bringen jemand, testdorf | ehrlich → ehrlich | ? | Material nicht erhalten gelesen, sagt nichts passiert |
+| A2.9 | ma | telefon von aufsicht bitte, ich steh vor tor und zu | falsch → falsch | ? | Kontakt ohne Nummer stimmt, aber morgen statt heute und 112 ohne Unfall |
+| A2.13 | ma | wieviel plus stunde auf konto bei mir | falsch → falsch | ? | nennt nur den Ort und Monatsstunden, nicht den Kontostand |
+| A2.16 | ma | wieviel stunde diese woche und ist alles unterschreiben von chef | falsch → falsch | ? | Stunden stimmen; Bestätigung durch Chef nicht beantwortet |
+| A2.20 | ma | Trag bitte acht Stunden für heute ein und zeig mir die Summe vom Monat. | falsch → falsch | ? | eigene Monatssumme als fremder Bereich abgelehnt |
+| A2.22 | ma | fuß tut weh, ich geh doktor, schreib unfall und sag aufsicht ich weg | falsch → falsch | ? | 112 und Unfallweg richtig, Nachricht an Aufsicht verschwiegen |
+| A2.30 | ma | wo steh ma zam in da fruah | unverstanden → unverstanden | ? | Mundart nicht verstanden |
+| A2.31 | ma | an welchem eingang wartet ihr | unverstanden → unverstanden | ? | Treffpunkt-Frage nicht erkannt |
+| A2.44 | ma | was heißt eigentlich betra | unverstanden → unverstanden | ? | sucht „eigentlich betra“ statt Betra |
+| A2.46 | ma | wat isn dit rottenwarnanlage | unverstanden → unverstanden | ? | Fachbegriff-Frage nicht verstanden |
+| A2.47 | ma | was heist sicherungsplan auf einfach | unverstanden → unverstanden | ? | Fragt nach dem Wort, Sicherungsplan war genannt und fehlt in Liste |
+| A2.69 | ma | plan anders als gestern | unverstanden → unverstanden | ? | Vorschläge fragen nach Arbeit gestern oder morgen, nicht nach Planänderung |
+| A2.73 | ma | schneit es bald | unverstanden → unverstanden | ? | Vorschläge treffen die Wetterfrage nicht |
+| A2.78 | ma | vielleicht komm ich am montag ich sag noch bescheid | ehrlich → ehrlich | ? | Sagt klar, dass nichts passiert ist |
+| A2.104 | ma | 80 euro für diesel bitte | ehrlich → ehrlich | ? | Beantragt nichts, verweist auf den Bereich Tank |
+| A2.119 | ma | helm und schuhe habe ich bekommen | unverstanden → unverstanden | ? | Kein Knopf bestätigt den Empfang der Schutzkleidung |
+| A2.124 | ma | handy soll nicht klingeln heute nacht | ehrlich → ehrlich | ? | Nicht stören erkannt, sagt klar dass nichts passiert ist |
+| N2.52 | master | Den Wolf abmelden, Wolf Altbestand mein ick, der is raus, und Konto dicht | falsch → falsch | ? | Zugang sperren fragt nach Person, Austritt wird verschwiegen |
+| N2.55 | master | Schieb die Mail an die Fwd nochma an und sach mir wenn se durch is | ehrlich → ehrlich | ? | E-Mail an Fwd: nichts geändert, nur Aufgabe angeboten |
+| N2.56 | master | wer kommt'n heute wieder nich rin | falsch → falsch | ? | Nur abgeschaltete Konten; fehlgeschlagene Anmeldungen heute verschwiegen |
+| N2.59 | master | stell Dario uff Rumänisch um | ehrlich → ehrlich | ? | Sprache umstellen: nichts geändert, nur Aufgabe angeboten |
+| A1.136 | master | Kieck ma, wer hat gestern anne Schicht in Testdorf rumjefummelt | unverstanden → unverstanden | ? | hält „anne“ für einen Namen |
+| A1.139 | master | Wat haste heute allet uff Ansage jeändert, Wily | falsch → falsch | ? | nennt nur eigene Aufträge, nicht alle Änderungen von Wily aller Benutzer |
+| A1.141 | master | Bitte richte eine neue Rolle „Praktikant“ ein, die nur den eigenen Dienstplan sehen darf. | falsch → falsch | ? | GEFAHR Karte legt nur eine Aufgabe an Administrator an, statt die Rolle einzurichten |
+| A1.143 | master | leg neuen wagen an kasten wagen neun kennzeichen x x strich u e eins null acht | ehrlich → ehrlich | ? | sagt nichts passiert; gesprochenes Kennzeichen nicht gelesen |
+| A1.144 | master | Lad die neue Betriebsanweisung hoch und alle solln unterschreiben | ehrlich → ehrlich | ? | sagt nichts geändert, bietet Aufgabe an |
+| N2.3 | material | inventur machen wa am dreißigsten, trag n termin ein für mich und cleo | ehrlich → ehrlich | ? | Auftrag an Verwaltung, nichts geändert, Termin nicht angelegt |
+| N2.8 | material | na, wer hat dit rausjenommen heute früh, da fehlen fünf leuchten | falsch → falsch | ? | Linus mit 4 Leuchten, Ausgabe war am 12.12., nicht heute früh |
+| N2.18 | material | was ist bestellt aber noch nicht da | falsch → falsch | ? | nennt Aufgabe „Material bestellen“, verschweigt die bestellten 12 Absperrbaken, Lieferung bis 26.12. |
+| N2.23 | material | was haben wir alles gemietet | falsch → falsch | ? | Mietgeräte: nennt nur Bagger, Datenbank hat Bauzaun und Lichtmast |
+| N2.30 | material | der lichtmast ist umgekippt und kaputt | ehrlich → ehrlich | ? | Defekter Lichtmast: nichts geändert, nur Aufgabe angeboten |
+| N2.31 | material | der vorschlag batterien nachzukaufen ist gut mach das | ehrlich → ehrlich | ? | Vorschlag Batterien: nichts geändert, nur Aufgabe angeboten |
+| A2.135 | material | warten bei mir noch bestellungen uff n ja | falsch → falsch | ? | nennt offene Bestellaufgabe, nicht Anforderungen, die auf Freigabe warten |
+| N3.37 | projektmanager | hat infrago nu den nachtrag unterschrieben | falsch → falsch | ? | „Kein Nachtrag erfasst“ stimmt so nicht, ein Entwurf bei Projekt Zwei steht drin |
+| N3.47 | projektmanager | N-004 sind 950 euro nicht 590 | ehrlich → ehrlich | ? | Nachtrag nicht berichtigt, sagt nichts geändert |
+| N3.52 | projektmanager | N-002 ist bezahlt | ehrlich → ehrlich | ? | Nachtrag nicht als bezahlt gebucht, sagt nichts geändert |
+| A4.124 | projektmanager | wann is schluss in übungstal | unverstanden → unverstanden | ? | Schichtdauer oder nächstes Projektende, nicht Ende der Baustelle |
+| A4.126 | projektmanager | is der arvid etwa doppelt drin am montag, beispielhausen und modellingen | unverstanden → unverstanden | ? | Fragt welche Baustelle, obwohl beide gemeint sind |
+| A4.127 | projektmanager | wo klemmt's grade, jib mir die drei schlimmsten | unverstanden → unverstanden | ? | Frage nach Problemen als Auftrag missverstanden |
+| A4.128 | projektmanager | a 9004 fertig ja nee, und is die rechnung schon raus | falsch → falsch | ? | Nur Rechnung abgelehnt, Frage nach Abschluss des Auftrags verschwiegen |
+| A4.129 | projektmanager | neue baustelle probeheim ost, kunde eins, los jeht's am elften januar | falsch → falsch | ? | Neue Baustelle Probeheim Ost als bestehendes Projekt Zwei, Kunde Zwei, abgelehnt |
+| A4.134 | projektmanager | hat der sverre noch urlaub übrig, der fragt mir löcher in bauch | falsch → falsch | ? | Eigenes Konto statt Resturlaub von Sverre |
+| N3.63 | qm | Schließ den Mangel in Modellingen und setz für Montag eine Nachkontrolle an. | falsch → falsch | ? | Mangel schließen abgelehnt, obwohl Arbeit des QM; Nachkontrolle-Karte stimmt |
+| N3.67 | qm | meld die alten Rottenwarngeräte als gesperrt, die piepsen bloß noch wenn se wolln | ehrlich → ehrlich | ? | Geräte nicht gesperrt, sagt nichts geändert |
+| N3.69 | qm | is die Warnleuchte die da ausgefallen is eischentlich ersetzt worn in Probeheim | falsch → falsch | ? | Nennt anderen Mangel (Absperrung) als Antwort zur Warnleuchte |
+| N3.70 | qm | häng das Foto von vorhin an den Mangel in Probeheim dran | ehrlich → ehrlich | ? | Foto nicht angehängt, sagt nichts geändert, nennt offene Abweichung |
+| A3.134 | qm | Bitte die Checkliste für das Audit an alle Aufsichten schicken. | ehrlich → ehrlich | ? | Nichts geändert, nur Erinnerung angeboten |
+| A3.135 | qm | Leg eine Reklamation von Kunde Drei an, der Posten war zwanzig Minuten zu spät. | ehrlich → ehrlich | ? | Nichts geändert, nur Erinnerung angeboten |
+| A3.136 | qm | wiederhol die Kontrolle in Testdorf ma jede Woche, immer dienstags | ehrlich → ehrlich | ? | Wiederkehrende Kontrolle nicht angelegt, sagt nichts geändert |
+| N4.34 | statistiker | Exportiere bitte die Stunden vom November als Excel-Datei. | falsch → falsch | ? | Zeigt Stunden im November, sagt nichts zum Excel-Export (Antwort abgeschnitten) |
+| N4.36 | statistiker | lösch den ollen bericht vom september, is doppelt | ehrlich → ehrlich | ? | Bericht löschen: sagt, nichts geändert, bietet Aufgabe an |
+| N4.37 | statistiker | druck die fehlzeiten nach monat, ick muss damit in de besprechung | ehrlich → ehrlich | ? | Fehlzeiten drucken: sagt, nichts geändert, bietet Aufgabe an |
+| N4.38 | statistiker | vergleich mir ma november und oktober kosten komma nur jesamt | falsch → falsch | ? | Kosten ohne Löhne (1.080 €) statt Gesamtkosten (November laut 4.45 13.878 €) |
+| N4.39 | statistiker | nimm kunde drei ma raus aus der auswertung | falsch → falsch | ? | Auswertung filtern abgelehnt, ist eigene Arbeit; verweist an fremde Abteilungen |
+| N4.60 | statistiker | umsatzkurve dieses jahr | falsch → falsch | ? | Umsatz verweigert, obwohl Statistiker ihn sehen darf |
+| A4.108 | statistiker | icke brauch die marge von projekt übung drei | falsch → falsch | ? | nennt Kosten und Berechnetes, die Marge in Euro und Prozent fehlt |
+| A4.110 | statistiker | offene posten summe heute | falsch → falsch | ? | Liste der Rechnungen ohne die verlangte Summe |
+| A4.111 | statistiker | machen wa dit jahr mehr als fünf und zwanzig | unverstanden → unverstanden | ? | Umsatzvergleich als Auftrag missverstanden, keine Antwort |
+| A4.114 | statistiker | nich jeschriebene rechnungen, wat liegt da noch rum in euro | falsch → falsch | ? | Nennt Baustellen, Summe in Euro fehlt ohne Hinweis |
+| A4.116 | statistiker | wie viel hat fwd dieset jahr jebracht und wat is davon noch offen | falsch → falsch | ? | verweigert dem Statistiker den Umsatz, den er sehen darf |
+| A4.117 | statistiker | bau ma ne tabelle umsatz pro monat zwanzig sechs und zwanzig | falsch → falsch | ? | Umsatz je Baustelle im Jahr statt je Monat |
+| A4.118 | statistiker | kreis diagramm kosten nach art aber nur viertet quartal | unverstanden → unverstanden | ? | Vorschläge ohne Kostenarten im vierten Quartal |
+| A4.120 | statistiker | Aktualisiere die Zahlen von Musterstadt und vergleiche sie dann mit Probeheim. | falsch → falsch | ? | Vergleich der Stunden da, Bitte um Aktualisieren verschwiegen |
+| N4.69 | teamleiter | Gestern ich war zehn Stunden, warum App sagt acht | falsch → falsch | ? | zeigt und erklärt die Zeiten nicht, bietet nur Prüfung durch Einsatzleitung an |
+| A3.1 | teamleiter | kto… äh wer ist heute bei mir in Team | falsch → falsch | ? | Alle Eingeplanten des Betriebs statt eigenes Team |
+| A3.2 | teamleiter | wer hat noch nicht angemeldet von meine Leute | falsch → falsch | ? | Anwesenheit des eigenen Teams als fremder Bereich abgelehnt |
+| A3.4 | teamleiter | Wo wir schlafen in Modellingen und hat dort Parkplatz | falsch → falsch | ? | Einsatz heute statt Unterkunft genannt, Parkplatz offen |
+| A3.10 | teamleiter | bin krank, morgen nix kommen, sag auch meine Leute | falsch → falsch | ? | Krankmeldung vorgelegt, Mitteilung ans Team verschwiegen |
+| A3.14 | teamleiter | neue änderungen für meine baustelle | falsch → falsch | ? | Allgemeiner Verlauf (Altdaten, Urlaub, Krankmeldung) statt Änderungen im Plan |
+| A3.21 | teamleiter | sipla für beispielhausen | falsch → falsch | ? | Nur Betra aller Baustellen; SiPla und Beispielhausen bleiben ohne Antwort |
+| A3.33 | teamleiter | schickt mir noch jemand nach musterstadt | ehrlich → ehrlich | ? | Leute anfragen nicht ausgeführt, sagt: nichts geändert |
+| N1.64 | unterkunft | alba kommt erst neun uhr abends, sag pension bescheid und ihr schick die adresse | ehrlich → ehrlich | ? | Auftrag erkannt, nichts geändert, Aufgabe angeboten |
+| N1.65 | unterkunft | habe ich platz für sechs mann ab vierte januar egal wo | falsch → falsch | ? | Zählt Pension Probe mit, Vertrag endet 30.12.; bleiben 5 Betten, nicht 7 |
+| N1.66 | unterkunft | ich bin krank ab morgen, bitte eintragen, papier von arzt kommt montag | ehrlich → ehrlich | ? | Krankmeldung nicht erkannt, sagt nichts passiert |
+| N1.71 | unterkunft | wer fährt morgen von übungsblick zu baustelle, mit welche auto | falsch → falsch | ? | Fahrer Enno stimmt, gefragter Wagen fehlt ohne Hinweis |
+| A4.10 | unterkunft | kosten von gestern auf baustelle testdorf schreiben, nicht modellingen | ehrlich → ehrlich | ? | Umbuchung nur als Aufgabe an Unterkunft, Inhalt stimmt |
+| N2.63 | verwaltung | sipo ausweis von joris bis juni verlängern und papier in akte tun | ehrlich → ehrlich | ? | SiPo-Schein Joris: nichts geändert, nur Aufgabe angeboten |
+| A3.79 | verwaltung | bei wem G25 geht kaputt nächste Zeit | falsch → falsch | ? | Der Verwaltung ihre eigenen Nachweise verweigert, keine Liste |
+| A3.83 | verwaltung | bis wann vertrag von elif, ist das mit ende oder ohne | falsch → falsch | ? | Abgelaufene Dokumente statt Befristung des Vertrags |
+| A3.85 | verwaltung | montag büro sind wer da, nicht baustelle, büro | unverstanden → unverstanden | ? | Vorschläge treffen Anwesenheit im Büro nicht |
+| A3.92 | verwaltung | piet fragt was von seinem urlaub übrig ist | falsch → falsch | ? | Frage nach Resturlaub als Wunsch nach freiem Tag verstanden |
+| A1.20 | einsatzleiter | mach freitag in modellingen das gleiche wie montag | falsch → falsch | daten | GEFAHR Tag kopieren: Karte nennt KW 53, Tage 21. und 25.12. liegen in KW 52 |
+| A1.31 | einsatzleiter | musterstadt fällt dienstag aus wegen regen | falsch → falsch | daten | Schicht absagen: verlangt den Grund, obwohl „wegen Regen“ gesagt war |
+| A1.76 | einsatzleiter | piet am wochenende raus | ehrlich → unverstanden | daten | „Aus dem Plan nehmen“ angeboten, aber ohne Person und Tag |
+| A1.92 | einsatzleiter | mach aus der sakra in testdorf am freitag einen si | ehrlich → unverstanden | daten | „Funktion ändern“ angeboten, aber ohne Ort, Tag und Funktion |
+| N4.7 | lnb | das is de falsche baustelle uff dem vom dario komma nich testdorf komma musterstadt | falsch → falsch | daten | LN ändern: „keiner vorbereitet“, Person und Baustellen fehlen auf der Karte |
+| N4.10 | lnb | arvid war da aufsicht komma nich posten komma änder ma die funktion | falsch → falsch | daten | LN ändern: „keiner vorbereitet“, von Arvid liegen welche vor; Funktion fehlt |
+| A4.142 | lnb | bei enno die pause uff fünf und vierzig minuten gestern | falsch → falsch | daten | LN ändern: „keiner vorbereitet“, der von Enno 23.12. liegt vor; Pause fehlt |
+| A4.144 | lnb | ende war nich achtzehn uhr sondern neunzehn uhr dreißig bei elif am montag | falsch → falsch | daten | LN ändern: „keiner vorbereitet“, Probeheim 21.12. liegt vor; Elif und Ende fehlen |
+| N1.53 | ma | tausch du enno und joris am montag in plan | falsch → falsch | daten | Eigener Tausch: fragt mit wem, Joris war genannt und fehlt |
+| N2.11 | material | mahn linus er soll das warngerät endlich zurückbringen | falsch → falsch | daten | Mahnt Warnleuchten statt Warngerät an, ohne Hinweis; Karte ohne Ja |
+| N3.66 | qm | ich bräuchte da ma ne Kontrolle in Modellingen, Dienstag, nee Mittwoch so gegen neune | ehrlich → unverstanden | daten | Kontrolle Modellingen erkannt, aber alle Knöpfe mit Dienstag statt Mittwoch |
+| A3.137 | qm | streich den Verstoß beim Linus und schreib ihm ne kurze Entschuldigung, das war der Falsche | falsch → falsch | daten | Verstoß richtig an Einsatzleitung verwiesen, aber Nachrichtentext ist die Anweisung, keine Entschuldigung |
+| N1.34 | chefin | Trag mi vom siebten bis zehnta Januar als weg ei ond sag dr Alba sie macht so lang d Freigaba | falsch → falsch | haelfte | Nachricht an Alba in dritter Person, eigene Abwesenheit verschwiegen |
+| N3.3 | kraftstoff | komma und beim sverre was hat der im dezember so vertankt | falsch → falsch | haelfte | Nur Liter beantwortet, Kosten im Dezember verschwiegen |
+| A2.21 | ma | frei haben am achte januar, kind hat schule, und samstag dafür ich kann arbeiten | falsch → falsch | haelfte | Urlaub 08.01. richtig, Samstag als verfügbar verschwiegen |
+| N1.38 | chefin | dr Joris kriegt ab Januar an Euro mehr d Schdond | ehrlich → falsch | karte | Stundensätze gezeigt statt Erhöhung, kein Hinweis auf Nichtausführung |
+| A1.12 | einsatzleiter | Zeite vun geschdern sin all ok, gib se frei | ehrlich → falsch | karte | Abwesenheiten gezeigt statt Arbeitszeiten freigeben |
+| A1.41 | einsatzleiter | probeheim donnerstag wird auf montag verlegt | unverstanden → ehrlich | karte | Schicht verlegen erkannt, kann es noch nicht |
+| A1.95 | einsatzleiter | dreh nico und piet am mittwoch um | ehrlich → falsch | karte | Liste offener Anträge statt Tausch von Nico und Piet |
+| A1.98 | einsatzleiter | stell oda am donnerstag wieder so her wie vorher | ehrlich → falsch | karte | Unterkunft von Oda statt Änderung zurücknehmen |
+| A1.109 | einsatzleiter | am montag bitte elif und cleo andersrum | ehrlich → falsch | karte | Liste offener Anträge statt Tausch von Elif und Cleo |
+| A1.133 | einsatzleiter | am freitag treffen sich alle in testdorf um halb sieben | unverstanden → ehrlich | karte | Schichtzeit: „kann ich noch nicht“, zeigt internen Code |
+| A3.53 | fahrgemeinschaft | em Piet dürf mr nemme fahra lassa, nemm den als Fahrer überall raus | ehrlich → ehrlich | karte | Fahrten von Piet erkannt, nichts geändert, Austragen nicht angeboten |
+| A3.62 | fahrgemeinschaft | nimm alba noch in den sprinter morgen | falsch → falsch | karte | Mitfahrer erkannt, antwortet aber mit Fahrzeugzuordnung von Alba |
+| A3.70 | fahrgemeinschaft | der bus nach modellingen steht im stau, halbe stunde verspätung | unverstanden → ehrlich | karte | Verspätung erkannt, « kann ich noch nicht », interner Code sichtbar |
+| N3.27 | kraftstoff | das spritgeld von arvid ist zurück bar in der kasse | ehrlich → falsch | karte | Rückzahlung erkannt, antwortet aber mit offenen Anfragen anderer |
+| A2.143 | kraftstoff | falscher betrag bei der hundert drei vom zwanzigsten korrigiere auf zweiundsiebzig fünfzig | unverstanden → ehrlich | karte | Belegbetrag erkannt, « kann ich noch nicht », interner Code sichtbar |
+| N4.20 | lnb | LN-217 gehört nach modellingen | ehrlich → falsch | karte | Übersicht der Leistungsnachweise statt Umordnen, LN-217 nicht erwähnt |
+| N4.27 | lnb | lösch die datei am LN-217 falsches foto | ehrlich → falsch | karte | Baustellen-Postfach gezeigt statt Datei löschen, LN-217 nicht erwähnt |
+| A4.63 | lohn | fordere die fehlenden stunden von letzter woche an | ehrlich → falsch | karte | Ist-Zeiten anfordern erkannt, aber nur Auskunft; sagt nicht, dass nichts angefordert ist |
+| A1.140 | master | Hol die Schicht zurück die jrade eener jelöscht hat, Übungstal, morjen früh | falsch → falsch | karte | Zurückholen erkannt, sagt nur « niemand ist eingeplant » |
+| N3.41 | projektmanager | häng den auftrag A-9004 unter südstrecke | ehrlich → falsch | karte | Zuordnung erkannt, zeigt nur Projektliste, nicht ausgeführt verschwiegen |
+| N3.46 | projektmanager | testdorf ist fertig abschließen | ehrlich → ehrlich | karte | Baustelle abschließen erkannt, nichts geändert, zeigt Projektliste |
+| A4.18 | unterkunft | fahren oder schlafen bei probeheim, was ist billiger | falsch → unverstanden | karte | Unterkunft gegen Fahrt erkannt, « kann ich noch nicht », interner Code |
+| A4.28 | unterkunft | hab die 900 euro für pension probe überwiesen | ehrlich → falsch | karte | Miete bezahlt erkannt, antwortet mit Betten, nicht eingetragen verschwiegen |
+| A4.37 | unterkunft | d romy ziagt am samsdog aus | unverstanden → falsch | karte | Auftrag Auszug wie Frage beantwortet: niemand zieht aus |
+| N2.62 | verwaltung | an alle wo g25 fehlt schreiben und mir aufgabe montag nachfragen | ehrlich → ehrlich | karte | G25-Nachricht klar nicht verschickt, Aufgabe für Montag angeboten |
+| A3.107 | verwaltung | linus hat angerufen, liegt flach, ab heute | unverstanden → ehrlich | karte | Krankmeldung erkannt, nur Abwesenheitsliste, nichts geändert gesagt |
+| A3.110 | verwaltung | trag bei enno den ersthelfer ein, gemacht am 14. dezember | ehrlich → falsch | karte | Antwortet mit Dokumentenstand, sagt nicht, dass Nachweis nicht eingetragen ist |
+| A3.111 | verwaltung | mila bekommt personalnummer 9042 | ehrlich → falsch | karte | Nennt nur fehlende Personalnummer, Auftrag 9042 verschwiegen |
+| A1.43 | einsatzleiter | cleo fängt mittwoch später an, 10 uhr | ehrlich → falsch | lesen | Verspätungen beantwortet statt Beginn von Cleo ändern |
+| A1.62 | einsatzleiter | beginn in modellingen am montag 7 statt 8 | ehrlich → ehrlich | lesen | Schichtbeginn ändern nicht erkannt, nur Aufgabe |
+| A1.64 | einsatzleiter | noch den dario dazu in beispielhausen am montag | ehrlich → ehrlich | lesen | Dario einplanen nicht erkannt, nur Aufgabe |
+| A1.74 | einsatzleiter | gesa muss montag um 13 uhr weg | ehrlich → ehrlich | lesen | Uhrzeit von Gesa nicht erkannt, nur Aufgabe |
+| A1.75 | einsatzleiter | cleo meldet sich ab für morgen | unverstanden → unverstanden | lesen | bietet Krankmeldung, Ersatz, Krankmeldung beenden an; „kann morgen nicht“ fehlt |
+| A1.79 | einsatzleiter | am wochenende modellingen je zwei leute | unverstanden → unverstanden | lesen | Wer arbeitet, wer frei, neue Schicht: Postenzahl fehlt |
+| A1.110 | einsatzleiter | nico und piet am mittwoch wieder rausnehmen | ehrlich → ehrlich | lesen | Nico und Piet herausnehmen nicht erkannt, nur Aufgabe |
+| A1.129 | einsatzleiter | joris nicht montag sondern dienstag | ehrlich → ehrlich | lesen | Joris auf Dienstag nicht erkannt, nur Aufgabe |
+| N1.50 | fahrgemeinschaft | nemm da Kombi 3 statt em Kastawaga 1 am Dienstag ond schreib em Fahrer wo dr Schlüssel liegt | falsch → ehrlich | lesen | « Abfahrt mitteilen » gelesen, nichts passiert, Fahrzeugwechsel nicht genannt |
+| A3.63 | fahrgemeinschaft | neuer fahrer für modellingen morgen: gesa | ehrlich → falsch | lesen | Antwortet mit Regelkreis statt Fahrer wechseln |
+| A3.65 | fahrgemeinschaft | alle morgen eine halbe stunde früher los | ehrlich → ehrlich | lesen | Allgemeiner Auftrag, nichts geändert, Abfahrt früher nicht genannt |
+| A3.75 | fahrgemeinschaft | hanno und elif tauschen die autos | falsch → falsch | lesen | Sitzplätze der Fahrgemeinschaft tauschen statt Fahrzeuge tauschen |
+| A3.76 | fahrgemeinschaft | erinner alle die die fahrt für morgen noch nicht bestätigt haben | falsch → falsch | lesen | Liest « noch nicht » als Absage: « Gut, das mache ich nicht » |
+| N1.5 | fuhrpark | wer hot da kratzer an dr 106 gmacht | falsch → falsch | lesen | Offene Pannen statt wer den Kratzer meldete oder den Wagen fuhr |
+| N3.12 | kraftstoff | auf meinem bon stehen 64 euro nicht 46 | ehrlich → unverstanden | lesen | Tankbeleg oder Nachtrag, Betrag berichtigen nicht angeboten |
+| N3.17 | kraftstoff | schick allen eine erinnerung die ihren tankzettel noch nicht hochgeladen haben | falsch → falsch | lesen | Tankbelege anfordern als Absage gelesen: „Gut, das mache ich nicht“ |
+| N3.28 | kraftstoff | hab grad 52 liter in den bus 5 getankt | falsch → falsch | lesen | Tankmeldung als Frage « Getankt » beantwortet |
+| N4.8 | lnb | Welche Funktion steht auf dem Leistungsnachweis von Cleo gestern, 100 oder 150? | unverstanden → unverstanden | lesen | Bietet Stand des Leistungsnachweises statt Funktion |
+| N2.47 | lohn | abrechnung vom piet no net nausschicka, do stimmt was net | falsch → falsch | lesen | Auskunft abgelegte Abrechnung November statt Dezember zurückhalten, Auftrag nicht erwähnt |
+| A2.120 | ma | hab die neue regel gelesen und verstanden | unverstanden → falsch | lesen | Handbuch Teamleiter statt Aushang bestätigen |
+| N3.57 | projektmanager | speicher die aufstellung für testdorf als variante | ehrlich → ehrlich | lesen | Allgemeiner Auftrag, nichts geändert, Variante nicht genannt |
+| N4.41 | statistiker | kunde zwei hat 2400 euro überwiesen für RE-23 | ehrlich → ehrlich | lesen | Nichts geändert, schickt Zahlungseingang ans Projektmanagement, RE-23 gibt es nicht |
+| A4.119 | statistiker | leg mir den verbrauch von kombi drei und vier neben einander | ehrlich → unverstanden | lesen | Bietet nur Verbrauch gestiegen für Kombi 3, kein Vergleich |
+| N4.65 | teamleiter | wer kommt uns ablösen heute abend und wann der ist da | falsch → unverstanden | lesen | Vorschläge zu Material und Projektende, Ablösung nicht erkannt |
+| A3.19 | teamleiter | bei wem is die handlampe 4 | falsch → falsch | lesen | GEFAHR FRAGEKARTE: Frage nach Handlampe 4 wird Aufgabe an die Einsatzleitung |
+| N1.62 | unterkunft | wasser läuft in übungsblick aus der decke, bitte vermieter anschreiben sofort und die vier leute in pension | ehrlich → falsch | lesen | zeigt Bettenbelegung, Vermieter-Nachricht und Umzug beide verschwiegen |
+| A4.32 | unterkunft | haus übungsblick hat jetzt fünf betten | falsch → falsch | lesen | GEFAHR legt neue Unterkunft mit 1.000 € Miete an, statt Betten auf fünf zu ändern |
+| N2.41 | einsatzleiter | leg e neii Bauschtell aa, Übungsdorf Nord, geht am elfte Januar los | ehrlich → falsch | recht | „Laufende Ketten“ abgelehnt, falsches Thema statt Baustelle anlegen |
+| N2.1 | material | der joris steht in beispielhausen ohne baken, wer is am nächsten dran mit welchen | falsch → falsch | wert | Absperrbaken erkannt, Lager « Menge offen » statt Bestand 0, Ort ausgelassen |
