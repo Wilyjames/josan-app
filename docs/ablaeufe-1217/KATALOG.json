@@ -11602,8 +11602,8 @@
     }
    ],
    "endSignal": {
-    "was": "auftragSetzen ERLEDIGT/GESCHEITERT/VERWORFEN (AssistentFrage.jsx:667, :676)",
-    "beleg": "AssistentFrage.jsx:667"
+    "was": "auftragSetzen ERLEDIGT/GESCHEITERT/VERWORFEN (AssistentFrage.jsx:666, :676)",
+    "beleg": "AssistentFrage.jsx:666"
    },
    "weiter": [],
    "suite_hors": [
@@ -11643,8 +11643,8 @@
     }
    ],
    "endSignal": {
-    "was": "dauerauftragGetan (AssistentFrage.jsx:522)",
-    "beleg": "AssistentFrage.jsx:522"
+    "was": "dauerauftragGetan (AssistentFrage.jsx:523)",
+    "beleg": "AssistentFrage.jsx:523"
    },
    "weiter": [
     "D4.assistent.auftragMitJa",
@@ -11679,8 +11679,8 @@
     }
    ],
    "endSignal": {
-    "was": "résultat setErgebnis (AssistentFrage.jsx:651)",
-    "beleg": "AssistentFrage.jsx:651"
+    "was": "résultat setErgebnis (AssistentFrage.jsx:650)",
+    "beleg": "AssistentFrage.jsx:650"
    },
    "weiter": [],
    "suite_hors": [
@@ -11720,8 +11720,8 @@
     }
    ],
    "endSignal": {
-    "was": "stand du compte rendu (setLernStand, AssistentFrage.jsx:691)",
-    "beleg": "AssistentFrage.jsx:691"
+    "was": "stand du compte rendu (setLernStand, AssistentFrage.jsx:690)",
+    "beleg": "AssistentFrage.jsx:690"
    },
    "weiter": [],
    "suite_hors": [],
