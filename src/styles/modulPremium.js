@@ -111,10 +111,8 @@ export const MODUL_PREMIUM_CSS = `
 .kf-lt[data-kf-zentrale]>.mod-kopf{order:-2}
 .kf-lt[data-kf-zentrale]>.mod-bereiche{order:-1}
 .kf-lt[data-kf-zentrale]>*{margin-top:0;margin-bottom:0}
-.kf-lt[data-kf-gruppe="eingang"]>.kf-reiter>button[data-gruppe]:not([data-gruppe="eingang"]),
-.kf-lt[data-kf-gruppe="belege"]>.kf-reiter>button[data-gruppe]:not([data-gruppe="belege"]),
-.kf-lt[data-kf-gruppe="analyse"]>.kf-reiter>button[data-gruppe]:not([data-gruppe="analyse"]),
-.kf-lt[data-kf-gruppe="einstellungen"]>.kf-reiter>button[data-gruppe]:not([data-gruppe="einstellungen"]){display:none}
+/* 25.12.2026 (ordre du Chef : chaque écran de nouveau visible) : les quatre Bereiche cachaient au bureau les onglets des trois autres. Tous les onglets sont là, comme le 02.11. ; chaque onglet a la largeur de son nom, la rangée passe à la ligne si le bureau est étroit */
+@media (min-width:1025px){.shell .content .kf-lt.kf-lt[data-kf-zentrale]>.seg2.seg2.kf-reiter{flex-wrap:wrap}.shell .content .kf-lt.kf-lt[data-kf-zentrale]>.seg2.seg2.kf-reiter>button{flex:1 1 auto;white-space:nowrap;padding-inline:.45rem}}
 .kf-lt[data-kf-zentrale]>.kf-reiter{background:transparent;padding:0;gap:4px;border-radius:0;border-bottom:1px solid color-mix(in srgb,var(--tinte) 10%,transparent)}
 .kf-lt[data-kf-zentrale]>.kf-reiter>button{background:transparent;border:0;border-radius:0;padding:10px 14px 12px;font-weight:600;font-size:var(--fs-sm);letter-spacing:-.005em;color:var(--tx-muted);box-shadow:none;border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .15s,border-color .15s}
 .kf-lt[data-kf-zentrale]>.kf-reiter>button:hover{color:var(--tinte)}

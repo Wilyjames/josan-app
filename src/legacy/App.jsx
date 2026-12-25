@@ -15055,7 +15055,7 @@ function KraftstoffFuelView(props){
         <div key={i} className="drow"><span className="wchip red">⛽</span>
           <span className="grow">{k.text}</span></div>))}</div>
     </section>}
-    {seg==="leitstand"&&<KraftstoffLeitstand wer={wer} drole={drole} toast={props.toast} weeks={props.data.weeks}
+    {seg==="leitstand"&&<KraftstoffLeitstand kopfWoche={props.week} wer={wer} drole={drole} toast={props.toast} weeks={props.data.weeks}
       preisEurL={+((props.data.stammdaten||{}).preis)||null} baustellenAdr={(props.data.stammdaten||{}).baustellenAdr||null}/* K4 30.10 : das zentrale Adressbuch (K1-UNTERKUNFT-ADRESSEN) bis zur Navigation — an DIESE Zeile geklebt, App.jsx bleibt zeilenneutral */
       /* 05.09.2026 · S71 — la surcharge SCHREIBRECHTE de la maison descend
          jusqu'au Leitstand : sans elle, le droit retiré au tableau des droits
