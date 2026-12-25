@@ -7,7 +7,7 @@
       "ereignis": {
         "art": "db_schreiben",
         "text_de": "Freigegebener Tankbeleg liegt in der Warteschlange kraftstoff_lexoffice_belege (vom Cron */5 über kraftstoff_lexoffice_holen abgeholt)",
-        "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:325"
+        "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:333"
       },
       "erkennung": {
         "heute": "pg_cron kraftstoff-lexoffice */5 -> pg_net -> Deno.serve supabase/functions/lexoffice-tankbeleg/index.ts:207",
@@ -15,14 +15,14 @@
       },
       "signal": {
         "name": "kraftstoff_lexoffice_holen (Warteschlange)",
-        "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:325"
+        "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:333"
       },
       "schritte": [
         {
           "nr": 1,
           "geste": "kraftstoff.lexofficeAbgleich",
           "titel_de": "Vor dem Senden prüfen, ob derselbe Beleg schon in Lexoffice liegt (schon_da / streng / vorab)",
-          "beleg": "supabase/functions/lexoffice-tankbeleg/kern.js:356",
+          "beleg": "supabase/functions/lexoffice-tankbeleg/kern.js:357",
           "schreibt": "RPC kraftstoff_lexoffice_schon_da_melden (Status bereits_in_lexoffice)",
           "profil": "system",
           "auch": [
@@ -41,13 +41,13 @@
             "1": null,
             "2": null,
             "3": null,
-            "4": "supabase/functions/lexoffice-tankbeleg/kern.js:356",
+            "4": "supabase/functions/lexoffice-tankbeleg/kern.js:357",
             "5": null
           },
           "regler": {
             "wo": "keiner",
             "ebene": "global",
-            "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:252"
+            "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:253"
           },
           "schutz": "lexoffice_streng_schon_da"
         },
@@ -55,7 +55,7 @@
           "nr": 2,
           "geste": "kraftstoff.lexofficeVoucherSenden",
           "titel_de": "Voucher anlegen und Belegdateien hochladen",
-          "beleg": "supabase/functions/lexoffice-tankbeleg/kern.js:370",
+          "beleg": "supabase/functions/lexoffice-tankbeleg/kern.js:371",
           "schreibt": "Lexware POST /v1/vouchers + /files; RPC kraftstoff_lexoffice_ergebnis",
           "profil": "system",
           "auch": [],
@@ -71,7 +71,7 @@
           "ausfuehrung": {
             "1": null,
             "2": null,
-            "3": "supabase/functions/lexoffice-tankbeleg/kern.js:391",
+            "3": "supabase/functions/lexoffice-tankbeleg/kern.js:392",
             "4": null,
             "5": null
           },
@@ -85,7 +85,7 @@
       ],
       "endSignal": {
         "name": "kraftstoff_lexoffice_ergebnis (gesendet|trocken|fehler|bereits_in_lexoffice)",
-        "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:352"
+        "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:360"
       },
       "weiter": [],
       "weiter_soll": [
@@ -183,7 +183,7 @@
           "regler": {
             "wo": "keiner",
             "ebene": "keine",
-            "beleg": "supabase/functions/ln-mail/kern.js:257"
+            "beleg": "supabase/functions/ln-mail/kern.js:241"
           },
           "schutz": "ln_verpasst_nur_glocke"
         },
@@ -349,7 +349,7 @@
       },
       "signal": {
         "name": "notifications (Zeile) -> push_faellige_beanspruchen",
-        "beleg": "supabase/functions/push-dispatch/index.ts:336"
+        "beleg": "supabase/functions/push-dispatch/index.ts:424"
       },
       "schritte": [
         {
@@ -389,11 +389,11 @@
           "nr": 2,
           "geste": "push.dispatch",
           "titel_de": "Fällige Avise per Web-Push an Geräte senden, sammeln, Nicht-stören beachten",
-          "beleg": "supabase/functions/push-dispatch/index.ts:443",
+          "beleg": "supabase/functions/push-dispatch/index.ts:536",
           "schreibt": "RPC push_ergebnis_melden, push_abos_archivieren, push_subscriptions.abgelehnt_am, push_uhr_melden",
           "profil": "system",
           "auch": [],
-          "rechtZeile": "supabase/functions/push-dispatch/index.ts:303",
+          "rechtZeile": "supabase/functions/push-dispatch/index.ts:391",
           "schirm": null,
           "stufen": {
             "1": "Stellt zu (Informieren); bündelt ab 3 Avisen, hält außerhalb der Schicht zurück",
@@ -403,7 +403,7 @@
             "5": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 5 wird nie ausgeführt"
           },
           "ausfuehrung": {
-            "1": "supabase/functions/push-dispatch/index.ts:443",
+            "1": "supabase/functions/push-dispatch/index.ts:536",
             "2": null,
             "3": null,
             "4": null,
@@ -412,14 +412,14 @@
           "regler": {
             "wo": "keiner",
             "ebene": "keine",
-            "beleg": "supabase/functions/push-dispatch/index.ts:254"
+            "beleg": "supabase/functions/push-dispatch/index.ts:342"
           },
           "schutz": "push_nicht_stoeren"
         }
       ],
       "endSignal": {
         "name": "notifications.push_ergebnis",
-        "beleg": "supabase/functions/push-dispatch/index.ts:472"
+        "beleg": "supabase/functions/push-dispatch/index.ts:565"
       },
       "weiter": [],
       "weiter_soll": [
@@ -1101,7 +1101,7 @@
       "id": "lexoffice_streng_schon_da",
       "art": "garde_doppelt",
       "deckel": 3,
-      "beleg": "supabase/functions/lexoffice-tankbeleg/kern.js:674",
+      "beleg": "supabase/functions/lexoffice-tankbeleg/kern.js:675",
       "text_de": "Streng (beide Schalter an): vor jedem Senden Suche nach gleichem Betrag ±1 Tag, Doch senden ignoriert, Lexware nicht erreichbar -> 502 und Client verweigert.",
       "als_regler_de": "Als Grenze des Reglers: Stufe 4 nur mit aktiver Doppelprüfung (heute Schalter kraftstoff:lexoffice_streng_1208)."
     },
@@ -1109,7 +1109,7 @@
       "id": "ln_goldregel_freigabe",
       "art": "garde_freigabe",
       "deckel": 4,
-      "beleg": "supabase/functions/ln-mail/kern.js:125",
+      "beleg": "supabase/functions/ln-mail/kern.js:109",
       "text_de": "Nur freigegebene LN werden gesendet; ln_mail_freigabe_pruefen unmittelbar vor sendMail, sonst Abbruch.",
       "als_regler_de": "Fest als Grenze jeder Stufe belassen (nicht abschaltbar)."
     },
@@ -1117,7 +1117,7 @@
       "id": "ln_verpasst_nur_glocke",
       "art": "garde_2",
       "deckel": 2,
-      "beleg": "supabase/functions/ln-mail/kern.js:257",
+      "beleg": "supabase/functions/ln-mail/kern.js:241",
       "text_de": "Termin länger als eine Periode verpasst: nichts geht selbst raus, nur Glocke « Versand nachholen? ».",
       "als_regler_de": "Regler « Verpasste Termine nachholen » Standard 2 (heute), 4 = selbst nachsenden."
     },
@@ -1141,7 +1141,7 @@
       "id": "push_nicht_stoeren",
       "art": "garde_ruhe",
       "deckel": 1,
-      "beleg": "supabase/functions/push-dispatch/index.ts:254",
+      "beleg": "supabase/functions/push-dispatch/index.ts:342",
       "text_de": "Außerhalb der Schicht kein Push (Glocke bleibt), Ausnahmen Notfall, kritisch, eigene Schicht heute/morgen.",
       "als_regler_de": "Persönlicher Schalter existiert (MA); als Regler pro Profil belassen."
     },
@@ -1180,12 +1180,12 @@
   ],
   "lohn_einstiege": [
     {
-      "beleg": "supabase/functions/ks-schaetz-waechter/serverQuellen.js:22",
+      "beleg": "supabase/functions/ks-schaetz-waechter/serverQuellen.js:25",
       "text_de": "Serverquelle des Kraftstoff-Schätzwächters importiert normSd aus src/lib/lohn.js (Stammdaten-Normalisierung).",
       "marke": "Lohn — D-LOHN"
     },
     {
-      "beleg": "supabase/functions/ks-schaetz-waechter/serverQuellen.js:21",
+      "beleg": "supabase/functions/ks-schaetz-waechter/serverQuellen.js:24",
       "text_de": "Serverquelle importiert unpackWeek aus src/lib/woche.js (gesperrter Pfad laut Brief).",
       "marke": "Lohn — D-LOHN"
     }
@@ -1201,7 +1201,7 @@
   "schreibgesten": [
     {
       "id": "kraftstoff.lexofficeVoucherSenden",
-      "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:352",
+      "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:360",
       "schreibt": "RPC kraftstoff_lexoffice_ergebnis",
       "profil": "system",
       "rechtZeile": "supabase/functions/lexoffice-tankbeleg/index.ts:214"
@@ -1264,10 +1264,10 @@
     },
     {
       "id": "push.dispatch",
-      "beleg": "supabase/functions/push-dispatch/index.ts:472",
+      "beleg": "supabase/functions/push-dispatch/index.ts:565",
       "schreibt": "RPC push_ergebnis_melden, push_subscriptions",
       "profil": "system",
-      "rechtZeile": "supabase/functions/push-dispatch/index.ts:303"
+      "rechtZeile": "supabase/functions/push-dispatch/index.ts:391"
     },
     {
       "id": "tagesbericht.anhangLoeschen",

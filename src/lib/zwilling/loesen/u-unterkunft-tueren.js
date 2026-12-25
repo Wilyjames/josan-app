@@ -1,6 +1,7 @@
 // ============================================================
 //  DER ZWILLING LÖST · DAS LEERE HAUS, DIE TÜREN (FONCTIONS-1, 25.12.2026) — Mietvertrag (unterkunft/repository.js) und Aufgabe (Koordination). Frisch gelesen, genau die gezeigten Häuser, keine Miete im Text.
 // ============================================================
+import { relaisFeld } from "./relais.js";
 import { darfSchreiben } from "../../roles.js"; import { anzeigeTag, berlinTag, berlinTagPlus } from "../../dates.js";
 import { kurzHash } from "../../../modules/zwillingZustand/kurzHash.js"; import { UK_TUER } from "./u-unterkunft.js"; import { nichts, uhr } from "./vertrag.js";
 
@@ -22,7 +23,7 @@ async function aufgabe({ dinge, an }, wer, H) {
   const namen = da.map((id) => txt(M.get(id).u.name) || "Unterkunft"), kuendigen = an === "verwaltung", titel = kuendigen ? `Kündigung prüfen, das Haus steht leer: ${namen.join(", ")}` : `Wird das Haus in den nächsten Wochen gebraucht? ${namen.join(", ")}`;
   const beschreibung = da.map((id, i) => { const { v, leute } = M.get(id), frist = v && Number(v.kuendigungsfristTage) > 0 ? `, Kündigungsfrist ${v.kuendigungsfristTage} Tage` : ""; return `${namen[i]}: ${leute ? `heute ${leute} ${leute === 1 ? "Person" : "Personen"} dort` : "heute niemand dort"}. ${v ? `Mietvertrag ${v.bis ? `bis ${anzeigeTag(txt(v.bis).slice(0, 10))}` : "ohne Enddatum"}${frist}.` : "Es ist kein laufender Mietvertrag eingetragen."}`; }).join("\n");
   if (wer.drole === "qm") return { ...(await H.hinweis({ dinge: da, an, ursache: "bett", namen }, wer)), nicht };   // das Qualitätsmanagement schlägt vor, es weist nicht zu
-  const selbst = an === wer.drole; let t; try { t = await (await H.koordination()).todoSpeichern({ titel, beschreibung, besitzerRolle: an, deadline: berlinTagPlus(H.heute(), 1), prioritaet: "wichtig", quelle: selbst ? "selbst" : "zugewiesen", ...(selbst ? {} : { zugewiesenVon: wer.drole }), gesetztVon: wer.drole }); } catch (e) { return nichts(dinge, wort(e)); }
+  const selbst = an === wer.drole; let t; try { t = await (await H.koordination()).todoSpeichern({ titel, beschreibung, besitzerRolle: an, deadline: berlinTagPlus(H.heute(), 1), prioritaet: "wichtig", quelle: selbst ? "selbst" : "zugewiesen", ...(selbst ? {} : { zugewiesenVon: wer.drole }), gesetztVon: wer.drole, ...relaisFeld(wer) }); } catch (e) { return nichts(dinge, wort(e)); }
   return { getan: da, nicht, text: `${selbst ? "In deinen Aufgaben" : `Aufgabe an ${kuendigen ? "Verwaltung" : "Einsatzleitung"}`}, ${uhr()}`, zurueck: t && t.id ? { porte: "geldAufgabeZurueck", args: { id: t.id, dinge: da } } : null };
 }
 async function mietende({ dinge, bis }, wer, H) {

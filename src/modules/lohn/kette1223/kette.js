@@ -7,6 +7,8 @@ import { lohnZeileFreigabeId } from "../lohnGruppeMaId.js";
 import { antragWartetAufEntscheidung } from "../../antraege/logic.js";
 import { punktText, PUNKT_ZIEL } from "../../abschluss/offen.js";
 
+/** Der Grund, den der Knopf « Rückgängig » selbst schreibt (assistent/handelnBueroHilfe.js#RUECKNAHME, vom Banc gehalten) : niemand hatte einen Grund, der Lohn ist wieder bereit. Sonst bliebe der Knopf stehen und täte nichts (Z4, 25.12.2026). */
+export const RUECKGAENGIG = "Über Wily zurückgenommen";
 const txt = (v) => (v == null ? "" : String(v).trim());
 const R2 = (x) => Math.round((Number(x) || 0) * 100) / 100;
 const liste = (x) => (Array.isArray(x) ? x : null);
@@ -147,7 +149,7 @@ const JE = {
     // jeder Grund wird genannt : wer keinen Stundensatz hat und dessen Dokumente fehlen, ist im Bildschirm Lohn-Monat auch gesperrt
     const gruende = (A) => [+A.ohneSatz > 0 ? "ohne Stundensatz" : "", D.sperren && D.sperren.has(id(A)) ? (D.ungeprueft && D.ungeprueft.has(id(A)) ? "Dokumente nicht geprüft" : "Dokumente nicht in Ordnung") : ""].filter(Boolean);
     // pourquoi une Freigabe déjà donnée ne vaut plus : reprise par quelqu'un (avec sa raison), ou l'heure ou le taux a changé depuis. Reprise : jamais dans un Ja groupé, quelqu'un avait une raison
-    const alt = (A) => D.freigaben[freigabeSchluessel(monat, id(A))] || D.freigaben[freigabeSchluessel(monat, lohnZeileFreigabeId(D.sd, A.name, A))] || null, zurueck = (A) => { const f = alt(A); return !!f && f.status === ZURUECKGENOMMEN; };
+    const alt = (A) => D.freigaben[freigabeSchluessel(monat, id(A))] || D.freigaben[freigabeSchluessel(monat, lohnZeileFreigabeId(D.sd, A.name, A))] || null, zurueck = (A) => { const f = alt(A); return !!f && f.status === ZURUECKGENOMMEN && txt(f.freigabeZurueckGrund) !== RUECKGAENGIG; };
     const wieder = (A) => { const f = alt(A); return zurueck(A) ? `Freigabe zurückgenommen${txt(f.freigabeZurueckGrund) ? `: ${txt(f.freigabeZurueckGrund)}` : ""}` : f && (f.status === "veraltet" || freigabeVeraltet(f, A)) ? "Lohn seit der Freigabe geändert" : ""; };
     const haelt = (A) => gruende(A).join(", ") || (hatOffen(A) ? "noch etwas offen" : "");
     const zu = ohne.filter((A) => /Dokumente nicht in Ordnung/.test(haelt(A))).length, unklar = ohne.filter((A) => /Dokumente nicht geprüft/.test(haelt(A))).length, bereit = D.planFrueher || vorher.some((v) => v.offen == null) ? [] : ohne.filter((A) => !haelt(A) && !zurueck(A)), nZ = ohne.filter(zurueck).length, nG = ohne.filter((A) => !zurueck(A) && wieder(A)).length;

@@ -23,7 +23,7 @@
 //  de la carte, `ohneEinsatzEinbuchen`). Total de la carte = Statistik.
 //  Rend une fonction `(einsatz) → euros`, avec `.ohneEinsatz`.
 // ============================================================
-import { clean } from "../../lib/format.js";
+import { zuordnungVon } from "./kostenFolgt1225.js"; import { clean } from "../../lib/format.js";
 import { isoDay } from "../../lib/dates.js"; import { istBezahlt } from "./kraftstoffBezahlt1224.js"; import { echteKraftstoffMonate, effektiveZuordnung, expandRecurring, kostenHorizont, kostenmodell, wirkungFuer } from "./logic.js"; import { fahrzeugKostenAnteilig } from "../fuhrpark/kostenAnteil.js";
 
 function wocheVon(tag) {
@@ -45,7 +45,7 @@ function wieDieStatistik(valid, G, st) {
     { decisions, ausnehmen: (p) => wirkungFuer(p, modell) === "nicht_umlegen" });
   const bekannt = [...new Map(valid.map((e) => [clean(e.baustelle), { baustelle: clean(e.baustelle), anr: e.anr }])).values()].filter((b) => b.baustelle);
   const zugeordnet = teile.flatMap((p) => {
-    const eff = effektiveZuordnung(p, decisions[p.id], modell, bekannt);
+    const eff = effektiveZuordnung(p, zuordnungVon(decisions, p), modell, bekannt);
     if (eff.nichtUmlegen || (eff.offen && !eff.baustelle)) return [];
     const auf = p.verteilungsregel === "aufteilen" && Array.isArray(p.aufteilung) ? p.aufteilung.filter((a) => clean(a && a.baustelle)) : [];
     if (auf.length) { const summe = auf.reduce((x, a) => x + (+a.prozent || 0), 0); return auf.map((a) => ({ ...p, baustelle: clean(a.baustelle), betrag: +p.betrag * (summe > 0 ? (+a.prozent || 0) / summe : 1 / auf.length) })); }

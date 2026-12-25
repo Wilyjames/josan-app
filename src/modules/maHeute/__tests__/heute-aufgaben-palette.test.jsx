@@ -101,7 +101,7 @@ describe("Heute · la liste à faire comme la palette", () => {
     expect(teamUnterweisung(null)).toBeNull();
     expect(teamUnterweisung({ gruppen: [{ id: "u", typ: "unterweisung", name: "Gleis", offen: 2 }] }).due).toBe("offen");
     const q = readFileSync(new URL("../aufgabenQuellen.js", import.meta.url), "utf8");
-    expect(q).toContain('queryFn: () => gruppenServer.meine().catch(() => null), enabled: !nurLesen');
+    expect(q).toContain('queryFn: () => gruppenServer.meine().catch(() => qc.getQueryData(["team-gruppen-meine", "heute"]) ?? null), enabled: !nurLesen');
     expect(q).toContain("const tu = nurLesen ? null : teamUnterweisung(gruppenQ.data);");
   });
   it("⑥ g 1 / g 2 : le plus ancien d'abord, entre leurs seules places ; DRINGEND garde l'ordre par type (A 09:09Z)", () => {

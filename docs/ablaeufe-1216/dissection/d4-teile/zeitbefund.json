@@ -904,7 +904,7 @@
    "titre_de": "Ist-Zeit erfassen (Speichern)",
    "appels": [
     "src/modules/zeitbefund/components/Zeiterfassung.jsx:374",
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:380",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:382",
     "src/modules/zeitbefund/components/Zeiterfassung.jsx:382",
     "src/modules/zeitbefund/repository.js:484",
     "src/modules/zeitbefund/repository.js:515",
@@ -1260,7 +1260,7 @@
    "id": "zeitbefund.istFreigeben",
    "titre_de": "Ist-Zeit freigeben",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:393",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:395",
     "src/modules/zeitbefund/components/Zeiterfassung.jsx:395",
     "src/modules/zeitbefund/repository.js:484",
     "src/modules/zeitbefund/repository.js:515"
@@ -1341,7 +1341,7 @@
    "id": "zeitbefund.abrechnungSetzen",
    "titre_de": "Stunden abrechnen (Lohn-Manager)",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:465",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:467",
     "src/modules/zeitbefund/components/Zeiterfassung.jsx:467",
     "src/modules/zeitbefund/components/Zeiterfassung.jsx:1473",
     "src/modules/zeitbefund/repository.js:834",
@@ -1457,7 +1457,7 @@
    "id": "zeitbefund.abrechnungNachtragen",
    "titre_de": "Nachtrag nach Monatsabschluss eintragen",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:454",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:456",
     "src/modules/zeitbefund/components/Zeiterfassung.jsx:456",
     "src/modules/zeitbefund/repository.js:1029",
     "src/modules/zeitbefund/repository.js:1125"
@@ -1635,7 +1635,7 @@
     "wo": [
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:139 (zwilling_autonomie_setzen, lignes du catalogue 8377d17567, 459064cc60)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, domaine)",
-     "src/lib/autopilot/autopilot.js:51 (autopilotStufe/autopilotDarf — aucun appel dans src/modules/zeitbefund)"
+     "src/lib/autopilot/autopilot.js:55 (autopilotStufe/autopilotDarf — aucun appel dans src/modules/zeitbefund)"
     ],
     "granularite": "schritt"
    },
@@ -1764,7 +1764,7 @@
     "wo": [
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:139 (zwilling_autonomie_setzen, lignes du catalogue 5974196179, 4a5270ac1f)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, domaine)",
-     "src/lib/autopilot/autopilot.js:51 (autopilotStufe/autopilotDarf — aucun appel dans src/modules/zeitbefund)"
+     "src/lib/autopilot/autopilot.js:55 (autopilotStufe/autopilotDarf — aucun appel dans src/modules/zeitbefund)"
     ],
     "granularite": "schritt"
    },
@@ -1898,7 +1898,7 @@
     "wo": [
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:139 (zwilling_autonomie_setzen, lignes du catalogue 459064cc60, b7111c5855, e2b6d28914)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, domaine)",
-     "src/lib/autopilot/autopilot.js:51 (autopilotStufe/autopilotDarf — aucun appel dans src/modules/zeitbefund)"
+     "src/lib/autopilot/autopilot.js:55 (autopilotStufe/autopilotDarf — aucun appel dans src/modules/zeitbefund)"
     ],
     "granularite": "schritt"
    },
@@ -1988,7 +1988,7 @@
     "wo": [
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:139 (zwilling_autonomie_setzen, lignes du catalogue 7e1c2c2aad)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, domaine)",
-     "src/lib/autopilot/autopilot.js:51 (autopilotStufe/autopilotDarf — aucun appel dans src/modules/zeitbefund)"
+     "src/lib/autopilot/autopilot.js:55 (autopilotStufe/autopilotDarf — aucun appel dans src/modules/zeitbefund)"
     ],
     "granularite": "schritt"
    },
@@ -2100,7 +2100,7 @@
     "wo": [
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:139 (zwilling_autonomie_setzen, lignes du catalogue d1574c53a8)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, domaine)",
-     "src/lib/autopilot/autopilot.js:51 (autopilotStufe/autopilotDarf — aucun appel dans src/modules/zeitbefund)"
+     "src/lib/autopilot/autopilot.js:55 (autopilotStufe/autopilotDarf — aucun appel dans src/modules/zeitbefund)"
     ],
     "granularite": "schritt"
    },
@@ -2184,7 +2184,7 @@
     "wo": [
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:139 (zwilling_autonomie_setzen, lignes du catalogue 5c8e52b910)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, domaine)",
-     "src/lib/autopilot/autopilot.js:51 (autopilotStufe/autopilotDarf — aucun appel dans src/modules/zeitbefund)"
+     "src/lib/autopilot/autopilot.js:55 (autopilotStufe/autopilotDarf — aucun appel dans src/modules/zeitbefund)"
     ],
     "granularite": "schritt"
    },
@@ -2284,7 +2284,7 @@
     "wo": [
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:139 (zwilling_autonomie_setzen, lignes du catalogue 5bae7798e1)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, domaine)",
-     "src/lib/autopilot/autopilot.js:51 (autopilotStufe/autopilotDarf — aucun appel dans src/modules/zeitbefund)",
+     "src/lib/autopilot/autopilot.js:55 (autopilotStufe/autopilotDarf — aucun appel dans src/modules/zeitbefund)",
      "clé zwilling:modul_verhalten_1213 (src/modules/zwillingRegler/verhalten/PlanIstAbgleich.jsx:108)"
     ],
     "granularite": "schritt"
@@ -2559,7 +2559,7 @@
     "wo": [
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:139 (zwilling_autonomie_setzen, lignes du catalogue e99115d1ab)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, domaine)",
-     "src/lib/autopilot/autopilot.js:51 (autopilotStufe/autopilotDarf — aucun appel dans src/modules/zeitbefund)"
+     "src/lib/autopilot/autopilot.js:55 (autopilotStufe/autopilotDarf — aucun appel dans src/modules/zeitbefund)"
     ],
     "granularite": "schritt"
    },

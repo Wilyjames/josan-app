@@ -11,6 +11,7 @@ import { stadtOeffnen, stadtZeigen } from "../../modules/planspielFassung/josan/
 
 /** `zuerst` : was vorher zugeht (das Blatt), sonst läge es über der Stadt. */
 /** Der Dienst → sein Haus in der Stadt. */
+// eslint-disable-next-line react-refresh/only-export-components
 export const HAUS = Object.freeze({ lohn: "lohn", verwaltung: "verwaltung", einsatzleiter: "wochenplan", fuhrpark: "fuhrpark", fahrgemeinschaft: "fuhrpark", kraftstoff: "kraftstoff", material: "material", lnb: "berichte", teamleiter: "berichte", unterkunft: "unterkunft", qm: "qm" });
 const TUER = { oeffnen: stadtOeffnen, zeigen: stadtZeigen, an: dossierAn, wer: werJetzt, bauen: problemDossier };
 export default function ImZwilling({ loesen, titel = "", ort = "", zurueck = null, zuerst = null, tuer = TUER, klasse = "zn-knopf" }) {
@@ -18,7 +19,7 @@ export default function ImZwilling({ loesen, titel = "", ort = "", zurueck = nul
   if (!loesen || !tuer.an() || !wer.drole || !tuer.zeigen(wer.drole) || !dossierDarf({ art: loesen.ursache, dinge: loesen.dinge }, wer)) return null;
   const auf = async () => {
     if (laeuft) return; setLaeuft(true); setNein(false); let gut = false;
-    try { const d = await tuer.bauen({ ...loesen, titel, ort, zurueck }, { wer }); const g = d && dossierMerken(d, wer); gut = !!g; if (gut && zuerst) zuerst(); gut = gut && (tuer.oeffnen({ dossier: g }) || tuer.oeffnen({ haus: HAUS[dienstVon(loesen.ursache, loesen.dinge)] || "wochenplan" })); } catch (e) { console.warn("[dossier]", e && e.message); }
+    try { const d = await tuer.bauen({ ...loesen, titel, ort, zurueck }, { wer }); const da = d ? dossierMerken(d, wer) : null; gut = !!da; if (gut && zuerst) zuerst(); gut = gut && (tuer.oeffnen({ dossier: da }) || tuer.oeffnen({ haus: HAUS[dienstVon(loesen.ursache, loesen.dinge)] || "wochenplan" })); } catch (e) { console.warn("[dossier]", e && e.message); }
     if (!gut) setNein(true); setLaeuft(false);
   };
   return <><button type="button" className={klasse} data-dossier="ansehen" disabled={laeuft} aria-busy={laeuft || undefined} onClick={auf}>{tt("Im Zwilling ansehen")}</button>{nein ? <p className="loes-w nein" role="status">{tt("Der Zwilling ließ sich gerade nicht öffnen.")}</p> : null}</>;
