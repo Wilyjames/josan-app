@@ -1,5 +1,5 @@
 // MA-1 25.12.2026 : keine Angabe geht verloren (voll1224/angaben1225.js). Der Tag samt Woche, der Grund, der Monat, mehrere Tage in einem Auto. Alle Namen erfunden.
-import { describe, it, expect } from "vitest"; import { tageAusschreiben, angabenTreu, grundKommtMit, jederTag } from "../../modules/assistent/voll1224/angaben1225.js"; import { werteKlar, wagenStatt } from "../../modules/assistent/voll1224/werteKlar1225.js"; import { tageIm } from "../../modules/assistent/voll1224/planFrei.js";
+import { describe, it, expect } from "vitest"; import { tageAusschreiben, angabenTreu, grundKommtMit, jederTag } from "../../modules/assistent/voll1224/angaben1225.js"; import { werteKlar, wagenStatt } from "../../modules/assistent/voll1224/werteKlar1225.js"; import { tageIm } from "../../modules/assistent/voll1224/planFrei.js"; import { maReichB } from "../../modules/assistent/voll1224/maReichB1225.js"; import { genannteBaustelle } from "../../modules/assistent/voll1224/ma6.js";
 const jetzt = new Date("2026-12-24T09:00:00+01:00"), f = (s) => tageAusschreiben(s, jetzt);
 describe("Tag und Woche zusammen sind ein Datum", () => {
   it.each([
@@ -33,4 +33,11 @@ describe("120 Sätze fremder Hand (MA-1, 25.12.) : was dabei verloren ging", () 
   ])("%s", (roh, neu, soll) => expect(angabenTreu(roh, neu, { leute: ["Enno Sandmark", "Arvid Brachfeld"] })).toBe(soll));
   it("« 1,20 mehr die Stunde » ist nie der ganze Stundensatz", () => { expect(angabenTreu("cleo bekommt ab februar 1,20 mehr die stunde", "Trag für Cleo Musterfeld den Stundensatz 1,20 € ab 01.02.2027 ein").frage).toMatch(/im Ganzen/u); expect(angabenTreu("cleo bekommt ab februar 16,20 die stunde", "Trag für Cleo Musterfeld den Stundensatz 16,20 € ab 01.02.2027 ein")).toContain("16,20"); });
   it("« … gibt den Kleinwagen 7 heute ab und bekommt dafür Kastenwagen 1 » : der neue Wagen, nie der alte", () => expect(wagenStatt("dario gibt den kleinwagen 7 heute ab und bekommt dafür kastenwagen 1", ["Dario Beispiel"])).toBe("Gib Dario Beispiel statt dem kleinwagen 7 den kastenwagen 1"));
+});
+describe("das kranke Kind und die genannte Baustelle (25.12)", () => {
+  it.each([["kind krank, montag zuhause", "am Montag"], ["mein kind krank, montag kann ich nicht", "am Montag"], ["meine tochter ist krank, ich bleibe morgen daheim", "morgen"], ["tochter hat fieber muss daheim bleiben", "heute"]])("%s : ein Wort an die Disposition, keine eigene Krankmeldung", (s, t) => expect(maReichB(s, { jetzt })).toBe(`Schreib der Disposition: Mein Kind ist krank, ich kann ${t} nicht kommen`));
+  it("das Problem gehört zur genannten Baustelle, sonst sagt die Karte es", () => {
+    const x = (tag, baustelle) => ({ tag, e: { baustelle } }), alle = [x("2026-12-24", "Musterstadt Gbf"), x("2026-12-26", "Beispielhausen Bf")];
+    expect(genannteBaustelle(alle, "Gitter in beispielhausen sind umgefallen").l).toEqual([alle[1]]); expect(genannteBaustelle(alle, "Gitter in testdorf umgefallen")).toEqual({ wort: "Testdorf" }); expect(genannteBaustelle(alle, "Das Tor ist zu")).toBeNull();
+  });
 });
