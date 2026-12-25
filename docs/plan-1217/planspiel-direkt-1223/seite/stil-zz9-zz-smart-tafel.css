@@ -52,3 +52,5 @@
 /* „Mehr“ gehört hier zu „Andere Lösung“ */
 .smart .sm-fall .loes .loes-mehr[data-do^=loesungMehr]{display:none!important}
 .smart>.loes.fertig{margin:var(--a3) 0}
+/* Was getan ist, zuerst ; der Beweis leise darunter, ein Satz */
+.smart .loes.fertig{align-items:start}.smart .loes.fertig>i{margin-top:6px}.smart .loes.fertig .loes-bw{margin-top:2px}.smart .loes-bw>b{font-weight:400;color:var(--txt2)}.smart .loes-bw>span{display:none}.smart .loes.fertig .loes-mehr{min-height:32px;padding:0}

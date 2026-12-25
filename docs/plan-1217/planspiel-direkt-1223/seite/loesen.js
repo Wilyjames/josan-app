@@ -137,6 +137,8 @@ const LOESEN = (() => {
     const rest = z.dinge.filter(x => !z.schon[x.id] || !heute(z.schon[x.id].am)); if (f.ok || f.zurueckgenommen) { z.rest = f.zurueckgenommen ? z.dinge : rest; if (z.rest.length && (r.einzeln || f.zurueckgenommen || f.nicht.length)) { if (!f.zurueckgenommen) z.knoepfe = null; senden('loesung-lesen', { ursache: z.u, dinge: z.rest }, { z, art: 'rest' }); } }
     malen(z); if (typeof PROT !== 'undefined' && (f.ok || f.zurueckgenommen)) PROT.neu({ art: f.zurueckgenommen ? 'zurueck' : 'ausfuehrung', titel: 'In der App: ' + rein(f.text), wer: 'du' }); hinsehen(z);
   });
-  return { neu: malen, da, zone, zeile, bleibt, dinge, ruht, raus, nimm: l => { MIT = L(l).filter(x => x.fertig); L(l).forEach(x => L(x.weg).forEach(q => WEG.set(q[0], q[1]))); }, sorte: so => { const q = quelle(); return (q && q.s && q.s[so]) || ''; }, zonen: Z };
+  /* „Rückgängig“ kam von anderer Stelle (Tafel Smart, nach dem Neuladen): Hier steht das alte Ergebnis nicht weiter */
+  const vergiss = nr => { MIT = MIT.filter(q => q.fertig.nr !== nr); for (const z of Z.values()) if (z.fertig && z.fertig.nr === nr) { L(z.fertig.getan).forEach(x => { delete z.schon[x]; WEG.delete(z.u + '|' + x); }); z.fertig = null; z.knoepfe = null; senden('loesung-lesen', { ursache: z.u, dinge: z.dinge, lernt: true }, { z, art: 'lesen' }); malen(z); } };
+  return { vergiss, neu: malen, da, zone, zeile, bleibt, dinge, ruht, raus, nimm: l => { MIT = L(l).filter(x => x.fertig); L(l).forEach(x => L(x.weg).forEach(q => WEG.set(q[0], q[1]))); }, sorte: so => { const q = quelle(); return (q && q.s && q.s[so]) || ''; }, zonen: Z };
 })();
 window.LOESEN = LOESEN;

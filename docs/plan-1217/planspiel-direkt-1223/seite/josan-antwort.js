@@ -96,7 +96,7 @@ const JOSANHIER = (() => {
   function ort() {
     const o = {}, h = S.haus && HAUS[S.haus], r = h && S.raum != null && h.r[S.raum]; if (h) { o.haus = S.haus; o.name = String(h.n); if (r && r[0]) o.raum = String(r[0]); }
     const D = typeof DOSSIER !== 'undefined' && DOSSIER.jetzt(); if (D) { o.dossier = D; const t = [...new Set((D.dinge || []).filter(x => x.gewaehlt !== false && x.tag).map(x => x.tag))]; if (t.length === 1) o.tag = t[0]; }
-    else if (typeof SMARTTAFEL !== 'undefined' && SMARTTAFEL.da()) { const f = SMARTTAFEL.faelle().slice(0, 3); if (f.length) o.faelle = f; }
+    else if (typeof SMARTTAFEL !== 'undefined' && SMARTTAFEL.da()) { const f = ((S.smart || {}).faelle || []).slice(0, S.smartM ? 40 : 3).map(x => x.dossier || { id: x.id, titel: x.titel, ort: x.ort, dinge: [] }); if (f.length) o.faelle = f;   /* ganze Dossiers, in der Folge der Tafel: „Nimm die zweite“ */ }
     return Object.keys(o).length ? o : null;
   }
   /* Drei Fragen, die hier gerade passen: die App schlägt sie vor (josan-hier-fragen). Antwortet sie nicht, gelten die der Seite */
