@@ -6,7 +6,7 @@ import { supabase, sitzungOertlichSchliessen } from "./supabase.js";
 import { faul } from "./components/FaulerBildschirm.jsx"; import StartBild from "./components/StartBild.jsx";
 import LinienLogo from "./components/LinienLogo.jsx";   // 06.11 design (maquettes validées par Proprietaire) : le logo au trait or, SVG en ligne — plus le PNG doré haché, aucune requête
 // S85 — le bandeau « Kein Netz » de la COQUILLE (avant que `App` existe).
-import NetzBand from "./components/NetzBand.jsx"; import { ANMELDUNG_TEXT, wartetVorAnmeldung } from "./lib/wartetHier1224.js";
+import { offline } from "./lib/netzWeg1225.js"; import { ANMELDUNG_TEXT, wartetVorAnmeldung } from "./lib/wartetHier1224.js";
 import { tt } from "./i18n.js"; import { cacheIdentitaet } from "./data/queryClient.js"; import { sitzungsLeser, sitzungWartefrist } from "./lib/sitzung-erstlesung.js";   // 26.10.2026 W2 A04 — le cache suit l'identité
 
 // ============================================================
@@ -29,7 +29,7 @@ const ANKUNFT_MIT_EINLADUNG = typeof window !== "undefined"
 import { profilLadeErgebnis, authAnzeige, zustandBeiNeuerSitzung, abmeldungAnzeige,
   merkbaresProfil, gemerktesProfil, profilWartefrist, profilNotausgang, kontoAusProfil,
   weltGueltig, weltZugang, sitzungsWelt, merkbareWelt, gemerkteWelt } from "./lib/profil-laden.js";
-import { istSitzungTot, sitzungTotMelden } from "./lib/sitzung-tot.js"; import LadeWache from "./components/LadeWache.jsx"; import { ladeGrund, ladeWacheText, profilWacheAusgang } from "./lib/ladeWache.js";   // K4-MA-SPINNER (Hotfix 15) : kein Spinner ohne Ende
+import { istSitzungTot, sitzungTotMelden } from "./lib/sitzung-tot.js"; import LadeWache from "./components/LadeWache.jsx"; import { ladeGrund, profilWacheAusgang } from "./lib/ladeWache.js";   // K4-MA-SPINNER (Hotfix 15) : kein Spinner ohne Ende
 import { PROFIL_OFFLINE_KEY, ANMELDE_WELT_KEY } from "./lib/geraete-schluessel.js";
 // L6 · 01.10.2026 — module léger, sans portes ni PDF : la déconnexion efface la
 // Mappe du jour gardée pour unterwegs.
@@ -53,7 +53,7 @@ import { anmeldeWartefrist, anmeldeStilleAusgang, anmeldeStilleFehler } from "./
 import { imLeerlauf } from "./lib/imLeerlauf.js";
 import { abmeldeGrundNehmen, abmeldeGrundSetzen } from "./lib/abmeldeGrund.js"; import { sitzungStartTor } from "./lib/sitzungStartTor.js"; import { kopfBasisVergessen } from "./lib/dokument/kopfBasisGeraet.js"; import { alleEntwuerfeLoeschen } from "./modules/tagesbericht/entwurfAblage.js";   /* Tagesbericht A10 (TB.2 N2, A4) : les brouillons locaux du Tagesbericht partent au seul départ VOULU (signOut, clic sur Abmelden) ; une session expirée (SIGNED_OUT subi, 401) les garde */
 import { maStartVorladen } from "./lib/maStartVorladen.js"; import { maStartCodeVorladen as maStartCodeVorladenBeimToken } from "./lib/maStartVorladen.js"; import { letzteRolleLesen } from "./lib/letzteRolle.js"; import { rechteWecken } from "./lib/rechteSpeicher.js";
-import { geraetHaeltText } from "./lib/geraetHaelt1223.js"; import { oeffnungVorab } from "./lib/oeffnungVorab.js"; import { MA_SCHLANK_AN, maSchlankFuer, vorladenZiel, weltGewaehlt, letzteRolleMerken, schaleNehmen } from "./lib/maSchlank.js"; const faulVorladen = () => { import("./lib/faulVorladen.js").then((m) => m.faulVorladen(), () => {}); };   // LENTEUR B-1 : chargé à la demande — un import statique ferait entrer les 14 écrans dans l'enveloppe du démarrage (chunk-plan HÜLLE → geteilt)
+import { oeffnungVorab } from "./lib/oeffnungVorab.js"; import { MA_SCHLANK_AN, maSchlankFuer, vorladenZiel, weltGewaehlt, letzteRolleMerken, schaleNehmen } from "./lib/maSchlank.js"; const faulVorladen = () => { import("./lib/faulVorladen.js").then((m) => m.faulVorladen(), () => {}); };   // LENTEUR B-1 : chargé à la demande — un import statique ferait entrer les 14 écrans dans l'enveloppe du démarrage (chunk-plan HÜLLE → geteilt)
 
 /** 24.09.2026 (chaine push) : le push n est en jeu que dans un build qui porte
  *  une cle VAPID, dans un navigateur qui a un service worker. */
@@ -87,7 +87,7 @@ const pushImSpiel = () => typeof navigator !== "undefined" && !!navigator.servic
 //  (build remplace pendant qu'un onglet dort) fait remonter l'echec jusqu'a la
 //  racine et l'ecran devient blanc, sans un mot.
 // ============================================================
-const warte = () => <LadeWache><StartBild /></LadeWache>; const App = faul(() => import("./legacy/App.jsx"), { warte });   // 24.12 : l'écran de démarrage reste jusqu'à l'app ; le gabarit de faul() passait sans style, sur fond blanc
+const warte = (p) => <LadeWache sofort={!!(p && p.gescheitert)}><StartBild /></LadeWache>; const App = faul(() => import("./legacy/App.jsx"), { warte });   // 24.12 : l'écran de démarrage reste jusqu'à l'app ; le gabarit de faul() passait sans style, sur fond blanc
 // R3.4 · 28.10.2026 (perf boot) — LE MORCEAU `App` PART DÈS QU'UNE SESSION EST
 // CONNUE, en même temps que la lecture du profil. Avant : seulement quand le
 // profil était là (boot-bank RTT 250 : ~200 ms de plus avant le menu, réseau
@@ -344,7 +344,7 @@ export default function AuthGate() {
   //                           PREMIÈRE fois s'entendrait dire que sa
   //                           session a expiré — l'inverse du service rendu.
   // ============================================================
-  const abmeldungGewollt = useRef(false); const notausgangRef = useRef(false); useStartWiederholt({ session, sitzungStill, zustand, grund: ladeGrundS, profil: () => setVersuch((n) => n + 1), sitzung: () => { if (sitzungNeu.current) sitzungNeu.current(true); } }); useStartWache({ session, aktiv: !!(session && profile && zustand === "ok"), notausgang: notausgangRef, onAbmelden: () => signOut(), onZurAnmeldung: () => { notausgangRef.current = false; sitzungOertlichSchliessen(); profilVergessen(); weltVergessen(); weltRef.current = null; setWelt(null); startseiteBeiAbmeldung(); setInfo(tt(START_WACHE_TEXT)); setProfile(null); setZustand("laedt"); setSession(null); } });   // 05.11 URGENT (lib/startWache.js) : « wird geladen » sans fin sur une session INCERTAINE (entrée par la mémoire de l'appareil, jeton échu) → la porte, la session locale effacée ; session confirmée → « Abmelden » offert
+  const abmeldungGewollt = useRef(false); const notausgangRef = useRef(false); useStartWiederholt({ session, sitzungStill, zustand, grund: ladeGrundS, profil: () => setVersuch((n) => n + 1), sitzung: () => { if (sitzungNeu.current) sitzungNeu.current(true); } }); useStartWache({ session, aktiv: !!(session && profile && zustand === "ok"), notausgang: notausgangRef, onZurAnmeldung: () => { notausgangRef.current = false; sitzungOertlichSchliessen(); profilVergessen(); weltVergessen(); weltRef.current = null; setWelt(null); startseiteBeiAbmeldung(); setInfo(tt(START_WACHE_TEXT)); setProfile(null); setZustand("laedt"); setSession(null); } });   // 05.11 URGENT (lib/startWache.js) : « wird geladen » sans fin sur une session INCERTAINE (entrée par la mémoire de l'appareil, jeton échu) → la porte, la session locale effacée ; session confirmée → « Abmelden » offert
   const sitzungWarDa = useRef(false); const startTor = useRef(null); const startSchluss = useRef(null);   // 15.11 : lib/sitzungStartTor.js
   // BUGS-947 · L16 #37 — POUR QUI LE PROFIL EN PLACE A-T-IL ETE LU.
   // Le `user.id` de la derniere session pour laquelle l'effet de chargement
@@ -539,7 +539,7 @@ export default function AuthGate() {
     //
     //  Le profil et l'etat suffisent : c'est eux, et eux seuls, que l'app lit
     //  pour decider des droits.
-    appVorladen(); if (letzteRolleLesen() === "mitarbeiter") maStartCodeVorladenBeimToken(); if (letzteRolleLesen() === "mitarbeiter") import("./ma/startKarte1225.js").then((m) => m.startKarteZeigen({ konto: session.user.id, profil: profilErinnert(session.user.id) })).catch(() => {});   // r3638 TEMPO Folge 3) : der Code der MA-Startansicht schon beim Token (nur Chunks, keine Daten)
+    appVorladen(); if (letzteRolleLesen() === "mitarbeiter") maStartCodeVorladenBeimToken();   // r3638 TEMPO Folge 3) : der Code der MA-Startansicht schon beim Token (nur Chunks, keine Daten)
     const werJetzt = (session.user && session.user.id) || null;
     if (profilFuer.current && werJetzt && profilFuer.current !== werJetzt) {
       setProfile(undefined); setZustand("laedt");
@@ -1036,8 +1036,8 @@ export default function AuthGate() {
   //  wird geladen … ». `OfflineLeiste` dit bien la coupure, seulement elle
   //  vit DANS `App`, qui n'est pas encore monté à cet instant : entre le
   //  démarrage et le profil, la coquille est seule, et elle était muette.
-  //  Le bandeau et sa règle vivent dans `components/NetzBand.jsx`, montable
-  //  et donc mesurable sans Supabase ni `App`.
+  //  25.12.2026 (Ordre du Chef) : plus de bandeau pendant le démarrage ; coupé pour de bon,
+  //  l'image porte « Erneut versuchen » (components/LadeWache.jsx).
   // ============================================================
   //  05.09.2026, coquille premium — LA MEME ATTENTE QUE DANS L'APP. Cet ecran
   //  est le tout premier que voit un homme qui rouvre l'app le matin, et c'etait
@@ -1045,15 +1045,15 @@ export default function AuthGate() {
   //  styles.js) : la coquille se reconnait d'un ecran a l'autre. Le mot ne
   //  change pas, la hauteur passe a 100svh (barre d'URL affichee : 100vh deborde
   //  sur un telephone), et le bandeau « Kein Netz » garde sa place au-dessus.
-  const loadingScreen = (txt) => (<LadeWache key={txt} grund={ladeGrundS} onAbmelden={session ? signOut : null}>
-    <StartBild text={txt}>
-      <NetzBand />
-    </StartBild>
-    </LadeWache>
-  );
-  const sitzungStilleScreen = () => (<div style={{ minHeight: "100svh", background: "#0A1523", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 16, padding: 24, textAlign: "center", color: "#D8DFE9", fontFamily: "var(--jf)" }}><NetzBand schonGesagt /><div style={{ fontSize: 44 }}>📡</div><div style={{ fontWeight: 700, fontSize: "var(--fs-2xl)" }}>{tt("Keine Verbindung zum Server")}</div><div style={{ color: "#8A97A6", maxWidth: 360, fontSize: "var(--fs-lg)", lineHeight: 1.55 }}>{tt("Die Sitzung ließ sich noch nicht laden. Bitte Internet prüfen und erneut versuchen.")}</div><button onClick={() => { if (sitzungNeu.current) sitzungNeu.current(); }} style={{ marginTop: 8, padding: "11px 22px", minHeight: 44, border: "1px solid rgba(212,188,133,.5)", borderRadius: 12, background: "linear-gradient(135deg,#D4BC85,#B99A56)", color: "#12253D", fontWeight: 800, cursor: "pointer", fontFamily: "inherit" }}>{tt("Erneut versuchen")}</button></div>);   // W2 O02 — la première lecture de session a dit son silence
+  // 25.12.2026 (Ordre du Chef) : une seule image, le logo et « wird geladen » ; ni étape, ni bandeau. Réseau vraiment coupé
+  // (components/LadeWache.jsx) ou lecture refusée (`sofort`) : la même image avec un seul bouton calme.
+  const loadingScreen = () => (<LadeWache grund={ladeGrundS}><StartBild /></LadeWache>);
+  const sitzungStilleScreen = () => (<LadeWache sofort onNochmal={() => { if (sitzungNeu.current) sitzungNeu.current(); }}><StartBild /></LadeWache>);   // W2 O02
+
+
+
   // 1) Session en cours de chargement
-  if (session === undefined && sitzungStill) return sitzungStilleScreen(); if (session === undefined) return loadingScreen(tt("Lädt …"));   // W2 O02
+  if (session === undefined && sitzungStill) return sitzungStilleScreen(); if (session === undefined) return loadingScreen();   // W2 O02
 
   // 2) Retour d'un lien « mot de passe oublié » → définir un nouveau mot de passe
   if (recovery && (session || ankunftTokenHash())) return (
@@ -1083,24 +1083,24 @@ export default function AuthGate() {
     // n°165 : la règle d'affichage vit dans son module, lisible par un test
     // sans DOM ni Supabase. Elle n'accuse que sur un fait ÉTABLI.
     const zeigen = authAnzeige({ session, zustand, profil: profile });
-    if (zeigen === "laedt") return loadingScreen(tt("Profil wird geladen …"));
+    if (zeigen === "laedt") return loadingScreen();
     // La LECTURE a échoué : on ne sait rien du compte. Ne jamais accuser le
     // compte ni envoyer la personne appeler la Disposition pour rien.
-    // 05.09.2026 (verificateur) — 100svh sur les deux ecrans-portes ci-dessous,
-    // comme les deux ecrans d'attente voisins (l.569 et legacy/App.jsx l.1450) :
-    // avec la barre d'URL deployee, 100vh depasse l'ecran visible et fait
-    // defiler un ecran-porte qui tient pourtant en entier.
-    if (zeigen === "netz") return (
-      <div style={{ minHeight: "100svh", background: "#0A1523", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 16, padding: 24, textAlign: "center", color: "#D8DFE9", fontFamily: "var(--jf)" }}>
-        <div style={{ fontSize: 44 }}>📡</div>
-        <div style={{ fontWeight: 700, fontSize: "var(--fs-2xl)" }}>{ladeGrundS && ladeGrundS !== "server" ? tt(ladeWacheText(ladeGrundS)) : tt("Keine Verbindung zum Server")}</div>
-        <div style={{ color: "#8A97A6", maxWidth: 360, fontSize: "var(--fs-lg)", lineHeight: 1.55 }}>{ladeGrundS && ladeGrundS !== "server" ? tt("Bitte erneut versuchen. Hilft das nicht: abmelden und neu anmelden.") : tt("Dein Konto ist in Ordnung — nur die Verbindung fehlt. Bitte Internet prüfen und erneut versuchen.")}</div>{geraetHaeltText() && <div role="status" data-testid="geraet-haelt" style={{ color: "#8A97A6", maxWidth: 360, fontSize: "var(--fs-lg)", lineHeight: 1.55 }}>{geraetHaeltText()}</div>}
-        <div style={{ display: "flex", gap: 10, marginTop: 8, flexWrap: "wrap", justifyContent: "center" }}>
-          <button onClick={() => { setProfile(undefined); setLadeGrundS(null); setZustand("laedt"); setVersuch((n) => n + 1); }} style={{ padding: "11px 22px", minHeight: 44, border: "1px solid rgba(212,188,133,.5)", borderRadius: 12, background: "linear-gradient(135deg,#D4BC85,#B99A56)", color: "#12253D", fontWeight: 800, cursor: "pointer", fontFamily: "inherit" }}>{tt("Erneut versuchen")}</button>
-          <button onClick={signOut} style={{ padding: "11px 22px", minHeight: 44, border: "1px solid rgba(255,255,255,.2)", borderRadius: 12, background: "rgba(255,255,255,.08)", color: "#fff", fontWeight: 800, cursor: "pointer", fontFamily: "inherit" }}>{tt("Abmelden")}</button>
-        </div>
-      </div>
-    );
+    // Une session morte ou un droit refusé ne se redemandent pas : le même bouton mène alors au formulaire.
+    const neuAnmelden = ladeGrundS === "sitzung" || ladeGrundS === "berechtigung";
+    if (zeigen === "netz") return (<LadeWache sofort grund={ladeGrundS} {...(neuAnmelden ? { wort: "Erneut anmelden" } : null)}
+      onNochmal={() => { if (neuAnmelden) { signOut(); return; } setProfile(undefined); setLadeGrundS(null); setZustand("laedt"); setVersuch((n) => n + 1); }}><StartBild /></LadeWache>);
+
+
+
+
+
+
+
+
+
+
+
     // n°165 : l'ACCUSATION exige un fait ÉTABLI — le serveur a répondu, et il
     // n'a pas de rôle pour ce compte (ou il le dit inactif). Elle n'est plus
     // jamais la branche par défaut : un profil absent SANS réponse du serveur
@@ -1120,7 +1120,7 @@ export default function AuthGate() {
     // un compte refusé dans ce monde ne voit jamais l'application (l'effet
     // `weltZugang` ci-dessus le renvoie au formulaire).
     const sitzungWelt = sitzungsWelt({ welt, role: profile.role });
-    if (!weltZugang({ welt: sitzungWelt, role: profile.role }).ok) return loadingScreen(tt("Lädt …"));
+    if (!weltZugang({ welt: sitzungWelt, role: profile.role }).ok) return loadingScreen();
     startseiteBeiAnmeldung(profile.id);   /* 05.11 (Inhaber) : erste Ansicht nach jeder Anmeldung = Startseite, einmal je Anmeldung, vor dem Montieren (lib/startAnsicht.js) */ const Einstieg = schaleNehmen({ role: profile.role, konto: profile.id, appBereit }) ? MaSchlank : App;   // K4 29.10. : einmal Schale, bleibt Schale (kein Remount, lib/maSchlank.js)   // K3-BOOT 29.10. : App schon geladen (warm) → keine Schale   // R3.5.5 : Schalter ma_schlank (AUS : App, wie bisher)
     return <Einstieg account={profile} onSignOut={signOut} welt={sitzungWelt} onWeltVerweigert={weltVerweigern} />;
   }
@@ -1128,9 +1128,9 @@ export default function AuthGate() {
   return (
     <div className="jg-root" style={{ position: "relative", overflowX: "hidden", overflowY: "auto", background: "#0A1523", fontFamily: "var(--jf)" }}>
       <style>{CSS}</style>
-      {/* S85 — la porte aussi : sans réseau, aucun mot de passe ne passera.
-          Le dire évite trois essais et l'accusation d'un compte innocent. */}
-      <NetzBand />
+
+
+
 
       {/* Vidéo de fond (train sur voie ferrée) — muette, en boucle, autoplay ; poster affiché le temps du chargement */}
       <ZugVideo aus={busy} className="jg-video" />   {/* R3.5 : affiche d'abord, vidéo après 1,5 s, retirée dès la connexion (components/ZugVideo.jsx) */}
@@ -1174,7 +1174,7 @@ export default function AuthGate() {
           {err && <div role="status" style={nurVorlesen} data-anker="anmeldung.nochmal">{err}</div>}{/* 25.12.2026 (Chef) : kein Fehlertext bei der Anmeldung ; die Felder leuchten, der Knopf sagt « Erneut anmelden » */}
           {info && <div style={info === tt("Deine Sitzung ist abgelaufen. Bitte melde dich erneut an.") || info === tt(START_WACHE_TEXT) ? nurVorlesen : infoStyle} role="status">{info}</div>}{wartetVorAnmeldung() && <div style={{ ...infoStyle, color: "#F0DFB8", background: "rgba(185,154,86,.20)" }} data-anker="anmeldung-wartet">{tt(ANMELDUNG_TEXT)}</div>}{/* MA-3 24.12 (F2) */}
           <button className="jg-btn" type="submit" disabled={busy} style={btnStyle(busy)}>
-            {busy ? "…" : err ? tt("Erneut anmelden") : tt("Anmelden")}
+            {busy ? "…" : err ? tt(offline() ? "Erneut versuchen" : "Erneut anmelden") : tt("Anmelden")}
           </button>
           <button type="button" className="jg-link" disabled={busy} onClick={forgot}>{tt("Passwort vergessen?")}</button>
           {/* 03.09.2026 — K-1828 : cette ligne etait #7E8B9C, soit 3.27 contre le fond

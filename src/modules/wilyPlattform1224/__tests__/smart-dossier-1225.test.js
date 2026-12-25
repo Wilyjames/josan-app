@@ -35,6 +35,10 @@ describe("die Woche geht mit in die Stadt", () => {
 const e = (id, mehr = {}) => ({ id, regel: "tuev", was: `Sache ${id}`, wer: "Testdorf BÜ", schwere: "orange", tag: "2026-12-26", meins: true, ...mehr }), loesen = (l) => ({ ursache: "fahrzeug", dinge: l.map((x) => ({ id: `fahrzeug:${x.id}` })), eigen: l[0].regel !== "lose", erste: l[0].regel === "posten" && l.length === 1 ? `einsetzen-${l[0].id}` : `alle-${l[0].regel}` });
 const liste = (eintraege, mehr = {}) => ({ gelesen: true, eintraege, laedt: [], nichtGelesen: [], gruppen: [{ regel: "tuev", thema: "TÜV läuft ab" }], ...mehr });
 describe("noch wie viele Schritte, dann ist die Woche fertig", () => {
+  it("die Zeile nennt niemanden, der Knopf kennt die Person : sie steht da ; ohne Namen bleibt es leer", () => {
+    const x = { ...e("a"), wer: null }, mit = (namen) => wocheFertig(liste([x]), { jetzt: JETZT, loesen: () => ({ ursache: "nachweis", dinge: namen.map((n, i) => ({ id: `kompass:ma_nicht_planbar:${i}`, name: "Nachweis", ...(n ? { namen: [n] } : {}) })), eigen: true, erste: "x" }) }).schritte[0].ort;
+    expect([mit(["Ida Beispiel"]), mit(["Ida Beispiel", "Linus Muster", "Alba Testmann", "Bruno Probe"]), mit([""])]).toEqual(["Ida Beispiel", "Ida Beispiel, Linus Muster, Alba Testmann +1", ""]);
+  });
   it("der Sonntag in Berlin", () => { expect([sonntagVon(JETZT), sonntagVon(Date.parse("2026-12-27T22:30:00Z")), sonntagVon(Date.parse("2026-12-27T23:30:00Z"))]).toEqual(["2026-12-27", "2026-12-27", "2027-01-03"]); });
   it("dieselbe Sorte ist EIN Schritt ; Reihenfolge der Lage ; nächste Woche, fremd oder von anderen entschieden zählt nicht", () => {
     const w = wocheFertig(liste([e("a", { was: "TÜV" }), e("b", { was: "TÜV", wer: "Beispielhausen Bf" }), e("c", { regel: "lose" }), e("d", { tag: "2026-12-30" }), e("f", { tag: "2026-12-30", dringend: true, regel: "lose" }), e("g", { meins: false }), e("h", { entscheidet: "Chefin" }), e("i", { tag: "", schwere: "info" })]), { jetzt: JETZT, loesen });

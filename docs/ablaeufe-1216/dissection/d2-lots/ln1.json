@@ -72,12 +72,17 @@
    ]
   },
   "src/modules/ln/anfrageRepository.js": {
-   "lignes": 184,
+   "lignes": 186,
    "tranches": [
     [
      1,
      184,
      "Repository sérialisé state:lnanfragen (porte torWache('ln', je: anfordern/erledigen → ln_anforderung), l.183) : anfordern crée ou relance (mahnungen+1) une réclamation de LN, garde 60 s et clientRequestId, sSet l.88, spure → logEreignis ln_angefordert/ln_anfrage_erinnert (l.41), cloche ln_angefordert à chaque destinataire ma:<id> (melde l.27, kritisch si relance, ziel antr/ln) ; erledigen ferme les demandes ouvertes de la box (sSet l.135, cloches retirées, Verlauf ln_anfrage_erledigt) ; fuerMitarbeiter lit les demandes du MA (id prioritaire sur le nom)."
+    ],
+    [
+     185,
+     186,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : state:ln n'est relu que si la personne a des demandes ouvertes ; aucune écriture de plus."
     ]
    ]
   },
@@ -447,12 +452,17 @@
    ]
   },
   "src/modules/ln/components/LnStrukturSicht.jsx": {
-   "lignes": 233,
+   "lignes": 234,
    "tranches": [
     [
      1,
      233,
      "Les quatre sous-onglets de ln:struktur_1203 (pruefen, fehlend, re, entscheidungen) : range les MÊMES cartes (karte/boxKarte de la vue) — file « Zu prüfen » par Baustelle → jour (zuPruefenFile), envois MA, retours signés, Eingang du Postfach replié et lu à l'ouverture, Klärungen tardives, « Womit anfangen » ; « Fehlend » : boxes sans LN avec jours en puces et bouton « Fehlende anmahnen » (onAnmahnen, grisé sans droit) ; « RE setzen » ; « Entscheidungen » ; ErledigtHuelle pour ce qui est réglé ; KontaktZu. Aucune écriture propre ; « jamais Nichts zu prüfen » tant que le Postfach n'est pas lu. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     234,
+     234,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : les boutons du Zwilling (ZwillingHier) sous les jours sans Leistungsnachweis ; affichage."
     ]
    ]
   },
@@ -842,12 +852,17 @@
    ]
   },
   "src/modules/ln/rechnungFehltStand.js": {
-   "lignes": 14,
+   "lignes": 16,
    "tranches": [
     [
      1,
      14,
      "Neuf, lu en entier le 23.12 : garde en mémoire la liste « Rechnung fehlt » que la file a calculée, pour les écrans qui la redisent ; null = clé éteinte, vide = rien ou pas lu ; aucune écriture au magasin."
+    ],
+    [
+     15,
+     16,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : rechnungFehltJetzt rend la liste en mémoire hors de React ; aucune écriture."
     ]
    ]
   },
@@ -928,6 +943,16 @@
      1,
      151,
      "Neuf, lu en entier le 24.12.2026 : le retour de chaque ordre du domaine ln ; une porte ne défait que ce qui a été écrit, sinon elle refuse ; motif obligatoire, Verlauf gardé ; mêmes files et mêmes droits que l'aller."
+    ]
+   ]
+  },
+  "src/modules/ln/zwillingLn1225.js": {
+   "lignes": 8,
+   "tranches": [
+    [
+     1,
+     8,
+     "Neuf, lu en entier le 25.12 : les jours sans LN comme choses du Zwilling (ln:<Montag>:<Kasten>-<Tag>) ; pur."
     ]
    ]
   }

@@ -29,6 +29,7 @@ const rein = (t) => { const s = ohneKlammer(t); return /^\s*kollision(?:\s*\([^)
 const paare = (l) => (Array.isArray(l) ? l : []).filter((x) => Array.isArray(x) && x[0]).map(([d, g]) => [String(d), rein(g) || "Nicht geändert."]);
 export function ergebnisRein(r, dinge) {
   const da = new Set(ids(dinge)), getan = [...new Set((Array.isArray(r && r.getan) ? r.getan : []).map(String))].filter((x) => da.has(x)), nicht = paare(r && r.nicht).filter(([d]) => da.has(d) && !getan.includes(d));
+  if (r && r.angesehen === true && !getan.length && !nicht.length) return { ok: false, angesehen: true, getan, nicht, text: "", namen: [], hinweis: "", zurueck: null };   // nur angesehen : nichts ist getan, nichts ist schiefgegangen, die Knöpfe bleiben stehen (JUMEAU-3, 25.12.)
   for (const d of da) if (!getan.includes(d) && !nicht.some(([x]) => x === d)) nicht.push([d, "Nicht geändert."]);   // une chose dont la porte ne dit rien n'est jamais comptée comme faite
   return { ok: getan.length > 0, getan, nicht, text: rein(r && r.text) || (getan.length ? `Geschrieben, ${uhr()}` : (nicht[0] || [])[1] || "Nichts geändert."), namen: (Array.isArray(r && r.namen) ? r.namen : []).map(txt).filter(Boolean), hinweis: ohneKlammer(r && r.hinweis), ...(r && r.neu === true ? { neu: true } : {}), ...(r && r.rest === true ? { rest: true } : {}), zurueck: (getan.length && r && r.zurueck && r.zurueck.porte && r.zurueck) || null, ...(r && r.oeffnen && txt(r.oeffnen.view) && txt(r.oeffnen.text) ? { oeffnen: r.oeffnen } : {}), ...(r && r.weiter && txt(r.weiter.ursache) && dingeRein(r.weiter.dinge).length ? { weiter: { ursache: txt(r.weiter.ursache), dinge: dingeRein(r.weiter.dinge) } } : {}) };
 }
@@ -53,6 +54,10 @@ async function mitAufgabe(r, l, ursache, dinge, wer) {
 /** Während die Stadt fragt, ob das Netz trägt : die Türen holen, und was die Tür « <porte>Vorab » schon lesen kann (Z4, 25.12.2026). Schreibt nichts, urteilt nichts, wirft nie. */
 export async function vorab({ ursache, loesung, dinge: roh, wer = werJetzt() }) {
   try { const dinge = dingeRein(roh), q = wer.drole && dinge.length ? loesungMit(loesung, ursache, dinge, wer) : null; if (!q || !darf(q.loesung, wer)) return; const f = (await tueren())[`${q.loesung.porte}Vorab`]; if (typeof f === "function") await f({ dinge: ids(q.dinge) }, wer); } catch (e) { console.warn("[zwilling-loesen] vorab", e && e.message); }
+}
+/** Die Knöpfe stehen da : was ihre Türen « <porte>Vorab » lesen können, wird schon geholt. Schreibt nichts, wirft nie. */
+export async function vorabZeigen({ ursache, dinge: roh, wer = werJetzt() }) {
+  try { const dinge = dingeRein(roh); if (!wer.drole || !dinge.length) return; const t = await tueren(); await Promise.all(loesungenFuer(ursache, dinge, wer).filter(({ loesung: l }) => typeof t[`${l.porte}Vorab`] === "function").map(({ loesung: l, dinge: d }) => t[`${l.porte}Vorab`]({ dinge: ids(d) }, wer))); } catch (e) { console.warn("[zwilling-loesen] vorab", e && e.message); }
 }
 /** L'appui. → { ok, getan, nicht, text, namen, worte: { [ding.id]: mot }, zurueck: { porte, args } | null } ; `zurueck` reste dans l'app. */
 export async function ausfuehren({ ursache, loesung, dinge: roh, eingabe = "", wer = werJetzt() }) {

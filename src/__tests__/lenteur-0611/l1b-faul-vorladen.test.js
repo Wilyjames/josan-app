@@ -138,3 +138,17 @@ describe("lenteur B-1bis · plugin faul-karte", () => {
     expect(VITE).toMatch(/plugins: \[(?:bancOhneProd\(\), )?react\(\), cssKommentarePlugin\(\)\]\.concat\((?:registerProjektionPlugin\(\), )?PLAN\.plugin, assetGrenze\(MAX_ASSETS\), faulKarte\(\)\),/);   // 20.12 (K-CORR-PREEX-A) : paieBouchonVite() en tête depuis d65c47d3b2 (n°52, K-SERVEUR-BOUCHON) ; 21.12 (C2-ROUGES-SUITE) : retiré par a008fbceed9 (garde de paie retirée, ordre du Chef)
   });
 });
+
+describe("Z1 25.12 · ce que l'appareil garde déjà n'est pas redemandé", () => {
+  const lauf = async (caches) => {
+    const alt = { c: Object.getOwnPropertyDescriptor(globalThis, "caches"), f: globalThis.fetch }, geholt = [];
+    Object.defineProperty(globalThis, "caches", { configurable: true, value: caches }); globalThis.fetch = async (u) => { geholt.push(u); return {}; };
+    try { faulVorladen({ nach: (f) => { f(); return () => {}; }, urls: ["/assets/a.js", "/assets/b.js"], nav: { onLine: true }, fenster: null }); await new Promise((r) => setTimeout(r, 5)); } finally { globalThis.fetch = alt.f; if (alt.c) Object.defineProperty(globalThis, "caches", alt.c); else delete globalThis.caches; }
+    return geholt;
+  };
+  it("dans le cache : pas de demande ; absent, ou cache illisible : la demande, comme avant", async () => {
+    expect(await lauf({ match: async (u) => (u === "/assets/a.js" ? {} : undefined) })).toEqual(["/assets/b.js"]); _faulVorladenVergessen();
+    expect(await lauf({ match: async () => { throw new Error("zu"); } })).toEqual(["/assets/a.js", "/assets/b.js"]); _faulVorladenVergessen();
+    expect(await lauf(undefined)).toEqual(["/assets/a.js", "/assets/b.js"]);
+  });
+});

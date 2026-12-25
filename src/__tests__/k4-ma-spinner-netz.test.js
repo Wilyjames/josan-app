@@ -61,21 +61,19 @@ describe("② Netz · kein Spinner länger als ≈ 10 s", () => {
       expect(e && e.zeitueberschritten).toBe(true);
     } finally { vi.useRealTimers(); }
   });
-  it("AuthGate: jeder Lade-Schirm steht unter der LadeWache (mit Grund und Abmelden)", () => {
+  // 25.12.2026 (Ordre du Chef) : pendant le démarrage, le logo et « wird geladen » ; le bouton seulement sans réseau (netz-weg-1225.test.js).
+  it("AuthGate: jeder Lade-Schirm steht unter der LadeWache, ohne Schritt-Text", () => {
     const src = ohneKommentare(lies("src/AuthGate.jsx"));
-    expect(src).toMatch(/const loadingScreen = \(txt\) => \(<LadeWache key=\{txt\} grund=\{ladeGrundS\}/);
+    expect(src).toContain("const loadingScreen = () => (<LadeWache grund={ladeGrundS}><StartBild /></LadeWache>);");
+    expect(src).not.toMatch(/Profil wird geladen|loadingScreen\(tt/);
   });
-  it("index.html: der statische Boot-Schirm spricht nach der Frist (Neu laden)", () => {
-    const html = lies("index.html");
-    expect(html).toMatch(/id="boot0"/);
-    expect(html).toMatch(/<script async src="\/boot-wache.js"><\/script>/);
+  it("index.html: der statische Boot-Schirm hat seine Wache nach 12 s", () => {
+    expect(lies("index.html")).toMatch(/<script async src="\/boot-wache.js"><\/script>/);
     const wache = lies("public/boot-wache.js");
-    expect(wache).toMatch(/FRIST = 12000/);
-    expect(wache).toMatch(/"Neu laden"/);
+    expect(wache).toMatch(/FRIST = 12000/); expect(wache).toMatch(/"Erneut versuchen"/);
   });
   it("App.jsx: der Boot-Schirm „wird geladen“ trägt die LadeWache", () => {
-    const src = lies("src/legacy/App.jsx");
-    expect(src).toMatch(/<div className="boot-sub">\{tt\("wird geladen"\)\}<\/div><PlanSpeicherWartet\/><BootWache/);
+    expect(lies("src/legacy/App.jsx")).toContain("<LadeWache><StartBild app/></LadeWache>");
   });
   it("faul(): die Suspense-Rückfallebene trägt die LadeWache", () => {
     const src = ohneKommentare(lies("src/components/FaulerBildschirm.jsx"));

@@ -968,6 +968,7 @@
     ], "weiter": []}
   ],
   "techniques": [
+    {"id": "abwesenheit.datumVorschlagBeantworten", "appels": ["src/modules/abwesenheit/repository.js:497"], "raison": "« Neue Tage » : la personne répond Ja ou Nein aux jours que le bureau propose (sa ligne d'Antrag, Verlauf, cloche à qui décide) ; réponse à une Rückfrage, encore sans Ablauf comme toute Rückfrage"},
     {"id": "ma.confProjektion", "appels": ["src/modules/ma/MaPlan.jsx:243", "src/modules/ma/MaPlan.jsx:244"], "raison": "Projektion state:conf (Woche ganz grün) beim bloßen Anzeigen, abgeleitet aus state:conf2 — kein Geste der Person"},
     {"id": "ma.pushTest", "appels": ["src/modules/ma/MaPlan.jsx:343", "src/modules/ma/MaPlan.jsx:351", "src/modules/ma/MaPlan.jsx:352"], "raison": "Push-Abo des Geräts und Testnachricht — Geräteeinstellung"},
     {"id": "ma.icsLaden", "appels": ["src/modules/ma/MaPlan.jsx:436"], "raison": "Kalender (.ics) lokal herunterladen — nichts wird gespeichert"},

@@ -8,7 +8,7 @@ import { FolgenLohnTor } from "../../zwillingFolgen/FolgenTor.jsx";
 import { bezug } from "../../gemeinsam/barrierefrei.js"; import { useEffect, useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import SecFalte from "../../gemeinsam/SecFalte.jsx"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { antragSuchQuellen, antragSchluessel } from "../sucheQuellen.js";   /* SUCHE-MODULE L5 */
 import { tt } from "../../../i18n.js"; import { namenUngelesen } from "../../verwaltung/nameUngelesen1223.js"; import DatumZeitFeld from "../../../components/DatumZeitFeld.jsx";   // N4 (13.12, app-A MOYEN) : plus de datetime-local natif
 import { dateLabel, berlinZeit } from "../../../lib/dates.js"; import { useTauschAutoUmsetzen } from "../../autopilotPlanung/tauschAuto.js";   // AUTO-PLAN lot 2 (14.12) : autopilot:plan_1214 + zwilling:autopilot_1214 (AUS : rien)
-import { euro, clean } from "../../../lib/format.js";
+import { euro, clean } from "../../../lib/format.js"; import { ohneGrundOk, KEIN_GRUND } from "../ohneGrund.js";
 import { getFile } from "../../../lib/files.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx"; import { TauschGetanTor } from "../../zwillingFolgen/FolgenTor.jsx";   // 25.12 : ce que « … einsetzen » a fait, et son Rückgängig (zwilling:loest_alles_1224 ; AUS : rien)
 import { DROLE_LABEL, darfSchreiben } from "../../../lib/roles.js";
@@ -74,7 +74,7 @@ export function AntragKarte({ a, sa, drole, toast, mitarbeiter, tauschAnwenden }
         details: <>{[
           status === "genehmigt"
             ? tt("Der Mitarbeiter wird benachrichtigt. Die Entscheidung steht mit deinem Namen im Verlauf.")
-            : tt("Der Mitarbeiter wird mit deinem Grund benachrichtigt. Die Entscheidung steht mit deinem Namen im Verlauf."),
+            : !clean(notiz) ? tt("Der Mitarbeiter wird benachrichtigt. Die Entscheidung steht mit deinem Namen im Verlauf.") : tt("Der Mitarbeiter wird mit deinem Grund benachrichtigt. Die Entscheidung steht mit deinem Namen im Verlauf."),
           clean(notiz) ? `${tt("Notiz")}: „${clean(notiz)}“` : "",
           tt("Die Entscheidung kann später mit einem Grund zurückgenommen werden."),
         ].filter(Boolean).join("\n")}{status === "genehmigt" && a.typ === "vorschuss" && +a.betrag > 0 && vorschussBetragSichtbar(drole) ? <FolgenLohnTor geste="auszahlung" drole={drole} daten={{ maId: a.mitarbeiterId || "", name: wer, betrag: +a.betrag, monat: abzugFaelligkeit(new Date().toISOString()) || "" }} /> : null}</>,
@@ -83,7 +83,7 @@ export function AntragKarte({ a, sa, drole, toast, mitarbeiter, tauschAnwenden }
       });
       if (!ja) return;
     }
-    try { await sa.antragBearbeiten({ id: a.id, status, notiz, bearbeitetVon: drole, ...(q2 && status === "genehmigt" && q2Einweisung ? { einweisungBestaetigt: true } : {}) }); toast && toast("✓ " + tt("Antrag bearbeitet")); }
+    try { await sa.antragBearbeiten({ id: a.id, status, notiz: status === "abgelehnt" && ohneGrundOk(a.typ) && !clean(notiz) ? KEIN_GRUND : notiz, bearbeitetVon: drole, ...(q2 && status === "genehmigt" && q2Einweisung ? { einweisungBestaetigt: true } : {}) }); toast && toast("✓ " + tt("Antrag bearbeitet")); }
     catch (e) { toast && toast(tt(e.message), "err"); }
   };
   // 11.08 — l'inscription au plan. `tauschUmsetzen` exécute l'écriture AVANT
@@ -227,9 +227,9 @@ export function AntragKarte({ a, sa, drole, toast, mitarbeiter, tauschAnwenden }
             {/* S38 (11.09.2026) — le motif ne couvrait QU'UN des deux verrous :
                 pièce lue ET motif écrit. Un refus dont la pièce n'était pas
                 ouverte se taisait alors même que la notice était remplie. */}
-            <button className="btn-ghost sm" disabled={!dateiGeprueft || !clean(notiz)}
+            <button className="btn-ghost sm" disabled={!dateiGeprueft || !(clean(notiz) || ohneGrundOk(a.typ))}
               title={!dateiGeprueft ? tt("Bitte zuerst das hochgeladene Dokument öffnen")
-                : (!clean(notiz) ? tt("Eine Ablehnung braucht einen Grund — bitte die Notiz ausfüllen") : "")}
+                : (!(clean(notiz) || ohneGrundOk(a.typ)) ? tt("Eine Ablehnung braucht einen Grund — bitte die Notiz ausfüllen") : "")}
               onClick={() => wrap("abgelehnt")} data-geste="antrag-ablehnen">✕ {tt("Ablehnen")}</button>
           </div>
         // n°96 : visible pour Verwaltung/Einsatzplanung/Lohn — la décision

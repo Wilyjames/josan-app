@@ -101,12 +101,17 @@
    ]
   },
   "src/modules/lohn/freigabeWartet.js": {
-   "lignes": 168,
+   "lignes": 172,
    "tranches": [
     [
      1,
      168,
      "Freigaben, die noch in der Schlange liegen: Merker je Konto (ausstand:lohnfreigabe_zeilen), Zustand wartet/abgelehnt/konflikt, Zeilen im Verlauf bei Ablehnung und späterer Annahme, gleiche Freigabe zweier Personen klären, Glocke erst nach dem Server. MA-2 24.12: fällt Lesung oder Senden, bleibt die Glocke gemerkt und geht später einmal hinaus."
+    ],
+    [
+     169,
+     172,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : glockenDanach : les cloches des Freigaben sortent l'une après l'autre, une reprise sonne après ; ne lève jamais."
     ]
    ]
   },
@@ -131,7 +136,7 @@
    ]
   },
   "src/modules/lohn/kette1223/kette.js": {
-   "lignes": 221,
+   "lignes": 223,
    "tranches": [
     [
      1,
@@ -147,11 +152,16 @@
      111,
      221,
      "JE freigabe (Sperrgründe, zurückgenommen, veraltet, bereit), abschluss, datev, abrechnung; lohnKette(): Stand je Schritt, blockiert, aktuell. Schreibt nichts. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici. 24.12 (Z5) : neuPruefen et wiederOffen (lohn:wieder_offen_zeigen_1224) : une étape faite avant une réouverture reste faite, mais dit « neu prüfen » jusqu'à un export plus récent. Pur. 24.12 (Z5) : l'étape abschluss ajoute la raison des Tankbelege manquants quand la Prüfung en compte (punkt « belege »). Pur."
+    ],
+    [
+     222,
+     223,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : une Freigabe reprise par « Rückgängig » laisse la paie prête ; une reprise avec un vrai motif reste à trancher ; pur."
     ]
    ]
   },
   "src/modules/lohn/kette1223/lesen.js": {
-   "lignes": 126,
+   "lignes": 142,
    "tranches": [
     [
      1,
@@ -162,6 +172,11 @@
      60,
      126,
      "Rechnet den Monat in Etappen (lohnMonatArgumente, mitAbzuegen), Sperren, Auffälligkeiten, Abschlussprüfung, AZK, Vormonat; am Ende ohneBetraege. Schreibt nichts. 24.12 (Z5) : les Tankbelege manquants jusqu'au mois (kraftstoffRepository.leitstand, belegeFehlenBis), même interrupteur que l'écran ; state:fuelreq mal lu : pas comptés, rien d'inventé. Lecture seule. · Relu 24.12 : Une source tombée est relue une fois (jamais après un refus). Lecture seule."
+    ],
+    [
+     127,
+     142,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : les semaines, les conditions et la Pfändung se lisent ensemble et sans la file de la paie ; les absences sortent de la carte ; Vorschuss « in Prüfung » compte comme demandé ; une Pfändung non lue : aucun résultat ; lecture seule."
     ]
    ]
   },
@@ -276,12 +291,17 @@
    ]
   },
   "src/modules/lohn/pruefassistent.css.txt": {
-   "lignes": 21,
+   "lignes": 25,
    "tranches": [
     [
      1,
      21,
      "Nur CSS-Text des Prüfassistenten, keine Logik."
+    ],
+    [
+     22,
+     25,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : quatre règles de base du panneau ; sa mise en page est dans pruefRuhig1224.css."
     ]
    ]
   },

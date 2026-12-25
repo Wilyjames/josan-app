@@ -507,7 +507,8 @@
     "src/modules/ln/rechnungInsPlan.js:120",
     "src/modules/ln/rechnungRepository.js:229",
     "src/modules/ln/rechnungRepository.js:229",
-    "src/modules/ln/rechnungRepository.js:71"
+    "src/modules/ln/rechnungRepository.js:71",
+    "src/modules/ln/rechnungRepository.js:228"
    ],
    "autres_lieux": [
     "src/modules/ln/hooks.js:1125 (rechnungBestaetigen)",
