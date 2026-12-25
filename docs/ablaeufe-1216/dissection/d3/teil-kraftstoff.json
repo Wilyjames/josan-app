@@ -1404,7 +1404,7 @@
       "folgende": [
         "kraftstoff.pruefungWiederOeffnen (src/modules/kraftstoff/components/LeitstandBelege.jsx:415)",
         "kraftstoff.lohnabzugVorschlagen — la différence au compte remonte en Saldo (src/modules/kraftstoff/components/LeitstandBelege.jsx:633)",
-        "kraftstoff.lexofficeFreigeben — le Beleg geprüft attend la Freigabe Lexoffice (src/modules/kraftstoff/components/LexofficeStatus.jsx:230)"
+        "kraftstoff.lexofficeFreigeben — le Beleg geprüft attend la Freigabe Lexoffice (src/modules/kraftstoff/components/LexofficeStatus.jsx:243)"
       ],
       "profil": "kraftstoff",
       "recht": "src/lib/roles.js:1255 (kraftstoff = master, chefin, kraftstoff) ; torWache src/modules/kraftstoff/repository.js:3175-3183 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; porte src/modules/kraftstoff/repository.js:264-268 (entscheidungsRechtFehler, darfSchreiben kraftstoff) ; RPC supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:517",
@@ -1457,7 +1457,7 @@
         {
           "art": "rpc",
           "ziel": "kraftstoff_beleg_ablehnen_protokollieren",
-          "fundstelle": "src/modules/kraftstoff/belegAblehnen.js:142"
+          "fundstelle": "src/modules/kraftstoff/belegAblehnen.js:141"
         }
       ],
       "ecran": {
@@ -1467,10 +1467,10 @@
       },
       "ausloeser": "klick",
       "folgende": [
-        "kraftstoff.belegEinreichen — « Bitte neuen Beleg hochladen » (src/modules/kraftstoff/belegAblehnen.js:137)"
+        "kraftstoff.belegEinreichen — « Bitte neuen Beleg hochladen » (src/modules/kraftstoff/belegAblehnen.js:136)"
       ],
       "profil": "kraftstoff",
-      "recht": "src/lib/roles.js:1255 (kraftstoff = master, chefin, kraftstoff) ; torWache src/modules/kraftstoff/repository.js:3175-3183 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; porte darfAblehnen src/modules/kraftstoff/belegAblehnen.js:38 ; RPC supabase/migrations/20261128180000_kraftstoff_beleg_ablehnen.sql:207",
+      "recht": "src/lib/roles.js:1255 (kraftstoff = master, chefin, kraftstoff) ; torWache src/modules/kraftstoff/repository.js:3175-3183 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; porte darfAblehnen src/modules/kraftstoff/belegAblehnen.js:37 ; RPC supabase/migrations/20261128180000_kraftstoff_beleg_ablehnen.sql:207",
       "peutAussi": [
         "master",
         "chefin"
@@ -1501,7 +1501,7 @@
         "src/modules/kraftstoff/repository.js:2306",
         "src/modules/kraftstoff/repository.js:2307",
         "src/modules/kraftstoff/repository.js:2312",
-        "src/modules/kraftstoff/belegAblehnen.js:142",
+        "src/modules/kraftstoff/belegAblehnen.js:141",
         "src/modules/kraftstoff/repository.js:212"
       ]
     },
@@ -1536,7 +1536,7 @@
         "kraftstoff.belegErgaenzen — « Den Rest bitte nachreichen » (src/modules/kraftstoff/belegTeilannahme.js:185)"
       ],
       "profil": "kraftstoff",
-      "recht": "src/lib/roles.js:1255 (kraftstoff = master, chefin, kraftstoff) ; torWache src/modules/kraftstoff/repository.js:3175-3183 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; porte darfAblehnen src/modules/kraftstoff/belegAblehnen.js:38 ; RPC supabase/migrations/20261128400200_kraftstoff_beleg_teilannahme.sql:88",
+      "recht": "src/lib/roles.js:1255 (kraftstoff = master, chefin, kraftstoff) ; torWache src/modules/kraftstoff/repository.js:3175-3183 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; porte darfAblehnen src/modules/kraftstoff/belegAblehnen.js:37 ; RPC supabase/migrations/20261128400200_kraftstoff_beleg_teilannahme.sql:88",
       "peutAussi": [
         "master",
         "chefin"
@@ -2997,22 +2997,22 @@
     {
       "id": "kraftstoff.lexofficeFreigeben",
       "titel_de": "Freigabe bestätigen",
-      "definition": "src/modules/kraftstoff/lexofficeStatus.js:186",
+      "definition": "src/modules/kraftstoff/lexofficeStatus.js:193",
       "schreibt": [
         {
           "art": "rpc",
           "ziel": "kraftstoff_lexoffice_freigeben (table kraftstoff_lexoffice_belege)",
-          "fundstelle": "src/modules/kraftstoff/lexofficeStatus.js:188"
+          "fundstelle": "src/modules/kraftstoff/lexofficeStatus.js:195"
         }
       ],
       "ecran": {
-        "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx:230",
+        "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx:243",
         "komponente": "LexofficeStatus (appel src/modules/kraftstoff/components/LexofficeStatus.jsx:153)",
         "knopf_de": "Freigabe bestätigen"
       },
       "ausloeser": "klick",
       "folgende": [
-        "kraftstoff.lexofficeErneutFreigeben / kraftstoff.lexofficeBearbeiten — sur un envoi en erreur (src/modules/kraftstoff/components/LexofficeStatus.jsx:154-143)"
+        "kraftstoff.lexofficeErneutFreigeben / kraftstoff.lexofficeBearbeiten — sur un envoi en erreur (src/modules/kraftstoff/components/LexofficeStatus.jsx:154-154)"
       ],
       "profil": "kraftstoff",
       "recht": "aucun domaine SCHREIB_BEREICHE : droit serveur kraftstoff_lexoffice_tor supabase/migrations/20261201005120_kraftstoff_lexoffice_bearbeiten.sql:104 (authorize kraftstoff.bearbeiten ou sonder.vollzugriff) ; dernière définition supabase/migrations/20261208033000_kraftstoff_lexoffice_streng.sql:175 (v_id := kraftstoff_lexoffice_tor l.184)",
@@ -3022,7 +3022,7 @@
       ],
       "signale": [],
       "fundstellen": [
-        "src/modules/kraftstoff/lexofficeStatus.js:188"
+        "src/modules/kraftstoff/lexofficeStatus.js:195"
       ]
     },
     {
@@ -3037,7 +3037,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx:230",
+        "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx:243",
         "komponente": "LexofficeStatus sous la clé Vorschau (appel src/modules/kraftstoff/components/LexofficeStatus.jsx:153)",
         "knopf_de": "Freigabe bestätigen"
       },
@@ -3057,16 +3057,16 @@
     {
       "id": "kraftstoff.lexofficeErneutFreigeben",
       "titel_de": "Erneute Freigabe bestätigen",
-      "definition": "src/modules/kraftstoff/lexofficeStatus.js:202",
+      "definition": "src/modules/kraftstoff/lexofficeStatus.js:209",
       "schreibt": [
         {
           "art": "rpc",
           "ziel": "kraftstoff_lexoffice_erneut_freigeben (table kraftstoff_lexoffice_belege)",
-          "fundstelle": "src/modules/kraftstoff/lexofficeStatus.js:204"
+          "fundstelle": "src/modules/kraftstoff/lexofficeStatus.js:211"
         }
       ],
       "ecran": {
-        "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx:230",
+        "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx:243",
         "komponente": "LexofficeStatus (appel src/modules/kraftstoff/components/LexofficeStatus.jsx:154)",
         "knopf_de": "Erneute Freigabe bestätigen"
       },
@@ -3080,22 +3080,22 @@
       ],
       "signale": [],
       "fundstellen": [
-        "src/modules/kraftstoff/lexofficeStatus.js:204"
+        "src/modules/kraftstoff/lexofficeStatus.js:211"
       ]
     },
     {
       "id": "kraftstoff.lexofficeBearbeiten",
       "titel_de": "Korrektur speichern (Lexoffice)",
-      "definition": "src/modules/kraftstoff/lexofficeStatus.js:218",
+      "definition": "src/modules/kraftstoff/lexofficeStatus.js:241",
       "schreibt": [
         {
           "art": "rpc",
           "ziel": "kraftstoff_lexoffice_bearbeiten (table kraftstoff_lexoffice_belege)",
-          "fundstelle": "src/modules/kraftstoff/lexofficeStatus.js:220"
+          "fundstelle": "src/modules/kraftstoff/lexofficeStatus.js:243"
         }
       ],
       "ecran": {
-        "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx:230",
+        "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx:243",
         "komponente": "LexofficeStatus (appel src/modules/kraftstoff/components/LexofficeStatus.jsx:155)",
         "knopf_de": "Korrektur speichern"
       },
@@ -3109,22 +3109,22 @@
       ],
       "signale": [],
       "fundstellen": [
-        "src/modules/kraftstoff/lexofficeStatus.js:220"
+        "src/modules/kraftstoff/lexofficeStatus.js:243"
       ]
     },
     {
       "id": "kraftstoff.lexofficeDochSenden",
       "titel_de": "Doch senden bestätigen",
-      "definition": "src/modules/kraftstoff/lexofficeStatus.js:499",
+      "definition": "src/modules/kraftstoff/lexofficeStatus.js:522",
       "schreibt": [
         {
           "art": "rpc",
           "ziel": "kraftstoff_lexoffice_doch_senden (via schonDaRpc) (table kraftstoff_lexoffice_belege)",
-          "fundstelle": "src/modules/kraftstoff/lexofficeStatus.js:494"
+          "fundstelle": "src/modules/kraftstoff/lexofficeStatus.js:517"
         }
       ],
       "ecran": {
-        "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx:230",
+        "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx:243",
         "komponente": "LexofficeStatus (appel src/modules/kraftstoff/components/LexofficeStatus.jsx:152)",
         "knopf_de": "Doch senden bestätigen"
       },
@@ -3138,22 +3138,22 @@
       ],
       "signale": [],
       "fundstellen": [
-        "src/modules/kraftstoff/lexofficeStatus.js:494"
+        "src/modules/kraftstoff/lexofficeStatus.js:517"
       ]
     },
     {
       "id": "kraftstoff.lexofficeErledigt",
       "titel_de": "Als erledigt markieren",
-      "definition": "src/modules/kraftstoff/lexofficeStatus.js:512",
+      "definition": "src/modules/kraftstoff/lexofficeStatus.js:535",
       "schreibt": [
         {
           "art": "rpc",
           "ziel": "kraftstoff_lexoffice_erledigt (via schonDaRpc) (table kraftstoff_lexoffice_belege)",
-          "fundstelle": "src/modules/kraftstoff/lexofficeStatus.js:494"
+          "fundstelle": "src/modules/kraftstoff/lexofficeStatus.js:517"
         }
       ],
       "ecran": {
-        "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx:214",
+        "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx:225",
         "komponente": "LexofficeStatus (appel src/modules/kraftstoff/components/LexofficeStatus.jsx:173)",
         "knopf_de": "Als erledigt markieren"
       },
@@ -3167,18 +3167,18 @@
       ],
       "signale": [],
       "fundstellen": [
-        "src/modules/kraftstoff/lexofficeStatus.js:494"
+        "src/modules/kraftstoff/lexofficeStatus.js:517"
       ]
     },
     {
       "id": "kraftstoff.lexofficeAbgleichen",
       "titel_de": "Mit Lexoffice abgleichen",
-      "definition": "src/modules/kraftstoff/lexofficeStatus.js:525",
+      "definition": "src/modules/kraftstoff/lexofficeStatus.js:548",
       "schreibt": [
         {
           "art": "rpc",
           "ziel": "kraftstoff_lexoffice_abgleichen (lance la comparaison à blanc ; résultat abgleich_am écrit par la fonction de bord)",
-          "fundstelle": "src/modules/kraftstoff/lexofficeStatus.js:527"
+          "fundstelle": "src/modules/kraftstoff/lexofficeStatus.js:550"
         }
       ],
       "ecran": {
@@ -3198,7 +3198,7 @@
       ],
       "signale": [],
       "fundstellen": [
-        "src/modules/kraftstoff/lexofficeStatus.js:527"
+        "src/modules/kraftstoff/lexofficeStatus.js:550"
       ],
       "zweifel": "« Es wird nichts gesendet » : la RPC déclenche une comparaison ; je la range en écriture (elle pose un Abgleich), à confirmer."
     },
@@ -4062,14 +4062,14 @@
     },
     {
       "fundstellen": [
-        "src/modules/kraftstoff/lexofficeStatus.js:259",
-        "src/modules/kraftstoff/lexofficeStatus.js:398"
+        "src/modules/kraftstoff/lexofficeStatus.js:282",
+        "src/modules/kraftstoff/lexofficeStatus.js:421"
       ],
       "raison": "Set.delete locaux : désabonnement des cartes Lexoffice et des observateurs d'envoi."
     },
     {
       "fundstellen": [
-        "src/modules/kraftstoff/ksAuswertung.js:19",
+        "src/modules/kraftstoff/ksAuswertung.js:20",
         "src/modules/kraftstoff/offlineWartend.js:26"
       ],
       "raison": "Set.delete de désabonnement d'écouteurs (useSyncExternalStore)."

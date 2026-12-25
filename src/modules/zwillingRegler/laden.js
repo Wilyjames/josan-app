@@ -6,6 +6,7 @@
 //  l'onglet ; un changement fait sur l'écran de réglage s'applique tout de suite (verteilungNeuLesen).
 //  Lecture tombée : l'état garde la dernière lecture réussie ; sans aucune, il reste null (rien n'est inventé).
 // ============================================================
+import { kanalZustand } from "../../lib/kanalstatus.js";
 import { useEffect, useSyncExternalStore } from "react";
 import { verteilungAn, verteilungStandSetzen, verteilungAbonnieren, verteilungVersion } from "./stand.js";
 import { schalterAn } from "../../data/backendFlag.js";   // Z1-HF4 (13.12) : clé zwilling:verteilung_sofort_1213
@@ -48,6 +49,14 @@ export const SOFORT_SCHALTER = "zwilling:verteilung_sofort_1213";
 export const STEMPEL_MS = 30 * 1000;
 export const sofortAn = () => { try { return schalterAn(SOFORT_SCHALTER) === true; } catch { return false; } };
 let letzterStempel = null;
+// Z1 25.12 (lesen:still_1225, AUS : toutes les 30 s comme hier) — le canal « zwilling » annonce déjà chaque changement du catalogue, d'un Träger ou d'une Vertretung, et le
+// catalogue se relit aussitôt. Tant qu'il vit depuis avant le dernier tampon, le tampon ne part plus que toutes les cinq minutes (120 appels par heure et par poste → 12).
+let stempelAm = 0;
+export function stempelNoetig({ still = stillAn, kanal = () => kanalZustand("zwilling"), jetzt = Date.now(), zuletzt = stempelAm } = {}) {
+  if (!still() || !zuletzt || jetzt - zuletzt >= NEU_LESEN_MS) return true;
+  const z = kanal(), seit = z && z.status === "SUBSCRIBED" ? Date.parse(z.seit) : NaN; return !(seit <= zuletzt);
+}
+const stillAn = () => { try { return schalterAn("lesen:still_1225") === true; } catch { return false; } };
 export function _stempelZuruecksetzen() { letzterStempel = null; }
 /** Un tour : lit le tampon ; relit le catalogue s'il a changé depuis le tour d'avant. Rend true si une relecture est partie. */
 export async function stempelPruefen({ rpc = echtesRpc, an = sofortAn, neu = verteilungNeuLesen } = {}) {
@@ -56,7 +65,7 @@ export async function stempelPruefen({ rpc = echtesRpc, an = sofortAn, neu = ver
   try { s = await rpc("zwilling_verteilung_stempel", {}); } catch { return false; }
   if (typeof s !== "string" || !s) return false;
   const vorher = letzterStempel;
-  letzterStempel = s;
+  letzterStempel = s; stempelAm = Date.now();
   if (vorher === null || vorher === s) return false;
   await neu();
   return true;
@@ -71,7 +80,7 @@ export function useZwillingVerteilung() {
     const lies = () => { if (!aus) verteilungNeuLesen(); };
     lies();
     const t = setInterval(lies, NEU_LESEN_MS);
-    const st = sofortAn() ? setInterval(() => { if (!aus) stempelPruefen(); }, STEMPEL_MS) : null;   // Z1-HF4 l. 185 (AUS : null)
+    const st = sofortAn() ? setInterval(() => { if (!aus && stempelNoetig()) stempelPruefen(); }, STEMPEL_MS) : null;   // Z1-HF4 l. 185 (AUS : null)
     const echt = zwillingEchtzeit(lies, { an: zustandAn });   // HF1 ligne 11 : le catalogue relu au signal du serveur (clé zwilling:ein_zustand_1213)
     const sicht = () => { if (typeof document !== "undefined" && document.visibilityState === "visible") lies(); };
     if (typeof document !== "undefined") document.addEventListener("visibilitychange", sicht);

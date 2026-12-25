@@ -50,7 +50,7 @@ export function arbeiterSatz(roh, { jetzt = new Date() } = {}) {
   if (re(`${A}wann${E}`).test(q) && re(`${A}wieder\\s+(?:mal\\s+)?frei${E}`).test(q)) return { satz: "Wann habe ich wieder frei?" };
   if (re(`^(?:und\\s+)?(?:wie\\s+hei(?:ß|ss)t|wer\\s+(?:ist|war|is|macht))${E}`).test(q) && re(`${A}(?:sakra|teamleiter\\p{L}*|vorarbeiter\\p{L}*|gruppenleiter\\p{L}*|sicherungsaufsicht)${E}`).test(q)) { const t = tagGesagt(q); if (t && !/Woche/u.test(t)) return { satz: `Mit wem arbeite ich ${t}?` }; if (!t && /^(?:und\s+)?wie/iu.test(q)) return { satz: "Wer ist mein Teamleiter?" }; }   // die Antwort nennt jede Person mit ihrer Funktion
   if (!frag && FAHRT.test(q) && KAM_NICHT.test(q) && !/\bnicht\s+vor\s+\d/iu.test(q)) return { satz: `Problem mit der Fahrt: ${eigen(q)}` };
-  if (!frag && SCHEIN.test(q) && SCHEIN_DA.test(q) && !re(`${A}(?:kein\\p{L}*|nicht|noch|wo|wie|wann|wer|muss|brauch\\S*|kolleg\\S*|bis)${E}`).test(q) && !re(`${A}(?:angekommen|bei\\s+euch)${E}`).test(q)) return { satz: "Hier ist mein Krankenschein" };
+  if (!frag && SCHEIN.test(q) && SCHEIN_DA.test(q) && !re(`${A}(?:kein\\p{L}*|nicht|noch|wo|wie|wann|wer|muss|brauch\\S*|kolleg\\S*|bis|verloren|verlegt|weg|vergessen|kaputt)${E}`).test(q) && !re(`${A}(?:angekommen|bei\\s+euch)${E}`).test(q)) return { satz: "Hier ist mein Krankenschein" };
   if (WO.test(q) && ESSEN.test(q)) return { f: { kopf: "Das steht nicht in deiner App: Ich kenne keine Läden und keine Restaurants.", mehr: ["Die Adresse deiner Baustelle habe ich. Damit findest du auf der Karte in deinem Telefon, was in der Nähe ist."], chips: [{ text: "Wo ist meine Baustelle?", frage: "Wo ist meine Baustelle?" }] } };
   return null;
 }
