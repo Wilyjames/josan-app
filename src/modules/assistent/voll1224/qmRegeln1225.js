@@ -38,7 +38,7 @@ export const REGELN_GESTEN = Object.freeze([
   G("lehre-auf", "Lektion wieder öffnen", ["erfahrung", "lehren_eigen"], /^(?:bitte\s+)?(?:öffne|mach)\p{L}*\s+(?:die\s+)?(?:lektion|lehre)\b.*\bwieder\b/iu, lehreLesen(true)),
   G("lehre-zu", "Lektion schließen", ["erfahrung", "lehren_eigen"], /^(?:bitte\s+)?(?:schließ|schliess|beend)\p{L}*\s+(?:die\s+)?(?:lektion|lehre)\b/iu, lehreLesen(false)),
   G("regel-standard", "Notenregeln auf Standard", ["notation"], new RegExp(`^(?:bitte\\s+)?(?:setz|stell|nimm)\\p{L}*\\s+(?:die\\s+)?${NR}\\s+.*\\bstandard`, "iu"), standardLesen),
-  G("regel-note", "Notenregel ändern", ["notation"], new RegExp(`^(?:bitte\\s+)?(?:setz|stell|änder)\\p{L}*\\s+(?:die\\s+|den\\s+)?${NR}(?!\\p{L})`, "iu"), regelLesen),
+  G("regel-note", "Notenregel ändern", ["notation"], new RegExp(`^(?:bitte\\s+)?(?:setz|stell|änder)\\p{L}*\\s+(?:die\\s+|den\\s+|(?:bei|in)\\s+(?:der|den)\\s+)?${NR}(?!\\p{L})`, "iu"), regelLesen),
 ]);
 const mit = (f) => async (a = {}) => { try { const r = await f(a); return r && r.refus ? nein(txt(r.refus.code) || "nein", txt(r.refus.text) || "Die App hat das nicht angenommen.") : { ok: true, id: a.id }; } catch (e) { return nein("nein", txt(e && e.message) || "Die App hat das nicht angenommen."); } };
 const lehre = (was, grund) => mit(async (a) => (await lehrenM()).repo[was]({ id: a.id, grund: grund || a.grund, von: a.von, drole: a.profil })), zurueck = mit(async (a) => { const { repo } = await notenM(); return a.vorher ? repo.regelnSpeichern(a.vorher) : repo.regelnZuruecksetzen(RUECKNAHME); });

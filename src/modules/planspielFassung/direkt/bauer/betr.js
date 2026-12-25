@@ -15,6 +15,7 @@ import { FIN_DEF } from '../../../../lib/geld.js'
 import { DROLE_LABEL } from '../../../../lib/roles.js'
 import { kmAusAnfragen } from '../kosten/kostenWelt.js'
 import { berlin } from '../kontext.js'
+import { betriebswerteMerken, BETRIEBSWERT_KEYS } from '../../../../lib/betriebswerte1225.js'
 
 const NG = 'nicht gelesen'
 export const ZUST = ['Wie der Standard der App', 'Eigener Wert des Betriebs', 'Ohne Wert', 'Auffällig: bitte prüfen', 'Zwei Stellen, zwei Werte', 'Im Lohnbereich', 'Annahme der Probe']
@@ -26,7 +27,7 @@ const CFG_STD = {
   tankbeleg_erinnerung_tage: 14, erinnerung_stufen_intervall_h: 12, pausenregeln: [{ ab_h: 5, pause_min: 30 }, { ab_h: 9, pause_min: 45 }, { ab_h: 10, pause_min: 60 }],
   arbzg: { ruhezeit_h: 11, max_stunden_tag: 10, ziel_stunden_woche: 40 }, urlaub_uebertrag_verfall: '03-31', zuverlaessigkeit_start: 100, bewertung_delta_stellungnahme: -5,
 }
-const CFG_WERTE = [...Object.keys(CFG_STD), 'marge_ziel']
+const CFG_WERTE = [...new Set([...Object.keys(CFG_STD), 'marge_ziel', ...BETRIEBSWERT_KEYS])]
 // lib/lohn.js, normStamm (dort als `??` geschrieben, nicht als Konstante)
 const SD_STD = { istToleranz: 15, urlaubTage: 25, preis: 2 }
 const LOHN_KEYS = ['zuschlaege', 'ausfall_bezahlt_mit_zuschlaegen']
@@ -225,6 +226,7 @@ export async function betrQuellen(K, { lesen } = {}) {
     ...RECHTE.flatMap((r) => r.tabellen.map((t) => still(r.offen ? K.sb.from(t).select('*', { count: 'exact', head: true }).then(({ count, error }) => [t, error || typeof count !== 'number' ? null : count]) : Promise.resolve([t, null])))),
   ])
   if (![uk, sd, fin, not, fuel, keys].some(Boolean)) throw new Error('Betriebswerte: keine Quelle gelesen')
+  betriebswerteMerken(werte)   // le moteur de la ville compte avec les mêmes délais que l'app
   const cfg = werte && werte.length ? new Map(werte.map((r) => [r.key, r])) : null   // aucune ligne : table fermée à ce profil, pas « sans valeur »
   return {
     stand: `${tag(K.heute)}, ${K.uhr}`, uk, ukAm: am && am[0] ? am[0].updated_at : null, sd, fin, not, fuel, cfg, cfgKeys: keys && keys.map((r) => r.key), rechte: Object.fromEntries(zahl.filter(Boolean)),

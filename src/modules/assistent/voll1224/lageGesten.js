@@ -52,7 +52,7 @@ async function spaeterLesen(o) {
   return { zeilen: [["Sache", zeile(e)], ["Kommt wieder", "morgen früh, oder sofort, wenn sich etwas ändert"]], offen: ["Die Sache bleibt offen. Sie verschwindet nur bis morgen aus deiner Lage."],
     schritt: { porte: LAGE_TUER.SPAETER, args: { fakten: f, wer: txt(o.kontext.person && o.kontext.person.name) || drole }, text: "Die Sache bis morgen früh aus der Lage nehmen" } };
 }
-export const LAGE_GESTEN = Object.freeze([{ id: "lage-spaeter", titel: "Später", auftrag: "aufgabe-zuweisen", ansichten: null, re: SPAETER, passt: (s, welt, k) => !k || k.drole !== "mitarbeiter", lesen: spaeterLesen }]);
+export const LAGE_GESTEN = Object.freeze([{ id: "lage-spaeter", titel: "Später", auftrag: "aufgabe-zuweisen", ansichten: null, re: SPAETER, passt: (s, welt, k) => !/\b(?:entscheidung|kompass)/iu.test(s) && (!k || (k.drole !== "mitarbeiter" && !(k.drole === "fahrgemeinschaft" && /\b(?:auto|wagen|bus)\b/iu.test(s)))), lesen: spaeterLesen }]);
 
 const melden = () => { try { if (typeof window !== "undefined") window.dispatchEvent(new Event("josan:smart-konto")); } catch { /* sans fenêtre : la liste se relit à la minute */ } };
 export const lageTueren = () => ({

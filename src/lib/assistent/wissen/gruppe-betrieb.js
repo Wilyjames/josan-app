@@ -175,7 +175,8 @@ const meineSchicht = {
     else if (Number.isInteger(z.wochentag)) {
       const basis = z.naechsteWoche ? new Date(jetzt.getTime() + 7 * 864e5) : jetzt;
       const wi = weekIndexForDate({ weeks }, basis); const wk = wi >= 0 ? weeks[wi] : null;
-      const d = wk ? tagVonWeek(wk, z.wochentag) : null; const iso = d ? isoDay(d) : null;
+      let d = wk ? tagVonWeek(wk, z.wochentag) : null; if (d && !z.naechsteWoche && isoDay(d) < isoDay(jetzt)) d = new Date(d.getTime() + 7 * 864e5);   // S1 25.12 : am Donnerstag nach « Montag » gefragt : der nächste, nicht der vergangene
+      const iso = d ? isoDay(d) : null;
       l = iso ? l.filter((e) => isoDay(e.start) === iso) : [];
       tagText = d ? tagLabel(d) : WT[z.wochentag];
     }

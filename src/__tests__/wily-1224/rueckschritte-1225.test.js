@@ -80,7 +80,7 @@ it("« Zeig mir die Woche » ist der Plan der Woche, « Wo finde ich die Akkus �
 import { kartenLuecke } from "../../modules/assistent/voll1224/kartenWache.js";
 describe("abgerechnet, abrechnen, Kontrollen und das Schwarze Brett (S1, 25.12.)", () => {
   it.each([["Ist die KW 49 für Testdorf schon abgerechnet?", "lnb", "ln-f12"], ["Welche Gutschriften gab es im Oktober, und wie viele?", "lnb", "koo-f7"], ["Gibt es einen Aushang?", "teamleiter", "koo-f7"], ["Sind die Zahlen von heute schon da?", "statistiker", "koo-f7"],
-    ["Wie hoch ist die Zahlungsdauer im Durchschnitt?", "statistiker", "wi-f36"], ["Wer ist mehr als sechs Wochen krank?", "lohn", "koo-f7"], ["Welchen Stundensatz hat Max Muster?", "material", "lohn-f17"]])("%s (%s)", (s, p, soll) => { expect(id(s, p)).toBe(soll); });
+    ["Wie hoch ist die Zahlungsdauer im Durchschnitt?", "statistiker", "wi-f36"], ["Wer ist mehr als sechs Wochen krank?", "lohn", "pers-f32"], ["Welchen Stundensatz hat Max Muster?", "material", "lohn-f17"]])("%s (%s)", (s, p, soll) => { expect(id(s, p)).toBe(soll); });
   it("Ort, Tag und das Gegenteil bleiben bei ihrem Leser", () => {
     expect(id("Was wurde noch nicht abgerechnet?", "lnb")).not.toBe("ln-f12"); expect(freieFrage("Kann ich Musterstadt Gbf abrechnen?", W, "lnb") || "").not.toMatch(/^⇢ln-f12 Welche/u);
     expect(id("Auf welcher Baustelle war seit drei Wochen keine Kontrolle?", "qm")).not.toBe("koo-f7"); expect(id("Mir ist schwarz vor Augen, ein Brett ist gefallen", "teamleiter")).not.toBe("koo-f7");
