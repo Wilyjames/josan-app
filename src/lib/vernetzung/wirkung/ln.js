@@ -76,11 +76,11 @@ const ZEILEN = [
 ];
 
 // LOT projekte-deckel (18.12, décision COORD) : la facturation LN reste telle quelle (ni paie ni projet), SAUF le Nachtrag —
-// objet de projet : « Nachtrag abrechnen » plafonné à 2 (brouillon, jamais de départ sans Ja), aussi sous les portes V9c/V9b.
+// objet de projet : « Nachtrag abrechnen » plafonné à 3 (jamais de départ sans Ja), aussi sous les portes V9c/V9b.
 export const LN_NACHTRAG_ID = "ln.ln.nachtragAbrechnen.nachtragAbrechnen";
-export const LN_NACHTRAG_GRUND = "Nachtrag = Projekt, nur von Hand (Wunsch des Chefs): der Zwilling legt höchstens einen Entwurf vor";
+export const LN_NACHTRAG_GRUND = "Nachtrag = Projekt, nur nach dem Ja eines Menschen (Wunsch des Chefs)";   // 25.12. (ordre du Chef, niveaux) : 2 → 3, jamais sans Ja
 export const nachtragDeckeln = (g) => (g && g.id === LN_NACHTRAG_ID && !(Number.isInteger(g.deckel) && g.deckel <= 2)
-  ? Object.freeze({ ...g, deckel: 2, deckelGrund: LN_NACHTRAG_GRUND }) : g);
+  ? Object.freeze({ ...g, deckel: 3, deckelGrund: LN_NACHTRAG_GRUND }) : g);
 export const LN_GESTEN = Object.freeze(zeilenGesten("ln", ZEILEN, LN_REPRISE).map(nachtragDeckeln));   // V6.reprise : portes → exécuteurs (lnReprise.js)
 export const LN_AUSLOESER = Object.freeze([]);
 
