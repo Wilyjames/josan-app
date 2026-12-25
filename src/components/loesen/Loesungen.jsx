@@ -9,7 +9,7 @@
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { tt } from "../../i18n.js";
 import { berlinTag } from "../../lib/dates.js";
-import { ausfuehren, wahlLesen, werJetzt, zuruecknehmen } from "../../lib/zwilling/loesen/ausfuehren.js";
+import { ausfuehren, machbarLesen, wahlLesen, werJetzt, wissenLesen, zuruecknehmen } from "../../lib/zwilling/loesen/ausfuehren.js";
 import { knoepfeFuer, loesungMit } from "../../lib/zwilling/loesen/register.js";
 import { dingeRein } from "../../lib/zwilling/loesen/vertrag.js";
 import DatumFeld from "../DatumFeld.jsx";
@@ -18,7 +18,7 @@ import "../../modules/smart/loesen1224.css"; import "./loesungen.css";
 
 /** So viele Vorschläge stehen als Knöpfe da : ein Tipp, fertig ; darüber eine Auswahlliste. */
 const WAHL_KNOEPFE = 8;
-const TUEREN = { ausfuehren, zuruecknehmen, wahlLesen, werJetzt };
+const TUEREN = { ausfuehren, zuruecknehmen, wahlLesen, werJetzt, wissenLesen, machbarLesen };
 const PANNE = "Das hat nicht geklappt. Ob etwas geschrieben ist, steht nach dem Neuladen hier.";
 const vorher = (f) => (f.art === "tag" && f.vor === "heute" ? berlinTag(new Date()) : f.vor == null ? "" : String(f.vor));
 /** Mehrere Felder gehen als { id: Wert }, ein einzelnes als bloßer Wert (ausfuehren.js). */
@@ -84,9 +84,16 @@ export default function Loesungen({ ursache, dinge: roh, tueren = TUEREN, ...res
 }
 function Stelle({ wer, ursache, alle, onErledigt, klein = false, kleid = "loes-z", ganz = false, sonst = null, neben = null, druecken = "", tueren }) {
   const [dinge] = useState(alle), ort = schluessel(ursache, dinge, wer);
-  const [auf, setAuf] = useState(null), [laeuft, setLaeuft] = useState(""), [satz, setSatz] = useState(null), amWerk = useRef(false), lebt = useRef(true);
+  const [auf, setAuf] = useState(null), [laeuft, setLaeuft] = useState(""), [satz, setSatz] = useState(null), amWerk = useRef(false), lebt = useRef(true), [lage, setLage] = useState({ nr: 0, geht: null });
   useEffect(() => { lebt.current = true; return () => { lebt.current = false; }; }, []);
-  const lesen = () => erledigtLesen(ort), fertig = useSyncExternalStore(erledigtAbonnieren, lesen, lesen), knoepfe = useMemo(() => (dinge.length && wer.drole ? knoepfeFuer(ursache, dinge, wer, { zeilen: false }).knoepfe : []), [ursache, dinge, wer.drole, wer.schreibRechte]);   // eslint-disable-line react-hooks/exhaustive-deps -- `wer` trägt die Uhr, sie ändert keinen Knopf
+  const lesen = () => erledigtLesen(ort), fertig = useSyncExternalStore(erledigtAbonnieren, lesen, lesen), knoepfe = useMemo(() => (dinge.length && wer.drole ? knoepfeFuer(ursache, dinge, wer, { zeilen: false, geht: lage.geht }).knoepfe : []), [ursache, dinge, wer.drole, wer.schreibRechte, lage]);   // eslint-disable-line react-hooks/exhaustive-deps -- `wer` trägt die Uhr, sie ändert keinen Knopf
+
+  // Wie in der Stadt (planspielFassung/loesen/empfang.js) : erst die Knöpfe, dann lesen, was hier wirklich geht ; ein Knopf, der gleich nein sagt, fällt weg. Eine Zeile einer Liste (`klein`) liest nichts : dort sagt der Druck, was fehlt.
+  useEffect(() => {
+    if (klein || !dinge.length || !wer.drole) return undefined; let da = true; const w = tueren.werJetzt(), neu = (x) => { if (da && !amWerk.current) setLage((l) => ({ nr: l.nr + 1, geht: l.geht, ...x })); };
+    if (tueren.wissenLesen) tueren.wissenLesen({ ursache, dinge, wer: w }).then((ja) => { if (ja) neu({}); }, () => {}); if (tueren.machbarLesen) tueren.machbarLesen({ ursache, dinge, wer: w }).then((geht) => { if (geht) neu({ geht }); }, () => {});
+    return () => { da = false; };
+  }, [klein, ursache, dinge, wer.drole, tueren]);
 
   /** Ein Druck, ein Lauf : der zweite wartet nicht, er fällt weg. */
   const lauf = async (name, tun, danach) => {
@@ -101,7 +108,7 @@ function Stelle({ wer, ursache, alle, onErledigt, klein = false, kleid = "loes-z
   const zurueck = () => lauf("zurueck", () => tueren.zuruecknehmen(fertig.zurueck, fertig.getan, tueren.werJetzt()), (r) => { if (r.getan.length) { erledigtLegen(ort, null); setSatz({ text: r.text, nein: false, nicht: r.nicht }); } else setSatz({ text: r.text, nein: true, nicht: [] }); });
   const druck = (k) => { setSatz(null); if ((k.eingabe && k.eingabe.length) || k.bestaetigen) setAuf((x) => (x && x.id === k.id ? null : k)); else { setAuf(null); los(k); } };
   // « Ja » zu Wily : derselbe Druck wie der Finger, also auch dieselbe Rückfrage und dasselbe Feld. Der Merker steht außerhalb der Zeichnung (erledigt.js) : neu gezeichnet oder neu eingehängt drückt nicht noch einmal.
-  useEffect(() => { const k = druecken && !fertig ? knoepfe.find((x) => x.id === druecken) : null; if (k && einmalDruecken(ort, k.id)) queueMicrotask(() => druck(k)); }, [druecken, ort, knoepfe.length]);   // eslint-disable-line react-hooks/exhaustive-deps -- nur ein neues « Ja » oder andere Sachen
+  useEffect(() => { const k = druecken && !fertig ? knoepfe.find((x) => x.id === druecken) : null; if (k && einmalDruecken(ort, k.id)) queueMicrotask(() => druck(k)); else if (druecken && !k && !fertig && knoepfe.length) queueMicrotask(() => setSatz((s) => s || { text: tt("Das geht hier gerade nicht. Diese Knöpfe passen."), nein: false, nicht: [] })); }, [druecken, ort, knoepfe.length]);   // eslint-disable-line react-hooks/exhaustive-deps -- nur ein neues « Ja » oder andere Sachen
 
   if (fertig) {
     const rest = fertig.nicht.length ? dinge.filter((d) => fertig.nicht.some(([id]) => id === d.id)) : [], namen = [...new Set(fertig.namen || [])];
