@@ -1,5 +1,7 @@
 # `perf:brotli_1221` — les /assets/ en brotli de qualité 11, préparé au build (clé de BUILD + clé du Worker)
 
+**25.12.2026 : éteinte au build.** Les fichiers sortent directement du service de fichiers de Cloudflare, le Worker ne tourne plus que pour un fichier absent : personne ne servait plus les `.br`. La construction gagne environ deux minutes.
+
 C2-VITESSE P10, 22.12.2026. Ordre du Chef (via COORD2) : « la Lage en moins de 3 s au téléphone ». Deux interrupteurs :
 
 | | rôle | où |
