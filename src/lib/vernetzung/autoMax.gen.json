@@ -1076,7 +1076,7 @@
   },
   "D2.anschlaege.erinnern": {
    "domaene": "projekte",
-   "deckel": 2,
+   "deckel": 3,
    "gesten": 2,
    "paie": false
   },
@@ -1094,7 +1094,7 @@
   },
   "D2.bautagebuch.freigabe": {
    "domaene": "projekte",
-   "deckel": 2,
+   "deckel": 3,
    "gesten": 2,
    "paie": false
   },
@@ -1109,6 +1109,12 @@
    "deckel": 2,
    "gesten": 2,
    "paie": true
+  },
+  "D2.dokumentation.schwellen": {
+   "domaene": "projekte",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
   },
   "D2.ln.anfordern": {
    "domaene": "ln",
@@ -1146,6 +1152,12 @@
    "gesten": 2,
    "paie": false
   },
+  "D2.ln.korrekturGrundListe": {
+   "domaene": "ln",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
   "D2.ln.mahnen": {
    "domaene": "ln",
    "deckel": 2,
@@ -1154,7 +1166,7 @@
   },
   "D2.ln.nachtragAbrechnen": {
    "domaene": "ln",
-   "deckel": 2,
+   "deckel": 3,
    "gesten": 1,
    "paie": false
   },
@@ -1218,6 +1230,30 @@
    "gesten": 3,
    "paie": false
   },
+  "D2.notation.barem": {
+   "domaene": "notation",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D2.notation.durchfuehrungMalus": {
+   "domaene": "notation",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D2.notation.objektivePunkte": {
+   "domaene": "notation",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D2.notation.puenktlichkeitVorschlag": {
+   "domaene": "notation",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
   "D2.notation.schuldfrage": {
    "domaene": "notation",
    "deckel": 4,
@@ -1227,6 +1263,12 @@
   "D2.notation.stellungnahmeAnfordern": {
    "domaene": "notation",
    "deckel": 4,
+   "gesten": 1,
+   "paie": false
+  },
+  "D2.notation.stellungnahmeBeantworten": {
+   "domaene": "notation",
+   "deckel": 1,
    "gesten": 1,
    "paie": false
   },
@@ -1296,16 +1338,220 @@
    "gesten": 3,
    "paie": false
   },
+  "D2.tagesbericht.ablaufEinrichten": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
   "D2.tagesbericht.ablaufFuehren": {
    "domaene": "netz",
    "deckel": 1,
    "gesten": 4,
    "paie": false
   },
+  "D2.tagesbericht.ablaufSchritt": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D2.tagesbericht.auftragAbteilung": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D2.tagesbericht.auftragAnnehmen": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D2.tagesbericht.auftragGeben": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D2.tagesbericht.datenschutzSelbst": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D2.tagesbericht.dialogAntworten": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D2.tagesbericht.dialogGF": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D2.tagesbericht.erinnerungNachziehen": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D2.tagesbericht.fristErledigen": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D2.tagesbericht.fristenPflegen": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D2.tagesbericht.hinweisBestaetigen": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D2.tagesbericht.hinweisPflegen": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
   "D2.tagesbericht.netzEskalationEinstellen": {
    "domaene": "netz",
    "deckel": 1,
    "gesten": 6,
+   "paie": false
+  },
+  "D2.tagesbericht.netzLernen": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D2.tagesbericht.netzPauseFragt": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D2.tagesbericht.netzSchrittErledigen": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D2.tagesbericht.netzSteuern": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D2.tagesbericht.netzStufenEinstellen": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D2.tagesbericht.netzVorschlagEntscheiden": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D2.tagesbericht.signalWegEinstellen": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D2.tagesbericht.stammPflegen": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D2.tagesbericht.tagesberichtSchreiben": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D2.tagesbericht.uebergabe": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D2.tagesbericht.uebergabeAbwesenheit": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D2.tagesbericht.uebergabeUebernehmen": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D2.tagesbericht.verteilungAlt": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D2.tagesbericht.vertretungAbsagen": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D2.tagesbericht.vertretungRangPflegen": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D2.tagesbericht.vertretungRegeln": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D2.tagesbericht.weitergabe": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D2.tagesbericht.zielStandMelden": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D2.tagesbericht.zieleFuehren": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D2.tagesbericht.zielgespraech": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D2.tagesbericht.zielgespraechPerson": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
    "paie": false
   },
   "D4.anforderungen.anforderungStellen": {
@@ -1361,6 +1607,15 @@
    "deckel": 1,
    "gesten": 1,
    "paie": false
+  },
+  "D4.antraege.vorschussStellen": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": true,
+   "lohnPas": [
+    "pl.antraege.vorschussStellen.antragStellen"
+   ]
   },
   "D4.arbeitsunfall.melden": {
    "domaene": "verw",
@@ -1549,6 +1804,12 @@
    "paie": false
   },
   "D4.dateien.auFreigeben": {
+   "domaene": "verw",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D4.dateien.baustelleArchiv": {
    "domaene": "verw",
    "deckel": 1,
    "gesten": 1,
@@ -1846,6 +2107,12 @@
    "gesten": 1,
    "paie": false
   },
+  "D4.rueckgaengig.schichtAvis": {
+   "domaene": "verw",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
   "D4.smart.bilanzWochenbild": {
    "domaene": "geld",
    "deckel": 1,
@@ -2019,7 +2286,7 @@
   },
   "D4.statistik.leistungszeitraum": {
    "domaene": "geld",
-   "deckel": 4,
+   "deckel": 1,
    "gesten": 3,
    "paie": false
   },
@@ -2054,6 +2321,12 @@
    "paie": false
   },
   "D4.todo.berichtAnDieLeitung": {
+   "domaene": "komm",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D4.todo.fristErinnerung": {
    "domaene": "komm",
    "deckel": 1,
    "gesten": 1,
@@ -2221,10 +2494,22 @@
    "gesten": 1,
    "paie": false
   },
+  "D4.zeitMeldung.reklamieren": {
+   "domaene": "terrain",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
   "D4.zeitbefund.abwesenheitZeitraum": {
    "domaene": "terrain",
    "deckel": 1,
    "gesten": 2,
+   "paie": false
+  },
+  "D4.zeitbefund.blick": {
+   "domaene": "terrain",
+   "deckel": 1,
+   "gesten": 1,
    "paie": false
   },
   "D4.zeitbefund.durchfuehrungBefund": {
@@ -2261,6 +2546,12 @@
     "lo.zeitbefund.lohnAbrechnung.abrechnungZuruecknehmen"
    ]
   },
+  "D4.zeitbefund.nachtrag": {
+   "domaene": "terrain",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
   "D4.zeitbefund.namenUmhaengen": {
    "domaene": "terrain",
    "deckel": 1,
@@ -2285,10 +2576,457 @@
    "gesten": 1,
    "paie": true
   },
+  "D5.antraege.tauschPruefen": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
   "D5.assistent.dauerauftragVorbereiten": {
    "domaene": "netz",
    "deckel": 1,
    "gesten": 4,
+   "paie": false
+  },
+  "D5.autopilotPlanung.tauschImPlanEintragen": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D5.band.bandHandeln": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D5.bestaetigung.erinnerungUndRisiko": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D5.bilanz.nachtragNoetig": {
+   "domaene": "geld",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D5.chat.problemGemeldet": {
+   "domaene": "komm",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D5.datencenter.anfrageErledigen": {
+   "domaene": "verw",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D5.diagnose.clientFehlerMelden": {
+   "domaene": "verw",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D5.diagnose.meldungenOhneEmpfaengerZurueckziehen": {
+   "domaene": "verw",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D5.diagnose.vorhersageFesthalten": {
+   "domaene": "verw",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D5.durchfuehrung.gesammeltFeststellen": {
+   "domaene": "plan",
+   "deckel": 3,
+   "gesten": 1,
+   "paie": false
+  },
+  "D5.erfahrung.lehreFesthalten": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D5.fahrgemeinschaft.neuZusammensetzen": {
+   "domaene": "res",
+   "deckel": 4,
+   "gesten": 1,
+   "paie": false
+  },
+  "D5.fuhrpark.fahrzeugVorschlagUebernehmen": {
+   "domaene": "res",
+   "deckel": 4,
+   "gesten": 1,
+   "paie": false
+  },
+  "D5.geld.lexofficeFreigabe": {
+   "domaene": "geld",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D5.geld.tankbelegZuordnungArchiv": {
+   "domaene": "geld",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": true,
+   "lohnPas": [
+    "gd.geld.tankbelegZuordnungArchiv.vormerken"
+   ]
+  },
+  "D5.ketten.auditProbe": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D5.ketten.aufnahme": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D5.ketten.baustellenende": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D5.ketten.erneuerungFuehrerschein": {
+   "domaene": "netz",
+   "deckel": 4,
+   "gesten": 1,
+   "paie": false
+  },
+  "D5.ketten.erneuerungMaterial": {
+   "domaene": "netz",
+   "deckel": 4,
+   "gesten": 1,
+   "paie": false
+  },
+  "D5.ketten.erneuerungNachweis": {
+   "domaene": "netz",
+   "deckel": 4,
+   "gesten": 1,
+   "paie": false
+  },
+  "D5.ketten.erneuerungTuev": {
+   "domaene": "netz",
+   "deckel": 4,
+   "gesten": 1,
+   "paie": false
+  },
+  "D5.ketten.ersatzAbgelehnt": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D5.ketten.ersatzSchichten": {
+   "domaene": "netz",
+   "deckel": 4,
+   "gesten": 1,
+   "paie": false
+  },
+  "D5.ketten.ersatzVorbereiten": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D5.ketten.neuerAuftrag": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D5.koordination.anfrageAlsAufgabe": {
+   "domaene": "plan",
+   "deckel": 4,
+   "gesten": 1,
+   "paie": false
+  },
+  "D5.leitstand.ausnahmeOption": {
+   "domaene": "res",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D5.leitstand.engpassRegelschleife": {
+   "domaene": "res",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D5.leitstand.vorwarnungMelden": {
+   "domaene": "res",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D5.leitstand.wocheSichernUndLernen": {
+   "domaene": "res",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D5.ln.ruecklaufSignal": {
+   "domaene": "ln",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D5.messung.stundenAbgleich": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D5.notation.faktVorschlag": {
+   "domaene": "notation",
+   "deckel": 4,
+   "gesten": 1,
+   "paie": false
+  },
+  "D5.notify.glockeZustellen": {
+   "domaene": "komm",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D5.psa.ausgabeUnterschrift": {
+   "domaene": "verw",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D5.q1.kontoFehlt": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D5.q2.abwesenheitErsatz": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D5.q2.aushangRisiko": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D5.regler.stufe5Schwellen": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D5.regler.szenarioUebernehmen": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D5.system.sicherungTaeglich": {
+   "domaene": "verw",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D5.tagesbericht.naturAlleBestaetigen": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D5.tagesbericht.vorbelegen": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D5.terrain.anforderungSchliessen": {
+   "domaene": "terrain",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D5.verhalten.abwesenheitErsatz": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D5.verhalten.arbeitsunfallAnGf": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D5.verlauf.archivKopieTaeglich": {
+   "domaene": "verw",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D5.verlauf.rueckweg": {
+   "domaene": "verw",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D5.verwaltung.anforderungErfuellt": {
+   "domaene": "verw",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D5.vorausblick.nachweisVorEinsatz": {
+   "domaene": "plan",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D5.zustand.aufnahme": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D5.zustand.ausfallSchichtOffen": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D5.zustand.baustellenende": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D5.zustand.lnAbgelehnt": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D5.zustand.lnPlanUpload": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D5.zustand.nachweisAblauf": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D5.zustand.neuerAuftrag": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D5.zustand.sinneFaktenMelden": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D5.zwilling.machbarkeitPruefen": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D5.zwillingMa.kettenbruchErkennen": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D5.zwillingRegler.ablaufKontrolle": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D5.zwillingRegler.ausfallVertretungRegeln": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D5.zwillingRegler.ereignisStartAnzeige": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D5.zwillingRegler.fgSzenarioUebernehmen": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D5.zwillingRegler.katalogVerteilungSofort": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D5.zwillingRegler.monatsSollLernen": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D5.zwillingRegler.planGesendetNachziehen": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D5.zwillingRegler.prognoseFotoMerken": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D5.zwillingRegler.schwellenLernen": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D5.zwillingRegler.stoerungMelden": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D5.zwillingRegler.szenarioImPlanUebernehmen": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "D5.zwillingRegler.vertretungVorschlag": {
+   "domaene": "netz",
+   "deckel": 1,
+   "gesten": 1,
    "paie": false
   },
   "DL.abwesenheit.auNachreichen": {
@@ -3305,9 +4043,105 @@
    "gesten": 3,
    "paie": false
   },
+  "projekte.ablauf.akteAnlegen": {
+   "domaene": "projekte",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "projekte.ablauf.akteWaehlen": {
+   "domaene": "projekte",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "projekte.ablauf.checkliste": {
+   "domaene": "projekte",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "projekte.ablauf.kontrolleErfassen": {
+   "domaene": "projekte",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "projekte.ablauf.kontrolleVorbereiten": {
+   "domaene": "projekte",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "projekte.ablauf.lnVersand": {
+   "domaene": "projekte",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "projekte.ablauf.lnVersandEinrichten": {
+   "domaene": "projekte",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "projekte.ablauf.lvLoseFuehren": {
+   "domaene": "projekte",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "projekte.ablauf.lvVerbrauchAlarm": {
+   "domaene": "projekte",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "projekte.ablauf.machbarkeitAnnehmen": {
+   "domaene": "projekte",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "projekte.ablauf.mehrleistungBestaetigen": {
+   "domaene": "projekte",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "projekte.ablauf.mehrleistungMelden": {
+   "domaene": "projekte",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "projekte.ablauf.mehrleistungTerrain": {
+   "domaene": "projekte",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "projekte.ablauf.nachtragAbrechnen": {
+   "domaene": "projekte",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
   "projekte.ablauf.nachtragBeantragen": {
    "domaene": "projekte",
    "deckel": 3,
+   "gesten": 1,
+   "paie": false
+  },
+  "projekte.ablauf.nachtragEntscheiden": {
+   "domaene": "projekte",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "projekte.ablauf.nachtragEntscheidungGF": {
+   "domaene": "projekte",
+   "deckel": 1,
    "gesten": 1,
    "paie": false
   },
@@ -3315,6 +4149,60 @@
    "domaene": "projekte",
    "deckel": 4,
    "gesten": 8,
+   "paie": false
+  },
+  "projekte.ablauf.nachtragNachweisTerrain": {
+   "domaene": "projekte",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "projekte.ablauf.projektAbschluss": {
+   "domaene": "projekte",
+   "deckel": 4,
+   "gesten": 1,
+   "paie": false
+  },
+  "projekte.ablauf.projektAnlegenMachbarkeit": {
+   "domaene": "projekte",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "projekte.ablauf.projektAufsetzen": {
+   "domaene": "projekte",
+   "deckel": 3,
+   "gesten": 1,
+   "paie": false
+  },
+  "projekte.ablauf.projektDoku": {
+   "domaene": "projekte",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "projekte.ablauf.projektDokuUnterschrift": {
+   "domaene": "projekte",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "projekte.ablauf.projektLoeschen": {
+   "domaene": "projekte",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "projekte.ablauf.projektModusSetzen": {
+   "domaene": "projekte",
+   "deckel": 1,
+   "gesten": 1,
+   "paie": false
+  },
+  "projekte.ablauf.qmFreigabe": {
+   "domaene": "projekte",
+   "deckel": 1,
+   "gesten": 1,
    "paie": false
   },
   "unterkunft.ablauf.austritt": {

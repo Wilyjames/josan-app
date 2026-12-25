@@ -8,7 +8,7 @@ const SAETZE = [
   ["bin wieder gesund, komm morgen", "ma_nachricht"], ["bin ab montag wieder fit", "ma_nachricht"], ["Ich bin doch nicht krank, nimm die Krankmeldung zurück", "ma_antrag_weg"], ["urlaub vom 4. ne 5. bis 8. januar bitte", "ma_urlaub"],
   ["brauch frei am 7. januar, hab amt", "ma_urlaub"], ["ich hätt gern den 11. und 12. januar frei", "ma_urlaub"], ["kann ich nächste woche freitag frei haben", "ma_urlaub"], ["hab heut von 6 bis 14 uhr gschafft", "ma_ist"],
   ["war gestern nur bis 13 uhr da", "ma_ist"], ["heute 7 bis 15, ne, 16 uhr gearbeitet", "ma_ist"], ["hab ne stunde länger gemacht heute", "ma_ist"], ["heute zwei überstunden gemacht", "ma_ist"],
-  ["mir fehlen 2 stunden vom freitag", "ma_tag_fehlt"], ["Pause vergessen einzutragen gestern", "ma_nachricht"], ["bin da", "ma_vorort"], ["steh vorm tor, keiner macht auf", "ma_problem"],
+  ["mir fehlen 2 stunden vom freitag", "ma_zeit_falsch"], ["Pause vergessen einzutragen gestern", "ma_nachricht"], ["bin da", "ma_vorort"], ["steh vorm tor, keiner macht auf", "ma_problem"],
   ["bin 10 min zu spät, stau", "ma_spaeter"], ["kann heut net komme, kind krank", "ma_absage"], ["morgen geht nich bei mir, hab arzttermin", "ma_absage"], ["wer kann mich morgen mitnehmen", "ma_nachricht"],
   ["brauch ne mitfahrt für morgen", "ma_nachricht"], ["fahr morgen alleine", "ma_fahrt_nein"], ["kann morgen fahren, hab platz für zwei", "ma_nachricht"], ["bus springt net an", "ma_panne"],
   ["reifen platt am kombi", "ma_panne"], ["auto hat ne delle hinten links", "ma_panne"], ["am auto leuchtet die motorlampe", "ma_panne"], ["schlüssel vom bus verloren", "ma_panne"],

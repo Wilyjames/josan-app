@@ -1794,6 +1794,7 @@
     {
       "id": "bestaetigung.erinnerungZurueck",
       "appels": [
+    "src/modules/bestaetigung/alleErinnern1225.js:14",
         "src/modules/bestaetigung/repository.js:801"
       ],
       "raison": "retour d'un rappel (« Rückgängig » du Zwilling) : l'heure de ce geste sort du compteur des rappels ; suite des gestes « erinnern »"

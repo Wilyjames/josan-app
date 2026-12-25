@@ -108,9 +108,10 @@ async function abweichungLesen(o) {
 // ---- 6. le ticket de carburant ------------------------------------------------------------------------
 async function belegLesen(o) {
   const M = o.welt && o.welt.ma; const id = txt(M && M.maId); if (!id) return { halt: "Dein Profil lädt gerade nicht. Es wird nichts gesendet." }; const l = await o.lesen.maTankoffen(id); if (!Array.isArray(l)) return { halt: "Deine Tankanfragen laden gerade nicht. Es wird nichts gesendet." };
-  if (!l.length) return { halt: "Bei dir ist kein Tankbeleg offen. Hast du ohne Anfrage getankt, geht das im Bereich Tank, mit Foto vom Beleg." }; const inEuro = /(\d{1,4}(?:[.,]\d{1,2})?)\s*(?:€|euro|eur)(?![a-zäöü])/iu.exec(o.satz); const betrag = inEuro ? Number(inEuro[1].replace(",", ".")) : null; const wann = wannLesen(o.satz, o.jetzt), s = klein(o.satz);
+  if (!l.length) return { halt: "Bei dir ist kein Tankbeleg offen. Hast du ohne Anfrage getankt, geht das im Bereich Tank, mit Foto vom Beleg." }; const inEuro = /(\d{1,4}(?:[.,]\d{1,2})?)\s*(?:€|euro|eur)(?![a-zäöü])/iu.exec(o.satz); const betrag = inEuro ? Number(inEuro[1].replace(",", ".")) : null; const { vergangenerTag } = await import("./ma6.js"), vorbei = vergangenerTag(o.satz, o.jetzt), wann = vorbei ? { von: vorbei, bis: vorbei } : null, s = klein(o.satz);   // S5 25.12 : der Tag auf einem Beleg liegt nie in der Zukunft
+ 
   const passt = l.filter((a) => (!wann || (txt(a.datum) >= wann.von && txt(a.datum) <= wann.bis))); const nach = passt.filter((a) => a.ort && s.includes(klein(a.ort))); const a = (nach.length ? nach : passt).length === 1 ? (nach.length ? nach : passt)[0] : null; const sag = (x) => [x.datum ? anzeigeTag(x.datum) : "", x.ort].filter(Boolean).join(", ") || "ohne Tag";
-  if (!a) return { halt: "Zu welcher Fahrt gehört der Beleg? Nenn bitte den Tag oder die Baustelle.", zeilen: [["Offene Belege", l.slice(0, 5).map(sag).join(" / ")]] }; const zeilen = [["Fahrt", sag(a)], ["Betrag", betrag != null ? euro(betrag) : "fehlt"]];
+  if (!a) return { halt: "Zu welcher Fahrt gehört der Beleg? Nenn bitte den Tag oder die Baustelle.", zeilen: [["Offene Belege", l.slice(0, 5).map(sag).join(" · ")]] }; const zeilen = [["Fahrt", sag(a)], ["Betrag", betrag != null ? euro(betrag) : "fehlt"]];
   if (betrag == null || !(betrag > 0)) return { halt: "Wie viel steht auf dem Beleg? Zum Beispiel: Lade meinen Tankbeleg hoch: 62,40 €", zeilen };
   return { zeilen, offen: ["Nach dem Ja wählst du das Foto oder die PDF aus. Ein gesendeter Beleg lässt sich nicht zurückholen."], schritt: { porte: MA_TUER.BELEG, args: { transaktionId: a.transaktionId, betrag, baustellen: a.baustellen || [] }, text: "Das Foto auswählen und den Tankbeleg senden" } };
 }
@@ -158,7 +159,7 @@ export function maBefehl(roh, { welt = null } = {}, { STUFE, VERLAUF }) {
 }
 
 /** « Lies mir meine Schicht vor » : la prochaine Schicht pas finie, celle d'aujourd'hui comprise. */
-export const VORLESEN = /^(?:bitte\s+)?(?:(?:lies|les)\b.*\b(?:schicht|plan)\b.*\bvor|(?:lies|les)\b.*\bvor\b.*\b(?:schicht|plan|arbeite))\b/iu;
+export const VORLESEN = /^(?:bitte\s+)?(?:(?:lies|les)\b.*\b(?:schicht|plan)\b.*\bvor|(?:lies|les)\b.*\bvor\b.*\b(?:schicht|plan|arbeite))\b|^kannst\s+du\s+(?:mir\s+)?(?:(?:den|meinen|mein)\s+)?(?:plan|schicht)\s+(?:vor)?(?:sprechen|lesen|sagen)\b/iu;
 export function vorleseSatz(M, jetzt = new Date()) {
   const alle = meine(M); if (!alle) return "Dein Plan lädt gerade nicht."; const heute = berlinTag(jetzt); const uhr = jetzt.toLocaleTimeString("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit" });
   const x = alle.find((y) => y.tag > heute || (y.tag === heute && (!txt(y.e.bis) || txt(y.e.bis) > uhr || txt(y.e.bis) <= txt(y.e.von)))); if (!x) return "In deinem Plan steht keine kommende Schicht.";

@@ -19,7 +19,7 @@ export const HAUS_ZEILEN = [
   ["fg-f1", [P, "abgeholt|abholt|abholen|abholung|geholt|holen", "wann|wo|wer|wie viel uhr"], "", { nur: FG, frage: true }],
   ["fg-f1", [P, P2, "fahrt|mitfahrt|fahren", "stimmt|richtig|oder nicht"], "tausch\\w*", { nur: FG, frage: true }],
   ["fg-f10", ["treffen|treffpunkt", ORT, "wo|wann|wie viel uhr"], "andern?|geandert", { nur: NUR_FG, frage: true, rest: "#treffpunkt" }],
-  ["fg-f1", ["fahrt|fahren", TAG, "jemand|einer|irgendwer|uberhaupt|wer", ORT], "urlaub|krank|nicht|kann|konnte|frei", { nur: FG, frage: true }],
+  ["fg-f1", ["fahrt|fahren", TAG, "jemand|einer|irgendwer|uberhaupt|wer", ORT], "urlaub|krank|nicht|kann|konnte|frei|schicht|dienst", { nur: FG, frage: true }],
   ["fg-f1", [P, "krank|ausgefallen", "wer|wen", "drin|mitgefahren|mitfahrer|noch mit|sass|sitzt"], "", { nur: FG, frage: true }],
   ["fg-f2", ["nachtschicht|fruhschicht|spatschicht|schicht", "autos?|wagen|fahrt|fahrgelegenheit", "versorgt|alle|platz|haben"], `${P}|stell|mach`, { nur: FG, frage: true }],
   ["fg-f10", ["alle|jeder|leute|wer", "bescheid|bestatigt|gelesen", "abfahrt|abfahrten|fahrt|fahrten|losfahren"], "sag|schreib|schick|gib|sagen|schreiben|noch (?:nicht?|net|ned) bestatigt", { nur: FG, frage: true, rest: "#bestaetigt" }],

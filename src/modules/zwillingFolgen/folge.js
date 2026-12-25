@@ -11,5 +11,9 @@ import { folgenVorGesteAn } from "./schalter.js";
 
 /** `tat` : das Wort des Knopfs (« Stornieren »). `weg` : die Schritte, die der Druck mitnimmt ; der Knopf der gemeinsamen Zeile setzt sie. */
 export const folgeFuer = (was, daten = {}, tat = "") => (folgenVorGesteAn() ? { was, daten, tat, weg: null } : null);
+/** Für ein Feld, das sofort speichert (ein Datum, ein Status) : die Frage nur, wenn die Geste wirklich jemandem etwas wegnimmt. null : nichts zu fragen, einfach speichern (JUMEAU-2 25.12). */
+export async function folgeWennSchwer(was, daten, tat, { rechnen = null } = {}) {
+  const fo = folgeFuer(was, daten, tat); if (!fo) return null; try { const s = await (rechnen || (await import("./haus1225.js")).hausRechnen)(was, daten); return s && s.art === "folgen" ? fo : null; } catch (e) { console.warn("[folgen] nicht gerechnet", e); return null; }
+}
 /** Nach der gelungenen Geste. Ohne gewählte Lösung : nichts. Wirft nie, hält den Schirm nicht auf. */
 export function folgeTun(fo) { if (!fo || !fo.weg) return; const weg = fo.weg; fo.weg = null; import("./haus1225.js").then((m) => m.wegGehen(weg)).catch((e) => console.warn("[folgen] Lösung nicht ausgeführt", e)); }

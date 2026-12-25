@@ -869,7 +869,7 @@ const kv = {   async faktenGesehen(a) { return faktenGesehenLauf(a); },   mitRue
     return neu;
   },
 
-  async todoLoeschen(id, grund, { rolle } = {}) {
+  async todoLoeschen(id, grund, { rolle, eigene = false } = {}) {
     const S = norm(await sGet(KOORD_KEY, null));
     // « Supprimer une Aufgabe qui n'existe pas repond "fait", et sans aucune
     // trace » (02.09.2026, agents). Les trois portes voisines (todoStatus,
@@ -925,7 +925,7 @@ const kv = {   async faktenGesehen(a) { return faktenGesehenLauf(a); },   mitRue
     // de délégant, et `melde` n'échoue jamais la suppression.
     // 25.12.2026 (vu au banc) : `zugewiesenVon` porte parfois le NOM de qui a donné la tâche (la main du Zwilling, KoordBereich) ; la cloche partait à « dispo:<Name> » et n'atteignait
     // personne. L'adresse est un PROFIL : celui du poseur ; et qui reprend sa propre tâche n'apprend pas qu'il vient de la reprendre.
-    const profil = (x) => !!x && Object.prototype.hasOwnProperty.call(DROLE_LABEL, x), poseur = aufgabePoseur(t), an = profil(t.zugewiesenVon) ? t.zugewiesenVon : t.zugewiesenVon && profil(poseur) && poseur !== rolle ? poseur : "";
+    const profil = (x) => !!x && Object.prototype.hasOwnProperty.call(DROLE_LABEL, x), poseur = aufgabePoseur(t), an = eigene ? "" /* « Rückgängig » sur son propre appui (JUMEAU-3, 25.12.) */ : profil(t.zugewiesenVon) ? t.zugewiesenVon : t.zugewiesenVon && profil(poseur) && poseur !== rolle ? poseur : "";
     if (an)
       await melde(aufgabeGeloeschtNotif(an,
         { titel: t.titel, besitzerRolle: t.besitzerRolle, wer, deadline: t.deadline || null }));
@@ -934,7 +934,7 @@ const kv = {   async faktenGesehen(a) { return faktenGesehenLauf(a); },   mitRue
     // disparue est le clic mort que §11.1 interdit, et c'est déjà la règle
     // appliquée aux Ziele depuis 16 h 35.
     await ziehZurueck(`aufgabe:${id}:rueckmeldung`);
-    if (t.besitzerRolle) await ziehZurueck(`aufgabe:${id}:${t.besitzerRolle}:status`);
+    if (t.besitzerRolle) { await ziehZurueck(`aufgabe:${id}:${t.besitzerRolle}:status`); await ziehZurueck(aufgabeZugewiesenId(id, t.besitzerRolle)); }   // et « Neue Aufgabe » : elle ouvrait une tâche qui n'existe plus (JUMEAU-3, 25.12.)
     // 29.09.2026 — D2 : la TROISIÈME cloche du cycle part avec les deux
     // autres. Un rappel qui ouvre une tâche effacée est le clic mort de §11.1.
     await ziehZurueck(erinnerungsId(id));

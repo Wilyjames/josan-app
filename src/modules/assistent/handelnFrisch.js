@@ -10,9 +10,10 @@ import { empfaengerLesen } from "./handelnEmpfaenger.js"; import { zusammenLesen
 
 export const GEAENDERT = Object.freeze({ art: "geaendert", stand: "offen", text: "Seit deiner Frage hat sich etwas geändert. Es ist noch nichts ausgeführt: bitte lies die Karte noch einmal." });
 export const NICHT_NEU_GELESEN = Object.freeze({ code: "nicht_gelesen", text: "Vor dem Ausführen liest Wily alles noch einmal. Das hat gerade nicht geklappt: es ist nichts ausgeführt. Bitte sag gleich noch einmal Ja." });
+/** S5 25.12 : `neueId` : le numéro d'une fiche qui naît est tiré à chaque lecture (« Neue Person aufnehmen » redemandait « Ja » sans fin). */
 /** Les numéros tirés à chaque lecture (`ruf`, la clé d'une cloche) ne disent rien du contenu. */
 const ZUFALL = /(lauf|josan)-\d{10,}-[a-z0-9]+/g;
-const bild = (b) => JSON.stringify([((b && b.auftrag && b.auftrag.schritte) || []).map((s) => [s.porte, s.args, s.text]), b && b.blockiert ? 1 : 0]).replace(ZUFALL, "#");
+const bild = (b) => JSON.stringify([((b && b.auftrag && b.auftrag.schritte) || []).map((s) => [s.porte, s.args && s.args.neueId ? { ...s.args, id: "" } : s.args, s.text]), b && b.blockiert ? 1 : 0]).replace(ZUFALL, "#");
 const UNGELESEN = /nicht (?:vollständig |ganz )?(?:gelesen|geladen|geprüft)/iu;
 
 /** `null` = rien n'a changé, l'ordre part. Sinon { befehl } (la carte neuve) ou { refus }. */
