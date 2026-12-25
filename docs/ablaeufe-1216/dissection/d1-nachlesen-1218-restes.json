@@ -556,6 +556,56 @@
      "Changement depuis le registre, relu le 2026-12-25 (diff entier) : 25.12 : öffnet Wily mit dem Satz aus dem Chat, Zurück führt in diesen Chat ; nie in der Nur-Ansicht, nur mit Schlüssel."
     ]
    ]
+  },
+  "src/modules/maTeamB2/MaTeamUnterSchirm.jsx": {
+   "lignes": 166,
+   "tranches": [
+    [
+     165,
+     166,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : 25.12 : « Wily damit beauftragen » in einer Gruppe ; das Ergebnis geht als Antwort über dasselbe senden, nur wo man schreiben darf."
+    ]
+   ]
+  },
+  "src/modules/maTeamB2/TeamGruppe.jsx": {
+   "lignes": 117,
+   "tranches": [
+    [
+     117,
+     117,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : 25.12 : der Knopf « Wily damit beauftragen » unter der gewählten Nachricht eines anderen ; keine eigene Schreibung."
+    ]
+   ]
+  },
+  "src/modules/maTeamB2/TeamSakra.jsx": {
+   "lignes": 61,
+   "tranches": [
+    [
+     57,
+     61,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : 25.12 : Fotos und Dokumente des Kanals werden gezeigt und angehängt, zuerst die Datei, dann die Nachricht."
+    ]
+   ]
+  },
+  "src/modules/maTeamB2/teamB2Icons.jsx": {
+   "lignes": 21,
+   "tranches": [
+    [
+     21,
+     21,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : 25.12 : das Zeichen « Klammer » für den Anhang im Sakra-Kanal kommt dazu, nur Anzeige."
+    ]
+   ]
+  },
+  "src/modules/maTeamB2/useMaGruppe.js": {
+   "lignes": 114,
+   "tranches": [
+    [
+     114,
+     114,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : 25.12 : kommt das Netz zurück, liest die Gruppe neu ; derselbe Weg wie nach dem Warten, nur Lesen."
+    ]
+   ]
   }
  }
 }
