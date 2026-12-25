@@ -184,7 +184,7 @@ export const ECHTZEIT_KARTE = {
   "state:anschlaege": [["alle-profil"],["anschlaege"],["chat-unread"],["dateien"],["datencenter"],["dokumente"],["fahrgemeinschaft"],["fuhrpark"],["kraftstoff"]],
   "state:anschlag_lesungen": [["alle-profil"],["anschlaege"],["chat-unread"],["datencenter"],["dokumente"],["fahrgemeinschaft"],["fuhrpark"],["kraftstoff"]],
   "state:antraege": [["abschluss"],["antraege"],["dateien"],["datencenter"],["durchfuehrung"],["einsatzsteuerung"],["erloeszuordnung"],["ketten"],["lohn"],["lohnkosten"],["n3"],["nachweis"],["notifications"],["planungsfaelle"],["projekte"],["projektierung"],["qualis"],["sonstige_antraege"],["statistik"],["unbestaetigt"],["unterkunft"],["verwaltung"],["zeitbefund"],["zwilling-ma"]],
-  "state:anwesen": [["bestaetigung"],["lohn"],["lohnkosten"],["planungsfaelle"],["team-alle"],["team-gruppen-meine"],["unbestaetigt"],["verwaltung"],["zeitbefund"]],
+  "state:anwesen": [["bestaetigung"],["lohn"],["lohnkosten"],["planungsfaelle"],["statistik"],["team-alle"],["team-gruppen-meine"],["unbestaetigt"],["verwaltung"],["zeitbefund"]],
   "state:auditmappen": [["audit"],["auditmappen"],["koordination"],["ln"]],
   "state:aufgabenerinnerung": [["ketten"],["koordination"]],
   "state:aufgabenerinnerung-zurueck": [["ketten"],["koordination"]],
