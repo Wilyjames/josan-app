@@ -45,6 +45,12 @@ describe("die Schritte des Lohn-Monats lösen, bis in den Speicher", () => {
     expect((await zurueck(r, d(1, "2026-10"))).ok).toBe(true); expect(await l()).toEqual([]);
     await sSet("state:monatsabschluss", { "2026-10": { status: "geschlossen" } }); const zu = await druck("lohn-satz-person", d(1, "2026-10"), "18"); expect(zu.ok).toBe(false); expect(zu.text).toContain("ist abgeschlossen"); expect(await l()).toEqual([]);
   });
+  it("vom ganzen Monat aus : fehlt ein Stundensatz, steht dieser Knopf da statt eines Satzes ohne Folge ; ist keiner offen, fällt er weg", async () => {
+    const { machbarLesen } = await import("../ausfuehren.js"), d = { id: "haus:lohn", name: "Lohn" }, da = async () => { const geht = await machbarLesen({ ursache: "lohn", dinge: [d], wer: wer() }); return knoepfeFuer("lohn", [d], wer(), { geht }).knoepfe.map((x) => x.id); };
+    expect(await da()).toContain("lohn-satz-monat");
+    const r = await druck("lohn-satz-monat", d, { person: "ma-1", satz: "18" }); expect(r.text).toContain("1 Stundensatz eingetragen"); expect(await da()).not.toContain("lohn-satz-monat");
+    expect((await zurueck(r, d)).ok).toBe(true); expect(await da()).toContain("lohn-satz-monat");
+  });
   it("Abzüge : alle offenen bestätigt, dann storniert ; ablehnen braucht einen Grund", async () => {
     // der echte Weg : Anfrage, freigegeben, kleinerer Beleg, die Differenz wird vorgeschlagen
     const { kraftstoffRepository: K } = await import("../../../../modules/kraftstoff/repository.js"), lege = async (i) => { setVerlaufAkteur({ name: "Kraft Erfunden", drole: "kraftstoff" }); const maId = `ma-${i}`, a = await K.einreichen({ maId, name: LEUTE[i], zielAdresse: "Probe", km: 120, betragGeschaetzt: 50 }); await K.annehmen({ anfrageId: a.id, betragFreigegeben: 50, notiz: "ok", bearbeiter: "x" }); const tx = (await K.uebersicht(maId)).anfragen.find((x) => x.id === a.id).transaktion; await K.belegEinreichen({ maId, transaktionId: tx.id, dateiId: `f-${i}`, belegBetrag: 40 }); await K.lohnabzugVorschlagen({ maId, maName: LEUTE[i], monat: "2026-12", bearbeiter: "x" }); setVerlaufAkteur(ich); };

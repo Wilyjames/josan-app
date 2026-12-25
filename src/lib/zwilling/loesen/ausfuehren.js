@@ -92,7 +92,8 @@ export async function machbarLesen({ ursache, dinge: roh, wer = werJetzt() }) {
   const lese = async (n, l) => { if (typeof t[n] !== "function") return null; try { return await t[n](arg(l), wer); } catch (e) { console.warn("[zwilling-loesen]", n, e && e.message); return null; } };
   await Promise.all([...L.values()].map(async ({ loesung: l, dinge: d, nurZeile }) => {
     if (l.kann) { const r = await lese(l.kann, d); if (Array.isArray(r)) { const da = new Set(r.map(String)); d.forEach((x) => { if (!da.has(x.id)) nein.add(`${l.id}|${x.id}`); }); } }
-    if (!nurZeile || dinge.length === 1) for (const f of felder(l)) if (f.art === "wahl" && f.quelle && !f.frei) { const r = await lese(f.quelle, d), w = Array.isArray(r) ? r : r && r.wahl; if (Array.isArray(w) && !w.length) leer.add(l.id); }
+    if (!nurZeile || dinge.length === 1) { for (const f of felder(l)) if (f.art === "wahl" && f.quelle && !f.frei) { const r = await lese(f.quelle, d), w = Array.isArray(r) ? r : r && r.wahl; if (Array.isArray(w) && !w.length) leer.add(l.id); } }
+    else if (d.length <= 12) for (const f of felder(l)) if (f.art === "wahl" && f.quelle && !f.frei) await Promise.all(d.map(async (x) => { const r = await lese(f.quelle, [x]), w = Array.isArray(r) ? r : r && r.wahl; if (Array.isArray(w) && !w.length) nein.add(`${l.id}|${x.id}`); }));   // A1 25.12 : steht der Knopf nur an seiner Zeile, zählt die Auswahl dieser Zeile (« Schichttausch offen », der Kollege hat noch nicht zugestimmt)
   }));
   return nein.size || leer.size ? (l, d, zeile) => !nein.has(`${l.id}|${d.id}`) && !(leer.has(l.id) && (!zeile || dinge.length === 1)) : null;
 }
