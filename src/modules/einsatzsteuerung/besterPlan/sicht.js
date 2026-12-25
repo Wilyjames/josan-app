@@ -52,7 +52,7 @@ export function fahrzeugeAus(stand) {
  *        | { art: "bester", satz }                       rien de mieux n'existe aujourd'hui
  *        | { art: "besser", satz, gerettet, titel, schritte: [{ nr, text, person, fahrzeug, offen: [texte], schichtId, personId, fahrzeugId }], fehlt: [{ text, profil }] }
  */
-export function besterPlanSicht(V, { name = () => "", fahrzeug = () => "", titelVon = (o) => o.titel, wochenTag = "" } = {}) {
+export function besterPlanSicht(V, { name = () => "", fahrzeug = () => "", titelVon = (o) => o.titel, wochenTag = "", kommend = false } = {}) {
   if (!V || V.gelesen !== true || !V.lage || !V.lage.danach) return null;
   if (!(V.lage.danach.minutenOffen > 0)) return null;
   const o = L(V.optionen)[0];
@@ -81,8 +81,8 @@ export function besterPlanSicht(V, { name = () => "", fahrzeug = () => "", titel
   }
   // le moteur compte aussi le lundi d'après (son monde va jusque-là) : la carte le DIT, « Plan senden » n'envoie que la semaine affichée
   const spaeter = [...je.values()].filter((z) => z.danach), tage = [...new Set(spaeter.map((z) => z.tag).filter(Boolean))];
-  const hinweis = spaeter.length ? `Davon ${spaeter.length === 1 ? "ein Schritt" : `${spaeter.length} Schritte`} nach dieser Woche${tage.length ? ` (${tage.join(", ")})` : ""}. „Plan senden“ sendet nur diese Woche.` : "";
-  return { art: "besser", gerettet: o.stunden.gerettet, zahl: `+${o.stunden.gerettet}`, titel, hinweis, warum: txt(V.ueberblick), satz: `Besserer Plan möglich: ${o.stunden.gerettet} mehr besetzt.${titel ? ` ${titel}.` : ""}`,
+  const hinweis = spaeter.length ? `Davon ${spaeter.length === 1 ? "ein Schritt" : `${spaeter.length} Schritte`} nach dieser Woche${tage.length ? ` (${tage.join(", ")})` : ""}. „Plan senden“ sendet nur diese Woche.` : kommend && schritte.some((s) => s.fahrzeugId) ? "Jetzt wechselt noch kein Fahrzeug: Der Fuhrpark bekommt eine Aufgabe für den Tag." : "";
+  return { art: "besser", ...(kommend ? { kommend: true } : {}), gerettet: o.stunden.gerettet, zahl: `+${o.stunden.gerettet}`, titel, hinweis, warum: txt(V.ueberblick), satz: `Besserer Plan möglich: ${o.stunden.gerettet} mehr besetzt.${titel ? ` ${titel}.` : ""}`,
     schritte, fehlt, zeilen: [...je.values()], klaeren };
 }
 
@@ -97,7 +97,7 @@ export function gesteAus(V, sicht, { aus = new Set(), ruf, stand = "" } = {}) {
   // écrite par le moteur (« 200 HELFER auf „Ort“, Fr 25.12.2026, … ») ; l'heure vient de la semaine quand la Schicht y est.
   const woche = new Map(L(o.woche).map((x) => [txt(x.schichtId), x]));
   const bauVon = (s) => { const m = /„([^“]+)“/.exec(s.text), z = woche.get(s.schichtId); return txt(m ? m[1] : z && z.baustelle); };
-  const je = new Map(), offen = [];
+  const je = new Map(), offen = [], spaeterFz = new Map();
   const weg = new Set(L(sicht.zeilen).filter((z) => aus.has(z.id)).flatMap((z) => z.nrs));   // une ligne décochée emporte tous ses pas
   for (const s of sicht.schritte) {
     if (aus.has(s.nr) || weg.has(s.nr) || !s.schichtId) continue;
@@ -108,6 +108,9 @@ export function gesteAus(V, sicht, { aus = new Set(), ruf, stand = "" } = {}) {
     const e = je.get(s.schichtId);
     if (s.fahrzeugId) {   // le pas d'un véhicule : sa personne est le conducteur, jamais une case de l'équipe
       if (!s.fahrzeug) return null;
+      if (sicht.kommend) {   // 25.12.2026 : ein Wechsel gilt in der App sofort ; für eine kommende Woche nähme er heute jemandem das Fahrzeug. Darum eine Aufgabe an den Fuhrpark, mit dem Tag.
+        const p = pasLesen(s.text), k = `${s.fahrzeugId}|${s.personId}|${bau}`; if (!spaeterFz.has(k)) spaeterFz.set(k, { s, bau, tage: [] }); if (p && !spaeterFz.get(k).tage.includes(p.tag)) spaeterFz.get(k).tage.push(p.tag); if (!je.get(s.schichtId).personen.length) je.delete(s.schichtId); continue;
+      }
       e.fahrzeug = { name: s.fahrzeug, id: s.fahrzeugId, ...(s.person ? { fahrer: s.person } : {}), ...(s.personId && !s.personId.startsWith("name:") ? { fahrerId: s.personId } : {}) };
       for (const t of s.offen) offen.push({ profil: "fuhrpark", name: "Fahrzeug", z: "w", titel: `${s.fahrzeug}: ${t}`, text: `${s.fahrzeug}: ${t}`, ids: [s.schichtId] });
       continue;
@@ -126,15 +129,16 @@ export function gesteAus(V, sicht, { aus = new Set(), ruf, stand = "" } = {}) {
       if (!offen.some((x) => x.text === k)) offen.push({ profil: "einsatzleiter", name: "Qualifikation", z: "w", titel: k, text: k });
     }
   }
+  for (const { s, bau, tage } of spaeterFz.values()) offen.push({ profil: "fuhrpark", name: "Fahrzeug", z: "f", titel: `${s.fahrzeug} für „${bau}“${tage.length ? `, ${tage[0]}` : ""}`, text: `${s.fahrzeug} für „${bau}“${s.person ? ` an ${s.person} geben` : " einplanen"}${tage.length ? `: ${tage.join(", ")}` : ""}` });
   const fuerWen = L(sicht.klaeren).map((k) => k.text).find((x) => /^Zuerst die Abwesenheit von /.test(x));   // la feuille dit pour qui, comme la carte
   // Ein Teil abgewählt (24.12., Fahrzeug allein gespielt) : was nur zu den abgewählten Schritten gehört, wird keine Aufgabe ; Titel und « Warum » sagen, was wirklich übernommen wird.
-  const raus = (s) => aus.has(s.nr) || weg.has(s.nr), teil = sicht.schritte.some(raus), wo = (t) => (/„[^“]+“, [^:]*\d{4}, \d\d:\d\d–\d\d:\d\d/.exec(t) || [""])[0], bleibtWo = new Set(sicht.schritte.filter((s) => !raus(s)).map((s) => wo(s.text)).filter(Boolean)), menschen = new Set([...je.values()].flatMap((e) => e.personen.map((p) => p.name))), autos = new Set([...je.values()].filter((e) => e.fahrzeug).map((e) => e.fahrzeug.id));
+  const raus = (s) => aus.has(s.nr) || weg.has(s.nr), teil = sicht.schritte.some(raus), wo = (t) => (/„[^“]+“, [^:]*\d{4}, \d\d:\d\d–\d\d:\d\d/.exec(t) || [""])[0], bleibtWo = new Set(sicht.schritte.filter((s) => !raus(s)).map((s) => wo(s.text)).filter(Boolean)), menschen = new Set([...je.values()].flatMap((e) => e.personen.map((p) => p.name))), autos = new Set([...[...je.values()].filter((e) => e.fahrzeug).map((e) => e.fahrzeug.id), ...[...spaeterFz.values()].map((x) => x.s.fahrzeugId)]);
   const gehoert = (h) => !teil || (h.profil === "unterkunft" || /^Zuerst die Abwesenheit/.test(h.text) ? menschen.size > 0 : !wo(h.text) || bleibtWo.has(wo(h.text)));
   const titel = teil ? [menschen.size && `${menschen.size} ${menschen.size === 1 ? "Person springt" : "Personen springen"} ein`, autos.size && `${autos.size} ${autos.size === 1 ? "Fahrzeug wechselt" : "Fahrzeuge wechseln"}`].filter(Boolean).join(", ") || sicht.titel : sicht.titel;
   for (const h of sicht.fehlt) if (PROFILE.includes(h.profil) && gehoert(h)) offen.push({ profil: h.profil, text: (fuerWen && /^Zuerst die Abwesenheit eintragen/.test(h.text) ? fuerWen : h.text).replace(/\.$/, "") });   // la feuille met elle-même le point
   const schichten = [...je.values()].filter((s) => s.personen.length || s.fahrzeug), da = new Set(schichten.map((s) => s.id));
   const bleibt = offen.filter((x) => !Array.isArray(x.ids) || x.ids.some((i) => da.has(i)));   // rien d'annoncé pour une Schicht qui ne part pas
-  if (!schichten.length) return null;
+  if (!schichten.length && !spaeterFz.size) return null;
   return { kanal: "josan-planspiel", v: 1, art: "uebernehmen", ruf, titel: `${teil ? "Teil des besseren Plans" : "Besserer Plan"}: ${titel}`.slice(0, 120), grund: teil ? "Du hast nur einen Teil des Plans gewählt. Wie viele Stunden dieser Teil allein rettet, ist nicht gerechnet." : sicht.warum || "", ...(stand ? { stand } : {}), schichten, offen: bleibt };   // « Warum » : la raison du moteur, pas le titre redit
 }
 
@@ -150,11 +154,11 @@ const TAGE_KURZ = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
  *  Le moteur ne peut pas les compter (sans fonction, pas d'heures ni de candidat) : la carte et Josan le disent, pour que « der beste Plan » ne se dise jamais complet à tort.
  *  → null | { zahl, satz, zeilen:[« Fr 25.12. · 14:00–22:30 · Ort »] }
  */
-export function ohneFunktionSicht(posten, { heute = heuteBerlin() } = {}) {
+export function ohneFunktionSicht(posten, { heute = heuteBerlin(), kommend = false } = {}) {
   const l = L(posten).filter((p) => p && p.ohneFunktion && (!p.datum || p.datum >= heute));
   if (!l.length) return null;
   const tag = (iso) => { const d = new Date(`${iso}T12:00:00Z`); return Number.isNaN(d.getTime()) ? "" : `${TAGE_KURZ[d.getUTCDay()]} ${iso.slice(8, 10)}.${iso.slice(5, 7)}.`; };
-  return { zahl: l.length, satz: `${l.length === 1 ? "1 Schicht hat" : `${l.length} Schichten haben`} ab heute niemanden und keine Funktion. Erst die Funktion eintragen, dann kann die App sie besetzen.`,
+  return { zahl: l.length, satz: `${l.length === 1 ? "1 Schicht hat" : `${l.length} Schichten haben`} ${kommend ? "in dieser Woche" : "ab heute"} niemanden und keine Funktion. Erst die Funktion eintragen, dann kann die App sie besetzen.`,
     zeilen: l.map((p) => [p.datum ? tag(p.datum) : "", txt(p.uhrzeit), txt(p.baustelle) || "ohne Titel"].filter(Boolean).join(" · ")) };
 }
 
