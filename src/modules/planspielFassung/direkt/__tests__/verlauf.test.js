@@ -14,6 +14,8 @@ beforeEach(() => { Object.assign(T, { liste: [], ab: false, aus: false }) })
 describe('planspielFassung · direkt · verlauf', () => {
   it('dieselbe Tankfahrt in derselben Minute : eine Zeile ; ist der Rest noch offen, bleibt das Teil', () => {
     const teilZ = E('kraftstoff', 'tankbeleg_teil_geprueft', { ref: 'b-1', ts: '2026-12-22T09:00:01.000Z' }), ganz = E('kraftstoff', 'tankbeleg_geprueft', { ref: 'b-1' }), arten = (l) => verlaufForm(l, welt, mod).ereignisse.map((e) => e.art)
+    // la ville sait que cette ligne vit dans l'autre : le direct ne la joue pas une deuxième fois (JUMEAU-1)
+    expect(verlaufForm([{ ...ganz, id: 'z1' }, { ...teilZ, id: 'z2' }], welt, mod).mit).toEqual([['z2', '2026-12-22T09:00:01.000Z']]); expect(verlaufForm([ganz], welt, mod).mit).toBe(undefined)
     expect(arten([ganz, teilZ])).toEqual(['kraftstoff.tankbeleg_geprueft']); expect(arten([teilZ])).toEqual(['kraftstoff.tankbeleg_teil_geprueft'])
     expect(arten([{ ...ganz, ref: 'b-2' }, teilZ])).toHaveLength(2); expect(arten([{ ...teilZ, ts: '2026-12-22T08:00:00.000Z' }, ganz])).toHaveLength(2)   // andere Fahrt, oder das erste Teil eine Stunde früher
   })

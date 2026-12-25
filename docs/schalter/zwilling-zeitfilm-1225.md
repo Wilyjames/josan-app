@@ -12,6 +12,11 @@
   - **le direct** (`host/filmStrom.js`) : chaque ligne neuve du journal, de n'importe quel appareil, joue dans la ville. Droits, masques et sonnettes de la bande « Live » (`zwillingNeu/live`). Pas de lecture en boucle : le signal du serveur (migration `20261224022400`, clé `zwilling:live_1225` AN) fait lire tout de suite ; sans lui, au plus une lecture toutes les 15 s ; ville cachée : aucune. Paie, demandes et santé : « Vorgang », sans nom ni raison ;
   - vrai ou prévu : « gemeldet » plein, « laut Plan » pâle, « noch nicht gemeldet » jaune ; chaque figure, groupe et geste s'ouvre avec sa source et « Öffnen » (`seite/film-gesten.js`, `film-gruppen.js`).
 
+  - **« Letzte 5 Stunden »**, à côté de « Jetzt » (ordre du Chef, 25.12. vers 22:30) : à l'ouverture, `filmStrom.js` lit une fois les 5 dernières heures par la même porte, 0,4 s après le premier dessin. Un appui : chaque geste réel rejoue à son endroit en 60 à 85 secondes, vite quand il n'y a rien, puis la ville continue en direct. Pause, curseur sur ces 5 heures, « Jetzt » en un appui. Les lignes que l'app note pour elle-même sont comptées (`strom.stumm`), pas jouées ;
+  - rien de neuf depuis 2 minutes : « Seit 14:32 nichts Neues », seulement si le signal du serveur est branché (`zwilling:live_1225`) et la lecture réussie ;
+  - `host/filmZiel.js` : `filmZielSetzen(ms)` juste avant d'ouvrir la ville la pose à cette minute (« In der Stadt ansehen »).
+- **Sans cette clé** : le même bouton existe dans la ville d'avant (`seite/fuenf-alt.js`), avec la « Wiedergabe » qu'elle avait déjà.
+
 **Droits** : la page ne montre que ce que la lecture du profil contient déjà.
 
-**Retour** : `aus`. **Bancs** : `src/modules/planspielFassung/direkt/__tests__/film-schalter-1225.test.js` ; page : `abnahme/test-77-zeitfilm.mjs`, `pruefen-film.mjs`.
+**Retour** : `aus`. **Bancs** : `src/modules/planspielFassung/direkt/__tests__/film-schalter-1225.test.js` ; page : `abnahme/test-77-zeitfilm.mjs`, `test-78-fuenf-stunden.mjs`, `pruefen-film.mjs`.
