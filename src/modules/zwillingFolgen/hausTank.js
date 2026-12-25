@@ -15,7 +15,7 @@ export const geldAus = (v) => { const s = txt(v); return /^\d+(?:[.,]\d+)?$/u.te
 function fahrt(a, weeks) {
   const k = a.schichtId ? schichtKoordinaten(a.schichtId) : null, w = k && L(weeks).find((x) => x.tag === k.tag); if (!w) return null;
   const weg = gegenstandsloseAnfragen({ anfragen: [{ ...a, status: "eingereicht" }], weeks })[0], b = (w.blocks || [])[k.bi], roh = dayDate(w.monday, k.d), tag = roh ? berlinTag(roh) : "", ort = txt(((b || {}).titles || [])[k.d]);
-  const mit = weekEinsaetze(w).filter((p) => p.block === k.bi && p.tag === k.d && txt(p.name) && klein(p.name) !== klein(a.name)).length; return { da: !weg, grund: weg ? txt(weg.grundLabel) : "", tag, ort, mit };
+  const mit = weekEinsaetze(w).filter((p) => p.block === k.bi && p.tag === k.d && txt(p.name) && klein(p.name) !== klein(a.name)).length; return { da: !weg, grund: !weg ? "" : weg.grund === "nicht_erschienen" && (!tag || tag >= berlinTag(new Date())) ? "nicht mehr im Plan eingeteilt" : txt(weg.grundLabel), tag, ort, mit };
 }
 const wann = (f) => [f.tag ? `am ${anzeigeTag(f.tag)}` : "", f.ort ? `nach ${f.ort}` : ""].filter(Boolean).join(" "), ruhig = (satz) => ({ art: "ruhig", satz, schritte: [] });
 const folgen = (zahl, was, satz, mehr = {}) => ({ art: "folgen", zahl, was, loesung: { da: false, satz }, satz: "", teile: [], dazu: [], wer: [], kosten: "", nichtGelesen: [], schritte: [], knopf: "", ...mehr });
@@ -49,6 +49,7 @@ const GESTEN = {
   kf_verloren: (d) => ruhig(`${txt(d.a.name) || "Die Person"} bekommt keine Erinnerung mehr. Es entsteht keine Schuld, der Nachweis über ${euro(+(d.a.betragFreigegeben ?? betragDerAnfrage(d.a)) || 0)} fehlt auf Dauer.`),
   kf_rueck: (d, W) => { const s = konto(W, d.a), b = geldAus(d.betrag); return b == null ? null : ruhig(`„Zurückgezahlt“ schließt den Fall. „Mit Lohn aufgerechnet“ zieht ${euro(b)} vom Lohn ab.${s == null ? "" : ` „Nicht zurückgezahlt“ bucht sie als Schuld aufs Konto, dort stehen dann ${euro(rund(s + b))}.`}`); },
   kf_zuordnung: (d) => { const b = +d.betrag; return b > 0 && txt(d.baustelle) ? ruhig(`${txt(d.baustelle)} trägt danach ${euro(rund((+d.schon || 0) + b))} Kraftstoff${+d.schon > 0 ? ` statt ${euro(+d.schon)}` : ""}.${d.pauschal ? " Der Beleg zählt nicht mehr zu den pauschalen Kosten." : ""}`) : null; },
+  kf_zurueck: (d, W) => { const s = konto(W, d.a), b = geldAus(d.betrag), name = txt(d.a.name) || "Die Person"; return b == null ? null : ruhig(`${name} bekommt eine Nachricht und soll ${euro(b)} zurückzahlen.${s > 0 ? ` Auf dem Kraftstoff-Konto stehen schon ${euro(s)} offen.` : ""}`); },
   kf_fehlt: (d, W) => { const s = konto(W, d.a), b = geldAus(d.betrag); return s == null || b == null ? null : ruhig(`${txt(d.a.name) || "Die Person"} schuldet auf dem Kraftstoff-Konto danach ${euro(rund(s + b))} statt ${euro(s)}.`); },
 };
 export const TANK_GESTEN = Object.freeze(Object.keys(GESTEN));
