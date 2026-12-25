@@ -20,7 +20,7 @@ const folgend = (iso) => iso.every((x, i) => !i || x === berlinTagPlus(iso[i - 1
 
 // ---- was der Satz NICHT ist ---------------------------------------------------------------
 const FRAGT = /\?\s*$|^(?:wer|wie|was|wann|wo|warum|wieso|welche\S*|gibt|hat|haben|ist|sind|kann|können|darf|soll|wird|zeig\S*|öffne)\b/iu;
-const ANDERS = /\b(?:\p{L}*beleg\p{L}*|tank\p{L}*|\p{L}*anfrage\p{L}*|\p{L}*karten?|kilometer|euro|foto\p{L}*|zeile|fahr\p{L}*|abfahrt\p{L}*|autos?|bus|kastenwagen|kombi|fahrzeug\p{L}*|unterkunft\p{L}*|bett|zimmer|haus|wohnung|pension|hotel|gruppe|chat|verteiler|aufgabe\p{L}*|antrag|anträge|urlaub\p{L}*|abwesen\p{L}*|krank\p{L}*|attest|dokument\p{L}*|nachweis\p{L}*|termin\p{L}*|frist\p{L}*|nachricht\p{L}*|bescheid|adresse|material\p{L}*|bagger|rechnung\p{L}*|stundenzettel|abrechnung\p{L}*|lohn\p{L}*|schulung\p{L}*|unterweisung\p{L}*|besprechung|projekt\p{L}*|budget|kunde\p{L}*|vertrag\p{L}*|notier\p{L}*|bericht\p{L}*|liste|favorit\p{L}*|lehre|merk\p{L}*|treffpunkt|ist-?zeit\p{L}*|dass)\b/iu;
+const ANDERS = /\b(?:\p{L}*beleg\p{L}*|tank\p{L}*|\p{L}*anfrage\p{L}*|\p{L}*karten?|kilometer|euro|foto\p{L}*|zeile|fahr\p{L}*|abfahrt\p{L}*|autos?|bus|kastenwagen|kombi|fahrzeug\p{L}*|unterkunft\p{L}*|bett|zimmer|haus|wohnung|pension|hotel|gruppe|chat|verteiler|aufgabe\p{L}*|antrag|anträge|urlaub\p{L}*|abwesen\p{L}*|krank\p{L}*|attest|dokument\p{L}*|nachweis\p{L}*|termin\p{L}*|frist\p{L}*|nachricht\p{L}*|bescheid|adresse|material\p{L}*|bagger|rechnung\p{L}*|stundenzettel|abrechnung\p{L}*|lohn\p{L}*|schulung\p{L}*|unterweisung\p{L}*|besprechung|projekt\p{L}*|budget|kunde\p{L}*|vertrag\p{L}*|notier\p{L}*|bericht\p{L}*|liste|favorit\p{L}*|lehre|merk\p{L}*|treffpunkt|mangel|mängel|abweichung\p{L}*|ist-?zeit\p{L}*|dass)\b/iu;
 const nurPlan = (s) => { const k = ohneGrund(s).satz; return !FRAGT.test(s) && !ANDERS.test(k) && !/:\s\S/u.test(k); };
 const leute = (s, welt) => personenImSatz(s, maVon(welt));
 /** Baustellen im Satz ; das Wort danach (« Bf ») gehört dazu. */
@@ -61,7 +61,7 @@ async function arbzeit(o, weeks, wi, week, zellen, name) {
 const SCHIEB = /^(?:bitte\s+)?(?:pack|setz|steck|tu|stell|schick|hol|nimm|bring|verschieb|versetz|verleg|schieb|zieh)\S*\s/iu, TRAG = /^(?:bitte\s+)?(?:plan|teil|trag|schreib)\S*\s/iu, RAUSWORT = /\b(?:raus|heraus|runter|herunter|weg|frei|ab|aus\s+(?:dem|der))\s*[.!]*$|\b(?:frei|runter)\b/iu;
 const vorOrt = (s, O) => new RegExp(`\\b(?:auf|in|nach|zu|zur|bei)\\s+(?:die\\s+|der\\s+|das\\s+)?(?:baustelle\\s+)?${teile(O)[0].replace(/[.*+?^${}()|[\]\\]/gu, "\\$&")}`, "iu").test(s);
 function istEin(s, welt) {
-  if (!nurPlan(s) || RAUSWORT.test(s) || funktionen(s).some((f) => f.statt)) return false; const k = ohneGrund(s).satz, P = leute(k, welt), O = orte(k, welt); if (O.length !== 1 || !(P.personen.length || P.mehrdeutig.length)) return false; const T = tage(k, new Date()), n = T ? T.iso.length : 0;
+  if (!nurPlan(s) || /(?:^|[^\p{L}])(?:mangel|mängel|abweichung|unfall|schaden|tankbeleg|vorschuss|notiz)(?![\p{L}])/iu.test(s) || RAUSWORT.test(s) || funktionen(s).some((f) => f.statt)) return false; const k = ohneGrund(s).satz, P = leute(k, welt), O = orte(k, welt); if (O.length !== 1 || !(P.personen.length || P.mehrdeutig.length)) return false; const T = tage(k, new Date()), n = T ? T.iso.length : 0;
   if (SCHIEB.test(k)) return vorOrt(k, O[0]); if (TRAG.test(k)) return (n > 1 || P.personen.length > 1 || !/^(?:bitte\s+)?plan/iu.test(k) || !!uhr(k).von) && (vorOrt(k, O[0]) || /\bein\b/iu.test(k)); return P.personen.length > 0 && (n > 0 || !T) && nurFuell(k, P.personen, O);
 }
 async function einLesen(o) {
@@ -82,7 +82,7 @@ async function einLesen(o) {
 }
 
 // ---- 2. frei geben, auch an mehreren Tagen und mehrere Personen -----------------------------
-const FREI = /^(?:bitte\s+)?(?:mach|gib|geb|lass)\S*\s.*\bfrei\b|^(?:bitte\s+)?lass\S*\s.*\b(?:zuhause|zu\s+hause|daheim)\b|^\p{L}+(?:\s\p{L}+)?\s+(?:hat|kriegt|bekommt|macht|soll|kann)\s.*\bfrei\b/iu, RAUS = /^(?:bitte\s+)?(?:(?:nimm|hol\S*|trag\S*|plan\S*|setz\S*|schmeiß|tu)\s.*\b(?:raus|heraus|runter|herunter|aus|weg|aus\s+(?:dem|der)\s+(?:wochen)?(?:plan|schicht))(?:\s+(?:am\s+\p{L}+|heute|morgen|übermorgen))?|(?:zieh|zug)\S*\s.*\bab|(?:streich|entfern|lösch)\S*\s.+)$/iu;
+const FREI = /^(?:bitte\s+)?(?:mach|gib|geb|lass)\S*\s.*\bfrei\b|^(?:bitte\s+)?lass\S*\s.*\b(?:zuhause|zu\s+hause|daheim)\b|^\p{L}+(?:\s\p{L}+)?\s+(?:hat|kriegt|bekommt|macht|soll|kann)\s.*\bfrei\b/iu, RAUS = /^(?!.*\b(?:zugriff|zugang|rechte?|berechtigung)\b)(?:bitte\s+)?(?:(?:nimm|hol\S*|trag\S*|plan\S*|setz\S*|schmeiß|tu)\s.*\b(?:raus|heraus|runter|herunter|aus|weg|aus\s+(?:dem|der)\s+(?:wochen)?(?:plan|schicht))(?:\s+(?:am\s+\p{L}+|heute|morgen|übermorgen))?|(?:zieh|zug)\S*\s.*\bab|(?:streich|entfern|lösch)\S*\s.+)$/iu;
 const freigeben = (s) => /\b(?:zahlung|abschluss|freigabe|bericht|ausgabe|karte|platz|betrag)\b/iu.test(s);
 /** « Gib … frei » heißt meist, eine Sache freizugeben : hier zählen nur Person, Tag und die kleinen Worte dazwischen. */
 const FREI_WORT = /^(?:zuhause|hause|zu|daheim|mach|gib|geb|lass|frei|hat|kriegt|bekommt|soll|kann|den|dem|ganzen?|tag|tage|doch|ja|frau|herrn?|okay|ok|danke)$/iu;

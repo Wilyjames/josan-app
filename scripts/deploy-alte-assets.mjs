@@ -27,7 +27,7 @@ import path from "node:path";
 import process from "node:process";
 import zlib from "node:zlib";
 import { fileURLToPath } from "node:url";
-import { deltaName, deltaDatei, deltaSchreiben, DELTA_AB_BYTES } from "./lib/asset-delta.mjs";
+import { deltaName, deltaDatei, deltaSchreiben, DELTA_AB_BYTES, DELTA_LISTE } from "./lib/asset-delta.mjs";
 
 export const ZIELE = Object.freeze({
   produktion: { basis: "https://josan-cockpit.de", config: "wrangler.jsonc" },
@@ -43,6 +43,11 @@ const NOTIZ = ".alte-assets-uebernommen.json";   // dans dist/ : ce que CE passa
 /** Pur : la clé est-elle « an » dans le texte d'une config wrangler (jsonc) ? */
 export function schalterAusConfig(text) {
   return /"ASSETS_OHNE_LUECKE"\s*:\s*"an"/.test(String(text || ""));
+}
+
+/** Pur : les différences sont-elles à préparer (clé ASSETS_DELTA_1224 de la même config) ? « aus » : liste vide, l'appareil prend le fichier entier. */
+export function deltaAusConfig(text) {
+  return /"ASSETS_DELTA_1224"\s*:\s*"an"/.test(String(text || ""));
 }
 
 /** Pur : la liste BUILD_ASSETS d'un sw.js étampé ; null si absente ou pas étampée. */
@@ -74,24 +79,27 @@ export function deltaStaemmeAusSw(text) {
   try { const l = m && JSON.parse(m[1]); return Array.isArray(l) ? l.filter((x) => typeof x === "string") : []; } catch { return []; }
 }
 
-/** START-DIFFERENZ : écrit `<neuf>.von-<empreinte>.br` pour chaque gros fichier neuf et chaque version reprise. Rend un bilan. */
+const listeSchreiben = (dist, liste) => { const p = path.join(dist, DELTA_LISTE); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, JSON.stringify(liste)); };
+
+/** START-DIFFERENZ : écrit `/delta/<neuf>.von-<empreinte>.gz` pour chaque gros fichier neuf et chaque version reprise, puis leur liste. Rend un bilan. */
 export function differenzen({ dist, neu, karte, gross }) {
-  const da = new Set(gross), brotli = (b) => zlib.brotliCompressSync(b, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 11, [zlib.constants.BROTLI_PARAM_LGWIN]: 24, [zlib.constants.BROTLI_PARAM_SIZE_HINT]: b.length } });
+  const da = new Set(gross), liste = {};
   const alte = new Map(); for (const f of Object.keys(karte)) { const n = deltaName(f); if (n && da.has(n.stamm)) alte.set(n.stamm, [...(alte.get(n.stamm) || []), [f, n.marke]]); }
   const geschrieben = [];
   for (const f of neu) {
     const n = deltaName(f); if (!n || !alte.has(n.stamm)) continue;
     const roh = fs.readFileSync(path.join(dist, f)); if (roh.length < DELTA_AB_BYTES) continue;
-    const ganz = fs.existsSync(path.join(dist, f + ".br")) ? fs.statSync(path.join(dist, f + ".br")).size : zlib.gzipSync(roh).length;
+    const ganz = zlib.gzipSync(roh).length;
     for (const [alt, marke] of alte.get(n.stamm)) {
       const p = path.join(dist, alt); if (!fs.existsSync(p)) continue;
       const vor = fs.readFileSync(p); if (vor.length < roh.length / 3 || vor.length > roh.length * 3) continue;   // même nom, autre fichier
       const kurz = deltaSchreiben(vor, roh); if (kurz.length > roh.length / 3) continue;
-      const d = brotli(kurz);
+      const d = zlib.gzipSync(kurz, { level: 9 });
       if (d.length > ganz * 0.7) continue;   // presque rien de commun : le fichier entier
-      const ziel = deltaDatei(f, marke); fs.writeFileSync(path.join(dist, ziel), d); geschrieben.push(ziel);
+      const ziel = deltaDatei(f, marke); fs.mkdirSync(path.dirname(path.join(dist, ziel)), { recursive: true }); fs.writeFileSync(path.join(dist, ziel), d); geschrieben.push(ziel); (liste[f] = liste[f] || []).push(marke);
     }
   }
+  listeSchreiben(dist, liste);
   return geschrieben;
 }
 
@@ -115,10 +123,11 @@ export function aufraeumen(dist) {
   }
   const g = path.join(dist, GEERBT_DATEI);
   if (fs.existsSync(g)) fs.rmSync(g);
+  fs.rmSync(path.join(dist, path.dirname(DELTA_LISTE)), { recursive: true, force: true }); listeSchreiben(dist, {});   // les différences d'une autre cible ; la liste reste là, vide
 }
 
 /** Le passage entier. `holen` = fetch (injecté pour le banc). Rend un compte rendu. */
-export async function uebernehmen({ dist, basis, holen = globalThis.fetch, log = () => {} }) {
+export async function uebernehmen({ dist, basis, holen = globalThis.fetch, log = () => {}, delta = true }) {
   const assetsDir = path.join(dist, "assets");
   const notiz = path.join(dist, NOTIZ);
   aufraeumen(dist);   // 1)
@@ -150,9 +159,9 @@ export async function uebernehmen({ dist, basis, holen = globalThis.fetch, log =
     geholt.push(f);
   };
   await Promise.all(Array.from({ length: 6 }, async () => { while (reihe.length) await einer(reihe.shift()); }));
-  const deltas = differenzen({ dist, neu, karte, gross });
+  const deltas = delta ? differenzen({ dist, neu, karte, gross }) : [];
   fs.writeFileSync(path.join(dist, GEERBT_DATEI), JSON.stringify(karte, null, 0));
-  fs.writeFileSync(notiz, JSON.stringify([...geholt, ...deltas]));
+  fs.writeFileSync(notiz, JSON.stringify(geholt));
   log(`✓ alte Assets : ${geholt.length} repris (${Object.keys(karte).length} au total sur ${MAX_GENERATIONEN} générations, ${DELTA_GENERATIONEN} pour les gros), ${fehlt.length} introuvables, ${deltas.length} différences`);
   return { geholt, fehlt, karte, deltas };
 }
@@ -162,11 +171,12 @@ if (istHaupt) {
   const ziel = ZIELE[process.argv[2]];
   if (!ziel) { console.error("deploy-alte-assets : cible attendue produktion|staging"); process.exit(1); }
   const racine = process.cwd();
-  if (!schalterAusConfig(fs.readFileSync(path.join(racine, ziel.config), "utf8"))) {
+  const config = fs.readFileSync(path.join(racine, ziel.config), "utf8");
+  if (!schalterAusConfig(config)) {
     aufraeumen(path.join(racine, "dist"));
     console.log("deploy-alte-assets : ASSETS_OHNE_LUECKE = aus (" + ziel.config + ") — rien n'est repris.");
   } else {
-    uebernehmen({ dist: path.join(racine, "dist"), basis: ziel.basis, log: console.log })
+    uebernehmen({ dist: path.join(racine, "dist"), basis: ziel.basis, log: console.log, delta: deltaAusConfig(config) })
       .catch((e) => { console.error("deploy-alte-assets : " + (e && e.message || e)); process.exit(1); });
   }
 }

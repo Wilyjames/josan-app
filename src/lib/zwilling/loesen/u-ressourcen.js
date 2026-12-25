@@ -6,7 +6,9 @@
 //  An Lexoffice geht von hier nichts.
 // ============================================================
 const txt = (v) => String(v == null ? "" : v).trim(), n1 = (n, ein, viele) => (n === 1 ? ein : viele(n));
-export const teile = (d) => { const m = /^([a-zäöü-]+):([\s\S]+)$/u.exec(txt(d && typeof d === "object" ? d.id : d)); return m ? { art: m[1], id: m[2] } : { art: "", id: "" }; };
+/** Dieselbe Sache unter ihrem Signal : « stoerungen:schirm:artikel:<id> », « stoerungen:kompass:bestand_niedrig:<id> », « voraus:kompass:fahrzeug_tuev_laeuft_ab:<id> » (JUMEAU-3, 25.12.). */
+const KOMPASS = { bestand_niedrig: "artikel", fahrzeug_tuev_laeuft_ab: "fahrzeug" }, ohneSignal = (t) => { const s = t.replace(/^(?:stoerungen|voraus):/u, ""), k = /^kompass:([a-z_]+):([\s\S]+)$/u.exec(s); return k && KOMPASS[k[1]] ? `${KOMPASS[k[1]]}:${k[2]}` : s.replace(/^schirm:/u, ""); };
+export const teile = (d) => { const m = /^([a-zäöü-]+):([\s\S]+)$/u.exec(ohneSignal(txt(d && typeof d === "object" ? d.id : d))); return m ? { art: m[1], id: m[2] } : { art: "", id: "" }; };
 const art = (...a) => (d) => a.includes(teile(d).art), mit = (a, re) => (d) => a.includes(teile(d).art) && (!txt(d && d.grund) || re.test(d.grund)), ohne = (a, re) => (d) => a.includes(teile(d).art) && !(txt(d && d.grund) && re.test(d.grund));
 const args = (dinge, { eingabe = "" } = {}) => ({ dinge: dinge.map((d) => d.id), namen: Object.fromEntries(dinge.filter((d) => txt(d.name)).map((d) => [d.id, txt(d.name)])), eingabe });
 const satz = (s) => () => s, leute = (dinge) => new Set(dinge.flatMap((d) => (d.leute && d.leute.length ? d.leute : d.namen || []))).size;

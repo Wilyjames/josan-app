@@ -33,6 +33,9 @@ const MUSTER = [
   ["T", /(?:\+\d{1,3}[\s/-]?)?(?:\(?0\d{2,5}\)?[\s/-]?)\d{3,}(?:[\s/-]?\d{2,})+/g],
 ];
 
+/** S5 24.12.2026 : « Cleo kriegt ab Januar 19,50 » : deux chiffres après la virgule, sans unité, c'est un montant. */
+const BETRAG_OHNE = /(^|\s)(\d{1,5},\d{2})(?![\d.,:])(?!\s*(?:%|uhr|std|stunden?|h\b|km|kilometer|liter|l\b|meter|m\b|t\b|tonnen|kg|tage?|prozent|mann))(?=$|[\s?!.;])/giu;
+
 /**
  *  La phrase, sans ce qui est à la maison.
  *  @param text    la phrase de l'utilisateur
@@ -54,6 +57,7 @@ export function pseudonymisieren(text, woerter = null) {
     return j;
   };
   for (const [art, re] of MUSTER) t = t.replace(re, (m) => jetonFuer(art, m));
+  t = t.replace(BETRAG_OHNE, (_m, vor, zahl) => vor + jetonFuer("G", `${zahl} €`));
 
   const w = woerter || {};
   const namen = [];
