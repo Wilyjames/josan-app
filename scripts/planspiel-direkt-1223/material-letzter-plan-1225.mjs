@@ -10,8 +10,9 @@ async function welt(db) {
   const w = unpackWeek(await hol("plan:week:" + wochenTag(MONTAG))), k = w.blocks.find((b) => b.pers.length > 2); w.tag = ALT_TAG; w.monday = typeof w.monday === "string" && w.monday.length > 10 ? new Date(Date.parse(w.monday) - 42 * 864e5).toISOString() : ALT; w.blocks = [k];
   for (let d = 0; d < 7; d++) { const an = d < 2; k.titles[d] = an ? ORT : ""; Object.assign(k.days[d], { uhrzeit: an ? "07:00-15:00" : "", status: an ? "Erfolgreich" : "", sid: an ? `zs-alt-${d}` : "" }); for (const p of k.pers) { const z = p.perDay[d]; if (an && z.gemeldet) z.abgerechnet = z.gemeldet; if (!an) Object.assign(z, { gemeldet: "", abgerechnet: "", maId: "" }); } }
   k.mat = [0, 1].map((tag) => ({ tag, name: "Leitbake (Übung)", menge: "10", einheit: "Stk", status: "auf Baustelle", standort: ORT })); await db.query("insert into public.app_state (key, value, version) values ($1, $2, 1) on conflict (key) do update set value = excluded.value", ["plan:week:" + ALT_TAG, JSON.stringify(packWeek(w))]);
+  await db.query("delete from public.plan_wochen where tag = $1", [ALT_TAG]);   // sinon la table garde la semaine du monde de banc et passe devant
   const geplant = Object.fromEntries([0, 1].map((d) => [d, k.pers.map((p) => p.perDay[d].maId).filter(Boolean)])), chef = (await db.query("select id from public.profiles where drole = 'chefin' limit 1")).rows[0];
-  await db.query("insert into public.event_log (am, typ, domaene, aktion, ref_text, akteur, akteur_name, rolle, nachher, payload, quelle_key) values ($1, 'plan.schichten_angelegt', 'plan', 'schichten_angelegt', $2, $3, 'Bank (Übung)', 'chefin', $4::jsonb, $5::jsonb, 'verlauf')", [`${plus(-45)}T09:00:00.000Z`, ALT_TAG, chef ? chef.id : null, JSON.stringify(ORT), JSON.stringify({ nachher: ORT, details: { woche: ALT_TAG, block: 0, neu: [0], zielPlan: "B", ueber: "zwilling", uhrzeit: "07:00-15:00", tage: [0, 1], geplant } })]);
+  await db.query("insert into public.event_log (am, typ, domaene, aktion, ref_text, akteur, akteur_name, rolle, nachher, payload, quelle_key) values ($1, 'plan.schichten_angelegt', 'plan', 'schichten_angelegt', $2, $3, 'Bank (Übung)', 'chefin', $4, $5::jsonb, 'verlauf')", [`${plus(-45)}T09:00:00.000Z`, ALT_TAG, chef ? chef.id : null, ORT, JSON.stringify({ details: { woche: ALT_TAG, block: 0, neu: [0], zielPlan: "B", ueber: "zwilling", uhrzeit: "07:00-15:00", tage: [0, 1], geplant } })]);
 }
 const bank = await bankStarten({ karte: arg("karte"), dist: arg("dist"), an: ["zwilling:ziel_drei_plaene_1224", "zwilling:ein_gedaechtnis_1224"], weltFertig: welt }), db = bank.db;
 /** Le matériel de ce chantier dans les semaines à venir. */
@@ -36,8 +37,10 @@ async function ja(s, name, spaeter = false) {
 }
 const zurueck = async (s, name) => { const p = s.page; await p.click("[data-zurueck]"); await p.waitForSelector('[data-getan="zurueck"], [data-fehler]', { timeout: 60000 }); await s.ruhig(8000); await bild(s, name); const f = await p.$("[data-fehler]"); return f ? f.textContent() : ""; };
 try {
-  const s = await zurSeite(), p = s.page, karte = await ja(s, "material", true); ok("die Karte nennt das Material des letzten eigenen Plans", /10 Stk Leitbake/.test(karte));
+  const s = await zurSeite(), p = s.page;
+  const karte = await ja(s, "material", true); ok("die Karte nennt das Material des letzten eigenen Plans", /10 Stk Leitbake/.test(karte));
   let m = []; for (let i = 0; i < 60 && !m.length; i++) { m = await matNeu(); await warte(500); } ok("nach dem Ja steht es in der neuen Woche, im Server nachgelesen", m.length > 0 && m.every((x) => /Leitbake \(Übung\)\|10$/.test(x) && x.startsWith(ORT)), m.join(" · "));
+  const echt = (await db.query("select nachher from public.event_log where aktion = 'schichten_angelegt' order by am desc limit 1")).rows[0]; ok("ein echtes Ja schreibt die Baustelle genauso ins Verlauf wie die Probe", !!echt && echt.nachher === ORT, echt && echt.nachher);
   const f = await zurueck(s, "material-3-zurueck"); for (let i = 0; i < 60 && m.length; i++) { m = await matNeu(); await warte(500); } ok("Rückgängig: nichts bleibt", !f && !m.length, f || m.join(" · ")); void p;
 } catch (e) { ok("la sonde va au bout", false, String(e.stack || e).slice(0, 700)); } finally { await bank.zu().catch(() => {}); }
 console.log(rot ? `${rot} ROT` : "ALLES GUT"); process.exit(rot ? 1 : 0);
