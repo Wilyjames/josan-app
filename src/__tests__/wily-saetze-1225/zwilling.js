@@ -106,4 +106,9 @@ export default [
   ["chefin", "Übersetz für Linus »Zaun fehlt« und schick es Linus gleich.", "g:uebersetzen"],
   ["chefin", "Übersetz Cleo die Ansage zur Glätte, und Bruno auch.", "g:uebersetzen"],
   ["chefin", "schik linus: bus steht vor der tür", "nachricht-senden"],
+  ["chefin", "schreib in die gruppe tanken dass die karte gesperrt ist", "g:chatgruppe_schreiben"],
+  ["projektmanager", "Hol noch den Linus in die Gruppe Projekt Übung Zwei.", "g:chatgruppe_leute"],
+  ["chefin", "schmeiß linus aus der gruppe lager", "g:chatgruppe_leute"],
+  ["chefin", "Stell das Dispo-Team stumm", "g:chat_stumm"],
+  ["kraftstoff", "aufgabe belege november kann weg, hat sich erledicht, war doppelt", "g:aufgabe_weg"],
 ];
