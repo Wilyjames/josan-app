@@ -120,9 +120,10 @@ describe("② clé AUS et droits", () => {
   });
 });
 
+const WAGEN = ["fz-1", "fz-2", "fz-3", "fz-5"].map((id) => ({ id }));   // un véhicule supprimé ou stillgelegt n'a plus de panne ouverte (20261224005500)
 describe("③ panne", () => {
   it("panne ouverte → un fait par véhicule ; erledigt, supprimée ou id illisible → rien", async () => {
-    await kv("state:fuhrpark", { fahrzeuge: [], ereignisse: [
+    await kv("state:fuhrpark", { fahrzeuge: WAGEN, ereignisse: [
       { id: "p1", fahrzeugId: "fz-1", typ: "panne", panneStatus: "gemeldet", createdAt: plus(-60) },
       { id: "p1b", fahrzeugId: "fz-1", typ: "panne", panneStatus: "geschaetzt", createdAt: plus(-30) },
       { id: "p2", fahrzeugId: "fz-2", typ: "panne", panneStatus: "erledigt", createdAt: plus(-60) },
@@ -138,14 +139,14 @@ describe("③ panne", () => {
     expect((await fakten()).length).toBe(1);   // pas de doublon
   });
   it("toutes les pannes erledigt → fermé ; une panne déclarée après la fermeture → rouvert", async () => {
-    await kv("state:fuhrpark", { fahrzeuge: [], ereignisse: [
+    await kv("state:fuhrpark", { fahrzeuge: WAGEN, ereignisse: [
       { id: "p1", fahrzeugId: "fz-1", typ: "panne", panneStatus: "erledigt", createdAt: plus(-60) },
       { id: "p1b", fahrzeugId: "fz-1", typ: "panne", panneStatus: "erledigt", createdAt: plus(-30) }] });
     expect((await ticken(plus(30))).geschlossen).toBe(1);
     expect((await fakten())[0]).toMatchObject({ offen: false, zu: true });
     await ticken(plus(45));   // rien de neuf : reste fermé
     expect((await fakten())[0]).toMatchObject({ offen: false, zu: true });
-    await kv("state:fuhrpark", { fahrzeuge: [], ereignisse: [{ id: "p9", fahrzeugId: "fz-1", typ: "panne", panneStatus: "gemeldet", createdAt: plus(50) }] });
+    await kv("state:fuhrpark", { fahrzeuge: WAGEN, ereignisse: [{ id: "p9", fahrzeugId: "fz-1", typ: "panne", panneStatus: "gemeldet", createdAt: plus(50) }] });
     await ticken(plus(60));
     expect(await fakten()).toEqual([expect.objectContaining({ id: "ereignis:panne:fahrzeug:fz-1", offen: true, zu: false })]);
   });
@@ -154,12 +155,12 @@ describe("③ panne", () => {
 describe("④ matériel défectueux", () => {
   it("retour ou dommage « defekt » des 7 derniers jours → un fait par article ; transfert, ancien, autre état → rien", async () => {
     await kv("state:material", { artikel: [], bewegungen: [
-      { id: "b1", artikelId: "art-1", typ: "rueckgabe", zustand: "defekt", ts: plus(-24 * 60) },
-      { id: "b2", artikelId: "art-1", typ: "schaden", zustand: "defekt", ts: plus(-60) },
-      { id: "b3", artikelId: "art-2", typ: "rueckgabe", zustand: "defekt", quelle: "transfer", ts: plus(-60) },
-      { id: "b4", artikelId: "art-3", typ: "rueckgabe", zustand: "defekt", ts: plus(-10 * 24 * 60) },
-      { id: "b5", artikelId: "art-4", typ: "rueckgabe", zustand: "einsatzbereit", ts: plus(-60) },
-      { id: "b6", artikelId: "art-5", typ: "schaden", zustand: "defekt", ts: plus(-60) }] });
+      { id: "b1", artikelId: "art-1", typ: "rueckgabe", menge: 1, zustand: "defekt", ts: plus(-24 * 60) },
+      { id: "b2", artikelId: "art-1", typ: "schaden", menge: 1, zustand: "defekt", ts: plus(-60) },
+      { id: "b3", artikelId: "art-2", typ: "rueckgabe", menge: 1, zustand: "defekt", quelle: "transfer", ts: plus(-60) },
+      { id: "b4", artikelId: "art-3", typ: "rueckgabe", menge: 1, zustand: "defekt", ts: plus(-10 * 24 * 60) },
+      { id: "b5", artikelId: "art-4", typ: "rueckgabe", menge: 1, zustand: "einsatzbereit", ts: plus(-60) },
+      { id: "b6", artikelId: "art-5", typ: "schaden", menge: 1, zustand: "defekt", ts: plus(-60) }] });
     await ticken();
     const m = (await fakten()).filter((x) => x.herkunft === "material_defekt");
     expect(m.map((x) => x.objekt_ref)).toEqual(["art-1", "art-5"]);
@@ -172,10 +173,16 @@ describe("④ matériel défectueux", () => {
     await ticken(plus(30));
     expect((await fakten()).find((x) => x.objekt_ref === "art-5")).toMatchObject({ offen: false });
     const S = JSON.parse((await q("select value from public.app_state where key = 'state:material'"))[0].value);
-    S.bewegungen.push({ id: "b7", artikelId: "art-5", typ: "rueckgabe", zustand: "defekt", ts: plus(40) });
+    S.bewegungen.push({ id: "b7", artikelId: "art-5", typ: "rueckgabe", menge: 1, zustand: "defekt", ts: plus(40) });
     await kv("state:material", S);
     await ticken(plus(45));
     expect((await fakten()).find((x) => x.objekt_ref === "art-5")).toMatchObject({ offen: true, zu: false });
+  });
+  it("réparé ou mis au rebut (« defekt erledigt » pour toute la quantité) → le fait se ferme seul ; il en reste une → ouvert", async () => {
+    const S = JSON.parse((await q("select value from public.app_state where key = 'state:material'"))[0].value);
+    S.bewegungen.push({ id: "b8", artikelId: "art-1", typ: "defekt_erledigt", menge: 1, ts: plus(46) }, { id: "b9", artikelId: "art-5", typ: "defekt_erledigt", menge: 2, ts: plus(46) });
+    await kv("state:material", S); await ticken(plus(47)); const offen = async () => (await fakten()).filter((x) => x.herkunft === "material_defekt" && x.offen).map((x) => x.objekt_ref);
+    expect(await offen()).toEqual(["art-1"]); S.bewegungen.push({ id: "b10", artikelId: "art-1", typ: "defekt_erledigt", menge: 1, ts: plus(48) }); await kv("state:material", S); await ticken(plus(49)); expect(await offen()).toEqual([]);
   });
 });
 
