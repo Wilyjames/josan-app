@@ -12,7 +12,10 @@ const kern = { heute: MI, jetzt: M(MI, '12:00'), wk: 'w', p: [0, 1, 2, 3, 4, 5],
   betten: { unterkuenfte: [{ id: 'h', betten: ['Bett 1', 'Bett 2'], name: 'Haus', baustelle: 'Süd', entfernungKm: 3, belegungen: [{ maId: 'p002', von: DI, bis: '', bett: 'Bett 1' }] }] },
   material: { artikel: [{ id: 'g', name: 'Gitter', jeBaustelle: { Nord: 8 }, rueckkehr: [{ ab: M(SA, '00:00'), von: 'Nord' }] }], reservierungen: [{ artikelId: 'g', menge: 4, baustelle: 'Süd', segment: { von: M(DO, '00:00'), bis: M(FR, '00:00') } }] } } };
 const ein = { kern, naechste: null, kmh: 60, puffer: 15, stadt: { ma: ['Anna', 'Ben', 'Cem', 'Dana', 'Emil', 'Fee'].map(n => ({ n })), bs: ['Nord', 'Süd', 'Ost'].map(n => ({ n })), fz: [{ i: 10, k: 0 }, { i: 11, k: 1 }, { i: 12, k: 2 }] },
-  fakten: { fahrten: [{ b: 0, beginn: M(MO, '07:00'), ab: M(MO, '05:30'), fz: null, fahrer: 0, mit: [4] }], ist: [{ p: 0, b: 0, von: M(DI, '07:10'), bis: M(DI, '15:30'), pausen: [[M(DI, '12:00'), M(DI, '12:30')]] }] } };
+  fakten: { fahrten: [{ b: 0, beginn: M(MO, '07:00'), ab: M(MO, '05:30'), fz: null, fahrer: 0, mit: [4] }], ist: [{ p: 0, b: 0, von: M(DI, '07:10'), bis: M(DI, '15:30'), pausen: [[M(DI, '12:00'), M(DI, '12:30')]] }],
+    vorgaenge: [{ id: 'ln:w|0', art: 'ln', name: 'Leistungsnachweis Nord', schritte: [{ ab: M(MO, '15:00'), zustand: 'fehlt', ort: 'bs.0', text: 'fehlt' }, { ab: M(MO, '17:00'), zustand: 'unterwegs', weg: { von: 'bs.0', nach: 'prof.lnb' } }, { ab: M(MO, '17:01'), zustand: 'eingereicht', ort: 'prof.lnb' }, { ab: M(DI, '09:00'), zustand: 'angenommen', ort: 'prof.lnb' }] },
+      { id: 'nachricht:1', art: 'nachricht', name: 'Nachricht vom Büro', schritte: [{ ab: M(DI, '18:00'), zustand: 'unterwegs', weg: { von: 'prof.einsatzleiter', nach: 'ma.1' } }, { ab: M(DI, '18:01'), zustand: 'gelesen', ort: 'ma.1' }] },
+      { id: 'auftrag:1', art: 'auftrag', name: 'Erinnerung', schritte: [{ ab: M('2026-12-20', '08:00'), zustand: 'wartet', ort: 'prof.lnb' }, { ab: M(MI, '08:00'), zustand: 'unbekannt', ort: 'prof.lnb' }] }, { id: 'aufgabe:9', art: 'aufgabe', name: 'später', schritte: [{ ab: M('2027-02-01', '08:00'), zustand: 'offen', ort: 'prof.lnb' }] }] } };
 /* Die Wahrheit, von Hand: je Sache Tag, ab wann, was. Nichts davon kommt aus film-pisten.js. */
 const nacht = 'schlaeft', W = {
   'ma.0': [[MO, '00:00', nacht], [MO, '05:30', 'faehrt', 'ma.0>bs.0'], [MO, '06:30', 'steht', 'bs.0'], [MO, '07:00', 'arbeitet', 'bs.0'], [MO, '15:00', 'faehrt', 'bs.0>ma.0'], [MO, '16:00', 'frei', 'ma.0'], [MO, '23:00', nacht],
@@ -30,6 +33,8 @@ const nacht = 'schlaeft', W = {
   'fg:2026-12-28:0:0': [[MO, '00:00', 'frei'], [MO, '05:30', 'faehrt', 'ma.0>bs.0'], [MO, '06:30', 'frei'], [MO, '15:00', 'faehrt', 'bs.0>ma.0'], [MO, '16:00', 'frei']],
   'lit:h:0': [[MO, '00:00', 'frei'], [DI, '12:00', 'steht'], [DI, '23:00', nacht], ...[MI, DO, FR, SA, SO].flatMap(t => [[t, '06:00', 'steht'], [t, '23:00', nacht]])], 'lit:h:1': [[MO, '00:00', 'frei']],
   'mat:g:0': [[MO, '00:00', 'unbekannt'], [MI, '12:00', 'steht', 'bs.0'], [SA, '00:00', 'frei', 'prof.material']], 'mat:g:1': [[MO, '00:00', 'frei', 'prof.material'], [DO, '00:00', 'steht', 'bs.1'], [FR, '00:00', 'frei', 'prof.material']],
+  'ln:w|0': [[MO, '00:00', 'nicht_da', 'bs.0'], [MO, '15:00', 'fehlt', 'bs.0'], [MO, '17:00', 'unterwegs', 'bs.0>prof.lnb'], [MO, '17:01', 'eingereicht', 'prof.lnb'], [DI, '09:00', 'angenommen', 'prof.lnb']],
+  'nachricht:1': [[MO, '00:00', 'nicht_da', 'prof.einsatzleiter'], [DI, '18:00', 'unterwegs', 'prof.einsatzleiter>ma.1'], [DI, '18:01', 'gelesen', 'ma.1']], 'auftrag:1': [[MO, '00:00', 'wartet', 'prof.lnb'], [MI, '08:00', 'unbekannt', 'prof.lnb']],
   'bs.2': [[MO, '00:00', 'frei'], [SA, '09:00', 'arbeitet'], [SA, '12:00', 'frei'], [SO, '09:00', 'unbekannt'], [SO, '12:00', 'frei']],
 };
 const pisten = P.bauen(ein), je = new Map(pisten.map(p => [p.id, p])), wahr = (id, t) => W[id].filter(x => M(x[0], x[1]) <= t).at(-1), ortT = s => s.ort || s.weg.von + '>' + s.weg.nach;
@@ -40,6 +45,6 @@ let z = 20261225; const zufall = () => (z = (z * 1103515245 + 12345) % 214748364
 for (let i = 0; i < 30; i++) { const t = A + zufall() * (B - A); pruefe(t, new Date(t * 6e4).toISOString()); }
 for (const id in W) for (const w of W[id]) { const t = M(w[0], w[1]); pruefe(t, w[0] + ' ' + w[1]); if (t > A) pruefe(t - .01, 'kurz vor ' + w[0] + ' ' + w[1]); }   // und an jeder Kante, davor und danach
 ja('Emil sitzt am Montag im Auto von Anna', JSON.stringify(P.bei(je.get('ma.4'), M(MO, '06:00')).mit) === '["fz.0"]' && P.bei(je.get('fz.0'), M(MO, '06:00')).mit.join() === 'ma.0,ma.4'); ja('gemessen steht dran', P.bei(je.get('ma.0'), M(DI, '09:00')).quelle === 'gemessen' && P.bei(je.get('ma.0'), M(MI, '09:00')).quelle === 'plan');
-ja('was fehlt, sagt es', pisten.every(p => p.s.every(s => s.zustand !== 'unbekannt' || (s.quelle === 'fehlt' && s.text))));
+ja('was erst später beginnt, hat keine Spur', !je.has('aufgabe:9')); ja('was fehlt, sagt es', pisten.every(p => p.s.every(s => s.zustand !== 'unbekannt' || (s.quelle === 'fehlt' && s.text))));
 let t0 = performance.now(); for (let i = 0; i < 200; i++) { const t = A + zufall() * (B - A); for (const p of pisten) P.bei(p, t); } const ms = (performance.now() - t0) / 200; ja('WELT(t) unter 5 ms, gemessen ' + ms.toFixed(3), ms < 5);
 console.log(fehler.length ? 'ROT\n' + [...new Set(fehler)].slice(0, 25).join('\n') : `grün: 30 Zeitpunkte und jede Kante, ${Object.keys(W).length} Sachen ; WELT(t) ${ms.toFixed(3)} ms`); process.exit(fehler.length ? 1 : 0);

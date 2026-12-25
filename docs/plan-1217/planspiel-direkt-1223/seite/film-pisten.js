@@ -6,6 +6,7 @@
      fakten : was die App festgehalten hat (kern.film), alles darf fehlen
        fahrten [{ tag, b, beginn, ab, fzi | fz, fahrer, mit: [N] }]   ab = Abfahrt laut Fahrgemeinschaft ; fzi = Platz des Fahrzeugs im Fuhrpark (OBJ), fz = K
        ist     [{ p, b, von, bis, pausen?: [[von, bis]] }]           gemessene Arbeitszeit
+       vorgaenge [{ id, art, name, schritte: [{ ab, zustand, ort | weg, text }] }]   Leistungsnachweis (ln), Nachricht, Aufgabe, Auftrag des Zwillings. Vor dem ersten Schritt: 'nicht_da', die Figur ist nicht zu sehen
    Regeln: Abwesenheit geht vor Plan. Gemessen geht vor Plan. Was niemand eingetragen hat, heißt 'unbekannt' mit quelle 'fehlt' und einem Satz ; nichts wird geraten.
      Nacht = 23 bis 6 Uhr (die Nachtzeit des Arbeitszeitgesetzes): wer dann nicht eingeteilt ist, schläft, im Bett der Unterkunft oder zu Hause.
      Fahrzeit = Abfahrt der Fahrgemeinschaft ; sonst Entfernung der App durch ihr Tempo ; sonst fehlt sie. Der Rückweg dauert so lange wie der Hinweg. */
@@ -156,6 +157,12 @@ const PISTEN = (() => {
         const q = band(VON), ort = 'bs.' + b, l = D.res.filter(z => z.a === id && z.b === b).sort((x, y) => x.von - y.von), stk = n => `${n} Stück`; if (da) { q.zu(Math.min(kern.jetzt, BIS), { zustand: 'unbekannt', ort, quelle: 'fehlt', text: `Seit wann es in ${bn(b)} ist, ist nicht gelesen` }); q.zu(Math.min(Math.max(da.zu, kern.jetzt), BIS), { zustand: 'steht', ort, quelle: 'gemessen', text: `${stk(da.n)} in ${bn(b)}, laut Material` }); }
         for (const z of l) { q.zu(Math.min(z.von, BIS), { zustand: 'frei', ort: 'prof.material', quelle: 'plan', text: 'im Lager' }); q.zu(Math.min(z.bis, BIS), { zustand: 'steht', ort, quelle: 'plan', text: `${stk(z.n)} für ${bn(b)} reserviert` }); } q.zu(BIS, { zustand: 'frei', ort: 'prof.material', quelle: 'plan', text: 'im Lager' }); aus.push({ id: `mat:${id}:${b}`, art: 'material', name: `${a.name || 'Material'}, ${bn(b)}`, s: q.s });
       }
+    }
+    /* ---------- Leistungsnachweise, Nachrichten, Aufgaben, Aufträge des Zwillings: jeder Schritt mit der Uhrzeit, die in der App steht ; der letzte gilt bis heute und bleibt so stehen ---------- */
+    for (const v of L(D.fk.vorgaenge)) {
+      const l = L(v && v.schritte).filter(x => x && Number.isFinite(x.ab) && !x.ort !== !x.weg).sort((x, y) => x.ab - y.ab); if (!l.length || l[0].ab >= BIS) continue; const q = band(VON), wo = x => (x.weg ? { weg: x.weg } : { ort: x.ort });
+      q.zu(Math.min(l[0].ab, BIS), { zustand: 'nicht_da', ort: l[0].ort || l[0].weg.von, quelle: 'gemessen', text: 'gibt es noch nicht' });
+      l.forEach((x, k) => q.zu(Math.min(k + 1 < l.length ? l[k + 1].ab : BIS, BIS), { zustand: x.zustand, ...wo(x), quelle: x.zustand === 'unbekannt' ? 'fehlt' : 'gemessen', text: x.text || (x.zustand === 'unbekannt' ? 'Die Uhrzeit fehlt' : '') })); aus.push({ id: v.id, art: v.art, name: v.name || '', s: q.s });
     }
     for (const p of aus) p.s = p.s.filter(x => x.bis > VON0 && x.de < BIS0).map(({ _f, fg, ...x }) => ({ ...x, de: Math.max(x.de, VON0), bis: Math.min(x.bis, BIS0) }));
     return aus.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
