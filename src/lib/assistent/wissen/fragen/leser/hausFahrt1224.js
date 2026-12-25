@@ -1,5 +1,6 @@
 // JOSAN · HAUS UND FAHRT, GENAUER (A5, 24.12.2026) : die Fragen des Examens, für die es noch keinen Leser gab. unt-f18 ein Haus im Einzelnen, unt-f19 Nächte, Auslastung und Vergleich, fg-f10 die Fahrten geprüft.
 // « #wort » am Ende des Satzes sagt, was genau gefragt ist (gesprochenHausFahrt1224.js). Wofür es kein Feld gibt, das sagt die Antwort, und sie zeigt die Notiz des Hauses. PUR.
+import { hausFahrtFrage } from "../../../gesprochenHausFahrt1224.js";
 import { belegungAm, monatsKostenAm, vertragStorniert, bettenListe } from "../../../../../modules/unterkunft/logic.js";
 import { unterkunftNaechte, SUCHE_KMH } from "../../../../../modules/unterkunft/buchhaltung.js";
 import { fgAlsFahrten, freiePlaetze } from "../../../../../modules/fahrgemeinschaft/logic.js";
@@ -10,7 +11,9 @@ import { gleicherName } from "../../../../format.js";
 import { satz, zahlWort, zahl, zeitraum, tagWort, datum, plusTage, txt, liste, lebt, einmal, euro, istOrt, istPerson, monatWort, aktive, rueckfrage, nichtGelesen, uhr, schichtenIn } from "../werkzeug.js";
 
 const UK = { view: "unterkunft" }, FG = { view: "fahrgemeinschaft" }, mittag = (iso) => new Date(`${iso}T12:00:00`);
-const was = (x) => (/#([a-z]+)/.exec(txt(x.f.text)) || [])[1] || "";
+/** Ohne « #wort » (das Modell davor ruft « ⇢unt-f18 <Satz> ») sagt es der Satz selbst. */
+const ausSatz = (x) => { const w = { personen: [x.f.person].filter(Boolean), baustellen: [x.f.baustelle].filter(Boolean), haeuser: [x.f.haus].filter(Boolean) }, t = txt(x.f.roh || x.f.text).replace(/^⇢\S+\s*/, ""); return (/#([a-z]+)/.exec(hausFahrtFrage(t, w, "unterkunft") || "") || /#([a-z]+)/.exec(hausFahrtFrage(t, w, "fahrgemeinschaft") || "") || [])[1] || ""; };
+const was = (x) => (/#([a-z]+)/.exec(txt(x.f.text)) || [])[1] || ausSatz(x);
 const klein = (s) => txt(s).toLowerCase(), glatt = (s) => klein(s).replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ß/g, "ss");
 const laufend = (x) => liste(x.q.unterkunft.liste).filter((u) => lebt(u) && !u.archiviert && txt(u.status) !== "Beendet");
 /** Das genannte Haus ; sonst das einzige seiner Art (« die Pension ») ; sonst alle. */

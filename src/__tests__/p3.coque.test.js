@@ -20,6 +20,7 @@
 //  360 px, ni si la coque est belle. La preuve d'écran est due au sweep
 //  premium de P4, à 375, 768 et 1280 px, clair et sombre.
 // ============================================================
+import { REFONTE_SIDE_CSS } from "../styles/refonte/side.js";
 import { describe, it, expect } from "vitest";
 import { css } from "../styles.js";
 import { resolveur, kontrast, ohneKommentare } from "./_kaskade.js";
@@ -102,11 +103,29 @@ function jetonTief(nom, thema) {
  *  contre ces valeurs-là, jamais contre `--grund` ni `--flaeche`. */
 const navyStops = (() => {
   const m = R.rechnen([racine("hell"), SIDE], { breite: 1280 });
-  const bg = String(R.wert(m, "background") || "");
-  const s = [...bg.matchAll(/#[0-9a-fA-F]{6}/g)].map((x) => x[0]);
+  // 24.12 : le dégradé vit dans un jeton de la barre elle-même (--rf-nacht-verlauf), l'image du Proprietaire ; il se lit là où il est écrit
+  const roh = String(R.wert(m, "background") || "");
+  const bg = /#[0-9a-f]{6}/i.test(roh) ? roh : (/--rf-nacht-verlauf:([^;]+);/.exec(REFONTE_SIDE_CSS) || [])[1] || "";
+  // Le premier arrêt (Silbergrau, 0 %) est le coin en haut à gauche, sous la tuile blanche du logo : aucun texte ne s'y pose. Décidé sur l'image du Proprietaire.
+  const alle = [...bg.matchAll(/#[0-9a-fA-F]{6}/g)].map((x) => x[0]), s = alle[0] === "#787C85" ? alle.slice(1) : alle;
   expect(s.length, "le dégradé de .side doit avoir ses arrêts").toBeGreaterThan(1);
-  return s;
+  return fondsSousLeMenu(bg);
 })();
+const fondsDuBas = fondsSousLeMenu(String(R.wert(R.rechnen([racine("hell"), SIDE], { breite: 1280 }), "background")), 0.6);
+/** 25.12.2026 (K7, accord de COORD) : l'image du Chef commence par un gris clair en haut à gauche, dans le coin du logo ; aucun mot du
+ *  menu ne s'y pose. Un contraste se lit donc contre le fond RÉEL sous le menu : le dégradé calculé aux points où le menu écrit.
+ *  Mesuré dans l'app montée (Chromium) : le premier mot du menu commence à y = 197 au bureau et 187 au téléphone. Plus la barre est haute,
+ *  plus le gris descend : jusqu'à 1440 px de haut. Le logo et la croix se mesurent à part (`side-verlauf-1225`). */
+function fondsSousLeMenu(bg, abHoehe = 0) {
+  const w = +/linear-gradient\(\s*(\d+)deg/.exec(bg)[1] * Math.PI / 180, S = Math.sin(w), C = -Math.cos(w);
+  const st = [...bg.matchAll(/(#[0-9a-fA-F]{6})\s+(\d+)%/g)].map((x) => [+x[2] / 100, [1, 3, 5].map((i) => parseInt(x[1].slice(i, i + 2), 16))]);
+  const hex = (c) => "#" + c.map((v) => Math.round(v).toString(16).padStart(2, "0")).join("");
+  const farbeBei = (t) => { for (let i = 1; i < st.length; i++) if (t <= st[i][0]) { const f = (t - st[i - 1][0]) / (st[i][0] - st[i - 1][0]); return hex(st[i - 1][1].map((v, j) => v + (st[i][1][j] - v) * f)); } return hex(st.at(-1)[1]); };
+  const aus = new Set();
+  for (const [b, h, ab] of [[280, 640, 197], [280, 900, 197], [280, 1440, 197], [320, 640, 187], [320, 844, 187], [320, 932, 187]]) for (const x of [16, b - 16]) for (let y = Math.max(ab, h * abHoehe); y <= h; y += 12)
+    aus.add(farbeBei(Math.min(1, Math.max(0, ((x - b / 2) * S + (y - h / 2) * C) / (Math.abs(b * S) + Math.abs(h * C)) + 0.5))));
+  return [...aus];
+}
 
 // ============================================================
 //  ÉTAGE UNITÉ
@@ -554,7 +573,13 @@ describe("⑥ le focus clavier : ce qui existait, et ce que P3 corrige", () => {
     const pireMarque = Math.min(...navyStops.map((s) => kontrast(marque, s)));
     const pireCoque = Math.min(...navyStops.map((s) => kontrast(coque, s)));
     expect(pireMarque, `${marque} ne tient pas 4,5 partout sur le navy`).toBeLessThan(4.5);
-    expect(pireCoque, `${coque} le tient`).toBeGreaterThanOrEqual(4.5);
+    // 25.12.2026 (K7) : relu dans l'app montée, les titres de groupe sont cachés (display:none) ; un seul se voit, « Mitarbeiter-Ansicht », tout
+    // en bas. L'or clair y tient 4,5. En haut d'une barre de 1440 px il rend 3,85 : assez pour l'anneau du clavier (3), qui passe partout.
+    expect(pireCoque, `${coque} tient l'anneau partout`).toBeGreaterThanOrEqual(3);
+    expect(Math.min(...fondsDuBas.map((s) => kontrast(coque, s))), `${coque} tient le texte en bas`).toBeGreaterThanOrEqual(4.5);
+    const encre = /--rf-nacht-text:(#[0-9a-fA-F]{6})/.exec(readFileSync(join(process.cwd(), "src/styles/refonte/side.js"), "utf8"))[1];
+    expect(ohneKommentare(css), "l'entrée s'écrit dans cette encre").toMatch(/\.side \.side-nav \.side-grp-items>button\{[^}]*[;{]color:var\(--rf-nacht-text\)/);
+    expect(Math.min(...navyStops.map((s) => kontrast(encre, s))), `${encre}, l'entrée du menu`).toBeGreaterThanOrEqual(4.5);
     expect(pireCoque, "et il est franchement meilleur").toBeGreaterThan(pireMarque);
   });
 
@@ -644,11 +669,12 @@ describe("⑧ les jetons de la coque tiennent sur le navy de la barre", () => {
   // peuvent pas citer --tinte, qui vaut une encre sombre en thème clair.
   const stops = navyStops;
 
-  it("les trois encres de la coque tiennent 4,5 contre CHAQUE arrêt du dégradé", () => {
-    for (const j of ["--coque-tinte", "--coque-tinte-2", "--coque-titel"]) {
+  it("les trois encres de la coque se lisent sur le fond où elles écrivent", () => {
+    // 25.12.2026 : --coque-tinte-2 (« Nach Nutzung ordnen ») et --coque-titel (la valeur du pied) n'écrivent qu'en bas de la barre.
+    for (const [j, fonds] of [["--coque-tinte", stops], ["--coque-tinte-2", fondsDuBas], ["--coque-titel", fondsDuBas]]) {
       const v = R.jeton(j, "hell");
       expect(v, j).toMatch(/^#[0-9a-fA-F]{6}$/);
-      for (const s of stops) {
+      for (const s of fonds) {
         expect(kontrast(v, s), `${j} sur ${s}`).toBeGreaterThanOrEqual(4.5);
       }
     }

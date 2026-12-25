@@ -141,6 +141,7 @@ const REGELN = [
   ["PSA KAPUTT/FEHLT/NEU", "BRAUCH WILL NEU KAPUTT FEHLT ZEIG AUTO MAT NIMM KRIEG BEKOMM", (x) => stueck(x), melden],
   ["MAT KAPUTT", "FEHLT LAUF NEU BRAUCH ARBEIT WILL WEITER", () => "Das Gerät ist kaputt", melden], ["MAT FEHLT/NEU/NIMM", "BAU BRAUCH WILL NEU ZEIG WANN KOMM VIEL KAPUTT ARBEIT FEHLT KRIEG BUERO TANK", () => "Hier fehlt Material", melden], ["MAT BRAUCH", "BAU WILL VIEL", () => "Hier fehlt Material", melden],
   ["PSA BRAUCH/WILL", "NEU", (x) => (x.frage ? null : stueck(x)), melden], ["PSA WETTER", "BRAUCH WILL KRIEG", (x) => stueck(x), melden],
+  ["PSA WANN", "KOMM NEU WART KRIEG BRAUCH OK", (x) => (x.da.has("ARBEIT") || x.da.has("NIMM") ? null : "Wurde mein Antrag genehmigt?"), frage],
   ["PSA", "WAS WELCH BRAUCH WILL NIMM ARBEIT SCHICHT BAU OK LAUF MAT", (x, z) => (WM(z) ? null : `Welche PSA brauche ich${am(z)}?`), frage], ["NIMM", "WAS WELCH BRAUCH WILL PSA MAT ARBEIT SCHICHT", (x, z) => (WM(z) ? null : `Welche PSA brauche ich${am(z)}?`), frage],
   ["WETTER WEITER", "ARBEIT SCHICHT BAU FERTIG AUTO", () => "Arbeiten wir bei Regen weiter?", frage],
   ["PAUSE", "WANN BIS VIEL OK WO", (x) => (x.frage ? "Wann habe ich Pause?" : "Wir machen jetzt Pause"), frage, true],
@@ -159,7 +160,7 @@ const REGELN = [
   ["LOS", "WANN FAHREN AUTO BAU", (x, z) => `Wann fahren wir${am(TAG(z) || "morgen")} los?`, frage], ["WANN FAHREN", "", (x, z) => `Wann fahren wir${am(TAG(z) || "morgen")} los?`, frage],
   ["AUTO WELCH/WAS/WO", "FAHREN KRIEG WILL RUF WAS ZEIG", (x, z) => `Welches Auto habe ich${am(TAG(z))}?`, frage], ["MAT WELCH/VIEL", "KRIEG WAS", () => "Welches Material habe ich?", frage],
   ["SCHLAF", "WO WELCH WAS ZEIG BAU ADRESSE UNTERWEGS", (x, z) => `Wo schlafe ich${am(TAG(z) || "heute")}?`, frage],
-  ["FREI WANN/NAECHST", "NAECHST WANN WELCH", (x, z) => (z ? `Habe ich ${z} frei?` : "Wann habe ich wieder frei?"), frage], ["FREI", "ARBEIT", (x, z) => (z ? `Habe ich ${z} frei?` : "Wann habe ich wieder frei?"), frage],
+  ["FREI WANN/NAECHST", "NAECHST WANN WELCH", (x, z) => (z ? (x.da.has("ARBEIT") && !WM(z) ? `Muss ich ${z} arbeiten?` : `Habe ich ${z} frei?`) : "Wann habe ich wieder frei?"), frage], ["FREI", "ARBEIT", (x, z) => (z ? (x.da.has("ARBEIT") && !WM(z) ? `Muss ich ${z} arbeiten?` : `Habe ich ${z} frei?`) : "Wann habe ich wieder frei?"), frage],
   ["SCHICHT NAECHST", "WANN WO KRIEG", () => "Wann ist meine nächste Schicht?", frage], ["ARBEIT NAECHST WANN", "", () => "Wann ist meine nächste Schicht?", frage],
   ["BIS", "ARBEIT SCHICHT BAU FERTIG SCHLAF", (x, z) => `Wie lange muss ich${am(TAG(z) || "heute")} arbeiten?`, frage], ["FERTIG WANN", "ARBEIT", (x, z) => `Wie lange muss ich${am(TAG(z) || "heute")} arbeiten?`, frage],
   ["ANFANG", "WANN ARBEIT SCHICHT WAS BAU", (x, z) => `Wann fange ich${am(TAG(z) || "morgen")} an?`, frage], ["WANN ARBEIT/SCHICHT/KOMM/LAUF", "ARBEIT SCHICHT KOMM LAUF BAU", (x, z) => (z || !x.da.has("KOMM") ? `Wann fange ich${am(TAG(z) || "morgen")} an?` : null), frage],
@@ -252,6 +253,8 @@ function eins(ganz) {
   const vonSich = (meldung) => (!andere || vonMir(x) || (da.has("WILL") && (da.has("FREI") || da.has("URLAUB"))) || da.has("MITWEM") || da.has("WER")) && (!(meldung ? x.fremdOrt.some((i) => i < 2) : x.fremd.length) || ICH[x.l].test(`${flach(roh)} ${x.w.join(" ")}`)); if (da.has("SONST") && !da.has("URLAUB") && !da.has("FREI")) return null; da.delete("SONST"); if (x.zeit.includes("gestern") && ["SPAET", "NKOMM", "FREI", "ORT", "FERTIG"].some((k) => da.has(k)) && !da.has("GEARB")) return x.frage ? null : NICHTS;
   if (da.has("UEBER") && da.has("URLAUB") && x.frage) return null;
   if (da.has("KRANK") && (!x.frage || (/^(?:ich )?(?:bin|bleibe?) (?!ich\b)/u.test(flach(roh)) && !/\?\s*$/u.test(String(roh))))) { const bis = krankBis(roh, x); if (bis) return bis.includes("|") ? `Ich bin krank von ${bis.replace("|", " bis ")}` : `Ich bin krank bis ${bis}`; }
+  if (da.has("NACHWEIS") && da.has("KRANK") && x.frage && !/\bkrank/u.test(x.roh)) return "Läuft ein Nachweis von mir ab?";   // « arzt g25 muss ich wieder? » : die Untersuchung, keine Krankheit
+  if (x.frage || /\b(?:oder|noch)\b/u.test(x.roh)) { if (/\b(?:hab\w*|schlussel|werkzeug|gerat)\b.*\bnoch\b.*\bbei mir\b/u.test(x.roh)) return "Welches Material habe ich noch?"; if (/\bpausen?\b.*\b(?:abgezogen|abzug|abziehen|zieht)\b/u.test(x.roh)) return "Wird die Pause abgezogen?"; }
   const wieGeht = WIE_GEHT.test(flach(roh)); let best = null; const z = x.zeit.find((t) => t !== "heute") || x.zeit[0] || "";
   for (const r of REGELN) {
     if ((wieGeht && r.art === melden) || !r.noetig.every((g) => g.some((k) => da.has(k)))) continue; const zusatz = [...da].filter((k) => !r.darf.has(k)); if (zusatz.some((k) => SCHWER.includes(k))) continue; let kosten = zusatz.reduce((s, k) => s + (LEICHTGEWICHT.has(k) ? 1 : /^(?:URLAUB|VOR|LOHN|NACHTZ)$/u.test(k) ? 3 : 2), 0); if (!r.zahl && x.zahlen.length > 1) kosten += 1; if (r.art === frage && !x.frage && r.noetig.length === 1 && !z) kosten += 0.5; if (r.art === melden && x.frage && !["VOR", "URLAUB"].some((k) => da.has(k))) kosten += 1.5;

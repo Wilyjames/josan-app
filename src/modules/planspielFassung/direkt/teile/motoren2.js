@@ -1,4 +1,5 @@
 // Moteurs 6 à 8 : Kommt, Kosten, Gelernt (script d'origine : ausfuhr/f/motoren2.js, et le nettoyage de « gelernt » de motoren3.js).
+import { mitUnterkunft } from '../form/ukMass.js'
 import { berlin } from '../kontext.js'
 import { standSatz } from '../hilfe/luecke.js'
 import { GLIED, de, gelesen, isoAus, kopfVon, liste, mehrzahl, namenVon, objekte, ohneEuro, plus, rund, schichtenDerWoche, std, wannVon, wochenStand } from '../motoren/hilfen.js'
@@ -49,10 +50,10 @@ async function einsaetze(K, { Q, EIN, WO, index }) {
 }
 
 export const teil = {
-  name: 'motoren2', braucht: ['WERTE', 'MOTORENZ'], gern: ['ST', 'BAU', 'WO', 'HEUTEROT', 'MOTM', 'WIRT', 'MOTLES', 'Q', 'EIN'], liefert: ['MOTTEIL2'], tabellen: ['uhr'],
+  name: 'motoren2', braucht: ['WERTE', 'MOTORENZ'], gern: ['ST', 'BAU', 'WO', 'HEUTEROT', 'MOTM', 'WIRT', 'MOTLES', 'Q', 'EIN', 'SAKRA'], liefert: ['MOTTEIL2'], tabellen: ['uhr'],
   async rechne(K) {
     const [{ berlinTeile, berlinMinuten }, PR, SP, LERN, { betraegeSicht }] = await Promise.all([import('../../../v2/kern/zeit.js'), import('../../../planspiel1215/host/plan1222/optimum/prognose.js'), import('../../../signale1216/signalPlan.js'), import('../../../planspiel1215/lesen/lernen1221.js'), import('../../../planspiel1215/host/wirtschaftGeld1222.js')])
-    const [ST, BAU, WO, HEUTEROT, MOTM, WIRT, MOTLES0, Q, EIN] = teil.gern.map((n) => (K.werte.has(n) ? K.werte.get(n) : null)), MOTLES = MOTLES0 || {}, SO = MOTM && MOTM.stoerungen, { heute } = K, kopf = kopfVon(K), wann = wannVon(berlinTeile), { bauId } = namenVon({ BAU, ST, montag: K.montag })
+    const [ST, BAU0, WO, HEUTEROT, MOTM, WIRT, MOTLES0, Q, EIN, SAKRA] = teil.gern.map((n) => (K.werte.has(n) ? K.werte.get(n) : null)), BAU = mitUnterkunft(BAU0, SAKRA), MOTLES = MOTLES0 || {}, SO = MOTM && MOTM.stoerungen, { heute } = K, kopf = kopfVon(K), wann = wannVon(berlinTeile), { bauId } = namenVon({ BAU, ST, montag: K.montag })
 
     // 6 · Was kommt auf uns zu?
     const F = fristenAus(BAU), jm = Math.floor(K.jetzt / 60000), E = await einsaetze(K, { Q, EIN, WO, index: MOTLES0 && MOTLES0.index }), tagEnde = berlinMinuten(plus(heute, 1), '00:00')

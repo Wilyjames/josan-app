@@ -61,7 +61,7 @@ const formen = async () => q("select p.proname, l.lanname, p.provolatile, p.pros
 
 beforeAll(async () => {
   db = (await weltBauen({ log: () => {} })).db;
-  await db.exec(lies("supabase/rollback/20261224016400_einmal_rechnen_1225_inverse.sql"));   // de même
+  await db.exec(lies("supabase/rollback/20261224016500_ablauf_faecher_1225_inverse.sql")); await db.exec(lies("supabase/rollback/20261224016400_einmal_rechnen_1225_inverse.sql"));   // de même
   await db.exec(lies("supabase/rollback/20261224007300_geld_stufe1_behalten_1224_inverse.sql"));   // 007300 est posée après : son retour d'abord
   await db.exec(lies("supabase/rollback/20261223636000_netz_schutz_urteil_behalten_1223_inverse.sql"));   // 636000 est posée après : son retour d'abord
   for (const i of [...INV].reverse()) await db.exec(i);
