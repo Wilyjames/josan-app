@@ -126,11 +126,12 @@ Regardé en images dans l'app montée, données inventées. Images : captures/pr
 | Donner un point à une personne | JUMEAU-3, l34, e92368f23fa | **OUI** | | peut partir |
 | « Recht fehlt », « Zugang fehlt » dans la ville | JUMEAU-3, l36 | **OUI** avec la feuille du téléphone | « (ohne Namen) » répété quatre fois | dit à JUMEAU-3 |
 | « Ersatz jetzt entscheiden », trois choix | SMART-3, lot 6g, f27fbd6aec3 | **OUI**, 390 clair et sombre | | peut partir |
-| Boutons du Zwilling dans la vraie ville | page ffdc4ef0dd6 + feuille 2f75686bc4a | **OUI**, 360 et 390 : 417 boutons, tous au pouce | refait par moi | à prendre à la construction de la page |
+| Boutons du Zwilling dans la vraie ville | page ffdc4ef0dd6 + feuille 56b6752de30 | **OUI**, 360 et 390 : 417 boutons, tous au pouce | refait par moi | à prendre à la construction de la page |
 | Mots clairs, app du Mitarbeiter | MA-TELEFON, ad509173e54 | **OUI**, 360 et 390, clair et sombre | refait par moi | clé ma:klare_worte_1225 |
 | Les neuf moteurs de la ville, nouveaux noms | JUMEAU-1, ce59f782bb3 | **OUI**, 360 et 390 | Mehrkosten : le bandeau dit « unbekannt », la fenêtre « Kosten vollständig » | dit à JUMEAU-1 |
 | « Person fehlt », tous d'un coup (ville) | SMART-2 lot 25, c84ebe29d4f | **OUI**, 390, avec la feuille du téléphone | l'horloge reste rouge quand la ligne est « erledigt » | dit à SMART-2 |
 | « Einsatz freigeben », avec remplaçants | SMART-2 lot 26, c84ebe29d4f | **pas encore**, 390 | le bouton qui résout est le plus pâle ; un pavé en gras | dit à SMART-2 |
+| Maison de la ville : « Nächster Raum », cinq boutons | LOTS-VILLE d159ea66695 + feuille 56b6752de30 | **OUI** avec la feuille neuve, 360 et 390 | refait par moi | à reprendre à la construction de la page |
 <!-- /Telefon -->
 
 <!-- Büro -->
