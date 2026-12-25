@@ -14,6 +14,8 @@ const MOTN = [
   ['Autopilot-Freigaben', 'Was der Zwilling selbst vorbereitet hat und auf dein Ja wartet.'],
 ];
 ['ziel', 'geht', 'folgen', 'plan', 'halt', 'kommt', 'kosten', 'gelernt', 'selbst'].forEach((id, i) => { const m = RE.m && RE.m[id]; if (m) { m.n = MOTN[i][0]; m.macht = MOTN[i][1]; } });
+/* Der Schalter zwilling:dossier_1225 (DOSSIER-SMART-1225.md): Die App schickt ZUSATZ.dossier1225 === true. DOS.fall() = der Fall, den die Person geöffnet hat, sonst null (der erste Fall der Liste ist keine Wahl). */
+const DOS = (() => { const an = (typeof ZUSATZ !== 'undefined' && ZUSATZ && ZUSATZ.dossier1225) === true; if (an) document.documentElement.classList.add('dos'); let hand = null; return { an, setzen: id => { hand = id || null; }, fall: () => (an && hand && hand === S.fall && hatFall() ? S.fall : null) }; })();
 const RUHE = (() => {
   const Z = typeof ZUSATZ !== 'undefined' && ZUSATZ ? ZUSATZ : {}, an = Z.ruhe === true, T = matchMedia('(max-width:950px)');
   if (an) document.documentElement.classList.add('ruhe');
