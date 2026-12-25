@@ -89,6 +89,7 @@ export function tlAlltag(z) {
 /** Fragen des Teamleiters, die kein Leser fand : sie fangen mit einem Fragewort an und kommen darum vor den Aufträgen. */
 export function tlFrageKlar(s, { namen = [], orte = [] } = {}) {
   const R = (x) => new RegExp(x, "iu"), mit = (l) => { const da = l.filter((n) => n && String(n).split(/\s+/u).some((w) => w.length > 3 && R(`(?:^|\\s)${w.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&")}(?![\\p{L}])`).test(s))); return da.length === 1 ? da[0] : ""; }; let m;
+  if (/^fehl(?:t|en)\s+(?:noch\s+)?(?:material|werkzeug)(?:\s+(?:für|in|auf|bei|am|heute|morgen)(?![\p{L}]).*)?$/iu.test(s)) return `${s[0].toUpperCase()}${s.slice(1)}?`;   // SMART-1 25.12 : eine Frage ohne Fragezeichen ; « uns fehlt Material » bleibt eine Meldung
   if (/^welche\s+(?:leistungs)?nachweise\s+fehlen\s+(?:noch\s+)?(?:von|bei|in)\s+(?:meinem|unserem|dem)\s+team$/iu.test(s)) return "Welche Leistungsnachweise fehlen diese Woche?";
   if ((m = /^was\s+(?:hat|macht|steht)\b.*\b(diese|nächste)\s+woche\b.*\b(?:vor\s+sich|vor|an|geplant)$/iu.exec(s)) && mit(namen)) return `Was hat ${mit(namen)} ${m[1].toLowerCase()} Woche geplant?`;
   if ((m = /^(?:wessen|bei\s+wem\s+läuft\s+die|welche)\s+unterweisung(?:en)?\s+(?:läuft|laufen|muss|müssen)?\s*(?:im\s+(\p{L}+)\s+)?.*\b(?:ab|aus|neu)$/iu.exec(s)) && m[1]) return `Welche Unterweisungen laufen im ${m[1][0].toUpperCase()}${m[1].slice(1).toLowerCase()} ab?`;

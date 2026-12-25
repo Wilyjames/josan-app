@@ -19,7 +19,7 @@ const TEAM = "(?:team|jungs|leuten?|truppe|mannschaft|kolonne|kollegen)";
 
 /** Zuerst die Baustellen, auf denen heute jemand arbeitet : sie stehen auf den Knöpfen. */
 export function orteZuerst(orte, weeks, jetzt = new Date()) {
-  const h = berlinTag(jetzt), an = new Set(); for (const w of weeks || []) { const mo = w && w.monday ? berlinTag(new Date(w.monday)) : ""; if (!mo || h < mo || h > berlinTagPlus(mo, 6)) continue; const d = Math.round((Date.parse(`${h}T12:00:00Z`) - Date.parse(`${mo}T12:00:00Z`)) / 864e5); for (const b of w.blocks || []) if (b && b.titles && b.titles[d] && (b.pers || []).some((p) => p && p.perDay && p.perDay[d] && String(p.perDay[d].gemeldet || "").trim())) an.add(String(b.titles[d]).trim()); }
+  const h = berlinTag(jetzt), an = new Set(); for (const w of weeks || []) { const mo = w && w.monday ? berlinTag(new Date(w.monday)) : ""; if (!mo || h < mo || h > berlinTagPlus(mo, 6)) continue; const d = Math.round((Date.parse(`${h}T12:00:00Z`) - Date.parse(`${mo}T12:00:00Z`)) / 864e5); for (const b of w.blocks || []) if (b && b.titles && b.titles[d] && (b.pers || []).some((p) => p && p.perDay && p.perDay[d] && String(p.perDay[d].abgerechnet || p.perDay[d].gemeldet || "").trim())) an.add(String(b.titles[d]).trim()); }
   return [...orte].sort((a, b) => Number(an.has(b)) - Number(an.has(a)));
 }
 /** « wo is der sicherungsplan für musterstadt » : die Baustelle heißt « Musterstadt Gbf », gesagt wird ihr eigenes Wort. Nur wenn es genau eine Baustelle meint und in keinem Namen steht. */
