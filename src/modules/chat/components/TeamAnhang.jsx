@@ -5,7 +5,10 @@ import { tt } from "../../../i18n.js";
 import { anhangLesen, istBild } from "../teamAnhang1225.js";
 import "./teamAnhang.css";
 
-export default function TeamAnhang({ ort, id, a, toast = null }) {
+/** Ohne Anhang : nichts, nie ein Absturz der Nachricht. */
+export default function TeamAnhang(p) { return p.a ? <Anhang {...p} /> : null; }
+
+function Anhang({ ort, id, a, toast = null }) {
   const [datei, setDatei] = useState(null), [offen, setOffen] = useState(false), [laedt, setLaedt] = useState(false), [weg, setWeg] = useState(false);
   const ref = useRef(null), da = useRef(true), bild = istBild(a.mime);
   useEffect(() => { da.current = true; return () => { da.current = false; }; }, []);

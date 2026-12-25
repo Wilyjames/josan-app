@@ -52,7 +52,7 @@ export async function edgeFehler(error, data) {
 
 function ladeKonfig() {
   if (geladen || DEMO || typeof window === "undefined" || !window.storage) return;
-  geladen = true;
+  geladen = true; karteNachFrist();   // 25.12 : la dernière carte de l'appareil, si le serveur se tait (fin du fichier)
   const lesen = async (darf) => {   // 30.10 K1-ABGEMELDET-POLL : `darf` (./sitzungsPoll.js) — sans session, pas de requête
     try {
       const supabase = await sb(); if (darf && !(await darf(supabase.auth))) return "aus"; if (!konfig) vorLesenVorKarte(supabase, schalterWertGemerkt("perf:ma_vorlesen_1223"));   // Z1 24.12 : le téléphone du Mitarbeiter n'attend plus la carte pour relancer ses lectures
@@ -66,7 +66,7 @@ function ladeKonfig() {
       // elle échouait en silence et l'app se rabattait sur 'kv' — la bonne
       // valeur aujourd'hui, mais pour la mauvaise raison, et sans témoin.
       const tot = istSitzungTot(error, status); if (tot) sitzungTotMelden();
-      if (error || !Array.isArray(data)) { if (!konfig) konfigSetzen(null); return tot; }   // L-REFUS-6 · T-03 (11.11) : une relecture TOMBÉE (réseau, 5xx) garde la carte déjà lue — sinon 5 min en « kv » en pleine session (lecture ET écriture changent de chemin)   // 30.10 K1-ABGEMELDET-POLL : `true` (401) arrête la relecture, cf. ./sitzungsPoll.js
+      if (error || !Array.isArray(data)) { if (!konfig && !karteVomGeraet()) konfigSetzen(null); return tot; }   // L-REFUS-6 · T-03 (11.11) : une relecture TOMBÉE (réseau, 5xx) garde la carte déjà lue — sinon 5 min en « kv » en pleine session (lecture ET écriture changent de chemin)   // 30.10 K1-ABGEMELDET-POLL : `true` (401) arrête la relecture, cf. ./sitzungsPoll.js
       const zeile = (k) => data.find((z) => z && z.key === k); betriebswerteMerken(data);
       konfigGeantwortet = true; konfigSetzen((zeile("read_from") && zeile("read_from").value) || null);   schalterMerken((zeile("read_from") && zeile("read_from").value) || null); bootSchalterMerken((zeile("read_from") && zeile("read_from").value) || null);   // off-l-03 ③ : la dernière valeur LUE des interrupteurs « hors ligne » reste sur l'appareil
       if (konfig && konfig["perf:start_motoren_1223"] === "an") import("../lib/motorReihe1223.js").then((m) => m.verkehrZaehlen(supabase)).catch(() => {});   // Z5 23.12 : les surveillants partent quand l'écran a fini de lire
@@ -76,7 +76,7 @@ function ladeKonfig() {
   };
   // 30.10 K1-ABGEMELDET-POLL (Deploy 22:22Z) : sans session, ni lecture ni minuterie ; 401 ou SIGNED_OUT → arrêt ; SIGNED_IN/TOKEN_REFRESHED → reprise. Connecté : comme avant.
   try { const lesenUndMerken = (darf) => { if (lesungLaeuft) return lesungLaeuft; letzteLesung = konfigLesung = lesen(darf); lesungBegleiten(konfigLesung); if (!ersteLesung) ersteLesung = konfigLesung; lesungMerken(konfigLesung); return konfigLesung; }; const poll = sitzungsPoll({ lesen: lesenUndMerken, ms: 5 * 60 * 1000 }); karteNochmal = () => lesenUndMerken(poll.darf); poll.starten(); } catch { /* hors navigateur */ }   // Vereinigung (K3-TRAIN-2, Auflage B/7) : der Takt der Abmeldung UND die Boot-Lesung der Welle — `konfigLesung` haelt die Zusage der Lesung, die der Takt ohnehin fuehrt, damit `appConfigZeilen` sie einmal weitergeben kann
-} /** K4-WELLE : les lignes de la lecture groupée du démarrage (read_from, kv_spiegel, kollision_spur), ou undefined (pas de mode équipe, lecture tombée) — la planung les reprend au lieu de relire read_from. */ export async function appConfigZeilen() { ladeKonfig(); const p = konfigLesung; konfigLesung = null; const z = await p; return Array.isArray(z) ? z : undefined; } /** Z1 24.12 : attendre la dernière lecture sans la prendre : le paquet d'ouverture (lib/oeffnungVorab.js) la prenait, et la planung relisait 84 Ko à chaque ouverture. */ export async function appConfigAbwarten() { ladeKonfig(); await letzteLesung; }   // R5 (K4-PRÜFER-W) : la lecture du démarrage sert UNE fois ; un nouvel essai de la planung relit lui-même
+} /** K4-WELLE : les lignes de la lecture groupée du démarrage (read_from, kv_spiegel, kollision_spur), ou undefined (pas de mode équipe, lecture tombée) — la planung les reprend au lieu de relire read_from. */ export async function appConfigZeilen() { ladeKonfig(); const p = konfigLesung; konfigLesung = null; const z = await oderGeraet(p); return Array.isArray(z) ? z : undefined; } /** Z1 24.12 : attendre la dernière lecture sans la prendre : le paquet d'ouverture (lib/oeffnungVorab.js) la prenait, et la planung relisait 84 Ko à chaque ouverture. */ export async function appConfigAbwarten() { ladeKonfig(); await oderGeraet(letzteLesung); }   // R5 (K4-PRÜFER-W) : la lecture du démarrage sert UNE fois ; un nouvel essai de la planung relit lui-même
 
 // ---------------------------------------------------------------------------
 //  PURGE du drapeau de recette (24.07) — CAUSE de « rien ne fonctionne plus ».
@@ -385,9 +385,10 @@ export function konfigZuletzt() { return letzteKarte; }
 //  `schalterAnGemerkt` la rend quand la carte n'a pas pu être lue. Le serveur reste la source : chaque
 //  lecture réussie réécrit (ou efface) la mémoire. Aucun autre interrupteur ne change de lecture.
 // ============================================================
-export const GEMERKTE_SCHALTER = Object.freeze(["start_wache_netz_tot", "anmeldung:speicher_voll_raeumen", "offline:ausstand_verfall", "netz:app_config_wache", "ma:heute_block_1219", "start_wiederholt_1223", "fix:sitzung_haengt_1223", "perf:ma_heute_sofort_1223", "netz:lese_bremse_1224", "kraftstoff:offline_wartet_netz", "tank:beleg_ausgang_1224", "ma:zwei_geraete_1224", "perf:ma_vorlesen_1223", "perf:ma_start_karte_1225", "ma:klare_worte_1225", "lesen:nur_neues_1225", "perf:ma_erstes_bild_1225"]);   // + MSK.A (19.12) : lu par la coque MA AVANT la carte (ma/maSchale.js heuteBlockAn)   // C5 : lu sur l'ECRAN DE CONNEXION, avant toute carte du serveur
+export const GEMERKTE_SCHALTER = Object.freeze(["netz:letzter_stand_1225", "start_wache_netz_tot", "anmeldung:speicher_voll_raeumen", "offline:ausstand_verfall", "netz:app_config_wache", "ma:heute_block_1219", "start_wiederholt_1223", "fix:sitzung_haengt_1223", "perf:ma_heute_sofort_1223", "netz:lese_bremse_1224", "kraftstoff:offline_wartet_netz", "tank:beleg_ausgang_1224", "ma:zwei_geraete_1224", "perf:ma_vorlesen_1223", "perf:ma_start_karte_1225", "ma:klare_worte_1225", "lesen:nur_neues_1225", "perf:ma_erstes_bild_1225"]);   // + MSK.A (19.12) : lu par la coque MA AVANT la carte (ma/maSchale.js heuteBlockAn)   // C5 : lu sur l'ECRAN DE CONNEXION, avant toute carte du serveur
 const GEMERKT_KEY = "v2:schalter_gemerkt";
 export function schalterMerken(karte) {
+  karteBehalten(karte);
   try {
     if (typeof localStorage === "undefined") return;
     const o = {};
@@ -445,3 +446,31 @@ export function karteNachholen() {
 export function karteFehlt() { return konfigAusstehend() && !konfigHatGeantwortet(); }
 /** K11 (start_wiederholt_1223) : der Schirm der Panne fragt mit jeder Bitte auch die Karte. EINE Nachfrage im ganzen Modul (oben, ohne Schalter) : dieselbe Tür. */
 export function karteErneut() { karteNachholen(); }
+
+// ============================================================
+//  25.12.2026 · HOTFIX (netz:letzter_stand_1225, AUS) — SANS RÉSEAU, L'APP GARDE SON VISAGE.
+//  Mesuré : rouverte sans réseau, l'app ne connaissait que les Schalter de `GEMERKTE_SCHALTER` ; tous les autres
+//  valaient AUS : anciens écrans, anciens chemins d'écriture. La dernière carte lue reste donc sur l'appareil ; elle sert
+//  si la lecture tombe ou se tait KARTE_FRIST_MS, et cède dès que le serveur répond. Les automatismes n'en partent pas.
+// ============================================================
+var KARTE_KEY = "v2:karte_letzte_1225", LETZTER_STAND = "netz:letzter_stand_1225", KARTE_FRIST_MS = 2500;
+function karteBehalten(karte) {
+  try {
+    if (typeof localStorage === "undefined") return;
+    if (!karte || karte[LETZTER_STAND] !== "an") { localStorage.removeItem(KARTE_KEY); return; }
+    const text = JSON.stringify(Object.fromEntries(Object.entries(karte).filter(([k]) => !k.startsWith("autopilot:"))));
+    if (localStorage.getItem(KARTE_KEY) !== text) localStorage.setItem(KARTE_KEY, text);
+  } catch { /* stockage plein : comme avant */ }
+}
+function karteVomGeraet() {
+  if (konfig || konfigGeantwortet) return !!konfig;
+  try {
+    const k = JSON.parse((typeof localStorage !== "undefined" && localStorage.getItem(KARTE_KEY)) || "null");
+    if (!k || k[LETZTER_STAND] !== "an") return false;
+    konfig = k; cacheQuelle(k); offlineSensibelSetzen(k.offline_sensibel); return true;
+  } catch { return false; }
+}
+var geraeteKarte = null;   // `var` : ladeKonfig peut être appelé pendant l'évaluation du module
+function karteNachFrist() { try { if (localStorage.getItem(KARTE_KEY)) geraeteKarte = new Promise((ok) => { setTimeout(() => { if (karteVomGeraet()) ok([{ key: "read_from", value: konfig }]); }, KARTE_FRIST_MS); }); } catch { /* hors navigateur */ } }
+/** Qui attend la lecture de la carte n'attend pas plus que la copie de l'appareil. */
+function oderGeraet(p) { return geraeteKarte ? Promise.race([p, geraeteKarte]) : p; }

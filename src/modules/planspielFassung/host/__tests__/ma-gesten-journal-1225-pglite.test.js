@@ -39,6 +39,10 @@ describe(N, () => {
     await db.exec("alter function public.ma_geste_journal(text, text, jsonb, jsonb, timestamptz) rename to weg_1225"); await alsServer(MA1, () => psaq({ [K]: { ...ada, ts: "2026-11-05T06:00:00Z" } }));
     expect(await wert("select value from public.app_state where key = 'state:psaq'")).toMatch(/11-05/); await db.exec("alter function public.weg_1225(text, text, jsonb, jsonb, timestamptz) rename to ma_geste_journal");
   });
+  it("die frühere Fassung lag schon : diese nimmt ihren Auslöser weg", async () => {
+    await db.exec("create function public.ma_status_journal() returns trigger language plpgsql as $$ begin return null; end $$; create constraint trigger trg_97_ma_status_journal after insert or update on public.ma_checkin_status deferrable initially deferred for each row execute function public.ma_status_journal();");
+    await db.exec(fs.readFileSync(`supabase/migrations/${N}.sql`, "utf8")); expect(await wert("select count(*)::int from pg_trigger where tgname = 'trg_97_ma_status_journal'")).toBe(0); expect(await wert("select to_regprocedure('public.ma_status_journal()') is null")).toBe(true);
+  });
   it("niemand ruft die Schreiber selbst ; Inverse zweimal, dann noch einmal hin", async () => {
     for (const f of ["ma_geste_journal(text, text, jsonb, jsonb, timestamptz)", "psaq_journal()"]) expect(await wert(`select has_function_privilege('authenticated', 'public.${f}', 'execute')`)).toBe(false);
     const da = () => wert("select count(*)::int from pg_trigger where tgname = 'trg_97_psaq_journal' and not tgisinternal"), n = (await zeilen()).length;

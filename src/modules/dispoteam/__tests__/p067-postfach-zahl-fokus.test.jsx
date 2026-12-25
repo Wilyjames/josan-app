@@ -58,8 +58,8 @@ describe("P067-2 · TeamChat reçoit la cible de la cloche", () => {
     queryClient.setQueryData(["chat-abt-buero", "gf", "d-eva", 0], POST);
     expect(rendu({ fokusKonvId: "a_gf_inconnu" })).not.toContain('data-anker="team.postfach.faden"');
     const TC = readFileSync("src/modules/dispoteam/components/TeamChat.jsx", "utf8");
-    expect(TC).toContain("fokusKonvId = null, onFokusVerbraucht = null, faden = \"\" }");
-    expect(TC).toContain("fokusKonvId={fokusKonvId} onFokusVerbraucht={onFokusVerbraucht} faden={faden} />");
+    expect(TC).toContain("fokusKonvId = null, onFokusVerbraucht = null }");
+    expect(TC).toContain("fokusKonvId={fokusKonvId} onFokusVerbraucht={onFokusVerbraucht} />");
     const KT = readFileSync("src/modules/dispoteam/komm/KommTeam.jsx", "utf8");
     expect(KT).toContain('useEffect(() => { if (fokusKonvId && fokusFertig === fokusKonvId && typeof onFokusVerbraucht === "function") onFokusVerbraucht(); }, [fokusKonvId, fokusFertig, onFokusVerbraucht]);');
   });

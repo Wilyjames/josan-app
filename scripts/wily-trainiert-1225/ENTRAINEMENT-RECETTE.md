@@ -13,7 +13,7 @@ Tout est inventé : aucune phrase ne vient d'un vrai client ni d'une vraie perso
 ## Les données
 | fichier | rôle |
 |---|---|
-| `saetze.tsv` | 65 731 lignes aujourd'hui : classe, source, phrase. C'est ce qu'on apprend. Les poids livrés viennent de 63 470 phrases différentes ; la liste a grandi depuis par les réunions de branches. |
+| `saetze.tsv` | 65 731 lignes aujourd'hui : classe, source, phrase. C'est ce qu'on apprend. Les poids livrés viennent de 63 470 phrases différentes ; cette liste diffère d'environ 1 090 lignes de celle qui a servi. |
 | `klassen.json`, `src/lib/assistent/trainiert/gleich1225.js` | le nom des classes ; les classes qui veulent dire la même chose. |
 | `lehrer/halt/fremd.json`, `z0-halt.json` | phrases cachées au professeur (`lehrer.py` les retire) pour le mesurer pendant qu'il apprend. |
 | `lehrer/halt/kontrolle.json` | les 2 030 phrases de contrôle. Elles ne sont jamais apprises : `viel.py` les refuse aussi. Règle : md5("w95" + phrase) divisible par 5, dans `src/__tests__/wily-1224/redeweisen1225/*.tsv`. |

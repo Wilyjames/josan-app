@@ -28,7 +28,7 @@
 //  `state:dokumente` (la ligne passe ou ne passe pas sous la RLS) ; le
 //  Mitarbeiter a sa propre porte et ne passe pas ici.
 // ============================================================
-import { teileVergessen } from "../geraetTeile1224.js";
+import { teileVergessen } from "../geraetTeile1224.js"; import { letzterStandVergessen } from "../letzterStand1225.js";
 const DB_NAME = "josan-kopf-basis";
 const STORE = "basis";
 const ZEILE = "state:dokumente"; const ZEILE_GANZ = "state:dokumente|ganz";
@@ -101,7 +101,7 @@ export function kopfBasisMerken(basis, { pause = KOPF_BASIS_PAUSE_MS, jetzt = ()
 
 /** La session part : rien ne reste sur l'appareil, et une écriture en attente ne part plus. */
 export function kopfBasisVergessen() {
-  generation += 1; teileVergessen();   // 24.12.2026 : la liste des opérations gardée en morceaux part aux mêmes endroits
+  generation += 1; teileVergessen(); letzterStandVergessen();   // 24.12.2026 : la liste des opérations gardée en morceaux part aux mêmes endroits
   if (wartet) { clearTimeout(wartet.uhr); wartet = null; } if (wartetGanz) { clearTimeout(wartetGanz.uhr); wartetGanz = null; }
   const m = magazin();
   if (!m) return Promise.resolve(false);

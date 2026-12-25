@@ -31,6 +31,26 @@ export function tagAus(text, heute) {
   const i = TAGE.findIndex((w) => w.some((x, k) => (x.length > 2 ? new RegExp(` ${x}s? `).test(n) : k && new RegExp(` am ${x} `).test(n))))
   return i < 0 ? null : plusTage(heute, (i - wochentag(heute) + 7) % 7 + (/ nachste[nr]? woche /.test(n) && (i - wochentag(heute) + 7) % 7 + wochentag(heute) < 7 ? 7 : 0))
 }
+const TAGWORT = /\d{1,2}\.\s?\d{1,2}\.?(?:\s?(?:\d{4}|\d{2})(?!\d))?|(?<w>heute|übermorgen|uebermorgen|morgen|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonnabend|sonntag)s?(?!\p{L})|am (?:mo|di|mi|do|fr|sa|so)(?!\p{L})/giu
+/** Die Tage, die der Satz nennt, in seiner Reihenfolge ; « heute Morgen » ist heute. */
+export function tageIm(text, heute) {
+  const roh = String(text || ''), l = []
+  for (const m of roh.matchAll(TAGWORT)) { const davor = roh.slice(0, m.index); if (/\p{L}$/u.test(davor) || (/^morgen$/i.test(m[0]) && /(?:heute|am) $/i.test(davor))) continue; const t = tagAus(m[0], heute); if (t && !l.some((x) => x.tag === t)) l.push({ tag: t, davor: flach(davor) }) }
+  return l
+}
+/**
+ * Der Zeitraum, den der Satz nennt, innerhalb dessen, was die Stadt rechnet : von heute bis Sonntag (`zurueck` : auch die schon vergangenen Tage der Woche).
+ * @returns null : keiner genannt · false : genannt, aber nicht zu rechnen (andere Woche, einzelne Tage auseinander) · { von, bis }
+ */
+export function zeitIm(text, heute, { zurueck = false } = {}) {
+  if (andereWoche(text)) return false
+  const n = ` ${flach(text)} `, l = tageIm(text, heute), sonntag = plusTage(heute, 6 - wochentag(heute)), ab = zurueck ? plusTage(heute, -wochentag(heute)) : heute; let z
+  if (/ wochenende /.test(n)) { if (l.length || / nachste\w* wochenende | letzte\w* wochenende /.test(n)) return false; z = { von: plusTage(sonntag, -1), bis: sonntag }; if (z.von < ab) z.von = ab }
+  else if (!l.length) return null
+  else if (l.length === 1) { const t = l[0].tag, w = / (ab|seit|bis)(?: (?:zum|dem|einschliesslich|am))? $/.exec(` ${l[0].davor} `); z = !w ? { von: t, bis: t } : w[1] === 'bis' ? { von: heute, bis: t } : { von: t, bis: sonntag } }
+  else { const [a, b] = l.map((x) => x.tag); if (l.length > 2 || a > b || !(/ bis(?: (?:zum|einschliesslich))? $/.test(` ${l[1].davor} `) || / zwischen /.test(n) || plusTage(a, 1) === b)) return false; z = { von: a, bis: b } }
+  return z.von < ab || z.bis > sonntag || z.von > z.bis ? false : z
+}
 /** La phrase parle-t-elle d'un autre temps que la semaine en cours (celle que le moteur joue) ? */
 export const andereWoche = (text) => / (nachste[nrs]?|kommende[nrs]?|ubernachste[nrs]?|letzte[nrs]?|vorige[nrs]?) (woche|monat|jahr) | (kw|kalenderwoche) \d+ /.test(` ${flach(text)} `)
 
@@ -43,7 +63,7 @@ const AUSFALL = / (ausfallt|ausfallen|ausfaellt|ausgefallen|fehlt|krank(?: ist| 
 const FULL = new Set('der die das den dem ein eine einen herr herrn frau kollege kollegin mitarbeiter mitarbeiterin person fahrzeug auto wagen transporter bus sprinter mit kennzeichen heute morgen ubermorgen am ab bis sonntag montag dienstag mittwoch donnerstag freitag samstag diese nachste woche plotzlich jetzt auch noch spontan'.split(' '))
 const PROFIL = new Set([...BUERO_PROFILE.flatMap((p) => [flach(p), flach(DROLE_LABEL[p])]), 'chefin', 'chef', 'disposition', 'dispo', 'lager', 'einsatzleiter', 'lohnburo', 'qualitatsmanagement', 'fahrgemeinschaften'].filter(Boolean))
 
-/** @returns null | { art: 'brennt' } | { art: 'entschieden' } | { art: 'liegt' } | { art: 'einspringen', text } | { art: 'wenn', wer } | { art: 'zahl', id } ; `wer` : les mots qui nomment qui ou quoi tombe */
+/** @returns null | { art: 'brennt' } | { art: 'entschieden' } | { art: 'liegt' } | { art: 'einspringen', text } | { art: 'wenn', wer } | { art: 'zahl', id, zeit? } ; `zeit` : der Satz, wenn er Tage nennt ; `wer` : les mots qui nomment qui ou quoi tombe */
 export function frageLesen(text) {
   const n = flach(text); if (!n) return null
   if (BRENNT.test(n)) return { art: 'brennt' }
@@ -58,7 +78,7 @@ export function frageLesen(text) {
   if (/^(wer|welche[r]?) /.test(n) && SPRINGT.test(` ${n} `) || ERSATZ.test(n)) return { art: 'einspringen', text: String(text) }
   // « Wer kann am … die 325 in … übernehmen? » : un poste, un lieu ou un jour doit être dit (« diese Aufgabe übernehmen » reste chez Josan) ; sans Schicht ouverte, Josan répond qui est libre
   if (/^(wer|welche[r]?) .* (ubernehmen|ubernimmt)$/.test(n) && / (schicht|posten|dienst|\d{3}|am \d{1,2} \d{1,2}|heute|morgen) /.test(` ${n} `) && !/ (aufgabe|anfrage|antrag|kosten) /.test(` ${n} `)) return { art: 'einspringen', text: String(text), nurOffen: true }
-  const z = zahlFrage(n); return z ? { art: 'zahl', id: z } : null
+  const z = zahlFrage(n); return z ? { art: 'zahl', id: z, ...(tageIm(text, '2026-01-01').length || / wochenende /.test(` ${n} `) ? { zeit: String(text) } : {}) } : null
 }
 
 /**

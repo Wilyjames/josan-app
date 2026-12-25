@@ -41,7 +41,7 @@ describe("KOMM-12 · répondre à un message précis (fil MA ↔ Dispo)", () => 
   });
   it("④ les deux fils : « Antworten », bandeau « Antwort an … », citation dans la bulle (qui ramène au message cité)", () => {
     const d = readFileSync("src/modules/dispoteam/komm/MaFaden.jsx", "utf8");
-    expect(d).toContain("const m = maNachricht({ ma, text: t, topic, von, id: uid(), zitat });");
+    expect(d).toContain("const m = maNachricht({ ma, text: t, topic, von, id: uid(), zitat, anhang });");
     expect(d).toContain('data-anker="team.ma.antworten"');
     expect(d).toContain('data-anker="team.ma.zitat.band"');
     expect(d).toMatch(/zuZitat\(box\.current, z\.id\); \}\} data-anker="team\.ma\.zitat"/);
