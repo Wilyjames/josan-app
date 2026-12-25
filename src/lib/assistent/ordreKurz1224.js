@@ -40,6 +40,7 @@ const REGELN = [
   [["erinner\\w*\\s+(?:alle\\s+)?(?:an\\s+)?(?:die\\s+|den\\s+)?(?:führerscheine?|nachweise?|scheine?|papiere)", "(?:führerscheine?|nachweise?|scheine?|papiere)\\s+(?:alle\\s+)?erinnern"], () => "Erinnere alle, deren Nachweis bald abläuft."],
   [["erinner\\w*\\s+(?:alle\\s+)?(?:an\\s+)?(?:die\\s+)?(?:unterweisung(?:en)?)", "unterweisung(?:en)?\\s+(?:alle\\s+)?erinnern"], () => "Schick allen eine Nachricht: Bitte mach deine Unterweisung in der App."],
   // l'équipe et les papiers
+  [[`(?:mach\\w*|trag\\w*|meld\\w*|schreib\\w*)\\s+(?<p>${P})\\s+(?:krank\\s+(?<t>${TAG})|(?<t2>${TAG})\\s+krank)(?:\\s+ein)?`], (g) => `Trag eine Krankmeldung für ${g.p} ein ${g.t}`],
   [[`(?:krank(?:meldung|schreibung)?|au)\\s+(?:für\\s+|von\\s+)?(?<p>${P})(?:\\s+(?<t>.+))?`], (g) => `Trag eine Krankmeldung für ${g.p} ein${g.t ? ` ${g.t}` : ""}`],
   [["(?:neuer?|neuen)\\s+(?:mitarbeiter|person|kollegen?|mann)\\s+(?:anlegen|aufnehmen|eintragen)", "(?:mitarbeiter|person)\\s+(?:neu\\s+)?anlegen"], () => "Leg einen neuen Mitarbeiter an"],
   [[`(?<x>adresse|telefonnummer|nummer|telefon|e-?mail|geburtstag)\\s+(?:von\\s+)?(?<p>${P})\\s+ändern`, `(?<p>${P})\\s+(?<x>adresse|telefonnummer|nummer|telefon|e-?mail|geburtstag)\\s+ändern`], (g) => `Ändere ${/^(?:adresse|telefonnummer|nummer|e)/iu.test(g.x) ? "die" : /^geb/iu.test(g.x) ? "den" : "die"} ${/^(?:nummer|telefon)$/iu.test(g.x) ? "Telefonnummer" : g.x[0].toUpperCase() + g.x.slice(1)} von ${g.p}.`],
@@ -56,6 +57,7 @@ const REGELN = [
   // le matériel
   [[`(?<n>\\d{1,3})\\s+(?<x>\\p{L}[\\p{L}-]{2,})\\s+(?:für|an)\\s+(?<p>${P})(?:\\s+ausgeben)?`, `(?<p>${P})\\s+(?<n>\\d{1,3})\\s+(?<x>\\p{L}[\\p{L}-]{2,})(?:\\s+(?:aus)?geben)?`], (g) => (/^(?:uhr|stunden?|std|tage?|euro|nächte|liter|km)$/iu.test(g.x) ? null : `Bereite die Ausgabe vor: ${g.n} ${g.x[0].toUpperCase()}${g.x.slice(1)} für ${g.p}`)],
   [[`rückgabe\\s+(?<x>\\p{L}[\\p{L}-]{2,})\\s+(?:von\\s+)?(?<p>${P})`, `(?<x>\\p{L}[\\p{L}-]{2,})\\s+(?:von\\s+)?(?<p>${P})\\s+(?:zurück|zurückgegeben)`], (g) => `Hol ${g.x[0].toUpperCase()}${g.x.slice(1)} von ${g.p} zurück`],
+  [[`(?:gib|zahl|gebe?)\\w*\\s+(?<p>${P})\\s+(?:einen?\\s+)?vorschuss\\s+(?:von\\s+)?(?<n>⟦G\\d+⟧|\\d+(?:,\\d+)?)`, `vorschuss\\s+(?:für\\s+)?(?<p>${P})\\s+(?<n>⟦G\\d+⟧|\\d+(?:,\\d+)?)`, `(?<p>${P})\\s+vorschuss\\s+(?<n>⟦G\\d+⟧|\\d+(?:,\\d+)?)`], (g) => `Zahl ${g.p} einen Vorschuss von ${g.n}${/^\d/u.test(g.n) ? " Euro" : ""}`],
   // clients, projets, rapports
   [[`(?:ln|leistungsnachweise?)\\s+(?<b>${B})\\s+(?:(?<t>${WOCHE})\\s+)?(?:(?:ver)?schicken|vorbereiten|fertig\\s*machen)`, `(?:ln|leistungsnachweise?)\\s+(?:(?:ver)?schicken|vorbereiten)\\s+(?<b>${B})(?:\\s+(?<t>${WOCHE}))?`], (g) => `Bereite die Leistungsnachweise für ${g.b} vor${g.t && /kw\s?\d+/iu.test(g.t) ? `, ${/kw\s?\d+/iu.exec(g.t)[0].toUpperCase()}` : ""}.`],
   [[`projekt\\s+(?<x>.+?)\\s+(?:verlängern\\s+)?bis\\s+(?<t>[\\p{L}\\d. ]+?)(?:\\s+verlängern)?`], (g, z) => (/verlänger/iu.test(z.q) ? `Verlängere das Projekt ${g.x.replace(/\s+verlängern$/iu, "")} bis ${Object.hasOwn(ENDE, g.t.toLowerCase()) ? monatsEnde(g.t, z.jetzt) : g.t}.` : null)],
