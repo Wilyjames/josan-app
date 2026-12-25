@@ -60,7 +60,7 @@ export function mundart(roh, { namen = [] } = {}) {
       if (k === "da") return setz(/^(?:frag|frog|sag|schreib|gib)$/u.test(f(i - 1)) ? "den" : "da"); if (k === "ma" && /^(?:zoag|zaag|zeig|gib)$/u.test(f(i - 1))) return setz("mir"); if (k === "de" && /^(?:nach|zu)$/u.test(f(i - 1))) return setz("der"); if (k === "en" && !/^(?:der|dr|dem|da)$/u.test(f(i + 1))) return setz("ein"); return setz(WENN[k]);
     }
     const tag = wochentag(g); if (tag && flach(tag) !== g) return setz(tag);
-    if (g.length >= 7 && !/^\p{Lu}{2,}$/u.test(t.w)) { const w = WEICH.get(klang(t.w)); if (w && flach(w) !== g) return setz(/^\p{Lu}/u.test(w) ? w : w); }
+    if (g.length >= 7 && !/^\p{Lu}{2,}$/u.test(t.w)) { const w = WEICH.get(klang(t.w)); if (w && flach(w) !== g && !["e", "en"].some((x) => flach(w) + x === g)) return setz(/^\p{Lu}/u.test(w) ? w : w); }
     if (/^\p{L}{2,}[bdfgkpstz]n$/u.test(k) && k.length >= 5 && dialekt) return setz(`${t.w.slice(0, -1)}en`); if (/^(?:morgn|wartn|plattn)$/u.test(k)) return setz(`${t.w.slice(0, -1)}en`);
     return t;
   }).filter((t) => t.w || t.hin);
