@@ -4636,6 +4636,13 @@
    ]
   },
   {
+   "titel": "Photographie du jour des pronostics (q2rest/prognoseIstLaden.js)",
+   "grund": "RPC n3_prognose_ist_merken : une fois par jour, sans clic, le pronostic du jour est gardé pour le comparer plus tard au réel ; rien si une lecture manque ; aucun fait métier",
+   "wo": [
+    "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:45"
+   ]
+  },
+  {
    "titel": "Soll eines Profil-Ziels setzen (etape7/stand.js)",
    "grund": "RPC zwilling_profilziel_soll_setzen, puis l'ancien et le nouveau Soll au Verlauf (zwilling_profilziel) ; seulement depuis « Eine Seite », sous les droits de la Leitung jugés par le serveur ; encore sans Ablauf au catalogue",
    "wo": [

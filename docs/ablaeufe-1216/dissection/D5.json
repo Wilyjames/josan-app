@@ -21941,7 +21941,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Erstes Öffnen des Vorausblicks am Berliner Tag (Merker im Modul und localStorage).",
-    "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:46"
+    "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:45"
    },
    "erkennung": {
     "heute": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:23 (schonGemerkt)",
@@ -24424,7 +24424,7 @@
    "ablauf": "D5.zwillingRegler.prognoseFotoMerken",
    "art": "app_eingabe",
    "text_de": "Erstes Öffnen des Vorausblicks am Berliner Tag (Merker im Modul und localStorage).",
-   "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:46",
+   "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:45",
    "erkennung": {
     "heute": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:23 (schonGemerkt)",
     "fehlt_de": "Ein täglicher Cron fehlt: ohne Besuch des Vorausblicks entsteht kein Foto."
