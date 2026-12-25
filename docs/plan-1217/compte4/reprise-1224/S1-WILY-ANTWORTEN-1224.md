@@ -61,3 +61,13 @@ App montée, monde inventé, clés de production allumées. 507 phrases libres +
 - Vitesse : 19 ms par phrase au banc, comme avant la réunion (20 ms).
 - Qui fait quoi : S5 a les phrases encore ouvertes du passage 3 et les cartes dangereuses encore fausses ; les tournures vont dans satzbuch1225.js, les synonymes dans woerterbuch1224.js, les sons dans mundart1225.js (MA-1).
 - Lecteur entraîné (MA-1) : sa place est prête, `src/modules/assistent/trainiert1225.js`, clé josan:wily_trainiert_1225 éteinte. Il vient après toutes les règles, avant « Das habe ich nicht verstanden » ; droits, garde des cartes et « Ja » restent derrière lui.
+
+## 25.12., 09:10 : ordres en style de bureau, et les 44 phrases « à côté » de Z0
+- **Ordres écrits comme un bureau les écrit** (`src/modules/assistent/kanzleiStil1225.js`) : « … am Samstag, 26.12.2026, aus dem Einsatzplan nehmen. », « Krankmeldung von … bestätigen. », « Zimmer im Haus … reservieren. ». Le verbe à la fin, le jour dit deux fois. 17 sortes, la même carte et le même « Ja » qu'avant.
+- **Les 44 phrases de Z0** (A-COTE-161.md) : 38 vont au bon sujet au banc. Restent : QM « streich den Verstoß » (S2), pause et fin de Schicht chez le LN-Management (la carte existe, mais elle suit le droit « lohn »), montant des prestations non facturées (la somme n'existe pas avant la facture).
+- **Ce que l'app ne sait pas, dit clairement** : factures annulées, prévision du mois, âge des chiffres, confirmation des heures par le client, durée jusqu'à la signature, qui a changé un Leistungsnachweis.
+- **Un client inconnu** (« Fwd ») ne donne plus les chiffres de tous les clients.
+- **Projet et mois** : « Wie viele Stunden hat Projekt … im Dezember? » donne le mois, et la part de nuit.
+- **Moteurs** : « Was sagt die Absicherung? », « Wo finde ich … », « Zeig mir die Mehrkosten » sont compris. « Zeig mir die Woche » reste le Wochenplan.
+- **112** : 2436 phrases relues, aucune fausse alerte ; deux trouvées avec des phrases neuves (« Fuß vom Lichtmast », « Finger verbrannt mit dem Angebot »), réparées.
+- **Pour le Chef, un droit** : G25 et autres examens. La Verwaltung les voit sur son écran « Dokumente & Scheine », mais Wily n'en dit ni nom ni date, dans aucun profil (garde écrite avant moi). « SiPo oder G25 » donne maintenant les SiPo et dit pourquoi le reste manque. Wily doit-il dire la date G25 à la Verwaltung, oui ou non ?
