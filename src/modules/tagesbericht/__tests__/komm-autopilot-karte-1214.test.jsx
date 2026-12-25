@@ -25,4 +25,7 @@ describe("kommKarteSicht", () => {
     expect(src).not.toMatch(/<select|type="date"|type="time"|#000\b/);
     expect(src.replace(/\b1px\b/g, "")).not.toMatch(/\d+px/);
   });
+  it("25.12 : die Karte steht im Leitwerk, « Entscheidungen & Abläufe », gleich nach der Karte des Autopiloten (bis dahin öffnete sie kein Schirm)", () => {
+    expect(fs.readFileSync("src/modules/tagesbericht/components/NetzCockpit.jsx", "utf8")).toContain("<AutopilotKarte autopilot={sicht.autopilot} /><KommAutopilotKarte />");
+  });
 });

@@ -36,7 +36,7 @@ describe("menu de l'avatar · aucune ligne sans mot (css fxwi)", () => {
   });
   it("③ chaque ligne du menu porte un texte lisible hors de son compte", () => {
     const zeilen = h.split(/(?=<(?:div|button)[^>]*class="mx-row")/).slice(1);
-    expect(zeilen.length).toBe(5);   // Profil, Tutorial, Diese Seite erklären, Suchen, Frag Josan
+    expect(zeilen.length).toBe(6);   // Profil, Anträge (25.12), Tutorial, Diese Seite erklären, Suchen, Frag Josan
     for (const z of zeilen) expect(z, z).toMatch(/<b>[^<]*[A-Za-zÄÖÜäöüß]{3}/);
   });
   it("④ la ligne se tait si l'amorce ne rend rien ; « Kapitel gesehen » seulement sous un compte", () => {

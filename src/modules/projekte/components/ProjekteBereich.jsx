@@ -895,7 +895,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                   <label className="pj-sm-zelle" data-zeile="ist"><span className="pj-sm-mlbl">{tt("Ist (Std.)")} <LinienIcon name="stift" size={12} /></span><TarifFeld
                     className={"inp cell w-menge" + (ueber ? " ueber" : "") + (korr != null && korr !== "" ? " korr" : "")}
                     disabled={!darfProjekt} aria-label={`${c} · ${tt("Ist (Std.)")}`}
-                    defaultValue={korr ?? ""} placeholder={planIst.stunden[c] ? stundenStd(planIst.stunden[c]) : ""}
+                    defaultValue={korr ?? ""} placeholder={planIst.stunden[c] ? stundenStd(planIst.stunden[c]).replace(/ Std\.$/, "") : ""}
                     title={korr != null && korr !== "" ? tt("von Hand korrigiert — leeren = zurück zum Plan") : tt("Plan-Wert — tippen zum Korrigieren")} onFocus={fixGros3An() ? fokusMerken("soll.i." + c) : undefined}
                     onBlur={(e) => { if (fixGros3An() && !feldGeaendert("soll.i." + c, e)) return; const v = e.target.value === "" ? undefined : +e.target.value; sollSetzen((p) => ({ istKorrektur: { ...(p.istKorrektur || {}), [c]: v } })); }} /></label>
                 </div>);

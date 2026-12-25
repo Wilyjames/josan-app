@@ -19,7 +19,7 @@ export function initialen(name = "") {
 
 // Hors Heute, la palette dit le TITRE de l'écran sous « date · KW » (dk-plan.png « Mo., 09.11.2026 / Plan ») ;
 // le salut ne vit que sur Heute (A 04:38Z). Un onglet inconnu garde le salut.
-const TITEL = { plan: "Plan", stunden: "Stunden", chat: "Team", team: "Team", tank: "Tank", material: "Material", profil: "Profil" };   // l'onglet Team s'appelle « chat » dans l'app
+const TITEL = { plan: "Plan", stunden: "Stunden", chat: "Team", team: "Team", tank: "Tank", material: "Material", profil: "Profil", antr: "Anträge" };   // l'onglet Team s'appelle « chat » dans l'app
 export function kopfTitel(tab) { return tab && tab !== "heute" ? TITEL[tab] || null : null; }
 
 // Material (Alles zur Schicht) : la pastille dit ce qui demande un geste — les Übergaben am Einsatzort

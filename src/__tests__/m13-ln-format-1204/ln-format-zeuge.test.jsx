@@ -63,6 +63,14 @@ function releve(h) {
   };
 }
 
+/** 25.12.2026 : les boutons revenus, et les entrées dont l'infobulle nomme leurs onglets : [aujourd'hui, avant] ; null = neuf. */
+const KNOEPFE_1225 = [
+  ["Zu prüfenEingegangene Leistungsnachweise annehmen oder ablehnen. | an | Zu prüfen · Nach Tag", "Zu prüfenEingegangene Leistungsnachweise annehmen oder ablehnen. | an | Zu prüfen"],
+  ["Ausgabe · RückgabeAusgabe, Eingang, Bearbeitung und Zuordnung, Woche für Woche. | an | Ausgabe · Rückgabe", null],
+  ["FehlendBaustellen, für die noch ein Leistungsnachweis fehlt. | an | Fehlend · Ohne LN (Zeitraum)", "FehlendBaustellen, für die noch ein Leistungsnachweis fehlt. | an | Fehlend"],
+  ["WochePräsenz und Vorbereitung. | an | Präsenz · LNW-Vorbereitung", "WochePräsenz, Vorbereitung, Ausgabe ↔ Rückgabe. | an | Präsenz · LNW-Vorbereitung · Ausgabe · Rückgabe"],
+  ["Zu prüfen | an | ", null], ["Nach Tag | an | ", null],
+];
 const SZENEN = [];
 for (const drole of ["lnb", "einsatzleiter"]) {
   SZENEN.push([`AUS · ${drole}`, false, { drole }]);
@@ -85,10 +93,15 @@ describe("M13 · format LN — même comportement qu'avant le format (AUS et AN)
       const basis = JSON.parse(readFileSync("src/__tests__/m13-ln-format-1204/fixtures/zeuge-5a569445de.json", "utf8"))[name];
       expect(basis, "scène relevée sur la base").toBeTruthy();
       expect(jetzt[name].karten, "cartes").toEqual(basis.karten);
-      expect(jetzt[name].anker, "ancres").toEqual(basis.anker);
+      // 25.12.2026 (ordre du Chef : « tout doit être remis comme c'était avant ») : « Ausgabe · Rückgabe » de nouveau une entrée, « Womit anfangen » de
+      //  nouveau en haut (hier replié dans « Zu prüfen »), « Nach Tag » / « Ohne LN (Zeitraum) » de nouveau des onglets — retirés UN à UN, le reste à l'identique
+      const nun = { anker: [...jetzt[name].anker], knoepfe: [...jetzt[name].knoepfe] };
+      const raus = (art, x, statt = null) => { const i = nun[art].indexOf(x); expect(i, `${art} : ${x}`).toBeGreaterThanOrEqual(0); nun[art].splice(i, 1, ...(statt ? [statt] : [])); };
+      if (an) { raus("anker", "ln.bereich-ausgabe"); raus("anker", "ln.womit-anfangen"); for (const [x, statt] of KNOEPFE_1225) raus("knoepfe", x, statt); }
+      expect(nun.anker, "ancres").toEqual(an ? basis.anker.filter((x) => x !== "ln.struktur.pruefhilfe") : basis.anker);
       // 24.12.2026 (ordre du Chef) : « Akzeptieren » / « Ablehnen » ne sont plus fermés par « zuerst öffnen »
       const soll = basis.knoepfe.map((k) => k.replace(/^((?:Akzeptieren|Ablehnen|✓ Akzeptieren|✕ Ablehnen)) \| aus \| zuerst öffnen$/, "$1 | an | "));
-      expect(jetzt[name].knoepfe, "boutons").toEqual(/einsatzleiter/.test(name) ? soll.filter((k) => !k.startsWith("LN anfordern |")) : soll);   // C2-ROLLEN16 (23.12) : la porte refuse « LN anfordern » à l'Einsatzleiter — le bouton ne lui est plus offert
+      expect(nun.knoepfe, "boutons").toEqual(/einsatzleiter/.test(name) ? soll.filter((k) => !k.startsWith("LN anfordern |")) : soll);   // C2-ROLLEN16 (23.12) : la porte refuse « LN anfordern » à l'Einsatzleiter — le bouton ne lui est plus offert
     });
   }
   it("(écriture de la référence, seulement sur demande)", () => {

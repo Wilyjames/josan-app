@@ -6,7 +6,7 @@
 //  Baustelle, motif, texte) dans l'ordre qui attend encore son « Ja » ; un mot de trop qu'on ne comprend pas, et la phrase suit son chemin
 //  d'hier. L'ordre corrigé repasse par la même porte, avec sa carte et son « Ja ». La mémoire est le fil de l'écran, rien à côté.
 // ============================================================
-import { txt, klein, datumZahlen, maVon, orteIm, TAGWORT } from "./handelnBueroHilfe.js"; import { personenImSatz } from "./handelnEmpfaenger.js"; import { ersatzFragen } from "./voll1224/planWorte.js"; import { notfallJetzt } from "./unterwegsUnfall.js";
+import { planAlltag } from "./voll1224/planAlltag1225.js"; import { txt, klein, datumZahlen, maVon, orteIm, TAGWORT } from "./handelnBueroHilfe.js"; import { personenImSatz } from "./handelnEmpfaenger.js"; import { ersatzFragen } from "./voll1224/planWorte.js"; import { notfallJetzt } from "./unterwegsUnfall.js";
 
 const BEGINN = /^(?:nein|nee|nö|doch|halt|stopp|moment|ach|oh|quatsch|falsch|sorry|korrektur|korrigier\S*|änder\S*|ich\s+mein(?:e|te)|lieber|besser|sondern|stattdessen|mach\s+(?:daraus|es)|es\s+(?:ist|war))(?![\p{L}])[\s,.:!-]*/iu;
 /** MA-3 25.12 : « Warum möchtest du tauschen? » stand offen, « hab strom schlag gekriegt » wurde der Grund des Tauschs. Ein Verletzter, das Ende der Arbeit oder ein Satz über Wily ist nie die fehlende Angabe einer Karte. */
@@ -104,7 +104,7 @@ const TAG_IN = new RegExp(`(?:^|\\s)(${TAGWORT})(?=$|[\\s,.!])`, "iu"), RAUS_REI
 const tagMit = (l, r) => { const t = RAUS_REIN.test(r) && !TAG_IN.test(r) ? TAG_IN.exec(l) : null; return t ? r.replace(/\s(raus|heraus|rein|runter|weg|frei|ein)[\s.!]*$/iu, (_, w) => ` ${/^(?:heute|morgen|übermorgen)$/iu.test(t[1]) ? "" : "am "}${t[1]} ${w}`) : r; };
 /** Un ordre, puis un autre. Après « : » le texte appartient au message : seule une vraie fin (« . Dann … », « und dann … ») l'arrête. `null` : une seule phrase. */
 export function teileOrdre(q, istOrdre, welt = null) {
-  const s = txt(q); if (s.length > 600 || /\?\s*$/u.test(s) || !TUN.test(s) || ersatzFragen(s)) return null; const c = s.search(/:\s/u);
+  const s = txt(q); if (s.length > 600 || /\?\s*$/u.test(s) || !TUN.test(s) || ersatzFragen(s) || (welt && planAlltag(s, { welt }))) return null;   /* A1 25.12 : « sag … ab und schick die Leute nach … » : der Plan liest den ganzen Satz (voll1224/planAlltag1225.js) */ const c = s.search(/:\s/u);
   for (const m of s.matchAll(WEICH)) {
     const wort = /^[\p{L}\d]/u.test(m[0]) ? /^[\p{L}\d]+[)“"]?/u.exec(m[0])[0].length : 0, l = txt(s.slice(0, m.index + wort)); let r = txt(s.slice(m.index + m[0].length)); if (c >= 0 && m.index > c && !/und\s+(?:dann|danach|außerdem|anschließend)|[.!;]\s+(?:und|dann|danach|außerdem|anschließend)\s/iu.test(m[0])) continue;
     if (!TUN.test(l) || !TUN.test(r) || !istOrdre(l) || (/\bersatz\b/iu.test(l) && /^(?:plan|setz|trag|teil)\S*\s+(?:ihn|ihm|sie|den|die)\b.*\b(?:ein|rein)[\s.!]*$/iu.test(r))) continue; const p = personenImSatz(l.split(/:\s/u)[0], leuteVon(welt)), kopf = r.split(/:\s/u)[0]; if (p.personen.length === 1 && /\b(?:ihn|ihm|ihr)\b/iu.test(kopf)) r = r.replace(/\b(?:ihn|ihm|ihr)\b/iu, () => p.personen[0].name);

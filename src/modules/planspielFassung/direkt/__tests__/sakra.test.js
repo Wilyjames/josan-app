@@ -25,6 +25,10 @@ describe('planspielFassung · direkt · sakra (Unterkunft)', () => {
     const h = bau({ entscheidungen: [e('a', '2026-03-10', '2026-03-12')], haus: { objekte: [{ id: 'bett:h1:B1', art: 'bett', stufe: 'bewohnt' }, { id: 'problem:p', art: 'nachricht', stufe: 'klaeren' }] }, haeuser: [{ id: 'h1', belegungen: [{ maId: 'm-a', name: 'Test a', von: '2026-03-10', bis: '' }] }] })
     expect(h.objekte.map((o) => [o.id, o.stufe])).toEqual([['bett:h1:B1', 'bewohnt'], ['problem:p', 'problem']]); expect(h.antwort).toBe('1 Person ist heute untergebracht.'); expect(h.hinweise.join(' ')).not.toMatch(/kein Haus/)
   })
+  it('ein künftiger Aufenthalt mit einem Bett, das alle Tage deckt, fehlt nicht ; ein zu kurzes oder storniertes Bett zählt nicht (JUMEAU-2 25.12)', () => {
+    const b = (bis, o = {}) => bau({ entscheidungen: [e('k', '2026-03-14', '2026-03-15')], haeuser: [{ id: 'h1', belegungen: [{ maId: 'm-k', name: 'Test k', von: '2026-03-10', bis, ...o }] }] })
+    for (const bis of ['', '2026-03-15', '2026-03-20']) expect(wo(b(bis), 'unterkunft:k')).toBeUndefined(); for (const h of [b('2026-03-14'), b('', { status: 'storniert' }), b('', { maId: 'm-z', name: 'Zed' })]) expect(wo(h, 'unterkunft:k')).toEqual(['zuweisen', 'offen'])
+  })
   it('der Bedarf der Woche kommt aus dem Bildschirm „Bedarf“, ohne Entschiedene und ohne Vergangenes; die Zahl des Bildschirms steht dabei', () => {
     const h = bau({ entscheidungen: [e('X', '2026-03-10', '2026-03-12', { mitarbeiter_id: null }, { mitarbeiterName: ' test  x' })], bedarf: { summe: { offen: 3, pruefen: 1 }, personen: [person('X', 'offen', [HEUTE], { name: 'Test X', baustelle: 'Feld X' }), person('A', 'offen', [HEUTE, '2026-03-12']), person('B', 'pruefen', ['2026-03-12']), person('V', 'offen', ['2026-03-09']), person('N', 'ohne_bedarf', [HEUTE])] } })
     expect(h.objekte.filter((o) => o.stufe === 'bedarf').map((o) => [o.name, o.zustand])).toEqual([['A', 'blockiert'], ['B', 'offen']])

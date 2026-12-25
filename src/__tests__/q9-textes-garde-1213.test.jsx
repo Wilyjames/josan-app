@@ -81,6 +81,8 @@ const DRUCK = (x) => /druck|Druck|print|Print|pdf|Pdf/.test(x);
 // Exceptions nommées : un fichier entier (`stelle` absente) ou une ligne (fichier + extrait), chacune avec sa raison.
 const SCHRIFT_ERLAUBT = [
   { datei: "index.css", grund: "feuille morte du gabarit Vite : chargée nulle part (le banc le vérifie ci-dessous)" },
+  // 25.12 (ordre du Chef) : l'image de démarrage se peint deux fois, avant et après l'arrivée des jetons --fs-* ; avec un jeton, le logo sauterait d'une taille à l'autre
+  ...["font-size:1.4375rem", "font-size:.6875rem", "font-size:.75rem"].map((stelle) => ({ datei: "components/StartBild.jsx", stelle, grund: "peinte avant que l'échelle --fs-* n'existe" })),
 ];
 const schriftErlaubt = (datei, stelle) => SCHRIFT_ERLAUBT.some((x) => x.datei === datei && (!x.stelle || stelle.includes(x.stelle)));
 

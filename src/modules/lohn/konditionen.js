@@ -489,8 +489,15 @@ export function konditionenAnwenden(liste) {
   const b = konditionenBefund(liste);
   const lebend = b.liste == null ? null : b.liste.filter((k) => !k.zurueckgenommen);
   if (HOERER.size && JSON.stringify(lebend || []) !== JSON.stringify(ANGEWANDT || [])) queueMicrotask(melden);
-  ANGEWANDT = lebend;
-  if (!lebend || !lebend.length) { setLohnSdAm(null); return b; }
+  ANGEWANDT = lebend; stellen(lebend); return b;
+}
+/** Nur rechnen (25.12.2026, A6 : die Folgen vor der Geste) : `fn` läuft SYNCHRON, als gälte `liste` ; danach gilt wieder, was vorher galt. Niemand wird benachrichtigt, nichts wird geschrieben. */
+export function konditionenProbe(liste, fn) {
+  const b = konditionenBefund(liste); stellen(b.liste == null ? null : b.liste.filter((k) => !k.zurueckgenommen));
+  try { return fn(); } finally { stellen(ANGEWANDT); }
+}
+function stellen(lebend) {
+  if (!lebend || !lebend.length) { setLohnSdAm(null); return; }
   const speicher = new WeakMap();
   setLohnSdAm((sd, datum) => {
     if (!sd || typeof sd !== "object") return sd;
@@ -501,7 +508,6 @@ export function konditionenAnwenden(liste) {
     if (!jeTag.has(tag)) jeTag.set(tag, sdAm(sd, lebend, tag));
     return jeTag.get(tag);
   });
-  return b;
 }
 
 /** K3-FIX-BUERO (ii) · 29.10.2026 (Koordinator #20 6487055393) : DIE GESCHLOSSENEN

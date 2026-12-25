@@ -1,0 +1,6 @@
+/* Z2-GELD : la proposition sous les champs « Verbrauch ». De l'espace, aucune ligne ; au téléphone le bouton passe sous le texte. */
+.gw-liste { list-style: none; margin: 16px 0; padding: 0; display: grid; gap: 16px; }
+.gw-zeile { display: flex; align-items: center; gap: 8px 16px; flex-wrap: wrap; }
+.gw-text { flex: 1 1 260px; min-width: 0; max-width: 62ch; display: grid; gap: 4px; font-size: var(--fs-sm); overflow-wrap: anywhere; }
+.gw-text b { font-weight: 600; }
+.gw-grund { color: var(--tx-muted); }

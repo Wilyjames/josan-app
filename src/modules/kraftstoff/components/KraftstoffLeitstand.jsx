@@ -16,7 +16,7 @@ import { tt } from "../../../i18n.js"; import { euro as euroText } from "../../.
 import { sGet } from "../../../lib/storage.js";
 import { DURCH_KEY, DURCH_QK } from "../../durchfuehrung/logic.js"; import { leseFehlerFuer } from "../../../lib/leseFehler.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx"; const DURCH_UNGELESEN = "Durchführung nicht gelesen — Rückzahlungsfälle unvollständig"; import { keinFalscherNullAn } from "../../../lib/keinFalscherNull.js"; import NichtGelesenZustand from "../../../components/NichtGelesenZustand.jsx";   // N4 (13.12) : sGet ne jette pas — la Durchführung non lue se lit au Lesefehler-Stand
 import { useLeitstand, useFahrzeuge, VERBRAUCH_REGELN_QK } from "../hooks.js";
-import KraftstoffPostfach from "./KraftstoffPostfach.jsx";   // BA-05 E-01 : Wortlaut 523 ③
+import { kopfWocheVon, useWochenFilter, useWechsel } from "../kopfWoche1225.js"; import KraftstoffPostfach from "./KraftstoffPostfach.jsx";   // BA-05 E-01 : Wortlaut 523 ③
 import BaustellenAdressenPanel from "../../stammdaten/BaustellenAdressenPanel.jsx";   // BA-05 E-03 : Wortlaut 29, le panneau central de la maison
 import LeitstandAnfragen from "./LeitstandAnfragen.jsx";
 import LeitstandBelege from "./LeitstandBelege.jsx";
@@ -42,7 +42,7 @@ import { tankbelegeLeitstand, belegFehlt, auszahlungenOhneBeleg } from "../logic
 import { unterkunftRepository, unterkunftEntscheidungRepository,
   unterkunftEntscheidungRegelnRepository, UNTERKUNFT_QK } from "../../unterkunft/repository.js"; import KraftstoffEinstellungen from "./KraftstoffEinstellungen.jsx"; import { kraftstoffRepository } from "../repository.js"; // RELECTURE LOT C : collee, aucune ligne ne bouge
 
-export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordnung, onZuordnen, onAufheben, weeks = [], preisEurL = null, schreibRechte = null, mitarbeiter = [], baustellenAdr = null, stammdaten = null, mutiereStammdaten = null }) {
+export default function KraftstoffLeitstand({ kopfWoche = null, wer, drole, toast, kaesten, zuordnung, onZuordnen, onAufheben, weeks = [], preisEurL = null, schreibRechte = null, mitarbeiter = [], baustellenAdr = null, stammdaten = null, mutiereStammdaten = null }) {
   // 04.09.2026 — le PROFIL descend jusqu'au magasin : les portes de révision
   // (rouvrir un refus, corriger un montant libéré) se gardent sur lui.
   // 05.09.2026 · S71 — et avec lui la SURCHARGE de la maison (tableau
@@ -60,6 +60,7 @@ export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordn
   // Le regroupement par défaut est le CHANTIER : c'est le mot de l'ordre
   // (« Baustelle par Baustelle »). La KW part sur la semaine en cours.
   const modulNav = useModulNavigation("kraftstoff", { standard: { gruppe: "baustelle", kw: "heute" } }); const qRegeln = useQuery({ queryKey: VERBRAUCH_REGELN_QK, queryFn: () => kraftstoffRepository.verbrauchRegeln() }); // RELECTURE LOT C : meme cle que VerbrauchWoche, collee, rien ne bouge
+  const kopf = kopfWocheVon(kopfWoche), wochenFilter = useWochenFilter(kopf); useWechsel(kopf ? kopf.key : "", () => { if (kopf) modulNav.setKw(kopf.key); });   // 25.12.2026 (Chef) : die Woche im Kopf gilt in jedem Reiter
   const qUk = useQuery({ queryKey: UNTERKUNFT_QK, queryFn: () => unterkunftRepository.liste() });
   const qUkE = useQuery({ queryKey: ["unterkunft", "entscheidungen"],
     queryFn: () => unterkunftEntscheidungRepository.liste() });
@@ -160,20 +161,20 @@ export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordn
         <button className={seg === "bericht" ? "on" : ""} data-gruppe="analyse" role="tab" aria-selected={seg === "bericht"}
           onClick={() => setSeg("bericht")}>Σ {tt("Bericht")}</button><button className={seg === "einstellungen" ? "on" : ""} data-gruppe="einstellungen" role="tab" data-anker="kraftstoff.reiter-einstellungen" aria-selected={seg === "einstellungen"} onClick={() => setSeg("einstellungen")}>{reiterEmoji("⚙ ")}{tt("Einstellungen")}</button>
       </div>
-      {kfLeer && seg !== "einstellungen" ? <NichtGelesenZustand fehler={!!lt.fehler} ikone="⛽" anker="kraftstoff.nicht-gelesen" titel={tt("Kraftstoff-Anfragen nicht gelesen")} grund={tt("Die Daten konnten nicht gelesen werden — offene Anfragen, fehlende Tankbelege und Rückzahlungen werden darum nicht gezählt.")} ladeGrund={tt("Anfragen, Belege und Konten werden gelesen.")} onErneut={lt.erneut} /> : <>{seg === "postfach" && <KraftstoffPostfach anfragen={lt.anfragen} laedt={lt.laedt} zuordnungListe={zuordnungListe} rueckFaelle={durchGelesen ? rueckFaelle : null} rueckzahlungen={lt.rueckzahlungen || []} onOeffnen={setSeg} />}
-      {seg === "anfragen" && <LeitstandAnfragen lt={lt} fahrzeuge={fahrzeuge} toast={toast} weeks={weeks} drole={drole}
+      {kfLeer && seg !== "einstellungen" ? <NichtGelesenZustand fehler={!!lt.fehler} ikone="⛽" anker="kraftstoff.nicht-gelesen" titel={tt("Kraftstoff-Anfragen nicht gelesen")} grund={tt("Die Daten konnten nicht gelesen werden — offene Anfragen, fehlende Tankbelege und Rückzahlungen werden darum nicht gezählt.")} ladeGrund={tt("Anfragen, Belege und Konten werden gelesen.")} onErneut={lt.erneut} /> : <>{seg === "postfach" && <KraftstoffPostfach wochenFilter={wochenFilter} anfragen={lt.anfragen} laedt={lt.laedt} zuordnungListe={zuordnungListe} rueckFaelle={durchGelesen ? rueckFaelle : null} rueckzahlungen={lt.rueckzahlungen || []} onOeffnen={setSeg} />}
+      {seg === "anfragen" && <LeitstandAnfragen wochenFilter={wochenFilter} lt={lt} fahrzeuge={fahrzeuge} toast={toast} weeks={weeks} drole={drole}
         schreibRechte={schreibRechte} unterkunftKontext={unterkunftKontext} schwelleProzent={qRegeln.data ? qRegeln.data.schwelleProzent : null} schwelleBereit={qRegeln.isSuccess} />}
-      {seg === "belege" && <LeitstandBelege lt={lt} wer={wer} toast={toast} mitarbeiter={mitarbeiter} onLexoffice={lxTab ? (id) => { setLxFokus(id); setSeg("lexoffice"); } : null}
+      {seg === "belege" && <LeitstandBelege lt={lt} wer={wer} toast={toast} mitarbeiter={mitarbeiter} wochenFilter={wochenFilter} onLexoffice={lxTab ? (id) => { setLxFokus(id); setSeg("lexoffice"); } : null}
         fahrzeuge={fahrzeuge} preisEurL={preisEurL} drole={drole} />}
       {/* BUGS-947 S147-7 / S147-5 : la trace nomme l homme courant, et le
           droit de bucher « fehlendes Geld » se lit dans la surcharge. */}
       {seg === "rueck" && durchFehlt && <div data-anker="kraftstoff.durchfuehrung-ungelesen"><LeseFehlerHinweis fehler text={tt(DURCH_UNGELESEN)} onErneut={() => durchQ.refetch()} /></div>}{seg === "rueck" && <LeitstandRueckzahlungen lt={lt} weeks={weeks} toast={toast}
-        drole={drole} durchfuehrungNicht={durchfuehrungNicht} nichtGelesen={durchNichtGelesen}
+        drole={drole} wochenFilter={wochenFilter} durchfuehrungNicht={durchfuehrungNicht} nichtGelesen={durchNichtGelesen}
         wer={wer} schreibRechte={schreibRechte} />}
       {seg === "zuordnung" && kannZuordnen &&
-        <LeitstandZuordnung lt={lt} kaesten={kaesten || []} zuordnung={zuordnung || {}}
+        <LeitstandZuordnung wochenFilter={wochenFilter} lt={lt} kaesten={kaesten || []} zuordnung={zuordnung || {}}
           onZuordnen={onZuordnen} onAufheben={onAufheben} toast={toast} />}
-      {seg === "verbrauch" && <Wochenprognose lt={lt} weeks={weeks} mitarbeiter={mitarbeiter} preisEurL={preisEurL} drole={drole} schreibRechte={schreibRechte} wer={wer} toast={toast} />}{seg === "verbrauch" && <VerbrauchWoche lt={lt} weeks={weeks} mitarbeiter={mitarbeiter}
+      {seg === "verbrauch" && <Wochenprognose kopf={kopf} lt={lt} weeks={weeks} mitarbeiter={mitarbeiter} preisEurL={preisEurL} drole={drole} schreibRechte={schreibRechte} wer={wer} toast={toast} />}{seg === "verbrauch" && <VerbrauchWoche kopf={kopf} lt={lt} weeks={weeks} mitarbeiter={mitarbeiter}
         preisEurL={preisEurL} drole={drole} schreibRechte={schreibRechte} wer={wer} toast={toast} onEinstellungenOeffnen={() => setSeg("einstellungen")} />}{seg === "verbrauch" && <KraftstoffDossier lt={lt} weeks={weeks} mitarbeiter={mitarbeiter} preisEurL={preisEurL} drole={drole} schreibRechte={schreibRechte} wer={wer} toast={toast} />/* M2.reste-non-fait : Wortlaut 523 ①, AUS kraftstoff:wochen_archiv */}
       {/* La recherche, les chips et le sélecteur ◀ KW nn ▶ viendront de
           `ModulNavigation` (K1-NAVI, `feat/modul-navigation`) : cet écran
@@ -183,9 +184,9 @@ export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordn
           Nach Baustelle gruppiert steht die Adresse am Gruppenkopf — ohne sie
           ist „165,8 km" nicht zu beurteilen. Gelesen, nie hier geschrieben. */}
       {seg === "navigation" && <KraftstoffNavigationsListe nav={modulNav} buch={baustellenAdr}
-        daten={kraftstoffNavigation({ zeilen: navZeilen, nav: modulNav })} />} {seg === "ar" && (ar ? <KraftstoffAusgabeRueckgabe ar={ar} worteVon={kraftstoffArWorte} status={KRAFTSTOFF_AR_STAND} /> : <div className="empty" role="status">{tt("Wird geladen …")}</div>)}
-      {seg === "lexoffice" && lxTab && <LeitstandLexoffice lt={lt} drole={drole} schreibRechte={schreibRechte} toast={toast} mitarbeiter={mitarbeiter} fokus={lxFokus} />}
-      {seg === "bericht" && <LeitstandBericht lt={lt} weeks={weeks} mitarbeiter={mitarbeiter} preisEurL={preisEurL} />}{seg === "einstellungen" && <KraftstoffEinstellungen regeln={qRegeln.data || null} drole={drole} schreibRechte={schreibRechte} wer={wer} toast={toast} />}{seg === "einstellungen" && stammdaten && <BaustellenAdressenPanel weeks={weeks} stammdaten={stammdaten} mutiereStammdaten={mutiereStammdaten} drole={drole} toast={toast} />}
+        daten={kraftstoffNavigation({ zeilen: navZeilen, nav: modulNav })} />} {seg === "ar" && (ar ? <KraftstoffAusgabeRueckgabe ar={ar} kopf={kopf} worteVon={kraftstoffArWorte} status={KRAFTSTOFF_AR_STAND} /> : <div className="empty" role="status">{tt("Wird geladen …")}</div>)}
+      {seg === "lexoffice" && lxTab && <LeitstandLexoffice lt={lt} wochenFilter={wochenFilter} drole={drole} schreibRechte={schreibRechte} toast={toast} mitarbeiter={mitarbeiter} fokus={lxFokus} />}
+      {seg === "bericht" && <LeitstandBericht kopf={kopf} lt={lt} weeks={weeks} mitarbeiter={mitarbeiter} preisEurL={preisEurL} />}{seg === "einstellungen" && <KraftstoffEinstellungen regeln={qRegeln.data || null} drole={drole} schreibRechte={schreibRechte} wer={wer} toast={toast} />}{seg === "einstellungen" && stammdaten && <BaustellenAdressenPanel weeks={weeks} stammdaten={stammdaten} mutiereStammdaten={mutiereStammdaten} drole={drole} toast={toast} />}
     </>}</div>
   );
 }

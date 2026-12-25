@@ -6,6 +6,7 @@
 //  À l'ouverture, les FG confirmées du jour sont confrontées au plan
 //  actuel (§14) : un conducteur tombé passe en Problem, cloches ciblées.
 // ============================================================
+import { folgeFuer, folgeTun } from "../../zwillingFolgen/folge.js";   // JUMEAU-2 25.12 : was die Geste auslöst, und die Lösung
 import { useEffect, useMemo, useRef, useState } from "react"; import { leerSatz, zahlOderStrich, QUELLE } from "../../../lib/planUngelesen.js"; import { useAutomatikDarf } from "../../../lib/automatikTor.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js"; import { Erklaerung, Kurz } from "../../gemeinsam/Platz1223.jsx";   /* ressourcen:platz_1223 */
@@ -183,7 +184,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
     } catch (e) { toast && toast(e.message, "err"); }
   };
   const ablehnen = async (v) => {
-    const a = await frage({ gefahr: false, titel: tt("Grund der Ablehnung? (Pflicht — bleibt dokumentiert)"),
+    const a = await frage({ folgen: folgeFuer("fg_nein", { v }), gefahr: false, titel: tt("Grund der Ablehnung? (Pflicht — bleibt dokumentiert)"),
       eingabe: { label: tt("Grund"), pflicht: true }, okLabel: tt("Ablehnen") });
     if (!a || !a.ok) return;
     const grund = a.text;
@@ -210,11 +211,11 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
   //  objet (`text`) et de dire son EFFET (`details`), sans rien changer pour
   //  ses quatre appelants d'origine : la règle du 04.09 veut l'objet nommé
   //  dans la boîte, et un titre seul ne le porte pas.
-  const mitGrund = async (titel, okLabel, fn, { text = "", details = "" } = {}) => {
-    const a = await frage({ titel: tt(titel), text, details,
+  const mitGrund = async (titel, okLabel, fn, { text = "", details = "", folgen = null } = {}) => {
+    const a = await frage({ folgen, titel: tt(titel), text, details,
       eingabe: { label: tt("Grund"), pflicht: true }, okLabel: tt(okLabel) });
     if (!a || !a.ok || !String(a.text).trim()) return;
-    try { await fn(a.text); }
+    try { await fn(a.text); folgeTun(folgen); }
     catch (e) { toast && toast(e.message, "err"); }
   };
 
@@ -496,7 +497,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                         async (grund) => {
                           await fahrgemeinschaftenRepository.bestaetigungAufheben(f.id, grund, akteur);
                           toast && toast(tt("Bestätigung zurückgenommen — alle Beteiligten sind informiert"));
-                        })}>↩ {tt("Bestätigung zurücknehmen")}</button>}
+                        }, { folgen: folgeFuer("fg_aufloesen", { f }, "Zurücknehmen") })}>↩ {tt("Bestätigung zurücknehmen")}</button>}
                   {darfIchSchreiben && f.status === "Abgelehnt" &&
                     <button className="btn-ghost sm" data-geste="ablehnung-aufheben" disabled={!!f.simulation /* rev 11.11 · F4 : la porte refuse une Simulation, le bouton ne la propose pas */}
                       title={f.simulation ? tt("Simulation (unbestätigte Schichten) — Analyse aktualisieren und den neuen Vorschlag bestätigen") : tt("Die Ablehnung war ein Irrtum — die Fahrgemeinschaft gilt wieder")}
@@ -535,7 +536,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                               { fahrerId: (ma && ma.id) || null, fahrerName: n.text, fuehrerscheine },
                               grund, akteur);
                             toast && toast(tt("Fahrer gewechselt — alle Beteiligten sind informiert"));
-                          });
+                          }, { folgen: folgeFuer("fg_fahrer", { f, neu: { maId: ma.id, name: ma.name } }) });
                       }}>🔁 {tt("Fahrer wechseln")}</button>}
                   {/* ============================================================
                       17.09.2026, bloc BE — QUATRE BOUTONS D'ÉCRITURE SANS
@@ -642,7 +643,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                           await fahrgemeinschaftenRepository.statusSetzen(f.id, "Beendet", akteur, grund);
                           toast && toast(tt("Beendet — bleibt dokumentiert"));
                         },
-                        { text: `🚗 ${f.baustelle} · ${tagDe(f.datum)} · ${(f.fahrer && f.fahrer.name) || "—"}`
+                        { folgen: folgeFuer("fg_aufloesen", { f }, "Beenden"), text: `🚗 ${f.baustelle} · ${tagDe(f.datum)} · ${(f.fahrer && f.fahrer.name) || "—"}`
                             + ` + ${(f.mitfahrer || []).length} 👷`,
                         details: tt("Fahrer und Mitfahrer werden wieder frei, die Ersparnis dieser Fahrt läuft nicht weiter.") + "\n"
                             + tt("Rückgängig: ↺ wieder aktivieren — die Regeln 9/10 werden dann neu geprüft.") })}>

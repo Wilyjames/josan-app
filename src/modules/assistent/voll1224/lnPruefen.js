@@ -105,10 +105,20 @@ export function lnpTueren() {
       for (const p of l) { const r = ((await R.list()) || {})[p.key]; if (!r || txt(r.pruefTs) !== p.pruefTs) { grund = WEITER; continue; } try { await R.akzeptanzZuruecknehmen({ key: p.key, rec: r, grund: RUECKNAHME, akteur: wer, rolle: profil || (await import("../../../lib/vernetzung/ich.js")).ich()?.drole || null, schreibRechte, monat: p.iso.slice(0, 7), baustelle: p.titel, wer: r.wer }); if (p.tage.length) await haken(p, p.tage, false); weg += 1; } catch (e) { grund = txt(e && e.message); } }
       return weg && weg === l.length ? { ok: true } : nein("teilweise", `${l.length - weg} von ${l.length} ließen sich nicht zurücknehmen. ${grund}`.trim());
     },
+    /** « Zurückgeben » zurück (JUMEAU-3, 25.12.) : das Blatt wartet wieder auf die Prüfung, die Nachricht verschwindet, und wer sie bekam, hört es. */
+    lnRueckgabeZurueck: async ({ ergebnis, von: wer } = {}) => {
+      const l = (ergebnis && ergebnis.neu) || [], { dossierRueckweg } = await import("../../ln/rueckweg1224.js"); if (!l.length) return nein("nichts", WEITER);
+      for (const p of l) { try { await dossierRueckweg.ablehnungZuruecknehmen({ key: p.key, am: p.pruefTs, vorher: p.vorher, akteur: wer, grund: RUECKNAHME, baustelle: p.titel, maId: p.maId, sprache: p.sprache }); } catch (e) { return nein("geaendert", txt(e && e.message)); } if (p.tage.length) try { await haken(p, p.tage, true); } catch { return { ok: true, hinweis: "Im Wochenplan fehlt der Haken noch. Bitte dort setzen." }; } }
+      return { ok: true };
+    },
     [LNP_TUER.NEIN]: async ({ posten: l = [], grundId, note, von: wer } = {}) => {
       const p = l[0], R = await mgmt(), rec = p && (await recJetzt(R, p)); if (!rec) return nein("geaendert", WEITER); const { hakenTageZurueck } = await import("../../ln/management.js"), { planungRepository } = await import("../../../data/repositories/planung.js"), war = p.st === "geprueft";
       const w = await planungRepository.readWeek(p.weekTag, { basis: false }), tage = war && w ? hakenTageZurueck(w, p.bi, p.key, rec.zeitraum, await R.list()).filter((d) => !(rec.hakenVorher || []).includes(d)) : [];
-      await R.ablehnen({ key: p.key, rec, grundId, note, akteur: wer, baustelle: p.titel, wer: rec.wer, datum: p.iso }); if (tage.length) try { await haken(p, tage, false); } catch { return { ok: true, hinweis: "Im Wochenplan steht der Haken noch. Bitte dort wegnehmen." }; } return { ok: true };
+      // Wer ihn geschickt hat : ohne seine Nummer schwieg die Glocke, obwohl der Satz « bekommt den Grund » versprach (JUMEAU-3, 25.12.). Zwei gleiche Namen : niemand wird geraten.
+      const { sGet } = await import("../../../lib/storage.js"), leute = maVon({ data: { stammdaten: await sGet("app:stammdaten", null) } }).filter((m) => m && klein(m.name) === klein(rec.wer)), an = rec.wer && leute.length === 1 ? leute[0] : null;
+      const r = await R.ablehnen({ key: p.key, rec, grundId, note, akteur: wer, baustelle: p.titel, wer: rec.wer, maId: an ? an.id : null, sprache: (an && an.sprache) || "de", datum: p.iso });
+      const neu = [{ ...p, tage, pruefTs: txt(r && r.rec && r.rec.pruefTs), maId: an ? an.id : null, sprache: (an && an.sprache) || "de", vorher: Object.fromEntries(["st", "motiv", "grundId", "note", "anzahlAblehnungen", "pruefTs", "verdachtFalschZugeordnet"].filter((f) => rec[f] !== undefined).map((f) => [f, rec[f]])) }], ohne = an ? "" : "Wer ihn geschickt hat, steht nicht eindeutig fest. Es ging keine Nachricht raus.";
+      if (tage.length) try { await haken(p, tage, false); } catch { return { ok: true, neu, hinweis: `Im Wochenplan steht der Haken noch. Bitte dort wegnehmen. ${ohne}`.trim() }; } return { ok: true, neu, ...(ohne ? { hinweis: ohne } : {}) };
     },
     [LNP_TUER.BEZAHLT]: async ({ nr, datum, von: wer } = {}) => { const { rechnungRepository: R } = await import("../../ln/rechnungRepository.js"); await R.bezahltSetzen({ nr, datum, akteur: wer }); return { ok: true, nr }; },
     rechnungBezahltWeg: async ({ nr, von: wer } = {}) => { const { rechnungRepository: R } = await import("../../ln/rechnungRepository.js"); await R.bezahltSetzen({ nr, datum: "", akteur: wer }); return { ok: true }; },

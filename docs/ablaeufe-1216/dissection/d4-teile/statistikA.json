@@ -382,9 +382,9 @@
    "id": "statistik.kostenZuordnen",
    "titre_de": "Kostenvorschlag annehmen, manuell zuordnen, ablehnen oder zurücksetzen",
    "appels": [
-    "src/modules/statistik/components/StatistikBereich.jsx:455",
-    "src/modules/statistik/components/StatistikBereich.jsx:710",
-    "src/modules/statistik/components/StatistikBereich.jsx:729",
+    "src/modules/statistik/components/StatistikBereich.jsx:446",
+    "src/modules/statistik/components/StatistikBereich.jsx:701",
+    "src/modules/statistik/components/StatistikBereich.jsx:720",
     "src/lib/befehle.metier.js:273",
     "src/modules/statistik/repository.js:264",
     "src/modules/statistik/repository.js:871"
@@ -403,7 +403,7 @@
      "cible": "kosten_zuordnung_bestaetigen / _manuell / _ablehnen / _zuruecksetzen (sous dualSchreiben)"
     }
    ],
-   "ecran": "StatistikBereich › statzuord › ZuordnungItem (src/modules/statistik/components/StatistikBereich.jsx:662)",
+   "ecran": "StatistikBereich › statzuord › ZuordnungItem (src/modules/statistik/components/StatistikBereich.jsx:653)",
    "bouton": "Vorschlag annehmen / Zuordnen / Ablehnen → pauschal / Zurücksetzen",
    "declencheur": "clic",
    "suivants": [
@@ -422,9 +422,9 @@
    "id": "statistik.alleVorschlaegeAnnehmen",
    "titre_de": "Alle offenen Kostenvorschläge übernehmen",
    "appels": [
-    "src/modules/statistik/components/StatistikBereich.jsx:469",
-    "src/modules/statistik/components/StatistikBereich.jsx:499",
-    "src/modules/statistik/components/StatistikBereich.jsx:602"
+    "src/modules/statistik/components/StatistikBereich.jsx:460",
+    "src/modules/statistik/components/StatistikBereich.jsx:490",
+    "src/modules/statistik/components/StatistikBereich.jsx:593"
    ],
    "ecrit": [
     {
@@ -453,9 +453,9 @@
    "id": "statistik.zuordnungenEntscheiden",
    "titre_de": "Ausgewählte Kosten übernehmen oder ablehnen (Masse)",
    "appels": [
-    "src/modules/statistik/components/StatistikBereich.jsx:579",
-    "src/modules/statistik/components/StatistikBereich.jsx:605",
-    "src/modules/statistik/components/StatistikBereich.jsx:609",
+    "src/modules/statistik/components/StatistikBereich.jsx:570",
+    "src/modules/statistik/components/StatistikBereich.jsx:596",
+    "src/modules/statistik/components/StatistikBereich.jsx:600",
     "src/modules/statistik/repository.js:397"
    ],
    "ecrit": [
@@ -468,7 +468,7 @@
      "cible": "kosten_zuordnung_bestaetigen / kosten_zuordnung_ablehnen (dualSchreiben)"
     }
    ],
-   "ecran": "StatistikBereich › statzuord (src/modules/statistik/components/StatistikBereich.jsx:605)",
+   "ecran": "StatistikBereich › statzuord (src/modules/statistik/components/StatistikBereich.jsx:596)",
    "bouton": "Alle ablehnen → pauschal / Auswahl übernehmen / Auswahl ablehnen → pauschal",
    "declencheur": "clic",
    "suivants": [],
@@ -492,8 +492,8 @@
    "id": "statistik.zuordnungenZuruecksetzen",
    "titre_de": "Alle Zuordnungen zurücksetzen",
    "appels": [
-    "src/modules/statistik/components/StatistikBereich.jsx:543",
-    "src/modules/statistik/components/StatistikBereich.jsx:645",
+    "src/modules/statistik/components/StatistikBereich.jsx:534",
+    "src/modules/statistik/components/StatistikBereich.jsx:636",
     "src/modules/statistik/repository.js:314"
    ],
    "ecrit": [
@@ -506,14 +506,14 @@
      "cible": "kosten_zuordnung_zuruecksetzen (dualSchreiben)"
     }
    ],
-   "ecran": "StatistikBereich › statzuord › Bereits zugeordnet (src/modules/statistik/components/StatistikBereich.jsx:644)",
+   "ecran": "StatistikBereich › statzuord › Bereits zugeordnet (src/modules/statistik/components/StatistikBereich.jsx:635)",
    "bouton": "↩ Alle Zuordnungen zurücksetzen",
    "declencheur": "clic",
    "suivants": [
     "statistik.kostenZuordnen"
    ],
    "profil": "statistiker",
-   "droit": "src/lib/roles.js:1374 (kosten) ; affichage darf src/modules/statistik/components/StatistikBereich.jsx:644",
+   "droit": "src/lib/roles.js:1374 (kosten) ; affichage darf src/modules/statistik/components/StatistikBereich.jsx:635",
    "peutAussi": [
     "chefin",
     "master"
@@ -532,9 +532,9 @@
    "id": "statistik.rechnungZeitraumUebernehmen",
    "titre_de": "Leistungszeitraum einer Rechnung übernehmen oder ändern",
    "appels": [
-    "src/modules/statistik/components/StatistikBereich.jsx:799",
-    "src/modules/statistik/components/StatistikBereich.jsx:821",
-    "src/modules/statistik/components/StatistikBereich.jsx:782",
+    "src/modules/statistik/components/StatistikBereich.jsx:790",
+    "src/modules/statistik/components/StatistikBereich.jsx:812",
+    "src/modules/statistik/components/StatistikBereich.jsx:773",
     "src/modules/statistik/components/StatistikBereich.jsx:196",
     "src/modules/statistik/repository.js:461",
     "src/legacy/App.jsx:1970"
@@ -549,12 +549,12 @@
      "cible": "statistikRepository.rechnungZeitraumSetzen (garde + Verlauf rechnung_zeitraum_gesetzt)"
     }
    ],
-   "ecran": "StatistikBereich › rentab › RechnungZeitraumVorschlag (src/modules/statistik/components/StatistikBereich.jsx:750)",
+   "ecran": "StatistikBereich › rentab › RechnungZeitraumVorschlag (src/modules/statistik/components/StatistikBereich.jsx:741)",
    "bouton": "✓ Übernehmen / ✓ Änderung übernehmen",
    "declencheur": "clic",
    "suivants": [],
    "profil": "statistiker",
-   "droit": "src/lib/roles.js:1374 (kosten) ; garde darf src/modules/statistik/components/StatistikBereich.jsx:779 ; rollenWacheGeregelt src/modules/statistik/repository.js:462",
+   "droit": "src/lib/roles.js:1374 (kosten) ; garde darf src/modules/statistik/components/StatistikBereich.jsx:770 ; rollenWacheGeregelt src/modules/statistik/repository.js:462",
    "peutAussi": [
     "chefin",
     "master"
@@ -573,9 +573,9 @@
    "id": "statistik.rechnungZeitraumZuruecksetzen",
    "titre_de": "Leistungszeitraum zurücksetzen",
    "appels": [
-    "src/modules/statistik/components/StatistikBereich.jsx:843",
-    "src/modules/statistik/components/StatistikBereich.jsx:845",
-    "src/modules/statistik/components/StatistikBereich.jsx:907",
+    "src/modules/statistik/components/StatistikBereich.jsx:834",
+    "src/modules/statistik/components/StatistikBereich.jsx:836",
+    "src/modules/statistik/components/StatistikBereich.jsx:898",
     "src/modules/statistik/repository.js:518"
    ],
    "ecrit": [
@@ -588,7 +588,7 @@
      "cible": "rechnungZeitraumZuruecksetzen (Verlauf)"
     }
    ],
-   "ecran": "StatistikBereich › rentab › RechnungZeitraumVorschlag (src/modules/statistik/components/StatistikBereich.jsx:907)",
+   "ecran": "StatistikBereich › rentab › RechnungZeitraumVorschlag (src/modules/statistik/components/StatistikBereich.jsx:898)",
    "bouton": "↩ zurücksetzen",
    "declencheur": "clic",
    "suivants": [
@@ -614,8 +614,8 @@
    "id": "statistik.eigeneKostenSpeichern",
    "titre_de": "Eigene Kosten erfassen oder korrigieren",
    "appels": [
-    "src/modules/statistik/components/StatistikBereich.jsx:1540",
-    "src/modules/statistik/components/StatistikBereich.jsx:1732",
+    "src/modules/statistik/components/StatistikBereich.jsx:1531",
+    "src/modules/statistik/components/StatistikBereich.jsx:1723",
     "src/modules/statistik/repository.js:584",
     "src/modules/statistik/repository.js:926"
    ],
@@ -629,7 +629,7 @@
      "cible": "kosten_positionen (tUpsert sous dualSchreiben)"
     }
    ],
-   "ecran": "StatistikBereich › statkosten › KostenTab (src/modules/statistik/components/StatistikBereich.jsx:1499)",
+   "ecran": "StatistikBereich › statkosten › KostenTab (src/modules/statistik/components/StatistikBereich.jsx:1490)",
    "bouton": "Speichern / ✏ Korrektur speichern",
    "declencheur": "clic",
    "suivants": [
@@ -637,7 +637,7 @@
     "statistik.eigeneKostenLoeschen"
    ],
    "profil": "statistiker",
-   "droit": "src/lib/roles.js:1374 (kosten) ; garde darf src/modules/statistik/components/StatistikBereich.jsx:1506",
+   "droit": "src/lib/roles.js:1374 (kosten) ; garde darf src/modules/statistik/components/StatistikBereich.jsx:1497",
    "peutAussi": [
     "chefin",
     "master"
@@ -649,8 +649,8 @@
    "id": "statistik.eigeneKostenLoeschen",
    "titre_de": "Eigene Kostenposition löschen (Papierkorb)",
    "appels": [
-    "src/modules/statistik/components/StatistikBereich.jsx:1576",
-    "src/modules/statistik/components/StatistikBereich.jsx:1793",
+    "src/modules/statistik/components/StatistikBereich.jsx:1567",
+    "src/modules/statistik/components/StatistikBereich.jsx:1784",
     "src/modules/statistik/repository.js:683"
    ],
    "ecrit": [
@@ -659,14 +659,14 @@
      "cible": "state:statistik (eigeneKosten → papierkorb)"
     }
    ],
-   "ecran": "StatistikBereich › statkosten › Eigene Kosten (src/modules/statistik/components/StatistikBereich.jsx:1793)",
+   "ecran": "StatistikBereich › statkosten › Eigene Kosten (src/modules/statistik/components/StatistikBereich.jsx:1784)",
    "bouton": "Löschen",
    "declencheur": "clic",
    "suivants": [
     "statistik.eigeneKostenWiederherstellen"
    ],
    "profil": "statistiker",
-   "droit": "src/lib/roles.js:1374 (kosten) ; garde darf src/modules/statistik/components/StatistikBereich.jsx:1506",
+   "droit": "src/lib/roles.js:1374 (kosten) ; garde darf src/modules/statistik/components/StatistikBereich.jsx:1497",
    "peutAussi": [
     "chefin",
     "master"
@@ -678,8 +678,8 @@
    "id": "statistik.eigeneKostenWiederherstellen",
    "titre_de": "Gelöschte Kostenposition wiederherstellen",
    "appels": [
-    "src/modules/statistik/components/StatistikBereich.jsx:1589",
-    "src/modules/statistik/components/StatistikBereich.jsx:1830",
+    "src/modules/statistik/components/StatistikBereich.jsx:1580",
+    "src/modules/statistik/components/StatistikBereich.jsx:1821",
     "src/modules/statistik/repository.js:738"
    ],
    "ecrit": [
@@ -688,12 +688,12 @@
      "cible": "state:statistik (papierkorb → eigeneKosten)"
     }
    ],
-   "ecran": "StatistikBereich › statkosten › Papierkorb (src/modules/statistik/components/StatistikBereich.jsx:1808)",
+   "ecran": "StatistikBereich › statkosten › Papierkorb (src/modules/statistik/components/StatistikBereich.jsx:1799)",
    "bouton": "↩ Wiederherstellen",
    "declencheur": "clic",
    "suivants": [],
    "profil": "statistiker",
-   "droit": "src/lib/roles.js:1374 (kosten) ; garde darf src/modules/statistik/components/StatistikBereich.jsx:1829",
+   "droit": "src/lib/roles.js:1374 (kosten) ; garde darf src/modules/statistik/components/StatistikBereich.jsx:1820",
    "peutAussi": [
     "chefin",
     "master"
@@ -789,12 +789,12 @@
      "cible": "state:statistik.einstellungen.datev"
     }
    ],
-   "ecran": "StatistikBereich › rentab › DatevEinstellungen (src/modules/statistik/components/StatistikBereich.jsx:1274)",
+   "ecran": "StatistikBereich › rentab › DatevEinstellungen (src/modules/statistik/components/StatistikBereich.jsx:1265)",
    "bouton": "Speichern",
    "declencheur": "clic",
    "suivants": [],
    "profil": "statistiker",
-   "droit": "src/lib/roles.js:1374 (kosten) ; darf passé src/modules/statistik/components/StatistikBereich.jsx:1274 ; rollenWacheGeregelt src/modules/statistik/repository.js:997",
+   "droit": "src/lib/roles.js:1374 (kosten) ; darf passé src/modules/statistik/components/StatistikBereich.jsx:1265 ; rollenWacheGeregelt src/modules/statistik/repository.js:997",
    "peutAussi": [
     "chefin",
     "master"
@@ -1373,7 +1373,7 @@
     {
      "art": "glocke",
      "typ": "statistik_vorschlag_offen (aucune cloche quand un Vorschlag arrive)",
-     "ou": "src/modules/statistik/components/StatistikBereich.jsx:422",
+     "ou": "src/modules/statistik/components/StatistikBereich.jsx:413",
      "soll": true
     }
    ],
@@ -1443,7 +1443,7 @@
       "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
       "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
       "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -1460,7 +1460,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "Vorschlag de kostenZuordnungListe (src/modules/statistik/components/StatistikBereich.jsx:417) et monatsWache (src/modules/statistik/components/StatistikBereich.jsx:447)",
+      "daten": "Vorschlag de kostenZuordnungListe (src/modules/statistik/components/StatistikBereich.jsx:417) et monatsWache (src/modules/statistik/components/StatistikBereich.jsx:438)",
       "schwelle": "Vorschlag avec une seule Baustelle candidate, mois ouvert, montant sous un seuil réglable ; sinon proposer",
       "sichtbar": "Verlauf kosten_zuordnung + cloche statistik_zuordnungen_entschieden (repository.js:436)",
       "zurueck": "zuordnungenZuruecksetzen src/modules/statistik/repository.js:314"
@@ -1477,7 +1477,7 @@
       "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
       "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
       "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -1504,7 +1504,7 @@
       "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
       "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
       "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     }
    ]
@@ -1515,7 +1515,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "un coût hors des Abteilungen est saisi par le statistiker (écran statkosten)",
-    "ou": "src/modules/statistik/components/StatistikBereich.jsx:1522"
+    "ou": "src/modules/statistik/components/StatistikBereich.jsx:1513"
    },
    "erkennung": {
     "heute": null,
@@ -1548,7 +1548,7 @@
    "kette": "hérite : une position avec Baustelle entre dans la Rentabilität ; une position sans Baustelle entre dans la file de Zuordnung (D4.statistik.kostenZuordnung), relue à l'ouverture",
    "schutz": [
     {
-     "ou": "src/modules/statistik/components/StatistikBereich.jsx:1531",
+     "ou": "src/modules/statistik/components/StatistikBereich.jsx:1522",
      "plafond": "correction = motif obligatoire",
      "quoi": "frage() avant eigeneKostenSpeichern sur une position existante"
     }
@@ -1569,7 +1569,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "factures récurrentes déjà saisies (state:statistik.eigeneKosten, rhythmus, src/modules/statistik/components/StatistikBereich.jsx:1722)",
+      "daten": "factures récurrentes déjà saisies (state:statistik.eigeneKosten, rhythmus, src/modules/statistik/components/StatistikBereich.jsx:1713)",
       "schwelle": "seulement reconduire une position récurrente identique (même catégorie, montant, Verteilung) ; toute nouvelle position reste humaine",
       "sichtbar": "Verlauf eigene_kosten_erfasst",
       "zurueck": "eigeneKostenLoeschen src/modules/statistik/repository.js:683"
@@ -1586,7 +1586,7 @@
       "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
       "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
       "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -1619,7 +1619,7 @@
       "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
       "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
       "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     }
    ]
@@ -1630,7 +1630,7 @@
    "ereignis": {
     "art": "signal",
     "quoi": "une facture sortante apparaît au registre (rechnreg) avec un Leistungszeitraum lu automatiquement (Vorschlag)",
-    "ou": "src/modules/statistik/components/StatistikBereich.jsx:773"
+    "ou": "src/modules/statistik/components/StatistikBereich.jsx:764"
    },
    "erkennung": {
     "heute": null,
@@ -1693,7 +1693,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "Vorschlag von/bis de ausgangNummern(rechnreg) (src/modules/statistik/components/StatistikBereich.jsx:773)",
+      "daten": "Vorschlag von/bis de ausgangNummern(rechnreg) (src/modules/statistik/components/StatistikBereich.jsx:764)",
       "schwelle": "Vorschlag complet (von ≤ bis), mois ouverts, aucune saisie manuelle ; sinon proposer",
       "sichtbar": "Verlauf rechnung_zeitraum_gesetzt",
       "zurueck": "rechnungZeitraumZuruecksetzen src/modules/statistik/repository.js:518"
@@ -1710,7 +1710,7 @@
       "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
       "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
       "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -1720,7 +1720,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "regZeit de state:finanzen (src/modules/statistik/components/StatistikBereich.jsx:781)",
+      "daten": "regZeit de state:finanzen (src/modules/statistik/components/StatistikBereich.jsx:772)",
       "schwelle": "seulement le retour d'une période posée par le jumeau et contestée",
       "sichtbar": "cloche statistik_zeitraum_zurueck (repository.js:568)",
       "zurueck": "rechnungZeitraumSetzen src/modules/statistik/repository.js:461"
@@ -1737,7 +1737,7 @@
       "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
       "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
       "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     }
    ]
@@ -1748,7 +1748,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "le Buchungsstapel est refusé faute de Berater/Mandant/comptes, ou une catégorie n'a pas de compte",
-    "ou": "src/modules/statistik/components/StatistikBereich.jsx:1235"
+    "ou": "src/modules/statistik/components/StatistikBereich.jsx:1226"
    },
    "erkennung": {
     "heute": "src/modules/statistik/components/DatevEinstellungen.jsx:27 (datevKopfFehlt, « unvollständig » au rendu seulement)",
@@ -1775,7 +1775,7 @@
    "kette": "rien ne le démarre : l'export DATEV (StatistikBereich.jsx:1215) reste un téléchargement manuel",
    "schutz": [
     {
-     "ou": "src/modules/statistik/components/StatistikBereich.jsx:1235",
+     "ou": "src/modules/statistik/components/StatistikBereich.jsx:1226",
      "plafond": "export refusé si l'en-tête manque",
      "quoi": "buchungsstapelExtf rend ok=false"
     }
@@ -1814,7 +1814,7 @@
       "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
       "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
       "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     }
    ]
@@ -1919,7 +1919,7 @@
       "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
       "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
       "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -1947,7 +1947,7 @@
       "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
       "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
       "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     }
    ]
@@ -2031,7 +2031,7 @@
       "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
       "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
       "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -2058,7 +2058,7 @@
       "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
       "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
       "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     }
    ]
@@ -2162,7 +2162,7 @@
       "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
       "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
       "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -2189,7 +2189,7 @@
       "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
       "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
       "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -2216,7 +2216,7 @@
       "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
       "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
       "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -2250,7 +2250,7 @@
       "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
       "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
       "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     }
    ]
@@ -2345,7 +2345,7 @@
       "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
       "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
       "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
     {
@@ -2372,7 +2372,7 @@
       "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
       "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
       "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:104)"
+      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     }
    ]
@@ -2382,14 +2382,14 @@
   {
    "id": "statistik.defizitSelMerken",
    "appels": [
-    "src/modules/statistik/components/StatistikBereich.jsx:1239"
+    "src/modules/statistik/components/StatistikBereich.jsx:1230"
    ],
    "raison": "sessionStorage DEFIZIT_SEL : la Baustelle choisie voyage vers l'écran Wirtschaft (navigation)"
   },
   {
    "id": "statistik.periodeMerken",
    "appels": [
-    "src/modules/statistik/components/StatistikBereich.jsx:2070"
+    "src/modules/statistik/components/StatistikBereich.jsx:2061"
    ],
    "raison": "periodeSchreiben en sessionStorage : préférence d'affichage de la période"
   },
@@ -2404,7 +2404,7 @@
  "nonEcritures": [
   {
    "appels": [
-    "src/modules/statistik/components/StatistikBereich.jsx:434"
+    "src/modules/statistik/components/StatistikBereich.jsx:425"
    ],
    "raison": "Set.delete en mémoire (sélection des cases à cocher)"
   },
@@ -2416,7 +2416,7 @@
   },
   {
    "appels": [
-    "src/modules/statistik/components/StatistikBereich.jsx:1194"
+    "src/modules/statistik/components/StatistikBereich.jsx:1185"
    ],
    "raison": "paie — hors dissection (DATEV Lohn : navigation vers Lohn › Monat, aucune écriture)"
   },
@@ -2461,7 +2461,7 @@
    "quoi": "akteur = drole (code de profil) : le Verlauf des Befunde porte « statistiker » au lieu du libellé d'acteur (StatistikBereich utilise akteurName)."
   },
   {
-   "ou": "src/modules/statistik/components/StatistikBereich.jsx:843",
+   "ou": "src/modules/statistik/components/StatistikBereich.jsx:834",
    "quoi": "rechnungZeitraumZuruecksetzen appelé sans clientRequestId : l'anti-rejeu de la porte (repository.js:546) ne joue jamais depuis l'écran."
   }
  ],
@@ -2475,23 +2475,23 @@
    "raison": "écriture state:statistik (kostenmodellZuruecksetzen) appelée par une prop `zuruecksetzen(...)` : invisible au grep"
   },
   {
-   "ort": "src/modules/statistik/components/StatistikBereich.jsx:455",
+   "ort": "src/modules/statistik/components/StatistikBereich.jsx:446",
    "raison": "commande befehle.metier kostenZuordnen (écriture state:statistik.zuordnungen) non vue par le grep"
   },
   {
-   "ort": "src/modules/statistik/components/StatistikBereich.jsx:499",
+   "ort": "src/modules/statistik/components/StatistikBereich.jsx:490",
    "raison": "kostenZuordnen en boucle (Alle Vorschläge annehmen) non vue par le grep"
   },
   {
-   "ort": "src/modules/statistik/components/StatistikBereich.jsx:803",
+   "ort": "src/modules/statistik/components/StatistikBereich.jsx:794",
    "raison": "setZ → setFin écrit state:finanzen (spiegelSchreiben App.jsx:1970), écriture par prop invisible au grep"
   },
   {
-   "ort": "src/modules/statistik/components/StatistikBereich.jsx:1576",
+   "ort": "src/modules/statistik/components/StatistikBereich.jsx:1567",
    "raison": "st.eigeneKostenLoeschen (écriture state:statistik) non vue par le grep"
   },
   {
-   "ort": "src/modules/statistik/components/StatistikBereich.jsx:1589",
+   "ort": "src/modules/statistik/components/StatistikBereich.jsx:1580",
    "raison": "st.eigeneKostenWiederherstellen (écriture state:statistik) non vue par le grep"
   },
   {

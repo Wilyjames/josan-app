@@ -28,7 +28,7 @@
       "von": "D5.zustand.aufnahme",
       "nach": "D5.zwillingRegler.ereignisStartAnzeige",
       "art": "code",
-      "schreibt": "src/modules/zwillingZustand/laden.js:93",
+      "schreibt": "src/modules/zwillingZustand/laden.js:94",
       "liest": "src/modules/zwillingRegler/q2rest/ereignisStart.js:28",
       "signal": "zwilling_ereignis_melden → perform n3_ereignis_start (supabase/migrations/20261213730700_n4_zwilling_ereignis_n3_material.sql:52) → Zeile n3_ereignis_start (supabase/migrations/20261213661000_n3_ereignis_start.sql:129) → neueinstellung; Schalter n3:q2_reste_1213"
     },
@@ -44,7 +44,7 @@
       "von": "D5.zustand.baustellenende",
       "nach": "D5.zwillingRegler.ereignisStartAnzeige",
       "art": "code",
-      "schreibt": "src/modules/zwillingZustand/laden.js:93",
+      "schreibt": "src/modules/zwillingZustand/laden.js:94",
       "liest": "src/modules/zwillingRegler/q2rest/ereignisStart.js:28",
       "signal": "zwilling_ereignis_melden → perform n3_ereignis_start (supabase/migrations/20261213730700_n4_zwilling_ereignis_n3_material.sql:52) → Zeile n3_ereignis_start (supabase/migrations/20261213661000_n3_ereignis_start.sql:129) → baustellenende; Schalter n3:q2_reste_1213"
     },
@@ -60,7 +60,7 @@
       "von": "D5.zustand.neuerAuftrag",
       "nach": "D5.zwillingRegler.ereignisStartAnzeige",
       "art": "code",
-      "schreibt": "src/modules/zwillingZustand/laden.js:93",
+      "schreibt": "src/modules/zwillingZustand/laden.js:94",
       "liest": "src/modules/zwillingRegler/q2rest/ereignisStart.js:28",
       "signal": "zwilling_ereignis_melden → perform n3_ereignis_start (supabase/migrations/20261213730700_n4_zwilling_ereignis_n3_material.sql:52) → Zeile n3_ereignis_start (supabase/migrations/20261213661000_n3_ereignis_start.sql:129) → neue_baustelle; Schalter n3:q2_reste_1213"
     },
@@ -76,7 +76,7 @@
       "von": "D5.zustand.nachweisAblauf",
       "nach": "D5.zwillingRegler.ereignisStartAnzeige",
       "art": "code",
-      "schreibt": "src/modules/zwillingZustand/laden.js:93",
+      "schreibt": "src/modules/zwillingZustand/laden.js:94",
       "liest": "src/modules/zwillingRegler/q2rest/ereignisStart.js:28",
       "signal": "zwilling_ereignis_melden → perform n3_ereignis_start (supabase/migrations/20261213730700_n4_zwilling_ereignis_n3_material.sql:52) → Zeile n3_ereignis_start (supabase/migrations/20261213661000_n3_ereignis_start.sql:129) → nachweis_ablauf; Schalter n3:q2_reste_1213"
     },
@@ -92,7 +92,7 @@
       "von": "D5.zustand.lnAbgelehnt",
       "nach": "D5.zwillingRegler.ereignisStartAnzeige",
       "art": "code",
-      "schreibt": "src/modules/zwillingZustand/laden.js:93",
+      "schreibt": "src/modules/zwillingZustand/laden.js:94",
       "liest": "src/modules/zwillingRegler/q2rest/ereignisStart.js:28",
       "signal": "zwilling_ereignis_melden → perform n3_ereignis_start (supabase/migrations/20261213730700_n4_zwilling_ereignis_n3_material.sql:52) → Zeile n3_ereignis_start (supabase/migrations/20261213661000_n3_ereignis_start.sql:129) → ln_anforderung#4 (melden); Schalter n3:q2_reste_1213"
     },
@@ -108,7 +108,7 @@
       "von": "D5.zustand.ausfallSchichtOffen",
       "nach": "D5.zwillingRegler.ereignisStartAnzeige",
       "art": "code",
-      "schreibt": "src/modules/zwillingZustand/laden.js:104",
+      "schreibt": "src/modules/zwillingZustand/laden.js:105",
       "liest": "src/modules/zwillingRegler/q2rest/ereignisStart.js:28",
       "signal": "zwilling_ausfall_melden → perform n3_ereignis_start (supabase/migrations/20261213661000_n3_ereignis_start.sql:276) → starten abwesenheit_ersatz"
     },
@@ -124,7 +124,7 @@
       "von": "D5.zustand.ausfallSchichtOffen",
       "nach": "D5.q2.abwesenheitErsatz",
       "art": "code",
-      "schreibt": "src/modules/zwillingZustand/laden.js:104",
+      "schreibt": "src/modules/zwillingZustand/laden.js:105",
       "liest": "src/modules/zwillingRegler/premium/BandPremium.jsx:80",
       "signal": "Fakt regel ausfall (zwillingVia zustand) in zwilling_fakten → AbwesenheitErsatz-Knopf in der Bande"
     },
@@ -333,7 +333,7 @@
       "nach": "D5.leitstand.wocheSichernUndLernen",
       "art": "code",
       "schreibt": "supabase/migrations/20261213650300_zwilling_kette_woche_mahnen.sql:54",
-      "liest": "src/modules/zwillingRegler/leitstand/laden.js:402",
+      "liest": "src/modules/zwillingRegler/leitstand/laden.js:404",
       "signal": "Glocke zwilling_kette_woche_fehlt mit ziel view lage → Öffnen des Leitstands durch chefin/master → vorwocheSichern; dessen zwilling_kette_woche_schreiben (laden.js:50) zieht die Mahnung zurück (20261213650300_zwilling_kette_woche_mahnen.sql:46)"
     },
     {

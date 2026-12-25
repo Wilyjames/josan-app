@@ -12,6 +12,7 @@
 //  Interrupteur `plansperre.je_funktion` AUS : l'écran se LIT (c'est le
 //  diagnostic : on voit que Helfer n'a rien qui bloque), il ne s'écrit pas.
 // ============================================================
+import { FolgenBueroTor } from "../../zwillingFolgen/FolgenTor.jsx"; import { folgenVorGesteAn } from "../../zwillingFolgen/schalter.js";
 import { useMemo, useRef, useState } from "react";
 import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
@@ -74,9 +75,11 @@ export default function PlansperreJeFunktion({ vw: vwRoh = null, mitarbeiter = [
     if (neuGesperrt.length) {
       const a = await frage({ titel: tt("Sperre verschärfen?"),
         text: `${f.code} ${f.kuerzel} · ${t.name} → ${tt(STUFE_LABEL[stufe])}`,
-        details: `${neuGesperrt.length} ${tt("Person(en) werden für diese Funktion gesperrt")}: ${neuGesperrt.slice(0, 12).join(", ")}${neuGesperrt.length > 12 ? " …" : ""}`,
+        details: <>{folgenVorGesteAn() ? `${neuGesperrt.length === 1 ? tt("1 Person wird für diese Funktion gesperrt") : `${neuGesperrt.length} ${tt("Personen werden für diese Funktion gesperrt")}`}: ${neuGesperrt.slice(0, 12).join(", ")}${neuGesperrt.length > 12 ? " …" : ""}` : `${neuGesperrt.length} ${tt("Person(en) werden für diese Funktion gesperrt")}: ${neuGesperrt.slice(0, 12).join(", ")}${neuGesperrt.length > 12 ? " …" : ""}`}<FolgenBueroTor geste="typ" daten={{ typId: t.id, nachher: neu, funktion: code }} /></>,
         gefahr: true, okLabel: tt("Sperre setzen") });
       if (a !== true) return;   // `frage` sans saisie rend un booléen (lib/frage.js)
+    } else if (folgenVorGesteAn()) {   // 25.12 (A6) : auch wer lockert, sieht vorher, welche Schichten dadurch frei werden
+      const frei = vorher.gesperrt.filter((n) => !nachher.gesperrt.includes(n)); if (frei.length && !(await frage({ titel: tt("Sperre lockern?"), text: `${f.code} ${f.kuerzel} · ${t.name} → ${tt(STUFE_LABEL[stufe])}`, details: <FolgenBueroTor geste="typ" daten={{ typId: t.id, nachher: neu, funktion: code }} />, okLabel: tt("Lockern"), gefahr: false }))) return;
     }
     laeuft.current = true;
     const stempel = ausstandStempel(ausstehendeSchreibungen(), AUSSTAND);   // M10-B4 (04.12) : comme DokumentTypen (ehrlichMelden, R29A-7 / P096-09)

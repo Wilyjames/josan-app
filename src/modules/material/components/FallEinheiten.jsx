@@ -5,7 +5,7 @@
 //  quantité, état) et un bouton vers la planification de la semaine. Clé concept:v2_audit_10_4_1219 : AUS (ou aucun cas)
 //  → rien. Lecture seule, rien n'est sorti du Lager.
 // ============================================================
-import "../materialRuhig1224.css"; import { useMemo, useState } from "react";
+import "../materialRuhig1224.css"; import "../wieder1225.css"; import "../../gemeinsam/reiterAlle1225.css"; import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { materialVerlauf, normName } from "../logic.js";
 import { fallOrtHier, tagText, fristZeile } from "../../v2/ansicht/mz/fallOrt.js";

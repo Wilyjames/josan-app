@@ -1,7 +1,7 @@
 // T4 : l'Anfahrt dans les trois plans. Monde inventé.
 import { describe, it, expect } from "vitest";
-import { anfahrtDesPlans, adresseVon, spritDesPlans } from "../anfahrt.js";
-import { dreiPlaene } from "../dreiPlaene.js";
+import { anfahrtDesPlans, adresseVon, spritDesPlans, mitErfahrung, fahrzeitText } from "../anfahrt.js";
+import { dreiPlaene } from "../dreiPlaene.js"; import { anfahrtLaden } from "../anfahrtLaden.js";
 import { entfernung } from "../../planenSmart/planung/saetze.js";
 import { welt4Wochen } from "../../v2/ziel/__tests__/_welt4wochen.js";
 
@@ -10,7 +10,17 @@ describe("anfahrtDesPlans", () => {
   it("somme sur les Einsätze, la plus longue, et ce qui n'est pas calculé — jamais zéro pour une absence", () => {
     const km = { a: 40, b: 86 }, r = anfahrtDesPlans(TAGE, (id) => (km[id] != null ? { km: km[id] } : { km: null, grund: "Startadresse der Person fehlt" }));
     expect(r).toMatchObject({ gelesen: true, km: 166, weiteste: 86, einsaetze: 4, ohne: 1 });
-    expect(r.text).toBe("166\u00a0km in der Woche · weiteste 86\u00a0km · 1 ohne Strecke");
+    expect(r.text).toBe("166\u00a0km in der Woche · weiteste 86\u00a0km, etwa 1\u00a0Std. 45\u00a0Min. Fahrt (geschätzt) · 1 ohne Strecke");
+  });
+  it("des vrais trajets : les km déjà déclarés pour ce chantier passent d'abord (l'ordre de la ville), puis la matrice ; un autre chantier ne compte pas", () => {
+    const f = mitErfahrung((id) => ({ a: { km: 40 }, b: { km: 90 } })[id] || { km: null, grund: "Diese Strecke ist noch nicht berechnet." }, [["a", "Süd", 55], ["b", "nord ", 86.4], ["c", "Süd", 12]], "Nord");
+    expect([f("a"), f("b"), f("c")]).toEqual([{ km: 40 }, { km: 86, gelernt: true }, { km: null, grund: "Diese Strecke ist noch nicht berechnet." }]);
+    const r = anfahrtDesPlans(TAGE, f); expect(r).toMatchObject({ km: 166, gelernt: 1, ohne: 1 }); expect(r.text).toMatch(/ · 1 Strecke aus früheren Fahrten · 1 ohne Strecke$/);
+    expect([fahrzeitText(20), fahrzeitText(50)]).toEqual(["etwa 25\u00a0Min. Fahrt (geschätzt)", "etwa 1\u00a0Std. Fahrt (geschätzt)"]);
+  });
+  it("la lecture : les Tankanfragen seulement pour qui les voit ; la matrice tombée : rien d'inventé", async () => {
+    const gefragt = [], L0 = await anfahrtLaden("chefin", { matrix: async () => ({}), gefahren: async (d) => { gefragt.push(d); return [["a1", "Nord", 30]]; } }); expect(gefragt).toEqual(["chefin"]); expect(L0({ weeks: [], sd: null })({ baustelle: "Nord" })("a1")).toEqual({ km: 30, gelernt: true });
+    expect(await anfahrtLaden("chefin", { matrix: async () => { throw new Error("Netz"); }, gefahren: async () => [] })).toBe(null);
   });
   it("matrice pas lue, adresse absente, plan sans personne", () => {
     expect(anfahrtDesPlans(TAGE, null)).toMatchObject({ gelesen: false, text: "nicht gelesen" });

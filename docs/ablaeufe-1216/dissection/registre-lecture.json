@@ -987,7 +987,7 @@
    ]
   },
   "src/modules/ln/components/LnManagementView.jsx": {
-   "lignes": 1279,
+   "lignes": 1277,
    "tranches": [
     [
      1,
@@ -1011,8 +1011,8 @@
     ],
     [
      1101,
-     1279,
-     "PickPanel des trois modes avec Baustellen couvertes et note ; carte du Tankbeleg (zuordnen, aufheben, öffnen, Datei löschen, grisés sans droit ln) ; Vorschläge machine non libérés (freigeben/verwerfen sous darfEntscheidungZurueck) ; regroupement par Kasten dans ErledigtHuelle ; LnPapierZeitraumDialog (von/bis obligatoires avant le choix du fichier). Aucune écriture directe : tout passe par mgmt (hooks.js) ; aucun niveau d'autonomie lu, aucune Frist automatique — anmahnen reste un clic. 24.12 (Z5) : les deux gardes « Bitte zuerst den Nachweis öffnen » retirées ; la question de confirmation reste avant l'écriture."
+     1277,
+     "PickPanel des trois modes avec Baustellen couvertes et note ; carte du Tankbeleg (zuordnen, aufheben, öffnen, Datei löschen, grisés sans droit ln) ; Vorschläge machine non libérés (freigeben/verwerfen sous darfEntscheidungZurueck) ; regroupement par Kasten dans ErledigtHuelle ; LnPapierZeitraumDialog (von/bis obligatoires avant le choix du fichier). Aucune écriture directe : tout passe par mgmt (hooks.js) ; aucun niveau d'autonomie lu, aucune Frist automatique — anmahnen reste un clic. 24.12 (Z5) : les deux gardes « Bitte zuerst den Nachweis öffnen » retirées ; la question de confirmation reste avant l'écriture. · Raccourci, relu le 2026-12-25 (diff entier) : Bandeau des autres semaines et LnPruefPanel de nouveau en haut de chaque onglet ; zumSeg : un lien mène à la file neuve (zielSeg) ; compteur Ausgabe · Rückgabe ; mêmes gestes, mêmes droits, aucune écriture neuve."
     ]
    ]
   },
@@ -1117,27 +1117,27 @@
    ]
   },
   "src/modules/ln/components/LnStrukturKopf.jsx": {
-   "lignes": 63,
+   "lignes": 64,
    "tranches": [
     [
      1,
      63,
      "En-tête et sous-onglets de la structure ln:struktur_1203 : ModulKopf (phrase « zu prüfen · fehlend · in der Abrechnung offen ») et ModulBereiche (zones avec compteurs), LnStrukturReiter avec badges et ancres ; rien si la bande du Ressort (ui:entete_alle) porte les zones. Navigation, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     64,
+     64,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : Le nombre de « Ausgabe · Rückgabe » sur son entrée ; `aktion` : « Fehlende anmahnen » et le compteur komplett à droite des onglets « Nach Tag » / « Ohne LN ». Aucune écriture."
     ]
    ]
   },
   "src/modules/ln/components/LnStrukturSicht.jsx": {
-   "lignes": 234,
+   "lignes": 232,
    "tranches": [
     [
      1,
-     233,
-     "Les quatre sous-onglets de ln:struktur_1203 (pruefen, fehlend, re, entscheidungen) : range les MÊMES cartes (karte/boxKarte de la vue) — file « Zu prüfen » par Baustelle → jour (zuPruefenFile), envois MA, retours signés, Eingang du Postfach replié et lu à l'ouverture, Klärungen tardives, « Womit anfangen » ; « Fehlend » : boxes sans LN avec jours en puces et bouton « Fehlende anmahnen » (onAnmahnen, grisé sans droit) ; « RE setzen » ; « Entscheidungen » ; ErledigtHuelle pour ce qui est réglé ; KontaktZu. Aucune écriture propre ; « jamais Nichts zu prüfen » tant que le Postfach n'est pas lu. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
-    ],
-    [
-     234,
-     234,
-     "Changement depuis le registre, relu le 25.12 (diff entier) : les boutons du Zwilling (ZwillingHier) sous les jours sans Leistungsnachweis ; affichage."
+     232,
+     "Les quatre sous-onglets de ln:struktur_1203 (pruefen, fehlend, re, entscheidungen) : range les MÊMES cartes (karte/boxKarte de la vue) — file « Zu prüfen » par Baustelle → jour (zuPruefenFile), envois MA, retours signés, Eingang du Postfach replié et lu à l'ouverture, Klärungen tardives, « Womit anfangen » ; « Fehlend » : boxes sans LN avec jours en puces et bouton « Fehlende anmahnen » (onAnmahnen, grisé sans droit) ; « RE setzen » ; « Entscheidungen » ; ErledigtHuelle pour ce qui est réglé ; KontaktZu. Aucune écriture propre ; « jamais Nichts zu prüfen » tant que le Postfach n'est pas lu. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici. · Raccourci, relu le 2026-12-25 (diff entier) : « Womit anfangen » et le bandeau des autres semaines ne sont plus repliés ici : la vue les montre en haut. Le reste est inchangé, aucune écriture."
     ]
    ]
   },
@@ -1872,12 +1872,17 @@
    ]
   },
   "src/modules/ln/lnStruktur.js": {
-   "lignes": 279,
+   "lignes": 284,
    "tranches": [
     [
      1,
      279,
      "Nouvelle structure LN sous ln:struktur_1203 (AUS) : cinq zones (Zu prüfen, Fehlend, Abrechnung, Woche, Archiv), correspondance des onglets d'hier (segAn, SEG_ZONE), kopfZahlen (pruefen, fehlend, abrechnung, woche), zuPruefenFile dédoublonnée par fichier/box/id (cartes eingereicht ou « Entscheidung fehlt », envois de MA de la semaine, Eingang du Postfach), nachBaustelle, ausDateien/ohneDateien, kopfSchritt (prochain pas : pruefen puis fehlend), erledigtWerWann, tankbelegeTeilen (offen / vorschlaege machine non libérés / erledigt). Pur : c'est la FILE que le jumeau pourrait lire comme événement « à décider ». · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. 24.12 (Z5) : istEntschieden et entscheidungsRec : un jour accepté par la carte entière (durchBox) est tranché ; ses pièces ne reviennent plus par l'Eingang du Postfach. Pur."
+    ],
+    [
+     280,
+     284,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : Six zones : « Ausgabe · Rückgabe » a son entrée, « offen » et « zeitraum » leurs onglets ; zielSeg garde le chemin des liens vers la file neuve ; kopfZahlen compte ausgabe. Pur."
     ]
    ]
   },
@@ -6868,6 +6873,16 @@
      1,
      115,
      "Cockpit en LECTURE pour les profils Büro hors Leitung (clé netz:cockpit_alle_1204 + tagesbericht:netz) : cockpitTeilSicht met en mots netz_cockpit_teil (statut auto/fragt/ruht selon status.echt/automatisch — reflet du niveau du Netz, sans le régler), trois nombres, Läuft gerade, propositions « warten auf die Geschäftsführung » ; dépôt : une RPC netz_cockpit_teil l.108 (lecture, filtre serveur). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/AblaufTafel.jsx": {
+   "lignes": 11,
+   "tranches": [
+    [
+     1,
+     11,
+     "Neuf, lu en entier le 2026-12-25 : Leitwerk, « Entscheidungen & Abläufe » : l'écran des Abläufe est de nouveau ouvert, la page neuve vient après ; seule une Auszahlung demandée met la feuille du Lohn-Monat en tête. Ordonne, n'écrit rien."
     ]
    ]
   },

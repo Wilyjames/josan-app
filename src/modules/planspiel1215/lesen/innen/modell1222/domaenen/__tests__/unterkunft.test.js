@@ -51,8 +51,13 @@ describe("Unterkunft — les nuits et les lits", () => {
     expect(gesten(o)).toEqual(["unterkunft.aufenthaltEntfernen", "unterkunft.belegungAendern", "unterkunft.belegen"]);
   });
   it("un lit libre propose seulement d'y loger quelqu'un", () => {
-    const o = finde(m, "bett:u1:B4");
+    const o = finde(modell({ gelesen: { ...Q, zuordnungen: [] }, ...O }), "bett:u1:B4");
     expect(o.zustand).toBe("ok"); expect(o.grund).toBe("Die ganze Woche frei."); expect(gesten(o)).toEqual(["unterkunft.belegen"]);
+  });
+  it("25.12 : une place réservée à une Baustelle n'est pas « frei » (la règle de l'écran) ; on peut toujours y loger quelqu'un", () => {
+    const o = finde(m, "bett:u1:B4");   // z1 : trois places pour BS Nord, une à trois personnes déjà là selon la nuit
+    expect([o.zustand, gesten(o)]).toEqual(["ok", ["unterkunft.belegen"]]); expect(o.grund).toMatch(/^\d Nächte reserviert für BS Nord, noch niemand eingetragen/);
+    expect(new Set(o.naechte.map((n) => n.zustand))).toEqual(new Set(["reserviert", "frei"]));
   });
   it("Auszug inscrit : il se reprend, il ne s'inscrit pas une seconde fois", () => {
     const eins = { ...Q, unterkuenfte: [{ ...U1, belegungen: [U1.belegungen[1]] }] };
@@ -137,7 +142,7 @@ describe("Unterkunft — le même lit jamais retiré deux fois (concept 7.8, C2-
     expect(finde(m, "haus:u1").grund).toBe("Höchstens 1 von 2 Plätzen belegt."); expect(finde(m, "zweibetten:m1")).toBeUndefined(); haeltVertrag(m);
   });
   it("un séjour annulé ne tient aucun lit", () => {
-    const m = lage([b("b1", "m1", "B1", { status: "storniert" })]);
+    const m = modell({ gelesen: { ...Q, zuordnungen: [], unterkuenfte: [{ ...U1, plaetze: 2, belegungen: [b("b1", "m1", "B1", { status: "storniert" })] }] }, ...O });
     expect(finde(m, "bett:u1:B1").naechte[0].zustand).toBe("frei"); haeltVertrag(m);
   });
   it("la même personne dans deux maisons : bloquée, les deux lits nommés, aucun déclaré libre", () => {
