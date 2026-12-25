@@ -13,7 +13,8 @@ export const zeilenFaelle = (zeilen, faelle, dringend = 0) => (zeilen ? `${zeile
 /** « · 2 auf später » : ce que la personne a reporté sort de la liste mais reste compté au menu ; la phrase explique l'écart. Des cas, comme au menu ; rien de reporté : rien. */
 export const spaeterFaelle = (vertagt) => { const n = Array.isArray(vertagt) ? faelleZahl(vertagt) : Number(vertagt) || 0; return n ? ` · ${n} ${tt("auf später")}` : ""; };
 /** CSS-BUERO (24.12.2026) : sous la phrase simple, seulement ce qu'elle ne dit pas : « 79 Fälle ». */
-export const nurFaelle = (faelle) => `${faelle} ${tt(faelle === 1 ? "Fall" : "Fälle")}`;
+/** Eine Sache kann mehrere Fälle bündeln (« Bei dir liegen 23 Sachen », darunter « Zusammen 24 Fälle ») : das Wort sagt, dass es dieselbe Liste ist. */
+export const nurFaelle = (faelle) => (faelle === 1 ? `1 ${tt("Fall")}` : `${tt("Zusammen")} ${faelle} ${tt("Fälle")}`);
 /** Z0 (24.12.2026) — LA PHRASE SIMPLE au-dessus des nombres : les mêmes nombres que `zeilenFaelle` (des lignes, et celles qui pressent), dits en mots. `bestand` null : pas lu, rien. PUR. */
 // 25.12.2026 : solange noch etwas lädt und bisher nichts der Person gehört, stand « Bei dir liegen 3 Sachen … Fang dort an », Sekunden später « Dir selbst ist nichts zugeteilt ».
 // `offen` : das weiss noch niemand, also sagt der Satz nur, was gelesen ist. `mitlesen` steht erst fest, wenn alles da ist (mitlesenStand).

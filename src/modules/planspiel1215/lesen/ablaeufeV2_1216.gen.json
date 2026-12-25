@@ -29060,7 +29060,7 @@
      ],
      "gesteId": "material.qrNeuErzeugen",
      "geste": "src/modules/material/repository.js:3282",
-     "schirm": "src/modules/material/components/MaterialVerfolgung.jsx:1781",
+     "schirm": "src/modules/material/components/MaterialVerfolgung.jsx:1785",
      "rechtZeile": "src/lib/roles.js:1097",
      "ausloeser": {
       "art": "klick"
@@ -29092,7 +29092,7 @@
      ],
      "gesteId": "material.qrEinzelKategorieSetzen",
      "geste": "src/modules/material/repository.js:2955",
-     "schirm": "src/modules/material/components/MaterialVerfolgung.jsx:1760",
+     "schirm": "src/modules/material/components/MaterialVerfolgung.jsx:1764",
      "rechtZeile": "src/lib/roles.js:1097",
      "ausloeser": {
       "art": "klick"
@@ -29696,7 +29696,7 @@
      ],
      "gesteId": "material.annahmeKorrigieren",
      "geste": "src/modules/material/repository.js:2978",
-     "schirm": "src/modules/material/components/MaterialVerfolgung.jsx:766",
+     "schirm": "src/modules/material/components/MaterialVerfolgung.jsx:767",
      "rechtZeile": "src/lib/roles.js:1097",
      "ausloeser": {
       "art": "klick"
@@ -29740,7 +29740,7 @@
      ],
      "gesteId": "material.fehlschlagVerbuchen",
      "geste": "src/modules/material/repository.js:2952",
-     "schirm": "src/modules/material/components/MaterialVerfolgung.jsx:1477",
+     "schirm": "src/modules/material/components/MaterialVerfolgung.jsx:1481",
      "rechtZeile": "src/lib/roles.js:1097",
      "ausloeser": {
       "art": "klick"
@@ -29784,7 +29784,7 @@
      ],
      "gesteId": "material.fehlschlagAufheben",
      "geste": "src/modules/material/repository.js:2954",
-     "schirm": "src/modules/material/components/MaterialVerfolgung.jsx:1513",
+     "schirm": "src/modules/material/components/MaterialVerfolgung.jsx:1517",
      "rechtZeile": "src/lib/roles.js:1097",
      "ausloeser": {
       "art": "klick"
@@ -29822,7 +29822,7 @@
      ],
      "gesteId": "material.ausgabeStornieren",
      "geste": "src/modules/material/repository.js:2951",
-     "schirm": "src/modules/material/components/MaterialVerfolgung.jsx:1573",
+     "schirm": "src/modules/material/components/MaterialVerfolgung.jsx:1577",
      "rechtZeile": "src/lib/roles.js:1097",
      "ausloeser": {
       "art": "klick"
@@ -29860,7 +29860,7 @@
      ],
      "gesteId": "material.stornoAufheben",
      "geste": "src/modules/material/repository.js:2979",
-     "schirm": "src/modules/material/components/MaterialVerfolgung.jsx:776",
+     "schirm": "src/modules/material/components/MaterialVerfolgung.jsx:777",
      "rechtZeile": "src/lib/roles.js:1097",
      "ausloeser": {
       "art": "klick"
@@ -29898,7 +29898,7 @@
      ],
      "gesteId": "material.bewegungMengeKorrigieren",
      "geste": "src/modules/material/repository.js:2977",
-     "schirm": "src/modules/material/components/MaterialVerfolgung.jsx:737",
+     "schirm": "src/modules/material/components/MaterialVerfolgung.jsx:738",
      "rechtZeile": "src/lib/roles.js:1097",
      "ausloeser": {
       "art": "klick"
@@ -29936,7 +29936,7 @@
      ],
      "gesteId": "material.bewegungLoeschen",
      "geste": "src/modules/material/repository.js:2939",
-     "schirm": "src/modules/material/components/MaterialVerfolgung.jsx:549",
+     "schirm": "src/modules/material/components/MaterialVerfolgung.jsx:550",
      "rechtZeile": "src/lib/roles.js:1097",
      "ausloeser": {
       "art": "klick"
@@ -30078,7 +30078,7 @@
      ],
      "gesteId": "material.rueckgabeEntscheiden",
      "geste": "src/modules/material/repository.js:2989",
-     "schirm": "src/modules/material/components/MaterialVerfolgung.jsx:671",
+     "schirm": "src/modules/material/components/MaterialVerfolgung.jsx:672",
      "rechtZeile": "src/lib/roles.js:1097",
      "ausloeser": {
       "art": "klick"
@@ -30122,7 +30122,7 @@
      ],
      "gesteId": "material.rueckgabeNeuEntscheiden",
      "geste": "src/modules/material/repository.js:2967",
-     "schirm": "src/modules/material/components/MaterialVerfolgung.jsx:695",
+     "schirm": "src/modules/material/components/MaterialVerfolgung.jsx:696",
      "rechtZeile": "src/lib/roles.js:1097",
      "ausloeser": {
       "art": "klick"
@@ -30295,7 +30295,7 @@
      ],
      "gesteId": "material.verlustBuchen",
      "geste": "src/modules/material/repository.js:2981",
-     "schirm": "src/modules/material/components/MaterialVerfolgung.jsx:819",
+     "schirm": "src/modules/material/components/MaterialVerfolgung.jsx:820",
      "rechtZeile": "src/lib/roles.js:1097",
      "ausloeser": {
       "art": "klick"
@@ -35587,8 +35587,8 @@
      ],
      "gesteId": "material.bewegungenLeeren",
      "geste": "src/modules/material/repository.js:2940",
-     "schirm": "src/modules/material/components/MaterialVerfolgung.jsx:571",
-     "rechtZeile": "src/modules/material/components/MaterialVerfolgung.jsx:1303",
+     "schirm": "src/modules/material/components/MaterialVerfolgung.jsx:572",
+     "rechtZeile": "src/modules/material/components/MaterialVerfolgung.jsx:1307",
      "ausloeser": {
       "art": "klick"
      },
@@ -53367,7 +53367,7 @@
   {
    "gesteId": "material.fehlschlagAutomatisch",
    "titel": "Übergabe seit 14 Tagen nicht bestätigt",
-   "geste": "src/modules/material/components/MaterialVerfolgung.jsx:166",
+   "geste": "src/modules/material/components/MaterialVerfolgung.jsx:167",
    "ablauf": "material_ablauf_fehlschlag_automatisch",
    "quelle": "D3"
   },

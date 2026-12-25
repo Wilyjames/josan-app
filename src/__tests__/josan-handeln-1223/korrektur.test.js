@@ -55,3 +55,8 @@ describe("plusieurs ordres dans une phrase", () => {
   });
   it("un seul ordre reste entier", () => { for (const q of ["Schick Max und Timo eine Nachricht: Hallo", "Schick Max eine Nachricht: Hol den Schlüssel und schick mir ein Foto", "Bestätige meine Schicht am Montag und am Dienstag", "Beantrage Urlaub vom 11. Januar bis 15. Januar", "Kannst du mich krank melden und den Plan öffnen?"]) expect(teileOrdre(q, ordre, welt)).toBe(null); });
 });
+it("A5 25.12 : « ich bin krank », dann « bis freitag » : derselbe Auftrag, genauer ; ein ganzer Satz bleibt etwas Neues", () => {
+  const x = { text: "ich bin krank", stand: "offen", befehl: { auftrag: { schritte: [{}] }, blockiert: false, pruefungen: [] } }, r = (q) => (korrigiert(q, x, { welt }) || {}).satz || null;
+  expect(r("bis freitag")).toBe("ich bin krank bis freitag"); expect(r("bis ende der woche")).toBe("ich bin krank bis Sonntag");
+  const y = (text, q) => (korrigiert(q, { ...x, text }, { welt }) || {}).satz || null; expect(y("Trag Max Muster krank ein, heute", "bis sonntag")).toBe("Trag Max Muster krank ein, von heute bis sonntag"); expect(y("Ich möchte Urlaub bis 06.01.2027", "ab montag")).toBe("Ich möchte Urlaub von montag bis 06.01.2027"); expect(r("ab morgen")).toBe("ich bin krank ab morgen"); expect(r("um 7 fahren wir los mit dem Bus")).toBe(null); expect(r("erste hilfe")).toBe(null);
+});
