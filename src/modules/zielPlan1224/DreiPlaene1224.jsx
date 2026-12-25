@@ -20,7 +20,7 @@ const TAG_KURZ = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
 import { ZP_CSS, namenAus, nachweisText, unterschiedZeilen } from "./dreiPlaeneSicht.js";
 import "./dreiPlaene1224.css";
 import { offeneZiele, wochenFehlen, zielAusOffen, TAGE_VORAUS } from "./offeneZiele.js"; import { uhrVon } from "./uhr.js";
-import { auftragAus, wocheBild, ZP_TUER } from "./uebernehmen.js"; import { VorschlagGeben } from "./VorschlagGeben1225.jsx"; import { useLehrenVorschlag } from "../erfahrung/lehrenVorschlag1224.js"; import { usePlanErfahrung } from "./planErfahrung1225.js";
+import { auftragAus, wocheBild, ZP_TUER } from "./uebernehmen.js"; import { useLehrenVorschlag } from "../erfahrung/lehrenVorschlag1224.js"; import { usePlanErfahrung } from "./planErfahrung1225.js";
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
 /** Ce qu'un plan écrirait : qui, quel jour, dans quelle fonction. Deux calculs qui rendent la même image proposent le même plan. */
@@ -117,7 +117,7 @@ function OffeneWahl({ liste, fehlen, aktiv, onWahl, aus, danach }) {
 }
 const NACHJA_ZEILEN = new Set(["Im Plan", "Material", "Unterkunft", "Fahrten", "Team informieren"]);
 
-function Karte({ dossierHand = null, offene = false, stand, heute, rolle, zielVon, onUebernehmen, onWocheLaden, onNeuLesen = null, tueren, vorschlag = null, wer, anfahrtVon, bettenVon }) {
+function Karte({ dossierHand = null, offene = false, stand, heute, rolle, zielVon, onUebernehmen, onWocheLaden, onNeuLesen = null, tueren, wer, anfahrtVon, bettenVon }) {
   const lehren = useLehrenVorschlag(), [dossier, setDossier] = useState(() => (dossierHand && !zielVon ? dossierHand.lesen() : null)), [ziel, setZiel] = useState(() => ({ baustelle: "Neue Baustelle", ...(zielVon || zielAusDossier(dossier) || {}) }));
   //  « Ziel suchen » : sans dossier en main, le but de départ est la première Schicht où il manque quelqu'un ; dès que la personne choisit ou change, la page ne choisit plus
   const offenListe = useMemo(() => (offene && !dossier && !zielVon ? offeneZiele(stand, { heute, uhrJetzt: uhrVon(heute) }) : null), [offene, dossier, zielVon, stand, heute]), selbst = useRef(false);
@@ -285,7 +285,6 @@ function Karte({ dossierHand = null, offene = false, stand, heute, rolle, zielVo
                 <div className="zp-fuss" data-gewaehlt-fuss="">
                   <p><b>{`${tt("Plan")} ${gewaehlt.buchstabe} · ${tt(gewaehlt.titel)}`}</b>: {tt(gewaehlt.satz)}</p>
                   {probe ? <p className="v2e-leise" data-probe="">{tt("Das ist eine Probe: Hier wird nichts eingetragen.")}</p> : tueren ? <button type="button" className="v2e-knopf" data-haupt="" data-plan-uebernehmen={gewaehlt.buchstabe} disabled={vorbereitet} title={vorbereitet ? tt("Dieser Plan ist schon vorbereitet.") : undefined} onClick={vorbereiten}>{`${tt("Plan")} ${gewaehlt.buchstabe} ${tt("übernehmen")}`}</button>
-                    : vorschlag ? <VorschlagGeben key={gewaehlt.buchstabe} plan={gewaehlt} auftrag={auftragAus(gewaehlt, r, stand, { adresse: txt(ziel && ziel.adresse) })} ziel={r.ziel} tueren={vorschlag} />
                     : onUebernehmen ? <button type="button" className="v2e-knopf" data-haupt="" data-plan-uebernehmen={gewaehlt.buchstabe} onClick={() => onUebernehmen(gewaehlt, r)}>{`${tt("Plan")} ${gewaehlt.buchstabe} ${tt("übernehmen")}`}</button> : null}
                 </div>
               ) : null}
@@ -313,13 +312,12 @@ function Karte({ dossierHand = null, offene = false, stand, heute, rolle, zielVo
  * @param ziel           le but de départ { baustelle, anzahl, kw … } (Wily le remplit depuis la phrase)
  * @param tueren         les deux portes de uebernehmen.js (`zielPlanTueren()`) : la carte demande elle-même le « Ja », écrit, puis offre « Rückgängig » ;
  *                       l'hôte ne les donne qu'à qui a le droit d'écrire le plan. Absent : `onUebernehmen`.
- * @param vorschlag      vorschlag1225.js `vorschlagTueren()` : ce profil ne planifie pas, son choix part comme tâche à l'Einsatzleitung (seulement sans `tueren`)
  * @param bettenVon      (ordre, stand) → l'ordre avec les lits à réserver (betten.js `mitBetten`) ; absent : le plan seul, comme avant
  * @param onUebernehmen  (plan, ergebnis) → la carte « Ja » de Wily ; les deux absents : pas de bouton
  * @param onWocheLaden   (montag) → faire charger la semaine du but ; absent : pas de bouton
  * @param onNeuLesen     (montag) → relire la semaine quand le plan a changé entre le calcul et le oui ; absent : la phrase seule
  */
-export function DreiPlaene({ dossierHand = null, offene = false, stand, heute, rolle = null, ziel = null, onUebernehmen = null, onWocheLaden = null, onNeuLesen = null, tueren = null, vorschlag = null, wer = "", an = dreiPlaeneAn, anfahrtVon = null, bettenVon = null }) {
+export function DreiPlaene({ dossierHand = null, offene = false, stand, heute, rolle = null, ziel = null, onUebernehmen = null, onWocheLaden = null, onNeuLesen = null, tueren = null, wer = "", an = dreiPlaeneAn, anfahrtVon = null, bettenVon = null }) {
   if (!an()) return null;
-  return <Karte dossierHand={dossierHand} offene={offene} stand={stand} heute={heute} rolle={rolle} zielVon={ziel} onUebernehmen={onUebernehmen} onWocheLaden={onWocheLaden} onNeuLesen={onNeuLesen} tueren={tueren} vorschlag={vorschlag} wer={wer} anfahrtVon={anfahrtVon} bettenVon={bettenVon} />;
+  return <Karte dossierHand={dossierHand} offene={offene} stand={stand} heute={heute} rolle={rolle} zielVon={ziel} onUebernehmen={onUebernehmen} onWocheLaden={onWocheLaden} onNeuLesen={onNeuLesen} tueren={tueren} wer={wer} anfahrtVon={anfahrtVon} bettenVon={bettenVon} />;
 }

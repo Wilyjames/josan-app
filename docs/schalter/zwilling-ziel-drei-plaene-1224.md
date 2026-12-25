@@ -48,8 +48,6 @@ Chez Wily : « Mach mir einen Plan für 30 Mann in <Ort> » (semaine facultative
 
 « Ziel suchen » commence par ce qui manque (25.12, `offeneZiele.js`) : chaque chantier avec des places ouvertes dans les 7 jours qui viennent est un bouton (jours, heure, nombre) ; un appui, et A, B, C se calculent pour ces places-là. Le plus proche est déjà choisi ; « Neue Baustelle » reste. Après le « Ja », « Weiter mit einem anderen Ziel ». Clé allumée, la carte des trois variantes à lire et sa « Störung » ne s'affichent plus ; la nuit la plus tendue et la Strategie restent dessous. Dans l'onglet calme (`zwilling:ruhe_1224`), la page est en haut, une seule fois. Une des deux semaines pas en mémoire : relue une fois, sinon nommée. Preuve : `offene-ziele-1225.test.js`, `host-1224.test.jsx` et `scripts/planspiel-direkt-1223/ziel-offen-1225.mjs` (app montée, 1440 et 390).
 
-Qui planifie (25.12, ordre du Chef de 13:18, clé `planung:nur_einsatzleitung_1225`) : le « Ja » et le « Rückgängig » de cette page et de Wily sont à l'Einsatzleitung et à l'Administrator. Un autre profil qui écrivait le plan (la Geschäftsführung) voit les mêmes trois plans, avec « Das entscheidet: Einsatzleitung. » et « Plan B vorschlagen » : son choix part comme tâche à l'Einsatzleitung (chantier, semaine, heures, équipe par jour), le Wochenplan ne change pas, « Rückgängig » la reprend tant que personne n'y travaille. La porte relit le profil au moment du oui. Clé éteinte : comme avant. Preuve : `zielPlan1224/__tests__/vorschlag-1225.test.jsx`.
-
 ## Ce qui ne change pas
 
 Rien n'est écrit sans « Ja ». Aucun nom ne sort du calcul (la page lit les noms dans la liste déjà chargée). L'Anfahrt est une distance (aller simple), pas encore un coût ni un temps.
