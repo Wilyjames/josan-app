@@ -139,6 +139,8 @@ Regardé en images dans l'app montée, données inventées. Images : captures/pr
 | La ligne de preuve sous un bouton | SMART-3, 6fe7b2441d9 | **OUI**, 390 clair et sombre | « 23 Sachen » et « 24 Fälle · 1 weiterer Punkt » sur la même carte | dit à SMART-3 |
 | Tausch en un appui (28), Wily et la Machbarkeit (30) | SMART-2 | **OUI**, 390 | | peut partir |
 | Un appui partout (29) : Urlaub, deux lieux | SMART-2 | **pas encore**, 390 | trois messages l'un sur l'autre après l'appui ; « Einsatzleitung muss freigeben » alors que le remplaçant est déjà mis | dit à SMART-2 |
+| Première carte de Wily, app du Mitarbeiter | MA-TELEFON, ded488b2e9b | **OUI**, 390 | anciens mots sur la première carte : refait par moi | clé ma:klare_worte_1225, déjà allumée |
+| Maison de la ville, deux gestes (l44) | JUMEAU-3, d94701a7e04 | **OUI**, 390 sombre | | peut partir |
 <!-- /Telefon -->
 
 <!-- Büro -->

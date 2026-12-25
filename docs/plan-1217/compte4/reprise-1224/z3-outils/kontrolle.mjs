@@ -1,0 +1,16 @@
+// KONTROLLE VORBEREITEN aus « Kontrollen nach Risiko » : node --import uhr.mjs kontrolle.mjs <drole> <breite> <view> (Z3, 25.12.)
+const S = "/tmp/claude-0/s/742886069821/scratchpad", Z = S + "/base20/scripts/planspiel-abnahme-1222/"; const { bankStarten } = await import(Z + "bank.mjs"), { weltFaelle } = await import(Z + "welt-faelle.mjs"), { BAUSTELLEN } = await import(Z + "woche.mjs");
+const [, , drole = "qm", br = "1440", view = "qmcockpit"] = process.argv, breite = +br;
+const nk = (id, name, schwere) => ({ id, titel: "Absperrung fehlt", ziel: { art: "baustelle", id: name, bezeichnung: name }, erfasstAm: "2026-12-22T08:00:00.000Z", status: "offen", bewertung: schwere ? { schwere } : null, massnahmen: [] });
+const saat = async (db) => { for (const [k, v] of [["state:nichtkonformitaeten", [nk("NK-1", BAUSTELLEN[0].name, "hoch"), nk("NK-2", "Unbekannt Hbf", "hoch")]]]) await db.query("insert into public.app_state (key, value) values ($1, $2) on conflict (key) do update set value = excluded.value", [k, JSON.stringify(v)]); };
+const b = await bankStarten({ karte: S + "/k-c9.tsv", dist: S + "/bank/ec-wq", bauen: false, welt: weltFaelle({}), weltFertig: saat, an: ["josan:zwilling_eins_1223"] });
+const s = await b.sitzung({ drole, breite, planspiel: false, skala: 2, uhr: new Date(), ...(breite <= 414 ? { hoehe: 780 } : {}) }), p = s.page;
+try { await s.ruhig(20000, 2000); await s.geh("/" + view); await s.ruhig(15000, 1500);
+  const k = p.locator('[data-anker="zwilling.kontrolle-vorbereiten"]'); console.log("Knöpfe", await k.count(), "sichtbar", await k.first().isVisible().catch(() => false));
+  await p.evaluate(() => { for (const d of document.querySelectorAll("details")) if (d.querySelector('[data-anker="zwilling.kontrolle-vorbereiten"]')) d.open = true; }); await k.first().scrollIntoViewIfNeeded(); await p.waitForTimeout(400); await p.screenshot({ path: `${S}/ko-${drole}-${br}-1.png` });
+  const zeilen = await p.locator('[data-anker="zwilling.befund-zeile"]:has([data-anker="zwilling.kontrolle-vorbereiten"])').allInnerTexts(); console.log(zeilen.map((x) => x.replace(/\s+/g, " ").slice(0, 160)));
+  const u = p.locator('[data-anker="zwilling.befund-zeile"]', { hasText: "Unbekannt Hbf" }).locator('[data-anker="zwilling.kontrolle-vorbereiten"]'); if (await u.count()) { await u.first().click(); await p.waitForTimeout(2500); console.log("unbekannt:", (await p.locator('[data-anker="zwilling.befund-zeile"]', { hasText: "Unbekannt Hbf" }).first().innerText()).replace(/\s+/g, " ").slice(0, 260)); await p.screenshot({ path: `${S}/ko-${drole}-${br}-2.png` }); }
+  await p.locator('[data-anker="zwilling.befund-zeile"]', { hasText: BAUSTELLEN[0].name }).locator('[data-anker="zwilling.kontrolle-vorbereiten"]').first().click(); await p.waitForTimeout(4000); await p.screenshot({ path: `${S}/ko-${drole}-${br}-3.png` });
+  console.log("Schirm:", (await p.evaluate(() => document.body.innerText)).replace(/\s+/g, " ").match(/.{60}Kontroll(?:bogen|e vorbereiten).{200}/g)?.slice(-2), "Breite", await p.evaluate(() => document.documentElement.scrollWidth));
+} catch (e) { console.log("HALT", String(e.message).slice(0, 500)); await p.screenshot({ path: `${S}/ko-halt.png` }); }
+console.log("konsole", s.konsole.slice(0, 4), s.http4.slice(0, 4)); await s.zu(); await b.zu(); process.exit(0);
