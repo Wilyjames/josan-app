@@ -41,7 +41,7 @@ export const LOESUNGEN = Object.freeze([
   // der Plan ist noch nicht gesendet : erst dann kann jemand zusagen ; nur, wo die Tür das gelesen hat
   { ...ZUSAGE, recht: ["plan"], id: "zusage-plan-senden", passt: (d) => !!zusageDing(d) && !zusageDing(d).alle && (WISSEN.get(kennung(d)) || {}).senden === true, haupt: false, einzeln: true, porte: PLAN_LOESEN.SENDEN, args,
     knopf: (n, dinge) => n1(n, "Plan senden", (z) => (leute(dinge) ? `Plan an ${viele(leute(dinge), "Person", "Personen")} senden` : `Plan für ${z} Schichten senden`)), wirkung: () => "Der Plan ist noch nicht gesendet, deshalb fehlt die Zusage. Die Personen bekommen ihn als Mitteilung und können dann zusagen." },
-  { ...ZUSAGE, recht: ["bestaetigung"], id: "zusage-bestaetigen", passt: geht("eintragen"), haupt: false, einzeln: true, porte: PLAN_LOESEN.BESTAETIGEN, args,
+  { ...ZUSAGE, recht: ["bestaetigung"], id: "zusage-bestaetigen", passt: geht("eintragen"), kurz: "Zusage eintragen", haupt: false, einzeln: true, porte: PLAN_LOESEN.BESTAETIGEN, args,
     knopf: (n) => n1(n, "Zusage selbst eintragen", (z) => `Zusage für ${z} selbst eintragen`), wirkung: () => "Trägt die Zusage für die Personen ein, die noch nicht geantwortet haben, mit deinem Namen. Sie können ihre Antwort weiter selbst ändern." },
   { ...ZUSAGE, recht: ["plan"], id: "zusage-ersatz", passt: geht("ersatz"), haupt: false, einzeln: true, nurEinzeln: true, porte: PLAN_LOESEN.ERSATZ, args, eingabe: { art: "wahl", wort: "Ersatz", quelle: PLAN_LOESEN.ERSATZ_LISTE },
     knopf: () => "Ersatz suchen", wirkung: () => "Zeigt, wer einspringen kann. Wen du antippst, der steht danach statt der Person ohne Zusage im Plan." },
@@ -49,9 +49,9 @@ export const LOESUNGEN = Object.freeze([
   { ...PLAN, id: "plan-senden", haupt: true, einzeln: true, porte: PLAN_LOESEN.SENDEN, args,
     knopf: (n, dinge) => n1(n, "Plan senden", (z) => (leute(dinge) ? `Plan an ${viele(leute(dinge), "Person", "Personen")} senden` : `Plan für ${z} Schichten senden`)), wirkung: () => "Die eingeteilten Personen bekommen ihren Wochenplan als Mitteilung in die App. Wer ihn schon so hat, bekommt nichts." },
   // --- Uhrzeit fehlt
-  { ...ZEIT, id: "uhrzeit-letzte", haupt: true, einzeln: true, kann: "planUhrzeitKann", porte: PLAN_LOESEN.ZEIT, args,
+  { ...ZEIT, id: "uhrzeit-letzte", kurz: "Wie letztes Mal", haupt: true, einzeln: true, kann: "planUhrzeitKann", porte: PLAN_LOESEN.ZEIT, args,
     knopf: (n) => n1(n, "Uhrzeit wie bei der letzten Schicht", (z) => `${z} Uhrzeiten wie bei der letzten Schicht`), wirkung: () => "Trägt Beginn und Ende so ein, wie sie zuletzt an dieser Baustelle waren. Ohne eine frühere Schicht bleibt die Uhrzeit offen." },
-  { ...ZEIT, id: "uhrzeit-eintragen", haupt: false, einzeln: true, porte: PLAN_LOESEN.ZEIT, args, eingabe: [{ id: "beginn", art: "uhrzeit", wort: "Beginn" }, { id: "ende", art: "uhrzeit", wort: "Ende" }],
+  { ...ZEIT, id: "uhrzeit-eintragen", kurz: "Uhrzeit eintragen", haupt: false, einzeln: true, porte: PLAN_LOESEN.ZEIT, args, eingabe: [{ id: "beginn", art: "uhrzeit", wort: "Beginn" }, { id: "ende", art: "uhrzeit", wort: "Ende" }],
     knopf: (n) => n1(n, "Beginn und Ende eintragen", (z) => `Eine Uhrzeit für alle ${z}`), wirkung: () => "Trägt diese Uhrzeit im Wochenplan ein. Wer schon zugesagt hat, bekommt Bescheid." },
   // --- Sakra fehlt
   { ...SAKRA, id: "sakra-einteilen", haupt: true, einzeln: true, porte: PLAN_LOESEN.SAKRA, args,
