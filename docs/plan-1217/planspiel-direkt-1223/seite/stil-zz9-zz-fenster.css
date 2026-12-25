@@ -1,0 +1,20 @@
+/* JUMEAU-1 · 25.12.2026 · ULTRA-PREMIUM-1225.md (zwilling:dossier_1225): alle übrigen Fenster im selben Kleid wie die Fenster einer Ursache (stil-zz9-zz-ursache.css). Nur Maße, Gewichte und Linien ; Inhalt und Knöpfe bleiben. */
+html.dos #fenster{border:0;border-radius:var(--jo-r-karte);box-shadow:0 32px 80px -32px #000}
+html.dos #fenster .fkopf h2{font-size:var(--jo-28);line-height:1.25;font-weight:var(--jo-fest);letter-spacing:var(--jo-eng)}
+html.dos #fenster :is(p,.liste strong,.zeile strong){letter-spacing:0}
+html.dos #fenster :is(h3,h4,.grp){font-size:var(--jo-14);line-height:20px;font-weight:var(--jo-fest);color:var(--jo-leise)}
+html.dos #fenster :is(h3,h4,.grp) small{font-size:var(--jo-12);font-weight:var(--jo-ruhig)}
+html.dos #fenster :is(b,strong){font-weight:var(--jo-fest)}
+html.dos #fenster .liste .zeile{border:0;background-image:none;box-shadow:none}
+html.dos #fenster .zeile+.zeile::before{display:none}
+html.dos #fenster .paar+:is(p,.kleinp){margin-top:var(--a4)}
+html.dos #fenster .liste .zeile strong{font-weight:var(--jo-fest)}
+html.dos #fenster .liste .zeile small{font-weight:var(--jo-ruhig)}
+html.dos #fenster .paar :is(.haupt,.neben){min-height:var(--jo-knopf);border-radius:var(--jo-r);font-size:var(--jo-14);font-weight:var(--jo-fest);box-shadow:none}
+html.dos #fenster .paar .haupt{background:var(--jo-tat);color:var(--jo-auf-tat)}
+html.dos #fenster .paar .neben{border-color:transparent;background:var(--jo-hauch);color:var(--jo-text)}
+html.dos #fenster .paar .neben:hover{color:var(--jo-tinte)}
+@media(min-width:951px){html.dos #fenster{padding:32px 32px 24px}}
+@media(max-width:740px){html.dos #fenster.feuille{border-radius:var(--jo-r-karte) var(--jo-r-karte) 0 0}}
+html.dos #fenster .pl button{box-shadow:none}html.dos #fenster#fenster .pl button::before{display:none}
+html.dos #fenster .lz{border:0;box-shadow:none}

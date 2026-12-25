@@ -1,0 +1,16 @@
+/* JUMEAU-1 · 25.12.2026 · ULTRA-PREMIUM-1225.md (zwilling:dossier_1225): die Tafel rechts im selben Kleid wie die Fenster. Nur Maße, Gewichte, Linien ; Inhalt und Knöpfe bleiben. Smart und Dossier (LOTS-VILLE) haben ihre eigenen Dateien. */
+html.dos #tafelR :is(.teil>h2,.simk+h2){font-size:24px;line-height:32px;font-weight:var(--jo-fest);letter-spacing:var(--jo-eng)}
+html.dos #tafelR .teil :is(h3,h4){font-weight:var(--jo-fest)}
+html.dos #tafelR .teil{border-color:transparent}
+html.dos #tafelR .teil :is(p,dd) b{font-weight:var(--jo-fest)}
+html.dos #tafelR .mvsatz{font-size:var(--jo-14);line-height:20px;color:var(--jo-leise)}
+/* was fehlt, steht ruhig da ; Farbe trägt nur, was jemand tun muss */
+html.dos #tafelR .mvw .fe dd{color:var(--jo-text)}
+html.dos #tafelR .mvf button,html.dos #tafelR .mvf button+button{border:0;box-shadow:none;font-weight:var(--jo-ruhig)}html.dos #tafelR .mvf button::before{display:none}
+html.dos #tafelR .fkt{border-color:transparent;background:none}
+html.dos #tafelR :is(.stauk,.stauu){border:0}html.dos #tafelR .stauk b{font-weight:var(--jo-fest)}html.dos #tafelR .stauk span{font-weight:var(--jo-fest)}
+/* unten: ein voller Knopf, die anderen Wege leise */
+html.dos #tafelR .tun{border-top-color:transparent}
+html.dos #tafelR .tun :is(.haupt,.neben){border-radius:var(--jo-r);font-weight:var(--jo-fest)}
+html.dos #tafelR .tun .neben{border-color:transparent;background:var(--jo-hauch);box-shadow:none;color:var(--jo-text)}
+html.dos #tafelR .tun .neben:hover{color:var(--jo-tinte)}
