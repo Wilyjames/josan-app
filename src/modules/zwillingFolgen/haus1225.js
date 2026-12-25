@@ -25,7 +25,7 @@ const VIER = new Set(["uk", "fg", "nk", "re"]);
 async function vier(art, was, daten, { jetzt, Q }) {
   const V = await import("./hausVier.js"), heute = berlinTag(jetzt); if (art === "nk" || art === "re") return V.vierFolge(was, daten, { heute });
   if (art === "uk") { const W = await still(einmal("wohnen", () => Q.wohnen())); return W ? V.vierFolge(was, daten, { ...W, heute }) : null; }
-  const [weeks, F] = await Promise.all([still(einmal("plan", async () => (await Q.haus()).plan())), was === "fg_fahrer" ? still(einmal("fgs", () => Q.fgs())) : null]); return weeks ? V.vierFolge(was, daten, { weeks, fgs: F && F.fgs, heute }) : null;
+  const [weeks, F] = await Promise.all([still(einmal("plan", async () => (await Q.haus()).plan())), was === "fg_fahrer" ? still(einmal("fgs", () => Q.fgs())) : null]); return weeks ? V.vierFolge(was, daten, { weeks, fgs: F && F.fgs, hand: F && F.hand, scheine: F && F.fuhr ? F.fuhr.fuehrerscheine || {} : null, heute }) : null;
 }
 /** @returns sicht für FolgenZeile (+ schritte, knopf, statt) oder null */
 export async function hausRechnen(was, daten, { jetzt = new Date(), Q = QUELLEN } = {}) {

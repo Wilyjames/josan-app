@@ -5,6 +5,7 @@
 //  Gesagt wird nur, was sich ändert. Der Schritt dazu läuft NACH der Geste durch die Türen des Zwillings (haus1225.js#wegGehen).
 // ============================================================
 import { haeuserInDerNaehe, neueAnfragen } from "../unterkunft/ukBedarf.js";
+import { fahrbereitAm } from "../fahrgemeinschaft/logic.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 import { anzeigeTag, berlinTag, dayDate } from "../../lib/dates.js";
 import { euro } from "../../lib/format.js";
@@ -56,7 +57,8 @@ const FG = {
   fg_aussteigen: ({ f, person }, W) => { const plan = dort(f, W), n = txt(person && person.name) || "Die Person"; if (!plan || tagVon(f.datum) < W.heute) return null; return plan.some((x) => gleich(x, person)) ? folgen(n, `ist an dem Tag weiter dort eingeteilt und hat danach ${wohin(f)} keine Fahrt mehr`, "Der Platz im Auto wird frei.") : ruhig(`${n} ist an dem Tag nicht mehr dort eingeteilt. Aussteigen passt.`); },
   fg_fahrer: ({ f, neu }, W) => {
     const alt = f.fahrer || {}, n = txt(neu && neu.name) || "Die Person"; if (gleich(alt, neu)) return ruhig(`${n} fährt schon.`);
-    const andere = L(W.fgs).find((x) => x.id !== f.id && !x.deletedAt && tagVon(x.datum) === tagVon(f.datum) && x.status === "Bestätigt" && crew(x).some((p) => gleich(p, neu))); if (andere) return folgen(n, `fährt an dem Tag schon nach ${txt(andere.baustelle)}`, "So lässt sich der Wechsel nicht speichern. Wähl bitte jemand anderen.");
+    const andere = L(W.fgs).find((x) => x.id !== f.id && !x.deletedAt && tagVon(x.datum) === tagVon(f.datum) && x.status === "Bestätigt" && crew(x).some((p) => gleich(p, neu))) || L(W.hand).find((x) => !x.deletedAt && tagVon(x.datum) === tagVon(f.datum) && !gleich({ maId: x.fahrerId, name: x.fahrerName }, neu) && crew(x).some((p) => gleich(p, neu))); if (andere) return folgen(n, `fährt an dem Tag schon nach ${txt(andere.baustelle)}`, "So lässt sich der Wechsel nicht speichern. Wähl bitte jemand anderen.");
+    if (W.scheine && txt(neu && neu.maId)) { const s = fahrbereitAm(W.scheine[neu.maId] || null, tagVon(f.datum)); if (!s.fahrbereit) return folgen(n, s.status === "abgelaufen" ? "hat an dem Tag keinen gültigen Führerschein mehr" : "hat keinen Führerschein in der App", s.status === "abgelaufen" ? "So lässt sich der Wechsel nicht speichern. Wähl bitte jemand anderen." : "Frag bitte zuerst danach und trag ihn im Fuhrpark ein."); }
     const rest = L(f.mitfahrer).filter((p) => !gleich(p, neu)).length, plan = dort(f, W), bleibt = plan && plan.some((x) => gleich(x, alt)); const satz = `${n} fährt ${wohin(f)}${rest ? ` und nimmt ${rest === 1 ? "eine Person" : `${rest} Personen`} mit` : ""}.`;
     return bleibt ? folgen(txt(alt.name) || "Der bisherige Fahrer", "ist an dem Tag weiter dort eingeteilt und braucht danach einen Platz im Auto", satz) : ruhig(`${satz} Alle bekommen Bescheid.`);
   },

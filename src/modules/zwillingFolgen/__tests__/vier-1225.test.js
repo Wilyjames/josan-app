@@ -35,7 +35,7 @@ describe("Fahrgemeinschaft", () => {
   });
   it("aussteigen, Fahrer wechseln, Vorschlag ablehnen", () => {
     expect(vierFolge("fg_aussteigen", { f, person: f.mitfahrer[0] }, w).zahl).toBe("Bo Bach"); expect(vierFolge("fg_aussteigen", { f, person: { name: "Zed" } }, w).art).toBe("ruhig"); expect(vierFolge("fg_fahrer", { f, neu: f.mitfahrer[0] }, w).zahl).toBe("Ada Alt");
-    expect(vierFolge("fg_fahrer", { f, neu: { maId: "z", name: "Zed" } }, { ...w, fgs: [f, { ...f, id: "f2", baustelle: "Nord", fahrer: { maId: "z", name: "Zed" }, mitfahrer: [] }] }).was).toContain("schon nach Nord"); expect(vierFolge("fg_nein", { v: { ...f, kmErsparnis: 41.6 } }, w).satz).toContain("42 km");
+    expect(vierFolge("fg_fahrer", { f, neu: { maId: "z", name: "Zed" } }, { ...w, fgs: [f, { ...f, id: "f2", baustelle: "Nord", fahrer: { maId: "z", name: "Zed" }, mitfahrer: [] }] }).was).toContain("schon nach Nord"); expect(vierFolge("fg_fahrer", { f, neu: f.mitfahrer[0] }, { ...w, scheine: {} }).was).toBe("hat keinen Führerschein in der App"); expect(vierFolge("fg_nein", { v: { ...f, kmErsparnis: 41.6 } }, w).satz).toContain("42 km");
   });
 });
 describe("Abweichung und Rechnung", () => {
