@@ -3748,6 +3748,16 @@ html.dos #fenster .lz{border:0;box-shadow:none}
 .stuecke .loes-r:has(>.loes-p>.loes-s)>.loes-p.loes-p{margin:0 0 8px 52px}
 /* Am Telefon liegt die Suche fest oben: Springt die Tafel zur Rückfrage, bleibt ihr erstes Feld darunter zu sehen */
 @media(max-width:760px){#tafelR .loes[data-loes],#tafelR .loes-e :is(input,select,button){scroll-margin-top:96px}}
+/* CSS-BUERO und MA-TELEFON, 25.12.2026 (JUMEAU-3): Knöpfe einer Liste gleich breit, Felder über die ganze Breite, ein voller Knopf je Tafel */
+.stuecke .loes-r .loes-z{min-width:128px}
+#seite .loes-e:not(:has([name=strasse]))>label{flex:1 1 100%;min-width:0}
+#seite .loes-e:not(:has([name=strasse])) :is(input,select,.wknopf){width:100%;min-width:0;min-height:44px}
+#seite .dk .loes:has(.loes-e)~.dkeins{display:none}
+/* Steht an der Karte ein Knopf, der löst, sagt „Warum und Folge“ darunter, seit wann, bis wann und wer dran ist */
+#seite .dk:has(.loes:not([hidden]) .loes-ja) .dkwas>small:first-of-type:not(:only-child){display:none}
+#seite #tafelR#tafelR:has(.dk .loes:not([hidden]) .loes-ja) .tun :is(.haupt,.neben){border:0;background:none;box-shadow:none;color:var(--txt2);font-weight:500}
+#seite #tafelR#tafelR:has(.dk .loes:not([hidden]) .loes-ja) .tun :is(.haupt,.neben):hover{color:var(--txt)}
+@media(max-width:760px){#tafelR .loes[data-loes],.loes.fertig{scroll-margin-top:84px}}
 /* CSS-BUERO · 24.12.2026 · Jedes Gebäude hat seinen Namen und seine Farbe (Auftrag des Chefs, 23:16 und 23:19).
    --p = Farbe des Bereichs, dieselbe wie am Haus (maq/stadt.json, Feld f) ; --t = Stand, wie bisher.
    Ein Schild: die Scheibe in der Farbe mit dem Zeichen, der Name hell in 12 px, rechts ein kleiner Punkt, wenn dort etwas wartet oder hängt.
