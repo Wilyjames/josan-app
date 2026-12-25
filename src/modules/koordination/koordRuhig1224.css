@@ -23,6 +23,8 @@
   .shell .content .ko-schirm .koo-wartet { font-weight: 500; }
   .shell .content .ko-schirm .okrow { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; font-size: 14px; line-height: 21px; font-weight: 500; }
   .shell .content .ko-schirm .table-scroll.koo-tbl { border-radius: 0; border-inline: 0; }
+  /* 25.12. : neun Abteilungen, vier zu sehen — bis dreißig Zeilen steht die Tabelle ganz in der Seite */
+  .shell .content .ko-schirm .table-scroll.koo-tbl:not(:has(> table > tbody > tr:nth-child(31))) { max-height: none; }
   .shell .content .ko-schirm table.tbl thead th, .shell .content .ko-schirm table.tbl tfoot th { background: var(--flaeche); border-bottom: 1px solid var(--linie-weich); }
   .shell .content .ko-schirm table.tbl tbody td { background: var(--flaeche) !important; border-bottom: 1px solid var(--linie-weich); }
   .shell .content .ko-schirm .d4-filter { min-width: 36px; min-height: 36px; border-radius: 8px; }

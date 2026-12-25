@@ -16,3 +16,5 @@
   left:min(-1px,calc((100% - var(--tap,44px)) / 2 - 1.5px));right:min(-1px,calc((100% - var(--tap,44px)) / 2 - 1.5px));
   top:min(0px,calc((100% - var(--tap,44px)) / 2));bottom:min(0px,calc((100% - var(--tap,44px)) / 2))}
 }
+/* 25.12. : « Mitarbeiter — Stunden » zeigte neun von fünfzehn Personen (am 17.12. dreizehn). Bis dreißig Zeilen steht die Tabelle ganz in der Seite */
+@media screen and (min-width:641px){.shell .content .co-monat .cock-cols>.sec>.sec-b.sec-b:not(:has(tbody>tr:nth-child(31))){max-height:none}}

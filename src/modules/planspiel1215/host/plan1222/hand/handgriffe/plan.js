@@ -136,7 +136,7 @@ export const planSenden = {
     const f = p.fenster();
     return typeof f.setMsgs === "function" && typeof f.setWaState === "function" ? "" : { schirm: "Das Senden geht nur im Wochenplan." };
   },
-  satz: (w, l, p, an) => { const n = an ? an.length : l ? l.offen : null; return n === 0 ? `Danach geht der neue Plan für die ${wocheText(w.weekTag)} an alle, bei denen sich etwas ändert. Die App fragt vor dem Senden noch einmal.` : `Der Plan für die ${wocheText(w.weekTag)} geht an ${n === null ? "nicht gelesen" : n} ${n === 1 ? "Person" : "Personen"}. Die App fragt vor dem Senden noch einmal.`; },
+  satz: (w, l, p, an) => { const n = an ? an.length : l ? l.offen : null; return n === 0 ? `Danach geht der neue Plan für die ${wocheText(w.weekTag)} an alle, bei denen sich etwas ändert.${p && p.einJa ? "" : " Die App fragt vor dem Senden noch einmal."}` : `Der Plan für die ${wocheText(w.weekTag)} geht an ${n === null ? "nicht gelesen" : n} ${n === 1 ? "Person" : "Personen"}.${p && p.einJa ? "" : " Die App fragt vor dem Senden noch einmal."}`; },
   betroffen: (w, l, p, an) => an || (l && l.namen ? l.namen.split(", ") : []),
   zurueck: { moeglich: false, satz: "Nicht rückgängig: eine gesendete Nachricht bleibt gesendet." },
   async tun(w, l, p) {

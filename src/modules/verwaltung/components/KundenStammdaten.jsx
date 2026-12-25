@@ -47,7 +47,7 @@ import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
 import { vorschlaegeFiltern } from "../../../lib/feldVorschlaege.js";
 // Le champ de date de la maison : un champ de date natif nu affiche
 // « tt.mm.jjjj » à l'ouvrier (garde agenten-datumfeld).
-import DatumFeld from "../../../components/DatumFeld.jsx";
+import DatumFeld from "../../../components/DatumFeld.jsx"; import { heuteIso } from "../../../lib/dates.js";
 import {
   LNW_TYPEN, LNW_TYPEN_MIT_MUSTER, LNW_TYP_LABEL, PERIODIZITAETEN, PERIODIZITAET_LABEL, lnwTypFuerKunde,
   AUSFALL_REGELN, AUSFALL_REGEL_LABEL,
@@ -224,7 +224,7 @@ export default function KundenStammdaten({
               aria-pressed={clean(offenerName) === n}
               title={clean(offenerName) === n ? tt("Diesen Kunden schließen") : tt("Diesen Kunden öffnen")}
               onClick={() => setOffenerName(clean(offenerName) === n ? "" : n)}>
-              <span className="kst-name">{n}</span>
+              <span className="kst-name">{n}</span>{f && f.sperreSeit && <span className="wchip red">{tt("gesperrt")}</span>}
               <span className={"wchip " + (typ ? (istMusterTyp(typ) ? "green" : "slate") : "amber")}
                 title={ded.quelle === "name" && !(f && f.lnwTyp) ? tt("aus dem Kundennamen abgeleitet") : undefined}>
                 {typ ? tt(LNW_TYP_LABEL[typ]) : tt("zu ergänzen")}{ded.quelle === "name" && !(f && f.lnwTyp) ? " ·" : ""}
@@ -326,6 +326,20 @@ export default function KundenStammdaten({
                 {AUSFALL_REGELN.map((a) => <option key={a} value={a}>{tt(AUSFALL_REGEL_LABEL[a])}</option>)}
               </JosanWahl>
             </label>
+            {/* S2 25.12.2026 — un Kunde fermé aux nouveaux projets, avec sa raison. */}
+            <label className="kst-feld">
+              <span>{tt("Neue Aufträge")}</span>
+              <JosanWahl value={fiche.sperreSeit ? "zu" : ""} disabled={!darfSchreiben} title={ohneRecht}
+                onChange={(e) => speichern({ ...fiche, sperreSeit: e.target.value ? heuteIso() : "", sperreGrund: e.target.value ? fiche.sperreGrund || "" : "" })} data-anker="kunden.sperre" data-testid="kst-sperre">
+                <option value="">{tt("möglich")}</option>
+                <option value="zu">{tt("gesperrt")}</option>
+              </JosanWahl>
+            </label>
+            {fiche.sperreSeit && <label className="kst-feld kst-breit">
+              <span>{tt("Grund der Sperre")}</span>
+              <GeduldigesFeld value={fiche.sperreGrund || ""} className="inp" disabled={!darfSchreiben} title={darfSchreiben ? undefined : ohneRecht}
+                onCommit={(v) => speichern({ ...fiche, sperreGrund: v })} />
+            </label>}
           </div>
 
           {/* La provenance de la périodicité, dite. Sans cette ligne, la règle

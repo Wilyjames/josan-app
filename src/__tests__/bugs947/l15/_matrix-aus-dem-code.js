@@ -115,7 +115,7 @@ export const TOR_JE_METHODE = [{ datei: "src/modules/projekte/nachtragTerrainRep
   { datei: "src/modules/abwesenheit/ohneSchirm1224.js", schreibt: 3,
     beleg: ['const antraegeSchreiben = async (liste) => { await sSet(ABWESENHEIT_KEY, liste); return true; };', '["abwesenheit", "antraege"].every((b) => darfSchreiben(b, drole, schreibRechteAktuell()))'],
     schluessel: { "state:antraege": { bereiche: ["abwesenheit"],
-      methoden: ["abwesenheitTor.entscheiden({ id, status, grund, schreibe: antraegeSchreiben }", "abwesenheitTor.erfassen({ neu, schreibe: antraegeSchreiben })"] } } }];
+      methoden: ["abwesenheitTor.entscheiden({ id, status, grund, vorschlag, schreibe: antraegeSchreiben }", "abwesenheitTor.erfassen({ neu, schreibe: antraegeSchreiben })"] } } }];
 const SCHREIB_PRIMITIVE = /\b(?:sSet|schreibe|setzeRoh)\s*\(\s*("(?:demo:)?(?:state|app):[A-Za-z0-9_]+"|[A-Z][A-Z0-9_]*)\s*,/g;
 const KEY_KONSTANTE = /(?:export\s+)?const\s+([A-Z][A-Z0-9_]*)\s*=\s*"((?:demo:)?(?:state|app):[A-Za-z0-9_]+)"/g;
 const IMPORT_SATZ = /import\s*\{([^}]*)\}\s*from\s*"([^"]+)"/g;

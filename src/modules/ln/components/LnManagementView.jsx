@@ -60,7 +60,7 @@ import PraesenzKontrolle from "../../durchfuehrung/components/PraesenzKontrolle.
 // index.js` est lu par des lecteurs qui tournent hors navigateur (Z2).
 import Zeiterfassung from "../../zeitbefund/components/Zeiterfassung.jsx";
 // §8.1 — par quoi commencer : priorité, différences, Mehrerlöspotenzial.
-import LnPruefPanel from "./LnPruefPanel.jsx";
+import LnPruefPanel from "./LnPruefPanel.jsx"; import LnHinweise, { hinweiseOben } from "./LnHinweise.jsx"; import "../ln-listen-ganz.css";
 // UPDATE 5 · 29.09.2026 (clause 219) — l'onglet « LNW-Vorbereitung ».
 import LnwTab from "./LnwTab.jsx"; import { lnwAbwesenheitQuelleSetzen } from "../../../lib/lnwPlanEingaben.js"; import PflichtListe from "./PflichtListe.jsx"; import { pflichtListeAn, pflichtTypAn, wocheIndexFuer } from "../pflichtListe.js";
 // 30.09.2026 · Wortlaut 266 (L3) — l'onglet « Postfach ». AUCUNE entrée de
@@ -82,7 +82,7 @@ import { DOKUMENTATIONEN_KEY } from "../../dokumentation/archiv.js"; import { Le
 import { projekteRepository } from "../../projekte/repository.js"; import KpiKachel from "../../../components/KpiKachel.jsx"; import LnPlanLuecken from "./LnPlanLuecken.jsx";   // K3-LN-MITTEL (Audit 12-4, 12-7)
 // 516 : la carte du Kasten ouvre le Leistungsnachweis dérivé par la porte
 // Phase C, comme le dossier de la Baustelle.
-import { panelZeigen } from "../panelZeigen.js"; import { lnZielReiter } from "../lnBereiche.js"; import { lnZielElement, zielZeigen } from "../zielZeigen.js";   /* REV-LN 1111 · P032-1, P032-3 */ import { AusgabeRueckgabe, MaAnfragen } from "../../gemeinsam/AusgabeRueckgabe.jsx"; import { useOrdnung } from "../../gemeinsam/useOrdnung.js"; import { lnArWorte, LN_AR_STAND, rueckgabeZuPruefen } from "../ausgabeRueckgabe.js"; import LnZentrale from "./LnZentrale.jsx"; import LnBereiche from "./LnBereiche.jsx"; import LnKopf from "./LnKopf.jsx"; import { entscheidungMitLauf } from "../entscheidungLauf.js"; import { bereichVon, bereichZahlen, LN_REITER_LABEL, LN_BEREICHE } from "../lnBereiche.js"; import { enteteVueAn, useModulBandMelden } from "../../gemeinsam/enteteModell.js";   /* n°1058-c · ui:entete_alle_1123 */ import { lnOrdreReiterAn, LN_ORDRE_GRUPPEN, LN_ORDRE_START, gruppeVon, ersterOrdreReiter, ordreZahlen, lnOrdreKopfAn, lnOrdreProfilAn, lnOrdreCssAn } from "../lnOrdre.js"; import "../ln-ordre.css";   /* LN-ORDRE W7 (12.11, D4) : la feuille du module, bornée à data-ln-css="an" */   /* LN-ORDRE W2 (12.11) : quatre groupes sous AN de ln:ordre_reiter */   // K1-AUSGABE-RUECKGABE (31.10.2026) : Ausgabe ↔ Rückgabe je Baustelle und KW
+import KopfWocheFilter from "../../kraftstoff/components/KopfWocheFilter.jsx"; import { kopfWocheVon } from "../../kraftstoff/kopfWoche1225.js"; import { panelZeigen } from "../panelZeigen.js"; import { lnZielReiter } from "../lnBereiche.js"; import { lnZielElement, zielZeigen } from "../zielZeigen.js";   /* REV-LN 1111 · P032-1, P032-3 */ import { AusgabeRueckgabe, MaAnfragen } from "../../gemeinsam/AusgabeRueckgabe.jsx"; import { useOrdnung } from "../../gemeinsam/useOrdnung.js"; import { lnArWorte, LN_AR_STAND, rueckgabeZuPruefen } from "../ausgabeRueckgabe.js"; import LnZentrale from "./LnZentrale.jsx"; import LnBereiche from "./LnBereiche.jsx"; import LnKopf from "./LnKopf.jsx"; import { entscheidungMitLauf } from "../entscheidungLauf.js"; import { bereichVon, bereichZahlen, LN_REITER_LABEL, LN_BEREICHE } from "../lnBereiche.js"; import { enteteVueAn, useModulBandMelden } from "../../gemeinsam/enteteModell.js";   /* n°1058-c · ui:entete_alle_1123 */ import { lnOrdreReiterAn, LN_ORDRE_GRUPPEN, LN_ORDRE_START, gruppeVon, ersterOrdreReiter, ordreZahlen, lnOrdreKopfAn, lnOrdreProfilAn, lnOrdreCssAn } from "../lnOrdre.js"; import "../ln-ordre.css";   /* LN-ORDRE W7 (12.11, D4) : la feuille du module, bornée à data-ln-css="an" */   /* LN-ORDRE W2 (12.11) : quatre groupes sous AN de ln:ordre_reiter */   // K1-AUSGABE-RUECKGABE (31.10.2026) : Ausgabe ↔ Rückgabe je Baustelle und KW
 
 // Mapping statut v2 → classe wchip (couleurs du design system, styles.js).
 const CHIP = { angefordert: "amber", eingereicht: "blue", abgelehnt: "red", akzeptiert: "green" };
@@ -572,7 +572,7 @@ export default function LnManagementView(props) {
         </div>}
 
       {/* n°110(b) — TOUTES les semaines, pas seulement celle qu'on regarde. */}
-      {fehltAndereWochen.length > 0 &&
+      {hinweiseOben(seg, strukturAn) && fehltAndereWochen.length > 0 &&
         <div className="warn-gross" role="alert">
           <LinienIcon name="alert" size={16} className="warn-ic" /> {fehltAndereWochen.length} {tt("Schicht(en) ohne LN in ANDEREN Wochen — sie warnen weiter beim Mitarbeiter, auch wenn diese Woche vollständig ist.")}
           <div className="hint" style={{ marginTop: 4 }}>
@@ -585,7 +585,7 @@ export default function LnManagementView(props) {
           être couvert. Ne s'affiche que s'il y a quelque chose à dire. */}
       {/* BUGS-947 S154-4 : le Mehrerlöspotenzial lit TOUTES les semaines
           connues, pas la seule semaine affichée. */}
-      <LnPruefPanel liste={mgmt.liste || []} alleWochen={mgmt.alleWochenListe || mgmt.liste || []} />
+      {hinweiseOben(seg, strukturAn) && <LnPruefPanel liste={mgmt.liste || []} alleWochen={mgmt.alleWochenListe || mgmt.liste || []} />}
 
       {/* 09.10.2026 · Wortlaut 526 ① — « le LN-Manager ne reçoit pas le LN
           signé … il y a pas d'écran correspondant ». La cloche du retour mène
@@ -810,9 +810,9 @@ export default function LnManagementView(props) {
           ci-dessus (roles.js, torWache("ln", …) au repository gate déjà la
           même matrice) : freigeben/verwerfen un Vorschlag est une décision
           LN comme une autre, pas un droit à part. */}
-      {seg === "tankbelege" &&
-        <TankbelegZuordnung mgmt={mgmt} kaesten={kaestenDerWoche(week)} tankbelege={tankbelege} week={week} toast={toast}
-          darfFreigeben={darfEntscheidungZurueck} darfLn={lnSchreibTor} />}
+      {seg === "tankbelege" && <KopfWocheFilter kopf={kopfWocheVon(week)} liste={tankbelege} datum={(b) => b.zrVon || b.createdAt}>{(sicht) =>
+        <TankbelegZuordnung mgmt={mgmt} kaesten={kaestenDerWoche(week)} tankbelege={sicht} week={week} toast={toast}
+          darfFreigeben={darfEntscheidungZurueck} darfLn={lnSchreibTor} />}</KopfWocheFilter>}
 
       {/* ---------- Canal groupe Sakras (Wortlaut §14) ---------- */}
       {/* 14.10.2026, ANC3 — LE FIL DU SAKRA-KANAL PORTE LE NOM DE SON LECTEUR.
@@ -1010,7 +1010,7 @@ export default function LnManagementView(props) {
             catch (err) { return toast && toast(err.message, "err"); }
             setDcBox(null);
           }}
-          onSchliessen={() => setDcBox(null)} />}
+          onSchliessen={() => setDcBox(null)} />}{!hinweiseOben(seg, strukturAn) && <LnHinweise andere={fehltAndereWochen} liste={mgmt.liste || []} alleWochen={mgmt.alleWochenListe || mgmt.liste || []} />}
     </div>);
 }
 

@@ -34,7 +34,7 @@ it("auszahlen : der einbehaltene Aufbau des Vormonats fließt in diesem Monat ; 
 });
 it("was schon so ist, wird gesagt, nicht geschrieben ; ohne Bewegung, ohne Person, im geschlossenen Monat fragt die Karte", async () => {
   expect(grund(await karte("Zahl Max Muster die Überstunden im November aus", monat([zeile({ vormonatVerfuegbar: 10, vormonatVorschlagH: 10 })])))).toContain("schon der Vorschlag der Regel");
-  expect(grund(await karte("Zahl Max Muster die Überstunden im November aus", monat([zeile({})])))).toContain("keine Überstunden"); expect(grund(await karte("Zahl Erika Beispiel die Überstunden im November aus", monat([zeile({})])))).toContain("keine Bewegung");
+  expect(grund(await karte("Zahl Max Muster die Überstunden im November aus", monat([zeile({})])))).toContain("keine Überstunden"); expect(grund(await karte("Zahl Erika Beispiel die Überstunden im November aus", monat([zeile({})])))).toContain("keine Mehr- oder Minusstunden");
   expect(grund(await karte("Zahl die Überstunden aus", monat([])))).toContain("Für wen?"); expect(grund(await karte("Zahl Max Muster die Überstunden im November aus", monat([zeile({ einbehalten: 8 })], { abschluss: { "2026-11": { status: "geschlossen" } } })))).toContain("abgeschlossen");
   expect(grund(await karte("Zahl Max Muster die Überstunden im November aus", monat([zeile({ einbehalten: 8 })], { jePerson: false })))).toContain("Beträge je Person");
 });

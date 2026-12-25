@@ -23,7 +23,7 @@ describe("zwilling:angekuendigt_1225", () => {
   it("die Zeile : was, worauf, bis wann mit Tag, ein Knopf ; angehalten und fremde Entscheidung sind gesagt", () => {
     const z = von([A("1", 2), A("2", 20), A("3", 21, { darf_entscheiden: false, entscheidet: "Das entscheidet die Leitung." })], { namen: { 1: "Beispielhausen Bf · an Linus Tannreich" }, gestoppt: new Set(["ln"]), domaeneVon: () => "ln" });
     const h = renderToStaticMarkup(<AngekuendigtBild zeilen={z} jetzt={JETZT} onEinspruch={() => {}} onAlle={() => {}} />);
-    expect(h).toContain("Leistungsnachweis beim Sakra anfordern"); expect(h).toContain("an Linus Tannreich"); expect(h).toContain("Einspruch bis heute, 12:00 Uhr"); expect(h).toContain("Einspruch bis morgen, 06:00 Uhr"); expect(h).toContain("Angehalten, bis der Bereich wieder startet.");
+    expect(h).toContain("Leistungsnachweis beim Sakra anfordern"); expect(h).toContain("an Linus Tannreich"); expect(h).toContain("Angehalten, bis der Bereich wieder startet. Einspruch bis heute um 12:00 Uhr"); expect(h).toContain("Einspruch bis morgen um 06:00 Uhr"); expect(h).toContain("Angehalten, bis der Bereich wieder startet.");
     expect(h.match(/data-geste="zwilling-einspruch"/g)).toHaveLength(2); expect(h).toContain("Das entscheidet die Leitung."); expect(h).not.toContain("zeigen");
   });
   it("mehr als drei : drei, dann alle", () => {
@@ -36,7 +36,8 @@ describe("zwilling:angekuendigt_1225", () => {
     expect(await lauf({ lief: false, grund: "server" }, async () => [])).toBe("vorbei"); expect(await lauf({ lief: false }, async () => [a])).toBe("nein"); expect(await lauf({ lief: false }, async () => { throw new Error("weg"); })).toBe("nein");
   });
   it("nach der Antwort kein Knopf mehr, die Zeile bleibt mit ihrem Satz ; nicht gespeichert : der Knopf bleibt", () => {
+    expect(renderToStaticMarkup(<AngekuendigtBild zeilen={von([A("1", 2)])} jetzt={JETZT} onEinspruch={() => {}} />)).toContain("Geht heute um 12:00 Uhr von selbst los.");
     const z = von([A("1", 5), A("2", 6)]), h = renderToStaticMarkup(<AngekuendigtBild zeilen={z} jetzt={JETZT} antworten={{ 1: "ok", 2: "nein" }} />);
-    expect(h).toContain("Einspruch eingelegt. Der Zwilling macht das nicht."); expect(h).toContain("nicht gespeichert"); expect(h.match(/data-geste="zwilling-einspruch"/g)).toHaveLength(1);
+    expect(h).toContain("Erledigt bei k1 · Beispielhausen Bf: gestoppt."); expect(h).toContain("nicht gespeichert"); expect(h.match(/data-geste="zwilling-einspruch"/g)).toHaveLength(1);
   });
 });
