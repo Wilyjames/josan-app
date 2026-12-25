@@ -35,12 +35,12 @@ export default function LnStrukturKopf({ wocheTag = "", zahlen, laedt = false, s
     <ModulKopf anker="ln" ueber={`${tt("Leistungsnachweise")}${wocheTag ? ` · ${wocheTag}` : ""}`} titel="Leistungsnachweise" satz={kopfSatz(z, laedt)} />
     <ModulBereiche anker="ln" bereiche={LN_ZONEN} aktiv={zoneVonSeg(seg)} da={da} onWahl={onWahl}
       reiterLabel={{ ...LN_REITER_LABEL, ...LN_NEU_LABEL }}
-      zahlen={laedt ? {} : { pruefen: z.pruefen || 0, fehlend: z.fehlend || 0, abrechnung: z.abrechnung || 0 }} />
+      zahlen={laedt ? {} : { pruefen: z.pruefen || 0, ausgabe: z.ausgabe || 0, fehlend: z.fehlend || 0, abrechnung: z.abrechnung || 0 }} />
   </>);
 }
 
 /** Les sous-onglets de la zone ouverte. `badge` : { seg: nombre } ; `extra` : { seg: nœud } (ex. « +n in anderen Wochen »). */
-export function LnStrukturReiter({ seg, setSeg, da = () => true, badge = {}, extra = {}, reiterRef, hinweis = {} }) {
+export function LnStrukturReiter({ seg, setSeg, da = () => true, badge = {}, extra = {}, reiterRef, hinweis = {}, aktion = null }) {
   const zone = zoneVonSeg(seg);
   const segs = zoneSegs(zone, da);
   const zeile = hinweis[zone] ? <span className="fns ln-struktur-hinweis" data-anker={`ln.struktur.hinweis-${zone}`}>{hinweis[zone]}</span> : null;
@@ -59,5 +59,6 @@ export function LnStrukturReiter({ seg, setSeg, da = () => true, badge = {}, ext
         })}
       </div>
       {zeile}
+      {aktion}
     </div>);
 }
