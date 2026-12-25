@@ -600,6 +600,9 @@ export const A3_APP = Object.freeze([
 // A4-RESSOURCEN (23.12, clé ressourcen:platz_1223, AUS) : Material, les Baustellen de la semaine en lignes au téléphone, permis par COORD4 ; prouvé par
 // material/__tests__/a4-woche-zeile-1223. Même règle que A1.
 export const A4_APP = Object.freeze([
+  Object.freeze(["<FuhrparkBereich week={week} wochenWahl={week&&<WeekPicker data={data} wi={wi} setWi={setWi}/>} view={view}", "<FuhrparkBereich view={view}"]),   // 25.12 (Ordre du Chef) : die Wochenwahl über den Reitern mit Datum
+  Object.freeze(["<UnterkunftBereich week={week} wochenWahl={week&&<WeekPicker data={data} wi={wi} setWi={setWi}/>} mitarbeiter", "<UnterkunftBereich mitarbeiter"]),   // 25.12 (Ordre du Chef) : die Wochenwahl über den Reitern mit Datum
+  Object.freeze(["<FahrgemeinschaftBereich week={week} wochenWahl={(i,tun)=><WeekPicker data={data} wi={i} setWi={x=>{setWi(x);tun(x);}}/>} mitarbeiter", "<FahrgemeinschaftBereich mitarbeiter"]),   // 25.12 (Ordre du Chef) : die Wochenwahl über den Reitern mit Datum
   Object.freeze(["import KopfWocheZeile from \"../modules/kraftstoff/components/KopfWocheZeile.jsx\"; import { kopfWocheVon, useWechsel } from \"../modules/kraftstoff/kopfWoche1225.js\"; ", ""]),   // 25.12 (Ordre du Chef) : die Woche oben gilt in jedem Reiter von Material
   Object.freeze(["const kopfW=kopfWocheVon(week),kopfWM=kopfW&&kopfW.andere?kopfW.montag:\"\";const[vPer,setVPer]=useState(kopfWM?\"woche\":\"alle\");   /* 25.12 (Chef) : die Woche oben gilt auch im Verlauf */", "const[vPer,setVPer]=useState(\"alle\");"]),   // 25.12 (Ordre du Chef) : die Woche oben gilt in jedem Reiter von Material
   Object.freeze(["useState(kopfWM||ft3Heute(ft3()));useWechsel(kopfW?kopfW.key:\"\",()=>{setVPer(kopfWM?\"woche\":\"alle\");setVAnker(kopfWM||ft3Heute(ft3()));});", "useState(ft3Heute(ft3()));"]),   // 25.12 (Ordre du Chef) : die Woche oben gilt in jedem Reiter von Material
