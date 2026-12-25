@@ -23,6 +23,11 @@ describe("neue Sätze mit denselben Teilen", () => {
   it("jede Zahl steht für sich : die Zeilen nennen, woraus sie besteht", () => { const t = text(frag("statistiker", "Umsatz Q3 gegen Q2")); expect(t).toContain("3. Quartal 2026: 25.500,00 €"); expect(t).toContain("2. Quartal 2026: 16.500,00 €"); const s = text(frag("statistiker", "was hat uns der sprit seit september gekostet")); expect(s).toContain("September 2026 bis Dezember 2026: 4.400,00 € Kosten für Kraftstoff."); expect(s).toContain("Keiner Baustelle zugeordnet: 880,00 €"); });
 });
 describe("Grenzen", () => {
+  it("FONCTIONS-1, 25.12. : die Bilanz ohne Zeit ist die des Jahres ; andere Bilanzen und der Preis einer Stunde bleiben bei ihrem Leser", () => {
+    for (const t of ["Wie sieht die Bilanz aus?", "Wie ist unsere Bilanz", "Zeig mir die Bilanz"]) { expect(spec(t).massen, t).toEqual(["umsatz", "kosten", "gewinn", "stunden"]); expect(statSchluessel ? spec(t).zeiten[0].key : "").toBe("jahr:2026"); }
+    expect(id(frag("chefin", "Wie sieht die Bilanz aus?"))).toBe(S);
+    for (const t of ["Wie sieht die Bilanz von Wily aus?", "Was kostet uns eine Stunde?"]) expect(spec(t), t).toBe(null);
+  });
   it("was ein anderer Leser weiß, bleibt bei ihm", () => { for (const [d, t, soll] of [["statistiker", "Welche Baustelle verliert Geld?", "wi-f1"], ["statistiker", "Welcher Kunde bringt am meisten Umsatz?", "wi-f13"], ["kraftstoff", "Welche Baustelle hat am meisten Sprit gekostet?", "fuel-f4"], ["chefin", "Welchen Stundenlohn hat Max Muster?", "lohn-f17"], ["chefin", "Warum ist der Gewinn kleiner als im November?", "wi-f34"], ["lohn", "Wer hat Überstunden?", "lohn-f14"]]) expect(id(frag(d, t)), t).toBe(soll); });
   it("kein Satz der Statistik : null", () => { for (const t of ["Wer arbeitet morgen?", "Welche Rechnungen sind offen?", "Wer ist krank?", "Welche PSA ist ausgegeben?", "Was kostet Max Muster pro Stunde?", "Wie hoch ist das Budget?", "Wer hat Überstunden?", "Lohn pro Baustelle"]) expect(spec(t), t).toBe(null); });
   it("Rechte : ohne den Schirm keine Zahl ; Teamleiter und Projektmanager ohne Beträge, ohne zu lesen", async () => {

@@ -1,0 +1,4 @@
+/* 25.12.2026 · A4 (Ordre du Chef) — die Wochenwahl über den Reitern mit Datum in Fuhrpark, Unterkunft und Fahrgemeinschaft. Das Feld selbst ist das der App (.wp). */
+.wo-wahl{display:flex;justify-content:flex-start;margin:0 0 var(--sp-3,12px);min-width:0;}
+.kf-lt-akt>.wo-wahl{margin:0;align-self:flex-end;}
+@media (max-width:640px){.wo-wahl{width:100%;}.wo-wahl>.wp{flex:1 1 auto;min-width:0;}.wo-wahl>.wp .jw{flex:1 1 auto;min-width:0;}.wo-wahl>.wp .jw-knopf{width:100%;min-width:0;}}

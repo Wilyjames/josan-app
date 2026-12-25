@@ -17,7 +17,7 @@ import { useEffect, useMemo, useRef, useState } from "react"; import SucheKopf f
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
 import { useQuery } from "@tanstack/react-query"; import ZeitbefundZumLn from "./ZeitbefundZumLn.jsx";   // V2 §4.2 [T10] concept:v2_parcours_1222 (AUS : null)
 import { tt, activeLocale } from "../../../i18n.js"; import { LnSec } from "./LnSec.jsx"; import { eintragKarte } from "./EintragKarte.jsx"; import { boxKarte } from "./BoxKarte.jsx"; import { boxAbgelehnt, boxBleibtAbgelehnt, boxDateien, boxDateiZuerstAn } from "../boxDateien.js";   /* M9 (03.12) LN-STRUKTUR A : les deux cartes dans leurs fichiers, telles quelles */
-import { lnStrukturAn, segAn, zielSeg, LN_ZONE_START, LN_SEGS_NEU, zoneVonSeg, LN_ZONEN, kopfZahlen, zuPruefenFile, tankbelegeTeilen, dossierInWoche } from "../lnStruktur.js"; import { eingangOffen, kwsVonDossier } from "../eingangNavigation.js"; import { kwVonIso } from "../postfach.js"; import { kwSchluessel as strukturKw } from "../../gemeinsam/modulNavigation.js"; import { berlinTag as strukturBerlinTag } from "../../../lib/dates.js"; import LnStrukturKopf, { LnStrukturReiter } from "./LnStrukturKopf.jsx"; import LnStrukturSicht, { KontaktZu } from "./LnStrukturSicht.jsx"; import { ErledigtHuelle } from "./LnErledigt.jsx";   /* M9 (03.12) LN-STRUKTUR C : la nouvelle structure, sous ln:struktur_1203 (AUS : rien de ceci ne se rend) */
+import { lnDanach } from "../zwillingLn1225.js"; import { folgenVorGesteAn } from "../../zwillingFolgen/schalter.js"; import { lnStrukturAn, segAn, zielSeg, LN_ZONE_START, LN_SEGS_NEU, zoneVonSeg, LN_ZONEN, kopfZahlen, zuPruefenFile, tankbelegeTeilen, dossierInWoche } from "../lnStruktur.js"; import { eingangOffen, kwsVonDossier } from "../eingangNavigation.js"; import { kwVonIso } from "../postfach.js"; import { kwSchluessel as strukturKw } from "../../gemeinsam/modulNavigation.js"; import { berlinTag as strukturBerlinTag } from "../../../lib/dates.js"; import LnStrukturKopf, { LnStrukturReiter } from "./LnStrukturKopf.jsx"; import LnStrukturSicht, { KontaktZu } from "./LnStrukturSicht.jsx"; import { ErledigtHuelle } from "./LnErledigt.jsx";   /* M9 (03.12) LN-STRUKTUR C : la nouvelle structure, sous ln:struktur_1203 (AUS : rien de ceci ne se rend) */
 // 04.09.2026 — la question de la maison : les deux 🗑 de cet écran retiraient
 // un Nachweis SANS rien demander (audit SZENARIEN-100, ligne 97).
 import { frage } from "../../../lib/frage.js";
@@ -408,8 +408,8 @@ export default function LnManagementView(props) {
       text: lnGegenstand(e),
       details: [
         tt("Der Haken wird auf der Baustelle gesetzt. Wer den Nachweis geschickt hat, wird benachrichtigt."),
-        tt("Die Entscheidung kann später mit einem Grund zurückgenommen werden."),
-      ].join("\n"),
+        tt("Die Entscheidung kann später mit einem Grund zurückgenommen werden."), folgenVorGesteAn() ? tt(lnDanach(mgmt.liste, e, true)) : "",
+      ].filter(Boolean).join("\n"),
       gefahr: true,
       okLabel: tt("Ja, akzeptieren"),
     })) return;
@@ -435,7 +435,7 @@ export default function LnManagementView(props) {
       details: [
         `${tt("Ablehnungsgrund")}: ${tt(grundLabel(grundId))}`,
         schon ? `${tt("Notiz")}: „${schon}“` : "",
-        tt("Wer den Nachweis geschickt hat, wird benachrichtigt und kann ihn korrigiert neu hochladen."),
+        tt("Wer den Nachweis geschickt hat, wird benachrichtigt und kann ihn korrigiert neu hochladen."), folgenVorGesteAn() ? tt(lnDanach(mgmt.liste, e, false)) : "",
       ].filter(Boolean).join("\n"),
       gefahr: true,
       okLabel: tt("Ja, ablehnen"),

@@ -5,7 +5,7 @@
 //  état dans `ctx` (mêmes noms), et la vue l'appelle comme avant (`EintragCard(e)`). Aucun hook ici : c'est une
 //  fonction de rendu, appelée pendant le rendu de la vue — même arbre React, mêmes clés, mêmes gestes, mêmes droits.
 // ============================================================
-import { ABLEHNUNG_GRUENDE, reZuordnungZiele, sakraZiele } from "../management.js";
+import { ABLEHNUNG_GRUENDE, reZuordnungZiele, sakraZiele } from "../management.js"; import { betriebswert } from "../../../lib/betriebswerte1225.js";
 import { C } from "../../../styles.js";
 import { DAYS_S, dateLabel } from "../../../lib/dates.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
@@ -69,7 +69,7 @@ export function eintragKarte(e, ctx) {
         {e.lnStatus === "abgelehnt" &&
           <div className="ln-abl">
             ✕ {tt("Abgelehnt")}{e.motiv ? `: ${e.motiv}` : ""}
-            {e.anzahlAblehnungen >= 2 && <span className="wchip red" style={{ marginLeft: 8 }}>{e.anzahlAblehnungen}{tt("× —")} {tt("Eskalation")}</span>}
+            {e.anzahlAblehnungen >= betriebswert("ln_eskalation_ablehnungen") && <span className="wchip red" style={{ marginLeft: 8 }}>{e.anzahlAblehnungen}{tt("× —")} {tt("Eskalation")}</span>}
             {e.note && <div style={{ fontWeight: 600, marginTop: 3, overflowWrap: "anywhere" }}>„{e.note}“</div>}{/* REV-LN 1111 · P062-6 : une note sans espace reste dans la carte */}
           </div>}
         {e.verdachtFalschZugeordnet && e.lnStatus === "eingereicht" &&

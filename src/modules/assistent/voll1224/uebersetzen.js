@@ -40,5 +40,5 @@ async function uebersetzenLesen(o) {
 const spr = (p, alle) => { const m = alle.find((x) => (p.maId ? txt(x.id) === p.maId : klein(x.name) === klein(p.name))) || {}, s = klein(m.sprache).slice(0, 2); return SPRACHE[s] ? s : null; };
 
 export const UEBERSETZEN_GESTEN = Object.freeze([{ id: "uebersetzen", titel: "Nachricht übersetzen", auftrag: "nachricht-senden", ansichten: ["msgs"], lesen: uebersetzenLesen,
-  re: /^(?:bitte\s+)?(?:übersetze?(?=[\s,])|das\s.*\bübersetzen\b|(?:schick|schreib|send|sag)\S*\s[^:]*\b(?:(?:auf|in)\s+(?:französisch|englisch|türkisch|polnisch|rumänisch)|in\s+(?:seiner|ihrer|deren|der\s+eigenen)\s+sprache)(?![\p{L}]))/iu }]);
+  re: /^(?:bitte\s+)?(?:übersetze?(?=[\s,])|das\s.*(?:\b|\B(?=[äöüÄÖÜ]))übersetzen\b|(?:schick|schreib|send|sag)\S*\s[^:]*\b(?:(?:auf|in)\s+(?:französisch|englisch|türkisch|polnisch|rumänisch)|in\s+(?:seiner|ihrer|deren|der\s+eigenen)\s+sprache)(?![\p{L}]))/iu }]);
 export const UEBERSETZEN_LESEN = Object.freeze({ uebersetzen: async (text, ziel, woerter) => (await import("../ki.js")).kiUebersetzen(text, ziel, { woerter }) });

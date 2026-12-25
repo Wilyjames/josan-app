@@ -15,7 +15,7 @@
 //  retours sans un euro.
 // ============================================================
 import FolgenTor from "../../zwillingFolgen/FolgenTor.jsx"; import { folgeFuer } from "../../zwillingFolgen/folge.js";   // A4 25.12 : die Folge vor jeder Geste
-import { useEffect, useMemo, useRef, useState } from "react"; import { leerSatz, zahlOderStrich, QUELLE, oderLuecke } from "../../../lib/planUngelesen.js";
+import { berlinTagPlus } from "../../../lib/dates.js"; import KopfWocheZeile from "../../kraftstoff/components/KopfWocheZeile.jsx"; import { kopfWocheVon, useWochenFilter } from "../../kraftstoff/kopfWoche1225.js"; import { useEffect, useMemo, useRef, useState } from "react"; import { leerSatz, zahlOderStrich, QUELLE, oderLuecke } from "../../../lib/planUngelesen.js";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
 import { aktiveBaustellenNamen } from "../../../lib/woche.js";
@@ -44,7 +44,7 @@ const MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "A
 const monatWort = (m) => (/^\d{4}-\d{2}$/.test(m) ? `${tt(MONATE[Number(m.slice(5, 7)) - 1])} ${m.slice(0, 4)}` : m);
 
 export default function MaterialMiete({ mat = {}, weeks = [], stammdaten = null, drole = "", schreibRechte = null, kannSchreiben = false,
-  wer = "", toast = null, jetzt = null, startAnsicht = "uebersicht", startEntwurf = null }) {
+  wer = "", toast = null, jetzt = null, startAnsicht = "uebersicht", startEntwurf = null, week = null }) {
   // relecture C14 : « heute » était figé au montage — il se recalcule quand la fenêtre reprend le focus ou redevient visible.
   const [heuteLive, setHeuteLive] = useState(() => mieteHeute());
   useEffect(() => heuteWaechter(() => setHeuteLive(mieteHeute())), []);
@@ -76,7 +76,7 @@ export default function MaterialMiete({ mat = {}, weeks = [], stammdaten = null,
     .sort((a, b) => (b.h.length - a.h.length) || String(a.m.rueckgabeGeplant).localeCompare(String(b.m.rueckgabeGeplant))), [aktive, heute, leser]);
   const zurueck = useMemo(() => aktive.filter((m) => mieteStatus(m, heute) === "zurueckgegeben")
     .sort((a, b) => String(b.rueckgabeIst).localeCompare(String(a.rueckgabeIst))), [aktive, heute]);
-  const alarme = offene.filter((x) => x.h.length);
+  const alarme = offene.filter((x) => x.h.length); const wf = useWochenFilter(kopfWocheVon(week)), so = wf.an ? berlinTagPlus(wf.kopf.montag, 6) : "", inWoche = (m) => !wf.an || (mieteTag(m.beginn) <= so && (!mieteTag(m.rueckgabeIst) || mieteTag(m.rueckgabeIst) >= wf.kopf.montag)), offeneW = offene.filter((x) => inWoche(x.m)), zurueckW = zurueck.filter(inWoche);   // 25.12 (Chef) : was in der Woche oben gemietet war ; Summen und Warnungen bleiben ganz
   const ohneRecht = kannSchreiben ? undefined : tt(OHNE_RECHT);
   const betrag = (n) => (geld ? euro(n) : "—");
 
@@ -347,19 +347,20 @@ export default function MaterialMiete({ mat = {}, weeks = [], stammdaten = null,
           </div>
         )}
         {formular}
+        <KopfWocheZeile filter={wf} n={offeneW.length + zurueckW.length} von={offene.length + zurueck.length} />
         <section className="sec" data-anker="material-miete-offen">
           <div className="sec-h"><span className="sec-n">{secIkone("⏳")}</span>
-            <span className="sec-t">{tt("LAUFENDE MIETEN")}</span><span className="sec-act fns">{zahlOderStrich(offene.length, QUELLE.material)}</span></div>
+            <span className="sec-t">{tt("LAUFENDE MIETEN")}</span><span className="sec-act fns">{zahlOderStrich(offeneW.length, QUELLE.material)}</span></div>
           <div className="sec-b">
-            {!offene.length && <div className="hint">{tt(leerSatz("Kein gemietetes Material draußen.", QUELLE.material))}</div>}
-            <div className="mat-miete-raster">{offene.map(({ m, h }) => karte(m, h))}</div>
+            {!offeneW.length && <div className="hint">{offene.length ? tt("In dieser Woche nichts. „Alle Wochen zeigen“ zeigt den Rest.") : tt(leerSatz("Kein gemietetes Material draußen.", QUELLE.material))}</div>}
+            <div className="mat-miete-raster">{offeneW.map(({ m, h }) => karte(m, h))}</div>
           </div>
         </section>
-        {zurueck.length > 0 && (
+        {zurueckW.length > 0 && (
           <section className="sec" data-anker="material-miete-zurueck">
             <div className="sec-h"><span className="sec-n">{secIkone("✓")}</span>
-              <span className="sec-t">{tt("ZURÜCKGEGEBEN")}</span><span className="sec-act fns">{zurueck.length}</span></div>
-            <div className="sec-b"><div className="mat-miete-raster">{zurueck.map((m) => karte(m))}</div></div>
+              <span className="sec-t">{tt("ZURÜCKGEGEBEN")}</span><span className="sec-act fns">{zurueckW.length}</span></div>
+            <div className="sec-b"><div className="mat-miete-raster">{zurueckW.map((m) => karte(m))}</div></div>
           </section>
         )}
         <section className="sec" data-anker="material-miete-archiv">

@@ -1,6 +1,7 @@
 // 25.12.2026 · EIN DOSSIER in Wilys Fenster (zwilling:dossier_1225 ; Vertrag : lib/zwilling/dossier1225.js). PUR : was die Karte in welcher Zeile sagt. Kein Wort ohne Angabe im Dossier.
 import { anzeigeTag } from "../../../lib/dates.js";
 import { dossierGewaehlt, dossierStand } from "../../../lib/zwilling/dossier1225.js";
+import { restSatz } from "../../../lib/zwilling/loesen/beweis-rest.js";
 import { DIENST } from "../../../lib/zwilling/loesen/vertrag.js";
 
 export const uhr = (iso) => { const d = new Date(iso); return Number.isNaN(d.getTime()) ? "" : new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit" }).format(d); };
@@ -35,4 +36,10 @@ export const schonGedrueckt = (d) => { const da = new Set(d.beweis.map((b) => b.
 export const wirkungenVon = (d) => Object.fromEntries(d.loesungen.filter((x) => x.wirkung).map((x) => [x.id, x.wirkung]));
 
 /** Eine Schicht ohne Leute hat keine offene Zusage, aber auch keine : das heißt nicht « gelöst ». */
+/** Die Quelle sagt : gelöst. Fehlt der Person noch die Fahrt oder das Bett, steht das da, nicht « gelöst » allein (dieselben Worte wie in « Mein Zwilling »). → { satz, ton } | null */
+export function gelesenZeile(art, lagen, um, selbst = false) {
+  const l = [...lagen]; if (!l.length || !l.every((m) => geloestIst(art, m))) return null;
+  const da = (k) => ["Fahrt", "Bett"].filter((w) => l.some((m) => m.rest && (m.rest[k] || []).includes(w))), fehlt = da("fehlt"), rest = restSatz({ fehlt, unklar: da("unklar").filter((w) => !fehlt.includes(w)) });
+  return rest ? { satz: rest, ton: "offen" } : { satz: `${selbst ? "Gelöst" : "Schon gelöst"}, ${um} geprüft`, ton: "ok" };
+}
 export const geloestIst = (art, m) => !!m && m.offen === false && (art !== "zusage" || m.zugesagt === true);
