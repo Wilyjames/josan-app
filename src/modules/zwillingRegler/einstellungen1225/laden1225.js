@@ -73,6 +73,8 @@ export const BETRIEB_PORTEN = Object.freeze({
   },
 });
 
+/** Les lectures courtes qui portent les nombres : Fristen et Vertretung, Ziele, Ziele der Profile, Selbstständigkeit. */
+const ZUERST = Object.freeze(["regler", "soll", "profilziel", "selbst"]);
 /**
  * La source de l'écran. `R`, `recht`, `standard`, `betrieb` : les portes des bancs.
  * → { fehler } | { lage, app, betrieb(): lignes | null, neu(): relire, ab() }
@@ -117,6 +119,11 @@ export async function quelleBauen({ profil, jetzt = Date.now(), R = REGLER, rech
   betriebLesen();
   gemessenLesen();
   return { lage, app, messung: () => mess, spuren: () => (spurRoh ? (spur ||= spurKarte(spurRoh, porten.katalog(), porten.nach)) : null), fristen: fristVon, betrieb: () => betr, betriebFehlt: () => betrFehlt,
-    async neu() { const n = await R.reglerLesen({ profil, heute: berlin(Date.now()).tag }).catch(() => null); if (!lebt || !n || !n.regler || lage.stand().laeuft) return false; app._q = n; fr = (await fristen.lesen().catch(() => null)) || fr; lage.gelesen(); betriebLesen(); gemessenLesen(); return true; },
+    async neu() {
+      // ein anderes Gerät hat etwas geändert : zuerst die kurzen Lesungen mit den Werten, sofort sichtbar ; dann alles, wie bisher
+      const vorab = async () => { const [n, f] = await Promise.all([R.reglerLesen({ profil, heute: berlin(Date.now()).tag, quellen: app._q, nur: ZUERST }).catch(() => null), fristen.lesen().catch(() => null)]);
+        if (!lebt || lage.stand().laeuft || Object.keys(lage.stand().entwurf).length) return; if (f) fr = f; if (n) app._q = { ...app._q, ...Object.fromEntries(ZUERST.filter((x) => n[x] != null).map((x) => [x, n[x]])) }; lage.gelesen(); geaendert(); };
+      await vorab(); if (!lebt) return false;
+      const n = await R.reglerLesen({ profil, heute: berlin(Date.now()).tag }).catch(() => null); if (!lebt || !n || !n.regler || lage.stand().laeuft) return false; app._q = n; lage.gelesen(); betriebLesen(); gemessenLesen(); return true; },
     ab() { lebt = false; try { stundeAbbauen(app); } catch { /* rien */ } } };
 }
