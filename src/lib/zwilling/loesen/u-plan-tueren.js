@@ -95,6 +95,11 @@ async function erinnern(a, wer, H) {
   if (erreicht.length) await H.neuLesen([...new Set(erreicht.flatMap((p) => [...p.wochen]))]).catch(() => {});
   return fertig(getan, nicht, `${viele(erreicht.length, "Person", "Personen")} erinnert, ${uhrVon(jetzt)}.${vermerk}`, { namen: erreicht.map((p) => p.name), ...(erste && !getan.length ? { text: `Schon erinnert, ${erste}.` } : {}) });
 }
+/** War der Plan noch gar nicht draußen, hilft keine Erinnerung : dann geht er mit demselben Druck raus, und die Person kann zusagen. */
+async function erinnernOderSenden(a, wer, H) {
+  const r = await erinnern(a, wer, H); if (r.getan.length || !darf("plan", wer)) return r; const l = await ohneZusage(a, wer, H), d = l ? L(a.dinge).filter((id) => !l.je.has(id) && l.ungesendet.has(id) && !zusageDing(id).alle) : []; if (!d.length) return r;
+  const s = await senden({ dinge: d, namen: a.namen }, wer, H); return s.getan.length ? { ...s, nicht: [...s.nicht, ...r.nicht.filter(([id]) => !d.includes(id))], text: s.text.replace(/^Plan an/u, "Der Plan fehlte noch: an") } : r;
+}
 async function bestaetigen(a, wer, H) {
   if (!darf("bestaetigung", wer)) return nichts(a.dinge, KEIN_RECHT); const r = await ohneZusage(a, wer, H, { vergangen: true }); if (!r) return nichts(a.dinge, UNGELESEN);
   const posten = [], schon = new Set(), nicht = [...r.nicht];
@@ -201,7 +206,7 @@ async function zurueck({ ergebnisse, dinge }, wer, H) {
   try { for (const e of [...L(ergebnisse)].reverse()) { const r = await hausVon(wer).tueren.planZuruecknehmen({ ergebnis: e, von: wer.name }); if (r && r.ok === false) throw new Error((r.refus && r.refus.text) || UNGELESEN); n += 1; } } catch (e) { return nichts(dinge, n ? `${n} von ${ergebnisse.length} zurückgenommen. ${wort(e)}` : wort(e)); }
   return { getan: L(dinge), nicht: [], text: `Zurückgenommen, ${uhrVon(H.jetzt())}.`, zurueck: null };
 }
-const T = PLAN_LOESEN, alle = { [T.ERINNERN]: erinnern, [T.BESTAETIGEN]: bestaetigen, [T.BESTAETIGT_ZURUECK]: bestaetigtZurueck, [T.ERSATZ]: ersatz, [T.ERSATZ_LISTE]: ersatzListe, [T.WISSEN]: zusageWissen, [T.SENDEN]: senden, [T.ZEIT]: uhrzeit, planUhrzeitKann: uhrzeitKann, [T.SAKRA]: sakra, [T.SAKRA_LISTE]: sakraListe, [T.ZURUECK]: zurueck };
+const T = PLAN_LOESEN, alle = { [T.ERINNERN]: erinnernOderSenden, [T.BESTAETIGEN]: bestaetigen, [T.BESTAETIGT_ZURUECK]: bestaetigtZurueck, [T.ERSATZ]: ersatz, [T.ERSATZ_LISTE]: ersatzListe, [T.WISSEN]: zusageWissen, [T.SENDEN]: senden, [T.ZEIT]: uhrzeit, planUhrzeitKann: uhrzeitKann, [T.SAKRA]: sakra, [T.SAKRA_LISTE]: sakraListe, [T.ZURUECK]: zurueck };
 /** Die Türen, je Name eine ; `H` nur für die Bänke. */
 export const planLoesenTueren = (H = PLAN_HAUS) => Object.fromEntries(Object.entries(alle).map(([k, f]) => [k, (a, wer) => f(a || {}, wer || {}, H)]));
 export const TUEREN = Object.freeze(planLoesenTueren());
