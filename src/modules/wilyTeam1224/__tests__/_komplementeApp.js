@@ -14,10 +14,16 @@ export const FADEN_APP = Object.freeze([
   [" wily={{Feld:AssistentFrage,ki:kiUmschreiben,sprache:LANG,maWochen:data.weeks,kontext:{drole:null,person:{name,maId:(maPerson&&maPerson.maId)||\"\"},kontoId:kontoId||null},welt:wilyWelt,tueren:wilyTueren}}", ""],
   ["if(wilyFadenAn()&&!teamAlt()){setAntrOeffne(null);setTeamZiel({wily:true});setTab(\"chat\");return;}", ""],
 ].map((p) => Object.freeze(p)));
-/** App.jsx sans ce lot ; un fichier d'avant passe tel quel ; un complément réécrit, manquant ou répété : l'aide lève. */
-export function ohneFadenApp(text) {
-  const t = String(text), n = FADEN_APP.map(([neu]) => t.split(neu).length - 1);
+/** 25.12.2026 · le même chat dans le Team du bureau (team:wily_buero_1225, AUS) : deux compléments, à eux seuls une liste. */
+export const BUERO_APP = Object.freeze([
+  [" import { WilyGast } from \"../modules/wilyTeam1224/buero/WilyGast.jsx\";   /* 25.12 : le même dans le Team du bureau (clé team:wily_buero_1225, AUS) */", ""],
+  ["{view===\"showroom\"&&<WilyGast wily={wily}/>}", ""],
+].map((p) => Object.freeze(p)));
+const ohne = (t, paare, name) => {
+  const n = paare.map(([neu]) => t.split(neu).length - 1);
   if (n.every((x) => x === 0)) return t;
-  if (n.some((x) => x !== 1)) throw new Error(`NON PROUVÉ : src/legacy/App.jsx : compléments « Frag Wily » trouvés ${n.join(", ")} fois`);
-  return FADEN_APP.reduce((s, [neu, alt]) => s.replace(neu, () => alt), t);
-}
+  if (n.some((x) => x !== 1)) throw new Error(`NON PROUVÉ : src/legacy/App.jsx : compléments « ${name} » trouvés ${n.join(", ")} fois`);
+  return paare.reduce((s, [neu, alt]) => s.replace(neu, () => alt), t);
+};
+/** App.jsx sans ce lot ; un fichier d'avant passe tel quel ; un complément réécrit, manquant ou répété : l'aide lève. */
+export const ohneFadenApp = (text) => ohne(ohne(String(text), BUERO_APP, "Frag Wily, Büro"), FADEN_APP, "Frag Wily");

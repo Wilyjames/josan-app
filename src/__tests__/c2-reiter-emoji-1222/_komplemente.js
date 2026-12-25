@@ -49,7 +49,7 @@ const norm = (p) => String(p || "").replace(/\\/g, "/");
 // ------------------------------------------------------------
 //  PLAN 22.12 (C2-UEBERNEHMEN, planspiel:plan_konzept_1222) — les DEUX compléments de « Übernehmen » dans legacy/App.jsx,
 //  mot pour mot : l'import, et l'appel qui prête au Planspiel les gestes déjà donnés à l'écran (AUS : l'appel rend null et ne
-//  garde rien, <MeinZwilling/> se rend comme hier). Les deux ou aucun ; un mot changé reste dans le texte → la garde tombe.
+//  garde rien, <MeinZwilling/> se rend comme hier). 25.12 (JUMEAU-2, zwilling:team_1225, AUS) : le même appel prête aussi à Team ses props (team:{…}). Les deux ou aucun ; un mot changé reste dans le texte → la garde tombe.
 // ------------------------------------------------------------
 export const HAND_APP = Object.freeze({
   imp: " import { handFensterMelden } from \"../modules/planspiel1215/host/plan1222/hand/fenster.js\";   /* PLAN 22.12 (planspiel:plan_konzept_1222 ; AUS : ne garde rien) : « Übernehmen » appelle les gestes de l'app */",

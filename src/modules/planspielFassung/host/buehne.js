@@ -59,7 +59,7 @@ export function buehneNeu({ antrieb, horcher, letzte: ablage = null, ursprung, w
   const setz = (x) => { if (!lebt) return; bild = { ...bild, ...x }; zeige(bild) }
   const post = (art, rest) => { const f = rahmen && rahmen.contentWindow; if (!lebt || !f || !bereit) return false; f.postMessage(harmlos(nachricht(art, rest)), ursprung); return true }
   // JUMEAU-1 25.12 : chaque geste neuf du journal joue dans la ville (clé zwilling:zeitfilm_1225, lue à chaque tour)
-  const film = filmNeu({ profil: (profileVonSeite(ich.k) || [])[0] || null, speicher: typeof window === 'undefined' ? null : window.storage, schicken: (gesten) => { const f = rahmen && rahmen.contentWindow; if (lebt && f && bereit && !fremd()) f.postMessage(harmlos({ von: 'josan-film', gesten }), ursprung) } })
+  const film = filmNeu({ profil: (profileVonSeite(ich.k) || [])[0] || null, schicken: (gesten) => { const f = rahmen && rahmen.contentWindow; if (lebt && f && bereit && !fremd()) f.postMessage(harmlos({ von: 'josan-film', gesten }), ursprung) } })
   const weg = () => { if (!fremd()) return false; if (lebt) schliessen(); return true }   // die Stadt des einen bleibt nicht vor dem anderen stehen
   /** 'live' : chaque changement arrive tout de suite · 'minute' : le canal rapide est fermé, mais l'app lit (chaque minute, tout) · 'weg' : pas de réseau, ou le serveur ne répond pas */
   const netzArt = (n) => (n === 'offline' || serverWeg ? 'weg' : n === 'live' ? 'live' : liest || (gutAm && Date.now() - gutAm < GUT_MS) ? 'minute' : 'weg')

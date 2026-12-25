@@ -14,7 +14,7 @@ import { funktionsLabel, funktionsCode } from "../../../../funktionen.js";
 import { angabeMehr } from "./verwaltung1224.js"; import { gleicherName } from "../../../../format.js";
 import { teile } from "../erkennen.js";
 import { namensForm, nichtGefunden } from "../personFrage.js";
-import { leuteDer } from "./abfrage1224.js"; import { mehrAls } from "./einsatz.js"; import { freieNachweise } from "./nachweise1224.js";
+import { leuteDer } from "./abfrage1224.js"; import { projektDer } from "./dinge1224.js"; import { mehrAls } from "./einsatz.js"; import { freieNachweise } from "./nachweise1224.js";
 import { montagVon, satz, zahlWort, zeitraum, stunden, beruehrt, uhr, tagWort, istPerson, istOrt, schichtenIn, datum, monatWort, plusTage, txt, liste, lebt, einmal, euro, aktive, rueckfrage, spanne, leerImFeld } from "../werkzeug.js";
 
 const PLAN = { view: "plan" }, STAMM = { view: "stamm" }, MAT = { view: "material" }, VER = { view: "matverfolgung" }, UK = { view: "unterkunft" }, PRO = { view: "projekte" }, DOK = { view: "dokumente" };
@@ -256,7 +256,7 @@ export const ALLTAG = {
     titel: "Projekt und Baustellen", quelle: "Projekte und Wochenplan (Projekt-Nr. und A-Nummer)", ansicht: "projekte", nenntSelbst: true, braucht: ["projekteListe", "plan"],
     leser(x) {
       const alle = liste(x.q.projekteListe.projekte).filter((p) => !p.geloescht && !p.archiviert), name = (p) => txt(p.titel) || txt(p.pnr) || "Projekt ohne Titel", plan = schichtenIn(x, dreizehn(x));
-      const orte = (p) => einmal([...liste(p.baustellen), ...plan.filter((e) => gehoertZuProjekt(p, e)).map((e) => e.baustelle)]), genannt = imSatz(x, alle.map((p) => txt(p.titel)).filter(Boolean));
+      const orte = (p) => einmal([...liste(p.baustellen), ...plan.filter((e) => gehoertZuProjekt(p, e)).map((e) => e.baustelle)]), genannt = imSatz(x, alle.map((p) => txt(p.titel)).filter(Boolean)) || (x.f.baustelle || x.f.kunde ? "" : txt((projektDer(x) || {}).titel));
       if (!alle.length) return satz("Es ist kein Projekt angelegt.", [], { ziel: PRO });
       if (genannt) { const p = alle.find((k) => txt(k.titel) === genannt), o = orte(p), kunde = txt(p.kunde), z = p.zeitraum && txt(p.zeitraum.von) ? [{ text: `Zeitraum: ${spanne(p.zeitraum.von, p.zeitraum.bis)}`, ziel: PRO }] : [];
         if (kunde) z.push({ text: `Kunde: ${kunde}`, ziel: PRO });

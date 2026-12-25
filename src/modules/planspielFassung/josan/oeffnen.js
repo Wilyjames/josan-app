@@ -8,9 +8,9 @@ import { MARKE } from '../einstieg/telefon.js'
 import { zielLegen, zielErledigt, zielSehen } from './post.js'
 
 export function stadtZeigen(profil, an = fassungAn) { try { return fassungFuer(profil, an) === true } catch { return false } }
-/** false : rien n'est ouvert et rien ne reste déposé. */
+/** false : rien n'est ouvert et rien ne reste déposé. ziel null : la ville s'ouvre telle quelle, sans but. */
 export function stadtOeffnen(ziel, fenster = window) {
-  if (!zielLegen(ziel)) return false
+  if (ziel === null) zielErledigt(); else if (!zielLegen(ziel)) return false
   const d = (zielSehen() || {}).dossier; if (d && !d.machbar) import('./dossierMitgeben.js').then((m) => m.dossierNachrechnen(d)).catch((e) => console.warn('[dossier]', e && e.message))   // die Stadt braucht ein paar Sekunden, die Prüfung auch : niemand wartet
   try {
     fenster.history.pushState({ ...(fenster.history.state || {}), [MARKE]: true }, '', adresseBauen({ view: 'mein_zwilling' }))
