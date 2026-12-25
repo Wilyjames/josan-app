@@ -10,3 +10,7 @@ it("Fragen", () => {
 });
 it("Bemerkung am Nachweis", () => { expect(JSON.stringify(k("bemerkung rein bei modellingen gestern komma zwei stunden warten wegen verspätung"))).toMatch(/Setz im Leistungsnachweis Modellingen Hbf vom 23\.12\.2026 die Bemerkung auf .*warten wegen verspätung/iu); });
 it("Stunden eintragen ist keine Nachricht", () => { expect(k("schreib dem arvid für gestern achteinhalb stunden ein", "lohn")).toBe("Korrigiere die Arbeitszeit von Arvid Brachfeld am 23.12.2026: 8,5 Stunden"); expect(String(k("schreib dem arvid er soll gestern nachtragen", "lohn"))).not.toMatch(/Arbeitszeit/); });
+it("nichts geht verloren : zwei Funktionen, das Ende der Krankmeldung, der neue Treffpunkt", () => {
+  expect(k("Ich brauch zwei SI und einen SA in Modellingen am 29.12., Nachtschicht", "einsatzleiter")).toBe("Leg in Modellingen Hbf am 29.12.2026 2 SI und 1 SA als Posten an für die Nachtschicht"); expect(k("arvid ist seit heute krank, trag ein bis sonntag", "lohn")).toBe("Melde Arvid Brachfeld krank bis 27.12.2026");
+  expect(k("der Treffpunkt für den Enno ist jetzt der Bahnhof und nicht mehr der Supermarkt", "fahrgemeinschaft")).toBe("Ändere den Treffpunkt von Enno Sandmark heute auf Bahnhof"); expect(k("arvid behauptet er hätte letzte woche 48 stunden gehabt, was haben wir da stehen", "lohn")).toBe("Wie viele Stunden hatte Arvid Brachfeld letzte Woche?");
+});

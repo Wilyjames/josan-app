@@ -19,6 +19,11 @@ export const LN_KLAR = [
   [/\b(?:abgeschickt|hochgeladen|eingereicht|abgegeben)\b.*\b(?:seh\p{L}*|find\p{L}*|schau|guck|prüf\p{L}*)\b/iu, (x) => (x.drole === "lnb" && x.P.length === 1 && x.vergangen && !FREMD.test(x.s) ? `Welche Leistungsnachweise sind von ${x.P[0]} vom ${x.vergangen}?` : null), true],
   // « auf wen seine unterschrift warten wir bei A-9001 »
   [/\bunterschrift\p{L}*\b.*\bwart\p{L}*|\bwart\p{L}*\b.*\bunterschrift\p{L}*/iu, (x) => (x.drole === "lnb" && !x.P.length ? `Welche Leistungsnachweise warten auf die Unterschrift des Kunden${x.O.length === 1 ? ` in ${x.O[0]}` : ""}?` : null), true],
+  // « bruno ist seit heute krank, trag ein bis sonntag »
+  [/\bkrank\p{L}*\b[^,]*,?\s+(?:und\s+)?(?:trag|mach|schreib|meld)\p{L}*\s+(?:(?:es|ihn|sie|das)\s+)?(?:ein\s+)?bis\b/iu, (x) => (x.P.length === 1 && x.letzterTag && !/\b(?:ab|vom|von)\s|\bseit\s+(?!heute)|\b(?:nicht|gesund|kind)\b/iu.test(x.s) ? `Melde ${x.P[0]} krank bis ${x.letzterTag}` : null), true],
+  // Treffpunkt einer Person ; « arvid behauptet, er hätte letzte woche 48 stunden, was haben wir da stehen »
+  [/\btreffpunkt\b/iu, (x) => { const e = x.P.length === 1 && !x.O.length && /\bist\s+(?:ab\s+)?(?:jetzt|ab\s+sofort|heute|morgen|neu)\s+(?:(?:der|die|das|am|beim|an\s+der|in\s+der)\s+)?([\p{L}-]{4,}(?:\s+\p{Lu}[\p{L}-]+)?)/iu.exec(x.s.replace(/,?\s*(?:und\s+)?(?:nicht\s+(?:mehr\s+)?|statt\s+).*$/iu, "")); if (e) return `Ändere den Treffpunkt von ${x.P[0]} ${/\bmorgen\b/iu.test(x.s) ? "morgen" : "heute"} auf ${e[1][0].toUpperCase() + e[1].slice(1)}`; return null; }, true],
+  [/\b(?:behauptet|sagt|meint)\b.*\bstunden\b.*\bwas\s+(?:haben|hat|steht|stehen|hatte)\b/iu, (x) => (x.P.length === 1 && /\bletzten?\s+woche\b|\bgestern\b/iu.test(x.s) ? `Wie viele Stunden hatte ${x.P[0]} ${/\bgestern\b/iu.test(x.s) ? "gestern" : "letzte Woche"}?` : null), true],
   // der eigene Urlaub mit beiden Tagen, in jedem Profil : « ich brauch mal urlaub vom vierten bis achten januar »
   [/^(?!.*\b(?:genehmig|ablehn|zurück|stornier|trag|eintrag)\p{L}*)(?=.*\burlaub\b)(?=.*\b(?:ich|mir)\b)/iu, (x) => (x.d.length === 2 && !x.P.length && !/\b(?:wer|wann|hab\p{L}*\s+ich|falsch|nicht)\b/iu.test(x.s) ? `Ich möchte Urlaub vom ${x.d[0]} bis ${x.d[1]}` : null), true],
   // « bemerkung rein bei modellingen gestern, zwei stunden warten wegen verspätung »
