@@ -46,7 +46,9 @@ const lexLesen = async () => ({ zeilen: [["An Lexoffice", "Wily schickt nichts d
 const artName = (a) => txt(txt(a && a.name).replace(/\s*\([^)]*\)\s*$/u, "")) || txt(a && a.name);
 const inventar = (welt) => { const q = quelle(welt, "r_material"); return q && Array.isArray(q.inventar) ? q.inventar.filter((a) => a && !a.deletedAt && !a.archiviert && txt(a.name)) : null; };
 /** « Warnleuchten » dit « Warnleuchte » ; le nom le plus long gagne. */
-function artikelIm(satz, welt) { const s = ` ${klein(satz).replace(/[^\p{L}\d]+/gu, " ")} `; const l = (inventar(welt) || []).filter((a) => new RegExp(` ${klein(artName(a)).replace(/[^\p{L}\d]+/gu, " ").trim()}\\p{L}{0,2} `, "u").test(s)); const max = Math.max(0, ...l.map((a) => artName(a).length)); return l.filter((a) => artName(a).length === max); }
+function artikelIm(satz, welt) { const s = ` ${klein(satz).replace(/[^\p{L}\d]+/gu, " ")} `, inv = inventar(welt) || []; const l = inv.filter((a) => new RegExp(` ${klein(artName(a)).replace(/[^\p{L}\d]+/gu, " ").trim()}\\p{L}{0,2} `, "u").test(s)); const max = Math.max(0, ...l.map((a) => artName(a).length)); return l.length ? l.filter((a) => artName(a).length === max) : kurzname(s, inv); }
+/** « 20 Gitter » meint « Absperrgitter », « Baken » die « Absperrbake » : das Wort ist das Ende von genau EINEM Artikel (A5 25.12). */
+const kurzname = (s, inv) => { const w = s.trim().split(" ").filter((x) => x.length >= 4 && !/^(?:geräte?n?|material|teile?|stück|sachen)$/u.test(x)), l = inv.filter((a) => { const n = klein(artName(a)).replace(/[^\p{L}\d]+/gu, " ").trim(); return !n.includes(" ") && w.some((x) => [x, x.replace(/(?:en|n|s)$/u, ""), x.replace(/n$/u, "")].some((y) => y.length >= 4 && n.length > y.length + 2 && n.endsWith(y))); }); return new Set(l.map(artName)).size === 1 ? l : []; };
 const hatDing = (s, welt) => (DING.test(s) || artikelIm(s, welt).length > 0) && !hatWagen(s, welt);
 const dingWort = (s) => (DING.exec(s) ? txt((new RegExp(`\\p{L}*${DING.source}`, "iu").exec(s) || [])[0]) : "");
 export const MATERIAL_GEBEN = ab("(?:gib|händige?)\\b");

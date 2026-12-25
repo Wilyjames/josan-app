@@ -152,6 +152,20 @@ function zurPerson(a, wer, nachPerson) {
   return { ...a, kopf: nachPerson ? `${wer}: ${kopf}` : `Nur für ${wer} kann ich das nicht sagen. Für alle: ${kopf}` };
 }
 
+/** « Max Muster und Beispiel Ben » : wer mit « und » oder Komma direkt neben der gelesenen Person steht. Vorher zählte nur der eine, ohne ein Wort. */
+function undDazu(f) {
+  const s = ` ${flach(f.roh || f.text).replace(/[^\p{L}\d,]+/gu, " ").replace(/,/g, " , ").replace(/\s+/g, " ")} `, t = (n) => flach(n).split(/[^\p{L}\d]+/u).filter(Boolean), alle = liste(f.personen), wie = (n) => { const k = t(n), eigen = k.filter((w) => w.length >= 3 && !alle.some((m) => m !== n && t(m).includes(w))); return [k.join(" "), ...eigen]; };
+  const l = [f.person]; for (const n of alle) if (n !== f.person && l.length < 5 && l.some((m) => wie(m).some((a) => wie(n).some((b) => s.includes(` ${a} und ${b} `) || s.includes(` ${b} und ${a} `) || s.includes(` ${a} , ${b} `) || s.includes(` ${b} , ${a} `))))) l.push(n); return l;
+}
+/** Mehrere Personen, jede selbst genannt : jede bekommt ihre Antwort, statt « Wen meinst du? ». Ein Name, den zwei tragen, bleibt eine Rückfrage. */
+function fuerJeden(f, kontext, welt, jetzt) {
+  const l = f.offen && f.offen.feld === "person" ? f.offen.namen : f.person && !f.offen ? undDazu(f) : []; if (l.length < 2 || l.length > 4) return null; const wort = (n) => flach(n).split(/[\s-]+/).filter((w) => w.length >= 3), da = new Set(flach(f.roh || f.text).split(/[^\p{L}\d]+/u).flatMap((w) => [w, w.replace(/s$/, "")]));
+  if (!l.every((n) => wort(n).some((w) => da.has(w) && !l.some((m) => m !== n && wort(m).includes(w))))) return null;
+  const alle = l.map((n) => frageAntworten({ ...f, offen: null, person: n, allein: true }, kontext, welt, jetzt)), erst = alle[0]; if (alle.some((r) => !r || r.refus || !r.antwort)) return alle.find((r) => r && r.refus) || null; const laedt = alle.flatMap((r) => r.laedt || []);
+  if (laedt.length) return { ...alle.find((r) => (r.laedt || []).length), laedt: laedt.filter((x, i) => laedt.findIndex((y) => y.schluessel === x.schluessel) === i) }; if (alle.some((r) => r.antwort.rueckfrage || r.antwort.gemessen === false)) return null;
+  const zeilen = alle.flatMap((r, i) => [...(i ? [{ text: r.antwort.kopf, ...(r.antwort.ziel ? { ziel: r.antwort.ziel } : {}) }] : []), ...(r.antwort.zeilen || []).slice(0, 4)]), gleich = alle.every((r) => r.antwort.kopf === erst.antwort.kopf); if (gleich) return null;
+  const { jetzt: _j, nachfrage: _n, ...rest } = erst.antwort; return { ...erst, antwort: { ...rest, zeilen } };
+}
 /** La réponse d'une question déjà comprise (le catalogue et le jumeau l'appellent aussi avec leurs propres cases). */
 const EIGENE_LISTE = new Set(["fuel-f1", "pro-f5"]);
 export function frageAntworten(f0, kontext, welt, jetzt = new Date()) {
@@ -161,6 +175,7 @@ export function frageAntworten(f0, kontext, welt, jetzt = new Date()) {
     verstanden: f.person ? f.verstanden.map((v) => (v.feld === "person" && txt(v.text).toLowerCase() === txt(f.person).toLowerCase() ? { ...v, anzeige: f.person } : v)) : f.verstanden, frageStand: standVon(f) };   // Z0 24.12 : der Name, wie er in der App steht
   if (!darfFrage(f.id, kontext)) return { ...kopf, refus: { code: "kein_recht", ...(L.darf || L.ansichtFrei || L.auchFrei ? { nur: BUERO_PROFILE.filter((p) => darfFrage(f.id, { drole: p })) } : {}), text: `„${L.titel}“ gehört nicht zu deinem Bereich. ${sehenKann(BUERO_PROFILE.filter((p) => darfFrage(f.id, { drole: p })), kontext && kontext.drole, f.id)}` } };
   const huelle = (a, stand) => ({ ...kopf, antwort: { art: "wissen", domain: zielFuerId(f.id) || `frage_${f.id}`, katalog: f.id, titel: L.titel, quelle: `${L.quelle}${stand ? `, gelesen ${zeitpunkt(stand)}` : ""}`, ...a } });
+  if ((f.offen || (f.person && f.personen && !f.allein)) && !(L.zuZweit && L.zuZweit.test(f.text))) { const v = fuerJeden(f, kontext, welt, jetzt); if (v) return v; }   // A5 25.12 : « elif und enno, wo sind die heut »
   if (f.offen && !(L.zuZweit && L.zuZweit.test(f.text))) return huelle({ gemessen: true, rueckfrage: true, kopf: f.offen.feld === "person" ? "Das passt auf mehrere Personen. Wen meinst du?" : "Das passt auf mehrere Baustellen. Welche meinst du?", zeilen: f.offen.namen.slice(0, 8).map((n) => ({ text: n, ...(f.roh && f.offen.worte ? { ersetzen: mitName(f.roh, f.offen.worte, n) } : {}) })) });
   if (nurOffene(f, kontext && kontext.drole)) f.zahlOffen = true;
   const ms = jetzt.getTime(), q = {}, fehlt = [], tot = [], U = welt.ungelesen || null; let stand = null;   // U (S1 24.12) : ce que l'app tient sans l'avoir lu ; absent : comme avant
