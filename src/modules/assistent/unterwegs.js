@@ -8,6 +8,7 @@
 //  RIEN N'EST ÉCRIT ICI. Une phrase devient une réponse courte, ou la phrase que Josan sait déjà préparer (`satz`), qui garde sa carte, son
 //  droit et son « Ja ». Le motif d'une absence ne se répète jamais à un tiers. Pas lu se dit. Un nom double se demande.
 // ============================================================
+import { istFreieFrage } from "../../lib/assistent/freieSaetze1225.js";
 import { dossierAn, dossierSagt } from "./dossierGespraech1225.js"; import { heuteNichtMehr } from "./wilyBeginnt1225.js"; import { DIENST } from "../../lib/zwilling/loesen/vertrag.js"; import { loestAn } from "../../components/loesen/schalter.js";   // zwilling:loest_alles_1224
 import { qmKlar } from "./voll1224/qmWorte.js";
 import { kraftFrage } from "./kraftFragen1224.js";
@@ -190,7 +191,7 @@ function urlaub(q, { welt, kontext, jetzt }) {
 }
 
 function defekt(q, { welt, kontext, jetzt }) {
-  if (!DEFEKT.test(q) || FRAGT.test(q) || /\b(?:versicherung|unfallbericht|schadens?meldung|werkstatt)\b/iu.test(q)) return null;   // S2 24.12 : « Bereite die Meldung an die Versicherung vor: Panne » ist ein eigener Auftrag, kein Ausfall von heute
+  if (!DEFEKT.test(q) || FRAGT.test(q) || istFreieFrage(q) || /\b(?:versicherung|unfallbericht|schadens?meldung|werkstatt)\b/iu.test(q)) return null;   // S2 24.12 : « Bereite die Meldung an die Versicherung vor: Panne » ist ein eigener Auftrag, kein Ausfall von heute
   const src = welt && welt.wissen && welt.wissen.r_fuhrpark, l = src && Array.isArray(src.fahrzeuge) ? src.fahrzeuge.filter((f) => f && txt(f.kennzeichen)) : null, da = fahrzeugeImSatz(q, l || []);
   const f = da.length === 1 ? da[0] : null; if (!f && !WAGEN.test(q)) return null; const mel = /^(?:bitte\s+)?(?:meld\S*|sag\S*|schreib\S*|gib|informier\S*)\s+(?:es\s+)?(?:dem|den|an\s+den)\s+fuhrpark\b(?:\s+bescheid)?\s*[,:]?\s*(?:dass\s+)?(.+)$/iu.exec(q); if (mel) return { satz: `Weise dem Fuhrpark eine Aufgabe zu: ${mel[1].replace(/[.!]+$/u, "")}, bis ${anzeigeTag(berlinTag(jetzt))}` };   // S2 25.12 : wer den Fuhrpark anspricht, bekommt die Aufgabe an ihn
   const was = (k) => `Weise dem Fuhrpark eine Aufgabe zu: ${k} ist ausgefallen, bitte Ersatzfahrzeug für heute stellen, bis ${anzeigeTag(berlinTag(jetzt))}`, gesten = nurSichtbar([zu("fzliste", "Fahrzeuge öffnen")], kontext);

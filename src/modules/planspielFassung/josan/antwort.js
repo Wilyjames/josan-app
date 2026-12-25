@@ -158,14 +158,14 @@ export function mitStadtZeile(erst, stadt) {
   return { ...erst, saetze: [...S.slice(0, k), ...(zeile ? [{ text: zeile, block: 'zwilling_team' }] : []), ...S.slice(k), ...dazu], gesten: [...L(erst.gesten), ...L(stadt.gesten).filter((g) => !L(erst.gesten).some((h) => h.id === g.id && h.text === g.text))] }
 }
 export async function wennOhneStadt(q, liste, alt, { heute, namen }) {
-  if (andereWoche(q.wer)) return null
+  if (andereWoche(`${q.wer} ${q.roh || ""}`)) return null
   const g = finde(q.wer, namen); if (!g || g.mehrere) return null
   const sonntag = plusTage(heute, (7 - new Date(heute + 'T12:00:00Z').getUTCDay()) % 7), r = await liste({ person: namen[g.i], von: heute, bis: sonntag }); if (!r || !r.gelesen || !r.stellen.length) return null
   const ersatzFuer = { wer: namen[g.i], stellen: r.stellen }, f = alt(); if (!f || f.art !== 'antwort') return fertig([satz(`Fällt ${namen[g.i]} aus (${heute === sonntag ? `heute, ${T(heute)}` : `von heute bis Sonntag, ${T(sonntag)}`}), ${r.stellen.length === 1 ? 'wird eine Schicht' : `werden ${r.stellen.length} Schichten`} offen. ${ersatzZahl(r.stellen)}`), ...karten(r.stellen.map((s) => ersatzKarte(s)), LISTE), grenze(NUR_GERECHNET)], [], { ersatzFuer }); return { ...f, ersatzFuer, saetze: [...L(f.saetze).filter((s) => !/Planungsassistent/.test(s.text || '')).map((s) => (s.kopf ? { ...s, text: `${s.text} ${ersatzZahl(r.stellen)}` } : s)), ...karten(r.stellen.map((s) => ersatzKarte(s)), LISTE), grenze(NUR_GERECHNET)] }
 }
 
 async function wenn(q, b, rechne, { heute, echt = heute, liste }) {
-  if (andereWoche(q.wer)) return null
+  if (andereWoche(`${q.wer} ${q.roh || ""}`)) return null
   if (!b.D1 || !b.kern) return fertig([satz('Der Wochenplan der Stadt ist gerade nicht gelesen. Ich kann den Ausfall nicht spielen.')])
   const wagen = b.D1.o.flatMap((x, i) => (x && x.a === 'wagen' && L(b.kern.f).includes(i) ? [i] : [])), p = finde(q.wer, b.D1.ma.map((m) => m.n)), w = p ? null : finde(q.wer, wagen.map((i) => b.D1.o[i].n)), g = p || w; if (!g) { const n = q.roh ? ersatzName(q.roh) : null; return n && !istOrtOderWagen(n, b) ? nichtDa(n, b) : null }
   const name = (i) => (p ? b.D1.ma[i].n : b.D1.o[wagen[i]].n)
