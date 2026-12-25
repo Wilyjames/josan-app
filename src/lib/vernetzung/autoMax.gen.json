@@ -4177,7 +4177,7 @@
   },
   "projekte.ablauf.projektDoku": {
    "domaene": "projekte",
-   "deckel": 1,
+   "deckel": 3,
    "gesten": 1,
    "paie": false
   },
