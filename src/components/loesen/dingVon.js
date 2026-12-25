@@ -60,10 +60,13 @@ export const REGEL = Object.freeze({
   unterkunft_fehlt: { ursache: "bett", ding: kompass("unterkunft_fehlt") }, fahrt_nach_planaenderung: { ursache: "fahrt", ding: kompass("fahrt_nach_planaenderung") },
   rechnung_fehlt: { ursache: "rechnung", ding: kompass("rechnung_fehlt"), buendel: true }, rechnung_ueberfaellig: { ursache: "zahlung", ding: alsId("rechnung") },
   lohn_ist_abweichung: { ursache: "stunden", ding: kompass("lohn_ist_abweichung") }, stunden_ohne_lv: { ursache: "projekt", ding: kompass("stunden_ohne_lv") },
-  nk_bewertung_offen: { ursache: "abweichung", ding: kompass("nk_bewertung_offen") }, bg_anzeige_frist: { ursache: "unfall", ding: kompass("bg_anzeige_frist") },
+  lv_alarm: { ursache: "projekt", ding: kompass("lv_alarm") }, lv_waechter: { ursache: "projekt", ding: (rest) => ({ id: `${/^los:[0-9a-f]{16}/.test(rest) ? "assistent" : "kompass"}:lv_waechter:${rest}` }) },
+  abweichung: { ursache: "abweichung", ding: alsId("abweichung") }, nk_bewertung_offen: { ursache: "abweichung", ding: kompass("nk_bewertung_offen") }, bg_anzeige_frist: { ursache: "unfall", ding: kompass("bg_anzeige_frist") },
   traeger_ohne_recht: { ursache: "recht", ding: kompass("traeger_ohne_recht") },
   aufgabe_ueberfaellig: { ursache: "ablauf", ding: alsId("aufgabe") }, aufgabe_blockiert: { ursache: "ablauf", ding: alsId("aufgabe") },   // A1 25.12 : u-vorgang.js
 });
+/** Reine Zähler, deren Sachen loesen/meldung.js selbst nachliest. */
+const MELDUNG = new Set(["schicht_unbestaetigt", "kraftstoff_offen", "beleg_fehlt"]);
 /** Fälle, die nur die Rechnung des Zwillings kennt, und die Sachen, die jeder Fall mitbringt. */
 const FALL = Object.freeze({
   posten: ["person", schichtDing("schicht")], niemand: ["person", schichtDing("schicht")], abwesend: ["person", schichtDing("schicht")], absage_gemeldet: ["absage", schichtDing("schicht")], abgesagt: ["absage", schichtDing("schicht")],
@@ -89,10 +92,11 @@ const NEIN = (grund) => ({ grund });
 export function dingLage(e, mem = null) {
   if (!e || typeof e !== "object") return NEIN("keine Zeile");
   if (e.art === "ablauf") return ablauf(e);
+  if (e.art === "aufgabe" && L(e.ids).length === 1 && !/[:#]/.test(s(e.ids[0]))) return { ursache: "todo", dinge: [{ id: `aufgabe:${s(e.ids[0])}`, name: s(e.was) }] };   // eine Aufgabe ist genau sie selbst (u-todo.js, u-vorgang.js)
   // ein Vorlauf (« Frist morgen: … ») spricht für die Sache, deren Frist kommt
   const vor = s(e.vor), regel = vor ? vor.split(":")[0] : s(e.regel), T = REGEL[regel] || null, F = FALL[regel] || null; if (!T && !F) return NEIN(`Regel ${regel || "?"}: keine Lösung im Vertrag`);
   const satz = zahlImSatz(e.was), soll = satz ?? gezaehlt(e), teil = new Map(L(e.teile).filter((t) => t && L(t.ids).length).flatMap((t) => t.ids.map((i) => [klein(i), t])));
-  const nummern = einmalig((vor ? [vor] : L(e.ids)).map((i) => s(i).replace(/^(?:kompass|ereignis):/, "")).map((i) => (regel === "fahrzeug_bedarf" && i.startsWith("fz-bedarf:") ? `${regel}:${i}` : i)).filter((i) => i.startsWith(`${regel}:`)).map((id) => ({ id })));
+  const nummern = einmalig((vor ? [vor] : L(e.ids)).map((i) => s(i).replace(/^(?:kompass|ereignis|assistent):/, "")).map((i) => (regel === "fahrzeug_bedarf" && i.startsWith("fz-bedarf:") ? `${regel}:${i}` : i)).filter((i) => i.startsWith(`${regel}:`)).map((id) => ({ id })));
   const genannt = nummern.filter((x) => x.id !== `${regel}:${GESAMT}`);
   const wer = (d, t) => { const name = d.name || s(t && (t.person || t.wo)) || s(t && t.was), namen = s(t && t.person) ? [s(t.person)] : null; return { ...d, ...(name ? { name } : {}), ...(namen ? { namen } : {}), ...(s(t && t.tag) ? { tag: s(t.tag) } : {}) }; };
   if (T && T.ding && genannt.length) {
@@ -107,6 +111,7 @@ export function dingLage(e, mem = null) {
   if (regel === "unterkunft_fehlt" && !genannt.length) { const x = ohneHaus(e); if (x) return x; }
   if (!genannt.length && T && mem && typeof mem.total === "function") {
     const t = mem.total(regel); if (t && t.n === soll && L(t.dinge).length) return { ursache: T.ursache, dinge: einmalig(t.dinge) };
+    if (!t && MELDUNG.has(regel)) return { ursache: T.ursache, dinge: [{ id: `kompass:${regel}:${GESAMT}`, name: s(e.was) }] };   // die App hält die Liste gerade nicht : die Meldung selbst, loesen/meldung.js liest ihre Sachen nach
     return NEIN(t ? `${soll} gezeigt, ${t.n} gefunden` : "nur eine Zahl, die Sachen dahinter sind nicht gelesen");
   }
   return NEIN(`${soll} gezeigt, die Sachen dahinter nicht genau gefunden`);
