@@ -2109,6 +2109,13 @@
     "src/lib/befehle.js:132"
    ],
    "raison": "mécanisme générique des commandes : journal du refus (ablehnungProtokollieren), Verlauf/meldungen des befehle qui en déclarent (aucune des 10 de befehle.metier.js : toutes OHNE)"
+  },
+  {
+   "id": "einsatzsteuerung.antwortWiederherstellen",
+   "appels": [
+    "src/modules/einsatzsteuerung/repository.js:462"
+   ],
+   "raison": "« Rückgängig » d'une réponse retirée dans un fil de cas : elle redevient valable, le Verlauf garde les deux pas"
   }
  ],
  "nonEcritures": [

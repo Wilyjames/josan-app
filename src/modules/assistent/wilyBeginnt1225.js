@@ -1,5 +1,5 @@
 // WILY FÄNGT AN (S5, 25.12.2026 ; DOSSIER-SMART-1225.md, V8 ; Schlüssel `zwilling:dossier_1225`) : welche Zeilen der Lage fertig vorbereitet sind, gelesen aus der Liste, die die App schon hält. Keine Lesung, nichts wird geschrieben außer « Später, heute nicht noch einmal ».
-import { berlinTag } from "../../lib/dates.js"; import { ansichtenVon } from "../../lib/roles.js"; import { machbarLesen, werJetzt, wissenLesen } from "../../lib/zwilling/loesen/ausfuehren.js";
+import { berlinTag } from "../../lib/dates.js"; import { machbarLesen, werJetzt, wissenLesen } from "../../lib/zwilling/loesen/ausfuehren.js";
 import { lageListe, lageStart, orteText } from "../smart/lageListe.js"; import { geraeteSpeicher } from "../smart/speicher.js";
 import { loesenVon } from "../zwillingNeu/kern/loesen1225.js"; import { kurzTitel } from "../zwillingNeu/kern/zeile.js";
 import { fertige, wilyBeginnt } from "./dossierGespraech1225.js";
@@ -16,6 +16,6 @@ export async function beginnt(drole, { jetzt = new Date(), speicher = geraeteSpe
   }).filter((z) => z && fertige([z], wer).length);
   const da = [];
   for (const z of zeilen) { if (da.length >= 3) break; let geht = null; try { await lesen.wissen({ ursache: z.ursache, dinge: z.dinge, wer }); geht = await lesen.machbar({ ursache: z.ursache, dinge: z.dinge, wer }); } catch { continue; } const neu = fertige([...da.map((x) => x.z), { ...z, geht }], wer); if (neu.length > da.length) da.push({ z: { ...z, geht } }); }
-  const f = wilyBeginnt(fertige(da.map((x) => x.z), wer)); if (!f) return { warten: true }; const plan = (ansichtenVon(drole) || []).includes("plan");
-  return { f: plan ? { ...f, vorschlaege: [...f.vorschlaege, { text: "Wer ist heute im Einsatz?", frage: "Wer ist heute im Einsatz?" }] } : f };
+  const f = wilyBeginnt(fertige(da.map((x) => x.z), wer)); if (!f) return { warten: true };
+  return { f };
 }

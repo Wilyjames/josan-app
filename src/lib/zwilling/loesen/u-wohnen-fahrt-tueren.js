@@ -128,7 +128,7 @@ async function fahrten({ dinge, namen }, wer) {
 // ---------- die Adresse : nur, ob noch eine fehlt ; geschrieben wird in u-stamm-tueren.js ----------
 async function adressBedarf(id, namen, W) { const x = wohnDing({ id, name: (namen || {})[id] }) || {}, l = [...(await bedarfe([id], W, namen)).values()][0] || []; return { x, l, p: l[0] || null }; }
 const ortVon = ({ l }) => (l.find((p) => p.fehlt.some((t) => /Baustelle/u.test(t))) || {}).baustelle || "";
-const fehltStart = ({ l }) => l.find((p) => p.maId && p.fehlt.includes("Startadresse")) || null;
+const fehltStart = ({ l }) => l.find((p) => p.maId && p.fehlt.some((t) => /Startadresse$/u.test(t))) || null;
 const adresseKann = (f) => async ({ dinge, namen }) => { const W = await WF_HAUS.welt(); if (!W) return null; const gut = []; for (const id of L(dinge)) if (f(await adressBedarf(id, namen, W))) gut.push(id); return gut; };
 async function zeile({ dinge, namen, strasse, plz, ort }, wer, wohin) {
   const W = await WF_HAUS.welt(), id = L(dinge)[0]; if (!W) return nichts([id], UNGELESEN); const z = wohin(await adressBedarf(id, namen, W)); if (!z) return nichts([id], "Diese Adresse steht schon da.");

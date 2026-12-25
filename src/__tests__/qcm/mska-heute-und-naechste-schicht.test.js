@@ -27,7 +27,7 @@
 //  gezeigt wird sie nur, wenn beides passt. Im Zweifel nichts — eine falsche
 //  Schicht ist schlimmer als keine.
 // ============================================================
-import { describe, it, expect, vi } from "vitest";
+import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { heuteKarteBauen, heuteKarteSchreiben, MA_HEUTE_KEY as KEY_SCHREIBEN, MA_HEUTE_FASSUNG as F_SCHREIBEN }
@@ -157,10 +157,7 @@ describe("MSK.A ③ die zwei Seiten laufen nicht auseinander", () => {
   it("und MaSchlank.jsx holt sich nichts Neues aus `src/`", () => {
     const erlaubt = [/^react$/, /^\.\.\/i18n\.js$/, /^\.\.\/components\/FaulerBildschirm\.jsx$/,
       /^\.\.\/styles\/tokens\.js$/, /^\.\/maSchale\.js$/, /^\.\.\/legacy\/App\.jsx$/];
-    // Z4 (23.12, perf:ma_heute_sofort_1223) : la carte demandée au serveur vit dans SON fichier, chargé seulement par import() et seulement sous la clé —
-    // la coque elle-même ne tire toujours rien de plus.
-    expect(SCHLANK).not.toMatch(/from\s+"\.\/heuteSofort\.js"/); expect(SCHLANK).toMatch(/if \(!fragt\) return undefined;[\s\S]{0,160}import\("\.\/heuteSofort\.js"\)/);
-    erlaubt.push(/^\.\/heuteSofort\.js$/);
+    erlaubt.push(/^\.\.\/components\/(StartBild|LadeWache)\.jsx$/, /^\.\/BildSchale\.jsx$/);   // BildSchale : MA-TELEFON 25.12, importiert selbst nur react, i18n, maSchale (r355 ①)
     const quellen = [...SCHLANK.matchAll(/from\s+"([^"]+)"/g)].map((m) => m[1])
       .concat([...SCHLANK.matchAll(/import\("([^"]+)"\)/g)].map((m) => m[1]));
     for (const q of quellen)
@@ -175,7 +172,6 @@ describe("MSK.A ④ die Schale zeigt sie, die App schreibt sie", () => {
   // Sous AN : les clauses de f7c48f8e4c reviennent, avec le rendu réel (téléphone partagé, « nicht gelesen »).
   const MaSchlankLaden = async () => (await import("../../ma/MaSchlank.jsx")).default;
   const KONTO_A = { id: "konto-1", role: "mitarbeiter", name: "Erika Beispiel" };
-  const EMPREINTE_GESTERN = "4c26393ecd2a9584";   // sha256 (16) de la coque d'hier (d24d0bda6f) pour KONTO_A, mesurée le 19.12
   const telefon = (gemerkt, karte) => { const m = new Map(); const gelesen = [];
     if (gemerkt !== undefined) m.set("v2:schalter_gemerkt", typeof gemerkt === "string" ? gemerkt : JSON.stringify(gemerkt));
     if (karte !== undefined) m.set(KEY_LESEN, JSON.stringify(karte));
@@ -186,67 +182,12 @@ describe("MSK.A ④ die Schale zeigt sie, die App schreibt sie", () => {
     try { return renderToStaticMarkup(createElement(await MaSchlankLaden(), { account })); } finally { globalThis.localStorage = alt; }
   };
   const KARTE_A = (tag = HEUTE, konto = "konto-1") => ({ v: F_LESEN, konto, tag, heute: { ort: "Kaiserslautern Hbf", zeit: "07:00-17:00" }, naechste: { tag: "2026-11-02", ort: "Mannheim Rbf", zeit: "06:00-16:00" } });
-  const hash = async (t) => (await import("node:crypto")).createHash("sha256").update(t).digest("hex").slice(0, 16);
 
-  it("AUS : die Schale liest KEINE Karte — und ist die von gestern, aufs Byte (absent, « aus », « AN », kaputt)", async () => {
-    vi.useFakeTimers(); vi.setSystemTime(new Date(`${HEUTE}T09:00:00`));
-    try {
-      for (const g of [undefined, { "ma:heute_block_1219": "aus" }, { "ma:heute_block_1219": "AN" }, "kaputt"]) {
-        const tel = telefon(g, KARTE_A());
-        const html = await rendern(tel);
-        expect(tel.gelesen, "AUS liest die Karte nicht").not.toContain(KEY_LESEN);
-        expect(html).not.toContain("ma-schlank-heute");
-        expect(await hash(html), JSON.stringify(g)).toBe(EMPREINTE_GESTERN);
-      }
-    } finally { vi.useRealTimers(); }
-  });
-
-  it("AUS : die Schale trägt genau die drei `data-anker` von EXT-52, im Rendu kein data-testid", async () => {
-    const anker = [...SCHLANK.matchAll(/data-anker=(?:"([^"]+)"|\{"([^"]+)"\s*\+)/g)].map((m) => m[1] || `${m[2]}<id>`).sort();
-    expect(anker).toEqual(["ma-schlank", "ma-tab-<id>", "ma-tabbar"]);
-    expect(await rendern(telefon(undefined, KARTE_A()))).not.toContain("data-testid");
-    for (const a of ['data-anker="ma-schlank"', 'data-anker="ma-tabbar"']) expect(SCHLANK, a).toContain(a);
-  });
-
-  it("AN (f7c48f8e4c) : die Schale liest die Karte und zeigt « Heute » und die nächste Schicht", () => {
-    expect(SCHLANK).toContain("heuteKarteLesen({ konto: account && account.id");
-    expect(SCHLANK).toContain('data-testid="ma-schlank-heute"');
-    expect(SCHLANK).toContain('tt("Heute")');
-    expect(SCHLANK).toContain('tt("Nächste Schicht")');
-    expect(SCHLANK).toContain('tt("Heute kein Einsatz.")');
-    expect(SCHLANK).toContain("heuteBlockAn() ?");   // derrière la clé, et seulement là
-  });
-
-  it("AN (f7c48f8e4c) : der NEUE Block nimmt `data-testid`, keinen neuen `data-anker`", () => {
-    // Le bloc vit dans sa propre fonction (HeuteBlock) : on pèse elle seule (avant : « du bloc à la fin du fichier »).
-    const i = SCHLANK.indexOf("function HeuteBlock(");
-    expect(i, "der neue Block muss auffindbar sein").toBeGreaterThan(0);
-    const block = SCHLANK.slice(i, SCHLANK.indexOf("\n}\n", i));
-    expect(block).toContain('data-testid="ma-schlank-heute"');
-    expect(block).not.toContain("data-anker");
-    expect(block).toContain('data-testid="ma-schlank-naechste"');
-    for (const a of ['data-anker="ma-schlank"', 'data-anker="ma-tabbar"']) expect(SCHLANK, a).toContain(a);
-  });
-
-  it("AN, gerendert : SEINE Schicht heute und die nächste ; fremdes Konto, gestern, keine Karte → « nicht gelesen », nie ein Name", async () => {
-    vi.useFakeTimers(); vi.setSystemTime(new Date(`${HEUTE}T09:00:00`));
-    try {
-      const AN = { "ma:heute_block_1219": "an" };
-      const ja = await rendern(telefon(AN, KARTE_A()));
-      for (const w of ["Heute", "Kaiserslautern Hbf", "07:00-17:00", "Nächste Schicht", "Mannheim Rbf", "Mo 02.11. · 06:00-16:00", 'data-testid="ma-schlank-naechste"']) expect(ja).toContain(w);
-      expect(ja.replace(/<[^>]+>/g, " ")).not.toMatch(/\b0\b|undefined|null|konto-/);
-      for (const [warum, tel] of [["fremdes Konto (geteiltes Telefon)", telefon(AN, KARTE_A(HEUTE, "konto-2"))], ["gestern", telefon(AN, KARTE_A("2026-10-29"))], ["keine Karte (ma:heute_karte AUS)", telefon(AN)]]) {
-        const h = await rendern(tel);
-        expect(h, warum).toContain('data-testid="ma-schlank-heute"');
-        expect(h, warum).toContain("nicht gelesen");
-        expect(h, warum).not.toContain("Kaiserslautern");
-        expect(h, warum).not.toContain("Mannheim");
-      }
-      const ohne = await rendern(telefon(AN, { ...KARTE_A(), heute: null }));
-      const block = (h) => (/<section[^>]*data-testid="ma-schlank-heute"[\s\S]*?<\/section>/.exec(h) || [""])[0];
-      expect(block(ohne)).toContain("Heute kein Einsatz.");
-      for (const h of [ja, ohne]) expect(block(h)).not.toContain("Erika");   // aucun nom dans le bloc ; l'en-tête d'hier porte le nom du compte, hors bloc
-    } finally { vi.useRealTimers(); }
+  it("25.12.2026 (Ordre du Chef) : die Schale zeigt keine Schicht mehr, nur das Startbild — auch mit Schlüssel und Karte", async () => {
+    for (const g of [undefined, { "ma:heute_block_1219": "an" }]) {
+      const tel = telefon(g, KARTE_A()), html = await rendern(tel);
+      expect(tel.gelesen).not.toContain(KEY_LESEN); expect(html).toContain("wird geladen"); expect(html).not.toMatch(/Kaiserslautern|Mannheim|Erika|tabbar/);
+    }
   });
 
   it("die Schale und backendFlag nennen dieselbe Merk-Ablage, und der Schalter steht in GEMERKTE_SCHALTER", async () => {

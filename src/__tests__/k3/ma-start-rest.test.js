@@ -49,11 +49,9 @@ describe("② 01-B11 — die MA-Meldungen verlieren einander nicht", () => {
   });
 });
 
-describe("③ 01-B12 — die Schale zeigt den Ladehinweis", () => {
-  it("role=status mit „Wird geladen …“ unter der Reiterleiste", () => {
+describe("③ 01-B12 — das Startbild sagt „wird geladen“ (25.12.2026, Ordre du Chef : nur das Logo, keine Reiter)", () => {
+  it("MaSchlank zeigt das Startbild, bis die App geschrieben hat", () => {
     const q = readFileSync(new URL("../../ma/MaSchlank.jsx", import.meta.url), "utf8");
-    const nav = q.indexOf("</nav>");
-    expect(nav).toBeGreaterThan(0);
-    expect(q.slice(nav)).toMatch(/role="status"[^>]*>\{tt\("Wird geladen …"\)\}/);
+    expect(q).toContain("<StartBild />"); expect(q).not.toMatch(/tabbar|HeuteBlock|tt\(/);
   });
 });

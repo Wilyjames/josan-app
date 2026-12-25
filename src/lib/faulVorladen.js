@@ -67,7 +67,9 @@ export function faulUrls(roh = URLS_ROH) {
 
 const navJetzt = () => (typeof navigator !== "undefined" ? navigator : null);
 const fensterJetzt = () => (typeof window !== "undefined" ? window : null);
-const holenStandard = (u) => fetch(u, { credentials: "same-origin" });
+/** 25.12.2026 (Z1) : ce que l'appareil garde déjà (cache du Service Worker) ne repasse pas par la page. À chaque ouverture du bureau, la page redemandait
+ *  49 fichiers (29 Mo de code) 38 s après le départ, presque tous déjà là. Cache absent ou illisible : la demande, comme avant. */
+const holenStandard = async (u) => { try { if (globalThis.caches && (await globalThis.caches.match(u))) return null; } catch { /* la demande */ } return fetch(u, { credentials: "same-origin" }); };
 
 let gestartet = false;
 

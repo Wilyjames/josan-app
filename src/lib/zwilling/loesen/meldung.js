@@ -32,6 +32,7 @@ const ABDRUCK = /^(anfrage|artikel|unterkunft|los|ln|baustelle|schicht|entscheid
 function andereUrsache(u, d) {
   const id = txt(d.id); let m;
   if (u === "pruefen" && /^(?:ln|schicht|ln-woche):/u.test(id) && LIEGT.test(txt(d.grund))) return eins("ln", id);
+  if (u !== "ln" && /^lnanfrage:/u.test(id)) return eins("ln", id);   // eine laufende Anforderung stand unter « Entscheiden » : zu entscheiden ist da nichts, es fehlt der Nachweis (JUMEAU-3, 25.12.)
   if (u === "zusage" && (m = /^bestaetigung:(.+)$/u.exec(id))) return eins("zusage", `mitarbeiter:${m[1]}`);
   // JUMEAU-2 25.12 (Concept 1 n° 3) : diese drei hatten nur « Aufgabe an … »
   if (u === "absage" && /^mitarbeiter:./u.test(id)) return eins("zusage", id);
@@ -85,8 +86,20 @@ function lesungFuer(u, d) {
   if (u === "doppelt" && /^bilanz:\d{4}-\d\d-\d\d$/u.test(id)) return "doppelt"; if (/^panne:/u.test(id)) return "panne"; if (/^tank:\d{4}-/u.test(id) && u === "ja") return "tanktag";
   return LN_U.has(u) && /^(?:mitarbeiter|baustelle):/u.test(id) && /Leistungsnachweis/u.test(txt(d.grund)) && tage(d.grund).length ? "lntag" : null;
 }
+/** Die Sachen hinter einer Meldung, die selbst keinen Knopf hat ; hat sie einen, bleibt es bei ihm : []. */
+async function dahinter(u, d, { Q, jetzt, wer }) {
+  const { alleLoesungen } = await import("./register.js"); if (alleLoesungen().some((l) => { try { return l.ursache === u && !!l.passt && !!l.passt(d, wer, [d]); } catch { return false; } })) return [];
+  const g = gemeintVon(u, d); if (g.length) return g.map((x) => ({ ...x, von: undefined })); const a = lesungFuer(u, d); return a && a !== "relais" ? L(await loese(a, u, d, Q, jetzt)) : [];
+}
 async function loese(art, u, d, Q, jetzt) {
-  if (art === "relais") { const l = await Q.aufgaben(), t = l && l.find((x) => x && `aufgabe:${txt(x.id)}` === txt(d.id)); return l && (t && OFFEN.includes(t.status || "offen") ? sachenVon(t).map((x) => ({ u: x.u, id: x.id, name: x.name || txt(d.name), grund: x.grund, leute: [], fuer: txt(t.besitzerRolle) })) : []); }   // V7 : die Sachen, um die diese Aufgabe bittet
+  if (art === "relais") {   // V7 : die Sachen, um die diese Aufgabe bittet
+    const l = await Q.aufgaben(), t = l && l.find((x) => x && `aufgabe:${txt(x.id)}` === txt(d.id)); if (!l) return null; if (!t || !OFFEN.includes(t.status || "offen")) return []; const fuer = txt(t.besitzerRolle), aus = [];
+    for (const x of sachenVon(t).filter((y, _i, a) => !y.meldung || a.every((z) => z.meldung))) {
+      const e = { id: x.id, name: x.name || txt(d.name), grund: x.grund, leute: [] }, m = meldungLesenId(x.id) ? await dahinter(x.u, e, { Q, jetzt, wer: { drole: fuer, jetzt } }) : [];   // « Offene Zusagen: 2 » : nur die Meldung kam mit, der Dienst braucht die zwei Schichten
+      if (m.length) aus.push(...m.map((y) => ({ ...e, ...y, name: y.name || e.name, fuer, statt: { u: x.u, id: x.id, n: m.length } }))); else aus.push({ ...e, u: x.u, fuer });
+    }
+    return aus;
+  }
   const m = meldungLesenId(d.id), r = m ? m.rest : txt(d.id).replace(/^[a-z]+:/u, "");
   if (art === "abdruck-unterkunft") return eins("bett", `haus-leer:${ABDRUCK.exec(r)[2]}`);
   if (art === "abdruck-los") {   // « los:<Projekt und Los> » : der Vertrag geht zu Ende, dieselben Knöpfe wie bei der Meldung des Kompass

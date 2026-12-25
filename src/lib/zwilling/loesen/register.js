@@ -29,7 +29,7 @@ const kopf = (d, l) => /^aufgabe:/u.test(d.id) && l.some((x) => x.fuer !== undef
 /** « Anderer Grund » : ces boutons passent la main ; la chose elle-même, quand elle est connue, a mieux. */
 const ALLGEMEIN = new Set(["anders", "kenntnis"]);
 /** Les choses telles qu'on agit dessus : une alerte sans bouton à elle devient sa chose (meldung.js), avec la cause de cette chose (`u`). */
-function sachen(ursache, l0, wer) {
+export function sachen(ursache, l0, wer) {
   return jedeEinmal(l0.flatMap((d) => { if (/^aufgabe:./u.test(d.id)) return [{ ...d, u: ursache }, ...gemeintVon(ursache, d).filter((x) => Object.hasOwn(URSACHEN, x.u))]; const g = gemeintVon(ursache, d); if (!(g.length && ALLGEMEIN.has(ursache)) && alleLoesungen().some((l) => l.ursache === ursache && passend(l, [d], wer).length)) return [{ ...d, u: ursache }]; return g.length ? g : [{ ...d, u: ursache }]; }));
 }
 /**
@@ -66,5 +66,7 @@ export function knoepfeFuer(ursache, dinge, wer, { zeilen = true, geht = null, g
   // Meldungen mit verschiedenen Sachen in einem Fenster : oben der volle Knopf, seine Alternativen und der beste Weg der anderen, höchstens sechs ; alles andere steht auf seiner Zeile
   const eng = () => { const e = oben.filter((x) => x.haupt || x.loesung.haupt || x.loesung.ursache === h.loesung.ursache).slice(0, OBEN); if (e.length >= 3 || !dossierAn()) return e;
     const mehr = [...e, ...oben.filter((x) => !e.includes(x) && !HART.test(x.loesung.id))].slice(0, 3); return [...mehr, ...weitereFuer(ursache, l, wer, mehr.length).filter((w) => !mehr.some((x) => x.loesung.id === w.id)).map((loesung) => ({ loesung, dinge: l }))]; };
-  return { knoepfe: (fremd && l.length > 1 ? eng() : nach(oben)).map(knopfVon), zeilen: je };
+  // nie ein einziger Weg : bleibt nur der volle Knopf, steht die Aufgabe daneben (JUMEAU-3, 25.12., « 5 Rückläufe warten »)
+  const zeigt = fremd && l.length > 1 ? eng() : nach(oben);
+  return { knoepfe: (zeigt.length > 1 ? zeigt : [...zeigt, ...oben.filter((x) => x.loesung.aufgabe && !zeigt.some((z) => z.loesung.id === x.loesung.id))]).map(knopfVon), zeilen: je };
 }
