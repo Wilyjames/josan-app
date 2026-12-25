@@ -1,0 +1,29 @@
+g:team|sag den leuten in musterstadt dass wir morgen um 7 ofange
+g:aufgabe|aufgabe an lager 10 helme bis mitwoch
+g:aufgabe|enno hat verschlafen kommt später
+nachricht-senden|linus termin um 10 fällt aus sag ihm das
+josan-wache|kanst du mich um 15 uhr an den anruf erinern
+josan-wache|erinnerung 16 uhr material prüfen
+unterwegs|notiz: tor in testdorf klemmt
+g:massnahme|maßnahme testdorf neue lampen bis 5.1. linus verantwortlich
+g:ziel|ziel der woche: alle nachweise bis freitag
+g:ist-nach-plan|alle planzeiten von gestern übernehmen
+g:krank_eintragen|linus gestern abwesend, krank
+g:fragen|anfrage an verwaltung: wann kommen die neuen ausweise
+g:aufgabe|einsatzleitung bescheid geben: musterstadt fertig
+g:aufgabe|info an einsatzleitung bagger kommt nicht
+nachricht-senden|schreib in die gruppe musterstadt: morgen 7 uhr
+g:team|alle in testdorf: helmpflicht
+g:fahrtunterkunft|vergleiche fahren oder hotel 3 leute 150 km 4 tage 60 euro
+g:aufgabe|enno verschlafen, kommt um 9
+g:aufgabe|arvid steht im stau, 30 min später
+unterwegs|kunde testdorf unzufrieden wegen lärm
+g:team|lob vom kunden in musterstadt weitergeben ans team
+g:aufgabe|linus morgen spätschicht statt früh
+unterwegs|schichtbeginn testdorf morgen 6 statt 7
+g:aufgabe|alle in testdorf unterwiesen
+unterwegs|pause testdorf heute 45 statt 30 minuten
+g:aufgabe|stunden von enno falsch, bitte prüfen
+g:aufgabe|kleinwagen 3 muss getankt werden
+g:aufgabe|schlüssel von kombi 2 bei arvid
+g:aufgabe|hotel in testdorf für 2 bis freitag verlängern

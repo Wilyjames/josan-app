@@ -1,6 +1,6 @@
-// MA-3 · 25.12.2026 — neue Sätze der Mitarbeiter, gelesen wie auf dem Schirm (maAlltag1225.js).
+// MA-3 · 25.12.2026 — neue Sätze der Mitarbeiter, gelesen wie auf dem Schirm (maBitten1225.js).
 import { it, expect, beforeAll, afterAll } from "vitest"; import { schalterLeserSetzen } from "../../lib/schalterKarte.js"; import { _readFromFuerBank } from "../../data/backendFlag.js";
-import { pfaelzisch } from "../../lib/assistent/pfaelzisch1225.js"; import { lies, laden, firmaSetzen, KARTE } from "../wily-1224/_lies1225.js"; import { maAlltag } from "../../modules/assistent/voll1224/maAlltag1225.js";
+import { pfaelzisch } from "../../lib/assistent/pfaelzisch1225.js"; import { lies, laden, firmaSetzen, KARTE } from "../wily-1224/_lies1225.js"; import { maBitten } from "../../modules/assistent/voll1224/maBitten1225.js";
 const K = { ...KARTE, "josan:wissen_voll_1213": "an" };
 beforeAll(async () => { schalterLeserSetzen(() => K); _readFromFuerBank(K); firmaSetzen(); await laden(); }, 60000); afterAll(() => { _readFromFuerBank({}); });
 it.each([
@@ -37,9 +37,9 @@ it.each([
   ["sag jorris tor is offen", "g:ma_kollege"],
   ["sag bruno ich warte am tor", "g:ma_kollege"],
 ])("%s", (satz, ziel) => { expect(lies(pfaelzisch(satz, []), "mitarbeiter").ziel).toBe(ziel); });
-it("der Grund steht auf dem Antrag, der Tag bleibt", () => { expect(maAlltag("brauch frei am montag wegen umzug")).toBe("Ich möchte Urlaub am montag: Umzug"); expect(maAlltag("ich schaffs morgen erst auf acht")).toBe("Ich komme morgen später, um 8 Uhr"); });
-it("getankt ist kein Anliegen", () => { expect(maAlltag("hab getankt 60 liter 98 euro")).toBe(null); });
+it("der Grund steht auf dem Antrag, der Tag bleibt", () => { expect(maBitten("brauch frei am montag wegen umzug")).toBe("Ich möchte Urlaub am montag: Umzug"); expect(maBitten("ich schaffs morgen erst auf acht")).toBe("Ich komme morgen später, um 8 Uhr"); });
+it("getankt ist kein Anliegen", () => { expect(maBitten("hab getankt 60 liter 98 euro")).toBe(null); });
 it("ein Buchstabe daneben : nur, wenn genau eine Person passt ; ein Datum ohne Monat wird voll", () => {
-  const D = new Date("2026-12-24T09:00:00+01:00"); expect(maAlltag("sag jorris tor is offen", D, ["Joris Fernbach", "Enno Sandmark"])).toBe("Schreib Joris Fernbach: Tor ist offen"); expect(maAlltag("sag jorris tor is offen", D, ["Joris Fernbach", "Jorrit Beispiel"])).toBe(null);
-  expect(maAlltag("sag denen tor is offen", D, ["Dennen Muster"])).toBe(null); expect(maAlltag("von meinen resttagen möchte ich den 3. nehmen", D)).toBe("Ich möchte Urlaub am 03.01.2027");
+  const D = new Date("2026-12-24T09:00:00+01:00"); expect(maBitten("sag jorris tor is offen", D, ["Joris Fernbach", "Enno Sandmark"])).toBe("Schreib Joris Fernbach: Tor ist offen"); expect(maBitten("sag jorris tor is offen", D, ["Joris Fernbach", "Jorrit Beispiel"])).toBe(null);
+  expect(maBitten("sag denen tor is offen", D, ["Dennen Muster"])).toBe(null); expect(maBitten("von meinen resttagen möchte ich den 3. nehmen", D)).toBe("Ich möchte Urlaub am 03.01.2027");
 });
