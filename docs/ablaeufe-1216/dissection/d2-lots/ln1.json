@@ -1977,7 +1977,7 @@
      "cible": "state:rechnungzuordnung (bezahltAm) via rechnungRepository.bezahltSetzen"
     }
    ],
-   "ecran": "ZahlungseingangFeld dans RechnungAbgleich src/modules/ln/components/RechnungAbgleich.jsx:503 (onglet Rechnungen)",
+   "ecran": "ZahlungseingangFeld dans RechnungAbgleich src/modules/ln/components/RechnungAbgleich.jsx:507 (onglet Rechnungen)",
    "bouton": "« 💶 Zahlungseingang » (ou ↩ pour retirer)",
    "declencheur": "clic",
    "suivants": [],
@@ -2014,7 +2014,7 @@
     "regel": {
      "akteur": "autopilot",
      "liest": [
-      "src/modules/ln/components/RechnungAbgleich.jsx:503 (e.reg.offen)",
+      "src/modules/ln/components/RechnungAbgleich.jsx:507 (e.reg.offen)",
       "src/modules/ln/components/ErloesMehrfach.jsx:74 (statut du registre)"
      ],
      "schwelle": "Rechnung confirmée et registre offen ≤ 0,005 € avec date d'encaissement connue",

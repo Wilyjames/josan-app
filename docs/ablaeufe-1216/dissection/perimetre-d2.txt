@@ -71,6 +71,7 @@ src/modules/ln/components/IstNachAblageHinweis.jsx
 src/modules/ln/components/KlaerungFristChip.jsx
 src/modules/ln/components/KorrekturGrundFeld.jsx
 src/modules/ln/components/LnBereiche.jsx
+src/modules/ln/components/LnBlattZeigen.jsx
 src/modules/ln/components/LnDossier.jsx
 src/modules/ln/components/LnDrehAnsicht.jsx
 src/modules/ln/components/LnEingangTafel.jsx
