@@ -2028,6 +2028,23 @@ const kv = {
     return entschieden;
   },
 
+  /** « Rückgängig » nach einer Ablehnung (JUMEAU-1, 25.12.2026) : die Rückgabe steht wieder in der Prüfung, wie vorher. Eine Ablehnung bucht nichts, also bewegt auch das Zurücknehmen keinen Bestand.
+   *  Nur die Ablehnung, die gerade gemeint ist (pruefTs) ; hat inzwischen jemand neu entschieden, bleibt dessen Entscheidung. Die erste Zeile im Audit bleibt stehen, eine zweite kommt dazu. */
+  async rueckgabeAblehnungZurueck({ id, pruefTs, wer, grund, rolle, schreibRechte }) {
+    const rechtFehler = materialRechtFehler(rolle, schreibRechte); if (rechtFehler) throw new Error(rechtFehler);
+    if (!clean(grund)) throw new Error("Der Grund der Aufhebung ist Pflicht");
+    const S = norm(await sGet(MATERIAL_KEY, null)), alt = S.rueckgaben.find((r) => r.id === id); if (!alt) throw new Error("Rückgabe nicht gefunden");
+    if (alt.status !== "abgelehnt" || alt.pruefTs !== pruefTs || alt.ersteEntscheidung) throw new Error("Über diese Rückgabe wurde inzwischen neu entschieden.");
+    await monatSperrePruefen(alt.pruefTs || alt.createdAt || alt.ts, "Rückgabe neu entscheiden");
+    const { pruefer: _p, pruefNotiz: _n, pruefTs: _t, ...rest } = alt, neu = { ...rest, status: "pruefung" }, artikel = S.inventar.find((a) => a.id === alt.artikelId), wer2 = clean(wer) || null, ts = new Date().toISOString();
+    const audit = [...S.audit, { id: uid(), aktion: "rueckgabe_ablehnung_zurueck", zielId: id, bewegungId: null, artikelId: alt.artikelId, artikel: artikel && artikel.name, baustelle: alt.baustelle, menge: alt.menge, maId: alt.maId, maName: alt.maName, wer: wer2, notiz: clean(grund), ts,
+      vorher: { status: "Rückgabe abgelehnt", rueckgabe: { ...alt } }, nachher: { status: "Rückgabe in Prüfung", bewegung: null }, daten: { rueckgabe: { ...neu }, bewegung: null } }];
+    await sSet(MATERIAL_KEY, { ...S, rueckgaben: S.rueckgaben.map((r) => (r.id === id ? neu : r)), audit });
+    await logEreignis({ domaene: "material", aktion: "rueckgabe_ablehnung_zurueck", akteur: wer2, ref: id, vorher: "abgelehnt", nachher: "pruefung", grund: clean(grund), details: { artikelId: alt.artikelId || null, menge: alt.menge ?? null, baustelle: alt.baustelle || null, maId: alt.maId || null } });
+    if (alt.maId) materialMelden({ an: `ma:${alt.maId}`, typ: "material_rueckgabe_wieder_offen", prioritaet: "info", titel: "Material-Rückgabe wird noch einmal geprüft", text: `${(artikel && artikel.name) || "Material"}: Die Ablehnung wurde zurückgenommen. Du musst nichts tun.`, ziel: { tab: "material" } });
+    return neu;
+  },
+
   /** ============================================================
    *  04.09.2026, constructeur R7 — LA SEULE PORTE QUI DÉCHARGE UN HOMME
    *  N'AVAIT PAS DE RETOUR (ronde-6-offen n°7, DIGNITÉ) :
@@ -2948,6 +2965,7 @@ const _materialRepositoryRoh = {
   // la liste BEKANNT ; la déplacer d'un rang ferait passer la dette d'un nom
   // à l'autre sans qu'aucune écriture n'ait changé.
   async rueckgabeNeuEntscheiden(a) { return kv.rueckgabeNeuEntscheiden(a); },
+  async rueckgabeAblehnungZurueck(a) { return kv.rueckgabeAblehnungZurueck(a); },
   // 04.09.2026, constructeur B — les quatre portes de l'ARGENT (liste B) :
   // la Menge gravée, la réception signée, le Storno sans retour, et les deux
   // types NOMMÉS de la perte. Placées ICI, avant `rueckgabeEntscheiden` : le
