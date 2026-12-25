@@ -184,7 +184,7 @@ function ersatz(q, o) {
 
 const KEIN_URLAUB = /\burlaub\b(?=.*(?:\bnicht\s+mehr\b|\bdoch\s+nicht\b|\bweg\b|\bzurück\b|\bstorn|\braus\b|\bstreich|\babgesagt\b))|\b(?:nicht\s+mehr|doch\s+(?:nicht|kein(?:en)?)|kein(?:en)?|storn\S*|streich\S*)\b.*\burlaub(?:\s+mehr)?\b/iu;   // « Sverre will nicht mehr Urlaub, weg damit » nimmt weg, es trägt nicht ein
 function urlaub(q, { welt, kontext, jetzt }) {
-  const weg = KEIN_URLAUB.test(q) && !/\?\s*$|^(?:bitte\s+)?(?:storn|lösch|nimm|streich|zieh|widerruf|ist|sind|hat|kann|warum|trag)/iu.test(q); if ((!FREI.test(q) && !weg) || /^(?:wer|wie|wann|welche)\b/iu.test(q) || (/^(?:bitte\s+)?trag\S*\b/iu.test(q) && traegtEin(kontext))) return null;
+  const weg = KEIN_URLAUB.test(q) && !/\?\s*$|^(?:bitte\s+)?(?:storn|lösch|nimm|streich|zieh|widerruf|ist|sind|hat|kann|warum|trag)/iu.test(q); if ((!FREI.test(q) && !weg) || /^(?:wer|wie|wann|welche[rsnm]?)\b/iu.test(q) || (/^(?:bitte\s+)?trag\S*\b/iu.test(q) && traegtEin(kontext))) return null;
   const p = personenImSatz(q, maVon(welt)); if (p.personen.length === 1 && weg) return { satz: `Storniere den Urlaub von ${p.personen[0].name}` }; if (p.mehrdeutig.length && !p.personen.length) return { f: vermehrt(p) }; if (p.personen.length !== 1 || ichBin(p.personen[0], kontext)) return null;
   const x = p.personen[0], T = tagIm(ohneNamen(q, [x]), jetzt), heute = berlinTag(jetzt); if (!T.gesagt) return { f: F(`${x.name} möchte frei haben.`, { frage: "An welchem Tag?", weiter: `${x.name} möchte Urlaub: ` }) };
   const t = tagWort(T.iso, heute), E = schichtenAm(welt, x, T.iso), A = abwesendHeute(welt, x, T.iso);

@@ -2,7 +2,7 @@
 //  WILY · WIE IM BÜRO UND AUF DER BAUSTELLE GEREDET WIRD (S1, 25.12.2026, nach 82 neuen Sätzen, davon 37 daneben). PUR, nur Daten.
 //  Gleiche Form wie freieSaetze1225.js, das sie nach seinen eigenen Zeilen liest. Jede Zeile nennt eine Sache in mehreren Worten, kein ganzer Satz steht hier.
 // ============================================================
-const TAG = "heute|morgen|ubermorgen|gestern|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|wochenende|woche|kw|silvester|neujahr|heiligabend|am \\d{1,2}", P = "PERSON", ORT = "ORT", KU = "KUNDE", HAUS = "HAUS";
+const TAG = "heute|morgen|ubermorgen|gestern|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|wochenende|woche|kw|silvester|neujahr|heiligabend|am \\d{1,2}", P = "PERSON", ORT = "ORT", KU = "KUNDE|infrago|fwd|fsg", HAUS = "HAUS";
 const PLAN = ["einsatzleiter", "chefin", "master", "teamleiter"], CHEF = ["chefin", "master"], NACHWEIS = "ln|lns|nachweise?|leistungsnachweise?|zettel|stundenzettel", SPERRE = "krank\\w*|urlaub\\w*|lohn\\w*";
 const PROBLEM = "schief|probleme?|argern?|ungewohnliches|nicht rund|quer|hakt|klemmt";
 
@@ -87,15 +87,31 @@ export const ALLTAG_ZEILEN = [
   ["nb-f2", [ORT, "wie ?viel uhr|wann", "los|anfangen|beginnt|beginnen|fangen|startet"], `fahrt|abfahrt|projekt|auftrag|losfahren|${P}`, { nur: [...PLAN, "ma"], statt: [/^.*$/u, (g) => `Wann beginnt die Schicht: ${g}`], vor: true }],
   ["wi-f10", ["wochen?|rechnung\\w*|kunden?|was", "ohne zahlungseingang|kein zahlungseingang|zahlungseingang fehlt|keinen zahlungseingang"], P, { nur: ["lnb", ...CHEF, "statistiker"], satz: "⇢wi-f10 Welche Rechnungen sind noch nicht bezahlt?", vor: true }],
   ["wi-f34", ["gewinn|ergebnis", "bis heute|bisher|dieses jahr|diesen monat|aktuell"], `${ORT}|${KU}|projekt\\w*|baustelle\\w*|auftrag\\w*`, { nur: [...CHEF, "statistiker"], vor: true }],
-  ["wi-f6", ["stunden", KU, "bekommen|erhalten|gekriegt|verbraucht"], `${P}|umsatz|rechnung\\w*|euro|kosten`, { nur: [...CHEF, "projektmanager", "statistiker", "lnb"], vor: true }],
+  ["wi-f6", ["stunden", `${KU}|kunden? (?!hat|haben|im|in|bekommen)\\w+`, "bekommen|erhalten|gekriegt|verbraucht"], `${P}|umsatz|rechnung\\w*|euro|kosten`, { nur: [...CHEF, "projektmanager", "statistiker", "lnb"], vor: true }],
   ["pro-f20", ["a ?\\d{4}|p ?\\d{4}", "budget\\w*", "verbraucht|prozent|ubrig|stand|wie viel|wieviel"], "nachtrag|geandert|wer|zuletzt", { nur: [...CHEF, "projektmanager", "statistiker"], vor: true }],
   ["koo-f7", ["uvv\\w*"], "", { nur: ["fuhrpark", ...CHEF, "einsatzleiter"], satz: "⇢koo-f7 uvv", vor: true }],
   ["lohn-f18", ["reklamation\\w*|reklamiert", "lohn|stunden|abrechnung"], KU, { nur: ["lohn", ...CHEF], satz: "⇢lohn-f18 Welche Stunden-Reklamationen sind offen?", vor: true }],
   ["mat-f25", ["bestellungen?", "offene?n?|unterwegs|nicht da|ausstehend", "welche|was|gibt es"], `kleidung|schutz\\w*|psa|jacke\\w*|schuh\\w*|helm\\w*|${P}`, { nur: CHEF, vor: true }],
   ["pers-f37", ["wer", "unterweisung\\w*", "offen|noch nicht|fehlt|ausstehend"], `${ORT}|${P}|unterschr\\w*|unterzeich\\w*`, { nur: ["qm", "verwaltung", ...CHEF], vor: true }],
-  ["wi-f14", ["rechnung", "zuletzt|letzte|neueste|jungste", "erstellt\\w*|geschrieben\\w*|gestellt\\w*|nummer"], `beleg|tank\\w*|${P}`, { nur: ["lnb", ...CHEF], vorn: "neueste", vor: true }],
+  ["wi-f14", ["rechnung", "zuletzt|letzte|neueste|jungste", "erstellt\\w*|geschrieben\\w*|gestellt\\w*|nummer"], `beleg|tank\\w*|${P}`, { nur: ["lnb", ...CHEF], dazu: "neueste", vor: true }],
   ["unt-f7", ["vertrag|mietvertrag|laufzeit", `${HAUS}|unterkunft|pension|wohnung`, "bis wann|wann|enddatum|lauft|endet"], P, { nur: ["unterkunft", ...CHEF], vor: true }],
   ["pro-f22", ["mailadresse|mail adresse|email\\w*|e mail\\w*|mail", KU], `${P}|schick\\w*|schreib\\w*|sende\\w*`, { nur: ["lnb", ...CHEF, "projektmanager"], vor: true }],
   ["fz-f7", ["schaden|pannen?|defekte?", "fahrzeug\\w*|autos?|wagen", "offene?n?|gemeldet|noch"], `${P}|wer|meld|trag|kosten|dieses jahr|statistik`, { nur: ["fuhrpark", ...CHEF, "einsatzleiter"], satz: "⇢fz-f7 Welche Pannen sind offen?", vor: true }],
   ["plan-f44", ["wie lauft es|wie laufts|wie sieht es aus|was lauft", "baustellen", "heute|morgen|gerade|jetzt"], `${P}|${ORT}`, { nur: PLAN, statt: [/^.*$/u, (g) => `Auf welchen Baustellen wird ${/morgen/iu.test(g) ? "morgen" : "heute"} gearbeitet?`], vor: true }],
+  // ---- 25.12., dritte Reihe neuer Sätze (72, davon 15 daneben) ----
+  ["qm-f8", ["arger|stress|streit|beschwerden?|unzufrieden", "kunden?|auftraggeber|auftraggebern", "gab es|gibt es|hatten wir|haben wir|gab"], `${KU}|${NACHWEIS}|rechnung\\w*|welche[mrn]?`, { nur: ["qm", ...CHEF], satz: "⇢qm-f8 Welche Reklamationen sind offen?", vor: true }],
+  ["plan-f1", [P, "schon was vor|was vor|etwas vor|schon verplant|schon eingeteilt|schon eingeplant", TAG], "urlaub|krank", { nur: PLAN, vor: true }],
+  ["fg-f1", ["mit welchem auto|mit welchen autos|in welchem auto|welches auto|welche autos", "nach", ORT], `${P}|frei|passt|wie viele`, { nur: [...PLAN, "fahrgemeinschaft", "fuhrpark"], statt: [/^.*$/u, (g) => `Wer fährt nach: ${g}`], vor: true }],
+  ["plan-f4", ["kommen|kommt|erscheinen", "alle|jeder|mein team|meine leute", TAG], `${NACHWEIS}|${P}|bett|geld|lohn|hin`, { nur: ["teamleiter"], vor: true }],
+  ["nb-f2", ["wann|wie ?viel uhr", "trupp|team|leute|mannschaft|wir", "da sein|anfangen|antreten|los", TAG], `${P}|fahrt|abfahrt|losfahren|treffpunkt`, { nur: ["teamleiter", "einsatzleiter"], statt: [/^.*$/u, (g) => `Wann beginnt die Schicht: ${g}`], vor: true }],
+  ["ln-f1", ["muss ich|fehlt von mir|habe ich|schulde ich", NACHWEIS, "abgeben|offen|noch|vergessen"], `${P}|stundennachweis|g ?25|schulung`, { nur: ["teamleiter"], satz: "⇢ln-f1 Welche Leistungsnachweise fehlen?", vor: true }],
+  ["ln-f11", ["wie viele?|wieviele?", "tage|nachweise|lns?", "angenommen|freigegeben|fertig", ORT], P, { nur: ["lnb", ...CHEF], statt: [/^.*$/u, (g) => `Wie viele Leistungsnachweise gibt es: ${g}`], vor: true }],
+  ["ln-f12", ["was|welche|wie viel", "an|fur", KU, "rausschicken|raus|verschicken|abrechnen|schicken"], "hat|geschickt|verschickt", { nur: ["lnb"], statt: [/^.*$/u, (g) => `Welche Leistungsnachweise sind bereit für die Rechnung: ${g}`], vor: true }],
+  ["fz-f15", ["welche[rsn]?", "auto|autos|wagen|bus|fahrzeug", "leute|personen|mann", "passt|passen|reicht|gross genug|platz|fur"], `${P}|${ORT}|${TAG}`, { nur: ["fuhrpark", "fahrgemeinschaft", ...PLAN], statt: [/^.*$/u, (g) => `Wie viele Sitze: ${g}`], vor: true }],
+  ["pers-f37", ["unterweisung\\w*", "jeder|alle|wer", ORT], P, { nur: ["qm", "verwaltung", ...CHEF], vor: true }],
+  ["koo-f7", ["steuernummern?|steuer ?id|steuer identifikationsnummer|sozialversicherungsnummern?"], "", { nur: ["lohn", "verwaltung", ...CHEF], satz: "⇢koo-f7 steuernr", vor: true }],
+  ["koo-f7", ["rechne?|hochrechn\\w*|hochgerechnet", "hoch|hochrechn\\w*|hochgerechnet", "jahres ?ende|jahr|ende des jahres"], P, { nur: [...CHEF, "statistiker"], satz: "⇢koo-f7 hochrechnung", frage: true, vor: true }],
+  ["wi-f35", ["auswertung|stunden|statistik|schichten", "pro funktion|je funktion|nach funktion|nach funktionen", "auswertung|stunden|statistik|schichten"], `${P}|kosten|umsatz`, { nur: [...CHEF, "statistiker"], statt: [/^.*$/u, (g) => `Stunden je Funktion ${(/\b(?:im\s+)?(?:januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember)\b|\bKW \d+|\b(?:diese|letzte) woche\b/iu.exec(g) || ["diesen Monat"])[0]}`], frage: true, vor: true }],
+  ["wi-f14", ["rechnung|rechnungen", "rausgegangen|raus gegangen|rausgeschickt|geschrieben worden|gestellt worden", "heute|gestern|woche|monat|kw"], P, { nur: ["lnb", ...CHEF, "statistiker"], dazu: "gestellt", vor: true }],
+  ["plan-f40", ["liste|aufstellung|datei|excel|csv", "januarstunden|februarstunden|marzstunden|aprilstunden|maistunden|junistunden|julistunden|auguststunden|septemberstunden|oktoberstunden|novemberstunden|dezemberstunden"], `${P}|nacht\\w*|uberstunden`, { nur: ["lohn", "statistiker", ...CHEF], statt: [/^.*$/u, (g) => `Stunden aller Personen im ${(/(\p{L}+)stunden/iu.exec(g) || ["", "diesem Monat"])[1]} als Datei`], frage: true, vor: true }],
 ];
