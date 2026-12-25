@@ -135,4 +135,43 @@ export function filmGesten(q, o) {
   for (const n of L(q.team && q.team.nachrichten)) if (n && n.id != null) dazu('team_geschrieben', 'Nachricht an alle', n.id, zeit(n.ts), n.seite === 'dispo' ? buero(n.drole) : 'mitarbeiter', 'kommunikation', n.dringend ? 'Dringende Nachricht an alle' : 'Nachricht an alle')
   return { gesten: aus.sort((a, b) => a.zeit - b.zeit || (a.id < b.id ? -1 : 1)), nichtGelesen }
 }
+/**
+ * Krankmeldung, Urlaub und andere Anträge (state:antraege) : l'heure du dépôt et celle de la décision, telles que l'app les a gardées → même forme que filmGesten.
+ * Le journal n'écrit que « Antrag eingereicht » ; ici la sorte est dite, seulement à qui ouvre l'écran « Anträge » (l'appelant le vérifie). Jamais le motif, jamais un document, jamais le Lohn (Vorschuss).
+ * `statt` : la ligne du journal que ce geste remplace, pour que la même main ne soit pas montrée deux fois.
+ */
+const ANTRAG = { krank: ['krankmeldung', 'Krankmeldung'], urlaub: ['antrag', 'Urlaubsantrag'], sonstige: ['antrag', 'Antrag'], abwesend: ['antrag', 'Abwesenheit'] }
+export function filmAntraege(antraege, o) {
+  if (!Array.isArray(antraege)) return { gesten: [], nichtGelesen: ['Anträge'] }
+  const aus = [], zeit = (x) => { const m = o.minutenVon(x); return Number.isFinite(m) ? m : null }, NACH = 'antraege'
+  for (const a of antraege) {
+    const w = a && !a.deletedAt && a.id ? ANTRAG[txt(a.typ)] : null, p = w ? o.person(a.maId, a.name) : -1; if (p < 0) continue
+    const dazu = (art, t, von, nach, text, statt) => { if (t != null && t >= o.von && t < o.bis && t <= o.jetzt) aus.push({ id: `${art}:${a.id}`, zeit: t, art, von, nach, text, statt, quelle: { art: w[0] === 'krankmeldung' ? 'Krankmeldung' : 'Antrag', id: String(a.id), zeit: t } }) }
+    dazu(`${w[0]}_eingereicht`, zeit(a.erstellt ?? a.createdAt), 'ma.' + p, NACH, `${w[1]} eingereicht`, 'antrag_(eingereicht|gestellt|telefonisch|aus_durchfuehrung)')
+    if (['genehmigt', 'abgelehnt'].includes(txt(a.status)) && a.entschieden && a.entschieden !== true) dazu(`${w[0]}_${a.status}`, zeit(a.entschieden), NACH, 'ma.' + p, `${w[1]} ${a.status === 'genehmigt' ? (w[0] === 'krankmeldung' ? 'bestätigt' : 'genehmigt') : 'abgelehnt'}`, `antrag_${a.status}`)
+  }
+  return { gesten: aus.sort((a, b) => a.zeit - b.zeit || (a.id < b.id ? -1 : 1)), nichtGelesen: [] }
+}
+/**
+ * TEAM (zwilling:team_1225) : qui du bureau a écrit à quel service, et quand ce fut lu (zwilling_team_zeichen_lesen, jamais le texte). Une piste par destinataire, mêmes étapes que filmVorgaenge.
+ * `faden` : le fil à ouvrir, seulement quand le serveur l'a donné (la personne y participe). `l` null : pas lisible.
+ */
+const TEAM_ART = { nachricht: ['nachricht', 'Nachricht im Team'], aufgabe: ['aufgabe', 'Aufgabe im Team'], gruppe: ['nachricht', 'Nachricht in einer Gruppe'], anforderung: ['anforderung', 'Anforderung'] }
+export function filmTeam(l, o) {
+  if (!Array.isArray(l)) return { vorgaenge: [], nichtGelesen: ['Nachrichten im Team'] }
+  const aus = [], zeit = (x) => { const m = o.minutenVon(x); return Number.isFinite(m) ? m : null }, fertig = (t) => t != null && t < o.von
+  for (const z of l) {
+    const w = z && TEAM_ART[z.art], ab = w ? zeit(z.am) : null; if (ab == null || !z.id || !HAUS.test(txt(z.von)) || ab >= o.bis || ab > o.jetzt) continue
+    L(z.an).forEach((a, i) => {
+      const p = a && a.ma ? o.person(a.ma, '') : -1, nach = p >= 0 ? 'ma.' + p : a && HAUS.test(txt(a.d)) ? 'prof.' + a.d : ''; if (!nach) return
+      const von = 'prof.' + z.von, da = von === nach ? ab : ab + 1, g = zeit(a.g), anf = z.art === 'anforderung', gelesen = a.gelesen === true, fern = ab < o.von && (a.gelesen === null || fertig(g) || (gelesen && g == null)); if (fern) return   // abgeschlossen, bevor das Fenster beginnt
+      const s = von === nach ? [] : [{ ab, zustand: 'unterwegs', weg: { von, nach }, text: 'wird gesendet' }], hier = (t, zustand, text) => s.push({ ab: t, zustand, ort: nach, text })
+      if (a.gelesen === null || a.gelesen === undefined) hier(da, 'angekommen', 'in der Gruppe angekommen')
+      else if (gelesen && g == null) hier(da, 'gelesen', `${anf ? 'beantwortet' : 'gelesen'}, wann genau ist nicht festgehalten`)
+      else { hier(da, 'ungelesen', anf ? 'noch nicht beantwortet' : 'noch nicht gelesen'); if (gelesen && g <= o.jetzt) hier(Math.max(g, da + 0.01), 'gelesen', anf ? 'beantwortet' : 'gelesen') }
+      aus.push({ id: `team:${z.id}:${a.ma || a.d}:${i}`, art: w[0], name: w[1], quelle: { art: w[1], id: String(z.id) }, ...(txt(z.faden) ? { faden: txt(z.faden) } : {}), schritte: s })
+    })
+  }
+  return { vorgaenge: aus.sort((a, b) => (a.id < b.id ? -1 : 1)), nichtGelesen: [] }
+}
 export const kleinName = klein

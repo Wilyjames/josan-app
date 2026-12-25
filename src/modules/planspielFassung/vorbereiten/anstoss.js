@@ -6,6 +6,7 @@
 import { schalterAn } from "../../../data/backendFlag.js";
 import { verlaufAkteur } from "../../../lib/akteurKarte.js";
 import { leerlaufNach } from "../../../lib/leerlauf.js";
+import { leitungAbwarten } from "../../../data/leseSammler.js";
 import { stadtBereitAn, josanAbwarten, AUFFRISCHEN_MS } from "../josan/bereit.js";
 
 export const VORBEREITEN_SCHALTER = "planspiel:vorbereiten_1224";
@@ -55,13 +56,13 @@ async function stadt(profil) {
   if (los && frueh) await stadtAbwarten({ profil, maxMs: STADT_MAX_MS });   // danach erst die Liste: nie beide zugleich
   return los;
 }
-const ausDerApp = { stadtZuerst: stadtBereitAn, an: vorbereitenAn, wer: () => { try { return window.storage.kontoId() || null; } catch { return null; } }, profil: () => (verlaufAkteur() || {}).drole || null, darf: async (p) => (await import("../../planspiel1215/host/schalter.js")).PLANSPIEL_PROFILE.includes(p), seiten: seitenVorbereiten, liste: listeVorbereiten, stadt };
+const ausDerApp = { leitung: leitungAbwarten, stadtZuerst: stadtBereitAn, an: vorbereitenAn, wer: () => { try { return window.storage.kontoId() || null; } catch { return null; } }, profil: () => (verlaufAkteur() || {}).drole || null, darf: async (p) => (await import("../../planspiel1215/host/schalter.js")).PLANSPIEL_PROFILE.includes(p), seiten: seitenVorbereiten, liste: listeVorbereiten, stadt };
 
 /** Ein Lauf. Ein Fehler kostet nichts: das Öffnen rechnet dann wie bisher. */
 export async function vorbereiten(o = ausDerApp) {
   const wer = o.wer(), profil = o.profil(), k = `${wer}|${profil}`; if (!o.an() || !wer || !profil || GETAN.has(k)) return false;
   GETAN.add(k); if (!(await o.darf(profil))) return false;
-  for (const f of [o.seiten, ...(o.stadtZuerst && o.stadtZuerst() ? [o.stadt, o.liste] : [o.liste, o.stadt])].filter(Boolean)) { if (o.wer() !== wer || o.profil() !== profil) return false; try { await f(profil); } catch (e) { console.warn("[vorbereiten]", String((e && e.message) || e).slice(0, 200)); } }
+  for (const f of [o.seiten, ...(o.stadtZuerst && o.stadtZuerst() ? [o.stadt, o.liste] : [o.liste, o.stadt])].filter(Boolean)) { if (o.leitung) await o.leitung();   /* HOTFIX 25.12 : bei schwacher Leitung liest niemand im Voraus, was keiner offen hat (gemessen : siebzig Lesungen) ; trägt sie wieder, geht es weiter */ if (o.wer() !== wer || o.profil() !== profil) return false; try { await f(profil); } catch (e) { console.warn("[vorbereiten]", String((e && e.message) || e).slice(0, 200)); } }
   return true;
 }
 /** Aus der Hülle der App. Rückgabe: abbrechen. */

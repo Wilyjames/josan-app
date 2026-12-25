@@ -4970,9 +4970,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.fahrerAusgefallen (src/modules/fahrgemeinschaft/repository.js:1122)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.fahrerAusgefallen (src/modules/fahrgemeinschaft/repository.js:1128)",
    "tor": "fahrgemeinschaftenRepository.fahrerAusgefallen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1122",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1128",
    "eingabe": {
     "maId": "m14",
     "datum": "2026-11-29",
@@ -5035,9 +5035,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.fahrerAusgefallen (src/modules/fahrgemeinschaft/repository.js:1122)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.fahrerAusgefallen (src/modules/fahrgemeinschaft/repository.js:1128)",
    "tor": "fahrgemeinschaftenRepository.fahrerAusgefallen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1122",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1128",
    "eingabe": {
     "maId": "m14",
     "datum": "2026-11-29",
@@ -5085,7 +5085,7 @@
      "porte": "fahrgemeinschaftenRepository.fahrerAusgefallen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1497",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1503",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -5093,7 +5093,7 @@
      "porte": "fahrgemeinschaftenRepository.fahrerAusgefallen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1131",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1137",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -5103,7 +5103,7 @@
      "porte": "fahrgemeinschaftenRepository.fahrerAusgefallen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1140",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1146",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "fahrer_entfallen",
@@ -5113,7 +5113,7 @@
      "porte": "fahrgemeinschaftenRepository.fahrerAusgefallen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1146",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1152",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -5168,9 +5168,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.fahrerAusgefallen (src/modules/fahrgemeinschaft/repository.js:1122)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.fahrerAusgefallen (src/modules/fahrgemeinschaft/repository.js:1128)",
    "tor": "fahrgemeinschaftenRepository.fahrerAusgefallen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1122",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1128",
    "eingabe": {
     "maId": "m14",
     "datum": "2026-11-29",
@@ -5198,7 +5198,7 @@
      "porte": "fahrgemeinschaftenRepository.fahrerAusgefallen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1497",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1503",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
@@ -5248,9 +5248,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.fahrerAusgefallen (src/modules/fahrgemeinschaft/repository.js:1122)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.fahrerAusgefallen (src/modules/fahrgemeinschaft/repository.js:1128)",
    "tor": "fahrgemeinschaftenRepository.fahrerAusgefallen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1122",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1128",
    "eingabe": {
     "maId": "m09",
     "datum": "2026-11-29",
@@ -5297,7 +5297,7 @@
      "porte": "fahrgemeinschaftenRepository.fahrerAusgefallen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1134",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1140",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -6920,9 +6920,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fgRegelnRepository.setzen (src/modules/fahrgemeinschaft/repository.js:1527)",
+   "herkunft": "src/diagnose/gate-sweep.json#fgRegelnRepository.setzen (src/modules/fahrgemeinschaft/repository.js:1533)",
    "tor": "fgRegelnRepository.setzen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1527",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1533",
    "eingabe": {
     "patch": {
      "zeitToleranzMin": 45,
@@ -6987,7 +6987,7 @@
      "porte": "fgRegelnRepository.setzen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1551",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1557",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -6995,7 +6995,7 @@
      "porte": "fgRegelnRepository.setzen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1541",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1547",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -7005,7 +7005,7 @@
      "porte": "fgRegelnRepository.setzen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1543",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1549",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "regeln_geaendert",
@@ -7075,9 +7075,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fgRegelnRepository.setzen (src/modules/fahrgemeinschaft/repository.js:1527)",
+   "herkunft": "src/diagnose/gate-sweep.json#fgRegelnRepository.setzen (src/modules/fahrgemeinschaft/repository.js:1533)",
    "tor": "fgRegelnRepository.setzen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1527",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1533",
    "eingabe": {
     "patch": {
      "zeitToleranzMin": 45,
@@ -7121,7 +7121,7 @@
      "porte": "fgRegelnRepository.setzen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1551",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1557",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
@@ -7171,9 +7171,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fgRegelnRepository.setzen (src/modules/fahrgemeinschaft/repository.js:1527)",
+   "herkunft": "src/diagnose/gate-sweep.json#fgRegelnRepository.setzen (src/modules/fahrgemeinschaft/repository.js:1533)",
    "tor": "fgRegelnRepository.setzen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1527",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1533",
    "eingabe": {
     "patch": {
      "zeitToleranzMin": 60,
@@ -7198,7 +7198,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fahrgemeinschaft_regeln",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1542"
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1548"
      },
      {
       "was": "état final",
@@ -7228,14 +7228,14 @@
      "porte": "fgRegelnRepository.setzen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1542",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1548",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fahrgemeinschaft_regeln",
-      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1542"
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1548"
      },
      "endzustand": "le formulaire renvoie tous ses champs : la seconde écriture, rejouée sur l'état frais, pose ses valeurs lues avant (zeitToleranzMin 60, umwegMaxKm 15, kraftstoffPreis 1,8) par-dessus celles du premier onglet ; seul umwegMaxMin 25 est neuf, le dernier onglet l'emporte sur tous les champs"
     }
@@ -26715,9 +26715,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.stornoKaskade (src/modules/fahrgemeinschaft/repository.js:1390)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.stornoKaskade (src/modules/fahrgemeinschaft/repository.js:1396)",
    "tor": "planungRepository.writeWeek",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1390",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1396",
    "eingabe": {
     "tag": "{tag de la semaine du 2026-11-29}",
     "week": "{semaine dépliée avec la Schicht VT2609-B06 du 29.11 en statut Storniert}",
@@ -26728,7 +26728,7 @@
      "filter": {
       "key": "eq.state:fahrgemeinschaften"
      },
-     "quelle": "src/modules/fahrgemeinschaft/repository.js:1408"
+     "quelle": "src/modules/fahrgemeinschaft/repository.js:1414"
     }
    },
    "erwartet": {
@@ -29482,9 +29482,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.fahrerZurueck (src/modules/fahrgemeinschaft/repository.js:1159)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.fahrerZurueck (src/modules/fahrgemeinschaft/repository.js:1165)",
    "tor": "fahrgemeinschaftenRepository.fahrerZurueck",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1159",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1165",
    "eingabe": {
     "maId": "m14",
     "datum": "2026-11-29",
@@ -29533,7 +29533,7 @@
      "porte": "fahrgemeinschaftenRepository.fahrerZurueck",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1497",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1503",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -29541,7 +29541,7 @@
      "porte": "fahrgemeinschaftenRepository.fahrerZurueck",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1167",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1173",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -29551,7 +29551,7 @@
      "porte": "fahrgemeinschaftenRepository.fahrerZurueck",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1176",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1182",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "fahrer_zurueck",
@@ -29639,9 +29639,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.fahrerZurueck (src/modules/fahrgemeinschaft/repository.js:1159)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.fahrerZurueck (src/modules/fahrgemeinschaft/repository.js:1165)",
    "tor": "fahrgemeinschaftenRepository.fahrerZurueck",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1159",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1165",
    "eingabe": {
     "maId": "m14",
     "datum": "2026-11-29",
@@ -29668,7 +29668,7 @@
      "porte": "fahrgemeinschaftenRepository.fahrerZurueck",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1497",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1503",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
@@ -29718,9 +29718,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.fahrerZurueck (src/modules/fahrgemeinschaft/repository.js:1159)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.fahrerZurueck (src/modules/fahrgemeinschaft/repository.js:1165)",
    "tor": "fahrgemeinschaftenRepository.fahrerZurueck",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1159",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1165",
    "eingabe": {
     "maId": "m09",
     "datum": "2026-11-29",
@@ -29766,7 +29766,7 @@
      "porte": "fahrgemeinschaftenRepository.fahrerZurueck",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1168",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1174",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -29812,9 +29812,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.stornoKaskade (src/modules/fahrgemeinschaft/repository.js:1390)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.stornoKaskade (src/modules/fahrgemeinschaft/repository.js:1396)",
    "tor": "fahrgemeinschaftenRepository.stornoKaskade",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1390",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1396",
    "eingabe": {
     "datum": "2026-11-29",
     "baustelle": "VT2609-B02 Mannheim",
@@ -29842,7 +29842,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fahrgemeinschaften",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1408"
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1414"
      },
      {
       "was": "état final",
@@ -29859,14 +29859,14 @@
      "porte": "fahrgemeinschaftenRepository.stornoKaskade",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1408",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1414",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fahrgemeinschaften",
-      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1408"
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1414"
      },
      "endzustand": "B06 et B02 sont en Problem : la seconde écriture relit la liste fraîche avant de changer ses statuts, rien n'est perdu"
     }
@@ -29896,9 +29896,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.stornoKaskade (src/modules/fahrgemeinschaft/repository.js:1390)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.stornoKaskade (src/modules/fahrgemeinschaft/repository.js:1396)",
    "tor": "planungRepository.writeWeek",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1390",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1396",
    "eingabe": {
     "tag": "{tag de la semaine du 2026-11-29}",
     "week": "{semaine dépliée avec la Schicht VT2609-B06 du 29.11 en statut Storniert}",
@@ -29909,7 +29909,7 @@
      "filter": {
       "key": "eq.state:fahrgemeinschaften"
      },
-     "quelle": "src/modules/fahrgemeinschaft/repository.js:1408"
+     "quelle": "src/modules/fahrgemeinschaft/repository.js:1414"
     }
    },
    "erwartet": {
@@ -41826,9 +41826,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.fahrerAusgefallen (src/modules/fahrgemeinschaft/repository.js:1122)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.fahrerAusgefallen (src/modules/fahrgemeinschaft/repository.js:1128)",
    "tor": "fahrgemeinschaftenRepository.fahrerAusgefallen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1122",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1128",
    "eingabe": {
     "maId": "m14",
     "datum": "2026-11-29",
@@ -42072,9 +42072,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fgRegelnRepository.setzen (src/modules/fahrgemeinschaft/repository.js:1527)",
+   "herkunft": "src/diagnose/gate-sweep.json#fgRegelnRepository.setzen (src/modules/fahrgemeinschaft/repository.js:1533)",
    "tor": "fgRegelnRepository.setzen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1527",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1533",
    "eingabe": {
     "patch": {
      "zeitToleranzMin": 45,

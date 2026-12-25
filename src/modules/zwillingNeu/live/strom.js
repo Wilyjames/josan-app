@@ -26,7 +26,7 @@ const gleich = (x) => x;
 export function zeileVon(e, tt = gleich) {
   const am = Date.parse(e && e.ts); if (!e || e.id == null || !Number.isFinite(am)) return null; const d = e.details && typeof e.details === "object" && !Array.isArray(e.details) ? e.details : {}, r = e.ref && typeof e.ref === "object" ? e.ref : {};
   const profil = e.rolle ? tt(rolleWort(e.rolle)) : "", konto = werName(wort(e.akteur)) || tt("System"), modul = bereichKanon(e.domaene) || "app";
-  return { id: String(e.id), am, konto, profil: konto === profil ? "" : profil, rolle: e.rolle || "", modul, modulWort: bereichName(modul, tt), aktion: e.aktion || "", was: aktionLabel(e.aktion, tt), sache: wort(bezugText(e)), vorher: wort(e.vorher), nachher: wort(e.nachher),
+  return { id: String(e.id), am, konto, profil: konto === profil ? "" : profil, rolle: e.rolle || "", modul, modulWort: bereichName(modul, tt), aktion: e.aktion || "", was: aktionLabel(e.aktion, tt), sache: wort(bezugText(e)).replace(/^(\d{4})-(\d\d)-(\d\d)$/, "$3.$2.$1"), vorher: wort(e.vorher), nachher: wort(e.nachher),
     folgen: L(d.wirkung).map(wort).filter(Boolean), ok: e.aktion !== "zugriff_verweigert", grund: wort(e.grund), montag: wort(r.weekTag || d.weekTag), bi: Number.isInteger(r.bi) ? r.bi : null, roh: e };
 }
 /** Neue Zeilen dazu, jede einmal, die jüngste oben. Nichts Neues : dieselbe Liste. */
