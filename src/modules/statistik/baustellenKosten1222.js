@@ -60,7 +60,7 @@ const ohneBaustelleCt = (res) => Math.round((+((res && res.summe) || {}).kosten 
 
 /** Keine Schicht wird hier bezahlt gerechnet ; wer krank oder im Urlaub ist, zählt aber wie in der Statistik nicht als Einsatz (sonst bekam seine Baustelle einen Kopf-Tag zu viel Umlage).
  *  25.12.2026 (Z2). Anträge nicht gelesen : das Bild wie ohne die Regel, wie in der Statistik. Kein Betrag einer Person wird gelesen. */
-async function keineArbeit(T, { weeks, ist, heute }) {
+export async function keineArbeit(T = KOSTEN_TUEREN, { weeks, ist, heute }) {
   const [antraege, verwaltung, abschluesse, durchfuehrung] = await Promise.all([oder(() => T.kv("state:antraege", [])), oder(() => T.kv("state:verwaltung", {})), oder(() => T.kv("state:monatsabschluss", {})), oder(() => T.kv("state:durchfuehrung", {}))]);
   const tor = () => false, freigaben = freigabenJeAntrag(verwaltung && verwaltung.urlaubFreigaben), weg = Array.isArray(antraege) ? abwesendBezahltVon({ antraege, freigaben, ...(heute ? { heute } : {}) }) : null; if (!weg) return tor;
   const sofort = abwesendSofortPruefer({ antraege, freigaben, abschluesse, durchfuehrung, ist }), woche = new Map(weeks.filter(Boolean).map((w) => [w.tag, w]));

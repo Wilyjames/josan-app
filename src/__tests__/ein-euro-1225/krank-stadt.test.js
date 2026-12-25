@@ -19,5 +19,6 @@ it("krank : Stadt und Statistik zählen dieselben Schichten und verteilen diesel
   MEM["state:antraege"] = []; const vorher = ohneLohn(await stadt(), true); expect(vorher).toEqual(ohneLohn(await statistik()));
   MEM["state:antraege"] = KRANK; const gerufen = [], jetzt = ohneLohn(await stadt(gerufen), true); expect(jetzt["Bau A"].schichten).toBe(vorher["Bau A"].schichten - 2); expect(jetzt["Bau B"].umlage).not.toBe(vorher["Bau B"].umlage);
   expect(jetzt).toEqual(ohneLohn(await statistik())); expect(gerufen.filter((k) => /lohn/i.test(k))).toEqual([]);
+  const { LESER_FUER_TEST } = await import("../../modules/dokumentation/repository.js"), { rent } = await LESER_FUER_TEST.statistik({ art: "jahr", von: "2026-01-01", bis: "2026-12-31" }, { ohnePaie: true, lohnSumme: false }); expect(Object.fromEntries(rent.zeilen.map((z) => [z.baustelle, { schichten: z.anzahl, umlage: ct(z.pauschalUmlage), rest: ct(z.kosten) - ct(z.lohn) }])), "die Räume der Stadt").toEqual(jetzt);
 });
 it("Anträge nicht gelesen : das Bild bleibt, wie ohne die Regel", async () => { MEM["state:antraege"] = null; expect((await stadt()).find((z) => z.baustelle === "Bau A").anzahl).toBeGreaterThan(0); });
