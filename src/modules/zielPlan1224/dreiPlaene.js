@@ -24,7 +24,7 @@ import { betraegeDarf, betragRolle } from "../v2/ansicht/inverse/reelSchalter.js
 import { mittelImHorizont, echtMitAllem, fahrerVorzug } from "../v2/ansicht/inverse/alleQuellen1224.js";
 import { echteQuellen } from "../v2/ansicht/inverse/kriseReserve1222.js";
 import { funktionsCode, normFunktion } from "../../lib/funktionen.js"; import { kastenZiel } from "./dossierZiel.js"; import { gebrauchtAus, hypothesenLernen } from "./gebraucht.js"; import { montagVon } from "./montag.js"; import { daSatz, nochGesucht, schonDaJeTag } from "./platz.js"; import { wocheEntpacken } from "../v2/ziel/lesen/wocheEntpacken.js"; import { hypothesenMitLehre } from "../../lib/erfahrung/lehreWirkt1224.js"; import { lehreAmOrt } from "../erfahrung/lehreOrt1224.js"; import { stundenZeile } from "./planStunden1225.js";
-import { anfahrtDesPlans } from "./anfahrt.js"; import { uhrVon } from "./uhr.js";
+import { anfahrtDesPlans, spritDesPlans } from "./anfahrt.js"; import { uhrVon } from "./uhr.js";
 import { haeufigsteSchicht } from "../v2/ansicht/inverse/neueBaustelleTermin1224.js";
 import { gesamtRechnen } from "../v2/anschluss/gesamtEcht.js";
 import { plusTage, berlinTeile, schichtSegment, isoWoche, istIsoTag, dauer, stundenText } from "../v2/kern/index.js";
@@ -293,7 +293,7 @@ export function* dreiPlaeneSchritte(stand, { heute, uhrJetzt = uhrVon(heute), zi
     const minuten = neu.filter((e) => ab.has(e.engagementId)).reduce((s, e) => s + serviceMinuten(e), 0);
     return { buchstabe: BUCHSTABEN[i], art: k.art, titel: k.titel, bevorzugt: k.bevorzugt, minuten, stunden: stundenText(minuten), schichten: besetzt, schichtenGefragt: neu.length,
       personen: intern.size, externPosten, nachweisOffen, zustand: v.zustand, widersteht: liste(v.widersteht).length > 0,
-      anfahrt: anfahrtDesPlans(tage, anfahrt),
+      anfahrt: ((a) => (sicht && sicht.betraegeVerborgen ? a : { ...a, sprit: spritDesPlans(a, stand.sd) }))(anfahrtDesPlans(tage, anfahrt)),
       kosten: vSicht.kosten && vSicht.kosten.text ? vSicht.kosten.text : null, betraegeVerborgen: !!(sicht && sicht.betraegeVerborgen),
       mittel: mz, tage, abgedeckt: [...v.abgedeckt], zuteilungen: zt.map((x) => ({ ressourceId: x.ressourceId, engagementId: x.engagementId, segment: { ...x.segment }, rolle: x.rolle })),
       satz: `${stundenText(minuten)} von ${stundenText(gefragt)} besetzt, ${besetzt} von ${neu.length} Schichten mit ganzem Team. ${intern.size} eigene Personen${externPosten ? `, ${externPosten} Posten mit externer Verstärkung` : ""}.` };
@@ -306,7 +306,7 @@ export function* dreiPlaeneSchritte(stand, { heute, uhrJetzt = uhrVon(heute), zi
     nacht: nacht.angespannt ? { text: nacht.text } : null,
     quellenFehlen: Object.entries(rz.zustand.quellen || {}).filter(([, q]) => q !== "gelesen").map(([n]) => n).sort(),
     hinweise: basis ? liste(basis.hinweise) : [],
-    grenzen: [...(typeof anfahrt === "function" ? ["Anfahrt: einfache Strecke von der Startadresse jeder Person zur Baustelle, aus der Entfernungs-Matrix."] : ["Anfahrt: die Entfernungs-Matrix ist hier nicht gelesen."]), "Der Wochenplan bleibt unverändert, bis du einen Plan mit Ja übernimmst."] });
+    grenzen: [...(typeof anfahrt === "function" ? ["Anfahrt: einfache Strecke von der Startadresse jeder Person zur Baustelle, aus der Entfernungs-Matrix. Eine Fahrzeit ist dort nicht gespeichert."] : ["Anfahrt: die Entfernungs-Matrix ist hier nicht gelesen."]), "Der Wochenplan bleibt unverändert, bis du einen Plan mit Ja übernimmst."] });
   };
   const gesehen = new Set(), plaene = [];
   for (const q of quellen) {

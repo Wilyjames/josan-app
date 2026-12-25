@@ -5,6 +5,7 @@
 //  Jamais devinée : une route pas calculée, une adresse absente se disent ; zéro n'est jamais une absence.
 //  `entf(personId)` → { km, grund } ; absente : la matrice n'est pas lue (« nicht gelesen »).
 // ============================================================
+import { betragVorschlag } from "../kraftstoff/logic.js";
 const L = (x) => (Array.isArray(x) ? x : []);
 const zahl = (n) => Math.round(n).toLocaleString("de-DE");
 
@@ -26,6 +27,16 @@ export function anfahrtDesPlans(tage, entf) {
   if (!mit) return { gelesen: true, km: null, weiteste: null, einsaetze, ohne: ohneP.length, grund, text: String(grund).replace(/\.$/, "") };
   return { gelesen: true, km, weiteste, einsaetze, ohne: ohneP.length, grund,
     text: `${zahl(km)}\u00a0km in der Woche · weiteste ${zahl(weiteste)}\u00a0km${ohneP.length ? ` · ${ohneP.length} ohne Strecke` : ""}` };
+}
+
+/**
+ * Der Sprit dazu, hin und zurück, mit LA règle du Kraftstoff (betragVorschlag) und Verbrauch und Preis der Stammdaten. Gerechnet, als führe jede Person selbst : wer mitfährt, spart. Nur mit dem Recht auf Beträge rufen.
+ * @returns null (keine Strecke) oder { euro, text } ; was fehlt, wird genannt, nie angenommen.
+ */
+export function spritDesPlans(a, sd) {
+  if (!a || !a.gelesen || a.km == null) return null; const v = Number(sd && sd.verbrauch), preis = Number(sd && sd.preis);
+  if (!(v > 0) || !(preis > 0)) return { euro: null, text: `Sprit nicht gerechnet: ${!(v > 0) && !(preis > 0) ? "Verbrauch und Preis fehlen" : !(v > 0) ? "Der Verbrauch fehlt" : "Der Preis fehlt"} in den Stammdaten` };
+  const euro = betragVorschlag(a.km * 2, v, preis); return { euro, text: `${a.ohne ? "mindestens" : "etwa"} ${zahl(euro)}\u00a0€ Sprit hin und zurück, wenn jeder selbst fährt` };
 }
 
 /** L'adresse du chantier : celle dite avec le but, sinon celle d'un Kasten qui porte déjà ce chantier dans les semaines lues. */
