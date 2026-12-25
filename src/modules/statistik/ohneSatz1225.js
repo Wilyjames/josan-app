@@ -3,7 +3,7 @@
 //  Wer Stunden hat und keinen Satz, kostet in der Statistik 0 €. Dieselben Personen wie firmenkosten.js#lohnOhneSatz ; hier mit dem Monat, in dem der Satz zuerst fehlt.
 //  Namen sieht nur, wer « Stundenlöhne » im Menü hat. PUR.
 // ============================================================
-import { namensSchluessel } from "../../lib/format.js"; import { ansichtenVon } from "../../lib/roles.js"; import { berlinTag } from "../../lib/dates.js"; import { lohnStamm } from "../../lib/lohn.js"; import { inPeriode } from "./logic.js";
+import { namensSchluessel } from "../../lib/format.js"; import { ansichtenVon } from "../../lib/roles.js"; import { berlinTag } from "../../lib/dates.js"; import { lohnStamm } from "../../lib/lohn.js"; import { inPeriode } from "./logic.js"; import { namenGrund, namenGrundWort } from "./namenGrund1225.js";
 
 const MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
 const tagVon = (d) => (d instanceof Date ? berlinTag(d) : String(d || "").slice(0, 10));
@@ -14,12 +14,12 @@ export function ohneSatzDinge({ geld, sd, drole, periode, anker }) {
   if (!namenSichtbar(drole) || !geld) return null; const net = geld.netBy || {}, rate = geld.rateBy || {}, je = new Map();
   for (const e of geld.all || []) {
     if (!e || !(+net[e.id] > 0) || +rate[e.id] > 0 || !inPeriode(e.date || e.datum, periode, anker)) continue;
-    const k = namensSchluessel(e.name), t = tagVon(e.date || e.datum), x = je.get(k); if (!x) je.set(k, { name: e.name, tag: t, n: 1 }); else { x.n += 1; if (t < x.tag) x.tag = t; }
+    const k = namensSchluessel(e.name), t = tagVon(e.date || e.datum), x = je.get(k); if (!x) je.set(k, { name: e.name, maId: e.maId || null, tag: t, n: 1 }); else { x.n += 1; if (t < x.tag) x.tag = t; }
   }
   const l = [...je].map(([k, x]) => {
     const st = lohnStamm(sd, x.name), ma = st && st.ma, m = x.tag.slice(0, 7);
     return ma && !st.ausgeschieden ? { id: `lohnschritt:satz:${ma.id}:${m}-01`, name: ma.name || x.name, grund: "Stundensatz fehlt", hinweis: `seit ${MONATE[+m.slice(5) - 1]} ${m.slice(0, 4)}`, n: x.n }
-      : { id: `lohnschritt:satzperson:${k}`, name: x.name, grund: "Stundensatz fehlt", hinweis: ma ? "nicht mehr im Personal" : "steht nicht im Personal", n: x.n };
+      : { id: `lohnschritt:satzperson:${k}`, name: x.name, grund: "Stundensatz fehlt", hinweis: ma ? "nicht mehr im Personal" : namenGrundWort(namenGrund(sd, x.name, x.maId)), n: x.n };
   });
   return l.length ? l.sort((a, b) => b.n - a.n || a.name.localeCompare(b.name, "de")).map(({ n: _n, ...d }) => d) : null;
 }
