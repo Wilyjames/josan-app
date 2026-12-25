@@ -4,7 +4,7 @@ import { hatRecht } from "../../../../rechte.js";
 import { istMedizinisch } from "../../../../../modules/verwaltung/logic.js";
 import { darfKrankZahl } from "./mehrLohn.js"; import { freieNachweise } from "./nachweise1224.js";
 import { montagVon, satz, zahlWort, txt, liste, lebt, datum, tagWort, spanne, plusTage, beruehrt, inZeit, einmal, nameVon, aktive, schichtenIn, leerImFeld, siehtNicht, uhr, zahl } from "../werkzeug.js";
-import { zweiZeiten, zeitDer, schwelle, erfuellt, schwelleWort, leuteDer, wortlaut, tage, jeName } from "./abfrage1224.js";
+import { flachWorte } from "../../../themaWahl1224.js"; import { zweiZeiten, zeitDer, schwelle, erfuellt, schwelleWort, leuteDer, wortlaut, tage, jeName } from "./abfrage1224.js";
 
 const STAMM = { view: "stamm" }, DOK = { view: "dokumente" }, ABW = { view: "abwesenheiten" }, ANTR = { view: "antr" }, PLAN = { view: "plan" };
 const SPRACHE = { de: "Deutsch", fr: "Französisch", tr: "Türkisch", en: "Englisch", pl: "Polnisch", ro: "Rumänisch" };
@@ -149,7 +149,7 @@ export const LEUTE = {
   "pers-f36": { titel: "Schulungen", quelle: "Verwaltung (Schulungen)", ansicht: "schulungen", mehrere: true, braucht: ["verwaltung", "stammdaten"], leser: schulungen },
   "pers-f37": { titel: "Unterweisungen", quelle: "Verwaltung (Schulungen und Dokumente)", ansicht: "schulungen", mehrere: true, braucht: ["verwaltung", "stammdaten"], leser: unterweisung },
   "plan-f43": { titel: "Ruhezeit einer Person", quelle: "Wochenplan", ansicht: "plan", mehrere: true, braucht: ["plan"], leser: ruhe },
-  "plan-f40": { titel: "Schichten und Stunden", quelle: "Wochenplan", ansicht: "plan", mehrere: true, braucht: ["plan"], leser: schichten },
+  "plan-f40": { titel: "Schichten und Stunden", quelle: "Wochenplan", ansicht: "plan", mehrere: true, mehrereOrte: true, braucht: ["plan"], leser: schichten },
 };
 
 // ---- les Schichten : compter, additionner, classer, un seuil, jour ou nuit
@@ -162,10 +162,21 @@ function schichten(x) {
     const std = (n) => `${zahl(n, Number.isInteger(n) ? 0 : 1)} Stunden`, passt = (e) => (!F || txt(e.funktion).startsWith(F)) && (!x.f.baustelle || txt(e.baustelle).toLowerCase() === x.f.baustelle.toLowerCase()) && (!wer.length || wer.some((m) => gleicherName(e.name, m.name))), S = Z2.map((p) => { const l = p.bis < p.von ? [] : schichtenIn(x, p).filter(passt); return { p, n: l.length, h: l.reduce((s, e) => s + stundenVon(e), 0) }; }), nurS = !/ stunden| std/.test(t), w = nurS ? S.map((k) => k.n) : S.map((k) => k.h), d = Math.round((w[1] - w[0]) * 10) / 10, sag = (n) => (nurS ? zahlWort(n, "Schicht", "Schichten") : std(n)), wo2 = [wer.map((m) => txt(m.name)).join(" und "), x.f.baustelle || "", F ? `Funktion ${F}` : ""].filter(Boolean).join(", ");
     return satz(`${wo2 ? `${wo2}: ` : ""}${S[0].p.wort} ${sag(w[0])}, ${S[1].p.wort} ${sag(w[1])}. ${d ? `Das sind ${sag(Math.abs(d))} ${d > 0 ? "mehr" : "weniger"}.` : "Das ist gleich viel."}`, S.map((k) => ({ text: `${k.p.wort}: ${zahlWort(k.n, "Schicht", "Schichten")}, ${std(k.h)}`, ziel: PLAN })), { ziel: PLAN, grenze: `Aus dem Wochenplan, ohne Pausen.${ungeladen(x, Z2[0])}` });
   }
+  const wOrt = t.split(" "), orte2 = [...new Set([...Object.keys(x.sd.baustellenAdr || {}), ...schichtenIn(x, z).map((e) => txt(e.baustelle))])].filter((b) => { const k = flachWorte(b).split(" ").filter((w) => w.length > 4 && !/^(?:strecke|tunnel|bahnhof|baustelle)$/.test(w)); return k.length && k.every((w) => wOrt.includes(w)); });
+  if (orte2.length > 1 && orte2.length < 5) {   // zwei Baustellen nebeneinander : « Probeheim gegen Testdorf »
+    const std2 = (n) => `${zahl(n, Number.isInteger(n) ? 0 : 1)} Stunden`, r = orte2.map((o) => { const l = schichtenIn(x, z).filter((e) => txt(e.baustelle) === o && (!wer.length || wer.some((m) => gleicherName(e.name, m.name)))); return { o, n: l.length, h: l.reduce((s, e) => s + stundenVon(e), 0) }; }).sort((a, b) => b.h - a.h || a.o.localeCompare(b.o)), d = Math.round((r[0].h - r[1].h) * 10) / 10;
+    return satz(`${z.wort}: ${d ? `Mehr Stunden auf ${r[0].o}: ${std2(r[0].h)}, auf ${r[1].o} ${std2(r[1].h)}` : `Gleich viel auf ${r[0].o} und ${r[1].o}, je ${std2(r[0].h)}`}.`, r.map((e) => ({ text: `${e.o}: ${std2(e.h)} in ${zahlWort(e.n, "Schicht", "Schichten")}`, ziel: PLAN })), { ziel: PLAN, grenze: `Aus dem Wochenplan, ohne Pausen.${ungeladen(x, z)}` });
+  }
   if (z.bisJetzt) { z.bis = plusTage(x.heute, -1); z.wort = z.wort.replace(/, bis heute$/, ", bis gestern"); }   // wie plan-f11 : eine Schicht von heute zählt, wenn sie vorbei ist
   const E = schichtenIn(x, z).filter((e) => (!F || txt(e.funktion).startsWith(F)) && (!x.f.baustelle || txt(e.baustelle).toLowerCase() === x.f.baustelle.toLowerCase()) && (!wer.length || wer.some((m) => gleicherName(e.name, m.name)))).map((e) => ({ ...e, h: stundenVon(e), nacht: istNacht(e), we: [0, 6].includes(new Date(`${e.iso}T12:00:00`).getDay()) }));
   const wo = [wer.length ? wer.map((m) => txt(m.name)).join(" und ") : "", x.f.baustelle || "", F ? `Funktion ${F}` : "", z.wort].filter(Boolean).join(", "), grenze = `Aus dem Wochenplan, ohne Pausen${z.bis > x.heute ? ", geplante Schichten zählen mit" : ""}.${ungeladen(x, z)}`, ende = { ziel: PLAN, max: 30, grenze }, H = (l) => l.reduce((s, e) => s + e.h, 0), std = (n) => `${zahl(n, Number.isInteger(n) ? 0 : 1)} Stunden`;
+  const zaehl = schwelle(x); if (zaehl && !wer.length && / (?:\d+|\w+) (?:geplanten? |eingetragenen? )?schichten/.test(t) && !/ stunden/.test(t)) {   // Z0 25.12 : « weniger als vier Schichten » zählt Schichten, und wer keine hat, zählt mit
+    const N = new Map(aktive(x).map((m) => [txt(m.name), 0])); for (const e of E) { const k = [...N.keys()].find((n) => gleicherName(n, e.name)) || txt(e.name); N.set(k, (N.get(k) || 0) + 1); }
+    const r = [...N].map(([name, n]) => ({ name, n })).filter((e) => erfuellt(zaehl, e.n) && (e.n > 0 || !x.f.baustelle)).sort((a, b) => (zaehl.op === "<" ? a.n - b.n : b.n - a.n) || a.name.localeCompare(b.name)), sw = `${schwelleWort(zaehl, zaehl.zahl === 1 ? "Schicht" : "Schichten")}`;
+    return satz(r.length ? `${wo}: ${zahlWort(r.length, "Person hat", "Personen haben")} ${sw}.` : `${wo}: Niemand hat ${sw}.`, r.map((e) => ({ text: `${e.name}: ${e.n ? zahlWort(e.n, "Schicht", "Schichten") : "keine Schicht"}`, ziel: PLAN })), { ...ende, grenze: `${grenze} Wer im Urlaub oder krank ist, steht auch hier.` });
+  }
   if (!E.length) return satz(`${wo}: Es steht keine Schicht im Plan.`, [], { ziel: PLAN });
+  if (/ (?:schichtdauer|schichtlange)| (?:dauert|dauern|lang|lange) /.test(t) && / schicht/.test(t) && !schwelle(x)) { const h = E.filter((e) => e.h > 0), kurz = Math.min(...h.map((e) => e.h)), lang = Math.max(...h.map((e) => e.h)); return satz(h.length ? `${wo}: Eine Schicht dauert im Schnitt ${std(Math.round((H(h) / h.length) * 10) / 10)}.` : `${wo}: Bei keiner Schicht steht die Uhrzeit.`, h.length ? [{ text: `Gezählt: ${zahlWort(h.length, "Schicht", "Schichten")}, von ${std(kurz)} bis ${std(lang)}`, ziel: PLAN }] : [], ende); }
   if (/ schnitt|durchschnitt/.test(t)) { const jeTag = new Map(); for (const e of E) jeTag.set(e.iso, (jeTag.get(e.iso) || new Set()).add(txt(e.name))); const n = [...jeTag.values()].reduce((s, k) => s + k.size, 0) / jeTag.size; return satz(`${wo}: Im Schnitt ${zahl(n, 1)} Personen am Tag.`, [{ text: `${zahlWort(jeTag.size, "Tag", "Tage")} mit Schichten`, ziel: PLAN }], ende); }
   if (/ prozent| anteil/.test(t)) { const w = / wochenende/.test(t) ? ["am Wochenende", (e) => e.we] : ["in der Nacht", (e) => e.nacht], h = H(E.filter(w[1])); return satz(`${wo}: ${zahl((h / (H(E) || 1)) * 100, 0)} Prozent der Stunden sind ${w[0]}, ${std(h)} von ${std(H(E))}.`, [], { ...ende, grenze: `${grenze} Eine Nachtschicht zählt mit allen ihren Stunden.` }); }
   const s = schwelle(x);

@@ -64,6 +64,7 @@ const SO_FRAGT_MAN = {
   "sm-f14": ["Was lief beim letzten Mal in Bahnhof Muster schief?"],
   "sm-f15": ["Welche Fälle sind nicht beurteilbar?"],
   "sm-f16": ["Wie war die letzte Audit-Probe?"],
+  "sm-f17": ["Was muss ich freigeben?", "Welche Freigaben warten auf mich?"],
   "zw-f1": ["Was wartet auf mein Ja?"],
   "zw-f2": ["Was hat der Zwilling heute getan?"],
   "zw-f3": ["Was tut der Zwilling gerade von allein?"],
