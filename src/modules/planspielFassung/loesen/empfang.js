@@ -14,8 +14,10 @@ import { schrittWort } from "../../../lib/zwilling/loesen/beweis.js";
 import { erinnertLesen } from "../../../lib/zwilling/loesen/erinnern.js";
 import { pfad as adresseVon, schirmName } from "../direkt/gesten/tabelle.js";
 import { schalterAn } from "../../../lib/schalterKarte.js";
+import { fristText } from "../../../lib/zwilling/dossierLoesungen1225.js";
 
-export const AN_MARKE = "josan-planspiel-loesen-an", ARTEN = Object.freeze(["loesung-lesen", "loesung-wahl", "loesung-tun", "loesung-zurueck", "loesung-nachlesen", "loesung-zurueck-geht"]);
+export const AN_MARKE = "josan-planspiel-loesen-an", ARTEN = Object.freeze(["loesung-lesen", "loesung-wahl", "loesung-tun", "loesung-zurueck", "loesung-nachlesen", "dossier-lesen", "loesung-zurueck-geht"]);
+const dossierAn = () => { try { return schalterAn("zwilling:dossier_1225") === true; } catch { return false; } }, rechner = () => import("../../zwillingFolgen/dossierRechnen.js");
 export const loestAn = (an = schalterAn) => { try { return an(LOEST_SCHALTER) === true; } catch { return false; } };
 const TAKT = 20000, MERKEN = 200, txt = (v, n = 80) => (typeof v === "string" || typeof v === "number" ? String(v).slice(0, n) : "");
 
@@ -23,7 +25,7 @@ const TAKT = 20000, MERKEN = 200, txt = (v, n = 80) => (typeof v === "string" ||
 const oeffnenVon = (o) => { const pfad = o && adresseVon(o.view); return pfad ? { oeffnen: { text: txt(o.text), pfad, schirm: schirmName(o.view), seg: txt(o.lohnSeg) || null, anker: txt(o.anker) || null, monat: txt(o.monat, 7) || null } } : {}; };
 
 /** @param sag (message) → la page ; les autres pièces : les vraies, ou celles d'un banc */
-export function empfangNeu({ wer = werJetzt, tun = ausfuehren, zurueck = zuruecknehmen, kann = kannZurueck, wahl = wahlLesen, wissen = wissenLesen, machbar = machbarLesen, erinnert = erinnertLesen, beweis = beweisStarten, darf = () => darfPlanspiel("lesen") } = {}) {
+export function empfangNeu({ wer = werJetzt, tun = ausfuehren, zurueck = zuruecknehmen, kann = kannZurueck, wahl = wahlLesen, wissen = wissenLesen, machbar = machbarLesen, erinnert = erinnertLesen, beweis = beweisStarten, darf = () => darfPlanspiel("lesen"), dossier = dossierAn, rechnen = rechner } = {}) {
   const BLICK = new Map();   // nr de l'appui → la relecture en cours (beweis-lauf.js, clé zwilling:dossier_1225)
   const LAUF = new Map();   // nr de l'appui → { zurueck, getan } : le retour reste ici, la page n'en connaît que l'existence
   return async function annehmen(d, sag) {
@@ -35,6 +37,13 @@ export function empfangNeu({ wer = werJetzt, tun = ausfuehren, zurueck = zurueck
     if (d.art === "loesung-zurueck") {
       const x = LAUF.get(txt(d.von)); if (!x) return nein("Das lässt sich von hier nicht mehr zurücknehmen."); LAUF.delete(txt(d.von));
       const r = await zurueck(x.zurueck, x.getan, w); if (!r.ok) LAUF.set(txt(d.von), x); else { const b = BLICK.get(txt(d.von)); BLICK.delete(txt(d.von)); if (b) b.aus(); } return m("loesung-stand", { ok: r.ok, getan: r.getan, nicht: r.nicht, text: r.text, namen: [], zurueck: false, zurueckgenommen: r.ok });
+    }
+    // 25.12. (zwilling:dossier_1225) : V1, V5 et la Machbarkeit, les mêmes que chez Wily. Clé éteinte, ou rien à juger : `da: false`, la page garde ce qu'elle a. Une lecture ratée se dit, jamais « Bereit ».
+    if (d.art === "dossier-lesen") {
+      const stand = (x) => m("dossier-stand", { ursache, da: false, fertig: true, loesungen: [], frist: "", machbar: null, ...x }); if (!dossier() || !Object.hasOwn(URSACHEN, ursache) || !dinge.length) return stand({});
+      try { const R = await rechnen(); if (d.neu === true) await R.dossierNeuLesen(); const teil = (r, fertig) => stand({ da: true, fertig, loesungen: r.dossier.loesungen, frist: fristText(r.dossier.frist), machbar: r.machbar });
+        const r = await R.dossierRechnen({ art: ursache, dinge }, { wer: w, zeigen: (x) => { if (!x.machbar) teil(x, false); } }); return r ? teil(r, true) : stand({});
+      } catch (e) { console.warn("[dossier]", e && e.message); return stand({ fehler: "Die Prüfung ist gerade nicht gelesen." }); }
     }
     if (!Object.hasOwn(URSACHEN, ursache) || !dinge.length) return d.art === "loesung-lesen" ? m("loesung-knoepfe", { ursache, knoepfe: [], zeilen: {} }) : nein("Diese Sache ist nicht bekannt. Es wurde nichts geändert.");
     if (d.art === "loesung-lesen") {

@@ -8,7 +8,7 @@ const flach = (t) => String(t == null ? "" : t).toLowerCase().replace(/ä/g, "ae
 const SACHE = /^(?:kunden?|funktion|baustell|fahrzeug|projekt|mitarbeit|person|nachweis|dokument|material|stunden|zeiten|schein|auftrag|schicht|gegen|laufend|offene|wartet|geschaeft|daten|aender|bestand|kette|stand|stundenzettel|fehlend|ereignis)/;
 const stamm = (w) => w.replace(/(?:en|er|es|e|n|s)$/u, "");
 /** A5 25.12 : dasselbe Thema mit anderen Worten (« handy nummer » → Telefonnummer, « g25 läuft ab » → Nachweise, « wer hat den Kleinwagen » → Wer fährt was). */
-const GESAGT = [[/^telefonnummer/, /\b(?:handy\w*|telefon\w*|nummer|erreich\w*)\b/], [/^aenderungen/, /\bgeaendert\b|\baenderung\w*\b/], [/^nachweise/, /\b(?:g ?\d\d|sakra|schein\w*|\w+schein|ausweis|tauglich\w*|unterweisung\w*|laeuft\b.*\bab|abgelaufen)\b/],
+const GESAGT = [[/schutzausruest/, /\b(?:\w*(?:jacken?|helme?|schuhe?|handschuhe?|westen?|hosen?|stiefel|brillen?)|psa)\b/], [/^telefonnummer/, /\b(?:handy\w*|telefon\w*|nummer|erreich\w*)\b/], [/^aenderungen/, /\bgeaendert\b|\baenderung\w*\b/], [/^nachweise/, /\b(?:g ?\d\d|sakra|schein\w*|\w+schein|ausweis|tauglich\w*|unterweisung\w*|laeuft\b.*\bab|abgelaufen)\b/],
   [/lohn|loehne|verdien|gehalt|stundensaetz|^abrechnung/, /\b(?:verdien\w*|lohn\w*|loehne\w*|gehalt\w*|gehaelter\w*|brutto|netto|stundens\w+)\b/], [/unfa(?:e)?ll/, /\bunfa\w*\b|\bverletz\w*\b/], [/^wer faehrt was/, /\bwer (?:hat|faehrt)\b.*\b(?:kleinwagen|kombi|bus|sprinter|transporter|wagen|auto|den|das)\b|\b(?:kleinwagen|kombi|bus|sprinter|transporter|wagen|auto)\b.*\bwer (?:hat|faehrt)\b/]];
 /** Nennt der Satz das Thema selbst (« Resturlaub », « Arbeitsunfälle », « Führerscheine ») ? */
 export function themaGenannt(satz, titel) {
@@ -19,19 +19,21 @@ export function themaGenannt(satz, titel) {
 /** Der Titel ist ein Wort des Hauses (« Abrechnung in Zahlen »), niemand sagt ihn. Diese Wörter nennen das Thema wirklich (Z0, 25.12. : « was verdient Linus » hieß « nicht verstanden », statt zu sagen, wer es weiß). */
 const FELD = [
   [/^lohn-/, /\b(\w*verdien\w*|lohn\w*|gehalt\w*|vorschuss\w*|vorschuess\w*|abrechnung\w*|stundensatz\w*|stundenlohn\w*|zuschlag\w*|azk|(?:euro|mehr) (?:pro|je|die) stunde|die stunde|(?:en|in) d[re]r? ston?d|auszahl\w*|brutto|netto|bekommt|kriegt|kricht)\b/],
-  [/^(?:fz|fg)-/, /\b(tuev|tuv|hu|bus|busse|kombi|wagen|auto|autos|kastenwagen|kleinwagen|fahrzeug\w*|werkstatt|reifen|kennzeichen|fuehrerschein\w*|adac|versicher\w*|fahrer|faehrt|mitfahr\w*|xx ue)\b/],
+  [/^(?:fz|fg)-/, /\b(tuev|tuv|hu|bus|busse|kombi|wagen|auto|autos|kastenwagen|kleinwagen|fahrzeug\w*|werkstatt|reifen|kennzeichen|fuehrerschein\w*|adac|versicher\w*|fahrer|faehrt|mitfahr\w*|xx ue)\b|\bnimmt\b.*\bmit\b/],
   [/^fuel-/, /\b(tank\w*|getankt|vertankt|sprit\w*|diesel|benzin|liter|kraftstoff\w*|quittung\w*)\b/],
   [/^(?:pers-f(?:5|7|19|32)|plan-f8|koo-f4)$/, /\b(url[au]+b\w*|resturlaub|krank\w*|frei|abwesen\w*|fehlt|fehlen|ferien|antra?e?g\w*)\b/],
-  [/^pers-f(?:1|3|4|1[0-3]|31|37)$|^dok-f(?:1|2|20)$/, /\b(g ?25|g ?41|schein|scheine|ausweis\w*|nachweis\w*|unterweis\w*|untersuchung\w*|qualifik\w*|zertifik\w*|telefon\w*|handy\w*|nummer|adresse|schuhgroesse|stiefel|psa|helm|jacke|vertrag\w*|akte|papiere)\b/],
+  [/^pers-f(?:1|3|4|1[0-3]|31|37)$|^dok-f(?:1|2|20)$/, /\b(g ?25|g ?41|schein|scheine|ausweis\w*|nachweis\w*|unterweis\w*|untersuchung\w*|qualifik\w*|zertifik\w*|telefon\w*|handy\w*|nummer|adresse|schuhgroesse|stiefel|psa|helm|jacke|vertrag\w*|akte|papiere?|unterlagen)\b/],
   [/^pers-f(?:1[5-8]|2\d|30|35)$/, /\b(vertrag\w*|wochenstunden|geburtstag\w*|steuerklasse|eintritt\w*|ausgetreten|angefangen|bei uns|neue? (?:mitarbeiter|leute)|probezeit|befristet\w*|personalnummer)\b/],
   [/^pers-f(?:17|38)$/, /\b(\w*jacken?|helme?|\w*schuhe|stiefel|psa|schutzkleidung|arbeitskleidung|handschuh\w*|\w*weste\w*|groessen?)\b/],
-  [/^pers-f(?:1|2|4|12|31)$/, /\b(sipo|buep|bup|hbuep|sakra|sas|hib|bahnerder|planbar|einsetzbar|(?:kann|darf|hat) .*\b(?:machen|arbeiten|uebernehmen))\b/],
+  [/^pers-f(?:1|2|4|12|31)$/, /\b(erste hilfe|ersthelfer|sipo|buep|bup|hbuep|sakra|sas|hib|bahnerder|planbar|einsetzbar|(?:kann|darf|hat) .*\b(?:machen|arbeiten|uebernehmen))\b/],
   [/^plan-f22$/, /\b(gekommen|erschienen|aufgetaucht|angetreten|gemeldet|vor ort)\b/],
   [/^unt-/, /\b(schlaf\w*|schlaeft|penn\w*|bett|betten|zimmer|wohn\w*|pension|haus|hotel|unterkunft|unterkuenfte|quartier|miete|vermieter|schluessel)\b/],
-  [/^mat-/, /\b(lager\w*|bestand|material\w*|handlampe\w*|warnleuchte\w*|absperr\w*|gitter|baken|geraet\w*|mindestbestand|inventur|ausgegeben|bestell\w*|artikel)\b/],
+  [/^mat-/, /\b(lager\w*|bestand|material\w*|handlampe\w*|warnleuchte\w*|absperr\w*|gitter|baken|geraet\w*|mindestbestand|inventur|ausgegeben|\w*bestell\w*|artikel|warnleucht\w*|\w*bagger|lichtmast)\b/],
   [/^ln-/, /\b(lns?|leistungsnachweis\w*|unterschr\w*|unterzeichn\w*)\b/],
   [/^wi-/, /\b(umsatz\w*|gewinn\w*|marge\w*|rechnung\w*|bezahlt|gezahlt|mahnung\w*|minus|plus|erloes\w*|deckungsbeitrag|haengen geblieben)\b/],
   [/^pro-/, /\b(projekt\w*|budget\w*|nachtrag\w*|nachtraege|soll|lv|a ?\d{3,5}|p ?\d{3,5})\b/],
+  [/^(?:plan-f(?:4|13|27))$/, /\b(schicht\w*|einsatz|einsaetze|abgesagt|bestaetigt)\b/],
+  [/^sys-/, /\b(doppelt\w*|rechte?|rolle|konto|konten|angemeldet|eingeloggt|system\w*)\b/],
   [/^(?:dok-f3|plan-f10|koo-f7)$/, /\b(geaendert|geloescht|aenderung\w*|verlauf|wer hat)\b/],
   [/^qm-/, /\b(abweichung\w*|massnahme\w*|unfa\w*|audit\w*|maengel|mangel|pruefung\w*|kontrolle\w*|reklamation\w*)\b/],
 ];

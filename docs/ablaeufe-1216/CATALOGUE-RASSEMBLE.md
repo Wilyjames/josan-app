@@ -9,13 +9,13 @@ Dissections rassemblées : **D1, D2, D3, D4, D5, D6**. Pas encore livrées : auc
 |  | nombre |
 |---|---|
 | gestes des dissections (ids uniques) | 1804 |
-| Schritte du catalogue (un geste = un Schritt) | 1377 |
-| … dont tirés d'une dissection | 1332 |
-| … dont tirés du scan | 45 |
+| Schritte du catalogue (un geste = un Schritt) | 1380 |
+| … dont tirés d'une dissection | 1329 |
+| … dont tirés du scan | 51 |
 | Schritte de paie (titre seul, gris) | 16 |
-| Abläufe (un profil chacun) | 534 |
+| Abläufe (un profil chacun) | 539 |
 | gestes du système (pas un Schritt) | 196 |
-| gestes sans écran de l'app (pas un Schritt) | 259 |
+| gestes sans écran de l'app (pas un Schritt) | 262 |
 | préférences d'appareil (techniques, pas un Schritt) | 1 |
 | reprises d'un geste par un second Ablauf (citées, pas recopiées) | 176 |
 
@@ -26,19 +26,19 @@ Dissections rassemblées : **D1, D2, D3, D4, D5, D6**. Pas encore livrées : auc
 | master | 17 | 9 |
 | chefin | 138 | 70 |
 | teamleiter | 80 | 30 |
-| einsatzleiter | 370 | 145 |
+| einsatzleiter | 371 | 146 |
 | statistiker | 27 | 9 |
-| kraftstoff | 55 | 12 |
+| kraftstoff | 57 | 13 |
 | fuhrpark | 25 | 5 |
 | verwaltung | 139 | 59 |
 | lohn | 16 | 9 |
-| material | 49 | 11 |
+| material | 47 | 12 |
 | lnb | 82 | 26 |
 | projektmanager | 40 | 14 |
-| unterkunft | 49 | 10 |
+| unterkunft | 50 | 11 |
 | fahrgemeinschaft | 22 | 6 |
 | qm | 31 | 13 |
-| mitarbeiter | 246 | 99 |
+| mitarbeiter | 247 | 100 |
 | jedes | 7 | 7 |
 
 ## Par source
@@ -47,17 +47,17 @@ Dissections rassemblées : **D1, D2, D3, D4, D5, D6**. Pas encore livrées : auc
 |---|---|
 | D1 | 459 |
 | D2 | 225 |
-| D3 | 212 |
-| D4 | 378 |
+| D3 | 208 |
+| D4 | 379 |
 | D5 | 57 |
 | D6 | 1 |
-| scanner | 45 |
+| scanner | 51 |
 
 ## Écarts scanner ↔ dissections (tranchés)
 
-Le scan voit 454 gestes. **371** sont repris par une dissection (une ligne de leur fonction est citée).
+Le scan voit 457 gestes. **370** sont repris par une dissection (une ligne de leur fonction est citée).
 
-### Du scan, classés techniques ou lectures par une dissection : 38 — TRANCHÉ : hors catalogue (la dissection a lu le code et dit pourquoi)
+### Du scan, classés techniques ou lectures par une dissection : 36 — TRANCHÉ : hors catalogue (la dissection a lu le code et dit pourquoi)
 
 | geste du scan | fonction | dissection | raison de la dissection |
 |---|---|---|---|
@@ -65,15 +65,14 @@ Le scan voit 454 gestes. **371** sont repris par une dissection (une ligne de le
 | `src/legacy/App.jsx:2086` | setAnwesen | D1 | setter state:anwesen (unitaire → zeitbefundRepository ; sinon spiegelSchreiben) — geste chez l'appelant |
 | `src/modules/anschlaege/repository.js:441` | migriereVomLegacy | D2 | Migration unique et idempotente de state:brett/state:brettack vers les Anschläge au démarrage (src/legacy/App.jsx:1517 bootVorab, après le profil par aufAkteur l.465) avec Verlauf legacy_migriert : a… |
 | `src/modules/antraege/repository.js:1248` | antragLoeschen | D4 | porte sans appelant : aucun écran n'appelle sa.antragLoeschen (git grep) — écriture morte, la corbeille ne se remplit jamais |
-| `src/modules/antraege/repository.js:1833` | seedeDemoSonstigeAntraege | D4 | semis démo de state:sonstige_antraege (src/legacy/App.jsx:1475 et :3011, mode démo seulement) |
-| `src/modules/bestaetigung/repository.js:1118` | vor | D1 | semis démo (seedeDemoBestaetigung) : conf2, warueck, planungsfaelle, erinner |
+| `src/modules/bestaetigung/repository.js:1126` | vor | D1 | semis démo (seedeDemoBestaetigung) : conf2, warueck, planungsfaelle, erinner |
 | `src/modules/dateien/repository.js:743` | seedeDemoDateien | D4 | seedeDemoDateien : binaires, photos et statuts de DÉMO (idempotent), pas un geste métier. |
 | `src/modules/datencenter/registerRepository.js:230` | ablegen | D4 | porte partagée du registre ; son seul appelant d'app est hors lot (src/modules/projektierung/ablage.js:264) |
 | `src/modules/einsatzsteuerung/repository.js:255` | entfernenWo | D1 | démo/prüfdaten : purge du semis (faelleRepository.entfernenWo, distanzRepository.entfernenWo : seuls appelants) (mot tapé PURGIEREN), master seul |
 | `src/modules/einsatzsteuerung/repository.js:432` | entfernenWo | D1 | démo/prüfdaten : purge du semis (faelleRepository.entfernenWo, distanzRepository.entfernenWo : seuls appelants) (mot tapé PURGIEREN), master seul |
 | `src/modules/einsatzsteuerung/saat.js:626` | personalakteSaen | D1 | démo/prüfdaten : pièce Personalakte au format ancien (semis/purge), master seul |
 | `src/modules/einsatzsteuerung/saat.js:644` | personalaktePurgieren | D1 | démo/prüfdaten : pièce Personalakte au format ancien (semis/purge), master seul |
-| `src/modules/koordination/repository.js:2089` | vor | D1 | démo : seedeDemoKoordination écrit les todos/ziele/berichte de démonstration (App.jsx:1473/3009) |
+| `src/modules/koordination/repository.js:2092` | vor | D1 | démo : seedeDemoKoordination écrit les todos/ziele/berichte de démonstration (App.jsx:1473/3009) |
 | `src/modules/ln/kanalRepository.js:184` | alsGelesen | D2 | Marque « lu » (gelesenVon) à l'ouverture du canal : alimente le badge non-lus, préférence d'affichage par lecteur. |
 | `src/modules/ln/klaerung.js:67` | fragen | D2 | Écriture de state:lnklaerung et Verlauf klaerung_gefragt : porte du geste ln.klaerungFragen (lot ln1, EintragKarte.jsx:287). |
 | `src/modules/ln/klaerung.js:117` | antworten | D2 | Écriture de la réponse et Verlauf klaerung_beantwortet : porte du geste durchfuehrung.klaerungAntworten (Einsatzleitung, DurchfuehrungBoard), garde torWache je antworten → durchfuehrung (klaerung.js:… |
@@ -86,7 +85,6 @@ Le scan voit 454 gestes. **371** sont repris par une dissection (une ligne de le
 | `src/modules/notifications/repository.js:899` | schreiben | D4 |  |
 | `src/modules/notifications/repository.js:977` | schreiben | D4 |  |
 | `src/modules/notifications/repository.js:1038` | schreiben | D4 |  |
-| `src/modules/notifications/repository.js:2525` | senden | D4 |  |
 | `src/modules/projekte/repository.js:381` | aendern | D2 | aendern(id, patch) : porte partagée de state:projekte (patch fonction de l'état relu, refus des prix/Soll < 0, rien si identique, Verlauf projekt_geaendert l.400). Les gestes sont chez les appelants … |
 | `src/modules/projektierung/repository.js:311` | speichern | D2 | Porte speichern partagée (sSet dossier puis index, logEreignis Verlauf projektierung) ; le geste est chez l'appelant projektierung.dossierSpeichern (lot projektierung2, ProjektierungBereich.jsx:290).… |
 | `src/modules/projektierung/repository.js:367` | loeschen | D2 | Porte loeschen partagée (dossier vidé puis index) ; geste chez l'appelant projektierung.dossierLoeschen (lot projektierung2, ProjektierungBereich.jsx:716). |
@@ -100,7 +98,7 @@ Le scan voit 454 gestes. **371** sont repris par une dissection (une ligne de le
 | `src/modules/tagesbericht/repository.js:327` | meinZwillingProfilLesen | D2 | zwilling_mein_zwilling_spiegeln (supabase/migrations/20261213731000_q2_mein_zwilling_profil.sql:267) : miroir des faits (zwilling_fakten) juste avant la lecture de Mein Zwilling — projection techniqu… |
 | `src/modules/tagesbericht/repository.js:337` | auftragUebernehmen | D2 | Porte partagée des Aufträge (tagesbericht_auftrag_anlegen / _uebernehmen) : les gestes sont chez les appelants du lot tagesbericht1 — tagesbericht.auftragSenden (auftragDienst.js:64-65), tagesbericht… |
 
-### Du scan, dans le périmètre d'une dissection livrée mais absents d'elle : 8 — TRANCHÉ : gardés tels que le scan les donne (quelle « scanner »), rien ne se perd
+### Du scan, dans le périmètre d'une dissection livrée mais absents d'elle : 14 — TRANCHÉ : gardés tels que le scan les donne (quelle « scanner »), rien ne se perd
 
 | geste du scan | fonction | écran | profil (scan) | dissection |
 |---|---|---|---|---|
@@ -110,7 +108,13 @@ Le scan voit 454 gestes. **371** sont repris par une dissection (une ligne de le
 | `src/lib/ketten/repository.js:836` | starten | `src/modules/ketten/components/ErsatzKetteHost.jsx:279` | einsatzleiter | D5 |
 | `src/lib/ketten/repository.js:969` | schrittWiederholen | `src/modules/ketten/components/ErsatzKetteHost.jsx:241` | einsatzleiter | D5 |
 | `src/lib/ketten/repository.js:1088` | abbrechen | `src/modules/ketten/components/ErsatzKetteHost.jsx:267` | einsatzleiter | D5 |
+| `src/modules/antraege/repository.js:1855` | seedeDemoSonstigeAntraege | `src/legacy/App.jsx:1475` | verwaltung | D4 |
+| `src/modules/kraftstoff/lexofficeStatus.js:225` | lexofficeWiederBereit | `src/modules/kraftstoff/components/LexofficeStatus.jsx:185` | kraftstoff | D3 |
+| `src/modules/kraftstoff/lexofficeStatus.js:241` | lexofficeBearbeiten | `src/modules/kraftstoff/components/LexofficeStatus.jsx:155` | kraftstoff | D3 |
+| `src/modules/material/repository.js:3782` | lesen | `src/legacy/App.jsx:4434` | material | D3 |
+| `src/modules/notifications/repository.js:2583` | senden | `src/modules/dispoteam/komm/MaFaden.jsx:78` | mitarbeiter | D4 |
 | `src/modules/tagesbericht/netzVorschlaege.js:423` | verlauf | `src/modules/tagesbericht/components/AutopilotTeile1215.jsx:19` | jedes | D2 |
+| `src/modules/unterkunft/papierkorb1224.js:44` | hausInDenKorb | `src/modules/einsatzsteuerung/components/SaatPanel.jsx:247` | unterkunft | D3 |
 | `src/modules/zwillingRegler/verhalten/vorhersageRepository.js:36` | festhalten | `src/modules/zwillingRegler/verhalten/DiagnoseZwilling.jsx:32` | master | D5 |
 
 ### Du scan, hors des dissections livrées : 37 — TRANCHÉ : gardés du scan jusqu'à la dissection qui les couvre
@@ -119,7 +123,7 @@ Le scan voit 454 gestes. **371** sont repris par une dissection (une ligne de le
 |---|---|
 | hors périmètre | 37 |
 
-### Des dissections, absents du scan : 1335 — TRANCHÉ : gardés (la dissection a lu le code ; le scan est mécanique)
+### Des dissections, absents du scan : 1344 — TRANCHÉ : gardés (la dissection a lu le code ; le scan est mécanique)
 
 | geste | fichier:ligne | dissection | pourquoi le scan ne le voit pas | dans le catalogue |
 |---|---|---|---|---|
@@ -688,6 +692,7 @@ Le scan voit 454 gestes. **371** sont repris par une dissection (une ligne de le
 | kraftstoff.tankbelegDirektAnlegen | `src/modules/kraftstoff/repository.js:2927` | D3 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
 | kraftstoff.tankbelegWiederherstellen | `src/modules/kraftstoff/repository.js:2933` | D3 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
 | kraftstoff.wocheArchivieren | `src/modules/kraftstoff/repository.js:3158` | D3 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
+| kraftstoff.lexofficeFreigeben | `src/modules/kraftstoff/lexofficeStatus.js:186` | D3 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
 | kraftstoff.lexofficeDochSenden | `src/modules/kraftstoff/lexofficeStatus.js:499` | D3 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
 | kraftstoff.lexofficeErledigt | `src/modules/kraftstoff/lexofficeStatus.js:512` | D3 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
 | kraftstoff.lexofficeAbgleichen | `src/modules/kraftstoff/lexofficeStatus.js:525` | D3 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
@@ -698,11 +703,23 @@ Le scan voit 454 gestes. **371** sont repris par une dissection (une ligne de le
 | kraftstoff.belegMahnungenSenden | `src/modules/kraftstoff/components/KraftstoffWaechter.jsx:45` | D3 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | kraftstoff.verbrauchAlarmSenden | `src/modules/kraftstoff/components/VerbrauchWoche.jsx:224` | D3 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | kraftstoff.nachfassen | `src/modules/kraftstoff/components/LeitstandAnfragen.jsx:654` | D3 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| material.namenZuordnen | `src/modules/material/namenZuordnungTor.js:46` | D3 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| material.zuordnungLoesen | `src/modules/material/namenZuordnungTor.js:72` | D3 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | material.baustellenQrErzeugen | `src/modules/material/baustellenQr.js:36` | D3 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | material.baustellenQrEntziehen | `src/modules/material/baustellenQr.js:65` | D3 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | material.bsQrErgaenzen | `src/modules/material/baustellenQr.js:140` | D3 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | material.rueckgabenNachsenden | `src/modules/material/rueckgabeTuer.js:79` | D3 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| material.verlustMaMelden | `src/modules/material/repository.js:2963` | D3 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
+| material.defektErledigen | `src/modules/material/repository.js:3161` | D3 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | liste à part |
+| material.mieteSpeichern | `src/modules/material/repository.js:3371` | D3 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | liste à part |
+| material.mieteRueckgabeBestaetigen | `src/modules/material/repository.js:3433` | D3 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | liste à part |
+| material.mieteRueckgabeZuruecknehmen | `src/modules/material/repository.js:3468` | D3 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
+| material.mieteArchivieren | `src/modules/material/repository.js:3500` | D3 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
+| material.mieteWiederherstellen | `src/modules/material/repository.js:3520` | D3 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
+| material.mieteKautionSetzen | `src/modules/material/repository.js:3559` | D3 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
+| material.mitarbeiterEntfernt | `src/modules/material/repository.js:2969` | D3 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | liste à part |
 | material.waechterGlocken | `src/modules/material/components/MaterialWaechter.jsx:51` | D3 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| material.demoSaeen | `src/modules/material/repository.js:3002` | D3 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | liste à part |
 | unterkunft.unterkunftZuordnen | `src/lib/befehle.metier.js:165` | D3 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | unterkunft.belegen | `src/modules/unterkunft/repository.js:353` | D3 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
 | unterkunft.aufenthaltEntfernen | `src/modules/unterkunft/aufenthaltEntfernen.js:28` | D3 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
@@ -739,9 +756,6 @@ Le scan voit 454 gestes. **371** sont repris par une dissection (une ligne de le
 | fahrgemeinschaft.fahrgemeinschaft.mitarbeiterEntfernt | `src/modules/fahrgemeinschaft/repository.js:393` | D3 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
 | fahrgemeinschaft.fahrgemeinschaft.fahrerAusgefallen | `src/modules/fahrgemeinschaft/repository.js:454` | D3 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | liste à part |
 | fahrgemeinschaft.fahrgemeinschaft.fahrerZurueck | `src/modules/fahrgemeinschaft/repository.js:485` | D3 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | liste à part |
-| fahrgemeinschaft.bestaetigen | `src/modules/fahrgemeinschaft/repository.js:778` | D3 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
-| fahrgemeinschaft.ablehnen | `src/modules/fahrgemeinschaft/repository.js:843` | D3 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
-| fahrgemeinschaft.fahrgemeinschaften.mitarbeiterEntfernt | `src/modules/fahrgemeinschaft/repository.js:1043` | D3 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
 | fahrgemeinschaft.fahrgemeinschaften.fahrerAusgefallen | `src/modules/fahrgemeinschaft/repository.js:1119` | D3 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | liste à part |
 | fahrgemeinschaft.fahrgemeinschaften.fahrerZurueck | `src/modules/fahrgemeinschaft/repository.js:1156` | D3 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | liste à part |
 | fahrgemeinschaft.statusSetzen | `src/modules/fahrgemeinschaft/repository.js:1186` | D3 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
@@ -770,7 +784,6 @@ Le scan voit 454 gestes. **371** sont repris par une dissection (une ligne de le
 | verwaltung.urlaubVerbuchen | `src/modules/abwesenheit/wirkung.js:91` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | verwaltung.einsatzFreigabeAnfordern | `src/modules/abwesenheit/wirkung.js:105` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | verwaltung.einsatzFreigabeEntscheiden | `src/modules/verwaltung/repository.js:2345` | D4 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | liste à part |
-| verwaltung.einsatzFreigabeZurueckziehen | `src/modules/verwaltung/repository.js:2421` | D4 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | liste à part |
 | verwaltung.urlaubStornieren | `src/modules/abwesenheit/wirkung.js:192` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | verwaltung.dokumentRegelSetzen | `src/modules/stammdaten/StammdatenSchirm.jsx:1042` | D4 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
 | statistik.alleVorschlaegeAnnehmen | `src/modules/statistik/components/StatistikBereich.jsx:469` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
@@ -1462,12 +1475,12 @@ Le scan voit 454 gestes. **371** sont repris par une dissection (une ligne de le
 ## Choix du rassemblement
 
 - **Gestes du système** (196, profil « system » d'une dissection) : aucune personne ne les fait ; ils sont listés dans `automatisch` du catalogue, hors Schritte.
-- **Gestes sans écran** (259) : ni la dissection ni le scan ne trouvent un écran `.jsx` qui les déclenche (porte sans appelant, commande jamais appelée, suite d'un autre geste sans écran propre) ; hors Schritte, listés ci-dessous.
+- **Gestes sans écran** (262) : ni la dissection ni le scan ne trouvent un écran `.jsx` qui les déclenche (porte sans appelant, commande jamais appelée, suite d'un autre geste sans écran propre) ; hors Schritte, listés ci-dessous.
 - **Préférences d'appareil** (1) : un geste qui n'écrit que dans le navigateur (localStorage) est technique (règle 4 des consignes) : hors catalogue (koordination.leserBreiteMerken).
 - **Reprises** (176) : un geste qu'un second Ablauf de dissection reprend n'y est pas recopié ; l'Ablauf le cite dans `geteilt` (`ablaufId#nr`).
 - **Profil corrigé** (0) : quand le pas d'un Ablauf de dissection donne un autre profil que le geste, le profil du geste (son droit) l'emporte.
 - **Renvois inconnus** (1) : un pas qui cite un geste absent des dissections est écarté.
-- **weiter non résolus** (163) : un renvoi vers un Ablauf d'une dissection pas encore livrée reste dans `weiterOffen` ; il se résout au lot de cette dissection.
+- **weiter non résolus** (164) : un renvoi vers un Ablauf d'une dissection pas encore livrée reste dans `weiterOffen` ; il se résout au lot de cette dissection.
 - **Frist** : un nombre n'est repris (`frist_werktage`, `frist_std`) que si la dissection écrit « n Werktage » ou « n Std. » ; sinon le texte reste dans `frist_beleg` et les lecteurs disent « nicht gemessen ».
 
 ### Gestes sans écran
@@ -1511,6 +1524,10 @@ Le scan voit 454 gestes. **371** sont repris par une dissection (une ligne de le
 | tagesbericht.vertretungRangSetzen | `src/modules/tagesbericht/repository.js:530` | D2 | aucun écran : useRang (src/modules/tagesbericht/hooks.js:366) n'est importé nulle part |
 | tagesbericht.verteilungUebernehmen | `src/modules/tagesbericht/verteilungDienst.js:43` | D2 | aucun écran : carte « Verteilung übernehmen » retirée (verteilungStil.jsx:3-4, R214 zwilling:alt_rueckbau_1213) |
 | tagesbericht.verteilungZuruecksetzen | `src/modules/tagesbericht/verteilungDienst.js:49` | D2 | aucun écran (carte retirée, R214) |
+| material.defektErledigen | `src/modules/material/repository.js:3161` | D3 | src/modules/material/hooks.js:105 useMaterial (aucun écran trouvé) |
+| material.mieteSpeichern | `src/modules/material/repository.js:3371` | D3 | src/modules/material/mieteGesten.js:77 MaterialMiete (speichern, l.91) |
+| material.mieteRueckgabeBestaetigen | `src/modules/material/repository.js:3433` | D3 | src/modules/material/mieteGesten.js:102 MaterialMiete (bestaetigen) |
+| material.mitarbeiterEntfernt | `src/modules/material/repository.js:2969` | D3 | src/modules/verwaltung/repository.js:1227 cascade de l'Austritt (verwaltung) |
 | fahrgemeinschaft.fahrgemeinschaft.fahrerAusgefallen | `src/modules/fahrgemeinschaft/repository.js:454` | D3 | src/modules/durchfuehrung/repository.js:438 durchfuehrungRepository.setzen → fahrerAusfall (src/modules/durchfuehrung/repository.js:99-104) → fahrerAusgefallen… |
 | fahrgemeinschaft.fahrgemeinschaften.fahrerAusgefallen | `src/modules/fahrgemeinschaft/repository.js:1119` | D3 | src/modules/durchfuehrung/repository.js:438 durchfuehrungRepository.setzen → fahrerAusfall → src/modules/fahrgemeinschaft/repository.js:1509 |
 | fahrgemeinschaft.fahrgemeinschaft.fahrerZurueck | `src/modules/fahrgemeinschaft/repository.js:485` | D3 | src/modules/durchfuehrung/repository.js:499 durchfuehrungRepository.setzen / alleDurchgefuehrt (l.617) → fahrerWiederDa (l.105-110) → fahrerZurueck (src/module… |
@@ -1521,7 +1538,6 @@ Le scan voit 454 gestes. **371** sont repris par une dissection (une ligne de le
 | verwaltung.einsatzFreigabeAnfordern | `src/modules/abwesenheit/wirkung.js:105` | D4 | aucun écran propre : effet de l'approbation (src/modules/abwesenheit/wirkung.js:105) |
 | verwaltung.urlaubStornieren | `src/modules/abwesenheit/wirkung.js:192` | D4 | aucun écran propre : effet du storno d'un Antrag (urlaubStornoWirkung, src/modules/abwesenheit/wirkung.js:187) |
 | verwaltung.einsatzFreigabeEntscheiden | `src/modules/verwaltung/repository.js:2345` | D4 | AbwesenheitenView › Einsatz-Freigaben (src/modules/abwesenheit/components/AbwesenheitenView.jsx:140 — écran non lu, exclu) |
-| verwaltung.einsatzFreigabeZurueckziehen | `src/modules/verwaltung/repository.js:2421` | D4 | AbwesenheitenView › entschieden (src/modules/abwesenheit/components/AbwesenheitenView.jsx:169 — non lu) |
 | notifications.schichtGlockenErledigen | `src/modules/bestaetigung/repository.js:407` | D4 | aucun (arrière-plan après confirmation) |
 | dateien.baustelleArchivieren | `src/modules/dateien/repository.js:349` | D4 | Suppression d'une Baustelle (cascade src/lib/baustelleCascade.js:2473) |
 | zeitMeldung.folgeAufgabe | `src/modules/zeitMeldung/folge.js:119` | D4 | aucun (suite de la décision) |
@@ -1995,6 +2011,7 @@ Le scan voit 454 gestes. **371** sont repris par une dissection (une ligne de le
 | weiter | d4_verwaltung_sicherheitsrisiko | GfCockpit › SicherheitsAlarm (chefin) — hors lot (src/modules/koordination/components/GfCockpit.jsx:507) | weiterOffen |
 | weiter | d4_verwaltung_kunden_stamm | Leistungsnachweis : composition selon le LNW-Typ — hors lot | weiterOffen |
 | weiter | d4_verwaltung_neueinstellung | Lohn — zu zerlegen nach Entscheidung der Chefin: die Akte speist den Lohn (Stammdaten) | weiterOffen |
+| weiter | d4_verwaltung_einsatz_freigabe | Verwaltung et MA avertis (repository.js:2355, 2361) | weiterOffen |
 | weiter | d4_verwaltung_austritt | Lohn — zu zerlegen nach Entscheidung der Chefin: Austritt → Papiere und letzter Lohn | weiterOffen |
 | weiter | d4_verwaltung_austritt | branches Fuhrpark, Fahrgemeinschaft, Unterkunft, Material (hors lot) | weiterOffen |
 | weiter | d4_statistik_kosten_zuordnung | Rentabilität je Baustelle liest die Entscheidungen neu (rentabilitaetJeBaustelle src/modules/statistik/logic.js:1375) — Bildschirm Rentabilität/Wirtschaft (Paket statistikA) | weiterOffen |
