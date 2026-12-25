@@ -468,3 +468,7 @@ Restent sans réponse sûre : Weihnachtsgeld, Betriebsferien, première Baustell
 - 656 phrases écrites (ordre de COORD) : 525 dans scripts/wily-lernsaetze-1225/saetze-ma3.json pour MA-1, 131 tirées au sort pour Z0 (bilder-ma3/pruefung-lernsaetze-ma3-1225.json).
 - Reste chez le Teamleiter : « wer hat morgen führerschein » non connu ; « funkgerät kaputt » propose Einsatzleitung ou Materialwirtschaft (il n'a pas le droit de l'écrire lui-même).
 - Sans réponse dans l'app : Weihnachtsgeld, Betriebsferien, heure du retour.
+- Accidents (oui de COORD) : fe06c35dd84, règle large notfall1225.js. Reste : « ich gehe blut spenden morgen » donne 112 de trop chez l'ouvrier.
+- Accidents en fr, en, tr, pl, ro et sans réseau : 51bb32f6293 (À poser). Pas joué : application ouverte à froid sans réseau ; voix étrangère sur un vrai téléphone.
+
+**25.12., 07:55** ① fausses alarmes 112 : rendu, 60ce2878bcd. ② gestes en cinq langues : mesuré (110 phrases, environ 45 mal lues), en réparation dans maStimme/handelnSprachen.

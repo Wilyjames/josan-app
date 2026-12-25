@@ -123,9 +123,40 @@ Banc : l'app h176 montée, base inventée, clés de production (`lots-ville/kart
 ## 25.12.2026, 05:35 · restes de COORD2, SMART-2 et dossier
 | Quoi | État |
 |---|---|
-| Boutons absents 17 à 25 s à chaque démarrage | Corrigé dans le code, essai vert ; temps pas encore mesuré (première mesure retirée : le banc tournait avec une ancienne app) |
+| Boutons absents 17 à 25 s à chaque démarrage | CORRIGÉ (à froid, connexion ralentie, une mesure de chaque : boutons à 9,1 s avec la ville, avant 19,7 s), à revoir en production |
 | « Bleibt offen: nichts » alors que des Schichten attendent | CORRIGÉ, à revoir en production |
 | 128 + 48 + 24 = 200 sous 120 | CORRIGÉ (les heures déjà passées étaient comptées dans les lignes), à revoir en production |
 | Bedarf an Betten : 19 et 21 | CORRIGÉ (21 cas chez 19 personnes, dit ainsi), à revoir en production |
 | Ersatz sans fonction ni titre dessiné par la ville | CORRIGÉ dans simkern. Limite : un profil qui ne peut pas lire les titres reçoit la même réponse qu'avant |
 | « Jetzt \| Danach » absent quand l'app ouvre un dossier | CORRIGÉ, joué sur le vrai panneau |
+
+## 25.12.2026, 06:50 · dossier joué en entier, et le 44 en production
+| Quoi | État |
+|---|---|
+| Ouvrir, laisser, retrouver, appuyer, preuve, retour (banc, Chefin/Administrator, 1440) | BON après deux corrections (preuve et « Rückgängig » perdus ; ville restée sur l'ancien état) |
+| Train 44, page en production direkt-d1cff906.js | Code lu, sans compte : noms des moteurs (J1-69), trois groupes (J1-73), « Jetzt / Danach » (J1-74), dossier lu par les moteurs (J1-75), panneau du dossier et retour refusé (J1-78) y sont. « Rückgängig » qui part tout seul (J1-82) n'y est pas : il vient avec le 45 |
+| Revoir chaque « CORRIGÉ » à l'écran, en production | **PAS FAIT** : cette fenêtre n'a pas de compte en production. Il faut COORD2, qui en a un |
+
+## 25.12., priorité 1 : Smart et Wily visibles dans la ville
+
+| Quoi | État |
+|---|---|
+| ① Neuf moteurs au bout du panneau Smart, ouverts sur le cas choisi | FAIT de mon côté (3c47dc4ef4b), branché sur les noms de LOTS-VILLE. À revoir avec le vrai panneau |
+| ② Titres « Verstehen » / « Entscheiden » qui se chevauchent | CORRIGÉ (90e0590e81d), mesuré de 1000 à 1920 |
+| ③ Nombre sur le bâtiment, le cas touché s'allume | FAIT de mon côté (3c47dc4ef4b). À revoir avec le vrai panneau |
+| Trouvé en route : le chiffre d'une Schicht n'est pas le numéro du chantier dans la ville | CORRIGÉ avant livraison : le lieu vient de la Schicht de la semaine lue |
+| Ce que chaque moteur dit sur le cas choisi | Wochenziel, Machbarkeit, Planempfehlung, Fristenvorschau, Mehrkosten, Erfahrungswerte ont une phrase sur le cas quand il y a une proposition. Auswirkungen et Autopilot-Freigaben restent sur toute la semaine. Ausfallsicherheit : pas de phrase dans le cas essayé |
+
+## 25.12., ordre « ultra premium »
+
+| Quoi | État |
+|---|---|
+| ⑤ Barre des moteurs, mots du Chef (Fristen · Wirkung · Machbarkeit, Woche · Empfehlung · Absicherung, Mehrkosten · Autopilot · Erfahrung) | FAIT (8477d8f7f4c), regardé à 960, 1440, 1920 et 390 |
+| ④ Fenêtres de cause : un titre, un nombre, une phrase, un bouton plein, « Mehr » | FAIT (86fe61dfcc9), 1440 et 390 ; appui, preuve et retour joués |
+| Police et mesures communes | FAIT (a9fc4f0aa52), sans clé |
+| Les autres fenêtres (danger, chemin de l'heure, moteurs, légende, Mitteilungen, chantiers, profils) dans le même habit | FAIT, six regardées à 1440 et 390 |
+| Carte allégée quand le panneau Smart est ouvert | FAIT, regardé à 1440 |
+| Les volets à droite (quatre moteurs, un bâtiment, Verlauf) dans le même habit | FAIT, six regardés à 1440 et 390 |
+| Einstellungen, Kalender, Autopilot, visite guidée dans le même habit | OUVERT, pas encore regardés |
+| Bouton « Alle 2 genehmigen » quand il y a 3 demandes | OUVERT, le mot vient de l'app |
+| Panneau Smart avec ses trois cas, moteurs au bout, nombres sur la carte | REGARDÉ au banc par le vrai canal, avec des cas d'essai ; la vraie liste de l'app reste à voir |

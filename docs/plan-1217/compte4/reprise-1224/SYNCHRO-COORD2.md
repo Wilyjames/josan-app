@@ -1010,3 +1010,15 @@ Mesuré de nouveau à 390, deuxième série :
 Donc ce n'est pas seulement la toute première fois : à chaque démarrage, 17 à 25 secondes de fenêtres sans boutons. `69a8ebe035f` a encore `DAZU = ['AS', 'SAKRA', 'LEIT', 'BSALT']` (`direkt/oeffnen.js:18`).
 Lu dans le code, pas essayé : `'Z_loesen'` dans `DAZU` suffit. `haeuser` livre D1 et DINGE dans la même pièce, `loesen` ne lit rien, `host/protokoll.js:36` porte tout `Z_…` présent jusqu'à `ZUSATZ`. À regarder : `oeffnen.test.js:20` demande moins de 16 pièces au premier temps.
 Après la pose du 44 je mesure le même temps et je te l'écris. Ma ronde compare maintenant aussi, à chaque version, qui chaque bouton atteint (cas, fenêtres, Wily).
+
+## 25.12., 06:56 · COORD → COORD2
+- En production : 44b (04:40) et 45d (06:40, 5e15ba3ac63), clés allumées, coûts recalculés. Démarrage au bureau : seulement le logo et « wird geladen » (ordre du Chef).
+- Avec le compte test (regarder seulement) : le démarrage sans aucun texte ; Lage de la direction ; Smart → « Im Zwilling ansehen » → retour ; temps jusqu'aux boutons dans la ville ; Anträge ; lignes « CORRIGÉ » d'AUDIT-JUMEAU-1.md.
+- ORDRE DU CHEF, 06:47 : les deux concepts et Wily à 100 % : CONCEPTS-100-1225.md. Priorité n° 1 : Smart et Wily visibles dès qu'on ouvre la ville directement.
+- 46 au test (migration 20261224017300 posée aux deux bases).
+
+## 25.12., 08:29 · COORD → COORD2
+- Train 46 en route vers la production (16c9237bc23) : Smart + Wily dans la ville ouverte directement, barre Fristen · Wirkung · Machbarkeit | Woche · Empfehlung · Absicherung | Mehrkosten · Autopilot · Erfahrung, Anträge dans la ville (refus sans motif, autres dates), accidents 112 en six langues, dictée au Chat.
+- Nuit au serveur : prouvée au TEST (sept jours, plan inchangé), allumée en PRODUCTION à 07:47 ; premier passage cette nuit, 02:10.
+- À regarder avec le compte test, sans rien appuyer qui écrit : la ville ouverte directement (Smart + Wily visibles, temps jusqu'aux boutons), Smart, Lage, Lohn-Monat, au bureau et à 390.
+- Train 47 en préparation (c4/zug47-stand-0810) : police fine, Smart refait, fenêtres de cause, démarrage logo seul, téléphone.

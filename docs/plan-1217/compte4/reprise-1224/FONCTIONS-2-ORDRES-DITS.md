@@ -226,3 +226,14 @@ Whisper en premier est donc écarté. Reste mal entendu : « Wer hat heute noch 
 | Fort accent français, 30 phrases | 0 | 0 |
 
 Mots peu sûrs soulignés, à toucher pour corriger. Ensuite : la dictée du Chat.
+
+## Dictée du Chat (25.12., lot d0092451b20, clé `chat:diktat_geraet_1225`)
+
+| Essai (voix fabriquées, message entier exact) | première écoute | avec la réécoute |
+|---|---|---|
+| Hors de l'app, messages du réglage | 38 / 60 | 51 / 60 |
+| Hors de l'app, autres messages | 40 / 60 | 52 / 60 |
+| Dans l'app, bureau | — | 20 / 30 |
+| Dans l'app, Mitarbeiter (8 messages) | — | 8 / 8 |
+
+Les trois points de COORD (« Meinst du …? », Tagesbericht, Chat) sont livrés.

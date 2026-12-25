@@ -1,6 +1,50 @@
 # Les dix essais du dossier (Z4, 25.12.2026)
 
-Banc : `scripts/dossier-1225/zehn.mjs`, branche `c4/dossier-zehn-1225` @ 11a93eac0190d8540525b5469c0e776390c3388b. Il appuie sur les vrais boutons de l'app montée (monde inventé) et relit la base.
+Banc : `scripts/dossier-1225/zehn.mjs`, branche `c4/dossier-zehn-1225` @ 9fb7a0077a6007954ac074ec21180270cb67712e. Il appuie sur les vrais boutons de l'app montée (monde inventé) et relit la base.
+
+## Sixième passage, 25.12., 07:40 à 08:05
+
+Tous les dix sur b15e2f3c57d ; puis 7 et 6 (1440) et 9 (1440 et 390) sur la tête zug46 72062500064. **Sept essais sur dix sont verts** (1, 2, 3, 6, 7, 8, 9).
+
+| N° | Essai | Résultat | Reste |
+|---|---|---|---|
+| 1 | Hin und zurück | 13/13 | rien |
+| 2 | Ein Schritt weggelassen | 6/6 | rien |
+| 3 | Eine ältere Stadt | 7/7 | rien |
+| 4 | Eine Quelle fehlt | 7/8 | nommer la source (SMART-2) |
+| 5 | Zwei Gründe, ein Dienst | 7/8 | nommer les motifs (SMART-2) |
+| 6 | Das Recht ist weg | 4/4 (1440) | rien ; 390 pas rejoué depuis la réparation |
+| 7 | Der Plan hat sich geändert | 7/7 | rien |
+| 8 | Zweimal gedrückt | 8/8 | rien |
+| 9 | Bett oder Fahrt bricht ab | 10/10 | rien pour l'essai (joué avec l'horloge de 05:30). À part : un vendredi après 07:00, « Ein Ziel, drei Pläne » s'ouvre sur une semaine déjà passée, sans plan (SMART-4) |
+| 10 | Nachgelesen am Tag danach | 3/5 | « geprüft » le lendemain et « wieder offen » (SMART-3) |
+
+## Cinquième passage, 25.12., 06:45 à 07:25 (zug46 63856d53e0f, clés du dossier allumées au banc)
+
+Le contrat : 17 sur 17. Trois essais entièrement verts : 2, 3 et 8. Mêmes chiffres à 1440 et 390, sauf l'essai 1.
+
+| N° | Essai | Résultat | Ce qui manque encore | Qui répare |
+|---|---|---|---|---|
+| 1 | Hin und zurück | 12/13, 390 : 11/13 | la Schicht de la semaine suivante n'a pas le nom de sa Baustelle ; à 390 le retour attend la page ef8b6b13a6e, pas encore dans le train | LOTS-VILLE ; COORD (pose) |
+| 2 | Ein Schritt weggelassen | 6/6 | rien | |
+| 3 | Eine ältere Stadt | 7/7 | rien | |
+| 4 | Eine Quelle fehlt | 7/8 | « 5 nicht geprüft » ne nomme pas la source ; « Neu lesen » marche | SMART-2 |
+| 5 | Zwei Gründe, ein Dienst | 7/8 | « 2 gesperrt » sans aucun motif ; une phrase en double | SMART-2 |
+| 6 | Das Recht ist weg | 3/4 | le dossier de l'ancien profil reste dans la mémoire de l'onglet | SMART-1 |
+| 7 | Der Plan hat sich geändert | **4/7, redevenu rouge** | la place vient d'être prise : l'app ajoute une ligne et y met une deuxième personne. Reproduit 3 fois sur 3. Cause probable : d177218ceae | SMART-2, d'abord |
+| 8 | Zweimal gedrückt | 8/8 | rien | |
+| 9 | Bett oder Fahrt bricht ab | 8/10 | l'écran dit « Fahrten gemacht » alors que l'écriture attend sur l'appareil ; après la panne elle part toute seule (le banc le compte désormais comme bon) | SMART-4 |
+| 10 | Nachgelesen am Tag danach | 3/5 | le lendemain, ni « geprüft » avec l'heure, ni « wieder offen » | SMART-3 |
+
+**Lohn et Verwaltung, réseau de 1500 ms, dans la ville** (`stadtweg.mjs`, zug46 + e9061e5c41b, tout premier appui après l'ouverture) :
+
+| Profil | Bouton | Réponse | Rückgängig |
+|---|---|---|---|
+| Lohn, 1440 et 390 | 5 fertige Löhne freigeben | 9,3 s et 9,2 s (sans mon lot 24,8 s) | 4,6 s et 4,9 s (sans mon lot : rien après 40 s) |
+| Verwaltung, 1440 et 390 | 2 Personen den neuen Nachweis anfordern | 11,3 s et 11,2 s | 7,7 s |
+| Verwaltung, 1440 et 390 | den Nachweis anfordern (une personne) | 9,7 s et 6,3 s | 3,3 s |
+
+De Smart à la ville : Lohn, le grand bouton ouvre le dossier avec ses cas. Verwaltung : un cas de la semaine suivante s'ouvre après 66 s, mais la ville dit « steht dazu nichts Offenes » et n'a aucun bouton, alors que Smart propose « den Nachweis anfordern » (LOTS-VILLE).
 
 ## Troisième passage, 25.12., 04:29 (zug45 658b2bfa716 + c4/dossier-tuer-1225 @ 6f031b78936, clé `zwilling:dossier_1225` allumée au banc)
 
