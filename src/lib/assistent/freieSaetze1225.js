@@ -16,7 +16,7 @@ const MONATSWORT = "januar|februar|marz|april|mai|juni|juli|august|september|okt
 const PERSON = "PERSON", KUNDE = "KUNDE", ORT = "ORT", HAUS = "HAUS";
 /** [Frage, Gruppen, nie, { nur : Profile, dazu : Wort für den Leser, statt : [weg, neu], frage : nie ein Auftrag, vor : auch vor den genauen Regeln, satz : dieser Satz statt der Frage }] */
 const ZEILEN = [
-  ["plan-f44", ["arbeiten wir|wird gearbeitet|arbeitet ihr|haben wir offen", `${TAG}|januar|feiertag\\w*|weihnachten|silvester|neujahr`], "wer|wie viel\\w*|wieviel\\w*|wo |mit ", { vor: true }],
+  ["plan-f44", ["arbeiten wir|wird gearbeitet|arbeitet ihr|haben wir offen", `${TAG}|januar|feiertag\\w*|weihnachten|silvester|neujahr`], "wer|wie viel\\w*|wieviel\\w*|wo |mit |kunden?|auftraggeber", { vor: true }],
   ["wi-f30", ["offene posten|offenen posten", "summe|euro|betrag|geld|rechnung\\w*"], "schicht\\w*|leute", { nur: ["statistiker", "chefin", "master", "lohn", "projektmanager"], vor: true }],
   // Plan
   ["plan-f22", ["alle|jeder|vollzahlig", "erschienen|aufgetaucht|angetreten|eingetroffen"], "nachricht|bestellung"],
@@ -86,7 +86,7 @@ const ZEILEN = [
   ["koo-f7", ["stunden", "ln|leistungsnachweise?|nachweis|nachweise", "uberein\\w*|passen|stimmen|stimmt|gleich"], PERSON, { satz: "⇢koo-f7 lnstunden", nur: ["lnb", "chefin", "master"], vor: true }],
   // S1 25.12, in der App noch ohne Antwort : das Wort der Person führt zur Frage, die der Leser kennt
   ["plan-f26", ["bedarfsdeckung|deckungsgrad|deckungsquote|besetzungsgrad"], "", { satz: "⇢plan-f26 Wie viel Prozent der Posten sind besetzt?", nur: ["chefin", "master", "einsatzleiter", "teamleiter"], vor: true }],
-  ["plan-f31", ["warnung|warnungen|scheitern|schiefgehen|schief gehen|kippen", "plan|wie ?viele?|wieviele?|welche|wo|gibt es"], `konto|lager|wetter|system|auto|${ORT}`, { satz: "⇢plan-f31 Wo gibt es Probleme im Plan?", nur: ["chefin", "master", "einsatzleiter", "teamleiter"], vor: true, frage: true }],
+  ["plan-f31", ["warnung|warnungen|scheitern|schiefgehen|schief gehen|kippen|risiko|risiken|gefahrdet", "plan|wie ?viele?|wieviele?|welche|wo|gibt es"], `konto|lager|wetter|system|auto|${ORT}`, { satz: "⇢plan-f31 Wo gibt es Probleme im Plan?", nur: ["chefin", "master", "einsatzleiter", "teamleiter"], vor: true, frage: true }],
   ["plan-f10", ["was|welche", "anders", "als geplant|als im plan"], `${PERSON}|kosten|stunden|gearbeitet`, { satz: "⇢plan-f10 Was hat sich im Plan geändert?", nur: ["chefin", "master", "einsatzleiter", "teamleiter"], vor: true, frage: true }],
   ["plan-f8", [WER, "nicht verfugbar|unverfugbar"], `auto|autos|wagen|${ORT}|${TAG}`, { statt: [/nicht verfügbar|unverfügbar/iu, "diese Woche abwesend"], vor: true, frage: true }],
   ["plan-f8", [WER, "nicht verfugbar|unverfugbar"], `auto|autos|wagen|${ORT}`, { statt: [/nicht verfügbar|unverfügbar/iu, "abwesend"], vor: true, frage: true }],
@@ -96,6 +96,7 @@ const ZEILEN = [
   ["qm-f12", ["sofortmassnahme|sofortmassnahmen"], "", { satz: "⇢qm-f12 Welche Maßnahmen sind offen?", nur: ["qm", "chefin", "master"], vor: true }],
   ["fg-f3", ["fahrt|fahrten|abholung|abholungen", "weich\\w*|abweich\\w*|passen|passt", "plan|ab"], "", { satz: "⇢fg-f3 Welche Fahrt ist nach einer Planänderung zu prüfen?", nur: ["fuhrpark", "fahrgemeinschaft", "chefin", "master", "einsatzleiter"], vor: true }],
   ["pro-f3", ["wie ?viel|wieviel|was", "abgerufen|verbraucht"], `${PERSON}|material|diesel|sprit|lv|position|auftrags?|prozent|budget\\w*`, { satz: "⇢pro-f3 Wie viele Stunden sind vom Auftrag verbraucht?", nur: ["projektmanager"], vor: true }],
+  ["koo-f7", ["anhangerkupplung\\w*|anhaengerkupplung\\w*|ahk|verbandskasten|verbandkasten|feuerloscher|warndreieck|winterreifen"], "bestell\\w*|abgelaufen|wo ist|wo is|lager", { satz: "⇢koo-f7 autoausstattung", nur: ["fuhrpark", "chefin", "master", "einsatzleiter", "fahrgemeinschaft"], vor: true }],
   ["koo-f7", ["nachtzuschlag|sonntagszuschlag|feiertagszuschlag|zuschlag|zuschlage", "rechnung|rechnungen", "drauf|drin|dabei|enthalten|mit drauf"], "", { satz: "⇢koo-f7 zuschlagrechnung", nur: ["lnb", "chefin", "master", "statistiker"], vor: true }],
   // Aufgaben, Meldungen
   ["zw-f1", ["wartet|warten|liegt", "auf mich|bei mir|mein ja|meine freigabe", "alles|was|heute|noch"], "antrag|antrage|nachricht|freigaben|entscheidungen", { nur: ["chefin"] }],
