@@ -41,7 +41,7 @@ export function empfangNeu({ wer = werJetzt, tun = ausfuehren, zurueck = zurueck
     const takt = setInterval(() => m("loesung-laeuft", {}), TAKT);   // eine Tür kann eine Karte öffnen (Foto, Grund) : die Seite wartet, so lange jemand ausfüllt
     const r = await tun({ ursache, loesung: txt(d.loesung), dinge, eingabe: d.eingabe && typeof d.eingabe === "object" ? Object.fromEntries(Object.entries(d.eingabe).slice(0, 12).map(([k, v]) => [txt(k), txt(v, 500)])) : txt(d.eingabe, 500), wer: w }).finally(() => clearInterval(takt));
     if (r.zurueck) { LAUF.set(nr, { zurueck: r.zurueck, getan: r.getan }); if (LAUF.size > MERKEN) LAUF.delete(LAUF.keys().next().value); }
-    return m("loesung-stand", { ok: r.ok, getan: r.getan, nicht: r.nicht, text: r.text, namen: r.namen, hinweis: r.hinweis || "", zurueck: !!r.zurueck, ...oeffnenVon(r.oeffnen) });
+    return m("loesung-stand", { ok: r.ok, getan: r.getan, nicht: r.nicht, text: r.text, namen: r.namen, hinweis: r.hinweis || "", worte: r.worte || {}, zurueck: !!r.zurueck, ...oeffnenVon(r.oeffnen) });
   };
 }
 /** Écoute la page ; rend la fonction qui arrête. */

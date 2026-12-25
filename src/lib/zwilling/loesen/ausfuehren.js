@@ -5,17 +5,13 @@
 // ============================================================
 import { darf, loesungMit, loesungenFuer } from "./register.js";
 import { dingeRein, felder, ids, nichts, uhr } from "./vertrag.js";
+import { wortDanach } from "./danach.js";
 import { schreibRechteAktuell } from "../../roles.js";
 import { verlaufAkteur } from "../../akteurKarte.js";
 
-let LADER = {}; try { LADER = import.meta.glob("./u-*-tueren.js"); } catch { /* sans Vite : tuerenSetzen */ }
 let TUEREN = null;
-/** Toutes les portes, chargées au premier appui. Un fichier cassé n'arrête pas les autres ; un échec de réseau n'est pas gardé. */
-async function tueren() {
-  if (TUEREN) return TUEREN; const aus = {}; let ganz = true;
-  await Promise.all(Object.entries(LADER).map(async ([k, f]) => { try { Object.assign(aus, (await f()).TUEREN || {}); } catch (e) { ganz = false; console.warn("[zwilling-loesen]", k, e && e.message); } }));
-  if (ganz) TUEREN = aus; return aus;
-}
+/** Toutes les portes, chargées au premier appui, en un seul morceau (tueren.js) ; un échec de réseau n'est pas gardé. */
+async function tueren() { if (TUEREN) return TUEREN; try { TUEREN = (await import("./tueren.js")).ALLE_TUEREN; return TUEREN; } catch (e) { console.warn("[zwilling-loesen]", e && e.message); return {}; } }
 /** Pour les bancs. */
 export const tuerenSetzen = (t) => { TUEREN = t; };
 
@@ -27,7 +23,7 @@ const paare = (l) => (Array.isArray(l) ? l : []).filter((x) => Array.isArray(x) 
 function ergebnisRein(r, dinge) {
   const da = new Set(ids(dinge)), getan = [...new Set((Array.isArray(r && r.getan) ? r.getan : []).map(String))].filter((x) => da.has(x)), nicht = paare(r && r.nicht).filter(([d]) => da.has(d) && !getan.includes(d));
   for (const d of da) if (!getan.includes(d) && !nicht.some(([x]) => x === d)) nicht.push([d, "Nicht geändert."]);   // une chose dont la porte ne dit rien n'est jamais comptée comme faite
-  return { ok: getan.length > 0, getan, nicht, text: txt(r && r.text) || (getan.length ? `Erledigt, ${uhr()}` : (nicht[0] || [])[1] || "Nichts geändert."), namen: (Array.isArray(r && r.namen) ? r.namen : []).map(txt).filter(Boolean), hinweis: txt(r && r.hinweis), zurueck: (getan.length && r && r.zurueck && r.zurueck.porte && r.zurueck) || null, ...(r && r.oeffnen && txt(r.oeffnen.view) && txt(r.oeffnen.text) ? { oeffnen: r.oeffnen } : {}) };
+  return { ok: getan.length > 0, getan, nicht, text: txt(r && r.text) || (getan.length ? `Geschrieben, ${uhr()}` : (nicht[0] || [])[1] || "Nichts geändert."), namen: (Array.isArray(r && r.namen) ? r.namen : []).map(txt).filter(Boolean), hinweis: txt(r && r.hinweis), zurueck: (getan.length && r && r.zurueck && r.zurueck.porte && r.zurueck) || null, ...(r && r.oeffnen && txt(r.oeffnen.view) && txt(r.oeffnen.text) ? { oeffnen: r.oeffnen } : {}) };
 }
 const wort = (e) => { const t = txt(e && e.message); return !t || /fetch|network|timeout/iu.test(t) ? "Keine Verbindung. Ob es geschrieben ist, steht nach dem Neuladen hier." : t; };
 async function rufen(name, args, wer, dinge, merken = (r) => r) {
@@ -36,14 +32,16 @@ async function rufen(name, args, wer, dinge, merken = (r) => r) {
 }
 
 const LAEUFT = new Set();
-/** L'appui. → { ok, getan, nicht, text, namen, zurueck: { porte, args } | null } ; `zurueck` reste dans l'app. */
+/** Le mot de chaque chose faite : celui de la porte, sinon celui du bouton (danach.js). */
+const mitWorten = (r, dinge, l, eingabe, wer, tuer) => ({ ...r, worte: Object.fromEntries(dinge.filter((d) => r.getan.includes(d.id)).map((d) => [d.id, txt((tuer || {})[d.id]) || wortDanach(l, d, { eingabe, wer })]).filter(([, w]) => w)) });
+/** L'appui. → { ok, getan, nicht, text, namen, worte: { [ding.id]: mot }, zurueck: { porte, args } | null } ; `zurueck` reste dans l'app. */
 export async function ausfuehren({ ursache, loesung, dinge: roh, eingabe = "", wer = werJetzt() }) {
   const dinge = dingeRein(roh); if (!dinge.length) return ergebnisRein({ text: "Es ist keine Sache gewählt." }, []);
   if (!wer.drole) return ergebnisRein(nichts(dinge, "Du bist nicht angemeldet. Es wurde nichts geändert."), dinge);
   const q = loesungMit(loesung, ursache, dinge, wer); if (!q || !darf(q.loesung, wer)) return ergebnisRein(nichts(dinge, "Dein Profil darf das nicht schreiben. Gib es als Aufgabe weiter."), dinge);
   const l = q.loesung, F = felder(l), leer = F.find((f, i) => !f.frei && !txt(Array.isArray(l.eingabe) ? (eingabe || {})[f.id || `f${i}`] : eingabe)); if (leer) return ergebnisRein(nichts(dinge, `Es fehlt: ${leer.wort}.`), dinge);
   const k = `${l.id}|${ids(q.dinge).sort().join("|")}`; if (LAEUFT.has(k)) return ergebnisRein(nichts(dinge, "Das läuft schon."), dinge);
-  LAEUFT.add(k); try { return await rufen(l.porte, l.args ? l.args(q.dinge, { eingabe }) : { dinge: ids(q.dinge), eingabe }, wer, dinge); } finally { LAEUFT.delete(k); }
+  LAEUFT.add(k); let worte = null; try { return mitWorten(await rufen(l.porte, l.args ? l.args(q.dinge, { eingabe }) : { dinge: ids(q.dinge), eingabe }, wer, dinge, (r) => { worte = r && r.worte; return r; }), dinge, l, eingabe, wer, worte); } finally { LAEUFT.delete(k); }
 }
 /** Le retour d'un appui : `zurueck` tel que ausfuehren l'a rendu, `getan` ses choses. */
 export async function zuruecknehmen(zurueck, getan, wer = werJetzt()) {
