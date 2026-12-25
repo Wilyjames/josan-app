@@ -95,7 +95,7 @@ describe("les deux gestes", () => {
     const k = await NIMM.lesen(O("Nimm Plan B"));
     expect(k.halt).toBeUndefined();
     expect(k.schritt).toMatchObject({ porte: "zielPlanUebernehmen", text: "X in KW 49 mit dem Team von Plan B in den Wochenplan eintragen", args: { baustelle: "X", plan: "B", tage: [0, 1, 2, 3, 4] } });
-    expect(k.zeilen.map((z) => z[0])).toEqual(["Baustelle", "Woche", "Tage", "Uhrzeit", "Plan", "Team"]);
+    expect(k.zeilen.map((z) => z[0])).toEqual(["Baustelle", "Woche", "Tage", "Uhrzeit", "Plan", "Team", "Im Plan"]);
     expect(k.offen.at(-1)).toMatch(/Plan senden/);
     expect((await NIMM.lesen(O("Nimm Plan B", { kontext: { drole: "chefin", person: { name: "Andere Leitung" } } }))).halt).toMatch(/keine Pläne/);
     expect((await NIMM.lesen(O("Nimm Plan B", { jetzt: new Date(JETZT.getTime() + ZP_GEDAECHTNIS_MS + 1000) }))).halt).toMatch(/keine Pläne/);

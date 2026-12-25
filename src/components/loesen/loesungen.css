@@ -11,6 +11,31 @@
 .loes .loes-offen b { font-weight: 600; color: var(--tinte); }
 .loes-ganz { display: grid; gap: 8px; }
 .loes-ganz > .loes.loes { margin-block: 0; }
+/* in einer Zeile : ein kleiner Knopf, die Zeile bleibt so hoch wie sie war ; fragt er nach oder ist es getan, nimmt er die Breite darunter */
+:is(.jd-loes, .wpl-lade-zeile, .jd-gesten) > .loes.loes { flex: 0 0 auto; max-width: 48%; margin: 0; }
+:is(.jd-loes, .wpl-lade-zeile, .jd-gesten) > .loes-ganz { flex: 0 1 auto; min-width: 0; max-width: 60%; }
+:is(.jd-loes, .wpl-lade-zeile, .jd-gesten):has(> .loes > :is(.loes-feld, .loes-w, .loes-offen)) { flex-wrap: wrap; }
+:is(.jd-loes, .wpl-lade-zeile, .jd-gesten) > .loes.loes:has(> :is(.loes-feld, .loes-w, .loes-offen)) { flex: 1 0 100%; max-width: none; padding-bottom: 12px; }
+.loes button.loes-z.loes-z { min-height: 36px; padding: 0 12px; }
+/* getan, in einer schmalen Zeile : darunter, in ganzer Breite */
+.wpl-lade-zeile:has(> .loes-ganz) { flex-wrap: wrap; row-gap: 0; padding-bottom: 12px; }
+.wpl-lade-zeile > .loes-ganz.loes-ganz { flex: 1 0 100%; max-width: none; }
+/* Wilys Fenster und « Entscheidungen » : der erste Knopf ist golden, wie ihre eigenen ; Luft wie bei seinen eigenen Knöpfen */
+:is([data-wpl-lade] .wpl-lade-karte, .zne .zne-innen) .loes button.loes-ja.loes-ja { border-color: var(--akzent); border-radius: .75rem; background: var(--akzent); color: var(--akzent-tinte); }
+.zne .zne-innen > .loes.loes { margin-block: 0; }
+:is([data-wpl-lade] .wpl-lade-karte, .zne .zne-innen) .loes button.loes-ja.loes-ja:hover { background: color-mix(in srgb, var(--akzent) 92%, var(--tinte)); }
+[data-wpl-lade] .wpl-lade-karte > :is(.loes.loes, .loes-ganz) { margin: 1rem 0 0; }
+[data-wpl-lade] .wpl-lade-karte > :is(.loes, .loes-ganz) + .wpl-lade-taten { margin: .25rem 0 0 -.625rem; }
+[data-wpl-lade] .wpl-lade-reihe > li > :is(.loes.loes, .loes-ganz) { margin: 0 0 .75rem; }
+.jd-loes { display: flex; align-items: center; gap: 12px; }
+.jd-loes > .jd-zeile-knopf.jd-zeile-knopf { flex: 1 1 0; min-width: 0; width: auto; }
+@media screen and (max-width: 640px) {
+  .loes button.loes-z.loes-z { min-height: 44px; }
+  .jd-loes:has(> .loes-ganz) { flex-wrap: wrap; row-gap: 0; }
+  .jd-loes > .loes-ganz.loes-ganz { flex: 1 0 100%; max-width: none; padding: 0 0 8px; }
+  .loes .loes-haupt > .wpl-lade-ja { flex: 1 1 100%; }
+  [data-wpl-lade] .wpl-lade-karte > :is(.loes, .loes-ganz) + .wpl-lade-taten { margin-inline-start: 0; }
+}
 @media screen and (max-width: 640px) { .loes .loes-feld :is(input, select, textarea) { min-height: 44px; font-size: 16px; } }
 /* 25.12.2026 · der Beweis (Beweis.jsx) : ein Satz und die Schritte, ruhig ; voll = gelesen und da, leer = fehlt noch */
 .loes-beweis { display: grid; gap: 6px; }
@@ -23,3 +48,18 @@
 .loes-beweis li[data-da="ja"] { color: var(--tinte); }
 .loes-beweis li[data-da="ja"]::before { border-color: var(--st-ok); background: var(--st-ok); }
 @media screen and (max-width: 640px) { :is(.loes-beweis .loes-w, .loes .loes-lernt) button.loes-weg { min-height: 44px; } }
+/* 25.12.2026 · EIN DOSSIER (DossierStand.jsx, zwilling:dossier_1225) : bis wann, und ob es geht. Ein Punkt trägt die Farbe, die Wörter bleiben ruhig. */
+.loes.loes, [data-anker="assistent.loesen"] { min-width: 0; max-width: 100%; box-sizing: border-box; }
+.loes.loes:not(.fertig) { grid-template-columns: minmax(0, 1fr); }
+.loes .loes-frist { color: var(--tinte); font-variant-numeric: tabular-nums; }
+.loes .loes-stand { display: grid; gap: 6px; justify-items: start; margin: 4px 0 0; padding: 10px 12px; border-radius: 8px; background: color-mix(in srgb, var(--tinte) 4%, transparent); font-size: 12.5px; line-height: 18px; color: var(--tx-muted); font-variant-numeric: tabular-nums; }
+.loes .loes-stand > p { margin: 0; overflow-wrap: anywhere; }
+.loes .loes-stand > p > i { display: inline-block; width: 8px; height: 8px; margin-inline-end: 8px; border-radius: 50%; background: var(--tx-muted); }
+.loes .loes-stand > p > b { margin-inline-end: 8px; font-size: 13.5px; font-weight: 600; color: var(--tinte); }
+.loes .loes-stand[data-farbe="ok"] > p > i { background: var(--st-ok); }
+.loes .loes-stand[data-farbe="warnung"] > p > i { background: var(--st-warn); }
+.loes .loes-stand[data-farbe="gefahr"] > p > i { background: var(--st-gefahr); }
+.loes .loes-stand > ul { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.loes .loes-stand li b { font-weight: 600; color: var(--tinte); }
+.loes .loes-stand > .loes-hilfe { color: var(--tinte); }
+.loes .loes-stand > button.loes-weg { background: var(--flaeche); }
