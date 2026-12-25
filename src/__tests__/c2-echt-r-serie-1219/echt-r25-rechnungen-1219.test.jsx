@@ -172,7 +172,10 @@ describe("R25 · factures réelles (banc vert d'origine : src/modules/v2/messen/
       expect(s.r).toEqual({ aus: true }); expect(s.c.aufrufe).toEqual([]); expect(s.html).toBe("");
     }
     const importeure = execFileSync("git", ["grep", "--untracked", "-lE", "rechnungenEcht|RechnungenEcht", "--", "src", ":!*__tests__*", ...OHNE_PAIE], { encoding: "utf8" }).trim().split("\n").sort();
-    expect(importeure).toEqual(["src/modules/v2/ansicht/rechnungen/RechnungenEcht.jsx", "src/modules/v2/ansicht/rechnungen/rechnungenEcht.js"]);
+    // 25.12 (JUMEAU-3) : la ville en prend la seule règle des paiements, un calcul sans lecture ni écran
+    const FIN = "src/modules/planspiel1215/lesen/innen/modell1222/domaenen/finanzen.js";
+    expect(fs.readFileSync(FIN, "utf8").match(/^import .*rechnungenEcht.*$/gmi)).toEqual(['import { zahlungenAusRegister } from "../../../../../v2/ansicht/rechnungen/rechnungenEcht.js";']);
+    expect(importeure).toEqual([FIN, "src/modules/v2/ansicht/rechnungen/RechnungenEcht.jsx", "src/modules/v2/ansicht/rechnungen/rechnungenEcht.js"]);
   });
   it("Mitarbeiter (et tout profil hors Geld) : rien lu, aucun montant, la phrase « Keine Berechtigung »", async () => {
     for (const profil of ["mitarbeiter", "einsatzleiter", "lohnbuchhaltung", ""]) {

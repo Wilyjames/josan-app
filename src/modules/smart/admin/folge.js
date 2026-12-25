@@ -29,6 +29,7 @@ const REGELN = Object.freeze([
   [/^(erinnerungen-verarbeiten|josan-wachen|smart-dauerauftraege)$/, "Erinnerungen und Daueraufträge an Wily bleiben liegen."],
   [/^waechter-uhr$/, "Fristen und Erinnerungen bleiben liegen."],
   [/^tagesbericht-auto-/, "Niemand wird an den Tagesbericht erinnert."],
+  [/^tagesbericht-frist-/, "An überfällige Aufgaben im Tagesbericht erinnert niemand."],
   [/^komm-autopilot-/, "Nachrichten werden nicht von allein vorbereitet."],
   [/^(netz-motor|netz-vorschlaege|netz-vorschlaege-folgen|netz-signal-digest|netz-perf-weiter|netz-wort-memo-fuellen-1222)$/, "Abläufe gehen nicht von allein weiter."],
   [/^(signale-v2-digest|signale-faelle-zu|signale-faelle-zu-2)$/, "Meldungen kommen später, erledigte bleiben stehen."],

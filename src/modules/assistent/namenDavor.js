@@ -23,6 +23,8 @@ export function namenDerWelt(welt, drole) {
     fahrzeuge: liste(fz && fz.fahrzeuge).flatMap((v) => [txt(v && v.kennzeichen), txt(v && v.name)]).filter(Boolean), haeuser: liste(uk && uk.liste).map(name).filter(Boolean) };
   return Object.fromEntries(Object.entries(alle).map(([k, l]) => [k, sicht[k] ? l : []]));
 }
+/** Personen und Baustellen, die ein übersetzter Satz nicht anfasst (lib/assistent/pfaelzisch1225.js). Nichts davon wird gezeigt. */
+export const hausNamen = (w) => { const d = (w && w.data) || {}, n = (l) => liste(l).map((x) => txt(x && typeof x === "object" ? x.name : x)); return [...n((d.stammdaten || {}).mitarbeiter), ...n(((w || {}).ma || {}).stamm), ...liste(d.weeks).flatMap((s) => liste(s && s.blocks).flatMap((b) => liste(b && b.titles).map(txt)))].filter(Boolean); };
 const WELCHE = { person: "Welche Person", baustelle: "Welche Baustelle", kunde: "Welchen Kunden", fahrzeug: "Welches Fahrzeug", haus: "Welche Unterkunft" };
 /** Eine Antwort zum Antippen : wer oder was ist gemeint ? Nichts wird gewählt. */
 const frageNach = (kopf, zeilen) => ({ e: { erkannt: true, spracheDerFrage: "de", frage: "wissen:frage_name", parameter: {}, fehlend: [], praezisierung: null, refus: null, verstanden: [], antwort: { art: "wissen", domain: "frage_name", titel: "Name", quelle: "Stammdaten und Wochenplan", gemessen: true, rueckfrage: true, kopf, zeilen } } });

@@ -47,7 +47,9 @@ const TAFEL = [
   [X("(?:trag|leg|setz)\\p{L}*\\s+(?:bei|beim|zum|im)\\s+projekt\\s+(\\S+)\\s+die\\s+baustelle\\s+(.+?)\\s+(?:ein|dazu|an)"), "Ordne die Baustelle $2 dem Projekt $1 zu"],
   // LN, Aufgaben
   [X("(?:der|die)\\s+(leistungsnachweis\\p{L}*|ln)\\s+(.+?)\\s+(?:kam|kamen|ist|liegt)\\s+(per\\s+\\S+|auf\\s+papier)(?:\\s+(?:gekommen|da|an|rein))?"), "Der $1 $2 ist $3 gekommen"],
-  [X(`(?:setz|stell|mach)\\p{L}*\\s+(?:den|die)\\s+(leistungsnachweis\\p{L}*|ln)\\s+(?!.*(?:priorität|prio))(.+?)\\s+${WERT}`), "Setz die Priorität vom $1 $2 $3"],
+  [X(`(?:setz|stell|mach)\\p{L}*\\s+(?:den|die)\\s+(leistungsnachweis\\p{L}*|ln)\\s+(?!.*(?:priorität|prio))(.+?)\\s+${WERT}(,?\\s+(?:weil|da)\\s.+|:\\s.+)?`), "Setz die Priorität vom $1 $2 $3$4"],
+  // Plan
+  [X("(?:leg|trag|mach|setz|plan)\\p{L}*\\s+(?:für|in|bei|auf)\\s+(.+?)\\s+((?:am|für\\s+den)\\s+\\S+)\\s+(?:noch\\s+)?(einen|zwei|drei|vier)\\s+posten\\s+(?:mehr|dazu|zusätzlich)(?:\\s+(?:an|ein))?:\\s*(.+)"), "Trag in $1 $2 noch $3 $4 ein"],
   [X("setz\\p{L}*\\s+für\\s+die\\s+aufgabe\\s+(.+?)\\s+einen\\s+termin\\s+(.+)"), "Schlag für die Aufgabe $1 einen Termin $2 vor"],
   [X("(leg|erstell|mach)\\p{L}*\\s+zum\\s+befund\\s+(.+?)\\s+eine\\s+aufgabe(?:\\s+an)?"), "$1 eine Aufgabe zum Befund $2 an"],
   // Lohn
@@ -65,6 +67,7 @@ const SCHON = [/^(?:bitte\s+)?(?:leg|erstell|mach)\p{L}*\s+(?:eine\s+)?neue\s+(?
 export const klarSchon = (s, drole = "") => SCHON.some((r) => r.test(s)) || (drole === "einsatzleiter" && /^(?:bitte\s+)?gib\s.+\sfür\s+den\s+urlaub\s+frei$/iu.test(s));   // die Einsatzleitung gibt frei, sie genehmigt nicht
 export function klarSatz(roh, drole) {
   const m = mundRessourcen(roh, drole); if (m) return m;   // S2 25.12 : Fuhrpark, Material, Kraftstoff im Mund (mundRessourcen1225.js)
+  const fr = drole && drole !== "mitarbeiter" ? /^(?:bitte\s+)?[Ff]rage?\s+(\p{Lu}[\p{L}-]+(?:\s+\p{Lu}[\p{L}-]+)+):\s+(\S.{4,})$/u.exec(String(roh || "").trim()) : null; if (fr) return `Schick ${fr[1]} eine Nachricht: ${fr[2]}`;   // « Frag Arvid Brachfeld: Wer hat abgesperrt? » : die Frage geht an die Person
   const s = String(roh || "").trim().replace(/^(wer\s+kann\s.+mitnehmen)\?$/iu, "$1").replace(/[.!]+$/u, "").replace(/\s+/gu, " "); if (!s || !drole || drole === "mitarbeiter" || s.length > 260 || /\?$/u.test(s)) return null;
   for (const [re, neu, profile] of TAFEL) if ((!profile || profile.includes(drole)) && re.test(s)) { const n = s.replace(re, neu).replace(/\s+/gu, " ").replace(/\s+,/gu, ",").trim(), g = n[0].toUpperCase() + n.slice(1); return g.toLowerCase() === s.toLowerCase() ? null : g; }
   return null;

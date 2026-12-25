@@ -2,7 +2,7 @@
 // das Bett wechseln, einen Aufenthalt stornieren. Jede Tür ist die des Bildschirms (aendern, statusSetzen, belegungAendern, aufenthaltEntfernen, freigeben) ; nichts geht ohne « Ja ».
 import { anzeigeTag, berlinTag, berlinTagPlus } from "../../../lib/dates.js";
 import { txt, klein, nein, stand, nachrichten, tagLesen, TAGWORT, orteImSatz, RUECKNAHME } from "../handelnBueroHilfe.js";
-import { kurz, spanne, profil, leuteIm } from "./haus-hilfe.js"; import { hausIm, UK_TUER } from "./haus-unterkunft.js"; import { A5_TUER, A5_INNEN, A5_HAUS_GESTEN, neuesEnde } from "./haus-a5.js";
+import { antwortBauen } from "./rechnen.js"; import { kurz, spanne, profil, leuteIm } from "./haus-hilfe.js"; import { hausIm, UK_TUER } from "./haus-unterkunft.js"; import { A5_TUER, A5_INNEN, A5_HAUS_GESTEN, neuesEnde } from "./haus-a5.js";
 
 const { lebend, gleich, bildFg, KEINE_FRAGE, leute, fahrtText, autoWort, autos, UK_NICHT, FG_NICHT, GRUND, UK, FG, AUTO, tagVon } = A5_INNEN; const LEBT = ["Bestätigt", "Problem", "Änderung erforderlich"];
 export const A5B_TUER = Object.freeze({ ANGABEN: "fahrtAngabenSetzen", BETT: "unterkunftBettSetzen", STORNO: "unterkunftAufenthaltStornieren", VERTRAG_BIS: "unterkunftVertragBis", VERTRAG_ENDE: "unterkunftVertragBeenden" });
@@ -73,6 +73,13 @@ async function bettLesen(o) {
     schritt: { porte: A5B_TUER.BETT, args: { unterkunftId: u.id, belegungId: b.id, bett: neu, vorher: { von: b.von, bis: b.bis || "", bett: txt(b.bett) }, ...profil(o) }, text: `${p.name} in ${neu} eintragen` } };
 }
 const BSP_STORNO = "Zum Beispiel: Storniere die Unterkunft von Max Muster";
+/** « Drei Betten in der Pension am Freitag absagen » (MA-1 25.12) : wer dort eingetragen ist, steht zur Wahl ; Wily rät nie, wen es trifft. */
+async function stornoHaus(o) {
+  const q = await o.lesen.unterkuenfte(); if (!q) return { halt: UK_NICHT }; const h = hausIm(o.satz, q); if (!h.haus) return { halt: "In welchem Haus? Zum Beispiel: Storniere Betten in Pension Probe am Freitag" }; const heute = berlinTag(o.jetzt), m = new RegExp(`\\bam\\s+(\\d{2}\\.\\d{2}\\.\\d{4}|${TAGWORT})`, "iu").exec(o.satz), tag = (m && tagLesen(m[1], o.jetzt)) || heute;
+  const l = (h.haus.belegungen || []).filter((b) => b && txt(b.name) && txt(b.von).slice(0, 10) <= tag && (!b.bis || txt(b.bis).slice(0, 10) >= tag)), zeilen = [["Unterkunft", txt(h.haus.name)], ["Tag", anzeigeTag(tag)], ["Eingetragen", l.length ? kurz(l.map((b) => txt(b.name))) : "niemand"]];
+  if (!l.length) return { zeilen, halt: `Am ${anzeigeTag(tag)} ist in ${txt(h.haus.name)} niemand eingetragen. Betten, die nur beim Vermieter bestellt sind, sagst du dort ab.` };
+  return { zeilen, weiter: antwortBauen(`Wen soll ich in ${txt(h.haus.name)} austragen?`, { mehr: [`Am ${anzeigeTag(tag)} sind eingetragen: ${kurz(l.map((b) => txt(b.name)))}.`, "Dem Vermieter sagst du selbst ab."], chips: l.slice(0, 6).map((b) => ({ text: txt(b.name), frage: txt(b.von).slice(0, 10) > heute ? `Storniere die Unterkunft von ${txt(b.name)}` : `Trag den Auszug von ${txt(b.name)} am ${anzeigeTag(tag)} ein` })) }) };
+}
 async function stornoLesen(o) {
   const A = await aufenthalt(o, BSP_STORNO); if (!A.b) return A; const { u, b, p, heute, zeilen } = A; const von = txt(b.von).slice(0, 10);
   // A5 25.12 : « Storniere das Zimmer von Cleo ab Montag » : die Nächte davor bleiben
@@ -127,6 +134,7 @@ export const A5B_HAUS_GESTEN = Object.freeze([
   { id: "uk_vertrag_bis", titel: "Mietvertrag verlängern", ...UK, re: /^(?:bitte\s+)?verl[aä]nger\S*\b.*\b(?:vertrag|mietvertrag|miete|mietverhältnis)\b.*$/iu, passt: KEINE_FRAGE, lesen: vertragBisLesen },
   { id: "uk_vertrag_ende", titel: "Mietvertrag beenden", ...UK, re: /^(?:bitte\s+)?(?:(?:kündig|beend)\S*\b.*\b(?:vertrag|mietvertrag|mietverhältnis)\b.*|kündig(?:e|en|t|st)?\s+(?:bitte\s+)?(?:(?:die|das|den|unsere?)\s+)?(?:unterkunft|pension|hotel|wohnung|ferienwohnung|haus|gasthof|monteurzimmer)\b.*)$/iu, passt: (s) => KEINE_FRAGE(s) && !/\b(?:leere[ns]?|freie[ns]?|ungenutzte[ns]?|unbenutzte[ns]?)\b/iu.test(s), lesen: vertragEndeLesen },
   { id: "uk_bett", titel: "Bett wechseln", ...UK, re: /^(?:bitte\s+)?(?:(?:zieh|verleg)\S*\b.*\b(?:bett|zimmer|um)\b.*|(?:gib|leg|setz|pack)\S*\b.*\b(?:(?:ein\s+)?(?:anderes|neues)\s+(?:bett|zimmer)|(?:in|ins|auf)\s+(?:das\s+)?(?:bett|zimmer)\s*(?:nr\.?\s*)?[\p{L}\d]{1,6})\b.*|\p{Lu}[\p{L}'’-]+(?:\s+\p{Lu}[\p{L}'’-]+)*\s+(?:zieht|wechselt|soll|kommt)\s+.*\b(?:in|ins|auf)\s+(?:das\s+|ein\s+)?(?:anderes\s+|neues\s+)?(?:bett|zimmer)\b.*)$/iu, passt: (s) => KEINE_FRAGE(s) && !/\b(?:auszug|zieht\s+.*\baus)\b/iu.test(s) && !/\b(?:buch|reservier)/iu.test(s), lesen: bettLesen },
+  { id: "uk_storno_haus", titel: "Betten absagen", ...UK, re: /^(?:bitte\s+)?stornier\S*\s+(?:\S+\s+)?betten\s+in\s+\S/iu, passt: (s) => KEINE_FRAGE(s), lesen: stornoHaus },
   { id: "uk_storno", titel: "Aufenthalt stornieren", ...UK, re: /^(?:bitte\s+)?(?:(?:stornier|streich|lösch|entfern)\S*\b.*\b(?:unterkunft|buchung|aufenthalt|belegung|reservierung|zimmer|bett)\b.*|sag\S*\b.*\b(?:unterkunft|buchung|reservierung|zimmer)\b.*\bab\s*[.!]*)$/iu, passt: (s) => KEINE_FRAGE(s) && /\b(?:von|für)\s+\p{Lu}/u.test(s), lesen: stornoLesen },
 ]);
 

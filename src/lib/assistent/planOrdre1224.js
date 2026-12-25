@@ -29,7 +29,7 @@ export const ORDRE_REFUS = Object.freeze({
   schon: R("schon", "Das steht schon so im Plan."),
 });
 export const istOrdre = (a) => !!a && clean(a.was) === "ordre";
-export const ART = Object.freeze({ EINPLANEN: "einplanen", POSTEN: "posten", ZEIT: "zeit", FUNKTION: "funktion", ABSAGEN: "absagen", WIEDER: "wieder", MATERIAL: "material" });
+export const ART = Object.freeze({ EINPLANEN: "einplanen", POSTEN: "posten", ZEIT: "zeit", FUNKTION: "funktion", ABSAGEN: "absagen", WIEDER: "wieder", POSTEN_WEG: "posten_weg", MATERIAL: "material" });
 
 // ---- finden ------------------------------------------------------------------------------
 /** Woche und Tag eines Datums ; `null` : keine solche Woche im Plan. */
@@ -189,6 +189,16 @@ function absagen({ T, a }) {
   }
   return { l, info, spuren };
 }
+/** Offene Posten wegnehmen (A1 25.12.) : nur Zeilen ohne Namen, die letzten zuerst ; wer eingeplant ist, bleibt. */
+function postenWeg({ T, a }) {
+  const l = [], info = [], spuren = [], ort = clean(a.ort), n = Math.max(1, Number(a.anzahl) || 1);
+  for (const t of T.l) {
+    const s = schichtenAmTag(t.week, ort, t.d, a); if (!s.length) return nein(keine(ort, t.iso), { iso: t.iso }); const offen = s.flatMap((x) => (x.b.pers || []).map((p, pi) => ({ bi: x.bi, pi, uhr: x.uhr, z: p && p.perDay ? p.perDay[t.d] : null }))).filter((x) => x.z && leer(x.z) && clean(x.z.funktion) && (!a.funktion || gleicheFn(x.z.funktion, a.funktion)));
+    if (offen.length < n) return nein(R("nichts_offen", offen.length ? `In ${ort} ${offen.length === 1 ? "ist" : "sind"} am ${anzeigeTag(t.iso)} nur ${offen.length} Posten offen.` : `In ${ort} ist am ${anzeigeTag(t.iso)} kein solcher Posten offen.`), { iso: t.iso });
+    for (const x of offen.slice(-n)) { const f = clean(x.z.funktion); l.push({ k: "zelle", bi: x.bi, pi: x.pi, d: t.d, ...setze(x.z, { funktion: "" }) }); info.push({ iso: t.iso, uhr: x.uhr, bi: x.bi, d: t.d, funktion: f }); spuren.push(spurZeile({ bi: x.bi, d: t.d, titel: ort }, { aktion: "schicht_geaendert", vorher: f, nachher: null, feld: "funktion" })); }
+  }
+  return { l, info, spuren };
+}
 /** Eine abgesagte Schicht findet doch statt (A1 25.12.) : der Status geht auf « geplant » zurück, wie von Hand. Wer dort steht und an dem Tag inzwischen woanders arbeitet, hält den Auftrag auf. */
 function wieder({ T, a }) {
   const l = [], info = [], spuren = [], ort = clean(a.ort);
@@ -211,7 +221,7 @@ function material({ T, a }) {
   const l = [], je = new Map(), wo = []; for (const x of a.zeilen || []) { const b = (T.week.blocks || [])[x.bi]; if (!b || !clean((b.titles || [])[x.d]) || niemandVorOrt((((b.days || [])[x.d]) || {}).status)) return nein(ORDRE_REFUS.geaendert); const mi = je.get(x.bi) ?? (b.mat || []).length; je.set(x.bi, mi + 1); l.push({ k: "mat", bi: x.bi, mi, zeile: { ...x.zeile, tag: x.d } }); const w = wo.find((y) => y.bi === x.bi && y.d === x.d); if (w) w.n += 1; else wo.push({ bi: x.bi, d: x.d, n: 1, titel: clean(b.titles[x.d]) }); }
   return l.length ? { l, info: [], spuren: wo.map((x) => spurZeile(x, { aktion: "schicht_geaendert", vorher: null, nachher: `${x.n} Artikel vorgemerkt`, feld: "material" })) } : nein(ORDRE_REFUS.schon);
 }
-const RECHNE = { [ART.EINPLANEN]: einplanen, [ART.POSTEN]: posten, [ART.ZEIT]: zeit, [ART.FUNKTION]: funktion, [ART.ABSAGEN]: absagen, [ART.WIEDER]: wieder, [ART.MATERIAL]: material };
+const RECHNE = { [ART.EINPLANEN]: einplanen, [ART.POSTEN]: posten, [ART.ZEIT]: zeit, [ART.FUNKTION]: funktion, [ART.ABSAGEN]: absagen, [ART.WIEDER]: wieder, [ART.POSTEN_WEG]: postenWeg, [ART.MATERIAL]: material };
 /** Das Bild der Karte : steht später etwas anderes da, wird nichts geschrieben. */
 const bild = (l) => JSON.stringify(l.map((a) => (a.k === "tag" ? [a.k, a.bi, a.d, a.feld, clean(a.vor), a.neu] : a.k === "zelle" ? [a.k, a.bi, a.pi, a.d, a.patch, a.davor.map(([, , v]) => clean(v))] : a.k === "zeile" ? [a.k, a.bi, a.pi, a.zeile.perDay.map((z) => clean(z.funktion) + clean(z.gemeldet))] : a.k === "mat" ? [a.k, a.bi, a.mi, MAT_FELDER.map((k) => clean(a.zeile[k]))] : [a.k, a.bi, a.kasten.titles, a.kasten.pers.length])));
 
@@ -264,7 +274,7 @@ async function bescheid(h, r, week, status, a) {
 /** Der Hinweg, gerufen von `planSchreiben`. */
 export async function ordreSchreiben(h, args) {
   tuerPruefen(h, args.von); const r = ordreVorbereiten({ weeks: h.weeks ? h.weeks() : [], args, stammdaten: h.stammdaten ? h.stammdaten() : null, darf: h.darf }); if (!r.ok) wirf(r.refus);
-  if (args.stand && args.stand !== r.stand) wirf(ORDRE_REFUS.geaendert); await monate(h, r.tage.map((t) => t.iso)); const week = h.weeks()[r.wi], status = r.ordre === ART.POSTEN || r.ordre === ART.FUNKTION || r.ordre === ART.MATERIAL ? null : await bestaetigungen(h, week);
+  if (args.stand && args.stand !== r.stand) wirf(ORDRE_REFUS.geaendert); await monate(h, r.tage.map((t) => t.iso)); const week = h.weeks()[r.wi], status = r.ordre === ART.POSTEN || r.ordre === ART.POSTEN_WEG || r.ordre === ART.FUNKTION || r.ordre === ART.MATERIAL ? null : await bestaetigungen(h, week);
   await schreibe(h, r.wi, r.weekTag, (w) => vor(w, r.l), (w) => heim(w, mitKern(r.l))); const ok = await spur(h, r, args.von, false, args.grund), n = await bescheid(h, r, week, status, args);
   if (r.ordre === ART.ABSAGEN) try { const { sonstigeAntraegeRepository } = await import("../../modules/antraege/repository.js"); for (const i of r.info) await sonstigeAntraegeRepository.schichtStorniert({ tag: r.weekTag, schichtRef: { weekTag: r.weekTag, block: i.bi, tag: i.d }, akteur: clean(args.von), grund: args.grund || null }); } catch { /* wie im Plan : die Anträge gleichen sich beim nächsten Öffnen ab */ }
   if (r.ordre === ART.WIEDER) await stornoEinziehen(week, r.wi, r);

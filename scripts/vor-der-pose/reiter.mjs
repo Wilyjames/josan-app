@@ -1,0 +1,8 @@
+// Z3 · 25.12.2026 — LES ONGLETS PAR MODULE, dans plusieurs états (alle-schirme.mjs --inventar) : lesquels s'ouvrent en un clic, lesquels ont disparu.   node scripts/vor-der-pose/reiter.mjs <profil-largeur> <dossier 02.11.> <dossier 17.12.> <dossier d'aujourd'hui>
+import fs from "node:fs"; import path from "node:path";
+const [wer, ...D] = process.argv.slice(2), J = D.map((d) => JSON.parse(fs.readFileSync(path.join(d, `${wer}.json`), "utf8"))), rein = (t) => t.replace(/[^\p{L} ]/gu, " ").replace(/\s+/g, " ").trim();
+const je = J.map((j) => { const m = {}; for (const [o, x] of Object.entries(j)) { const v = o.split(" › ")[0]; m[v] ||= new Set(); if (o === v) for (const [k, d] of Object.entries(x.dinge || {})) if (k.startsWith("Reiter: ") && d.z !== "css") m[v].add(rein(k.slice(8))); } return m; });
+const alleWorte = new Map(); for (const [o, x] of Object.entries(J.at(-1))) for (const [k, d] of Object.entries(x.dinge || {})) if (d.z !== "css") { const w = rein(k.replace(/^[^:]+: /, "")).toLowerCase(); if (!alleWorte.has(w)) alleWorte.set(w, o); }
+const alleViews = new Set(je.flatMap((m) => Object.keys(m)));
+for (const v of [...alleViews].sort()) { const l = je.map((m) => (m[v] ? [...m[v]] : null)), jetzt = new Set((l.at(-1) || []).map((x) => x.toLowerCase())); const fehlt = [...new Set(l.slice(0, -1).flatMap((x) => x || []))].filter((x) => !jetzt.has(x.toLowerCase()));
+  if (fehlt.length || !l.at(-1)) console.log(`${v}\t${l.map((x) => (x ? x.length : "kein Schirm")).join(" → ")}\t${fehlt.map((x) => { const wo = alleWorte.get(x.toLowerCase()); return `${x} [${l.slice(0, -1).map((y, i) => (y && y.includes(x) ? ["02.11.", "17.12."][i] : "")).filter(Boolean).join(", ")}]${wo ? ` → jetzt: ${wo}` : " → NICHT GEFUNDEN"}`; }).join(" · ")}`); }

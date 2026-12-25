@@ -14,7 +14,7 @@ import { useOhneSatzServer } from "../lohnStand1224.js"; import { useFehltInKost
 import { Fragment, useMemo, useState, useEffect, useRef } from "react"; import { zahlOderStrich } from "../../../lib/planUngelesen.js"; import { useAutomatikDarf } from "../../../lib/automatikTor.js"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { controllingSuchQuellen } from "../sucheQuellen.js";   /* SUCHE-MODULE L4 */ import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { KAT_LABEL, datevOhneKontoText, datevOhneKontoSatz } from "../kostenKategorien.js"; import { fahrzeugHerkunftText } from "../../fuhrpark/kostenAnteil.js";   // R3.4 S4 : le nom de la catégorie dans la Herkunft ; EXT-01 : le véhicule et ses jours
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { controllingInfoAn } from "../wirtschaftLage.js"; import { vorschlagSatz } from "../zahlenLage.js"; import { InfoSatz } from "./InfoLage.jsx"; import GeldZwillingPanel from "../../zwillingRegler/verhalten/GeldZwilling.jsx";
-import { useQuery } from "@tanstack/react-query"; import { Zahl, ZahlTuer, ZahlTeileZeile } from "./ZahlAuf.jsx"; import { useZahlAuf, zumEintrag } from "../zahlAuf1224.js"; import { SUMME, seauTuer, positionZiel, zahlOeffnetAn, ausserhalbDerSpalte } from "../zahlTeile1224.js"; import { useRechnregEineQuelle } from "../../ln/useRechnregEineQuelle1213.js"; import GeldRuhig from "./GeldRuhig1223.jsx";   // Z1 N3 (13.12)
+import { kopfZeitVon } from "../kopfZeit1225.js"; import { useWochenFilter } from "../../kraftstoff/kopfWoche1225.js"; import KopfWocheZeile from "../../kraftstoff/components/KopfWocheZeile.jsx"; import KopfWocheFilter from "../../kraftstoff/components/KopfWocheFilter.jsx"; import { useQuery } from "@tanstack/react-query"; import { Zahl, ZahlTuer, ZahlTeileZeile } from "./ZahlAuf.jsx"; import { useZahlAuf, zumEintrag } from "../zahlAuf1224.js"; import { SUMME, seauTuer, positionZiel, zahlOeffnetAn, ausserhalbDerSpalte } from "../zahlTeile1224.js"; import { useRechnregEineQuelle } from "../../ln/useRechnregEineQuelle1213.js"; import GeldRuhig from "./GeldRuhig1223.jsx";   // Z1 N3 (13.12)
 import { queryClient } from "../../../data/queryClient.js"; import { mieteNichtGemessen, materialAusCache, MIETE_NICHT_GEMESSEN_TITEL, MIETE_NICHT_GEMESSEN_TEXT } from "../mieteNichtGemessen.js";   // audit 05.12 D4 (M11) : affichage seulement
 import { fehlerKlartext } from "../../../lib/fehlerKlartext.js";   /* N2 13.12 : le motif du serveur en allemand, jamais brut (« upstream timeout ») */ import ZentraleKopf from "../../gemeinsam/ZentraleKopf.jsx"; import { tt, activeLocale } from "../../../i18n.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";   // M3 audit-fix 08.12 (16)
 import { frage } from "../../../lib/frage.js";
@@ -393,7 +393,7 @@ function baustellenNamen(data) {
 /* Exporté pour le banc de rendu de la ronde 7 (même raison que
    `RechnungZeitraumVorschlag` ci-dessous) : le bouton de masse « ↩ Alle
    Zuordnungen zurücksetzen » se prouve RENDU, pour le bon profil. */
-export function ZuordnungTab({ st, data, toast, drole, schreibRechte = null }) {
+export function ZuordnungTab({ st, data, toast, drole, schreibRechte = null, kopf = null }) {
   const namen = useMemo(() => baustellenNamen(data), [data]);
   // S59 (audit SZENARIEN) — « StatistikBereich.jsx n'appelle jamais
   // darfSchreiben : les boutons l.346-364 restent armés ». Winter cliquait
@@ -408,8 +408,8 @@ export function ZuordnungTab({ st, data, toast, drole, schreibRechte = null }) {
   const darfKosten = darfSchreiben("kosten", drole, schreibRechte);
   const darf = darfKosten;
   // La file DÉCOULE du modèle réglé — « ensuite on a le vorschlag » (Wortlaut 27).
-  const liste = useMemo(() => kostenListe({ alleKosten: st.alleKosten, zuordnungen: st.zuordnungen, einstellungen: st.einstellungen }, allEinsaetze(data)), [st.alleKosten, st.zuordnungen, st.einstellungen, data]);   // R34 S3 : la même position que la Rentabilität ; Z1 25.12 : la même liste chez Smart et Wily
-  const offen = liste.filter(istOffeneKosten);   // A6 (23.12.) : Gemeinkosten legt das Kostenmodell nie um ; dieselbe Zahl wie der Zwilling daneben
+  const alle = useMemo(() => kostenListe({ alleKosten: st.alleKosten, zuordnungen: st.zuordnungen, einstellungen: st.einstellungen }, allEinsaetze(data)), [st.alleKosten, st.zuordnungen, st.einstellungen, data]);   // R34 S3 : la même position que la Rentabilität ; Z1 25.12 : la même liste chez Smart et Wily
+  const zeit = useWochenFilter(kopf), liste = zeit.nur(alle); const offen = liste.filter(istOffeneKosten);   // A6 (23.12.) : Gemeinkosten legt das Kostenmodell nie um ; dieselbe Zahl wie der Zwilling daneben
   const erledigt = liste.filter((x) => x.status !== "vorschlag" || x.nichtUmlegen); const rueckbar = zuruecksetzbar(erledigt);   // mod-statistik 20
 
   const [busy, setBusy] = useState(false);
@@ -589,7 +589,7 @@ export function ZuordnungTab({ st, data, toast, drole, schreibRechte = null }) {
           <span className="sec-t">{tt("KOSTEN-ZUORDNUNG — VORSCHLÄGE")} ({zahlOderStrich(offen.length)})</span></div>
         <div className="sec-b">
           <div className="hint">{tt("Alle Kosten mit Bezug zu einer Baustelle steigen mit einem Zuordnungs-Vorschlag hier auf. Vorschlag annehmen, oder ablehnen und manuell zuordnen.")}</div>
-          {controllingInfoAn() && liste.length > 0 && <InfoSatz anker="statistik.vorschlag-satz" titel="Kosten-Zuordnung" satz={vorschlagSatz(offen, liste.length)} />}{offen.length > 0 && darfKosten && <div className="st-massen">
+          {controllingInfoAn() && liste.length > 0 && <InfoSatz anker="statistik.vorschlag-satz" titel="Kosten-Zuordnung" satz={vorschlagSatz(offen, liste.length)} />}<KopfWocheZeile filter={zeit} n={liste.length} von={alle.length} />{offen.length > 0 && darfKosten && <div className="st-massen">
             <button className="btn ok" disabled={busy} onClick={alleAnnehmen}>
               ⚡ {busy ? tt("…") : tt("Alle Vorschläge annehmen")} ({offen.length})
             </button>
@@ -1485,7 +1485,7 @@ function sortLabel(f) {
 // ============================================================
 //  3) KOSTENMODELL — Kosten propres (flexible) + remontées (lecture)
 // ============================================================
-export function KostenTab({ st, data, toast, drole = "statistiker", schreibRechte = null, goto = null }) { const formMarke = useWurzelMarke("data-rf-form", stFormKette); /* M3 11.11 PR-verw-l-06 : remplace :has(> .sec > .sec-b > .st-form:not([style])) */   // c-stat 05 : exporté pour son banc (double tap)
+export function KostenTab({ st, data, toast, drole = "statistiker", schreibRechte = null, goto = null, kopf = null }) { const formMarke = useWurzelMarke("data-rf-form", stFormKette); /* M3 11.11 PR-verw-l-06 : remplace :has(> .sec > .sec-b > .st-form:not([style])) */   // c-stat 05 : exporté pour son banc (double tap)
   const leer = { id: null, kategorie: "frei", kategorieFrei: "", bezeichnung: "", betrag: "", datum: isoDay(new Date()), baustelle: "", verteilungsregel: "direkt", rhythmus: "einmalig", guelltigBis: "", satzModus: "betrag", satz: "", einheit: "einsatztag", aufteilung: [], von: "", bis: "" }; const offen = zahlOeffnetAn() && typeof goto === "function" ? new Set(ansichtenVon(drole)) : null, tuer = (k) => { const z = offen && k.satzModus !== "satz" ? positionZiel(k, (v) => offen.has(v)) : null; return z ? () => zumEintrag(goto, z) : null; };   // Z2 24.12 : der Betrag öffnet seinen Eintrag
   const [form, setForm] = useState(leer);
   // 04.09.2026 — le droit d'écrire se DEMANDE (roles.js:755, domaine « kosten »).
@@ -1735,7 +1735,7 @@ export function KostenTab({ st, data, toast, drole = "statistiker", schreibRecht
             <span className="empty-ic" aria-hidden="true">📋</span>
             {tt("Noch keine eigenen Kosten erfasst.")}</div></LeerOderFehlerSchalter>}
           <div className="kf-liste">
-            {st.eigeneKosten.map((k) => (
+            <KopfWocheFilter kopf={kopf} liste={st.eigeneKosten}>{(sicht) => sicht.map((k) => (
               <div key={k.id} className="kf-item blau" data-such-key={"eigene:" + k.id}>
                 <div className="kf-item-h"><b className="kf-item-t" style={{ overflowWrap: "anywhere" }}>💶 {kostenPositionLabel(k)}</b>
                   <span className="kf-chip blau">{k.satzModus === "satz"
@@ -1782,7 +1782,7 @@ export function KostenTab({ st, data, toast, drole = "statistiker", schreibRecht
                   {darf && <button data-anker="statistiker-eigene-kosten-loeschen" className="btn ghost sm" onClick={() => loeschen(k)}>{tt("Löschen")}</button>}
                 </div>
               </div>
-            ))}
+            ))}</KopfWocheFilter>
           </div>
         </div>
       </section>
@@ -1852,7 +1852,7 @@ export function KostenTab({ st, data, toast, drole = "statistiker", schreibRecht
             <span className="empty-ic" aria-hidden="true">↗</span>
             {tt("Keine Kosten aus den Abteilungen.")}</div></LeerOderFehlerSchalter>}
           <div className="kf-liste">
-            {[...st.verwaltungKosten, ...(st.fuhrparkKosten || [])].map((k) => (
+            <KopfWocheFilter kopf={kopf} liste={[...st.verwaltungKosten, ...(st.fuhrparkKosten || [])]}>{(sicht) => sicht.map((k) => (
               <div key={k.id} className="kf-item">
                 <div className="kf-item-h"><b className="kf-item-t" style={{ overflowWrap: "anywhere" }}>💶 {kostenPositionLabel(k)}</b>
                   <span className="kf-chip grau"><ZahlTuer an={!!tuer(k)} tat={tuer(k)}>{eur(k.betrag)}</ZahlTuer></span></div>
@@ -1862,7 +1862,7 @@ export function KostenTab({ st, data, toast, drole = "statistiker", schreibRecht
                   <span>🎯 {k.baustelle || tt("Pauschal / global")}</span>
                 </div>
               </div>
-            ))}
+            ))}</KopfWocheFilter>
           </div>
         </div>
       </section>
@@ -2064,7 +2064,7 @@ export default function StatistikBereich({ view, data, fin, setFin, fuelwk, rech
     data, fin, fuelwk, rechnreg, ist, st, ksAnfragen: ks.anfragen,
     periode, anker, sortBy, befund,
   });
-  const satzDinge = useMemo(() => (+rentab.ohneSatz > 0 && !rentab.lohnDatenFehlen && loestAn() ? ohneSatzDinge({ geld: rentab.geld, sd: data && data.stammdaten, drole, periode, anker }) : null), [rentab.ohneSatz, rentab.lohnDatenFehlen, rentab.geld, data, drole, periode, anker]); const ctx = { rentab, satzDinge, periode, setPeriode, anker, setAnker, sortBy, setSortBy, toast, fin, setFin, rechnreg, ist, drole, schreibRechte, data, fuelwk, st, goto };
+  const satzDinge = useMemo(() => (+rentab.ohneSatz > 0 && !rentab.lohnDatenFehlen && loestAn() ? ohneSatzDinge({ geld: rentab.geld, sd: data && data.stammdaten, drole, periode, anker }) : null), [rentab.ohneSatz, rentab.lohnDatenFehlen, rentab.geld, data, drole, periode, anker]); const ctx = { rentab, satzDinge, periode, setPeriode, anker, setAnker, sortBy, setSortBy, toast, fin, setFin, rechnreg, ist, drole, schreibRechte, data, fuelwk, st, goto }; const kopf = useMemo(() => kopfZeitVon(periode, anker), [periode, anker]), wahl = <PeriodSwitch periode={periode} setPeriode={setPeriode} anker={anker} setAnker={setAnker} />;   // 25.12 (Chef) : dieselbe Wahl in allen vier Reitern
   // SUCHE-MODULE L4 : la MÊME liste de Zuordnung que l'écran (ZuordnungTab), et la recherche des quatre écrans du Controlling.
   const suchZuordnung = useMemo(() => { const ein = allEinsaetze(data); const bs = [...new Set(ein.map((e) => `${clean(e.baustelle)}|${clean(e.anr)}`))].map((k) => { const [baustelle, anr] = k.split("|"); return { baustelle, anr }; }).filter((b) => b.baustelle && b.baustelle !== "—"); return kostenZuordnungListe({ kostenPositionen: unterkunftBelegungenAufloesen(st.alleKosten, ein), decisions: st.zuordnungen, einstellungen: st.einstellungen, baustellen: bs }); }, [st.alleKosten, st.zuordnungen, st.einstellungen, data]);
   const suchQuellen = useMemo(() => controllingSuchQuellen({ zeilen: rentab.res && rentab.res.zeilen, zuordnung: suchZuordnung, eigeneKosten: st.eigeneKosten, label: { kosten: kostenPositionLabel, kategorie: kostenKategorieLabel, status: (x) => tt(zuordnungStatusInfo(x).label) }, oeffnen: (zielView, k) => zuSchirm(zielView, k, { aktuelleView: view }), ohneLohn: !!(rentab.lohnDatenFehlen && !rentab.ausAgregat) }), [rentab.res, rentab.lohnDatenFehlen, rentab.ausAgregat, suchZuordnung, st.eigeneKosten, view]);
@@ -2113,7 +2113,7 @@ export default function StatistikBereich({ view, data, fin, setFin, fuelwk, rech
        de typographie scopées `.stk` (boutons, chiffres tabulaires). Deux
        moitiés d'un même écran ne peuvent pas parler deux langues de
        mise en page. Un seul cadre les tient — aucun comportement ne bouge. */
-    <div data-anker="statzuord" className="kf-lt stk">{suchKopf}
+    <div data-anker="statzuord" className="kf-lt stk">{suchKopf}{wahl}
       {/* 04.09.2026 — l'inventaire était rendu SANS profil : le sélecteur qui
           déplace des milliers d'euros restait ouvert à tout le monde, et sa
           ligne de Verlauf partait avec `akteur: undefined`. Il reçoit les deux.
@@ -2125,7 +2125,7 @@ export default function StatistikBereich({ view, data, fin, setFin, fuelwk, rech
       <KostenInventar st={st} toast={toast} drole={drole} akteur={akteurName(drole)}
         schreibRechte={schreibRechte}
         periode={periode} ankerIso={anker} satzBasis={rentab.res.basis} summe={rentab.res.summe} goto={goto} />
-      <ZuordnungTab st={st} data={data} toast={toast} drole={drole} schreibRechte={schreibRechte} />
+      <ZuordnungTab st={st} data={data} toast={toast} drole={drole} schreibRechte={schreibRechte} kopf={kopf} />
     </div>
   );
   // Konzept 07.08 §M : le tableau de pilotage COIFFE la rentabilité —
@@ -2134,7 +2134,7 @@ export default function StatistikBereich({ view, data, fin, setFin, fuelwk, rech
     <WirtschaftCockpit ctx={ctx} />
     <RentabilitaetTab ctx={ctx} goto={goto} />
   </>);
-  if (view === "statkosten") return <>{suchKopf}<KostenTab st={st} data={data} toast={toast} drole={drole} schreibRechte={schreibRechte} goto={goto} /></>;
+  if (view === "statkosten") return <>{suchKopf}<div className="stk">{wahl}</div><KostenTab st={st} data={data} toast={toast} drole={drole} schreibRechte={schreibRechte} goto={goto} kopf={kopf} /></>;
   // 30.09.2026 · §E1 (update 9 du concept, Wortlaut 219) — LA DEFIZITANALYSE
   // DEVIENT L'ÉCRAN WIRTSCHAFT. Le nouvel écran COIFFE l'ancien, il ne
   // l'efface pas : la clé de vue (`defizit`), les droits de `lib/roles.js` et
@@ -2142,8 +2142,8 @@ export default function StatistikBereich({ view, data, fin, setFin, fuelwk, rech
   // poste que `DefizitTab` rend depuis le 07.08 reste consultable dessous.
   // « Anciens liens, noms, droits et exports préservés » : un écran neuf qui
   // fait disparaître le précédent oblige à rechercher ce qu'on lisait hier.
-  if (view === "defizit")   return (<div data-anker="statistik.wirtschaft">{suchKopf}
-    <Wirtschaft ctx={ctx} /><ErloesSchirm data={data} rechnreg={rechnreg} fin={fin} drole={drole} toast={toast} schreibRechte={schreibRechte} />
+  if (view === "defizit")   return (<div data-anker="statistik.wirtschaft">{suchKopf}<div className="stk">{wahl}</div>
+    <Wirtschaft ctx={ctx} /><ErloesSchirm data={data} rechnreg={rechnreg} fin={fin} drole={drole} toast={toast} schreibRechte={schreibRechte} zeit={kopf} anker={anker} />
     {/* 27.10.2026 · ORDRE DE PROPRIETAIRE (« rien ne doit être redondant », choix « retirer l'ancien ») : `DefizitTab` n'est plus monté sous Wirtschaft — le détail par poste vit en ④, la liste des déficits au Wirtschafts-Cockpit, et la Baustelle de « Analysieren » est lue par Wirtschaft. */}
   </div>);
   return <>{suchKopf}<RentabilitaetTab ctx={ctx} goto={goto} /></>;
