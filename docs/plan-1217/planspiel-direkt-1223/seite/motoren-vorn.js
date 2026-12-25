@@ -68,8 +68,17 @@ const MOTV = (() => {
   const E = document.createElement('div'); E.id = 'motoren'; E.setAttribute('role', 'navigation'); E.setAttribute('aria-label', 'Die neun Motoren'); $('flaeche').before(E);
   const stand = MOTOR.map(() => RECH()), alt = [];
   const schild = i => { const q = stand[i], w = q.s === 'fehlt' && BALD ? 'liest …' : WORT[q.s]; return `<span class="mvn"><i class="pkt"></i><b>${kurz[i]}</b> <i class="mvs">${w}</i></span> <span class="mvz">${q.z ? `<b>${q.z}</b>${q.e ? ` ${q.e}` : ''}` : q.s === 'zu' ? `<em class="mvl">${ico('lock')}</em>` : `<em>${q.w || w}${q.s === 'rechnet' ? ' …' : ''}</em>`}</span> <span class="mvt">${q.t}</span>`; };
-  E.innerHTML = MOTOR.map((m, i) => `<button type="button" data-do="motor:${i}" data-motor="${i}"></button>`).join('');
-  const K = [...E.children];
+  const schildH = i => `<button type="button" data-do="motor:${i}" data-motor="${i}"></button>`;
+  /* Drei Gruppen (DOSSIER-SMART-1225.md): dieselben neun, geordnet nach dem, was man mit ihnen tut */
+  const GRM = [['Verstehen', [5, 2, 1]], ['Entscheiden', [0, 3, 4]], ['Kontrollieren', [6, 8, 7]]], folge = DOS.an ? GRM.flatMap(g => g[1]) : MOTOR.map((_, i) => i);
+  E.innerHTML = DOS.an ? GRM.map(([n, l], g) => `<div class="mvgr" role="group" aria-label="${n}"><button type="button" class="mvgk" data-do="mvgr:${g}" aria-expanded="true"><span>${n}</span><em></em></button>${l.map(schildH).join('')}</div>`).join('') : MOTOR.map((m, i) => schildH(i)).join('');
+  const K = MOTOR.map((_, i) => E.querySelector(`[data-motor="${i}"]`)), G = [...E.querySelectorAll('.mvgr')];
+  /* Was die Person auf- oder zuklappt, bleibt so (in diesem Tab). Sonst sind alle offen, und nur wo der Platz nicht reicht, klappt eine zu: nie die mit der offenen Ansicht. */
+  const GZ = (() => { try { return JSON.parse(sessionStorage.getItem('josan-ps-mvgr') || '{}') || {}; } catch (e) { return {}; } })();
+  const gZu = (g, zu) => { G[g].classList.toggle('zu', zu); const k = G[g].firstElementChild; k.setAttribute('aria-expanded', zu ? 'false' : 'true'); k.title = zu ? GRM[g][1].map(i => kurz[i]).join(', ') : ''; };
+  const gPlatz = () => { if (!DOS.an) return; const a = offen(), da = GRM.findIndex(g => g[1].includes(a)); G.forEach((_, g) => gZu(g, GZ[g] === 1 && g !== da)); if (innerWidth <= 950) return; const c = getComputedStyle(E), frei = E.clientWidth - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight); for (const g of [2, 0, 1].sort((x, y) => (GZ[x] === 0) - (GZ[y] === 0))) { if (G.reduce((n, e) => n + e.offsetWidth + 2, 0) <= frei) break; if (g !== da) gZu(g, true); } };
+  const gZahl = () => { if (DOS.an) GRM.forEach(([, l], g) => { const n = l.filter(i => stand[i].s === 'ruft').length, k = G[g].firstElementChild; k.style.setProperty('--t', C.gelb); k.lastElementChild.textContent = n || ''; k.setAttribute('aria-label', GRM[g][0] + (n ? `: ${n} brauchen dich` : '')); }); };
+  if (DOS.an) { ACT.mvgr = g => { const zu = !G[g].classList.contains('zu'); GZ[g] = zu ? 1 : 0; try { sessionStorage.setItem('josan-ps-mvgr', JSON.stringify(GZ)); } catch (e) { /* ohne Speicher gilt es bis zum Neuladen */ } gPlatz(); if (zu) gZu(g, true); }; addEventListener('resize', gPlatz); }
   /* ---- das Feld eines Motors: beim Zeigen und beim Tastatur-Fokus (Chef, 25.12.2026) : wie es steht, was er sagt. EIN Feld für alle neun ; es liegt über der Seite, damit das Band rollen darf und an keinem Rand etwas fehlt. ---- */
   const blase = document.createElement('div'); blase.id = 'mvblase'; blase.setAttribute('role', 'tooltip'); blase.hidden = true; E.after(blase); let BI = -1;
   const standT = i => { const q = stand[i], w = q.s === 'fehlt' && BALD ? 'liest …' : WORT[q.s]; return { w, e: [q.z && q.z !== '–' ? q.z : q.w && q.w !== w && q.s !== 'fehlt' ? q.w + ':' : '', q.z && q.z !== '–' ? q.e : '', q.t].filter(Boolean).join(' ').replace(/([^\s,:]) (zuerst|dann)\b/, '$1, $2').replace(/^(Heute|Jetzt) /, '$1: ') }; };
@@ -79,7 +88,7 @@ const MOTV = (() => {
     const k = K[i].getBoundingClientRect(), v = blase.offsetParent ? blase.offsetParent.getBoundingClientRect() : { left: 0, top: 0 }, b = blase.offsetWidth; blase.style.left = Math.max(8, Math.min(k.left + 4, innerWidth - b - 8)) - v.left + 'px'; blase.style.top = k.bottom + 6 - v.top + 'px'; };
   K.forEach((k, i) => { k.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') blaseAuf(i); }); k.addEventListener('pointerleave', () => { if (BI === i && !k.matches(':focus-visible')) blaseZu(); }); k.addEventListener('focus', () => { if (k.matches(':focus-visible')) blaseAuf(i); }); k.addEventListener('blur', blaseZu); k.addEventListener('click', blaseZu); });
   E.addEventListener('scroll', blaseZu, { passive: true }); E.addEventListener('keydown', e => { if (e.key === 'Escape' && BI >= 0) { e.stopPropagation(); blaseZu(); } });
-  const zeige = i => { const h = geh(schild(i)); if (alt[i] === h) return; alt[i] = h; K[i].innerHTML = h; K[i].dataset.z = stand[i].s; K[i].style.setProperty('--t', FARBE[stand[i].s]); { const x = standT(i), t = document.createElement('i'); t.innerHTML = `${kurz[i]}: ${x.w}${x.e ? ', ' + x.e : ''}`; K[i].setAttribute('aria-label', t.textContent); } if (BI === i) blase.innerHTML = blaseT(i); };
+  const zeige = i => { const h = geh(schild(i)); if (alt[i] === h) return; alt[i] = h; K[i].innerHTML = h; K[i].dataset.z = stand[i].s; K[i].style.setProperty('--t', FARBE[stand[i].s]); { const x = standT(i), t = document.createElement('i'); t.innerHTML = `${kurz[i]}: ${x.w}${x.e ? ', ' + x.e : ''}`; K[i].setAttribute('aria-label', t.textContent); } if (BI === i) blase.innerHTML = blaseT(i); gZahl(); };
   K.forEach((_, i) => zeige(i));
   let haltNr = -1, ruhe = false, sig = '', akt = -2, reihe = [], lauf = 0;
   const pause = window.requestIdleCallback ? f => requestIdleCallback(f, { timeout: 250 }) : f => setTimeout(f, 60);
@@ -97,11 +106,11 @@ const MOTV = (() => {
   const eins = () => { lauf = 0; const t = performance.now(); if (!window.FERTIG) return los(); while (reihe.length && performance.now() - t < 12) rechne(reihe.shift()); if (reihe.length) return los(); if (!ruhe && !R.laeuft) { ruhe = true; reihe = [4]; los(); } };
   const los = () => { if (!lauf) { lauf = 1; pause(eins); } };
   const puls = () => {
-    const a = offen(); if (a !== akt) { akt = a; K.forEach((k, i) => { if (i === a) k.setAttribute('aria-current', 'true'); else k.removeAttribute('aria-current'); }); if (a >= 0) requestAnimationFrame(() => { if (akt !== a || E.scrollWidth <= E.clientWidth) return; const k = K[a]; E.scrollTo({ left: k.offsetLeft - (E.clientWidth - k.offsetWidth) / 2, behavior: S.ruhig ? 'auto' : 'smooth' }); }); }
+    const a = offen(); if (a !== akt) { akt = a; gPlatz(); K.forEach((k, i) => { if (i === a) k.setAttribute('aria-current', 'true'); else k.removeAttribute('aria-current'); }); if (a >= 0) requestAnimationFrame(() => { if (akt !== a || E.scrollWidth <= E.clientWidth) return; const k = K[a]; E.scrollTo({ left: k.offsetLeft - (E.clientWidth - k.offsetWidth) / 2, behavior: S.ruhig ? 'auto' : 'smooth' }); }); }
     const s = merk(); if (s !== sig) { sig = s; reihe = MOTOR.map((_, i) => i); los(); }
   };
   /* Pfeile gehen von Schild zu Schild, Pos1 und Ende an den Rand */
-  E.addEventListener('keydown', e => { const i = K.indexOf(document.activeElement), z = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: 8 }[e.key]; if (i < 0 || z == null) return; e.preventDefault(); e.stopPropagation(); K[(z + 9) % 9].focus(); });
+  E.addEventListener('keydown', e => { const B = DOS.an ? [...E.querySelectorAll('button')].filter(b => b.offsetWidth) : K, i = B.indexOf(document.activeElement), z = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: B.length - 1 }[e.key]; if (i < 0 || z == null) return; e.preventDefault(); e.stopPropagation(); B[(z + B.length) % B.length].focus(); });
   /* ---- die Funktionen in der Ansicht: gleich unter dem Titel. Steht dort schon ein Feld der Ansicht selbst (.fkt), bleibt es bei dem. ---- */
   const nach = h => { let t = 0; const r = /<(\/?)div\b/g; for (let m; (m = r.exec(h));) { t += m[1] ? -1 : 1; if (!t) return h.indexOf('>', m.index) + 1; } return -1; };
   const angew = (i, b) => (i === 5 ? b === 'mvHor:' + S.hor && !S.vk || (b === 'vk:1' && !!S.vk) : i === 4 ? b === 'art4:' + S.art4 && S.art4 > 0 : i === 8 ? b && b === 'mauto:' + AUTO.st.tab : false);
@@ -122,7 +131,21 @@ const MOTV = (() => {
     const p = nach(h); if (p < 0) return h; if (GRUPPE[i]) { const [z, rest] = zahlenVorn(h.slice(p)); return h.slice(0, p) + z + feld(i, h) + WISSEN.block(i) + rest; } return h.slice(0, p) + WISSEN.block(i) + feld(i, h) + h.slice(p); };
   /* Der Titel jeder Ansicht ist der Name im Band, darunter in einer Zeile, was sie zeigt. Fragt die Ansicht etwas Genaueres (welches Ziel, welcher Ausfall), bleibt die Frage darunter stehen. */
   const TITEL = /^(Geht die ganze Woche auf\?|Was daran hängt|Was auf uns zukommt|Was die App gelernt hat|Was darf der Zwilling allein\?|Was kostet es\?|Wer darf ausfallen, ohne dass eine Schicht platzt\?|Was ist die Planempfehlung für die Woche\?)$/;
-  const titel = h => { const i = offen(); return i < 0 ? h : h.replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/, (m, a, t) => `<h2${a}>${MOTN[i][0]}</h2><p class="mvsatz">${MOTN[i][1]}</p>${TITEL.test(t.trim()) ? '' : `<p class="mvfrage">${t}</p>`}`); };
+  /* Der Fall, den die Person geöffnet hat, geht mit in jeden Motor: Unter dem Satz steht, was genau dieser Motor zu ihm sagt. Jede Antwort kommt aus derselben Rechnung wie der Fall selbst ; ohne Antwort steht nichts da. */
+  const FUER = [
+    o => (o && o.std > .04 ? `Der Vorschlag bringt der Woche ${std(o.std)} zurück.` : ''),
+    o => { if (!o || o.x.statisch) return ''; const l = [...new Set(NEHMEN.bedingungen(o, null).filter(c => c.z === 'f' || c.z === 'x').map(c => c.name))]; return l.length ? `Noch zu klären: ${l.join(', ')}.` : 'Nichts steht dem Vorschlag im Weg.'; },
+    () => { const l = [...new Set((F().s[F().j].r || []).filter(x => oid(x.k) !== oid(F().ort) && O[oid(x.k)]).map(x => ohneZahl(O[oid(x.k)].name)))]; return l.length ? `Daran ${l.length === 1 ? 'hängt' : 'hängen'}: ${l.slice(0, 4).join(', ')}${l.length > 4 ? ` und ${l.length - 4} weitere` : ''}.` : ''; },
+    o => { const k = KOMB()[0]; if (!k || !o || o.x.statisch || !o.x.wahl.length) return ''; const da = new Set(k.x.wahl.map(s => s.id)), n = o.x.wahl.filter(s => da.has(s.id)).length; return n === o.x.wahl.length ? 'Die Planempfehlung löst ihn mit.' : n ? `Die Planempfehlung löst ${n} von ${o.x.wahl.length} Schichten mit.` : 'Die Planempfehlung löst ihn nicht mit.'; },
+    o => { const h = R.halt(); if (!h || !h.gelesen || !o || !(o.x.p || []).length) return ''; const l = h.p.filter(p => p.art !== 'fahrzeug' && p.art !== 'haus' && o.x.p.includes(p.i)); const s = l.find(p => p.verl); return s ? `Fällt ${NM(s.i)} aus, gehen ${stdM(s.verl)} verloren.` : ''; },
+    o => { const l = o && !o.x.statisch ? o.x.wahl.map(ANFAHRT.bis).filter(Number.isFinite) : []; if (!l.length) return ''; const t = Math.min(...l); return t <= ZUSATZ.kern.jetzt ? 'Entscheide jetzt.' : `Entscheide bis ${uhrM(t)}.`; },
+    o => { if (!o || o.x.statisch) return ''; const t = KOSTEN.kostenWort(KOSTEN.von(o.x)); return t[0].toUpperCase() + t.slice(1) + '.'; },
+    o => { if (!o || !(o.x.p || []).length) return ''; for (const i of o.x.p) { const e = GED.erfahrung(i); if (e && e.n) return `${NM(i)}: ${String(e.satz).replace(/\.?$/, '.')}`; } return ''; },
+    () => { if (AUTO.verdeckt) return ''; AUTO.stand(); const a = (AUTO.st.akt || []).find(x => x.fall === S.fall), W = { getan: 'Schon ausgeführt', hand: 'Von Hand erledigt', bereit: 'Er macht es sofort', frist: 'Er macht es, wenn niemand widerspricht', wartetJa: 'Er wartet auf dein Ja', vorschlag: 'Er schlägt vor, du entscheidest', nein: 'Abgelehnt', ueberholt: 'Überholt', fehler: 'Nicht gelungen' }; return !a ? '' : a.s === 'block' ? 'Hier darf der Autopilot nichts tun.' : W[a.s] ? `${W[a.s]}: ${a.titel.replace(/\.$/, '')}.` : ''; },
+  ];
+  const fuerFall = i => { if (!DOS.fall()) return ''; try { const l = opts(), t = FUER[i](l[S.opt] || l[0] || null); return t ? `<p class="mvfall"><small>${KLAR.titel(F())}</small>${t}</p>` : ''; } catch (e) { return ''; } };
+  if (DOS.an) { const a = fallSetzen; fallSetzen = (id, ...x) => { const q = a(id, ...x); if (q !== false) DOS.setzen(id); return q; }; const p = profil; profil = x => { const q = p(x); DOS.setzen(null); return q; }; }
+  const titel = h => { const i = offen(); return i < 0 ? h : h.replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/, (m, a, t) => `<h2${a}>${MOTN[i][0]}</h2><p class="mvsatz">${MOTN[i][1]}</p>${TITEL.test(t.trim()) ? '' : `<p class="mvfrage">${t}</p>`}${fuerFall(i)}`); };
   const huelle = f => (...a) => { const h = f(...a); try { return titel(mit(h)); } catch (e) { return h; } };
   pSim = huelle(pSim); pFolgen = huelle(pFolgen); pVoraus = huelle(pVoraus); pVerlauf = huelle(pVerlauf); pAuto = huelle(pAuto);
   { const t0 = tafelR; tafelR = oben => { t0(oben); puls(); }; }
