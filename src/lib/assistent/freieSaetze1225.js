@@ -233,7 +233,7 @@ const ZEILEN = [
   ["mat-f9", ["gibt es|haben wir|ist noch|sind noch|hat es", "batterien?|akkus?|ersatzakkus?"], `auto|wagen|bestellt|${PERSON}`, { nur: ["material"] }],
   ["mat-f9", ["brauch|brauche|brauchen|benotige", GERAET, "sind (?:die|sie|so viele|welche) (?:noch )?da|haben wir (?:die|so viele|genug|noch)|ist das da|reicht das|reichen die"], "", { nur: ["material"], frage: true, vor: true, dazu: "#menge" }],
   ["mat-f9", ["ersatz|ersatzgerat", GERAET], `${AUTO}|bestell`, { nur: ["material"], frage: true, vor: true, dazu: "#ersatz" }],
-  ["fuel-f20", ["zweimal|2 mal|zwei mal|doppelt|mehrmals", "getankt|vollgetankt|tankung|tankungen"], "", { nur: TANKEN, vor: true, dazu: "#doppelt" }],
+  ["fuel-f20", ["zweimal|2 mal|zwei mal|doppelt|mehrmals", "getankt|vollgetankt|tankung|tankungen"], "verdachtig\\w*|auffallig\\w*", { nur: TANKEN, vor: true, dazu: "#doppelt" }],   // « … oder sonst was Verdächtiges » : die ganze Prüfung (fuel-f5) ; ein « Nein, nie zweimal » verschwieg die auffällige Anfrage
   ["fuel-f20", ["summe|zusammen|insgesamt|gesamt", "diesel|sprit|kraftstoff|benzin|getankt|tanken|tankkosten", AUTOWORT], "liter|verbrauch", { nur: TANKEN, vor: true }],
   ...ALLTAG_ZEILEN,
 ].map(zeile), EIGENE = HAUS_ZEILEN.map(zeile);
