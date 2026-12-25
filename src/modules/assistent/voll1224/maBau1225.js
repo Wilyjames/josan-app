@@ -4,7 +4,7 @@
 //  maMeint1225.js ruft das zuerst. Ein Zug im Gleis geht vor allem anderen.
 // ============================================================
 const TAG = "(?:heute|morgen|übermorgen|(?:am\\s+)?(?:nächsten\\s+)?(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)|(?:am\\s+)?wochenende|nächste\\s+woche)";
-const GEBAUT = new Map(), R = (t) => { let r = GEBAUT.get(t); if (!r) { r = new RegExp(t, "iu"); if (GEBAUT.size < 400) GEBAUT.set(t, r); } return r; }, gross = (s) => `${s.slice(0, 1).toUpperCase()}${s.slice(1)}`;
+const GEBAUT = new Map(), R = (t) => { let r = GEBAUT.get(t); if (!r) { r = new RegExp(t.replace(/\\b\(\?:/gu, "(?:\\b|\\B(?=[äöüÄÖÜ]))(?:"), "iu"); if (GEBAUT.size < 400) GEBAUT.set(t, r); } return r; }, gross = (s) => `${s.slice(0, 1).toUpperCase()}${s.slice(1)}`;
 const wann = (t) => { const m = R(`(?:^|\\s)(${TAG})(?![\\p{L}])`).exec(t); return !m ? "" : /^(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|wochenende)$/iu.test(m[1]) ? `am ${gross(m[1].toLowerCase())}` : m[1].toLowerCase().replace(/\p{L}+tag$/u, gross).replace("wochenende", "Wochenende"); };
 const chip = (text, frage = text) => ({ text, frage });
 
