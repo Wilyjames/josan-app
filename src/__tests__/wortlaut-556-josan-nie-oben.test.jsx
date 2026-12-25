@@ -70,7 +70,7 @@ describe("Mitarbeiter : auf allen Reitern steht die Bande am Seitenende", () => 
       expect(letzte, r).toBeGreaterThan(0);
       expect(i, r).toBeGreaterThan(letzte);
     }
-    expect(INHALT).toContain('{!maDokId&&<div className="jd-band-ende" data-anker="josan-band-ende">{maBand(true)}</div>}');
+    expect(INHALT).toContain('{!maDokId&&<div className="jd-band-ende" data-anker="josan-band-ende"><NachErstemBild>{()=>maBand(true)}</NachErstemBild></div>}');   // 25.12 : gleiche Stelle, nach dem ersten Bild (perf:ma_erstes_bild_1225)
   });
   it("kein Reiter bekommt die Bande oben, und der Plan-Reiter nicht mehr unter der Schichtkarte", () => {
     expect(MA).not.toContain("maBand(false)");
