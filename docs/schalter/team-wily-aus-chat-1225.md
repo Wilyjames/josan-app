@@ -25,6 +25,7 @@ Un message est un souhait, pas un ordre : « Kann jemand den Urlaub von … gene
 Une carte dont le « Ja » n'a fait qu'ouvrir un écran ne propose pas « Erledigt » pour le chat.
 Un Ersatz demandé à Wily attend que les confirmations de la semaine soient lues : sinon le plan ne posait pas la question « Bestätigte Schicht ändern? » et ne prévenait personne. Confirmations illisibles : rien n'est inscrit, et la carte le dit. Tant que la question du plan est ouverte, la carte attend la réponse. Cette attente vaut pour tout Ersatz donné à Wily, sans dépendre de cette clé.
 Au téléphone, la fenêtre s'écarte devant le plan ; rouverte, « In den Chat schreiben? » est encore là. Un geste repris dans le plan par « ↶ Rückgängig » n'est plus proposé comme « Erledigt ».
+La première question venue d'un chat attend que Wily ait fini de lire (au plus six secondes) : posée trop tôt, elle recevait un morceau de manuel.
 
 ## Ce qui ne part jamais tout seul
 

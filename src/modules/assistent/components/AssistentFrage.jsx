@@ -855,7 +855,7 @@ export default function AssistentFrage({
   };
   const lernenRueckgaengig = (familie) => { lernenZuruecksetzen({ profil: lernProfil, familie }).then((r) => { if (r) setLernStand(r); }, () => {}); };
 
-  useWirt({ startFrage, onAntwort, faden, stellen, diktatAus, abbrechen: () => { if (diktat.current) (diktat.current.verwerfen || diktat.current.stop)(); setHoert(false); setLaedt(null); setText(""); } });
+  useWirt({ startFrage, onAntwort, faden, stellen, wissen: wissenQ, diktatAus, abbrechen: () => { if (diktat.current) (diktat.current.verwerfen || diktat.current.stop)(); setHoert(false); setLaedt(null); setText(""); } });
   const vorschlag = (eintrag, v) => v.ziel && genauOeffnen(v, tueren && tueren.gehZu) ? undefined : v.ergaenzen ? setText(v.ergaenzen) : stellen(v.frage || v.ersetzen || `${lesartSatz(eintrag)}${v.einsetzen}`, { bekannt: true, ...(v.sofort ? { sofort: v.sofort } : {}) });
   const stern = (q) => { const neu = favoritUmschalten(sp, q); if (neu) setFavoriten(neu); };
 

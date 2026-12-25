@@ -1,7 +1,7 @@
 // S5 · 24.12.2026 — ASSISTENTFRAGE IN EINEM FREMDEN RAHMEN (der Bildschirm « Wily » am Büro, der Faden « Wily » in Team › Chats).
 // Der Wirt stellt eine Frage, ohne das Feld anzufassen, und erfährt jede Antwort. Ohne diese Angaben tut der Haken nichts.
 import { useEffect, useRef } from "react";
-import { WARTET } from "../planspielFassung/josan/kopf.js";
+import { wennBereit, wirtBereit } from "./wirtBereit1225.js"; import { WARTET } from "../planspielFassung/josan/kopf.js";
 
 const satz = (s) => String((s && s.text) || "").trim();
 const saetzeVon = (x) => (x && x.f && x.f.saetze) || [], erster = (x) => saetzeVon(x).find((s) => s && s.kopf && satz(s)) || saetzeVon(x)[0];
@@ -22,10 +22,13 @@ export const neueFrage = (startFrage, letzte) => {
   const marke = String(startFrage.t ?? text); return marke === letzte ? null : { text, marke, ...(startFrage.entwurfId ? { entwurfId: startFrage.entwurfId } : {}), ...(startFrage.gesprochen === true ? { gesprochen: true } : {}) };
 };
 
-export function useWirt({ startFrage, onAntwort, faden, stellen, diktatAus = null, abbrechen = null }) {
+export function useWirt({ startFrage, onAntwort, faden, stellen, diktatAus = null, abbrechen = null, wissen = null }) {
   const gestellt = useRef(null), aus = useRef(diktatAus), gemeldet = useRef(""), stets = useRef({});
-  useEffect(() => { stets.current = { stellen, onAntwort, abbrechen }; });
-  useEffect(() => { const n = neueFrage(startFrage, gestellt.current); if (!n) return; gestellt.current = n.marke; stets.current.stellen(n.text, n.entwurfId || n.gesprochen ? { ...(n.entwurfId ? { entwurfId: n.entwurfId } : {}), ...(n.gesprochen ? { gesprochen: true } : {}) } : undefined); }, [startFrage]);
+  useEffect(() => { stets.current = { stellen, onAntwort, abbrechen, wissen }; });
+  useEffect(() => { const n = neueFrage(startFrage, gestellt.current); if (!n) return undefined; const davor = gestellt.current; gestellt.current = n.marke; let weg = false;
+    const ab = wennBereit(() => wirtBereit(stets.current.wissen), () => { weg = true; stets.current.stellen(n.text, n.entwurfId || n.gesprochen ? { ...(n.entwurfId ? { entwurfId: n.entwurfId } : {}), ...(n.gesprochen ? { gesprochen: true } : {}) } : undefined); });
+    return () => { ab(); if (!weg) gestellt.current = davor; };   // noch nicht gestellt und das Fenster geht zu : beim nächsten Öffnen
+  }, [startFrage]);
   /* « Abbrechen » am Diktat des Wirts : eine neue Zahl verwirft das Gehörte, nichts geht weg. */
   useEffect(() => { if (Object.is(aus.current, diktatAus)) return; aus.current = diktatAus; if (stets.current.abbrechen) stets.current.abbrechen(); }, [diktatAus]);
   useEffect(() => {

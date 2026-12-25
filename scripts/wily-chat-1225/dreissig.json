@@ -21,7 +21,7 @@
  {"id":"a5","ort":"alle","soll":"karte","text":"Bitte Kira Vorlage und Lasse Attrappe vom 28.12. bis 30.12. im Haus Übungsblick unterbringen"},
  {"id":"a6","ort":"alle","soll":"antwort","text":"Bei wem läuft bald ein Nachweis ab?"},
  {"id":"a7","ort":"alle","soll":"karte","text":"Enno Sandmark braucht noch eine Schulung Erste Hilfe, 12.01.2027 bis 13.01.2027"},
- {"id":"a8","ort":"alle","soll":"karte","text":"Joris Fernbach braucht heute 2 Warnleuchten in Testdorf BÜ"},
+ {"id":"a8","ort":"alle","soll":"karte","sonst":"Mit einem Grund buche ich es trotzdem","text":"Joris Fernbach braucht heute 2 Warnleuchten in Testdorf BÜ"},
  {"id":"a9","ort":"alle","soll":"antwort","text":"Wie viele Leute sind am Montag draußen?"},
  {"id":"a10","ort":"alle","soll":"karte","text":"Wir müssen Testdorf BÜ vom 28.12. bis 30.12. planen, 7 bis 15 Uhr, eine SA und zwei SI"},
  {"id":"a11","ort":"alle","soll":"nein","text":"Von Linus Tannreich fehlt noch Material zurück, bitte mahnen","weil":"kein aktives Konto"},

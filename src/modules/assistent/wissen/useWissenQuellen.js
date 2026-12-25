@@ -15,6 +15,8 @@ import { dossierQuelleDazu } from "../../v2/anschluss/nachDossierQuelle1220.js";
 
 export const ALLE_QUELLEN = Object.freeze({ ...ZWILLING, ...BETRIEB, ...RESSOURCEN, ...KAUFMAENNISCH });
 
+/** Les noms de toutes les sources lues à l'ouverture (wirtBereit1225.js : sont-elles toutes revenues ?). */
+export const quellenNamen = () => Object.keys(dossierQuelleDazu(ALLE_QUELLEN));
 /** Lit toutes les sources ; chaque échec reste local (null). Exporté pour le banc. */
 export async function wissenLaden(ctx, quellen = ALLE_QUELLEN, setzen = () => {}) {
   const aus = {};
