@@ -21,7 +21,7 @@ export function _workerFabrik(f) { const alt = fabrik; fabrik = f; return () => 
 export function wegeAus(anfahrt, stand) {
   if (typeof anfahrt !== "function") return null;
   const leute = (stand && stand.sd && Array.isArray(stand.sd.mitarbeiter) ? stand.sd.mitarbeiter : []).filter((m) => m && m.id != null);
-  return leute.map((m) => { const id = String(m.id); let e; try { e = anfahrt(id); } catch { e = null; } return [id, e ? { km: e.km ?? null, grund: e.grund || "" } : null]; });
+  return leute.map((m) => { const id = String(m.id); let e; try { e = anfahrt(id); } catch { e = null; } return [id, e ? { km: e.km ?? null, grund: e.grund || "", ...(e.gelernt ? { gelernt: true } : {}) } : null]; });
 }
 
 /**

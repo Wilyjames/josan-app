@@ -3,6 +3,7 @@
 import { standOhneAbwesende } from '../../../../lib/abwesendGedeckt1224.js'
 import { nachmessen } from '../hilfe/nachmessen.js'
 import { schichtenAus } from '../pruefung/zahlen.js'
+import { stundenWo } from '../pruefung/stundenWo.js'
 import { kwVon } from '../kontext.js'
 import { schichtenSchmal } from '../kopf/rechnen.js'
 const VOR = 4, NACH = 2   // semaines montrées avant et après celle de K.montag
@@ -63,12 +64,12 @@ import { NICHT_SICHTBAR } from '../rechte.js'
 export const stundenBestaetigt = (einsaetze, opt) => schichtenAus(einsaetze, opt).flatMap((s) => s.leute).reduce((n, l) => n + (l.bestaetigt === false ? 0 : l.minuten), 0) / 60
 
 export const teil = {
-  name: 'stunde', behaelt: true, braucht: ['Q', 'STUNDE', 'CONF2', 'WA', 'BAU', 'FILES'], gern: ['PROFIL15', 'MOTTEIL2', 'LNGELD', 'LEIT'], liefert: ['STUNDEOUT'],
+  name: 'stunde', behaelt: true, braucht: ['Q', 'STUNDE', 'CONF2', 'WA', 'BAU', 'FILES'], gern: ['PROFIL15', 'MOTTEIL2', 'LNGELD', 'LEIT', 'ABL'], liefert: ['STUNDEOUT'],
   tabellen: ['uhr'],   // le jour et la semaine ; plan, confirmations, Durchführung, LN passent par Q, STUNDE et BAU
   // `welle` (wellen.js, première vague) : la semaine en cours ; les autres semaines gardent leurs nombres jusqu'au passage entier, et la page le dit
   async rechne(K, { alt = null, welle = false } = {}) {
-    const [B, EF, D, W, LO, { DROLE_LABEL }] = await Promise.all([import('../../../planspiel1215/host/plan1222/stunde/stand.js'), import('../../../../lib/einFenster1222.js'), import('../../../planspiel1215/host/plan1222/profile/daten.js'),
-      import('../../../../lib/woche.js'), import('../../../../lib/schichtKern.js'), import('../../../../lib/roles.js')])
+    const [B, EF, D, W, LO, { DROLE_LABEL }, { FUNKTION_ABTEILUNG }] = await Promise.all([import('../../../planspiel1215/host/plan1222/stunde/stand.js'), import('../../../../lib/einFenster1222.js'), import('../../../planspiel1215/host/plan1222/profile/daten.js'),
+      import('../../../../lib/woche.js'), import('../../../../lib/schichtKern.js'), import('../../../../lib/roles.js'), import('../../../tagesbericht/zwillingLernenKomplett.js')])
     const { STUNDE, BAU, Q } = K, S = STUNDE, jetzt = new Date(K.jetzt), fp = K.FILES[K.profil] ? K.profil : 'chefin', f = (await nachmessen(K))(K.FILES[fp] || {}, fp)
     if (!S || !S.fenster) throw new Error(((S && S.nichtGelesen && S.nichtGelesen[0]) || {}).text || 'Wochenplan nicht gelesen')
     // l'app n'ouvre pas l'Einsatzleitung à ce profil : les Schichten de la semaine, lues avec ses droits, viennent de LEIT (C2-KONZEPT-RECHTE)
@@ -153,6 +154,7 @@ export const teil = {
     return { STUNDEOUT: { stand: jetzt.toISOString(), gerechnetFuer: jetzt.toISOString(), heute: K.heute, kw: 'KW ' + K.kw,
       legende: { soll: 'was bis jetzt fertig sein sollte, aus bekannten Fristen', ist: 'was die App wirklich gelesen hat', unterwegs: 'noch nicht abgeschlossen, aber noch nicht verloren', fenster: andere ? fenster : 'Montag bis jetzt, nur Schichten, deren Zeit vorbei ist' },
       engpass: engpassVon(S), summe: ohneBlatt ? { stunden: 0, verloren: 0, unterwegs: 0 } : { stunden: S.summe.stunden, verloren: S.summe.verlust, unterwegs: S.summe.offen },
+      verlorenWo: ohneBlatt ? [] : stundenWo(S, { abl: da0('ABL'), funktionen: FUNKTION_ABTEILUNG, namen: DROLE_LABEL }), verlorenZeit: fenster,
       woche52: { schichten: el.filter((o) => ((o.weg || [])[0] || {}).zustand !== 'entfaellt').length, stunden: summeStd(el), einsaetze: S.schichten.length, bestaetigt: r1(bestaetigt) },   // le nom vient de la page (rest.mjs) ; c'est la semaine de K.montag
       schichten: schichtenSchmal(el, { tagVon, ohneJa, getan }),   // G11 : jede Schicht der Woche einmal, für die Zahlen im Kopf (kopf/rechnen.js)
       wochen, bahnhoefe, bedingungen, nichtGelesen: (S.nichtGelesen || []).map((x) => x.text).filter((t) => !(ohneBlatt && /^„/.test(t)) && !(/^„Nachgewiesen“/.test(t) && bahnhoefe[4].jetzt.istQuelle === 'Leistungsnachweise')) } }

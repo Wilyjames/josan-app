@@ -7,12 +7,16 @@
 //  « gespeichert » seulement si la valeur relue est la valeur posée ; sinon il le dit. Lecture tombée :
 //  « nicht prüfbar », jamais un succès affirmé.
 // ============================================================
-import { mindestStammdatenLesen } from "./mindestGrund.js";
+import { mindestStammdatenLesen } from "./mindestGrund.js"; import { sGet } from "../../lib/storage.js"; import { LOHNSAETZE_KEY, lohnTeil } from "../../lib/lohnsaetze.js";
+
+/** 25.12 (A6) : Zuschläge, Sätze und VMA liegen in `state:lohnsaetze`, nicht im Blatt der Stammdaten. Nur dort gelesen, hieß es nach einer gespeicherten Regel « NICHT gespeichert ». */
+async function mitLohnsaetzen() { const sd = await mindestStammdatenLesen(); if (!sd || typeof sd !== "object") return sd; let ls; try { ls = await sGet(LOHNSAETZE_KEY, null); } catch { return null; } return { ...sd, ...lohnTeil(ls) }; }
+
 
 /** Attend l'écriture, relit `app:stammdaten`, rend "ok" | "verloren" | "unpruefbar".
  *  `pruefe(sdFrisch)` → true si la valeur voulue est bien là. `lesen` : injection de banc. */
-export async function stammdatenRueckpruefen(schreiben, pruefe, { lesen = mindestStammdatenLesen } = {}) {
-  try { await schreiben; } catch { return "verloren"; }
+export async function stammdatenRueckpruefen(schreiben, pruefe, { lesen = mitLohnsaetzen } = {}) {
+  try { if ((await schreiben) === ABGELEHNT) return "abgelehnt"; } catch { return "verloren"; }   // 25.12 : die Rückfrage hat « Abbrechen » gehört, nichts ging hinaus
   let frisch;
   try { frisch = await lesen(); } catch { frisch = null; }
   if (!frisch || typeof frisch !== "object") return "unpruefbar";
@@ -33,7 +37,7 @@ export function geprueftSchreiben(schreiben, pruefe, { ok = null, toast = null, 
   if (!schreiben || typeof schreiben.then !== "function") { if (typeof ok === "function") { try { ok("ohneZusage"); } catch { /* journal */ } } return Promise.resolve("ohneZusage"); }   // un écrivain sans promesse (banc, hors app) : rien à attendre, rien à relire — le geste d'avant
   return stammdatenRueckpruefen(schreiben, pruefe, lesen ? { lesen } : undefined).then((st) => {
     if (st === "verloren") { if (typeof toast === "function") toast(`${was ? was + " · " : ""}${NICHT_GESPEICHERT_TEXT}`, "err"); }
-    else if (typeof ok === "function") { try { ok(st); } catch { /* le journal ne bloque jamais */ } }
+    else if (st !== "abgelehnt" && typeof ok === "function") { try { ok(st); } catch { /* le journal ne bloque jamais */ } }
     return st;
   });
 }

@@ -9,15 +9,15 @@
 import { useMemo, useState } from "react"; import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
-import { kraftstoffPostfach } from "../kraftstoffPostfach.js";
+import KopfWocheZeile from "./KopfWocheZeile.jsx"; import { kraftstoffPostfach } from "../kraftstoffPostfach.js";
 
 const LESARTEN = [["offen", "Zu bearbeiten"], ["woche", "Nach Woche"], ["abdeckung", "Abdeckung"]];
 const datumDe = (t) => (t ? `${t.slice(8, 10)}.${t.slice(5, 7)}.${t.slice(2, 4)}` : tt("ohne Datum"));
 
-export default function KraftstoffPostfach({ anfragen, zuordnungListe = null, rueckFaelle = null, rueckzahlungen = [], laedt = false, onOeffnen }) {
+export default function KraftstoffPostfach({ wochenFilter = null, anfragen, zuordnungListe = null, rueckFaelle = null, rueckzahlungen = [], laedt = false, onOeffnen }) {
   const [lesart, setLesart] = useState("offen");
   const pf = useMemo(() => kraftstoffPostfach({ anfragen: laedt ? null : anfragen, zuordnungListe, rueckFaelle, rueckzahlungen }),
-    [laedt, anfragen, zuordnungListe, rueckFaelle, rueckzahlungen]);
+    [laedt, anfragen, zuordnungListe, rueckFaelle, rueckzahlungen]); const offene = wochenFilter ? wochenFilter.nur(pf.eintraege, (x) => x.datum) : pf.eintraege;
   const Zeile = (x) => (
     <div key={x.id} className="kf-item" data-anker="kraftstoff.postfach-eintrag" data-art={x.art}>
       <div className="kf-item-h">
@@ -43,9 +43,10 @@ export default function KraftstoffPostfach({ anfragen, zuordnungListe = null, ru
             data-wert={id} onClick={() => setLesart(id)}>{tt(l)}</button>)}
         </div>
         {laedt && <div className="hint">{tt("Wird geladen …")}</div>}
-        {!laedt && lesart === "offen" && (pf.eintraege.length
-          ? <div className="kf-liste">{pf.eintraege.map(Zeile)}</div>
-          : <div className="hint" data-anker="kraftstoff.postfach-leer">{tt(leerSatz("Nichts offen — alle geladenen Quellen sind erledigt.", QUELLE.kraftstoff))}</div>)}
+        {!laedt && lesart === "offen" && <KopfWocheZeile filter={wochenFilter} n={offene.length} von={pf.eintraege.length} />}
+        {!laedt && lesart === "offen" && (offene.length
+          ? <div className="kf-liste">{offene.map(Zeile)}</div>
+          : wochenFilter && wochenFilter.an && pf.eintraege.length ? null : <div className="hint" data-anker="kraftstoff.postfach-leer">{tt(leerSatz("Nichts offen — alle geladenen Quellen sind erledigt.", QUELLE.kraftstoff))}</div>)}
         {!laedt && lesart === "woche" && (pf.perioden.length
           ? pf.perioden.map((p) => (
             <div key={p.kw} data-anker="kraftstoff.postfach-woche">

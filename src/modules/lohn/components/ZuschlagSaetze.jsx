@@ -8,6 +8,7 @@
 //  Historie ohne Eingabe (Rechte-Regel 6491613069 ②, K3-PRÜFER-G 6522716428) ;
 //  der Server (trg_12) verweigert ohnehin.
 // ============================================================
+import { FolgenLohnTor } from "../../zwillingFolgen/FolgenTor.jsx"; import { regelUnterschied } from "../../zwillingFolgen/regelFragen.jsx"; import { satzAbDatum } from "../zuschlagSaetze.js";
 import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useEffect, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx"; import ZahlFeld from "../../../components/ZahlFeld.jsx";   // audit2 restes R1 : « 2,5 » ne devient plus « 25 »
@@ -43,6 +44,7 @@ export default function ZuschlagSaetze({ sd, setStammdaten, drole, journal = nul
   const mitEinheit = !!gewaehlt && gewaehlt.art !== ART_VMA; const sperre = zsSperre({ gewaehlt, lesbar: !Object.values(lesbar).includes(false), geschlossen, laeuft });
   const eingabe = gewaehlt ? { art: gewaehlt.art, name: gewaehlt.name, wert, gueltigAb: ab, ...(mitEinheit && einheit === EINHEIT_EUR ? { einheit: EINHEIT_EUR } : {}),
     ...(gewaehlt.art === ART_UEZ ? { referenz } : {}), ...(gewaehlt.art === ART_VMA ? { schwelle: referenz } : {}) } : { art: "" };
+  const vorschau = darf && gewaehlt && !sperre && wert !== "" && !eingabePruefen(eingabe, { sd, geschlossen }).length ? regelUnterschied(sd, satzAbDatum(sd, eingabe).sd) : null;   // 25.12 (A6) : was der Satz mit dem Lohn macht, vor « Übernehmen »
   const uebernehmen = async () => { if (sperre) return;
     const f = eingabePruefen(eingabe, { sd, geschlossen });
     setFehler(f);
@@ -93,6 +95,7 @@ export default function ZuschlagSaetze({ sd, setStammdaten, drole, journal = nul
           </label>
           <button className="btn sm" data-testid="zs-uebernehmen" onClick={uebernehmen} disabled={!gewaehlt} title={!gewaehlt ? tt("Zuerst eine Zuschlagsart wählen") : ""} {...(gewaehlt && sperre ? { disabled: true, title: tt(sperre) } : {})}>{tt("Übernehmen")}</button>
         </div>}
+        {vorschau && <FolgenLohnTor geste="satz" drole={drole} daten={{ ab, regel: vorschau }} />}
         {fehler.length > 0 && <div className="hint rot" role="alert" data-testid="zs-fehler">{fehler.map((f) => tt(f)).join(" · ")}</div>}{/* M9 (30.11) : hint rot, l'erreur de la maison (hier : hint err, sans règle) */}
         <div className="table-scroll"><table className="tbl tbl-karten">
           <thead><tr><th>{tt("Art")}</th><th className="r">{tt("Heute")}</th><th>{tt("Verlauf (gültig ab)")}</th></tr></thead>

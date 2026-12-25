@@ -106,6 +106,8 @@ describe("① la clé", () => {
 // Les paires ajoutées (texte d'aujourd'hui → texte d'hier) : les retirer rend le fichier d'hier, au md5 près.
 const PAARE = {
   "../components/KraftstoffLeitstand.jsx": { md5: "23823be293ececa15f2c537c825edaf4", paare: [
+    // 25.12 (ordre du Chef : la semaine du haut change chaque onglet) : la semaine passée aux onglets ; semaine en cours, rien ne change.
+    ["import { kopfWocheVon, useWochenFilter, useWechsel } from \"../kopfWoche1225.js\"; ", ""], ["{ kopfWoche = null, wer,", "{ wer,"], ["  const kopf = kopfWocheVon(kopfWoche), wochenFilter = useWochenFilter(kopf); useWechsel(kopf ? kopf.key : \"\", () => { if (kopf) modulNav.setKw(kopf.key); });   // 25.12.2026 (Chef) : die Woche im Kopf gilt in jedem Reiter\n", ""], [" wochenFilter={wochenFilter}", ""], [" kopf={kopf}", ""],
     // 24.12 (kraftstoff:nicht_durchgefuehrt_lesen_1224) : une seule lecture du constat ; AUS = la lecture d'hier.
     [" import { nichtDurchgefuehrtAn, nichtDurchgefuehrtLeser } from \"../nichtDurchgefuehrt1224.js\";", ""], ["  // 24.12 (kraftstoff:nicht_durchgefuehrt_lesen_1224, AUS) : une seule lecture du constat, partagée avec les Fragen.\n  // AN et lecture tombée : ni chiffre ni « alles sauber », l'écran dit « nicht gelesen ».\n  const durchfuehrungNicht = nichtDurchgefuehrtLeser(durchQ.data);\n  const durchNichtGelesen = nichtDurchgefuehrtAn() && durchFehlt;\n\n", "  const durchfuehrungNicht = ({ tag, bi, d, pi, name }) => {\n    const wk = (durchQ.data || {})[`${tag}_${name}`];\n    const rec = wk && wk.schichten && wk.schichten[`b${bi}:t${d}:p${pi}`];\n    return !!(rec && rec.status === \"nicht_durchgefuehrt\");\n  };\n"], [" : durchNichtGelesen ? { satz: tt(DURCH_UNGELESEN), kennzahl: { wert: \"—\", label: \"offen\" } } : {})} />", " : {})} />"], ["belege: durchNichtGelesen ? null : zuPruefen", "belege: zuPruefen"], [" nichtGelesen={durchNichtGelesen}", ""],
     // 24.12 (kraftstoff:teil_rueckforderung_1224) : les cas passent par faelleHeute ; AUS = rueckzahlungsFaelle.
@@ -146,6 +148,8 @@ const PAARE = {
     ["{lt.fehler && <LeseFehlerHinweis fehler onErneut={lt.erneut} />}", ""],
   ] },
   "../components/LeitstandBelege.jsx": { md5: "cc338fa7a710e2f67ce7dffaf41b1e96", paare: [
+    // 25.12 (ordre du Chef : la semaine du haut change chaque onglet) : la semaine passée aux onglets ; semaine en cours, rien ne change.
+    ["import KopfWocheZeile from \"./KopfWocheZeile.jsx\"; ", ""], ["{ wochenFilter = null, lt,", "{ lt,"], ["  const gezeigt = wochenFilter ? wochenFilter.nur(lt.anfragen) : lt.anfragen, phasen = nachPhasen(gezeigt);", "  const phasen = nachPhasen(lt.anfragen);"], ["    <KopfWocheZeile filter={wochenFilter} n={(gezeigt || []).length} von={(lt.anfragen || []).length} />\n", ""],
     // A4 25.12 (l'ordre « les deux concepts à 100 % ») : la suite avant chaque geste, trois lignes nommées ; clé éteinte, elles ne dessinent rien.
     ["import FolgenTor from \"../../zwillingFolgen/FolgenTor.jsx\"; import { folgeFuer } from \"../../zwillingFolgen/folge.js\";   // A4 25.12 : die Folge vor jeder Geste\n", ""],
     ["      {darf && dateiGeprueft && !busy ? <FolgenTor geste=\"haus\" folge={folgeFuer(\"kf_beleg_ja\", { a, betrag: korrOffen && String(korrektur).trim() ? korrektur : b.belegBetrag })} onStatt={() => {}} /> : null}\n", ""],

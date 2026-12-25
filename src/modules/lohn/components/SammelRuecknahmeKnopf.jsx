@@ -17,7 +17,7 @@
 // ============================================================
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
-import { frage } from "../../../lib/frage.js";
+import { frage } from "../../../lib/frage.js"; import { FolgenLohnTor } from "../../zwillingFolgen/FolgenTor.jsx";
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 import { monthLabel } from "../../../lib/dates.js";
 import { schalterAn } from "../../../data/backendFlag.js";
@@ -46,6 +46,7 @@ export default function SammelRuecknahmeKnopf({ monat, zeilen = [], freigaben = 
           <div data-anker="lohn.sammelruecknahme-liste">
             <ul>{kandidaten.map((k) => <li key={k.mitarbeiterId}>{k.name}</li>)}</ul>
             <div>{tt("Die Freigabe fällt für alle Genannten zurück; der Lohn wird nicht ausgezahlt. Im nächsten Schritt ist ein Grund Pflicht.")}</div>
+            <FolgenLohnTor geste="ruecknahme" daten={{ monat, namen: kandidaten.map((k) => k.name), frei: kandidaten.length, alle: (zeilen || []).length }} />
           </div>
         ),
         gefahr: true,

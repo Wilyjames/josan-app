@@ -6,7 +6,7 @@
 //  ÉDITABLE, pièce jointe — actions Annehmen (notiz Pflicht) /
 //  Ablehnen (grund Pflicht).
 // ============================================================
-import FolgenTor from "../../zwillingFolgen/FolgenTor.jsx"; import { folgeFuer } from "../../zwillingFolgen/folge.js";   // A4 25.12 : die Folge vor jeder Geste
+import KopfWocheZeile from "./KopfWocheZeile.jsx"; import FolgenTor from "../../zwillingFolgen/FolgenTor.jsx"; import { folgeFuer } from "../../zwillingFolgen/folge.js";   // A4 25.12 : die Folge vor jeder Geste
 import { bezug } from "../../gemeinsam/barrierefrei.js"; import { kfWort } from "../kfWort.js"; import { fuelreqWartet } from "../offlineVorbehalt.js"; import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js"; import { useState, useRef } from "react"; import FreigabeFahrten from "./FreigabeFahrten.jsx"; import { tageVorAnnehmenAn } from "../tageVorAnnehmenSchalter.js";   /* T44 HF3.b : le choix des jours AVANT « Annehmen », ÉTEINT */ import ZeitOrdnungWahl from "./ZeitOrdnungWahl.jsx"; import { useZeitOrdnung } from "../ordnungMerken.js"; import { anfragenNachZeit, chronoAn } from "../zeitOrdnung.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import TagAbsageGruende from "./TagAbsageGruende.jsx"; import { tagAbsageAn, abgesagteTage } from "../tagAbsage.js";   /* T45.2 : le motif de chaque jour non accordé (AUS kraftstoff:tag_absage_grund_1119) — ligne neuve après la l.9 (zones M3.lots e8dj) */
 import { useQuery } from "@tanstack/react-query";
@@ -623,7 +623,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
   );
 }
 
-export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [], drole = null,
+export default function LeitstandAnfragen({ wochenFilter = null, lt, fahrzeuge, toast, weeks = [], drole = null,
   schreibRechte = null, unterkunftKontext = null, schwelleProzent = null, schwelleBereit = true }) {
   // 04.09.2026 — le droit se lit dans la matrice, jamais dans une liste
   // recopiée à l'écran : c'est le domaine `kraftstoff` qui décide des
@@ -663,7 +663,7 @@ export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [], dr
     setNachfassStand((n) => n + 1);
     return { ...r, gelaeutet };
   };
-  const sortiert = leitstandSortiert(lt.anfragen); const [ordnung, setOrdnung] = useZeitOrdnung("anfragen", "tag");   // HOTFIX bureau (Proprietaire 11.11) : Tag / KW / Monat, le jour de la Schicht
+  const sortiert = leitstandSortiert(lt.anfragen), gezeigt = wochenFilter ? wochenFilter.nur(sortiert) : sortiert; const [ordnung, setOrdnung] = useZeitOrdnung("anfragen", "tag");   // HOTFIX bureau (Proprietaire 11.11) : Tag / KW / Monat, le jour de la Schicht
   const offen = sortiert.filter((a) => a.status === "eingereicht").length;
   const offeneListe = sortiert.filter((a) => a.status === "eingereicht");
   // S-078 : le plan d'AUJOURD'HUI, contre l'instantané figé au dépôt.
@@ -834,7 +834,8 @@ export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [], dr
         {!lt.laedt && !sortiert.length && <LeerOderFehlerSchalter quelle={FUELREQ_KEY}><div className="empty">
           <span className="empty-ic">⛽</span>{tt(leerSatz("Keine Kraftstoff-Anfragen.", QUELLE.kraftstoff))}</div></LeerOderFehlerSchalter>}
         {!lt.laedt && sortiert.length > 0 && <ZeitOrdnungWahl wert={ordnung} onWahl={setOrdnung} anker="kraftstoff.anfragen-ordnung" />}
-        {anfragenNachZeit(sortiert, ordnung, anfrageZeitpunkt, { heute: berlinHeute || null }).map((ab) => ab.gruppen.map((g) => (
+        {!lt.laedt && sortiert.length > 0 && <KopfWocheZeile filter={wochenFilter} n={gezeigt.length} von={sortiert.length} />}
+        {anfragenNachZeit(gezeigt, ordnung, anfrageZeitpunkt, { heute: berlinHeute || null }).map((ab) => ab.gruppen.map((g) => (
         <div key={ab.abschnitt + ":" + g.schluessel} data-anker="kraftstoff.anfragen-gruppe" data-abschnitt={ab.abschnitt} data-gruppe={g.schluessel}>
         <div className="lnp-g-kopf" style={{ justifyContent: "space-between", margin: "var(--sp-3) 0 var(--sp-2)" }}>
           <b>{g.label}{ab.abschnitt === "offen" ? "" : ` · ${tt("entschieden")}`}</b>

@@ -5,6 +5,7 @@
 import { betragFuer } from "../../../../host/wirtschaftGeld1222.js";
 import { txt, liste, isoTag, deDatum, euro, tageBis, tageWort, kontext, objekt, bedingung, modellBauen, quelle } from "./_w3.js";
 import { belegObjekte } from "./_belege.js";
+import { zahlungenAusRegister } from "../../../../../v2/ansicht/rechnungen/rechnungenEcht.js";
 
 /** Les pièces, de l'entrée à la sortie : l'ordre du travail. */
 export const STUFEN = Object.freeze([
@@ -25,7 +26,17 @@ const KOSTEN_FEHLEN = "Noch nicht alle Kosten erfasst, das Ergebnis kann noch sc
 const istStorno = (r) => /^storn/i.test(txt(r.status));
 const istGutschrift = (r) => /gutschr|avoir|gut\.?\s|storno-?gut/i.test(txt(r.status)) || Number(r.netto) < 0 || Number(r.eingNetto) < 0 || Number(r.brutto) < 0;
 
-export function rechnungObjekt(k, r) {
+/** Was am Zahlungseingang einer Rechnung nicht stimmt, aus dem Rechnungsausgang (die Regel steht in v2/ansicht/rechnungen/rechnungenEcht.js, bis heute ohne Bildschirm ; JUMEAU-3, 25.12.2026).
+ *  Eine Nummer kann auf zwei Blättern der Liste stehen : gesagt wird, was dasteht, nicht, dass der Kunde zweimal gezahlt hat. → Map Nummer → Satz */
+const nrGross = (v) => txt(v).replace(/\s+/g, " ").toUpperCase();
+export function zahlungHinweise(R) {
+  const zeilen = liste(R && R.rows).filter((r) => r && txt(r.nr)), aus = new Map(), Z = zahlungenAusRegister({ rows: zeilen.filter((r) => !istGutschrift(r)) }); if (!Z.gelesen) return aus;
+  for (const h of Z.hinweise) { const da = zeilen.filter((r) => nrGross(r.nr) === h.rechnungId), r = da.find((x) => Number(x.eingB) > 0) || da[0], blatt = [...new Set(da.map((x) => txt(x.blatt)).filter(Boolean))], satz = h.code === "ZAHLUNG_DOPPELT_EINGEGANGEN" ? `Steht ${da.length === 2 ? "zweimal" : `${da.length}-mal`} als bezahlt im Rechnungsausgang${blatt.length > 1 ? ` (Blatt ${blatt.join(" und ")})` : ""}`
+    : h.code === "STORNIERT_UND_BEZAHLT" ? `Storniert, aber ${euro(r.eingB)} eingegangen` : Number(r.brutto) > 0 ? `${euro(r.eingB)} eingegangen, berechnet waren ${euro(r.brutto)}` : ""; if (satz && !(aus.get(h.rechnungId) || []).includes(satz)) aus.set(h.rechnungId, [...(aus.get(h.rechnungId) || []), satz]); }
+  return aus;
+}
+
+export function rechnungObjekt(k, r, unstimmig = null) {
   const nr = txt(r.nr), rest = r.offen == null || txt(r.offen) === "" ? NaN : Number(r.offen), faellig = isoTag(r.faellig) || null;
   const zu = istStorno(r) || istGutschrift(r), unklar = !zu && !Number.isFinite(rest), bezahlt = !zu && rest <= 0.005;
   const spaet = !zu && !unklar && !bezahlt && faellig && k.tag && faellig < k.tag ? -tageBis(k.tag, faellig) : 0;
@@ -34,16 +45,16 @@ export function rechnungObjekt(k, r) {
   const auf = euro(r.offen), teil = Number(r.eingB) > 0 && !bezahlt;
   return objekt({
     id: `rechnung:${nr}`, art: "rechnung", name: [`Rechnung ${nr}`, txt(r.baustelle) || txt(r.kunde)].filter(Boolean).join(" – "), stufe,
-    zustand: zu || bezahlt ? "ok" : unklar ? "ohne" : spaet ? "blockiert" : "offen",
-    grund: istStorno(r) ? (txt(r.ersatzNr) ? `Storniert, ersetzt durch ${txt(r.ersatzNr)}` : "Storniert") : istGutschrift(r) ? "Gutschrift" : bezahlt ? "Zahlung vollständig eingegangen"
+    zustand: unstimmig ? "offen" : zu || bezahlt ? "ok" : unklar ? "ohne" : spaet ? "blockiert" : "offen",
+    grund: unstimmig ? [...unstimmig, "Zahlung prüfen"] : istStorno(r) ? (txt(r.ersatzNr) ? `Storniert, ersetzt durch ${txt(r.ersatzNr)}` : "Storniert") : istGutschrift(r) ? "Gutschrift" : bezahlt ? "Zahlung vollständig eingegangen"
       : unklar ? "Offener Betrag im Rechnungsausgang nicht eingetragen" : spaet ? `${auf} offen, ${tageWort(spaet)} überfällig` : [`${auf} offen`, teil && "teilweise bezahlt", !faellig && "keine Fälligkeit eingetragen"],
-    verantwortlich: zu || bezahlt ? null : txt(r.kunde) || "Kunde", frist: zu || bezahlt ? null : faellig,
+    verantwortlich: unstimmig ? "Verwaltung" : zu || bezahlt ? null : txt(r.kunde) || "Kunde", frist: zu || bezahlt ? null : faellig,
     links: [txt(r.baustelle) && k.bau(r.baustelle)],
     bedingungen: zu ? [] : [bedingung("gestellt", "Rechnung gestellt", !!isoTag(r.datum)), bedingung("leistung", "Leistungszeitraum eingetragen", !!zeitraum),
       bedingung("faellig", "Fälligkeit eingetragen", !!faellig), bedingung("zahlung", "Zahlung vollständig", unklar ? null : bezahlt ? true : spaet ? "blockiert" : false)],
     fuenf: { geplant: [euro(r.brutto) && `${euro(r.brutto)} brutto`, zeitraum && `Leistung ${zeitraum}`], getan: deDatum(r.datum) ? `Gestellt am ${deDatum(r.datum)}` : null,
       beweise: euro(r.eingB) ? `Eingegangen: ${euro(r.eingB)}` : null },
-    gesten: zu || bezahlt ? [] : [k.geste("oeffnen", "Rechnung im Rechnungsausgang öffnen", "finanzen")],
+    gesten: (zu || bezahlt) && !unstimmig ? [] : [k.geste("oeffnen", "Rechnung im Rechnungsausgang öffnen", "finanzen")],
   });
 }
 
@@ -109,7 +120,7 @@ export function modell(ein = {}) {
   const k = kontext(ein), W = k.lies("wirtschaft");
   const R = k.lies("rechnreg", "objekt"), E = k.lies("ergebnisse");
   if (R && !Array.isArray(R.rows)) k.fehlt("Rechnungsausgang");
-  const vu = new Set();
+  const vu = new Set(), unstimmig = zahlungHinweise(R);
   const rechnungen = liste(R && R.rows).filter((r) => r && txt(r.nr) && !vu.has(txt(r.nr)) && vu.add(txt(r.nr)));
   // ce qui est réglé : seulement la semaine montrée (facture ou échéance) ; ce qui est dû : toujours
   const inWoche = (r) => { const d = isoTag(r.datum), f = isoTag(r.faellig), w = k.woche; return !!w && [d, f].some((x) => x && x >= w.von && x <= w.bis); };
@@ -117,7 +128,7 @@ export function modell(ein = {}) {
   const dateien = new Map(liste(B && B.zeilen).filter((z) => z && z.kategorie === "rechnung" && txt(z.schluessel)).map((z) => [nrWort(z.schluessel), z.datei === true || z.freigegeben === true]));
   const ergebnisObjekte = liste(E).filter((e) => txt(e.baustelle)).map((e) => ergebnisObjekt(k, e)).filter(Boolean), schonDa = new Set(liste(E).filter((e) => e.erloesFehlt).map((e) => k.bau(e.baustelle)).filter(Boolean));
   const objekte = [
-    ...rechnungen.map((r) => ({ r, o: rechnungObjekt(k, r) })).filter(({ r, o }) => o.zustand !== "ok" || inWoche(r)).map(({ o }) => o),
+    ...rechnungen.map((r) => ({ r, o: rechnungObjekt(k, r, unstimmig.get(nrGross(r.nr))) })).filter(({ r, o }) => o.zustand !== "ok" || inWoche(r)).map(({ o }) => o),
     ...liste(W).filter((p) => txt(p.id)).map((p) => wirtschaftObjekt(k, p)),
     ...liste(W).filter((p) => txt(p.id) && p.erloesFehlt && !liste(p.baustellen).some((b) => schonDa.has(k.bau(b)))).map((p) => rechnungFehlt(k, p)),
     ...ergebnisObjekte,

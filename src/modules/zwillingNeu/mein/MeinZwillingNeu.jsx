@@ -23,7 +23,7 @@ import { ruheAn, sichtRuhe, VORN_RUHE, vornRuhe } from "./ruhe1224.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import WilyZeile from "../wily/WilyZeile.jsx";   // JUMEAU-2 (24.12.2026) : Wily dans la page, question ou ordre
 import "./mein.css";
-import "./ruhe1224.css";
+import "./ruhe1224.css"; import "./telefon1225.css";
 
 const L = (x) => (Array.isArray(x) ? x : []);
 const Fehlt = ({ weil }) => (weil ? <Hinweis>{tt("Aufträge des Zwillings")}: {tt(weil)}</Hinweis> : <ZnUngelesen nichtGelesen={["Aufträge des Zwillings"]} />);
