@@ -14,7 +14,13 @@ export const LN_KLAR = [
   // anfordern, anmahnen, erinnern
   [/^(?:bitte\s+)?(?:fordere?|forder|mahn|erinner|hol)\p{L}*\s|\b(?:anfordern|anmahnen|erinnern|mahnen)\b/iu, (x) => (meint(x) && !/\bmich\b|\bnicht\s+(?:an|er)/iu.test(x.s) && !/:\s/u.test(x.s) && (x.drole === "lnb" || /\b(?:schuld\p{L}*|fehl\p{L}*|offen\p{L}*|alle)\b/iu.test(x.s)) && !(x.P.length > 1) ? `Mahne die fehlenden Leistungsnachweise${ort(x)}${kw(x)}${x.P.length ? ` von ${x.P[0]}` : ""} an` : null), true],
   // vorbereiten, anlegen
-  [/^(?:bitte\s+)?(?:bereite?|mach|leg|erstell)\p{L}*\s.*(?:\bvor|\bfertig|\ban|\bbereit)\b/iu, (x) => (x.drole === "lnb" && meint(x) && !x.P.length && !x.d.some((t) => t.split(".").reverse().join("-") < x.heute) && !/\bleistungsnachweise\b/iu.test(x.s) ? `Bereite die Leistungsnachweise${kw(x) || woche(x)}${ort(x)} vor` : null), true],
+  [/^(?:bitte\s+)?(?:bereite?|mach|leg|erstell)\p{L}*\s.*(?:\bvor|\bfertig|\ban|\bbereit)\b/iu, (x) => (x.drole === "lnb" && meint(x) && !x.P.length && !x.d.some((t) => t.split(".").reverse().join("-") < x.heute) && !/\bleistungsnachweise\b/iu.test(x.s) ? `Bereite ${x.O.length || /\b(?:für|von)\s+(?:de[nr]\s+)?kunden?\b/iu.test(x.s) ? "die" : "alle"} Leistungsnachweise${kw(x) || woche(x)}${ort(x)} vor` : null), true],
+  // « dario sagt, er hat's am sonntag abgeschickt, sehe ich aber nicht »
+  [/\b(?:abgeschickt|hochgeladen|eingereicht|abgegeben)\b.*\b(?:seh\p{L}*|find\p{L}*|schau|guck|prüf\p{L}*)\b/iu, (x) => (x.drole === "lnb" && x.P.length === 1 && x.vergangen && !FREMD.test(x.s) ? `Welche Leistungsnachweise sind von ${x.P[0]} vom ${x.vergangen}?` : null), true],
+  // « auf wen seine unterschrift warten wir bei A-9001 »
+  [/\bunterschrift\p{L}*\b.*\bwart\p{L}*|\bwart\p{L}*\b.*\bunterschrift\p{L}*/iu, (x) => (x.drole === "lnb" && !x.P.length ? `Welche Leistungsnachweise warten auf die Unterschrift des Kunden${x.O.length === 1 ? ` in ${x.O[0]}` : ""}?` : null), true],
+  // der eigene Urlaub mit beiden Tagen, in jedem Profil : « ich brauch mal urlaub vom vierten bis achten januar »
+  [/^(?!.*\b(?:genehmig|ablehn|zurück|stornier|trag|eintrag)\p{L}*)(?=.*\burlaub\b)(?=.*\b(?:ich|mir)\b)/iu, (x) => (x.d.length === 2 && !x.P.length && !/\b(?:wer|wann|hab\p{L}*\s+ich|falsch|nicht)\b/iu.test(x.s) ? `Ich möchte Urlaub vom ${x.d[0]} bis ${x.d[1]}` : null), true],
   // Zeitraum
   [/\bzeitraum\b.*\b(?:festlegen|setzen|übernehmen|eintragen)\b/iu, (x) => { if (x.drole !== "lnb" || x.O.length !== 1 || /\b(?:gehört|häng)\b/iu.test(x.s)) return null; const T = tage(x); return T ? `Übernimm den Leistungszeitraum für ${x.O[0]} vom ${T[0]} bis ${T[1]}` : null; }, true],
   [/\bzeitraum\b.*\bgehört\s+(?:zu|nach|auf)\b/iu, (x) => (x.drole === "lnb" && x.reihe.length === 2 ? `Häng den Leistungszeitraum von ${x.reihe[0]} auf ${x.reihe[1]} um` : null), true],

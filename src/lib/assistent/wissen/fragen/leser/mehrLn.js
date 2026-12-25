@@ -2,7 +2,7 @@
 import { satz, zahlWort, zeitraum, wochenIn, inZeit, datum, tagWort, plusTage, tagVon, txt, zahl } from "../werkzeug.js";
 import { gleicherName } from "../../../../format.js";
 import { isoDay, dayDate } from "../../../../dates.js";
-import { tage, auchImProjekt } from "./ln.js";
+import { tage, auchImProjekt } from "./ln.js"; import { seineTage } from "./frei.js";
 
 const LNZ = { view: "ln" }, QUELLE = "Wochenplan und LN-Management", JE_TAG = "Gezählt je Tag im geladenen Plan.";
 const ORT = (x) => (x.f.baustelle ? ` für ${x.f.baustelle}` : "");
@@ -31,6 +31,8 @@ export const MEHR_LN = {
       const { z, l } = inZ(x), wo = z ? z.wort : "Im geladenen Plan", P = x.f.person;
       if (P) {
         const s = l.filter((e) => gleicherName(e.sakra, P) && e.iso <= x.heute), fehlt = s.filter((e) => e.lnStand === "fehlt"), kommt = s.filter((e) => e.lnStand === "kommt").length, da = s.length - fehlt.length - kommt;
+        const mit = s.length ? [] : l.filter((e) => e.iso <= x.heute).filter(seineTage(x, z)), offen = mit.filter((e) => e.lnStand === "fehlt");   // Z0 25.12 : er gibt sie nicht selbst ab, aber seine Schichten brauchen welche
+        if (mit.length) return satz(`${wo}: ${P} gibt selbst keinen Leistungsnachweis ab. Für ${mit.length === 1 ? "seine Schicht" : `die ${mit.length} Schichten`} ${offen.length ? `${offen.length === 1 ? "fehlt 1 Nachweis" : `fehlen ${offen.length} Nachweise`}` : "fehlt keiner"}.`, offen.map((e) => ({ text: `${e.title}, ${tagWort(e.iso)}${e.lnStatus === "abgelehnt" ? ", abgelehnt" : ""}${txt(e.sakra) ? `, zuständig: ${txt(e.sakra)}` : ""}`, ziel: LNZ })), { ziel: LNZ, max: 20, grenze: "Den Nachweis gibt die Person ab, die im Plan als Sicherungsaufsicht oder BÜP steht." });
         if (!s.length) return satz(`${wo}: ${P} musste keinen Leistungsnachweis abgeben.`, [], { ziel: LNZ, grenze: "Den Nachweis gibt die Person ab, die im Plan als Sicherungsaufsicht oder BÜP steht." });
         return satz(`${wo}: ${fehlt.length ? `Von ${P} ${fehlt.length === 1 ? "fehlt 1 Leistungsnachweis" : `fehlen ${fehlt.length} Leistungsnachweise`}, ${zahlWort(da, "ist", "sind")} da` : `${P} hat alles abgegeben, ${zahlWort(da, "Leistungsnachweis", "Leistungsnachweise")}`}.`,
           fehlt.map((e) => ({ text: `${e.title}, ${tagWort(e.iso)}${e.lnStatus === "abgelehnt" ? ", abgelehnt" : ""}`, ziel: LNZ })), { ziel: LNZ, max: 20, grenze: `${JE_TAG}${kommt ? " Die Schicht von heute zählt noch nicht." : ""}` });
