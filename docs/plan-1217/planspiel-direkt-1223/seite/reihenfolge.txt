@@ -122,6 +122,7 @@ leben-film.js
 teile/d1-fenster.js
 teile/d2-befehl.js
 teile/d3-act.js
+fuenf-alt.js
 wer.js
 teile/d4-eingabe.js
 tasten.js
