@@ -111,7 +111,7 @@ export async function uebersetzen(wahl, p) {
   if (warten.length) punkte.push({ z: "w", name: "Zusage", titel: `${warten.join(", ")} ${warten.length === 1 ? "hat" : "haben"} noch nicht zugesagt`, text: "Die Anfrage geht erst mit „Plan senden“ hinaus." });
   punkte.push(...wahl.offen.map((o) => ({ z: o.z, hand: o.hand, name: o.name, titel: o.titel || o.text, text: o.titel && o.titel !== o.text ? o.text : "" })));
   for (const weekTag of senden) aktionen.push({ art: ART.planSenden, objekt: { typ: "woche", id: weekTag }, werte: { weekTag }, basis: {} });
-  const jetzt = p.jetzt().getTime(), erst = Math.min(...wahl.schichten.map((s) => s.von).filter((v) => v != null)), bis = [erst, wahl.frist].find((v) => Number.isFinite(v) && v * 60000 > jetzt), frist = bis ? new Date(bis * 60000).toISOString() : "";
+  const erst = Math.min(...wahl.schichten.map((s) => s.von).filter((v) => v != null)), bis = [erst, wahl.frist].find((v) => Number.isFinite(v) && v * 60000 > p.jetzt().getTime()), frist = bis ? new Date(bis * 60000).toISOString() : "";
   // une Aufgabe pour ce que quelqu'un doit faire ; « noch zu bestätigen » est dit, sans charger personne (sauf le lit : il faut l'attribuer)
   const zuTun = wahl.offen.filter((x) => x.hand || x.z === "f" || (x.z === "w" && x.profil === "unterkunft"));
   for (const profil of new Set(zuTun.map((x) => x.profil))) {
