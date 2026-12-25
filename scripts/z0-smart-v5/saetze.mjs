@@ -3,6 +3,7 @@
 //  KARTE=<cles.tsv> BANK_TMP=<dossier> [DIST=…] node scripts/z0-smart-v5/saetze.mjs <sortie.json> <fichier profil|phrase> [profil,…]
 import { VERSATZ, schieben } from "./uhr.mjs"; import fs from "node:fs";
 import { bankStarten } from "../planspiel-abnahme-1222/bank.mjs";
+const neueKarte = (b, vor) => b.kn > vor.kn || (b.kn === vor.kn && b.kn > 0 && b.k !== vor.k);   // im Handy steht nur die letzte Karte : ihr Text sagt, ob sie neu ist
 const [aus, datei, nur = ""] = process.argv.slice(2), je = new Map();
 for (const l of fs.readFileSync(datei, "utf8").split("\n")) { const i = l.indexOf("|"), p = l.slice(0, i).trim(), q = l.slice(i + 1).trim(); if (i > 0 && q && (!nur || nur.split(",").includes(p))) je.set(p, [...(je.get(p) || []), q]); }
 //  KI=an : la demande à `assistent-ki` part vers la base de TEST, sous un compte d'essai (…invalid), comme scripts/ki-1224/messen.mjs (S5). Sans KI : le serveur du banc répond, l'IA est éteinte.
@@ -38,9 +39,9 @@ for (const [p, saetze] of je) {
         while (b && (b.kn === vor.kn && b.k === vor.k && (b.n === vor.n && b.a === vor.a || /denkt nach|versteht gerade|wird gelesen|wird geprüft|Ich schaue in den Zwilling|noch nicht gelesen. Kommt/.test(b.a) || !b.a) || (b.kn !== vor.kn || b.k !== vor.k) && /wird geprüft|Wily liest nach/.test(b.k || "") || b.alle.slice(ma ? 0 : vor2).some((x) => /denkt nach|versteht gerade|wird gelesen …|Wily liest nach|wird geprüft/.test(x))) && Date.now() - t0 < (KI ? 20000 : 12000));
         if (KI && b) { let alt = b, ruhe = 0; while (ruhe < 5 && Date.now() - t0 < 22000) { await s.page.waitForTimeout(200); if (ort() !== daheim) { b = null; break; } b = await bild(); ruhe = b.a === alt.a && b.kn === alt.kn && !/denkt nach/.test(b.a) ? ruhe + 1 : 0; alt = b; } }
         z.ms = Date.now() - t0;
-        if (b && neu(b, vor)) { await s.page.waitForTimeout(700); if (ort() === daheim) { const c = await bild(); if (c.kn !== b.kn || c.k !== b.k) { z.frueh = b.k; b = c; } } }   // une carte peut encore être remplacée par la garde : lire après
+        if (b && neueKarte(b, vor)) { await s.page.waitForTimeout(700); if (ort() === daheim) { const c = await bild(); if (c.kn !== b.kn || c.k !== b.k) { z.frueh = b.k; b = c; } } }   // une carte peut encore être remplacée par la garde : lire après
         if (!b) { z.art = "schirm"; z.r = ort(); await s.page.waitForTimeout(600); z.r = ort(); }
-        else if (neu(b, vor)) { z.art = "karte"; z.r = b.k; const nein = s.page.locator('[data-anker="assistent.befehl.nein"]').last(); if (await nein.count()) await nein.click().catch(() => {}); await s.page.waitForTimeout(250); }
+        else if (neueKarte(b, vor)) { z.art = "karte"; z.r = b.k; const nein = s.page.locator('[data-anker="assistent.befehl.nein"]').last(); if (await nein.count()) await nein.click().catch(() => {}); await s.page.waitForTimeout(250); }
         else if (b.n === vor.n && b.a === vor.a) { z.art = "nichts"; z.r = await s.page.evaluate(() => (document.querySelector('[data-anker="assistent.faden"], .ja-faden') || document.body).innerText.replace(/\s+/g, " ").slice(-400)); }
         else { z.art = "antwort"; z.r = b.a; }
       } catch (e) { z.art = "fehler"; z.r = String(e && e.message).slice(0, 200); }
