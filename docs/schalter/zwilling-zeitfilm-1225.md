@@ -9,6 +9,9 @@
   - le curseur du temps est continu : pause, vitesse (temps réel, 1, 10, 30 minutes par seconde), jour avant et après, « Jetzt » ;
   - ce qui vient du plan dit « laut Plan ». Trajet, heure ou lieu inconnus : rien d'inventé, la figure est pâle et la barre compte « bei 3 fehlt der Ort ».
 
+  - **le direct** (`host/filmStrom.js`) : chaque ligne neuve du journal, de n'importe quel appareil, joue dans la ville en moins de 2 s (banc : 0,5 à 1,6 s), par la même porte que l'écran « Verlauf » ; une lecture toutes les 1,5 s, seulement ville visible et profil qui voit le journal ; paie, demandes et santé : « Vorgang », sans nom ni raison ;
+  - vrai ou prévu : « gemeldet » plein, « laut Plan » pâle, « noch nicht gemeldet » jaune ; chaque figure, groupe et geste s'ouvre avec sa source et « Öffnen » (`seite/film-gesten.js`, `film-gruppen.js`).
+
 **Droits** : la page ne montre que ce que la lecture du profil contient déjà.
 
 **Retour** : `aus`. **Bancs** : `src/modules/planspielFassung/direkt/__tests__/film-schalter-1225.test.js` ; page : `abnahme/test-77-zeitfilm.mjs`, `pruefen-film.mjs`. **Mesure** : `scripts/zwilling-loest-1224/film.mjs --an zwilling:zeitfilm_1225 --streng ja`.

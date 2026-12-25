@@ -104,6 +104,26 @@ const _roh = {
     return mitGlocke(d, [g1, g2]);
   },
 
+  /** 25.12.2026 — LE RETOUR D'UNE RETENUE CONFIRMÉE (« Rückgängig » du Zwilling) : la décision disparaît, la proposition est de nouveau ouverte. Seulement tant que
+   *  le Lohn de cette personne n'est ni freigegeben ni abgeschlossen pour ce mois ; la trace reste dans le Verlauf. */
+  async zuruecknehmen({ id, grund, bearbeiter, rolle, schreibRechte } = {}) {
+    if (!bussgeldAbzugAn()) throw new Error("Lohnabzug aus dem Fuhrpark ist noch nicht eingeschaltet");
+    const rf = rechtFehler(rolle, schreibRechte); if (rf) throw new Error(rf);
+    if (!clean(grund)) throw new Error("Grund ist Pflicht");
+    const S = norm(await sGet(LOHNABZUG_FUHRPARK_KEY, null)), d = S.entscheidungen.find((x) => x && x.id === id && x.status === "bestaetigt");
+    if (!d) throw new Error("Dieser Abzug ist nicht bestätigt");
+    if ((await monatOffen(d.monat, d.maId)) !== d.monat) throw new Error(`Der Lohn ${d.monat} ist schon freigegeben. Erst die Freigabe zurücknehmen.`);
+    await sSet(LOHNABZUG_FUHRPARK_KEY, { ...S, entscheidungen: S.entscheidungen.filter((x) => x !== d) });
+    await zurueckziehen("fp-lohnabzug-ma:" + d.id); await zurueckziehen("fp-lohnabzug-fp:" + d.id);
+    const g1 = await melde({ an: "ma:" + d.maId, typ: "fuhrpark_lohnabzug", prioritaet: "wichtig", id: "fp-lohnabzug-ma-zurueck:" + d.id,
+      titel: "Abzug vom Lohn zurückgenommen", text: `${euro(d.betrag)} — ${d.grund}, Lohn ${d.monat}: wird vorerst nicht abgezogen.`, ziel: maZiel(d) });
+    const g2 = await melde({ ...bueroZiel(d), typ: "fuhrpark_lohnabzug", prioritaet: "normal", id: "fp-lohnabzug-fp-zurueck:" + d.id,
+      titel: "Lohnabzug zurückgenommen", text: `${d.maName || d.maId}: ${euro(d.betrag)} — wieder offen beim Lohn.` });
+    await logEreignis({ domaene: "lohn", aktion: vomMaterial(d) ? "material_lohnabzug_zurueckgenommen" : "fuhrpark_lohnabzug_zurueckgenommen", ref: d.id, vorher: "bestaetigt", nachher: "vorgeschlagen", grund: clean(grund),
+      details: glockeDetails({ art: d.art, mitarbeiter: d.maName || d.maId, betrag: euro(d.betrag), monat: d.monat, bestaetigtVon: d.entschiedenVon || null, wer: bearbeiter || null }, [g1, g2]) });
+    return mitGlocke(d, [g1, g2]);
+  },
+
   /** LE LOHN REFUSE : rien n'est retenu ; le motif est exigé, le salarié et le
    *  Fuhrpark l'apprennent. */
   async ablehnen({ id, grund, bearbeiter, rolle, schreibRechte } = {}) {

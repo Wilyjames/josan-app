@@ -4210,51 +4210,51 @@
    "titel_de": "Fil « Alle Mitarbeiter »",
    "ereignis": {
     "art": "system",
-    "was": "chargement · « Als gelesen markieren » — Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73 ; Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1057",
-    "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:804",
+    "was": "chargement · « Als gelesen markieren » — Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74 ; Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1070",
+    "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:807",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
     {
      "geste": "dispoteam.alleGelesen",
      "profil": "einsatzleiter",
-     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:804"
+     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74",
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:807"
     },
     {
      "geste": "dispoteam.alleSenden",
      "profil": "einsatzleiter",
-     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73 (Alle Mitarbeiter)",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:847"
+     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74 (Alle Mitarbeiter)",
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:853"
     },
     {
      "geste": "dispoteam.alleGratulieren",
      "profil": "einsatzleiter",
      "ecran": "Team › Alle Mitarbeiter › GeburtstagKarte (src/modules/chat/components/GeburtstagKarte.jsx:11)",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:822"
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:825"
     },
     {
      "geste": "dispoteam.alleReagieren",
      "profil": "einsatzleiter",
-     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:885"
+     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74",
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:898"
     },
     {
      "geste": "dispoteam.alleErledigt",
      "profil": "einsatzleiter",
-     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:962"
+     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74",
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:975"
     },
     {
      "geste": "dispoteam.alleNachrichtLoeschen",
      "profil": "einsatzleiter",
-     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73 (Nachrichtenmenü)",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:895"
+     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74 (Nachrichtenmenü)",
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:908"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier geste : rpc:team_alle_zurueckziehen (teamServer.alleZurueckziehen) (aucun signal hors écran)",
-    "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:895",
+    "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:908",
     "abgeleitet": "écriture du dernier geste"
    },
    "weiter": [
@@ -4275,7 +4275,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "clic · « Archivieren » — Team › Anfragen › Detail (AnfrageDetail) src/modules/dispoteam/komm/AnfragenTeam.jsx:49",
-    "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:1120",
+    "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:1133",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -4283,13 +4283,13 @@
      "geste": "dispoteam.postfachArchivieren",
      "profil": "einsatzleiter",
      "ecran": "Team › Anfragen › Detail (AnfrageDetail) src/modules/dispoteam/komm/AnfragenTeam.jsx:49",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:1120"
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:1133"
     },
     {
      "geste": "dispoteam.anforderungenErinnern",
      "profil": "einsatzleiter",
      "ecran": "Team › Anforderungen (AnforderungenPanel) src/modules/dispoteam/komm/KommRubriken.jsx:321",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:1145"
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:1158"
     },
     {
      "geste": "dispoteam.aufgabeUebernehmen",
@@ -4320,21 +4320,21 @@
    "titel_de": "Nachricht anheften",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « Anheften » — Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73 (Nachrichtenmenü)",
-    "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:956",
+    "was": "clic · « Anheften » — Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74 (Nachrichtenmenü)",
+    "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:969",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
     {
      "geste": "dispoteam.nachrichtAnheften",
      "profil": "teamleiter",
-     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73 (Nachrichtenmenü)",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:956"
+     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74 (Nachrichtenmenü)",
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:969"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier geste : rpc:dispo_gruppe_anheften (aucun signal hors écran)",
-    "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:956",
+    "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:969",
     "abgeleitet": "écriture du dernier geste"
    },
    "weiter": [],
@@ -4354,7 +4354,7 @@
    "titel_de": "Erhaltene Aufgabe erledigen",
    "ereignis": {
     "art": "system",
-    "was": "chargement · « Als gelesen markieren » — Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73 ; Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1057 ; Dispo-Team-Fenster › Gespräch (DispoTeamPanel.Gespraech) src/modules/dispoteam/components/DispoTeamPanel.jsx:313",
+    "was": "chargement · « Als gelesen markieren » — Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74 ; Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1070 ; Dispo-Team-Fenster › Gespräch (DispoTeamPanel.Gespraech) src/modules/dispoteam/components/DispoTeamPanel.jsx:313",
     "beleg": "src/modules/dispoteam/components/DispoTeamPanel.jsx:371",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -4362,13 +4362,13 @@
     {
      "geste": "dispoteam.direktnachrichtGelesen",
      "profil": "einsatzleiter",
-     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73",
+     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74",
      "beleg": "src/modules/dispoteam/components/DispoTeamPanel.jsx:371"
     },
     {
      "geste": "dispoteam.aufgabeErledigtDirekt",
      "profil": "einsatzleiter",
-     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73",
+     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74",
      "beleg": "src/modules/dispoteam/components/DispoTeamPanel.jsx:489"
     }
    ],
@@ -4396,16 +4396,16 @@
    "titel_de": "Aufgabe per Direktnachricht geben",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « Senden » — Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73 ; Dispo-Team-Fenster › Gespräch (DispoTeamPanel.Gespraech) src/modules/dispoteam/components/DispoTeamPanel.jsx:313",
-    "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:858",
+    "was": "clic · « Senden » — Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74 ; Dispo-Team-Fenster › Gespräch (DispoTeamPanel.Gespraech) src/modules/dispoteam/components/DispoTeamPanel.jsx:313",
+    "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:871",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
     {
      "geste": "dispoteam.aufgabeGeben",
      "profil": "teamleiter",
-     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:858"
+     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74",
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:871"
     }
    ],
    "endSignal": {
@@ -4430,52 +4430,52 @@
    "titel_de": "Chats ordnen (persönlich)",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « Chat archivieren » — Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1057",
-    "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:1023",
+    "was": "clic · « Chat archivieren » — Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1070",
+    "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:1036",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
     {
      "geste": "dispoteam.chatArchivieren",
      "profil": "einsatzleiter",
-     "ecran": "Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1057",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:1023"
+     "ecran": "Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1070",
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:1036"
     },
     {
      "geste": "dispoteam.chatMerken",
      "profil": "einsatzleiter",
-     "ecran": "Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1057",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:1028"
+     "ecran": "Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1070",
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:1041"
     },
     {
      "geste": "dispoteam.dmStummSchalten",
      "profil": "einsatzleiter",
-     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73 (Kopfmenü)",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:953"
+     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74 (Kopfmenü)",
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:966"
     },
     {
      "geste": "dispoteam.nachrichtMarkieren",
      "profil": "einsatzleiter",
-     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73 (Nachrichtenmenü)",
+     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74 (Nachrichtenmenü)",
      "beleg": "src/modules/dispoteam/komm/MarkierenEintrag.jsx:20"
     },
     {
      "geste": "dispoteam.baustellenChatGelesen",
      "profil": "einsatzleiter",
-     "ecran": "Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1057",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:999"
+     "ecran": "Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1070",
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:1012"
     },
     {
      "geste": "dispoteam.mitteilungGelesen",
      "profil": "einsatzleiter",
      "ecran": "Team › Benachrichtigungen (MitteilungenPanel) src/modules/dispoteam/komm/KommRubriken.jsx:49",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:807"
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:810"
     },
     {
      "geste": "dispoteam.weiterleiten",
      "profil": "einsatzleiter",
      "ecran": "Team › Weiterleiten an … (WeiterleitenDialog) src/modules/dispoteam/komm/WeiterleitenDialog.jsx:9",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:936"
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:949"
     }
    ],
    "endSignal": {
@@ -4576,27 +4576,27 @@
    "titel_de": "Direktnachricht schreiben und Zustellung",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « Senden » — Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73 ; Dispo-Team-Fenster › Gespräch (DispoTeamPanel.Gespraech) src/modules/dispoteam/components/DispoTeamPanel.jsx:313",
-    "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:858",
+    "was": "clic · « Senden » — Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74 ; Dispo-Team-Fenster › Gespräch (DispoTeamPanel.Gespraech) src/modules/dispoteam/components/DispoTeamPanel.jsx:313",
+    "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:871",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
     {
      "geste": "dispoteam.direktnachrichtSenden",
      "profil": "einsatzleiter",
-     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:858"
+     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74",
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:871"
     },
     {
      "geste": "dispoteam.sprachnachrichtDirekt",
      "profil": "einsatzleiter",
-     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73",
+     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74",
      "beleg": "src/modules/dispoteam/components/DispoTeamPanel.jsx:415"
     },
     {
      "geste": "dispoteam.direktnachrichtZuruecknehmen",
      "profil": "einsatzleiter",
-     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73 (Nachrichtenmenü)",
+     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74 (Nachrichtenmenü)",
      "beleg": "src/modules/dispoteam/components/DispoTeamPanel.jsx:472"
     }
    ],
@@ -4636,25 +4636,25 @@
     {
      "geste": "dispoteam.direktnachrichtGelesen",
      "profil": "einsatzleiter",
-     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73",
+     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74",
      "beleg": "src/modules/dispoteam/components/DispoTeamPanel.jsx:371"
     },
     {
      "geste": "dispoteam.reagierenDirekt",
      "profil": "einsatzleiter",
-     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73",
+     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74",
      "beleg": "src/modules/dispoteam/components/DispoTeamPanel.jsx:495"
     },
     {
      "geste": "dispoteam.frageBeantworten",
      "profil": "einsatzleiter",
-     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73",
+     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74",
      "beleg": "src/modules/dispoteam/components/DispoTeamPanel.jsx:487"
     },
     {
      "geste": "dispoteam.empfehlungAlsAufgabe",
      "profil": "einsatzleiter",
-     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73 (Nachrichtenmenü)",
+     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74 (Nachrichtenmenü)",
      "beleg": "src/modules/dispoteam/components/DispoTeamPanel.jsx:482"
     }
    ],
@@ -4683,16 +4683,16 @@
    "titel_de": "Erinnerung planen und absagen",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « Senden » — Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73 ; Dispo-Team-Fenster › Gespräch (DispoTeamPanel.Gespraech) src/modules/dispoteam/components/DispoTeamPanel.jsx:313",
-    "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:858",
+    "was": "clic · « Senden » — Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74 ; Dispo-Team-Fenster › Gespräch (DispoTeamPanel.Gespraech) src/modules/dispoteam/components/DispoTeamPanel.jsx:313",
+    "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:871",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
     {
      "geste": "dispoteam.direktnachrichtSenden",
      "profil": "einsatzleiter",
-     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:858"
+     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74",
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:871"
     },
     {
      "geste": "dispoteam.erinnerungAbsagen",
@@ -4737,49 +4737,49 @@
     {
      "geste": "dispoteam.gruppeGelesen",
      "profil": "einsatzleiter",
-     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73",
+     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74",
      "beleg": "src/modules/dispoteam/components/DispoGruppe.jsx:57"
     },
     {
      "geste": "dispoteam.gruppeSenden",
      "profil": "einsatzleiter",
-     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73 (Ganzes Team)",
+     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74 (Ganzes Team)",
      "beleg": "src/modules/dispoteam/components/DispoGruppe.jsx:72"
     },
     {
      "geste": "dispoteam.gruppeSprachnachricht",
      "profil": "einsatzleiter",
-     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73",
+     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74",
      "beleg": "src/modules/dispoteam/components/DispoGruppe.jsx:80"
     },
     {
      "geste": "dispoteam.gruppeReagieren",
      "profil": "einsatzleiter",
-     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73",
+     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74",
      "beleg": "src/modules/dispoteam/components/DispoGruppe.jsx:93"
     },
     {
      "geste": "dispoteam.nachrichtBearbeiten",
      "profil": "einsatzleiter",
-     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:768"
+     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74",
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:771"
     },
     {
      "geste": "dispoteam.gruppeNachrichtLoeschen",
      "profil": "einsatzleiter",
-     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73 (Nachrichtenmenü)",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:894"
+     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74 (Nachrichtenmenü)",
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:907"
     },
     {
      "geste": "dispoteam.gruppeErinnerungErledigt",
      "profil": "einsatzleiter",
-     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:963"
+     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74",
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:976"
     },
     {
      "geste": "dispoteam.gruppeStumm",
      "profil": "einsatzleiter",
-     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73 (Kopfmenü)",
+     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74 (Kopfmenü)",
      "beleg": "src/modules/dispoteam/components/DispoGruppe.jsx:88"
     }
    ],
@@ -4805,7 +4805,7 @@
    "titel_de": "Mitarbeiter anschreiben",
    "ereignis": {
     "art": "system",
-    "was": "chargement · « Alle als gelesen markieren » — Team › Mitarbeiter-Faden src/modules/dispoteam/komm/MaFaden.jsx:22 ; Team › Chat-Menü / Linkes Menü src/modules/dispoteam/komm/KommTeam.jsx:1064",
+    "was": "chargement · « Alle als gelesen markieren » — Team › Mitarbeiter-Faden src/modules/dispoteam/komm/MaFaden.jsx:22 ; Team › Chat-Menü / Linkes Menü src/modules/dispoteam/komm/KommTeam.jsx:1077",
     "beleg": "src/modules/dispoteam/komm/MaFaden.jsx:30",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -4911,12 +4911,12 @@
      "geste": "dispoteam.pushDeaktivieren",
      "profil": "einsatzleiter",
      "ecran": "Team › Einstellungen src/modules/dispoteam/komm/KommRubriken.jsx:192",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:481"
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:482"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier geste : repository:notifications/push.unsubscribeFromPush (aucun signal hors écran)",
-    "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:481",
+    "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:482",
     "abgeleitet": "écriture du dernier geste"
    },
    "weiter": [
@@ -5011,7 +5011,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "clic · « Erstellen » — Team › Neue Gruppe (NeueGruppe) src/modules/dispoteam/komm/NeueGruppe.jsx:14",
-    "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:890",
+    "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:903",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -5019,42 +5019,42 @@
      "geste": "dispoteam.teamGruppeAnlegen",
      "profil": "einsatzleiter",
      "ecran": "Team › Neue Gruppe (NeueGruppe) src/modules/dispoteam/komm/NeueGruppe.jsx:14",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:890"
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:903"
     },
     {
      "geste": "dispoteam.teamGruppeSenden",
      "profil": "einsatzleiter",
-     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73 (Team-Gruppe)",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:855"
+     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74 (Team-Gruppe)",
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:868"
     },
     {
      "geste": "dispoteam.teamGruppeGelesen",
      "profil": "einsatzleiter",
-     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:652"
+     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74",
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:653"
     },
     {
      "geste": "dispoteam.teamGruppeBestaetigen",
      "profil": "einsatzleiter",
-     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73 (Team-Gruppe)",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:965"
+     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74 (Team-Gruppe)",
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:978"
     },
     {
      "geste": "dispoteam.teamGruppeNachrichtLoeschen",
      "profil": "einsatzleiter",
-     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73 (Nachrichtenmenü)",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:896"
+     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74 (Nachrichtenmenü)",
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:909"
     },
     {
      "geste": "dispoteam.teamGruppeVerlassen",
      "profil": "einsatzleiter",
-     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73 (Kopfmenü)",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:954"
+     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74 (Kopfmenü)",
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:967"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier geste : repository:gruppenServer.verlassen (aucun signal hors écran)",
-    "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:954",
+    "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:967",
     "abgeleitet": "écriture du dernier geste"
    },
    "weiter": [],
@@ -5075,7 +5075,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "clic · « Senden » — Team › Umfrage erstellen (KommMenue.UmfrageNeu) src/modules/dispoteam/komm/KommMenue.jsx:43",
-    "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:959",
+    "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:972",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -5083,30 +5083,30 @@
      "geste": "dispoteam.umfrageAnlegen",
      "profil": "einsatzleiter",
      "ecran": "Team › Umfrage erstellen (KommMenue.UmfrageNeu) src/modules/dispoteam/komm/KommMenue.jsx:43",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:959"
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:972"
     },
     {
      "geste": "dispoteam.umfrageAbstimmen",
      "profil": "einsatzleiter",
-     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:957"
+     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74",
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:970"
     },
     {
      "geste": "dispoteam.umfrageBeenden",
      "profil": "einsatzleiter",
-     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:958"
+     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74",
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:971"
     },
     {
      "geste": "dispoteam.terminZusagen",
      "profil": "einsatzleiter",
-     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:960"
+     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74",
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:973"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier geste : rpc:dispo_chat_termin_zusagen (aucun signal hors écran)",
-    "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:960",
+    "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:973",
     "abgeleitet": "écriture du dernier geste"
    },
    "weiter": [],
@@ -12226,7 +12226,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Ouverture du fil Alle / anniversaire du jour (team_alle_geburtstage_heute)",
-    "beleg": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:83"
+    "beleg": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:84"
    },
    "schritte": [
     {
@@ -12267,7 +12267,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "La direction juge un message abusif dans KommTeam › Alle",
-    "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:909"
+    "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:922"
    },
    "schritte": [
     {
@@ -12279,8 +12279,8 @@
     {
      "geste": "dispoteam.alleNachrichtEntfernen",
      "profil": "chefin",
-     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73 (Nachrichtenmenü)",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:909"
+     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74 (Nachrichtenmenü)",
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:922"
     }
    ],
    "endSignal": {
@@ -12301,8 +12301,8 @@
    "weitere_ereignisse": [
     {
      "art": "eingabe",
-     "was": "clic · « Entfernen » — Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73 (Nachrichtenmenü)",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:909",
+     "was": "clic · « Entfernen » — Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:74 (Nachrichtenmenü)",
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:922",
      "abgeleitet": "premier geste (déclencheur, écran)",
      "von": "D1.dispoteam.alleModeration"
     }
@@ -12326,7 +12326,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Réglage du nom/photo du groupe Alle",
-    "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:1257"
+    "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:1270"
    },
    "schritte": [
     {
@@ -12339,13 +12339,13 @@
      "geste": "dispoteam.gruppeProfilSetzen",
      "profil": "teamleiter",
      "ecran": "Team › Gruppe verwalten (DispoGruppeProfil) src/modules/dispoteam/komm/DispoGruppeProfil.jsx:21",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:1254"
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:1267"
     },
     {
      "geste": "dispoteam.alleProfilSetzen",
      "profil": "teamleiter",
      "ecran": "Team › Gruppe verwalten (DispoGruppeProfil) src/modules/dispoteam/komm/DispoGruppeProfil.jsx:21",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:1257"
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:1270"
     }
    ],
    "endSignal": {
@@ -12366,7 +12366,7 @@
     {
      "art": "eingabe",
      "was": "clic · « Speichern » — Team › Gruppe verwalten (DispoGruppeProfil) src/modules/dispoteam/komm/DispoGruppeProfil.jsx:21",
-     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:1254",
+     "beleg": "src/modules/dispoteam/komm/KommTeam.jsx:1267",
      "abgeleitet": "premier geste (déclencheur, écran)",
      "von": "D1.dispoteam.gruppeVerwalten"
     }
@@ -12502,7 +12502,7 @@
    "ereignis": {
     "art": "signal",
     "was": "Message de groupe « Lesebestätigung » ouvert (g.offen > 0)",
-    "beleg": "src/modules/chat/components/TeamGruppen.jsx:52"
+    "beleg": "src/modules/chat/components/TeamGruppen.jsx:53"
    },
    "schritte": [
     {
@@ -12518,10 +12518,10 @@
    },
    "weiter": [],
    "suite_hors": [
-    "Profil › GruppenNachweise (src/modules/chat/components/TeamGruppen.jsx:216) ; QM/audit lisent les Nachweise (hors lot)"
+    "Profil › GruppenNachweise (src/modules/chat/components/TeamGruppen.jsx:218) ; QM/audit lisent les Nachweise (hors lot)"
    ],
    "trous": [
-    "aucune suite lancée par le code dans le catalogue ; la dissection nomme : Profil › GruppenNachweise (src/modules/chat/components/TeamGruppen.jsx:216) ; QM/audit lisent les Nachweise (hors lot)"
+    "aucune suite lancée par le code dans le catalogue ; la dissection nomme : Profil › GruppenNachweise (src/modules/chat/components/TeamGruppen.jsx:218) ; QM/audit lisent les Nachweise (hors lot)"
    ],
    "niveau": {
     "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:66 (autopilotDarf : aucun appel pour « komm » dans src)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, ni…",
@@ -12539,7 +12539,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "« + Neue Gruppe » / message de groupe",
-    "beleg": "src/modules/chat/components/TeamGruppen.jsx:45"
+    "beleg": "src/modules/chat/components/TeamGruppen.jsx:46"
    },
    "schritte": [
     {

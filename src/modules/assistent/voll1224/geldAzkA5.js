@@ -45,9 +45,13 @@ async function aufbauLesen(o, wahl) {
 
 // ---- 3. das Minus aus dem Konto ausgleichen : der Abbau ---------------------------------------
 const BSP_MINUS = "Zum Beispiel: Gleiche das Minus von Max Muster aus dem Konto aus";
-async function abbauLesen(o) {
+async function abbauLesen(o, will = "ausgleichen") {
   const A = await zeileVon(o, BSP_MINUS); if (!A.z) return A; const { z, D, zeilen } = A, gilt = wertVon(z.entscheidAbbau); zeilen.push(["Unter dem Soll", std(Math.max(0, z.defizit))]);
   if (!(z.defizit > 0)) return { zeilen, halt: `${A.p.name} liegt im ${monatText(D.monat)} nicht unter dem Soll. Es gibt nichts auszugleichen.` }; if (!(z.saldoVor > 0)) return { zeilen, halt: "Auf dem Konto steht nichts, aus dem ausgeglichen werden kann." };
+  if (will === "vortragen") {   // S2 25.12 : das Minus bleibt stehen, der Bildschirm nennt es « vortragen »
+    if (gilt === "vortragen") return { zeilen, halt: "So ist es schon entschieden.", fertig: true }; zeilen.push(["Entscheid", "nicht ausgleichen, das Konto bleibt, wie es ist"]);
+    return { zeilen, offen: ["Die fehlenden Stunden werden dann nicht aus dem Konto bezahlt. Den Betrag rechnet der Lohn-Monat danach neu.", "Ist der Lohn dieser Person schon freigegeben, zählt die Freigabe danach nicht mehr."], schritt: schritt(o, A, D.monat, "abbau", "vortragen", gilt, `Das Minus von ${A.p.name} im ${monatText(D.monat)} nicht aus dem Konto ausgleichen`) };
+  }
   const vorschlag = "ausgleichen"; if ((gilt == null ? vorschlag : gilt) === "ausgleichen") return { zeilen, halt: gilt == null ? `Das ist schon der Vorschlag der Regel: ${std(z.abbauVorschlag)} kommen aus dem Konto. Es ist nichts zu ändern.` : "So ist es schon entschieden." };
   zeilen.push(["Entscheid", `ausgleichen: höchstens ${std(Math.min(z.defizit, z.saldoVor))}`]);
   return { zeilen, offen: ["Die fehlenden Stunden werden aus dem Konto bezahlt, höchstens bis zum Stand des Kontos. Den Betrag rechnet der Lohn-Monat danach neu.", "Ist der Lohn dieser Person schon freigegeben, zählt die Freigabe danach nicht mehr."],
@@ -58,7 +62,8 @@ const NICHT_AUS = /\bnicht\s+aus\b/iu;
 export const AZK_GESTEN = Object.freeze([
   { id: "azk-auszahlen", titel: "Überstunden auszahlen", auftrag: "aufgabe-zuweisen", ansichten: ["lohnmonat"], recht: ["lohn"], re: new RegExp(`^(?:bitte\\s+)?(?:zahl|zahle|überweis|überweise)\\b.*(?:^|[^\\p{L}])${KONTO}(?![\\p{L}]).*\\baus\\s*[.!]*$`, "iu"), passt: (s) => !NICHT_AUS.test(s), lesen: (o) => aufbauLesen(o, "auszahlen") },
   { id: "azk-vortragen", titel: "Überstunden vortragen", auftrag: "aufgabe-zuweisen", ansichten: ["lohnmonat"], recht: ["lohn"], re: new RegExp(`^(?:bitte\\s+)?(?:(?:trag|trage|schieb|schiebe|nimm)\\b.*(?:^|[^\\p{L}])${KONTO}(?![\\p{L}]).*\\b(?:vor|mit|in\\s+den\\s+nächsten\\s+monat)\\s*[.!]*|lass\\S*\\b.*(?:^|[^\\p{L}])${KONTO}(?![\\p{L}]).*\\b(?:im|auf\\s+dem)\\s+(?:konto|arbeitszeitkonto|azk|stundenkonto)\\b.*|(?:zahl|zahle)\\b.*(?:^|[^\\p{L}])${KONTO}(?![\\p{L}]).*\\bnicht\\s+aus\\s*[.!]*)$`, "iu"), lesen: (o) => aufbauLesen(o, "vortragen") },
-  { id: "azk-ausgleichen", titel: "Minus aus dem Konto ausgleichen", auftrag: "aufgabe-zuweisen", ansichten: ["lohnmonat"], recht: ["lohn"], re: /^(?:bitte\s+)?(?:gleich|gleiche)\b.*\b(?:minus|minusstunden|fehlstunden|defizit|fehlenden\s+stunden)\b.*\baus\s*[.!]*$/iu, lesen: abbauLesen },
+  { id: "azk-ausgleichen", titel: "Minus aus dem Konto ausgleichen", auftrag: "aufgabe-zuweisen", ansichten: ["lohnmonat"], recht: ["lohn"], re: /^(?:bitte\s+)?(?:gleich|gleiche)\b.*\b(?:minus|minusstunden|fehlstunden|defizit|fehlenden\s+stunden)\b.*\baus\s*[.!]*$/iu, passt: (s) => !NICHT_AUS.test(s), lesen: (o) => abbauLesen(o) },
+  { id: "azk-minus-lassen", titel: "Minus nicht ausgleichen", auftrag: "aufgabe-zuweisen", ansichten: ["lohnmonat"], recht: ["lohn"], re: /^(?:bitte\s+)?(?:(?:gleich|gleiche)(?!\p{L}).*(?:^|[^\p{L}])(?:minus|minusstunden|fehlstunden|defizit)(?!\p{L}).*\snicht\s+aus|lass\S*\s.*(?:^|[^\p{L}])(?:minus|minusstunden|fehlstunden|defizit)(?!\p{L}).*\s(?:stehen|so|im\s+konto|auf\s+dem\s+konto))\s*[.!]*$/iu, lesen: (o) => abbauLesen(o, "vortragen") },
 ]);
 export const istAzkOrdre = (s) => AZK_GESTEN.some((g) => g.re.test(s) && (!g.passt || g.passt(s)));
 

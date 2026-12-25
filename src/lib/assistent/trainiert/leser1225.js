@@ -4,7 +4,7 @@
 //  Rechte, Karten und « Ja » bleiben hinter ihm (src/modules/assistent/trainiert1225.js). Neu üben : node scripts/wily-trainiert-1225/ueben.mjs
 // ============================================================
 import { worte, merkmale } from "./merkmale1225.js"; import { marken, auftragSatz, frageZeigen, tafel, EHRLICH } from "./marken1225.js"; import { GLEICH } from "./gleich1225.js";
-export const SCHWELLEN = Object.freeze({ gilt: 0.7, abstand: 0.3, knopf: 0.12, frag: 0.25 });
+export const SCHWELLEN = Object.freeze({ gilt: 0.7, abstand: 0.3, knopf: 0.08, frag: 0.25 });
 let M = null;
 const ausBase64 = (t) => { const b = atob(t), a = new Int8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i) << 24 >> 24; return a; };
 export async function laden() { if (M) return M; const g = await import("./gewichte1225.js"); return (M = auspacken(g.default)); }
@@ -12,11 +12,11 @@ export async function laden() { if (M) return M; const g = await import("./gewic
 export const modellSetzen = (m) => { M = m; };
 export function auspacken(g) {
   const istMa = (k) => /^(?:ma[-_]|wetter$)/u.test(k), n = g.klassen.map((k) => k[0]);
-  return { dim: g.dim, E: ausBase64(g.e), A: ausBase64(g.a), as: Float32Array.from(g.as), es: g.es, B: Float32Array.from(g.b), id: n, satz: g.klassen.map((k) => k[1] || ""), ma: n.map((_, i) => i).filter((i) => istMa(n[i]) || n[i] === "nix"), buero: n.map((_, i) => i).filter((i) => !istMa(n[i])) };
+  const E = ausBase64(g.e); return { dim: g.dim, eimer: E.length / g.dim, E, A: ausBase64(g.a), as: Float32Array.from(g.as), es: g.es, B: Float32Array.from(g.b), id: n, satz: g.klassen.map((k) => k[1] || ""), ma: n.map((_, i) => i).filter((i) => istMa(n[i]) || n[i] === "nix"), buero: n.map((_, i) => i).filter((i) => !istMa(n[i])) };
 }
 /** Klasse und Sicherheit, die beste zuerst. Zwillinge (gleich1225.js) zählen zusammen, die stärkere steht dafür. */
 export function klassen(satz, { drole = null, woerter = null } = {}) {
-  if (!M) return []; const f = merkmale(worte(satz, woerter)); if (!f.length) return []; const { dim, E, A, as, es, B } = M, v = new Float32Array(dim), m = es * f.length ** -0.75;
+  if (!M) return []; const f = merkmale(worte(satz, woerter), M.eimer); if (!f.length) return []; const { dim, E, A, as, es, B } = M, v = new Float32Array(dim), m = es * f.length ** -0.75;
   for (const x of f) { const o = x * dim; for (let k = 0; k < dim; k++) v[k] += E[o + k]; } for (let k = 0; k < dim; k++) v[k] *= m;
   const K = drole ? M.buero : M.ma, z = new Float32Array(K.length); let max = -1e9, s = 0; K.forEach((c, i) => { let p = 0; const o = c * dim; for (let k = 0; k < dim; k++) p += A[o + k] * v[k]; z[i] = p * as[c] + B[c]; if (z[i] > max) max = z[i]; });
   for (let i = 0; i < z.length; i++) { z[i] = Math.exp(z[i] - max); s += z[i]; }
@@ -35,9 +35,13 @@ export function trainiert(satz, { drole = null, woerter = null, klar = null, daz
     if (x.id === "nix" || x.sicher < 0.04) continue;
     if (/^[a-z]+-f\d+$/u.test(x.id)) aus.push({ id: x.id, art: "frage", sicher: x.sicher, ...frage(x, m, roh, drole) });
     else if (EHRLICH.test(x.id)) { if (M.satz[x.c]) aus.push({ id: x.id, art: "frage", sicher: x.sicher, satz: frageZeigen(M.satz[x.c], m), ...(drole && x.id.startsWith("w:") ? { ruf: `⇢koo-f7 ${x.id.slice(2)}` } : {}) }); }
-    else { const s = auftragSatz(x.id, m); if (s) aus.push({ id: x.id, art: /\?$/u.test(s) ? "frage" : "auftrag", sicher: x.sicher, satz: s, titel: tafel().get(x.id).titel }); }
+    else {
+      // COORD 25.12 : die Karte liest den gesagten Satz selbst (« ⇢g:<Karte> … », handelnBuero.js) ; der saubere Satz oder der Titel ist nur, was der Mensch sieht
+      const s = auftragSatz(x.id, m), titel = (tafel().get(x.id) || {}).titel || M.satz[x.c], art = s && /\?$/u.test(s) ? "frage" : "auftrag", direkt = art === "auftrag" && /^(?:g:|ma_)/u.test(x.id);
+      if (s || (direkt && titel)) aus.push({ id: x.id, art, sicher: x.sicher, satz: s || titel, titel, ...(direkt ? { ruf: `⇢g:${x.id.replace(/^g:/u, "")} ${roh}` } : {}) });
+    }
     if (aus.length === 3) break;
   }
   // Ein gesagter Tag oder Name, der in der Lesart fehlt : sie gilt nie allein (« Silvester frei? » ist nicht « mein nächster freier Tag »)
-  const zahlen = (t) => (String(t).match(/\d+/gu) || []).map(Number), fehlt = (x, w) => !!w && !x.ruf && !x.satz.toLowerCase().includes(String(w).toLowerCase().split(" ").pop()); return aus.map((x) => ((fehlt(x, m.z) && !(!drole && x.art === "frage" && /^heute/iu.test(m.z))) || fehlt(x, m.p) || (!x.ruf && x.art === "auftrag" && zahlen(klar || roh).some((n) => !zahlen(x.satz).includes(n))) ? { ...x, verliert: true } : x));
+  const zahlen = (t) => (String(t).match(/\d+/gu) || []).map(Number), fehlt = (x, w) => !!w && !x.ruf && x.id !== "ma_schein_da" && !x.satz.toLowerCase().includes(String(w).toLowerCase().split(" ").pop()); return aus.map((x) => ((fehlt(x, m.z) && !(!drole && x.art === "frage" && /^heute/iu.test(m.z))) || fehlt(x, m.p) || (!x.ruf && x.art === "auftrag" && zahlen(klar || roh).some((n) => !zahlen(x.satz).includes(n))) ? { ...x, verliert: true } : x));
 }
