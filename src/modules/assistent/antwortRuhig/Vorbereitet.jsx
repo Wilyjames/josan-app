@@ -12,10 +12,12 @@ import "./vorbereitet.css";
 
 /** « Führerschein ungültig · Joris Fernbach » : der Ort steht darunter, nicht im Titel. */
 const ohneOrt = (t, ort) => (ort && t.endsWith(` · ${ort}`) ? t.slice(0, -ort.length - 3) : t);
+/** Kein Ort : die eine Person, um die es geht. */
+const werVon = (dinge) => { const n = [...new Set(dinge.flatMap((d) => d.namen || []).filter(Boolean))]; return n.length <= 2 ? n.join(", ") : ""; };
 const NUMMER = /^Die (?:erste|zweite|dritte)$/u;
 
 function Sache({ x, druecken }) {
-  const [auf, setAuf] = useState(false), id = useId(), { titel, ort } = x.dossier, { ursache, dinge, geht } = x.loesen, p = { ursache, dinge, geht, druecken };
+  const [auf, setAuf] = useState(false), id = useId(), { titel } = x.dossier, { ursache, dinge, geht } = x.loesen, ort = x.dossier.ort || werVon(dinge), p = { ursache, dinge, geht, druecken };
   return (
     <li className="wvb-sache" data-anker="assistent.vorbereitet.sache" data-auf={auf ? "" : undefined}>
       <button type="button" className="wvb-text" aria-expanded={auf} aria-controls={id} onClick={() => setAuf(!auf)}>
