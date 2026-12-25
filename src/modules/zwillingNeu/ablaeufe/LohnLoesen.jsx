@@ -24,8 +24,7 @@ const grundVon = (l) => l && l.dinge[0].id + "|" + l.dinge[0].grund;
 function Eben({ e, weg }) {
   const [laeuft, setLaeuft] = useState(false), [nein, setNein] = useState("");
   const zurueck = async () => { if (laeuft) return; setLaeuft(true); setNein(""); const r = await zuruecknehmen(e.zurueck, e.getan, werJetzt()).catch(() => null); if (r && r.getan.length) weg(); else { setNein((r && r.text) || tt("Das ging gerade nicht. Bitte noch einmal.")); setLaeuft(false); } };
-  return <div className="loes-ganz" data-anker="loesen"><div className="loes fertig" role="status" data-loesen="fertig"><i aria-hidden="true" /><p><b>{e.text}</b>{e.namen && e.namen.length ? <small>{[...new Set(e.namen)].slice(0, 6).join(", ")}</small> : null}</p>
-    {e.zurueck ? <button type="button" className="loes-weg" data-loesen="zurueck" disabled={laeuft} aria-busy={laeuft || undefined} onClick={zurueck}>{tt("Rückgängig")}</button> : null}</div>{nein ? <p className="loes-w nein" role="status">{nein}</p> : null}</div>;
+  return <div className="loes-ganz" data-anker="loesen"><div className="loes fertig" role="status" data-loesen="fertig"><i aria-hidden="true" /><p><b>{e.text}</b>{e.zurueck ? <button type="button" className="loes-link" data-loesen="zurueck" disabled={laeuft} aria-busy={laeuft || undefined} onClick={zurueck}>{tt("Rückgängig")}</button> : null}{e.namen && e.namen.length ? <small>{[...new Set(e.namen)].slice(0, 6).join(", ")}</small> : null}{e.hinweis ? <small>{e.hinweis}</small> : null}</p></div>{nein ? <p className="loes-w nein" role="status">{nein}</p> : null}</div>;
 }
 
 export default function LohnLoesen({ k, s, neben = null, stadt = false, an = loestAn, zuerst = null }) {
