@@ -3,6 +3,7 @@
 //  Tables de 20261203001200 (RLS : lecture sonder.ln_mail_senden / Leitung, écriture Leitung sous clé AN) et la
 //  fonction de bord ln-mail (vorschau / senden / erneut / testmail / eingang). Aucune adresse dans le code.
 // ============================================================
+import { liveZeile } from "../../../lib/liveSpur1225.js";
 import { schalterAn } from "../../../data/backendFlag.js";
 import { VORSCHAU_VOLL_SCHALTER } from "./lnVersandAnhaenge.js";
 import { heuteSetzen } from "./lnMailErsatz.js";
@@ -74,11 +75,13 @@ export async function lnMailLaden() {
     versandLn: pruefen(versandLn) || [], eingang: pruefen(eingang) || [], verlauf: pruefen(verlauf) || [],
     verpasst: pruefen(perioden) || [] };
 }
+/** LIVE 25.12.2026 : une ligne au Verlauf, sans l'adresse. */
+const spurDanach = (aktion, r, id = null) => { liveZeile({ domaene: "ln", aktion, ...(id != null ? { ref: String(id) } : {}) }); return r; };
 export async function absenderAnlegen(adresse) {
-  const s = await sb(); return pruefen(await s.from("ln_mail_absender").insert({ adresse: String(adresse).trim().toLowerCase() }).select("id"));
+  const s = await sb(); return spurDanach("ln_mail_absender_angelegt", pruefen(await s.from("ln_mail_absender").insert({ adresse: String(adresse).trim().toLowerCase() }).select("id")));
 }
 export async function absenderAendern(id, felder) {
-  const s = await sb(); return pruefen(await s.from("ln_mail_absender").update(felder).eq("id", id).select("id"));
+  const s = await sb(); return spurDanach("ln_mail_absender_geaendert", pruefen(await s.from("ln_mail_absender").update(felder).eq("id", id).select("id")), id);
 }
 /** Le réglage d'un projet ('*' = défaut). PAS d'upsert : PostgREST écrirait projekt_key dans le DO UPDATE SET, colonne que
  *  `authenticated` ne peut pas mettre à jour (grant update sans projekt_key, 20261203001200) → 42501 (M10-C2 D-C2-4).

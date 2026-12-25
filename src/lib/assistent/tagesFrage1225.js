@@ -82,9 +82,11 @@ function hauptsatz(r) {
   if (k >= w.length - 1) return w.join(" "); if (VERB.test(w[k]) && !KEIN_VERB.test(w[k]) && !/^(?:die|eine?[nrms]?|unsere?[nrms]?|meine?[nrms]?|seine?[nrms]?)$/iu.test(w[k])) return w.join(" ");   // schon ein Hauptsatz
   return [...w.slice(0, k), v, ...w.slice(k, -1)].join(" ");
 }
+/** S5 25.12 : wer nur « Wily » sagt, bittet noch nicht, und wer sich verbessert (« oder nein, warte »), gehört zuerst der Selbstkorrektur (voll1224/selbstKorrektur.js). */
+const KORRIGIERT = /(?:^|[\s,])(?:nein|nee|warte|quatsch|korrektur|vielmehr|ich\s+mein(?:e|te)?|mein\s+ich|besser\s+gesagt)(?![\p{L}])/iu;
 /** « Sag mir mal, wer morgen fährt » → « Wer fährt morgen? » ; sonst null. */
 export function ohneBitte(satz) {
-  const s = String(satz || "").trim(), r = s.replace(BITTE, ""); if (!r || r === s || !FRAGEWORT.test(r) || r.split(/\s+/u).length < 3) return null;
+  const s = String(satz || "").trim(), r = s.replace(BITTE, ""); if (!r || r === s || !/sag|erzähl|erklär|verrat|wei(?:ß|ss)t|wissen/iu.test(s.slice(0, s.length - r.length)) || KORRIGIERT.test(s) || !FRAGEWORT.test(r) || r.split(/\s+/u).length < 3) return null;
   let h = hauptsatz(r); if (/^ob\s/iu.test(r)) { const w = h.split(" ").slice(1), v = w.at(-1); if (w.length < 2 || !VERB.test(v) || KEIN_VERB.test(v)) return null; h = [v, ...w.slice(0, -1)].join(" "); } return `${h[0].toLocaleUpperCase("de")}${h.slice(1)}?`;
 }
 

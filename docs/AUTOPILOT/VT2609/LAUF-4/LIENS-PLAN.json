@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-12-25T17:54:17.012Z",
+ "erzeugtAm": "2026-12-25T18:07:33.837Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -10,7 +10,7 @@
    "dossier": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
    "fichiers": 86,
    "jours": 28,
-   "gestes": 8265
+   "gestes": 8270
   },
   "horsReleve": {
    "motif": "portes de paie citées par des gestes : non relevées (garde de paie, COORD 07:06Z), ni ouvertes ni inconnues",
@@ -31,7 +31,7 @@
   "liens": 10550,
   "joursEcrits": 28,
   "joursAttendus": 21,
-  "gestes": 8265,
+  "gestes": 8270,
   "gestesPorteurs": 6228,
   "liensOuverts": 10550,
   "liensFermes": 1051,
@@ -39,9 +39,9 @@
   "portesSansGeste": 0,
   "portesEcriture": 644,
   "chaines": 17,
-  "portesCiteesInconnues": 55,
-  "lectures": 14381,
-  "ancresIntrouvables": 213
+  "portesCiteesInconnues": 56,
+  "lectures": 14390,
+  "ancresIntrouvables": 214
  },
  "parJour": {
   "2026-11-26": {
@@ -205937,6 +205937,17 @@
    ],
    "motif": "le nom cité est résolu dans le code, mais ce qu'il touche n'ouvre aucun lien entre modules"
   },
+  "fuhrparkAbzugRepository.zuruecknehmen": {
+   "gestes": [
+    "2026-11-30|gf|veraltet|fuhrparkAbzugRepository.zuruecknehmen#kontrolle",
+    "2026-11-30|lohn|ohne-grund|fuhrparkAbzugRepository.zuruecknehmen#kontrolle",
+    "2026-11-30|lohn|passage|fuhrparkAbzugRepository.zuruecknehmen#kontrolle",
+    "2026-11-30|qm|falscher-akteur|fuhrparkAbzugRepository.zuruecknehmen#kontrolle",
+    "2026-12-03|lohn|recht-entzogen|fuhrparkAbzugRepository.zuruecknehmen#kontrolle"
+   ],
+   "gestesCompte": 5,
+   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et le code ne porte aucune définition unique de ce nom : à reprendre par le lot qui a converti ce geste"
+  },
   "konto.passwortAendern": {
    "gestes": [
     "2026-11-26|mitarbeiter|funktion|mitarbeiter-passwort#v3"
@@ -230464,6 +230475,14 @@
   ],
   "jg-root": [
    "2026-11-26|mitarbeiter|anmeldung-lesen|M01#v3"
+  ],
+  "josan-frage": [
+   "2026-11-30|gf|veraltet|fuhrparkAbzugRepository.zuruecknehmen#kontrolle",
+   "2026-11-30|gf|veraltet|fuhrparkAbzugRepository.zuruecknehmen#kontrolle",
+   "2026-11-30|lohn|ohne-grund|fuhrparkAbzugRepository.zuruecknehmen#kontrolle",
+   "2026-11-30|lohn|passage|fuhrparkAbzugRepository.zuruecknehmen#kontrolle",
+   "2026-11-30|qm|falscher-akteur|fuhrparkAbzugRepository.zuruecknehmen#kontrolle",
+   "2026-12-03|lohn|recht-entzogen|fuhrparkAbzugRepository.zuruecknehmen#kontrolle"
   ],
   "kette.kandidat-1": [
    "2026-12-02|einsatzleiter|passage|kettenRepository.vorbereiten#kontrolle",
