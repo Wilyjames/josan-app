@@ -814,7 +814,7 @@
   },
   "D1.koordination.berichtGfVerwalten": {
    "domaene": "plan",
-   "deckel": 4,
+   "deckel": 1,
    "gesten": 2,
    "paie": false
   },
@@ -1478,7 +1478,7 @@
   },
   "D4.chat.alleModeration": {
    "domaene": "komm",
-   "deckel": 4,
+   "deckel": 1,
    "gesten": 2,
    "paie": false
   },
@@ -3289,7 +3289,7 @@
   },
   "material.ablauf.uebergabe_nachsorge.chefin": {
    "domaene": "res",
-   "deckel": 4,
+   "deckel": 1,
    "gesten": 1,
    "paie": false
   },
