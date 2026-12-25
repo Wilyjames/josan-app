@@ -83,7 +83,7 @@ Ils comparent avec le 22.12. Or les habillages `css:v2_…_1219` à `_1222`, `cs
 | CSS-BUERO | Lohn · Abwesenheiten · Urlaub · Anträge · Personal · Stunden |
 | Z2 | Finanzen · Kosten · Wirtschaft · Rentabilität · Statistik · Cockpit |
 | Z1 | Stammdaten · QM · Audit · Tagesberichte · Arbeitsunfall |
-| ZWILLING-SMART-2 | Bestätigungen (n'était chez personne) |
+| ZWILLING-SMART-2 | Bestätigungen · WhatsApp · Alle Aufgaben · Meine Aufgaben · Ziele · Überwachung · Berichte · Datencenter · Notation · Wochen-Übersicht · Wochenbilanz (n'étaient chez personne) |
 | MA-TELEFON | toute l'app du Mitarbeiter et du Sakra |
 | SMART-2 | Bestätigungen |
 | JUMEAU-2 | Kommunikation : Postfach, Showroom, Aufgaben, Chat |
@@ -124,3 +124,9 @@ Z1, laissé et à savoir : Stammdaten au téléphone replie chaque section sur u
 **Onglets de FONCTIONS-1 : 02.11. → 17.12. → aujourd'hui.** Koordination, Alle Aufgaben, Ziele, Überwachung, Berichte, Meine Aufgaben : là les trois fois. Wochenplan, Wochen-Übersicht, Wochenbilanz, Cockpit (« Tagesübersicht ») : là les trois fois. Durchführung : là les trois fois. Projekte : une page le 02.11., cinq onglets le 17.12. et aujourd'hui. Projektierung : n'existait pas le 02.11. Aucun écran de ces modules n'a perdu son onglet. Le choix de semaine de l'entête se montre sur les mêmes pages les trois fois.
 Gardé exprès : au téléphone, une longue liste défile dans sa boîte (ordre du Chef, 24.12.).
 Regardé aussi : Lage de la Einsatzleitung, du Teamleiter et de la Geschäftsführung (1440) ; Lage, Team et la saisie « Von Hand erfassen » de la Projektierung (390) : rien ne manque. Pas regardé : une Projektierung déjà enregistrée (le monde inventé n’en a pas).
+| Koordination | Alle Aufgaben, 390 | huit filtres (Abteilung, Status, Quelle, Priorität, Mitarbeiter, Frist, erstellt ab) derrière un clic « Filter » | `FilterKnopf1224.jsx`, 6dbff85188a, 24.12., sans ordre du Chef | 105220198c9 : ouverts comme avant, le bouton les plie | images-zwilling-smart-2/43-ecrans-remis/todosall-390-* |
+| Koordination | Berichte, 390 | Status, Abteilung, Sortierung derrière le même clic | le même | 105220198c9 | images-zwilling-smart-2/43-ecrans-remis/berichte-390-* |
+| Kommunikation | Bestätigungen, 1440 et 390 | rien ne manque ; « Vor Montag » : le nombre était enfermé dans une case blanche. Flèches de semaine et menu KW jouées aux deux largeurs : 53, 52, 51 | `BestaetigungRisiko.jsx:56`, le nombre est devenu un bouton sans son habit | 105220198c9 : un chiffre, toujours cliquable | images-zwilling-smart-2/43-ecrans-remis/bestaetigungen-*, vor-montag-* |
+| Kommunikation, Koordination, Disposition | WhatsApp, Meine Aufgaben, Ziele, Überwachung, Datencenter, Notation, Wochen-Übersicht, Wochenbilanz, 1440 et 390, Chefin | rien ne manque : mêmes blocs, mêmes boutons (des mots changés : « TXT » → « Als Textdatei », « Dossiers » → « Akten ») | — | — | images-zwilling-smart-2/43-ecrans-remis/wa-*, ueberwachung-*, datencenter-*, todos-* |
+| Tous | la bande « Zwilling · … » et les cartes du Zwilling | rien ne manque, tout est passé du haut au bas de la page | `css:neu_unten_1221` (`src/lib/neuUnten1221.jsx`), ordre écrit du Chef du 21.12. : « doivent être en bas de page ». Son mot du 25.12. dit « comme c'était avant » : **à trancher par lui**, éteindre cette clé suffit | — | les mêmes |
+| Alle Aufgaben, Meine Aufgaben, Überwachung | longues listes, 390 | elles défilent dans leur boîte, avant elles s'ouvraient dans la page | `styles/listenBox1224.js`, ordre du Chef du 24.12., 00:51 | laissé | — |
