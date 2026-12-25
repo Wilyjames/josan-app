@@ -192,4 +192,7 @@ Compte à ce stade : **données vraiment lues 2 · champs lus et vides 1 (« noc
 | Avant un geste, dans mes quatre écrans | le geste partait sans dire qui perd son lit, son trajet ou sa facture | la phrase et la solution dans le même appui ; joué : Auszug, Status, Fahrt beenden et löschen, Maßnahme zurückziehen, Vorschlag ablehnen, chacun repris | app a4be27544a9 | **fermé** |
 | « Anderen Fahrer nehmen » | la porte refusait un passager déjà inscrit à la main le même jour ; « Rückgängig » rouvrait le problème sans rendre le conducteur | seuls ceux qui peuvent vraiment conduire sont proposés ; le retour rend tout ; base relue à 1440 et 390 | app a4be27544a9 | **fermé** |
 | « Fahrer wechseln » sans permis | rien n'était dit | « hat keinen Führerschein in der App » | app a4be27544a9 | **fermé** |
-| Haus löschen au téléphone | la phrase était cachée sous les champs | elle est au-dessus ; pas revu à l'écran après la correction | app a4be27544a9 | **à revoir** |
+| Haus löschen au téléphone | la phrase était cachée sous les champs | elle est au-dessus, revu à l'écran | app a4be27544a9 | **fermé** |
+| « Kein Bett dafür eingetragen », « kein Haus gebucht » | annoncés aussi pour une personne dont le lit couvre déjà ses jours | une seule règle pour les deux ; Fahrt et « offen » ne comptent plus ; essais verts, pas encore revu dans la ville | app a1691f5d578 | **à revoir** |
+| Le moteur de la ville | 5,9 Mo à descendre à l'ouverture sur le stand 48 | 4,2 Mo, essai vert | app cde350d4e41 | **fermé** |
+| Où les heures se perdent | calculé depuis le 22.12., visible nulle part | une liste par Abteilung et le bouton vers les cas ouverts ; vu à 1440 et 390 | app f811519dc51, page c6822f1a630 | **fermé, page à bâtir** |

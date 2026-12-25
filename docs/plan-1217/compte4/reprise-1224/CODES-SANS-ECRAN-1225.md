@@ -276,3 +276,22 @@ Aucun de ces fichiers n'est un écran.
 | lib/aufbewahrung | durées de conservation, **sans écran** : jamais branché |
 | lib/planMitteilung | « Plan senden » remplace le message d'avant non lu au lieu d'empiler ; préparé le 06.11., annulé par le coordinateur le même mois (2af9051c6c6) |
 | lib/stimme/lauteLager | la voix de Wily sans réseau, **jamais branché** : hors réseau, c'est la voix du téléphone qui parle |
+
+### planspiel1215 (20) et planspielFassung (6), JUMEAU-2, 25.12.
+| Fichier | Verdict |
+|---|---|
+| plan1222/stunde/organisation | **branché et joué** : la ville dit où les heures se perdent, par Abteilung, avec un bouton vers les cas ouverts. App f811519dc51, page c6822f1a630. Images `prets/bilder-JUMEAU-2/wo-chefin-*` (1440 et 390) |
+| plan1222/simkern/regler | remplacé par `direkt/teile/einst_wirkung` (l'effet d'un réglage, dans « Einstellen » de la ville) ; image à faire avec REGLER n° 2 |
+| host/pupitre/lesenPur | remplacé par `host/pupitre/stopp`, ouvert par la Steuerung et par le Stopp de la ville ; image à faire |
+| lesen/quellenStand | remplacé par `direkt/teile/quellen` et `direkt/nichtGelesen` (ce qui n'est pas lu, avec son motif) ; image à faire |
+| einstellen/einfach1222/index | une porte de renvoi : les écrans ouvrent directement `OrtHier` et `montage` |
+| dinge/index, heute/index, regler/teil, ville-passation/tor | portes de renvoi vides ou d'une ligne : l'app ouvre directement les fichiers derrière |
+| inventar/bauen, heute/pruefen, les trois ville-module-*/inventar | outils : lancés par des scripts, pas un écran |
+| les cinq `_probe`, `einfach1222/_welt` | données inventées des essais |
+| direkt/autopilotWache | **à l'écran** : la page de la ville est bâtie avec lui (`seite/autopilot-wache.js`) |
+| direkt/kern/lesen-seite | bâti dans le calcul de la page (`kern.js`) |
+| direkt/kern/eingang | même chose pour la page |
+| direkt/arbeiter/keinSchirm, keinVorbereiten | remplaçants posés à la construction du moteur |
+| direkt/pruefung/gleicheZahl | outil de contrôle : le même chiffre partout |
+
+MANQUE : les trois images des « remplacé par ».
