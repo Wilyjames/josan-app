@@ -72,7 +72,10 @@ export async function uebersetzen(wahl, p) {
       // T2 (24.12) : la ligne de ce poste vient d'être supprimée en entier : elle revient libre au bout du Kasten, avec le même Ja (hand/handgriffe/besetzen.js#zeileZurueck)
       const neu = x ? -1 : wegF.findIndex((fkt) => gleicheFunktion(q.funktion, fkt));
       // 25.12. (MA-TELEFON, Lot 29) : in dieser Schicht fehlt der Posten, und keine Zeile ist frei : mit `genau` kommt eine dazu, wie bei Wily (lib/assistent/planTuer.js), statt « trägst du selbst ein »
-      const dazu = !x && neu < 0 && wahl.genau ? txt(q.funktion) : "";
+      // Nur, wenn in der Schicht noch dieselben Leute stehen wie beim Rechnen (`wahl.da`) : « keine Zeile frei » heißt sonst, dass inzwischen jemand den Platz genommen hat, und es stünde einer zu viel da (gesehen von Z4)
+      const damals = (wahl.genau && wahl.da && wahl.da[s.id]) || null, gekommen = damals ? z.filter((y) => y.wer && !fehlt(y.wer) && !krank(y) && !springt.has(klein(y.wer)) && !damals.some((n) => gleich(n, y.wer))).map((y) => y.wer) : [];
+      if (!x && neu < 0 && gekommen.length) { von(satz(q), `Inzwischen ist ${gekommen[0]} dort eingeteilt.`); continue; }
+      const dazu = !x && neu < 0 && damals ? txt(q.funktion) : "";
       if (neu >= 0 || dazu) {
         const neueZeile = dazu || wegF.splice(neu, 1)[0], pi = z.length + neuN; neuN += 1;
         pas.push({ text: satz(q), ziel: schirm, rein: wer.name, raus: "", wt: `${s.weekTag}|${s.tag}`, weekTag: s.weekTag, drin: amTag(w, s.tag, wer.name),
