@@ -60,9 +60,11 @@ const bitte = (s, z) => KOPF_TUN.test(s) || KOPF_FRAGE.test(s) || !!tafelSatz(s,
 /** Diese Sätze liest ein Leser schon ganz, mit beiden Teilen (MA-3 25.12, maBau1225.js, teamBau1225.js) : geschnitten ging der zweite Teil verloren oder sagte etwas anderes (« sag dem fahrer nicht warten » → « Der Fahrer ist nicht gekommen »). */
 const GANZ_MA = /\bkrank\s+bis\b.*\bfahrer\b|\b(?:handschuh\w*|helm|schuhe|weste|jacke|hose|brille|gehörschutz)\b.*\bwann\b.*\b(?:hol|abhol|bekomm|krieg)\w*/iu, GANZ_BUERO = { teamleiter: /\b(?:regen|gewitter|sturm|schnee|eis|hitze|nebel)\b.*\bwir\b.*\b(?:auf|schluss|ab)\b.*\bbüro\s+ob\b/iu, master: /\b(?:benutzer|konto|zugang|account)\b.*\banlegen\b.*\beinladung\b/iu };
 const istGanz = (q, drole) => (drole ? !!GANZ_BUERO[drole] && GANZ_BUERO[drole].test(q) : GANZ_MA.test(q));
+/** Der zweite Teil sagt nur, was mit dem ersten geschehen soll (Z1 25.12) : « die Werkstatt will 900, schick das zur Freigabe », « schau, was frei ist, und gib das dem Joris », « Alba fährt nach … und nimmt acht Leuchten mit ». */
+const EIN_SCHRITT = /[,\s](?:schick|leg|reich|gib)\p{L}*\s+(?:das|die|den|es)\s+(?:\p{L}+\s+)?zur\s+(?:freigabe|genehmigung)\s*[.!]?$|noch\s+frei\s+ist\s*,?\s+(?:und\s+)?(?:dann\s+)?gib\s|(?:fährt|fahrt|geht)\s+(?:nach|zu[mr]?|in)\s[^,.]*\s+und\s+nimmt\s.*\smit\s*[.!]?$/iu;
 /** Die Bitten eines Satzes : [{ satz, zeigt }, …] ; `null` : es ist eine einzige. */
 export function zweiBitten(roh, o = {}) {
-  if (istKatalogSatz(roh)) return null;
+  if (istKatalogSatz(roh) || (o.kontext && o.kontext.drole && EIN_SCHRITT.test(txt(roh)))) return null;
   if (o.kontext && (o.kontext.drole ? wendung(txt(roh), { drole: o.kontext.drole, namen: maVon(o.welt).map((m) => txt(m && m.name)) }) : maSinn(txt(roh)))) return null;   // MA-1 25.12 (S5) : « nimm Falk raus und setz Alba ein » ist ein Ersatz, eine Karte (voll1224/sinnTreu1225.js)
   if (istGanz(txt(roh), o.kontext && o.kontext.drole)) return null;
   if (o.kontext && o.kontext.drole === "teamleiter" && UND_BUERO.test(txt(roh)) && istAussage(txt(roh).replace(UND_BUERO, ""))) return null;   // MA-3 25.12 (Z0) : was am Gleis los ist, geht schon ans Büro ; « und sag Büro » ist keine zweite Bitte
