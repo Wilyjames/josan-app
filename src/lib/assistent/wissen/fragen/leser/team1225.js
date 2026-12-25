@@ -1,7 +1,7 @@
 // S5, 25.12.2026 — ACHT FRAGEN, DIE WILY NOCH DANEBEN VERSTAND : das Auto, die Anwesenheit und die Abwesenden MEINES Teams, wer montags und freitags fehlt,
 // wer den letzten Leistungsnachweis geändert hat, doppelte Leistungsnachweise, die Positionen im LV. genau1225.js legt sie vor die Leser ; Recht und Quellen bleiben deren.
 // « Mein Team » ist dasselbe wie auf der Seite « Fahrzeuge meines Teams » (fuhrpark/teamDerWoche.js) : wer in der Woche auf denselben Baustellen steht wie ich. PUR.
-import { satz, zahlWort, zeitraum, wochenIn, inZeit, beruehrt, einTag, plusTage, tagWort, tagVon, datum, zeitpunkt, txt, liste, lebt, einmal, spitze, schichtenIn, uhr, offenePostenMit } from "../werkzeug.js";
+import { satz, zahlWort, zeitraum, wochenIn, beruehrt, einTag, plusTage, tagWort, tagVon, datum, zeitpunkt, txt, liste, lebt, einmal, spitze, schichtenIn, uhr, offenePostenMit } from "../werkzeug.js";
 import { gleicherName } from "../../../../format.js";
 import { teamDerWoche } from "../../../../../modules/fuhrpark/teamDerWoche.js";
 import { abwesenheitsListe } from "../../../../../modules/abwesenheit/logic.js";
