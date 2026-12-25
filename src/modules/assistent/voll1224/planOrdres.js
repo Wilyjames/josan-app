@@ -73,11 +73,13 @@ async function einLesen(o) {
   for (const p of P.personen) for (const l of jeWoche(stand, iso)) {
     const amt = ((kontextAm(o, l[0]) || {}).maFunktionen || {})[p.maId] || [], args = { was: "ordre", art: ART.EINPLANEN, person: p.name, iso: l, ort, funktion: F ? F.funktion : null, funktionen: amt, schicht: sch, beginn: U.von && U.bis ? U.von : "", ende: U.von && U.bis ? U.bis : "", versetzen };
     const satzMit = (verb, i) => `${verb} ${p.name} ${wann(i)} nach ${ort}${F ? ` als ${F.funktion}` : ""}${U.von && U.bis ? `, ${U.von} bis ${U.bis} Uhr` : ""}`, r = ordreVorbereiten({ weeks: stand, args, stammdaten: sd, darf });
+    if (!r.ok && r.refus.code === "doppelt" && !r.wo && P.personen.length > 1) { zeilen.push([p.name, "steht dort schon im Plan"]); continue; }   // A5 25.12 : « pack enno und cleo nach … », Cleo ist schon da : Enno kommt dazu
     if (!r.ok) { if (r.refus.code === "keine_schicht" && r.iso) return nichtDa(o, ort, r.iso, l.length === 1 ? (t) => satzMit("Setz", [t]) : null); if (r.refus.code === "doppelt" && r.wo && !versetzen) return frage(r.refus.text, [`Soll ${p.name} von dort weg und nach ${ort}?`], [{ text: `Ja, nach ${ort} versetzen`, frage: satzMit("Versetze", iso) }]); return halt(/[.!?]$/u.test(r.refus.text) ? r.refus.text : `Nicht möglich, wegen: ${r.refus.text}`, zeilen); }
     const neu = wocheMit(stand[r.wi], r.l), a = await arbzeit(o, stand, r.wi, neu, r.info, p.name); if (a) return halt(`${p.name}: ${a}`, zeilen);
     for (const i of r.info) { zeilen.push([kurzT(i.iso), [P.personen.length > 1 ? p.name : "", i.uhr, i.funktion, i.alt && i.alt.length ? `kommt von ${i.alt[0].titel}` : ""].filter(Boolean).join(", ")]); if (i.dazu) offen.add("Dort war kein Platz frei: es kommt ein Posten dazu."); if (i.neu) offen.add(`Dort steht zu dieser Zeit noch keine Schicht: Wily legt sie an.`); if (i.alt && i.alt.length) offen.add("Der alte Platz ist danach frei und braucht Ersatz. Hatte die Person dort zugesagt, bekommt sie sofort Bescheid."); }
     schritte.push(plan({ ...args, stand: r.stand }, `${p.name} ${wann(l)} nach ${ort} einplanen`)); stand = stand.map((w, i) => (i === r.wi ? neu : w));
   }
+  if (!schritte.length) return halt(`${und(P.personen.map((p) => p.name))} stehen dort schon im Plan. Es ist nichts zu tun`, zeilen);
   return { zeilen, offen: [...offen, "Die neue Schicht geht mit „Plan senden“ raus."], schritte };
 }
 

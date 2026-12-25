@@ -52,3 +52,9 @@ it("über Register und Druck : jeder Dienst sieht seinen vollen Knopf, eine eige
   const r = await ausfuehren({ ursache: "abweichung", loesung: "nk-massnahme-eigene", dinge, eingabe: { text: "Neuer Zaun", wer: "Materialwirtschaft", frist: berlinTagPlus(HEUTE, 2) }, wer }); expect(r).toMatchObject({ ok: true, getan: [dinge[0].id], nicht: [] }); expect((await eins(a.id)).massnahmen[0]).toMatchObject({ text: "Neuer Zaun", verantwortlich: "Materialwirtschaft", frist: berlinTagPlus(HEUTE, 2) });
   expect((await zuruecknehmen(r.zurueck, r.getan, wer)).ok).toBe(true); expect((await eins(a.id)).massnahmen[0].zurueckgezogenAm).toBeTruthy();
 });
+it("Frist und Abschließen stehen nur da, wo der Druck etwas ausrichtet", async () => {
+  const a = await neu("Hanau", "Zaun fehlt"), b = await neu("Kassel", "Helm fehlt"), T = qualitaetTueren(), d = [`abweichung:${a.id}`, `abweichung:${b.id}`, "abweichung:weg"];
+  expect(await T.qualitaetFristKann({ dinge: d })).toEqual([]); expect(await T.qualitaetSchliessenKann({ dinge: d })).toEqual([]);
+  await l("nk-massnahme").tun([{ id: d[0] }], K); expect(await T.qualitaetFristKann({ dinge: d })).toEqual([d[0]]);
+  expect(await qualitaetTueren({ nk: { liste: async () => null } }).qualitaetFristKann({ dinge: d })).toBe(null);
+});
