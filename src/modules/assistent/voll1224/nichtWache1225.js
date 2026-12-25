@@ -25,7 +25,7 @@ const inhalt = (s) => (s.toLowerCase().match(/[\p{L}\d.]{4,}/gu) || []).filter((
 /** Ist dieser Satz ein Auftrag, etwas NICHT zu tun ? */
 export function sagtNicht(satz) {
   const s = txt(satz); if (!s || /\?\s*$/u.test(s) || /^\s*⇢/u.test(s)) return false; if (NACHSATZ.test(s.replace(/[\s.!]+$/u, ""))) return !/^(?:ich|wir|er|sie|es|der|die|das)\s/iu.test(s) || /,/u.test(s);
-  const k = kopf(s.replace(new RegExp(`^${VOR}(?=${TUN})`, "iu"), "")); if (EIGENSCHAFT.test(k) || BEIWORT.test(k) || FINIT.test(k) && !ICH_NICHT.test(k) || (MANGEL.test(k) && !HAT_KEIN.test(k))) return false; const nein = HAT_NICHT.test(k) || HAT_KEIN.test(k);
+  const k = kopf(s.replace(/((?:befund|mangel)\s+)\p{Lu}\p{L}*\s+nicht\s+(?:ge\p{L}+(?:t|en)|\p{L}+iert)(?!\p{L})/giu, "$1").replace(new RegExp(`^${VOR}(?=${TUN})`, "iu"), "")); if (EIGENSCHAFT.test(k) || BEIWORT.test(k) || FINIT.test(k) && !ICH_NICHT.test(k) || (MANGEL.test(k) && !HAT_KEIN.test(k))) return false; const nein = HAT_NICHT.test(k) || HAT_KEIN.test(k);
   return nein && (BEFEHL.test(`${k} `) ? !SAGT.test(k) || SAGT_NICHTS.test(k) : GRUNDFORM.test(k) || ICH_NICHT.test(k));
 }
 /** Passt die Karte zu einem « nicht » ? → `null` (ja, oder kein « nicht ») oder `{ kopf, mehr }`. `text` : was die Karte sagt (kartenText). */

@@ -111,16 +111,16 @@ Dario soll den SiPo-Schein nochmal hochladen, man kann nichts lesen
 Fordere von Dario ein neues Dokument an: der Scan ist unscharf
 Das Foto vom SiPo-Schein bei Dario ist verwackelt, neu anfordern
 SiPo-Schein Dario neu anfordern, unlesbar
-dem Dario sein Scan isch nix, er soll en nomol schicka
+? dem Dario sein Scan isch nix, er soll en nomol schicka
 Bitte Dario um ein besseres Foto vom SiPo-Schein
 Das Dokument Erste Hilfe von Dario ist unleserlich, bitte neu
 Dario hat die falsche Seite geschickt, SiPo-Schein neu anfordern
-Neues Dokument von Dario verlangen, Scan unscharf
-Der Scan von Dario ist abgeschnitten, fordere ihn neu an
+? Neues Dokument von Dario verlangen, Scan unscharf
+? Der Scan von Dario ist abgeschnitten, fordere ihn neu an
 sipo schein von dario nochma neu, is unscharf
 Weise das Dokument SiPo-Schein von Dario zurück: unscharf
 Lass Dario den Erste-Hilfe-Schein neu einscannen
-Die Datei von Dario ist kaputt, neu anfordern
+? Die Datei von Dario ist kaputt, neu anfordern
 Dario Beispiel, Dokument SiPo-Schein: Seite 2 fehlt, neu anfordern
 Fordere Darios SiPo-Schein noch einmal an, das Bild ist zu dunkel
 ? Fordere ein neues Dokument an

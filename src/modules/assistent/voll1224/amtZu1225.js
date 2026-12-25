@@ -70,7 +70,7 @@ const Z = {
   korb_zeigen: () => "Zeig den Papierkorb", "import-namen": () => "Ordne die unbekannten Namen zu",
   korb_holen: (w) => { const x = w.wagen || w.auftrag || (w.projekt ? `das Projekt ${w.projekt}` : "") || ((/artikel\s+(\p{L}[\p{L}-]{2,})/iu.exec(w.t) || [])[1] ? `den Artikel ${gross(/artikel\s+(\p{L}[\p{L}-]{2,})/iu.exec(w.t)[1])}` : ""); return x ? `Hol ${x} aus dem Papierkorb` : null; },
   // ---- Schutzausrüstung
-  psa_artikel_neu: (w) => { const s = namenWeg(w, w.t), m = /artikel[\s:]+(?:namens\s+)?(\p{L}[\p{L}-]+(?:\s+\p{Lu}[\p{L}-]+)?)/iu.exec(s), bad = /^(?:neu|an|anlegen|ein|bitte|in)$/iu, n = m && !bad.test(m[1]) ? m[1].replace(/\s+(?:Neu|An|Anlegen)$/iu, "") : w.text || (ding(w) || {}).a; return n ? `Leg den Artikel ${gross(ohneEnde(n))} neu an` : null; },
+  psa_artikel_neu: (w) => { const s = namenWeg(w, w.t), m = /artikel[\s:]+(?:namens\s+)?(\p{L}[\p{L}-]+(?:\s+\p{Lu}[\p{L}-]+)?)/iu.exec(s), bad = /^(?:neu|an|anlegen|ein|bitte|in)$/iu, n = m && !bad.test(m[1]) ? m[1].replace(/\s+(?:Neu|An|Anlegen)$/iu, "") : w.text || (ding(w) || {}).a; return n ? `Leg den Artikel an: ${gross(ohneEnde(n))}` : null; },
   psa_bestand: (w) => { const a = ding(w), n = w.zahl || menge(w); return a ? `Setz den Bestand von ${a.a}${n != null && n !== "" ? ` auf ${n}` : ""}` : null; },
   psa_geliefert: (w) => { const a = ding(w); return a ? `Trag die Bestellung ${a.a} als geliefert ein` : "Trag die Bestellung als geliefert ein"; },
   psa_ausgabe: (w) => { const a = ding(w); return w.wer && a ? `Trag die Ausgabe von Schutzausrüstung an ${w.wer} ein: ${a.n || 1} ${a.a}` : null; },
