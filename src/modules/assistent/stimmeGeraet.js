@@ -207,7 +207,8 @@ export async function hausHoeren({ geraet, liste, ton, woerter }) {
   if (!liste || !woerter.length) return null; const zwei = [];
   if (akzentAn() && typeof liste.stelle === "function") {
     ton = angehoben(ton); const streng = await nurSaetze(geraet, liste.saetze, ton), r = streng.length ? (liste.satz ||= hausSatz(liste))(streng, woerter) : null;
-    if (r) { const roh = r.worte.join(" "); return { text: mitKomma(textAufbereiten(befehl(liste.zurueck(roh)))), vertraut: true, gleich: liste.gleich(roh) }; }
+    if (r) { const roh = r.worte.join(" "), sag = (x) => mitKomma(textAufbereiten(befehl(liste.zurueck(x)))), text = sag(roh), gleich = liste.gleich(roh), auch = r.frage && !gleich ? sag(r.anderer || woerter.map((x) => x.word).join(" ")) : "";
+      return { text, vertraut: true, gleich: auch && auch !== text ? { meinst: [text, auch], gehoert: !r.anderer } : gleich }; }   // nur wahrscheinlich : Wily fragt, statt zu wählen
   }
   const h = geraet.hoerer({ saetze: [...liste.saetze, ...sichereStuecke(woerter, liste)], onText: (_t, m) => { zwei.push(...((m && m.woerter) || [])); } });
   try { for (let i = 0; i < ton.length; i += 16000) h.ton(ton.subarray(i, i + 16000), ZWEIT_TAKT); await h.fertig(); } finally { h.zu(); }
