@@ -1,5 +1,5 @@
 // Z2, 25.12.2026 — der Weg eines Satzes wie in der App (unterwegs, dann die Karte) und die 20 Weisen je Auftrag (scripts/wily-geld-1225/weisen.txt). Erfundene Namen.
-import fs from "node:fs"; import path from "node:path";
+import { nurFrage } from "../../lib/assistent/wissen/planbar1224.js"; import fs from "node:fs"; import path from "node:path";
 export const JETZT = new Date("2026-12-25T10:00:00Z");
 const t7 = (x) => Array.from({ length: 7 }, () => x), NAMEN = ["Cleo Musterfeld", "Dario Beispiel", "Elif Übungsberg", "Arvid Brachfeld", "Joris Fernbach", "Enno Sandmark"];
 const ORTE = ["Musterstadt Gbf", "Testdorf BÜ", "Probeheim Strecke", "Beispielhausen Bf"];
@@ -14,5 +14,6 @@ export function weisen(datei = "weisen.txt") {
 export function weg(satz, drole, { unterwegs, bueroBefehl }) {
   const kontext = { drole, person: { name: "Eva Probe" } }, o = { welt: WELT, kontext, jetzt: JETZT }, karte = (s) => { const b = bueroBefehl(s, o); return b ? (b.buero ? b.buero.id : `:${b.titel}`) : null; };
   let s = satz, u = null; for (let i = 0; i < 3; i += 1) { u = unterwegs(s, { ...o, faden: [], ordre: (x) => !!karte(x), karte, kennt: () => false }, i > 0); if (!u || !u.satz) break; s = u.satz; }
-  const fragt = u && !u.satz && u.f ? u.f : null; return { satz: s, f: fragt, id: !fragt ? karte(s) : /die Pause auf \d/u.test(JSON.stringify(fragt)) ? "dk_feld" : `antwort:${String(fragt.kopf || fragt.text || "").slice(0, 60)}` };   // die Frage mit Knöpfen, die zur Karte führen, zählt als diese Karte
+  const fragt = u && !u.satz && u.f ? u.f : null; if (!fragt && nurFrage(s)) return { satz: s, f: null, id: "frage" };   // wie AssistentFrage.jsx : ein Satz, der als Frage gilt, bekommt keine Karte
+  return { satz: s, f: fragt, id: !fragt ? karte(s) : /die Pause auf \d/u.test(JSON.stringify(fragt)) ? "dk_feld" : `antwort:${String(fragt.kopf || fragt.text || "").slice(0, 60)}` };   // die Frage mit Knöpfen, die zur Karte führen, zählt als diese Karte
 }
