@@ -1739,8 +1739,8 @@
    "id": "chat.alleSenden",
    "titre_de": "Nachricht an „Alle Mitarbeiter“ senden",
    "appels": [
-    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:99",
-    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:203",
+    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:100",
+    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:204",
     "src/modules/chat/alleKanal.js:65",
     "src/modules/chat/teamRechte.js:43",
     "src/modules/chat/teamRechte.js:65",
@@ -1752,7 +1752,7 @@
      "cible": "team_alle_senden / team_alle_zitat_senden (team_alle_nachrichten)"
     }
    ],
-   "ecran": "AlleMitarbeiterKanal (src/modules/chat/components/AlleMitarbeiterKanal.jsx:40)",
+   "ecran": "AlleMitarbeiterKanal (src/modules/chat/components/AlleMitarbeiterKanal.jsx:41)",
    "declencheur": "clic",
    "profil": "mitarbeiter",
    "droit": "serveur team_alle_mitglied (tout compte actif disposition ou mitarbeiter, hors compte de test) supabase/migrations/20261108202200_team_t2i_alle_mitarbeiter.sql:64 ; écran darfSchreiben = membre et pas nurLesen src/modules/chat/alleKanal.js:40 — aucun droit de rôle vérifié (geste ouvert à tout membre)"
@@ -1773,9 +1773,9 @@
    "id": "chat.alleGratulieren",
    "titre_de": "Geburtstagsglückwunsch in „Alle“ senden",
    "appels": [
-    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:126",
-    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:130",
-    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:130",
+    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:127",
+    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:131",
+    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:131",
     "src/modules/chat/components/GeburtstagKarte.jsx:25",
     "src/modules/chat/teamRechte.js:65"
    ],
@@ -1799,7 +1799,7 @@
    "id": "chat.alleGelesen",
    "titre_de": "„Alle“-Nachrichten als gelesen markieren",
    "appels": [
-    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:66",
+    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:67",
     "src/modules/chat/teamRechte.js:70"
    ],
    "ecrit": [
@@ -1808,7 +1808,7 @@
      "cible": "team_alle_gelesen_setzen (team_alle_gelesen)"
     }
    ],
-   "ecran": "AlleMitarbeiterKanal (src/modules/chat/components/AlleMitarbeiterKanal.jsx:63)",
+   "ecran": "AlleMitarbeiterKanal (src/modules/chat/components/AlleMitarbeiterKanal.jsx:64)",
    "declencheur": "ouverture d'écran",
    "profil": "mitarbeiter",
    "droit": "serveur team_alle_mitglied (tout compte actif disposition ou mitarbeiter, hors compte de test) supabase/migrations/20261108202200_team_t2i_alle_mitarbeiter.sql:64 ; écran darfSchreiben = membre et pas nurLesen src/modules/chat/alleKanal.js:40 — aucun droit de rôle vérifié (geste ouvert à tout membre) ; jamais en nurLesen (l.65)"
@@ -1822,8 +1822,8 @@
    "id": "chat.alleZurueckziehen",
    "titre_de": "Eigene „Alle“-Nachricht zurückziehen",
    "appels": [
-    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:139",
-    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:158",
+    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:140",
+    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:159",
     "src/modules/chat/teamRechte.js:71"
    ],
    "ecrit": [
@@ -1832,7 +1832,7 @@
      "cible": "team_alle_zurueckziehen"
     }
    ],
-   "ecran": "AlleMitarbeiterKanal › Bulle (src/modules/chat/components/AlleMitarbeiterKanal.jsx:157)",
+   "ecran": "AlleMitarbeiterKanal › Bulle (src/modules/chat/components/AlleMitarbeiterKanal.jsx:158)",
    "declencheur": "clic",
    "profil": "mitarbeiter",
    "droit": "serveur team_alle_mitglied (tout compte actif disposition ou mitarbeiter, hors compte de test) supabase/migrations/20261108202200_team_t2i_alle_mitarbeiter.sql:64 ; écran darfSchreiben = membre et pas nurLesen src/modules/chat/alleKanal.js:40 — aucun droit de rôle vérifié (geste ouvert à tout membre) ; auteur seul (n.mein, l.154)"
@@ -1862,7 +1862,7 @@
    "titre_de": "Missbräuchliche „Alle“-Nachricht durch die Leitung entfernen",
    "appels": [
     "src/modules/chat/teamRechte.js:80",
-    "src/modules/dispoteam/komm/KommTeam.jsx:909"
+    "src/modules/dispoteam/komm/KommTeam.jsx:922"
    ],
    "ecrit": [
     {
@@ -1870,7 +1870,7 @@
      "cible": "team_alle_entfernen (masquage marqué, jamais DELETE)"
     }
    ],
-   "ecran": "KommTeam › Alle (src/modules/dispoteam/komm/KommTeam.jsx:909)",
+   "ecran": "KommTeam › Alle (src/modules/dispoteam/komm/KommTeam.jsx:922)",
    "declencheur": "clic",
    "profil": "chefin",
    "droit": "src/modules/chat/alleEntfernen.js:61 (sonder.vollzugriff, standard master/chefin src/lib/rechteKatalog.js:85) et clé chat:alle_entfernen_leitung AUS src/modules/chat/alleEntfernen.js:53"
@@ -1890,7 +1890,7 @@
     "src/modules/chat/alleProfil.js:27",
     "src/modules/chat/alleProfil.js:48",
     "src/modules/chat/alleProfil.js:51",
-    "src/modules/dispoteam/komm/KommTeam.jsx:1257"
+    "src/modules/dispoteam/komm/KommTeam.jsx:1270"
    ],
    "ecrit": [
     {
@@ -1902,7 +1902,7 @@
      "cible": "demo:alleprofil (démo seulement)"
     }
    ],
-   "ecran": "KommTeam › Alle-Profil (src/modules/dispoteam/komm/KommTeam.jsx:1257)",
+   "ecran": "KommTeam › Alle-Profil (src/modules/dispoteam/komm/KommTeam.jsx:1270)",
    "declencheur": "clic",
    "profil": "teamleiter",
    "droit": "src/lib/roles.js:1754 (sonder.betriebsregeln, BETRIEBSREGELN_ROLLEN master/chefin/teamleiter) ; serveur alle_kanal_profil_setzen (src/modules/chat/alleProfil.js:3-4) ; garde nurLesen alleProfil.js:42"
@@ -2192,7 +2192,7 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/modules/chat/components/TeamGruppen.jsx:164",
+     "ou": "src/modules/chat/components/TeamGruppen.jsx:166",
      "quoi": "keine Glocke an die hinzugefügten Mitglieder",
      "devrait": true
     }
@@ -2210,8 +2210,8 @@
    "id": "chat.gruppeAnlegen",
    "titre_de": "Team-Gruppe anlegen",
    "appels": [
-    "src/modules/chat/components/TeamGruppen.jsx:164",
-    "src/modules/chat/components/TeamGruppen.jsx:210",
+    "src/modules/chat/components/TeamGruppen.jsx:166",
+    "src/modules/chat/components/TeamGruppen.jsx:212",
     "src/modules/chat/gruppen.js:95",
     "src/modules/chat/gruppen.js:104",
     "src/modules/chat/gruppeAnlegen.js:42",
@@ -2223,10 +2223,10 @@
      "cible": "team_gruppe_anlegen_einmal / team_gruppe_anlegen (team_gruppen)"
     }
    ],
-   "ecran": "TeamGruppen › Neue Gruppe (src/modules/chat/components/TeamGruppen.jsx:145)",
+   "ecran": "TeamGruppen › Neue Gruppe (src/modules/chat/components/TeamGruppen.jsx:147)",
    "declencheur": "clic",
    "profil": "einsatzleiter",
-   "droit": "src/lib/roles.js:1556 (chat_gruppen : master, chefin, teamleiter, einsatzleiter) ; serveur schreiben.chat_gruppen + Verwalter supabase/migrations/20261108203200_team_gruppen.sql:113 ; écran darf_anlegen src/modules/chat/components/TeamGruppen.jsx:40"
+   "droit": "src/lib/roles.js:1556 (chat_gruppen : master, chefin, teamleiter, einsatzleiter) ; serveur schreiben.chat_gruppen + Verwalter supabase/migrations/20261108203200_team_gruppen.sql:113 ; écran darf_anlegen src/modules/chat/components/TeamGruppen.jsx:41"
   },
   {
    "signaux": [],
@@ -2241,10 +2241,10 @@
    "id": "chat.gruppeVerwalten",
    "titre_de": "Gruppe verwalten (umbenennen, Bild, Mitglieder, Verwalter)",
    "appels": [
-    "src/modules/chat/components/TeamGruppen.jsx:165",
-    "src/modules/chat/components/TeamGruppen.jsx:168",
-    "src/modules/chat/components/TeamGruppen.jsx:180",
-    "src/modules/chat/components/TeamGruppen.jsx:197",
+    "src/modules/chat/components/TeamGruppen.jsx:167",
+    "src/modules/chat/components/TeamGruppen.jsx:170",
+    "src/modules/chat/components/TeamGruppen.jsx:182",
+    "src/modules/chat/components/TeamGruppen.jsx:199",
     "src/modules/chat/gruppen.js:105",
     "src/modules/chat/gruppen.js:106",
     "src/modules/chat/gruppen.js:107"
@@ -2255,10 +2255,10 @@
      "cible": "team_gruppe_umbenennen, team_gruppe_bild_setzen, team_gruppe_mitglieder_setzen"
     }
    ],
-   "ecran": "TeamGruppen › Gruppe verwalten (src/modules/chat/components/TeamGruppen.jsx:111)",
+   "ecran": "TeamGruppen › Gruppe verwalten (src/modules/chat/components/TeamGruppen.jsx:113)",
    "declencheur": "clic",
    "profil": "einsatzleiter",
-   "droit": "src/lib/roles.js:1556 (chat_gruppen : master, chefin, teamleiter, einsatzleiter) ; serveur schreiben.chat_gruppen + Verwalter supabase/migrations/20261108203200_team_gruppen.sql:113 ; écran darf_anlegen src/modules/chat/components/TeamGruppen.jsx:40 ; Verwalter du groupe (g.verwalter, TeamGruppen.jsx:111)"
+   "droit": "src/lib/roles.js:1556 (chat_gruppen : master, chefin, teamleiter, einsatzleiter) ; serveur schreiben.chat_gruppen + Verwalter supabase/migrations/20261108203200_team_gruppen.sql:113 ; écran darf_anlegen src/modules/chat/components/TeamGruppen.jsx:41 ; Verwalter du groupe (g.verwalter, TeamGruppen.jsx:111)"
   },
   {
    "signaux": [
@@ -2283,8 +2283,8 @@
    "id": "chat.gruppeSenden",
    "titre_de": "In Gruppe schreiben (auch Unterweisung mit Lesebestätigung)",
    "appels": [
-    "src/modules/chat/components/TeamGruppen.jsx:102",
-    "src/modules/chat/components/TeamGruppen.jsx:136",
+    "src/modules/chat/components/TeamGruppen.jsx:104",
+    "src/modules/chat/components/TeamGruppen.jsx:138",
     "src/modules/chat/gruppen.js:109",
     "src/modules/chat/gruppen.js:111"
    ],
@@ -2294,10 +2294,10 @@
      "cible": "team_gruppe_senden / team_gruppe_zitat_senden / team_gruppe_dringend_senden (team_gruppen_nachrichten)"
     }
    ],
-   "ecran": "TeamGruppen › GruppeFenster (src/modules/chat/components/TeamGruppen.jsx:77)",
+   "ecran": "TeamGruppen › GruppeFenster (src/modules/chat/components/TeamGruppen.jsx:78)",
    "declencheur": "clic",
    "profil": "einsatzleiter",
-   "droit": "src/lib/roles.js:1556 (chat_gruppen : master, chefin, teamleiter, einsatzleiter) ; serveur schreiben.chat_gruppen + Verwalter supabase/migrations/20261108203200_team_gruppen.sql:113 ; écran darf_anlegen src/modules/chat/components/TeamGruppen.jsx:40 ; Lesebestätigung réservée au Verwalter d'une Unterweisung src/modules/chat/gruppen.js:85"
+   "droit": "src/lib/roles.js:1556 (chat_gruppen : master, chefin, teamleiter, einsatzleiter) ; serveur schreiben.chat_gruppen + Verwalter supabase/migrations/20261108203200_team_gruppen.sql:113 ; écran darf_anlegen src/modules/chat/components/TeamGruppen.jsx:41 ; Lesebestätigung réservée au Verwalter d'une Unterweisung src/modules/chat/gruppen.js:85"
   },
   {
    "signaux": [],
@@ -2313,7 +2313,7 @@
    "id": "chat.gruppeZurueckziehen",
    "titre_de": "Eigene Gruppennachricht zurückziehen",
    "appels": [
-    "src/modules/chat/components/TeamGruppen.jsx:126",
+    "src/modules/chat/components/TeamGruppen.jsx:128",
     "src/modules/chat/gruppen.js:114"
    ],
    "ecrit": [
@@ -2322,10 +2322,10 @@
      "cible": "team_gruppe_zurueckziehen"
     }
    ],
-   "ecran": "TeamGruppen › GruppeFenster (src/modules/chat/components/TeamGruppen.jsx:125)",
+   "ecran": "TeamGruppen › GruppeFenster (src/modules/chat/components/TeamGruppen.jsx:127)",
    "declencheur": "clic",
    "profil": "einsatzleiter",
-   "droit": "src/lib/roles.js:1556 (chat_gruppen : master, chefin, teamleiter, einsatzleiter) ; serveur schreiben.chat_gruppen + Verwalter supabase/migrations/20261108203200_team_gruppen.sql:113 ; écran darf_anlegen src/modules/chat/components/TeamGruppen.jsx:40 ; auteur seul (n.mein, TeamGruppen.jsx:125)"
+   "droit": "src/lib/roles.js:1556 (chat_gruppen : master, chefin, teamleiter, einsatzleiter) ; serveur schreiben.chat_gruppen + Verwalter supabase/migrations/20261108203200_team_gruppen.sql:113 ; écran darf_anlegen src/modules/chat/components/TeamGruppen.jsx:41 ; auteur seul (n.mein, TeamGruppen.jsx:125)"
   },
   {
    "signaux": [],
@@ -2336,7 +2336,7 @@
    "id": "chat.gruppeBestaetigen",
    "titre_de": "Unterweisung lesen und bestätigen",
    "appels": [
-    "src/modules/chat/components/TeamGruppen.jsx:122",
+    "src/modules/chat/components/TeamGruppen.jsx:124",
     "src/modules/chat/gruppen.js:117"
    ],
    "ecrit": [
@@ -2345,7 +2345,7 @@
      "cible": "team_gruppe_bestaetigen (Nachweis de Lesebestätigung)"
     }
    ],
-   "ecran": "TeamGruppen › GruppeFenster (src/modules/chat/components/TeamGruppen.jsx:121)",
+   "ecran": "TeamGruppen › GruppeFenster (src/modules/chat/components/TeamGruppen.jsx:123)",
    "declencheur": "clic",
    "profil": "mitarbeiter",
    "droit": "serveur team_gruppe_bestaetigen : soi-même, membre, pas l'auteur supabase/migrations/20261108203200_team_gruppen.sql:479 ; pas en nurLesen TeamGruppen.jsx:121"
@@ -3181,10 +3181,10 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "Ouverture du fil Alle / anniversaire du jour (team_alle_geburtstage_heute)",
-    "ou": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:83"
+    "ou": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:84"
    },
    "erkennung": {
-    "heute": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:79 (relecture 30 s) ; src/modules/chat/geburtstagFeier.js:87 (anniversaires du jour, lecture)",
+    "heute": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:80 (relecture 30 s) ; src/modules/chat/geburtstagFeier.js:87 (anniversaires du jour, lecture)",
     "brancher": "cron serveur matinal qui pose l'événement « Geburtstag heute » (aujourd'hui seule la carte à l'ouverture)"
    },
    "signal_aus": [
@@ -3209,7 +3209,7 @@
      "profil": "mitarbeiter",
      "ecran": "AlleMitarbeiterKanal",
      "auto": "automatisch",
-     "auto_beleg": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:66 (quittance de tout non-lu à chaque lecture)",
+     "auto_beleg": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:67 (quittance de tout non-lu à chaque lecture)",
      "stufen": {
       "1": "compter le non-lu",
       "2": "aucun",
@@ -3221,7 +3221,7 @@
       "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm ») ; le code agit toujours seul",
       "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm ») ; le code agit toujours seul",
       "3": "Regler ohne Wirkung — niveau 3 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm ») ; le code agit toujours seul",
-      "4": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:66 (quittance de tout non-lu à chaque lecture)",
+      "4": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:67 (quittance de tout non-lu à chaque lecture)",
       "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm ») ; le code agit toujours seul"
      }
     },
@@ -3235,7 +3235,7 @@
       "daten": "fil Alle et compteurs src/modules/chat/alleKanal.js:28",
       "schwelle": "jamais un message au nom d'une personne",
       "sichtbar": "message dans le fil",
-      "zurueck": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:139 (zurückziehen)"
+      "zurueck": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:140 (zurückziehen)"
      },
      "stufen": {
       "1": "aucun",
@@ -3247,7 +3247,7 @@
      "ausfuehrung": {
       "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
       "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
-      "3": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:99 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
+      "3": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:100 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
       "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
       "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)"
      },
@@ -3285,7 +3285,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "La direction juge un message abusif dans KommTeam › Alle",
-    "ou": "src/modules/dispoteam/komm/KommTeam.jsx:909"
+    "ou": "src/modules/dispoteam/komm/KommTeam.jsx:922"
    },
    "erkennung": {
     "heute": null,
@@ -3353,7 +3353,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "Réglage du nom/photo du groupe Alle",
-    "ou": "src/modules/dispoteam/komm/KommTeam.jsx:1257"
+    "ou": "src/modules/dispoteam/komm/KommTeam.jsx:1270"
    },
    "erkennung": {
     "heute": null,
@@ -3425,7 +3425,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "« + Neue Gruppe » / message de groupe",
-    "ou": "src/modules/chat/components/TeamGruppen.jsx:45"
+    "ou": "src/modules/chat/components/TeamGruppen.jsx:46"
    },
    "erkennung": {
     "heute": null,
@@ -3464,7 +3464,7 @@
      "ausfuehrung": {
       "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
       "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
-      "3": "src/modules/chat/components/TeamGruppen.jsx:164 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
+      "3": "src/modules/chat/components/TeamGruppen.jsx:166 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
       "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
       "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)"
      }
@@ -3479,7 +3479,7 @@
       "daten": "équipe planifiée de la semaine src/modules/chat/logic.js:352",
       "schwelle": "membres ajoutés/retirés selon le plan de la semaine",
       "sichtbar": "liste des membres",
-      "zurueck": "src/modules/chat/components/TeamGruppen.jsx:202 (behalten/entfernen)"
+      "zurueck": "src/modules/chat/components/TeamGruppen.jsx:204 (behalten/entfernen)"
      },
      "stufen": {
       "1": "signaler l'écart groupe ↔ plan",
@@ -3491,7 +3491,7 @@
      "ausfuehrung": {
       "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
       "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
-      "3": "src/modules/chat/components/TeamGruppen.jsx:168 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
+      "3": "src/modules/chat/components/TeamGruppen.jsx:170 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
       "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
       "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)"
      }
@@ -3506,7 +3506,7 @@
       "daten": "Unterweisungen dues (QM, hors lot)",
       "schwelle": "Unterweisung programmée à date",
       "sichtbar": "message avec « Lesebestätigung »",
-      "zurueck": "src/modules/chat/components/TeamGruppen.jsx:126 (zurückziehen)"
+      "zurueck": "src/modules/chat/components/TeamGruppen.jsx:128 (zurückziehen)"
      },
      "stufen": {
       "1": "rappeler l'Unterweisung due",
@@ -3518,7 +3518,7 @@
      "ausfuehrung": {
       "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
       "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
-      "3": "src/modules/chat/components/TeamGruppen.jsx:102 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
+      "3": "src/modules/chat/components/TeamGruppen.jsx:104 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
       "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
       "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)"
      },
@@ -3543,7 +3543,7 @@
    },
    "weiter": [],
    "weiter_extern": [
-    "Profil › GruppenNachweise (src/modules/chat/components/TeamGruppen.jsx:216) ; QM/audit lisent les Nachweise (hors lot)"
+    "Profil › GruppenNachweise (src/modules/chat/components/TeamGruppen.jsx:218) ; QM/audit lisent les Nachweise (hors lot)"
    ],
    "trous": [],
    "alt": [
@@ -3554,10 +3554,10 @@
    "ereignis": {
     "art": "signal",
     "quoi": "Message de groupe « Lesebestätigung » ouvert (g.offen > 0)",
-    "ou": "src/modules/chat/components/TeamGruppen.jsx:52"
+    "ou": "src/modules/chat/components/TeamGruppen.jsx:53"
    },
    "erkennung": {
-    "heute": "src/modules/chat/components/TeamGruppen.jsx:92 (relecture 30 s, fenêtre ouverte seulement)",
+    "heute": "src/modules/chat/components/TeamGruppen.jsx:93 (relecture 30 s, fenêtre ouverte seulement)",
     "brancher": "cloche au MA à la publication (aujourd'hui seule la puce « n zu bestätigen »)"
    },
    "signal_aus": [
@@ -3593,7 +3593,7 @@
      "ausfuehrung": {
       "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
       "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
-      "3": "src/modules/chat/components/TeamGruppen.jsx:122 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
+      "3": "src/modules/chat/components/TeamGruppen.jsx:124 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
       "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)",
       "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:66 n'a aucun appelant « komm »)"
      }
@@ -4398,28 +4398,28 @@
    "schritt": 2,
    "stufe": 1,
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/components/AlleMitarbeiterKanal.jsx:99 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/components/AlleMitarbeiterKanal.jsx:100 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
   },
   {
    "ablauf": "D4.chat.alleKanal",
    "schritt": 2,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/components/AlleMitarbeiterKanal.jsx:99 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/components/AlleMitarbeiterKanal.jsx:100 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
   },
   {
    "ablauf": "D4.chat.alleKanal",
    "schritt": 2,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/components/AlleMitarbeiterKanal.jsx:99 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/components/AlleMitarbeiterKanal.jsx:100 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
   },
   {
    "ablauf": "D4.chat.alleKanal",
    "schritt": 2,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/components/AlleMitarbeiterKanal.jsx:99 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/components/AlleMitarbeiterKanal.jsx:100 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
   },
   {
    "ablauf": "D4.chat.alleModeration",
@@ -4482,112 +4482,112 @@
    "schritt": 1,
    "stufe": 1,
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/components/TeamGruppen.jsx:164 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/components/TeamGruppen.jsx:166 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
   },
   {
    "ablauf": "D4.chat.gruppeUnterweisung",
    "schritt": 1,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/components/TeamGruppen.jsx:164 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/components/TeamGruppen.jsx:166 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
   },
   {
    "ablauf": "D4.chat.gruppeUnterweisung",
    "schritt": 1,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/components/TeamGruppen.jsx:164 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/components/TeamGruppen.jsx:166 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
   },
   {
    "ablauf": "D4.chat.gruppeUnterweisung",
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/components/TeamGruppen.jsx:164 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/components/TeamGruppen.jsx:166 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
   },
   {
    "ablauf": "D4.chat.gruppeUnterweisung",
    "schritt": 2,
    "stufe": 1,
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/components/TeamGruppen.jsx:168 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/components/TeamGruppen.jsx:170 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
   },
   {
    "ablauf": "D4.chat.gruppeUnterweisung",
    "schritt": 2,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/components/TeamGruppen.jsx:168 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/components/TeamGruppen.jsx:170 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
   },
   {
    "ablauf": "D4.chat.gruppeUnterweisung",
    "schritt": 2,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/components/TeamGruppen.jsx:168 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/components/TeamGruppen.jsx:170 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
   },
   {
    "ablauf": "D4.chat.gruppeUnterweisung",
    "schritt": 2,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/components/TeamGruppen.jsx:168 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/components/TeamGruppen.jsx:170 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
   },
   {
    "ablauf": "D4.chat.gruppeUnterweisung",
    "schritt": 3,
    "stufe": 1,
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/components/TeamGruppen.jsx:102 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/components/TeamGruppen.jsx:104 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
   },
   {
    "ablauf": "D4.chat.gruppeUnterweisung",
    "schritt": 3,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/components/TeamGruppen.jsx:102 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/components/TeamGruppen.jsx:104 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
   },
   {
    "ablauf": "D4.chat.gruppeUnterweisung",
    "schritt": 3,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/components/TeamGruppen.jsx:102 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/components/TeamGruppen.jsx:104 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
   },
   {
    "ablauf": "D4.chat.gruppeUnterweisung",
    "schritt": 3,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/components/TeamGruppen.jsx:102 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/components/TeamGruppen.jsx:104 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
   },
   {
    "ablauf": "D4.chat.gruppeBestaetigung",
    "schritt": 1,
    "stufe": 1,
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/components/TeamGruppen.jsx:122 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/components/TeamGruppen.jsx:124 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
   },
   {
    "ablauf": "D4.chat.gruppeBestaetigung",
    "schritt": 1,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/components/TeamGruppen.jsx:122 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/components/TeamGruppen.jsx:124 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
   },
   {
    "ablauf": "D4.chat.gruppeBestaetigung",
    "schritt": 1,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/components/TeamGruppen.jsx:122 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/components/TeamGruppen.jsx:124 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
   },
   {
    "ablauf": "D4.chat.gruppeBestaetigung",
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/components/TeamGruppen.jsx:122 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/components/TeamGruppen.jsx:124 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
   },
   {
    "ablauf": "D4.chat.faedenVerschieben",
