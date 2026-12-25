@@ -39,6 +39,6 @@ describe("Für dich · aucun compte avant que tout soit lu", () => {
   });
   it("④ la règle de l'hôte : la Unterweisung de Team compte (sauf viewAs)", () => {
     const q = readFileSync(new URL("../../maHeute/aufgabenQuellen.js", import.meta.url), "utf8");
-    expect(q).toContain('kfStatus.status === "success" && (nurLesen || gruppenQ.isSuccess);');
+    expect(q).toContain('nochDa(kfStatus) && (nurLesen || nochDa(gruppenQ));');
   });
 });
