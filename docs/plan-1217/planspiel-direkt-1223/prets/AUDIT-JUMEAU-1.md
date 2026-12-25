@@ -167,3 +167,5 @@ Banc : l'app h176 montée, base inventée, clés de production (`lots-ville/kart
 | Temps jusqu'aux boutons d'une cause | MESURÉ au banc, 5 causes, 5 fois chacune : 20 à 45 ms. Pas de mesure avant, pas de mesure en production |
 | « Ab wie vielen Fällen darf der Zwilling mehr allein? » absent de la ville | CORRIGÉ (0e259fd2635, pas encore en ligne) : trois lignes sous « Der Zwilling » |
 | Trois Fristen de l'entreprise à lire seulement, quatre rappels avant le départ absents de la ville | CORRIGÉ (app 02b45ec548f, page 47d022cb724, pas encore en ligne) : sept lignes avec bouton et « Rückgängig » |
+
+| Vom Ziel zum Plan (motor:0) | trop de choses à la fois, « Woche » ne disait rien | CORRIGÉ (page et app sur branches, 25.12.) : question → étapes → « So machen » → « Erledigt » avec Rückgängig ; l'ancien écran sous « Mehr einstellen » ; preuve au banc avec la base relue ; pas vu en production |
