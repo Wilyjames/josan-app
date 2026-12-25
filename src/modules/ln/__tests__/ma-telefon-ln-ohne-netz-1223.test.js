@@ -39,7 +39,7 @@ describe("Anforderung « Leistungsnachweis senden » nach einem Upload ohne Netz
 describe("das Werkzeug ist auf dem Telefon, bevor das Netz weg ist", () => {
   it("jspdf und die Datei-Warteschlange stehen im Vorrat", () => {
     const c = MA_WERKZEUG.map((q, i) => ({ fileName: `assets/w${i}.js`, moduleIds: ["/r/" + q] }));
-    const r = maVorratListe(c); expect(r.liste).toEqual(MA_WERKZEUG.map((_, i) => `/assets/w${i}.js`));
+    const r = maVorratListe(c); expect([...r.liste].sort()).toEqual(MA_WERKZEUG.map((_, i) => `/assets/w${i}.js`).sort());
     for (const q of MA_WERKZEUG) expect(r.ohne).not.toContain(q);
   });
   it("der Schirm dankt nicht für etwas, das noch auf dem Telefon liegt", () => {

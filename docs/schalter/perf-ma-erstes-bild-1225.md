@@ -11,6 +11,6 @@
 - La bande du bas se calcule quand l'écran est peint (`src/lib/nachErstemBild1225.jsx`), une fois par ouverture de l'app.
 - Les Leistungsnachweise à remettre se comptent quand le serveur a répondu (`src/modules/ln/hooks.js`). Avant, l'app comptait un instant « tout manque ». Sans réseau : comme hier.
 
-**Mesuré** (banc, 390, processeur ÷ 4, 4G, app déjà installée, ouvertures alternées) : app entière 4,2 s → 2,9 s, avec la lecture anticipée réparée (`perf:ma_vorlesen_1223`).
+**Mesuré** (banc, 390, processeur ÷ 4, 4G, app déjà installée, ouvertures alternées) : app entière 3,6 s → 2,8 s, avec la lecture anticipée réparée (`perf:ma_vorlesen_1223`).
 
 **Rückweg** : « aus » ou absente → comme hier.
