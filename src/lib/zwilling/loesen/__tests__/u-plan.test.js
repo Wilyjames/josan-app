@@ -31,9 +31,14 @@ it("die Schicht hinter dem Ding : ohne Montag diese Woche ; steht dort etwas and
 it("Zusage : eine Person mit zwei Schichten bekommt eine Erinnerung ; nur, wer fehlt ; der Vermerk ; gleich noch einmal geht nicht", async () => {
   ist = { "Gesa Muster|1": "offen", "Gesa Muster|2": "offen", "Joris Fernbach|1": "offen", "Bruno Probst-Probe|1": "offen" }; const r = await tu(T.ERINNERN, nurPlan([S1, S2, "schicht:2026-12-28:3-3"]));
   expect(post.map((n) => [n.an, n.typ])).toEqual([["ma:m7", "erinnerung"], ["ma:joris-fernbach", "erinnerung"]]); expect(post[0].text).toBe("Bitte bestätige diese 2 Schichten: Di 29.12.2026, Testdorf BÜ, 06:00 bis 14:00; Mi 30.12.2026, Testdorf BÜ, 06:00 bis 14:00.");
-  expect(r).toMatchObject({ getan: [S1, S2], nicht: [["schicht:2026-12-28:3-3", "Alle haben schon geantwortet."]], text: "2 Personen erinnert, 09:10.", namen: ["Gesa Muster", "Joris Fernbach"], zurueck: null }); expect(erinnert).toEqual([["KW53", ["Gesa Muster", "Joris Fernbach"]]]);
+  expect(r).toMatchObject({ getan: [S1, S2], nicht: [["schicht:2026-12-28:3-3", "Alle haben schon geantwortet."]], text: "2 Personen erinnert, 09:10.", namen: ["Gesa Muster", "Joris Fernbach"], zurueck: { porte: T.ERINNERT_ZURUECK } }); expect(erinnert).toEqual([["KW53", ["Gesa Muster", "Joris Fernbach"]]]);
   frei = () => false; expect((await tu(T.ERINNERN, nurPlan([S1]))).text).toContain("noch nicht gesendet"); frei = () => true; wer.drole = "material"; erinnert = []; expect((await tu(T.ERINNERN, nurPlan([S1]))).getan).toEqual([S1]); expect(erinnert).toEqual([]);
   const { wKey } = await import("../../../../modules/bestaetigung/logic.js"); erinnerungen = { [wKey("KW53", "Gesa Muster")]: [new Date(+JETZT - 60000).toISOString()] }; post = []; expect(await tu(T.ERINNERN, nurPlan([S2]))).toMatchObject({ getan: [], text: "Schon erinnert, 09:09." }); expect(post).toEqual([]);
+});
+it("Erinnerung zurück : die Nachricht und genau ihr Vermerk, auch wenn nur ein Teil ging ; wer abwesend ist, hat nicht « geantwortet »", async () => {
+  const weg = []; H.zurueckziehen = async (l) => { weg.push(...l); }; H.erinnertZurueck = async (tag, n, ts) => { weg.push([tag, n, ts]); }; ist = { "Gesa Muster|1": "offen" };
+  const r = await tu(T.ERINNERN, nurPlan([S1, S2])); expect(r.getan).toEqual([S1]); expect(r.nicht).toHaveLength(1); const z = await tu(r.zurueck.porte, r.zurueck.args); expect(z).toMatchObject({ getan: [S1], zurueck: null }); expect(z.text).toMatch(/^Erinnerung zurückgezogen, /); expect(weg).toEqual([post[0].id, ["KW53", ["Gesa Muster"], jetzt.toISOString()]]);
+  H.abwesend = async () => (e) => e.name === "Gesa Muster"; post = []; expect((await tu(T.ERINNERN, nurPlan([S1]))).nicht).toEqual([[S1, "Gesa Muster ist dann abwesend. Eine Zusage braucht es nicht, aber einen Ersatz."]]); expect(post).toEqual([]);
 });
 it("Zusage je Person ; selbst eintragen und zurück ; ohne Recht nichts", async () => {
   ist = { "Gesa Muster|1": "offen", "Gesa Muster|4": "offen", "Joris Fernbach|1": "offen" }; const e = await tu(T.ERINNERN, nurPlan(["mitarbeiter:m7"])); expect(e.getan).toEqual(["mitarbeiter:m7"]); expect(post.length).toBe(1);
