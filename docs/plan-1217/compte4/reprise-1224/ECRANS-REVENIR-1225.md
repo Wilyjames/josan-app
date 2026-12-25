@@ -14,6 +14,56 @@ Ses mots : « bcp decran ont ete mssquer ou casser par le css ds plusieursmodule
 4. Material : « Ausgabe · Rückgabe » est devenu la puce « Material ausgeben & zurücknehmen » ; elle redevient un onglet, avec le choix de la semaine, de la Baustelle et de l'état. « Verlauf », « Bestand & Radar », « Lager-Abgleich », « QR-Verfolgung », « Lage & Analyse », « Material-Lage mit Verbrauch » : visibles sans chercher.
 5. Changer la semaine en haut doit changer le contenu de CHAQUE onglet. Le jouer : semaine d'avant, d'après, retour.
 
+## INVENTAIRE de COORD, 09:45 : 73 pages du bureau, 17.12. contre la production, chaque page déroulée jusqu'en bas
+**Cause 2, la plus visible : les NOMS.** Le 25.12. à 02:32 (`klareWorte1225.js`, CSS-BUERO, d'après le mot « trop vague ») environ 200 boutons et onglets ont changé de nom : « Was wäre wenn? » → « Auswirkungen prüfen », « Woche (bearbeiten) » → « Materialplan der Woche », « Ausgabe · Rückgabe » → « Material ausgeben & zurücknehmen », « Dossiers » → « Akten », « Zu tun » → « Offene Nachweise ». **Repris dans le 47 : les noms d'avant reviennent partout.** Wily comprend les deux. Aucune fenêtre ne renomme plus un bouton ou un onglet sans un mot exact du Chef.
+**Cause 3 : une règle de CSS** cachait la tête des tableaux vides (PSA, Schulungen, Medizinisch). Retirée dans le 47.
+**Cause 4 : « Zwilling-Steuerung »** (11 onglets : Glieder, Szenarien, Vergleich, Selbstständigkeit, Übersicht, Dossier, Schwellen, Planspiel …) n'a plus d'onglet. JUMEAU-1 : montrer où est chacun dans la ville, sinon le remettre.
+**À relire par la fenêtre du module** (reste après avoir enlevé les noms changés ; un titre peut encore n'être qu'un autre mot) :
+```
+lage: ['Alle in Ordnung', 'Danach nach freigegebenen Stunden', 'Deine Schritte nach Profil', '5. Nachgewiesen: nicht gemessen', '7. Bilanz: nicht gemessen', 'Ersatz einplanen', 'Planspiel · Ausnahmen', 'Abläufe zeigen', 'Abwesenheit ungeklärt 1']
+assistent (non déroulée): ['FREI 14', 'ABWESENDE 4', 'ZU BEACHTEN', 'Antwort vorlesen', 'Gemeint : wer', 'Zeit : 25.12.2026', 'Alle zeigen (+2)', 'Warum?', 'Zur Quelle', 'Wochenplan öffnen', 'Wer kann am 2. Oktober von 22 bis 6 Uhr in Musterstadt die S', 'Bereite den LN der KW 40 für Musterbahn vor', 'Was fehlt für meine Schicht?', 'Welche Abweichungen sind offen?', 'Wer arbeitet am 2. Oktober?', 'Vergleiche Oktober mit September', 'Was wäre wenn Adel Muster ausfällt?', 'Gibt es Auffälligkeiten?', 'Frage an Josan']
+entscheidungen: ['nicht gemessen 0']
+gfcockpit: ['STEUERUNG — 🎯 Koordination · 🟡 beobachten', '5. Nachgewiesen: nicht gemessen', '7. Bilanz: nicht gemessen', 'Ersatz einplanen', 'Planspiel · Ausnahmen', 'Aufgaben ansehen', 'Ziele ansehen', 'Berichte lesen', 'Entscheidungen']
+berichte (non déroulée): ['Zu „Digitaler Zwilling“']
+todosall: ['Lage öffnen']
+ueberwachung: ['Zuerst kontrollieren: Probeheim Strecke']
+tagesberichte_team (non déroulée): ['Digitaler Zwilling', 'Urlaub', 'Krank']
+mein_zwilling (non déroulée): ['Deine Schritte nach Profil', 'Heute keine eigenen Schritte oder Aufträge offen', 'Signale 6', 'Verteilung nach Katalog', 'Auch in deiner Liste', 'Mein Zwilling', 'Planspiel', 'Abläufe zeigen', 'Verteilung öffnen', 'Regler öffnen', 'Alles finden', 'Kleiner', 'Größer', 'Ganze Stadt', 'Vollbild', 'Schließen', 'Rundgang', 'Der Kreislauf', 'ZEICHEN', 'Was läuft?', 'Mein Platz', 'Was wäre, wenn?', 'Einstellen']
+zwilling_regler: ['Jede beauftragte Stunde bis zur Bilanz bringen.', 'Ist gegen Soll, Glied für Glied', 'Schritte in ihrer Frist — die größte Lücke zuerst', 'Glieder', 'Szenarien', 'Vergleich', 'Selbstständigkeit', 'Übersicht', 'Dossier', 'Schwellen', 'Planspiel', '2 Geplant Einsatzleitung 98,2 % Soll 100 % 795 von 810 Std. ', '3 Bestätigt Einsatzleitung 93,5 % Soll 98 % 757,5 von 810 St', '4 Durchgeführt Einsatzleitung 88 % Soll 97 % 712,5 von 810 S', '5 Nachgewiesen LN-Management noch nicht erfasst Soll 90 % — ', '6 Freigegeben Lohnbuchhaltung 75,9 % Soll 95 % 615 von 810 S', '7 Bilanz Projektmanager nicht gemessen Soll 95 % — kein Verg', 'Leistungsnachweis: Anforderung bis Eingang 1 Schritt · 1 zu ', 'Austritt eines Mitarbeiters 3 Schritte · 2 zu spät · letzte ', 'Ablauf eines Nachweises: Erneuerung 2 Schritte · 1 zu spät ·', 'Neuer Auftrag: vom Angebot bis zum Baustellenstart (Ergänzun', 'Krankmeldung oder Absage: Ersatz und Folgen (Ergänzung zur K', 'Material- und PSA-Bestellung 1 Schritt · 0 zu spät · letzte ', 'Problem in der Unterkunft (Meldung eines Mitarbeiters) 1 Sch', '46 Abläufe ohne Schritte in den letzten 4 Wochen Altfall: Kl', 'Alle gemessenen Glieder halten ihr Soll.']
+cockpit: ['ablehnen']
+plan: ['Zuerst: Rechnung fehlt', 'Details', 'Frage an Josan', 'Rechnung fehlt Musterstadt Gbf +15 ›']
+bilanz: ['NETTO H', '04 AUTO · KRAFTSTOFF Berechne …']
+postfach: ['9 erwartete LN sind überfällig — jetzt nachfassen', 'Alle zeigen (13)']
+notation (non déroulée): ['STELLUNGNAHMEN (0 offen) ＋ Erfassen']
+fuel: ['Betrag €']
+unbest: ['1 Schicht hält voraussichtlich nicht', 'Zuerst: Schicht nicht bestätigt', 'Risiko mittel Warum?', 'Risiko hoch Warum?', 'Schicht nicht bestätigt +2 ›']
+antr: ['Zuerst: Schichttausch wartet auf Entscheidung', 'VORSCHAU 1 Profil betroffen Wirkung ansehen']
+abwesenheiten: ['Zuerst: Abwesenheit ungeklärt', 'Abwesenheit ungeklärt +2 ›']
+lohnauto: ['PRÜFASSISTENT · 2026-12 ⚠ 129 schwere Punkte offen', 'FUHRPARK-ABZÜGE (0)']
+lohn (non déroulée): ['Mitarbeiter suchen …']
+lohnmonat: ['Zuerst: Monat lässt sich so nicht abschließen', 'Monat lässt sich so nicht abschließen 2026-12 +1 ›']
+projekte: ['Zuerst: LV-Budget fast ausgeschöpft — Nachtrag prüfen', 'LV-Budget fast ausgeschöpft — Nachtrag prüfen Projekt Übung ']
+ln: ['LN fehlt Beispielhausen Bf +11 ›']
+monat: ['NETTO H', 'IST H', 'FN FUNKTIONEN', 'BST TOP BAUSTELLEN']
+finanzen: ['ERLÖS JE BAUSTELLE · DEZEMBER 2026', '⬇ EINNAHMEN', 'Jetzt berechnen', 'Einnahmen je Woche', 'EINNAHMEN', 'SELBST €/H → ZIEL']
+qmcockpit: ['Zuerst kontrollieren: Probeheim Strecke', 'Ein Prüfer würde hier etwas finden +1 ›']
+abweichungen (non déroulée): ['Zuerst: Neue Abweichung — bewerten', 'Neue Abweichung — bewerten Absperrung unvollständig (Übung) ']
+dokumente: ['LÄUFT DEMNÄCHST AB (3)', 'Zuerst: Pflicht nicht gedeckt vor dem Einsatz', 'Pflicht nicht gedeckt vor dem Einsatz Probeheim Strecke +59 ']
+schulungen: ['THEMA', 'ZEITRAUM (VON – BIS)', 'STATUS', 'BEZAHLT']
+psakleidung: ['GRÖSSE', 'MENGE', 'LIEFERANT', 'DATUM', 'BETRAG', 'STATUS']
+medizinisch: ['ZEITPUNKT', 'ZUGRIFF DURCH']
+material: ['Zuerst: Bestand unter Mindestmenge — nachbestellen', 'Nachbestellen · Rottenwarngerät (Übung) +5 ›']
+fzzuord: ['FÜHRERSCHEIN-DATENBANK (6/24)', 'Zuerst: Fahrzeug benötigt', 'Fahrzeug benötigt Beispielhausen Bf +3 ›']
+fzprotokoll (non déroulée): ['STEUERUNG — 🚐 Fuhrpark · 🟡 beobachten', 'Aufgaben ansehen', 'Ziele ansehen', 'Berichte lesen', 'Entscheidungen']
+fzpostfach (non déroulée): ['STEUERUNG — 🚐 Fuhrpark · 🟡 beobachten', 'Aufgaben ansehen', 'Ziele ansehen', 'Berichte lesen', 'Entscheidungen']
+fzfuehrerschein (non déroulée): ['FÜHRERSCHEIN-DATENBANK (6/24)', 'STEUERUNG — 🚐 Fuhrpark · 🟡 beobachten', 'Aufgaben ansehen', 'Ziele ansehen', 'Berichte lesen', 'Entscheidungen']
+fzadac (non déroulée): ['STEUERUNG — 🚐 Fuhrpark · 🟡 beobachten', 'Aufgaben ansehen', 'Ziele ansehen', 'Berichte lesen', 'Entscheidungen']
+fzwartung (non déroulée): ['STEUERUNG — 🚐 Fuhrpark · 🟡 beobachten', 'Aufgaben ansehen', 'Ziele ansehen', 'Berichte lesen', 'Entscheidungen', 'TÜV eines Fahrzeugs läuft ab XX-UE 101 +2 ›']
+fzkosten (non déroulée): ['Kosten je Fahrzeug: 0 € gemessen, 0 € vorhergesagt', 'STEUERUNG — 🚐 Fuhrpark · 🟡 beobachten', 'Aufgaben ansehen', 'Ziele ansehen', 'Berichte lesen', 'Entscheidungen']
+speicher: ['SPEICHER-ÜBERSICHT Größen messen', '🗑 Alle empfangenen Uploads löschen', '↻ App-Cache leeren & neu laden']
+stamm: ['Zuerst: Vertretung ohne Recht für den Ablauf-Schritt']
+```
+
 ## Pourquoi les relevés d'avant n'ont rien vu
 Ils comparent avec le 22.12. Or les habillages `css:v2_…_1219` à `_1222`, `css:neu_unten_1221`, `css:v2_quellen_unten_1221`, `css:v2_lage_…_1221` étaient DÉJÀ allumés ce jour-là. La référence était donc peut-être déjà abîmée. Et les relevés comptent des textes et des boutons, pas ce que l'œil voit.
 
