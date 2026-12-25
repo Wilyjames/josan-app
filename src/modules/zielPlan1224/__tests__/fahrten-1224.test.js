@@ -56,3 +56,8 @@ it("pas de droit, pas lu, pas de voiture, une seule personne : dit ou laissé, l
   const k = await mitFahrten(auftrag(), s, { ...O, rechnen: async () => ({ ziele: [], autos: 0, ohne: ["Testperson 001 (kein Führerschein)", "x"] }) }); expect(k.offen[0]).toBe("Es lässt sich kein gemeinsames Auto vorschlagen: Testperson 001 (kein Führerschein) und 1 weitere."); expect(k.args.fahrten).toBeUndefined();
   const eins = auftrag(); eins.args.zeilen = eins.args.zeilen.slice(0, 1); const allein = await mitFahrten(eins, s, O); expect(allein).toMatchObject({ args: eins.args, offen: eins.offen, zeilen: eins.zeilen, nachJa: { fahrten: { stand: "nichts" } } }); expect(allein.args.fahrten).toBeUndefined();
 });
+it("coupé aux trajets, puis le même « Ja » encore une fois : un seul Kasten, les lits une fois (essai 9)", async () => {
+  let n = 0; const tueren = T({ fahrtHaus: async () => { const h = await hausFahrten(); return { ...h, tueren: { ...h.tueren, fahrtenPlanen: async (x) => (n++ ? h.tueren.fahrtenPlanen(x) : { ok: false, refus: { code: "nein", text: "Der Server antwortet nicht" } }) } }; } });
+  const a = await vorbereiten(auftrag(), welt({ fern: true }), O), eins = await tueren[ZP_TUER.NEHMEN]({ ...a.args, von: WER }); expect(eins.schritt).toBe("fahrten"); expect(eins.refus.text).toContain("Der Server antwortet nicht");
+  const zwei = await tueren[ZP_TUER.NEHMEN]({ ...a.args, von: WER }); expect(zwei.ok, JSON.stringify(zwei)).toBe(true); expect(plan()).toHaveLength(1); expect(betten()).toHaveLength(3); expect(new Set(betten().map((b) => b.maId)).size).toBe(3); expect(vor().length).toBeGreaterThan(0);
+});
