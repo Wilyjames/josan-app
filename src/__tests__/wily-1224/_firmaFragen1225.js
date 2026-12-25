@@ -25,5 +25,8 @@ export function firma() {
   const q = (n) => w.fragen[n].wert, buero = { ...w, wissen: { r_fuhrpark: q("fuhrpark"), r_kraftstoff: q("kraftstoff"), r_material: q("material"), r_unterkuenfte: q("unterkunft").liste } };
   return { buero, ma: { ...w, maWochen: w.data.weeks, ma: { weeks: w.data.weeks, name: PERSON.name, maId: PERSON.maId, stamm: LEUTE, nurLesen: false, antraege: [], ist: {}, material: {}, frei: () => true, fehlt: () => false } } };
 }
-/** Alles, was ein Mensch auf der Antwort liest. */
-export const ganzeAntwort = (a) => { const l = [], geh = (x) => { if (typeof x === "string") l.push(x); else if (Array.isArray(x)) x.forEach(geh); else if (x && typeof x === "object") for (const k of ["kopf", "text", "zeile", "zeilen", "saetze", "grenze", "name", "wert", "tabelle", "jetzt", "liste"]) if (k in x) geh(x[k]); }; geh(a); return l.join(" · "); };
+/** Alles, was ein Mensch auf der Antwort liest. Die alten Familien (Tageslage, Plan einer Person) haben keinen Kopf : der Schirm baut die Zeilen aus ihren Feldern. */
+export const ganzeAntwort = (a) => {
+  const l = [], alt = new Set(["frage", "jahrQuelle", "weekTag", "maId", "id", "ziel", "gemessen", "meldung", "schluessel", "code"]), geh = (x) => { if (typeof x === "string") l.push(x); else if (Array.isArray(x)) x.forEach(geh); else if (x && typeof x === "object") for (const k of ["kopf", "text", "zeile", "zeilen", "saetze", "grenze", "name", "wert", "tabelle", "jetzt", "liste"]) if (k in x) geh(x[k]); };
+  geh(a); if (l.join("").trim()) return l.join(" · "); const alles = (x, k) => { if (alt.has(k)) return; if (typeof x === "string" || typeof x === "number") l.push(String(x).replace(/^(\d{4})-(\d{2})-(\d{2})$/u, "$3.$2.$1")); else if (Array.isArray(x)) { if (k) l.push(`${k}: ${x.length || "keine"}`); x.forEach((y) => alles(y)); } else if (x && typeof x === "object") for (const [n, y] of Object.entries(x)) alles(y, n); }; alles(a); return l.join(" · ");
+};
