@@ -6,7 +6,7 @@ const RECHTP = (() => {
   const SATZ = NURLESEN.satz, TIEFSATZ = 'Nur der Administrator', PFAD = '/planspiel_freigabe';
   const sim = () => !NURLESEN.uebernehmen(), ein = () => !NURLESEN.einstellen(), tief = () => ein() && !NURLESEN.tief();
   /* Einfach oder tief? Der erste Teil der Kennung entscheidet, dieselbe Teilung wie in der App (regeln/tiefe.json) und am Server. Was hier nicht steht, ist tief. */
-  const EINFACH = new Set(['frist', 'vertretung', 'traeger', 'verteilung']), tiefId = id => !EINFACH.has(String(id || '').split('.')[0]);
+  const EINFACH = new Set(['frist', 'vertretung', 'traeger', 'verteilung', 'betriebswert']), tiefId = id => !EINFACH.has(String(id || '').split('.')[0]);
   /* Was zu welchem Recht gehört: der Befehl allein (mit jedem Wert) oder genau mit diesem Wert. Ansehen, wählen, aufklappen und vergleichen stehen hier nicht: Das darf jeder. */
   const SIM = ('nehmen ja rueck nzurueck antwort nweiter nbed nklar anSetz anleer anweg probeWeg geldLeer geldWeg ohnePreis kmh kp kf kb ke kette ketteAn wasWaere faelltAus wwArt wwFn wwFrist wwZu wwV wwPost wwNimm wwWeg wwGilt wwAend wwTage wwTagNimm wsNimm wsWeg spAuf spWahl spWas spDazu '
     + 'zwDreh zwNach uebung uebS uebA uebG uebW inapp inappG projektVor antw antwAuf apLauf apHand apFrei apZ apJa apNein apSelbst apNeu apStoer apTag apKopie gedAb gedWeg bezugMin bezugSetz bezugFrei bezugVar bezugApp fahrtOhne sim:6 art4:2').split(' ');
