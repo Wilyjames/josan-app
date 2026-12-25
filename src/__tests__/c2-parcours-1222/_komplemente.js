@@ -1052,7 +1052,7 @@ const ZUG25_APP = Object.freeze([
   ["if(unsub)unsub();abKond();", "if(unsub)unsub();"],
   // Zug 42/43 : Wily lernt, Druckplan
   Object.freeze(["WilyLerntSchirm=faul(()=>import(\"../modules/assistent/lernt1224/WilyLerntSchirm.jsx\")); const ", ""]),
-  Object.freeze(["{view===\"assistent\"&&(istAdmin(drole)||drole===\"chefin\")&&schalterAn(\"josan:wily_lernt_1224\")===true&&<div data-anker=\"wily-lernt.tor\"><WilyLerntSchirm drole={drole} welt={{data}}/></div>}", ""]),
+  Object.freeze(["{view===\"assistent\"&&(istAdmin(drole)||drole===\"chefin\")&&(()=>{try{return schalterAn(\"josan:wily_lernt_1224\")===true;}catch{return false;}})()&&<div data-anker=\"wily-lernt.tor\"><WilyLerntSchirm drole={drole} welt={{data}}/></div>}", ""]),
   Object.freeze(["printEinsatzplan }; export { ", ""]),
   // Zug 41b : zielImFeld, Ausfall vor Ort
   Object.freeze(["zielImFeld(z);", ""]),
