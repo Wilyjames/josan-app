@@ -87,3 +87,9 @@ Champ : pilule, 56 px au téléphone, texte 17 px, micro rond or 44 px. Coins : 
 **Un ordre retiré** (« Rückgängig ») reste « Zurückgenommen » après une nouvelle connexion ; avant, « Aufträge » redisait « Ausgeführt », parce que seule la fenêtre ouverte le savait. Le livre des ordres le garde maintenant (`lib/assistent/auftraege.js`, `auftragZurueck`).
 
 Branches de code : `c4/frag-wily-1224` (lot 2), `c4/maquette-smart-wily-1224` (tout).
+
+## 25.12.2026, 02:10 — L'endroit où Wily répond, refait (ordre du Chef, 01:07)
+
+Clé `josan:antwort_ruhig_1225` (éteinte = l'écran d'hier). Branche `c4/maquette-smart-wily-1224` @ `f405d5e0cddf213945fabf019a35b6507d6c3ed3`, sur le stand du train 43.
+Images avant/après (données inventées) : `bilder-MAQUETTE-WILY/antwort-1225/`. Fiche : `docs/schalter/josan-antwort-ruhig-1225.md`.
+Dans le même sha : les boutons « Der Zwilling löst » dans la fenêtre de Wily, la bande et Smart › Entscheidungen (`zwilling:loest_alles_1224`).

@@ -49,3 +49,9 @@ L'étude suit un dossier ouvert par la personne. Nous allons plus loin : le Zwil
 | V10 | **La preuve arrive toute seule** : quand c'est relu, le dossier se ferme avec l'heure ; sinon il revient en haut | « Gelöst um 14:05 · geprüft » | SMART-3 |
 
 Ordre : le contrat (SMART-1), V1 et V2, puis V3, V4, V10, puis le reste. Jamais automatique : Lexoffice et tout ce qui sort vers un client.
+
+## CONTRAT POSÉ (COORD, 25.12., 02:18)
+- **Le contrat** : `b690f2cafbd` (c4/zwilling-smart-1-dossier-1225) : `src/lib/zwilling/dossier1225.js` + `dossierSpeicher1225.js`. Tout le monde part de là. Champ d'échéance : `frist` { am, warum }. « geprueft » seulement si tout ce qui est coché a été relu.
+- **La clé** `zwilling:dossier_1225` et sa fiche : version de JUMEAU-1 (d93c413b601), une seule fois.
+- **Qui branche quoi** : SMART-1 le Reiter Smart et V4 · SMART-2 la Machbarkeit et V1/V5 · SMART-3 la preuve après l'appui, V9/V10 · SMART-4 « Was passiert nach dem Ja? », V2 · JUMEAU-1 moteurs et V6 · JUMEAU-2 les problèmes et V3 · JUMEAU-3 le téléphone (un volet) · FONCTIONS-1 V7 · S2 et S5 les ordres et questions, V8 · LOTS-VILLE le panneau et la page bâtie · MAQUETTE la mise en forme dans Wily · Z4 les dix essais.
+- **Train 44** = le dossier. Chacun pousse sur sa branche, réunie avec c4/zug43-stand-0045, et le dit à COORD.

@@ -164,3 +164,16 @@ Compte à ce stade : **données vraiment lues 2 · champs lus et vides 1 (« noc
 | « Antrag genehmigen » sur un Tausch sans l'accord du collègue | toujours non | il n'est plus dans la liste ; « ablehnen » reste | app 33b2d399adb | **fermé** |
 | Fenêtre « Zeit » : « Ob sie eine Unterkunft brauchen, ist nicht eingetragen » | une question déjà tranchée y restait | même lecture que la maison Unterkunft | app ea1dc0e6014 | **fermé** |
 | Appuis chez les 14 autres profils | six profils finis, les autres en cours | — | — | **ouvert** |
+| Les Aufgaben sous « Leistungsnachweis fehlt » | 15 lignes, seulement « Aufgabe an das LN-Management » | leur propre cause, quatre vrais boutons, joués et repris | app abe41340885, page 401c4141348 | **fermé** |
+| Fahrgemeinschaft : Zusage d'un passager, voiture sans TÜV, proposition dépassée, problème signalé, voiture manquante | seulement « Aufgabe an … » | cinq vrais boutons, joués dans la base. Sans retour : une voiture sans TÜV ne revient pas, et un Vorschlag tant que sa corbeille est éteinte | app abe41340885 | **fermé** |
+| « Plan senden » | « Dein Profil darf das nicht schreiben », alors que si | la réponse déjà lue n'est plus effacée par une autre lecture ; joué : « Plan an 1 Person gesendet » | app abe41340885 | **fermé** |
+| « Ist ausgezogen », « Startadresse eintragen », « Fahrt eintragen » | jamais joués au banc | les trois joués, écrits et repris | app abe41340885 | **fermé** |
+| « Uhrzeit: fehlt » sur une Baustelle | classé « Zusage fehlt » ; à sa vraie cause, écrit et repris depuis la Baustelle | — | app 8fde5db1de0, page bf4e8d51588 | **fermé** |
+| « Anderes Auto nehmen » après un échange de voiture repris | la voiture libre ne se proposait plus | le jour où elle est rendue ne compte plus comme occupé (même règle que « Fährt heute ») ; l'enchaînement échange puis reprise n'est pas rejoué | app 8fde5db1de0 | **corrigé, à rejouer** |
+| Une Aufgabe seule | sa carte dit « 5 Aufgaben sind überfällig · Dran: Fuhrpark » : c'est la phrase du groupe | — | — | **ouvert** |
+| V3 : après « alle erinnern », seulement « 6-mal: … » | on ne savait ni combien, ni qui, ni quoi faire | « Noch 6 offen », la raison, les noms, un bouton pour tous les autres | page bf4e8d51588 | **fermé** |
+| QM : « Ersatz suchen lassen » et « Frist um 7 Tage verlängern » | l'appui répondait toujours non | ils ne se montrent que là où ils aboutissent ; 7 appuis QM sur 7 écrits et repris | app 6ba50c1a41b | **fermé** |
+| « Zusage erinnern » : « Alle haben schon geantwortet » | refusé chez quatre profils sur l'ancienne app | rejoué chez QM sur la nouvelle : « 1 Person erinnert » ; pas rejoué chez les trois autres | app 6ba50c1a41b | **fermé** |
+| « In der Stadt zeigen » depuis « Mein Überblick » | l'adresse changeait, la ville restait fermée | elle s'ouvre, à la bonne maison | app 6ba50c1a41b | **fermé** |
+| Dossier des problèmes (Tankbeleg, LN, Unterkunft, Fahrzeug, Lohn, QM) | — | construit, déposé, la ville s'ouvre ; vu à l'écran pour un poste qui manque, les six autres par essais seulement | app 6ba50c1a41b | **ouvert : l'affichage dans la ville (LOTS-VILLE)** |
+| Bouton « Im Zwilling ansehen » sous « Mehr dazu » de la Lage | — | posé, pas encore vu à l'écran : au banc, la Lage de la Direktion ne montre pas ces lignes | app 6ba50c1a41b | **ouvert** |
