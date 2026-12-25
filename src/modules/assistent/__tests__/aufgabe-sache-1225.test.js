@@ -5,8 +5,10 @@ import { MEM, setDemo } from "../../../lib/storage.js";
 import { dossierSetzen } from "../../../lib/zwilling/loesen/beweis-lauf.js";
 import { sachenVon } from "../../../lib/zwilling/loesen/relais.js";
 import { koordinationRepository } from "../../koordination/repository.js";
-import { zeilenAus } from "../diensteSachen1225.js";
+import { FERTIGE_AUFGABE } from "../handelnBueroHilfe.js";
+import { lohnZeilen, zeilenAus } from "../diensteSachen1225.js";
 import { dasWeiter, sacheAus, sacheFinden, sacheWort, terminWahl } from "../aufgabeSache1225.js";
+import { unterwegs } from "../unterwegs.js";
 import { schickDas } from "../voll1224/schickDas.js";
 
 const KARTE = { "josan:zwilling_eins_1223": "an" };
@@ -44,6 +46,13 @@ describe("was die Lage nicht nennt, nennt das Haus des Dienstes", () => {
   it("nur Offenes, unter der Ursache, bei der es einen Knopf hat", () => {
     expect(zeilenAus(O, "unterkunft")).toMatchObject([{ ursache: "aufenthalt", dinge: [{ id: "bett:u1:Bett 1" }] }]); expect(zeilenAus(M, "material")).toMatchObject([{ ursache: "pruefen", dinge: [{ id: "rueckgabe:r1" }] }]); expect(zeilenAus(M, "lohn")).toEqual([]);
   });
+  it("Lohn : der Schritt mit seinem eigenen Grund ; ein fertiger oder ungelesener nicht", () => {
+    const l = lohnZeilen([{ id: "pruefung", name: "Prüfung", stand: "offen", grund: ["12 Schichten haben keinen Stundensatz"] }, { id: "datev", name: "Export für DATEV", stand: "wartet", grund: [] }, { id: "abzuege", name: "Abzüge", stand: "fertig" }, { id: "vorschuss", name: "Vorschuss", stand: "nicht_gelesen" }]);
+    expect(l.map((z) => z.dinge[0].id)).toEqual(["lohnschritt:pruefung", "lohnschritt:datev"]); expect(sacheAus("Stundensätze eintragen", "lohn", l)).toMatchObject([{ u: "lohn", id: "lohnschritt:pruefung" }]); expect(sacheAus("DATEV-Datei erstellen", "lohn", l)).toMatchObject([{ id: "lohnschritt:datev" }]);
+  });
+  it("« Rückgabe prüfen » findet die Rückgabe, « Aufenthalt klären » das Bett, auch wenn ihr Name es nicht sagt", () => {
+    expect(sacheAus("Rückgabe prüfen", "material", zeilenAus(M, "material"))).toHaveLength(1); expect(zeilenAus([{ id: "bett:u1:Bett 1", name: "Haus Probe · Bett 1", zustand: "blockiert", grund: "Ob Ada Muster noch hier wohnt, ist seit 23.12.2026 zu bestätigen." }], "unterkunft")).toMatchObject([{ ursache: "aufenthalt" }]);
+  });
   it("die Lage zuerst ; findet sie nichts, das Haus ; ein Haus, das nicht gelesen ist, hält die Aufgabe nicht an", async () => {
     const g = (dienst) => sacheFinden({ titel: "Rückgabe von Ada Muster annehmen", an: "material", drole: "chefin", zeilen: async () => Z, dienst }); expect(await g(async () => zeilenAus(M, "material"))).toMatchObject([{ u: "pruefen", id: "rueckgabe:r1" }]);
     const w = vi.spyOn(console, "warn").mockImplementation(() => {}); expect(await g(async () => { throw new Error("nicht gelesen"); })).toEqual([]); w.mockRestore();
@@ -53,6 +62,10 @@ describe("was die Lage nicht nennt, nennt das Haus des Dienstes", () => {
   });
 });
 describe("die Aufgabe", () => {
+  it("was nach dem Doppelpunkt steht, ist der Titel : unterwegs.js macht keinen anderen Satz daraus", () => {
+    const o = { kontext: { drole: "chefin", person: { name: "P" } }, welt: { data: { weeks: [], stammdaten: { mitarbeiter: [{ id: "m1", name: "Ada Muster" }] } } } }; for (const q of ["Aufgabe an den Fuhrpark: Führerschein von Ada Muster anfordern, bis morgen", "Gib der Verwaltung eine Aufgabe: Nachweise von Ada Muster nachreichen, bis morgen"]) expect(unterwegs(q, o), q).toBe(null);
+    for (const q of ["Mach mir eine Aufgabe: Ada anrufen", "Aufgabe für mich: Ada anrufen", "Schick Ada eine Nachricht: Aufgabe an dich: komm"]) expect(FERTIGE_AUFGABE.test(q), q).toBe(false);
+  });
   it("ohne Termin : drei Knöpfe geben ihn, der Satz bleibt ; Schalter aus : keiner", () => {
     const l = terminWahl("Aufgabe an den Fuhrpark: TÜV machen.").vorschlaege; expect(l.map((x) => x.text)).toEqual(["Bis morgen", "Bis Freitag", "Bis Montag"]); expect(l[0].frage).toBe("Aufgabe an den Fuhrpark: TÜV machen, bis morgen"); dossierSetzen(false); expect(terminWahl("Aufgabe an den Fuhrpark: TÜV machen")).toBe(null);
   });
