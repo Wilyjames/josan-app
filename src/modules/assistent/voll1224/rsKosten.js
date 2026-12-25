@@ -5,7 +5,7 @@
 //  Schirme (inventarFeld, kfzKostenSpeichern, versicherungSpeichern) : ihre Rechte, ihr abgeschlossener Monat, ihre Spur. Alles nimmt sich zurück.
 // ============================================================
 import { anzeigeTag, berlinTag, berlinTagPlus } from "../../../lib/dates.js"; import { fahrzeugWort } from "../../../lib/assistent/fahrzeugImSatz.js";
-import { txt, klein, nein, rufNeu, RUECKNAHME } from "../handelnBueroHilfe.js"; import { betragIm, euro } from "./geldHilfe.js"; import { autoIm } from "./rsFuhrpark.js";
+import { txt, klein, nein, rufNeu, RUECKNAHME } from "../handelnBueroHilfe.js"; import { betragIm, euro } from "./geldHilfe.js"; import { autoVon } from "./rsFuhrpark.js";
 import { holen, frisch, schreiben, recht, ohneRecht, GEAENDERT } from "./rsLesen.js";
 
 export const KO_TUER = Object.freeze({ PREIS: "artikelPreisSetzen", KOSTEN: "fahrzeugKostenEintragen", POLICE: "versicherungEintragen" });
@@ -51,7 +51,7 @@ export const KOSTEN_WORT = new RegExp(`${ARTEN.map(([, re]) => re.source).join("
 const kostenArt = (s) => ARTEN.find(([, re]) => re.test(s)) || null;
 const kurzAuto = (f) => txt(f.kennzeichen) || fahrzeugWort(f);
 export async function kostenLesen(o) {
-  const r = await holen(o, "rsFuhrpark"); if (r.halt) return r; const { q } = r, a = autoIm(o.satz, q.fahrzeuge); if (a.halt) return a; const { f } = a, heute = berlinTag(o.jetzt), ka = kostenArt(o.satz), wert = kostenBetrag(o.satz); if (Number.isNaN(wert)) return { halt: EINE };
+  const r = await holen(o, "rsFuhrpark"); if (r.halt) return r; const { q } = r, a = await autoVon(o, q); if (a.halt) return a; const { f } = a, heute = berlinTag(o.jetzt), ka = kostenArt(o.satz), wert = kostenBetrag(o.satz); if (Number.isNaN(wert)) return { halt: EINE };
   const betrag = wert == null ? "" : ` ${euro(wert)}`, tagT = /\b(?:vom|am|von)\s+(\d{1,2}\.\d{1,2}\.(?:\d{4}|\d{2})?|gestern|vorgestern|heute)/iu.exec(o.satz), am = tagT ? ` vom ${tagT[1]}` : "";
   if (!ka) return nachfragen(fahrzeugWort(f), "Wofür sind die Kosten?", "", ARTEN.map(([, , name]) => ({ text: name, frage: `Trag für ${kurzAuto(f)} ${name === "Sonstiges" ? "sonstige Kosten" : name}${am}${betrag} ein` })));
   const datum = tagT ? tagMitJahr(tagT[1], heute) : heute; if (datum === "") return { halt: "Diesen Tag gibt es nicht. Nenn bitte das Datum noch einmal." }; if (datum > heute) return { halt: "Das Datum liegt in der Zukunft. Trag bezahlte Kosten mit dem Tag der Rechnung ein." };
@@ -70,7 +70,7 @@ export async function kostenLesen(o) {
 const NUMMER = /\b(?:versicherungsnummer|vertragsnummer|policennummer|nummer|nr\.?|police)\s+(?=[\p{L}\d/-]*\d)([\p{L}\d][\p{L}\d./-]*[\p{L}\d]|\d)/iu;
 const lebt = (v) => v && !v.deletedAt && !v.geloescht;
 export async function policeLesen(o) {
-  const r = await holen(o, "rsFuhrpark"); if (r.halt) return r; const { q } = r, a = autoIm(o.satz, q.fahrzeuge); if (a.halt) return a; const { f } = a, heute = berlinTag(o.jetzt), wert = kostenBetrag(o.satz); if (Number.isNaN(wert)) return { halt: EINE };
+  const r = await holen(o, "rsFuhrpark"); if (r.halt) return r; const { q } = r, a = await autoVon(o, q); if (a.halt) return a; const { f } = a, heute = berlinTag(o.jetzt), wert = kostenBetrag(o.satz); if (Number.isNaN(wert)) return { halt: EINE };
   const T = "(\\d{1,2}\\.\\d{1,2}\\.(?:\\d{4}|\\d{2}(?!\\d))?|heute)", vonW = (new RegExp(`\\b(?:ab|vom|von)\\s+(?:dem\\s+)?${T}`, "iu").exec(o.satz) || [])[1], bisW = (new RegExp(`\\bbis\\s+(?:zum\\s+)?${T}`, "iu").exec(o.satz) || [])[1];
   const von = vonW ? tagMitJahr(vonW, heute, "nah") : null; let bis = bisW ? tagMitJahr(bisW, von || heute, "nah") : null; if (von === "" || bis === "") return { halt: "Diesen Tag gibt es nicht. Nenn bitte das Datum noch einmal." };
   if (bis && von && bis < von && !/\d{1,2}\.\d{1,2}\.\d{2}/u.test(bisW)) bis = `${Number(bis.slice(0, 4)) + 1}${bis.slice(4)}`; if (bis && von && bis < von) return { halt: "Das Ende liegt vor dem Anfang. Nenn bitte beide Tage noch einmal." };
