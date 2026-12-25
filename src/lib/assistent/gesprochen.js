@@ -148,7 +148,7 @@ const ALLTAG = [
   B("(?:wer hat|bei wem fehlt|wem fehlt)(?: noch)? (?:keinen|keine|kein|der|die) (?!führer|krank|tank|gut|liefer|urlaub|beleg)(erste[- ]hilfe.*|[a-zäöüß0-9-]+?-?(?:schein|lehrgang|zertifikat))", Z("pers-f12", "ohne $1")),
   // Fuhrpark
   B(`wie viele (?:fahrzeuge|autos|wagen) (?:sind|fahren)${ZEITEN} (?:unterwegs|vergeben|im einsatz|draußen|belegt)${ZEITEN}`, Z("fz-f6", "$1$2 unterwegs")),
-  B("(?:wer hat|bei wem fehlt|wem fehlt)(?: noch)? (?:keinen|der|ein)(?: gültigen| gültiger)? führerschein(?: eingetragen)?", Z("fz-f4", "ohne")),
+  B("(?:wer hat|bei wem fehlt|wem fehlt)(?: noch)? (?:kein(?:en)?|der|ein)(?: gültigen| gültiger)? führerschein(?: eingetragen)?", Z("fz-f4", "ohne")),
   B(`welche (?:fahrzeuge|autos|wagen) (?:brauchen wir|fahren|werden gebraucht)${ZEITEN}`, Z("fz-f6", "$1 unterwegs")),
   B(`wie viele ${KM} (?:hat|haben) (?:alle|unsere|die) (?:fahrzeuge|autos|wagen)(?: gefahren| drauf| runter)?`, Z("fz-f9")),
   B(`welche[srn]? (?:fahrzeug|auto|wagen|bus|transporter)(?: \\S+)? (?:hat|fuhr|ist)${ZEITEN}(?: die| am)? (meisten|wenigsten) ${KM}(?: gefahren| drauf| runter)?`, Z("fz-f9", "$1 $2")),
@@ -361,9 +361,9 @@ const ZAHLNAME = { eins: 1, zwei: 2, drei: 3, vier: 4, "fünf": 5, sechs: 6, sie
 /** Was das Mikrofon trennt oder ausschreibt : « Bus sechs » → « Bus 6 », « Probe Heim » → « Probeheim » (nur ein Ort, den es gibt), « zurück gegeben » → « zurückgegeben ». */
 function zusammen(text, woerter) {
   const orte = new Map([...((woerter && woerter.baustellen) || []), ...((woerter && woerter.haeuser) || [])].flatMap((n) => String(n).split(/[^\p{L}]+/u)).filter((w) => w.length > 6).map((w) => [flach(w), w]));
-  let t = String(text).replace(/\b(bus|kombi|kastenwagen|kleinwagen|transporter|sprinter|wagen) (eins|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf)(?=$|[\s?.,!])(?!\s+(?:leute|mann|personen|plätze|wochen|tage))/giu, (_, a, z) => `${a} ${ZAHLNAME[z.toLowerCase()]}`)
+  let t = String(text).replace(/\binf(?:o|ra) ?go\b/giu, "InfraGo").replace(/\b(bus|kombi|kastenwagen|kleinwagen|transporter|sprinter|wagen) (eins|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf)(?=$|[\s?.,!])(?!\s+(?:leute|mann|personen|plätze|wochen|tage))/giu, (_, a, z) => `${a} ${ZAHLNAME[z.toLowerCase()]}`)
     .replace(/(^|\s)(zurück|ab|ein|hoch|frei|raus|rein|an|auf|aus) (ge(?:geben|bracht|holt|laden|reicht|schickt|nommen|tragen|bucht|sagt|räumt|liefert|meldet))(?=$|[\s?.,!])/giu, "$1$2$3");
-  if (orte.size) t = t.replace(/(\p{L}{3,}) (\p{L}{3,})(?=$|[\s?.,!])/gu, (alles, a, b) => orte.get(flach(a + b)) || alles).replace(/(\p{L}{3,}) (\p{L}{3,})(?=$|[\s?.,!])/gu, (alles, a, b) => orte.get(flach(a + b)) || alles);
+  if (orte.size) { const W = t.split(" "); for (let k = 0; k < W.length - 1; k++) { const m = /^(\p{L}{3,})([?.,!]*)$/u.exec(W[k + 1]), ort = /^\p{L}{3,}$/u.test(W[k]) && m && (orte.get(flach(W[k] + m[1])) || orte.get(`${flach(W[k])}s${flach(m[1])}`)); if (ort) W.splice(k, 2, ort + m[2]); } t = W.join(" "); }
   return t;
 }
 /** S1 25.12 : Mundart → Schriftdeutsch, dann der Kern des Satzes. Ein Satz des Katalogs und ein Auftrag bleiben, wie sie sind. Auch der Faktenraum liest diesen Satz : was in der Klammer stand, darf keine Zeit setzen. */
@@ -385,7 +385,7 @@ export function schriftlich(text, woerter = null, drole = null) {
 }
 /** A5 25.12 : hier hat die Regel recht, das Thema überliest ein Wort (« letzte Unterkunft » wurde die jetzige, « wo pennt Ben » der Arbeitsort, « genug Plätze » der Fahrten die Betten). */
 const BLEIBT = [[/^⇢unt-f6\b/, / letzte[sn]? mal | letzte unterkunft | zuletzt /], [/^⇢unt-f3\b/, / (?:pennt|schlaft|schlafen|wohnt|ubernachtet) /, /^⇢(?:plan|nb|pers)-/], [/^⇢fg-f9\b/, / plat/, /^⇢unt-/], [/^⇢fg-f1\b/, / abgeholt /, /^⇢mat-/], [/^⇢fz-f6\b/, / (?:mit was|womit|was) fahrt /, /^⇢fg-/], [/^⇢mat-f4\b/, / (?:sachen|zeug|material|kleidung) /, /^⇢koo-/], [/^⇢mat-f6\b/, / (?:letztes mal|gebraucht|verbraucht) /, /^⇢mat-f9/], [/^⇢mat-f3\b/, / wo fehlt /, /^⇢mat-/], [/^⇢mat-f13\b/, / wird .*abgeholt /, /^⇢mat-/], [/^⇢pro-f1\b/, / (?:nehmen|annehmen|stemmen|gestemmt|schaffen) /, /^⇢pro-/]];
-const regelBleibt = (r, vor, f) => (/^⇢unt-f3\b/.test(vor) && /^⇢unt-f3\b/.test(r)) || BLEIBT.some(([regel, wort, statt]) => regel.test(r) && wort.test(f) && (!statt || statt.test(vor)));
+const regelBleibt = (r, vor, f) => (/^⇢(?:unt-f3|fz-f4)\b/.exec(vor) || ["-"])[0] === (/^⇢\S+/.exec(r) || [""])[0] || BLEIBT.some(([regel, wort, statt]) => regel.test(r) && wort.test(f) && (!statt || statt.test(vor)));
 /** Ab diesem Wert geht das Thema vor den alten Regeln : zwei Ideen und jedes Wort erklärt. */
 const VORRANG = 20; let FEST = false;   // eine Regel für den ganzen Satz ist genauer als das Thema ; das Thema geht vor der losen Suche
 /** Ein genanntes Ding (Haus, Projekt, Kunde, Konto, Person) mit eigener Karte schlägt auch die ganze Regel, die seinen Namen nicht kennt. */
@@ -393,7 +393,7 @@ const VORRANG = 20; let FEST = false;   // eine Regel für den ganzen Satz ist g
 const fremderMensch = (r, w) => { const satz = r.replace(/^⇢\S+\s*/, ""), n = unbekannteFrage(satz, w); if (!n) return false; const p = phraseLesen(satz, w), k = flach(n).split(/[^a-z0-9]+/).filter((x) => x.length > 2 && !p.worte.some((y, i) => y === x && /[FJHK]/.test(p.dinge.get(i) || ""))); return k.length > 0 && k.every((x) => !wortBekannt(x) && !/^(?:infrago|fwd|fsg|uns|kam|dies\w*|alle\w*)$/.test(x)) && (/^[A-ZÄÖÜ]/u.test(n) || satz.trim().split(/\s+/).length <= 4 || ` ${flach(satz)} `.search(new RegExp(` (?:hat|ist|war|arbeitet|kommt|verdient) ${k[0]}[ ?]`)) >= 0); };
 /** Eine Regel fand einen Namen (〔Krause〕), den niemand kennt : das muss die Antwort sagen, kein Thema darf ihn schlucken. */
 const fremderName = (r, w) => { const m = /〔([A-ZÄÖÜ][^〕]*)〕/u.exec(r) || /^(?:⇢\S+ )?(?:wo ist|wo arbeitet|wann kommt|wie lange ist|mit wem arbeitet|was macht|ist|hat|war|kommt|arbeitet|kann) ([A-ZÄÖÜ]\p{L}+)(?= )/iu.exec(r); if (!m || !/^[A-ZÄÖÜ]/u.test(m[1])) return false; { const p = phraseLesen(r, w), k = flach(m[1]).split(/[^a-z0-9]+/)[0]; if (p.worte.some((y, i) => y === k && /[FJHK]/.test(p.dinge.get(i) || ""))) return false; } const da = new Set([...((w && w.personen) || []), ...((w && w.baustellen) || []), ...((w && w.kunden) || []), ...((w && w.haeuser) || [])].flatMap((n) => flach(n).split(/[^a-z0-9]+/))); return flach(m[1]).split(/[^a-z0-9]+/).filter((k) => k.length > 2).every((k) => !da.has(k) && !wortBekannt(k)); };
-const DING_VOR = /^⇢(?:fz-f21|mat-f20|sys-f20|pro-f2[02]|pers-f3[024]|unt-f2[03])\b|^⇢plan-f40 .*(?:schnitt|schichten hat)|^⇢wi-f13 .*bringt/i, DING_GUT = /^⇢(?:wi-f17|unt-f1?\d|fg-f1?\d|pers-f15|pro-f3)\b/;
+const DING_VOR = /^⇢(?:fz-f4|fz-f21|mat-f20|sys-f20|pro-f2[02]|pers-f3[024]|unt-f2[03])\b|^⇢plan-f40 .*(?:schnitt|schichten hat)|^⇢wi-f13 .*bringt/i, DING_GUT = /^⇢(?:wi-f17|fz-f4|unt-f1?\d|fg-f1?\d|pers-f15|pro-f3)\b/;
 const ZEITWORT = ["morgen", "gestern", "heute", "übermorgen", "vorgestern", "montag", "dienstag", "mittwoch", "donnerstag", "freitag", "samstag", "sonntag", "woche", "nächste", "letzte"], KURZZEIT = { heut: "heute", morgn: "morgen", mrogen: "morgen", mogen: "morgen", morgem: "morgen", gester: "gestern", nächst: "nächste", wochenede: "Wochenende" };
 /** Ein vertippter Tag bleibt ein Tag (COORD2 : « morgn » wurde heute, ohne ein Wort). Ein bekanntes Wort und ein Name bleiben, wie sie sind. */
 function zeitWorte(text, woerter) {
