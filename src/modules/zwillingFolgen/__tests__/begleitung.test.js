@@ -45,7 +45,8 @@ describe("im selben Druck, mit einem Rückgängig", () => {
     expect(await wegeZurueck(r, { hand: h.f, sagen: async () => {} })).toEqual([]); expect(h.ruf).toEqual([`zurück ${ART.besetzen}`, `zurück ${ART.mitfahren}`, `zurück ${ART.belegen}`]);
   });
   it("Bett abgelehnt : Aufgabe und Hinweis ; Person nicht eingesetzt : weder Bett noch Aufgabe", async () => {
-    const h = hand({ [ART.belegen]: "Kein Recht." }), r = await wegeTun(auf([bett("p5")]), { hand: h.f, senden }); expect(h.ruf).toEqual([ART.besetzen, ART.belegen, ART.aufgabe]); expect(r.hinweise).toEqual(["Bett: Aufgabe an die Abteilung"]); expect(r.getan).toEqual(["d"]);
+    const h = hand({ [ART.belegen]: "Kein Recht." }), r = await wegeTun(auf([bett("p5")]), { hand: h.f, senden }); expect(h.ruf).toEqual([ART.besetzen, ART.belegen, ART.aufgabe]); expect(r.hinweise).toEqual(["Bett nicht eingetragen: Kein Recht. Die Abteilung hat dafür eine Aufgabe"]); expect(r.nachholen).toEqual(["unterkunft"]); expect(r.getan).toEqual(["d"]);
+    const a = hand({ [ART.belegen]: "", [ART.mitfahren]: "Die Fahrt ist voll.", [ART.aufgabe]: "Netz" }), q = await wegeTun(auf([bett("p5"), mit("p5")]), { hand: a.f, senden }); expect(q.hinweise.slice(-1)).toEqual(["Fahrt nicht eingetragen: Die Fahrt ist voll. Bitte dort selbst eintragen"]); expect(q.nachholen).toEqual(["fahrgemeinschaft"]);
     const n = hand({ [ART.besetzen]: "Nachweis fehlt." }); await wegeTun(auf([bett("p5")]), { hand: n.f, senden }); expect(n.ruf).toEqual([ART.besetzen]);
   });
   it("die Schicht geht nicht zurück : das Bett bleibt, und es wird gesagt", async () => { const h = hand({ fest: true }), r = await wegeTun(auf([bett("p5")]), { hand: h.f, senden }); expect((await wegeZurueck(r, { hand: h.f, sagen: async () => {} })).join(" ")).toContain("Bett und Fahrt bleiben"); expect(h.ruf).not.toContain(`zurück ${ART.belegen}`); });
