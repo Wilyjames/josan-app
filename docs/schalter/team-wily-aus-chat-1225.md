@@ -17,7 +17,7 @@ Modules : `src/modules/wilyChat1225/` ; quelques mots dans `KommTeam.jsx`, `Lade
 ## Dans l'app Mitarbeiter
 
 Même clé, avec `team:wily_faden_1224` = « an » (le chat « Frag Wily »). Un toucher sur un message reçu montre le bouton : chat de la Disposition, chats de Baustelle et privés, groupes. La question s'ouvre dans « Frag Wily » ; « Zurück » ramène au chat d'où elle vient.
-« Wann arbeitest du morgen? » devient « Wann arbeite ich morgen? », et la réponse part sous le nom de la personne avec « ich ». Là où le « du » ne se tourne pas sûrement, aucun texte n'est proposé. Dans un groupe où la personne ne fait que lire, elle peut demander à Wily ; rien n'est proposé pour le chat. « Alle Mitarbeiter » et le Sakra-Kanal : pas de bouton.
+« Wann arbeitest du morgen? » devient « Wann arbeite ich morgen? », et la réponse part sous le nom de la personne avec « ich ». Là où le « du » ne se tourne pas sûrement, aucun texte n'est proposé. Dans un groupe où la personne ne fait que lire, et dans « Alle Mitarbeiter », elle peut demander à Wily pour elle seule ; rien n'est proposé pour le chat. Le Sakra-Kanal : pas de bouton.
 
 ## Ce qui ne part jamais tout seul
 

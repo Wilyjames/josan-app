@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-12-25T21:01:04.019Z",
+ "erzeugtAm": "2026-12-25T21:25:04.234Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -10,7 +10,7 @@
    "dossier": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
    "fichiers": 86,
    "jours": 28,
-   "gestes": 8275
+   "gestes": 8272
   },
   "horsReleve": {
    "motif": "portes de paie citées par des gestes : non relevées (garde de paie, COORD 07:06Z), ni ouvertes ni inconnues",
@@ -28,19 +28,19 @@
   ]
  },
  "summe": {
-  "liens": 10575,
+  "liens": 10572,
   "joursEcrits": 28,
   "joursAttendus": 21,
-  "gestes": 8275,
-  "gestesPorteurs": 6237,
-  "liensOuverts": 10575,
+  "gestes": 8272,
+  "gestesPorteurs": 6233,
+  "liensOuverts": 10572,
   "liensFermes": 1054,
   "liensSansGeste": 0,
   "portesSansGeste": 0,
-  "portesEcriture": 646,
+  "portesEcriture": 645,
   "chaines": 17,
   "portesCiteesInconnues": 55,
-  "lectures": 14395,
+  "lectures": 14390,
   "ancresIntrouvables": 212
  },
  "parJour": {
@@ -41909,16 +41909,6 @@
      ]
     },
     {
-     "id": "2026-11-28|einsatzleiter|ohne-r2|dispoGruppeRepository.sendenRoh#kontrolle",
-     "tor": "dispoGruppeRepository.sendenRoh",
-     "akteur": "einsatzleiter",
-     "deckt": [
-      "lien:dispoGruppeRepository.sendenRoh>tabelle:dispo_gruppe_nachrichten",
-      "lien:dispoGruppeRepository.sendenRoh>tabelle:dispo_gruppe_profil",
-      "lien:dispoGruppeRepository.sendenRoh>tabelle:notifications"
-     ]
-    },
-    {
      "id": "2026-11-28|einsatzleiter|ohne-r2|dispoNachrichtenRepository.antworten#kontrolle",
      "tor": "dispoNachrichtenRepository.antworten",
      "akteur": "einsatzleiter",
@@ -42076,16 +42066,6 @@
       "lien:dispoGruppeRepository.reagieren>lokal:josan.glocke.rueckzug",
       "lien:dispoGruppeRepository.reagieren>lokal:josan.glocke.warteschlange",
       "lien:dispoGruppeRepository.reagieren>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-11-28|einsatzleiter|ohne-v1|dispoGruppeRepository.sendenRoh#kontrolle",
-     "tor": "dispoGruppeRepository.sendenRoh",
-     "akteur": "einsatzleiter",
-     "deckt": [
-      "lien:dispoGruppeRepository.sendenRoh>tabelle:dispo_gruppe_nachrichten",
-      "lien:dispoGruppeRepository.sendenRoh>tabelle:dispo_gruppe_profil",
-      "lien:dispoGruppeRepository.sendenRoh>tabelle:notifications"
      ]
     },
     {
@@ -42300,16 +42280,6 @@
       "lien:dispoGruppeRepository.reagieren>lokal:josan.glocke.rueckzug",
       "lien:dispoGruppeRepository.reagieren>lokal:josan.glocke.warteschlange",
       "lien:dispoGruppeRepository.reagieren>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-11-28|einsatzleiter|passage|dispoGruppeRepository.sendenRoh#kontrolle",
-     "tor": "dispoGruppeRepository.sendenRoh",
-     "akteur": "einsatzleiter",
-     "deckt": [
-      "lien:dispoGruppeRepository.sendenRoh>tabelle:dispo_gruppe_nachrichten",
-      "lien:dispoGruppeRepository.sendenRoh>tabelle:dispo_gruppe_profil",
-      "lien:dispoGruppeRepository.sendenRoh>tabelle:notifications"
      ]
     },
     {
@@ -60113,9 +60083,6 @@
     "dispoGruppeRepository.reagieren>lokal:josan.glocke.rueckzug",
     "dispoGruppeRepository.reagieren>lokal:josan.glocke.warteschlange",
     "dispoGruppeRepository.reagieren>tabelle:notifications",
-    "dispoGruppeRepository.sendenRoh>tabelle:dispo_gruppe_nachrichten",
-    "dispoGruppeRepository.sendenRoh>tabelle:dispo_gruppe_profil",
-    "dispoGruppeRepository.sendenRoh>tabelle:notifications",
     "dispoNachrichtenRepository.antworten>kv:state:dispomsgs",
     "dispoNachrichtenRepository.antworten>kv:state:notifv2",
     "dispoNachrichtenRepository.antworten>lokal:josan.glocke.rueckzug",
@@ -134937,16 +134904,6 @@
      ]
     },
     {
-     "id": "2026-12-04|einsatzleiter|ohne-m2|dispoGruppeRepository.sendenRoh#kontrolle",
-     "tor": "dispoGruppeRepository.sendenRoh",
-     "akteur": "einsatzleiter",
-     "deckt": [
-      "lien:dispoGruppeRepository.sendenRoh>tabelle:dispo_gruppe_nachrichten",
-      "lien:dispoGruppeRepository.sendenRoh>tabelle:dispo_gruppe_profil",
-      "lien:dispoGruppeRepository.sendenRoh>tabelle:notifications"
-     ]
-    },
-    {
      "id": "2026-12-04|einsatzleiter|ohne-m2|dispoNachrichtenRepository.antworten#kontrolle",
      "tor": "dispoNachrichtenRepository.antworten",
      "akteur": "einsatzleiter",
@@ -148244,9 +148201,6 @@
     "dispoGruppeRepository.reagieren>lokal:josan.glocke.rueckzug",
     "dispoGruppeRepository.reagieren>lokal:josan.glocke.warteschlange",
     "dispoGruppeRepository.reagieren>tabelle:notifications",
-    "dispoGruppeRepository.sendenRoh>tabelle:dispo_gruppe_nachrichten",
-    "dispoGruppeRepository.sendenRoh>tabelle:dispo_gruppe_profil",
-    "dispoGruppeRepository.sendenRoh>tabelle:notifications",
     "dispoNachrichtenRepository.antworten>kv:state:dispomsgs",
     "dispoNachrichtenRepository.antworten>kv:state:notifv2",
     "dispoNachrichtenRepository.antworten>lokal:josan.glocke.rueckzug",
@@ -199832,7 +199786,6 @@
     "datencenterRepository.unterlageAnfordern>tabelle:tagesbericht_netz_vorschlaege",
     "datencenterRepository.unterlageAnfordern>tabelle:zwilling_fakten",
     "dispoGruppeRepository.reagieren>tabelle:notifications",
-    "dispoGruppeRepository.sendenRoh>tabelle:notifications",
     "dispoNachrichtenRepository.antworten>tabelle:notifications",
     "dispoNachrichtenRepository.erinnerungAbsagen>tabelle:notifications",
     "dispoNachrichtenRepository.reagieren>tabelle:notifications",
@@ -207562,7 +207515,6 @@
     "datencenterRepository.unterlageAnfordern>tabelle:tagesbericht_netz_vorschlaege",
     "datencenterRepository.unterlageAnfordern>tabelle:zwilling_fakten",
     "dispoGruppeRepository.reagieren>tabelle:notifications",
-    "dispoGruppeRepository.sendenRoh>tabelle:notifications",
     "dispoNachrichtenRepository.antworten>tabelle:notifications",
     "dispoNachrichtenRepository.erinnerungAbsagen>tabelle:notifications",
     "dispoNachrichtenRepository.reagieren>tabelle:notifications",
@@ -214827,7 +214779,6 @@
     "datencenterRepository.unterlageAnfordern>tabelle:tagesbericht_netz_vorschlaege",
     "datencenterRepository.unterlageAnfordern>tabelle:zwilling_fakten",
     "dispoGruppeRepository.reagieren>tabelle:notifications",
-    "dispoGruppeRepository.sendenRoh>tabelle:notifications",
     "dispoNachrichtenRepository.antworten>tabelle:notifications",
     "dispoNachrichtenRepository.erinnerungAbsagen>tabelle:notifications",
     "dispoNachrichtenRepository.reagieren>tabelle:notifications",
@@ -221122,7 +221073,6 @@
     "datencenterRepository.einstellungenSpeichern>tabelle:notifications",
     "datencenterRepository.unterlageAnfordern>tabelle:notifications",
     "dispoGruppeRepository.reagieren>tabelle:notifications",
-    "dispoGruppeRepository.sendenRoh>tabelle:notifications",
     "dispoNachrichtenRepository.antworten>tabelle:notifications",
     "dispoNachrichtenRepository.erinnerungAbsagen>tabelle:notifications",
     "dispoNachrichtenRepository.reagieren>tabelle:notifications",
@@ -221777,7 +221727,6 @@
     "datencenterRepository.einstellungenSpeichern>tabelle:notifications",
     "datencenterRepository.unterlageAnfordern>tabelle:notifications",
     "dispoGruppeRepository.reagieren>tabelle:notifications",
-    "dispoGruppeRepository.sendenRoh>tabelle:notifications",
     "dispoNachrichtenRepository.antworten>tabelle:notifications",
     "dispoNachrichtenRepository.erinnerungAbsagen>tabelle:notifications",
     "dispoNachrichtenRepository.reagieren>tabelle:notifications",
@@ -223658,7 +223607,6 @@
     "datencenterRepository.unterlageAnfordern>tabelle:tagesbericht_netz_vorschlaege",
     "datencenterRepository.unterlageAnfordern>tabelle:zwilling_fakten",
     "dispoGruppeRepository.reagieren>tabelle:notifications",
-    "dispoGruppeRepository.sendenRoh>tabelle:notifications",
     "dispoNachrichtenRepository.antworten>tabelle:notifications",
     "dispoNachrichtenRepository.erinnerungAbsagen>tabelle:notifications",
     "dispoNachrichtenRepository.reagieren>tabelle:notifications",

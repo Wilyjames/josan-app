@@ -2,7 +2,7 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-12-25 22:01.
+Compile le 2026-12-25 22:25.
 
 ## Le compte
 
@@ -535,8 +535,8 @@ aller lire, et le compte ne doit pas monter en silence.
 | 381 | LE CONCEPT SMART ET ASSISTANT PREND TOUTES LES FONCTIONS ; ON DOIT | code | FENSTER-Assistent (Konzept SMART V2) | 3 | — |
 | 382 | LE PLANUNGSASSISTENT ET LE PRÜFASSISTENT ONT CHACUN LEUR SECTION | code | FENSTER-Assistent (Konzept SMART V2) | 1 | — |
 | 383 | UN ASSISTANT ADAPTÉ À CHAQUE PROFIL : LA QUESTION ENTRE AU §14 DU | code | FENSTER-Assistent (Konzept SMART V2) | 1 | — |
-| 384 | LES ONZE QUESTIONS DU CONCEPT SMART ET ASSISTANT SONT TRANCHÉES : LA | code | FENSTER-Assistent (Konzept SMART V2) | 29 | — |
-| 385 | LE CONCEPT SMART ET ASSISTANT (VERSION 2, CLAUSES 380 À 384) S'EXÉCUTE | code | FENSTER-Assistent (Ausfuehrung des Konzepts) | 33 | — |
+| 384 | LES ONZE QUESTIONS DU CONCEPT SMART ET ASSISTANT SONT TRANCHÉES : LA | code | FENSTER-Assistent (Konzept SMART V2) | 30 | — |
+| 385 | LE CONCEPT SMART ET ASSISTANT (VERSION 2, CLAUSES 380 À 384) S'EXÉCUTE | code | FENSTER-Assistent (Ausfuehrung des Konzepts) | 34 | — |
 | 386 | QUAND TOUT EST FINI : COMMIT, PUIS DÉPLOIEMENT SUR LES DEUX MONDES, EN | code | FENSTER-Koordination (Commit und Umschaltung auf beide Welten) | 1 | — |
 | 387 | CETTE FENÊTRE COORDONNE AUSSI LE TRAVAIL DE TOUTES LES AUTRES : TOUT | code | FENSTER-Koordination (diese Fenster koordiniert die anderen) | 9 | — |
 | 388 | PROPRIETAIRE DORT ; LE TRAVAIL CONTINUE JUSQU'À LA FIN SANS LUI. Reçu le | code | — | 1 | — |
@@ -593,7 +593,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 439 | CE QUE LA COORDINATION FAIT MAINTENANT ET TOUT CE QUI RESTE EST CONFIÉ | Revier seul | FENSTER-Koordination (alles Verbleibende den Agenten anvertraut) | 0 | — |
 | 440 | L'IMPORT DE L'EINSATZPLANUNG DANS L'APP S'ADAPTE AU CLASSEUR | code | FENSTER-Import (w440-import: der Import der Einsatzplanung passt sich der Mappe an) | 2 | — |
 | 441 | AU CRAN 140 % LE MENU DE GAUCHE PERD SA TENUE, ET LA LARGEUR DU MENU | code | — | 6 | — |
-| 442 | PARTOUT DANS L'APP, Y COMPRIS « JOSAN DENKT MIT », UN SYSTÈME DE | code | FENSTER-Scroll (scroll442: Standardgroesse und Scrollen ueberall, Josan denkt mit eingeschlossen) | 13 | — |
+| 442 | PARTOUT DANS L'APP, Y COMPRIS « JOSAN DENKT MIT », UN SYSTÈME DE | code | FENSTER-Scroll (scroll442: Standardgroesse und Scrollen ueberall, Josan denkt mit eingeschlossen) | 14 | — |
 | 443 | TOUT EST PREMIUM, ULTRA BEAU ET RAFFINÉ. Reçu le 07.10.2026, dans la | code | FENSTER-Scroll (scroll442: alles premium, ultra schoen, raffiniert) | 4 | — |
 | 444 | LE COMPTE MITARBEITER ET LA DISPO SONT REDESSINÉS, EN VERSION MOBILE | code | FENSTER-Dispo (dispo444 und w444-mitarbeiter: Mitarbeiterkonto und Dispo neu gezeichnet) | 11 | — |
 | 445 | L'APPLICATION EST CONSACRÉE AU SEIGNEUR JÉSUS-CHRIST, LE DIEU DE | code | FENSTER-Koordination (die Widmung, im Kern als Quellkommentar) | 1 | — |
@@ -605,8 +605,8 @@ aller lire, et le compte ne doit pas monter en silence.
 | 451 | POUR TROIS CATÉGORIES DE DOCUMENTS, LEISTUNGSNACHWEIS, CHECKLISTE ET | code | — | 21 | — |
 | 452 | LES TROIS DOCUMENTS (LEISTUNGSNACHWEIS, CHECKLISTE, BAUSTELLENKONTROLLE) | code | — | 14 | — |
 | 453 | LA CHARTE DE L'EXPÉRIENCE : LES AGENTS RECONÇOIVENT L'APP DANS CE | code | — | 2 | — |
-| 454 | LE SYSTÈME DES DOSSIERS EST PROGRAMMÉ EN ENTIER. Reçu le 08.10.2026, | code | — | 20 | — |
-| 455 | TOUT CE QUI MANQUE EST PROGRAMMÉ : LA SEITENABDECKUNG ET LE GATE SWEEP | code | — | 74 | — |
+| 454 | LE SYSTÈME DES DOSSIERS EST PROGRAMMÉ EN ENTIER. Reçu le 08.10.2026, | code | — | 21 | — |
+| 455 | TOUT CE QUI MANQUE EST PROGRAMMÉ : LA SEITENABDECKUNG ET LE GATE SWEEP | code | — | 75 | — |
 | 456 | AUCUN BLOCAGE SUR UNE DÉCISION À PRENDRE : LA COORDINATION TRANCHE | code | — | 15 | — |
 | 457 | RIEN DANS L'APP N'EST LONG À CAUSE DES DONNÉES : UN SYSTÈME DE TAILLE | code | — | 4 | — |
 | 458 | LA FONCTION VOCALE DU JOSAN-ASSISTENT NE FONCTIONNE PAS ET DOIT ÊTRE | code | — | 2 | — |
@@ -625,7 +625,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 471 | LES ROUGES DE LA CHAÎNE 6 SE CORRIGENT ET LA CHAÎNE DÉPLOIE. Reçu le | Revier seul | FENSTER-Koordination (die Roten der Kette 6 werden korrigiert, die Kette deployt) | 0 | — |
 | 472 | LE LOT H (SEITENABDECKUNG) NE FREINE AUCUN DÉPLOIEMENT : ON NE | Revier seul | FENSTER-Koordination (Los H der Seitenabdeckung bremst kein Deployment, es geht in der letzten Kette mit) | 0 | — |
 | 473 | LA SEITENABDECKUNG VA À 100 % : IMPÉRATIF ET OBLIGATOIRE ; LES ÉCRANS | code | FENSTER-Koordination (Los H2: die Seitenabdeckung geht auf 100 %, fehlende Bildschirme entstehen) | 17 | — |
-| 474 | L'APPLICATION EST RESPONSIVE AU TÉLÉPHONE EN MODE VERTICAL. Reçu le | code | FENSTER-Koordination (das Telefon im Hochformat: die App ist responsive) | 18 | — |
+| 474 | L'APPLICATION EST RESPONSIVE AU TÉLÉPHONE EN MODE VERTICAL. Reçu le | code | FENSTER-Koordination (das Telefon im Hochformat: die App ist responsive) | 19 | — |
 | 475 | AU MOMENT DE LA SIGNATURE, LA SAKRA COMME LE BAUÜBERWACHER VOIENT LE | code | FENSTER-Koordination (bei der Unterschrift sehen SAKRA und Bauüberwacher das Dokument; kein Fenster Dokument) | 12 | — |
 | 476 | LA RESPIRATION DU MENU EST ACCEPTÉE TELLE QUELLE, ET LA CHARTE DU | Revier seul | FENSTER-Koordination (die Atmung des Menues ist angenommen, die Charta des Menues geschlossen; kein Fenster Menue) | 0 | — |
 | 477 | LE SYSTÈME DE NOTIFICATION ET LES MIGRATIONS SONT EXAMINÉS ; SI TOUT | code | FENSTER-Koordination (Benachrichtigungssystem und Migrationen pruefen, verbessern wenn noetig) | 27 | — |
@@ -701,7 +701,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 553 | UN CHANGEMENT DE SIGLE NE DEMANDE JAMAIS UNE NOUVELLE CONFIRMATION : CE QUI A ÉTÉ BESTÄTIGT RESTE BESTÄTIGT. Re | code | — | 21 | — |
 | 554 | LA SCHICHT DU MITARBEITER DIT LE STATUT DU MATÉRIEL DU JOUR ET SON UNITÉ ; ET UN RENOMMAGE DE FONCTION NE CHANG | aucune | — | 0 | — |
 | 555 | LE LAGER CALCULE DANS L'UNITÉ DE CHAQUE ARTICLE ET DIT AU LAGERIST CE QUI MANQUE ET CE QUI EST DISPONIBLE ; UN | code | — | 7 | — |
-| 556 | « JOSAN DENKT MIT » STEHT NIE OBEN — AUF KEINEM SCHIRM, IN KEINER ROLLE. Reçu le 01.11.2026. La bande de Josan | code | — | 9 | — |
+| 556 | « JOSAN DENKT MIT » STEHT NIE OBEN — AUF KEINEM SCHIRM, IN KEINER ROLLE. Reçu le 01.11.2026. La bande de Josan | code | — | 10 | — |
 | 557 | L'ACCUEIL EST CHALEUREUX — AU TÉLÉPHONE COMME AU BUREAU, UNE PAGE QUI DONNE ENVIE, PAS UN MUR DE TÂCHES. Reçu l | code | — | 1 | — |
 | 558 | RIEN N'EXISTE POUR LE MITARBEITER AVANT « PLAN SENDEN » ; UN SEUL BOUTON « WOCHENPLAN BESTÄTIGEN », QUI APRÈS U | code | — | 7 | — |
 | 559 | OPUS 5.5 EST PERMIS ; LA CLAUSE 548 EST LEVÉE. Reçu le 06.11.2026. ① Une fenêtre, un agent ou une session de tr | aucune | — | 0 | — |

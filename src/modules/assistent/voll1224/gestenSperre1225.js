@@ -21,7 +21,7 @@ const SPERRE = {
   "lohnabrechnung-da": /\b(?:erstattung\S*|tank\S*|beleg\S*)\b/iu,
   pj_feld: /\b(?:neue[nrs]?|einen)\s+(?:auftrag|projekt)\b/iu,
   kundentermin: /\berinner\S*\b/iu,
-  "nk-schliessen": /\bdoppelt\S*\b/iu,
+  "nk-schliessen": /\bdoppelt\S*\b|^(?:bitte\s+)?mach\S*\s.*\bbericht\b/iu,
   fz_ganz: /\b(?:schaden|spiegel|kratzer)\b.*\b(?:kann|noch|offen)\b/iu,
 };
 /** Darf dieser Geste den Satz nehmen ? */

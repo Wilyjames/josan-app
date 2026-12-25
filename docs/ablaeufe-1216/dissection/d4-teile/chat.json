@@ -1740,7 +1740,7 @@
    "titre_de": "Nachricht an „Alle Mitarbeiter“ senden",
    "appels": [
     "src/modules/chat/components/AlleMitarbeiterKanal.jsx:101",
-    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:205",
+    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:207",
     "src/modules/chat/alleKanal.js:65",
     "src/modules/chat/teamRechte.js:43",
     "src/modules/chat/teamRechte.js:65",
