@@ -4,9 +4,11 @@
 //  Le nombre est celui de la liste commune, groupé par problème (daten/smartDossier.js#wocheFertig) ; la liste n'est pas entière : pas de nombre.
 //  « Fertig » veut dire : plus rien à faire pour toi. Ce qui attend une réponse reste dit.
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import ImZwilling from "../../components/loesen/ImZwilling.jsx";
+import { erledigtAbonnieren, erledigtLesen, schluessel } from "../../components/loesen/erledigt.js";
 import Loesungen from "../../components/loesen/Loesungen.jsx";
+import { werJetzt } from "../../lib/zwilling/loesen/ausfuehren.js";
 import { hin } from "../zwillingNeu/kern/Karten.jsx";
 import { loesenVon } from "../zwillingNeu/kern/loesen1225.js";
 import { sucheVon } from "../zwillingNeu/kern/zeigen.js";
@@ -29,8 +31,10 @@ export default function WegZurNull({ ctx, start = null, entscheidungen = null, o
 /** `bank` : des portes comptées, pour les essais seulement. */
 export function Weg({ ctx, woche, start = null, oeffne = null, sonst = null, bank = {}, tuer }) {
   const { tt, tueren } = ctx, [fertig, setFertig] = useState([]), [auf, setAuf] = useState(start);
+  // la source relue a dit « geprüft » (components/loesen/erledigt.js#beweisLegen) : cette étape n'attend plus rien, même si la liste la porte encore un moment
+  const wer = (bank.tueren && bank.tueren.werJetzt) || werJetzt, lesen = () => fertig.filter((x) => { const e = erledigtLesen(schluessel(x.loesen.ursache, x.loesen.dinge, wer())); return !!e && !!e.beweis && e.beweis.stand === "geprueft"; }).map((x) => x.id).join("\n"), geprueft = new Set(useSyncExternalStore(erledigtAbonnieren, lesen, lesen).split("\n"));
   // réglé ici : seulement CES choses-là ; une nouvelle du même genre arrive, elle est une étape de plus
-  const nr = (x) => (x.loesen ? x.loesen.dinge.map((d) => `${x.id}|${d.id}`) : []), getan = new Set(fertig.flatMap(nr)), durch = (x) => !!x.loesen && nr(x).every((id) => getan.has(id)), offen = woche.schritte.filter((x) => !durch(x)), steht = woche.schritte.length - offen.length, n = offen.length, vorn = offen.slice(0, WEG_VORN), offenId = vorn.some((x) => x.id === auf) ? auf : vorn[0] && vorn[0].id;
+  const nr = (x) => (x.loesen ? x.loesen.dinge.map((d) => `${x.id}|${d.id}`) : []), getan = new Set(fertig.flatMap(nr)), durch = (x) => !!x.loesen && nr(x).every((id) => getan.has(id)), offen = woche.schritte.filter((x) => !durch(x)), steht = woche.schritte.filter((x) => durch(x) && !geprueft.has(x.id)).length, n = offen.length, vorn = offen.slice(0, WEG_VORN), offenId = vorn.some((x) => x.id === auf) ? auf : vorn[0] && vorn[0].id;
   if (!n && !fertig.length && !woche.ganz && (woche.laedt || !woche.fehlt.length)) return sonst;
   const titel = !woche.zaehlt || (!woche.ganz && !n) ? tt("Deine nächsten Schritte") : !woche.ganz ? `${tt("Noch")} ${n} ${tt(n === 1 ? "Schritt für diese Woche" : "Schritte für diese Woche")}` : n ? `${tt("Noch")} ${n}, ${tt("dann ist deine Woche fertig")}` : tt("Diese Woche ist bei dir nichts mehr zu tun");
   const neben = woche.laedt ? tt("Die Liste wird noch gelesen.") : woche.fehlt.length ? `${tt("Nicht gelesen")}: ${woche.fehlt.slice(0, 2).join(", ")}${woche.fehlt.length > 2 ? ` +${woche.fehlt.length - 2}` : ""}` : steht ? `${steht} ${tt("noch nicht bestätigt")}` : "";
