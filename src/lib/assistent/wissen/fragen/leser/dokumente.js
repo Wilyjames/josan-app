@@ -46,7 +46,7 @@ export { imBereichVerwaltung };
 /** Recht 6 : wen ein Eintrag betrifft, mit Namen ; eine Kennung ohne Namen wird nicht gezeigt. */
 const betroffen = (x, e) => { const id = txt(e.maId) || txt(e.ref), m = liste(x.leute).find((y) => txt(y.id) && txt(y.id) === id); return (m && txt(m.name)) || txt(e.maName); };
 const betrifft = (x, e, person) => { const n = betroffen(x, e); return n ? gleicherName(n, person) : txt(person).toLowerCase().split(/\s+/).filter((w) => w.length >= 3).every((w) => txt(e.ref).toLowerCase().includes(w)); };
-const KENNUNG = /^[a-z0-9:_-]*(?:\d|[-_:])[a-z0-9:_-]*$/i;
+const KENNUNG = /^[a-z0-9:_-]*(?:\d|[-_:])[a-z0-9:_-]*$|^[a-z]{2,}[a-z0-9_]*:\S|[|=]/i;   // 25.12 : auch « gx:…|block=4 » ist ein Schlüssel, kein Text
 const vwZeile = (x, e) => { const n = betroffen(x, e), ref = n || (KENNUNG.test(txt(e.ref)) && !/^kw ?\d+$/i.test(txt(e.ref)) ? "" : txt(e.ref)); return verlaufZeile({ ...e, ref: [ref, e.von ? `Urlaub ${datum(e.von)}${e.bis && e.bis !== e.von ? ` bis ${datum(e.bis)}` : ""}` : ""].filter(Boolean).join(", ") }); };
 const VW_THEMA = [[/urlaub/i, "Urlaub"], [/schulung|unterweisung/i, "Schulungen"], [/psa|schutzkleidung|schutzausrüstung/i, "PSA"], [/unterkunft|quartier/i, "Unterkunft"], [/dokument|nachweis|unterlage|papier/i, "Dokumente"]];
 

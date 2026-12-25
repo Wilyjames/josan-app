@@ -106,19 +106,19 @@ export function zielPlanTueren({ repo = hausRepo, verlauf = hausVerlauf, monatZu
     const fremd = gefuellt.some((g) => { const b = s.blocks[g.block], p = liste(b && b.pers)[g.pi]; return !p || (baustelle && normOrt(liste(b.titles)[g.tag]) !== normOrt(baustelle)) || zelleBild(liste(p.perDay)[g.tag]) !== g.bild; });
     return fremd ? nein("geaendert", "An einem der besetzten Posten wurde schon etwas geändert. Es wird nichts zurückgenommen. Sieh bitte im Plan nach.") : null; };
   return {
-    [ZP_TUER.NEHMEN]: async ({ weekTag, baustelle, uhrzeit, tage, zeilen, material = [], adresse = "", betten = [], fahrten = null, senden = null, gesehen, plan = "", von: wer } = {}) => {
+    [ZP_TUER.NEHMEN]: async ({ weekTag, baustelle, uhrzeit, tage, zeilen, kaesten = null, material = [], adresse = "", betten = [], fahrten = null, senden = null, gesehen, plan = "", von: wer } = {}) => {
       if (!txt(weekTag) || !txt(baustelle) || !liste(tage).length || !liste(zeilen).length) return nein("unvollstaendig", "Der Plan ist nicht vollständig. Es wird nichts eingetragen.");
       const w = await (await repo()).readWeek(weekTag, { basis: false });
       if (!w || !Array.isArray(w.blocks)) return nein("nicht_gelesen", NICHT);
       if (wocheBild(w) !== gesehen) return nein("geaendert", GEAENDERT);
       const zu = await monatZu(monate(w, tage)); if (zu) return nein("monat_geschlossen", zu);
       let neu = null, gefuellt = [];
-      const r = await schreiben(weekTag, (s) => { if (wocheBild(s) !== gesehen) return nein("geaendert", GEAENDERT); ({ neu, gefuellt } = einsetzen(s, { baustelle, uhrzeit, tage, zeilen, material, adresse })); return neu == null && !gefuellt.length ? nein("nichts", "Dieser Plan bringt keine Person dazu. Es wird nichts eingetragen.") : s; });
+      const r = await schreiben(weekTag, (s) => { if (wocheBild(s) !== gesehen) return nein("geaendert", GEAENDERT); ({ neu, gefuellt } = einsetzen(s, { baustelle, uhrzeit, tage, zeilen, kaesten, material, adresse })); return neu == null && !gefuellt.length ? nein("nichts", "Dieser Plan bringt keine Person dazu. Es wird nichts eingetragen.") : s; });
       if (!r.ok) return r;
       const n = neu == null ? null : r.woche.blocks[neu], steht = (g) => zelleBild(liste((liste(r.woche.blocks[g.block] && r.woche.blocks[g.block].pers)[g.pi] || {}).perDay)[g.tag]) === g.bild;
       if ((neu != null && (!n || !liste(n.titles).some((t) => txt(t) === txt(baustelle)))) || !gefuellt.every(steht)) return nein(FEHLT.code, FEHLT.text);
       const inhalt = n ? kastenBild(n) : null, weg = { weekTag, baustelle, neu, inhalt, gefuellt, wer }, was = n ? "Die Baustelle" : "Das Team";
-      const offen = zeilen.reduce((s, z) => s + tage.filter((d) => !txt(z.perDay[d] && (z.perDay[d].maId || z.perDay[d].name))).length, 0);
+      const offen = zeilen.reduce((s, z) => s + tage.filter((d) => z.perDay[d] && !txt(z.perDay[d].maId || z.perDay[d].name)).length, 0);
       await verlauf({ ...(n ? { aktion: "schichten_angelegt" } : { aktion: "posten_besetzt" }), ref: weekTag, nachher: baustelle, details: { woche: weekTag, block: n ? neu : gefuellt[0].block, neu: n ? [neu] : [], ...(gefuellt.length ? { gefuellt: gefuellt.length, kaesten: [...new Set([...(n ? [neu] : []), ...gefuellt.map((g) => g.block)])] } : {}), zielPlan: plan, tage, posten: zeilen.length, offen, geplant: geplantAus(tage, zeilen), material: n ? liste(material).length : 0, ueber: "zwilling", freigegebenVon: txt(wer) || null } });
       let reserviert = null;
       if (liste(betten).length) {

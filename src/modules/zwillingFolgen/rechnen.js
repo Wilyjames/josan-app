@@ -102,6 +102,20 @@ export function tageDesGestes(ereignisse) {
   for (const e of ereignisse || []) for (const o of [e, e && e.schicht]) if (o && typeof o === "object") for (const k of ["von", "bis", "datum"]) if (ISO.test(txt(o[k]))) out.add(txt(o[k]));
   return [...out].sort();
 }
+/**
+ * 25.12.2026 (zwilling:dossier_1225, vu au banc) : un profil qui ne voit pas les pièces médicales recevait « Hier fehlt niemand mehr » là où la Chefin voyait une personne gesperrt. Le moteur ne savait pas ce que le
+ * serveur, lui, sait dire par oui ou non. On le lui demande d'avance, sur la même fenêtre que la ville (teile/appstand.js) ; les réponses restent en mémoire. Pas le droit, ou pas de réponse : « nicht gelesen », comme hier.
+ */
+const FRAGE_MS = 5 * 60000; let GEFRAGT = { am: -Infinity, p: null };
+export const nachweiseVergessen = () => { GEFRAGT = { am: -Infinity, p: null }; };
+async function nachweiseFragen() {
+  try {
+    const { schalterAn } = await import("../../lib/schalterKarte.js"); if (schalterAn("zwilling:dossier_1225") !== true) return; const M = await import("../verwaltung/medizinUrteil.js"); if (!M.medizinVerdeckt() || M.medizinGesperrt()) return;
+    if (!GEFRAGT.p || Date.now() - GEFRAGT.am > FRAGE_MS) GEFRAGT = { am: Date.now(), p: (async () => { const [A, SG, D] = await Promise.all([import("../planspielFassung/direkt/teile/appstand.js"), import("../../lib/storage.js"), import("../../lib/dates.js")]), sd = await SG.sGet("app:stammdaten", null), heute = D.berlinTag(new Date());
+      const tage = A.urteilTage(isoPlus(heute, -((new Date(`${heute}T12:00:00Z`).getUTCDay() + 6) % 7))); return M.medizinVorfragen(((sd && sd.mitarbeiter) || []).filter((m) => m && m.id != null).flatMap((m) => tage.map((datum) => ({ maId: String(m.id), datum })))); })() };
+    await GEFRAGT.p;
+  } catch (e) { GEFRAGT = { am: -Infinity, p: null }; console.warn("[folgen] Nachweise nicht gefragt", e && e.message); }
+}
 /** T2 lot 20 (vu au banc le 24.12) — L'ÉTAT D'AUJOURD'HUI, PAS CELUI DE LA DERNIÈRE VISITE. `appStand()` est vivant sur le Wochenplan ; ailleurs il garde les semaines du dernier passage, et une ligne
  *  jugeait un plan déjà changé. Hors du Wochenplan : relu par le chemin de l'app (v2WocheLaden, lecture pure), une fois pour toutes les lignes de l'écran. Illisible : l'état d'avant. */
 const FRISCH_MS = 20000; let FRISCH = { am: -Infinity, p: null };
@@ -139,7 +153,7 @@ async function rechnenJetzt(ereignisse, { jetzt = Date.now(), standVon = null, w
     import("../planspiel1215/host/plan1222/simkern/index.js"), import("../planspielFassung/direkt/faelle/tuevLuecke.js"),
     import("../planspiel1215/lesen/ablaeufeKatalog1217.gen.json"), import("../../lib/v2Zufuhr.js"), import("../planspielFassung/direkt/teile/motoren.js")]);
   if (!standVon && wocheLaden) await wocheHolen(() => { const x = AS.appStand(); return !!(x && Array.isArray(x.weeks)); }, wocheLaden);
-  if (!standVon) { try { await ZF.v2ZusatzLaden({ an: () => true, sofort: true }); } catch (e) { console.warn("[folgen] Zusatz nicht gelesen", e); } }
+  if (!standVon) { try { await nachweiseFragen(); await ZF.v2ZusatzLaden({ an: () => true, sofort: true }); } catch (e) { console.warn("[folgen] Zusatz nicht gelesen", e); } }
   const roh = standVon ? standVon() : await standHeute(AS, ZF.v2WocheLaden);
   if (!roh || !Array.isArray(roh.weeks)) return null;
   const weit = standVon && !fernLaden ? roh : await mitFernenWochen(roh, ereignisse, { laden: fernLaden, heute: new Date(jetzt) });
@@ -153,7 +167,7 @@ async function rechnenJetzt(ereignisse, { jetzt = Date.now(), standVon = null, w
 /** « Material ausgeben » : l'état que l'app a lu (stock, mouvements, semaines — celle du jour visé comprise) et ses outils, passés au juge (material.js). Pas lu : null. */
 export async function materialRechnen(ausgabe, { standVon = null, werkzeugeVon = null, fernLaden = null, jetzt = Date.now() } = {}) {
   const [AS, ZF, WT, MA] = await Promise.all([import("../v2/anschluss/appStand.js"), import("../../lib/v2Zufuhr.js"), import("../v2/anschluss/werkzeugTor.js"), import("./material.js")]);
-  if (!standVon) { try { await ZF.v2ZusatzLaden({ an: () => true, sofort: true }); } catch (e) { console.warn("[folgen] Zusatz nicht gelesen", e); } }
+  if (!standVon) { try { await nachweiseFragen(); await ZF.v2ZusatzLaden({ an: () => true, sofort: true }); } catch (e) { console.warn("[folgen] Zusatz nicht gelesen", e); } }
   const roh = standVon ? standVon() : await standHeute(AS, ZF.v2WocheLaden);
   if (!roh || !Array.isArray(roh.weeks)) return null;
   const weit = standVon && !fernLaden ? roh : await mitFernenWochen(roh, [{ datum: ausgabe && ausgabe.datum }], { laden: fernLaden, heute: new Date(jetzt) });
@@ -177,7 +191,7 @@ async function nachherRechnen(roh, { woche, alt, neu, ohne = [] }, offeneIds, je
 /** L'état que l'app a lu, avec ses véhicules, lits et trajets. Pas lu : null. */
 export async function standLesen(standVon) {
   const [AS, ZF] = await Promise.all([import("../v2/anschluss/appStand.js"), import("../../lib/v2Zufuhr.js")]);
-  if (!standVon) { try { await ZF.v2ZusatzLaden({ an: () => true, sofort: true }); } catch (e) { console.warn("[folgen] Zusatz nicht gelesen", e); } }
+  if (!standVon) { try { await nachweiseFragen(); await ZF.v2ZusatzLaden({ an: () => true, sofort: true }); } catch (e) { console.warn("[folgen] Zusatz nicht gelesen", e); } }
   const roh = standVon ? standVon() : await standHeute(AS, ZF.v2WocheLaden);
   return roh && Array.isArray(roh.weeks) ? roh : null;
 }
