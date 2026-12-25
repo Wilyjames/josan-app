@@ -6,7 +6,7 @@
 //  Pas lu n'est pas « rien » : c'est dit, et rien ne part. L'échelle d'autonomie reste devant : sous sa Stufe, Josan prépare seulement.
 //  Le plan : Josan passe la phrase au Planungsassistent (planenSmart), qui calcule, montre et demande le oui ; pas de second moteur ici.
 // ============================================================
-import { einmalLesen } from "./fehltKnopf1225.js"; import { gehoertIhm } from "./voll1224/gestenSperre1225.js"; import { ausNebensatz } from "./ausNebensatz1225.js"; import { ersatzFragen } from "./voll1224/planWorte.js";
+import { nurMitKonto } from "./voll1224/kontoDa1225.js"; import { einmalLesen } from "./fehltKnopf1225.js"; import { gehoertIhm } from "./voll1224/gestenSperre1225.js"; import { ausNebensatz } from "./ausNebensatz1225.js"; import { ersatzFragen } from "./voll1224/planWorte.js";
 import { dasMerken, dasBekannt } from "../../lib/assistent/dasBezug1224.js";
 import { kontoHandelnAn } from "./handelnKonto.js";
 import { personenImSatz, wocheFinden } from "./handelnEmpfaenger.js";
@@ -138,13 +138,17 @@ async function fristLesen(o) {
   return { zeilen: [["Aufgabe", t.titel], ["Bisher", alt ? anzeigeTag(alt) : "ohne Frist"], ["Neu", anzeigeTag(bis)]], schritt: { porte: BUERO_TUER.FRIST, args: { id: t.id, bis, vorher: t.deadline || null, profil: ich }, text: `Die Frist auf den ${anzeigeTag(bis)} setzen` } };
 }
 
-const FRAGEN = /^(?:bitte\s+)?frage?\s+(?:bitte\s+)?(?:mal\s+)?(?:(?:bei\s+)?(?:der|die|das|den|dem|beim|im|in\s+der)\s+)?(\S+(?:\s+\S+)?)(?::\s*|,\s*)(.+)$/iu;
+const FRAGEN = /^(?:bitte\s+)?frage?\s+(?:bitte\s+)?(?:mal\s+)?(?:(?:bei\s+)?(?:der|die|das|den|dem|beim|im|in\s+der)\s+)?(\S+(?:\s+\S+)?)(?:\s+für\s+mich)?(?::\s*|,\s*)(.+)$/iu;
 /** « Frag die Einsatzleitung nach den fehlenden Bestätigungen » : la même question, dite sans deux-points. */
 const FRAG_NACH = /^(?:bitte\s+)?frage?\s+(?:bitte\s+)?(?:mal\s+)?(?:(?:bei\s+)?(?:der|die|das|den|dem|beim|im|in\s+der)\s+)?(\S+(?:\s+\S+)?)\s+(?:nach|wegen)\s+([^:?]+?)[.!]*$/iu;
+/** « Frag die Verwaltung für mich » : die Abteilung steht, die Frage fehlt noch. */
+const FRAG_LEER = /^(?:bitte\s+)?frage?\s+(?:bitte\s+)?(?:mal\s+)?(?:(?:bei\s+)?(?:der|die|das|den|dem|beim|im)\s+)?(\S+)(?:\s+(?:für\s+mich|mal|bitte|etwas|was))*[.!]*$/iu;
+const nurAbteilung = (s) => { const m = FRAG_LEER.exec(s); return m ? abteilungIm(m[1]) : null; };
 const fragTeile = (s) => { const m = FRAGEN.exec(s); if (m && abteilungIm(m[1])) return m; const n = FRAG_NACH.exec(s); return n && abteilungIm(n[1]) ? [n[0], n[1], `Wie steht es mit ${txt(n[2])}?`] : m; };
 async function fragenLesen(o) {
   const m = fragTeile(o.satz); const an = m ? abteilungIm(m[1]) : null;
-  if (!m || !an) return { halt: "Zum Beispiel: Frag die Lohnbuchhaltung: Sind alle Zeiten der KW 51 da?" };
+  const leer = nurAbteilung(o.satz); if ((!m || !an) && leer) return { zeilen: [["An", DROLE_LABEL[leer]], ["Frage", "fehlt"]], halt: `Was möchtest du fragen? Zum Beispiel: Frag die ${DROLE_LABEL[leer]}: Sind alle Zeiten der KW 51 da?` };
+  if (!m || !an) return { halt: "Welche Abteilung, und welche Frage? Es fehlt die Abteilung. Zum Beispiel: Frag die Lohnbuchhaltung: Sind alle Zeiten der KW 51 da?" };
   if (an === o.kontext.drole) return { halt: "Das ist dein eigenes Profil." };
   const { josanRelaisAn } = await import("../smart/relaisRepository.js"); if (!josanRelaisAn()) return { halt: "Fragen an andere Abteilungen sind auf diesem Server noch nicht eingeschaltet." };
   const frage = txt(m[2]); const satz = frage[0].toUpperCase() + frage.slice(1);
@@ -160,9 +164,12 @@ export async function fahrzeugLesen(roh) {
   const zeilen = [...(personen.length === 1 ? [["Person", personen[0].name]] : []), ...(f.length === 1 ? [["Fahrzeug", fahrzeugWort(f[0])]] : []), ...(wann ? [["Zeitraum", !wann.bis ? `ab ${anzeigeTag(wann.von)}, bis auf Weiteres` : wann.von === wann.bis ? anzeigeTag(wann.von) : `${anzeigeTag(wann.von)} bis ${anzeigeTag(wann.bis)}`]] : [])];
   if (mehrdeutig.length) return { halt: homonym(mehrdeutig), zeilen };
   if (f.length > 1) return { halt: `Mehrere Fahrzeuge passen: ${f.slice(0, 5).map(fahrzeugWort).join(" · ")}. Nenn bitte das Kennzeichen.`, zeilen };
+  if (personen.length === 1 && personen[0].maId && !f.length) {   // A5 25.12 : ohne Führerschein hilft kein Fahrzeug, das steht da, bevor jemand eins aussucht
+    const { fuehrerscheinSperrTextFuerZeitraum: sperre } = await import("../fuhrpark/logic.js"), t = berlinTag(o.jetzt), ohne = q.fuehrerscheine ? sperre(q.fuehrerscheine[personen[0].maId], personen[0].name, wann ? wann.von : t, wann ? wann.bis : t) : null; if (ohne) return { halt: ohne, zeilen };
+  }
   if (personen.length !== 1 || !personen[0].maId || f.length !== 1 || !wann) {   // seulement ce qui manque, avec une phrase qui reprend ce qui est déjà dit
-    const fehlt = [personen.length !== 1 || !personen[0].maId ? "eine Person" : "", f.length !== 1 ? "ein Fahrzeug" : "", !wann ? "den Zeitraum" : ""].filter(Boolean); const neu = personen.length ? null : werIstNeu(o.satz);
-    return { halt: `${neu ? `${neu} ` : ""}Wily braucht ${fehlt.length > 1 ? `${fehlt.slice(0, -1).join(", ")} und ${fehlt.at(-1)}` : fehlt[0]}. Zum Beispiel: Weise ${personen.length === 1 ? personen[0].name : "Max Muster"} das Fahrzeug ${f.length === 1 ? txt(f[0].kennzeichen) || fahrzeugWort(f[0]) : "B-AB 123"} zu, von Montag bis Freitag`, zeilen };
+    const fehlt = [personen.length !== 1 || !personen[0].maId ? "eine Person" : "", f.length !== 1 ? "ein Fahrzeug" : "", !wann ? "den Zeitraum" : ""].filter(Boolean); const neu = personen.length ? null : werIstNeu(o.satz), zu = (x) => !!wann && (q.zuordnungen || []).some((z) => z && !z.deletedAt && z.fahrzeugId === x.id && txt(z.von).slice(0, 10) <= wann.bis && (!z.bis || txt(z.bis).slice(0, 10) >= wann.von)), wahl = f.length || personen.length !== 1 || !wann ? [] : q.fahrzeuge.filter((x) => x && !x.deletedAt && txt(x.kennzeichen) && !zu(x)).map((x) => txt(x.kennzeichen));
+    return { halt: `${neu ? `${neu} ` : ""}Wily braucht ${fehlt.length > 1 ? `${fehlt.slice(0, -1).join(", ")} und ${fehlt.at(-1)}` : fehlt[0]}. Zum Beispiel: Weise ${personen.length === 1 ? personen[0].name : "Max Muster"} das Fahrzeug ${f.length === 1 ? txt(f[0].kennzeichen) || fahrzeugWort(f[0]) : "B-AB 123"} zu, von Montag bis Freitag`, zeilen: wahl.length ? [...zeilen, ["Noch ohne Fahrer", wahl.length > 8 ? `${wahl.slice(0, 8).join(" · ")} · und ${wahl.length - 8} weitere` : wahl.join(" · ")]] : zeilen };
   }
   const { zuordnungPeriodeFehler, fuehrerscheinSperrTextFuerZeitraum, fahrzeugNutzungssperre, fahrzeugWarnung } = await import("../fuhrpark/logic.js");
   // Les mêmes règles que la porte, dites avant le oui ; la porte les rejoue sur l'état du moment.
@@ -199,8 +206,8 @@ async function besatzungLesen(o) {
     return nachrichten(alle.flatMap((f) => leute(f).map((x) => ({ name: txt(x.name), maId: txt(x.maId), text: fuer(f) }))), { ...o, zeilen: [["Tag", anzeigeTag(p.von)], ["Autos", String(alle.length)]], mitText: false });
   }
   if (!personen.length && !l.length) return { halt: "Nenn eine Person aus dem Auto oder die Baustelle. Zum Beispiel: Informiere die Besatzung von Max Muster am Montag: Treffpunkt ist um 5 Uhr" };
-  if (!l.length) return { halt: "Für diesen Tag steht keine Fahrgemeinschaft im Plan." };
-  if (l.length > 1 && (!p || tag(l[1]) === tag(l[0]) || p.von !== p.bis)) return { halt: `Mehrere Autos passen: ${l.slice(0, 4).map((f) => `${anzeigeTag(tag(f))}, ${txt((f.fahrer || {}).name) || "Fahrer offen"}`).join(" · ")}. Nenn bitte den Tag und eine Person.` };
+  if (!l.length) { const naechste = q.filter((f) => f && !f.deletedAt && ["Bestätigt", "Problem", "Änderung erforderlich"].includes(f.status || "Bestätigt") && tag(f) >= heute).sort((a, b) => tag(a).localeCompare(tag(b))).slice(0, 4), wer = personen.map((x) => x.name).join(" und "); return { halt: `${wer ? `${wer} ${personen.length > 1 ? "sitzen" : "sitzt"} ${p ? (p.von === p.bis ? `am ${anzeigeTag(p.von)}` : "in dieser Zeit") : "ab heute"} in keinem Auto.` : "Für diesen Tag steht keine Fahrgemeinschaft im Plan."}${naechste.length ? ` Eingetragen sind: ${naechste.map((f) => `${anzeigeTag(tag(f))}, ${txt((f.fahrer || {}).name) || "Fahrer offen"}`).join(" · ")}.` : " Ab heute ist noch keine Fahrt eingetragen."}` }; }
+  if (l.length > 1 && (!p || tag(l[1]) === tag(l[0]) || p.von !== p.bis)) return { halt: `Mehrere Autos passen: ${l.slice(0, 4).map((f) => `${anzeigeTag(tag(f))}, ${txt((f.fahrer || {}).name) || "Fahrer offen"}`).join(" · ")}. Nenn bitte den Tag und eine Person.`, ...(eigen ? { zeilen: [["Nachricht", eigen]] } : {}) };
   const f = l[0]; const standard = [`Deine Fahrt am ${anzeigeTag(tag(f))} nach ${txt(f.baustelle)}`, f.abfahrtZeit ? `Abfahrt ${txt(f.abfahrtZeit)} Uhr` : "", f.treffpunkt ? `Treffpunkt ${txt(f.treffpunkt)}` : "", (f.fahrer || {}).name ? `Fahrer ${txt(f.fahrer.name)}` : ""].filter(Boolean).join(", ");
   return nachrichten(leute(f).map((x) => ({ name: txt(x.name), maId: txt(x.maId), text: eigen || standard })), { ...o, zeilen: [["Fahrt", `${anzeigeTag(tag(f))}, ${txt(f.baustelle)}`]] });
 }
@@ -238,7 +245,7 @@ const GESTEN = Object.freeze([
   { id: "aufgabe", titel: "Aufgabe zuweisen", auftrag: "aufgabe-zuweisen", ansichten: ["todos"], re: AUFGABE, passt: (s) => !/^(?:bitte\s+)?gib\S*\b[^:]*\bzurück\b|^(?:bitte\s+)?\S+\s+(?:mir|für\s+mich)\s+(?:bitte\s+)?(?:eine?\s+)?(?:neue\s+)?aufgabe\b|\baufgabe\s+zum\s+befund\b[^:]*$|\baus\s+dem\s+befund\b/iu.test(s), lesen: aufgabeLesen },
   { id: "frist", titel: "Aufgabe verschieben", auftrag: "aufgabe-zuweisen", ansichten: ["todos"], re: /^(?:bitte\s+)?verschieb\S*\s+(?:die\s+|eine\s+)?aufgabe\b/iu, lesen: fristLesen },
   { id: "frist-das", titel: "Aufgabe verschieben", auftrag: "aufgabe-zuweisen", ansichten: ["todos"], re: FRIST_DAS, passt: () => !!dasBekannt(), lesen: (o) => { const m = FRIST_DAS.exec(o.satz), t = dasBekannt(); return m && t ? fristLesen({ ...o, satz: `Verschieb die Aufgabe ${t} auf ${m[1]}` }) : { halt: "Welche Aufgabe meinst du? Zum Beispiel: Verschieb die Aufgabe „Vertrag prüfen“ auf Freitag." }; } },   // Z0 24.12 (COORD) : « das » = die eine Aufgabe, die das Gespräch gerade genannt hat ; sonst greift diese Zeile nicht
-  { id: "fragen", titel: "Andere Abteilung fragen", auftrag: "nachricht-senden", ansichten: null, re: /^(?:bitte\s+)?frage?\b.*\babteilung\b|^(?:bitte\s+)?frage?\s+(?:bitte\s+)?(?:die|den|das|bei|beim|im)\b/iu, passt: (s) => /\bandere\s+abteilung\b/iu.test(s) || !!(fragTeile(s) && abteilungIm(fragTeile(s)[1])), lesen: fragenLesen },
+  { id: "fragen", titel: "Andere Abteilung fragen", auftrag: "nachricht-senden", ansichten: null, re: /^(?:bitte\s+)?frage?\b.*\babteilung\b|^(?:bitte\s+)?frage?\s+(?:bitte\s+)?(?:die|den|das|bei|beim|im)\b/iu, passt: (s) => /\bandere\s+abteilung\b/iu.test(s) || !!nurAbteilung(s) || !!(fragTeile(s) && abteilungIm(fragTeile(s)[1])), lesen: fragenLesen },
   { id: "fahrzeug", titel: "Fahrzeug zuweisen", auftrag: "fahrzeug-zuweisen", ansichten: ["fzzuord", "fzliste"], recht: ["fuhrpark"], re: FAHRZEUG_GEBEN, passt: fahrzeugGeben, lesen: mitQuelle("r_fuhrpark", fahrzeugLesen) },
   { id: "rueckgabe", titel: "Rückgabe anmahnen", auftrag: "erinnern", ansichten: ["matverfolgung", "material"], recht: ["material"], re: /^(?:bitte\s+)?(?:mahne|erinnere|fordere)\b.*\brückgaben?\b/iu, lesen: mitQuelle("r_material", rueckgabeLesen) },
   { id: "besatzung", titel: "Besatzung informieren", auftrag: "nachricht-senden", ansichten: ["fahrgemeinschaft"], recht: ["fahrgemeinschaft"], re: /^(?:bitte\s+)?(?:informiere?|benachrichtige?|schick\S*|sag\S*|schreib\S*)\b.*\b(?:besatzung|mitfahrern?|fahrgemeinschaft)\b/iu, passt: (s) => !/\bzwischen(?:stopp|halt)\b/iu.test(s) && !/,\s*(?:wann|wo|um\s+wie\s+viel\s+uhr)\s+(?:er|sie|es|die\s+fahrt)\b[^:]*$/iu.test(s), lesen: mitQuelle("r_fahrgemeinschaften", besatzungLesen) },
@@ -325,7 +332,7 @@ export async function bueroLesen(befehl, { welt = null, kontext = null, jetzt = 
   if (r.weiter) return { ...befehl, blockiert: true, entwurf, pruefungen, antwort: r.weiter };
   const schritte = r.schritte || (r.schritt ? [r.schritt] : []);
   if (r.halt || !schritte.length) return { ...befehl, blockiert: true, entwurf, pruefungen };
-  return { ...befehl, blockiert: false, entwurf, pruefungen, auftrag: { ...befehl.auftrag, schritte, vorschau: [...schritte.map((x) => x.text), VERLAUF] } };
+  return nurMitKonto({ ...befehl, blockiert: false, entwurf, pruefungen, auftrag: { ...befehl.auftrag, schritte, vorschau: [...schritte.map((x) => x.text), VERLAUF] } }, { welt, ...(lesen && lesen.konto ? { konto: lesen.konto } : {}) });   // 25.12. : wer kein Konto hat, liest nichts
 }
 const STANDARD_LESEN = Object.freeze({ ...LESEN_MEHR, ...LESEN_DRITTE, ...HAUS_LESEN, ...PROJEKT_LESEN, ...GELD_LESEN, ...MA_LESEN, ...RESSOURCEN_LESEN,
   ohneKonto: async (ids = []) => {   // d'abord la règle de l'envoi lui-même (20261223306000), pour qui a le droit d'envoyer ; sinon la lecture d'hier, avec le droit du plan

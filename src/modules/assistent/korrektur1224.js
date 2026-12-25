@@ -8,11 +8,11 @@
 // ============================================================
 import { planAlltag } from "./voll1224/planAlltag1225.js"; import { txt, klein, datumZahlen, maVon, orteIm, TAGWORT } from "./handelnBueroHilfe.js"; import { personenImSatz } from "./handelnEmpfaenger.js"; import { ersatzFragen } from "./voll1224/planWorte.js"; import { notfallJetzt } from "./unterwegsUnfall.js";
 
-const BEGINN = /^(?:nein|nee|nö|doch|halt|stopp|moment|ach|oh|quatsch|falsch|sorry|korrektur|korrigier\S*|änder\S*|ich\s+mein(?:e|te)|lieber|besser|sondern|stattdessen|mach\s+(?:daraus|es)|es\s+(?:ist|war))(?![\p{L}])[\s,.:!-]*/iu;
+export const BEGINN = /^(?:nein|nee|nö|doch|halt|stopp|moment|ach|oh|quatsch|falsch|sorry|korrektur|korrigier\S*|änder\S*|ich\s+mein(?:e|te)|lieber|besser|sondern|stattdessen|mach\s+(?:daraus|es)|es\s+(?:ist|war))(?![\p{L}])[\s,.:!-]*/iu;
 /** MA-3 25.12 : « Warum möchtest du tauschen? » stand offen, « hab strom schlag gekriegt » wurde der Grund des Tauschs. Ein Verletzter, das Ende der Arbeit oder ein Satz über Wily ist nie die fehlende Angabe einer Karte. */
-const EIGEN = /^es\s+gab\s+einen\s+unfall\b|^(?:du\s+)?verstehst\s+(?:mich|das|es)\b|^(?:rede|sprich)\s+|^(?:ich\s+)?(?:mache?\s+)?feierabend\b|^(?:ich\s+)?bin\s+(?:da|fertig|vor\s+ort)$/iu;
+export const EIGEN = /^es\s+gab\s+einen\s+unfall\b|^(?:du\s+)?verstehst\s+(?:mich|das|es)\b|^(?:rede|sprich)\s+|^(?:ich\s+)?(?:mache?\s+)?feierabend\b|^(?:ich\s+)?bin\s+(?:da|fertig|vor\s+ort)$/iu;
 /** Eine Frage ist nie die Antwort auf die Frage der Karte : « wie viele stunden hatte ich letzte woche » stand als « Was nicht stimmt » in einer Karte, bereit zum Senden. */
-const FRAGT = /\?\s*$|^(?:wie|wo|wann|wer|wen|wem|wohin|warum|wieso|welche[rnsm]?|wieviel\S*|muss\s+ich|darf\s+ich|kann\s+ich|habe?\s+ich|bin\s+ich|zeig\S*|schick\S*|schreib\S*|sag|frag)(?![\p{L}])/iu;
+export const FRAGT = /\?\s*$|^(?:wie|wo|wann|wer|wen|wem|wohin|warum|wieso|welche[rnsm]?|wieviel\S*|muss\s+ich|darf\s+ich|kann\s+ich|habe?\s+ich|bin\s+ich|zeig\S*|schick\S*|schreib\S*|sag|frag)(?![\p{L}])/iu;
 const WEG = /^(?:lass(?:\s+(?:es|das))?|abbrechen|brich\s+ab|vergiss\s+(?:es|das)|nicht\s+(?:senden|machen|ausführen)|doch\s+nicht|gar\s+nicht)(?:\s+bitte)?$/iu;
 const FUELL = /(^|\s)(?:am|um|für|an|bei|in|auf|mit|von|vom|den|der|dem|das|die|erst|schon|bitte|es|ist|soll|sollte|sein|und|doch|lieber|besser|natürlich|uhr|einen?|nur|statt|dessen|sondern|war|gemeint|nach|zum|zur|ab|bis|nicht|ich|meine|meinte|euro|baustelle|sind)(?=$|\s)/giu;
 const HM = "\\d{1,2}(?:[:.][0-5]\\d)?";
@@ -47,7 +47,8 @@ export function korrigiert(q, x, { welt = null } = {}) {
   if (auch && !gesagt && !b.blockiert) { const leute = leuteVon(welt), P = personenImSatz(auch[1], leute), alt0 = zerlegen((b.buero && b.buero.satz) || (x.text || "")), da = personenImSatz(alt0.kopf, leute).personen.map((p) => ({ p, w: alsWort(alt0.kopf, p.name) })).filter((e) => e.w).sort((u, v) => alt0.kopf.search(wortRe(u.w)) - alt0.kopf.search(wortRe(v.w)));
     const nur = P.personen.length === 1 && !P.mehrdeutig.length && !txt([P.personen[0].name, ...P.personen[0].name.split(/\s+/)].reduce((t, w) => t.replace(wortRe(w), "$1"), auch[1])).replace(/[,.\s]+/gu, "");
     if (nur && da.length && !da.some((e) => e.p.name === P.personen[0].name)) return { satz: fuegen({ ...alt0, kopf: alt0.kopf.replace(wortRe(da[0].w), (_, v) => `${v}${da[0].p.name} und ${P.personen[0].name}`) }) }; }
-  const frage = b.blockiert ? txt(((b.pruefungen || []).filter((p) => p && !p.laeuft && /\?/u.test(txt(p.text))).at(-1) || {}).text) : ""; if (!gesagt && !frage) return null;
+  const frage = b.blockiert ? txt(((b.pruefungen || []).filter((p) => p && !p.laeuft && /\?/u.test(txt(p.text))).at(-1) || {}).text) : ""; const dazu = !b.blockiert && !!b.auftrag && r.split(/\s+/u).length < 6 && /^(?:nur\s+|erst\s+)?(?:bis|ab|vom|am|um)\s/iu.test(r);   // A5 25.12 : « ich bin krank », dann « bis freitag » : derselbe Auftrag, genauer gesagt
+  if (!gesagt && !frage && !dazu) return null;
   const alt = zerlegen((b.buero && b.buero.satz) || (x.text || "")), neu = { ...alt }; if (!alt.kopf) return null; let rest = r;
   const nr = /(?:^|\s)Nummer\s+\d/u.test(frage) ? /^(?:die\s+)?(?:(?:nummer|nr\.?)\s*)?(\d{1,2})$/iu.exec(r) : null, blatt = /^Welcher\s+Scan\b/u.test(frage) && /^\S.*\.(?:pdf|jpe?g|png|heic|tiff?)$/iu.test(r);   // « Nummer 2 », ou le nom du fichier : le choix dans la liste montrée
   if (nr || blatt) { const wort = nr ? `, Nummer ${nr[1]}` : ` ${r}`, NR = /,?\s*\bNummer\s*\d{1,2}\b/iu, wo = neu.text && nr ? "text" : "kopf"; neu[wo] = `${nr ? neu[wo].replace(NR, "") : neu[wo]}${wort}`; return { satz: fuegen(neu) }; }
@@ -74,6 +75,8 @@ export function korrigiert(q, x, { welt = null } = {}) {
 function tagSetzen(neu, d) {
   const vor = klein(d[2] || ""), tag = d[3]; const P = new RegExp(`(\\bvo[nm]\\s+)(${TAGWORT})(\\s+bis\\s+(?:zum\\s+)?)(${TAGWORT})`, "iu");
   if (P.test(neu.kopf)) { neu.kopf = neu.kopf.replace(P, (_, a, v, m, b) => (/^bis/.test(vor) ? `${a}${v}${m}${tag}` : /^(?:ab|vo[nm])/.test(vor) ? `${a}${tag}${m}${b}` : mitAm(tag))); return; }
+  const da = TAG.exec(neu.kopf), alsBis = da && /^bis/iu.test(da[2] || "");   // A5 25.12 : « krank heute », dann « bis Sonntag » ; « Urlaub bis 6.1. », dann « ab Montag » : daraus wird ein Zeitraum
+  if (da && (alsBis ? /^(?:ab|vo[nm])/ : /^bis/).test(vor)) { neu.kopf = neu.kopf.replace(TAG, (_, r) => `${r}${alsBis ? `von ${tag} bis ${da[3]}` : `von ${da[3]} bis ${tag}`}`); return; }
   if (TAG.test(neu.kopf)) { neu.kopf = neu.kopf.replace(TAG, (_, r, a) => { const bis = /^bis/iu.test(a || ""); return `${r}${bis ? `bis ${tag}` : /^bis/.test(vor) ? `${txt(a || "")} ${tag}`.trim() : mitAm(tag)}`; }); return; }
   neu.kopf += ` ${/^(?:bis|ab)/.test(vor) ? `${txt(vor)} ${tag}` : mitAm(tag)}`;
 }
