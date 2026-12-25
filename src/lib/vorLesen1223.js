@@ -18,6 +18,8 @@
 //  · Une demande lancée d'avance et que l'app n'a pas faite est oubliée et n'est plus lancée.
 //  · Un autre compte, la déconnexion : la fenêtre se vide, la liste de l'autre n'est pas jouée.
 //  Z1 · 24.12.2026 : la liste s'arrêtait à 24 demandes, le démarrage en fait une quarantaine : la fin partait encore en une ou deux vagues de plus. 48 maintenant.
+//  MA-TELEFON 25.12.2026 : une ouverture courte (regarder, fermer) ne retenait rien — la liste attendait 1,5 s de silence. Elle se range maintenant au fil de l'eau et à la fermeture ;
+//  tant que le démarrage n'est pas fini, ce qui a été lancé d'avance et pas encore demandé y reste : une ouverture courte ne raccourcit pas la liste.
 //  Et elle part dès que la session est là, si CET appareil a lu la clé « an » la dernière fois (data/vorLesenKarte1223.js#vorLesenVorKarte), sans attendre la carte (84 Ko).
 // ============================================================
 import { leseFensterAuf, leseSchluessel } from "../modules/planspielFassung/direkt/leseFenster.js";
@@ -65,18 +67,20 @@ export function vorLesenStarten(client, konto, { rolle = letzteRolleLesen(), hoe
     } catch { /* noter ne casse jamais une lecture */ }
     return lesen(u, o);
   };
+  const alteListe = [];   // celle de la dernière fois, relue plus bas
   const ablegen = () => {
     const liste = []; let n = 0;
-    for (const e of gesehen.values()) { n += e.u.length + (e.b || "").length; if (n > ZEICHEN_HOECHSTENS) break; liste.push(e); }
+    for (const e of [...gesehen.values(), ...(merkt ? alteListe.filter((x) => !gesehen.has(x.k)).map((x) => x.e) : [])].slice(0, HOECHSTENS)) { n += e.u.length + (e.b || "").length; if (n > ZEICHEN_HOECHSTENS) break; liste.push(e); }
     try { if (liste.length) speicher.setItem(VORLESEN_ABLAGE, JSON.stringify({ v: 1, konto, liste, nie: [...nie].slice(-NIE_HOECHSTENS) })); } catch { /* mémoire pleine : comme hier */ }
   };
-  let ablage = null; const spaeterAblegen = () => { clearTimeout(ablage); ablage = uhr(() => { if (merkt) ablegen(); }, ABLEGEN_NACH_MS); };   // l'app peut être fermée avant la fin du démarrage
+  let ablage = null; const jetztAblegen = () => { if (merkt && gesehen.size) ablegen(); }, spaeterAblegen = () => { if (ablage == null) ablage = uhr(() => { ablage = null; jetztAblegen(); }, ABLEGEN_NACH_MS); };   // l'app peut être fermée avant la fin du démarrage
+  const beimGehen = () => { if (document.visibilityState !== "visible") jetztAblegen(); }; if (typeof document !== "undefined") document.addEventListener("visibilitychange", beimGehen); if (typeof window !== "undefined" && window.addEventListener) window.addEventListener("pagehide", jetztAblegen);
   rest.fetch = notieren;
-  const liste = [];
+  const liste = alteListe;
   for (const e of mein.liste.slice(0, HOECHSTENS)) try {
     if (!e || typeof e.u !== "string" || !e.u.startsWith("/") || PORTE.test(e.u) || !/^(GET|POST)$/.test(e.m)) continue;
     const u = wurzel + e.u, o = { method: e.m, headers: Object.fromEntries(e.h || []), ...(e.b ? { body: e.b } : {}) }, k = leseSchluessel(u, o, MA_LESER);
-    if (k && !nie.has(kurz(k))) liste.push({ k, u, o, sofort: SOFORT.test(e.u) });   // null : plus une lecture reconnue → jamais lancée d'ici
+    if (k && !nie.has(kurz(k))) liste.push({ e, k, u, o, sofort: SOFORT.test(e.u) });   // null : plus une lecture reconnue → jamais lancée d'ici
   } catch { /* une entrée illisible ne retient pas les autres */ }
   const spielen = (l) => { if (offen) for (const e of l) if (!gesehen.has(e.k)) { gespielt.set(e.k, 1); Promise.resolve(lesen(e.u, e.o)).catch(() => {}); } };
   let hoert = false; try { const z = kanal(); hoert = !!z && z.status === "SUBSCRIBED"; } catch { /* pas de canal */ }
@@ -87,7 +91,7 @@ export function vorLesenStarten(client, konto, { rolle = letzteRolleLesen(), hoe
   if (!hoert && liste.length) uhr(() => { if (!hoert) spielen(liste.filter((e) => !e.sofort)); }, KANAL_GEDULD_MS);
 
   const fertig = () => { if (!merkt) return; merkt = false; clearTimeout(ablage); for (const k of gespielt.keys()) if (!gesehen.has(k)) nie.add(kurz(k)); ablegen(); };
-  const zu = () => { if (!offen) return; offen = false; stumm(); if (typeof taub === "function") taub(); if (rest.fetch === notieren) rest.fetch = lesen; f.zu(); if (abo) try { abo.unsubscribe(); } catch { /* déjà parti */ } };
+  const zu = () => { if (!offen) return; offen = false; if (typeof document !== "undefined") document.removeEventListener("visibilitychange", beimGehen); if (typeof window !== "undefined" && window.removeEventListener) window.removeEventListener("pagehide", jetztAblegen); stumm(); if (typeof taub === "function") taub(); if (rest.fetch === notieren) rest.fetch = lesen; f.zu(); if (abo) try { abo.unsubscribe(); } catch { /* déjà parti */ } };
   // une autre personne sur le même téléphone : rien de la première ne reste, et sa liste n'est pas mêlée à la mienne
   let abo = null;
   try { abo = client.auth.onAuthStateChange((_e, s) => { if (!s || !s.user || s.user.id !== konto) { merkt = false; f.vergessen(); setTimeout(zu, 0); } }).data.subscription; } catch { /* sans auth (banc) */ }
