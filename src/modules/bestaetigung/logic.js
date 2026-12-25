@@ -177,6 +177,16 @@ export function wochenStatus(week, conf, conf2) { return wochenStatusKern(week, 
 //  Un refus avec empreinte suit la règle de PS-02 ci-dessus (statusFuer).
 // ------------------------------------------------------------
 const nochGefragt = (i, k) => { const r = (i && Array.isArray(i.r) && i.r) || []; return !r.length || r.some((x) => namensSchluessel(x[2] || x[1]) === k); };   // ligne de copie : [Funktion, gemeldet, abgerechnet als, …]
+/** 25.12.2026 — qui n'a jamais reçu de copie : celle de son remplaçant, partie APRÈS le refus, le montre remplacé dans la même Schicht (heure, lieu, matériel, fonction).
+ *  Si la Schicht est encore celle-là, seul le remplacement l'a datée : le refus vaut toujours. Une heure ou un lieu changé depuis redemande, comme avant. */
+function nurErsetztSeit(b, d, k, ts) {
+  const D = b.days[d], jetzt = D.gesendet ? personInhalt(b, d, k) : null; if (!jetzt) return false;
+  const funktionen = new Set(jetzt.r.map((x) => x[0]));
+  return Object.keys(D.gesendet).some((wer) => {
+    const c = wer === k ? null : kopieVon(D, wer); if (!c || !(c.am > ts) || !c.i || !Array.isArray(c.i.r)) return false;
+    return c.i.r.some((x) => x[2] && namensSchluessel(x[1]) === k && namensSchluessel(x[2]) !== k && funktionen.has(x[0])) && inhaltGleich({ ...c.i, r: [] }, { ...jetzt, r: [] });
+  });
+}
 function altesNeinNeuGefragt(week, e, E) {
   if (!E || (E.st !== "abgelehnt" && E.st !== "pendeln") || (E.v != null && E.snap) || !E.ts) return false;
   const b = (week.blocks || [])[e.block];
@@ -190,6 +200,7 @@ function altesNeinNeuGefragt(week, e, E) {
     return !inhaltGleich(kopie.i, personInhalt(b, e.tag, k));
   }
   if (hatKopieInWoche(week, k)) return false;
+  if (nurErsetztSeit(b, e.tag, k, E.ts)) return false;   // 25.12.2026 : remplacé, puis « Rückgängig » ; la date du jour a bougé, mais personne ne lui a rien redemandé
   const am = planAm(D.stand);
   return !!am && am > E.ts;
 }

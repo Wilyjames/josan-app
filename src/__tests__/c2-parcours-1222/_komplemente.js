@@ -48,6 +48,9 @@ export const PARCOURS_KOMPLEMENTE = Object.freeze({
     Object.freeze(["const kannDiktieren = dikatVerfuegbarWahl() === true;", "const kannDiktieren = dikatVerfuegbar() === true;"]),
     Object.freeze([" import { beispielSatz } from \"../platzhalter.js\";", ""]),
     Object.freeze(["tt(beispielSatz(liste[0], props.welt))", "tt(FRAGEN[liste[0]].beispiel)"]),
+    // Zug 47 (fa36e90dc31) : der Fußsatz kurz, der ganze Satz bleibt im title
+    Object.freeze(['<p className="ja-fuss" title={tt("Erkennung in der App; unverstandene Sätze formuliert eine KI um. Die Antwort entsteht aus den Daten der App.")}>', '<p className="ja-fuss">']),
+    Object.freeze(["{tt(\"Antworten aus den Daten der App. Unklare Sätze formuliert eine KI um.\")}", "{tt(\"Erkennung in der App; unverstandene Sätze formuliert eine KI um. Die Antwort entsteht aus den Daten der App.\")}"]),
   ]),
   // ressourcen:info_1223 (23.12, AUS) : qui, combien et depuis quand sont dans la ligne du Zwilling ; éteinte, les mots d'hier au caractère
   "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx": Object.freeze([
@@ -1068,7 +1071,34 @@ const EIN_EURO_APP = Object.freeze([
   ["SE.lohn-sum.lohn>0.5&&", "SE.lohn-sum.lohn>0.005&&"],
 ]);
 // 24.12 (trains 24 et 25) : Personen ohne falsche Alarme (0f5c20c243f), geschlossener Monat (c1fc1d9d8c5), les lots Josan et Z3. Paires [aujourd'hui, avant], depuis 7eedd166187.
+const TIROIR_RAHMEN = `      return <div className="jt-tor" data-anker="josan-tiroir.tor">
+        <JosanKnopf zahl={knopfGanz(drole,hier,zaehltNoch,lageNeu&&!!(lageL&&lageL.laedt&&lageL.laedt.length))} beruf={assistentBeruf(drole)} onOeffnen={()=>setJosanTiroir(true)}/>
+        <JosanTiroir offen={josanTiroir} onZu={()=>setJosanTiroir(false)} beruf={assistentBeruf(drole)}
+          kontext={tiroirKontext({schirm:label?tt(label):"",woche:week&&["plan","lage","ln","unbest","material"].includes(view)?weekLabel(week):""})}
+          beifahrer={hier.beifahrer}
+          onGehZu={(a,s)=>{setJosanTiroir(false);bandOeffnen(a,s);}}
+          onSpaeter={bandSpaeter}
+          onDossier={(x)=>{setJosanTiroir(false);setSmartDossier(x&&x.id?x.id:null);}}
+          onLage={()=>{setJosanTiroir(false);go("lage");}}
+          onGanz={()=>{setJosanTiroir(false);go("assistent");}}>
+`;
 const ZUG25_APP = Object.freeze([
+  // Zug 47 (25.12) : derselbe Wily in seiner Schublade und hinter der Stadt (fc620e482df, zwilling:wily_antwortet_1225, AUS) : <AssistentFrage> steht als `wily()` vor dem Rahmen, der Rahmen selbst ist Wort für Wort geblieben
+  [" import { wilyStadtAn } from \"../modules/planspielFassung/josanStadt/wilyBruecke.js\";", ""],
+  ["WilyStadt=faul(()=>import(\"../modules/planspielFassung/josanStadt/WilyStadt.jsx\")),", ""],
+  ["      const wily=(mehr=null)=>(<AssistentFrage {...mehr} ki=", TIROIR_RAHMEN + "          <AssistentFrage ki="],
+  [`}/>);   /* S2 25.12 : le même Wily dans son tiroir et derrière la ville (josanStadt/WilyStadt.jsx) */
+${TIROIR_RAHMEN}          {wily()}</JosanTiroir>{view==="mein_zwilling"&&wilyStadtAn()&&<WilyStadt wily={wily}/>}`, "}/>\n        </JosanTiroir>"],
+  // Zug 47 (25.12) : vor jeder Geste im Material die Folge (2bc0e14b788, be52fc9fc42, zwilling:folgen_vor_geste_1224) ; Wily ändert einen Namen durch dieselbe Tür (74ba7fd6915)
+  ["import { folgeFuer, folgeTun } from \"../modules/zwillingFolgen/folge.js\"; ", ""],
+  ["import { umbenennenAnmelden } from \"../modules/stammdaten/umbenennenTuer.js\"; ", ""],
+  ["umbenennenAnmelden(mitarbeiterUmbenennen);", ""],
+  ["const invSpeichern=async(fo=null)=>{", "const invSpeichern=async()=>{"],
+  ["toast(\"✓ \"+tt(\"Artikel gespeichert\"));folgeTun(fo);", "toast(\"✓ \"+tt(\"Artikel gespeichert\"));"],
+  ["const fo=folgeFuer(\"mat_artikel_weg\",{artikelId:r.id},\"Löschen\"),rep=await frage({folgen:fo,", "const rep=await frage({"],
+  ["toast(tt(\"Artikel entfernt\"));folgeTun(fo);", "toast(tt(\"Artikel entfernt\"));"],
+  ["{invForm.id&&invForm._basis&&String(invForm.bestand)!==String(invForm._basis.bestand??\"\")&&String(invForm.bestand).trim()?<FolgenTor geste=\"haus\" folge={folgeFuer(\"mat_bestand\",{artikelId:invForm.id,bestand:invForm.bestand},\"Speichern\")} onTun={(fo) => {invSpeichern(fo);return true;}}/>:null}", ""],
+  ["onClick={()=>invSpeichern()}", "onClick={invSpeichern}"],
   // ZWILLING-SMART-1 (25.12.2026) : nach der Anmeldung bleibt kein Dossier eines anderen Profils im Tab (dossierPutzen1225.js)
   ['import { dossierPutzen } from "../lib/zwilling/dossierPutzen1225.js"; ', ""],
   ["void dossierPutzen(verlaufAkteur());", ""],
@@ -1206,7 +1236,7 @@ export const START_BILD_APP = Object.freeze([
   Object.freeze(["  if(account&&!session&&screen!==\"profilwahl\")return bootBild();   // S5 24.12, für alle seit 25.12. : das Startbild bleibt stehen, bis die App gezeichnet ist\n\n\n\n\n\n\n\n\n", "  if(account&&!session&&screen!==\"profilwahl\")if(account.role===\"disposition\"&&!demoGlobal&&lageNeuAn())return bootBild();else/* S5 24.12 : im Büro bleibt das Startbild stehen, bis die App gezeichnet ist */\n    return(<div className=\"app-bg\"><AppStil css={css}/>{demoBanner}\n      {/* 05.09.2026, coquille premium — L'ATTENTE N'AVAIT AUCUNE FORME : un mot\n          gris pose en style EN LIGNE au milieu de l'ivoire, en #8894A2, soit\n          2,9:1 sur C.paper — le seul texte de cet ecran, et il etait sous le\n          plancher. Le MOT ne change pas ; il prend la surface de la maison\n          (.laedt) et le filet de l'ecran de demarrage, pour que la coquille se\n          reconnaisse d'un ecran a l'autre. */}\n      <div className=\"laedt\">{tt(\"Lädt …\")}\n        <span className=\"laedt-balken\" aria-hidden=\"true\"><span/></span></div></div>);"]),
 ]);
 export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste = PARCOURS_KOMPLEMENTE[pfad] || [] } = {}) {   // ohnePlanen : une révision d'AVANT S6-PLANEN (23.12) ; `liste` : les paires que porte une révision plus ancienne (ma-optionen)
-  if (/components\/AssistentFrage(?:Spaet)?\.jsx$/.test(pfad)) for (const [neu, alt] of WILY_FUSS) if (quelle.split(neu).length === 2) quelle = quelle.replace(neu, () => alt);   // CSS-BUERO 25.12
+  if (/components\/AssistentFrageSpaet\.jsx$/.test(pfad)) for (const [neu, alt] of WILY_FUSS) if (quelle.split(neu).length === 2) quelle = quelle.replace(neu, () => alt);   // CSS-BUERO 25.12
   if (pfad === "src/legacy/App.jsx") for (const [neu, alt] of START_BILD_APP) if (quelle.split(neu).length === 2) quelle = quelle.replace(neu, () => alt);   // CSS-BUERO 25.12 : le plus récent d'abord
   if (/src\/legacy\/App\.jsx$/.test(pfad)) quelle = ohneDatumApp(quelle); else if (/etape5\/ZwillingModulBand\.jsx$/.test(pfad)) quelle = ohneDatumBand(quelle);
   if (pfad === "src/legacy/App.jsx") for (const [neu, alt] of EIN_EURO_APP) if (quelle.split(neu).length === 2) quelle = quelle.replace(neu, () => alt);   // Z2 25.12 : das jüngste zuerst

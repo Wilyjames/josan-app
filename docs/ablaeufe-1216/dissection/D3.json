@@ -7328,12 +7328,12 @@
    ],
    "id": "unterkunft.aufenthaltEntfernen",
    "titel_de": "Aufenthalt entfernen (künftiger Aufenthalt)",
-   "definition": "src/modules/unterkunft/aufenthaltEntfernen.js:28",
+   "definition": "src/modules/unterkunft/aufenthaltEntfernen.js:31",
    "schreibt": [
     {
      "art": "kv",
      "ziel": "state:unterkunft (belegungen − id)",
-     "fundstelle": "src/modules/unterkunft/aufenthaltEntfernen.js:38"
+     "fundstelle": "src/modules/unterkunft/aufenthaltEntfernen.js:42"
     }
    ],
    "ecran": {
@@ -7349,7 +7349,7 @@
      "art": "verlauf",
      "typ": "logEreignis",
      "an": [],
-     "fundstelle": "src/modules/unterkunft/aufenthaltEntfernen.js:39"
+     "fundstelle": "src/modules/unterkunft/aufenthaltEntfernen.js:43"
     },
     {
      "art": "glocke",
@@ -7357,7 +7357,7 @@
      "an": [
       "ma"
      ],
-     "fundstelle": "src/modules/unterkunft/aufenthaltEntfernen.js:44"
+     "fundstelle": "src/modules/unterkunft/aufenthaltEntfernen.js:48"
     },
     {
      "art": "zurueckziehen",
@@ -7367,7 +7367,7 @@
       "verwaltung",
       "einsatzleiter"
      ],
-     "fundstelle": "src/modules/unterkunft/aufenthaltEntfernen.js:50"
+     "fundstelle": "src/modules/unterkunft/aufenthaltEntfernen.js:54"
     },
     {
      "art": "zurueckziehen",
@@ -7379,10 +7379,10 @@
     }
    ],
    "fundstellen": [
-    "src/modules/unterkunft/aufenthaltEntfernen.js:38",
-    "src/modules/unterkunft/aufenthaltEntfernen.js:39",
-    "src/modules/unterkunft/aufenthaltEntfernen.js:44",
-    "src/modules/unterkunft/aufenthaltEntfernen.js:50",
+    "src/modules/unterkunft/aufenthaltEntfernen.js:42",
+    "src/modules/unterkunft/aufenthaltEntfernen.js:43",
+    "src/modules/unterkunft/aufenthaltEntfernen.js:48",
+    "src/modules/unterkunft/aufenthaltEntfernen.js:54",
     "src/modules/unterkunft/bettGlocke.js:24"
    ],
    "modul": "unterkunft",
@@ -10883,7 +10883,7 @@
    "fundstellen": [
     "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx:108",
     "src/modules/fuhrpark/josanSheet.jsx:115",
-    "src/modules/fuhrpark/josanSheet.jsx:117",
+    "src/modules/fuhrpark/josanSheet.jsx:118",
     "src/modules/fuhrpark/josanSheet.jsx:118",
     "src/modules/fuhrpark/repository.js:1372",
     "src/modules/fuhrpark/repository.js:72",
@@ -11303,7 +11303,7 @@
    "fundstellen": [
     "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx:108",
     "src/modules/fuhrpark/josanSheet.jsx:115",
-    "src/modules/fuhrpark/josanSheet.jsx:117",
+    "src/modules/fuhrpark/josanSheet.jsx:118",
     "src/modules/fuhrpark/josanSheet.jsx:118",
     "src/modules/fuhrpark/repository.js:1372",
     "src/modules/fuhrpark/repository.js:72",

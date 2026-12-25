@@ -32650,9 +32650,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#aufenthaltRepository.aufenthaltEntfernen (src/modules/unterkunft/aufenthaltEntfernen.js:28)",
+   "herkunft": "src/diagnose/gate-sweep.json#aufenthaltRepository.aufenthaltEntfernen (src/modules/unterkunft/aufenthaltEntfernen.js:31)",
    "tor": "aufenthaltRepository.aufenthaltEntfernen",
-   "torOrt": "src/modules/unterkunft/aufenthaltEntfernen.js:28",
+   "torOrt": "src/modules/unterkunft/aufenthaltEntfernen.js:31",
    "eingabe": {
     "id": "vt2609-uk-02",
     "belegungId": "<id de la Belegung de m05 (von 2026-11-30) posée par unterkunftRepository.belegen>",

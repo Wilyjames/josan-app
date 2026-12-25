@@ -7,7 +7,7 @@
 .lgn:not(#_):not(#_) .lgn-block[data-anker="lage.liegt"]>.lgn-block-kopf::before{display:none}
 .lgn:not(#_):not(#_) .lgn-block[data-anker="lage.liegt"]>.lgn-block-kopf b{font-weight:var(--jo-fest)}
 .lgn:not(#_):not(#_) .lgn-block[data-anker="lage.liegt"] .lgn-block-inhalt{gap:0;padding-bottom:var(--jo-1)}
-.lgn:not(#_):not(#_) .lgn-block[data-anker="lage.liegt"] .zn-liste{gap:0}
+.shell .content .lgn:not(#_):not(#_) .lgn-block[data-anker="lage.liegt"] .lgn-block-inhalt>.zn-liste{gap:0;padding:0;border-radius:0;background:none;box-shadow:none}
 .lgn:not(#_):not(#_) .lgn-block[data-anker="lage.liegt"] .zn-zeile{grid-template-columns:minmax(0,1fr) minmax(6.75rem,auto);gap:0 .75rem;align-items:center;min-height:0;padding:.75rem 0;border:0;border-top:1px solid var(--jo-linie);border-radius:0;background:none;box-shadow:none}
 .lgn:not(#_):not(#_) .lgn-block[data-anker="lage.liegt"] .zn-zeile::before{display:none}
 .lgn:not(#_):not(#_) .lgn-block[data-anker="lage.liegt"] .zn-zeile>.zn-zeile-text{align-self:center;min-height:2.75rem;padding:0;color:var(--jo-leise);font-size:var(--jo-14);line-height:var(--jo-zeile)}

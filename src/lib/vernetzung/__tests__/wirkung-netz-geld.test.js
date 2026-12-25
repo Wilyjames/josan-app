@@ -58,5 +58,5 @@ describe("V6.netz.1 · V6.geld · ② ③ gestes, plafonds, couverture", () => {
     expect([...haben].filter((k) => !soll.includes(k))).toEqual([]);
   });
   fall("netz", NETZ_GESTEN, NETZ_AUSLOESER, /^V6\.netz\./, 25, 10, "nz.assistent.auftragMitJa.auftragAusfuehren", "Der Assistent ist die Tür, durch die ein Mensch fragt und Ja sagt: der Zwilling ruft sich nicht selbst auf und sagt nicht selbst Ja: höchstens Stufe 1");   // V6.reprise : raison structurelle (netzReprise.js)
-  fall("geld", GELD_GESTEN, GELD_AUSLOESER, /^V6\.geld$/, 40, 18, "gd.smart.kiSchalter.kiSetzen", "Steuert den Zwilling selbst (KI-Schalter, Relais des Assistenten): das stellt nur ein Mensch ein — sonst bremst der Regler nicht mehr: höchstens Stufe 1", { 1: 9, 2: 7, 3: 10, 4: 14 });
+  fall("geld", GELD_GESTEN, GELD_AUSLOESER, /^V6\.geld$/, 40, 18, "gd.smart.kiSchalter.kiSetzen", "Steuert den Zwilling selbst (KI-Schalter, Relais des Assistenten): das stellt nur ein Mensch ein — sonst bremst der Regler nicht mehr: höchstens Stufe 1", { 1: 12, 2: 7, 3: 9, 4: 12 });
 });
