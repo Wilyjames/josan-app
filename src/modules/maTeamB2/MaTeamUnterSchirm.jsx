@@ -35,7 +35,7 @@ export function NichtInAnsicht({ onZurueck, titel = "Gruppe" }) {
   );
 }
 
-function GruppeSchirm({ id, nurLesen, server, jetzt, onZurueck }) {
+function GruppeSchirm({ id, nurLesen, server, jetzt, onZurueck, onWily = null }) {
   const [uhr] = useState(() => jetzt || new Date().toISOString());
   const { ansicht: ansicht0, fehler, bestaetigen, verlassen: verlassenGeste, senden, wartend } = useMaGruppe(id, { server, nurLesen, jetzt: uhr });
   const [volle, setVolle] = useState(null);
@@ -81,9 +81,11 @@ function GruppeSchirm({ id, nurLesen, server, jetzt, onZurueck }) {
       if (r.ok) { entwurf.current = null; setTxt((jetzt) => brouillonNachSenden(gesendet, jetzt)); setZitat(null); setGrund(r.grund || null); } else if (r.grund) setGrund(r.grund);
     } catch { setGrund("Senden fehlgeschlagen. Bitte erneut versuchen."); } finally { setSendet(false); }
   };
+  // 25.12 (ZWILLING-SMART-4, team:wily_aus_chat_1225) : das Ergebnis geht als Antwort auf diese Nachricht in dieselbe Gruppe ; ein Entwurf, der dasteht, bleibt
+  const wily = !onWily || nurLesen ? null : (n) => { const l = ansicht.nachrichten, i = l.indexOf(n), kennung = neueGruppenNachrichtId(); onWily({ text: n.text, von: n.name || n.wer, am: n.am || null, vorher: l.slice(Math.max(0, i - 12), Math.max(0, i)).map((x) => ({ text: x.text, von: x.name || "", am: x.am || null })), chat: ansicht.name, senden: ansicht.schreiben ? async (t) => (await senden(kennung, t, n.id)).ok === true : null }); };
   return (
     <TeamGruppe ansicht={ansicht} wartend={wartend} nurLesen={nurLesen} infoOffen={info} laeuft={laeuft} hinweis={grund}
-      text={txt} onText={setTxt} onSenden={onSenden} sendet={sendet} zitat={zitat} onZitat={nurLesen ? null : setZitat}
+      text={txt} onText={setTxt} onSenden={onSenden} sendet={sendet} onWily={wily} zitat={zitat} onZitat={nurLesen ? null : setZitat}
       onZurueck={onZurueck} onInfo={() => setInfo(true)} onInfoZu={() => { setInfo(false); setVerlassen(null); }} onBestaetigen={onBestaetigen}
       verlassenHinweis={verlassen} onVerlassen={async () => {
         if (!ansicht) return;
@@ -152,10 +154,10 @@ function BrettSchirm({ me, istSakra, nurLesen, jetzt, onZurueck }) {
     onBestaetigen={onBestaetigen} onZuruecknehmen={onZuruecknehmen} onZurueck={onZurueck} />;
 }
 
-export default function MaTeamUnterSchirm({ art, id, me = null, buero = null, istSakra = false, baustelle = null, nurLesen = false, onZurueck, server = undefined, jetzt = null }) {
+export default function MaTeamUnterSchirm({ art, id, me = null, buero = null, istSakra = false, baustelle = null, nurLesen = false, onZurueck, server = undefined, jetzt = null, onWily = null }) {
   // viewAs : le groupe ne s'ouvre pas (lecture sur auth.uid = le compte réel) ; le motif à la place.
   if (art === "gruppe" && nurLesen) return <NichtInAnsicht onZurueck={onZurueck} />;
-  if (art === "gruppe") return <GruppeSchirm id={id} nurLesen={nurLesen} server={server} jetzt={jetzt} onZurueck={onZurueck} />;
+  if (art === "gruppe") return <GruppeSchirm id={id} nurLesen={nurLesen} server={server} jetzt={jetzt} onZurueck={onZurueck} onWily={onWily} />;
   if (art === "brett") return <BrettSchirm me={me} istSakra={istSakra} nurLesen={nurLesen} jetzt={jetzt} onZurueck={onZurueck} />;
   // viewAs : le canal Sakra ne se lit pas non plus (le hook ne monte jamais) ; le motif à la place.
   if (art === "sakra" && nurLesen) return <NichtInAnsicht onZurueck={onZurueck} titel="Sakra-Kanal" />;

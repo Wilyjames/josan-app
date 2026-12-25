@@ -6,7 +6,7 @@
 //   · `frage` : une question apportée (« Für dich ») part toute seule ; `auftrag` : l'ordre qui attend, il revient avec son vrai brouillon ;
 //   · les prises viennent de S5 (assistent/wirt1224.js) : tout le fil (`ganzerFaden`), les classes de Team (`klassen`), « Abbrechen » (`diktatAus`).
 // ============================================================
-import { useCallback, useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { grussVorname } from "../ma-design/kopfLogik.js";
 import { vorlesen, vorlesenStoppen, vorlesenVerfuegbar } from "../assistent/stimme.js";
 import { tt } from "../../i18n.js";
@@ -16,10 +16,11 @@ import { useFadenMarken, letzterLeseKnopf } from "./useFadenMarken.js";
 import { tuerenImTeam, erstDerFinger } from "./tueren.js";
 import "./stil/grund.css"; import "./stil/gemeinsam.css"; import "./stil/zeichen.css"; import "./stil/start.css"; import "./stil/feld.css"; import "./stil/antwort.css"; import "./stil/ja.css"; import "./stil/hoert.css";
 
+const rueck = () => import("../wilyChat1225/ChatRueck.jsx"), ChatRueck = lazy(rueck), ChatHerkunft = lazy(() => rueck().then((m) => ({ default: m.ChatHerkunft })));   // 25.12 (ZWILLING-SMART-4, team:wily_aus_chat_1225) : « Wily damit beauftragen » aus einem Chat
 const KEINE_BEISPIELE = ["-"];   // les exemples sont à l'accueil : au-dessus du champ, rien ; le champ garde « Frag mich etwas … »
 const KLASSEN = { faden: "mx-msgs", eingabe: "mx-comp mx-wa-comp" };   // celles des fils de Team : tastaturRand.js et ma-shell.css les cherchent
 
-export default function WilyFaden({ wily, name = "", onZurueck, onListe = onZurueck, frage = null, auftrag = null }) {
+export default function WilyFaden({ wily, name = "", onZurueck, onListe = onZurueck, frage = null, auftrag = null, ausChat = null }) {
   const { Feld, tueren, ...rest } = wily;
   const wurzel = useRef(null), zahl = useRef(0);
   const [reiter, setReiter] = useState(frage ? "gespraech" : "start");
@@ -27,7 +28,8 @@ export default function WilyFaden({ wily, name = "", onZurueck, onListe = onZuru
   const [begruesst, setBegruesst] = useState(false), [abbruch, setAbbruch] = useState(0);
   const spricht = useFadenMarken(wurzel);
   useEffect(() => erstDerFinger(wurzel.current), []);
-  const antwortDa = useCallback(() => setReiter("gespraech"), []);
+  const [letzte, setLetzte] = useState(null);
+  const antwortDa = useCallback((a) => { setReiter("gespraech"); setLetzte(a || null); }, []);
   const fragen = useCallback((text) => { zahl.current += 1; setStart({ text, t: String(zahl.current) }); }, []);
   const vorname = grussVorname(name), beginn = reiter !== "gespraech";
   const lesen = () => {
@@ -42,10 +44,12 @@ export default function WilyFaden({ wily, name = "", onZurueck, onListe = onZuru
     <div className="mx-chat mx-team-fil wtm" id="wily-faden" data-wtm={beginn ? "start" : "gespraech"} data-anker="ma-team.wily" ref={wurzel} onClick={auf}>
       {beginn ? <div className="wtm-nacht" aria-hidden="true"><i /></div> : null}
       <WilyKopf onZurueck={onZurueck} onLesen={vorlesenVerfuegbar() === true ? lesen : null} spricht={beginn ? begruesst : spricht} />
+      {ausChat ? <Suspense fallback={null}><ChatHerkunft q={ausChat} /></Suspense> : null}
       {beginn ? <WilyStart vorname={vorname} onFrage={fragen} /> : null}
       <Feld {...rest} tueren={tuerenImTeam(tueren, onListe)} ganzerFaden klassen={KLASSEN} ohneKopf ohneReiter ohneKi ohneBriefing beispiele={KEINE_BEISPIELE} reiter={reiter} onReiter={setReiter}
         onAntwort={antwortDa} startFrage={start} diktatAus={abbruch} />
       <button type="button" className="wtm-abbruch" data-anker="ma-team.wily.abbrechen" onClick={() => setAbbruch((n) => n + 1)}>{tt("Abbrechen")}</button>
+      {ausChat ? <Suspense fallback={null}><ChatRueck q={ausChat} letzte={letzte} /></Suspense> : null}
     </div>
   );
 }

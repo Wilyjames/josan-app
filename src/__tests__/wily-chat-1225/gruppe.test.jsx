@@ -1,0 +1,5 @@
+// « WILY DAMIT BEAUFTRAGEN » IN EINER GRUPPE DER MITARBEITER (ZWILLING-SMART-4, 25.12.2026) : nur unter fremden Nachrichten, nur wo man schreiben darf. Erfundene Welt.
+import { expect, it } from "vitest"; import { renderToStaticMarkup } from "react-dom/server"; import TeamGruppe from "../../modules/maTeamB2/TeamGruppe.jsx";
+const N = (id, wer, text) => ({ id, wer, name: wer, text, zeit: "10:00", tag: null }), A = (mehr = {}) => ({ id: "g1", typ: "allgemein", name: "Probe", untertitel: "3 Mitglieder", schreiben: true, nachrichten: [N("a", "Alba Testmann", "Wann ist morgen Beginn?"), N("b", "Du", "Um sieben")], mitglieder: [], verlassen: { aktiv: false }, ...mehr });
+const zahl = (p, a = A()) => (renderToStaticMarkup(<TeamGruppe ansicht={a} onSenden={() => {}} onText={() => {}} onZitat={() => {}} onWily={() => {}} {...p} />).match(/ma-team\.wily-beauftragen/g) || []).length;
+it("unter der fremden Nachricht ; ohne Schalter, in der Ansicht oder ohne Schreibrecht : keiner", () => { expect(zahl({})).toBe(1); expect(zahl({ onWily: null })).toBe(0); expect(zahl({ nurLesen: true })).toBe(0); expect(zahl({}, A({ schreiben: false }))).toBe(0); });

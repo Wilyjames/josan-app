@@ -26,7 +26,7 @@ import I from "./Ikon.jsx";
 import NachrichtText from "./NachrichtText.jsx";   // MA-13 : *gras*, liens courts, longs messages repliés
 import TeamVollbildKnopf from "./TeamVollbild.jsx";
 import { namenDesFadens, useChatDiktat } from "../chat/diktat/useChatDiktat.js"; import { ChatDiktatKnopf, ChatDiktatZeile } from "../chat/diktat/ChatDiktat.jsx"; import SpracheAufnahme from "../chat/components/ChatSprache.jsx";   // t-mateam · Team point 3 : le vocal côté Mitarbeiter, dans le fil de Team
-import SpracheInhalt from "./SpracheInhalt.jsx"; import { teamSpracheSenden } from "./teamSprache.js";
+import { lesbar } from "../wilyChat1225/post.js"; import SpracheInhalt from "./SpracheInhalt.jsx"; import { teamSpracheSenden } from "./teamSprache.js";
 import "./team-sprache.css";
 // A5 (23.12) : la carte d'une Umfrage / d'un Termin se touche ICI — avant, la bulle ne montrait que « 📊 Umfrage: … », sans réponse à toucher
 // (il fallait deviner « Alle Funktionen »). Mêmes cartes, mêmes crochets que ChatFil ; créer reste dans « Alle Funktionen ».
@@ -53,12 +53,12 @@ const zeit = (ts) => { const d = new Date(ts); return Number.isNaN(+d) ? "" : d.
 const rkVon = (rk, id) => (typeof rk.von === "function" ? rk.von(id) : null);
 const gleicheBulle = (a, b) => a.m === b.m && a.mine === b.mine && a.zu === b.zu && a.tt === b.tt && a.spr === b.spr && a.onOpen === b.onOpen
   && a.um === b.um && a.ter === b.ter && a.rk.aus === b.rk.aus && a.rk.gesten === b.rk.gesten && a.rk.waehlen === b.rk.waehlen
-  && rkVon(a.rk, a.m.id) === rkVon(b.rk, b.m.id) && (a.rk.offen === a.m.id) === (b.rk.offen === b.m.id);
-const TeamFilNachricht = memo(function TeamFilNachricht({ m, mine, zu, rk, tt, onOpen, um = null, ter = null, gesten = null, onKarte = null, kvKey }) {
+  && rkVon(a.rk, a.m.id) === rkVon(b.rk, b.m.id) && (a.rk.offen === a.m.id) === (b.rk.offen === b.m.id) && a.onWily === b.onWily && a.gewaehlt === b.gewaehlt;
+const TeamFilNachricht = memo(function TeamFilNachricht({ m, mine, zu, rk, tt, onOpen, um = null, ter = null, gesten = null, onKarte = null, kvKey, onWily = null, gewaehlt = false, onWahl = null }) {
   return (
     <div data-anker={"ma-team-b1.nachricht." + m.id} className={mine ? "mx-bm me" : "mx-bm"} {...rk.gesten(m.id, zu)}>
       {!mine && <span className="mx-who">{m.vonName}</span>}
-      <div className="mx-bb">
+      <div className="mx-bb" onClick={onWily && onWahl && lesbar(m, mine) ? () => onWahl((x) => (x === m.id ? null : m.id)) : undefined}>
         {m.dateiId ? <span className="mx-fatt"><ChatAnhang dateiId={m.dateiId} name={m.dateiName} tt={tt} onOpen={onOpen} /></span>
           : (m.dateiName && <span className="mx-fatt"><I d={KLAMMER} />{m.dateiName}</span>)}
         <span className="mx-txt">{m.sprache && m.sprache.id ? <SpracheInhalt m={m} tt={tt} /> : m.zurueckgezogen ? tt("Gelöscht")
@@ -66,12 +66,13 @@ const TeamFilNachricht = memo(function TeamFilNachricht({ m, mine, zu, rk, tt, o
           : ter ? <TerminKarte termin={ter} tt={tt} gesperrt={zu} onZusagen={gesten.zusagen} onAbsagen={gesten.absagen} /> : <NachrichtText text={m.text} tt={tt} />}</span>{!zu && onKarte && !um && !ter && (m.umfrageId || m.terminId) ? <button type="button" className="mx-btn line sm" data-anker="ma-team-b1.karte-antworten" onClick={onKarte}>{tt(m.umfrageId ? "Abstimmen" : "Zusagen")}</button> : null}
         <span className="mx-tm2">{mine && <WartetAufNetz schluessel={kvKey} id={m.id} liste="messages" klasse="" />}{zeit(m.ts || m.zeit)}</span>
       </div>
+      {onWily && !zu && gewaehlt && lesbar(m, mine) && !m.sprache && !m.umfrageId && !m.terminId && <button type="button" className="mx-mini" onClick={(e) => { e.stopPropagation(); onWily(m); }} data-anker="ma-team.wily-beauftragen">{tt("Wily damit beauftragen")}</button>}
       <ReaktionenUnter rk={rk} id={m.id} tt={tt} gesperrt={zu} />
     </div>
   );
 }, gleicheBulle);
 
-export default function TeamFil({ aktiv, name, michId, tt = (s) => s, nurLesen = false, onZurueck = () => {}, onVoll = null, onDirekt = null, repo = chatRepository, vb = null }) {
+export default function TeamFil({ aktiv, name, michId, tt = (s) => s, nurLesen = false, onZurueck = () => {}, onVoll = null, onDirekt = null, repo = chatRepository, vb = null, onWily = null }) {
   const { schicht, art, abteilung, partner } = aktiv;
   // T11 : EIN, un fil terminé s'écrit encore N jours (bandeau « noch X Tage ») ; AUS, nachAbschlussRest rend null : `archiviert` = aktiv.archiviert
   const nachRest = aktiv.archiviert ? nachAbschlussRest(aktiv.konvId) : null;
@@ -132,6 +133,11 @@ export default function TeamFil({ aktiv, name, michId, tt = (s) => s, nurLesen =
 
   // FIX-TEAM 09.11 (B1) : un fil « direkt » porte le nom du collègue, sous-titre « Privat · <Baustelle> »
   const titel = art === "abteilung" ? (abteilung && abteilung.label) || "" : art === "direkt" ? (partner && partner.name) || "" : (schicht && schicht.baustelle) || "";
+  // 25.12 (ZWILLING-SMART-4, team:wily_aus_chat_1225) : même porte que la saisie, sa propre clé d'envoi ; la fonction garde son identité, les bulles ne se redessinent pas
+  const wilyRuf = useRef(null); const [gewaehlt, setGewaehlt] = useState(null);
+  const [wily] = useState(() => (m) => { if (wilyRuf.current) wilyRuf.current(m); });
+  useEffect(() => { wilyRuf.current = (m) => { const i = konv.list.indexOf(m), schluessel = neuerSendeSchluessel(aktiv.konvId, michId); onWily({ text: m.text, von: m.vonName || "", am: m.ts || m.zeit || null, vorher: konv.list.slice(Math.max(0, i - 12), Math.max(0, i)).map((x) => ({ text: x.text, von: x.vonName || "", am: x.ts || null })), chat: titel,
+    senden: async (t) => sendeGelungen(await konv.senden({ text: t, dateiId: null, dateiName: null, baustelle: art === "abteilung" ? (abteilung && abteilung.label) || "" : (schicht && schicht.baustelle) || "", sendeSchluessel: schluessel }, { nurLesen })).gesendet === true }); }; });
   const gesperrt = nurLesen || !!archiviert;
   // FIX-TEAM 09.11 : l emoticone de l Abteilung (table partagee src/lib/abteilungIkonen.js) dans l en-tete du fil
   // FIX-TEAM 09.11 (A 01:32Z, finesse) : la Baustelle (et le fil privé) ont aussi leur disque plein, comme dans la liste —
@@ -160,7 +166,7 @@ export default function TeamFil({ aktiv, name, michId, tt = (s) => s, nurLesen =
         {anzahl ? konv.list.map((m) => {
           const mine = m.vonId ? m.vonId === michId : (!!name && m.vonName === name);   // S099-4 : l'id tranche, le nom n'est qu'un repli
           return <TeamFilNachricht key={m.id} m={m} mine={mine} zu={gesperrt || !!m.zurueckgezogen} rk={rk} tt={tt} spr={spr} onOpen={setVorschau}
-            um={m.umfrageId ? um.von(m.umfrageId) : null} ter={m.terminId ? ter.von(m.terminId) : null} gesten={gesten} onKarte={onVoll} kvKey={"chat:konv:" + aktiv.konvId} />;
+            um={m.umfrageId ? um.von(m.umfrageId) : null} ter={m.terminId ? ter.von(m.terminId) : null} gesten={gesten} onKarte={onVoll} kvKey={"chat:konv:" + aktiv.konvId} onWily={onWily && !gesperrt ? wily : null} gewaehlt={gewaehlt === m.id} onWahl={onWily && !gesperrt ? setGewaehlt : null} />;
         }) : konv.gefallen ? <div className="mx-tempty" data-anker="ma-team-b1.fil-nicht-gelesen"><b>{tt("Nachrichten nicht gelesen.")}</b></div> : konv.laedt ? <div className="mx-sysm" role="status">{tt("Wird geladen …")}</div> : /* fix:dossier_audit_1219 · FIX-TEAM 09.11 (Proprietaire : fil Einsatzleitung vide, « c'est ça ici pour écrire ? ») : l'état vide de la palette (.mx-tempty), qui montre où écrire */
           <div className="mx-tempty" data-anker="ma-team-b1.fil-leer"><I d={IKONE[art === "abteilung" ? "gruppe" : "bau"]} /><b>{tt("Noch keine Nachrichten")}</b>
             {!gesperrt && <small>{tt("Schreib unten die erste Nachricht") + (titel ? " an " + titel : "") + (/\.$/.test(titel || "") ? "" : ".")}</small>}</div>}

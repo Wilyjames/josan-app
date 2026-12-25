@@ -1,5 +1,5 @@
 // « WILY DAMIT BEAUFTRAGEN » — DER WEG VOM CHAT ZUM FENSTER « WILY » (Lade.jsx). Nur im Speicher ; das Fenster meldet sich, solange es da ist (JosanTiroir.jsx) : ohne Fenster (Profil ohne Wily) gibt es den Eintrag im Chat nicht.
-import { ausChatAn } from "./schalter.js";
+import { ausChatAn } from "./schalter.js"; import { ichStattDu } from "./satz.js";
 let frage = null, nr = 0, da = 0; const hoerer = new Set(), ruf = () => { for (const f of [...hoerer]) f(); };
 export const chatFrage = () => frage;
 export const chatFrageAbo = (f) => { hoerer.add(f); return () => { hoerer.delete(f); }; };
@@ -11,7 +11,9 @@ export function chatFrageStellen(q) { if (!chatFensterDa() || !q || !String(q.te
 export function chatFrageWeg() { if (!frage) return; frage = null; ruf(); }
 
 /** Welche Nachricht das kann : eine empfangene, mit Text ; kein Ton, keine Umfrage, kein Termin, nichts Zurückgezogenes. */
-export const kannWily = (m, mein) => chatFensterDa() && !mein && !!m && !m.zurueckgezogen && !m.poll && !m.event && m.art !== "audio" && String(m.text || m.titel || "").trim().length > 2;
+export const kannWily = (m, mein) => chatFensterDa() && lesbar(m, mein);
+/** Dasselbe ohne die Frage nach dem Fenster (App der Mitarbeiter : dort ist es der Chat « Frag Wily »). */
+export const lesbar = (m, mein) => !mein && !!m && !m.zurueckgezogen && !m.poll && !m.event && m.art !== "audio" && String(m.text || m.titel || "").trim().length > 2;
 
 const ZEILEN = 4;
 const GEHEIM = /lohn|gehalt|€|\beuro\b|stundensatz|vorschuss|pfändung|krank|attest|\bau\b|diagnos|arzt|schwanger|abmahn|kündig/iu;
@@ -33,5 +35,5 @@ export function ergebnisText(q, letzte) {
   const fremd = fremde(q); if (fremd(letzte.text)) return { fremd: true };
   const w = alle.filter((x) => !fremd(x)); if (alle.length && !w.length) return { fremd: true };
   const zeigt = w.slice(0, w.length === ZEILEN + 1 ? w.length : ZEILEN), rest = w.length - zeigt.length;
-  return { text: [letzte.text, ...zeigt, ...(rest ? [`… und ${rest} weitere Zeilen`] : [])].join("\n") };
+  const text = [letzte.text, ...zeigt, ...(rest ? [`… und ${rest} weitere Zeilen`] : [])].join("\n"), mein = q.ich ? ichStattDu(text) : text; return mein ? { text: mein } : null;   // `ich` : unter dem eigenen Namen, also « ich », nicht Wilys « du »
 }
