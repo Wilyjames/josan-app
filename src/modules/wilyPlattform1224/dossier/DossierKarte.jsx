@@ -41,7 +41,7 @@ function Dinge({ d, onWahl, fertig = false }) {
   return (
     <>
       <ul className="wpl-dos-dinge">
-        {zeigt.map((z) => fertig ? <li key={z.id} className="wpl-dos-still"><b>{z.name || z.tag}</b><span>{[z.wo, z.name ? z.tag : "", z.rest].filter(Boolean).join(" · ")}</span></li> : <li key={z.id}><label><input type="checkbox" checked={z.an} disabled={d.modus !== "jetzt"} onChange={(e) => onWahl({ ding: { [z.id]: e.target.checked } })} /><b>{z.name || z.tag}</b><span>{[z.wo, z.name ? z.tag : "", z.rest].filter(Boolean).join(" · ")}</span></label></li>)}
+        {zeigt.map((z) => fertig ? <li key={z.id} className="wpl-dos-still"><b>{z.name || z.tag}</b><span>{[z.wo, z.name ? z.tag : "", z.rest].filter(Boolean).join(" · ")}</span></li> : <li key={z.id}><label data-wo={z.wo ? "" : undefined}><input type="checkbox" checked={z.an} disabled={d.modus !== "jetzt"} onChange={(e) => onWahl({ ding: { [z.id]: e.target.checked } })} /><b>{z.name || z.tag}</b><span>{[z.wo, z.name ? z.tag : "", z.rest].filter(Boolean).join(" · ")}</span></label></li>)}
       </ul>
       {l.length > zeigt.length ? <button type="button" className="wpl-lade-text" onClick={() => setAlle(true)}>{tt("Alle zeigen")} (+{l.length - zeigt.length})</button> : null}
     </>
