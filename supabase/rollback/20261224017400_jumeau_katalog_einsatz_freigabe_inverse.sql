@@ -1,5 +1,5 @@
 -- =============================================================================
--- INVERSE de 20261224017300_jumeau_katalog_einsatz_freigabe.sql. La ligne ajoutée du catalogue part ; rien d'autre n'est touché.
+-- INVERSE de 20261224017400_jumeau_katalog_einsatz_freigabe.sql. La ligne ajoutée du catalogue part ; rien d'autre n'est touché.
 -- =============================================================================
 do $einsatzfreigabe_inv$
 begin
