@@ -152,11 +152,11 @@ Même cadre pour tous : carte, « Ja », résultat relu dans la base, Rückgäng
 - [ ] A4 · `lnManagement.tankbelegMehrfachZuordnen`
 - [ ] A4 · `lnManagement.tankbelegZuordnungFreigeben`
 - [ ] A4 · `lnManagement.tankbelegZuordnungVerwerfen`
-- [ ] S2 · `buero.bearbeiten`
-- [ ] S2 · `buero.eintragen`
+- [x] S2 · `buero.bearbeiten` f7c2544e114
+- [x] S2 · `buero.eintragen` f7c2544e114
 - [ ] S2 · `buero.konditionEntfernen`
-- [ ] S2 · `buero.monatOeffnen`
-- [ ] S2 · `buero.monatSchliessen`
+- [x] S2 · `buero.monatOeffnen` f7c2544e114
+- [x] S2 · `buero.monatSchliessen` f7c2544e114
 - [ ] S2 · `dateien.statusEntfernen`
 - [ ] S2 · `datencenter.bearbStatusSetzen`
 - [ ] S2 · `datencenter.unterlageAnfordern`
@@ -182,7 +182,7 @@ Même cadre pour tous : carte, « Ja », résultat relu dans la base, Rückgäng
 - [x] S2 · `koordination.zielRueckmelden` 65ce9dbdc86
 - [x] S2 · `koordination.zielStatus` 65ce9dbdc86
 - [ ] S2 · `lnDossier.phaseSetzen`
-- [ ] S2 · `lnManagement.akzeptieren`
+- [x] S2 · `lnManagement.akzeptieren` 74fb0b3fcdc
 - [ ] S2 · `lnManagement.alsErhalten`
 - [ ] S2 · `lnManagement.boxAkzeptieren`
 - [ ] S2 · `lnManagement.boxManuellZuordnen`
@@ -190,10 +190,10 @@ Même cadre pour tous : carte, « Ja », résultat relu dans la base, Rückgäng
 - [ ] S2 · `lnManagement.dateiLoeschen`
 - [ ] S2 · `lnManagement.entkoppeln`
 - [ ] S2 · `lnManagement.neuZuordnen`
-- [ ] S2 · `lnPostfach.ausnahmeSetzen`
+- [x] S2 · `lnPostfach.ausnahmeSetzen` 74fb0b3fcdc
 - [ ] S2 · `lnPostfach.erwartungBestaetigen`
-- [ ] S2 · `lnPostfach.kwOeffnen`
-- [ ] S2 · `lnPostfach.kwSchliessen`
+- [x] S2 · `lnPostfach.kwOeffnen` 74fb0b3fcdc
+- [x] S2 · `lnPostfach.kwSchliessen` 74fb0b3fcdc
 - [ ] S2 · `lnPostfach.prioritaetSetzen`
 - [ ] S2 · `nachfassen.nachfassen`
 - [ ] S2 · `notifications.ablehnungGrundKorrigieren`
@@ -201,7 +201,7 @@ Même cadre pour tous : carte, « Ja », résultat relu dans la base, Rückgäng
 - [x] S2 · `projekte.nachtragAendern` 65ce9dbdc86
 - [x] S2 · `projekte.nachtragZahlung` 65ce9dbdc86
 - [x] S2 · `projekte.varianteAnnehmen` 65ce9dbdc86
-- [ ] S2 · `rechnung.bezahltSetzen`
+- [x] S2 · `rechnung.bezahltSetzen` 74fb0b3fcdc
 - [ ] S2 · `statistik.rechnungZeitraumSetzen`
 - [ ] S2 · `tagesbericht.auftragUebernehmen`
 - [ ] S2 · `tagesbericht.hinweisBestaetigen`
