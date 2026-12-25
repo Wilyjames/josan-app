@@ -11,7 +11,7 @@
 // ============================================================
 
 /** Der Klang eines Wortes, grob : was ein fremder Mund zusammenwirft (ch und sch, h und nichts, w und f, stimmhaft und stimmlos, i und ü), fällt hier zusammen. */
-const LAUTE = [[/ß/g, "s"], [/tsch|sch|ch|(?<=i)g\b/g, "x"], [/ph|v|w|pf/g, "f"], [/tz|z|c(?!k)/g, "s"], [/ck|q|g/g, "k"], [/ng|nk/g, "n"], [/h/g, ""], [/d|th/g, "t"], [/b/g, "p"], [/ei|ai|ey|ay/g, "A"], [/eu|äu|oi/g, "O"], [/ie|ü|y|j/g, "i"], [/ä|ö/g, "e"], [/u/g, "o"], [/m/g, "n"], [/er\b/g, "a"], [/r\b/g, "x"], [/(.)\1+/g, "$1"]];
+const LAUTE = [[/ß/g, "s"], [/tsch|sch|ch/g, "x"], [/ig\b/g, "ix"], [/ph|v|w|pf/g, "f"], [/tz|z|c(?!k)/g, "s"], [/ck|q|g/g, "k"], [/ng|nk/g, "n"], [/h/g, ""], [/d|th/g, "t"], [/b/g, "p"], [/ei|ai|ey|ay/g, "A"], [/eu|äu|oi/g, "O"], [/ie|ü|y|j/g, "i"], [/ä|ö/g, "e"], [/u/g, "o"], [/m/g, "n"], [/er\b/g, "a"], [/r\b/g, "x"], [/(.)\1+/g, "$1"]];
 export const grobKlang = (t) => LAUTE.reduce((x, [a, b]) => x.replace(a, b), String(t || "").toLowerCase()).replace(/[^a-zAO]/g, "");
 const VOKAL = /[aeioAO]/;
 /** Abstand zweier Klänge, 0 (gleich) … 1 ; ein Vokal wiegt halb. */
@@ -36,7 +36,11 @@ wie viele stunden hat {P} {T} [gearbeitet]
 such [mir] einen ersatz für {P} [{T}|für {T}]
 (verschiebe|streiche|lösche) die schicht von {P} [{T}] [auf {T}]
 wer (kann|könnte) {T} für {P} (einspringen|arbeiten|übernehmen)
-(hat|ist) {P} {T} (urlaub|frei|krank|eingeplant|verfügbar|da)`.split("\n");
+(hat|ist) {P} {T} (urlaub|frei|krank|eingeplant|verfügbar|da)
+wer hat {T} noch keine schicht
+hat {P} den plan (gelesen|bestätigt)
+sind alle stunden (vom|von|für) {T} geprüft
+wann kommt der (neue bus|bus)`.split("\n");
 const auf = (m) => { const x = m.match(/\(([^()[\]]*)\)|\[([^()[\]]*)\]/); if (!x) return [m.replace(/\s+/g, " ").trim()]; const w = (x[1] ?? x[2]).split("|"); if (x[2] !== undefined) w.push(""); return w.flatMap((y) => auf(m.slice(0, x.index) + y + m.slice(x.index + x[0].length))); };
 let ganz = null; const ganzeSaetze = () => (ganz ||= [...new Set(GANZ.flatMap(auf))]);
 
@@ -44,6 +48,7 @@ let ganz = null; const ganzeSaetze = () => (ganz ||= [...new Set(GANZ.flatMap(au
 const TAT = /^(streich|lösch|stornier|lehn|genehmig|verschieb|tausch|ersetz|send|bestätig|entfern|kündig|plan|setz|trag|nimm|buch|melde)/;
 
 /** Aus der Liste (hausListe) : `pruefe(streng, frei)` → { worte, abstand, geflickt } oder null. */
+const GANZ_NAH = 0.275, GANZ_VOR = 0.05;
 export function hausSatz({ saetze, stelle, kennt = () => true, rufe = [] }) {
   const drei = new Set(), nach = new Map(), A = "^", E = "$";
   for (const s of [...saetze, ...ganzeSaetze()]) { const w = s.split(" "), t = [A, A, ...(s.includes("{") ? w : stelle(w).map((x) => x.art)), E, E];
@@ -78,15 +83,31 @@ export function hausSatz({ saetze, stelle, kennt = () => true, rufe = [] }) {
     }
     return best;
   }
+  /** Letzter Weg : der GANZE Satz des Hauses, der am ähnlichsten klingt (« wer ist diese woche gern » → « … krank »). Nur Fragen und Anzeigen, nie ein Befehl, der etwas ändert ;
+   *  die Namen kommen aus dem strengen Hören. Er muss nah sein, bei beiden Ohren, und deutlich näher als jeder andere. */
+  let muster = null;
+  function naechster(streng, frei, t) {
+    if (t.some((x) => x.art === "{Z}") || [...streng, ...frei].some((w) => /(zig|ßig|zehn|hundert)$/.test(w))) return null;   // eine gehörte Zahl geht nicht verloren
+    if (frei.every((w) => kennt(w)) && klangAbstand(frei.join(""), streng.join("")) < 0.03) return null;   // beide Ohren sind sich einig, in Worten des Hauses : es bleibt
+    if (!muster) { muster = new Map(); for (const s of [...saetze, ...ganzeSaetze()]) { const x = s.includes("{") ? s.split(" ").map(wort) : stelle(s.split(" ")); if (x.length < 3 || TAT.test(x[0].text) || !/^(wer|wo|was|wie|wann|welche[rsn]?|hat|ist|habe|sind|mit|zeig|gibt|ich)$/.test(x[0].text) || x.some((y) => y.art === "{Z}")) continue; muster.set(x.map((y) => y.art).join(" "), x); } }
+    const namen = t.filter((x) => x.art === "{P}" || x.art === "{O}"), zeit = t.filter((x) => x.art === "{T}").map((x) => x.text), roh = frei.join(""), hart = streng.join(""), laenge = grobKlang(roh).length;
+    const zeiten = zeit.length && frei.join(" ").includes(zeit[0]) ? [zeit[0]] : [...new Set([...zeit, "heute", "morgen", "gestern", "diese woche", "nächste woche"])]; let best = null, zweiter = 9;
+    for (const x of muster.values()) { const f = x.filter((y) => y.art === "{P}" || y.art === "{O}"); if (f.length !== namen.length || f.some((y, i) => y.art !== namen[i].art)) continue; const hatZeit = x.some((y) => y.art === "{T}"); if (!hatZeit && zeit.length && frei.join(" ").includes(zeit[0])) continue;   // eine gehörte Zeit geht nicht verloren
+      if (x.filter((y) => y.art === "{T}").length > 1) continue;
+      for (const z of hatZeit ? zeiten : [""]) { let i = 0; const l = x.map((y) => (y.art === "{T}" ? z : platz(y) ? namen[i++].text : y.text)), g = l.join(""), n = grobKlang(g).length; if (Math.abs(n - laenge) > 0.35 * laenge) continue;
+        const a = klangAbstand(g, roh), b = klangAbstand(g, hart), w = (a + b) / 2; const satz = l.join(" "), kern = satz.replace(" heute", "");   // mit oder ohne « heute » : dieselbe Frage, kein Zweifel
+        if (!best || w < best.w) { if (best && best.kern !== kern) zweiter = best.w; best = { w, a, b, satz, kern }; } else if (kern !== best.kern) zweiter = Math.min(zweiter, w); } }
+    return best && best.w <= GANZ_NAH && Math.max(best.a, best.b) <= 0.36 && zweiter - best.w >= (best.b < 0.05 ? 0.03 : GANZ_VOR) ? { worte: best.satz.split(" "), abstand: best.w, geflickt: 9, fern: 0 } : null;
+  }
   return function pruefe(streng, frei, { weit = 0.5, name = 0.62 } = {}) {
     const roh = frei.map((x) => x.word), hart = streng.map((x) => x.word), sicher = new Set(roh); const einig = roh.join(" ") === hart.join(" ");
     let t = stelle(hart), geflickt = 0, k = 0;
     //  Ein Name entscheidet, WER gemeint ist : er muss klingen wie das, was in genau diesen Sekunden frei gehört wurde.
     for (const x of t) { const w = streng.slice(k, k += x.text.split(" ").length); if (x.art !== "{P}" && !TAT.test(x.art)) continue; const da = frei.filter((y) => Math.min(y.end, w.at(-1).end) - Math.max(y.start, w[0].start) > 0.4 * Math.min(y.end - y.start, w.at(-1).end - w[0].start)).map((y) => y.word).join(""); x.fern = klangAbstand(x.text, da); if (x.fern > name) return null; }
      if (t.length < 3 || !t.every((x) => platz(x) || kennt(x.text))) return null;
-    while (falsch(t).length && geflickt < 2) { const b = nameFinden(t) || (einig ? null : flicken(t, sicher)); if (!b) return null; t = b.t; geflickt++; }
-    if (falsch(t).length) return null;
+    const t0 = t; while (falsch(t).length && geflickt < 2) { const b = nameFinden(t) || (einig ? null : flicken(t, sicher)); if (!b) return naechster(hart, roh, t0); t = b.t; geflickt++; }
+    if (falsch(t).length) return naechster(hart, roh, t0);
     const worte = t.map((x) => x.text).join(" ").split(" "), abstand = klangAbstand(worte.join(""), roh.join(""));
-    return abstand <= weit ? { worte, abstand, geflickt, fern: Math.max(0, ...t.map((x) => x.fern || 0)) } : null;
+    return abstand > (geflickt ? 0.4 : weit) ? naechster(hart, roh, t0) : { worte, abstand, geflickt, fern: Math.max(0, ...t.map((x) => x.fern || 0)) };
   };
 }

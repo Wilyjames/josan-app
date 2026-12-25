@@ -11,6 +11,8 @@ import { memJetzt } from "../../../components/loesen/speicher.js";
 import { werJetzt } from "../../../lib/zwilling/loesen/ausfuehren.js";
 import { loesungenFuer } from "../../../lib/zwilling/loesen/register.js";
 
+/** « Aufgabe an … », « In meine Aufgaben » (u-aufgabe.js, <domaine>-aufgabe) : une tâche sans plus. « Beim Kunden nachfassen » est un geste du métier, même s'il passe par une tâche. */
+const NUR_AUFGABE = /(?:^|-)aufgabe(?:-|$)/;
 let mem = null, bis = 0;
 /** Une seule vue de la mémoire pour toutes les lignes d'un même dessin. */
 const memKurz = () => { const t = Date.now(); if (!mem || t > bis) { mem = memJetzt(); bis = t + 1000; } return mem; };
@@ -19,5 +21,11 @@ export function loesenVon(eintraege, wer = werJetzt()) {
   if (!loestAn() || !wer.drole || wer.drole === "mitarbeiter") return null;
   const l = eintraege.map((e) => (e.entscheidet ? null : dingVon(e, memKurz()))); if (!l.length || l.some((x) => !x || x.ursache !== l[0].ursache)) return null;
   const dinge = [...new Map(l.flatMap((x) => x.dinge).map((d) => [d.id, d])).values()], da = loesungenFuer(l[0].ursache, dinge, wer); if (!da.length) return null;
-  return { ursache: l[0].ursache, dinge, eigen: da.some((x) => !x.loesung.aufgabe) && !da[0].loesung.aufgabe };
+  return { ursache: l[0].ursache, dinge, eigen: !NUR_AUFGABE.test(da[0].loesung.id) };
+}
+/** Un sujet (« Nach Thema ») et toutes ses lignes : seulement si elles sont exactement les siennes, pour qu'un appui règle tout ce que son nombre dit. */
+export function loesenGruppe(g, eintraege, wer = werJetzt()) {
+  const soll = new Set((g.ids || []).map(String)), l = eintraege.filter((e) => (e.ids || []).some((x) => soll.has(String(x)))), da = new Set(l.flatMap((e) => (e.ids || []).map(String)));
+  const r = soll.size && da.size === soll.size && [...soll].every((x) => da.has(x)) ? loesenVon(l, wer) : null;
+  return r && r.dinge.length === g.anzahl ? r : null;   // « 73 fehlende Rechnungen » in 13 Bündeln : der Knopf würde « 13 » sagen ; eine Zahl überall, sonst keiner
 }
