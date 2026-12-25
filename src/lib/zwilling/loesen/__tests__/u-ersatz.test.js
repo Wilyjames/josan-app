@@ -51,7 +51,10 @@ describe("die Wege", () => {
     const x = (await ersatzWege([{ id: "schicht:2026-12-28:1-2" }], { standVon: () => st, jetzt: JETZT, absagen: ohne })).je["schicht:2026-12-28:1-2"]; expect(x.grund).toBeUndefined(); expect(x.wege[0].g.schichten.map((s) => s.id)).toEqual(["KW53-2026|1|2"]);
   });
   it("vor dem Rechnen und für mehrere : derselbe Knopf, mit der Zahl", () => {
-    expect(knoepfeFuer("absage", [D], EL).knoepfe[0].knopf).toBe("Beste Lösung übernehmen"); expect(knoepfeFuer("absage", [D, { id: "schicht:2-3" }], EL).knoepfe[0].knopf).toBe("Beste Lösung für alle 2 übernehmen");
+    expect(knoepfeFuer("absage", [D], EL).knoepfe[0].knopf).toBe("Beste Lösung übernehmen"); expect(knoepfeFuer("absage", [D, { id: "schicht:2-3" }], EL).knoepfe[0].knopf).toBe("Beste Lösungen übernehmen");
+    const w = (name, id, rest = 0) => ({ wege: [{ kennung: id, namen: [name], folgen: [], rest, schichten: [id] }] }), D2 = { id: "schicht:2-3" }, kn = (je) => { ersatzWissenSetzen("", null); ersatzWissenSetzen("absage", je); return knoepfeFuer("absage", [D, D2], EL).knoepfe[0]; };
+    expect(kn({ [D.id]: w("Ada", "a"), [D2.id]: w("Bea", "b") }).knopf).toBe("Beste Lösung für alle 2 übernehmen"); expect(kn({ [D.id]: w("Ada", "a", 1), [D2.id]: w("Bea", "b") })).toMatchObject({ knopf: "Beste Lösung für 2 Schichten übernehmen" });
+    expect(kn({ [D.id]: w("Ada", "a"), [D2.id]: { wege: [], grund: "Dafür ist gerade niemand frei." } }).knopf).toBe("Ada einsetzen"); ersatzWissenSetzen("", null);
     for (const l of LOESUNGEN) expect(loesungFehler(l)).toEqual([]); expect(knoepfeFuer("person", [D], { drole: "material", jetzt: new Date() }).knoepfe[0].id).toBe("aufgabe-person");
   });
   it("doppelt zur selben Zeit : sie behält eine Baustelle, die andere bekommt einen Ersatz (ohne den Schalter des Wochenplans)", async () => {

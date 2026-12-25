@@ -61,3 +61,14 @@ export async function wissenLesen({ ursache, dinge: roh, wer = werJetzt() }) {
   const t = await tueren(); let neu = false; for (const n of namen) if (typeof t[n] === "function") try { await t[n]({ ursache, dinge }, wer); neu = true; } catch (e) { console.warn("[zwilling-loesen]", n, e && e.message); }
   return neu;
 }
+/** Welche Knöpfe hier nichts ausrichten könnten (LOESUNG.kann, oder eine leere Auswahl). Liest nur. → geht(loesung, ding, zeile) oder null: nichts fällt weg. Was nicht gelesen ist, bleibt stehen. */
+export async function machbarLesen({ ursache, dinge: roh, wer = werJetzt() }) {
+  const dinge = dingeRein(roh); if (!wer.drole || !dinge.length) return null; const t = await tueren(), nein = new Set(), leer = new Set(), arg = (l) => ({ dinge: ids(l), namen: Object.fromEntries(l.filter((d) => d.name).map((d) => [d.id, d.name])) });
+  const L = new Map(); for (const x of loesungenFuer(ursache, dinge, wer)) L.set(x.loesung.id, x); for (const d of dinge) for (const x of loesungenFuer(ursache, [d], wer, { zeile: true })) { const y = L.get(x.loesung.id); if (!y) L.set(x.loesung.id, { ...x, nurZeile: true }); else if (y.nurZeile) y.dinge = [...y.dinge, ...x.dinge]; }
+  const lese = async (n, l) => { if (typeof t[n] !== "function") return null; try { return await t[n](arg(l), wer); } catch (e) { console.warn("[zwilling-loesen]", n, e && e.message); return null; } };
+  await Promise.all([...L.values()].map(async ({ loesung: l, dinge: d, nurZeile }) => {
+    if (l.kann) { const r = await lese(l.kann, d); if (Array.isArray(r)) { const da = new Set(r.map(String)); d.forEach((x) => { if (!da.has(x.id)) nein.add(`${l.id}|${x.id}`); }); } }
+    if (!nurZeile || dinge.length === 1) for (const f of felder(l)) if (f.art === "wahl" && f.quelle && !f.frei) { const r = await lese(f.quelle, d), w = Array.isArray(r) ? r : r && r.wahl; if (Array.isArray(w) && !w.length) leer.add(l.id); }
+  }));
+  return nein.size || leer.size ? (l, d, zeile) => !nein.has(`${l.id}|${d.id}`) && !(leer.has(l.id) && (!zeile || dinge.length === 1)) : null;
+}

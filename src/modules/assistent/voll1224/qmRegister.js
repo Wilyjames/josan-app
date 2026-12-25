@@ -2,15 +2,15 @@
 // Chaque bouton du dossier d'une Abweichung a sa phrase : bewerten, Sofortmaßnahme, Ursachen, erledigt melden, Ergebnis, Maßnahme zurückziehen, Erklärung
 // anfordern et la retirer, Wirksamkeit, schließen, wieder öffnen. « Erfassen » et « Maßnahme anlegen » restent où ils sont (handelnBueroMehr.js, handelnBueroDritte.js).
 // Ici se prépare la carte ; la porte est celle de l'écran (lib/audit/nichtkonformitaeten.js), qui juge le droit et l'état. Ce qui manque avant la clôture est dit, avec la phrase à dire.
-import { txt, klein, nein, rufNeu, RUECKNAHME, maVon, homonym } from "../handelnBueroHilfe.js"; import { personenImSatz } from "../handelnEmpfaenger.js";
-import { anzeigeTag, berlinTag } from "../../../lib/dates.js";
+import { txt, klein, nein, rufNeu, RUECKNAHME, maVon, homonym, tagLesen, TAGWORT } from "../handelnBueroHilfe.js"; import { personenImSatz } from "../handelnEmpfaenger.js";
+import { anzeigeTag, berlinTag, berlinTagPlus } from "../../../lib/dates.js";
 import { kurz, teilen, ohneEnde, enthaelt } from "./projektHilfe.js";
 
 export const NK_TUER = Object.freeze({ BEWERTEN: "abweichungBewerten", SOFORT: "sofortmassnahmeFesthalten", URSACHE: "ursacheFesthalten", ERLEDIGT: "massnahmeErledigtMelden", ERGEBNIS: "massnahmeErgebnis", M_ZURUECK: "massnahmeZurueckziehen",
-  FRAGEN: "erklaerungAnfordern", F_ZURUECK: "erklaerungZurueckziehen", WIRKSAM: "wirksamkeitPruefen", SCHLIESSEN: "abweichungSchliessen", OEFFNEN: "abweichungWiederOeffnen" });
+  FRAGEN: "erklaerungAnfordern", F_ZURUECK: "erklaerungZurueckziehen", WIRKSAM: "wirksamkeitPruefen", FRIST: "massnahmeFrist", SCHLIESSEN: "abweichungSchliessen", OEFFNEN: "abweichungWiederOeffnen" });
 /** porte → le geste du registre. Rien d'autre ne passe. */
 const GESTE = Object.freeze({ [NK_TUER.BEWERTEN]: "bewerten", [NK_TUER.SOFORT]: "sofortmassnahme", [NK_TUER.URSACHE]: "ursacheFesthalten", [NK_TUER.ERLEDIGT]: "korrekturMelden", [NK_TUER.ERGEBNIS]: "ergebnisFesthalten", [NK_TUER.M_ZURUECK]: "massnahmeZurueckziehen",
-  [NK_TUER.FRAGEN]: "erklaerungAnfordern", [NK_TUER.F_ZURUECK]: "erklaerungZurueckziehen", [NK_TUER.WIRKSAM]: "wirksamkeitPruefen", [NK_TUER.SCHLIESSEN]: "schliessen", [NK_TUER.OEFFNEN]: "wiedereroeffnen" });
+  [NK_TUER.FRAGEN]: "erklaerungAnfordern", [NK_TUER.F_ZURUECK]: "erklaerungZurueckziehen", [NK_TUER.WIRKSAM]: "wirksamkeitPruefen", [NK_TUER.FRIST]: "fristSetzen", [NK_TUER.SCHLIESSEN]: "schliessen", [NK_TUER.OEFFNEN]: "wiedereroeffnen" });
 
 const L = (x) => (Array.isArray(x) ? x : []);
 const register = async () => import("../../../lib/audit/nichtkonformitaeten.js");
@@ -89,6 +89,14 @@ async function mZurueckLesen(o) {
   const w = massnahmeWahl(kopf, v.n, () => true, bsp, "Zu dieser Abweichung steht keine Maßnahme."); if (w.halt) return w; const grund = ohneEnde(text), zeilen = [["Abweichung", nenn(v.n)], ["Maßnahme", txt(w.m.text)], ["Grund", grund || "fehlt"]]; if (!grund) return { halt: `Warum wird die Maßnahme zurückgezogen? ${bsp}`, zeilen };
   return { zeilen, offen: [BLEIBT], schritt: schritt(o, NK_TUER.M_ZURUECK, { id: v.n.id, massnahmeId: w.m.id, grund }, "Die Maßnahme zurückziehen") };
 }
+const BIS = new RegExp(`\\b(?:bis|auf)\\s+(?:zum\\s+|den\\s+)?(${TAGWORT})(?=[\\s,;.:]|$)`, "iu"), UM = /\bum\s+(\d{1,2}|eine|einen|zwei|drei|vier)\s+(tage?|wochen?)\b/iu, ZAHL = { eine: 1, einen: 1, zwei: 2, drei: 3, vier: 4 };
+async function fristLesen(o) {
+  const bsp = "Zum Beispiel: Verlängere die Frist der Maßnahme in Hanau um eine Woche"; const { kopf, text } = teilen(o.satz), leer = "Hier wartet keine Maßnahme mehr auf „erledigt“.", ohne = kopf.replace(BIS, " ").replace(UM, " ").replace(/\b(?:frist|verlänger\S*|verschieb\S*|spanne|termin)\b/giu, " ");
+  const v = await vorgang(o, ohne, bsp, { passt: (n) => lebend(n).some((m) => !m.gemeldetAm), leer }); if (v.halt) return v; const w = massnahmeWahl(ohne, v.n, (m) => !m.gemeldetAm, bsp, leer); if (w.halt) return w;
+  const heute = berlinTag(o.jetzt), alt = txt(w.m.frist), b = BIS.exec(o.satz), u = UM.exec(o.satz), z = u ? (ZAHL[klein(u[1])] || Number(u[1])) * (/^w/iu.test(u[2]) ? 7 : 1) : 0, frist = b ? tagLesen(b[1], o.jetzt) : z ? berlinTagPlus(alt > heute ? alt : heute, z) : null;
+  const zeilen = [["Abweichung", nenn(v.n)], ["Maßnahme", txt(w.m.text)], ["Bisher bis", alt ? anzeigeTag(alt) : "nicht eingetragen"], ["Neu bis", frist ? anzeigeTag(frist) : "fehlt"], ...(text ? [["Grund", ohneEnde(text)]] : [])]; if (!frist) return { halt: b ? "Dieser Tag ist schon vorbei, oder es gibt ihn nicht." : `Bis wann? ${bsp}`, zeilen }; if (frist < heute) return { halt: "Dieser Tag ist schon vorbei.", zeilen }; if (frist === alt) return { halt: "Diese Frist steht schon da.", zeilen };
+  return { zeilen, schritt: schritt(o, NK_TUER.FRIST, { id: v.n.id, massnahmeId: w.m.id, frist, vorher: alt, grund: ohneEnde(text) }, "Die neue Frist an der Maßnahme eintragen") };
+}
 // ---- 7. demander une explication à une personne ; 8. retirer la question ---------------------------------------------
 async function fragenLesen(o) {
   const bsp = "Zum Beispiel: Fordere eine Erklärung von Max Muster zu Hanau an: Warum fehlte die Absperrung?"; const { kopf, text } = teilen(o.satz); const { personen, mehrdeutig } = personenImSatz(kopf, maVon(o.welt)); if (mehrdeutig.length) return { halt: homonym(mehrdeutig) };
@@ -138,6 +146,7 @@ export const NK_GESTEN = Object.freeze([
   G("nk-ergebnis", "Ergebnis der Maßnahme", "nichtkonformitaet_massnahme", /^(?:bitte\s+)?(?:halte?|trag|erfass|schreib|notier)\S*\s+(?:.*\s)?ergebnis\s+(?:der|zur|von|für)\s+(?:.*\s)?ma(?:ß|ss)nahmen?(?=\s|:|$)/iu, ergebnisLesen),
   G("nk-m-zurueck", "Maßnahme zurückziehen", "nichtkonformitaet_massnahme", /^(?:bitte\s+)?(?:zieh|nimm)\S*\s+(?:.*\s)?ma(?:ß|ss)nahme\b.*\bzurück(?=[\s:.!]|$)/iu, mZurueckLesen),
   G("nk-f-zurueck", "Frage zurückziehen", "nichtkonformitaet", /^(?:bitte\s+)?(?:zieh|nimm)\S*\s+(?:die\s+)?(?:frage|bitte\s+um\s+erklärung|erklärung)\b.*\bzurück(?=[\s:.!]|$)/iu, fZurueckLesen),
+  G("nk-frist", "Frist der Maßnahme ändern", "nichtkonformitaet_massnahme", /^(?:bitte\s+)?(?:verlänger|verschieb|setz|änder|gib)\S*\s+(?:.*\s)?(?:frist|termin)\b.*\bma(?:ß|ss)nahme|^(?:bitte\s+)?(?:verlänger|verschieb)\S*\s+(?:.*\s)?ma(?:ß|ss)nahme(?=\s|:|$)|^(?:bitte\s+)?gib\S*\s+der\s+ma(?:ß|ss)nahme\s.*\bmehr\s+zeit/iu, fristLesen),
   G("nk-fragen", "Erklärung anfordern", "nichtkonformitaet", /^(?:bitte\s+)?(?:forder|hol|verlang|erbitt)\S*\s+(?:.*\s)?(?:erklärung|stellungnahme)(?=\s|:|$)/iu, fragenLesen),
   G("nk-wirksam", "Wirksamkeit prüfen", "nichtkonformitaet", /^(?:bitte\s+)?(?:prüf|trag|halte?|bestätig|erfass)\S*\s+(?:.*\s)?wirksamkeit(?=\s|:|$)|^(?:die\s+)?ma(?:ß|ss)nahmen?\s+.*\b(?:ist|sind|war|waren)\s+(?:nicht\s+)?(?:un)?wirksam(?=[\s:,.!]|$)/iu, wirksamLesen),
   G("nk-erledigt", "Maßnahme erledigt melden", "nichtkonformitaet_massnahme", /^(?:bitte\s+)?(?:meld|setz|hak|markier)\S*\s+(?:.*\s)?ma(?:ß|ss)nahme\b.*\b(?:erledigt|fertig|ab)(?=[\s:.!]|$)|^(?:die\s+)?ma(?:ß|ss)nahme\s+.*\bist\s+(?:erledigt|fertig|gemacht|durchgeführt)(?=[\s:.!]|$)/iu, erledigtLesen),
@@ -154,6 +163,7 @@ export function nkTueren() {
   };
   return {
     ...Object.fromEntries(Object.keys(GESTE).map((p) => [p, p === NK_TUER.ERGEBNIS ? async ({ ergebnis, ...a } = {}) => { const r = await (await repo()).ergebnisFesthalten({ id: a.id, massnahmeId: a.massnahmeId, ergebnis, beobachtetAm: a.beobachtetAm, nachweis: a.nachweis, von: a.von, drole: a.profil }); return !r || r.refus ? nein(txt(r && r.refus && r.refus.code) || "nein", txt(r && r.refus && r.refus.text)) : { ok: true, id: a.id }; } : tun(p)])),
+    massnahmeFristWeg: async ({ id, massnahmeId, vorher, profil, von: wer } = {}) => { const r = await (await repo()).fristSetzen({ id, massnahmeId, frist: vorher, grund: RUECKNAHME, von: wer, drole: profil }); return r.refus ? nein(r.refus.code, r.refus.text) : { ok: true }; },
     abweichungSchliessenWeg: async ({ id, profil, von: wer } = {}) => { const r = await (await repo()).wiedereroeffnen({ id, grund: RUECKNAHME, von: wer, drole: profil }); return r.refus ? nein(r.refus.code, r.refus.text) : { ok: true, hinweis: "Die Abweichung ist wieder offen. Die Wirksamkeit ist neu zu prüfen." }; },
     erklaerungAnfordernWeg: async ({ id, profil, von: wer, ergebnis } = {}) => { const r = await (await repo()).erklaerungZurueckziehen({ id, erklaerungId: (ergebnis || {}).id, grund: RUECKNAHME, von: wer, drole: profil }); return r.refus ? nein(r.refus.code, r.refus.text) : { ok: true }; },
   };

@@ -10,7 +10,7 @@ import { darfSchreiben, schreibRechteAktuell } from "../../../../roles.js";
 import { checkinRef } from "../../../../../modules/antraege/logic.js";
 import { abwesenheitsListe } from "../../../../../modules/abwesenheit/logic.js";
 import { teile } from "../erkennen.js";
-import { satz, zahlWort, zeitraum, wochenIn, schichtenIn, beruehrt, istOrt, istPerson, tagWort, uhr, txt, liste, lebt, einmal, aktive, rueckfrage, nichtGelesen } from "../werkzeug.js";
+import { satz, zahlWort, zeitraum, wochenIn, schichtenIn, beruehrt, istOrt, istPerson, tagWort, uhr, txt, liste, lebt, einmal, aktive, rueckfrage, nichtGelesen, einTag } from "../werkzeug.js";
 
 const PLAN = { view: "plan" };
 const nachTag = (a, b) => a.iso.localeCompare(b.iso) || txt(a.von).localeCompare(txt(b.von)), ortWort = (x) => (x.f.baustelle ? ` auf ${x.f.baustelle}` : "");
@@ -39,7 +39,7 @@ export const EINSATZ = {
   "plan-f21": {
     titel: "Zwei Schichten am selben Tag", quelle: "Wochenplan", ansicht: "plan", braucht: ["plan"],
     leser(x) {
-      const z = abHeute(x, zeitraum(x.f)), leer = ohneWoche(x, z); if (leer) return leer;
+      const z = /gab es|hatte|waren|\bwar\b/i.test(txt(x.f.roh)) ? zeitraum(x.f, "monat") : abHeute(x, zeitraum(x.f)), leer = ohneWoche(x, z); if (leer) return leer;
       const je = new Map(); for (const e of schichtenIn(x, z).filter((k) => istPerson(x, k.name, k.maId)).sort(nachTag)) { const k = `${e.iso}|${txt(e.maId) || namensSchluessel(e.name)}`; if (!je.has(k)) je.set(k, []); je.get(k).push(e); }
       const l = [...je.values()].filter((g) => new Set(g.map((e) => `${e.block}|${uhr(e)}`)).size > 1), wer = einmal(l.map((g) => g[0].name));
       return satz(l.length ? `${z.wort}: ${zahlWort(wer.length, "Person hat", "Personen haben")} mehr als eine Schicht am selben Tag.` : x.f.person ? `${z.wort}: ${x.f.person} hat an keinem Tag zwei Schichten.` : `${z.wort}: Niemand hat zwei Schichten am selben Tag.`,
@@ -49,7 +49,7 @@ export const EINSATZ = {
   "plan-f22": {   // « Vor Ort » vom Telefon der Person ; der Server gibt es nur, wer den Plan schreiben darf (ma_status_lesen)
     titel: "Vor Ort gemeldet", quelle: "Wochenplan und die Meldung „Vor Ort“ aus der App der Mitarbeiter", ansicht: "plan", darf: (drole) => !!drole && darfSchreiben("plan", drole, schreibRechteAktuell()) === true, braucht: ["plan", "checkin"],
     leser(x) {
-      const tag = x.f.zeit.genannt === "tag" ? x.f.zeit.tag : x.heute, z = { von: tag, bis: tag, wort: tagWort(tag) }, leer = ohneWoche(x, z); if (leer) return leer;
+      const tag = einTag(x) || x.heute, z = { von: tag, bis: tag, wort: tagWort(tag) }, leer = ohneWoche(x, z); if (leer) return leer;
       if (tag > x.heute) return satz(`${z.wort}: Dieser Tag kommt erst noch. Vorher kann sich niemand vor Ort melden.`, [], { ziel: PLAN });
       const jetzt = tag < x.heute ? 9999 : minuten(berlinUhr(x.jetzt)), karte = new Map(x.q.checkin.map((c) => [c.ref, c])), alle = schichtenIn(x, z).filter((e) => istOrt(x, e.baustelle) && istPerson(x, e.name, e.maId)).sort(nachTag);
       if (!alle.length) return satz(`${z.wort}${ortWort(x)}: ${x.f.person ? `${x.f.person} hat` : "Es ist"} keine Schicht${x.f.person ? "" : " geplant"}.`, [], { ziel: PLAN });

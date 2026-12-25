@@ -31,6 +31,9 @@ const NACH_TUER = Object.freeze({
 const NACH_KNOPF = Object.freeze({
   "zahlung-nachfassen": uebergeben("verwaltung"), "defizit-pruefen": uebergeben("statistiker"), "defizit-nachtrag": uebergeben("projektmanager"), "defizit-rechnung": uebergeben("lnb"), "zuordnung-annehmen": "zugeordnet", "zuordnung-alle": "auf alle verteilt",
   "lohn-abzug-ja": "bestätigt", "lohn-abzug-nein": "abgelehnt", "lohn-vorschuss-ja": "genehmigt", "lohn-vorschuss-nein": "abgelehnt", "fahrzeug-unterschrift": "erinnert", "beleg-nachricht": "Nachricht gesendet",
+  "konto-mail-fehlt": uebergeben("verwaltung"), "zahlung-schreiben": uebergeben("verwaltung"), "vertrag-nachtrag": uebergeben("projektmanager"), "rechnung-nachweise": "Nachweise angefordert", "ln-annehmen": "angenommen",
+  "nk-massnahme": "Maßnahme festgelegt", "nk-massnahme-eigene": "Maßnahme festgelegt", "nk-stellungnahme": "angefordert", "nk-schliessen": "abgeschlossen", "nk-frist": "Frist verlängert", "unfall-angaben": "angefordert", "unfall-fertig": "abgeschlossen", "schulung-termin": "Termin eingetragen",
+  "fahrzeug-reparatur-geben": "Zur Freigabe vorgelegt", "fahrzeug-reparatur-bitten": uebergeben("chefin"), "fahrzeug-reparatur-freigeben": "freigegeben",
 });
 /** Le mot d'un bouton pour une chose ; "" : personne ne l'a écrit (dit par le test danach.test.js, jamais remplacé par « erledigt »). */
 export function wortDanach(l, ding, { eingabe = "", wer = null } = {}) {
