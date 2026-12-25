@@ -2928,7 +2928,7 @@ export function meinMaterial(inventar, bewegungen, maName) {
       menge = meins ? Math.round(meins.menge * 100) / 100 : 0;
       if (menge <= 0) continue;
     }
-    out.push({ artikelId, name: a ? a.name : artikelId, code: a ? matArtikelCode(a) : "",
+    out.push({ artikelId, name: (a ? a.name : artikelId !== "undefined" && artikelId) || "Artikel ohne Namen", code: a ? matArtikelCode(a) : "",
       kategorie: a ? a.kategorie : "sonstiges", baustelle, menge, einheit: a ? a.einheit : undefined,
       // n°290 : la date de CE qui est encore chez lui — pas celle d'une remise
       // qu'il a déjà rendue ou transférée ailleurs.

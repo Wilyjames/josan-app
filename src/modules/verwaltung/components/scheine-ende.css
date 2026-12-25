@@ -12,3 +12,5 @@
  .shell .content .sch-ende-akt>button{flex:none;min-height:2.25rem;height:2.25rem;margin:0;padding:0 .875rem;border-radius:.5rem;font-size:var(--fs-md);box-shadow:none}
  .shell .content .sch-ende-akt>.btn-prim{background:var(--tinte);color:var(--flaeche)}
 }
+/* Telefon (MA-TELEFON, 25.12.2026) : die Zeile « Wer und welcher Schein » schließt die Karte, ohne Leere darunter */
+@media (max-width:40rem){.shell .content .sch-ende{padding-bottom:.25rem}.shell .content .sch-ende-liste>summary{min-height:2.75rem;line-height:2.25rem}}

@@ -10,7 +10,7 @@ vi.mock("../../notifications/repository.js", async (orig) => {
   const echt = await orig();
   return { ...echt, notificationsRepository: { ...echt.notificationsRepository, sende: async (n) => n, zurueckziehen: async () => {} } };
 });
-const { MEM, setDemo, setGlobalDemo, sGet } = await import("../../../lib/storage.js");
+const { MEM, setDemo, setGlobalDemo, sGet, sSet } = await import("../../../lib/storage.js");
 const { setVerlaufAkteur } = await import("../../../lib/verlauf.js");
 const { setSchreibRechteAktuell } = await import("../../../lib/roles.js");
 const { zeitbefundRepository, PRAESENZ_INZWISCHEN, DURCHFUEHRUNG_INZWISCHEN } = await import("../repository.js");
@@ -35,10 +35,13 @@ describe("REV-ZB-19 · Präsenz", () => {
       .rejects.toThrow(PRAESENZ_INZWISCHEN);
     expect((await praesenz()).st).toBe("abwesend");
   });
-  it("« vor Ort » vom Telefon ist keine Entscheidung eines anderen : das Büro trägt « anwesend » ein (S2, 25.12.)", async () => {
-    await zeitbefundRepository.qualifizieren({ ...BASIS, status: "anwesend", grund: "", akteur: "A (erfunden)" }); const A = MEM["state:anwesen"], k = Object.keys(A)[0]; A[k] = { st: "vorort", ts: "2026-11-09T06:00:00.000Z", name: BASIS.person.name };
-    await zeitbefundRepository.qualifizieren({ ...BASIS, status: "anwesend", grund: "", akteur: "B (erfunden)", erwartet: "offen" });
-    expect((await praesenz()).st).toBe("anwesend");
+  it("25.12. : « unterwegs », « vorort », « feierabend » du téléphone ne sont pas une présence : l'écran voit « offen », le bureau peut noter « anwesend »", async () => {
+    for (const st of ["unterwegs", "vorort", "feierabend"]) {
+      await zeitbefundRepository.qualifizieren({ ...BASIS, status: "abwesend", grund: "krank", akteur: "A (erfunden)" });
+      const alle = await sGet("state:anwesen", {}), k = Object.keys(alle)[0]; await sSet("state:anwesen", { ...alle, [k]: { ...alle[k], st, grund: "" } });
+      await zeitbefundRepository.qualifizieren({ ...BASIS, status: "anwesend", grund: "", akteur: "B (erfunden)", erwartet: "offen" });
+      expect((await praesenz()).st).toBe("anwesend");
+    }
   });
   it("« Alle anwesend » porte « offen » comme état vu", () => {
     const z = { sid: "s", tag: "2026-11-09", person: { name: "X (erfunden)" }, ort: ORT, praesenz: { status: "offen" }, durchfuehrung: { status: "offen" } };

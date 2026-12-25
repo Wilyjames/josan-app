@@ -16,7 +16,7 @@ export const ZVH_CSS = `
 .zvh-zahl[data-ton=rot]{border-left-color:var(--st-gefahr)}.zvh-zahl[data-ton=rot] b{color:var(--st-gefahr)}
 .zvh-zahl[data-ton=orange]{border-left-color:var(--st-warn)}.zvh-zahl[data-ton=orange] b{color:var(--st-warn)}
 .zvh-zahl[data-ton=ok]{border-left-color:var(--st-ok)}.zvh-zahl[data-ton=ok] b{color:var(--st-ok)}
-.zvh-zahl[data-ton=info]{border-left-color:var(--st-info)}.zvh-zahl[data-ton=info] b{color:var(--st-info)}
+.zvh-zahl[data-ton=info]{border-left-color:var(--st-info)}.zvh-zahl[data-ton=info] b{color:var(--st-info)}.zvh .zvh-zahl>.zvh-k{justify-content:flex-start;padding:0;border:0;background:none;color:inherit}.zvh .zvh-zahl>.zvh-k:hover:not(:disabled)~span,.zvh .zvh-zahl>.zvh-k[aria-pressed=true]~span{text-decoration:underline}
 .zvh-liste{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
 .zvh-z{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:2px 14px;align-items:baseline;padding:10px 12px;border-radius:10px;background:var(--grund);border-left:4px solid var(--linie);min-width:0}
 .zvh-z[data-ton=rot]{border-left-color:var(--st-gefahr)}.zvh-z[data-ton=orange]{border-left-color:var(--st-warn)}

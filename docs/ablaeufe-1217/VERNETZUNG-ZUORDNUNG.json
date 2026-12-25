@@ -1198,7 +1198,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "domaene": "verw",
    "lot": "V12",
    "gruppe": "D4.verwaltung.dokumentAblauf"
@@ -1210,7 +1210,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "domaene": "verw",
    "lot": "V12",
    "gruppe": "D4.verwaltung.dokumentAblauf"
@@ -1246,7 +1246,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "domaene": "verw",
    "lot": "V12",
    "gruppe": "D4.verwaltung.dokumentAblauf"
@@ -1282,7 +1282,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "domaene": "verw",
    "lot": "V12",
    "gruppe": "D4.verwaltung.dokumentAblauf"
@@ -1330,7 +1330,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "domaene": "verw",
    "lot": "V12",
    "gruppe": "D4.verwaltung.dokumentRegister"
@@ -1366,7 +1366,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "domaene": "verw",
    "lot": "V12",
    "gruppe": "D4.verwaltung.dokumentRegister"
@@ -1426,7 +1426,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "domaene": "verw",
    "lot": "V12",
    "gruppe": "D4.verwaltung.dokumentRegister"
@@ -1486,7 +1486,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "domaene": "verw",
    "lot": "V12",
    "gruppe": "D4.verwaltung.dokumentRegister"
@@ -1534,7 +1534,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "domaene": "verw",
    "lot": "V12",
    "gruppe": "D4.verwaltung.dokumentRegister"
@@ -1594,7 +1594,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "domaene": "verw",
    "lot": "V12",
    "gruppe": "D4.verwaltung.dokumentRegister"
@@ -1654,7 +1654,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "domaene": "verw",
    "lot": "V12",
    "gruppe": "D4.verwaltung.dokumentRegister"
@@ -1714,7 +1714,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "domaene": "verw",
    "lot": "V12",
    "gruppe": "D4.verwaltung.dokumentRegister"
@@ -1762,7 +1762,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "domaene": "verw",
    "lot": "V12",
    "gruppe": "D4.verwaltung.personalakteDokument"
@@ -1798,7 +1798,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "domaene": "verw",
    "lot": "V12",
    "gruppe": "D4.verwaltung.personalakteDokument"
@@ -1858,7 +1858,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "domaene": "verw",
    "lot": "V12",
    "gruppe": "D4.verwaltung.personalakteDokument"
@@ -1918,7 +1918,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "domaene": "verw",
    "lot": "V12",
    "gruppe": "D4.verwaltung.personalakteDokument"
@@ -1978,7 +1978,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "domaene": "verw",
    "lot": "V12",
    "gruppe": "D4.verwaltung.personalakteDokument"
@@ -2014,7 +2014,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "domaene": "verw",
    "lot": "V12",
    "gruppe": "D4.verwaltung.funktionenZuordnen"
@@ -2074,7 +2074,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "domaene": "verw",
    "lot": "V12",
    "gruppe": "D4.verwaltung.funktionenZuordnen"
@@ -2134,7 +2134,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "domaene": "verw",
    "lot": "V12",
    "gruppe": "D4.verwaltung.funktionenZuordnen"
@@ -2194,7 +2194,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "domaene": "verw",
    "lot": "V12",
    "gruppe": "D4.verwaltung.schulung"
@@ -2230,7 +2230,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "domaene": "verw",
    "lot": "V12",
    "gruppe": "D4.verwaltung.schulung"
@@ -2290,7 +2290,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "domaene": "verw",
    "lot": "V12",
    "gruppe": "D4.verwaltung.schulung"
@@ -2350,7 +2350,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "domaene": "verw",
    "lot": "V12",
    "gruppe": "D4.verwaltung.schulung"
@@ -2362,7 +2362,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "domaene": "verw",
    "lot": "V12",
    "gruppe": "D4.verwaltung.urlaubKonto"
@@ -2410,7 +2410,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "domaene": "verw",
    "lot": "V12",
    "gruppe": "D4.verwaltung.urlaubKonto"
@@ -2458,7 +2458,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "domaene": "verw",
    "lot": "V12",
    "gruppe": "D4.verwaltung.urlaubKonto"
@@ -2518,7 +2518,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "domaene": "verw",
    "lot": "V12",
    "gruppe": "D4.verwaltung.urlaubKonto"
@@ -2554,7 +2554,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "domaene": "verw",
    "lot": "V12",
    "gruppe": "D4.verwaltung.uebertragVerfall"
@@ -2614,7 +2614,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "domaene": "verw",
    "lot": "V12",
    "gruppe": "D4.verwaltung.uebertragVerfall"
@@ -2674,7 +2674,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "domaene": "verw",
    "lot": "V12",
    "gruppe": "D4.verwaltung.kosten"
@@ -2734,7 +2734,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "domaene": "verw",
    "lot": "V12",
    "gruppe": "D4.verwaltung.kosten"
@@ -2794,7 +2794,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "domaene": "verw",
    "lot": "V12",
    "gruppe": "D4.verwaltung.kosten"
@@ -2854,7 +2854,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "domaene": "verw",
    "lot": "V12",
    "gruppe": "D4.verwaltung.kosten"
@@ -2914,7 +2914,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "domaene": "verw",
    "lot": "V12",
    "gruppe": "D4.verwaltung.medizinisch"
@@ -2974,7 +2974,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "domaene": "verw",
    "lot": "V12",
    "gruppe": "D4.verwaltung.medizinisch"
@@ -3034,7 +3034,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "domaene": "verw",
    "lot": "V12",
    "gruppe": "D4.verwaltung.medizinisch"
@@ -3082,7 +3082,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "domaene": "verw",
    "lot": "V12",
    "gruppe": "D4.verwaltung.psaBestand"
@@ -3130,7 +3130,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "domaene": "verw",
    "lot": "V12",
    "gruppe": "D4.verwaltung.psaBestand"
@@ -3178,7 +3178,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "domaene": "verw",
    "lot": "V12",
    "gruppe": "D4.verwaltung.psaBestand"
@@ -3238,7 +3238,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "domaene": "verw",
    "lot": "V12",
    "gruppe": "D4.verwaltung.psaBestand"
@@ -3298,7 +3298,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "domaene": "verw",
    "lot": "V12",
    "gruppe": "D4.verwaltung.psaBestand"
@@ -3358,7 +3358,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "domaene": "verw",
    "lot": "V12",
    "gruppe": "D4.verwaltung.psaBestand"
@@ -3418,7 +3418,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "domaene": "verw",
    "lot": "V12",
    "gruppe": "D4.verwaltung.psaBestand"
@@ -3478,7 +3478,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "domaene": "verw",
    "lot": "V12",
    "gruppe": "D4.verwaltung.psaBestand"
@@ -3538,7 +3538,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "domaene": "verw",
    "lot": "V12",
    "gruppe": "D4.verwaltung.psaAusgabe"
@@ -3598,7 +3598,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "domaene": "verw",
    "lot": "V12",
    "gruppe": "D4.verwaltung.psaAusgabe"
@@ -3634,7 +3634,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "domaene": "verw",
    "lot": "V12",
    "gruppe": "D4.verwaltung.psaAusgabe"
@@ -3658,7 +3658,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "domaene": "verw",
    "lot": "V12",
    "gruppe": "D4.verwaltung.austrittDokumente"
@@ -3682,7 +3682,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "domaene": "verw",
    "lot": "V12",
    "gruppe": "D4.verwaltung.sicherheitsrisiko"
@@ -3718,7 +3718,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:104)",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:112)",
    "domaene": "verw",
    "lot": "V12",
    "gruppe": "D4.verwaltung.kundenStamm"
@@ -20952,7 +20952,7 @@
    "fall": "gelesen_ohne_wirkung",
    "regler": "Frist im FristenTab mit frei wählbarer Einheit",
    "brancher": "Einheit im FristenTab (ReglerVoll.jsx:114) auf die Einheit des Katalogs festlegen oder umrechnen; heute fällt eine Frist mit anderer Einheit still auf den Code-Wert zurück",
-   "beleg": "src/modules/zwillingRegler/leitstand/fristenWirken.js:70",
+   "beleg": "src/modules/zwillingRegler/leitstand/fristenWirken.js:72",
    "domaene": "netz",
    "lot": "V6.netz.3",
    "gruppe": "zwillingRegler"
@@ -20966,7 +20966,7 @@
    "fall": "nie_gelesen",
    "regler": "Eingestellte Fristen in einer Mitarbeiter-Sitzung",
    "brancher": "In der Mitarbeiter-Welt und nach einem 403 gelten immer die Code-Werte; serverseitig auswerten statt im Client",
-   "beleg": "src/modules/zwillingRegler/leitstand/fristenWirken.js:46",
+   "beleg": "src/modules/zwillingRegler/leitstand/fristenWirken.js:48",
    "domaene": "netz",
    "lot": "V6.netz.3",
    "gruppe": "zwillingRegler"
@@ -21106,7 +21106,7 @@
    "fall": "nie_gelesen",
    "regler": "Autonomiestufe 5 „Lernt selbst“ (zwilling_autonomie_setzen)",
    "brancher": "Für Zeilen auf Stufe 5 sichere Schwellen innerhalb der Stufe-5-Grenzen selbst setzen; sonst Vorschlag.",
-   "beleg": "src/modules/zwillingRegler/q2rest/schwellenVorschlag.js:127",
+   "beleg": "src/modules/zwillingRegler/q2rest/schwellenVorschlag.js:129",
    "domaene": "netz",
    "lot": "V12",
    "gruppe": "zwillingRegler"
@@ -21176,7 +21176,7 @@
    "fall": "nie_gelesen",
    "regler": "keiner (Schalter n3:q2_reste_1213)",
    "brancher": "Als Systemaufgabe ohne Stufe in einen Cron verlegen.",
-   "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:42",
+   "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:56",
    "domaene": "netz",
    "lot": "V6.netz.3",
    "gruppe": "zwillingRegler"
@@ -21288,7 +21288,7 @@
    "fall": "nie_gelesen",
    "regler": "Autonomie-Stufe der Ereignis-Abläufe (ausfall, neuer_auftrag, baustellenende, aufnahme, nachweis_ablauf, ln_abgelehnt, planaenderung)",
    "brancher": "Client meldet nur das Ereignis; die Stufe muss im Server-Ablauf gelesen werden und Schritt 2–4 (Vorschlag, nach Ja, selbst) auslösen.",
-   "beleg": "src/modules/zwillingZustand/laden.js:90",
+   "beleg": "src/modules/zwillingZustand/laden.js:91",
    "domaene": "netz",
    "lot": "V6.netz.3",
    "gruppe": "zwillingZustand"
@@ -21890,7 +21890,7 @@
    "fall": "nie_gelesen",
    "regler": "STUFEN / autopilot_stufen_lesen / netzSteuerung / zwilling_autonomie_setzen",
    "brancher": "Keine Datei dieses Loses liest eine Autonomie-Stufe; jede Stufe 1–5 der Lohn-Abläufe ist heute fest verdrahtet. Anschluss: je Ablauf ein Leser der Stufe vor dem Schreibschritt (z. B. azkEinstellungen.js:141, azk.js:82, lohnexport.js:407).",
-   "beleg": "src/modules/zwillingRegler/etape7/stand.js:73",
+   "beleg": "src/modules/zwillingRegler/etape7/stand.js:81",
    "domaene": "lohn",
    "lot": "V11",
    "gruppe": "zwillingRegler"
@@ -21904,7 +21904,7 @@
    "fall": "nie_gelesen",
    "regler": "STUFEN (Regler zwillingRegler)",
    "brancher": "Keine Datei dieses Loses liest STUFEN, autopilot_stufen_lesen, netzSteuerung oder zwilling_autonomie_setzen. Anschluss: je Geste (z. B. lohn.bueroMonatUebernehmen, lohn.einsatzbereichSetzen, lohn.datevPnrUebernehmen) vor der Porte die Stuf…",
-   "beleg": "src/modules/zwillingRegler/etape7/stand.js:73",
+   "beleg": "src/modules/zwillingRegler/etape7/stand.js:81",
    "domaene": "lohn",
    "lot": "V11",
    "gruppe": "zwillingRegler"
@@ -32033,7 +32033,7 @@
    "quelle": "D5",
    "id": "D5.S.stufe5.grenzen",
    "was": "Stufe-5-Grenzen ganzzahlig, Minimum ≥1, Maximum ≤90 Tage bzw. 720 Stunden; Hinweis 'nie Lohn oder Geld' nur Text (Stufe5Zeile.jsx:108).",
-   "beleg": "src/modules/zwillingRegler/stufe5/stand.js:83",
+   "beleg": "src/modules/zwillingRegler/stufe5/stand.js:84",
    "art": "stufe",
    "standard": 1,
    "paie": false,
@@ -32660,7 +32660,7 @@
    "quelle": "DL",
    "id": "DL.lohn.buero.vierAugen",
    "was": "Wer eine Buero-Zeile erfasst oder zuletzt korrigiert hat, kann sie nicht selbst validieren (buero.js:496, monatPruefen buero.js:535).",
-   "beleg": "src/modules/lohn/buero.js:1435",
+   "beleg": "src/modules/lohn/buero.js:1433",
    "art": "stufe",
    "standard": 3,
    "paie": true,
@@ -32671,7 +32671,7 @@
    "quelle": "DL",
    "id": "DL.lohn.buero.pflichtgrund",
    "was": "Pflichtgrund fuer Papierkorb, Korrektur (buero.js:395), Pruefung aufheben (buero.js:590), Kondition entfernen (buero.js:688), Monat oeffnen (buero.js:844), Fiche loeschen (bueroPersonal.js:383).",
-   "beleg": "src/modules/lohn/buero.js:338",
+   "beleg": "src/modules/lohn/buero.js:336",
    "art": "stufe",
    "standard": 3,
    "paie": true,
@@ -32781,7 +32781,7 @@
    "quelle": "DL",
    "id": "DL.S.lohn.freigabe_garden",
    "was": "Freigabe-Knopf gesperrt bei Dokumentsperre oder Vorab-Sperre (Monat zu, Klärung, ohne Satz; freigabeVorab.js:23). Die Tür lohnRepository.freigeben bleibt Richter.",
-   "beleg": "src/modules/lohn/components/LohnBereich.jsx:1413",
+   "beleg": "src/modules/lohn/components/LohnBereich.jsx:1415",
    "art": "stufe",
    "standard": 3,
    "paie": true,
@@ -32791,7 +32791,7 @@
   {
    "quelle": "DL",
    "id": "DL.S.lohn.export_garden",
-   "was": "abzugSperre (Abzüge nicht gelesen) und azkSperre (src/modules/lohn/components/LohnBereich.jsx:892) verhindern Export/Abschluss mit falschem Plafond.",
+   "was": "abzugSperre (Abzüge nicht gelesen) und azkSperre (src/modules/lohn/components/LohnBereich.jsx:894) verhindern Export/Abschluss mit falschem Plafond.",
    "beleg": "src/modules/lohn/components/LohnBereich.jsx:513",
    "art": "stufe",
    "standard": 3,
@@ -32891,7 +32891,7 @@
    "quelle": "DL",
    "id": "DL.lohn_konditionen_monat_zu",
    "was": "konditionGeschlossenerMonat: eine datierte Version oder ihre Rücknahme, die einen geschlossenen Monat ändern würde, wird gemeldet/abgelehnt.",
-   "beleg": "src/modules/lohn/konditionen.js:537",
+   "beleg": "src/modules/lohn/konditionen.js:543",
    "art": "stufe",
    "standard": 0,
    "paie": true,
@@ -40038,7 +40038,7 @@
   {
    "ablauf": "DL.lohn.rechnungsausgangImport",
    "nr": 1,
-   "text": "DL.lohn.monatAbschluss — Lohnkosten-Rentabilität (abschlussRechnerFuer, src/modules/lohn/components/LohnBereich.jsx:2806) braucht das Register.",
+   "text": "DL.lohn.monatAbschluss — Lohnkosten-Rentabilität (abschlussRechnerFuer, src/modules/lohn/components/LohnBereich.jsx:2827) braucht das Register.",
    "art": "E1 Endsignal als Ereignis",
    "ziel": "DL.lohn.monatAbschluss",
    "domaene": "lohn",
@@ -41345,6 +41345,7 @@
     "src/lib/assistent/satzbuch1225.js",
     "src/lib/assistent/themen1224.js",
     "src/lib/assistent/themenSatz1224.js",
+    "src/lib/assistent/trainiert/gewichte1225.js",
     "src/lib/assistent/wissen/fragen/katalog-wily-1224.json",
     "src/lib/assistent/wissen/fragen/leser/fuehrtNicht.js",
     "src/modules/assistent/kurzBuero1225.js",
@@ -41651,10 +41652,12 @@
     "src/lib/zwilling/katalogModelle-1204.gen.json",
     "src/lib/zwilling/katalogModelle.gen.json",
     "src/modules/assistent/siebenOrdre1224.js",
+    "src/modules/assistent/voll1224/antwortTraegt1225.js",
     "src/modules/assistent/voll1224/auftragTafelMa1225.js",
     "src/modules/assistent/voll1224/bussgeld1225.js",
     "src/modules/assistent/voll1224/klartext1225.js",
     "src/modules/assistent/voll1224/ma8.js",
+    "src/modules/assistent/voll1224/maBau1225.js",
     "src/modules/planspiel1215/host/plan1222/ablaeufe/rattachement.js",
     "src/modules/planspiel1215/host/plan1222/dinge/_form.js",
     "src/modules/planspiel1215/host/plan1222/simkern/ablaeufe.js",

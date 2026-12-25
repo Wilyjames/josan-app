@@ -18,7 +18,7 @@ export const zeilenTuerSetzen = () => {}, offlineSensibelSetzen = () => {}, schr
 export const seriellesRepository = (_k, r) => r, seriell = (_k, f) => f;
 `;
 /** Ohne Rolle für die Summe : Glocken, Chat, Signale, v2-Schirme, Demo. Riefe die Rechnung sie doch, bräche sie ab (kein Betrag statt ein falscher). */
-const OHNE = /^src\/(modules\/(notifications|signale1216|v2\/(?!kern\/appTor)[^/]+|chat|zwillingZustand|zwillingRegler|planspielFassung)|lib\/(demo|dispo))\//;
+const OHNE = /^src\/(modules\/(notifications|signale1216|v2\/(?!kern\/appTor)[^/]+|chat|zwillingZustand|zwillingRegler|planspielFassung)|lib\/(demo|dispo(?!\/wocheErsetzenPlan)))\//;
 const LEER = "export default undefined;", ABFRAGEN = "export const queryClient = { invalidateQueries() {}, getQueryData() {}, setQueryData() {}, clear() {} }; export const cacheQuelle = () => {};";
 export async function buendel() {
   const b = await rolldown({ input: path.join(RACINE, "supabase/functions/lohnkosten-rechnen/eingang.js"), platform: "neutral", shimMissingExports: true, logLevel: "silent",

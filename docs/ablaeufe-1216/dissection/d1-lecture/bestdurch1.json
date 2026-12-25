@@ -508,8 +508,8 @@
   "src/modules/bestaetigung/conf2RejeuTor.js:132 — en échec du rejeu, la réponse hors ligne n'est signalée au MA que si a.maId existe ; sinon console.warn seul : la réponse est perdue sans que personne le sache (la saisie en file a déjà été retirée l.124).",
   "src/modules/bestaetigung/maeClient.js:12 — maeClientAn rend schalterAn(MAE_CLIENT) sans `=== true`, à la différence de tous les autres interrupteurs du module.",
   "src/modules/bestaetigung/hooks.js:143 — sous mae:client AUS, Ganze Woche écrit sous le nom de session `name`, pas celui de la cellule : cellule au nom divergent → clé conf2 différente de celle lue par Dispo/Lohn.",
-  "src/modules/bestaetigung/logic.js:465 — optimistischeAntwort déplie la confirmation v1 avec alleSchichtenVon(week, e.name) sans maId : un homonyme peut être affiché vert de façon optimiste.",
+  "src/modules/bestaetigung/logic.js:476 — optimistischeAntwort déplie la confirmation v1 avec alleSchichtenVon(week, e.name) sans maId : un homonyme peut être affiché vert de façon optimiste.",
   "src/modules/bestaetigung/befehle.js:203 — le refus nach_versand ne s'applique qu'au statut « bestaetigt » ; abgelehnt/pendeln passent la porte client et seront refusés au serveur (asymétrie).",
-  "src/modules/bestaetigung/logic.js:201 et src/modules/bestaetigung/components/BestaetigungsStand.jsx:20 — commentaires citant des numéros de ligne périmés d'UnbestaetigtBoard (737, 752)."
+  "src/modules/bestaetigung/logic.js:212 et src/modules/bestaetigung/components/BestaetigungsStand.jsx:20 — commentaires citant des numéros de ligne périmés d'UnbestaetigtBoard (737, 752)."
  ]
 }

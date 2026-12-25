@@ -17,4 +17,9 @@ describe("der nachgereichte Grund", () => {
     expect(grundNach("Wer arbeitet heute?", { faden: URLAUB })).toBeNull(); expect(grundNach("nein", { faden: URLAUB })).toBeNull(); expect(grundNach("Schick Max eine Nachricht", { faden: URLAUB, ordre: () => true })).toBeNull();
     expect(grundNach("doch da", { faden: x("Storniere den Urlaub", "Diese Person findet Wily nicht.") })).toBeNull(); expect(grundNach("doch da", { faden: [{ ...URLAUB[0], stand: "nein" }] })).toBeNull(); expect(grundNach("doch da", {})).toBeNull();
   });
+  it("eine Frage zu jemand anderem ist nie der Grund (S1 25.12 : -16 Stunden bei Bruno, Grund « azk linus stand jetz »)", () => {
+    const welt = { data: { stammdaten: { mitarbeiter: [{ id: "1", name: "Max Muster" }, { id: "2", name: "Erika Beispiel" }] } } }, k = x("azk max minus 16", "Dafür braucht es einen Grund. Zum Beispiel: Korrigiere das Zeitkonto von Max Muster um -5 Stunden: doppelt gezählt", { entwurf: { zeilen: [["Person", "Max Muster"]] } });
+    for (const q of ["azk erika stand jetz", "resturlaub erika", "erika minus 4", "welche stunden hat erika"]) expect(grundNach(q, { faden: k, welt })).toBeNull();
+    expect(grundNach("ausgezahlt", { faden: k, welt })).toBe("azk max minus 16: ausgezahlt"); expect(grundNach("neu gefragt", { faden: k, welt, frage: () => true })).toBeNull();
+  });
 });

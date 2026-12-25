@@ -1,0 +1,20 @@
+/* MA-TELEFON · 25.12.2026 (Ordre du Chef : « le css doit être premium même au tél ») — MEIN DIGITALER ZWILLING AM TELEFON, bis 40rem.
+   Dieselbe Zeile wie « Bei dir » in der Lage (smart/telefon1225.css) : Sache links, ihr Knopf rechts, immer an derselben Stelle. Der Rechner bleibt, wie er ist. */
+@media screen and (max-width:40rem){
+.zn[data-schirm=mein]:not(#_):not(#_) .zn-rolle .zn-zeile{grid-template-columns:minmax(0,1fr) minmax(6.75rem,auto);gap:0 .75rem;align-items:center;min-height:0;padding:.75rem var(--jo-2)}
+.zn[data-schirm=mein]:not(#_):not(#_) .zn-rolle .zn-zeile::before{display:none}
+.zn[data-schirm=mein]:not(#_):not(#_) .zn-rolle .zn-zeile::after{inset-inline:var(--jo-2)}
+.zn[data-schirm=mein]:not(#_):not(#_) .zn-rolle .zn-zeile>.zn-zeile-text{align-self:center;min-height:2.75rem;padding:0;color:var(--jo-leise);font-size:var(--jo-14);line-height:var(--jo-zeile)}
+.zn[data-schirm=mein]:not(#_):not(#_) .zn-rolle .zn-zeile-text strong{font-size:var(--jo-17);font-weight:var(--jo-fest);line-height:1.35;letter-spacing:0;hyphens:manual}
+.zn[data-schirm=mein]:not(#_):not(#_) .zn-rolle .zn-zeile-text small{margin-top:.125rem;font-size:var(--jo-14);line-height:var(--jo-zeile)}
+.zn[data-schirm=mein]:not(#_):not(#_) .zn-rolle .zn-zeile-text small b{font-weight:var(--jo-ruhig)}
+.zn[data-schirm=mein]:not(#_):not(#_) .zn-rolle .zn-zeile>.loes:is(:not(.fertig):not(:has(form,.loes-feld,.loes-w))){grid-column:2;max-width:none;margin:0;justify-items:stretch}
+.zn[data-schirm=mein]:not(#_):not(#_) .zn-rolle .zn-zeile>.loes .loes-haupt{width:100%}
+.zn[data-schirm=mein]:not(#_):not(#_) .zn-rolle .zn-zeile :is(.zn-knopf,.loes-ja):not([data-art=haupt]){width:100%;max-width:9.5rem;min-height:var(--jo-knopf);padding:.25rem .75rem;border:1px solid var(--jo-kontur);border-radius:var(--jo-r);background:none;box-shadow:none;color:var(--jo-tinte);font-size:var(--jo-14);font-weight:var(--jo-fest);white-space:normal}
+}
+/* große Schrift auf schmalem Glas : der Knopf nimmt die Zeile darunter, überall gleich */
+@media screen and (max-width:40rem){@container zn (max-width:20em){
+.zn[data-schirm=mein]:not(#_):not(#_) .zn-rolle .zn-zeile:not(#_){grid-template-columns:minmax(0,1fr);gap:.5rem 0}
+.zn[data-schirm=mein]:not(#_):not(#_) .zn-rolle .zn-zeile>.loes:not(#_):not(#_){grid-column:1}
+.zn[data-schirm=mein]:not(#_):not(#_) .zn-rolle .zn-zeile :is(.zn-knopf,.loes-ja):not(#_){max-width:none}
+}}

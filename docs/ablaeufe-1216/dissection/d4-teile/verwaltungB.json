@@ -1191,7 +1191,7 @@
    "titre_de": "Dokumenttyp anlegen oder ändern (inkl. Plansperre je Funktion)",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:680",
-    "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:84",
+    "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:87",
     "src/modules/verwaltung/repository.js:563",
     "src/modules/verwaltung/repository.js:622",
     "src/modules/verwaltung/repository.js:3439",
@@ -1208,7 +1208,7 @@
      "cible": "dokument_typen (miroir dual si dualSchreiben et pas d5EinSchreiber)"
     }
    ],
-   "ecran": "VerwaltungBereich › Dokumente › Dokumenttypen (src/modules/verwaltung/components/VerwaltungBereich.jsx:680) ; PlansperreJeFunktion (src/modules/verwaltung/components/PlansperreJeFunktion.jsx:84)",
+   "ecran": "VerwaltungBereich › Dokumente › Dokumenttypen (src/modules/verwaltung/components/VerwaltungBereich.jsx:680) ; PlansperreJeFunktion (src/modules/verwaltung/components/PlansperreJeFunktion.jsx:87)",
    "bouton": "Speichern / case de la grille Plansperre",
    "declencheur": "clic",
    "suivants": [
@@ -3156,7 +3156,7 @@
    "regler": {
     "wo": [
      "src/lib/autopilot/autopilot.js:62 (autopilotDarf — aucun appel pour cet Ablauf)",
-     "src/modules/zwillingRegler/etape7/stand.js:104"
+     "src/modules/zwillingRegler/etape7/stand.js:112"
     ],
     "granularite": "aucun"
    },
@@ -3246,7 +3246,7 @@
     {
      "geste": "verwaltung.dokumentTypSpeichern",
      "profil": "verwaltung",
-     "ecran": "VerwaltungBereich › Dokumente › Dokumenttypen (src/modules/verwaltung/components/VerwaltungBereich.jsx:680) ; PlansperreJeFunktion (src/modules/verwaltung/components/PlansperreJeFunktion.jsx:84)",
+     "ecran": "VerwaltungBereich › Dokumente › Dokumenttypen (src/modules/verwaltung/components/VerwaltungBereich.jsx:680) ; PlansperreJeFunktion (src/modules/verwaltung/components/PlansperreJeFunktion.jsx:87)",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
@@ -3420,7 +3420,7 @@
    "regler": {
     "wo": [
      "src/lib/autopilot/autopilot.js:62 (autopilotDarf — aucun appel pour cet Ablauf)",
-     "src/modules/zwillingRegler/etape7/stand.js:104"
+     "src/modules/zwillingRegler/etape7/stand.js:112"
     ],
     "granularite": "aucun"
    },
@@ -3780,7 +3780,7 @@
    "regler": {
     "wo": [
      "src/lib/autopilot/autopilot.js:62 (autopilotDarf — aucun appel pour cet Ablauf)",
-     "src/modules/zwillingRegler/etape7/stand.js:104"
+     "src/modules/zwillingRegler/etape7/stand.js:112"
     ],
     "granularite": "aucun"
    },
@@ -3996,7 +3996,7 @@
    "regler": {
     "wo": [
      "src/lib/autopilot/autopilot.js:62 (autopilotDarf — aucun appel pour cet Ablauf)",
-     "src/modules/zwillingRegler/etape7/stand.js:104"
+     "src/modules/zwillingRegler/etape7/stand.js:112"
     ],
     "granularite": "aucun"
    },
@@ -4091,7 +4091,7 @@
    "regler": {
     "wo": [
      "src/lib/autopilot/autopilot.js:62 (autopilotDarf — aucun appel pour cet Ablauf)",
-     "src/modules/zwillingRegler/etape7/stand.js:104"
+     "src/modules/zwillingRegler/etape7/stand.js:112"
     ],
     "granularite": "aucun"
    },
@@ -4180,7 +4180,7 @@
    "regler": {
     "wo": [
      "src/lib/autopilot/autopilot.js:62 (autopilotDarf — aucun appel pour cet Ablauf)",
-     "src/modules/zwillingRegler/etape7/stand.js:104"
+     "src/modules/zwillingRegler/etape7/stand.js:112"
     ],
     "granularite": "aucun"
    },
@@ -4430,7 +4430,7 @@
    "regler": {
     "wo": [
      "src/lib/autopilot/autopilot.js:62 (autopilotDarf — aucun appel pour cet Ablauf)",
-     "src/modules/zwillingRegler/etape7/stand.js:104"
+     "src/modules/zwillingRegler/etape7/stand.js:112"
     ],
     "granularite": "aucun"
    },
@@ -4548,7 +4548,7 @@
    "regler": {
     "wo": [
      "src/lib/autopilot/autopilot.js:62 (autopilotDarf — aucun appel pour cet Ablauf)",
-     "src/modules/zwillingRegler/etape7/stand.js:104"
+     "src/modules/zwillingRegler/etape7/stand.js:112"
     ],
     "granularite": "aucun"
    },
@@ -4607,7 +4607,7 @@
    "regler": {
     "wo": [
      "src/lib/autopilot/autopilot.js:62 (autopilotDarf — aucun appel pour cet Ablauf)",
-     "src/modules/zwillingRegler/etape7/stand.js:104"
+     "src/modules/zwillingRegler/etape7/stand.js:112"
     ],
     "granularite": "aucun"
    },
@@ -4717,7 +4717,7 @@
    "regler": {
     "wo": [
      "src/lib/autopilot/autopilot.js:62 (autopilotDarf — aucun appel pour cet Ablauf)",
-     "src/modules/zwillingRegler/etape7/stand.js:104"
+     "src/modules/zwillingRegler/etape7/stand.js:112"
     ],
     "granularite": "aucun"
    },
@@ -4774,7 +4774,7 @@
    "regler": {
     "wo": [
      "src/lib/autopilot/autopilot.js:62 (autopilotDarf — aucun appel pour cet Ablauf)",
-     "src/modules/zwillingRegler/etape7/stand.js:104"
+     "src/modules/zwillingRegler/etape7/stand.js:112"
     ],
     "granularite": "aucun"
    },

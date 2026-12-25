@@ -179,8 +179,8 @@ export function* dreiPlaeneSchritte(stand, { heute, uhrJetzt = uhrVon(heute), zi
 
   // 1. le plan lu, sur la semaine du but (un jour de marge de chaque côté : le repos se juge contre la veille et le lendemain)
   const von = plusTage(wo.montag, -1), ende = plusTage(bis, 1);
-  const mittel = mittelImHorizont(stand, von, ende, { an: mittelAn }), voll = echtMitAllem(stand, echteQuellen(stand), mittel);
-  const rz = realZustand({ wochen: stand.weeks, stammdaten: stand.sd || null, verf: stand.verf || null, von, bis: ende, mitRichter: false, echt: voll.echt, mittelQuellen: voll.mittelQuellen });
+  const lesen = (m) => { const v = echtMitAllem(stand, echteQuellen(stand), m); return realZustand({ wochen: stand.weeks, stammdaten: stand.sd || null, verf: stand.verf || null, von, bis: ende, mitRichter: false, echt: v.echt, mittelQuellen: v.mittelQuellen }); };
+  let rz = lesen(null);   // d'abord le plan seul : le but et sa semaine n'ont pas besoin des véhicules ni des lits (~1,5 s), et une semaine déjà passée ne les calcule jamais
   const annahmen = z.gerutscht ? [{ feld: "woche", text: `Annahme: ${wocheText}, denn in dieser Woche ist es dafür schon zu spät.` }] : [];
 
   // 2. le but : heures, jours, équipe — ce qui n'est pas dit vient du plan lu, et se nomme
@@ -216,7 +216,7 @@ export function* dreiPlaeneSchritte(stand, { heute, uhrJetzt = uhrVon(heute), zi
   const team = gegeben.length ? gegeben : teamVerteilen(z.anzahl != null ? z.anzahl : lern("team") ? L.personen : muster ? muster.posten.reduce((s, p) => s + p.anzahl, 0) : 0, muster ? muster.posten : []);
   if (!gegeben.length && team.length) annahmen.push({ feld: "team", text: `Annahme: ${team.map((p) => `${p.anzahl} × ${p.funktion}`).join(", ")}, verteilt wie das häufigste Team ${eigene.length ? "dieser Baustelle" : "im Plan"}.` });
   const kopf = { baustelle, woche: { montag: wo.montag, kw, jahr: wo.jahr, text: wocheText }, tage: tageIdx.map((d) => ({ index: d, tag: plusTage(wo.montag, d), name: WOCHENTAG[d] })),
-    schicht: { von: sVon, bis: sBis, text: `${sVon}–${sBis} Uhr` }, team, personenJeSchicht: team.reduce((s, p) => s + p.anzahl, 0), funktionen, annahmen, gelernt: gelerntAlle };
+    schicht: { von: sVon, bis: sBis, text: `${sVon}–${sBis} Uhr` }, team, personenJeSchicht: team.reduce((s, p) => s + p.anzahl, 0), funktionen, annahmen, gelernt: gelerntAlle, ...(e && e.material ? { material: e.material } : {}) };
   //  aucune semaine dite, et celle-ci n'a plus rien à planifier (vendredi après le début, « Montag » dit un jeudi) : la suivante, et la page le dit
   if (!tageIdx.length && !dos && !z.montag && !z.kw) return yield* dreiPlaeneSchritte(stand, { ...auftrag, ziel: { ...roh, montag: plusTage(wo.montag, 7), gerutscht: true } });
   if (!tageIdx.length) return yield ende1({ gelesen: true, schreibt: false, kopie: true, ziel: kopf, plaene: [], satz: "Die gewählten Tage dieser Woche sind schon vorbei: wähle eine spätere Woche." });
@@ -229,6 +229,8 @@ export function* dreiPlaeneSchritte(stand, { heute, uhrJetzt = uhrVon(heute), zi
   else if (satzDa) { kopf.schonDa = { satz: z.zusaetzlich === true ? `${satzDa.split(",")[0].replace(/\. Noch.*$/, "")}. Das neue Team kommt dazu.` : satzDa, zusaetzlich: z.zusaetzlich === true }; }
   if ([...jeTag.values()].every((l) => !l.length)) return yield ende1({ gelesen: true, schreibt: false, kopie: true, ziel: kopf, plaene: [], satz: `Hier fehlt niemand: an ${tageIdx.length === 1 ? "diesem Tag" : "allen gewählten Tagen"} sind schon genug Personen eingeteilt.` });
   kopf.gesucht = Object.fromEntries([...jeTag].map(([d, l]) => [d, l]));
+
+  const mittel = mittelImHorizont(stand, von, ende, { an: mittelAn }); if (mittel) rz = lesen(mittel);
 
   // 3. le mandat : une Schicht par jour, équipe entière ; le plan tenu reste en place (le juge refuse qui est pris ou sans repos)
   const neu = kopf.tage.filter(({ index }) => jeTag.get(index).length).map(({ tag, index }) => ({ engagementId: `neu:${tag}`, baustelle, segment: schichtSegment(tag, sVon, sBis), posten: jeTag.get(index).map((p) => ({ ...p, pflicht: true })), fest: false }));
@@ -306,7 +308,7 @@ export function* dreiPlaeneSchritte(stand, { heute, uhrJetzt = uhrVon(heute), zi
     nacht: nacht.angespannt ? { text: nacht.text } : null,
     quellenFehlen: Object.entries(rz.zustand.quellen || {}).filter(([, q]) => q !== "gelesen").map(([n]) => n).sort(),
     hinweise: basis ? liste(basis.hinweise) : [],
-    grenzen: [...(typeof anfahrt === "function" ? ["Anfahrt: einfache Strecke von der Startadresse jeder Person zur Baustelle, aus der Entfernungs-Matrix. Eine Fahrzeit ist dort nicht gespeichert."] : ["Anfahrt: die Entfernungs-Matrix ist hier nicht gelesen."]), "Der Wochenplan bleibt unverändert, bis du einen Plan mit Ja übernimmst."] });
+    grenzen: [...(typeof anfahrt === "function" ? ["Anfahrt: einfache Strecke von der Startadresse jeder Person zur Baustelle, aus früheren genehmigten Tankanfragen, sonst aus der Entfernungs-Matrix. Die Fahrzeit ist geschätzt: 50 km/h im Schnitt."] : ["Anfahrt: die Entfernungs-Matrix ist hier nicht gelesen."]), "Der Wochenplan bleibt unverändert, bis du einen Plan mit Ja übernimmst."] });
   };
   const gesehen = new Set(), plaene = [];
   for (const q of quellen) {

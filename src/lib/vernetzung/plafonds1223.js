@@ -28,6 +28,10 @@ export const HEBUNGEN = Object.freeze({
   "dc.zeigerSchliessen": { bereich: "dateien", gleich: ["zeiger"] },
   "dateien.fotoLoeschen": { bereich: "dateien", gleich: ["kasten", "fotoId", "erstes"] },
 });
+/** 25.12. (Concept 1 n° 6) : ein Schritt mit eigenem Schlüssel, der schon ein Rückgängig hat. Nichts wird angehoben, nur der Fund wird vor dem Schreiben neu gelesen wie bei den sieben. Schlüssel AUS : wie gestern. */
+export const FUND_NEU_LESEN = Object.freeze({ "ln.ln.anfordern.lnAnfordern": { schalter: "vernetzung:ln_anfordern_1225", bereich: "ln_anforderung", gleich: ["key"] },
+  "pl.bestaetigung.abwesenheitKonflikt.planungsfallErledigen": { schalter: "vernetzung:konflikt_weg_1225", bereich: "bestaetigung", gleich: ["id"] } });
+const fundVon = (id, lies) => { const h = Object.hasOwn(FUND_NEU_LESEN, id) ? FUND_NEU_LESEN[id] : null; try { return h && lies(h.schalter) === true ? h : null; } catch { return null; } };
 const hebungVon = (id) => (Object.hasOwn(HEBUNGEN, id) ? HEBUNGEN[id] : null);
 
 /** Le plafond relevé d'un geste, ou null = celui du code. Sans `ctx` : ce que le geste peut au mieux. */
@@ -45,7 +49,7 @@ let gelesen = new Map(); let gelesenAm = 0;
  * @param ausloeser les déclencheurs enregistrés (lauf.js les donne, ausloeserLeserSetzen).
  */
 export async function hebungHalt(auftrag, { lies = schalterAn, jetzt = Date.now(), person = ich, ausloeser = leserAusloeser, porten = null } = {}) {
-  const h = auftrag && auftrag.stufe === 4 ? hebungVon(auftrag.geste) : null;
+  const h = auftrag && auftrag.stufe === 4 ? hebungVon(auftrag.geste) || fundVon(auftrag.geste, lies) : null;
   if (!h) return null;
   const g = plafondsAn(lies) ? null : gesteVon(auftrag.geste);   // 24.12 : un geste qui a son Rückgängig est à 4 sans cette clé ; son fait est relu de même
   if (!plafondsAn(lies) && !(g && gesteDeckel(g, auftrag.entwurf || {}) === 4)) return zurueckgeben(auftrag, "plafond_aus", porten);   // clé rééteinte : ce qui n'est pas encore parti redevient une question Ja / Nein

@@ -64,7 +64,7 @@ export const HAUS_ZEILEN = [
   ["lohn-f16", ["abrechnungen|lohnabrechnungen|lohne", "entwurf|nicht freigegeben|unfertig|noch offen"], P, { nur: NUR_LO, frage: true }],
   ["lohn-f16", [P, "geld|lohn|gehalt|abrechnung", "freigegeben", "wurde|ist|hat|ob"], "schick|gib|nimm|zahl|vorschuss", { nur: NUR_LO, frage: true }],
   ["lohn-f16", [P, "geld|lohn|gehalt", "uberwiesen|nicht da|nicht angekommen", "wurde|ist|hat|ob"], "schick|gib|nimm|zahl|vorschuss", { nur: NUR_LO, frage: true, vorn: "bezahlt" }],
-  ...[["nacht", "nachtzuschlage?n?"], ["feiertag", "feiertagszuschlage?n?"], ["sonntag", "sonntagszuschlage?n?"], ["", "zuschlage?n?"]].map(([art, wort]) => ["lohn-f21", ["wer|welche leute|welche mitarbeiter", wort, `${MONAT}|bekommt|bekommen|hat`], `${P}|prozent|hoch`, { nur: LO, frage: true, ...(art ? { vorn: `art ${art}` } : {}) }]),
+  ...[["nacht", "nachtzuschlage?n?"], ["feiertag", "feiertagszuschlage?n?"], ["sonntag", "sonntagszuschlage?n?"], ["", "zuschlage?n?"]].map(([art, wort]) => ["lohn-f21", ["wer|welche leute|welche mitarbeiter", wort, `${MONAT}|bekommt|bekommen|hat`], `${P}|prozent|hoch|gearbeitet`, { nur: LO, frage: true, ...(art ? { vorn: `art ${art}` } : {}) }]),
   ["lohn-f21", [P, "zuschlage?n?|nachtzuschlage?n?|feiertagszuschlage?n?", "gekostet|kosten|bekommen|euro|wie ?viel", MONAT], "raus|streich|prozent", { nur: LO, frage: true }],
   ["plan-f40", [P, "gearbeitet|stunden", "oder|war das|waren das", `${TAG}|am`], "korrigier\\w*|bitte|trag|setz|andern?|nicht bis", { nur: NUR_LO, frage: true }],
   ["lohn-f25", [P, "krankengeld|lohnfortzahlung|krankenkasse", "schon|noch|berucksichtigt|zahlt|lauft|drin"], "anrufen|aufgabe|schreib|frag", { nur: NUR_LO, frage: true, rest: "#fortzahlung" }],

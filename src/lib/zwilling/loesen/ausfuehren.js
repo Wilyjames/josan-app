@@ -25,7 +25,7 @@ export function werJetzt(jetzt = new Date()) { const a = verlaufAkteur() || {}; 
 /** « 2 Urlaubstag(e) gezählt » : die Sätze der Schirme tragen beide Formen, der Knopf kennt die Zahl. */
 export const ohneKlammer = (t) => txt(t).replace(/(\d+)( (?:[^\s\d()]+ )?[^\s\d()]+)\((e|en|n|s|er)\)/gu, (_g, n, w, e) => `${n}${w}${n === "1" ? "" : e}`);
 /** Ein Schlüssel der Datenbank steht nie auf dem Bildschirm (« Kollision: state:… »). */
-const rein = (t) => { const s = ohneKlammer(t); return /^\s*kollision(?:\s*\([^)]*\))?(?::\s*\S+)?\s*$/iu.test(s) || /\bstate:[a-z]/iu.test(s) ? "Jemand hat das gerade gleichzeitig geändert. Bitte noch einmal versuchen." : s; };
+const rein = (t) => { const s = ohneKlammer(t); if (/keine berechtigung/iu.test(s) && /\bstate:[a-z]/iu.test(s)) return "Dein Profil darf das nicht schreiben. Gib es als Aufgabe weiter."; return /^\s*kollision(?:\s*\([^)]*\))?(?::\s*\S+)?\s*$/iu.test(s) || /\bstate:[a-z]/iu.test(s) ? "Jemand hat das gerade gleichzeitig geändert. Bitte noch einmal versuchen." : s; };
 const paare = (l) => (Array.isArray(l) ? l : []).filter((x) => Array.isArray(x) && x[0]).map(([d, g]) => [String(d), rein(g) || "Nicht geändert."]);
 export function ergebnisRein(r, dinge) {
   const da = new Set(ids(dinge)), getan = [...new Set((Array.isArray(r && r.getan) ? r.getan : []).map(String))].filter((x) => da.has(x)), nicht = paare(r && r.nicht).filter(([d]) => da.has(d) && !getan.includes(d));

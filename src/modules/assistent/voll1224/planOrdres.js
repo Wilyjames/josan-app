@@ -448,4 +448,4 @@ export function planKurz(q, { welt, jetzt = new Date() } = {}) {
   const O = orte(s, welt), a = tage(g[2], jetzt), b = tage(g[1], jetzt); return O.length === 1 && a && b && a.iso.length === 1 && b.iso.length === 1 ? `Kopiere ${O[0]} von ${lang(a.iso[0]).replace(", ", ", den ")} auf ${lang(b.iso[0]).replace(", ", ", den ")}` : null;
 }
 /** Für die Knöpfe des Zwillings (lib/zwilling/loesen/u-plan-tueren.js) : dieselben Prüfungen wie bei Wily. */
-export { arbzeit as arbeitszeit, ersatzLesenKarte as ersatzKarte };
+export { arbzeit as arbeitszeit, ersatzLesenKarte as ersatzKarte, leute, orte, teile, schichtenDer, namenDort, wochen as planWochen, FUELL };

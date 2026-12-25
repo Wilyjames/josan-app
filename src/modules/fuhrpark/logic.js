@@ -1075,7 +1075,7 @@ export function fuehrerscheinBestand(fuehrerscheine, mitarbeiter, now = new Date
 /** Libellé d'une option « Fahrer wählen » : le permis se lit AVANT le geste.
  *  Vert = rien à dire ; les trois autres états se nomment. `t` traduit les
  *  parties FIXES (le nom et le nombre de jours n'ont pas à l'être). */
-export function fahrerOptionLabel(name, fs, t = (s) => s) {
+export function fahrerOptionLabel(roh, fs, t = (s) => s) { const name = roh || t("Person ohne Namen");   // Z3 (25.12) : jamais « undefined »
   if (!fs || fs.status === "gueltig") return name;
   if (fs.status === "laeuft_ab") return "⏳ " + name + " — " + t(fs.label);
   return "⛔ " + name + " — " + t((fuehrerscheinSperre(fs) || {}).grund);

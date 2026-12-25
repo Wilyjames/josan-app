@@ -4,6 +4,7 @@ const KARTE = { "josan:zwilling_eins_1223": "an" };
 vi.mock("../../data/backendFlag.js", async (o) => ({ ...(await o()), readFromKarte: () => KARTE, schalterAn: (k) => KARTE[k] === "an" }));
 beforeEach(() => schalterLeserSetzen(() => KARTE)); schalterLeserSetzen(() => KARTE);
 const { bueroBefehl } = await import("../../modules/assistent/handelnBuero.js"), { TAFEL, fuellen, tafelSatz } = await import("../../modules/assistent/voll1224/auftragTafel1225.js"), { MA_TAFEL, TEAMLEITER_TAFEL } = await import("../../modules/assistent/voll1224/auftragTafelMa1225.js"), { zweiBitten } = await import("../../modules/assistent/voll1224/zweiAuftraege1225.js"), { unterwegs } = await import("../../modules/assistent/unterwegs.js");
+const { werteImSatz } = await import("../../modules/assistent/voll1224/werteImSatz1225.js");
 const NAMEN = ["Cleo Musterfeld", "Dario Beispiel", "Elif Übungsberg", "Bruno Probst-Probe", "Arvid Brachfeld", "Joris Fernbach", "Linus Tannreich", "Piet Entwurf", "Enno Sandmark", "Alba Testmann", "Sverre Morgental"], t7 = (x) => Array.from({ length: 7 }, () => x), JETZT = new Date("2026-12-24T09:00:00Z");
 const WAGEN = [["Kastenwagen 1", "XX-UE 100"], ["Kastenwagen 2", "XX-UE 101"], ["Bus 6", "XX-UE 105"]].map(([name, kennzeichen], i) => ({ id: `f${i}`, name, kennzeichen }));
 const WELT = { wissen: { r_fuhrpark: { fahrzeuge: WAGEN } }, data: { weeks: ["2026-12-21", "2026-12-28"].map((monday, i) => ({ tag: `w${i}`, monday, blocks: ["Musterstadt Gbf", "Testdorf BÜ", "Probeheim Strecke", "Beispielhausen Bf"].map((o) => ({ titles: t7(o), days: t7({ uhrzeit: "07:00-15:00" }), pers: [] })) })), stammdaten: { mitarbeiter: NAMEN.map((name, i) => ({ id: `m${i}`, name })), kunden: [] } } };
@@ -63,12 +64,28 @@ describe("⑤ der Teamleiter", () => {
   it.each([["wir brauchen noch vier warnwesten", "Weise der Materialwirtschaft eine Aufgabe zu: Wir brauchen noch vier warnwesten, bis 24.12.2026"], ["transporter 3 bremst schlecht", "Weise dem Fuhrpark eine Aufgabe zu: Transporter 3 bremst schlecht, bis 24.12.2026"], ["aufgabe fürs lager sechs lampen richten bis freitag", "Weise der Materialwirtschaft eine Aufgabe zu: Sechs lampen richten, bis 25.12.2026"], ["bescheid ans team parkplatz ist gesperrt", "Sag meinen Leuten Parkplatz ist gesperrt"]])("%s", (q, soll) => { const t = tafelSatz(q, o("teamleiter")); expect(t && t.satz).toBe(soll); });
   it("die Aufgaben haben ihre Karte, und nur der Teamleiter hat diese Zeilen", () => { expect(TEAMLEITER_TAFEL.filter(([id]) => id === "aufgabe").every(([, , , , m]) => karte(fuellen(m, { ...MW, stelle: "dem Fuhrpark", aufgabeText: "Reifen wechseln", bisHeute: "24.12.2026" }), "teamleiter") === "aufgabe")).toBe(true); expect(tafelSatz("das horn geht nicht mehr", o("einsatzleiter"))).toBe(null); });
 });
+// A5 25.12 : « bis » ging verloren ; aus « krank bis Sonntag » wurde nur der Sonntag, aus « Urlaub bis Freitag » nur der Freitag.
+describe("« bis » bleibt « bis »", () => {
+  const am25 = new Date("2026-12-25T10:00:00");
+  it.each([["ich bin krank bis sonntag", "bis 27.12.2026"], ["bis zum 29.12. krank", "bis 29.12.2026"], ["von montag bis freitag", "vom 28.12.2026 bis 01.01.2027"], ["am sonntag krank", "am 27.12.2026"]])("%s", (q, wann) => expect(werteImSatz(q, { jetzt: am25 }).wann).toBe(wann));
+  it("die Krankmeldung reicht von heute bis dahin ; Urlaub ohne Anfang fragt nach dem ersten Tag", async () => {
+    const { bueroBefehl, bueroLesen } = await import("../../modules/assistent/handelnBuero.js"), w = { ma: { name: "Max Muster", antraege: [], weeks: [], stamm: [] } }, o = { welt: w, kontext: { drole: null, person: { name: "Max Muster" } }, jetzt: am25, lesen: { maAbwesenheit: async () => ({ abwesenheitDatumFehler: () => null, abwesenheitUeberschneidung: () => null }) } };
+    const lies = async (s) => bueroLesen(bueroBefehl(s, o), o), zeit = (b) => b.entwurf.zeilen.find(([k]) => k === "Zeitraum")[1];
+    for (const s of ["Ich bin bis 27.12.2026 krank", "Ich bin krank bis Ende der Woche", "Ich bin krank bis zum Wochenende"]) expect(zeit(await lies(s)), s).toBe("25.12.2026 bis 27.12.2026");
+    const u = await lies("Ich möchte Urlaub bis 30.12.2026"); expect(u.blockiert).toBe(true); expect(u.pruefungen.map((p) => p.text).join(" ")).toContain("Ab welchem Tag?"); expect(zeit(await lies("Ich möchte Urlaub bis 30.12.2026 ab 28.12.2026"))).toBe("28.12.2026 bis 30.12.2026");
+  });
+});
 describe("⑥ die zweite Bitte geht nicht verloren (Z0, A-COTE-161)", () => {
   it.each([
-    ["fahrgemeinschaft", "enno fährt morgen statt piet und sag allen bescheid dass es um 5 losgeht", ["enno fährt morgen statt piet", "Schick den Mitfahrern von Enno Sandmark eine Nachricht: Es geht am 25.12.2026 um 5 los"]],
+    ["fahrgemeinschaft", "enno fährt morgen statt piet und sag allen bescheid dass es um 5 losgeht", ["enno fährt morgen statt piet", "Informiere die Besatzung von Enno Sandmark am 25.12.2026: Es geht um 5 los"]],
     ["verwaltung", "urlaub cleo ja machen, urlaub piet nein", ["urlaub cleo ja machen", "Lehn den Urlaub von Piet Entwurf ab"]],
   ])("%s : %s", (d, q, soll) => { const z = zweiBitten(q, { ...o(d), kennt: () => true }); expect(z && z.map((x) => x.satz)).toEqual(soll); });
   it("« urlaub cleo ja machen » ist die Genehmigung", () => { const u = unterwegs("urlaub cleo ja machen", o("verwaltung")); expect(u && u.satz).toBe("Genehmige den Urlaub von Cleo Musterfeld"); expect(karte("Lehn den Urlaub von Piet Entwurf ab", "verwaltung")).toBe("urlaub_entscheiden"); });
   it("« X soll … schreiben und erinner sie am … » ist eine Aufgabe mit Frist", () => { const u = unterwegs("elif soll das angebot übungstal schreiben und erinner sie am mittwoch", o("chefin")); expect(u && u.satz).toBe("Weise Elif Übungsberg eine Aufgabe zu: Angebot übungstal schreiben, bis 30.12.2026"); });
   it("« erinner mich, dass ich nachfrag » : Meldung und Erinnerung", () => { const z = zweiBitten("waschmaschine kaputt in haus übungsblick erinner mich am montag dass ich nachfrag", { ...o("unterkunft"), welt: { ...WELT, wissen: { ...WELT.wissen, r_unterkunft: { unterkuenfte: [{ id: "u1", name: "Haus Übungsblick" }] } } } }); expect(z && z[1].satz).toBe("Erinnere mich am 28.12.2026 an: Nachfragen, Waschmaschine kaputt in haus übungsblick"); });
+  it("« Schick den Mitfahrern von X eine Nachricht » : das ganze Auto, nicht nur X", async () => { const { briefKopf } = await import("../../modules/assistent/fadenRegeln.js"), s = "Schick den Mitfahrern von Enno Sandmark eine Nachricht: Es geht um 5 los"; expect(briefKopf(s)).toBe(null); expect(karte(s, "fahrgemeinschaft")).toBe("besatzung"); });
+  it("wer im Verlauf nur das Eigene liest, hört nie « keiner erfasst », und kann es weitergeben", async () => {
+    const { siehtNurEigenes } = await import("../../modules/assistent/voll1224/werMacht.js"), a = siehtNurEigenes("qm", { satz: "Schreib eine Lektion zur Absperrung für Probeheim Strecke: Absperrung vor Schichtbeginn prüfen", jetzt: JETZT }), knopf = JSON.stringify(a), frage = /Weise dem Qualitätsmanagement eine Aufgabe zu: [^"]+/u.exec(knopf);
+    expect(knopf).toContain("nur die eigenen Einträge"); expect(frage && karte(frage[0], "teamleiter")).toBe("aufgabe");
+  });
 });

@@ -158,7 +158,10 @@ const ERZAEHLT = /\b(?:schreib|schick|sag|teil|informier|frag|antworte)\p{L}*\s+
 /** « Kann ich … ? » in der App der Mitarbeiter ist oft ein Antrag. */
 const KANN_ICH = /^(?:kann|könnte|darf)\s+(?:ich|einer|jemand|das|mich)\b|^(?:haben|hat|habt|hast|ist|hams)\b|\bwie\s+schick/iu;
 /** Der Auftrag dieses Satzes, so gesagt, wie seine Karte ihn liest : { id, satz, w } ; `null` : keine Zeile passt ganz. */
+/** « … ist ja oder nein », « arbeit oder frei », « … oder wie », « auch wenn ich … » : gefragt, nicht aufgetragen (S1 25.12, Mitarbeiter). */
+const NUR_GEFRAGT = /(?:^|\s)(?:ja oder nein|oder frei|oder nicht|oder wie|oder was)\s*[?.!]*$|(?:^|\s)(?:wird|werden|zählt|zählen)\s.*\sauch wenn\s/iu;
 export function tafelSatz(roh, { welt = null, jetzt = new Date(), kontext = null, vorher = null } = {}) {
+  if (NUR_GEFRAGT.test(String(roh || ""))) return null;
   const drole = kontext && kontext.drole, M = !drole && kontext && welt && welt.ma; if (!drole && !M) return null;
   if (M) welt = { ...welt, data: { ...(welt.data || {}), weeks: (welt.data && welt.data.weeks) || M.weeks || [], stammdaten: { ...((welt.data && welt.data.stammdaten) || {}), mitarbeiter: Array.isArray(M.stamm) ? M.stamm : [] } } };
   const q = M ? mundart(txt(roh).replace(/^sind\s+(?=(?:jetzt|schon|gut|gerade|nun|heute|beide|vor\s+ort|angekommen)\s[^?]+$)/iu, "Wir sind ").replace(/^war\s+(?=(?:bis|von|doch)\s[^?]+$)/iu, "Ich war "), { namen: [...(M.stamm || []).map((m) => txt(m && m.name)), ...orteIm(welt)] }) : txt(roh).replace(/^sind\s+(?=fertig|komplett|vollzählig)/iu, "Wir sind "), fragt = FRAGT.test(q) || frageMitten(q); if (!q || q.length > 260 || q.startsWith("⇢") || (fragt && (!M || !KANN_ICH.test(q)))) return null;

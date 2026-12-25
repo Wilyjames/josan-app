@@ -38,7 +38,7 @@ function Plan({ p, anders, namen, gewaehlt, onWahl }) {
         <div><dt>{tt("Nachweise")}</dt><dd data-zustand={p.nachweisOffen ? "zu_bestaetigen" : "bereit"}>{nachweisText(p, tt)}</dd></div>
         {p.mittel.every((m) => !m.gelesen) ? <div data-mittel="alle"><dt>{p.mittel.map((m) => tt(m.name)).join(", ")}</dt><dd>{tt("nicht gelesen")}</dd></div>
           : p.mittel.map((m) => <div key={m.art} data-mittel={m.art}><dt>{tt(m.name)}</dt><dd data-zustand={m.zustand || undefined}>{tt(m.text.slice(m.name.length + 2))}</dd></div>)}
-        <div data-anfahrt=""><dt>{tt("Anfahrt")}</dt><dd>{tt(p.anfahrt ? p.anfahrt.text : "nicht gelesen")}{!p.betraegeVerborgen && p.anfahrt && p.anfahrt.sprit ? <small data-sprit="">{tt(p.anfahrt.sprit.text)}</small> : null}</dd></div>
+        <div data-anfahrt=""><dt>{tt("Anfahrt")}</dt><dd>{((l) => <>{tt(l[0])}{l.slice(1).map((x) => <small key={x}>{tt(x)}</small>)}</>)((p.anfahrt ? p.anfahrt.text : "nicht gelesen").split(" · "))}{!p.betraegeVerborgen && p.anfahrt && p.anfahrt.sprit ? <small data-sprit="">{tt(p.anfahrt.sprit.text)}</small> : null}</dd></div>
         {p.betraegeVerborgen ? null : <div data-kosten=""><dt>{tt("Kosten")}</dt><dd>{tt(p.kosten || "nicht gemessen")}</dd></div>}
       </dl>
       <details data-plan-tage="">
@@ -96,7 +96,7 @@ function ZielWahl({ k, hand = {}, setZiel, heute, adresse = null }) {
 const STAND_WORT = { macht: "wird gemacht", teil: "zum Teil", offen: "bleibt offen", nichts: "nichts zu tun", fertig: "gemacht" };
 function NachJa({ schritte, titel }) {
   return <div className="zp-nachja" data-nach-ja=""><p className="zp-nachja-titel">{tt(titel)}</p>
-    <ol>{schritte.map((s) => <li key={s.id} data-schritt={s.id} data-stand={s.stand}><span aria-hidden="true" /><b>{tt(s.name)}</b><small>{tt(STAND_WORT[s.stand])}</small><p>{tt(s.text)}</p></li>)}</ol></div>;
+    <ol>{schritte.map((s) => <li key={s.id} data-schritt={s.id} data-stand={s.stand}><span aria-hidden="true" /><b>{tt(s.name)}</b><small>{tt(s.wort || STAND_WORT[s.stand])}</small><p>{tt(s.text)}</p></li>)}</ol></div>;
 }
 /** « Was fehlt in den nächsten 7 Tagen » : un bouton par chantier ; un appui, et les trois plans se calculent pour ces places-là. */
 const OFFEN_OBEN = 6;
@@ -235,7 +235,7 @@ function Karte({ dossierHand = null, offene = false, stand, heute, rolle, zielVo
       <div className="v2e-karte" aria-busy={!r || !r.fertig}>
         <p className="v2e-ueber">{tt("Ein Ziel · drei Pläne · echter Plan")}</p>
         {getan && getan.status === "eingetragen" ? null : offenWahlTeil}
-        <div className="zp-kopf"><h3 data-ziel-titel="">{titel}</h3>{k ? <span className="v2e-leise">{k.woche.text.split(" (")[1].replace(")", "")} · {k.tage.map((t) => tt(TAG_KURZ[t.index])).join(", ")} · {k.schicht.text}</span> : null}</div>
+        <div className="zp-kopf"><h3 data-ziel-titel="">{titel}</h3>{k ? <span className="v2e-leise">{[k.woche.text.split(" (")[1].replace(")", ""), k.tage.map((t) => tt(TAG_KURZ[t.index])).join(", "), k.schicht.text].filter(Boolean).join(" · ")}</span> : null}</div>
         <div className="zp-mitte" ref={mitte} style={hoch && !getan && (!r || (r.gelesen && !r.fertig)) ? { minHeight: hoch } : undefined}>
         {getan ? (
           <div className="zp-getan" data-getan={getan.status} role="status">

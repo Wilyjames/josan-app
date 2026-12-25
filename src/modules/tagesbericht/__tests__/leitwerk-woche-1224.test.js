@@ -15,6 +15,11 @@ describe("Leitwerk : die Übersicht liest die Woche selbst", () => {
   });
   it("steht vor den Blöcken, die den Wochenplan brauchen", () => {
     const s = fs.readFileSync(new URL("../components/TagesberichteTeam.jsx", import.meta.url), "utf8");
-    expect(s).toContain("<WocheLesen /><V2Modi />");
+    expect(s.indexOf("<WocheLesen />")).toBeGreaterThan(0); expect(s.indexOf("<V2Modi />")).toBeGreaterThan(s.indexOf("<WocheLesen />"));
+  });
+  it("25.12 (Chef : « Tout doit être remis comme c'était avant ») : zuerst Zeitraum, Heute und Kennzahlen, die neuen Blöcke danach", () => {
+    const s = fs.readFileSync(new URL("../components/TagesberichteTeam.jsx", import.meta.url), "utf8"), panel = s.slice(s.indexOf("<WocheLesen />"));
+    const folge = ["<UebersichtLage", "{zeigeNavi ? periodeNavi : null}", "{heuteKarte}", "<TeamCockpit", "<CockpitKacheln", "<V2Modi />"].map((x) => panel.indexOf(x));
+    expect(folge.every((x) => x > 0)).toBe(true); expect([...folge].sort((x, y) => x - y)).toEqual(folge);
   });
 });

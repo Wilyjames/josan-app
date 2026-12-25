@@ -3,7 +3,7 @@
 //  Règles : diagnoseZwilling.js. Aucune lecture : les contrôles, le journal, le canal et le serveur arrivent de l'écran.
 //  Tour 2 (13.12.2026) — « VORHERSAGE GEGEN IST » (vorhersageZwilling.js) : allumé, le panneau lit le plan (−8 à +1
 //  semaines, les portes du Wochenplan) et les Vorhersagen figées (state:zwilling-vorhersage) ; le bouton
-//  « Vorhersage festhalten » les fige par vorhersageRepository (droit, trace) — un clic, jamais automatique.
+//  « Vorhersage festhalten » les fige par vorhersageRepository (droit, trace) — un clic, ou le Zwilling une fois par jour (leitstand/tagesLauf1225.js, 25.12.).
 // ============================================================
 import { useEffect, useMemo, useState } from "react";
 import { modulVerhaltenAn } from "./schalter.js";
@@ -29,9 +29,9 @@ export const VORHERSAGE_TUEREN = Object.freeze({
     return alle.filter((w) => { const m = w && w.monday ? dayDate(w.monday, 0) : null; const iso = m ? isoDay(m) : ""; return iso >= von && iso <= bis; });
   },
   async vorhersagenLesen() { return (await import("./vorhersageRepository.js")).vorhersageRepository.liste(); },
-  async festhalten(eintraege) {
+  async festhalten(eintraege, von = null) {
     const a = verlaufAkteur() || {};
-    return (await import("./vorhersageRepository.js")).vorhersageRepository.festhalten({ eintraege, wer: a.name || null, rolle: a.drole || null });
+    return (await import("./vorhersageRepository.js")).vorhersageRepository.festhalten({ eintraege, wer: von || a.name || null, rolle: a.drole || null });
   },
 });
 

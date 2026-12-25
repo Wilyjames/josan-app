@@ -9,7 +9,7 @@
 // ============================================================
 import { vorLn1208 } from "./_ln-offenbach-1208.js";   // M3-LN (08.12) : les deux lignes de ln:offenbach_signal_1208 retirées d'abord (exactes, _ln-offenbach-1208.js)
 import { vorParcours } from "../../../__tests__/c2-parcours-1222/_komplemente.js";   // V2 §4.2 (concept:v2_parcours_1222, AUS) : ses ajouts exacts retirés avant de comparer
-import { vorZielA2 } from "./_ln-ziel-a2-1223.js"; import { vorM13 } from "./_ln-format-m13.js";   // M13 format LN 04.12, décision M3
+import { ONGLETS_VUE } from "./_ln-onglets-1225.js"; import { vorZielA2 } from "./_ln-ziel-a2-1223.js"; import { vorM13 } from "./_ln-format-m13.js";   // M13 format LN 04.12, décision M3
 const ohne = (s, paare, wo) => {
   for (const [jetzt, vorher] of paare) {
     const n = s.split(jetzt).length - 1;
@@ -149,7 +149,7 @@ export const PAARE_PROJEKT_LN_1224 = [
   [" setPfZiel(z && z.extra && z.extra.dossier ? z.extra.dossier : \"\"); }}", " }}"],
   ["<LnPostfach key={\"projekte-\" + pfZiel} dossierAnfang={pfZiel} data", "<LnPostfach data"],
 ];
-export const lmvVorC = (vue) => ohne(vorM13(vorLn1208(vorParcours("src/modules/ln/components/LnManagementView.jsx", vorPerson1223(vorZielA2(ohne(ohne(vue, PAARE_PROJEKT_LN_1224, "Projekt-LN 1224"), C4_NULL_1223, "C4 1223")))))), PAARE_C, "vue");   // M13 format LN 04.12, décision M3 : le format de M13 défait d'abord (paires exactes, _ln-format-m13.js)
+export const lmvVorC = (vue) => ohne(vorM13(vorLn1208(vorParcours("src/modules/ln/components/LnManagementView.jsx", vorPerson1223(vorZielA2(ohne(ohne(ohne(vue, ONGLETS_VUE, "Onglets 1225"), PAARE_PROJEKT_LN_1224, "Projekt-LN 1224"), C4_NULL_1223, "C4 1223")))))), PAARE_C, "vue");   // M13 format LN 04.12, décision M3 : le format de M13 défait d'abord (paires exactes, _ln-format-m13.js)
 /** BoxKarte d'avant C, à l'octet. */
 /** 23.12.2026 (C2-BAUSTELLE-GANZ) : un LN reçu, pas encore accepté, n'est pas « ohne LN ». */
 export const PAARE_BAUSTELLE_1223 = [

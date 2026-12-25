@@ -197,6 +197,7 @@ src/modules/ln/speicherFreigabe.js
 src/modules/ln/sucheQuellen.js
 src/modules/ln/unterschriftAnfordern.js
 src/modules/ln/useBueroProjekte.js
+src/modules/ln/useLnDokumente1225.js
 src/modules/ln/useLnDossiers.js
 src/modules/ln/usePlanAbgleich.js
 src/modules/ln/useRechnregEineQuelle1213.js
@@ -568,6 +569,7 @@ src/modules/tagesbericht/auftragDemo.js
 src/modules/tagesbericht/auftragDienst.js
 src/modules/tagesbericht/bueroBreite.jsx
 src/modules/tagesbericht/cockpitAlle.js
+src/modules/tagesbericht/components/AblaufTafel.jsx
 src/modules/tagesbericht/components/AblaufVerwaltung.jsx
 src/modules/tagesbericht/components/AnhaengeBlock.jsx
 src/modules/tagesbericht/components/AuftraegeBlock.jsx

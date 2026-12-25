@@ -23,7 +23,7 @@ COMPORTE selon le niveau d'autonomie réglé. Tout réglable, et un réglage doi
   le niveau, les bugs. Jamais « ok », « rien », « idem ».
 - Vérifier : `node scripts/lecture/registre-pruefen.mjs docs/ablaeufe-1216/dissection/lohn/lot-NN.registre.json $(cat docs/ablaeufe-1216/dissection/lohn/lot-NN.liste)` → « LECTURE INTÉGRALE PROUVÉE ».
 
-## Les 5 niveaux (code : STUFEN, src/modules/zwillingRegler/etape7/stand.js:104)
+## Les 5 niveaux (code : STUFEN, src/modules/zwillingRegler/etape7/stand.js:112)
 1 Informieren · 2 Vorschlagen · 3 Nach Ja ausführen · 4 Selbst in Grenzen · 5 Lernt selbst.
 Lieux de réglage connus : Regler (zwillingRegler), RPC autopilot_stufen_lesen (src/lib/autopilot/autopilot.js),
 netzSteuerung 0–3 (src/modules/planspiel1215/gesten/netzSteuerung.js, tagesbericht NetzSteuerung.jsx),

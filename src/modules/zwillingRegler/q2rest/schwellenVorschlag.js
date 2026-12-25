@@ -119,6 +119,8 @@ export function schwellenVorschlaege(details = []) {
 export function schreibAuftrag(v) {
   const grund = `Vorgeschlagene Schwelle: ${v.begruendung}`.slice(0, 240);
   if (v.art === "frist") return { port: "fristSetzen", args: { art: "schritt", element: v.element, portee: "firma", ref: "", wert: v.vorschlag, einheit: "werktage", grund } };
+  if (v.art === "zeit") return { port: "fristSetzen", args: { art: v.fristArt, element: v.element, portee: "firma", ref: "", wert: v.vorschlag, einheit: v.einheit, grund } };
+  if (v.art === "profilziel") return { port: "profilzielSetzen", args: { profil: v.profil, ziel: v.zielId, wert: v.vorschlag, grund } };
   if (v.art === "soll") return { port: "sollSetzen", args: { objektiv: v.objektiv, wert: v.vorschlag, grund } };
   return null;
 }
@@ -129,6 +131,27 @@ export async function vorschlagUebernehmen(P, v) {
   if (!a || !P || typeof P[a.port] !== "function") return { fehler: true, code: "22023" };
   return P[a.port](a.args);
 }
+
+// ---- « Rückgängig » (Z1 25.12.2026) : die letzte Änderung je Frist oder Ziel, aus dem Verlauf des Servers ; der Wert davor kommt zurück, mit derselben Tür. ----
+const FRIST_ZIEL = /^(objektiv|schritt|relance|vorwarnung|veraltet):(.+)@firma$/, PROFIL_ZIEL = /^profilziel:([a-z_]{2,30}):([a-z0-9_]{2,40})$/, SOLL_ZIEL = /^ablauf_fristgerecht:[a-z0-9_]{2,40}$/;
+export const ZURUECK_WORT = "Rückgängig gemacht";
+/** → [{ id, am, was: { art, element } | { profil, ziel } | { objektiv }, vorher, nachher, einheit, port, args }], das Neueste zuerst. Der Wert « vorher » null : es galt der Standard. */
+export function letzteAenderungen(verlauf, max = 8) {
+  const gesehen = new Set(), aus = [];
+  for (const e of [...(Array.isArray(verlauf) ? verlauf : [])].filter((x) => x && (x.art === "frist" || x.art === "soll")).sort((a, b) => String(b.am).localeCompare(String(a.am)))) {
+    const z = String(e.ziel || ""); if (gesehen.has(z)) continue; gesehen.add(z);
+    const grund = String(e.grund || ""); if (grund === "Standardwert" || grund.startsWith(ZURUECK_WORT)) continue;   // der Startwert der App ; schon zurückgenommen
+    const alt = e.vorher && endlich(e.vorher.wert) ? Number(e.vorher.wert) : null, neu = e.nachher && endlich(e.nachher.wert) ? Number(e.nachher.wert) : null; if (alt === neu) continue;
+    const g = `${ZURUECK_WORT}: Der Wert davor gilt wieder.`, f = e.art === "frist" ? FRIST_ZIEL.exec(z) : null, p = PROFIL_ZIEL.exec(z), einheit = (e.vorher && e.vorher.einheit) || (e.nachher && e.nachher.einheit) || "werktage";
+    const r = f ? { was: { art: f[1], element: f[2] }, einheit, port: "fristSetzen", args: { art: f[1], element: f[2], portee: "firma", ref: "", wert: alt, einheit, grund: g } }
+      : p ? { was: { profil: p[1], ziel: p[2] }, einheit: "faelle", port: "profilzielSetzen", args: { profil: p[1], ziel: p[2], wert: alt, grund: g } }
+        : SOLL_ZIEL.test(z) ? { was: { objektiv: z }, einheit: "prozent", port: "sollSetzen", args: { objektiv: z, wert: alt, grund: g } } : null;
+    if (r) aus.push({ id: `${z}|${e.am}`, am: e.am, vorher: alt, nachher: neu, ...r });
+    if (aus.length >= max) break;
+  }
+  return aus;
+}
+export async function aenderungZurueck(P, a) { return !a || !P || typeof P[a.port] !== "function" ? { fehler: true, code: "22023" } : P[a.port](a.args); }
 
 // ---- « Verwerfen » : mémorisé PAR LECTEUR (navigateur), une proposition à la fois ; lecture et écriture protégées. ----
 export const VERWORFEN_SCHLUESSEL = "zwilling.schwellen.verworfen.1213";

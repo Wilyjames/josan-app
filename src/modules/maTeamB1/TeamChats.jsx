@@ -94,8 +94,8 @@ export default function TeamChats({ zeilen = [], mitteilungen = [], mitteilungen
   const [suche, setSuche] = useState("");
   const verzeichnis = verzeichnisZeilen(zeilen).filter((r) => sucheTrifft(suche, r));
   const fuss = held ? heldFuss({ offen: held.offen, ueberfaellig: held.ueberfaellig, antraegeOffen, unbekannt: held.unbekannt }) : null;
-  const IK = { list: P.chat, todo: P.stern, bell: P.glocke };
-  const seg = [["list", "Chats", z.chats], ["todo", "Für dich", z.fuerDich]];   // FIX-TEAM 09.11 (Proprietaire : « Mitteilungen löschen partout, Team le remplace ») : plus de pilule Mitteilungen ; ses lignes sont dans Für dich (Hinweise)
+  const IK = { list: P.chat, todo: P.stern, bell: P.glocke, antr: P.plus };
+  const seg = [["list", "Chats", z.chats], ["todo", "Für dich", z.fuerDich], ["antr", "Anträge", 0]];   // FIX-TEAM 09.11 (Proprietaire : « Mitteilungen löschen partout, Team le remplace ») : plus de pilule Mitteilungen ; ses lignes sont dans Für dich (Hinweise)
   const liste = (
     <div className="mx-tph mx-team">
       {/* MA-13 : la barre de la colonne — « Anträge & Belege » (rendu ici en plein écran, l'en-tête de page étant masqué)

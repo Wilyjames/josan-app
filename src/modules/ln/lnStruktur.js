@@ -33,17 +33,19 @@ const zahl = (v) => (typeof v === "number" && Number.isFinite(v) && v > 0 ? Math
 //  `segs` : les sous-onglets de la zone, dans l'ordre (le premier = l'entrée de la zone). Quatre sont NEUFS (rendus par
 //  LnStrukturSicht) : « pruefen » (la file), « fehlend » (les boxes sans LN, jours manquants en puces), « re » (RE setzen
 //  par jour), « entscheidungen » (les décisions prises). Les autres sont les onglets d'hier, rendus TELS QUELS.
-//  « offen » (la file par jour d'hier) et « zeitraum » (06) n'ont plus d'onglet : ils mènent à « pruefen » et « fehlend »
-//  (`segAn`), qui portent leurs cartes — reçues d'un côté, manquantes de l'autre, RE à part.
+//  25.12.2026 (ordre du Chef : « tout doit être remis comme c'était avant ») : « offen » (Nach Tag) et « zeitraum » (Ohne LN)
+//  ont de nouveau leur onglet, à côté de la file neuve. Seul un LIEN (cloche, recherche) mène encore à la file neuve (`zielSeg`).
 export const LN_ZONEN = Object.freeze([
   { id: "pruefen", icon: "inbox", ic: "📥", titel: "Zu prüfen", unter: "Eingegangene Leistungsnachweise annehmen oder ablehnen.",
-    segs: ["pruefen", "projekte"] },   // 24.12.2026 (Chef) : « projekte » = les LN préparés des projets Büro, à un clic (avant : Archiv › Postfach › Projekte)
+    segs: ["pruefen", "offen", "projekte"] },   // 24.12.2026 (Chef) : « projekte » = les LN préparés des projets Büro, à un clic (avant : Archiv › Postfach › Projekte)
+  { id: "ausgabe", icon: "send", ic: "⇄", titel: "Ausgabe · Rückgabe", unter: "Ausgabe, Eingang, Bearbeitung und Zuordnung, Woche für Woche.",
+    segs: ["ar"] },   // 25.12.2026 (Chef) : de nouveau sa propre entrée, avec son nombre (hier : troisième sous-onglet de « Woche »)
   { id: "fehlend", icon: "link", ic: "🔎", titel: "Fehlend", unter: "Baustellen, für die noch ein Leistungsnachweis fehlt.",
-    segs: ["fehlend"] },
+    segs: ["fehlend", "zeitraum"] },
   { id: "abrechnung", icon: "euro", ic: "🧾", titel: "Abrechnung", unter: "RE setzen, Rechnungen, Tankbelege.",
     segs: ["re", "rechnung", "tankbelege"] },
-  { id: "woche", icon: "send", ic: "🗓", titel: "Woche", unter: "Präsenz, Vorbereitung, Ausgabe ↔ Rückgabe.",
-    segs: ["praesenz", "lnw", "ar"] },
+  { id: "woche", icon: "plan", ic: "🗓", titel: "Woche", unter: "Präsenz und Vorbereitung.",
+    segs: ["praesenz", "lnw"] },
   { id: "archiv", icon: "verlauf", ic: "🗄", titel: "Archiv", unter: "Postfach, Dateien, Verlauf, Qualität, Entscheidungen.",
     segs: ["postfach", "dateien", "verlauf", "qualitaet", "entscheidungen", "kanal", "dossier", "klassisch"] },
 ]);
@@ -53,9 +55,11 @@ export const LN_SEGS_NEU = Object.freeze(["pruefen", "projekte", "fehlend", "re"
 /** Les onglets d'hier, tous (l'inventaire : un banc les relit dans le code de la vue). */
 export const LN_SEGS_HEUTE = Object.freeze(["ar", "zeitraum", "offen", "praesenz", "rechnung", "tankbelege", "lnw",
   "postfach", "kanal", "qualitaet", "dateien", "verlauf", "dossier", "klassisch"]);
-/** Un onglet d'hier (lnZiel, cloche, recherche, LnKopf) → son sous-onglet sous AN. */
-const NACH_AN = Object.freeze({ offen: "pruefen", zeitraum: "fehlend" });
-export const segAn = (seg) => NACH_AN[txt(seg)] || (LN_SEGS_HEUTE.includes(txt(seg)) || LN_SEGS_NEU.includes(txt(seg)) ? txt(seg) : "pruefen");
+/** Un LIEN (lnZiel, cloche, recherche) vers « Nach Tag » / « Ohne LN » → la file qui ouvre la carte de n'importe quel jour, même décidé. */
+const NACH_ZIEL = Object.freeze({ offen: "pruefen", zeitraum: "fehlend" });
+export const zielSeg = (seg) => NACH_ZIEL[txt(seg)] || segAn(seg);
+/** Un onglet connu reste lui-même ; un inconnu → l'entrée. */
+export const segAn = (seg) => (LN_SEGS_HEUTE.includes(txt(seg)) || LN_SEGS_NEU.includes(txt(seg)) ? txt(seg) : "pruefen");
 /** Chaque onglet (d'hier et neuf) → sa zone. */
 export const SEG_ZONE = Object.freeze(Object.fromEntries([...LN_SEGS_HEUTE, ...LN_SEGS_NEU].map((s) => [s, LN_ZONEN.find((z) => z.segs.includes(segAn(s))).id])));
 /** La zone d'un onglet ; inconnu → l'entrée (Zu prüfen). */
@@ -76,9 +80,10 @@ export const zoneStartSeg = (zoneId, da) => zoneSegs(zoneId, da)[0] || LN_ZONE_S
 /** → { pruefen, fehlend, abrechnung, woche: { komplett, gesamt } } ; `laedt` : les compteurs ne sont pas encore là.
  *  pruefen : la file dédoublonnée, TOUTES ses sources (sinon le compte de la vue) ; `pruefenMindestens` : une source manque ; fehlend : les Schichten finies sans LN (bilanz.fehlen ; sans lui, les Baustellenboxen) ;
  *  abrechnung : les Rechnungen à poser (rgBilanz : vorschlag + manuell) et les Tage ohne RE ; woche : Tage komplett. */
-export function kopfZahlen({ bilanz = {}, boxBilanz = {}, rgBilanz = {}, pruefenAnzahl = null, pruefenVollstaendig = true, reOffen = null, tankOffen = 0 } = {}) {
+export function kopfZahlen({ bilanz = {}, boxBilanz = {}, rgBilanz = {}, pruefenAnzahl = null, pruefenVollstaendig = true, reOffen = null, tankOffen = 0, ausgabe = 0 } = {}) {
   const b = bilanz || {}; const bb = boxBilanz || {}; const rg = rgBilanz || {};
   return {
+    ausgabe: zahl(ausgabe),   // 25.12.2026 : les Rückgaben de la semaine ouverte à examiner (le nombre de l'onglet « Ausgabe · Rückgabe » d'hier)
     pruefen: pruefenAnzahl != null ? zahl(pruefenAnzahl) : zahl(b.zuPruefen),
     pruefenMindestens: !pruefenVollstaendig,   // C-2 (a) : le Postfach n'est pas (encore) lu — « ≥ n », jamais un ✓ faux
     fehlend: b.fehlen != null ? zahl(b.fehlen) : zahl(bb.ohneLn), ...(b.fehlen != null ? { fehlen: zahl(b.fehlen), kommen: zahl(b.kommen), abgelehnt: zahl(b.abgelehnt) } : {}),   // S5 23.12 : les jours finis sans LN, le nombre du menu et de la Lage (lnZahlen1223.js) ; hier : les boxes, jours à venir compris

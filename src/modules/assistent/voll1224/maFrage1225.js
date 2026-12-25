@@ -22,6 +22,7 @@ const T = "(\\p{L}{3,}|\\d{1,2}\\.?)";
 export function tageWorte(roh) {
   const mo = (m) => MONATE.indexOf(m.toLowerCase()) + 1, gut = (n) => n && n >= 1 && n <= 31; let s = txt(roh);
   s = s.replace(new RegExp(`(^|\\s)(${MON})\\s+${T}\\s+(?:bis|-)\\s+(?:zum\\s+)?${T}(?=$|[\\s,.])`, "giu"), (g, v, m, a, b) => { const x = zahlWert(a), y = zahlWert(b); return gut(x) && gut(y) && y > x ? `${v}${x}.${mo(m)}. bis ${y}.${mo(m)}.` : g; });
+  s = s.replace(new RegExp(`(^|\\s)${T}\\s+(${MON})\\s+bis\\s+(?:zum\\s+)?${T}(?=$|[\\s,.])(?!\\s*(?:uhr|${MON}))`, "giu"), (g, v, a, m, b) => { const x = zahlWert(a), y = zahlWert(b); return gut(x) && gut(y) && y > x ? `${v}${x}.${mo(m)}. bis ${y}.${mo(m)}.` : g; });   // Z0 25.12 : « elf januar bis fünfzehn »
   s = s.replace(new RegExp(`(^|\\s)${T}\\s+(und|bis)\\s+(?:zum\\s+)?${T}\\s+(${MON})(?![\\p{L}])`, "giu"), (g, v, a, w, b, m) => { const x = zahlWert(a), y = zahlWert(b); return gut(x) && gut(y) && (w.toLowerCase() === "bis" ? y > x : y === x + 1) ? `${v}${x}.${mo(m)}. bis ${y}.${mo(m)}.` : g; });
   return s.replace(new RegExp(`(^|\\s)${T}\\s+(${MON})(?![\\p{L}])`, "giu"), (g, v, a, m) => { const x = zahlWert(a); return gut(x) ? `${v}${x}.${mo(m)}.` : g; });
 }
@@ -53,6 +54,7 @@ const schichtenAm = (M, iso) => (meineSchichten((M && M.weeks) || [], { name: M 
 /** Gebrochen oder mundartlich, mit dem ganzen Inhalt : zuerst das Thema, dann was die Person dazu gesagt hat (Z0, 25.12., zweite Prüfung). Nichts Gesagtes geht still verloren. */
 function maThema(q, { M, jetzt }) {
   const s = tageWorte(q.replace(/\s+/gu, " ")), hat = (x) => re(x).test(s), t = tagGesagt(s), frag = hat("\\?|\\b(?:wann|wo|wer|wen|wem|wie|was|warum|wieso|welche\\S*|wie\\s*viel\\S*)\\b"), wer = kollegeIm(s, M), worte = gross(q);
+  if (hat("\\bmitfahr\\S*|\\bfahr\\S*\\b.*\\bmit\\b") && hat("\\b(?:bei|mit)\\s+wem\\b")) return { satz: `Mit wem fahre ich ${t || "heute"}?` };   // Z0 25.12 : « mitfahrn bei wem heid » ist eine Frage, nie die Zusage
   // Tausch und Nachricht an einen Kollegen, den der Satz nennt
   if (wer && hat("\\btausch\\S*") && !frag && !hat("\\b(?:ausgemacht|abgemacht|abgesprochen|sag\\s+ja|will\\s+mit\\s+mir|möchte\\s+mit\\s+mir)\\b")) return { satz: `Ich möchte die Schicht${t ? ` ${t}` : ""} mit ${wer.name} tauschen` };
   const an0 = wer ? /^(\p{L}+)\s+(?:bitte\s+)?(?:schreiben|sagen|bescheid\s+(?:sagen|geben)),?\s+(?:dass\s+)?(.{4,})$/iu.exec(q) : null;
@@ -152,6 +154,9 @@ export function maFrage(roh, { welt = null, jetzt = new Date() } = {}) {
   if (hat("\\b(?:telefon\\S*|nummer|handy\\S*|anrufen)\\b") && hat("\\bfahrer\\S*\\b") && !hat("\\b(?:kaputt|verloren|neue)\\b") && !hat("^(?:schreib|sag)")) return { f: { kopf: "Die Nummer von deinem Fahrer steht nicht in deiner App.", mehr: ["Das Büro kann ihn anrufen."], frage: "Was möchtest du tun?", chips: [{ text: "Büro fragen", frage: `Schreib der Disposition: Ich brauche die Nummer von meinem Fahrer${t ? ` (${t})` : ""}` }, { text: "Wer holt mich ab?", frage: `Wer holt mich ${t ? `${t} ` : ""}ab?` }] } };
 
   // --- meine Schicht, mein Team, mein Weg : das Thema und der gesagte Tag
+  const team = hat("\\b(?:mein|unser)\\S*\\s+(?:team|truppe|mannschaft|kolonne)\\b");
+  if (team && hat("\\bwelche\\S*\\b|\\bwomit\\b") && hat("\\b(?:autos?|wagen|bus|fahrzeuge?)\\b|\\bwomit\\b")) return { satz: `Mit welchem Auto fahre ich ${t || "heute"}?` };
+  if (team && frag && hat("\\b(?:fehlt|fehlen|abwesend|krank|vollständig|komplett|nicht\\s+da)\\b")) return { f: { kopf: `Wer ${t || "heute"} fehlt, steht nicht in deiner App. Das weiß das Büro.`, mehr: [], frage: "Was möchtest du tun?", chips: [{ text: "Wer ist eingeplant?", frage: `Mit wem arbeite ich ${t || "heute"}?` }, { text: "Kollege fehlt melden", frage: "Ein Kollege fehlt" }, { text: "Büro fragen", frage: `Schreib der Disposition: ${gross(q)}` }] } };
   if (!hat("\\b(?:gestern|vorgestern|letzte\\S*|vorige\\S*|gearbeitet|arbeitete|war|waren)\\b") && hat("\\bmit\\s+wem\\b|\\bwer\\s+(?:arbeitet|kommt|ist|sind)\\s+(?:alles\\s+|noch\\s+)?mit\\s+mir\\b") && !hat("\\b(?:fahr\\S*|mitfahr\\S*|sprech\\S*|rede)\\b")) return { satz: `Mit wem arbeite ich ${t || "heute"}?` };
   if (hat("\\bwer\\s+(?:kommt|holt|nimmt|fährt)\\b") && hat("\\b(?:mich|mir)\\b") && !hat("\\bmein\\s+auto\\b|\\bwerkstatt\\b")) return { satz: `Wer holt mich ${t ? `${t} ` : ""}ab?` };
   if (hat("\\b(?:was\\s+(?:mache|bin)\\s+ich|ich\\s+(?:mache|bin)\\s+was)\\b") && t && hat("\\b(?:sipo|sakra|sas|bahnübergang\\S*|helfer|sicherung\\S*)\\b")) return { satz: `Was arbeite ich ${t}?` };

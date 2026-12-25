@@ -45,19 +45,19 @@ describe("Heute · Deine Lage (parité b)", () => {
     // Fusion 2c (décision A 02:00Z) : la carte passe par la case `lageKarte` de 2c, en dernier, sur les deux mises en page.
     expect(tor).toContain("lageKarte={lage ? <DeineLageKarte lage={lage}");
     expect(h).toContain("{zu}{alles}{weitere}{woche}{neu}{lageKarte}");
-    // DÉCISION A 03:25Z : au téléphone, la carte n'est plus montée dans Heute (voir ⑤).
-    expect(h).toContain("{held}{unterwegs}{alles}{weitere}{woche}{aushaenge}{aufgaben}{zu}{leise}{josan}</>)}");
+    // 25.12 (ordre du Chef : les écrans cachés reviennent) : la carte est de nouveau dans Heute au téléphone, comme le 02.11.
+    expect(h).toContain("{held}{unterwegs}{alles}{weitere}{woche}{aushaenge}{aufgaben}{zu}{lageKarte}{leise}{josan}</>)}");
   });
   // DÉCISION A 09.11 02:55Z : ouverte par défaut, la carte (+256 px au téléphone) mettait la porte Heute 390 au rouge (13,37 %).
-  it("④ repliée par défaut : en-tête + résumé d'une ligne, ouverture au toucher mémorisée", () => {
+  it("④ ouverte d'emblée (Chef, 25.12) : en-tête + résumé d'une ligne, repli à la main mémorisé", () => {
     const h = renderToStaticMarkup(<DeineLageKarte lage={LAGE} dimensionen={DIM} />);
-    expect(h.startsWith('<details class="mx-card mx-lage" data-anker="heute.lage"><summary class="mx-lage-kopf"><b>Deine Lage</b>')).toBe(true);   // pas d'attribut open
+    expect(h.startsWith('<details class="mx-card mx-lage" data-anker="heute.lage" open=""><summary class="mx-lage-kopf"><b>Deine Lage</b>')).toBe(true);
     expect(h).toContain('<small data-anker="heute.lage.kurz">Heute: nichts offen · 7 Tage: 2 offen · 30 Tage: nicht gemessen</small>');
     const src = readFileSync(new URL("../DeineLage.jsx", import.meta.url), "utf8");
-    const ANFANG = "const [auf, setAuf] = useState(offen === null ? lageOffenGemerkt : !!offen);";   // hors feuille : le souvenir (défaut replié)
+    const ANFANG = "const [auf, setAuf] = useState(offen === null ? lageOffenGemerkt : !!offen);";   // hors feuille : le souvenir (défaut ouvert)
     expect(src).toContain(ANFANG);
-    expect(src).toContain('getItem(SPEICHER) === "auf"');
-    // mutant : ouverte par défaut → rouge
+    expect(src).toContain('getItem(SPEICHER) !== "zu"');
+    // mutant : le souvenir oublié → rouge
     const mut = src.replace("offen === null ? lageOffenGemerkt : !!offen", "true");
     expect(mut).not.toContain(ANFANG);
     const css = readFileSync(new URL("../../../styles/ma-app.js", import.meta.url), "utf8");
@@ -65,11 +65,10 @@ describe("Heute · Deine Lage (parité b)", () => {
   });
   // DÉCISION A 09.11 03:25Z : téléphone = une ligne « Deine Lage » dans le menu de l'avatar, qui ouvre une feuille avec la carte
   // (zéro hauteur dans Heute : porte Heute 390 ~4,34 %) ; bureau = la carte repliée.
-  it("⑤ téléphone : pas de carte dans Heute, une ligne du menu de l'en-tête qui ouvre la carte", () => {
+  it("⑤ téléphone : la carte dans Heute, et toujours la ligne du menu de l'en-tête", () => {
     const h = readFileSync(new URL("../MaHeute.jsx", import.meta.url), "utf8");
     const telefon = h.slice(h.indexOf("</>) : (<>"));
-    expect(telefon).not.toContain("{lageKarte}");
-    expect(h.replace("{josan}</>)}", "{josan}{lageKarte}</>)}").slice(h.indexOf("</>) : (<>"))).toContain("{lageKarte}");   // mutant : montée au téléphone → rouge
+    expect(telefon).toContain("{lageKarte}");
     expect(h).toContain("<div className=\"mx-col\">{zu}{alles}{weitere}{woche}{neu}{lageKarte}</div>");   // bureau : gardée
     const tor = readFileSync(new URL("../MaHeuteTor.jsx", import.meta.url), "utf8");
     expect(tor).toContain("deineLageSetzen(lage ? { lage, dimensionen: L.dimensionen || [], onDimension: L.onDimension || null } : null);");

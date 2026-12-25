@@ -26,7 +26,7 @@ const nur = (felder) => (o) => Object.fromEntries(felder.filter((k) => o[k] !== 
 const auszug = (felder, dazu = () => ({})) => (reihe) => reihe.filter(istObj).map((o) => ({ ...nur(felder)(o), ...dazu(o) }));
 const person = nur(["maId", "name"]);
 
-export const zuordnungenAuszug = auszug(["id", "unterkunftId", "baustelle", "von", "bis", "geplant", "beendet"]);
+export const zuordnungenAuszug = auszug(["id", "unterkunftId", "baustelle", "von", "bis", "geplant", "tatsaechlich", "beendet"]);
 export const vertraegeAuszug = auszug(["id", "unterkunftId", "von", "bis", "status", "kuendigungsfristTage"]);
 export const problemeAuszug = auszug(["id", "unterkunftId", "haus", "maId", "status", "ts", "fotoId", "inBearbeitungVon", "inBearbeitungAm"]);
 export const fahrtenAuszug = auszug(["id", "datum", "baustelle", "fahrerId", "fahrerName", "fahrzeugId", "fahrzeugArt", "plaetze", "abfahrtZeit"], (f) => ({

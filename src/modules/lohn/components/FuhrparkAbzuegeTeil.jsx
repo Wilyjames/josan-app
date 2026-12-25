@@ -12,7 +12,7 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
-import { frage } from "../../../lib/frage.js";
+import { frage } from "../../../lib/frage.js"; import { FolgenLohnTor } from "../../zwillingFolgen/FolgenTor.jsx"; import { folgenVorGesteAn } from "../../zwillingFolgen/schalter.js";
 import { euroTausend as euro, clean } from "../../../lib/format.js";
 import { berlinDatum, monthLabel, heuteMonat } from "../../../lib/dates.js"; import { abzugBestaetigenMitAusweg } from "../abzugFolgeMonat.js"; import { auditFix1208An } from "../auditFix1208.js"; const monatText = (m) => (/^\d{4}-\d{2}$/.test(String(m || "")) ? monthLabel(m) : String(m || ""));   // M3 08.12 audit Lohn (n°4, 29, 33)
 import { secIkone } from "../../gemeinsam/SecIkone.jsx";
@@ -36,8 +36,8 @@ export default function FuhrparkAbzuegeTeil({ monat = null, bearbeiter, toast, d
   const recht = { rolle: drole || null, schreibRechte, bearbeiter: bearbeiter || null };
   const bestaetigen = async (v) => {
     const ja = await frage({ titel: tt("Vom Lohn abziehen?"), text: `${v.maName || v.maId} · ${euro(v.betrag)} · ${v.grund}`,
-      details: v.quelle === "material" ? tt("Der Betrag wird mit dem Lohn dieses Monats abgezogen; ist der Lohn schon freigegeben, im nächsten offenen Monat. Der Mitarbeiter und das Material werden informiert. Vorher braucht es die schriftliche Vereinbarung mit dem Mitarbeiter.")
-        : tt("Der Betrag wird mit dem Lohn dieses Monats abgezogen; ist der Lohn schon freigegeben, im nächsten offenen Monat. Der Mitarbeiter und der Fuhrpark werden informiert."),
+      details: <>{v.quelle === "material" ? tt("Der Betrag wird mit dem Lohn dieses Monats abgezogen; ist der Lohn schon freigegeben, im nächsten offenen Monat. Der Mitarbeiter und das Material werden informiert. Vorher braucht es die schriftliche Vereinbarung mit dem Mitarbeiter.")
+        : tt("Der Betrag wird mit dem Lohn dieses Monats abgezogen; ist der Lohn schon freigegeben, im nächsten offenen Monat. Der Mitarbeiter und der Fuhrpark werden informiert.")}<FolgenLohnTor geste="auszahlung" drole={drole} daten={{ maId: v.maId, name: v.maName || "", betrag: v.betrag, monat: monat || v.monat || "" }} /></>,
       gefahr: true, okLabel: tt("Abziehen") });
     if (!ja) return;
     setBusy(true);
@@ -48,6 +48,7 @@ export default function FuhrparkAbzuegeTeil({ monat = null, bearbeiter, toast, d
   };
   const ablehnen = async (v) => {
     const r = await frage({ titel: tt("Abzug ablehnen?"), text: `${v.maName || v.maId} · ${euro(v.betrag)} · ${v.grund}`,
+      ...(folgenVorGesteAn() ? { details: tt("Dann geht nichts vom Lohn ab. Der Betrag bleibt bei der Firma.") } : {}),
       eingabe: { label: tt("Grund (Pflicht)"), pflicht: true }, okLabel: tt("Ablehnen") });
     if (!r || !r.ok || !clean(r.text)) return;
     setBusy(true);
