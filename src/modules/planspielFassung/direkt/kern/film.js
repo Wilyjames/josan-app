@@ -135,4 +135,21 @@ export function filmGesten(q, o) {
   for (const n of L(q.team && q.team.nachrichten)) if (n && n.id != null) dazu('team_geschrieben', 'Nachricht an alle', n.id, zeit(n.ts), n.seite === 'dispo' ? buero(n.drole) : 'mitarbeiter', 'kommunikation', n.dringend ? 'Dringende Nachricht an alle' : 'Nachricht an alle')
   return { gesten: aus.sort((a, b) => a.zeit - b.zeit || (a.id < b.id ? -1 : 1)), nichtGelesen }
 }
+/**
+ * Krankmeldung, Urlaub und andere Anträge (state:antraege) : l'heure du dépôt et celle de la décision, telles que l'app les a gardées → même forme que filmGesten.
+ * Le journal n'écrit que « Antrag eingereicht » ; ici la sorte est dite, seulement à qui ouvre l'écran « Anträge » (l'appelant le vérifie). Jamais le motif, jamais un document, jamais le Lohn (Vorschuss).
+ * `statt` : la ligne du journal que ce geste remplace, pour que la même main ne soit pas montrée deux fois.
+ */
+const ANTRAG = { krank: ['krankmeldung', 'Krankmeldung'], urlaub: ['antrag', 'Urlaubsantrag'], sonstige: ['antrag', 'Antrag'], abwesend: ['antrag', 'Abwesenheit'] }
+export function filmAntraege(antraege, o) {
+  if (!Array.isArray(antraege)) return { gesten: [], nichtGelesen: ['Anträge'] }
+  const aus = [], zeit = (x) => { const m = o.minutenVon(x); return Number.isFinite(m) ? m : null }, NACH = 'antraege'
+  for (const a of antraege) {
+    const w = a && !a.deletedAt && a.id ? ANTRAG[txt(a.typ)] : null, p = w ? o.person(a.maId, a.name) : -1; if (p < 0) continue
+    const dazu = (art, t, von, nach, text, statt) => { if (t != null && t >= o.von && t < o.bis && t <= o.jetzt) aus.push({ id: `${art}:${a.id}`, zeit: t, art, von, nach, text, statt, quelle: { art: w[0] === 'krankmeldung' ? 'Krankmeldung' : 'Antrag', id: String(a.id), zeit: t } }) }
+    dazu(`${w[0]}_eingereicht`, zeit(a.erstellt ?? a.createdAt), 'ma.' + p, NACH, `${w[1]} eingereicht`, 'antrag_(eingereicht|gestellt|telefonisch|aus_durchfuehrung)')
+    if (['genehmigt', 'abgelehnt'].includes(txt(a.status)) && a.entschieden && a.entschieden !== true) dazu(`${w[0]}_${a.status}`, zeit(a.entschieden), NACH, 'ma.' + p, `${w[1]} ${a.status === 'genehmigt' ? (w[0] === 'krankmeldung' ? 'bestätigt' : 'genehmigt') : 'abgelehnt'}`, `antrag_${a.status}`)
+  }
+  return { gesten: aus.sort((a, b) => a.zeit - b.zeit || (a.id < b.id ? -1 : 1)), nichtGelesen: [] }
+}
 export const kleinName = klein
