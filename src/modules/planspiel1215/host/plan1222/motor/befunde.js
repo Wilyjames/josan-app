@@ -20,7 +20,7 @@ const VORAUS_TAGE = 30;
 
 /** Heute, und schon zu Ende (Berliner Uhr) : dafür kommt niemand mehr. Eine Nacht endet erst morgen ; ohne Uhrzeit oder ohne `jetzt` gilt der ganze Tag (JUMEAU-2, 25.12.2026). */
 const zwei = (n) => String(n).padStart(2, "0"), uhrAus = (v) => { const m = /^(\d{1,2})[:.](\d{2})/.exec(txt(v)); return m ? `${zwei(m[1])}:${m[2]}` : ""; };
-function zuEnde(s, jetzt) { const von = uhrAus(s.von), bis = uhrAus(s.bis), u = jetzt && von && bis && bis > von && s.datum === berlinTag(jetzt) ? berlinTeile(jetzt) : null; return !!u && bis <= `${zwei(u.stunde)}:${zwei(u.minute)}`; }
+function zuEnde(s, um) { const jetzt = um ? new Date(um) : null, von = uhrAus(s.von), bis = uhrAus(s.bis), u = jetzt && von && bis && bis > von && s.datum === berlinTag(jetzt) ? berlinTeile(jetzt) : null; return !!u && bis <= `${zwei(u.stunde)}:${zwei(u.minute)}`; }
 
 /** Un objet d'un intérieur → constat ou null. `h` = aujourd'hui (AAAA-MM-JJ). */
 const REGELN = Object.freeze({
