@@ -1,4 +1,4 @@
--- Inverse von 20261224019100 : kein Signal mehr bei einer geänderten Einstellung ; kein Wert wird angefasst. Noch einmal ausführbar.
+-- Inverse von 20261224019300 : kein Signal mehr bei einer geänderten Einstellung ; kein Wert wird angefasst. Noch einmal ausführbar.
 do $$
 declare
   t text;

@@ -1,5 +1,5 @@
 // ZWILLING-SMART-3 · 25.12.2026 — REGLER-100 n° 2 in der montierten App (erfundene Welt, Schlüssel zwilling:einstellung_sofort_1225) : ein Gerät stellt eine Frist, zwei andere folgen ohne Neuladen.
-// Das Signal ist das echte des Servers (Migration 20261224019100) : realtime.send schreibt hier in eine Liste, die Bank stellt es den Geräten zu, die das Thema abonniert haben. SCHLUESSEL=aus : die Gegenprobe.
+// Das Signal ist das echte des Servers (Migration 20261224019300) : realtime.send schreibt hier in eine Liste, die Bank stellt es den Geräten zu, die das Thema abonniert haben. SCHLUESSEL=aus : die Gegenprobe.
 //  KARTE=<cles.tsv> BANK_TMP=<dossier> DIST=<dist> [BREITE=390] [SCHLUESSEL=aus] node scripts/zwilling-loest-1224/einstellung-geraete.mjs <dossier>
 import fs from "node:fs"; import path from "node:path";
 import { bankStarten } from "../planspiel-abnahme-1222/bank.mjs";
