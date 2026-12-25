@@ -1,6 +1,6 @@
 // « Wily damit beauftragen » (team:wily_aus_chat_1225) : aus der Nachricht eines Kollegen der Satz, den man selbst sagen würde ; was in den Chat zurückgeht. Erfundene Welt.
 import { describe, it, expect } from "vitest";
-import { satzAusNachricht, andereSicht, mitTag, ichStattDu, satzFuerMich } from "../../modules/wilyChat1225/satz.js";
+import { satzAusNachricht, andereSicht, mitTag, ichStattDu, satzFuerMich, fuerWen } from "../../modules/wilyChat1225/satz.js";
 import { weitereZeilen } from "../../modules/assistent/wirt1224.js";
 import { ergebnisText, nurBuero } from "../../modules/wilyChat1225/post.js";
 const W = { personen: ["Linus Tannreich", "Bruno Probst-Probe", "Dario Beispiel"], baustellen: ["Testdorf BÜ", "Musterstadt Gbf"], kunden: [] }, JETZT = new Date("2026-12-25T10:00:00Z"), HEUTE = "2026-12-25T08:00:00Z";
@@ -56,4 +56,14 @@ describe("eine von Hand angelegte Gruppe : liest ein Mitarbeiter mit?", () => {
   it("eine Person mehr, die nicht im Büro steht : nein ; ohne Liste der Mitglieder oder des Büros : nein", () => {
     expect(nurBuero([{ id: "ich", ich: true }, { id: "b1" }, { id: "m9" }], buero)).toBe(false); expect(nurBuero(null, buero)).toBe(false); expect(nurBuero([], buero)).toBe(false); expect(nurBuero([{ id: "ich", ich: true }, { id: "b1" }], null)).toBe(false); expect(nurBuero([{ ich: true }, {}], buero)).toBe(false);
   });
+});
+
+describe("ein Mitarbeiter fragt ohne « ich » : er meint seinen", () => {
+  const N = "Gesa Platzhalter", f = (t) => fuerWen(t, N, W);
+  it("vier Arten, je eine Fassung, mit dem Tag", () => {
+    for (const [t, s] of [["Wo ist der Treffpunkt?", `Mit wem fährt ${N}?`], ["Wo ist am Montag der Treffpunkt?", `Mit wem fährt ${N} am Montag?`], ["Wer ist morgen der Fahrer?", `Mit wem fährt ${N} morgen?`], ["Welches Auto am Montag?", `Welches Auto hat ${N} am Montag?`], ["Wo ist das Hotel?", `Wo schläft ${N}?`], ["Wann ist morgen Beginn?", `Wann arbeitet ${N} morgen?`], ["Welche Baustelle am 28.12.2026?", `Wann arbeitet ${N} am 28.12.2026?`], ["Um wie viel Uhr morgen?", `Wann arbeitet ${N} morgen?`], ["Welche Schicht nächste Woche?", `Wann arbeitet ${N} nächste Woche?`]]) expect(f(t), t).toBe(s);
+  });
+  it("alles andere bleibt, wie es geschrieben wurde", () => { for (const t of ["Welche Fahrzeuge sind frei?", "Wo ist Bruno Probst-Probe morgen?", "Wo ist der Treffpunkt von Bruno?", "Wann ist die Weihnachtsfeier?", "Der Treffpunkt ist falsch", "Wer hat alles Schicht?", "Wie viele Zimmer gibt es?", "Wo ist der Treffpunkt? Ich warte.", "Wer kommt am Montag, wer am Dienstag zur Schicht?"]) expect(f(t), t).toBe(t); expect(fuerWen("Wo ist der Treffpunkt?", "", W)).toBe("Wo ist der Treffpunkt?"); });
+  it("nur im Faden eines Mitarbeiters", () => { const q = { text: "Hallo, wo ist der Treffpunkt?", von: N, woerter: W }; expect(satzAusNachricht({ ...q, mitarbeiter: N }).satz).toBe(`Mit wem fährt ${N}?`); expect(satzAusNachricht({ ...q, mitarbeiter: "" }).satz).toBe("wo ist der Treffpunkt?"); expect(satzAusNachricht(q).satz).toBe("wo ist der Treffpunkt?"); });
+  it("was Wily nicht lesen konnte, ist keine Antwort für den Chat", () => { const q = { text: "Wo ist der Treffpunkt?" }, a = (text, weitere = []) => ergebnisText(q, { art: "antwort", text, weitere }); expect(a("Fahrgemeinschaften: noch nicht gelesen.", ["Die Quelle ist auf diesem Gerät noch nicht geladen. Öffne das Modul oder frage gleich noch einmal."])).toBe(null); expect(a("Das habe ich nicht sicher verstanden.")).toBe(null); expect(a("Der Wochenplan ist auf diesem Gerät noch nicht gelesen.")).toBe(null); expect(a("3 Nachrichten sind noch nicht gelesen.")).toEqual({ text: "3 Nachrichten sind noch nicht gelesen." }); });
 });

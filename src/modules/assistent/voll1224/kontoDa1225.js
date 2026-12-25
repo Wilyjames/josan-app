@@ -42,7 +42,7 @@ export async function ohneKontoSatz(namen, welt, konto = ohneKontoLesen) {
   const da = ((((welt || {}).data || {}).stammdaten || {}).mitarbeiter || []).filter((m) => m && txt(m.name)), id = new Map();
   for (const n of namen) { const t = da.filter((m) => txt(m.name).toLowerCase() === txt(n).toLowerCase()); if (t.length === 1) id.set(txt(t[0].id), txt(n)); }
   const ohne = id.size ? await konto([...id.keys()]) : []; const l = (ohne || []).map((x) => id.get(x)).filter(Boolean);
-  return l.length ? `Ohne aktives Konto in der App, liest es nicht. Bitte selbst anrufen: ${l.join(", ")}` : ohne === null ? NICHT_GELESEN.text : "";
+  return l.length ? `Kein aktives Konto in der App, bitte selbst anrufen: ${l.join(", ")}` : ohne === null ? NICHT_GELESEN.text : "";
 }
 
 /** Eine Karte, die verspricht « X bekommt eine Nachricht » (Antrag, Absage, Beleg, Bett …) : das Versprechen gilt nur mit Konto. Die Personen sind die, die auf der Karte oder im Schritt stehen. */

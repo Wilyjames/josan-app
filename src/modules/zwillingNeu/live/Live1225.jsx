@@ -63,7 +63,7 @@ function Zeile({ z, auf, onAuf, profil, porten }) {
       <span><strong>{z.was}{z.weitere.length ? <em>{z.weitere.length + 1}×</em> : null}</strong>{z.sache ? <span className="zlv-sache">{z.sache}</span> : null}
         {z.vorher || z.nachher ? <span className="zlv-wandel">{z.vorher ? <><s>{z.vorher}</s> <i aria-label={tt("wird zu")}>→</i> </> : null}<b>{z.nachher || tt("entfernt")}</b></span> : null}
         {z.folgen.length ? <span className="zlv-folge">{tt("Löst aus")}: {z.folgen.join(" · ")}</span> : null}
-        <small>{[z.konto, z.profil, z.modulWort].filter(Boolean).join(" · ")}{z.ok ? "" : ` · ${tt("abgewiesen")}`}</small></span>
+        <small>{[...new Set([z.konto, z.profil, z.modulWort])].filter(Boolean).join(" · ")}{z.ok ? "" : ` · ${tt("abgewiesen")}`}</small></span>
     </button>
     {schirm ? <button type="button" className="zlv-knopf" data-geste="live-oeffnen" aria-label={`${tt("Öffnen")}: ${z.modulWort}`} onClick={() => oeffne(() => porten.oeffnen(view, z.montag || null), "Der Bildschirm ließ sich nicht öffnen.")}>{tt("Öffnen")}</button> : null}
     {nein ? <p className="zlv-nein" role="status">{nein}</p> : null}

@@ -9423,7 +9423,7 @@
    "id": "dispoteam.gruppeZustellen",
    "titre_de": "Zustellung im Ganzen Team vermerken",
    "appels": [
-    "src/modules/dispoteam/gruppeSpeicher.js:40",
+    "src/modules/dispoteam/gruppeSpeicher.js:42",
     "src/modules/dispoteam/gruppe.js:207",
     "src/modules/dispoteam/gruppe.js:228",
     "src/modules/dispoteam/gruppe.js:235"
@@ -9459,13 +9459,13 @@
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/dispoteam/gruppe.js:276",
+     "ou": "src/modules/dispoteam/gruppe.js:280",
      "quoi": "Reaktionsglocke an den Autor (ziel dispoTeam gruppe:dispo)",
      "devrait": false
     },
     {
      "type": "cloche",
-     "ou": "src/modules/dispoteam/gruppe.js:277",
+     "ou": "src/modules/dispoteam/gruppe.js:281",
      "quoi": "Reaktionsglocke zurückgezogen",
      "devrait": false
     }
@@ -10710,7 +10710,7 @@
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/dispoteam/komm/MaFaden.jsx:46",
+     "ou": "src/modules/dispoteam/komm/MaFaden.jsx:48",
      "quoi": "mitteilungNotif an ma:<id> (notificationsRepository.sendeAlle, best-effort)",
      "devrait": false
     }
@@ -10724,7 +10724,7 @@
    "id": "dispoteam.maNachrichtSenden",
    "titre_de": "Nachricht an einen Mitarbeiter senden (Thema)",
    "appels": [
-    "src/modules/dispoteam/komm/MaFaden.jsx:43"
+    "src/modules/dispoteam/komm/MaFaden.jsx:45"
    ],
    "ecrit": [
     {
@@ -10732,7 +10732,7 @@
      "cible": "state:msgs (setMsgs, App.jsx)"
     }
    ],
-   "ecran": "Team › Mitarbeiter-Faden (MaFaden) src/modules/dispoteam/komm/MaFaden.jsx:23",
+   "ecran": "Team › Mitarbeiter-Faden (MaFaden) src/modules/dispoteam/komm/MaFaden.jsx:24",
    "profil": "einsatzleiter",
    "droit": "src/lib/roles.js:1028 (ROLE_TOPICS : thèmes permis du profil) ; setter state:msgs (App.jsx setMsgs)",
    "peutAussi": [
@@ -10762,7 +10762,7 @@
    "id": "dispoteam.maFadenGelesen",
    "titre_de": "Nachrichten eines Mitarbeiters als gelesen vermerken",
    "appels": [
-    "src/modules/dispoteam/komm/MaFaden.jsx:31",
+    "src/modules/dispoteam/komm/MaFaden.jsx:32",
     "src/modules/dispoteam/komm/KommTeam.jsx:1017",
     "src/modules/dispoteam/komm/KommTeam.jsx:1039"
    ],
@@ -10772,7 +10772,7 @@
      "cible": "state:msgs (rd:true, setMsgs)"
     }
    ],
-   "ecran": "Team › Mitarbeiter-Faden src/modules/dispoteam/komm/MaFaden.jsx:23 ; Team › Chat-Menü / Linkes Menü src/modules/dispoteam/komm/KommTeam.jsx:1085",
+   "ecran": "Team › Mitarbeiter-Faden src/modules/dispoteam/komm/MaFaden.jsx:24 ; Team › Chat-Menü / Linkes Menü src/modules/dispoteam/komm/KommTeam.jsx:1085",
    "profil": "einsatzleiter",
    "droit": "src/lib/roles.js:1028 (ROLE_TOPICS) ; setter state:msgs",
    "peutAussi": [
@@ -18033,7 +18033,7 @@
      "cible": "direkt_konversation_oeffnen (konversationen)"
     }
    ],
-   "ecran": "Team · Fil Baustelle (TeamFil) — src/modules/maTeamB1/TeamFil.jsx:152",
+   "ecran": "Team · Fil Baustelle (TeamFil) — src/modules/maTeamB1/TeamFil.jsx:158",
    "bouton": "Privat schreiben",
    "declencheur": "clic",
    "suivants": [
@@ -18050,8 +18050,8 @@
    "id": "maTeamB1.nachrichtSenden",
    "titre_de": "Nachricht im Team-Fil senden",
    "appels": [
-    "src/modules/maTeamB1/TeamFil.jsx:115",
-    "src/modules/maTeamB1/TeamFil.jsx:120"
+    "src/modules/maTeamB1/TeamFil.jsx:116",
+    "src/modules/maTeamB1/TeamFil.jsx:121"
    ],
    "ecrit": [
     {
@@ -18063,7 +18063,7 @@
      "cible": "chatRepository.senden (useKonversation)"
     }
    ],
-   "ecran": "Team · Fil ouvert (TeamFil) — src/modules/maTeamB1/TeamFil.jsx:74",
+   "ecran": "Team · Fil ouvert (TeamFil) — src/modules/maTeamB1/TeamFil.jsx:75",
    "bouton": "Senden",
    "declencheur": "clic",
    "suivants": [],
@@ -18073,7 +18073,7 @@
    "signaux": [
     {
      "type": "nachricht",
-     "ou": "src/modules/maTeamB1/TeamFil.jsx:120",
+     "ou": "src/modules/maTeamB1/TeamFil.jsx:121",
      "quoi": "message dans le fil (Baustelle / Abteilung / Privat)",
      "devrait": false
     }
@@ -18087,7 +18087,7 @@
    "appels": [
     "src/modules/maTeamB1/teamSprache.js:30",
     "src/modules/maTeamB1/teamSprache.js:36",
-    "src/modules/maTeamB1/TeamFil.jsx:93"
+    "src/modules/maTeamB1/TeamFil.jsx:94"
    ],
    "ecrit": [
     {
@@ -18099,7 +18099,7 @@
      "cible": "chatRepository.senden"
     }
    ],
-   "ecran": "Team · Fil ouvert (TeamFil, SpracheAufnahme) — src/modules/maTeamB1/TeamFil.jsx:186",
+   "ecran": "Team · Fil ouvert (TeamFil, SpracheAufnahme) — src/modules/maTeamB1/TeamFil.jsx:192",
    "bouton": null,
    "declencheur": "clic",
    "suivants": [],
@@ -18121,7 +18121,7 @@
    "id": "maTeamB1.reaktionSetzen",
    "titre_de": "Reaktion auf Nachricht setzen",
    "appels": [
-    "src/modules/maTeamB1/TeamFil.jsx:80"
+    "src/modules/maTeamB1/TeamFil.jsx:81"
    ],
    "ecrit": [
     {
@@ -18129,7 +18129,7 @@
      "cible": "useReaktionen (chat/useReaktionen.js)"
     }
    ],
-   "ecran": "Team · Fil ouvert (TeamFilNachricht · ReaktionenUnter) — src/modules/maTeamB1/TeamFil.jsx:69",
+   "ecran": "Team · Fil ouvert (TeamFilNachricht · ReaktionenUnter) — src/modules/maTeamB1/TeamFil.jsx:70",
    "bouton": null,
    "declencheur": "clic",
    "suivants": [],
@@ -18144,7 +18144,7 @@
    "id": "maTeamB1.dispoNachrichtSenden",
    "titre_de": "Nachricht an die Disposition senden",
    "appels": [
-    "src/modules/maTeamB1/DispoFaden.jsx:60",
+    "src/modules/maTeamB1/DispoFaden.jsx:61",
     "src/modules/maTeamB1/dispoFaden.js:73"
    ],
    "ecrit": [
@@ -18153,7 +18153,7 @@
      "cible": "state:msgs (setMsgs, App.jsx:1965)"
     }
    ],
-   "ecran": "Team · Fil Disposition (DispoFaden) — src/modules/maTeamB1/DispoFaden.jsx:32",
+   "ecran": "Team · Fil Disposition (DispoFaden) — src/modules/maTeamB1/DispoFaden.jsx:33",
    "bouton": "Senden",
    "declencheur": "clic",
    "suivants": [
@@ -18184,7 +18184,7 @@
    "id": "maTeamB1.dispoNachrichtBearbeiten",
    "titre_de": "Eigene Nachricht an die Disposition bearbeiten",
    "appels": [
-    "src/modules/maTeamB1/DispoFaden.jsx:71",
+    "src/modules/maTeamB1/DispoFaden.jsx:73",
     "src/modules/maTeamB1/dispoFaden.js:56"
    ],
    "ecrit": [
@@ -18193,7 +18193,7 @@
      "cible": "state:msgs"
     }
    ],
-   "ecran": "Team · Fil Disposition — src/modules/maTeamB1/DispoFaden.jsx:32",
+   "ecran": "Team · Fil Disposition — src/modules/maTeamB1/DispoFaden.jsx:33",
    "bouton": "OK",
    "declencheur": "clic",
    "suivants": [],
@@ -18208,7 +18208,7 @@
    "id": "maTeamB1.dispoNachrichtLoeschen",
    "titre_de": "Eigene Nachricht an die Disposition löschen",
    "appels": [
-    "src/modules/maTeamB1/DispoFaden.jsx:79",
+    "src/modules/maTeamB1/DispoFaden.jsx:81",
     "src/modules/maTeamB1/dispoFaden.js:56"
    ],
    "ecrit": [
@@ -18217,7 +18217,7 @@
      "cible": "state:msgs"
     }
    ],
-   "ecran": "Team · Fil Disposition — src/modules/maTeamB1/DispoFaden.jsx:32",
+   "ecran": "Team · Fil Disposition — src/modules/maTeamB1/DispoFaden.jsx:33",
    "bouton": "🗑 Löschen",
    "declencheur": "clic",
    "suivants": [],
@@ -18227,7 +18227,7 @@
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/maTeamB1/DispoFaden.jsx:83",
+     "ou": "src/modules/maTeamB1/DispoFaden.jsx:85",
      "quoi": "absageGlockeZurueck: nimmt die Absage-Glocke bei der Einsatzleitung zurück (glocke:absage_zurueckziehen_1124, AUS)",
      "devrait": false
     }
@@ -18384,7 +18384,7 @@
      "cible": "team_gruppe_senden / team_gruppe_zitat_senden"
     }
    ],
-   "ecran": "Team · Gruppe (TeamGruppe) — src/modules/maTeamB2/TeamGruppe.jsx:83",
+   "ecran": "Team · Gruppe (TeamGruppe) — src/modules/maTeamB2/TeamGruppe.jsx:84",
    "bouton": null,
    "declencheur": "clic",
    "suivants": [],
@@ -18407,7 +18407,7 @@
    "titre_de": "Gruppe verlassen",
    "appels": [
     "src/modules/maTeamB2/useMaGruppe.js:40",
-    "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:93"
+    "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:95"
    ],
    "ecrit": [
     {
@@ -18415,7 +18415,7 @@
      "cible": "team_gruppe_verlassen"
     }
    ],
-   "ecran": "Team · Gruppe · Info — src/modules/maTeamB2/TeamGruppe.jsx:110",
+   "ecran": "Team · Gruppe · Info — src/modules/maTeamB2/TeamGruppe.jsx:111",
    "bouton": "Gruppe verlassen",
    "declencheur": "clic",
    "suivants": [],
@@ -18430,7 +18430,7 @@
    "id": "maTeamB2.sakraKanalSenden",
    "titre_de": "Nachricht im Sakra-Kanal senden",
    "appels": [
-    "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:119"
+    "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:121"
    ],
    "ecrit": [
     {
@@ -18438,7 +18438,7 @@
      "cible": "kanalRepository.senden (useSakraKanal, ln/hooks.js:1402)"
     }
    ],
-   "ecran": "Team · Sakra-Kanal (TeamSakra) — src/modules/maTeamB2/TeamSakra.jsx:20",
+   "ecran": "Team · Sakra-Kanal (TeamSakra) — src/modules/maTeamB2/TeamSakra.jsx:21",
    "bouton": null,
    "declencheur": "clic",
    "suivants": [],
@@ -18450,7 +18450,7 @@
    "signaux": [
     {
      "type": "nachricht",
-     "ou": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:119",
+     "ou": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:121",
      "quoi": "message au canal Sakra / LN-Management",
      "devrait": false
     }
@@ -18462,7 +18462,7 @@
    "id": "maTeamB2.aushangBestaetigen",
    "titre_de": "Aushang: Gelesen & verstanden",
    "appels": [
-    "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:142"
+    "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:144"
    ],
    "ecrit": [
     {
@@ -18487,7 +18487,7 @@
    "id": "maTeamB2.aushangBestaetigungZuruecknehmen",
    "titre_de": "Lesebestätigung zurücknehmen",
    "appels": [
-    "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:149"
+    "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:151"
    ],
    "ecrit": [
     {
@@ -21545,12 +21545,12 @@
     {
      "geste": "dispoteam.maFadenGelesen",
      "profil": "einsatzleiter",
-     "ecran": "Team › Mitarbeiter-Faden src/modules/dispoteam/komm/MaFaden.jsx:23"
+     "ecran": "Team › Mitarbeiter-Faden src/modules/dispoteam/komm/MaFaden.jsx:24"
     },
     {
      "geste": "dispoteam.maNachrichtSenden",
      "profil": "einsatzleiter",
-     "ecran": "Team › Mitarbeiter-Faden (MaFaden) src/modules/dispoteam/komm/MaFaden.jsx:23"
+     "ecran": "Team › Mitarbeiter-Faden (MaFaden) src/modules/dispoteam/komm/MaFaden.jsx:24"
     }
    ],
    "weiter": [],
@@ -24262,7 +24262,7 @@
   {
    "id": "maTeamB1.filAlsGelesen",
    "appels": [
-    "src/modules/maTeamB1/TeamFil.jsx:101"
+    "src/modules/maTeamB1/TeamFil.jsx:102"
    ],
    "raison": "quittance de lecture automatique à l'ouverture du fil (chatRepository.alsGelesen) — état lu/non-lu",
    "teil": "mab"
@@ -24270,7 +24270,7 @@
   {
    "id": "maTeamB1.dispoQuittung",
    "appels": [
-    "src/modules/maTeamB1/DispoFaden.jsx:42"
+    "src/modules/maTeamB1/DispoFaden.jsx:43"
    ],
    "raison": "quittance de lecture automatique (rm:true dans state:msgs) à l'ouverture du fil Dispo",
    "teil": "mab"
@@ -24278,7 +24278,7 @@
   {
    "id": "maTeamB1.glockeGelesen",
    "appels": [
-    "src/modules/maTeamB1/DispoFaden.jsx:48",
+    "src/modules/maTeamB1/DispoFaden.jsx:49",
     "src/modules/maTeamB1/dispoFaden.js:105",
     "src/modules/maTeamB1/maChatGlocke.js:37",
     "src/modules/maTeamB1/TeamMaB1.jsx:186"
@@ -24289,7 +24289,7 @@
   {
    "id": "maTeamB2.sakraKanalGelesen",
    "appels": [
-    "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:112"
+    "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:114"
    ],
    "raison": "quittance de lecture automatique du canal Sakra",
    "teil": "mab"
@@ -24933,7 +24933,7 @@
   },
   {
    "appels": [
-    "src/modules/dispoteam/gruppeSpeicher.js:19",
+    "src/modules/dispoteam/gruppeSpeicher.js:21",
     "src/modules/dispoteam/praesenzSpeicher.js:22",
     "src/modules/dispoteam/praesenzSpeicher.js:54",
     "src/modules/dispoteam/praesenzSpeicher.js:62",
@@ -25168,7 +25168,7 @@
    "appels": [
     "src/modules/maHeute/components/NeuInTeamQuellen.jsx:25",
     "src/modules/maTeamB1/useTeamMaChats.js:35",
-    "src/modules/maTeamB1/teamLeser.js:36",
+    "src/modules/maTeamB1/teamLeser.js:35",
     "src/modules/maTeamB1/TeamMaB1.jsx:121"
    ],
    "raison": "lecture (chatRepository.nachrichten, anforderungenRepository.fuerDich, chatRepository.schichtKonvId = select konversationen)",
@@ -25918,7 +25918,7 @@
   },
   {
    "ecran": "Mitarbeiter-Faden (MaFaden)",
-   "ou": "src/modules/dispoteam/komm/MaFaden.jsx:23",
+   "ou": "src/modules/dispoteam/komm/MaFaden.jsx:24",
    "profils_vue": [
     "master",
     "chefin",
@@ -26411,7 +26411,7 @@
   },
   {
    "ecran": "Team · sous-écrans (Gruppe, Sakra-Kanal, Schwarzes Brett)",
-   "ou": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:155",
+   "ou": "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:157",
    "profils_vue": [
     "mitarbeiter",
     "lnb (Sakra-Kanal via KommTeam)"
@@ -26835,7 +26835,7 @@
   },
   {
    "lot": "dispoteam1",
-   "text": "src/modules/dispoteam/gruppeSpeicher.js:38 — gruppeLeeren (l. 22) ne neutralise pas la lecture déjà lancée : à son retour, setzen(r) réinstalle la groupe du compte précédent après déconnexion/changement de compte (aucun jeton de génération)."
+   "text": "src/modules/dispoteam/gruppeSpeicher.js:40 — gruppeLeeren (l. 22) ne neutralise pas la lecture déjà lancée : à son retour, setzen(r) réinstalle la groupe du compte précédent après déconnexion/changement de compte (aucun jeton de génération)."
   },
   {
    "lot": "dispoteam1",

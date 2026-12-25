@@ -7112,7 +7112,7 @@
      "porte": "planungRepository.writeWeekZusammengefuehrt",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/data/repositories/planung.js:2373",
+     "zeile": "src/data/repositories/planung.js:2397",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée avec la même semaine, la porte relit le serveur, trouve la même chose et rend { gespeichert: false, unveraendert: true } : aucune écriture, aucune ligne de Verlauf, aucune cloche",

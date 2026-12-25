@@ -9,7 +9,7 @@
 //  Le même fichier sert les deux branches : la base retenue est celle dont le point de départ commun est le plus proche de HEAD.
 //  Réf absente ou illisible → null → le banc dit « NON PROUVÉ » (jamais un vert).
 // ============================================================
-import { execFileSync } from "node:child_process"; import { readFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 import { netzPaare } from "../ma-telefon-1223/_netzKomm1225.js"; import { diktatPaare } from "../stimme-geraet/_diktatChat.js";   // la dictée du Chat, 25.12., liste fermée
 import { KOMM_1225, KOMM_BLOECKE_1225 } from "./_kommTeam1225.js";
 
@@ -65,8 +65,8 @@ export const Z5_KOPFZAHL = Object.freeze([
   Object.freeze([' andere={kopf.andere} andereRot={kopf.andereRot}', '']),
 ]);
 // S5 (24.12, sans clé) : la cloche « … kann einspringen » ouvre sa carte dans Anforderungen ; prouvé par anforderungen/__tests__/glocke-einspringen-karte-1224. LISTE FERMÉE.
-/** 25.12.2026 (Hotfix 237e2d23627) : Foto und Dokument in einer Gruppe. Zwanzig ganze Zeilen, dreizehn davon neu. LISTE FERMÉE, à l'octet. */
-export const ANHANG_1225 = Object.freeze(JSON.parse(readFileSync(new URL("./_anhang1225.json", import.meta.url), "utf8")).map((p) => Object.freeze(p)));
+/** Le bloc « Ganzes Team » (photo ou texte) ligne par ligne : la file d'attente (netzPaare) a complété sa deuxième ligne, le diff ne la montre plus nue. */
+const einzelnTeam = (p) => { const [l1, l2, reste] = p[0].split("\n"); return reste === "" && l2.startsWith("        else await dispoGruppeRepository.senden(") ? [[l1, ""], [l2, p[1].slice(0, -1)]] : [p]; };
 export const S5_ANTWORT = Object.freeze([
   ['aria-label={tt("Wily öffnen")} title={tt("Wily öffnen")}', 'aria-label={tt("Josan öffnen")} title={tt("Josan öffnen")}'],   // WILY-1224 (ordre du Chef, 24.12.) : le nom de l'assistant
   Object.freeze(['dtZielAnfrage, dtAusstehendNehmen', 'dtAusstehendNehmen']),
@@ -131,13 +131,13 @@ export const HOTE = Object.freeze({
   }),
   KommTeam: Object.freeze({
     datei: "src/modules/dispoteam/komm/KommTeam.jsx",
-    liste: Object.freeze([ ...ANHANG_1225,
+    liste: Object.freeze([
       [`${LIB} import { useLeseFehler } from "../../../lib/leseFehlerHook.js";${FIX}`, ""],
       [` const [kontenGefallen, setKontenGefallen] = useState(false); const profileGefallen = useLeseFehler(auditQuellen(["state:dispoprofiles"]));${FIX}`, ""],
       [' if (lebt && dossierAudit3An()) setKontenGefallen(!!r && r.grund === "fehler");', ""],
       ["() => { if (lebt && dossierAudit3An()) setKontenGefallen(true); }", "() => {}"],
       ['tt(leerText(kontenGefallen || profileGefallen, NICHT_GELESEN.kontakte, "Keine Kontakte"))', 'tt("Keine Kontakte")'],
-      ...netzPaare, ...KOMM_BLOECKE_1225, ...KOMM_1225, ...diktatPaare("src/modules/dispoteam/komm/KommTeam.jsx"), ...WILY_KOMM, ...A5_KOMM, ...Z5_KOPFZAHL, ...S5_ANTWORT,
+      ...netzPaare, ...KOMM_BLOECKE_1225.flatMap(einzelnTeam), ...KOMM_1225, ...diktatPaare("src/modules/dispoteam/komm/KommTeam.jsx"), ...WILY_KOMM, ...A5_KOMM, ...Z5_KOPFZAHL, ...S5_ANTWORT,
     ].map((p) => Object.freeze(p))),
   }),
   LnDossier: Object.freeze({
