@@ -24,6 +24,8 @@ export async function beweisLegen(k, r, melden = () => {}) {
 export function beweisVon(k, l) { beweisWeg(k); if (l) LAUF.set(k, { l }); }
 /** Was in der Stadt für dieses Dossier gedrückt wurde, ein Eintrag je Druck : [{ ursache, dinge, stand }]. */
 export const ausDerStadt = (dossierId) => [...DA.values()].filter((x) => x && x.stadt && x.stadt.dossier === dossierId).map((x) => ({ ursache: x.stadt.ursache, dinge: x.stadt.dinge, stand: x }));
+/** Was diese Person heute irgendwo gedrückt hat (Lage, Wily, Smart, Stadt), auch nur ein Teil einer Stelle : [{ ursache, ids, stand }]. */
+export const gedrucktVon = (wer) => { const vorn = schluessel("", [], wer).split("¦").slice(0, 3).join("¦"); return [...DA].filter(([k, x]) => x && k.startsWith(`${vorn}¦`)).map(([k, stand]) => { const [ursache, ...rest] = k.slice(vorn.length + 1).split("¦"); return { ursache, ids: rest.join("¦").split("|"), stand }; }); };
 export const beweisStand = (k, b) => { const da = DA.get(k); if (da) erledigtLegen(k, { ...da, beweis: b }); };
 export function beweisWeg(k) { const x = LAUF.get(k); LAUF.delete(k); if (x && x.l) x.l.aus(); }
 export const beweisNeu = (k) => { const x = LAUF.get(k); return x && x.l ? x.l.neu() : undefined; };
