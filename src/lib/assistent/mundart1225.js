@@ -13,6 +13,7 @@ const flach = (t) => normalisieren(String(t == null ? "" : t).replace(/ß/g, "ss
 const liste = (s) => Object.fromEntries(s.trim().split(/\s*;\s*/).filter(Boolean).flatMap((z) => { const [von, zu] = z.split("="); return von.trim().split(/\s+/).map((w) => [w, zu.trim()]); }));
 /** Nur in der Mundart ein Wort : gilt immer. */
 const STARK = liste(`
+ dere derer=dieser ; nausschicka nausschicke=rausschicken ; stonda stond stonn schdonda schdond stundn=Stunden ; frog frogsch=frag ; gändert gendert=geändert ; krankaschein krankaschei=Krankenschein ; zuschläg=Zuschläge ; einedreißigschda einedreißigschte=einunddreißigsten ;
  ned nedd net nit=nicht ; nix nüscht nuscht nüx=nichts ; nischt=nicht ; koa koan koi=kein ; koane koine koani=keine ; koaner koiner koinr kaaner=keiner ; koam=keinem ;
  hob=habe ; hom hend hen hent hamm=haben ; hots hods=hat es ; hod hodd=hat ; homma hamma hemmer hemmr hammer hamwa hammwa=haben wir ; hams homs=haben sie ; hobts habts=habt ihr ;
  waas woas=weiß ; wui=will ; vui vei=viel ; kricht kriggt=bekommt ; neie neia=neue ; hätt=hätte ; näh=Nähe ; unsre=unsere ; abglaufa abglaufn=abgelaufen ; glaufa glaufn=gelaufen ; san sann=sind ; samma sammer semmer=sind wir ; werd wead wiad=wird ; wern werdn=werden ;

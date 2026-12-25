@@ -24,3 +24,13 @@ describe("zweite Reihe (S1, 25.12.)", () => {
   });
   it("« und ist Dienstag frei » gehört zur selben Person", () => { expect(zweiFragen("Wer hat die Funktion SAS und ist Dienstag frei?")).toBeNull(); expect(zweiFragen("Wer hat heute Dienst und ist das Auto frei?")).not.toBeNull(); });
 });
+describe("dritte Reihe, aus der Prüfung von Z0 (25.12.) : andere Worte für dieselbe Sache", () => {
+  it.each([["Welche Aufträge rechnen sich nicht?", "chefin", "wi-f32"], ["Was bleibt uns bei Testdorf übrig?", "chefin", "wi-f1"], ["Welcher Auftraggeber hat die meisten Aufträge?", "projektmanager", "pro-f7"], ["Ist etwas teurer als sonst?", "statistiker", "wi-f5"],
+    ["Wie steht es um unsere Ziele, Stand?", "chefin", "koo-f6"], ["Wer hat an Feiertagen gearbeitet?", "lohn", "lohn-f22"], ["Welcher Kunde macht Stress?", "chefin", "plan-f31"], ["Sind Rechnungen seit mehr als 14 Tagen überfällig?", "lnb", "wi-f14"], ["Welcher Wagen fährt die meisten Kilometer?", "fuhrpark", "fz-f9"]])("%s (%s)", (s, p, soll) => expect(id(s, p)).toBe(soll));
+  it("die Dauer einer Rechnung wird wirklich gerechnet", async () => {
+    const { seitMehrAls } = await import("../../lib/assistent/wissen/fragen/leser/mehrGeld.js");
+    expect(seitMehrAls("länger als dreißig Tage überfällig")).toEqual({ tage: 30, wort: "30 Tagen", faellig: true }); expect(seitMehrAls("älter als ein Monat")).toEqual({ tage: 30, wort: "einem Monat", faellig: false }); expect(seitMehrAls("welche Rechnung ist am längsten offen")).toBeNull();
+  });
+  it("« wer hat am Montag … geändert » meint den vergangenen Montag", async () => { const { VORBEI } = await import("../../lib/assistent/wissen/fragen/erkennen.js"); expect(VORBEI.test("wer hat am montag die stunden geandert")).toBe(true); expect(VORBEI.test("wer hat am montag frei")).toBe(false); });
+  it("« einen Euro mehr » ist ein Auftrag, eine Frage danach nicht", async () => { const { istAenderungsauftrag: a } = await import("../../lib/assistent/auftragOffen1224.js"); expect(a("Eva Beispiel bekommt ab März zwei Euro mehr")).toBe(true); expect(a("Wer bekommt zwei Euro mehr?")).toBe(false); });
+});
