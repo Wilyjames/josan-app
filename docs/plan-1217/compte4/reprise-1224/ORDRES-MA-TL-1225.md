@@ -9,7 +9,7 @@ Le bureau est chez S2, avec le même essai. Monde inventé, app construite, vrai
 
 - Joué à 390 et à 1440 pour les deux profils.
 - Première série : 2 restants chez le Teamleiter, réparés puis rejoués. `ln-a2` : « KW 52 » tapé après une carte partait vers une vieille phrase ; il va maintenant à la carte ouverte. `qm-a5` : Wily disait « noch keiner erfasst » alors que ce profil ne lit que ses propres entrées ; il le dit et propose de le donner au Qualitätsmanagement.
-- Code : `c4/wily-suite-1224` @ e952f6bb1d7cbd2023cbfb4c7933de8fc6675cbe. La grande série a tourné sur c38da474e30 ; ce qui a changé depuis a été rejoué à part.
+- Code : `c4/wily-suite-1224` @ d7bad840abe607faf73762d5f7ffe1c43c055a91. La grande série a tourné sur c38da474e30 ; ce qui a changé depuis a été rejoué à part.
 - Rejouer : `node scripts/josan-handeln-1223/bis-zum-ende.mjs --drole mitarbeiter|teamleiter --breite 390|1440 --saetze …/bis-zum-ende-ma-1225.json|bis-zum-ende-tl-1225.json`.
 
 Pas joué : l'envoi réel d'un Leistungsnachweis par e-mail (le banc n'a pas d'envoi) ; la production ; un vrai téléphone.

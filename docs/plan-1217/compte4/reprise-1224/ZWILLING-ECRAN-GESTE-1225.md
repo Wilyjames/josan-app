@@ -9,7 +9,7 @@ Pièces : `FolgenTor` (avant un geste que le moteur calcule), `ZwillingHier` (un
 | Anträge | Urlaub genehmigen | oui | Genehmigen und Ersatz übernehmen, retour | oui | FINI (390 clair, 1440 sombre, 25.12.) |
 | Anträge | Urlaub genehmigen sans Ersatz | oui | la question part à l'Einsatzleitung | oui | FINI (390) |
 | Anträge | Krankmeldung bestätigen | oui | Genehmigen und Ersatz übernehmen | oui | EXISTE |
-| Anträge | Urlaub ou Krank le jour même, Schicht déjà commencée | oui : « Die Schicht von heute hat schon begonnen … » | non : le moteur ne calcule que les Schichten à venir | non | Phrase FINIE (1cd8f02b94c, 390 clair, 1440 sombre) ; MANQUE l'Ersatz pour une Schicht en cours |
+| Anträge | Urlaub ou Krank le jour même, Schicht déjà commencée | oui : « Die Schicht von heute hat schon begonnen … » | non : le moteur ne calcule que les Schichten à venir | non | Phrase FINIE (1cd8f02b94c, 390 clair, 1440 sombre) ; ailleurs la raison nomme la Schicht et son heure (47be9a4922e, essais seulement) ; MANQUE l'Ersatz pour une Schicht en cours : décidé oui par COORD le 25.12, mais le plan n'a pas d'heure par personne ; forme à choisir (question posée) |
 | Anträge | Ablehnen (Urlaub, Krank) | oui, dans la question : « … bleibt im Plan: Sa 26.12. … » | rien à régler | non | FINI (abd51396e95, chefin, 390 clair, 1440 sombre) |
 | Anträge | Schichttausch genehmigen | oui | tauschen, lit et voiture suivent, retour | oui | EXISTE |
 | Anträge | Entscheidung zurücknehmen, stornieren | oui, dans la question : où la personne reste au plan, qui continue à la remplacer | non : retirer l'Ersatz reste un geste à part | non | FINI (abd51396e95, chefin, 390 clair, 1440 sombre) |
@@ -18,8 +18,8 @@ Pièces : `FolgenTor` (avant un geste que le moteur calcule), `ZwillingHier` (un
 | Wochenplan | Person entfernen, Schicht leeren, Uhrzeit | oui, dans le bandeau juste après le geste, avec « Rückgängig » | oui | oui | EXISTE |
 | Wochenplan | Schicht stornieren | oui, sur demande (« Was löst eine Absage aus? ») | non : l'équipe est encore prise | oui | EXISTE |
 | Wochenplan | Person kopieren, zwei Orte | oui | oui | oui | EXISTE |
-| Wochenplan | + Mitarbeiter | l'aperçu d'avant (ImpaktVorschau) seulement | non | non | MANQUE |
-| Wochenplan | Plan senden | l'aperçu d'avant seulement | non | non | MANQUE |
+| Wochenplan | + Mitarbeiter | oui : « 1 Stelle ohne Person: 100 SI. » dès que la place a sa fonction | oui : la meilleure personne nommée, un appui l'inscrit, « Rückgängig » | oui | FINI (c13190e97ce, einsatzleiter, 1440 clair et sombre, 390 clair et sombre, base relue) ; pas joué : les autres profils |
+| Wochenplan | Plan senden | oui : « Beim Senden: 15 Personen bekommen den Plan … » dans la carte du meilleur plan | oui : « Übernehmen » ; semaine en cours seulement | non | EXISTE depuis le lot 7 (la ligne « MANQUE » était fausse), carte et phrase relues à 1440 et 390, « Übernehmen » pas rejoué ; clé planung:bester_plan_vor_senden_1224. MANQUE : la meilleure solution pour une autre semaine |
 | Planungsassistent | Zu tun : un jour ouvert (offene Posten, Konflikte) | oui | tout le jour en un appui, noms, délai, retour | oui | FINI (cba12cf51a4, einsatzleiter, 390 clair avec 2 Schichten, 1440 sombre avec 1, base relue) |
 | Bestätigungen | Ganze Woche abgelehnt | oui | Ablehnen und Ersatz übernehmen | oui | EXISTE |
 | Bestätigungen | eine Schicht abgelehnt | oui | la personne nommée « einsetzen », retour | oui | FINI (8e2d706dd38, einsatzleiter, 390 clair, 1440 sombre, base relue) |

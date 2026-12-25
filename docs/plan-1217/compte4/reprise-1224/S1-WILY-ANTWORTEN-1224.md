@@ -79,3 +79,12 @@ App montée, monde inventé, clés de production allumées. 507 phrases libres +
 - **Reste faux ou non lu** : Überstunden mois par mois (Wily donne le mois en cours) ; durée jusqu'à la fin d'une réparation (pas de champ) ; projets sans Ist-Stunden ; archiver une semaine ; dernière lecture des Tankbelege.
 - **La ville garde les anciens noms** : Wochenziel, Auswirkungen, Planempfehlung, Ausfallsicherheit, Fristenvorschau, Erfahrungswerte, Autopilot-Freigaben. À changer dans la page de la ville (JUMEAU, LOTS-VILLE).
 - **Pour le Chef, des droits, rien n'est changé** : ① G25 et autres examens : Wily ne nomme ni la personne ni la date, à aucun profil. La Verwaltung doit-elle les entendre ? ② Le LN-Management demande de corriger une pause ou une fin de Schicht : seul le Lohn en a le droit aujourd'hui. Le garder ?
+
+## 25.12., 12:00 : 1460211cb90
+- **Le chiffre qui compte est celui de Z0** : 28 % de réponses justes sur 176 phrases jamais vues (surtout des ordres, souvent en dialecte), sur f1471d86410. Cette tête-ci n'est pas encore mesurée par lui.
+- **Mesure de S1, moins sévère** : trois séries de phrases neuves, des questions en allemand courant, notées par S1 qui connaît le code. Justes du premier coup : environ 45 sur 82, 53 sur 80, 57 sur 72. Les ratées sont ensuite réparées, donc ces séries ne servent plus à mesurer.
+- **Danger fermé** : une question sur une autre personne n'est plus prise pour le motif de la carte ouverte. Vu et revu dans l'app montée.
+- **Mitarbeiter** : « pause wird abgezogen auch wenn … oder wie », « mein urlaub januar ist ja oder nein » n'ouvrent plus de carte.
+- **Garde de Z0** : 145 avertissements lus dans l'app montée, environ 100 étaient faux. Au banc il en reste 44, presque tous justes.
+- **Rejeu avec la clé de MA-1** : S1-REJEU-MA1-1225.md.
+- **Reste faux** : ordres sans carte (préparer l'Abrechnung d'une personne, bloquer un client, Umsatzziel, retenir une Abrechnung) ; ordres en dialecte (Z0) ; heures d'un client nommé « Kunde Zwei » ; « Welches Ziel ist nicht erreicht? » ouvre une carte ; repos manquants (« noch keinen freien Tag ») sans réponse.

@@ -147,7 +147,7 @@ Regardé en images dans l'app montée, données inventées. Images : captures/pr
 | Mein digitaler Zwilling, la liste | MA-TELEFON, c227e13ec9c | **OUI**, 390, 360 sombre et 360 à 130 % | bouton une fois dessous, une fois à droite : refait par moi | sans clé |
 | App du Mitarbeiter : Anträge, Deine Lage, Profil | MA-TELEFON, c227e13ec9c | **OUI**, 390 et 360 sombre | porte « Anträge » absente : refait par moi | sans clé |
 | Ville : Smart, preuve et Rückgängig, Lohn-Prüfassistent, bâtiment | page du stand 48 | **OUI**, 390 et 360 | la bulle « Rundgang » couvre des noms | dit à JUMEAU-3 |
-| Leistungsnachweise (l50), Eintragen (l51), Zurückgeben (l53), Rückgängig bleibt (l56) | JUMEAU-3 | **pas encore**, 390 sombre | première ligne du résultat coupée ; bouton principal coupé par la barre du bas | dit à JUMEAU-3 |
+| Leistungsnachweise (l50), Eintragen (l51), Zurückgeben (l53), Rückgängig bleibt (l56), retouches (l62) | JUMEAU-3, page 7396809cf21 | **OUI**, 390 et 360 sombre | à 360, ville entière : premier bouton de Smart encore coupé ; « abgelehnt » et « zurückgegeben » pour le même geste | dit à JUMEAU-3 ; la bulle « Rundgang » demande zwilling:ruhe_1224 allumée |
 <!-- /Telefon -->
 
 <!-- Büro -->
