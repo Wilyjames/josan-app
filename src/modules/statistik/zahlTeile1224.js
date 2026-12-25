@@ -7,7 +7,7 @@
 // ============================================================
 import { schalterAn } from "../../lib/schalterKarte.js"; import { clean } from "../../lib/format.js"; import { isoDay, isoWeek, isoJahr } from "../../lib/dates.js";
 import { ansichtenVon } from "../../lib/roles.js"; import { anteilDerRechnung, restNetto } from "../../lib/geld.js"; import { zeileSelektor } from "../../lib/navigation/feldZiel1224.js";
-import { inPeriode, seauExportZeilen, sonstigeMitSeauen, kostenQuelleWort } from "./logic.js"; import { KAT_LABEL } from "./kostenKategorien.js"; import { KLEINE_GRUPPE_AB } from "./lohnSichtbarkeit.js";
+import { defizitPosten, inPeriode, seauExportZeilen, sonstigeMitSeauen, kostenQuelleWort } from "./logic.js"; import { KAT_LABEL } from "./kostenKategorien.js"; import { KLEINE_GRUPPE_AB } from "./lohnSichtbarkeit.js";
 
 export const ZAHL_OEFFNET_SCHALTER = "statistik:zahl_oeffnet_1224";
 export function zahlOeffnetAn() { try { return schalterAn(ZAHL_OEFFNET_SCHALTER) === true; } catch { return false; } }
@@ -15,7 +15,7 @@ export function zahlOeffnetAn() { try { return schalterAn(ZAHL_OEFFNET_SCHALTER)
 export const SUMME = "\u0000summe";
 /** Die Posten der Kosten, in der Reihenfolge der Tabelle. */
 export const POSTEN = Object.freeze([["lohn", "Lohn"], ["kraftstoff", "Kraftstoff"], ["material", "Material"], ["unterkunft", "Unterkunft"], ["sonstige", "Sonstige"], ["pauschalUmlage", "Pauschal-Umlage"]]);
-export const SPALTEN_WORT = Object.freeze({ erloes: "Erlös", ...Object.fromEntries(POSTEN), kosten: "Kosten", gewinn: "Gewinn mit Plan", marge: "Marge", eingegangen: "Eingegangen", zuKassieren: "Noch zu kassieren" });
+export const SPALTEN_WORT = Object.freeze({ erloes: "Erlös", ...Object.fromEntries(POSTEN), kosten: "Kosten", gewinn: "Gewinn mit Plan", marge: "Marge", eingegangen: "Eingegangen", zuKassieren: "Noch zu kassieren", kfz: "Kfz-Kosten", sonstigeRest: "Verwaltung & Sonstige", ohneBaustelle: "Gemeinkosten / ohne Baustelle" });
 const ct = (x) => Math.round((+x || 0) * 100), eur = (c) => c / 100;
 const gleich = (a, b) => clean(a).toLowerCase() === clean(b).toLowerCase();
 
@@ -24,7 +24,7 @@ const css = (s) => String(s).replace(/["\\]/g, "\\$&");
 /** Die Bewegungen stehen in Material hinter « QR-Verfolgung & Verlauf », dann « Journal ». true : das Journal kommt. */
 const journalAuf = (doc) => { const j = doc.querySelector('[data-anker="material.verfolgung-tab-journal"]'); if (j) { j.click(); return true; } const v = doc.querySelector('[data-anker="zentrale.material.verfolgung"],[data-anker="material.bereich-verfolgung"]'); if (v && v.getAttribute("aria-current") !== "page") v.click(); return false; };
 /** « Kabel [Material-Ausgabe] » : die Quelle steht schon daneben. */
-const ohneQuelle = (s) => clean(s).replace(/ \[[^\]]*\]$/, "");
+export const ohneQuelle = (s) => clean(s).replace(/ \[[^\]]*\]$/, "");
 /** Wo eine Kostenposition eingetragen ist. Steht ihr Schirm nicht im Menü : ihre Zeile in der Kosten-Zuordnung ; auch die nicht : null (kein Knopf). */
 export function positionZiel(kp, darf = () => true) {
   if (!kp || !kp.id) return null;
@@ -36,7 +36,7 @@ export function positionZiel(kp, darf = () => true) {
 /** Eine Rechnung im LN-Management, Reiter « Rechnungen ». */
 export const rechnungZiel = (nr, darf, weekTag = null) => (clean(nr) && clean(nr) !== "ohne Nummer" && darf("ln") ? { view: "ln", opt: { genau: true, unteransicht: "rechnung", ...(weekTag ? { weekTag } : {}) }, feld: `[data-such-key="rechnung:${css(clean(nr))}"]` } : null);
 /** Der Unterschied zwischen Zahl und Teilen als eigene Zeile. */
-function mitRest(teile, wert, wort) {
+export function mitRest(teile, wert, wort) {
   const d = ct(wert) - teile.reduce((a, t) => a + ct(t.betrag), 0); if (!d) return teile;
   return [...teile, { wort: Math.abs(d) < 100 ? "Rundung" : wort, betrag: eur(d) }];
 }
@@ -83,11 +83,14 @@ function erloesTeile(z, { geld, weeks, periode, anker, darf }, s = "erloes") {  
   return mitRest(teile, z[s], "Nicht einzeln belegt");
 }
 
+/** Das Cockpit trennt « Sonstige » : Kfz-Kosten und der Rest (firmenkosten.js#kostenPostenAus). */
+const IN_SONSTIGE = new Set(["kfz", "sonstigeRest"]);
 function positionTeile(z, s, { geld, weeks, alleKosten, darf }) {
   const nach = new Map((alleKosten || []).filter((k) => k && k.id != null).map((k) => [String(k.id), k])), einsatz = new Map(((geld && geld.all) || []).map((e) => [String(e.id), e]));
   const teile = [], fahrten = new Map();
   for (const h of z.herkunft || []) {
-    if (h.spalte !== s) continue;
+    if (h.spalte !== (IN_SONSTIGE.has(s) ? "sonstige" : s)) continue;
+    if (IN_SONSTIGE.has(s)) { const kp = nach.get(String(h.id)); if ((defizitPosten(h.kategorie, kp && kp.kategorieFrei) === "kfz") !== (s === "kfz")) continue; }
     if (h.quelle === "schaetzung") { const e = einsatz.get(String(h.id).slice("schaetzung:".length)), k = e ? String(e.wi) : "—", x = fahrten.get(k) || { c: 0, n: 0, tag: h.datum, e }; x.c += ct(h.betrag); x.n += 1; if (h.datum && (!x.tag || h.datum < x.tag)) x.tag = h.datum; fahrten.set(k, x); continue; }
     teile.push({ wort: ohneQuelle(h.label), tag: h.datum, neben: [KAT_LABEL[h.kategorie] || h.kategorie, h.quelle && h.quelle !== "eigene" ? kostenQuelleWort(h.quelle) : null], betrag: h.betrag, fahrzeug: h.fahrzeug || null, ziel: positionZiel(nach.get(String(h.id)) || { id: h.id, quelle: h.quelle === "eigene" ? null : h.quelle, eigen: h.quelle === "eigene" }, darf) });
   }
@@ -104,6 +107,14 @@ function umlageTeile(z, { res, alleKosten, darf }) {
   return teile;
 }
 
+/** Was keine Baustelle trägt : jede offene Position einzeln, dann die Gemeinkosten. */
+function ohneBaustelleTeile(z, { res, alleKosten, darf }) {
+  const nach = new Map((alleKosten || []).filter((k) => k && k.id != null).map((k) => [String(k.id), k])), seau = (art) => (z.seaue || []).filter((x) => x && x.art === art).reduce((a, x) => a + ct(x.betrag), 0);
+  const offen = (((res && res.pauschal) || {}).items || []).filter((i) => i && i.schluessel === "nicht_zugeordnet" && ct(i.betrag)).map((i) => { const kp = nach.get(String(i.id)); return { wort: ohneQuelle(i.label), tag: (kp && clean(kp.datum).slice(0, 10)) || null, neben: "Ohne Baustelle", betrag: i.betrag, ziel: positionZiel(kp, darf) }; });
+  const allgemein = seau("gemeinkosten"), wert = eur(allgemein + seau("offen"));
+  return { wert, teile: mitRest([...offen, ...(allgemein ? [{ wort: "Gemeinkosten", neben: "Auf keine Baustelle verteilt", betrag: eur(allgemein), ziel: seauZiel("gemeinkosten", darf) }] : [])], wert, "Nicht einzeln belegt") };
+}
+
 /**
  * → { titel: [Baustelle | null, Spalte], wert, satz?: {art, …}, teile } oder null.
  * `k` : Baustelle oder SUMME ; `s` : Spalte ; `darf(view)` : steht der Schirm im Menü ; `jePerson` : sieht den Verdienst je Person ; `tagWort` : ISO → Datum in Worten.
@@ -117,6 +128,7 @@ export function zahlTeile({ k, s, res, geld = null, weeks = [], alleKosten = [],
   const seaue = ganz ? seauExportZeilen({ summe: z }) : [];
   if (s === "kosten") return { ...kopf, teile: mitRest(POSTEN.filter(([x]) => !(x === "lohn" && lohnUnbekannt)).map(([x, w]) => sp(w, x, ganz && x === "sonstige" ? sonstigeMitSeauen(z) : z[x] || 0)).filter((t) => ct(t.betrag)), z.kosten, "Nicht einzeln belegt") };
   if (s === "lohn" && lohnUnbekannt) return null;
+  if (s === "ohneBaustelle") return ganz ? { ...kopf, ...ohneBaustelleTeile(z, q) } : null;
   if (ganz) return { ...kopf, teile: mitRest((res.zeilen || []).filter((r) => ct(r[s])).map((r) => ({ wort: r.baustelle, name: true, betrag: r[s], sprung: { k: r.baustelle, s } })).sort((a, b) => Math.abs(b.betrag) - Math.abs(a.betrag)).concat(s === "sonstige" || s === "lohn" ? seaue.filter((x) => ct(x[s])).map((x) => ({ wort: x.baustelle, betrag: x[s], ziel: seauZiel(x.art, darf) })) : []), wert, "Nicht einzeln belegt") };
   if (s === "erloes" || s === "eingegangen" || s === "zuKassieren") return { ...kopf, teile: erloesTeile(z, q, s) };
   if (s === "lohn") return { ...kopf, teile: lohnTeile(z, q) };

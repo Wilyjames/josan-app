@@ -13,7 +13,7 @@
 import { oderLuecke, zahlOderStrich, QUELLE, wochenGelesen } from "../../../lib/planUngelesen.js"; import { usePlanUngelesen } from "../../../lib/planUngelesenHook.js"; import { hinMelden } from "../../stammdaten/StammFalten.jsx"; import GeleseneZahl, { LeereListeStattZahl } from "../../gemeinsam/GeleseneZahl.jsx"; import { UrlaubVoraus } from "./UrlaubVoraus.jsx"; import { bezug } from "../../gemeinsam/barrierefrei.js"; import { useEffect, useMemo, useRef, useState } from "react"; import { useAutomatikDarf } from "../../../lib/automatikTor.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import Verbandbuch from "../../arbeitsunfall/components/Verbandbuch.jsx"; import { ARBEITSUNFALL_SCHALTER } from "../../arbeitsunfall/logic.js"; import { schalterAn as t01SchalterAn } from "../../../data/backendFlag.js";   /* T01 (12.11) : le Verbandbuch, derrière read_from["ma:arbeitsunfall"] */
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { allEinsaetze } from "../../../lib/woche.js"; import { rechtOderStandard } from "../../../lib/rechteSpeicher.js";
 import ZentraleKopf from "../../gemeinsam/ZentraleKopf.jsx"; import { tt } from "../../../i18n.js"; import { montageMelden } from "../montageMeldung.js"; import { sipoAutomatisch, SIPO_AUTO_TEXT } from "../sipo425.js";   // H3 : un abandon du montage se dit
-import { frage } from "../../../lib/frage.js"; import BearbeitetGerade from "../../dispoteam/components/BearbeitetGerade.jsx";   // 11.11 · Lot E
+import { frage } from "../../../lib/frage.js"; import ZahlTeile, { Zahl, ZahlTeileZeile } from "../../statistik/components/ZahlAuf.jsx"; import { useZahlAuf } from "../../statistik/zahlAuf1224.js"; import { SUMME } from "../../statistik/zahlTeile1224.js"; import { kostenTabTeile, schulungTeile } from "../kostenTeile1225.js"; import BearbeitetGerade from "../../dispoteam/components/BearbeitetGerade.jsx";   // 11.11 · Lot E
 import { dateLabel, berlinZeit, isoDay, heuteIso } from "../../../lib/dates.js"; import { FS_TYP_ID } from "../../../lib/befaehigungen.js"; import { FuehrerscheinFelder, EingereichteNachweise } from "../BefaehigungFelder.jsx";
 import { clean, euro, prozent } from "../../../lib/format.js"; import { urlaubZahlZelle } from "../urlaubZahlZelle.js";   // M9 (01.12) : hint-rot-latent ④, repli des trois cellules ZahlFeld de l'onglet Urlaub sous ui:fuenf_maengel_1201 (hier : la seule ligne d'import de format.js)
 import { prepFile, saveFile } from "../../../lib/files.js"; /* 23.10.2026 · Wortlaut : « visible etreouvrable..lorsquon clik dessus » — le geste d ouverture est celui de la maison, une fois */ import { useDateiAnsicht } from "../../../components/dateiAnsicht.js"; import DateiVorschau from "../../../components/DateiVorschau.jsx";
@@ -1475,7 +1475,7 @@ export function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichne
 // ============================================================
 //  2) SCHULUNGEN
 // ============================================================
-export function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [], rolle = "", darfRueckweg = false }) {
+export function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [], rolle = "", darfRueckweg = false, goto = null }) {
   const [form, setForm] = useState(null); const wacheFehler = useSchreibWache("verwaltung", "schulungSpeichern"); const euroSicht = zeigtSchulungsEuro(rolle, wacheFehler);
   const korb = vw.schulungenPapierkorb || [];
   const list = useMemo(() => schulungenAngereichert(vw.schulungen, mitarbeiter, new Date()),
@@ -1486,7 +1486,7 @@ export function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [],
   // une formation payée POUR un chantier et une Gruppenschulung de maison
   // s'additionnaient dans le même chiffre. Les deux parts se somment au total,
   // toujours — c'est ce que le banc de S23 mesure.
-  const allgemein = schulungenKosten(vw.schulungen, ALLGEMEIN);
+  const allgemein = schulungenKosten(vw.schulungen, ALLGEMEIN); const za = useZahlAuf();
   const jeBaustelle = summe - allgemein;
   // §72 — combien de formations restent DEVANT nous. kommendeSchulungen()
   // existait, testee, et n etait appelee par personne (inventaire 08.08) :
@@ -1573,14 +1573,14 @@ export function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [],
              à Ablaufdatum) — pendant, le MA n'est pas programmable ; ses
              Kosten portent un statut de paiement et vont au Statistiker. */}
         {euroSicht && <div className="conf-pill" style={{ display: "inline-block", marginBottom: 10, marginRight: 8 }}>
-          {tt("Kosten gesamt")}: {euro(summe)} · {tt("fließt in die Statistik (Statistiker, Gewinn je Baustelle)")}
+          {tt("Kosten gesamt")}: <Zahl za={za} k="gesamt" s="kosten" z="oben" leer={!summe}>{euro(summe)}</Zahl> · {tt("fließt in die Statistik (Statistiker, Gewinn je Baustelle)")}
         </div>}
         {/* S23 — l'imputation, à côté du total : une Gruppenschulung de maison
             ne charge aucun chantier, et cela se LIT au lieu de se supposer. */}
         {euroSicht && <div className="conf-pill" data-testid="schulung-kosten-verteilung"
           style={{ display: "inline-block", marginBottom: 10 }}>
-          {tt("davon allgemein")}: {euro(allgemein)} · {tt("davon Baustellen")}: {euro(jeBaustelle)}
-        </div>}
+          {tt("davon allgemein")}: <Zahl za={za} k="allgemein" s="kosten" z="oben" leer={!allgemein}>{euro(allgemein)}</Zahl> · {tt("davon Baustellen")}: <Zahl za={za} k="baustellen" s="kosten" z="oben" leer={!jeBaustelle}>{euro(jeBaustelle)}</Zahl>
+        </div>}{euroSicht ? <ZahlTeile key={za.auf ? za.auf.k : "zu"} za={za} k="gesamt" z="oben" fest drole={rolle} goto={goto} rechne={(a, darf) => schulungTeile(a, darf, list)} /> : null}
         {/* 24.12.2026 : l'explication suit le contenu, en bas (ordre du Chef, 23.12.) */}
         {form && (
           <div className="kf-item blau" style={{ marginBottom: 10, marginTop: 10 }}>
@@ -2176,8 +2176,8 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
 // ============================================================
 //  4) KOSTEN — remontent au Statistiker (P7)
 // ============================================================
-export function KostenTab({ vw, mitarbeiter, toast, baustellen = [], einstellungen = null, akteur, rolle = "", darfRueckweg = false }) {
-  const fp = useFuhrpark(); const wacheFehler = useSchreibWache("verwaltung", "kostenSpeichern");
+export function KostenTab({ vw, mitarbeiter, toast, baustellen = [], einstellungen = null, akteur, rolle = "", darfRueckweg = false, goto = null }) {
+  const fp = useFuhrpark(); const za = useZahlAuf(), auf = { za, fest: true, drole: rolle, goto, rechne: (a, darf) => kostenTabTeile(a, darf, vw.kostenPositionen) }; /* Z2 25.12. : jede Summe öffnet sich */ const wacheFehler = useSchreibWache("verwaltung", "kostenSpeichern");
   const [form, setForm] = useState(null); const belegRef = useRef(null); const [belegLaeuft, setBelegLaeuft] = useState(false); const belegAnsicht = useDateiAnsicht({ toast }); const belegWaehlen = () => belegRef.current && belegRef.current.click(); const onBeleg = async (e) => { const f = e.target.files && e.target.files[0]; e.target.value = ""; if (!f || !form) return; setBelegLaeuft(true); try { const prep = await prepFile(f); const dateiId = "file-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8); await saveFile(dateiId, prep); setForm((f0) => (f0 ? { ...f0, dateiId, fname: prep.name } : f0)); toast && toast("\u2713 " + tt("Datei angeh\u00e4ngt") + ": " + prep.name); } catch (err) { toast && toast(tt(err.message), "err"); } setBelegLaeuft(false); }; const belegOeffnen = async (p0) => { if (p0 && p0.dateiId) await belegAnsicht.oeffnen(p0.dateiId, p0.fname || tt("Beleg")); }; /* 30.10.2026 · FEHLER 29 (QCM K19.8b = a) — LE JUSTIFICATIF D'UNE DEPENSE AJOUTEE A LA MAIN : POSSIBLE, PAS OBLIGATOIRE. Mesure au navigateur (Cockpit K19, staging r363, 1440 px) : ce formulaire n'avait ni champ de piece ni champ de fichier, donc un justificatif n'etait pas facultatif, il etait IMPOSSIBLE. Le geste est celui de la maison, pas un neuf : `prepFile` + `saveFile` comme la piece medicale (section 5) et le formulaire d'Urlaub (section 2), la lecture par `useDateiAnsicht`, qui MONTRE le fichier au lieu de le laisser tomber dans les telechargements. La mise a jour part de l'etat COURANT (lecon S39, section 5) : entre le clic et la fin de `saveFile`, l'homme continue de saisir, et recopier le formulaire d'avant effacerait ce qu'il vient d'ecrire. TOUT TIENT SUR DES LIGNES EXISTANTES, et c'est voulu : TROIS bancs voisins epinglent le compte de lignes de ce fichier (t6p clause 6, sim5-schulung-avis, sim5-schulung-trois-portes) ; le correctif ne le fait pas bouger d'une ligne, et aucune epingle n'est recalee. */ /* T09 (12.11, M1.ba-02) : sous read_from["verwaltung:kosten_archiviert"], le coût vise AUSSI une Baustelle archivée, sans la désarchiver. */ const [auchArchiv, setAuchArchiv] = useState(false); const [archivSuche, setArchivSuche] = useState(""); const archivAn = kostenArchivAn(); const archivZiele = archivAn && auchArchiv ? archivierteKostenZiele(einstellungen, baustellen, archivSuche) : [];
   const [vpf, setVpf] = useState({}); const [vpfDatum, setVpfDatum] = useState(""); // Verpflegung je Baustelle : { baustelle: betrag } — et le JOUR de la prestation (04.11.2026 · AUD-D17-002 : plus `heuteIso()`)
   // Verpflegung déjà saisie par chantier (kategorie verpflegung, direkt).
@@ -2277,17 +2277,17 @@ export function KostenTab({ vw, mitarbeiter, toast, baustellen = [], einstellung
         <div className="kf-lt-betraege kos-summen">
           <div className="kf-lt-b frei">
             <span className="lbl">{tt("Gesamt")}</span>
-            <b className="tnum">{zahlOderStrich(euro(summe), QUELLE.kosten)}</b>
+            <b className="tnum"><Zahl za={za} k={SUMME} s="kosten" z="oben" leer={!summe}>{zahlOderStrich(euro(summe), QUELLE.kosten)}</Zahl></b>
             <span className="fns">{zahlOderStrich(rows.length, QUELLE.kosten)} {tt("Einträge")}</span>
           </div>
           {Object.entries(nachKat).map(([k, v]) => (
             <div key={k} className="kf-lt-b">
               <span className="lbl">{k.startsWith("frei:") ? k.slice(5) : tt(kostenKategorieLabel(k))}</span>
-              <b className="tnum">{euro(v)}</b>
+              <b className="tnum"><Zahl za={za} k={`kat:${k}`} s="kosten" z="oben" leer={!v}>{euro(v)}</Zahl></b>
               <span className="fns">{summe ? prozent((v / summe) * 100) : "—"} {tt("vom Gesamt")}</span>
             </div>
           ))}
-        </div>
+        </div><ZahlTeile {...auf} key={za.auf ? za.auf.k : "zu"} k={SUMME} z="oben" />
 
         {baustellen.length > 0 && (
           <div className="kf-item">
@@ -2300,7 +2300,7 @@ export function KostenTab({ vw, mitarbeiter, toast, baustellen = [], einstellung
                       déjà tronqué proprement ; ce qui manquait, c'est le texte
                       entier au survol (modèle DateiVorschau.jsx:51). */}
                   <b title={b} className="kos-vpf-n">{b}</b>
-                  {vpfSumme[b] > 0 && <span className="kf-chip gruen tnum">{euro(vpfSumme[b])}</span>}
+                  {vpfSumme[b] > 0 && <span className="kf-chip gruen tnum"><Zahl za={za} k={`vpf:${b}`} s="kosten" z="vpf">{euro(vpfSumme[b])}</Zahl></span>}
                   {/* audit des champs (R1 + R8) : un montant € s'aligne à droite
                       en chiffres tabulaires et porte la largeur nommée. */}
                   <ZahlFeld className="inp w-betrag" geld min="0"
@@ -2309,7 +2309,7 @@ export function KostenTab({ vw, mitarbeiter, toast, baustellen = [], einstellung
                   {!wacheFehler && <button className="btn-ghost sm" title={tt("Speichern")} onClick={() => vpfSpeichern(b)}>＋</button>}
                 </div>
               ))}
-            </div>
+            </div><ZahlTeile {...auf} key={za.auf ? `v:${za.auf.k}` : "zu-v"} k={SUMME} z="vpf" />
             <div className="hint">{tt("Diese Verpflegungskosten sind der Baustelle DIREKT zugeordnet (nicht geteilt) und fließen beim Statistiker in deren Rentabilität.")}</div>
           </div>
         )}
@@ -2416,9 +2416,9 @@ export function KostenTab({ vw, mitarbeiter, toast, baustellen = [], einstellung
               <td className="b">{tt("Gesamt")}</td>
               <td className="fns">{zahlOderStrich(rows.length, QUELLE.kosten)} {tt("Einträge")}</td>
               <td /><td /><td />
-              <td className="r b tnum">{zahlOderStrich(euro(summe), QUELLE.kosten)}</td>
+              <td className="r b tnum"><Zahl za={za} k={SUMME} s="kosten" z="unten" leer={!summe}>{zahlOderStrich(euro(summe), QUELLE.kosten)}</Zahl></td>
               <td className="no-print" />
-            </tr></tfoot>
+            </tr><ZahlTeileZeile {...auf} k={SUMME} z="unten" spalten={7} /></tfoot>
           </table>
         </div>)}
 
@@ -3097,9 +3097,9 @@ export default function VerwaltungBereich({ view, mitarbeiter, toast, akteur, ba
   //  `App.jsx:6174` le fait déjà) : aucune boîte produite, aucun pixel
   //  déplacé, et aucun style en ligne — la maison nomme ses graphies en CSS.
   const suchKopf = <PersonalSuche vw={medizinSicht(vw, rolle)} mitarbeiter={ma} view={view} rolle={rolle} beimZiel={(z) => { const pid = z && z.extra && z.extra.personId; if (pid) { setSuchPerson({ id: pid, t: Date.now() }); setAkteMaId(pid); } }} />;const schirm = vw.leseOhneDaten === true ? <PersonalLeseFehler onErneut={vw.refresh} /> /* n°145 : personal:lese_reprise_1122 AN seulement (le champ n'existe pas sous AUS) */ : (() => { switch (view) {
-    case "schulungen":   return <SchulungenTab vw={vw} mitarbeiter={ma} toast={toast} akteur={akteur} baustellen={baustellen} rolle={rolle} darfRueckweg={darfRueckweg} />;
+    case "schulungen":   return <SchulungenTab vw={vw} mitarbeiter={ma} toast={toast} akteur={akteur} baustellen={baustellen} rolle={rolle} darfRueckweg={darfRueckweg} goto={goto} />;
     case "urlaubverw":   return <div className="jt-tor rf-personal-root rf-personal-urlaub" data-anker="urlaubverw"><UrlaubTab vw={vw} mitarbeiter={ma} toast={toast} akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg} weeks={weeks} /></div>;
-    case "kosten":       return <><VerwaltungKostenZwilling vw={vw} weeks={weeks} drole={rolle} goto={goto} /><div className="jt-tor rf-personal-root rf-personal-kosten" data-anker="kosten"><KostenTab vw={vw} mitarbeiter={ma} toast={toast} baustellen={baustellen} einstellungen={einstellungen} akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg} /></div></>;
+    case "kosten":       return <><VerwaltungKostenZwilling vw={vw} weeks={weeks} drole={rolle} goto={goto} /><div className="jt-tor rf-personal-root rf-personal-kosten" data-anker="kosten"><KostenTab vw={vw} mitarbeiter={ma} toast={toast} baustellen={baustellen} einstellungen={einstellungen} akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg} goto={goto} /></div></>;
     case "psakleidung":  return <div className="jt-tor rf-personal-root rf-personal-psa" data-anker="psakleidung"><PsaKleidungTab vw={vw} toast={toast} akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg} /><PsaAusgabeErfassen mitarbeiter={ma} artikel={vw.psaArtikel} toast={toast} /></div>;   // M9 C41 (30.11) : la remise PSA à un Mitarbeiter (AUS : rien rendu, rien lu)
     case "medizinisch":  return liestGesundheit(rolle) ? <div className="jt-tor rf-personal-root rf-personal-med" data-anker="medizinisch"><MedizinischTab vw={vw} mitarbeiter={ma} toast={toast} akteur={akteur} />{t01SchalterAn(ARBEITSUNFALL_SCHALTER) && <Verbandbuch toast={toast} />}</div> : <div className="hint orange" role="status" data-testid="medizinisch-ohne-recht">🔒 {tt(MEDIZIN_GESPERRT_TEXT)}</div>;
     // 04.09.2026, ronde ABC (liste A n°4) — la confirmation par procuration

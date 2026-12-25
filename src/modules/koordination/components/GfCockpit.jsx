@@ -63,7 +63,7 @@ import { useDokumentAuffaelligkeiten } from "../../datencenter/veilleQuelle.js";
 // dans son sillage. Les TROIS portes (ce cockpit, StatistikBereich,
 // WirtschaftCockpit) l'importent, la copie jumelle d'ici est supprimée.
 import { kraftstoffModusInfo, KRAFTSTOFF_MODUS_WORT } from "../../statistik/logic.js";
-import { useMaterial } from "../../material/hooks.js";
+import { useMaterial } from "../../material/hooks.js"; import ZahlTeile, { Zahl } from "../../statistik/components/ZahlAuf.jsx"; import { useZahlAuf } from "../../statistik/zahlAuf1224.js"; import { SUMME } from "../../statistik/zahlTeile1224.js"; import { siehtLohnJePerson } from "../../../lib/roles.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import {
   darfAufgabeZuweisen,   // GF-03 (07.11.2026)
@@ -348,7 +348,7 @@ import { useRechnregEineQuelle } from "../../ln/useRechnregEineQuelle1213.js"; /
     });
 
     return {
-      kennzahlen, kacheln, kachelDaten, stundenJeName, fuelModus, welt, geldFehler: geldFehler || gfGefallen, lohnFehlt: !!(jahr && jahr.lohnFehlt), ohneSatz: +(jahr && jahr.ohneSatz) || 0,
+      kennzahlen, kacheln, kachelDaten, stundenJeName, fuelModus, welt, geldFehler: geldFehler || gfGefallen, lohnFehlt: !!(jahr && jahr.lohnFehlt), ohneSatz: +(jahr && jahr.ohneSatz) || 0, quelle: jahr ? { res: jahr.res, geld: jahr.geld, weeks: data.weeks, alleKosten: st.alleKosten, periode: anker ? periode : "jahr", anker: anker || new Date(), lohnUnbekannt: !!jahr.lohnFehlt, agregatTs: jahr.ausAgregat ? anker || new Date() : null, ohneSatz: +jahr.ohneSatz || 0 } : null,   // Z2 25.12. : woraus jede Zahl besteht
       digest: {
         unbestaetigt: ub.badge || 0, belegeFehlen, dokAb: dokAb.length,
         // n°334 : un seul nom pour ce fait, dans les DEUX cockpits — c'est
@@ -430,7 +430,7 @@ function ZuweisenBox({ ko, akteur, toast }) {
 // d'un euro ne se prouve qu'en rendant l'écran qui porte les deux. Ce module
 // n'a ni jsdom ni testing-library ; `react-dom/server` suffit, à condition que
 // le composant soit atteignable. Aucun appelant de production ne change.
-export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzerVorname = "", toast, oeffne,
+const POSTEN_SPALTE = Object.freeze({ pauschal: "pauschalUmlage", verwaltung: "sonstigeRest" }); export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzerVorname = "", toast, oeffne,
   // 29.09.2026 · D4 — LE MONDE DE LA FILE. Il arrive par l'écran, et il peut
   // MANQUER : un banc qui rend ce cockpit pour mesurer autre chose n'a pas à
   // fabriquer un monde. Absent, la file n'est pas « vide », elle est NON LUE,
@@ -453,7 +453,7 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
   // GF-02 (07.11.2026) — R3.3, la règle de « Kosten & Erlöse » (`ohneLohnKeinGewinn`) : sans le Lohn
   // (ni calculé ni déposé), Kosten gesamt, Gewinn et Marge seraient chiffrés sans la main-d'œuvre,
   // trop hauts en silence. Ils disent « nicht gemessen », comme le poste Lohn.
-  const ohneLohn = !!zahlen.lohnFehlt;
+  const ohneLohn = !!zahlen.lohnFehlt; const zk = useZahlAuf(), za = zahlen.quelle && !geldStumm ? zk : null, zahl = (s, inhalt, z = "geld", leer = false) => <Zahl za={za} k={SUMME} z={z} s={s} leer={leer}>{inhalt}</Zahl>, zahlTeile = (z) => (za ? <ZahlTeile key={`${z}|${za.auf ? `${za.auf.k}|${za.auf.s}` : ""}`} za={za} k={SUMME} z={z} fest drole={akteur} goto={oeffne} name={za.auf && za.auf.k !== SUMME ? "" : tt("Alle Baustellen")} q={{ ...zahlen.quelle, jePerson: siehtLohnJePerson(akteur) }} /> : null);   // Z2 25.12. : jede Zahl öffnet sich (statistik:zahl_oeffnet_1224)
   // Audit 23.07 : la Note vit dans stammdaten.noten (id → note) — le champ
   // m.note n'existe pas sur les Mitarbeiter, la colonne restait toujours vide.
   const dash = useMemo(() => mitarbeiterDashboard({
@@ -518,7 +518,7 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
           <span className="grow" />{onPeriode && periode && (() => { const p = periode.periode; const titel = (a) => periodenTitel(periodenKey(a, p), p); const zurueck = periodeSchritt(periode.anker, p, -1), vor = periodeSchritt(periode.anker, p, 1); return (<span className="seg gf-periode" data-anker="koordination.gf.periode">{GF_COCKPIT_PERIODEN.map((x) => <button key={x} type="button" className={p === x ? "on" : ""} aria-pressed={p === x} onClick={() => onPeriode({ periode: x, anker: periode.anker })}>{tt(periodeLabel(x))}</button>)}<button type="button" title={titel(zurueck)} aria-label={titel(zurueck)} onClick={() => onPeriode({ periode: p, anker: zurueck })}>‹</button><b className="tnum">{titel(periode.anker)}</b><button type="button" title={titel(vor)} aria-label={titel(vor)} onClick={() => onPeriode({ periode: p, anker: vor })}>›</button></span>); })()}
           {/* Une marge calculee sur des zeros non mesures est un chiffre faux :
               la pastille se tait au lieu d'annoncer 0 %. */}
-          {!ohneLohn && !geldStumm && k.marge != null && <span className={"kf-chip " + (k.gewinn >= 0 ? "gruen" : "rot")}>{tt("Marge")} {prozent(k.marge)}</span>}{!ohneLohn && !geldStumm && k.zuKassieren != null && <span className="kf-chip" data-anker="gf.zu-kassieren">{tt("Noch zu kassieren")} {geld(k.zuKassieren)}</span>}{!ohneLohn && !geldStumm && k.lohnkostenFehlen && <span className="kf-chip" title={k.lohnkostenFehlen.baustellen.join(", ")}>{k.lohnkostenFehlen.anzahl} {tt("Baustelle(n)")}: {tt("Lohnkosten fehlen")} — {tt("nicht in Gewinn und Marge")}</span>}{!ohneLohn && !geldStumm && zahlen.ohneSatz > 0 && <span className="kf-chip orange" style={{ margin: ".375rem 0 .375rem auto" }} data-anker="koordination.gf.ohne-lohnsatz" title={tt("Ihre Stunden zählen mit 0 €: Kosten zu niedrig, Gewinn und Marge zu hoch.")}>{zahlen.ohneSatz} {tt("Mitarbeiter ohne Lohnsatz")}</span>}
+          {!ohneLohn && !geldStumm && k.marge != null && <span className={"kf-chip " + (k.gewinn >= 0 ? "gruen" : "rot")}>{tt("Marge")} {zahl("marge", prozent(k.marge))}</span>}{!ohneLohn && !geldStumm && k.zuKassieren != null && <span className="kf-chip" data-anker="gf.zu-kassieren">{tt("Noch zu kassieren")} {zahl("zuKassieren", geld(k.zuKassieren), "geld", !k.zuKassieren)}</span>}{!ohneLohn && !geldStumm && k.lohnkostenFehlen && <span className="kf-chip" title={k.lohnkostenFehlen.baustellen.join(", ")}>{k.lohnkostenFehlen.anzahl} {tt("Baustelle(n)")}: {tt("Lohnkosten fehlen")} — {tt("nicht in Gewinn und Marge")}</span>}{!ohneLohn && !geldStumm && zahlen.ohneSatz > 0 && <span className="kf-chip orange" style={{ margin: ".375rem 0 .375rem auto" }} data-anker="koordination.gf.ohne-lohnsatz" title={tt("Ihre Stunden zählen mit 0 €: Kosten zu niedrig, Gewinn und Marge zu hoch.")}>{zahlen.ohneSatz} {tt("Mitarbeiter ohne Lohnsatz")}</span>}
           {(geldStumm || ohneLohn) && <span className="kf-chip" data-anker="koordination.gf.geld-nicht-gemessen">{tt("nicht gemessen")}</span>}
         </div>
         <div className="sec-b">
@@ -530,20 +530,20 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
               rouge étrangers à la palette. Les classes les prennent à C.green
               et C.red, et elles ont leur pendant sombre. */}
           <div className="kf-lt-betraege koo-betraege">
-            <div className="kf-lt-b frei"><span className="lbl">{tt("Erlöse")}</span><b>{geld(k.erloese)}</b></div>
-            <div className="kf-lt-b"><span className="lbl">{tt("Kosten gesamt")}</span><b>{ohneLohn ? tt("nicht gemessen") : geld(k.kostenGesamt)}</b></div>
+            <div className="kf-lt-b frei"><span className="lbl">{tt("Erlöse")}</span><b>{zahl("erloes", geld(k.erloese))}</b></div>
+            <div className="kf-lt-b"><span className="lbl">{tt("Kosten gesamt")}</span><b>{ohneLohn ? tt("nicht gemessen") : zahl("kosten", geld(k.kostenGesamt))}</b></div>
             <div className="kf-lt-b"><span className="lbl">{tt("Gewinn")}</span>
-              <b className={"koo-zahl" + (geldStumm || ohneLohn ? "" : (k.gewinn >= 0 ? " pos" : " neg"))}>{ohneLohn ? tt("nicht gemessen") : geld(k.gewinn)}</b></div><WarumZahl machen={() => herkunftGewinn(k, { geldStumm, ohneLohn })} titel="Gewinn" druckAuf=".koo-zahl" /><WennZahl view="gfcockpit" zahl="Gewinn" />
-          </div>
+              <b className={"koo-zahl" + (geldStumm || ohneLohn ? "" : (k.gewinn >= 0 ? " pos" : " neg"))}>{ohneLohn ? tt("nicht gemessen") : zahl("gewinn", geld(k.gewinn))}</b></div><WarumZahl machen={() => herkunftGewinn(k, { geldStumm, ohneLohn })} titel="Gewinn" druckAuf=".koo-zahl" /><WennZahl view="gfcockpit" zahl="Gewinn" />
+          </div>{zahlTeile("geld")}
           {k.posten.length > 0 && (
             <div className="kf-lt-betraege koo-betraege">
               {/* 03.09.2026 · K-1677 — la pastille est COLLÉE au poste
                   Kraftstoff, le seul des quatre qui soit une estimation
                   répartie dans le temps par une règle qu'on peut nommer. */}
-              {k.posten.map((p) => <div key={p.key} className="kf-lt-b"><span className="lbl">{tt(p.label)}</span><b>{p.key === "lohn" && zahlen.lohnFehlt ? tt("nicht gemessen") : geld(p.betrag)}</b>
+              {k.posten.map((p) => <div key={p.key} className="kf-lt-b"><span className="lbl">{tt(p.label)}</span><b>{p.key === "lohn" && zahlen.lohnFehlt ? tt("nicht gemessen") : zahl(POSTEN_SPALTE[p.key] || p.key, geld(p.betrag), "posten")}</b>
                 {p.key === "kraftstoff" && <KraftstoffModusPastille fuelModus={zahlen.fuelModus} />}</div>)}
             </div>
-          )}
+          )}{zahlTeile("posten")}
         </div>
       </section>
 

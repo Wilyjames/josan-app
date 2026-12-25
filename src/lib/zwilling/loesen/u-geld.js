@@ -37,7 +37,7 @@ export const LOESUNGEN = Object.freeze([
     knopf: (n) => n1(n, "Als bezahlt eintragen", (z) => `${z} Rechnungen als bezahlt eintragen`), wirkung: () => "Trägt den Zahlungseingang mit diesem Tag ein.",
     args: (dinge, { eingabe = "" } = {}) => ({ dinge: ids(dinge), datum: txt(eingabe) }) },
   // --- Kosten ohne Baustelle
-  { ...KOSTEN, id: "zuordnung-annehmen", kurz: "Annehmen", ursache: "zuordnung", haupt: true, einzeln: true, porte: GELD_TUER.KOSTEN,
+  { ...KOSTEN, passt: (d) => KOSTEN.passt(d) && !/^Keine Baustelle/u.test(txt(d && d.grund)), id: "zuordnung-annehmen", kurz: "Annehmen", ursache: "zuordnung", haupt: true, einzeln: true, porte: GELD_TUER.KOSTEN,
     knopf: (n, dinge) => n1(kostenZahl(n, dinge), "Vorschlag annehmen", (z) => `Alle ${z} Vorschläge annehmen`), wirkung: () => "Die Kosten gehen dorthin, wo der Vorschlag sie sieht. Kosten ohne gefundene Baustelle bleiben offen.",
     args: (dinge) => ({ dinge: ids(dinge), auch: mitglieder(dinge), status: "bestaetigt" }) },
   { ...KOSTEN, id: "zuordnung-ort", ursache: "zuordnung", haupt: false, einzeln: true, porte: GELD_TUER.KOSTEN_ORT, eingabe: { art: "wahl", wort: "Baustelle", quelle: GELD_TUER.ORTE },
