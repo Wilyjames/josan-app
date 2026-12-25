@@ -24,5 +24,8 @@ export const PROJEKT_WIDERRUF = Object.freeze({
   schulungEntfernen: { porte: "schulungEntfernenZurueck", text: "Die Schulung aus dem Papierkorb zurückholen" },
   schulungZurueckholen: { porte: "schulungZurueckholenZurueck", text: "Die Schulung wieder in den Papierkorb legen" },
   schulungAendern: { porte: "schulungAendernZurueck", text: "Den alten Stand der Schulung wieder eintragen" },
+  lnErwartungBestaetigen: { porte: "lnErwartungZurueck", text: "Die Bestätigung der Leistung wieder zurücknehmen" },
+  lnPrioritaetSetzen: { porte: "lnPrioritaetZurueck", text: "Die Priorität wieder wie vorher setzen" },
+  qmNachfassen: { porte: "qmNachfassenZurueck", text: "Die Erinnerung wieder zurückziehen" },
   varianteFesthalten: { porte: "varianteWeg", text: "Die Variante wieder verwerfen" },
 });
