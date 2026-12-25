@@ -20923,7 +20923,7 @@
     "anker": [
      "statistiker-leistungszeitraum"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:852 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumSetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:843 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumSetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
    },
    "funktion": [
     "BE|statistiker|statistiker-leistungszeitraum"
@@ -21049,7 +21049,7 @@
     "anker": [
      "statistiker-leistungszeitraum"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:852 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumSetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:843 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumSetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
    },
    "funktion": [
     "BE|statistiker|statistiker-leistungszeitraum"
@@ -21125,7 +21125,7 @@
     "anker": [
      "statistiker-leistungszeitraum"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:852 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumSetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:843 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumSetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
    },
    "funktion": [
     "BE|statistiker|statistiker-leistungszeitraum"
@@ -21203,7 +21203,7 @@
     "anker": [
      "statistiker-leistungszeitraum"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:852 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumSetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:843 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumSetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
    },
    "funktion": [
     "BE|statistiker|statistiker-leistungszeitraum"
@@ -36442,7 +36442,7 @@
     "anker": [
      "lohn-freigabe-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1427 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1429 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-freigabe-zurueck"
@@ -36601,7 +36601,7 @@
     "anker": [
      "lohn-freigabe-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1427 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1429 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-freigabe-zurueck"
@@ -36687,7 +36687,7 @@
     "anker": [
      "lohn-freigabe-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1427 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1429 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-freigabe-zurueck"
@@ -36793,7 +36793,7 @@
     "anker": [
      "lohn-freigabe-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1427 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1429 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-freigabe-zurueck"
@@ -37430,7 +37430,7 @@
     "anker": [
      "statistiker-leistungszeitraum-reset"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:907 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumZuruecksetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:898 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumZuruecksetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
    },
    "funktion": [
     "BE|statistiker|statistiker-leistungszeitraum-reset"
@@ -37576,7 +37576,7 @@
     "anker": [
      "statistiker-leistungszeitraum-reset"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:907 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumZuruecksetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:898 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumZuruecksetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
    },
    "funktion": [
     "BE|statistiker|statistiker-leistungszeitraum-reset"
@@ -37660,7 +37660,7 @@
     "anker": [
      "statistiker-leistungszeitraum-reset"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:907 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumZuruecksetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:898 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumZuruecksetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
    },
    "funktion": [
     "BE|statistiker|statistiker-leistungszeitraum-reset"
@@ -37740,7 +37740,7 @@
     "anker": [
      "statistiker-leistungszeitraum-reset"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:907 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumZuruecksetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:898 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumZuruecksetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
    },
    "funktion": [
     "BE|statistiker|statistiker-leistungszeitraum-reset"
@@ -43376,7 +43376,7 @@
     "anker": [
      "statistiker-leistungszeitraum"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:852 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumSetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:843 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumSetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
    },
    "funktion": [
     "BE|statistiker|statistiker-leistungszeitraum"

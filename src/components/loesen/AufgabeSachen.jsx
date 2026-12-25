@@ -17,7 +17,7 @@ async function lagen(l) {
   for (const u of new Set(l.map((x) => x.u))) { const d = l.filter((x) => x.u === u); if (leserFuer(u, d)) for (const [id, x] of await lageLesen(u, d)) aus.set(id, x); } return aus;
 }
 function Einzeln({ sachen, fuer }) {   // `fuer` : wer die Aufgabe hat, bekommt sie nicht noch einmal angeboten
-  const [lage, setLage] = useState(null); useEffect(() => { let da = true; lagen(sachen).then((m) => da && setLage(m), (e) => { console.warn("[loesen] Aufgabe", e && e.message); if (da) setLage(new Map()); }); return () => { da = false; }; }, [sachen]);
+  const [lage, setLage] = useState(null); useEffect(() => { let da = true; lagen(sachen).then((m) => da && setLage(m), (e) => { console.warn("[loesen] Aufgabe", e); if (da) setLage(new Map()); }); return () => { da = false; }; }, [sachen]);
   if (!lage) return null; const wort = (x) => { const g = (lage.get(x.id) || {}).grund || x.grund, n = x.name; return n && g && !g.startsWith(n) ? `${n}: ${g}` : g || n; }, l = sachen.filter((x) => (lage.get(x.id) || {}).offen !== false && wort(x)); if (!l.length) return null;
   return <ul className="loes-sachen" aria-label={tt("Jede Sache einzeln")}>{l.map((x) => <li key={`${x.u}|${x.id}`}><p>{wort(x)}</p><Loesungen einzeln ursache={x.u} dinge={[{ id: x.id, name: x.name, grund: (lage.get(x.id) || {}).grund || x.grund, fuer }]} onErledigt={neu} /></li>)}</ul>;
 }

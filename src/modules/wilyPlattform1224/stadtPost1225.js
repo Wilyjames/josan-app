@@ -34,6 +34,15 @@ export function sender(an, ort) {
   let alt = ""; const s = (x) => { const m = harmlos(x), t = JSON.stringify(m); if (t === alt) return false; alt = t; nr += 1; try { an.postMessage({ kanal: KANAL, v: VERSION, art: LISTE, nr, ...m }, ort); } catch { /* la page est partie */ } return true; };
   return s;
 }
+/** K7 25.12.2026 : la ville d'abord. Calculer la liste pendant qu'elle se dessine la retardait d'une seconde au téléphone (un seul fil). Ville pas ouverte : tout de suite ; jamais plus de `maxMs`. → annuler */
+export const STADT_MAX_MS = 6000;
+export function wennStadtSteht(f, { dok = globalThis.document, maxMs = STADT_MAX_MS, schrittMs = 80, ruhe = (g) => imLeerlauf(g, 400) } = {}) {
+  const phase = () => { const e = dok && dok.querySelector ? dok.querySelector(".pfh") : null; return e ? e.getAttribute("data-phase") : null; };
+  if (phase() !== "laden") { f(); return () => {}; }
+  let ab = false, t = 0, uhr = null; const los = () => { if (!ab) f(); };
+  const sieh = () => { uhr = null; if (ab) return; t += schrittMs; if (phase() !== "laden" || t >= maxMs) ruhe(los); else uhr = setTimeout(sieh, schrittMs); };
+  uhr = setTimeout(sieh, schrittMs); return () => { ab = true; if (uhr !== null) clearTimeout(uhr); };
+}
 const stelle = (x) => erledigtLesen(schluessel(x.loesen.ursache, x.loesen.dinge, werJetzt()));
 export const geprueft = (x) => { const e = stelle(x); return !!e && !!e.beweis && e.beweis.stand === "geprueft"; };
 /** Ce que la ville remontre après s'être rechargée : le résultat, sa preuve, et le numéro de son retour. */

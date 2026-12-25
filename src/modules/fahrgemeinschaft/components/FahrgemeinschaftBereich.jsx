@@ -19,7 +19,7 @@ import { fahrgemeinschaftRepository, FAHRG_QK, fgVorschlagRepository,
   fahrgemeinschaftenRepository, fgRegelnRepository, fgProblemRepository } from "../repository.js";
 import { freiePlaetze, zusammenlegungsVorschlaege, leerfahrten, doppelFahrer,
   planVorschlaege, fahrzeugEinsatzFehler, sitzplaetze, plaetzeVorgabe, kraftstoffKonflikte,
-  FG_REGELN_STANDARD, fahrtenOhneSchicht, fgAlsFahrten } from "../logic.js";
+  FG_REGELN_STANDARD, fahrtenOhneSchicht, fgAlsFahrten } from "../logic.js"; import { fahrtenAm } from "../fahrtenTag1225.js";
 // Géré à DEUX MAINS avec le Fuhrpark (cahier §9) : les véhicules viennent de lui.
 import { useFuhrpark } from "../../fuhrpark/hooks.js"; import { fahrzeugNutzungssperre, fahrerOptionLabel, fuehrerscheinStatus } from "../../fuhrpark/logic.js";
 import { unterkunftRepository, UNTERKUNFT_QK } from "../../unterkunft/repository.js";
@@ -342,7 +342,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
       {seg === "fahrten" && <>
       <section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("🚗")}</span>
-          <span className="sec-t">{tt("FAHRGEMEINSCHAFTEN")} ({fahrten.length + fgFahrten.length})</span></div>
+          <span className="sec-t">{tt("FAHRGEMEINSCHAFTEN")} ({fahrtenAm(fahrgemeinschaften, alle, datum).length})</span></div>
         <div className="sec-b">
           <div className="hint">{tt("Fahrer, Mitfahrer, Fahrzeug, Plätze, Abfahrt, Ziel — geführt von Einsatzplanung UND Fuhrpark, gegen Doppelfahrten und leere Autos.")}</div>
           {/* Audit 10.11.2026 (tank-fuhrpark M3) : la FG confirmée aux Vorschlägen EST une Fahrt du jour. Elle se lit ici ;

@@ -6876,6 +6876,16 @@
     ]
    ]
   },
+  "src/modules/tagesbericht/components/AblaufTafel.jsx": {
+   "lignes": 11,
+   "tranches": [
+    [
+     1,
+     11,
+     "Neuf, lu en entier le 2026-12-25 : Leitwerk, « Entscheidungen & Abläufe » : l'écran des Abläufe est de nouveau ouvert, la page neuve vient après ; seule une Auszahlung demandée met la feuille du Lohn-Monat en tête. Ordonne, n'écrit rien."
+    ]
+   ]
+  },
   "src/modules/tagesbericht/components/AblaufVerwaltung.jsx": {
    "lignes": 382,
    "tranches": [

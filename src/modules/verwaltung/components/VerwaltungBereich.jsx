@@ -13,7 +13,7 @@
 import { oderLuecke, zahlOderStrich, QUELLE, wochenGelesen } from "../../../lib/planUngelesen.js"; import { usePlanUngelesen } from "../../../lib/planUngelesenHook.js"; import { hinMelden } from "../../stammdaten/StammFalten.jsx"; import GeleseneZahl, { LeereListeStattZahl } from "../../gemeinsam/GeleseneZahl.jsx"; import { UrlaubVoraus } from "./UrlaubVoraus.jsx"; import { bezug } from "../../gemeinsam/barrierefrei.js"; import { useEffect, useMemo, useRef, useState } from "react"; import { useAutomatikDarf } from "../../../lib/automatikTor.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import Verbandbuch from "../../arbeitsunfall/components/Verbandbuch.jsx"; import { ARBEITSUNFALL_SCHALTER } from "../../arbeitsunfall/logic.js"; import { schalterAn as t01SchalterAn } from "../../../data/backendFlag.js";   /* T01 (12.11) : le Verbandbuch, derrière read_from["ma:arbeitsunfall"] */
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { allEinsaetze } from "../../../lib/woche.js"; import { rechtOderStandard } from "../../../lib/rechteSpeicher.js";
 import ZentraleKopf from "../../gemeinsam/ZentraleKopf.jsx"; import { tt } from "../../../i18n.js"; import { montageMelden } from "../montageMeldung.js"; import { sipoAutomatisch, SIPO_AUTO_TEXT } from "../sipo425.js";   // H3 : un abandon du montage se dit
-import { frage } from "../../../lib/frage.js"; import ZahlTeile, { Zahl, ZahlTeileZeile } from "../../statistik/components/ZahlAuf.jsx"; import { useZahlAuf } from "../../statistik/zahlAuf1224.js"; import { SUMME } from "../../statistik/zahlTeile1224.js"; import { kostenTabTeile, schulungTeile } from "../kostenTeile1225.js"; import BearbeitetGerade from "../../dispoteam/components/BearbeitetGerade.jsx";   // 11.11 · Lot E
+import { frage } from "../../../lib/frage.js"; import { FolgenBueroTor } from "../../zwillingFolgen/FolgenTor.jsx"; import { folgenVorGesteAn } from "../../zwillingFolgen/schalter.js"; import ZahlTeile, { Zahl, ZahlTeileZeile } from "../../statistik/components/ZahlAuf.jsx"; import { useZahlAuf } from "../../statistik/zahlAuf1224.js"; import { SUMME } from "../../statistik/zahlTeile1224.js"; import { kostenTabTeile, schulungTeile } from "../kostenTeile1225.js"; import BearbeitetGerade from "../../dispoteam/components/BearbeitetGerade.jsx";   // 11.11 · Lot E
 import { dateLabel, berlinZeit, isoDay, heuteIso } from "../../../lib/dates.js"; import { FS_TYP_ID } from "../../../lib/befaehigungen.js"; import { FuehrerscheinFelder, EingereichteNachweise } from "../BefaehigungFelder.jsx";
 import { clean, euro, prozent } from "../../../lib/format.js"; import { urlaubZahlZelle } from "../urlaubZahlZelle.js";   // M9 (01.12) : hint-rot-latent ④, repli des trois cellules ZahlFeld de l'onglet Urlaub sous ui:fuenf_maengel_1201 (hier : la seule ligne d'import de format.js)
 import { prepFile, saveFile } from "../../../lib/files.js"; /* 23.10.2026 · Wortlaut : « visible etreouvrable..lorsquon clik dessus » — le geste d ouverture est celui de la maison, une fois */ import { useDateiAnsicht } from "../../../components/dateiAnsicht.js"; import DateiVorschau from "../../../components/DateiVorschau.jsx";
@@ -707,7 +707,7 @@ export function DokumentTypen({ vw, toast, einstellungen = null, akteur, rolle =
     // « Pflicht » lève ou pose la règle qui bloque un homme pour TOUTES ses
     // fonctions : c'est le genre de ligne qu'on relit. Un auteur se dérive du
     // compte, et il s'écrit comme le nomme la maison, en une seule forme.
-    try { await vw.dokumentTypPflichtUmschalten(t.id, akteur || tt("Verwaltung"), !pflichtFuerAlle(t)); }
+    if (folgenVorGesteAn()) { const wird = !pflichtFuerAlle(t), ja = await frage({ titel: `${t.name} — ${tt(wird ? "für alle Pflicht machen?" : "nicht mehr für alle Pflicht?")}`, details: <FolgenBueroTor geste="typ" daten={{ typId: t.id, nachher: { ...t, pflicht: wird } }} />, okLabel: tt(wird ? "Pflicht machen" : "Pflicht aufheben"), gefahr: false }); if (!ja) return; } try { await vw.dokumentTypPflichtUmschalten(t.id, akteur || tt("Verwaltung"), !pflichtFuerAlle(t)); }
     catch (e) { toast && toast(tt(e.message), "err"); }
   };
 
@@ -732,7 +732,7 @@ export function DokumentTypen({ vw, toast, einstellungen = null, akteur, rolle =
       text: [t.name, tt(kategorieLabel(t.kategorie)), istVoraussetzungTyp(t) ? tt("Pflicht") : ""]
         .filter(Boolean).join(" · "),
       gefahr: istVoraussetzungTyp(t),
-      details: tt("Der Typ wandert in den Papierkorb — er behält seine Kennung, kann mit Grund zurückgeholt werden, und die bereits erfassten Dokumente finden ihn dann wieder."),
+      details: <>{tt("Der Typ wandert in den Papierkorb — er behält seine Kennung, kann mit Grund zurückgeholt werden, und die bereits erfassten Dokumente finden ihn dann wieder.")}<FolgenBueroTor geste="typ" daten={{ typId: t.id, nachher: null }} /></>,
       eingabe: { label: tt("Grund (Pflicht)"), pflicht: true, mehrzeilig: true },
       okLabel: tt("In den Papierkorb") });
     if (!a || !a.ok || !String(a.text || "").trim()) return;
@@ -833,7 +833,7 @@ export function DokumentTypen({ vw, toast, einstellungen = null, akteur, rolle =
               {warnungTageParsen(form.warnungTage).length
                 ? warnungTageParsen(form.warnungTage).map((n) => "J-" + n).join(" · ")
                 : tt("J-30 · J-7")}
-            </div>
+            </div>{form.id && <FolgenBueroTor geste="typ" daten={{ typId: form.id, nachher: { ...((vw.dokumentTypen || []).find((t) => t.id === form.id) || {}), ...form } }} />}
             <div className="kf-lt-akt" style={{ marginTop: 10 }}>
               {!wacheFehler && <button className="btn-prim fp-einst-btn" onClick={speichern}>{tt("Speichern")}</button>}
               <button className="btn-ghost sm" onClick={() => setForm(null)}>{tt("Abbrechen")}</button>
@@ -1160,7 +1160,7 @@ export function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichne
     // vrai, on lit donc `ok` et jamais la reponse comme un booleen.
     const antwortDok = await frage({ titel: tt("Dokument wirklich entfernen?"),
       text: [d.typName, ma.name, d.ablaufAm ? `${tt("bis")} ${tag(d.ablaufAm)}` : ""]
-        .filter(Boolean).join(" · "),
+        .filter(Boolean).join(" · "), details: <FolgenBueroTor geste="dokument" daten={{ was: "weg", maId, dokument: { id, typId: d.typId } }} />,
       eingabe: { label: tt("Grund"), pflicht: true } });
     if (!antwortDok || !antwortDok.ok) return;
     // 05.09.2026, S39 — l'écran NOMME qui retire. Le nom était là, dans les
@@ -1194,7 +1194,7 @@ export function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichne
         const a = await frage({
           titel: status === "unklar" ? tt("Dokument als unklar markieren?") : tt("Dokument als ungültig markieren?"),
           text: [d.typName, d.maName].filter(Boolean).join(" · ") || undefined,
-          details: tt("Ein nicht kontrolliertes Dokument blockiert Planung und Lohnfreigabe."),
+          details: <>{tt("Ein nicht kontrolliertes Dokument blockiert Planung und Lohnfreigabe.")}<FolgenBueroTor geste="dokument" daten={{ was: "zweifel", maId, dokument: { id: d.id, typId: d.typId } }} /></>,
           eingabe: { label: "Motiv (Pflicht)", pflicht: true, mehrzeilig: true },
           // n°145 : marquer n'est pas supprimer — le document reste.
           gefahr: false, okLabel: tt("Markieren"),
@@ -1232,7 +1232,7 @@ export function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichne
       {fnEdit && (
         <div className="kf-lt-form no-print" style={{ marginBottom: 10 }}>
           <label className="lbl" {...bezug("vw-1").lbl}>{tt("Funktionen (Komma-getrennt, z. B. 100 SI, 325 BÜP)")}</label>
-          <input {...bezug("vw-1").feld} className="inp" value={fnText} onChange={(e) => setFnText(e.target.value)} />
+          <input {...bezug("vw-1").feld} className="inp" value={fnText} onChange={(e) => setFnText(e.target.value)} /><FolgenBueroTor geste="funktion" daten={{ maId, vorher: fn, nachher: fnText.split(",").map((s) => clean(s)).filter(Boolean) }} onBesser={(s) => setFnText([...fnText.split(",").map((x) => clean(x)).filter(Boolean), ...fn.filter((f) => s.behalten.includes(funktionsCode(f) || f))].join(", "))} />
           <div className="kf-lt-akt">
             {!wacheFehler && <button className="btn-prim fp-einst-btn" onClick={speichernFn}>{tt("Speichern")}</button>}
             <button className="btn-ghost sm" onClick={() => setFnEdit(false)}>{tt("Abbrechen")}</button>
@@ -1338,7 +1338,7 @@ export function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichne
                 qu'on écrive. */}
             <label className="lbl">{tt("Notiz")}
               <textarea className="inp ta" rows={3} value={form.notiz || ""} onChange={(e) => setForm({ ...form, notiz: e.target.value })} /></label>
-          </div>
+          </div>{form.typId && form.ablaufAm && <FolgenBueroTor geste="dokument" daten={{ was: "neu", maId, dokument: { typId: form.typId, ablaufAm: form.ablaufAm } }} />}
           <div className="kf-lt-akt" style={{ marginTop: 8 }}>
             {/* 05.09.2026, S21 — l'attribut `disabled` reste EXACTEMENT
                 `{dokBusy}` : le banc n°401/n°420
@@ -1402,7 +1402,7 @@ export function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichne
                       son porteur et il trace. */}
                   <AnfordernKnopf vw={vw} toast={toast} maId={maId} typId={d.typId}
                     typName={d.typName} dokumentId={d.id} akteur={akteur} />
-                </span>
+                </span>{!wacheFehler && pr !== "geprueft" && <FolgenBueroTor nurWenn geste="dokument" daten={{ was: "geprueft", maId, dokument: { id: d.id, typId: d.typId } }} />}
               </div>); })()}
             {d.pruefung && d.pruefung.notiz && <div className="kf-item-g">🔎 {d.pruefung.notiz}</div>}{d.pruefung && d.pruefung.notizMaskiert && <div className="kf-item-g">🔒 {tt(MEDIZIN_NOTIZ_MASKE_HINWEIS)}</div>}   {/* VW-04 · K09.15b (AN personal:medizin_dokument_maske) */}
             {istMedizinisch(d.kategorie) && <div className="kf-item-g">🔒 {tt("Medizinisch — Inhalt nur im Menü „Medizinische Unterlagen“ (protokolliert).")}</div>}
@@ -1540,7 +1540,7 @@ export function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [],
     // au lieu de laisser croire à une destruction.
     const a = await frage({ titel: tt("Schulung wirklich entfernen?"),
       text: [sch.thema, sch.maName || tt("alle")].filter(Boolean).join(" · "),
-      details: tt("Die Schulung wandert in den Papierkorb — Kosten und Zeitraum bleiben lesbar und können mit Grund zurückgeholt werden."),
+      details: <>{tt("Die Schulung wandert in den Papierkorb — Kosten und Zeitraum bleiben lesbar und können mit Grund zurückgeholt werden.")}<FolgenBueroTor geste="schulung_weg" daten={{ schulung: { id, mitarbeiterId: sch.mitarbeiterId || "", von: sch.von || sch.datum || "", bis: sch.bis || "", kosten: sch.kosten || 0 } }} /></>,
       eingabe: { label: tt("Grund (Pflicht)"), pflicht: true, mehrzeilig: true },
       okLabel: tt("Entfernen") });
     if (!a || !a.ok) return;
@@ -1630,7 +1630,7 @@ export function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [],
                   Mitarbeiter : une Notiz de formation est une textarea. */}
               <label className="lbl">{tt("Notiz")}
                 <textarea className="inp ta" rows={3} value={form.notiz || ""} onChange={(e) => setForm({ ...form, notiz: e.target.value })} /></label>
-            </div>
+            </div><FolgenBueroTor geste="schulung" daten={{ schulung: { id: form.id || "", mitarbeiterId: form.mitarbeiterId || "", von: form.von || form.datum || "", bis: form.bis || "" } }} onBesser={(s) => setForm({ ...form, von: s.neu.von, bis: s.neu.bis })} />
             <div className="kf-lt-akt" style={{ marginTop: 8 }}>
               {!wacheFehler && <button className="btn-prim fp-einst-btn" onClick={speichern}>{tt("Speichern")}</button>}
               <button className="btn-ghost sm" onClick={() => formSetzen(null)}>{tt("Abbrechen")}</button>
@@ -2081,7 +2081,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
                 const gen = urlaubGenommenEffektiv(k, belegt);
                 const restA = urlaubQuelleOffen ? { wert: null, unbekannt: true } : urlaubRestAnzeige(k, now, std, belegt);   // R29A-9
                 const uebGueltig = uebertragGueltig(k, now); const uebWirk = uebertragWirksam(k, now, belegt); const uebTot = +k.uebertrag > 0 ? +k.uebertrag - uebWirk : 0;   // audit2 restes R5 : le report qui compte au Rest (la part prise avant le 01.04 reste acquise) et la part tombée
-                const inEdit = edit === m.id;
+                const inEdit = edit === m.id; const restDanach = !inEdit || urlaubQuelleOffen || String(entwurf.jahr) !== String(k.jahr || now.getFullYear()) ? null : (() => { const a = anspruchZumSpeichern(entwurf.anspruch, entwurf.std), r = urlaubRestAnzeige({ ...k, anspruch: a == null ? "" : a, genommen: zahl(entwurf.genommen) ?? 0, uebertrag: zahl(entwurf.uebertrag) ?? 0 }, now, std, belegt); return r && !r.unbekannt ? r : null; })();   // 25.12 (A6) : der Rest, bevor man speichert
                 return (
                   <tr key={m.id} data-such-key={"urlaub:" + m.id}>
                     <td className="b" data-lbl={tt("Mitarbeiter")}>🏖 {m.name} <BearbeitetGerade art="urlaubskonto" id={m.id} ich={inEdit} /></td>
@@ -2096,7 +2096,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
                       <td className="r" data-lbl={tt("Anspruch")} style={urlaubZahlZelle()}><ZahlFeld className="inp cell w-menge" punktIstDezimal nachkomma={6} min={urlaubMinNull((entwurf.basis || {}).anspruch)} value={entwurf.anspruch} vorherExakt={urlaubNichtNegativAn() || undefined} placeholder={entwurf.std == null ? (urlaubSaisieFestAn() ? tt(URLAUB_NICHT_ERFASST) : "") : String(entwurf.std)} title={tt(entwurf.hinweis || "")} onChange={(e) => setEntwurf({ ...entwurf, anspruch: e.target.value })} /><div className="fns" data-testid="urlaub-anspruch-quelle">{tt(entwurf.hinweis || "")}</div></td>
                       <td className="r" data-lbl={tt("Genommen")} style={urlaubZahlZelle()}><ZahlFeld className="inp cell w-menge" punktIstDezimal nachkomma={6} min={urlaubMinNull((entwurf.basis || {}).genommen)} value={entwurf.genommen} vorherExakt={urlaubNichtNegativAn() || undefined} onChange={(e) => setEntwurf({ ...entwurf, genommen: e.target.value })} />{luAn(LU_SCHALTER.KONTOJAHR_ANZEIGE) && (() => { const reg = gebuchteTageImJahr(vw.urlaubKonto[m.id], entwurf.jahr); return <span className={"hint" + (String(reg) !== String(entwurf.genommen) ? " orange" : "")} title={tt("Aus genehmigten Urlaubsanträgen gebuchte Tage dieses Kontojahres")}> {tt("laut Register")}: {reg}</span>; })()}</td>{/* Audit 18-M5 (P1 P38, sous urlaub:kontojahr_anzeige) : la saisie libre reste (soldes de reprise), mais l'écart au registre se voit. */}
                       <td className="r" data-lbl={tt("Übertrag")} style={urlaubZahlZelle()}><ZahlFeld className="inp cell w-menge" punktIstDezimal nachkomma={6} value={entwurf.uebertrag} onChange={(e) => setEntwurf({ ...entwurf, uebertrag: e.target.value })} />{String(entwurf.jahr) === String((vw.urlaubKonto[m.id] || {}).jahr) && ausDezemberZurueck(vw.urlaubKonto[m.id], k.uebertrag) > 0 && <div className="fns" data-testid="urlaub-uebertrag-dezember-feld">{tt("kommt dazu, aus Dezember zurück")}: {ausDezemberZurueck(vw.urlaubKonto[m.id], k.uebertrag)}</div>}</td>
-                      <td className="r" data-lbl={tt("Rest")}>—</td>
+                      <td className="r" data-lbl={tt("Rest")}>{folgenVorGesteAn() && restDanach ? <span data-anker="verwaltung.urlaub.rest-danach" className={restDanach.wert < 0 ? "rot b" : "b"} title={tt("Rest nach dem Speichern")}>{tageDe(restDanach.wert)}{!restA.unbekannt && restA.wert !== restDanach.wert && <span className="fns" style={{ display: "block", fontWeight: 400 }}>{tt("heute")} {tageDe(restA.wert)}</span>}</span> : "—"}</td>
                       {luAn(LU_SCHALTER.KONTOJAHR_ANZEIGE) ? <td data-lbl={tt("Kontojahr")}><input className="inp cell w-menge" type="number" aria-label={tt("Kontojahr")} title={tt("Kontojahr")} value={entwurf.jahr} onChange={(e) => setEntwurf(kontoJahrWaehlen(entwurf, vw.urlaubKonto[m.id], e.target.value, kontoOpts(m.id)))} />{/^\d{4}$/.test(String(entwurf.jahr)) && <span className="hint"> {tt("Übertrag verfällt")} {uebertragVerfaelltAm(entwurf.jahr).split("-").reverse().join(".")}</span>}{luAn(LU_SCHALTER.JAHRESWECHSEL) && <> <DatumFeld className="inp cell" data-testid="verwaltung-urlaub-hinweis" aria-label={tt("Hinweis auf den Verfall gegeben am")} title={tt("Hinweis auf den Verfall gegeben am")} value={entwurf.uebertragHinweisAm || ""} onChange={(e) => setEntwurf({ ...entwurf, uebertragHinweisAm: e.target.value })} /></>}</td> : <td data-lbl={tt("Übertrag verfällt")}><input className="inp cell w-menge" type="number" value={entwurf.jahr} onChange={(e) => setEntwurf(kontoJahrWaehlen(entwurf, vw.urlaubKonto[m.id], e.target.value, kontoOpts(m.id)))} />{luAn(LU_SCHALTER.JAHRESWECHSEL) && <> <DatumFeld className="inp cell" data-testid="verwaltung-urlaub-hinweis" aria-label={tt("Hinweis auf den Verfall gegeben am")} title={tt("Hinweis auf den Verfall gegeben am")} value={entwurf.uebertragHinweisAm || ""} onChange={(e) => setEntwurf({ ...entwurf, uebertragHinweisAm: e.target.value })} /></>}</td>}{/* Audit 18-K1 (P1 P38, sous urlaub:kontojahr_anzeige ; AUS = la cellule d'aujourd'hui) : ce champ est l'ANNÉE du compte, il le dit ; la date de déchéance suit à côté. */}
                       <td className="no-print">{!wacheFehler && <button className="linkbtn" onClick={() => speichern(m.id)}>✓ {tt("Speichern")}</button>} <button className="linkbtn" aria-label={tt("Abbrechen")} onClick={() => setEdit(null)}>✕</button></td>
                     </> : <>
@@ -2236,7 +2236,7 @@ export function KostenTab({ vw, mitarbeiter, toast, baustellen = [], einstellung
     const a = await frage({ titel: tt("Kostenposition wirklich entfernen?"),
       text: [kp.bezeichnung, kp.betrag != null ? euro(kp.betrag) : "", tag(kp.datum)]
         .filter(Boolean).join(" · "),
-      details: tt("Die Position wandert in den Papierkorb — Betrag und Zuordnung bleiben lesbar und können mit Grund zurückgeholt werden."),
+      details: <>{tt("Die Position wandert in den Papierkorb — Betrag und Zuordnung bleiben lesbar und können mit Grund zurückgeholt werden.")}<FolgenBueroTor geste="kosten" daten={{ betrag: kp.betrag, datum: kp.datum }} /></>,
       eingabe: { label: tt("Grund (Pflicht)"), pflicht: true, mehrzeilig: true },
       okLabel: tt("Entfernen") });
     if (!a || !a.ok) return;
@@ -2640,7 +2640,7 @@ export function MedizinischTab({ vw, mitarbeiter, toast, akteur }) {
                         // 17.09.2026 (Gate Sweep ⑤) — et le motif avec.
                         const antwortMed = await frage({ titel: tt("Medizinisches Dokument löschen?"),
                           text: [d.typName, d.maName, d.ablaufAm ? `${tt("bis")} ${tag(d.ablaufAm)}` : ""]
-                            .filter(Boolean).join(" · "), wort: tt("LÖSCHEN"),
+                            .filter(Boolean).join(" · "), wort: tt("LÖSCHEN"), details: <FolgenBueroTor geste="dokument" daten={{ was: "weg", maId: d.mitarbeiterId, dokument: { id: d.id, typId: d.typId } }} />,
                           eingabe: { label: tt("Grund"), pflicht: true } });
                         if (!antwortMed || !antwortMed.ok) return;
                         // 05.09.2026, S39 — le retrait d'une pièce MÉDICALE est
@@ -2714,7 +2714,7 @@ export function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = f
       psaRufRef.current = null;
       if (ehrlichMelden(vorher, toast, "✓ " + tt("PSA-Artikel gespeichert"))) setArtForm(null); }
     catch (e) { toast && toast(tt(e.message), "err"); }
-  };
+  }; const psaVon = (id) => { const x = id && (artikel || []).find((y) => y.id === id); return x ? { name: x.name, bestand: x.bestand, mindest: x.mindest === "" ? null : x.mindest } : null; };   // 25.12 (A6) : was die Rückfrage über den Bestand sagt
   const artLoeschen = async (id) => {
     // n°360 : la cible est nommée (article · taille · stock restant).
     // 04.09.2026, ronde ABC : le motif est Pflicht et l'article part à la
@@ -2723,7 +2723,7 @@ export function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = f
     const a = await frage({ titel: tt("PSA-Artikel entfernen — warum? (Pflicht)"),
       text: [art.name, art.groesse, art.bestand != null ? `${art.bestand} ${art.einheit || ""}`.trim() : ""]
         .filter(Boolean).join(" · "),
-      details: tt("Der Artikel wandert in den Papierkorb — Bestand und Mindestbestand bleiben lesbar und kommen beim Wiederherstellen zurück."),
+      details: <>{tt("Der Artikel wandert in den Papierkorb — Bestand und Mindestbestand bleiben lesbar und kommen beim Wiederherstellen zurück.")}<FolgenBueroTor geste="psa" daten={{ weg: true, name: art.name, bestand: art.bestand, offen: (bestellungen || []).filter((b) => b.artikelId === id && b.status !== "geliefert").reduce((s, b) => s + (+b.menge || 0), 0) }} /></>,
       eingabe: { label: tt("Grund (Pflicht)"), pflicht: true, mehrzeilig: true },
       okLabel: tt("In den Papierkorb") });
     if (!a || !a.ok || !String(a.text || "").trim()) return;
@@ -2738,7 +2738,7 @@ export function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = f
   };
   const bestLiefern = async (b) => {
     if (!await frage({ titel: tt("Bestellung als geliefert buchen?"), gefahr: false,
-      details: tt("Bestand wird erhöht und die Kosten fließen in die Statistik (PSA & Kleidung)."),
+      details: <>{tt("Bestand wird erhöht und die Kosten fließen in die Statistik (PSA & Kleidung).")}{psaVon(b.artikelId) && <FolgenBueroTor geste="psa" daten={{ ...psaVon(b.artikelId), menge: Math.max(0, (+b.menge || 0) - (+b.stornoFehlbestand || 0)) }} />}</>,
       okLabel: tt("Buchen") })) return;
     const vorher = stempelNehmen(); try { const r = await vw.psaBestellungLiefern(b.id); if (psaZweiteLieferungAn() && r && r.schonGeliefert) { toast && toast(tt("Schon geliefert — nichts erneut gebucht")); } else ehrlichMelden(vorher, toast, "✓ " + tt("Geliefert — Bestand & Kosten gebucht")); }
     catch (e) { toast && toast(tt(e.message), "err"); }
@@ -2752,7 +2752,7 @@ export function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = f
       text: [bst.artikelName, bst.menge ? "×" + bst.menge : "", bst.lieferant, euro(+bst.betrag || 0)]
         .filter(Boolean).join(" · "),
       gefahr: bst.status === "geliefert",
-      details: tt("Die Bestellung wandert in den Papierkorb. War sie geliefert, gehen Bestand und Kostenposition zurück — beim Wiederherstellen kommen beide genau so zurück."),
+      details: <>{tt("Die Bestellung wandert in den Papierkorb. War sie geliefert, gehen Bestand und Kostenposition zurück — beim Wiederherstellen kommen beide genau so zurück.")}{psaVon(bst.artikelId) && <FolgenBueroTor geste="psa" daten={{ ...psaVon(bst.artikelId), storno: true, menge: bst.status === "geliefert" ? -(+bst.menge || 0) : 0 }} />}</>,
       eingabe: { label: tt("Grund (Pflicht)"), pflicht: true, mehrzeilig: true },
       okLabel: tt("In den Papierkorb") });
     if (!a || !a.ok || !String(a.text || "").trim()) return;

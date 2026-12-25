@@ -10,7 +10,7 @@ export const ALT_MS = 300000
 export async function vorlesen({ profil, gelesen, porten = PORTEN, jetzt = Date.now() }) {
   if (gelesen && jetzt - gelesen < ALT_MS) return false
   const konto = porten.wer(); if (!konto || !porten.halten || porten.wartet()) return false
-  const M = porten.halten({ schluessel: `${konto}|${profil}`, antrieb: (o) => porten.antrieb(o, profil), horcher: porten.horcher }), nichts = () => {}
+  const M = porten.halten({ schluessel: `${konto}|${profil}`, antrieb: (o) => porten.antrieb(o, profil), horcher: porten.horcher, still: true }), nichts = () => {}
   const A = M.antrieb({ gib: nichts, gibAusfall: nichts, gibDran: nichts, gibWege: nichts, arbeitet: nichts, fortschritt: nichts })
   // d'abord l'écoute, sinon une sonnette d'ici l'ouverture serait perdue ; puis plus personne ne regarde : le passage va jusqu'au bout, son résultat attend
   A.wecken().catch(nichts); try { M.horcher({ tabellen: await A.tabellen(), wecken: (s) => A.wecken(s), zustand: nichts }).stop() } finally { A.stop() }

@@ -33,7 +33,7 @@ export async function stadtVorbereiten({ profil, gelesen = null, alt = 300000, p
   const konto = porten.wer(); if (!konto || !darfAbgelegte(profil) || (gelesen && jetzt - gelesen < alt) || porten.wartet() || sitzungDa(konto)) return false
   const wohin = ablage || letzteNeu(supabase)
   const antrieb = (o) => porten.antrieb({ ...o, gib: (p) => { o.gib(p); if (p.erst || p.halb || p.gelesen == null || porten.wer() !== konto || sitzungDa(konto)) return; try { aufheben(p, { profil, konto, porten, ablage: wohin }) } catch (e) { console.warn('[planspiel-fassung] nicht aufgehoben', e) } } }, profil)
-  const M = porten.halten({ schluessel: `${konto}|${profil}`, antrieb, horcher: porten.horcher })
+  const M = porten.halten({ schluessel: `${konto}|${profil}`, antrieb, horcher: porten.horcher, still: true })
   const A = M.antrieb({ gib: nichts, gibAusfall: nichts, gibDran: nichts, gibWege: nichts, arbeitet: nichts, fortschritt: nichts })
   // erst zuhören, dann loslassen: der Durchgang läuft allein zu Ende (halten.js), wer öffnet, übernimmt ihn
   Promise.resolve(A.wecken()).catch(nichts); try { M.horcher({ tabellen: await A.tabellen(), wecken: (s) => A.wecken(s), zustand: nichts }) } catch (e) { console.warn('[planspiel-fassung] ohne Horcher', e) } finally { A.stop() }

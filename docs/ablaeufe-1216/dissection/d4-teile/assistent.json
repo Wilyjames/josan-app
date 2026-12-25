@@ -998,7 +998,7 @@
    "id": "assistent.relaisSenden",
    "titre_de": "Frage an den zuständigen Profil weitergeben (Relais)",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:757",
+    "src/modules/assistent/components/AssistentFrage.jsx:761",
     "src/modules/assistent/components/AssistentFrage.jsx:761",
     "src/modules/smart/relaisRepository.js:42"
    ],

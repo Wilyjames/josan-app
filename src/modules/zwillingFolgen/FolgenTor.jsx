@@ -65,3 +65,10 @@ function ImBand({ stand }) {
 const FolgenFreigabe = faul(() => import("./FolgenFreigabe.jsx"), { still: true });
 const freigabeBetrifft = (f, heute) => !!f && !!f.maId && (f.status === "offen" || f.status === "freigegeben") && String(f.bis || f.von || "").slice(0, 10) >= heute;
 export const FolgenFreigabeTor = (p) => (folgenVorGesteAn() && loestAllesAn() && freigabeBetrifft(p.f, berlinTag(new Date())) ? <FolgenFreigabe {...p} /> : null);
+
+/** Personalakte und Schulungen : was ein Nachweis, eine Funktion, ein Dokumenttyp oder eine Schulung im Plan auslöst (buero.js). In einer Rückfrage unter `details`, sonst neben dem Knopf. */
+const FolgenBuero = faul(() => import("./FolgenBuero.jsx"), { still: true });
+export const FolgenBueroTor = (p) => (folgenVorGesteAn() ? <FolgenBuero {...p} /> : null);
+/** Lohn : was die Geste mit der Auszahlung, dem Monat oder der DATEV-Datei macht (lohn.js). */
+const FolgenLohn = faul(() => import("./FolgenLohn.jsx"), { still: true });
+export const FolgenLohnTor = (p) => (folgenVorGesteAn() ? <FolgenLohn {...p} /> : null);
