@@ -1,0 +1,105 @@
+@Fahrzeug-QR drucken
+Druck den QR-Code für den Kombi 4
+QR-Code Kombi 4 drucken
+Fahrzeug-QR vom Bus 5 ausdrucken
+Ich brauch das QR-Etikett für den Kleinwagen 8
+Druck alle Fahrzeug-QR
+Alle QR-Codes der Fahrzeuge drucken
+QR-Etiketten für alle Autos als PDF
+Mach mir den QR-Code vom Achter
+Der Aufkleber mit dem QR im Kombi 3 ist weg, druck einen neuen aus
+qr code bus 5 drucken
+qr kombi 4 ausdruckn
+druck ma den qr code vom kombi 4 aus
+Fahrzeug-QR drucken
+QR-Code fürs Auto drucken
+Bitte den QR-Code vom XX-UE 104 drucken
+QR-Etikett Kastenwagen 2
+Etikett für den Bus 6 drucken
+Druck die QR-Codes von allen Fahrzeugen aus
+eticket kombi 3 drucken
+Für den Kombi 4 brauchen wir den QR-Code zum Einkleben
+@Fahrzeug löschen|Warum soll das Fahrzeug weg
+Lösch den Bus 5
+Bus 5 löschen
+Lösch den Bus 5, er ist verkauft
+Der Bus 5 ist verkauft
+Der Kleinwagen 8 ist ausgemustert
+Nimm den Kastenwagen 2 aus der Liste
+Kastenwagen 2 raus aus dem Fuhrpark
+Den Kleinwagen 8 gibt es nicht mehr
+Kleinwagen 8 abgemeldet, bitte löschen
+Entfern den Bus 5 aus dem Fuhrpark
+bus 5 löschn
+lösch ma den bus 5
+Der Achter ist verschrottet
+Das Fahrzeug XX-UE 104 löschen: doppelt angelegt
+Lösch den Bus 5 weil er doppelt angelegt ist
+Fahrzeug löschen
+Ein Fahrzeug löschen
+Der Bus 5 ist weg, Leasing ist zu Ende, bitte löschen
+Streich den Kleinwagen 8 aus dem Fuhrpark
+Leg den Bus 5 in den Papierkorb
+@Verbrauch eintragen
+Der Kombi 4 braucht 7,5 Liter auf 100
+Verbrauch Kombi 4: 7,5 Liter
+Verbrauch vom Kombi 4 auf 7,5 setzen
+Setz den Verbrauch vom Bus 5 auf 9 Liter
+Trag für den Bus 5 einen Verbrauch von 9 Litern ein
+Der Bus 5 verbraucht 9 Liter
+Kombi 3 Verbrauch 6,8
+Änder den Verbrauch vom Kombi 3 auf 6,8 Liter auf 100 Kilometer
+verbrauch bus 5 9 l
+da bus 5 braucht 9 liter auf hundert
+Eigener Verbrauch Kleinwagen 8 5,5 Liter
+Der Achter schluckt 6 Liter
+Verbrauch eintragen
+Verbrauch vom Kombi 4 eintragen
+Verbrauch vom Kombi 4 ändern
+Verbrauch XX-UE 104: 9 Liter
+Durchschnittsverbrauch Kombi 4 sind 7,5 Liter
+Kastenwagen 1 säuft 10 Liter auf 100
+Trag 7 Liter Verbrauch für den Kombi 3 ein
+Der Verbrauch vom Bus 6 ist 8,5 Liter
+@Lohnabzug vorschlagen
+Schlag für das Bußgeld vom Kombi 4 einen Lohnabzug vor
+Das Bußgeld von Joris vom Lohn abziehen
+Bußgeld Joris Lohnabzug
+Zieh Joris das Bußgeld vom Lohn ab
+Den Strafzettel vom Kombi 4 vom Lohn abziehen
+Joris soll den Strafzettel über den Lohn zahlen
+Lohnabzug für das Bußgeld vorschlagen
+Zieh Enno die Selbstbeteiligung vom Unfall vom Lohn ab, 150 Euro
+Lohnabzug 150 Euro für den Unfall mit dem Kastenwagen 1
+Schlag dem Lohn einen Abzug von 150 Euro für den Unfall von Enno vor: Selbstbeteiligung laut Police
+bußgeld joris vom lohn abziehn
+ziag am joris des bußgeld vom lohn ab
+Das Knöllchen vom Kombi 4 geht über den Lohn von Joris
+Zieh den Vorschlag zum Lohnabzug für das Bußgeld zurück
+Lohnabzug für das Bußgeld von Joris zurückziehen
+Nimm den Lohnabzug für den Unfall von Enno zurück: schon bezahlt
+Den Lohnabzug vom Bußgeld wieder streichen
+Unfall Kastenwagen 1 vom Lohn abziehen, 150 Euro
+Bitte das Blitzer-Bußgeld bei Joris vom Gehalt abziehen
+Lohnabzug Bußgeld Kombi 4 35 Euro
+@Schaden behoben
+Der Spiegel am Kombi 4 ist repariert
+Spiegel Kombi 4 repariert
+Die Delle am Bus 5 ist behoben
+Kratzer am Kombi 3 ist gerichtet
+Die Scheibe vom Bus 6 ist ausgetauscht
+Der Blinker am Kombi 4 geht wieder, wurde ersetzt
+Die Stoßstange am Kleinwagen 8 ist repariert, 340 Euro
+Am Kombi 4 wurde der Spiegel repariert, hat 120 Euro gekostet
+Der Reifen am Bus 5 ist geflickt
+Bremse am Kombi 3 repariert
+spiegel kombi 4 repariert
+da spiagl am kombi 4 is repariert
+Rücklicht Kombi 4 ist wieder ganz
+Die Tür vom Kastenwagen 1 ist wieder in Ordnung
+Das Licht am Bus 5 ist repariert
+Der Kratzer am Achter ist behoben
+Die Beule am Bus 6 ist rausgemacht und behoben
+Heizung im Bus 5 repariert
+Scheinwerfer am Kombi 3 ist ersetzt
+Der Auspuff vom Bus 6 ist repariert, 260 Euro

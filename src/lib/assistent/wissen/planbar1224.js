@@ -30,7 +30,9 @@ export const fragtPlanbar = (text) => /\b(?:nicht |un)?(?:ein)?planbar\b|\bwarum
 
 /** « Ist Max planbar? » aussi. Clé éteinte : jamais (l'écran d'hier). */
 /** `drole` null : die App des Mitarbeiters (MA-3, 25.12.). Die freien Sätze sind die des Büros ; bei ihm wurde « Der Sakra ist nicht da » eine Frage und seine Karte verschwand. */
-export const nurFrage = (text, drole) => planbarFrageAn() && (/^\s*⇢/u.test(String(text)) || istFrageSatz(text) || (drole !== null && istFreieFrage(text)) || (fragtPlanbar(text) && /\?\s*$/.test(String(text))));
+/** Z1 25.12 : « Schaden eintragen an Kombi 4: Blinker kaputt » ist die feste Form einer Karte (fuhrWortKarten1225.js), nie eine Frage. */
+const FESTE_FORM = /^(?:Panne eintragen für|Schaden eintragen an|Wartung eintragen bei) [^:]{3,60}: \S/u;
+export const nurFrage = (text, drole) => planbarFrageAn() && !FESTE_FORM.test(String(text)) && (/^\s*⇢/u.test(String(text)) || istFrageSatz(text) || (drole !== null && istFreieFrage(text)) || (fragtPlanbar(text) && /\?\s*$/.test(String(text))));
 
 const s = (v) => String(v == null ? "" : v).trim();
 const eins = (l) => [...new Set(l.filter(Boolean))];

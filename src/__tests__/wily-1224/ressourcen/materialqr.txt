@@ -1,0 +1,210 @@
+@QR-Etiketten drucken
+Druck den QR-Code für die Warnleuchte
+QR-Code Warnleuchte drucken
+QR-Etikett Warnleuchte drucken
+Etiketten für die Warnleuchten drucken
+Ich brauch das Etikett für die Warnleuchte
+Druck alle QR-Etiketten
+Alle Etiketten drucken
+Druck den QR-Code für Musterstadt
+Aushang mit dem QR-Code für Musterstadt drucken
+QR-Code der Baustelle Musterstadt als PDF
+qr code warnleuchte drucken
+druck ma den qr code vo da warnleuchtn aus
+Mach mir die QR-Etiketten für die Absperrgitter als PDF
+Bitte die Etiketten von den Handlampen ausdrucken
+Den QR-Code vom Absperrgitter ausdrucken
+Druck das QR-Etikett für das Rottenwarngerät
+QR-Codes drucken
+eticket warnleuchte drucken
+Gib mir das QR-Etikett für die Handlampe als PDF
+Baustellen-QR Testdorf ausdrucken
+@Neuer QR-Code
+Neuer QR-Code für die Warnleuchte
+Erzeug einen neuen QR-Code für die Warnleuchte
+Die Warnleuchte braucht einen neuen QR-Code
+Mach einen neuen QR-Code für das Absperrgitter
+Neuen QR-Code für Musterstadt erzeugen
+Musterstadt braucht einen neuen QR-Code
+Der QR-Code von Musterstadt ist weg, mach einen neuen
+QR-Code Warnleuchte neu erzeugen
+Das Etikett der Warnleuchte ist kaputt, neuen QR-Code erzeugen
+qr code musterstadt neu
+Leg einen neuen QR-Code für Testdorf an
+Erstell einen QR-Code für Musterstadt
+Ich brauche für die Handlampe einen neuen QR-Code
+mach an neia qr code für de warnleuchtn
+QR-Code für die Baustelle Testdorf erzeugen
+Bitte neuen QR-Code für das Rottenwarngerät machen
+Neuen QR-Code erzeugen
+neuer qr-kode für warnleuchte
+Der alte QR-Code der Warnleuchte ist abgerissen, erzeug einen neuen
+Erneuer den QR-Code der Warnleuchte
+@QR-Code ändern
+Setz den QR-Code von der Warnleuchte auf WL2025
+QR-Code Warnleuchte auf WL2025 ändern
+Änder den QR-Code der Warnleuchte auf WL2025
+Die Warnleuchte soll den QR-Code WL2025 haben
+Der QR-Code von der Warnleuchte soll WL2025 sein
+QR-Code der Warnleuchte ändern: WL2025
+Gib der Warnleuchte den QR-Code WL2025
+Wähl für die Warnleuchte den QR-Code WL2025
+qr code warnleuchte auf WL2025 setzen
+QR-Code selbst ändern
+QR-Code von der Warnleuchte ändern
+Ich will den QR-Code der Warnleuchte ändern
+setz an qr code vo da warnleuchtn auf WL2025
+QR Code Absperrgitter auf GIT001 ändern
+Bitte QR-Code vom Absperrgitter auf GIT001 setzen
+Änder den Code auf dem QR-Etikett der Warnleuchte in WL2025
+Das Absperrgitter soll den QR-Code GIT001 bekommen
+Neuer QR-Code für die Warnleuchte soll WL2025 sein
+QR-Code ändern
+Der Handlampe den QR-Code HL0001 geben, bitte ändern auf HL0001
+@Baustellen-QR sperren
+Sperr den QR-Code von Musterstadt
+QR-Code Musterstadt sperren
+Der QR-Code der Baustelle Musterstadt soll nicht mehr gelten, sperren
+Den Ausgabe-QR von Musterstadt sperren
+Mach den QR-Code von Musterstadt ungültig
+Der Baustellen-QR von Musterstadt muss gesperrt werden
+qr code musterstadt sperren
+Entzieh Musterstadt den QR-Code
+sperr an qr code vo musterstadt
+Bitte den QR-Code für Musterstadt sperren
+QR-Code von Musterstadt deaktivieren
+Musterstadt ist fertig, QR-Code sperren
+Den Aushang in Musterstadt hat jemand fotografiert, QR-Code sperren
+Schalt den QR-Code von Musterstadt ab, sperren
+Baustellen-QR sperren
+QR-Code sperren für Testdorf
+qr-code musterstadt spern
+Sperre den QR-Code der Baustelle Testdorf BÜ
+Der QR-Code in Testdorf ist ungültig, bitte sperren
+Ausgabe-QR-Code Testdorf sperren
+@Ausgabe stornieren
+Storniere die Ausgabe an Enno
+Ausgabe Enno stornieren
+Ausgabe an Enno stornieren, nicht abgeholt
+Enno hat die Warnleuchten nicht abgeholt, Ausgabe stornieren
+Nimm die Ausgabe an Enno zurück
+Mach die Ausgabe an Enno rückgängig
+Die Ausgabe von 10 Absperrgittern an Enno stornieren
+Storniere die Ausgabe von den Absperrgittern an Enno: falsch gebucht
+Die Ausgabe an Enno war ein Fehler, stornieren
+storno ausgabe enno absperrgitter
+Lösch die Ausgabe an Enno, falsch gebucht
+stornier de ausgabe an enno
+Materialausgabe an Enno stornieren
+Die Materialausgabe für Musterstadt stornieren
+Enno hat sein Material nicht abgeholt, Ausgabe zurücknehmen
+Ausgabe der Absperrgitter in Musterstadt stornieren
+Bitte die Ausgabe an Enno Sandmark stornieren
+ausgabe enno storniern
+Materialausgabe stornieren
+Ausgabe an Enno zurücknehmen
+@Rückgabe ablehnen
+Lehn die Rückgabe von Linus ab
+Rückgabe Linus ablehnen
+Rückgabe von Linus ablehnen, Menge stimmt nicht
+Die Rückgabe von Linus ist nicht angekommen, ablehnen
+Lehn die Rückgabe von Linus ab: Material nicht angekommen
+Nimm die Rückgabe von Linus nicht an
+Die Rückgabe von Linus stimmt nicht, ablehnen
+rückgabe linus ablehnen
+Weis die Rückgabe von Linus zurück
+lehn de rückgabe vom linus ab
+Rückgabe ablehnen
+Die Rückgabe von Linus wird abgelehnt
+Bitte die Rückgabe von Linus Tannreich ablehnen
+Linus hat eine Rückgabe gemeldet, ablehnen, nichts angekommen
+rükgabe linus ablehnen
+Die Materialrückgabe von Linus ablehnen
+Rückgabe Linus: abgelehnt, Material ist kaputt
+Lehn die Rückgabe ab
+Rückgabe von Linus nicht bestätigen, ablehnen
+Die Rückgabe von Linus ablehnen, weil die Menge falsch ist
+@Mietrückgabe zurücknehmen|Mietmaterial
+Der Bauzaun ist doch noch nicht abgeholt
+Nimm die Rückgabe vom Bauzaun zurück
+Die Mietrückgabe vom Bauzaun war falsch
+Bauzaun Rückgabe zurücknehmen
+Der Bauzaun ist doch noch da
+Die Abholung vom Bauzaun stimmt nicht, zurücknehmen
+Mach die Mietrückgabe vom Bauzaun rückgängig
+bauzaun doch nicht abgeholt
+Der Lichtmast ist noch nicht zurück beim Verleih
+Der Bauzaun ist nicht abgeholt worden
+Rückgabe Bauzaun war falsch
+da bauzaun is doch no nicht abgeholt
+Bauzaun: Rückgabe rückgängig machen
+Der Bauzaun steht noch da
+Die Rückgabe vom Lichtmast war falsch
+Bitte die Mietrückgabe vom Lichtmast zurücknehmen
+Lichtmast noch nicht abgeholt
+bauzaun rükgabe zurücknehmen
+Der Bauzaun wurde noch nicht abgeholt
+Nimm die Mietrückgabe vom Lichtmast zurück
+@Materialwoche als Datei
+Materialwoche als Datei
+Gib mir die Materialwoche als Excel
+Material diese Woche als Datei
+Material KW 51 als CSV
+Exportier das Material der letzten Woche
+Lad die Materialwoche runter
+Materialwoche exportieren
+CSV vom Material dieser Woche
+Material von letzter Woche als Excel-Tabelle
+Materialbericht KW 50 als Datei
+mach ma a excel vom material de woch
+Die Materialwoche KW 51 herunterladen
+Material der Woche 51 als Datei exportieren
+Bitte die Materialwoche als CSV
+Export Material KW 52
+materialwoche exel
+Material KW 49 exportieren
+Ich brauch das Material von KW 51 als Tabelle
+Die Woche vom Material als Datei
+Materialdaten letzte Woche als CSV
+@Mietliste als Datei
+Mietliste als Datei
+Exportier die Mietliste
+Mietmaterial als Excel
+Alle Mieten als CSV
+Lad die Mietliste runter
+Mietmaterial exportieren
+Gib mir das Mietmaterial als Datei
+CSV vom Mietmaterial
+Die Mietliste als Excel-Tabelle
+Miete Material als Datei exportieren
+mach ma a excel vo de mietsachn
+Mietkosten als CSV exportieren
+Bitte die Mietliste herunterladen
+Export Mietmaterial
+Liste der Mieten vom Material als Datei
+Ich brauch die Mietliste als Tabelle
+mietlste als datei
+Mietgeräte als Excel exportieren
+Mietliste csv
+Alle Mietvorgänge als Datei
+@Lohnabzug vorschlagen
+Schlag einen Lohnabzug für das verlorene Material von Linus vor
+Lohnabzug Linus wegen verlorenem Material vorschlagen
+Linus hat Material verloren, schlag einen Lohnabzug vor
+Zieh Linus das verlorene Material vom Lohn ab
+Das verlorene Absperrgitter soll Linus vom Lohn abgezogen werden
+Verlust von Linus vom Lohn abziehen
+lohnabzug linus material verlust
+Schlag dem Lohn einen Abzug für das verlorene Material von Linus vor
+Linus soll das verlorene Material vom Lohn abgezogen bekommen
+Abzug vom Lohn bei Linus für das verlorene Absperrgitter
+ziag am linus des verlorene material vom lohn ab
+Lohnabzug für verlorenes Material bei Linus
+Lohnabzug für verlorenes Material
+Bitte Lohnabzug für Linus vorschlagen, Material verloren
+Verlorenes Material von Linus Tannreich: Lohnabzug vorschlagen
+Verlust Linus Lohnabzug vorschlagen
+lohnabzuk linus verlorenes material
+Das Material hat Linus verloren, das soll vom Gehalt abgezogen werden
+Für den Verlust von Linus einen Lohnabzug vorschlagen
+Mach einen Vorschlag für den Lohnabzug bei Linus, Material verloren

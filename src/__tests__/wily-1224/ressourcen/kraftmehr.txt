@@ -1,0 +1,147 @@
+@Entscheidung zurücknehmen|Warum wird die Entscheidung
+Nimm die Entscheidung zur Tankanfrage von Enno zurück
+Entscheidung Tankanfrage Enno zurücknehmen
+Tankanfrage von Enno wieder öffnen
+Mach die Tankanfrage von Enno wieder auf
+Die Freigabe der Tankanfrage von Enno zurücknehmen
+Nimm die Freigabe für die Tankanfrage von Enno zurück: Fahrt fällt aus
+Die Ablehnung der Tankanfrage von Joris zurücknehmen
+Nimm die Ablehnung der Tankanfrage von Joris zurück, war ein Versehen
+Tankanfrage Joris doch wieder öffnen
+Freigabe Tankanfrage Enno rückgängig machen
+tankanfrage enno wieder öffnen
+nimm de freigabe von da tankanfrage vom enno zruck
+Widerruf die Freigabe der Tankanfrage von Enno
+Storniere die Freigabe der Tankanfrage von Enno
+Entscheidung zur Tankanfrage zurücknehmen
+Tankanfrage Enno nochmal öffnen
+Die Tankanfrage von Enno war falsch freigegeben, bitte zurücknehmen
+tankanfrge enno entscheidung zurücknehmen
+Bitte die Tankanfrage von Joris wieder auf offen setzen
+Die Entscheidung bei der Tankanfrage von Joris rückgängig machen
+@Tankgeld ändern
+Änder das Tankgeld von Enno auf 50 Euro
+Tankgeld Enno auf 50 Euro ändern
+Korrigier die Tankanfrage von Enno auf 50 Euro
+Tankanfrage Enno auf 50 Euro
+Setz das Tankgeld von Enno auf 50 Euro
+Erhöh das Tankgeld von Enno auf 60 Euro
+Mach beim Tankgeld von Enno 50 statt 40 Euro
+Enno kriegt 60 Euro statt 40 Euro Tankgeld
+Betrag der Tankanfrage von Enno auf 50 Euro ändern
+Betrag der Tankanfrage von Enno ändern
+tankgeld enno auf 50 euro ändern
+änder des tankgeld vom enno auf 50 euro
+Tankgeld ändern
+Die Freigabe von Enno beim Tankgeld auf 45,50 Euro korrigieren
+Kürz das Tankgeld von Enno auf 30 Euro
+Senk das Tankgeld von Enno auf 30 Euro: Fahrt war kürzer
+Pass das Tankgeld von Enno auf 55 Euro an, weil der Weg länger war
+Das Tankgeld von Enno muss auf 55 Euro geändert werden
+Tankanfrage von Enno: Betrag auf 50 Euro setzen
+tankgelt enno auf 50 euro setzen
+@Fehlendes Geld buchen|Fehlendes Geld bucht nur
+Buch das Tankgeld von Joris als fehlendes Geld
+Joris hat das Tankgeld nicht zurückgezahlt
+Joris hat das Tankgeld immer noch nicht zurückgezahlt
+Joris zahlt das Tankgeld nicht zurück
+Trag bei Joris fehlendes Geld ein
+Fehlendes Geld bei Joris buchen
+Fehlgeld Joris buchen
+Tankgeld Joris als fehlendes Geld eintragen
+Das Tankgeld von Joris ist nicht zurück, als fehlendes Geld buchen
+Joris hat den Vorschuss nicht zurückgezahlt
+joris hat tankgeld nicht zurückgezahlt
+da joris hat des tankgeld ned zruckzahlt
+Als fehlendes Geld buchen
+Rückzahlung von Joris kommt nicht, als fehlendes Geld buchen
+Verbuch das Tankgeld von Joris als fehlendes Geld
+Joris hat das Spritgeld nie zurückgegeben
+Buch bei Joris fehlendes Geld: meldet sich nicht
+Mach aus der Rückzahlung von Joris fehlendes Geld
+Joris hat sein Tankgeld noch nicht zurückgezahlt, buch es als fehlend
+Setz die Rückzahlung von Joris auf fehlendes Geld
+@Ausnahme bei der Rückzahlung
+Joris muss das Tankgeld nicht zurückzahlen
+Ausnahme bei der Rückzahlung für Joris
+Mach eine Ausnahme für Joris bei der Rückzahlung
+Joris darf das Tankgeld behalten
+Joris braucht das Tankgeld nicht zurückzahlen, er ist trotzdem gefahren
+Verzichte auf die Rückzahlung von Joris
+Erlass Joris die Rückzahlung vom Tankgeld
+Ausnahme für das Tankgeld von Joris
+Rückzahlung Joris Ausnahme: ist trotzdem hingefahren
+Gewähr Joris eine Ausnahme bei der Rückzahlung
+ausnahme rückzahlung joris
+da joris muas des tankgeld ned zruckzahln
+Ausnahme bei der Rückzahlung
+Nimm die Ausnahme für Joris bei der Rückzahlung zurück
+Ausnahme bei der Rückzahlung von Joris aufheben
+Die Ausnahme beim Tankgeld von Joris rückgängig machen
+Joris soll das Tankgeld nicht zurückzahlen
+Wir verzichten auf die Rückzahlung vom Tankgeld bei Joris
+Joris darf das Spritgeld behalten weil er schon unterwegs war
+Bitte bei Joris eine Ausnahme machen, er muss den Vorschuss nicht zurückzahlen
+@Tankbeleg zuordnen
+Buch den Beleg von Enno auf Projekt P-1001
+Beleg von Enno auf Projekt P-1001
+Der Tankbeleg von Enno gehört zu Projekt P-1001
+Ordne den Tankbeleg von Enno dem Projekt P-1001 zu
+Tankbeleg Enno Projekt P-1001
+Setz den Beleg von Enno auf das Projekt P-1001
+Den Beleg von Enno vom 21.12. auf Projekt P-1001 buchen
+Leg den Tankbeleg von Enno zum Projekt P-1001
+beleg enno auf projekt p-1001
+Beleg Enno zu Projekt P-1001 zuordnen
+buch den beleg vom enno auf projekt p-1001
+Tankquittung von Enno auf Projekt P-1001
+Die Quittung von Enno auf Projekt P-1001 buchen
+Beleg auf Projekt P-1001 buchen
+Tankbeleg einem Projekt zuordnen
+Der Beleg vom Enno is fürs Projekt P-1001
+Weis den Beleg von Enno dem Projekt P-1001 zu
+Beleg von Joris bitte auf Projekt P-1001
+Tankbeleg Joris geht auf Projekt P-1001
+Buch den Tankbeleg von Joris auf Projekt P-1001
+@Unauffällige Belege freigeben
+Gib die unauffälligen Belege frei
+Unauffällige Belege freigeben
+Gib alle unauffälligen Belege frei
+Alle Belege ohne Auffälligkeit freigeben
+Unauffällige Belege von KW 51 freigeben
+Gib die unauffälligen Belege von dieser Woche frei
+Gib die unauffälligen Belege von letzter Woche frei
+Unauffällige Tankbelege genehmigen
+Genehmige alle unauffälligen Tankbelege
+Alle Belege wo nichts auffällig ist freigeben
+unauffällige belege freigeben
+gib de unauffälligen belege frei
+Alle sauberen Belege freigeben
+Belege die in Ordnung sind freigeben
+Bitte die unauffälligen Belege aus Woche 51 freigeben
+Die unauffälligen Quittungen freigeben
+Alle Belege freigeben die nicht auffällig sind
+Unauffällige Belege der Vorwoche freigeben
+unauffälige belege freigeben
+Gib die Belege ohne Auffälligkeiten frei
+@Beleg zum Nachsehen merken
+Markier den Beleg von Enno als auffällig
+Der Beleg von Enno ist auffällig
+Beleg von Enno nochmal prüfen
+Den Beleg von Enno muss ich nochmal anschauen
+Merk dir den Beleg von Enno zum Nachsehen
+Beleg Enno zum Nachsehen merken
+Der Tankbeleg von Enno kommt mir komisch vor
+Der Beleg von Enno ist verdächtig
+Kennzeichne den Beleg von Enno als auffällig
+beleg enno auffällig
+da beleg vom enno is komisch
+Beleg von Enno vom 21.12. zum Prüfen merken
+Den Beleg von Enno später prüfen
+Beleg von Joris zu klären
+Beleg merken
+Beleg zum Nachsehen merken
+Setz den Beleg von Enno auf auffällig
+Merk den Tankbeleg von Joris vor, den schau ich nochmal an
+Die Quittung von Enno ist seltsam
+Beleg über 85 Euro von Enno als auffällig markieren
