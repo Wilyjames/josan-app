@@ -741,7 +741,7 @@
    "id": "assistent.entwurfVorbereiten",
    "titre_de": "Auftrag als Entwurf vorbereiten (wartet auf Ja)",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:517",
+    "src/modules/assistent/components/AssistentFrage.jsx:542",
     "src/modules/assistent/components/AssistentFrage.jsx:542",
     "src/modules/assistent/components/AssistentFrage.jsx:542",
     "src/modules/assistent/handeln.js:95",

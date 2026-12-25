@@ -898,7 +898,7 @@
     {"id": "maDesign2.dochKommenGlockeZurueck", "appels": ["src/modules/maDesign2/plan/planGesten.js:47"], "raison": "Dérivée de « Ich kann doch kommen » (dochKommen) : retire la cloche de l'Absage après l'envoi du message neuf ; refusée, la cloche reste. Le geste lui-même (un message dans state:msgs et maMeldungSenden) n'est pas encore un geste de D1 : à inscrire au prochain relevé"},
     {"id": "maTeamB1.vollbildMerken", "appels": ["src/modules/maTeamB1/useTeamVollbild.js:18"], "raison": "préférence d'affichage (plein écran Team) en sessionStorage"},
     {"id": "maTeamB1.entwurfMerken", "appels": ["src/modules/maTeamB1/teamEntwurf.js:61"], "raison": "brouillon local par fil (sessionStorage)"},
-    {"id": "maHeute.teamGruppenCacheInvalidieren", "appels": ["src/modules/maHeute/aufgabenQuellen.js:90"], "raison": "invalidation de cache react-query"},
+    {"id": "maHeute.teamGruppenCacheInvalidieren", "appels": ["src/modules/maHeute/aufgabenQuellen.js:92"], "raison": "invalidation de cache react-query"},
     {"id": "maTeamB1.filAlsGelesen", "appels": ["src/modules/maTeamB1/TeamFil.jsx:101"], "raison": "quittance de lecture automatique à l'ouverture du fil (chatRepository.alsGelesen) — état lu/non-lu"},
     {"id": "maTeamB1.dispoQuittung", "appels": ["src/modules/maTeamB1/DispoFaden.jsx:42"], "raison": "quittance de lecture automatique (rm:true dans state:msgs) à l'ouverture du fil Dispo"},
     {"id": "maTeamB1.glockeGelesen", "appels": ["src/modules/maTeamB1/DispoFaden.jsx:48", "src/modules/maTeamB1/dispoFaden.js:105", "src/modules/maTeamB1/maChatGlocke.js:37", "src/modules/maTeamB1/TeamMaB1.jsx:186"], "raison": "solde des cloches lues (notificationsRepository.markGelesen) — état lu/non-lu"},
