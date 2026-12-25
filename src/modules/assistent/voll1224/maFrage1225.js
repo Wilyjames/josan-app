@@ -53,7 +53,7 @@ export function maFrage(roh, { welt = null, jetzt = new Date() } = {}) {
     if (hat("\\b(?:angekommen|da|erhalten|bekommen|gekriegt|eingegangen)\\b") && (hat("\\?\\s*$|\\b(?:ja|oder|bei\\s+euch|schon)\\b") || /^(?:ist|sind|hast|habt|hat)\b/iu.test(s)) && !hat("\\bnicht\\s+da\\b|\\bvom?\\s+arzt\\s+bekommen\\b|^ich\\s+habe\\b")) return { satz: "Ist mein Krankenschein angekommen?" };
     if (hat("\\b(?:foto|bild|fotografiert|hier\\s+ist|anbei|hochladen)\\b") && !frag && !hat("\\b(?:morgen|später|nachher|tank\\S*|unfall)\\b")) return { satz: "Hier ist mein Krankenschein, Foto" };
   }
-  if (SCHEIN.test(s.replace(/\bschein\s+vom\s+arzt\b/iu, "attest")) && !hat("\\bkrank\\b") && hat("\\b(?:bringe?|schicke?|gebe?|kommt)\\b") && hat("\\b(?:morgen|später|nachher|montag|dienstag|mittwoch|donnerstag|freitag)\\b")) return { satz: `Schreib der Disposition: ${gross(q)}` };
+  if (SCHEIN.test(s.replace(/\bschein\s+vom\s+arzt\b/iu, "attest")) && !hat("\\bkrank\\b") && hat("\\b(?:bringe?|schicke?|gebe?|kommt)\\b") && hat("\\b(?:morgen|später|nachher|montag|dienstag|mittwoch|donnerstag|freitag)\\b")) return { satz: `Schreib der Disposition: ${gross(q.replace(/krankmeldung/iu, "Krankenschein"))}` };
   if (/^(?:mein\S*\s+|das\s+)?(?:geld|lohn|gehalt)\s+(?:ist\s+)?(?:immer\s+)?noch\s+nicht\s+(?:da|gekommen|angekommen|drauf)$/iu.test(s)) return { satz: `Mein Anliegen: ${gross(q)}` };
   const kr = /^(.*\bkrank\b(?!en).*?)[\s,.]+(?:und\s+)?(?:den\s+|der\s+|das\s+|mein\s+)?(?:schein|krankenschein|krankschein|attest|au)\s+(?:kommt|folgt|bringe?|schicke?|reiche?|gebe?)\b/iu.exec(s); if (kr) return { satz: gross(kr[1]) };   // « bin krank, Schein kommt morgen » : krank ist er heute
   // --- Geld anderer Leute, Geld der Firma : wem es gehört
