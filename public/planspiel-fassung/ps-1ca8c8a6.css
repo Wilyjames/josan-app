@@ -3478,6 +3478,8 @@ html.ruhe #ueb-b>.split>small,html.ruhe #tafelR .uebwa.ruhe-stumm{display:none!i
 #rahmen #tafelR .t-kopf>.loes{margin:var(--a4,16px) 0}
 /* „an die Verwaltung übergeben, 00:57“ bricht um, damit der Name der Zeile seinen Platz behält */
 .loes-r .loes-p .loes-s{display:block;max-width:8.5rem;white-space:normal;text-align:right;text-wrap:balance}
+/* Ein Fenster mit „Jetzt lösen“ ist am Schreibtisch 760 px breit: drei Knöpfe stehen in einer Zeile (CSS-BUERO, 25.12.2026). Ist weniger Platz, bleibt es wie jedes Fenster. */
+@media(min-width:951px){#fenster:has(.loes[data-loes]:not([hidden])){width:760px}#fenster .loes-r .loes-p .loes-s{max-width:176px}}
 /* CSS-BUERO · 24.12.2026 · Jedes Gebäude hat seinen Namen und seine Farbe (Auftrag des Chefs, 23:16 und 23:19).
    --p = Farbe des Bereichs, dieselbe wie am Haus (maq/stadt.json, Feld f) ; --t = Stand, wie bisher.
    Ein Schild: die Scheibe in der Farbe mit dem Zeichen, der Name hell in 12 px, rechts ein kleiner Punkt, wenn dort etwas wartet oder hängt.
