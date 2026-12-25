@@ -108,5 +108,12 @@ export async function wocheSelbstNachholen(fams, opt = {}) {
   const lief = laeuft; if (lief && (await lief)) return true;
   return appStand() ? false : wocheSelbstAnstossen({ ...opt, sofort: true });
 }
+/** Z1 25.12 (COORD2, 23:51) : wer den Plan zum RECHNEN braucht (Smart : bester Plan, Ersatzpläne). « Start » ist die erste Seite, niemand war vorher auf der Lage :
+ *  ohne Plan hieß es « Nicht gelesen: Wochenplan », auch nach Minuten. Fehlt er, wird er hier gelesen, auf dem Weg der Lage ; sonst kostet die Frage nichts. */
+export async function standMitWoche(stoss = wocheSelbstAnstossen) {
+  const da = () => { const s = appStand(); return s && Array.isArray(s.weeks) ? s : null; };
+  if (!da()) await stoss({ sofort: true });
+  return da();
+}
 /** Bancs seulement. */
 export function _wocheSelbstLeeren() { zuletzt = -Infinity; laeuft = null; MEINE = null; if (horcht) horcht(); horcht = null; }
