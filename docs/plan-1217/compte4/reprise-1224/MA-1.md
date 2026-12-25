@@ -285,3 +285,12 @@ Lot `aad327a88ce` (`c4/ma-buero-worte-1224`, contient zug41-stand-2326).
 - Jouées dans l'app avec « Ja » et base relue : réservation (30.12. au 01.01.), lit rendu (28.12.), Schulung Erste Hilfe (11.01.), rappel aux Fahrer, note à tous, jour de congé (31.12.). M7 était déjà juste avec zug51 : carte vue, « Ja » non cliqué.
 - Demi-jour de congé : l'app ne le connaît pas. Wily le dit et propose le jour entier.
 - Ensuite : les 60 phrases palatines de S5, jouées une première fois dans l'app. Beaucoup échouent encore, surtout côté Mitarbeiter et Teamleiter.
+
+## 25.12., 14:20 : le palatin, 9f34bfa158b
+- Les 60 phrases de S5, jouées dans l'app : presque toutes ont maintenant la bonne carte ou la bonne réponse.
+- Examen de S5 (45 phrases jamais vues), compté à la main : 8 bonnes avant, 13 après ma première correction. Les mêmes en allemand courant : environ 27. Après avoir corrigé avec ce jeu : 28. Ce dernier chiffre n'est plus un examen, j'ai vu les phrases.
+- Traducteur : src/lib/assistent/pfaelzisch1225.js. Il ne touche ni l'allemand courant, ni le souabe, le bavarois, le berlinois, ni les autres langues (contrôlé sur les phrases des essais du dépôt).
+- Tournures : src/modules/assistent/voll1224/sinnTreu1225.js.
+- « Ja » cliqué et base relue : message à un collègue, absence avec motif, plainte d'un client, déplacement d'une personne.
+- Encore à côté dans l'examen : numéro du Hausmeister, « Glocke aus », fin d'une pause non prise, code d'entrée de la Baustelle, entrée au Bautagebuch, équipe trop nombreuse, « warum steht Falk rot », Sakra pour la nuit, départ d'une personne.
+- Vu en passant, pas de moi : Bruno déplacé au 31.12. de nuit n'a plus qu'une heure de repos avant le 1er ; la cloche le dit, la carte de Wily non.
