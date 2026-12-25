@@ -9,8 +9,8 @@ import { reiheMessen } from "../../../anomalien.js";
 import { bilanzZeitraeume, bilanzDerWoche } from "../../../../smart/bilanzWoche.js";
 import { entscheidungen, ZWILLING_GESCHUETZT } from "../../../../entscheidungen.js";
 import { GESCHUETZT } from "../../../../../modules/zwillingZustand/zustand.js";
-import { allEinsaetze } from "../../../../woche.js";
-import { ding, satz, zahlWort, zeitraum, schichtenIn, wochenIn, inZeit, istOrt, monatWort, datum, txt, liste, zahl, euro, stunden, spanne, rueckfrage, nichtGelesen, sehenKann } from "../werkzeug.js";
+import { allEinsaetze } from "../../../../woche.js"; import { flachWorte } from "../../../themaWahl1224.js";
+import { ding, satz, zahlWort, zeitraum, schichtenIn, wochenIn, inZeit, istOrt, monatWort, datum, txt, liste, einmal, zahl, euro, stunden, spanne, rueckfrage, nichtGelesen, sehenKann } from "../werkzeug.js";
 
 const RENTAB = { view: "rentab" }, KOSTEN = { view: "statkosten" }, ZUORD = { view: "statzuord" }, MONAT = { view: "monat" }, LAGE = { view: "lage" };
 const klein = (s) => txt(s).toLowerCase();
@@ -94,7 +94,7 @@ export const WIRTSCHAFT = {
     leser(x) {
       const zu = verborgen(x); if (zu) return zu;
       const { alle, meine } = karten(x);
-      if (!wasGefragt(x)) return margeListe(x, alle);
+      if (!wasGefragt(x)) { const a = margeListe(x, alle), z = x.f.zeit; return ["tag", "woche", "monat"].includes(z.genannt) && !/\bbis\b/i.test(txt(x.f.roh)) ? { ...a, kopf: `Für ${zeitraum(x.f).wort} allein rechne ich die Marge nicht. Alles bis jetzt: ${a.kopf}` } : a; }
       if (!meine.length) return satz(`Zu ${wasGefragt(x)} gibt es noch keine Kosten und keinen Erlös.`, [], { ziel: RENTAB });
       const grenze = [jahreWort(x), ...(meine.length === 1 ? luecken(meine[0]) : [])].filter(Boolean).slice(0, 3).join(" ");
       if (meine.length > 1) return satz(`${wasGefragt(x)} hat ${meine.length} Baustellen.`, meine.map((k) => ({ text: margeKopf(k), ziel: RENTAB })), { ziel: RENTAB, grenze });
@@ -168,6 +168,8 @@ export const WIRTSCHAFT = {
       const z = zeitraum(x.f, "monat");
       if (!wochenIn(x, z).length) return satz(`${z.wort}: Dafür gibt es noch keinen Wochenplan.`, [], { ziel: MONAT });
       const l = schichtenIn(x, z).filter((e) => e.wirk && e.wirk.zaehlt && istOrt(x, e.baustelle) && (!x.f.auftrag || klein(e.anr) === klein(x.f.auftrag)) && (!x.f.kunde || klein(e.kunde) === klein(x.f.kunde)));
+      const satzWort = ` ${flachWorte(x.f.roh || x.f.text)} `, ZK = einmal(schichtenIn(x, z).map((e) => txt(e.kunde)).filter((k) => k && satzWort.includes(` ${flachWorte(k)} `)));
+      if (ZK.length > 1) { const S = ZK.map((k) => ({ k, h: schichtenIn(x, z).filter((e) => e.wirk && e.wirk.zaehlt && istOrt(x, e.baustelle) && txt(e.kunde) === k).reduce((s, e) => s + (Number(e.net) || 0), 0) })).sort((a, b) => b.h - a.h); return satz(`${z.wort}: ${S.map((e) => `${e.k} ${stunden(e.h)}`).join(", ")}.`, [], { ziel: MONAT, grenze: `Das sind die Stunden aus dem Wochenplan, Pausen abgezogen${z.bis > x.heute ? ", geplante Schichten zählen mit" : ""}.` }); }   // S1 24.12 : zwei Kunden nebeneinander
       const wer = x.f.kunde || x.f.auftrag || x.f.baustelle, min = (xs) => xs.reduce((s, e) => s + (Number(e.net) || 0), 0), je = (xs, von) => { const m = new Map(); for (const e of xs) { const k = von(e); m.set(k, [...(m.get(k) || []), e]); } return [...m].sort((a, b) => min(b[1]) - min(a[1])); };
       const war = l.filter((e) => e.iso <= x.heute), dann = l.filter((e) => e.iso > x.heute);
       if (!l.length) return satz(`${z.wort}: ${wer ? `Für ${wer} ist` : "Es ist"} keine Schicht im Plan.`, [], { ziel: MONAT });

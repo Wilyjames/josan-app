@@ -78,21 +78,17 @@
     if (!b || !b.isConnected || b.querySelector("[data-anker='boot.wache']")) return;
     if (autoErlaubt()) neuLaden();
     var box = document.createElement("div");
-    box.setAttribute("role", "alert");
+    box.setAttribute("role", "status");
     box.setAttribute("data-anker", "boot.wache");
     box.setAttribute("style", "margin-top:22px;text-align:center;color:#D8DFE9;font:600 15px/1.55 system-ui,sans-serif;max-width:340px;padding:0 12px");
-    var t = document.createElement("div");
-    t.setAttribute("style", "font-weight:800;font-size:17px;margin-bottom:6px");
-    t.textContent = "Die App startet nicht: Server nicht erreichbar oder veraltete Version";
-    var u = document.createElement("div");
-    u.setAttribute("style", "color:#9AA6B5;margin-bottom:14px");
-    u.textContent = "Bitte neu laden. Bleibt der Fehler, bitte die Disposition informieren.";
+    // 25.12.2026 (Chef) : kein Fehlertext auf dem Weg zur Anmeldung. Der Schirm bleibt ruhig, versucht es selbst weiter und zeigt nur den Knopf.
+    if (typeof setInterval === "function") setInterval(function () { if (box.isConnected && autoErlaubt()) neuLaden(); }, 20000);
     var k = document.createElement("button");
     k.type = "button";
     k.textContent = "Neu laden";
     k.setAttribute("style", "padding:11px 22px;min-height:44px;border:1px solid rgba(212,188,133,.5);border-radius:12px;background:linear-gradient(135deg,#D4BC85,#B99A56);color:#12253D;font-weight:800;cursor:pointer;font-family:inherit");
     k.addEventListener("click", neuLaden);
-    box.appendChild(t); box.appendChild(u); box.appendChild(k);
+    box.appendChild(k);
     (b.querySelector(".b0c") || b).appendChild(box);
   }, FRIST);
 })();

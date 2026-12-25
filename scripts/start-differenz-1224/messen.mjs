@@ -1,13 +1,13 @@
 // ============================================================
 //  START-DIFFERENZ (24.12.2026) — le premier démarrage APRÈS une mise en ligne, en 4G lente, service worker compris.
-//  Monde de banc PGlite (données INVENTÉES) ; la vraie porte (workers/assets-tor.js) devant dist/ ; le débit et l'attente sont tenus par
+//  Monde de banc PGlite (données INVENTÉES) ; dist/ servi comme Cloudflare (un fichier sort directement, en brotli 4 ; un fichier absent réveille le vrai Worker, workers/assets-tor.js, compté) ; le débit et l'attente sont tenus par
 //  ce serveur (une bande passante commune à tous les fichiers), parce que Chromium ne freine pas les demandes du service worker.
 //    BANK_TMP=<d> node scripts/start-differenz-1224/messen.mjs --alt <dist version A> --neu <dist version B> --karte <tsv>
 //      [--tippen 0 --liste --breite 360 --drole chefin --mbit 1.5 --rtt 150 --cpu 4 --ruhe 25 --ohne-netz --leer]
 //  Déroulé : A en ligne, connexion, réserve hors ligne remplie → B mise en ligne → l'app se rouvre, freinée. --leer : B, appareil vide.
 //  --ohne-netz : à la fin, réseau coupé, l'app doit se rouvrir dans la version B. Rien ne sort de 127.0.0.1.
 // ============================================================
-import fs from "node:fs"; import os from "node:os"; import path from "node:path"; import http from "node:http"; import https from "node:https"; import { execFileSync } from "node:child_process"; import { createRequire } from "node:module"; import { Readable } from "node:stream";
+import fs from "node:fs"; import os from "node:os"; import path from "node:path"; import http from "node:http"; import https from "node:https"; import { execFileSync } from "node:child_process"; import { createRequire } from "node:module"; import { Readable } from "node:stream"; import zlib from "node:zlib";
 import { chromium } from "playwright";
 import tor from "../../workers/assets-tor.js";
 import { KONTEN, PASSWORT } from "../r33/boot-bank/welt.mjs"; import { PgRest } from "../r33/boot-bank/pgrest.mjs"; import { kartelesen, weltHolen } from "../planspiel-abnahme-1222/bank.mjs";
@@ -17,14 +17,23 @@ const ALT = path.resolve(arg("alt")), NEU = path.resolve(arg("neu")), BYTES_S = 
 const MIME = { ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".html": "text/html", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".webmanifest": "application/manifest+json", ".woff2": "font/woff2" };
 let live = hat("leer") ? NEU : ALT, frein = false, netz = true, frei = 0, liste = [], letzte = Date.now(), offen = 0;
 const ASSETS = { async fetch(r) { const f = path.join(live, decodeURIComponent(new URL(r.url).pathname)); return f.startsWith(live) && fs.existsSync(f) && fs.statSync(f).isFile() ? new Response(fs.readFileSync(f), { headers: { "content-type": MIME[path.extname(f)] || "application/octet-stream" } }) : new Response(fs.readFileSync(path.join(live, "index.html")), { headers: { "content-type": "text/html" } }); } };
-const ENV = { ASSETS, ASSETS_OHNE_LUECKE: "an", ASSETS_BROTLI_1221: "an", ASSETS_DELTA_1224: arg("delta", "an") };
+const ENV = { ASSETS, ASSETS_OHNE_LUECKE: "an", ASSETS_BROTLI_1221: "an" }, KLEIN = new Map(); let workerRufe = 0;
+const DELTA_WEG = { aus: 404, 404: 404, 429: 429 }[arg("delta", "an")];   // --delta 429 : /delta/ refusé, l'app doit s'ouvrir quand même
+/** Un fichier de /assets/ ou /delta/, comme en ligne. */
+async function datei(p) {
+  if (DELTA_WEG && p.startsWith("/delta/")) return new Response("nein", { status: DELTA_WEG });
+  const f = path.join(live, p); if (!fs.existsSync(f)) { workerRufe++; return tor.fetch(new Request("http://x" + p, { headers: { "accept-encoding": "br" } }), ENV); }
+  if (!/\.(js|mjs|css|json|svg)$/.test(f)) return ASSETS.fetch({ url: "http://x" + p });
+  if (!KLEIN.has(f)) KLEIN.set(f, zlib.brotliCompressSync(fs.readFileSync(f), { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 4 } }));
+  return new Response(KLEIN.get(f), { headers: { "content-type": MIME[path.extname(f)], "content-encoding": "br", "cache-control": p.startsWith("/assets/") ? "public, max-age=31536000, immutable" : "no-store" } });
+}
 const offeneNetz = new Set();
 const server = http.createServer(async (q, a) => {
   if (!netz) return q.socket.destroy();
   offen++; letzte = Date.now(); const u = new URL(q.url, "http://x");
-  const r = u.pathname.startsWith("/assets/") ? await tor.fetch(new Request("http://x" + q.url, { headers: { "accept-encoding": "br" } }), ENV) : await ASSETS.fetch({ url: "http://x" + (u.pathname === "/" ? "/index.html" : u.pathname) });
+  const r = /^\/(assets|delta)\//.test(u.pathname) ? await datei(u.pathname) : await ASSETS.fetch({ url: "http://x" + (u.pathname === "/" ? "/index.html" : u.pathname) });
   const b = Buffer.from(await r.arrayBuffer()), h = Object.fromEntries(r.headers), zu = () => { offen--; letzte = Date.now(); };
-  const e = { t: Date.now(), p: u.pathname, n: frein ? 300 : b.length + 300, d: h["x-josan-delta"] || null }; liste.push(e);   // n : les octets vraiment partis (une vidéo retirée en route s'arrête) if (!h["cache-control"]) h["cache-control"] = "public, max-age=0, must-revalidate";
+  const e = { t: Date.now(), p: u.pathname, n: frein ? 300 : b.length + 300, d: r.ok && /^\/delta\/.*\.gz$/.test(u.pathname) }; liste.push(e);   // n : les octets vraiment partis (une vidéo retirée en route s'arrête) if (!h["cache-control"]) h["cache-control"] = "public, max-age=0, must-revalidate";
   if (!frein) { a.writeHead(r.status, { ...h, "content-length": b.length }); a.end(b); return zu(); }
   await warte(RTT); a.writeHead(r.status, { ...h, "content-length": b.length });
   for (let i = 0; i < Math.max(b.length, 1); i += 4096) { const teil = b.subarray(i, i + 4096); frei = Math.max(frei, Date.now()) + (teil.length / BYTES_S) * 1000; const w = frei - Date.now(); if (w > 4) await warte(w); if (a.destroyed) break; a.write(teil); e.n += teil.length; }
@@ -68,7 +77,7 @@ const t0 = Date.now(), soll = marke(NEU); let ersteApp = null, neueApp = null; a
 while (Date.now() - t0 < 240000) { const l = await lage(page); if (l.da && l.text > 200) { ersteApp ??= Date.now() - t0; if (l.bau === soll) { neueApp = Date.now() - t0; break; } } await warte(150); }
 const summe = (bis) => { const l = liste.filter((x) => x.t <= bis); return { mb: +(l.reduce((s, x) => s + x.n, 0) / 1e6).toFixed(2), dateien: l.length, differenzen: l.filter((x) => x.d).length }; };
 aus.ersteAppS = ersteApp && ersteApp / 1000; aus.neueAppS = neueApp && neueApp / 1000; aus.bisApp = summe(t0 + (neueApp || 0)); await still(240000, +arg("ruhe", 12) * 1000); aus.gesamt = summe(Infinity); aus.ruheS = Math.round((letzte - t0) / 100) / 10;
-aus.motor = liste.filter((x) => /motor-/.test(x.p)).map((x) => `${x.p.slice(8)} ${Math.round(x.n / 1000)}`); aus.groesste = liste.sort((a, b) => b.n - a.n).slice(0, 8).map((x) => `${x.p.slice(8)} ${Math.round(x.n / 1000)}${x.d ? " (différence)" : ""}`);
+aus.workerRufe = workerRufe; aus.motor = liste.filter((x) => /motor-/.test(x.p)).map((x) => `${x.p.slice(8)} ${Math.round(x.n / 1000)}`); aus.groesste = liste.sort((a, b) => b.n - a.n).slice(0, 8).map((x) => `${x.p.slice(8)} ${Math.round(x.n / 1000)}${x.d ? " (différence)" : ""}`);
 if (hat("bild")) await page.screenshot({ path: arg("bild") });
 if (hat("ohne-netz")) { await page.close(); netz = false; for (const s of offeneNetz) s.destroy(); page = await ctx.newPage(); await page.goto(APP + "/", { waitUntil: "commit" }).catch((e) => { aus.ohneNetzFehler = String(e).slice(0, 120); }); for (let i = 0; i < 100; i++) { const l = await lage(page); if (l.da && l.text > 200) { aus.ohneNetz = l.bau === soll ? "Version B öffnet" : "öffnet " + l.bau; break; } await warte(200); } aus.ohneNetz ??= "ÖFFNET NICHT"; }
 if (hat("rufe")) { const m = new Map(); for (const x of rufe) { const e = m.get(x.was) || { mal: 0, n: 0, wann: [] }; e.mal++; e.n += x.n; e.wann.push(+((x.t - t0) / 1000).toFixed(1)); m.set(x.was, e); }

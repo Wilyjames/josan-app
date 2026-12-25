@@ -6,14 +6,14 @@
 //   · Die Rechte liest ausfuehren.js noch einmal ; die Türen kommen erst beim Druck.
 //  Der Schalter (schalter.js#loestAn) steht bei dem, der das hier hinsetzt : ohne Lösung zeichnet es nichts, dann bleibt der Knopf von gestern.
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { tt } from "../../i18n.js";
 import { berlinTag } from "../../lib/dates.js";
 import { ausfuehren, wahlLesen, werJetzt, zuruecknehmen } from "../../lib/zwilling/loesen/ausfuehren.js";
 import { knoepfeFuer, loesungMit } from "../../lib/zwilling/loesen/register.js";
 import { dingeRein } from "../../lib/zwilling/loesen/vertrag.js";
 import DatumFeld from "../DatumFeld.jsx";
-import { erledigtLegen, erledigtLesen, schluessel } from "./erledigt.js";
+import { einmalDruecken, erledigtAbonnieren, erledigtLegen, erledigtLesen, schluessel } from "./erledigt.js";
 import "../../modules/smart/loesen1224.css"; import "./loesungen.css";
 
 /** So viele Vorschläge stehen als Knöpfe da : ein Tipp, fertig ; darüber eine Auswahlliste. */
@@ -73,23 +73,24 @@ function Offen({ nicht, dinge }) {
  * @param {boolean}  [p.klein]     für eine Zeile einer Liste : nur der wichtigste Knopf, klein, ohne Satz
  * @param {*}        [p.sonst]     was steht, wenn der Vertrag hier keine Lösung hat (der Knopf von gestern)
  * @param {*}        [p.neben]     ein Knopf der Seite, der hinter den Lösungen in derselben Reihe steht (« Öffnen »)
+ * @param {string}   [p.druecken]  Nummer einer Lösung (`KNOPF.id`) : dieser Knopf wird ohne Klick gedrückt, einmal je Nummer und Sachen (« Ja » zu Wily) ; mit Rückfrage oder Feld geht nur die Frage auf ; eine Lösung, die das Profil nicht hat : nichts
  * @param {object}   [p.tueren]    nur für Bänke
  */
 export default function Loesungen({ ursache, dinge: roh, tueren = TUEREN, ...rest }) {
   const wer = tueren.werJetzt(), dinge = dingeRein(roh);
   return <Stelle key={`${ursache}|${JSON.stringify(dinge)}`} wer={wer} ursache={ursache} alle={dinge} tueren={tueren} {...rest} />;   // andere Sachen, andere Stelle : kein offenes Feld wandert mit
 }
-function Stelle({ wer, ursache, alle, onErledigt, klein = false, sonst = null, neben = null, tueren }) {
+function Stelle({ wer, ursache, alle, onErledigt, klein = false, sonst = null, neben = null, druecken = "", tueren }) {
   const [dinge] = useState(alle), ort = schluessel(ursache, dinge, wer);
-  const [auf, setAuf] = useState(null), [laeuft, setLaeuft] = useState(""), [satz, setSatz] = useState(null), [, neu] = useState(0), amWerk = useRef(false), lebt = useRef(true);
+  const [auf, setAuf] = useState(null), [laeuft, setLaeuft] = useState(""), [satz, setSatz] = useState(null), amWerk = useRef(false), lebt = useRef(true);
   useEffect(() => { lebt.current = true; return () => { lebt.current = false; }; }, []);
-  const fertig = erledigtLesen(ort), knoepfe = useMemo(() => (dinge.length && wer.drole ? knoepfeFuer(ursache, dinge, wer, { zeilen: false }).knoepfe : []), [ursache, dinge, wer.drole, wer.schreibRechte]);   // eslint-disable-line react-hooks/exhaustive-deps -- `wer` trägt die Uhr, sie ändert keinen Knopf
+  const lesen = () => erledigtLesen(ort), fertig = useSyncExternalStore(erledigtAbonnieren, lesen, lesen), knoepfe = useMemo(() => (dinge.length && wer.drole ? knoepfeFuer(ursache, dinge, wer, { zeilen: false }).knoepfe : []), [ursache, dinge, wer.drole, wer.schreibRechte]);   // eslint-disable-line react-hooks/exhaustive-deps -- `wer` trägt die Uhr, sie ändert keinen Knopf
 
   /** Ein Druck, ein Lauf : der zweite wartet nicht, er fällt weg. */
   const lauf = async (name, tun, danach) => {
     if (amWerk.current) return; amWerk.current = true; setLaeuft(name); setSatz(null); let r;
     try { r = await tun(); } catch (e) { console.warn("[zwilling-loesen]", e && e.message); r = { getan: [], nicht: dinge.map((d) => [d.id, tt(PANNE)]), text: tt(PANNE), zurueck: null }; }
-    amWerk.current = false; danach(r); if (lebt.current) { setLaeuft(""); neu((n) => n + 1); }
+    amWerk.current = false; danach(r); if (lebt.current) setLaeuft("");
     if (onErledigt) onErledigt({ getan: r.getan, nicht: r.nicht, text: r.text, ...(r.zurueckgenommen ? { zurueckgenommen: true } : {}) });
   };
   const los = (k, eingabe = "") => lauf(k.id, () => tueren.ausfuehren({ ursache, loesung: k.id, dinge, eingabe, wer: tueren.werJetzt() }), (r) => {
@@ -97,6 +98,8 @@ function Stelle({ wer, ursache, alle, onErledigt, klein = false, sonst = null, n
   });
   const zurueck = () => lauf("zurueck", () => tueren.zuruecknehmen(fertig.zurueck, fertig.getan, tueren.werJetzt()), (r) => { if (r.getan.length) { erledigtLegen(ort, null); setSatz({ text: r.text, nein: false, nicht: r.nicht }); } else setSatz({ text: r.text, nein: true, nicht: [] }); });
   const druck = (k) => { setSatz(null); if ((k.eingabe && k.eingabe.length) || k.bestaetigen) setAuf((x) => (x && x.id === k.id ? null : k)); else { setAuf(null); los(k); } };
+  // « Ja » zu Wily : derselbe Druck wie der Finger, also auch dieselbe Rückfrage und dasselbe Feld. Der Merker steht außerhalb der Zeichnung (erledigt.js) : neu gezeichnet oder neu eingehängt drückt nicht noch einmal.
+  useEffect(() => { const k = druecken && !fertig ? knoepfe.find((x) => x.id === druecken) : null; if (k && einmalDruecken(ort, k.id)) queueMicrotask(() => druck(k)); }, [druecken, ort, knoepfe.length]);   // eslint-disable-line react-hooks/exhaustive-deps -- nur ein neues « Ja » oder andere Sachen
 
   if (fertig) {
     const rest = fertig.nicht.length ? dinge.filter((d) => fertig.nicht.some(([id]) => id === d.id)) : [], namen = [...new Set(fertig.namen || [])];
@@ -112,7 +115,7 @@ function Stelle({ wer, ursache, alle, onErledigt, klein = false, sonst = null, n
   }
   if (!knoepfe.length) return sonst;
   const haupt = knoepfe.find((k) => k.haupt) || knoepfe[0], andere = klein ? [] : knoepfe.filter((k) => k !== haupt), taste = (k, klasse) => (
-    <button key={k.id} type="button" className={klasse} data-loesung={k.id} title={k === haupt ? undefined : k.wirkung} disabled={!!laeuft} aria-busy={laeuft === k.id || undefined} aria-expanded={(k.eingabe && k.eingabe.length) || k.bestaetigen ? !!auf && auf.id === k.id : undefined} onClick={(e) => { e.stopPropagation(); druck(k); }}>{k.knopf}</button>);
+    <button key={k.id} type="button" className={klasse} data-loesung={k.id} title={k === haupt ? undefined : k.wirkung} disabled={!!laeuft} aria-busy={laeuft === k.id || undefined} aria-expanded={(k.eingabe && k.eingabe.length) || k.bestaetigen ? !!auf && auf.id === k.id : undefined} onClick={(e) => { e.stopPropagation(); druck(k); }}>{klein ? k.kurz || k.knopf : k.knopf}</button>);
   return (
     <div className="loes" data-anker="loesen" data-ursache={ursache}>
       <div className="loes-haupt">{taste(haupt, klein ? "loes-z" : "loes-ja")}{andere.map((k) => taste(k, "loes-weg"))}{neben}</div>

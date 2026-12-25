@@ -164,7 +164,7 @@ const RACINES = [
     starts: ["app:WhatsAppExport", "app:Antraege", "app:ShowroomView", "file:src/modules/antraege/components/SonstigeAntraegeBereich.jsx", "file:src/modules/bestaetigung/components/BestaetigungsStand.jsx",
       "file:src/modules/bestaetigung/components/UnbestaetigtBoard.jsx", "file:src/modules/chat/components/DispoChatFaeden.jsx", "file:src/modules/chat/components/DispoPosteingang.jsx",
       "file:src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx", "file:src/modules/mitteilungen/MsgsView.jsx", "file:src/modules/mitteilungen/components/MitteilungenZentrale.jsx"],
-    appMontages: { 13065: "WhatsAppExport", 13501: "Antraege", 18213: "ShowroomView" }, funde: [], zahlFeld: [] },
+    appMontages: { 13065: "WhatsAppExport", 13501: "Antraege", 18213: "ShowroomView" }, funde: [ZF], zahlFeld: [`${APP}:13521`] /* 25.12 (K7), 106adf3a97e : « Stunden je Tag » (Kurzarbeit, Schlechtwetter) ; un SPAN, que `div.hint` n'atteint pas : mesuré rouge dans ① */ },
   { name: ".rf-verwaltung-speicher", regel: "verwaltung.js:109", jeton: "rf-verwaltung-speicher", montages: ["src/modules/dateien/SpeicherView.jsx:118"],   // 117 → 118 : une ligne de modB B06 (1d17790896) au-dessus
     starts: ["file:src/modules/dateien/SpeicherView.jsx"], funde: [], zahlFeld: [] },
   { name: ".rf-log.rf-log-uk", regel: "logistik.js:59", jeton: "rf-log-uk", montages: ["src/modules/unterkunft/components/UnterkunftBereich.jsx:290"],
@@ -216,9 +216,11 @@ const PP = n("div", "jt-tor rf-personal-root rf-personal-psa", [n("div", "kf-lt"
     n("div", "kf-item blau", [n("div", "fp-form", [lab("lbl", "Bestand", `${VB}:2806`), lab("lbl", "Mindestbestand", `${VB}:2808`)])])])]),   // :2797, :2798, :2805-:2808
   n("section", "sec", [kopf("BESTELLUNGEN"), n("div", "sec-b", [                         // :2844, :2858
     n("div", "kf-item blau", [n("div", "fp-form", [lab("lbl", "Menge *", `${VB}:2878`), lab("lbl", "Betrag (€)", `${VB}:2882`)])])])])])]);   // :2868, :2869, :2877-:2882
+const KOMM = n("div", "rf-komm", [n("section", "sec", [kopf("TERMIN"), n("div", "sec-b", [note("Termin (Probe)."), n("div", "fgrid", [n("label", "", ["Stunden je Tag", zf(`${APP}:13521`)])])])])]);   // 25.12 (K7) : App.jsx, Antraege, le formulaire « Termin eintragen »
 const WURZELN = [{ name: "rf-log-uk", baum: UK, sel: ".rf-log-uk", rahmen: /^1px dashed / }, { name: "rf-log-fg", baum: FGW, sel: ".rf-log-fg", rahmen: /^1px dashed / },
   { name: "personal-schulungen", baum: PS, sel: ".rf-personal-schulungen", rahmen: /^1px solid / }, { name: "personal-kosten", baum: PK, sel: ".rf-personal-kosten", rahmen: /^1px solid / },
-  { name: "personal-psa", baum: PP, sel: ".rf-personal-psa", rahmen: /^1px solid / }];
+  { name: "personal-psa", baum: PP, sel: ".rf-personal-psa", rahmen: /^1px solid / },
+  { name: "rf-komm", baum: KOMM, sel: ".rf-komm", rahmen: /^1px dashed / }];
 // Sondes HYPOTHÉTIQUES (information seulement, BANC_MESS) : ce que deviendrait une `div.hint.rot` posée sous chaque racine latente.
 const SONDE = (wo) => n("div", "hint rot", ["⚠ Sonde"], { sonde: wo });
 const SONDEN = [

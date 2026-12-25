@@ -113,7 +113,9 @@ describe("⑤ ce que l'habit lit dans une phrase", () => {
     expect(schrittWort(VERLAUF)).toBe(leichtText(VERLAUF)); expect(schrittWort(VERLAUF)).toBe("Das wird gespeichert"); expect(fs.readFileSync("src/lib/assistent/auftragKatalog.js", "utf8")).toContain(`"${VERLAUF}"`);
     for (const t of ["Deine Frage an das Büro senden; die Antwort steht unter Anträge", "Das wird gespeichert", "", null]) expect(schrittWort(t), String(t)).toBeNull();
     const befehl = { titel: "Frage an das Büro", wartetAufJa: true, pruefungen: [], auftrag: { id: "x", vorschau: ["Deine Frage senden", VERLAUF] }, entwurf: { art: "buero", zeilen: [] } }, html = r(h(AuftragKarte, { befehl, stand: "offen", onJa() {}, onNein() {} }));
-    expect([...html.match(/<ol class="jab-vorschau"[^>]*>(.*?)<\/ol>/)[1].matchAll(/<li>([^<]*)<\/li>/g)].map((m) => schrittWort(m[1]))).toEqual([null, "Das wird gespeichert"]);
+    expect([...html.match(/<ol class="jab-vorschau"[^>]*>(.*?)<\/ol>/)[1].matchAll(/<li>([^<]*)<\/li>/g)].map((m) => m[1])).toEqual(["Deine Frage senden"]);   // 24.12, e1e9db455f1 : à côté d'une vraie étape, « Das wird gespeichert » ne se montre plus
+    const nur = r(h(AuftragKarte, { befehl: { ...befehl, auftrag: { id: "x", vorschau: [VERLAUF] } }, stand: "offen", onJa() {}, onNein() {} }));
+    expect([...nur.match(/<ol class="jab-vorschau"[^>]*>(.*?)<\/ol>/)[1].matchAll(/<li>([^<]*)<\/li>/g)].map((m) => schrittWort(m[1])), "seule, elle reste").toEqual(["Das wird gespeichert"]);
   });
   it("l'icône d'un fait", () => {
     const F = { "07:00–15:00, Musterstadt Gbf, Sicherungsposten": "uhr", "Einstieg in die Fahrgemeinschaft: Lager Musterstadt, 07:00 Uhr": "auto", "Treffpunkt: Tor 2, 05:40 Uhr": "ort", "Mo., 28.12., Musterstadt Gbf": "tag", "38,5 Stunden diese Woche": "uhr", "Nachweis G25 läuft ab": "papier", "Mit Alba Testmann": "person", "Heute bist du mit Alba Testmann da.": "person", "Fahrt: Mit Alba Testmann": "auto", "Sag es bitte mit anderen Worten.": "punkt", "Alles da.": "punkt" };

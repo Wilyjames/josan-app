@@ -178,11 +178,12 @@ describe("⑥ câblage", () => {
   const lies = (p) => fs.readFileSync(path.join(RACINE, p), "utf8");
   // ACTE DE REGISTRE 17.11.2026 (décision M6) : la clé passe de « aus » à « an » dans les DEUX configs. L'assertion
   // « aus » devient l'assertion « an » (même forme, rien d'ôté), et la lecture du script doit maintenant dire « an ».
-  it.each(["wrangler.jsonc", "wrangler.staging.jsonc"])("%s : Worker devant /assets/* seul, binding ASSETS, clé « an » (acte 17.11), repli SPA gardé", (f) => {
+  it.each(["wrangler.jsonc", "wrangler.staging.jsonc"])("%s : Worker derrière les fichiers (seulement pour un fichier absent), binding ASSETS, clé « an » (acte 17.11), repli SPA gardé", (f) => {
     const t = lies(f);
     expect(t).toMatch(/"main":\s*"\.\/workers\/assets-tor\.js"/);
     expect(t).toMatch(/"binding":\s*"ASSETS"/);
-    expect(t).toMatch(/"run_worker_first":\s*\[\s*"\/assets\/\*"\s*\]/);
+    expect(t).not.toMatch(/"run_worker_first"/);   // 25.12.2026 : une demande par fichier vidait les 100 000 appels du jour (429, l'app ne s'ouvrait plus)
+    expect(fs.readFileSync(path.join(RACINE, "public/_headers"), "utf8")).toMatch(/^\/assets\/\*\n\s+Cache-Control: public, max-age=31536000, immutable/m);
     expect(t).toMatch(/"ASSETS_OHNE_LUECKE":\s*"an"/);
     expect(t).not.toMatch(/"ASSETS_OHNE_LUECKE":\s*"aus"/);
     expect((t.match(/"ASSETS_OHNE_LUECKE"/g) || []).length).toBe(1);

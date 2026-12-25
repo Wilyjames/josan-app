@@ -120,7 +120,7 @@ async function letztesLesen(o) {
 
 // ---- S5 24.12 : « Nimm Max morgen aus dem Plan », « Verschiebe Max morgen nach Kandel » (lib/assistent/planRaus1224.js) ----------
 const ANDERS = /\b(?:fahr\p{L}*|auto|bus|unterkunft|bett|zimmer|haus|wohnung|pension|gruppe|chat|verteiler|liste|aufgabe|antrag|urlaub|abwesenheit|krankmeldung|dokument|nachweis|termin|frist|nachricht)\b/iu;
-const RAUS = /^(?:bitte\s+)?(?:(?:nimm|hol\S*|trag\S*|plan\S*|setz\S*)\s.*\b(?:raus|heraus|aus|weg|aus\s+(?:dem|der)\s+(?:wochen)?(?:plan|schicht))|(?:streich|entfern|lösch)\S*\s.+)[.!\s]*$/iu;
+const RAUS = /^(?!.*\b(?:zugriff|zugang|rechte?|berechtigung)\b)(?:bitte\s+)?(?:(?:nimm|hol\S*|trag\S*|plan\S*|setz\S*)\s.*\b(?:raus|heraus|aus|weg|aus\s+(?:dem|der)\s+(?:wochen)?(?:plan|schicht))|(?:streich|entfern|lösch)\S*\s.+)[.!\s]*$/iu;
 const VERSETZE = /^(?:bitte\s+)?(?:verschieb|versetz|verleg|umsetz|setz|schieb|zieh|nimm|plan)\S*\s.*\b(?:nach|auf|zu[rm]?|in)\s+\S/iu, NACH = /\b(?:nach|auf|zu[rm]?|in)\s+(?!(?:heute|morgen|übermorgen|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|den|\d))(?=\S)/giu;
 const nurEiner = (s, welt) => !/\?\s*$/u.test(s) && !ANDERS.test(s) && ((p) => p.personen.length === 1 || (!p.personen.length && p.mehrdeutig.length > 0))(personenImSatz(s, maVon(welt)));
 const zielIn = (s, welt) => { const t = [...s.matchAll(NACH)].at(-1); return t ? orteImSatz(s.slice(t.index + t[0].length), welt) : []; };
@@ -143,7 +143,7 @@ const rausLesen = (was) => async (o) => {
 const MIT_SCHICHT = /^(?:bitte\s+)?(?:lege?|stelle?|füge?|trage?|mache?)\s(?:.*\s)?(?:eine|die|noch\s+eine|zusätzliche|weitere)\s+(?:\p{L}+\s+)?(?:nacht|früh|spät|tag)schicht(?=[\s,.!]|$)/iu;
 export const PL_GESTEN = Object.freeze([
   { id: "pl_versetze", titel: "Person im Plan versetzen", auftrag: "plan-schreiben", ansichten: ["plan"], recht: ["plan"], re: VERSETZE, passt: (s, welt) => nurEiner(s, welt) && !/\s(?:raus|heraus|aus|ein|weg)\s*[.!]*$/iu.test(s) && zielIn(s, welt).length === 1, lesen: rausLesen("versetze") },
-  { id: "pl_raus", titel: "Person aus dem Plan nehmen", auftrag: "plan-schreiben", ansichten: ["plan"], recht: ["plan"], re: RAUS, passt: (s, welt) => nurEiner(s.replace(/[.!\s]+$/u, ""), welt), lesen: rausLesen("raus") },
+  { id: "pl_raus", titel: "Person aus dem Plan nehmen", auftrag: "plan-schreiben", ansichten: ["plan"], recht: ["plan"], re: RAUS, passt: (s, welt) => !/\b(?:konto|zugang|zugriff|account|login|rollen?|rechte?|schreibrecht\S*)\b/iu.test(s) && nurEiner(s.replace(/[.!\s]+$/u, ""), welt), lesen: rausLesen("raus") },
   { id: "pl_schicht", titel: "Schicht auf derselben Zeile anlegen", auftrag: "plan-schreiben", ansichten: ["plan"], recht: ["plan"], re: MIT_SCHICHT, passt: (s, welt) => { const p = personenImSatz(s, maVon(welt)); return !/\?\s*$/u.test(s) && !p.personen.length && !p.mehrdeutig.length; }, lesen: schichtLesen },
   { id: "pl_letztes", titel: "Letzten Eintrag im Plan zurücknehmen", auftrag: "plan-schreiben", ansichten: ["plan"], recht: ["plan"], re: /^(?:bitte\s+)?(?:nimm|mache?|ziehe?)\s+(?:bitte\s+)?(?:den|die|das|deinen|deine)\s+letzten?\s+(?:plan-?\s?)?(?:vorschlag|einplanung|planung|eintrag|änderung|tausch|planvorschlag|planänderung)(?:\s+(?:im|aus\s+dem|vom)\s+(?:wochen)?plan)?\s+(?:wieder\s+)?(?:zurück|rückgängig)\s*[.!]*$/iu, lesen: letztesLesen },
 ]);
