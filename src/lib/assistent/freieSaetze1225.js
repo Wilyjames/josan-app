@@ -14,9 +14,18 @@ const SCHEIN = "krankmeldung|krankmeldungen|krankenschein|krankschreibung|gelbe[
 const FRAGT = "^ (?:und |aber |also |hey |servus )?(?:hat|ist|sind|haben|wurde|kam|war)\\b|\\?|\\boder (?:nicht|noch nicht|wieder nicht|doch nicht)\\b|\\bob\\b";
 const MONATSWORT = "januar|februar|marz|april|mai|juni|juli|august|september|oktober|november|dezember";
 const GERAET = "\\w*(?:lampen?|leuchten?|gitter|baken?|warngerate?|funkgerate?|signalhorn|signalhorner)", TANKEN = ["kraftstoff", "chefin", "master"], AUTOWORT = "(?:bus|kombi|kasten|kastenwagen|kleinwagen|transporter|sprinter) (?:\\d+|eins|zwei|drei|vier|funf|sechs|sieben|acht|neun|zehn|elf|zwolf)";
+const TEAM = "(?:mein|unser)\\w* (?:team|truppe|mannschaft|kolonne|leute|jungs)", LNWORT = "lns?|leistungsnachweis\\w*";
 const PERSON = "PERSON", KUNDE = "KUNDE", ORT = "ORT", HAUS = "HAUS";
 /** [Frage, Gruppen, nie, { nur : Profile, dazu : Wort für den Leser, statt : [weg, neu], frage : nie ein Auftrag, vor : auch vor den genauen Regeln, satz : dieser Satz statt der Frage }] */
 const ZEILEN = [
+  // S5 25.12 : mein Team, montags und freitags, der letzte und der doppelte LN, das LV (leser/team1225.js)
+  ["fg-f1", [TEAM, "welche\\w*|was fur|womit|kennzeichen", "autos?|wagen|bus|fahrzeuge?|kennzeichen|womit"], "tuv|werkstatt|frei|kosten", { nur: ["teamleiter", "einsatzleiter"], dazu: "team", vor: true, frage: true }],
+  ["plan-f8", [TEAM, "anwesenheit\\w*|anwesend|gefehlt|fehlzeiten|fehltage|fehlt|abwesend\\w*", "monat|woche|wochen|jahr|januar|februar|marz|april|mai|juni|juli|august|september|oktober|november|dezember"], "krank\\w*|auto|autos", { nur: ["teamleiter", "einsatzleiter"], dazu: "teamzeit", vor: true, frage: true }],
+  ["plan-f8", [TEAM, "vollstandig|komplett|vollzahlig|nicht da|alle da|fehlt|fehlen|abwesend|anwesend|anwesenheit"], "krank\\w*|auto|autos|material|unterschrift|lns?|leistungsnachweis\\w*|schein|nachweise?", { nur: ["teamleiter", "einsatzleiter"], dazu: "team", vor: true, frage: true }],
+  ["pers-f32", ["wer|welche|jemand", "montags?|freitags?", "fehlt|fehlen|gefehlt|krank|abwesend", "meisten|oft|ofter|oftesten|haufig|haufigsten|immer|standig|auffallig"], "PERSON", { nur: ["master", "chefin", "verwaltung", "lohn"], dazu: "mofr", vor: true, frage: true }],
+  ["ln-f4", ["wer", LNWORT, "letzten?|letzter|letztes|zuletzt", "geandert|bearbeitet|angefasst|gepruft|hochgeladen|eingereicht|abgelehnt|angenommen|verandert"], "rechnung\\w*", { nur: ["lnb", "chefin", "master", "teamleiter"], dazu: "letzter", vor: true, frage: true }],
+  ["ln-f4", [LNWORT, "doppelt|doppelte[nr]?|zweimal|dublette\\w*|duplikat\\w*"], "schicht buchen|losch\\w*|rechnung\\w*", { nur: ["lnb", "chefin", "master", "teamleiter"], dazu: "doppelt", vor: true, frage: true }],
+  ["pro-f14", ["lv|leistungsverzeichnis\\w*|lv positionen|positionen", "lv|leistungsverzeichnis\\w*", "positionen|position|steht|enthalt|drin"], "nachtrag|reicht|budget|knapp|ubrig|aufgebraucht|ausgeschopft|erschopft|verbraucht", { nur: ["projektmanager", "chefin", "master", "teamleiter", "einsatzleiter", "statistiker", "lnb", "lohn", "verwaltung"], dazu: "positionen", vor: true, frage: true }],
   ["plan-f44", ["arbeiten wir|wird gearbeitet|arbeitet ihr|haben wir offen", `${TAG}|januar|feiertag\\w*|weihnachten|silvester|neujahr`], "wer|wie viel\\w*|wieviel\\w*|wo |mit |kunden?|auftraggeber", { vor: true }],
   ["wi-f30", ["offene posten|offenen posten", "summe|euro|betrag|geld|rechnung\\w*"], "schicht\\w*|leute", { nur: ["statistiker", "chefin", "master", "lohn", "projektmanager"], vor: true }],
   // S1 25.12 (die Sätze aus dem Lauf durch die App) : Vergangenes, Stunden eines Kunden, Zahlung, Eingang, Kosten
