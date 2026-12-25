@@ -3232,7 +3232,7 @@
       "master"
      ],
      "gesteId": "app.josanTuerHandeln",
-     "geste": "src/legacy/App.jsx:6161",
+     "geste": "src/legacy/App.jsx:6171",
      "schirm": "src/legacy/App.jsx:6156",
      "rechtZeile": "src/legacy/App.jsx:4505",
      "ausloeser": {
@@ -3243,13 +3243,13 @@
        "art": "notification",
        "typ": "cloche au Mitarbeiter via la porte « sende » (mitArbzgTor)",
        "an": [],
-       "beleg": "src/legacy/App.jsx:6161"
+       "beleg": "src/legacy/App.jsx:6171"
       },
       {
        "art": "notification",
        "typ": "Glocke, nachdem Wily den Plan geschrieben hat",
        "an": [],
-       "beleg": "src/legacy/App.jsx:6164"
+       "beleg": "src/legacy/App.jsx:6174"
       }
      ],
      "quelle": "D1"
