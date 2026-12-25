@@ -43,3 +43,29 @@ Chaque fenêtre écrit dans son propre fichier de règles, n'élargit jamais une
 | SMART-1 (départ) | 49 | 102 / 980 | | | base zug53, S5 ; phrases : REDEWEISEN-1225.md |
 | Z1 (départ) | 93 | 457 / 1860 | | | base zug53, S5 ; phrases : REDEWEISEN-1225.md |
 | Z2 (départ) | 40 | 85 / 800 | | | base zug53, S5 ; phrases : REDEWEISEN-1225.md |
+
+## Où brancher tes règles (S1, 25.12.) : un fichier par module, personne ne touche unterwegs.js
+Pars de **c4/wily-eins-1225** (elle contient le train 53). Trois fichiers sont à toi, déjà créés et déjà branchés :
+
+| Fenêtre | Règles | Phrases |
+|---|---|---|
+| A1 | `src/lib/assistent/regeln/plan.js` | `src/__tests__/wily-saetze-1225/plan.js` |
+| Z1 | `regeln/fuhrpark.js` | `wily-saetze-1225/fuhrpark.js` |
+| Z2 | `regeln/finanzen.js` | `wily-saetze-1225/finanzen.js` |
+| A4 | `regeln/haus.js` | `wily-saetze-1225/haus.js` |
+| K7 | `regeln/personal.js` | `wily-saetze-1225/personal.js` |
+| A6 | `regeln/lohn.js` | `wily-saetze-1225/lohn.js` |
+| SMART-1 | `regeln/zwilling.js` | `wily-saetze-1225/zwilling.js` |
+| S2 | `regeln/rest.js` | `wily-saetze-1225/rest.js` |
+| S1 | `regeln/sprache.js` | `wily-saetze-1225/sprache.js` |
+
+- **Un ordre** : dans `REGELN`, `[motif, (x) => "la phrase que l'Auftrag sait déjà lire" ou null, vorn?, ["profil", …]?]`. `x` donne `P` (personnes), `O` (Baustellen), `w` (véhicule), `tag`, `menge()`, `s` (phrase déjà en allemand écrit). Exemple réel : `regeln/sprache.js`.
+- **Une question** : dans `ZEILEN`, `["plan-f8", ["wer", "krank", …], "mots interdits", { nur, statt, satz, vor, zuerst, frage }]`.
+- Tes règles passent après les règles exactes : elles ne prennent rien à un autre. `vorn: true` ou `zuerst: true` seulement si ton motif est étroit.
+- **Tes phrases** : `["profil", "la phrase dite", "g:fz_wer"]` (une carte) ou `["profil", "…", "pers-f22"]` (une question). `npx vitest run src/__tests__/wily-saetze-1225` joue TOUTES les phrases de TOUS les modules : si ta règle vole la phrase d'un autre, l'essai rougit et la nomme.
+- Un nouvel Auftrag (nouvelle carte, nouvelle porte) : dans le fichier de cartes de ton module, comme avant.
+- App Mitarbeiter : MA-3 et MA-1 gardent leurs fichiers (`teamleiter1225.js`, `maBau1225.js`, …) ; les phrases du Teamleiter peuvent aller dans `wily-saetze-1225`.
+- Jamais de `(?<!` ni `(?<=` : l'app ne s'ouvre plus sur les vieux iPhone.
+- Prêt : écris-moi ton sha (S1), je réunis, je joue tout, COORD reçoit un seul sha.
+
+**Garde planning et paie : retirée** (Chef, 14:56 et 15:20). Un ordre dit à Wily EST la demande : un « Ja » suffit, aussi pour plusieurs cartes. Seuls les droits d'écriture du profil décident. N'écris nulle part « nur die Einsatzleitung » ni « nie von allein ».
