@@ -387,12 +387,17 @@
    ]
   },
   "src/modules/ln/lnStruktur.js": {
-   "lignes": 279,
+   "lignes": 284,
    "tranches": [
     [
      1,
      279,
      "Nouvelle structure LN sous ln:struktur_1203 (AUS) : cinq zones (Zu prüfen, Fehlend, Abrechnung, Woche, Archiv), correspondance des onglets d'hier (segAn, SEG_ZONE), kopfZahlen (pruefen, fehlend, abrechnung, woche), zuPruefenFile dédoublonnée par fichier/box/id (cartes eingereicht ou « Entscheidung fehlt », envois de MA de la semaine, Eingang du Postfach), nachBaustelle, ausDateien/ohneDateien, kopfSchritt (prochain pas : pruefen puis fehlend), erledigtWerWann, tankbelegeTeilen (offen / vorschlaege machine non libérés / erledigt). Pur : c'est la FILE que le jumeau pourrait lire comme événement « à décider ». · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. 24.12 (Z5) : istEntschieden et entscheidungsRec : un jour accepté par la carte entière (durchBox) est tranché ; ses pièces ne reviennent plus par l'Eingang du Postfach. Pur."
+    ],
+    [
+     280,
+     284,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : Six zones : « Ausgabe · Rückgabe » a son entrée, « offen » et « zeitraum » leurs onglets ; zielSeg garde le chemin des liens vers la file neuve ; kopfZahlen compte ausgabe. Pur."
     ]
    ]
   },
