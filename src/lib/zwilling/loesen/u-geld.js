@@ -34,7 +34,7 @@ export const LOESUNGEN = Object.freeze([
   { ...RECHNUNG, id: "rechnung-nummer", kurz: "Nummer eintragen", ursache: "rechnung", haupt: false, einzeln: true, porte: GELD_TUER.NUMMER, eingabe: [{ id: "nr", art: "text", wort: "Rechnungsnummer" }, { id: "woche", art: "wahl", wort: "Woche", quelle: GELD_TUER.WOCHEN }],
     knopf: () => "Rechnungsnummer eintragen", wirkung: () => "Trägt die Nummer bei der gewählten Woche ein, oder bei allen offenen Wochen dieser Baustelle.",
     args: (dinge, { eingabe = "" } = {}) => ({ dinge: ids(dinge), nr: txt(eingabe && typeof eingabe === "object" ? eingabe.nr : eingabe), woche: txt(eingabe && eingabe.woche) }) },
-  { ...RECHNUNG, id: "rechnung-nachweise", kurz: "Nachweise anfordern", recht: ["ln", "ln_anforderung"], passt: nurArt("ergebnis", "bau", "baustelle", "projekt"), ursache: "rechnung", haupt: false, einzeln: true, porte: GELD_TUER.NACHWEISE,
+  { ...RECHNUNG, id: "rechnung-nachweise", kurz: "Nachweise anfordern", recht: ["ln", "ln_anforderung"], passt: nurArt("ergebnis", "bau", "baustelle", "projekt"), ursache: "rechnung", haupt: false, einzeln: true, kann: "geldNachweiseKann", porte: GELD_TUER.NACHWEISE,
     knopf: () => "Fehlende Leistungsnachweise anfordern", wirkung: () => "Ohne angenommenen Leistungsnachweis gibt es keine Rechnung. Die Verantwortlichen vor Ort bekommen eine Nachricht aufs Telefon, jede Person höchstens eine.",
     args: (dinge) => ({ dinge: ids(dinge) }) },
   // --- Zahlung offen
