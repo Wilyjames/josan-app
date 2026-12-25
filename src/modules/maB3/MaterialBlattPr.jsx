@@ -1,6 +1,7 @@
 // AUTO — conversion brute de maquettes/ma-mitarbeiter-app.html (coord/uebergabe),
 // feuille « mtPr » (onglet material), 390×844, par scripts/maquette/blatt-zu-jsx.cjs.
 // NE PAS ÉDITER À LA MAIN : relancer le script. Les données réelles se branchent ailleurs.
+import { artikelNameOder, mengeOder } from "../material/materialName.js";
 export default function MaterialBlattPr({ offen = [], entschieden = [], artikelVon = () => null, berlinZeit = (t) => String(t || ""), onArt, onJump, onClose }) {
   return (
     <>
@@ -43,7 +44,7 @@ export default function MaterialBlattPr({ offen = [], entschieden = [], artikelV
                 </span>
                 <span className="mx-tx">
                   <b>
-                    {(a ? a.name : x.artikelId) + " · " + x.menge + " " + ((a && a.einheit) || "Stück")}
+                    {artikelNameOder(a, x.artikelId) + " · " + mengeOder(x.menge, a && a.einheit)}
                   </b>
                   <small>
                     {berlinZeit(x.ts) + " · " + (x.baustelle || "—") }
@@ -71,7 +72,7 @@ export default function MaterialBlattPr({ offen = [], entschieden = [], artikelV
                 </span>
                 <span className="mx-tx">
                   <b>
-                    {(a ? a.name : x.artikelId) + " · " + x.menge + " " + ((a && a.einheit) || "Stück")}
+                    {artikelNameOder(a, x.artikelId) + " · " + mengeOder(x.menge, a && a.einheit)}
                   </b>
                   <small>
                     {berlinZeit(x.ts) + " · " + (x.baustelle || "—") + (x.pruefNotiz ? " · " + x.pruefNotiz : "")}

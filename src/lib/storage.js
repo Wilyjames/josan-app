@@ -521,7 +521,7 @@ export async function sGetStand(rohKey,fb){const aus={gefallen:null};const wert=
 export const EINZELN_PARALLEL=6;export async function sGetViele(rohKeys,fb){
   const roh=[...new Set((Array.isArray(rohKeys)?rohKeys:[]).filter(k=>typeof k==="string"&&k))];
   const aus={};
-  const einzeln=async(liste)=>{const q=[...liste];const lauf=async()=>{while(q.length){const k=q.shift();aus[k]=await sGet(k,fb);}};await Promise.all(Array.from({length:Math.min(EINZELN_PARALLEL,q.length)},lauf));return aus;};   // AUDIT-FONCTIONS 09.11 (Lesefehler chat:* ≈60, Administrator au téléphone) : un lot tombé repart en FILE de EINZELN_PARALLEL, plus en 60 lectures d'un coup
+  const einzeln=async(liste)=>{const q=[...liste];const lauf=async()=>{while(q.length){const k=q.shift();aus[k]=await sGet(k,fb);}};await Promise.all(Array.from({length:Math.min(typeof window!=="undefined"&&window.storage&&window.storage.sammelt===true?q.length:EINZELN_PARALLEL,q.length)},lauf));return aus;};   // HOTFIX 25.12 : sammelt der Speicher unten (data/leseSammler.js), starten alle zusammen und reisen in einer Anfrage · AUDIT-FONCTIONS 09.11 (Lesefehler chat:* ≈60, Administrator au téléphone) : un lot tombé repart en FILE de EINZELN_PARALLEL, plus en 60 lectures d'un coup
   if(!roh.length)return aus;werteKontoAngleichen();const gen=kontoGen;
   if(DEMO||!istTeamModus()||typeof window.storage.getViele!=="function"||ohneNetzJetzt())return einzeln(roh);   // revue 11.11 (P020-F5) : hors ligne, chaque clef sert son miroir tout de suite (sGet), sans attendre les réessais du réseau
   spiegelAltlastenEntfernen();

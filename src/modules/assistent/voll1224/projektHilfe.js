@@ -47,6 +47,7 @@ export const mitOrt = (z, o) => { const gesagt = orteImSatz(o.satz, o.welt)[0]; 
 export function einProjekt(satz, projekte, bsp) {
   const r = projektFinden(satz, projekte); if (r.projekt) return r;
   if (r.mehrere.length) return { halt: `Mehrere Projekte passen. Nenn bitte die Nummer. ${bsp}`, zeilen: [["Passt", kurz(r.mehrere.map(projektZeile))]] };
+  const nr = /(?:^|[^\p{L}\d])(A-\d{3,6})(?!\d)/iu.exec(txt(satz)); if (nr && projekte.length) return { halt: `Den Auftrag ${nr[1].toUpperCase()} finde ich in keinem Projekt. ${bsp}`, zeilen: [["Projekte", kurz(projekte.map(projektZeile))]] };   // A5 25.12 : die Nummer war gesagt, es gibt sie nur nicht
   return { halt: `Wily braucht das Projekt, so geschrieben wie in der App. ${bsp}`, zeilen: projekte.length ? [["Projekte", kurz(projekte.map(projektName))]] : [["Projekte", "noch keins in der App"]] };
 }
 

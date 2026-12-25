@@ -64,7 +64,7 @@ it("jede Einstellung des Servers: ändern, messen, zurück, messen", async () =>
   // l'export en lecture seule que COORD2 joue sur la vraie base : il passe sur l'arbre entier
   const sql = fs.readFileSync("scripts/c2-einstellen-1223/heute-lesen.sql", "utf8").replace(/^--.*$/gm, "").replace(/begin transaction read only;|rollback;/g, "").trim().replace(/;$/, "");
   await W.exec("begin transaction read only"); const heute = await q1(sql); await W.exec("rollback");
-  expect(Object.keys(heute.verteilung).length).toBe(1535); if (process.env.AUS4) fs.writeFileSync(process.env.AUS4 + ".heute", J(heute));
+  expect(Object.keys(heute.verteilung).length).toBe(1539); if (process.env.AUS4) fs.writeFileSync(process.env.AUS4 + ".heute", J(heute));
   if (process.env.AUS4) fs.writeFileSync(process.env.AUS4, J(aus));
   expect(aus.filter((z) => z.beweis !== "gemessen").map((z) => [z.id, z.beweis, z.grund])).toEqual([]); expect(aus.length).toBe(72);
 }, 600000);

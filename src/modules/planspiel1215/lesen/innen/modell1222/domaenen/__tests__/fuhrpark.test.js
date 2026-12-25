@@ -58,6 +58,9 @@ describe("Fuhrpark — l'état réel de chaque véhicule", () => {
     expect(gesten(finde(m({ protokolle: [] }), "fahrzeug:1"))[0]).toBe("fuhrpark.protokollAufnehmen");
     expect(finde(m({ protokolle: [{ id: "p", art: "rueckgabe", fahrzeugId: "1", maId: "m1", ts: "2026-12-01T08:00:00Z" }] }), "fahrzeug:1").zustand).toBe("offen");
     expect(finde(m({ versicherungen: [{ id: "v", fahrzeugId: "1", bis: "2026-12-01" }] }), "fahrzeug:1").grund).toMatch(/Versicherung/);
+    // die Frist gehört zum Grund : wer heute damit fährt, muss heute handeln ; ein Auto ohne Fahrer trägt das Ende der Police. Nie das TÜV-Datum (25.12.2026)
+    expect(finde(m({ versicherungen: [{ id: "v", fahrzeugId: "1", bis: "2026-12-01" }] }), "fahrzeug:1").frist).toMatch(/22\.12\.2026|2026-12-22/); expect(finde(m({ versicherungen: [{ id: "v", fahrzeugId: "2", bis: "2026-12-01" }] }), "fahrzeug:2").frist).toMatch(/01\.12\.2026|2026-12-01/);
+    expect(finde(m({ fuehrerscheine: {} }), "fahrzeug:1").frist).toMatch(/22\.12\.2026|2026-12-22/);
   });
   it("une panne avance d'un pas à la fois ; à la Leitung, seule la Leitung décide", () => {
     const pa = (s, o, karte) => finde(m({ ereignisse: [{ id: "e1", typ: "panne", fahrzeugId: "3", panneStatus: s, createdAt: "2026-12-19T08:00:00Z", meldungMaId: "m2", beschreibung: "geheim", kosten: 5 }, { id: "b", typ: "bussgeld", fahrzeugId: "1" }] }, karte === undefined ? {} : { karte }, o), "panne:e1");

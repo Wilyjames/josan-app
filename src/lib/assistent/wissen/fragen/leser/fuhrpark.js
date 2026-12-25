@@ -36,6 +36,7 @@ export const FUHRPARK = {
         else { const s = fahrerSpannen(x, v, z); nicht.push({ v, warum: `bei ${[...new Set(s.map((a) => nameVon(x, a.id)))].join(", ")}` }); }
       }
       if (!alle.length) return satz("Im Fuhrpark ist kein Fahrzeug angelegt.", [], { ziel });
+      if (!x.f.fahrzeug && frei.length && frei.length < 4 && !/wie ?viele?|insgesamt|überhaupt|anzahl/iu.test(txt(x.f.roh))) return satz(`${z.wort}: ${frei.map(fzName).join(" und ")} ${frei.length === 1 ? "ist" : "sind"} frei, die anderen ${alle.length - frei.length} nicht.`, nicht.map((n) => ({ text: `${fzName(n.v)}: ${n.warum}`, ziel })), { ziel, max: 20 });   // S2 25.12 : das Fahrzeug zuerst, nicht die Zahl
       return satz(x.f.fahrzeug && alle.length === 1 ? `${z.wort}: ${fzName(alle[0])} ist ${frei.length ? "frei" : `nicht frei (${nicht[0].warum})`}.` : `${z.wort}: ${frei.length ? zahlWort(frei.length, "Fahrzeug ist", "Fahrzeuge sind") : "Kein Fahrzeug ist"} frei${/wie ?viele?|insgesamt|überhaupt|anzahl/iu.test(txt(x.f.roh)) ? `. Insgesamt sind es ${alle.length}, davon ${nicht.filter((n) => /^bei /.test(n.warum)).length} vergeben und ${nicht.filter((n) => !/^bei /.test(n.warum)).length} nicht nutzbar` : ""}.`,
         x.f.fahrzeug ? [] : [...frei.map((v) => ({ text: `Frei: ${fzName(v)}`, ziel })), ...nicht.map((n) => ({ text: `Nicht frei: ${fzName(n.v)}, ${n.warum}`, ziel }))], { ziel, max: 20 });
     },
@@ -108,7 +109,7 @@ export const FUHRPARK = {
     leser(x) {
       const z = zeitraum(x.f, /unterwegs|^ohne\b/.test(x.f.text) ? "tag" : "woche"), ziel = { view: "fzzuord" }, alle = wagen(x).filter((v) => v.status !== "stillgelegt"), je = alle.map((v) => ({ v, s: fahrerSpannen(x, v, z).filter((s) => istPerson(x, nameVon(x, s.id), s.id)) }));
       const mit = je.filter((e) => e.s.length), text = (e) => e.s.map((s) => `${nameVon(x, s.id)}${s.von === z.von && s.bis === z.bis ? "" : ` (${spanne(s.von, s.bis)})`}`).join(", ");
-      if (x.f.fahrzeug && alle.length === 1) return satz(`${z.wort}: ${mit.length ? `${fzName(alle[0])} fährt mit ${text(mit[0])}.` : `${fzName(alle[0])} ist niemandem zugeordnet.`}`, [], { ziel });
+      if (x.f.fahrzeug && alle.length === 1) return satz(`${z.wort}: ${mit.length ? `${fzName(alle[0])} fährt mit ${text(mit[0])}.` : `${fzName(alle[0])} hat niemand${["werkstatt", "stillgelegt"].includes(alle[0].status) ? `, es ist ${alle[0].status === "werkstatt" ? "in der Werkstatt" : "stillgelegt"}` : ", es ist niemandem zugeordnet"}.`}`, [], { ziel });
       if (x.f.person) return satz(mit.length ? `${z.wort}: ${x.f.person} fährt ${mit.map((e) => fzName(e.v)).join(", ")}.` : `${z.wort}: ${x.f.person} hat kein Fahrzeug.`, mit.filter((e) => e.s.some((s) => s.von !== z.von || s.bis !== z.bis)).map((e) => ({ text: `${fzName(e.v)}: ${text(e)}`, ziel })), { ziel });
       if (/^kaum\b/.test(x.f.text)) {   // « Welches Auto wird kaum benutzt? » : les jours avec un conducteur attribué, sur quatre semaines ; l'app ne mesure pas les trajets
         const von = plusTage(x.heute, -27), l = alle.map((v) => { let n = 0; for (let t = von; t <= x.heute; t = plusTage(t, 1)) if (fahrerAm(x, v, t)) n++; return { v, n }; }).sort((a, b) => a.n - b.n || fzName(a.v).localeCompare(fzName(b.v)));

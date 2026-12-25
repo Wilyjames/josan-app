@@ -38,7 +38,7 @@ const norm = (s) => txt(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""
 export function wasKommtFrage(text) {
   const t = norm(text);
   if (!t) return false;
-  return /\bwas kommt\b|\bwas steht (diese woche |jetzt )?an\b|\bfristen\b.*\b(woche|7 tage)\b|\b(woche|7 tage)\b.*\bfristen\b/.test(t);
+  return /\bwas kommt\b|\bwas steht (diese woche |jetzt )?an\b|\bfristen\b.*\b(woche|7 tage)\b|\b(woche|7 tage)\b.*\bfristen\b|\bwelche termine (?:habe ich|haben wir|stehen|gibt es)\b(?!.*\b(?:werkstatt|tuv|tüv|fahrzeug|auto|audit|kunde|projekt)\w*)/.test(t);
 }
 
 const ISO = /^\d{4}-\d{2}-\d{2}/;
