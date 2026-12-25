@@ -117,7 +117,7 @@ function lage(t, hat, an, { wen, tag }) {
 export function masterBau(roh, { namen = [] } = {}) {
   const t = String(roh || "").trim().replace(/[\s.!?]+$/u, "").replace(/\bwat\b/giu, "was").replace(/\bn(?:i|ü)ch\b/giu, "nicht").replace(/\bdarf'n\b/giu, "darf"), hat = (x) => R(x).test(t); if (!t || t.length > 200) return null;
   const wer = namen.find((n) => n && n.split(/\s+/u).some((w) => w.length > 2 && namen.filter((x) => String(x).split(/\s+/u).includes(w)).length === 1 && new RegExp(`(?:^|\\s)${w.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&")}(?![\\p{L}])`, "iu").test(t)));
-  if (wer && hat("^was\\s+(?:darf|kann)\\b.*\\b(?:sehen|sehn|machen|ändern|öffnen|lesen)$")) return `Welche Rechte hat ${wer}?`;
+  if (wer && hat("^was\\s+(?:darf|kann)\\b.*(?:\\b|\\B(?=[äöüÄÖÜ]))(?:sehen|sehn|machen|ändern|öffnen|lesen)$")) return `Welche Rechte hat ${wer}?`;
   if (hat("^(?:wer|ob\\s+wer)\\b.*\\bnicht\\s+(?:rin|rein|einloggen|anmelden|hinein)\\b") || hat("^wer\\b.*\\b(?:ausgesperrt|abgeschaltet)\\b")) return "Welche Zugänge sind gesperrt?";
   if (hat("\\b(?:alte\\w*|veraltete\\w*|neue\\w*|aktuelle\\w*|welche)\\s+(?:app-?)?version\\b") && hat("\\b(?:wer|jemand|handy|telefon|gerät\\w*|app)\\b")) return { kopf: "Welche Version auf welchem Telefon läuft, steht nicht in der App." };
   if (hat("\\bexport(?:iert|e|en)?\\b") && hat("^(?:wer|zeig\\w*|wie\\s+oft|wann)\\b") && hat("\\b(?:wer|wie\\s+oft)\\b")) return { kopf: "Wer etwas ausgegeben hat, steht im Verlauf, mit Name und Uhrzeit. Zählen kann ich es hier nicht.", frage: "Was möchtest du?", chips: [chip("Verlauf öffnen", "Öffne den Verlauf")] };
