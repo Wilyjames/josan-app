@@ -25,7 +25,7 @@ const kurz = (l, n = 5) => (l.length > n ? `${l.slice(0, n).join(" · ")} · und
 // ---- 1. un document qui manque --------------------------------------------------
 /** Le type nommé : le nom entier, sinon un mot qu'un seul type porte. */
 function typIm(satz, typen) {
-  const s = ` ${klein(satz).replace(/[^\p{L}\d]+/gu, " ")} `; const n = (t) => ` ${klein(t.name).replace(/[^\p{L}\d]+/gu, " ").trim()} `; const da = typen.filter((t) => t && txt(t.name));
+  const s = ` ${klein(satz).replace(/[^\p{L}\d]+/gu, " ")} `; const n = (t) => ` ${klein(t.name).replace(/\s*\([^)]*\)/gu, " ").replace(/[^\p{L}\d]+/gu, " ").trim()} `; const da = typen.filter((t) => t && txt(t.name));
   const ganz = da.filter((t) => s.includes(n(t))).sort((a, b) => b.name.length - a.name.length)[0]; if (ganz) return ganz;
   const l = da.filter((t) => n(t).trim().split(" ").some((w) => w.length >= 5 && s.includes(` ${w} `) && da.filter((x) => n(x).includes(` ${w} `)).length === 1)); if (l.length === 1) return l[0];
   // Z0 24.12 : « Cleos Ausweis » : le mot court qui finit le nom d'UN seul type (« Ausweis » → « Personalausweis ») ; deux types possibles : rien n'est deviné.
@@ -127,7 +127,7 @@ export const GESTEN_MEHR = Object.freeze([
     passt: (s, welt) => { const v = welt && welt.wissen && welt.wissen.r_verwaltung; return !/\balle[nrs]?\b|\bleistungsnachweis|\blns?\b|\bunterschrift/iu.test(s) && (/\b(?:dokumente?s?|unterlagen?|nachweise?|\p{L}*ausweis(?:e|es)?|\p{L}*bescheinigung(?:en)?|\p{L}*zeugnis(?:se|ses)?)\b/iu.test(s) || !!(v && Array.isArray(v.dokumentTypen) && (typIm(s, v.dokumentTypen) || typenMitEnde(s, v.dokumentTypen).length))); }, lesen: mitQuelle("r_verwaltung", dokumentLesen) },   // Z0 24.12 : « Cleos Ausweis » ; ordre du Chef 16:19 : la source pas encore chargée se lit ici
   { id: "ablehnen", titel: "Aufgabe ablehnen", auftrag: "aufgabe-zuweisen", ansichten: ["todos"], re: /^(?:bitte\s+)?lehn\S*\s+(?:die\s+|eine\s+)?aufgabe\b/iu, lesen: ablehnenLesen },
   { id: "termin", titel: "Werkstatt-Termin anlegen", auftrag: "fahrzeug-zuweisen", ansichten: ["fzwartung"], recht: ["fuhrpark"], re: /^(?:bitte\s+)?(?:leg|trag|mach|plan|bring)\S*\b.*(?:werkstatt|wartung|inspektion|\btüv)/iu, passt: (s) => !/€|\beuro\b|kosten/iu.test(s), lesen: terminLesen },
-  { id: "abweichung", titel: "Abweichung erfassen", auftrag: "aufgabe-zuweisen", ansichten: ["abweichungen"], recht: ["nichtkonformitaet_melden"], re: /^(?:bitte\s+)?(?:erfass|meld|trag|leg)\S*\b.*\babweichung/iu, lesen: abweichungLesen },
+  { id: "abweichung", titel: "Abweichung erfassen", auftrag: "aufgabe-zuweisen", ansichten: ["abweichungen"], recht: ["nichtkonformitaet_melden"], re: /^(?:bitte\s+)?(?:erfass|meld|trag|leg)\S*\b.*\babweichung/iu, passt: (s) => !/ma(?:ß|ss)nahme/iu.test(s.split(":")[0]), lesen: abweichungLesen },
   { id: "tank", titel: "Tankanfrage vorbereiten", stufe: ZEIGEN, auftrag: "oeffnen", ansichten: ["fuel"], recht: ["kraftstoff"], re: /^(?:bitte\s+)?bereite\b.*\b(?:tank)?anfrage/iu, passt: (s, welt, k) => /tankanfrage/iu.test(s) || (!!k && k.drole === "kraftstoff" && /\bentscheidung\b/iu.test(s)), lesen: mitQuelle("r_kraftstoff", tankLesen) },
   { id: "nichterhalten", titel: "Meldung zum Material erledigen", auftrag: "aufgabe-zuweisen", ansichten: ["material"], recht: ["material"], re: /^(?:bitte\s+)?bearbeite\b.*\bmeldung\b.*\bmaterial/iu, lesen: nichtErhalten },
 ]);
