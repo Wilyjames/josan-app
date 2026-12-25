@@ -36,7 +36,7 @@ import { darfLohn, rechtEntzogenText } from "../rechte.js"; import { abzugSperre
 // 04.09.2026 — RÈGLE (1) DE PROPRIETAIRE : couper un salaire est l'acte le plus
 // direct de tout l'écran, et il partait au premier clic — `frage` n'était même
 // pas importé dans ce fichier (audit A1-4 et A1-5).
-import { auditFix1208An } from "../auditFix1208.js"; import { frage } from "../../../lib/frage.js"; import { abzugBestaetigenMitAusweg } from "../abzugFolgeMonat.js"; import FuhrparkAbzuegeTeil from "./FuhrparkAbzuegeTeil.jsx"; import PfaendungTeil from "./PfaendungTeil.jsx"; import { pfaendungAn, pfaendungRepository, PFAENDUNG_QK } from "../pfaendung.js"; import ZuVielAbgezogenTeil from "./ZuVielAbgezogenTeil.jsx"; import { erstattetSumme, erstattungen } from "../../kraftstoff/erstattung1224.js";   // T07
+import { auditFix1208An } from "../auditFix1208.js"; import { frage } from "../../../lib/frage.js"; import { FolgenLohnTor } from "../../zwillingFolgen/FolgenTor.jsx"; import { abzugBestaetigenMitAusweg } from "../abzugFolgeMonat.js"; import FuhrparkAbzuegeTeil from "./FuhrparkAbzuegeTeil.jsx"; import PfaendungTeil from "./PfaendungTeil.jsx"; import { pfaendungAn, pfaendungRepository, PFAENDUNG_QK } from "../pfaendung.js"; import ZuVielAbgezogenTeil from "./ZuVielAbgezogenTeil.jsx"; import { erstattetSumme, erstattungen } from "../../kraftstoff/erstattung1224.js";   // T07
 
 const STATUS_CHIP = {
   vorgeschlagen: { klasse: "amber", ic: "⏳", label: "Wartet auf Entscheidung" },
@@ -49,7 +49,7 @@ const STATUS_CHIP = {
   storniert: { klasse: "blau", ic: "↩", label: "Zurückgenommen" },
 };
 
-function AbzugZeile({ l, bestaetigen, ablehnen, stornieren, darfZurueck, darfAbzug = true,
+function AbzugZeile({ l, drole = null, bestaetigen, ablehnen, stornieren, darfZurueck, darfAbzug = true,
   rechtText = "", toast }) {
   const [busy, setBusy] = useState(false);
   const [ablOffen, setAblOffen] = useState(false);
@@ -82,7 +82,7 @@ function AbzugZeile({ l, bestaetigen, ablehnen, stornieren, darfZurueck, darfAbz
     const ja = await frage({
       titel: tt("Abzug vom Lohn bestätigen?"),
       text: `${l.maName || l.maId} · ${euro(l.betrag)} · ${l.grund || "—"}`,
-      details: auditFix1208An() && l.monat ? `${tt("Der Betrag wird mit dem Lohn")} ${anzeigeDatum(l.monat)} ${tt("abgezogen (ist dieser Lohn schon freigegeben oder der Monat abgeschlossen: im nächsten offenen Monat) und das Kraftstoff-Konto des Mitarbeiters auf null gesetzt. Der Mitarbeiter wird benachrichtigt.")}` : tt("Der Betrag wird vom nächsten Lohn abgezogen und das Kraftstoff-Konto des Mitarbeiters auf null gesetzt. Der Mitarbeiter wird benachrichtigt."),   // M3 08.12 (audit n°30, lohn:audit_fix_1208) : la retenue va dans le Lohn de SON mois (l.monat), pas « le prochain »
+      details: <>{auditFix1208An() && l.monat ? `${tt("Der Betrag wird mit dem Lohn")} ${anzeigeDatum(l.monat)} ${tt("abgezogen (ist dieser Lohn schon freigegeben oder der Monat abgeschlossen: im nächsten offenen Monat) und das Kraftstoff-Konto des Mitarbeiters auf null gesetzt. Der Mitarbeiter wird benachrichtigt.")}` : tt("Der Betrag wird vom nächsten Lohn abgezogen und das Kraftstoff-Konto des Mitarbeiters auf null gesetzt. Der Mitarbeiter wird benachrichtigt.")}<FolgenLohnTor geste="auszahlung" drole={drole} daten={{ maId: l.maId, name: l.maName || "", betrag: l.betrag, monat: l.monat || "" }} /></>,   // M3 08.12 (audit n°30, lohn:audit_fix_1208) : la retenue va dans le Lohn de SON mois (l.monat), pas « le prochain »
       gefahr: true,
       okLabel: tt("Abzug bestätigen"),
     });
@@ -349,11 +349,11 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
     const ja = await frage({
       titel: tt("Vom Lohn abziehen?"),
       text: `${a.name || a.maId || "—"} · ${euro(teil == null ? offenerRest(a) : teil)}`,
-      details: [
+      details: (zu) => <>{[
         tt("Der Betrag wird beim Gehalt am 15. einbehalten. Der Mitarbeiter wird benachrichtigt."),
         teil == null ? "" : `${tt("Teilbetrag von")} ${euro(a.betrag)} — ${tt("der Rest bleibt offen.")}`,
         extra.aenderungsGrund ? `${tt("Grund der Abweichung")}: „${extra.aenderungsGrund}“` : "",
-      ].filter(Boolean).join("\n"),
+      ].filter(Boolean).join("\n")}<FolgenLohnTor geste="auszahlung" drole={drole} onBesser={(s) => { setTeilFuer(a.id); setTeilBetrag(String(s.neu.betrag)); setTeilGrund(""); zu(); }} daten={{ maId: a.mitarbeiterId || "", name: a.name || "", betrag: teil == null ? offenerRest(a) : teil, teilbar: teil == null, monat: a.abzugFaellig || abzugFaelligkeit(a.entschiedenAm || a.updatedAt || a.createdAt) || "" }} /></>,
       gefahr: true,
       okLabel: tt("Abziehen"),
     });
@@ -558,6 +558,7 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
                             {tt("Grund der Abweichung (Pflicht)")}
                             <textarea className="inp ta" rows={3}
                               value={teilGrund} onChange={(e) => setTeilGrund(e.target.value)} /></label>
+                          {+teilBetrag > 0 && <FolgenLohnTor geste="auszahlung" drole={drole} onBesser={(s) => setTeilBetrag(String(s.neu.betrag))} daten={{ maId: a.mitarbeiterId || "", name: a.name || "", betrag: +teilBetrag, teilbar: true, monat: a.abzugFaellig || abzugFaelligkeit(a.entschiedenAm || a.updatedAt || a.createdAt) || "" }} />}
                           <button className="btn-prim sm" disabled={busyId === a.id || !(+teilBetrag > 0) || !clean(teilGrund)} title={!(+teilBetrag > 0) ? tt("Betrag angeben") : !clean(teilGrund) ? tt("Grund ist Pflicht") : ""}
                             onClick={() => abziehen(a, { betrag: teilBetrag, aenderungsGrund: teilGrund })}>
                             ✂ {tt("abziehen")}</button>
@@ -642,7 +643,7 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
           <div className="hint lohn-leer">{tt("Kein Abzug vorgeschlagen.")}</div>}
         {/* Bloc 11 : recherche globale par Mitarbeiter. */}
         {az.liste.filter((l) => !suche || String(l.maName || l.name || "").toLowerCase().includes(String(suche).toLowerCase())).map((l) => (
-          <AbzugZeile key={l.id} l={l} bestaetigen={az.bestaetigen} ablehnen={az.ablehnen}
+          <AbzugZeile key={l.id} l={l} drole={drole} bestaetigen={az.bestaetigen} ablehnen={az.ablehnen}
             stornieren={(args) => az.stornieren({ ...args, schreibRechte })}
             darfZurueck={darfZurueck} darfAbzug={darfAbzug} rechtText={rechtText} toast={toast} />
         ))}

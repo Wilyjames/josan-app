@@ -199,7 +199,7 @@
    "wo": [
     "src/modules/zwillingRegler/eineSeite/EineSeite.jsx:95",
     "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:270",
-    "src/modules/zwillingRegler/etape7/stand.js:68",
+    "src/modules/zwillingRegler/etape7/stand.js:69",
     "src/modules/zwillingRegler/reglerPremium/ZielDetailPremium.jsx:76"
    ]
   },
@@ -302,7 +302,7 @@
    "aktiv": true,
    "wo": [
     "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:431",
-    "src/modules/zwillingRegler/etape7/stand.js:73",
+    "src/modules/zwillingRegler/etape7/stand.js:81",
     "src/modules/zwillingRegler/reglerPremium/AutonomiePremium.jsx:75"
    ]
   },
@@ -433,7 +433,7 @@
    "wo": [
     "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:259",
     "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:346",
-    "src/modules/zwillingRegler/etape7/stand.js:79",
+    "src/modules/zwillingRegler/etape7/stand.js:87",
     "src/modules/zwillingRegler/leitstand/ReglerF2b.jsx:328",
     "src/modules/zwillingRegler/leitstand/uebungswelt.js:43",
     "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:117",
@@ -465,7 +465,7 @@
    "wo": [
     "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:259",
     "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:346",
-    "src/modules/zwillingRegler/etape7/stand.js:79",
+    "src/modules/zwillingRegler/etape7/stand.js:87",
     "src/modules/zwillingRegler/q6/AusfallUebernehmen.jsx:32",
     "src/modules/zwillingRegler/q6/fgUebernehmen.js:53",
     "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:117",
@@ -496,7 +496,7 @@
    "wo": [
     "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:262",
     "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:401",
-    "src/modules/zwillingRegler/etape7/stand.js:84",
+    "src/modules/zwillingRegler/etape7/stand.js:92",
     "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:80",
     "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:211",
     "src/modules/zwillingRegler/reglerPremium/ZielDetailPremium.jsx:67"
@@ -526,7 +526,7 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/etape7/stand.js:90",
+    "src/modules/zwillingRegler/etape7/stand.js:98",
     "src/modules/zwillingRegler/q6/AusfallUebernehmen.jsx:35",
     "src/modules/zwillingRegler/q6/AusfallUebernehmen.jsx:45",
     "src/modules/zwillingRegler/q6/fgUebernehmen.js:57",
@@ -581,7 +581,7 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/etape7/stand.js:94",
+    "src/modules/zwillingRegler/etape7/stand.js:102",
     "src/modules/zwillingRegler/q6/fgUebernehmen.js:69",
     "src/modules/zwillingRegler/q6/fgUebernehmen.js:71",
     "src/modules/zwillingRegler/q6/fgUebernehmen.js:72",
@@ -621,7 +621,7 @@
    "aktiv": true,
    "wo": [
     "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:400",
-    "src/modules/zwillingRegler/etape7/stand.js:96",
+    "src/modules/zwillingRegler/etape7/stand.js:104",
     "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:207",
     "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:209"
    ]
@@ -4214,7 +4214,7 @@
    "notiz": "D5bis, Lot 5",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/etape7/stand.js:67"
+    "src/modules/zwillingRegler/etape7/stand.js:68"
    ]
   },
   {
@@ -4232,7 +4232,7 @@
    "notiz": "D5bis, Lot 5",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/etape7/stand.js:72"
+    "src/modules/zwillingRegler/etape7/stand.js:80"
    ]
   },
   {
@@ -4250,7 +4250,7 @@
    "notiz": "D5bis, Lot 5",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/etape7/stand.js:78"
+    "src/modules/zwillingRegler/etape7/stand.js:86"
    ]
   },
   {
@@ -4268,7 +4268,7 @@
    "notiz": "D5bis, Lot 5",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/etape7/stand.js:83"
+    "src/modules/zwillingRegler/etape7/stand.js:91"
    ]
   },
   {
@@ -4278,7 +4278,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "chefin",
-   "recht": "src/modules/zwillingRegler/etape7/stand.js:89",
+   "recht": "src/modules/zwillingRegler/etape7/stand.js:97",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -4286,7 +4286,7 @@
    "notiz": "D5bis, Lot 5",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/etape7/stand.js:89"
+    "src/modules/zwillingRegler/etape7/stand.js:97"
    ]
   },
   {
@@ -4304,7 +4304,7 @@
    "notiz": "D5bis, Lot 5",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/etape7/stand.js:95"
+    "src/modules/zwillingRegler/etape7/stand.js:103"
    ]
   },
   {
@@ -4386,7 +4386,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "chefin",
-   "recht": "src/modules/zwillingRegler/leitstand/laden.js:402",
+   "recht": "src/modules/zwillingRegler/leitstand/laden.js:404",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -4404,7 +4404,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "chefin",
-   "recht": "src/modules/zwillingRegler/leitstand/laden.js:402",
+   "recht": "src/modules/zwillingRegler/leitstand/laden.js:404",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -4675,7 +4675,7 @@
    "notiz": "D5bis, Lot 7",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/q2rest/schwellenVorschlag.js:130"
+    "src/modules/zwillingRegler/q2rest/schwellenVorschlag.js:132"
    ]
   },
   {
@@ -7675,7 +7675,7 @@
    "ecran": "src/modules/zwillingRegler/leitstand/Leitstand.jsx:339",
    "ausloeser": "lecture",
    "profil": "chefin",
-   "recht": "src/modules/zwillingRegler/leitstand/laden.js:402",
+   "recht": "src/modules/zwillingRegler/leitstand/laden.js:404",
    "peutAussi": [
     "master"
    ],
@@ -7695,7 +7695,7 @@
    "ecran": "src/modules/zwillingRegler/leitstand/Leitstand.jsx:339",
    "ausloeser": "lecture",
    "profil": "chefin",
-   "recht": "src/modules/zwillingRegler/leitstand/laden.js:402",
+   "recht": "src/modules/zwillingRegler/leitstand/laden.js:404",
    "peutAussi": [
     "master"
    ],
@@ -14901,7 +14901,7 @@
      "regler": {
       "wo": "zwilling_autonomie_setzen",
       "ebene": "ablauf",
-      "beleg": "src/modules/zwillingRegler/etape7/stand.js:73"
+      "beleg": "src/modules/zwillingRegler/etape7/stand.js:81"
      },
      "schutz": null
     }
@@ -15140,10 +15140,10 @@
    "ereignis": {
     "art": "frist_cron",
     "text_de": "Eine Woche ist abgeschlossen (Montag) — heute nur erkannt, wenn chefin/master den Leitstand öffnet",
-    "beleg": "src/modules/zwillingRegler/leitstand/laden.js:402"
+    "beleg": "src/modules/zwillingRegler/leitstand/laden.js:404"
    },
    "erkennung": {
-    "heute": "useLeitstandDaten → vorwocheSichern/prognoseSichern beim Öffnen durch Profil chefin/master src/modules/zwillingRegler/leitstand/laden.js:402-402",
+    "heute": "useLeitstandDaten → vorwocheSichern/prognoseSichern beim Öffnen durch Profil chefin/master src/modules/zwillingRegler/leitstand/laden.js:404-404",
     "fehlt_de": "Wochen-Cron (system) für zwilling_kette_woche_schreiben und zwilling_prognose_schreiben; ohne Öffnen des Leitstands keine Historie, keine Prognose, kein Lernen"
    },
    "signal": {
@@ -15166,7 +15166,7 @@
      "auch": [
       "master"
      ],
-     "rechtZeile": "src/modules/zwillingRegler/leitstand/laden.js:402",
+     "rechtZeile": "src/modules/zwillingRegler/leitstand/laden.js:404",
      "stufen": {
       "1": "Schreibt die Vorwoche still beim Öffnen; keine Meldung",
       "2": "Regler ohne Wirkung: kein Vorschlag, es wird sofort geschrieben",
@@ -15184,7 +15184,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/zwillingRegler/leitstand/laden.js:402"
+      "beleg": "src/modules/zwillingRegler/leitstand/laden.js:404"
      },
      "schutz": null
     },
@@ -15199,7 +15199,7 @@
      "auch": [
       "master"
      ],
-     "rechtZeile": "src/modules/zwillingRegler/leitstand/laden.js:402",
+     "rechtZeile": "src/modules/zwillingRegler/leitstand/laden.js:404",
      "stufen": {
       "1": "Schreibt still beim Öffnen",
       "2": "Regler ohne Wirkung: kein Vorschlag",
@@ -15217,7 +15217,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/zwillingRegler/leitstand/laden.js:402"
+      "beleg": "src/modules/zwillingRegler/leitstand/laden.js:404"
      },
      "schutz": null
     },
@@ -18083,7 +18083,7 @@
    },
    "endSignal": {
     "name": "Szenario angenommen (Verlauf zwilling_szenario)",
-    "beleg": "src/modules/zwillingRegler/etape7/stand.js:85"
+    "beleg": "src/modules/zwillingRegler/etape7/stand.js:93"
    },
    "schritte": [
     {
@@ -18092,7 +18092,7 @@
      "ecran": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:325",
      "nr": 1,
      "titel_de": "Szenario als Übung oder Entwurf speichern",
-     "beleg": "src/modules/zwillingRegler/etape7/stand.js:78",
+     "beleg": "src/modules/zwillingRegler/etape7/stand.js:86",
      "schreibt": "RPC zwilling_szenario_speichern + App-Verlauf",
      "auch": [
       "master",
@@ -18126,7 +18126,7 @@
      "ecran": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:401",
      "nr": 2,
      "titel_de": "Entwurf übernehmen (genau wie durchgespielt)",
-     "beleg": "src/modules/zwillingRegler/etape7/stand.js:83",
+     "beleg": "src/modules/zwillingRegler/etape7/stand.js:91",
      "schreibt": "RPC zwilling_szenario_annehmen (setzt Fristen/Vertretung serverseitig) + App-Verlauf",
      "auch": [
       "master"
@@ -20628,7 +20628,7 @@
    "weiter_beleg": [
     {
      "schreibt": "supabase/migrations/20261213650300_zwilling_kette_woche_mahnen.sql:54",
-     "liest": "src/modules/zwillingRegler/leitstand/laden.js:402",
+     "liest": "src/modules/zwillingRegler/leitstand/laden.js:404",
      "signal": "Glocke zwilling_kette_woche_fehlt mit ziel view lage → Öffnen des Leitstands durch chefin/master → vorwocheSichern; dessen zwilling_kette_woche_schreiben (laden.js:50) zieht die Mahnung zurück (20261213650300_zwilling_kette_woche_mahnen.sql:46)"
     }
    ],
@@ -21953,7 +21953,7 @@
    },
    "endSignal": {
     "name": "Tabelle Prognose gegen Ist",
-    "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:61"
+    "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:63"
    },
    "schritte": [
     {
@@ -21983,7 +21983,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:43"
+      "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:57"
      },
      "schutz": null
     }
@@ -22012,7 +22012,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Öffnen des Regler-Reiters Schwellen (Lesen von zwilling_regler_ziel je Modell).",
-    "beleg": "src/modules/zwillingRegler/q2rest/SchwellenVorschlaege.jsx:75"
+    "beleg": "src/modules/zwillingRegler/q2rest/SchwellenVorschlaege.jsx:89"
    },
    "erkennung": {
     "heute": null,
@@ -22024,16 +22024,16 @@
    },
    "endSignal": {
     "name": "Meldung „Übernommen — der neue Wert gilt ab jetzt“",
-    "beleg": "src/modules/zwillingRegler/q2rest/SchwellenVorschlaege.jsx:89"
+    "beleg": "src/modules/zwillingRegler/q2rest/SchwellenVorschlaege.jsx:104"
    },
    "schritte": [
     {
      "geste": "regler.schwelleUebernehmen",
      "profil": "chefin",
-     "ecran": "src/modules/zwillingRegler/q2rest/SchwellenVorschlaege.jsx:58",
+     "ecran": "src/modules/zwillingRegler/q2rest/SchwellenVorschlaege.jsx:70",
      "nr": 1,
      "titel_de": "Vorgeschlagene Frist bzw. Soll übernehmen",
-     "beleg": "src/modules/zwillingRegler/q2rest/schwellenVorschlag.js:127",
+     "beleg": "src/modules/zwillingRegler/q2rest/schwellenVorschlag.js:129",
      "schreibt": "RPC zwilling_frist_setzen bzw. zwilling_regler_soll_setzen + Verlauf",
      "auch": [
       "master"
@@ -22048,7 +22048,7 @@
      },
      "ausfuehrung": {
       "1": null,
-      "2": "src/modules/zwillingRegler/q2rest/SchwellenVorschlaege.jsx:88",
+      "2": "src/modules/zwillingRegler/q2rest/SchwellenVorschlaege.jsx:103",
       "3": null,
       "4": null,
       "5": null
@@ -22560,7 +22560,7 @@
    "grund": "la ligne de Verlauf du rappel, et le retour : les demandes de Leistungsnachweis posées par ce rappel se ferment (lnAnfrageRepository.erledigen)",
    "wo": [
     "src/lib/zwilling/loesen/u-erinnern-tueren.js:12",
-    "src/lib/zwilling/loesen/u-erinnern-tueren.js:87"
+    "src/lib/zwilling/loesen/u-erinnern-tueren.js:88"
    ]
   },
   {
@@ -22585,6 +22585,13 @@
     "src/lib/zwilling/loesen/u-plan-tueren.js:25",
     "src/lib/zwilling/loesen/u-plan-tueren.js:27",
     "src/lib/zwilling/loesen/u-plan-tueren.js:43"
+   ]
+  },
+  {
+   "titel": "Soll eines Profil-Ziels setzen (etape7/stand.js)",
+   "grund": "RPC zwilling_profilziel_soll_setzen, puis l'ancien et le nouveau Soll au Verlauf (zwilling_profilziel) ; seulement depuis « Eine Seite », sous les droits de la Leitung jugés par le serveur ; encore sans Ablauf au catalogue",
+   "wo": [
+    "src/modules/zwillingRegler/etape7/stand.js:76"
    ]
   },
   {
@@ -23423,9 +23430,9 @@
    "ablauf": "D5.leitstand.wocheSichernUndLernen",
    "art": "frist_cron",
    "text_de": "Eine Woche ist abgeschlossen (Montag) — heute nur erkannt, wenn chefin/master den Leitstand öffnet",
-   "beleg": "src/modules/zwillingRegler/leitstand/laden.js:402",
+   "beleg": "src/modules/zwillingRegler/leitstand/laden.js:404",
    "erkennung": {
-    "heute": "useLeitstandDaten → vorwocheSichern/prognoseSichern beim Öffnen durch Profil chefin/master src/modules/zwillingRegler/leitstand/laden.js:402-402",
+    "heute": "useLeitstandDaten → vorwocheSichern/prognoseSichern beim Öffnen durch Profil chefin/master src/modules/zwillingRegler/leitstand/laden.js:404-404",
     "fehlt_de": "Wochen-Cron (system) für zwilling_kette_woche_schreiben und zwilling_prognose_schreiben; ohne Öffnen des Leitstands keine Historie, keine Prognose, kein Lernen"
    },
    "signal": {
@@ -24431,7 +24438,7 @@
    "ablauf": "D5.zwillingRegler.schwellenLernen",
    "art": "app_eingabe",
    "text_de": "Öffnen des Regler-Reiters Schwellen (Lesen von zwilling_regler_ziel je Modell).",
-   "beleg": "src/modules/zwillingRegler/q2rest/SchwellenVorschlaege.jsx:75",
+   "beleg": "src/modules/zwillingRegler/q2rest/SchwellenVorschlaege.jsx:89",
    "erkennung": {
     "heute": null,
     "fehlt_de": "Kein Cron rechnet die Vorschläge; nur beim Öffnen des Reiters."
@@ -25009,7 +25016,7 @@
    "id": "frist.einheit",
    "art": "gelesen_ohne_wirkung",
    "regler": "Frist im FristenTab mit frei wählbarer Einheit",
-   "beleg": "src/modules/zwillingRegler/leitstand/fristenWirken.js:70",
+   "beleg": "src/modules/zwillingRegler/leitstand/fristenWirken.js:72",
    "anschluss_de": "Einheit im FristenTab (ReglerVoll.jsx:114) auf die Einheit des Katalogs festlegen oder umrechnen; heute fällt eine Frist mit anderer Einheit still auf den Code-Wert zurück",
    "lot": 5
   },
@@ -25017,7 +25024,7 @@
    "id": "frist.mitarbeiterwelt",
    "art": "nie_gelesen",
    "regler": "Eingestellte Fristen in einer Mitarbeiter-Sitzung",
-   "beleg": "src/modules/zwillingRegler/leitstand/fristenWirken.js:46",
+   "beleg": "src/modules/zwillingRegler/leitstand/fristenWirken.js:48",
    "anschluss_de": "In der Mitarbeiter-Welt und nach einem 403 gelten immer die Code-Werte; serverseitig auswerten statt im Client",
    "lot": 5
   },
@@ -25097,7 +25104,7 @@
    "id": "ROW.schwellenStufe5",
    "art": "nie_gelesen",
    "regler": "Autonomiestufe 5 „Lernt selbst“ (zwilling_autonomie_setzen)",
-   "beleg": "src/modules/zwillingRegler/q2rest/schwellenVorschlag.js:127",
+   "beleg": "src/modules/zwillingRegler/q2rest/schwellenVorschlag.js:129",
    "anschluss_de": "Für Zeilen auf Stufe 5 sichere Schwellen innerhalb der Stufe-5-Grenzen selbst setzen; sonst Vorschlag.",
    "lot": 7
   },
@@ -25137,7 +25144,7 @@
    "id": "ROW.prognoseFoto",
    "art": "nie_gelesen",
    "regler": "keiner (Schalter n3:q2_reste_1213)",
-   "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:42",
+   "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:56",
    "anschluss_de": "Als Systemaufgabe ohne Stufe in einen Cron verlegen.",
    "lot": 7
   },

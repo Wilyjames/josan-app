@@ -12980,7 +12980,7 @@
     },
     "5": {
      "tut": "Schwellen lernen",
-     "pfad": "Regler ohne Wirkung (src/modules/zwillingRegler/etape7/stand.js:109)"
+     "pfad": "Regler ohne Wirkung (src/modules/zwillingRegler/etape7/stand.js:117)"
     },
     "ref": "projekte",
     "regler": "selbststaendigkeit_bereich « projekte » (supabase/migrations/20261214120200_autopilot_autonomie.sql:61-62, départ 2 ; zwilling_autopilot_projekte :66-73) — granularité domaine ; NON LU par ce geste"
@@ -13079,7 +13079,7 @@
     },
     "5": {
      "tut": "Schwellen lernen",
-     "pfad": "Regler ohne Wirkung (src/modules/zwillingRegler/etape7/stand.js:109)"
+     "pfad": "Regler ohne Wirkung (src/modules/zwillingRegler/etape7/stand.js:117)"
     },
     "ref": "projekte",
     "regler": "selbststaendigkeit_bereich « projekte » (supabase/migrations/20261214120200_autopilot_autonomie.sql:61-62) — granularité domaine ; NON LU"
@@ -13231,7 +13231,7 @@
     },
     "5": {
      "tut": "Schwellen aus gemessenen Korrekturen lernen",
-     "pfad": "Regler ohne Wirkung (src/modules/zwillingRegler/etape7/stand.js:109 « Noch nicht verfügbar »)"
+     "pfad": "Regler ohne Wirkung (src/modules/zwillingRegler/etape7/stand.js:117 « Noch nicht verfügbar »)"
     },
     "ref": "projekte",
     "regler": "selbststaendigkeit_bereich « projekte » (supabase/migrations/20261214120200_autopilot_autonomie.sql:61-62, départ 2 ; le module projektierung y tombe par zwilling_autopilot_projekte :66-73) — granularité domaine ; NON LU par ce geste (git grep autonomie/autopilot dans src/modules/projektierung : 0 lecteur)"
@@ -13317,7 +13317,7 @@
     },
     "5": {
      "tut": "Schwellen aus gemessenen Korrekturen lernen",
-     "pfad": "Regler ohne Wirkung (src/modules/zwillingRegler/etape7/stand.js:109 « Noch nicht verfügbar »)"
+     "pfad": "Regler ohne Wirkung (src/modules/zwillingRegler/etape7/stand.js:117 « Noch nicht verfügbar »)"
     },
     "ref": "projekte",
     "regler": "selbststaendigkeit_bereich « projekte » (supabase/migrations/20261214120200_autopilot_autonomie.sql:61-62, départ 2 ; le module projektierung y tombe par zwilling_autopilot_projekte :66-73) — granularité domaine ; NON LU par ce geste (git grep autonomie/autopilot dans src/modules/projektierung : 0 lecteur)"
@@ -13406,7 +13406,7 @@
     },
     "5": {
      "tut": "Schwellen aus gemessenen Korrekturen lernen",
-     "pfad": "Regler ohne Wirkung (src/modules/zwillingRegler/etape7/stand.js:109 « Noch nicht verfügbar »)"
+     "pfad": "Regler ohne Wirkung (src/modules/zwillingRegler/etape7/stand.js:117 « Noch nicht verfügbar »)"
     },
     "ref": "projekte",
     "regler": "selbststaendigkeit_bereich « projekte » (supabase/migrations/20261214120200_autopilot_autonomie.sql:61-62, départ 2 ; le module projektierung y tombe par zwilling_autopilot_projekte :66-73) — granularité domaine ; NON LU par ce geste (git grep autonomie/autopilot dans src/modules/projektierung : 0 lecteur)"
@@ -13494,7 +13494,7 @@
     },
     "5": {
      "tut": "Schwellen aus gemessenen Korrekturen lernen",
-     "pfad": "Regler ohne Wirkung (src/modules/zwillingRegler/etape7/stand.js:109 « Noch nicht verfügbar »)"
+     "pfad": "Regler ohne Wirkung (src/modules/zwillingRegler/etape7/stand.js:117 « Noch nicht verfügbar »)"
     },
     "ref": "projekte",
     "regler": "selbststaendigkeit_bereich « projekte » (supabase/migrations/20261214120200_autopilot_autonomie.sql:61-62, départ 2 ; le module projektierung y tombe par zwilling_autopilot_projekte :66-73) — granularité domaine ; NON LU par ce geste (git grep autonomie/autopilot dans src/modules/projektierung : 0 lecteur)"
@@ -13580,7 +13580,7 @@
     },
     "5": {
      "tut": "Schwellen aus gemessenen Korrekturen lernen",
-     "pfad": "Regler ohne Wirkung (src/modules/zwillingRegler/etape7/stand.js:109 « Noch nicht verfügbar »)"
+     "pfad": "Regler ohne Wirkung (src/modules/zwillingRegler/etape7/stand.js:117 « Noch nicht verfügbar »)"
     },
     "ref": "projekte",
     "regler": "selbststaendigkeit_bereich « projekte » (supabase/migrations/20261214120200_autopilot_autonomie.sql:61-62, départ 2 ; le module projektierung y tombe par zwilling_autopilot_projekte :66-73) — granularité domaine ; NON LU par ce geste (git grep autonomie/autopilot dans src/modules/projektierung : 0 lecteur)"
@@ -13669,7 +13669,7 @@
     },
     "5": {
      "tut": "Schwellen aus gemessenen Korrekturen lernen",
-     "pfad": "Regler ohne Wirkung (src/modules/zwillingRegler/etape7/stand.js:109 « Noch nicht verfügbar »)"
+     "pfad": "Regler ohne Wirkung (src/modules/zwillingRegler/etape7/stand.js:117 « Noch nicht verfügbar »)"
     },
     "ref": "projekte",
     "regler": "selbststaendigkeit_bereich « projekte » (supabase/migrations/20261214120200_autopilot_autonomie.sql:61-62, départ 2 ; le module projektierung y tombe par zwilling_autopilot_projekte :66-73) — granularité domaine ; NON LU par ce geste (git grep autonomie/autopilot dans src/modules/projektierung : 0 lecteur)"
@@ -13742,7 +13742,7 @@
     },
     "5": {
      "tut": "Schwellen aus gemessenen Korrekturen lernen",
-     "pfad": "Regler ohne Wirkung (src/modules/zwillingRegler/etape7/stand.js:109 « Noch nicht verfügbar »)"
+     "pfad": "Regler ohne Wirkung (src/modules/zwillingRegler/etape7/stand.js:117 « Noch nicht verfügbar »)"
     },
     "ref": "projekte",
     "regler": "selbststaendigkeit_bereich « projekte » (supabase/migrations/20261214120200_autopilot_autonomie.sql:61-62, départ 2 ; le module projektierung y tombe par zwilling_autopilot_projekte :66-73) — granularité domaine ; NON LU par ce geste (git grep autonomie/autopilot dans src/modules/projektierung : 0 lecteur)"
@@ -13832,7 +13832,7 @@
     },
     "5": {
      "tut": "Schwellen aus gemessenen Korrekturen lernen",
-     "pfad": "Regler ohne Wirkung (src/modules/zwillingRegler/etape7/stand.js:109 « Noch nicht verfügbar »)"
+     "pfad": "Regler ohne Wirkung (src/modules/zwillingRegler/etape7/stand.js:117 « Noch nicht verfügbar »)"
     },
     "ref": "projekte",
     "regler": "selbststaendigkeit_bereich « projekte » (supabase/migrations/20261214120200_autopilot_autonomie.sql:61-62, départ 2 ; le module projektierung y tombe par zwilling_autopilot_projekte :66-73) — granularité domaine ; NON LU par ce geste (git grep autonomie/autopilot dans src/modules/projektierung : 0 lecteur)"
@@ -25403,28 +25403,28 @@
   {
    "id": "ln.tech.rueckweg1224",
    "appels": [
-    "src/modules/ln/rueckweg1224.js:27",
-    "src/modules/ln/rueckweg1224.js:36",
-    "src/modules/ln/rueckweg1224.js:37",
-    "src/modules/ln/rueckweg1224.js:46",
-    "src/modules/ln/rueckweg1224.js:47",
-    "src/modules/ln/rueckweg1224.js:61",
-    "src/modules/ln/rueckweg1224.js:62",
-    "src/modules/ln/rueckweg1224.js:71",
-    "src/modules/ln/rueckweg1224.js:72",
-    "src/modules/ln/rueckweg1224.js:89",
-    "src/modules/ln/rueckweg1224.js:90",
-    "src/modules/ln/rueckweg1224.js:100",
-    "src/modules/ln/rueckweg1224.js:101",
-    "src/modules/ln/rueckweg1224.js:102",
-    "src/modules/ln/rueckweg1224.js:116",
-    "src/modules/ln/rueckweg1224.js:117",
-    "src/modules/ln/rueckweg1224.js:118",
-    "src/modules/ln/rueckweg1224.js:129",
-    "src/modules/ln/rueckweg1224.js:130",
-    "src/modules/ln/rueckweg1224.js:131",
-    "src/modules/ln/rueckweg1224.js:144",
-    "src/modules/ln/rueckweg1224.js:145"
+    "src/modules/ln/rueckweg1224.js:30",
+    "src/modules/ln/rueckweg1224.js:39",
+    "src/modules/ln/rueckweg1224.js:40",
+    "src/modules/ln/rueckweg1224.js:49",
+    "src/modules/ln/rueckweg1224.js:50",
+    "src/modules/ln/rueckweg1224.js:64",
+    "src/modules/ln/rueckweg1224.js:65",
+    "src/modules/ln/rueckweg1224.js:74",
+    "src/modules/ln/rueckweg1224.js:75",
+    "src/modules/ln/rueckweg1224.js:92",
+    "src/modules/ln/rueckweg1224.js:93",
+    "src/modules/ln/rueckweg1224.js:103",
+    "src/modules/ln/rueckweg1224.js:104",
+    "src/modules/ln/rueckweg1224.js:105",
+    "src/modules/ln/rueckweg1224.js:119",
+    "src/modules/ln/rueckweg1224.js:120",
+    "src/modules/ln/rueckweg1224.js:121",
+    "src/modules/ln/rueckweg1224.js:146",
+    "src/modules/ln/rueckweg1224.js:147",
+    "src/modules/ln/rueckweg1224.js:148",
+    "src/modules/ln/rueckweg1224.js:161",
+    "src/modules/ln/rueckweg1224.js:162"
    ],
    "raison": "Rückgängig d'un ordre déjà joué dans le domaine ln (Klärung posée ou close, priorité et semaine du Postfach, LN demandé ou « erledigt », phase du dossier, Zeitraum de la Box, Erlös d'une Schicht) : chaque porte ne défait que ce que l'ordre a écrit, refuse si quelqu'un a répondu ou réécrit entre-temps, exige un motif et garde le Verlauf. Lu en entier le 24.12.2026 ; ce sont les retours de gestes déjà inscrits, pas des gestes neufs.",
    "lot": "ln1"
@@ -28527,7 +28527,7 @@
   },
   {
    "lot": "projekte2",
-   "text": "Seul réglage d'autonomie réellement LU : la Frist « relance / nachtrag » du Leitstand (src/modules/projekte/nachtragModell.js:79 et :364, q1FristWirkt / q1Portee de src/modules/zwillingRegler/leitstand/fristenWirken.js:212-218, sous zwilling:q1_konzept_1213) — elle règle quand un Nachtrag « Beantragt » devient « nachfassen », mais n'agit qu'à l'écran (aucune cloche) : à ajouter comme Regler « gelesen ohne Wirkung » du domaine projekte."
+   "text": "Seul réglage d'autonomie réellement LU : la Frist « relance / nachtrag » du Leitstand (src/modules/projekte/nachtragModell.js:79 et :364, q1FristWirkt / q1Portee de src/modules/zwillingRegler/leitstand/fristenWirken.js:214-220, sous zwilling:q1_konzept_1213) — elle règle quand un Nachtrag « Beantragt » devient « nachfassen », mais n'agit qu'à l'écran (aucune cloche) : à ajouter comme Regler « gelesen ohne Wirkung » du domaine projekte."
   },
   {
    "lot": "projekte2",

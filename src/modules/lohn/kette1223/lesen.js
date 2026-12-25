@@ -130,6 +130,15 @@ async function einmalLesen({ monat = null, profil = null, heute = berlinTag(new 
   const satz = abschluss && abschluss[m];
   if (satz && satz.schnappschuss && D.res) D.abweichung = abLogik.abweichungZumSchnappschuss(satz.schnappschuss, D.res);
   if (D.jePerson) { const v = rechne(vor); D.vormonatBrutto = v && v.summe ? v.summe.brutto ?? null : null; }
+  // 25.12.2026 (A6) : « was wäre, wenn » für eine Rückfrage. Dieselbe Rechnung des Monats, einmal mit und einmal ohne den neuen Satz oder die neue Regel ; nur wer Beträge je Person sieht. → { vorher: rows, nachher: rows }
+  if (D.jePerson) D.probe = async ({ monat, konditionen: neu = null, regel = null, konfig: kNeu = null, azk: azkNeu = null }) => {
+    const { konditionenProbe } = await import("../konditionen.js"), liste = konditionen || [];
+    const { setPausenregel } = await import("../../../lib/lohn.js"), k2 = kNeu ? { ...konfig, ...kNeu } : konfig, karte2 = kNeu ? (k2.nurBestaetigt ? istGilt.statusMapMitAbrechnung(istGilt.statusMapMitIst(map, ist || {}), zeitbefunde || {}, { weeks }) : null) : statusMap;
+    const einsaetzeMit = (s) => quelle.lohnZaehltMarkiert(weeks.flatMap((w, wi) => quelle.lohnEinsaetzeAus({ weeks: [w], stammdaten: s }).map((e) => ({ ...e, wi }))), k2, karte2), mitPausen = (p, fn) => { if (!p) return fn(); setPausenregel(p); try { return fn(); } finally { setPausenregel(sd.pausenregel); } };
+    const rows = (l, s, neuGelesen = false) => konditionenProbe(l, () => { const einsaetzeP = neuGelesen ? einsaetzeMit(s) : einsaetze, karte = neuGelesen ? karte2 : statusMap, kf = neuGelesen ? k2 : konfig, kat = quelle.kategorienJeMaBauer({ antraege: antraege || [], verwaltung, sd: s, einsaetze: einsaetzeP, ist: ist || {}, befund }), azk = azkM.azkAuszahlungBauer({ sd: s, einsaetze: einsaetzeP, kategorienJeMaFuer: kat, ist: ist || {}, befund, azkEinstellungen: [...(azkEinstellungen || []), ...(neuGelesen && azkNeu ? [azkNeu] : [])], merk: merk || {}, azkKorrekturen: azkKorrekturen || [] });
+      return L.berechneLohnMonat(quelle.lohnMonatArgumente({ einsaetze: einsaetzeP, sd: s, konfig: kf, ist: q.ist, monat, statusMap: karte, kategorienJeMaFuer: kat, befund, sonderfaelle: q.sonderfaelle, azkAuszahlungFuer: azk, ausgleichFuer })).rows || []; });
+    await atem(); const vorher = rows(liste, { ...sd }); await atem(); return { vorher, nachher: mitPausen(regel && regel.pausenregel, () => rows(neu || liste, { ...sd, ...(regel || {}) }, true)) };
+  };
   // les Schichten avec d'autres heures que le plan, de tous les mois : calculées seulement si la feuille les demande (stunden1224). Un magasin pas lu est déjà sorti plus haut (RECHNEN) : ici, absent veut dire « encore aucun décompte »
   const magazine = { anwesen: anwesen ?? null, ist, durchfuehrung, antraege, conf: conf2, zusatz: zeitbefunde || {} };
   D.stunden = async () => { const { stundenFaelle } = await import("../stunden1224/faelle.js"); return inRuhe(stundenFaelle({ weeks, magazine, einsaetze, befund, sd, abschluss, mitSatz: D.jePerson })); };

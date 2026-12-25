@@ -2427,12 +2427,17 @@
    ]
   },
   "src/modules/ln/rueckweg1224.js": {
-   "lignes": 151,
+   "lignes": 168,
    "tranches": [
     [
      1,
      151,
      "Neuf, lu en entier le 24.12.2026 : le retour de chaque ordre du domaine ln ; une porte ne défait que ce qui a été écrit, sinon elle refuse ; motif obligatoire, Verlauf gardé ; mêmes files et mêmes droits que l'aller."
+    ],
+    [
+     152,
+     168,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : ablehnungZuruecknehmen : le refus repart si c'est encore LE nôtre (pruefTs), le Nachweis reprend ce qu'il portait ; miroir, Verlauf, cloches du refus retirées, la personne prévenue. Un nouveau dépôt ou un autre jugement l'arrête."
     ]
    ]
   },
@@ -6873,6 +6878,16 @@
      1,
      115,
      "Cockpit en LECTURE pour les profils Büro hors Leitung (clé netz:cockpit_alle_1204 + tagesbericht:netz) : cockpitTeilSicht met en mots netz_cockpit_teil (statut auto/fragt/ruht selon status.echt/automatisch — reflet du niveau du Netz, sans le régler), trois nombres, Läuft gerade, propositions « warten auf die Geschäftsführung » ; dépôt : une RPC netz_cockpit_teil l.108 (lecture, filtre serveur). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/AblaufTafel.jsx": {
+   "lignes": 11,
+   "tranches": [
+    [
+     1,
+     11,
+     "Neuf, lu en entier le 2026-12-25 : Leitwerk, « Entscheidungen & Abläufe » : l'écran des Abläufe est de nouveau ouvert, la page neuve vient après ; seule une Auszahlung demandée met la feuille du Lohn-Monat en tête. Ordonne, n'écrit rien."
     ]
    ]
   },

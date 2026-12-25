@@ -63,7 +63,7 @@ export async function lnFehlt(dinge, wer, montage = []) {
     const warum = [...new Set(fehlt.map((x) => (x.lnStatus === "abgelehnt" ? mangel(x.rec) : "")).filter(Boolean))].join(", ");
     los.push({ id, b, w, stand: unten, blatt: (fehlt.find((x) => x.dokument) || {}).dokument || null, tag: `${fehlt.map((x) => anzeigeTag(isoT(x))).join(", ")}${fehlt.some((x) => x.lnStatus === "abgelehnt") ? ` (zurückgegeben${warum ? `: ${warum}` : ""})` : ""}`, wen, team: v.ganzesTeam, ende: isoT(tage[tage.length - 1]), vorbei: vorbei.length === tage.length });
   }
-  return { los, nicht };
+  return { los, nicht, dokumente: !!dok };
 }
 async function lnWissen({ dinge }, wer) { const r = await lnFehlt(ids(dinge), wer); if (r) lnWissenSetzen({ ...Object.fromEntries(r.nicht.map(([id, grund]) => [id, /nicht gelesen/.test(grund) ? null : { grund }])), ...Object.fromEntries(r.los.map((x) => [x.id, { an: x.wen.map((p) => [p.id, p.name]) }])) }); }
 const HOCHLADEN = { tab: "antr", bereich: "ln" }, MELDUNG = Object.freeze({
