@@ -1265,17 +1265,10 @@ export const START_BILD_APP = Object.freeze([
   Object.freeze(["  const bootBild=()=><><AppStil css={css}/><LadeWache><StartBild app/></LadeWache></>;/* 25.12.2026 (Ordre du Chef) : pendant le démarrage, seulement le logo et « wird geladen », la même image que dans AuthGate.\n     Partis d'ici : « Plan-Speicher wird geladen … », la liste des dernières Schichten, le texte et les boutons d'attente.\n     Réseau vraiment coupé : un seul bouton, « Erneut versuchen » (components/LadeWache.jsx). */\n\n\n\nif(!loaded)return bootBild();", "  const bootBild=()=><div className=\"boot\"><AppStil css={css}/>\n    <div className=\"boot-c\">\n      <LinienLogo farbe=\"gold\" breite={200} className=\"boot-logo\"/>\n      <div className=\"boot-mark\"><b>JOSAN</b><i>COCKPIT</i></div>\n      <div className=\"boot-bar\"><span/></div>\n      <div className=\"boot-sub\">{tt(\"wird geladen\")}</div><PlanSpeicherWartet/><BootWache/><StartLetzterPlan konto={account}/>\n    </div></div>;if(!loaded)return bootBild();"]),
   Object.freeze(["  if(account&&!session&&screen!==\"profilwahl\")return bootBild();   // S5 24.12, für alle seit 25.12. : das Startbild bleibt stehen, bis die App gezeichnet ist\n\n\n\n\n\n\n\n\n", "  if(account&&!session&&screen!==\"profilwahl\")if(account.role===\"disposition\"&&!demoGlobal&&lageNeuAn())return bootBild();else/* S5 24.12 : im Büro bleibt das Startbild stehen, bis die App gezeichnet ist */\n    return(<div className=\"app-bg\"><AppStil css={css}/>{demoBanner}\n      {/* 05.09.2026, coquille premium — L'ATTENTE N'AVAIT AUCUNE FORME : un mot\n          gris pose en style EN LIGNE au milieu de l'ivoire, en #8894A2, soit\n          2,9:1 sur C.paper — le seul texte de cet ecran, et il etait sous le\n          plancher. Le MOT ne change pas ; il prend la surface de la maison\n          (.laedt) et le filet de l'ecran de demarrage, pour que la coquille se\n          reconnaisse d'un ecran a l'autre. */}\n      <div className=\"laedt\">{tt(\"Lädt …\")}\n        <span className=\"laedt-balken\" aria-hidden=\"true\"><span/></span></div></div>);"]),
 ]);
-// FONCTIONS-2 · 25.12.2026 (ordre du Chef : la semaine du haut change chaque onglet de Kraftstoff) — [neuf, d'hier, combien de fois] ; tous ou aucun, sinon lève.
-export const KOPF_WOCHE_1225 = Object.freeze({
-  "src/legacy/App.jsx": Object.freeze([Object.freeze(["<KraftstoffLeitstand kopfWoche={props.week} wer={wer}", "<KraftstoffLeitstand wer={wer}", 1])]),
-  "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx": Object.freeze([
-    Object.freeze(["import { kopfWocheVon, useWochenFilter, useWechsel } from \"../kopfWoche1225.js\"; ", "", 1]),
-    Object.freeze(["{ kopfWoche = null, wer,", "{ wer,", 1]),
-    Object.freeze(["  const kopf = kopfWocheVon(kopfWoche), wochenFilter = useWochenFilter(kopf); useWechsel(kopf ? kopf.key : \"\", () => { if (kopf) modulNav.setKw(kopf.key); });   // 25.12.2026 (Chef) : die Woche im Kopf gilt in jedem Reiter\n", "", 1]),
-    Object.freeze([" wochenFilter={wochenFilter}", "", 6]),
-    Object.freeze([" kopf={kopf}", "", 4]),
-  ]),
-});
+// FONCTIONS-2 · 25.12.2026 (ordre du Chef : la semaine change chaque onglet) — Abwesenheiten › Zeiterfassung : la semaine ne s'y choisissait pas. [neuf, d'hier, combien de fois] ; tous ou aucun, sinon lève.
+export const KOPF_WOCHE_1225 = Object.freeze({ "src/legacy/App.jsx": Object.freeze([
+  Object.freeze(["{abwVolet===\"zeit\"&&week&&<div className=\"no-print\" data-anker=\"abw-woche\" style={{width:\"min(100%,30rem)\",marginBottom:\"var(--sp-2)\"}}><WeekPicker data={data} wi={wi} setWi={setWi}/></div>}", "", 1]),
+]) });
 function ohneKopfWoche(pfad, quelle) {
   const liste = KOPF_WOCHE_1225[pfad] || [], n = liste.map(([neu]) => quelle.split(neu).length - 1); if (n.every((x) => x === 0)) return quelle;
   if (n.some((x, i) => x !== liste[i][2])) throw new Error(`NON PROUVÉ : ${pfad} : complément « semaine du haut » trouvé ${n.join(", ")} fois`);

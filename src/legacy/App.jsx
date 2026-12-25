@@ -5860,7 +5860,7 @@ useEffect(()=>{verbundenHostSetzen({file:menueWelt,dossierAkte,weeks:data.weeks,
               EUROS ». `saetzeCent` porte le Grundlohn de chaque homme, en
               centimes ; sans lui l'écran écrivait « unbekannt » pour l'argent
               — un manque, pas un faux, et la clause le nomme. */}
-          {abwVolet==="zeit"&&(week?<Zeiterfassung week={week} sicht="lohn" heute={isoDay(new Date())} drole={drole}
+          {abwVolet==="zeit"&&week&&<div className="no-print" data-anker="abw-woche" style={{width:"min(100%,30rem)",marginBottom:"var(--sp-2)"}}><WeekPicker data={data} wi={wi} setWi={setWi}/></div>}{abwVolet==="zeit"&&(week?<Zeiterfassung week={week} sicht="lohn" heute={isoDay(new Date())} drole={drole}
             schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null}
             anwesen={props.anwesen} ist={props.ist} durchfuehrung={props.durchfuehrung}
             antraege={props.antraege} conf={props.conf2} toast={props.toast} data={data} setMsgs={props.setMsgs}
