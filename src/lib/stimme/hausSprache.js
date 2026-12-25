@@ -10,6 +10,7 @@
 // ============================================================
 
 import { fehler, klang } from "../assistent/namen1224.js";
+import { ohrFuer, saetzeDer } from "./hausSprachen.js";
 
 /** Die Wörter des Modells, aus dem Kopf von Gr.fst (OpenFst : Köpfe klein, dann die Worttafel). `null`, wenn die Datei anders aussieht.
  *  `pause` : alle 12 000 Wörter kurz Luft holen, damit der Schirm eines langsamen Telefons nicht stehen bleibt. */
@@ -180,6 +181,22 @@ export function hausListe(namen, kennt) {
   return { saetze, zurueck, stelle, rufe, gleich, klingtWieName, kennt: (w) => drin.has(w), folge: (f) => alles.includes(` ${f} `), name: (t, ganz = false) => (ganz ? wege.has(t) : lang.some((s) => ` ${t} `.includes(` ${s} `))) };
 }
 
+/** Dieselbe Liste für einen Mitarbeiter, der Französisch, Englisch, Türkisch oder Polnisch spricht (hausSprachen.js) : ohne Namen, denn sein Schirm fragt nicht nach Personen.
+ *  Ein Wort, das sein Modell nicht kennt, steht so da, wie das Modell es hören kann (« pay slip »), und `zurueck` schreibt es richtig ; geht das nicht, endet der Satz dort. `null` : keine Liste für diese Sprache. */
+export function sprachListe(sprache, kennt) {
+  const saetze = [], wege = new Map();
+  for (const satz of saetzeDer(sprache)) {
+    const fremd = satz.split(" ").filter((w) => !kennt(w)), formen = fremd.map((w) => ohrFuer(sprache, w).filter((f) => f.split(" ").every(kennt)));
+    for (let i = 0; i < Math.max(1, ...formen.map((f) => f.length)); i++) {
+      let n = 0; const l = [[]]; for (const w of satz.split(" ")) { if (kennt(w)) { l.at(-1).push(w); continue; } const f = formen[n++], x = f[i % (f.length || 1)]; if (x) { l.at(-1).push(x); wege.set(x, w); } else l.push([]); }
+      for (const s of l) if (s.length) saetze.push(s.join(" "));
+    }
+  }
+  if (!saetze.length) return null; const drin = new Set(saetze.join(" ").split(" ")), lang = [...wege.keys()].sort((x, y) => y.length - x.length);
+  const zurueck = (text) => { let t = ` ${text} `; for (const s of lang) t = t.split(` ${s} `).join(` ${wege.get(s)} `); return t.trim(); };
+  return { saetze, zurueck, gleich: () => null, klingtWieName: () => false, kennt: (w) => drin.has(w), name: () => false, fremd: true };
+}
+
 // ------------------------------------------------------------ zwei Hörer, ein Satz
 const NAH = 0.07;   // Sekunden : so genau müssen zwei Wortgrenzen aufeinander fallen
 /** Beide Sätze an ihren gemeinsamen Wortgrenzen geschnitten : [{ a, b }], so klein wie möglich ; ein Name wird nie zerschnitten. */
@@ -216,8 +233,8 @@ export function sichereStuecke(erst, { kennt = () => true, klingtWieName = () =>
 /** erst, zweit : [{ word, conf, start, end }] : das freie Hören und das Hören mit der Liste ; kennt(wort) : steht es in der Liste ? name(stücke, ganz) : ist (oder enthält) das ein Name ?
  *  → { worte, vertraut } : die Wörter des Satzes ; `vertraut` : es war ein Satz des Hauses. Ist der Satz des Hauses durchweg sicher und klingt er wie das Gehörte, gilt er. Sonst Stück für Stück : ein Name, der so klang, wird eingesetzt ;
  *  ein Wort, das die Liste gar nicht kennt (« Bagger », « Stellwerk »), bleibt, wie es frei gehört wurde. */
-export function zusammen(erst, zweit, { kennt = () => true, name = () => false, folge = () => true } = {}) {
-  const e = erst || [], z = zweit || [], fertig = (l, vertraut) => ({ worte: fragewort(l, e, z), vertraut }); if (!z.length || !e.length) return { worte: e.map((x) => x.word), vertraut: false };
+export function zusammen(erst, zweit, { kennt = () => true, name = () => false, folge = () => true, fremd: andereSprache = false } = {}) {
+  const e = erst || [], z = zweit || [], fertig = (l, vertraut) => ({ worte: andereSprache ? l : fragewort(l, e, z), vertraut }); if (!z.length || !e.length) return { worte: e.map((x) => x.word), vertraut: false };
   const gut = (x) => (x.word === "[unk]" ? 0 : Number(x.conf) || 0), mittel = (l) => (l.length ? l.reduce((s, x) => s + gut(x), 0) / l.length : 0), worte = (l) => l.map((x) => x.word).join(" ");
   const laut = (l) => klang(l.map((x) => (x.word === "[unk]" ? "" : x.word)).join("")), abstand = (a, b) => { const x = laut(a), y = laut(b), n = Math.max(x.length, y.length, 1); return fehler(x, y, n) / n; };
   const weit = abstand(e, z);

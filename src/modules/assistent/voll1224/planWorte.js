@@ -2,7 +2,7 @@
 // Ein Wochentag in einem Auftrag ist der kommende : heute ist Donnerstag, « am Donnerstag » ist der in einer Woche ; für heute sagt man « heute ».
 import { txt, klein, datumZahlen, tagLesen, kwIm } from "../handelnBueroHilfe.js";
 import { berlinTag, berlinTagPlus, isoWeek } from "../../../lib/dates.js";
-import { funktionsCode, normFunktion, FUNKTIONS_KATALOG } from "../../../lib/funktionen.js";
+import { funktionsCode, normFunktion, FUNKTIONS_KATALOG } from "../../../lib/funktionen.js"; import { mitKuerzel } from "./funktionsWorte.js";
 
 const LANG = ["montag", "dienstag", "mittwoch", "donnerstag", "freitag", "samstag", "sonntag"], KURZ = { mo: 0, di: 1, mi: 2, do: 3, fr: 4, sa: 5, so: 6 };
 const K = "(mo|di|mi|do|fr|sa|so)\\.?";
@@ -65,7 +65,7 @@ const FN_WORT = new Map([["sicherungsposten", "100"], ["sicherungspostens", "100
 const voll = (code) => { const f = FUNKTIONS_KATALOG.find((x) => String(x.code) === String(code)); return f ? `${f.code} ${f.kuerzel}` : null; };
 /** Die Funktionen des Satzes mit ihrer Zahl, in der Reihenfolge der Rede. Ein klein geschriebenes « sa » oder « so » neben einem Tag ist keine Funktion. */
 export function funktionen(satz) {
-  const w = glatt(satz).split(/[^\p{L}\p{N}]+/u).filter(Boolean), out = [];
+  const w = glatt(mitKuerzel(satz)).split(/[^\p{L}\p{N}]+/u).filter(Boolean), out = [];
   for (let i = 0; i < w.length; i += 1) {
     const k = klein(w[i]); let f = null, breit = 1;
     if (w[i + 1] && /^(?:sa|arb|mo|atws|ws)$/iu.test(w[i]) && funktionsCode(`${w[i]} ${w[i + 1]}`) && /^(?:w|lf|bed|hfe)$/iu.test(w[i + 1])) { f = voll(funktionsCode(`${w[i]} ${w[i + 1]}`)); breit = 2; }
@@ -74,3 +74,6 @@ export function funktionen(satz) {
   }
   return out;
 }
+
+/** « Such einen Ersatz für Enno am Montag und frag die anderen » : EIN Auftrag (in die Runde fragen), nicht zwei. */
+export const ersatzFragen = (s) => /\bsuch\S*\s+(?:\S+\s+){0,3}(?:ersatz|wen|jemand\p{L}*)/iu.test(s) && /\bfrag\S*\s+(?:.*\b)?(?:rum|herum|alle|anderen?|leute|runde|team|jungs|kollegen)\b/iu.test(s);

@@ -111,9 +111,9 @@ describe("der Beweis (25.12., ZWILLING-SMART-3 ; zwilling:dossier_1225)", () => 
   it("geprüft, wartet, nicht gelesen ; wieder offen : der Grund und die Knöpfe sind zurück", async () => {
     if (!browser()) return; await zeigen(ZUSAGEN); await knopf("2 Personen jetzt erinnern").click(); await page.getByText("2 Personen erinnert, 23:12").waitFor(); expect(await page.locator("[data-beweis]").count()).toBe(0);   // Schlüssel aus : wie gestern
     const b = (x) => page.evaluate(([p, y]) => window.__beweis(p, y), [ZUSAGEN, { schritte: [], offen: [], ...x }]);
-    await b({ stand: "wartet", satz: "2 Zusagen fehlen noch.", schritte: [{ id: "gesendet", da: true }, { id: "zugesagt", da: false }, { id: "geprueft", da: false }] }); await page.getByText("2 Zusagen fehlen noch.").waitFor(); expect(await page.locator(".loes-beweis li").allInnerTexts()).toEqual(["Gesendet", "Zusage fehlt", "Noch nicht gelöst"]);
+    await b({ stand: "wartet", satz: "2 Zusagen fehlen noch.", schritte: [{ id: "gesendet", da: true }, { id: "zugesagt", da: false }, { id: "geprueft", da: false }] }); await page.getByText("2 Zusagen fehlen noch.").waitFor(); expect(await page.locator(".loes-schritte li").count()).toBe(0); await knopf("Einzelheiten").click(); expect(await page.locator(".loes-schritte li").allInnerTexts()).toEqual(["Gesendet", "Zusage fehlt", "Noch nicht gelöst"]);
     await b({ stand: "ungelesen", satz: "Noch nicht nachgelesen." }); await knopf("Neu lesen").waitFor(); expect((await lesen()).text).not.toContain("Gelöst");
-    expect(await b({ stand: "geprueft", satz: "Gelöst um 23:13 · geprüft" })).toEqual({}); await page.getByText("Gelöst um 23:13 · geprüft").waitFor(); expect(await knopf("2 Personen jetzt erinnern").count()).toBe(0);
+    expect(await b({ stand: "geprueft", satz: "Gelöst um 23:13 · geprüft" })).toEqual({}); await page.getByTitle("Gelöst um 23:13 · geprüft").getByText("geprüft").waitFor(); expect(await knopf("2 Personen jetzt erinnern").count()).toBe(0);
     expect(await b({ stand: "offen", satz: "Wieder offen: 2 Zusagen fehlen noch.", offen: [["schicht:2026-12-21:1-3", "x"]] })).toEqual({ "schicht:2026-12-21:1-3": "Wieder offen: 2 Zusagen fehlen noch." }); await page.getByText("Wieder offen: 2 Zusagen fehlen noch.").waitFor(); expect(await knopf("2 Personen jetzt erinnern").count()).toBe(1);
   });
 });

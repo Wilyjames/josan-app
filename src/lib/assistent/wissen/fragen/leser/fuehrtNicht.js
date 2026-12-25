@@ -66,6 +66,8 @@ export const FUEHRT_NICHT = Object.freeze({
   entfernung: ["Eine Entfernung zur Baustelle rechne ich hier nicht aus.", "Die Karte und die Wege zeigt die Seite Fahrgemeinschaft."],
   fahrtkosten: ["Was die Fahrten kosten, führt die App nicht je Fahrt.", "Gesparte Kilometer und Tankbelege kenne ich."],
   lnpruefer: ["Wer einen Leistungsnachweis geprüft hat, sage ich hier nicht.", "Den Stand sage ich dir. Wer etwas geändert hat, steht im Verlauf."],
+  hochrechnung: ["Eine Hochrechnung bis zum Jahresende rechnet die App nicht.", "Was bis heute berechnet ist, sage ich dir. Frag mich: „Wie hoch ist der Umsatz in diesem Jahr?“"],
+  lnspaet: ["Wie viele Leistungsnachweise zu spät kamen, zählt die App nicht als Anteil.", "Welche gerade fehlen und seit wann, sage ich dir. Frag mich: „Welche Leistungsnachweise fehlen?“"],
   lndauer: ["Wie lange es bis zur Unterschrift dauert, misst die App nicht.", "Frag mich: „Welche Leistungsnachweise sind nicht unterschrieben?“"],
   kontrolle: ["Eine Liste der Kontrollen führt die App nicht.", "Was aufgefallen ist, steht als Abweichung im Register. Frag mich: „Was hat der Prüfer bemängelt?“"],
   prozessstand: ["Wann ein Prozess veraltet ist, führt die App nicht.", "Die Unterlagen findest du im Bereich Qualität."],

@@ -11,12 +11,12 @@ const WER = Object.freeze([
   ["kraftstoff", W("tank|sprit|diesel|benzin|kraftstoff|adblue")],
   ["fahrgemeinschaft", W("fahrgemeinschaft|mitfahr|besatzung|abfahrt|treffpunkt")],
   ["fuhrpark", W("fahrzeug|auto(?![\\p{L}])|autos|wagen|kombi|kastenwagen|kleinwagen|transporter|bus(?![\\p{L}])|sprinter|caddy|vito|crafter|bulli|reifen|tüv|werkstatt|führerschein|kennzeichen|ölwechsel")],
+  ["material", W("mietgerät|mietmaterial|\\p{L}*bestellung\\s+(?!.*(?:essen|zimmer))|\\p{L}*(?:bagger|kran|aggregat|kompressor|radlader|lichtmast|handlampe\\p{L}*|lampen?|leuchten?|gitter|baken?|packliste)(?![\\p{L}])|lieferant\\p{L}*|material|gitter|bagger|gerät|warngerät|funkgerät|schilder|baken|leuchten|lampen|akku|lager|inventar|bestand|lieferung")],
   ["unterkunft", W("unterkunft|pension|hotel|wohnung|zimmer|bett(?![\\p{L}])|betten|mietvertrag|vermieter|haus(?![\\p{L}])")],
-  ["material", W("material|gitter|bagger|gerät|warngerät|funkgerät|schilder|baken|leuchten|lampen|akku|lager|inventar|bestand|lieferung")],
   ["lohn", W("lohn|gehalt|stundensatz|vorschuss|abrechnung|überstunden|stundenkonto|zuschlag|arbeitszeit|ist-?zeit|stunden|überweis|steuer|sv-?nummer|iban|konto(?![\\p{L}])")],
   ["projektmanager", W("projekt|angebot|nachtrag|kunden?(?![\\p{L}])|auftraggeber|machbarkeit|vertrag\\s+mit")],
   ["statistiker", W("statistik|auswertung|bericht")],
-  ["verwaltung", W("akte|vertrag|urlaub|krank|attest|schulung|unterweisung|nachweis|ausweis|schuhe|sicherheitsschuh|jacke|hose|handschuh|helm|weste|schutz|kleidung|adresse|telefon|nummer|mitarbeiter|personal|bescheinigung|termin|dokument|formular|zugang|passwort")],
+  ["verwaltung", W("\\p{L}*(?:jacken?|schuhe?|hosen?|westen?|helme?|stiefel)(?![\\p{L}])|unfallbericht|akte|vertrag|urlaub|krank|attest|schulung|unterweisung|nachweis|ausweis|schuhe|sicherheitsschuh|jacke|hose|handschuh|helm|weste|schutz|kleidung|adresse|telefon|nummer|mitarbeiter|personal|bescheinigung|termin|dokument|formular|zugang|passwort")],
   ["einsatzleiter", W("schicht|plan(?![\\p{L}])|baustelle|einsatz|posten|sipo|ersatz|nachtschicht|frühschicht|tausch|bedarf")]]);
 /** Die Abteilung für diesen Satz, oder null. */
 export const abteilungFuer = (satz) => (WER.find(([, re]) => re.test(String(satz || ""))) || [])[0] || null;
@@ -30,4 +30,9 @@ export function auftragWeiter(q, e, f, { kontext = null, jetzt = new Date() } = 
   const zu = (d) => (fragt && d !== drole ? `Frag ${den(d)}: Könnt ihr das bitte übernehmen? ${auftrag}` : `Weise ${EIGEN[d]} eine Aufgabe zu: ${auftrag}, bis ${bis}`), dazu = ((f && f.saetze) || []).map(text).filter((t) => t.startsWith("Dazu steht in der App:")).slice(0, 1);
   const fremd = an && an !== drole, chips = [...(fremd ? [{ text: `Ja, an ${den(an)}`, frage: zu(an) }] : []), ...(fragt ? [] : [{ text: fremd ? "Als Aufgabe für mich" : "Ja, als Aufgabe aufschreiben", frage: zu(drole) }]), ...(fragt && !fremd ? [{ text: "Ja, erinnere mich daran", frage: `Erinnere mich morgen um 8 Uhr: ${auftrag}` }] : [])]; if (!chips.length) return null;
   return antwortBauen(fremd ? `Das ist ein Auftrag für ${den(an)}` : "Das habe ich als Auftrag verstanden", { mehr: ["Es ist noch nichts geändert.", ...dazu, fremd ? "Soll ich ihn weitergeben?" : fragt ? "Soll ich dich morgen daran erinnern?" : "Soll ich ihn dir als Aufgabe aufschreiben?"], chips });
+}
+/** « Da bin ich nicht sicher » (kartenWache.js) bleibt nie ohne Weg : der Satz geht mit einem Tipp als Aufgabe an die, die es machen. */
+export function mitWeg(q, f, o = {}) {
+  if (!f || (f.vorschlaege || []).length || !/^Da bin ich nicht sicher/u.test(text((f.saetze || [])[0]))) return f;
+  const w = auftragWeiter(q, { auftragOffen: true }, null, o); return w && (w.vorschlaege || []).length ? { ...f, vorschlaege: w.vorschlaege } : f;
 }
