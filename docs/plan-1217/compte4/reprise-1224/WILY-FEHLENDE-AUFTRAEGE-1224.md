@@ -184,31 +184,31 @@ Même cadre pour tous : carte, « Ja », résultat relu dans la base, Rückgäng
 - [ ] S2 · `lnDossier.phaseSetzen`
 - [x] S2 · `lnManagement.akzeptieren` 74fb0b3fcdc
 - [ ] S2 · `lnManagement.alsErhalten`
-- [ ] SMART-4 · `lnManagement.boxAkzeptieren`
-- [ ] SMART-4 · `lnManagement.boxManuellZuordnen`
-- [ ] SMART-4 · `lnManagement.boxNeuZuordnen`
-- [ ] SMART-4 · `lnManagement.dateiLoeschen`
-- [ ] SMART-4 · `lnManagement.entkoppeln`
-- [ ] SMART-4 · `lnManagement.neuZuordnen`
+- [x] SMART-4 · `lnManagement.boxAkzeptieren` · 96bef1bce5b
+- [x] SMART-4 · `lnManagement.boxManuellZuordnen` · 96bef1bce5b
+- [x] SMART-4 · `lnManagement.boxNeuZuordnen` · 96bef1bce5b
+- [x] SMART-4 · `lnManagement.dateiLoeschen` · 96bef1bce5b
+- [x] SMART-4 · `lnManagement.entkoppeln` · 96bef1bce5b
+- [x] SMART-4 · `lnManagement.neuZuordnen` · 96bef1bce5b
 - [x] S2 · `lnPostfach.ausnahmeSetzen` 74fb0b3fcdc
-- [ ] SMART-4 · `lnPostfach.erwartungBestaetigen`
+- [x] SMART-4 · `lnPostfach.erwartungBestaetigen` · 96bef1bce5b
 - [x] S2 · `lnPostfach.kwOeffnen` 74fb0b3fcdc
 - [x] S2 · `lnPostfach.kwSchliessen` 74fb0b3fcdc
-- [ ] SMART-4 · `lnPostfach.prioritaetSetzen`
-- [ ] SMART-4 · `nachfassen.nachfassen`
-- [ ] SMART-4 · `notifications.ablehnungGrundKorrigieren`
+- [x] SMART-4 · `lnPostfach.prioritaetSetzen` · 96bef1bce5b
+- [x] SMART-4 · `nachfassen.nachfassen` · 96bef1bce5b
+- [x] SMART-4 · `notifications.ablehnungGrundKorrigieren` · 96bef1bce5b
 - [x] S2 · `projekte.nachtragAbrechnen` 65ce9dbdc86
 - [x] S2 · `projekte.nachtragAendern` 65ce9dbdc86
 - [x] S2 · `projekte.nachtragZahlung` 65ce9dbdc86
 - [x] S2 · `projekte.varianteAnnehmen` 65ce9dbdc86
 - [x] S2 · `rechnung.bezahltSetzen` 74fb0b3fcdc
-- [ ] SMART-4 · `statistik.rechnungZeitraumSetzen`
-- [ ] SMART-4 · `tagesbericht.auftragUebernehmen`
-- [ ] SMART-4 · `tagesbericht.hinweisBestaetigen`
-- [ ] SMART-4 · `tagesbericht.schwaerzen`
-- [ ] SMART-4 · `tagesbericht.vorschlagAbwahl`
+- [x] SMART-4 · `statistik.rechnungZeitraumSetzen` · 96bef1bce5b
+- [x] SMART-4 · `tagesbericht.auftragUebernehmen` · 96bef1bce5b
+- [x] SMART-4 · `tagesbericht.hinweisBestaetigen` · 96bef1bce5b
+- [x] SMART-4 · `tagesbericht.schwaerzen` · 96bef1bce5b
+- [x] SMART-4 · `tagesbericht.vorschlagAbwahl` · 96bef1bce5b
 - [x] S2 · `todo.todoNachricht` 65ce9dbdc86
 - [x] S2 · `todo.todoOrganisation` 65ce9dbdc86
-- [ ] SMART-4 · `todo.vorschlagUebernehmen`
-- [ ] SMART-4 · `verlauf.richtigstellen`
+- [x] SMART-4 · `todo.vorschlagUebernehmen` · 96bef1bce5b
+- [x] SMART-4 · `verlauf.richtigstellen` · 96bef1bce5b
 

@@ -118,7 +118,7 @@ Regardé en images dans l'app montée, données inventées. Images : captures/pr
 | Unterkunft sans lit, nuit partagée | SMART-3, 9ebbaf9d2 | **OUI**, 390 clair et sombre | | peut partir |
 | « Ersatz jetzt entscheiden » (Lage), « Nicht einsetzen » | SMART-3 lot6e, 6efb6fcf4 | **OUI**, 390 | | nomme le remplaçant et dit que c'est fait |
 | Tausch à deux, Ersatz gefunden | SMART-2, a1b4ded4f6c | **OUI**, 390 | « 15 Std. in 1 Schicht » à vérifier | dit à SMART-2 |
-| Ligne « Scheine » (Lage) | Z3 | **pas encore** | bouton vert ; carte devant la Begrüßung | dit à Z3 |
+| Ligne « Scheine » (Lage) | Z3, dans c4/zug43-stand-0045 | **OUI**, 390 clair et sombre | carte sous la Begrüßung, boutons pleine largeur | peut partir |
 | Mitarbeiter : un bouton par chose qui attend | MA-TELEFON, 64e7514243d | **OUI**, 360 et 390, clair et sombre | refait par moi | clé zwilling:loest_alles_1224 |
 | Wily : « Ja, … » pleine largeur, sans « Verlauf » | SMART-1, e1e9db455f1 | **OUI**, 390 clair et sombre | la même phrase écrite deux fois, dite à SMART-1 | peut partir |
 | Ablauf qui hängt : proposition, Rückgängig, réponse | JUMEAU-3, l31 | **OUI**, 390 sombre | | peut partir |
@@ -127,7 +127,10 @@ Regardé en images dans l'app montée, données inventées. Images : captures/pr
 | « Recht fehlt », « Zugang fehlt » dans la ville | JUMEAU-3, l36 | **OUI** avec la feuille du téléphone | « (ohne Namen) » répété quatre fois | dit à JUMEAU-3 |
 | « Ersatz jetzt entscheiden », trois choix | SMART-3, lot 6g, f27fbd6aec3 | **OUI**, 390 clair et sombre | | peut partir |
 | Boutons du Zwilling dans la vraie ville | page ffdc4ef0dd6 + feuille 2f75686bc4a | **OUI**, 360 et 390 : 417 boutons, tous au pouce | refait par moi | à prendre à la construction de la page |
-| Mots clairs, app du Mitarbeiter | MA-TELEFON, e4af9928f43 | **OUI**, 360 et 390, clair et sombre | refait par moi | clé ma:klare_worte_1225 |
+| Mots clairs, app du Mitarbeiter | MA-TELEFON, ad509173e54 | **OUI**, 360 et 390, clair et sombre | refait par moi | clé ma:klare_worte_1225 |
+| Les neuf moteurs de la ville, nouveaux noms | JUMEAU-1, ce59f782bb3 | **OUI**, 360 et 390 | Mehrkosten : le bandeau dit « unbekannt », la fenêtre « Kosten vollständig » | dit à JUMEAU-1 |
+| « Person fehlt », tous d'un coup (ville) | SMART-2 lot 25, c84ebe29d4f | **OUI**, 390, avec la feuille du téléphone | l'horloge reste rouge quand la ligne est « erledigt » | dit à SMART-2 |
+| « Einsatz freigeben », avec remplaçants | SMART-2 lot 26, c84ebe29d4f | **pas encore**, 390 | le bouton qui résout est le plus pâle ; un pavé en gras | dit à SMART-2 |
 <!-- /Telefon -->
 
 <!-- Büro -->
