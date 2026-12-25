@@ -21,6 +21,7 @@ import { dranSeite } from '../direkt/dranSeite.js'
 import { wegeSeite } from '../direkt/teile/wege.js'
 import { ruheAn } from '../direkt/ruheSchalter.js'
 import { dossierAn } from '../direkt/dossierSchalter.js'
+import { filmStromNeu } from './filmStrom.js'
 import { filmAn } from '../direkt/filmSchalter.js'
 
 export const PULS_MS = 20000, GEDULD_MS = 45000, ERST_BILD_MS = 5000, HOLT_MS = 2500, WIEDER_SEITE_MS = 15000
@@ -39,7 +40,7 @@ export const sitzungDa = (wer) => !!(SITZUNG && wer && SITZUNG.wer.startsWith(we
  *  @param o.rechte    () => { lesen, simulieren, einstellen, tief } (../rechte/planspielRechte.js) : part avec les données (d3.planspielRechte), donc juste dès le premier affichage
  *  @param o.lebt      () => Promise<boolean> : le serveur répond-il ? (Host.jsx) ; sans lui, cinq clés tombées suffisent à dire « unterbrochen »
  *  @param o.werJetzt  () => le compte connecté MAINTENANT : une lecture finie sous un autre compte (changé dans un autre onglet) n'est ni montrée ni gardée */
-export function buehneNeu({ antrieb, horcher, letzte: ablage = null, ursprung, wer = null, werJetzt = () => wer, ich, mensch = null, zeige, schliessen = () => {}, rechte = null, gelernt = null, lebt: serverLebt = null, netzDa = () => typeof navigator === 'undefined' || navigator.onLine !== false, planen = (f, ms) => setTimeout(f, ms), abbrechen = (t) => clearTimeout(t) }) {
+export function buehneNeu({ antrieb, horcher, letzte: ablage = null, ursprung, wer = null, werJetzt = () => wer, ich, mensch = null, zeige, schliessen = () => {}, rechte = null, gelernt = null, lebt: serverLebt = null, filmNeu = filmStromNeu, netzDa = () => typeof navigator === 'undefined' || navigator.onLine !== false, planen = (f, ms) => setTimeout(f, ms), abbrechen = (t) => clearTimeout(t) }) {
   // le droit se relit à chaque fois : retiré dans la matrice, la ville gardée avec les montants ne revient pas
   const werIch = () => { if (!wer) return null; const { geld, tank } = ichVonSeite(ich.k); return `${wer}|${ich.k}|${geld}|${tank}${rechte ? '|' + JSON.stringify(rechte()) : ''}` }
   // la clé d'aujourd'hui, jamais celle d'une lecture gardée : éteinte, elle s'éteint aussi sur la dernière ville
@@ -56,6 +57,8 @@ export function buehneNeu({ antrieb, horcher, letzte: ablage = null, ursprung, w
   let bild = { phase: 'laden', src: null, grund: null, anteil: 0 }
   const setz = (x) => { if (!lebt) return; bild = { ...bild, ...x }; zeige(bild) }
   const post = (art, rest) => { const f = rahmen && rahmen.contentWindow; if (!lebt || !f || !bereit) return false; f.postMessage(harmlos(nachricht(art, rest)), ursprung); return true }
+  // JUMEAU-1 25.12 : chaque geste neuf du journal joue dans la ville (clé zwilling:zeitfilm_1225, lue à chaque tour)
+  const film = filmNeu({ profil: (profileVonSeite(ich.k) || [])[0] || null, speicher: typeof window === 'undefined' ? null : window.storage, schicken: (gesten) => { const f = rahmen && rahmen.contentWindow; if (lebt && f && bereit && !fremd()) f.postMessage(harmlos({ von: 'josan-film', gesten }), ursprung) } })
   const weg = () => { if (!fremd()) return false; if (lebt) schliessen(); return true }   // die Stadt des einen bleibt nicht vor dem anderen stehen
   /** 'live' : chaque changement arrive tout de suite · 'minute' : le canal rapide est fermé, mais l'app lit (chaque minute, tout) · 'weg' : pas de réseau, ou le serveur ne répond pas */
   const netzArt = (n) => (n === 'offline' || serverWeg ? 'weg' : n === 'live' ? 'live' : liest || (gutAm && Date.now() - gutAm < GUT_MS) ? 'minute' : 'weg')
@@ -151,7 +154,7 @@ export function buehneNeu({ antrieb, horcher, letzte: ablage = null, ursprung, w
     nachricht(e) {
       const d = lebt ? vonSeite(e, { ursprung, fenster: rahmen && rahmen.contentWindow }) : null; if (!d) return
       if (d.art === 'bereit') { bereit = true; if (geduldT !== null) { abbrechen(geduldT); geduldT = null } for (const k of BLOECKE) delete hat[k]; puls(); senden(jetzt || misch || letzte) }
-      else if (d.art === 'gezeigt') { da = true; if (bild.phase !== 'seite') setz({ phase: 'seite', grund: null }); lesen(); if (!d.fragt && !kannNicht) { kannNicht = true; A.wecken(new Set(OHNE_FRAGE)) } }   // une page d'avant ne sait pas demander : tout est lu pour elle, comme avant
+      else if (d.art === 'gezeigt') { da = true; film.los(); if (bild.phase !== 'seite') setz({ phase: 'seite', grund: null }); lesen(); if (!d.fragt && !kannNicht) { kannNicht = true; A.wecken(new Set(OHNE_FRAGE)) } }   // une page d'avant ne sait pas demander : tout est lu pour elle, comme avant
       else if (d.art === 'fehler') { console.error('[planspiel-fassung] ' + String(d.grund || '').slice(0, 200)); if (!da) setz({ phase: 'fehler', grund: 'start' }) }   // une page déjà montrée garde l'ancienne lecture et le dit elle-même
       else if (d.art === 'lesen') { const n = nameVon(d); if (n) A.wecken(new Set(n)); else A.wecken() }   // avec un vœu : seulement ce Teil (direkt/nachfrage.js)
       else if (d.art === 'zurueck') schliessen()
@@ -162,6 +165,6 @@ export function buehneNeu({ antrieb, horcher, letzte: ablage = null, ursprung, w
     nochmal,
     /** Le réseau revient : une page qui n'était pas venue, ou une ville restée sans fichiers, est redemandée tout de suite. */
     netzWieder() { if (lebt && bild.phase === 'fehler' && bild.grund !== 'daten') nochmal() },
-    stop() { lebt = false; frageZu(); wiederAb(); for (const t of [pulsT, geduldT, erstT]) if (t !== null) abbrechen(t); if (H) H.stop(); A.stop() },
+    stop() { lebt = false; film.stop(); frageZu(); wiederAb(); for (const t of [pulsT, geduldT, erstT]) if (t !== null) abbrechen(t); if (H) H.stop(); A.stop() },
   }
 }
