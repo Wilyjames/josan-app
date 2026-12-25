@@ -1,0 +1,11 @@
+// Z0 25.12 : zehn neue Sätze der LN-Abteilung. Erfundene Welt.
+import { it, expect, vi } from "vitest";
+vi.mock("../../supabase.js", () => ({ supabase: { rpc: async () => ({ data: null, error: null }), auth: { getSession: async () => ({ data: { session: null } }) } } }));
+const { klartext, frageText } = await import("../../modules/assistent/voll1224/klartext1225.js"); const { diktiert } = await import("../../lib/assistent/sueddeutsch1225.js");
+const jetzt = new Date("2026-12-24T10:00:00Z"), welt = { data: { stammdaten: { mitarbeiter: ["Enno Sandmark", "Arvid Brachfeld"].map((name, i) => ({ id: `m${i}`, name })) }, weeks: [{ tag: "x", monday: "2026-12-20T23:00:00Z", blocks: [{ titles: ["Testdorf BÜ"] }, { titles: ["Probeheim Strecke"] }, { titles: ["Modellingen Hbf"] }] }] } };
+const z = (drole) => ({ welt, jetzt, kontext: { drole } }), k = (s, d = "lnb") => klartext(diktiert(s), z(d)), f = (s, d = "lnb") => frageText(diktiert(s), z(d));
+it("Fragen", () => {
+  for (const [s, y] of [["nu sache mal was is heute an elenns reingekomm", "Welche Leistungsnachweise sind heute eingegangen?"], ["gibts für testdorf zwei ma den selben l n vom neunzehnten", "Welche Leistungsnachweise sind für Testdorf BÜ vom 19.12.2026?"], ["wer vergisst'n das immer am meisten mit de zettel", "Von wem fehlen Leistungsnachweise?"], ["warum is der von arvid zurück gegangen", "Warum wurde der Leistungsnachweis von Arvid Brachfeld abgelehnt?"],
+    ["wer war am zwei und zwanzigsten in probeheim und wer davon hat nüscht abgegeben", "Wer war am 22.12.2026 in Probeheim Strecke und welche Leistungsnachweise fehlen für Probeheim Strecke am 22.12.2026?"]]) expect(f(s), s).toBe(y);
+});
+it("Bemerkung am Nachweis", () => { expect(JSON.stringify(k("bemerkung rein bei modellingen gestern komma zwei stunden warten wegen verspätung"))).toMatch(/Setz im Leistungsnachweis Modellingen Hbf vom 23\.12\.2026 die Bemerkung auf .*warten wegen verspätung/iu); });

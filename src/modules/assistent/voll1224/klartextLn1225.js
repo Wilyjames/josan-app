@@ -21,6 +21,8 @@ export const LN_KLAR = [
   [/\bunterschrift\p{L}*\b.*\bwart\p{L}*|\bwart\p{L}*\b.*\bunterschrift\p{L}*/iu, (x) => (x.drole === "lnb" && !x.P.length ? `Welche Leistungsnachweise warten auf die Unterschrift des Kunden${x.O.length === 1 ? ` in ${x.O[0]}` : ""}?` : null), true],
   // der eigene Urlaub mit beiden Tagen, in jedem Profil : « ich brauch mal urlaub vom vierten bis achten januar »
   [/^(?!.*\b(?:genehmig|ablehn|zurück|stornier|trag|eintrag)\p{L}*)(?=.*\burlaub\b)(?=.*\b(?:ich|mir)\b)/iu, (x) => (x.d.length === 2 && !x.P.length && !/\b(?:wer|wann|hab\p{L}*\s+ich|falsch|nicht)\b/iu.test(x.s) ? `Ich möchte Urlaub vom ${x.d[0]} bis ${x.d[1]}` : null), true],
+  // « bemerkung rein bei modellingen gestern, zwei stunden warten wegen verspätung »
+  [/\bbemerkung\b/iu, (x) => { const m = /^(?:bitte\s+)?(?:(?:schreib|trag|setz|mach)\p{L}*\s+)?(?:(?:als|die|eine|ne)\s+)?bemerkung\b[^,:]*[,:]\s*(.{4,})$/iu.exec(x.s); return x.drole === "lnb" && m && x.O.length === 1 && x.vergangen && !/\b(?:raus|weg|lösch\p{L}*|entfern\p{L}*)(?!\p{L})/iu.test(x.s) ? `Setz im Leistungsnachweis ${x.O[0]} vom ${x.vergangen} die Bemerkung auf ${m[1][0].toUpperCase()}${m[1].slice(1).trim()}` : null; }, true],
   // Zeitraum
   [/\bzeitraum\b.*\b(?:festlegen|setzen|übernehmen|eintragen)\b/iu, (x) => { if (x.drole !== "lnb" || x.O.length !== 1 || /\b(?:gehört|häng)\b/iu.test(x.s)) return null; const T = tage(x); return T ? `Übernimm den Leistungszeitraum für ${x.O[0]} vom ${T[0]} bis ${T[1]}` : null; }, true],
   [/\bzeitraum\b.*\bgehört\s+(?:zu|nach|auf)\b/iu, (x) => (x.drole === "lnb" && x.reihe.length === 2 ? `Häng den Leistungszeitraum von ${x.reihe[0]} auf ${x.reihe[1]} um` : null), true],
@@ -35,6 +37,12 @@ const woche = (x) => { const iso = x.tag && x.tag.split(".").reverse().join("-")
 
 /** Fragen, Form wie FRAGEN in klartextMehr1225.js. */
 export const LN_FRAGEN = [
+  // Z0 25.12 (176 neue Sätze) : eingegangen, zweimal da, wer am meisten schuldet, warum zurück, wer war da und hat nicht abgegeben
+  [/\b(?:rein\s?gekomm\p{L}*|rein\s?jekomm\p{L}*|eingegangen|eingang|angekommen|rin\s?jekomm\p{L}*)\b/iu, (x) => (meint(x) && !x.P.length ? `Welche Leistungsnachweise sind ${/\bheute\b/iu.test(x.s) ? "heute" : x.vorbei ? `am ${x.vorbei}` : "diese Woche"} eingegangen?` : null)],
+  [/\b(?:doppelt\p{L}*|zweimal|zwei\s+mal?|zwee\s+ma)\b/iu, (x) => (meint(x) && x.O.length === 1 && x.vorbei && !/\b(?:lösch|weg|raus|entfern)\p{L}*/iu.test(x.s) ? `Welche Leistungsnachweise sind für ${x.O[0]} vom ${x.vorbei}?` : null)],
+  [LN, (x) => (meint(x) && !x.P.length && !x.O.length && /^(?:und\s+)?wer\b/iu.test(x.s) && /\b(?:meisten|häufigsten|ständig|immer|dauernd|oft)\b/iu.test(x.s) && /\b(?:verg\p{L}*|fehl\p{L}*|schuld\p{L}*|schlamp\p{L}*|spät\p{L}*)\b/iu.test(x.s) ? "Von wem fehlen Leistungsnachweise?" : null)],
+  [/\b(?:warum|wieso|weshalb)\b.*\b(?:zurück\s?(?:gegangen|jejang\p{L}*|gekommen|gegeben)?|abgelehnt|zurückgewiesen)\b/iu, (x) => (x.drole === "lnb" && x.P.length === 1 && !/\b(?:urlaub|antrag|vorschuss|beleg|geld)\b/iu.test(x.s) ? `Warum wurde der Leistungsnachweis von ${x.P[0]} abgelehnt?` : null)],
+  [/^wer\s+war\b/iu, (x) => (x.drole === "lnb" && x.O.length === 1 && x.vorbei && /\b(?:abgegeben|eingereicht|geschickt|abjegeben)\b/iu.test(x.s) ? `Wer war am ${x.vorbei} in ${x.O[0]} und welche Leistungsnachweise fehlen für ${x.O[0]} am ${x.vorbei}?` : null)],
   [/\bwo\b.*\bmeine?\s+(?:lns?|leistungsnachweise?|nachweise?)(?!\p{L})/iu, (x) => (x.drole === "lnb" ? "Welche Leistungsnachweise muss ich prüfen?" : null)],
   [/\b(?:gegenprüfen|gegenchecken|zur\s+(?:kontrolle|prüfung)|zum\s+(?:prüfen|kontrollieren))\b/iu, (x) => (x.drole === "lnb" && !x.P.length && !/\b(?:rechnung|kunde\p{L}*|auto|wagen)\b/iu.test(x.s) ? "Welche Leistungsnachweise muss ich prüfen?" : null)],
   [/\bbaustelle\p{L}*\b.*\bnachweis\p{L}*\b.*\b(?:hinterher|zurück|rückstand|offen\p{L}*|fehlen)\b/iu, (x) => (/\b(?:meisten?|schlimmsten|stärksten)\b/iu.test(x.s) ? "Welche Baustelle hat die meisten offenen LN?" : null)],
