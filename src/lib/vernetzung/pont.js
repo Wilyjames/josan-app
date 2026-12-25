@@ -21,7 +21,7 @@ import { PONT_VERLAUF, PONT_RPC, PONT_REPO, PONT_LADER, PONT_RETOUR } from "./po
 import { ENDE } from "./ereignisse.gen.js";
 import { PONT_DOMAENEN } from "./pontDomaenen/index.js";
 import { ereignisMelden } from "./ereignis.js";
-import { pontHoererSetzen, pontGemeldet, zwillingAm } from "./pontHoerer.js";
+import { pontHoererSetzen, pontGemeldet, pontNehmen, pontUebernommen, zwillingAm } from "./pontHoerer.js"; import { wirkungLaden } from "./lauf.js"; import { DEPOT_ECHT } from "../depotTuer1225.js";
 
 const txt = (v) => (v == null ? "" : String(v).trim());
 const einfach = (o) => (o && typeof o === "object" && !Array.isArray(o) ? Object.fromEntries(Object.entries(o).filter(([, v]) => v === null || ["number", "string", "boolean"].includes(typeof v))) : {});
@@ -134,19 +134,19 @@ export function rpcUmhuellen(client, domaenen = PONT_DOMAENEN) {
     return q;
   };
   h.__pont = true;
-  client.rpc = h;
+  client.rpc = h; pontUebernommen(client, "rpc");
   return true;
 }
 
 /** Les dépôts : le registre (PONT_REPO) et les tables de domaine. → { gesetzt, fehlt } */
 export async function repoUmhuellen(lader = PONT_LADER, domaenen = PONT_DOMAENEN) {
-  let gesetzt = 0; const fehlt = [];
+  let gesetzt = 0; const fehlt = [], ohren = new Map();   // ohren : dépôt → méthode → oreilles, pour ce qui attendait dans la file (pontHoerer.js)
   const setzen = async (laden, objName, methode, ohr, name) => {
     try {
       const mod = laden ? await laden() : null;
-      const obj = mod && mod[objName];
+      let obj = mod && mod[objName]; const echt = obj && obj[DEPOT_ECHT]; if (echt) obj = await echt();   // K7 25.12 : une porte (depotTuer1225.js) : attendre le vrai dépôt, sinon ses gestes restaient muets toute la session
       if (!obj || typeof obj[methode] !== "function" || Object.isFrozen(obj)) { fehlt.push(name); return; }
-      obj[methode] = umhuellen(obj[methode], ohr);
+      if (!ohren.has(obj)) ohren.set(obj, new Map()); const m = ohren.get(obj); m.set(methode, [...(m.get(methode) || []), ohr]);
       gesetzt += 1;
     } catch { fehlt.push(name); }
   };
@@ -158,14 +158,22 @@ export async function repoUmhuellen(lader = PONT_LADER, domaenen = PONT_DOMAENEN
     if (!e.objekt) continue;
     await setzen(e.lader, e.objekt, e.methode, domaenenOhr(e), `${e.ablauf} (${e.objekt}.${e.methode})`);
   }
+  // D'un seul trait, quand tout est connu : jusque-là l'enveloppe du début entend, à partir d'ici celle du pont ; aucun appel entre les deux.
+  for (const [obj, m] of ohren) for (const [methode, liste] of m) { for (const ohr of liste) obj[methode] = umhuellen(obj[methode], ohr); pontUebernommen(obj, methode); }
+  pontNehmen("depot", ({ objekt, methode, args, wert }) => { if (gescheitert(wert)) return; const m = ohren.get(objekt); for (const o of (m && m.get(methode)) || []) { try { o(args, wert, false); } catch { /* rien */ } } });
   return { gesetzt, fehlt };
 }
 
-/** Installation (une fois, clé AN) : l'oreille, puis RPC et dépôts. */
-export async function pontInstallieren({ lader = PONT_LADER, client = null, melden = ereignisMelden, domaenen = PONT_DOMAENEN } = {}) {
+/** K7 25.12 : les gestes des suites (wirkung/) ne descendent qu'avec le premier passage du lanceur, une vingtaine de secondes après l'ouverture ; avant, un signal finissait en « ohne_geste ».
+ *  Ils viennent donc d'abord, une fois ; une clé allumée entre-temps est prise au signal suivant (wirkungLaden ne reprend pas ce qu'il a). */
+let laedt = Promise.resolve();
+export const meldenMitGesten = (e, porten) => { laedt = laedt.then(() => (porten ? porten.laden : wirkungLaden)()).catch(() => {}); return laedt.then(() => (porten ? porten.melden : ereignisMelden)(e)); };
+
+/** Installation (une fois, clé AN) : l'oreille, puis RPC et dépôts ; chacun prend d'abord ce qui l'attendait. */
+export async function pontInstallieren({ lader = PONT_LADER, client = null, melden = (e) => meldenMitGesten(e), domaenen = PONT_DOMAENEN } = {}) {
   pontHoererSetzen((art, name, args, ergebnis) => (art === "befehl" ? befehlMelden(name, args, ergebnis, domaenen, melden) : pontMelden(art, name, args, ergebnis, melden)));
   let rpc = false;
-  try { const c = client || (await import("../../supabase.js")).supabase; rpc = rpcUmhuellen(c, domaenen); } catch { rpc = false; }
+  try { const c = client || (await import("../../supabase.js")).supabase; rpc = rpcUmhuellen(c, domaenen); const O = rpcOhren(domaenen); pontNehmen("rpc", ({ name, args, wert }) => { for (const o of O.get(name) || []) { try { o(args, wert, false); } catch { /* rien */ } } }); } catch { rpc = false; }
   const repo = await repoUmhuellen(lader, domaenen);
   return { rpc, ...repo };
 }

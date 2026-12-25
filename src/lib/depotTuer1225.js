@@ -26,6 +26,9 @@ export function depotsVorladen() {
   nachApp(() => (imMa() ? schirmDa() : null)).then(inRuhe).then(() => Promise.all([...alle].map((t) => t.laden().catch(() => {})))).catch(() => {});
 }
 
+/** Une porte rend le vrai dépôt à qui veut s'y brancher (lib/vernetzung/pont.js) : `await depot[DEPOT_ECHT]()`. Un dépôt sans porte n'a pas ce champ. */
+export const DEPOT_ECHT = Symbol.for("josan.depot.echt");
+
 export function depotTuer(lade) {
   let da = null, unterwegs = null;
   const laden = () => {
@@ -41,7 +44,7 @@ export function depotTuer(lade) {
       const merk = new Map();
       const spaeter = (k) => { if (!merk.has(k)) merk.set(k, (...a) => (da ? da[name][k](...a) : laden().then((m) => m[name][k](...a)))); return merk.get(k); };
       return new Proxy({}, {
-        get: (_z, k) => (da ? da[name][k] : typeof k !== "string" || k === "then" || k === "toJSON" || k === "$$typeof" ? undefined : spaeter(k)),
+        get: (_z, k) => (k === DEPOT_ECHT ? () => laden().then((m) => m[name]) : da ? da[name][k] : typeof k !== "string" || k === "then" || k === "toJSON" || k === "$$typeof" ? undefined : spaeter(k)),
         set: (_z, k, w) => { if (!da) throw new Error(`Dépôt ${name} : écriture de ${String(k)} avant l'arrivée`); da[name][k] = w; return true; },
         has: (_z, k) => (da ? k in da[name] : typeof k === "string"),
         ownKeys: () => (da ? Reflect.ownKeys(da[name]) : []),

@@ -27,7 +27,7 @@ import { AKTEN_KEY, aktenRegisterAus, aktenRegisterZurueck, normAktenRegister } 
 import { DOKUMENTATIONEN_KEY } from "../dokumentation/archiv.js"; import { betreffAnzeige } from "./kandidatenGruppen.js"; import { refsVon } from "./nachtragGruppe1223.js";   // P1 23.12 : « 13.07.2026 » dans la cloche ; le Betreff enregistré ne change pas
 import { darfSchreiben, schreibRechteAktuell, istProfil } from "../../lib/roles.js";
 import { nachtragUebergangFehler, NACHTRAG_ZAHLUNG_SCHALTER, nachtragZahlungFehler, nachtragNachweis } from "./nachtrag.js";   /* PN-07, PN-08 */ import { mengenGenehmigtAnwenden } from "./trackerStatus.js";   // T51 W3 : Menge genehmigt (E4)
-import { varianteBauen, varianteAnnehmenAnwenden, varianteText } from "../../lib/zwilling/variante.js";
+import { varianteBauen, varianteAnnehmenAnwenden, varianteText } from "../../lib/zwilling/variante.js"; import { pontFrueh } from "../../lib/vernetzung/pontHoerer.js";
 
 // M10-B3 (04.12) : l'écran Projekte range ici un OBJET { projekte, nachtraege, kataloge } ; la clé nue ["projekte"] porte le
 // TABLEAU de liste() (Akte, PhaseC, LN-Management, Audit). Une seule clé pour deux formes : le premier écran visité imposait la
@@ -131,7 +131,7 @@ const aktenRolle = (drole) => {
   return istProfil(s) ? s : drole;
 };
 
-export const aktenRepository = {
+export const aktenRepository = pontFrueh({
   async list() { return sGet(AKTEN_KEY, null); },
   /** Le registre recousu `{ eintraege, zaehler }`, tel que les écrans le
    *  lisent : les entrées de `state:akten`, les compteurs du carnet. */
@@ -272,7 +272,7 @@ export const aktenRepository = {
     }
     return { neu: erg.neu, mehrdeutig: erg.mehrdeutig, eintrag: erg.eintrag };
   },
-};
+});   // K7 25.12 : la file du pont des Abläufe (pontHoerer.js)
 
 // n°56 — les destinataires sont EXPORTES pour qu'un test puisse les lire.
 // Un Nachtrag eingereicht est une recette EN ATTENTE : elle change la
