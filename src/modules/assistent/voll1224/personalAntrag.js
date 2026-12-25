@@ -5,7 +5,7 @@
 //  que si la personne qui a le droit l'a décidé ; son « Ja » est cette décision, et sans le droit la demande part à qui décide, sans être lue.
 //  Les portes sont celles des écrans (antraege/repository.js, abwesenheit/ohneSchirm1224.js) ; un montant ne se montre qu'à qui le voit à l'écran.
 // ============================================================
-import { anzeigeTag, berlinTag } from "../../../lib/dates.js";
+import { ohneGrundOk, KEIN_GRUND } from "../../antraege/ohneGrund.js"; import { anzeigeTag, berlinTag } from "../../../lib/dates.js";
 import { txt, klein, nein, RUECKNAHME } from "../handelnBueroHilfe.js"; import { selbstLesen } from "../../../lib/assistent/selbstLesen1224.js";
 import { spanne, tage, kurz, namen, grundTrennen, personenLesen, zeitImSatz } from "./personalHilfe.js"; import { entscheidenLesen, antraegeLesen, UNGELESEN, weitergeben, kern, ABWESEND_TUER } from "./personalAbwesenheit.js";
 
@@ -44,9 +44,9 @@ async function sonstigeEntscheiden(o) {
   const { a, L, was, nameVon } = f, zeilen = [["Antrag", was(a)]], ich = o.kontext.drole;
   if (a.typ === "vorschuss" && a.betrag != null && L.vorschussBetragSichtbar(ich)) { const { euro } = await import("../../../lib/format.js"); zeilen.push(["Betrag", euro(a.betrag)]); }
   if (a.typ === "tausch" && a.zielMitarbeiterId) { const z = ((o.welt && o.welt.data && o.welt.data.stammdaten && o.welt.data.stammdaten.mitarbeiter) || []).find((m) => m && txt(m.id) === txt(a.zielMitarbeiterId)); if (z) zeilen.push(["Mit", txt(z.name)]); }
-  if (grund) zeilen.push(["Grund", grund]);
+  const ohne = status === "abgelehnt" && !grund && ohneGrundOk(a.typ); if (grund || ohne) zeilen.push(["Grund", grund || "keiner angegeben"]);
   if (status !== "pruefung" && (a.dateiId || a.fileId)) return { zeilen, offen: ["Hier liegt ein Dokument bei. Bitte sieh es zuerst an."], schritt: oeffnen };
-  if (status !== "genehmigt" && !grund) return { zeilen, halt: `Es fehlt der Grund. Zum Beispiel: ${status === "abgelehnt" ? `Lehne ${ARTIKEL[a.typ]} von ${nameVon(a)} ab: zu wenig Leute in dieser Woche` : `Nimm die Entscheidung über ${ARTIKEL[a.typ]} von ${nameVon(a)} zurück: falsche Angabe`}` };
+  if (status !== "genehmigt" && !grund && !ohne) return { zeilen, halt: `Es fehlt der Grund. Zum Beispiel: ${status === "abgelehnt" ? `Lehne ${ARTIKEL[a.typ]} von ${nameVon(a)} ab: zu wenig Leute in dieser Woche` : `Nimm die Entscheidung über ${ARTIKEL[a.typ]} von ${nameVon(a)} zurück: falsche Angabe`}` };
   const offen = [];
   if (EIGEN.has(a.typ)) {
     const [{ tauschKollegeFehler }, { vorschussSelbstGesperrt, EIGENER_VORSCHUSS_TEXT }, { tauschGenehmigenSperre }] = await Promise.all([import("../../antraege/timeline.js"), import("../../antraege/vorschussNichtSelbst.js"), import("../../antraege/tauschPruefungLesen1213.js")]);
@@ -56,7 +56,7 @@ async function sonstigeEntscheiden(o) {
     if (status === "pruefung" && Array.isArray(a.abzuege) && a.abzuege.length) return { zeilen, halt: "Vom Lohn wurde schon abgezogen. Zuerst muss der Abzug zurück; das macht die Lohnbuchhaltung im Schirm." };
   }
   if (status === "genehmigt") offen.push(`Du entscheidest: Mit „Ja“ genehmigst du ${ARTIKEL[a.typ]}.`); offen.push("Die Person bekommt eine Nachricht.");
-  return { zeilen, offen, schritt: schrittFuer(a, status, grund, ich, `${ARTIKEL[a.typ][0].toUpperCase()}${ARTIKEL[a.typ].slice(1)} von ${nameVon(a)} ${WORT[status]}`) };
+  return { zeilen, offen, schritt: schrittFuer(a, status, ohne ? KEIN_GRUND : grund, ich, `${ARTIKEL[a.typ][0].toUpperCase()}${ARTIKEL[a.typ].slice(1)} von ${nameVon(a)} ${WORT[status]}`) };
 }
 const schrittFuer = (a, status, grund, profil, text) => (EIGEN.has(a.typ)
   ? { porte: ANTRAG_TUER.SONSTIGE, args: { id: a.id, status, grund, erwartet: a.status, profil, name: txt(a.name) }, text }

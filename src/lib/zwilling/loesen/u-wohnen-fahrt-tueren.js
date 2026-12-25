@@ -1,6 +1,6 @@
 // ============================================================
 //  DER ZWILLING LÖST · UNTERKUNFT, FAHRT, ADRESSE, DIE TÜREN (JUMEAU-2, 25.12.2026) — jede liest frisch, rechnet wie der Bildschirm « Bedarf » und geht durch die Tür, die Wily schon hat (haus-unterkunft.js, haus-fahrten.js, personalAkte.js).
-//  Ein Bett, das heute schon beginnt, nimmt die Unterkunft nicht zurück : dann steht dort « Ist ausgezogen », kein Rückgängig.
+//  Ein Bett, das heute beginnt, geht am selben Tag noch zurück (keine Nacht vergangen) ; hat es früher begonnen, steht dort « Ist ausgezogen », kein Rückgängig.
 // ============================================================
 import { berlinTag, dayDate } from "../../dates.js"; import { clean, slug } from "../../format.js";
 import { wohnDing } from "./u-wohnen-fahrt.js"; import { nichts, uhr, viele } from "./vertrag.js";
@@ -74,10 +74,10 @@ async function bettBuchen({ dinge, namen, eingabe }, wer) {
   if (alle.length && !dabei.size) return nichts(L(dinge), `In ${txt(haus.name)} ist kein Bett mehr frei.`);
   for (const [id, voll] of je0) {
     if (!voll.length) { nicht.push([id, KEIN_BEDARF]); continue; } const l = voll.filter((p) => dabei.has(jeder(p))); if (!l.length) { nicht.push([id, `In ${txt(haus.name)} war kein Bett mehr frei.`]); continue; } const je = new Map(); for (const p of l) { const k = `${p.von}|${p.bis}`; je.set(k, [...(je.get(k) || []), { maId: p.maId, name: p.name }]); }
-    for (const [k, leute] of je) { const [von, bis] = k.split("|"), zeit = { von, bis }, fest = von <= heute; begonnen = begonnen || fest;
+    for (const [k, leute] of je) { const [von, bis] = k.split("|"), zeit = { von, bis }, fest = von < heute; begonnen = begonnen || fest;
       schritte.push({ ding: id, porte: "unterkunftBelegen", wer: leute.map((p) => p.name), fest, args: async () => { const q = await WF_HAUS.haeuser(); if (!q) throw new Error(UNGELESEN); return { unterkunftId: haus.id, haus: txt(haus.name), leute, zeit, bett: "", ruf: rufNeu(), bild: bild(q, haus.id, leute, zeit, LOGIK) }; } }); }
   }
-  return gehen(schritte, nicht, wer, (n) => `${viele(n, "Person wohnt", "Personen wohnen")} in ${txt(haus.name)}`, { hinweis: [ohne.size ? `Noch ohne Bett: ${[...ohne].slice(0, 4).join(", ")}${ohne.size > 4 ? ` und ${ohne.size - 4} weitere` : ""}.` : "", begonnen ? "Der Aufenthalt beginnt heute. Zieht doch niemand ein, trag bitte einen Auszug ein." : ""].filter(Boolean).join(" ") });
+  return gehen(schritte, nicht, wer, (n) => `${viele(n, "Person wohnt", "Personen wohnen")} in ${txt(haus.name)}`, { hinweis: [ohne.size ? `Noch ohne Bett: ${[...ohne].slice(0, 4).join(", ")}${ohne.size > 4 ? ` und ${ohne.size - 4} weitere` : ""}.` : "", begonnen ? "Der Aufenthalt hat schon begonnen. Zieht doch niemand ein, trag bitte einen Auszug ein." : ""].filter(Boolean).join(" ") });
 }
 async function keinBett({ dinge, namen }, wer) {
   const W = await WF_HAUS.welt(); if (!W) return nichts(L(dinge), UNGELESEN); const nicht = [], schritte = [];
@@ -128,7 +128,7 @@ async function fahrten({ dinge, namen }, wer) {
 // ---------- die Adresse : nur, ob noch eine fehlt ; geschrieben wird in u-stamm-tueren.js ----------
 async function adressBedarf(id, namen, W) { const x = wohnDing({ id, name: (namen || {})[id] }) || {}, l = [...(await bedarfe([id], W, namen)).values()][0] || []; return { x, l, p: l[0] || null }; }
 const ortVon = ({ l }) => (l.find((p) => p.fehlt.some((t) => /Baustelle/u.test(t))) || {}).baustelle || "";
-const fehltStart = ({ l }) => l.find((p) => p.maId && p.fehlt.includes("Startadresse")) || null;
+const fehltStart = ({ l }) => l.find((p) => p.maId && p.fehlt.some((t) => /Startadresse$/u.test(t))) || null;
 const adresseKann = (f) => async ({ dinge, namen }) => { const W = await WF_HAUS.welt(); if (!W) return null; const gut = []; for (const id of L(dinge)) if (f(await adressBedarf(id, namen, W))) gut.push(id); return gut; };
 async function zeile({ dinge, namen, strasse, plz, ort }, wer, wohin) {
   const W = await WF_HAUS.welt(), id = L(dinge)[0]; if (!W) return nichts([id], UNGELESEN); const z = wohin(await adressBedarf(id, namen, W)); if (!z) return nichts([id], "Diese Adresse steht schon da.");

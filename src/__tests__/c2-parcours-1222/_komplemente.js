@@ -780,8 +780,13 @@ export const Z5_NEUER_MA = Object.freeze({
     Object.freeze(["{b.baustelle}{b.tag ? ` · ${b.tag}` : \"\"}</b>", "{b.baustelle}</b>"]),
   ]),
   "src/legacy/App.jsx": Object.freeze([
+    Object.freeze(['import { umbenennenAnmelden } from "../modules/stammdaten/umbenennenTuer.js"; ', ""]),
+    Object.freeze(["umbenennenAnmelden(mitarbeiterUmbenennen);", ""]),
+    // A1 (25.12) : Urlaub et Krank se refusent sans motif (modules/antraege/ohneGrund.js)
+    Object.freeze(["tt(ohneGrundOk(a.typ)?\"Grund\":\"Grund der Ablehnung (geht an den Antragsteller)\")", "tt(\"Grund der Ablehnung (geht an den Antragsteller)\")"]),
+    Object.freeze(["pflicht:!ohneGrundOk(a.typ),", "pflicht:true,"]),
     // A1 (25.12, « Anderes Datum vorschlagen » : modules/abwesenheit/datumVorschlag.js) : le bureau lit la réponse et les jours acceptés, la personne répond sous sa demande
-    Object.freeze([" import { listeMitVorschlag, vorschlagBueroWort } from \"../modules/abwesenheit/datumVorschlag.js\";", ""]),
+    Object.freeze([" import { listeMitVorschlag, vorschlagBueroWort } from \"../modules/abwesenheit/datumVorschlag.js\"; import { ohneGrundOk } from \"../modules/antraege/ohneGrund.js\";", ""]),
     Object.freeze(["function Antraege({antraege:antraegeRoh,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst,anwesen,oeffneZiel=null}){const antraege=useMemo(()=>listeMitVorschlag(antraegeRoh),[antraegeRoh]);/* A1 25.12 : nach dem Ja der Person zu anderen Tagen zählt der neue Zeitraum */", "function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst,anwesen,oeffneZiel=null}){"]),
     Object.freeze(["{vorschlagBueroWort(a)&&<div className=\"hint\" data-anker=\"antr.datum-vorschlag\">{vorschlagBueroWort(a)}</div>}", ""]),
     Object.freeze(["zumChat={zumChat} name={name} maId={me&&me.id}/><AbwesenheitWaechter.Zurueckziehen", "zumChat={zumChat}/><AbwesenheitWaechter.Zurueckziehen"]),
@@ -1051,6 +1056,10 @@ export const STD_APP = Object.freeze([
 ]);
 // Vor ZAHL_OEFFNET : jene Paare zitieren dieselbe Zeile.
 const EIN_EURO_APP = Object.freeze([
+  // Z2 (25.12.2026) : eine im Plan anders geschriebene Person steht im Lohn unter ihrem Namen aus dem Personal (lib/namenAusPlan1225.js)
+  [' import { mitNamenAusStamm } from "../lib/namenAusPlan1225.js";', ""],
+  ["const all=useMemo(()=>mitNamenAusStamm(allEinsaetze(data),data.stammdaten).map(", "const all=useMemo(()=>allEinsaetze(data).map("],
+  ["const monatsQuelle=useMemo(()=>mitNamenAusStamm(allEinsaetze(data),data.stammdaten).map(", "const monatsQuelle=useMemo(()=>allEinsaetze(data).map("],
   // Z2 (25.12.2026) : Kosten & Erlöse zeigt je Schicht den vollen Lohn, wie die Statistik (vollerLohn1225.js)
   [' import { mitVollemLohn } from "../modules/statistik/vollerLohn1225.js";', ""],
   ["const G0=useMemo(()=>buildGeld(data,fin,{fuelwk,rechnreg:regZ", "const G=useMemo(()=>buildGeld(data,fin,{fuelwk,rechnreg:regZ"],

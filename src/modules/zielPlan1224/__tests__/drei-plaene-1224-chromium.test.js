@@ -292,6 +292,17 @@ describe("zwilling:ziel_drei_plaene_1224 · la page · Chromium", () => {
     await ctx.close();
   }, 180000);
 
+  for (const [breite, dunkel] of [[1440, true], [390, false]]) it(`une étape ne passe pas : rien ne reste, elle est nommée, un appui la laisse de côté · ${breite}`, async (t) => {
+    if (!c.browser) return t.skip(c.grund);
+    const { page, ctx, fehler } = await seite({ breite, dunkel, dsf: ZIEL ? 2 : 1 });
+    await page.evaluate(() => { window.__betten = async (a) => ({ ...a, args: { ...a.args, betten: [{ unterkunftId: "u1", bild: "vorher" }] }, zeilen: [...a.zeilen, ["Unterkunft", "Haus Eins (2 Personen, 30.11. bis 04.12.)"]] }); });
+    await page.evaluate(([k, z]) => window.__mitTueren(k, "chefin", z), [AN, BUT]);
+    await page.waitForSelector(".v2e-karte[aria-busy=false]", { timeout: 60000 }); await page.click('[data-plan-wahl="A"]'); await page.click("[data-plan-uebernehmen]"); await page.waitForSelector("[data-ja]"); await page.click("[data-ja]"); await page.waitForSelector("[data-ohne]");
+    expect(await page.textContent("[data-fehler]")).toMatch(/^Unterkunft: .*Nichts bleibt eingetragen: Die Baustelle ist wieder aus dem Plan genommen\.$/); expect([await page.textContent("[data-ohne]"), await page.textContent("[data-ja]")]).toEqual(["Ohne Unterkunft eintragen", "Noch einmal versuchen"]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0); await bild(page, `ohne-${breite}-${dunkel ? "dunkel" : "hell"}-1`);
+    await page.click("[data-ohne]"); await page.waitForSelector('[data-getan="eingetragen"]'); expect(await page.evaluate(() => window.__lager.weeks[1].blocks.at(-1).titles[0])).toBe("Baustelle X"); expect(await page.locator('[data-getan-zeile="Unterkunft"]').count()).toBe(0); expect(fehler).toEqual([]); await ctx.close();
+  }, 180000);
+
   for (const breite of [1440, 390]) it(`le volet « Ziel ändern » reste ouvert pendant le calcul, le champ suivant garde la main, deux clics rapides comptent deux fois · ${breite}`, async (t) => {
     if (!c.browser) return t.skip(c.grund);
     const { page, ctx, fehler } = await seite({ breite, dunkel: false });

@@ -261,7 +261,7 @@ export function mitarbeiterEntfernen(sd, index, austrittDatum) {
     neu.austritte = { ...austritte(sd), [weg.id]: {
       name: clean(weg.name), datum,
       personalnr: weg.personalnr || "", datevPersonalnr: weg.datevPersonalnr || "", steuerklasse: weg.steuerklasse ?? "",
-      vertrag: weg.vertrag || "", satz, ...(Array.isArray(weg.vertragVerlauf) && weg.vertragVerlauf.length ? { vertragVerlauf: weg.vertragVerlauf } : {}),
+      vertrag: weg.vertrag || "", satz, ...(Array.isArray(weg.planNamen) && weg.planNamen.length ? { planNamen: weg.planNamen } : {}), ...(Array.isArray(weg.vertragVerlauf) && weg.vertragVerlauf.length ? { vertragVerlauf: weg.vertragVerlauf } : {}),
       ...(austrittAbwesenheitAn() ? { ...(weg.eintritt ? { eintritt: weg.eintritt } : {}), ...(weg.einsatzbereich === "buero" ? { einsatzbereich: "buero" } : {}) } : {}) } };   // L-B4 : le contrat daté part avec lui
   }
   return neu;

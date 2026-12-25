@@ -150,7 +150,7 @@ describe("AUD-D04-G2-006 · « Lohn ≈ » du Wochenplan : une estimation n'atte
     // le bandeau lui passe le relevé Ist (befundKarteHier.istFuer) et la lib passe { schaetzung: true }
     // sur ses DEUX chemins (lohn:uez_je_tag AUS et AN). Citation mise à jour, aucune assertion retirée.
     expect(src("src/legacy/App.jsx")).toContain("wochenLohnSchaetzung(data.stammdaten,EV,(x)=>dayDate(week.monday,x.tag),(x)=>befundKarteHier.istFuer(x));");
-    expect(src("src/lib/lohnWocheSchaetzung.js").split("datumVon(x), istVon(x), { schaetzung: true }).total").length - 1).toBe(2);
+    expect(src("src/lib/lohnWocheSchaetzung.js").split("datumVon(roh[i]), istVon(roh[i]), { schaetzung: true }).total").length - 1).toBe(2);
   });
 });
 

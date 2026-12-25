@@ -601,7 +601,7 @@
    ]
   },
   "src/modules/lohn/abzugVerfuegbar.js": {
-   "lignes": 73,
+   "lignes": 74,
    "tranches": [
     [
      1,
@@ -612,6 +612,11 @@
      38,
      73,
      "abzugVerfuegbar: Zeile der Person (Name, unter audit_fix_1208 maId), Brutto minus Vorschussabzüge (Altformat unter Schalter) und bestätigte Kraftstoff-/Fuhrpark-Abzüge des Monats, nie negativ; zeileUeberMaId; reine Rechnung als Obergrenze für die Abzugsgeste. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     74,
+     74,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : ce qu'une Pfändung retient n'est plus libre pour un Vorschuss ; pur."
     ]
    ]
   },
