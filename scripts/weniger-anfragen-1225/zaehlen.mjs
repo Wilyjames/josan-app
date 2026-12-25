@@ -1,0 +1,24 @@
+// LOTS-VILLE · 25.12.2026 — WIE VIELE ANFRAGEN KOSTET EINE ÖFFNUNG ? Ein Telefon, schwaches WLAN : öffnen, zurück in den Vordergrund, ein paar Bildschirme.
+//   Gezählt wird jede Anfrage an den Server, dazu die Vorfrage des Browsers (OPTIONS : eine je neuer Adresse, höchstens 5 s gemerkt). Erfundene Welt, nichts geht hinaus.
+//   BANK_TMP=<d> node scripts/weniger-anfragen-1225/zaehlen.mjs --dist <dist> --karte <CLES.tsv> [--drole einsatzleiter] [--breite 390] [--verzug 300] [--an a,b] [--liste ja] [--roh <datei>] [--text <datei>]
+import fs from "node:fs"; import { bankStarten } from "../planspiel-abnahme-1222/bank.mjs";
+const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : process.argv[i + 1]; }, warte = (ms) => new Promise((r) => setTimeout(r, ms)), V = +arg("verzug", 300), KBS = +arg("kbs", 0), VERLUST = +arg("verlust", 0), VERLUST_MS = +arg("verlustms", 4000); let frei = 0, saat = 7; const zufall = () => { saat = (saat * 16807) % 2147483647; return saat / 2147483647; };   // schwaches WLAN : eine Leitung für alle (KB/s), ein Teil der Antworten geht verloren
+const bank = await bankStarten({ karte: arg("karte"), dist: arg("dist"), bauen: false, an: String(arg("an", "")).split(",").filter(Boolean) }), alles = [], texte = {};
+for (const drole of arg("drole", "einsatzleiter").split(",")) {
+  const s = await bank.sitzung({ drole, breite: +arg("breite", 390), planspiel: false }), p = s.page; let L = [];
+  await s.ctx.route(/bank\.supabase\.co\/(rest|functions)\/v1\//, async (r) => { const q = r.request(); if (q.method() === "OPTIONS") return r.fallback(); await warte(V); if (VERLUST && zufall() < VERLUST) { await warte(VERLUST_MS); return r.abort("connectionreset").catch(() => {}); } if (KBS) { const vor = r.fulfill.bind(r); r.fulfill = async (o) => { const kb = Buffer.byteLength(String(o.body || "")) / 1024 / 4 + 1; /* gepackt etwa ein Viertel, dazu Kopf und Vorfrage */ frei = Math.max(frei, Date.now()) + kb / KBS * 1000; await warte(frei - Date.now()); return vor(o).catch(() => {}); }; } return r.fallback(); });
+  p.on("request", (r) => { const u = r.url(); if (!/\/(rest|functions|storage)\/v1\//.test(u) || r.method() === "OPTIONS") return; L.push({ t: Date.now(), m: r.method(), u: decodeURIComponent(u.replace(/^.*?\/v1\//, "")), adr: r.method() + u, b: r.postData() || "" }); });
+  const teil = async (name, tun, ms) => { L = []; const t0 = Date.now(); await tun(); await warte(ms); const l = L.map((x) => ({ ...x, t: x.t - t0 })); L = [];
+    const kopf = new Map(); let opt = 0; for (const x of l) { const v = kopf.get(x.adr); if (v == null || x.t - v > 5000) { opt++; kopf.set(x.adr, x.t); } }
+    const art = new Map(), schl = new Map(); for (const x of l) { const a = x.m + " " + x.u.replace(/\?.*/, "").replace(/^rpc\//, "") + (/app_state\?/.test(x.u) ? (/key=eq\./.test(x.u) ? " eq" : /key=in\./.test(x.u) ? " in" : " …") : ""); art.set(a, (art.get(a) || 0) + 1); const k = a + " " + (x.u.split("?")[1] || "") + x.b; schl.set(k, (schl.get(k) || 0) + 1); }
+    alles.push({ drole, name, n: l.length, opt, l }); console.log(`\n${drole} · ${name} : ${l.length} Anfragen + ${opt} Vorfragen = ${l.length + opt} · dieselbe noch einmal : ${[...schl.values()].reduce((n, x) => n + x - 1, 0)}`); console.log("   " + [...art].sort((a, b) => b[1] - a[1]).slice(0, 14).map(([k, n]) => `${k} ${n}`).join(" · "));
+    if (arg("liste") === "ja") for (const x of l) console.log(`   ${String(x.t).padStart(6)} ${x.m} ${x.u.slice(0, 170)} ${x.b.slice(0, 170)}`);
+    texte[drole + "/" + name] = await p.evaluate(() => document.body.innerText.replace(/\d{1,2}:\d{2}(:\d\d)?/g, "Uhr").replace(/\s+/g, " ")).catch(() => ""); console.log(`   Bildschirm : ${texte[drole + "/" + name].length} Zeichen · „nicht gelesen / wird gelesen“ ${(texte[drole + "/" + name].match(/nicht gelesen|wird gelesen|lädt|Lade /gi) || []).length}`); };
+  await teil("öffnen", () => p.reload({ waitUntil: "domcontentloaded" }), 40000);
+  const sicht = (w) => p.evaluate((x) => { Object.defineProperty(document, "visibilityState", { configurable: true, get: () => x }); Object.defineProperty(document, "hidden", { configurable: true, get: () => x === "hidden" }); document.dispatchEvent(new Event("visibilitychange")); if (x === "visible") dispatchEvent(new Event("focus")); else dispatchEvent(new Event("blur")); }, w);
+  await sicht("hidden"); await warte(45000); await teil("zurück nach 45 s", () => sicht("visible"), 25000);
+  for (const ort of arg("orte", "/plan,/unbestaetigt,/heute").split(",")) await teil(ort, () => s.geh(ort), 12000);
+  await s.zu();
+}
+await bank.zu(); if (arg("roh")) fs.writeFileSync(arg("roh"), JSON.stringify(alles)); if (arg("text")) fs.writeFileSync(arg("text"), JSON.stringify(texte, null, 1));
+const n = alles.reduce((a, x) => a + x.n, 0), o = alles.reduce((a, x) => a + x.opt, 0); console.log(`\nZUSAMMEN ${n} + ${o} = ${n + o}`); process.exit(0);

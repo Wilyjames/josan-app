@@ -10,6 +10,7 @@ export function zweiFragen(text) {
   const t = String(text == null ? "" : text).replace(/\s+/gu, " ").trim(); if (t.length > 240 || t.startsWith("⇢") || /(?:^|\s)(?:schreib\S*|sag|frag|schick\S*|trag|mach|plan\S*|gib|meld\S*|erinner\S*)(?=\s)/iu.test(t)) return null;
   const m = TEILE.exec(t); if (!m) return null; const [a, b] = [m[1].trim(), m[2].trim()]; if (!(ANFANG.test(a) || INNEN.test(a)) || b.split(" ").length < 3 || /^(?:welche\S*|wie ?viele?|was für(?: ein\S*)?)\s+\S+$/iu.test(a)) return null;   // « Welche Rolle und welche Rechte hat … » : das Tätigkeitswort kommt erst hinten, es ist eine Frage
   if (/^(?:ist|sind|hat|haben)\s+(?:heute|morgen|übermorgen|(?:am\s+)?(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag))?\s*(?:noch\s+)?(?:frei|verfügbar|da|Zeit)\S*$/iu.test(b)) return null;   // « Wer kann SAS und ist Dienstag frei? » : dieselbe Person, eine Frage
+  if (/^(?:wer|welche\S*|wie ?viele?)(?![\p{L}])/iu.test(a) && /^(?:hat|haben|hatte|hatten|ist|sind|war|waren)\s+(?:noch|nicht|kein\S*|schon|bisher|trotzdem|auch|immer)\s/iu.test(b)) return null;   // « Wer ist krank und hat noch keinen Schein gebracht » : dieselben Leute, eine Frage (Z0 25.12)
   const gross = (s) => `${s[0].toUpperCase()}${s.slice(1).replace(/[?.!\s]+$/u, "")}?`; return [gross(a), gross(b)];
 }
 /** « kto… äh wer ist heute da » : der abgebrochene Anfang gehört nicht zum Satz. */

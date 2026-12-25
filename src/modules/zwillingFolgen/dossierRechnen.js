@@ -5,7 +5,7 @@
 //   · dossierMachbar : la Machbarkeit à quatre réponses des choses choisies, sur le plan relu.
 //  Une lecture qui rate n'efface rien : les boutons du registre restent, la Machbarkeit dit « Nicht geprüft ».
 // ============================================================
-import { machbarLesen, werJetzt, wissenLesen } from "../../lib/zwilling/loesen/ausfuehren.js";
+import { gleicherName } from "../../lib/format.js"; import { machbarLesen, werJetzt, wissenLesen } from "../../lib/zwilling/loesen/ausfuehren.js";
 import { knoepfeFuer } from "../../lib/zwilling/loesen/register.js";
 import { offenGesamt, wegeHinter } from "../../lib/zwilling/loesen/u-ersatz.js";
 import { dossierGewaehlt, dossierLoesen, dossierRein } from "../../lib/zwilling/dossier1225.js";
@@ -55,8 +55,8 @@ export async function dossierMachbar(dossier, { standVon = null, jetzt = Date.no
   const wartet = {}, [weg, N] = await Promise.all([(async () => (absagen || absagenLesen)(S, stand.weeks, { wartet }))().catch(() => null), nachweise(stand).catch(() => ({ dokumente: dokumenteVon(stand), urteilen: async (f) => f(), offen: () => false }))]);   // sans les Zusagen, « besetzt » serait une promesse
   const mittel = await mittelLesen(stand, S, jetzt).catch((e) => { console.warn("[dossier] Fahrzeug, Bett, Material nicht gerechnet", e && e.message); return Object.fromEntries(S.map((s) => [s.id, { gruende: [], quellen: ["Fahrzeug und Unterkunft"] }])); });
   // les personnes du bouton plein, s'il est déjà calculé (dossierLoesungen avant)
-  const wahl = new Map(); for (const w of wegeHinter(d.art, `${d.art}-beste-loesung`, l)) for (const s of w.g ? w.g.schichten : []) wahl.set(s.id, L(s.personen).map((p) => ({ name: p.name, maId: txt(p.id) })));
-  const rechnen = (dokumente) => dossierMachbarkeit({ schichten: S.map((s) => ({ id: s.id, weekTag: s.weekTag, block: s.block, tag: s.tag, weg: L(weg && weg[s.id]), wartet: L(wartet[s.id]), wahl: wahl.get(s.id) || [] })), weeks: stand.weeks, sd: stand.sd, verf: stand.verf || null, antraege: stand.antraege || null, dokumente, jetzt: new Date(jetzt), mittel, mitHilfe });
+  const wahl = new Map(), geht = []; for (const w of wegeHinter(d.art, `${d.art}-beste-loesung`, l)) { geht.push(...L(w.g && w.g.ohneNachweis)); for (const s of w.g ? w.g.schichten : []) wahl.set(s.id, L(s.personen).map((p) => ({ name: p.name, maId: txt(p.id) }))); }   // `geht` : wer der neuen Person Platz macht, muss dort nicht mehr zusagen
+  const rechnen = (dokumente) => dossierMachbarkeit({ schichten: S.map((s) => ({ id: s.id, weekTag: s.weekTag, block: s.block, tag: s.tag, weg: L(weg && weg[s.id]), wartet: L(wartet[s.id]).filter((p) => !geht.some((x) => x.id === s.id && gleicherName(x.name, p.name))), wahl: wahl.get(s.id) || [] })), weeks: stand.weeks, sd: stand.sd, verf: stand.verf || null, antraege: stand.antraege || null, dokumente, jetzt: new Date(jetzt), mittel, mitHilfe });
   const jeDing = (q) => Object.fromEntries([...je].map(([id, s]) => [id, s.filter((x) => q.je[x.id])]).filter(([, s]) => s.length).map(([id, s]) => { const a = schlimmste(s.map((x) => q.je[x.id].antwort)); return [id, { antwort: a, wort: ANTWORT_WORT[a], schichten: s.map((x) => x.id) }]; }));
   if (BEREICH_VON[d.art]) { const q = nurBereich(rechnen(N.dokumente), d.art, mittel); return q && { ...q, dinge: jeDing(q) }; }   // un lit, un véhicule, du matériel : ni les personnes, ni ce qui manque d'autre à cette Schicht
   let r = await N.urteilen(() => rechnen(N.dokumente)); if (N.offen()) r = rechnen({ ...N.dokumente, maDokumente: null });   // le serveur n'a pas répondu sur les Nachweise : « Nicht geprüft », jamais « gesperrt » par défaut

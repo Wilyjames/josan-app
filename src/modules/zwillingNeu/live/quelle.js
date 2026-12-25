@@ -39,7 +39,7 @@ export const VERLAUF = Object.freeze({
   /** → { eintraege, abgeschnitten } ; wirft, wenn nichts ankam. */
   async lesen({ von, bis = null, profil }) {
     const recht = rechtVon(profil); if (!recht) return { eintraege: [], abgeschnitten: false }; const r = await tabelleLesen({ von, ...(bis ? { bis } : {}), max: MEHR });
-    const l = recht === "alles" ? r.eintraege : enger(r.eintraege, recht, { ich: verlaufAkteur(), gesundheit: hatRecht("personal.gesundheit_lesen", profil) }); return { eintraege: l.map((e) => gehaltMaskieren(e, profil)), abgeschnitten: !!r.abgeschnitten };
+    const l = recht === "alles" ? r.eintraege : enger(r.eintraege, recht, { ich: (verlaufAkteur() || {}).name || "", gesundheit: hatRecht("personal.gesundheit_lesen", profil) }); return { eintraege: l.map((e) => gehaltMaskieren(e, profil)), abgeschnitten: !!r.abgeschnitten };
   },
   horchen: (ruf) => klingel(ruf),
 });
