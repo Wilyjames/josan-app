@@ -56,13 +56,13 @@ const DOST = (() => {
   /* Ein Tipp auf den Ort: aus dem Haus oder der Simulation zurück zum Fall, mit allem, was gewählt war ; im Fall selbst nach oben */
   ACT.dosHin = () => { zuF(); if (!$('dossier') && (S.haus || S.modus)) { const id = S.fall; act('modus:0'); if (S.fall !== id && FALLE(id)) act('fallId:' + id); S.ueb = 0; } s.scrollTo({ top: 0, behavior: S.ruhig ? 'auto' : 'smooth' }); };
   /* ---------- Wily im selben Blatt ---------- */
-  const hoert = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const hoert = STIMME.an ? STIMME.hoert : window.SpeechRecognition || window.webkitSpeechRecognition;   /* stimme.js: Das Feld hat dann sein eigenes Mikrofon, die Zeile „Sprechen“ bleibt im selben Blatt */
   const feld = () => `<div class="josan-feld"><input id="josanText" type="text" maxlength="300" placeholder="Frage oder Auftrag …" aria-label="Frage an Wily" autocomplete="off" enterkeyhint="send"><button data-do="josanFrage:eigen">${ico('chat')}Fragen</button></div><p id="josanSagt" role="status"></p>`;
   let FR = []; const amTisch = ACT.dosWily;   /* am Schreibtisch gehört die Geste dossier.js */
   ACT.dosWily = (...x) => {
     if (!an()) return amTisch && amTisch(...x);
     const w = was(), D = imDossier(), f = FALLE(S.fall), schicht = (D ? D.map(q => q.nr) : f ? f.f.ob || [] : []).some(d => OBJ[d] && OBJ[d].a === 'schicht'); FR = [w.wo ? 'Was fehlt hier noch?' : `Was fehlt für ${w.ort}?`, ...(schicht ? ['Wer kann einspringen?'] : []), 'Was brennt gerade?'];
-    fenster('Wily', `<div class="dtWily"><div class="pl">${FR.map((t, i) => `<button data-do="dosFrage:${i}">${sym('chat', C.mint)}<span>${rein(t)}</span>${ico('next')}</button>`).join('')}</div>${feld()}<div class="pl">${hoert && typeof ACT.ruheMikro === 'function' ? `<button data-do="ruheMikro">${sym('mikro', C.mint)}<span>Sprechen</span>${ico('next')}</button>` : ''}<button data-do="suche">${sym('search', C.mint)}<span>Ort, Person oder Fall suchen</span>${ico('next')}</button></div></div>`);
+    fenster('Wily', `<div class="dtWily"><div class="pl">${FR.map((t, i) => `<button data-do="dosFrage:${i}">${sym('chat', C.mint)}<span>${rein(t)}</span>${ico('next')}</button>`).join('')}</div>${feld()}<div class="pl">${hoert && typeof ACT.ruheMikro === 'function' ? `<button data-do="${STIMME.hoert ? 'wilyMikro' : 'ruheMikro'}">${sym('mikro', C.mint)}<span>Sprechen</span>${ico('next')}</button>` : ''}<button data-do="suche">${sym('search', C.mint)}<span>Ort, Person oder Fall suchen</span>${ico('next')}</button></div></div>`);
   };
   ACT.dosFrage = n => { if (FR[n]) JOSAN.schicken(FR[n]); };
   /* „Was fehlt für …?“ antwortet der Fall selbst: die Bedingungen, die in dieser Lesung nicht erfüllt sind */
