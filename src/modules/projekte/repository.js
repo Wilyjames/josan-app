@@ -19,7 +19,7 @@ import { uid, clean, euro, zahlAusDe } from "../../lib/format.js"; import { heut
 //  décision d'argent. Les trois passent désormais par la même garde : une
 //  personne, ou `null` — jamais un rôle déguisé en nom.
 import { logEreignis, akteurPerson, verlaufAkteur } from "../../lib/verlauf.js";
-import { queryClient } from "../../data/queryClient.js";
+import { queryClient } from "../../data/queryClient.js"; import { kundeSperreText } from "../../lib/kunden.js";
 import { abschlussWecken } from "../abschluss/monatVeraendertSchalter.js";   // T44 · 42 PN-20 : réveiller l'Abschluss, ÉTEINT
 import { notificationsRepository } from "../notifications/repository.js"; import { nachtragGlocke1223 } from "./projektZiel1223.js"; import { nachtragAutorStempel, nachtragAutorGlocke } from "./nachtragAutor.js";   // NUIT 30.11 · L3 (C18) : la décision revient à l'auteur, sous projekte:nachtrag_autor_glocke_1130 (AUS)
 import { PROJEKTE_KEY, NACHTRAG_KEY, KATALOG_KEY, NACHTRAG_STATUS, NACHTRAG_TYP, NACHTRAG_G24_SCHALTER } from "./logic.js"; import { nachtragNrVergeben, nachtragAnfrage, vorlaeufigeKlaeren } from "./nachtragNummer.js"; import { nurBekannt } from "./nurBekannt1224.js"; import { lvDbAn } from "./lvDb.js";   // LOT G 3 (11.11.2026) · M3 LV DB (08.12) : lvDbAn
@@ -328,6 +328,7 @@ const _projekteRepositoryRoh = {
   async anlegen(felder, akteur) {
     if (!clean(felder && felder.titel) && !clean(felder && felder.pnr))
       throw new Error("Titel oder Projekt-Nr angeben"); if (felder.von && felder.bis && String(felder.bis) < String(felder.von)) throw new Error("Zeitraum: „bis“ liegt vor „von“");   // revue 11.11 (P069-06) : à l'anlegen seulement — `aendern` traverse un état intermédiaire (deux blurs, lot 522)
+    { const zu = kundeSperreText(await sGet("app:stammdaten", null).catch(() => null), clean(felder.kunde)); if (zu) throw new Error(zu); }   // S2 25.12.2026 : Kunde für neue Aufträge gesperrt ; nicht lesbar : wie bisher
     let neu = null;
     let schon = null;
     await sSeriell(PROJEKTE_KEY, async () => {
