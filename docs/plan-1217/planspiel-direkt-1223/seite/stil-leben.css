@@ -2,6 +2,8 @@
 #leben{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:3}
 #leben canvas{position:absolute;left:0;top:0;transform-origin:0 0;visibility:hidden}
 html.leben :is(.ff-person,.ff-fahrzeug){visibility:hidden}
+/* Die Geste spielt am Ort (leben-geste.js) ; das Schild von film-gesten.js sagt dazu, was es ist */
+html.leben .ff-geste.hatbild{visibility:hidden}
 /* Das Licht der Stunde: die Kurve steht in leben-film.js */
 html.leben #welt>img{filter:url(#stundenlicht)}
 /* Kräne waren Schmuck: Auf der Baustelle steht nur, was die App weiß */

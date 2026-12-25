@@ -116,6 +116,8 @@ einst-themen.js
 teile/c6-legende.js
 film-uhr.js
 film-szene.js
+film-gesten.js
+film-gruppen.js
 leben-film.js
 teile/d1-fenster.js
 teile/d2-befehl.js
