@@ -1122,7 +1122,7 @@
    "declencheur": "clic",
    "id": "projekte.projektAnlegen",
    "titre_de": "Projekt anlegen (Titel/Projekt-Nr., Kunde, Zeitraum, Soll)",
-   "fichier_ligne": "src/modules/projekte/repository.js:328",
+   "fichier_ligne": "src/modules/projekte/repository.js:329",
    "appels": [
     "src/modules/projekte/repository.js:335",
     "src/modules/projekte/repository.js:360",
