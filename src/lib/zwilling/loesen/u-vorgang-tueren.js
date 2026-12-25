@@ -85,13 +85,13 @@ async function wissen({ dinge: roh }, wer, H) {
   vorgangWissenSetzen(je); return null;
 }
 async function zurueck({ bilder, felder, glocken, faelle, ersatz: E, dinge }, wer, H) {
-  let r = { getan: [], nicht: [] }; const dazu = (x) => { r = { getan: [...r.getan, ...x.getan], nicht: [...r.nicht, ...x.nicht] }; };
-  if (E) { const nein = await (await H.motor()).wegeZurueck(E); if (nein.length) return { getan: [], nicht: L(dinge).map((d) => [d, nein[0]]), text: nein[0], zurueck: null }; if (!L(faelle).length) dazu({ getan: L(dinge), nicht: [] }); }
+  let r = { getan: [], nicht: [] }, dort = ""; const dazu = (x) => { r = { getan: [...r.getan, ...x.getan], nicht: [...r.nicht, ...x.nicht] }; };
+  if (E) { const M = await H.motor(), bescheid = { ja: [], nein: [] }, nein = await M.wegeZurueck(E, { bescheid }); dort = M.bescheidSatz ? M.bescheidSatz(bescheid) : ""; if (nein.length) return { getan: [], nicht: L(dinge).map((d) => [d, nein[0]]), text: nein[0], zurueck: null }; if (!L(faelle).length) dazu({ getan: L(dinge), nicht: [] }); }
   if (L(faelle).length) { const F = await H.fallweg(), je = new Map(L(faelle).map((x) => [x.ding, x])); dazu(await einzeln([...je.keys()], async (d) => { const x = je.get(d); await F.fallWiederOeffnen({ id: x.id, bild: x.bild, wer: wer.name, grund: RUECK }); return ""; })); }
   if (L(bilder).length) { const repo = await H.koordination(), je = new Map(L(bilder).map((x) => [x.ding, x])); dazu(await einzeln([...je.keys()], async (d) => { const x = je.get(d); await repo.zurueckstellen({ liste: "todos", id: x.id, bild: x.bild, wer: wer.name, grund: RUECK }); return ""; })); }
   if (L(felder).length) { const A = await aufgaben(H, wer); if (!A) return nichts(L(felder).map((x) => x.ding), UNGELESEN); const je = new Map(L(felder).map((x) => [x.ding, x])); dazu(await einzeln([...je.keys()], async (d) => { const x = je.get(d), t = A.von(d); if (!t) return WEG; if (Object.entries(x.neu).some(([k, v]) => (t[k] ?? null) !== v)) return "Das wurde inzwischen geändert. Es wird nichts überschrieben."; await A.repo.todoSpeichern({ id: x.id, ...x.alt }); return ""; })); }
   if (L(glocken).length) { const G = await H.glocke(); for (const id of glocken) await G.zurueckziehen(id); dazu({ getan: L(dinge), nicht: [] }); }
-  return fertig(r, "Zurückgenommen", wer);
+  const aus = fertig(r, "Zurückgenommen", wer); return aus.getan.length && dort ? { ...aus, text: `${aus.text}${dort}` } : aus;
 }
 
 const alle = { [T.WISSEN]: wissen, [T.ERLEDIGT]: erledigt, [T.ERINNERN]: erinnern, [T.FRIST]: frist, [T.GEBEN]: geben, [T.WEITER]: weiter, [T.ERSATZ]: ersatz, [T.GEKLAERT]: geklaert, [T.ZURUECK]: zurueck };

@@ -3,7 +3,7 @@
 //  Gelegt vom Beweis selbst (beweis-lauf.js), in der App und in der Stadt.
 // ============================================================
 import { verlaufAkteur } from "../../akteurKarte.js";
-import { dossierAn } from "./beweis-lauf.js";
+import { dossierAn } from "./dossier-an.js";
 import { anwenden, merkId } from "./geprueft.js";
 import { kontoListe } from "./konto-liste.js";
 import { dienstVon } from "./vertrag.js";
