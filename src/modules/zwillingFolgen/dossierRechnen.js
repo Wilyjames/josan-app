@@ -12,9 +12,11 @@ import { dossierGewaehlt, dossierLoesen, dossierRein } from "../../lib/zwilling/
 import { effektVon, fristAus, loesungenAus } from "../../lib/zwilling/dossierLoesungen1225.js";
 import { ANTWORT, ANTWORT_WORT, dossierMachbarkeit, schlimmste } from "../../lib/zwilling/dossierMachbarkeit1225.js";
 import { berlinTag, berlinTagPlus } from "../../lib/dates.js";
-import { absagenLesen, kommendeSchichten, schichtenVon } from "./ersatzLoesen.js";
-import { standLesen, mitFernenWochen, sucheFuer } from "./rechnen.js";
+import { absagenLesen, ersatzVergessen, kommendeSchichten, schichtenVon } from "./ersatzLoesen.js";
+import { standLesen, mitFernenWochen, nachweiseVergessen, sucheFuer } from "./rechnen.js";
 
+/** Les causes qui parlent d'une Schicht du plan. Une annonce (« termin », « offen »…) n'en parle que si la recherche y a trouvé une place vide ; un Leistungsnachweis porte aussi le nom d'une Baustelle, sans être une Schicht à remplir. */
+const IM_PLAN = new Set(["person", "niemand", "absage", "abwesend", "doppelt", "sakra", "fahrzeug", "bett", "material"]);
 const L = (x) => (Array.isArray(x) ? x : []), txt = (x) => (x == null ? "" : String(x)).trim();
 
 /** Les boutons du moment → le dossier avec `loesungen` et `frist`. Rien n'est lu ici. */
@@ -39,7 +41,7 @@ export async function dossierLoesungen(dossier, { wer = werJetzt(), jetzt = () =
  * @returns {{ …dossierMachbarkeit, dinge: { [ding.id]: { antwort, wort, schichten: [id] } } } | null}
  */
 export async function dossierMachbar(dossier, { standVon = null, jetzt = Date.now(), absagen = null, mitHilfe = true, nachweise = standVon ? async (st) => ({ dokumente: dokumenteVon(st), urteilen: async (f) => f(), offen: () => false }) : nachweiseLesen } = {}) {
-  const d = dossierRein(dossier), l = d ? dossierGewaehlt(d) : []; if (!l.length) return null; let stand = null; try { stand = await standLesen(standVon); } catch { stand = null; }
+  const d = dossierRein(dossier), l = d ? dossierGewaehlt(d) : []; if (!l.length || !(IM_PLAN.has(d.art) || offenGesamt(d.art, l))) return null; let stand = null; try { stand = await standLesen(standVon); } catch { stand = null; }
   const heute = berlinTag(new Date(jetzt)), ungelesen = () => ({ ...dossierMachbarkeit({ schichten: l.map((x) => ({ id: x.id })), jetzt: new Date(jetzt) }), dinge: Object.fromEntries(l.map((x) => [x.id, { antwort: ANTWORT.UNGEPRUEFT, wort: ANTWORT_WORT.ungeprueft, schichten: [] }])) });
   if (!stand) return ungelesen();
   const fern = l.flatMap((x) => { const m = /:(\d{4}-\d\d-\d\d):\d+-([0-6])(?:-\d+)?$/.exec(x.id); return m ? [berlinTagPlus(m[1], Number(m[2]))] : x.tag ? [x.tag] : []; }).filter((t) => t >= heute).map((datum) => ({ datum }));
@@ -74,6 +76,8 @@ async function mittelLesen(stand, S, jetzt) {
   return Object.fromEntries(L(r.woche).filter((x) => S.some((s) => s.id === x.schichtId)).map((x) => [x.schichtId, { gruende: L(x.gruende).filter((g) => BEREICH.has(g.bedingung)).map((g) => ({ grund: g.bedingung, text: g.text, loesbar: danach.has(x.schichtId) && !danach.get(x.schichtId).some((y) => y.bedingung === g.bedingung) })),
     quellen: weg }]));
 }
+/** « Neu lesen » : ce qui a échoué repart vers le serveur, et rien de gardé ne répond à sa place. */
+export async function dossierNeuLesen() { ersatzVergessen(); nachweiseVergessen(); const F = await import("../../lib/leseFehler.js"); return F.zustandNeuLesen([...Object.keys(FACH), "state:verwaltung", "app:stammdaten"]); }
 /** Les Nachweise comme le Wochenplan les juge : le dossier de la Verwaltung, avec ses fonctions ; ce que ce profil ne voit pas (médical), le serveur le juge par oui ou non (medizinVorab : demander, attendre, rejouer). */
 async function nachweiseLesen(stand) {
   const [st, M] = await Promise.all([import("../../lib/storage.js"), import("../verwaltung/medizinUrteil.js")]), vw = await st.sGet("state:verwaltung", null), da = vw && typeof vw === "object" && !Array.isArray(vw) ? vw : null;

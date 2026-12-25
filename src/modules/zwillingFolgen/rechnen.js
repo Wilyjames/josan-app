@@ -107,6 +107,7 @@ export function tageDesGestes(ereignisse) {
  * serveur, lui, sait dire par oui ou non. On le lui demande d'avance, sur la même fenêtre que la ville (teile/appstand.js) ; les réponses restent en mémoire. Pas le droit, ou pas de réponse : « nicht gelesen », comme hier.
  */
 const FRAGE_MS = 5 * 60000; let GEFRAGT = { am: -Infinity, p: null };
+export const nachweiseVergessen = () => { GEFRAGT = { am: -Infinity, p: null }; };
 async function nachweiseFragen() {
   try {
     const { schalterAn } = await import("../../lib/schalterKarte.js"); if (schalterAn("zwilling:dossier_1225") !== true) return; const M = await import("../verwaltung/medizinUrteil.js"); if (!M.medizinVerdeckt() || M.medizinGesperrt()) return;
