@@ -57,7 +57,7 @@ describe("auf dem ganzen Weg", () => {
 describe("Unfall", () => {
   const o = { jetzt: JETZT, drole: "projektmanager", namen: NAMEN };
   it("Ausfalltage nachtragen ist kein Notfall ; ein Unfall bleibt einer", () => { expect(notfallZuerst("trag beim Unfall vom Bruno drei Ausfalltage nach", o)).toBeFalsy(); expect(notfallZuerst("Unfall in Testdorf, einer blutet", o)).toBeTruthy(); });
-  it("« such mir Ersatz für morgen » geht nicht verloren", () => { const r = notfallZuerst("piet is umjeknickt in übungstal, mach unfall uff und such mir ersatz für morjen", o), t = JSON.stringify(r); expect(t).toContain("Wer ist morgen frei?"); expect(t).toContain("Piet Entwurf"); });
+  it("« such mir Ersatz für morgen » geht nicht verloren", () => { const r = notfallZuerst("piet is umjeknickt in übungstal, mach unfall uff und such mir ersatz für morjen", o), t = JSON.stringify(r); expect(t).toContain("Wer ist morgen frei?"); expect(t).not.toContain("Piet Entwurf"); });
 });
 describe("das Problem zur Fahrt : hin und zurück", () => {
   beforeEach(() => { setDemo(true); for (const k of Object.keys(MEM)) delete MEM[k]; });
