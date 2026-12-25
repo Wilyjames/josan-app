@@ -45,7 +45,7 @@
 .jr-knopf.ja:hover:not(:disabled){background:var(--akzent);filter:brightness(1.05)}
 .jr-knopf:disabled{opacity:.55;cursor:default}
 .jr-klein{flex:none;margin:0;padding:.25rem .625rem;border:1px solid var(--linie-stark,var(--linie));border-radius:.5rem;background:none;color:var(--tinte);font:inherit;font-size:var(--fs-md);font-weight:600;line-height:1.4;cursor:pointer}
-.jr-icons{display:inline-flex;align-items:center;gap:.125rem;margin-inline-start:-.4375rem}
+.jr-icons{position:relative;display:inline-flex;align-items:center;gap:.125rem;margin-inline-start:-.4375rem}
 .jr-ic{display:grid;place-items:center;width:2.125rem;height:2.125rem;min-width:0;min-height:0;margin:0;padding:0;border:0;border-radius:.5rem;background:none;color:var(--tx-muted);cursor:pointer;transition:background-color .15s,color .15s}
 .jr-ic:hover:not(:disabled){background:var(--jr-form,transparent);color:var(--tinte)}
 .jr-ic.an{color:var(--akzent-tx)}
@@ -63,7 +63,7 @@
 
 /* ---------- le fil : 720 px, 12 px sous la question, 28 px entre deux échanges ---------- */
 .ja.ja-ruhig:not(#_):not(#_)>.ja-faden{gap:0}
-.ja.ja-ruhig:not(#_):not(#_) .ja-faden>.ja-wechsel{display:block;margin:0 0 1.75rem;padding:0;border:0;background:none;box-shadow:none}
+.ja.ja-ruhig:not(#_):not(#_) .ja-faden>.ja-wechsel{display:flex;flex-direction:column;gap:0;margin:0 0 1.75rem;padding:0;border:0;background:none;box-shadow:none}
 .ja.ja-ruhig:not(#_):not(#_) .ja-faden>.ja-wechsel .ja-frage{margin:0}
 .ja.ja-ruhig:not(#_):not(#_) .ja-frage>.ja-ic{opacity:0;transition:opacity .15s}
 .ja.ja-ruhig:not(#_):not(#_) .ja-frage>.ja-ic:is(.ja-ic-an,:focus-visible),.ja.ja-ruhig:not(#_):not(#_) .ja-frage:hover>.ja-ic{opacity:1}
@@ -96,6 +96,8 @@
 .ja.ja-gross.ja-ruhig:not(#_):not(.wpl *)>.ja-fuss{margin-block:.875rem 0;text-align:center}
 
 @container (max-width:32rem){
+.jr-tun{gap:.375rem}
+.jr-knopf{padding-inline:.75rem}
 .jr-liste,.jr-liste[data-spalten]{display:block}
 .jr-zeile{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 .75rem}
 .jr-zeile>.jr-name{flex:1 1 60%}
