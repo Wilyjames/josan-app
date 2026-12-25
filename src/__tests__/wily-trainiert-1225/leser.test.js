@@ -13,9 +13,12 @@ describe("Marken : nur, was gesagt wurde", () => {
   });
   it("fehlt etwas Nötiges, gibt es keinen Satz ; die Klammer fällt einfach weg", () => {
     expect(auftragSatz("g:vorschuss-ja", marken("gib ihm vorschuss", W))).toBeNull(); expect(auftragSatz("g:vorschuss-ja", marken("dario braucht 200 euro vorschuss", W))).toBe("Zahl Dario Beispiel einen Vorschuss von 200 Euro");
-    expect(auftragSatz("g:lohn-freigeben", {})).toBe("Gib alle Löhne frei"); for (const [id, x] of tafel()) for (const s of x.saetze) expect(`${id} ${s.replace(/\{[pqokhfznuvwmxytci]\}/g, "").replace(/[[\]]/g, "")}`).not.toMatch(/[{}]/);
+    expect(auftragSatz("g:lohn-freigeben", {})).toBe("Gib alle Löhne frei"); for (const [id, x] of tafel()) for (const s of x.saetze) expect(`${id} ${s.replace(/\{[pqreokhfznuvwmxytci]\}/g, "").replace(/[[\]]/g, "")}`).not.toMatch(/[{}]/);
   });
   it("das Modell sieht keinen Namen", () => { expect(worte("Dario Beispiel fehlt am Montag in Testdorf", W)).toEqual(["qp", "fehlt", "am", "qt", "in", "qo"]); });
+});
+describe("wer geht, wer kommt", () => {
+  for (const [s, r] of [["dario raus piet rein am montag", "Dario Beispiel"], ["schick piet statt dario nach testdorf", "Dario Beispiel"], ["piet springt für dario ein", "Dario Beispiel"], ["dario kann dienstag nicht, nimm piet", "Dario Beispiel"], ["piet soll dario am mittwoch ablösen", "Dario Beispiel"], ["ersetz mir den piet durch dario", "Piet Entwurf"], ["dario ist krank, dafür piet", "Dario Beispiel"]]) it(s, () => { expect(marken(s, W).r).toBe(r); });
 });
 describe("der Leser", () => {
   const eins = (s, drole = "chefin") => leser.trainiert(s, { drole, jetzt, woerter: W })[0];
@@ -30,7 +33,7 @@ describe("die Gegenprobe", () => {
   const S = "der piet hat fieber und fällt bis freitag aus", mach = (heute, l, s = S, drole = "chefin") => { leserSetzen({ ...leser, klassen: () => l.map(([id, sicher]) => ({ id, sicher })), trainiert: () => l.map(([id, sicher]) => ({ id, sicher, satz: `Satz ${id}`, ruf: `⇢${id}`, art: "frage" })) }); return gegenprobe(s, { drole, jetzt, woerter: W, heute: () => heute, lies: () => "ja" }); };
   it("gleich gelesen : nichts ; sehr sicher anders : das Modell ; halb sicher : beide als Knopf", () => {
     expect(mach("g:krank_eintragen", [["g:krank_eintragen", 0.95]])).toBeNull(); expect(mach("plan-f1", [["g:krank_eintragen", 0.95], ["plan-f8", 0.02]])).toEqual({ satz: "⇢g:krank_eintragen" });
-    expect(mach("plan-f1", [["g:krank_eintragen", 0.5], ["plan-f8", 0.2], ["plan-f1", 0.05]])).toEqual({ auswahl: ["⇢g:krank_eintragen", "⇢plan-f8", "⇢plan-f1"] }); expect(mach("wissen:etwas", [["g:krank_eintragen", 0.5], ["plan-f8", 0.2]])).toBeNull();
+    expect(mach("plan-f1", [["g:krank_eintragen", 0.5], ["plan-f8", 0.2], ["plan-f1", 0.05]])).toEqual({ auswahl: ["⇢g:krank_eintragen", "⇢plan-f8", "⇢plan-f1"] }); expect(mach("wissen:etwas", [["g:krank_eintragen", 0.5], ["plan-f8", 0.2]])).toEqual({ auswahl: ["⇢g:krank_eintragen", "⇢plan-f8"] }); expect(mach("wissen:etwas", [["g:krank_eintragen", 0.25], ["plan-f8", 0.2]])).toBeNull(); expect(mach("unterwegs", [["g:krank_eintragen", 0.6], ["plan-f8", 0.2]])).toBeNull();
   });
   it("nie bei einem Notfall, nie ohne Schlüssel, nie beim Mitarbeiter, nie wenn Wily nichts las", () => {
     const l = [["pers-f1", 0.99]]; expect(mach("ma_unfall", l, "der piet ist gestürzt und blutet")).toBeNull(); expect(mach("plan-f1", l, S, null)).toBeNull(); expect(mach(null, l)).toBeNull(); K["josan:wily_trainiert_1225"] = "aus"; expect(mach("plan-f1", l)).toBeNull();

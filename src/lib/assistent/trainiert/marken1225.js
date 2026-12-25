@@ -16,14 +16,21 @@ function treffer(liste, satz) {
   const aus = []; for (let i = 0; i < W.length; i++) { const s = je.get(W[i]) || (W[i].length > 4 && W[i].endsWith("s") ? je.get(W[i].slice(0, -1)) : null); if (!s) continue; const w2 = je.get(W[i + 1]), beide = w2 ? [...s].filter((x) => w2.has(x)) : []; const n = beide.length === 1 ? beide[0] : s.size === 1 ? [...s][0] : W[i][0].toUpperCase() + W[i].slice(1); if (beide.length) i++; if (!aus.includes(n)) aus.push(n); }
   return aus;
 }
+/** Zwei Namen, einer geht : « statt Piet », « für Piet », « Piet raus », « Piet kann nicht » sagen, wer. Sonst geht der zuerst Genannte. */
+function raus(satz, P) {
+  const s = ` ${platt(satz).replace(/[^a-z0-9]+/g, " ")} `, wo = (n) => { let b = -1, l = 0; for (const w of stark(n)) { const i = s.search(new RegExp(` ${w}s? `)); if (i >= 0 && (b < 0 || i < b)) b = i; if (i >= 0) l = Math.max(l, i + w.length + 1); } return [b, l]; };
+  const zeigt = (n, rein) => { const [a, z] = wo(n); if (a < 0) return false; const vor = s.slice(0, a + 1), nach = s.slice(z); return rein ? /(?:durch|nimm|setz|nehmt|dafur|dann|lieber) (?:den |die |dr |de |halt |bitte )?$/.test(vor) || /^s? (?:rein|dafur|ubernimmt|springt|macht (?:das|es|den|die)|lost|geht dafur|kommt dafur|soll (?:fur|statt))/.test(nach) : /(?:statt|anstatt|anstelle(?: von)?|fur|gegen|ersetz\w*|ablos\w*) (?:den |die |dem |der |dr |em |am )?$/.test(vor) || /^s? (?:raus|weg|runter|kann|fallt|fehlt|ist krank|krank|hat|will|kommt nicht|ablosen|ersetzen|geht nicht|sagt)/.test(nach); };
+  if (/ (?:ablosen|ersetzen|vertreten)(?: |$)/.test(s) && / (?:soll|will|kann|mag|wird|konnte) /.test(s) && !/ (?:durch|statt|fur) /.test(s)) return P.slice().sort((a, b) => wo(b)[0] - wo(a)[0])[0];   // « Piet soll Dario ablösen »
+  return P.find((n) => zeigt(n, false) && !zeigt(n, true)) || P.find((n) => !zeigt(n, true)) || P[0];
+}
 const uhr = (h, m) => `${Number(h)}:${m || "00"} Uhr`;
 /** @param klar  derselbe Satz in Schriftdeutsch (fehlt er, gilt der gesagte). */
 export function marken(roh, woerter = {}, klar = null) {
-  const s = txt(roh), k = txt(klar || roh), W = woerter || {}, M = {}, P = treffer(W.personen, s); if (P[0]) M.p = P[0]; if (P[1]) M.q = P[1];
+  const s = txt(roh), k = txt(klar || roh), W = woerter || {}, M = {}, P = treffer(W.personen, s); if (P[0]) M.p = P[0]; if (P[1]) M.q = P[1]; if (P.length === 2) { const r = raus(s, P); M.r = r; M.e = P.find((x) => x !== r); }
   const o = treffer(W.baustellen, s); if (o[0]) M.o = o[0]; const kd = treffer(W.kunden, s); if (kd[0]) M.k = kd[0];
   const f = /(?:^|[^\p{L}])((?:bus|kombi|kasten(?:wagen)?|kleinwagen|transporter|sprinter|lkw|pkw)\s*\d+|[A-ZÄÖÜ]{1,3}[- ][A-Z]{1,2}\s?\d{1,4})(?![\p{L}\d])/iu.exec(k); if (f) M.f = f[1][0].toUpperCase() + f[1].slice(1);
   const h = /(?:^|[^\p{L}])((?:pension|haus|wohnung|hotel|gasthof|ferienhaus|ferienwohnung)\s+(?!in\b|von\b|am\b|ist\b|der\b|die\b|wo\b|für\b)[\p{L}]{3,})/iu.exec(s); if (h) M.h = h[1].replace(/(^|\s)(\p{L})/gu, (_, a, b) => a + b.toUpperCase());
-  const z = ZEIT.exec(k); if (z) { let t = schoen(txt(z[2])); if (/^(?:\d|(?:mon|diens|donners|frei|sams|sonn)tag|mittwoch)/iu.test(t)) t = `am ${t}`; if (/^(?:januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember)/iu.test(t)) t = `im ${t}`; if (/^KW/u.test(t)) t = `in ${t}`; M.z = t; if (!ZEIT.test(s)) M.zKlar = t; }
+  const z = ZEIT.exec(k); if (z) { let t = schoen(txt(z[2])); if (/^(?:\d|(?:mon|diens|donners|frei|sams|sonn)tag|mittwoch)/iu.test(t)) t = `am ${t}`; if (/^(?:januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember)/iu.test(t)) t = `im ${t}`; if (/^KW/u.test(t)) t = `in ${t}`; if (/^vo[nm] /iu.test(t) && !/ bis /iu.test(t)) t = t.replace(/^vo[nm] /iu, "ab "); M.z = t; if (!ZEIT.test(s)) M.zKlar = t; }
   const punkte = [...k.matchAll(ALLE_PUNKTE)].map((x) => [String(x[2] || "").toLowerCase(), schoen(txt(x[3])).replace(/^(\p{L}+tag|Mittwoch)s$/u, "$1")]); const zu = punkte.find((x) => /^(?:auf|nach)$/.test(x[0])), von = punkte.find((x) => /^(?:von|vom|statt|anstatt)$/.test(x[0]));
   if (punkte.length === 1) M.x = punkte[0][1]; else if (punkte.length > 1) { const b = von || (zu ? punkte.find((x) => x !== zu) : punkte[0]), a = zu || punkte.find((x) => x !== b); M.y = b[1]; if (a) M.x = a[1]; }
   const kw = /\bkw\s?(\d{1,2})\b/iu.exec(k); if (kw) M.w = `KW ${kw[1]}`; const mo = new RegExp(`(?:^|[^\\p{L}])(${MONAT})(?![\\p{L}])`, "iu").exec(k); if (mo) M.m = mo[1][0].toUpperCase() + mo[1].slice(1).toLowerCase();
