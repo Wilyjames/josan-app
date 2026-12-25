@@ -192,7 +192,7 @@ Semaine en haut, jouée dans chaque onglet de Material (avant, après, retour ; 
 | Alle Aufgaben | cartes du Zwilling en bas ; Kalender et Liste marchent | là. La liste défile dans un cadre de 540 px, comme le 17.12. et le 02.11. |
 | Mitteilungen (onglet du 02.11.) | retiré par ordre du propriétaire, 08.11., 23:52 : « Mitteilungen löschen partout, Team le remplace » | reste retiré |
 
-**À 390, chefin, Einsatzleitung, QM et Unterkunft** (25.12., 13:00) : Postfach, Showroom, Aufgaben, WhatsApp. Aucun geste perdu. Les deux panneaux du haut (« Aufgaben nach Wirkung », « Erwartete Leistungsnachweise ») sont dans le bloc du bas « Hier wartet », ordre du 21.12. : ouvert, il a les mêmes lignes et les mêmes boutons (« Alle zeigen (17) », « Baustelle öffnen », « Warum? », « Was wäre wenn? »). Images `komm-*-390`. Pas regardé : les autres profils.
+**À 390, chefin, Einsatzleitung, QM et Unterkunft** (25.12., 13:00) : Postfach, Showroom, Aufgaben, WhatsApp. Aucun geste perdu. Les deux panneaux du haut (« Aufgaben nach Wirkung », « Erwartete Leistungsnachweise ») sont dans le bloc du bas « Hier wartet », ordre du 21.12. : ouvert, il a les mêmes lignes et les mêmes boutons (« Alle zeigen (17) », « Baustelle öffnen », « Warum? », « Was wäre wenn? »). Images `komm-*-390`. Les onze autres profils du bureau, relus à 390 : même résultat.
 
 ### La semaine et le mois dans chaque module (FONCTIONS-2, 25.12., suite de l'ordre « changer les dates pour voir les changements »)
 Joué par des appuis dans l'app construite sur c4/zug50-stand-1132, données inventées, profil Administrator, 1440 ; les modules marqués ² aussi à 390. « Suit » = le contenu change avec la période d'avant et revient exactement le même au retour. L'en-tête ne montre la semaine que sur Wochenplan, Wochenbilanz, WhatsApp, Bestätigungen, Durchführung, Material, Kraftstoff, Leistungsnachweise, comme le 17.12. ; les autres modules ont leur propre choix dans la page, ou n'en ont pas.
@@ -269,5 +269,35 @@ Comment : 63 écrans, chacun de leurs onglets ouvert par un appui, direction, 14
 | Planung, Lohn, Zeiterfassung, Urlaub, Personal, Verwaltung, Fuhrpark, Unterkunft, Kunden, Chat | rien : chaque onglet, bouton, filtre, date, colonne et recherche retrouvé | — |
 | Einstellungen | rien dans les écrans (Mein Konto, Stammdaten, Speicher) ; « Einstellungen » du Zwilling n'existait pas le 17.12. | — |
 
-**Mots changés, pas remis, à dire au Chef s'il les veut comme avant** (l'écran et le geste sont là) : « Reset » → « Passwort zurücksetzen » ; « App-Cache leeren & neu laden » → « App neu laden » (table des mots du 23.12.) ; « Alle empfangenen Uploads löschen » → « Empfangene Uploads löschen » (les LN seulement si on coche) ; « Führerschein-Datenbank » → « Führerscheine » ; « Neue Anfragen von Mitarbeitern » → « Eingeplant, noch ohne Unterkunft » ; « Netto h » → « Netto Std. » ; « Josan-Assistent » → « Wily ».
+**Mots changés depuis le 17.12. : d'où ils viennent, ce qui est fait**
+| 17.12. | Changé en | D'où | Fait |
+|---|---|---|---|
+| Neue Anfragen von Mitarbeitern | Eingeplant, noch ohne Unterkunft | 14fb2c037bd, 23.12. ; décidé par COORD4, pas un mot du Chef | ancien nom remis, 25175be92a8 ; la deuxième ligne dit que la liste vient du plan |
+| Führerschein-Datenbank | Führerscheine | ea6a605e3e5, 23.12., table des mots d'informatique ; aucun mot du Chef trouvé | ancien nom remis, 25175be92a8 |
+| Parameter bearbeiten · Parameter speichern | Werte ändern · Werte speichern | la même table | anciens noms remis, 25175be92a8 |
+| Reset | Passwort zurücksetzen | 67484970c31, 23.12., boutons anglais en allemand | gardé : mot étranger traduit (COORD) |
+| App-Cache leeren & neu laden | App neu laden | ea6a605e3e5, 23.12. | gardé : mot étranger traduit |
+| Netto h · Ist h · Σ h | Netto Std. · Ist Std. · Σ Std. | feuille des ordres 01-ORDRES-CHEF.md : « Std. », jamais « h » | gardé |
+| Alle empfangenen Uploads löschen | Empfangene Uploads löschen | 2cff4978d21, 23.12. : le bouton n'efface plus les LN d'office | gardé, sinon il promettrait trop ; avec la case cochée il s'appelle de nouveau « Alle empfangenen … » |
+| Josan-Assistent | Wily | le Chef | gardé |
 **Pas regardé ici** : les autres profils au bureau (Z3 a joué l'Administrator), le téléphone (MA-TELEFON), Lage (Z1), et si les boutons font encore leur travail.
+
+### « In diesen Kosten fehlt », joué mot par mot jusqu'à la Statistik (FONCTIONS-2, 25.12., 3828b0275d1)
+Banc de l'app construite, données inventées, Rentabilität « Jahr » ; à chaque montant, la ligne « Summe » est lue avant et après. Liste sous la ligne : Administrator 1440, Geschäftsführung 390. Écrans ouverts par les mots : Administrator 1440.
+
+| Mot | L'appui ouvre | La Statistik bouge | L'avertissement |
+|---|---|---|---|
+| Fuhrpark (véhicule, facture, réparation) | un champ par ligne ; le nom ouvre Kfz-Kosten avec ce véhicule | **avant : 0 €, le montant n'arrivait qu'à la saisie suivante ; maintenant tout de suite, au centime** | baisse |
+| Versicherung | champ « Beitrag » ; le mot ouvre le formulaire | un mois de la prime (règle d'hier : la prime court sur sa période) | disparaît |
+| Material, article sans prix | un champ par article ; le nom ouvre l'article, champ « Wert » | quantité sortie × prix. L'article comptait déjà au Standardwert (25 €) : un prix plus bas fait baisser les coûts. **La ligne le dit maintenant** | baisse |
+| Material, location sans prix | un champ | jours × prix | disparaît |
+| Unterkunft | un champ ; le nom ouvre la maison | le loyer du mois, au centime | baisse |
+| Schulungen | un champ ; le nom ouvre la ligne | **avant 0 €, maintenant au centime** | disparaît |
+| PSA commandée | un champ | compte à la livraison, la ligne le dit | baisse |
+| PSA déjà livrée | **avant : aucun champ, aucune porte n'acceptait le montant ; maintenant un champ, et « Rückgängig »** | au centime, au jour de la commande | baisse |
+| Lohnsätze | la personne, champ « Std. » | suit | baisse d'une personne |
+| Kraftstoff | la semaine, bouton « berechnen » | selon les trajets | baisse. **Une semaine calculée avec des trajets sans route comptait 0 € et sortait de l'avertissement : elle est maintenant nommée, « Strecken (1 Woche mit Fahrten ohne Route) »** |
+| Weitere Ausgaben | « Eigene Kosten », champ Betrag | pas joué jusqu'à l'enregistrement (la désignation est obligatoire, l'écran le dit) | — |
+| Arbeitgeberanteile | — | pas joué : le taux légal 2026 est toujours là, le mot n'apparaît pas | — |
+
+Le Statistiker lit les noms, sans champ : ses droits n'ont pas changé. Image captures/fonctions-2/kosten-fehlen-avant-apres.jpg.
