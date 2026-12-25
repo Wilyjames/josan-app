@@ -59,7 +59,7 @@
 //  Garde : src/modules/lohn/__tests__/e2-konditionen-mit-gueltig-ab.test.js
 // ============================================================
 import { clean } from "../../lib/format.js";
-import { isoDay } from "../../lib/dates.js";
+import { isoDay, anzeigeTag } from "../../lib/dates.js";
 import { gueltigAbVon, regelStichtag, satzHerkunft, setLohnSdAm, setAusfallBezahltZuschlaege, AUSFALL_BEZAHLT_ZUSCHLAEGE } from "../../lib/lohn.js";
 import { normFunktion, funktionsCode } from "../../lib/funktionen.js";
 
@@ -629,7 +629,7 @@ export function konditionText(k) {
   if (!k) return "";
   const art = KONDITION_ART_LABEL[k.art] || k.art;
   const wo = k.schluessel ? ` ${k.schluessel}` : "";
-  return `${art}${wo} · ab ${k.gueltigAb}`;
+  return `${art}${wo} · ab ${anzeigeTag(k.gueltigAb)}`;
 }
 
 // ============================================================

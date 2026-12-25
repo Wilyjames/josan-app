@@ -18,6 +18,7 @@ export function zeitLuecken(n0, h) {
   m = da(`${WT} vor (?:einer|1) woche`); if (m) return { tag: berlinTagPlus(montagVon(h), wtag(m[1]) - 7) };
   if (da("seit (?:dem )?(?:anfange? (?:des|vom|diese[sn]) jahre?s?|jahresanfang|jahresbeginn)")) return seit(`${h.slice(0, 4)}-01-01`, h);
   if (da("seit (?:dem )?(?:letzten?m?|vergangene[nm]|vorige[nm]) monat")) { const [j, mo] = h.split("-").map(Number); return seit(mo === 1 ? `${j - 1}-12-01` : `${j}-${z2(mo - 1)}-01`, h); }
+  if (da("jahreswechsel")) { const j = +h.slice(0, 4) - (h.slice(5) < "07-01" ? 1 : 0); return { von: `${j}-12-31`, bis: `${j + 1}-01-03`, wort: `Jahreswechsel (31.12.${j} bis 03.01.${j + 1})` }; }
   if (da("weihnachtswoche")) { const j = +h.slice(0, 4) - (h.slice(5) < "07-01" ? 1 : 0), mo = montagVon(`${j}-12-25`), so = berlinTagPlus(mo, 6); return { von: mo, bis: so, wort: `Weihnachtswoche (${dmj(mo)} bis ${dmj(so)})` }; }
   m = da(`(${ORD.filter(Boolean).join("|")}) ${MO}(?: (20\\d\\d))?`); if (m && !/ (?:bis|seit|ab|von|vom|zwischen) /.test(n)) { const t = ORD.indexOf(m[1]), mo = MONATE.indexOf(m[2]) + 1, iso = m[3] ? (t <= letzter(+m[3], mo) ? `${m[3]}-${z2(mo)}-${z2(t)}` : null) : nahe(mo, t, h); if (iso) return { tag: iso }; }
   m = da(`${MO} (?:letztes|voriges|vergangenes) jahr`); if (m) return { monat: `${+h.slice(0, 4) - 1}-${z2(MONATE.indexOf(m[1]) + 1)}` };

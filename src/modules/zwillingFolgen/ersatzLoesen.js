@@ -14,11 +14,13 @@ import { effektiveZelle } from "../../lib/schichtKern.js";
 import { gleicherName, parseHM } from "../../lib/format.js";
 import { niemandVorOrt } from "../../lib/woche.js";
 import { berlinTag, berlinTagPlus, dayDate, isoDay } from "../../lib/dates.js";
+import { schalterAn } from "../../lib/schalterKarte.js";
+import { fristAus, momentVon } from "../../lib/zwilling/dossierLoesungen1225.js";
 
 const L = (x) => (Array.isArray(x) ? x : []), txt = (x) => (x == null ? "" : String(x)).trim(), klein = (x) => txt(x).toLowerCase().replace(/\s+/g, " ");
 const montag = (iso) => berlinTagPlus(iso, -((new Date(`${iso}T12:00:00Z`).getUTCDay() + 6) % 7));
 const montagVon = (w) => (w && w.monday ? isoDay(dayDate(w.monday, 0)) : "");
-export const SCHON = "Hier fehlt niemand mehr.", KEINE_SCHICHT = "Dieser Eintrag ist keine kommende Schicht im Plan.", KEIN_ERSATZ = "Dafür ist gerade niemand frei.", UNGERECHNET = "Diese Schicht ist gerade nicht gerechnet.";
+export const SCHON = "Hier fehlt niemand mehr.", NICHT_DOPPELT = "Hier ist niemand mehr doppelt eingeteilt.", KEINE_SCHICHT = "Dieser Eintrag ist keine kommende Schicht im Plan.", KEIN_ERSATZ = "Dafür ist gerade niemand frei.", UNGERECHNET = "Diese Schicht ist gerade nicht gerechnet.";
 
 /** Toutes les Schichten du plan lu qui n'ont pas encore commencé. → [{ id, weekTag, block, tag, iso, bau, leute: [{ name, maId, pi }] }] */
 export function kommendeSchichten(weeks, jetzt = Date.now()) {
@@ -64,18 +66,23 @@ const namenVon = (g) => [...new Set(g.schichten.flatMap((s) => s.personen.map((p
 /** Ce que la solution entraîne, dit avant l'appui : véhicule, et la tâche d'un autre service. */
 const folgenWort = (g, begleit = []) => { const f = g.schichten.filter((s) => s.fahrzeug && s.fahrzeug.fahrer).map((s) => `Fahrzeug ${s.fahrzeug.name} an ${s.fahrzeug.fahrer}`), t = [...new Set(L(g.offen).filter((o) => o.z !== "w" && DIENST[o.profil]).map((o) => DIENST[o.profil]).concat(begleitDienste(begleit)))]; return [...new Set([...begleitWorte(begleit), ...f]), ...(t.length ? [`${t.join(" und ")}: Aufgabe an die Abteilung`] : [])]; };
 
+/** zwilling:dossier_1225 : pour plusieurs choses aussi, la meilleure solution ET deux autres. AUS : une seule, comme hier. */
+const dossierAn = () => { try { return schalterAn("zwilling:dossier_1225") === true; } catch { return false; } };
+/** Jusqu'à quand ce chemin reste possible, d'après ce que l'app sait : la première Schicht, le lit, la voiture. */
+const fristVon = (g, begleit, jetzt) => fristAus([...g.schichten.map((s) => ({ am: Number(s.von) > 0 ? new Date(Number(s.von) * 60000).toISOString() : "", warum: `danach hat die Schicht${s.bau ? ` ${s.bau}` : ""} schon begonnen` })), ...L(begleit).filter((x) => !x.nurAufgabe && x.frist).map((x) => ({ am: momentVon(x.frist.tag, x.frist.zeit), warum: x.frist.warum }))], new Date(jetzt));
+
 const MERK_MS = 5 * 60000, WISSEN = new Map();
 export const ersatzVergessen = () => { WISSEN.clear(); frischVergessen(); _folgenVergessen(); };
 /**
  * Les solutions pour les choses montrées. Une seule chose : jusqu'à trois chemins, chacun avec ses personnes. Plusieurs : une recherche commune, personne n'est promis deux fois.
  * @returns {{ je: { [ding.id]: { wege: [{ kennung, namen, folgen, rest, g }], grund? } } } | null}   null : le plan n'est pas lu
  */
-export async function ersatzWege(dinge, { standVon = null, jetzt = Date.now(), absagen = null, anzahl = 3, darf = null, fahrten = null } = {}) {
-  const l = L(dinge), k = JSON.stringify(l.map((d) => [d.id, d.tag || "", d.name || "", d.zeit || ""]).sort()), da = WISSEN.get(k); if (!standVon && da && Date.now() - da.am < MERK_MS) return da.p;
-  const p = wegeJetzt(l, { standVon, jetzt, absagen, anzahl, darf, fahrten }); if (!standVon) { WISSEN.set(k, { am: Date.now(), p }); p.then((x) => { if (!x) WISSEN.delete(k); }, () => WISSEN.delete(k)); } return p;
+export async function ersatzWege(dinge, { standVon = null, jetzt = Date.now(), absagen = null, anzahl = 3, darf = null, fahrten = null, mehrere = dossierAn() } = {}) {
+  const l = L(dinge), k = (mehrere ? "3" : "") + JSON.stringify(l.map((d) => [d.id, d.tag || "", d.name || "", d.zeit || ""]).sort()), da = WISSEN.get(k); if (!standVon && da && Date.now() - da.am < MERK_MS) return da.p;
+  const p = wegeJetzt(l, { standVon, jetzt, absagen, anzahl, darf, fahrten, mehrere }); if (!standVon) { WISSEN.set(k, { am: Date.now(), p }); p.then((x) => { if (!x) WISSEN.delete(k); }, () => WISSEN.delete(k)); } return p;
 }
 const darfLesen = async (darf) => darf || await rechte().catch(() => () => true);   // illisible : la main juge encore, à l'appui
-async function wegeJetzt(dinge, { standVon, jetzt, absagen, anzahl, darf, fahrten }) {
+async function wegeJetzt(dinge, { standVon, jetzt, absagen, anzahl, darf, fahrten, mehrere }) {
   const roh = await standLesen(standVon); if (!roh) return null; const heute = berlinTag(new Date(jetzt));
   const fern = dinge.flatMap((d) => { const m = /:(\d{4}-\d\d-\d\d):\d+-([0-6])(?:-\d+)?$/.exec(txt(d.id)); return m ? [{ datum: berlinTagPlus(m[1], Number(m[2])) }] : d.tag ? [{ datum: d.tag }] : []; }).filter((x) => x.datum >= heute);
   const stand = standVon || !fern.length ? roh : await mitFernenWochen(roh, fern, { heute: new Date(jetzt) }); if (!stand) return null;
@@ -91,16 +98,17 @@ async function wegeJetzt(dinge, { standVon, jetzt, absagen, anzahl, darf, fahrte
   for (const x of von.values()) if (x.person) x.l = x.l.filter((s) => mitWeg.has(`${s.id}|${klein(x.person)}`));
   // Ici seule la personne est cherchée. Du Material qui manque est une autre cause de la ville, avec ses propres boutons : il ne doit pas cacher qui est libre. De même un véhicule ou un lit introuvable,
   // au deuxième passage seulement : la personne vient, et ce qui reste à régler est dit.
-  const suchen = (st, l) => sucheFuer(st, { ids: l, ereignisse: ev, anzahl: dinge.length === 1 ? anzahl : 1, bis: S.reduce((a, s) => (s.iso > a ? s.iso : a), heute) }, jetzt), ohneMaterial = { ...stand, material: null };
+  const suchen = (st, l) => sucheFuer(st, { ids: l, ereignisse: ev, anzahl: dinge.length === 1 || mehrere ? anzahl : 1, bis: S.reduce((a, s) => (s.iso > a ? s.iso : a), heute) }, jetzt), ohneMaterial = { ...stand, material: null };
   const eintragen = (e, l, mehr = []) => {
     const offen = new Map(L(e.r.woche).map((x) => [x.schichtId, x.minutenOffen])), wege = L(e.r.optionen).map((o) => { const r = { ...e.r, optionen: [o] }, sicht = besterPlanSicht(r, { name: namenAus(e.stand), fahrzeug: fahrzeugeAus(e.stand), titelVon: e.titelVon || ((x) => x.titel) }); let g; try { g = ohneAbwesenheitSchritt(gesteAus(r, sicht, { ruf: "loesung" })); } catch { g = null; } return g ? { o, g: { ...g, faelltAus }, danach: new Map(L(o.woche).map((x) => [x.schichtId, x.minutenOffen])) } : null; }).filter(Boolean);
     for (const d of l) {
-      const eigen = von.get(d.id).l.map((s) => s.id), fehlt = eigen.filter((id) => offen.get(id) > 0), gesehen = new Set(), aus = [];
+      const eigen = von.get(d.id).l.map((s) => s.id), fehlt = eigen.filter((id) => offen.get(id) > 0), gesehen = new Map(), aus = [];
       if (!eigen.length) { je[d.id] = { wege: [], grund: von.get(d.id).person ? SCHON : KEINE_SCHICHT }; continue; }
       if (eigen.some((id) => !offen.has(id)) && !fehlt.length) { je[d.id] = { wege: [], grund: UNGERECHNET }; continue; }
       if (!fehlt.length) { if (!mehr.length) je[d.id] = { wege: [], grund: SCHON }; continue; }
-      for (const w of wege) { const g = teilVon(w.g, fehlt), namen = namenVon(g), n = [...namen].sort().join("|"); if (!namen.length || gesehen.has(n)) continue; gesehen.add(n); const begleit = [...begleitungVon(w.o, { g: w.g, teil: g, faelltAus, haeuser: stand.unterkuenfte, heute, darf: kann }), ...fahrtVon(F, { teil: g, faelltAus, tagVon, darf: kann })]; aus.push({ kennung: kennungVon(g), namen, begleit, folgen: [...folgenWort(g, begleit), ...mehr], rest: fehlt.filter((id) => w.danach.get(id) > 0).length, schichten: g.schichten.map((s) => s.id), g }); }
-      je[d.id] = aus.length ? { wege: aus } : { wege: [], grund: KEIN_ERSATZ };
+      // `nr` : dans quelles solutions du moteur ce chemin se trouve ; prises ensemble, les chemins d'un même numéro ne promettent personne deux fois
+      for (const [i, w] of wege.entries()) { const g = teilVon(w.g, fehlt), namen = namenVon(g), n = [...namen].sort().join("|"); if (!namen.length) continue; if (gesehen.has(n)) { if (!mehr.length) gesehen.get(n).nr.push(i); continue; } const begleit = [...begleitungVon(w.o, { g: w.g, teil: g, faelltAus, haeuser: stand.unterkuenfte, heute, darf: kann }), ...fahrtVon(F, { teil: g, faelltAus, tagVon, darf: kann })]; const tage = Object.fromEntries(g.schichten.map((s) => [s.id, tagVon(s.id)])), x = { kennung: kennungVon(g), namen, begleit, folgen: [...folgenWort(g, begleit), ...mehr], rest: fehlt.filter((id) => w.danach.get(id) > 0).length, schichten: g.schichten.map((s) => s.id), g, nr: mehr.length && i ? [] : [i], tage, fahrzeug: g.schichten.some((s) => s.fahrzeug && s.fahrzeug.fahrer), frist: fristVon(g, begleit, jetzt) }; gesehen.set(n, x); aus.push(x); }
+      je[d.id] = aus.length ? { wege: aus, ids: fehlt } : { wege: [], grund: KEIN_ERSATZ, ids: fehlt };
     }
   };
   const e = await suchen(ohneMaterial, S.map((s) => s.id)); if (!e.r || e.r.gelesen !== true) return null; eintragen(e, dinge);
@@ -123,8 +131,8 @@ export async function doppeltWege(dinge, { standVon = null, jetzt = Date.now(), 
   for (const d of L(dinge)) {
     const mm = /^(?:mitarbeiter|mensch|person):(.+)$/.exec(txt(d.id)), person = mm && txt((leute.find((x) => txt(x.id) === mm[1]) || {}).name), ids = new Set(schichtenVon(d, alle, stand.weeks, { heute, person }).map((s) => s.id));
     const meine = gruppen.filter((g) => (person ? (g.maId ? g.maId === mm[1] : gleicherName(g.name, person)) : g.liste.some((k) => ids.has(k.a.id) || ids.has(k.b.id)))), g = meine[0];
-    if (!g) { je[d.id] = { wege: [], grund: "Hier ist niemand mehr doppelt eingeteilt." }; continue; }
-    if (!fertig.has(g.id)) { const e = await rechnen(g, { standVon, jetzt }), sicht = e && e.r ? besterPlanSicht(e.r, { name: namenAus(e.stand), fahrzeug: fahrzeugeAus(e.stand), titelVon: e.titelVon || ((x) => x.titel) }) : null, z = sicht ? zweiOrteGeste(e, sicht, g, "loesung") : null, begleit = z ? [...begleitungVon(L(e.r.optionen)[0], { g: z.g, teil: z.g, faelltAus: z.g.faelltAus, haeuser: stand.unterkuenfte, heute, darf: kann }), ...fahrtVon(F, { teil: z.g, faelltAus: z.g.faelltAus, tagVon, darf: kann })] : []; fertig.set(g.id, z ? { kennung: kennungVon(z.g), namen: namenVon(z.g), begleit, folgen: [...z.saetze, ...folgenWort(z.g, begleit)], rest: e.sicht.rest ? 1 : 0, schichten: z.g.schichten.map((s) => s.id), bleibt: `${g.name} bleibt auf ${e.bleibt.baustelle}`, g: z.g } : null); }
+    if (!g) { je[d.id] = { wege: [], grund: NICHT_DOPPELT }; continue; }
+    if (!fertig.has(g.id)) { const e = await rechnen(g, { standVon, jetzt }), sicht = e && e.r ? besterPlanSicht(e.r, { name: namenAus(e.stand), fahrzeug: fahrzeugeAus(e.stand), titelVon: e.titelVon || ((x) => x.titel) }) : null, z = sicht ? zweiOrteGeste(e, sicht, g, "loesung") : null, begleit = z ? [...begleitungVon(L(e.r.optionen)[0], { g: z.g, teil: z.g, faelltAus: z.g.faelltAus, haeuser: stand.unterkuenfte, heute, darf: kann }), ...fahrtVon(F, { teil: z.g, faelltAus: z.g.faelltAus, tagVon, darf: kann })] : []; fertig.set(g.id, z ? { kennung: kennungVon(z.g), namen: namenVon(z.g), begleit, folgen: [...z.saetze, ...folgenWort(z.g, begleit)], rest: e.sicht.rest ? 1 : 0, schichten: z.g.schichten.map((s) => s.id), bleibt: `${g.name} bleibt auf ${e.bleibt.baustelle}`, g: z.g, nr: [0], tage: Object.fromEntries(z.g.schichten.map((s) => [s.id, tagVon(s.id)])), fahrzeug: z.g.schichten.some((s) => s.fahrzeug && s.fahrzeug.fahrer), frist: fristVon(z.g, begleit, jetzt) } : null); }
     const w = fertig.get(g.id); je[d.id] = w ? { wege: [w] } : { wege: [], grund: KEIN_ERSATZ };
   }
   return { je };

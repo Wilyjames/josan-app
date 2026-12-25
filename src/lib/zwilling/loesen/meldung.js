@@ -25,7 +25,7 @@ const REGEL = Object.freeze({
   tausch_offen: (r) => (r && r !== "gesamt" ? eins("ja", `antrag:${r}`) : []),
 });
 /** Ein Assistent nennt seine Sache nur als Fingerabdruck (kurzHash) : « assistent:<Name>:unterkunft:<16 Zeichen> ». */
-const ABDRUCK = /^(anfrage|artikel|unterkunft|los):([0-9a-f]{16})(?::[a-z0-9_]+)?$/u;
+const ABDRUCK = /^(anfrage|artikel|unterkunft|los|ln|baustelle|schicht|entscheidung):([0-9a-f]{16})(?::[a-z0-9_]+)?$/u;
 /** Eine Sache, deren Knöpfe unter einer anderen Ursache stehen, oder die anders heißt. */
 function andereUrsache(u, d) {
   const id = txt(d.id); let m;
@@ -83,6 +83,15 @@ async function loese(art, u, d, Q, jetzt) {
   if (art === "abdruck-los") {   // « los:<Projekt und Los> » : der Vertrag geht zu Ende, dieselben Knöpfe wie bei der Meldung des Kompass
     const l = await Q.projekte(), h = ABDRUCK.exec(r)[2], { kurzHash } = await import("../../../modules/zwillingZustand/kurzHash.js"); if (!l) return null;
     for (const p of l) for (const los of [...L(p.lose).map((x) => txt(x.id)), "gesamt"]) if (kurzHash(`${txt(p.id)}:${los}`) === h) return eins("projekt", `kompass:lv_waechter:lv-ursache:${txt(p.id)}:${los}`); return [];
+  }
+  if (art === "abdruck-entscheidung") return eins("defizit", `massnahme:${ABDRUCK.exec(r)[2]}`);
+  if (/^abdruck-(?:ln|baustelle|schicht)$/u.test(art)) {   // « ln:<Woche|Kasten|Tag> », « baustelle:<Woche|Kasten> » (Postfach-Radar) oder « baustelle:<Name> » (Unterkunft), « schicht:<Woche|Kasten|Tag> » (Besetzungsabgleich)
+    const W = await Q.wochen(), h = ABDRUCK.exec(r)[2], { kurzHash } = await import("../../../modules/zwillingZustand/kurzHash.js"), radar = /^assistent:ln_/u.test(m.regel); if (!W) return null;
+    for (const w of W) for (const [i, b] of (w.blocks || []).entries()) { const k = `${txt(w.tag)}|${i}`; if (!b) continue;
+      if (art === "abdruck-baustelle") { if (radar) { if (kurzHash(k) === h) return eins("ln", `ln-woche:${montag(w)}:${i}`); } else { const o = L(b.titles).map(txt).find((x) => x && kurzHash(x) === h); if (o) return eins("bett", `zeile:${o}: ${(/(\d+) Person/u.exec(txt(d.name)) || [])[1] || 1} Personen ohne Unterkunft`); } continue; }
+      for (let t = 0; t < 7; t += 1) if (kurzHash(`${k}|${t}`) === h || kurzHash(`schicht:${k}|${t}`) === h) return art === "abdruck-ln" ? eins("ln", `ln:${montag(w)}:${i}-${t}`, { grund: "Leistungsnachweis wartet auf die Prüfung" }) : eins("person", `schicht:${montag(w)}:${i}-${t}`);
+    }
+    return [];
   }
   if (/^abdruck-/u.test(art)) { const [, a, h] = ABDRUCK.exec(r), l = a === "anfrage" ? await Q.tanken() : await Q.artikel(), { kurzHash } = await import("../../../modules/zwillingZustand/kurzHash.js"), x = l && l.find((y) => kurzHash(y.id) === h); return l && (x ? eins(a === "anfrage" ? "ja" : "bestand", `${a}:${txt(x.id)}`) : []); }
   if (art === "beleg") { const l = await Q.tanken(), { belegFehlt } = await import("../../../modules/kraftstoff/logic.js"); return l && l.filter((a) => belegFehlt(a, jetzt)).map((a) => ({ u: "beleg", id: `anfrage:${txt(a.id)}` })); }
