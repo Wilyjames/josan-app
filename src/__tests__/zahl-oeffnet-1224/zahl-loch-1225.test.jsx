@@ -31,6 +31,8 @@ describe("Cockpit : jeder Posten öffnet sich", () => {
   it("Gemeinkosten / ohne Baustelle : dieselbe Zahl wie der Posten, jede offene Position einzeln", () => {
     const x = zahlTeile({ ...q, k: SUMME, s: "ohneBaustelle" }); expect(x.wert).toBe(kostenPostenAus(res.summe).find((p) => p.key === "ohneBaustelle").betrag); expect(summe(x)).toBe(6500);
     expect(x.teile.map((t) => [t.wort, t.betrag])).toEqual([["Bohrer", 25], ["Gemeinkosten", 40]]); expect(x.teile[0].ziel).toMatchObject({ view: "material" });
+    const y = zahlTeile({ ...q, k: SUMME, s: "ohneBaustelle", res: { ...res, pauschal: { ...res.pauschal, gemein: [{ id: "g1", betrag: 15, label: "Büromiete" }, { id: "g2", betrag: 25, label: "Internet" }] } } }); expect(y.teile.map((t) => [t.wort, t.betrag])).toEqual([["Bohrer", 25], ["Internet", 25], ["Büromiete", 15]]); expect(summe(y)).toBe(6500);
+    expect(zahlTeile({ ...q, k: SUMME, s: "sonstige" }).teile.filter((t) => t.sprung && t.sprung.s === "ohneBaustelle").map((t) => t.betrag)).toEqual([25, 40]);
   });
 });
 

@@ -34,7 +34,7 @@ export default function ZahlTeile({ za, k, z = k, q, drole, goto, fest = false, 
   const x = rechne ? rechne(za.auf, darf) : zahlTeile({ ...q, k: jetzt, s, darf, tagWort: (t) => anzeigeTag(berlinTag(new Date(t))) }); if (!x) return null;
   const hin = (z) => zumEintrag(goto, z);
   const ln = s === "erloes" && !x.teile.length && darf("ln") ? lnZielVon({ geld: q.geld, weeks: q.weeks, baustelle: jetzt, heute: berlinTag(new Date()) }) : null;
-  const loecher = !rechne && loestAn() ? loecherVon(za.auf, q, berlinTag(new Date())) : null;   // ZahlLoch bleibt stehen, auch wenn das Loch nach dem Druck weg ist : dort steht « Rückgängig »
+  const loecher = q && q.res && loestAn() ? loecherVon(za.auf, q, berlinTag(new Date())) : null;   // ZahlLoch bleibt stehen, auch wenn das Loch nach dem Druck weg ist : dort steht « Rückgängig »
   const zeigt = alle ? x.teile : x.teile.slice(0, ZUERST), wert = s === "marge" ? prozent(x.wert) : (x.form || geld2)(x.wert), zeile = x.zeilenForm || x.form || geld2;   // Z2 24.12 : Stunden und Anzahlen (einsatzTeile1224.js)
   return (
     <div ref={ort} className="zt no-print" data-anker="statistik.zahl-teile" role="region" aria-label={tt("Woraus diese Zahl besteht")}>

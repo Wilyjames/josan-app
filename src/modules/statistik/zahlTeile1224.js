@@ -107,12 +107,14 @@ function umlageTeile(z, { res, alleKosten, darf }) {
   return teile;
 }
 
+const OHNE_BAU = new Set(["gemeinkosten", "offen"]);
 /** Was keine Baustelle trägt : jede offene Position einzeln, dann die Gemeinkosten. */
 function ohneBaustelleTeile(z, { res, alleKosten, darf }) {
   const nach = new Map((alleKosten || []).filter((k) => k && k.id != null).map((k) => [String(k.id), k])), seau = (art) => (z.seaue || []).filter((x) => x && x.art === art).reduce((a, x) => a + ct(x.betrag), 0);
-  const offen = (((res && res.pauschal) || {}).items || []).filter((i) => i && i.schluessel === "nicht_zugeordnet" && ct(i.betrag)).map((i) => { const kp = nach.get(String(i.id)); return { wort: ohneQuelle(i.label), tag: (kp && clean(kp.datum).slice(0, 10)) || null, neben: "Ohne Baustelle", betrag: i.betrag, ziel: positionZiel(kp, darf) }; });
+  const einzeln = (l, neben) => (l || []).filter((i) => i && ct(i.betrag)).map((i) => { const kp = nach.get(String(i.id)); return { wort: ohneQuelle(i.label), tag: (kp && clean(kp.datum).slice(0, 10)) || null, neben, betrag: i.betrag, ziel: positionZiel(kp, darf) }; }), p = (res && res.pauschal) || {};
+  const offen = einzeln((p.items || []).filter((i) => i && i.schluessel === "nicht_zugeordnet"), "Ohne Baustelle"), gemein = einzeln(p.gemein, "Gemeinkosten").sort((a, b) => b.betrag - a.betrag);
   const allgemein = seau("gemeinkosten"), wert = eur(allgemein + seau("offen"));
-  return { wert, teile: mitRest([...offen, ...(allgemein ? [{ wort: "Gemeinkosten", neben: "Auf keine Baustelle verteilt", betrag: eur(allgemein), ziel: seauZiel("gemeinkosten", darf) }] : [])], wert, "Nicht einzeln belegt") };
+  return { wert, teile: mitRest([...offen, ...(gemein.length ? gemein : allgemein ? [{ wort: "Gemeinkosten", neben: "Auf keine Baustelle verteilt", betrag: eur(allgemein), ziel: seauZiel("gemeinkosten", darf) }] : [])], wert, "Nicht einzeln belegt") };
 }
 
 /**
@@ -129,7 +131,7 @@ export function zahlTeile({ k, s, res, geld = null, weeks = [], alleKosten = [],
   if (s === "kosten") return { ...kopf, teile: mitRest(POSTEN.filter(([x]) => !(x === "lohn" && lohnUnbekannt)).map(([x, w]) => sp(w, x, ganz && x === "sonstige" ? sonstigeMitSeauen(z) : z[x] || 0)).filter((t) => ct(t.betrag)), z.kosten, "Nicht einzeln belegt") };
   if (s === "lohn" && lohnUnbekannt) return null;
   if (s === "ohneBaustelle") return ganz ? { ...kopf, ...ohneBaustelleTeile(z, q) } : null;
-  if (ganz) return { ...kopf, teile: mitRest((res.zeilen || []).filter((r) => ct(r[s])).map((r) => ({ wort: r.baustelle, name: true, betrag: r[s], sprung: { k: r.baustelle, s } })).sort((a, b) => Math.abs(b.betrag) - Math.abs(a.betrag)).concat(s === "sonstige" || s === "lohn" ? seaue.filter((x) => ct(x[s])).map((x) => ({ wort: x.baustelle, betrag: x[s], ziel: seauZiel(x.art, darf) })) : []), wert, "Nicht einzeln belegt") };
+  if (ganz) return { ...kopf, teile: mitRest((res.zeilen || []).filter((r) => ct(r[s])).map((r) => ({ wort: r.baustelle, name: true, betrag: r[s], sprung: { k: r.baustelle, s } })).sort((a, b) => Math.abs(b.betrag) - Math.abs(a.betrag)).concat(s === "sonstige" || s === "lohn" ? seaue.filter((x) => ct(x[s])).map((x) => ({ wort: x.baustelle, betrag: x[s], ...(OHNE_BAU.has(x.art) ? { sprung: { k, s: "ohneBaustelle" } } : { ziel: seauZiel(x.art, darf) }) })) : []), wert, "Nicht einzeln belegt") };
   if (s === "erloes" || s === "eingegangen" || s === "zuKassieren") return { ...kopf, teile: erloesTeile(z, q, s) };
   if (s === "lohn") return { ...kopf, teile: lohnTeile(z, q) };
   if (s === "pauschalUmlage") return { ...kopf, satz: { art: "umlage", anteil: z.pauschalUmlage, ganz: (res.pauschal || {}).verteilt }, teile: umlageTeile(z, q) };

@@ -24,7 +24,7 @@ export function kostenOhneBaustelle(res, alleKosten = []) {
 export const ohneRechnung = (res, k) => L(res && res.zeilen).filter((z) => echt(z) && (k === SUMME || z.baustelle === k) && !ct(z.erloes) && ct(z.kosten) > 0).map(bau);
 /** Rechnungen, deren Tag der Zahlung vorbei ist, in derselben Zeit und mit demselben Anteil wie « Noch zu kassieren ». */
 export function ueberfaellig(geld, { k, periode, anker, heute }) {
-  const je = new Map();
+  const je = new Map(); if (!periode) return [];
   for (const f of L(geld && geld.forderungen)) {
     const nr = clean(f.nr), tag = isoTagVon(f.datum || f.von), bis = isoTagVon(f.faellig);
     if (!nr || nr === "manuell" || f.quelle === "manuell" || !tag || !bis || bis >= heute || !inPeriode(tag, periode, anker)) continue;

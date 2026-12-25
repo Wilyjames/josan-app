@@ -1275,7 +1275,7 @@ export function RentabilitaetTab({ ctx, goto }) { const sortlMarke = useWurzelMa
           {/* Bandeau Pauschal-Umlage — traçable (Wortlaut §64). */}
           {res.pauschal.gesamt > 0 && (
             <div className="st-pausch">
-              🔁 <b>{tt("Pauschal-Umlage")}:</b> {eur(res.pauschal.gesamt)} {tt("auf")} {res.pauschal.anzahlBaustellen} {tt("Baustellen verteilt")}
+              🔁 <b>{tt("Pauschal-Umlage")}:</b> <Zahl za={za} k={SUMME} s="pauschalUmlage" leer={!res.summe.pauschalUmlage}>{eur(res.pauschal.gesamt)}</Zahl> {tt("auf")} {res.pauschal.anzahlBaustellen} {tt("Baustellen verteilt")}
               {pauschalZusatz(res.pauschal, tt, eur)}
               {/* 11.08 · DÉFAUT n°80 — LE BANDEAU DE TRAÇABILITÉ NOMMAIT UNE
                   SEULE CLÉ. Il écrivait « (Schlüssel: pro Kopf & Tag) » quoi
@@ -1289,7 +1289,7 @@ export function RentabilitaetTab({ ctx, goto }) { const sortlMarke = useWurzelMa
                   d'alarme — il se lit ICI. Le montant reste visible (Regel
                   2/8), mais comme un FAIT, pas comme un travail à faire. */}
               {res.pauschal.nichtUmgelegt > 0 && <>
-                {" — "}<b>{eur(res.pauschal.nichtUmgelegt)}</b>{" "}
+                {" — "}<b><Zahl za={za} k={SUMME} s="ohneBaustelle">{eur(res.pauschal.nichtUmgelegt)}</Zahl></b>{" "}
                 {tt("nicht umgelegt (Gemeinkosten, bewusst keiner Baustelle)")}
               </>}
               {/* n°86 : quand AUCUNE Baustelle ne porte d'activité, le pool ne
