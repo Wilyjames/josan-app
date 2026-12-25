@@ -17,6 +17,7 @@
 //    wirkung(n, dinge)  une phrase : ce que l'appui fait
 //    recht         ['kraftstoff', …] un de ces droits d'écriture suffit (lib/roles.js#darfSchreiben) ; null : tout profil du bureau
 //    darf(wer)     facultatif : un droit qui n'est pas un domaine d'écriture (le Stand des Tagesberichte), en plus de `recht`
+//    lernwort      facultatif : le nom de ce CHOIX quand le bouton nomme une personne ou un lieu (« die zweite Lösung ») ; sert à « Du nimmst hier meist … » (gelernt.js). Absent : `kurz`, sinon `knopf`
 //    passt(ding, wer, dinge)   facultatif : cette solution vaut-elle pour cette chose (pour ce profil, parmi ces choses) ? (« pruefen » : anfrage:… ou ln:…)
 //    kann          facultatif : le nom d'une porte qui LIT seulement : ({ dinge: [id], namen, auch }) → [id] où l'appui peut aboutir ; null : on ne sait pas, le bouton reste (JUMEAU-2, 25.12). Un bouton qui ne peut rien faire
 //                  quitte l'écran dès que la réponse est là ; pareil quand le choix d'un FELD « wahl » est vide
@@ -50,7 +51,7 @@
 //    app → page  { art: 'loesung-knoepfe', nr, ursache, knoepfe: [KNOPF], zeilen: { [ding.id]: [KNOPF] } }
 //    page → app  { art: 'loesung-wahl', nr, loesung, feld?, dinge }                       les choix d'un FELD « wahl »
 //    app → page  { art: 'loesung-wahl-da', nr, wahl: [[valeur, mot, raison?]] }
-//    page → app  { art: 'loesung-tun', nr, ursache, loesung, dinge, eingabe? }            L'APPUI. Agit sur exactement ces Dinge
+//    page → app  { art: 'loesung-tun', nr, ursache, loesung, dinge, eingabe? }            L'APPUI. Agit sur exactement ces Dinge ; `zeile: true` : appuyé sur une ligne
 //    app → page  { art: 'loesung-stand', nr, ok, getan, nicht, text, namen, hinweis, worte: { [ding.id]: mot }, zurueck: true | false, oeffnen?: { text, pfad, schirm, seg, anker, monat } }
 //    page → app  { art: 'dossier-lesen', nr, ursache, dinge: [DING], neu?: true }         le dossier (zwilling:dossier_1225) ; neu : « Neu lesen », repart vers le serveur
 //    app → page  { art: 'dossier-stand', nr, ursache, da, fertig, loesungen: [{ id, knopf, wirkung, beste }], frist: 'Nur bis …' | '', machbar: dossierMachbarkeit1225.js | null, fehler? }   deux ou trois fois ; `fertig` ferme la question
@@ -60,7 +61,9 @@
 //    app → page  { art: 'loesung-beweis', nr, von: <nr de l'appui>, stand, satz, schritte: [{ id, da, wort }], offen: [[ding.id, raison]] }   la source relue, toute seule, plusieurs fois (beweis.js ; clé zwilling:dossier_1225)
 //                  stand : 'liest' | 'geprueft' (« Gelöst um 14:05 · geprüft ») | 'wartet' | 'offen' (le problème est encore ou de nouveau là : ses boutons reviennent, la ligne remonte) | 'ungelesen' (jamais un succès)
 //    page → app  { art: 'loesung-nachlesen', nr, von: <nr de l'appui> }                    « Neu lesen »
-//  KNOPF = { id, knopf, kurz, wirkung, haupt, n, dinge: [ding.id], eingabe?: [{ id, art, wort, vor, wahl? , quelle: bool }], bestaetigen? }
+//    Les choix de la personne (gelernt.js, même clé) : une page qui sait montrer KNOPF.gelernt et « Vergessen » le dit par `lernt: true` dans loesung-lesen ; sans lui, l'ordre du registre
+//    page → app  { art: 'loesung-vergessen', nr, ursache, loesung: <KNOPF.id>, dinge, zeile? }   « Vergessen » → 'loesung-knoepfe' dans l'ordre du registre
+//  KNOPF = { id, knopf, kurz, wirkung, haupt, n, dinge: [ding.id], eingabe?: [{ id, art, wort, vor, wahl? , quelle: bool }], bestaetigen?, gelernt?: « Du nimmst hier meist „…“. » }
 //  Dans la page : data-do="loesung:<Zone>:<id>" (tout le groupe), "loesungZ:<Zone>:<Ding>:<id>" (une ligne), "loesungZurueck:<nr>".
 // ============================================================
 export const LOEST_SCHALTER = "zwilling:loest_alles_1224";
