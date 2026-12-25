@@ -156,10 +156,10 @@
 /* « Offener Fall » (dossier/DossierKarte.jsx) : la même carte ; ses choses cochées, la suite en une phrase, un bouton, puis la preuve en une ligne */
 [data-wpl-lade] .wpl-dos-dinge{margin:.75rem 0 0;padding:0;list-style:none;border-top:1px solid var(--linie)}
 [data-wpl-lade] .wpl-dos-dinge>li{border-bottom:1px solid var(--linie)}
-[data-wpl-lade] .wpl-dos-dinge label{display:flex;flex-wrap:wrap;align-items:baseline;gap:.125rem .625rem;min-height:2.5rem;margin:0;padding:.5rem 0;box-sizing:border-box;color:var(--tx-body);font-size:var(--fs-lg);font-weight:400;line-height:1.4;cursor:pointer}
-[data-wpl-lade] .wpl-dos-dinge input{flex:none;width:1.125rem;height:1.125rem;min-height:0;margin:0;accent-color:var(--akzent);transform:translateY(.1875rem)}
-[data-wpl-lade] .wpl-dos-dinge b{flex:1 1 8rem;min-width:0;color:var(--tinte);font-weight:600}
-[data-wpl-lade] .wpl-dos-dinge span{flex:0 1 auto;width:auto;font-variant-numeric:tabular-nums}
+[data-wpl-lade] .wpl-dos-dinge label{display:grid;grid-template-columns:auto minmax(0,1fr) fit-content(55%);align-items:baseline;gap:0 .625rem;min-height:2.5rem;margin:0;padding:.5rem 0;box-sizing:border-box;color:var(--tx-body);font-size:var(--fs-lg);font-weight:400;line-height:1.4;cursor:pointer}
+[data-wpl-lade] .wpl-dos-dinge input{flex:none;width:1.125rem;height:1.125rem;min-width:0;min-height:0;margin:0;padding:0;accent-color:var(--akzent);transform:translateY(.1875rem)}
+[data-wpl-lade] .wpl-dos-dinge b{min-width:0;color:var(--tinte);font-weight:600}
+[data-wpl-lade] .wpl-dos-dinge span{width:auto;text-align:end;font-variant-numeric:tabular-nums}
 [data-wpl-lade] .wpl-dos-still{margin:.625rem 0 0;color:var(--tx-muted);font-size:var(--fs-md);line-height:1.5}
 [data-wpl-lade] .wpl-dos-beweis{display:flex;align-items:center;gap:.625rem;margin:.875rem 0 0;color:var(--tinte);font-size:var(--fs-lg);font-weight:600;line-height:1.4;font-variant-numeric:tabular-nums}
 [data-wpl-lade] .wpl-dos-beweis>i{flex:none;width:.5rem;height:.5rem;border-radius:50%;background:var(--tx-muted)}
