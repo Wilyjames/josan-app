@@ -3053,7 +3053,7 @@
   },
   "fuhrpark.ablauf.anfrage": {
    "domaene": "res",
-   "deckel": 3,
+   "deckel": 4,
    "gesten": 2,
    "paie": false
   },
@@ -3223,7 +3223,7 @@
   },
   "material.ablauf.baustellen_qr": {
    "domaene": "res",
-   "deckel": 3,
+   "deckel": 4,
    "gesten": 2,
    "paie": false
   },
@@ -3295,13 +3295,13 @@
   },
   "material.ablauf.verbrauch": {
    "domaene": "res",
-   "deckel": 3,
+   "deckel": 4,
    "gesten": 3,
    "paie": false
   },
   "material.ablauf.verlust": {
    "domaene": "res",
-   "deckel": 3,
+   "deckel": 4,
    "gesten": 3,
    "paie": false
   },
@@ -3343,7 +3343,7 @@
   },
   "unterkunft.ablauf.entscheidung": {
    "domaene": "res",
-   "deckel": 3,
+   "deckel": 4,
    "gesten": 5,
    "paie": false
   },
@@ -3361,7 +3361,7 @@
   },
   "unterkunft.ablauf.problemBuero": {
    "domaene": "res",
-   "deckel": 3,
+   "deckel": 4,
    "gesten": 2,
    "paie": false
   },
