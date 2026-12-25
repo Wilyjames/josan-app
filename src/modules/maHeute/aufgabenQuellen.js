@@ -71,6 +71,8 @@ export function aeltesteZuerst(liste = []) {
   return L;
 }
 
+/** Lu, ou lu tout à l'heure et la relecture est tombée (25.12, vu au banc : sans réseau, revenir sur « Heute » laissait un squelette sans fin à la place de la liste et de ses boutons). */
+export const nochDa = (q) => !!q && (q.status === "success" || q.isSuccess === true || q.data !== undefined);
 export function useHeuteAufgaben({ basis = [], basisErledigt = 0, basisGelesen = false, me, name, verf, psaq = {}, anwesen = {}, heute = [],
   mappe = null, istSakra = false, jetzt, onTab, onSchicht, onProfil, onAushaenge, sd = null, zusatzFuer = null, nurLesen = false, onTeamGruppe = null, ist = null, abwesend = null }) {
   const zeit = jetzt || new Date();
@@ -79,7 +81,7 @@ export function useHeuteAufgaben({ basis = [], basisErledigt = 0, basisGelesen =
   const aushaengeOffen = useAnschlaege(leser).ungelesen || 0;
   const zumBrett = onAushaenge || (() => { try { const el = document.querySelector('[data-anker="mitarbeiter-schwarzes-brett"]'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "center" }); } catch { /* rien */ } });
   // team_gruppen_meine lit auth.uid() : en vue empruntée (viewAs), AUCUN appel (comme Für dich).
-  const gruppenQ = useQuery({ queryKey: ["team-gruppen-meine", "heute"], queryFn: () => gruppenServer.meine().catch(() => null), enabled: !nurLesen });
+  const gruppenQ = useQuery({ queryKey: ["team-gruppen-meine", "heute"], queryFn: () => gruppenServer.meine().catch(() => qc.getQueryData(["team-gruppen-meine", "heute"]) ?? null), enabled: !nurLesen });   // 25.12 : une relecture tombée n'efface pas ce qui a été lu
   const fgQ = useQuery({ queryKey: ["fahrgemeinschaft", "bestaetigt"], queryFn: () => fahrgemeinschaftenRepository.liste() });
   // « Lu » = toutes les sources datées sont là : Mappe + LN (basisGelesen, la règle de tunLeer chez l'hôte),
   // Fahrgemeinschaft et Kraftstoff réussis. L'état du Kraftstoff se lit au cache (même clé que useKraftstoff).
@@ -96,7 +98,7 @@ export function useHeuteAufgaben({ basis = [], basisErledigt = 0, basisGelesen =
   const lnQ = useQuery({ queryKey: ["ln", "state"], queryFn: () => lnRepository.list() });
   // A 13:44Z (DEV palette seulement) : les documents du monde palette se sèment après le montage ; toujours vrai ailleurs.
   const saatBereit = usePaletteSaatBereit();
-  const gelesen = (!lesbarAn() || nurLesen || gruppenQ.data != null) && !!basisGelesen && saatBereit && lnQ.isSuccess && fgQ.isSuccess && !!kfStatus && kfStatus.status === "success" && (nurLesen || gruppenQ.isSuccess);
+  const gelesen = (!lesbarAn() || nurLesen || gruppenQ.data != null) && !!basisGelesen && saatBereit && nochDa(lnQ) && nochDa(fgQ) && nochDa(kfStatus) && (nurLesen || nochDa(gruppenQ));
   const { liste, erledigt } = useMemo(() => {
     // L'ordre de la palette (heute-*.png), le même dans chaque groupe : les documents, la Schicht (PSA, Einweisung,
     // Präsenz), les LN manquants, puis Unterweisung, Fahrgemeinschaft, Tankbeleg, et les Schichten à confirmer.
