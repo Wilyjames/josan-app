@@ -214,7 +214,14 @@ const DYNAMISCHE_STELLEN = [
   //  « ausstand:schreiben:migriert[:<ms>] » — préfixe admis « ausstand: » — lu, sain.
   "lib/outboxIdb.js  hooks.key",
   "lib/outboxIdb.js  ziel",
+  // 25.12.2026 (K7) : les copies du miroir (« spiegel: », « spiegelstand: », et le billet « spiegelstand:idb: » qui nomme la copie en IndexedDB) — lu, sain.
+  "lib/platzAufGeraet1225.js  STAND + k",
+  "lib/platzAufGeraet1225.js  STAND + k.slice(P.length",
+  "lib/platzAufGeraet1225.js  STAND + kurz",
+  "lib/platzAufGeraet1225.js  k",
   "lib/sitzungsmagazin.js  k",
+  // 25.12.2026 (COORD) : la permission du micro, sous la clé que l'appelant nomme — lu, sain.
+  "lib/stimme/erlaubnis1225.js  key",
   // 08.10.2026, arrivé avec le socle du jour : `lib/storage.js` balaie les
   // tranches « spiegel:<préfixe> » qu'une version d'avant un correctif
   // aurait pu recopier. Il parcourt des clés DÉJÀ posées pour les retirer,
