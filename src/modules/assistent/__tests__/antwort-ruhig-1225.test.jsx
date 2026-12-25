@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import AntwortRuhig from "../antwortRuhig/AntwortRuhig.jsx";
-import { alsText, angenommen, geordnet, spaltenVon, zeilenVon } from "../antwortRuhig/zeilen.js";
+import { alsText, angenommen, betrag, geordnet, nurGeld, spaltenVon, verteilen, zeilenVon } from "../antwortRuhig/zeilen.js";
 import { ANTWORT_RUHIG_SCHALTER, antwortRuhigAn, antwortRuhigSetzen, ruhigFuer } from "../antwortRuhig/schalter.js";
 import { zurueckUm } from "../antwortRuhig/feldUnten.js";
 import { gliedern } from "../../../lib/assistent/lesart.js";
@@ -41,6 +41,26 @@ describe("die Zeilen", () => {
   });
   it("Kopieren nimmt Satz, Zeilen und Hinweise mit", () => {
     const t = alsText(gliedern(F)); for (const w of ["Morgen arbeiten 2 Personen.", "Eingeplant:", "– Beispiel Ben · Testdorf BÜ · 06:00–14:00 · SIPO", "Eine Meldung ist nicht gelesen."]) expect(t).toContain(w);
+  });
+});
+
+describe("lange Antworten", () => {
+  const b = (saetze, karten = []) => ({ id: "fakten", titel: "Fakten", karten, liste: [], saetze: saetze.map((text) => ({ text })) });
+  it("eine Woche : der Tag darüber, je Ort eine Zeile mit Leuten und Zeit ; Kopieren behält den Satz", () => {
+    const s = "Montag, 21.12.2026, Testdorf BÜ, 07:00–15:00: Beispiel Ben (150 SA), Muster Mia (100 SI)", [z] = zeilenVon(b([s])); expect([z.gruppe, z.name, z.teile]).toEqual(["Montag, 21.12.", "Testdorf BÜ", ["Beispiel Ben (150 SA), Muster Mia (100 SI)", "07:00–15:00"]]);
+    expect(alsText({ kopf: null, bloecke: [b([s])], hinweise: [], rueckfrage: null })).toContain(s);
+  });
+  it("Beträge untereinander, « Minus » davor ; sobald eine Zeile kein Betrag ist, nicht", () => {
+    expect(nurGeld(zeilenVon(b(["Kosten: 16.775,65 €", "Ergebnis: 16.772,65 € Minus"])))).toBe(true); expect(betrag("16.772,65 € Minus")).toBe("Minus 16.772,65 €"); expect(nurGeld(zeilenVon(b(["Kosten: 1,00 €", "Stand: offen"])))).toBe(false);
+  });
+  it("ein langer Fall zeigt Lage, Frist und Weg A ; der Rest ist da, hinter « Einzelheiten »", () => {
+    const zeile = "Zugeordnet ist keines.\nEs geht um 37,5 Std.\nFrist: 25.12.2026, 07:00 Uhr.\nWeg A: Kleinwagen zuordnen\nDas Fahrzeug steht bereit.", [z] = zeilenVon(b([], [{ name: "Testdorf: Fahrzeug fehlt", zeile }]));
+    expect(z.kurz).toEqual(["Zugeordnet ist keines.", "Frist: 25.12.2026, 07:00 Uhr.", "Weg A: Kleinwagen zuordnen"]); expect([...z.kurz, ...z.mehr].sort()).toEqual(zeile.split("\n").sort());
+  });
+  it("« Erinnern: Beispiel Ben » steht in Bens Zeile, einmal ; ohne passende Zeile bleibt der Knopf unten", () => {
+    const h = bild({ eintrag: { ...X, f: { ...F, gesten: [{ id: "a", text: "Erinnern: Beispiel Ben" }, { id: "b", text: "Erinnern: Fremd Fritz" }] } } });
+    expect(h.indexOf('aria-label="Erinnern: Beispiel Ben"')).toBeLessThan(h.indexOf("Muster Mia")); expect(h.match(/geste-a"/g)).toHaveLength(1); expect(h).toContain(">Erinnern: Fremd Fritz<");
+    expect(verteilen([{ id: "c", text: "Erinnern: Ben" }], [{ name: "Ben" }, { name: "Ben" }]).unten).toHaveLength(1);
   });
 });
 
