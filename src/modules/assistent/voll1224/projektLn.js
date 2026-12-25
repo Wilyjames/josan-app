@@ -46,7 +46,7 @@ async function vorbereitenLesen(o) {
 }
 
 export const LN_GESTEN = Object.freeze([
-  { id: "lnbereit", titel: "Leistungsnachweise vorbereiten", auftrag: "aufgabe-zuweisen", ansichten: ["ln"], recht: ["dateien"], re: /^(?:bitte\s+)?(?:bereite|erstell|mach|schreib|leg)\S*\s+(?:.*\s)?(?:leistungsnachweise?s?|lns?|lnws?)(?=[\s,.:]|$)/iu, passt: (s) => !/\bpaket\b/iu.test(s), lesen: vorbereitenLesen },
+  { id: "lnbereit", titel: "Leistungsnachweise vorbereiten", auftrag: "aufgabe-zuweisen", ansichten: ["ln"], recht: ["dateien"], re: /^(?:bitte\s+)?(?:bereite|erstell|mach|schreib|leg)\S*\s+(?:.*\s)?(?:leistungsnachweise?s?|lns?|lnws?)(?=[\s,.:]|$)/iu, passt: (s) => !/\bpaket\b|\sneu(?=\s*(?::|$))/iu.test(s), lesen: vorbereitenLesen },
 ]);
 export const LN_LESEN = Object.freeze({
   pjDokumente: async () => { const [{ dokumenteListeAbfrage }, { leseFehlerFuer }] = await Promise.all([import("../../../lib/dokument/listenLeser.js"), import("../../../lib/leseFehler.js")]); const l = await dokumenteListeAbfrage().queryFn(); return !Array.isArray(l) || leseFehlerFuer(["state:dokumente"]) ? null : l; },

@@ -21,6 +21,7 @@ function regel(q) {
 export function wirtSatz(roh, { drole, orte = [] } = {}) {
   if (!ROLLE.includes(drole)) return null; let q = putz(roh); for (let i = 0; i < 4 && FLOSKEL.test(q); i += 1) q = q.replace(FLOSKEL, ""); q = q.replace(/\?$/u, "");
   if (/^(?:wie|was|warum|wieso|wann|wer|wo|welche[rsnm]?)\s/iu.test(q)) return null;
+  if (/^meld\p{L}*\s+die\s+ma(?:ß|ss)nahme\s/iu.test(q) && !/wirtschaft|kosten|marge/iu.test(q)) return null;   // A6 25.12 : « Melde die Maßnahme in … erledigt » gehört dem Qualitätsmanagement
   const r = regel(q); if (r) return r; if (/(?:^|\s)(?:seine?|ihre?|erinner\p{L}*)(?!\p{L})/iu.test(q) || !(M.test(q) || SPAR.test(q)) || FREMD.test(q)) return null;
   const g = GRUND.exec(q), kopf = g ? q.slice(0, g.index) : q, grund = g ? g[1] : "", weg = /ablehnung|abgelehnte?n?\s.*(?:zurück|zrück|wieder|doch)|doch\s+nicht\s+ab(?:ge)?lehn/iu.test(kopf), n = nameVon(kopf), wen = n ? ` „${n}“` : "";
   if (weg && /zurück|zr[üu]c?k|aufheb|(?:^|\s)heb\p{L}*|wieder|weg|rückgängig|doch/iu.test(kopf)) return { id: "wirt_stand", satz: mitGrund(`Heb die Ablehnung der Wirtschafts-Maßnahme${wen} auf`, grund) };
