@@ -4,7 +4,7 @@
 //  Jamais une fenêtre sans bouton : chaque cause a au moins « Aufgabe an … » (u-aufgabe.js), et ce bouton devient le principal quand le profil ne peut pas écrire lui-même.
 // ============================================================
 import { darfSchreiben, schreibRechteAktuell } from "../../roles.js";
-import { aufgabeFuer } from "./u-aufgabe.js";
+import { aufgabeFuer, weitereFuer } from "./u-aufgabe.js"; import { dossierAn } from "./beweis-lauf.js";
 import { folgeNach } from "./gelernt.js";
 import { gemeintVon, jedeEinmal, seitenIds } from "./meldung.js";
 import { URSACHEN, dingeRein, felder, loesungFehler } from "./vertrag.js";
@@ -41,7 +41,8 @@ export function loesungenFuer(ursache, dinge, wer, { zeile = false, geht = null 
   const l0 = dingeRein(dinge); if (!l0.length) return [];
   const l1 = sachen(ursache, l0, wer);
   const l = alleLoesungen().filter((l) => l1.some((d) => d.u === l.ursache) && darf(l, wer) && (!zeile || l.einzeln || l.nurEinzeln) && (!l.nurEinzeln || (l0.length === 1 && l1.filter((d) => !kopf(d, l1)).length === 1))).map((l) => ({ loesung: l, dinge: passend(l, l1.filter((d) => d.u === l.ursache), wer).filter((d) => (!d.fuer || (!l.aufgabe && !/aufgabe/iu.test(String(l.porte)))) && (!geht || geht(l, d, zeile))) })).filter((x) => x.dinge.length);
-  const auf = aufgabeFuer(ursache, l0, wer), alle = auf && !l.some((x) => x.loesung.aufgabe) ? [...l, { loesung: auf, dinge: l0 }] : l;
+  const auf = aufgabeFuer(ursache, l0, wer), alle0 = auf && !l.some((x) => x.loesung.aufgabe) ? [...l, { loesung: auf, dinge: l0 }] : l;
+  const alle = zeile || !alle0.length || !dossierAn() ? alle0 : [...alle0, ...weitereFuer(ursache, l0, wer, alle0.length).map((loesung) => ({ loesung, dinge: l0 }))];   // zwilling:dossier_1225 : eine Lösung und zwei andere Wege, in jedem Fenster
   // la principale : la première du fichier ; une autre la remplace si elle règle plus de choses et d'autres choses (9 Nachweise avant 1 TÜV). Dans une fenêtre à plusieurs causes, ses alternatives la suivent
   const rang = (x) => (HART.test(x.loesung.id) ? 2 : x.loesung.aufgabe ? 1 : 0), gemischt = l1.some((d) => d.u !== ursache), erste = alle.find((x) => x.loesung.haupt), schon = new Set(erste ? erste.dinge.map((d) => d.id) : []);
   const beste = alle.reduce((b, x) => (b && x.loesung.haupt && x.dinge.length > b.dinge.length && !x.dinge.some((d) => schon.has(d.id)) ? x : b), erste); let i = beste ? alle.indexOf(beste) : alle.reduce((b, x, k) => (rang(x) < rang(alle[b]) ? k : b), 0);
@@ -50,7 +51,7 @@ export function loesungenFuer(ursache, dinge, wer, { zeile = false, geht = null 
   const nah = (x) => (x.haupt ? 2 : gemischt && x.loesung.ursache === alle[i].loesung.ursache ? 1 : 0); return alle.map((x, k) => ({ ...x, haupt: k === i })).sort((a, b) => nah(b) - nah(a));
 }
 /** Une solution par son nom, pour ce profil ; null : inconnue, ou pas à lui. */
-export const loesungMit = (id, ursache, dinge, wer) => loesungenFuer(ursache, dinge, wer, { zeile: true }).concat(loesungenFuer(ursache, dinge, wer)).find((x) => x.loesung.id === id) || null;
+export const loesungMit = (id, ursache, dinge, wer) => { const l0 = dingeRein(dinge); return loesungenFuer(ursache, dinge, wer, { zeile: true }).concat(loesungenFuer(ursache, dinge, wer), l0.length && /^weiter-/u.test(id) ? weitereFuer(ursache, l0, wer).map((loesung) => ({ loesung, dinge: l0 })) : []).find((x) => x.loesung.id === id) || null; };
 
 /** Un bouton, en mots et sans fonction : ce que l'écran montre (KNOPF du contrat). `gelernt` : pourquoi il est monté (gelernt.js). */
 export function knopfVon({ loesung: l, dinge, haupt = !!l.haupt, gelernt = "" }) {

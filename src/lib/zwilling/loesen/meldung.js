@@ -33,6 +33,9 @@ function andereUrsache(u, d) {
   const id = txt(d.id); let m;
   if (u === "pruefen" && /^(?:ln|schicht|ln-woche):/u.test(id) && LIEGT.test(txt(d.grund))) return eins("ln", id);
   if (u === "zusage" && (m = /^bestaetigung:(.+)$/u.exec(id))) return eins("zusage", `mitarbeiter:${m[1]}`);
+  // JUMEAU-2 25.12 (Concept 1 n° 3) : diese drei hatten nur « Aufgabe an … »
+  if (u === "absage" && /^mitarbeiter:./u.test(id)) return eins("zusage", id);
+  if (u === "zusage" && (m = /^sakra:(\d{4}-\d\d-\d\d:\d+-[0-6])(?:-\d+)?$/u.exec(id))) return eins(/Abwesend|abgelehnt/u.test(txt(d.grund)) ? "person" : "zusage", `schicht:${m[1]}`);
   if (u === "nachweis" && (m = /^ohne-sakra:(.+)$/u.exec(id))) return eins("nachweis", `schicht:${m[1]}`);
   return [];
 }
@@ -79,7 +82,7 @@ function lesungFuer(u, d) {
   const id = txt(d.id), m = meldungLesenId(id); if (/^aufgabe:./u.test(id)) return dossierAn() ? "relais" : null;
   const h = m && /^assistent:/u.test(m.regel) && ABDRUCK.exec(m.rest); if (h) return `abdruck-${h[1]}`;
   if (m) return m.regel === "ln_fehlt" ? "sid" : m.regel === "ln_ruecklauf_zu_pruefen" ? "ruecklauf" : m.regel === "beleg_fehlt" ? "beleg" : m.regel === "kraftstoff_offen" ? "tanken" : m.regel === "schirm:ereignis" ? "panne" : m.regel === "schicht_unbestaetigt" && m.rest === "gesamt" ? "zusage" : null;
-  if (/^panne:/u.test(id)) return "panne"; if (/^tank:\d{4}-/u.test(id) && u === "ja") return "tanktag";
+  if (u === "doppelt" && /^bilanz:\d{4}-\d\d-\d\d$/u.test(id)) return "doppelt"; if (/^panne:/u.test(id)) return "panne"; if (/^tank:\d{4}-/u.test(id) && u === "ja") return "tanktag";
   return LN_U.has(u) && /^(?:mitarbeiter|baustelle):/u.test(id) && /Leistungsnachweis/u.test(txt(d.grund)) && tage(d.grund).length ? "lntag" : null;
 }
 async function loese(art, u, d, Q, jetzt) {
@@ -110,6 +113,12 @@ async function loese(art, u, d, Q, jetzt) {
   }
   if (art === "zusage") { const z = await Q.zusagen(); return z ? L(z.dinge).map((x) => ({ ...x, u: "zusage" })) : null; }   // genau die, die die Meldung zählt
   const W = await Q.wochen(); if (!W) return null; const aus = [];
+  if (art === "doppelt") {   // « bilanz:<Montag> » : wer an einem Tag auf zwei Kästen steht, deren Zeiten sich treffen
+    const { weekEinsaetze } = await import("../../woche.js"), { splitUhrzeit } = await import("../../format.js"), min = (z) => { const k = /^(\d{1,2}):(\d\d)/u.exec(txt(z)); return k ? +k[1] * 60 + +k[2] : null; }, zeit = (e, w0) => { const [a, b] = splitUhrzeit(e.uhrzeit || ((((w0 || {}).blocks || [])[e.block] || {}).days || [])[e.tag]?.uhrzeit) || [], v = min(a), s = min(b); return v == null || s == null ? null : [v, s <= v ? s + 1440 : s]; };
+    for (const w of W.filter((x) => montag(x) === r)) { const je = new Map(); for (const e of weekEinsaetze(w)) { const k = `${txt(e.maId) || klein(e.name)}|${e.tag}`; if (txt(e.name)) je.set(k, [...(je.get(k) || []), e]); }
+      for (const l of je.values()) for (const a of l) if (l.some((b) => b.block !== a.block && ((x, y) => !x || !y || (x[0] < y[1] && y[0] < x[1]))(zeit(a, w), zeit(b, w)))) aus.push({ u: "doppelt", id: `schicht:${r}:${a.block}-${a.tag}`, name: txt(a.baustelle) }); }
+    return [...new Map(aus.map((x) => [x.id, x])).values()];
+  }
   if (art === "sid") { for (const w of W) (w.blocks || []).forEach((b, i) => L(b && b.days).length && b.days.forEach((x, t) => { if (x && klein(x.sid) === klein(r)) aus.push({ u: "ln", id: `ln:${montag(w)}:${i}-${t}` }); })); return aus; }
   const T = new Set(tage(d.grund)), { weekEinsaetze } = await import("../../woche.js"), person = /^mitarbeiter:/u.test(d.id), name = klein(person ? d.name : r);
   for (const w of W) { const mo = montag(w); if (![0, 1, 2, 3, 4, 5, 6].some((t) => T.has(tagVon(w, t)))) continue;
