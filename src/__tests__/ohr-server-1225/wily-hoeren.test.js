@@ -22,4 +22,10 @@ describe("wily-hoeren", () => {
     expect((await ruf(welt(), { ton: wav(30) }))[0]).toBe(200);
   });
   it("Kontingent leer oder Panne : ein klarer Fehler ; Stille ergibt keinen Text", async () => { expect((await ruf(welt({ antworten: [429] }), { ton: wav(1) }))[0]).toBe(429); expect((await ruf(welt({ antworten: [500] }), { ton: wav(1) }))[0]).toBe(502); expect((await ruf(welt({ antworten: [{ text: "Vielen Dank.", language: "de" }] }), { ton: wav(1) }))[1].text).toBe(""); expect((await ruf(welt({ antworten: [{ text: "Vielen Dank, wer arbeitet morgen?", language: "de" }] }), { ton: wav(1) }))[1].text).toBe("Vielen Dank, wer arbeitet morgen?"); });
+  it("TEST : dieselbe Tagesgrenze wie assistent-ki, lange Aufnahmen zählen mehrfach, ohne Zähler kein Ruf ; die Produktion bleibt frei", async () => {
+    const auf = (count, error = null, url = "https://sbiwnyrmfroabvnbjslj.supabase.co") => { const w = welt({ env: { SUPABASE_URL: url } }); w.zeilen = 0; w.tabellen.edge_drossel = (a) => { if (a.op === "select") return { count, error, data: null }; if (a.op === "insert") w.zeilen += 1; return { data: null }; }; return w; };
+    const frei = auf(0); expect((await ruf(frei, { ton: wav(3) }))[0]).toBe(200); expect(frei.zeilen).toBe(1); expect(frei.rufe.length).toBe(1);
+    for (const [n, f, s] of [[200, null, 3], [198, null, 30], [null, null, 3], [0, { message: "x" }, 3]]) { const w = auf(n, f), [status, a] = await ruf(w, { ton: wav(s) }); expect([status, a.grund, w.rufe.length, w.zeilen]).toEqual([429, "tageskontingent", 0, 0]); }
+    const prod = auf(9999, null, "https://eine-andere-base.supabase.co"); expect((await ruf(prod, { ton: wav(3) }))[0]).toBe(200); expect(prod.zeilen).toBe(0);
+  });
 });

@@ -8,7 +8,7 @@
 //  Un nom qui désigne deux personnes n'est pas choisi : il est dit. Une source pas lue n'est pas « personne » : elle est dite, et rien ne
 //  part. Un groupe ne se lit que par qui a l'écran correspondant dans son menu (droits d'aujourd'hui, `ansichtenVon`).
 // ============================================================
-import { kontoHandelnAn, laufIdNeu } from "./handelnKonto.js";
+import { nurMitKonto } from "./voll1224/kontoDa1225.js"; import { kontoHandelnAn, laufIdNeu } from "./handelnKonto.js";
 import { STUFE } from "../../lib/assistent/auftraege.js";
 import { ansichtenVon, darfSchreiben } from "../../lib/roles.js";
 import { isoWeek, isoDay, dayDate, berlinTag, anzeigeTag } from "../../lib/dates.js";
@@ -199,7 +199,7 @@ export function empfaengerBefehl(befehl, satz, { welt = null, jetzt = new Date()
  */
 export async function empfaengerLesen(befehl, opt = {}) {
   let r;
-  try { r = await lesenUndBauen(befehl, opt); } catch { r = { ...befehl, blockiert: true, pruefungen: [...(befehl.pruefungen || []).filter((p) => p && p.art === "autonomie"), nein(befehl.gruppe && befehl.gruppe.art === GRUPPE.TAUSCH ? "Der Tausch ist nicht geprüft. Es wird nichts getauscht." : "Die Empfänger sind nicht gelesen. Es wird nichts gesendet.")] }; }
+  try { r = await nurMitKonto(await lesenUndBauen(befehl, opt), { welt: opt.welt, ...(opt.konto ? { konto: opt.konto } : {}) }); } catch { r = { ...befehl, blockiert: true, pruefungen: [...(befehl.pruefungen || []).filter((p) => p && p.art === "autonomie"), nein(befehl.gruppe && befehl.gruppe.art === GRUPPE.TAUSCH ? "Der Tausch ist nicht geprüft. Es wird nichts getauscht." : "Die Empfänger sind nicht gelesen. Es wird nichts gesendet.")] }; }
   if (!r || !r.gruppe || !/:vorbereitet$/.test(txt(befehl.auftrag && befehl.auftrag.id))) return r;
   // La Stufe ne permet que de préparer : les personnes et le texte se lisent, l'ordre reste « ouvrir l'écran ».
   return { ...r, auftrag: befehl.auftrag, blockiert: false, pruefungen: r.pruefungen.map((p) => (p.stand === "verweigert" ? { ...p, stand: "offen" } : p)) };

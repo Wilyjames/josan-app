@@ -8,7 +8,7 @@
 //  · Regeln : les seuils du module, réglés ICI, jamais codés en dur (§17).
 // ============================================================
 import { folgeFuer, folgeTun } from "../../zwillingFolgen/folge.js";   // JUMEAU-2 25.12 : was die Geste auslöst, und die Lösung
-import { useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { rufFuerInhalt } from "../schirmRegeln.js";
+import { useRef, useState } from "react"; import { useWochenFilter } from "../../kraftstoff/kopfWoche1225.js"; import KopfWocheZeile from "../../kraftstoff/components/KopfWocheZeile.jsx"; import { spanneInWoche } from "../wocheOben1225.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { rufFuerInhalt } from "../schirmRegeln.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import KautionSchluessel from "./KautionSchluessel.jsx"; import { ukKautionSchluesselAn } from "../kautionSchluessel.js";   // M1.ba-01 12.11 · T10
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
@@ -36,11 +36,11 @@ const Z_FARBE = { Bezahlt: "green", Teilbezahlt: "amber", Überfällig: "red",
 const ZYKLUS_WORT = { monatlich: "monatlich", woechentlich: "wöchentlich",
   pauschal: "pauschal", pro_person: "pro Person", pro_nacht: "pro Nacht" };
 
-export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
+export default function UnterkunftVertraege({ kopf = null, unterkuenfte = [], vertraege = [],
   zahlungen = [], regeln = {}, toast, akteur = "Verwaltung", drole = "verwaltung",
   schreibRechte = null, mitarbeiter = [] }) {
   const [form, setForm] = useState({ ...FORM_LEER, von: heute() });
-  const [regelForm, setRegelForm] = useState(null);
+  const [regelForm, setRegelForm] = useState(null); const wf = useWochenFilter(kopf), vertraegeW = vertraege.filter((v) => spanneInWoche(wf, v));
 
 /** 25.10.2026 · GATE SWEEP ⓿ — LA CLEF DE L'ACTE, FRAPPÉE PAR L'ÉCRAN.
  *  La garde du groupe ① vit dans la porte (`repository.js:1428` pour le bail,
@@ -268,7 +268,7 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
           <span className="sec-t">{tt("VERTRÄGE")} ({vertraege.length})</span></div>
         <div className="sec-b">
           <div className="hint">{tt("Ein Vertrag wird nie gelöscht — er wird beendet und bleibt lesbar. Sein Betrag (Miete + Nebenkosten) macht das Soll des Monats; die Kündigungsfrist rechnet die Deadline aus, bevor sie verstreicht.")}</div>
-          <div className="lange-liste">{ausHausdaten.map(({ unterkunft: u, vorschlag: x }) => (
+          <KopfWocheZeile filter={wf} n={vertraegeW.length} von={vertraege.length} /><div className="lange-liste">{ausHausdaten.map(({ unterkunft: u, vorschlag: x }) => (
             <div key={"hausdaten-" + u.id} className="uk-karte uk-karte-dim" data-anker="verwaltung-unterkunft-vertrag-aus-hausdaten" data-id={u.id}>
               <div className="uk-kopf">
                 <b className="uk-name">🏠 {u.name || u.id}</b>
@@ -279,7 +279,7 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
                 <button className="btn" data-anker="verwaltung-unterkunft-vertrag-uebernehmen" onClick={() => uebernehmen(u)}>{tt("Als Vertrag übernehmen")}</button>
               </div>}
             </div>))}
-          {vertraege.map((v) => {
+          {vertraegeW.map((v) => {
             const haus = hausVon(v.unterkunftId);
             const deadline = kuendigungsDeadline(v);
             const storniert = vertragStorniert(v);

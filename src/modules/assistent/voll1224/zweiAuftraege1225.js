@@ -44,20 +44,24 @@ function ganz(rechts, links, { welt, jetzt, kontext, vorher }) {
   if (fahrer) return `Informiere die Besatzung von ${fahrer} ${w.am || "heute"}: ${gross(ausNebensatz(`dass ${losMit[1]}`))}`;   // S5 25.12 : « allen » heißt hier : wer mit in dem Auto sitzt
   const t = kontext && (kontext.drole || (welt && welt.ma)) ? tafelSatz(r, { welt, jetzt, kontext, vorher: { ...w, satz: links } }) : null; if (t && !BRIEF.test(r)) return t.satz;
   if (name && !da && !/^(?:sie|er)\s/iu.test(r) && !KOPF_FRAGE.test(r)) r = r.replace(DING_LINKS.test(links) ? /(^|\s)(?:ihm|ihr)(?=\s|$)/iu : FUER, (_, v) => `${v}${name}`);
-  if (KOPF_FRAGE.test(r) || /\?$/u.test(r)) { if (/\bfür\s+(?:sie|ihn|ihr)\b/iu.test(r) && name) return `Wer kann ${w.am || ""} für ${name} einspringen?`.replace(/\s+/gu, " "); const v = werteImSatz(r, { welt, jetzt }); if (!v.wer && !v.ort && !v.wagen && !v.auftrag && !v.projekt && !v.haus) r = `${r.replace(/\?$/u, "")}${w.auftrag ? ` für ${w.auftrag}` : w.wagen ? ` für ${w.wagen}` : w.projekt ? ` für ${w.projekt}` : w.ort ? ` in ${w.ort}` : name ? ` von ${name}` : ""}?`; }
+  if (KOPF_FRAGE.test(r) || /\?$/u.test(r)) { if (/\bfür\s+(?:sie|ihn|ihr)\b/iu.test(r) && name) return `Wer kann ${w.am || ""} für ${name} einspringen?`.replace(/\s+/gu, " "); const v = werteImSatz(r, { welt, jetzt }); if (!v.wer && !v.ort && !v.wagen && !v.auftrag && !v.projekt && !v.haus) r = `${r.replace(/\?$/u, "")}${w.auftrag ? ` für ${w.auftrag}` : w.wagen ? ` für ${w.wagen}` : w.projekt ? ` für ${w.projekt}` : w.haus ? ` für ${w.haus}` : w.ort ? ` in ${w.ort}` : name ? ` von ${name}` : ""}?`; }
   return gross(r);
 }
 /** S1 25.12 : « … gibts da Reklamationen und wie viele », « wann war die letzte Kontrolle und wie ist sie ausgegangen » : eine Frage mit ihrem Nachsatz. Allein versteht den niemand ; der Leser beantwortet beides zusammen. */
 const NACHSATZ = /(?:^|\s)(?:sie|er|es|ihn|ihm|ihr|davon|dafür|dazu|darin|dabei|daran)(?!\p{L})|(?:^|\s)(?:der|die|das)\s+(?:am|im|je|pro|noch|schon|denn|da)(?!\p{L})|^(?:is|ist|sind|war|waren|hat|haben|passt|stimmt)\s+(?:der|die|das|dat|des|se)(?!\p{L})(?!\s+(?!all|im|am|schon)\p{L}{4,})/iu, FRAGT_LINKS = /(?:^|[\s,])(?:gibts|gabs|gibt|hat|wurden?|wat|was|wer|wo|wann|wie|warum|welche[rsnm]?)(?!\p{L})/iu;
-const REST_SATZ = /^was\s+(?:\p{L}+\s+){0,2}(?:übrig\s*bleibt|rauskommt|herauskommt|hängen\s*bleibt|kostet)[.!]*$/iu;
+const REST_SATZ = /^was\s+(?:\p{L}+\s+){0,2}(?:übrig\s*bleibt|rauskommt|herauskommt|hängen\s*bleibt|kostet)[.!]*$|^wer\s+(?:hat\s+(?:es\s+|sie\s+)?)?(?:noch\s+|davon\s+)?(?:nicht|nich|net|ned|nit)[.!?]*$/iu;
 const nachsatz = (links, rechts) => REST_SATZ.test(rechts) || FRAGT_LINKS.test(links) && !KOPF_TUN.test(links) && (rechts.split(" ").length < 4 || NACHSATZ.test(rechts));
 /** « sollstunden … auf 1200 und schreib dazu … » : die Bemerkung gehört zum Auftrag davor. « pack Enno und Cleo … » : zwei Namen, ein Auftrag. */
 const NOTIZ = /^(?:bitte\s+)?(?:schreib|notier|vermerk)\p{L}*\s+(?:es\s+|das\s+)?(?:dazu|dabei|drunter|daneben)(?!\p{L})/iu;
 const zweiNamen = (links, rechts, leute) => { const kennt = (x) => !!x && genannte(x, leute).length === 1; const l = links.split(" "), r = rechts.split(" "); return (kennt(l.at(-1)) || kennt(l.slice(-2).join(" "))) && (kennt(r[0]) || kennt(r.slice(0, 2).join(" ").replace(/[,.;]$/u, ""))); };
 /** Eine Bitte, für sich : ein Auftrag, den jemand liest, oder eine Frage. */
 const bitte = (s, z) => KOPF_TUN.test(s) || KOPF_FRAGE.test(s) || !!tafelSatz(s, z) || istAenderungsauftrag(s, true) || !!(z.ordre && z.ordre(s)) || !!(z.kennt && z.kennt(s));
+/** Diese Sätze liest ein Leser schon ganz, mit beiden Teilen (MA-3 25.12, maBau1225.js, teamBau1225.js) : geschnitten ging der zweite Teil verloren oder sagte etwas anderes (« sag dem fahrer nicht warten » → « Der Fahrer ist nicht gekommen »). */
+const GANZ_MA = /\bkrank\s+bis\b.*\bfahrer\b|\b(?:handschuh\w*|helm|schuhe|weste|jacke|hose|brille|gehörschutz)\b.*\bwann\b.*\b(?:hol|abhol|bekomm|krieg)\w*/iu, GANZ_BUERO = { teamleiter: /\b(?:regen|gewitter|sturm|schnee|eis|hitze|nebel)\b.*\bwir\b.*\b(?:auf|schluss|ab)\b.*\bbüro\s+ob\b/iu, master: /\b(?:benutzer|konto|zugang|account)\b.*\banlegen\b.*\beinladung\b/iu };
+const istGanz = (q, drole) => (drole ? !!GANZ_BUERO[drole] && GANZ_BUERO[drole].test(q) : GANZ_MA.test(q));
 /** Die Bitten eines Satzes : [{ satz, zeigt }, …] ; `null` : es ist eine einzige. */
 export function zweiBitten(roh, o = {}) {
+  if (istGanz(txt(roh), o.kontext && o.kontext.drole)) return null;
   { const p = zusammenGesagt(roh, o); if (p) return p; }
   const drole = o.kontext && o.kontext.drole, q = !drole && o.welt && o.welt.ma ? mundart(txt(roh), { namen: (o.welt.ma.stamm || []).map((m) => txt(m && m.name)) }) : txt(roh).replace(/^(.*(?:^|\s)(?:kaputt|defekt|tropft|verstopft|fehlt|ausgefallen)(?!\p{L})[^,.;:]*?)\s+(?=erinner\p{L}*\s+mich\s)/iu, "$1, "); if (!q || notfallStufe(q) || q.length > 400 || q.startsWith("⇢") || /["„“]/u.test(q)) return null; const punkt = q.search(/:\s/u);
   for (const m of q.matchAll(SCHNITT)) {

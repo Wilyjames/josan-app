@@ -49,14 +49,14 @@ import { faelleAusPlan } from "../pruefung.js";
 // lit la demande de carburant (KraftstoffAnfrage).
 import { useVerbrauchEinstellungen } from "../../fuhrpark/hooks.js";
 import UnterkunftUebersicht from "./UnterkunftUebersicht.jsx"; import UkProbleme from "./UkProbleme.jsx"; import { ukProblemFallAn } from "../problemFall.js"; import { UK_ENTSCHEIDUNG_ROH_QK, ukKandidatenAus, ukEntscheidungenAus } from "../entscheidungRoh.js";   // UK-08 (même ligne : le banc sim5-a15 ⑤ épingle les 362 lignes de ce fichier)   // M1.ba-01 12.11 : Gemeldete Probleme (même ligne : fichier tenu 1:1, sim5-a15)
-import UnterkunftHaeuser from "./UnterkunftHaeuser.jsx";
+import { kopfWocheVon } from "../../kraftstoff/kopfWoche1225.js"; import UnterkunftHaeuser from "./UnterkunftHaeuser.jsx";
 import UnterkunftZuordnungen from "./UnterkunftZuordnungen.jsx"; import ImVorschlag from "../../zwillingRegler/q3/ImVorschlag.jsx";
 import UnterkunftVertraege from "./UnterkunftVertraege.jsx"; import UnterkunftBuchhaltung, { WochenBedarfTafel } from "./UnterkunftBuchhaltung.jsx";
 import UnterkunftEntscheidung from "./UnterkunftEntscheidung.jsx"; import { baustellenPersonal } from "../../../lib/einsatzbereich.js"; import UnterkunftWoche from "./UnterkunftWoche.jsx"; import BaustellenAdressenPanel from "../../stammdaten/BaustellenAdressenPanel.jsx"; import UnterkunftBedarf, { NeueAnfragen } from "./UnterkunftBedarf.jsx"; /* r363.6 K1-UNTERKUNFT-NAVI : Arbeitssicht Bedarf + Block « Neue Anfragen » */   /* K1 30.10 : KW für KW + zentrales Adressen-Panel */   // EXT-15 : Büro-Personal wohnt nicht auf Montage
 
-export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
+const MIT_WOCHE = new Set(["entscheidung", "zuordnungen", "vertraege"]); export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
   baustellenAdr = {}, weeks = [], toast, akteur = "Verwaltung", drole = "verwaltung",
-  kraftstoffStamm = null, stammdaten = null, mutiereStammdaten = null, schreibRechte = null }) { const ukRechte = ukSchreibRechte(schreibRechte);   /* UK-07 (08-B7/B8) : AUS → null, l'onglet juge comme hier */
+  kraftstoffStamm = null, stammdaten = null, mutiereStammdaten = null, week = null, wochenWahl = null, schreibRechte = null }) { const kopf = kopfWocheVon(week), [kwBedarf, setKwBedarf] = useState(null); const ukRechte = ukSchreibRechte(schreibRechte);   /* UK-07 (08-B7/B8) : AUS → null, l'onglet juge comme hier */
   // DÉCISION 51 du 01.10.2026 — L'ATTERRISSAGE SE FAIT SUR LA DÉCISION.
   // C'est le premier onglet, c'est l'objet du module, et l'Übersicht se
   // rejoint d'un clic. Une ligne, et le retour en arrière est la même ligne.
@@ -127,7 +127,7 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
 
   // §6 — qui est planifié où : l'Einsatzplanung nourrit le calcul du besoin.
   // {baustelle: [{name, start}]} à partir des semaines du plan, sans doublon.
-  const planEintraege = useMemo(() => {
+  const planVon = (wochen) => {
     const je = {};
     // n°319 — balayage de famille. Le nom vient du PLAN (`pd.abgerechnet ||
     // pd.gemeldet`), donc d'une saisie humaine ; l'égalité stricte rendait
@@ -138,7 +138,7 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
       const m = mitarbeiter.find((x) => gleicherName(x.name, n));
       return (m && m.start) || "";
     };
-    for (const w of weeks || [])
+    for (const w of wochen || [])
       for (const b of w.blocks || [])
         for (let d = 0; d < 7; d++) {
           const titel = (b.titles && b.titles[d]) || "";
@@ -157,7 +157,7 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
           }
         }
     return Object.fromEntries(Object.entries(je).map(([k, m]) => [k, [...m.values()]]));
-  }, [weeks, mitarbeiter]);
+  }; const planEintraege = useMemo(() => planVon(weeks), [weeks, mitarbeiter]), planWoche = useMemo(() => (kopf && kopf.andere ? planVon([week]) : null), [week, mitarbeiter, kopf && kopf.andere]); // eslint-disable-line react-hooks/exhaustive-deps -- 25.12 : planWoche = der Plan der gewählten Woche
 
   // ============================================================
   //  F2 (update 13 du concept, Wortlaut 219) — LES CAS À DÉCIDER.
@@ -299,7 +299,7 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
         <button className={seg === "haeuser" ? "on" : ""} data-gruppe="bestand" data-anker="unterkunft.seg-haeuser" onClick={() => { setFokusHaus(null); setSeg("haeuser"); }}>{reiterEmoji("🏠 ")}{tt("Unterkünfte")}</button>
         <button className={seg === "zuordnungen" ? "on" : ""} data-gruppe="baustellen" data-anker="unterkunft.seg-zuordnungen" onClick={() => setSeg("zuordnungen")}>{reiterEmoji("🏗 ")}{tt("Baustellen")}</button>
         <button className={seg === "vertraege" ? "on" : ""} data-gruppe="vertraege" data-anker="unterkunft.seg-vertraege" onClick={() => setSeg("vertraege")}>{reiterEmoji("📄 ")}{tt("Verträge & Zahlungen")}</button> <button className={seg === "woche" ? "on" : ""} data-gruppe="bestand" data-anker="unterkunft.seg-woche" onClick={() => setSeg("woche")}>{reiterEmoji("📅 ")}{tt("Woche")}</button> <button className={seg === "adressen" ? "on" : ""} data-gruppe="baustellen" data-anker="unterkunft.seg-adressen" onClick={() => setSeg("adressen")}>{reiterEmoji("📍 ")}{tt("Baustellen-Adressen")}</button> <button className={seg === "bedarf" ? "on" : ""} data-gruppe="entscheiden" data-anker="unterkunft.seg-bedarf" onClick={() => setSeg("bedarf")}>{reiterEmoji("🛏 ")}{tt("Bedarf")}</button> {ukPostfachAn(readFromKarte()) && <button className={seg === "postfach" ? "on" : ""} data-gruppe="entscheiden" data-anker="unterkunft.seg-postfach" onClick={() => setSeg("postfach")}>{reiterEmoji("📥 ")}{tt("Postfach")}</button>}{/* K1 30.10 (Inhaber 22:55) : KW für KW + Baustellen-Adressen aus dem Modul ; 1:1 (sim5-a15 ⑤) */}
-      </div>{alleGeladen && ukRest && bereichVonSeg(UK_BEREICHE, seg, "entscheiden") === "entscheiden" && <NeueAnfragen weeks={weeks} unterkuenfte={unterkuenfte} mitarbeiter={baustellenPersonal(mitarbeiter || [])} baustellenAdr={baustellenAdr} regeln={regeln} onOeffnen={() => setSeg("bedarf")} />/* n°1058-b : sous ui:entete_alle_1123 AN, le bloc « Neue Anfragen » ne coiffe plus l'écran : il suit les onglets, dans « Entscheidung & Bedarf » seulement */}
+      </div>{wochenWahl && MIT_WOCHE.has(seg) && <div className="wo-wahl no-print">{wochenWahl}</div>}{alleGeladen && ukRest && bereichVonSeg(UK_BEREICHE, seg, "entscheiden") === "entscheiden" && <NeueAnfragen weeks={weeks} unterkuenfte={unterkuenfte} mitarbeiter={baustellenPersonal(mitarbeiter || [])} baustellenAdr={baustellenAdr} regeln={regeln} onOeffnen={() => setSeg("bedarf")} />/* n°1058-b : sous ui:entete_alle_1123 AN, le bloc « Neue Anfragen » ne coiffe plus l'écran : il suit les onglets, dans « Entscheidung & Bedarf » seulement */}
 
       {lese.zustand === "fehler" && <LeseFehlerHinweis fehler onErneut={ukErneut} className="hint" text={tt("Die Unterkünfte konnten nicht geladen werden — die Liste ist also nicht unbedingt leer.")} />}{alleGeladen && (lese.veraltet || !!lf) && <LeseFehlerHinweis fehler onErneut={ukErneut} className="hint" text={tt("Nicht alle Unterkunfts-Daten wurden gelesen — angezeigt wird der zuletzt bekannte Stand.")} />}{lese.zustand === "laedt" &&
         <div className="skel-karte" role="status" aria-busy="true" aria-label={tt("Lädt …")}>
@@ -310,7 +310,7 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
 
       {seg === "postfach" && ukPostfachAn(readFromKarte()) && <UnterkunftPostfach qZahlungen={qZa} qVertraege={qV} qEntscheidungen={qEnt} unterkuenfte={unterkuenfte} onSeg={setSeg} />/* M2.reste-non-fait : Wortlaut 525, AUS postfach:unterkunft */}{ukProblemFallAn() && <UkProbleme toast={toast} akteur={akteur} drole={drole} schreibRechte={ukRechte} />}{/* M1.ba-01 12.11 : signalements MA (interrupteur unterkunft:meldung_status) */}{alleGeladen && seg === "entscheidung" &&
         <UnterkunftEntscheidung faelle={mitElBerechtigung(faelleMitVerbund, { marken: qEl.isSuccess ? qEl.data : null, dossiers: qEnt.isSuccess ? qEnt.data : null })} unterkuenfte={unterkuenfte}
-          messen={messen} toast={toast} akteur={akteur} geladen={alleGeladen}
+          kopf={kopf} messen={messen} toast={toast} akteur={akteur} geladen={alleGeladen}
           mitarbeiterNamen={baustellenPersonal(mitarbeiter || []).map((m) => m && m.name).filter(Boolean)}
           baustellenNamen={(baustellen || []).map((b) => (typeof b === "string" ? b : b && (b.name || b.titel))).filter(Boolean)}
           /* Wortlaut 271 : les adresses de BAUSTELLE (jamais un domicile) pour
@@ -345,18 +345,18 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
           toast={toast} akteur={akteur} drole={drole} schreibRechte={ukRechte}
           fokusHaus={fokusHaus} fokusLoeschen={() => setFokusHaus(null)} zuVertraegen={() => setSeg("vertraege")} />}
       {alleGeladen && seg === "zuordnungen" &&
-        <UnterkunftZuordnungen unterkuenfte={unterkuenfte} zuordnungen={zuordnungen}
+        <UnterkunftZuordnungen kopf={kopf} planWoche={planWoche} unterkuenfte={unterkuenfte} zuordnungen={zuordnungen}
           baustellen={baustellen} baustellenAdr={baustellenAdr} planEintraege={planEintraege} weeks={weeks}
           /* 04.09.2026, ronde ABC : la vue « beendete » et sa réouverture
              lisent la même matrice que les deux autres écrans. */
           regeln={regeln} toast={toast} akteur={akteur} drole={drole} schreibRechte={ukRechte} />}
       {alleGeladen && seg === "vertraege" &&
-        <UnterkunftVertraege unterkuenfte={unterkuenfte} vertraege={vertraege} mitarbeiter={baustellenPersonal(mitarbeiter || [])}
+        <UnterkunftVertraege kopf={kopf} unterkuenfte={unterkuenfte} vertraege={vertraege} mitarbeiter={baustellenPersonal(mitarbeiter || [])}
           zahlungen={zahlungen} regeln={regeln} toast={toast} akteur={akteur}
           /* 04.09.2026, R7 : les gestes d'argent de cet écran (correction du
              versé, suppression d'une échéance, réouverture d'un contrat)
              consultent la même matrice que l'écran des maisons. */
-          drole={drole} schreibRechte={ukRechte} />}{alleGeladen && seg === "vertraege" && <UnterkunftBuchhaltung unterkuenfte={unterkuenfte} vertraege={vertraege} zahlungen={zahlungen} weeks={weeks} mitarbeiter={baustellenPersonal(mitarbeiter || [])} baustellenAdr={baustellenAdr} regeln={regeln} />} {alleGeladen && seg === "woche" && <UnterkunftWoche unterkuenfte={unterkuenfte} zuordnungen={qZ.isSuccess ? zuordnungen : []} weeks={weeks} mitarbeiter={baustellenPersonal(mitarbeiter || [])} baustellenAdr={baustellenAdr} regeln={regeln} />}{seg === "adressen" && <BaustellenAdressenPanel weeks={weeks} stammdaten={stammdaten || { baustellenAdr }} mutiereStammdaten={mutiereStammdaten} drole={drole} toast={toast} />}{alleGeladen && seg === "bedarf" && <WochenBedarfTafel weeks={weeks} unterkuenfte={unterkuenfte} mitarbeiter={baustellenPersonal(mitarbeiter || [])} baustellenAdr={baustellenAdr} regeln={regeln} />}{alleGeladen && seg === "bedarf" && <UnterkunftBedarf unterkuenfte={unterkuenfte} zuordnungen={qZ.isSuccess ? zuordnungen : []} weeks={weeks} mitarbeiter={baustellenPersonal(mitarbeiter || [])} baustellenAdr={baustellenAdr} regeln={regeln} drole={drole} schreibRechte={ukRechte} akteur={akteur} toast={toast} onHaus={oeffneHaus} onNeu={() => { setFokusHaus(null); setSeg("haeuser"); }} onAdressen={() => setSeg("adressen")} />}
+          drole={drole} schreibRechte={ukRechte} />}{alleGeladen && seg === "vertraege" && <UnterkunftBuchhaltung kopf={kopf} unterkuenfte={unterkuenfte} vertraege={vertraege} zahlungen={zahlungen} weeks={weeks} mitarbeiter={baustellenPersonal(mitarbeiter || [])} baustellenAdr={baustellenAdr} regeln={regeln} />} {alleGeladen && seg === "woche" && <UnterkunftWoche unterkuenfte={unterkuenfte} zuordnungen={qZ.isSuccess ? zuordnungen : []} weeks={weeks} mitarbeiter={baustellenPersonal(mitarbeiter || [])} baustellenAdr={baustellenAdr} regeln={regeln} />}{seg === "adressen" && <BaustellenAdressenPanel weeks={weeks} stammdaten={stammdaten || { baustellenAdr }} mutiereStammdaten={mutiereStammdaten} drole={drole} toast={toast} />}{alleGeladen && seg === "bedarf" && <WochenBedarfTafel kw={kwBedarf} weeks={weeks} unterkuenfte={unterkuenfte} mitarbeiter={baustellenPersonal(mitarbeiter || [])} baustellenAdr={baustellenAdr} regeln={regeln} />}{alleGeladen && seg === "bedarf" && <UnterkunftBedarf onKw={setKwBedarf} unterkuenfte={unterkuenfte} zuordnungen={qZ.isSuccess ? zuordnungen : []} weeks={weeks} mitarbeiter={baustellenPersonal(mitarbeiter || [])} baustellenAdr={baustellenAdr} regeln={regeln} drole={drole} schreibRechte={ukRechte} akteur={akteur} toast={toast} onHaus={oeffneHaus} onNeu={() => { setFokusHaus(null); setSeg("haeuser"); }} onAdressen={() => setSeg("adressen")} />}
     </div>
   );
 }

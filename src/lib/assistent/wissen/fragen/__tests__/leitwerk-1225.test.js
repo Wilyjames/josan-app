@@ -4,6 +4,7 @@ import { frag, jede, id, text, mit } from "./hilfe-neu-1224.js";
 import { tagesberichte, vertretungsplan } from "./welt-koordination.js";
 import { quellenSchluessel } from "../index.js";
 import { LESER } from "../leser/index.js";
+import { nurAmSchirm } from "../../../../../modules/assistent/voll1224/verwaltungSaetze1225.js";
 import { teamKennzahlen } from "../../../../../modules/tagesbericht/logic.js";
 
 let karte = {}; vi.mock("../../../../schalterKarte.js", async (o) => { const m = await o(); return { ...m, readFromKarte: () => ({ ...m.readFromKarte(), ...karte }), schalterAn: (d) => ({ ...m.readFromKarte(), ...karte })[d] === "an" }; });
@@ -46,6 +47,13 @@ describe("Sätze, die neben ihrem Schirm landeten", () => {
     ["Was fehlt für das Audit?", "qm-f5", "Ein Prüfer würde"], ["Welche Lücken hat das Audit noch?", "qm-f5", "Ein Prüfer würde"],
     ["Wann muss welches Fahrzeug zum TÜV?", "fz-f3", "TÜV"], ["Welches LV-Budget ist fast ausgeschöpft?", "pro-f14", "Projekt"], ["Wie viele Abwesenheiten sind ungeklärt?", "pers-f6", "Antr"],
   ]);
+  jede("chefin", [["Welche Maßnahmen laufen noch?", "qm-f12", "Maßnahme ist offen"], ["Wie viele Erste-Hilfe-Einträge gibt es im Verbandbuch?", "qm-f10", "Arbeitsunf"], ["Wer hat Schreibrechte für den Lohn?", "nb-f13", "bearbeiten"]]);
+  it("« Wie viele … im Verbandbuch? » ist eine Frage der Leitung, « Unfall … bearbeitet » bleibt am Schirm", () => {
+    const K = (drole) => ({ kontext: { drole } }); expect(nurAmSchirm("Wie viele Erste-Hilfe-Einträge gibt es im Verbandbuch?", K("chefin"))).toBe(null); expect(nurAmSchirm("Wie viele Einträge gibt es im Verbandbuch?", K("verwaltung"))).toBeTruthy();
+    expect(nurAmSchirm("Der Unfall von gestern ist bearbeitet", K("chefin")).kopf).toContain("Verbandbuch");
+  });
+  jede("master", [["Gibt es Fehler in der App?", "sys-f1", ""]]);
+  jede("chefin", [["Welche Stammdaten fehlen bei einem Mitarbeiter?", "pers-f15", "fehlen Pflichtangaben in der Akte"]]);
   it("höchstens planbare Stunden : was in den Stammdaten eingestellt ist", () => {
     const f = "Wie viele Stunden pro Woche darf jemand höchstens geplant werden?"; karte = {}; expect(id(frag("chefin", f))).toBe("plan-f48"); expect(text(frag("chefin", f))).toContain("Die Planung nach Vertrag ist aus");
     karte = { "planung:vertrag_kontingent_1119": "an", "planung:vertrag_kontingent_sperre_1119": "an", "planung:vertrag_kontingent_durchgehend_1120": "an", "planung:vertrag_kontingent_toleranz_1120": 10 };

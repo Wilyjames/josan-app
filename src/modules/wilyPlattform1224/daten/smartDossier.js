@@ -50,12 +50,13 @@ const dieseWoche = (e, bis) => { if (!e || e.meins === false || e.entscheidet) r
  * @param entscheidungen  la carte « Entscheidungen » de Smart (daten/smartKarten.js) ou null : celles qui sont à cette personne font une étape
  * @param lohn     le mois de paie de CE profil (daten/smartLohn.js) ou null : pas son affaire
  * @param haus     ce qui est ouvert dans la maison de CE service (daten/smartHaus.js) ou null
+ * @param wieder   (ligne) => bool, ou null : ce qui était réglé et ne l'est plus (kern/wiederOben.js#useWiederDa)
  * @returns null (pas lue) | { zaehlt, ganz, sachen, fehlt, laedt, spaeter, ohneTag, andere, schritte: [{ id, titel, ort, eintrag, eintraege, loesen, karte? }], danach: [comme schritte : à cette personne, sans jour ou plus tard, réglable ici ; pas dans le nombre], helfen: [à un autre, réglable ici] } ; `ganz` : tout est lu, le nombre est vrai
  */
-export function wocheFertig(liste, { jetzt = Date.now(), loesen, entscheidungen = null, profil = "", lohn = null, haus = null } = {}) {
-  if (!liste || !Array.isArray(liste.eintraege) || !liste.gelesen) return null; const bis = sonntagVon(jetzt), monat = lohnSchritte(lohn, loesen), { schritte, sachen } = schritteAus(liste, (x) => dieseWoche(x, bis), loesen);
+export function wocheFertig(liste, { jetzt = Date.now(), loesen, entscheidungen = null, profil = "", lohn = null, haus = null, wieder = null } = {}) {
+  if (!liste || !Array.isArray(liste.eintraege) || !liste.gelesen) return null; const bis = sonntagVon(jetzt), kam = (x) => !!wieder && !!x && wieder(x), dran = (x) => dieseWoche(x, bis) || (kam(x) && x.meins !== false && !x.entscheidet), monat = lohnSchritte(lohn, loesen), { schritte, sachen } = schritteAus(liste, dran, loesen);
   // à moi, sans jour ou plus tard, avec un vrai bouton : « rien à faire » serait faux. La paie n'a pas de ligne dans la liste, seulement son nombre : ses heures font une étape
-  const danach = [...monat.filter((x) => !x.haengt), ...(monat.some((x) => x.id === "lohnschritt:stunden") ? [] : stundenSchritt(liste, profil, loesen)), ...schritteAus(liste, (x) => x && x.meins !== false && !x.entscheidet && !dieseWoche(x, bis), loesen).schritte.filter((x) => x.loesen && x.loesen.eigen)];
+  const danach = [...monat.filter((x) => !x.haengt), ...(monat.some((x) => x.id === "lohnschritt:stunden") ? [] : stundenSchritt(liste, profil, loesen)), ...schritteAus(liste, (x) => x && x.meins !== false && !x.entscheidet && !dran(x), loesen).schritte.filter((x) => x.loesen && x.loesen.eigen)];
   // à un autre, et ce profil a pourtant un vrai bouton pour ça (le Lohn rappelle les Tankbelege) : jamais une simple tâche
   const helfen = schritteAus(liste, (x) => x && x.meins === false && !x.entscheidet, loesen).schritte.filter((x) => x.loesen && x.loesen.eigen);
   // sa maison : ce que la liste ne nomme pas déjà. Un jour de cette semaine compte dans la semaine, sans jour : ensuite
@@ -64,10 +65,12 @@ export function wocheFertig(liste, { jetzt = Date.now(), loesen, entscheidungen 
   schritte.unshift(...monat.filter((x) => x.haengt));   // der Zahltag ist vorbei : das zählt in dieser Woche
   const E = entscheidungen, eLaedt = !!E && E.stand === "laedt", eFehlt = !!E && E.stand === "ungelesen", pressiert = schritte.filter((x) => tonVon(x.eintrag) === "rot").length;
   if (E && E.meine > 0) schritte.splice(pressiert, 0, { id: "entscheidungen", titel: E.meine === 1 ? "Eine Entscheidung wartet auf dich" : `${E.meine} Entscheidungen warten auf dich`, ort: "", eintrag: null, eintraege: [], loesen: null, karte: E.id });
+  // gelöst, und nun doch wieder offen (kern/wiederOben.js) : ganz nach vorn, auch wenn ihr Tag erst nächste Woche ist
+  if (wieder) { const hoch = schritte.filter((x) => x.eintraege.some(kam)); if (hoch.length) schritte.splice(0, schritte.length, ...hoch, ...schritte.filter((x) => !hoch.includes(x))); }
   const laedt = L(liste.laedt).length > 0 || eLaedt || !!(lohn && lohn.laedt) || !!(haus && haus.laedt), fehlt = [...L(liste.nichtGelesen).filter((x) => !L(liste.laedt).includes(x)), ...(eFehlt ? ["Entscheidungen"] : []), ...(lohn && !lohn.laedt && lohn.fehlt ? ["Lohn-Monat"] : []), ...(haus && !haus.laedt && haus.fehlt ? [haus.name] : [])];
   const zaehlt = !laedt && !liste.vorlaeufig && liste.ganz !== false;   // la règle de la maison (kern/bestand.js) : plus rien ne charge, le nombre s'écrit, et ce qui manque est nommé ; « fertig » demande en plus que rien ne manque
   // ce que « fertig » ne compte pas, et que l'écran dit quand même : plus tard, sans jour fixé, chez d'autres
-  const rest = liste.eintraege.filter((e) => e && !dieseWoche(e, bis)), mein = rest.filter((e) => e.meins !== false && !e.entscheidet), spaeter = mein.filter((e) => s(e.tag) > bis).sort((a, b) => s(a.tag).localeCompare(s(b.tag)));
+  const rest = liste.eintraege.filter((e) => e && !dran(e)), mein = rest.filter((e) => e.meins !== false && !e.entscheidet), spaeter = mein.filter((e) => s(e.tag) > bis).sort((a, b) => s(a.tag).localeCompare(s(b.tag)));
   return { spaeter: spaeter[0] ? { was: s(spaeter[0].was), tag: s(spaeter[0].tag), zahl: spaeter.length } : null, ohneTag: mein.length - spaeter.length, andere: rest.filter((e) => !mein.includes(e) && tonVon(e) === "rot").length, zaehlt, ganz: zaehlt && !fehlt.length, fehlt, laedt, sachen, schritte, danach, helfen };
 }
 /** Les choses ouvertes de sa maison (« Testdorf BÜ: 1 Person ohne eingetragene Fahrt »), chacune avec sa raison et un vrai bouton ; le jour est celui que la chose porte dans son numéro. */
