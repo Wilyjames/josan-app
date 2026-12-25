@@ -46,6 +46,8 @@ Le calcul hors de l'écran (`hintergrund.js`, `dreiPlaene.worker.js`) : les troi
 
 Chez Wily : « Mach mir einen Plan für 30 Mann in <Ort> » (semaine facultative : la semaine prise est dite), « Baustelle X, 12 Leute, KW 2 », puis « Nimm Plan B », « Mach es rückgängig ». Les trois plans sont trois lignes calmes : le nom, les heures, la différence ; ce qui est pareil partout est dit une fois. Preuve : `wily-1224.test.js` et le parcours dans l'app montée `scripts/planspiel-direkt-1223/ziel-wily-1224.mjs` (1440 et 390), qui a trouvé un vrai défaut : les boutons « Nimm Plan … » étaient emballés deux fois et faisaient tomber le bloc de Wily.
 
+« Ziel suchen » commence par ce qui manque (25.12, `offeneZiele.js`) : chaque chantier avec des places ouvertes dans les 7 jours qui viennent est un bouton (jours, heure, nombre) ; un appui, et A, B, C se calculent pour ces places-là. Le plus proche est déjà choisi ; « Neue Baustelle » reste. Après le « Ja », « Weiter mit einem anderen Ziel ». Clé allumée, la carte des trois variantes à lire et sa « Störung » ne s'affichent plus ; la nuit la plus tendue et la Strategie restent dessous. Dans l'onglet calme (`zwilling:ruhe_1224`), la page est en haut, une seule fois. Une des deux semaines pas en mémoire : relue une fois, sinon nommée. Preuve : `offene-ziele-1225.test.js`, `host-1224.test.jsx` et `scripts/planspiel-direkt-1223/ziel-offen-1225.mjs` (app montée, 1440 et 390).
+
 ## Ce qui ne change pas
 
 Rien n'est écrit sans « Ja ». Aucun nom ne sort du calcul (la page lit les noms dans la liste déjà chargée). L'Anfahrt est une distance (aller simple), pas encore un coût ni un temps.

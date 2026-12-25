@@ -28,6 +28,7 @@ import { profilVon } from "./daten/quellen.js";
 import { planspielDarf } from "./daten/rechtStand.js";
 import { siehtPlan, SMART } from "./daten/smartStand.js";
 import { stadtTuer } from "./stadtTuer.js";
+import { mitVorrechnung, vorrechnen } from "../planspielFassung/josan/dossierMitgeben.js";
 import { dossierMerken } from "../../lib/zwilling/dossierSpeicher1225.js";
 import { werJetzt } from "../../lib/zwilling/loesen/ausfuehren.js";
 import { dossierAn } from "../planspielFassung/direkt/dossierSchalter.js";
@@ -65,7 +66,8 @@ function Offen({ id, children }) {
 /** La carte de nuit : la proposition, sa réponse, et tous ses pas quand on les demande (la ligne de « Plan senden », avec ses cases à décocher).
  *  Ce que la personne a décoché, et la phrase qu'on lui a rendue, valent pour CETTE proposition : une autre arrive, ils ne comptent plus. */
 /** Avant la ville : le dossier de la proposition, avec l'endroit où revenir. Clé éteinte, ou rien à emporter : false, et la ville s'ouvre comme avant. */
-const mitgeben = (packenRef, modus) => { const d = dossierAn() && packenRef && packenRef.current ? packenRef.current(modus, hoeheVon()) : null; return d ? dossierMerken(d, werJetzt()) : null; };   // → das Dossier für die Stadt, oder null
+const mitgeben = (packenRef, modus) => { const d = dossierAn() && packenRef && packenRef.current ? packenRef.current(modus, hoeheVon()) : null; return d ? mitVorrechnung(dossierMerken(d, werJetzt())) : null; };   // → das Dossier für die Stadt, oder null
+const VOR_RUHE_MS = 1500;
 const NICHTS = Object.freeze({ aus: new Set(), satz: "" });
 function Nacht({ ctx, karte, roh, auf, setAuf, packenRef, dossier }) {
   const { tt, kontext, tueren } = ctx, profil = profilVon(ctx), zu = useMemo(() => inhaltVon(karte), [karte]), [merk, setMerk] = useState(NICHTS), [laeuft, setLaeuft] = useState(false);
@@ -85,6 +87,7 @@ function Nacht({ ctx, karte, roh, auf, setAuf, packenRef, dossier }) {
   };
   const um = (id) => { const n = new Set(aus); if (n.has(id)) n.delete(id); else n.add(id); setMerk({ zu, aus: n, satz }); }, ansehen = { label: tt(auf ? "Schließen" : "Ansehen"), zeichen: "chevron", offen: auf, onClick: () => setAuf(!auf) };
   useEffect(() => { if (packenRef) packenRef.current = (modus, scroll) => planDossier(karte, { aus, um: karte.um, auf, scroll, modus }); return () => { if (packenRef) packenRef.current = null; }; }, [packenRef, karte, aus, auf]);
+  useEffect(() => { if (!besser || !dossierAn()) return undefined; const t = setTimeout(() => { const d = planDossier(karte, { aus, um: karte.um }); if (d) vorrechnen(d, werJetzt()); }, VOR_RUHE_MS); return () => clearTimeout(t); }, [besser, karte, aus]);   // erst wenn Smart ruhig steht
   const inStadt = () => { const d = mitgeben(packenRef, "jetzt"); return stadtTuer(ctx, d ? { dossier: d } : { haus: "wochenplan" }); };
   const neben = besser ? (stadt ? { label: tt("Im Zwilling ansehen"), onClick: inStadt } : ansehen)
     : karte.art === "ohne" ? { label: tt("Funktion im Wochenplan eintragen"), zeichen: "plan", onClick: () => geh({ view: "plan" }) }

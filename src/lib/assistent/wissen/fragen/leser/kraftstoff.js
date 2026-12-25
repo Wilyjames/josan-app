@@ -104,6 +104,7 @@ export const KRAFTSTOFF = {
     leser(x) {
       const { l, wo } = auswahl(x), alle = x.q.kraftstoff.anfragen;
       // Les demandes à décider et celles payées dont la pièce est là : ce que le Leitstand juge, avec le montant du Beleg.
+      if (/#ohnekm/.test(x.f.text)) { const T = l.filter((a) => istGenehmigt(a.status)), km = (a) => [a.kmStand, a.beleg && a.beleg.kmStand].some((k) => k != null && +k > 0), o = T.filter((a) => !km(a)); return satz(T.length ? `${wo}Bei ${o.length} von ${zahlWort(T.length, "Tankung", "Tankungen")} fehlt der Kilometerstand.` : `${wo}Es gibt keine genehmigte Tankung.`, o.map((a) => ({ text: [wer(x, a), wofuer(a)].filter(Boolean).join(": "), ziel: FUEL })), { ziel: FUEL, max: 20 }); }   // A5 25.12
       const pruef = l.filter((a) => a.status === "eingereicht" || istGenehmigt(a.status)).map((a) => ({ a, u: plausibilitaet(a, plausiUmfeldAus(a, alle, { ...(a.beleg && a.beleg.belegBetrag != null ? { belegBetrag: a.beleg.belegBetrag } : {}) })) }));
       const RANG = { kritisch: 0, ungewoehnlich: 1, pruefung: 2 }, f = pruef.filter((e) => e.u.stufe !== "plausibel").sort((a, b) => RANG[a.u.stufe] - RANG[b.u.stufe] || tag(b.a).localeCompare(tag(a.a)));
       if (/^offen\b/.test(x.f.text)) {   // « Ist die Anfrage von … ok? » : seulement celles qui attendent ; la décision reste à la personne
@@ -134,6 +135,7 @@ export const KRAFTSTOFF = {
     leser(x) {
       if (/^lexoffice\b/.test(x.f.text)) return lexofficeOffen(x);
       const { l, wo } = auswahl(x), f = l.filter((a) => a.beleg && a.beleg.status === "eingereicht").sort((a, b) => tag(a).localeCompare(tag(b)));
+      if (/#aeltester/.test(x.f.text)) { const o = f.length ? f : l.filter((a) => a.status === "eingereicht").sort((a, b) => tag(a).localeCompare(tag(b))), was = f.length ? "Tankbeleg" : "Tankanfrage"; return satz(o.length ? `Am längsten wartet ${f.length ? "der Tankbeleg" : "die Tankanfrage"} von ${wer(x, o[0])}${tag(o[0]) ? `, vom ${datum(tag(o[0]))}` : ""}.` : "Es wartet kein Tankbeleg und keine Tankanfrage.", o.slice(1).map((a) => ({ text: `Danach: ${[wer(x, a), wofuer(a)].filter(Boolean).join(", ")}`, ziel: FUEL })), { ziel: FUEL, ...(o.length && !f.length ? { grenze: `Ein geprüfter Beleg wartet nicht, gezeigt ist die älteste offene ${was}.` } : {}) }); }   // A5 25.12
       return satz(f.length ? `${wo}${zahlWort(f.length, "Tankbeleg wartet", "Tankbelege warten")} auf die Prüfung.` : `${wo}Kein Tankbeleg wartet auf die Prüfung.`, f.map((a) => ({ text: [wer(x, a), wofuer(a)].filter(Boolean).join(": "), ziel: FUEL })), { ziel: FUEL });
     },
   },

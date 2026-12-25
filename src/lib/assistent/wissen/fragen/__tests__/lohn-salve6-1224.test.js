@@ -4,7 +4,7 @@ import { jede, frag, text } from "./hilfe-neu-1224.js";
 
 describe("Lohn, sechste Salve", () => {
   jede("lohn", [
-    ["Wie viel haben wir im November an Löhnen gezahlt?", "lohn-f14", "November 2026"], ["Wer verdient unter Mindestlohn?", "koo-f7", "Mindestlohn"],
+    ["Wie viel haben wir im November an Löhnen gezahlt?", "lohn-f14", "November 2026"], ["Wer verdient unter Mindestlohn?", "lohn-f23", "Mindestlohn von 13,90"],
     ["Wie viele Überstunden hat Max Muster?", "lohn-f14", "Max Muster"],
     ["Wie steht das Arbeitszeitkonto von Max Muster?", "lohn-f8", "Auf dem Arbeitszeitkonto von Max Muster stehen 2 Std., vorher 12 Std."], ["Wie viele Minusstunden hat Max Muster im November?", "lohn-f8", "Max Muster"],
     ["Was fehlt noch bei Beispiel Ben im November?", "lohn-f16", "noch nicht freigegeben"],
