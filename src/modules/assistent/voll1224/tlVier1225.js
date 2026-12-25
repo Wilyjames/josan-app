@@ -28,7 +28,7 @@ export function tlVier(z) {
   if (ort && !wer && nimm(`^(?:schreib|poste?|stell)\\p{L}*\\s+(?:mal\\s+|bitte\\s+)*in\\s+die\\s+gruppe\\s+(?:von\\s+)?${ortRe}\\s*[:,]\\s*(.{4,})$`)) return `Gib dem Team in ${ort} Bescheid: ${text(m[1])}`;
 
   //  Maßnahme, Ziel
-  if (ort && nimm(`^(?:neue\\s+)?ma(?:ß|ss)nahme\\s+(?:in\\s+|für\\s+|zu\\s+)?${ortRe}\\s*[,:]?\\s+(.{4,})$`) && !hat("\\b(?:erledigt|fertig|gemacht|abgeschlossen|umgesetzt|durch|offen|prüfen)$")) {
+  if (ort && nimm(`^(?:neue\\s+)?ma(?:ß|ss)nahme\\s+(?:in\\s+|für\\s+|zu\\s+)?${ortRe}\\s*[,:]?\\s+(.{4,})$`) && !hat("\\b(?:erledigt|fertig|gemacht|abgeschlossen|umgesetzt|durch|offen|prüfen|länger|später|verlängern|verschieben)$")) {
     const v = wer ? R(`[\\s,]*(?:verantwortlich\\s+(?:ist\\s+)?(?:${WER}\\s*)+|(?:${WER}\\s*)+\\s*(?:ist\\s+)?(?:verantwortlich|macht\\s+(?:das|es)|kümmert\\s+sich))`) : null, t = ohneTag(v ? m[1].replace(v, " ") : m[1]);
     if (t.length > 3 && (!v || v.test(m[1]))) return `Lege eine Maßnahme für ${ort} an: ${text(t)}${wer ? `, verantwortlich ${wer}` : ""}${nach && nach >= heute ? `, bis ${D(nach)}` : ""}`;
   }

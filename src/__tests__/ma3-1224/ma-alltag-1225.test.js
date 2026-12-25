@@ -36,6 +36,13 @@ it.each([
   ["Wer die Schichten einteilt, muss erfahren, dass der Kunde hier bis 18 Uhr verlängern will", "g:ma_nachricht"],
   ["sag jorris tor is offen", "g:ma_kollege"],
   ["sag bruno ich warte am tor", "g:ma_kollege"],
+  ["meine stiefel sind durch", "g:ma_anliegen"],
+  ["fang jetz an", "g:ma_vorort"],
+  ["brauch vorschuss 300", "g:ma_vorschuss"],
+  ["wieder gesund komme morgen", "g:ma_nachricht"],
+  ["will mehr schichten", "g:ma_anliegen"],
+  ["sag dem chef danke", "g:ma_nachricht"],
+  ["ausweis verloren", "g:ma_anliegen"],
 ])("%s", (satz, ziel) => { expect(lies(pfaelzisch(satz, []), "mitarbeiter").ziel).toBe(ziel); });
 it("der Grund steht auf dem Antrag, der Tag bleibt", () => { expect(maBitten("brauch frei am montag wegen umzug")).toBe("Ich möchte Urlaub am montag: Umzug"); expect(maBitten("ich schaffs morgen erst auf acht")).toBe("Ich komme morgen später, um 8 Uhr"); });
 it("getankt ist kein Anliegen", () => { expect(maBitten("hab getankt 60 liter 98 euro")).toBe(null); });
