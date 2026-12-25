@@ -61,7 +61,7 @@ describe("les deux écrans passent par la garde", () => {
     const K = L.slice(L.indexOf("function KonditionenTab("), L.indexOf("export default function LohnBereich")), Z = A.slice(A.indexOf("function ZuschlagConfig("), A.indexOf("function printEinsatzplan("));
     expect(K.match(/regelSchutz\.schreiben\(/g)).toHaveLength(3);   // 25.12 : + « Regel speichern » (der Entwurf unter zwilling:folgen_vor_geste_1224), durch dieselbe Wache
     expect(K).toMatch(/geprueftSchreiben\(regelSchutz\.schreiben\(\{ \.\.\.sdJetzt\.current, zuschlaege: \{/);
-    expect(Z.match(/regelSchutz\.schreiben\(/g)).toHaveLength(2);
+    expect(Z.match(/regelSchutz\.schreiben\(/g)).toHaveLength(2);   // 25.12 : 3 — l'enregistrement du brouillon « Speichern » passe aussi par la garde
     expect(K).not.toMatch(/setStammdatenF?\([^)]*\{ \.\.\.sd(?:Jetzt\.current)?, zuschlaege: \{[^}]*regeln/);
   });
 });

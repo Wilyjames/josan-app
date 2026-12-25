@@ -46,7 +46,7 @@ export const MIETE_NEBEN_WORT = Object.freeze({
   lieferung: "Lieferung", abholung: "Abholung", kaution: "Kaution", versicherung: "Versicherung", reinigung: "Reinigung", sonstiges: "Sonstiges",
 });
 /** L'alerte de retour s'allume trois jours avant la date prévue. */
-export const MIETE_WARN_TAGE = 3;
+import { MIETE_WARN_TAGE } from "../../lib/warnFristen1225.js"; export { MIETE_WARN_TAGE };
 /** Archiver : deux mots, une seule porte, réversible. */
 export const MIETE_ARCHIV_ARTEN = Object.freeze(["storniert", "archiviert"]);
 export const MIETE_ARCHIV_WORT = Object.freeze({ storniert: "Storniert", archiviert: "Archiviert" });

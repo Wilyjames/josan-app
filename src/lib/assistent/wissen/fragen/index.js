@@ -7,6 +7,7 @@
 //   · `verstanden` dit les cases comprises ; `frageStand` porte la question suivante (« und am Samstag? »).
 //  welt.fragen = { nom ou « nom|case » : { wert, stand } }, rempli par modules/assistent/wissen/fragenLaden.js. PUR ici.
 // ============================================================
+import { istKatalogSatz } from "../../katalogWort1225.js";
 import { aehnlich, aehnlichSicher, zweiNahe } from "../../aehnlich1225.js";
 import { ansichtenVon } from "../../../roles.js";
 import { BUERO_PROFILE } from "../szenario.js";
@@ -98,7 +99,7 @@ const krankAuftrag = (t) => readFromKarte()["josan.antrag_arten"] === "ein" && !
 
 const FUERWORT = /\b(?:hat|ist|verdient|bekommt|arbeitet|wohnt|schläft|fährt|kommt|war|braucht|von|mit) (?:er|sie|ihm|ihr)(?=\s|[?!.,]|$)|\b[Mm]ein(?:e|en|em)? [Kk]olleg/;   // « Sie » avec majuscule n'est personne d'ici
 /** Pas de lecture, pas de chiffre : seulement la phrase qui dit de qui Josan ne parle pas. */
-const WENIG = /\b(?:am|die|den|das|der) (?:wenigsten?|niedrigsten?|geringsten?|kleinsten?|gunstigsten?|billigsten?|seltensten?)\b/;
+const WENIG = /\b(?:kaum|sehr wenig|wenig) (?:gearbeitet|geschafft)\b|\b(?:am|die|den|das|der) (?:wenigsten?|niedrigsten?|geringsten?|kleinsten?|gunstigsten?|billigsten?|seltensten?)\b/;
 const VIEL = /\b(?:am|die|den|das|der) (?:meisten?|hochsten?|grossten?|teuersten?|haufigsten?|besten?)\b/;
 /** Qui sait ranger dans l'autre sens, ou par date ; les autres le disent, au lieu de rendre l'inverse de ce qui est demandé. */
 const KANN_ZEIT = { zuletzt: new Set(["lohn-f23", "lohn-f24", "lohn-f26", "wi-f34", "sys-f4", "lohn-f10", "qm-f14", "qm-f13", "koo-f7", "mat-f12", "fz-f11", "fz-f10", "ln-f8", "fuel-f6", "plan-f11", "pers-f15", "unt-f6", "unt-f18", "unt-f19", "kom-f1", "kom-f2", "kom-f3"]), zuerst: new Set(["fg-f10", "wi-f34", "qm-f14", "koo-f7", "fuel-f6", "plan-f11", "pers-f15", "pers-f1", "fz-f3", "fz-f4", "unt-f7", "unt-f9", "koo-f1", "koo-f3"]) };
@@ -124,7 +125,7 @@ export function ganzeMonate(text, heute) {
 }
 function statistikStatt(f, text0, roh, { namen, woerter, jetzt, alt = null }, kontext) {
   if (/^⇢wi-f1 nebeneinander\b/.test(String(text0))) return null; const monate = ganzeMonate(text0, berlinTag(jetzt)); if (monate === "" && f && darfFrage(f.id, kontext)) return null; const text = monate || text0; if (f && f.person && f.id === "plan-f40" && darfFrage(f.id, kontext) && !/(?:pro|je|nach) monat|monatlich|tabelle|vergleich|prozent/i.test(text)) return null;   // S1 25.12 : die Tage, die der Satz nennt, und eine Person bleiben beim Leser des Plans
-  const projektStunden = !!f && f.id === "pro-f20" && /\bstunden\b/i.test(text) && !/budget|soll|reich|übrig|rest/i.test(text), weiter = !!(alt && alt.stat); if (!weiter && f && darfFrage(f.id, kontext) && SAETZE.some(([id, t]) => id === f.id && flach(t) === flach(text))) return null;   // der Satz des Katalogs selbst
+  const projektStunden = !!f && f.id === "pro-f20" && /\bstunden\b/i.test(text) && !/budget|soll|reich|übrig|rest/i.test(text), weiter = !!(alt && alt.stat); if (!weiter && f && darfFrage(f.id, kontext) && (istKatalogSatz(roh) || SAETZE.some(([id, t]) => id === f.id && flach(t) === flach(text)))) return null;   // der Satz des Katalogs selbst
   if (f && !STAT_STATT.test(f.id) && !projektStunden && darfFrage(f.id, kontext)) return null; if (!darfFrage("wi-f35", kontext)) return null;
   const nackt = String(text).replace(/^⇢\S+\s*/, "").replace(/[〔〕]/g, " "), g = erkennen(`⇢wi-f35 ${nackt}`, { namen, woerter, jetzt, saetze: SAETZE }); if (!g) return null; g.roh = roh; g.personen = woerter.personen;
   const folge = alt && alt.stat ? statFolge(alt.stat, g, woerter) : null, s = folge || statFrage(g, woerter); if (!s || (f && darfFrage(f.id, kontext) && !s.stark && ((!THEMA_ZAHL.test(f.id) && !projektStunden) || geldUmleiten(f)))) return null; if (!f && !s.stark) { const id = freiFinden(nackt, g.verstanden.filter((v) => v.feld !== "zeit").flatMap((v) => teile(v.text))); if (id && darfFrage(id, kontext)) return null; } const menu = menuVon(kontext.drole); if ((brauchtGeld(s) && !(menu.includes("rentab") && (!f || /^wi-f3[13]$/.test(f.id) || menu.includes("statkosten")))) || (brauchtStunden(s) && !menu.includes("monat"))) return null; const zeitwort = s.zeiten.map((p) => p.wort).join(" und "); return Object.assign(g, { stat: s, unbekannt: null, offen: null, fahrzeug: null, artikel: null, haus: null, verstanden: [...s.namen.map((n) => ({ feld: n.art === "baustelle" ? "ort" : n.art, wert: n.n, text: n.n })), ...(s.warZeit ? [{ feld: "zeit", wert: zeitwort, text: zeitwort }] : [])], person: (s.namen.find((n) => n.art === "person") || {}).n || null });
@@ -138,6 +139,8 @@ function betriebStatt(f, text, roh, { namen, woerter, jetzt, alt = null }, konte
   const zeit = s.zeiten.map((p) => p.wort).join(" und "); return Object.assign(g, { betrieb: s, unbekannt: null, offen: null, artikel: null, haus: null, baustelle: null, person: s.person || null, verstanden: [...(s.person ? [{ feld: "person", wert: s.person, text: s.person }] : []), ...s.namen.map((n) => ({ feld: n.art === "baustelle" ? "ort" : n.art, wert: n.n, text: n.n })), ...(s.warZeit ? [{ feld: "zeit", wert: zeit, text: zeit }] : [])] });
 }
 
+/** « Welchen Umsatz haben wir mit <Name>? » */
+const UMSATZ_MIT = /^(?:(?:Welchen|Wie viel) Umsatz (?:haben|machen|hatten) wir mit|Wie viel Umsatz (?:macht|bringt)) (?:dem Kunden |der Kunde |der Firma |die Firma )?(?!(?:Woche|Monat|Jahr|Quartal|Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember|Rechnung|Nachtr|Kunde|Auftr|Material|Baustell|Miet|Steuer|Mehrwert|Personal|Projekt|Leistung|Sicherung)\p{L}*)(\p{Lu}[\p{L}\d-]{2,}(?: \p{Lu}[\p{L}\d-]*)*)\?*$/u;
 export function fragenStellen(text, kontext = null, welt0 = null, { vorher = null, tages = null, roh = text, anders = false } = {}) {
   const welt = welt0 || {}, ma = !(kontext && kontext.drole), jetzt = welt.jetzt ? new Date(welt.jetzt) : new Date();
   const woerter = woerterVon(welt), klammer = (/〔([^〕]*)〕/.exec(text) || [])[1], namen = [...(klammer ? namenImSatz(`hat ${klammer}`, woerter.personen).flatMap((n) => n.worte) : []), ...namenImSatz(text, woerter.personen).flatMap((n) => n.worte)];
@@ -151,6 +154,7 @@ export function fragenStellen(text, kontext = null, welt0 = null, { vorher = nul
   const statt = stat || betrieb || (Lx && Lx.ohnePerson) ? null : ma ? fremdeFrage(text, kontext && kontext.person && kontext.person.name, (f && f.person) || (nameFinden(teile(text), woerter.personen, { teil: false }) || {}).wert, woerter) : ((n) => n && (woerter.personen.length ? nichtGefunden(n) : LISTE_FEHLT(n)))(unbekannteFrage(text, woerter, f && MIT_PERSON.has(f.id) ? f.person : null, !!(f && (f.person || (f.offen && f.offen.feld === "person")))));
   const hausName = !ma && statt && !(Lx && Lx.nenntSelbst) ? unbekannteFrage(text, woerter, f && MIT_PERSON.has(f.id) ? f.person : null, !!(f && (f.person || (f.offen && f.offen.feld === "person")))) : ""; if (hausName && HAUSWORT.test(hausName)) { const h = hausAntwort(hausName, liste(woerter.haeuser).filter(Boolean), roh); return personAntwort(h.kopf, h.zeilen); }
   if (statt && !(Lx && Lx.eigenePerson)) return personAntwort(statt, ma ? [] : vorschlagNamen(unbekannteFrage(text, woerter, f && MIT_PERSON.has(f.id) ? f.person : null, !!(f && (f.person || (f.offen && f.offen.feld === "person")))), woerter.personen, roh));
+  if (!ma && woerter.kunden.length && f && f.id === "wi-f8" && !f.baustelle) { const kunde = (UMSATZ_MIT.exec(txt(roh)) || UMSATZ_MIT.exec(txt(text)) || [])[1]; if (kunde && ![...woerter.kunden, ...(woerter.baustellen || [])].some((k) => flach(k).includes(flach(kunde)))) return personAntwort(`„${kunde}“ finde ich nicht. Schreib den Namen bitte so, wie er in der App steht.`); }   // MA-3 25.12 (Z0) : vorher kam der Umsatz aller Baustellen, als wäre es seiner
   if (!ma && !f && woerter.kunden.length && /^(?:wie|welche[rsnm]?|wer|was|wann|wo|gibt|haben|hat|ist|sind|zeig|zeige)\b/i.test(txt(text))) { const firma = (FIRMA.exec(text) || [])[1]; if (firma && !woerter.kunden.some((k) => flach(k).includes(flach(firma)))) return personAntwort(`„${firma}“ finde ich nicht. Schreib den Namen bitte so, wie er in der App steht.`); }   // S1 24.12 : eine Firma, die niemand kennt
   if (f) { const r = flach(roh); f.wenig = WENIG.test(r); f.viel = VIEL.test(r); f.zuletzt = /\bzuletzt\b|\bals letzte/.test(r); f.zuerst = /\bzuerst\b|\bals erste|\bam l(?:a|ae|ä)ngsten (?:bei uns|dabei|hier|im betrieb|in der firma)|\bdienst(?:a|ae|ä)ltest/.test(r); f.roh = roh; f.personen = woerter.personen; }
   if (!ma && f && !f.person && !f.offen && !(Lx && Lx.ohnePerson) && EIGENES.test(flach(roh)) && MIT_PERSON.has(f.id === "pers-f6" ? "pers-f33" : f.id)) {   // S1 25.12 : « mein Urlaub » aus dem Büro meint den, der fragt, nie die Liste aller
@@ -226,6 +230,7 @@ export function frageAntworten(f0, kontext, welt, jetzt = new Date()) {
   const ms = jetzt.getTime(), q = {}, fehlt = [], tot = [], U = welt.ungelesen || null; let stand = null;   // U (S1 24.12) : ce que l'app tient sans l'avoir lu ; absent : comme avant
   const zwDazu = kontext && kontext.drole && !f.id.startsWith("zw-") && EIGENE_LISTE.has(f.id) ? zwillingDazu(f.roh || f.text) : null;   // die eigene Liste zuerst, dann eine Zeile vom Zwilling
   for (const [namen, muss] of [[liste(L.braucht), true], [[...liste(L.gern), ...(zwDazu ? [ZWILLING_QUELLE[zwDazu]] : [])], false]]) for (const n of namen) {
+    if (!muss && L.gernNicht && L.gernNicht(n, f)) { q[n] = null; continue; }   // COORD 25.12 : was diese Fassung der Frage nicht braucht, hält die Antwort nicht auf
     if (L.gernWenn && L.gernWenn[n] && !darfFrage(L.gernWenn[n], kontext)) { q[n] = null; continue; }   // eine Quelle nur für den, der ihren eigenen Leser fragen darf
     if (L.gernNur && L.gernNur[n] && !L.gernNur[n].includes(kontext && kontext.drole)) { q[n] = null; continue; }   // eine Quelle nur für die genannten Profile : die anderen warten nicht auf sie
     const w = U && !(welt.fragen && welt.fragen[n]) && U.fehlt(n, f.zeit ? zeitraum(f) : null) ? null : quelleLesen(n, f, welt, ms);

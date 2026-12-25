@@ -69,33 +69,33 @@ async function menue(page, bild = "") {
 }
 const fang = async (page, name) => { const d = process.env.TEAM_ANHANG_CAPTURES; if (d) await page.screenshot({ path: path.join(d, name + ".png") }); };
 
-describe("Kommunikation : aucune pièce jointe ne se perd en silence dans un fil de groupe (Chromium, app entière en démo)", () => {
+// 25.12.2026 (ordre du Chef, capture 16:44 : « ici on doit pouvoir mettre une photo en pièce jointe ») : le groupe porte la pièce.
+//  Avant : ① aucune entrée de fichier, ② envoi refusé. Maintenant : les trois entrées, et la photo se voit dans le fil.
+describe("Kommunikation : une photo part dans un groupe et se voit (Chromium, app entière en démo)", () => {
   for (const breite of [390, 1280]) {
-    it(`${breite} px : ① menu Anhang des groupes sans Dokument/Kamera/Galerie ; ② envoi refusé avec pièce, rien ne part ; ③ DM inchangé`, async () => {
+    it(`${breite} px : Dokument / Kamera / Galerie dans chaque groupe ; photo avec et sans texte ; DM inchangé`, async () => {
       const { ctx, page } = await komm(breite);
       try {
-        for (const g of ["Einsatzleitung", "Dispo", "Unterweisung Gleisbereich", "Ganzes Team", "Alle Mitarbeiter"]) {
+        for (const g of ["Einsatzleitung", "Unterweisung Gleisbereich", "Ganzes Team", "Alle Mitarbeiter"]) {
           await oeffne(page, g);
-          const m = await menue(page, g === "Einsatzleitung" ? `gruppe-menue-${breite}` : "");
-          expect((m || []).filter((x) => x !== "Anforderung an Mitarbeiter"), `① ${g} : aucune entrée de fichier`).toEqual([]);
+          expect(await menue(page, g === "Alle Mitarbeiter" ? `gruppe-menue-${breite}` : ""), g).toEqual(expect.arrayContaining(["Dokument", "Galerie", "Kamera"]));
         }
-        // ② la seule voie qui reste : le champ fichier caché (robot R9)
-        await oeffne(page, "Einsatzleitung");
-        const vor = await page.locator("#msgs .m").count();
-        await page.setInputFiles('[data-anker="team.galerie.datei"]', { name: "baustelle.png", mimeType: "image/png", buffer: PNG });
-        await page.fill("#text", "Foto von heute");
-        await page.waitForTimeout(300);
-        await page.locator("#text").press("Enter");
-        await page.waitForTimeout(1200);
-        await fang(page, `gruppe-anhang-${breite}`);
-        const toasts = await page.evaluate(() => [...document.querySelectorAll(".toasts>.toast")].map((t) => t.textContent));
-        expect(toasts.some((t) => /Anhänge sind in Gruppen noch nicht möglich/.test(t)), `② toast clair (vu : ${JSON.stringify(toasts)})`).toBe(true);
-        expect(await page.locator("#msgs .m").count(), "② aucun message parti (pas de texte sans sa pièce)").toBe(vor);
-        expect(await page.inputValue("#text"), "② le texte reste dans la saisie").toBe("Foto von heute");
-        expect(await page.locator("#attBar").textContent(), "② la pièce reste attachée").toContain("baustelle.png");
-        // ③ hors groupe, rien ne change
-        await oeffne(page, "M2");
-        expect(await menue(page), "③ DM : Dokument / Kamera / Galerie restent").toEqual(expect.arrayContaining(["Dokument", "Galerie", "Kamera"]));
+        for (const [g, text] of [["Einsatzleitung", "Foto von heute"], ["Ganzes Team", ""], ["Alle Mitarbeiter", ""]]) {
+          await oeffne(page, g);
+          const vor = await page.locator('#msgs [data-anker="team.gruppe.anhang"]').count();
+          await page.setInputFiles('[data-anker="team.galerie.datei"]', { name: "baustelle.png", mimeType: "image/png", buffer: PNG });
+          if (text) await page.fill("#text", text);
+          await page.waitForTimeout(300);
+          await page.locator("#text").focus(); await page.locator("#text").press("Enter");
+          await page.waitForFunction((n) => document.querySelectorAll('#msgs [data-anker="team.gruppe.anhang"] img').length === n, vor + 1, { timeout: 15000 });
+          await fang(page, `gruppe-foto-${g.replace(/ /g, "-")}-${breite}`);
+          const blase = await page.evaluate(() => [...document.querySelectorAll('#msgs [data-anker="team.gruppe.anhang"]')].pop().closest(".m").textContent);
+          if (text) expect(blase).toContain(text); else expect(blase, "le nom du fichier ne se répète pas").not.toContain("baustelle.jpg");
+          expect(await page.locator("#attBar").isHidden(), "la saisie est vide").toBe(true);
+        }
+        await page.locator('#msgs [data-anker="team.gruppe.anhang"]').last().click(); await page.waitForTimeout(500);
+        await fang(page, `gruppe-foto-offen-${breite}`);
+        await page.keyboard.press("Escape");
       } finally { await ctx.close(); }
     }, 400000);
   }

@@ -59,12 +59,21 @@ function kurve(x, g, P, D) {
   return satz(`${wort1} ${jahr}: ${euro(summe)} zusammen, am höchsten im ${monatWort(hoch.p.anker.slice(0, 7))} mit ${euro(hoch.w)}.`, P.map((p, i) => ({ text: `${monatWort(p.anker.slice(0, 7))}: ${W[i] == null ? leer(D[i]) : euro(W[i])}${ende(p) > x.heute ? " bisher" : ""}`, ziel: RENTAB })), { ziel: RENTAB, max: 12, grenze });
 }
 
+/** « Wenn es so weitergeht » : der Durchschnitt der letzten drei ganzen Monate, weitergerechnet. Eine Schätzung, und so steht sie da. */
+function hochrechnung(x, g, P, D) {
+  const W = D.map((d) => (g.was !== "gewinn" && !d.erloes && !d.kosten ? null : wertVon(d, g.was))), da = W.filter((w) => w != null), name = NAME[g.was], zeilen = P.map((p, i) => ({ text: `${monatWort(p.anker.slice(0, 7))}: ${W[i] == null ? "nichts eingetragen" : euro(W[i])}`, ziel: RENTAB }));
+  if (!da.some((w) => w)) return satz(`Eine Hochrechnung geht noch nicht: In den letzten drei Monaten steht kein ${name}.`.replace("kein Kosten", "keine Kosten"), zeilen, { ziel: RENTAB });
+  const mitte = rund(da.reduce((s, w) => s + w, 0) / da.length), nr = (k) => Number(k.slice(0, 4)) * 12 + Number(k.slice(5, 7)), n = nr(g.bis) - nr(g.ab) + 1; if (n < 1) return satz(`${monatWort(g.bis)} liegt schon hinter uns. Hochgerechnet wird nur nach vorn.`, zeilen, { ziel: RENTAB });
+  return satz(`Wenn es so weitergeht: rund ${euro(rund(mitte * n))} ${name} von ${monatWort(g.ab)} bis ${monatWort(g.bis)}.`, [{ text: `Im Schnitt ${euro(mitte)} im Monat, für ${n} ${n === 1 ? "Monat" : "Monate"}`, ziel: RENTAB }, ...zeilen], { ziel: RENTAB, max: 6, grenze: "Eine Schätzung aus den letzten drei ganzen Monaten. Neue Aufträge und Ausfälle kennt sie nicht." });
+}
+
 export const GELD_ZEITRAUM = {
   "wi-f34": {
     titel: "Kosten und Gewinn im Zeitraum", quelle: "Statistik (Rentabilität): Umsatz und alle Kosten, Arbeitskosten eingeschlossen", ansicht: "rentab", braucht: ["statistikZeit"],
     leser(x) {
       const zu = x.q.statistikZeit.verborgen ? verborgen({ ...x, q: { wirtschaftBild: x.q.statistikZeit } }, "Kosten und Gewinn") : null; if (zu) return zu;
       const g = geldZeit(x.f), Z = x.q.statistikZeit.zeiten || {}, roh = zeitenVon(g).map((p) => Z[p.key]); if (roh.some((d) => !d)) return { gemessen: false, kopf: "Kosten und Gewinn: nicht gelesen.", zeilen: [], ziel: RENTAB };
+      if (g.bis) return hochrechnung(x, g, zeitenVon(g), roh);
       if (g.was === "arbeit" || g.kurve) return kurve(x, g, zeitenVon(g), roh);
       const ort = txt(x.f.baustelle), D = !ort ? roh : roh.map((d) => { const z = liste(d.zeilen).find((y) => gleich(y.baustelle, ort)); return { ...d, erloes: 0, kosten: 0, gewinn: 0, marge: null, ...(z || {}), posten: [], ohneLohn: d.ohneLohn || !!(z && z.gewinn == null) }; });
       return g.alt ? vergleich(x, g, D[0], D[1], ort) : g.je && !ort ? jeBaustelle(x, g, D[0]) : einer(x, g, D[0], ort);

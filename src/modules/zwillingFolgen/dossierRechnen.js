@@ -13,6 +13,7 @@ import { effektVon, fristAus, loesungenAus } from "../../lib/zwilling/dossierLoe
 import { ANTWORT, ANTWORT_WORT, BEREICH_VON, dossierMachbarkeit, nurBereich, schlimmste } from "../../lib/zwilling/dossierMachbarkeit1225.js";
 import { berlinTag, berlinTagPlus } from "../../lib/dates.js";
 import { absagenLesen, ersatzVergessen, kommendeSchichten, schichtenVon } from "./ersatzLoesen.js";
+import { mitVorher } from "./machbarVorher1225.js";
 import { dokumenteVon, nachweiseLesen } from "./nachweise1225.js";
 import { standLesen, mitFernenWochen, nachweiseVergessen, sucheFuer } from "./rechnen.js";
 
@@ -61,7 +62,9 @@ export async function dossierMachbar(dossier, { standVon = null, jetzt = Date.no
   let r = await N.urteilen(() => rechnen(N.dokumente)); if (N.offen()) r = rechnen({ ...N.dokumente, maDokumente: null });   // le serveur n'a pas répondu sur les Nachweise : « Nicht geprüft », jamais « gesperrt » par défaut
   if (!weg) for (const x of Object.values(r.je)) if (x.antwort === ANTWORT.BEREIT || x.antwort === ANTWORT.BEDINGUNG) Object.assign(x, { antwort: ANTWORT.UNGEPRUEFT, wort: ANTWORT_WORT.ungeprueft, satz: "Nicht gelesen: Zusagen.", quellen: ["Zusagen"] });
   const fertig = weg ? r : { ...r, ...neuZaehlen(r.je) };
-  return { ...fertig, dinge: jeDing(fertig) };
+  // une réponse qui n'est plus celle d'avant le dit (machbarVorher1225.js) ; avec ou sans la personne du bouton plein, ce sont deux questions
+  const s1 = Object.fromEntries(S.map((s) => [s.id, { schicht: `schicht:${berlinTagPlus(s.iso, -s.tag)}:${s.block}-${s.tag}`, ort: s.bau, weekTag: s.weekTag, mit: !!wahl.get(s.id) }])), mitVor = standVon ? fertig : mitVorher(fertig, s1, new Date(jetzt));
+  return { ...mitVor, dinge: jeDing(mitVor) };
 }
 /**
  * Tout d'un coup, dans le bon ordre : les boutons, puis la solution calculée, puis la Machbarkeit de CETTE solution. Pour un écran : une seule porte.

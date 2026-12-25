@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../i18n.js"; import FehltInKosten from "./FehltInKosten.jsx"; import { grundText } from "../fehltInKosten1224.js"; import { ansichtenVon } from "../../../lib/roles.js";
 import { artikelZielSetzen } from "../../material/artikelZiel1224.js"; import { kostenFehlenAn, eineZeile, eintragView } from "../kostenFehlen1224.js"; import { kostenFehlenLesen } from "../kostenFehlenLesen1224.js";
-import { queryClient } from "../../../data/queryClient.js"; import KostenEintragen from "./KostenEintragen.jsx"; import { kostenEintragenAn, hatFeld, NEU_WORT, kostenListeNehmen } from "../kostenEintragen1224.js"; import { zielListe, eintragZiel } from "../kostenZiel1224.js"; import { feldZiel } from "../../../lib/navigation/feldZiel1224.js";
+import { euro } from "../../../lib/format.js"; import { artikelPreis, STANDARD_WORT } from "../../standardwerte/katalog.js"; import { standardJetzt } from "../../standardwerte/jetzt.js"; import { queryClient } from "../../../data/queryClient.js"; import KostenEintragen from "./KostenEintragen.jsx"; import { kostenEintragenAn, hatFeld, NEU_WORT, kostenListeNehmen } from "../kostenEintragen1224.js"; import { zielListe, eintragZiel } from "../kostenZiel1224.js"; import { feldZiel } from "../../../lib/navigation/feldZiel1224.js";
 
 const ZEIGT = 8, darfSehen = (drole, view) => { try { return (ansichtenVon(drole) || []).includes(view); } catch { return false; } };
 const wort = (e) => [e.name, e.art === "preis" && e.raus > 0 ? `${String(e.raus).replace(".", ",")} ${e.einheit} ${tt("schon ausgegeben")}` : "", e.nummer, e.tag].filter(Boolean).join(", ");
@@ -21,7 +21,9 @@ export function KostenFehlenAnsicht({ fehlt, module, drole = null, goto = null, 
   </>;
 }
 
-const zusatzVon = (e) => [e.art === "preis" && e.raus > 0 ? `${String(e.raus).replace(".", ",")} ${e.einheit} ${tt("schon ausgegeben")}` : e.art === "preis" ? `${tt("je")} ${e.einheit}` : "", e.nummer, e.tag].filter(Boolean).join(", ");
+/** 25.12.2026 : ein Artikel ohne Preis zählt schon, mit dem Standardwert (standardwerte:rechnen_1223). Wer hier einen kleineren Preis einträgt, sieht die Kosten sinken : die Zeile sagt es vorher. */
+const bisher = (e) => { const p = artikelPreis({ name: e.name }, standardJetzt()); return p.standard ? `, ${tt("zählt bisher mit")} ${euro(p.preis)} ${tt("je")} ${e.einheit} (${tt(STANDARD_WORT)})` : ""; };
+const zusatzVon = (e) => [e.art === "preis" && e.raus > 0 ? `${String(e.raus).replace(".", ",")} ${e.einheit} ${tt("schon ausgegeben")}${bisher(e)}` : e.art === "preis" ? `${tt("je")} ${e.einheit}` : "", e.nummer, e.tag].filter(Boolean).join(", ");
 const SCHIRM = { material: "Material öffnen", fuhrpark: "Fuhrpark öffnen", unterkunft: "Unterkunft öffnen", schulungen: "Schulungen öffnen", psa: "PSA öffnen" };
 /** FONCTIONS-1, 24.12.2026 (Schalter statistik:kosten_eintragen_1224) — dieselbe Zeile, aber jedes Wort und jede Klammer öffnet darunter die Liste mit den Feldern. Ein Bereich ohne
  *  Schirm im Menü dieses Profils bleibt reiner Text ; Wörter ohne Liste (Lohn, Kraftstoff …) führen wie bisher zu ihrem Schirm. */

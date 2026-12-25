@@ -166,12 +166,12 @@
   },
   "manques": [],
   "bugs": [
-    "src/modules/dispoteam/komm/KommTeam.jsx:937 — weiterSenden passe alleKanalText(t) (null au-delà de 2000 signes) et l.938 gruppenText(t) (« » au-delà de la borne) sans contrôle : le transfert d'un texte long échoue au serveur et n'est compté que comme « Nicht an alle Chats weitergeleitet (n/m) », sans raison.",
-    "src/modules/dispoteam/komm/KommTeam.jsx:1249 — weiterZiele n'exclut « Alle Mitarbeiter » pour le compte de test (alleTk) que sous fixGros3An ; sous AUS le compte de test peut cocher Alle, le serveur refuse (42501) et l'échec est muet (contrairement à la saisie, verrouillée l.718).",
+    "src/modules/dispoteam/komm/KommTeam.jsx:950 — weiterSenden passe alleKanalText(t) (null au-delà de 2000 signes) et l.938 gruppenText(t) (« » au-delà de la borne) sans contrôle : le transfert d'un texte long échoue au serveur et n'est compté que comme « Nicht an alle Chats weitergeleitet (n/m) », sans raison.",
+    "src/modules/dispoteam/komm/KommTeam.jsx:1262 — weiterZiele n'exclut « Alle Mitarbeiter » pour le compte de test (alleTk) que sous fixGros3An ; sous AUS le compte de test peut cocher Alle, le serveur refuse (42501) et l'échec est muet (contrairement à la saisie, verrouillée l.718).",
     "src/modules/dispoteam/komm/b4Termine.js:21 — sous tagesbericht:dialog, les Termine du fil à deux sont lus deux fois (b4TermineLesen via dmFaden et KommTeam.jsx:666 via tFaden) ; le résultat fusionné dans `termine` n'est rendu que dans la branche Ganzes Team, où dmFaden est toujours null : lecture RPC inutile.",
     "src/modules/dispoteam/komm/kommRubriken.js:167 — fristTag compte le jour sur l'heure de l'appareil alors que faelligAus (kommAnsicht.js:316) fixe l'échéance sur le jour de Berlin : un poste hors fuseau de Berlin peut afficher « Heute »/« Morgen » décalés ; idem erinnerungAb (kommAnsicht.js:355) qui compare l'heure de Berlin en fuseau local.",
     "src/modules/dispoteam/komm/markiert.js:19 — le rpc ne recopie pas error.code (les autres modules du dossier le font) ; MarkierenEintrag.jsx:21 affiche alors le message brut du serveur à l'utilisateur.",
-    "src/modules/dispoteam/komm/KommTeam.jsx:1254 — après profilSetzen, gruppeLaden est appelé avec (meinIch, dispoProfiles) alors que les autres relectures (l.771, 841, 882…) l'appellent sans argument : chemins de relecture incohérents pour le même groupe.",
+    "src/modules/dispoteam/komm/KommTeam.jsx:1267 — après profilSetzen, gruppeLaden est appelé avec (meinIch, dispoProfiles) alors que les autres relectures (l.771, 841, 882…) l'appellent sans argument : chemins de relecture incohérents pour le même groupe.",
     "src/modules/dispoteam/komm/WeiterleitenDialog.jsx:16 — si onSenden lève, aucune erreur n'est montrée et la fenêtre reste ouverte sans message ; en cas de succès setLaeuft est appelé après onZu (composant démonté).",
     "src/modules/dispoteam/komm/PostfachAktionen.jsx:43 — korrSenden appelle neuAm(zeileVon(korr.ref), …) sans vérifier que la ligne existe encore (protocole relu après un autre geste) : erreur technique possible au lieu d'un message clair (doute)."
   ]

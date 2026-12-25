@@ -8,7 +8,7 @@
 //  5 jours ne sonne pas trois fois — cf. 09-M1 pour le TÜV). Un permis périmé
 //  reste une seule relance, critique.
 // ============================================================
-import { TUEV_STUFEN } from "./logic.js";
+import { TUEV_STUFEN } from "./logic.js"; import { warnTage } from "../../lib/warnFristen1225.js";
 import { berlinTag, berlinTageDiff } from "../../lib/dates.js"; import { fsDatum } from "./glockeLot2.js";   // M12 lot 2 · D3 : JJ.MM.AAAA sous fuhrpark:glocke_lot2_1205 (AUS : la date brute d'hier)
 import { seuilsVon, labelNach, prioNach, text60Nach, FS_SIGNAL } from "./reglerSeuils.js";   // M40-T6AB (04.12) lot T6a-bis : les seuils réglés (clé zwilling:signal_regler_1204 AN ; AUS : hier)
 
@@ -24,7 +24,7 @@ export function fuehrerscheinStufe(fs, now = new Date()) {
   if (tage == null || Number.isNaN(tage)) return null;
   if (tage < 0) return { stufe: TUEV_STUFEN[TUEV_STUFEN.length - 1], tage, abgelaufen: true };
   const se = seuilsVon(FS_SIGNAL); if (se) { const stufe = labelNach(tage, se.tage); return stufe == null ? null : { stufe, tage, abgelaufen: false }; }   // lot T6a-bis : les seuils réglés (la règle de _fz_fs_soll / _fz_fs60_soll) (hier : 60 / 30 / 7)
-  const erreicht = TUEV_STUFEN.filter((s) => tage <= s);
+  const w = warnTage("fuehrerschein"), erreicht = TUEV_STUFEN.filter((_, i) => tage <= w[i]);
   return erreicht.length ? { stufe: erreicht[erreicht.length - 1], tage, abgelaufen: false } : null;
 }
 

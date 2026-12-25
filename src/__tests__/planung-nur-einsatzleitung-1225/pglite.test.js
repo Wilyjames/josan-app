@@ -11,7 +11,7 @@ const schalter = (o) => q("insert into public.app_config (key, value) values ('r
 const wirksam = async (a, k = null, d = null) => (await q("select public.vernetzung_stufe($1, null, $2, $3, null, 0) r", [a, k, d]))[0].r;
 const garde = async (wer, ablauf) => (await q("select public.zwilling_ja_darf_fuer($1, $2, null, 'x') d, public.zwilling_ja_satz($2, null, 'x') s", [KONTEN[wer].sub, ablauf]))[0];
 beforeAll(async () => {
-  W = await weltAufbauen();
+  W = await weltAufbauen(); await W.exec(lies("rollback/20261224020800_ja_beim_fach_1225_inverse.sql")); await W.exec(lies("rollback/20261224020700_auto_nur_wenn_gewollt_1225_inverse.sql"));   // 020700 (3 ist der Standard, keine Decke mehr) hat ihren eigenen Versuch
   await schalter({ "concept:vernetzung_1217": "an", "vernetzung:ausfuehrer_1217": "an", "vernetzung:kette_1217": "an", "zwilling:regler_1213": "an", "fix:autonomie_ohne_deckel_1221": "an" });
   await q("insert into public.zwilling_katalog (id, domaene, modul, bildschirm, eintrag, art, profile, profile_vorschlag, herkunft) values ('aaaa000001','ressourcen','fuhrpark','x','x','aktion','{}','{}','vorschlag'), ('aaaa000003','ressourcen','fuhrpark','x','x','meldung','{}','{}','vorschlag'), ('aaaa000002','zentral','legacy/App.jsx (Lohn)','x','x','aktion','{}','{}','vorschlag'), ('aaaa000004','personal','verwaltung','x','x','aktion','{}','{}','vorschlag')");
   await q("insert into public.zwilling_autonomie (katalog_id, stufe) values ('aaaa000001',4), ('aaaa000003',4), ('aaaa000002',4), ('aaaa000004',4)");
@@ -34,6 +34,11 @@ describe("20261224019800 · Planung nur als Vorschlag, nur die Einsatzleitung", 
     for (const w of ["chefin", "teamleiter", "fuhrpark", "material", "unterkunft", "fahrgemeinschaft", "verwaltung", "lnb"]) expect(await garde(w, PLAN), w).toEqual({ d: false, s: "Das entscheidet: Einsatzleitung." });
     for (const w of ["chefin", "fuhrpark", "lnb"]) expect((await garde(w, ANDER)).d, w).toBe(true);
     for (const w of ["chefin", "lohn"]) expect((await garde(w, LOHN)).d, w).toBe(true);   // die Lohn-Regel von gestern
+  });
+  it("020300 : ausgeben, was schon geplant ist, sagt das Fach ; nie allein", async () => {
+    expect((await garde("material", "material.ablauf.ausgabe")).d).toBe(true); expect((await garde("material", "D1.app.materialPlanen")).d).toBe(false);
+    const alle = (await q("select ablauf_id a from public.zwilling_ablauf_domaene where ablauf_id in ('material.ablauf.ausgabe','material.ablauf.miete','unterkunft.ablauf.haus')")).map((z) => z.a); expect(alle).toHaveLength(3);
+    expect(await q("select bool_and(public.zwilling_nur_vorschlag(x, null, null)) b from unnest($1::text[]) x", [alle])).toEqual([{ b: true }]);
   });
   it("der Server weist das Ja ab, nicht nur der Schirm", async () => {
     const id = (await q("insert into public.zwilling_auftraege (schluessel, geste, ablauf, schritt, entwurf, stufe, status) values ('t:1','x',$1,null,'{}'::jsonb,3,'wartet_ja') returning id", [PLAN]))[0].id;
