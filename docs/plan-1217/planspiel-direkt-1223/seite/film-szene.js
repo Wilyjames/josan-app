@@ -78,8 +78,8 @@ const FILMSZ = (() => {
   }
   /* ---- Eine neue Lesung baut die Seite neu auf: Uhr, Tempo und die letzten Orte gehen mit (S.film, siehe sicht() in e1-direkt.js). Wer woanders ist als eben, gleitet hin ---- */
   const nameVon = p => p.art + '|' + ((O[p.id] ? p.name : p.id) || (O[p.id] || {}).name);
-  Object.defineProperty(S, 'film', { enumerable: true, configurable: true, get() { const t = FILM.t(), o = {}; F.forEach(f => { const q = lage1(f.p, t); if (q) o[nameVon(f.p)] = [Math.round(q.x), Math.round(q.y)]; }); return { t, am: Date.now(), tempo: FILM.tempo, lauf: FILM.lauf, folgt: FILM.folgt, o }; },
-    set(v) { if (!v || !F.size) return; if (v.folgt) FILM.live(); else FILM.setzen(v.t + (v.lauf ? (Date.now() - v.am) / 60000 * v.tempo : 0), v); const t = FILM.t(); F.forEach(f => { const a = (v.o || {})[nameVon(f.p)], q = lage1(f.p, t); if (a && q && Math.hypot(a[0] - q.x, a[1] - q.y) > 6) f.in.animate([{ translate: `${a[0] - q.x}px ${a[1] - q.y}px` }, { translate: '0 0' }], { duration: 600, easing: 'cubic-bezier(.3,0,.2,1)' }); }); } });
+  Object.defineProperty(S, 'film', { enumerable: true, configurable: true, get() { const t = FILM.t(), o = {}; F.forEach(f => { const q = lage1(f.p, t); if (q) o[nameVon(f.p)] = [Math.round(q.x), Math.round(q.y)]; }); return { t, am: Date.now(), tempo: FILM.tempo, lauf: FILM.lauf, folgt: FILM.folgt, o, live: FILMG.live() }; },
+    set(v) { if (!v || !F.size) return; if (v.live) FILMG.dazu(v.live, 1); if (v.folgt) FILM.live(); else FILM.setzen(v.t + (v.lauf ? (Date.now() - v.am) / 60000 * v.tempo : 0), v); const t = FILM.t(); F.forEach(f => { const a = (v.o || {})[nameVon(f.p)], q = lage1(f.p, t); if (a && q && Math.hypot(a[0] - q.x, a[1] - q.y) > 6) f.in.animate([{ translate: `${a[0] - q.x}px ${a[1] - q.y}px` }, { translate: '0 0' }], { duration: 600, easing: 'cubic-bezier(.3,0,.2,1)' }); }); } });
   BEW.push(bauen);
   return { an: true, F, ort: ORT, strecke, haengen, blatt: () => blatt, lage: (id, t) => { const p = FILM.piste(id); return p && lage1(p, t); }, bauen, mass: () => { const r = { bilder: bilderN, lang }; bilderN = 0; lang = 0; return r; }, fenster: () => [W0, W1], punkt, fahrt };
 })();

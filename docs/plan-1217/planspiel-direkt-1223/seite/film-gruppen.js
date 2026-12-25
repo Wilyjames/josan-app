@@ -40,6 +40,7 @@ const FILMGR = (() => {
     if (!ebene) { ebene = document.createElement('div'); ebene.id = 'filmb'; $('schilder').after(ebene); const q = $('welt2'), mit = () => { ebene.style.transform = q.style.transform; ebene.classList.toggle('flug', q.classList.contains('flug') || $('welt').classList.contains('flug')); }; new MutationObserver(mit).observe(q, { attributes: true, attributeFilter: ['style', 'class'] }); mit(); ebene.style.setProperty('--fk', (1 / S.scale).toFixed(4)); ebene.addEventListener('click', e => { const b = e.target.closest('.fgr'); if (b) { e.stopPropagation(); karte(b.dataset.gr); } }); }
     G.forEach(e => e.el.remove()); G.clear(); jetzt = FILM.jetzt(); melder = new Map(); if (NE) FAKT.forEach((q, i) => { if (q.m >= 0 && MELD.test(q.a)) { const k = 'ma.' + q.m; if (!melder.has(k)) melder.set(k, []); melder.get(k).push(FILMG.wann(i)); } });
   }
-  return { bauen, zeigen, liste: () => [...G].filter(([, e]) => e.an).map(([k, e]) => ({ k, n: e.n, quelle: e.g.l.map(([, s]) => s.quelle), el: e.el })), platz, frei, zahlen };
+  const melde = (m, a, t) => { if (!MELD.test(a)) return; const k = 'ma.' + m; melder.set(k, [...(melder.get(k) || []), t]); };
+  return { bauen, zeigen, melde, liste: () => [...G].filter(([, e]) => e.an).map(([k, e]) => ({ k, n: e.n, quelle: e.g.l.map(([, s]) => s.quelle), el: e.el })), platz, frei, zahlen };
 })();
 window.FILMGR = FILMGR;
