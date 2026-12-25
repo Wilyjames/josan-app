@@ -19,7 +19,7 @@ window.__zeigen = (ohneSatz, zweite) => {
     kraftstoff: [{ maId: "k1", maName: N, betrag: 11 }, { maId: "k2", maName: zweite || N, betrag: 22 }], onZiel: () => {} }));
 };`;
 let c, skript;
-beforeAll(async () => { c = await chromiumOeffnen(); if (c.browser) skript = await buendeln(BUEHNE, { horsScene: ["src/lib/v2Zufuhr.js", "src/modules/zwillingNeu/kern/anschluss.js#berechnetPorten", "src/modules/planspielFassung/vorbereiten/stadt.js"] }); }, 120000);
+beforeAll(async () => { c = await chromiumOeffnen(); if (c.browser) skript = await buendeln(BUEHNE, { horsScene: ["src/lib/v2Zufuhr.js", "src/modules/zwillingNeu/kern/anschluss.js#berechnetPorten", "src/modules/zwillingNeu/mein/DossierEinzeln.jsx", "src/modules/planspielFassung/vorbereiten/stadt.js"] }); }, 120000);
 afterAll(async () => { if (c && c.browser) await c.browser.close(); });
 async function karten({ ohneSatz = 0, zweite = "" } = {}) {
   const kx = await c.browser.newContext({ viewport: { width: 1440, height: 900 } }), page = await kx.newPage();

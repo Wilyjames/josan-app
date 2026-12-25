@@ -44,6 +44,7 @@
 //    text    « 6 Personen erinnert, 23:12 » ; namen : la petite ligne dessous ; hinweis : une phrase de plus (« Ohne Zugang zur App … ») ; zurueck : une porte de TUEREN, gardée par l'app (la page ne reçoit que « il y a un retour »)
 //
 //    oeffnen : ici seule une personne décide ; la page montre `text` et un bouton `oeffnen.text` qui ouvre exactement cet endroit (même porte que les gestes de la ville)
+//    weiter  facultatif { ursache, dinge: [DING] } : les choses derrière, chacune avec son bouton, à la même place (« Stundensatz eintragen » par personne) ; la ville ne les reçoit pas, elle a `oeffnen` (WoWeiter.jsx, A6)
 //    Une porte peut ouvrir sa propre carte (photo, question) : elle passe devant la ville, et la page attend aussi longtemps qu'il faut (« loesung-laeuft »)
 //
 //  LA PAGE ↔ L'APP (kanal « josan-planspiel », v 1 ; loesen/empfang.js) :
