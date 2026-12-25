@@ -33,7 +33,7 @@ async function sperreLesen(o) {
     schritt: { porte: KUNDE_TUER.SPERRE, args: { name, war, warGrund, neu: zu ? berlinTag(o.jetzt) : "", grund, profil: o.kontext.drole }, text: zu ? `${name} für neue Aufträge sperren` : `${name} wieder für neue Aufträge öffnen` } };
 }
 export const KUNDE_GESTEN = Object.freeze([
-  { id: "kunde_sperre", titel: "Kunde sperren", auftrag: "aufgabe-zuweisen", ansichten: ["stamm"], re: SPERRE, passt: (s) => !/\bprojekt\p{L}*\s+(?:p-|anleg)|rechnung\s+(?:frei|von)|konto|zugang|leistungsnachweis|vorschuss|\bstunden\b/iu.test(s) && (!AUF.test(s) || /sperre|entsperr|wieder|für\s+(?:neue\s+)?aufträge/iu.test(s)), lesen: sperreLesen },
+  { id: "kunde_sperre", titel: "Kunde sperren", auftrag: "aufgabe-zuweisen", ansichten: ["stamm"], re: SPERRE, passt: (s) => !/\bsperrpause\p{L}*/iu.test(s) && !/\bprojekt\p{L}*\s+(?:p-|anleg)|rechnung\s+(?:frei|von)|konto|zugang|leistungsnachweis|vorschuss|\bstunden\b/iu.test(s) && (!AUF.test(s) || /sperre|entsperr|wieder|für\s+(?:neue\s+)?aufträge/iu.test(s)), lesen: sperreLesen },
   { id: "kunde_regel", titel: "Regel für einen Kunden", auftrag: "aufgabe-zuweisen", ansichten: ["stamm"], re: REGEL, passt: (s) => !/\bprojekt|\bauftrag\b/iu.test(s), lesen: regelLesen },
   { id: "kunde_neu", titel: "Kunde anlegen", auftrag: "aufgabe-zuweisen", ansichten: ["stamm"], re: NEU, passt: (s) => !/\bprojekt|\baufgabe|\brechnung|\btermin/iu.test(s), lesen: neuLesen },
 ]);
