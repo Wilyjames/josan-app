@@ -35,13 +35,14 @@ export function lageWidersprueche({ stand = null, zeiten = {}, leser = null, jet
   const heute = berlinTeile(jetzt).tag, bis = plusTage(heute, 13);
   const z = zeiten && typeof zeiten === "object" ? zeiten : {};
   const abwesenheitErlaubt = !!leser.darf.antraege;
-  const lesungen = [], schicht = new Map();
+  const lesungen = [], schicht = new Map(), jeSchicht = new Map();
   for (const s of schichtenAusWochen(stand.weeks)) {
     if (!s || s.storniert || s.datum < heute || s.datum > bis) continue;
     for (const p of s.personen || []) {
       const gegenstand = `${txt(p.name) || "Mitarbeiter"} · ${tagText(s.datum)}`;
       lesungen.push({ gegenstand, quelle: "Wochenplan", wert: "eingeteilt", gelesenAm: z.weeks });
       if (!schicht.has(gegenstand)) schicht.set(gegenstand, `${txt(s.baustelle) || "—"} · ${tagText(s.datum)}`);
+      jeSchicht.set(gegenstand, [...(jeSchicht.get(gegenstand) || []), { engagementId: s.engagementId, name: txt(p.name) || "Mitarbeiter", funktion: txt(p.funktion) }]);
       if (abwesenheitErlaubt && abwesendAm({ id: txt(p.maId), name: txt(p.name) }, stand.antraege, s.datum) === true) {
         lesungen.push({ gegenstand, quelle: "Abwesenheiten", wert: "abwesend", gelesenAm: z.antraege });
       }
@@ -54,5 +55,21 @@ export function lageWidersprueche({ stand = null, zeiten = {}, leser = null, jet
     const [name, am] = b.gegenstand.split(" · "), ort = w0.split(" · ")[0];   // A1 24.12 : la phrase dit qui, quand, où et quoi faire (avant : « abwesend (…) ≠ eingeteilt (…) »)
     return { ...b, text: `${name} ist am ${am} abwesend (Abwesenheiten, ${standVon(b, "Abwesenheiten")}), steht im Wochenplan (${standVon(b, "Wochenplan")}) aber auf ${ort}.`, schluss: { folge: r.folge, text: r.folge === "ausgesetzt" ? "Die Schicht gilt nicht als besetzt, bis die Einsatzleitung den Plan oder die Abwesenheit ändert." : r.text } };
   });
-  return { befunde, weitere: Math.max(0, alle.length - befunde.length) };
+  const schichten = alle.flatMap((b) => jeSchicht.get(b.gegenstand) || []);   // JUMEAU-2 25.12 : TOUTES les Schichten touchées, pas seulement les 5 dites
+  return { befunde, weitere: Math.max(0, alle.length - befunde.length), ...(schichten.length ? { schichten } : {}) };
+}
+
+/** JUMEAU-2 (25.12.2026) : la phrase du haut dit « Die Schicht gilt nicht als besetzt » ; la liste du dessous la rangeait sous « zu prüfen ».
+ *  La même Schicht (même engagementId) est « nicht möglich » tant que la personne est absente : un seul jugement sur l'écran.
+ *  Une raison est ici une PHRASE, comme partout dans l’écran (l’objet { code, text } du noyau faisait tomber la Lage). Rien de touché : la même liste, à l’identité près. */
+export function verdikteOhneAbwesende(verdikte, widerspruch) {
+  const liste = widerspruch && Array.isArray(widerspruch.schichten) ? widerspruch.schichten : [];
+  if (!liste.length || !Array.isArray(verdikte)) return verdikte;
+  const je = new Map(); for (const s of liste) je.set(s.engagementId, [...(je.get(s.engagementId) || []), s]);
+  return verdikte.map((v) => {
+    const wer = v && je.get(v.engagementId); if (!wer) return v;
+    const da = Array.isArray(v.fehlend) ? v.fehlend : [];
+    return { ...v, zustand: "nicht_moeglich", fehlend: da.length ? da : wer.map((s) => `1 × ${s.funktion || "Person"}`),
+      gruende: [...wer.map((s) => `${s.name} ist abwesend: Die Schicht gilt nicht als besetzt`), ...(Array.isArray(v.gruende) ? v.gruende : [])] };
+  });
 }

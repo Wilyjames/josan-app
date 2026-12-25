@@ -3583,19 +3583,19 @@
        "art": "nachricht",
        "typ": "message + cloche antrag_entschieden au Mitarbeiter",
        "an": [],
-       "beleg": "src/modules/abwesenheit/wirkung.js:338"
+       "beleg": "src/modules/abwesenheit/wirkung.js:340"
       },
       {
        "art": "notification",
        "typ": "urlaub_freigabe → dispo:einsatzleiter (Urlaub accordé sur-le-champ)",
        "an": [],
-       "beleg": "src/modules/abwesenheit/wirkung.js:112"
+       "beleg": "src/modules/abwesenheit/wirkung.js:114"
       },
       {
        "art": "notification",
        "typ": "antrag_neu → dispo:einsatzleiter (Krank)",
        "an": [],
-       "beleg": "src/modules/abwesenheit/wirkung.js:157"
+       "beleg": "src/modules/abwesenheit/wirkung.js:159"
       }
      ],
      "quelle": "D1"
@@ -3646,7 +3646,7 @@
        "art": "nachricht",
        "typ": "message au Mitarbeiter (statut)",
        "an": [],
-       "beleg": "src/modules/abwesenheit/wirkung.js:338"
+       "beleg": "src/modules/abwesenheit/wirkung.js:340"
       }
      ],
      "quelle": "D1"
@@ -3684,13 +3684,13 @@
        "art": "nachricht",
        "typ": "message + cloche au Mitarbeiter",
        "an": [],
-       "beleg": "src/modules/abwesenheit/wirkung.js:338"
+       "beleg": "src/modules/abwesenheit/wirkung.js:340"
       },
       {
        "art": "notification",
        "typ": "urlaub_freigabe → dispo:einsatzleiter, wenn Schichten betroffen sind",
        "an": [],
-       "beleg": "src/modules/abwesenheit/wirkung.js:112"
+       "beleg": "src/modules/abwesenheit/wirkung.js:114"
       }
      ],
      "quelle": "D1"
@@ -3774,7 +3774,7 @@
        "art": "nachricht",
        "typ": "Nachricht an den Mitarbeiter mit der Begründung",
        "an": [],
-       "beleg": "src/modules/abwesenheit/wirkung.js:338"
+       "beleg": "src/modules/abwesenheit/wirkung.js:340"
       },
       {
        "art": "notification",
@@ -3872,13 +3872,13 @@
        "art": "notification",
        "typ": "krank_im_urlaub → Verwaltung/Lohn",
        "an": [],
-       "beleg": "src/modules/abwesenheit/wirkung.js:139"
+       "beleg": "src/modules/abwesenheit/wirkung.js:141"
       },
       {
        "art": "nachricht",
        "typ": "message + cloche au Mitarbeiter",
        "an": [],
-       "beleg": "src/modules/abwesenheit/wirkung.js:338"
+       "beleg": "src/modules/abwesenheit/wirkung.js:340"
       }
      ],
      "quelle": "D1"
@@ -7071,8 +7071,8 @@
       "chefin"
      ],
      "gesteId": "einsatzsteuerung.planAenderungRueckgaengig",
-     "geste": "src/modules/einsatzsteuerung/planWirkung/PlanWirkungBand.jsx:135",
-     "schirm": "src/modules/einsatzsteuerung/planWirkung/PlanWirkungBand.jsx:201",
+     "geste": "src/modules/einsatzsteuerung/planWirkung/PlanWirkungBand.jsx:134",
+     "schirm": "src/modules/einsatzsteuerung/planWirkung/PlanWirkungBand.jsx:200",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
       "art": "klick"
@@ -22844,8 +22844,8 @@
       "chefin"
      ],
      "gesteId": "projektierung.dossierSpeichern",
-     "geste": "src/modules/projektierung/components/ProjektierungBereich.jsx:337",
-     "schirm": "src/modules/projektierung/components/ProjektierungBereich.jsx:713",
+     "geste": "src/modules/projektierung/components/ProjektierungBereich.jsx:346",
+     "schirm": "src/modules/projektierung/components/ProjektierungBereich.jsx:723",
      "rechtZeile": "src/lib/roles.js:922",
      "ausloeser": {
       "art": "klick"
@@ -22882,8 +22882,8 @@
       "chefin"
      ],
      "gesteId": "projektierung.lageplanSeiteBehalten",
-     "geste": "src/modules/projektierung/components/ProjektierungBereich.jsx:337",
-     "schirm": "src/modules/projektierung/components/ProjektierungBereich.jsx:337",
+     "geste": "src/modules/projektierung/components/ProjektierungBereich.jsx:346",
+     "schirm": "src/modules/projektierung/components/ProjektierungBereich.jsx:346",
      "rechtZeile": "src/lib/roles.js:922",
      "ausloeser": {
       "art": "klick"
@@ -22893,7 +22893,7 @@
        "art": "toast",
        "typ": "Die Lageplan-Seite ist mit der Projektierung gespeichert.",
        "an": [],
-       "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:380"
+       "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:390"
       }
      ],
      "quelle": "D2"
@@ -22921,8 +22921,8 @@
       "chefin"
      ],
      "gesteId": "projektierung.wochenplanUebernehmen",
-     "geste": "src/modules/projektierung/components/ProjektierungBereich.jsx:511",
-     "schirm": "src/modules/projektierung/components/ProjektierungBereich.jsx:668",
+     "geste": "src/modules/projektierung/components/ProjektierungBereich.jsx:521",
+     "schirm": "src/modules/projektierung/components/ProjektierungBereich.jsx:678",
      "rechtZeile": "src/lib/roles.js:922",
      "ausloeser": {
       "art": "klick"
@@ -22932,13 +22932,13 @@
        "art": "toast",
        "typ": "In den Wochenplan übernommen.",
        "an": [],
-       "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:512"
+       "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:522"
       },
       {
        "art": "cloche",
        "typ": "die Teamleiter/Mitarbeiter der geänderten Schichten werden durch diese Geste nicht benachrichtigt",
        "an": [],
-       "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:511",
+       "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:521",
        "soll": true
       }
      ],
@@ -22996,8 +22996,8 @@
       "chefin"
      ],
      "gesteId": "projektierung.lagerMelden",
-     "geste": "src/modules/projektierung/components/ProjektierungBereich.jsx:591",
-     "schirm": "src/modules/projektierung/components/ProjektierungBereich.jsx:591",
+     "geste": "src/modules/projektierung/components/ProjektierungBereich.jsx:601",
+     "schirm": "src/modules/projektierung/components/ProjektierungBereich.jsx:601",
      "rechtZeile": "src/lib/roles.js:922",
      "ausloeser": {
       "art": "klick"
@@ -23007,13 +23007,13 @@
        "art": "toast",
        "typ": "Der Materialbedarf steht in den Schichten des Wochenplans.",
        "an": [],
-       "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:594"
+       "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:604"
       },
       {
        "art": "cloche",
        "typ": "das Profil material (Lager) wird nicht benachrichtigt: der Bedarf ist nur in den Schichten zu sehen",
        "an": [],
-       "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:591",
+       "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:601",
        "soll": true
       }
      ],
@@ -23096,8 +23096,8 @@
       "chefin"
      ],
      "gesteId": "projektierung.dossierLoeschen",
-     "geste": "src/modules/projektierung/components/ProjektierungBereich.jsx:798",
-     "schirm": "src/modules/projektierung/components/ProjektierungBereich.jsx:793",
+     "geste": "src/modules/projektierung/components/ProjektierungBereich.jsx:808",
+     "schirm": "src/modules/projektierung/components/ProjektierungBereich.jsx:803",
      "rechtZeile": "src/lib/roles.js:922",
      "ausloeser": {
       "art": "klick"
@@ -23113,7 +23113,7 @@
        "art": "toast",
        "typ": "Refus (Stand veraltet, Grund fehlt)",
        "an": [],
-       "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:799"
+       "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:809"
       }
      ],
      "quelle": "D2"
@@ -23133,8 +23133,8 @@
       "chefin"
      ],
      "gesteId": "projektierung.hausregelnAendern",
-     "geste": "src/modules/projektierung/components/ProjektierungBereich.jsx:811",
-     "schirm": "src/modules/projektierung/components/ProjektierungBereich.jsx:809",
+     "geste": "src/modules/projektierung/components/ProjektierungBereich.jsx:821",
+     "schirm": "src/modules/projektierung/components/ProjektierungBereich.jsx:819",
      "rechtZeile": "src/lib/roles.js:922",
      "ausloeser": {
       "art": "klick"
@@ -23150,7 +23150,7 @@
        "art": "cloche",
        "typ": "die planenden Personen, deren offene Akten das Urteil wechseln, werden nicht benachrichtigt",
        "an": [],
-       "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:811",
+       "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:821",
        "soll": true
       }
      ],
@@ -37809,7 +37809,7 @@
      ],
      "gesteId": "verwaltung.einsatzFreigabeZurueckziehen",
      "geste": "src/modules/verwaltung/repository.js:2421",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:606",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:610",
      "rechtZeile": "src/modules/verwaltung/repository.js:2400",
      "ausloeser": {
       "art": "klick"
@@ -46216,7 +46216,7 @@
      ],
      "gesteId": "smart.kiSetzen",
      "geste": "src/modules/smart/components/KiSchalter.jsx:31",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:842",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:846",
      "rechtZeile": "src/lib/rechteKatalog.js:119",
      "ausloeser": {
       "art": "klick"
@@ -46256,7 +46256,7 @@
      ],
      "gesteId": "smart.relaisStellen",
      "geste": "src/modules/smart/relaisRepository.js:42",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:749",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:753",
      "rechtZeile": "supabase/migrations/20261112420300_smart_relais.sql:77",
      "ausloeser": {
       "art": "ereignis"
@@ -46456,7 +46456,7 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.entwurfVorbereiten",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:548",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:549",
      "schirm": "src/legacy/App.jsx:5969",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
@@ -46499,7 +46499,7 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.befehlAblehnen",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:613",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:617",
      "schirm": "src/modules/assistent/components/AuftragKarte.jsx:112",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
@@ -46534,7 +46534,7 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.auftragAusfuehren",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:606",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:610",
      "schirm": "src/modules/assistent/components/AuftragKarte.jsx:109",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
@@ -46577,7 +46577,7 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.auftragZuruecknehmen",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:618",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:622",
      "schirm": "src/modules/assistent/components/AuftragKarte.jsx:131",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
@@ -46629,7 +46629,7 @@
      ],
      "gesteId": "assistent.szenarioSpeichern",
      "geste": "src/modules/assistent/vollHandelnTueren.js:77",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:762",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:766",
      "rechtZeile": "src/modules/assistent/vollHandelnTueren.js:98",
      "ausloeser": {
       "art": "klick"
@@ -46674,8 +46674,8 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.relaisSenden",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:745",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:745",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:749",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:749",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
       "art": "klick"
@@ -46685,7 +46685,7 @@
        "art": "glocke",
        "typ": "meldung du relais (porte sende)",
        "an": [],
-       "beleg": "src/modules/assistent/components/AssistentFrage.jsx:745"
+       "beleg": "src/modules/assistent/components/AssistentFrage.jsx:749"
       },
       {
        "art": "verlauf",
@@ -46734,8 +46734,8 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.gesteAusfuehren",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:766",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:766",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:770",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:770",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
       "art": "klick"
@@ -46794,8 +46794,8 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.auftragAnnehmen",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:781",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:781",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:785",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:785",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
       "art": "klick"
@@ -46829,8 +46829,8 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.auftragVerwerfen",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:795",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:795",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:799",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:799",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
       "art": "klick"
@@ -46880,8 +46880,8 @@
       "qm"
      ],
      "gesteId": "assistent.dauerauftragAnlegen",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:650",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:650",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:654",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:654",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
       "art": "klick"
@@ -46914,8 +46914,8 @@
       "qm"
      ],
      "gesteId": "assistent.dauerauftragStand",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:660",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:660",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:664",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:664",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
       "art": "klick"
@@ -46948,8 +46948,8 @@
       "qm"
      ],
      "gesteId": "assistent.dauerauftragGetan",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:598",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:598",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:602",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:602",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
       "art": "folge",
@@ -47048,8 +47048,8 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.rueckmeldungGeben",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:800",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:800",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:804",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:804",
      "rechtZeile": "supabase/migrations/20261112420500_josan_rueckmeldung.sql:81",
      "ausloeser": {
       "art": "klick"
@@ -47083,8 +47083,8 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.lernenZuruecksetzen",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:812",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:812",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:816",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:816",
      "rechtZeile": "supabase/migrations/20261112420500_josan_rueckmeldung.sql:81",
      "ausloeser": {
       "art": "klick"

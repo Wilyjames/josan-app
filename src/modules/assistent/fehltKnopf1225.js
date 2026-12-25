@@ -4,6 +4,7 @@
 //  Ein Knopf trägt den GANZEN Satz mit dem Wert darin. Jeder Satz wird vorher wie ein getippter gelesen (`lies`) : steht nur da, wenn die Karte damit
 //  weiterkommt. Hier wird nichts geschrieben ; nach dem Knopf kommt dieselbe Karte mit ihrem einen « Ja ».
 // ============================================================
+import { euroGesagt } from "../../lib/format.js";
 import { berlinTag, berlinTagPlus, anzeigeTag } from "../../lib/dates.js";
 import { woerterDerWelt } from "../../lib/assistent/faktenraum.js";
 
@@ -49,7 +50,7 @@ export function kandidaten(art, satz, b, { welt = null, jetzt = new Date() } = {
   if (art === "tag") return tageVor(heute).filter(([, , iso]) => wt(iso) !== 0 || !/werkstatt|tüv/iu.test(satz)).map(([t, w, iso]) => [t, [ein(w), ein(`am ${datum(iso)}`), ein(`ab ${datum(iso)}`)]]);
   if (art === "tagVorbei") return [["Heute", heute], ["Gestern", berlinTagPlus(heute, -1)], ...[2, 3, 4].map((n) => { const t = berlinTagPlus(heute, -n); return [`${WOCHENTAG[wt(t)]}, ${anzeigeTag(t).replace(/\.\d{4}$/u, ".")}`, t]; })].map(([t, iso]) => [t, [ein(`am ${datum(iso)}`), satz.replace(/\bstunden\b/iu, (x) => `${x} vom ${datum(iso)}`)]]);
   if (art === "zeitraum") return wochenVon(satz, heute).map(([t, w]) => [t, [ein(w), satz.replace(new RegExp(`\\s+(?:im\\s+|in\\s+)?(?:${MONATE.join("|")})(?![\\p{L}])`, "iu"), "") + ` ${w}`]]);
-  if (art === "betrag") return [100, 200, 300, 500].map((n) => [`${n} €`, [ein(`von ${n} Euro`), ein(`${n} Euro`)]]);
+  if (art === "betrag") return [100, 200, 300, 500].map((n) => [`${euroGesagt(n, true)}`, [ein(`von ${euroGesagt(n)}`), ein(`${euroGesagt(n)}`)]]);
   if (art === "monat") { const l = [0, -1, 1].map((n) => { const d = new Date(Date.UTC(+heute.slice(0, 4), +heute.slice(5, 7) - 1 + n, 1)); return `${MONATE[d.getUTCMonth()]} ${d.getUTCFullYear()}`; }); return l.map((x) => [x, [ein(`für ${x}`), ein(`im ${x}`), ein(`ab ${x}`)]]); }
   if (art === "uhrzeit") {
     const s = zeilenVon(b).filter(([k]) => k === "Schicht").map(([, w]) => txt(w))[0] || "", d = /\b\d{2}\.\d{2}\.\d{4}\b/u.exec(s), u = /(\d{2}):(\d{2})(?:\s*[–-]\s*(\d{2}:\d{2}))?/u.exec(s); if (!d || !u) return [];
@@ -75,7 +76,7 @@ export async function fehltKnoepfe(befehl, satz, { lies, welt = null, jetzt = ne
   let form = -1;   // die Satzform, die beim ersten Wert ging, zuerst
   for (const [text, saetze] of kandidaten(art, txt(satz), befehl, { welt, jetzt })) {
     if (sicher.length >= MAX || n >= PROBEN) break; let gut = 0;
-    for (const i of [...saetze.keys()].sort((x, y) => (y === form) - (x === form))) { n += 1; let r = 0; try { r = weiter(befehl, await lies(saetze[i]), art); } catch { r = 0; } if (r > gut) { gut = r; form = i; (r === 2 ? sicher : halb).push({ text, frage: saetze[i] }); } if (gut === 2) break; }
+    for (const i of [...saetze.keys()].sort((x, y) => (y === form) - (x === form))) { n += 1; let r; try { r = weiter(befehl, await lies(saetze[i]), art); } catch { r = 0; } if (r > gut) { gut = r; form = i; (r === 2 ? sicher : halb).push({ text, frage: saetze[i] }); } if (gut === 2) break; }
   }
   return (sicher.length ? sicher : halb.filter((x, i, a) => a.findIndex((y) => y.text === x.text) === i)).slice(0, MAX);
 }

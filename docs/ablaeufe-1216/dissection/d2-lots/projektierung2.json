@@ -871,14 +871,14 @@
   {
    "id": "projektierung.dossierSpeichern",
    "titre_de": "Projektierungs-Dossier speichern (Lesung, Korrektur, Optionen, Hinweise quittieren, zur Prüfung geben, Prüfung abschließen, Unterschrift, Zeichnungen)",
-   "fichier_ligne": "src/modules/projektierung/components/ProjektierungBereich.jsx:337",
+   "fichier_ligne": "src/modules/projektierung/components/ProjektierungBereich.jsx:346",
    "appels": [
-    "src/modules/projektierung/components/ProjektierungBereich.jsx:337"
+    "src/modules/projektierung/components/ProjektierungBereich.jsx:346"
    ],
    "autres_lieux": [
-    "src/modules/projektierung/components/ProjektierungBereich.jsx:328",
-    "src/modules/projektierung/components/ProjektierungBereich.jsx:493",
-    "src/modules/projektierung/components/ProjektierungBereich.jsx:397"
+    "src/modules/projektierung/components/ProjektierungBereich.jsx:337",
+    "src/modules/projektierung/components/ProjektierungBereich.jsx:503",
+    "src/modules/projektierung/components/ProjektierungBereich.jsx:407"
    ],
    "ecrit": [
     {
@@ -886,7 +886,7 @@
      "cible": "KV projektierung:dossier:<id> + Index (projektierungRepository.speichern)"
     }
    ],
-   "ecran": "ProjektierungBereich src/modules/projektierung/components/ProjektierungBereich.jsx:713 (Reiter Übersicht, Tabelle, Kontrolle, Prüfliste, Unterschriften, Lageplan)",
+   "ecran": "ProjektierungBereich src/modules/projektierung/components/ProjektierungBereich.jsx:723 (Reiter Übersicht, Tabelle, Kontrolle, Prüfliste, Unterschriften, Lageplan)",
    "bouton": "chaque saisie (Option, Korrektur, « Quittieren », « Zur Prüfung geben », « Prüfung abschließen », Unterschrift) — enregistrement à la suite (kette) sans bouton Speichern",
    "declencheur": "clic",
    "suivants": [
@@ -918,7 +918,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "nouveau Sicherungsplan PDF lu (siplaModell) ou saisie dans le dossier ouvert",
-    "erkannt": "src/modules/projektierung/components/ProjektierungBereich.jsx:448 (dateiLesen : lecture du PDF choisi, reprise de l'ancienne lecture du même numéro)",
+    "erkannt": "src/modules/projektierung/components/ProjektierungBereich.jsx:458 (dateiLesen : lecture du PDF choisi, reprise de l'ancienne lecture du même numéro)",
     "brancher": ""
    },
    "signal_aus": "Verlauf projektierung (src/modules/projektierung/repository.js:153) ; statut dossier.zustand dans le KV ; Erinnerung au gardien (src/modules/projektierung/components/SchichtProjektierung.jsx:245) au prochain rendu",
@@ -927,9 +927,9 @@
     "regel": {
      "akteur": "autopilot",
      "liest": [
-      "src/modules/projektierung/components/ProjektierungBereich.jsx:258 (ausgabeStatus : Hinweise offen)",
+      "src/modules/projektierung/components/ProjektierungBereich.jsx:260 (ausgabeStatus : Hinweise offen)",
       "src/modules/projektierung/dossier.js (zurPruefungGeben, Hinweise quittiert)",
-      "src/modules/projektierung/components/ProjektierungBereich.jsx:273 (regelwerkLesen : Hausregeln)"
+      "src/modules/projektierung/components/ProjektierungBereich.jsx:275 (regelwerkLesen : Hausregeln)"
      ],
      "schwelle": "Lesung ohne unklare Kästchen, alle Werte innerhalb der Hausregeln, keine offenen Hinweise (ausgabeStatus) → « Zur Prüfung geben » ; die Prüfung selbst bleibt Vier-Augen (planer_darf_nicht_pruefen)",
      "sichtbar": "Zustand « zur Prüfung » im Dossier + Verlauf projektierung + Erinnerung an den Prüfer",
@@ -944,7 +944,7 @@
     },
     "2": {
      "tut": "Bedarf aus dem Sicherungsplan gegen die Vorplanung im Zwilling-Panel (Schlüssel zwilling:modul_verhalten_1213)",
-     "pfad": "Regler ohne Wirkung (nur Schirm) — src/modules/projektierung/components/ProjektierungBereich.jsx:713 ProjektierungZwillingPanel, liest keine Stufe"
+     "pfad": "Regler ohne Wirkung (nur Schirm) — src/modules/projektierung/components/ProjektierungBereich.jsx:723 ProjektierungZwillingPanel, liest keine Stufe"
     },
     "3": {
      "tut": "Schritt nach einem Ja ausführen",
@@ -965,9 +965,9 @@
   {
    "id": "projektierung.dossierLoeschen",
    "titre_de": "Projektierungs-Dossier löschen (mit Grund)",
-   "fichier_ligne": "src/modules/projektierung/components/ProjektierungBereich.jsx:798",
+   "fichier_ligne": "src/modules/projektierung/components/ProjektierungBereich.jsx:808",
    "appels": [
-    "src/modules/projektierung/components/ProjektierungBereich.jsx:798"
+    "src/modules/projektierung/components/ProjektierungBereich.jsx:808"
    ],
    "autres_lieux": [],
    "ecrit": [
@@ -976,7 +976,7 @@
      "cible": "KV projektierung:dossier:<id> entfernt + Index (projektierungRepository.loeschen)"
     }
    ],
-   "ecran": "DossierListe src/modules/projektierung/components/ProjektierungBereich.jsx:793 (Übersicht ohne offenes Dossier)",
+   "ecran": "DossierListe src/modules/projektierung/components/ProjektierungBereich.jsx:803 (Übersicht ohne offenes Dossier)",
    "bouton": "« Löschen » + Grund",
    "declencheur": "clic",
    "suivants": [],
@@ -995,7 +995,7 @@
     },
     {
      "type": "toast",
-     "ou": "src/modules/projektierung/components/ProjektierungBereich.jsx:799",
+     "ou": "src/modules/projektierung/components/ProjektierungBereich.jsx:809",
      "quoi": "Refus (Stand veraltet, Grund fehlt)",
      "devrait": false
     }
@@ -1014,7 +1014,7 @@
      "akteur": "autopilot",
      "liest": [
       "src/modules/projektierung/dossier.js (vorgaenger, zustand)",
-      "src/modules/projektierung/components/ProjektierungBereich.jsx:261 (auflisten : Index mit Nummer, Zustand)"
+      "src/modules/projektierung/components/ProjektierungBereich.jsx:263 (auflisten : Index mit Nummer, Zustand)"
      ],
      "schwelle": "Dossier im Zustand entwurf, durch eine neuere Lesung derselben Sicherungsplan-Nummer ersetzt (neueLesungUebernehmen) und älter als 30 Tage",
      "sichtbar": "Eintrag im Verlauf mit Grund « durch neuere Lesung ersetzt »",
@@ -1050,12 +1050,12 @@
   {
    "id": "projektierung.hausregelnAendern",
    "titre_de": "Hausregeln der Projektierung ändern oder zurücksetzen (Regelwerk, Material-Vorgaben, KI-Hilfe)",
-   "fichier_ligne": "src/modules/projektierung/components/ProjektierungBereich.jsx:811",
+   "fichier_ligne": "src/modules/projektierung/components/ProjektierungBereich.jsx:821",
    "appels": [
-    "src/modules/projektierung/components/ProjektierungBereich.jsx:811",
-    "src/modules/projektierung/components/ProjektierungBereich.jsx:816",
-    "src/modules/projektierung/components/ProjektierungBereich.jsx:825",
-    "src/modules/projektierung/components/ProjektierungBereich.jsx:832"
+    "src/modules/projektierung/components/ProjektierungBereich.jsx:821",
+    "src/modules/projektierung/components/ProjektierungBereich.jsx:826",
+    "src/modules/projektierung/components/ProjektierungBereich.jsx:835",
+    "src/modules/projektierung/components/ProjektierungBereich.jsx:842"
    ],
    "autres_lieux": [],
    "ecrit": [
@@ -1064,7 +1064,7 @@
      "cible": "KV Regelwerk projektierung (projektierungRepository.regelwerkSpeichern / regelwerkZuruecksetzen, versionniert)"
     }
    ],
-   "ecran": "Reiter Hausregeln : RegelwerkEditor src/modules/projektierung/components/ProjektierungBereich.jsx:809, MaterialHausregeln src/modules/projektierung/components/ProjektierungBereich.jsx:822 (Schlüssel material_hausregeln), KiHilfeEinstellung src/modules/projektierung/components/ProjektierungBereich.jsx:830",
+   "ecran": "Reiter Hausregeln : RegelwerkEditor src/modules/projektierung/components/ProjektierungBereich.jsx:819, MaterialHausregeln src/modules/projektierung/components/ProjektierungBereich.jsx:832 (Schlüssel material_hausregeln), KiHilfeEinstellung src/modules/projektierung/components/ProjektierungBereich.jsx:840",
    "bouton": "« Speichern » (mit Grund) / « Zurücksetzen » / KI-Hilfe an-aus",
    "declencheur": "clic",
    "suivants": [],
@@ -1073,7 +1073,7 @@
     "master",
     "chefin"
    ],
-   "droit": "src/lib/roles.js:922 (DISPO_PLAN_SCHREIBT : master, chefin, einsatzleiter = standard de SCHREIB_BEREICHE.plan src/lib/roles.js:1096) ; porte src/modules/projektierung/repository.js:497 (torWache(\"plan\")) ; à l'écran darfAendern = Boolean(akteur) seulement (src/modules/projektierung/components/ProjektierungBereich.jsx:809)",
+   "droit": "src/lib/roles.js:922 (DISPO_PLAN_SCHREIBT : master, chefin, einsatzleiter = standard de SCHREIB_BEREICHE.plan src/lib/roles.js:1096) ; porte src/modules/projektierung/repository.js:497 (torWache(\"plan\")) ; à l'écran darfAendern = Boolean(akteur) seulement (src/modules/projektierung/components/ProjektierungBereich.jsx:819)",
    "signaux": [
     {
      "type": "verlauf",
@@ -1083,7 +1083,7 @@
     },
     {
      "type": "cloche",
-     "ou": "src/modules/projektierung/components/ProjektierungBereich.jsx:811",
+     "ou": "src/modules/projektierung/components/ProjektierungBereich.jsx:821",
      "quoi": "die planenden Personen, deren offene Akten das Urteil wechseln, werden nicht benachrichtigt",
      "devrait": true
     }
@@ -1101,7 +1101,7 @@
     "regel": {
      "akteur": "Regler",
      "liest": [
-      "src/modules/projektierung/components/ProjektierungBereich.jsx:273 (regelwerkLesen)",
+      "src/modules/projektierung/components/ProjektierungBereich.jsx:275 (regelwerkLesen)",
       "src/modules/projektierung/components/RegelwerkEditor.jsx (bornes par champ)"
      ],
      "schwelle": "aucune modification automatique : le jumeau ne propose une valeur que si la même correction manuelle d'un champ revient sur ≥ 3 dossiers ; bornes WERT_AUSSERHALB (repository.js:108)",
@@ -1138,9 +1138,9 @@
   {
    "id": "projektierung.wochenplanUebernehmen",
    "titre_de": "Projektierung in den Wochenplan übernehmen (Schichten-Angaben aus dem Plan)",
-   "fichier_ligne": "src/modules/projektierung/components/ProjektierungBereich.jsx:511",
+   "fichier_ligne": "src/modules/projektierung/components/ProjektierungBereich.jsx:521",
    "appels": [
-    "src/modules/projektierung/components/ProjektierungBereich.jsx:511"
+    "src/modules/projektierung/components/ProjektierungBereich.jsx:521"
    ],
    "autres_lieux": [],
    "ecrit": [
@@ -1149,7 +1149,7 @@
      "cible": "state:weeks (updateWeek, wochenplanMutator)"
     }
    ],
-   "ecran": "WochenplanAbschnitt via src/modules/projektierung/components/ProjektierungBereich.jsx:668 (onWochenplan)",
+   "ecran": "WochenplanAbschnitt via src/modules/projektierung/components/ProjektierungBereich.jsx:678 (onWochenplan)",
    "bouton": "« In den Wochenplan übernehmen »",
    "declencheur": "clic",
    "suivants": [
@@ -1164,13 +1164,13 @@
    "signaux": [
     {
      "type": "toast",
-     "ou": "src/modules/projektierung/components/ProjektierungBereich.jsx:512",
+     "ou": "src/modules/projektierung/components/ProjektierungBereich.jsx:522",
      "quoi": "In den Wochenplan übernommen.",
      "devrait": false
     },
     {
      "type": "cloche",
-     "ou": "src/modules/projektierung/components/ProjektierungBereich.jsx:511",
+     "ou": "src/modules/projektierung/components/ProjektierungBereich.jsx:521",
      "quoi": "die Teamleiter/Mitarbeiter der geänderten Schichten werden durch diese Geste nicht benachrichtigt",
      "devrait": true
     }
@@ -1189,7 +1189,7 @@
      "akteur": "autopilot",
      "liest": [
       "src/modules/projektierung/components/WochenplanAbschnitt.jsx (patch des wochen)",
-      "src/modules/projektierung/components/ProjektierungBereich.jsx:511 (wochenplanMutator)"
+      "src/modules/projektierung/components/ProjektierungBereich.jsx:521 (wochenplanMutator)"
      ],
      "schwelle": "dossier geprueft, plan valable pour les jours visés, aucune Schicht déjà renseignée autrement (bericht vide de conflit)",
      "sichtbar": "Schichten marquées « aus Projektierung » + Verlauf plan",
@@ -1225,9 +1225,9 @@
   {
    "id": "projektierung.lagerMelden",
    "titre_de": "Materialbedarf des Dossiers in die Schichten des Wochenplans schreiben",
-   "fichier_ligne": "src/modules/projektierung/components/ProjektierungBereich.jsx:591",
+   "fichier_ligne": "src/modules/projektierung/components/ProjektierungBereich.jsx:601",
    "appels": [
-    "src/modules/projektierung/components/ProjektierungBereich.jsx:591"
+    "src/modules/projektierung/components/ProjektierungBereich.jsx:601"
    ],
    "autres_lieux": [],
    "ecrit": [
@@ -1245,17 +1245,17 @@
     "master",
     "chefin"
    ],
-   "droit": "src/lib/roles.js:922 (DISPO_PLAN_SCHREIBT, standard de SCHREIB_BEREICHE.plan src/lib/roles.js:1096) ; updateWeek de la coque (src/legacy/App.jsx:6018 passe props.updateWeek) ; écran darfMelden src/modules/projektierung/components/ProjektierungBereich.jsx:604",
+   "droit": "src/lib/roles.js:922 (DISPO_PLAN_SCHREIBT, standard de SCHREIB_BEREICHE.plan src/lib/roles.js:1096) ; updateWeek de la coque (src/legacy/App.jsx:6018 passe props.updateWeek) ; écran darfMelden src/modules/projektierung/components/ProjektierungBereich.jsx:614",
    "signaux": [
     {
      "type": "toast",
-     "ou": "src/modules/projektierung/components/ProjektierungBereich.jsx:594",
+     "ou": "src/modules/projektierung/components/ProjektierungBereich.jsx:604",
      "quoi": "Der Materialbedarf steht in den Schichten des Wochenplans.",
      "devrait": false
     },
     {
      "type": "cloche",
-     "ou": "src/modules/projektierung/components/ProjektierungBereich.jsx:591",
+     "ou": "src/modules/projektierung/components/ProjektierungBereich.jsx:601",
      "quoi": "das Profil material (Lager) wird nicht benachrichtigt: der Bedarf ist nur in den Schichten zu sehen",
      "devrait": true
     }
@@ -1274,7 +1274,7 @@
      "akteur": "autopilot",
      "liest": [
       "src/modules/projektierung/kalkulation.js (Bedarf)",
-      "src/modules/projektierung/components/ProjektierungBereich.jsx:579 (lignes par semaine)"
+      "src/modules/projektierung/components/ProjektierungBereich.jsx:589 (lignes par semaine)"
      ],
      "schwelle": "dossier geprueft, Schichten du plan présentes, ligne de matériel pas encore dans blocks[].mat (même article)",
      "sichtbar": "lignes de matériel marquées dans la Schicht + cloche au profil material",
@@ -1470,15 +1470,15 @@
   {
    "id": "projektierung.lageplanSeiteBehalten",
    "titre_de": "Lageplan-Seite mit der Projektierung speichern oder entfernen",
-   "fichier_ligne": "src/modules/projektierung/components/ProjektierungBereich.jsx:367",
+   "fichier_ligne": "src/modules/projektierung/components/ProjektierungBereich.jsx:377",
    "appels": [
-    "src/modules/projektierung/components/ProjektierungBereich.jsx:337"
+    "src/modules/projektierung/components/ProjektierungBereich.jsx:346"
    ],
    "autres_lieux": [
-    "src/modules/projektierung/components/ProjektierungBereich.jsx:372",
-    "src/modules/projektierung/components/ProjektierungBereich.jsx:379",
+    "src/modules/projektierung/components/ProjektierungBereich.jsx:382",
+    "src/modules/projektierung/components/ProjektierungBereich.jsx:389",
     "src/modules/projektierung/lageplanAblage.js:116",
-    "src/modules/projektierung/components/ProjektierungBereich.jsx:387"
+    "src/modules/projektierung/components/ProjektierungBereich.jsx:397"
    ],
    "ecrit": [
     {
@@ -1505,7 +1505,7 @@
    "signaux": [
     {
      "type": "toast",
-     "ou": "src/modules/projektierung/components/ProjektierungBereich.jsx:380",
+     "ou": "src/modules/projektierung/components/ProjektierungBereich.jsx:390",
      "quoi": "Die Lageplan-Seite ist mit der Projektierung gespeichert.",
      "devrait": false
     }
@@ -1561,7 +1561,7 @@
   {
    "id": "projektierung.tech.indexNeuAufbauen",
    "appels": [
-    "src/modules/projektierung/components/ProjektierungBereich.jsx:802"
+    "src/modules/projektierung/components/ProjektierungBereich.jsx:812"
    ],
    "raison": "Reconstruction de l'index des dossiers à partir des dossiers stockés (réparation dérivée, sans valeur métier propre) — bouton « Index neu aufbauen »"
   },
@@ -1576,43 +1576,43 @@
  "lectures": [
   {
    "appels": [
-    "src/modules/projektierung/components/ProjektierungBereich.jsx:261"
+    "src/modules/projektierung/components/ProjektierungBereich.jsx:263"
    ],
    "raison": "auflisten : lecture de l'index des dossiers"
   },
   {
    "appels": [
-    "src/modules/projektierung/components/ProjektierungBereich.jsx:273"
+    "src/modules/projektierung/components/ProjektierungBereich.jsx:275"
    ],
    "raison": "auflisten + regelwerkLesen au montage"
   },
   {
    "appels": [
-    "src/modules/projektierung/components/ProjektierungBereich.jsx:281"
+    "src/modules/projektierung/components/ProjektierungBereich.jsx:283"
    ],
    "raison": "laden du dossier demandé par un lien (sprung) ou retenu"
   },
   {
    "appels": [
-    "src/modules/projektierung/components/ProjektierungBereich.jsx:357"
+    "src/modules/projektierung/components/ProjektierungBereich.jsx:367"
    ],
    "raison": "laden à l'ouverture d'un dossier"
   },
   {
    "appels": [
-    "src/modules/projektierung/components/ProjektierungBereich.jsx:462"
+    "src/modules/projektierung/components/ProjektierungBereich.jsx:472"
    ],
    "raison": "laden de l'ancienne lecture du même numéro (reprise)"
   },
   {
    "appels": [
-    "src/modules/projektierung/components/ProjektierungBereich.jsx:523"
+    "src/modules/projektierung/components/ProjektierungBereich.jsx:533"
    ],
    "raison": "laden du vorgaenger pour la comparaison"
   },
   {
    "appels": [
-    "src/modules/projektierung/components/ProjektierungBereich.jsx:795"
+    "src/modules/projektierung/components/ProjektierungBereich.jsx:805"
    ],
    "raison": "laden pour « Duplizieren » (Vorlage)"
   },
@@ -1624,13 +1624,13 @@
   },
   {
    "appels": [
-    "src/modules/projektierung/components/ProjektierungBereich.jsx:303"
+    "src/modules/projektierung/components/ProjektierungBereich.jsx:305"
    ],
    "raison": "regelwerkLesen : relecture des Hausregeln après une panne"
   },
   {
    "appels": [
-    "src/modules/projektierung/components/ProjektierungBereich.jsx:460"
+    "src/modules/projektierung/components/ProjektierungBereich.jsx:470"
    ],
    "raison": "auflisten : liste relue avant de créer un dossier, contre le doublon"
   }
@@ -1657,7 +1657,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "PDF du Sicherungsplan (Vordruck 132.0118V10) choisi",
-    "erkannt": "src/modules/projektierung/components/ProjektierungBereich.jsx:448",
+    "erkannt": "src/modules/projektierung/components/ProjektierungBereich.jsx:458",
     "brancher": "réception automatique du PDF (mail/BzS) non branchée : le fichier se choisit à la main"
    },
    "endSignal": {
@@ -1705,7 +1705,7 @@
    },
    "endSignal": {
     "was": "dossier geprueft puis document au registre",
-    "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:574",
+    "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:584",
     "soll": "cloche au planificateur et au chantier : « Dossier geprüft und abgelegt »"
    },
    "weiter_ausloesung": [
@@ -1803,12 +1803,12 @@
    "weiter_ausloesung": [
     {
      "ablauf": "D2.projektierung.planLesen",
-     "wie": "rien (la cloche ouvre le dossier par sprungNehmen src/modules/projektierung/components/ProjektierungBereich.jsx:276)",
+     "wie": "rien (la cloche ouvre le dossier par sprungNehmen src/modules/projektierung/components/ProjektierungBereich.jsx:278)",
      "brancher": "nouvelle lecture proposée quand le plan läuft ab"
     },
     {
      "ablauf": "D2.projektierung.pruefung",
-     "wie": "rien (la cloche ouvre le dossier par sprungNehmen src/modules/projektierung/components/ProjektierungBereich.jsx:276)",
+     "wie": "rien (la cloche ouvre le dossier par sprungNehmen src/modules/projektierung/components/ProjektierungBereich.jsx:278)",
      "brancher": ""
     }
    ],
@@ -1868,8 +1868,8 @@
   "Le Lageplan d'avant (lageplanVorher/, gelé) reste actif quand la clé projektierung:lageplan_haus_1117 est éteinte : deux écrans du même geste."
  ],
  "bugs": [
-  "src/modules/projektierung/components/ProjektierungBereich.jsx:591 — lagerMelden pousse les lignes de matériel sans dédoublonnage : un second clic double le Bedarf dans la Schicht.",
-  "src/modules/projektierung/components/ProjektierungBereich.jsx:387 — « Gespeicherte Seite entfernen » ne retire que le renvoi ; le fichier pj-lageplan-<id> reste au magasin, et loeschen (l.716) ne le retire pas non plus."
+  "src/modules/projektierung/components/ProjektierungBereich.jsx:601 — lagerMelden pousse les lignes de matériel sans dédoublonnage : un second clic double le Bedarf dans la Schicht.",
+  "src/modules/projektierung/components/ProjektierungBereich.jsx:397 — « Gespeicherte Seite entfernen » ne retire que le renvoi ; le fichier pj-lageplan-<id> reste au magasin, et loeschen (l.716) ne le retire pas non plus."
  ],
  "regler_ohne_wirkung": [
   {
@@ -1892,7 +1892,7 @@
    "brancher": "lire zwilling_autonomie_stufe('projekte') dans un Wächter de projektierung et exécuter les règles ci-dessus aux niveaux 3–4"
   },
   {
-   "wo": "src/modules/projektierung/components/ProjektierungBereich.jsx:713",
+   "wo": "src/modules/projektierung/components/ProjektierungBereich.jsx:723",
    "fall": "nur Schirm",
    "betrifft": [
     "projektierung.dossierSpeichern"
@@ -1927,7 +1927,7 @@
   },
   {
    "was": "Un exemple (istBeispiel) ne va jamais au registre ni au Wochenplan",
-   "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:572"
+   "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:582"
   },
   {
    "was": "Cloches dédoublonnées par signature (tor.lauf sollSignatur)",
@@ -1935,7 +1935,7 @@
   }
  ],
  "stufen_befunde": [
-  "Aucun fichier de src/modules/projektierung ne lit le niveau « projekte » (git grep autonomie/autopilot : 0) ; seuls ProjektierungZwillingPanel (src/modules/projektierung/components/ProjektierungBereich.jsx:713, nur Schirm) et useSinnMelden('projektierung_besetzung') (src/modules/projektierung/components/SchichtProjektierung.jsx:223, clé zwilling:alle_sinne_1213) touchent le jumeau.",
+  "Aucun fichier de src/modules/projektierung ne lit le niveau « projekte » (git grep autonomie/autopilot : 0) ; seuls ProjektierungZwillingPanel (src/modules/projektierung/components/ProjektierungBereich.jsx:723, nur Schirm) et useSinnMelden('projektierung_besetzung') (src/modules/projektierung/components/SchichtProjektierung.jsx:223, clé zwilling:alle_sinne_1213) touchent le jumeau.",
   "Le niveau 1 réel du domaine pour la projektierung est la cloche du gardien côté navigateur (src/modules/projektierung/components/SchichtProjektierung.jsx:245), adressée aux profils plan (einsatzleiter) ou au compte Prüfer nommé, pas au projektmanager comme le dit la référence."
  ]
 }

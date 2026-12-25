@@ -3,11 +3,23 @@ import { dossierLesen } from "../../lib/zwilling/dossierSpeicher1225.js";
 import { werJetzt } from "../../lib/zwilling/loesen/ausfuehren.js";
 import { dossierAn } from "../planspielFassung/direkt/dossierSchalter.js";
 import { flaecheVon, hoeheSetzen } from "../zwillingNeu/mein/rollen.js";
-import { HIER } from "./daten/smartDossier.js";
+import { ausDerStadt, erledigtLesen, schluessel } from "../../components/loesen/erledigt.js";
+import { HIER, nachDruck, schrittKey } from "./daten/smartDossier.js";
 
 const FRIST = 6000, RUHE = 700, GESTEN = ["wheel", "touchstart", "pointerdown", "keydown"];
 /** Das Dossier, mit dem diese Person von Smart in die Stadt gegangen ist ; ein anderes, ein fremdes oder keines : null. */
 export function mitgebracht() { const d = dossierAn() ? dossierLesen(werJetzt()) : null; return d && d.zurueck && d.zurueck.view === HIER.view && d.zurueck.reiter === HIER.reiter ? d : null; }
+
+const ortVon = (x) => schluessel(x.loesen.ursache, x.loesen.dinge, werJetzt()), BLEIBT = 3; let gemerkt = [];
+/** Die Quelle, nachgelesen, sagt : das Problem steht noch da. */
+export const wiederOffen = (x) => { const r = x.loesen && erledigtLesen(ortVon(x)); return !!r && !!r.beweis && r.beweis.stand === "offen"; };
+/** Nur ein Teil gelöst : er heißt nach seinen eigenen Sachen, nicht « 3 Schichten … ». */
+const teilName = (d, dinge) => (dinge.length < d.dinge.length && dinge.every((x) => x.name) ? [...new Set(dinge.map((x) => x.name))].join(", ") : "");
+/** In der Stadt gedrückt und zurück : je Druck ein Schritt, der hier schon getan ist. Nur ein Teil gelöst : genau dieser Teil. → [Schritt] | [] */
+export function inDerStadtGetan(d = mitgebracht()) { const id = d && d.zurueck.filter.schritt; return id ? ausDerStadt(d.id).map(({ ursache, dinge, stand }) => ({ x: { id, titel: teilName(d, dinge) || d.titel, ort: d.ort, loesen: { ursache, dinge, eigen: true } }, stand })).filter(({ x }) => erledigtLesen(ortVon(x)) && !wiederOffen(x)).flatMap(({ x, stand }) => nachDruck([], x, stand)) : []; }
+/** Weg und wieder da (die Stadt, eine andere Seite) : was heute hier geregelt wurde, steht noch mit seinem Ergebnis da, die letzten BLEIBT. */
+export const getanMerken = (l) => { gemerkt = l; };
+export function schonGetan(d) { const stadt = inDerStadtGetan(d), da = new Set(stadt.map(schrittKey)); return [...gemerkt.filter((x) => !da.has(schrittKey(x)) && erledigtLesen(ortVon(x)) && !wiederOffen(x)), ...stadt].slice(-BLEIBT); }
 
 const smart = () => (typeof document === "undefined" ? null : document.querySelector('[data-anker="wily.smart"]'));
 export const hoeheVon = (el = smart()) => { const f = flaecheVon(el); return f ? Math.max(0, Math.round(f.scrollTop)) : 0; };

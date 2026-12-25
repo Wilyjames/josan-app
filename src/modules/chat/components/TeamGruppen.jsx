@@ -9,7 +9,7 @@
 //  nurLesen (Nur-Ansicht) : on lit, on n'écrit, ne confirme ni ne verwaltet rien.
 // ============================================================
 import { useCallback, useEffect, useRef, useState } from "react";
-import BildZuschnitt from "../../gemeinsam/BildZuschnitt.jsx";   // KOMM-12 : recadrer, fond blanc
+import { useChatDiktat } from "../diktat/useChatDiktat.js"; import { ChatDiktatKnopf, ChatDiktatZeile } from "../diktat/ChatDiktat.jsx"; import BildZuschnitt from "../../gemeinsam/BildZuschnitt.jsx";   // KOMM-12 : recadrer, fond blanc
 import { GRUPPEN_TYPEN, gruppenTypLabel, gruppenName, gruppenText, gruppenKuerzel, neueGruppenNachrichtId,
   bestaetigungZustand, darfBestaetigungVerlangen, bildGueltig, gruppenServer } from "../gruppen.js";
 import { useWiederLesen, nurNeueste } from "../wiederLesen.js";   // rev-chat K3 : le fil ouvert se relit (30 s, retour sur l'onglet)
@@ -76,7 +76,7 @@ function Fenster({ titel, onZu, children, anker, klasse = "" }) {
 
 function GruppeFenster({ id, server, tt, toast, nurLesen, onZu }) {
   const [g, setG] = useState(null);
-  const [txt, setTxt] = useState("");
+  const [txt, setTxt] = useState(""); const diktFeld = useRef(null); const dikt = useChatDiktat({ setText: setTxt, feld: () => diktFeld.current, faden: id });
   const [mitBest, setMitBest] = useState(false);
   const [laeuft, setLaeuft] = useState(false);
   const [verwalten, setVerwalten] = useState(false);
@@ -128,10 +128,10 @@ function GruppeFenster({ id, server, tt, toast, nurLesen, onZu }) {
         })}
       </div>
       {!nurLesen && <div className="tg-eingabe">
-        <textarea className="inp tg-ta" rows={2} value={txt} maxLength={4000} data-anker="team.gruppe.text"
+        <ChatDiktatZeile d={dikt} text={txt} /><textarea ref={diktFeld} className="inp tg-ta" rows={2} value={txt} maxLength={4000} data-anker="team.gruppe.text"
           placeholder={tt("Nachricht an die Gruppe …")} onChange={(e) => setTxt(e.target.value)}
           onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); senden(); } }} />
-        <div className="tg-eingabe-z">
+        <div className="tg-eingabe-z"><ChatDiktatKnopf d={dikt} klasse="btn-ghost sm" zu={laeuft} />
           {darfBestaetigungVerlangen(g) && <label className="tg-check"><input type="checkbox" checked={mitBest} onChange={(e) => setMitBest(e.target.checked)} data-anker="team.gruppe.mitbest" />{tt("Mit Lesebestätigung")}</label>}
           <button type="button" className="btn-prim tg-senden" disabled={!gruppenText(txt) || laeuft} title={!gruppenText(txt) ? tt("Zuerst einen Text schreiben") : undefined} onClick={senden} data-anker="team.gruppe.senden">{tt("Senden")}</button>
         </div>

@@ -145,8 +145,8 @@
   .zp.zp.zp .zp-drei:not(:has(> .zp-plan > :nth-child(7))):not(:has(> .zp-plan > :last-child:nth-child(-n + 5))) > .zp-plan { display: grid; grid-row: span 6; grid-template-rows: subgrid; align-content: start; }
 }
 @media screen and (max-width: 640px) {
-  /* Au téléphone, les autres chemins ont la largeur du bouton principal, pas trois largeurs. */
-  .loes .loes-haupt > button.loes-weg:not(#_) { flex: 1 1 100%; justify-content: center; text-align: center; }
+  /* Au téléphone, les autres chemins ont la largeur du bouton principal, pas trois largeurs. Dans le volet de Wily ce sont de simples mots : ils restent à gauche. */
+  .loes:not(.wpl-dos *) .loes-haupt > button.loes-weg:not(#_) { flex: 1 1 100%; justify-content: center; text-align: center; }
 }
 @media screen and (max-width: 640px) {
   /* « Wily denkt mit » : un filet égal, pas de barre de couleur à gauche. */
@@ -176,3 +176,15 @@
 /* Mein digitaler Zwilling : pas de barre rouge à gauche d'une ligne ; la date en rouge dit déjà l'urgence. */
 .zn .zn-zeile:not(#_)::before { display: none; }
 @media screen and (max-width: 640px) { .zn .zn-mehr .zn-zeile:not(#_) { padding-inline: 12px; } }
+@media screen and (max-width: 1020px) {
+  /* Téléphone et tablette : pas de barre de couleur à gauche ; le chiffre, le mot ou le point disent déjà l'urgence. */
+  .shell .content .zvh .zvh-zahl:not(#_), .shell .content .zvh .zvh-z:not(#_) { border-inline-start: 0; }
+  .shell .content .nk-d.nk-d:not(#_) { border-left: 1px solid var(--linie); }
+  .shell .content .qmu .qmu-f.qmu-f:not(#_) { border-inline-start: 0; padding-inline-start: 18px; background: none; }
+  /* Le geste d'une ligne du Zwilling : la même forme qu'au bureau, 44 px pour le doigt. */
+  .shell .content .zvh .zvh-fn-k:not(#_) { min-height: 44px; padding: 0 14px; border: 1px solid var(--linie); border-radius: 8px; background: var(--flaeche); color: var(--tinte); font-size: var(--fs-md); font-weight: 600; }
+}
+/* Un bouton sur sa propre ligne : « Begründung » dessous commence au même bord que lui. */
+.shell .content .zvh .zvh-fn-b ~ .zvh-warum-zeile:not(#_) { margin-inline-start: 0; }
+/* QM-Übersicht : les trois cartes ont le même filet tout autour ; le numéro et le titre disent la phase. */
+.shell .content .qmu .qmu-phase:not(#_) { border-top: 1px solid var(--linie); }
