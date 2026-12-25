@@ -37972,7 +37972,7 @@
      "porte": "verwaltungRepository.psaBestellungSpeichern",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3212",
+     "zeile": "src/modules/verwaltung/repository.js:3204",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "psa_bestellung_angelegt",
@@ -38176,7 +38176,7 @@
      "porte": "verwaltungRepository.psaBestellungSpeichern",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3208",
+     "zeile": "src/modules/verwaltung/repository.js:3204",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {

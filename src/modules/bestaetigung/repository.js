@@ -44,7 +44,7 @@ import { ficheSchluessel, ficheNameVon, ficheFelder } from "./zellnameFiche.js";
 import { logEreignis, ohneWarten, verlaufAkteur } from "../../lib/verlauf.js"; import { istSchrittBestaetigung } from "../zeitbefund/istSchritte.js";
 import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js"; import { nurAblehnungenBehalten } from "./zuruecknehmenRefus.js";   // n°181 (M8 nuit 21.11) : sous clé AUS, la reprise garde les refus
 // 05.09.2026 — S99 : la phrase de refus se traduit AU MOMENT DU THROW.
-import { tt } from "../../i18n.js"; import { nachLadefenster } from "../../lib/sentinelle.js"; import { glockenErledigt } from "../notifications/erledigtSieben1223.js";   // AUD-D19-G1-004
+import { tt } from "../../i18n.js"; import { nachLadefenster } from "../../lib/sentinelle.js"; import { nurVorschlagAn } from "../../lib/vernetzung/nurVorschlag1225.js"; import { glockenErledigt } from "../notifications/erledigtSieben1223.js";   // AUD-D19-G1-004
 import { ausfallRepoAnmelden } from "../zwillingZustand/ausfall.js";   // rouge-t3 (13.12) : sans effet au chargement
 
 /** Trace best-effort (Bloc 2, mission 48) : une confirmation/refus DOIT
@@ -988,9 +988,10 @@ const _rueckRepositoryRoh = {
    *  recréé — et une entrée déjà repassée pendeln ne redéclenche pas (seul le
    *  vert bascule). N'écrit RIEN sans conflit neuf (pas de boucle de rendu).
    *    istAbwesend(name, maId, isoTag) → raison | falsy · maId(name) → id */
-  async abwesenheitAbgleichen({ week, istAbwesend, maId, jetzt = new Date() }) {
+  /* Z4 25.12. (ordre du Chef : le plan ne change jamais tout seul), clé planung:nur_einsatzleitung_1225 : sans `nur` (l'écran qui s'ouvre), rien ne s'écrit ; lib/vernetzung/wirkung/abwesendMitJa1225.js en fait un ordre, son Ja passe `nur`. `nurLesen` : les conflits, sans écrire. */ async abwesenheitAbgleichen({ week, istAbwesend, maId, jetzt = new Date(), nur = null, nurLesen = false }) {
     if (!week || !week.tag || typeof istAbwesend !== "function")
-      return { faelle: [], notifs: [] };
+      return { faelle: [], notifs: [], ...(nurLesen ? { konflikte: [] } : {}) };
+    if (!nur && !nurLesen && nurVorschlagAn()) return { faelle: [], notifs: [] };
     // AUD-D19-G1-004 (04.11.2026) : le rapprochement automatique écrivait
     // state:conf2 et state:planungsfaelle AVANT tout geste (l'écran le lance en
     // s'ouvrant). Il attend le premier geste ou la fin du chargement, PUIS lit :
@@ -1005,16 +1006,16 @@ const _rueckRepositoryRoh = {
     // ne fabrique pas un changement de paie dans le doute).
     // M3.perf-plan (11.11) : le filtre « mois clos » ne fait qu'ENLEVER des conflits. Sans candidat même
     // mois ouverts, rien à basculer : on ne relit pas state:monatsabschluss (GET + eigen_lesen à chaque ouverture du Wochenplan Dispo).
-    if (!abwesenheitsKonflikte(week, statusMap, istAbwesend, maId, { geschlossen: () => false }).length) return { faelle: [], notifs: [] };
+    if (!abwesenheitsKonflikte(week, statusMap, istAbwesend, maId, { geschlossen: () => false }).length) return { faelle: [], notifs: [], ...(nurLesen ? { konflikte: [] } : {}) };
     let abschluss = null;
     try { abschluss = await sGet("state:monatsabschluss", {}); } catch { abschluss = null; }
     const geschlossen = (monat) => !abschluss || typeof abschluss !== "object"
       || ((abschluss[monat] || {}).status === "geschlossen");
     // lohn:krank_tag_antwort_1224 : une Schicht qui porte la réponse « a travaillé » ou « parti malade » n'est plus un conflit ; la rendre « noch unsicher » lui ôterait ses heures. Réponses pas lues : rien n'est touché.
     let beantwortet = null;
-    if (krankTagAn()) try { beantwortet = krankTagBeantwortet(await sGet("state:durchfuehrung", {}), week.tag); } catch { return { faelle: [], notifs: [] }; } try { const m = await import("../lohn/abwesendSofort1224.js"); if (m.abwesendSofortAn()) { const vor = beantwortet, [durchfuehrung, ist] = await Promise.all([sGet("state:durchfuehrung", {}), sGet("state:ist", {})]); beantwortet = (e) => !!(vor && vor(e)) || m.arbeitBelegt(e, week.tag, { durchfuehrung, ist }); } } catch { return { faelle: [], notifs: [] }; }   // lohn:abwesend_sofort_1224 : belegte Arbeit bleibt bezahlt
-    const konflikte = abwesenheitsKonflikte(week, statusMap, istAbwesend, maId, { geschlossen, beantwortet });
-    if (!konflikte.length) return { faelle: [], notifs: [] };
+    if (krankTagAn()) try { beantwortet = krankTagBeantwortet(await sGet("state:durchfuehrung", {}), week.tag); } catch { return { faelle: [], notifs: [], ...(nurLesen ? { konflikte: [] } : {}) }; } try { const m = await import("../lohn/abwesendSofort1224.js"); if (m.abwesendSofortAn()) { const vor = beantwortet, [durchfuehrung, ist] = await Promise.all([sGet("state:durchfuehrung", {}), sGet("state:ist", {})]); beantwortet = (e) => !!(vor && vor(e)) || m.arbeitBelegt(e, week.tag, { durchfuehrung, ist }); } } catch { return { faelle: [], notifs: [], ...(nurLesen ? { konflikte: [] } : {}) }; }   // lohn:abwesend_sofort_1224 : belegte Arbeit bleibt bezahlt
+    const alleKonflikte = abwesenheitsKonflikte(week, statusMap, istAbwesend, maId, { geschlossen, beantwortet }), konflikte = nur ? [] : alleKonflikte; if (nur) for (const k of alleKonflikte) if (await nur(k)) konflikte.push(k);
+    if (!konflikte.length || nurLesen) return { faelle: [], notifs: [], ...(nurLesen ? { konflikte } : {}) };
     // dédup sur les fälle « abwesenheit » ENCORE ouverts (un conflit re-jugé
     // après clôture peut légitimement re-remonter).
     const offen = new Set((bestand || [])
@@ -1024,7 +1025,7 @@ const _rueckRepositoryRoh = {
     const neuConf2 = { ...conf2 };
     const neueFaelle = [];
     const notifs = [];
-    const geschrieben = new Set();   // P3 P48 : les statuts réellement écrits, pour la trace
+    const vorher = []; const geschrieben = new Set();   // P3 P48 : les statuts réellement écrits, pour la trace
     for (const k of konflikte) {
       const dk = `${k.tag}|${k.name}|${k.schichtKey}`;
       if (offen.has(dk)) continue;
@@ -1051,7 +1052,7 @@ const _rueckRepositoryRoh = {
       //  `abwesenheit:kollision_zukunft_abgelehnt` ; « pendeln » partout ailleurs, et
       //  partout sous AUS. Le fall, la cloche et la trace disent le MÊME mot que l'entrée.
       const st48 = abwesenheitStatusFuer(k, jetzt);
-      geschrieben.add(st48);
+      geschrieben.add(st48); vorher.push({ k: wk, schichtKey: k.schichtKey, alt: basis[k.schichtKey] || null, ts });
       neuConf2[wk] = { ...alt, ...(nr ? nameFuerEintrag(wk, k.tag, k.name) : {}), ts, schichten: { ...basis,
         [k.schichtKey]: { st: st48, ts, quelle: "app", grund: abwesenheitGrundFuer(k, st48) } } };
       neueFaelle.push({
@@ -1090,7 +1091,7 @@ const _rueckRepositoryRoh = {
       queryClient.invalidateQueries({ queryKey: ["bestaetigung", week.tag] });
       queryClient.invalidateQueries({ queryKey: ["unbestaetigt", week.tag] });
     } catch { /* hors React */ }
-    return { faelle: neueFaelle, notifs };
+    return { faelle: neueFaelle, notifs, ...(nur ? { vorher } : {}) };
   },
 };
 // Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin

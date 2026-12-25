@@ -3,11 +3,11 @@
 import { alsBefehl } from "../../lib/assistent/hoeflich1224.js"; import { katalogOrdre, katalogSchirm } from "../../lib/assistent/katalogOrdre1224.js"; import { schriftlich } from "../../lib/assistent/gesprochen.js";
 import { frageStellen, woerterDerWelt } from "../../lib/assistent/faktenraum.js"; import { nurFrage } from "../../lib/assistent/wissen/planbar1224.js"; import { auftragAusSatz } from "../../lib/assistent/auftragAusSatz.js";
 import { vollBefehl, auftragVorWissen } from "../../lib/assistent/wissen/vollHandeln.js"; import { bueroAuftraegeAn, BUERO_ZUSATZ } from "../../lib/assistent/auftragKatalog.js"; import { fragenTuerLaden } from "../../lib/assistent/wissen/fragen/tuer.js";
-import { bueroBefehl, planFrage } from "../../modules/assistent/handelnBuero.js"; import { dauerBefehl, dauerFrage, wacheBefehl } from "../../modules/assistent/handelnKonto.js"; import { empfaengerBefehl, satzDeutsch } from "../../modules/assistent/handelnEmpfaenger.js";
+import { bueroBefehl, katalogBefehl, bueroLesen, planFrage } from "../../modules/assistent/handelnBuero.js"; import { dauerBefehl, dauerFrage, wacheBefehl } from "../../modules/assistent/handelnKonto.js"; import { empfaengerBefehl, empfaengerLesen, satzDeutsch } from "../../modules/assistent/handelnEmpfaenger.js";
 import { unterwegs } from "../../modules/assistent/unterwegs.js"; import { antragArtenAn } from "../../modules/assistent/handeln.js"; import { briefKopf } from "../../modules/assistent/fadenRegeln.js"; import { maFrageArt } from "../../modules/assistent/maHeute.js";
 import { gegenprobe, trainiertAn, trainiertLaden, trainiertLesen, namenlos } from "../../modules/assistent/trainiert1225.js"; import { notfallStufe } from "../../modules/assistent/notfall1225.js"; import { zweiBitten } from "../../modules/assistent/voll1224/zweiAuftraege1225.js";
 import { zwillingFragt } from "../../modules/planspielFassung/josan/kopf.js"; import { offenMerken } from "../../modules/maHeute/offenMerken1224.js"; import { kiOffen } from "../../modules/assistent/kiFluss.js";
-import { welt as frageWelt, JETZT } from "../../lib/assistent/wissen/fragen/__tests__/welt.js"; import { mitMaterial } from "../../lib/assistent/wissen/fragen/__tests__/welt-material.js"; import { PROD } from "../josan-handeln-1223/browser/prod-karte.js";
+import { welt as frageWelt, JETZT } from "../../lib/assistent/wissen/fragen/__tests__/welt.js"; import { mitMaterial } from "../../lib/assistent/wissen/fragen/__tests__/welt-material.js"; import { zusammenLesen } from "../../modules/assistent/zusammen1224.js"; import { gewacht, kartenText } from "../../modules/assistent/voll1224/kartenWache.js"; import { PROD } from "../josan-handeln-1223/browser/prod-karte.js";
 export let jetzt = new Date(`${JETZT}+01:00`);
 export const KARTE = { ...PROD, "josan:zwilling_eins_1223": "an" };
 export const laden = async () => { await fragenTuerLaden(); if (trainiertAn()) await trainiertLaden(); };
@@ -30,6 +30,7 @@ export function firmaSetzen() {
   BUERO = { ...b, data: { ...b.data, weeks, stammdaten: { ...b.data.stammdaten, ...stamm } }, jetzt }; MAW = { ...m, data: BUERO.data, maWochen: weeks, jetzt, ma: { ...m.ma, weeks, name: LEUTE[0], maId: "m1", stamm: stamm.mitarbeiter, frei: () => true, fehlt: () => false } };
 }
 const lies2 = (s, d, t) => lies(s, d, t, true);   // die Antwort der Regeln bleibt, die Lesarten stehen als Knöpfe darunter
+export const weltJetzt = () => BUERO;
 export function lies(satz, drole, tiefe = 0, vomLeser = false) {
   const ma = drole === "mitarbeiter", w = ma ? MAW : BUERO, kontext = ma ? { drole: null, person: PERSON } : { drole, person: { name: "Muster Büro" } }, iso = jetzt.toISOString(), W = { welt: w, kontext, jetzt }, wo = woerterDerWelt(w); if (ma && !tiefe) offenMerken("m1", [], true);
   if (/^⇢g:/u.test(String(satz))) { const b = bueroBefehl(satz, W); if (b && b.buero) return { ziel: `g:${b.buero.id}`, art: "karte", text: b.titel || "", ...(b.buero.fremd ? { fremd: true } : {}) }; }
@@ -48,9 +49,15 @@ export function lies(satz, drole, tiefe = 0, vomLeser = false) {
   if (uw && uw.satz) return lies(uw.satz, drole, tiefe + 1, vomLeser); if (uw) return { ziel: uw.oeffne ? "schirm" : "unterwegs", art: "unterwegs", text: T(uw.f), knoepfe: ((uw.f && uw.f.vorschlaege) || []).map((c) => c.ersetzen || c.frage || c.text) };
   const zwei = kat ? null : zwillingFragt(schriftlich(qs, wo, kontext.drole), kontext); if (zwei && zwei.q) return { ziel: "zwilling", art: "antwort", text: String(zwei.q) };
   const e = frageStellen(q, kontext, w), brief = briefKopf(qs), mitZ = (s, erkannt) => vollBefehl(empfaengerBefehl(auftragAusSatz(s, { erkannt, tueren: TUEREN, woerter: wo, jetzt: iso, ...(zusatz.length ? { zusatz } : {}) }), satzDeutsch(qs, w), W), { welt: w });
-  const b = nurF(qs) ? null : brief ? mitZ(brief) : (!ma && dauerBefehl(qs)) || wacheBefehl(qs, { baustellen: wo.baustellen, stammdaten: w.data.stammdaten, jetzt }) || bueroBefehl(qs, W) || (kat && !kat.genau ? bueroBefehl(kat.satz, W) : null) || mitZ(kat && kat.regel ? kat.satz : satzDeutsch(qs, w), !kat && !!e.erkannt && !auftragVorWissen(e, qs)) || katalogSchirm(kat);
-  if (b) return { ziel: b.buero ? `g:${b.buero.id}` : (b.auftrag && String(b.auftrag.id).replace(/:vorbereitet$/u, "")) || `ohne:${b.titel}`, art: "karte", text: b.titel || "", ...(kat ? { kat: kat.id } : {}), ...(b.buero && b.buero.fremd ? { fremd: true } : {}) };
+  const b = nurF(qs) ? null : brief ? mitZ(brief) : (!ma && dauerBefehl(qs)) || wacheBefehl(qs, { baustellen: wo.baustellen, stammdaten: w.data.stammdaten, jetzt }) || bueroBefehl(qs, W) || (kat && !kat.genau ? katalogBefehl(kat.satz, qs, W) : null) || mitZ(kat && kat.regel ? kat.satz : satzDeutsch(qs, w), !kat && !!e.erkannt && !auftragVorWissen(e, qs)) || katalogSchirm(kat);
+  if (b) return { ziel: b.buero ? `g:${b.buero.id}` : (b.auftrag && String(b.auftrag.id).replace(/:vorbereitet$/u, "")) || `ohne:${b.titel}`, art: "karte", text: b.titel || "", b, q, W, satz: (b.buero && b.buero.satz) || (b.lesart && b.lesart.roh) || qs, ...(kat ? { kat: kat.id } : {}), ...(b.buero && b.buero.fremd ? { fremd: true } : {}) };
   if (trainiertAn() && !vomLeser && tiefe < 2 && kiOffen(e)) { const t = trainiertLesen(q, { drole: kontext.drole, jetzt, woerter: wo, lies: (s) => (ordre(s) || kennt(s) ? "ja" : null) }); if (t && t.satz) return { ...lies(t.satz, drole, 1, true), leser: t.satz }; if (t && t.auswahl) return { ziel: "?", art: "rueckfrage", text: t.auswahl.join(" | "), knoepfe: t.auswahl }; }
   const id = (e.frageStand && e.frageStand.id) || e.frage || "nichts"; if (e.praezisierung || id === "wissen:frage_nah") return { ziel: "?", art: "rueckfrage", text: [String(e.praezisierung || ""), ...(e.vorschlaege || []).map((v) => v.text)].join(" | "), knoepfe: (e.vorschlaege || []).map((v) => v.ersetzen || v.text) };
   return { ziel: e.erkannt || id !== "nichts" ? id : "nichts", art: e.refus ? "refus" : e.erkannt ? "antwort" : "nichts", text: e.refus ? `${e.refus.code}: ${e.refus.text}` : e.antwort ? e.antwort.kopf : "" };
+}
+/** Die Karte, wie sie auf dem Schirm steht : zu Ende gelesen und durch die Wache der App (`nachLesen`, AssistentFrage.jsx). → { b, wache : die Wache hat sie zurückgehalten und fragt, text } */
+export async function karteFertig(r, roh) {
+  if (!r || r.art !== "karte" || !r.b) return null; const o = { ...r.W, lesen: { rsPause: 0 } }; let b = r.b;
+  try { b = b.zusammen ? await zusammenLesen(b, { ...r.W, tueren: TUEREN }) : b.buero ? await bueroLesen(b, o) : b.gruppe ? await empfaengerLesen(b, { ...r.W, tueren: TUEREN }) : b; } catch { b = r.b; }
+  const g = gewacht([r.q, null, String(roh).trim() !== r.q ? String(roh).trim() : null, null], b || r.b, r.W); return { b: g, wache: !!(g.antwort && !(b || {}).antwort), halt: ((g.pruefungen || []).find((p) => p && p.art === "halt") || {}).text || null, text: kartenText(g) };
 }
