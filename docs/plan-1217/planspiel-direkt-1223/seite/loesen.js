@@ -30,10 +30,11 @@ const LOESEN = (() => {
   const heute = am => { const t = x => x.toLocaleDateString('de-DE', { timeZone: 'Europe/Berlin' }), d = new Date(am); return !isNaN(d) && t(d) === t(new Date()); };
   /* Das Wort sagt die App mit jedem Druck selbst (worte, aus dem Vertrag). Mehrere Wirkungen nebeneinander heißen zusammen „bearbeitet“, nie „erledigt“. */
   const tat = l => { const w = [...new Set(l.map(q => String(q.wort).replace(/, \d\d:\d\d.*$/, '').replace(/^(An|In) /, x => x.toLowerCase())))]; return w.length === 1 ? rein(w[0]) : 'bearbeitet'; };
-  const nichtT = l => { const m = new Map(); L(l).forEach(q => m.set(q[1], (m.get(q[1]) || 0) + 1)); return [...m].slice(0, 4).map(([g, n]) => `<p class="loes-w nein">${l.length > 1 ? n + '-mal: ' : ''}${rein(g)}</p>`).join(''); };
+  /* „Bei 3 Personen fehlt noch …“ zählt selbst und ist kein Fehler: was noch offen ist, steht grau */
+  const nichtT = l => { const m = new Map(); L(l).forEach(q => m.set(q[1], (m.get(q[1]) || 0) + 1)); return [...m].slice(0, 4).map(([g, n]) => (/^Bei (einer|\d+) /.test(g) ? `<p class="loes-w">${rein(g)}</p>` : `<p class="loes-w nein">${l.length > 1 ? n + '-mal: ' : ''}${rein(g)}</p>`)).join(''); };
   const namenT = l => (l.length > 1 ? `<small>${l.slice(0, 12).map(rein).join(', ')}${l.length > 12 ? ` und ${l.length - 12} weitere` : ''}</small>` : '');
   function feld(e) {
-    const id = `loes-${rein(e.id)}`, a = `id="${id}" name="${rein(e.id)}"${e.frei ? '' : ' required'}`; if (e.art === 'wahl') return `<label>${rein(e.wort)}<select ${a}>${e.wahl ? `<option value="">Bitte wählen</option>${e.wahl.map(w => `<option value="${rein(w[0])}">${rein(w[1])}${w[2] ? ` · ${rein(w[2])}` : ''}</option>`).join('')}` : '<option value="">Wird gelesen …</option>'}</select></label>`;
+    const id = `loes-${rein(e.id)}`, a = `id="${id}" name="${rein(e.id)}"${e.frei ? '' : ' required'}`; if (e.art === 'wahl') return `<label>${rein(e.wort)}<select ${a}>${e.wahl ? `<option value="">Bitte wählen</option>${e.wahl.map(w => `<option value="${rein(w[0])}"${w[3] ? ` data-knopf="${rein(w[3])}"` : ''}>${rein(w[1])}${w[2] ? ` · ${rein(w[2])}` : ''}</option>`).join('')}` : '<option value="">Wird gelesen …</option>'}</select></label>`;
     const vor = e.vor === 'heute' ? new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Berlin' }) : e.vor || ''; return `<label>${rein(e.wort)}<input ${a} type="${{ tag: 'date', uhrzeit: 'time', zahl: 'number' }[e.art] || 'text'}"${e.art === 'zahl' ? ' step="any" inputmode="decimal"' : ''} value="${rein(vor)}" autocomplete="off"></label>`;
   }
   const leerT = q => { const e = L(q.b.eingabe).find(x => x.art === 'wahl' && x.wahl && !x.wahl.length); return e ? `<p class="loes-w">${rein(e.wort)}: Gerade gibt es dafür nichts zur Auswahl.</p><div class="loes-haupt"><button class="loes-weg" data-do="loesungNein">Andere Lösungen zeigen</button></div>` : ''; };
@@ -70,6 +71,8 @@ const LOESEN = (() => {
   const nurDie = (z, ids) => { const s = new Set(ids); return z.dinge.filter(x => s.has(x.id)); };
   ACT.loesung = (n, v, w, s) => { const t = s.split(':'), z = Z.get(t[1]), b = z && L(z.knoepfe).find(q => q.id === t[2]); if (b) drueck(z, b, nurDie(z, b.dinge), b.id); };
   ACT.loesungZ = (n, v, w, s) => { const t = s.split(':'), z = Z.get(t[1]), l = z ? z.von.get(+t[2]) || [] : [], b = l.length ? L(z.zeilen[l[0]]).find(q => q.id === t[3]) : null; if (b) drueck(z, b, nurDie(z, l), t[2] + ':' + b.id); };
+  /* Die Wahl sagt es schon: Der volle Knopf nennt, was er eintragen wird (wahl: [Wert, Wort, Zusatz, Knopf]) */
+  document.addEventListener('change', e => { const o = SCHRITT && e.target.matches && e.target.matches('.loes-e select') && e.target.selectedOptions[0], j = o && e.target.closest('[data-loes]'), b = j && j.querySelector('[data-do="loesungJa"]'); if (b && (o.dataset.knopf || b.dataset.war)) { b.dataset.war = b.dataset.war || b.textContent; b.textContent = o.dataset.knopf || b.dataset.war; } });
   ACT.loesungNein = () => { const q = SCHRITT; SCHRITT = null; if (q) malen(q.z); };
   ACT.loesungJa = () => {
     const q = SCHRITT; if (!q) return; let w = null; if (q.b.eingabe) { const e = zeigt(q.z), f = [...e.querySelectorAll('input,select')], leer = f.find(x => (x.required && !x.value.trim()) || !x.checkValidity()); if (leer) { leer.focus(); if (leer.reportValidity) leer.reportValidity(); return; } const m = Object.fromEntries(f.map(x => [x.name, x.value.trim()])); w = f.length === 1 && f[0].name === 'f0' ? f[0].value.trim() : m; }
