@@ -284,7 +284,7 @@ const TUT_VORN = /^(?:bitte\s+)?(?:leg|trag|setz|mach|nimm|gib|lösch|entfern|ho
 /** K7 25.12 : die Wendungen aus Personal, Dokumenten, Schulung, QM und Audit (voll1224/auftragAmt1225.js) ; nur wenn der Satz wirklich eine Karte ist, und nie, wenn er seine richtige schon hat. */
 /** Der Leser der Büro-Module : eine Frage nur, wo sonst nichts käme ; eine Karte nie an die Stelle einer genauen Karte. */
 function amtNeu(q, z) {
-  const s = amtSatz(q, z); if (!s) return null; const m = mundAmt(q, z), war = kartenId(z, (m && (m.satz || (typeof m === "string" ? m : ""))) || q); if (typeof s !== "string") return !s.vor && (m || (war && war !== "wissen")) ? null : s;
+  const s = z.ordre ? amtSatz(q, z) : null; if (!s) return null; const m = mundAmt(q, z), war = kartenId(z, (m && (m.satz || (typeof m === "string" ? m : ""))) || q); if (typeof s !== "string") return !s.vor && (m || (war && war !== "wissen")) ? null : s;
   const neu = kartenId(z, s); if (!neu || neu === "wissen" || (war !== neu && !amtStatt(war, neu))) return null; return war === neu ? (m && (m.satz || typeof m === "string") ? null : imDialekt(q, z.welt) === txt(q) && TUT_VORN.test(q) ? { satz: q } : { satz: s }) : { satz: s };
 }
 /** K7 25.12 : « Abweichung Probeheim abschließen » wurde zur Abschluss-Probe : die genaue Karte von QM und Dokumenten geht vor. */
