@@ -26,7 +26,8 @@ const RUHET = (() => {
     suchen(f.value); if (FRAGE.test(t)) act('ruheFrage');
   }
   function hoeren() {
-    if (R) return stille(); if (!$('suche')) oeffneSuche(); const r = R = new HOERT(); r.lang = 'de-DE'; r.interimResults = true; r.continuous = false; let text = ''; sagt('Ich höre zu …');
+    if (R) return stille(); if (!$('suche') || !$('fenster').open) oeffneSuche();   /* gerade geschlossen, steht das alte Feld noch unsichtbar da */
+    const r = R = new HOERT(); r.lang = 'de-DE'; r.interimResults = true; r.continuous = false; let text = ''; sagt('Ich höre zu …');
     r.onresult = e => { text = [...e.results].map(x => x[0].transcript).join(' ').trim(); const f = $('suche'); if (f) f.value = text; };
     r.onerror = e => { if (R !== r) return; R = null; sagt(/not-allowed|service/.test(e.error) ? 'Das Mikrofon ist nicht freigegeben. Du kannst es im Browser erlauben oder tippen.' : 'Ich habe nichts gehört. Tippe noch einmal auf das Mikrofon.'); };
     r.onend = () => { if (R !== r) return; R = null; if (text) { sagt(''); fertig(text); } else sagt('Ich habe nichts gehört. Tippe noch einmal auf das Mikrofon.'); };
