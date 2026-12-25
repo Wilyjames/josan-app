@@ -126,10 +126,18 @@ const wocheLesen = (welt, tag) => rpc(welt, `public.plan_woche_lesen(${sqlText(t
 const wocheSchreibenRpc = (welt, tag, kompakt, gelesen) => rpc(welt,
   `public.plan_woche_schreiben(${sqlText(tag)}, ${sqlText(JSON.stringify(kompakt))}::jsonb, ${gelesen == null ? "null" : `${sqlText(JSON.stringify(gelesen))}::jsonb`})`);
 
+/** Le lundi d'une étiquette JJ.MM-JJ.MM.AA. L'année écrite est celle du DIMANCHE :
+ *  « 28.12-03.01.27 » commence en 2026 (KW 53, 26.12.2026). */
+function montagAusTag(t) {
+  const m = /^(\d{2})\.(\d{2})-\d{2}\.(\d{2})\.(\d{2})$/.exec(String(t));
+  if (!m) return "";
+  return `${2000 + Number(m[4]) - (Number(m[2]) > Number(m[3]) ? 1 : 0)}-${m[2]}-${m[1]}`;
+}
+
 /** L'ordre de `plan:index` est chronologique par lundi ; la KW 44 s'y range
  *  à sa place, jamais à la fin. */
 function indexMitTag(tags, tag) {
-  const montagVon = (t) => { const m = /^(\d{2})\.(\d{2})-\d{2}\.\d{2}\.(\d{2})$/.exec(String(t)); return m ? `20${m[3]}-${m[2]}-${m[1]}` : "9999-99-99"; };
+  const montagVon = (t) => montagAusTag(t) || "9999-99-99";
   return [...new Set([...tags.map(String), tag])].sort((a, b) => montagVon(a).localeCompare(montagVon(b)));
 }
 
@@ -222,8 +230,8 @@ async function main() {
   }
   const m = /^(\d{2})\.(\d{2})-\d{2}\.\d{2}\.(\d{2})$/.exec(tag);
   if (!m) { console.error(`REFUS : l'étiquette « ${tag} » n'a pas la forme JJ.MM-JJ.MM.AA.`); process.exit(2); }
-  const montagIso = `20${m[3]}-${m[2]}-${m[1]}`;
-  const sonntag = new Date(Date.UTC(+`20${m[3]}`, +m[2] - 1, +m[1] + 6)).toISOString().slice(0, 10);
+  const montagIso = montagAusTag(tag);
+  const sonntag = new Date(Date.parse(montagIso) + 6 * 86400000).toISOString().slice(0, 10);
 
   //  dispo:g_projektnr_1211 : l'interrupteur du MONDE VISÉ (app_config.read_from,
   //  lecture seule) — AN, « Infrago G011513011 » remplit `pnr` du jour.
@@ -349,12 +357,12 @@ async function main() {
   catch (e) { if (e instanceof RahmenEnde) { console.error(e.message); process.exit(e.code || 2); } throw e; }
   const spur = verlaufEintrag({ aktion: "plan_woche_ersetzt", ref: { tags: [tag], datei: klassor.split(/[\\/]/).pop() },
     details: `${tag} posée depuis l'onglet ${ausKlassor.blatt} : ${vorher.kaesten} → ${nachher.kaesten} Kästen, ${vorher.schichten} → ${nachher.schichten} Schichten ; ${matZu.length} matériels rattachés au Lager, ${matOffen.length} laissés ; aucune fiche créée ; photo ${photoKey}`,
-    grund: "Ordre du Proprietaire du 24.10.2026", vorher: `${tag}:${vorher.kaesten}`, nachher: `${tag}:${nachher.kaesten}` });
+    grund: argOf("grund") || "Ordre du Proprietaire du 24.10.2026", vorher: `${tag}:${vorher.kaesten}`, nachher: `${tag}:${nachher.kaesten}` });
   const vp = await verlaufProbe(verlaufPorte(sql, welt), akteurId, [spur]);
   if (!vp.ok) { console.error(`REFUS : la trace serait refusée par la porte du Verlauf (essai à blanc annulé) : ${vp.fehler}\n  Rien n'est écrit.`); process.exit(2); }
   console.log("  essai à blanc de la trace (verlauf_anhaengen, annulé) : acceptée");
   await anlegen(welt, photoKey, JSON.stringify({ am: new Date().toISOString(), welt: weltKurz, werkzeug: WERKZEUG,
-    grund: "Ordre du Proprietaire du 24.10.2026 : la KW 44 remplacée par l'onglet du classeur Dispo (9)", tags: [tag],
+    grund: argOf("grund") || "Ordre du Proprietaire du 24.10.2026 : la KW 44 remplacée par l'onglet du classeur Dispo (9)", tags: [tag],
     schluessel: { "plan:index": { value: index.value, version: index.version },
       ...(kvWoche ? { [`plan:week:${tag}`]: { value: kvWoche.value, version: kvWoche.version } } : {}) },
     tabellen: { tag, monday: montagIso, woche: amServer ? amServer.woche : null } }));
