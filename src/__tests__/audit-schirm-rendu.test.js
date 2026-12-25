@@ -297,6 +297,7 @@ const SANS_IMPORT = new Set(["diagnose/DiagnoseView"]);
 // maHeute/TabBadges (Pastille, TankPastille, TeamPastille, PlanPastille : les pastilles des onglets). Leurs exports sont PEINTS
 // et mesurés comme tout écran (FEHLER 83) : la tolérance ne dispense pas du rendu.
 const SANS_DEFAUT = new Set([
+  "ln/LnBlattZeigen",   // 25.12. : une porte (lnBlattZeigen ouvre le bon dans sa fenêtre), aucun composant à peindre seul ; appelée par u-nachweise-tueren.js
   "fahrgemeinschaft/FgEchtPlatz1223",   // A4 23.12. : trois morceaux nommés d'une liste, null sans lecture ni clé ; peints nourris : fahrgemeinschaft/__tests__/a4-eine-liste-1223
   "statistik/FinanzHinweise",   // 24.12. : quatre notes nommées sous les chiffres de Kosten & Erlöse, aucun défaut ; peintes : src/__tests__/finanzen-gleiche-zahlen-1224
   "audit/MassnahmeErgebnis",   // N6 24.12. : la ligne et le panneau du résultat, deux noms, aucun défaut ; peints dans le registre
