@@ -129,4 +129,16 @@ describe("Dateien auslagern", () => {
     expect(await wert("file:a")).toBe(A);
     expect(await stand("file:a")).toMatchObject({ sha256: sha(A), weg: false });
   });
+  it("⑦ die Prüfsumme folgt jedem gewöhnlichen Schreiben wie bisher : geleert, gelöscht, ohne Version", async () => {
+    const v = (await stand("file:c")).version;
+    await q("update public.app_state set value=$1, version=version where key='file:c'", [A]);
+    expect(await stand("file:c")).toMatchObject({ sha256: sha(A), weg: false });
+    expect((await stand("file:c")).version).toBeGreaterThanOrEqual(v);
+    await q("update public.app_state set value=null where key='file:c'");
+    expect(await stand("file:c")).toMatchObject({ sha256: null, bytes: null, weg: false });
+    await q("insert into public.app_state (key,value) values ('foto:x','\"x\"')");
+    expect((await stand("foto:x")).sha256).toBe(sha('"x"'));
+    await q("delete from public.app_state where key='foto:x'");
+    expect(await stand("foto:x")).toBe(undefined);
+  });
 });
