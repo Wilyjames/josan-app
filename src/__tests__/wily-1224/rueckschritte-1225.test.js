@@ -69,3 +69,7 @@ describe("die 44 Sätze daneben (Z0, 25.12.) : das Thema steht im Tun", () => {
     expect(geglaettet("Aktualisiere die Zahlen von Musterstadt und vergleiche sie dann mit Testdorf.")).toBe("Vergleiche Musterstadt mit Testdorf."); expect(geglaettet("Wer wär am Freitag noch frei")).toContain("Wer ist am Freitag"); expect(geglaettet("Was hat des Jahr gekostet")).toContain("dieses Jahr");
   });
 });
+it("ein Teil vom Gerät und eine Redensart rufen nicht 112, der Mensch daneben schon", () => {
+  for (const q of ["Fuß vom Lichtmast ist gebrochen", "Der Arm vom Bagger ist abgebrochen", "Wir haben uns die Finger verbrannt mit dem Angebot"]) expect(!!notfallStufe(q), q).toBe(false);
+  for (const q of ["Der Lichtmast hat mir den Fuß gebrochen", "Linus hat sich am Lichtmast den Arm gebrochen", "Ich hab mir die Finger verbrannt", "Mir ist der Fuß vom Lichtmast auf den Kopf gefallen", "Arm vom Kollegen gebrochen"]) expect(!!notfallStufe(q), q).toBe(true);
+});
