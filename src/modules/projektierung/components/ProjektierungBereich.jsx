@@ -44,6 +44,8 @@ import { hinweisText } from "../hinweisText.js";
 import { schichtenZumPlan, wochenplanMutator } from "../wochenplan.js";
 import { kmSpanne, kmText } from "../schema.js";
 import { PARAMETER } from "../regelwerk.js";
+import { materialAufgabeAbgleichen } from "../materialAufgabe1225.js";
+import { planBedarfAn } from "../planBedarf1225.js";
 import { PROJEKTIERUNG_DOSSIER_PRAEFIX, dossierIdNeu, projektierungRepository } from "../repository.js";
 import { berlinZeit } from "../../../lib/dates.js";
 import DossierAblauf from "./DossierAblauf.jsx";
@@ -322,6 +324,13 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
       details: tt(SPEICHER_SATZ[speicherFehler.current] || SPEICHER_UNBEKANNT) });
   }
 
+  /** Ändern sich im Wochenplan Tag oder Ort des offenen Plans, ändert sich die Aufgabe « Material bereitstellen » mit ; das Öffnen allein schreibt nichts (materialAufgabe1225.js). */
+  const materialTage = useRef(null), tageKey = dossier && schichten ? `${dossier.id}|${schichten.schichten.map((s) => `${s.datum} ${s.baustelle}`).join(",")}` : "";
+  useEffect(() => {
+    const war = materialTage.current; materialTage.current = tageKey; if (!tageKey || !war || war === tageKey || war.split("|")[0] !== tageKey.split("|")[0] || !planBedarfAn()) return;
+    const id = dossier.id; kette.current = kette.current.then(async () => { const l = await projektierungRepository.auflisten().catch(() => null), eintrag = l && l.eintraege.find((e) => e.id === id); if (eintrag) await materialAufgabeAbgleichen({ eintrag, weeks, rolle: drole || null }); });
+  }, [tageKey]);   // eslint-disable-line react-hooks/exhaustive-deps
+
   /** Le dossier change : il se montre tout de suite et s'enregistre à la suite des précédents.
    *  Exception : une Planprüfung ne se montre « geprüft » qu'une fois enregistrée (le serveur juge les quatre yeux). */
   function setDossier(neu) {
@@ -334,11 +343,12 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
     kette.current = kette.current.then(async () => {
       let fehler = null;
       try {
-        const r = await projektierungRepository.speichern({ dossier: neu, stand: stand.current, akteur, rolle: drole || null });
+        const r = await projektierungRepository.speichern({ dossier: neu, stand: stand.current, akteur, rolle: drole || null, weeks: data && Array.isArray(data.weeks) ? data.weeks : null });
         if (r.fehler) fehler = r.fehler;
         else {
           stand.current = r.stand;
           setSpeicher({ fehler: null, stand: r.stand });
+          if (r.materialFehlt && toast) toast(tt("Der Plan ist gespeichert. Die Aufgabe für das Material ließ sich nicht anlegen. Beim nächsten Speichern versucht es die App noch einmal."));
           if (kontrolle) setDossierRoh(neu);
           if (!r.unveraendert) listeLaden();
         }

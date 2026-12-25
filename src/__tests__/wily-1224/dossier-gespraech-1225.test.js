@@ -33,3 +33,8 @@ it("ein Satz mit eigener Sache gehört nicht dem Dossier, und ohne Dossier bleib
   for (const q of ["Was fehlt in Musterstadt?", "Wer kann BÜP machen?", "Warum ist Bus 5 gesperrt?", "Wer fehlt heute?", "Was ist offen bei Enno?", "Wer hat den Bus 5?", "Bis wann hat Enno Urlaub?", "Welche Wege fährt Bus 5?"]) expect(fragtDossier(q), q).toBe(null);
   expect(dossierInHand([], null)).toBe(null); expect(unterwegs("was fehlt für Samstag?", { welt: { data: {} }, kontext: { drole: "master", permissions: {} }, faden: [], jetzt, dossier: null })?.klar).toBe(undefined);
 });
+it("die erste eigene Frage nach der Begrüßung bleibt sie selbst : gleich beginnen (« Wer … ») heißt nicht dasselbe fragen", () => {
+  const f = wilyBeginnt(fertige(zeilen, wer)), mit = { ...f, vorschlaege: [...f.vorschlaege, { text: "Wer ist heute im Einsatz?", frage: "Wer ist heute im Einsatz?" }] }, los = (q) => unterwegs(q, { welt: { data: {} }, kontext: { drole: "master", permissions: {} }, faden: [{ id: "b0", briefing: true, f: mit }], jetzt, dossier: null });
+  for (const q of ["Wer arbeitet morgen?", "Wer arbeitet am Montag?", "Wer ist krank?", "wer fehlt"]) expect((los(q) || {}).satz, q).not.toBe("Wer ist heute im Einsatz?");
+  expect((los("Wer ist heute im Einsatz?") || { satz: "Wer ist heute im Einsatz?" }).satz).toBe("Wer ist heute im Einsatz?"); expect(los("später").spaeter || los("später").f).toBeTruthy();
+});

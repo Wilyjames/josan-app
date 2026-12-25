@@ -84,6 +84,7 @@ function Offen({ nicht, dinge }) {
  * @param {*}        [p.sonst]     was steht, wenn der Vertrag hier keine Lösung hat (der Knopf von gestern)
  * @param {*}        [p.neben]     der Knopf der Seite in derselben Reihe : hinter den Lösungen ; gibt es hier nur « Aufgabe an … », steht er vorn und bleibt der erste Knopf
  * @param {string|{id: string, nr: *}} [p.druecken]  eine Lösung (`KNOPF.id`) ; mit `nr` ist jede neue Nummer ein neues « Ja » und darf nach einem Fehlschlag oder « Rückgängig » wieder drücken, nie solange das Ergebnis dasteht oder ein Druck läuft : dieser Knopf wird ohne Klick gedrückt, einmal je Nummer und Sachen (« Ja » zu Wily) ; mit Rückfrage oder Feld geht nur die Frage auf ; eine Lösung, die das Profil nicht hat : nichts
+ * @param {string}   [p.zuerst]    die Lösung, die die Person gewählt hat (« nimm B » bei Wily) : sie ist der volle Knopf, mit ihrer Wirkung ; ohne sie gilt die erste des Vertrags
  * @param {boolean}  [p.einzeln]  ein offener Fall (wilyPlattform1224/DossierKarte.jsx) : zuerst die Wirkung, dann EIN Knopf ; die anderen Wege hinter « Andere Lösung »
  * @param {object}   [p.wirkungen] { [Lösung.id]: Satz } : die schon berechnete Wirkung geht dem allgemeinen Satz vor
  * @param {object}   [p.tueren]    nur für Bänke
@@ -95,7 +96,7 @@ export default function Loesungen({ ursache, dinge: roh, tueren = TUEREN, ...res
 /** « N-003 » bleibt in einer Zeile. */
 const ganzeNummern = (t) => String(t).replace(/\b(\p{Lu}{1,4})-(?=\d)/gu, "$1\u2011");
 const schritteDa = (b) => !!b && b.stand !== "liest" && Array.isArray(b.schritte) && b.schritte.length > 1;
-function Stelle({ wer, ursache, alle: roh, onErledigt, klein = false, kleid = "loes-z", ganz = false, sonst = null, neben = null, druecken = "", einzeln = false, wirkungen = null, tueren }) {
+function Stelle({ wer, ursache, alle: roh, onErledigt, klein = false, kleid = "loes-z", ganz = false, sonst = null, neben = null, druecken = "", zuerst = "", einzeln = false, wirkungen = null, tueren }) {
   const [dinge] = useState(roh), ort = schluessel(ursache, dinge, wer);
   const [alle, setAlle] = useState(false), [auf, setAuf] = useState(null), [laeuft, setLaeuft] = useState(""), [satz, setSatz] = useState(null), [werAuf, setWerAuf] = useState(false), amWerk = useRef(false), lebt = useRef(true), [lage, setLage] = useState({ nr: 0, geht: null }), [gerechnet, setGerechnet] = useState(0), [runde, setRunde] = useState(0), [wo, setWo] = useState("");
   useEffect(() => { lebt.current = true; return () => { lebt.current = false; }; }, []);
@@ -122,7 +123,7 @@ function Stelle({ wer, ursache, alle: roh, onErledigt, klein = false, kleid = "l
   };
   const los = (k, eingabe = "") => { const wahl = vonHand.current && !klein ? druckPlan({ ursache, loesung: k.id, dinge, wer, geht: lage.geht }) : null; return lauf(k.id, () => tueren.ausfuehren({ ursache, loesung: k.id, dinge, eingabe, wer: tueren.werJetzt() }), (r) => {
     if (r.neu && lebt.current) setLage((l) => ({ nr: l.nr + 1, geht: l.geht }));   // der Plan war inzwischen anders, neu gerechnet : die Knöpfe nennen jetzt die nächste Lösung
-    if (r.getan.length) { const gewaehlt = druckMerken(wahl, wer); erledigtLegen(ort, gewaehlt ? { ...r, gewaehlt } : r); beweisLegen(ort, r, (b) => { if (b.stand === "offen" && onErledigt) onErledigt({ getan: [], nicht: b.offen, text: b.satz, wiederOffen: true }); }); setAuf(null); } else setSatz({ text: r.text, nein: true, nicht: r.nicht.length > 1 || (r.nicht[0] && ![r.text, "Nicht geändert."].includes(r.nicht[0][1])) ? r.nicht : [] });
+    if (r.getan.length) { const gewaehlt = druckMerken(wahl, wer); erledigtLegen(ort, gewaehlt ? { ...r, gewaehlt } : r); beweisLegen(ort, r, (b) => { if (b.stand === "offen" && onErledigt) onErledigt({ getan: [], nicht: b.offen, text: b.satz, wiederOffen: true }); }); setAuf(null); setAlle(false); } else setSatz({ text: r.text, nein: true, nicht: r.nicht.length > 1 || (r.nicht[0] && ![r.text, "Nicht geändert."].includes(r.nicht[0][1])) ? r.nicht : [] });
   }); };
   const zurueck = () => lauf("zurueck", () => tueren.zuruecknehmen(fertig.zurueck, fertig.getan, tueren.werJetzt()), (r) => { if (r.getan.length) { beweisWeg(ort); druckZurueck(fertig.gewaehlt, wer); erledigtLegen(ort, null); setSatz({ text: r.text, nein: false, nicht: r.nicht }); } else setSatz({ text: r.text, nein: true, nicht: [] }); });
   const druck = (k) => { setSatz(null); if ((k.eingabe && k.eingabe.length) || k.bestaetigen) setAuf((x) => (x && x.id === k.id ? null : k)); else { setAuf(null); los(k); } };
@@ -147,16 +148,17 @@ function Stelle({ wer, ursache, alle: roh, onErledigt, klein = false, kleid = "l
   // nur weitergeben kann dieses Profil : der Knopf der Seite bleibt der erste, die Aufgabe ist der andere Weg
   const nurAufgabe = knoepfe.length > 0 && loesungenFuer(ursache, dinge, wer, { geht: lage.geht }).every((x) => x.loesung.aufgabe && !x.loesung.haupt); if (!knoepfe.length || (klein && nurAufgabe && sonst)) return sonst;
   const vorn = nurAufgabe && !!neben && !klein;
-  const haupt = knoepfe.find((k) => k.haupt) || knoepfe[0], andere = klein ? [] : knoepfe.filter((k) => k !== haupt), sicht = alle ? andere : einzeln ? [] : andere.length <= ANDERE ? andere : andere.slice(0, ANDERE - 1), taste = (k, klasse) => (
+  const haupt = (zuerst && knoepfe.find((k) => k.id === zuerst)) || knoepfe.find((k) => k.haupt) || knoepfe[0], nochmal = einzeln && wieder && /^Noch offen/u.test(beweis.satz),   // schon gedrückt und trotzdem offen : derselbe Druck ist nicht der nächste Schritt. Er steht leise zuletzt hinter « Andere Lösung »
+    andere = klein ? [] : [...knoepfe.filter((k) => k !== haupt), ...(nochmal ? [haupt] : [])], sicht = alle ? andere : einzeln ? [] : andere.length <= ANDERE ? andere : andere.slice(0, ANDERE - 1), taste = (k, klasse) => (
     <button key={k.id} type="button" className={klasse} data-loesung={k.id} title={k === haupt && (k.gelernt || !klein) ? k.gelernt : k.wirkung} disabled={!!laeuft} aria-busy={laeuft === k.id || undefined} aria-expanded={(k.eingabe && k.eingabe.length) || k.bestaetigen ? !!auf && auf.id === k.id : undefined} onClick={(e) => { e.stopPropagation(); vonHand.current = true; druck(k); }}>{klein && !ganz ? k.kurz || k.knopf : k.knopf}</button>);
   return (
     <div className="loes" data-anker="loesen" data-ursache={ursache} data-einzeln={einzeln ? "" : undefined} data-beweis={wieder ? "offen" : undefined}>
       {wieder ? <p className="loes-w nein" role="status"><b>{satzWieder}</b></p> : null}
       {wieder && fertig ? <p className="loes-w" data-loesen="getan">{fertig.text}{fertig.zurueck ? <> <button type="button" className="loes-link" data-loesen="zurueck" disabled={!!laeuft} aria-busy={laeuft === "zurueck" || undefined} onClick={zurueck}>{tt("Rückgängig")}</button></> : null}</p> : null}
       {wo && !wieder ? <p className="loes-w loes-wo" role="status" data-loesen="wo">{wo}</p> : null}
-      {einzeln && !vorn && !auf ? <p className="loes-wirkung">{(wirkungen && wirkungen[haupt.id]) || haupt.wirkung}</p> : null}
-      {einzeln && auf ? null : <div className="loes-haupt">{vorn ? neben : null}{taste(haupt, klein ? kleid : vorn ? "loes-weg" : "loes-ja")}{sicht.map((k) => taste(k, "loes-weg"))}{sicht.length < andere.length ? <button type="button" className="loes-weg" data-loesen="mehr" aria-expanded="false" onClick={() => setAlle(true)}>{tt(einzeln ? "Andere Lösung" : "Mehr")}</button> : null}{vorn ? null : neben}</div>}
-      {auf ? <Eingabe key={auf.id} k={auf} ursache={ursache} dinge={dinge} tueren={tueren} laeuft={!!laeuft} los={los} zu={() => setAuf(null)} /> : klein || vorn || satz ? null : dossierAn() ? <DossierStand ursache={ursache} dinge={dinge} wer={wer} nach={gerechnet} neu={() => setRunde((n) => n + 1)} knopf={haupt.id} wirkung={haupt.wirkung} ohneWirkung={einzeln} /> : einzeln ? null : <p className="loes-w">{haupt.wirkung}</p>}
+      {einzeln && !vorn && !auf && !nochmal ? <p className="loes-wirkung">{(wirkungen && wirkungen[haupt.id]) || haupt.wirkung}</p> : null}
+      {einzeln && auf ? null : <div className="loes-haupt">{vorn ? neben : null}{nochmal ? null : taste(haupt, klein ? kleid : vorn ? "loes-weg" : "loes-ja")}{sicht.map((k) => taste(k, "loes-weg"))}{sicht.length < andere.length ? <button type="button" className="loes-weg" data-loesen="mehr" aria-expanded="false" onClick={() => setAlle(true)}>{tt(einzeln ? "Andere Lösung" : "Mehr")}</button> : null}{vorn ? null : neben}</div>}
+      {auf ? <Eingabe key={auf.id} k={auf} ursache={ursache} dinge={dinge} tueren={tueren} laeuft={!!laeuft} los={los} zu={() => setAuf(null)} /> : klein || vorn || satz ? null : dossierAn() ? <DossierStand ursache={ursache} dinge={dinge} wer={wer} nach={gerechnet} neu={() => setRunde((n) => n + 1)} knopf={haupt.id} wirkung={haupt.wirkung} gewaehlt={!!zuerst && haupt.id === zuerst} ohneWirkung={einzeln} /> : einzeln ? null : <p className="loes-w">{haupt.wirkung}</p>}
       {haupt.gelernt && !klein ? <p className="loes-w loes-lernt" data-loesen="gelernt"><span>{haupt.gelernt}</span><button type="button" className="loes-weg" disabled={!!laeuft} onClick={(e) => { e.stopPropagation(); druckVergessen({ ursache, dinge, wer, geht: lage.geht }); setAuf(null); setMerk(merkzettel(wer)); }}>{tt("Vergessen")}</button></p> : null}
       {satz ? <p className={satz.nein ? "loes-w nein" : "loes-w"} role="status">{satz.text}</p> : null}
       {satz && satz.nicht.length ? <Offen nicht={satz.nicht} dinge={dinge} /> : null}

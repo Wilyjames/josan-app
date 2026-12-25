@@ -34,8 +34,8 @@
 //  ligne de `app_config`, qui n'est pas la même chose.
 //  Le banc qui le tient : src/__tests__/lauf4/t10-lohn-miroir-und-migrationsordnung.test.js ①②.
 // ============================================================
-import { freigabeWartetMerken } from "./freigabeWartet.js"; import { monatSatz } from "../../lib/monatUngelesen1224.js";
-import { sGet, sSet, DEMO, seriellesRepository } from "../../lib/storage.js"; import { leseFehlerFuer } from "../../lib/leseFehler.js";
+import { freigabeWartetMerken, glockenDanach } from "./freigabeWartet.js"; import { monatSatz } from "../../lib/monatUngelesen1224.js";
+import { sGet, sSet, DEMO, sSeriell, seriellesRepository } from "../../lib/storage.js"; import { leseFehlerFuer } from "../../lib/leseFehler.js";
 import { torWache } from "../../lib/torwache.js";
 import { setAusfallBezahltZuschlaege } from "../../lib/lohn.js";
 // BEFUND LNS-005 : le régime du VMA, son autorité de lecture et sa forme.
@@ -359,10 +359,7 @@ const freigabeSpur = (aktion, rec, extra = {}) =>
     details: { monat: rec.monat, mitarbeiterId: rec.mitarbeiterId, name: rec.name || null,
       ...extra.details } });
 
-const freigabeMelde = async (n) => {
-  try { await notificationsRepository.sende(n); }
-  catch (e) { console.warn("[lohn-freigabe]", e); }
-};
+const freigabeMelde = (n) => glockenDanach(() => notificationsRepository.sende(n));
 
 const freigabeInvalidiere = () => {
   try { queryClient.invalidateQueries({ queryKey: LOHN_FREIGABE_QK }); }
@@ -675,6 +672,21 @@ const _lohnRepositoryRoh = {
       ziel: { tab: "stunden" } });
     freigabeInvalidiere();
     return rec;
+  },
+  /** Dieselbe Rücknahme für mehrere in EINEM Schreiben (Z4, 25.12.2026 : langsames Netz, vorher je Person fünf Gänge). `liste` : [{ mitarbeiterId, ts }] ; was nicht mehr freigegeben ist oder seither neu freigegeben wurde (`ts`), bleibt und steht in `nicht`. Dieselben Sperren, je Person ihre Spur und ihre Glocke. */
+  async freigabenZuruecknehmen({ monat, liste = [], grund, akteur, drole = null, schreibRechte = null }) {
+    const rf = lohnRolleFehler("lohn", drole, schreibRechte); if (rf) throw new Error(rf);
+    if (!clean(grund)) throw new Error(tt("Grund ist Pflicht"));
+    const [alle, mz] = await Promise.all([_lohnRepositoryRoh.freigaben(), monatZu(monat)]); if (mz) throw new Error(mz);
+    const von = clean(akteur) || tt("Lohnbuchhaltung"), jetzt = new Date().toISOString(), gehen = new Map(), nicht = [];
+    for (const x of liste) { const k = freigabeSchluessel(monat, x.mitarbeiterId), alt = alle[k]; if (!alt || alt.status !== FREIGEGEBEN || alt.freigabeTs !== x.ts) nicht.push(x.mitarbeiterId); else gehen.set(k, { alt, rec: { ...alt, status: ZURUECKGENOMMEN, freigabeZurueckVon: von, freigabeZurueckTs: jetzt, freigabeZurueckGrund: clean(grund) } }); }
+    if (!gehen.size) return { recs: [], nicht };
+    await sSet(LOHN_FREIGABE_KEY, { ...alle, ...Object.fromEntries([...gehen].map(([k, x]) => [k, x.rec])) }).catch(freigabeServerRefus(monat));
+    if (await monatZu(monat)) { let fehler = null; for (const [k, x] of gehen) try { await freigabeNachAbschlussZurueck(monat, k, x.alt); } catch (e) { fehler = fehler || e; } if (fehler) throw fehler; }   // PR-lohn-c-02, wie bei der einzelnen
+    const recs = [...gehen.values()].map((x) => x.rec);
+    await Promise.all([...[...gehen.values()].map(({ alt, rec }) => Promise.resolve().then(() => logEreignis({ domaene: "lohn", aktion: "lohn_freigabe_zurueckgenommen", akteur: von, ref: freigabeSchluessel(rec.monat, rec.mitarbeiterId), vorher: FREIGEGEBEN, nachher: rec.status, grund: rec.freigabeZurueckGrund, details: { monat: rec.monat, mitarbeiterId: rec.mitarbeiterId, name: rec.name || null, freigegebenVon: alt.freigegebenVon || null, freigabeTs: alt.freigabeTs || null } })).catch(() => { /* die Spur hebt eine wahre Rücknahme nicht auf */ })),
+      glockenDanach(() => notificationsRepository.sendeAlle([...gehen].map(([k, { rec }]) => ({ an: "ma:" + rec.mitarbeiterId, typ: "lohn_freigabe", prioritaet: "wichtig", id: `lohn-freigabe-zurueck:${k}`, titel: tt("Lohn-Freigabe zurückgenommen"), text: `${rec.monat} — ${rec.freigabeZurueckGrund}`, ziel: { tab: "stunden" } }))))]);
+    freigabeInvalidiere(); return { recs, nicht };
   },
   // La ligne de Verlauf part APRÈS l'écriture, jamais avant : un témoin ne
   // parle pas d'un fait qui n'a pas eu lieu (hors ligne, quota plein, magasin
@@ -1043,6 +1055,7 @@ const _lohnRepositoryRoh = {
 // ne se chevauchent plus — la seconde relit ce que la première a écrit.
 // Sans cette file, cinq enregistrements lancés ensemble n'en laissaient
 // qu'un. Les lectures pures restent hors file (elles ne perdent rien).
+/* Z4 25.12 : chaque écriture d'une carte est aussi le geste de CETTE carte (storage.js, PR-dispo-c-08) : une lecture d'écran au milieu n'avance plus sa version. Les lectures du mois (kette1223/lesen.js) n'ont donc plus à attendre la file. 1 : la collision rejoue la file du dehors. */ for (const [schluessel, namen] of [[LOHN_FREIGABE_KEY, ["freigeben", "freigabeZuruecknehmen", "freigabenZuruecknehmen"]], [LOHN_KONDITIONEN_KEY, ["konditionenSetzen", "konditionenZuruecknehmen"]]]) for (const n of namen) { const roh = _lohnRepositoryRoh[n]; _lohnRepositoryRoh[n] = (a) => sSeriell(schluessel, () => roh(a), 1); }
 export const lohnRepository = seriellesRepository(LOHN_KONFIG_KEY, _lohnRepositoryRoh, {
   // 17.09.2026 — domaine `lohn` (la Freigabe du salaire). Les six LECTURES
   // que toute la maison consulte (les verrous, la config) restent dehors :

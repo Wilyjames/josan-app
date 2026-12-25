@@ -131,6 +131,11 @@ export const FAHRT = {
   "fg-f8": {
     titel: "Wer am meisten fährt", quelle: "Fahrgemeinschaften (bestätigte und eingetragene Fahrten)", ansicht: "fahrgemeinschaft", braucht: ["fahrtListe"],
     leser(x) {
+      if (/#zahl/.test(x.f.text)) {   // A5 25.12 : « Wie oft ist Joris selbst gefahren und wie oft mitgefahren? »
+        const z = zeitraum(x.f, "monat"), F = []; if (!x.f.person) return { gemessen: true, rueckfrage: true, kopf: "Von welcher Person?", zeilen: [] }; for (let t = z.von, n = 0; t <= z.bis && n < 400; t = plusTage(t, 1), n++) for (const f of fahrten(x, t)) if (istOrt(x, f.baustelle)) F.push({ f, t });
+        const selbst = F.filter(({ f }) => istPerson(x, f.fahrerName, f.fahrerId)), mit = F.filter(({ f }) => liste(f.mitfahrer).some((m) => istPerson(x, m.name, m.maId))), zeile = (wie) => ({ f, t }) => ({ text: `${tagWort(t)}: ${wie} nach ${txt(f.baustelle) || txt(f.zielOrt)}${wie === "mitgefahren" && txt(f.fahrerName) ? `, Fahrer ${txt(f.fahrerName)}` : ""}`, ziel: FG });
+        return satz(selbst.length || mit.length ? `${x.f.person}, ${z.wort}: ${selbst.length} Mal selbst gefahren, ${mit.length} Mal mitgefahren.` : `${x.f.person}, ${z.wort}: Es ist keine Fahrt eingetragen, weder als Fahrer noch als Mitfahrer.`, [...selbst.map(zeile("gefahren")), ...mit.map(zeile("mitgefahren"))], { ziel: FG, max: 20, grenze: "Gezählt sind eingetragene Fahrten, geplante zählen mit." });
+      }
       const z = zeitraum(x.f, "monat"), je = new Map(); for (let t = z.von, n = 0; t <= z.bis && n < 40; t = plusTage(t, 1), n++) for (const f of fahrten(x, t)) if (istOrt(x, f.baustelle) && txt(f.fahrerName)) je.set(txt(f.fahrerName), (je.get(txt(f.fahrerName)) || 0) + 1);
       const r = [...je].sort((a, b) => (x.f.wenig ? a[1] - b[1] : b[1] - a[1]) || a[0].localeCompare(b[0])); if (!r.length) return satz(`${z.wort}: Es ist keine Fahrt eingetragen.`, [], { ziel: FG });
       const oben = r.filter((e) => e[1] === r[0][1]).map((e) => e[0]);

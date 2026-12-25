@@ -16,7 +16,7 @@ const wo = (x, jetzt) => [x.iso ? (() => { const t = tagWort(x.iso, jetzt); retu
 
 /** @param knopf  die Lösung, die als voller Knopf dasteht : der Satz ist IHRE Wirkung, nie die eines Knopfs, der hier fehlt
  *  @param nach  zählt hoch, wenn die Lösung gerechnet ist ; 0 : noch nicht  @param neu () lässt auch die Knöpfe neu rechnen  @param laden nur für Bänke  @param ohneWirkung  die Wirkung steht schon über dem Knopf (der offene Fall in Wilys Fenster) */
-export default function DossierStand({ ursache, dinge, wer, nach = 0, neu = null, knopf = "", wirkung = "", ohneWirkung = false, laden = dossierLaden }) {
+export default function DossierStand({ ursache, dinge, wer, nach = 0, neu = null, knopf = "", wirkung = "", gewaehlt = false, ohneWirkung = false, laden = dossierLaden }) {
   const [s, setS] = useState(null), [liest, setLiest] = useState(false), [alle, setAlle] = useState(false);
   useEffect(() => {
     if (!nach) return undefined; let da = true;
@@ -27,7 +27,7 @@ export default function DossierStand({ ursache, dinge, wer, nach = 0, neu = null
   const lesen = async () => { setLiest(true); try { await (await laden(wer)).dossierNeuLesen(); } catch (e) { console.warn("[dossier]", e && e.message); } if (neu) neu(); else setLiest(false); };
   return (
     <>
-      {ohneWirkung ? null : <p className="loes-w">{(beste && beste.wirkung) || wirkung}</p>}
+      {ohneWirkung ? null : <p className="loes-w">{(!gewaehlt && beste && beste.wirkung) || wirkung}</p>}
       {frist ? <p className="loes-w loes-frist">{frist}</p> : null}
       {m ? (
         <div className="loes-stand" data-stand={m.antwort} data-farbe={FARBE[m.antwort]} role="status">
