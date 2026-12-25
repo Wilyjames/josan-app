@@ -52,7 +52,7 @@ const DOSSIER = (() => {
   function tafel() { const d = D(), l = posten(); return `<section id="dossier" data-modus="${MODI[S.modus]}" aria-label="${rein(d.titel)}">${kopf(d, l)}${probe()}${frise()}${lageT(d, l)}${liste(l)}${mach(d)}${loes(l)}${wily(d)}</section>`; }
   /* Wo das Dossier steht: Ausgangslage, Prüfen (eine Probe, ein Schritt läuft), Ergebnis (gedrückt und beantwortet) */
   function nachziehen() {
-    const e = $('dossier'); if (!e) return; const nr = e.querySelector('.loes.fertig,.do-gut') ? 2 : S.modus === 2 || e.querySelector('[aria-busy],[data-do="loesungJa"]') ? 1 : 0;
+    const e = $('dossier'); if (!e) return; const nr = e.querySelector('.loes.fertig:not(.wartet),.do-gut') ? 2 : S.modus === 2 || e.querySelector('[aria-busy],[data-do="loesungJa"]') ? 1 : 0;
     e.querySelectorAll('.do-frise li').forEach((x, i) => { const k = i < nr ? 'war' : i === nr ? 'ist' : ''; if (x.className !== k) x.className = k; if (i === nr) x.setAttribute('aria-current', 'step'); else x.removeAttribute('aria-current'); });
   }
   /* Wer weitergeht, verliert das Dossier nicht: Es wartet als Zeile über der Tafel */
