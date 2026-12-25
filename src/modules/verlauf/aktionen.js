@@ -112,7 +112,7 @@ export const AKTION_LABEL = {
   // 04.09.2026 (13 h), session — quatre codes de la ronde ABC sans libelle (superviseur) : la paie d un homme
   // et les refus de cascade ne sortent pas en snake_case brut au Verlauf.
   lohn_freigegeben: "Lohn freigegeben", lohn_freigabe_nicht_angenommen: "Lohn-Freigabe vom Server nicht angenommen", lohn_freigabe_angenommen: "Lohn-Freigabe jetzt beim Server",
-  lohn_freigabe_zurueckgenommen: "Lohn-Freigabe zurückgenommen", lohn_auszahlung_bestaetigt: "Lohn als bezahlt bestätigt", lohn_auszahlung_zurueck: "Bestätigung « Lohn bezahlt » zurückgenommen",
+  fuhrpark_lohnabzug_zurueckgenommen: "Lohnabzug zurückgenommen", material_lohnabzug_zurueckgenommen: "Lohnabzug (Material) zurückgenommen", lohn_freigabe_zurueckgenommen: "Lohn-Freigabe zurückgenommen", lohn_auszahlung_bestaetigt: "Lohn als bezahlt bestätigt", lohn_auszahlung_zurueck: "Bestätigung « Lohn bezahlt » zurückgenommen",
   baustelle_loeschen_verweigert: "Löschen der Baustelle verweigert",
   verwaiste_baustellen_bereinigen_verweigert: "Bereinigung verwaister Baustellen verweigert", kaskade_foto_unlesbar: "Sicherung vor der Kaskade nicht lesbar",   // F8 (14.11.2026, TRAIN-42 Z.44) · AUS planung:kaskade_foto_h3 — emetteur pose dans le MEME lot : src/lib/kaskadeFotoH3.js#fotoMitNotiz, appele par baustelleCascade.js:3077. REMPLACER JAMAIS INSERER
   // 05.09.2026 · S07 — le Stundenzettel remis a enfin sa ligne (lohn/repository.js#nachweisErzeugt).
@@ -700,7 +700,6 @@ export const AKTION_LABEL = {
   lohn_sonderfall_aufgehoben: "Lohn-Sonderfall aufgehoben",
   lohnabzug_abgelehnt: "Lohnabzug abgelehnt",
   lohnabzug_bestaetigt: "Lohnabzug bestätigt",
-  fuhrpark_lohnabzug_zurueckgenommen: "Fuhrpark-Lohnabzug zurückgenommen", material_lohnabzug_zurueckgenommen: "Material-Lohnabzug zurückgenommen",
   lohnabzug_vorgeschlagen: "Lohnabzug vorgeschlagen", material_lohnabzug_vorgeschlagen: "Material-Lohnabzug vorgeschlagen", material_lohnabzug_bestaetigt: "Material-Lohnabzug bestätigt", material_lohnabzug_abgelehnt: "Material-Lohnabzug abgelehnt", material_lohnabzug_zurueckgezogen: "Material-Lohnabzug zurückgezogen", fuhrpark_lohnabzug_vorgeschlagen: "Fuhrpark-Lohnabzug vorgeschlagen", fuhrpark_lohnabzug_bestaetigt: "Fuhrpark-Lohnabzug bestätigt", fuhrpark_lohnabzug_abgelehnt: "Fuhrpark-Lohnabzug abgelehnt", fuhrpark_lohnabzug_zurueckgezogen: "Fuhrpark-Lohnabzug zurückgezogen",   // T07 (13.11) : les 4 codes de fuhrpark/abzugTuer.js et lohn/fuhrparkAbzug.js (k1676 ②)
   // ============================================================
   //  05.09.2026 (ÉCART ABBILDUNG) — LES HUIT CODES DE LA KLÄRUNG PARLAIENT
