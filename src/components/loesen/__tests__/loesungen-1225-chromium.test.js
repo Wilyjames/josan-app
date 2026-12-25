@@ -118,4 +118,10 @@ describe("der Beweis (25.12., ZWILLING-SMART-3 ; zwilling:dossier_1225)", () => 
     // die Liste fasst sie mit einer anderen Sache zusammen : auch diese Zeile sagt es
     await page.evaluate((x) => window.__auch(x), { ursache: "zusage", dinge: [ZUSAGEN.dinge[0], { id: "schicht:2026-12-21:2-2", name: "Musterstadt Gbf", namen: ["Bruno Probe"] }] }); await page.getByText("Wieder offen: 2 Zusagen fehlen noch.").waitFor(); expect(await page.locator('[data-beweis="offen"] button').count()).toBeGreaterThan(0); await page.evaluate((x) => window.__auch(x), { ursache: "zahlung", dinge: [ZUSAGEN.dinge[0]] }); await page.waitForTimeout(200); expect(await page.locator('[data-beweis="offen"]').count()).toBe(0);   // dieselbe Schicht, eine andere Sache
   });
+  it("ein offener Fall : gedrückt und noch offen, dann ist derselbe Druck nicht mehr der goldene Knopf ; « Wieder offen » bringt ihn zurück", async () => {
+    if (!browser()) return; const F = { ...ZUSAGEN, einzeln: true }; await zeigen(F); await page.locator(".loes-ja").click(); await page.getByText("2 Personen erinnert, 23:12").waitFor(); const b = (satz) => page.evaluate(([p, y]) => window.__beweis(p, y), [F, { schritte: [], stand: "offen", satz, offen: [["schicht:2026-12-21:1-3", "x"]] }]);
+    await b("Noch offen: 2 Zusagen fehlen noch."); await page.getByText("Noch offen: 2 Zusagen fehlen noch.").waitFor(); expect(await page.locator(".loes-ja").count()).toBe(0); expect(await knopf("Rückgängig").count()).toBe(1); expect((await lesen()).text).toContain("2 Personen erinnert, 23:12");
+    await knopf("Andere Lösung").click(); expect(await page.locator("[data-loesung]").last().getAttribute("data-loesung")).toBe("zusage-erinnern"); expect(await page.locator(".loes-ja").count()).toBe(0);
+    await b("Wieder offen: 2 Zusagen fehlen noch."); await page.getByText("Wieder offen: 2 Zusagen fehlen noch.").waitFor(); expect(await page.locator(".loes-ja").count()).toBe(1);
+  });
 });
