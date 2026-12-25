@@ -39,7 +39,7 @@
   },
   "alt_widerspruch": 2,
   "gestes_ohne_ablauf": {
-   "D5": 221,
+   "D5": 222,
    "DL": 16
   }
  },
@@ -11352,7 +11352,7 @@
     "Un Tausch genehmigt qui dort n'est signalé que par la puce liegengebliebene (timeline.js:449), sans relance"
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/modules/autopilotPlanung/tauschAuto.js:63 (autopilotPlanungAn noetig 4, ET TAUSCH_AUTO_FREIGEGEBEN l.21)\",\"src/modules/autopilotPlanung/schalter.js:39\",\"supabase/migrations/20261214130100…",
+    "regler": "{\"wo\":[\"src/modules/autopilotPlanung/tauschAuto.js:63 (autopilotPlanungAn noetig 4, ET TAUSCH_AUTO_FREIGEGEBEN l.21)\",\"src/modules/autopilotPlanung/schalter.js:45\",\"supabase/migrations/20261214130100…",
     "kette": "propre (domaine plan) pour l'inscription ; la décision n'a aucun niveau"
    },
    "paie": false,
@@ -11575,7 +11575,7 @@
     "Aucun départ sans phrase humaine (voir erkennung)"
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/assistent/wissen/vollHandeln.js:144 (autonomieAnwenden : niveau de la ligne vs STUFE_NOETIG l.64)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:139 (zwilling_autonomie_…",
+    "regler": "{\"wo\":[\"src/lib/assistent/wissen/vollHandeln.js:145 (autonomieAnwenden : niveau de la ligne vs STUFE_NOETIG l.64)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:139 (zwilling_autonomie_…",
     "kette": "propre (ligne du catalogue de chaque Auftrag, pas le domaine autopilot « plan » : autopilotDarf n'est lu nulle part dans le module) ; la suite (Wochenplan, cloche) démarre par l'écriture de la porte,…"
    },
    "paie": false,
@@ -11703,7 +11703,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "réponse affichée sous une question",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:996"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:998"
    },
    "schritte": [
     {
@@ -11742,7 +11742,7 @@
    "ereignis": {
     "art": "signal",
     "was": "refus de droit dans une réponse de Wily",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:751"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:753"
    },
    "schritte": [
     {
@@ -11800,7 +11800,7 @@
     "Aucune suite automatique : l'Entwurf attend dans le Regler sans cloche — brancher une cloche à la Chefin à la création d'un Entwurf"
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/assistent/wissen/vollHandeln.js:144\",\"src/modules/assistent/vollHandelnTueren.js:72 (josan:voll_handeln_1213)\"],\"granularite\":\"ablauf\"}",
+    "regler": "{\"wo\":[\"src/lib/assistent/wissen/vollHandeln.js:145\",\"src/modules/assistent/vollHandelnTueren.js:72 (josan:voll_handeln_1213)\"],\"granularite\":\"ablauf\"}",
     "kette": "rien ne le démarre seul ; l'application dans le Regler a son propre Ja (vollHandelnTueren.js:98)"
    },
    "paie": false,
@@ -12211,7 +12211,7 @@
     "En mode tables, l'état archivé n'existe qu'en KV (repository.js:1331)."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:64 (autopilotDarf : aucun appel pour « komm » dans src)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, ni…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:66 (autopilotDarf : aucun appel pour « komm » dans src)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, ni…",
     "kette": "démarré par la cloche de D4.chat.maSchreibt ; rouverture automatique au message suivant"
    },
    "paie": false,
@@ -12254,7 +12254,7 @@
     "Anniversaire : rien ne le rappelle hors de l'ouverture du fil ; brancher une cloche du matin aux membres."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:64 (autopilotDarf : aucun appel pour « komm » dans src)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, ni…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:66 (autopilotDarf : aucun appel pour « komm » dans src)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, ni…",
     "kette": "rien ne le démarre"
    },
    "paie": false,
@@ -12294,7 +12294,7 @@
     "Aucune détection d'abus (pas de signalement)."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:64 (autopilotDarf : aucun appel pour « komm » dans src)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, ni…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:66 (autopilotDarf : aucun appel pour « komm » dans src)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, ni…",
     "kette": "rien ne le démarre"
    },
    "paie": false,
@@ -12358,7 +12358,7 @@
     "Réglage pur, aucune suite ; rien à automatiser au-delà du niveau 3."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:64 (autopilotDarf : aucun appel pour « komm » dans src)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, ni…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:66 (autopilotDarf : aucun appel pour « komm » dans src)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, ni…",
     "kette": "rien ne le démarre"
    },
    "paie": false,
@@ -12415,7 +12415,7 @@
     "Pas de délai de réponse ni d'escalade : brancher une Frist bureau (komm) qui relance teamleiter."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:64 (autopilotDarf : aucun appel pour « komm » dans src)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, ni…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:66 (autopilotDarf : aucun appel pour « komm » dans src)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, ni…",
     "kette": "démarré par la cloche de D4.chat.maSchreibt ; aucun niveau hérité"
    },
    "paie": false,
@@ -12452,7 +12452,7 @@
     "aucune suite lancée par le code dans le catalogue ; la dissection nomme : plan (Wochenplan) : le Kasten dupliqué, hors lot"
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:64 (autopilotDarf : aucun appel pour « komm » dans src)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, ni…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:66 (autopilotDarf : aucun appel pour « komm » dans src)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, ni…",
     "kette": "hérite du geste plan (pas de niveau propre)"
    },
    "paie": false,
@@ -12489,7 +12489,7 @@
     "aucune suite lancée par le code dans le catalogue ; la dissection nomme : koordination : le profil d'en face décide le fait (Entscheidungsfeld)"
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:64 (autopilotDarf : aucun appel pour « komm » dans src)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, ni…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:66 (autopilotDarf : aucun appel pour « komm » dans src)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, ni…",
     "kette": "démarré par la délégation (koordination, hors lot)"
    },
    "paie": false,
@@ -12524,7 +12524,7 @@
     "aucune suite lancée par le code dans le catalogue ; la dissection nomme : Profil › GruppenNachweise (src/modules/chat/components/TeamGruppen.jsx:216) ; QM/audit lisent les Nachweise (hors lot)"
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:64 (autopilotDarf : aucun appel pour « komm » dans src)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, ni…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:66 (autopilotDarf : aucun appel pour « komm » dans src)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, ni…",
     "kette": "démarré par D4.chat.gruppeUnterweisung ; aucun niveau"
    },
    "paie": false,
@@ -12573,7 +12573,7 @@
     "Aucune cloche ni relance des membres qui n'ont pas confirmé ; brancher un rappel à J+2 et un compte au bureau (team_unterweisung_offen_buero existe, gruppen.js:121, sans écran ici)."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:64 (autopilotDarf : aucun appel pour « komm » dans src)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, ni…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:66 (autopilotDarf : aucun appel pour « komm » dans src)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, ni…",
     "kette": "aucun niveau ; la confirmation (D4.chat.gruppeBestaetigung) attend que le MA ouvre la bande"
    },
    "paie": false,
@@ -12608,7 +12608,7 @@
     "aucune suite lancée par le code dans le catalogue ; la dissection nomme : antraege : décision de l'Abteilung destinataire (EINREICHEN_ZIEL, src/modules/chat/einreichenZiel.js:19)"
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:64 (autopilotDarf : aucun appel pour « komm » dans src)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, ni…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:66 (autopilotDarf : aucun appel pour « komm » dans src)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, ni…",
     "kette": "hérite du geste de dépôt (aucun niveau propre)"
    },
    "paie": false,
@@ -12660,7 +12660,7 @@
     "Umfrage : aucune échéance ni clôture automatique ; brancher une clôture à date et une cloche du résultat à l'auteur."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:64 (autopilotDarf : aucun appel pour « komm » dans src)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, ni…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:66 (autopilotDarf : aucun appel pour « komm » dans src)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, ni…",
     "kette": "rien ne le démarre : participation à la main"
    },
    "paie": false,
@@ -12710,7 +12710,7 @@
     "↩ gelesen sans effet en mode tables (repository.js:1304)."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:64 (autopilotDarf : aucun appel pour « komm » dans src)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, ni…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:66 (autopilotDarf : aucun appel pour « komm » dans src)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, ni…",
     "kette": "rien ne le démarre"
    },
    "paie": false,
@@ -12762,7 +12762,7 @@
     "La cloche n'est qu'au niveau « wichtig » sans escalade ; aucun Ablauf du Netz ne démarre sur chat.nachricht."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:64 (autopilotDarf : aucun appel pour « komm » dans src)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, ni…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:66 (autopilotDarf : aucun appel pour « komm » dans src)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, ni…",
     "kette": "rien ne le démarre : la suite (réponse du bureau) attend un humain ; aucun niveau komm n'est hérité"
    },
    "paie": false,
@@ -12804,7 +12804,7 @@
     "aucune suite lancée par le code dans le catalogue ; la dissection nomme : antraege/maHeute : Check-in et statut vorort (checkinBuchen, statusMelden) ; anforderungen : la Dispo lit la réponse (team_anforderung_antworten)"
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:64 (autopilotDarf : aucun appel pour « komm » dans src)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, ni…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:66 (autopilotDarf : aucun appel pour « komm » dans src)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, ni…",
     "kette": "les Anforderungen viennent d'un Ablauf Dispo hors lot (anforderungen) ; aucun niveau partagé"
    },
    "paie": false,
@@ -13409,7 +13409,7 @@
     "planErledigt (repère local, interrupteur AUS) n'est pas partagé : un collègue rejoue l'étape."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"autopilotDarf(\\\"verw\\\", …) src/lib/autopilot/autopilot.js:62 — jamais appelé dans src/modules/datencenter\",\"src/modules/datencenter/zurueckstellung.js:49 (datencenter:fakt_ohne_ids, forme de …",
+    "regler": "{\"wo\":[\"autopilotDarf(\\\"verw\\\", …) src/lib/autopilot/autopilot.js:64 — jamais appelé dans src/modules/datencenter\",\"src/modules/datencenter/zurueckstellung.js:49 (datencenter:fakt_ohne_ids, forme de …",
     "kette": "rien ne lit de niveau ; un report revient seul à sa date (wiedervorlage) mais sans signal"
    },
    "paie": false,
@@ -13449,7 +13449,7 @@
     "Aucun signal à l'arrivée d'une pièce (seul un badge) — brancher une cloche au service de la catégorie."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"autopilotDarf(\\\"verw\\\", …) src/lib/autopilot/autopilot.js:62 — jamais appelé dans src/modules/datencenter\"],\"granularite\":\"aucun\"}",
+    "regler": "{\"wo\":[\"autopilotDarf(\\\"verw\\\", …) src/lib/autopilot/autopilot.js:64 — jamais appelé dans src/modules/datencenter\"],\"granularite\":\"aucun\"}",
     "kette": "rien ne suit le Stand ; aucune suite déclenchée"
    },
    "paie": false,
@@ -13488,7 +13488,7 @@
     "Le Papierkorb du centre ne se vide jamais et ne prévient personne — rien à brancher sans décision (la pièce d'origine reste)."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"autopilotDarf(\\\"verw\\\", …) src/lib/autopilot/autopilot.js:62 — jamais appelé dans src/modules/datencenter\"],\"granularite\":\"aucun\"}",
+    "regler": "{\"wo\":[\"autopilotDarf(\\\"verw\\\", …) src/lib/autopilot/autopilot.js:64 — jamais appelé dans src/modules/datencenter\"],\"granularite\":\"aucun\"}",
     "kette": "rien ne suit"
    },
    "paie": false,
@@ -13524,7 +13524,7 @@
     "Aucun déclencheur : pas d'échéance d'audit qui lance la préparation."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"autopilotDarf(\\\"verw\\\", …) src/lib/autopilot/autopilot.js:62 — jamais appelé dans src/modules/datencenter\"],\"granularite\":\"aucun\"}",
+    "regler": "{\"wo\":[\"autopilotDarf(\\\"verw\\\", …) src/lib/autopilot/autopilot.js:64 — jamais appelé dans src/modules/datencenter\"],\"granularite\":\"aucun\"}",
     "kette": "rien ne démarre la suite : le paquet sort de l'app"
    },
    "paie": false,
@@ -13566,7 +13566,7 @@
     "Aucune relance si le Mitarbeiter ne dépose rien avant la vacation — brancher une échéance = première vacation (pflichtVorEinsatzAusLage frist, deckungLage.js:284)."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"autopilotDarf(\\\"verw\\\", …) src/lib/autopilot/autopilot.js:62 — jamais appelé dans src/modules/datencenter\",\"src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27 (autopilotDarf(\\\"verw\\…",
+    "regler": "{\"wo\":[\"autopilotDarf(\\\"verw\\\", …) src/lib/autopilot/autopilot.js:64 — jamais appelé dans src/modules/datencenter\",\"src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27 (autopilotDarf(\\\"verw\\…",
     "kette": "propre (domaine verw) mais par une AUTRE porte : au niveau 4 la Verwaltung demande seule (dokumentAnfordernAuto.js:74), le Datencenter non"
    },
    "paie": false,
@@ -13642,7 +13642,7 @@
    "suite_hors": [],
    "trous": [],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/dokument/vorschlaege.js:40 (VORSCHLAEGE_AKTIV, constante)\",\"autopilotDarf(\\\"verw\\\", …) src/lib/autopilot/autopilot.js:62 — jamais appelé dans src/modules/datencenter\"],\"granularite\":\"…",
+    "regler": "{\"wo\":[\"src/lib/dokument/vorschlaege.js:40 (VORSCHLAEGE_AKTIV, constante)\",\"autopilotDarf(\\\"verw\\\", …) src/lib/autopilot/autopilot.js:64 — jamais appelé dans src/modules/datencenter\"],\"granularite\":\"…",
     "kette": "la suite vorschlagKlaeren part de la cloche, sans niveau"
    },
    "paie": false,
@@ -13677,7 +13677,7 @@
     "Aucun délai : une proposition peut attendre indéfiniment (pas de rappel ni d'escalade) — brancher une relance après N jours."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"autopilotDarf(\\\"verw\\\", …) src/lib/autopilot/autopilot.js:62 — jamais appelé dans src/modules/datencenter\"],\"granularite\":\"aucun\"}",
+    "regler": "{\"wo\":[\"autopilotDarf(\\\"verw\\\", …) src/lib/autopilot/autopilot.js:64 — jamais appelé dans src/modules/datencenter\"],\"granularite\":\"aucun\"}",
     "kette": "propre : rien ne la démarre en niveau, elle attend la Verwaltung ; la suite (couverture, Nachweis-Paket) lit le Zeiger sans niveau"
    },
    "paie": false,
@@ -13714,7 +13714,7 @@
    "suite_hors": [],
    "trous": [],
    "niveau": {
-    "regler": "{\"wo\":[\"autopilotDarf(\\\"verw\\\", …) src/lib/autopilot/autopilot.js:62 — jamais appelé dans src/modules/datencenter\"],\"granularite\":\"aucun\"}",
+    "regler": "{\"wo\":[\"autopilotDarf(\\\"verw\\\", …) src/lib/autopilot/autopilot.js:64 — jamais appelé dans src/modules/datencenter\"],\"granularite\":\"aucun\"}",
     "kette": "la question reposée relance vorschlagKlaeren, sans niveau"
    },
    "paie": false,
@@ -13747,7 +13747,7 @@
     "Pas de suite déclenchée (la couverture lit, personne n'est prévenu) — brancher une cloche au porteur ou au service si le Zeiger couvre une exigence ouverte."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"autopilotDarf(\\\"verw\\\", …) src/lib/autopilot/autopilot.js:62 — jamais appelé dans src/modules/datencenter\"],\"granularite\":\"aucun\"}",
+    "regler": "{\"wo\":[\"autopilotDarf(\\\"verw\\\", …) src/lib/autopilot/autopilot.js:64 — jamais appelé dans src/modules/datencenter\"],\"granularite\":\"aucun\"}",
     "kette": "rien ne démarre une suite ; la couverture relit le Zeiger"
    },
    "paie": false,
@@ -15301,7 +15301,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "question relayée depuis l'assistant ou le PlanungsPanel",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:772"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:774"
    },
    "schritte": [
     {
@@ -15411,7 +15411,7 @@
     "Réglage légal : ne doit jamais être basculé par le jumeau (plafond 1) — non codé."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:55 (autopilotStufe('plan') — existe, non lu ici)\",\"src/lib/autopilot/autopilot.js:64 (autopilotDarf)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sq…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:55 (autopilotStufe('plan') — existe, non lu ici)\",\"src/lib/autopilot/autopilot.js:66 (autopilotDarf)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sq…",
     "kette": "un seul curseur : le Wochenplan lit la clé"
    },
    "paie": false,
@@ -15467,7 +15467,7 @@
     "Rien ne relance les Schichten non confirmées (offeneZusagen) — brancher Bestätigung stellvertretend proposée."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:55 (autopilotStufe('verw') — existe, non lu ici)\",\"src/lib/autopilot/autopilot.js:64 (autopilotDarf)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sq…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:55 (autopilotStufe('verw') — existe, non lu ici)\",\"src/lib/autopilot/autopilot.js:66 (autopilotDarf)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sq…",
     "kette": "propre : la cascade (plan, documents) suit le clic sans niveau ; la suite paie n'a pas de domaine"
    },
    "paie": false,
@@ -15503,7 +15503,7 @@
     "Aucun déclencheur par la fin des Einsätze."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:55 (autopilotStufe('plan') — existe, non lu ici)\",\"src/lib/autopilot/autopilot.js:64 (autopilotDarf)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sq…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:55 (autopilotStufe('plan') — existe, non lu ici)\",\"src/lib/autopilot/autopilot.js:66 (autopilotDarf)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sq…",
     "kette": "propre : l'événement baustellenende part vers le jumeau (n3), sans niveau"
    },
    "paie": false,
@@ -15551,7 +15551,7 @@
     "La vérification (géocodage) n'est jamais lancée seule après la saisie."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:55 (autopilotStufe('plan') — existe, non lu ici)\",\"src/lib/autopilot/autopilot.js:64 (autopilotDarf)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sq…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:55 (autopilotStufe('plan') — existe, non lu ici)\",\"src/lib/autopilot/autopilot.js:66 (autopilotDarf)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sq…",
     "kette": "rien ne le démarre"
    },
    "paie": false,
@@ -15587,7 +15587,7 @@
     "Aucun lien entre l'import qui perd une Schicht au sigle inconnu et cet écran."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:55 (autopilotStufe('plan') — existe, non lu ici)\",\"src/lib/autopilot/autopilot.js:64 (autopilotDarf)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sq…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:55 (autopilotStufe('plan') — existe, non lu ici)\",\"src/lib/autopilot/autopilot.js:66 (autopilotDarf)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sq…",
     "kette": "rien ne le démarre"
    },
    "paie": false,
@@ -15623,7 +15623,7 @@
     "Aucune suite automatique après Umhängen (réactivation proposée à la main)."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:55 (autopilotStufe('verw') — existe, non lu ici)\",\"src/lib/autopilot/autopilot.js:64 (autopilotDarf)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sq…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:55 (autopilotStufe('verw') — existe, non lu ici)\",\"src/lib/autopilot/autopilot.js:66 (autopilotDarf)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sq…",
     "kette": "rien ne le démarre"
    },
    "paie": false,
@@ -15661,7 +15661,7 @@
     "Aucun signal au Mitarbeiter dont le compte est relié."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:55 (autopilotStufe('verw') — existe, non lu ici)\",\"src/lib/autopilot/autopilot.js:64 (autopilotDarf)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sq…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:55 (autopilotStufe('verw') — existe, non lu ici)\",\"src/lib/autopilot/autopilot.js:66 (autopilotDarf)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sq…",
     "kette": "rien ne le démarre : la carte n'existe qu'à l'écran"
    },
    "paie": false,
@@ -15721,7 +15721,7 @@
     "Pas de suite vers Personalakte/Nachweise (verwaltung) déclenchée par le code."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:55 (autopilotStufe('verw') — existe, non lu ici)\",\"src/lib/autopilot/autopilot.js:64 (autopilotDarf)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sq…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:55 (autopilotStufe('verw') — existe, non lu ici)\",\"src/lib/autopilot/autopilot.js:66 (autopilotDarf)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sq…",
     "kette": "rien ne le démarre : chaque pas attend un clic ; l'acceptation de l'invitation (Mitarbeiter) n'a pas de niveau"
    },
    "paie": false,
@@ -15756,7 +15756,7 @@
     "Aucune trace au Verlauf pour chefTel, zielStunden, social, PSA — brancher logEreignis."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:55 (autopilotStufe('verw') — existe, non lu ici)\",\"src/lib/autopilot/autopilot.js:64 (autopilotDarf)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sq…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:55 (autopilotStufe('verw') — existe, non lu ici)\",\"src/lib/autopilot/autopilot.js:66 (autopilotDarf)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sq…",
     "kette": "rien ne le démarre"
    },
    "paie": false,
@@ -15803,7 +15803,7 @@
     "« automatisch » affiché pour frei/toleranz (l.216) mais aucun geste ne se fait seul pour ueber."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:55 (autopilotStufe('plan') — existe, non lu ici)\",\"src/lib/autopilot/autopilot.js:64 (autopilotDarf)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sq…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:55 (autopilotStufe('plan') — existe, non lu ici)\",\"src/lib/autopilot/autopilot.js:66 (autopilotDarf)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sq…",
     "kette": "rien ne le démarre : la Freigabe attend un clic"
    },
    "paie": false,
@@ -15838,7 +15838,7 @@
     "Un changement de droits ne devrait jamais monter au-delà du niveau 2 : aucun plafond codé côté jumeau pour ce geste."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:55 (autopilotStufe('verw') — existe, non lu ici)\",\"src/lib/autopilot/autopilot.js:64 (autopilotDarf)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sq…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:55 (autopilotStufe('verw') — existe, non lu ici)\",\"src/lib/autopilot/autopilot.js:66 (autopilotDarf)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sq…",
     "kette": "rien ne le démarre"
    },
    "paie": false,
@@ -15873,7 +15873,7 @@
     "aucune suite lancée par le code dans le catalogue ; la dissection nomme : Wochenplan: die neu gesperrten MA sind nicht mehr planbar (außerhalb des Pakets)"
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:55 (autopilotStufe('verw') — existe, non lu ici)\",\"src/lib/autopilot/autopilot.js:64 (autopilotDarf)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sq…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:55 (autopilotStufe('verw') — existe, non lu ici)\",\"src/lib/autopilot/autopilot.js:66 (autopilotDarf)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sq…",
     "kette": "un seul curseur : le plan applique la règle sans niveau propre"
    },
    "paie": false,
@@ -15908,7 +15908,7 @@
     "Sans fix_gros1, aucune trace (l.1085)."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:55 (autopilotStufe('verw') — existe, non lu ici)\",\"src/lib/autopilot/autopilot.js:64 (autopilotDarf)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sq…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:55 (autopilotStufe('verw') — existe, non lu ici)\",\"src/lib/autopilot/autopilot.js:66 (autopilotDarf)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sq…",
     "kette": "un seul curseur : la Vorschau lit le réglage"
    },
    "paie": false,
@@ -15963,7 +15963,7 @@
     "Befund zurückgenommen laisse la tâche liée ouverte."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:62\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:107\",\"supabase/migrations/20261…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:64\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:107\",\"supabase/migrations/20261…",
     "kette": "propre : la tâche naît chez le porteur (koordination) mais sa clôture ne revient pas au Befund — un seul curseur manque pour la chaîne"
    },
    "paie": false,
@@ -16004,7 +16004,7 @@
     "Regler ohne Wirkung aux niveaux 4 et 5."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:62\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:107\"],\"granularite\":\"domaene\"}",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:64\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:107\"],\"granularite\":\"domaene\"}",
     "kette": "rien ne le démarre : l'export DATEV (StatistikBereich.jsx:1215) reste un téléchargement manuel"
    },
    "paie": false,
@@ -16050,7 +16050,7 @@
     "Regler ohne Wirkung aux niveaux 1, 2, 5 (et 4 pour la suppression)."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:62\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:107\"],\"granularite\":\"domaene\"}",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:64\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:107\"],\"granularite\":\"domaene\"}",
     "kette": "hérite : une position avec Baustelle entre dans la Rentabilität ; une position sans Baustelle entre dans la file de Zuordnung (D4.statistik.kostenZuordnung), relue à l'ouverture"
    },
    "paie": false,
@@ -16098,7 +16098,7 @@
     "La Wirkung est tapée à la main : brancher la mesure sur la Rentabilität de la Baustelle avant/après la Frist."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:62\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:107\",\"supabase/migrations/20261…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:64\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:107\",\"supabase/migrations/20261…",
     "kette": "rien ne le démarre côté statistiker : aucune cloche ne revient au proposant quand la décision avance ou est mesurée"
    },
    "paie": false,
@@ -16158,7 +16158,7 @@
     "`verantwortlich` texte libre utilisé comme destinataire de cloche (entscheidungen.js:262) : remplacer par un profil."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:62\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:107\",\"supabase/migrations/20261…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:64\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:107\",\"supabase/migrations/20261…",
     "kette": "propre : la cloche part au profil du Bereich (BEREICH_DROLE), qui n'est souvent pas celui qui a le droit de trancher (teamleiter/chefin) — la suite ne démarre que si un teamleiter ouvre le Cockpit"
    },
    "paie": false,
@@ -16196,7 +16196,7 @@
     "Regler ohne Wirkung aux niveaux 2, 4, 5."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:62 (autopilotDarf('geld') — non lu dans statistik)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, domaine…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:64 (autopilotDarf('geld') — non lu dans statistik)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, domaine…",
     "kette": "propre (domaine geld) — mais aucun lecteur de niveau dans ce module : rien ne démarre la suite en niveau"
    },
    "paie": false,
@@ -16257,7 +16257,7 @@
     "« Alle Vorschläge annehmen » ne laisse ni cloche ni Verlauf récapitulatif (boucle unitaire) → la faire passer par zuordnungenEntscheiden."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:62\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:107\"],\"granularite\":\"domaene\"}",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:64\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:107\"],\"granularite\":\"domaene\"}",
     "kette": "rien ne le démarre : ni la Rentabilität ni le Cockpit ne sont relancés par un signal, ils relisent à l'ouverture (propre, domaine geld, jamais lu)"
    },
    "paie": false,
@@ -16328,7 +16328,7 @@
     "Regler ohne Wirkung aux niveaux 4 et 5."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:62\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:107\"],\"granularite\":\"domaene\"}",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:64\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:107\"],\"granularite\":\"domaene\"}",
     "kette": "hérite : l'Erlös re-réparti change la Rentabilität et donc les alarmes (D4.statistik.wirtschaftsAlarme) à la prochaine ouverture"
    },
    "paie": false,
@@ -16372,7 +16372,7 @@
     "Changer les seuils ne prévient personne (entscheidungen.js:389)."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:62\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:107\",\"src/modules/statistik/ala…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:64\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:107\",\"src/modules/statistik/ala…",
     "kette": "propre (domaine geld) mais rien ne démarre la suite : une alarme « rot ohne Entscheidung » n'ouvre ni proposition ni Befund, elle attend un clic"
    },
    "paie": false,
@@ -16411,7 +16411,7 @@
     "Regler ohne Wirkung aux niveaux 1, 2, 4, 5."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:62 (autopilotDarf('geld') — non lu dans statistik)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, domaine…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:64 (autopilotDarf('geld') — non lu dans statistik)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, domaine…",
     "kette": "propre (domaine geld) — mais aucun lecteur de niveau dans ce module : rien ne démarre la suite en niveau"
    },
    "paie": false,
@@ -16522,7 +16522,7 @@
     "Le niveau n'est lu que par Wily, pas par le panneau AufgabePanel"
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/assistent/wissen/vollHandeln.js:92\",\"src/lib/assistent/wissen/vollHandeln.js:144\"],\"granularite\":\"ablauf\"}",
+    "regler": "{\"wo\":[\"src/lib/assistent/wissen/vollHandeln.js:93\",\"src/lib/assistent/wissen/vollHandeln.js:145\"],\"granularite\":\"ablauf\"}",
     "kette": "propre (ligne catalogue 9963932999) ; la suite chez le porteur n'hérite pas du niveau"
    },
    "paie": false,
@@ -16819,7 +16819,7 @@
     "Cascade interrompue jamais rejouée : verwaltungKaskadenWiederaufnehmen (repository.js:4092) sans appelant — brancher dans OfflineLeiste"
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:62 (autopilotDarf — aucun appel pour cet Ablauf)\",\"src/modules/zwillingRegler/etape7/stand.js:112\"],\"granularite\":\"aucun\"}",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:64 (autopilotDarf — aucun appel pour cet Ablauf)\",\"src/modules/zwillingRegler/etape7/stand.js:112\"],\"granularite\":\"aucun\"}",
     "kette": "un seul geste qui porte dix branches (cascade)"
    },
    "paie": false,
@@ -16919,7 +16919,7 @@
     "dokumentPruefen n'a aucun niveau : brancher autopilotDarf('verw',3/4) sur les pièces sans écart."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/modules/verwaltung/autopilot/schalter.js:10 (autopilotVerwAn)\",\"src/lib/autopilot/autopilot.js:62 (autopilotDarf)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwillin…",
+    "regler": "{\"wo\":[\"src/modules/verwaltung/autopilot/schalter.js:10 (autopilotVerwAn)\",\"src/lib/autopilot/autopilot.js:64 (autopilotDarf)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwillin…",
     "kette": "propre (domaine verw) pour chaque pas ; seul le pas « anfordern » lit le niveau ; la suite chez le MA (dépôt) n'a pas de niveau"
    },
    "paie": false,
@@ -17103,7 +17103,7 @@
     "Le changement de Sperrregel ne prévient pas l'Einsatzleitung : brancher une cloche dispo:einsatzleiter sur neuGesperrt (repository.js:3801)"
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:62 (autopilotDarf — aucun appel pour cet Ablauf)\",\"src/modules/zwillingRegler/etape7/stand.js:112\"],\"granularite\":\"aucun\"}",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:64 (autopilotDarf — aucun appel pour cet Ablauf)\",\"src/modules/zwillingRegler/etape7/stand.js:112\"],\"granularite\":\"aucun\"}",
     "kette": "propre (domaine verw) pour le montage ; rien pour les éditions"
    },
    "paie": false,
@@ -17145,7 +17145,7 @@
     "DL.lohn.lohnRechnen — Nach einer Freigabe den betroffenen Monat neu rechnen lassen und die Paie benachrichtigen (Urlaub statt Schicht bezahlt)."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:62 (autopilotDarf — aucun appel pour cet Ablauf)\",\"src/modules/zwillingRegler/etape7/stand.js:112\"],\"granularite\":\"aucun\"}",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:64 (autopilotDarf — aucun appel pour cet Ablauf)\",\"src/modules/zwillingRegler/etape7/stand.js:112\"],\"granularite\":\"aucun\"}",
     "kette": "rien ne le démarre au niveau : l'Einsatzleitung clique"
    },
    "paie": true,
@@ -17425,7 +17425,7 @@
     "Pièce expirée ou retirée : pas de cloche à l'Einsatzleitung sur l'homme devenu non planifiable"
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27\",\"src/modules/verwaltung/autopilot/schalter.js:10\",\"src/lib/autopilot/autopilot.js:62\"],\"granularite\":\"domaene\"}",
+    "regler": "{\"wo\":[\"src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27\",\"src/modules/verwaltung/autopilot/schalter.js:10\",\"src/lib/autopilot/autopilot.js:64\"],\"granularite\":\"domaene\"}",
     "kette": "propre (domaine verw) : seul dokumentAnfordern lit le niveau ; les autres pas sont des clics"
    },
    "paie": false,
@@ -17503,7 +17503,7 @@
     "mitarbeiterAnlegen n'a aucun appelant dans l'app"
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:62 (autopilotDarf — aucun appel pour cet Ablauf)\",\"src/modules/zwillingRegler/etape7/stand.js:112\"],\"granularite\":\"aucun\"}",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:64 (autopilotDarf — aucun appel pour cet Ablauf)\",\"src/modules/zwillingRegler/etape7/stand.js:112\"],\"granularite\":\"aucun\"}",
     "kette": "rien ne le démarre : chaque pas est un clic séparé ; la suite (Nachweis) ne démarre qu'à l'échéance"
    },
    "paie": false,
@@ -17647,7 +17647,7 @@
     "Signature terminée : aucun retour à la Verwaltung (pas de cloche « signé »)"
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:62 (autopilotDarf — aucun appel pour cet Ablauf)\",\"src/modules/zwillingRegler/etape7/stand.js:112\"],\"granularite\":\"aucun\"}",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:64 (autopilotDarf — aucun appel pour cet Ablauf)\",\"src/modules/zwillingRegler/etape7/stand.js:112\"],\"granularite\":\"aucun\"}",
     "kette": "hérite de la remise ; rappel par cron quotidien"
    },
    "paie": false,
@@ -17920,7 +17920,7 @@
    ],
    "trous": [],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:62 (autopilotDarf — aucun appel pour cet Ablauf)\",\"src/modules/zwillingRegler/etape7/stand.js:112\"],\"granularite\":\"aucun\"}",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:64 (autopilotDarf — aucun appel pour cet Ablauf)\",\"src/modules/zwillingRegler/etape7/stand.js:112\"],\"granularite\":\"aucun\"}",
     "kette": "hérite : déclenché par l'approbation, sans niveau propre"
    },
    "paie": false,
@@ -34057,6 +34057,11 @@
    {
     "id": "erfahrung.lehre_wiederoeffnen",
     "titel_de": "Lehre wieder öffnen",
+    "profil": "teamleiter"
+   },
+   {
+    "id": "erfahrung.lehre_bestaetigen",
+    "titel_de": "Lehre prüfen: « Stimmt noch » und « Rückgängig »",
     "profil": "teamleiter"
    },
    {

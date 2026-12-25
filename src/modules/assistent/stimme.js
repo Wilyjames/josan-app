@@ -452,7 +452,7 @@ export function vorlesenVorbereiten(sprache = "de", w = fenster(), eigene = wily
   if (String(sprache || "de").slice(0, 2) !== "de" || !schalterAn(WILY_STIMME_SCHALTER)) return false;
   try {
     const s = eigene(w); if (!s) return false; const d = s.da();
-    if (d === true) { s.bereit().catch(() => {}); return true; }
+    if (d === true) { s.bereit().then(() => s.nachholen && s.nachholen(netzFrei(w))).catch(() => {}); return true; }
     if (d === false && s.kann() && netzFrei(w)) { s.holen().catch(() => {}); return false; }   // im WLAN lädt die Stimme von selbst, sobald eine Frage abgeht
     if (d === null && nochmal && w && typeof w.setTimeout === "function") w.setTimeout(() => vorlesenVorbereiten(sprache, w, eigene, false), 600);
   } catch { /* keine eigene Stimme : die Stimme des Geräts liest */ }

@@ -70,6 +70,9 @@ export function franzoesisch(text) {
 }
 
 const SICHTBAR_ATTR_TECH = /^(className|class|style|key|id|ref|type|href|src|role|name|value|htmlFor|for|target|rel|method|action|tabIndex|width|height|viewBox|d|fill|stroke|xmlns|as|to|lang|dir|autoComplete|inputMode|pattern|step|min|max|accept|data-.*|on[A-Z].*)$/;
+/** Ordre du Chef (DEMANDES-CHEF-1225.md, « App en allemand seulement ») : l'app est allemande, SAUF la réponse à un
+ *  blessé, dite dans la langue de la personne. Une seule table, nommée par fichier ET constante ; tout le reste du fichier est lu. */
+export const NOTFALL_TABELLE = Object.freeze({ datei: "src/modules/assistent/notfallSprachen1225.js", konstante: "T" });
 const LABEL_KEYS = /^(label|labels|titel|title|text|texte|hinweis|hinweise|beschreibung|frage|fragen|antwort|meldung|meldungen|tooltip|placeholder|kurz|untertitel|subtitle|erklaerung|warum|satz|zeile|ausloeser|auslöser|trigger|ueberschrift|überschrift|leer|leertext|fehler|fehlertext|bestaetigung|knopf|knopftext|aktion|aktionText|was|wann|wie|anzeige|beschriftung|caption|message|ziel|schritt|tipp|info|hilfe|lesart|bedeutung|grund|zusammenfassung|summary|description|heading)$/i;
 const ZEIGE_FN = /^(tt|t|alert|confirm|prompt|toast\w*|zeigeMeldung|meldungZeigen|setMeldung|setHinweis|setFehler|setFehlerText|setInfo|setToast)$/;
 
@@ -125,6 +128,7 @@ export function quelleTexte(code, datei = "") {
         if (fn === "OHNE") return;   // befehle.js : la raison écrite d'une décision « rien à faire », jamais affichée
         if (/^(console|Error|TypeError|RangeError|require|import|fetch|rpc|from|select|eq|in|is|order|warn|log|debug|error|includes|startsWith|endsWith|replace|split|match|test|querySelector\w*|getItem|setItem|removeItem|addEventListener|removeEventListener)$/.test(fn)) return;
       }
+      if (par.type === "ObjectProperty" && datei === NOTFALL_TABELLE.datei && inTabelle(cur, NOTFALL_TABELLE.konstante)) return;
       if (par.type === "NewExpression" || par.type === "ThrowStatement") return;
       if (par.type === "ObjectProperty" && cur.key === "value") {
         const k = par.key.type === "Identifier" ? par.key.name : par.key.type === "StringLiteral" ? par.key.value : "";
@@ -140,6 +144,9 @@ export function quelleTexte(code, datei = "") {
   }
   return raus;
 }
+
+/** Le nœud est-il dans la constante `name` déclarée à la racine du fichier ? */
+const inTabelle = (p, name) => { const v = p.findParent((x) => x.isVariableDeclarator()); return !!v && v.node.id.name === name && v.parentPath.parentPath.isProgram(); };
 
 /** Les textes d'un catalogue JSON → [{ zeile, kontext, text }] (la ligne est celle de la valeur dans le fichier). */
 export function jsonTexte(roh) {

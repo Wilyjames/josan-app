@@ -1,6 +1,7 @@
 // JOSAN · EIN AUFTRAG, DEN WILY NOCH NICHT KANN (Z0, 24.12.2026 ; Prüfung mit 960 neuen Sätzen, WILY-EXAMEN-1224.md).
 // Gemessen : 115 Aufträge bekamen eine Auskunft (« Setz Projekt X auf abgeschlossen » → « Projekt X läuft bis … »), ohne dass jemand sagte, dass nichts geschehen ist.
 // Hier : der Satz ist ein Auftrag, keine Karte hat ihn genommen → Wily sagt zuerst, dass nichts geändert ist, und zeigt darunter, was er gefunden hat. PUR, liest nur Wörter.
+import { katalogFrage } from "./katalogWort1225.js";
 import { istFreieFrage } from "./freieSaetze1225.js";
 import { DATEI } from "./listeDatei1224.js"; import { alsAufgabe, passtDazu } from "./auftragWeiter1225.js";
 const flach = (t) => String(t == null ? "" : t).toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").replace(/\s+/g, " ").trim();
@@ -67,7 +68,7 @@ const text = (z) => String((z && z.text) || z || "").trim();
 const willBlatt = (satz) => /\b(?:als|für|in)\s+(?:eine?r?\s+)?(?:pdf|excel|csv|xlsx)(?!\p{L})/iu.test(satz) && !/^(?:wie(?!\s*viel)|wo|kann|können|warum)\b/iu.test(text(satz));
 export function auftragEhrlich(satz, e, kontext) {
   if (e && e.antwort && kontext && kontext.drole && !istAenderungsauftrag(satz) && willBlatt(satz)) { const a = e.antwort; return e.laedt || a.rueckfrage || a.recht || !text(a.kopf) || a.gemessen === false ? e : { ...e, alsDatei: true }; }   // Z3 25.12 : auch die Frage bekommt den Knopf « Als PDF speichern »
-  if (!e || !(kontext && kontext.drole) || !istAenderungsauftrag(satz)) return e;
+  if (!e || !(kontext && kontext.drole) || !istAenderungsauftrag(satz) || (e.antwort && katalogFrage(satz, kontext.drole))) return e;   // S5 25.12 : « Prüfe einen Monat und sag mir, was auffällt. » steht als Frage im Katalog
   if (e.frage === "ln_vorbereiten" && /vorbereit|bereite|erstell|mach|stell|leg|generier/.test(flach(satz))) return e;   // das tut Wily wirklich : die Dossiers der Woche
   const a = e.antwort, weiter = alsAufgabe(satz, kontext.drole);
   if (a) {

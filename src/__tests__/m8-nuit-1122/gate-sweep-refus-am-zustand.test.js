@@ -26,7 +26,6 @@ const FAUX_VERTS = [
   "kraftstoffRepository.doppelbelegFreigeben",
   "fuhrparkAbzugRepository.bestaetigen",
   "materialRepository.rueckgabeEinreichen",
-  "verwaltungRepository.psaBestellungSpeichern",
 ];
 const AUS = balayen(SRC);
 const AN = balayen(SRC, { refusAmZustand: true });
@@ -42,6 +41,12 @@ describe("n°607 · gate-sweep:refus_am_zustand_1122 — AN : le refus compté p
       expect(zelle(AN, porte).stand, "aucune garde ne parle de l'état relu : la cellule doit le dire").toBe("rot");
     });
   }
+  // 25.12 : la porte a reçu sa vraie garde (`if (gleicherRuf) return gleicherRuf`) ; elle passe des faux verts aux témoins.
+  it("témoin : psaBestellungSpeichern est vert sur sa garde de rejeu, plus sur une validation d'argument", () => {
+    const c = zelle(AN, "verwaltungRepository.psaBestellungSpeichern");
+    expect(c.stand).toBe("gruen");
+    expect(c.beleg).toMatch(/gleicherRuf/);
+  });
   it("témoin : fahrzeugAnfrageStellen reste vert, sur sa garde de rejeu et non sur « Mitarbeiter fehlt »", () => {
     const c = zelle(AN, "fuhrparkRepository.fahrzeugAnfrageStellen");
     expect(c.stand).toBe("gruen");
