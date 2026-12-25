@@ -18,7 +18,7 @@ const EIGENSCHAFT = new RegExp(`(?:als|auf|unter)\\s+${NICHT}|${NICHT}\\s+(?:nur
 const FINIT = new RegExp(`\\s(?:kommt|kommen|ist|sind|war|hat|haben|geht|gehen|funktionier\\p{L}*|läuft|springt|soll\\p{L}*|muss|müssen|kann|können|will|darf|dürfen|brauch\\p{L}*|stimmt|passt|fällt|arbeitet|schließt|fehlt)\\s(?:.*\\s)?(?:${NICHT}|${KEIN})`, "iu"), MANGEL = /^\p{L}+\s+(?:bitte\s+)?(?:eine?[nrms]?|neue[nrms]?)\s+(?:\p{L}+\s+)?(?:mangel|abweichung|problem|schaden|vorfall|notiz|befund)(?!\p{L})/iu;
 const SAGT = /^(?:sag|schreib|teil|richt)\p{L}*\s/iu, SAGT_NICHTS = new RegExp(`${NICHT}(?:\\s+(?:mehr|bescheid|an|ab|mit|zurück))*$|${KEIN}\\s+(?:\\p{L}+\\s+)?(?:bescheid|nachricht|mail|sms|info|mahnung|rechnung)`, "iu");
 /** Der Teil, der befiehlt : ohne Text einer Nachricht, ohne Nebensatz, ohne Grund. */
-const kopf = (s) => s.replace(/[\s.!]+$/u, "").split(/:\s|;\s|\s(?:dass|weil|denn|wenn|falls|damit|obwohl|ob|wegen)\s|,\s+/iu)[0].trim();
+const kopf = (s) => s.replace(/[\s.!]+$/u, "").split(/:\s|;\s|\s(?:dass|weil|denn|wenn|falls|damit|obwohl|ob|wegen)\s|\sda\s(?=(?:steht|stehen|ist|sind|war|waren|fehlt|fehlen)\s)|,\s+/iu)[0].trim();
 const ENDET = /ablehn|abgelehnt|lösch|beend|aufheb|absag|storn|entfern|abschalt|austrag|sperr|kündig|zurückzieh|zurücknehm|aus dem plan|nicht/iu, SAGT_ENDE = /\b(?:lösch|streich|storn|cancel|entfern|beend|kündig|sperr|lehn)|\babsag|\bsag\S*\s.*\bab\b|\b(?:nimm|nemm|hol|nehm)\S*\s.*\b(?:raus|weg|zurück|heraus|aus)\b|ablehn|rausnehm|aufheb|austrag/iu;
 const inhalt = (s) => (s.toLowerCase().match(/[\p{L}\d.]{4,}/gu) || []).filter((w) => !/^(?:nicht|sondern|bitte|einen?|eine|heute|dann|auch|nach|vom)$/u.test(w));
 

@@ -1,0 +1,360 @@
+ma-f1	kurz	meine Schicht heute	ort=Musterstadt Gbf; zeit=06:00
+ma-f1	rede	du ich steh grad am Kaffeeautomat und bin mir nicht sicher, bis wann geht mein Dienst heute	zeit=14:00
+ma-f1	rede	weil ich die Kinder holen muss, sag mir mal wann ich morgen anfangen muss	zeit=06:00; tag=17.12.2026
+ma-f1	anders	wo muss ich Freitag ran und ab wie viel Uhr	ort=Musterstadt Gbf; zeit=06:00
+ma-f1	anders	bin ich am Samstag irgendwo eingeteilt	ja=nein
+ma-f1	mundart	wos hob i heit für a Dienst	ort=Musterstadt Gbf; zeit=06:00
+ma-f1	mundart	wat hab ick morjen für ne Schicht	ort=Musterstadt Gbf; zeit=06:00
+ma-f1	diktat	wann fing meine schicht letzten montag an	zeit=06:00; ort=Musterstadt Gbf
+ma-f1	diktat	hab ich nechste woche eine schicht	leer=ja
+ma-f1	wenigdeutsch	ich heute Arbeit wo	ort=Musterstadt Gbf
+ma-f2	kurz	Treffpunkt heute Schicht	ort=Tor Nord
+ma-f2	rede	ich bin neu am Bahnhof und lauf hier rum, an welchem Tor soll ich mich denn melden	ort=Tor Nord
+ma-f2	rede	damit ich morgen früh nicht wieder suchen muss, wo sammeln wir uns auf der Baustelle	ort=Tor Nord
+ma-f2	anders	wo genau soll ich Freitag früh aufschlagen	ort=Tor Nord
+ma-f2	anders	von welcher Stelle aus ging es letzte Woche Montag bei mir los auf der Baustelle	ort=Tor Nord
+ma-f2	mundart	wo isch denn heit dr Treffpunkt für mi	ort=Tor Nord
+ma-f2	mundart	wo solle mer uns morje uff de Baustell treffe	ort=Tor Nord
+ma-f2	diktat	wo ist der treff punkt für meine schicht am donnerstag	ort=Tor Nord
+ma-f2	diktat	wo mus ich mich heute hin stellen zum schicht anfang	ort=Tor Nord
+ma-f2	wenigdeutsch	Treffen wo morgen Arbeit	ort=Tor Nord
+ma-f8	kurz	wer fährt mit	wer=Linus Tannreich
+ma-f8	rede	ich sitz morgen ja selber am Steuer, wen muss ich da alles einsammeln	wer=Linus Tannreich; nicht=Alba Testmann
+ma-f8	rede	Alba hatte irgendwas gesagt, ist Alba morgen noch dabei bei mir im Auto	ja=nein
+ma-f8	anders	wer hat mich heute früh eigentlich hingebracht	wer=Linus Tannreich
+ma-f8	anders	um welche Uhrzeit soll ich morgen losrollen mit den Kollegen	zeit=05:15
+ma-f8	mundart	wer hockt morge bei mir mit drin	wer=Linus Tannreich; nicht=Alba Testmann
+ma-f8	mundart	wo hat mi dr Linus heit fria eigladn	ort=Parkplatz Süd
+ma-f8	diktat	wer hat für die fahrt morgen ab gesagt	wer=Alba Testmann
+ma-f8	diktat	hab ich am freitag eine mit fahr gelegenheit	leer=ja
+ma-f8	wenigdeutsch	morgen Auto wer mit mir	wer=Linus Tannreich; nicht=Alba Testmann
+ma-f5	kurz	Stunden diese Woche	zahl=40
+ma-f5	rede	ich will nur wissen ob sich das lohnt, wie lange geht meine Schicht heute in Stunden	zahl=8
+ma-f5	rede	meine Frau fragt dauernd, wie viel hab ich im Dezember jetzt wirklich schon gearbeitet	fehlt=ja
+ma-f5	anders	auf wie viel Zeit komme ich laut Plan in der vorigen Woche	zahl=40
+ma-f5	anders	steht irgendwo erfasst, was ich im November geschuftet hab	fehlt=ja
+ma-f5	mundart	wie vui Stund san bei mir die Woch eiplant	zahl=40
+ma-f5	mundart	wat hann ich dann em Dezember ald an Stunde zosamme	fehlt=ja
+ma-f5	diktat	wie viele stunden hab ich morgen auf dem plan	zahl=8
+ma-f5	diktat	wie fiel über stunden habe ich	fehlt=ja
+ma-f5	wenigdeutsch	ich wie viel Stunde diese Woche	zahl=40
+ma-f6	kurz	mein Resturlaub	zahl=4
+ma-f6	rede	bevor ich mit der Familie was buche, wie viele Tage kann ich dieses Jahr noch nehmen	zahl=4
+ma-f6	rede	ich streit mich gerade mit nem Kollegen, wie viele Urlaubstage stehen mir im Jahr überhaupt zu	zahl=24
+ma-f6	anders	wie viele freie Tage vom Jahreskontingent hab ich schon verbraten	zahl=20
+ma-f6	anders	schleppe ich noch was aus dem alten Jahr mit	ja=nein
+ma-f6	mundart	wie vui Urlaub bleibt ma no	zahl=4
+ma-f6	mundart	hann ick fürn 28. Dezember schon wat einjereicht	ja=ja
+ma-f6	diktat	habe ich an silvester urlaub ein getragen	ja=nein
+ma-f6	diktat	wie viel ur laub hab ich schon genommen	zahl=20
+ma-f6	wenigdeutsch	Urlaub noch wie viel Tag ich	zahl=4
+ma-f7	kurz	mein Zimmer heute	ding=Pension Probe
+ma-f7	rede	der Akku ist gleich leer und ich muss ins Navi tippen, welche Adresse hat meine Pension	ort=Musterweg 1, Musterstadt
+ma-f7	rede	ich komm spät an, bei wem melde ich mich denn in der Unterkunft	ding=Empfang
+ma-f7	anders	bis zu welchem Datum ist mein Bett diese Woche gebucht	tag=18.12.2026
+ma-f7	anders	wo penne ich, wenn ich im Januar in Testdorf bin	ding=Pension Muster; ort=Beispielweg 2
+ma-f7	mundart	wo schlof i denn heit Nacht	ding=Pension Probe
+ma-f7	mundart	hamse für mich nächste Woche irjendwo ne Bleibe jebucht	leer=ja
+ma-f7	diktat	ab wann ist die pangsion muster für mich gebucht	tag=04.01.2027
+ma-f7	diktat	wie heist mein hotel in muster stadt	ding=Pension Probe
+ma-f7	wenigdeutsch	schlafen wo ich	ding=Pension Probe; ort=Musterweg 1
+ma-f3	kurz	fehlt noch was	ding=PSA & Kleidung
+ma-f3	rede	ich will heute Abend nichts vergessen haben, was muss ich vor morgen noch erledigen	ding=PSA & Kleidung
+ma-f3	rede	bevor ich ins Bett geh, ist für die Frühschicht morgen von mir aus alles abgehakt	ja=nein
+ma-f3	anders	hab ich für morgen noch Hausaufgaben offen	ding=PSA & Kleidung
+ma-f3	anders	ist für die Nacht auf Donnerstag ein Schlafplatz für mich da	ja=ja; ding=Pension Probe
+ma-f3	mundart	was geht mir no ab für morgn	ding=PSA & Kleidung
+ma-f3	mundart	fehlt mer noch ebbes fir morge	ding=PSA & Kleidung
+ma-f3	diktat	bis wann mus ich die sachen für morgen bestätigt haben	zeit=22:00
+ma-f3	diktat	hab ich für morgen schon ein auto	ja=ja; ding=XX-UE 100
+ma-f3	wenigdeutsch	morgen was ich noch machen muss	ding=PSA & Kleidung
+ma-f24	kurz	meine offenen Sachen	ding=PSA & Kleidung, Fahrgemeinschaft
+ma-f24	rede	ich hatte die App paar Tage nicht auf, was liegt da noch rum bei mir	ding=PSA & Kleidung, Fahrgemeinschaft
+ma-f24	rede	nur damit der Chef nicht wieder meckert, gibt es was das ich heute noch abarbeiten soll	ding=PSA & Kleidung
+ma-f24	anders	welche To-dos warten auf mich	ding=PSA & Kleidung, Fahrgemeinschaft
+ma-f24	anders	bis wie spät hab ich Zeit für die Sache mit der Kleidung	zeit=22:00
+ma-f24	mundart	was steht bei mir no aus	ding=PSA & Kleidung, Fahrgemeinschaft
+ma-f24	mundart	hab ick noch wat uffm Zettel wejen die Mitfahrerei	ja=ja; tag=17.12.2026
+ma-f24	diktat	wie viele punkte muss ich bei der psa noch ab haken	zahl=8
+ma-f24	diktat	was ist bei mir noch of fen	ding=PSA & Kleidung, Fahrgemeinschaft
+ma-f24	wenigdeutsch	was noch offen für ich	ding=PSA & Kleidung, Fahrgemeinschaft
+ma-f13	kurz	Lohnzettel November da	ja=ja
+ma-f13	rede	ich brauch den Zettel für die Bank, ist die Abrechnung vom letzten Monat schon hochgeladen	ja=ja
+ma-f13	rede	mein Vermieter will was sehen, gibt es für Oktober eigentlich eine Datei zum Runterladen	ja=nein
+ma-f13	anders	seit wann liegt mein Gehaltsnachweis für November in der App	tag=11.12.2026
+ma-f13	anders	wie viel Netto steht auf meinem letzten Lohnschein	fehlt=ja
+ma-f13	mundart	is mei Lohnabrechnung scho do	ja=ja
+ma-f13	mundart	kann ick den Dezember schon anjucken mit dem Lohn	ja=nein
+ma-f13	diktat	ist die abrechnung für september da	leer=ja
+ma-f13	diktat	welche lohn abrechnung hat eine datei	ding=2026-11
+ma-f13	wenigdeutsch	Papier Geld November ist da	ja=ja
+ma-f15	kurz	wie krank melden	-
+ma-f15	rede	mir ist seit dem Frühstück richtig übel, wie sag ich der Firma dass ich ausfalle	-
+ma-f15	rede	ich glaub ich werd flach liegen, wo drück ich in der App für die Krankmeldung	-
+ma-f15	anders	hab ich für den 22. schon eingetragen dass ich nicht fit bin	ja=ja; tag=22.12.2026
+ma-f15	anders	an wen wende ich mich telefonisch wenn mich die Grippe erwischt	fehlt=ja
+ma-f15	mundart	i hob Fieber, wia meld i mi ab	-
+ma-f15	mundart	wie jeht dat mit dem Krankmelden bei euch	-
+ma-f15	diktat	kann ich mich auch für morgen schon krank melden	-
+ma-f15	diktat	ist meine krank meldung für nächsten dienstag schon bestätigt	ja=nein
+ma-f15	wenigdeutsch	ich krank was machen	-
+ma-f17	kurz	Kollegen heute Baustelle	leer=ja
+ma-f17	rede	ich seh hier keinen außer mir, ist heute überhaupt noch jemand mit mir eingeteilt	ja=nein
+ma-f17	rede	wir brauchen doch einen Posten, ist für morgen schon ein SIPO bei mir drin	ja=nein
+ma-f17	anders	bin ich am Freitag ganz alleine am Gbf	ja=ja
+ma-f17	anders	wer übernimmt nächsten Montag meine Stelle am Gbf	wer=Alba Testmann
+ma-f17	mundart	mit wem schaff i morge zamme	leer=ja
+ma-f17	mundart	is der Linus diese Woche mit mir uff derselben Baustelle am arbeiten	ja=nein
+ma-f17	diktat	wer war letzte woche mit mir auf schicht	leer=ja
+ma-f17	diktat	arbeitet arwid am donnerstag mit mir zusammen	ja=nein
+ma-f17	wenigdeutsch	heute wer arbeiten mit ich	leer=ja
+ma-f20	kurz	meine Baustelle heute	ort=Musterstadt Gbf
+ma-f20	rede	der Taxifahrer will wissen wohin, wo ist denn nun meine Baustelle	ort=Musterstadt Gbf
+ma-f20	rede	falls was schiefgeht, wen kann ich dort als Verantwortlichen ansprechen	fehlt=ja
+ma-f20	anders	für welchen Auftraggeber steh ich gerade im Gleis	ding=Kunde Eins
+ma-f20	anders	unter welcher Auftragsnummer läuft mein Einsatz diese Woche	ding=A-9001
+ma-f20	mundart	wer isch bei mir auf dr Baustell dr Aschprechpartner	fehlt=ja
+ma-f20	mundart	wo is denn meene Baustelle morjen	ort=Musterstadt Gbf
+ma-f20	diktat	bei welchem kunden bin ich am freitag	ding=Kunde Eins
+ma-f20	diktat	wo ist meine bau stelle und wer ist da der chef	ort=Musterstadt Gbf
+ma-f20	wenigdeutsch	Chef Baustelle wer	fehlt=ja
+ma-f19	kurz	wann wieder frei	tag=19.12.2026
+ma-f19	rede	meine Mutter hat Geburtstag und ich will planen, wann ist mein nächster Tag ohne Dienst	tag=19.12.2026
+ma-f19	rede	ich bin echt platt, muss ich am Samstag nochmal raus	ja=nein
+ma-f19	anders	wie oft muss ich nach heute diese Woche noch antreten	zahl=2
+ma-f19	anders	kann ich Heiligabend ausschlafen, oder steht da was für mich drin	ja=ja
+ma-f19	mundart	wann hob i endlich wieder frei	tag=19.12.2026
+ma-f19	mundart	hann ich Fridach frei	ja=nein
+ma-f19	diktat	habe ich nächsten montag frei	ja=ja
+ma-f19	diktat	ab welchem tag hab ich wochen ende	tag=19.12.2026
+ma-f19	wenigdeutsch	ich frei wann	tag=19.12.2026
+ma-f30	kurz	Schicht morgen abgesagt	ja=nein
+ma-f30	rede	ein Kollege hat was von Ausfall erzählt, findet meine Schicht heute trotzdem statt	ja=ja
+ma-f30	rede	ich hab seit Montag nicht reingeschaut, wurde an meinen Zeiten irgendwas umgeworfen	fehlt=ja
+ma-f30	anders	ist der Freitagsdienst gestrichen worden	ja=nein
+ma-f30	anders	bleibt es morgen beim Start um sechs am Gbf	ja=ja; zeit=06:00
+ma-f30	mundart	hot sich an meim Plan was gändert	fehlt=ja
+ma-f30	mundart	ham se mir die Schicht am Donnerstach jestrichen	ja=nein
+ma-f30	diktat	warum stehe ich nächste woche nicht mehr im plan	fehlt=ja
+ma-f30	diktat	wurde meine schicht am samstag ab gesagt	leer=ja
+ma-f30	wenigdeutsch	Plan neu oder gleich	fehlt=ja
+ma-f16	kurz	Stand Vorschuss	betrag=300; betrag=50
+ma-f16	rede	ich hab doch neulich nochmal nach Geld gefragt, ist der neue Vorschuss durch	ja=nein; betrag=50
+ma-f16	rede	wegen der Miete muss ich rechnen, wie viel vom alten Vorschuss zahl ich noch zurück	betrag=200
+ma-f16	anders	wie viel Geld im Voraus wurde mir bewilligt	betrag=300
+ma-f16	anders	was haben sie mir im November davon schon vom Lohn einbehalten	betrag=100
+ma-f16	mundart	wos is mit mei'm Vorschuss über de fuchzg Euro	ja=nein; betrag=50
+ma-f16	mundart	wann ham die mein Vorschuss eigentlich abjenickt	tag=21.11.2026
+ma-f16	diktat	bis wann war der abzug vom vor schuss fällig	tag=15.12.2026
+ma-f16	diktat	wie hoch ist der vorschuss den ich beantragt habe und noch nicht durch ist	betrag=50
+ma-f16	wenigdeutsch	Geld vorher ich bekommen ja	ja=ja; betrag=300
+ma-f27	kurz	Tankgeld heute genehmigt	ja=nein
+ma-f27	rede	ich bin in Vorleistung gegangen beim Sprit, ist meine Anfrage für heute schon freigegeben	ja=nein
+ma-f27	rede	damit ich weiß was kommt, wie viel wurde mir für die Fahrt am 7. Dezember bewilligt	betrag=50
+ma-f27	anders	welchen Betrag hab ich für die Spritkosten von heute in Aussicht	betrag=20
+ma-f27	anders	passt bei meinem Kraftstoffgeld vom Siebten der Kassenzettel zur Auszahlung	ja=nein
+ma-f27	mundart	hend se mei Spritgeld vom siebta durchgwunka	ja=ja; betrag=50
+ma-f27	mundart	hab ick fürn 14. Tankjeld beantragt	leer=ja
+ma-f27	diktat	wie viele tank anfragen habe ich	zahl=2
+ma-f27	diktat	für welchen tag ist mein tank geld noch nicht durch	tag=16.12.2026
+ma-f27	wenigdeutsch	Benzin Geld ja oder nein heute	ja=nein
+ma-f11	kurz	noch zu bestätigen	ding=PSA & Kleidung, Fahrgemeinschaft
+ma-f11	rede	da blinkt so eine Zahl in der App, wo soll ich denn noch auf OK drücken	ding=PSA & Kleidung, Fahrgemeinschaft
+ma-f11	rede	wegen morgen früh, hab ich bei der Mitfahrgelegenheit schon Ich komme antippen müssen oder kommt das noch	ding=Fahrgemeinschaft; tag=17.12.2026
+ma-f11	anders	wofür wartet die Firma noch auf mein Häkchen	ding=PSA & Kleidung, Fahrgemeinschaft
+ma-f11	anders	bis zu welcher Uhrzeit muss ich die Ausrüstung abnicken	zeit=22:00
+ma-f11	mundart	was muass i no bstätign	ding=PSA & Kleidung, Fahrgemeinschaft
+ma-f11	mundart	muss isch noch ebbes bestädische wege de Klamotte	ja=ja; ding=PSA & Kleidung
+ma-f11	diktat	wie viele punkte hat die psa bestätigung	zahl=8
+ma-f11	diktat	was mus ich heute noch bestätigen	ding=PSA & Kleidung, Fahrgemeinschaft
+ma-f11	wenigdeutsch	ich drücken OK was noch	ding=PSA & Kleidung, Fahrgemeinschaft
+ma-f12	kurz	fehlende Belege	tag=14.12.2026
+ma-f12	rede	die Buchhaltung hat mich angehauen, von welchem Tag soll ich noch eine Quittung nachreichen	tag=14.12.2026
+ma-f12	rede	ich räume gerade mein Handschuhfach aus, welchen Zettel brauchen die noch von mir	tag=14.12.2026
+ma-f12	anders	um wie viel weicht mein Tankzettel von dem ab, was ich bekommen habe	betrag=30
+ma-f12	anders	hab ich für den 1. Dezember noch was abzugeben	ja=nein
+ma-f12	mundart	wos für a Quittung geht bei mir no ab	tag=14.12.2026
+ma-f12	mundart	is mein Tankbong vom siebten Dezember anjekommen	ja=ja; betrag=20
+ma-f12	diktat	zu welcher baustelle gehört der beleg der mir fehlt	ort=Musterstadt Gbf
+ma-f12	diktat	fehlt für den sieb zehnten ein beleg von mir	ja=nein
+ma-f12	wenigdeutsch	Quittung fehlt welche Tag	tag=14.12.2026
+ma-f14	kurz	Nachweis läuft ab	ding=Tauglichkeit G25; tag=30.12.2026
+ma-f14	rede	nicht dass ich plötzlich nicht mehr ans Gleis darf, welcher Schein von mir ist bald fällig	ding=Tauglichkeit G25; tag=30.12.2026
+ma-f14	rede	ich hab so ein Gefühl wegen dem Ersthelfer, ist der bei mir schon durch	ja=ja; tag=10.12.2026
+ma-f14	anders	bis wann gilt mein Sakra-Schein laut Eintrag	tag=01.08.2027
+ma-f14	anders	wurde mein Sakra-Zertifikat bei der Prüfung anerkannt	ja=nein
+ma-f14	mundart	wann muaß i wieder zur G25	tag=30.12.2026
+ma-f14	mundart	is bei mir wat abjelaufen	ding=Ersthelfer; tag=10.12.2026
+ma-f14	diktat	wie lange ist meine taug lichkeit noch gültig	tag=30.12.2026
+ma-f14	diktat	habe ich einen höhen tauglichkeits nachweis hinterlegt	leer=ja
+ma-f14	wenigdeutsch	Karte Erste Hilfe noch gut	ja=nein
+ma-f18	kurz	mein Auto	ding=XX-UE 100
+ma-f18	rede	auf dem Hof stehen fünf gleiche Karren, welches Kennzeichen hat meine	ding=XX-UE 100
+ma-f18	rede	der Pförtner will mein Nummernschild wissen, was sag ich dem	ding=XX-UE 100
+ma-f18	anders	mit welchem Wagen bin ich morgen unterwegs	ding=XX-UE 100
+ma-f18	anders	welche Automarke ist mir eigentlich zugeteilt	fehlt=ja
+ma-f18	mundart	was han i für a Karre	ding=XX-UE 100
+ma-f18	mundart	muss ick morjen selber fahrn	ja=ja
+ma-f18	diktat	ist mir ein kasten wagen zugeteilt	fehlt=ja
+ma-f18	diktat	wie ist das kenn zeichen von meinem fahr zeug	ding=XX-UE 100
+ma-f18	wenigdeutsch	Auto für ich welches Nummer	ding=XX-UE 100
+ma-f21	kurz	Material bei mir	ding=Funkgerät, Absperrbake
+ma-f21	rede	ich mach gerade Inventur in meinem Kofferraum, was ist denn alles auf mich gebucht	ding=Funkgerät, Absperrbake
+ma-f21	rede	der Lagerist nervt, bis wann hätte ich das Funkgerät zurückbringen sollen	tag=14.12.2026
+ma-f21	anders	wie viele Baken laufen auf meinen Namen	zahl=4
+ma-f21	anders	hängt auch eine Rolle Absperrband an mir	ja=nein
+ma-f21	mundart	wos für a Zeig hob i no do	ding=Funkgerät, Absperrbake
+ma-f21	mundart	hann ich dat Funkjerät noch	ja=ja
+ma-f21	diktat	ist bei meinem material was über fällig	ding=Funkgerät; tag=14.12.2026
+ma-f21	diktat	wie viele funk geräte habe ich	zahl=1
+ma-f21	wenigdeutsch	Sachen Firma was ich habe	ding=Funkgerät, Absperrbake
+ma-f23	kurz	erhaltene Schutzausrüstung	ding=Helm, Warnweste
+ma-f23	rede	beim Spind weiß ich nicht mehr was davon von der Firma ist, was haben die mir ausgegeben	ding=Helm, Warnweste
+ma-f23	rede	weil ich die eine dreckig gemacht hab, wie viele Westen hab ich eigentlich gekriegt	zahl=2
+ma-f23	anders	an welchem Datum wurde mir der Kopfschutz übergeben	tag=10.12.2026
+ma-f23	anders	sind Sicherheitsschuhe je an mich rausgegangen	leer=ja
+ma-f23	mundart	hob i scho an Helm griagt	ja=ja; tag=10.12.2026
+ma-f23	mundart	wat für Klamotten zum Schutz ham se mir jejeben	ding=Helm, Warnweste
+ma-f23	diktat	wann habe ich die warn westen bekommen	tag=02.12.2026
+ma-f23	diktat	welches teil ist bei meiner aus rüstung noch offen	ding=Helm
+ma-f23	wenigdeutsch	Helm Weste ich bekommen was	ding=Helm, Warnweste
+ma-f29	kurz	PSA für Schicht	fehlt=ja
+ma-f29	rede	ich pack gerade die Tasche, was genau muss ich morgen am Körper tragen	fehlt=ja
+ma-f29	rede	damit mich der SiGeKo nicht heimschickt, brauch ich heute Gehörschutz	fehlt=ja
+ma-f29	anders	wie viele Teile umfasst die Ausrüstungsliste die ich abhaken soll	zahl=8
+ma-f29	anders	muss ich bei der Freitagsschicht eine Atemmaske dabeihaben	fehlt=ja
+ma-f29	mundart	was soll i morgn alles o'ziehn	fehlt=ja
+ma-f29	mundart	für welchi Funktion isch denn mei PSA Lischt	ding=SAKRA
+ma-f29	diktat	brauche ich heute einen helm auf der bau stelle	fehlt=ja
+ma-f29	diktat	bis wann soll ich die psa für die schicht bestätigen	zeit=22:00
+ma-f29	wenigdeutsch	anziehen was morgen Arbeit	fehlt=ja
+ma-f26	kurz	Antrag genehmigt	-
+ma-f26	rede	ich warte seit Montag, ist meine Krankmeldung vom 14. inzwischen abgesegnet	ja=nein
+ma-f26	rede	wegen dem Geld schau ich dauernd rein, wurden die 300 Euro Vorschuss bewilligt	ja=ja; betrag=300
+ma-f26	anders	ist das Gesuch über 50 Euro schon entschieden	ja=nein
+ma-f26	anders	hat jemand mein Fernbleiben am 22. schon abgenickt	ja=nein
+ma-f26	mundart	hend se mein Vorschuss über fuffzg scho gnehmigt	ja=nein
+ma-f26	mundart	wat für Anträge hängen bei mir noch inne Luft wejen Krankheit	tag=14.12.2026; tag=22.12.2026
+ma-f26	diktat	habe ich für januar einen antrag gestellt	leer=ja
+ma-f26	diktat	für welche tage habe ich im dezember urlaub bean tragt	tag=28.12.2026
+ma-f26	wenigdeutsch	Papier krank Chef sagt ja	ja=nein
+ma-f4	kurz	was unterschreiben	leer=ja
+ma-f4	rede	bevor ich Feierabend mache, liegt noch irgendein Wisch für meine Unterschrift da	leer=ja
+ma-f4	rede	der Polier meinte ich soll mal gucken, wartet in der App was auf meinen Kringel	leer=ja
+ma-f4	anders	gibt es Dokumente die ich noch signieren soll	leer=ja
+ma-f4	anders	braucht einer von mir heute ein Autogramm auf irgendwas	leer=ja
+ma-f4	mundart	muaß i no ebbas unterschreibn	leer=ja
+ma-f4	mundart	hab ick noch wat zu unterkritzeln	leer=ja
+ma-f4	diktat	muss ich meinen arbeits vertrag noch unter schreiben	fehlt=ja
+ma-f4	diktat	steht für mich eine unter schrift aus	leer=ja
+ma-f4	wenigdeutsch	Name schreiben wo muss ich	leer=ja
+ma-f22	kurz	wen anrufen	fehlt=ja
+ma-f22	rede	ich steh vorm Tor und keiner macht auf, unter welcher Nummer erreiche ich jemanden	fehlt=ja
+ma-f22	rede	falls ich verschlafe, welche Telefonnummer sollte ich mir speichern	fehlt=ja
+ma-f22	anders	wie erreiche ich meinen Vorgesetzten am Handy	fehlt=ja
+ma-f22	anders	hat meine Pension eine Durchwahl, die du mir nennen kannst	fehlt=ja
+ma-f22	mundart	wos is die Nummer vom Chef	fehlt=ja
+ma-f22	mundart	jib mir ma die Nummer vom Büro, ja	fehlt=ja
+ma-f22	diktat	welche not ruf nummer gilt auf meiner bau stelle	fehlt=ja
+ma-f22	diktat	hast du die handy nummer von linus für mich	fehlt=ja
+ma-f22	wenigdeutsch	Telefon Chef bitte welche	fehlt=ja
+ma-f25	kurz	meine Leistungsnachweise	-
+ma-f25	rede	ich hab die Zettel immer abfotografiert, wo tauchen die jetzt in der App auf	-
+ma-f25	rede	einer kam wohl zurück, von welchem Tag wurde mein Nachweis abgelehnt	tag=08.12.2026
+ma-f25	anders	ist der Arbeitsbeleg vom 7. Dezember schon kontrolliert	ja=ja
+ma-f25	anders	wurde das Blatt von diesem Montag bereits durchgesehen	ja=nein
+ma-f25	mundart	wo find i meine Leistungsnochweis	-
+ma-f25	mundart	is bei die Nachweise von letzte Woche eener durchjefallen	ja=ja; tag=08.12.2026
+ma-f25	diktat	habe ich den leistungs nachweis von montag hoch geladen	ja=ja; tag=14.12.2026
+ma-f25	diktat	ist für gestern ein leistungs nachweis von mir da	leer=ja
+ma-f25	wenigdeutsch	Zettel Arbeit fertig wo sehen	-
+ma-f28	kurz	nächste Schulung wann	tag=11.01.2027
+ma-f28	rede	ich muss meinen Kalender fürs neue Jahr füllen, welcher Lehrgang steht bei mir als nächstes an	ding=Unterweisung Gleis; tag=11.01.2027
+ma-f28	rede	nur damit ich nicht falsch hinfahre, wo findet die Gleisunterweisung statt	ort=Büro
+ma-f28	anders	bis wann geht der Kurs im Januar	tag=12.01.2027
+ma-f28	anders	wann hab ich zuletzt das mit der Ersten Hilfe besucht	tag=04.05.2026
+ma-f28	mundart	wann muaß i wieder in d'Schul	tag=11.01.2027
+ma-f28	mundart	steht bei mir ne Auffrischung Erste Hilfe an, weeßte da wat	leer=ja
+ma-f28	diktat	habe ich im dezember noch eine schulung	leer=ja
+ma-f28	diktat	wie viele tage geht die unter weisung gleis	zahl=2
+ma-f28	wenigdeutsch	Kurs lernen wann ich	tag=11.01.2027
+ma-f42	kurz	meine Krankheitstage	zahl=2
+ma-f42	rede	der Arzt fragt mich gerade, ab welchem Tag war ich diese Woche krankgemeldet	tag=14.12.2026
+ma-f42	rede	ich blick nicht mehr durch, wie viele Tage hab ich diese Woche wegen Krankheit gefehlt	zahl=2
+ma-f42	anders	bis einschließlich wann lief meine letzte Krankschreibung	tag=15.12.2026
+ma-f42	anders	ist für kommenden Dienstag schon eine Abwesenheit wegen Krankheit von mir vermerkt	ja=ja; tag=22.12.2026
+ma-f42	mundart	war i am Vierzehnten krank gmeldt	ja=ja
+ma-f42	mundart	hatt ick im November mal krank jemacht	leer=ja
+ma-f42	diktat	wie viele kranken tage hatte ich vom vierzehnten bis fünf zehnten	zahl=2
+ma-f42	diktat	war ich letzte woche krank	ja=nein
+ma-f42	wenigdeutsch	krank ich wie viel Tag	zahl=2
+ma-f43	kurz	mein Feiertagszuschlag	fehlt=ja
+ma-f43	rede	über Weihnachten wird ja vielleicht gearbeitet, was krieg ich da extra pro Stunde	fehlt=ja
+ma-f43	rede	mein Kumpel prahlt mit seinem Aufschlag, wie viel Prozent sind es bei mir an Feiertagen	fehlt=ja
+ma-f43	anders	was bringt mir ein Dienst am ersten Weihnachtstag zusätzlich	fehlt=ja
+ma-f43	anders	wie hoch fiel die Zulage für Festtage auf meiner Novemberabrechnung aus	fehlt=ja
+ma-f43	mundart	wie vui Feiertagszuaschlag griag i	fehlt=ja
+ma-f43	mundart	jibt et bei euch Feiertachsjeld oben druff	fehlt=ja
+ma-f43	diktat	bekomme ich an neu jahr mehr geld	fehlt=ja
+ma-f43	diktat	wie viel feier tags zuschlag steht mir dieses jahr zu	fehlt=ja
+ma-f43	wenigdeutsch	Feiertag arbeiten mehr Geld wie viel	fehlt=ja
+ma-f9	kurz	was heißt SAKRA	-
+ma-f9	rede	bei der Unterweisung fiel dauernd SIPO und ich hab nur genickt, was ist das eigentlich	-
+ma-f9	rede	damit ich nicht blöd dastehe, erklär mir mal was ein BÜP macht, ja?	-
+ma-f9	anders	wofür steht die Abkürzung ATWS	-
+ma-f9	anders	was versteht man unter der Räumzeit im Gleis	-
+ma-f9	mundart	wos bedeit denn Gleissperrung genau	-
+ma-f9	mundart	sag mer emol, was isch e Sicherheitsfrischt	-
+ma-f9	diktat	was ist der unterschied zwischen sipo und sakra	-
+ma-f9	diktat	was meint man mit dem signal ro zwei	-
+ma-f9	wenigdeutsch	Wort SiPo was ist	-
+ma-f10	kurz	Wie Urlaub beantragen	-
+ma-f10	rede	ich find den Knopf einfach nicht, wie lade ich ein Foto vom Tankzettel hoch	-
+ma-f10	rede	mein Kollege hat es mir gezeigt aber ich habs vergessen, wie sag ich eine Mitfahrt ab	-
+ma-f10	anders	auf welchem Weg reiche ich meine Quittungen ein	-
+ma-f10	anders	wo stelle ich die Sprache der Anwendung um	-
+ma-f10	mundart	wia mach i des mit'm Vorschuss beantragen	-
+ma-f10	mundart	wie krieg ick denn den Leistungsnachweis da rin	-
+ma-f10	diktat	wie kann ich meine psa bestätigen	-
+ma-f10	diktat	wo sehe ich in der app meinen wochen plan	-
+ma-f10	wenigdeutsch	wie Foto schicken App	-
+ma-f90	kurz	Nachtzuschlag wie hoch	fehlt=ja
+ma-f90	rede	ich liege mit Husten im Bett, bis wann muss das Attest bei euch sein	fehlt=ja
+ma-f90	rede	wir machen ja nie richtig Mittag, wird mir die Pause trotzdem abgezogen	fehlt=ja
+ma-f90	anders	was zahlt die Firma an Verpflegungspauschale	fehlt=ja
+ma-f90	anders	mit welcher Frist kann ich eigentlich kündigen	fehlt=ja
+ma-f90	mundart	wann kimmt bei uns s'Weihnachtsgeld	fehlt=ja
+ma-f90	mundart	wat kriejt man bei euch für Sonntachsarbeit	fehlt=ja
+ma-f90	diktat	wie lange muss ich zwischen zwei schichten ruhen	fehlt=ja
+ma-f90	diktat	bekomme ich fahr zeit bezahlt	fehlt=ja
+ma-f90	wenigdeutsch	Arzt Zettel wann geben	fehlt=ja
+ma-f91	kurz	laufende Daueraufträge	fehlt=ja
+ma-f91	rede	ich glaub ich hatte dir mal was Regelmäßiges aufgegeben, was läuft da noch	fehlt=ja
+ma-f91	rede	nicht dass ich doppelt erinnert werde, hab ich bei dir einen Dauerauftrag eingerichtet	fehlt=ja
+ma-f91	anders	was erledigst du für mich automatisch jede Woche	fehlt=ja
+ma-f91	anders	gibt es wiederkehrende Aufgaben unter meinem Namen	fehlt=ja
+ma-f91	mundart	wos für Daueraufträg hob i laffa	fehlt=ja
+ma-f91	mundart	machste für mich irjendwat regelmäßig	fehlt=ja
+ma-f91	diktat	welche dauer aufträge sind bei mir aktiv	fehlt=ja
+ma-f91	diktat	schickst du mir jeden morgen meine schicht automatisch	fehlt=ja
+ma-f91	wenigdeutsch	immer wieder Auftrag was läuft	fehlt=ja
+ma-f92	kurz	meine letzte Frage	-
+ma-f92	rede	ich wurde unterbrochen und weiß nicht mehr weiter, worüber hatten wir eben geredet	-
+ma-f92	rede	du hattest mir doch was erklärt, was genau wollte ich da von dir wissen	-
+ma-f92	anders	kannst du dich an unser Gespräch von gestern erinnern	-
+ma-f92	anders	speicherst du eigentlich was ich dir so schreibe	-
+ma-f92	mundart	wos hob i di zletzt gfrogt	-
+ma-f92	mundart	weeßte noch wat ick vorhin wissen wollte	-
+ma-f92	diktat	was habe ich dich letzte woche ge fragt	-
+ma-f92	diktat	merkst du dir meine fragen	-
+ma-f92	wenigdeutsch	ich fragen vorher was	-
+ma-f93	kurz	KI an	-
+ma-f93	rede	die Antworten klingen so menschlich, sitzt da jemand oder ist das der Computer	-
+ma-f93	rede	ein Kollege meint man kann das abschalten, läuft bei dir gerade die künstliche Intelligenz	-
+ma-f93	anders	antwortet mir hier ein Sprachmodell	-
+ma-f93	anders	bist du im Moment im schlauen Modus oder nur mit festen Antworten	-
+ma-f93	mundart	isch dei KI grad eigschaltet	-
+ma-f93	mundart	biste nu ne KI oder wat	-
+ma-f93	diktat	ist die ka i an	-
+ma-f93	diktat	wird meine frage an eine externe ki geschickt	-
+ma-f93	wenigdeutsch	du Computer oder Mensch	-

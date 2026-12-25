@@ -3,7 +3,7 @@
 //   ⓪ clé AUS : wirkungAn("lohn") faux, la paie garde son plafond 0 (« Schutz: Lohn »), laufQuellen sans lohnWirkung, une
 //      suite de paie ne part pas (« paie ») — comme hier ;
 //   ① chaque pas des 72 Abläufe de paie du catalogue a son geste (un par pas), id unique ;
-//   ② plafonds : argent ou envoi 3 « nach Ja » (jamais 4), lecture 4, porte d'objet 2, le reste 1 avec sa raison ;
+//   ② plafonds : argent ou envoi 3 « nach Ja » ; ce que le Zwilling prépare lui-même et sait défaire 4 (ordre du Chef, 25.12. : posé exprès seulement) ; lecture 4, porte d'objet 2, le reste 1 avec sa raison ;
 //   ③ les exécuteurs appellent LA porte existante (mocks des repositories de la paie), le Rückgängig la porte inverse ;
 //   ④ clé AN : le plafond de la paie est celui du pas ; une suite de paie part comme les autres (V7) ;
 //   ⑤ aucun import statique de la paie dans le branchement (portes chargées à la demande).
@@ -20,7 +20,7 @@ vi.mock("../../../modules/lohn/klaerung.js", () => ({ lohnKlaerungRepository: po
 vi.mock("../../../modules/lohn/buero.js", () => ({ bueroRepository: porte("bu", ["pruefen", "pruefungAufheben", "monatPruefen", "loeschen", "wiederherstellen", "monatSchliessen", "monatOeffnen", "konditionEntfernen"]) }));
 vi.mock("../../../modules/lohn/sonderfall.js", () => ({ sonderfallRepository: porte("sf", ["setzen", "aufheben"]) }));
 vi.mock("../../../modules/lohn/azk.js", () => ({ azkKorrekturRepository: porte("azk", ["korrigieren", "zuruecknehmen"], { korrigieren: { id: "k1" } }) }));
-vi.mock("../../../modules/lohn/fuhrparkAbzug.js", () => ({ fuhrparkAbzugRepository: porte("fp", ["bestaetigen", "ablehnen"]) }));
+vi.mock("../../../modules/lohn/fuhrparkAbzug.js", () => ({ fuhrparkAbzugRepository: porte("fp", ["bestaetigen", "ablehnen", "zuruecknehmen"]) }));
 vi.mock("../../../modules/kraftstoff/repository.js", () => ({ kraftstoffRepository: porte("kr", ["lohnabzugBestaetigen", "lohnabzugAblehnen", "lohnabzugStornieren"]) }));
 vi.mock("../../../modules/antraege/repository.js", () => ({ sonstigeAntraegeRepository: porte("an", ["vorschussAbziehen", "abzugStornieren"]) }));
 vi.mock("../../../modules/abschluss/repository.js", () => ({ abschlussRepository: porte("ab", ["oeffnen"]) }));
@@ -28,6 +28,7 @@ vi.mock("../wirkung/paieMonat1223.js", async (echt) => ({ ...(await echt()), mon
 import { gesteVon, gesteDeckel, gestenAlle, _bancGestenLeeren } from "../gesten.js";
 import { registrieren, LOHN_GESTEN } from "../wirkung/paie.js";
 import { LOHN_REPRISE, LOHN_GRUENDE } from "../wirkung/paieReprise.js";
+import { LOHN_TEXT } from "../wirkung/paieMonat1223.js";
 import { wirkungAn, wirkungKarteSetzen, laufQuellen, _bancLaufLeeren, WIRKUNG_DOMAENEN } from "../lauf.js";
 import { vernetzungLeserKarteSetzen } from "../leser.js";
 import { stufeFuer } from "../stufe.js";
@@ -81,15 +82,16 @@ describe("LOT 54 · ② plafonds", () => {
     for (const g of LOHN_GESTEN) {
       const d = gesteDeckel(g); n[d] += 1;
       expect(g.deckelGrund, g.id).toBeTruthy();
-      if (d === 4) expect(g.deckelGrund, g.id).toBe(LOHN_GRUENDE.LESEN);
+      if (d === 4) expect([LOHN_GRUENDE.LESEN, LOHN_TEXT.allein], g.id).toContain(g.deckelGrund);
       if (d === 3) expect(g.deckelGrund, g.id).toBe(LOHN_GRUENDE.GELD);
       if (g.ausfuehren && g.deckelGrund === LOHN_GRUENDE.GELD) expect(d, g.id).toBe(3);
     }
-    expect(n).toEqual({ 1: 56, 2: 85, 3: 35, 4: 1 });
+    expect(n).toEqual({ 1: 56, 2: 84, 3: 29, 4: 8 });   // 25.12. : sept pas de six Abläufe (« Vorschuss abziehen » deux fois) vont à 4, si quelqu'un pose 4 exprès
     expect(gesteDeckel(gesteVon("lo.DL.lohn.freigabe.freigeben") || LOHN_GESTEN.find((g) => g.id === "lo.DL.lohn.freigabe.freigeben"))).toBe(3);
   });
 });
 
+const NACH_JA = { person: "Zwilling" };   // le Ja d'une autre session
 describe("LOT 54 · ③ les portes existantes", () => {
   it("chaque exécuteur appelle sa porte ; le Rückgängig la porte inverse", async () => {
     registrieren();
@@ -105,22 +107,22 @@ describe("LOT 54 · ③ les portes existantes", () => {
       ["lo.DL.lohn.azkKorrektur.azkKorrigieren", { maId: "m1", monat: "2026-11", stunden: "2,5" }, "azk.korrigieren", "azk.zuruecknehmen"],
       ["lo.DL.lohn.kraftstoffAbzugEntscheiden.lohnabzugBestaetigen", { id: "a1", monat: "2026-11" }, "kr.lohnabzugBestaetigen", "kr.lohnabzugStornieren"],
       ["lo.DL.lohn.vorschussAbziehen.vorschussAbziehen", { id: "v1", betrag: "100" }, "an.vorschussAbziehen", "an.abzugStornieren"],
+      ["lo.DL.lohn.fuhrparkAbzugEntscheiden.fuhrparkAbzugBestaetigen", { id: "a2" }, "fp.bestaetigen", "fp.zuruecknehmen"],
     ];
     for (const [id, ctx, hin, zurueck] of faelle) {
       const g = gesteVon(id); const e = g.entwurf(ctx);
-      const erg = await g.ausfuehren(e, {}); expect(letzter()[0], id).toBe(hin);
-      await g.rueckgaengig(e, {}, erg); expect(letzter()[0], id).toBe(zurueck);
-      expect(gesteDeckel(g), id).toBe(3);   // Rückgängig présent, mais l'argent reste « nach Ja »
+      const erg = await g.ausfuehren(e, NACH_JA); expect(letzter()[0], id).toBe(hin);
+      await g.rueckgaengig(e, NACH_JA, erg); expect(letzter()[0], id).toBe(zurueck);
+      expect(gesteDeckel(g), id).toBe(g.worauf ? 4 : 3);   // ce que le Zwilling prépare lui-même et sait défaire : jusqu'à 4, posé exprès ; le reste de l'argent : « nach Ja »
     }
     expect(R.rufe.find((r) => r[0] === "lohn.freigeben")[1]).toMatchObject({ monat: "2026-11", lohnRes: { monat: "2026-11" }, stammdaten: { mitarbeiter: [] } });   // sans le mois, la Sperre « ohne Stundensatz » se tait
     const azk = R.rufe.find((r) => r[0] === "azk.zuruecknehmen");
     expect(azk[1]).toMatchObject({ id: "k1" });
     expect(R.rufe.find((r) => r[0] === "azk.korrigieren")[1]).toMatchObject({ stunden: 2.5, akteur: "Zwilling" });
   });
-  it("sans Rückgängig : fuhrpark, ablehnen, Monat öffnen (3) ; lecture : Sperren prüfen (4, rien à défaire)", async () => {
+  it("sans Rückgängig : ablehnen, Monat öffnen (3) ; lecture : Sperren prüfen (4, rien à défaire)", async () => {
     registrieren();
     for (const [id, ctx, hin] of [
-      ["lo.DL.lohn.fuhrparkAbzugEntscheiden.fuhrparkAbzugBestaetigen", { id: "a2" }, "fp.bestaetigen"],
       ["lo.DL.lohn.kraftstoffAbzugEntscheiden.lohnabzugAblehnen", { id: "a1", grund: "doppelt" }, "kr.lohnabzugAblehnen"],
       ["lo.DL.lohn.monatsabschlussOeffnen.monatOeffnen", { monat: "2026-10", grund: "Korrektur" }, "ab.oeffnen"],
       ["lo.DL.lohn.konditionSetzen.konditionenZuruecknehmen", { id: "c1" }, "lohn.konditionenZuruecknehmen"],

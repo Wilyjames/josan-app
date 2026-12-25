@@ -22,7 +22,7 @@ import { funktionsCode } from "../../lib/funktionen.js";
 const L = (x) => (Array.isArray(x) ? x : []), txt = (x) => (x == null ? "" : String(x)).trim(), klein = (x) => txt(x).toLowerCase().replace(/\s+/g, " ");
 const montag = (iso) => berlinTagPlus(iso, -((new Date(`${iso}T12:00:00Z`).getUTCDay() + 6) % 7));
 const montagVon = (w) => (w && w.monday ? isoDay(dayDate(w.monday, 0)) : "");
-export const SCHON = "Hier fehlt niemand mehr.", NICHT_DOPPELT = "Hier ist niemand mehr doppelt eingeteilt.", KEINE_SCHICHT = "Dieser Eintrag ist keine kommende Schicht im Plan.", KEIN_ERSATZ = "Dafür ist gerade niemand frei.", UNGERECHNET = "Diese Schicht ist gerade nicht gerechnet.";
+export const SCHON = "Hier fehlt niemand mehr.", NICHT_DOPPELT = "Hier ist niemand mehr doppelt eingeteilt.", KEINE_SCHICHT = "Dieser Eintrag ist keine kommende Schicht im Plan.", KEIN_ERSATZ = "Dafür ist gerade niemand frei.", NUR_MITTEL = "Hier fehlt niemand mehr. Fahrzeug oder Unterkunft ist noch zu klären.", UNGERECHNET = "Diese Schicht ist gerade nicht gerechnet.";
 
 /** Toutes les Schichten du plan lu qui n'ont pas encore commencé. → [{ id, weekTag, block, tag, iso, bau, leute: [{ name, maId, pi }] }] */
 /** `laufende` : auch die Schichten von heute, die schon begonnen haben, mit `seit` und `aus` (Minuten) ; der Motor rechnet sie nicht, der Satz nennt sie. */
@@ -101,15 +101,19 @@ const teilVon = (g, ids) => { const M = new Set(ids), schichten = g.schichten.fi
 const mitDa = (g, alle) => ({ ...g, da: Object.fromEntries(g.schichten.map((s) => [s.id, alle.find((x) => x.id === s.id)]).filter(([, x]) => x).map(([id, x]) => [id, x.leute.map((p) => p.name)])) });
 export const kennungVon = (g) => g.schichten.map((s) => `${s.id}=${s.personen.map((p) => p.id || p.name).sort().join("+")}`).sort().join(";");
 const namenVon = (g) => [...new Set(g.schichten.flatMap((s) => s.personen.map((p) => p.name)))];
+/** COORD, 25.12. 17:01 : wer im Plan steht, dessen Nachweis dort nicht gilt, macht der neuen Person Platz ; das steht vor dem Druck da. */
+const nachweisWort = (g) => { const n = [...new Set(L(g.ohneNachweis).filter((x) => g.schichten.some((s) => s.id === x.id && L(s.personen).length)).map((x) => x.name))]; return n.length ? [`${n.length > 2 ? `${n.length} Personen` : n.join(" und ")} ${n.length === 1 ? "ist" : "sind"} dort nicht mehr eingeteilt: Nachweis gilt nicht`] : []; };
+/** Ce que le chemin donne comme véhicule ; sans le droit du Fuhrpark (Z4, V2 sous Einsatzleitung), ce n'est pas « dabei » : c'est une Aufgabe, dite avant l'appui. */
+const mitFahrzeug = (g) => g.schichten.filter((s) => s.fahrzeug && s.fahrzeug.fahrer);
 /** Ce que la solution entraîne, dit avant l'appui : véhicule, et la tâche d'un autre service. */
-const folgenWort = (g, begleit = []) => { const f = g.schichten.filter((s) => s.fahrzeug && s.fahrzeug.fahrer).map((s) => `Fahrzeug ${s.fahrzeug.name} an ${s.fahrzeug.fahrer}`), t = [...new Set(L(g.offen).filter((o) => o.z !== "w" && DIENST[o.profil]).map((o) => DIENST[o.profil]).concat(begleitDienste(begleit)))]; return [...new Set([...begleitWorte(begleit), ...f]), ...(t.length ? [`${t.join(" und ")}: Aufgabe an die Abteilung`] : [])]; };
+const folgenWort = (g, begleit = [], darfFz = true) => { const fz = mitFahrzeug(g), f = !darfFz ? [] : fz.map((s) => `Fahrzeug ${s.fahrzeug.name} an ${s.fahrzeug.fahrer}`), t = [...new Set(L(g.offen).filter((o) => o.z !== "w" && DIENST[o.profil]).map((o) => DIENST[o.profil]).concat(begleitDienste(begleit), !darfFz && fz.length ? [DIENST.fuhrpark] : []))]; return [...new Set([...nachweisWort(g), ...begleitWorte(begleit), ...f]), ...(t.length ? [`${t.join(" und ")}: Aufgabe an die Abteilung`] : [])]; };
 
 /** zwilling:dossier_1225 : pour plusieurs choses aussi, la meilleure solution ET deux autres. AUS : une seule, comme hier. */
 const dossierAn = () => { try { return schalterAn("zwilling:dossier_1225") === true; } catch { return false; } };
 /** Jusqu'à quand ce chemin reste possible, d'après ce que l'app sait : la première Schicht, le lit, la voiture. */
 const fristVon = (g, begleit, jetzt) => fristAus([...g.schichten.map((s) => ({ am: Number(s.von) > 0 ? new Date(Number(s.von) * 60000).toISOString() : "", warum: `danach hat die Schicht${s.bau ? ` ${s.bau}` : ""} schon begonnen` })), ...L(begleit).filter((x) => !x.nurAufgabe && x.frist).map((x) => ({ am: momentVon(x.frist.tag, x.frist.zeit), warum: x.frist.warum }))], new Date(jetzt));
 
-const MERK_MS = 5 * 60000, WISSEN = new Map();
+const DINGE = new Set(["fahrzeug", "fahrt", "unterkunft", "material"]), MERK_MS = 5 * 60000, WISSEN = new Map();
 export const ersatzVergessen = () => { WISSEN.clear(); frischVergessen(); _folgenVergessen(); };
 /**
  * Les solutions pour les choses montrées. Une seule chose : jusqu'à trois chemins, chacun avec ses personnes. Plusieurs : une recherche commune, personne n'est promis deux fois.
@@ -132,7 +136,7 @@ const restRechnen = async (d, s, o) => {
 async function wegeJetzt(dinge, o) {
   const r = await wegeRechnen(dinge, o); if (!r) return r; const rest = r.laufend; delete r.laufend;
   for (const [d, s] of rest || []) { const x = await restRechnen(d, s, o).catch((e) => { console.warn("[ersatz] Rest der Schicht nicht gerechnet", e && e.message); return null; }), y = x && Object.values(x.je)[0]; if (!y) continue;
-    if (y.wege.length || y.grund === KEIN_ERSATZ) r.je[d.id] = { wege: [], grund: restSatz(s, y.wege), rest: true }; else if (y.grund === SCHON) r.je[d.id] = { wege: [], grund: SCHON }; }
+    if (y.wege.length || y.grund === KEIN_ERSATZ) r.je[d.id] = { wege: [], grund: restSatz(s, y.wege), rest: true }; else if ([SCHON, NUR_MITTEL].includes(y.grund)) r.je[d.id] = { wege: [], grund: y.grund }; }
   return r;
 }
 async function wegeRechnen(dinge, { standVon, jetzt, absagen, anzahl, darf, fahrten, mehrere, rest = null }) {
@@ -151,37 +155,46 @@ async function wegeRechnen(dinge, { standVon, jetzt, absagen, anzahl, darf, fahr
   const frei = (s, p) => dinge.some((d) => d.fehlt && von.get(d.id).l.includes(s) && gleicherName(p.name, d.fehlt)) || dinge.some((d) => { const x = d.zeit && von.get(d.id); return !!x && !!x.person && s.iso >= d.zeit[0] && s.iso <= d.zeit[1] && (p.maId ? txt(d.id).endsWith(`:${p.maId}`) : gleicherName(p.name, x.person)); });
   for (const s of S) for (const p of s.leute) { const nein = L(weg[s.id]).some((x) => gleicherName(x.name, p.name)), krank = !nein && (frei(s, p) || await abwesend(s, p)); if (!nein && !krank) continue; mitWeg.add(`${s.id}|${klein(p.name)}`); faelltAus.push({ name: p.name, id: p.maId, von: s.iso, bis: s.iso }); ev.push({ art: "ausfall", personId: p.maId || `name:${p.name}`, von: s.iso, bis: s.iso }); }
   // d'une personne, seules les Schichten où ELLE manque ; d'une Baustelle ou d'une Schicht, tout ce qui y manque
-  for (const x of von.values()) if (x.person) x.l = x.l.filter((s) => mitWeg.has(`${s.id}|${klein(x.person)}`));
+  for (const x of von.values()) if (x.person) { x.l0 = x.l; x.l = x.l.filter((s) => mitWeg.has(`${s.id}|${klein(x.person)}`)); }
   // Ici seule la personne est cherchée. Du Material qui manque est une autre cause de la ville, avec ses propres boutons : il ne doit pas cacher qui est libre. De même un véhicule ou un lit introuvable,
   // au deuxième passage seulement : la personne vient, et ce qui reste à régler est dit.
   const suchen = (st, l) => sucheFuer(st, { ids: l, ereignisse: ev, anzahl: dinge.length === 1 || mehrere ? anzahl : 1, bis: S.reduce((a, s) => (s.iso > a ? s.iso : a), heute) }, jetzt), ohneMaterial = { ...stand, material: null };
-  const wegeVon = (e) => L(e.r.optionen).map((o) => { const r = { ...e.r, optionen: [o] }, sicht = besterPlanSicht(r, { name: namenAus(e.stand), fahrzeug: fahrzeugeAus(e.stand), titelVon: e.titelVon || ((x) => x.titel) }); let g; try { g = ohneAbwesenheitSchritt(gesteAus(r, sicht, { ruf: "loesung" })); } catch { g = null; } return g ? { o, g: mitDa({ ...g, faelltAus }, alle), danach: new Map(L(o.woche).map((x) => [x.schichtId, x.minutenOffen])) } : null; }).filter(Boolean);
+  // Wer in der Schicht steht und dort nicht zählt, weil sein Nachweis nicht gilt (der Motor nennt ihn) : nur wo jemand Neues kommt, und nur er.
+  const nachweisWeg = (e, id) => { const s = alle.find((x) => x.id === id); return s ? L((L(e.r.woche).find((x) => x.schichtId === id) || {}).gruende).filter((x) => x.code === "NACHWEIS_FEHLT").flatMap((x) => L(x.personen)).map((p) => { const wer = txt((leute.find((m) => txt(m.id) === p) || {}).name) || txt(p).replace(/^name:/, ""), y = s.leute.find((x) => (x.maId ? x.maId === p : gleicherName(x.name, wer))); return y && { id, name: y.name, maId: y.maId || (txt(p).startsWith("name:") ? "" : p), iso: s.iso }; }).filter(Boolean) : []; };
+  const ohneNachweis = (e, g) => { const l = g.schichten.filter((s) => L(s.personen).length).flatMap((s) => nachweisWeg(e, s.id)); return l.length ? { ...g, ohneNachweis: l, faelltAus: [...faelltAus, ...l.map((x) => ({ name: x.name, id: x.maId, von: x.iso, bis: x.iso }))] } : { ...g, faelltAus }; };
+  const wegeVon = (e) => L(e.r.optionen).map((o) => { const r = { ...e.r, optionen: [o] }, sicht = besterPlanSicht(r, { name: namenAus(e.stand), fahrzeug: fahrzeugeAus(e.stand), titelVon: e.titelVon || ((x) => x.titel) }); let g; try { g = ohneAbwesenheitSchritt(gesteAus(r, sicht, { ruf: "loesung" })); } catch { g = null; } return g ? { o, g: mitDa(ohneNachweis(e, g), alle), danach: new Map(L(o.woche).map((x) => [x.schichtId, x.minutenOffen])) } : null; }).filter(Boolean);
   const eintragen = (e, l, mehr = []) => {
     const offen = new Map(L(e.r.woche).map((x) => [x.schichtId, x.minutenOffen])), wege = wegeVon(e);
+    // Fällt nur das Fahrzeug, das Haus oder das Material aus, fehlt dort niemand : das ist die Ursache mit ihren eigenen Knöpfen (Z4, 25.12. : nach dem Druck stand « Hier fehlt noch jemand », und alle waren da)
+    const nurDing = new Set(L(e.r.woche).filter((x) => L(x.gruende).length && x.gruende.every((g) => DINGE.has(g.bedingung))).map((x) => x.schichtId));
     for (const d of l) {
-      const eigen = von.get(d.id).l.map((s) => s.id), fehlt = eigen.filter((id) => offen.get(id) > 0), gesehen = new Map(), aus = [];
+      const eigen = von.get(d.id).l.map((s) => s.id), fehlt = eigen.filter((id) => offen.get(id) > 0 && !nurDing.has(id)), gesehen = new Map(), aus = [];
       if (!eigen.length) { je[d.id] = { wege: [], grund: von.get(d.id).person && ohne(d) === KEINE_SCHICHT ? SCHON : ohne(d) }; continue; }
       if (eigen.some((id) => !offen.has(id)) && !fehlt.length) { je[d.id] = { wege: [], grund: UNGERECHNET }; continue; }
-      if (!fehlt.length) { if (!mehr.length) je[d.id] = { wege: [], grund: SCHON }; continue; }
+      if (!fehlt.length) { je[d.id] = { wege: [], grund: mehr.length || eigen.some((id) => nurDing.has(id) && offen.get(id) > 0) ? NUR_MITTEL : SCHON }; continue; }   // zweiter Durchgang : ohne Fahrzeug und Bett fehlt nichts, also ist jede Person da ; ebenso, wenn schon der erste nur ein Ding offen lässt
       // `nr` : dans quelles solutions du moteur ce chemin se trouve ; prises ensemble, les chemins d'un même numéro ne promettent personne deux fois
-      for (const [i, w] of wege.entries()) { const g = teilVon(w.g, fehlt), namen = namenVon(g), n = [...namen].sort().join("|"); if (!namen.length) continue; if (gesehen.has(n)) { if (!mehr.length) gesehen.get(n).nr.push(i); continue; } const begleit = [...begleitungVon(w.o, { g: w.g, teil: g, faelltAus, haeuser: stand.unterkuenfte, heute, darf: kann }), ...fahrtVon(F, { teil: g, faelltAus, tagVon, darf: kann })]; const tage = Object.fromEntries(g.schichten.map((s) => [s.id, tagVon(s.id)])), x = { kennung: kennungVon(g), namen, begleit, folgen: [...folgenWort(g, begleit), ...mehr], rest: fehlt.filter((id) => w.danach.get(id) > 0).length, schichten: g.schichten.map((s) => s.id), g, nr: mehr.length && i ? [] : [i], tage, fahrzeug: g.schichten.some((s) => s.fahrzeug && s.fahrzeug.fahrer), frist: fristVon(g, begleit, jetzt) }; gesehen.set(n, x); aus.push(x); }
+      for (const [i, w] of wege.entries()) { const g = teilVon(w.g, fehlt), namen = namenVon(g), n = [...namen].sort().join("|"); if (!namen.length) continue; if (gesehen.has(n)) { if (!mehr.length) gesehen.get(n).nr.push(i); continue; } const begleit = [...begleitungVon(w.o, { g: w.g, teil: g, faelltAus: g.faelltAus, haeuser: stand.unterkuenfte, heute, darf: kann }), ...fahrtVon(F, { teil: g, faelltAus: g.faelltAus, tagVon, darf: kann })]; const tage = Object.fromEntries(g.schichten.map((s) => [s.id, tagVon(s.id)])), x = { kennung: kennungVon(g), namen, begleit, folgen: [...folgenWort(g, begleit, kann("fuhrpark")), ...mehr], fzDarf: kann("fuhrpark"), rest: fehlt.filter((id) => w.danach.get(id) > 0).length, schichten: g.schichten.map((s) => s.id), g, nr: mehr.length && i ? [] : [i], tage, fahrzeug: !!kann("fuhrpark") && mitFahrzeug(g).length > 0, frist: fristVon(g, begleit, jetzt) }; gesehen.set(n, x); aus.push(x); }
       je[d.id] = aus.length ? { wege: aus, ids: fehlt } : { wege: [], grund: KEIN_ERSATZ, ids: fehlt };
     }
   };
   // Clé du dossier : le moteur tient pour possible une fonction sans titre lu ; qui n'a NI la fonction NI un titre n'est pas proposé (même règle que la Machbarkeit). Il est retiré de ce jour et le moteur cherche la suite.
-  const ohneFn = mehrere ? await funktionLeser(stand, leute, standVon) : null, unpassend = (g) => L(g.schichten).flatMap((s) => L(s.personen).filter((p) => p.funktion && ohneFn(funktionsCode(p.funktion) || txt(p.funktion).split(" ")[0], tagVon(s.id))({ maId: p.id, name: p.name })).map((p) => ({ art: "ausfall", personId: p.id || `name:${p.name}`, von: tagVon(s.id), bis: tagVon(s.id) })));
+  const ohneFn = mehrere ? await funktionLeser(stand, leute, standVon) : null, // Der Motor zählt jemanden, dessen Nachweis dort nicht gilt, als frei ; im Wochenplan steht er an dem Tag trotzdem, und die Hand setzt niemanden zweimal am selben Tag ein (Z4, 25.12. : versprochen 4, gesetzt 3).
+    imPlan = kommendeSchichten(stand.weeks, jetzt, { laufende: true }), steht = (s, p) => imPlan.some((x) => x.id !== s.id && x.iso === tagVon(s.id) && x.leute.some((y) => (p.id && y.maId ? txt(y.maId) === txt(p.id) : gleicherName(y.name, p.name)))),
+    unpassend = (g) => L(g.schichten).flatMap((s) => L(s.personen).filter((p) => steht(s, p) || (!!ohneFn && p.funktion && ohneFn(funktionsCode(p.funktion) || txt(p.funktion).split(" ")[0], tagVon(s.id))({ maId: p.id, name: p.name }))).map((p) => ({ art: "ausfall", personId: p.id || `name:${p.name}`, von: tagVon(s.id), bis: tagVon(s.id) })));
   const sauber = async (st, ids) => { for (let i = 0; ; i += 1) {
-    const e = await suchen(st, ids); if (!ohneFn || !e.r || e.r.gelesen !== true) return e;
+    const e = await suchen(st, ids); if (!e.r || e.r.gelesen !== true) return e;
     const neu = wegeVon(e).flatMap((w) => unpassend(w.g)); if (!neu.length) return e; if (i > 2) return { ...e, r: { ...e.r, optionen: L(e.r.optionen).filter((o) => !wegeVon({ ...e, r: { ...e.r, optionen: [o] } }).some((w) => unpassend(w.g).length)) } };
     for (const x of neu) if (!ev.some((y) => y.personId === x.personId && y.von === x.von)) ev.push(x);
   } };
-  const e = await sauber(ohneMaterial, S.map((s) => s.id)); if (!e.r || e.r.gelesen !== true) return null; eintragen(e, dinge);
+  const e = await sauber(ohneMaterial, S.map((s) => s.id)); if (!e.r || e.r.gelesen !== true) return null;
+  for (const x of von.values()) if (x.person) x.l = x.l0.filter((s) => x.l.includes(s) || nachweisWeg(e, s.id).some((y) => gleicherName(y.name, x.person)));   // ihr Nachweis gilt dort nicht : auch da fehlt sie
+  eintragen(e, dinge);
   const leer = dinge.filter((d) => je[d.id].grund === KEIN_ERSATZ);
   if (leer.length) { const vergeben = new Set(Object.values(je).flatMap((x) => (x.wege[0] ? [x.wege[0]] : [])).flatMap((w) => w.g.schichten.map((s) => s.id))), ids = [...new Set(leer.flatMap((d) => von.get(d.id).l.map((s) => s.id)))].filter((id) => !vergeben.has(id));
     // qui est déjà promis au premier passage n'est pas promis une deuxième fois
     for (const x of Object.values(je)) for (const s of x.wege[0] ? x.wege[0].g.schichten : []) { const iso = (alle.find((y) => y.id === s.id) || {}).iso; for (const p of s.personen) ev.push({ art: "ausfall", personId: p.id || `name:${p.name}`, von: iso, bis: iso }); }
     const z = ids.length ? await sauber({ ...ohneMaterial, fuhrpark: null, unterkuenfte: null }, ids) : null; if (z && z.r && z.r.gelesen === true) eintragen(z, leer, ["Fahrzeug und Unterkunft bleiben dort zu klären"]); }
-  for (const d of dinge) if (je[d.id]) { const l = von.get(d.id).l; je[d.id].da = Object.fromEntries(l.map((s) => [s.id, s.leute.map((p) => p.name)])); je[d.id].wo = Object.fromEntries(l.map((s) => [s.id, [s.bau, s.iso]])); je[d.id].voll = l.length > 0 && l.every((s) => !s.frei) && !faelltAus.length; }   // qui est là au moment du calcul : inzwischen.js dit qui est venu depuis
+  for (const d of dinge) if (je[d.id]) { const l = von.get(d.id).l; je[d.id].da = Object.fromEntries(l.map((s) => [s.id, s.leute.map((p) => p.name)])); je[d.id].wo = Object.fromEntries(l.map((s) => [s.id, [s.bau, s.iso]])); je[d.id].voll = l.length > 0 && l.every((s) => !s.frei && !nachweisWeg(e, s.id).length) && !faelltAus.length; }   // qui est là au moment du calcul : inzwischen.js dit qui est venu depuis
   return { je, weeks: stand.weeks, laufend };
 }
 /** « Einsatz freigeben » : les Schichten que CETTE absence laisse vides, et qui peut les prendre. → { wege, grund?, offen, weeks } | null */
@@ -197,7 +210,7 @@ export async function doppeltWege(dinge, { standVon = null, jetzt = Date.now(), 
     const mm = /^(?:mitarbeiter|mensch|person):(.+)$/.exec(txt(d.id)), person = mm && txt((leute.find((x) => txt(x.id) === mm[1]) || {}).name), ids = new Set(schichtenVon(d, alle, stand.weeks, { heute, person, antraege: stand.antraege }).map((s) => s.id));
     const meine = gruppen.filter((g) => (person ? (g.maId ? g.maId === mm[1] : gleicherName(g.name, person)) : g.liste.some((k) => ids.has(k.a.id) || ids.has(k.b.id)))), g = meine[0];
     if (!g) { je[d.id] = { wege: [], grund: NICHT_DOPPELT }; continue; }
-    if (!fertig.has(g.id)) { const e = await rechnen(g, { standVon, jetzt }), sicht = e && e.r ? besterPlanSicht(e.r, { name: namenAus(e.stand), fahrzeug: fahrzeugeAus(e.stand), titelVon: e.titelVon || ((x) => x.titel) }) : null, z = sicht ? zweiOrteGeste(e, sicht, g, "loesung") : null, begleit = z ? [...begleitungVon(L(e.r.optionen)[0], { g: z.g, teil: z.g, faelltAus: z.g.faelltAus, haeuser: stand.unterkuenfte, heute, darf: kann }), ...fahrtVon(F, { teil: z.g, faelltAus: z.g.faelltAus, tagVon, darf: kann })] : []; fertig.set(g.id, z ? { kennung: kennungVon(z.g), namen: namenVon(z.g), begleit, folgen: [...z.saetze, ...folgenWort(z.g, begleit)], rest: e.sicht.rest ? 1 : 0, schichten: z.g.schichten.map((s) => s.id), bleibt: `${g.name} bleibt auf ${e.bleibt.baustelle}`, g: mitDa(z.g, alle), nr: [0], tage: Object.fromEntries(z.g.schichten.map((s) => [s.id, tagVon(s.id)])), fahrzeug: z.g.schichten.some((s) => s.fahrzeug && s.fahrzeug.fahrer), frist: fristVon(z.g, begleit, jetzt) } : null); }
+    if (!fertig.has(g.id)) { const e = await rechnen(g, { standVon, jetzt }), sicht = e && e.r ? besterPlanSicht(e.r, { name: namenAus(e.stand), fahrzeug: fahrzeugeAus(e.stand), titelVon: e.titelVon || ((x) => x.titel) }) : null, z = sicht ? zweiOrteGeste(e, sicht, g, "loesung") : null, begleit = z ? [...begleitungVon(L(e.r.optionen)[0], { g: z.g, teil: z.g, faelltAus: z.g.faelltAus, haeuser: stand.unterkuenfte, heute, darf: kann }), ...fahrtVon(F, { teil: z.g, faelltAus: z.g.faelltAus, tagVon, darf: kann })] : []; fertig.set(g.id, z ? { kennung: kennungVon(z.g), namen: namenVon(z.g), begleit, folgen: [...z.saetze, ...folgenWort(z.g, begleit, kann("fuhrpark"))], fzDarf: kann("fuhrpark"), rest: e.sicht.rest ? 1 : 0, schichten: z.g.schichten.map((s) => s.id), bleibt: `${g.name} bleibt auf ${e.bleibt.baustelle}`, g: mitDa(z.g, alle), nr: [0], tage: Object.fromEntries(z.g.schichten.map((s) => [s.id, tagVon(s.id)])), fahrzeug: !!kann("fuhrpark") && mitFahrzeug(z.g).length > 0, frist: fristVon(z.g, begleit, jetzt) } : null); }
     const w = fertig.get(g.id); je[d.id] = w ? { wege: [w] } : { wege: [], grund: KEIN_ERSATZ };
   }
   return { je };
@@ -207,7 +220,7 @@ export async function doppeltWege(dinge, { standVon = null, jetzt = Date.now(), 
 export async function tauschWeg(e, g, platz = null, { darf = null, fahrten = undefined, jetzt = Date.now() } = {}) {
   const [kann, F] = await Promise.all([darfLesen(darf), fahrten !== undefined ? fahrten : fahrtenLesen()]), stand = e.stand, alle = kommendeSchichten(stand.weeks, jetzt), tagVon = (id) => (alle.find((s) => s.id === id) || {}).iso || "", o = L(e.r && e.r.optionen)[0];
   const begleit = [...begleitungVon(o, { g, teil: g, faelltAus: g.faelltAus, haeuser: stand.unterkuenfte, heute: berlinTag(new Date(jetzt)), darf: kann }), ...(platz ? fahrtVon(F, { teil: { schichten: [{ id: platz.id, bau: platz.bau, personen: [platz.ziel] }] }, faelltAus: [{ ...platz.von, von: platz.iso, bis: platz.iso }], tagVon, darf: kann }) : []), ...fahrtVon(F, { teil: g, faelltAus: g.faelltAus, tagVon, darf: kann })];
-  return { kennung: kennungVon(g), namen: namenVon(g), begleit, folgen: folgenWort(g, begleit), rest: 0, schichten: g.schichten.map((s) => s.id), g: mitDa(g, alle) };
+  return { kennung: kennungVon(g), namen: namenVon(g), begleit, folgen: folgenWort(g, begleit, kann("fuhrpark")), fzDarf: kann("fuhrpark"), rest: 0, schichten: g.schichten.map((s) => s.id), g: mitDa(g, alle) };
 }
 
 // ---------- faire, et défaire ----------
@@ -222,7 +235,7 @@ export async function wegePruefen(weg, { hand = handHolen } = {}) {
   }
   const mehr = [...neu].map((n) => `Im Wochenplan kommt dafür eine Zeile dazu: ${n}`); if (!nein.size) return mehr.length ? { ...weg, folgen: [...L(weg.folgen), ...mehr] } : weg; const schichten = L0.map((s) => ({ ...s, personen: s.personen.filter((p) => !nein.has(`${s.id}|${p.name}`)) })), g = { ...weg.g, schichten }, namen = namenVon(g); if (!namen.length) return null;
   const nur = [...new Set([...nein.values()].map((x) => x.name))].filter((n) => !namen.includes(n)), begleit = L(weg.begleit).filter((x) => !nur.includes(txt(x.aktion && x.aktion.werte && x.aktion.werte.name)));
-  return { ...weg, g, namen, begleit, kennung: kennungVon(g), folgen: [...folgenWort(g, begleit), ...mehr, ...new Set([...nein.values()].map((x) => `${x.name} trägst du selbst ein: ${/keinen eindeutigen Platz/.test(x.grund) ? "im Wochenplan ist dort keine Zeile frei" : x.grund.replace(/\.$/, "")}`))] };
+  return { ...weg, g, namen, begleit, kennung: kennungVon(g), folgen: [...folgenWort(g, begleit, weg.fzDarf !== false), ...mehr, ...new Set([...nein.values()].map((x) => `${x.name} trägst du selbst ein: ${/keinen eindeutigen Platz/.test(x.grund) ? "im Wochenplan ist dort keine Zeile frei" : x.grund.replace(/\.$/, "")}`))] };
 }
 /** La main de l'app, avec la fenêtre de SA semaine prêtée par la coque ; l'écran de la personne ne bouge pas. */
 async function handHolen(weekTag) {
@@ -259,12 +272,15 @@ export async function wegeTun(auftraege, { hand = handHolen, senden = planAn, dr
     const gebrochen = new Map(), wartet = new Set(), dran = [...begleit].filter(([, x]) => x.ids[0].startsWith(`${tag}|`) && x.ids.every((i) => drin.has(i))), klaeren = [];
     if (eingesetzt.some((x) => x.weekTag === tag)) for (const [k, x] of dran) { begleit.delete(k); if (x.nurAufgabe) { klaeren.push(x); continue; }
       const p = (await tun([x.aktion], { danach: true }))[0] || {}; if (p.stand === H.STAND.erledigt || schonSo(p.grund)) { if (x.wort) dazu.add(DIENST[x.profil]); continue; } if (p.stand === H.STAND.wartet) { wartet.add(DIENST[x.profil]); continue; } klaeren.push({ ...x, grund: txt(p.grund) }); gebrochen.set(x.profil, txt(p.grund).replace(/\.$/, "") || "Der Server hat nicht geantwortet"); }
+    // das Fahrzeug gehört dem Fuhrpark : wer dort nichts ändern darf, gibt es ihm als eine Aufgabe, statt je Fahrzeug eine Absage zu lesen
+    if (typeof porten.darf === "function" && !porten.darf("fuhrpark", (porten.wer() || {}).drole)) for (const a of rest.splice(0)) { const w = a.werte || {}, n = txt((a.objekt || {}).name) || "Fahrzeug"; if (a.art !== H.ART.fahrzeug) rest.push(a); else klaeren.push({ profil: "fuhrpark", auftrag: txt(w.mitarbeiterId) ? `${n} an ${txt(w.mitarbeiterName)} geben` : `${n} zurücknehmen` }); }
     rest.push(...begleitAufgaben(klaeren, (schichten[0] || {}).bau || "Schicht"));
     // une tâche sans date est refusée par l'app : jusqu'au début de la première Schicht, sinon demain (comme les autres boutons du Zwilling)
     const ab = Math.min(...schichten.map((s) => Number(s.von) * 60000).filter((v) => v > Date.now())), bis = Number.isFinite(ab) ? new Date(ab).toISOString() : berlinTagPlus(berlinTag(new Date()), 1);
     for (const x of rest) if (x.art === H.ART.aufgabe && !x.werte.deadline) x.werte = { ...x.werte, deadline: bis };
     // la solution sans personne neuve (un autre véhicule) : ses pas partent quand même
     const hat = new Map(); if (rest.length && (eingesetzt.some((x) => x.weekTag === tag) || ohnePerson(schichten))) for (const p of await tun(rest)) if (p.stand === H.STAND.erledigt) { if (p.aktion && p.aktion.art === H.ART.aufgabe) hat.set((p.aktion.objekt || {}).id, "Die Abteilung hat dafür eine Aufgabe"); if (p.aktion && p.aktion.art === H.ART.fahrzeug) dazu.add(DIENST.fuhrpark); } else if (p.stand === H.STAND.wartet && p.aktion && p.aktion.art === H.ART.aufgabe && gebrochen.has((p.aktion.objekt || {}).id)) hat.set(p.aktion.objekt.id, "Die Abteilung bekommt die Aufgabe, sobald wieder Netz da ist"); else hinweise.push(`${p.titel}: ${txt(p.grund) || "offen"}`);
+    if (hat.size) for (const [k, o] of offen) if (!Array.isArray(o.ids) && hat.has(o.profil)) offen.delete(k);   // une tâche sans Schicht nommée part une seule fois, pas une fois par semaine
     // coupé en route (essai 9 de Z4) : ce qui manque, pourquoi, et qui le rattrape. Le plan, lui, est écrit : on ne rejoue jamais tout l'appui.
     // sans réseau, l'app garde l'écriture et l'envoie elle-même : ni Aufgabe ni « selbst eintragen », ce serait le faire deux fois
     if (wartet.size) hinweise.push(`${[...wartet].join(" und ")}: noch nicht gesendet, geht von selbst raus, sobald wieder Netz da ist`);

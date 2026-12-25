@@ -11,10 +11,10 @@ const text = (e) => (e.refus ? e.refus.text : [e.antwort.kopf, ...e.antwort.zeil
 const mit = (name, aendern) => { const w = mitMaterial(welt()), e = w.fragen[name]; return { ...w, fragen: new Proxy(w.fragen, { get: (t, k) => (k === name ? { ...e, wert: aendern(e.wert) } : t[k]) }) }; };
 
 describe("Kraftstoff", () => {
-  it("fuel-f6: wer getankt hat, ohne Betrag einer Person", () => {
-    const e = frag("kraftstoff", "Wer hat am meisten getankt?"); expect(e.frageStand.id).toBe("fuel-f6"); expect(e.antwort.kopf).toBe("3 genehmigte Tankanfragen von 3 Personen. Alle gleich oft."); expect(text(e)).not.toContain("€");
+  it("fuel-f6: wer am meisten getankt hat, in Euro", () => {
+    const e = frag("kraftstoff", "Wer hat am meisten getankt?"); expect(e.frageStand.id).toBe("fuel-f6"); expect(e.antwort.kopf).toBe("Beispiel Ben hat am meisten getankt: 30,00 € in 1 Tankung."); expect(text(e)).toContain("Max Muster: 20,00 €");
     const m = frag("kraftstoff", "Was hat Max Muster getankt?"); expect(m.antwort.kopf).toBe("Max Muster hat 1 genehmigte Tankanfrage."); expect(text(m)).not.toContain("€");
-    const oft = frag("kraftstoff", "Wer hat am meisten getankt?", mit("kraftstoff", (k) => ({ ...k, anfragen: [...k.anfragen, { ...k.anfragen[1], id: "f9" }] }))); expect(oft.antwort.kopf).toContain("Am häufigsten: Beispiel Ben.");
+    const oft = frag("kraftstoff", "Wer hat am häufigsten getankt?", mit("kraftstoff", (k) => ({ ...k, anfragen: [...k.anfragen, { ...k.anfragen[1], id: "f9" }] }))); expect(oft.antwort.kopf).toContain("Am häufigsten: Beispiel Ben.");
   });
   it("die genehmigten der Woche", () => expect(frag("kraftstoff", "Welche Anfragen habe ich diese Woche genehmigt?").antwort.kopf).toContain("Insgesamt sind 2 genehmigt."));
   it("fuel-f7: die Belege, die auf die Prüfung warten", () => { const e = frag("kraftstoff", "Welche Belege muss ich prüfen?"); expect(text(e)).toContain("1 Tankbeleg wartet auf die Prüfung.\nAnna Musterfrau: Bahnhof Muster, 15.12.2026"); });

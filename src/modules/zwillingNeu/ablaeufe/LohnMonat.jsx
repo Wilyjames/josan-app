@@ -11,7 +11,7 @@ import { zeigen } from "../kern/zeigen.js";
 import { lohnSegmentMerken } from "../../lohn/lohnSegmentMerken.js";
 import { lohnMonatWuenschen, lohnZeitWuenschen } from "../../lohn/monatWunsch1223.js";
 import { useLohnAuftraege } from "./lohnAuftraege.js";
-import { stufenDarf, stufenWer, useLohnStufen } from "./lohnStufen.js";
+import { LOHN_WAHL, stufenDarf, stufenWer, useLohnSelbst, useLohnStufen, wahlVon } from "./lohnStufen.js";
 import LohnLoesen, { lohnLoesen } from "./LohnLoesen.jsx";
 import LohnTeil from "../entscheidung/lohn/LohnTeil.jsx";
 import "./ablaeufe.css";
@@ -23,6 +23,7 @@ const LohnStunden = faul(() => import("./LohnStunden.jsx"), { still: true }), St
 const ORT = { abzuege: "abzuege", vorschuss: "abzuege", pruefung: "klaerung", freigabe: "monat" };
 const TON = { fertig: "gut", rest: "gelb", laeuft: "gut", offen: "gelb", haengt: "rot", wartet: "ruhig", nicht_gelesen: "gelb" };
 const wer = (p) => tt(DROLE_LABEL[p] || p);
+const wann = (ms) => new Date(ms).toLocaleString("de-DE", { timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
 const uhr = (ms) => new Date(ms).toLocaleTimeString("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit" });
 /** Fait avant une réouverture du mois : fertig, mais à revoir après la clôture (kette.js). */
 const pruefen = (k) => !!(k.neuPruefen && k.neuPruefen.length);
@@ -51,8 +52,9 @@ function Personen({ s }) {
 function Vorbereitet({ A, schritt, oeffnen }) {
   const l = (A.liste || []).filter((x) => x.schritt === schritt), m = A.meldung && A.meldung.schritt === schritt ? A.meldung : null;
   return <>{l.map((x) => <div key={x.auftrag.id} className="abn-lohn-ja" data-auftrag={x.auftrag.id}>
-    <p className="abn-klein">{tt(x.abgelehnt ? "Nicht ausgeführt" : "Der Zwilling hat vorbereitet")}</p><p className="abn-satz"><b>{tt(x.was)}</b></p><p className="abn-satz">{x.worauf}</p>
-    {x.abgelehnt ? <><p className="abn-satz" role="alert">{tt(x.abgelehnt)}</p>{oeffnen ? <ZnKnopf haupt data-geste="lohn-abgelehnt-oeffnen" onClick={oeffnen}>{tt("Im Lohn entscheiden")}</ZnKnopf> : null}</>
+    <p className="abn-klein">{x.getan ? `${tt("Hat der Zwilling selbst gemacht")}${x.getan === true ? "" : ` · ${wann(x.getan)}`}` : x.angekuendigt ? (x.angekuendigt === true ? tt("Macht der Zwilling gleich selbst") : `${tt("Macht der Zwilling selbst ab")} ${wann(x.angekuendigt)}`) : tt(x.abgelehnt ? "Nicht ausgeführt" : "Der Zwilling hat vorbereitet")}</p><p className="abn-satz"><b>{tt(x.was)}</b></p>{x.worauf ? <p className="abn-satz">{x.worauf}</p> : null}
+    {x.getan || x.angekuendigt ? (x.getan && !x.zurueck ? null : <div className="abn-reihe"><ZnKnopf disabled={!!A.laeuft} data-geste={x.getan ? "lohn-zurueck" : "lohn-einspruch"} onClick={() => A.antworten(false, x)}>{tt(A.laeuft === x.auftrag.id ? "Wird gespeichert …" : x.getan ? "Rückgängig" : "Nicht machen")}</ZnKnopf></div>)
+    : x.abgelehnt ? <><p className="abn-satz" role="alert">{tt(x.abgelehnt)}</p>{oeffnen ? <ZnKnopf haupt data-geste="lohn-abgelehnt-oeffnen" onClick={oeffnen}>{tt("Im Lohn entscheiden")}</ZnKnopf> : null}</>
     : <div className="abn-reihe"><ZnKnopf haupt disabled={!!A.laeuft} data-geste="lohn-ja" onClick={() => A.antworten(true, x)}>{tt(A.laeuft === x.auftrag.id ? "Wird ausgeführt …" : "Ja, ausführen")}</ZnKnopf><ZnKnopf disabled={!!A.laeuft} data-geste="lohn-nein" onClick={() => A.antworten(false, x)}>{tt("Nein")}</ZnKnopf></div>}
   </div>)}{m ? <p className="abn-satz" data-meldung={m.fehler ? "fehler" : "gut"} role={m.fehler ? "alert" : "status"}>{tt(m.text)}</p> : null}</>;
 }
@@ -67,6 +69,19 @@ function Stufen({ monat, profil }) {
       {stufenDarf(profil) ? <><p className="abn-satz">{tt("Danach bereitet er vor. Ausgeführt wird nur nach Ja.")}</p><ZnKnopf haupt disabled={T.laeuft} data-geste="lohn-stufen" onClick={T.setzen}>{tt(T.laeuft ? "Wird gespeichert …" : "Vorbereiten lassen")}</ZnKnopf></>
         : <p className="abn-satz">{tt(stufenWer())}</p>}</> : null}
     {T.meldung ? <p className="abn-satz" data-meldung={T.meldung.ok ? "gut" : "fehler"} role={T.meldung.ok ? "status" : "alert"}>{tt(T.meldung.text)}</p> : null}
+  </div>;
+}
+
+/** Le niveau de chaque Ablauf de paie : montrer, préparer, ou faire seul après 24 heures. Seul qui en a le droit le voit et le règle (stufenDarf). */
+function Selbst({ monat, profil }) {
+  const T = useLohnSelbst(stufenDarf(profil) ? monat : null), [auf, setAuf] = useState(false);
+  if (!stufenDarf(profil) || !T.zeilen || !T.zeilen.length) return null;
+  const allein = T.zeilen.filter((z) => z.stufe >= 4).length;
+  return <div data-anker="abn.lohn-selbst">
+    <button type="button" className="abn-link" aria-expanded={auf} data-geste="lohn-selbst" onClick={() => setAuf(!auf)}>{tt("Was der Zwilling im Lohn darf")}{allein ? ` (${allein} ${tt("macht er selbst")})` : ""}</button>
+    {auf ? <div className="abn-lohn-ja"><p className="abn-klein">{tt("Nach meinem Ja: Er bereitet vor und wartet. Selbst: Er kündigt es hier 24 Stunden vorher an und macht es, wenn niemand Nein sagt. Danach geht es mit einem Druck zurück. Nach Lexoffice schickt er nie etwas.")}</p>
+      <ul className="abn-lohn-selbst">{T.zeilen.map((z) => <li key={z.ablauf}><b>{tt(z.name)}</b><div className="abn-reihe" role="group" aria-label={tt(z.name)}>{LOHN_WAHL.map((w) => <button key={w.stufe} type="button" className="zn-knopf" data-stufe={w.stufe} aria-pressed={w.stufe === wahlVon(z.stufe)} data-art={w.stufe === wahlVon(z.stufe) ? "haupt" : undefined} disabled={!!T.laeuft} onClick={() => T.setzen(z, w.stufe)}>{tt(w.wort)}</button>)}</div></li>)}</ul>
+      {T.meldung ? <p className="abn-satz" data-meldung={T.meldung.ok ? "gut" : "fehler"} role={T.meldung.ok ? "status" : "alert"}>{tt(T.meldung.text)}</p> : null}</div> : null}
   </div>;
 }
 
@@ -91,7 +106,7 @@ export const LohnBlatt = (p) => <div className="abn-rahmen"><Zn className="zn ab
 
 /** Was der Zwilling hier vorbereitet hat, wartet noch auf ein Ja : dann ist der Schritt nicht « Fertig ». */
 // eslint-disable-next-line react-refresh/only-export-components
-export const jaFehlt = (s, liste) => (s.stand === "fertig" && (liste || []).some((x) => x.schritt === s.id && !x.abgelehnt) ? { ...s, stand: "rest", wort: "Ja fehlt" } : s);
+export const jaFehlt = (s, liste) => (s.stand === "fertig" && (liste || []).some((x) => x.schritt === s.id && !x.abgelehnt && !x.getan && !x.angekuendigt) ? { ...s, stand: "rest", wort: "Ja fehlt" } : s);
 
 /** @param oeffneSchirm(vue) la porte de navigation de l'app ; `darfSehen(vue)` : l'écran est-il dans le menu de cette personne ? */
 export function LohnDetail({ profil = null, z, zurueck, onZurueck, oeffneSchirm, darfSehen, entscheidungen = null }) {
@@ -109,7 +124,7 @@ export function LohnDetail({ profil = null, z, zurueck, onZurueck, oeffneSchirm,
       {(z.fehler || k.nichtGelesen.length) && z.neu ? <p className="abn-satz" role="status">{k.nichtGelesen.length ? tt("Ein Teil ist nicht gelesen. Es wird gleich noch einmal versucht.") : tt("Der Server antwortet gerade nicht. Es wird gleich noch einmal versucht.")} <ZnKnopf data-art="text" data-geste="lohn-neu-laden" disabled={z.laedt} onClick={z.neu}>{tt("Erneut laden")}</ZnKnopf></p> : null}</div>
     <span className="abn-weg" role="img" aria-label={`${schritte.filter((s) => s.stand === "fertig").length} ${tt("von")} ${schritte.length} ${tt("Schritten fertig")}`}>{schritte.map((s) => <i key={s.id} data-s={s.stand === "fertig" ? "fertig" : s.stand === "offen" || s.stand === "haengt" ? "jetzt" : "offen"} />)}</span>
     {A.liste === null ? <p className="zn-hinweis" role="alert">{tt("Vorbereitete Aufträge des Zwillings: nicht gelesen")}</p> : null}
-    <Stufen monat={k.monat} profil={profil} />
+    <Stufen monat={k.monat} profil={profil} /><Selbst monat={k.monat} profil={profil} />
     <>{z.D ? <LohnStunden profil={profil} lesen={z.D.stunden || null} am={z.am} neu={z.neu} onOffen={setOffen} einzelnOeffnen={darfSehen("lohnmonat") ? (m, ids) => { lohnZeitWuenschen(m, Date.now(), ids); oeffneSchirm("lohnmonat"); } : darfSehen("durchfuehrung") ? () => oeffneSchirm("durchfuehrung") : null} /> : null}{z.D && z.D.ungesehen ? <StundenGesehen profil={profil} lesen={z.D.ungesehen} am={z.am} neu={z.neu} /> : null}</>
     {entscheidungen}
     <ol className="abn-schritte abn-kasten" data-anker="abn.lohn">

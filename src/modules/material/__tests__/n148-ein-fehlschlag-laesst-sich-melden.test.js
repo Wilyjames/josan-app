@@ -169,7 +169,7 @@ describe("n°148 · face ① — un échec peut enfin se déclarer", () => {
     // corrigés. Une confirmation qui ne dit pas de quoi elle parle demande
     // un oui à l'aveugle.
     expect(VERF, "plus aucun b.artikel").not.toMatch(/b\.artikel\s*\|\|/);
-    const nomme = VERF.match(/text:`\$\{\(artById\.get\(b\.artikelId\)\|\|\{\}\)\.name\|\|b\.artikelId\}/g) || [];
+    const nomme = VERF.match(/text:`\$\{artikelNameOder\(artById\.get\(b\.artikelId\), b\.artikelId\)\}/g) || [];
     expect(nomme.length, "les deux boîtes du Journal nomment leur article").toBe(2);
   });
 

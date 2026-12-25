@@ -3,6 +3,7 @@
 // la garde vérifie que MaHeute.jsx est intact ; l'état FINAL d'App.jsx, lui, est prouvé à l'octet contre la production h90 et h88 par les listes fermées
 // (titel-normal-ma-1222, reiter-ohne-emoji-1222, komplemente-1222). Un commit absent d'ici reste rouge.
 export const COMMITS_APP_1223 = Object.freeze([
+  "489e23bb6e156f68dd6041fd40b73d59a2a851e9",   // MAQUETTE (25.12.2026) : « Frag Wily » dans le Team du bureau (team:wily_buero_1225, AUS), deux endroits, liste fermée BUERO_APP
   "a1a8850e5e12781668da0d19b5665924a3e910e4",   // Z2 (25.12.2026) : fusion de c4/zug51-stand-1205 (cadb8aff701) dans c4/z2-woche-1225
   "d5ef70d0fe17df10e345f05d7f4d048da592b7d1",   // Z2 (25.12.2026) : fusion de c4/zug51-stand-1205 dans c4/z2-woche-1225
   "48d1ee773b226ced7cfc30e9256a59ad1c8d0065",   // Z2 (25.12.2026) : Woche und Monat wirken in jedem Reiter von Finanzen, die Cockpits sagen ihre Woche, liste fermée EIN_EURO_APP

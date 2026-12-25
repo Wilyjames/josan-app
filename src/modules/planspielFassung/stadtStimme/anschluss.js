@@ -32,7 +32,7 @@ export function stadtStimmeAnschliessen({ rahmen, profil, fenster = window, an =
       if (l.vorbei) return; if (l.aus) return ende("ende");
       l.d = w.hoeren({
         sprache: "de", darf: true, w: fenster, namen: () => namen(w.namenDerWelt),
-        onZustand: (z, mehr) => { if (z === "laedt") sag({ stand: "laedt", anteil: Number((mehr || {}).anteil) || 0 }); else if (z === "hoert") sag({ stand: "hoert" }); else if (z === "denkt" || z === "genauer") sag({ stand: "denkt", ...((mehr || {}).text ? { text: mehr.text } : {}) }); },
+        onZustand: (z, mehr) => { if (z === "laedt") sag({ stand: "laedt", anteil: Math.max(0, Number((mehr || {}).anteil) || 0) }); else if (z === "hoert") sag({ stand: "hoert" }); else if (z === "denkt" || z === "genauer") sag({ stand: "denkt", ...((mehr || {}).text ? { text: mehr.text } : {}) }); },
         onText: (t, endgueltig, mehr) => { const g = (x) => (w.lesbar ? w.lesbar(x) : x), wahl = endgueltig ? wahlAus(t, (mehr || {}).gleich) : null; sag({ stand: endgueltig ? "text" : "teil", text: endgueltig ? g(t) : t, ...(wahl ? { wahl: [...new Set(wahl.map(g))] } : {}) }); },
         onEnde: ende,
       });
