@@ -45,6 +45,7 @@ function netzZeile(quellen, art, element) {
  * @param {{ netz?: Object<string, number|{stufe:number, schutz?:string|null}>, katalog?: Object<string, {stufe?:number|null, deckel?:number|null}>,
  *           ablauf?: Object<string, number>, domaenen?: Object<string, number>, ablaufDomaene?: Object<string, string>, standard?: number,
  *           schutzRegler?: Object<string, number>, kette?: boolean, nurEigen?: string[] }} quellen   (schutzRegler : V3 ; kette false : V4 AUS, pas d'héritage ;
+ *           nurVorschlag : (ablauf, domaene) → vrai si 3 au plus (planification et paie, nurVorschlag1225.js, clé planung:nur_einsatzleitung_1225) ;
  *           nurEigen : domaines où, sans réglage propre, le niveau est 1 — ce que le serveur compte quand on lui demande un ordre, lauf.js#anfrageQuellen)
  * @returns {{ stufe:number, quelle:string, deckel:number, deckelQuelle:string, wirksam:number, ohneEinspruch:boolean, grund:string }}
  */
@@ -81,6 +82,7 @@ export function stufeFuer(ziel = {}, quellen = {}, _tiefe = 0) {
   if (deckel == null && kz && ganz(kz.deckel, 0, 5) != null) { deckel = kz.deckel; deckelQuelle = "katalogzeile"; }
   if (deckel == null && domaene === "lohn" && q.lohnWirkung !== true) { deckel = 0; deckelQuelle = "lohn"; }   // LOT 54 : paie reliée (clé vernetzung:wirkung_lohn_1217) → le plafond est celui de ses pas (gesten.js)
   if (deckel == null) { deckel = STUFE_MAX; deckelQuelle = "keiner"; }
+  if (typeof q.nurVorschlag === "function" && _tiefe === 0 && !katalogId && Math.min(stufe, deckel) > 3 && q.nurVorschlag(ablauf, domaene)) { deckel = 3; deckelQuelle = "nur_vorschlag"; ohneEinspruch = false; }   // 25.12. (20261224019800) : planification et paie
   const wirksam = Math.min(stufe, deckel);
   return { stufe, quelle, deckel, deckelQuelle, wirksam, ohneEinspruch: ohneEinspruch && wirksam >= 4, grund: grundText(stufe, quelle, deckel, deckelQuelle, wirksam) };
 }
@@ -89,6 +91,6 @@ export function stufeFuer(ziel = {}, quellen = {}, _tiefe = 0) {
 export function grundText(stufe, quelle, deckel, deckelQuelle, wirksam) {
   const basis = `Stufe ${stufe} ${QUELLE_TEXT[quelle] || ""}`.trim();
   if (wirksam >= stufe) return basis;
-  const wo = { schritt: "Schutz des Schritts", ablauf: "Schutz des Ablaufs", katalogzeile: "Grenze der Katalogzeile", lohn: "Lohn" }[deckelQuelle] || deckelQuelle;
+  const wo = { schritt: "Schutz des Schritts", ablauf: "Schutz des Ablaufs", katalogzeile: "Grenze der Katalogzeile", lohn: "Lohn", nur_vorschlag: "Planung und Lohn nur nach Ja" }[deckelQuelle] || deckelQuelle;
   return `${basis}, gedeckelt auf ${deckel} (${wo})`;
 }
