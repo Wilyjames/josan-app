@@ -44,7 +44,9 @@ const LOESEN = (() => {
   }
   const leerT = q => { const e = L(q.b.eingabe).find(x => x.art === 'wahl' && x.wahl && !x.wahl.length); return e ? `<p class="loes-w">${rein(e.wort)}: Gerade gibt es dafür nichts zur Auswahl.</p><div class="loes-haupt"><button class="loes-weg" data-do="loesungNein">Andere Lösungen zeigen</button></div>` : ''; };
   const schrittT = q => leerT(q) || `${q.b.eingabe ? `<div class="loes-e">${q.b.eingabe.map(feld).join('')}</div>` : ''}<p class="loes-w">${rein(q.b.bestaetigen || q.b.wirkung)}</p><div class="loes-haupt"><button class="loes-ja" data-do="loesungJa">${rein(q.b.knopf)}</button><button class="loes-weg" data-do="loesungNein">Abbrechen</button></div>`;
-  const knoepfeT = z => z.knoepfe.map(q => `<button class="${q.haupt ? 'loes-ja' : 'loes-weg'}" data-do="loesung:${z.k}:${q.id}" title="${rein(q.wirkung)}"${z.laeuft === q.id ? ' aria-busy="true"' : ''}>${rein(q.knopf)}</button>`).join('');
+  /* Höchstens drei Knöpfe auf einmal: der volle und seine Nachbarn. Sind es mehr, bleibt einer daneben, der Rest liegt unter „Weitere Möglichkeiten“ (CSS-BUERO, 25.12.2026) */
+  const knopfT = (z, q) => `<button class="${q.haupt ? 'loes-ja' : 'loes-weg'}" data-do="loesung:${z.k}:${q.id}" title="${rein(q.wirkung)}"${z.laeuft === q.id ? ' aria-busy="true"' : ''}>${rein(q.knopf)}</button>`;
+  const knoepfeT = z => { const l = z.knoepfe, vorn = l.length > 3 ? 2 : 3, r = l.slice(vorn); return l.slice(0, vorn).map(q => knopfT(z, q)).join('') + (r.length ? `<button class="loes-mehr" data-do="loesungMehr:${z.k}" aria-expanded="${!!z.mehr}">Weitere Möglichkeiten (${r.length})${ico('next')}</button>${z.mehr ? r.map(q => knopfT(z, q)).join('') : ''}` : ''); };
   function innen(z) {
     if (SCHRITT && SCHRITT.z === z) return schrittT(SCHRITT); const f = z.fertig;
     const hin = f && f.oeffnen ? `<div class="loes-haupt"><button class="loes-ja" data-do="loesungOeffnen:${f.nr}">${rein(f.oeffnen.text)}</button></div>` : '';
@@ -76,6 +78,7 @@ const LOESEN = (() => {
   const nurDie = (z, ids) => { const s = new Set(ids); return z.dinge.filter(x => s.has(x.id)); };
   ACT.loesung = (n, v, w, s) => { const t = s.split(':'), z = Z.get(t[1]), b = z && L(z.knoepfe).find(q => q.id === t[2]); if (b) drueck(z, b, nurDie(z, b.dinge), b.id); };
   ACT.loesungZ = (n, v, w, s) => { const t = s.split(':'), z = Z.get(t[1]), l = z ? z.von.get(+t[2]) || [] : [], b = l.length ? L(z.zeilen[l[0]]).find(q => q.id === t[3]) : null; if (b) drueck(z, b, nurDie(z, l), t[2] + ':' + b.id); };
+  ACT.loesungMehr = (n, v, w, s) => { const z = Z.get(s.slice(12)); if (!z) return; z.mehr = !z.mehr; malen(z); const b = zeigt(z), k = b && b.querySelector('.loes-mehr'); if (k) k.focus(); };
   ACT.loesungNein = () => { const q = SCHRITT; SCHRITT = null; if (q) malen(q.z); };
   ACT.loesungJa = () => {
     const q = SCHRITT; if (!q) return; let w = null; if (q.b.eingabe) { const e = zeigt(q.z), f = [...e.querySelectorAll('input,select')], leer = f.find(x => (x.required && !x.value.trim()) || !x.checkValidity()); if (leer) { leer.focus(); if (leer.reportValidity) leer.reportValidity(); return; } const m = Object.fromEntries(f.map(x => [x.name, x.value.trim()])); w = f.length === 1 && f[0].name === 'f0' ? f[0].value.trim() : m; }

@@ -55,3 +55,8 @@
 :is(#fenster,#seite,.loes) .loes-rest>p{margin:0;font-size:14px;line-height:20px;color:var(--txt,#eef4f9)}.loes-rest>p b{font-weight:600}
 .loes-rest .loes-w small{display:block;font-size:12.5px;line-height:18px;color:var(--txt3,#8ba0b1)}
 .loes-rest>.loes-haupt{margin-top:var(--a2,8px)}
+/* „Weitere Möglichkeiten (3)“: eine ruhige Zeile, die aufgeht */
+.loes .loes-mehr{display:inline-flex;align-items:center;gap:6px;flex:1 1 100%;min-height:40px;padding:0 2px;border:0;background:none;box-shadow:none;color:var(--txt2,#a9bccb);font:inherit;font-size:14px;line-height:20px;text-align:left;cursor:pointer}
+.loes .loes-mehr:is(:hover,:focus-visible){color:var(--txt,#eef4f9)}.loes .loes-mehr:focus-visible{outline:2px solid var(--mint,#61ebc5);outline-offset:2px;border-radius:var(--r1,8px)}
+.loes .loes-mehr .ico{width:16px;height:16px;rotate:90deg;transition:rotate .18s}.loes .loes-mehr[aria-expanded=true] .ico{rotate:-90deg}
+@media(max-width:740px){.loes .loes-mehr{min-height:44px}}@media(prefers-reduced-motion:reduce){.loes .loes-mehr .ico{transition:none}}
