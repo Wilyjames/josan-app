@@ -34,3 +34,10 @@ Fini = visible dans la ville ouverte DIRECTEMENT et dans l'app, un appui règle,
 | App du Mitarbeiter et Teamleiter, toutes les langues | MA-3, S5 |
 
 Chacun remplit ici sa ligne : FINI + preuve (sha, essai, image), ou MANQUE + quoi. COORD relit à chaque tour.
+
+### ZWILLING-SMART-3, 25.12. (tête edb59b8ea0b de c4/zwilling-smart-3b-1224 ; rien de ceci n'est en ligne, sauf ce que COORD dit en ligne)
+- **Concept 1 n° 2 : MANQUE** la preuve au TEST, puis la production. Le serveur ne jouait que demain ; il joue maintenant aussi les six jours suivants (017700). Au banc : sept jours, 94 pannes, 18 appels, 0,75 s au plus par appel, plan inchangé, lu par Einsatzleiter et Teamleiter, refusé au Mitarbeiter (`nacht-woche-pglite.test.js`). COORD joue `prets/SMART3-NACHT-WOCHE-TEST-1225.sql`. Pas encore vu dans l'app montée ni dans la ville.
+- **Concept 1 n° 6 : MANQUE.** La liste est faite, elle sort du code : `docs/ablaeufe-1217/ALLEIN-1225.md`. Sur 705 : 21 partent seuls, 48 tournent déjà seuls, 45 s'arrêtent au Ja ou à la proposition, 69 sont un choix humain, 341 n'ont pas de porte (raison écrite). Il manque : 18 suites démarrées sans leurs informations, 3 déclencheurs, 147 Abläufe hors du registre ; 13 autres ont un fait mais attendent une personne (raison écrite). Trois suites pouvaient EFFACER seules (Material, Berichte, « Alle ») : fermées par 550d74caaee.
+- **Concept 1 n° 7 : MANQUE** « Prévu / réel » (SMART-4). « Das habe ich gelernt » se lit et s'efface (V9).
+- **Concept 2 n° 9 : MANQUE** la preuve en production et dans la ville directe. Le choix retenu, visible et effaçable marche dans l'app montée à 390 et 1440 (images `prets/images-zwilling-smart-3/lernt`).
+- **Concept 2 n° 10 : MANQUE** la pose de 017800 et la preuve en production et dans la ville. Dans l'app montée, 1440 et 390 : réglé, le lendemain « Zuletzt gelöst », aussi chez une collègue, puis « Wieder offen » en tête avec son bouton. « Person eingeteilt · geprüft. Fahrt fehlt noch. » y est. La carte du dossier dans Wily ne le dit pas encore (SMART-1).
