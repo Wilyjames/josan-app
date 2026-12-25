@@ -1,0 +1,42 @@
+/* JUMEAU-1 · 25.12.2026 · REGLER-100-1225.md Nr. 4: „Einstellungen“ nach Themen (einst-themen.js ; zwilling:dossier_1225). Name links, Wert rechts, darunter klein der Standard und was er betrifft. */
+html.dos #tafelR .et .teil.eng{padding-top:16px;border:0}
+html.dos #tafelR .et>.teil:first-child{padding-bottom:8px}
+html.dos #tafelR .et h2+p{margin-top:8px;font-size:var(--jo-14);line-height:20px;color:var(--jo-text)}
+html.dos #tafelR .etsuch{display:flex;align-items:center;gap:10px;margin-top:16px;padding:0 14px;min-height:44px;border-radius:var(--jo-r);background:var(--jo-hauch);color:var(--jo-leise)}
+html.dos #tafelR .etsuch input{flex:1;min-width:0;width:auto;height:44px;padding:0;border:0;background:none;color:var(--jo-tinte);font:inherit;font-size:16px;text-align:left;outline:0}
+html.dos #tafelR .etsuch input::placeholder{color:var(--jo-leise)}
+html.dos #tafelR .etsuch:focus-within{box-shadow:0 0 0 2px var(--mode)}
+html.dos #tafelR .etsuch .ico{width:18px;height:18px;flex:none}
+html.dos #tafelR .et h3{font-size:var(--jo-17);line-height:24px;font-weight:var(--jo-fest)}
+html.dos #tafelR .et h3 em{margin-left:6px;font-style:normal;font-weight:var(--jo-ruhig);color:var(--jo-leise)}
+/* Themen */
+html.dos #tafelR .ett{margin:0 -12px}html.dos #tafelR h3+.ett{margin-top:4px}
+html.dos #tafelR .ett button{display:grid;grid-template-columns:minmax(0,1fr) auto 16px;gap:12px;align-items:center;width:100%;min-height:60px;padding:8px 12px;border:0;border-radius:var(--jo-r);background:none;text-align:left;color:var(--jo-tinte)}
+html.dos #tafelR .ett button:hover{background:var(--jo-hauch)}
+html.dos #tafelR .ett strong{display:block;font-size:var(--jo-14);line-height:20px;font-weight:var(--jo-fest)}
+html.dos #tafelR .ett small{display:block;margin-top:2px;font-size:var(--jo-12);line-height:16px;color:var(--jo-leise)}
+html.dos #tafelR .ett b{font-size:var(--jo-14);font-weight:var(--jo-ruhig);color:var(--jo-leise);font-variant-numeric:tabular-nums}
+html.dos #tafelR .ett .ico{width:16px;height:16px;color:var(--jo-leise)}
+html.dos #tafelR .ett.klein button{grid-template-columns:minmax(0,1fr) 16px;min-height:44px}html.dos #tafelR .ett.klein strong{font-weight:var(--jo-ruhig)}
+/* Eine Zeile */
+html.dos #tafelR .etz{margin:0 -12px;border-radius:var(--jo-r)}
+html.dos #tafelR h3+.etz,html.dos #tafelR .etg+.etz{margin-top:4px}
+html.dos #tafelR .etk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:baseline;width:100%;min-height:56px;padding:10px 12px;border:0;border-radius:var(--jo-r);background:none;text-align:left}
+html.dos #tafelR .etk:hover{background:var(--jo-hauch)}
+html.dos #tafelR .etk strong{font-size:var(--jo-14);line-height:20px;font-weight:var(--jo-ruhig);color:var(--jo-tinte);text-wrap:pretty}
+html.dos #tafelR .etk b{max-width:150px;white-space:normal;overflow-wrap:anywhere;font-size:var(--jo-14);line-height:20px;font-weight:var(--jo-fest);color:var(--jo-tinte);text-align:right;text-wrap:balance;font-variant-numeric:tabular-nums}
+html.dos #tafelR .etk small{grid-column:1/-1;font-size:var(--jo-12);line-height:16px;color:var(--jo-leise)}
+html.dos #tafelR .etz.auf{margin-block:8px;background:var(--jo-hauch)}html.dos #tafelR .etz.auf .etk:hover{background:none}
+html.dos #tafelR .etz.neu .etk b{color:var(--mode)}
+html.dos #tafelR .etd,html.dos #tafelR .etz .ezd{padding:0 12px 16px;border:0;background:none}
+html.dos #tafelR .etd>p{margin:0;font-size:var(--jo-14);line-height:20px;color:var(--jo-text)}
+html.dos #tafelR .etd .etw{margin-top:12px}html.dos #tafelR .etd .etw b{color:var(--jo-tinte);font-weight:var(--jo-fest)}
+html.dos #tafelR .etd .edreh{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:8px;margin-top:16px}
+html.dos #tafelR .etd .edreh b{font-size:var(--jo-17);line-height:24px;font-weight:var(--jo-fest);text-align:center}
+html.dos #tafelR .etd .edreh .neben{width:44px;height:44px;min-height:44px;padding:0;border:0;border-radius:var(--jo-r);background:var(--jo-hauch);box-shadow:none}
+html.dos #tafelR .etd .chips{margin-top:12px}
+html.dos #tafelR .etd .einapp{margin-top:16px;padding:0;border:0}
+html.dos #tafelR .etm{margin-top:12px}html.dos #tafelR .etm summary{display:flex;align-items:center;gap:6px;min-height:44px;font-size:var(--jo-14);color:var(--jo-leise);cursor:pointer;list-style:none}
+html.dos #tafelR .etm summary::-webkit-details-marker{display:none}html.dos #tafelR .etm summary .ico{width:16px;height:16px}html.dos #tafelR .etm[open] summary .ico{transform:rotate(90deg)}
+html.dos #tafelR .etg{margin:20px 0 0;font-size:var(--jo-12);line-height:16px;color:var(--jo-leise)}
+html.dos #tafelR .etmehr{display:flex;align-items:center;gap:6px;min-height:44px;margin-top:4px;padding:0;border:0;background:none;font-size:var(--jo-14);color:var(--jo-text)}html.dos #tafelR .etmehr .ico{width:16px;height:16px}

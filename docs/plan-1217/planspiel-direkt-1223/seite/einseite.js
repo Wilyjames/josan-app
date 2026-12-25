@@ -58,7 +58,7 @@ const EINSEITE = (() => {
   ACT.eka = n => { const k = Z().kat[n]; if (k) hin(5, k[1], 'k' + n); };
   [['Einstellungen auf einer Seite', 'Profil, Träger, Vertretung, Ziele, Stufe', 0, 'users'], ['Einstellungen, Punkt für Punkt', 'was sich einstellen lässt, und wo', 1, 'check']].forEach(([n, u, i, ic]) => { SUCHL.push([n, u, 'einseite:' + i, ic, C.lila]); SUCHT.push((n + ' ' + u).toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')); });
   /* der Weg dorthin: unten im Überblick von „Alle Einstellungen“ */
-  TAFEL.unshift([() => S.einst === '*' && da() && EINST.st.tab === 0 && !EINST.st.haus, () => EINST.tafel() + teil(`<h3>Auf einer Seite</h3><div class="paar eng">${kn('einseite:0', 'Je Profil', 'users', 'neben')}${kn('einseite:1', 'Punkt für Punkt', 'check', 'neben')}</div>`, 'eng')]);
+  TAFEL.unshift([() => S.einst === '*' && da() && EINST.st.tab === (DOS.an ? 8 : 0) && !EINST.st.haus, () => EINST.tafel() + teil(`<h3>Auf einer Seite</h3><div class="paar eng">${kn('einseite:0', 'Je Profil', 'users', 'neben')}${kn('einseite:1', 'Punkt für Punkt', 'check', 'neben')}</div>`, 'eng')]);
   return { zeilen, PUNKTE, liste, BLATT, zeig, st };
 })();
 window.EINSEITE = EINSEITE;   // für die Probe (abnahme/test-44)

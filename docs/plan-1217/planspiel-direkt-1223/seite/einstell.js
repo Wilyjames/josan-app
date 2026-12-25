@@ -20,7 +20,7 @@ const EINST = (() => {
   const NG = 'Das ist gerade nicht gelesen.', ng = v => (v == null || v === '' ? 'nicht gelesen' : v), um = v => (v ? v + ' Uhr' : 'nicht gelesen'),
     /* Uhrzeiten hintereinander: Was gelesen ist, steht mit Zeit da ; was fehlt, wird einmal genannt, nie „an seit nicht gelesen“ */
     zeiten = l => { const da = l.filter(q => q[1]), n = l.filter(q => !q[1]).map(q => q[2]); return [...da.map(q => `${q[0]} ${q[1]} Uhr`), ...(n.length ? [`${n.length > 1 ? n.slice(0, -1).join(', ') + ' und ' + n[n.length - 1] : n[0]} ${n.length > 1 ? 'sind' : 'ist'} nicht gelesen`] : [])].join(' · '); };
-  const TABS = ['Überblick', 'Ziele', 'Wer macht es', 'Regeln und Fristen', 'Selbstständigkeit', 'Aufgaben', 'Betriebswerte', 'Schalter und Uhr'];
+  const TABS = [DOS.an ? 'Themen' : 'Überblick', 'Ziele', 'Wer macht es', 'Regeln und Fristen', 'Selbstständigkeit', 'Aufgaben', 'Betriebswerte', 'Schalter und Uhr'];
   const BW = () => (typeof BETR !== 'undefined' && BETR.da ? BETR : null);
   const DOMN = { verw: 'Verwaltung', plan: 'Planung', terrain: 'Mitarbeiter & Baustelle', res: 'Ressourcen', komm: 'Kommunikation', netz: 'Abläufe', geld: 'Geld', ln: 'Leistungsnachweise', projekte: 'Projekte', notation: 'Bewertung', lohn: 'Lohn' };
   const BER = { netz: 'ablaeufe', plan: 'planung', terrain: 'terrain', ln: 'leistung', res: 'ressourcen', verw: 'konformitaet', komm: 'kommunikation', geld: 'geld', projekte: 'projekte' };
@@ -60,13 +60,17 @@ const EINST = (() => {
   const balken = (t, v, max, farbe, mehr = '') => `<div class="balken hoch ebal" style="--p:${Math.max(v ? 2 : 0, Math.round(v / (max || 1) * 100))}%;--t:${C[farbe] || farbe}"><span>${t}</span><i></i><span>${n0(v)}${mehr}</span></div>`;
   const ZF = { auto: ['mint', 'Standard'], hand: ['blau', 'Leitung'], fehlt: ['rot', 'kein Wert'], zu: ['soft', 'Lohn'], messung: ['gelb', 'nicht gemessen'], probe: ['lila', 'Probe'], std: ['mint', 'Standard · in der App noch leer'] };
   const marke = r => { const z = zust(r), f = ZF[z]; return `<span class="emk" style="--t:${C[f[0]]}">${z === 'auto' ? hkT(r) : z === 'hand' ? hkT(r) : f[1]}</span>`; };
+  let FORM = null;   /* einst-themen.js: dieselbe Zeile in jeder Ansicht */
   const zeile = r => {
+    if (FORM) return FORM.r(r);
     const i = idx.get(r[0]), auf = st.offen === 'r' + i, s = r[1] === 'ablauf' ? stand(r) : null, z = zust(r);
     return `<div class="ez ${auf ? 'auf' : ''} ez-${z}" style="--t:${C[ZF[z][0]]}"><button class="ezk" data-do="eAuf:r${i}" aria-expanded="${auf}"><strong>${esc(r[3])}${r[15] && zuTief(r) ? `<i class="schl" title="${RECHTP.TIEFSATZ}">${ico('lock')}</i>` : ''}</strong>${marke(r)}<span class="ew">${esc(text(r))}${s ? ` · <em style="color:${C[KL[s.kl][1]]}">${KL[s.kl][0]}</em>` : ''}</span></button>${auf ? detail(r, i) : ''}</div>`;
   };
   const optionen = (r, i) => { const o = Z.opt[r[14]] || [], w = wert(r), max = r[12]; return `<div class="chips">${o.map((y, k) => `<button class="${y[0] === w ? 'an' : ''}" ${y[2] || (typeof y[0] === 'number' && max != null && y[0] > max) ? 'disabled' : ''} data-do="eWahl:${i}:${k}">${esc(y[1])}</button>`).join('')}</div>`; };
   const dreher = (r, i) => { const w = wert(r), s = r[13] || 1; return `<div class="split edreh"><button class="neben" data-do="eDreh:${i}:-1" aria-label="weniger" ${w == null || (r[11] != null && w - s < r[11]) ? 'disabled' : ''}>${ico('minus')}</button><b>${esc(text(r))}</b><button class="neben" data-do="eDreh:${i}:1" aria-label="mehr" ${r[12] != null && (w == null ? r[11] || 0 : w) + s > r[12] ? 'disabled' : ''}>${ico('plus')}</button></div>`; };
-  function detail(r, i) {
+  function detail(r, i) { const t = teile(r, i); return `<div class="ezd">${t.vor}${t.steller}${t.haus}</div>`; }
+  /* Die Stücke einer offenen Zeile: vor (Satz, Werte, Schritte), steller (was man hier dreht), haus (der Weg zum Gebäude). einst-themen.js stellt den Steller nach vorn. */
+  function teile(r, i) {
     const z = ZU[r[17]], v = vorschlag(r), s = r[1] === 'ablauf' ? stand(r) : null, e = r[19], l = [];
     l.push(`<p>${esc(Z.sz[r[4]] || '')}</p>`);
     l.push(`<dl class="edl"><dt>${z === 'fehlt' ? 'In der App' : 'Gilt heute'}</dt><dd><b>${esc(r[7])}</b>${z === 'fehlt' ? '' : ' · ' + hkT(r)}${r[9] ? ' · seit ' + r[9] : ''}</dd>`
@@ -77,16 +81,18 @@ const EINST = (() => {
       + (s ? `<dt>Obergrenze</dt><dd>Stufe ${s.deckel}: ${Z.stufen[s.deckel]}</dd><dt>Damit</dt><dd style="color:${C[KL[s.kl][1]]}">${KL[s.kl][2]}</dd>` : '')
       + (inP(r) ? `<dt>In der Probe</dt><dd><b>${esc(text(r))}</b> statt ${esc(r[7])} <button class="mini" data-do="eWeg:${i}">zurück${ico('undo')}</button></dd>` : '') + '</dl>');
     if (s) { const sch = (Z.pult.schritte[r[0].slice(7)] || []); if (sch.length) l.push(`<p class="kleinp">Die Schritte dieses Ablaufs und ihre Obergrenze:</p>` + sch.map(q => `<div class="log oz" style="--t:${C[q[1] >= 4 ? 'mint' : q[1] === 3 ? 'blau' : q[1] === 2 ? 'lila' : 'gelb']}"><i class="pkt"></i><span><b>${esc(q[0] || 'Schritt ohne Handgriff')}</b> · höchstens Stufe ${q[1]}${q[2] >= 0 ? `<br>${esc(Z.grund[q[2]].replace(/: höchstens Stufe \d\s*$/, ''))}` : q[1] === 1 ? '<br>Diesen Schritt führt ein Mensch aus. Der Zwilling meldet ihn.' : ''}${q[4] ? ' · lässt sich zurücknehmen' : ''}</span></div>`).join('')); }
+    const vor = l.join(''); l.length = 0;
     if (!r[15]) l.push(`<p class="kleinp">Hier nicht einstellbar: ${esc(Z.sz[r[16]] || 'nur sichtbar')}</p>`);
     else if (zuTief(r)) l.push(RECHTP.schloss());
     else if (!darf()) { /* der eine Satz steht oben */ }
     else if (z === 'fehlt' && !inP(r) && !inStd(r) && v) l.push(`<div class="paar eng">${kn('eStd:' + i, 'Standard einsetzen (Probe)', 'check', 'neben')}</div>`);
     else if (r[5] === 'zahl') l.push(dreher(r, i));
     else if ((r[5] === 'stufe' || r[5] === 'wahl') && r[14] >= 0) l.push(optionen(r, i));
-    if (r[18] && typeof HAUS !== 'undefined' && HAUS[r[18]]) l.push(`<button class="mini" data-do="haus:${r[18]}">Zum Gebäude ${esc(HAUS[r[18]].n)}${ico('next')}</button>`);
-    return `<div class="ezd">${l.join('')}</div>`;
+    const haus = r[18] && typeof HAUS !== 'undefined' && HAUS[r[18]] ? `<button class="mini" data-do="haus:${r[18]}">Zum Gebäude ${esc(HAUS[r[18]].n)}${ico('next')}</button>` : '';
+    return { vor, steller: l.join(''), haus, rest: vor.replace(/^<p>[^<]*<\/p>/, '') + haus };
   }
-  const kzeile = (k, i) => { const auf = st.offen === 'k' + i, max = k[5]; return `<div class="ez ez-k ${auf ? 'auf' : ''}" style="--t:${C[k[4] >= 4 ? 'mint' : k[4] === 3 ? 'blau' : k[4] === 2 ? 'lila' : 'gelb']}"><button class="ezk" data-do="eAuf:k${i}" aria-expanded="${auf}"><strong>${esc(k[1])}</strong><span class="emk" style="--t:${C.soft}">${['Entscheidung', 'Aktion', 'Meldung'][k[3]] || ''}</span><span class="ew">${Z.stufen[k[4]] || 'nicht gelesen'} · bekommt: ${esc(k[7].map(p => Z.prof[p]).join(', ') || 'niemand')}</span></button>${auf ? `<div class="ezd"><dl class="edl"><dt>Auslöser</dt><dd>${esc(Z.ausl[k[10]] || 'nicht gelesen')}</dd><dt>Wie viel allein</dt><dd><b>${Z.stufen[k[4]] || 'nicht gelesen'}</b> · ${Z.hk[HKL[k[6]]] || ''}${max != null ? ` · höchstens Stufe ${max}` : ''}</dd><dt>Wer es bekommt</dt><dd>${esc(k[7].map(p => Z.prof[p]).join(', '))} · ${Z.hk[HKL[k[8]]] || ''}</dd><dt>Bereich</dt><dd>${(Z.ber[k[2]] || [0, ''])[1]}</dd></dl>${k[9] ? '' : '<p class="kleinp">Hier nicht einstellbar: Lohn stellst du im Lohnbereich ein.</p>'}${k[11] && typeof HAUS !== 'undefined' && HAUS[k[11]] ? `<button class="mini" data-do="haus:${k[11]}">Zum Gebäude ${esc(HAUS[k[11]].n)}${ico('next')}</button>` : ''}</div>` : ''}</div>`; };
+  const kdetail = k => { const max = k[5]; return `<div class="ezd"><dl class="edl"><dt>Auslöser</dt><dd>${esc(Z.ausl[k[10]] || 'nicht gelesen')}</dd><dt>Wie viel allein</dt><dd><b>${Z.stufen[k[4]] || 'nicht gelesen'}</b> · ${Z.hk[HKL[k[6]]] || ''}${max != null ? ` · höchstens Stufe ${max}` : ''}</dd><dt>Wer es bekommt</dt><dd>${esc(k[7].map(p => Z.prof[p]).join(', '))} · ${Z.hk[HKL[k[8]]] || ''}</dd><dt>Bereich</dt><dd>${(Z.ber[k[2]] || [0, ''])[1]}</dd></dl>${k[9] ? '' : '<p class="kleinp">Hier nicht einstellbar: Lohn stellst du im Lohnbereich ein.</p>'}${k[11] && typeof HAUS !== 'undefined' && HAUS[k[11]] ? `<button class="mini" data-do="haus:${k[11]}">Zum Gebäude ${esc(HAUS[k[11]].n)}${ico('next')}</button>` : ''}</div>`; };
+  const kzeile = (k, i) => { if (FORM) return FORM.k(k, i); const auf = st.offen === 'k' + i; return `<div class="ez ez-k ${auf ? 'auf' : ''}" style="--t:${C[k[4] >= 4 ? 'mint' : k[4] === 3 ? 'blau' : k[4] === 2 ? 'lila' : 'gelb']}"><button class="ezk" data-do="eAuf:k${i}" aria-expanded="${auf}"><strong>${esc(k[1])}</strong><span class="emk" style="--t:${C.soft}">${['Entscheidung', 'Aktion', 'Meldung'][k[3]] || ''}</span><span class="ew">${Z.stufen[k[4]] || 'nicht gelesen'} · bekommt: ${esc(k[7].map(p => Z.prof[p]).join(', ') || 'niemand')}</span></button>${auf ? kdetail(k) : ''}</div>`; };
 
   /* ----- warum ein Schritt nicht von allein läuft: die Gründe der App, in vier Familien ----- */
   const sauber = t => String(t || '').replace(/: höchstens Stufe \d\s*(\(nach Ja\))?\s*$/, '').replace(/\s*\([^)]*(\.jsx|\.js|set[A-Z]|update[A-Z]|Notification|PhaseC|Plansperre|FgVorschlaege|GeoLauf|PlanEdit|startStatus)[^)]*\)/g, '').replace(/\bPorte\b/g, 'Tür');
@@ -178,8 +184,8 @@ const EINST = (() => {
   function tafel() {
     if (lohnProfil()) return teil(`<button class="mini" data-do="eZu">${ico('back')}Zurück</button><h2>Alle Einstellungen</h2><p>Lohn stellst du im Lohnbereich ein, nicht hier. Der Zwilling führt im Lohn nichts aus.</p>`);
     const z = zahlen(), np = Object.keys(P.w).length + Object.keys(P.ausf).length, hn = st.haus ? HAUSN[st.haus] || '' : '';
-    const kopf = teil(`<button class="mini" data-do="eZu">${ico('back')}Zurück</button>${hn ? `<h2>Einstellen: ${esc(hn)}</h2>` : ''}${funktionen('Alle Einstellungen', [...(hn ? [['eTab:99', esc(hn), 1]] : []), ...TABS.map((t, i) => ['eTab:' + i, t, !hn && st.tab === i, '', '', i && i < 5 ? n0(R.filter(r => r[2] === i - 1).length) : i === 5 ? n0(2 * K.length) : i === 6 && BW() ? n0(BW().n) : '']), ...RECHTP.freigabe()])}`, 'eng');
-    const koerper = hn ? hausTab() : st.tab === 0 ? ueberblick() : st.tab === 1 ? kopfListe('Ziele', 'Was erreicht werden soll: je Stufe der Kette, je Bedingung, je Profil.', gruppe(0)) : st.tab === 2 ? kopfListe('Wer macht es, wer springt ein', 'Wer ein Profil trägt und wer einspringt, wenn die Person fehlt.', gruppe(1)) : st.tab === 3 ? kopfListe('Regeln und Fristen', 'Wie lange ein Schritt dauern darf, wann erinnert und wann weitergegeben wird.', gruppe(2)) : st.tab === 4 ? selbst() : st.tab === 5 ? aufgaben() : st.tab === 6 ? (BW() ? BW().tab() : teil('<h3>Betriebswerte</h3><p>nicht gelesen</p>', 'eng')) : schalter();
+    const kopf = teil(`<button class="mini" data-do="eZu">${ico('back')}Zurück</button>${hn ? `<h2>Einstellen: ${esc(hn)}</h2>` : ''}${funktionen('Alle Einstellungen', [...(hn ? [['eTab:99', esc(hn), 1]] : []), ...TABS.map((t, i) => ['eTab:' + i, t, !hn && (st.tab === i || (st.tab === 8 && !i)), '', '', i && i < 5 ? n0(R.filter(r => r[2] === i - 1).length) : i === 5 ? n0(2 * K.length) : i === 6 && BW() ? n0(BW().n) : '']), ...RECHTP.freigabe()])}`, 'eng');
+    const koerper = hn ? hausTab() : st.tab === 0 ? ueberblick() : st.tab === 1 ? kopfListe('Ziele', 'Was erreicht werden soll: je Stufe der Kette, je Bedingung, je Profil.', gruppe(0)) : st.tab === 2 ? kopfListe('Wer macht es, wer springt ein', 'Wer ein Profil trägt und wer einspringt, wenn die Person fehlt.', gruppe(1)) : st.tab === 3 ? kopfListe('Regeln und Fristen', 'Wie lange ein Schritt dauern darf, wann erinnert und wann weitergegeben wird.', gruppe(2)) : st.tab === 4 ? selbst() : st.tab === 5 ? aufgaben() : st.tab === 6 ? (BW() ? BW().tab() : teil('<h3>Betriebswerte</h3><p>nicht gelesen</p>', 'eng')) : st.tab === 8 ? ueberblick() : schalter();
     const fuss = np && darf() ? `<div class="tun">${kn('eJa', `${zahl(np, 'Änderung', 'Änderungen')} der Probe übernehmen`, 'check')}${kn('eLeer', 'Probe leeren', 'undo', 'neben')}</div>` : P.fest.length ? `<div class="tun"><p class="kleinp">In dieser Probe übernommen: ${zahl(P.fest.reduce((a, f) => a + f.n, 0), 'Einstellung', 'Einstellungen')}. ${ENTW}</p>${kn('eRueck', 'Übernahme zurücknehmen', 'undo', 'neben')}</div>` : '';
     return kopf + koerper + fuss;
   }
@@ -189,7 +195,7 @@ const EINST = (() => {
   const grundwert = r => (st.mitStd && ZU[r[17]] === 'fehlt' && vorschlag(r) ? vorschlag(r)[2] : r[6]), setze = (r, v) => { if (v === grundwert(r)) delete P.w[r[0]]; else P.w[r[0]] = v; };
   ACT.einstAlle = (n, v) => { st.von = S.einst && S.einst !== '*' ? S.einst : ''; st.haus = v && HAUSN[v] ? v : ''; if (!st.haus && v !== undefined && v !== '' && !isNaN(n)) st.tab = n; st.fil = 'alle'; st.such = ''; st.mehr = innerWidth < 701 ? 12 : 40; st.offen = ''; S.auto = 0; S.einst = '*'; tafelR(true); };
   ACT.eZu = () => { S.einst = st.von || ''; st.von = ''; st.haus = ''; tafelR(true); };
-  ACT.eTab = n => { st.haus = ''; st.tab = n > 7 ? 0 : n; st.fil = 'alle'; st.such = ''; st.mehr = innerWidth < 701 ? 12 : 40; st.offen = ''; st.ber = -1; st.kl = ''; tafelR(true); };
+  ACT.eTab = n => { st.haus = ''; st.tab = n > (DOS.an ? 8 : 7) ? 0 : n; st.fil = 'alle'; st.such = ''; st.mehr = innerWidth < 701 ? 12 : 40; st.offen = ''; st.ber = -1; st.kl = ''; tafelR(true); };
   ACT.eFil = (n, v) => { st.fil = v || 'alle'; st.mehr = innerWidth < 701 ? 12 : 40; st.offen = ''; tafelR(); };
   ACT.eBer = n => { st.ber = n; st.mehr = innerWidth < 701 ? 12 : 40; st.offen = ''; tafelR(); };
   ACT.eKl = (n, v) => { st.kl = v || ''; st.mehr = innerWidth < 701 ? 12 : 40; st.offen = ''; tafelR(); };
@@ -217,6 +223,6 @@ const EINST = (() => {
   /* für die anderen Tafeln */
   const jeHaus = h => R.filter(r => r[18] === h).length + 2 * K.filter(k => k[11] === h).length + (BW() ? BW().jeHaus(h) : 0);
   const stufeGlobal = () => glob(), stufeBereich = b => berSt(b), stufeDom = d => berSt(BER[d] || d), ausfuehrer = d => !(Z.pult.wirkung && Z.pult.wirkung[d] === false) || !!P.ausf[d];
-  return { da: true, Z, st, P, putzen, wertText, tafel, zahlen, bild, bild0, stand, rid, wert, text, jeHaus, stufeGlobal, stufeBereich, stufeDom, ausfuehrer, KL, KLL, zuTief };
+  return { da: true, nr: r => idx.get(r[0]), teile, kdetail, darf, neu, form: f => { FORM = f; }, Z, st, P, putzen, wertText, tafel, zahlen, bild, bild0, stand, rid, wert, text, jeHaus, stufeGlobal, stufeBereich, stufeDom, ausfuehrer, KL, KLL, zuTief };
 })();
 let EINST_T = 0;

@@ -40,7 +40,7 @@ const SIEBEN = (() => {
     return { was, alle, knopf: loesen(ref, d, A) + (A.g ? knopf(A.g, ref) : ''), titel: A.ruhig ? 'Stand und Quelle' : 'Warum und Folge', wert: A.ruhig ? 'nichts zu tun' : n ? `${n} nicht eingetragen` : '' };
   }
   /* „Jetzt lösen“ an der Karte einer Sache: dieselben Knöpfe wie im Fenster ihrer Ursache (loesen.js) ; der Weg in die App steht ruhig darunter. „Ja oder Nein“ fragt die Karte selbst */
-  const antw = (g, ref) => GESTEN.da() && g.d === ref && typeof ANTWAPP !== 'undefined' && ANTWAPP.entscheidet(g.t), loesen = (ref, d, A) => { const u = A.ruhig || d == null ? null : STAU.von(d); return !u || (A.g && antw(A.g, ref)) ? '' : LOESEN.zone(u.u, [d]); };
+  const antw = (g, ref) => GESTEN.da() && g.d === ref && typeof ANTWAPP !== 'undefined' && ANTWAPP.entscheidet(g.t), loesen = (ref, d, A) => { const u = A.ruhig || d == null ? null : STAU.von(d); return (typeof d === 'number' ? LOESEN.ander(d, u && u.u) : '') + (!u || (A.g && antw(A.g, ref)) ? '' : LOESEN.zone(u.u, [d])); };
   /* Der eine volle Knopf. „Ja oder Nein“ fragt die App an der offenen Karte selbst */
   const knopf = (g, ref) => `<button class="haupt dkeins" data-do="${antw(g, ref) ? 'antwAuf' : `geste:${g.d}:${g.i}`}">${ohneP(g.t)}${ico('next')}</button>`;
   /* ---------- Das Blatt zum Ergänzen ---------- */
