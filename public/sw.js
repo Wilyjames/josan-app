@@ -241,7 +241,7 @@ async function schaleNachholen() {
       if (!res || !res.ok) return false;
       const namen = [...(await res.clone().text()).matchAll(/(?:src|href)="(\/assets\/[^"?#]+)"/g)].map((m) => m[1]);
       if (!namen.length || namen.some((f) => !fest.has(f))) return false;   // le serveur porte déjà une autre version : son propre worker la posera
-      if (!(await schaleDateienDa(c, res)) || !(await vorratDa(c))) return false;
+      if (!(await schaleDateienDa(c, res)) || !(await vorratDa(c, await vorratListe(c)))) return false;
       await c.put(u, await sauber(res));
     }
     return true;
@@ -274,7 +274,7 @@ async function kernVorladen() {
 //  · jamais hors ligne (`onLine === false`) ni en données économisées (`saveData`) ;
 //  · `fetch` seulement — aucun `import()`, donc jamais de `vite:preloadError` ni de hartNeuLaden (B-1bis) ;
 //  · un échec est NOMMÉ en console et ne retire rien du cache ; un fichier déjà là n'est pas retéléchargé.
-const MA_VORRAT = [] /*__MA_VORRAT__*/;
+const MA_VORRAT = [] /*__MA_VORRAT__*/; const BUERO_VORRAT = [] /*__BUERO_VORRAT__*/;   /* 25.12.2026 : 4,5 Mo que seul le bureau ouvre. Un appareil de bureau a déjà un « geteilt-spaet » (de n'importe quelle version) : sa page le charge à l'accueil, celle du salarié jamais. */ async function vorratListe(c) { try { return BUERO_VORRAT.length && (await (c || (await caches.open(CACHE))).keys()).some((r) => /\/assets\/geteilt-spaet-[^/]+\.js$/.test(r.url)) ? MA_VORRAT.concat(BUERO_VORRAT) : MA_VORRAT; } catch { return MA_VORRAT; } }
 const VORRAT_FRIST_MS = 15000;   // échéance d'UN fichier
 // m-2 (relecture T1) : un budget pour TOUT le vorrat. En « lie-fi » (onLine vrai, rien ne répond), 20 × 15 s
 // dépassaient la limite d'événement du navigateur (~5 min). Au-delà du budget on abandonne proprement :
@@ -337,7 +337,7 @@ let vorratLauf = null; let vorratFertig = false; let vorratNaechster = 0;
 function vorratAnstossen(e, { nav = self.navigator, laden = maVorratLaden, verzugMs = VORRAT_VERZUG_MS, uhr = Date.now } = {}) {
   if (vorratFertig || vorratLauf || !MA_VORRAT.length || uhr() < vorratNaechster || !vorratErlaubt(nav)) return null;
   vorratLauf = new Promise((r) => setTimeout(r, verzugMs))
-    .then(() => laden(MA_VORRAT, nav))
+    .then(() => vorratListe()).then((liste) => laden(liste, nav))
     .then((r) => { if (r && !r.fehlt.length) { vorratFertig = true; return schaleNachholen(); } vorratNaechster = uhr() + VORRAT_PAUSE_MS; })
     .catch(() => { vorratNaechster = uhr() + VORRAT_PAUSE_MS; })   // m-1 : un vorrat qui lève ne fait jamais tomber le worker
     .finally(() => { vorratLauf = null; });

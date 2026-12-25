@@ -49,7 +49,7 @@ const REGELN = [
   r("unt-f12", /\b(?:weihnachten|feiertage\w*|silvester|neujahr|jahreswechsel|zwischen den jahren)\b/, { wenn: (t, da) => da.haus && /\b(?:wer|jemand|irgendwer|irgendjemand|belegt|da)\b/.test(t) && !/\bfrei/.test(t) }),
   r("unt-f3", /\b(?:irgendwer|jemand|irgendjemand|wer|einer|welche leute)\b.*\bin\b/, { wenn: (t, da) => da.hausName && !da.baustelle && !/\b(?:frei|vermieter|kontakt|hausmeister)\b/.test(t) }),
   r("unt-f3", /\bwer (?:pennt|schlaft)\b/, { wenn: (t, da) => da.hausName }),
-  r("unt-f11", /\badresse\b|\banschrift\b|\bwo (?:ist|liegt|finde ich)\b/, { wenn: (t, da) => da.hausName && !da.person }),
+  r("unt-f11", /\badresse\b|\banschrift\b|\bwo (?:ist|liegt|finde ich)\b/, { wenn: (t, da) => da.hausName && !da.person && !/vertrag|schlussel|rechnung/.test(t) }),
   r("fg-f10", /\bwie weit\b|\bam nachsten\b|\bwie lange\b|\bentfernung\b|\bfahrzeit\b|\bnaheste\w*/, { rest: "#weg", wenn: (t, da) => da.baustelle && da.haus && (!da.uk || /\bwie lange\b|\bam nachsten\b|\bfahrzeit\b/.test(t)), nicht: /\bwohnt\b|\bgemietet\b|\bbleibt\b/ }),
   // Fahrten
   r("fg-f10", /\btreffpunkt\w*\b.*\b(?:fehl\w*|ohne|kein\w*)\b|\b(?:fehl\w*|ohne|kein\w*)\b.*\btreffpunkt\w*/, { rest: "#ohnetreffpunkt", wenn: (t, da) => AUTO.test(t) || (da.fg && !/\bbaustellen?\b/.test(t)) }),

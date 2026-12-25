@@ -10879,9 +10879,9 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
                     if(vh.art==="abgelaufen")problem=tt("Vertrag abgelaufen");
                     else if(vh.art==="endet_bald")problem=tt("Vertrag endet in")+" "+vh.tage+" "+tt("Tagen");
                     return `🏠 ${u.name}${u.adresse?" · "+u.adresse:""}`
-                      +` · ${tt("Zeitraum")}: ${b.von||"?"} – ${b.bis||tt("offen")}`
+                      +` · ${tt("Zeitraum")}: ${anzeigeTag(b.von)||"?"} – ${anzeigeTag(b.bis)||tt("offen")}`
                       +` · ${tt("Baustelle")}: ${u.baustelle||"—"}`
-                      +` · ${tt("Vertragsende")}: ${vh.ende||"—"}`
+                      +` · ${tt("Vertragsende")}: ${anzeigeTag(vh.ende)||"—"}`
                       // n°149 : l'écart de Baustelle était DÉJÀ dans cette
                       // infobulle — « Baustelle: T12-C » — et personne ne
                       // pouvait le voir : une infobulle n'existe pas au doigt.
@@ -11698,7 +11698,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
             {!nurLesen&&<button className="linkbtn" style={{marginLeft:4}}
               onClick={async()=>{
                 const a=await frage({titel:tt("Antwort zum Fall"),gefahr:false,
-                  text:`${f.baustelle||""} · ${f.datum||""}`,
+                  text:`${f.baustelle||""} · ${anzeigeTag(f.datum)}`,
                   eingabe:{label:tt("Antwort"),pflicht:true,mehrzeilig:true},
                   okLabel:tt("Antworten")});
                 if(!a.ok)return;
@@ -16063,12 +16063,12 @@ function ZuschlagConfig({sd,setStammdaten,drole=null,toast=null}){   // K1-LOHN-
         </tbody></table></div>
       <button className="btn-addp" style={{marginTop:8}} onClick={add}>{tt("+ Zuschlag-Regel")}</button>
     </Sec>
-    <Sec n="🎌" t={`Feiertage (${(Z.feiertage||[]).length})`} sub="Grundlage des Feiertagszuschlags — Datum ergänzen oder entfernen (Format JJJJ-MM-TT).">
+    <Sec n="🎌" t={`Feiertage (${(Z.feiertage||[]).length})`} sub="Grundlage des Feiertagszuschlags — Datum ergänzen oder entfernen.">
       <div className="fin-form">
         <DatumFeld className="inp" value={fTxt} onChange={e=>setFTxt(e.target.value)}/>
         <button className="btn-ghost sm" onClick={addF}>{tt("+ Feiertag")}</button></div>
       <div>{(Z.feiertage||[]).map(d=>(<span key={d} className="wchip" style={{background:"var(--feiertag-fl, #F6EFDD)",color:"var(--feiertag-tx, #6F5926)",margin:"0 6px 6px 0",display:"inline-flex",alignItems:"center",gap:6}}>
-        {d}<button className="edp-del" aria-label={tt("Entfernen")} style={{fontSize:"var(--fs-md)"}} onClick={()=>delF(d)}>{tt("×")}</button></span>))}</div>
+        {anzeigeTag(d)}<button className="edp-del" aria-label={tt("Entfernen")} style={{fontSize:"var(--fs-md)"}} onClick={()=>delF(d)}>{tt("×")}</button></span>))}</div>
     </Sec>
   </div>);
 }
@@ -20199,13 +20199,13 @@ function MaFahrgemeinschaftPanel({me,name,toast,nurLesen=false,weeks=null}){
   const melden=async(f,typ,fragetext)=>{
     if(nurLesen)return toast&&toast(tt(MA_ANSICHT_SPERRWORT),"warn");
     const a=await frage({titel:tt("Problem melden"),gefahr:false,
-      text:`${f.baustelle||"—"} · ${f.datum||""}`,
+      text:`${f.baustelle||"—"} · ${anzeigeTag(f.datum)}`,
       eingabe:{label:fragetext,pflicht:true,mehrzeilig:true},okLabel:tt("Melden")});
     if(!a.ok)return;
     const text=a.text;
     try{
       await fgProblemRepository.melden({fgId:f.id,typ,
-        text:`${name} (${f.baustelle} ${f.datum}): ${text}`},name);
+        text:`${name} (${f.baustelle} ${anzeigeTag(f.datum)}): ${text}`},name);
       // n°53 (suite) — MÊME MENSONGE QUE CÔTÉ UNTERKUNFT, ET JE N'AVAIS
       // CORRIGÉ QU'UN DES DEUX. Ce texte ne nommait que l'Einsatzleitung alors
       // que la Fahrgemeinschaft est prévenue depuis le n°53. Il se lit
@@ -20250,7 +20250,7 @@ function MaFahrgemeinschaftPanel({me,name,toast,nurLesen=false,weeks=null}){
         ...Object.entries(f.empfangZurueckgezogen||{}).filter(([,x])=>x!==eigenZurueck).map(([k,x])=>({...x,art:"zurueck",eigen:ich({maId:k,name:x&&x.name})})),
       ].filter(x=>x&&(x.name||x.grund));
       return(<div key={f.id} className="kf-item blau">
-        <div className="kf-item-h"><b className="kf-item-t">🚗 {f.baustelle} · {f.datum}</b>
+        <div className="kf-item-h"><b className="kf-item-t">🚗 {f.baustelle} · {anzeigeTag(f.datum)}</b>
           <span className="grow"/>
           <span className={"kf-chip "+(f.status==="Problem"?"rot":planNeu?"amber":"blau")}>
             {f.status==="Problem"?tt("Problem"):planNeu?tt("Plan geändert, Fahrt wird geprüft"):binFahrer?tt("du fährst"):tt("du fährst mit")}</span></div>
@@ -20301,7 +20301,7 @@ function MaFahrgemeinschaftPanel({me,name,toast,nurLesen=false,weeks=null}){
             <button className="btn-ghost sm" {...gesperrt} onClick={async()=>{
               if(nurLesen)return toast&&toast(tt(MA_ANSICHT_SPERRWORT),"warn");
               const a=await frage({titel:tt("Zusage zurückziehen?"),gefahr:false,
-                text:`${f.baustelle||"—"} · ${f.datum||""}`,
+                text:`${f.baustelle||"—"} · ${anzeigeTag(f.datum)}`,
                 details:tt("Der Fahrer erfährt sofort, dass er nicht mehr auf dich wartet. Deine Schicht bleibt davon unberührt."),
                 eingabe:{label:tt("Warum kannst du doch nicht mitfahren? (Pflicht)"),pflicht:true,mehrzeilig:true},
                 okLabel:tt("Zurückziehen")});
@@ -20314,7 +20314,7 @@ function MaFahrgemeinschaftPanel({me,name,toast,nurLesen=false,weeks=null}){
           {!binFahrer&&<button className="btn-ghost sm" {...gesperrt} onClick={async()=>{
             if(nurLesen)return toast&&toast(tt(MA_ANSICHT_SPERRWORT),"warn");
             const a=await frage({titel:tt("Nicht mitfahren?"),
-              text:`${f.baustelle||"—"} · ${f.datum||""}`,
+              text:`${f.baustelle||"—"} · ${anzeigeTag(f.datum)}`,
               details:tt("Die Fahrgemeinschaft geht danach auf „Problem“ — die Schicht selbst bleibt bestehen."),
               eingabe:{label:"Warum kannst du nicht mitfahren? (Pflicht — die Planung organisiert neu)",pflicht:true,mehrzeilig:true},
               okLabel:tt("Absagen")});
@@ -20332,7 +20332,7 @@ function MaFahrgemeinschaftPanel({me,name,toast,nurLesen=false,weeks=null}){
             ✗ {tt("Kann nicht mitfahren")}</button>}
         </div>
       </div>);})
-      :(handAn?null:<div className="hint">{tt("Aktuell bist du in keiner bestätigten Fahrgemeinschaft.")}</div>)}{hand.map(f=><div key={"h"+f.id} className="kf-item blau" data-testid="ma-fg-handfahrt"><div className="kf-item-h"><b className="kf-item-t">🚗 {f.baustelle} · {f.datum}</b><span className="grow"/><span className="kf-chip blau">{f.binFahrer?tt("du fährst"):tt("du fährst mit")}</span></div><div className="uk-fakten" style={{marginTop:6}}>{f.abfahrtZeit&&<span>🕓 {tt("Abfahrt")}: {f.abfahrtZeit}</span>}{f.treffpunkt&&<span>📍 {tt("Treffpunkt")}: {f.treffpunkt}</span>}</div></div>)}{handAn&&!fgQ.isLoading&&!handQ.isLoading&&!meine.length&&!hand.length&&<div className="hint">{tt("Aktuell bist du in keiner bestätigten Fahrgemeinschaft.")}</div>}
+      :(handAn?null:<div className="hint">{tt("Aktuell bist du in keiner bestätigten Fahrgemeinschaft.")}</div>)}{hand.map(f=><div key={"h"+f.id} className="kf-item blau" data-testid="ma-fg-handfahrt"><div className="kf-item-h"><b className="kf-item-t">🚗 {f.baustelle} · {anzeigeTag(f.datum)}</b><span className="grow"/><span className="kf-chip blau">{f.binFahrer?tt("du fährst"):tt("du fährst mit")}</span></div><div className="uk-fakten" style={{marginTop:6}}>{f.abfahrtZeit&&<span>🕓 {tt("Abfahrt")}: {f.abfahrtZeit}</span>}{f.treffpunkt&&<span>📍 {tt("Treffpunkt")}: {f.treffpunkt}</span>}</div></div>)}{handAn&&!fgQ.isLoading&&!handQ.isLoading&&!meine.length&&!hand.length&&<div className="hint">{tt("Aktuell bist du in keiner bestätigten Fahrgemeinschaft.")}</div>}
   {meineFg.length?<div data-anker="fg-meine-meldungen-ma" style={{marginTop:10}}><div className="lbl">{tt("Meine Meldungen")}</div>{meineFg.map(x=><div key={x.id} className="hint" data-id={x.id}>⚠ {tt(x.art)}{x.text?" · "+x.text:""} — <b>{tt(x.status)}</b></div>)}</div>:null}</Sec>);
 }
 
@@ -21779,7 +21779,7 @@ export function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf
         :meineUw.zeilen.map(z=>(
           <div key={z.id} className="drow">
             <span className="b w150">{z.thema||tt("Unterweisung")}</span>
-            <span className="mono">{z.datum||"—"}{z.bis&&z.bis!==z.datum?" – "+z.bis:""}</span>
+            <span className="mono">{anzeigeTag(z.datum)||"—"}{z.bis&&z.bis!==z.datum?" – "+anzeigeTag(z.bis):""}</span>
             {z.gruppe&&<span className="wchip">{tt("Gruppenschulung")}</span>}
             {z.ablaufAm&&<span className="mono">{tt("bis")} {z.ablaufAm}</span>}
             {z.stand==="abgelaufen"&&<span className="wchip red">{tt("abgelaufen")}</span>}
