@@ -11,7 +11,7 @@ describe("Vor dem Nein ein erlaubtes Thema (S1, 24.12.)", () => {
     expect(ausweg({ id: "lohn-f30", baustelle: "Probeheim Strecke" }, "wie viel lohn kostet uns probeheim", darf("statistiker"))).toBe(null);
   });
   it("Verspätungen : dasselbe Recht wie « Vor Ort »", () => { for (const p of ["lohn", "statistiker", "material", "qm", "einsatzleiter", "chefin"]) expect(darfFrage("plan-f46", { drole: p }), p).toBe(darfFrage("plan-f22", { drole: p })); });
-  it("keine Nummer steht zweimal im Katalog, sonst löscht ein Lot das andere (wi-f18 am 24.12.)", () => { const ids = ALLE_FRAGEN.map((e) => e.id); expect(ids.filter((id, i) => ids.indexOf(id) !== i)).toEqual([]); expect(LESER["wi-f18"].titel).toBe("Kosten und Gewinn im Zeitraum"); expect(LESER["wi-f21"].titel).toBe("Rentabilität"); });
+  it("keine Nummer steht zweimal im Katalog, sonst löscht ein Lot das andere (wi-f18 am 24.12.)", () => { const ids = ALLE_FRAGEN.map((e) => e.id); expect(ids.filter((id, i) => ids.indexOf(id) !== i)).toEqual([]); expect(LESER["wi-f34"].titel).toBe("Kosten und Gewinn im Zeitraum"); expect(LESER["wi-f21"].titel).toBe("Rentabilität"); });
   it("zwei Zeiten nebeneinander, die laufende bis gestern", () => {
     const x = (roh, monate = []) => ({ heute: "2026-12-24", f: { roh, zeit: { monate } } });
     expect(zweiZeiten(x("Vergleich die Stunden von Oktober und November", ["2026-10", "2026-11"])).map((z) => z.wort)).toEqual(["Oktober 2026", "November 2026"]);

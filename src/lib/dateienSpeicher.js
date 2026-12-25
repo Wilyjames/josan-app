@@ -95,6 +95,14 @@ export function dateienModusAus(konfig, familie) {
   return DATEIEN_MODI.includes(w) ? w : "kv";
 }
 
+/** 25.12.2026 · LE RENVOI. Une pièce sortie du KV (kv_datei_auslagern, 20261224016800) y laisse son nom, son type et
+ *  l'empreinte de l'objet ; le contenu n'est plus que dans le bucket. → { objekt } ou null.
+ *  Lu dans TOUS les modes : le KV n'a alors rien d'autre à donner. */
+export function dateiVerweis(wert) {
+  if (typeof wert !== "string" || !wert.startsWith('{"kvDatei":1,')) return null;
+  try { const j = JSON.parse(wert); return typeof j.objekt === "string" && /^[0-9a-f]{64}$/.test(j.objekt) ? j : null; } catch { return null; }
+}
+
 /** Le texte déposé pour une valeur KV : la valeur elle-même (`null` pour une ligne vide). */
 export function objektText(valueText) {
   return valueText == null ? "null" : String(valueText);
@@ -205,7 +213,7 @@ export function dateienAnbinden(speicher, {
         if (m(key) === "kv") continue;                                       // famille repassée en kv : elle attend, comme avant
         let z;
         try { z = await orig.get.call(speicher, key, true); } catch { break; }   // toujours hors ligne : on réessaiera
-        if (!z) { nachholen.delete(key); continue; }                           // la clé n'existe plus : rien à déposer
+        if (!z || dateiVerweis(z.value)) { nachholen.delete(key); continue; }  // la clé n'existe plus, ou l'objet est déjà la seule copie : rien à déposer
         if (await ablegen(key, z.value)) zaehler.nachgeholt += 1; else break;
       }
       lokalSchreiben(ls, nachholen);
@@ -270,6 +278,30 @@ export function dateienAnbinden(speicher, {
     return { treffer, nachKv };
   };
 
+  // 25.12.2026 · le renvoi → le contenu du bucket, à l'empreinte près. Ici le KV n'est plus un repli : un échec LÈVE (comme un
+  // réseau tombé), jamais « absent », jamais le renvoi pris pour la pièce.
+  const verweiseAufloesen = async (zeilen, opts) => {
+    const offen = Object.keys(zeilen).map((k) => [k, zeilen[k], zeilen[k] && dateiVerweis(zeilen[k].value)]).filter((x) => x[2]);
+    if (!offen.length) return zeilen;
+    const aus = { ...zeilen }, st = {}, holenJetzt = [];
+    for (const [k, z, v] of offen) {
+      const c = ausCache(v.objekt);
+      if (c != null) { zaehler.cacheTreffer += 1; aus[k] = { ...z, value: c }; } else { st[k] = { sha256: v.objekt }; holenJetzt.push([k, z, v]); }
+    }
+    if (holenJetzt.length) {
+      const urls = await urlsFuer(holenJetzt.map((x) => x[0]), st);
+      await inGruppen(holenJetzt, async ([k, z, v]) => {
+        const text = urls[k] ? await holen(urls[k], opts) : null;
+        if (text == null || (await hash(text)) !== v.objekt) { urlCache.delete(k); throw new Error("Datei im Dateispeicher gerade nicht lesbar"); }
+        merken(v.objekt, text); zaehler.ausBucket += 1;
+        aus[k] = { ...z, value: text };
+      });
+    }
+    return aus;
+  };
+  const kvGet = async (key, frisch, opts) => { const z = await orig.get.call(speicher, key, frisch, opts); return z && dateiVerweis(z.value) ? (await verweiseAufloesen({ [key]: z }, opts))[key] : z; };
+  const kvViele = async (keys, opts) => verweiseAufloesen((await orig.getViele.call(speicher, keys, opts)) || {}, opts);
+
   // Les lectures isolées d'un même instant (une vignette par ligne : Material,
   // Postfach, Chat) partent EN UN lot : une requête d'empreintes, une signature.
   let fenster = null;
@@ -284,26 +316,27 @@ export function dateienAnbinden(speicher, {
   };
 
   speicher.get = async function get(key, frisch, opts) {
-    if (!dateiSchluessel(key) || m(key) !== "storage") return orig.get.call(speicher, key, frisch, opts);
+    if (!dateiSchluessel(key)) return orig.get.call(speicher, key, frisch, opts);
+    if (m(key) !== "storage") return kvGet(key, frisch, opts);
     let r;
-    try { r = await imLos(key); } catch { zaehler.ausKv += 1; return orig.get.call(speicher, key, frisch, opts); }
+    try { r = await imLos(key); } catch { zaehler.ausKv += 1; return kvGet(key, frisch, opts); }
     if (r.treffer[key]) return r.treffer[key];   // une ligne effacée (`null`) EXISTE et garde sa version : le CAS en dépend
     if (!r.nachKv.includes(key)) return null;    // absente au KV : absente tout court
     zaehler.ausKv += 1;
-    return orig.get.call(speicher, key, frisch, opts);
+    return kvGet(key, frisch, opts);
   };
 
   speicher.getViele = async function getViele(keys, opts) {
     const liste = [...new Set((Array.isArray(keys) ? keys : []).filter((k) => typeof k === "string" && k))];
     const datei = liste.filter((k) => dateiSchluessel(k) && m(k) === "storage");
-    if (!datei.length) return orig.getViele.call(speicher, keys, opts);
+    if (!datei.length) return liste.some(dateiSchluessel) ? kvViele(keys, opts) : orig.getViele.call(speicher, keys, opts);
     const rest = liste.filter((k) => !datei.includes(k));
-    const aus = rest.length ? await orig.getViele.call(speicher, rest, opts) : {};
+    const aus = rest.length ? await (rest.some(dateiSchluessel) ? kvViele(rest, opts) : orig.getViele.call(speicher, rest, opts)) : {};
     let r;
     try { r = await ausBucket(datei, opts); } catch { r = null; }
-    if (!r) { zaehler.ausKv += datei.length; return { ...aus, ...(await orig.getViele.call(speicher, datei, opts)) }; }
+    if (!r) { zaehler.ausKv += datei.length; return { ...aus, ...(await kvViele(datei, opts)) }; }
     Object.assign(aus, r.treffer);
-    if (r.nachKv.length) { zaehler.ausKv += r.nachKv.length; Object.assign(aus, await orig.getViele.call(speicher, r.nachKv, opts)); }
+    if (r.nachKv.length) { zaehler.ausKv += r.nachKv.length; Object.assign(aus, await kvViele(r.nachKv, opts)); }
     return aus;
   };
 
