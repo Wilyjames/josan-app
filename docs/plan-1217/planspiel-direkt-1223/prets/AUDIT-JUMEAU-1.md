@@ -119,3 +119,13 @@ Banc : l'app h176 montée, base inventée, clés de production (`lots-ville/kart
 - Ville calme (J1-34, J1-63) : faite et éprouvée sur le banc ; reste à la revoir en ligne quand la page sera bâtie et posée.
 - Pas rejoué par moi, faute d'y avoir accès : le vrai serveur de test (point 17), une vraie mise à jour de l'app (point 10), le tableau « Im Konflikt » (pas de conflit dans le monde du banc).
 - Je repasse sur la ville dès que la suite est posée, pour revoir chaque ligne « CORRIGÉ » sur la page en production.
+
+## 25.12.2026, 05:35 · restes de COORD2, SMART-2 et dossier
+| Quoi | État |
+|---|---|
+| Boutons absents 17 à 25 s à chaque démarrage | Corrigé dans le code, essai vert ; temps pas encore mesuré (première mesure retirée : le banc tournait avec une ancienne app) |
+| « Bleibt offen: nichts » alors que des Schichten attendent | CORRIGÉ, à revoir en production |
+| 128 + 48 + 24 = 200 sous 120 | CORRIGÉ (les heures déjà passées étaient comptées dans les lignes), à revoir en production |
+| Bedarf an Betten : 19 et 21 | CORRIGÉ (21 cas chez 19 personnes, dit ainsi), à revoir en production |
+| Ersatz sans fonction ni titre dessiné par la ville | CORRIGÉ dans simkern. Limite : un profil qui ne peut pas lire les titres reçoit la même réponse qu'avant |
+| « Jetzt \| Danach » absent quand l'app ouvre un dossier | CORRIGÉ, joué sur le vrai panneau |
