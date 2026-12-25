@@ -1,6 +1,6 @@
 // ============================================================
 //  24.12.2026 · T5, lot 6c (COORD, 20:15) — « la carte Übernehmen va tout en haut » : devant « Bei dir », jamais au-dessus de la tête de la Lage
-//  (ordre 556). Une carte par personne tombée, la Schicht la plus proche d'abord. « Ansehen » (MA-TELEFON) ouvre la feuille « Ersatzplan für … », qui rejoue
+//  (ordre 556). Une carte par personne tombée, la Schicht la plus proche d'abord. « Ersatzplan ansehen » (MA-TELEFON) ouvre la feuille « Ersatzplan für … », qui rejoue
 //  le plan et demande le Ja. Rien à décider : ce composant ne rend rien.
 // ============================================================
 import { useState, useSyncExternalStore } from "react";
@@ -17,9 +17,9 @@ const CSS = `.zee{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;ma
 .zee .zee-tun{display:flex;flex-wrap:wrap;gap:8px;flex:none}
 .zee .zee-fehl{display:block;margin-top:4px;color:var(--zn-rot)}
 .zee button{flex:none;min-height:36px;margin:0;padding:0 16px;border-radius:8px;font-size:.875rem;white-space:nowrap}
-.zee .zee-oder{display:flex;flex:1 1 100%;flex-wrap:wrap;align-items:center;gap:8px;padding-top:10px;border-top:1px solid var(--linie-weich);font-size:var(--fs-sm);color:var(--tx-muted)}
+.zee .zee-oder{display:flex;flex:1 1 100%;flex-wrap:wrap;align-items:center;gap:8px;margin-left:36px;padding-top:10px;border-top:1px solid var(--linie-weich);font-size:var(--fs-sm);color:var(--tx-muted)}
 .zee .zee-wer{display:block;font-weight:600}
-@media (max-width:620px){.zee{padding:12px 14px}.zee .zee-tun{flex:1 1 100%}.zee button{flex:1 1 100%;min-height:44px;justify-content:center;white-space:normal}}`;
+@media (max-width:620px){.zee{padding:12px 14px}.zee .zee-tun{flex:1 1 100%}.zee .zee-oder{margin-left:0}.zee button{flex:1 1 100%;min-height:44px;justify-content:center;white-space:normal}.zee .zee-oder>span{flex:1 1 100%}.zee .zee-oder button{flex:1 1 auto;padding:0 12px}}`;
 
 /** `lauf` : { [key]: { stand: "laeuft" | "getan" | "zurueck", x, erg, fehler } } — ce que la personne vient de faire sur cette carte. */
 export function ErsatzEiltBild({ liste, onPlan, onTun = null, onZurueck = null, onSenden = null, lauf = {}, runde = 0 }) {
@@ -41,10 +41,10 @@ export function ErsatzEiltBild({ liste, onPlan, onTun = null, onZurueck = null, 
       <p role="status"><b>{tt("Ersatz jetzt entscheiden")}: {x.wer}</b>{(x.ersatz || []).map((z) => <span key={z} className="zee-wer">{tt(z)}</span>)}{tt(x.satz)}{l.stand === "zurueck" ? <span className="zee-wer">{tt("Zurückgenommen. Der Wochenplan ist wieder wie vorher.")}</span> : null}{l.fehler ? <span className="zee-fehl" role="alert">{tt(l.fehler)}</span> : null}</p>
       <div className="zee-tun">
         {onTun && (x.ersatz || []).length ? <button type="button" className="btn-prim" data-geste="ersatz-eilt-einsetzen" disabled={laeuft} onClick={() => onTun(x)}>{laeuft ? tt("Wird eingesetzt") : `${x.ersatzName || tt("Ersatz")} ${tt("einsetzen")}`}</button> : null}
-        <button type="button" className={onTun && (x.ersatz || []).length ? "btn-ghost" : "btn-prim"} data-geste="ersatz-eilt-uebernehmen" onClick={() => onPlan(x.panne)}>{tt("Ansehen")}</button>
+        <button type="button" className={onTun && (x.ersatz || []).length ? "btn-ghost" : "btn-prim"} data-geste="ersatz-eilt-uebernehmen" onClick={() => onPlan(x.panne)}>{tt("Ersatzplan ansehen")}</button>
       </div>
-      {onTun && (x.andere || []).length ? <div className="zee-oder" data-anker="lage.ersatz-eilt-andere"><span>{tt("Oder jemand anderes")}</span>
-        {x.andere.map((o) => <button key={o.ersatzName} type="button" className="btn-ghost" data-geste="ersatz-eilt-andere" disabled={laeuft} onClick={() => onTun(x, o)}>{`${o.ersatzName} ${tt("einsetzen")}`}</button>)}</div> : null}
+      {onTun && (x.andere || []).length ? <div className="zee-oder" data-anker="lage.ersatz-eilt-andere"><span>{tt("Oder jemand anderes einsetzen")}</span>
+        {x.andere.map((o) => <button key={o.ersatzName} type="button" className="btn-ghost" data-geste="ersatz-eilt-andere" disabled={laeuft} aria-label={`${o.ersatzName} ${tt("einsetzen")}`} onClick={() => onTun(x, o)}>{o.ersatzName}</button>)}</div> : null}
     </section>); })}</>);
 }
 export default function ErsatzEilt() {

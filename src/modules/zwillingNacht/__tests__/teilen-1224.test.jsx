@@ -43,7 +43,7 @@ describe("lot 4a · la ligne avec le résultat d'un autre bureau", () => {
     const { renderToStaticMarkup } = await import("react-dom/server"), { ErsatzplaeneBild } = await import("../ErsatzplaeneZeile.jsx"), { createElement: h } = await import("react");
     const m = { ...merk(), satz: "Für morgen liegen 4 Ersatzpläne bereit.", um: JETZT - 600000 };
     const a = renderToStaticMarkup(h(ErsatzplaeneBild, { sicht: null, merk: m, jetzt: JETZT }));
-    expect(a).toContain("Für morgen liegen 4 Ersatzpläne bereit."); expect(a).toContain("Wird gerade neu gerechnet."); expect(a).not.toContain("Ansehen");
+    expect(a).toContain("Für morgen liegen 4 Ersatzpläne bereit."); expect(a).toContain("Wird gerade neu gerechnet."); expect(a).not.toContain("ansehen<");
     const b = renderToStaticMarkup(h(ErsatzplaeneBild, { sicht: null, merk: m, jetzt: JETZT, laeuft: false }));
     expect(b).toContain("Gerechnet heute um"); expect(b).not.toContain("Wird gerade neu gerechnet.");
   });

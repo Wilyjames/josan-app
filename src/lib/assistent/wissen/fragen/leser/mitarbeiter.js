@@ -202,7 +202,7 @@ export const MITARBEITER = {
     titel: "Meine Schicht", quelle: "Mein Wochenplan", braucht: ["plan"],
     leser(x) {
       const zu = ohneAkte(x, this.titel, PLAN); if (zu) return zu;
-      if (!x.f.zeit.genannt && NAECHSTE.test(glatt(x.f.text))) return naechsteSchicht(x, this.titel);
+      if (!x.f.zeit.genannt && NAECHSTE.test(glatt(x.f.text)) && !NACHTWORT.test(glatt(x.f.roh || x.f.text))) return naechsteSchicht(x, this.titel);
       const frage = glatt(x.f.roh || x.f.text), nurNacht = NACHTWORT.test(frage), noch = /\bnoch\b/.test(frage) && !/\bnoch (nicht|kein)/.test(frage), offen = noch ? nochNicht(x) : null;
       const z = beide(x) || zeitraum(x.f, nurNacht ? "woche" : "tag"), l = ort(x, offen && z.art !== "tag" ? offen.filter((e) => e.iso >= z.von && e.iso <= z.bis) : amTag(x, z)).filter((e) => !nurNacht || istNachtEinsatz(e)), n = nochNicht(x).find((e) => e.iso > z.bis && (!nurNacht || istNachtEinsatz(e))), wort = z.art === "tag" ? wann(x, z.von) : `${z.wort}:`;
       if (!wochenIn(x, z).length) return ohnePlan(x, this.titel, z, PLAN);
@@ -300,6 +300,8 @@ export const MITARBEITER = {
       if (/fuhrerschein|permis|driving licen|ehliyet|prawo jazdy|prawa jazdy|permis/.test(t) && !alle.some((n) => /fuhrerschein/.test(glatt(n.name)))) return fs === undefined ? nichtGelesen("Mein Führerschein", "Das heißt nicht, dass er fehlt.", PROFIL) : satz("Für dich ist kein Führerschein hinterlegt.", [], { ziel: PROFIL });
       const einer = genannt.length === 1 ? genannt[0] : /fuhrerschein|permis|driving licen|ehliyet|jazdy/.test(t) ? alle.find((n) => /fuhrerschein/.test(glatt(n.name))) : null;
       if (einer) return satz(`${wort(einer)}: ${stand(einer)}.`, alle.filter((n) => n !== einer && n.tage !== null && n.tage <= 30).map(zeile), { ziel: PROFIL });
+      const sucht = (/\b(g ?\d{2}|sipo|sakra|sas|bup|ersthelfer)\b/.exec(t.replace(/^\u21e2\S+ /, "")) || [])[1];   // MA-3 25.12 : « Läuft meine G25 ab? » nannte andere Nachweise, als wäre alles gut
+      if (sucht && liste(roh)) { const k = sucht.replace(" ", ""), da = alle.filter((n) => glatt(n.name).replace(/\bg (?=\d)/g, "g").includes(k)), W = k.toUpperCase().replace("SIPO", "SiPo").replace("SAKRA", "Sakra").replace("ERSTHELFER", "Ersthelfer"); return da.length ? satz(`Dein Nachweis ${W}: ${stand(da[0])}.`, da.slice(1).map((n) => ({ text: stand(n), ziel: PROFIL })), { ziel: PROFIL }) : satz(`Ein Nachweis ${W} steht nicht in deinem Profil. Bis wann er gilt, sagt dir die Verwaltung.`, alle.map(zeile), { ziel: PROFIL }); }
       if (!alle.length) return fs === undefined ? nichtGelesen("Mein Führerschein", "Andere Nachweise stehen nicht in deinem Profil.", PROFIL) : satz("In deinem Profil ist kein Nachweis hinterlegt.", [], { ziel: PROFIL });
       const weg = alle.filter((n) => n.tage !== null && n.tage < 0), bald = alle.filter((n) => n.tage !== null && n.tage >= 0 && n.tage <= 30), naechster = alle.find((n) => n.tage !== null && n.tage > 30), satzWeg = `${zahlWort(weg.length, "Nachweis ist", "Nachweise sind")} abgelaufen`;
       const kopf = weg.length && bald.length ? `${satzWeg}, ${bald.length} ${bald.length === 1 ? "läuft" : "laufen"} in den nächsten 30 Tagen ab.` : weg.length ? `${satzWeg}.` : bald.length ? `${zahlWort(bald.length, "Nachweis läuft", "Nachweise laufen")} in den nächsten 30 Tagen ab.` : `In den nächsten 30 Tagen läuft kein Nachweis ab.${naechster ? ` Der nächste am ${datum(naechster.ablauf)}.` : ""}`;
@@ -330,7 +332,7 @@ export const MITARBEITER = {
       if (r.wartet) zeilen.push({ text: `${stunden(r.wartet)} zählen erst nach der Prüfung`, ziel: STUNDEN });
       if (r.geplant) zeilen.push({ text: `${stunden(r.geplant)} sind noch geplant`, ziel: STUNDEN });
       if (r.ohneIst) zeilen.push({ text: `Bei ${zahlWort(r.ohneIst, "Schicht", "Schichten")} fehlt deine echte Zeit, dort zählt die geplante`, ziel: STUNDEN });
-      if (/uberstunden|plusstunden|minusstunden|stundenkonto|zeitkonto|heures supp|overtime|fazla mesai|nadgodzin|ore suplimentare/.test(glatt(x.f.roh || x.f.text))) return satz(`Deine Überstunden rechne ich nicht selbst aus: Der Stand steht auf deinem Blatt « Stunden » bei « Stundenkonto ». ${z.wort}: Du hast ${stunden(r.netto)} geleistet.`, zeilen, { ziel: STUNDEN });
+      if (/uberstunden|plusstunden|minusstunden|stundenkonto|zeitkonto|heures supp|overtime|fazla mesai|nadgodzin|ore suplimentare/.test(glatt(`${x.f.roh || ""} ${x.f.text || ""}`))) return satz(`Deine Überstunden rechne ich nicht selbst aus: Der Stand steht auf deinem Blatt « Stunden » bei « Stundenkonto ». ${z.wort}: Du hast ${stunden(r.netto)} geleistet.`, zeilen, { ziel: STUNDEN });
       return satz(`${z.wort}: Du hast ${stunden(r.netto)}.`, zeilen, { ziel: STUNDEN, grenze: "Netto-Stunden wie auf deinem Blatt « Stunden ». Einen Betrag nenne ich nicht." });
     },
   },
@@ -344,6 +346,12 @@ export const MITARBEITER = {
       const kommt = Object.entries(belegt).filter(([d, k]) => k === "Urlaub" && d > x.heute && d.startsWith(String(yr))).map(([d]) => d).sort(), offen = antraege.filter((a) => a.typ === "urlaub" && ["eingereicht", "beantragt", "offen"].includes(txt(a.status)));
       const zeilen = [...(kommt.length ? [{ text: `Schon genehmigt und noch vor dir: ${tage(kommt.length)}, ab ${datum(kommt[0])}`, ziel: STUNDEN }] : []), ...offen.map((a) => ({ text: `Wartet auf Antwort: ${datum(a.von)}${a.bis && a.bis !== a.von ? ` bis ${datum(a.bis)}` : ""}`, ziel: STUNDEN }))];
       if (/genehmig|bewillig|accept|approuv|approved|onaylan|zatwierdz|aprobat/.test(glatt(x.f.text))) {
+        if (x.f.zeit.genannt === "monat") {   // MA-3 25.12 : « Ist mein Urlaub im Februar genehmigt? » antwortet zu diesem Monat
+          const z = zeitraum(x.f), im = antraege.filter((a) => a.typ === "urlaub" && datum(a.von) && txt(a.von).slice(0, 10) <= z.bis && txt(a.bis || a.von).slice(0, 10) >= z.von && !/zurueckgezogen|zurückgezogen|storniert|geloescht/.test(txt(a.status))), hier = Object.entries(belegt).filter(([d, k]) => k === "Urlaub" && d >= z.von && d <= z.bis).map(([d]) => d).sort();
+          const sagt = (a) => (offen.includes(a) ? "wartet noch auf Antwort" : txt(a.status) === "abgelehnt" ? "ist abgelehnt" : txt(a.status) === "genehmigt" ? "ist genehmigt" : "wird geprüft"), spanne = (a) => `${datum(a.von)}${a.bis && a.bis !== a.von ? ` bis ${datum(a.bis)}` : ""}`;
+          if (im.length) return satz(`Dein Urlaub ${spanne(im[0])} ${sagt(im[0])}.`, im.slice(1).map((a) => ({ text: `${spanne(a)}: ${sagt(a)}`, ziel: STUNDEN })), { ziel: STUNDEN });
+          return satz(hier.length ? `Ja, im ${z.wort} ${hier.length === 1 ? "ist" : "sind"} ${tage(hier.length)} Urlaub eingetragen, ab ${datum(hier[0])}.` : `Für ${z.wort} liegt kein Urlaubsantrag von dir vor.`, [], { ziel: STUNDEN });
+        }
         const nein = antraege.filter((a) => a.typ === "urlaub" && txt(a.status) === "abgelehnt" && txt(a.bis || a.von).slice(0, 10) >= x.heute).map((a) => ({ text: `Abgelehnt: ${datum(a.von)}${a.bis && a.bis !== a.von ? ` bis ${datum(a.bis)}` : ""}`, ziel: STUNDEN }));
         return satz(offen.length ? `${zahlWort(offen.length, "Urlaubsantrag wartet", "Urlaubsanträge warten")} noch auf Antwort.` : kommt.length ? `Ja, ${tage(kommt.length)} Urlaub ${kommt.length === 1 ? "ist" : "sind"} genehmigt, ab ${datum(kommt[0])}.` : "Vor dir liegt gerade kein genehmigter Urlaub.", [...zeilen, ...nein], { ziel: STUNDEN });
       }
@@ -355,7 +363,7 @@ export const MITARBEITER = {
     titel: "Meine Unterkunft", quelle: "Meine Unterkunft", braucht: ["maUnterkunft"],
     leser(x) {
       const zu = ohneAkte(x, this.titel, PROFIL); if (zu) return zu;
-      const U = x.q.maUnterkunft, tag = einTag(x) || x.heute, passt = (h) => !x.f.baustelle || !txt(h.unterkunft.baustelle) || txt(h.unterkunft.baustelle).toLowerCase() === x.f.baustelle.toLowerCase();
+      const U = x.q.maUnterkunft, zw = x.f.zeit.genannt === "woche" ? zeitraum(x.f) : null, erster = zw ? (zw.von < x.heute && zw.bis >= x.heute ? x.heute : zw.von) : null, tag = einTag(x) || (zw ? [0, 1, 2, 3, 4, 5, 6].map((n) => plusTage(erster, n)).filter((d) => d <= zw.bis).find((d) => ukAm(x, U, d)) || erster : x.heute), passt = (h) => !x.f.baustelle || !txt(h.unterkunft.baustelle) || txt(h.unterkunft.baustelle).toLowerCase() === x.f.baustelle.toLowerCase();
       const da = ukAm(x, U, tag), kommt = kommendeAufenthalte(U, { maId: maId(x), name: nurIchAn() ? "" : name(x) }, x.jetzt).filter(passt), h = da && passt(da) ? da : null;
       const bis = (b) => `${datum(b.von)} bis ${b.bis ? datum(b.bis) : "offen"}`, zeilen = (y) => [txt(y.unterkunft.adresse) && `Adresse: ${txt(y.unterkunft.adresse)}`, `Zeitraum: ${bis(y.belegung)}`, txt(y.unterkunft.baustelle) && `Baustelle: ${txt(y.unterkunft.baustelle)}`, txt(y.unterkunft.kontakt) && `Kontakt: ${txt(y.unterkunft.kontakt)}`].filter(Boolean).map((text) => ({ text, ziel: PROFIL }));
       const danach = kommt.filter((y) => y !== h).map((y) => ({ text: `Später: ${txt(y.unterkunft.name)}, ${bis(y.belegung)}`, ziel: PROFIL }));

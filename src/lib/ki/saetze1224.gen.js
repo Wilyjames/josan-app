@@ -1100,6 +1100,344 @@ zw-f4 Welche Abläufe hängen?
 zw-f5 Bei wem liegt der nächste Schritt?
 zw-f6 Was soll ich bei „Schicht“ tun?
 sys-f9 Welche Stufe hat der Zwilling?
+dok-f2 Wo liegt ein bestimmtes Dokument?
+dok-f3 Was wurde gestern geändert, und von wem?
+dok-f4 Was beweist ein Dokument?
+dok-f5 Welche Dokumentation hat eine Abteilung?
+dok-f6 Welche Dateien sind nicht zugeordnet?
+dok-f7 Was wurde heute hochgeladen?
+dok-f8 Was habe ich heute gemacht?
+dok-f20 Wer hat heute etwas geändert?
+fg-f1 Wer fährt morgen von wo?
+fg-f2 Wer hat keinen Platz im Auto?
+fg-f3 Welche Fahrt ist nach einer Planänderung zu prüfen?
+fg-f4 Wie viele Kilometer spart die Woche?
+fg-f5 In welchem Auto ist noch ein Platz frei?
+fg-f6 Welche Fahrt ist noch nicht bestätigt?
+fg-f7 Welche Fahrt fällt aus?
+fg-f8 Wer fährt am meisten?
+fg-f9 Passen alle in ein Auto?
+fg-f20 Bei welcher Fahrt fehlt der Treffpunkt?
+fg-f21 Sind in einem Auto zu viele?
+fg-f23 Wie viele Autos fahren nach ⟦B1⟧ morgen?
+frei-f1 Für welchen Kunden arbeiten wir morgen?
+frei-f1 Was hat ⟦P1⟧ diese Woche gemacht?
+frei-f2 Welche Schichten haben keine Uhrzeit?
+frei-f3 Wer muss den LN von ⟦B1⟧ schicken?
+frei-f4 Welche Maßnahme wartet auf Prüfung?
+frei-f5 Welcher Auftrag endet diesen Monat?
+frei-f5 Was kostet Projekt Übung Eins?
+frei-f6 Gibt es Probleme bei den Fahrten?
+frei-f7 Welche Mitarbeiter haben keine Telefonnummer?
+frei-f8 Wie viele Leute brauchen wir für ⟦B1⟧?
+fuel-f1 Welche Tankanfragen sind offen?
+fuel-f2 Welche Tankbelege fehlen?
+fuel-f3 Wer schuldet noch einen Beleg oder einen Betrag?
+fuel-f4 Wie viel hat der Kraftstoff einer Baustelle gekostet?
+fuel-f5 Was ist beim Kraftstoff auffällig?
+fuel-f6 Wer hat am meisten getankt?
+fuel-f7 Welche Tankbelege muss ich prüfen?
+fuel-f8 Wie viele Liter haben wir getankt?
+fuel-f9 Welche Tankanfragen wurden abgelehnt?
+fuel-f10 Wie viele Tankbelege sind eingegangen?
+fuel-f20 Was haben wir diesen Monat getankt?
+fz-f1 Welche Fahrzeuge sind an einem Tag frei?
+fz-f2 Welche Übergabe-Protokolle fehlen?
+fz-f3 Welcher TÜV läuft demnächst ab?
+fz-f4 Wessen Führerschein läuft demnächst ab?
+fz-f5 Was kostet ein Fahrzeug im Monat?
+fz-f6 Wer fährt in dieser Woche welches Fahrzeug?
+fz-f7 Welche Ereignisse sind offen?
+fz-f8 Welche Fahrzeuge sind in der Werkstatt?
+fz-f9 Welches Fahrzeug hat die meisten Kilometer?
+fz-f10 Welcher Termin steht in der Werkstatt an?
+fz-f11 Wann wurde ein Fahrzeug übergeben?
+fz-f12 Welche Fahrzeuge sind nicht versichert?
+fz-f13 Was haben die Reparaturen gekostet?
+fz-f14 Welche Bußgelder gibt es?
+fz-f15 Wie viele Sitze hat ein Fahrzeug?
+fz-f15 Wie viel verbraucht Bus 5 auf 100 Kilometer?
+fz-f20 Wann kommt Bus 5 aus der Werkstatt?
+fz-f20 Ist an Bus 5 ein Schaden gemeldet?
+fz-f20 Was hat Bus 5 gekostet?
+fz-f20 Welche Versicherung hat Bus 5?
+fz-f20 Wer hat Bus 5?
+fz-f21 Wer hat dieses Jahr einen Schaden gemacht?
+fz-f22 Welches Fahrzeug steht ungenutzt herum?
+fz-f23 Wer hatte gestern Bus 5?
+fz-f24 Wessen Führerschein wurde noch nicht kontrolliert?
+fz-f25 Welches Auto hat keinen Fahrer?
+kom-f1 Was ist seit gestern im Chat einer Baustelle passiert?
+kom-f2 Welche Frage ist seit Stunden unbeantwortet?
+kom-f3 Wer hat eine Planänderung noch nicht gelesen?
+kom-f20 Wer hat die Nachricht noch nicht gelesen?
+koo-f1 Was ist heute meins?
+koo-f2 Was wartet auf eine andere Abteilung?
+koo-f3 Was ist überfällig?
+koo-f4 Welche Entscheidung wartet auf die Geschäftsführung?
+koo-f5 Wer hat zu viele Aufgaben?
+koo-f6 Wie stehen die Wochenziele?
+koo-f20 Welche Aufgaben von ⟦P1⟧ sind offen?
+koo-f21 Was ist heute passiert?
+ln-f1 Welche Leistungsnachweise fehlen für eine Woche?
+ln-f2 Welche Leistungsnachweise sind abgelehnt, und warum?
+ln-f3 Welche Scans sind keiner Baustelle zugeordnet?
+ln-f5 Was fehlt einem Entwurf, damit er hinausgeht?
+ln-f6 Welche Kunden lehnen am häufigsten ab?
+ln-f7 Welche Leistungsnachweise muss ich prüfen?
+ln-f8 Welche Leistungsnachweise sind schon verschickt?
+ln-f9 Wo fehlt noch die Unterschrift des Kunden?
+ln-f10 Wer schuldet mir noch einen Leistungsnachweis?
+ln-f11 Wie viele Leistungsnachweise gibt es in einem Monat?
+ln-f12 Welche Leistungsnachweise sind bereit für die Rechnung?
+ln-f13 Wo fehlt die A-Nummer?
+lohn-f1 Prüfe einen Monat und sag mir, was auffällt.
+lohn-f2 Was blockiert den Abschluss des Monats?
+lohn-f4 Welche Ist-Zeiten fehlen noch?
+lohn-f5 Erklär mir die Zuschläge einer Person.
+lohn-f6 Wer hat Ist unter Plan ohne genannten Grund?
+lohn-f7 Welche Belege fehlen für die Abrechnung?
+lohn-f8 Wie viele Überstunden hat ein Team?
+lohn-f9 Was unterscheidet die Büro-Abrechnung von der Baustelle?
+lohn-f10 Ist die DATEV-Datei aktuell?
+lohn-f11 Für wen fehlt der Stundennachweis?
+lohn-f12 Welche Lohn-Klärungen sind offen?
+lohn-f13 Warum hat sich der Lohn einer Person geändert?
+lohn-f14 Wie hoch ist die Abrechnung einer Person?
+lohn-f15 Welcher Vorschuss ist offen?
+lohn-f16 Wessen Lohn ist noch nicht freigegeben?
+lohn-f17 Wem fehlt der Stundensatz?
+lohn-f18 Welche Stunden-Reklamationen sind offen?
+lohn-f19 Wie hoch sind die Spesen im Monat?
+lohn-f20 Wer hat seine Abrechnung schon bekommen?
+lohn-f21 Wer bekommt Zuschläge?
+lohn-f22 Wer hat sonntags gearbeitet?
+lohn-f30 Was zahlen wir im Monat insgesamt an Lohn?
+lohn-f31 Welchen Stundensatz hat ⟦P1⟧?
+ma-f1 Was ist heute meine Schicht?
+ma-f2 Wo ist der Treffpunkt?
+ma-f3 Was fehlt mir noch für morgen?
+ma-f4 Was muss ich unterschreiben?
+ma-f5 Wie viele Stunden habe ich in diesem Monat?
+ma-f6 Wie viel Urlaub habe ich noch?
+ma-f7 Wo wohne ich auf dieser Baustelle?
+ma-f8 Wer fährt mit mir?
+ma-f9 Was bedeutet ein Fachbegriff aus meiner Unterweisung?
+ma-f10 Wie mache ich etwas in der App?
+ma-f11 Was muss ich noch bestätigen?
+ma-f12 Welche Belege fehlen von mir?
+ma-f13 Ist meine Lohnabrechnung da?
+ma-f14 Läuft ein Nachweis von mir ab?
+ma-f15 Ich möchte mich krank melden
+ma-f16 Was ist mit meinem Vorschuss?
+ma-f17 Mit wem arbeite ich?
+ma-f18 Welches Auto habe ich?
+ma-f19 Wann habe ich wieder frei?
+ma-f20 Wo ist meine Baustelle, und wer ist dort mein Ansprechpartner?
+ma-f21 Welches Material habe ich noch?
+ma-f22 Welche Nummer kann ich anrufen?
+ma-f23 Welche Schutzausrüstung habe ich bekommen?
+ma-f24 Was ist für mich noch offen?
+ma-f25 Wo sind meine Leistungsnachweise?
+ma-f26 Wurde mein Antrag genehmigt?
+ma-f27 Ist mein Tankgeld genehmigt?
+ma-f28 Wann ist meine nächste Schulung?
+ma-f29 Welche PSA brauche ich?
+ma-f30 Wurde meine Schicht abgesagt?
+ma-f42 Wie viele Tage war ich krank?
+ma-f90 Bis wann muss ich den Krankenschein abgeben?
+ma-f90 Wie viele Plusstunden habe ich?
+ma-f90 Wie viel Zuschlag bekomme ich in der Nacht?
+ma-f90 Wird die Pause abgezogen?
+ma-f90 Gibt es eine neue Nachricht vom Büro?
+ma-f90 Wann kommt meine Jacke?
+mat-f1 Was geht heute hinaus?
+mat-f2 Was ist überfällig zurück?
+mat-f3 Was fehlt einer Schicht an Material?
+mat-f4 Wer hat ein bestimmtes Gerät?
+mat-f5 Was wurde als nicht erhalten gemeldet?
+mat-f6 Was brauchte der letzte vergleichbare Auftrag?
+mat-f7 Welche Artikel liegen unter dem Mindestbestand?
+mat-f8 Welches Material ist defekt oder verloren?
+mat-f10 Wie viele Artikel haben wir im Lager?
+mat-f11 Was ist gerade ausgegeben?
+mat-f12 Wo ist ein bestimmter Artikel?
+mat-f13 Welches Material kommt heute zurück?
+mat-f14 Welches Material ist am längsten draußen?
+mat-f15 Welche Baustelle hat am meisten Material?
+mat-f16 Welches Material brauchen Aufträge, die noch nicht im Plan stehen?
+mat-f20 Welche Geräte sind gemietet?
+mat-f21 Wo liegt das Material im Lager?
+mat-f22 Was ist unser Lager wert?
+mat-f23 Was wurde im Lager zuletzt gebucht?
+mat-f24 Welches Material liegt in ⟦B1⟧?
+mat-f25 Welche Bestellungen sind offen?
+nb-f2 Wann fangen wir morgen an?
+nb-f3 Wie viele Nächte war Sverre im November auswärts?
+nb-f6 Was habe ich heute genehmigt?
+nb-f7 Welche Tankungen sind ohne Schicht?
+nb-f9 Gibt es Belege, die doppelt eingereicht wurden?
+nb-f14 Welche Daten fehlen?
+pers-f1 Welche Nachweise laufen demnächst ab?
+pers-f2 Wer ist nicht planbar, und warum?
+pers-f3 Was fehlt einer Person, um planbar zu sein?
+pers-f4 Welche Unterweisungen fehlen für eine Baustelle?
+pers-f5 Wer hat noch Resturlaub?
+pers-f6 Welche Anträge sind offen?
+pers-f7 Was kostet uns die Schutzausrüstung in diesem Jahr?
+pers-f8 Welche Schulung endet wann?
+pers-f9 Wie viele Mitarbeiter haben wir?
+pers-f10 Wer ist neu bei uns?
+pers-f11 Welche Telefonnummer hat eine Person?
+pers-f12 Wer hat Erste Hilfe?
+pers-f13 Wer ist im Büro wofür zuständig?
+pers-f14 Wie viele Personen haben eine Funktion?
+pers-f15 Seit wann ist eine Person bei uns?
+pers-f16 Wer hat bald Geburtstag?
+pers-f17 Welche Schutzausrüstung ist ausgegeben?
+pers-f18 Bei wem fehlt der Vertrag?
+pers-f19 Wie viele Krankheitstage gab es?
+pers-f20 Wer hat unbezahlt frei?
+pers-f21 Wer ist ausgetreten?
+pers-f22 Bei wem fehlt die Bescheinigung vom Arzt?
+pers-f23 Wer hat kein Profilfoto?
+pers-f30 Welche Adresse hat ⟦P1⟧?
+pers-f30 Welche Telefonnummer hat ⟦P1⟧?
+pers-f30 Welcher Notfallkontakt ist bei ⟦P1⟧ eingetragen?
+pers-f30 Welche E-Mail-Adresse hat ⟦P1⟧?
+pers-f30 Wer hat diesen Monat Geburtstag?
+pers-f31 Welche Nachweise von ⟦P1⟧ laufen bald ab?
+pers-f32 Wie viele Tage war ⟦P1⟧ krank?
+pers-f34 Wie viele Urlaubstage hat ⟦P1⟧ genommen?
+pers-f35 Was fehlt in der Akte von ⟦P1⟧?
+pers-f37 Wer hat seine Unterweisung noch nicht gemacht?
+pers-f38 Welche Schutzhelme sind noch im Bestand?
+plan-f1 Wer arbeitet an einem bestimmten Tag?
+plan-f2 Wer ist an einem bestimmten Tag frei?
+plan-f3 Wer kann eine Funktion auf einer Baustelle übernehmen?
+plan-f4 Wer hat seine Schicht noch nicht bestätigt?
+plan-f5 Wer hat in dieser Woche zu wenig Ruhezeit?
+plan-f6 Welche Posten sind in einer Kalenderwoche offen?
+plan-f7 Welche Schichten sind unvollständig?
+plan-f8 Wer ist in der nächsten Woche abwesend?
+plan-f9 Wie viele Nächte hat eine Person in diesem Monat?
+plan-f10 Was hat sich seit gestern im Plan geändert?
+plan-f11 Wie viele Baustellen haben wir diese Woche?
+plan-f13 Wie viele Schichten gibt es in einem Zeitraum?
+plan-f14 Welche Adresse hat eine Baustelle?
+plan-f15 Wer ist der Ansprechpartner auf der Baustelle?
+plan-f16 Mit wem arbeitet eine Person?
+plan-f17 Ist eine Person an einem Tag frei?
+plan-f18 Wer hat die meisten Stunden im Plan?
+plan-f19 Welcher Kunde und welche A-Nummer gehören zu einer Baustelle?
+plan-f20 Welche Schicht hat keinen Sakra?
+plan-f21 Wer hat zwei Schichten am selben Tag?
+plan-f22 Wer hat sich heute vor Ort gemeldet?
+plan-f23 Welcher Sakra ist frei?
+plan-f24 Ist der Plan schon verschickt?
+plan-f25 Welche Baustelle hat die meisten Leute?
+plan-f26 Wie viel Prozent der Posten sind besetzt?
+plan-f27 Wie viele Ausfälle hatten wir?
+plan-f28 Ist diese Woche alles bereit?
+plan-f29 Haben wir nächste Woche genug Leute?
+plan-f30 Wer arbeitet diese Woche zu viel?
+plan-f31 Welcher Kunde macht die meisten Probleme?
+plan-f32 Wer kann morgen einspringen?
+plan-f40 Wie viele Stunden hat ⟦P1⟧ diesen Monat gearbeitet?
+plan-f43 Reicht die Ruhezeit von ⟦P1⟧?
+plan-f44 Auf welchen Baustellen wird heute gearbeitet?
+plan-f45 Wo ist der Treffpunkt in ⟦B1⟧?
+plan-f46 Wer ist diese Woche zu spät gekommen?
+pro-f1 Können wir einen Auftrag annehmen?
+pro-f2 Was fehlt uns für diesen Auftrag?
+pro-f3 Wie steht Soll gegen Ist auf einer Baustelle?
+pro-f4 Welche Nachträge sind fällig?
+pro-f5 Welche Ketten laufen auf einer Baustelle?
+pro-f6 Welches Projekt endet als Nächstes?
+pro-f7 Welcher Kunde hat die meisten Aufträge?
+pro-f8 Welche Angebote sind offen?
+pro-f9 Welche Projektanfragen sind neu?
+pro-f10 Welche Baustellen gehören zu einem Projekt?
+pro-f11 Wie laufen unsere Projekte?
+pro-f12 Wer ist auf einem Projekt eingeplant?
+pro-f13 Welche Betra steht im Plan?
+pro-f14 Welches LV wird knapp?
+pro-f15 Welche Aufträge haben wir von einem Kunden?
+pro-f16 Welche Nachträge hat der Kunde genehmigt?
+pro-f21 Welche Projekte liegen über den Soll-Stunden?
+qm-f1 Welche Abweichungen sind offen?
+qm-f2 Welche Maßnahmen sind überfällig?
+qm-f3 Welche Abweichungen gibt es auf einer Baustelle?
+qm-f4 Wessen Wirksamkeit ist noch zu prüfen?
+qm-f5 Was würde ein Prüfer auf einer Baustelle finden?
+qm-f6 Was wiederholt sich auf vergleichbaren Baustellen?
+qm-f7 Wie steht die DB-Erklärung (R1 bis R17)?
+qm-f8 Welche Reklamationen sind offen?
+qm-f9 Wann ist das nächste Audit?
+qm-f10 Gab es einen Arbeitsunfall?
+qm-f11 Welche Maßnahme hat nicht gewirkt?
+qm-f12 Wer ist für welche Maßnahme verantwortlich?
+qm-f13 Was hat ein Audit ergeben?
+qm-f14 Welche Abweichungen sind neu?
+qm-f15 Welche Kontrollen fehlen?
+qm-f16 Was fehlt, um eine Abweichung zu schließen?
+qm-f20 Welche Baustelle hat die meisten Mängel?
+sys-f1 Wie geht es dem System?
+sys-f2 Was hat sich seit gestern geändert?
+sys-f3 Welche Rechte hat eine Rolle?
+sys-f4 Wer war heute angemeldet?
+sys-f5 Welche Daten sind doppelt oder widersprüchlich?
+sys-f6 Wie viele Konten haben wir?
+sys-f7 Wer darf den Lohn sehen?
+sys-f8 Wer hat die Rechte geändert?
+sys-f9 Welche Stufe hat der Zwilling in der Planung?
+sys-f20 Welches Konto hat ⟦P1⟧?
+sys-f21 Gibt es doppelte Mitarbeiter?
+unt-f1 Wer braucht in der nächsten Woche ein Bett?
+unt-f2 Welche Häuser sind frei?
+unt-f3 Wo wohnt eine Person gerade?
+unt-f4 Was kostet eine Baustelle mit Unterkunft gegen Fahrt?
+unt-f5 Welche Entscheidungen hat die Prüfung vorbereitet?
+unt-f6 Was war beim letzten Aufenthalt zu beachten?
+unt-f7 Welche Unterkunft endet bald?
+unt-f8 Welcher Auszug steht diese Woche an?
+unt-f9 Welche Miete ist noch offen?
+unt-f10 Was kosten die Unterkünfte im Monat?
+unt-f11 Welche Adresse hat eine Unterkunft?
+unt-f12 Wer wohnt gerade in den Unterkünften?
+unt-f13 Wer ist der Vermieter einer Unterkunft?
+unt-f14 Welche Kaution haben wir bezahlt?
+unt-f15 Welche Unterkunft kann ich kündigen?
+unt-f16 Wie weit ist die Unterkunft von der Baustelle?
+unt-f17 Was kostet eine Nacht in der Unterkunft?
+unt-f21 Wie ist die Auslastung der Unterkünfte?
+unt-f22 Hat jeder in ⟦B1⟧ ein Bett?
+unt-f23 Wer wohnt mit ⟦P1⟧ zusammen?
+unt-f24 Welche Pension ist günstiger?
+wi-f2 Woher kommt eine schlechte Marge?
+wi-f3 Vergleiche zwei Monate bei einer Kostenart.
+wi-f4 Welche Kosten sind keiner Baustelle zugeordnet?
+wi-f5 Welche Kosten sind auffällig?
+wi-f6 Wie viele Stunden hat ein Kunde bekommen?
+wi-f7 Was hat Wily in dieser Woche verhindert?
+wi-f8 Wie hoch ist der Umsatz?
+wi-f9 Wie hoch sind die Kosten im Monat?
+wi-f10 Welche Rechnungen sind noch nicht bezahlt?
+wi-f11 Welche Baustellen haben noch keine Rechnung?
+wi-f12 Wie entwickeln sich die Kosten je Monat?
+wi-f13 Welcher Kunde bringt am meisten Umsatz?
+wi-f14 Welche Rechnung ist am längsten offen?
+wi-f15 Was hat eine Baustelle im Monat gekostet?
+wi-f16 Welche Kosten fehlen noch?
+wi-f17 Was kostet das Mietmaterial?
+wi-f19 Zeig mir die Rechnungen dahinter
+wi-f20 Welche Baustellen sind im Minus?
+wi-f21 Woraus besteht die Zahl?
+wi-f30 Welche Rechnungen von ⟦K1⟧ sind noch offen?
+wi-f31 Wie hoch ist der Umsatz in diesem Jahr?
+wi-f32 Auf welchen Baustellen legen wir drauf?
+wi-f33 Was sind die größten Kostenposten?
+wi-f34 Wie hoch ist der Gewinn in diesem Monat?
 `));
 export const ORDRES_GESAGT = Object.freeze(zeilen(`
 scanzu Lege einen Scan zu seiner Baustelle ab

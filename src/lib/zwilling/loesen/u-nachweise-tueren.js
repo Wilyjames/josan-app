@@ -13,7 +13,6 @@ const KEIN_RECHT = "Dein Profil darf das nicht schreiben. Gib es als Aufgabe wei
 /** `gut` : je Ding, was gelang ; jedes Ding einzeln, ein Fehler hält die anderen nicht auf. */
 async function einzeln(dinge, tun) { const getan = [], nicht = []; for (const id of L(dinge)) { try { const g = await tun(id); if (g) nicht.push([id, g]); else getan.push(id); } catch (e) { nicht.push([id, wort(e)]); } } return { getan, nicht }; }
 const fertig = (r, text, zurueck = null) => ({ ...r, text: r.getan.length ? `${text}, ${uhr()}` : (r.nicht[0] || [])[1] || "Es wurde nichts geändert.", zurueck: r.getan.length ? zurueck : null });
-const neueId = () => (globalThis.crypto && crypto.randomUUID ? crypto.randomUUID() : "10000000-1000-4000-8000-100000000000".replace(/[018]/g, (c) => (Number(c) ^ (Math.random() * 16) >> (Number(c) / 4)).toString(16)));
 
 /** Was die Türen lesen und schreiben (Bänke : eigene, nie die echte Datenbank). */
 export const NACHWEIS_HAUS = Object.freeze({
@@ -21,9 +20,6 @@ export const NACHWEIS_HAUS = Object.freeze({
   async plan() { const { planungRepository, wochenLesen } = await import("../../../data/repositories/planung.js"), { sGet } = await import("../../storage.js"), [w, sd] = await Promise.all([planungRepository.listWeeks().then((t) => wochenLesen(L(t), { basis: false })), sGet("app:stammdaten", null)]); return w && w.some(Boolean) && sd ? { weeks: w.filter(Boolean), sd } : null; },
   async ln() { return (await import("../../../modules/ln/repository.js")).lnRepository.list(); },
   async anfragen() { return (await import("../../../modules/ln/anfrageRepository.js")).lnAnfrageRepository; },
-  async sende(n) { return (await import("../../../modules/notifications/repository.js")).notificationsRepository.sende(n); },
-  async erinnern(p) { const { supabase } = await import("../../../supabase.js"), { data, error } = await supabase.rpc("zwilling_erinnern_1224", p); if (error) throw error; return data; },
-  async erinnernZurueck(lauf) { const { supabase } = await import("../../../supabase.js"), { error } = await supabase.rpc("zwilling_erinnern_zurueck_1224", { p_lauf: lauf }); if (error) throw error; },
   async lnVorbereiten() { const [{ LN_GESTEN, lnTueren }, { PROJEKT_LESEN }] = await Promise.all([import("../../../modules/assistent/voll1224/projektLn.js"), import("../../../modules/assistent/voll1224/projekt.js")]); return { lesen: LN_GESTEN[0].lesen, tueren: lnTueren(), quellen: PROJEKT_LESEN }; },
   async lnPruefen() { return (await import("../../../modules/assistent/voll1224/lnPruefen.js")).lnpTueren(); },
   async tagesbericht() { return (await import("../../../modules/tagesbericht/repository.js")).tagesberichtRepository; },
@@ -52,25 +48,6 @@ async function kaesten(dinge, H) {
     const box = w && boxen(w).find((b) => b.bi === bi); if (!box) return { grund: WEG }; if (!box.needsLn) return { grund: "Dieser Leistungsnachweis ist inzwischen da." };
     return { w, box, wann: t.d != null ? anzeigeTag(isoDay(dayDate(w.monday, t.d))) : `KW ${kw(montagVon(w))}` };
   } };
-}
-async function lnErinnern({ dinge }, wer, H) {
-  if (!darf(["ln", "ln_anforderung"], wer)) return nichts(dinge, KEIN_RECHT); const K = await kaesten(dinge, H); if (!K) return nichts(dinge, UNGELESEN); const { verantwortlicheDerBox } = await import("../../../modules/ln/management.js");
-  const vorher = new Set(L(await K.repo.list()).filter((a) => a.status === "offen").map((a) => a.key)), gestellt = new Map(), lauf = neueId(), zeilen = [], namen = new Set();
-  const r = await einzeln(dinge, async (id) => {
-    const x = K.von(id); if (x.grund) return x.grund; const v = verantwortlicheDerBox(x.w, x.box.bi, K.P.sd), an = v.personen.filter((p) => p.id); if (!an.length) return "Hier ist keine Person mit Akte eingeteilt, die ihn abgeben kann."; const b = x.box;
-    if (!gestellt.has(b.key)) gestellt.set(b.key, await K.repo.anfordern({ key: b.key, tag: x.w.tag, bi: b.bi, titel: b.title, anr: b.anr, von: b.von ? isoDay(b.von) : null, bis: b.bis ? isoDay(b.bis) : null, wer: wer.name, empfaenger: an.map(({ id: i, name }) => ({ id: i, name })), ganzesTeam: v.ganzesTeam, clientRequestId: `zwilling:${lauf}:${b.key}`, ohneGlocke: true }));
-    for (const p of an) { namen.add(txt(p.name)); zeilen.push({ ding: id, an: `ma:${p.id}`, text: `${b.title}, ${x.wann}`, glocke: `ln-anfrage:${gestellt.get(b.key).id}:${p.id}` }); } return "";
-  });
-  if (!zeilen.length) return fertig(r, ""); let gemeinsam = true;
-  try { await H.erinnern({ p_lauf: lauf, p_ursache: "ln", p_dinge: zeilen, p_meldung: { typ: "ln_angefordert", titel: "Leistungsnachweis fehlt", titel_mehr: "{n} Leistungsnachweise fehlen", kopf: "Bitte Foto hochladen:", prioritaet: "wichtig", ziel: { tab: "antr", bereich: "ln" } } }); }
-  catch { // die gemeinsame Erinnerung steht am Server noch nicht : je Person dieselbe eine Glocke von hier
-    gemeinsam = false; const je = new Map(); for (const z of zeilen) je.set(z.an, [...new Set([...(je.get(z.an) || []), z.text])]);
-    for (const [an, l] of je) { try { await H.sende({ id: `ln-erinnern:${lauf}:${an.slice(3)}`, an, typ: "ln_angefordert", prioritaet: "wichtig", titel: l.length === 1 ? "Leistungsnachweis fehlt" : `${l.length} Leistungsnachweise fehlen`, text: `Bitte Foto hochladen:\n${l.slice(0, 12).map((x) => `• ${x}`).join("\n")}${l.length > 12 ? `\nund ${l.length - 12} weitere` : ""}`, ziel: { tab: "antr", bereich: "ln" } }); } catch (e) { return { getan: [], nicht: L(dinge).map((id) => [id, wort(e)]), text: "Die Nachricht ging nicht hinaus.", zurueck: null }; } }
-  }
-  const neu = [...gestellt.keys()].filter((k) => !vorher.has(k)); return { ...fertig(r, `${viele(namen.size, "Person", "Personen")} erinnert: ${[...namen].slice(0, 6).join(", ")}${namen.size > 6 ? ` und ${namen.size - 6} weitere` : ""}`, gemeinsam || neu.length ? { porte: "nwLnErinnernZurueck", args: { dinge: r.getan, lauf: gemeinsam ? lauf : null, keys: neu } } : null), namen: [...namen] };
-}
-async function lnErinnernZurueck({ dinge, lauf, keys }, wer, H) {
-  try { if (lauf) await H.erinnernZurueck(lauf); const repo = await H.anfragen(); for (const key of L(keys)) await repo.erledigen({ key, grund: RUECK }); } catch (e) { return nichts(dinge, wort(e)); } return { getan: L(dinge), nicht: [], text: `Zurückgenommen, ${uhr()}`, zurueck: null };
 }
 /** Der Satz, den Wily dafür schon kann, je Baustelle und Woche einmal. */
 async function lnVorbereiten({ dinge }, wer, H) {
@@ -200,7 +177,7 @@ async function projektWert({ dinge, feld, wert }, wer, H) {
   return fertig(r, feld === "bis" ? `Läuft jetzt bis ${anzeigeTag(txt(wert))}` : feld === "budget" ? "Vertragswert eingetragen" : "Vertragsstunden eingetragen", { porte: "nwProjektZurueck", args: { dinge: r.getan, davor } });
 }
 
-const N = NACHWEIS_TUER, alle = { [N.LN]: lnErinnern, nwLnErinnernZurueck: lnErinnernZurueck, [N.LN_PLAN]: lnVorbereiten, [N.LN_JA]: lnAnnehmen, nwLnAnnehmenZurueck: lnAnnehmenZurueck, nwLnVorbereitenZurueck: lnVorbereitenZurueck, [N.BERICHT]: berichtErinnern, [N.DURCH]: durchgefuehrt, [N.NICHT]: nichtStattgefunden, nwDurchZurueck: durchZurueck, [N.PROJEKT_NEU]: projektAnlegen, nwProjektWeg: projektWeg, [N.PROJEKT_ZU]: projektZuordnen, [N.PROJEKT_PLAN]: projektErgaenzen, nwProjektZurueck: projektZurueck, [N.NACHTRAG]: nachtrag, nwNachtragWeg: nachtragWeg, [N.WERT]: projektWert, nwProjektWahl: async (_, wer, H) => ({ wahl: (await projektWahl(H)).map((p) => [p.id, p.name]) }) };
+const N = NACHWEIS_TUER, alle = { [N.LN_PLAN]: lnVorbereiten, [N.LN_JA]: lnAnnehmen, nwLnAnnehmenZurueck: lnAnnehmenZurueck, nwLnVorbereitenZurueck: lnVorbereitenZurueck, [N.BERICHT]: berichtErinnern, [N.DURCH]: durchgefuehrt, [N.NICHT]: nichtStattgefunden, nwDurchZurueck: durchZurueck, [N.PROJEKT_NEU]: projektAnlegen, nwProjektWeg: projektWeg, [N.PROJEKT_ZU]: projektZuordnen, [N.PROJEKT_PLAN]: projektErgaenzen, nwProjektZurueck: projektZurueck, [N.NACHTRAG]: nachtrag, nwNachtragWeg: nachtragWeg, [N.WERT]: projektWert, nwProjektWahl: async (_, wer, H) => ({ wahl: (await projektWahl(H)).map((p) => [p.id, p.name]) }) };
 /** Die Türen, je Name eine ; `H` nur für die Bänke. */
 export const nachweisTueren = (H = NACHWEIS_HAUS) => Object.fromEntries(Object.entries(alle).map(([k, f]) => [k, (args, wer) => f(args || {}, wer || {}, H)]));
 export const TUEREN = nachweisTueren();
