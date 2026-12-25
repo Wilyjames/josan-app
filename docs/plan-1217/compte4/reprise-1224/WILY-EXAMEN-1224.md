@@ -372,3 +372,7 @@ Autres valeurs fausses (S1) : « plus de 30 jours de retard » → 3 factures, v
 | 2 | Correction en cours de phrase perdue (« X, ne Y ») | S2 et MA-1 |
 
 Pas mesuré : l'IA allumée, le vrai micro, la vraie base, les cinq autres langues.
+
+**Les phrases du passage 2 ne sont plus secrètes** (25.12., 01:08). Toutes les phrases ratées, avec dit, attendu, reçu et pourquoi, rangées par genre, le plus fréquent en tête : `wily-fehler/passage2-train43/S1.md` (242), `S2.md` (318), `MA-1.md` (97), `MA-3.md` (32). La prochaine mesure se fait avec 960 phrases neuves (passage 3, déjà écrites, secrètes).
+
+**L'essai avec l'IA est annulé** par COORD (01:07) : le quota du jour est pour le Chef et l'équipe. Aucune question n'est partie à l'IA le 25.12.
