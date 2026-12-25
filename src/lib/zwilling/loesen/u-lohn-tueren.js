@@ -91,6 +91,12 @@ async function schritt({ dinge }, wer, H) {
   return { getan: [], nicht: [], text: `Als Nächstes: ${s.name}. ${L(s.grund)[0] || ""}`.trim(), zurueck: null, oeffnen: s.geste || null };
 }
 
+/** Wo « Nächsten Schritt erledigen » nur einen Satz sagen würde : der Monat wartet auf Stundensätze (eigener Knopf « lohn-satz-monat ») oder ist fertig. null : nicht gelesen, der Knopf bleibt. */
+async function schrittKann({ dinge }, wer, H) {
+  if (!darf(wer)) return null; const M = await lohnLesen(H, wer); if (!M) return null; const K = M.kette, akt = K.aktuell && typeof K.aktuell === "object" ? K.aktuell.id : K.aktuell, s = L(K.schritte).find((x) => x.id === akt), da = !!s && !(s.id === "pruefung" && /Stundensatz/u.test(L(s.grund)[0] || ""));
+  return L(dinge).filter((id) => lohnDing(id).art === "schritt" || da);
+}
+
 // ---------- Freigabe ----------
 async function freigeben({ dinge }, wer, H) {
   if (!darf(wer)) return nichts(dinge, KEIN_RECHT); const M = await lohnLesen(H, wer), s = M && L(M.kette.schritte).find((x) => x.id === "freigabe"); if (!s || s.stand === "nicht_gelesen") return nichts(dinge, UNGELESEN);
@@ -180,7 +186,7 @@ async function nachfragenKann({ dinge }, wer, H) {
   return Array.isArray(ohne) ? [...new Set(l.filter(([, f]) => txt(f.person.maId) && !ohne.includes(txt(f.person.maId))).map(([id]) => id))] : null;
 }
 
-const alle = { [T.SCHRITT]: schritt, [T.SCHICHT]: schichtIst, [T.IST]: (a, w, H) => istAnfordern(a, w, H), lohnAnfragenZurueck: anfragenZurueck, [T.FREI]: freigeben, lohnFreigabenZurueck: freigabenZurueck, [T.FRAGEN]: klaerungFragen, [T.GEKLAERT]: geklaert, lohnGeklaertZurueck: geklaertZurueck, lohnAufgabeZurueck: aufgabeZurueck, [T.STUNDEN]: stundenEntscheiden, lohnStundenZurueck: stundenZurueck, [T.NACHFRAGEN]: stundenNachfragen, lohnNachfragenKann: nachfragenKann };
+const alle = { [T.SCHRITT]: schritt, lohnSchrittKann: schrittKann, [T.SCHICHT]: schichtIst, [T.IST]: (a, w, H) => istAnfordern(a, w, H), lohnAnfragenZurueck: anfragenZurueck, [T.FREI]: freigeben, lohnFreigabenZurueck: freigabenZurueck, [T.FRAGEN]: klaerungFragen, [T.GEKLAERT]: geklaert, lohnGeklaertZurueck: geklaertZurueck, lohnAufgabeZurueck: aufgabeZurueck, [T.STUNDEN]: stundenEntscheiden, lohnStundenZurueck: stundenZurueck, [T.NACHFRAGEN]: stundenNachfragen, lohnNachfragenKann: nachfragenKann };
 /** Die Türen, je Name eine ; `H` nur für die Bänke. */
 export const lohnLoesenTueren = (H = LOHN_HAUS) => Object.fromEntries(Object.entries(alle).map(([k, f]) => [k, async (args, wer) => { try { return await f(args || {}, wer || {}, H); } catch (e) { return nichts((args || {}).dinge, wort(e)); } }]));
 export const TUEREN = lohnLoesenTueren();
