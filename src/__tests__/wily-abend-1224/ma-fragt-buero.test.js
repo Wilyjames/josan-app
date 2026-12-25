@@ -50,7 +50,7 @@ describe("« Sag mir jeden Abend, wo ich morgen arbeite »", () => {
   });
   it("läuft schon : nichts doppelt ; neue Uhrzeit : die alte endet ; nicht gelesen : nichts", async () => {
     const da = [{ id: "d1", stand: "aktiv", satz: ABEND_SATZ, rhythmus: { taeglich: true, uhrzeit: "19:00" } }]; expect((await lese("Sag mir jeden Abend, wo ich morgen arbeite", { da })).halt).toContain("läuft schon");
-    expect((await lese("Sag mir jeden Abend um 20 Uhr, wo ich morgen arbeite", { da })).schritte.map((x) => x.porte)).toEqual(["dauerBeenden", "dauerAnlegen"]); expect((await lese("Sag mir jeden Abend, wo ich morgen arbeite", { da: null })).halt).toContain("nicht gelesen");
+    expect((await lese("Sag mir jeden Abend um 20 Uhr, wo ich morgen arbeite", { da })).schritte.map((x) => x.porte)).toEqual(["dauerBeenden", "dauerAnlegen"]); expect((await lese("Sag mir jeden Abend, wo ich morgen arbeite", { da: null })).halt).toContain("laden gerade nicht");
     expect(geste("Sag mir nicht mehr jeden Abend, wo ich morgen arbeite").id).toBe("ma_abend_aus"); expect((await lese("Stopp die Nachricht am Abend", { da })).schritte[0].args.ergebnis).toEqual({ id: "d1" });
   });
   it("andere Sätze bleiben, was sie sind", () => { for (const s of ["Wo arbeite ich morgen?", "Sag mir, wo ich morgen arbeite", "Sag der Disposition, dass ich später komme"]) expect((geste(s) || {}).id || "").not.toMatch(/ma_abend|ma_frage/); expect(MA2_GESTEN.length).toBeGreaterThan(8); });
