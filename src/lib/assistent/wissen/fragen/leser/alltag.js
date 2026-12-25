@@ -15,7 +15,7 @@ import { angabeMehr } from "./verwaltung1224.js"; import { gleicherName } from "
 import { teile } from "../erkennen.js";
 import { namensForm, nichtGefunden } from "../personFrage.js";
 import { mehrAls } from "./einsatz.js"; import { freieNachweise } from "./nachweise1224.js";
-import { satz, zahlWort, zeitraum, stunden, beruehrt, uhr, tagWort, istPerson, istOrt, schichtenIn, datum, monatWort, plusTage, txt, liste, lebt, einmal, euro, aktive, rueckfrage, spanne, leerImFeld } from "../werkzeug.js";
+import { montagVon, satz, zahlWort, zeitraum, stunden, beruehrt, uhr, tagWort, istPerson, istOrt, schichtenIn, datum, monatWort, plusTage, txt, liste, lebt, einmal, euro, aktive, rueckfrage, spanne, leerImFeld } from "../werkzeug.js";
 
 const PLAN = { view: "plan" }, STAMM = { view: "stamm" }, MAT = { view: "material" }, VER = { view: "matverfolgung" }, UK = { view: "unterkunft" }, PRO = { view: "projekte" }, DOK = { view: "dokumente" };
 const klein = (s) => txt(s).toLowerCase();
@@ -81,7 +81,7 @@ export const ALLTAG = {
       const kommt = () => schichtenIn(x, { von: x.heute, bis: plusTage(x.heute, 90) }).filter((e) => istPerson(x, e.name, e.maId)).sort(nachTag);
       if (/nächste/i.test(x.f.text)) { const l = kommt(); return satz(l.length ? `${wer}: Die nächste Schicht ist am ${tagWort(l[0].iso)}, ${wo(l[0])}.` : `${wer}: Im geladenen Plan steht ab heute keine Schicht.`, l.slice(1, 4).map((e) => ({ text: `${tagWort(e.iso)}: ${wo(e)}`, ziel: PLAN })), { ziel: PLAN }); }
       const tag = x.f.zeit.genannt === "tag" ? x.f.zeit.tag : null, z = tag || !x.f.zeit.genannt ? { von: tag || x.heute, bis: tag || x.heute } : zeitraum(x.f), am = z.von === z.bis ? `am ${tagWort(z.von)}` : `in der Zeit ${z.wort}`;
-      const leer = !x.weeks.some((w) => w && w.monday && txt(w.monday).slice(0, 10) <= z.bis && plusTage(txt(w.monday).slice(0, 10), 6) >= z.von), l = schichtenIn(x, z).filter((e) => istPerson(x, e.name, e.maId)).sort(nachTag), A = sieht ? abwesend(x, z) : { fest: [], offen: [] };
+      const leer = !x.weeks.some((w) => w && w.monday && montagVon(w) <= z.bis && plusTage(montagVon(w), 6) >= z.von), l = schichtenIn(x, z).filter((e) => istPerson(x, e.name, e.maId)).sort(nachTag), A = sieht ? abwesend(x, z) : { fest: [], offen: [] };
       const dann = sieht ? abwesend(x, { von: plusTage(z.bis, 1), bis: plusTage(z.bis, 60) }) : { fest: [], offen: [] }, spaeter = [...dann.fest.filter((a) => !A.fest.includes(a) && txt(a.von).slice(0, 10) > z.bis).map((a) => ({ text: `Später abwesend: ${spanne(a.von, a.bis)}`, ziel: PLAN })), ...dann.offen.filter((a) => txt(a.von).slice(0, 10) > z.bis).map((a) => ({ text: `Später beantragt: ${spanne(a.von, a.bis)}`, ziel: PLAN }))];
       const zeilen = [...l.map((e) => ({ text: `${z.von === z.bis ? "" : `${tagWort(e.iso)}: `}${wo(e)}`, ziel: PLAN })), ...A.fest.map((a) => ({ text: `Abwesend: ${spanne(a.von, a.bis)}`, ziel: PLAN })), ...A.offen.map((a) => ({ text: `Abwesenheit beantragt, noch nicht entschieden: ${spanne(a.von, a.bis)}`, ziel: PLAN })), ...spaeter];
       if (A.fest.length) return satz(`${wer} ist ${am} abwesend${l.length ? " und steht noch im Wochenplan" : ""}.`, zeilen, { ziel: PLAN, grenze });

@@ -33,6 +33,8 @@ async function bild() {
 
 beforeAll(async () => {
   W = await weltAufbauen();
+  // Z1 (25.12.2026) : ce banc juge 20261217200400 seule ; les migrations bâties sur elle se défont d'abord, la dernière posée en premier (chacune a son banc)
+  for (const n of ["20261224015800_plaene_behalten_zwei_1224", "20261223150000_buero_abwesenheit_fiche_1223", "20261222125300_perf_abwesenheit_einmal_1222"]) await W.exec(fs.readFileSync(`supabase/rollback/${n}_inverse.sql`, "utf8"));
   await schalter({ "zwilling:katalog_ueberall_1213": "an" });
   // chefin : statut du jour « urlaub » le 15.12 (le Netz le voit, le jumeau non)
   await q("insert into public.tagesbericht_tage (profil_id, datum, status) values ($1, date '2026-12-15', 'urlaub')", [KONTEN.chefin.sub]);

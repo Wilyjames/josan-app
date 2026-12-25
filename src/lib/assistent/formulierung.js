@@ -65,7 +65,7 @@ export const STAND_WORT = Object.freeze({
 export const SATZ = Object.freeze({
   // — général
   nicht_erkannt: "Diese Frage kenne ich nicht.",
-  bekannt: "Bekannt sind neun Fragen: wer an einem Tag arbeitet, frei ist oder fehlt; wer eine Schicht übernehmen kann; die Leistungsnachweise einer KW vorbereiten; was für deine Schicht fehlt; welche Abweichungen offen sind; zwei Zeiträume oder Baustellen vergleichen; was wäre wenn jemand ausfällt; Auffälligkeiten; eine Prozedur Schritt für Schritt.",
+  bekannt: "Sag es bitte mit anderen Worten. Eine Person, eine Baustelle, ein Fahrzeug oder ein Tag im Satz hilft mir.",
   kein_recht: "Diese Frage ist für dein Profil nicht freigegeben.",
   leer: "Bitte eine Frage eingeben.",
   // — ① wer kann
