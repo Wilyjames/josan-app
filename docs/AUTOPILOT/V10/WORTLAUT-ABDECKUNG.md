@@ -2,7 +2,7 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-12-25 12:08.
+Compile le 2026-12-25 20:00.
 
 ## Le compte
 
@@ -36,7 +36,7 @@ Leur preuve se lie par le TITRE dans les dossiers, jamais par le numero.
 ## Le code sans loi
 
 Modules de src/modules sans UNE citation du Wortlaut :
-autopilotPlanung, autopilotRessourcen, bautagebuch, cockpitMetier, gedaechtnisEins1224, kennzahlenSchirm, konto, ma-einreichen, ma-profil, ma-suche, maHeute, maTabbar, maTabbarB2, maTeamB2, planenSmart, planspielFassung, postfachDomaenen, signale1216, standardwerte, telPremium, vertretung, wilyPlattform1224, wilyTeam1224, wochenplan, zeitMeldung, zielPlan1224, zwillingBericht, zwillingFolgen, zwillingMa, zwillingNacht, zwillingRechner, zwillingZustand
+autopilotPlanung, autopilotRessourcen, bautagebuch, cockpitMetier, gedaechtnisEins1224, kennzahlenSchirm, konto, ma-einreichen, ma-profil, ma-suche, maHeute, maTabbar, maTabbarB2, maTeamB2, planenSmart, planspielFassung, postfachDomaenen, signale1216, standardwerte, telPremium, vertretung, wilyChat1225, wilyPlattform1224, wilyTeam1224, wochenplan, zeitMeldung, zielPlan1224, zwillingBericht, zwillingFolgen, zwillingMa, zwillingNacht, zwillingRechner, zwillingZustand
 
 ## Les regles prouvees SEULEMENT par une revendication de Revier
 

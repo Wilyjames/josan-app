@@ -202,8 +202,8 @@ export const TEAM_CSS = `/* ====================================================
 .teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp [hidden]{display:none}
 .teamapp{height:100%}
 .teamapp{margin:0;background:var(--linie-stark);color:var(--ink);font:var(--fs-lg)/1.42 var(--jf);-webkit-font-smoothing:antialiased;overflow:hidden}
-.teamapp button,.teamapp input,.teamapp textarea,.teamapp select{font:inherit;color:inherit}
-.teamapp button{cursor:pointer;background:none;border:0;padding:0}
+.teamapp button:where(:not(.anschlaege *)),.teamapp input:where(:not(.anschlaege *)),.teamapp textarea:where(:not(.anschlaege *)),.teamapp select:where(:not(.anschlaege *)){font:inherit;color:inherit}
+.teamapp button:where(:not(.anschlaege *)){cursor:pointer;background:none;border:0;padding:0}
 .teamapp :focus-visible{outline:2px solid var(--green);outline-offset:1px;border-radius:6px}
 .teamapp svg.i{width:var(--sp-5);height:var(--sp-5);fill:currentColor;flex:none}
 .teamapp svg.o{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -539,7 +539,7 @@ export const TEAM_CSS = `/* ====================================================
 .teamapp .btn.pri{background:var(--green);color:var(--tm-auf-nacht);box-shadow:none}
 .teamapp .btn.pri:hover{background:var(--green-d)}
 .teamapp .btn:disabled{opacity:.45;cursor:default}
-.teamapp .inp{height:42px;border:0;border-bottom:2px solid var(--green);outline:0;font-size:var(--fs-lg);padding:0 2px;background:none;width:100%}
+.teamapp .inp:where(:not(.anschlaege *)){height:42px;border:0;border-bottom:2px solid var(--green);outline:0;font-size:var(--fs-lg);padding:0 2px;background:none;width:100%}
 .teamapp .inp.thin{border-bottom-width:1px;border-color:var(--line)}
 .teamapp .inp.thin:focus{border-color:var(--green)}
 .teamapp .pl{display:flex;flex-direction:column;max-height:340px;overflow-y:auto;margin:0 -24px}

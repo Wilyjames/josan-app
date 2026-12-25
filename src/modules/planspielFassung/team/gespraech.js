@@ -4,7 +4,7 @@ const rpc = async (name, args) => { const { supabase } = await import("../../../
 const FEHLER = { 42501: "Dieses Gespräch führen andere Dienste.", "0A000": "Gespräche zu einem Problem sind noch ausgeschaltet.", PGRST202: "Gespräche zu einem Problem sind noch nicht freigeschaltet.", 42883: "Gespräche zu einem Problem sind noch nicht freigeschaltet." };
 /** → { faden } | { satz } */
 export async function gespraechOeffnen({ schluessel, name, dienste }, ruf = rpc) {
-  try { const { data, error } = await ruf("zwilling_gespraech_oeffnen", { p_schluessel: schluessel, p_name: name.slice(0, 80), p_dienste: dienste }); return error ? { satz: FEHLER[error.code] || "Das Gespräch ist gerade nicht erreichbar. Bitte noch einmal." } : { faden: data.faden }; } catch { return { satz: "Das Gespräch ist gerade nicht erreichbar. Bitte noch einmal." }; }
+  try { const { data, error } = await ruf("zwilling_gespraech_oeffnen", { p_schluessel: schluessel, p_name: name.slice(0, 80), p_dienste: dienste }); return error ? { satz: FEHLER[error.code] || "Das Gespräch ist gerade nicht erreichbar. Bitte noch einmal.", ...(error.code === "42501" ? { fremd: true } : {}) } : { faden: data.faden }; } catch { return { satz: "Das Gespräch ist gerade nicht erreichbar. Bitte noch einmal." }; }
 }
 /** Nach dem Ja der Person : ihr Satz geht in die Gespräche, die es zu diesen Dingen schon gibt. Er hält den Druck nie auf ; geht er nicht durch, bleibt die Lösung, wie sie ist. */
 export async function loesungSchreiben({ ursache, dinge, text, nr }, { an = teamStadtAn, ruf = rpc } = {}) {
