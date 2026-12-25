@@ -3,7 +3,7 @@
 //  Ici, seulement : quelle chose est dite, et la carte. Le geste est celui du bouton (lib/zwilling/loesen/u-ressourcen.js) : même porte, mêmes contrôles, même retour. Rien n'est réglé une seconde fois.
 // ============================================================
 import { euro, euroGesagt } from "../../../lib/format.js";
-import { anzeigeTag } from "../../../lib/dates.js"; import { fahrzeugeImSatz, fahrzeugWort } from "../../../lib/assistent/fahrzeugImSatz.js";
+import { anzeigeTag, berlinTag } from "../../../lib/dates.js"; import { fahrzeugeImSatz, fahrzeugWort } from "../../../lib/assistent/fahrzeugImSatz.js";
 import { txt, klein, nein, tagLesen } from "../handelnBueroHilfe.js"; import { holen, recht } from "./rsLesen.js"; import { antwortBauen } from "./rechnen.js";
 
 const L = (l) => (Array.isArray(l) ? l.filter(Boolean) : []), rein = (s) => txt(s).replace(/[.!]+$/u, ""), AUTO = "(?:\\p{L}*fahrzeuge?|\\p{L}*autos?|\\p{L}*wagen|bus(?:se)?|transporter)", E = "(?!\\p{L})", V = "^(?:bitte\\s+)?";
@@ -14,7 +14,7 @@ const RE = Object.freeze({
   repFrei: /^(?:bitte\s+)?(?:gib\s.*reparatur.*\sfrei|genehmig\p{L}*\s.*reparatur.*)$/iu, repVor: /^(?:bitte\s+)?(?:leg|gib|reich)\p{L}*\s.*reparatur.*(?:\svor|freigabe|leitung)/iu,
   unterschrift: /^(?:bitte\s+)?(?:forder|erinner|hol|verlang)\p{L}*\s.*(?:unterschrift.*übernahme|übernahme)/iu, schein: /^(?:bitte\s+)?(?:forder|verlang)\p{L}*\s.*führerschein.*\san$/iu, tausch: /^(?:bitte\s+)?tausch\p{L}*\s+(.+?)\s+gegen\s+(.+)$/iu, statt: /^(?:bitte\s+)?gib\s.*\sstatt\s+(?:dem\s+|des\s+|den\s+)?(.+?)\s+(?:den|das|die)\s+(.+)$/iu,
 });
-const FRAGE = /\?\s*$|^(?:wer|wie|was|wann|wo|welche\p{L}*|ist|hat|haben|warum|zeig\p{L}*|schreib\p{L}*|schick\p{L}*\s+(?:dem|der|den)\s+(?:team|leuten)|sag|frag)(?!\p{L})/iu, darf = (s) => s.length < 200 && !FRAGE.test(s) && !/:\s/u.test(s);
+const FRAGE = /\?\s*$|^(?:(?:bei|an|mit|für|von)\s+(?:wem|welche\p{L}*)|wer|wie|was|wann|wo|welche\p{L}*|ist|hat|haben|warum|zeig\p{L}*|schreib\p{L}*|schick\p{L}*\s+(?:dem|der|den)\s+(?:team|leuten)|sag|frag)(?!\p{L})/iu, darf = (s) => s.length < 200 && !FRAGE.test(s) && !/:\s/u.test(s);
 const ANDERMAL = /\d{1,2}\.\s?\d{1,2}\.|(?:^|\s)(?:morgen|übermorgen|nächste\p{L}*|kommende\p{L}*|(?:mon|diens|donners|frei|sams|sonn)tag|mittwoch|kw)(?!\p{L})/iu;   // « am 12.01. in die Werkstatt » est un Termin, pas un état d'aujourd'hui ; le Führerschein se demande ici au Fuhrpark, ailleurs comme un document
 /** « Gib Max ein freies Auto » : le jumeau choisit ; l'ancienne remise de véhicule demanderait lequel. */
 export const zwillingWagen = (roh) => { const s = rein(roh); return darf(s) && ([RE.frei, RE.fahrt, RE.repFrei, RE.repVor, RE.statt].some((r) => r.test(s)) || (RE.werkstatt.test(s) && !ANDERMAL.test(s))); };
@@ -46,7 +46,7 @@ async function fahrtLesen(o) {
 }
 async function tuevLesen(o) {
   const x = await wagen(o); if (x.halt) return x; const m = /(\d{1,2})\.(\d{1,2})\.(\d{4})?/u.exec(o.satz), mj = /(?:^|\s)(\d{1,2})[/.](\d{4})(?!\d)/u.exec(o.satz), z2 = (n) => String(n).padStart(2, "0"), tag = m ? (m[3] ? `${m[3]}-${z2(m[2])}-${z2(m[1])}` : tagLesen(m[0], o.jetzt)) : mj ? new Date(Date.UTC(+mj[2], +mj[1], 0)).toISOString().slice(0, 10) : null;
-  const zeilen = [["Fahrzeug", fahrzeugWort(x.f)], ["TÜV bisher", x.f.tuevBis ? anzeigeTag(txt(x.f.tuevBis).slice(0, 10)) : "nicht eingetragen"]]; return tag ? { zeilen: [...zeilen, ["TÜV neu", anzeigeTag(tag)]], schritt: schritt(o, "fahrzeug", "fahrzeug-tuev", [`fahrzeug:${x.f.id}`], tag, "Den neuen TÜV eintragen") } : { halt: `Bis wann gilt er? Zum Beispiel: Der TÜV von ${fahrzeugWort(x.f)} ist gültig bis 01.12.2028`, zeilen };
+  const zeilen = [["Fahrzeug", fahrzeugWort(x.f)], ["TÜV bisher", x.f.tuevBis ? anzeigeTag(txt(x.f.tuevBis).slice(0, 10)) : "nicht eingetragen"]]; if (tag && tag < berlinTag(o.jetzt)) return { zeilen, halt: "Dieses Datum ist schon vorbei. Sag bitte das richtige Jahr." }; return tag ? { zeilen: [...zeilen, ["TÜV neu", anzeigeTag(tag)]], schritt: schritt(o, "fahrzeug", "fahrzeug-tuev", [`fahrzeug:${x.f.id}`], tag, "Den neuen TÜV eintragen") } : { halt: `Bis wann gilt er? Zum Beispiel: Der TÜV von ${fahrzeugWort(x.f)} ist gültig bis 01.12.2028`, zeilen };
 }
 const einfach = (loesung, text, ursache = "fahrzeug", mehr = () => ({})) => async (o) => { const x = await wagen(o); if (x.halt) return x; const h = halter(x.q, x.f), m = mehr(x, o); if (m.halt) return { halt: m.halt, zeilen: [["Fahrzeug", fahrzeugWort(x.f)]] }; return { zeilen: [["Fahrzeug", fahrzeugWort(x.f)], ...(h ? [["Fährt gerade", h]] : []), ...L(m.zeilen)], ...(m.offen ? { offen: m.offen } : {}), schritt: schritt(o, ursache, loesung, [`fahrzeug:${x.f.id}`], m.eingabe || "", text, !!m.fest) }; };
 const werkstattLesen = einfach("fahrzeug-werkstatt", "Das Fahrzeug auf Werkstatt setzen", "fahrzeug", () => ({ offen: ["Bis es wieder fahrbereit gemeldet ist, wird es nicht vergeben."] }));

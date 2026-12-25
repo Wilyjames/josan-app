@@ -15,8 +15,8 @@ describe("les ordres du plan, profil par profil", () => {
     }
     expect(fremd).toBeGreaterThan(0); expect(eigen).toBeGreaterThan(0);
   });
-  it("« Such einen Ersatz » reste la chaîne d'Ersatz chez qui a les Abwesenheiten ; « An den Fuhrpark », pas « An der »", () => {
-    expect(bueroBefehl("Such einen Ersatz für Max Muster am 28.12.", { welt, kontext: { drole: "teamleiter" }, jetzt })).toBeNull();
+  it("S2 25.12 : « Such einen Ersatz » sans le droit du plan dit qui le fait, aussi chez qui a les Abwesenheiten (la chaîne n'y montrait personne) ; « An den Fuhrpark », pas « An der »", () => {
+    expect(bueroBefehl("Such einen Ersatz für Max Muster am 28.12.", { welt, kontext: { drole: "teamleiter" }, jetzt }).buero).toMatchObject({ id: "plan-fremd", fremd: true });
     expect(JSON.stringify(weitergeben({ ansichten: ["fzwartung"], recht: ["fuhrpark"] }, { satz: "Leg einen Termin an", kontext: { drole: "lohn" }, jetzt }))).toContain("An den Fuhrpark");
   });
   it("« Lade … zur App ein » chez qui n'en a pas le droit : qui le fait", async () => { const k = await karte("Lade Max Muster zur App ein", "teamleiter"); expect(k.blockiert).toBe(true); expect(JSON.stringify(k.antwort)).toContain("Das macht "); });
