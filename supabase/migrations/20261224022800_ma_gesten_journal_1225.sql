@@ -30,6 +30,10 @@ begin
 end $$;
 revoke all on function public.ma_geste_journal(text, text, jsonb, jsonb, timestamptz) from public, anon, authenticated;
 
+-- Eine frühere Fassung dieser Datei (App 58f3c93ab47) schrieb auch den Status : weg damit, sonst stünde « Feierabend » zweimal da.
+drop trigger if exists trg_97_ma_status_journal on public.ma_checkin_status;
+drop function if exists public.ma_status_journal();
+
 create or replace function public.psaq_journal()
 returns trigger language plpgsql security definer set search_path = '' as $$
 declare

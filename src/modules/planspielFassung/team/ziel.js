@@ -3,13 +3,16 @@
 //  ZIEL = { art: 'person',    id: Kennung der Akte | '', name }              → 'ma:<id>' ; ein Kollege aus dem Büro : 'dm:<adresse>'
 //       | { art: 'dienst',    id: drole, name }                              → der Kollege, der ihn führt ; mehrere : zur Wahl ; keiner : ein Satz
 //       | { art: 'baustelle', name }                                         → 'bs:<faden>' der Woche
-//       | { art: 'problem',   id: '<ursache>:<ding>', name, dienste: [drole] } → seine eigene Gruppe (zwilling_gespraech_oeffnen)
+//       | { art: 'problem',   id: '<ursache>:<ding>', name, dienste?: [drole] } → seine eigene Gruppe (zwilling_gespraech_oeffnen)
 //       | { art: 'faden',     id: 'dm:…' | 'g:…' | 'anf:…' | 'team' | 'alle' }   ein Zeichen, dessen Faden diese Person lesen darf
 //  → { faden, titel } | { wahl: [{ faden, name }], titel } | { problem: { schluessel, name, dienste } , titel } | { satz, titel }
 import { DROLE_LABEL } from "../../../lib/roles.js";
+import { URSACHEN } from "../../../lib/zwilling/loesen/vertrag.js";
 const L = (x) => (Array.isArray(x) ? x : []), txt = (x, n = 200) => String(x ?? "").replace(/\s+/g, " ").trim().slice(0, n), klein = (x) => txt(x).toLowerCase();
 export const ARTEN = Object.freeze(["person", "dienst", "baustelle", "problem", "faden"]);
 const HAUS_FADEN = { sakra: "sakra-kanal", mitarbeiter: "alle", kommunikation: "team" };   // Häuser ohne eigenes Profil : ihr gemeinsamer Faden
+
+export const GANZ = { faden: "team", name: "An das ganze Team schreiben" };   // gibt es niemanden für einen Dienst, geht es trotzdem weiter
 
 export function zielRein(z) {
   if (!z || typeof z !== "object" || !ARTEN.includes(z.art)) return null;
@@ -22,7 +25,7 @@ export function kollegen(konten, namen) {
   return L(konten).filter((k) => k && k.aktiv !== false).map((k) => { const n = je.get(klein(k.email)) || {}; return { email: klein(k.email), drole: k.drole, name: txt(n.name) || txt([n.vorname, n.nachname].filter(Boolean).join(" ")) }; });
 }
 /** @param o { mitarbeiter, profile (kollegen(…)), faeden (wochenFaeden), ich: Adresse, wort(drole) } */
-export function zielZuFaden(roh, { mitarbeiter = [], profile = [], faeden = [], ich = "", wort = (d) => DROLE_LABEL[d] || "" } = {}) {
+export function zielZuFaden(roh, { mitarbeiter = [], profile = [], faeden = [], ich = "", drole = "", wort = (d) => DROLE_LABEL[d] || "" } = {}) {
   const z = zielRein(roh); if (!z) return { satz: "Das lässt sich hier nicht öffnen.", titel: "Team" };
   const titel = z.name || "Team", buero = L(profile).filter((p) => p && txt(p.email) && p.aktiv !== false && klein(p.email) !== klein(ich)), dm = (p) => ({ faden: "dm:" + klein(p.email), name: [txt(p.name) || txt(p.email).split("@")[0], wort(p.drole)].filter(Boolean).join(", ") }), eins = (l, leer) => (l.length === 1 ? { faden: l[0].faden, titel } : l.length ? { wahl: l, titel } : { satz: leer, titel });
   if (z.art === "faden") return /^(dm:.+@.+|g:[0-9a-f-]{36}|anf:.+|ma:.+|bs:.+)$/i.test(z.id) || ["team", "alle", "sakra-kanal"].includes(z.id) ? { faden: z.id, titel } : { satz: "Diesen Chat kann dein Profil nicht öffnen.", titel };
@@ -32,9 +35,11 @@ export function zielZuFaden(roh, { mitarbeiter = [], profile = [], faeden = [], 
   }
   if (z.art === "dienst") {
     if (HAUS_FADEN[z.id]) return { faden: HAUS_FADEN[z.id], titel }; const l = buero.filter((p) => p.drole === z.id).map(dm), name = wort(z.id) || titel;
-    return { ...eins(l, `${name}: Zu diesem Dienst gehört gerade kein anderes Konto.`), titel: name };
+    if (!l.length && z.id === drole) return { faden: "team", titel: name };   // mein eigener Dienst
+    return { ...eins(l, `${name}: Zu diesem Dienst gehört gerade kein anderes Konto.`), ...(l.length ? {} : { statt: GANZ }), titel: name };
   }
   if (z.art === "baustelle") return eins(L(faeden).filter((f) => f && klein(f.baustelle) === klein(z.name || z.id)).map((f) => ({ faden: "bs:" + f.id, name: [f.baustelle, f.zeitraumLabel].filter(Boolean).join(", ") })), `${titel}: Diese Woche ist hier niemand eingeteilt, darum gibt es keinen Chat.`);
-  if (!z.id || !z.dienste.length) return { satz: "Zu diesem Problem fehlt der Dienst. Es wurde nichts angelegt.", titel };
-  return { problem: { schluessel: z.id, name: titel, dienste: z.dienste }, titel };
+  const ursache = z.id.split(":")[0], dienste = z.dienste.length ? z.dienste : [...new Set([Object.hasOwn(URSACHEN, ursache) ? URSACHEN[ursache] : "", drole].filter(Boolean))];   // die Stadt nennt nur Ursache und Ding ; wer es führt, steht im Vertrag der Lösungen
+  if (!z.id || !dienste.length) return { satz: "Zu diesem Problem fehlt der Dienst. Es wurde nichts angelegt.", titel };
+  return { problem: { schluessel: z.id, name: titel, dienste }, titel };
 }
