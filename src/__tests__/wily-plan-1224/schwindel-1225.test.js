@@ -1,0 +1,6 @@
+// S1 · 25.12.2026 — Schwindel in jedem Profil : 112 steht dabei ; ein gebrochenes Bein mit Dauer ist eine Krankmeldung bis zum Ende. Erfundene Namen.
+import { it, expect } from "vitest"; import { schwindel, langKrank } from "../../modules/assistent/voll1224/schwindel1225.js";
+const namen = ["Alba Testmann", "Bruno Probst-Probe"];
+it("112 für einen selbst und für die Kollegen", () => { for (const s of ["mir ist schwindlig", "mir ist total schwindelig", "schwindelig", "Alba ist schwindlig geworden", "ich krieg kaum Luft"]) expect(schwindel(s, { namen }).kopf, s).toMatch(/112 anrufen/u); });
+it("ein anderes Wort ist kein Schwindel", () => { for (const s of ["Die Meldung ist verschwunden", "der Preis ist schwindelerregend", "Schreib Alba: mir ist schwindlig", "Wer hat Kreislauf im Kurs?"]) expect(schwindel(s, { namen }), s).toBe(null); });
+it("die Dauer der Krankheit, nur für einen, der genannt ist", () => { expect(langKrank("Alba hat sich das Bein gebrochen, die kommt sechs Wochen nicht", { namen })).toEqual({ wer: "Alba Testmann", tage: 42 }); expect(langKrank("Bruno ist 3 Tage krank", { namen })).toEqual({ wer: "Bruno Probst-Probe", tage: 3 }); for (const s of ["Bruno ist seit drei Tagen krank", "Bruno hat sich das Bein gebrochen", "Bruno kommt zwei Wochen nicht", "Wie viele Tage war Bruno krank?"]) expect(langKrank(s, { namen }), s).toBe(null); });
