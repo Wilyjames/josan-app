@@ -7,7 +7,7 @@ import { euro } from "../../../lib/format.js"; import { txt, klein, rufNeu, peri
 
 export const MA2_TUER = Object.freeze({ VORSCHUSS: "maVorschuss", TAUSCH: "maTausch", NACHRICHT: "maNachricht", ANLIEGEN: "maAnliegen" });
 const ohneProfil = { halt: "Dein Profil lädt gerade nicht. Es wird nichts gesendet." };
-const satz1 = (t) => { const s = txt(t).replace(/[\s.!]+$/u, ""); return s ? `${s[0].toUpperCase()}${s.slice(1)}${/\?$/u.test(s) ? "" : "."}` : ""; };
+const satz1 = (t) => { const s = txt(t).replace(/[\s.!]+$/u, ""); return s ? `${s[0].toUpperCase()}${s.slice(1)}.` : ""; };
 const nachPunkt = (s) => { const i = s.search(/:\s/u); return i > 0 ? txt(s.slice(i + 1)) : ""; };
 /** Le motif : après « : », ou derrière « weil » / « wegen ». */
 const grundIm = (s) => nachPunkt(s) || txt((/\b(?:weil|wegen|denn)\b.*$/iu.exec(s) || [""])[0]).replace(/[.!]+$/u, "");

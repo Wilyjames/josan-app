@@ -16378,7 +16378,7 @@
    "stufe": 4,
    "muster": "P4 selbst mit Einspruch",
    "fall": "gelesen ohne Wirkung",
-   "brancher": "gelesen ohne Wirkung : à niveau ≥ 4 la carte attend quand même le Ja (wartetAufJa: true, src/lib/assistent/wissen/vollHandeln.js:153)",
+   "brancher": "gelesen ohne Wirkung : à niveau ≥ 4 la carte attend quand même le Ja (wartetAufJa: true, src/lib/assistent/wissen/vollHandeln.js:154)",
    "domaene": "netz",
    "lot": "V6.netz.1",
    "gruppe": "D4.assistent.auftragMitJa"
@@ -31046,7 +31046,7 @@
    "quelle": "D4",
    "id": "D4.assistent.47",
    "was": "ausfuehren exige stufe 3 de la ligne — STUFE_NOETIG",
-   "beleg": "src/lib/assistent/wissen/vollHandeln.js:148",
+   "beleg": "src/lib/assistent/wissen/vollHandeln.js:149",
    "art": "grenze",
    "standard": "heute (valeur du code citée)",
    "paie": false,

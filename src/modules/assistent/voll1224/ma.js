@@ -145,10 +145,7 @@ const EIGEN = new Set([...MA4_GESTEN, ...MA5_GESTEN, ...MA6_VORNE, ...MA6_HINTEN
 const FRAGT_ICH = /^(?:arbeite?|muss|soll|darf|schlafe?|fahre?|verdiene?|kriege?|bekomme?) ich\b|^(?:habe?|bin) ich\b.*\b(?:frei|eingeplant|eingeteilt|urlaub|schicht|dienst|dran)\b/iu;
 export function maVorrang(satz, M = null) { if (FRAGT_ICH.test(txt(satz))) return false; const g0 = gesprochenGerade(satz), s = tageGerade(g0); if (kurzdeutsch(s)) return true; const g = geste(s, M); return !!g && (g0 !== txt(satz).replace(/\s+/gu, " ") || g === KOLLEGE_GESTE || EIGEN.has(g.id)); }
 /** `M` (welt.ma) : seulement pour reconnaître le nom d'un collègue. */
-/** « Schreib der Disposition: Wer hat den Schlüssel? » : die Frage steht im Brief, der Satz bleibt ein Auftrag (MA-3, 25.12 : die Knöpfe « Ja, fragen » blieben stumm). */
-const BRIEF_FRAGE = /^(?:schreib\s+der\s+disposition|mein\s+anliegen):\s+\S.*\?\s*$/iu;
-const geste = (roh, M = null) => gesteVon(BRIEF_FRAGE.test(txt(roh)) ? txt(roh).replace(/[\s?]+$/u, "") : roh, M);
-const gesteVon = (satz, M = null) => (M && anKollege(satz, M) ? KOLLEGE_GESTE : MA_GESTEN.find((g) => g.re.test(satz) && (!g.passt || g.passt(satz))) || null);
+const geste = (satz, M = null) => (M && anKollege(satz, M) ? KOLLEGE_GESTE : MA_GESTEN.find((g) => g.re.test(satz) && (!g.passt || g.passt(satz))) || null);
 export const maGeste = (satz, M = null) => geste(lesbar(satz), M);
 /** Une phrase courte ou en dialecte → la phrase entière, montrée comme elle a été dite (unterwegs.js) ; sinon null. */
 export const maKurz = (satz, M = null) => { const s0 = tageGerade(gesprochenGerade(satz)), s = kurzdeutsch(s0) || (geste(s0, M) ? null : anUnbekannt(s0)); return s && klein(s) !== klein(satz) ? s : null; };
