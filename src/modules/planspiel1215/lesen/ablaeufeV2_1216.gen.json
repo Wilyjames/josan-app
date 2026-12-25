@@ -47092,8 +47092,8 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.rueckmeldungGeben",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:813",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:813",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:822",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:822",
      "rechtZeile": "supabase/migrations/20261112420500_josan_rueckmeldung.sql:81",
      "ausloeser": {
       "art": "klick"
