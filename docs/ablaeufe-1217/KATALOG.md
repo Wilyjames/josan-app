@@ -494,7 +494,7 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `supabase/migrations/20261217201900_alt_ablaeufe_weg.sql`
 - `supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql`
 
-### `strafzettel` — 63 Datei(en)
+### `strafzettel` — 62 Datei(en)
 
 - `src/lib/altWeg1217.gen.json`
 - `src/lib/assistent/gesprochenMehr.js`
@@ -513,7 +513,6 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `src/modules/assistent/voll1224/bussgeld1225.js`
 - `src/modules/assistent/voll1224/fuhrWort1225.js`
 - `src/modules/assistent/voll1224/klartext1225.js`
-- `src/modules/assistent/voll1224/lohnSaetze1225.js`
 - `src/modules/assistent/voll1224/ma8.js`
 - `src/modules/assistent/voll1224/maBau1225.js`
 - `src/modules/assistent/voll1224/mehrWort1225.js`
