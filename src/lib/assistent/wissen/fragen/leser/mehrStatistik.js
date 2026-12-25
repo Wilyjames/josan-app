@@ -1,5 +1,5 @@
 // JOSAN · Zwanzig weitere Fragen für die STATISTIK (S1-FRAGEN, 24.12.2026). Kosten : die Rechnung des Kosten-Inventars (wirtschaft.js#monatKosten) ; Umsatz : das Bild der Finanzen ; Besetzung und Ausfälle : der Wochenplan. Nie ein Satz je Stunde. PUR.
-import { satz, zahlWort, zeitraum, wochenIn, schichtenIn, inZeit, istOrt, tagWort, monatWort, txt, euro, zahl, nichtGelesen, offenePostenMit } from "../werkzeug.js";
+import { satz, zahlWort, zeitraum, wochenIn, schichtenIn, inZeit, istOrt, tagWort, monatWort, txt, euro, zahl, nichtGelesen, offenePostenMit, spitze } from "../werkzeug.js";
 import { KAT_LABEL } from "../../../../../modules/statistik/kostenKategorien.js";
 import { allEinsaetze } from "../../../../woche.js";
 import { istStorniert } from "../../../../istStorniert.js";
@@ -9,7 +9,7 @@ import { karten, monatKosten, verborgen, summe, OHNE_LOHN } from "./wirtschaft.j
 const KOSTEN = { view: "statkosten" }, RENTAB = { view: "rentab" }, PLAN = { view: "plan" };
 const runden = (n) => Math.round(n * 100) / 100;
 const monatPlus = (mk, n) => { const d = new Date(Date.UTC(+mk.slice(0, 4), +mk.slice(5, 7) - 1 + n, 15)); return d.toISOString().slice(0, 7); };
-const ART = [[/kraftstoff|sprit/i, "kraftstoff"], [/material/i, "material"], [/unterk|hotel|wohnung/i, "unterkunft"]];
+const ART = [[/kraftstoff|sprit|tank|diesel|benzin/i, "kraftstoff"], [/material/i, "material"], [/unterk|hotel|wohnung/i, "unterkunft"]];
 
 export const MEHR_STATISTIK = {
   "wi-f12": {
@@ -30,8 +30,8 @@ export const MEHR_STATISTIK = {
       const zu = verborgen(x, "Umsatz je Kunde"); if (zu) return zu; if ((x.q.wirtschaftBild.gesamt || {}).erloes == null) return nichtGelesen("Umsatz je Kunde", "Der Rechnungsausgang konnte gerade nicht gelesen werden. Das ist keine Null.", RENTAB);
       const je = new Map(); for (const k of karten(x).alle) if (k.erloes && k.erloes.betrag > 0) { const n = txt(k.kunde) || "Ohne Kunde"; je.set(n, runden((je.get(n) || 0) + k.erloes.betrag)); }
       const l = [...je].filter(([n]) => n !== "Ohne Kunde").sort((a, b) => (x.f.wenig ? a[1] - b[1] : b[1] - a[1]) || a[0].localeCompare(b[0])), jahre = x.q.wirtschaftBild.jahre.join(", "), rest = je.get("Ohne Kunde");
-      if (!l.length) return satz("Noch kein Kunde hat Umsatz.", [], { ziel: RENTAB });
-      return satz(`${x.f.wenig ? "Am wenigsten" : "Am meisten"} Umsatz macht ${l[0][0]} mit ${euro(l[0][1])}${jahre ? `, ${jahre} zusammen` : ""}.`, l.map(([n, b]) => ({ text: `${n}: ${euro(b)}`, ziel: RENTAB })), { ziel: RENTAB, max: 20, grenze: `Wie schnell ein Kunde zahlt, steht im Rechnungsausgang.${rest ? ` ${euro(rest)} haben keinen Kunden.` : ""}` });
+      if (!l.length) return satz("Noch kein Kunde hat Umsatz.", [], { ziel: RENTAB }); const vorn = spitze(l, (e) => e[1], (e) => e[0]);
+      return satz(`${x.f.wenig ? "Am wenigsten" : "Am meisten"} Umsatz ${vorn.n > 1 ? "machen" : "macht"} ${vorn.wort} mit ${vorn.n > 1 ? "je " : ""}${euro(l[0][1])}${jahre ? `, ${jahre} zusammen` : ""}.`, l.map(([n, b]) => ({ text: `${n}: ${euro(b)}`, ziel: RENTAB })), { ziel: RENTAB, max: 20, grenze: `Wie schnell ein Kunde zahlt, steht im Rechnungsausgang.${rest ? ` ${euro(rest)} haben keinen Kunden.` : ""}` });
     },
   },
   "plan-f26": {   // besetzt gegen offen : dieselben offenen Posten wie plan-f6

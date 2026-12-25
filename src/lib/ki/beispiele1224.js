@@ -9,10 +9,11 @@
 import { ALLE_FRAGEN, darfFrage } from "../assistent/wissen/fragen/index.js";
 import { domaenenFuer } from "../assistent/wissen/stellen.js";
 import { ideen, teile, istAuftrag } from "../assistent/wissen/fragen/erkennen.js";
+import { FRAGEN_GESAGT, ORDRES_GESAGT } from "./saetze1224.gen.js";
 import { SMART_KATALOG } from "../smart/katalog.js";
 import { ansichtenVon } from "../roles.js";
 
-export const KI_NAH = 38;
+export const KI_NAH = 24;
 
 /** « … einer Person », « … an einem Tag » : le modèle reçoit la phrase comme on la dit, avec un jeton ou un jour. */
 const FUELLEN = [
@@ -27,6 +28,20 @@ export const gefuellt = (satz) => FUELLEN.reduce((s, [re, zu]) => s.replace(re, 
 const ORDRES = `
 plan-a1 Wer arbeitet morgen in ⟦B1⟧?
 plan-a1 Wer fehlt morgen?
+plan-a1 Wer ist heute auf der Baustelle?
+fz-a1 Welche Fahrzeuge sind frei?
+fz-a1 Welche Autos müssen zum TÜV?
+fz-a1 Welches Auto ist kaputt?
+unt-a1 Welche Betten sind frei?
+unt-a1 Wer schläft wo?
+fg-a1 Wer hat noch keine Fahrt für morgen?
+fg-a1 Wer fährt morgen wen?
+mat-a1 Welches Material fehlt?
+ln-a1 Welche Leistungsnachweise fehlen?
+wi-a1 Welche Rechnungen sind offen?
+wi-a1 Was kostet uns die Woche?
+pers-a1 Welche Nachweise laufen diesen Monat ab?
+pers-a4 Wie viel Urlaub hat ⟦P1⟧ noch?
 plan-a1 Wer kann morgen einspringen?
 plan-a1 Welche Schichten sind noch offen?
 plan-a1 Wer hat nicht bestätigt?
@@ -123,7 +138,7 @@ sys-a3 Spiel eine Sicherung ein.
 
 /** Le Mitarbeiter : ce qu'il demande et ce qu'il fait depuis son téléphone. */
 const MA = `
-Wann fange ich morgen an?|Wo arbeite ich morgen?|Mit wem arbeite ich morgen?|Wer fährt mich morgen?|Wann ist meine nächste Schicht?|Arbeite ich am Samstag?|Hab ich nächste Woche Nachtschicht?
+Wann fange ich morgen an?|Wo arbeite ich morgen?|Mit wem arbeite ich morgen?|Wann habe ich Pause?|Was habe ich gestern gearbeitet?|Wie lange arbeite ich morgen?|Wer fährt mich morgen?|Wann ist meine nächste Schicht?|Arbeite ich am Samstag?|Hab ich nächste Woche Nachtschicht?
 Wo ist der Treffpunkt?|Wie ist die Adresse der Baustelle?|Wer ist mein Ansprechpartner?|Wie viele Stunden habe ich diese Woche?|Wie viele Stunden habe ich diesen Monat?|Wie viele Überstunden habe ich?|Meine Stunden stimmen nicht
 Wie viel Urlaub habe ich noch?|Ist mein Urlaub genehmigt?|Ich möchte Urlaub vom 04.01.2027 bis 08.01.2027|Ich brauche morgen frei|Ich bin krank|Ich kann morgen nicht kommen|Ich komme 20 Minuten später|Schicht ist ok, ich komme
 Ich möchte die Schicht am Montag mit ⟦P1⟧ tauschen|Ich bin fertig|Melde meine Ist-Zeiten für heute: 7:00 bis 15:30|Der Kollege ist nicht da|Ich finde die Baustelle nicht|Was fehlt mir noch?|Was muss ich heute noch machen?
@@ -139,14 +154,15 @@ const speicher = new Map();
 /** Toutes les phrases d'un profil, sans doublon. */
 export function vorratFuer(kontext = null) {
   const drole = (kontext && kontext.drole) || null, da = speicher.get(drole); if (da) return da;
-  const saetze = [];
+  const saetze = [], dom = new Set(domaenenFuer(kontext || { person: {} }).map((d) => `wissen:${d.id}`)), gesagt1 = (id) => (id.startsWith("ma-") ? !drole : !!drole && (/-f\d+$/.test(id) ? darfFrage(id, kontext) : id.startsWith("wissen:") ? dom.has(id) : (ansichtenVon(drole) || []).includes("plan")));   // [phrase, numéro]
   if (!drole) saetze.push(...MA, ...SMART_KATALOG.filter((e) => e.domaene === "mitarbeiter").map((e) => gefuellt(e.satz)), ...ALLE_FRAGEN.filter((e) => e.id.startsWith("ma-")).map((e) => gefuellt(e.satz)));
   else {
     const sieht = new Set(ansichtenVon(drole) || []), ansicht = new Map(SMART_KATALOG.map((e) => [e.id, e.ansicht])), offen = (id) => sieht.has(ansicht.get(id)), gesagt = new Set(ORDRES.map((o) => o.id));
     saetze.push(...BUERO, ...ORDRES.filter((o) => offen(o.id)).map((o) => o.satz), ...ALLE_FRAGEN.filter((e) => !e.id.startsWith("ma-") && darfFrage(e.id, kontext)).map((e) => gefuellt(e.satz)),
       ...SMART_KATALOG.filter((e) => e.art === "auftrag" && e.domaene !== "mitarbeiter" && !gesagt.has(e.id) && offen(e.id)).map((e) => e.satz), ...domaenenFuer(kontext).map((d) => d.beispiel));
   }
-  const liste = [...new Set(saetze.map((s) => String(s || "").trim()).filter(Boolean))].map((satz) => ({ satz, ordre: istAuftrag(satz), ideen: new Set(ideen(teile(satz)).keys()), stuecke: stuecke(satz) }));
+  const nr = new Map(ALLE_FRAGEN.map((e) => [gefuellt(e.satz), e.id])); for (const [id, s] of FRAGEN_GESAGT) if (gesagt1(id)) { if (!nr.has(s)) nr.set(s, id); saetze.push(s); } if (drole) for (const [id, s] of ORDRES_GESAGT) { if (!nr.has(s)) nr.set(s, `o:${id}`); saetze.push(s); }
+  const liste = [...new Set(saetze.map((s) => String(s || "").trim().replace(/[1-9][\d.,]*\s?(?:€|Euro\b)/gu, "⟦G1⟧")).filter(Boolean))].map((satz) => ({ satz, nr: nr.get(satz) || satz, ordre: istAuftrag(satz), ideen: new Set(ideen(teile(satz)).keys()), stuecke: stuecke(satz) }));
   const haeufig = new Map(); for (const x of liste) for (const i of x.ideen) haeufig.set(i, (haeufig.get(i) || 0) + 1);
   const r = { liste, gewicht: (i) => Math.log(1 + liste.length / (1 + (haeufig.get(i) || 0))) }; speicher.set(drole, r); return r;
 }
@@ -159,21 +175,21 @@ function punkteVon(frage, kontext) {
     let n = 0; for (const id of x.ideen) if (meine.has(id)) n += gewicht(id); let gleich = 0; for (const s of x.stuecke) if (st.has(s)) gleich += 1;
     n = n / Math.sqrt(2 + x.ideen.size) + 3 * gleich / Math.sqrt((1 + x.stuecke.size) * (1 + st.size));
     if (p && x.satz.includes("⟦P1⟧")) n += 0.35; if (!p && x.satz.includes("⟦P1⟧")) n -= 0.25; if (p < 2 && x.satz.includes("⟦P2⟧")) n -= 0.4; if (b && x.satz.includes("⟦B1⟧")) n += 0.35; if (!b && x.satz.includes("⟦B1⟧")) n -= 0.2; if (k && x.satz.includes("⟦K1⟧")) n += 0.35;
-    return { satz: x.satz, ordre: x.ordre, n, i, thema: [...x.ideen].some((id) => meine.has(id) && gewicht(id) > 2) };
+    return { satz: x.satz, nr: x.nr, ordre: x.ordre, n, i, thema: [...x.ideen].some((id) => meine.has(id) && gewicht(id) > 2) };
   });
 }
 /** Les phrases du profil les plus proches ; une langue sans mot connu reçoit un échantillon de tout le catalogue. */
 export function beispieleFuer(frage, kontext = null, max = KI_NAH) {
   const punkte = punkteVon(frage, kontext);
-  const nah = [...punkte].sort((a, c) => c.n - a.n || a.i - c.i), stark = nah.filter((x) => x.n > 0.3).slice(0, max - 6), drin = new Set(stark.map((x) => x.satz)), rest = punkte.filter((x) => !drin.has(x.satz)), schritt = Math.max(1, rest.length / Math.max(1, max - stark.length));
+  const je = new Map(), mal = (nr) => { const m = (je.get(nr) || 0) + 1; je.set(nr, m); return m; }, nah = [...punkte].sort((a, c) => c.n - a.n || a.i - c.i).filter((x) => mal(x.nr) <= 2), stark = nah.filter((x) => x.n > 0.3).slice(0, max - 3), drin = new Set(stark.map((x) => x.satz)), rest = nah.filter((x) => !drin.has(x.satz)).sort((a, c) => a.i - c.i), schritt = Math.max(1, rest.length / Math.max(1, max - stark.length));
   for (let i = 0; i < max - stark.length && Math.floor(i * schritt) < rest.length; i++) drin.add(rest[Math.floor(i * schritt)].satz);
   return [...drin];
 }
 
 /** Ce que Wily propose quand personne n'a compris : au plus deux QUESTIONS du profil, qui partagent un sujet avec la phrase et ne demandent aucun nom. */
-export function naechsteFragen(frage, kontext = null) {
+export function naechsteFragen(frage, kontext = null, ab = 0.8) {
   const kern = teile(frage).filter((w) => !KLEIN.has(w)).join(" "); if (!kern) return [];
-  return punkteVon(kern, kontext).filter((x) => !x.ordre && x.thema && !x.satz.includes("⟦") && x.n > 0.8).sort((a, b) => b.n - a.n || a.i - b.i).slice(0, 2).map((x) => x.satz);
+  return punkteVon(kern, kontext).filter((x) => !x.ordre && x.thema && !x.satz.includes("⟦") && x.n > ab).sort((a, b) => b.n - a.n || a.i - b.i).filter((x, i, l) => l.findIndex((y) => y.nr === x.nr) === i).slice(0, 2).map((x) => x.satz);
 }
 
 /** Les petits mots de tous les jours : ils ne disent rien du sujet, ils ne font pas douter. */
@@ -186,10 +202,13 @@ export function fremdeWorte(text, kontext = null) {
   return [...new Set(teile(String(text).replace(/⟦[A-Z]\d+⟧/g, " ")))].filter((w) => w.length >= 4 && !/\d/.test(w) && !KLEIN.has(w) && !kennt.has(w.slice(0, 5)) && !ideen([w]).size);
 }
 const TAGE = /\b(?:am )?(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|morgen|übermorgen|heute|gestern)\b/gu, SCHLUESSEL = (s) => String(s).toLowerCase().replace(/⟦([a-z])\d+⟧/g, "⟦$1⟧").replace(TAGE, "§tag").replace(/\b(?:januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember)\b/gu, "§monat").replace(/\d+/g, "#").replace(/\bbitte\b/g, " ").replace(/[?!.,;:„“"]+/g, " ").replace(/\s+/g, " ").trim();
+/** Les mêmes mots dans un autre ordre, ou avec « noch », « mal », « eigentlich » : la même question, les règles la lisent (25.12.2026, quota). « nicht », « kein » et les prépositions comptent. */
+const FUELL = new Set("noch mal bitte denn eigentlich gerade jetzt eben halt so uns mir der die das den dem des ein eine einen einem einer und es sie wir ich".split(" "));
+const WORTE = (s) => { const w = SCHLUESSEL(s).split(" ").filter((x) => x && !FUELL.has(x)); return w.length > 1 ? `=${w.sort().join(" ")}` : ""; };
 const speicherBekannt = new Map();
 /** La phrase est mot pour mot une phrase du catalogue (autre jour, autre nom, autre nombre) : pas besoin de l'IA. `text` porte déjà ses jetons. */
 export function istBekannt(text, kontext = null) {
-  const drole = (kontext && kontext.drole) || null; let da = speicherBekannt.get(drole); if (!da) { da = new Set(vorratFuer(kontext).liste.map((x) => SCHLUESSEL(x.satz))); speicherBekannt.set(drole, da); } return da.has(SCHLUESSEL(text));
+  const drole = (kontext && kontext.drole) || null; let da = speicherBekannt.get(drole); if (!da) { da = new Set(vorratFuer(kontext).liste.flatMap((x) => [SCHLUESSEL(x.satz), WORTE(x.satz)]).filter(Boolean)); speicherBekannt.set(drole, da); } return da.has(SCHLUESSEL(text)) || da.has(WORTE(text));
 }
 /** Rien de proche du tout (« Erzähl mir einen Witz ») : trois questions de tous les jours, à la place de la liste des « neun Fragen ». */
 export const AUSWEG = Object.freeze(["Was ist heute wichtig?", "Was gibt es Neues?", "Was kannst du?"]);

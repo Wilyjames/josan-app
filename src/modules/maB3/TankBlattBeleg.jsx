@@ -152,7 +152,7 @@ export default function TankBlattBeleg({ anfrage: a, onEinreichen, onErgaenzen, 
               <b>{fotos.length ? fotos.length + " " + (fotos.length > 1 ? tt("Dateien angehängt") : tt("Datei angehängt")) : tt("Beleg oder PDF hinzufügen")}</b>
               <small>{fotos.length ? tt("weiteren Beleg hinzufügen") : tt("Foto oder PDF, auch mehrere")}</small>
             </span>
-            <input ref={ref} type="file" accept="image/*,application/pdf" multiple hidden onChange={fotoWaehlen} />
+            <input ref={ref} type="file" accept="image/*,application/pdf" multiple hidden data-a="belegFoto" onChange={fotoWaehlen} />
           </label>
           {fotos.length > 0 && <div className="mx-nk-sum" style={{ flexShrink: 0 }}>
             {fotos.map((f, i) => (

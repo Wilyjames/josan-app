@@ -5,7 +5,7 @@ import { emptyBlock } from "../../../woche.js";
 import { lnKey } from "../../../../modules/ln/logic.js";
 import { DISPO_ALLOW } from "../../../roles.js";
 import { LOESUNGEN, GELD_TUER, dingTeile } from "../u-geld.js";
-import { knoepfeFuer } from "../register.js";
+import { dingLesen } from "../u-nachweise.js"; import { knoepfeFuer } from "../register.js";
 import { geldTueren } from "../u-geld-tueren.js";
 
 afterEach(() => F._readFromFuerBank({}));
@@ -37,6 +37,11 @@ describe("Der Zwilling löst · Geld", () => {
     expect(r.nicht).toEqual([]); expect(r.getan).toEqual(["ergebnis:b-1"]); const z = H.tat.filter((x) => x[0] === "zuordnen"); expect(z.map((x) => [x[1].e.key, x[1].nr])).toEqual([[`${W1}|0`, "RE-1"]]);
     await T[r.zurueck.porte](r.zurueck.args, LN); expect(H.tat.filter((x) => x[0] === "aufheben").map((x) => x[1].key)).toEqual([`${W1}|0`]);
   });
+  it("eine Zeile mit mehreren Wochen : die Wochen stehen zur Wahl, eine oder alle, und der Druck trägt immer ein", async () => {
+    const H = haus(), T = geldTueren(H), W = (await T.geldWochenWahl({ dinge: ["ergebnis:b-1"] }, LN)).wahl; expect(W.map((x) => x[0])).toEqual(["alle|test strecke nord", `${W2}|0`, `${W1}|0`]); expect(W[0][1]).toBe("Alle 2 offenen Wochen"); expect(W[1][1]).toMatch(/^KW 50, 07\.12\.2026 bis 08\.12\.2026$/u);
+    const l = LOESUNGEN.find((x) => x.id === "rechnung-nummer"), a = l.args([{ id: "ergebnis:b-1" }], { eingabe: { nr: "X-77", woche: `${W2}|0` } }); expect((await T[l.porte](a, LN)).getan).toHaveLength(1); expect(H.tat.map((x) => x[1].e.key)).toEqual([`${W2}|0`]);
+    expect((await T[l.porte](l.args([{ id: "ergebnis:b-1" }], { eingabe: { nr: "X-77", woche: W[0][0] } }), LN)).text).toMatch(/bei 2 Wochen/u); expect((await T[l.porte]({ dinge: ["ergebnis:b-1"], nr: "X", woche: "weg|0" }, LN)).text).toBe("Diese Woche ist nicht mehr offen.");
+  });
   it("Rechnungsnummer ohne Zeitraum im Register : zwei Wochen offen, nichts wird geraten", async () => { const H = haus(), r = await geldTueren(H).geldRechnungNummer({ dinge: ["ergebnis:b-1"], nr: "X-77" }, LN); expect(H.tat).toEqual([]); expect(r.text).toContain("Es fehlen 2 Wochen"); });
   it("die Meldung meint genau ihre Woche ; das Projekt alle seine Baustellen", async () => {
     const H = haus(), T = geldTueren(H), id = "kompass:rechnung_fehlt:aelter|test-strecke-nord"; const r = await T.geldRechnungNummer({ dinge: [id], nr: "X-77" }, LN);
@@ -63,7 +68,7 @@ describe("Der Zwilling löst · Geld", () => {
   it("15 Profile, vier Ursachen : genau ein Hauptknopf, immer ein zweiter Weg, die Zeile hat ihren eigenen ; kein Knopf ohne Tür", () => {
     const P = Object.keys(DISPO_ALLOW), D = { rechnung: "ergebnis:b-1", zahlung: "rechnung:RE-1", zuordnung: "kosten:k1", defizit: "projekt:p-1" }; expect(P).toHaveLength(15);
     for (const drole of P) for (const [u, id] of Object.entries(D)) { const { knoepfe: k, zeilen } = knoepfeFuer(u, [{ id }, { id: `${id}x` }], { drole }); expect(k.filter((x) => x.haupt), `${drole} ${u}`).toHaveLength(1); expect(zeilen[id].length, `${drole} ${u}`).toBeGreaterThan(0); expect(k.length + zeilen[id].length).toBeGreaterThan(1); }
-    expect(knoepfeFuer("rechnung", [{ id: D.rechnung }], { drole: "chefin" }).knoepfe.map((x) => x.id)).toEqual(["rechnung-loesen", "rechnung-nummer", "aufgabe-rechnung"]);
+    expect(knoepfeFuer("rechnung", [{ id: D.rechnung }], { drole: "chefin" }).knoepfe.map((x) => x.id)).toEqual(["rechnung-loesen", "rechnung-nummer", "rechnung-nachweise", "aufgabe-rechnung"]);
     expect(knoepfeFuer("zuordnung", [{ id: D.zuordnung }], { drole: "qm" }).knoepfe.map((x) => x.knopf)).toEqual(["Hinweis an die Statistik"]);
   });
   it("ein Druck : was passt, steht im Plan ; der Rest wird eine Aufgabe ; und alles geht zurück", async () => {
@@ -73,6 +78,37 @@ describe("Der Zwilling löst · Geld", () => {
     const z = await T[r.zurueck.porte](r.zurueck.args, { drole: "chefin" }); expect(z.getan).toHaveLength(2); expect(H.tat.slice(3).map((x) => x[0])).toEqual(["aufheben", "aufheben", "weg"]);
   });
   it("Defizit : die Statistik prüft, die Projektleitung den Nachtrag", async () => { const H = haus(), T = geldTueren(H); for (const l of LOESUNGEN.filter((x) => x.ursache === "defizit")) expect((await T[l.porte](l.args(["projekt:p-1", "ergebnis:b-1"]), { drole: "chefin" })).getan, l.id).toHaveLength(2); expect(H.tat.map((x) => [x[1].besitzerRolle, x[1].titel.endsWith(`: ${ORT}`)])).toEqual([["statistiker", true], ["projektmanager", true], ["lnb", true]]); });
+  it("mehrere Zeilen : die Wahl nennt die Baustelle, nur die gemeinte Zeile ist getan ; zurück nennt wieder die Zeile", async () => {
+    const g = "16.11-22.11.26", X = { ...(await haus().rechnungen()), weeks: [...weeks(), woche(g, new Date(2026, 10, 16), "Test Süd")], lnState: { ...lnState, [lnKey(g, 0, 0)]: { st: "geprueft" }, [lnKey(g, 0, 1)]: { st: "geprueft" } } }, H = haus({ baustellen: async () => [], rechnungen: async () => X }), T = geldTueren(H), D = [`ergebnis:${ORT}`, "ergebnis:Test Süd"];
+    const w = (await T.geldWochenWahl({ dinge: D }, LN)).wahl; expect(w[0][1]).toBe(`${ORT}, alle 2 offenen Wochen`); expect(w.at(-1)).toEqual([`${g}|0`, "Test Süd, KW 47, 16.11.2026 bis 17.11.2026"]);
+    const r = await T.geldRechnungNummer({ dinge: D, nr: "X-9", woche: `${g}|0` }, LN); expect(r.getan).toEqual([D[1]]); expect(r.nicht).toEqual([[D[0], "Hier fehlt die Rechnung weiter."]]);
+    const K = await T.geldKostenEntscheiden({ dinge: ["kosten-gruppe:alle"], status: "bestaetigt" }, ST); expect((await T[K.zurueck.porte](K.zurueck.args, ST)).getan).toContain("kosten-gruppe:alle");
+  });
+  it("nachfassen nennt nur, was überfällig ist", () => {
+    const D = [{ id: "rechnung:A", grund: "1,00 € offen" }, { id: "rechnung:B", grund: "1,00 € offen, 4 Tage überfällig" }], k = knoepfeFuer("zahlung", D, { drole: "chefin" }).knoepfe; expect(k.map((x) => [x.knopf, x.n])).toEqual([["Beim Kunden nachfassen", 1], ["2 Rechnungen als bezahlt eintragen", 2], ["Zahlungserinnerung vorbereiten", 1]]);
+    expect(knoepfeFuer("zahlung", D.slice(0, 1), { drole: "chefin" }).knoepfe[0].id).toBe("zahlung-bezahlt");
+  });
+  it("so wie die Stadt es schickt : die Meldung mit ihrem Haus davor, die Zeile mit mehreren Kosten", async () => {
+    const id = "stoerungen:kompass:rechnung_fehlt:aelter|test-strecke-nord", H = haus(), T = geldTueren(H); expect(knoepfeFuer("rechnung", [{ id }], { drole: "chefin" }).knoepfe.map((x) => x.id)).toEqual(["rechnung-loesen", "rechnung-nummer", "aufgabe-rechnung"]);
+    const r = await T.geldRechnungNummer({ dinge: [id], nr: "X-1", woche: "alle|test strecke nord" }, LN); expect(r.getan).toEqual([id]); expect(H.tat.map((x) => x[1].e.key)).toEqual([`${W1}|0`]); expect(knoepfeFuer("zahlung", [{ id: "stoerungen:kompass:rechnung_ueberfaellig:re-1" }], { drole: "chefin" }).knoepfe[0].id).toBe("zahlung-nachfassen");
+    const G = haus(), l = LOESUNGEN.find((x) => x.id === "zuordnung-ort"), k = await geldTueren(G)[l.porte](l.args([{ id: "kosten:k1", name: "2 Kosten ohne Baustelle", auch: ["kosten:k1", "kosten:k2"] }], { eingabe: ORT }), ST); expect(k.getan).toEqual(["kosten:k1"]); expect(G.tat.map((x) => x[1].kostenId)).toEqual(["k1", "k2"]); expect(k.zurueck.args.dinge).toEqual(["kosten:k1", "kosten:k2"]);
+  });
+  it("der Brief an den Kunden : fertig in der Aufgabe, ohne Betrag, nur was überfällig ist ; gesendet wird nichts", async () => {
+    const H = haus(), T = geldTueren(H), l = LOESUNGEN.find((x) => x.id === "zahlung-schreiben"), a = (eingabe) => T[l.porte](l.args([{ id: "rechnung:RE-1" }, { id: "rechnung:RE-9" }], { eingabe }), { drole: "chefin" }), r = await a({ brief: "mahnung", bis: "2026-12-31" });
+    expect(r.getan).toEqual(["rechnung:RE-1"]); expect(r.nicht).toEqual([["rechnung:RE-9", "Noch nicht überfällig oder schon bezahlt."]]); expect(H.tat).toHaveLength(1); const t = H.tat[0][1]; expect(t).toMatchObject({ titel: "Mahnung an den Kunden senden: Rechnung RE-1", besitzerRolle: "verwaltung" });
+    expect(t.beschreibung).toContain("An: Test Kunde\nBetreff: Mahnung zu Rechnung RE-1"); expect(t.beschreibung).toContain("Rechnung RE-1, fällig am 20.12.2026"); expect(t.beschreibung).toContain("bis zum 31.12.2026"); expect(t.beschreibung).not.toMatch(/€|119|undefined/u); expect(r.hinweis).toContain("An den Kunden ging noch nichts");
+    expect((await a({ brief: "", bis: "2026-12-31" })).getan).toEqual([]); expect((await a({ brief: "mahnung", bis: HEUTE })).text).toBe("Bitte einen Tag nach heute wählen."); expect(H.tat).toHaveLength(1); expect((await T[r.zurueck.porte](r.zurueck.args, { drole: "chefin" })).getan).toEqual(["rechnung:RE-1"]);
+  });
+  it("ohne angenommenen Nachweis keine Rechnung : der Grund steht da, keine falsche Aufgabe ; ein Druck fordert die Nachweise an, und zurück", async () => {
+    const ruf = [], basis = await haus().rechnungen(), H = haus({ rechnungen: async () => ({ ...basis, lnState: {}, weeks: weeks().map((w) => ({ ...w, blocks: w.blocks.map((b) => ({ ...b, days: b.days.map((d) => ({ ...d, ln: "" })) })) })) }), nachweisTueren: async () => ({ lnErinnern: async ({ dinge }) => { ruf.push(dinge); return { getan: dinge.slice(0, 1), nicht: [], text: "1 Person erinnert", zurueck: { porte: "lnErinnernZurueck", args: { dinge } } }; }, lnErinnernZurueck: async ({ dinge }) => { ruf.push(["zurück", ...dinge]); return { getan: dinge, nicht: [], text: "Zurückgenommen" }; } }) }), T = geldTueren(H);
+    const f = await T.geldRechnungLoesen({ dinge: ["ergebnis:b-1"] }, LN); expect(f.getan).toEqual([]); expect(f.text).toBe("Noch nicht abrechenbar: Bei 2 Wochen fehlt der Leistungsnachweis."); expect(H.tat).toEqual([]);
+    const r = await T.geldNachweiseAnfordern({ dinge: ["ergebnis:b-1", "projekt:p-1"] }, LN), beide = ["ln-woche:2026-11-30:0", "ln-woche:2026-12-07:0"]; expect(ruf).toEqual([beide]); expect(r.getan).toEqual(["ergebnis:b-1", "projekt:p-1"]); expect(r.text).toBe("1 Person erinnert");
+    expect((await T[r.zurueck.porte](r.zurueck.args, LN)).getan).toEqual(["ergebnis:b-1", "projekt:p-1"]); expect(ruf[1]).toEqual(["zurück", ...beide]); expect((await geldTueren(haus()).geldNachweiseAnfordern({ dinge: ["ergebnis:b-1"] }, LN)).text).toBe("Hier fehlt kein Leistungsnachweis.");
+  });
+  it("die Meldungen zum Vertrag meinen ihr Projekt : Nachtrag erfassen oder prüfen lassen", async () => {
+    const A = "stoerungen:kompass:lv_alarm:lv-ursache:p-1:los-2", B = "stoerungen:kompass:stunden_ohne_lv:ohne-lv:p-1:200"; for (const id of [A, B]) { expect(dingTeile(id)).toEqual({ art: "projekt", schluessel: "p-1" }); expect(dingLesen(id)).toMatchObject({ art: "projekt", schluessel: "p-1" }); expect(knoepfeFuer("projekt", [{ id, grund: "Ein Los hat höchstens ein Viertel übrig." }], { drole: "projektmanager" }).knoepfe.map((x) => x.id)).toEqual(["projekt-nachtrag", "vertrag-nachtrag"]); }
+    const H = haus({ projekte: async () => [{ id: "p-1", titel: "Übung Nord", baustellen: [] }] }), l = LOESUNGEN.find((x) => x.id === "vertrag-nachtrag"), r = await geldTueren(H)[l.porte](l.args([{ id: A }, { id: B }]), { drole: "chefin" }); expect(r.getan).toEqual([A, B]); expect(H.tat[0][1]).toMatchObject({ besitzerRolle: "projektmanager", titel: "Nachtrag prüfen und beim Kunden anmelden: Übung Nord" });
+  });
   it("ohne Recht oder ohne Lesung wird nichts geschrieben", async () => {
     const H = haus({ rechnungen: async () => null, kosten: async () => null }), T = geldTueren(H); for (const [t, a] of [["geldRechnungPassend", {}], ["geldKostenEntscheiden", { status: "bestaetigt" }], ["geldRechnungBezahlt", { datum: "2026-12-23" }]]) expect((await T[t]({ dinge: ["kosten:k1"], ...a }, { drole: "mitarbeiter" })).getan, t).toEqual([]);
     expect((await T.geldRechnungPassend({ dinge: ["ergebnis:b-1"] }, LN)).text).toContain("nichts geändert"); expect(H.tat).toEqual([]);

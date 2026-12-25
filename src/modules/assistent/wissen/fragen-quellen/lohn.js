@@ -18,7 +18,7 @@ async function stundensaetze(drole, sd) {
   if (!darfLohnsaetze(drole) || !O(sd) || !Array.isArray(sd.mitarbeiter)) return null;
   const [{ lohnRepository, LOHN_KONDITIONEN_KEY }, { matrixZelle }, { FUNKTIONEN }] = await Promise.all([import("../../../lohn/repository.js"), import("../../../lohn/stundensatz.js"), import("../../../../lib/woche.js")]);
   let K; try { K = await lohnRepository.konditionen(); } catch { return null; } if (!Array.isArray(K) || leseFehlerFuer(LOHN_KONDITIONEN_KEY)) return null;
-  const tag = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" }), z = (m, f) => { const s = matrixZelle(sd, m.id, f, tag, K); return s.satz == null ? null : { f, satz: +s.satz, geerbt: !!s.geerbt, ab: s.gueltigAb || "" }; };
+  const tag = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" }), z = (m, f) => { const s = matrixZelle(sd, m.id, f, tag, K); if (s.satz == null) return null; const ab = String(s.gueltigAb || "").slice(0, 10), v = f === "std" && /^\d{4}-\d{2}-\d{2}$/.test(ab) ? matrixZelle(sd, m.id, f, new Date(Date.parse(`${ab}T12:00:00Z`) - 864e5).toISOString().slice(0, 10), K) : null; return { f, satz: +s.satz, geerbt: !!s.geerbt, ab: s.gueltigAb || "", ...(v && v.satz != null && +v.satz !== +s.satz ? { davor: +v.satz } : {}) }; };
   return sd.mitarbeiter.filter((m) => m && m.id).map((m) => ({ name: m.name || "", maId: String(m.id), std: z(m, "std"), fn: FUNKTIONEN.map((f) => z(m, f)).filter(Boolean) }));
 }
 
@@ -65,5 +65,12 @@ export const QUELLEN = {
       return { zeilen: (r.rows || []).map((A) => ({ name: A.name || "", maId: String(A.maId || ""), ...zahlen(A), abzugJe: je(A), uezStd: uezStd(A), zuschlaege: Object.values(A.zuschlaege || {}).filter((z) => z && (+z.h || +z.eur)).map((z) => ({ name: String(z.name || ""), h: +z.h || 0, eur: Math.round((+z.eur || 0) * 100) / 100 })), frei: istFreigegeben(B.freigaben, m, lohnZeileFreigabeId(B.sd, A.name, A), A) })), summe: zahlen(r.summe), jeOrt: jeOrt(r.rows || []), nichtGelesen: r.abzuegeNichtGelesen || [] }; };
     const saetze = await stundensaetze(drole, B.sd);
     return { mk, vor, saetze, jetzt: monat(mk), davor: monat(vor), frueherFehlt: planWochenFehlen([]) };
+  },
+  /** A5 24.12 · das Arbeitszeitkonto des Monats, die Zeilen des Monatsentscheids (Lohn-Monat) : Stunden, kein Betrag. Nur für ein Profil mit dem Lohn-Monat. */
+  async lohnAzk(ctx, f) {
+    const drole = ctx && ctx.drole; if (!ansichtenVon(drole).includes("lohnmonat") || !darfLohnGeld(drole)) return null;
+    const { mk } = lohnGeldMonate(f), { lohnKetteLesen } = await import("../../../lohn/kette1223/lesen.js"), D = await lohnKetteLesen({ monat: mk, profil: drole });
+    if (!D || D.darf === false || D.planFehlt || D.planFrueher || !Array.isArray(D.azk)) return null; const n = (v) => Math.round((+v || 0) * 100) / 100;
+    const st = D.azkStand; return { mk, zukunft: Array.isArray(D.anomalien) ? D.anomalien.filter((a) => a && a.typ === "zukunft_gezaehlt").map((a) => ({ name: String(a.name || ""), text: String(a.text || "") })) : null, stand: st ? { eingetragen: st.eingetragen, ohneGeschichte: st.ohneGeschichte, je: [...st.je].map(([maId, z]) => ({ maId, name: z.name, eingetragen: n(z.eingetragen), gerechnet: n(z.gerechnet) })) } : null, zeilen: D.azk.filter(Boolean).map((z) => ({ maId: String(z.maId || ""), name: String(z.name || ""), soll: n(z.soll), ist: n(z.ist), defizit: n(z.defizit), vor: n(z.saldoVor), nach: n(z.neu), aufbau: n(z.aufbau), abbau: n(z.abbau), ausgezahlt: n(z.ausgezahlt), einbehalten: n(z.einbehalten) })) };
   },
 };

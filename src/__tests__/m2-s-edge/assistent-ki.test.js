@@ -17,6 +17,7 @@ const U = "dddddddd-dddd-4ddd-8ddd-000000000001", AUS = "dddddddd-dddd-4ddd-8ddd
 function welt({ antwort, fetchFn } = {}) {
   const w = { env: { ...ENV, CLOUDFLARE_AI_TOKEN: "BANC-KI-TOKEN", CLOUDFLARE_ACCOUNT_ID: "a".repeat(32) }, jwts: { J: U, "J-AUS": AUS }, rufe: [] };
   w.tabellen = { profiles: async (a) => ({ data: [{ aktiv: !a.filter.includes("eq id " + AUS) }] }) };
+  w.tabellen.edge_drossel = async (a) => (a.op === "select" ? { count: 0, data: null } : { data: null });
   w.rpc = { c15_tuer_zu: async () => ({ data: false }), edge_drossel_zaehlen: async () => ({ data: true }) };
   w.fetch = fetchFn || (async (url, init) => {
     w.rufe.push({ url: String(url), init, body: JSON.parse(init.body) });
@@ -126,14 +127,36 @@ describe("ce qui reste vrai · porte, clés, réponse", () => {
     const A = "Eine Anweisung zum Probieren, lang genug, damit sie zählt.", sys = async (url) => { const w = welt(); w.env = { ...w.env, SUPABASE_URL: url }; await ruf(w, { frage: "x", anweisung: A }); return w.rufe[0].body.messages[0].content; };
     expect(await sys("https://sbiwnyrmfroabvnbjslj.supabase.co")).toBe(A); expect(await sys("https://eine-andere-base.supabase.co")).toMatch(/Ohr von Wily/);
   });
-  it("le banc des modèles : seulement sur la base de test, seulement un modèle de la liste", async () => {
+  it("la première réponse tarde : une deuxième demande part après 3 s, la première bonne réponse compte", async () => {
+    const src = quelle("assistent-ki"), bloc = src.slice(src.indexOf("export async function zweiter"), src.indexOf("// ---- /modell")), { transformWithOxc } = await import("vite");
+    const { zweiter } = new Function((await transformWithOxc(bloc, "z.ts", { lang: "ts" })).code.replace(/export /g, "") + "\nreturn { zweiter };")(), nie = new Promise(() => {}); let n = 0;
+    expect(await zweiter(() => { n += 1; return n === 1 ? nie : Promise.resolve("zwei"); }, 5, { aborted: false })).toBe("zwei"); expect(n).toBe(2);
+    n = 0; expect(await zweiter(() => { n += 1; return Promise.resolve("eins"); }, 50, { aborted: false })).toBe("eins"); expect(n).toBe(1);
+  });
+  it("un seul modèle, Gemma, sur le TEST comme ailleurs (25.12.2026)", async () => {
     const llama = "@cf/meta/llama-3.3-70b-instruct-fp8-fast", modell = async (url, m) => { const w = welt(); w.env = { ...w.env, SUPABASE_URL: url }; await ruf(w, { frage: "x", modell: m }); return w.rufe[0].body.model; };
-    expect(await modell("https://sbiwnyrmfroabvnbjslj.supabase.co", llama)).toBe(llama);
+    expect(await modell("https://sbiwnyrmfroabvnbjslj.supabase.co", llama)).toMatch(/gemma/);
     expect(await modell("https://eine-andere-base.supabase.co", llama)).toMatch(/gemma/);
     expect(await modell("https://sbiwnyrmfroabvnbjslj.supabase.co", "@cf/x/teuer")).toMatch(/gemma/);
   });
   it("un jeton que la question ne portait pas : « unklar »", async () => {
     const w = welt({ antwort: '{"art":"umschreibung","satz":"Wer arbeitet bei ⟦P9⟧?"}' });
     expect(await (await ruf(w, { frage: "Wer arbeitet bei ⟦B1⟧?" })).json()).toEqual({ art: "unklar" });
+  });
+});
+describe("le quota du jour (25.12.2026)", () => {
+  const TEST = "https://sbiwnyrmfroabvnbjslj.supabase.co", aufTest = (count, error = null) => { const w = welt(); w.env = { ...w.env, SUPABASE_URL: TEST }; w.geschrieben = 0; w.tabellen.edge_drossel = async (a) => { if (a.op === "select") return { count, error, data: null }; if (a.op === "insert") w.geschrieben += 1; return { data: null }; }; return w; };
+  it("le TEST a sa borne, comptée en base ; sans compteur, aucun appel ; la production n'est pas bornée", async () => {
+    const frei = aufTest(199); expect((await ruf(frei, { frage: "x" })).status).toBe(200); expect(frei.geschrieben).toBe(1); expect(frei.rufe).toHaveLength(1);
+    for (const w of [aufTest(200), aufTest(null, { message: "weg" })]) { const r = await ruf(w, { frage: "x" }); expect(r.status).toBe(429); expect((await r.json()).grund).toBe("tageskontingent"); expect(w.rufe).toHaveLength(0); }
+    const p = aufTest(9999); p.env.SUPABASE_URL = "https://eine-andere-base.supabase.co"; expect((await ruf(p, { frage: "x" })).status).toBe(200);
+  });
+  it("4006 : « tageskontingent », l'Administrator l'apprend une fois ; un simple 429 ne le dit pas", async () => {
+    const mit = (text, da = []) => { const w = welt({ fetchFn: async () => { w.n = (w.n || 0) + 1; return new Response(text, { status: 429 }); } }); w.glocken = []; w.tabellen.notifications = async () => ({ data: da }); const prof = w.tabellen.profiles; w.tabellen.profiles = async (a) => (a.filter.includes("eq drole master") ? { data: [{ id: "m1" }] } : prof(a)); w.rpc.benachrichtige_profil = async (a) => { w.glocken.push(a); return { data: "x" }; }; return w; };
+    const leer = '{"errors":[{"code":4006,"message":"you have used up your daily free allocation of 10,000 neurons"}]}';
+    const w = mit(leer), f = (await ladeFunktion("assistent-ki"))(w), r = await f(anfrage({ frage: "x" }, { jwt: "J" })); expect(r.status).toBe(429); expect((await r.json()).grund).toBe("tageskontingent"); expect(w.glocken).toHaveLength(1); expect(["info", "wichtig", "kritisch"]).toContain(w.glocken[0].p_prioritaet); expect(w.glocken[0].p_titel).toBe("Wilys KI hat ihr Tageskontingent verbraucht");
+    await f(anfrage({ frage: "y" }, { jwt: "J" })); expect(w.n).toBe(1); expect(w.glocken).toHaveLength(1);
+    const schon = mit(leer, [{ id: "n" }]); await ruf(schon, { frage: "x" }); expect(schon.glocken).toHaveLength(0);
+    const andrang = mit("Too many requests"); expect((await (await ruf(andrang, { frage: "x" })).json()).grund).toBeUndefined(); expect(andrang.glocken).toHaveLength(0);
   });
 });

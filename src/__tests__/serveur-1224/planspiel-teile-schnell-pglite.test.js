@@ -38,6 +38,7 @@ const welt = () => frei(async () => {
 beforeAll(async () => {
   db = (await weltBauen({ log: () => {} })).db;
   await q("update public.app_config set value = value || '{\"tagesbericht:modul\":\"an\",\"zwilling:eine_verteilung_1213\":\"an\",\"netz:zwilling_verlauf_1201\":\"an\",\"fix:eine_abwesenheit_1217\":\"an\"}' where key = 'read_from'");
+  await db.exec(lies("supabase/rollback/20261224015800_plaene_behalten_zwei_1224_inverse.sql"));   // le lot suivant a son propre essai
   P = KONTEN.map((k) => k.id); F = (await q("select id from public.tagesbericht_funktionen order by id")).map((x) => x.id);
   if (F.length < 5) { F = ["einsatzleitung", "verwaltung", "qm", "ln_ausgang", "tank_ln", "lager_fuhrpark"]; await frei(async () => { for (const f of F) await q("insert into public.tagesbericht_funktionen (id, name) values ($1, $1) on conflict do nothing", [f]); }); }
 }, 300000);

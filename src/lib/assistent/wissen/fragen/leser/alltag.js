@@ -15,7 +15,7 @@ import { angabeMehr } from "./verwaltung1224.js"; import { gleicherName } from "
 import { teile } from "../erkennen.js";
 import { namensForm, nichtGefunden } from "../personFrage.js";
 import { mehrAls } from "./einsatz.js"; import { freieNachweise } from "./nachweise1224.js";
-import { satz, zahlWort, zeitraum, stunden, beruehrt, uhr, tagWort, istPerson, istOrt, schichtenIn, datum, monatWort, plusTage, txt, liste, lebt, einmal, euro, aktive, rueckfrage, spanne, leerImFeld } from "../werkzeug.js";
+import { montagVon, satz, zahlWort, zeitraum, stunden, beruehrt, uhr, tagWort, istPerson, istOrt, schichtenIn, datum, monatWort, plusTage, txt, liste, lebt, einmal, euro, aktive, rueckfrage, spanne, leerImFeld } from "../werkzeug.js";
 
 const PLAN = { view: "plan" }, STAMM = { view: "stamm" }, MAT = { view: "material" }, VER = { view: "matverfolgung" }, UK = { view: "unterkunft" }, PRO = { view: "projekte" }, DOK = { view: "dokumente" };
 const klein = (s) => txt(s).toLowerCase();
@@ -81,7 +81,7 @@ export const ALLTAG = {
       const kommt = () => schichtenIn(x, { von: x.heute, bis: plusTage(x.heute, 90) }).filter((e) => istPerson(x, e.name, e.maId)).sort(nachTag);
       if (/nächste/i.test(x.f.text)) { const l = kommt(); return satz(l.length ? `${wer}: Die nächste Schicht ist am ${tagWort(l[0].iso)}, ${wo(l[0])}.` : `${wer}: Im geladenen Plan steht ab heute keine Schicht.`, l.slice(1, 4).map((e) => ({ text: `${tagWort(e.iso)}: ${wo(e)}`, ziel: PLAN })), { ziel: PLAN }); }
       const tag = x.f.zeit.genannt === "tag" ? x.f.zeit.tag : null, z = tag || !x.f.zeit.genannt ? { von: tag || x.heute, bis: tag || x.heute } : zeitraum(x.f), am = z.von === z.bis ? `am ${tagWort(z.von)}` : `in der Zeit ${z.wort}`;
-      const leer = !x.weeks.some((w) => w && w.monday && txt(w.monday).slice(0, 10) <= z.bis && plusTage(txt(w.monday).slice(0, 10), 6) >= z.von), l = schichtenIn(x, z).filter((e) => istPerson(x, e.name, e.maId)).sort(nachTag), A = sieht ? abwesend(x, z) : { fest: [], offen: [] };
+      const leer = !x.weeks.some((w) => w && w.monday && montagVon(w) <= z.bis && plusTage(montagVon(w), 6) >= z.von), l = schichtenIn(x, z).filter((e) => istPerson(x, e.name, e.maId)).sort(nachTag), A = sieht ? abwesend(x, z) : { fest: [], offen: [] };
       const dann = sieht ? abwesend(x, { von: plusTage(z.bis, 1), bis: plusTage(z.bis, 60) }) : { fest: [], offen: [] }, spaeter = [...dann.fest.filter((a) => !A.fest.includes(a) && txt(a.von).slice(0, 10) > z.bis).map((a) => ({ text: `Später abwesend: ${spanne(a.von, a.bis)}`, ziel: PLAN })), ...dann.offen.filter((a) => txt(a.von).slice(0, 10) > z.bis).map((a) => ({ text: `Später beantragt: ${spanne(a.von, a.bis)}`, ziel: PLAN }))];
       const zeilen = [...l.map((e) => ({ text: `${z.von === z.bis ? "" : `${tagWort(e.iso)}: `}${wo(e)}`, ziel: PLAN })), ...A.fest.map((a) => ({ text: `Abwesend: ${spanne(a.von, a.bis)}`, ziel: PLAN })), ...A.offen.map((a) => ({ text: `Abwesenheit beantragt, noch nicht entschieden: ${spanne(a.von, a.bis)}`, ziel: PLAN })), ...spaeter];
       if (A.fest.length) return satz(`${wer} ist ${am} abwesend${l.length ? " und steht noch im Wochenplan" : ""}.`, zeilen, { ziel: PLAN, grenze });
@@ -234,6 +234,7 @@ export const ALLTAG = {
       const mk = x.f.zeit.genannt ? x.f.zeit.monat : x.heute.slice(0, 7);
       const l = liste(U.liste).filter((u) => lebt(u) && !u.archiviert && istOrt(x, u.baustelle) && unterkunftStatus(u, U.zuordnungen || [], x.heute) !== "Beendet").map((u) => ({ n: txt(u.name), b: aufteilungJeBaustelle({ unterkunft: u, zuordnungen: U.zuordnungen || [], monat: mk, vertraege: U.vertraege }).betragMonat })).sort((a, b) => b.b - a.b), mit = l.filter((h) => h.b > 0), ohne = l.length - mit.length;
       if (x.f.wenig) mit.reverse();
+      if (x.f.haus) { const h = l.filter((e) => gleicherName(e.n, x.f.haus)); if (h.length === 1) return satz(h[0].b > 0 ? `${monatWort(mk)}: ${h[0].n} kostet ${euro(h[0].b)}.` : `${monatWort(mk)}: Für ${h[0].n} ist kein Betrag eingetragen.`, [], { ziel: UK, grenze: "Miete laut Vertrag oder Karte der Unterkunft, für den ganzen Monat." }); }   // « Was kostet die Pension Probe? » : dieses Haus allein (A5, 24.12.)
       if ((x.f.wenig || /teuerst/i.test(x.f.text)) && mit.length) return satz(`${monatWort(mk)}: Am ${x.f.wenig ? "günstigsten" : "teuersten"} ist ${mit[0].n}, ${euro(mit[0].b)}${mit.length > 1 && mit[1].b === mit[0].b ? ", gleich viel wie " + mit.filter((h, i) => i && h.b === mit[0].b).map((h) => h.n).join(", ") : ""}.`, mit.map((h) => ({ text: `${h.n}: ${euro(h.b)}`, ziel: UK })), { ziel: UK, grenze: "Miete laut Vertrag oder Karte der Unterkunft, für den ganzen Monat." });
       return satz(mit.length ? `${monatWort(mk)}: ${euro(mit.reduce((s, h) => s + h.b, 0))} für ${zahlWort(mit.length, "Unterkunft", "Unterkünfte")}.` : `${monatWort(mk)}: Es sind keine Kosten eingetragen.`, mit.map((h) => ({ text: `${h.n}: ${euro(h.b)}`, ziel: UK })), { ziel: UK, grenze: `Miete laut Vertrag oder Karte der Unterkunft, für den ganzen Monat.${ohne ? ` Bei ${zahlWort(ohne, "Unterkunft", "Unterkünften")} ist kein Betrag eingetragen.` : ""}` });
     },

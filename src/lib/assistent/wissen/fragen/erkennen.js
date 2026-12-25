@@ -9,8 +9,10 @@
 // ============================================================
 import { normalisieren, datumAus, kwAus, monatVon, relativesDatum } from "../../lesehilfe.js";
 import { zeitAus, fastGleich, VERBEN } from "../../grammatik.js";
-import { zeitSpannen } from "./zeitSpannen1224.js";
+import { zeitLuecken } from "./zeitStueck1225.js";
 import { berlinTag, berlinTagPlus, isoWeek, isoJahr } from "../../../dates.js";
+import { deutscheFeiertage } from "../../../lohn.js";
+import { spanneLesen } from "./zeitSpanne1224.js";
 import { BEGRIFFE, MUSTER } from "./begriffe.js";
 
 export const flach = (t) => normalisieren(String(t == null ? "" : t).replace(/ß/g, "ss"));
@@ -123,7 +125,7 @@ export function nameFinden(worte, liste, { teil = true, sicher = null } = {}) {
 const RE = {
   naechste: /\b(nachste[nrs]? woche|kommende[nr]? woche|semaine prochaine|next week|gelecek hafta|onumuzdeki hafta|przyszl\w+ tygodni\w*|nastepn\w+ tygodni\w*|saptamana viitoare)\b/,
   letzte: /\b(letzte[nr]? woche|vergangene[nr]? woche|semaine derniere|last week|gecen hafta|zeszl\w+ tygodni\w*|ubiegl\w+ tygodni\w*|saptamana trecuta)\b/,
-  diese: /\b(diese[rn]? woche|cette semaine|this week|bu hafta|tym tygodniu|saptamana aceasta|saptamana asta)\b/,
+  diese: /\b(diese[rn]? woche|dies woche|(?:hat|in|war|ist|was|schon|jemand|wer)(?: \w+)? die woche|die woche$|cette semaine|this week|bu hafta|tym tygodniu|saptamana aceasta|saptamana asta)\b/,
   naechsterMonat: /\b(nachste[nr] monat|mois prochain|next month|gelecek ay|przyszlym miesiacu|luna viitoare)\b/,
   letzterMonat: /\b(letzte[nr] monat|mois dernier|last month|gecen ay|zeszlym miesiacu|luna trecuta)\b/,
   dieserMonat: /\b(diese[nmr] monat|ce mois|this month|bu ay|tym miesiacu|luna aceasta|luna asta)\b/,
@@ -133,18 +135,20 @@ const RE = {
 /** Les jours de fête qui ne bougent pas, et les périodes de tous les jours : « an Weihnachten » était lu comme aujourd'hui. Mois, jour, nombre de jours. */
 const FEST = [
   [/\b(heilig(?:er |en )?abend|weihnachtsabend|reveillon de noel|christmas eve|wigili\w*|noel arifesi|ajunul craciunului)\b/, 12, 24, 1],
-  [/\bzwischen den jahren\b/, 12, 27, 5],
+  [/\bzwischen (den jahren|weihnachten und neujahr)\b/, 12, 27, 5], [/\b(ersten?r? (weihnachts)?feiertag|erster weihnachtstag)\b/, 12, 25, 1], [/\b(zweiten?r? (weihnachts)?feiertag|zweiter weihnachtstag)\b/, 12, 26, 1],
   [/\b(silvester|sylvester|saint sylvestre|st sylvestre|new year ?s eve|sylwest\w*|yilbasi gecesi|revelion)\b/, 12, 31, 1],
   [/\b(neujahr|jour de l ?an|nouvel an|new year|nowy rok|nowym roku|yilbasi|anul nou)\b/, 1, 1, 1],
   [/\b(weihnachten|weihnachtstage?n?|weihnachtsfeiertage?n?|noel|christmas|xmas|boze narodzenie|swieta|swietach|craciun)\b/, 12, 25, 2],
   [/\b(tag der arbeit|erste[nr]? mai)\b/, 5, 1, 1],
   [/\btag der (deutschen )?einheit\b/, 10, 3, 1],
 ];
+/** Der nächste gesetzliche Feiertag ab heute, mit den Feiertagen, die direkt daneben liegen (auch gestern, wenn heute der zweite ist). */
+const feiertagNah = (heute) => { const j = +heute.slice(0, 4), F = new Set([...deutscheFeiertage(j), ...deutscheFeiertage(j + 1)]); let von = [...F].filter((t) => t >= heute).sort()[0]; if (!von) return null; while (F.has(berlinTagPlus(von, -1))) von = berlinTagPlus(von, -1); let tage = 1; while (F.has(berlinTagPlus(von, tage))) tage++; return { von, tage }; };
 /** Aussi des prénoms : « Arbeitet Noel morgen? ». */
 const FESTNAME = /^(noel|silvester|sylvester|craciun)$/;
 const WOCHENENDE = /\b(wochenende|week[- ]?end|hafta sonu|weekend\w*)\b/;
 /** Une phrase au passé (allemand) : son jour de la semaine est derrière nous. */
-export const VORBEI = /\b(letzte[nrs]?|vergangene[nrs]?) (montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonnabend|sonntag)\b|\b(war|waren|hatte|hatten)\b|\b(hat|haben|ist|sind)\b.*\b(gearbeitet|gefahren|gefehlt|ausgefallen|gekommen|gewesen|abgesagt|getankt|gemacht|passiert|ausgegeben|bekommen|verdient|eingegangen|geschlafen)\b/;
+export const VORBEI = /\b(hat|hast|haben|gibt|gab|sind|ist)\b.*\bschon (?:n?en |eine?n? |der |den |die |alle )?(?:ln|lns|leistungsnachweise?)\b|\b(letzte[nrs]?|vergangene[nrs]?) (montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonnabend|sonntag)\b|\b(war|waren|hatte|hatten)\b|\b(hat|haben|ist|sind)\b.*\b(gearbeitet|gefahren|gefehlt|ausgefallen|gekommen|gewesen|abgesagt|getankt|gemacht|passiert|ausgegeben|bekommen|verdient|eingegangen|geschlafen|angekommen|eingereicht|reingekommen|gearbeitet)\b|\b(montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag) (gearbeitet|gefahren|angekommen)\b|\bvon (montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag) (angekommen|da|drin)\b/;
 const montagVon = (iso) => { const d = mittag(iso); return berlinTagPlus(iso, -((d.getDay() + 6) % 7)); };
 const wocheAus = (montag) => { const d = mittag(montag); return { montag, sonntag: berlinTagPlus(montag, 6), kw: isoWeek(d), jahr: isoJahr(d) }; };
 /** L'année non dite : celle qui met le jour le plus près d'aujourd'hui ; la réponse écrit toujours la date entière. */
@@ -160,28 +164,50 @@ function kwMontag(kw, jahr, heute) {
 }
 /** « heute und morgen », dans les six langues (pas « heute Morgen », qui est ce matin). Texte sans accent, minuscule. */
 export const HEUTE_UND_MORGEN = /\b(heute|aujourd'?hui|aujourd hui|today|bugun|dzis|dzisiaj|azi|astazi)\s*(und|et|and|ve|i|si|,|\+|&|\/)\s*(morgen|demain|tomorrow|yarin|jutro|maine)\b/;
+/** « Sonntag am 20. », « vom 12. » : ein Tag ohne Monat ; derselbe Wochentag, sonst der nächste an heute (vorbei : der letzte). */
+const WT = ["montag", "dienstag", "mittwoch", "donnerstag", "freitag", "samstag", "sonntag"];
+function nurTag(text, n, heute) {
+  const m = /\b(?:am|vom|der|den|dem|seit|ab) (\d{1,2})\.(?!\s*(?:\d|jan|feb|m[aä]r|apr|mai|jun|jul|aug|sep|okt|nov|dez|quartal|kw|woche|bis))/i.exec(text), t = m ? +m[1] : 0; if (t < 1 || t > 31) return null;
+  const [j, mo] = heute.split("-").map(Number), wt = WT.findIndex((w) => n.includes(w)), l = [-1, 0, 1].map((v) => new Date(j, mo - 1 + v, t, 12)).filter((d) => d.getDate() === t), iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(t).padStart(2, "0")}`;
+  const gut = l.filter((d) => wt >= 0 && (d.getDay() + 6) % 7 === wt), wahl = (gut.length ? gut : l.filter((d) => (VORBEI.test(n) ? iso(d) <= heute : iso(d) >= heute))).sort((a, b) => Math.abs(a - mittag(heute)) - Math.abs(b - mittag(heute)))[0];
+  return wahl ? { roh: m[0].toLowerCase(), tag: t, monat: wahl.getMonth() + 1, jahr: wahl.getFullYear() } : null;
+}
 export function zeitLesen(text, jetzt) {
   const n = flach(text), heute = berlinTag(jetzt ? new Date(jetzt) : new Date());
   const z = { heute, tag: null, woche: wocheAus(montagVon(heute)), monat: heute.slice(0, 7), monate: [], tage: null, genannt: null, spur: null };
   const g = zeitAus(text, jetzt) || {}; z.spur = g.spur || null;
   const mt = RE.tage.exec(n); if (mt) z.tage = +mt[1];
-  const kw = kwAus(text), d = datumAus(text);
+  const kw = kwAus(text), d = datumAus(text) || nurTag(String(text), n, heute);
   for (const w of n.replace(/\bmai (am|are|putin|des|multe|mult)\b/g, " ").split(/[^a-z]+/)) { const m = w === "mar" || w === "dec" ? null : monatVon(w); if (m && !(d && d.roh.includes(w))) z.monate.push(m); }
   const jahr = (/\b(20\d{2})\b/.exec(n) || [])[1];
   z.monate = [...new Set(z.monate)].map((m) => (jahr ? `${jahr}-${String(m).padStart(2, "0")}` : naheJahr(m, 15, heute).slice(0, 7)));
   const setzeTag = (iso) => { z.tag = iso; z.woche = wocheAus(montagVon(iso)); z.monat = iso.slice(0, 7); z.genannt = "tag"; };
+  const neu = zeitLuecken(n, heute);   // MA-1 25.12
+  if (neu && neu.monat) { z.monat = neu.monat; z.monate = [neu.monat]; z.genannt = "monat"; return z; }
+  const sp = neu || spanneLesen(n, heute, VORBEI.test(n));   // von wann bis wann : zuerst, sonst blieb von zwei Tagen einer
+  if (sp && sp.tag) { setzeTag(sp.tag); return z; }
+  if (sp && sp.montag) { z.woche = wocheAus(sp.montag); z.monat = sp.montag.slice(0, 7); z.genannt = "woche"; return z; }
+  if (sp && sp.jahr) { z.jahrSpanne = sp; return z; }   // ein Jahr : viele Leser lesen es selbst ; die anderen bekommen es aus zeitraum()
+  if (sp) { setzeTag(sp.von); if (!sp.ab && !sp.seit) z.tag = null; z.genannt = "spanne"; z.spanne = sp; return z; }
   if (RE.naechste.test(n)) { z.woche = wocheAus(berlinTagPlus(z.woche.montag, 7)); z.genannt = "woche"; }
   else if (RE.letzte.test(n)) { z.woche = wocheAus(berlinTagPlus(z.woche.montag, -7)); z.genannt = "woche"; }
   else if (kw != null) { z.woche = wocheAus(kwMontag(kw, jahr ? +jahr : null, heute)); z.genannt = "woche"; }
   else if (RE.diese.test(n)) z.genannt = "woche";
   const fest = d ? null : FEST.find(([re]) => re.test(n.replace(/['’]/g, " "))), setzeSpanne = (von, tage, wort) => { const bis = berlinTagPlus(von, tage - 1); setzeTag(von); z.tag = null; z.genannt = "spanne"; z.spanne = { von, bis, wort: `${wort} (${dmj(von)} ${tage === 2 ? "und" : "bis"} ${dmj(bis)})` }; };
-  if (fest) { const von = naheJahr(fest[1], fest[2], heute); if (fest[3] === 1) setzeTag(von); else setzeSpanne(von, fest[3], fest[3] === 2 ? "Weihnachten" : "Zwischen den Jahren"); }
-  else if (!d && WOCHENENDE.test(n) && !Number.isInteger(g.wochentag)) {
+  // « am Feiertag », « an den Feiertagen » : der nächste gesetzliche Feiertag und die gleich daneben (25. und 26.12.), nicht die ganze Woche. Ein genannter Monat bleibt der Monat.
+  const ft = !d && !fest && !z.monate.length && !z.genannt && /\b(am|an|der|den|die|dem|uber) (nachsten? |kommenden? )?feiertage?n?\b/.test(n) && !/\b(viele|viel|oft|nach|jeder|jeden|alle)\b/.test(n) ? feiertagNah(heute) : null;
+  if (ft) { if (ft.tage === 1) setzeTag(ft.von); else setzeSpanne(ft.von, ft.tage, "Feiertage"); }
+  else if (fest) { const von = naheJahr(fest[1], fest[2], heute); if (fest[3] === 1) setzeTag(von); else setzeSpanne(von, fest[3], fest[3] === 2 ? "Weihnachten" : "Zwischen den Jahren"); }
+  else if (!d && WOCHENENDE.test(n) && !(z.monate.length && !/\b(am|dieses|letztes|nachstes|nachsten|vom) wochenende\b/.test(n)) && !Number.isInteger(g.wochentag)) {
     let sa = berlinTagPlus(z.woche.montag, 5); if (z.genannt !== "woche") { if (/\b(nachste[ns]?|kommende[ns]?|prochain|next)\b/.test(n)) sa = berlinTagPlus(sa, 7); else if (/\b(letzte[ns]?|vergangene[ns]?|dernier|last)\b/.test(n) || (VORBEI.test(n) && sa > heute)) sa = berlinTagPlus(sa, -7); }
     setzeSpanne(sa, 2, "Wochenende");
   } else if (d) setzeTag(d.jahr ? `${d.jahr}-${String(d.monat).padStart(2, "0")}-${String(d.tag).padStart(2, "0")}` : naheJahr(d.monat, d.tag, heute));
   else if (RE.gestern.test(n)) setzeTag(berlinTagPlus(heute, -1));
   else if (relativesDatum(text, jetzt)) setzeTag(relativesDatum(text, jetzt));
+  else if (/\bquartal|\bhalbjahr/.test(n)) {   // « im letzten Quartal » wurde diese Woche, ohne ein Wort (24.12.)
+    const J = +heute.slice(0, 4), M = +heute.slice(5, 7), halb = /\bhalbjahr/.test(n), l = halb ? 6 : 3, wort = (/(\w+) (?:quartal|halbjahr)/.exec(n) || [])[1] || "", nr = { ersten: 1, erstes: 1, zweiten: 2, zweites: 2, dritten: 3, drittes: 3, vierten: 4, viertes: 4 }[wort] || (/^[1-4]$/.test(wort) ? +wort : 0) || Math.ceil(M / l) + (/letzt|vorig|vergangen/.test(wort) ? -1 : /nachst|kommend/.test(wort) ? 1 : 0), tag1 = (q) => new Date(Date.UTC(J, (q - 1) * l, 1, 12)), von = tag1(nr), bis = new Date(tag1(nr + 1) - 864e5);
+    setzeSpanne(von.toISOString().slice(0, 10), Math.round((bis - von) / 864e5) + 1, `${(nr - 1 + 12 / l) % (12 / l) + 1}. ${halb ? "Halbjahr" : "Quartal"} ${von.getUTCFullYear()}`);
+  }
   else if (Number.isInteger(g.wochentag)) {
     // Un jour de la semaine : dans la semaine dite ; sans semaine dite, le prochain (aujourd'hui compris).
     let iso = berlinTagPlus(z.woche.montag, g.wochentag); if (z.genannt !== "woche") { if (VORBEI.test(n)) iso = iso >= heute ? berlinTagPlus(iso, -7) : iso; else if (iso < heute) iso = berlinTagPlus(iso, 7); }   // « Wer hat am Sonntag gearbeitet? » : le dimanche passé
@@ -191,8 +217,6 @@ export function zeitLesen(text, jetzt) {
     else if (z.monate.length) { z.monat = z.monate[0]; z.genannt = "monat"; }
     else if (RE.dieserMonat.test(n)) z.genannt = "monat";
   }
-  const neu = fest && !/\b(?:bis|seit)\b/.test(n) ? null : zeitSpannen(n, z, VORBEI.test(n));   // MA-1 25.12 : « seit Montag », « von … bis … », « bis Ende Januar », « die nächsten 14 Tage »
-  if (neu && neu.monat) { z.monat = neu.monat; z.monate = [neu.monat]; z.genannt = "monat"; } else if (neu && neu.tag) { if (neu.tag !== z.tag) setzeTag(neu.tag); } else if (neu && neu.von) { setzeTag(neu.von); z.tag = null; z.genannt = "spanne"; z.spanne = neu; }
   return z;
 }
 

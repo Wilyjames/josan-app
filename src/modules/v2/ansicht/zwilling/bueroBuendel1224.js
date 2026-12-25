@@ -7,7 +7,7 @@ export function buendeln(zeilen) {
   const m = new Map();
   for (const z of Array.isArray(zeilen) ? zeilen : []) {
     const titel = titelKlar(z.titel), k = JSON.stringify([titel, z.profile, z.anProfil || "", z.grund || ""]), da = m.get(k);
-    if (!da) m.set(k, { ...z, titel, anzahl: 1 }); else { da.anzahl++; if (z.frist && (!da.frist || z.frist < da.frist)) da.frist = z.frist; }
+    if (!da) m.set(k, { ...z, titel, anzahl: 1, dinge: [z] }); else { da.anzahl++; da.dinge.push(z); if (z.frist && (!da.frist || z.frist < da.frist)) da.frist = z.frist; }
   }
   return [...m.values()];
 }

@@ -25,3 +25,6 @@
 [data-anker="kraftstoff.beleg-stellvertretend-kontrolle"] .kf-item-z,
 [data-anker="kraftstoff.beleg-stellvertretend-kontrolle"] .hint[data-teil="datei"],
 [data-anker="kraftstoff.beleg-stellvertretend-kontrolle"] details[data-teil="pruefdetails"]{min-width:0}
+
+/* 25.12.2026 (A4) — LE BOUTON DU CHAMP DATEI : c'était celui du navigateur, petit et gris, au milieu d'un dialogue de la maison. Même portée que plus haut. */
+.modal input[type=file].kf-datei-wahl::file-selector-button{min-height:2.75rem;margin-inline-end:var(--sp-3);padding:0 var(--sp-4);border:1px solid var(--linie);border-radius:var(--sp-2);background:var(--flaeche);color:var(--tinte);font:inherit;font-weight:600;cursor:pointer}

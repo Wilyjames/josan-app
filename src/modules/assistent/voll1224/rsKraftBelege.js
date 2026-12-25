@@ -1,8 +1,9 @@
 // JOSAN HANDELN 16 (A4, 24.12.2026, ordre du Chef : « tout bouton peut être dit ») — les Tankbelege : ablehnen, freigeben, wieder öffnen, als verloren melden, nach dem Kilometerstand fragen, den doppelten entscheiden, aus dem Papierkorb holen.
 // Les mêmes portes et les mêmes gardes que LeitstandBelege.jsx : la pièce se regarde avant, un refus a son motif de la liste, un mois clos refuse. Wily n'envoie rien à Lexoffice, jamais.
 import { anzeigeTag, berlinTag, berlinTagPlus } from "../../../lib/dates.js"; import { txt, klein, nein, maVon, RUECKNAHME } from "../handelnBueroHilfe.js";
-import { holen, frisch, schreiben, recht, GEAENDERT, oeffnen } from "./rsLesen.js"; import { eine, euro } from "./geldHilfe.js"; import { antwortBauen } from "./rechnen.js";
+import { holen, frisch, schreiben, recht, GEAENDERT } from "./rsLesen.js"; import { eine, euro } from "./geldHilfe.js"; import { antwortBauen } from "./rechnen.js";
 
+import { teilIm, hatTeile, teilePlan, teileTueren } from "./rsKraftTeile.js";
 const repo = async () => (await import("../../kraftstoff/repository.js")).kraftstoffRepository;
 const A = "(?:^|[\\s,„\"(])", Z = "(?![\\p{L}])", re = (s) => new RegExp(A + "(?:" + s + ")" + Z, "iu");
 const rein = (s) => txt(s).replace(/[.!]+$/u, "");
@@ -45,10 +46,11 @@ export function betragGesagt(s) {
 
 // ---- les Belege --------------------------------------------------------------------------
 const maName = (a, o) => txt(a.name || a.maName) || txt((maVon(o.welt).find((m) => txt(m.id) === txt(a.maId)) || {}).name) || "ohne Namen";
-const teile = (b) => Array.isArray(b.teile) && b.teile.length > 0;
+const teile = hatTeile;
 async function tageVon(a) { const L = await import("../../kraftstoff/logic.js"); const b = a.beleg || {}; const iso = (v) => { const d = new Date(v || ""); return Number.isFinite(d.getTime()) ? berlinTag(d) : ""; }; return { tag: txt(L.anfrageZeitpunkt(a) || (a.schichtInfo || {}).datum).slice(0, 10) || iso(b.createdAt), alle: [txt(L.anfrageZeitpunkt(a)).slice(0, 10), iso(b.createdAt), iso(b.eingereichtAm), ...((b.ocrTickets || []).map((t) => txt(t && t.datum).slice(0, 10)))].filter(Boolean) }; }
 const betragVon = (b) => (b.belegBetrag != null ? +b.belegBetrag : null);
-const bild = (a) => { const b = a.beleg || {}; return JSON.stringify([b.id || null, b.status || null, b.belegBetrag ?? null, b.ocrBetrag ?? null, b.dateien || [b.dateiId || null], b.kmStand ?? null, (b.teile || []).length, a.status, !!a.belegVerlust]); };
+export const belegBild = (a) => bild(a);
+const bild = (a) => { const b = a.beleg || {}; return JSON.stringify([b.id || null, b.status || null, b.belegBetrag ?? null, b.ocrBetrag ?? null, b.dateien || [b.dateiId || null], b.kmStand ?? null, (b.teile || []).map((t) => [t.status, t.betrag ?? null, t.betragGeprueft ?? null]), a.status, !!a.belegVerlust]); };
 const mitTag = (x) => [x.wer, x.tag ? anzeigeTag(x.tag) : "", x.geld == null ? "ohne Betrag" : euro(x.geld)].filter(Boolean).join(", ");
 /** Les Belege visés, ou ce qui manque pour le savoir. `neu(x)` : la phrase complète d'un bouton. */
 async function finden(o, gilt, { was, leer, neu, mehrere = false }) {
@@ -70,11 +72,18 @@ const keinOffener = (wer, q, p) => { if (!wer) return "Kein Beleg wartet auf ein
 const VIELE = re("alle[ns]?|sämtliche|die\\s+(?:zwei|drei|vier|fünf|\\d+)|belege|quittungen|bons");
 
 export async function belegEntscheidenLesen(o) {
-  const ablehnen = NEIN_WORT.test(rein(kopfVon(o.satz))); const wort = ablehnen ? "Lehn" : "Gib", schluss = ablehnen ? "ab" : "frei"; const grund = ablehnen ? ablehnGrund(o.satz) : null;
+  const { nr, rest } = teilIm(o.satz); if (nr) o = { ...o, satz: rest }; const ablehnen = NEIN_WORT.test(rein(kopfVon(o.satz))); const wort = ablehnen ? "Lehn" : "Gib", schluss = ablehnen ? "ab" : "frei"; const grund = ablehnen ? ablehnGrund(o.satz) : null;
   if (ablehnen) { const B = await import("../../kraftstoff/belegAblehnen.js"); const r = recht(o); if (!B.darfAblehnen(r.profil, r.schreibRechte)) return { halt: "Einen Beleg ablehnen darf nur der Kraftstoff-Manager oder die Leitung." }; if (!B.belegAblehnenAn()) return { halt: "Das Ablehnen von Belegen ist ausgeschaltet." }; }
   const satzFuer = (x, g = grund && (grund.kommentar || grund.grund)) => `${wort} den Beleg von ${x.wer}${x.wann} ${schluss}${g ? `, ${g}` : ""}`;
   const f = await finden(o, wartet, { was: "Welcher Beleg?", leer: keinOffener, neu: satzFuer, mehrere: VIELE.test(kopfVon(o.satz)) || betragGesagt(kopfVon(o.satz)).unter != null }); if (!f.l) return f;
-  const l = f.l; const mitTeilen = l.find((x) => teile(x.b)); if (mitTeilen) return { zeilen: zeilenVon(mitTeilen), offen: [`Der Beleg von ${mitTeilen.wer} besteht aus ${mitTeilen.b.teile.length} Teilen. Jeder Teil wird dort einzeln entschieden.`], schritt: oeffnen("fuel", "Die Tankbelege öffnen") };
+  const l = f.l; const mitTeilen = l.find((x) => teile(x.b)); if (nr && !mitTeilen) return { halt: `Der Beleg von ${l[0].wer} hat keine Teile.`, zeilen: zeilenVon(l[0]) };
+  if (mitTeilen) {
+    const x = mitTeilen; if (l.length > 1) return { halt: `Der Beleg von ${x.wer} hat ${x.b.teile.length} Teile. Den bitte einzeln: Gib den Beleg von ${x.wer} frei`, zeilen: zeilenVon(x) };
+    if (nr && ablehnen && !grund) return { halt: `Warum? Zum Beispiel: Lehn Teil ${nr} vom Beleg von ${x.wer} ab, unleserlich`, zeilen: zeilenVon(x) };
+    const p = await teilePlan({ b: x.b, wer: x.wer, stand: bild(x.a), nr, ablehnen, grund, betrag: f.g.auf ?? null }), z = [...zeilenVon(x), ...p.zeilen, ...(ablehnen && grund ? [["Grund", grund.grund]] : [])];
+    if (p.halt) return { halt: p.halt, zeilen: z, weiter: p.welche ? antwortBauen(p.halt, { mehr: p.zeilen.map(([a1, b1]) => `${a1}: ${b1}`), chips: p.welche.slice(0, 4).map((n) => ({ text: `Teil ${n}`, frage: `Lehn Teil ${n} vom Beleg von ${x.wer}${x.wann} ab${grund ? `, ${grund.kommentar || grund.grund}` : ""}` })) }) : undefined };
+    return { zeilen: z, offen: [...p.offen, ...(p.frag ? ["Nach deinem Ja siehst du den Beleg. Erst danach fragt Wily noch einmal."] : [])], schritt: { ...p.schritt, args: { ...p.schritt.args, ...recht(o) } } };
+  }
   if (l.length > 6) return { halt: `${l.length} Belege warten. Jeder muss angesehen werden. Nenn bitte eine Person oder einen Tag.`, zeilen: l.slice(0, 8).map((x) => [x.wer, mitTag(x)]) };
   if (ablehnen) { const { lohnSperre } = await import("../../kraftstoff/belegAblehnen.js"); for (const x of l) { const zu = lohnSperre(f.q, x.b, x.a.maId); if (zu) return { halt: `${x.wer}: ${zu.text}.`, zeilen: zeilenVon(x) }; } }
   if (ablehnen && !grund) { const x = l[0], G = (await import("../../kraftstoff/belegAblehnen.js")).ABLEHNUNG_GRUENDE; return { halt: `Warum? Ohne Grund lässt sich der Beleg von ${x.wer} nicht ablehnen.`, zeilen: zeilenVon(x), weiter: l.length > 1 ? undefined : antwortBauen(`Warum soll der Beleg von ${x.wer} abgelehnt werden?`, { mehr: [`${x.wer} bekommt den Grund als Nachricht`], chips: G.filter((g) => g !== "Sonstiges").map((g) => ({ text: g.charAt(0).toUpperCase() + g.slice(1), frage: satzFuer(x, g) })) }) }; }
@@ -141,7 +150,7 @@ const KF = { ansichten: ["fuel"], recht: ["kraftstoff"], auftrag: "aufgabe-zuwei
 export const BELEG_GESTEN = Object.freeze([
   { id: "kb_karte", titel: "Tankkarte", ...KF, re: alles, passt: (s, w, k) => !FRAGE.test(s) && (/tankkarte|tanklimit/iu.test(s) || (!!k && k.drole === "kraftstoff" && /(?:^|\s)karten?(?!\p{L})/iu.test(s))) && /sperr|limit|(?:^|\s)(?:gib|teil|weis|ordne|setz|bestell|nimm)\p{L}*(?!\p{L})|zuordnen|zuweisen/iu.test(s), lesen: async () => ({ halt: "Tankkarten führt die App nicht. Es wird nichts gesperrt und nichts geändert. Bitte direkt beim Anbieter der Karte melden." }) },
   { id: "kb_papierkorb", titel: "Tankbeleg wiederherstellen", ...KF, re: alles, passt: (s) => belegSatz(s) && GELOESCHT.test(kopfVon(s)) && (ZURUECK.test(s) || /^(?:bitte\s+)?(?:hol|stell)/iu.test(s)), lesen: papierkorbLesen },
-  { id: "kb_doppelt", titel: "Doppelten Beleg entscheiden", ...KF, re: alles, passt: (s) => belegSatz(s) && DOPPELT.test(kopfVon(s)) && (JA_WORT.test(kopfVon(s)) || NEIN_WORT.test(kopfVon(s)) || /verwerf|verwirf|erlaub/iu.test(kopfVon(s))), lesen: doppeltLesen },
+  { id: "kb_doppelt", titel: "Doppelten Beleg entscheiden", ...KF, re: alles, passt: (s) => belegSatz(s) && !teilIm(s).nr && DOPPELT.test(kopfVon(s)) && (JA_WORT.test(kopfVon(s)) || NEIN_WORT.test(kopfVon(s)) || /verwerf|verwirf|erlaub/iu.test(kopfVon(s))), lesen: doppeltLesen },
   { id: "kb_km", titel: "Nach dem Kilometerstand fragen", ...KF, re: alles, passt: (s) => KM.test(s) && !/\?\s*$/u.test(s) && !/\d{4,}|\d\.\d{3}/u.test(s) && (/^(?:bitte\s+)?(?:frag\p{L}*|hol\p{L}*|forder\p{L}*|besorg\p{L}*)(?!\p{L})/iu.test(s) || /(?:nach|er)fragen$|anfordern$|nachhaken$/iu.test(rein(s))), lesen: kilometerLesen },
   { id: "kb_verlust", titel: "Belegverlust", ...KF, re: alles, passt: (s) => !FRAGE.test(s) && !FREMD.test(kopfVon(s)) && (WEGWORT.test(kopfVon(s)) || (BELEG.test(s) && VERLOREN.test(kopfVon(s)) && !NEIN_WORT.test(kopfVon(s)))), lesen: verlustLesen },
   { id: "kb_wieder", titel: "Beleg wieder öffnen", ...KF, re: alles, passt: (s) => { const k = kopfVon(s); return belegSatz(s) && ((/abgelehnt/iu.test(k) && (ZURUECK.test(k) || WIEDER.test(k))) || (WIEDER.test(k) && /^(?:bitte\s+)?(?:öffne?|mach|prüf)|öffnen|prüfen/iu.test(k)) || /^(?:bitte\s+)?nimm\p{L}*(?!\p{L}).*(?:prüfung|freigabe).*zurück$/iu.test(k)); }, lesen: belegWiederLesen },
@@ -154,6 +163,7 @@ const nachher = async (belegId, status) => { const x = await belegJetzt(belegId)
 /** La pièce d'abord, puis la question ; déjà vue sur ce poste : rien de plus. */
 async function gesehen(b, frag) { const M = await import("../../kraftstoff/belegAnsehen1224.jsx"); if (!M.ungesehen(b).length) return null; if (!frag) return nein("nicht_gesehen", "Sieh dir den Beleg bitte zuerst an."); const r = await M.belegAnsehen({ beleg: b, name: `Tankbeleg ${frag.text}`, frag }); return r.ok ? null : nein(r.code, r.text); }
 export const belegTueren = () => ({
+  ...teileTueren({ belegJetzt, bild, repo }),
   tankbelegAblehnen: async ({ belegId, stand, grund, kommentar, frag, profil: rolle, schreibRechte, von } = {}) => { const x = await belegJetzt(belegId, stand); if (x.zu) return x.zu; const zu = await gesehen(x.b, frag); if (zu) return zu; return schreiben(async () => { await (await repo()).belegAblehnen({ belegId, grund, kommentar, bearbeiter: von, rolle, schreibRechte }); return nachher(belegId, "fehlt"); }); },
   tankbelegFreigeben: async ({ belegId, stand, betrag, frag, profil: rolle, schreibRechte, von } = {}) => { const x = await belegJetzt(belegId, stand); if (x.zu) return x.zu; const zu = await gesehen(x.b, frag); if (zu) return zu; const gleich = +x.b.belegBetrag === betrag, ocr = !gleich && x.b.ocrBetrag != null && +x.b.ocrBetrag === betrag;
     return schreiben(async () => { await (await repo()).belegPruefen({ belegId, ...(gleich ? {} : ocr ? { ocrUebernommen: true } : { betragFinal: betrag }), bearbeiter: von, rolle, schreibRechte }); return nachher(belegId, "geprueft"); }); },

@@ -44,3 +44,11 @@ export function nachtWocheAn() {
   try { return schalterAn(NACHT_WOCHE_SCHALTER) === true; } catch { return false; }
 }
 export function nachtWocheSetzen(an) { wocheForciert = an == null ? null : !!an; }
+
+// Ordre du Chef, 24.12., 23:08 : « des alternatives proposées, un bouton et ça va ». La clé commune de « Der Zwilling löst » (lib/zwilling/loesen/vertrag.js) : AUS, un seul plan, comme hier.
+export const LOEST_SCHALTER = "zwilling:loest_alles_1224";
+let loestForciert = null;
+export function andereAn() { if (loestForciert !== null) return loestForciert; try { return schalterAn(LOEST_SCHALTER) === true; } catch { return false; } }
+export function andereSetzen(an) { loestForciert = an == null ? null : !!an; }
+/** Combien de solutions demander au moteur pour en trouver trois avec un autre nom (il compte aussi les variantes de lit et de trajet). */
+export const WEGE_ZAHL = 12;
