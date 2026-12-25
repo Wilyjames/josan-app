@@ -47,7 +47,7 @@ function kommt(k) {
 /** Ein Fahrzeug fällt aus : wer es hatte, braucht ein anderes. */
 function wagenWeg(k, { unfall = false } = {}) {
   const n = k.person && txt(k.person.name), t = k.von || k.heute;
-  return [...(n ? [S(`Anderes Fahrzeug für ${n}`, t <= berlinTagPlus(k.heute, 1) ? `Gib ${n} ein freies Fahrzeug` : `Gib ${n} ab ${am(t)} ein anderes Fahrzeug`, "fuhrpark")] : []), ...(k.wagen ? [S("Werkstatt-Termin", `Lege einen Werkstatt-Termin für ${k.wagen} am ${am(berlinTagPlus(k.heute, 1))} um 8 Uhr an: Schaden ansehen`, "fuhrpark")] : []), ...(unfall && k.wagen ? [S("Meldung an die Versicherung", `Bereite die Meldung an die Versicherung für ${k.wagen} vor, Panne am ${am(k.heute)}: ${k.titel}`, "fuhrpark")] : [])];
+  return [...(n ? [S(`Anderes Fahrzeug für ${n}`, `Gib ${n} ab ${am(t)} ein anderes Fahrzeug`, "fuhrpark")] : []), ...(k.wagen ? [S("Werkstatt-Termin", `Lege einen Werkstatt-Termin für ${k.wagen} am ${am(berlinTagPlus(k.heute, 1))} um 8 Uhr an: Schaden ansehen`, "fuhrpark")] : []), ...(unfall && k.wagen ? [S("Meldung an die Versicherung", `Bereite die Meldung an die Versicherung für ${k.wagen} vor, Panne am ${am(k.heute)}: ${k.titel}`, "fuhrpark")] : [])];
 }
 const AUFGABE = (k, was, an) => `Weise ${EIGEN[an]} eine Aufgabe zu: ${was}, bis ${am(berlinTagPlus(k.heute, 2))}`;
 /** Der Leistungsnachweis ist da : jetzt die Rechnung. Rechnungen schreibt ihr in Lexoffice ; Wily legt die Arbeit dorthin, wo sie gemacht wird. */
@@ -79,7 +79,7 @@ export function naechste(befehl, { welt = null, jetzt = new Date() } = {}) {
 }
 
 /** Geld nach draußen, Endgültiges : nie mit « Alles machen », nur mit dem eigenen Knopf. */
-/** Eine Karte, die nur einen Schirm öffnet, trennt das Gespräch : sie kommt zuletzt ; « Geprüft: 0 Fahrten » ist kein nächster Schritt. */
+/** Eine Karte, die nur einen Schirm öffnet, und « Geprüft: 0 Fahrten » sind kein nächster Schritt ; der Plan trennt das Gespräch, darum nie mit « Alles machen ». */
 const OEFFNET = (b) => /:vorbereitet$/u.test(txt((b.auftrag || {}).id)), PLAN = (b) => txt(b.titel) === "Im Plan ausführen", LEER = /^Geprüft: 0 /u;
 const EINZELN = /nicht zurücknehmen|endgültig|lexoffice|überweis/iu;
 /**
@@ -97,7 +97,7 @@ export async function folgenLesen(befehl, { welt = null, kontext = null, jetzt =
       let wahl = []; try { wahl = L(await waehlen(b, satz)); } catch { wahl = []; } if (wahl.length) aus.push({ text, satz, befehl: { ...b, wahl }, wirkung: `Du wählst: ${wahl.map((w) => txt(w.text)).join(", ")}`, alle: false }); continue;
     }
     if (!geht(b) || (s.wenn && b.auftrag && satz === s.satz && !s.wenn(b))) continue; const wirkung = L(b.entwurf && b.entwurf.zeilen).filter((z) => Array.isArray(z) && z[1]).slice(0, 3).map((z) => `${z[0]}: ${z[1]}`).join(", ") || L(b.auftrag.vorschau)[0] || "";
-    if (LEER.test(wirkung)) continue; aus.push({ text, satz, befehl: b, wirkung: PLAN(b) ? "öffnet den Plan mit den Besten" : wirkung, plan: PLAN(b), alle: !OEFFNET(b) && !PLAN(b) && !EINZELN.test(JSON.stringify([b.auftrag.vorschau, b.pruefungen])) });
+    if (OEFFNET(b) || LEER.test(wirkung)) continue; aus.push({ text, satz, befehl: b, wirkung: PLAN(b) ? "öffnet den Plan mit den Besten" : wirkung, plan: PLAN(b), alle: !PLAN(b) && !EINZELN.test(JSON.stringify([b.auftrag.vorschau, b.pruefungen])) });
   }
   return aus;
 }
