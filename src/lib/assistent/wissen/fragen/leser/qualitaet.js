@@ -10,6 +10,8 @@ import { entscheidungenFuer, regelkreisLesen } from "../../../../entscheidungen.
 import { hatRecht } from "../../../../rechte.js";
 import { satz, zahlWort, zeitraum, inZeit, istOrt, datum, txt, liste, einmal, plusTage, nichtGelesen, wochenJeBaustelle } from "../werkzeug.js";
 
+import { berlinTag, berlinTagPlus } from "../../../../dates.js";
+
 const ABW = { view: "abweichungen" }, QM = { view: "qmcockpit" }, MAPPE = { view: "auditmappe" };
 /** Eine Ansicht, die jedes Büro-Profil im Menü hat. */
 const BUERO_ANSICHT = ["assistent", "kommunikation", "plan"];
@@ -42,6 +44,9 @@ export function eigene(x, a, id) {
   const eng = x.f.baustelle || x.f.auftrag || x.f.person || x.f.zeit.genannt, haus = eng ? null : imHaus(x, id), leer = !(a.zeilen || []).length;
   return { ...a, kopf: haus && leer ? `Im ganzen Haus: ${haus}. Dich betrifft davon keine.` : `Für dich sichtbar: ${a.kopf}`, grenze: [a.grenze, haus && !leer ? `Im ganzen Haus: ${haus}.` : "", "Du siehst nur Abweichungen, die dich betreffen. Das ganze Register führt das Qualitätsmanagement."].filter(Boolean).join(" ") };
 }
+/** « älter als zwei Wochen », « seit mehr als 10 Tagen » : der Tag, vor dem es erfasst sein muss. S1 25.12 */
+const EINS12 = ["", "ein", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun", "zehn", "elf", "zwölf"];
+const aelterAls = (x) => { const m = /(?:älter\s+als|(?:schon\s+)?(?:seit\s+)?(?:länger|mehr)\s+als|seit\s+über)\s+(\d+|\p{L}+?)(?:e[nrsm]?)?\s+(tag|woche|monat)(?:e?n?)(?!\p{L})/iu.exec(txt(x.f.roh)); const n = m && (Number(m[1]) || EINS12.indexOf(m[1].toLowerCase())); if (!(n > 0)) return null; const tage = n * (/tag/iu.test(m[2]) ? 1 : /woche/iu.test(m[2]) ? 7 : 30); return { vor: berlinTagPlus(berlinTag(x.jetzt), -tage), wort: `${n} ${/tag/iu.test(m[2]) ? (n === 1 ? "Tag" : "Tage") : /woche/iu.test(m[2]) ? (n === 1 ? "Woche" : "Wochen") : n === 1 ? "Monat" : "Monate"}` }; };
 const passt = (x) => (k) => istOrt(x, k.ort) && (!x.f.auftrag || klein(k.ort).includes(klein(x.f.auftrag)));
 export const ungelesen = (titel) => nichtGelesen(titel, "Das Register der Abweichungen konnte gerade nicht gelesen werden. Das ist keine Null.", ABW);
 const wo = (x) => (x.f.baustelle || x.f.auftrag ? ` auf ${x.f.baustelle || x.f.auftrag}` : "");
@@ -72,8 +77,8 @@ export const QUALITAET = {
     titel: "Offene Abweichungen", quelle: "Register der Abweichungen",
     leser(x) {
       const a = register(x); if (!a) return ungelesen("Offene Abweichungen");
-      const z = x.f.zeit.genannt ? zeitraum(x.f) : null, l = a.offen.filter(passt(x)).filter((k) => !z || inZeit(k.erfasstAm, z)).sort(nachSchwere), hoch = l.filter((k) => k.schwere === "hoch").length;
-      const wann = z ? `${z.wort}: ` : "";
+      const alt = aelterAls(x), z = !alt && x.f.zeit.genannt ? zeitraum(x.f) : null, l = a.offen.filter(passt(x)).filter((k) => (alt ? txt(k.erfasstAm).slice(0, 10) < alt.vor : !z || inZeit(k.erfasstAm, z))).sort(nachSchwere), hoch = l.filter((k) => k.schwere === "hoch").length;
+      const wann = alt ? `Älter als ${alt.wort}: ` : z ? `${z.wort}: ` : "";
       if (/\bmeisten\b/iu.test(txt(x.f.roh)) && !x.f.baustelle) {   // S2 25.12 : « Wo gab es die meisten Mängel? » zählt je Baustelle, auch die erledigten
         const auf = new Set(a.offen.map((k) => txt(k.id))), alle = nkSichtbarFuer(liste(x.welt.abweichungen), { drole: x.drole, person: x.person, schreibRechte: (x.kontext && x.kontext.schreibRechte) || null }).filter((k) => !k.geloescht && !k.deletedAt), je = new Map(); for (const k of alle.filter((e) => !z || inZeit(e.erfasstAm, z))) { const n = txt((k.ziel || {}).bezeichnung) || "ohne Baustelle", e = je.get(n) || { n, g: 0, o: 0 }; e.g += 1; if (auf.has(txt(k.id))) e.o += 1; je.set(n, e); }
         const r = [...je.values()].sort((p, q) => q.g - p.g || q.o - p.o || p.n.localeCompare(q.n)), vorn = r.filter((e) => r.length && e.g === r[0].g);

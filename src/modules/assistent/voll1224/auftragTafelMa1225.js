@@ -103,7 +103,7 @@ export const TEAMLEITER_TAFEL = Object.freeze([
   ["fragen", W("vollzählig|komplett|vor\\s+ort|(?:rest|alle)\\s+(?:.*\\s)?da"), W("wir|alle|team|rest|kolonne"), { nie: W(`wer|wann|wie|wo|nicht|material|sachen|${DING}`), wenn: TL((w) => VIEL(w, 9)) }, "Frag die Einsatzleitung: Zur Kenntnis: {alles}"],
   ["aufgabe", W(KAPUTT + "|schlecht|kratzer|beule|zieht"), W(AUTO), { nie: W(RUHIG), wenn: TL() }, AUFGABE("dem Fuhrpark")],
   ["aufgabe", W("abweichung|mangel|ausgefallen|offen|fehlt|steht|umgefallen|dunkel|" + KAPUTT), W(PLATZ + "|mangel|abweichung"), { nie: W(RUHIG + "|schließ\\p{L}*|lösch\\p{L}*|mann|leute"), wenn: TL((w) => !w.wer) }, AUFGABE("dem Qualitätsmanagement")],
-  ["aufgabe", W(`${KAPUTT}|nicht|kein\\p{L}*|fehl(?:t|en)|brauch\\p{L}*|bestell\\p{L}*`), W(DING), { nie: W(RUHIG + "|schein"), wenn: TL((w) => !w.wer) }, AUFGABE("der Materialwirtschaft")],
+  ["aufgabe", W(`${KAPUTT}|nicht|kein\\p{L}*|fehl(?:t|en)|brauch\\p{L}*|bestell\\p{L}*`), W(DING), { nie: W(RUHIG + "|schein"), wenn: TL((w) => !/^fehl(?:t|en)\s.*\s(?:für|am)\s+\S+$/iu.test(w.k || "") && !w.wer) }, AUFGABE("der Materialwirtschaft")],
 ]);
 const STELLEN = [[/verwaltung|büro/iu, "der Verwaltung"], [/fuhrpark/iu, "dem Fuhrpark"], [/material|lager/iu, "der Materialwirtschaft"], [/qualität|\bqm/iu, "dem Qualitätsmanagement"], [/lohn/iu, "der Lohnbuchhaltung"], [/einsatz|dispo/iu, "der Einsatzleitung"]];
 const WORT_ZAHL = "ein(?:e[rnms]?)?|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|zwölf|vierzehn", zahl = (t) => (/^\d/u.test(t) ? Number(t) : /^ein/iu.test(t) ? 1 : zahlwort(t) || 0);

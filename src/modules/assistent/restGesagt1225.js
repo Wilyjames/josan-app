@@ -15,7 +15,7 @@ const ARTEN = [
   [/^(?:genehmig|freigeb|bestätig)\p{L}*\s|^gib\s.*\sfrei$/iu, /genehm|freig|frei\s?geben|bestätig/iu], [/^lehn\p{L}*\s.*\sab$|^den\s.*\slehn\p{L}*\s+ab$/iu, /ablehn|abgelehnt|lehn/iu],
 ];
 /** « meld das », « sag einfach ja » : gehört zum Satz davor. */
-const LEER = /^\p{L}+\s+(?:das|es|einfach\s+ja|ja|bitte)$/iu, WEM = /\s(?:de[mnr]|die|an)\s+(?:de[mnr]\s+|die\s+)?(vermieter|verleiher|kunden?|fahrer|werkstatt|lager|versicherung|lohnb\p{L}*|einsatzl\p{L}*)(?!\p{L})/iu;
+const LEER = /^\p{L}+\s+(?:das|es|einfach\s+ja|ja|bitte)$|^(?:leg|schreib|trag|halt|notier|nimm)\p{L}*\s+(?:das|es|den|die|ihn|sie)\s+(?:bitte\s+|mal\s+|da\s+)*(?:als\s+\p{L}+\s+)?(?:ab|rein|ein|auf|fest)$/iu, WEM = /\s(?:de[mnr]|die|an)\s+(?:de[mnr]\s+|die\s+)?(vermieter|verleiher|kunden?|fahrer|werkstatt|lager|versicherung|lohnb\p{L}*|einsatzl\p{L}*)(?!\p{L})/iu;
 const SCHNITT = /\s*[,.;]?\s+(?:und|ond|un|unn|dann|danach|außerdem|anschließend)\s+(?:dann\s+|danach\s+|gleich\s+|noch\s+)?|\s*[,;.]\s+/giu;
 /** Ab hier spricht der Text einer Nachricht : was danach kommt, gehört hinein. */
 const TEXT_DAVOR = /^(?:bitte\s+)?(?:schreib|schick|sag|teil|informier|frag|erinner|weis|richt)\p{L}*\s.*(?:\bsoll\p{L}*\b|\bdass?\b|\bmüssen\b|\bmuss\b|\bob\b|:)/iu, SAGTS_SCHON = /nicht (?:sicher )?verstanden|als Auftrag verstanden|nicht sicher|noch gefragt|kenne ich nicht/iu;

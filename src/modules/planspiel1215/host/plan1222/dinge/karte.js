@@ -80,7 +80,7 @@ export function artenLeiste(graph, { licht = null } = {}) {
 /** Les objets d'une sorte, les plus graves d'abord ; `max` borne la liste, `mehr` dit le reste. */
 export function artListe(graph, art, { max = 40, suche = "" } = {}) {
   const q = txt(suche).toLowerCase();
-  const l = dingeDerArt(graph, art).filter((d) => !d.roh.nurOrt && !d.roh.ohneProjekt && (!q || d.name.toLowerCase().includes(q)))
+  const l = dingeDerArt(graph, art).filter((d) => !d.roh.nurOrt && !d.roh.ohneProjekt && (!q || String(d.name || "").toLowerCase().includes(q)))
     .map((d) => ({ id: d.id, name: d.name, zustand: d.zustand, wort: ZUSTAND[d.zustand].wort, grund: d.gruende.length ? d.gruende[0].text : null, schichten: d.art === "schicht" ? 1 : nachbarnVon(graph, d.id).filter((x) => x.startsWith("schicht:")).length }))
     .sort((a, b) => rang(b.zustand) - rang(a.zustand) || b.schichten - a.schichten || a.name.localeCompare(b.name, "de") || cmp(a.id, b.id));
   return { art, label: ART[art] ? ART[art].viele : "", eintraege: l.slice(0, max), mehr: Math.max(0, l.length - max), gesamt: l.length };

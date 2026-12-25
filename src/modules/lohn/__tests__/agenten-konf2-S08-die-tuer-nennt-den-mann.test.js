@@ -122,7 +122,7 @@ describe("S08 · KONF2 ① — la porte du Prüfassistent nomme l'homme", () => 
     // `q` est la seule porte de filtrage de la table : la prefiltration est
     // donc VISIBLE dans le champ et l'operateur peut l'effacer.
     expect(APP).toContain('<input className="inp search" value={q}');
-    expect(APP).toContain("sd.mitarbeiter.filter(m=>!q||m.name.toLowerCase().includes(q.toLowerCase()))");
+    expect(APP).toContain('sd.mitarbeiter.filter(m=>!q||String((m&&m.name)||"").toLowerCase().includes(q.toLowerCase()))');
   });
 });
 

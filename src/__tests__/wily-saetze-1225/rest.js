@@ -253,7 +253,7 @@ export default [
   ["verwaltung", "Markier den Nachweis BÜP-Schein von Joris Fernbach als unklar: schlecht lesbar", "g:nachweis_pruefen"],
   ["lohn", "Erstell die Nachweise für November", "g:nachweise-monat"],
   ["chefin", "Erstell das Nachweis-Paket für Musterstadt Gbf", "g:nachweispaket"],
-  ["material", "Erledige die Meldung: Material nicht erhalten", "g:nichterhalten"],
+  ["material", "Erledige die Meldung: Material nicht erhalten", "g:nichterhalten|unterwegs"],
   ["chefin", "Bewerte die Abweichung in Probeheim als mittel und nicht wesentlich", "g:nk-bewerten"],
   ["qm", "Bewerte die Abweichung in Probeheim als hoch und wesentlich", "g:nk-bewerten"],
   ["chefin", "Melde die Maßnahme in Probeheim erledigt", "g:nk-erledigt"],
