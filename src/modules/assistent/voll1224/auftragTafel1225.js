@@ -42,7 +42,7 @@ export const TAFEL = Object.freeze([
   ["ist-aendern", T.ANDERS, W("(?:schicht)?ende|feierabend|schluss|bis"), { zurueck: true, vorbei: true, nie: W("aufgabe|vertrag|urlaub|krank|miete|unterkunft|abfahrt|treffpunkt|termin") }, "Korrigiere die Arbeitszeit von {wer} am {tag}: bis {uhrEnde} Uhr"],
   ["ist-aendern", T.ANDERS, W(ABEND), { zurueck: true, vorbei: true, nie: W("soll-?\\p{L}*|bürostunden|wochenstunden|überstunden|konto|pausen?") }, "Korrigiere die Arbeitszeit von {wer} am {tag}: {std} Stunden", "Korrigiere die Arbeitszeit von {wer} am {tag}: {zahl} Stunden"],
   ["lohn-monat-auf", T.AUF, W("lohn\\p{L}*|monat|abrechnung\\p{L}*"), { wenn: (w) => /\böffne|\baufmach|\bmach\b.*\bauf\b/u.test(w.k) }, "Öffne den {monat} wieder[: {grund}]"],
-  ["lohn-freigeben", T.JA, W("lohn\\p{L}*|löhne|abrechnung\\p{L}*"), { nie: W("vorschuss|abschlie\\p{L}*|klärung\\p{L}*|bei\\s+denen|außer|wurden?|nicht") }, "Gib die Lohnabrechnung von {wer} frei", "Gib alle Löhne im {monat} frei"],
+  ["lohn-freigeben", T.JA, W("lohn\\p{L}*|löhne|abrechnung\\p{L}*"), { nie: W("vorschuss|abschlie\\p{L}*|klärung\\p{L}*|bei\\s+denen|außer|wurden?|nicht") }, "Gib die Lohnabrechnung von {wer}[ im {monat}] frei", "Gib alle Löhne im {monat} frei"],
   ["monat-abschluss", T.FERTIG, W("lohn\\p{L}*|löhne|monat|abrechnung\\p{L}*"), { wenn: (w) => !w.wer }, "Schließ den {monat}"],
   ["lohnabrechnung-da", W("schick\\p{L}*|send\\p{L}*"), W("lohn(?:abrechnung|zettel|schein)\\p{L}*"), {}, "Schick {wer} die Lohnabrechnung[ für {monat}]"],
   // Fuhrpark : das Auto vor der Person

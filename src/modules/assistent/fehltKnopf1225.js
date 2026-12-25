@@ -126,7 +126,7 @@ async function angabeSatz(q, befehl, satz, { lies } = {}) {
   for (const f of [...new Set([...formen0(r), ...(geld === r ? [] : formen0(geld))])].slice(0, 28)) {
     const n = await lies(f).catch(() => null); if (!n || n.antwort || txt(n.titel) !== txt(befehl.titel)) continue;
     const da = new Set(worteVon(zeilenVon(n).map((z) => z.join(" ")).join(" "))), teil = m.size ? [...m].filter((w) => da.has(w)).length / m.size : 0, plus = wissen(n) - wissen(befehl), fertig = !zu(n);
-    if (!(teil > 0 || plus > 0) || (!fertig && plus <= 0 && haltText(n) === halt)) continue;
+    if (!(teil > 0 || plus > 0) || (!fertig && plus <= 0 && haltText(n) === halt && !(teil === 1 && JSON.stringify(zeilenVon(n)) !== JSON.stringify(zeilenVon(befehl))))) continue;
     const p = (fertig ? 10 : 0) + 3 * Math.max(0, plus) + 2 * teil; if (p > wert) { wert = p; best = f; } if (fertig && teil === 1) break;
   }
   return best;
@@ -141,9 +141,12 @@ export async function wertAufKarte(befehl, satz, wert, { lies, welt = null, anga
   if (!befehl || !befehl.blockiert || befehl.antwort || (befehl.buero && befehl.buero.fremd) || typeof lies !== "function" || !istWert(wert) || keineAdresse(befehl, wert)) return null;
   const w = txt(wert).replace(/[.!\s]+$/u, ""), k = klein(w), knopf = (befehl.wahl || []).filter((x) => klein(x.text) === k || (k.length > 3 && klein(x.text).startsWith(k))); if (knopf.length === 1) return knopf[0].frage;
   const h = haltText(befehl), art = fehlArt(h) || "liste", ort = ((woerterDerWelt(welt) || {}).baustellen || []).map((x) => txt(x && x.name !== undefined ? x.name : x)).filter((x) => k.length > 3 && klein(x).startsWith(k)), voll = ort.length === 1 ? ort[0] : w;
-  const vor = /^(?:am|ab|vom|von|in|im|nach|für|auf|mit|bis|heute|morgen|gestern|übermorgen)(?![\p{L}])/iu.test(voll) ? ["", ": "] : [...new Set([...FORM[art], ...FORM.liste])]; let halb = null;
-  for (const v of vor) { const s = (v === ": " ? `${txt(satz).replace(/[\s.!?:]+$/u, "")}: ${voll}` : hinein(satz, `${v}${voll}`)); let r; try { const neu = await lies(s); r = weiter(befehl, neu, art); if (!r && neu && !neu.antwort && txt(neu.titel) === txt(befehl.titel) && wissen(neu) > wissen(befehl)) r = 1; } catch { r = 0; } if (r === 2) return s; if (r === 1 && !halb) halb = s; }
-  return halb;
+  // A5 25.12 : « Lohn freigeben », dann « dezember » : dieselbe Karte für den Dezember, auch wenn sie dort noch etwas aufhält
+  const zeitwert = REIN.test(w) || new RegExp(`^(?:im |für |für den )?(?:${MONATE.join("|")})(?: \\d{4})?$`, "iu").test(w), gesamt = (b) => klein(JSON.stringify([zeilenVon(b), haltText(b)]));
+  const vor = /^(?:am|ab|vom|von|in|im|nach|für|auf|mit|bis|heute|morgen|gestern|übermorgen)(?![\p{L}])/iu.test(voll) ? ["", ": "].slice(0, zeitwert ? 1 : 2) : [...new Set([...FORM[art], ...FORM.liste])].filter((v) => !zeitwert || v !== ": "); let halb = null, anders = null;
+  const kl = zeitwert ? /^([^:]*\S)\s+(frei|ein|an|ab|zu|vor|aus|raus|fest|um)[\s.!]*$/iu.exec(txt(satz)) : null, reihe = vor.flatMap((v) => (v === ": " ? [`${txt(satz).replace(/[\s.!?:]+$/u, "")}: ${voll}`] : [hinein(satz, `${v}${voll}`), ...(kl ? [`${kl[1]} ${v}${voll} ${kl[2]}`] : [])]));   // « Gib den Lohn von Gesa im Dezember frei » : der Wert vor dem letzten Wort
+  for (const s of reihe) { let r, neuBild = false; try { const neu = await lies(s); neuBild = !!neu && !neu.antwort && txt(neu.titel) === txt(befehl.titel) && gesamt(neu) !== gesamt(befehl); r = weiter(befehl, neu, art); if (!r && neu && !neu.antwort && txt(neu.titel) === txt(befehl.titel) && wissen(neu) > wissen(befehl)) r = 1; } catch { r = 0; } if (r === 2) return s; if (r === 1 && !halb) halb = s; if (!r && !anders && zeitwert && neuBild) anders = s; }
+  return halb || anders;
 }
 const TAGWERT = "(?:heute|morgen|übermorgen|gestern|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|\\d{1,2}\\.\\d{1,2}\\.(?:\\d{2,4})?)", REIN = new RegExp(`^(?:(?:in |für |die )*(?:kw|kalenderwoche) ?\\d{1,2}|(?:am |ab |bis |für |erst )*${TAGWERT}|(?:um |ab )?\\d{1,2}(?::\\d{2}| uhr(?: \\d{2})?)|\\d+(?:[.,]\\d+)? ?(?:€|euro|stück))$`, "iu");
 /** Die Karte ist fertig und wartet auf das Ja ; die Person sagt noch « KW 52 » oder « am Dienstag » : das meint diese Karte, nie eine ältere Frage. Steht es schon darauf, kommt dieselbe Karte wieder. */

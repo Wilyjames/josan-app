@@ -73,4 +73,10 @@ describe("fehltKnopf1225", () => {
     expect(await wertAufKarte(fertig(52), satz, "KW 52", { lies })).toBe(`${satz} in KW 52`); expect(await wertAufKarte(fertig(52), satz, "KW 51", { lies })).toBe(`${satz} in KW 51`);
     expect(await wertAufKarte(fertig(52), satz, "KW 51", { lies: taub })).toBe(null); expect(await wertAufKarte(fertig(52), satz, "Enno Sandmark", { lies })).toBe(null); expect(await wertAufKarte(fertig(52), satz, "wetter morgen", { lies })).toBe(null);
   });
+  it("ein Tag oder Monat macht dieselbe Karte neu, auch wenn sie noch etwas aufhält ; der Wert steht vor dem letzten Wort", async () => {
+    const lohn = (m) => ({ titel: "Lohn freigeben", blockiert: true, auftrag: null, entwurf: { zeilen: [["Monat", m]] }, pruefungen: [{ art: "halt", stand: "verweigert", text: "Nicht freigegeben. Gesa Platzhalter: Schicht ohne Stundensatz (16×)" }] });
+    const lies = async (s) => (/frei$/u.test(s) ? lohn(/dezember/iu.test(s) ? "Dezember 2026" : "November 2026") : null);
+    expect(await wertAufKarte(lohn("November 2026"), "Gib den Lohn von Gesa Platzhalter frei", "dezember", { lies })).toMatch(/dezember frei$/u);
+    expect(await wertAufKarte(lohn("November 2026"), "Gib den Lohn von Gesa Platzhalter frei", "blau", { lies })).toBe(null);
+  });
 });

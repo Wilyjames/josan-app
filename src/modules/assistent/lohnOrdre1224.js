@@ -31,7 +31,7 @@ const REGELN = [
   // Arbeitszeit und Pause
   ({ s, p, jetzt }) => { if (!p) return null; const Z = zeitIm(s), tag = tagVorbei(s, jetzt); if (!tag || (Z.pause == null && Z.netto == null && Z.von == null) || !/(?:^|[^\p{L}])(?:änder\S*|korrigier\S*|berichtig\S*|falsch|nicht|statt|sondern|eintragen|trag|setz\S*)\b/iu.test(s) || /(?:^|[^\p{L}])(?:fahrt|abfahrt|treffpunkt|urlaub|überstunden|vorschuss|plan)\b/iu.test(s)) return null; return Z.pause != null ? `Ändere die Pause von ${p} am ${de(tag)}: ${Z.pause ? `${Z.pause} Minuten` : "keine Pause"}` : `Korrigiere die Arbeitszeit von ${p} am ${de(tag)}: ${Z.von ? `von ${Z.von} bis ${Z.bis} Uhr` : `${String(Z.netto / 60).replace(".", ",")} Stunden`}`; },
   // Die Abrechnung noch einmal
-  ({ s, p }) => { if (!p || !/^(?:bitte\s+)?(?:schick|send|gib|verschick)\S*\b.*\p{L}*(?:abrechnung|lohnzettel)\b/iu.test(s)) return null; const m = MONATE.find((w) => new RegExp(`(?:^|\\s)${w}`, "iu").test(s)); return `Schick ${p} die Lohnabrechnung${m ? ` für ${gross(m)}` : ""}`; },
+  ({ s, p }) => { if (!p || /\bfrei(?:geben)?[\s.!]*$/iu.test(s) || !/^(?:bitte\s+)?(?:schick|send|gib|verschick)\S*\b.*\p{L}*(?:abrechnung|lohnzettel)\b/iu.test(s)) return null; const m = MONATE.find((w) => new RegExp(`(?:^|\\s)${w}`, "iu").test(s)); return `Schick ${p} die Lohnabrechnung${m ? ` für ${gross(m)}` : ""}`; },
   // Fehlende Ist-Zeiten anmahnen
   ({ s, p }) => (!p && /^(?:bitte\s+)?(?:erinner|mahn|schreib|informier)\S*\s+(?:bitte\s+)?(?:alle\S*|jeden|die\s+leute|diejenigen)\b/iu.test(s) && /\b(?:stunden|ist-?zeiten|stundenzettel|zeiten)\b/iu.test(s) && /\b(?:keine|nicht|fehl\S*|noch)\b/iu.test(s) ? "Fordere die fehlenden Ist-Zeiten an" : null),
   // Überstunden in den nächsten Monat
