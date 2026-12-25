@@ -20,7 +20,11 @@ export const knopfHost = () => host;
 const TANK = { tab: "tank", tippe: ['.maapp [data-a="tf"][data-v="tank"].warn', '[data-a="belegFoto"]'] };
 export const NACHWEIS_ZIEL = { tab: "profil", anker: "#pf-nachw" };
 const UNTERSCHRIFT = { tab: "heute", tippe: ['.mx-zu-i.unterschreiben [data-anker="sakra-mappe-zu-oeffnen"]'] };
-const LN = { tippe: ['[data-testid="mc-ln-nachweis"] [data-anker="mitarbeiter-ln"]', '[data-a="lnDatei"]'] };
+/* Le jour que la ligne nomme : sa fiche ouverte, ou sa carte (une Schicht passée sans Zusage n'a pas cette partie dans la fiche). Jamais la première carte de la page : la photo du mercredi allait au lundi.
+   Sans jour connu (cloche), on ouvre le formulaire, la personne voit le jour avant de choisir le fichier. */
+const LN_KNOPF = '[data-anker="mitarbeiter-ln"]', LN_BLATT = `.mx-sd-r[data-testid="mc-ln-nachweis"] ${LN_KNOPF}`;
+const LN = { tippe: [LN_BLATT, '[data-a="lnDatei"]'], glocke: { tippe: [`[data-testid="mc-ln-nachweis"] ${LN_KNOPF}`] } };
+const lnSprung = (bezug) => (bezug && bezug.ln ? { tippe: [`${LN_BLATT}, [data-ln="${String(bezug.ln).replace(/["\\]/g, "")}"] ${LN_KNOPF}`, '[data-a="lnDatei"]'] } : LN);
 
 /** Sujet → { wort, viele?, tun?, sprung? }. */
 export const KNOEPFE = Object.freeze({
@@ -58,7 +62,7 @@ export function knopfFuer(z, { nurLesen = false, an = maKnoepfeAn() } = {}) {
   if (!k) return z.tuer ? { thema, wort: z.knopf || "Aufgabe öffnen", tuer: z.tuer } : null;
   if (thema === "ist" && /neu erfassen/.test(z.verb || "")) return z.tuer ? { thema, wort: "Zeiten neu eintragen", tuer: z.tuer } : null;   // refusée par le bureau : « wie geplant » serait refusé encore
   if (!k.tun && !k.sprung && !z.tuer) return null;
-  return { thema, wort: k.viele && /^Schichten\b/.test(z.verb || "") ? (z.anzahl > 1 ? k.viele.replace("Alle", `Alle ${z.anzahl}`) : k.viele) : k.wort, tun: k.tun || null, ...(k.foto ? { foto: true } : {}), sprung: k.sprung || null, nachTuer: !!k.nachTuer, tuer: z.tuer || null, zahl: Number(z.anzahl || z.zahl) || 0, schicht: schichtVon(z.id), bezug: z.bezug || null };
+  return { thema, wort: k.viele && /^Schichten\b/.test(z.verb || "") ? (z.anzahl > 1 ? k.viele.replace("Alle", `Alle ${z.anzahl}`) : k.viele) : k.wort, tun: k.tun || null, ...(k.foto ? { foto: true } : {}), sprung: thema === "ln" ? lnSprung(z.bezug) : k.sprung || null, nachTuer: !!k.nachTuer, tuer: z.tuer || null, zahl: Number(z.anzahl || z.zahl) || 0, schicht: schichtVon(z.id), bezug: z.bezug || null };
 }
 
 /** La demande du bureau (Anforderung) et sa cloche → le même sujet que la ligne de Heute. */
@@ -67,7 +71,7 @@ const TYP = { schicht_bestaetigen: "bestaetigen", schicht_bestaetigung: "bestaet
 export const themaVonTyp = (typ) => TYP[String(typ || "")] || null;
 export function knopfFuerTyp(typ, { tuer = null, nurLesen = false, an = maKnoepfeAn() } = {}) {
   const thema = themaVonTyp(typ); if (!an || nurLesen) return null; if (!thema) return tuer ? { thema: null, wort: "Aufgabe öffnen", tuer } : null; const k = KNOEPFE[thema];
-  return k.tun || k.sprung || tuer ? { thema, wort: k.wort, tun: k.tun || null, sprung: k.sprung || null, nachTuer: !!k.nachTuer, tuer, schicht: null, bezug: null } : null;
+  return k.tun || k.sprung || tuer ? { thema, wort: k.wort, tun: k.tun || null, sprung: (k.sprung && k.sprung.glocke) || k.sprung || null, nachTuer: !!k.nachTuer, tuer, schicht: null, bezug: null } : null;
 }
 
 /** L'endroit exact : l'onglet, puis chaque élément touché dès qu'il paraît. Rien de trouvé : on reste sur l'écran ouvert. Un geste de la personne arrête tout. */
@@ -87,4 +91,4 @@ export function springen(sprung, { doc = typeof document !== "undefined" ? docum
   });
 }
 /** Le rappel du bureau touché dans la cloche : le même endroit que le bouton. AUS ou sans sujet : rien (la cloche d'hier). */
-export function glockeSpringen(n) { if (!maKnoepfeAn()) return; const t = n && themaVonTyp(n.typ), k = t && KNOEPFE[t]; if (k && k.sprung) springen(k.sprung); }
+export function glockeSpringen(n) { if (!maKnoepfeAn()) return; const t = n && themaVonTyp(n.typ), k = t && KNOEPFE[t]; if (k && k.sprung) springen(k.sprung.glocke || k.sprung); }
