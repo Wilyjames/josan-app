@@ -12,3 +12,15 @@ export const laeuftHier = (k) => LAEUFT.has(k);
 /** « Ja » zu Wily drückt einen Knopf ohne Klick, ein einziges Mal je Stelle, Lösung und `nr` (jedes neue « Ja » hat seine) : true nur beim ersten Fragen. */
 export function einmalDruecken(k, id, nr = "") { const x = `${k}¦${id}¦${nr}`; if (GEDRUECKT.has(x)) return false; GEDRUECKT.add(x); return true; }
 export const erledigtLeer = () => { DA.clear(); GEDRUECKT.clear(); LAEUFT.clear(); };
+
+// ---------- der Beweis (ZWILLING-SMART-3, 25.12. ; lib/zwilling/loesen/beweis.js) : er gehört zum Druck, nicht zur Zeichnung, und läuft weiter, wenn die Zeile verschwindet ----------
+const LAUF = new Map();
+/** Nach einem Druck mit `nachlesen` (Schlüssel an) : die Quelle nachlesen und den Stand an die Stelle legen. Ohne `nachlesen` oder ohne Leser : nichts, die Stelle bleibt wie gestern. */
+export async function beweisLegen(k, r, melden = () => {}) {
+  beweisWeg(k); if (!r || !r.nachlesen) return; const zeichen = {}; LAUF.set(k, zeichen);
+  try { const B = await import("../../lib/zwilling/loesen/beweis-lauf.js"), l = await B.beweisStarten(r.nachlesen, (b) => { const da = DA.get(k); if (!da || LAUF.get(k) !== zeichen) return; erledigtLegen(k, { ...da, beweis: b }); if (b.stand !== "liest") melden(b); }); if (LAUF.get(k) !== zeichen) { if (l) l.aus(); return; } if (l) zeichen.l = l; else LAUF.delete(k); } catch (e) { LAUF.delete(k); console.warn("[beweis]", e && e.message); }
+}
+export function beweisWeg(k) { const x = LAUF.get(k); LAUF.delete(k); if (x && x.l) x.l.aus(); }
+export const beweisNeu = (k) => { const x = LAUF.get(k); return x && x.l ? x.l.neu() : undefined; };
+/** Was gerade wieder offen ist : { [ding.id]: Satz } — die Liste stellt es nach oben. */
+export function wiederOffen() { const aus = {}; for (const x of DA.values()) if (x && x.beweis && x.beweis.stand === "offen") for (const [id] of x.beweis.offen) aus[id] = x.beweis.satz; return aus; }

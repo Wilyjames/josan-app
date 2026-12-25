@@ -6,7 +6,8 @@ import fs from "node:fs"; import path from "node:path"; import process from "nod
 import { rolldown } from "rolldown";
 const RACINE = fileURLToPath(new URL("..", import.meta.url)), DOSSIER = path.join(RACINE, "supabase/functions/zwilling-ersatz");
 export const ZIEL = path.join(DOSSIER, "rechner.gen.js");
-const VIDE = "\0zwilling-ersatz:vide";
+const VIDE = "\0zwilling-ersatz:vide", KETTE = /src\/lib\/ketten\/[^/]+\.js$/;
+const SPEICHER = new Set(["src/lib/storage.js", "src/data/queryClient.js", "src/lib/verlauf.js", "src/data/backendFlag.js", "src/data/repositories/planung.js", "src/modules/abwesenheit/repository.js", "src/modules/einsatzsteuerung/planSenden.js"]);
 /** Les réglages de construction de l'app (build-schalter.json) : le serveur compte avec les mêmes que l'écran. */
 const BAU = Object.fromEntries(Object.entries(JSON.parse(fs.readFileSync(path.join(RACINE, "build-schalter.json"), "utf8"))).filter(([k]) => k.startsWith("VITE_")));
 export async function buendel() {
@@ -14,10 +15,11 @@ export async function buendel() {
     plugins: [{ name: "zwilling-ersatz", resolveId(id, von) {
       if (id === VIDE) return id;
       const voll = id.startsWith(".") && von ? path.resolve(path.dirname(von), id) : id, rel = path.relative(RACINE, voll).split(path.sep).join("/");
+      if (rel === "src/lib/verlauf.js" || (SPEICHER.has(rel) && von && KETTE.test(von))) return path.join(DOSSIER, "speicher.js");   // la chaîne « Ersatz » : un magasin en mémoire, rien ne part
       if (rel === "src/lib/storage.js" || rel === "src/supabase.js" || rel === "src/data/queryClient.js"
         || (!id.startsWith(".") && !path.isAbsolute(id)) || /\.(jsx|css|png|svg)(\?|$)/.test(id) || /\?/.test(id)) return VIDE;
       return null;
-    }, resolveDynamicImport() { return VIDE; }, load(id) { return id === VIDE ? "export default undefined;" : null; } }],
+    }, resolveDynamicImport(id, von) { const rel = typeof id === "string" && von ? path.relative(RACINE, path.resolve(path.dirname(von), id)).split(path.sep).join("/") : ""; return von && KETTE.test(von) && SPEICHER.has(rel) ? path.join(DOSSIER, "speicher.js") : VIDE; }, load(id) { return id === VIDE ? "export default undefined;" : null; } }],
     transform: { define: { "import.meta.env": `(${JSON.stringify(BAU)})` } } });
   const { output } = await b.generate({ format: "esm", codeSplitting: false, minify: { compress: true, mangle: true, codegen: true }, comments: false });
   await b.close();
