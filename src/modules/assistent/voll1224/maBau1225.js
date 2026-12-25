@@ -4,7 +4,7 @@
 //  maMeint1225.js ruft das zuerst. Ein Zug im Gleis geht vor allem anderen.
 // ============================================================
 const TAG = "(?:heute|morgen|übermorgen|(?:am\\s+)?(?:nächsten\\s+)?(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)|(?:am\\s+)?wochenende|nächste\\s+woche)";
-const GEBAUT = new Map(), R = (t) => { let r = GEBAUT.get(t); if (!r) { r = new RegExp(t.replace(/\\b\(\?:/gu, "(?:\\b|\\B(?=[äöüÄÖÜ]))(?:"), "iu"); if (GEBAUT.size < 400) GEBAUT.set(t, r); } return r; }, gross = (s) => `${s.slice(0, 1).toUpperCase()}${s.slice(1)}`;
+const GEBAUT = new Map(), R = (t) => { let r = GEBAUT.get(t); if (!r) { r = new RegExp(t, "iu"); if (GEBAUT.size < 400) GEBAUT.set(t, r); } return r; }, gross = (s) => `${s.slice(0, 1).toUpperCase()}${s.slice(1)}`;
 const wann = (t) => { const m = R(`(?:^|\\s)(${TAG})(?![\\p{L}])`).exec(t); return !m ? "" : /^(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|wochenende)$/iu.test(m[1]) ? `am ${gross(m[1].toLowerCase())}` : m[1].toLowerCase().replace(/\p{L}+tag$/u, gross).replace("wochenende", "Wochenende"); };
 const chip = (text, frage = text) => ({ text, frage });
 
@@ -56,7 +56,7 @@ export function bauSatz(t, voll = t) {
   if (hat("\\b(?:handy|telefon|geldbeutel|portemonnaie|rucksack|tasche)\\b.*\\b(?:geklaut|gestohlen|verloren|weg)$") && !hat("\\b(?:diensthandy|funkgerät)\\b")) return satz(`Mein Anliegen: ${gross(t)}`);
   if (hat("^(?:mein\\s+)?(?:handy|telefon)\\s+(?:ist\\s+)?(?:kaputt|hin|defekt)$")) return dieDispo("Mein Handy ist kaputt");
   if (hat("^(?:die\\s+)?app\\s+(?:zeigt|lädt|macht|hängt|stürzt)\\b") || hat("^(?:das\\s+)?(?:foto|bild|dokument)\\s+(?:lädt|geht)\\s+nicht(?:\\s+hoch)?$")) return satz(`Mein Anliegen: ${gross(t)}`);
-  if ((m = R("^(?:ich\\s+)?(?:bin\\s+)?krank\\s+bis\\s+(?:zum\\s+)?([\\p{L}\\d.]+)(?:[\\s,]+(?:und\\s+)?(?:schreib\\p{L}*|sag\\p{L}*)\\b.*\\bfahrer\\b.*)$").exec(t))) return { kopf: "Das sind zwei Dinge. Tippe sie nacheinander an.", frage: null, chips: [chip(`Krank bis ${gross(m[1])}`, `Ich bin krank bis ${gross(m[1])}`), chip("Fahrer soll nicht warten", "Schreib der Disposition: Bitte sagt dem Fahrer, er soll nicht auf mich warten")] };
+  if ((m = R("^(?:ich\\s+)?(?:bin\\s+)?krank\\s+bis\\s+(?:zum\\s+)?([\\p{L}\\d.]+)(?:[\\s,]+(?:und\\s+)?(?:schreib\\p{L}*|sag\\p{L}*)\\b.*\\bfahrer\\b.*)$").exec(t))) return { kopf: "Krankmeldung und Fahrer sind zwei Dinge. Tippe sie nacheinander an.", frage: null, chips: [chip(`Krank bis ${gross(m[1])}`, `Ich bin krank bis ${gross(m[1])}`), chip("Fahrer soll nicht warten", "Schreib der Disposition: Bitte sagt dem Fahrer, er soll nicht auf mich warten")] };
   if (hat("\\b(?:handschuh\\w*|helm|schuhe|weste|jacke|hose|brille|gehörschutz)\\b") && hat("\\bbrauch\\w*\\b") && hat("\\bwann\\b.*\\b(?:hol\\w*|abhol\\w*|bekomm\\w*|krieg\\w*)\\b")) return satz(`Mein Anliegen: ${gross(t.replace(/[\s,]+(?:und\s+)?(?:frag\p{L}*\s+)?wann\b.*$/iu, ""))}. Wann kann ich es abholen?`);
   if (hat("^(?:die\\s+|unsere\\s+)?firma\\b.*\\b(?:geld|gewinn|umsatz|verdient|pleite)\\b") || hat("^(?:wie\\s+viel|hat)\\b.*\\bfirma\\b.*\\b(?:geld|gewinn|umsatz|verdient)\\b")) return { kopf: "Zahlen der Firma stehen nicht in deiner App.", frage: null, chips: [] };
   if (hat("^mit\\s+wem\\b.*\\bich\\b.*\\bnacht\\s*schicht\\b") || hat("^wer\\b.*\\bmit\\s+mir\\b.*\\bnacht\\s*schicht\\b")) return satz(`Mit wem arbeite ich ${tag || "heute"} in der Nachtschicht?`);

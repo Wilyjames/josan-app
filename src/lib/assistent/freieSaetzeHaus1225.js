@@ -40,6 +40,7 @@ export const HAUS_ZEILEN = [
   ["fuel-f2", ["wer|von wem|bei wem", BELEG, "noch keine?n?|keine?n?|nicht|nichts|fehlt|fehlen"], `stimmt|uberein|passt|${P}|${AUTO}|kilometer\\w*`, { nur: NUR_KF, frage: true }],
   ["fuel-f20", [AUTO, SPRIT, "jemand|wer|hat|haben|was|wie viel|wie ?viele?"], `verbrauch|liter|trag|${P}|teurer|mehr als`, { nur: NUR_KF, frage: true, statt: [/,?\s+(?:obwohl|während)\s.*$/iu, ""] }],
   ["fuel-f8", [AUTO, "liter", "wie ?viele?|wieviele?|geschluckt|getankt"], "braucht|verbraucht auf|hundert", { nur: KF, frage: true }],
+  ["fuel-f8", [P, "getankt|vertankt|betankt", "wie ?viele?|wieviele?"], `beleg\\w*|euro|geld|kosten|kostet|wie oft|${AUTO}|${ORT}`, { nur: KF, frage: true }],
   ["fz-f15", [AUTO, "liter|\\w*verbrauch", "braucht|normal|hoch|ublich|kann nicht sein|stimmt"], "schreib|notier|getankt|hundert|100", { nur: KF, frage: true, vorn: "verbrauch" }],
   ["fz-f15", ["benziner|benzin|diesel|elektro|hybrid", "autos?|fahrzeuge?|wagen|fahren|kleinen|einen", "welche\\w*|alle|noch|haben"], `${SPRIT.replace("|diesel|benzin", "")}|kostet|kosten|${P}|liter`, { nur: ["kraftstoff", "fuhrpark", "fahrgemeinschaft"], frage: true, vorn: "antrieb" }],
   ["fuel-f7", [BELEG, "altesten?|langsten|am langsten|zuerst"], P, { nur: NUR_KF, frage: true, rest: "#aeltester" }],

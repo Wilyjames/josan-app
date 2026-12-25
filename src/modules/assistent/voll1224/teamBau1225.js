@@ -4,7 +4,7 @@
 //  Was am Gleis los ist, geht als Aufgabe an die Stelle, die es wissen muss ; die Karte zeigt es vor dem « Ja ». Seine eigenen Fragen tragen seinen Namen. teamleiter1225.js ruft das zuerst.
 // ============================================================
 import { berlinTag, anzeigeTag } from "../../../lib/dates.js"; import { plausch } from "./maBau1225.js";
-const GEBAUT = new Map(), R = (t) => { let r = GEBAUT.get(t); if (!r) { r = new RegExp(t.replace(/\\b\(\?:/gu, "(?:\\b|\\B(?=[äöüÄÖÜ]))(?:"), "iu"); if (GEBAUT.size < 400) GEBAUT.set(t, r); } return r; }, gross = (s) => (s ? `${s[0].toUpperCase()}${s.slice(1)}` : ""), chip = (text, frage = text) => ({ text, frage });
+const GEBAUT = new Map(), R = (t) => { let r = GEBAUT.get(t); if (!r) { r = new RegExp(t, "iu"); if (GEBAUT.size < 400) GEBAUT.set(t, r); } return r; }, gross = (s) => (s ? `${s[0].toUpperCase()}${s.slice(1)}` : ""), chip = (text, frage = text) => ({ text, frage });
 const TAG = "(?:heute|morgen|übermorgen|gestern|(?:am\\s+)?(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag))";
 const WANN = `(?:${TAG}|(?:nächste|diese|letzte)\\s+woche|(?:diesen|letzten|nächsten)\\s+monat)`;
 

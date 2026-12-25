@@ -30,6 +30,8 @@ export const GELD_WIDERRUF = Object.freeze({
   klaerungGeklaert: { porte: "klaerungWiederOffen", text: "Die Klärung wieder öffnen" },
   klaerungVerwerfen: { porte: "klaerungVerwerfenZurueck", text: "Den Fall zurückholen" },
   klaerungHolen: { porte: "klaerungHolenZurueck", text: "Den Fall wieder verwerfen" },
+  sonderfallSetzen1225: { porte: "sonderfallSetzen1225Zurueck", text: "Den Sonderfall wieder aufheben" },
+  klaerungAnlegen1225: { porte: "klaerungAnlegen1225Zurueck", text: "Die Klärung wieder verwerfen" },
   sonderfallAufheben: { porte: "sonderfallWieder", text: "Den Sonderfall wieder eintragen" },
   lohnRegelSetzen: { porte: "lohnRegelZurueck", text: "Die alte Regel wieder nehmen" },
   vmaRegelSetzen: { porte: "vmaRegelZurueck", text: "Die alte Regel wieder nehmen" },

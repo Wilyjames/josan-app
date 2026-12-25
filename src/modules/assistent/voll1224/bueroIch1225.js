@@ -3,7 +3,7 @@
 //  Gemessen : « wieviel Tage Urlaub mir bleibt » zeigte die Abwesenheiten aller, « wieviel stunden ich habe diese monat » die Stunden aller, « ich heute wo muss fahren » die Aufgaben.
 //  Wer « ich », « mir » oder « mein » sagt, bekommt nur seine eigenen Daten. Gibt es zu seinem Konto keine Personalakte, sagt Wily das, statt die Zahlen der anderen zu zeigen.
 // ============================================================
-const GEBAUT = new Map(), R = (t) => { let r = GEBAUT.get(t); if (!r) { r = new RegExp(t.replace(/\\b\(\?:/gu, "(?:\\b|\\B(?=[äöüÄÖÜ]))(?:"), "iu"); GEBAUT.set(t, r); } return r; }, gross = (s) => (s ? `${s[0].toUpperCase()}${s.slice(1)}` : ""), chip = (text, frage = text) => ({ text, frage });
+const GEBAUT = new Map(), R = (t) => { let r = GEBAUT.get(t); if (!r) { r = new RegExp(t, "iu"); GEBAUT.set(t, r); } return r; }, gross = (s) => (s ? `${s[0].toUpperCase()}${s.slice(1)}` : ""), chip = (text, frage = text) => ({ text, frage });
 const WT = "(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)", ZEIT = `(?:heute|morgen|übermorgen|gestern|(?:am\\s+)?${WT}(?:\\s+(?:und|oder)\\s+(?:am\\s+)?${WT})?|(?:diese\\w*|nächste\\w*|letzte\\w*)\\s+(?:woche|monat)|am\\s+wochenende)`;
 const schoen = (z) => z.toLowerCase().replace(/^diese\w*\s+monat$/u, "diesen Monat").replace(/^nächste\w*\s+monat$/u, "nächsten Monat").replace(/^letzte\w*\s+monat$/u, "letzten Monat").replace(/^(diese|nächste|letzte)\w*\s+woche$/u, "$1 Woche").replace(/\p{L}*tag\b|mittwoch|wochenende/gu, gross).replace(/^(?=\p{Lu})/u, "am ");
 /** Dieselbe Bitte ohne Anrede und Füllwort ; « ick », « wie ville » wie gesprochen. */
