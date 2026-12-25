@@ -16,7 +16,7 @@ const beantwortet = (e) => !!(e && !e.refus && !e.praezisierung && (e.laedt || (
 /** `lesen(frage)` : dasselbe Lesen wie für jeden Satz. Der ganze Satz bleibt, wie er ist, wenn seine zwei Teile dasselbe fragen. */
 export function mitZweiter(text, e, lesen) {
   const z = zweiFragen(text); if (!z || (e && e.zweite)) return e;
-  const a = lesen(z[0]), b = lesen(z[1]); if (beantwortet(e) && b && b.frage === e.frage && a && a.frage === e.frage) return e; if (beantwortet(e) && a && a.frage !== e.frage && !(b && b.frage === e.frage)) return e;
+  const a = lesen(z[0]), b = lesen(z[1]); if (beantwortet(e) && b && b.frage === e.frage && a && a.frage === e.frage) return e; const beide = beantwortet(a) && beantwortet(b) && a.frage !== b.frage; if (!beide && beantwortet(e) && a && a.frage !== e.frage && !(b && b.frage === e.frage)) return e;
   const erste = beantwortet(a) || (a && a.refus && a.refus.code === "kein_recht" && !beantwortet(e)) ? a : null; if (!erste) return e;
   return { ...erste, zweite: z[1], ...(erste.antwort ? { antwort: { ...erste.antwort, grenze: [erste.antwort.grenze || "", `Du hast noch gefragt: „${z[1]}“`].filter(Boolean).join(" ") } } : {}) };
 }
