@@ -9,6 +9,7 @@
 // ============================================================
 import { normalisieren, datumAus, kwAus, monatVon, relativesDatum } from "../../lesehilfe.js";
 import { zeitAus, fastGleich, VERBEN } from "../../grammatik.js";
+import { zeitSpannen } from "./zeitSpannen1224.js";
 import { berlinTag, berlinTagPlus, isoWeek, isoJahr } from "../../../dates.js";
 import { BEGRIFFE, MUSTER } from "./begriffe.js";
 
@@ -190,11 +191,14 @@ export function zeitLesen(text, jetzt) {
     else if (z.monate.length) { z.monat = z.monate[0]; z.genannt = "monat"; }
     else if (RE.dieserMonat.test(n)) z.genannt = "monat";
   }
+  const neu = fest && !/\b(?:bis|seit)\b/.test(n) ? null : zeitSpannen(n, z, VORBEI.test(n));   // MA-1 25.12 : « seit Montag », « von … bis … », « bis Ende Januar », « die nächsten 14 Tage »
+  if (neu && neu.monat) { z.monat = neu.monat; z.monate = [neu.monat]; z.genannt = "monat"; } else if (neu && neu.tag) { if (neu.tag !== z.tag) setzeTag(neu.tag); } else if (neu && neu.von) { setzeTag(neu.von); z.tag = null; z.genannt = "spanne"; z.spanne = neu; }
   return z;
 }
 
 // ------------------------------------------------------------ la phrase entière
 const MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
+const ZEIT_TEIL = new Set(["ende", "anfang", "anfange", "mitte", "bis", "seit", "monat", "monats", "jahres"]);
 const SUITE = /^(und|et|and|ve|si|i|a|was ist mit|et pour|what about|peki|co z|dar)\b/;
 const ORT_VOR = new Set(["auf", "in", "bei", "fur", "von", "nach", "sur", "a", "pour", "at", "on", "for", "na", "w", "dla", "pe", "la", "pentru", "icin", "baustelle", "chantier", "site"]);
 const RUECKBLICK = /^(ma-f5|ma-f13|lohn-|wi-|fuel-f4|fz-f5|pers-f7)/;
@@ -242,7 +246,8 @@ export function erkennen(roh, { woerter = {}, jetzt = null, ma = false, vorher =
     }
     // Ce que la case nommée dit déjà : « Bahnhof Muster » vaut l'idée baustelle, une personne nommée vaut l'idée person.
     const dazu = [...rest, ...(f.baustelle ? ["baustelle"] : []), ...(f.person || (f.offen && f.offen.feld === "person") ? ["person"] : []), ...(f.fahrzeug ? ["fahrzeug"] : []), ...(f.artikel ? ["material"] : []), ...(f.auftrag ? ["auftrag"] : []), ...(f.kunde ? ["kunde"] : [])];
-    idee = marke ? { id: marke[1] } : besteRegel(dazu, ma) || (weg.size ? besteRegel(alleWorte, ma) : null);
+    idee = marke ? { id: marke[1] } : besteRegel(dazu, ma) || (weg.size ? besteRegel(alleWorte, ma) : null)
+      || (zeit.genannt && dazu.some((w) => ZEIT_TEIL.has(w)) ? besteRegel(dazu.filter((w) => !ZEIT_TEIL.has(w)), ma) : null);   // « bis Ende Januar » : « Ende » gehört zum Datum, nicht zur Frage
     const nurCase = f.person || f.baustelle || f.kunde || f.fahrzeug || f.auftrag || zeit.genannt || f.offen;
     // Trois mots avec un sujet à eux (« Wer fährt morgen? ») sont une nouvelle question, pas la suite de la précédente.
     const eigen = !!idee && [...ideen(alleWorte)].some((i) => !LEER.has(i));

@@ -5,6 +5,7 @@
 //   · un lieu ou un nom abrégé devient le mot entier seulement si un seul mot de la maison commence ainsi : jamais deviné ;
 //   · la bulle montre toujours la phrase de la personne, jamais celle-ci.
 // ============================================================
+import { mitZeitstueck, nameMitZeit } from "./wissen/fragen/zeitSpannen1224.js";
 import { bueroZiel, ohneArtikel } from "./bueroVerstehen1224.js";
 import { normalisieren } from "./lesehilfe.js";
 import { zwillingDazu } from "./gesprochenZwilling1224.js"; import { verwaltungFrage } from "./gesprochenVerwaltung1224.js"; import { mehrFragen, fremdeFragen } from "./gesprochenMehr.js"; import { maMehr } from "./gesprochenMa1224.js"; import { geldFragen } from "./gesprochenGeld.js"; import { ressourcenFragen } from "./gesprochenRessourcen.js"; import { zahlFragen } from "./gesprochenZahl1224.js"; import { personalFragen } from "./gesprochenPersonal.js"; import { istSieben, siebenFrage, siebenWorte } from "./gesprochenSieben1224.js"; import { nebenFrage } from "./gesprochenNeben1224.js"; import { lohnSaetze } from "./gesprochenLohn.js"; import { hausSaetze } from "./gesprochenHaus.js";
@@ -104,6 +105,7 @@ const ALLTAG = [
   B(`wer hat${ZEITEN} (?:am meisten|die meisten|am wenigsten|die wenigsten)(?: stunden| schichten)?(?: gearbeitet| geleistet| geplant)?${ZEITEN}`, Z("plan-f18", "$1$2 gearbeitet")),
   B(`wer arbeitet${ZEITEN} am (?:meisten|wenigsten)${ZEITEN}`, Z("plan-f18", "$1$2")),
   B(`wer (?:hat|haben)${ZEITEN} (?:abgesagt|abgelehnt|nein gesagt)${ZEITEN}`, Z("plan-f4", "$1$2 abgesagt")),
+  B(`welche (?:schichten|plätze|stellen) (?:sind|bleiben|stehen)${ZEITEN}(?: noch)? (?:offen|frei|unbesetzt|leer|nicht besetzt)${ZEITEN}`, Z("plan-f6", "$1$2")),
   B(`wie viele ${LEUTE} (?:brauchen wir|fehlen uns|fehlen|suchen wir)${ZEITEN}(?: noch)?${ZEITEN}`, Z("plan-f6", "$1$2")),
   B("(?:haben|sind) wir genug (?:leute|personal|mitarbeiter)(?: für| im)?((?: (?:heute|morgen|übermorgen|diese woche|nächste woche|(?:im )?(?:januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember)))?)", Z("plan-f6", "$1")),
   B(`wie viele stunden (?:haben wir|wurden|sind)${ZEITEN}(?: insgesamt)? (?:gearbeitet|geleistet|gemacht|gebraucht|verbraucht)(?: worden)?`, Z("plan-f11", "$1 stunden geleistet")),
@@ -355,7 +357,8 @@ const EIGENE_LISTE = /^⇢(?:fuel-f1|pro-f5)\b/;
 export function schriftlich(text, woerter = null, drole = null) {
   if (!drole) return nachSatz(text, woerter, drole); const roh = ohneArtikel(text, woerter), s = nachSatz(roh, woerter, drole);
   if (/^⇢lohn-f14\b/.test(s) && /\b(?:(?:die|je|pro|in der)\s+stunde|stundenlohn)\b/iu.test(roh)) return s.replace("⇢lohn-f14", "⇢lohn-f17 satz");   // « was verdient Max die Stunde » : der Satz, nicht der Monat
-  return s.startsWith("⇢") ? s : bueroZiel(roh, woerter, drole, true) || s;   // die genauen Sätze von gestern zuerst : 17 Antworten waren sonst gröber
+  if (nameMitZeit(s)) return mitZeitstueck(roh, (q) => nachSatz(q, woerter, drole)) || s;   // « sind über die Feiertage alle Schichten besetzt » : das Zeitstück ist kein Name
+  return s.startsWith("⇢") ? s : mitZeitstueck(roh, (q) => nachSatz(q, woerter, drole)) || bueroZiel(roh, woerter, drole, true) || s;   // die genauen Sätze von gestern zuerst : 17 Antworten waren sonst gröber
 }
 function nachSatz(text, woerter = null, drole = null) {
   { const v = verwaltungFrage(text, woerter, drole); if (v) return v; }   // A6 24.12 : die kurzen Fragen der Verwaltung
