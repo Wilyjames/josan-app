@@ -161,7 +161,7 @@ const SAETZE = [
   ["nebenan ist jede nacht party", "ma_nachricht"], ["komme nicht rein tür code geht nicht", "ma_nachricht"], ["bin nach musterdorf gezogen", "ma_nachricht"],
   ["notfallkontakt ist jetzt meine schwester 0151 0000006", "ma_daten"], ["schreib eva wir sehen uns morgen", "ma_kollege"], ["sag dem team es geht später los", "ma_team_schreiben"],
   ["ruf mich mal zurück", "ma_nachricht"], ["schreib auf gleis 3 fertig geschottert", "ma_buch"], ["kunde nimmt die arbeit nicht ab", "ma_nachricht"],
-  ["leistungsnachweis ist unterschrieben", "ma_nachricht"], ["gestern länger gemacht bis halb sechs", "ma_nachricht"], ["hab vergessen mich anzumelden heute morgen", "ma_nachricht"],
+  ["leistungsnachweis ist unterschrieben", "ma_nachricht"], ["gestern länger gemacht bis halb sechs", "ma_nachricht"], ["hab vergessen mich anzumelden heute morgen", "ma_ist"],
   ["meine stunden vom 23. bitte ändern auf 6 bis 14", "ma_ist"], ["möchte silvester frei haben", "ma_urlaub"], ["kann den urlaub im juni nicht nehmen", "ma_nachricht"],
   ["bin wieder zuhause vom krankenhaus", "ma_nachricht"], ["komm am donnerstag nur bis mittag", "ma_nachricht"], ["mich nicht einplanen am 6. januar", "ma_nachricht"],
   ["eva fährt mich", "ma_nachricht"], ["hab kein auto ab montag", "ma_nachricht"], ["fahrgemeinschaft ohne mich diese woche", "ma_fahrt_problem"],

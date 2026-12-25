@@ -31,7 +31,7 @@ export const BRIEF = /^(?:bitte\s+)?(?:schreib|sag|melde?|schick)\S*\s+(?:bitte\
 const STELLE = [[/verwaltung/iu, "der Verwaltung"], [/fuhrpark/iu, "dem Fuhrpark"], [/material|lager/iu, "der Materialwirtschaft"], [/qualität|qm/iu, "dem Qualitätsmanagement"], [/./u, "der Einsatzleitung"]];
 /** → null · Text des neuen Satzes · { kopf, mehr } eine Antwort. */
 export function teamleiterSatz(q, jetzt = new Date(), namen = [], ich = null) {
-  const s = kahl(q); let m; if (!s || s.length > 300) return null;
+  const s = kahl(q).replace(/^(?:da|der|die|de|dr|dor)\s+(?=\p{L}{3,}\s+(?:ist|is|hat|hod|kommt|kimmt|geht|muss|will|war|soll|kann)(?![\p{L}]))/iu, (x) => (/^(?:da|de|dr|dor)\s/iu.test(x) || namen.some((n) => new RegExp(`^${x.trim()}\\s+(?:${String(n).split(/\s+/u).map((w) => w.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&")).join("|")})(?![\\p{L}])`, "iu").test(kahl(q))) ? "" : x)); let m; if (!s || s.length > 300) return null;
   // « schreib Ben, dass er morgen um 6 da sein soll », « Ben kommt später », « wir brauchen neue Handschuhe » : keine Karte, oder « gehört nicht zu deinem Bereich » (25.12.)
   const wen = namen.length && namen.filter((n) => n && n.length > 2).flatMap((n) => [[n, n], ...n.split(/\s+/u).filter((w) => w.length > 2 && namen.filter((x) => String(x).split(/\s+/u).includes(w)).length === 1).map((w) => [w, n])]).sort((a, b) => b[0].length - a[0].length).find(([w]) => s.toLowerCase().includes(w.toLowerCase()));
   if (wen) { const w = wen[0].replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
