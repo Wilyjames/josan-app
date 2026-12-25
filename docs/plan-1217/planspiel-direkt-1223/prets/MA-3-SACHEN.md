@@ -422,3 +422,18 @@ Le but de 95 sur 100 n'est donc pas encore tenu sur des phrases jamais vues. Apr
 Joué au téléphone, 360 px, vraie porte du serveur au banc : Aushang, Checkliste, PSA, Krankmeldung du 22.12. au 2.1., Verfügbarkeit, heures corrigées d'hier, message, Problem : huit écritures justes. « Ich kann am Montag nicht kommen » : bonne réponse.
 Essais : 5 590 verts, 13 rouges à la grande série ; deux étaient à moi, réparés depuis. Les autres sont rouges pareil sur le train 42 sans ce lot (dix), ou cherchent un fichier docs absent de l'arbre.
 **Le train 42 ne se construit pas** : 461 fichiers dans assets/, limite 460 dans public/sw.js. Signalé à COORD à 00:39 ; ce lot n'ajoute aucun fichier.
+
+## Mots clairs et phrases restantes (25.12., tête 7fd37efae955, sur c4/zug43-stand-0045)
+| Rappel du Mitarbeiter | Avant | Maintenant |
+|---|---|---|
+| Krankenschein | AU-Bescheinigung fehlt noch | Dein Krankenschein (AU) fehlt noch ; « Bitte schick ein Foto vom Krankenschein. » |
+| Schicht | Neue Schicht zugewiesen — bitte bestätigen | Neue Schicht für dich. Schau sie dir an und sag Ja oder Nein. |
+| Tanken | Tankbeleg fehlt — bitte einreichen | Dein Tankbeleg fehlt ; combien il a reçu, et quoi envoyer |
+| Material | Material-Rückgabe fällig | Bitte gib das Material zurück ; Bring es bitte ins Lager. |
+
+Une cinquantaine de titres ; ce qui n'est pas dans la table reste mot pour mot. Seul l'affichage du Mitarbeiter change (`src/modules/notifications/klareWorte1225.js`) : en base, rien ; au bureau, rien. **Reste** : l'avis qui s'affiche sur l'écran verrouillé du téléphone garde l'ancien texte, il est écrit par le serveur (push-dispatch).
+Wily : « lädt gerade nicht » au lieu de « ist gerade nicht gelesen », « Arbeitszeit (Ist-Zeit) », « Schutzausrüstung (PSA) ».
+
+Les 14 ratées par genre : nouvelle racontée sans ordre 5, chose prise pour une personne 3, jour sans mois 3, question courte 2, auto pris pour chantier 1. Réparées.
+Mesure avant réparation, séries neuves : 49 phrases → 34 justes ; 43 phrases → 35 justes ou bonne question.
+**Examen de Z0 sur le 43, sans IA : 27 justes sur 60.** C'est le vrai chiffre. Suite en cours, les deux cartes dangereuses d'abord (la question « mon Krankenschein est arrivé ? » et « voici la photo du médecin » ouvraient une nouvelle Krankmeldung).

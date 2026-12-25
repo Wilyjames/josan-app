@@ -364,10 +364,11 @@ Règles de la page : aucun `data-do` ne disparaît ni ne change de nom ; une ép
 - 00:30 ZWILLING-SMART-1 : 249cd0bf062. Un appui exécute (base du banc relue : 3 rappels pour les 3 personnes montrées). Règles CSS lourdes remplacées par `.ja-hat-loesung` (a00ba145622, image comparée 1440/390 clair et sombre : mêmes places, mêmes tailles). Wily → registre : `wissen/fragen/loesen1224.js`. Reste : montrer les boutons communs dans Wily et sur la Lage dès que `src/components/loesen/` (MAQUETTE) est poussé.
 
 
-## T5 lots 6f, 6g, et l'Ersatz jugé au serveur, à blanc (ZWILLING-SMART-3, 25.12., 00:45) : ff4b961fe62, base zug41b-stand-2345. Pas en ligne.
+## T5 lots 6f, 6g, et l'Ersatz jugé au serveur, à blanc (ZWILLING-SMART-3, 25.12., 00:55) : 78111938a2c, base zug43-stand-0045. Pas en ligne.
 - **6f** : le bouton doré « <Name> einsetzen » agit lui-même, puis « Ersatz eingesetzt », « Zum Wochenplan », « Rückgängig ». Aucun message ne part. « Schon ausgefallen » est relu après le clic.
 - **6g** (ordre du Chef, 23:08 ; clé `zwilling:loest_alles_1224`) : « Oder jemand anderes », deux noms au plus, seulement s'ils couvrent la Schicht aussi bien. Même calcul, moins de 0,2 s de plus, hors de l'écran ; le premier choix ne change pas (14 pannes comparées). Véhicule tombé : un autre véhicule, par la feuille « Übernehmen ».
 - **Corrigé en route** : après un « Rückgängig », la cloche « Ersatz jetzt entscheiden » pouvait rester pour toujours. Elle se retire maintenant à chaque fois.
 - **Au serveur, à blanc** : fonction `zwilling-ersatz`, clé `zwilling:ersatz_server_1224` éteinte, migration 20261224016200. À la fin d'un délai, le serveur juge avec les règles de l'app et note « eingesetzt » ou la raison, sans nom. Il n'écrit jamais le plan. `zwilling_ersatz_vergleich()` le compare à ce que l'app a fait : au banc, dans l'app montée, 1 ordre, même avis, 16 ms de lecture et 3 ms de calcul.
 - Pas prouvé : le temps chez Supabase (`SMART3-MESSEN-ERSATZ-1224.sql`), de vrais ordres (la base de test n'en a pas), les autres véhicules dans l'app montée (essais seulement).
 - Images : `bilder-ZWILLING-SMART-3/lot6g/`.
+- 01:00 ZWILLING-SMART-1 : f9e49c6ed61, boutons du registre dans Wily et sur la Lage. Images loesen-wily, loesen-lage, loesen-dunkel. Clic, « Ja » écrit et « Rückgängig » essayés sur le banc. Sur la Lage : boutons vus, pas appuyés.

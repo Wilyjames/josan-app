@@ -290,3 +290,122 @@ Les genres de fautes, du plus fréquent au moins fréquent :
 17. « Le plus de chiffre d'affaires » : un seul client est nommé alors que trois sont à égalité.
 
 Pas mesuré : l'IA allumée (320 de ces phrases passent après 01:05), le vrai micro, la vraie base, les cinq autres langues.
+
+## Passage 2 rejoué sur le train 43 (c4/zug43-stand-0045, d3442458b47), sans IA, noté le 25.12. à 01:02
+
+Les mêmes 960 phrases, encore secrètes. 570 réponses sont identiques à celles du train 41 et gardent leur note ; 390 ont été notées par quatre agents neufs. Z0 a relu les 34 réponses devenues mauvaises.
+
+| Profil | juste | demandé | refus (droit) | dit « rien fait » | faux | pas compris |
+|---|---|---|---|---|---|---|
+| Geschäftsführung | 14 | 4 | 0 | 9 | 27 | 6 |
+| Administrator | 8 | 3 | 0 | 10 | 30 | 9 |
+| Teamleiter | 9 | 3 | 2 | 7 | 19 | 20 |
+| Einsatzleitung | 16 | 3 | 1 | 4 | 28 | 8 |
+| Statistiker | 7 | 0 | 5 | 10 | 20 | 18 |
+| Verwaltung | 16 | 5 | 0 | 4 | 14 | 21 |
+| Lohnbuchhaltung | 14 | 1 | 0 | 9 | 20 | 16 |
+| LN-Management | 5 | 0 | 1 | 13 | 30 | 11 |
+| Kraftstoff | 28 | 0 | 0 | 4 | 24 | 4 |
+| Fuhrpark | 12 | 2 | 0 | 4 | 26 | 16 |
+| Materialwirtschaft | 14 | 6 | 0 | 2 | 22 | 16 |
+| Unterkunft | 24 | 3 | 0 | 9 | 20 | 4 |
+| Projektmanager | 4 | 5 | 1 | 9 | 32 | 9 |
+| Fahrgemeinschaft | 10 | 1 | 0 | 11 | 23 | 15 |
+| Qualitätsmanagement | 13 | 3 | 0 | 2 | 25 | 17 |
+| Mitarbeiter (téléphone) | 24 | 4 | 0 | 4 | 21 | 7 |
+| **Total** | **218** (23 %) | **43** (4 %) | **10** (1 %) | **111** (12 %) | **381** (40 %) | **197** (21 %) |
+| Questions (448) | 141 | 15 | 3 | 8 | 204 | 77 |
+| Ordres (432) | 50 | 28 | 7 | 97 | 156 | 94 |
+| Hors du domaine (80) | 27 | 0 | 0 | 6 | 21 | 26 |
+
+Échecs par part : 1 (répondre) 205, 2 (faire) 252, 3 (mots) 121.
+
+| | Train 38 | Train 39 | Train 41 | Train 43 |
+|---|---|---|---|---|
+| Juste | 143 (15 %) | 152 (16 %) | 194 (20 %) | **218 (23 %)** |
+| Demandé | 22 | 25 | 36 | 43 |
+| Refus de droit | 14 | 14 | 18 | 10 |
+| Dit « rien fait » ou « je ne lis pas ça ici » | 98 | 110 | 86 | 111 |
+| **Faux** | 465 (48 %) | 453 (47 %) | 455 (47 %) | **381 (40 %)** |
+| Pas compris | 218 (23 %) | 206 (21 %) | 171 (18 %) | 197 (21 %) |
+
+**Ce qui va mieux** : pour la première fois, les fausses baissent nettement (74 de moins). Questions : 141 justes sur 448 (111 avant). Ordres : 50 sur 432 (40 avant). Les refus à tort passent de 85 à 25, les extraits de manuel de 38 à 5. Unterkunft monte de 15 à 24 justes.
+
+**Ce qui a cassé dans ce train** : 34 réponses bonnes sont devenues mauvaises.
+1. **Demande d'un autre domaine** : 27 justes sur 80, contre 43 avant. Wily disait « ce n'est pas ton domaine, je le transmets au Lohn ». Il dit maintenant « Diese Frage kenne ich nicht » (salaire, TÜV, stock, lit, Urlaub d'une personne). (S1)
+2. **« Im ersten Quartal »** → 2026 au lieu de 2027, deux profils. (S1)
+3. **Un mot voisin l'emporte** : « Schlüssel … nee, der Wagen selber » → clés des logements ; « wo steckt X, erreiche ihn nicht » → numéro de téléphone ; « wie viele Nächte » → nuits au logement au lieu des Nachtschichten ; « Unfälle, Zahl » → un dommage de voiture. (S1)
+4. **« Wer ist frei morgen früh »** → un poste sans personne au lieu des gens libres. (S1)
+5. **Statistiker, Umsatz** → refusé, alors que son écran Rentabilität le montre. (S1)
+6. **Heures d'un client** → la somme de toute la firme (1.897,5) sous le nom du client. (S1)
+
+**Cartes à réparer d'abord** (S2)
+1. Créer un client → la carte crée un client nommé « An ».
+2. « La course de demain tombe » → la carte prend aujourd'hui, et ne prévient pas les passagers.
+3. « X part plus tôt » → carte « Einzug verschieben ». Une simple question sur l'arrivée de X ouvre la même carte.
+4. Notiz pour la Personalakte de X → une note privée avec rappel.
+5. Question sur les changements du plan → carte « Anwesenheit eintragen ».
+
+Autres valeurs fausses (S1) : « plus de 30 jours de retard » → 3 factures, vrai : aucune ; « kein Haus hat ein freies Bett » en KW 53 alors que trois lits sont libres ; « am günstigsten » nomme une maison alors que deux coûtent pareil ; G25 → « kein Nachweis läuft ab » sans parler de la G25.
+
+| Nombre | Genre | Fenêtre |
+|---|---|---|
+| 72 | Un ordre reçoit une information, sans dire que rien n'est fait | S2 |
+| 39 | Matériel : retour, réservation, réclamation, Mindestbestand, prix, location | S2 |
+| 39 | Factures et paiements : toujours les semaines sans facture, ou la liste des clients | S1 |
+| 35 | Ordre d'une autre sorte sur la carte (le contraire, ou une autre fiche) | S2 |
+| 35 | Fahrgemeinschaft : changer de conducteur, de place, de point de rendez-vous | S2 |
+| 25 | Refus « gehört nicht zu deinem Bereich » alors que c'est son travail, ou le refus nomme un autre sujet | S1 |
+| 21 | QM : fermer, prolonger, rouvrir une Maßnahme, contrôle, audit | S2 et S1 |
+| 20 | Mauvais jour ou mauvaise période (mois → un jour, année → décembre, « Montag » passé, un jour sur deux) | S1 et MA-1 |
+| 19 | Tankbeleg : créer, changer de voiture, de chantier, de date, annuler | S2 |
+| 19 | Réponse fourre-tout : mes tâches dues, vue d'ensemble, 80 décisions, Regelkreis | S1 |
+| 18 | Kilomètres, litres au prix, coûts par véhicule | S1 |
+| 17 | Un mot courant ou de dialecte pris pour un nom de personne ou d'article | MA-1 |
+| 12 | Santé et papiers : G25, attestation, fin de maladie (dire qui peut le voir) | S1 |
+| 9 | Ouvre ou montre le Wochenplan entier au lieu de répondre | S1 |
+| 9 | Carte vide : « Öffnen und zeigen », « Nachricht » sans texte, « Krankmeldung » sans personne | S2 |
+| 6 | PSA : taille, donner, rendre, commander | S2 et S1 |
+| 5 | Un extrait de manuel sans rapport | S1 |
+| 5 | Ist-Zeiten : « sehe ich hier nicht » pour les heures d'une personne ou d'un mois | S1 |
+| 2 | Message à la mauvaise personne, à la troisième personne, ou la phrase entière comme texte | S2 |
+| 2 | Correction en cours de phrase perdue (« X, ne Y ») | S2 et MA-1 |
+
+Pas mesuré : l'IA allumée, le vrai micro, la vraie base, les cinq autres langues.
+
+**Les phrases du passage 2 ne sont plus secrètes** (25.12., 01:08). Toutes les phrases ratées, avec dit, attendu, reçu et pourquoi, rangées par genre, le plus fréquent en tête : `wily-fehler/passage2-train43/S1.md` (242), `S2.md` (318), `MA-1.md` (97), `MA-3.md` (32). La prochaine mesure se fait avec 960 phrases neuves (passage 3, déjà écrites, secrètes).
+
+**L'essai avec l'IA est annulé** par COORD (01:07) : le quota du jour est pour le Chef et l'équipe. Aucune question n'est partie à l'IA le 25.12.
+
+## Phrases parlées avec accent français (204), train 43, sans IA, 25.12. à 01:13
+
+Écrites comme le micro les rend (« wer ist eute kran », « uhr laub von alba genehmigen »), dont les quatre vraies phrases du Chef. Notées par Z0 seul.
+
+| Profil | Phrases | juste | redemande | faux | pas compris | dit « rien fait » |
+|---|---|---|---|---|---|---|
+| Geschäftsführung | 104 | 29 | 7 | 41 | 24 | 3 |
+| Administrator | 40 | 12 | 5 | 11 | 10 | 2 |
+| Einsatzleitung | 30 | 7 | 1 | 9 | 13 | 0 |
+| Mitarbeiter | 30 | 15 | 2 | 6 | 7 | 0 |
+| **Total** | **204** | **63 (31 %)** | **15** | **67** | **54** | **5** |
+
+**Les quatre phrases du Chef** : « wer morgen arbeit » et « wer krank heute » sont justes. « Am morgen arbeite » redemande. « wie viel tank belege fehle » est faux (« Heute ist keine Schicht für dich geplant »).
+
+Pourquoi ça rate, du plus fréquent au moins fréquent :
+1. **Le mot est coupé ou déformé** et plus rien ne le reconnaît : eute, kran, uhr laub, schickt (Schicht), hoffen (offen), tuf (TÜV), werk statt, fehle.
+2. **Le mot de question est entendu de travers** : am, wär, er → wer ; wohl → wo ; wie fiel → wie viel.
+3. **Le nom est entendu de travers** : Linux, Pit, George, Elfe. Wily dit « finde ich nicht » au lieu de proposer la personne la plus proche.
+4. « fehle » donne toujours « Heute ist keine Schicht für dich geplant ».
+5. Même le mot compris, la réponse est à côté : « um satz diese monat » → la liste des **Stundensätze** ; « Uhr laub antrag » → la vue des absences.
+
+Carte dangereuse : « am eute krank » (qui est malade ?) → carte pour envoyer une Krankmeldung.
+
+Listes : `wily-fehler/parle-accent-train43/` (6 paquets).
+
+## Mitarbeiter au téléphone, 60 phrases neuves, train 43, sans IA
+
+27 justes (45 %), 4 redemandées, 5 « rien fait », 20 fausses, 4 pas comprises. Notées par Z0 seul. Liste : `wily-fehler/telephone-60-train43/MA-3.md`.
+
+Deux cartes dangereuses : « mon Krankenschein est arrivé ? » et « voici la photo du médecin » → une **nouvelle Krankmeldung pour aujourd'hui**.
+Nombres et dates en lettres pas lus : « acht februar bis neunzehn februar », « bis achtzehn uhr », « vierte und fünfte januar ».
+Toujours aujourd'hui au lieu du jour demandé : « mit wem arbeite ich Dienstag », « Bett nächste Woche ».
