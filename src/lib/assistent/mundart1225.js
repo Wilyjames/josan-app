@@ -1,0 +1,61 @@
+// ============================================================
+//  JOSAN · MUNDART WIRD SCHRIFTDEUTSCH (S1, 25.12.2026, nach den Sätzen von Z0). PUR, ohne Datum und ohne Daten.
+//  « wer vo de leit hot koa auto », « wem ghört dui bescheinigung », « is dit schon abjehakt » : die Leser kennen nur das geschriebene Wort.
+//   · eine Regel, wo die Sprache eine hat : « gfahrn » → « gefahren », « jemacht » → « gemacht » ; sonst eine Liste ganzer Wörter ;
+//   · ein Wort, das auch etwas anderes heißen kann (« no », « de », « do »), wird nur gelesen, wenn der Satz schon Mundart ist ;
+//   · ein Name des Betriebs bleibt immer, wie er ist.
+//  Falsch gehörte Wörter (« eute », « uhr laub ») liest die Schicht davor (Z0).
+// ============================================================
+import { normalisieren } from "./lesehilfe.js";
+import { wortBekannt } from "./themaWahl1224.js";
+
+const flach = (t) => normalisieren(String(t == null ? "" : t).replace(/ß/g, "ss"));
+const liste = (s) => Object.fromEntries(s.trim().split(/\s*;\s*/).filter(Boolean).flatMap((z) => { const [von, zu] = z.split("="); return von.trim().split(/\s+/).map((w) => [w, zu.trim()]); }));
+/** Nur in der Mundart ein Wort : gilt immer. */
+const STARK = liste(`
+ ned nedd net nit=nicht ; nix nüscht nuscht nüx=nichts ; nischt=nicht ; koa koan koi=kein ; koane koine koani=keine ; koaner koiner koinr kaaner=keiner ; koam=keinem ;
+ hob=habe ; hom hend hen hent hamm=haben ; hots hods=hat es ; hod hodd=hat ; homma hamma hemmer hemmr hammer hamwa hammwa=haben wir ; hams homs=haben sie ; hobts habts=habt ihr ;
+ waas woas=weiß ; wui=will ; vui vei=viel ; kricht kriggt=bekommt ; neie neia=neue ; hätt=hätte ; näh=Nähe ; unsre=unsere ; abglaufa abglaufn=abgelaufen ; glaufa glaufn=gelaufen ; san sann=sind ; samma sammer semmer=sind wir ; werd wead wiad=wird ; wern werdn=werden ;
+ ick icke ikke=ich ; dit det dat=das ; dea=der ; dui dia=die ; wat wos wås=was ; wia wiä=wie ; wea=wer ; weam=wem ;
+ leit leut leitn=Leute ; ois ollas alls allet älles=alles ; olle älle ålle=alle ; oana oaner oiner eener=einer ; oa oan=ein ; oans oins eens=eins ; zwoa zwoi zwee=zwei ; oiner=einer ;
+ heit heid heut haid=heute ; moing moang morgn morng=morgen ; gestan gestarn geschtern=gestern ; iatz jatz jetzad jetzat jetz jez etz etzt itz=jetzt ; heier hajer heuer=dieses Jahr ;
+ woch wochn wocha=Woche ; monad monatn=Monat ; johr joar=Jahr ; nägschdens nächschtens nägscht=demnächst ; nägschde nächschte=nächste ; letschte letzschte=letzte ;
+ kummt kimmt kommd=kommt ; kumma kemma=kommen ; geiht jeht gäht=geht ; gengan gehn=gehen ; stehn stengan=stehen ; schaug gugg kiek=schau ; zoag zoagt zeich zaag=zeig ; sogt sagd sacht=sagt ; sog=sag ;
+ moant=meint ; moan=meine ; braucha=brauchen ; brauchma=brauchen wir ; schaffa=arbeiten ; hockt hockn=ist ; hoam hoim=nach Hause ; dahoam=zuhause ; wieda wiada wida=wieder ; nimma nimmer nemme=nicht mehr ;
+ ghört ghert=gehört ; gseit gsoat gsogt=gesagt ; glesa gelesn=gelesen ; glada=geladen ; gessn=gegessen ; ghabt ghet=gehabt ; gwen gwesn gwesa=gewesen ; gschafft=gearbeitet ; gfalln=gefallen ; gnua gnug gnuag=genug ;
+ kriagt kriegts kriejt kriagn kriaga=bekommt ; kriag=bekommen ; hochglada=hochgeladen ; rom=herum ; nauf nuff=hinauf ; aussi naus=hinaus ; ond un unn=und ; odr oda=oder ; abr aba=aber ;
+ fia fier=für ; vo vun vonna=von ; mitm mim=mit dem ; aufm uffm offm=auf dem ; uff=auf ; vonner=von der ; koscht kost=kostet ; koschtet=kostet ; lauft=läuft ; ablaufet ablaufa=ablaufen ; liegat liegn=liegen ; fehlat fehlet fehln=fehlen ;
+ eijentlich ejentlich eigentli eigntlich oigentlich=eigentlich ; janz=ganz ; jut=gut ; jibt jibts gibts=gibt es ; jeld=Geld ; jenau=genau ; verdorri= ; gell gelle= ;
+ krankn=kranken ; urlaubn=Urlaub ; antrach anträch=Antrag ; anträg=Anträge ; urlaubsanträg=Urlaubsanträge ; tach=Tag ; schlüssl=Schlüssel ; zettl=Zettel ; wagn wagerl=Wagen ; kastn=Kasten ; verbandskastn=Verbandskasten ; jackn=Jacke ; schuah=Schuhe
+`);
+/** Auch in einer anderen Sprache oder an anderer Stelle ein Wort : nur im Satz, der schon Mundart ist. */
+const SCHWACH = liste(`
+ hot=hat ; mia=wir ; no=noch ; na=dann ; do=da ; de=die ; di=die ; dr=der ; da=der ; a=ein ; am=am ; i=ich ; end=Ende ; si=sich ; se=sie ; es=es ; is=ist ; so=so ; han=haben ; hen=haben ; hatt=hat ; wo=die ; scho=schon ; au=auch ; aa=auch ; ja=ja ; nachert=dann ; olls=alles ; mim=mit dem ; d=die ; s=es ; vom=vom ; is=ist
+`);
+delete SCHWACH.da; delete SCHWACH.wo; delete SCHWACH.a; delete SCHWACH.ma;   // « da » ist meist « da », « wo » meist « wo »
+const VOR = "(ab|an|auf|aus|ein|her|hin|hoch|mit|nach|rein|raus|um|vor|weg|zu|zruck|zurück|runter|rum)?";
+const GE = new RegExp(`^${VOR}g((?:[bdfghjkmpqstvwz]|sch).{2,})$`, "i"), JE = new RegExp(`^${VOR}je(.{3,})$`, "i"), NIE_GE = /^(?:gmbh|gps|gbf|gbr|gvo|gwg|gps\w*)$/i, NIE_JE = /^(?:je|jed\w*|jetzt|jeman\w*|jewei\w*|jemals|jena|jens|jenni\w*|jeans|jersey)$/i;
+const ende = (w) => w.replace(/a$/, "en").replace(/([bdfghkmprstwzl])n$/, "$1en");
+function wort(w) {
+  let k = w.toLowerCase(), m; if (/[a-zß]tach$/.test(k) && k.length > 5) { k = k.replace(/tach$/, "tag"); return wort(k) || k; }
+  if ((m = GE.exec(k)) && !NIE_GE.test(k) && /(?:t|n|a|d)$/.test(k)) return `${m[1] || ""}ge${ende(m[2])}`;   // « gfahrn », « abgholt », « hochglada » : kein deutsches Wort beginnt mit « gf », « gh », « gm »
+  if ((m = JE.exec(k)) && !NIE_JE.test(k) && (/(?:t|en)$/.test(k) || wortBekannt(flach(`ge${m[2]}`)))) return `${m[1] || ""}ge${m[2]}`;   // « jemacht », « abjehakt »
+  const f = flach(k); if (wortBekannt(f)) return null;
+  if (/[bdfghkmprstwzl]n$/.test(k) && k.length >= 5 && wortBekannt(flach(ende(k)))) return ende(k);   // « arbeitn », « schichtn »
+  if (/[^aeiou]a$/.test(k) && k.length >= 5 && wortBekannt(flach(ende(k)))) return ende(k);   // « bestella », « stunda »
+  return null;
+}
+/** Der Satz in Schriftdeutsch. Ohne Mundart kommt er unverändert zurück. */
+export function mundart(text, woerter = null) {
+  const t = String(text == null ? "" : text); if (!t || t.length > 400 || t.startsWith("⇢")) return t;
+  const namen = new Set(Object.values(woerter || {}).flatMap((l) => (Array.isArray(l) ? l : [])).flatMap((n) => flach(n).split(/[^a-z0-9]+/)));
+  let stark = 0;
+  const isch = t.replace(/\bisch\b(?=\s+(?:bin|abe?|habe?|will|kann|muss|soll|darf|geh|[\p{L}]{3,}e)(?=[\s?!.,]|$))/giu, () => { stark += 1; return "ich"; }).replace(/\b(muss|will|kann|soll|darf|abe|habe|hab|bin|komme|arbeite|wohne|schlafe) isch\b/giu, (_, v) => { stark += 1; return `${v} ich`; }).replace(/\bisch\b/giu, () => { stark += 1; return "ist"; });   // aus Frankreich « ich », aus Schwaben « ist »
+  const eins = isch.replace(/[\p{L}]+(?:['’][\p{L}]+)?/gu, (w, i) => {
+    const k = w.toLowerCase(); if (namen.has(flach(w)) || isch[i - 1] === "-" || isch[i + w.length] === "-") return w;
+    if (/^\p{L}['’]\p{Lu}/u.test(w)) { stark += 1; return `die ${w.slice(2)}`; }   // « d'Elif », « d'spätschicht »
+    const zu = Object.hasOwn(STARK, k) ? STARK[k] : wort(w); if (zu == null || zu === undefined) return w; stark += 1; return /^\p{Lu}/u.test(w) && zu ? zu[0].toUpperCase() + zu.slice(1) : zu;
+  });
+  if (!stark) return t;
+  return eins.replace(/\bmir (?=(?:ham|haben|hend|wellet|wollen|brauchen|sind|müssen|fahren)\b)/giu, "wir ").replace(/(^|[\s,])([\p{L}]{1,8})(?=[\s,?!.]|$)/gu, (alles, vor, w) => (!namen.has(flach(w)) && Object.hasOwn(SCHWACH, w.toLowerCase()) ? `${vor}${SCHWACH[w.toLowerCase()]}` : alles)).replace(/\s{2,}/g, " ").trim();
+}
