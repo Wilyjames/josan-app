@@ -71,3 +71,11 @@ App montée, monde inventé, clés de production allumées. 507 phrases libres +
 - **Moteurs** : « Was sagt die Absicherung? », « Wo finde ich … », « Zeig mir die Mehrkosten » sont compris. « Zeig mir die Woche » reste le Wochenplan.
 - **112** : 2436 phrases relues, aucune fausse alerte ; deux trouvées avec des phrases neuves (« Fuß vom Lichtmast », « Finger verbrannt mit dem Angebot »), réparées.
 - **Pour le Chef, un droit** : G25 et autres examens. La Verwaltung les voit sur son écran « Dokumente & Scheine », mais Wily n'en dit ni nom ni date, dans aucun profil (garde écrite avant moi). « SiPo oder G25 » donne maintenant les SiPo et dit pourquoi le reste manque. Wily doit-il dire la date G25 à la Verwaltung, oui ou non ?
+
+## 25.12., 10:10 : lot du train 48 (5c04d6b323f)
+- **Mesure de S1 dans l'app montée** : 2 436 phrases connues rejouées, 20 non comprises (moins d'une sur cent). Ce sont des phrases connues : le vrai chiffre est celui de Z0 avec des phrases neuves.
+- **Six reculs trouvés par ce rejeu et réparés**, un essai pour chacun : « … einplanen » refusé si la personne est déjà ailleurs, « (Bereich Urlaub und Krankheit) » et « KW 52 (21.12. bis …) » lus comme une partie de l'ordre, « seit vier Wochen keine Kontrolle », facturer un seul lieu, Schwarzes Brett, un Stundenlohn demandé par Material.
+- **Défaut réparé** : « schon abgerechnet? » recevait « bereit für die Rechnung », donc le contraire.
+- **Reste faux ou non lu** : Überstunden mois par mois (Wily donne le mois en cours) ; durée jusqu'à la fin d'une réparation (pas de champ) ; projets sans Ist-Stunden ; archiver une semaine ; dernière lecture des Tankbelege.
+- **La ville garde les anciens noms** : Wochenziel, Auswirkungen, Planempfehlung, Ausfallsicherheit, Fristenvorschau, Erfahrungswerte, Autopilot-Freigaben. À changer dans la page de la ville (JUMEAU, LOTS-VILLE).
+- **Pour le Chef, des droits, rien n'est changé** : ① G25 et autres examens : Wily ne nomme ni la personne ni la date, à aucun profil. La Verwaltung doit-elle les entendre ? ② Le LN-Management demande de corriger une pause ou une fin de Schicht : seul le Lohn en a le droit aujourd'hui. Le garder ?
