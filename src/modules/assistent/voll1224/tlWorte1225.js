@@ -10,7 +10,7 @@ export function tlWorte(z) {
   const frei = !hat("(?:\\b|\\B(?=[äöüÄÖÜ]))(?:zeig|öffne|such|find|liste|übersicht|wie\\s+viele?|storniere?|lösch)\\p{L}*\\b");
 
   //  Eine Abteilung : fragen oder Bescheid geben. Zuerst, denn der Rest des Satzes gehört dann ihr
-  if (nimm(`\\b(?:nachfragen?|frag\\p{L}*|erkundig\\p{L}*|klär\\p{L}*|wissen)\\b`) && nimm(`(?:^|\\s)(${ABT_ALLE})(?![\\p{L}])`)) { const a = abt(m[1]); if (nimm(`[\\s,](${FRAGWORT}\\s+.{4,})$`)) return `Frag ${a}: ${gross(m[1])}?`; }
+  if ((gebeten || !/^(?:kann|kannste|könnte|hat|ist)\s/iu.test(s)) && nimm(`\\b(?:nachfragen?|frag\\p{L}*|erkundig\\p{L}*|klär\\p{L}*|wissen)\\b`) && nimm(`(?:^|\\s)(${ABT_ALLE})(?![\\p{L}])`)) { const a = abt(m[1]); if (nimm(`[\\s,](${FRAGWORT}\\s+.{4,})$`)) return `Frag ${a}: ${gross(m[1])}?`; }
   if (nimm(`^(?:sag|schreib|schick|melde?|gib|informier\\p{L}*)\\p{L}*\\s+(?:mal\\s+|bitte\\s+)*(?:an\\s+)?(?:der|dem|den|die|das|im|beim)\\s+(${ABT_ALLE})\\s*(?:bescheid|mal|bitte)?\\s*,?\\s+(?:dass\\s+)?(.{6,})$`) && !hat("\\baufgabe\\b") && !/^(?:eine|die|den|das)\s+\p{L}+$/iu.test(m[2])) { const a = abt(m[1]), dass = /\bdass\s/iu.test(s); return `Frag ${a}: ${dass ? gross(umgestellt(m[2])) : text(m[2])}`; }
 
   //  Übersetzen : ein Mensch und eine Sprache

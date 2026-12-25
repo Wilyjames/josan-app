@@ -14,7 +14,7 @@ const MIN = { dreißig: "30", fünfzehn: "15", fünfundvierzig: "45" }, uhr = (h
 
 /** → null · { satz } · { kopf, frage, chips } */
 export function maMeint(roh) {
-  const s = String(roh || "").trim().replace(/[\s.!]+$/u, ""), t = s.replace(/\?$/u, "").trim(); let m; if (!t || t.length > 200) return null; { const b = maPass(s) || maAlltag(s) || bauSatz(t, s); if (b) return b; } if (/:\s/u.test(t)) return null;
+  const s = String(roh || "").trim().replace(/[\s.!]+$/u, ""), t = s.replace(/\?$/u, "").trim(); let m; if (!t || t.length > 200) return null; { const b = maAlltag(s) || bauSatz(t, s) || maPass(s); if (b) return b; } if (/:\s/u.test(t)) return null;
   const hat = (x) => R(x).test(t), satz = (x) => ({ satz: x }), tag = tagIn(t);
   if (hat("^(?:ich\\s+)?hab\\w*\\s+(?:" + TAG + "\\s+)?(?:ganz\\s+)?(?:meine\\s+|die\\s+)?(?:stunden|zeiten)\\s+(?:von\\s+)?(?:" + TAG + "\\s+)?(?:nicht\\s+eingetragen|vergessen)\\b") || hat("^(?:ich\\s+)?hab\\w*\\s+(?:ganz\\s+)?vergessen,?\\s+(?:meine\\s+)?(?:stunden|zeiten)\\b") || hat("^(?:stunden|zeiten)\\s+vergessen$")) return tag && !/morgen/iu.test(tag) ? satz(`Melde meine Ist-Zeiten ${tag.startsWith("am ") ? tag : `für ${tag}`}`) : { kopf: "Verstanden, deine Stunden fehlen noch.", frage: "Für welchen Tag?", chips: [{ text: "Für heute", frage: "Melde meine Ist-Zeiten für heute" }, { text: "Für gestern", frage: "Melde meine Ist-Zeiten für gestern" }] };
   if (hat("^(?:ich\\s+)?hab\\w*\\s+(?:hier\\s+)?(?:noch\\s+)?(?:ein\\w*|den|mein\\w*)\\s+(?:tankbeleg|tankquittung)$")) return satz("Lade meinen Tankbeleg hoch");

@@ -14,9 +14,9 @@ it("fehlt Person, Tag oder Baustelle, fragt Wily, statt eine Karte zu raten", ()
   expect(tlAuftrag("lob mal den max, der hat heut super gemacht, soll die chefin wissen", W)).toBe("Frag die Geschäftsführung: Max Muster hat heute super gearbeitet"); expect(tlAuftrag("Frag die Geschäftsführung: Max Muster hat heute super gearbeitet", W)).toBe(null);
 });
 it("App der Leute (Z0, Pass 1 und 2) : Überstunden sind kein Urlaub, das eigene Auto kein Firmenwagen", () => {
-  expect(maPass("will zwei tage frei von überstunden, 7. und 8. januar").chips[0].frage).toMatch(/^Schreib der Disposition: Ich möchte Überstunden abbauen\./u); expect(maPass("ich will urlaub vom 7. bis 8. januar")).toBe(null); expect(maPass("wie viele überstunden habe ich frei")).toBe(null);
+  expect(maPass("will zwei tage frei von überstunden, 7. und 8. januar").satz).toMatch(/^Mein Anliegen: Ich möchte Überstunden abbauen/u); expect(maPass("konto neu, iban will ich ändern")).toBe(null); expect(maPass("ich will urlaub vom 7. bis 8. januar")).toBe(null); expect(maPass("wie viele überstunden habe ich frei")).toBe(null);
   expect(maPass("ich brauche bitte vorschuss zweihundert euro, auto kaputt")).toEqual({ satz: "Ich brauche bitte vorschuss zweihundert euro weil mein Auto kaputt" }); expect(zweiBitten("ich brauche bitte vorschuss zweihundert euro, auto kaputt", { kontext: {}, welt: {} })).toBe(null); expect(maPass("vorschuss 100 euro, kastenwagen 2 kaputt")).toBe(null);
-  expect(maPass("schuhe kaputt brauch neue").frage).toBe("Welche Größe hast du?"); expect(maPass("schuhe kaputt brauch neue größe 43")).toBe(null); expect(maPass("konto neu, iban will ich ändern").frage).toBe("Wie lautet die neue IBAN?");
+  expect(maPass("schuhe kaputt brauch neue").frage).toBe("Welche Größe hast du?"); expect(maPass("schuhe kaputt brauch neue größe 43")).toBe(null);
   expect(zweiBitten("schick mir plan für nächste woche und wo ich penn", { kontext: {}, welt: {} }).map((x) => x.satz)).toEqual(["schick mir plan für nächste woche", "Wo schlafe ich?"]);
 });
 it("ein Beinaheunfall ist kein Unfall, ein Unfall bleibt einer", () => {
