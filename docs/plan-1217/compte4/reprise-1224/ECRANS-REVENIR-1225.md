@@ -190,3 +190,11 @@ Semaine en haut, jouée dans chaque onglet de Material (avant, après, retour ; 
 | Mitteilungen (onglet du 02.11.) | retiré par ordre du propriétaire, 08.11., 23:52 : « Mitteilungen löschen partout, Team le remplace » | reste retiré |
 
 Pas regardé : 390, et les autres profils.
+
+## La semaine dans chaque onglet daté (A4, 25.12., be83b40b06f)
+Semaine en cours : rien n'est filtré. Autre semaine : l'onglet montre cette semaine et le dit ; « Alle Wochen zeigen » rend le reste. Sommes, soldes et alertes jamais filtrés.
+- Material : Echtzeit, Prüfung, Journal, Bericht, Rückgaben, Verlauf, Baustellen, Miete, Verbrauch. Sans date (une phrase le dit) : Bestand, Lage, Abgleich, Artikel, Vorschläge.
+- Fuhrpark (la semaine se choisit au-dessus de l'écran) : Auto ↔ Mitarbeiter, Übergabe-Protokolle, Ereignisse, Fahrten je Fahrzeug, Kfz-Kosten. Les autres écrans montrent l'état d'aujourd'hui, sans semaine.
+- Unterkunft : Entscheidung, Baustellen, Verträge & Zahlungen (la Buchhaltung prend le mois de la semaine). Woche et Bedarf gardent leur propre semaine.
+- Fahrgemeinschaft : « Tag » et semaine vont ensemble, dans les cinq onglets.
+Joué au banc : 1440 px en clair ; 390 px, quatre écrans, deux clairs et deux sombres. Pas joué : les autres profils.
