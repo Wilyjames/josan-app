@@ -16,6 +16,7 @@ import { useEffect } from "react";
 import { heuteIso } from "../../lib/dates.js";
 import { tt } from "../../i18n.js";
 import { schalterAn } from "../../lib/schalterKarte.js";
+import { nurVorschlagAn } from "../../lib/vernetzung/nurVorschlag1225.js";   // 25.12. (ordre du Chef) : clé planung:nur_einsatzleitung_1225 AN → le plan ne change jamais seul, le bouton reste
 import { autopilotPlanungAn, AUTOPILOT_REGEL } from "./schalter.js";
 import { queryClient } from "../../data/queryClient.js";   // K-ROUGES-C (n°39) : la carte « Heute automatisch erledigt » relit la trace qu'on vient d'écrire
 
@@ -60,7 +61,7 @@ export async function tauschAutoUmsetzen({ a, sa, drole, tauschAnwenden, toast =
 }
 
 export function useTauschAutoUmsetzen({ a, sa, drole, tauschAnwenden, darf, fehler, toast, an = undefined, heute = undefined }) {
-  const ein = an === undefined ? (TAUSCH_AUTO_FREIGEGEBEN || ohneDeckelAn()) && autopilotPlanungAn({ noetig: AUTOPILOT_REGEL.ALLEIN }) : !!an;
+  const ein = an === undefined ? (TAUSCH_AUTO_FREIGEGEBEN || ohneDeckelAn()) && !nurVorschlagAn() && autopilotPlanungAn({ noetig: AUTOPILOT_REGEL.ALLEIN }) : !!an;
   const bereit = ein && tauschAutoBereit({ a, darf, anwenden: tauschAnwenden, fehler, heute: heute === undefined ? heuteIso() : heute });
   const id = a && a.id;
   useEffect(() => {

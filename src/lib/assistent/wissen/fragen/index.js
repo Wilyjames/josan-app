@@ -98,7 +98,7 @@ const krankAuftrag = (t) => readFromKarte()["josan.antrag_arten"] === "ein" && !
 
 const FUERWORT = /\b(?:hat|ist|verdient|bekommt|arbeitet|wohnt|schläft|fährt|kommt|war|braucht|von|mit) (?:er|sie|ihm|ihr)(?=\s|[?!.,]|$)|\b[Mm]ein(?:e|en|em)? [Kk]olleg/;   // « Sie » avec majuscule n'est personne d'ici
 /** Pas de lecture, pas de chiffre : seulement la phrase qui dit de qui Josan ne parle pas. */
-const WENIG = /\b(?:am|die|den|das|der) (?:wenigsten?|niedrigsten?|geringsten?|kleinsten?|gunstigsten?|billigsten?|seltensten?)\b/;
+const WENIG = /\b(?:kaum|sehr wenig|wenig) (?:gearbeitet|geschafft)\b|\b(?:am|die|den|das|der) (?:wenigsten?|niedrigsten?|geringsten?|kleinsten?|gunstigsten?|billigsten?|seltensten?)\b/;
 const VIEL = /\b(?:am|die|den|das|der) (?:meisten?|hochsten?|grossten?|teuersten?|haufigsten?|besten?)\b/;
 /** Qui sait ranger dans l'autre sens, ou par date ; les autres le disent, au lieu de rendre l'inverse de ce qui est demandé. */
 const KANN_ZEIT = { zuletzt: new Set(["lohn-f23", "lohn-f24", "lohn-f26", "wi-f34", "sys-f4", "lohn-f10", "qm-f14", "qm-f13", "koo-f7", "mat-f12", "fz-f11", "fz-f10", "ln-f8", "fuel-f6", "plan-f11", "pers-f15", "unt-f6", "unt-f18", "unt-f19", "kom-f1", "kom-f2", "kom-f3"]), zuerst: new Set(["fg-f10", "wi-f34", "qm-f14", "koo-f7", "fuel-f6", "plan-f11", "pers-f15", "pers-f1", "fz-f3", "fz-f4", "unt-f7", "unt-f9", "koo-f1", "koo-f3"]) };

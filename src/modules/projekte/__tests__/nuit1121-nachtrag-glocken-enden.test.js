@@ -100,7 +100,7 @@ describe("NUIT-1121 · les cloches d'un Nachtrag s'éteignent avec leur fait", (
     await projekteRepository.nachtragStatus(id, "genehmigt", "GF Banc", "ok", { istGf: true });
     await projekteRepository.nachtragStatus(id, "abgerechnet", "LN Banc", "", { rechnungNr: "RE-BANC-1" });
     expect(weg).not.toHaveBeenCalled();
-    expect(los.mock.calls.map((c) => c[0].map((g) => g.id.split(":")[0]).join(","))).toEqual(["nt-ein,nt-ein", "nt-ent,nt-abr,nt-abr"]);
+    expect(los.mock.calls.map((c) => c[0].map((g) => g.id.split(":")[0]).join(","))).toEqual(["nt-ein,nt-ein", "nt-ent,nt-auftrag,nt-auftrag,nt-auftrag,nt-abr,nt-abr"]);
     for (const d of NACHTRAG_EINGEREICHT_EMPFAENGER) expect(await glocken(d)).toContain(`nt-ein:${d}:${id}`);
     for (const d of NACHTRAG_ABRECHENBAR_EMPFAENGER) expect(await glocken(d)).toContain(`nt-abr:${d}:${id}`);
     expect(await glocken("projektmanager")).toContain(`nt-ent:${id}`);

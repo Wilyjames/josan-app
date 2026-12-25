@@ -74,6 +74,8 @@ export const SCROLL_FEIN_VOILE_CSS = `
 .content .sec-b:empty,.content .sec:not(:has(*)),.content .kf-lt:empty,.content .stk:empty,.content .card:empty,
 .content .sec:has(>.sec-b:empty):not(:has(>.sec-h)){display:none}
 .content .sec-b:has(>.drow){scroll-snap-type:y proximity;scroll-padding-block:var(--sp-4)}
+/* JUMEAU-2 25.12 : « Jetzt lösen » arrive au-dessus d'une liste déjà calée sur sa première ligne ; le navigateur suivait la ligne, la phrase et le bouton sortaient de la vue. Pas de calage ici. */
+.content .sec-b.sec-b:has(>[data-anker="zwilling.hier"]){scroll-snap-type:none}
 .content .sec-b>.drow:is(.drow,.drow~*,:has(~.drow)),.content .sec-b>:first-child:is(.drow,.drow~*,:has(~.drow)){scroll-snap-align:start}
 /* ---- 03.11.2026 · JOSAN-ASSISTENT · LA PAGE DEFILE DIRECTEMENT ----
    Inhaber : « oui la page doit défiler directement ». Le catalogue était un

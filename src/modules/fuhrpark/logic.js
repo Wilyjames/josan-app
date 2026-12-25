@@ -10,7 +10,7 @@
 //  genehmigt (filtre Tag/Woche/Monat).
 // ============================================================
 import { clean, euroTausend } from "../../lib/format.js";
-import { berlinTag, berlinTageDiff } from "../../lib/dates.js"; import { inTagenWort } from "./tageWort.js"; import { kalenderDatumFehler } from "./plausibel.js"; import { fz02An } from "./fz02Schalter.js";   // FZ-02 (09-K4)
+import { berlinTag, berlinTageDiff } from "../../lib/dates.js"; import { warnTage } from "../../lib/warnFristen1225.js"; import { inTagenWort } from "./tageWort.js"; import { kalenderDatumFehler } from "./plausibel.js"; import { fz02An } from "./fz02Schalter.js";   // FZ-02 (09-K4)
 // Réutilisation PURE du module kraftstoff (aucun cycle : kraftstoff/logic
 // n'importe que format.js). Une Fahrt provient d'une Anfrage genehmigt.
 import { periodenKey, periodenLabel, istGenehmigt, kmDerAnfrage, betragDerAnfrage, anfrageZeitpunkt } from "../kraftstoff/logic.js";
@@ -79,8 +79,9 @@ export function tuevInfo(tuevBis, now = new Date()) {
   const tage = tageBisBerlin(tuevBis, now);
   if (tage == null) return null;
   if (tage < 0)   return { stufe: "abgelaufen", farbe: "rot",    tage };
-  if (tage <= FUHRPARK_WARN_STUFEN[2]) return { stufe: "dringend",   farbe: "rot",    tage };   // REP.5 : 7
-  if (tage <= FUHRPARK_WARN_STUFEN[1]) return { stufe: "bald",       farbe: "orange", tage };   // REP.5 : 30
+  const [, bald, dringend] = warnTage("tuev");   // REP.5 : 30 et 7, ou la Frist réglée (REGLER-100 n° 1)
+  if (tage <= dringend) return { stufe: "dringend",   farbe: "rot",    tage };
+  if (tage <= bald) return { stufe: "bald",       farbe: "orange", tage };
   return { stufe: "ok", farbe: "gruen", tage };
 }
 
@@ -615,8 +616,9 @@ export function tuevWartungInfo(tuevBis, now = new Date()) {
   const tage = tageBisBerlin(tuevBis, now);
   if (tage == null) return null;
   if (tage < 0) return { stufe: "abgelaufen", farbe: "rot", tage };
-  if (tage <= WARTUNG_WARNUNG.dringend) return { stufe: "dringend", farbe: "rot", tage };
-  if (tage <= WARTUNG_WARNUNG.bald) return { stufe: "bald", farbe: "orange", tage };
+  const [bald, dringend] = warnTage("tuev");   // = WARTUNG_WARNUNG (60 et 30), ou la Frist réglée
+  if (tage <= dringend) return { stufe: "dringend", farbe: "rot", tage };
+  if (tage <= bald) return { stufe: "bald", farbe: "orange", tage };
   return { stufe: "ok", farbe: "gruen", tage };
 }
 
@@ -860,7 +862,7 @@ export function fuehrerscheinStatus(fs, now = new Date()) {
       const tage = tageBisBerlin(fs.gueltigBis, now);
       if (tage == null) return { status: "gueltig", label: "gültig", farbe: "gruen", fahrbereit: true };
       if (tage < 0) return { status: "abgelaufen", label: "Führerschein abgelaufen", farbe: "rot", fahrbereit: false, tage };
-      if (tage <= FUHRPARK_WARN_STUFEN[0]) return { status: "laeuft_ab", label: `läuft ${inTagenWort(tage)} ab`, farbe: "orange", fahrbereit: true, tage };  // REP.5 : 60
+      if (tage <= warnTage("fuehrerschein")[0]) return { status: "laeuft_ab", label: `läuft ${inTagenWort(tage)} ab`, farbe: "orange", fahrbereit: true, tage };  // REP.5 : 60, ou la Frist réglée
     }
   }
   return { status: "gueltig", label: "gültig", farbe: "gruen", fahrbereit: true };
@@ -1186,7 +1188,7 @@ export function tuevMeldungStufen(fahrzeug, now = new Date()) {
   const tage = tageBisBerlin(fahrzeug.tuevBis, now);
   if (tage == null) return [];
   const abgelaufen = tage < 0;
-  const stufen = abgelaufen ? [TUEV_STUFEN[TUEV_STUFEN.length - 1]] : TUEV_STUFEN.filter((s) => tage <= s);
+  const stufen = abgelaufen ? [TUEV_STUFEN[TUEV_STUFEN.length - 1]] : (() => { const w = warnTage("tuev"); return TUEV_STUFEN.filter((_, i) => tage <= w[i]); })();   // le libellé reste 60 / 30 / 7 (id de la cloche), le jour suit la Frist
   return stufen.map((stufe) => ({ stufe, tage, abgelaufen }));
 }
 
@@ -1545,9 +1547,10 @@ export function fuhrparkWarnStufe(tage) {
   if (tage == null || !Number.isFinite(+tage)) return null;
   const t = +tage;
   if (t < 0) return { name: "abgelaufen", stufe: null, farbe: "rot", tage: t };
+  const w = warnTage("tuev");
   for (let i = FUHRPARK_WARN_STUFEN.length - 1; i >= 0; i--) {
     const s = FUHRPARK_WARN_STUFEN[i];
-    if (t <= s) return { name: FUHRPARK_WARN_NAMEN[s], stufe: s, farbe: s <= 30 ? "rot" : "orange", tage: t };
+    if (t <= w[i]) return { name: FUHRPARK_WARN_NAMEN[s], stufe: s, farbe: s <= 30 ? "rot" : "orange", tage: t };
   }
   return { name: "ok", stufe: null, farbe: "gruen", tage: t };
 }
