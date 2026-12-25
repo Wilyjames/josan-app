@@ -6096,7 +6096,7 @@
     "anker": [
      "lohn-fuhrpark-abzug-bestaetigen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:80 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.bestaetigen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › FUHRPARK-ABZÜGE › ✓ Bestätigen (frage « Vom Lohn abziehen? ») »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:81 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.bestaetigen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › FUHRPARK-ABZÜGE › ✓ Bestätigen (frage « Vom Lohn abziehen? ») »"
    },
    "nach": [
     "2026-11-28|fuhrpark|passage|fuhrparkAbzugTuer.abzugVorschlagen#kontrolle"
@@ -6248,7 +6248,7 @@
     "anker": [
      "lohn-fuhrpark-abzug-bestaetigen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:80 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.bestaetigen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › FUHRPARK-ABZÜGE › ✓ Bestätigen (frage « Vom Lohn abziehen? ») »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:81 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.bestaetigen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › FUHRPARK-ABZÜGE › ✓ Bestätigen (frage « Vom Lohn abziehen? ») »"
    },
    "nach": [
     "2026-11-30|lohn|ohne-grund|fuhrparkAbzugRepository.bestaetigen#kontrolle",
@@ -6329,7 +6329,7 @@
     "anker": [
      "lohn-fuhrpark-abzug-bestaetigen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:80 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.bestaetigen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › FUHRPARK-ABZÜGE › ✓ Bestätigen (frage « Vom Lohn abziehen? ») »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:81 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.bestaetigen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › FUHRPARK-ABZÜGE › ✓ Bestätigen (frage « Vom Lohn abziehen? ») »"
    },
    "nach": [
     "2026-11-30|lohn|passage|fuhrparkAbzugRepository.bestaetigen#kontrolle",
@@ -6434,7 +6434,7 @@
     "anker": [
      "lohn-fuhrpark-abzug-bestaetigen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:80 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.bestaetigen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › FUHRPARK-ABZÜGE › ✓ Bestätigen (frage « Vom Lohn abziehen? ») »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:81 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.bestaetigen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › FUHRPARK-ABZÜGE › ✓ Bestätigen (frage « Vom Lohn abziehen? ») »"
    },
    "nach": [
     "2026-11-30|lohn|passage|fuhrparkAbzugRepository.bestaetigen#kontrolle",
@@ -6577,7 +6577,7 @@
     "anker": [
      "lohn-konfig-auto"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:2257 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.konfigSetzen : ansicht « lohnauto », chemin « Lohn (automatisch) › Konditionen › Automatischer Lohn »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:2276 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.konfigSetzen : ansicht « lohnauto », chemin « Lohn (automatisch) › Konditionen › Automatischer Lohn »"
    },
    "funktion": [
     "BE|lohn|lohn-konfig-auto"
@@ -6659,7 +6659,7 @@
     "anker": [
      "lohn-konfig-auto"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:2257 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.konfigSetzen : ansicht « lohnauto », chemin « Lohn (automatisch) › Konditionen › Automatischer Lohn »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:2276 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.konfigSetzen : ansicht « lohnauto », chemin « Lohn (automatisch) › Konditionen › Automatischer Lohn »"
    },
    "funktion": [
     "BE|lohn|lohn-konfig-auto"
@@ -6765,7 +6765,7 @@
     "anker": [
      "lohn-konfig-auto"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:2257 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.konfigSetzen : ansicht « lohnauto », chemin « Lohn (automatisch) › Konditionen › Automatischer Lohn »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:2276 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.konfigSetzen : ansicht « lohnauto », chemin « Lohn (automatisch) › Konditionen › Automatischer Lohn »"
    },
    "funktion": [
     "BE|lohn|lohn-konfig-auto"
@@ -11794,7 +11794,7 @@
     "anker": [
      "statistiker-masse-ablehnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:605 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenEntscheiden : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:596 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenEntscheiden : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-alle-annehmen",
@@ -11946,7 +11946,7 @@
     "anker": [
      "statistiker-masse-ablehnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:605 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenEntscheiden : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:596 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenEntscheiden : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-alle-annehmen",
@@ -12036,7 +12036,7 @@
     "anker": [
      "statistiker-masse-ablehnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:605 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenEntscheiden : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:596 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenEntscheiden : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-alle-annehmen",
@@ -12150,7 +12150,7 @@
     "anker": [
      "statistiker-masse-ablehnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:605 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenEntscheiden : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:596 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenEntscheiden : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-alle-annehmen",
@@ -12305,7 +12305,7 @@
     "anker": [
      "statistiker-vorschlag-entscheiden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:710 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungSetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:701 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungSetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-vorschlag-entscheiden"
@@ -12382,7 +12382,7 @@
     "anker": [
      "statistiker-vorschlag-entscheiden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:710 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungSetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:701 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungSetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-vorschlag-entscheiden"
@@ -12486,7 +12486,7 @@
     "anker": [
      "statistiker-vorschlag-entscheiden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:710 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungSetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:701 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungSetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-vorschlag-entscheiden"
@@ -20354,7 +20354,7 @@
     "anker": [
      "lohn-abzuege.storno-oeffnen."
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnabzuegeTab.jsx:597 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.abzugStornieren : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › Vorschüsse › ↩ Abzug zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnabzuegeTab.jsx:598 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.abzugStornieren : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › Vorschüsse › ↩ Abzug zurücknehmen »"
    },
    "funktion": [
     "BE|lohn|lohn-abzuege-vorschuss-storno"
@@ -27275,7 +27275,7 @@
     "anker": [
      "statistiker-eigene-kosten-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:1791 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenLoeschen : ansicht « statkosten », chemin « Statistik › Kostenmodell »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:1782 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenLoeschen : ansicht « statkosten », chemin « Statistik › Kostenmodell »"
    },
    "funktion": [
     "BE|statistiker|statistiker-eigene-kosten-loeschen"
@@ -27367,7 +27367,7 @@
     "anker": [
      "statistiker-eigene-kosten-erfassen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:1730 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenSpeichern : ansicht « statkosten », chemin « Statistik › Kostenmodell »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:1721 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenSpeichern : ansicht « statkosten », chemin « Statistik › Kostenmodell »"
    },
    "funktion": [
     "BE|statistiker|statistiker-eigene-kosten-erfassen",
@@ -27454,7 +27454,7 @@
     "anker": [
      "statistiker-eigene-kosten-wiederherstellen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:1828 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenWiederherstellen : ansicht « statkosten », chemin « Statistik › Kostenmodell »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:1819 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenWiederherstellen : ansicht « statkosten », chemin « Statistik › Kostenmodell »"
    },
    "funktion": [
     "BE|statistiker|statistiker-eigene-kosten-wiederherstellen"
@@ -27709,7 +27709,7 @@
     "anker": [
      "statistiker-leistungszeitraum"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:852 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumSetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:843 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumSetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
    },
    "funktion": [
     "BE|statistiker|statistiker-leistungszeitraum"
@@ -27792,7 +27792,7 @@
     "anker": [
      "statistiker-leistungszeitraum-reset"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:907 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumZuruecksetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:898 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumZuruecksetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
    },
    "funktion": [
     "BE|statistiker|statistiker-leistungszeitraum-reset"
@@ -27886,7 +27886,7 @@
     "anker": [
      "statistiker-masse-ablehnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:605 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenEntscheiden : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:596 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenEntscheiden : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-alle-annehmen",
@@ -27977,7 +27977,7 @@
     "anker": [
      "statistiker-alle-zuruecksetzen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:645 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenZuruecksetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:636 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenZuruecksetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-alle-zuruecksetzen"
@@ -28062,7 +28062,7 @@
     "anker": [
      "statistiker-vorschlag-entscheiden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:710 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungSetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:701 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungSetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-vorschlag-entscheiden"
@@ -34708,7 +34708,7 @@
     "anker": [
      "lohn-abzuege.storno-oeffnen."
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnabzuegeTab.jsx:597 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.abzugStornieren : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › Vorschüsse › ↩ Abzug zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnabzuegeTab.jsx:598 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.abzugStornieren : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › Vorschüsse › ↩ Abzug zurücknehmen »"
    },
    "funktion": [
     "BE|lohn|lohn-abzuege-vorschuss-storno"
@@ -34904,7 +34904,7 @@
     "anker": [
      "lohn-abzuege.storno-oeffnen."
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnabzuegeTab.jsx:597 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.abzugStornieren : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › Vorschüsse › ↩ Abzug zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnabzuegeTab.jsx:598 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.abzugStornieren : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › Vorschüsse › ↩ Abzug zurücknehmen »"
    },
    "funktion": [
     "BE|lohn|lohn-abzuege-vorschuss-storno"
@@ -34992,7 +34992,7 @@
     "anker": [
      "lohn-abzuege.storno-oeffnen."
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnabzuegeTab.jsx:597 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.abzugStornieren : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › Vorschüsse › ↩ Abzug zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnabzuegeTab.jsx:598 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.abzugStornieren : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › Vorschüsse › ↩ Abzug zurücknehmen »"
    },
    "funktion": [
     "BE|lohn|lohn-abzuege-vorschuss-storno"
@@ -35100,7 +35100,7 @@
     "anker": [
      "lohn-abzuege.storno-oeffnen."
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnabzuegeTab.jsx:597 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.abzugStornieren : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › Vorschüsse › ↩ Abzug zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnabzuegeTab.jsx:598 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.abzugStornieren : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › Vorschüsse › ↩ Abzug zurücknehmen »"
    },
    "funktion": [
     "BE|lohn|lohn-abzuege-vorschuss-storno"
@@ -38285,7 +38285,7 @@
     "anker": [
      "lohn-fuhrpark-abzug-ablehnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:81 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.ablehnen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › FUHRPARK-ABZÜGE › ✕ Ablehnen (Grund Pflicht) »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:82 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.ablehnen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › FUHRPARK-ABZÜGE › ✕ Ablehnen (Grund Pflicht) »"
    },
    "nach": [
     "2026-11-28|fuhrpark|passage|fuhrparkAbzugTuer.abzugVorschlagen#kontrolle"
@@ -38365,7 +38365,7 @@
     "anker": [
      "lohn-fuhrpark-abzug-ablehnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:81 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.ablehnen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › FUHRPARK-ABZÜGE › ✕ Ablehnen (Grund Pflicht) »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:82 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.ablehnen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › FUHRPARK-ABZÜGE › ✕ Ablehnen (Grund Pflicht) »"
    },
    "nach": [
     "2026-11-28|lohn|passage|fuhrparkAbzugRepository.ablehnen#kontrolle",
@@ -38470,7 +38470,7 @@
     "anker": [
      "lohn-fuhrpark-abzug-ablehnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:81 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.ablehnen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › FUHRPARK-ABZÜGE › ✕ Ablehnen (Grund Pflicht) »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:82 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.ablehnen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › FUHRPARK-ABZÜGE › ✕ Ablehnen (Grund Pflicht) »"
    },
    "nach": [
     "2026-11-28|lohn|passage|fuhrparkAbzugRepository.ablehnen#kontrolle",
@@ -41547,7 +41547,7 @@
     "anker": [
      "statistiker-alle-zuruecksetzen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:645 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenZuruecksetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:636 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenZuruecksetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-alle-zuruecksetzen"
@@ -41710,7 +41710,7 @@
     "anker": [
      "statistiker-alle-zuruecksetzen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:645 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenZuruecksetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:636 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenZuruecksetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-alle-zuruecksetzen"
@@ -41801,7 +41801,7 @@
     "anker": [
      "statistiker-alle-zuruecksetzen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:645 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenZuruecksetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:636 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenZuruecksetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-alle-zuruecksetzen"
@@ -41914,7 +41914,7 @@
     "anker": [
      "statistiker-alle-zuruecksetzen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:645 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenZuruecksetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:636 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenZuruecksetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-alle-zuruecksetzen"
@@ -46789,7 +46789,7 @@
     "anker": [
      "lohn-konfig-auto"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:2257 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.konfigSetzen : ansicht « lohnauto », chemin « Lohn (automatisch) › Konditionen › Automatischer Lohn »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:2276 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.konfigSetzen : ansicht « lohnauto », chemin « Lohn (automatisch) › Konditionen › Automatischer Lohn »"
    },
    "funktion": [
     "BE|lohn|lohn-konfig-auto"
@@ -47376,7 +47376,7 @@
     "anker": [
      "statistiker-vorschlag-entscheiden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:710 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungSetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:701 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungSetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-vorschlag-entscheiden"
@@ -48527,7 +48527,7 @@
     "anker": [
      "lohn-fuhrpark-abzug-bestaetigen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:80 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.bestaetigen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › FUHRPARK-ABZÜGE › ✓ Bestätigen (frage « Vom Lohn abziehen? ») »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:81 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.bestaetigen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › FUHRPARK-ABZÜGE › ✓ Bestätigen (frage « Vom Lohn abziehen? ») »"
    },
    "nach": [
     "2026-11-30|lohn|passage|fuhrparkAbzugRepository.bestaetigen#kontrolle",

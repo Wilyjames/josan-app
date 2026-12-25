@@ -1,6 +1,6 @@
 // 25.12.2026 · WAS GEPRÜFT IST, STEHT AUCH MORGEN NOCH DA (ZWILLING-SMART-3). ERFUNDENE Welt.
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { anwenden, HOECHSTENS, merkId, schichtOrt, teile } from "../geprueft.js";
+import { anwenden, HOECHSTENS, merkId, schichtOrt, teile, wannWort } from "../geprueft.js";
 import { geprueftListe, geprueftMerken, geprueftSetzen, wiederGestern, wiederLeer, wiederPruefen } from "../geprueft-speicher.js";
 import { beweisAlleAus, beweisStarten, dossierSetzen } from "../beweis-lauf.js";
 import { wiederOffen, wiederSatz } from "../../../../components/loesen/erledigt.js";
@@ -32,11 +32,12 @@ describe("der Beweis merkt es", () => {
   it("Schlüssel aus : nichts gemerkt, nichts gelesen", async () => { dossierSetzen(false); expect(geprueftMerken("person", [{ id: S }], true, { wer })).toBe(false); expect(geprueftListe(wer)).toBe(null); });
 });
 describe("am Tag danach", () => {
+  it("heute, gestern, sonst das Datum ; Berliner Tag, nicht der von London", () => { const a = "2026-12-24T23:30:00Z"; expect([wannWort(a, new Date("2026-12-25T10:00:00Z")), wannWort(a, new Date("2026-12-26T10:00:00Z")), wannWort(a, new Date("2026-12-27T10:00:00Z"))]).toEqual(["heute um 00:30", "gestern um 00:30", "am 25.12.2026 um 00:30"]); });
   let uhr = +am; const jetzt = () => new Date(uhr += 61000), l = [{ ursache: "absage", ding: { id: S } }];
   it("es steht wieder in der Liste : erst die Quelle sagt « wieder offen », mit der alten Uhrzeit ; neu gelöst, ist es wieder weg", async () => {
     geprueftMerken("person", [{ id: S }], true, { wer, am }); await wiederPruefen(l, { wer, jetzt, noch: [], lesen: async () => new Map([[S, { offen: false }]]) }); expect(wiederGestern()).toEqual({});
     await wiederPruefen(l, { wer, jetzt, noch: [], lesen: async () => { throw new Error("weg"); } }); expect(wiederGestern()).toEqual({}); await wiederPruefen(l, { wer, jetzt, noch: [], lesen: async () => new Map([[S, null]]) }); expect(wiederGestern()).toEqual({});
-    await wiederPruefen(l, { wer, jetzt, noch: [], lesen: async () => new Map([[S, { offen: true, grund: "Hier fehlt noch jemand." }]]) }); expect(Object.keys(wiederOffen())).toEqual([K]); expect(wiederSatz("person", [{ id: S }])).toMatch(/^Wieder offen: war (heute|am 25\.12\.2026) um 14:05 gelöst\. Hier fehlt noch jemand\.$/);
+    await wiederPruefen(l, { wer, jetzt, noch: [], lesen: async () => new Map([[S, { offen: true, grund: "Hier fehlt noch jemand." }]]) }); expect(Object.keys(wiederOffen())).toEqual([K]); expect(wiederSatz("person", [{ id: S }])).toMatch(/^Wieder offen: war (heute|gestern|am 25\.12\.2026) um 14:05 gelöst\. Hier fehlt noch jemand\.$/);
     geprueftMerken("person", [{ id: S }], true, { wer }); expect(wiederOffen()).toEqual({});
   });
   it("noch nicht gerechnet : fragt noch einmal, und erst dann steht es da", async () => {

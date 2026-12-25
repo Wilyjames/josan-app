@@ -17,6 +17,7 @@ import { sollZielePorten, profilSollNeu } from "../../../../zwillingRegler/eineS
 import { traegerSetzen } from "../../../../zwillingRegler/traeger.js";
 import { zeileSetzen, refusText as verteilungNein } from "../../../../zwillingRegler/laden.js";
 import { reglerPorten, refusText as reglerNein } from "../../../../zwillingRegler/etape7/stand.js";
+import { zahlenPorten, refusZahl } from "../../../../zwillingRegler/selbst/schwellenZahlen.js";
 import { stufe5Porten, refus5Text } from "../../../../zwillingRegler/stufe5/stand.js";
 import { pultPorten } from "../../../../zwillingRegler/vernetzung/pultPorten.js";
 import { globalSetzen, leererEntwurf } from "../../../../tagesbericht/netzSteuerung.js";
@@ -43,6 +44,7 @@ export const PORTEN = Object.freeze({
   bedingungSetzen: (a) => sollZielePorten().bedingungSetzen(a),
   traegerSetzen, zeileSetzen, stufeLoesen,
   schwelleSetzen: (a) => stufe5Porten().setzen(a),
+  schwelleZahl: (a) => zahlenPorten().setzen(a),
   schwelleAus: (a) => reglerPorten().autonomieSetzen(a),
   ablauf: async (a) => { const P = pultPorten(), r = await P.ablauf(a); await P.fertig(); return r; },
 });
@@ -52,6 +54,8 @@ const gleich = (a, b) => JSON.stringify(norm(a)) === JSON.stringify(norm(b));
 const norm = (x) => (Array.isArray(x) ? [...x].map(String).sort() : x && typeof x === "object" ? { max: Number(x.max), min: Number(x.min) } : x == null ? null : String(x));
 const auf4 = (x) => Math.round(x * 10000) / 10000;
 const QUELLE = { soll: ["soll"], profilziel: ["profilziel"], frist: ["regler"], vertretung: ["regler"], traeger: ["traeger"], verteilung: ["katalog"], selbst: ["selbst"], autonomie: ["autonomie"], ablauf: ["pult"], schwelle: ["stufe5", "autonomie"], netz: ["netzVerlauf"] };
+/** Die drei Zahlen « Ab wie vielen Fällen? » : gleiche Art wie die Grenzen der Stufe 5, eigene Tabelle. */
+const istZahl = (r) => r.id.startsWith("schwelle.zahl."), quelleVon = (r) => (istZahl(r) ? ["schwellen"] : QUELLE[r.art]);
 const teil = (id, n) => id.split(".").slice(n).join(".");
 
 /** Le premier contrôle qui refuse la valeur, en clair ; "" si elle peut partir. */
@@ -91,7 +95,7 @@ const TUN = {
   selbst: (r, w, o) => { const b = r.id === "selbst.global" ? null : teil(r.id, 2); return selbst.ja({ stufe: w === "wie_ueberall" ? null : w, ...(b ? { bereich: b } : {}) }, { profil: o.profil, rechte: o.rechte, porten: o.P.selbst, lesen: o.quellen.selbst }); },
   autonomie: (r, w, o) => autonomie.ja({ id: teil(r.id, 1), stufe: w }, { profil: o.profil, rechte: o.rechte, porten: o.P.regler, lesen: o.quellen.autonomie }),
   ablauf: (r, w, o) => o.P.ablauf({ ablauf: teil(r.id, 1), stufe: w, grund: o.grund }),
-  schwelle: (r, w, o) => (w === null ? o.P.schwelleAus({ id: teil(r.id, 1), stufe: Math.min(4, o.stufeVorher || 4), grund: o.grund }) : o.P.schwelleSetzen({ id: teil(r.id, 1), min: w.min, max: w.max, grund: o.grund })),
+  schwelle: (r, w, o) => (istZahl(r) ? o.P.schwelleZahl({ schluessel: teil(r.id, 2), wert: w, grund: o.grund }) : w === null ? o.P.schwelleAus({ id: teil(r.id, 1), stufe: Math.min(4, o.stufeVorher || 4), grund: o.grund }) : o.P.schwelleSetzen({ id: teil(r.id, 1), min: w.min, max: w.max, grund: o.grund })),
   netz: async (r, w, o) => {
     const v = o.quellen.netzVerlauf, entwurf = globalSetzen(leererEntwurf(), werteVon(v && v.einstellungen && v.einstellungen.werte), teil(r.id, 1), w), e = { entwurf, grund: o.grund };
     const p = netz.probe(e, { verlauf: v });
@@ -106,9 +110,9 @@ const neinText = (art, r) => { try { return (r && r.lokal && r.text) || NEIN[art
 /** Relire la source du réglage, et le réglage tel qu'il est maintenant. */
 async function frisch(r, { quellen, profil, rechte, P, heute }) {
   // le Soll dérivé dépend du Verlauf des semaines : lu seulement si l'écran ne l'avait pas
-  const nur = r.art === "soll" && !r.id.startsWith("soll.bedingung.") && !(quellen && quellen.leitstand) ? [...QUELLE.soll, "leitstand"] : QUELLE[r.art];
+  const nur = r.art === "soll" && !r.id.startsWith("soll.bedingung.") && !(quellen && quellen.leitstand) ? [...QUELLE.soll, "leitstand"] : quelleVon(r);
   const q = await reglerLesen({ profil, heute, quellen, leser: P.leser, nur });
-  if (q[QUELLE[r.art][0]] == null) return { q, r: null };
+  if (q[quelleVon(r)[0]] == null) return { q, r: null };
   // les droits : ceux de la relecture ; `rechte` ne peut qu'en RETIRER, jamais en ajouter
   const jetzt = reglerRechte(q, profil), eng = Object.fromEntries(Object.entries(jetzt).map(([n, v]) => [n, v && !(rechte && rechte[n] === false)]));
   return { q, rechte: eng, r: reglerNach(reglerKatalog({ quellen: q, profil, rechte: eng }), r.id) };
@@ -124,14 +128,14 @@ async function tun(art, r, wert, o) {
     const f = await frisch(r, { quellen: o.quellen, profil: o.profil, P: o.P, heute: o.heute });
     if (f.r && !f.r.heute.nichtGelesen && steht(f.r, r, wert)) return { a: {} };
   }
-  return { nein: nein(code === "23514" && r.id.startsWith("soll.bedingung.") ? BED_NEIN : neinText(art, a), code) };
+  return { nein: nein(code === "23514" && r.id.startsWith("soll.bedingung.") ? BED_NEIN : istZahl(r) ? refusZahl(a) : neinText(art, a), code) };
 }
 /** Le réglage relu porte-t-il la valeur demandée ? (null = plus rien de réglé à cet endroit) */
 function steht(neu, alt, wert) {
   if (neu.art === "frist") return wert === null ? neu.frist.zeile === null && alt.frist.zeile !== null : !!neu.frist.zeile && gleich(neu.frist.zeile.wert, typeof wert === "object" ? wert.wert : wert);
   return wert !== null && gleich(neu.heute.wert, wert) && !gleich(alt.heute.wert, wert);
 }
-const nachlesen = async (r, o) => { try { return await reglerLesen({ profil: o.profil, heute: o.heute, quellen: o.quellen, leser: o.P.leser, nur: [...QUELLE[r.art], "dossier"] }); } catch { return o.quellen; } };
+const nachlesen = async (r, o) => { try { return await reglerLesen({ profil: o.profil, heute: o.heute, quellen: o.quellen, leser: o.P.leser, nur: [...quelleVon(r), "dossier"] }); } catch { return o.quellen; } };
 
 /**
  * « Übernehmen ». → { ok, text, beleg, quellen } ; `quellen` = les lectures à jour (l'écran reconstruit son catalogue avec).

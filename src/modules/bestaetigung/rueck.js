@@ -18,13 +18,13 @@
 //      app strictement plus récente reste gagnante). AUCUN blocage, aucun
 //      planungs_fall décisionnel.
 // ============================================================
-import { weekEinsaetze } from "../../lib/woche.js"; import { berlinTag, dayDate, isoDay } from "../../lib/dates.js"; import { gleicherName, namensSchluessel } from "../../lib/format.js";
+import { weekEinsaetze } from "../../lib/woche.js"; import { betriebswertFolgen } from "../../lib/betriebswerte1225.js"; import { berlinTag, dayDate, isoDay } from "../../lib/dates.js"; import { gleicherName, namensSchluessel } from "../../lib/format.js";
 import { istKeinName } from "../../lib/dispo/wocheErsetzenPlan.js";
 import { sKey, wKey, fingerprint, schichtEnde } from "./logic.js";
 import { BESTAETIGUNG_QUELLEN } from "./versionierung.js"; import { gruppenSchluessel, gehoertPerson } from "./rueckMaId.js";   // n°149 : la ligne est l'homme (A22, AUS)
 
 /** Deadline Bestätigung (PLAN-V2 : 24 h, app_config côté serveur). */
-export const BESTAETIGUNG_FRIST_H = 24;
+export let BESTAETIGUNG_FRIST_H = 24; betriebswertFolgen("deadline_bestaetigung_h", (h) => { BESTAETIGUNG_FRIST_H = h; });   // REGLER-100 : réglable (app_config) ; qui l'importe suit la valeur
 
 // ------------------------------------------------------------
 //  1) Board « Wer hat nicht bestätigt »

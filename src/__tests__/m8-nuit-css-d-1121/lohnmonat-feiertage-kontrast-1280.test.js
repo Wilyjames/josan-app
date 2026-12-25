@@ -31,7 +31,7 @@ describe("css-lohn-feiertage · les dates des jours fériés se lisent (≥ 4,5:
       await page.context().close();
       expect(m.length, "le monde de démonstration porte des jours fériés").toBeGreaterThan(0);
       for (const x of m) {
-        expect(x.text, "une date, rien d'autre").toMatch(/^\d{2}\.\d{2}\.\d{4}/);
+        expect(x.text, "une date, rien d'autre").toMatch(/^\d{2}\.\d{2}\.\d{4}/);   // 25.12 : le jour s'écrit à l'allemande
         expect(x.fond, `${nom} : le fond d'avant`).toBe(dunkel ? "rgb(38,34,26)" : "rgb(246,239,221)");
         if (dunkel) expect(x.farbe, "sombre : l'encre d'avant").toBe("rgb(212, 188, 133)");
         expect(x.ratio, `« ${x.text} » ${x.farbe} sur ${x.fond}`).toBeGreaterThanOrEqual(4.5);

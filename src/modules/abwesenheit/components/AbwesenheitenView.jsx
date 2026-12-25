@@ -14,7 +14,7 @@ import { dateLabel } from "../../../lib/dates.js"; import { feiertageZeitraum } 
 import { abwesenheitsListe, heuteAbwesend, krankOhneAU, abwesenheitenFiltern, abwesenheitsNamen, monatsRaster, abwesenheitenCsv,
   auNachreichenFehler, mitAuNachgereicht, AU_ABSCHLUSS_GRUND,
   FREIGABE_WORT, FREIGABE_ZEICHEN, NICHT_VOM_KONTO, monatNormalisiert, tageWort } from "../logic.js"; import { useBerlinTag } from "../useBerlinTag.js"; import { abwesenheitWunsch } from "../../lohn/monatWunsch1223.js"; import StundenTrotzAbwesenheit from "./StundenTrotzAbwesenheit.jsx";
-import { verwaltungRepository, darfEinsatzFreigabe } from "../../verwaltung/repository.js"; import { FolgenFreigabeTor } from "../../zwillingFolgen/FolgenTor.jsx";
+import { verwaltungRepository, darfEinsatzFreigabe } from "../../verwaltung/repository.js"; import { FolgenFreigabeTor } from "../../zwillingFolgen/FolgenTor.jsx"; import { satzFreigabeZurueck } from "../../zwillingFolgen/bleibtImPlan1225.js";
 import { frage } from "../../../lib/frage.js";
 import { queryClient } from "../../../data/queryClient.js";
 import { prepFile, saveFile, downloadText } from "../../../lib/files.js"; import { csvMitBom } from "../../../lib/export/brand.js";
@@ -90,7 +90,7 @@ function Familie({ icon, titel, zeilen, mitQuelle, nurAktuelle, fam, rest = null
 //
 //  L'arbitrage vit ici, là où l'Einsatzleitung regarde déjà qui manque.
 // ============================================================
-function EinsatzFreigaben({ darfEntscheiden, akteur, drole, toast, schreibRechte = null }) {
+function EinsatzFreigaben({ darfEntscheiden, akteur, drole, toast, schreibRechte = null, weeks = null }) {
   const q = useQuery({
     queryKey: ["verwaltung", "einsatzfreigaben"],
     queryFn: () => verwaltungRepository.einsatzFreigaben(),
@@ -159,7 +159,7 @@ function EinsatzFreigaben({ darfEntscheiden, akteur, drole, toast, schreibRechte
     const a = fest ? { ok: true, text: fest } : await frage({
       titel: tt("Entscheidung zurücknehmen — Grund ist Pflicht"), gefahr: false,
       text: `${f.maName || "—"} · ${tagLabel(f.von)} – ${tagLabel(f.bis || f.von)}`,
-      details: tt("Die Freigabe wird wieder „offen“: der Konflikt zwischen dem genehmigten Urlaub und den geplanten Schichten muss erneut entschieden werden. Der Mitarbeiter und die Verwaltung werden benachrichtigt, und der Vorgang steht mit deinem Namen und diesem Grund im Verlauf."),
+      details: [satzFreigabeZurueck(f, weeks)].filter(Boolean).map((x) => `${x}\n\n`).join("") + tt("Die Freigabe wird wieder „offen“: der Konflikt zwischen dem genehmigten Urlaub und den geplanten Schichten muss erneut entschieden werden. Der Mitarbeiter und die Verwaltung werden benachrichtigt, und der Vorgang steht mit deinem Namen und diesem Grund im Verlauf."),
       eingabe: { label: "Warum wird die Entscheidung zurückgenommen?", pflicht: true, mehrzeilig: true },
       okLabel: tt("Zurücknehmen"),
     });
@@ -562,7 +562,7 @@ export default function AbwesenheitenView({ antraege, verf, data, drole, akteur,
           <span className="sec-t">{tt("Monatsübersicht")} {filterMonat.slice(5)}.{filterMonat.slice(0, 4)}</span></div>
         <div className="sec-b">{raster.zeilen.length || !abwUngelesen ? <MonatsRaster raster={raster} /> : <div className="hint" role="status">{tt("nicht gelesen — die Abwesenheiten konnten nicht geladen werden")}</div>}</div>
       </section>}
-      <UrlaubArbeitHinweis antraege={antraege} data={data} /><EinsatzFreigaben darfEntscheiden={darfEntscheiden} akteur={akteur} drole={drole}
+      <UrlaubArbeitHinweis antraege={antraege} data={data} /><EinsatzFreigaben weeks={(data && data.weeks) || null} darfEntscheiden={darfEntscheiden} akteur={akteur} drole={drole}
         schreibRechte={schreibRechte} toast={toast} />
       <AuFehlt antraege={antraege || []} setAntraege={setAntraege} toast={toast} akteur={akteur} heuteTag={heuteTag} /> <UrlaubAenderungen drole={drole} antraege={antraege || []} data={data} akteur={akteur} toast={toast} nurLesen={!setAntraege} />
       <Familie icon="🏖" titel={tt("URLAUB (GENEHMIGT)")} zeilen={gefiltert.urlaub} fam="urlaub" mitQuelle nurAktuelle={nurAkt} rest={rest} />

@@ -14,7 +14,7 @@
 //    'tables' → RPC P4 (ln_pruefen / ln_neu_zuordnen) EN PLUS, best-effort.
 //  Mode DÉMO : backend 'kv' en mémoire — le banc de recette exerce le code réel.
 // ============================================================
-import { tagNachweisbar } from "../../lib/tagMarken.js"; import { monatSatz } from "../../lib/monatUngelesen1224.js"; import { lnRecZaehltNicht, lnDigitalOhneDokumentAn, istDigitalOhneDokument } from "./digitalOhneDokument.js";   // M3 08.12 (revue) : Neu zuordnen
+import { tagNachweisbar } from "../../lib/tagMarken.js"; import { betriebswertFolgen } from "../../lib/betriebswerte1225.js"; import { monatSatz } from "../../lib/monatUngelesen1224.js"; import { lnRecZaehltNicht, lnDigitalOhneDokumentAn, istDigitalOhneDokument } from "./digitalOhneDokument.js";   // M3 08.12 (revue) : Neu zuordnen
 import { sGet, sSet, sSeriell, seriellesRepository, dualSchreiben } from "../../lib/storage.js"; import { monatSicherGelesen, MONAT_UNLESBAR } from "../abschluss/monatUnlesbar.js";   // H3 · tour 3 : le verrou de la case RE
 import { torWache } from "../../lib/torwache.js"; import { schalterAn } from "../../data/backendFlag.js";   // AUDIT ba-13 : interrupteurs ln.als_erhalten_p062, ln.box_manuell_nur_ln
 import { logEreignis as logEreignisLib, verlaufListe, verlaufListeGezielt, EVENTLOG_KEY } from "../../lib/verlauf.js";
@@ -42,7 +42,7 @@ export const TANKBELEG_ZUORDNUNG_KEY = "state:tankbelegzuordnung"; // Beleg → 
 // écriture passe par la file de CETTE clé, jamais par celle du LN (voir plus bas).
 const FUELREQ_KEY_LN = "state:fuelreq";
 export const TANKBELEG_ZUORDNUNG_QK = ["ln", "tankbelegzuordnung"];
-export const LN_ESKALATION_SCHWELLE = 2;            // seuil escalade (décision actée, app_config)
+export let LN_ESKALATION_SCHWELLE = 2; betriebswertFolgen("ln_eskalation_ablehnungen", (n) => { LN_ESKALATION_SCHWELLE = n; });   // seuil escalade (décision actée, app_config) ; REGLER-100 : réglable, qui l'importe suit la valeur
 const EVENTLOG_MAX = 500;                           // borne de rétention KV
 
 const rid = () =>

@@ -16,3 +16,11 @@ dans son Worker, une fois par visite. La ville ouverte ensuite montre cette lect
 ## Empfehlung
 
 **Empfehlung: an** — les mêmes lectures, seulement plus tôt.
+
+## K7, 25.12.2026 : quelqu'un ouvre pendant que la lecture d'avance démarre
+
+- Avant : la ville ouverte dans ces deux secondes arrêtait le moteur déjà parti et relisait tout. Mesuré : 72 demandes au lieu de 47. Maintenant elle reprend le même moteur et sa lecture en route (`host/halten.js`, `still`).
+- `vorlesen.js` est chargé avec le reste du cadre, plus après la réponse de la lecture gardée. Une fois le moteur chargé, les fichiers de la ville arrivent aussi (`stadtDateien.js#dateienVorDemTippen`), le code avant les images ; jamais avec l'économie de données.
+- Mesuré, tout premier accès sans lecture gardée ni préparation, 390, processeur ÷4, 1500 Ko/s, 150 ms, deux secondes sur la page puis l'appui : médiane 4,7 s (9 essais) → 3,4 s (17 essais). Les essais varient beaucoup : 3,1 à 5,8 s avant, 3,0 à 4,7 s après.
+- Banc : `scripts/planspiel-fassung/oeffnen.mjs --faelle sofort --ohne planspiel:vorbereiten_1224`.
+- Pas essayé : vrai téléphone, vraie base.

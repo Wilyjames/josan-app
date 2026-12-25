@@ -44,7 +44,7 @@ async function woraufLaden(auftraege) {
 /** Ce que les ordres de cette liste citent : les Stammdaten pour une personne, la Verwaltung pour un type ou une pièce. Rien d'autre n'est lu. */
 export async function klartextLaden(auftraege, porten = PORTEN) {
   const felder = new Set((auftraege || []).flatMap((a) => Object.keys((a && a.entwurf) || {})));
-  const dok = ["dok", "neuer", "typ"].some((k) => felder.has(k)), ma = felder.has("ma") || felder.has("maId") || dok;
+  const dok = ["dok", "neuer", "typ"].some((k) => felder.has(k)), ma = felder.has("ma") || felder.has("maId") || felder.has("empfaenger") || dok;
   const lies = async (noetig, f) => { if (!noetig) return null; try { return await f(); } catch { return null; } };
   const braucht = (re) => (auftraege || []).some((a) => a && re.test(txt(a.geste)) && ((a.entwurf || {}).id || (a.entwurf || {}).gruppe));
   const [sd, vw, ...rest] = await Promise.all([lies(ma, porten.stamm), lies(dok, porten.verwaltung), ...QUELLE.map(([n, re]) => lies(!!porten[n] && braucht(re), porten[n]))]);
@@ -77,11 +77,14 @@ const FELD = {
 };
 /** Clé technique sans mot pour une personne : on la tait plutôt que de montrer un id. Un texte (titel, text …) reste lisible. */
 const STUMM = /^(id|rolle|version|nachfolger|art|schluessel|key|zeiger|drole|pfad|mappe|nk|massnahme|vorlage)$|Id$/;
+/** « Leistungsnachweis anfordern » (25.12.) : la Baustelle, la période et les noms, au lieu de « Bi: 1 · Empfaenger: … ». null : un autre ordre. */
+const lnAnfrage = (e, k) => { if (!e.key || !e.empfaenger || !e.titel) return null; const wer = txt(e.empfaenger).split(",").map((x) => x.trim()).filter(Boolean), bis = e.bis && e.bis !== e.von ? ` bis ${datum(e.bis)}` : "";
+  return [`${txt(e.titel)}${e.von ? `, ${datum(e.von)}${bis}` : ""}`, `an ${wer.length > 3 ? `${wer.length} Personen` : k.personen ? wer.map((id) => person(id, k)).join(", ") : `${wer.length} ${wer.length === 1 ? "Person" : "Personen"}, Namen nicht gelesen`}`].join(" · "); };
 const OHNE_EINTRAG = "Welcher Eintrag gemeint ist, steht nicht im Auftrag";
 /** → « Person: … · Es fehlt: … » ; un ordre qui ne porte que des ids le dit en clair. `karten` null : pas encore lu. */
 export function klartext(entwurf, karten) {
   if (!karten) return "Wird gelesen …";
-  const e = entwurf || {}, gesagt = karten.worauf && karten.worauf.get(e); if (gesagt) return gesagt;
+  const e = entwurf || {}, ln = lnAnfrage(e, karten); if (ln) return ln; const gesagt = karten.worauf && karten.worauf.get(e); if (gesagt) return gesagt;
   const satz = Object.entries(e).map(([f, v]) => {
     if (v == null || txt(v) === "" || (!Object.hasOwn(FELD, f) && STUMM.test(f))) return "";
     const z = Object.hasOwn(FELD, f) ? FELD[f](v, karten, e) : [f.charAt(0).toUpperCase() + f.slice(1), v === true ? "ja" : v === false ? "nein" : txt(v)];
