@@ -20,11 +20,16 @@ const UK = {
   uk_weg: (H, d) => H.filter((u) => u.id !== d.id),
   uk_auszug: (H, d, W) => H.map((u) => (u.id === d.id ? belegung(u, d.belegungId, (b) => ({ ...b, bis: W.heute })) : u)),
   uk_aufenthalt_weg: (H, d) => H.map((u) => (u.id === d.id ? belegung(u, d.belegungId, () => null) : u)),
+  uk_periode: (H, d) => H.map((u) => (u.id === d.id ? belegung(u, d.belegungId, (b) => ({ ...b, [d.feld]: d.wert || null })) : u)),
   uk_vertrag_weg: (H, d, W) => H.map((u) => (u.id === d.id ? { ...u, belegungen: L(u.belegungen).flatMap((b) => { const ab = tagVon(d.ab) || W.heute; return tagVon(b.von) >= ab ? [] : [{ ...b, bis: !tagVon(b.bis) || tagVon(b.bis) > ab ? ab : b.bis }]; }) } : u)),
 };
-const RUHIG_UK = { uk_weg: "Niemand aus dem Wochenplan braucht dieses Haus in den nächsten vier Wochen.", uk_auszug: "Im Wochenplan der nächsten vier Wochen braucht die Person dieses Bett danach nicht mehr.", uk_aufenthalt_weg: "Im Wochenplan der nächsten vier Wochen braucht die Person dieses Bett nicht.", uk_vertrag_weg: "Niemand aus dem Wochenplan braucht dieses Haus in den nächsten vier Wochen." };
+const RUHIG_UK = { uk_weg: "Niemand aus dem Wochenplan braucht dieses Haus in den nächsten vier Wochen.", uk_auszug: "Im Wochenplan der nächsten vier Wochen braucht die Person dieses Bett danach nicht mehr.", uk_aufenthalt_weg: "Im Wochenplan der nächsten vier Wochen braucht die Person dieses Bett nicht.", uk_periode: "Im Wochenplan der nächsten vier Wochen verliert dadurch niemand sein Bett.", uk_vertrag_weg: "Niemand aus dem Wochenplan braucht dieses Haus in den nächsten vier Wochen." };
 function unterkunft(was, d, W) {
   const H = L(W.haeuser), haus = H.find((u) => u.id === d.id); if (!haus) return null;
+  if (was === "uk_status") {   // die Belegungen bleiben stehen : gesagt wird, wer noch darin wohnt, nicht « ohne Bett »
+    if (!/^(?:Beendet|Nicht verfügbar)$/u.test(txt(d.status))) return null; const l = [...new Set(L(haus.belegungen).filter((b) => !tagVon(b.bis) || tagVon(b.bis) > W.heute).map((b) => txt(b.name)).filter(Boolean))]; if (!l.length) return ruhig("Dort wohnt niemand mehr. Das Haus wird nicht mehr vorgeschlagen.");
+    return folgen(l.length === 1 ? l[0] : l.length, l.length === 1 ? "wohnt noch dort oder zieht noch ein" : "Personen wohnen noch dort oder ziehen noch ein", "", { ...mit("Aufgabe anlegen", "Eine Aufgabe erinnert daran, sie umzuziehen.", [{ ursache: "bett", loesung: "aufgabe-bett", dinge: l.map((n) => ({ id: `ohnebett:${n}`, name: n, grund: "Umziehen" })) }]), teile: l.slice(0, 12).map((n) => ({ key: n, label: n, text: "Der Aufenthalt bleibt eingetragen, bis du ihn beendest." })) });
+  }
   const lies = (haeuser) => neueAnfragen({ weeks: W.weeks, unterkuenfte: haeuser, mitarbeiter: W.leute, baustellenAdr: (W.sd || {}).baustellenAdr || {}, regeln: W.regeln, wochen: 4 });
   const danach = UK[was](H, d, W), vor = new Set(lies(H).map((p) => `${p.id}|${p.kw}`)), neu = lies(danach).filter((p) => !vor.has(`${p.id}|${p.kw}`)); if (!neu.length) return ruhig(RUHIG_UK[was]);
   const namen = [...new Set(neu.map((p) => p.name))], erste = neu.map((p) => p.kw).sort()[0], jetzt = neu.filter((p) => p.kw === erste), tage = [...new Set(jetzt.flatMap((p) => p.tage))].sort(), wer = new Set(jetzt.map((p) => p.name)).size;
@@ -83,9 +88,9 @@ const RE = {
   re_nein: ({ e }) => folgen(txt(e.title), "bleibt danach ohne Rechnung", "", mit("Aufgabe anlegen", "Eine Aufgabe erinnert daran, die richtige Rechnung zuzuordnen.", aufgabe(e))),
 };
 
-export const VIER_GESTEN = Object.freeze([...Object.keys(UK), ...Object.keys(FG), ...Object.keys(NK), ...Object.keys(RE)]);
+export const VIER_GESTEN = Object.freeze([...Object.keys(UK), "uk_status", ...Object.keys(FG), ...Object.keys(NK), ...Object.keys(RE)]);
 /** Was für eine Geste gelesen werden muss : « uk » die Häuser, « fg » Plan und Fahrten, sonst reicht, was der Schirm in der Hand hält. */
 export function vierFolge(was, d, W = {}) {
-  if (UK[was]) return Array.isArray(W.weeks) && W.haeuser ? unterkunft(was, d, W) : null; if (FG[was]) return (d.f || d.v) && Array.isArray(W.weeks) ? FG[was](d, W) : null;
+  if (UK[was] || was === "uk_status") return Array.isArray(W.weeks) && W.haeuser ? unterkunft(was, d, W) : null; if (FG[was]) return (d.f || d.v) && Array.isArray(W.weeks) ? FG[was](d, W) : null;
   if (NK[was]) return d.n ? NK[was](d) : null; return RE[was] && d.e ? RE[was](d) : null;
 }

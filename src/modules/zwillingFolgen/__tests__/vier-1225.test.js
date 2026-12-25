@@ -21,6 +21,11 @@ describe("Unterkunft", () => {
   it("kein Haus frei : der Grund steht da, eine Aufgabe sucht eines ; Auszug nennt nur die eine Person", () => {
     const s = vierFolge("uk_auszug", { id: "h1", belegungId: "b1" }, W([h1])); expect(s.zahl).toBe("Ada Alt"); expect(s.schritte[0].loesung).toBe("aufgabe-bett"); echt(s); expect(s.loesung.satz).toContain("Kein anderes Haus");
   });
+  it("ein Datum oder ein Status fragt nur, wenn jemand etwas verliert", async () => {
+    const { folgeWennSchwer } = await import("../folge.js"), { folgenVorGesteSetzen } = await import("../schalter.js"); expect(vierFolge("uk_periode", { id: "h1", belegungId: "b1", feld: "bis", wert: heute }, W([h1])).zahl).toBe("Ada Alt"); expect(vierFolge("uk_periode", { id: "h1", belegungId: "b1", feld: "bis", wert: "2099-01-01" }, W([h1])).art).toBe("ruhig");
+    const s = vierFolge("uk_status", { id: "h1", status: "Beendet" }, W([h1])); expect(s.zahl).toBe("2"); echt(s); expect(vierFolge("uk_status", { id: "h1", status: "Aktiv" }, W([h1]))).toBeNull(); folgenVorGesteSetzen(true); const r = (x) => ({ rechnen: async () => x });
+    expect(await folgeWennSchwer("uk_periode", {}, "Ändern", r({ art: "folgen" }))).toMatchObject({ tat: "Ändern" }); expect(await folgeWennSchwer("uk_periode", {}, "", r({ art: "ruhig" }))).toBeNull(); expect(await folgeWennSchwer("uk_periode", {}, "", { rechnen: async () => { throw new Error("x"); } })).toBeNull(); folgenVorGesteSetzen(null);
+  });
   it("wer nicht im Plan steht, braucht kein Bett : ruhig ; unbekanntes Haus : nichts", () => { expect(vierFolge("uk_aufenthalt_weg", { id: "h1", belegungId: "x" }, W([h1])).art).toBe("ruhig"); expect(vierFolge("uk_weg", { id: "zz" }, W([h1]))).toBeNull(); });
 });
 describe("Fahrgemeinschaft", () => {
