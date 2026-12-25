@@ -36,6 +36,7 @@ describe("Der Zwilling löst · der Vertrag", () => {
     expect((await ausfuehren({ ursache: "beleg", loesung: "beleg-test", dinge: D, wer: LOHN })).text).toContain("Dein Profil darf"); expect(n).toBe(0);
     expect((await ausfuehren({ ursache: "beleg", loesung: "beleg-wert", dinge: [D[0]], wer: K })).text).toBe("Es fehlt: Fahrzeug."); expect(n).toBe(0);
     const r = await ausfuehren({ ursache: "beleg", loesung: "beleg-test", dinge: D, wer: K }); expect(r).toMatchObject({ ok: false, getan: [], text: "Bitte erst prüfen", zurueck: null }); expect(r.nicht).toHaveLength(3);
+    for (const roh of ["Kollision: state:notifv2", "Kollision (veraltet): state:fuhrpark"]) { tuerenSetzen({ t: async () => { throw new Error(roh); } }); const k = await ausfuehren({ ursache: "beleg", loesung: "beleg-test", dinge: D, wer: K }); expect(JSON.stringify(k)).not.toMatch(/state:|Kollision/); expect(k.text).toContain("noch einmal versuchen"); }
   });
   it("Dinge von außen : ohne Kennung nichts, doppelte einmal", () => { expect(dingeRein([null, {}, "a:1", { id: "a:1" }, { id: "b:2", leute: ["x", null], html: "<b>" }])).toEqual([{ id: "a:1" }, { id: "b:2", leute: ["x"] }]); });
   it("ein eigenes Recht (darf), Wissen vorab und der gezeigte Name an der Quelle", async () => {

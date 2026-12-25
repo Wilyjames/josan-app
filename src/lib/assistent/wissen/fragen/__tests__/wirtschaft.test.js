@@ -23,7 +23,7 @@ describe("S1-FRAGEN · Wirtschaft", () => {
     expect(e.antwort.kopf).toBe("Gleis Beispiel: Die Marge lässt sich noch nicht sagen, es fehlen Angaben."); expect(e.antwort.grenze).toContain("Arbeitskosten 2026 nicht hinterlegt"); expect(text(e)).not.toMatch(/Minus|Plus/);
   });
   it("wi-f1: ein Profil ohne Beträge bekommt keine", () => {
-    const e = frag("Wie ist die Marge von Gleis Beispiel?", mit("wirtschaftBild", { verborgen: true, hinweis: "" })); expect(e.refus.code).toBe("kein_recht"); expect(e.refus.nur).toEqual(["master"]); expect(text(e)).not.toContain("€");
+    const e = frag("Wie ist die Marge von Gleis Beispiel?", mit("wirtschaftBild", { verborgen: true, hinweis: "" })); expect(e.refus.code).toBe("kein_recht"); expect(e.refus.nur).toEqual(["master", "statistiker", "qm"]); expect(text(e)).not.toContain("€");
   });
   it("wi-f2: woher das Minus kommt ; Arbeit nur in der Summe ; verglichen mit demselben Kunden, wie der Schirm", () => {
     const e = frag("Warum verdienen wir auf Gleis Beispiel so wenig?"); expect(e.antwort.kopf).toContain("Am meisten zieht Kraftstoff nach unten: 2.000,00 €"); expect(text(e)).not.toMatch(/Lohn:/); expect(e.antwort.grenze).toContain("nur in der Summe");
