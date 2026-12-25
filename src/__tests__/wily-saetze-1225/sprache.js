@@ -28,7 +28,7 @@ export default [
   ["master", "Stell den Fuhrpark auf Stufe 3", "g:regler_stufe"],
   ["master", "Kann Max sich anmelden?", "sys-f20"],
   ["chefin", "Läuft morgen alles?", "plan-f28"],
-  ["chefin", "Wieviel Leute brauchen wir nächste Woche?", "plan-f28"],
+  ["chefin", "Wieviel Leute brauchen wir nächste Woche?", "plan-f50"],
   ["chefin", "Genehmige alles was offen ist beim Urlaub", "g:urlaub_entscheiden"],
   ["unterkunft", "Max und Anna ziehen am Sonntag aus", "g:uk_auszug"],
   ["unterkunft", "haus muster hat jetzt fünf betten", "g:uk_betten"],
