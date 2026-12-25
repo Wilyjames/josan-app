@@ -12,11 +12,11 @@ export async function laden() { if (M) return M; const g = await import("./gewic
 export const modellSetzen = (m) => { M = m; };
 export function auspacken(g) {
   const istMa = (k) => /^(?:ma[-_]|wetter$)/u.test(k), n = g.klassen.map((k) => k[0]);
-  return { dim: g.dim, E: ausBase64(g.e), A: ausBase64(g.a), as: Float32Array.from(g.as), es: g.es, B: Float32Array.from(g.b), id: n, satz: g.klassen.map((k) => k[1] || ""), ma: n.map((_, i) => i).filter((i) => istMa(n[i]) || n[i] === "nix"), buero: n.map((_, i) => i).filter((i) => !istMa(n[i])) };
+  const E = ausBase64(g.e); return { dim: g.dim, eimer: E.length / g.dim, E, A: ausBase64(g.a), as: Float32Array.from(g.as), es: g.es, B: Float32Array.from(g.b), id: n, satz: g.klassen.map((k) => k[1] || ""), ma: n.map((_, i) => i).filter((i) => istMa(n[i]) || n[i] === "nix"), buero: n.map((_, i) => i).filter((i) => !istMa(n[i])) };
 }
 /** Klasse und Sicherheit, die beste zuerst. Zwillinge (gleich1225.js) zählen zusammen, die stärkere steht dafür. */
 export function klassen(satz, { drole = null, woerter = null } = {}) {
-  if (!M) return []; const f = merkmale(worte(satz, woerter)); if (!f.length) return []; const { dim, E, A, as, es, B } = M, v = new Float32Array(dim), m = es * f.length ** -0.75;
+  if (!M) return []; const f = merkmale(worte(satz, woerter), M.eimer); if (!f.length) return []; const { dim, E, A, as, es, B } = M, v = new Float32Array(dim), m = es * f.length ** -0.75;
   for (const x of f) { const o = x * dim; for (let k = 0; k < dim; k++) v[k] += E[o + k]; } for (let k = 0; k < dim; k++) v[k] *= m;
   const K = drole ? M.buero : M.ma, z = new Float32Array(K.length); let max = -1e9, s = 0; K.forEach((c, i) => { let p = 0; const o = c * dim; for (let k = 0; k < dim; k++) p += A[o + k] * v[k]; z[i] = p * as[c] + B[c]; if (z[i] > max) max = z[i]; });
   for (let i = 0; i < z.length; i++) { z[i] = Math.exp(z[i] - max); s += z[i]; }
@@ -43,5 +43,5 @@ export function trainiert(satz, { drole = null, woerter = null, klar = null, daz
     if (aus.length === 3) break;
   }
   // Ein gesagter Tag oder Name, der in der Lesart fehlt : sie gilt nie allein (« Silvester frei? » ist nicht « mein nächster freier Tag »)
-  const zahlen = (t) => (String(t).match(/\d+/gu) || []).map(Number), fehlt = (x, w) => !!w && !x.ruf && !x.satz.toLowerCase().includes(String(w).toLowerCase().split(" ").pop()); return aus.map((x) => ((fehlt(x, m.z) && !(!drole && x.art === "frage" && /^heute/iu.test(m.z))) || fehlt(x, m.p) || (!x.ruf && x.art === "auftrag" && zahlen(klar || roh).some((n) => !zahlen(x.satz).includes(n))) ? { ...x, verliert: true } : x));
+  const zahlen = (t) => (String(t).match(/\d+/gu) || []).map(Number), fehlt = (x, w) => !!w && !x.ruf && x.id !== "ma_schein_da" && !x.satz.toLowerCase().includes(String(w).toLowerCase().split(" ").pop()); return aus.map((x) => ((fehlt(x, m.z) && !(!drole && x.art === "frage" && /^heute/iu.test(m.z))) || fehlt(x, m.p) || (!x.ruf && x.art === "auftrag" && zahlen(klar || roh).some((n) => !zahlen(x.satz).includes(n))) ? { ...x, verliert: true } : x));
 }

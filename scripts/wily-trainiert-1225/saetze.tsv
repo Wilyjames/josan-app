@@ -63432,3 +63432,1162 @@ g:kosten-zuordnen	s5	Ordne die offenen Kosten zu und zeig mir dann, was übrig b
 g:kosten-zuordnen	s5	Teil die freien Kosten den Aufträgen zu, und die vom November zuerst.
 g:kosten-zuordnen	s5	Ordne die Kosten zu.
 g:kosten-zuordnen	s5	Den einen Betrag musst du noch zuordnen.
+ma_ja	ma1	Montag passt
+ma_ja	ma1	ja montag bin ich dabei
+ma_ja	ma1	Schicht am Montag geht klar
+ma_ja	ma1	ich komm am montag
+ma_ja	ma1	Bestätige Montag
+ma_ja	ma1	montag ok
+ma_ja	ma1	kannst montag für mich bestätigen
+ma_ja	ma1	mach mal ja bei der schicht montag
+ma_ja	ma1	bin montag da
+ma_ja	ma1	Ich sage für Montag zu
+ma_ja	ma1	den dienst montag nehm ich
+ma_ja	ma1	bestätig alle meine schichten
+ma_ja	ma1	alle schichten nächste woche passen
+ma_ja	ma1	moandog bin i dabei
+ma_ja	ma1	Mondach jeht klar
+ma_ja	ma1	schict montag bestätigen
+ma_ja	ma1	ich hab die schicht noch nicht bestätigt mach das bitte
+ma_ja	ma1	zusage für montag
+ma_ja	ma1	montag klappt
+ma_ja	ma1	hiermit bestätige ich meinen einsatz am montag
+ma_absage	ma1	Montag kann ich nicht
+ma_absage	ma1	montag geht nicht hab arzttermin
+ma_absage	ma1	Sag die Schicht am Montag ab
+ma_absage	ma1	ich muss montag absagen weil mein kind krank ist
+ma_absage	ma1	kann am montag leider nicht kommen
+ma_absage	ma1	Ich schaffe die Schicht am Dienstag nicht
+ma_absage	ma1	dienstag wird nix bei mir
+ma_absage	ma1	lehn die schicht am dienstag ab
+ma_absage	ma1	absage für mittwoch ich hab einen termin beim amt
+ma_absage	ma1	mittwoch fall ich aus wegen umzug
+ma_absage	ma1	moandog ko i ned kumma
+ma_absage	ma1	Mondach kann ick nich
+ma_absage	ma1	montach nich möglich muss zum zahnarzt
+ma_absage	ma1	ich komm montag nicht zur arbeit
+ma_absage	ma1	nimm mich montag raus aus der schicht
+ma_absage	ma1	Dienstschicht am Mittwoch bitte absagen
+ma_absage	ma1	die schicht dienstag kann ich nicht machen
+ma_absage	ma1	Ich will die Schicht am Montag nicht
+ma_absage	ma1	für montag muss ich dir absagen
+ma_absage	ma1	schicht mittwoch absagne
+ma_unsicher	ma1	bin mir nicht sicher ob montag klappt
+ma_unsicher	ma1	montag weiß ich noch nicht
+ma_unsicher	ma1	Ob ich Dienstag kann sag ich dir morgen
+ma_unsicher	ma1	vielleicht kann ich montag nicht
+ma_unsicher	ma1	ich weiß no ned ob i am montag kann
+ma_unsicher	ma1	montag steht noch in den sternen bei mir
+ma_unsicher	ma1	kann sein dass ich dienstag nicht kann
+ma_unsicher	ma1	dienstag eventuell nicht
+ma_unsicher	ma1	weiß noch nicht wegen montag
+ma_unsicher	ma1	muss erst schauen ob montag geht
+ma_unsicher	ma1	für montag kann ich noch nichts sagen
+ma_unsicher	ma1	montag unklar bei mir
+ma_unsicher	ma1	ick weeß noch nich ob ick dienstag kann
+ma_unsicher	ma1	bei mittwoch bin ich unsicher
+ma_unsicher	ma1	Mittwoch ist noch offen bei mir
+ma_unsicher	ma1	ich sag dir noch bescheid wegen mittwoch
+ma_unsicher	ma1	noch keine ahnung ob ich montag komme
+ma_unsicher	ma1	setz montag auf unsicher
+ma_unsicher	ma1	evtl kann ich montag nicht ich muss das klären
+ma_unsicher	ma1	wegen dienstag muss ich noch meine frau fragen
+ma_spaeter	ma1	komme 20 minuten später
+ma_spaeter	ma1	ich verspäte mich um eine halbe stunde
+ma_spaeter	ma1	bin zu spät dran 15 min
+ma_spaeter	ma1	steh im stau komm 30 min später
+ma_spaeter	ma1	Ich bin erst um 8 da
+ma_spaeter	ma1	wird später heute ca 10 minuten
+ma_spaeter	ma1	hab verschlafen komme in einer stunde
+ma_spaeter	ma1	zug hat verspätung bin 25 minuten später da
+ma_spaeter	ma1	i kumm a viertelstund später
+ma_spaeter	ma1	ick komm ne halbe stunde später
+ma_spaeter	ma1	sag denen ich komme zu spät
+ma_spaeter	ma1	Ich schaffe es nicht pünktlich 40 Minuten
+ma_spaeter	ma1	verspätung 20 min
+ma_spaeter	ma1	dauert noch 15 minuten bis ich da bin
+ma_spaeter	ma1	komme heute später
+ma_spaeter	ma1	bahn fällt aus ich komm später
+ma_spaeter	ma1	ich werd mich verspäten
+ma_spaeter	ma1	bin noch unterwegs 10 minuten dauert es noch
+ma_spaeter	ma1	schaff es erst halb acht
+ma_spaeter	ma1	verspätumg 30 minuten
+ma_vorort	ma1	bin da
+ma_vorort	ma1	ich bin jetzt da
+ma_vorort	ma1	bin auf der baustelle
+ma_vorort	ma1	bin angekommen
+ma_vorort	ma1	Ich stehe am Treffpunkt
+ma_vorort	ma1	meld mich vor ort
+ma_vorort	ma1	check mich ein
+ma_vorort	ma1	bin am tor
+ma_vorort	ma1	i bin do
+ma_vorort	ma1	ick bin da
+ma_vorort	ma1	hab die baustelle erreicht
+ma_vorort	ma1	ich bin angekommen auf arbeit
+ma_vorort	ma1	einchecken
+ma_vorort	ma1	bin schon hier
+ma_vorort	ma1	ich bin auf der baustelle angekommen
+ma_vorort	ma1	melde mich an
+ma_vorort	ma1	vor ort
+ma_vorort	ma1	anwesend
+ma_vorort	ma1	bin jetz vor ort
+ma_vorort	ma1	schreib dass ich da bin
+ma_team	ma1	alle da
+ma_team	ma1	wir sind alle da
+ma_team	ma1	die mannschaft ist komplett
+ma_team	ma1	team vollständig
+ma_team	ma1	das team ist komplett da
+ma_team	ma1	mir san olle do
+ma_team	ma1	wa sind alle da
+ma_team	ma1	keiner fehlt
+ma_team	ma1	alle leute sind auf der baustelle
+ma_team	ma1	unser team ist vollzählig
+ma_team	ma1	es sind alle gekommen
+ma_team	ma1	meld das team vollständig
+ma_team	ma1	komplett hier
+ma_team	ma1	alle kollegen sind da
+ma_team	ma1	die kolonne ist komplett
+ma_team	ma1	alle anwesend
+ma_team	ma1	jeder ist da
+ma_team	ma1	wir sind vollzählig
+ma_team	ma1	team ist da
+ma_team	ma1	alle sin da
+ma_kollege_fehlt	ma1	Falk ist nicht da
+ma_kollege_fehlt	ma1	falk fehlt
+ma_kollege_fehlt	ma1	der falk is ned kumma
+ma_kollege_fehlt	ma1	wo bleibt falk der ist nicht gekommen
+ma_kollege_fehlt	ma1	Falk ist nicht zur Arbeit erschienen
+ma_kollege_fehlt	ma1	falk ist heute nicht aufgetaucht
+ma_kollege_fehlt	ma1	uns fehlt der falk
+ma_kollege_fehlt	ma1	Meld bitte dass Falk fehlt
+ma_kollege_fehlt	ma1	ein kollege ist nicht gekommen
+ma_kollege_fehlt	ma1	einer fehlt noch
+ma_kollege_fehlt	ma1	falk nicht da
+ma_kollege_fehlt	ma1	falk is nich da
+ma_kollege_fehlt	ma1	der falk ist nicht erschienen
+ma_kollege_fehlt	ma1	kollege fehlt
+ma_kollege_fehlt	ma1	einer von uns fehlt
+ma_kollege_fehlt	ma1	Es fehlt noch jemand
+ma_kollege_fehlt	ma1	falk kam nicht
+ma_kollege_fehlt	ma1	wir warten noch auf falk der kommt nicht
+ma_kollege_fehlt	ma1	falk demowski fehlt heute
+ma_kollege_fehlt	ma1	falk ist nicht auf der baustelle
+ma_leute	ma1	wir sind zu wenig leute
+ma_leute	ma1	uns fehlen zwei mann
+ma_leute	ma1	wir brauchen noch leute für morgen
+ma_leute	ma1	brauch noch einen mann hier
+ma_leute	ma1	schick uns noch jemand
+ma_leute	ma1	mir brauchn no oan
+ma_leute	ma1	wir schaffen das nicht zu zweit
+ma_leute	ma1	zu wenig personal hier
+ma_leute	ma1	kannst du noch einen schicken
+ma_leute	ma1	wir brauchen verstärkung
+ma_leute	ma1	es fehlen leute
+ma_leute	ma1	morgen brauchen wir 2 leute mehr
+ma_leute	ma1	wir sind unterbesetzt
+ma_leute	ma1	wa brauchen noch zwee leute
+ma_leute	ma1	zwei leute zu wenig heute
+ma_leute	ma1	bitte mehr personal
+ma_leute	ma1	brauchen dringend hilfe zu wenig leute
+ma_leute	ma1	ohne einen dritten mann geht das nicht
+ma_leute	ma1	noch ein sipo wär gut für morgen
+ma_leute	ma1	wir brauchen mher leute
+ma_problem	ma1	es gibt ein problem
+ma_problem	ma1	hier stimmt was nicht mit der absperrung
+ma_problem	ma1	die absperrung ist kaputt
+ma_problem	ma1	problem auf der baustelle
+ma_problem	ma1	Das Tor ist zu wir kommen nicht rein
+ma_problem	ma1	ich komm nicht auf die baustelle das tor ist abgeschlossen
+ma_problem	ma1	der zaun ist umgefallen
+ma_problem	ma1	hier liegt ein kabel offen
+ma_problem	ma1	a problem auf da baustell
+ma_problem	ma1	hier ist strom ausgefallen
+ma_problem	ma1	baustelle steht unter wasser
+ma_problem	ma1	bei uns ist die warnanlage ausgefallen
+ma_problem	ma1	wir können nicht arbeiten der bagger steht im weg
+ma_problem	ma1	ich will ein problem melden
+ma_problem	ma1	Problem melden: Licht ist aus
+ma_problem	ma1	hier brennt kein licht auf der baustelle
+ma_problem	ma1	der bauleiter lässt uns nicht rein
+ma_problem	ma1	meld mal ein problem die leiter ist kaputt
+ma_problem	ma1	hier ist was schief gelaufen
+ma_problem	ma1	problen auf der baustelle
+ma_abweichung	ma1	abweichung melden
+ma_abweichung	ma1	ich will eine abweichung melden
+ma_abweichung	ma1	Abweichung: Kunde kam zu spät
+ma_abweichung	ma1	es gab eine abweichung
+ma_abweichung	ma1	meld ne abweichung
+ma_abweichung	ma1	trag eine abweichung ein
+ma_abweichung	ma1	abweichung erfassen der weg war gesperrt
+ma_abweichung	ma1	neue abweichung
+ma_abweichung	ma1	eine abweichung bitte aufnehmen
+ma_abweichung	ma1	Hier gab es eine Abweichung vom Plan
+ma_abweichung	ma1	a abweichung melden
+ma_abweichung	ma1	ick will ne abweichung melden
+ma_abweichung	ma1	Abweichung schreiben: Schild fehlt
+ma_abweichung	ma1	mach eine abweichung auf
+ma_abweichung	ma1	hab ne abweichung zu melden
+ma_abweichung	ma1	nimm eine abweichung auf
+ma_abweichung	ma1	bitte abweichung eintragen
+ma_abweichung	ma1	Abweichung heute: Material war falsch
+ma_abweichung	ma1	kannst du eine abweichung melden
+ma_feierabend	ma1	feierabend
+ma_feierabend	ma1	mach feierabend
+ma_feierabend	ma1	bin fertig für heute
+ma_feierabend	ma1	ich geh jetzt heim
+ma_feierabend	ma1	Schluss für heute
+ma_feierabend	ma1	schicht ist zu ende
+ma_feierabend	ma1	ich mach schluss
+ma_feierabend	ma1	feieromd
+ma_feierabend	ma1	ick mach feierabend
+ma_feierabend	ma1	fertig mit der arbeit
+ma_feierabend	ma1	ich bin durch für heute
+ma_feierabend	ma1	check mich aus
+ma_feierabend	ma1	melde mich ab
+ma_feierabend	ma1	wir haben feierabend
+ma_feierabend	ma1	arbeit ist fertig ich fahr heim
+ma_feierabend	ma1	auschecken
+ma_feierabend	ma1	feierabnd
+ma_feierabend	ma1	trag meinen feierabend ein
+ma_feierabend	ma1	jetzt ist feierabend
+ma_feierabend	ma1	schicht beendet
+ma_ist	ma1	heute 7 bis 16 uhr
+ma_ist	ma1	ich hab heute von 7 bis 16 gearbeitet
+ma_ist	ma1	hab von sieben bis vier gearbeitet
+ma_ist	ma1	trag meine zeit ein 7 bis 15 uhr
+ma_ist	ma1	arbeitszeit heute 6:30 bis 15:30
+ma_ist	ma1	war heute von 7 bis halb vier da
+ma_ist	ma1	Meine Zeit heute: 07:00 bis 16:00
+ma_ist	ma1	i hob heit vo siebn bis viere garbat
+ma_ist	ma1	ick hab heute von 7 bis 15 uhr jearbeitet
+ma_ist	ma1	stunden eintragen heute 7-16
+ma_ist	ma1	heut 7-15
+ma_ist	ma1	schreib auf ich war von 7 bis 17 uhr da
+ma_ist	ma1	zeiten melden
+ma_ist	ma1	ich möchte meine zeit melden
+ma_ist	ma1	ist-zeit heute 7 bis 16
+ma_ist	ma1	gearbeitet 7:00 - 15:45
+ma_ist	ma1	heute bis 17 uhr gearbeitet ab 7
+ma_ist	ma1	notier 7 bis 16 uhr
+ma_ist	ma1	ich habe gestern gearbeitet von 7 bis 15 uhr
+ma_ist	ma1	arbeizszeit 7 bis 16
+ma_zeit_falsch	ma1	meine stunden stimmen nicht
+ma_zeit_falsch	ma1	da sind zu wenig stunden drin
+ma_zeit_falsch	ma1	die stunden vom montag sind falsch
+ma_zeit_falsch	ma1	ich hab am montag mehr gearbeitet als da steht
+ma_zeit_falsch	ma1	montag waren es 9 stunden nicht 8
+ma_zeit_falsch	ma1	meine zeiten sind falsch
+ma_zeit_falsch	ma1	mir fehlt eine stunde am montag
+ma_zeit_falsch	ma1	stunden reklamieren
+ma_zeit_falsch	ma1	ihr habt meine stunden falsch
+ma_zeit_falsch	ma1	de stunden stimma ned
+ma_zeit_falsch	ma1	die stunden da stimmen nich
+ma_zeit_falsch	ma1	abrechnung stimmt nicht montag
+ma_zeit_falsch	ma1	meine stunden vom dienstag sind verkehrt
+ma_zeit_falsch	ma1	am dienstag war ich länger da als eingetragen
+ma_zeit_falsch	ma1	da steht 7 stunden es waren aber 9 am montag
+ma_zeit_falsch	ma1	falsche stunden
+ma_zeit_falsch	ma1	stunden sind nicht richtig
+ma_zeit_falsch	ma1	ich will meine stunden korrigieren lassen
+ma_zeit_falsch	ma1	bitte prüfen montag stimmt die zeit nicht
+ma_zeit_falsch	ma1	meine studen stimmen nicht
+ma_tag_fehlt	ma1	ein tag fehlt in meinen stunden
+ma_tag_fehlt	ma1	der 19.12. fehlt
+ma_tag_fehlt	ma1	der 19.12. fehlt bei meinen stunden da hab ich 8 stunden gearbeitet
+ma_tag_fehlt	ma1	am 19.12. war ich arbeiten steht aber nicht drin
+ma_tag_fehlt	ma1	mir fehlt der samstag in der abrechnung
+ma_tag_fehlt	ma1	ihr habt einen tag vergessen
+ma_tag_fehlt	ma1	da fehlt a tag bei mir
+ma_tag_fehlt	ma1	samstag ist nicht eingetragen hab aber gearbeitet
+ma_tag_fehlt	ma1	der 19.12. ist nicht drin
+ma_tag_fehlt	ma1	letzten samstag hab ich gearbeitet der tag fehlt
+ma_tag_fehlt	ma1	tag nachtragen 19.12.
+ma_tag_fehlt	ma1	fehlenden tag melden
+ma_tag_fehlt	ma1	trag den 19.12. nach 8 stunden
+ma_tag_fehlt	ma1	da fehlt een tag
+ma_tag_fehlt	ma1	meine stunden vom 19.12. fehlen komplett
+ma_tag_fehlt	ma1	in der stundenliste fehlt ein tag
+ma_tag_fehlt	ma1	ich hab am 19.12. gearbeitet und nix steht drin
+ma_tag_fehlt	ma1	einen tag nachmelden
+ma_tag_fehlt	ma1	der 19. dezember fehlt in meinem konto
+ma_tag_fehlt	ma1	ein tag feht
+ma_krank	ma1	bin krank
+ma_krank	ma1	ich bin krank morgen
+ma_krank	ma1	kann nicht kommen bin krank
+ma_krank	ma1	mir gehts nicht gut ich bleib zuhause
+ma_krank	ma1	hab fieber
+ma_krank	ma1	bin krankgeschrieben bis mittwoch
+ma_krank	ma1	meld mich krank
+ma_krank	ma1	krankmeldung ab morgen
+ma_krank	ma1	i bin krank
+ma_krank	ma1	ick bin krank
+ma_krank	ma1	krank bis freitag
+ma_krank	ma1	ich lieg flach
+ma_krank	ma1	ich hab grippe kann morgen nicht
+ma_krank	ma1	war beim arzt bin drei tage krank
+ma_krank	ma1	möchte mich krankmelden
+ma_krank	ma1	bin seit heute krank
+ma_krank	ma1	erkältet komme morgen nicht
+ma_krank	ma1	magen darm bin raus für morgen
+ma_krank	ma1	krnak morgen
+ma_krank	ma1	mir ist schlecht ich kann heute nicht arbeiten
+ma_schein	ma1	krankenschein schicken
+ma_schein	ma1	au hochladen
+ma_schein	ma1	hier ist meine krankmeldung vom arzt
+ma_schein	ma1	ich will meine au abgeben
+ma_schein	ma1	hab den krankenschein bekommen wo schick ich den hin
+ma_schein	ma1	schick meinen krankenschein
+ma_schein	ma1	krankenschein hochladen
+ma_schein	ma1	ich hab die krankschreibung hier
+ma_schein	ma1	au bescheinigung senden
+ma_schein	ma1	kronkenschein schicken
+ma_schein	ma1	den gelben schein schicken
+ma_schein	ma1	gelber schein
+ma_schein	ma1	foto vom krankenschein senden
+ma_schein	ma1	attest schicken
+ma_schein	ma1	mein attest hochladen
+ma_schein	ma1	ick will den krankenschein schicken
+ma_schein	ma1	krankmeldung hochladen
+ma_schein	ma1	schein vom arzt abgeben
+ma_schein	ma1	krankenschien schicken
+ma_schein	ma1	kann ich dir meinen krankenschein geben
+ma_unfall	ma1	es gab einen unfall
+ma_unfall	ma1	hab mich verletzt
+ma_unfall	ma1	arbeitsunfall
+ma_unfall	ma1	bin gestürzt knie tut weh
+ma_unfall	ma1	ich hab mich geschnitten
+ma_unfall	ma1	ein kollege hat sich verletzt
+ma_unfall	ma1	unfall melden
+ma_unfall	ma1	hab mir den fuß verknackst auf der baustelle
+ma_unfall	ma1	unfall auf der baustelle
+ma_unfall	ma1	i hob mi verletzt
+ma_unfall	ma1	ick hab mir verletzt
+ma_unfall	ma1	finger eingeklemmt
+ma_unfall	ma1	mir ist was auf den fuß gefallen
+ma_unfall	ma1	bin umgeknickt bei der arbeit
+ma_unfall	ma1	arbeitsunfall melden: gestolpert
+ma_unfall	ma1	ein unfall ist passiert
+ma_unfall	ma1	verletzung melden
+ma_unfall	ma1	falk ist gestürzt
+ma_unfall	ma1	hab mir in die hand geschnitten
+ma_unfall	ma1	ufall melden
+ma_urlaub	ma1	ich will urlaub
+ma_urlaub	ma1	urlaub vom 11.1. bis 15.1.
+ma_urlaub	ma1	brauche urlaub vom 11. bis 15. januar
+ma_urlaub	ma1	ich hätte gern urlaub nächste woche
+ma_urlaub	ma1	kann ich vom 11.1. bis 15.1. frei haben
+ma_urlaub	ma1	ich brauch am 12.1. frei
+ma_urlaub	ma1	urlaub beantragen
+ma_urlaub	ma1	urlaubsantrag 11.1.-15.1.
+ma_urlaub	ma1	i mecht urlaub
+ma_urlaub	ma1	ick will urlaub vom 11.1. bis 15.1.
+ma_urlaub	ma1	eine woche urlaub ab 11.1.
+ma_urlaub	ma1	trag urlaub für mich ein vom 11.1. bis 15.1.
+ma_urlaub	ma1	möchte im januar urlaub nehmen
+ma_urlaub	ma1	ich will am 12. januar freinehmen
+ma_urlaub	ma1	einen tag frei am 12.1.
+ma_urlaub	ma1	urlabu vom 11.1. bis 15.1.
+ma_urlaub	ma1	wir wollen verreisen 11.1. bis 15.1.
+ma_urlaub	ma1	reich meinen urlaub ein 11.1. bis 15.1.
+ma_urlaub	ma1	ich nehm mir vom 11. bis zum 15.1. urlaub
+ma_urlaub	ma1	ferien 11.1. bis 15.1.
+ma_antrag_weg	ma1	zieh meinen urlaub zurück
+ma_antrag_weg	ma1	urlaub stornieren
+ma_antrag_weg	ma1	ich brauch den urlaub doch nicht
+ma_antrag_weg	ma1	mein urlaub im februar soll weg
+ma_antrag_weg	ma1	storniere den urlaubsantrag
+ma_antrag_weg	ma1	antrag zurückziehen
+ma_antrag_weg	ma1	nimm meinen antrag zurück
+ma_antrag_weg	ma1	i brauch den urlaub nimmer
+ma_antrag_weg	ma1	den urlaub bitte streichen
+ma_antrag_weg	ma1	will doch keinen urlaub
+ma_antrag_weg	ma1	urlaub absagen
+ma_antrag_weg	ma1	ich will meinen urlaubsantrag zurückziehen
+ma_antrag_weg	ma1	lösch meinen urlaubsantrag
+ma_antrag_weg	ma1	mein urlaubsantrag hat sich erledigt
+ma_antrag_weg	ma1	urlaub vom 8.2. zurücknehmen
+ma_antrag_weg	ma1	doch kein urlaub
+ma_antrag_weg	ma1	ick zieh meinen urlaub zurück
+ma_antrag_weg	ma1	den antrag vom 8.2. stornieren
+ma_antrag_weg	ma1	meinen urlaub bitte wieder löschen
+ma_antrag_weg	ma1	urlaub stornirn
+ma_vorschuss	ma1	brauch vorschuss
+ma_vorschuss	ma1	ich brauch 200 euro vorschuss
+ma_vorschuss	ma1	kann ich 200 euro vorschuss haben
+ma_vorschuss	ma1	vorschuss 200
+ma_vorschuss	ma1	bitte 200 € vorschuss auszahlen
+ma_vorschuss	ma1	kannst mir 200 euro vorstrecken
+ma_vorschuss	ma1	i brauch an vorschuss
+ma_vorschuss	ma1	ick brauch vorschuss 200 euro
+ma_vorschuss	ma1	abschlag 200 euro
+ma_vorschuss	ma1	ich brauche geld vorher 200 euro
+ma_vorschuss	ma1	200 euro im voraus bitte
+ma_vorschuss	ma1	einen teil vom lohn vorher 200 euro
+ma_vorschuss	ma1	bin knapp bei kasse brauch 200 euro vorschuss
+ma_vorschuss	ma1	lohnvorschuss beantragen
+ma_vorschuss	ma1	ich möchte einen vorschuss beantragen
+ma_vorschuss	ma1	vorschus 200 euro
+ma_vorschuss	ma1	gib mir 200 euro vom lohn vorab
+ma_vorschuss	ma1	ist ein vorschuss von 200 möglich
+ma_vorschuss	ma1	vorschuss bitte zweihundert euro
+ma_vorschuss	ma1	ich will 200 euro abschlag
+ma_anliegen	ma1	ich hab ein anliegen
+ma_anliegen	ma1	ich brauch einen neuen spind
+ma_anliegen	ma1	ich hab eine bitte ans büro
+ma_anliegen	ma1	anliegen: neuer ausweis
+ma_anliegen	ma1	ich möchte ein anliegen schicken
+ma_anliegen	ma1	ich brauch eine bescheinigung
+ma_anliegen	ma1	ich brauche eine arbeitsbescheinigung
+ma_anliegen	ma1	mein ausweis ist weg ich brauch einen neuen
+ma_anliegen	ma1	ich hätte da ein anliegen
+ma_anliegen	ma1	i hätt a bitte ans büro
+ma_anliegen	ma1	ich brauche eine kopie von meinem vertrag
+ma_anliegen	ma1	ich brauch einen termin im büro
+ma_anliegen	ma1	bitte ans büro: neuer spind
+ma_anliegen	ma1	kann mir jemand beim formular helfen
+ma_anliegen	ma1	ich brauch eine bescheinigung fürs amt
+ma_anliegen	ma1	anligen senden
+ma_anliegen	ma1	ich möchte mit der chefin sprechen
+ma_anliegen	ma1	ich möchte eine beschwerde schicken
+ma_anliegen	ma1	hab was auf dem herzen für das büro
+ma_anliegen	ma1	ich will was beim büro beantragen
+ma_frage	ma1	frag das büro wann der lohn kommt
+ma_frage	ma1	ich hab eine frage ans büro
+ma_frage	ma1	frage ans büro: wann kommt die jacke
+ma_frage	ma1	frag mal nach ob samstag gearbeitet wird
+ma_frage	ma1	kannst du im büro fragen ob ich früher gehen kann
+ma_frage	ma1	frag im büro wann die feier ist
+ma_frage	ma1	kannst mal nachfragen wann ich die stiefel krieg
+ma_frage	ma1	i hob a frag ans büro
+ma_frage	ma1	ick hab ne frage ans büro
+ma_frage	ma1	frag nach wann wir ausgezahlt werden
+ma_frage	ma1	ich will was fragen
+ma_frage	ma1	frag die chefin ob ich nächste woche anders arbeiten kann
+ma_frage	ma1	fragen ob es arbeitshosen gibt
+ma_frage	ma1	frage: bekomme ich fahrgeld
+ma_frage	ma1	frag bitte nach meinem ausweis
+ma_frage	ma1	ich möchte das büro etwas fragen
+ma_frage	ma1	büro fragen wann der kurs ist
+ma_frage	ma1	erkundige dich im büro nach meinem vertrag
+ma_frage	ma1	frga das büro wann der bus fährt
+ma_frage	ma1	frag nach ob die schulung stattfindet
+ma_tausch	ma1	ich will die schicht montag mit falk tauschen
+ma_tausch	ma1	schicht tauschen
+ma_tausch	ma1	kann ich montag mit falk tauschen
+ma_tausch	ma1	tausch meine schicht am montag
+ma_tausch	ma1	wer kann mit mir tauschen montag
+ma_tausch	ma1	ich möchte tauschen
+ma_tausch	ma1	falk und ich wollen montag tauschen
+ma_tausch	ma1	tausch mit falk am montag
+ma_tausch	ma1	i mecht am montag mim falk tauschn
+ma_tausch	ma1	ick will mit falk tauschen
+ma_tausch	ma1	schichttausch montag
+ma_tausch	ma1	frag falk ob er montag mit mir tauscht
+ma_tausch	ma1	ich such jemand zum tauschen für dienstag
+ma_tausch	ma1	dienstag tauschen mit falk
+ma_tausch	ma1	meine schicht am mittwoch gegen eine andere tauschen
+ma_tausch	ma1	tauschen
+ma_tausch	ma1	kann jemand meine schicht am montag übernehmen
+ma_tausch	ma1	falk macht montag für mich
+ma_tausch	ma1	ich würde gern meinen dienst tauschen
+ma_tausch	ma1	schciht tauschen montag
+ma_tausch_ja	ma1	tausch annehmen
+ma_tausch_ja	ma1	ich nehm den tausch an
+ma_tausch_ja	ma1	ja ich tausche mit arvid
+ma_tausch_ja	ma1	tausch mit arvid geht klar
+ma_tausch_ja	ma1	ich mach den tausch mit arvid
+ma_tausch_ja	ma1	den tausch von arvid annehmen
+ma_tausch_ja	ma1	tausch passt
+ma_tausch_ja	ma1	mit arvid tauschen ist ok für mich
+ma_tausch_ja	ma1	i nimm den tausch o
+ma_tausch_ja	ma1	ick nehm den tausch an
+ma_tausch_ja	ma1	sag ja zum tausch
+ma_tausch_ja	ma1	tausch ok
+ma_tausch_ja	ma1	bestätige den tausch mit arvid
+ma_tausch_ja	ma1	ich bin mit dem tausch einverstanden
+ma_tausch_ja	ma1	arvid kann meine schicht haben tausch ist ok
+ma_tausch_ja	ma1	dem tausch stimme ich zu
+ma_tausch_ja	ma1	tauschanfrage annehmen
+ma_tausch_ja	ma1	tausch zusagen
+ma_tausch_ja	ma1	ja zum tausch
+ma_tausch_ja	ma1	tasuch annehmen
+ma_tausch_nein	ma1	tausch ablehnen
+ma_tausch_nein	ma1	ich will nicht tauschen
+ma_tausch_nein	ma1	nein zum tausch
+ma_tausch_nein	ma1	ich tausche nicht mit sverre
+ma_tausch_nein	ma1	den tausch lehn ich ab
+ma_tausch_nein	ma1	kein tausch
+ma_tausch_nein	ma1	tausch geht nicht bei mir
+ma_tausch_nein	ma1	sag sverre ich tausche nicht
+ma_tausch_nein	ma1	i mog ned tauschn
+ma_tausch_nein	ma1	ick will nich tauschen
+ma_tausch_nein	ma1	tauschanfrage ablehnen
+ma_tausch_nein	ma1	den tausch von sverre ablehnen
+ma_tausch_nein	ma1	tausch passt mir nicht
+ma_tausch_nein	ma1	ich nehm den tausch nicht an
+ma_tausch_nein	ma1	tausch absagen
+ma_tausch_nein	ma1	kann nicht tauschen hab selber was vor
+ma_tausch_nein	ma1	mit dem tausch bin ich nicht einverstanden
+ma_tausch_nein	ma1	lehn den tausch ab
+ma_tausch_nein	ma1	tausch mit sverre klappt nicht
+ma_tausch_nein	ma1	tasuch ablehnen
+ma_fahrt_ja	ma1	ich fahr mit
+ma_fahrt_ja	ma1	fahre mit
+ma_fahrt_ja	ma1	ich fahr bei euch mit
+ma_fahrt_ja	ma1	bin bei der fahrt dabei
+ma_fahrt_ja	ma1	mitfahrt bestätigen
+ma_fahrt_ja	ma1	ja ich fahre mit
+ma_fahrt_ja	ma1	i fahr mit
+ma_fahrt_ja	ma1	ick fahr mit
+ma_fahrt_ja	ma1	ich komm mit im auto
+ma_fahrt_ja	ma1	ich steig mit ein
+ma_fahrt_ja	ma1	bestätige die mitfahrt
+ma_fahrt_ja	ma1	nehmt mich mit
+ma_fahrt_ja	ma1	platz im auto passt ich fahr mit
+ma_fahrt_ja	ma1	fahrgemeinschaft geht klar
+ma_fahrt_ja	ma1	ich bin beim fahren dabei
+ma_fahrt_ja	ma1	fahrt bestätigen
+ma_fahrt_ja	ma1	ich fahre morgen mit
+ma_fahrt_ja	ma1	mitfahren ja
+ma_fahrt_ja	ma1	ich nehm den platz im auto
+ma_fahrt_ja	ma1	fahr mti
+ma_fahrt_nein	ma1	ich fahr nicht mit
+ma_fahrt_nein	ma1	ich fahr selber
+ma_fahrt_nein	ma1	brauch keinen platz im auto
+ma_fahrt_nein	ma1	fahre mit dem eigenen auto
+ma_fahrt_nein	ma1	ich komm alleine
+ma_fahrt_nein	ma1	fahrt absagen
+ma_fahrt_nein	ma1	i fahr ned mit
+ma_fahrt_nein	ma1	ick fahr nich mit
+ma_fahrt_nein	ma1	ohne mich ich fahr mit dem zug
+ma_fahrt_nein	ma1	mitfahrt absagen
+ma_fahrt_nein	ma1	ihr müsst mich nicht abholen
+ma_fahrt_nein	ma1	ihr braucht nicht auf mich warten ich fahr selbst
+ma_fahrt_nein	ma1	nehme die bahn fahr nicht mit
+ma_fahrt_nein	ma1	ich fahre heute nicht mit
+ma_fahrt_nein	ma1	ich brauch keine mitfahrgelegenheit
+ma_fahrt_nein	ma1	ich komm mit meinem auto
+ma_fahrt_nein	ma1	holt mich nicht ab
+ma_fahrt_nein	ma1	keine mitfahrt für mich
+ma_fahrt_nein	ma1	mitfahren nein
+ma_fahrt_nein	ma1	fahr nciht mit
+ma_fahrt_problem	ma1	der fahrer kommt nicht
+ma_fahrt_problem	ma1	das auto ist nicht gekommen
+ma_fahrt_problem	ma1	keiner holt mich ab
+ma_fahrt_problem	ma1	fahrer ist nicht da
+ma_fahrt_problem	ma1	ich steh hier und niemand kommt
+ma_fahrt_problem	ma1	der bus ist weggefahren ohne mich
+ma_fahrt_problem	ma1	da fahrer is ned do
+ma_fahrt_problem	ma1	der fahrer is nich da
+ma_fahrt_problem	ma1	warte seit 20 minuten auf den fahrer
+ma_fahrt_problem	ma1	mich hat keiner abgeholt
+ma_fahrt_problem	ma1	die haben mich vergessen
+ma_fahrt_problem	ma1	der fahrer geht nicht ans telefon
+ma_fahrt_problem	ma1	problem mit der fahrt
+ma_fahrt_problem	ma1	ich wurde nicht abgeholt
+ma_fahrt_problem	ma1	fahrgemeinschaft klappt nicht
+ma_fahrt_problem	ma1	das auto springt nicht an wir kommen nicht los
+ma_fahrt_problem	ma1	der fahrer hat verschlafen
+ma_fahrt_problem	ma1	wo bleibt der fahrer der kommt nicht
+ma_fahrt_problem	ma1	wir haben keinen fahrer
+ma_fahrt_problem	ma1	fahrer kommt nihct
+ma_tankgeld	ma1	brauche tankgeld
+ma_tankgeld	ma1	ich brauch geld zum tanken
+ma_tankgeld	ma1	tankgeld für montag
+ma_tankgeld	ma1	ich muss tanken
+ma_tankgeld	ma1	spritgeld bitte
+ma_tankgeld	ma1	ich brauch spritgeld für montag
+ma_tankgeld	ma1	kann ich tankgeld haben
+ma_tankgeld	ma1	der tank ist leer ich brauch geld
+ma_tankgeld	ma1	tankgeld anfragen
+ma_tankgeld	ma1	i brauch a geld zum tankn
+ma_tankgeld	ma1	ick brauch tankjeld
+ma_tankgeld	ma1	tankgeld beantragen
+ma_tankgeld	ma1	50 euro zum tanken bitte
+ma_tankgeld	ma1	tankvorschuss
+ma_tankgeld	ma1	benzingeld für montag
+ma_tankgeld	ma1	ich brauch geld für diesel
+ma_tankgeld	ma1	schick mir tankgeld
+ma_tankgeld	ma1	muss montag fahren brauch tankgeld
+ma_tankgeld	ma1	geld für sprit
+ma_tankgeld	ma1	tankgled brauch ich
+ma_tank_zurueck	ma1	zieh meine tankanfrage zurück
+ma_tank_zurueck	ma1	ich brauch kein tankgeld mehr
+ma_tank_zurueck	ma1	tankgeld doch nicht
+ma_tank_zurueck	ma1	tankanfrage stornieren
+ma_tank_zurueck	ma1	tankanfrage löschen
+ma_tank_zurueck	ma1	tankgeld anfrage zurückziehen
+ma_tank_zurueck	ma1	storniere das tankgeld
+ma_tank_zurueck	ma1	i brauch koa tankgeld mehr
+ma_tank_zurueck	ma1	ick brauch keen tankgeld mehr
+ma_tank_zurueck	ma1	meine tankanfrage kann weg
+ma_tank_zurueck	ma1	tankgeld hat sich erledigt
+ma_tank_zurueck	ma1	nimm die tankanfrage zurück
+ma_tank_zurueck	ma1	kein spritgeld mehr nötig
+ma_tank_zurueck	ma1	tankantrag zurücknehmen
+ma_tank_zurueck	ma1	anfrage fürs tanken zurückziehen
+ma_tank_zurueck	ma1	doch kein tankgeld
+ma_tank_zurueck	ma1	bitte tankanfrage streichen
+ma_tank_zurueck	ma1	tankanfrag zurückziehn
+ma_tank_zurueck	ma1	ich will meine anfrage fürs tankgeld zurücknehmen
+ma_tank_zurueck	ma1	das tankgeld brauch ich nimmer
+ma_tank_notfall	ma1	hab ohne anfrage getankt
+ma_tank_notfall	ma1	musste schnell tanken 50 euro
+ma_tank_notfall	ma1	hab selber getankt 50 euro 30 liter
+ma_tank_notfall	ma1	hab getankt ohne zu fragen
+ma_tank_notfall	ma1	notfall getankt
+ma_tank_notfall	ma1	i hob ohne anfrag tankt
+ma_tank_notfall	ma1	ick hab einfach jetankt
+ma_tank_notfall	ma1	tank war leer hab getankt
+ma_tank_notfall	ma1	ich hab auf eigene kosten getankt
+ma_tank_notfall	ma1	ich hab das tanken selbst bezahlt 50 euro
+ma_tank_notfall	ma1	unterwegs getankt tank war leer 40 euro
+ma_tank_notfall	ma1	notfalltankung
+ma_tank_notfall	ma1	ohne genehmigung getankt
+ma_tank_notfall	ma1	getankt 50 euro ohne antrag
+ma_tank_notfall	ma1	hab privat bezahlt beim tanken
+ma_tank_notfall	ma1	musste tanken konnte nicht fragen
+ma_tank_notfall	ma1	tanken musste sein 60 euro ausgelegt
+ma_tank_notfall	ma1	hab 45 euro sprit ausgelegt
+ma_tank_notfall	ma1	ich habe selbst getankt kann ich das geld wiederhaben
+ma_tank_notfall	ma1	ohne anfage getankt
+ma_beleg	ma1	tankbeleg schicken
+ma_beleg	ma1	hier ist der tankbeleg
+ma_beleg	ma1	beleg vom tanken hochladen
+ma_beleg	ma1	tankquittung schicken
+ma_beleg	ma1	tankbeleg hochladen 50 euro
+ma_beleg	ma1	ich hab den tankbeleg
+ma_beleg	ma1	foto vom tankbeleg
+ma_beleg	ma1	quittung vom tanken abgeben
+ma_beleg	ma1	tankbeleg vom 22.12.
+ma_beleg	ma1	i schick den tankbeleg
+ma_beleg	ma1	ick will den tankbeleg schicken
+ma_beleg	ma1	kassenzettel vom tanken
+ma_beleg	ma1	tankbon hochladen
+ma_beleg	ma1	wo kann ich den tankbeleg hochladen
+ma_beleg	ma1	tankbeleg abgeben
+ma_beleg	ma1	beleg für sprit senden
+ma_beleg	ma1	den beleg von der tankstelle schicken
+ma_beleg	ma1	tankrechnung hochladen
+ma_beleg	ma1	schick meinen tankbeleg
+ma_beleg	ma1	tankbelge schicken
+ma_beleg_verloren	ma1	tankbeleg verloren
+ma_beleg_verloren	ma1	ich hab den tankbeleg nicht mehr
+ma_beleg_verloren	ma1	finde den tankbeleg nicht
+ma_beleg_verloren	ma1	tankquittung ist weg
+ma_beleg_verloren	ma1	der tankbeleg ist weg
+ma_beleg_verloren	ma1	hob den tankbeleg verlorn
+ma_beleg_verloren	ma1	ick hab den tankbeleg verloren
+ma_beleg_verloren	ma1	kein tankbeleg mehr da
+ma_beleg_verloren	ma1	quittung vom tanken verloren
+ma_beleg_verloren	ma1	ich hab keinen beleg vom tanken bekommen
+ma_beleg_verloren	ma1	tankbon verloren
+ma_beleg_verloren	ma1	tankbeleg ist nass geworden kann man nicht lesen
+ma_beleg_verloren	ma1	der beleg vom tanken ist verschwunden
+ma_beleg_verloren	ma1	hab die tankquittung verlegt
+ma_beleg_verloren	ma1	tankbeleg vom 21.12. finde ich nicht
+ma_beleg_verloren	ma1	den tankbeleg gibt es nicht mehr
+ma_beleg_verloren	ma1	mir fehlt der tankbeleg
+ma_beleg_verloren	ma1	die tankstelle hat mir keinen beleg gegeben
+ma_beleg_verloren	ma1	tankbeleg verlroen
+ma_beleg_verloren	ma1	tankbeleg aus versehen weggeschmissen
+ma_material	ma1	ich hab keine handschuhe bekommen
+ma_material	ma1	handschuhe fehlen
+ma_material	ma1	material ist nicht da
+ma_material	ma1	material nicht erhalten
+ma_material	ma1	material nicht angekommen
+ma_material	ma1	die lampe ist nicht gekommen
+ma_material	ma1	hab meine sachen nicht bekommen
+ma_material	ma1	mir fehlen die handschuhe
+ma_material	ma1	i hob koane handschuah kriegt
+ma_material	ma1	ick hab keene handschuhe jekriegt
+ma_material	ma1	es fehlt material
+ma_material	ma1	das material fehlt
+ma_material	ma1	die warnweste hab ich nie bekommen
+ma_material	ma1	funkgerät nicht bekommen
+ma_material	ma1	meine handlampe ist nicht angekommen
+ma_material	ma1	uns fehlt material auf der baustelle
+ma_material	ma1	bei der lieferung fehlt was
+ma_material	ma1	ich warte noch auf meine handschuhe
+ma_material	ma1	ich hab kein funkgerät gekriegt
+ma_material	ma1	materail nicht erhalten
+ma_material_zurueck	ma1	ich geb das funkgerät zurück
+ma_material_zurueck	ma1	material zurückgeben
+ma_material_zurueck	ma1	ich will das funkgerät abgeben
+ma_material_zurueck	ma1	funkgerät zurück
+ma_material_zurueck	ma1	das funkgerät bring ich zurück
+ma_material_zurueck	ma1	i gib des funkgerät zruck
+ma_material_zurueck	ma1	ick jeb det funkgerät zurück
+ma_material_zurueck	ma1	rückgabe funkgerät
+ma_material_zurueck	ma1	hab das funkgerät ins lager gebracht
+ma_material_zurueck	ma1	ich brauch das funkgerät nicht mehr
+ma_material_zurueck	ma1	ich will meine sachen abgeben
+ma_material_zurueck	ma1	material abgeben
+ma_material_zurueck	ma1	lampe zurückgeben
+ma_material_zurueck	ma1	funkgerät ist wieder im lager
+ma_material_zurueck	ma1	gebe funkgerät ab
+ma_material_zurueck	ma1	melde rückgabe vom funkgerät
+ma_material_zurueck	ma1	ich möchte das material zurückgeben
+ma_material_zurueck	ma1	das funkgerät liegt wieder im lager
+ma_material_zurueck	ma1	bring morgen das funkgerät zurück
+ma_material_zurueck	ma1	funkgrät zurückgeben
+ma_material_verlust	ma1	ich hab die handlampe verloren
+ma_material_verlust	ma1	lampe ist weg
+ma_material_verlust	ma1	handlampe verloren
+ma_material_verlust	ma1	mir wurde die handlampe geklaut
+ma_material_verlust	ma1	ich finde das funkgerät nicht mehr
+ma_material_verlust	ma1	funkgerät ist weg
+ma_material_verlust	ma1	i hob de lampn verlorn
+ma_material_verlust	ma1	ick hab die lampe verloren
+ma_material_verlust	ma1	die handlampe wurde gestohlen
+ma_material_verlust	ma1	material verloren
+ma_material_verlust	ma1	hab was vom material verloren
+ma_material_verlust	ma1	das funkgerät ist mir abhanden gekommen
+ma_material_verlust	ma1	die lampe ist ins gleis gefallen und weg
+ma_material_verlust	ma1	funkgerät liegen gelassen jetzt ist es weg
+ma_material_verlust	ma1	jemand hat meine lampe mitgenommen
+ma_material_verlust	ma1	verlust melden handlampe
+ma_material_verlust	ma1	meine handlampe ist verschwunden
+ma_material_verlust	ma1	ich hab mein funkgerät irgendwo verloren
+ma_material_verlust	ma1	das signalhorn ist weg
+ma_material_verlust	ma1	handlampe verlorn
+ma_uebergabe_ja	ma1	ich nehm das material an
+ma_uebergabe_ja	ma1	material erhalten
+ma_uebergabe_ja	ma1	hab das material bekommen
+ma_uebergabe_ja	ma1	material ist da
+ma_uebergabe_ja	ma1	übergabe annehmen
+ma_uebergabe_ja	ma1	material annehmen
+ma_uebergabe_ja	ma1	übergabe bestätigen
+ma_uebergabe_ja	ma1	i hob des material kriegt
+ma_uebergabe_ja	ma1	ick hab det material
+ma_uebergabe_ja	ma1	alles bekommen material passt
+ma_uebergabe_ja	ma1	bestätige den erhalt vom material
+ma_uebergabe_ja	ma1	hab alles material gekriegt
+ma_uebergabe_ja	ma1	die lieferung ist da
+ma_uebergabe_ja	ma1	material ist angekommen
+ma_uebergabe_ja	ma1	material bekommen danke
+ma_uebergabe_ja	ma1	ja material hab ich
+ma_uebergabe_ja	ma1	bestätige das material
+ma_uebergabe_ja	ma1	ich hab die sachen vom lager bekommen
+ma_uebergabe_ja	ma1	material vollständig bekommen
+ma_uebergabe_ja	ma1	materil angenommen
+ma_uebergabe_nein	ma1	ich nehm das material nicht an
+ma_uebergabe_nein	ma1	übergabe ablehnen
+ma_uebergabe_nein	ma1	das material ist kaputt ich nehm das nicht
+ma_uebergabe_nein	ma1	material ablehnen
+ma_uebergabe_nein	ma1	lehn das material ab
+ma_uebergabe_nein	ma1	i nimm des ned an des is kaputt
+ma_uebergabe_nein	ma1	ick nehm det nich an
+ma_uebergabe_nein	ma1	das signalhorn nehm ich nicht an es ist kaputt
+ma_uebergabe_nein	ma1	falsches material geliefert nehm ich nicht
+ma_uebergabe_nein	ma1	das ist nicht mein material
+ma_uebergabe_nein	ma1	das signalhorn lehne ich ab
+ma_uebergabe_nein	ma1	annahme verweigern
+ma_uebergabe_nein	ma1	ich verweigere die übergabe
+ma_uebergabe_nein	ma1	das material will ich nicht
+ma_uebergabe_nein	ma1	material zurückweisen
+ma_uebergabe_nein	ma1	das horn ist defekt ich nehm es nicht
+ma_uebergabe_nein	ma1	übergabe nein
+ma_uebergabe_nein	ma1	die übergabe stimmt nicht ich lehne ab
+ma_uebergabe_nein	ma1	ich will das material nicht annehmen
+ma_uebergabe_nein	ma1	übergabe ablehnne
+ma_uebergabe_teil	ma1	hab nur einen teil bekommen
+ma_uebergabe_teil	ma1	nur zwei stirnlampen bekommen
+ma_uebergabe_teil	ma1	ich hab nur 2 von 4 stirnlampen bekommen
+ma_uebergabe_teil	ma1	es kamen nur 2 stirnlampen
+ma_uebergabe_teil	ma1	ein teil vom material fehlt
+ma_uebergabe_teil	ma1	i hob bloß zwoa stirnlampn kriegt
+ma_uebergabe_teil	ma1	ick hab nur zwee stirnlampen
+ma_uebergabe_teil	ma1	übergabe teilweise
+ma_uebergabe_teil	ma1	nur ein teil vom material ist da
+ma_uebergabe_teil	ma1	zu wenig stirnlampen geliefert nur 2
+ma_uebergabe_teil	ma1	stirnlampen sind nur 2 da
+ma_uebergabe_teil	ma1	nur teilweise erhalten
+ma_uebergabe_teil	ma1	material nicht vollständig bekommen
+ma_uebergabe_teil	ma1	nur die hälfte ist angekommen
+ma_uebergabe_teil	ma1	zwei stirnlampen sind da der rest fehlt
+ma_uebergabe_teil	ma1	hab bloß 2 stirnlampen gekriegt
+ma_uebergabe_teil	ma1	lieferung ist unvollständig
+ma_uebergabe_teil	ma1	nicht alles bekommen nur 2 stirnlampen
+ma_uebergabe_teil	ma1	teil fehlt bei der übergabe
+ma_uebergabe_teil	ma1	nru 2 stirnlampen bekommen
+ma_nachricht	ma1	schreib der dispo ich steh im stau
+ma_nachricht	ma1	sag der disposition ich bin gleich da
+ma_nachricht	ma1	sag dem büro bescheid ich brauch länger
+ma_nachricht	ma1	nachricht an die einsatzleitung: tor ist zu
+ma_nachricht	ma1	schreib dem büro das tor ist zu
+ma_nachricht	ma1	gib der dispo bescheid wir sind fertig
+ma_nachricht	ma1	meld der dispo wir sind durch
+ma_nachricht	ma1	sog da dispo i steh im stau
+ma_nachricht	ma1	sach der dispo ick steh im stau
+ma_nachricht	ma1	dispo bescheid geben wir fangen später an
+ma_nachricht	ma1	nachricht ans büro
+ma_nachricht	ma1	schreib der einsatzleitung dass wir fertig sind
+ma_nachricht	ma1	informier die dispo der kunde ist nicht da
+ma_nachricht	ma1	text an dispo: brauche rückruf
+ma_nachricht	ma1	kannst du der dispo schreiben dass ich im stau stehe
+ma_nachricht	ma1	schick dem büro eine nachricht: bin morgen früher da
+ma_nachricht	ma1	büro soll mich anrufen
+ma_nachricht	ma1	sag der dispo sie soll mich anrufen
+ma_nachricht	ma1	schreib den planern dass morgen niemand kommt
+ma_nachricht	ma1	schrieb der dispo ich steh im stau
+ma_kollege	ma1	schreib falk bring den schlüssel mit
+ma_kollege	ma1	sag falk er soll den schlüssel mitbringen
+ma_kollege	ma1	schick falk eine nachricht ich bin gleich da
+ma_kollege	ma1	falk soll den schlüssel mitbringen
+ma_kollege	ma1	nachricht an falk: bin gleich da
+ma_kollege	ma1	sag dem falk bescheid ich komm später
+ma_kollege	ma1	sog am falk er soll warten
+ma_kollege	ma1	sach falk ick komm gleich
+ma_kollege	ma1	frag falk ob er den schlüssel hat
+ma_kollege	ma1	falk bescheid geben ich warte am tor
+ma_kollege	ma1	schreib dem falk wo er bleibt
+ma_kollege	ma1	gib falk bescheid dass ich da bin
+ma_kollege	ma1	kannst du falk schreiben dass ich warte
+ma_kollege	ma1	text falk ich bin am tor
+ma_kollege	ma1	informier falk treffpunkt ist tor 2
+ma_kollege	ma1	schreib falk
+ma_kollege	ma1	falk eine nachricht schicken
+ma_kollege	ma1	sag falk demowski danke fürs mitnehmen
+ma_kollege	ma1	richte falk aus dass ich warte
+ma_kollege	ma1	schrieb falk ich bin da
+ma_team_schreiben	ma1	schreib dem team treffpunkt tor 2
+ma_team_schreiben	ma1	sag allen treffpunkt ist tor 2
+ma_team_schreiben	ma1	sag meinen kollegen ich bin gleich da
+ma_team_schreiben	ma1	nachricht ans team: treffpunkt tor 2
+ma_team_schreiben	ma1	schreib allen auf der baustelle wir treffen uns am tor
+ma_team_schreiben	ma1	sag den jungs ich komm später
+ma_team_schreiben	ma1	sog de leit treffpunkt is am tor
+ma_team_schreiben	ma1	sach den kollegen bescheid treffpunkt tor 2
+ma_team_schreiben	ma1	team bescheid geben treffpunkt tor 2
+ma_team_schreiben	ma1	schick meinem team eine nachricht: bis gleich
+ma_team_schreiben	ma1	informier das team treffpunkt ist tor 2
+ma_team_schreiben	ma1	schreib in die gruppe treffpunkt tor 2
+ma_team_schreiben	ma1	gruppe schreiben ich bin da
+ma_team_schreiben	ma1	gib allen bescheid dass wir um 7 anfangen
+ma_team_schreiben	ma1	sag meinem team danke für heute
+ma_team_schreiben	ma1	schreib unserer gruppe wer hat den schlüssel
+ma_team_schreiben	ma1	frag das team wer den schlüssel hat
+ma_team_schreiben	ma1	an alle kollegen: treffpunkt tor 2
+ma_team_schreiben	ma1	schreib den anderen ich warte am tor
+ma_team_schreiben	ma1	schreib meim team bin gleich da
+ma_panne	ma1	das auto ist kaputt
+ma_panne	ma1	der spiegel am auto ist ab
+ma_panne	ma1	auto hat einen platten
+ma_panne	ma1	reifen ist platt
+ma_panne	ma1	das auto springt nicht an
+ma_panne	ma1	der bus hat einen kratzer
+ma_panne	ma1	panne
+ma_panne	ma1	wir haben eine panne
+ma_panne	ma1	s auto is hi
+ma_panne	ma1	det auto is kaputt
+ma_panne	ma1	am auto leuchtet die motorlampe
+ma_panne	ma1	scheibe am auto gerissen
+ma_panne	ma1	schaden am auto melden
+ma_panne	ma1	ich hab den spiegel abgefahren
+ma_panne	ma1	das auto verliert öl
+ma_panne	ma1	bremsen quietschen am auto
+ma_panne	ma1	ich hab eine delle ins auto gefahren
+ma_panne	ma1	licht am auto geht nicht
+ma_panne	ma1	fahrzeug defekt
+ma_panne	ma1	auto kaput
+ma_auto	ma1	brauch ein auto
+ma_auto	ma1	ich brauch morgen ein auto
+ma_auto	ma1	kann ich morgen ein auto haben
+ma_auto	ma1	gibts ein auto für mich morgen
+ma_auto	ma1	fahrzeug anfragen
+ma_auto	ma1	ich hab morgen kein auto
+ma_auto	ma1	i brauch morgn a auto
+ma_auto	ma1	ick brauch morgen ne karre
+ma_auto	ma1	ich brauche ein fahrzeug für montag
+ma_auto	ma1	auto für montag bitte
+ma_auto	ma1	ein firmenwagen für montag
+ma_auto	ma1	ich möchte ein auto für morgen
+ma_auto	ma1	wie komm ich zu einem auto für montag
+ma_auto	ma1	bus für montag anfragen
+ma_auto	ma1	bitte ein fahrzeug für morgen
+ma_auto	ma1	mir fehlt ein auto für morgen
+ma_auto	ma1	ich will mir ein auto leihen für montag
+ma_auto	ma1	auto anfordern
+ma_auto	ma1	firmenauto beantragen
+ma_auto	ma1	brauch morgen ein ato
+ma_unterkunft	ma1	die heizung in der unterkunft geht nicht
+ma_unterkunft	ma1	heizung ist kalt
+ma_unterkunft	ma1	im zimmer ist es kalt
+ma_unterkunft	ma1	dusche ist kaputt
+ma_unterkunft	ma1	kein warmes wasser in der unterkunft
+ma_unterkunft	ma1	das bett ist kaputt
+ma_unterkunft	ma1	problem in der wohnung
+ma_unterkunft	ma1	klo ist verstopft
+ma_unterkunft	ma1	in da unterkunft geht d'heizung ned
+ma_unterkunft	ma1	in der bude jeht die heizung nich
+ma_unterkunft	ma1	im zimmer ist schimmel
+ma_unterkunft	ma1	wlan in der unterkunft geht nicht
+ma_unterkunft	ma1	schlüssel vom zimmer passt nicht
+ma_unterkunft	ma1	waschmaschine in der unterkunft kaputt
+ma_unterkunft	ma1	unterkunft ist dreckig
+ma_unterkunft	ma1	es gibt keine handtücher in der pension
+ma_unterkunft	ma1	im haus ist der strom weg
+ma_unterkunft	ma1	das licht im bad geht nicht
+ma_unterkunft	ma1	zimmertür schließt nicht
+ma_unterkunft	ma1	heizng in der unterkunft kalt
+ma_daten	ma1	ich hab eine neue nummer
+ma_daten	ma1	neue handynummer 0151 0000000
+ma_daten	ma1	meine nummer ist jetzt 0151 0000000
+ma_daten	ma1	ändere meine telefonnummer auf 0151 0000000
+ma_daten	ma1	ich bin umgezogen
+ma_daten	ma1	neue adresse musterstraße 5 12345 musterstadt
+ma_daten	ma1	ich wohn jetzt musterstraße 5 in 12345 musterstadt
+ma_daten	ma1	meine adresse hat sich geändert
+ma_daten	ma1	i hob a neie nummer
+ma_daten	ma1	ick hab ne neue nummer
+ma_daten	ma1	ich möchte meine daten ändern
+ma_daten	ma1	neue telefonnummer eintragen
+ma_daten	ma1	hab ein neues handy nummer 0151 0000000
+ma_daten	ma1	ich hab eine neue mailadresse
+ma_daten	ma1	meine adresse ist falsch
+ma_daten	ma1	meine telefonnummer stimmt nicht mehr
+ma_daten	ma1	bin umgezogen nach musterstadt musterstraße 5
+ma_daten	ma1	daten ändern
+ma_daten	ma1	speicher meine neue nummer 0151 0000000
+ma_daten	ma1	neue nubmer 0151 0000000
+ma_verf_ja	ma1	samstag kann ich arbeiten
+ma_verf_ja	ma1	ich kann samstag
+ma_verf_ja	ma1	samstag hab ich zeit
+ma_verf_ja	ma1	ich könnte am samstag arbeiten
+ma_verf_ja	ma1	am samstag bin ich frei zum arbeiten
+ma_verf_ja	ma1	ich bin samstag verfügbar
+ma_verf_ja	ma1	trag mich für samstag als verfügbar ein
+ma_verf_ja	ma1	am samstag ko i arbeitn
+ma_verf_ja	ma1	samstach kann ick arbeeten
+ma_verf_ja	ma1	wenn ihr jemand braucht samstag kann ich
+ma_verf_ja	ma1	samstag würde ich arbeiten
+ma_verf_ja	ma1	ich will samstag arbeiten
+ma_verf_ja	ma1	samstag verfügbar
+ma_verf_ja	ma1	ich kann am wochenende arbeiten
+ma_verf_ja	ma1	samstag und sonntag kann ich
+ma_verf_ja	ma1	ich mach samstag gern eine schicht
+ma_verf_ja	ma1	hab samstag nichts vor kann arbeiten
+ma_verf_ja	ma1	zusätzlich samstag arbeiten
+ma_verf_ja	ma1	samstag geht bei mir
+ma_verf_ja	ma1	samtsag kann ich arbeiten
+ma_verf_nein	ma1	sonntag kann ich nicht
+ma_verf_nein	ma1	sonntag hab ich keine zeit
+ma_verf_nein	ma1	ich bin sonntag nicht verfügbar
+ma_verf_nein	ma1	am sonntag kann ich nicht arbeiten
+ma_verf_nein	ma1	plan mich sonntag nicht ein
+ma_verf_nein	ma1	sonntag bitte nicht
+ma_verf_nein	ma1	trag mich sonntag als nicht verfügbar ein
+ma_verf_nein	ma1	am sonntag ko i ned
+ma_verf_nein	ma1	sonntach kann ick nich
+ma_verf_nein	ma1	sonntag bin ich weg
+ma_verf_nein	ma1	sonntags hab ich familie da geht nichts
+ma_verf_nein	ma1	am wochenende kann ich nicht
+ma_verf_nein	ma1	sonntag nicht verfügbar
+ma_verf_nein	ma1	ich hab am sonntag was vor
+ma_verf_nein	ma1	sonntag bin ich nicht da
+ma_verf_nein	ma1	bitte sonntag nicht einteilen
+ma_verf_nein	ma1	sonntag bin ich verhindert
+ma_verf_nein	ma1	kann sonntag nicht
+ma_verf_nein	ma1	am 27.12. hab ich keine zeit
+ma_verf_nein	ma1	sonntg kann ich nicht
+ma_psa	ma1	psa bekommen
+ma_psa	ma1	hab meine psa
+ma_psa	ma1	psa bestätigen
+ma_psa	ma1	psa ist vollständig
+ma_psa	ma1	meine schutzausrüstung ist komplett
+ma_psa	ma1	hab die ganze schutzkleidung dabei
+ma_psa	ma1	psa passt
+ma_psa	ma1	i hob mei psa
+ma_psa	ma1	ick hab meine psa
+ma_psa	ma1	alle schutzausrüstung da
+ma_psa	ma1	bestätige meine psa
+ma_psa	ma1	psa hab ich an
+ma_psa	ma1	hab meine komplette schutzausrüstung
+ma_psa	ma1	psa erhalten
+ma_psa	ma1	meine psa ist da
+ma_psa	ma1	psa alles da
+ma_psa	ma1	psa geprüft
+ma_psa	ma1	bestätige dass ich meine psa habe
+ma_psa	ma1	schutzausrüstung vollständig
+ma_psa	ma1	psa bekomen
+ma_aushang	ma1	aushang gelesen
+ma_aushang	ma1	hab den aushang gelesen
+ma_aushang	ma1	habe den aushang zur kenntnis genommen
+ma_aushang	ma1	aushang bestätigen
+ma_aushang	ma1	ich hab das gelesen im aushang
+ma_aushang	ma1	den aushang hab ich gesehen
+ma_aushang	ma1	i hob den aushang glesn
+ma_aushang	ma1	ick hab den aushang jelesen
+ma_aushang	ma1	aushang ist gelesen
+ma_aushang	ma1	bestätige den aushang
+ma_aushang	ma1	alle aushänge gelesen
+ma_aushang	ma1	aushang als gelesen markieren
+ma_aushang	ma1	aushang verstanden
+ma_aushang	ma1	mitteilung am brett gelesen
+ma_aushang	ma1	hab die mitteilung gelesen
+ma_aushang	ma1	schwarzes brett gelesen
+ma_aushang	ma1	hab gelesen was am brett steht
+ma_aushang	ma1	aushang erledigt
+ma_aushang	ma1	markier den aushang als gelesen
+ma_aushang	ma1	aushagn gelesen
+ma_aufgabe	ma1	aufgabe erledigt
+ma_aufgabe	ma1	hab meine aufgabe gemacht
+ma_aufgabe	ma1	aufgabe ist fertig
+ma_aufgabe	ma1	ich hab die aufgabe erledigt
+ma_aufgabe	ma1	meine aufgabe ist gemacht
+ma_aufgabe	ma1	die aufgabe hab ich erledigt
+ma_aufgabe	ma1	i hob mei aufgab gmacht
+ma_aufgabe	ma1	ick hab die aufjabe erledigt
+ma_aufgabe	ma1	markier meine aufgabe als erledigt
+ma_aufgabe	ma1	aufgabe abhaken
+ma_aufgabe	ma1	hake meine aufgabe ab
+ma_aufgabe	ma1	bin mit der aufgabe fertig
+ma_aufgabe	ma1	aufgabe abgeschlossen
+ma_aufgabe	ma1	die sache ist erledigt
+ma_aufgabe	ma1	hab das erledigt was ich machen sollte
+ma_aufgabe	ma1	aufgabe fertig gemeldet
+ma_aufgabe	ma1	setz meine aufgabe auf erledigt
+ma_aufgabe	ma1	aufgabe geschafft
+ma_aufgabe	ma1	meine aufgabe wäre dann fertig
+ma_aufgabe	ma1	aufgbae erledigt
+ma_abend	ma1	sag mir jeden abend wo ich morgen arbeite
+ma_abend	ma1	jeden abend info wo ich hin muss
+ma_abend	ma1	schick mir abends meinen plan für morgen
+ma_abend	ma1	erinner mich jeden abend an die schicht
+ma_abend	ma1	gib mir jeden abend bescheid wo ich hin muss
+ma_abend	ma1	ich will jeden abend wissen wo ich morgen arbeite
+ma_abend	ma1	sog ma jeden obend wo i morgn hi muas
+ma_abend	ma1	sach mir jeden abend wo ick morgen hin muss
+ma_abend	ma1	abends bescheid sagen wo es morgen hingeht
+ma_abend	ma1	jeden abend um 19 uhr meine schicht
+ma_abend	ma1	täglich abends sagen wo ich arbeite
+ma_abend	ma1	kannst du mir jeden abend sagen wo ich hin muss
+ma_abend	ma1	jeden abend den plan
+ma_abend	ma1	jeden tag abends mitteilen wo ich eingeteilt bin
+ma_abend	ma1	tägliche nachricht wo ich morgen arbeite
+ma_abend	ma1	meld dich jeden abend mit meiner schicht
+ma_abend	ma1	immer abends sagen wann ich morgen anfange
+ma_abend	ma1	ich brauch jeden abend eine nachricht mit der schicht
+ma_abend	ma1	jeden abend wo und wann ich morgen arbeite
+ma_abend	ma1	jedn abend sagen wo ich arbeite
+ma_abend_aus	ma1	hör auf mir jeden abend zu schreiben
+ma_abend_aus	ma1	keine nachricht mehr am abend
+ma_abend_aus	ma1	tägliche nachricht beenden
+ma_abend_aus	ma1	ich will abends keine nachricht mehr
+ma_abend_aus	ma1	abendnachricht ausschalten
+ma_abend_aus	ma1	stopp die tägliche nachricht
+ma_abend_aus	ma1	jeden abend nicht mehr
+ma_abend_aus	ma1	brauchst mir abends nicht mehr schreiben
+ma_abend_aus	ma1	hör auf mim obndlichen bescheid
+ma_abend_aus	ma1	abends keine info mehr
+ma_abend_aus	ma1	schalte die abendliche nachricht aus
+ma_abend_aus	ma1	tägliche nachricht aus
+ma_abend_aus	ma1	die nachricht jeden abend brauch ich nicht mehr
+ma_abend_aus	ma1	lösch die tägliche erinnerung
+ma_abend_aus	ma1	abends nicht mehr bescheid sagen
+ma_abend_aus	ma1	tägliche meldung stoppen
+ma_abend_aus	ma1	ick will abends keene nachricht mehr
+ma_abend_aus	ma1	kein täglicher plan mehr abends
+ma_abend_aus	ma1	beende das mit jedem abend
+ma_abend_aus	ma1	täglcihe nachricht beenden
+ma_ruhe	ma1	nicht stören
+ma_ruhe	ma1	ich will meine ruhe
+ma_ruhe	ma1	keine meldungen bis morgen
+ma_ruhe	ma1	mach die benachrichtigungen aus
+ma_ruhe	ma1	lass mich in ruhe bis morgen
+ma_ruhe	ma1	stumm schalten
+ma_ruhe	ma1	ruhe bitte ich schlafe
+ma_ruhe	ma1	ned stern bis morgn
+ma_ruhe	ma1	ick will meine ruhe
+ma_ruhe	ma1	handy soll nicht klingeln bis morgen
+ma_ruhe	ma1	benachrichtigungen stumm
+ma_ruhe	ma1	nicht stören bis 18 uhr
+ma_ruhe	ma1	keine nachrichten heute abend
+ma_ruhe	ma1	ich will nichts mehr hören heute
+ma_ruhe	ma1	meldungen aus bis morgen früh
+ma_ruhe	ma1	schlafmodus
+ma_ruhe	ma1	mach mal leise bis morgen
+ma_ruhe	ma1	ich hab frei nicht stören bis montag
+ma_ruhe	ma1	stell auf nicht stören
+ma_ruhe	ma1	nciht stören
+ma_ruhe_aus	ma1	meldungen wieder an
+ma_ruhe_aus	ma1	benachrichtigungen einschalten
+ma_ruhe_aus	ma1	nicht stören aus
+ma_ruhe_aus	ma1	ich will wieder meldungen bekommen
+ma_ruhe_aus	ma1	schalte nicht stören aus
+ma_ruhe_aus	ma1	ich bin wieder erreichbar
+ma_ruhe_aus	ma1	benachrichtigungen wieder an
+ma_ruhe_aus	ma1	mach die meldungen wieder an
+ma_ruhe_aus	ma1	stumm aus
+ma_ruhe_aus	ma1	meldungen einschalten
+ma_ruhe_aus	ma1	nimma stumm bitte
+ma_ruhe_aus	ma1	ick will wieder meldungen
+ma_ruhe_aus	ma1	ton wieder an
+ma_ruhe_aus	ma1	du kannst mich wieder stören
+ma_ruhe_aus	ma1	ruhe beenden
+ma_ruhe_aus	ma1	nicht stören beenden
+ma_ruhe_aus	ma1	ich will wieder nachrichten kriegen
+ma_ruhe_aus	ma1	lautlos aus
+ma_ruhe_aus	ma1	meldugnen wieder an
+ma_ruhe_aus	ma1	glocke wieder an
+ma_gelesen	ma1	alles gelesen
+ma_gelesen	ma1	alle meldungen gelesen
+ma_gelesen	ma1	glocke leeren
+ma_gelesen	ma1	meldungen alle als gelesen markieren
+ma_gelesen	ma1	mach die glocke leer
+ma_gelesen	ma1	hab alle nachrichten gelesen
+ma_gelesen	ma1	i hob ois glesn
+ma_gelesen	ma1	ick hab allet jelesen
+ma_gelesen	ma1	alle benachrichtigungen gelesen
+ma_gelesen	ma1	räum die glocke auf
+ma_gelesen	ma1	meldungen löschen
+ma_gelesen	ma1	alle meldungen weg
+ma_gelesen	ma1	markier alle meldungen als gelesen
+ma_gelesen	ma1	die roten punkte sollen weg
+ma_gelesen	ma1	glocke auf null
+ma_gelesen	ma1	alles gesehen
+ma_gelesen	ma1	meldungen abhaken
+ma_gelesen	ma1	meldungen alle erledigt
+ma_gelesen	ma1	alles gelsen
+g:gr_tag	ma1	schreib allen, die am Freitag arbeiten, dass es glatt wird
+g:gr_tag	ma1	Nachricht an alle, die morgen im Plan stehen: eine Stunde früher da sein
+g:gr_tag	ma1	allen vom Samstag Bescheid geben, dass der Zug später kommt
+g:gr_tag	ma1	sag jedem, der am 14.1. Schicht hat, er soll die Warnweste mitbringen
+g:gr_tag	ma1	an alle von Montag schreiben: Parkplatz ist gesperrt
+g:gr_tag	ma1	wer übermorgen eingeteilt ist, kriegt bitte eine Nachricht wegen der Sperrung
+g:gr_tag	ma1	Rundruf an die Leute von heute Nacht: Treffpunkt ist jetzt Tor 3
+g:gr_tag	ma1	kannst du den Leuten vom Sonntag mal schreiben, dass Kaffee da ist
+g:gr_tag	ma1	alle Eingeteilten am Donnerstag informieren, Beginn verschiebt sich
+g:gr_tag	ma1	morgige Schicht anschreiben, bitte Lampen mitnehmen
+g:gr_tag	ma1	schreib de Leit vom Freitag, dass es rutschig is
+g:gr_tag	ma1	eine Nachricht an die ganze Mannschaft von Dienstag, Einweisung um sechs
+g:gr_tag	ma1	ich will alle erreichen, die am Mittwoch draußen sind, wegen dem Sturm
+g:gr_tag	ma1	Mitteilung raus an alle, die am Wochenende Dienst haben
+g:gr_tag	ma1	teile allen, die heute arbeiten, mit, dass die Baustelle früher schließt
+g:fg_tausch	ma1	tausch Alba und Linus in den Autos
+g:fg_tausch	ma1	Alba fährt bei Joris mit und Linus dafür im anderen Wagen
+g:fg_tausch	ma1	die zwei sollen ihre Plätze in den Fahrzeugen tauschen
+g:fg_tausch	ma1	Mitfahrer tauschen: Falk gegen Mira
+g:fg_tausch	ma1	setz Mira in den Sprinter und Falk dafür in den Golf
+g:fg_tausch	ma1	Alba und Falk wechseln morgen das Auto als Mitfahrer
+g:fg_tausch	ma1	Fahrgemeinschaft umbauen, Linus und Mira tauschen den Platz
+g:fg_tausch	ma1	kannst du Joris und Alba bei den Mitfahrern vertauschen
+g:fg_tausch	ma1	Sitzplätze der beiden Autos tauschen, Linus raus, Alba rein
+g:fg_tausch	ma1	Linus will lieber im anderen Auto sitzen, tausch ihn mit Mira
+g:fg_tausch	ma1	Mitfahrplätze von Falk und Joris am Freitag tauschen
+g:fg_tausch	ma1	die Mitfahrer vom ersten und zweiten Bus gegeneinander tauschen
+g:fg_tausch	ma1	Falk hockt im falschen Auto, der soll mit Alba tauschen
+g:uk_absagen	ma1	sag die Betten für nächste Woche ab
+g:uk_absagen	ma1	Bett von Alba stornieren
+g:uk_absagen	ma1	wir brauchen die Unterkunft nicht mehr, sag sie ab
+g:uk_absagen	ma1	Zimmer für Linus absagen, er fährt heim
+g:uk_absagen	ma1	Hotelbetten ab Mittwoch absagen
+g:uk_absagen	ma1	kannst du dem Quartier absagen, die Baustelle fällt aus
+g:uk_absagen	ma1	zwei Betten in der Pension weniger, bitte abbestellen
+g:uk_absagen	ma1	Übernachtung von Mira am Donnerstag streichen
+g:uk_absagen	ma1	die Buchung in der Unterkunft rückgängig machen, keiner schläft dort
+g:uk_absagen	ma1	Falk braucht kein Bett mehr, abmelden im Haus
+g:uk_absagen	ma1	Pension absagen für das Wochenende
+g:uk_absagen	ma1	stornier die Schlafplätze vom 12. bis 14.
+g:uk_absagen	ma1	de Unnerkunft absage, mir brauche se net
