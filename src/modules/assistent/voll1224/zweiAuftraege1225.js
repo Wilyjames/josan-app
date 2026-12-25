@@ -56,8 +56,12 @@ const NOTIZ = /^(?:bitte\s+)?(?:schreib|notier|vermerk)\p{L}*\s+(?:es\s+|das\s+)
 const zweiNamen = (links, rechts, leute) => { const kennt = (x) => !!x && genannte(x, leute).length === 1; const l = links.split(" "), r = rechts.split(" "); return (kennt(l.at(-1)) || kennt(l.slice(-2).join(" "))) && (kennt(r[0]) || kennt(r.slice(0, 2).join(" ").replace(/[,.;]$/u, ""))); };
 /** Eine Bitte, für sich : ein Auftrag, den jemand liest, oder eine Frage. */
 const bitte = (s, z) => KOPF_TUN.test(s) || KOPF_FRAGE.test(s) || !!tafelSatz(s, z) || istAenderungsauftrag(s, true) || !!(z.ordre && z.ordre(s)) || !!(z.kennt && z.kennt(s));
+/** Diese Sätze liest ein Leser schon ganz, mit beiden Teilen (MA-3 25.12, maBau1225.js, teamBau1225.js) : geschnitten ging der zweite Teil verloren oder sagte etwas anderes (« sag dem fahrer nicht warten » → « Der Fahrer ist nicht gekommen »). */
+const GANZ_MA = /\bkrank\s+bis\b.*\bfahrer\b|\b(?:handschuh\w*|helm|schuhe|weste|jacke|hose|brille|gehörschutz)\b.*\bwann\b.*\b(?:hol|abhol|bekomm|krieg)\w*/iu, GANZ_BUERO = { teamleiter: /\b(?:regen|gewitter|sturm|schnee|eis|hitze|nebel)\b.*\bwir\b.*\b(?:auf|schluss|ab)\b.*\bbüro\s+ob\b/iu, master: /\b(?:benutzer|konto|zugang|account)\b.*\banlegen\b.*\beinladung\b/iu };
+const istGanz = (q, drole) => (drole ? !!GANZ_BUERO[drole] && GANZ_BUERO[drole].test(q) : GANZ_MA.test(q));
 /** Die Bitten eines Satzes : [{ satz, zeigt }, …] ; `null` : es ist eine einzige. */
 export function zweiBitten(roh, o = {}) {
+  if (istGanz(txt(roh), o.kontext && o.kontext.drole)) return null;
   { const p = zusammenGesagt(roh, o); if (p) return p; }
   const drole = o.kontext && o.kontext.drole, q = !drole && o.welt && o.welt.ma ? mundart(txt(roh), { namen: (o.welt.ma.stamm || []).map((m) => txt(m && m.name)) }) : txt(roh).replace(/^(.*(?:^|\s)(?:kaputt|defekt|tropft|verstopft|fehlt|ausgefallen)(?!\p{L})[^,.;:]*?)\s+(?=erinner\p{L}*\s+mich\s)/iu, "$1, "); if (!q || notfallStufe(q) || q.length > 400 || q.startsWith("⇢") || /["„“]/u.test(q)) return null; const punkt = q.search(/:\s/u);
   for (const m of q.matchAll(SCHNITT)) {
