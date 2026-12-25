@@ -2,6 +2,18 @@
 
 Banc : `scripts/dossier-1225/zehn.mjs`, branche `c4/dossier-zehn-1225` @ 82d029fa6094225838b23991eb1d073e04b62db0. Il appuie sur les vrais boutons de l'app montée (monde inventé) et relit la base.
 
+## Dixième passage, 25.12., 17:30 à 18:35 (53 à 0aa22f1d889 + c4/lohn-regler-beweis-1225, `vernetzung:wirkung_lohn_1217` allumée)
+
+**Dix essais sur dix verts à 1440 et 390, sous Geschäftsführung.** Einsatzleitung pas rejouée à ce passage.
+
+V1 à V10 rejoués avec SMART-2 710ddd9f7ec, SMART-4 cc3c3e54f0f et le 53 à 8c4fdad57cf :
+- **V2** : le bouton dit « Bett und Fahrzeug als Aufgabe », plus de « darf nicht ändern », un seul Rückgängig remet tout. Réparé (SMART-4).
+- **V2 et V10, reste rouge** (SMART-2) : après l'appui, l'écran dit encore « Hier fehlt noch jemand ». Dans le plan du lundi 28.12., Probeheim a reçu une quatrième ligne où la personne est sa propre remplaçante. Donné avec la ligne lue dans la base.
+- **V6** : réparé (LOTS-VILLE bdb6c8a95f18). « Jetzt · Danach » est là à 390 aussi dans la pièce ; à 1440 la barre est sous les chiffres. Rejoué en mettant seulement le style de ce sha dans la page du 53, pas avec la page entière.
+- **V9** : rouge une fois à 390 pendant que d'autres essais tournaient, vert rejoué seul.
+- **V8 sous Einsatzleitung** : S5 n'a pas encore répondu.
+- V3 et V7 verts ; V1, V4 et V5 vus.
+
 ## Neuvième passage, 25.12., 15:30 à 16:25 (train 53 dbdcdf84790 + c4/abwesend-mit-ja-1225 a8d3687e8ee, `planung:nur_einsatzleitung_1225` allumée)
 
 **Dix essais sur dix sont verts, à 1440 et à 390, sous Geschäftsführung ET sous Einsatzleitung** (quatre passages complets). Le 7 (« Der Plan hat sich geändert »), rouge sur le 52, est vert depuis 0b90d78857c.
