@@ -86,7 +86,7 @@ export default function EntscheidungenNeu({ profil: gegeben = null, porten = ECH
   const eben = useMemo(() => ebenEntschieden(stand && stand.offen, gemacht, gelesen), [stand, gemacht, gelesen]);
   const N = useNehmen({ p, profil, gelesen, jetzt, eben, nachJa: () => { if (Q.current) Q.current.neu(); } });
   // Ordre du Chef, 24.12. : la recherche, les cinq filtres et les boutons de chaque carte sont à leur place d'avant, en haut, sans clic ; les décisions avec leurs Wege suivent dessous.
-  const wieFrueher = !!weiteres && ansichtenVon(profil).includes("gfcockpit");
+  const wieFrueher = !!weiteres && (ansichtenVon(profil).includes("gfcockpit") || profil === "qm");   // 25.12. : QM aussi, sa file s'ouvrait sur « Meine » jusqu'au 17.12. ; mêmes droits qu'alors
   return (
     <>
       {wieFrueher ? <div className="zne-bisher" data-anker="zne.bisher">{weiteres()}</div> : null}

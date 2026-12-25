@@ -438,10 +438,10 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
                       // homme qui n'est pas à bord (vue périmée, double clic).
                       // Le refus se montre, comme celui de la montée juste
                       // au-dessus — il ne part pas en promesse non tenue.
-                      const fo = folgeFuer("fg_aussteigen", { f, person: m }); if (fo && !await frage({ folgen: fo, gefahr: false, titel: tt("Aussteigen lassen?"), text: `${m.name || m.maId} · ${tagDe(f.datum)} · ${f.baustelle || "—"}`, okLabel: tt("aussteigen") })) return;
+                      const fo = folgeFuer("fg_aussteigen", { f, person: m }, tt("Aussteigen lassen")); if (fo && !await frage({ folgen: fo, gefahr: false, titel: tt("Aussteigen lassen?"), text: `${m.name || m.maId} · ${tagDe(f.datum)} · ${f.baustelle || "—"}`, okLabel: tt("aussteigen") })) return;
                       try {
                         await fahrgemeinschaftRepository.aussteigen(f.id, m.maId || m.name, akteur, recht);
-                        toast && toast(tt("Ausgestiegen"));
+                        toast && toast(tt("Ausgestiegen")); folgeTun(fo);
                       } catch (e) { toast && toast(e.message, "err"); }
                     })}>
                     ↩ {m.name || m.maId} {tt("aussteigen")}</button>))}

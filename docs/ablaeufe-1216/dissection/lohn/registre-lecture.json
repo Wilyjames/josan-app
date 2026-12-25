@@ -5368,7 +5368,7 @@
    ]
   },
   "src/modules/lohn/lohnAutoZiele.css": {
-   "lignes": 65,
+   "lignes": 67,
    "tranches": [
     [
      1,
@@ -5379,6 +5379,11 @@
      59,
      65,
      "Changement depuis le registre, relu le 2026-12-25 (diff entier) : deux règles d'écran : le Monatsabschluss sans boîte à toutes les largeurs, la liste AZK entière à partir de 621 px ; que de la hauteur, aucun montant ni bouton caché"
+    ],
+    [
+     66,
+     67,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : A6 (25.12) : ein Grundfeld neben Frage und Knopf bekommt mindestens 280px Breite, damit es am Telefon umbricht statt einen Buchstaben breit zu sein. Nur Maß, keine Regel des Lohns, nichts verschwindet."
     ]
    ]
   },

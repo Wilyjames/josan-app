@@ -10,7 +10,7 @@ let W; const q = async (s, p) => (await W.query(s, p)).rows;
 const schalter = (o) => q("insert into public.app_config (key, value) values ('read_from', $1::jsonb) on conflict (key) do update set value = public.app_config.value || excluded.value", [JSON.stringify(o)]);
 const neu = (k, ablauf, stufe = 4, status = "einspruch_frist") => q("insert into public.zwilling_auftraege (schluessel, geste, ablauf, entwurf, stufe, status, einspruch_bis) values ($1, 'x', $2, '{}'::jsonb, $3, $4, now() - interval '1 minute')", [k, ablauf, stufe, status]);
 const stand = async (k) => { const [a] = await q("select status, stufe, einspruch_bis is null frei from public.zwilling_auftraege where schluessel = $1", [k]); return `${a.status} ${a.stufe}${a.frei ? "" : " bis"}`; };
-beforeAll(async () => { W = await weltAufbauen(); await schalter({ "concept:vernetzung_1217": "an", "vernetzung:ausfuehrer_1217": "an", [K]: "aus" }); await W.exec(ZURUECK); }, 900000);
+beforeAll(async () => { W = await weltAufbauen(); await W.exec(lies("rollback/20261224020700_auto_nur_wenn_gewollt_1225_inverse.sql")); await schalter({ "concept:vernetzung_1217": "an", "vernetzung:ausfuehrer_1217": "an", [K]: "aus" }); await W.exec(ZURUECK); }, 900000);
 afterAll(async () => { if (W) await W.close(); });
 
 describe("20261224020400 · Planung und Lohn bleiben eine Frage", () => {
