@@ -2,7 +2,7 @@
 // Le compte d'une personne n'est jamais dit : ni solde, ni montant dû, ni retenue. La source ne les rend même pas.
 import { belegFehlt, belegFehltSeitTagen, betragDerAnfrage, anfrageZeitpunkt, kraftstoffProBaustelle, baustellenkaesten, istGenehmigt } from "../../../../../modules/kraftstoff/logic.js"; import { faelleHeute } from "../../../../../modules/kraftstoff/teilRueckforderung1224.js"; import { nichtDurchgefuehrtAn, nichtDurchgefuehrtLeser } from "../../../../../modules/kraftstoff/nichtDurchgefuehrt1224.js";
 import { plausibilitaet, plausiUmfeldAus, PLAUSI_WORT } from "../../../../../modules/kraftstoff/plausibilitaet.js";
-import { ding, satz, zahlWort, zeitraum, wochenIn, inZeit, istOrt, istPerson, datum, tagVon, txt, liste, lebt, einmal, euro, nameVon, zaehlen, wartetSeit } from "../werkzeug.js";
+import { istFz } from "./fuhrpark.js"; import { ding, satz, zahlWort, zeitraum, wochenIn, inZeit, istOrt, istPerson, datum, tagVon, txt, liste, lebt, einmal, euro, nameVon, zaehlen, wartetSeit } from "../werkzeug.js";
 
 const FUEL = { view: "fuel" };
 /** Der Grund an der Zeile : ohne ihn hält das Register eine Tankanfrage für einen Beleg und zeigt « Beleg ansehen » (u-ressourcen.js#TANK). */
@@ -118,9 +118,14 @@ export const KRAFTSTOFF = {
     },
   },
   "fuel-f6": {   // des pleins, jamais des montants : le compte d'une personne n'est pas dit
-    titel: "Wer hat getankt", quelle: "Kraftstoff (genehmigte Anfragen)", ansicht: "fuel", braucht: ["kraftstoff"],
+    titel: "Wer hat getankt", quelle: "Kraftstoff (genehmigte Anfragen)", ansicht: "fuel", braucht: ["kraftstoff"], gern: ["fuhrpark"],
     leser(x) {
-      const { l, wo } = auswahl(x), da = l.filter((a) => istGenehmigt(a.status)), grenze = "Gezählt sind genehmigte Tankanfragen. Beträge einer Person nenne ich nicht.";
+      const { l: L0, wo } = auswahl(x), W = x.f.fahrzeug && x.q.fuhrpark && Array.isArray(x.q.fuhrpark.fahrzeuge) ? x.q.fuhrpark.fahrzeuge.filter((v) => lebt(v) && istFz(x, v)) : [], ids = new Set(W.map((v) => txt(v.id))), l = ids.size ? L0.filter((a) => ids.has(txt(a.fahrzeugId))) : L0;
+      if (W.length === 1 && x.f.zuletzt) {   // S2 25.12 : « wann wurde Bus 5 zuletzt betankt und wie viel »
+        const n = txt(W[0].name) || txt(W[0].kennzeichen), e = l.filter((a) => istGenehmigt(a.status) && tag(a)).sort((a, b) => tag(b).localeCompare(tag(a))), li = (a) => (+a.liter > 0 ? `, ${String(+a.liter).replace(".", ",")} Liter` : ", die Liter stehen nicht im Beleg");
+        return satz(e.length ? `${n} wurde zuletzt am ${datum(tag(e[0]))} betankt, von ${wer(x, e[0])}${li(e[0])}.` : `Für ${n} ist keine Tankung in der App.`, e.slice(1, 6).map((a) => ({ text: `${datum(tag(a))}: ${wer(x, a)}${li(a)}`, ziel: FUEL })), { ziel: FUEL, grenze: "Gezählt sind genehmigte Tankanfragen mit diesem Fahrzeug." });
+      }
+      const da = l.filter((a) => istGenehmigt(a.status)), grenze = "Gezählt sind genehmigte Tankanfragen. Beträge einer Person nenne ich nicht.";
       const mal = (n) => zahlWort(n, "genehmigte Tankanfrage", "genehmigte Tankanfragen");
       if (x.f.person) return satz(da.length ? `${wo}${x.f.person} hat ${mal(da.length)}.` : `${wo}${x.f.person} hat keine genehmigte Tankanfrage.`, da.sort((a, b) => tag(b).localeCompare(tag(a))).map((a) => ({ text: wofuer(a), ziel: FUEL })), { ziel: FUEL, grenze });
       if (!da.length) return satz(`${wo}Es gibt keine genehmigte Tankanfrage.`, [], { ziel: FUEL, grenze });
