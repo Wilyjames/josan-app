@@ -37,6 +37,12 @@ describe("Personalakte", () => {
     const zu = typSicht(S({ dokumentTypen: [{ ...typ, pflicht: false }], maDokumente: alt }), { typId: "T1", nachher: typ, heute }); expect(zu.was).toContain("gesperrt"); expect(zu.zahl).toBe("2 Schichten");
     expect(typSicht(S({ maDokumente: alt }), { typId: "T1", nachher: null, heute }).satz).toContain("nicht mehr gesperrt");
   });
+  it("une seule case de la Plansperre change : seules ses Schichten comptent ; une Schicht sans fonction prend celle de la personne, sinon Helfer", () => {
+    const frei = { ...typ, pflicht: false }, ohneFn = [{ ...e("2026-12-22"), funktion: "" }];
+    expect(typSicht(S({ dokumentTypen: [frei], maDokumente: [] }), { typId: "T1", nachher: typ, heute, funktion: "200" }).satz).toBe("Keine geplante Schicht ändert sich dadurch.");
+    const helfer = { ...frei, voraussetzungFuerFunktionen: ["200"] };
+    expect(typSicht(S({ dokumentTypen: [frei], maDokumente: [], einsaetze: ohneFn, maFunktionen: {} }), { typId: "T1", nachher: helfer, heute, funktion: "200" }).zahl).toBe("1 Person");
+  });
   it("une fonction s'en va : « behalten » jusqu'après la dernière Schicht", () => {
     const s = funktionSicht(S(), { maId: "M1", vorher: ["BE"], nachher: [], heute });
     expect(s.behalten).toHaveLength(1); expect(s.loesung.satz).toContain("23.12"); expect(funktionSicht(S(), { maId: "M1", vorher: ["BE"], nachher: ["BE"], heute })).toBe(null); keineStriche(s);

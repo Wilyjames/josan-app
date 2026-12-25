@@ -4,9 +4,9 @@
 //  Nichts wird hier neu geurteilt : die Sperre ist `maPlanbar` (die Tür des Wochenplans), an dem Tag jeder Schicht und für ihre Funktion ; die Schulung ist `schulungSchichtKonflikte`.
 //  Keine Gesundheitsdaten : der Name eines Nachweises steht nicht in diesen Sätzen, der Schirm nennt ihn selbst. `null` : nicht gelesen, die Zeile schweigt.
 // ============================================================
-import { maPlanbar, dokumentPruefung, istVoraussetzung, tageBis } from "../verwaltung/logic.js";
+import { maPlanbar, funktionenWirksam, dokumentPruefung, istVoraussetzung, tageBis } from "../verwaltung/logic.js";
 import { schulungSchichtKonflikte, schulungZeitraum } from "../verwaltung/schulungPose.js";
-import { funktionsCode, funktionsLabel } from "../../lib/funktionen.js";
+import { funktionsCode, funktionsLabel, mitStandardFunktion } from "../../lib/funktionen.js";
 import { gleicherName, euro } from "../../lib/format.js";
 import { monthLabel } from "../../lib/dates.js";
 
@@ -24,18 +24,20 @@ export function schichtenVon(einsaetze, leute, heute, ids = null) {
   const L0 = L(leute), aus = []; for (const e of L(einsaetze)) {
     if (!e.datum || e.datum < heute || (e.wirk && e.wirk.zaehlt === false)) continue; let id = txt(e.maId);
     if (!id) { const g = L0.filter((m) => gleicherName(m.name, e.name)); if (g.length !== 1) continue; id = txt(g[0].id); }
-    if (ids && !ids.includes(id)) continue; aus.push({ id, name: txt((L0.find((m) => txt(m.id) === id) || {}).name || e.name), funktion: txt(e.funktion), datum: e.datum, von: txt(e.von), bis: txt(e.bis), baustelle: txt(e.baustelle) });
+    if (ids && !ids.includes(id)) continue; aus.push({ id, name: txt((L0.find((m) => txt(m.id) === id) || {}).name || e.name), funktion: txt(e.funktion), zweit: txt(e.zweitfunktion), datum: e.datum, von: txt(e.von), bis: txt(e.bis), baustelle: txt(e.baustelle) });
   }
   return aus.sort((a, b) => a.datum.localeCompare(b.datum) || a.name.localeCompare(b.name, "de"));
 }
-const offen = (A, id, e) => maPlanbar(L(A.maDokumente).filter((d) => txt(d.mitarbeiterId) === id && !d.deletedAt), L(A.dokumentTypen), e.funktion ? [e.funktion] : [], e.datum, A.einstellungen || null, { maId: id }).planbar;
+/** Die Funktionen, nach denen die Tür des Wochenplans fragt (darfEingeplantWerden) : die der Schicht, sonst die der Person, sonst Helfer. */
+const fnVon = (A, e) => (e.funktion ? [...new Set([e.funktion, e.zweit].filter(Boolean))] : mitStandardFunktion(funktionenWirksam(L(A.leute).find((m) => txt(m.id) === e.id) || { id: e.id }, A.maFunktionen || {})));
+const offen = (A, id, e) => maPlanbar(L(A.maDokumente).filter((d) => txt(d.mitarbeiterId) === id && !d.deletedAt), L(A.dokumentTypen), fnVon(A, e), e.datum, A.einstellungen || null, { maId: id }).planbar;
 const hat = (A, id, typId, datum) => L(A.maDokumente).some((d) => !d.deletedAt && txt(d.mitarbeiterId) === id && d.typId === typId && (!d.ablaufAm || tageBis(d.ablaufAm, datum) >= 0) && dokumentPruefung(d) === "geprueft");
 
 /** Der Vergleich : welche Schichten danach zu sind, wieder frei, oder ohne gültigen Nachweis weiterlaufen (Sperre aus). */
 export function vergleich({ vorher, nachher, schichten, typId = "" }) {
   const zu = [], auf = [], ohne = []; for (const e of schichten) {
     const a = offen(vorher, e.id, e), b = offen(nachher, e.id, e); if (a && !b) zu.push(e); else if (!a && b) auf.push(e);
-    else if (a && b && typId) { const t = L(vorher.dokumentTypen).find((x) => x.id === typId); if (t && istVoraussetzung(t, e.funktion ? [e.funktion] : []) && hat(vorher, e.id, typId, e.datum) && !hat(nachher, e.id, typId, e.datum)) ohne.push(e); }
+    else if (a && b && typId) { const t = L(vorher.dokumentTypen).find((x) => x.id === typId); if (t && istVoraussetzung(t, fnVon(vorher, e)) && hat(vorher, e.id, typId, e.datum) && !hat(nachher, e.id, typId, e.datum)) ohne.push(e); }
   }
   return { zu, auf, ohne };
 }
@@ -57,12 +59,12 @@ export function dokumentSicht(S, { was, dokument = {}, maId = "", heute }) {
 }
 
 /** Ein Dokumenttyp wird Pflicht, ist es nicht mehr, oder geht weg : für alle Personen. */
-export function typSicht(S, { typId, nachher, heute }) {
-  if (!S.einsaetze) return null; const typen = nachher ? L(S.dokumentTypen).map((t) => (t.id === typId ? nachher : t)) : L(S.dokumentTypen).filter((t) => t.id !== typId), schichten = schichtenVon(S.einsaetze, S.leute, heute), V = vergleich({ vorher: S, nachher: { ...S, dokumentTypen: typen }, schichten });
+export function typSicht(S, { typId, nachher, heute, funktion = "" }) {
+  if (!S.einsaetze) return null; const typen = nachher ? L(S.dokumentTypen).map((t) => (t.id === typId ? nachher : t)) : L(S.dokumentTypen).filter((t) => t.id !== typId), code = (f) => funktionsCode(f) || txt(f), schichten = schichtenVon(S.einsaetze, S.leute, heute).filter((e) => !funktion || fnVon(S, e).some((f) => code(f) === code(funktion))), V = vergleich({ vorher: S, nachher: { ...S, dokumentTypen: typen }, schichten });   // `funktion` : nur diese Zelle der Plansperre ändert sich, also nur ihre Schichten
   const leute = (l) => [...new Map(l.map((e) => [e.id, e])).values()];
   if (V.zu.length) { const p = leute(V.zu); return sicht({ zahl: viele(V.zu.length, "Schicht", "Schichten"), was: `von ${viele(p.length, "Person", "Personen")} ${V.zu.length === 1 ? "ist" : "sind"} dann gesperrt, zuerst ${p[0].name} am ${ohnePunkt(zeile(p[0]))}`, loesung: { da: true, satz: "Beste Lösung: diese Nachweise zuerst anfordern." }, teile: teile(p, true), loesen: { ursache: "nachweis", dinge: p.map((e) => stueck(e.id, typId, e.name).dinge[0]) } }); }
   if (V.auf.length) return ruhig(`Dann ${V.auf.length === 1 ? "ist" : "sind"} ${viele(V.auf.length, "Schicht", "Schichten")} von ${viele(leute(V.auf).length, "Person", "Personen")} nicht mehr gesperrt, auch ohne diesen Nachweis.`);
-  const neu = nachher && typen.find((t) => t.id === typId), ohne = neu ? leute(schichten.filter((e) => istVoraussetzung(neu, e.funktion ? [e.funktion] : []) && !hat(S, e.id, typId, e.datum))) : [];
+  const neu = nachher && typen.find((t) => t.id === typId), ohne = neu ? leute(schichten.filter((e) => istVoraussetzung(neu, fnVon(S, e)) && offen({ ...S, dokumentTypen: typen }, e.id, e) && !hat(S, e.id, typId, e.datum))) : [];
   if (ohne.length) return sicht({ zahl: viele(ohne.length, "Person", "Personen"), was: `mit geplanter Schicht ${ohne.length === 1 ? "hat" : "haben"} diesen Nachweis noch nicht. Ein fehlender Nachweis sperrt heute nicht, die Planung bleibt`, loesung: { da: true, satz: "Beste Lösung: diese Nachweise gleich anfordern." }, teile: teile(ohne, true), loesen: { ursache: "nachweis", dinge: ohne.map((e) => stueck(e.id, typId, e.name).dinge[0]) } });
   return ruhig("Keine geplante Schicht ändert sich dadurch.");
 }
