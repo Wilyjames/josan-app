@@ -90,8 +90,12 @@ export async function wahlLesen({ ursache, loesung, feld = 0, dinge: roh, wer = 
 /** Was eine Lösung vorher rechnen lässt, damit ihr Knopf Namen nennt (LOESUNG.wissen = eine Tür, die nur liest ; SMART-2). Zuerst die Knöpfe zeigen, dann dies, dann die Knöpfe neu bauen. → true : es gibt Neues. */
 export async function wissenLesen({ ursache, dinge: roh, wer = werJetzt() }) {
   const dinge = dingeRein(roh); if (!wer.drole || !dinge.length) return false; let neu = await meldungLesen(ursache, dinge, { jetzt: wer.jetzt || new Date(), wer });   // zuerst: welche Sache eine Meldung meint
-  const je = new Map(); for (const { loesung: l, dinge: d } of loesungenFuer(ursache, dinge, wer)) if (l.wissen) { const k = `${l.wissen}|${l.ursache}`; je.set(k, [l.wissen, l.ursache, jedeEinmal([...((je.get(k) || [])[2] || dinge), ...d])]); } if (!je.size) return neu;
-  const t = await tueren(); for (const [n, u, l] of je.values()) if (typeof t[n] === "function") try { await t[n]({ ursache: u, dinge: l }, wer); neu = true; } catch (e) { console.warn("[zwilling-loesen]", n, e && e.message); }
+  // JUMEAU-2 25.12. : sagt die erste Rechnung « Hier fehlt niemand mehr », kommen die Knöpfe einer anderen Ursache dazu (absage → zusage) ; auch die werden vor dem Zeigen gelesen, sonst steht « Jetzt erinnern » da und tut nichts
+  const gelesen = new Set(), t = await tueren();
+  for (let runde = 0; runde < 3; runde += 1) {
+    const je = new Map(); for (const { loesung: l, dinge: d } of loesungenFuer(ursache, dinge, wer)) if (l.wissen) { const k = `${l.wissen}|${l.ursache}`; if (!gelesen.has(k)) je.set(k, [l.wissen, l.ursache, jedeEinmal([...((je.get(k) || [])[2] || dinge), ...d])]); } if (!je.size) break;
+    for (const [k, [n, u, l]] of je) { gelesen.add(k); if (typeof t[n] === "function") try { await t[n]({ ursache: u, dinge: l }, wer); neu = true; } catch (e) { console.warn("[zwilling-loesen]", n, e && e.message); } }
+  }
   return neu;
 }
 /** Welche Knöpfe hier nichts ausrichten könnten (LOESUNG.kann, oder eine leere Auswahl). Liest nur. → geht(loesung, ding, zeile) oder null: nichts fällt weg. Was nicht gelesen ist, bleibt stehen. */

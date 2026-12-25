@@ -29,7 +29,7 @@ beforeAll(async () => {
     LS: (await import("../../modules/tagesbericht/components/NetzLeitstand.jsx")).default,
     sicht: (await import("../../modules/tagesbericht/netzLeitstand.js")).leitstandSicht,
   };
-});
+}, 120000);   // 25.12 : trois gros écrans à charger, plus de 20 s sur une machine chargée ; le délai, pas la mesure
 
 // ---------------------------------------------------------------- les mondes inventés
 const HEUTE = "2026-12-15";
