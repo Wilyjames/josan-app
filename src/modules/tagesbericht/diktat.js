@@ -18,7 +18,7 @@
 // ============================================================
 
 /** La clé de l'accord sur cet appareil (concept T5 §2.4 : « accord propre, clé tagesbericht:diktat »). */
-import { erlaubt, erlauben } from "../../lib/stimme/erlaubnis1225.js";
+import { erlaubt, erlauben } from "../../lib/stimme/erlaubnis1225.js"; import { diktatGeraet, geraetDiktieren } from "./diktatGeraet.js";
 
 export const DIKTAT_ZUSTIMMUNG_KEY = "tagesbericht:diktat";
 /** Le texte de l'accord (concept T5 §2.4, mot pour mot). */
@@ -46,6 +46,7 @@ function kannLokal(Rek) {
  *  API absente : faux — et l'écran ne montre aucun micro.
  */
 export async function lokalBereit({ w = fenster() } = {}) {
+  if (diktatGeraet(w)) return true;   // tagesbericht:diktat_geraet_1225 : unser eigener Motor auf dem Gerät
   const Rek = erkennerKlasse(w);
   if (!kannLokal(Rek)) return false;
   try { return (await Rek.available({ langs: [DIKTAT_SPRACHE], processLocally: true })) === "available"; } catch { return false; }
@@ -57,6 +58,7 @@ export async function lokalBereit({ w = fenster() } = {}) {
  */
 const sondeGemerkt = new WeakMap();
 export function lokalBereitEinmal({ w = fenster() } = {}) {
+  if (diktatGeraet(w)) return Promise.resolve(true);
   const Rek = erkennerKlasse(w);
   if (!Rek || (typeof Rek !== "function" && typeof Rek !== "object")) return lokalBereit({ w });
   if (!sondeGemerkt.has(Rek)) sondeGemerkt.set(Rek, lokalBereit({ w }));
@@ -95,9 +97,10 @@ export function geraetSpeicher() {
  *  « ende », « nicht_verfuegbar », « nicht_lokal » (l'instance refuse processLocally : rien n'est démarré),
  *  « nicht_erlaubt » (pas d'accord, ni `team` — l'accord donné pour l'équipe sous la clé diktat_online), « verworfen » (jetée), « fehler:<code> ». Jamais de repli vers le service en ligne.
  */
-export function lokalDiktieren({ w = fenster(), speicher = null, onText, onEnde, team = false } = {}) {
+export function lokalDiktieren({ w = fenster(), speicher = null, onText, onEnde, onZustand, team = false } = {}) {
   const nichts = { stop: () => {}, verwerfen: () => {} };
   const sag = (g) => { if (typeof onEnde === "function") { try { onEnde(g); } catch { /* l'écran ne casse pas la dictée */ } } };
+  if (diktatGeraet(w)) { if (team !== true && zustimmungLesen(speicher) !== true) { sag("nicht_erlaubt"); return nichts; } return geraetDiktieren({ w, onText, onEnde, onZustand }); }
   const Rek = erkennerKlasse(w);
   if (!kannLokal(Rek)) { sag("nicht_verfuegbar"); return nichts; }
   if (team !== true && zustimmungLesen(speicher) !== true) { sag("nicht_erlaubt"); return nichts; }   // team : Zustimmung im Team (diktatOnline.teamZustimmung)

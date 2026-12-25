@@ -2,9 +2,15 @@ Sprache auf dem Gerät — was die App unter /stimme/ selbst ausliefert
 
 Spracherkennung
   Vosk (vosk-browser 0.0.8) und das Modell vosk-model-small-de-0.15: Apache-2.0, Alpha Cephei.  → vosk-de-015-1/LIZENZ.txt
+  Weitere kleine Modelle von Alpha Cephei, für die Mitarbeiter (Französisch, Englisch, Türkisch, Polnisch;
+  das italienische hört Rumänisch): Apache-2.0.                                                 → vosk-fr-1, vosk-en-1, vosk-tr-1, vosk-pl-1, vosk-ro-1, je LIZENZ.txt
 
 Genaues Hören am Rechner (zweiter Hörer für lange Sätze)
   Whisper „small“: MIT, OpenAI. Transformers.js: Apache-2.0, Hugging Face. ONNX Runtime Web: MIT, Microsoft.   → whisper-small-1/LIZENZ.txt
+
+Großschreibung im Diktat
+  nomen-1.txt: Auswahl aus „german-nouns“ (Gregor Weichbrodt), Daten von Wiktionary: CC BY-SA 4.0
+  (https://creativecommons.org/licenses/by-sa/4.0/). Die Auswahl steht unter derselben Lizenz.
 
 Die Stimme von Wily
   Piper „Thorsten“ (medium): Daten CC0, Thorsten Müller; Modell von Piper (MIT);
