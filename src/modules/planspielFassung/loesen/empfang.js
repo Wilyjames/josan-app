@@ -17,6 +17,7 @@ import { mitGemeint } from "../../../lib/zwilling/loesen/meldung.js";
 import { pfad as adresseVon, schirmName } from "../direkt/gesten/tabelle.js";
 import { schalterAn } from "../../../lib/schalterKarte.js";
 import { fristText } from "../../../lib/zwilling/dossierLoesungen1225.js";
+import { planGelesen, planKeys } from "./planGelesen1225.js";
 import { LOESEN_DA, netzFehlt, wartenStatt, wartenWeg, wartetFuer } from "./warten1225.js";
 
 export const AN_MARKE = "josan-planspiel-loesen-an", ARTEN = Object.freeze(["loesung-lesen", "loesung-wahl", "loesung-tun", "loesung-zurueck", "loesung-nachlesen", "dossier-lesen", "loesung-zurueck-geht", "loesung-wartet-weg"]);
@@ -28,13 +29,14 @@ const TAKT = 20000, MERKEN = 200, txt = (v, n = 80) => (typeof v === "string" ||
 const oeffnenVon = (o) => { const pfad = o && adresseVon(o.view); return pfad ? { oeffnen: { text: txt(o.text), pfad, schirm: schirmName(o.view), seg: txt(o.lohnSeg) || null, anker: txt(o.anker) || null, monat: txt(o.monat, 7) || null } } : {}; };
 
 /** @param sag (message) → la page ; les autres pièces : les vraies, ou celles d'un banc */
-export function empfangNeu({ wer = werJetzt, tun = ausfuehren, zurueck = zuruecknehmen, kann = kannZurueck, wahl = wahlLesen, wissen = wissenLesen, machbar = machbarLesen, erinnert = erinnertLesen, relais = relaisLesen, beweis = beweisStarten, darf = () => darfPlanspiel("lesen"), dossier = dossierAn, rechnen = rechner, warten = wartenStatt, wartet = wartetFuer, weg = wartenWeg, ohneNetz = netzFehlt } = {}) {
+export function empfangNeu({ wer = werJetzt, tun = ausfuehren, zurueck = zuruecknehmen, kann = kannZurueck, wahl = wahlLesen, wissen = wissenLesen, machbar = machbarLesen, erinnert = erinnertLesen, relais = relaisLesen, beweis = beweisStarten, darf = () => darfPlanspiel("lesen"), dossier = dossierAn, rechnen = rechner, warten = wartenStatt, wartet = wartetFuer, weg = wartenWeg, ohneNetz = netzFehlt, geaendert = planGelesen } = {}) {
   const BLICK = new Map();   // nr de l'appui → la relecture en cours (beweis-lauf.js, clé zwilling:dossier_1225)
   const GEZEIGT = new Map();   // ursache → les choses dont la page montre les boutons
   const LAUF = new Map();   // nr de l'appui → { zurueck, getan } : le retour reste ici, la page n'en connaît que l'existence
-  const antworten = async (nr, r, m) => {
-    if (r.zurueck) { LAUF.set(nr, { zurueck: r.zurueck, getan: r.getan }); if (LAUF.size > MERKEN) LAUF.delete(LAUF.keys().next().value); }
+  const antworten = async (nr, r, m, plan = []) => {
+    if (r.zurueck) { LAUF.set(nr, { zurueck: r.zurueck, getan: r.getan, plan }); if (LAUF.size > MERKEN) LAUF.delete(LAUF.keys().next().value); }
     m("loesung-stand", { ok: r.ok, getan: r.getan, nicht: r.nicht, text: r.text, namen: r.namen, hinweis: r.hinweis || "", worte: r.worte || {}, zurueck: !!r.zurueck, ...oeffnenVon(r.oeffnen) });
+    if ((r.getan || []).length) geaendert(plan);
     if (!r.nachlesen) return undefined;   // la preuve arrive toute seule, après : la page n'attend rien
     const b = await beweis(r.nachlesen, (x) => m("loesung-beweis", { von: nr, stand: x.stand, satz: x.satz, schritte: x.schritte.map((s) => ({ id: s.id, da: s.da, wort: schrittWort(s) })), offen: x.offen })); if (b) { BLICK.set(nr, b); if (BLICK.size > MERKEN) BLICK.delete(BLICK.keys().next().value); } return undefined;
   };
@@ -48,7 +50,7 @@ export function empfangNeu({ wer = werJetzt, tun = ausfuehren, zurueck = zurueck
     if (d.art === "loesung-zurueck" && ohneNetz() && LAUF.has(txt(d.von))) return m("loesung-stand", { ok: false, getan: [], nicht: [], text: "Ohne Netz lässt sich das nicht zurücknehmen. Es bleibt, wie es ist.", namen: [], zurueck: true, bleibt: txt(d.von) });
     if (d.art === "loesung-zurueck") {
       const x = LAUF.get(txt(d.von)); if (!x) return nein("Das lässt sich von hier nicht mehr zurücknehmen."); LAUF.delete(txt(d.von));
-      const r = await zurueck(x.zurueck, x.getan, w); if (!r.ok) LAUF.set(txt(d.von), x); else { const b = BLICK.get(txt(d.von)); BLICK.delete(txt(d.von)); if (b) b.aus(); } return m("loesung-stand", { ok: r.ok, getan: r.getan, nicht: r.nicht, text: r.text, namen: [], zurueck: false, zurueckgenommen: r.ok });
+      const r = await zurueck(x.zurueck, x.getan, w); if (!r.ok) LAUF.set(txt(d.von), x); else { const b = BLICK.get(txt(d.von)); BLICK.delete(txt(d.von)); if (b) b.aus(); } if (r.ok) geaendert(x.plan); return m("loesung-stand", { ok: r.ok, getan: r.getan, nicht: r.nicht, text: r.text, namen: [], zurueck: false, zurueckgenommen: r.ok });
     }
     // 25.12. (zwilling:dossier_1225) : V1, V5 et la Machbarkeit, les mêmes que chez Wily. Clé éteinte, ou rien à juger : `da: false`, la page garde ce qu'elle a. Une lecture ratée se dit, jamais « Bereit ».
     if (d.art === "dossier-lesen") {
@@ -72,7 +74,7 @@ export function empfangNeu({ wer = werJetzt, tun = ausfuehren, zurueck = zurueck
     const r = await tun({ ursache, loesung: txt(d.loesung), dinge, eingabe, wer: w }).finally(() => clearInterval(takt));
     // le plan avait changé, rien n'est écrit : les boutons refaits d'abord (« Ida einsetzen » au lieu de « Hanno einsetzen »), la phrase ensuite (vertrag.js : neu)
     if (r.neu) { const g = GEZEIGT.get(ursache), da = new Set(ids(g || [])), alle = dinge.every((x) => da.has(x.id)) ? g : dinge, k = knoepfeFuer(ursache, alle, w); m("loesung-knoepfe", { ursache, ...k, zeilen: { ...Object.fromEntries(ids(alle).map((x) => [x, []])), ...k.zeilen } }); }
-    return antworten(nr, r, m);
+    return antworten(nr, r, m, planKeys(dinge));
   }
   /** Ein Druck, der gewartet hat, ist jetzt gesendet : dieselbe Antwort, unter seiner Nummer. */
   annehmen.gesendet = (id, r, sag) => antworten(id, r, (art, x) => sag({ kanal: KANAL, v: VERSION, art, nr: id, ...x }));
