@@ -1,0 +1,43 @@
+// Z3 25.12.2026 — Les Ketten se disent : vorbereiten, Schritt, zurückziehen, abbrechen. Vraies portes, monde inventé.
+import { it, expect, vi, beforeEach } from "vitest"; import { berlinTag, berlinTagPlus } from "../../lib/dates.js";
+import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
+const KARTE = {};
+vi.mock("../../data/backendFlag.js", async (o) => ({ ...(await o()), readFromKarte: () => KARTE, schalterAn: (k) => KARTE[k] === "an" }));
+vi.mock("../../supabase.js", () => ({ supabase: { rpc: async () => ({ data: null, error: null }), auth: { getSession: async () => ({ data: { session: null } }) } } }));
+schalterLeserSetzen(() => KARTE);
+const { MEM, setDemo } = await import("../../lib/storage.js");
+const { bueroBefehl, bueroLesen, mitBueroTueren } = await import("../../modules/assistent/handelnBuero.js");
+const { auftragAusfuehren, rueckgaengigAusfuehren } = await import("../../lib/assistent/auftragLauf.js");
+const { kettenRepository: kr } = await import("../../lib/ketten/repository.js"), { koordinationRepository: ko } = await import("../../modules/koordination/repository.js");
+
+const JETZT = new Date(), T = (n) => berlinTagPlus(berlinTag(JETZT), n), de = (iso) => iso.split("-").reverse().join(".");
+const MA = [{ id: "m1", name: "Max Muster" }, { id: "m2", name: "Erika Beispiel" }];
+const sieben = (f) => Array.from({ length: 7 }, (_, d) => f(d)), block = (titel, kunde, anr, person) => ({ titles: sieben(() => titel), days: sieben(() => ({ uhrzeit: "06:00-14:00", anr, kunde })), pers: [{ perDay: sieben((d) => (d < 2 ? { gemeldet: person.name, maId: person.id, funktion: "SA", status: "bestaetigt" } : {})) }] });
+const WELT = { wissen: {}, file: {}, data: { stammdaten: { mitarbeiter: MA }, weeks: [{ tag: "KWx", monday: (() => { let d = new Date(); while (d.getUTCDay() !== 1) d = new Date(d.getTime() - 864e5); return d.toISOString().slice(0, 10); })(), blocks: [block("Hanau", "Muster Bau GmbH", "A-1", MA[0]), block("Kassel", "Probe Gleis AG", "A-2", MA[1])] }] } }, Q = { drole: "qm", person: { name: "Quin Prüfer" } }, C = { drole: "chefin", person: { name: "Cora Chef" } }, V = { drole: "verwaltung", person: { name: "Vera Akte" } };
+const karte = (satz, k = Q, welt = WELT) => { const b = bueroBefehl(satz, { welt, kontext: k, jetzt: JETZT }); return b && b.buero ? bueroLesen(b, { welt, kontext: k, jetzt: JETZT, lesen: {} }) : Promise.resolve(b); };
+const Tu = () => mitBueroTueren({ sende: async () => ({}), gehZu: () => {} }), ja = (b, k = Q) => auftragAusfuehren(b.auftrag, { akteur: { name: k.person.name, rolle: k.drole }, tueren: Tu(), speicher: null, frage: "x" }), zurueck = (l, k = Q) => rueckgaengigAusfuehren(l, { tueren: Tu(), akteur: { name: k.person.name } });
+const grund = (b) => (b.pruefungen.at(-1) || {}).text || "", zeilen = (b) => Object.fromEntries(b.entwurf.zeilen);
+const tu = async (satz, id, k = Q) => { const b = await karte(satz, k); expect(b && b.buero && b.buero.id, satz).toBe(id); expect(b.blockiert, `${satz} → ${grund(b)} ${JSON.stringify(b.entwurf)}`).toBe(false); const l = await ja(b, k); expect(l.ok, JSON.stringify(l.bericht)).toBe(true); return { b, l }; };
+const fehlt = async (satz, id, wort, k = Q) => { const b = await karte(satz, k); expect(b && b.buero && b.buero.id, satz).toBe(id); expect(b.blockiert, satz).toBe(true); expect(grund(b), satz).toContain(wort); return b; };
+const S = { drole: "statistiker", person: { name: "Stella Zahl" } }, B = { drole: "einsatzleiter", person: { name: "Ella Leitung" } };
+beforeEach(() => { for (const k of Object.keys(MEM)) delete MEM[k]; setDemo(false); schalterLeserSetzen(() => KARTE); for (const k of Object.keys(KARTE)) delete KARTE[k]; Object.assign(KARTE, { "josan:zwilling_eins_1223": "an" }); });
+
+const aufgaben = async () => ((await ko.uebersicht({ drole: "master" })).todos || []).filter((t) => !t.geloescht && !t.deletedAt).map((t) => t.titel), eine = async (n = 0) => (await kr.liste())[n], stand = async (code, n = 0) => (await eine(n)).schritte.find((s) => s.code === code).stand;
+it("Abschluss einer Baustelle : vorbereiten, nächster und genannter Schritt, zurückziehen mit Grund, abbrechen", async () => {
+  await fehlt("Mach den nächsten Schritt im Abschluss Hanau", "kt-schritt", "keine passende Kette offen", B); await fehlt("Bereite den Abschluss der Baustelle vor", "kt-start", "Baustelle", B); expect(await kr.liste()).toHaveLength(0);
+  const a = await tu("Bereite den Abschluss der Baustelle Hanau vor", "kt-start", B); expect(zeilen(a.b)).toMatchObject({ Für: "Hanau", Schritt: "Rückläufe der Leistungsnachweise abschließen" }); expect(await stand("ln_abschliessen")).toBe("erledigt"); expect(await aufgaben()).toEqual(["Leistungsnachweise der Baustelle abschließen"]);
+  expect((await zurueck(a.l, B)).ok).toBe(true); expect(await stand("ln_abschliessen")).toBe("zu_genehmigen"); expect(await aufgaben()).toHaveLength(0);
+  await tu("Mach den nächsten Schritt im Abschluss Hanau", "kt-schritt", B); expect(await stand("ln_abschliessen")).toBe("erledigt"); expect(await aufgaben()).toHaveLength(1); await tu("Starte den Abschluss der Baustelle Hanau", "kt-start", B); expect(await kr.liste()).toHaveLength(1); expect(await stand("material_zuruecknehmen")).toBe("erledigt");
+  await fehlt("Mach den Schritt Unterkunft im Abschluss Köln", "kt-schritt", "nicht offen", B); const u = await tu("Mach den Schritt Unterkunft im Abschluss Hanau", "kt-schritt", B); expect(await stand("unterkunft_beenden")).toBe("erledigt"); expect((await zurueck(u.l, B)).ok).toBe(true); expect(await stand("unterkunft_beenden")).toBe("zu_genehmigen");
+  await fehlt("Mach den Schritt Material im Abschluss Hanau", "kt-schritt", "schon gemacht", B); await fehlt("Zieh den Schritt Material im Abschluss Hanau zurück", "kt-zurueck", "Warum", B); const z = await tu("Zieh den Schritt Material im Abschluss Hanau zurück: Lager hat keine Zeit", "kt-zurueck", B); expect(await stand("material_zuruecknehmen")).toBe("zu_genehmigen"); expect(await aufgaben()).toHaveLength(1); expect((await zurueck(z.l, B)).ok).toBe(true); expect(await stand("material_zuruecknehmen")).toBe("erledigt"); expect(await aufgaben()).toHaveLength(2);
+  await fehlt("Brich die Kette Abschluss Hanau ab", "kt-abbrechen", "Warum", B); await tu("Brich die Kette Abschluss Hanau ab: Auftrag läuft weiter", "kt-abbrechen", B); expect((await eine()).abgebrochen).toMatchObject({ grund: "Auftrag läuft weiter" }); expect(await aufgaben()).toHaveLength(2); await fehlt("Bereite den Abschluss der Baustelle Hanau vor", "kt-start", "abgebrochen", B);
+});
+it("Aufnahme und neue Baustelle aus dem Auftrag ; zwei offene Ketten werden nicht geraten", async () => {
+  const p = await tu("Starte die Aufnahme von Max Muster", "kt-start", B); expect(zeilen(p.b)["Aufgabe geht an"]).toBeTruthy(); expect((await eine()).kontext).toMatchObject({ maId: "m1", name: "Max Muster" }); await tu("Starte die Aufnahme von Erika Beispiel", "kt-start", B); await fehlt("Mach den nächsten Schritt in der Aufnahme", "kt-schritt", "Mehrere", B); await tu("Mach den nächsten Schritt in der Aufnahme von Erika Beispiel", "kt-schritt", B); expect(await stand("pflichtdokumente_einholen", 1)).toBe("erledigt"); expect(await stand("pflichtdokumente_einholen")).toBe("offen");
+  MEM["state:projekte"] = [{ id: "p1", titel: "Bahnhof Fulda", anrs: ["A-1234"], baustellen: ["Fulda"] }]; await tu("Bereite die neue Baustelle aus dem Auftrag A-1234 vor", "kt-start", B); expect((await eine(2)).kontext).toMatchObject({ anr: "A-1234", baustelle: "Fulda", projekt: "p1" }); expect(await stand("baustelle_anlegen", 2)).toBe("erledigt");
+});
+it("Ohne Recht, nicht gelesen, Fragen und Nachbarn", async () => {
+  await tu("Bereite den Abschluss der Baustelle Hanau vor", "kt-start", B); const b0 = await karte("Brich die Kette Abschluss Hanau ab: Test", { drole: "kraftstoff", person: { name: "Eva Probe" } }); expect(!b0 || b0.blockiert || !b0.auftrag).toBe(true); expect((await eine()).abgebrochen).toBeFalsy();   // « Handlungsketten » : quatre profils
+  for (const s of ["Welche Ketten sind offen?", "Ist der Abschluss Hanau fertig?", "Bereite den Abschluss des Monats vor", "Starte die Audit-Probe für Hanau", "Such einen Ersatz für Max Muster"]) { const b = bueroBefehl(s, { welt: WELT, kontext: { ...C, drole: "master" }, jetzt: JETZT }); expect(String((b && b.buero && b.buero.id) || ""), s).not.toMatch(/^kt-/); }
+  const b = bueroBefehl("Bereite den Abschluss der Baustelle Hanau vor", { welt: WELT, kontext: B, jetzt: JETZT }); expect(grund(await bueroLesen(b, { welt: WELT, kontext: B, jetzt: JETZT, lesen: { ktKetten: async () => null } }))).toContain("nicht gelesen");
+});

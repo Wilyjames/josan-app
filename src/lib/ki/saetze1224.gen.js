@@ -731,7 +731,6 @@ pro-f2 Was brauchen wir für A-1234 noch?
 sys-f5 Gibt es doppelte Personen?
 sys-f5 Welche Daten sind doppelt?
 sys-f5 Gibt es jemanden zweimal im System?
-sys-f5 Gibt es Datensätze, die sich widersprechen?
 ma-f9 Was heißt SiPla?
 ma-f9 Was bedeutet HIB?
 ma-f9 Was bedeutet Sakra?

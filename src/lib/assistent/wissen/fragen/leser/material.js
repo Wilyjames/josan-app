@@ -3,7 +3,7 @@ import { materialVerlauf, materialEngpass, artikelStand, traegerAnteile, keinMat
 import { mengeMitEinheit } from "../../../../../modules/material/lagerBedarf.js";
 import { materialBefund } from "../../../../../modules/zwillingRegler/verhalten/materialZwilling.js";
 import { offeneMeldungen } from "../../../../../modules/material/nichterhalten.js";
-import { MEHR_MATERIAL } from "./mehrMaterial.js";
+import { MEHR_MATERIAL, gesagt } from "./mehrMaterial.js"; import { artikelDer } from "./dinge1224.js";
 import { materialRueckgabeQuelle } from "../../../../vorschau/material.js";
 import { gleicherName } from "../../../../format.js";
 import { satz, zahlWort, zeitraum, wochenIn, inZeit, istOrt, istPerson, datum, tagWort, tagVon, txt, liste, lebt, einmal, rueckfrage, nichtGelesen, aktive, ding, spitze } from "../werkzeug.js";
@@ -140,7 +140,8 @@ export const MATERIAL = {
   "mat-f9": {
     titel: "Bestand eines Artikels", quelle: "Lager (Bestand, Ausgaben und Rückgaben)", ansicht: "material", braucht: ["material"], nenntSelbst: true,
     leser(x) {
-      const inv = inventar(x), wahl = inv.filter((a) => x.f.artikel && gleich(artName(a), x.f.artikel)), B = x.q.material.bewegungen;
+      const inv = inventar(x), genannt = inv.filter((a) => x.f.artikel && gleich(artName(a), x.f.artikel)), nah = genannt.length || x.f.unbekannt ? null : artikelDer(x), wahl = genannt.length ? genannt : inv.filter((a) => nah && artName(a) === artName(nah)), B = x.q.material.bewegungen;   // « wo sind die ganzen gitter hin » : das Absperrgitter (A5 25.12)
+      if ((!wahl.length && gesagt(x)) || (wahl.length && x.f.baustelle)) return MEHR_MATERIAL["mat-f12"].leser(x);
       if (!wahl.length && x.f.unbekannt) return MEHR_MATERIAL["mat-f12"].leser(x);   // « Funkgeräte » : im Lager heißt es GSM-R ; steht es nicht im Lager, sagt sie das
       if (!wahl.length) return inv.length ? rueckfrage("Welchen Artikel meinst du?", einmal(inv.map(artName))) : satz("Im Lager ist kein Artikel angelegt.", [], { ziel: MAT });
       const S = wahl.map((a) => ({ a, s: artikelStand(a, B) })), sum = (k) => S.reduce((n, e) => n + (e.s[k] || 0), 0), e = wahl[0].einheit;

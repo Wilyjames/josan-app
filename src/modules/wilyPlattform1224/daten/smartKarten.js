@@ -36,7 +36,8 @@ export function entscheidungKarte(E) {
   if (!n) return L(E.nichtGelesen).length ? nichtGelesenKarte("entscheidungen", E.nichtGelesen.slice(0, 2).join(", ")) : null;
   const vorbei = zahl((e) => e.vorbei), teile = [[zahl((e) => e.meine), "bei dir"], vorbei ? [vorbei, "überfällig"] : [zahl((e) => e.dringend && !e.vorbei), "in den nächsten 24 Stunden"]].filter(([k]) => k > 0);
   const satz = teile.map(([k, w], i) => (n === 1 ? tt(w) : k === n ? `${tt(i ? "alle" : "Alle")} ${tt(w)}` : [k, i ? "" : tt("davon"), tt(w)].filter(Boolean).join(" "))).join(", ");
-  return karte("entscheidungen", ENTSCHEIDEN, { zahl: n, wort: tt("offen"), zeile: satz ? `${satz.charAt(0).toUpperCase()}${satz.slice(1)}.` : tt("Dir selbst ist nichts zugeteilt.") });
+  const meine = zahl((e) => e.meine);
+  return karte("entscheidungen", ENTSCHEIDEN, { ...(meine ? { meine } : {}), zahl: n, wort: tt("offen"), zeile: satz ? `${satz.charAt(0).toUpperCase()}${satz.slice(1)}.` : tt("Dir selbst ist nichts zugeteilt.") });
 }
 
 /** Jusqu'à quand dire non : `fristen`, un instant par pas annoncé (smartFrist.js). Une seule fin devant nous : elle est dite, avec son jour si ce n'est pas aujourd'hui.

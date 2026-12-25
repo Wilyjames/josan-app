@@ -27,4 +27,19 @@ DANS L'APP, au micro de la page, 15 questions du premier jeu : la bonne réponse
 
 **Whisper en premier : essayé, écarté.** Sur ces mêmes 30 sons, Whisper « small » (280 Mo) n’en écrit qu’UNE juste (« Verhiste, diese Vorkanke » pour « Wer ist diese Woche krank? »), 4 à 5 s de calcul par phrase. Avec les noms et des phrases de la maison en aide : 5 sur 30, encore loin des 23. Il reste ce qu'il était : l'aide pour les longues phrases d'un sujet étranger.
 
-**Pas prouvé** : la vraie voix du Chef, un vrai micro, un vrai téléphone. Un accent fabriqué n'est pas un vrai accent. Encore mal entendu : « Wer hat heute noch nicht gestempelt? », « Wer kann morgen für Jaro einspringen? », « krank » (→ « gern »).
+**Deuxième lot, 25.12., même clé.** Quand la phrase stricte ne passe pas, la phrase entière de la maison qui SONNE le plus près est prise (« wer ist diese woche gern » → « … krank », « vera du noch nicht gestempelte » → « wer hat noch nicht gestempelt »). Seulement des questions et « zeig mir », jamais un ordre qui change quelque chose ; elle doit être proche pour les deux écoutes et nettement plus proche que toute autre ; un nombre ou une heure entendus ne disparaissent pas ; ce que les deux écoutes disent pareil reste.
+
+| Textes exacts, deux voix fabriquées à accent | sans la clé | AN |
+|---|---|---|
+| 15 questions toutes neuves | 14 sur 30 | 28 sur 30 |
+| les mêmes, bruit de chantier fabriqué 10 dB sous la voix | 9 | 22 |
+| les mêmes, bruit 5 dB sous la voix | 4 | 15 |
+| 60 écoutes hors de la maison (celles du premier lot) | — | aucune pliée |
+| 15 pièges voisins (« Wer hat heute noch nicht gefrühstückt? »), 30 écoutes | — | 4 pliées vers une question proche |
+| sans accent, 480 écoutes | 368 | 410 |
+
+DANS L'APP, les 15 questions neuves : 13 textes exacts. Avec bruit, 8 questions : 1 avant, 6 AN. La couche de Z0 (`gehoertRichten`) passe ensuite : sur 13 jeux, aucune phrase juste abîmée.
+
+**Troisième lot, 25.12., même clé : « Ich bin nicht sicher. Meinst du …? »** Quand la question n'est que probable (deux phrases qui sonnent presque pareil, ou un mot long entendu tout autrement), Wily ne choisit plus : deux boutons, la phrase la plus proche et la suivante, ou « Nein, wie gehört: … ». Un appui pose la question. Un ordre n'est pas concerné : il montre déjà sa carte. Sur les phrases justes, Wily demande 5 fois sur 337 sans accent, 12 fois sur 103 avec accent, 15 fois sur 69 dans le bruit. Les 5 pièges pris à tort (sur 60 écoutes, dont 30 avec bruit) reçoivent tous la question.
+
+**Pas prouvé** : la vraie voix du Chef, un vrai micro, un vrai chantier. Un accent fabriqué n'est pas un vrai accent. Encore mal entendu : « Wer kann heute einspringen? ».

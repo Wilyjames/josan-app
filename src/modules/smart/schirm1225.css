@@ -100,3 +100,34 @@
   /* Le nom porte la ligne : il se lit aussi en sombre. */
   .shell .content :is(.wb-bilanz, .rf-lohn-monat) .drow > .b.w150 { color: var(--tinte); }
 }
+@media screen and (min-width: 1021px) {
+  /* Rentabilität : la Baustelle reste en place, le reste défile dans sa boîte. */
+  .shell .content .st-rent :is(th, td):first-child:not(#_):not([colspan]) { position: sticky; left: 0; z-index: 1; width: 22rem; min-width: 22rem; max-width: 22rem; background: var(--flaeche); box-shadow: 1px 0 0 var(--linie-weich); }
+  .shell .content .st-rent thead th:first-child:not(#_) { z-index: 3; background: var(--tbl-kopf, var(--flaeche)); }
+}
+@media screen and (min-width: 1021px) {
+  /* Fuhrpark : la liste va jusqu'au bord de la carte, donc chaque ligne reprend la marge du titre. */
+  .shell .content .rf-fuhrpark .sec > .sec-b > .kf-liste.kf-liste > .kf-item:not(.rf-fuhrpark-liste *) { padding: 12px 18px; }
+  .shell .content [data-anker="fzbedarf-woche"] .tbl td:last-child:not([colspan]) { min-width: 13rem; }
+  /* Erlös je Schicht : le jour et la A-Nr. sur une ligne. */
+  .shell .content [data-anker^="erloes-"] td:is([data-lbl="Tag"], [data-lbl="A-Nr."]) { white-space: nowrap; }
+  /* Monat & Statistik : le nom porte la ligne. */
+  .shell .content .tbl.monat-ist tbody td:first-child { color: var(--tinte); }
+  /* Material-Verfolgung : le bouton a la largeur de son mot. */
+  .shell .content .mat-verf > .btn-ghost.sm { align-self: flex-start; }
+}
+@media screen and (min-width: 1021px) and (max-width: 1599px) {
+  .shell .content [data-anker="fzbedarf-woche"] .tbl :is(th, td):not(#_):not([colspan]) { padding-inline: 8px; }
+  .shell .content [data-anker="fzbedarf-woche"] .tbl :is(th, td):first-child:not(#_):not([colspan]) { padding-left: 18px; }
+  .shell .content [data-anker="fzbedarf-woche"] .tbl td:nth-child(2):not(#_):not([colspan]) { min-width: 13rem; }
+  .shell .content [data-anker="fzbedarf-woche"] .tbl td:nth-child(4) { white-space: nowrap; }
+}
+@media screen and (min-width: 1021px) {
+  /* Aufgaben, Abweichungen : la fiche a le même filet des quatre côtés ; l'état se lit en toutes lettres. */
+  .shell .content .aufg-z.aufg-z { border-left: 1px solid var(--linie); }
+  .shell .content .aufg-z.aufg-z.an { border-color: var(--akzent); }
+  .shell .content .nk-d.nk-d:not(#_) { border-left: 1px solid var(--linie); }
+}
+/* En sombre, le geste principal d'une carte Zwilling est doré comme partout, pas blanc. */
+[data-theme=dark] .shell .content .zvh-k[data-haupt] { background: var(--nacht-gold, var(--akzent)); color: var(--akzent-tinte); }
+[data-theme=dark] .shell .content .zvh-k[data-haupt]:hover:not(:disabled) { background: color-mix(in srgb, var(--nacht-gold, var(--akzent)) 88%, var(--akzent-tinte)); }

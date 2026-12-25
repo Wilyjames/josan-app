@@ -153,6 +153,8 @@ export const NAH = ["/src/modules/einsatzsteuerung/components/SchichtDetail.jsx"
 /** 25.12.2026 (K7) : des calculs que la Lage demande d'elle-même (LV, besoin, prévision, contrôle de semaine) et que l'assistant importe aussi. Rangés avec lui, ils faisaient charger ses 3,6 Mo à la Lage. */
 export const LAGE_DATEN = ["/src/modules/projekte/lvCockpit.js", "/src/lib/bedarfsprognose.js", "/src/modules/kraftstoff/wochenPrognose.js", "/src/modules/einsatzsteuerung/wochePruefen.js"];
 export const FRAGE_WURZEL = "/src/modules/assistent/components/AssistentFrage.jsx";
+/** 25.12.2026 (K7) : demandé par import() pendant le démarrage même (data/repositories/planung.js) ; rangé plus loin, ses 29 Ko tiraient geteilt-gemein (1 Mo) avant la première page du Mitarbeiter. */
+export const SOFORT = ["/src/lib/arbzgSchreiben.js"];
 /** « Start » de Wily, première page du bureau (24.12.2026, josan:wily_startseite_1224) : le cadre de la plateforme et le catalogue des questions posé dessous tiraient geteilt-spaet
  *  (5,2 Mo) et geteilt-mz entiers pour ≈ 50 petits fichiers partagés avec l'onglet « Smart » et le Planspiel (0,1 Mo). Ils ont leur morceau, fermé sur ses dépendances statiques (toutes
  *  déjà rangées avant lui), hors du boot : seule la vue « assistent » le demande. Banc : src/modules/wilyPlattform1224/__tests__/paket-1224.test.js */
@@ -249,7 +251,7 @@ export function bootPlan(ids, info, startDazu = START_DAZU, huelleDazu = HUELLE_
   // les 0,6 Mo qu'il partage avec eux. Fermé : la Hülle du bureau l'est, et tout ce qu'elle a hors de ces morceaux est dans `geteilt` ou dans `geteilt-buero`.
   // En deux, pour que « Heute » n'attende pas ce qui vient de l'assistant et du moteur. 25.12.2026 : le premier ne prend que ce que la partie Mitarbeiter d'App.jsx importe elle-même ;
   // ce que ses écrans TARDIFS partagent avec le bureau (paie, statistique, tutoriel : 0,5 Mo jamais lus au premier écran) passe dans le second.
-  const gemein = new Set(), gemeinMa = new Set(); if (leicht) for (const w of ids) if (am(BUERO_WURZELN)(w)) for (const x of huelleVon(w, info)) { if (maApp.has(x)) gemeinMa.add(x); else if (maGeteilt.has(x) || maSpaetGeteilt.has(x) || daten.has(x) || frage.has(x) || lauf.has(x)) gemein.add(x); }
+  const gemein = new Set(), gemeinMa = new Set(); if (leicht) for (const w of ids) if (am(SOFORT)(w)) for (const x of huelleVon(w, info)) if (!huelle.has(x) && !NM.test(x) && SRC.test(norm(x))) gemeinMa.add(x); if (leicht) for (const w of ids) if (am(BUERO_WURZELN)(w)) for (const x of huelleVon(w, info)) { if (maApp.has(x)) gemeinMa.add(x); else if (gemeinMa.has(x)) continue; else if (maGeteilt.has(x) || maSpaetGeteilt.has(x) || daten.has(x) || frage.has(x) || lauf.has(x)) gemein.add(x); }
   // 25.12.2026 : les feuilles que le Mitarbeiter ouvre aussi (BLAETTER_BEIDE) tiraient geteilt-buero entier (1,9 Mo) pour ce qu'elles partagent avec lui. Fermé : les imports d'un module commun aux deux le sont aussi.
   if (leicht) for (const w of ids) if (am([BLAETTER_BEIDE])(w)) for (const x of huelleVon(w, info)) if (buero.has(x) || beginn.has(x)) gemein.add(x);   // beginn : la Hülle des NAH y met aussi des pièces que ces feuilles partagent
   const heute = new Set(); if (leicht) for (const w of ids) if (am([HEUTE_WURZEL])(w)) for (const x of huelleVon(w, info)) if ((huelle.has(x) || x === w) && !start.has(x) && !NM.test(x) && SRC.test(norm(x))) heute.add(x);   // fermé : tout ce qu'il importe est ici ou dans START
