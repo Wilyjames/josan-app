@@ -9,6 +9,7 @@ html.dos #fenster .zf :is(p.zsatz,p.stauh){margin:var(--a2) 0 0;font-size:14px;l
 html.dos #fenster .zf .loes{margin:var(--a5) 0 0;gap:var(--a3)}
 html.dos #fenster .zf .loes-haupt{align-items:center}
 html.dos .loes .loes-mehr{flex:0 0 auto;padding:0 var(--a3);font-weight:500}
+html.dos #fenster .zf .loes-mehr[aria-expanded=true]{flex:1 1 40%}   /* was aufgeht, steht in seiner eigenen Reihe */
 html.dos #fenster .zf :is(.loes-ja,.loes-weg,.loes-z){min-height:40px;border-radius:10px;font-size:14px;font-weight:500}
 html.dos #fenster .zf .loes-ja{padding:0 20px}
 html.dos #fenster .zf .loes:not(.fertig)>.loes-haupt>.loes-weg{background:var(--hauch);box-shadow:none}
