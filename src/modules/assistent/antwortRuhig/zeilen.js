@@ -43,8 +43,8 @@ export function spaltenVon(alle) {   // ein Satz ohne Namen geht über die ganze
 export const nurGeld = (zeilen) => zeilen.length > 1 && zeilen.every((z) => z.name && z.teile.length === 1 && GELD.test(z.teile[0]));
 /** « 16.772,65 € Minus » → « Minus 16.772,65 € » : die Zahlen bleiben untereinander. */
 export const betrag = (t) => t.replace(/^(.+ €) Minus$/u, "Minus $1");
-/** Eine Aufzählung im Satz (vier Namen und mehr) : jeder Name bleibt zusammen. */
-export const aufgezaehlt = (t) => { const l = txt(t).split(", "); return l.length > 3 && l.every((x) => x.length < 34) ? l : null; };
+/** Eine Aufzählung (« Enno … (150 SA), Alba … (100 SI) ») : jeder Name bleibt zusammen. */
+export const aufgezaehlt = (t) => { const l = txt(t).split(", "); return l.length > 1 && l.every((x) => x.length < 34) ? l : null; };
 
 /** « Erinnern: Arvid Brachfeld » gehört in die Zeile von Arvid Brachfeld, nicht als langer Knopf unter die Antwort. → { inZeile: Map(name → [{ g, wort }]), unten: [g] } */
 export function verteilen(gesten, zeilen) {
