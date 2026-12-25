@@ -30,6 +30,8 @@ export function standardLaden({ neu = false } = {}) {
   }, () => { am = Date.now(); setzen({ ...stand, gelesen: true, fehler: true }); return stand.satz; }).finally(() => { laeuft = null; });
   return laeuft;
 }
+/** Une autre personne a changé une valeur : relire, seulement si quelqu'un ici l'avait lue. */
+export const standardNeuLesen = () => (stand.gelesen ? standardLaden({ neu: true }) : Promise.resolve(null));
 export { standardJetzt };
 halter.laden = () => { if (!stand.gelesen) standardLaden(); };
 

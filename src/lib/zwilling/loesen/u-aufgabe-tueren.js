@@ -10,9 +10,9 @@ const glocke = async () => (await import("../../../modules/notifications/reposit
 export function titelVon(ursache, namen, n) { const l = [...new Set(L(namen))], k = l.slice(0, 3).join(", "); return `${wortFuer(ursache)}${k ? `: ${k}${l.length > 3 ? ` und ${l.length - 3} weitere` : ""}` : n > 1 ? ` (${n})` : ""}`; }
 
 export const TUEREN = {
-  async aufgabeGeben({ dinge, an, ursache, namen, notiz = "", heute = !!notiz }, wer) {
+  async aufgabeGeben({ dinge, an, ursache, namen, notiz = "" }, wer) {
     if (!DIENST[an]) return nichts(dinge, "Dafür gibt es keinen Dienst."); const selbst = an === wer.drole, l = [...new Set(L(namen))];
-    const t = await (await koordination()).todoSpeichern({ titel: titelVon(ursache, namen, dinge.length), beschreibung: [notiz, l.length > 3 ? l.slice(0, 60).join("\n") : ""].filter(Boolean).join("\n"), besitzerRolle: an, deadline: berlinTagPlus(berlinTag(wer.jetzt), heute ? 0 : 1), prioritaet: "wichtig", quelle: selbst ? "selbst" : "zugewiesen", ...(selbst ? {} : { zugewiesenVon: wer.drole }), gesetztVon: wer.drole, ...relaisFeld(wer) });
+    const t = await (await koordination()).todoSpeichern({ titel: titelVon(ursache, namen, dinge.length), beschreibung: [notiz, l.length > 3 ? l.slice(0, 60).join("\n") : ""].filter(Boolean).join("\n"), besitzerRolle: an, deadline: berlinTagPlus(berlinTag(wer.jetzt), notiz ? 0 : 1), prioritaet: "wichtig", quelle: selbst ? "selbst" : "zugewiesen", ...(selbst ? {} : { zugewiesenVon: wer.drole }), gesetztVon: wer.drole, ...relaisFeld(wer) });
     return { getan: dinge, nicht: [], text: selbst ? `In deinen Aufgaben, ${uhr(wer.jetzt)}` : `Aufgabe an ${DIENST[an]}, ${uhr(wer.jetzt)}${t && t.glockeFehler ? ". Der Dienst ist noch nicht benachrichtigt." : ""}`, zurueck: t && t.id ? { porte: "aufgabeZurueck", args: { id: t.id, dinge } } : null };
   },
   async aufgabeZurueck({ id, dinge }, wer) {
