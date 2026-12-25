@@ -1,0 +1,88 @@
+// WAS DAS QUALITÄTSMANAGEMENT SAGT, WIE ES SPRICHT (Z3, 25.12.2026 ; ratés du passage 3 de Z0). PUR. Clé `josan:zwilling_eins_1223`, appelé par unterwegs.js avant les autres lecteurs.
+// La phrase parlée, dialecte compris, devient la phrase que le geste lit ; la carte, le droit, ce qui manque et le « Ja » restent ceux du geste. Deux ordres dans une phrase : deux boutons, aucun n'est perdu en silence.
+import { txt, klein, maVon, orteIm, datumZahlen, tagLesen, TAGWORT } from "../handelnBueroHilfe.js"; import { personenImSatz } from "../handelnEmpfaenger.js"; import { anzeigeTag, berlinTag, berlinTagPlus } from "../../../lib/dates.js";
+
+const MN = "ma(?:ß|ss)nahme", M = "(?:mangel|abweichung)", gross = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s), weg = (s) => gross(txt(s).replace(/^[\s,:;.-]+|[\s,:;.!-]+$/gu, ""));
+const FRAGT = /\?\s*$|^(?:wer|wen|wem|was|wie|wo|wann|warum|wieso|weshalb|welche\p{L}*|gibt|ist|sind|hat|haben|zeig\p{L}*|kann|darf)(?!\p{L})/iu;
+/** Süddeutsch und österreichisch → das Wort, das die Leser kennen. Eine Zahl oder ein Name ändert sich nie. */
+const REDE = [[/j[äa]nner/giu, "Januar"], [/feber/giu, "Februar"], [/m(?:ia|a)\s+uns/giu, "wir uns"], [/(?:ned|net)/giu, "nicht"], [/gs(?:ehn|egn|ehen)/giu, "gesehen"], [/hab\s+i/giu, "habe ich"], [/hint\s+und\s+vorn/giu, "hinten und vorn"], [/san/giu, "sind"], [/is/giu, "ist"], [/heit|heut/giu, "heute"], [/drum/giu, "darum"], [/uhr\s+neun|neun\s+uhr/giu, "09:00 Uhr"], [/acht\s+uhr/giu, "08:00 Uhr"], [/zehn\s+uhr/giu, "10:00 Uhr"], [/im\s+tunnel/giu, "im Tunnel"]].map(([re, w]) => [new RegExp(`(?<!\\p{L})(?:${re.source})(?!\\p{L})`, "giu"), w]);
+const TAGNAME = /(?<!\p{L})(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)(?!\p{L})/gu;
+/** Auch hinter dem Doppelpunkt werden Monate zu Zahlen ; Wochentage groß. */
+const zahlen = (s) => datumZahlen(s.replace(/:(?=\s)/gu, "\u2236")).replace(/\u2236/gu, ":").replace(TAGNAME, (x) => gross(x));
+const klar = (s) => zahlen(REDE.reduce((x, [re, w]) => x.replace(re, w), s).replace(/(?<!\p{L})mitte\s+(?=(?:januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember)(?!\p{L}))/giu, "15. "));
+const ALLGEMEIN = new Set(["bahnhof", "gleis", "baustelle", "strecke", "halle"]), W = (s) => klein(s).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+/** Die eine Baustelle des Satzes, ganz oder mit einem Wort, das nur ihr gehört ; mit dem Wort, das gesagt wurde. */
+function ortIm(s, welt) {
+  const alle = orteIm(welt), k = klein(s), ganz = alle.find((x) => k.includes(klein(x))); if (ganz) return { ort: ganz, wort: ganz };
+  const w = W(s), t = alle.flatMap((x) => W(x).filter((y) => y.length >= 5 && !ALLGEMEIN.has(y) && w.includes(y)).slice(0, 1).map((wort) => ({ ort: x, wort }))); return t.length === 1 ? t[0] : null;
+}
+const ohneOrt = (s, o) => (o ? s.replace(new RegExp(`(?:(?<!\\p{L})(?:in|im|auf|bei|von|vom|der|dem|die|baustelle)\\s+)*(?<!\\p{L})${o.wort.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&")}(?!\\p{L})\\s*[,:]?`, "iu"), " ") : s);
+const eine = (s, welt) => { const { personen } = personenImSatz(s.replace(/:/gu, " "), maVon(welt)); return personen.length === 1 ? personen[0].name : null; };
+const ZWEI = "Das sind zwei Sachen. Womit fangen wir an?", wahl = (kopf, chips, frage = ZWEI, mehr = []) => ({ kopf, mehr, frage, chips: chips.map(([text, satz]) => ({ text, frage: satz })) });
+const TAGE = new RegExp(`(?<!\\p{L})(${TAGWORT})(?=$|[\\s,.!:])`, "giu"), tageIm = (s) => [...s.matchAll(TAGE)].map((m) => m[1]);
+
+/** Jeder Leser : (Satz, { ort, welt, jetzt }) → neuer Satz, { kopf, mehr, frage, chips } oder null. */
+const LESER = [
+  // Mangel anlegen, mit dem, der ihn beheben soll
+  (s, d) => {
+    const m = new RegExp(`^(?:leg|trag|erfass|nimm|schreib|mach)\\p{L}*\\s+(?:bitte\\s+)?(?:mal\\s+)?(?:(?:einen|ein|an|a|den|nen)\\s+)?(?:neuen\\s+)?${M}\\s*(?:an|ein|auf)?\\s*[,:]\\s*(.+)$`, "iu").exec(s); if (!m || !d.ort) return null;
+    const g = /[,.]?\s+(?:und\s+)?(?:gib|geb)\p{L}*\s+(?:ihn|den|das|es)\s+(?:an\s+)?(?:(?:dem|der|den|die)\s+)?(.+)$/iu.exec(m[1]), wer = g && eine(g[1], d.welt); if (g && !wer) return null;
+    const was = weg(ohneOrt(g ? m[1].slice(0, g.index) : m[1], d.ort)); return was ? `Erfasse eine Abweichung zu ${d.ort.ort}: ${was}${wer ? `. Beheben soll es ${wer}` : ""}` : null;
+  },
+  // Mangel schließen
+  (s, d) => { const m = new RegExp(`^(?:mach|schlie(?:ß|ss)|tu)\\p{L}*\\s+(?:den|die)\\s+${M}\\s+(.+?)\\s+(?:zu|ab)(?=$|[\\s,.:])\\s*[,:]?\\s*(.*)$`, "iu").exec(s); if (!m || /\bwieder\b/iu.test(s)) return null; const was = weg(m[2].replace(/foto\s+habe\s+ich\s+gesehen/iu, "Foto gesehen")); return `Schließ die Abweichung ${d.ort ? `in ${d.ort.ort}` : weg(m[1])}${was ? `: ${was}` : ""}`; },
+  // Schwere
+  (s, d) => { const m = /(?<!\p{L})(hoch|mittel|gering|niedrig)(?!\p{L})/iu.exec(s); return m && new RegExp(M, "iu").test(s) && /(?<!\p{L})(?:priorität|prio|schwere|dringlichkeit)(?!\p{L})/iu.test(s) && !/^bewert/iu.test(s) ? `Bewerte die Abweichung${d.ort ? ` in ${d.ort.ort}` : ""} als ${klein(m[1])}` : null; },
+  // Frist, das Tun-Wort am Ende
+  (s) => { const m = new RegExp(`^(?:die\\s+)?frist\\s+(?:für|von|bei|der)\\s+(?:(?:die|der)\\s+)?${MN}\\s+(.+?)\\s+(?:auf|bis)\\s+(?:zum\\s+|den\\s+)?(${TAGWORT})\\s*(.*)$`, "iu").exec(s); if (!m) return null; const grund = /:\s*(.+)$/u.exec(m[3]) || /(?:wegen|weil)\s+(.+)$/iu.exec(m[3]); return `Verlängere die Frist der Maßnahme ${m[1]} bis ${m[2]}${grund ? `: ${weg(grund[1])}` : ""}`; },
+  // Maßnahme für eine Person, mit Kopie an eine zweite
+  (s, d) => {
+    const m = new RegExp(`^gib\\s+(?:(?:der|dem|die|den|da)\\s+)?(.+?)\\s+(?:eine|a|ne|die)\\s+${MN}\\s*[,:]\\s*(.+)$`, "iu").exec(s), wer = m && eine(m[1], d.welt); if (!wer) return null; const k = /,?\s+und\s+(?:dem|der)\s+(.+?)\s+(?:eine|a|ne)\s+kopie\b.*$/iu.exec(m[2]), zwei = k && eine(k[1], d.welt), rest = k ? m[2].slice(0, k.index) : m[2], b = new RegExp(`[,\\s]+(?:bis|am)\\s+(?:zum\\s+)?(${TAGWORT})`, "iu").exec(rest), was = weg(ohneOrt(b ? rest.replace(b[0], " ") : rest, d.ort));
+    const satz = `Lege eine Maßnahme${d.ort ? ` zu ${d.ort.ort}` : ""} an: ${was}, ${wer}${b ? `, bis ${b[1]}` : ""}`; if (!k) return satz; return wahl(`Eine Maßnahme für ${wer}, eine Nachricht für ${zwei || weg(k[1])}.`, [["Maßnahme anlegen", satz], [`${zwei || weg(k[1])} Bescheid geben`, `Schick ${zwei || weg(k[1])} eine Nachricht: ${wer} hat eine Maßnahme: ${was}${b ? `, bis ${b[1]}` : ""}`]]);
+  },
+  // Kontrolle : der Bogen liegt an der Schicht ; das Ergebnis steht im Bogen
+  (s, d) => {
+    if (!d.ort || !/(?<!\p{L})(?:kontrolle|qualitätskontrolle)(?!\p{L})/iu.test(s) || !/(?<!\p{L})(?:eintragen|eintrag\p{L}*|trag|schreib|verschieb|verschieben|verleg\p{L}*|mach|leg|plan|anlegen)(?!\p{L})/iu.test(s) || new RegExp(MN, "iu").test(s)) return null;
+    const tag = tageIm(s).at(-1), bogen = `Bereite den Kontrollbogen für ${d.ort.ort}${tag ? ` ${/^(?:heute|morgen|übermorgen)$/iu.test(tag) ? tag : `am ${gross(tag)}`}` : ""} vor`, wer = /(?<!\p{L})bescheid(?!\p{L})/iu.test(s) ? eine(s, d.welt) : null;
+    if (wer) return wahl(`Kontrolle in ${d.ort.ort}, und ${wer} bekommt Bescheid.`, [["Kontrolle vorbereiten", bogen], [`${wer} Bescheid geben`, `Schick ${wer} eine Nachricht: ${tag ? `${/^(?:heute|morgen|übermorgen)$/iu.test(tag) ? gross(tag) : `Am ${gross(tag)}`} ist` : "Es gibt"} eine Kontrolle in ${d.ort.ort}`]]);
+    const nur = /(?<!\p{L})nur\s+([^,.]+)/iu.exec(s); if (/:\s/u.test(s) || nur) return wahl("Das Ergebnis trägst du im Kontrollbogen ein.", [["Kontrollbogen öffnen", bogen], ...(nur ? [["Als Mangel festhalten", `Erfasse eine Abweichung zu ${d.ort.ort}: ${weg(nur[1])}`]] : [])], "Was soll ich öffnen?"); return bogen;
+  },
+  // Audittermin mit Erinnerung
+  (s, d) => {
+    if (!/(?<!\p{L})audit-?\s?termin(?!\p{L})/iu.test(s) || !/^(?:leg|trag|setz|mach|plan|notier)/iu.test(s)) return null; const t = tageIm(s)[0], iso = t && tagLesen(t, d.jetzt); if (!iso) return null; const u = /(\d{1,2}):(\d{2})\s*uhr|um\s+(\d{1,2})(?!\d)/iu.exec(s), uhr = u ? `${(u[1] || u[3]).padStart(2, "0")}:${u[2] || "00"}` : "", am = `am ${anzeigeTag(iso)}${uhr ? ` um ${uhr} Uhr` : ""}`;
+    const v = /(?:eine|a|1|zwei|2)\s+woch(?:e|en)?\s+(?:vorher|davor)/iu.exec(s), frueh = v && berlinTagPlus(iso, /zwei|2/iu.test(v[0]) ? -14 : -7), aufgabe = `Leg mir eine Aufgabe an: Audit ${am}, bis ${anzeigeTag(iso)}`;
+    return frueh && frueh > berlinTag(d.jetzt) ? wahl(`Audit ${am}, Erinnerung am ${anzeigeTag(frueh)}.`, [["Termin in meine Aufgaben", aufgabe], ["Mich erinnern", `Erinnere mich am ${anzeigeTag(frueh)} um ${uhr || "08:00"} Uhr: Audit ${am}`]]) : aufgabe;
+  },
+  // Eine Aufgabe für mich
+  (s) => { const m = new RegExp(`^(?:tu|leg|mach|schreib|trag|setz)\\p{L}*\\s+(?:(?:mir|ma|mal|bitte)\\s+)*(?:eine|a|ne)?\\s*aufgabe\\s+(?:rein|an|ein|auf)?\\s*(?:für|bis)\\s+(${TAGWORT})(?:\\s+(?:in\\s+(?:der|da)\\s+)?(?:früh|vormittag))?\\s*[,:]\\s*(.+?)(?:,?\\s*(?:dank|danke)(?:\\s+(?:dir|schön))?)?[.!]*$`, "iu").exec(s); return m ? `Leg mir eine Aufgabe an: ${weg(m[2])}, bis ${m[1]}` : null; },
+  // Was eine andere Abteilung macht : eine Frage an sie, mit allem, was gesagt wurde
+  (s, d) => {
+    const p = eine(s, d.welt), an = (wer, text) => `Frag ${wer}: ${gross(text)}`, tag = tageIm(s).at(-1);
+    if (p && /(?<!\p{L})(?:gesperrt|gsperrt|sperr|sperre|sperren)(?!\p{L})/iu.test(s)) { const b = /(?<!\p{L})bis\s+(.+?)(?:\s+und\s+(?:sag|gib|schreib)\p{L}*\s.*)?$/iu.exec(s); return an("die Einsatzleitung", `Bitte ${p} nicht einplanen${b ? `, bis ${weg(b[1]).replace(/^./u, (x) => x.toLowerCase())}` : ""}`); }
+    const m = /^(?:der\s+|das\s+|die\s+)?(\p{L}[\p{L}-]{4,})\s+muss\s+zur\s+prüfung(?!\p{L})/iu.exec(s); if (m) return an("die Materialwirtschaft", `${gross(m[1])} muss zur Prüfung${tag ? ` am ${tag}` : ""}${/sperr/iu.test(s) ? ", bis dahin bitte sperren" : ""}`);
+    const k = /^((?:\p{L}+|\d+)\s+\p{L}{4,})\s+(?:sind|ist)\s+(?:hin|kaputt|defekt)(?!\p{L})/iu.exec(s); if (k && /(?<!\p{L})(?:bestand|reklamation|reklamier\p{L}*)(?!\p{L})/iu.test(s)) return an("die Materialwirtschaft", `${k[1]} defekt, bitte${/bestand/iu.test(s) ? " aus dem Bestand nehmen" : ""}${/bestand.*reklam|reklam.*bestand/iu.test(s) ? " und" : ""}${/reklam/iu.test(s) ? " beim Lieferanten reklamieren" : ""}`);
+    const a = p && /(?<!\p{L})(sipo[- ]?ausweis|\p{L}*ausweis|g25|führerschein|schein|zertifikat)(?!\p{L})/iu.exec(s); if (a && tag && /(?<!\p{L})(?:trag|eintragen|neuer?)(?!\p{L})/iu.test(s)) return an("die Verwaltung", `${gross(a[1])} von ${p} ist neu, gültig bis ${tag}. Bitte eintragen${/(?<!\p{L})(?:lösch|weg|alten)/iu.test(s) ? " und den alten herausnehmen" : ""}`);
+    const u = /(?<!\p{L})(?:unterweisung|schulung)\s+(?:zum\s+thema\s+|zu\s+|über\s+)?(.+?)(?:\s+(?:am|für\s+den)\s+.*|,.*|$)/iu.exec(s); if (u && /(?<!\p{L})(?:gern|brauche?|lad\p{L}*|einladen)(?!\p{L})/iu.test(s)) { const l = /(?<!\p{L})lad\p{L}*\s+(?:bitte\s+)?(.+?)\s+ein(?!\p{L})/iu.exec(s); return an("die Verwaltung", `Bitte Unterweisung ${weg(u[1])}${tag ? ` am ${tag}` : ""} anlegen${l ? ` und ${l[1]} einladen` : ""}`); }
+    return null;
+  },
+  // Ein Mangel wechselt die Person : das steht an der Maßnahme
+  (s, d) => { const m = new RegExp(`^nimm\\s+(?:dem|der)\\s+(.+?)\\s+(?:den|die)\\s+${M}\\s+(?:weg|ab)\\s+und\\s+gib\\s+(?:ihn|sie|den)\\s+(?:dem|der|an)?\\s*([^,]+)`, "iu").exec(s), a = m && eine(m[1], d.welt), b = m && eine(m[2], d.welt); return a && b ? wahl(`${b} soll den Mangel von ${a} übernehmen.`, [[`${b} Bescheid geben`, `Schick ${b} eine Nachricht: Bitte übernimm den Mangel von ${a}`], [`Maßnahme von ${a} zurückziehen`, `Zieh die Maßnahme von ${a} zurück: ${b} übernimmt`]], "Womit fangen wir an?", ["Danach legst du die Maßnahme neu an, mit Frist."]) : null; },
+  // Dem Kunden auf eine Beschwerde antworten : ein Entwurf, gesendet wird nichts
+  (s, d) => {
+    const m = /^(?:antwort|schreib)\p{L}*\s+(?:(?:dem|der|an)\s+)?(kunden?\s+\S+|auftraggeber|\S+)\s+(?:auf|zu|wegen)\s+(?:(?:die|der|seine|ihre)\s+)?(?:beschwerde|reklamation)\s*[,:]?\s*(?:dass\s+)?(.+)$/iu.exec(s); if (!m) return null; const k = klein(m[1]), orte = [...new Set(((d.welt && d.welt.data && d.welt.data.weeks) || []).flatMap((w) => (w.blocks || []).flatMap((b) => (b.days || []).map((x, i) => (klein(x && x.kunde) === k ? txt((b.titles || [])[i]) : "")))).filter(Boolean))];
+    const ort = d.ort ? d.ort.ort : orte.length === 1 ? orte[0] : "", text = weg(m[2]), satz = (o) => `Bereite die Meldung an den Auftraggeber für ${o} vor: ${/^wir\s+uns\s/iu.test(text) ? `Zu Ihrer Beschwerde teilen wir mit, dass ${text[0].toLowerCase()}${text.slice(1)}` : text}`; if (ort) return satz(ort);
+    return orte.length ? wahl(`${gross(m[1]).replace(/\s\p{L}/gu, (x) => x.toUpperCase())} hat mehrere Baustellen.`, orte.slice(0, 5).map((o) => [o, satz(o)]), "Um welche geht es?") : null;
+  },
+];
+/** @returns null · { satz } · { f: { kopf, mehr, frage, chips } } */
+export function qmOrdre(roh, { welt = null, kontext = null, jetzt = new Date() } = {}) {
+  if (!kontext || kontext.drole !== "qm") return null; const q = txt(roh); if (!q || q.length > 300 || FRAGT.test(q)) return null; const s = klar(q).replace(/^(?:(?:bitte|also|so|jetzt|grüß\s+dich|servus|hallo)[,\s]+)+/iu, ""), d = { ort: ortIm(s, welt), welt, jetzt };
+  for (const l of LESER) { const r = l(s, d); if (r) return typeof r === "string" ? (klein(r) === klein(q) ? null : { satz: r }) : { f: r }; } return null;
+}
+const STOPP = /(?<!\p{L})(?:sofort|gleich|jetzt)(?!\p{L}).*(?<!\p{L})(?:stopp\p{L}*|anhalten|einstellen|unterbrechen)(?!\p{L})|(?<!\p{L})stopp\p{L}*(?!\p{L}).*(?<!\p{L})(?:sofort|baustelle|arbeit\p{L}*)(?!\p{L})/iu, GEFAHR = /(?<!\p{L})(?:sicherung|absperrung|sperrung|gefahr|gefährlich|sipo|gleis|warnsignal|unsicher|lebensgefahr)(?!\p{L})/iu;
+/** « Baustelle … sofort stoppen, Sicherung passt nicht » : zuerst die Menschen. Wily hält nichts an und schreibt nichts ohne Ja. Für jedes Profil im Büro. */
+export function arbeitStopp(roh, { welt = null, kontext = null, jetzt = new Date() } = {}) {
+  const q = txt(roh); if (!kontext || !kontext.drole || !q || FRAGT.test(q) || !STOPP.test(q) || !GEFAHR.test(q)) return null; const s = klar(q), o = ortIm(s, welt), heute = anzeigeTag(berlinTag(jetzt)), g = s.split(/[,.;]\s*/u).find((x) => GEFAHR.test(x)), was = weg(ohneOrt(g || "", o)) || "Sicherung nicht in Ordnung", wo = o ? o.ort : "";
+  return { kopf: "Ruf jetzt vor Ort an: Arbeit anhalten, alle aus dem Gleis. In Gefahr: 112.", mehr: ["Wily kann eine Baustelle nicht anhalten. Eingetragen ist noch nichts."], frage: "Was soll ich dazu festhalten?",
+    chips: [...(kontext.drole === "qm" && wo ? [{ text: "Als Mangel eintragen", frage: `Erfasse eine Abweichung zu ${wo}: ${was}, Arbeit gestoppt` }] : []), { text: "Einsatzleitung fragen", frage: `Frag die Einsatzleitung: Arbeit${wo ? ` in ${wo}` : ""} sofort stoppen, ${was}. Wer ist vor Ort und hält an? Bitte heute, ${heute}, sofort melden.` }] };
+}
