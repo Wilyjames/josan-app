@@ -2,7 +2,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
-import { vorLesenStarten, vorLesenVergessen, _vorLesenNeu, VORLESEN_ABLAGE as ABLAGE, KANAL, MA_LESER, HOECHSTENS, KANAL_GEDULD_MS, FENSTER_ZU_MS } from "../../lib/vorLesen1223.js";
+import { vorLesenStarten, vorLesenVergessen, _vorLesenNeu, VORLESEN_ABLAGE as ABLAGE, KANAL, MA_LESER, HOECHSTENS, KANAL_GEDULD_MS, FENSTER_ZU_MS, ABLEGEN_NACH_MS } from "../../lib/vorLesen1223.js";
 import { vorLesenNachKarte, vorLesenVorKarte, _vorKarteNeu } from "../../data/vorLesenKarte1223.js";
 import { kanalStatusLeser, kanalRegisterLeeren } from "../../lib/kanalstatus.js";
 
@@ -24,6 +24,12 @@ describe("retenir", () => {
     const sp = speicher(), c = klient(() => '{"geheim":"ANTWORT"}'), v = start(c, sp);
     await lese(c, "/app_state?key=eq.plan"); await lese(c, "/rpc/kv_tabellen_lesen", { method: "POST", body: '{"a":1}' }); await lese(c, "/app_state?key=in.(foto:enno)"); await lese(c, "/rpc/etwas_speichern", { method: "POST", body: "{}" });
     v.fertig(); const o = JSON.parse(sp.getItem(ABLAGE)); expect(o.konto).toBe("k1"); expect(o.liste.map((e) => e.m + e.u)).toEqual(["GET/app_state?key=eq.plan", "POST/rpc/kv_tabellen_lesen"]); expect(sp.getItem(ABLAGE)).not.toMatch(/ANTWORT|foto|https|authorization/i);
+  });
+  it("une ouverture courte retient aussi : au fil de l'eau et à la fermeture ; elle ne raccourcit pas la liste d'avant (MA-TELEFON 25.12.2026)", async () => {
+    const wege = (sp) => JSON.parse(sp.getItem(ABLAGE)).liste.map((e) => e.u), sp = speicher(), c = klient(), t = uhr(), v = start(c, sp, { uhr: t });
+    await lese(c, "/app_state?key=eq.a"); await lese(c, "/app_state?key=eq.b"); t.los(ABLEGEN_NACH_MS); expect(wege(sp)).toEqual(["/app_state?key=eq.a", "/app_state?key=eq.b"]); v.zu();   // sans fertig()
+    _vorLesenNeu(); kanalRegisterLeeren(); const c2 = klient(), t2 = uhr(), v2 = start(c2, sp, { uhr: t2 }); await lese(c2, "/app_state?key=eq.b"); t2.los(ABLEGEN_NACH_MS); expect(wege(sp)).toEqual(["/app_state?key=eq.b", "/app_state?key=eq.a"]); v2.zu();
+    if (typeof window !== "undefined") { _vorLesenNeu(); const s3 = speicher(), c3 = klient(), v3 = start(c3, s3); await lese(c3, "/app_state?key=eq.c"); expect(s3.getItem(ABLAGE)).toBeNull(); window.dispatchEvent(new Event("pagehide")); expect(wege(s3)).toEqual(["/app_state?key=eq.c"]); v3.zu(); }
   });
   it("au plus HOECHSTENS demandes", async () => { const sp = await gelernt(Array.from({ length: 70 }, (_, i) => `/app_state?key=eq.${i}`)); expect(JSON.parse(sp.getItem(ABLAGE)).liste).toHaveLength(HOECHSTENS); });
 });

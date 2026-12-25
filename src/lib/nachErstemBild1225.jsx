@@ -2,9 +2,8 @@
 // Mesuré (390, processeur ×4) : la bande « Wily denkt mit », tout en bas du Mitarbeiter, calculait la Lage avec les règles du bureau PENDANT le premier
 // rendu : 0,45 s de blanc de plus. Ici elle se calcule une fois l'écran peint ; ensuite, plus jamais d'attente dans cette session de l'app.
 import { startTransition, useEffect, useState } from "react";
-import { schalterAn } from "./schalterKarte.js"; import { imLeerlauf } from "./imLeerlauf.js";
+import { schalterAn } from "./schalterKarte.js"; import { imLeerlauf } from "./imLeerlauf.js"; import { ERSTES_BILD_SCHALTER } from "./erstesBildSchalter1225.js";
 
-export const ERSTES_BILD_SCHALTER = "perf:ma_erstes_bild_1225";
 let gemalt = false;
 export const _erstesBildZuruecksetzen = () => { gemalt = false; };
 /** `children` : une fonction → ce qu'il faut montrer. */
