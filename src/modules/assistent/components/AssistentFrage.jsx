@@ -224,7 +224,7 @@ function VerstandenLeiste({ eintrag, onKorrektur }) {
                 title={tt("Falsch verstanden? Hier ändern.")}
                 onClick={() => { setOffen(i); setWert(String(x.anzeige || x.text || "")); }}>
                 <span className="ja-vst-wort">{tt(FELD_WORT[x.feld] || x.feld)}</span>
-                {": "}{x.feld === "zeit" ? anzeigeTag(String(x.text || "")) : String(x.anzeige || x.text || "")}
+                {": "}{x.feld === "zeit" ? anzeigeTag(String(x.text || "")) : String(x.anzeige || (["person", "ort", "haus", "kunde"].includes(x.feld) && typeof x.wert === "string" && x.wert) || x.text || "")}
               </button>
             )}
           </span>

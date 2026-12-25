@@ -73,8 +73,10 @@ describe("n221 · KETTE — le bouton verrouille, la Begründung traverse", () =
     const i = src.indexOf('wrap("abgelehnt")');
     expect(i, "le bouton existe").toBeGreaterThan(0);
     const bloc = src.slice(Math.max(0, i - 400), i + 50);
+    // A1 25.12 (COORD) : pour un Vorschuss le motif est facultatif ; le demandeur lit alors « Kein Grund angegeben. », jamais un motif vide. Le Tausch garde le verrou.
     expect(bloc, "verrouille sur la notiz, pas seulement le document")
-      .toMatch(/disabled=\{!dateiGeprueft \|\| !clean\(notiz\)\}/);
+      .toMatch(/disabled=\{!dateiGeprueft \|\| !\(clean\(notiz\) \|\| ohneGrundOk\(a\.typ\)\)\}/);
+    expect(src).toMatch(/ohneGrundOk\(a\.typ\) && !clean\(notiz\) \? KEIN_GRUND : notiz/);
     expect(bloc, "et le title explique — pas un bouton mort muet")
       .toMatch(/Eine Ablehnung braucht einen Grund/);
   });

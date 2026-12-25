@@ -1,6 +1,6 @@
 // Z0 24.12 (V5 §8.4, « Schick das an <Abteilung> ») : « das » est ce que Wily vient de répondre. La phrase devient l'ordre que Wily sait déjà
 // préparer (« Frag die … : … »), avec sa carte, son droit et son « Ja ». Rien n'est écrit ici ; sans réponse avant, Wily demande quoi envoyer.
-import { txt, abteilungIm } from "../handelnBueroHilfe.js";
+import { txt, abteilungIm } from "../handelnBueroHilfe.js"; import { dasWeiter } from "../aufgabeSache1225.js";
 
 const RE = /^(?:bitte\s+)?(?:schick\S*|send\S*|leite\S*|gib|übergib|reich\S*)\s+(?:das|dies|dieses|es|(?:die|diese)\s+(?:sache|aufgabe)|(?:den|diesen)\s+(?:fall|vorgang|punkt|staffelstab))\s+(?:bitte\s+)?(?:an\s+(?:(?:die|den|das)\s+)?|(?:der|dem)\s+)(\S+(?:\s+\S+)?)(?:\s+weiter)?[.!]*$/iu;   // « an … » ou le datif : « Gib das Material … » n'est pas un envoi
 /** Le mot que « Frag die … » relit pour chaque service. */
@@ -12,6 +12,7 @@ export function schickDas(q, faden, kontext, gesagt) {
   const m = RE.exec(txt(q)); const an = m ? abteilungIm(m[1]) : null; if (!an || !WORT[an]) return null;
   if (kontext && an === kontext.drole) return { frage: "Das ist dein eigenes Profil. An welche andere Abteilung soll es gehen?" };
   const davor = [...(faden || [])].reverse().find((x) => x && (x.f || x.befehl)), das = davor ? txt(gesagt(davor)).replace(/\s*Soll ich (?:das machen|fragen)\?\s*$/u, "").replace(/\s+/gu, " ").slice(0, 300) : "";
+  { const titel = !/^(?:bitte\s+)?(?:schick|send)/iu.test(txt(q)) && davor ? dasWeiter(davor.f) : null; if (titel) return { satz: `Weise der ${WORT[an]} eine Aufgabe zu: ${titel}, bis morgen` }; }   // V7 25.12. : steht eine Sache mit ihren Knöpfen da, geht sie selbst weiter, nicht nur die Nachricht
   if (!das) return { frage: `Was soll ich an ${WORT[an]} schicken? Zum Beispiel: Frag die ${WORT[an]}: Sind alle Zeiten der KW 51 da?` };
   return { satz: `Frag die ${WORT[an]}: Zur Kenntnis: ${das}` };
 }

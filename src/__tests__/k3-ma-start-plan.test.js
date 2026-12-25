@@ -22,7 +22,7 @@ function scheinFenster(pfad, { search = "", hash = "", maSteht = false } = {}) {
   const doc = {
     body: {},
     querySelector: (s) => (s === '[data-anker="ma-tabbar"]' && (maSteht || doc._ma) ? {} : null),
-    querySelectorAll: (s) => (s === ".mdays .mcard[id]" ? karten : []),
+    querySelectorAll: (s) => (s.split(",").includes(".mdays .mcard[id]") && s.includes('.mx-pl-days [id^="mcard-"]') ? karten : []),
     getElementById: (id) => elemente[id] || null,
   };
   const win = {
