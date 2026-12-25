@@ -2,7 +2,7 @@
 // Geprüft: gleiche Zeit = gleiches Bild (auch rückwärts), Füße stehen fest, kein Sprung, Fahrzeuge bremsen und drehen, Sonne über Berlin, Zeit je Bild mit 60 Menschen und 25 Fahrzeugen.
 import { createRequire } from 'node:module'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 const { chromium } = createRequire(import.meta.url)('playwright'), W = path.dirname(path.dirname(fileURLToPath(import.meta.url))), NUR = +(process.env.PS_NUR || 0);
-const js = ['wege', 'leben-grund', 'leben-bahn', 'leben-mensch', 'leben-fahrzeug', 'leben-fern', 'leben-bild', 'leben-probe'].map(n => fs.readFileSync(path.join(W, n + '.js'), 'utf8')).join('\n');
+const js = ['wege', 'leben-grund', 'leben-haus', 'leben-bahn', 'leben-mensch', 'leben-fahrzeug', 'leben-fern', 'leben-bild', 'leben-probe'].map(n => fs.readFileSync(path.join(W, n + '.js'), 'utf8')).join('\n');
 let gut = 0, alle = 0; const pruefe = (n, ok, w = '') => { alle++; if (ok) gut++; console.log((ok ? 'gut    ' : 'FEHLER ') + n + (w === '' ? '' : ' · ' + (typeof w === 'string' ? w : JSON.stringify(w)))); };
 const b = await chromium.launch();
 for (const [w, h] of [[1440, 900], [390, 844]].filter(g => !NUR || g[0] === NUR)) {

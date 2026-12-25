@@ -10,11 +10,14 @@ haus.js
 wege.js
 # alles, was sich bewegt: Menschen, Fahrzeuge, Licht (reine Rechnung, gezeichnet auf eine Fläche ; LEBEN.md)
 leben-grund.js
+leben-haus.js
 leben-bahn.js
 leben-mensch.js
 leben-fahrzeug.js
 leben-fern.js
 leben-bild.js
+leben-geste.js
+leben-rechner.js
 titel-klar.js
 umlaute.js
 stau.js

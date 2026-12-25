@@ -1,7 +1,8 @@
 /* LEBEN: alles, was sich in der Stadt bewegt, als reine Rechnung. Gleiche Eingaben → gleiches Bild ; hier läuft keine Uhr und nichts wird gemerkt,
    darum darf der Zeitschieber vor und zurück. Gezeichnet wird auf EINE Fläche (canvas) über der Karte: 60 Menschen und 25 Fahrzeuge in einem Bild.
    Boden: X zeigt am Bildschirm nach rechts unten, Y nach links unten ; Höhe z nach oben. Maße der Körper in Metern. */
-const LEBEN = (() => {
+const LEBEN = {}, LEBENBAU = [], LEBENTEIL = f => { LEBENBAU.push(f); f(LEBEN); };   /* jedes Stück ist für sich lesbar: der eigene Rechner (leben-werker.js) baut sich dieselben Stücke noch einmal */
+LEBENTEIL(L => Object.assign(L, (() => {
   const A = Math.SQRT1_2, B = A / 2, H = Math.sqrt(3) / 2;
   const klemm = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x, sanft = x => { x = klemm(x); return x * x * (3 - 2 * x); }, misch = (a, b, m) => a + (b - a) * m;
   /* Karte ↔ Boden */
@@ -11,7 +12,7 @@ const LEBEN = (() => {
   /* Farben als [r,g,b] */
   const FEST = new Map(), farbe = f => { if (Array.isArray(f)) return f; let v = FEST.get(f); if (!v) { const n = parseInt(f.slice(1), 16); FEST.set(f, v = [n >> 16, n >> 8 & 255, n & 255]); } return v; };
   /* Licht auf einer Farbe: h = wie viel die Fläche abbekommt ; nachts dunkler und kühler, in der Dämmerung wärmer */
-  const ton = (f, h, L, a = 1) => { const c = farbe(f), n = L.nacht, w = L.warm, r = h * misch(1, .42, n) * (1 + .05 * w), g = h * misch(1, .48, n) * (1 - .02 * w), b = h * misch(1, .6, n) * (1 - .12 * w); return `rgba(${klemm(c[0] * r, 0, 255) | 0},${klemm(c[1] * g, 0, 255) | 0},${klemm(c[2] * b, 0, 255) | 0},${a})`; };
+  const ton = (f, h, L, a = 1) => { const c = farbe(f), n = L.nacht, w = L.warm, r = h * misch(1, .74, n) * (1 + .05 * w), g = h * misch(1, .79, n) * (1 - .02 * w), b = h * misch(1, .88, n) * (1 - .12 * w); return `rgba(${klemm(c[0] * r, 0, 255) | 0},${klemm(c[1] * g, 0, 255) | 0},${klemm(c[2] * b, 0, 255) | 0},${a})`; };
   /* ---------- Das Licht über Berlin ----------
      Sonnenstand aus der Zeit (Millisekunden, wie Date.now()), auf etwa ein halbes Grad genau. h = Höhe, a = Richtung ab Nord im Uhrzeigersinn, beides in Grad. */
   function sonne(ms, br = 52.52, la = 13.405) {
@@ -37,5 +38,6 @@ const LEBEN = (() => {
   const flaeche = (c, P, f) => { c.beginPath(); c.moveTo(P[0][0], P[0][1]); for (let i = 1; i < P.length; i++) c.lineTo(P[i][0], P[i][1]); c.closePath(); c.fillStyle = f; c.fill(); };
   /* die äußere Hülle vieler Punkte, für den Schatten eines Fahrzeugs */
   const huelle = P => { P.sort((a, b) => a[0] - b[0] || a[1] - b[1]); const k = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]), z = Q => { const h = []; for (const p of Q) { while (h.length > 1 && k(h[h.length - 2], h[h.length - 1], p) <= 0) h.pop(); h.push(p); } h.pop(); return h; }; return [...z(P), ...z(P.reverse())]; };
-  return { A, B, H, klemm, sanft, misch, boden, karte, zufall, farbe, ton, sonne, licht, rahmen, flaeche, huelle };
-})();
+  const blatt = (w, h) => { if (typeof document === 'undefined') return new OffscreenCanvas(w, h); const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+  return { blatt, A, B, H, klemm, sanft, misch, boden, karte, zufall, farbe, ton, sonne, licht, rahmen, flaeche, huelle };
+})()));
