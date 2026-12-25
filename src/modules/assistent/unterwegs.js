@@ -276,6 +276,13 @@ function ausMundAmt(q, z, o) {
 }
 /** Der Satz im Hochdeutschen : erst übersetzen, dann verbessern (« vo Montag uff Dienschdag, ne, doch Mittwoch » ersetzte sonst den Montag). */
 const imDialekt = (q, welt) => { const namen = [...maVon(welt).map((m) => m && m.name), ...orteIm(welt)]; return betragGesprochen(hochdeutsch(ausDemSueden(diktiert(q), namen), namen)); };
+/** S2 25.12 : der ganze Satz, bevor ihn jemand an « und » teilt oder einen Namen darin sucht (« zeig mir wer keine Stunden hat und schick denen eine Erinnerung »). Ein Notfall und eine offene Rückfrage gehen vor. */
+/** Ein Unfall, der schon in den Akten steht : gefragt wird nach der Meldung, geholfen werden muss niemandem mehr. */
+export const UNFALL_AKTE = /\bunfall\s+(?:vom|von|der|des)\s.*(?:\bbg\b|gemeldet|abschließ|abgeschlossen|bericht)/iu;
+export function mundFrueh(saetze, o = {}) {
+  if (!(o.kontext && o.kontext.drole) || o.kontext.drole === "mitarbeiter" || !kontoHandelnAn() || unfallOffen(o.faden) || txt((((o.faden || []).at(-1) || {}).f || {}).weiter)) return null; const z = { jetzt: new Date(), ...o };
+  for (const roh of new Set(saetze.map(txt).filter(Boolean))) { if ((notfallStufe(roh) && !UNFALL_AKTE.test(roh)) || zugGefahr(roh, { melden: false })) return null; for (const q of new Set([roh, imDialekt(roh, z.welt)])) { const am = ausMundAmt(q, z, o); if (am) return am; } } return null;
+}
 function unterwegsGanz(roh, o = {}, folge = false) {
   if (!folge && o.kontext && o.kontext.drole && kontoHandelnAn() && !unfallOffen(o.faden) && !txt((((o.faden || []).at(-1) || {}).f || {}).weiter)) { const g = hausTag(tagKlar(txt(roh)), o.welt), pa = imPlan(g, o); if (pa) return { satz: pa, zeigt: txt(roh), klar: true }; }   // A1 25.12 : « arvid vertritt elif am dienstag », « modellingen dienstag ist gestorben » : vor der Unfall-Frage, vor jedem Rater (voll1224/planAlltag1225.js)
   if (!folge && o.kontext && kontoHandelnAn() && !unfallOffen(o.faden)) { const n = notfallZuerst(roh, { drole: o.kontext.drole || null, jetzt: o.jetzt || new Date(), namen: o.kontext.drole ? maVon(o.welt).map((m) => txt(m && m.name)) : (((o.welt || {}).ma || {}).stamm || []).map((m) => txt(m && m.name)) }); if (n) return { f: F(n.kopf, { mehr: n.mehr, frage: n.frage, chips: n.chips, gesten: n.team ? [{ id: "chat", art: "navigation", ziel: { tab: "chat" }, text: "Team öffnen" }] : [], ...(n.sprache ? { sprache: n.sprache } : {}) }), klar: true }; }   // MA-3 25.12 : ein Verletzter vor jedem anderen Leser, auch mitten in einer Frage (notfall1225.js)

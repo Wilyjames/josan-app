@@ -86,6 +86,7 @@ async function lnLesen(o) {
   const { personen, mehrdeutig } = personenImSatz(o.satz, maVon(o.welt)); if (mehrdeutig.length) return { halt: homonym(mehrdeutig) };
   const kurzOrt = orteImSatz(o.satz, o.welt).map(klein); const genannt = boxen.filter((b) => k.includes(klein(b.titel)) || kurzOrt.includes(klein(b.titel))); const nur = (genannt.length ? genannt : boxen).filter((b) => !personen.length || b.empfaenger.some((e) => personen.some((p) => p.maId === txt(e.id))));
   const zeilen = [["Woche", wochenWort(wochen)]]; const offen = ohne.length ? [`Bekommt nichts, weil keine eindeutige Person gefunden ist: ${ohne.map((b) => b.titel).join(", ")}`] : [];
+  const frist = /\b(?:abgabe\s+)?(bis\s+(?:zum\s+)?(?:heute|morgen|übermorgen|\p{L}+tag|\d{1,2}\.\d{1,2}\.)[^,.]*)/iu.exec(o.satz); if (frist) offen.push(`Die Frist (${txt(frist[1])}) steht nicht in der Anforderung. Sag sie den Leuten bitte dazu.`);   // S2 25.12
   if (!nur.length) return { halt: ohne.length ? offen[0] : "In diesen Wochen fehlt kein Leistungsnachweis.", zeilen };
   return { offen, zeilen: [...zeilen, ...nur.map((b) => [`${b.titel}, ${anzeigeTag(b.von)} bis ${anzeigeTag(b.bis)}`, `${b.empfaenger.map((p) => p.name).join(", ")}${b.ganzesTeam ? " (ganzes Team)" : ""}`])],
     schritt: { porte: BUERO_TUER.LN, args: { boxen: nur }, text: nur.length === 1 ? `Den Leistungsnachweis für ${nur[0].titel} anfordern` : `${nur.length} Leistungsnachweise anfordern` } };
