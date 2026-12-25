@@ -13,6 +13,7 @@ import { werJetzt } from "../../lib/zwilling/loesen/ausfuehren.js";
 import { hin } from "../zwillingNeu/kern/Karten.jsx";
 import { loesenVon } from "../zwillingNeu/kern/loesen1225.js"; import { useWiederDa } from "../zwillingNeu/kern/wiederOben.js";
 import { sucheVon } from "../zwillingNeu/kern/zeigen.js";
+import LnStand from "../zwillingNeu/mein/LnStand1225.jsx";
 import Abschnitt from "./teile/Abschnitt.jsx";
 import Zeichen from "./teile/Zeichen.jsx";
 import { useGemeinsameListe } from "./daten/liste.js";
@@ -54,6 +55,7 @@ export function Weg({ ctx, woche, start = null, oeffne = null, vorbei = false, s
           <li key={x.id} className="wpl-weg-schritt" data-stand={da ? "auf" : "zu"} data-schritt={x.id}>
             <i aria-hidden="true">{i + 1}</i>
             {da ? <div><strong>{tt(x.titel)}</strong>{x.ort ? <small>{x.ort}</small> : null}{x.teil ? <p>{x.teil[0]} {tt("von")} {x.teil[1]} {tt("schon getan")}</p> : null}{fremd && x.eintrag && x.eintrag.warumDu ? <p>{tt(x.eintrag.warumDu)}</p> : null}{x.loesen || !folge(x) ? null : <p>{folge(x)}</p>}
+              <LnStand loesen={x.loesen} />
               {x.loesen ? <Loesungen einzeln ursache={x.loesen.ursache} dinge={x.loesen.dinge} {...bank} onErledigt={danach(x)} einzelheiten={[folge(x)]} sonst={<>{folge(x) ? <p>{folge(x)}</p> : null}{oeffnen(x)}</>} neben={<>{x.loesen.eigen ? null : oeffnen(x)}<ImZwilling loesen={x.loesen} titel={x.titel} ort={x.ort} zurueck={{ ...HIER, filter: { schritt: x.id }, get scroll() { return hoeheVon(); } }} klasse="loes-weg" knapp {...(tuer ? { tuer } : {})} /></>} /> : <div className="loes"><div className="loes-haupt">{oeffnen(x)}</div></div>}</div>
               : <button type="button" className="wpl-weg-zeile" aria-expanded="false" onClick={() => setAuf(x.id)}><span><strong>{tt(x.titel)}</strong>{x.ort ? <small>{x.ort}</small> : null}</span><Zeichen name="chevron" /></button>}
           </li>); })}

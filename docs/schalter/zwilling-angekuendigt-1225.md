@@ -6,6 +6,7 @@
 - Un appui suffit. Ensuite l'ordre est **relu** : « Einspruch eingelegt » seulement s'il n'attend plus. Relecture tombée, délai déjà passé ou écriture refusée : la ligne le dit.
 - Chacun voit les ordres des Abläufe de son métier ; la direction les voit tous. Trois lignes d'abord, la fin la plus proche devant ; « Alle … zeigen » ouvre le reste.
 - Un Bereich arrêté : la ligne dit « Angehalten ». Un ordre que la personne ne décide pas : qui décide, sans bouton. Les ordres du Lohn ne sont pas nommés ici.
+- Le cas « Leistungsnachweise fehlen » le dit aussi (feuille de la ligne, Lage, Smart, dossier ouvert) : « 4 davon fordert Wily morgen um 13:05 Uhr an », puis « 4 davon sind schon angefordert ». Quelqu'un a demandé à la main entre-temps : seul « schon angefordert » reste, Wily ne demande pas une deuxième fois. Banc : `scripts/dossier-1225/lnsatz.mjs`.
 - Rien d'annoncé : rien ne se montre. Pas lu : « Nicht gelesen ».
 - Dans Smart, la carte « Angekündigt » (un nombre) s'efface quand la liste est là. Dans « Mein Zwilling », le groupe sous « Vorschläge » reste, avec « Alle stoppen ».
 
