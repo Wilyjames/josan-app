@@ -1,6 +1,6 @@
 import os,sys,json,re,random,time,math,torch,torch.nn as nn,torch.nn.functional as F
 from transformers import PreTrainedTokenizerFast,AutoModel
-S=os.environ['WERK']+'/'; ROHD=sys.argv[1]; AUS=sys.argv[2]; EP=int(sys.argv[3]); random.seed(5); torch.manual_seed(5); torch.set_num_threads(4)
+S='/tmp/claude-0/s/181550115543/scratchpad/'; ROHD=sys.argv[1]; AUS=sys.argv[2]; EP=int(sys.argv[3]); random.seed(5); torch.manual_seed(5); torch.set_num_threads(4)
 Z=[l.rstrip('\n').split('\t') for l in open(ROHD)]
 norm=lambda s:' '.join(re.findall(r'\w+',s.lower()))
 weg={norm(z[2]) for z in Z if z[1].startswith('fremd')}|{norm(d['s']) for d in json.load(open(S+'ml/z0-halt.json'))}
