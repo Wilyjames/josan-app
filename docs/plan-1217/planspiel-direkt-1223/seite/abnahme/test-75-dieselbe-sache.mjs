@@ -1,4 +1,4 @@
-// Neue Daten, dieselbe Sache (e1-direkt.js, loesen.js ; JUMEAU-3, 25.12.2026): Zwei Nachweise derselben Baustelle heißen gleich. Die offene Tafel bleibt bei ihrer Nummer, und „Rückgängig“ bleibt stehen, auch wenn die Sache anders heißt oder weg ist.
+// Neue Daten, dieselbe Sache (e1-direkt.js, loesen.js ; JUMEAU-3, 25.12.2026): Manche Sachen heißen gleich (Signale, Fahrzeuge, Baustellen). Die offene Tafel bleibt bei ihrer Nummer, und „Rückgängig“ bleibt stehen, auch wenn die Sache anders heißt oder weg ist.
 //   PS_NUR=390 PS_DIREKT=… PS_APP_DATEN=… node abnahme/test-75-dieselbe-sache.mjs
 import { mitD3, probe } from './lib.mjs';
 if (!process.env.PS_DIREKT) { console.log('Diese Probe läuft an der direkten Seite: PS_DIREKT und PS_APP_DATEN setzen'); process.exit(2); }
