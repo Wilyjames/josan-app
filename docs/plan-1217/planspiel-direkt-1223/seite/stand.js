@@ -47,11 +47,11 @@ const R = (() => {
   /* Die Welt des Rechenkerns ist nicht gelesen (ungelesen.js): Jede Frage bekommt diese Antwort, es wird nichts gerechnet und nichts geraten. */
   const OHNEW = { gelesen: false, grund: 'Der Wochenplan ist nicht gelesen, deshalb rechnet die App hier nichts.', opt: [], schichten: [], ng: ['Wochenplan'] }, ohne = () => !!(DAT.kern && DAT.kern.ohne);
   if (!ohne()) RECHNER.los(DAT);
-  /* Gerechnetes erscheint gesammelt: höchstens alle 400 ms, das letzte sofort. Und nie, solange jemand drückt: Sonst wird der Knopf zwischen Drücken und Loslassen ersetzt, und der Klick geht verloren. */
+  /* Gerechnetes erscheint gesammelt: höchstens alle 400 ms, das letzte sofort, und sofort auch dann, wenn die offene Ansicht noch auf ihre erste Antwort wartet. Und nie, solange jemand drückt: Sonst wird der Knopf zwischen Drücken und Loslassen ersetzt, und der Klick geht verloren. */
   let gezeigt = 0, druck = 0; const los = ms => () => { const d = druck; if (d) setTimeout(() => { if (druck === d) druck = 0; }, ms); };
   addEventListener('pointerdown', () => { druck = performance.now(); }, true); [['pointerup', 350], ['pointercancel', 0], ['click', 0]].forEach(([n, ms]) => addEventListener(n, los(ms), true));
   const zeig = () => { if (druck && performance.now() - druck < 4000) { raf = setTimeout(zeig, 80); return; } raf = 0; gezeigt = performance.now(); [...hoerer].forEach(f => f()); };
-  const zeige = () => { if (raf && wartet.size) return; clearTimeout(raf); raf = setTimeout(zeig, wartet.size ? Math.max(16, 400 + gezeigt - performance.now()) : 16); };
+  const zeige = () => { if (raf && wartet.size) return; clearTimeout(raf); raf = setTimeout(zeig, wartet.size && !document.querySelector('#tafelR .mk[data-wartet]') ? Math.max(16, 400 + gezeigt - performance.now()) : 16); };
   const da = d => { if (d.bereit || d.vorabFertig || (d.s != null && d.s !== stand)) return; if (d.vor && !wartet.has(d.k)) { cache.set(d.k, d.r); return; } if (d.fort) { fort.set(d.k, d.fort); return zeige(); } if (!wartet.has(d.k)) return; wartet.delete(d.k); fort.delete(d.k); if (!d.weg) cache.set(d.k, d.r); zeige(); };
   const vornRechnen = k => { const s = stand; setTimeout(() => { const q = s === stand ? wartet.get(k) : null; if (q) da({ k, s, r: (() => { try { return RECHNER.frage(q.f, q.an, (a, b) => fort.set(k, [a, b])); } catch (x) { return { gelesen: false, grund: 'Die Rechnung ist abgebrochen: ' + String((x && x.message) || x).slice(0, 160) }; } })() }); }, 30); };
   const schicke = k => { const q = wartet.get(k); if (W) W.postMessage({ k, f: q.f, an: q.an, nr: AN.nr, halten: q.halten, s: stand }); else vornRechnen(k); };

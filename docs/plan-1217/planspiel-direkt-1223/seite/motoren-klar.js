@@ -29,6 +29,7 @@ const MKLAR = (() => {
   const M = { 1: () => {
       const w = R.woche(), z = ZIELE(); if (!w || !z) return LESEN; if (!w.gelesen) return OHNE(w); const n = ZIELP.offenVon(z[0]), G = STUNDEN.gefahr() || {}, r = rot();
       if (n) return { a: `Nein. ${sch(n)} ${n === 1 ? 'ist' : 'sind'} noch nicht gesichert.`, s: rotT(zuerst(r)), n: nebenT(r, zuerst(r)) }; if (r.length) return { a: `Fast. ${sch(r.length)} ${r.length === 1 ? 'braucht' : 'brauchen'} noch etwas.`, s: rotT(zuerst(r)), n: nebenT(r, zuerst(r)) };
+      if (!w.lage.d.n) return { a: 'Diese Woche steht keine Schicht im Plan.' };
       return { a: `Ja. ${w.lage.d.n === 1 ? 'Die Schicht ist' : `Alle ${DE(w.lage.d.n)} Schichten sind`} gesichert.`, n: G.gelb ? `Bei ${sch(G.gelb)} fehlt noch eine Zusage.` : '' };
     }, 2: h => {
       const v = hatFall() ? F() : null, e = RE.m.folgen.e, alt = L(e && e.li).filter(q => /überfällig/.test(q[4] || '')).length, neben = alt ? `Außerdem ${alt === 1 ? 'ist 1 Vorgang' : `sind ${alt} Vorgänge`} im Betrieb schon überfällig.` : ''; if (!v) return { a: 'Gerade ist nichts offen, das andere aufhält.', n: neben };
@@ -36,7 +37,7 @@ const MKLAR = (() => {
       const folge = [b ? `${b === 1 ? '1 Sache steht' : `${b} Sachen stehen`} dann still` : '', k ? `${k === 1 ? '1 wartet' : `${k} warten`}` : ''].filter(Boolean).join(', ');
       return { a: `${KLAR.titel(v)}.${folge ? ` ${gross(folge)}.` : ''}`, s: r ? rotT(r) : '', k: r ? '' : knopf('mkFall', 'Lösung ansehen'), n: neben };
     }, 3: () => {
-      const w = R.woche(); if (!w) return LESEN; if (!w.gelesen) return OHNE(w); const r = rot(), k = plan(); if (!k && !w.lage.d.off) return r.length ? { a: 'Es fehlt keine Person. Aber etwas anderes ist noch offen.', s: rotT(zuerst(r)) } : { a: 'Der von heute. Jede Schicht ist besetzt.' };
+      const w = R.woche(); if (!w) return LESEN; if (!w.gelesen) return OHNE(w); const r = rot(), k = plan(); if (!k && !STUNDEN.abJetzt(w)) return r.length ? { a: 'Es fehlt keine Person. Aber etwas anderes ist noch offen.', s: rotT(zuerst(r)) } : { a: w.lage.d.n ? 'Der von heute. Jede Schicht ist besetzt.' : 'Es gibt nichts zu planen. Diese Woche steht keine Schicht im Plan.' };
       if (!k) return { a: `Mit eigenen Mitteln geht es nicht. ${mangel()}`, s: rotT(zuerst(r)) }; const l = ZIELP.saetze(k.x.wahl), n = k.x.wahl.length;
       return { a: `${zahl(l.length, 'Schritt', 'Schritte')}, dann ${n === 1 ? 'ist 1 Schicht' : `sind ${n} Schichten`} mehr gesichert.`, l, n: k.of > .04 ? 'Danach bleibt noch etwas offen: Dafür ist niemand frei.' : 'Danach ist nichts mehr offen, sobald alle zusagen.',
         k: NURLESEN.uebernehmen() ? '' : INAPP.geht() ? knopf('mkPlan', 'So machen', 'check', S.ml ? 'disabled' : '') : knopf('nehmen', 'Ausprobieren') };
@@ -47,7 +48,7 @@ const MKLAR = (() => {
       const ue = +((RE.m.kommt || {}).k || {}).ue || 0, alt = ue ? `Dazu ${ue === 1 ? 'ist 1 Frist' : `sind ${DE(ue)} Fristen`} schon vorbei.` : ''; let r = null; const l = [0, 1, 2, 3, 4].map(i => VORAUSK.liste(i).filter(nochDa)); for (const x of l) if (x[0]) { r = zuerstFaellig(x); break; } if (!r) return VORAUSK.alle().rechnet ? LESEN : { a: 'Nichts. In den nächsten 90 Tagen endet keine Frist.', n: alt }; const n = l[0].length + l[1].length, q = hinter(r), d = !q && !L(r.l).length && OBJ[r.o] && STAU.von(r.o) ? r.o : -1;
       return { a: `${rein(r.t).replace(/ jetzt: /, ': ')}${q && q.von <= JZ() ? '. Die Schicht läuft schon' : ''}.`, s: q ? rotT(q) : d >= 0 ? sache(d) : '', k: q || d >= 0 ? '' : r.fall && FALLE(r.fall) ? knopf('vfall:' + r.fall, 'Das jetzt lösen') : HAUS[r.haus] ? knopf('haus:' + r.haus, 'Ansehen: ' + HAUS[r.haus].n) : '', n: [n > 1 ? `Bis heute Abend sind es ${n} Sachen.` : '', alt].filter(Boolean).join(' ') };
     }, 6: () => {
-      const w = R.woche(); if (!w) return LESEN; if (!w.gelesen) return OHNE(w); const o = plan(); if (!o) return { a: w.lage.d.off ? 'Noch nichts. Es gibt gerade keinen Plan mit eigenen Leuten.' : 'Nichts. Es ist kein neuer Plan nötig.' }; const k = KOSTEN.von(o.x), eur = KOSTEN.darf() && k.eur, F1 = n => zahl(n, 'Fahrt', 'Fahrten');
+      const w = R.woche(); if (!w) return LESEN; if (!w.gelesen) return OHNE(w); const o = plan(); if (!o) return { a: STUNDEN.abJetzt(w) ? 'Noch nichts. Es gibt gerade keinen Plan mit eigenen Leuten.' : 'Nichts. Es ist kein neuer Plan nötig.' }; const k = KOSTEN.von(o.x), eur = KOSTEN.darf() && k.eur, F1 = n => zahl(n, 'Fahrt', 'Fahrten');
       if (k.ohneKm && !k.km && !eur) return { a: `Das lässt sich noch nicht sagen. Bei ${F1(k.ohneKm)} fehlt die Entfernung.`, k: knopf('mkOrt', 'Entfernung eintragen'), n: 'Sie steht im Wochenplan unter „Entfernung korrigieren“.' };
       return { a: `${eur ? `${k.unvoll ? 'Mindestens ' : ''}${KOSTEN.zahlE(k.eur)}` : `${k.ohneKm ? 'Mindestens ' : ''}${DE(Math.round(k.km))} km Fahrt`} für ${F1(k.fahrten)}.`, n: k.ohneKm ? `Bei ${F1(k.ohneKm)} fehlt noch die Entfernung.` : !KOSTEN.darf() ? 'Beträge sieht nur, wer die Kosten sehen darf.' : '', k: knopf('motor:3', 'Den Plan ansehen') };
     }, 7: h => {

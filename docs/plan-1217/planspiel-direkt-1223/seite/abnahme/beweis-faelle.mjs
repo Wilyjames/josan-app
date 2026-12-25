@@ -27,6 +27,7 @@ export const FAELLE = [
   { n: '60 Std. je Woche: Die siebte Schicht geht nicht', jetzt: [T.mo, '05:00'], leute: L('A'), schichten: ['mo', 'di', 'mi', 'do', 'fr', 'sa'].map((t, i) => s('s' + i, t, '06:00', '16:30', ['A'])).concat(s('s6', 'so', '06:00', '14:00')) },
   { n: 'Schicht läuft schon, Ersatz rettet den Rest', jetzt: [T.di, '10:00'], leute: L('A'), schichten: [s('s1', 'di', '06:00', '14:00')] },
   { n: 'Schicht ist vorbei', jetzt: [T.mi, '15:00'], leute: L('A'), schichten: [s('s1', 'mi', '06:00', '14:00'), s('s2', 'do', '06:00', '14:00')] },
+  { n: 'Offen war nur, was schon vorbei ist', jetzt: [T.mi, '15:00'], leute: L('A'), schichten: [s('s1', 'mi', '06:00', '14:00'), s('s2', 'do', '06:00', '14:00', ['A'])] },
   { n: 'Jahreswechsel: Woche 53 mit dem 1. Januar', jetzt: ['2026-12-30', '08:00'], wk: '28.12-03.01.27', leute: L('A', 'B'), schichten: [s('s1', '2026-12-31', '22:00', '06:00'), s('s2', '2027-01-01', '08:00', '16:00', [], { bau: 1 }), s('s3', '2027-01-03', '06:00', '14:00')] },
   { n: 'Woche 1 im neuen Jahr', jetzt: ['2027-01-04', '05:00'], wk: '04.01-10.01.27', leute: L('A'), schichten: [s('s1', '2027-01-04', '06:00', '16:00'), s('s2', '2027-01-05', '06:00', '15:30'), s('s3', '2027-01-10', '22:00', '06:00')] },
   { n: 'Zeitumstellung im März: Die Nacht hat eine Stunde weniger', jetzt: ['2027-03-26', '08:00'], wk: '22.03-28.03.27', leute: L('A'), schichten: [s('s1', '2027-03-27', '22:00', '06:00')] },

@@ -59,7 +59,7 @@ const STUNDEN = window.STUNDEN = (() => {
   /* die Zahlen der Woche für den Schirm: der Plan, ohne das, was schon gearbeitet ist */
   const plan = w => { const d = w.lage.d, t = tat(w); return { ...d, off: d.off - t.min, ged: d.ged + t.min, no: d.no - t.n }; };
   /* offen ab jetzt: dieselbe Zahl wie im Streifen ; rechnet das Ziel noch, dann was der Wochenplan ab jetzt als offen führt */
-  const abJetzt = w => { const z = R.ziel('woche'); return z && z.gelesen ? rechne(z, []).off : offenPlan(w); };
+  const abJetzt = w => { const z = R.ziel('woche'); return z && z.gelesen ? rechne(z, []).off : offenPlan(w); }, abJetztN = w => { const z = ZIELE(); return z && z[0] ? ZIELP.offenVon(z[0]) : L(w && w.woche).filter(x => x.off && x.bis > JZ()).length; };
   /* „Jede Baustelle der Woche“: offen ist hier dasselbe wie oben im Streifen, je Baustelle. Fehlt nur das Fahrzeug, ist die Baustelle auch offen, nie „geht“. T fehlt (das Ziel rechnet noch): nur, was der Wochenplan führt, und kein „geht“. */
   const jeBau = (T, bau) => { const m = new Map(); if (T) for (const q of T.l) { const e = m.get(q.bn) || { off: 0, fz: 0 }; e.off += q.off; if (q.art === 'fahrzeug') e.fz += q.off; m.set(q.bn, e); } return bau.map(b => ({ ...b, plan: b.off, off: T ? (m.get(b.bn) || { off: 0 }).off : b.off, fz: (m.get(b.bn) || { fz: 0 }).fz, da: !!T })).sort((a, b) => b.off - a.off || (a.bn < b.bn ? -1 : 1)); };
   /* Schichten ohne Person UND ohne Funktion: Der Rechenkern kennt keinen Platz, den er besetzen könnte, und zählt für sie 0 Stunden. Ohne diese Liste hieß es „nichts offen“, während niemand hinfährt (24.12.2026).
@@ -72,7 +72,7 @@ const STUNDEN = window.STUNDEN = (() => {
   }
   /* unter dem Satz einer Ansicht: was fehlt, wo zuerst, und was zu tun ist */
   const ohneFnT = ziel => { const q = ohneFn(ziel), e = q.l[0]; return e ? ` <span class="hinw" data-ohnefn="${q.n}">${ico('warn')}<span><b>${q.satz}</b> ${q.n > 1 ? 'Zuerst ' : ''}„${e.bn || 'Baustelle ohne Namen'}“, ${zeitW(e.von, e.bis)}. Erst die Funktion eintragen, dann rechnet der Zwilling sie mit. Dran: Einsatzleitung.${e.d >= 0 ? `<span class="ofk"><button class="mini" data-ziel="${e.d}">Schicht ansehen${ico('next')}</button></span>` : ''}</span></span>` : ''; };
-  return { ohneFn, ohneFnT, gefahr, danachT, jeBau, rechne, streifen, liste, volet, restT, vorbei, tat, plan, abJetzt, offenPlan, herkunft, genommen, hm };
+  return { ohneFn, ohneFnT, gefahr, danachT, jeBau, rechne, streifen, liste, volet, restT, vorbei, tat, plan, abJetzt, abJetztN, offenPlan, herkunft, genommen, hm };
 })();
 /* für die Abnahme (abnahme/test-20-kosten.mjs): Hilfen, die sonst nicht sichtbar sind */
 Object.assign(window, { A5K: { rat, puffer: FPUFFER, ziele: ZIELE } });
