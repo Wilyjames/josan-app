@@ -36,6 +36,8 @@ export function lohnGeldMonate(f) {
   const mk = f.zeit.genannt ? f.zeit.monat : davor(f.zeit.heute.slice(0, 7)); return { mk, vor: davor(mk) };
 }
 
+/** Ab wann die Meldungen « Vor Ort » gelesen werden : der gesagte Tag, der Anfang der gesagten Zeit, sonst der Montag dieser Woche (Z0 25.12 : « diese Woche zu spät » sah nur heute). */
+export const checkinSeit = (z) => (!z ? "" : z.genannt === "tag" ? z.tag : z.genannt === "spanne" && z.spanne ? z.spanne.von : z.genannt === "monat" && z.monat ? `${z.monat}-01` : (z.woche && z.woche.montag && (z.genannt === "woche" || z.woche.montag < z.heute) ? z.woche.montag : z.heute));
 /** Une source peut dépendre d'une case de la question (le jour, le mois, la Baustelle) : sa clé la porte. */
 export function quellenSchluessel(name, f) {
   const z = f && f.zeit;
@@ -49,7 +51,7 @@ export function quellenSchluessel(name, f) {
   if (name === "statistikZahlen") return `${name}|${statSchluessel(f)}`;
   if (name === "lohnJahr") return `${name}|${txt(f.person)}|${(/\b(20\d\d)\b/.exec(f.text || "") || [])[1] || z.heute.slice(0, 4)}`;
   if (name === "statistikZeit") return `${name}|${geldSchluessel(f)}`;
-  if (name === "checkin") return `${name}|${z.genannt === "tag" ? z.tag : z.heute}`;
+  if (name === "checkin") return `${name}|${checkinSeit(z)}`;
   if (name === "bauChat") return `${name}|${txt(f.baustelle)}|${seit}`;
   return name;
 }

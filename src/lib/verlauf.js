@@ -23,7 +23,7 @@
 //      dateien,                   — ids des documents/justificatifs associés
 //      ref, details }             — ancrage métier libre (semaine, bloc, id…)
 // ============================================================
-import { sGet, sSet, sSeriell, frischGelesen, sGetPraefix, sGetBereich, aufSchreiben, sGetPraefixMit, zeilenTuerSetzen, ZEILE_WARTET, DEMO, istTeamModus } from "./storage.js"; import { personOhneWert } from "./verlaufPersonWert.js"; import { pontGemeldet } from "./vernetzung/pontHoerer.js";   /* LOT 56 : le pont (clé vernetzung:pont_1218, AUS : oreille vide) */
+import { liveSpurJournal } from "./liveSpur1225.js"; import { sGet, sSet, sSeriell, frischGelesen, sGetPraefix, sGetBereich, aufSchreiben, sGetPraefixMit, zeilenTuerSetzen, ZEILE_WARTET, DEMO, istTeamModus } from "./storage.js"; import { personOhneWert } from "./verlaufPersonWert.js"; import { pontGemeldet } from "./vernetzung/pontHoerer.js";   /* LOT 56 : le pont (clé vernetzung:pont_1218, AUS : oreille vide) */
 import { queryClient } from "../data/queryClient.js"; import { verlaufGanzAus } from "./verlaufGanzAus.js";   import { verlaufTeilenAnmelden } from "./verlaufTeilen.js"; verlaufTeilenAnmelden(queryClient);   // HOTFIX 15.11 (propriétaire) : le journal entier, éteint par read_from["verlauf:ganz"]
 import { DISPO_ALLOW, DROLE_LABEL } from "./roles.js"; import { autorAnzeige } from "../modules/anschlaege/autorAnzeige.js";   // AUD-E1 (05.11.2026) : l'auteur du journal n'est jamais une adresse
 import { verlaufModus, tabelleAnhaengen, tabelleLesen, tabelleGezielt, liveGrenze, tabelleFehlt, zugriffId, verlaufNurEinfuegen, vereinigen, verlaufZeileSchreiben, kvJournalOffen } from "./verlaufTabelle.js";
@@ -1801,4 +1801,4 @@ function verlaufDran(z) {
   return k === undefined || (k !== null && (!z.konto || z.konto === k));
 }
 /* Le compte revient (connexion, app rouverte) : sa ligne part sans attendre un « online » ni une autre écriture. */
-aufAkteur(() => { setTimeout(() => { verlaufRejeuSperreBis = 0; verlaufNachholenBald(); }, 3000); });
+aufAkteur(() => { setTimeout(() => { verlaufRejeuSperreBis = 0; verlaufNachholenBald(); }, 3000); }); liveSpurJournal(logEreignis);   // LIVE 25.12.2026 : les gestes sans ligne passent par ici

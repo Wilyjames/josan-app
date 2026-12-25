@@ -322,3 +322,11 @@ export function stueckGanzFehlerEinheit(einheit, menge) {
   if (!Number.isFinite(m) || m <= 0) return "";
   const fam = einheitFamilie(clean(einheit) || "Stück"); return (fam === "stück" || (stueckFamilienAn() && (fam === "paar" || fam === "set"))) && !Number.isInteger(m) ? STUECK_NICHT_GANZ : "";
 }
+
+/** Z3 (25.12.) : der Name einer Zeile, deren Artikel fehlt oder keinen Namen hat. Vorher stand dort « undefined ». Dieselben Worte wie in meinMaterial (logic.js). */
+export const artikelNameOder = (artikel, id) => {
+  const t = (x) => { const s = String(x == null ? "" : x).trim(); return s === "undefined" || s === "null" ? "" : s; };
+  return t(artikel && artikel.name) || t(id) || "Artikel ohne Namen";
+};
+/** Dasselbe für die Menge : « 10 Stück », ohne Zahl « Menge fehlt » (nie « undefined Stück », nie eine erfundene 0). */
+export const mengeOder = (menge, einheit) => (menge == null || menge === "" || !Number.isFinite(Number(menge)) ? "Menge fehlt" : `${menge} ${einheit || "Stück"}`);
