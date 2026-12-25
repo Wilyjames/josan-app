@@ -77,6 +77,7 @@ src/modules/ln/components/LnDrehAnsicht.jsx
 src/modules/ln/components/LnEingangTafel.jsx
 src/modules/ln/components/LnEinreichungen.jsx
 src/modules/ln/components/LnErledigt.jsx
+src/modules/ln/components/LnHinweise.jsx
 src/modules/ln/components/LnIkon.jsx
 src/modules/ln/components/LnKopf.jsx
 src/modules/ln/components/LnLage.jsx

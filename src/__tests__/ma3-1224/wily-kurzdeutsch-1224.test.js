@@ -53,7 +53,7 @@ const SAETZE = [
   ["steuerklasse geändert", "ma_anliegen"], ["brauch lohnabrechnung vom november", "ma_anliegen"], ["hab zu wenig geld bekommen", "ma_anliegen"], ["lohn nicht da", "ma_anliegen"],
   ["die miete für die unterkunft wurde doppelt abgezogen", "ma_nachricht"], ["nachbar in der wohnung ist laut", "ma_unterkunft"], ["schlüssel für die wohnung fehlt", "ma_unterkunft"], ["kein warmes wasser", "ma_unterkunft"],
   ["kein internet in der wohnung", "ma_unterkunft"], ["material reicht nicht", "ma_problem"], ["brauch 20 neue schilder", "ma_anliegen"], ["absperrband alle", "ma_problem"],
-  ["gitter kaputt 3 stück", "ma_problem"], ["werkzeug geklaut", "ma_problem"], ["hund auf dem gleis", "ma_problem"], ["polizei ist da", "ma_nachricht"],
+  ["gitter kaputt 3 stück", "ma_problem"], ["werkzeug geklaut", "ma_problem"], ["hund auf dem gleis", "112"], ["polizei ist da", "ma_nachricht"],
   ["zu glatt draußen", "ma_problem"], ["sag dem büro danke", "ma_nachricht"], ["sag büro ich ruf später an", "ma_nachricht"], ["frag das büro ob ich am freitag frei hab", "ma_frage"],
   ["frag eva wann sie losfährt", "ma_kollege"], ["schreib eva happy birthday", "ma_kollege"],
 ];

@@ -201,9 +201,9 @@ describe("①② .hint.rot = l'erreur de styles.js dans System-Health, Mein Kont
         const n = NOTE[r.name];
         expect(m.noten.length, "une note voisine dans la même .sec-b").toBeGreaterThan(0);
         for (const x of m.noten) {
-          for (const seite of x.rand) expect(seite, `${wo} [${x.wo}] : cadre de note`).toMatch(n.rahmen);
+          for (const seite of x.rand) expect(seite, `${wo} [${x.wo}] : cadre de note`).toMatch(k.pouce ? /^0px / : n.rahmen);   // 25.12.2026, ordre du Chef : au téléphone une note est un texte calme, sans cadre ni fond (telefonBuero1225.js)
           if (n.fond) expect(x.fond, `${wo} [${x.wo}] : fond de note`).toBe(n.fond);
-          if (n.fondNichtRot) { expect(x.fond).not.toBe(m.ref.fond); expect(x.fond).not.toBe("rgba(0, 0, 0, 0)"); }
+          if (n.fondNichtRot) { expect(x.fond).not.toBe(m.ref.fond); if (!k.pouce) expect(x.fond).not.toBe("rgba(0, 0, 0, 0)"); }
           expect(x.farbe, `${wo} [${x.wo}] : couleur de note (pas l'erreur)`).not.toBe(m.ref.farbe);
         }
       }, 90000);

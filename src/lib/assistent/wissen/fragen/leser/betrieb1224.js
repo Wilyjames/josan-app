@@ -8,6 +8,7 @@ import { rueckfrage, satz, zahlWort, txt, liste, lebt, datum, tagWort, spanne, p
 import { zeitDer, leuteDer, wortlaut, jeName, tage, tagAus } from "./abfrage1224.js";
 import { register, ungelesen } from "./qualitaet.js";
 import { istAenderung, verlaufZeile } from "./planung.js";
+import { DOKUMENTE } from "./dokumente.js";
 import { fzName } from "./fuhrpark.js";
 import { flachWorte } from "../../../themaWahl1224.js";
 
@@ -117,7 +118,7 @@ const N = { mehrere: true, nenntSelbst: true };
 export const BETRIEB = {
   "sys-f20": { ...N, titel: "Konten und Anmeldung", quelle: "Konten (Administration) und Stammdaten", ansicht: "diagnose", braucht: ["sysKonten", "stammdaten"], leser: konten },
   "sys-f21": { ...N, ohnePerson: true, titel: "Doppelte Personen", quelle: "Stammdaten", ansicht: "stamm", braucht: ["stammdaten"], leser: doppelt },
-  "dok-f20": { ...N, titel: "Wer was geändert hat", quelle: "Verlauf", ansicht: "verlauf", ansichtFrei: ["verwaltung"], braucht: ["verlauf", "stammdaten"], leser: verlauf },
+  "dok-f20": { ...N, titel: "Wer was geändert hat", quelle: "Verlauf", ansicht: "verlauf", ansichtFrei: ["verwaltung"], braucht: ["verlauf", "stammdaten"], leser: (x) => (x.drole === "verwaltung" ? DOKUMENTE["dok-f3"].leser(x) : verlauf(x)) /* Recht 6 : die Verwaltung bekommt immer die Antwort ihres Bereichs */ },
   "koo-f20": { ...N, titel: "Aufgaben", quelle: "Koordination (Aufgaben)", ansicht: ["todosall", "todos"], braucht: ["kooListe", "stammdaten"], leser: aufgaben },
   "koo-f21": { ...N, ohnePerson: true, titel: "Was passiert ist", quelle: "Plan, Anträge, Fuhrpark, Abweichungen, Aufgaben, Verlauf", ansicht: "plan", braucht: ["plan"], gern: ["antraege", "fuhrpark", "kooListe", "verlauf"], gernNur: { antraege: ["chefin", "master", "teamleiter", "einsatzleiter", "verwaltung", "lohn"], fuhrpark: ["chefin", "master", "einsatzleiter", "fuhrpark", "kraftstoff"], kooListe: ["chefin", "master", "teamleiter", "einsatzleiter"], verlauf: ["chefin", "master", "teamleiter"] }, leser: heute },
   "qm-f20": { ...N, ohnePerson: true, titel: "Abweichungen gezählt", quelle: "Register der Abweichungen", ansicht: "abweichungen", braucht: [], leser: abweichungen },

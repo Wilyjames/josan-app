@@ -39,8 +39,8 @@ export async function einspruchEinlegen(auftrag, { nein, lesen }) {
   const wartet = liste.some((a) => a && a.id === auftrag.id);
   return { stand: r && r.lief ? (wartet ? "nein" : "ok") : wartet ? "nein" : "vorbei", liste, grund: r && r.grund };
 }
+/** « ok » n'est pas ici : la ligne dit « Erledigt bei …: gestoppt. » (Angekuendigt1225.jsx). */
 export const ANTWORT = Object.freeze({
-  ok: "Einspruch eingelegt. Der Zwilling macht das nicht.",
   offen: "Einspruch gesendet. Ob er gespeichert ist, ließ sich noch nicht lesen.",
   vorbei: "Nicht mehr möglich: Die Frist ist vorbei, oder jemand hat schon entschieden.",
   nein: "Der Einspruch ist nicht gespeichert. Bitte noch einmal versuchen.",

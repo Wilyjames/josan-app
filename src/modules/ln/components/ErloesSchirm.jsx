@@ -39,9 +39,9 @@ function standardWoche(weeks) {
   return i >= 0 ? i : Math.max(0, (weeks || []).length - 1);
 }
 
-import { useRechnregEineQuelle } from "../useRechnregEineQuelle1213.js"; export default function ErloesSchirm({ data, week: weekProp = null, rechnreg: regRoh, fin: finProp, drole = "", toast = null, schreibRechte = null }) { const rechnreg = useRechnregEineQuelle(regRoh);
+import { wocheInZeit } from "../../statistik/kopfZeit1225.js"; import { useWechsel } from "../../kraftstoff/kopfWoche1225.js"; import { useRechnregEineQuelle } from "../useRechnregEineQuelle1213.js"; export default function ErloesSchirm({ data, week: weekProp = null, rechnreg: regRoh, fin: finProp, drole = "", toast = null, schreibRechte = null, zeit = null, anker = null }) { const rechnreg = useRechnregEineQuelle(regRoh);
   const weeks = (data && data.weeks) || [];
-  const [wi, setWi] = useState(() => standardWoche(weeks));
+  const inZeit = (i) => (zeit ? wocheInZeit(weeks, { periode: zeit.periode, anker }, i) : i), wieOben = () => { const i = standardWoche(weeks), k = inZeit(i); return k < 0 ? i : k; }, [wi, setWi] = useState(wieOben); useWechsel(zeit ? zeit.key : "", () => setWi(wieOben()));   // 25.12 (Chef) : die Woche folgt der Wahl oben
   const week = weekProp || weeks[wi] || null;
   const zuordnungQ = useQuery({ queryKey: ERLOES_SCHICHT_QK, queryFn: () => erloesSchichtRepository.list() });
   const finQ = useQuery({ queryKey: ["fin", "raw"], queryFn: () => sGet("state:finanzen", null), enabled: finProp === undefined });
@@ -87,7 +87,7 @@ import { useRechnregEineQuelle } from "../useRechnregEineQuelle1213.js"; export 
           <JosanWahl className="inp" value={wi} onChange={(ev) => setWi(+ev.target.value)}>
             {weeks.map((w, i) => <option key={w.tag || i} value={i}>{`${tt("Woche")} ${w.tag || i + 1}`}</option>)}
           </JosanWahl>}
-        {!darf && <div className="hint">{tt("Nur lesen: das Recht „Erlös-Zuordnung (Rechnung → Schicht)“ fehlt.")}</div>}
+        {zeit && !weekProp && inZeit(wi) < 0 && <div className="hint" role="status" data-anker="erloes-woche-nicht-geladen">{zeit.titel}: {tt("keine Woche geladen. Gezeigt wird die laufende Woche.")}</div>}{!darf && <div className="hint">{tt("Nur lesen: das Recht „Erlös-Zuordnung (Rechnung → Schicht)“ fehlt.")}</div>}
         {ausgangUngelesen ? <div className="hint" role="status" data-anker="erloes-ausgang-nicht-gelesen">{tt("Rechnungsausgang nicht gelesen.")}</div> : darf && !ausgang.length && <div className="hint">{tt("Kein Rechnungsausgang geladen — Tab „Daten“ → Register hochladen.")}</div>}
         {zuordnungUngelesen ? <div className="hint" role="status" data-anker="erloes-zuordnung-nicht-gelesen">{tt(zuordnungQ.isError || zuordnungQ.isSuccess ? "Erlös-Zuordnung nicht gelesen — keine Schicht wird als nicht zugeordnet gezeigt." : "Erlös-Zuordnung wird gelesen …")}</div> : !schichten.length
           ? <div className="hint">{tt("Keine Schicht in dieser Woche.")}</div>
