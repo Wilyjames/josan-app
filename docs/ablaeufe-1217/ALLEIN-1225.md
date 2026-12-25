@@ -6,14 +6,14 @@ Alle Schlüssel gelten hier als an. Die Stufe stellt nur der Chef. Lexoffice geh
 | Gruppe | Abläufe |
 |---|---|
 | Läuft allein, wenn seine Stufe es sagt (4), mit Einspruchsfrist und Rückgängig | 33 |
-| Hat eine Tür, geht aber nur nach deinem Ja (3) oder bleibt ein Vorschlag | 46 |
+| Hat eine Tür, geht aber nur nach deinem Ja (3) oder bleibt ein Vorschlag | 47 |
 | Folgt auf einen anderen Ablauf, braucht aber eine Angabe, die nur ein Mensch hat : ohne sie entsteht kein Auftrag (vernetzung:angaben_1225) | 17 |
 | Hat eine Tür und einen Anlass, wird aber von nichts ausgelöst | 14 |
 | Hat eine Tür ; was getan wird, wählt ein Mensch (Einstellung, Eingabe, Auswahl) : es gibt keinen Fund, der es sagen könnte | 69 |
 | Läuft schon von selbst (Server oder App), ohne Tür im Register | 48 |
 | Keine Tür : warum | 390 |
-| Der Zwilling könnte es, es fehlt noch etwas | 9 |
-| Geschieht laut Katalog schon ohne Klick (Server oder offene App ; nicht einzeln nachgemessen), ohne Tür im Register | 37 |
+| Der Zwilling könnte es, es fehlt noch etwas | 1 |
+| Geschieht laut Katalog schon ohne Klick (Server oder offene App ; nicht einzeln nachgemessen), ohne Tür im Register | 44 |
 | Nur ein Mensch kann es, ohne Tür im Register | 42 |
 | Noch nicht angesehen | 0 |
 | Zusammen | 705 |
@@ -56,7 +56,7 @@ Alle Schlüssel gelten hier als an. Die Stufe stellt nur der Chef. Lexoffice geh
 | projekte.ablauf.projektAbschluss | Fertiges Projekt archivieren, wenn nichts mehr offen ist | ein Fund |
 | unterkunft.ablauf.problemBuero | Problem übernehmen | das Ende eines anderen Ablaufs |
 
-## Hat eine Tür, geht aber nur nach deinem Ja (3) oder bleibt ein Vorschlag (46)
+## Hat eine Tür, geht aber nur nach deinem Ja (3) oder bleibt ein Vorschlag (47)
 
 | Ablauf | Was | Warum |
 |---|---|---|
@@ -105,6 +105,7 @@ Alle Schlüssel gelten hier als an. Die Stufe stellt nur der Chef. Lexoffice geh
 | material.ablauf.ausgabe | Vorschlag entscheiden | Ohne Rückweg in der Porte: nur nach Ja: höchstens Stufe 3 |
 | projekte.ablauf.nachtragBeantragen | Nachtrag aus dem LV-Alarm erfassen | Ein Nachtrag mit Betrag entsteht nur nach deinem Ja: höchstens Stufe 3 |
 | projekte.ablauf.projektAufsetzen | Projekt aus dem Wochenplan anlegen | Ob eine Baustelle ein eigenes Projekt ist, weiß nur ein Mensch: nur nach Ja: höchstens Stufe 3 |
+| projekte.ablauf.projektDoku | Wochen-Dokumentation des Projekts als Entwurf anlegen | Ein angelegtes Blatt lässt sich nicht löschen, nur ersetzen: nur nach Ja: höchstens Stufe 3 |
 | unterkunft.ablauf.vertragZahlung | Vertrag zur Fiche nehmen, Vertrag anlegen, Zahlungsplan erzeugen, Zahlung klären | Ohne Rückweg in der Porte: nur nach Ja: höchstens Stufe 3 |
 
 ## Folgt auf einen anderen Ablauf, braucht aber eine Angabe, die nur ein Mensch hat : ohne sie entsteht kein Auftrag (vernetzung:angaben_1225) (17)
@@ -441,29 +442,28 @@ Alle Schlüssel gelten hier als an. Die Stufe stellt nur der Chef. Lexoffice geh
 - **Zeigt das offene Lohn-Fenster selbst (Hinweis, Vorschau, Nachweis): kein Schreibweg außerhalb: höchstens Stufe 1 ; Die Porte nimmt ein ganzes Objekt der Lohn-Ansicht (Kondition, Einstellung, Kalender, Export): der Zwilling schlägt vor: höchstens Stufe 2** (1) : DL.lohn.einstellungSetzen
 - **Zeigt das offene Lohn-Fenster selbst (Hinweis, Vorschau, Nachweis): kein Schreibweg außerhalb: höchstens Stufe 1 ; Die Porte nimmt ein ganzes Objekt der Lohn-Ansicht (Kondition, Einstellung, Kalender, Export): der Zwilling schlägt vor: höchstens Stufe 2 ; Läuft schon selbst (Spiegel, Sperre oder Nummer des Servers): höchstens Stufe 1** (1) : DL.lohn.monatAbschluss
 
-## Der Zwilling könnte es, es fehlt noch etwas (9)
+## Der Zwilling könnte es, es fehlt noch etwas (1)
 
-- **Eine überfällige Frist erinnert niemanden : dafür gibt es noch keine Tür** (1) : D2.tagesbericht.fristErledigen (Frist erledigen)
-- **Der Zeitpunkt wird gerechnet, eine eigene Tür zum Erinnern an diesem Zeitpunkt fehlt** (1) : D5.bestaetigung.erinnerungUndRisiko (Unbestätigte Schichten: Risiko und richtiger Erinnerungszeitpunkt)
-- **Nur bei offenem Bildschirm : es fehlt der Takt am Server** (2) : D5.diagnose.vorhersageFesthalten (Wochenvorhersage festhalten und später gegen Ist legen), D5.zwillingRegler.prognoseFotoMerken (Tägliches Prognosefoto (Deckung, Abwesenheit) speichern und mit Ist vergleichen)
 - **Nach einer Absage startet die nächste Person noch nicht allein** (1) : D5.ketten.ersatzAbgelehnt (Ersatz hat abgelehnt - naechster Ersatz)
-- **Nur bei offenem Leitstand : es fehlt der Takt am Server** (2) : D5.leitstand.vorwarnungMelden (Vorwarnung vor einer Fristabweichung (heute/morgen)), D5.leitstand.wocheSichernUndLernen (Wochenabschluss: Vorwoche in die Historie, Prognose der nächsten Woche, fünfte Schleife schlägt ein Gesamt-Soll vor)
-- **Der Verzug wird gezeigt, die Tür zum Erinnern fehlt** (1) : D5.zwillingRegler.ablaufKontrolle (Ablauf-Kontrolle: Schritt in Verzug, übersprungen, Träger abwesend ohne Vertretung)
-- **Am Ende der Woche könnte die Dokumentation allein entstehen : es fehlen Takt und Tür** (1) : projekte.ablauf.projektDoku (Projekt-Dokumentation erzeugen)
 
-## Geschieht laut Katalog schon ohne Klick (Server oder offene App ; nicht einzeln nachgemessen), ohne Tür im Register (37)
+## Geschieht laut Katalog schon ohne Klick (Server oder offene App ; nicht einzeln nachgemessen), ohne Tür im Register (44)
 
 - **Der Server erinnert schon täglich ; der Knopf ist nur zusätzlich** (1) : D2.tagesbericht.erinnerungNachziehen
+- **Der Server erinnert an jedem Werktag, wer die Frist trägt ; nach drei Werktagen die Geschäftsführung** (1) : D2.tagesbericht.fristErledigen
 - **Folgt der Löschung der Baustelle** (1) : D4.dateien.baustelleArchiv
 - **Der Server und die offene App erinnern den Träger** (1) : D4.todo.fristErinnerung
 - **Wird beim Öffnen des Antrags gerechnet** (1) : D5.antraege.tauschPruefen
 - **Nach der Genehmigung, wenn die Stufe der Planung es sagt** (1) : D5.autopilotPlanung.tauschImPlanEintragen
 - **Die offene App handelt nach der Stufe des Reglers** (1) : D5.band.bandHandeln
+- **Der Server erinnert, wer noch nicht geantwortet hat : am Tag nach dem Senden und zwei Tage später ; der Bildschirm zeigt dazu das Risiko** (1) : D5.bestaetigung.erinnerungUndRisiko
 - **Aus der Nachricht wird von selbst ein Fall** (1) : D5.chat.problemGemeldet
 - **Ein neues Dokument schließt die Anfrage** (1) : D5.datencenter.anfrageErledigen
 - **Jeder Fehler geht von selbst ans Journal** (1) : D5.diagnose.clientFehlerMelden
+- **Einmal am Tag, sobald eine Person der Leitung die App offen hat, auf jedem Bildschirm** (2) : D5.diagnose.vorhersageFesthalten, D5.zwillingRegler.prognoseFotoMerken
 - **Folgt dem Geld-Autopiloten, der aus bleibt** (1) : D5.geld.tankbelegZuordnungArchiv
 - **Den Ersatz plant der Zwilling über die Ersatzkette, wenn seine Stufe es sagt** (1) : D5.ketten.ersatzVorbereiten
+- **Der Server warnt viermal in der Stunde, auch wenn niemand die App offen hat** (1) : D5.leitstand.vorwarnungMelden
+- **Einmal am Tag, sobald eine Person der Leitung die App offen hat ; fehlende Wochen werden nachgeholt** (1) : D5.leitstand.wocheSichernUndLernen
 - **Die Glocke kommt vom Server ; bestätigen muss ein Mensch** (1) : D5.ln.ruecklaufSignal
 - **Die offene App misst von selbst** (1) : D5.messung.stundenAbgleich
 - **Jede Glocke wird vom Server zugestellt** (1) : D5.notify.glockeZustellen
@@ -482,6 +482,7 @@ Alle Schlüssel gelten hier als an. Die Stufe stellt nur der Chef. Lexoffice geh
 - **Der hochgeladene Nachweis schließt die Anforderung** (1) : D5.zustand.lnPlanUpload
 - **Die offene App meldet von selbst** (1) : D5.zustand.sinneFaktenMelden
 - **Wird von selbst gezeigt** (1) : D5.zwillingMa.kettenbruchErkennen
+- **Der Motor der Abläufe erinnert am Server : erst den Träger, dann die Vertretung, dann die Leitung** (1) : D5.zwillingRegler.ablaufKontrolle
 - **Das Netz startet je nach Stufe oder wartet auf das Ja** (1) : D5.zwillingRegler.ereignisStartAnzeige
 - **Alle Arbeitsplätze lesen von selbst neu** (1) : D5.zwillingRegler.katalogVerteilungSofort
 - **Folgt dem Senden des Plans** (1) : D5.zwillingRegler.planGesendetNachziehen

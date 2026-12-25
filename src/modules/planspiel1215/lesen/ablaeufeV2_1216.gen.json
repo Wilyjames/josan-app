@@ -46718,8 +46718,8 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.relaisSenden",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:766",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:766",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:762",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:762",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
       "art": "klick"
@@ -51416,7 +51416,7 @@
      "gesteId": "leitstand.vorwocheSichern",
      "geste": "src/modules/zwillingRegler/leitstand/laden.js:319",
      "schirm": "src/modules/zwillingRegler/leitstand/Leitstand.jsx:339",
-     "rechtZeile": "src/modules/zwillingRegler/leitstand/laden.js:402",
+     "rechtZeile": "src/modules/zwillingRegler/leitstand/laden.js:404",
      "ausloeser": {
       "art": "ereignis"
      },
@@ -51438,7 +51438,7 @@
      "gesteId": "leitstand.prognoseSichern",
      "geste": "src/modules/zwillingRegler/leitstand/laden.js:347",
      "schirm": "src/modules/zwillingRegler/leitstand/Leitstand.jsx:339",
-     "rechtZeile": "src/modules/zwillingRegler/leitstand/laden.js:402",
+     "rechtZeile": "src/modules/zwillingRegler/leitstand/laden.js:404",
      "ausloeser": {
       "art": "ereignis"
      },

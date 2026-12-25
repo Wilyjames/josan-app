@@ -682,14 +682,14 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:43"
+      "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:57"
      },
      "schutz": null
     }
    ],
    "endSignal": {
     "name": "Tabelle Prognose gegen Ist",
-    "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:61"
+    "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:63"
    },
    "weiter": [],
    "weiter_soll": [
@@ -745,7 +745,7 @@
    "id": "ROW.prognoseFoto",
    "art": "nie_gelesen",
    "regler": "keiner (Schalter n3:q2_reste_1213)",
-   "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:42",
+   "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:56",
    "anschluss_de": "Als Systemaufgabe ohne Stufe in einen Cron verlegen."
   },
   {

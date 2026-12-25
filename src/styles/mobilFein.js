@@ -84,6 +84,17 @@ export const MOBIL_FEIN_CSS = `
  .shell .main>.mainbar .mainbar-tools>.tut-anstoss,.shell .main>.mainbar .mainbar-tools>[data-anker="schale-abmelden"]{display:none}
  .shell .main>.mainbar>.mainbar-t{/* défensif, voir ⑨ */hyphens:manual;-webkit-hyphens:manual;overflow-wrap:normal;word-break:normal}
  .shell .main>.mainbar .nbell-badge,.shell .main>.mainbar .mainbar-tools .tut-anstoss-stand:not(.tut-anstoss-fortsetzen){top:2px;right:2px;min-width:16px;height:16px;padding:0 4px;font-size:var(--fs-sm);line-height:16px;max-width:calc(100% - 4px);box-sizing:border-box}
+ /* 25.12.2026 (MA-TELEFON, image du Chef : « 99+ » coupait la cloche et le « W ») : le badge se pose sur l angle, l icône reste entière */
+ .shell .main>.mainbar .nbell .nbell-badge.nbell-badge{top:calc(var(--sp-1)*-1.25);right:calc(var(--sp-1)*-1);max-width:none;font-weight:600;letter-spacing:-.02em}
+ html .shell .jd-knopf.jd-knopf .jd-zahl.jd-zahl{top:calc(var(--sp-1)*-1.75);right:calc(var(--sp-1)*-1.5);min-width:16px;height:16px;padding:0 4px;font-size:var(--fs-sm);font-weight:600;line-height:16px;letter-spacing:-.02em}
+ nav.mobbar.mobbar>button .mobbar-n{top:1px;left:calc(50% + var(--sp-2));font-weight:600}
+ /* 25.12.2026 (MA-TELEFON, « premium même au tél ») : im Büro am Telefon EIN Kleid. Vorher in einer Seite : Pillen, Ecken von 7 bis 18 px, Schrift 650 bis 750, Kasten im Kasten.
+    Ein Radius je Knopf, ein Radius je Karte, ein weicher Schatten statt Rahmen und Schatten, kein Farbbalken links. Farben, Wörter und Plätze bleiben. */
+ .shell .content:not(#_):not(#_) :is(.v2e-knopf,.zpl-knopf,.zp-aktion,.zq1b-knopf,.zq1s-knopf,.tb-knopf:not(.tb-knopf-prim),.btn-prim,.btn-ghost,.zn-knopf,.sx-alle-knopf,.jd-g,.loes-z){border-radius:var(--jo-r);font-weight:var(--jo-fest);letter-spacing:0;box-shadow:none}
+ .shell .content:not(#_):not(#_) :is(.zp-karte,.v2e-karte,.zpl-karte,.zpl-held,.tb-cp-tafel,.tb-cp-liste,.tb-person-karte,.tb-funktion,.tb-kachel-reihe,.zq1b,.zq1s,.lgn-block,.jd-band){border-width:0;border-radius:var(--jo-r-karte);box-shadow:var(--jo-schatten)}
+ .shell .content:not(#_):not(#_) :is(.zq1b-zeile,.v2t-vk,.v2w,.zq1s){border-left-width:0}
+ .shell .content:not(#_):not(#_) .v2l-zeile{box-shadow:none}
+ .shell .content:not(#_):not(#_) .v2z-zeile>.v2e-vd{padding:0;border:0;background:none;font-weight:var(--jo-fest)}
  html:has(.shell .main>.mainbar){scroll-padding-top:calc(68px + var(--sp-2))}
  html:has(.shell .main>.mainbar>.wp){scroll-padding-top:calc(124px + var(--sp-2))}
  .mz-schlange .mz-liste{max-height:none;overflow-y:visible;padding-right:0;scrollbar-gutter:auto}
