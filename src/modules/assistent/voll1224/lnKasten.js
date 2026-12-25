@@ -12,7 +12,7 @@ const nach = (kopf) => { const m = /^(.*?)\s+(?:auf|zu|zur|nach|an)\s+((?:(?!\s(
 const falsch = (bsp) => ({ halt: `Diesen Zeitraum verstehe ich nicht. ${bsp}` });
 
 // ---- der Leistungszeitraum einer Baustelle -------------------------------------------------------------------------
-async function kaesten(o) {
+export async function kaesten(o) {
   const weeks = await planWochen(o); if (!weeks) return { halt: PLAN_FEHLT }; const [st, dok, M] = await Promise.all([o.lesen.lnStand(), o.lesen.pjDokumente(), import("../../ln/management.js")]); if (!st) return { halt: NICHT };
   return { l: weeks.flatMap((w) => M.lnBaustellenboxen(w, st, sdVon(o.welt), dok).filter((b) => b.zaehlt).map((b) => ({ ...b, week: w, ab: iso(b.von), ende: iso(b.bis) }))) };
 }

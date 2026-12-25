@@ -41,3 +41,88 @@ i brauch den ln musterstadt gbf als pdf || Musterstadt Gbf
 Leistungsnachweise KW 51 als PDF herunterladen || KW 51
 hol den LN Testdorf BÜ vom 22.12. als PDF || Testdorf BÜ;22.12.2026
 bitte die leistungsnachweise der kw 51 runterladen || KW 51
+# Zurücknehmen (25.12.) : lnZurueck1225.js.
+== ln_ausnahme_weg | lnb | Ausnahme
+Nimm die Ausnahme für Testdorf BÜ am 22.12. zurück || Testdorf BÜ;22.12.2026
+Ausnahme Testdorf BÜ zurücknehmen || Testdorf BÜ
+die ausnahme für testdorf bü muss wieder weg || Testdorf BÜ
+Lösch die Ausnahme für Musterstadt Gbf || Musterstadt Gbf
+Heb die Ausnahme für Testdorf BÜ am 22.12. auf || Testdorf BÜ;22.12.2026
+Die Ausnahme Musterstadt Gbf gilt doch nicht || Musterstadt Gbf
+nimm de ausnahm für testdorf bü zrück || Testdorf BÜ
+entfern die ausnahme testdorf bü || Testdorf BÜ
+Ausnahme Testdorf BÜ 22.12. weg || Testdorf BÜ;22.12.2026
+Ausnahme vom 22.12. rückgängig machen || 22.12.2026
+nimm die ausnahme zurück || -
+Nimm die Ausnahme für Testdorf BÜ zurück, weil doch gearbeitet wurde || Testdorf BÜ;Doch gearbeitet wurde
+Nimm die Ausnahme für Testdorf BÜ zurück: falsch eingetragen || Testdorf BÜ;falsch eingetragen
+Ähm, die Ausnahme beim Testdorf BÜ, die kannst du wieder rausnehmen, also weg damit || Testdorf BÜ
+für musterstadt gbf die ausnahme aufheben || Musterstadt Gbf
+Ausnahme aufheben Testdorf BÜ KW 51 || Testdorf BÜ;KW 51
+die Ausnahme am 22.12. war falsch, nimm sie zurück || 22.12.2026
+mach die ausnahme für testdorf bü rückgängig || Testdorf BÜ
+Bitte Ausnahme für LN Musterstadt Gbf zurücknehmen || Musterstadt Gbf
+da war doch wer in testdorf bü, ausnahme löschen || Testdorf BÜ
+== ln_zeit_weg | lnb | Leistungszeitraum
+Heb den Leistungszeitraum für Musterstadt Gbf in KW 51 auf || Musterstadt Gbf;KW 51
+Leistungszeitraum Musterstadt Gbf aufheben || Musterstadt Gbf
+Heb die Zuordnung vom Leistungszeitraum Musterstadt Gbf KW 51 auf || Musterstadt Gbf;KW 51
+nimm den leistungszeitraum testdorf bü zurück || Testdorf BÜ
+der leistungszeitraum testdorf bü kw 51 muss weg || Testdorf BÜ;KW 51
+Zeitraum-Zuordnung Musterstadt Gbf aufheben || Musterstadt Gbf
+zeitraum der leistung musterstadt gbf wieder lösen || Musterstadt Gbf
+Leistungszeitraum KW 51 rückgängig machen || KW 51
+Der Leistungszeitraum für Testdorf BÜ stimmt nicht, heb ihn auf || Testdorf BÜ
+entfern den Leistungszeitraum bei Testdorf BÜ || Testdorf BÜ
+Heb den Leistungszeitraum Testdorf BÜ auf, weil die Tage nicht stimmen || Testdorf BÜ;Die Tage nicht stimmen
+Heb den Leistungszeitraum Testdorf BÜ auf: falsche Woche || Testdorf BÜ;falsche Woche
+leistungszeitraum musterstadt gbf kw 51 zrücknehme || Musterstadt Gbf;KW 51
+Ähm, den Leistungszeitraum von Musterstadt Gbf, den nimm mal wieder zurück || Musterstadt Gbf
+leistungszeitraum wieder aufheben || -
+mach den leistungszeitraum für testdorf bü in kw 51 rückgängig || Testdorf BÜ;KW 51
+Den bestätigten Leistungszeitraum Musterstadt Gbf bitte zurücknehmen || Musterstadt Gbf
+leistungszeitraum testdorf bü weg || Testdorf BÜ
+lös den leistungszeitraum testdorf bü von der woche, der muss weg || Testdorf BÜ
+Leistungszeitraum für Musterstadt Gbf in KW 51 entfernen || Musterstadt Gbf;KW 51
+== ln_phase_weg | lnb | Stand
+Nimm den Stand vom LN Testdorf BÜ zurück || Testdorf BÜ
+Nimm die Phase vom LN Musterstadt Gbf zurück || Musterstadt Gbf
+Status vom LN Testdorf BÜ zurücknehmen || Testdorf BÜ
+phase zurücknehmen ln testdorf bü || Testdorf BÜ
+der stand vom ln testdorf bü ist falsch, nimm ihn zurück || Testdorf BÜ
+den status vom ln musterstadt gbf wieder wegnehmen, also weg || Musterstadt Gbf
+LN Testdorf BÜ vom 22.12.: den Stand zurücknehmen || Testdorf BÜ;22.12.2026
+nimm den status vom leistungsnachweis testdorf bü vom 22.12. zurück || Testdorf BÜ;22.12.2026
+Die Phase beim LN Testdorf BÜ rückgängig machen || Testdorf BÜ
+Nimm den Stand vom LN Testdorf BÜ zurück, weil er doch nicht kam || Testdorf BÜ;Er doch nicht kam
+Nimm den Stand vom LN Testdorf BÜ zurück: falsch eingetragen || Testdorf BÜ;falsch eingetragen
+den gesetzten stand vom ln musterstadt gbf löschen || Musterstadt Gbf
+entfern die phase vom ln musterstadt gbf || Musterstadt Gbf
+Ähm, der Status beim LN Testdorf BÜ, nimm den wieder zurück || Testdorf BÜ
+nimm de status vom ln testdorf bü zrück || Testdorf BÜ
+heb den stand vom ln testdorf bü auf || Testdorf BÜ
+ln musterstadt gbf den status zurück || Musterstadt Gbf
+Beim LN Musterstadt Gbf stimmt die Phase nicht, nimm sie zurück || Musterstadt Gbf
+mach den stand vom ln testdorf bü rückgängig || Testdorf BÜ
+Den Stand des Leistungsnachweises Musterstadt Gbf bitte zurücknehmen || Musterstadt Gbf
+== re_vorschlag_wieder | lnb | Vorschlag
+Hol den abgelehnten Vorschlag für die Rechnung UE-1 zurück || UE-1
+Abgelehnter Vorschlag Rechnung UE-1 zurückholen || UE-1
+der vorschlag für rechnung ue-1 war doch richtig, hol den abgelehnten zurück || UE-1
+Nimm die Ablehnung vom Vorschlag der Rechnung UE-1 zurück || UE-1
+ablehnung vom rechnungsvorschlag ue-1 aufheben || UE-1
+Die Rechnung UE-1 soll wieder als Vorschlag dastehen, die Ablehnung war falsch, nimm sie zurück || UE-1
+den abgelehnten vorschlag zur rechnung ue-1 wieder holen || UE-1
+Hol den abgelehnten Vorschlag für die Rechnung in Musterstadt Gbf zurück || Musterstadt Gbf
+abgelehnter rechnungsvorschlag musterstadt gbf kw 51 zurück || Musterstadt Gbf;KW 51
+mach die ablehnung vom vorschlag für rechnung ue-1 rückgängig || UE-1
+Ich hab den Vorschlag für Rechnung UE-1 aus Versehen abgelehnt, hol ihn zurück || UE-1
+hol de abgelehnte vorschlag für rechnung ue-1 zrück || UE-1
+Vorschlag Rechnung UE-1 abgelehnt war falsch, bitte rückgängig || UE-1
+Heb die Ablehnung für den Vorschlag der Rechnung UE-1 auf || UE-1
+rechnung ue-1: abgelehnten vorschlag zurückholen || UE-1
+Ähm, der Vorschlag für die Rechnung UE-1, den hab ich abgelehnt, kannst du den zurückholen || UE-1
+der abgelehnte rechnungsvorschlag soll wieder her || -
+abgelehnten vorschlag der rechnung wieder holen || -
+lösch die ablehnung vom vorschlag für rechnung ue-1 || UE-1
+Bitte den abgelehnten Vorschlag für Rechnung UE-1 wieder als Vorschlag zeigen || UE-1
