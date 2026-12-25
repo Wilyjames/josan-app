@@ -9,7 +9,7 @@ const STD = { ein: 1, eins: 1, zwei: 2, drei: 3, vier: 4, fünf: 5, sechs: 6, si
 const PSA = "(?:sicherheits|arbeits|warn|schutz|regen)?-?(?:schuhe?|stiefel|helm|weste|jacke|hose|handschuhe?|brille|gurt|gehörschutz|kleidung)", TEL = "(?:\\+|00)?\\d(?:[\\s/-]?\\d){6,14}";
 const FUNK = "(?:sipo|sakra|sa|büp|bediener|be|helfer|sicherungsposten|bahnübergangsposten)", satzAus = (t) => umgestellt(String(t).replace(/^dass\s+/iu, ""));
 /** « warum das gitter gefehlt hat » → « Warum hat das gitter gefehlt » */
-const frageAus = (w, t) => { const l = String(t).trim().split(/\s+/u); return !/^ob$/iu.test(w) && l.length > 1 && l.length < 14 && !/,/u.test(t) && /^(?:ist|sind|war|waren|hat|haben|hatte|wird|wurde|fehlt|kam|kommt|muss|soll|kann)$/iu.test(l.at(-1)) ? [l.at(-1), ...l.slice(0, -1)].join(" ") : t; };
+export const frageAus = (w, t) => { const l = String(t).trim().split(/\s+/u); return !/^ob$/iu.test(w) && l.length > 1 && l.length < 14 && !/,/u.test(t) && /^(?:ist|sind|war|waren|hat|haben|hatte|wird|wurde|fehlt|kam|kommt|muss|soll|kann)$/iu.test(l.at(-1)) ? [l.at(-1), ...l.slice(0, -1)].join(" ") : t; };
 const zeit = (m) => { const h = STD[m[2].toLowerCase()] || Number(m[2]), halb = !!m[1]; return `${String(halb ? h - 1 : h).padStart(2, "0")}:${halb ? "30" : m[3] || "00"}`; };
 export function tlKarten(z) {
   const { s, hat, R, ort, ortRe, orte, wer, WER, tag, vor, nach, heute, D, text, gross } = z; let m; const nimm = (x) => (m = R(x).exec(s)), IN = ort ? ` in ${ort}` : "", bis = D(heute);
@@ -34,7 +34,7 @@ export function tlKarten(z) {
     if (hat("\\b(?:kann|ist|soll|darf)\\s+(?:jetzt\\s+|nun\\s+|auch\\s+)*(?:zu|geschlossen(?:\\s+werden)?)$|\\b(?:abweichung|mangel)\\b.*\\b(?:zumachen|dichtmachen)$")) return `Schließ die Abweichung${IN} ab`;
   }
   if (!nein && nimm(`^(?:die\\s+)?ursache${ort ? `(?:\\s+(?:in|auf|bei)\\s+${ortRe})?` : ""}\\s*(?:war|ist|:|,)\\s*(.{4,})$`)) return `Halte die Ursache${IN} fest: ${text(m[1])}`;
-  if (nimm(`^(.{6,}?)[,.]\\s*(?:bitte\\s+)?(?:schreib|trag|halt|notier|nimm)?\\p{L}*\\s*(?:das\\s+)?(?:bitte\\s+)?als\\s+sofortma(?:ß|ss)nahme\\s*(?:${EIN}|ein|fest|auf)?$`)) return `Halte die Sofortmaßnahme${IN} fest: ${text(m[1])}`;
+  if (nimm(`^(.{6,}?)[,.]\\s*(?:bitte\\s+)?(?:schreib|trag|halt|notier|nimm)?\\p{L}*\\s*(?:das\\s+)?(?:bitte\\s+)?als\\s+sofortma(?:ß|ss)nahme\\s*(?:${EIN}|ein|fest|auf)?${ort ? `(?:\\s+(?:(?:zu|in|für|auf|bei)\\s+)?${ortRe}(?::\\s.*)?)?` : ""}$`)) return `Halte die Sofortmaßnahme${IN} fest: ${text(m[1])}`;
   if (!nein && hat("\\bma(?:ß|ss)nahme\\b") && hat("\\b(?:was\\s+gebracht|gewirkt|geholfen|wirkt|hilft)\\b") && hat("(?:^|[\\s,])(?:prüf|check|kontrollier|schau)\\p{L}*\\b")) return `Prüfe die Wirksamkeit${IN}`;
   if (wer && hat(AB) && nimm(`^frag\\p{L}*\\s+(?:mal\\s+|bitte\\s+)*(?:den\\s+|die\\s+)?(?:${WER}\\s+)+(?:mal\\s+|bitte\\s+)*,?\\s*(warum|wieso|weshalb|wer|wann|wie|ob|was)\\s+(.{4,}?)[\\s,]*\\s(?:für|wegen|zu[rm]?)\\s+(?:die\\s+|der\\s+|den\\s+|dem\\s+)?(?:abweichung|mangel)$`)) return `Frag ${wer} zur Abweichung${IN}: ${gross(m[1])} ${frageAus(m[1], m[2])}?`;
 

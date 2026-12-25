@@ -160,6 +160,7 @@ const FRAG_ABT = /^Frag [^:]+: Könnt ihr mir bitte sagen,/u;   // « Frag den F
 /** S2 25.12 : « dr elif da kleinwaga siebe » : wer den Wochenplan nicht sieht (Fuhrpark, Material, Kraftstoff), bekommt den Namen hier ganz ; nur ein Name, den genau eine Person trägt. */
 const nameGanz = (s, welt) => { const { personen, mehrdeutig } = personenImSatz(s, maVon(welt)); return mehrdeutig.length || personen.length !== 1 || klein(s).includes(klein(personen[0].name)) ? s : s.replace(new RegExp(`(^|[^\\p{L}])${personen[0].name.split(/\s+/u)[0].replace(/[.*+?^${}()|[\]\\]/gu, "\\$&")}(?![\\p{L}])`, "iu"), (g, v) => `${v}${personen[0].name}`); };
 function fehlt(q, { welt, kontext, jetzt }) {
+  if (/^Trag .+ am \d{2}\.\d{2}\.\d{4} als (?:ab|an)wesend ein/u.test(q)) return null;   // MA-3 25.12 : der Tag ist vorbei, das ist die Anwesenheit und keine Krankmeldung für heute
   if (!FEHLT_JETZT.test(q) || FRAGT.test(q) || /\bschicht\s+(?:von|in|auf|bei)\b[^:]*\bausgefallen\b/iu.test(q) || (/^(?:bitte\s+)?(?:heb|storn|lösch|setz|änder|korrigier|verlänger|öffne|schließ)\p{L}*\s[^:]+:\s/iu.test(q) && !FEHLT_JETZT.test(q.slice(0, q.search(/:\s/u)))) || GEZAEHLT.test(q) || /^(?:bitte\s+)?melde\b/iu.test(q) || (SELBST.test(q) && traegtEin(kontext))) return null;
   const ohneOrte = orteIm(welt).filter((o) => txt(o).length > 3).sort((x, y) => y.length - x.length).reduce((t, o) => t.replace(new RegExp(txt(o).replace(/[.*+?^${}()|[\]\\]/gu, "\\$&"), "giu"), " "), q);   // MA-3 25.12 : « Funk in Gleis Beispiel ausgefallen » meldete Beispiel Ben als abwesend ; der Name einer Baustelle ist keine Person
   const p = personenImSatz(ohneOrte, maVon(welt)); if (p.mehrdeutig.length && !p.personen.length) return { f: vermehrt(p) };
@@ -297,7 +298,9 @@ const GANZ = /^(?:Bitte\s+)?(?:Setz|Stell|Trag|Leg|Lösch|Entfern|Schließ|Halte
 const ganzGesagt = (q, o) => { const s = txt(q); try { return GANZ.test(s) && !!o.ordre && o.ordre(s) && imDialekt(s, o.welt) === s && werteKlar(s, { jetzt: o.jetzt || new Date(), welt: o.welt }) === s; } catch { return false; } };
 /** « Hat Enno seinen Urlaub schon genehmigt bekommen » wurde « Genehmige den Urlaub » : aus einer Frage wird nie ein Auftrag. */
 const nurFrageW = (roh) => /^(?:wer|wen|wem|wessen|was|wann|wo|wohin|wie|wieviele?|welche[rsnm]?|warum|fehlt|fehlen|gibt\s+es)\s/iu.test(txt(roh)) && !/[,:]|\ssoll(?:en|te)?\s/u.test(txt(roh));
-const nurGefragt = (roh, satz) => fragtNur(txt(roh)) && !/^⇢/u.test(satz) && !istFrage(satz);
+/** MA-3 25.12 : « ist zeiten heute ok » und « haben die maßnahme umgesetzt » sagen etwas und fragen nichts. */
+const GESAGT = /^(?:ist[\s-]?zeiten|haben\s+(?:die|den|das)\s+\S+\s+(?:um|ge|er|be|ver|ab|aus)\S*(?:t|en))\s*(?:(?:heute|gestern|von|ok|okay|passt|passen|stimmen).*)?$/iu;
+const nurGefragt = (roh, satz) => fragtNur(txt(roh)) && !GESAGT.test(txt(roh)) && !/^⇢/u.test(satz) && !istFrage(satz);
 /** Der Satz der Tafel, durch die übrigen Leser geführt, damit er in der Form seiner Karte ankommt ; « ⇢… » und zwei Aufträge (« … Dann … ») gehen unverändert weiter. */
 function ausMundAmt(q, z, o) {
   if (ganzGesagt(q, o)) return null; const am = mundAmt(q, z); if (!am || (typeof am === "string" && nurGefragt(q, am))) return null; if (typeof am === "object") return { klar: true, f: { ...F(am.kopf, { mehr: am.mehr, frage: am.frage, chips: am.chips }), passt: true } };

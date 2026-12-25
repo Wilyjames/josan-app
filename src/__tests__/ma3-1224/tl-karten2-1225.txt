@@ -1,0 +1,60 @@
+g:team|sag der truppe in musterstadt morgen geht es um 6 los
+g:team|leute in probeheim sollen warnwesten mitbringen, gib das weiter
+g:team|treffpunkt beispielhausen ist jetzt der parkplatz, team informieren
+g:aufgabe|die einsatzleitung soll den zaun bestellen
+g:aufgabe|leg mal ne aufgabe an für den fuhrpark: reifen wechseln bis mittwoch
+g:aufgabe|material soll bis freitag 20 baken liefern
+g:frist|die aufgabe schaff ich erst am mittwoch
+g:frist|gib mir für die aufgabe noch zwei tage
+g:aufgabe_stand|aufgabe ist durch
+g:aufgabe_stand|hab die aufgabe erledigt
+g:aufgabe_stand|bin an der aufgabe dran
+g:ablehnen|die aufgabe mach ich nicht, falsche abteilung
+g:fragen|frag mal den fuhrpark ob kombi 3 morgen frei ist
+g:fragen|kann die verwaltung klären wann der neue ausweis kommt
+?|dario hat sich gerade krank gemeldet
+?|alba liegt mit fieber im bett, kommt heute nicht
+g:krank_ende|dario ist wieder fit und kommt morgen
+g:au_erinnern|dario hat noch keinen krankenschein abgegeben, erinner ihn
+g:urlaub_entscheiden|der urlaub von alba geht von mir aus klar
+g:urlaub_eintragen|dario hat vom 11.1. bis 15.1. urlaub, trag das ein
+g:unterschrift|der kunde in musterstadt muss noch unterschreiben
+g:ln|die leistungsnachweise aus probeheim fehlen immer noch
+g:ln|bitte ln anmahnen
+g:lnbereit|mach die nachweise für diese woche fertig
+g:ln_ausnahme|für musterstadt brauchen wir am 28.12. keinen leistungsnachweis
+g:ln-prio|der ln von probeheim ist dringend
+g:nachweispaket|stell mir das nachweispaket probeheim zusammen
+g:scanzu|der scan gehört zu musterstadt
+g:abweichung|in probeheim fehlt die beschilderung, bitte als abweichung
+g:abweichung|absperrung war offen in musterstadt, halt das fest
+g:massnahme|maßnahme für musterstadt: jeden morgen zaun prüfen
+g:nk-frist|die maßnahme in musterstadt braucht noch eine woche
+g:nk-erledigt|die maßnahme in musterstadt ist umgesetzt
+g:lektion|für nächstes mal merken: zufahrt vorher klären, probeheim
+g:unterweisung|dario muss noch die unterweisungen machen
+g:bedarf|für probeheim brauch ich montag 3 leute mehr
+g:bericht|wochenbericht: alles nach plan, zwei tage regen
+g:ziel|unser ziel diese woche ist null unfälle
+g:kundentermin|morgen kommt der kunde nach musterstadt, mach mir ne vorbereitung
+g:monatsbericht|ich brauch den monatsbericht für november
+g:fahrtunterkunft|lohnt sich ne pension in probeheim oder fahren wir
+g:uebersetzen|schreib dario auf polnisch dass er morgen um 6 da sein soll
+g:zeiten-freigeben|die stunden von dario passen, freigeben
+g:zeiten-freigeben|alle stunden von gestern freigeben
+g:ist-nach-plan|dario hat gestern genau nach plan gearbeitet
+g:praesenz|dario ist da
+?|alba ist nicht aufgetaucht
+g:durchfuehrung|schicht gestern in musterstadt ist gelaufen
+g:durchfuehrung|musterstadt gestern ausgefallen wegen sturm
+g:zeit-notiz|dario war gestern eine stunde länger da
+g:zeit-notiz|alba ist heute früher gegangen, um 13 uhr
+g:antrag_entscheiden|den antrag von dario ablehnen
+g:wochenstunden|dario arbeitet jetzt 30 stunden die woche
+g:vertragsart|alba geht auf teilzeit 20 stunden
+g:urlaubskonto|dario hat 28 tage urlaub im jahr
+g:aufnahme|wir kriegen nen neuen, bereite alles vor
+g:fragen|dario arbeitet nicht mehr bei uns
+dauerauftrag-anlegen|schick mir jeden montag um 7 den plan
+g:gr_fahrer|alle fahrer sollen tanken vor montag
+g:korb_zeigen|was liegt im papierkorb

@@ -1,8 +1,8 @@
-// MA-3 · 25.12.2026 : 45 neue Sätze des Teamleiters, blind geschrieben, für Karten, die nur mit dem genauen Satz aufgingen. « ? » : eine Frage mit Knöpfen. Alles erfunden.
+// MA-3 · 25.12.2026 : 45 und 60 neue Sätze des Teamleiters, blind geschrieben, für Karten, die nur mit dem genauen Satz aufgingen. « ? » : eine Frage mit Knöpfen. Alles erfunden.
 import { readFileSync } from "node:fs"; import { it, expect, beforeAll, afterAll } from "vitest"; import { schalterLeserSetzen } from "../../lib/schalterKarte.js"; import { _readFromFuerBank } from "../../data/backendFlag.js";
 import { lies, laden, firmaSetzen, karteFertig, KARTE } from "../wily-1224/_lies1225.js";
 import { istAngabe, fehltKnoepfe } from "../../modules/assistent/fehltKnopf1225.js"; import { restGesagt } from "../../modules/assistent/restGesagt1225.js"; import { tlSatz } from "../../modules/assistent/unterwegs.js";
-const K = { ...KARTE, "josan:wissen_voll_1213": "an" }, SAETZE = readFileSync(new URL("./tl-karten-1225.txt", import.meta.url), "utf8").split("\n").filter((l) => l.includes("|")).map((l) => { const i = l.indexOf("|"); return [l.slice(i + 1), l.slice(0, i)]; });
+const K = { ...KARTE, "josan:wissen_voll_1213": "an" }, SAETZE = ["./tl-karten-1225.txt", "./tl-karten2-1225.txt", "./tl-karten3-1225.txt"].flatMap((d) => readFileSync(new URL(d, import.meta.url), "utf8").split("\n")).filter((l) => l.includes("|")).map((l) => { const i = l.indexOf("|"); return [l.slice(i + 1), l.slice(0, i)]; });
 beforeAll(async () => { schalterLeserSetzen(() => K); _readFromFuerBank(K); firmaSetzen(); await laden(); }, 60000); afterAll(() => { _readFromFuerBank({}); });
 it.each(SAETZE)("« %s » → %s", (satz, soll) => { const r = lies(satz, "teamleiter"); if (soll === "?") { expect(r.ziel).toBe("unterwegs"); return; } expect(r.ziel).toBe(soll); });
 it("die Karte trägt, was gesagt wurde, und nichts ist verdreht", async () => {
@@ -19,3 +19,10 @@ it("die Karte « Abweichung bewerten » bietet die fehlende Hälfte an, nie dies
 });
 it("« leg den ab » und « schreib das als sofortmaßnahme rein » sind keine zweite Bitte", () => { expect(restGesagt("ich hab den unterschriebenen LN abfotografiert, leg den ab", "LN-Postfach")).toBe(null); expect(restGesagt("haben den bereich gleich gesperrt, schreib das als sofortmaßnahme rein", "Sofort getan")).toBe(null); expect(restGesagt("zeig mir die entscheidungen und druck se aus", "Entscheidungen")).toBe("druck se aus"); });
 it("ein neuer Auftrag ist nicht der Rest der offenen Karte", () => { const x = { stand: "offen", befehl: { titel: "Abweichung bewerten", blockiert: true, pruefungen: [{ art: "halt", text: "Wily braucht die Schwere. Zum Beispiel: Bewerte …" }] } }, o = (s) => typeof tlSatz(s, {}) === "string"; expect(istAngabe("ursache war die fehlende einweisung", x, { ordre: o })).toBe(false); expect(istAngabe("mittel und wesentlich", x, { ordre: o })).toBe(true); });
+it("Leute sind kein Material ; wer es nicht darf, bekommt den Knopf an die Abteilung", async () => {
+  const b = lies("für probeheim brauch ich montag 3 leute mehr", "teamleiter"), k = await karteFertig(b, "x"); expect(k.text).toContain("Einsatzleitung"); expect(k.text).not.toContain("Material");
+  const h = (t) => ({ blockiert: true, pruefungen: [{ art: "halt", text: t }], entwurf: { zeilen: [] } }), o = { lies: async () => null, kontext: { drole: "teamleiter" }, jetzt: new Date("2026-12-24T20:00:00Z") };
+  expect(await fehltKnoepfe(h("Das Urlaubskonto ändert dein Profil nicht. Das macht: Verwaltung oder Lohnbuchhaltung."), "Setz den Urlaubsanspruch von Dario Beispiel auf 28", o)).toEqual([{ text: "An die Verwaltung", frage: "Weise der Verwaltung eine Aufgabe zu: Setz den Urlaubsanspruch von Dario Beispiel auf 28, bis 26.12.2026" }, { text: "An die Lohnbuchhaltung", frage: "Weise der Lohnbuchhaltung eine Aufgabe zu: Setz den Urlaubsanspruch von Dario Beispiel auf 28, bis 26.12.2026" }]);
+  expect((await fehltKnoepfe(h("Nur die Lohnbuchhaltung, das LN-Management, die Geschäftsführung und der Administrator geben eine Ist-Zeit frei."), "Gib die Stunden von Dario Beispiel frei", o)).map((x) => x.text)).toEqual(["An die Lohnbuchhaltung", "An das LN-Management", "An die Geschäftsführung"]);
+  expect(await fehltKnoepfe(h("Das macht die Verwaltung."), "x", { ...o, kontext: null })).toEqual([]);
+});
