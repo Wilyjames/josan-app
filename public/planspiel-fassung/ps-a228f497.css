@@ -2858,7 +2858,7 @@ header:has(#zband.d-aus) .tour .kurz{position:absolute;width:1px;height:1px;over
 #rahmen:not(.voll) #werte .wert{height:48px;padding:7px var(--a2) 0;border:0;box-shadow:none;white-space:nowrap}
 #rahmen:not(.voll) #werte .wert small{font-size:12px;line-height:14px;margin:0;color:var(--txt3)}#rahmen:not(.voll) #werte .wert b{font-size:17px;line-height:20px;font-weight:600}
 #rahmen:not(.voll) #werkzeug{top:0;right:0;padding:0;gap:0;border:0;background:none;box-shadow:none}#rahmen:not(.voll) #werkzeug .zoomk,#rahmen:not(.voll) #werkzeug i{display:none}#rahmen:not(.voll) #werkzeug button,#rahmen:not(.voll) #werkzeug .wt{width:44px;height:44px;padding:0}
-#rahmen:not(.voll) #zeit{left:var(--a2);right:var(--a2);bottom:8px;height:52px;padding:0 var(--a2);gap:var(--a2);border:1px solid var(--haar);background:var(--p1)}#rahmen:not(.voll) #los{width:40px;height:40px}#rahmen:not(.voll) .uhr b{font-size:17px}#rahmen:not(.voll) .tempo{min-width:44px;height:44px;border:0;background:none}#rahmen:not(.voll) .zurueck{display:none}#rahmen:not(.voll) .marken button{font-size:12px}
+#rahmen:not(.voll) #zeit{left:var(--a2);right:var(--a2);bottom:8px;height:52px;padding:0 var(--a2);gap:var(--a2);border:1px solid var(--haar);background:var(--p1)}#rahmen:not(.voll) #los{width:40px;height:40px}#rahmen:not(.voll) .uhr b{font-size:17px}#rahmen:not(.voll) .tempo{min-width:44px;height:44px;border:0;background:none}#rahmen:not(.voll) .zurueck{width:44px;height:44px;flex:none}#rahmen:not(.voll) .marken button{font-size:12px}
 #rahmen:not(.voll) #innenKopf{padding:0 var(--a3)}
 #rahmen:not(.voll) #tafelR>.teil:first-child>.mini[data-do=raus]:first-child{display:none}
 #rahmen:not(.voll) header>nav{margin:0 auto;height:44px;padding:0;border:0;background:none;display:flex}
@@ -3952,6 +3952,45 @@ html.dos #fenster#fenster>.zwege{position:sticky;bottom:calc(-1*max(16px,env(saf
 html.dos #fenster .zf .zz small{white-space:normal}
 html.dos #fenster:has(>.zf) .fkopf h2{white-space:normal;text-wrap:balance}   /* was nicht passt, bricht um, es wird nie abgeschnitten */
 }
+/* ==== Vom Ziel zum Plan (ziel-plan.js): drei Bilder, eins nach dem anderen. Nur Maße und Farben des Hauses. ==== */
+.zp{padding:20px var(--rand) var(--a4);display:block}
+.zp-kopf{min-height:28px;display:flex;align-items:center;color:var(--txt3);font-size:12.5px;line-height:18px}
+.zp-zur{display:inline-flex;align-items:center;gap:6px;min-height:36px;margin:-4px 0 -4px -8px;padding:0 10px 0 6px;border:0;border-radius:var(--r1);background:none;color:var(--txt2);font-size:13px;font-weight:500;max-width:100%}
+.zp-zur span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.zp-zur .ico{width:16px;height:16px;flex:none}
+.zp h2{margin:6px 0 0;font-size:24px;line-height:30px;letter-spacing:-.4px}
+.zp-p{margin:6px 0 0}
+.zp-karten{display:grid;gap:10px;margin-top:18px}
+.zp-karte{display:flex;align-items:center;gap:var(--a3);width:100%;min-height:72px;padding:12px 14px 12px 16px;border:1px solid var(--haar);border-radius:16px;background:var(--p2);color:var(--txt);text-align:left;cursor:pointer}
+.zp-karte:hover{background:var(--p3)}.zp-karte:active{transform:scale(.99)}
+.zp-karte:disabled{cursor:default;background:none;opacity:1}.zp-karte:disabled b{color:var(--txt2)}
+.zp-karte .ico{width:18px;height:18px;margin-left:auto;flex:none;color:var(--txt3)}
+.zp-t{display:grid;gap:3px;min-width:0}.zp-t b{font-size:16px;line-height:22px;font-weight:600;letter-spacing:-.15px;overflow-wrap:anywhere}
+.zp-st{display:inline-flex;align-items:center;gap:7px;font-size:13px;line-height:18px;color:var(--txt3)}
+.zp-st i{width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.zp-st.offen{color:var(--gelb,#f2c14e)}.zp-st.gut{color:var(--mint,#6fe0b0)}
+.zp-l{list-style:none;margin:16px 0 0;padding:0;display:grid}
+.zp-l li{display:flex;align-items:flex-start;gap:var(--a3);padding:12px 0;border-top:1px solid var(--haar);min-width:0}
+.zp-l li:first-child{border-top:0;padding-top:4px}
+.zp-l li>i{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--p3);color:var(--txt);font-style:normal;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.zp-l li>i.gut{background:color-mix(in srgb,var(--mint,#6fe0b0) 22%,transparent);color:var(--mint,#6fe0b0)}.zp-l li>i .ico{width:15px;height:15px}
+.zp-l li>span{flex:1 1 auto;min-width:0;font-size:15.5px;line-height:22px;color:var(--txt);padding-top:2px;overflow-wrap:anywhere}
+.zp-l small{display:block;font-size:13px;line-height:18px;color:var(--txt3)}.zp-l small.gut{color:var(--mint,#6fe0b0)}.zp-l small.offen{color:var(--gelb,#f2c14e)}
+.zp-l .mini{flex:none}.zp-l .zp-w{padding:2px 0 2px 28px}
+.zp-danach{display:flex;align-items:flex-start;gap:10px;margin:8px 0 0;padding:12px 14px;border-radius:var(--r2);background:var(--p2);color:var(--txt);font-size:14.5px;line-height:21px;font-weight:500}
+.zp-danach .ico{width:18px;height:18px;flex:none;margin-top:1px}.zp-danach.gut .ico{color:var(--mint,#6fe0b0)}.zp-danach.offen .ico{color:var(--gelb,#f2c14e)}
+.zp-fehlt{margin:14px 0 0;color:var(--txt2);font-size:14px;line-height:21px}.zp-fehlt b{color:var(--txt);font-weight:600}.zp-fehlt p{margin:0}
+.zp-fehlt ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}.zp-fehlt small{display:block}
+.zp-auf{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;margin-top:10px;padding:0 14px;border:1px solid var(--haar);border-radius:var(--r2);background:none;color:var(--txt);font-size:14px;font-weight:500}
+.zp-auf .ico{width:16px;height:16px;color:var(--txt3)}
+.zp-neben,.zp-sagt{margin:10px 0 0;font-size:13px;line-height:19px;color:var(--txt3)}.zp-sagt{color:var(--txt2)}
+#tafelR>.zp-sagt{padding:0 var(--rand) var(--a4);margin:0;background:var(--p1)}
+.zp-mehr{margin:18px calc(var(--rand)*-1) 0;border-top:1px solid var(--haar)}
+.zp-mehr>summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:0 var(--rand);list-style:none;cursor:pointer;color:var(--txt3);font-size:13.5px;font-weight:500}
+.zp-mehr>summary::-webkit-details-marker{display:none}.zp-mehr>summary .ico{width:16px;height:16px;transition:transform var(--ruhig)}.zp-mehr[open]>summary .ico{transform:rotate(90deg)}
+.zp-innen .simk,.zp-innen .simk+h3,.zp-innen .mvsatz{display:none}  /* Name und Satz stehen schon oben */
+.zp-alt{display:grid;gap:var(--a2);padding:var(--a4) var(--rand)}
+@media(max-width:950px){.zp{padding-top:4px;padding-bottom:0}.zp-mehr{margin-top:12px}.zp-l{margin-top:10px}.zp-l li{padding:9px 0}.zp h2{font-size:23px;line-height:28px;margin-top:2px}.zp-karten{margin-top:14px}.zp-karte{min-height:68px}}
+.zp-frist{display:flex;align-items:center;gap:10px;margin:4px 0 12px;color:var(--gelb,#f2c14e);font-size:14.5px;line-height:21px;font-weight:600}.zp-frist .ico{width:18px;height:18px;flex:none;margin:0 4px}
 /* MAQUETTE · 25.12.2026 · Smart und Wily in der Tafel der Stadt, fein. Nur Stil, auf dem Aufbau von smart-tafel.js (LOTS-VILLE). Lädt nach stil-zz9-zz-smart-tafel.css.
    Maße: josan-1.css (--jo-), also <html data-jo="stadt">. Der erste Fall trägt den einen vollen Knopf ; die nächsten stehen ruhig darunter ; Wily ist ein Feld, keine zweite Tafel. */
 #rahmen #tafelR>.smart{gap:0;padding:var(--jo-2) var(--jo-3) var(--jo-3);color:var(--jo-text);font-size:var(--jo-14);line-height:var(--jo-zeile)}
@@ -4072,6 +4111,7 @@ html.ruhe #rahmen #werkzeug :is([data-do=suche],[data-do=ebenen]){display:none} 
 /* „Vollbild“ steht immer oben rechts auf der Karte (Chef, 25.12.) */
 html.ruhe #rahmen #werkzeug .wt{order:-1;color:var(--txt)}
 html.ruhe #rahmen.voll:not(.tafel) #werkzeug [data-do=suche]{display:inline-flex;margin-top:var(--a2)}   /* das Blatt mit dem Suchfeld ist zu */
+html.ruhe #rahmen.voll .rechts>#ruheMehr{display:inline-flex;min-width:44px;min-height:44px}   /* Ebenen, Legende, Mitteilungen: auch im Vollbild nur über „Mehr“ */
 html.ruhe #rahmen #werkzeug,html.ruhe #rahmen.voll #werkzeug{flex-direction:column;right:var(--a2)}
 html.ruhe #rahmen[data-modus="0"] #werkzeug,html.ruhe #rahmen.voll[data-modus="0"] #werkzeug{top:calc(var(--ob,0px) + var(--a2))}
 html.ruhe #rahmen #werkzeug button{background:#0b1724cc;border:1px solid var(--haar)}
