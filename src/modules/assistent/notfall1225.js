@@ -94,7 +94,7 @@ function klausel(f, namen) {
 const DING_VERLOREN = /^(?:ich\s+)?hab\S*\s+(?:gerade\s+|leider\s+)?(?:das|den|die|ein\S*|mein\S*|unser\S*)\s+\p{L}+\s+(?:\p{L}+\s+){0,2}(?:verloren|fallen\s+(?:ge)?lassen)(?![\p{L}])/iu, TRIFFT = /\b(?:auf\s+(?:mich|ihn|sie|uns|de[nm]|die|einen)|ich\s+bin|bin\s+ich|er\s+ist|kolleg\p{L}*|verletzt|blutet|finger|hand|bein|arm|fuß|kopf|zahn|bewusstsein|gleichgewicht|halt)(?![\p{L}])/iu;
 export const dingVerloren = (roh) => { const q = String(roh || "").trim(); return DING_VERLOREN.test(q) && !TRIFFT.test(q); };
 /** « ins Minus gerutscht » ist ein Konto, « im Stau wegen einem Unfall » steht jemand hinter fremden Autos (A6 25.12). */
-const ohneSache = (f) => f.replace(/\b(?:ins?|im|aus\s+dem|unter)\s+(?:dem\s+|das\s+)?(?:minus|plus|soll|nachste\w*\s+(?:monat|woche|jahr))\s+(?:ge)?rutsch\w*/gu, " ").replace(/\b(?:voll)?stau\w*\s+(?:\w+\s+){0,2}?wegen\s+(?:\w+\s+)?unfall\w*/gu, "stau");
+const ohneSache = (f) => f.replace(/\b(?:ins?|im|aus\s+dem|unter)\s+(?:dem\s+|das\s+)?(?:minus|plus|soll|nachste\w*\s+(?:monat|woche|jahr))\s+(?:ge)?rutsch\w*/gu, " ").replace(/\b(?:versehentlich|aus\s+versehen|irrtumlich|fehler)\s+(?:mit\s+)?(?:rein|hinein)(?:ge)?rutsch\w*/gu, " ").replace(/\b(?:voll)?stau\w*\s+(?:\w+\s+){0,2}?wegen\s+(?:\w+\s+)?unfall\w*/gu, "stau");
 /** 2 : ein Verletzter · 1 : vielleicht · 0 : nein. `namen` : Vornamen und Namen der Kollegen. */
 function stufeDeutsch(roh, { namen = [] } = {}) {
   const ganz = String(roh == null ? "" : roh); if (!ganz.trim() || ganz.length > 600 || dingVerloren(ganz)) return 0;

@@ -35,3 +35,12 @@ Wann ist der nächste Kundentermin
 Lösch die Rechnung UE-1
 Schreib eine Rechnung für Kunde Eins über 600 Euro
 Schick Kunde Eins eine Mahnung
+Also Linus hat seine Maßnahme immer noch nicht erledigt, erinner ihn dran
+Erinner Cleo Musterfeld an ihre Maßnahme
+Setz die Maßnahme aus dem Audit auf erledigt
+Weste fertig im Lager, du holen 15 neu von Firma
+Neu Mann Bruno Probst-Probe, du rein machen Firma
+Lösch den Tankbeleg von Cleo Musterfeld
+Lösch die Kosten nicht
+Was kostet der Bohrer
+Welche Maßnahme ist offen
