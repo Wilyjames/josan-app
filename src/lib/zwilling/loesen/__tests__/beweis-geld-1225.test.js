@@ -17,7 +17,7 @@ describe("Rechnung und Zahlung", () => {
     expect(await eins("rechnung", "ergebnis:b-1", Q(haus()))).toEqual({ offen: true, grund: "Für 2 Wochen fehlt die Rechnung noch." });
     expect(await eins("rechnung", "ergebnis:b-1", Q(haus({ lnState: {}, weeks: [woche(W1, new Date(2026, 10, 30), ""), woche(W2, new Date(2026, 11, 7), "")] })))).toMatchObject({ offen: true, grund: "Bei 2 Wochen fehlt noch der Leistungsnachweis." });
     expect(await eins("rechnung", "projekt:weg", Q(haus()))).toBe(null);
-    const mit = (nr) => { const w = [woche(W1, new Date(2026, 10, 30)), woche(W2, new Date(2026, 11, 7))]; for (const x of w) for (const d of [0, 1]) x.blocks[0].days[d].rech = nr; return w; }, da = { weeks: mit("RE-1"), rechnreg: { rows: [re("RE-1")] }, zuordnung: Object.fromEntries([W1, W2].map((t) => [`${t}|0`, { nr: "RE-1", bestaetigt: true }])) };
+    const mit = (nr) => { const w = [woche(W1, new Date(2026, 10, 30)), woche(W2, new Date(2026, 11, 7))]; for (const x of w) x.blocks[0].rechnr = nr; return w; }, da = { weeks: mit("RE-1"), rechnreg: { rows: [re("RE-1")] }, zuordnung: Object.fromEntries([W1, W2].map((t) => [`${t}|0`, { nr: "RE-1", bestaetigt: true }])) };
     expect(await eins("rechnung", "ergebnis:b-1", Q(haus(da)))).toEqual({ offen: false, eingetragen: true });
   });
   it("die Meldung ist aus ihrer Liste verschwunden : weg ; steht sie noch da, zählt die Woche", async () => {
