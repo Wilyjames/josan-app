@@ -67,7 +67,7 @@ export const LOHN_GESTEN = Object.freeze([
 const repo = async () => (await import("../../lohn/repository.js")).lohnRepository;
 export const lohnTueren = () => ({
   [LOHN_TUER.SATZ]: async ({ maId, wert, ab, stempel, profil, von } = {}) => {
-    const q = await saetze(); if (!q || !sdVon({ data: { stammdaten: q.sd } })) return nein("nicht_gelesen", NICHT); if (!q.sd.mitarbeiter.some((m) => m && m.id === maId)) return nein("weg", "Diese Person ist nicht mehr da.");
+    const q = await saetze(); if (!q || !sdVon({ data: { stammdaten: q.sd } })) return nein("nicht_gelesen", NICHT); if (!q.sd.mitarbeiter.some((m) => m && m.id === maId) && !(q.sd.austritte || {})[maId]) return nein("weg", "Diese Person ist nicht mehr da.");
     const g = await lage(q, maId, ab); const alt = g.v && g.v.gueltigAb === ab ? g.v : null;
     if (alt && alt.wert === wert) return { ok: true, neu: false, hinweis: "Dieser Stundensatz ist schon eingetragen." };
     if (g.stempel !== stempel) return nein("geaendert", "Der Stundensatz wurde inzwischen geändert. Es wird nichts überschrieben.");
