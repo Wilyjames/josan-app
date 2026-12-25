@@ -25,6 +25,15 @@ Rejouées dans l'app. Handlampen, Batterien, commandes en cours, 50 Warnleuchten
 ## Trouvé au bureau en rejouant les 86 ordres (master, 1440)
 La garde des cartes arrêtait à tort « Plane … vom … bis … », « Kopiere … auf … », Nachtrag, Audit-Probe et Meldung an den Auftraggeber (« finde ich … nicht wieder »). Réparé et rejoué : Kopieren, Nachtrag, Audit-Probe, Meldung et Kundentermin s'exécutent. La série des 86 : 55 exécutés avec retour, 6 exécutés sans retour, 3 qui ouvrent l'écran, 22 qui répondent ou disent ce qui manque. Les Nachtrag, Audit-Probe et Meldung ont été rejoués après cette série.
 
+## « Erledigt », mais personne ne le lit (demande de COORD, 25.12. 12:24) : 5 fautes, 5 réparées
+Méthode : une personne écrit par Wily, puis le DESTINATAIRE ouvre son propre appareil, et la base est relue (`scripts/josan-handeln-1223/wer-sieht-es-1225.mjs`).
+1. « Schreib meinem Team … » partait dans l'ancien chat par jour, qu'aucun écran n'ouvre. Maintenant : le chat du chantier et de la semaine. Vu sur le téléphone d'Alba.
+2. « Schreib der Disposition … » arrivait sans cloche ; à la main, la cloche sonne. Maintenant elle sonne chez l'Einsatzleitung.
+3. Le bureau écrit à une personne sans compte actif (jamais inscrite, ou sortie) : le serveur donnait la nouvelle à la Verwaltung et Wily disait « durchgeführt ». Maintenant la carte le dit avant le « Ja », rien ne part à cette personne, et le numéro est donné s'il est connu. Pareil pour l'équipe, « Plan senden », l'Absage et toute carte qui promet « bekommt eine Nachricht ».
+4. Un Mitarbeiter ne pouvait pas écrire à une Abteilung (« Schreib dem LN-Management … » : refusé ; « Frag die Lohnbuchhaltung … » : arrivait ailleurs). Maintenant : le chat de cette Abteilung. Vu chez LN-Management et Lohn.
+5. Au bureau, « Schreib der Lohnbuchhaltung: … » n'était pas compris, et « Informiere die Verwaltung: Enno zieht um » devenait « changer l'adresse ». Maintenant le texte part tel quel.
+La règle du compte est celle de l'envoi, lue au serveur sans rien écrire ; pas de migration. Pas joué en production ni sur un vrai téléphone.
+
 ## Mitarbeiter
 
 **59 exécutés et relus · 1 répondus (question ou calcul : rien à écrire) · 0 refusés avec le nom du service (pas le travail de ce profil) · 0 restants.**
