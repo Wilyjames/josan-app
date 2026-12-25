@@ -10,6 +10,7 @@ const WEGE = [
   [/^(?:fuel|unt)-/, KOSTEN, null, ["wi-f12"]],
   [/^fz-/, /\b(tank\w*|sprit\w*|kraftstoff\w*)\b/, null, ["wi-f12"]],
   [/^pro-/, DAUER, "baustelle", ["plan-f47"]],
+  [/^dok-f3$/, /\b(abfahrt\w*|fahrt\w*|treffpunkt\w*)\b/, null, ["fg-f3"]],
   [/^dok-f1$/, /\b(projekt\w*|auftrag\w*)\b/, null, ["pro-f2"]],
 ];
 /** Das erlaubte Thema, das dieselbe Frage beantwortet, sonst null. `darf(id)` : das Recht des Profils. */

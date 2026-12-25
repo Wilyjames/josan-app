@@ -7,7 +7,7 @@
 import { txt, klein, periodeLesen, rufNeu, tagLesen, TAGWORT, EIN_TAG } from "../handelnBueroHilfe.js"; import { anzeigeTag, berlinTag, berlinTagPlus, DAYS, monthKey } from "../../../lib/dates.js"; import { kahl, nenn, grundAus } from "./ma4.js"; import { alsNachricht } from "./ma5.js"; import { uhrWorte } from "../../../lib/assistent/uhrWorte1224.js"; import { personenImSatz } from "../handelnEmpfaenger.js"; import { schalterAn } from "../../../data/backendFlag.js";
 
 export const MA6_TUER = Object.freeze({ SCHEIN: "maScheinSenden", ZEIT: "maZeitMeldung", ANTRAG_WEG: "maAntragWeg", VERF: "maVerfuegbar", PANNE: "maPanne", AUTO: "maAutoAnfrage", UNTERKUNFT: "maUnterkunftProblem", UNFALL: "maUnfall", DATEN: "maMeineDaten", FEHLT: "maKollegeFehlt", KOLLEGE: "maKollegeSchreiben", TEAM: "maTeamSchreiben", RUHE: "maNichtStoeren", PROBLEM: "maProblem", GELESEN: "maAllesGelesen" });
-const PROFIL_FEHLT = { halt: "Dein Profil ist gerade nicht gelesen. Es wird nichts gesendet." }; const PLAN_FEHLT = { halt: "Dein Plan ist gerade nicht gelesen. Es wird nichts gesendet." };
+const PROFIL_FEHLT = { halt: "Dein Profil lädt gerade nicht. Es wird nichts gesendet." }; const PLAN_FEHLT = { halt: "Dein Plan lädt gerade nicht. Es wird nichts gesendet." };
 const gross = (s) => { const t = txt(s).replace(/[\s,.!]+$/u, ""); return t ? `${t[0].toUpperCase()}${t.slice(1)}` : ""; };
 const TAGE = DAYS.map((d) => d.toLowerCase());
 /** Un jour passé : gestern, vorgestern, heute, « am Dienstag » (le dernier), 22.12. ; `null` : pas dit. */
@@ -29,7 +29,7 @@ const spanne = (a) => (a.bis && a.bis !== a.von ? `${anzeigeTag(a.von)} bis ${an
 // ---- 1. le Krankenschein ---------------------------------------------------------------------------
 const BIS = new RegExp(`\\bbis\\s+(?:zum\\s+|einschließlich\\s+|incl\\.?\\s+)?(${TAGWORT})`, "iu");
 async function scheinLesen(o) {
-  const M = o.welt && o.welt.ma; if (!M || !txt(M.maId)) return PROFIL_FEHLT; if (!Array.isArray(M.antraege)) return { halt: "Deine Anträge sind gerade nicht gelesen. Es wird nichts gesendet." }; const [{ maAuOffen }, { gleicherName }, A] = await Promise.all([import("../../abwesenheit/maAu.js"), import("../../../lib/format.js"), o.lesen.maAbwesenheit()]);
+  const M = o.welt && o.welt.ma; if (!M || !txt(M.maId)) return PROFIL_FEHLT; if (!Array.isArray(M.antraege)) return { halt: "Deine Anträge laden gerade nicht. Es wird nichts gesendet." }; const [{ maAuOffen }, { gleicherName }, A] = await Promise.all([import("../../abwesenheit/maAu.js"), import("../../../lib/format.js"), o.lesen.maAbwesenheit()]);
   const heute = berlinTag(o.jetzt), b = BIS.exec(o.satz), seit = krankSeit(o.satz, o.jetzt), bis = b ? (seit ? krankBis(b[1], seit, o.jetzt) : tagLesen(b[1], o.jetzt)) : null; const krank = M.antraege.filter((a) => a && a.typ === "krank" && !a.deletedAt && !["abgelehnt", "storniert"].includes(a.status) && gleicherName(a.name, M.name) && (a.bis || a.von) >= berlinTagPlus(heute, -21)).sort((x, y) => txt(y.von).localeCompare(txt(x.von)));
   const offen = krank.find((a) => maAuOffen(a)) || null, letzte = krank[0] || null, ende = letzte ? letzte.bis || letzte.von : ""; if (b && !bis) return { halt: "Bis wann gilt der Schein? Nenn bitte den Tag mit Datum. Zum Beispiel: Mein Krankenschein gilt bis 30.12.", zeilen: [["Krankenschein bis", "fehlt"]] };
   if (bis && bis > berlinTagPlus(heute, 60) && !/\b20\d{2}\b/u.test(o.satz)) return { halt: `Meinst du wirklich bis ${anzeigeTag(bis)}? Dann sag bitte das Jahr dazu.`, zeilen: [["Krankenschein bis", anzeigeTag(bis)]] };
@@ -42,7 +42,7 @@ async function scheinLesen(o) {
 }
 /** « Hast du meinen Krankenschein bekommen? » : la réponse, rien à faire. */
 async function scheinDaLesen(o) {
-  const M = o.welt && o.welt.ma; if (!M || !Array.isArray(M.antraege)) return { halt: "Deine Anträge sind gerade nicht gelesen." }; const [{ maAuOffen }, { gleicherName }] = await Promise.all([import("../../abwesenheit/maAu.js"), import("../../../lib/format.js")]); const a = M.antraege.filter((x) => x && x.typ === "krank" && !x.deletedAt && gleicherName(x.name, M.name)).sort((x, y) => txt(y.von).localeCompare(txt(x.von)))[0];
+  const M = o.welt && o.welt.ma; if (!M || !Array.isArray(M.antraege)) return { halt: "Deine Anträge laden gerade nicht." }; const [{ maAuOffen }, { gleicherName }] = await Promise.all([import("../../abwesenheit/maAu.js"), import("../../../lib/format.js")]); const a = M.antraege.filter((x) => x && x.typ === "krank" && !x.deletedAt && gleicherName(x.name, M.name)).sort((x, y) => txt(y.von).localeCompare(txt(x.von)))[0];
   if (!a) return { halt: "Von dir liegt keine Krankmeldung vor. Sag: Ich bin krank", fertig: true }; return maAuOffen(a) ? { halt: "Deine Krankmeldung ist da, der Krankenschein fehlt noch. Sag: Hier ist mein Krankenschein", fertig: true, zeilen: [["Krankmeldung", spanne(a)]] } : { halt: "Ja, dein Krankenschein ist angekommen.", fertig: true, zeilen: [["Krankmeldung", spanne(a)]] };
 }
 
@@ -65,7 +65,7 @@ async function zeitFalschLesen(o) {
 
 // ---- 3. un congé (ou une Krankmeldung) repris -------------------------------------------------------------
 async function antragWegLesen(o) {
-  const M = o.welt && o.welt.ma; if (!M || !Array.isArray(M.antraege)) return { halt: "Deine Anträge sind gerade nicht gelesen. Es wird nichts geändert." }; const [A, { gleicherName }] = await Promise.all([o.lesen.maAbwesenheit(), import("../../../lib/format.js")]); const typ = /\bkrank/iu.test(o.satz) ? "krank" : "urlaub", was = typ === "krank" ? "Krankmeldung" : "Urlaubsantrag", wann = periodeLesen(kahl(o.satz), o.jetzt);
+  const M = o.welt && o.welt.ma; if (!M || !Array.isArray(M.antraege)) return { halt: "Deine Anträge laden gerade nicht. Es wird nichts geändert." }; const [A, { gleicherName }] = await Promise.all([o.lesen.maAbwesenheit(), import("../../../lib/format.js")]); const typ = /\bkrank/iu.test(o.satz) ? "krank" : "urlaub", was = typ === "krank" ? "Krankmeldung" : "Urlaubsantrag", wann = periodeLesen(kahl(o.satz), o.jetzt);
   const meine = M.antraege.filter((a) => a && a.typ === typ && !a.deletedAt && gleicherName(a.name, M.name)), offen = meine.filter((a) => A.abwesenheitUnentschieden(a.status) && (!wann || (a.von <= wann.bis && (a.bis || a.von) >= wann.von))).sort((x, y) => txt(x.von).localeCompare(txt(y.von)));
   if (!offen.length) return { halt: meine.some((a) => a.status === "genehmigt" && (a.bis || a.von) >= berlinTag(o.jetzt)) ? `Dein ${typ === "krank" ? "Antrag" : "Urlaub"} ist schon genehmigt. Schreib bitte der Verwaltung, sie nimmt ihn zurück.` : `Von dir wartet ${typ === "krank" ? "keine" : "kein"} ${was}.` };
   if (offen.length > 1) return { halt: "Welchen Antrag meinst du? Nenn bitte den ersten Tag dazu.", zeilen: offen.slice(0, 5).map((a) => [was, spanne(a)]) }; return { zeilen: [[was, spanne(offen[0])], ["Danach", "zurückgezogen"]], offen: ["Zurückgezogen bleibt zurückgezogen. Willst du doch, stellst du einen neuen."], schritt: { porte: MA6_TUER.ANTRAG_WEG, args: { id: offen[0].id }, text: `${was} zurückziehen` } };
@@ -102,7 +102,7 @@ async function unfallLesen(o) {
   const zeilen = [["Wann", !am ? `${anzeigeTag(berlinTag(o.jetzt))}, gerade eben` : new Date(am).toLocaleString("de-DE", { timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" })], ["Baustelle", x ? txt(x.e.baustelle) : "fehlt"], ["Was ist passiert", nur ? "fehlt" : text], ["Körperteil", k ? gross(k[0]) : "fehlt"], ["Erste Hilfe", jn(eh)], ["Arbeitsunfähig", jn(au)]];
   const fehlt = [!x && "die Baustelle", nur && "was passiert ist", !k && "das Körperteil", eh === null && "ob es Erste Hilfe gab", au === null && "ob du weiterarbeiten kannst"].filter(Boolean); if (!x) return { halt: "Heute steht keine Schicht von dir im Plan. Bitte melde den Unfall unter Team, Einreichen, Arbeitsunfall. Schwer verletzt: zuerst 112 anrufen.", zeilen };
   if (fehlt.length) return { halt: `Schwer verletzt: zuerst 112 anrufen. Es fehlt noch: ${fehlt.join(", ")}. Zum Beispiel: Unfall: in den linken Finger geschnitten, Erste Hilfe ja, ich kann weiterarbeiten`, zeilen };
-  return { zeilen, offen: ["Verwaltung und Einsatzleitung bekommen die Meldung. Sie kommt ins Verbandbuch."], schritt: { porte: MA6_TUER.UNFALL, args: { am, baustelle: txt(x.e.baustelle), hergang: text, koerperteil: gross(k[0]), ersteHilfe: eh, arbeitsunfaehig: au, ruf: rufNeu() }, text: "Den Arbeitsunfall melden" } };
+  return { zeilen, offen: ["Verwaltung und Einsatzleitung bekommen die Meldung. Sie kommt ins Verbandbuch, die Liste aller Verletzungen."], schritt: { porte: MA6_TUER.UNFALL, args: { am, baustelle: txt(x.e.baustelle), hergang: text, koerperteil: gross(k[0]), ersteHilfe: eh, arbeitsunfaehig: au, ruf: rufNeu() }, text: "Den Arbeitsunfall melden" } };
 }
 
 // ---- 7. ses données ------------------------------------------------------------------------------------------------
