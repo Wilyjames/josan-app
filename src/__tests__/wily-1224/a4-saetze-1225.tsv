@@ -1548,3 +1548,184 @@ fg_problem	fahrgemeinschaft	Fahrt Musterstadt Problem melden: Treffpunkt ist ges
 fg_problem	fahrgemeinschaft	Ärger mit der Fahrt von Enno: er hält nicht am Treffpunkt
 fg_problem	fahrgemeinschaft	notier ein Problem bei der Tour Testdorf: Anhänger fehlt
 fg_problem	fahrgemeinschaft	Kannst du ein Problem melden für die Fahrt nach Testdorf: Kindersitz fehlt?
+fg_adresse	fahrgemeinschaft	fwd baustelle adresse an den der fährt
+fg_adresse	fahrgemeinschaft	linus anschrift übungstal nicht die unterkunft
+uk_adresse	unterkunft	linus findet die pension nicht schick nochmal
+fg_spaet	fahrgemeinschaft	mir gomm ä bissl schbäder, sags dene
+fg_spaet	fahrgemeinschaft	stehe im stua melde das
+fg_verspaetung	fahrgemeinschaft	bahnübergang zu 10 min drauf
+fg_spaet	fahrgemeinschaft	fahrt nach übungstal verzögert sich
+fg_spaet	fahrgemeinschaft	wir kriegen das um sieben nicht hin eher halb acht sags
+fg_spaet	fahrgemeinschaft	stau melden nicht treffpunkt ändern
+fg_spaet	fahrgemeinschaft	oda wartet schon sag ihr wir brauchen noch
+fg_neu	fahrgemeinschaft	für do braucht es eine fahrt
+fg_dazu	fahrgemeinschaft	dä piet fiert beim arvid met
+fg_dazu	fahrgemeinschaft	einer mehr im kasten: joris
+uk_buchen	unterkunft	neue unterkunft für die hanau woche
+uk_auszug	unterkunft	keine nächte mehr für cleo
+uk_umzug	unterkunft	cleo und dario vertragen sich nicht, setz cleo in eine andere wohnung
+uk_umzug	unterkunft	äh piet zieht nicht aus sondern um
+uk_umzug	unterkunft	dario raus aus 2 rein in 5
+uk_umzug	unterkunft	arvid zieht innerhalb hanau um
+uk_klaerung	unterkunft	rechnung unterkunft offen wird geklärt
+uk_klaerung	unterkunft	war Pension, Problem Geld fertig, Oda noch wohnen
+uk_klaerung	unterkunft	war bei vermiter alles geklert
+uk_klaerung	unterkunft	war da schloss nicht getauscht geld kommt
+uk_klaerung	unterkunft	der ärger ums geld in der wohnung modell ist vom tisch
+fg_wagen	fahrgemeinschaft	dr bus will nich, nähmd ä andren für die fohrt
+fg_wagen	fahrgemeinschaft	wagne der fahrt di ändern
+fg_wagen	fahrgemeinschaft	wagenwechsel fahrt probeheim
+fg_wagen	fahrgemeinschaft	ändere das auto für die modellingen tour
+fg_angaben	fahrgemeinschaft	bei linus fahrt startzeit ändern
+fg_angaben	fahrgemeinschaft	losfahrzeit anpassen
+fg_adresse	fahrgemeinschaft	gib Piet durch, wo genau er in Testdorf hin muss
+fg_aufloesen	fahrgemeinschaft	de Mitfohrgschicht vom Joris konnst aflösn
+fg_aufloesen	fahrgemeinschaft	die Tour am Freitach blasen wir ab, alle selber kommen
+fg_aufloesen	fahrgemeinschaft	nu, de Fahrd nach Modellingen fälld aus, löschn
+fg_aufloesen	fahrgemeinschaft	tour oda fällt aus alle bescheid
+fg_autos	fahrgemeinschaft	deil ei, wer wo midfoahd am Montog
+fg_spaet	fahrgemeinschaft	Verzögerung melden, Probeheim
+fg_spaet	fahrgemeinschaft	ich seh grad, vor elf werden wir nicht da sein, informier die anderen
+fg_verspaetung	fahrgemeinschaft	wir sind, äh, zwanzig Minuten hinterher, sag's weiter
+fg_spaet	fahrgemeinschaft	Könntest du die wartenden Kollegen bitte darüber informieren, dass sich unser Eintreffen leider etwas hinauszögert
+fg_voll	fahrgemeinschaft	bei mir isch älles belegt, do goht nix meh
+fg_voll	fahrgemeinschaft	noch ein Platz, nein, doch nicht, bei Cleo ist alles besetzt
+fg_wagen	fahrgemeinschaft	der Kleinwagen 7 ist zu eng, gib der Tour einen Bus
+fg_wagen	fahrgemeinschaft	dä Bus 5 hat nen Platten, nimm für die Tour dä 6er
+fg_wagen	fahrgemeinschaft	wagen wechseln bei enno morgen
+fg_wagen	fahrgemeinschaft	ich seh grad, der TÜV vom Kasten 1 ist abgelaufen, setz bei Sverre ein anderes Fahrzeug in die Tour
+fg_woche	fahrgemeinschaft	Mach mal den Plan, wer nächste Woche bei wem mitfährt
+fg_woche	fahrgemeinschaft	Stell zusammen, wer wen die Woche über abholt
+fg_woche	fahrgemeinschaft	mach mol de Foahrten för de Week kloor
+gr_fahrer	fahrgemeinschaft	Fahrer-Info Parkverbot
+uk_adresse	unterkunft	schick der Elif ma, wo die pennt
+uk_adresse	unterkunft	moment, nicht buchen, ist schon gebucht, nur die Adresse an Sverre
+uk_auszug	unterkunft	da Max is ab morgn ausm Zimmer, trag des ei
+uk_auszug	unterkunft	dä Dario trick am Friedaach us
+uk_bett	unterkunft	arvid bet wechsel ab montag
+uk_bett	unterkunft	äh Sverre in Bett 2, nein in Bett 3
+uk_klaerung	unterkunft	war beim Vermieter, de Zahlung wird grad klärt
+uk_klaerung	unterkunft	ich war bei Vermieter, Geld Problem wird gemacht
+uk_miete_neu	unterkunft	Wir zahlen für Haus Muster ab Februar 100 Euro mehr
+uk_miete_neu	unterkunft	Die Kosten fürs Quartier sind auf 1200 gesunken, pass das an
+uk_miete_neu	unterkunft	neuer Mietpreis Pension
+uk_miete_neu	unterkunft	Mieterhöhung eintragen ab April
+uk_miete_neu	unterkunft	moment, nicht kündigen, nur den Mietbetrag der Wohnung ändern
+uk_miete_neu	unterkunft	Könntest du bitte die monatliche Miete für das Haus Muster auf den neuen Betrag aktualisieren
+uk_problem	unterkunft	Heizung Haus Muster tot
+uk_problem	unterkunft	Waschmaschine nicht arbeiten Haus Muster
+uk_problem	unterkunft	kuhlschrank in pension geht nich
+uk_problem_ok	unterkunft	Waschmaschine ist gerichtet, Fall zu
+uk_pruefen	unterkunft	hol de Ongabn ei, wo wos fehlt
+uk_pruefen	unterkunft	froch dat noh, wat bei dä Quartiere fehlt
+uk_pruefen	unterkunft	Information nicht komplett, bitte anfordern
+uk_pruefen	unterkunft	äh die Fälle wo, moment, wo was fehlt, die prüfen
+uk_storno	unterkunft	sag am Max sei Buchung ob
+uk_storno	unterkunft	Reservierung für Alba kaputt machen, kommt nicht
+uk_verlaengern	unterkunft	Arvid plus zwei Nächte
+uk_vertrag_bis	unterkunft	Miete Vertrag Haus noch ein Jahr, bitte machen
+uk_vertrag_ende	unterkunft	Sag dem Vermieter der Pension Probe, ab April mieten wir nicht mehr
+uk_vertrag_ende	unterkunft	äh die Pension, nein die Wohnung Modell kündigen
+uk_umzug	unterkunft	Joris raus aus Pension, rein Wohnung
+uk_umzug	unterkunft	oda wechselt die unterkunf
+uk_notiz	unterkunft	Für Wohnung aufschreiben Code Tür
+uk_notiz	unterkunft	Äh, schreib mal zur Pension, dass, äh, die Hintertür offen ist
+uk_notiz	unterkunft	Zum Kunden, nee, zur Unterkunft Haus Muster: Bettwäsche selber mitbringen
+fg_neu	fahrgemeinschaft	Stell einen neuen Transport zusammen, Bus 6 nach Probeheim
+uk_buchen	unterkunft	Bereite die Unterkunft in Bahnhof Muster vor
+uk_buchen	unterkunft	such was für elif und arvid vom 11. bis 22. januar bei lindenau
+uk_storno	unterkunft	buchung pension probe vom 11. januar absagen, baustelle fällt aus
+uk_problem	unterkunft	warmwasser weg in haus muster seit gestern
+fg_spaet	fahrgemeinschaft	rückfahrt verzögert sich, 17 uhr ab hanau, sags de leit im kombi vom Piet
+fg_aufloesen	fahrgemeinschaft	Die Sammelkutsche nach Übungstal am Dienstag wird nix, jeder kommt selber, streich sie
+uk_buchen	unterkunft	Der Joris braucht ab Montag in Testdorf ein Dach überm Kopf, organisier was
+uk_buchen	unterkunft	Für die zwei in Übungstal müssen wir drei Nächte klarmachen
+uk_buchen	unterkunft	Linus schläft sonst im Auto, besorg ihm was in Probeheim
+uk_storno	unterkunft	Sag der Pension ab, Linus braucht das Bett nicht mehr
+fg_autos	fahrgemeinschaft	Organisier die Anreise nach Übungstal, wer bei wem einsteigt
+uk_adresse	unterkunft	Ida weiß nicht, wo sie heute nacht pennt, sim ihr die Straße
+fg_woche	fahrgemeinschaft	Mach die Mitnahmen für KW 8 schon mal klar
+uk_klaerung	unterkunft	War vor Ort, mit dem Wirt geredet, das Geld kommt noch, die Jungs bleiben drin
+uk_problem	unterkunft	Piet sagt, sein Fenster geht nicht mehr zu und es zieht wie Hechtsuppe
+uk_problem	unterkunft	In dr Pension isch s Klo hee, schreib des uff
+uk_problem	unterkunft	haus probe kuhlschrank nicht geht, bitte melden
+uk_verlaengern	unterkunft	Oda muss bis zum 18. dort pennen, buch länger
+uk_verlaengern	unterkunft	Die Baustelle zieht sich, Enno soll drei Tage später raus als gedacht
+uk_problem_ok	unterkunft	D Waschmaschin goht wieder, kasch abhake
+fg_adresse	fahrgemeinschaft	Funk dem Kutscher vom Kasten 1 durch, wo er in Testdorf hinmuss.
+fg_adresse	fahrgemeinschaft	Der vom Kombi 3 weiß nicht, wo er hin soll, gib ihm die Koordinaten von Probeheim.
+fg_adresse	fahrgemeinschaft	Piet soll das Ziel in Übungstal aufs Display kriegen.
+fg_gefahren	fahrgemeinschaft	Die Kutschiererei nach Testdorf vom Dienstag hat geklappt, vermerk das.
+fg_verspaetung	fahrgemeinschaft	Kombi 3 trudelt erst eine Viertelstunde nach Plan ein, gib das weiter.
+gr_fahrer	fahrgemeinschaft	Weil wieder Zettel fehlen: schreib den Fahrern, sie sollen Belege abgeben!
+uk_miete_neu	unterkunft	Weil der Vermieter erhöht hat, setz die Miete für Haus Muster neu.
+uk_miete_neu	unterkunft	Die Wohnung kostet jetzt 850, warum steht da noch 800? Ändere es!
+uk_pruefen	unterkunft	Kümmer dich um die grauen Einträge ohne Bewertung, schau, was da fehlt.
+uk_pruefen	unterkunft	Guck der die Fälle o, wo ma nix beurteile ko.
+uk_vertrag_ende	unterkunft	Die Bude lohnt nicht mehr, raus aus dem Mietverhältnis zum 28.2.
+fg_angaben	fahrgemeinschaft	Losrollen erst um Viertel nach sechs, korrigier das bei der Mitnahme.
+fg_neu	fahrgemeinschaft	Drei Mann in einen Kombi, Ziel Testdorf, übermorgen: leg das an.
+uk_einzug	unterkunft	oda schläft erst ab do dort
+uk_einzug	unterkunft	max zimmer erst ab 28.12. belegen
+uk_einzug	unterkunft	sverre haus muster check-in erst mi
+uk_einzug	unterkunft	joris kommt morgen ins quartier
+uk_einzug	unterkunft	dario heute noch nicht, morgen einzug
+pj_feld	projektmanager	FWD braucht uns bis Monatsende
+pj_feld	projektmanager	Verlängerung FWD bis 17.
+pj_feld	projektmanager	Baustelle Chef sagt noch ein Monat, bis 28.
+po_laufzeit	projektmanager	Schraub die Baustelle Hanau auf Ende Januar hoch
+po_laufzeit_frage	projektmanager	Die Baustelle am Bahnhof noch vier Wochen
+pj_feld	projektmanager	FWD Vertrag läuft bis Oktober, trag ein
+po_laufzeit_frage	projektmanager	Kunde Zwei braucht noch zehn Tage
+po_laufzeit_frage	projektmanager	Testdorf zwei Monate drauf
+pj_feld	projektmanager	FWD bis 2027 Juni
+pj_feld	projektmanager	Die Baustelle soll nicht am 31. enden sondern am 14.2.
+po_laufzeit_frage	projektmanager	Hanau dauert noch
+po_laufzeit	projektmanager	Laufzeitende Probeheim korrigieren 9.9.
+pj_feld	projektmanager	FWD neues Bauende 28.2.
+po_laufzeit	projektmanager	Probeheim Ende neu 13.4., die Baustelle zieht sich
+fahrtunterkunft	einsatzleiter	rechne mal, ob Übernachten beim Auftrag in Übungstal billiger wäre als täglich pendeln
+fahrtunterkunft	einsatzleiter	Vergleich Anreise gegen Übernachtung
+fahrtunterkunft	einsatzleiter	schau amoi, ob a Pension in Übungstal gscheider war ois s Pendln
+fahrtunterkunft	einsatzleiter	nu, vergleich ma Hodel und Fahrn für Probeheim
+fahrtunterkunft	einsatzleiter	bitte rechnen Hotel oder jeden Tag fahren, was billig
+fahrtunterkunft	einsatzleiter	nicht buchen, nein, erst mal nur ausrechnen, ob Unterkunft sich rentiert
+machbar	projektmanager	Schau amoi ob ma des mit unsere Leit hinkriagn
+machbar	projektmanager	Kannst du kontrollieren ob möglich ist diese Arbeit
+nt_angabe	projektmanager	Den Nachtrag N-004, den Betrag, 830, nein 860 Euro
+po_laufzeit	projektmanager	Das Ende vom Projekt Übungstal rutscht auf den 30. Juni
+pj_notiz	projektmanager	Schreib ma dazu, dat der Bagger morgen kommt
+pj_notiz	projektmanager	vermerk oberleitung is aus
+pj_notiz	projektmanager	Schreib auf, äh, Gleis 6, nein 7, ist geschottert
+po_laufzeit	projektmanager	In Modellingen sind wir schon am 15. fertig, kürz den Plan
+po_laufzeit_frage	projektmanager	Baustellenende vorziehen Probeheim
+po_laufzeit_frage	projektmanager	Plus drei Wochen Testdorf
+po_laufzeit	projektmanager	Probeheim machen wa früher dicht, schon am 20., wa
+po_laufzeit	projektmanager	Der Kunde sagt die Schwellen kommen spät, deshalb läuft Hanau bis zum 19. März
+projektneu	projektmanager	Damit wir Schichten planen können, braucht es erst das Projekt zum neuen Auftrag aus Modellingen
+variante	projektmanager	Entwurf ablegen, 2 SIPO
+projektab	projektmanager	bei 9001 passiert nix mehr, auf abgeschlossen setzen
+projektneu	projektmanager	setz mal übung sieben auf, kunde zwei, 120 tausend
+lektion	projektmanager	Schreib auf, was wir beim nächsten Mal in Modellingen besser machen
+lektion	projektmanager	Das aus Probeheim soll uns nicht nochmal passieren, pack's ins Wissensbuch
+fahrtunterkunft	einsatzleiter	Rechne das Projekt Testdorf mit Pension statt Anreise
+fahrtunterkunft	einsatzleiter	Mach mir die Variante, bei der alle täglich von daheim kommen und keiner dort pennt
+fahrtunterkunft	einsatzleiter	Simuliere den Auftrag Übungstal mit Pendeln
+fahrtunterkunft	einsatzleiter	Wenn wir beim Auftrag auf Fahrt statt Unterkunft gehen, wie sähe das aus, rechne es durch
+var_annehmen	projektmanager	Weil sie billiger ist, soll die Variante für Testdorf angenommen werden
+var_annehmen	projektmanager	Des andere Modell fürs Hanau, des nehma mer
+var_annehmen	projektmanager	zweite plan probeheim ist gut, ja nehmen
+pj_feld	projektmanager	Das Ende von Übung Eins rutscht auf den 30. Juni, pflege das
+variante	projektmanager	Sichere mir diese Version vom Aufbau Übungstal, ist noch nicht endgültig
+nachtrag	projektmanager	Für Modellingen wollen wir 800 Euro obendrauf vom Kunden, schreib das auf
+machbar	projektmanager	Rechne durch, ob wir den dicken Brocken in Testdorf wuppen.
+machbar	projektmanager	Check mal, ob wir bei dem neuen Ding Ja sagen dürfen, Leute und Karren.
+machbar	projektmanager	Pack mer den Auftrag überhaupt? Guck noch.
+pj_notiz	projektmanager	Schreib nei, dr Feldweg isch wieder frei.
+projektab	projektmanager	Klapp die Akte Probeheim zu, da kommt nix mehr.
+projektab	projektmanager	Beispielhausen ist beendet, warum läuft das noch? Abschließen!
+auftrag_projekt	projektmanager	Kopple A-9020 an P-9001.
+po_laufzeit	projektmanager	Die in Übungstal sind erst Mitte März fertig, schieb den Schlusstag nach hinten.
+projektneu	projektmanager	Neue Bausache Modellingen, bitte aufsetzen.
+projektneu	projektmanager	Weil der Auftrag jetzt da ist, lege dazu das Projekt an.
+fg_mitnehmen	fahrgemeinschaft	Mitfahrgelegenheit für Max gesucht, Freitag Probeheim
