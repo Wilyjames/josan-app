@@ -9,15 +9,20 @@ const schoen = (z) => z.toLowerCase().replace(/^diese\w*\s+monat$/u, "diesen Mon
 /** Dieselbe Bitte ohne Anrede und Füllwort ; « ick », « wie ville » wie gesprochen. */
 const glatt = (roh) => String(roh || "").trim().replace(/[\s.!?]+$/u, "").replace(/^(?:(?:wily|hey|hallo|bitte|du|sach|sag|sage|sagst\s+du|kannst\s+du|mir|ma|mal|kurz)[\s,]+)+(?=\S)/iu, (x) => (/^(?:sag|sage|sach|du|mir)\s*$/iu.test(x) ? x : "")).replace(/(^|\s)i(?:ck|k)(?=\s|$)/giu, "$1ich").replace(/(^|\s)wie\s*(?:viele?|ville?|fiel\w*)(?=\s|$)/giu, "$1wie viel").replace(/(^|\s)(?:selber|selbst|eigentlich|denn|so|überhaupt)(?=\s|$)/giu, "").replace(/\s+/gu, " ").trim();
 
+const dortHin = (drole) => (drole === "verwaltung" ? "die Geschäftsführung" : "die Verwaltung");
 /** → null · Text des klaren Satzes · { kopf, frage, chips }. bekannt : zu seinem Konto gibt es eine Person in den Stammdaten. */
 export function bueroIch(roh, { drole = null, ich = null, bekannt = false } = {}) {
   const t = glatt(roh), hat = (x) => R(x).test(t); if (!t || t.length > 140 || /:\s/u.test(t)) return null; let m;
+  //  Teamleiter (Z0, 25.12) : seine eigene Zusage und seine eigene Akte. Beides schreibt dieses Profil nicht ; vorher hieß es « anderer Bereich », oder das Foto wurde eine Aufgabe ohne Sinn.
+  if (drole === "teamleiter" && hat("^bestätig\\p{L}*\\s+(?:meine\\s+)?(?:eigene\\s+)?schicht\\b") && hat("\\bmeine\\b|\\bich\\s+komme\\b")) { const w = (m = R(`(?:^|\\s)((?:am\\s+)?${WT}|heute|morgen|übermorgen)(?![\\p{L}])`).exec(t)) ? schoen(m[1].replace(/^am\s+/iu, "")) : "";
+    return { kopf: "Deine eigene Zusage kann ich in diesem Profil nicht eintragen. Es ist noch nichts gemeldet.", frage: "Soll ich der Einsatzleitung schreiben, dass du kommst?", chips: [chip("Ja, schreiben", `Schreib der Einsatzleitung: Ich komme ${w ? `${w} ` : ""}zur Schicht`)] }; }
+  if (drole === "teamleiter" && hat("\\b(?:foto|bild|scan|kopie)\\b") && hat("\\bmein\\w*\\s+(?:personal)?akte\\b")) { const was = (m = R("\\b(ausweis|sipo-?ausweis|führerschein|schein|nachweis|zertifikat|attest)\\b").exec(t)) ? gross(m[1].toLowerCase()) : "Dokument"; return { kopf: "In deine Akte lege ich hier nichts ab. Es ist nichts gespeichert.", frage: `Soll ich ${dortHin(drole)} bitten?`, chips: [chip("Ja, bitten", `Frag ${dortHin(drole)}: Ich habe ein neues Foto von meinem ${was}. Könnt ihr es in meine Akte legen?`)] }; }
   const selbst = hat("(?:^|\\s)(?:ich|mir|mich|mein|meine|meinen|meiner|meinem|meins)(?![\\p{L}])"), kurzAnfang = drole === "teamleiter" && hat(`^(?:um\\s+)?(?:wie\\s+viel\\s+uhr|wann)\\s+(?:${ZEIT}\\s+)?(?:anfangen|anfang|beginnen|beginn|los|arbeit|arbeiten)(?:\\s+${ZEIT})?$`);
   if (!selbst && !kurzAnfang) return null;
   if (hat("\\b(?:team|leute|mitarbeiter|kolleg\\w*|kunden?|baustellen?|abteilung|alle|jeder|aufgaben?|termine?|anfragen|nachrichten|chat|passwort|profil|rolle|rechte)\\b") || hat("(?:^|\\s)(?:trag|setz|lösch|änder|plan|schick|schreib|sende|zeig\\s+mir\\s+(?:alle|die))\\p{L}*(?![\\p{L}])")) return null;
   if (hat("\\b(?:ge|be|un\\w*)antwortet\\w*|\\b(?:entschieden|bearbeitet|freigegeben|freigeben|genehmigen)\\b")) return null;   // A6 : « welche urlaub ich noch nicht geantwortet » : die Anträge auf dem eigenen Tisch, nicht der eigene Urlaub
   if (hat("\\bsoll[\\s/-]*(?:und\\s+)?ist\\b")) return null;   // A5 : « stunden soll ist probeheim, wo steh ick » : das Projekt, nicht die eigenen Stunden
-  const z = (m = R(`(?:^|\\s)(${ZEIT})(?![\\p{L}])`).exec(t)) ? schoen(m[1]) : "", dort = drole === "verwaltung" ? "die Geschäftsführung" : "die Verwaltung";
+  const z = (m = R(`(?:^|\\s)(${ZEIT})(?![\\p{L}])`).exec(t)) ? schoen(m[1]) : "", dort = dortHin(drole);
   const keine = (frage) => ({ kopf: "Zu deinem Konto finde ich keine Personalakte. Deshalb zeige ich dir hier keine eigenen Stunden, Schichten oder Urlaubstage.", frage: `Soll ich ${dort} fragen?`, chips: [chip("Ja, fragen", `Frag ${dort}: ${frage}`)] });
   const eigen = (satz, frage = satz) => (bekannt ? satz : keine(frage));
   //  Urlaub, Stunden
