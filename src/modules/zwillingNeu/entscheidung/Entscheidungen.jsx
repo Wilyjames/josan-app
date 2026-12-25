@@ -26,7 +26,7 @@ function Weg({ w, erst, onNehmen, gesagt = "" }) {
         <Wert name="Person" wert={w.personen.map((p) => `${p.name}${p.funktion ? ` (${fkt(p.funktion)})` : ""}${p.wann ? `, ${p.wann}` : ""}`).join("; ")} klein={w.offen.length ? `${tt("noch zu klären")}: ${w.offen.map(fkt).join(", ")}` : ""} />
         <Wert name="Fahrzeug" wert={w.fahrzeug} /><Wert name="Fahrt" wert={w.fahrt} /><Wert name="Bett" wert={w.bett} /><Wert name="Mehrkosten" wert={w.kosten} klein={w.kostenDazu} ruhig />
       </dl>
-      {typeof onNehmen === "string" ? (onNehmen === gesagt ? null : <p className="zne-nicht">{tt(onNehmen)}</p>) : onNehmen ? <Knopf art={erst ? "prim" : "sek"} data-geste="zne-nehmen" onClick={onNehmen}>{tt(onNehmen.wort || "Diesen Weg nehmen")}</Knopf> : null}
+      {typeof onNehmen === "string" ? (onNehmen === gesagt ? null : <p className="zne-nicht">{tt(onNehmen)}</p>) : onNehmen ? <Knopf art={erst ? "prim" : "sek"} data-geste="zne-nehmen" onClick={onNehmen}>{tt("Diesen Weg nehmen")}</Knopf> : null}
       {w.neben.length ? <details className="zne-mehr"><summary>{tt("Was dieser Weg sonst ändert")}</summary><ul>{w.neben.map((t) => <li key={t}>{t}</li>)}</ul></details> : null}
     </section>
   );
@@ -55,7 +55,7 @@ export function Fall({ e, auf, onAuf, onNehmen, onZiel, um = "" }) {
             <p>{tt("Das hilft jetzt")}: {e.meine ? tt(e.ziele.length ? "selbst weitermachen" : "selbst klären") : `${tt(e.ziele.length ? "selbst weitermachen, oder klären mit" : "klären mit")} ${tt(e.profilKurz)}`}.</p></div>}
           {hand ? <p className="zne-satz" data-anker="zne.von-hand">{tt(hand)}</p> : null}
           {erst && !nimm ? <p className="zne-satz" data-anker="zne.nur-lesen">{tt("Das entscheidet")} {tt(e.profilKurz)}. {tt("Du kannst die Wege hier ansehen.")}</p> : null}
-          {typeof nimm === "function" ? <Knopf art="prim" data-geste="zne-nehmen" onClick={nimm}>{tt(nimm.wort || "Diesen Weg nehmen")}</Knopf> : null}
+          {typeof nimm === "function" ? <Knopf art="prim" data-geste="zne-nehmen" onClick={nimm}>{tt("Diesen Weg nehmen")}</Knopf> : null}
           {hand || !erst ? <Selbst lage={lage} heute={knoepfe.slice(0, 1)} onErledigt={(l) => Z.merken(satz, l, 0)} /> : null}
           <dl className="zne-werte zne-fragen" data-anker="zne.fragen">
             {e.antworten.warum !== e.was ? <Wert name="Warum" wert={tt(e.antworten.warum)} /> : null}

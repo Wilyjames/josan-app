@@ -9,7 +9,6 @@
 import { hatRecht, rechteAbonnieren, rechteGeladen } from "../../../lib/rechte.js";
 import { verlaufAkteur } from "../../../lib/akteurKarte.js";
 import { BUERO, LEITUNG } from "../direkt/rechte.js";
-import { darfPlanen as planer, ENTSCHEIDET } from "../../../lib/zwilling/planungNur1225.js";
 
 const DREI = Object.freeze(["master", "chefin", "einsatzleiter"]);
 export const STANDARD = Object.freeze({ lesen: Object.freeze([...LEITUNG, ...BUERO]), simulieren: DREI, einstellen: DREI, tief: Object.freeze(["master"]) });
@@ -17,10 +16,6 @@ export const NUR_ANSEHEN = "Nur ansehen. Freigeben kann der Administrator.";
 export const NUR_ADMIN = "Das stellt nur der Administrator ein.";
 export const ENTZOGEN = "Dein Recht wurde gerade geändert. Nichts wurde geschrieben. Freigeben kann der Administrator.";
 export const UNGELESEN = "Dein Recht ist gerade nicht gelesen. Nichts wurde geschrieben. Bitte versuche es noch einmal.";
-
-/** Ordre du Chef, 25.12. 13:18 : seule l'Einsatzleitung (et l'Administrator) planifie ; le Zwilling propose, les autres lui donnent une Aufgabe. Une seule règle pour toute l'app : lib/zwilling/planungNur1225.js (même clé que le serveur, migration 20261224019800) ; éteinte : comme hier. */
-export const PLANT_NUR = ENTSCHEIDET;
-export const darfPlanen = (profil = werJetzt()) => planer(profil);
 
 /** Le profil connecté, jamais celui que la page montre. */
 export const werJetzt = () => (verlaufAkteur() || {}).drole || null;
@@ -30,7 +25,7 @@ export function planspielRechte(profil = werJetzt(), recht = hatRecht) {
   const hat = (n) => { try { return !!profil && recht(`planspiel.${n}`, profil, STANDARD[n]) === true; } catch { return false; } };
   if (profil === "master") return { lesen: true, simulieren: true, einstellen: true, tief: true };   // l'Administrator a toujours les quatre, comme au serveur (planspiel_darf_fuer)
   const lesen = hat("lesen") && STANDARD.lesen.includes(profil);   // un Mitarbeiter garde sa version en texte
-  return { lesen, simulieren: lesen && hat("simulieren"), einstellen: lesen && hat("einstellen"), tief: false, ...(darfPlanen(profil) ? null : { planen: false }) };   // `planen: false` : la page met « Aufgabe an Einsatzleitung » à la place
+  return { lesen, simulieren: lesen && hat("simulieren"), einstellen: lesen && hat("einstellen"), tief: false };
 }
 export const darfPlanspiel = (was, profil) => planspielRechte(profil)[was] === true;
 

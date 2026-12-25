@@ -5,7 +5,6 @@
 import { handFenster } from "./fenster.js";
 import { verlaufAkteur, akteurPerson, logEreignis } from "../../../../../lib/verlauf.js";
 import { darfSchreiben, schreibRechteAktuell, SCHREIB_BEREICHE, DROLE_LABEL } from "../../../../../lib/roles.js";
-import { darfPlanen, ENTSCHEIDET } from "../../../../../lib/zwilling/planungNur1225.js";
 import { wartetInSchlange } from "../../../../../lib/ehrlicheRueckmeldung.js";
 
 export function echtePorten() {
@@ -13,8 +12,7 @@ export function echtePorten() {
     fenster: handFenster,
     wer() { const a = verlaufAkteur() || {}; return { name: akteurPerson(a.name) || a.name || DROLE_LABEL[a.drole] || "", drole: a.drole || "", maId: a.maId || null }; },
     rechte: schreibRechteAktuell,
-    darf: (bereich, drole) => (bereich !== "plan" || darfPlanen(drole)) && darfSchreiben(bereich, drole, schreibRechteAktuell()) === true,
-    darfNicht: (bereich, drole) => (bereich === "plan" && !darfPlanen(drole) ? ENTSCHEIDET : ""),   // ordre du Chef, 25.12. 13:18 : la dernière serrure devant le plan, pour toutes les portes du Zwilling
+    darf: (bereich, drole) => darfSchreiben(bereich, drole, schreibRechteAktuell()) === true,
     // VILLE-FRISTEN 22.12 (AU-8.2, appelée clé AN seulement) : les droits relus au serveur au moment de l'accord ; sans réponse en 5 s, ceux de l'app restent et le serveur juge l'écriture
     rechteNeu: async () => (await import("../ville-fristen/rechte.js")).rechteNeuLesen(),
     bereichName: (b) => (SCHREIB_BEREICHE[b] || {}).label || b,
