@@ -161,7 +161,7 @@ export function kopfWorte(name, jetzt = new Date()) {
 
 const HELL = "--g:#FAF8F4;--k:#F6F4EE;--t:#1A2738;--t2:#1C2027;--l:#5F6672;--o:#6F5926;--og:#8A6F31;--ob:#7A5A12;--fl:#FFFFFF;--li:#EAE5DB;--n:#FFFDF8;--nl:#EEEAE1;--s:#45505F;--rh:#0C1826";
 const DUNKEL = "--g:#141922;--k:#171A20;--t:#E4EAF2;--t2:#F1ECE2;--l:#9AA4B2;--o:#D4BC85;--og:#D4BC85;--ob:#E0C27A;--fl:#1B222D;--li:#28323F;--n:#1F232B;--nl:#282D37;--s:#A4AFBE;--rh:#28323F";
-export const BILD_CSS = `.masb{${HELL};--m:1;min-height:100vh;box-sizing:border-box;background:var(--g);color:var(--t);font:400 calc(15px*var(--m))/1.45 var(--jf);-webkit-font-smoothing:antialiased}
+export const BILD_CSS = `.masb{${HELL};--m:1;min-height:100vh;min-height:100dvh;box-sizing:border-box;background:var(--g);color:var(--t);font:400 calc(15px*var(--m))/1.45 var(--jf);-webkit-font-smoothing:antialiased}
 .masb.dunkel{${DUNKEL}}
 .masb *{box-sizing:border-box}.masb svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
 .masb-k{display:flex;align-items:center;gap:12px;padding:max(16px,env(safe-area-inset-top,0px)) 16px 4px;background:var(--k)}
