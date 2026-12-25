@@ -8,7 +8,7 @@ Calculé sur le train 47 : 7 844 fichiers, 7 608 ouverts par l'app, **236 ouvert
 |---|---|---|
 | dispoteam/TeamPushHinweis, todo/TeamAufgaben | FONCTIONS-1 | |
 | tagesbericht/KommAutopilotKarte | Z1 | branché : Leitwerk › Entscheidungen & Abläufe, sous « Das Netz arbeitet selbst » (2ed8dfa9190, image bilder-revenir-1225/z1-kommunikation-karte.jpg) |
-| v2 : rechnungen/RechnungenEcht, repli22/Repli22Echt, tausch/TauschEcht | JUMEAU-3 | |
+| v2 : rechnungen/RechnungenEcht, repli22/Repli22Echt, tausch/TauschEcht | JUMEAU-3 | Images dans planspiel-direkt-1223/prets/bilder-JUMEAU-3. **RechnungenEcht : ses contrôles sont branchés** dans la ville, maison Finanzen : payée deux fois, autre montant reçu, annulée mais payée → « Zahlung prüfen » (app 2d26a7b2352, page df6740e1a3b, images l58). **TauschEcht : remplacé** par la maison Anträge, « Genehmigt, aber der Plan zeigt noch die alte Einteilung » (image l59). **Repli22Echt : remplacé** : horloge du serveur arrêtée → Lage › Zugänge und Server, pour l'Administrator (images l60, réponse du serveur simulée au banc) ; véhicule ou lit donné deux fois → la base refuse l'enregistrement (essayé au banc) ; véhicule supprimé → l'affectation part avec lui ; dossier incomplet → deuxième véhicule seulement avec un Grund, lit manquant dans Unterkunft (ces deux derniers lus dans le code, pas en image) |
 | ma-design : MaKopf, MaLage, MaWeitereSchichten ; maHeute/TabBadges | MA-TELEFON |  TabBadges : branché (par maHeute/cablage.js). MaKopf : remplacé par MaKopfTor (image). MaLage : remplacé par DeineLage, de nouveau visible (5799bb5b081, image). MaWeitereSchichten : remplacé par WeitereSchichten, branché dans Heute ; pas encore vu en image (il faut une personne à deux Schichten) |
 | wilyPlattform1224/SmartKarte | S1 | |
 | schale : Mobbar, SchirmKopf, SeitenGruppe ; legacy/bueroTor | COORD (anciennes têtes et menu ; la construction) | rien : remplacés |
@@ -251,3 +251,47 @@ src/styles/wochenplanPremium.js
 - `tagesbericht/kommAutopilot.js` : **branché** avec la carte « Kommunikation » (2ed8dfa9190).
 - `tagesbericht/verteilungDienst.js` : remplacé. Il servait la carte « Verteilung übernehmen », retirée exprès le 13.12. (73e24ccd275, clé zwilling:alt_rueckbau_1213) ; seul un essai l'ouvre encore.
 - `audit/index.js` : porte de module, sans contenu à lui. Les écrans du Audit sont ouverts directement.
+
+## FONCTIONS-2 : src/lib, data, hooks, styles, legacy/nachApp (les 43 lus un par un, 25.12.)
+Aucun de ces fichiers n'est un écran.
+
+| Fichier | Ce que c'est |
+|---|---|
+| App.css, index.css | feuilles du modèle Vite de juillet, jamais montées ; remplacées par src/styles.js |
+| styles/kopfPremium, styles/wochenplanPremium | habillages du 05.11., plus importés ; remplacés par styles/refonte |
+| data/realtimeTabellen | ancien abonnement aux tables ; remplacé par lib/kanalstatus et les canaux d'aujourd'hui (vu dans le code, pas joué) |
+| data/schalterEtatCible, data/stammdatenParitaet | contrôles en lecture seule pour les essais et les scripts, pas pour l'app |
+| hooks/useAppStilDatei1223, useAppStilKritisch1221, lib/appStilLaden1223, legacy/nachApp, lib/depotTuer1225, lib/ohneNetz, lib/xlsxZellen | **branchés à la construction** (scripts/lib les met à la place d'un autre fichier) ; l'inventaire ne le voit pas |
+| lib/dispo/kw41Loeschplan, wocheLeeren, wocheUmschluesseln ; lib/reparatur/r1 à r8 ; lib/planung/notizenWochenwechsel, personenIdentitaet ; lib/ketten/veraltet | **calcul des outils de réparation** lancés à la main (scripts/dispo, scripts/reparatur, scripts/qcm) ; un bouton dans l'app serait dangereux |
+| lib/eingabePorten | essai qui lit le code (aucune saisie ne crie lettre par lettre) |
+| lib/bugs947/seedAusgabe | contenu de l'ancien export HTML, l'export n'existe plus dans l'app |
+| lib/demo/maquetteB1.demodata | données inventées d'une maquette |
+| lib/kaskadeNachholen | vidé exprès le 06.11. (incident) ; remplacé par « Löschung unterbrochen – prüfen » |
+| lib/maKennungen | SAP et Share-ID du Mitarbeiter ; remplacé par la carte de la Schicht (MaSchichtInfo), qui lit le plan |
+| lib/dokument/impakt, lib/dokument/messung | 30, 60, 90 jours ; remplacés par « Nachweise, die vor einer geplanten Schicht ablaufen » et zwillingRegler/etape5/impakt |
+| lib/zwilling/verdrahtung | enveloppe de verdrahtungKern, que les écrans lisent directement |
+| lib/pflichten/index | porte d'entrée du registre ; les écrans importent ses fichiers directement |
+| lib/huelle | dit si l'app tourne dans une enveloppe iOS ; pas encore d'enveloppe |
+| lib/assistent/wissen/fragen/katalogListe1224, lib/assistent/ohrSaetze1224 | listes pour les modèles de S5 et de l'oreille (essais et entraînement) |
+| lib/aufbewahrung | durées de conservation, **sans écran** : jamais branché |
+| lib/planMitteilung | « Plan senden » remplace le message d'avant non lu au lieu d'empiler ; préparé le 06.11., annulé par le coordinateur le même mois (2af9051c6c6) |
+| lib/stimme/lauteLager | la voix de Wily sans réseau, **jamais branché** : hors réseau, c'est la voix du téléphone qui parle |
+
+### planspiel1215 (20) et planspielFassung (6), JUMEAU-2, 25.12.
+| Fichier | Verdict |
+|---|---|
+| plan1222/stunde/organisation | **branché et joué** : la ville dit où les heures se perdent, par Abteilung, avec un bouton vers les cas ouverts. App f811519dc51, page c6822f1a630. Images `prets/bilder-JUMEAU-2/wo-chefin-*` (1440 et 390) |
+| plan1222/simkern/regler | remplacé par `direkt/teile/einst_wirkung` (l'effet d'un réglage, dans « Einstellen » de la ville) ; image à faire avec REGLER n° 2 |
+| host/pupitre/lesenPur | remplacé par `host/pupitre/stopp`, ouvert par la Steuerung et par le Stopp de la ville ; image à faire |
+| lesen/quellenStand | remplacé par `direkt/teile/quellen` et `direkt/nichtGelesen` (ce qui n'est pas lu, avec son motif) ; image à faire |
+| einstellen/einfach1222/index | une porte de renvoi : les écrans ouvrent directement `OrtHier` et `montage` |
+| dinge/index, heute/index, regler/teil, ville-passation/tor | portes de renvoi vides ou d'une ligne : l'app ouvre directement les fichiers derrière |
+| inventar/bauen, heute/pruefen, les trois ville-module-*/inventar | outils : lancés par des scripts, pas un écran |
+| les cinq `_probe`, `einfach1222/_welt` | données inventées des essais |
+| direkt/autopilotWache | **à l'écran** : la page de la ville est bâtie avec lui (`seite/autopilot-wache.js`) |
+| direkt/kern/lesen-seite | bâti dans le calcul de la page (`kern.js`) |
+| direkt/kern/eingang | même chose pour la page |
+| direkt/arbeiter/keinSchirm, keinVorbereiten | remplaçants posés à la construction du moteur |
+| direkt/pruefung/gleicheZahl | outil de contrôle : le même chiffre partout |
+
+MANQUE : les trois images des « remplacé par ».
