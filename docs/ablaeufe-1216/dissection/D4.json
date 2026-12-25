@@ -12889,7 +12889,7 @@
    "id": "assistent.relaisSenden",
    "titre_de": "Frage an den zuständigen Profil weitergeben (Relais)",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:762",
+    "src/modules/assistent/components/AssistentFrage.jsx:766",
     "src/modules/assistent/components/AssistentFrage.jsx:766",
     "src/modules/smart/relaisRepository.js:42"
    ],

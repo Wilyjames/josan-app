@@ -46718,8 +46718,8 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.relaisSenden",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:762",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:762",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:766",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:766",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
       "art": "klick"
