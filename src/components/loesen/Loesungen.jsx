@@ -91,6 +91,8 @@ export default function Loesungen({ ursache, dinge: roh, tueren = TUEREN, ...res
   const wer = tueren.werJetzt(), dinge = dingeRein(roh);
   return <Stelle key={`${ursache}|${JSON.stringify(dinge)}`} wer={wer} ursache={ursache} alle={dinge} tueren={tueren} {...rest} />;   // andere Sachen, andere Stelle : kein offenes Feld wandert mit
 }
+/** « N-003 » bleibt in einer Zeile. */
+const ganzeNummern = (t) => String(t).replace(/\b(\p{Lu}{1,4})-(?=\d)/gu, "$1\u2011");
 const schritteDa = (b) => !!b && b.stand !== "liest" && Array.isArray(b.schritte) && b.schritte.length > 1;
 function Stelle({ wer, ursache, alle: roh, onErledigt, klein = false, kleid = "loes-z", ganz = false, sonst = null, neben = null, druecken = "", einzeln = false, wirkungen = null, tueren }) {
   const [dinge] = useState(roh), ort = schluessel(ursache, dinge, wer);
@@ -130,8 +132,8 @@ function Stelle({ wer, ursache, alle: roh, onErledigt, klein = false, kleid = "l
     const rest = fertig.nicht.length ? dinge.filter((d) => fertig.nicht.some(([id]) => id === d.id)) : [], namen = [...new Set(fertig.namen || [])].filter((n) => !String(fertig.text).includes(n)), mehr = schritteDa(beweis);
     return (
       <div className="loes-ganz" data-anker="loesen">
-        <div className="loes fertig" role="status" data-loesen="fertig"><i aria-hidden="true" /><p><b>{fertig.text}</b>{beweis ? <Beweis b={beweis} neu={() => beweisNeu(ort)} /> : null}{namen.length || mehr ? <button type="button" className="loes-link" aria-expanded={werAuf} onClick={() => setWerAuf(!werAuf)}>{tt(mehr ? "Einzelheiten" : "Wer?")}</button> : null}
-          {fertig.zurueck ? <button type="button" className="loes-link" data-loesen="zurueck" disabled={!!laeuft} aria-busy={laeuft === "zurueck" || undefined} onClick={zurueck}>{tt("Rückgängig")}</button> : null}{namen.length && werAuf ? <small>{namen.join(", ")}</small> : null}{fertig.hinweis ? <small data-loesen="hinweis">{fertig.hinweis}</small> : null}</p>{mehr && werAuf ? <Schritte b={beweis} /> : null}</div>
+        <div className="loes fertig" role="status" data-loesen="fertig"><i aria-hidden="true" /><p><b>{ganzeNummern(fertig.text)}</b>{beweis ? <Beweis b={beweis} neu={() => beweisNeu(ort)} /> : null}<span className="loes-links">{namen.length || mehr ? <button type="button" className="loes-link" aria-expanded={werAuf} onClick={() => setWerAuf(!werAuf)}>{tt(mehr ? "Einzelheiten" : "Wer?")}</button> : null}
+          {fertig.zurueck ? <button type="button" className="loes-link" data-loesen="zurueck" disabled={!!laeuft} aria-busy={laeuft === "zurueck" || undefined} onClick={zurueck}>{tt("Rückgängig")}</button> : null}</span>{namen.length && werAuf ? <small>{namen.join(", ")}</small> : null}{fertig.hinweis ? <small data-loesen="hinweis">{fertig.hinweis}</small> : null}</p>{mehr && werAuf ? <Schritte b={beweis} /> : null}</div>
         {satz ? <p className={satz.nein ? "loes-w nein" : "loes-w"} role="status">{satz.text}</p> : null}
         {rest.length ? <div className="loes" data-loesen="rest"><p className="loes-w loes-bilanz">{bilanz(fertig).satz}</p><Offen nicht={fertig.nicht} dinge={dinge} /></div> : null}
         {rest.length && rest.length < dinge.length && !klein ? <Loesungen ursache={ursache} dinge={rest} onErledigt={onErledigt} tueren={tueren} /> : null}
@@ -147,8 +149,8 @@ function Stelle({ wer, ursache, alle: roh, onErledigt, klein = false, kleid = "l
     <div className="loes" data-anker="loesen" data-ursache={ursache} data-einzeln={einzeln ? "" : undefined} data-beweis={wieder ? "offen" : undefined}>
       {wieder ? <p className="loes-w nein" role="status"><b>{beweis.satz}</b></p> : null}
       {wo && !wieder ? <p className="loes-w loes-wo" role="status" data-loesen="wo">{wo}</p> : null}
-      {einzeln && !vorn ? <p className="loes-wirkung">{(wirkungen && wirkungen[haupt.id]) || haupt.wirkung}</p> : null}
-      <div className="loes-haupt">{vorn ? neben : null}{taste(haupt, klein ? kleid : vorn ? "loes-weg" : "loes-ja")}{sicht.map((k) => taste(k, "loes-weg"))}{sicht.length < andere.length ? <button type="button" className="loes-weg" data-loesen="mehr" aria-expanded="false" onClick={() => setAlle(true)}>{tt(einzeln ? "Andere Lösung" : "Mehr")}</button> : null}{vorn ? null : neben}</div>
+      {einzeln && !vorn && !auf ? <p className="loes-wirkung">{(wirkungen && wirkungen[haupt.id]) || haupt.wirkung}</p> : null}
+      {einzeln && auf ? null : <div className="loes-haupt">{vorn ? neben : null}{taste(haupt, klein ? kleid : vorn ? "loes-weg" : "loes-ja")}{sicht.map((k) => taste(k, "loes-weg"))}{sicht.length < andere.length ? <button type="button" className="loes-weg" data-loesen="mehr" aria-expanded="false" onClick={() => setAlle(true)}>{tt(einzeln ? "Andere Lösung" : "Mehr")}</button> : null}{vorn ? null : neben}</div>}
       {auf ? <Eingabe key={auf.id} k={auf} ursache={ursache} dinge={dinge} tueren={tueren} laeuft={!!laeuft} los={los} zu={() => setAuf(null)} /> : klein || vorn || satz ? null : dossierAn() ? <DossierStand ursache={ursache} dinge={dinge} wer={wer} nach={gerechnet} neu={() => setRunde((n) => n + 1)} wirkung={haupt.wirkung} ohneWirkung={einzeln} /> : einzeln ? null : <p className="loes-w">{haupt.wirkung}</p>}
       {satz ? <p className={satz.nein ? "loes-w nein" : "loes-w"} role="status">{satz.text}</p> : null}
       {satz && satz.nicht.length ? <Offen nicht={satz.nicht} dinge={dinge} /> : null}
