@@ -7,7 +7,8 @@
 import { maPlanbar, dokumentPruefung, istVoraussetzung, tageBis } from "../verwaltung/logic.js";
 import { schulungSchichtKonflikte, schulungZeitraum } from "../verwaltung/schulungPose.js";
 import { funktionsCode, funktionsLabel } from "../../lib/funktionen.js";
-import { gleicherName } from "../../lib/format.js";
+import { gleicherName, euro } from "../../lib/format.js";
+import { monthLabel } from "../../lib/dates.js";
 
 const L = (x) => (Array.isArray(x) ? x.filter(Boolean) : []), txt = (x) => String(x == null ? "" : x).trim();
 const viele = (n, eins, mehr) => `${n} ${n === 1 ? eins : mehr}`;
@@ -47,7 +48,7 @@ export function dokumentSicht(S, { was, dokument = {}, maId = "", heute }) {
   const schichten = schichtenVon(S.einsaetze, S.leute, heute, [id]), V = vergleich({ vorher: S, nachher: { ...S, maDokumente: docs }, schichten, typId });
   if (V.zu.length || V.ohne.length) {
     const l = V.zu.length ? V.zu : V.ohne, erst = zeile(l[0]);
-    return sicht({ zahl: viele(l.length, "Schicht", "Schichten"), was: V.zu.length ? `${l.length === 1 ? "ist" : "sind"} für ${name} dann gesperrt, zuerst ${ohnePunkt(erst)}` : `macht ${name} dann ohne gültigen Nachweis, zuerst ${ohnePunkt(erst)}. Die Sperre dafür ist aus, die Planung bleibt`,
+    return sicht({ zahl: viele(l.length, "Schicht", "Schichten"), was: V.zu.length ? `${l.length === 1 ? "ist" : "sind"} für ${name} dann gesperrt, zuerst ${ohnePunkt(erst)}` : `von ${name} ${l.length === 1 ? "läuft" : "laufen"} dann ohne gültigen Nachweis, zuerst ${ohnePunkt(erst)}. Die Sperre dafür ist aus, die Planung bleibt`,
       loesung: { da: true, satz: "Beste Lösung: den neuen Nachweis gleich anfordern." }, teile: teile(l), loesen: stueck(id, typId, name) });
   }
   if (V.auf.length) return ruhig(`Damit ${V.auf.length === 1 ? "ist" : "sind"} ${viele(V.auf.length, "Schicht", "Schichten")} von ${name} wieder erlaubt, zuerst ${ohnePunkt(zeile(V.auf[0]))}.`);
@@ -80,8 +81,8 @@ export function schulungSicht(S, { schulung, heute, weit = 60 }) {
   const name = txt((sd.mitarbeiter.find((m) => txt(m.id) === maId) || {}).name); if (!l.length) return z.bis < heute ? null : ruhig(maId ? `In dieser Zeit hat ${name || "die Person"} noch keine Schicht. An diesen Tagen ist sie dann nicht planbar.` : "In dieser Zeit ist noch keine Schicht geplant.");
   const lang = Math.round((Date.parse(z.bis) - Date.parse(z.von)) / 864e5), andere = L(S.schulungen).filter((s) => !s.deletedAt && s.id !== schulung.id && (!txt(s.mitarbeiterId) || !maId || txt(s.mitarbeiterId) === maId)).map(schulungZeitraum).filter(Boolean), weg = L(S.abwesend).filter((a) => maId && txt(a.maId) === maId), frei = L(S.feiertage);
   let neu = null; for (let i = 1; i <= weit && maId; i++) { const von = plus(z.von, i), bis = plus(von, lang), wt = new Date(`${von}T12:00:00Z`).getUTCDay(), we = new Date(`${bis}T12:00:00Z`).getUTCDay(); if (von < heute || (lang < 5 && (wt === 0 || wt === 6 || we === 0 || we === 6 || we < wt))) continue; if ([...andere, ...weg].some((x) => x.von <= bis && (x.bis || x.von) >= von) || frei.some((d) => d >= von && d <= bis) || stoert(von, bis).length) continue; neu = { von, bis }; break; }
-  const leute = [...new Set(l.map((k) => k.name))], wann = neu && (neu.von === neu.bis ? ohnePunkt(tagWort(neu.von)) : `${tagWort(neu.von)} bis ${ohnePunkt(tagWort(neu.bis))}`);
-  return sicht({ zahl: viele(l.length, "Schicht", "Schichten"), was: `${l.length === 1 ? "liegt" : "liegen"} in dieser Zeit${maId ? "" : ` bei ${viele(leute.length, "Person", "Personen")}`}, zuerst ${maId ? "" : `${l[0].name} am `}${ohnePunkt(zeile(l[0]))}`, loesung: neu ? { da: true, satz: `Beste Lösung: ${wann}, da ist noch nichts geplant.` } : { da: false, satz: maId ? "In den nächsten Wochen ist kein freier Zeitraum gefunden. Die Schichten brauchen dann Ersatz." : "Diese Schichten brauchen dann Ersatz, oder die Schulung einen anderen Tag." }, teile: teile(l, !maId), ...(neu ? { neu, knopf: `Auf ${neu.von === neu.bis ? wann : tagWort(neu.von)} legen` } : {}) });
+  const leute = [...new Set(l.map((k) => k.name))], wann = neu && (neu.von === neu.bis ? tagWort(neu.von) : `${tagWort(neu.von)} bis ${tagWort(neu.bis)}`);
+  return sicht({ zahl: viele(l.length, "Schicht", "Schichten"), was: `${l.length === 1 ? "liegt" : "liegen"} in dieser Zeit${maId ? "" : ` bei ${viele(leute.length, "Person", "Personen")}`}, zuerst ${maId ? "" : `${l[0].name} am `}${ohnePunkt(zeile(l[0]))}`, loesung: neu ? { da: true, satz: `Beste Lösung: ${wann}, da ist noch nichts geplant.` } : { da: false, satz: maId ? "In den nächsten Wochen ist kein freier Zeitraum gefunden. Die Schichten brauchen dann Ersatz." : "Diese Schichten brauchen dann Ersatz, oder die Schulung einen anderen Tag." }, teile: teile(l, !maId), ...(neu ? { neu, knopf: `Auf ${tagWort(neu.von)} legen` } : {}) });
 }
 /** Eine Schulung geht weg. */
 export function schulungWegSicht(S, { schulung, heute }) {
@@ -89,4 +90,23 @@ export function schulungWegSicht(S, { schulung, heute }) {
   const tage = z.von === z.bis ? `am ${ohnePunkt(tagWort(z.von))}` : `vom ${tagWort(z.von)} bis ${ohnePunkt(tagWort(z.bis))}`; return ruhig(`${name || "Das Team"} bekommt die Absage und ist ${tage} wieder planbar.${geld}`);
 }
 
+/** Urlaubskonto von Hand : der Rest danach. `vorher`, `nachher` : Rest in Tagen, wie die Tabelle ihn rechnet ; null = nicht gerechnet. */
+export function urlaubSicht(S, { name, vorher, nachher }) {
+  if (nachher == null) return null; const z = (x) => (Math.round(+x * 100) / 100).toLocaleString("de-DE"), wer = txt(name) || "Die Person"; if (vorher != null && z(vorher) === z(nachher)) return ruhig(`Der Rest von ${wer} bleibt bei ${z(nachher)} Tagen.`);
+  return nachher < 0 ? sicht({ zahl: `${z(-nachher)} ${-nachher === 1 ? "Tag" : "Tage"}`, was: `hat ${wer} dann zu viel genommen`, loesung: { da: false, satz: "Bitte Anspruch und Genommen prüfen." } }) : ruhig(`${wer} hat dann noch ${z(nachher)} Tage Rest${vorher == null ? "" : `, heute sind es ${z(vorher)}`}.`);
+}
+/** Schutzkleidung : der Bestand danach. `weg` : der Artikel geht aus der Liste ; `offen` : bestellte Stück, die noch kommen. */
+export function psaSicht(S, { name, bestand = 0, menge = 0, mindest = null, offen = 0, weg = false, storno = false }) {
+  const b = +bestand || 0, m = +menge || 0, was = txt(name) || "Der Artikel";
+  if (weg) return ruhig(`${b ? `${b} Stück` : "Kein Stück"} ${was} ${b === 1 || !b ? "zählt" : "zählen"} dann nicht mehr im Bestand.${offen > 0 ? ` ${offen} bestellte Stück sind noch unterwegs.` : ""}`);
+  const neu = Math.max(0, b + m); if (mindest != null && +mindest > 0 && neu < +mindest) return sicht({ zahl: `${neu} Stück`, was: `${was} ${neu === 1 ? "bleibt" : "bleiben"} dann, das Minimum ist ${+mindest}`, loesung: storno ? { da: true, satz: "Beste Lösung: die Bestellung behalten oder gleich neu bestellen." } : { da: true, satz: `Beste Lösung: ${+mindest - neu} Stück nachbestellen.` } });
+  return ruhig(`${was}: danach ${neu} Stück im Bestand, heute ${b}.`);
+}
+/** Eine Kostenposition geht weg. */
+export function kostenSicht(S, { betrag, datum }) {
+  const b = Number(betrag); if (!(b > 0)) return ruhig("Die Kosten in der Statistik ändern sich nicht."); const d = txt(datum); return ruhig(`${euro(b)} fehlen dann in den Kosten${/^\d{4}-\d{2}/.test(d) ? ` für ${monthLabel(d.slice(0, 7))}` : ""}. Holst du die Position zurück, zählen sie wieder.`);
+}
+
+/** Aus dem Schirm selbst, ohne Lesen. */
+export const BUERO_SOFORT = Object.freeze({ urlaub: urlaubSicht, psa: psaSicht, kosten: kostenSicht });
 export const BUERO = Object.freeze({ dokument: dokumentSicht, typ: typSicht, funktion: funktionSicht, schulung: schulungSicht, schulung_weg: schulungWegSicht });

@@ -38,7 +38,7 @@ const CSS = `.zfg{flex:1 1 100%;grid-column:1 / -1;width:100%;box-sizing:border-
 .zfg-zahl{flex:none;font-size:var(--fs-xl);font-weight:750;line-height:1.2;font-variant-numeric:tabular-nums;color:var(--tinte)}
 .zfg-was{flex:1 1 14rem;min-width:0;font-size:var(--fs-md);line-height:1.4;color:var(--tx-body)}
 .zfg-was b{font-weight:650;color:var(--tinte)}
-.zfg-tun{display:flex;flex-wrap:wrap;gap:8px}
+.zfg-tun{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.frage-det .zfg{white-space:normal;margin-top:12px}.frage-det .zfg-zahl{font-size:var(--fs-lg)}
 .zfg-tun button{min-height:36px;margin:0;justify-content:center;white-space:nowrap}
 .zfg-hinweis{flex:1 1 100%;margin:0;font-size:var(--fs-md);font-weight:600;color:var(--st-gefahr,inherit)}
 .zfg[data-art=ruhig]:has(.zfg-tun){flex-wrap:wrap}.zfg[data-art=ruhig]:has(.zfg-tun)>span{flex:1 1 16rem;min-width:0}

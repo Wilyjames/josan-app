@@ -11,9 +11,9 @@ export async function lohnStand(profil, monat = null) {
 export const lohnStandVergessen = () => { gemerkt = null; };
 const naechster = (m) => { const [j, x] = m.split("-").map(Number); return x === 12 ? `${j + 1}-01` : `${j}-${String(x + 1).padStart(2, "0")}`; };
 /** Der neue Satz oder die neue Regel in echt gerechnet, vom Monat seines Tages an bis zum Lohn-Monat (höchstens vier). */
-export async function satzLaeufe(D, { kondition = null, regel = null, ab = "" }) {
+export async function satzLaeufe(D, { kondition = null, regel = null, konfig = null, azk = null, ab = "" }) {
   if (!D || !D.probe) return null; let m = /^\d{4}-\d{2}/.test(ab) ? ab.slice(0, 7) : D.monat; if (kondition) { const { konditionFehler } = await import("../lohn/konditionen.js"); if (konditionFehler(kondition)) return null; }
   const monate = [m]; while (m < D.monat && monate.length < 24) { m = naechster(m); monate.push(m); } const aus = [], neu = kondition ? [...(D.konditionen || []).filter((k) => !(k && !k.zurueckgenommen && k.mitarbeiterId === kondition.mitarbeiterId && k.art === kondition.art && k.schluessel === kondition.schluessel && k.gueltigAb === kondition.gueltigAb)), { ...kondition, id: "probe" }] : null;
-  const zu = (x) => !!(D.abschluss && D.abschluss[x] && D.abschluss[x].status === "geschlossen"); for (const x of monate.filter((y) => !zu(y)).slice(-4)) aus.push({ monat: x, ...(await D.probe({ monat: x, konditionen: neu, regel })) });
+  const zu = (x) => !!(D.abschluss && D.abschluss[x] && D.abschluss[x].status === "geschlossen"); for (const x of monate.filter((y) => !zu(y)).slice(-4)) aus.push({ monat: x, ...(await D.probe({ monat: x, konditionen: neu, regel, konfig, azk })) });
   return aus;
 }

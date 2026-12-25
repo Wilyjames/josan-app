@@ -93,7 +93,7 @@ export default function Bestaetigen({
         <div className="frage-b">
           {text && <p className="frage-t">{text}</p>}
           {details && (
-            <div className="hint frage-det">{details}</div>
+            <div className="hint frage-det">{typeof details === "function" ? details(onAbbrechen) : details}</div>
           )}
           {geheimnis && (
             <div className="frage-blk">

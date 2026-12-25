@@ -15,7 +15,7 @@ const zeile = (rows, { maId, name }) => L(rows).find((A) => txt(maId) && txt(A.m
 /** Ein Lohn wird frei. `frei` : schon frei, ohne diesen ; `alle` : Löhne des Monats. */
 export function freigabeSicht({ frei, alle, monat }) {
   const n = +frei + 1, rest = +alle - n; if (!(alle > 0) || rest < 0) return null;
-  return ruhig(rest ? `Danach sind ${n} von ${loehne(+alle)} im ${mon(monat)} frei. ${rest === 1 ? "Einer fehlt" : `${rest} fehlen`} dann noch für die DATEV-Datei.` : `Damit sind alle ${loehne(+alle)} im ${mon(monat)} frei. Als Nächstes kommen die DATEV-Datei und der Abschluss.`);
+  return ruhig(rest ? `Danach ${n === 1 ? "ist" : "sind"} ${n} von ${+alle} Löhnen im ${mon(monat)} frei. ${rest === 1 ? "Einer fehlt" : `${rest} fehlen`} dann noch für die DATEV-Datei.` : `Damit sind alle ${loehne(+alle)} im ${mon(monat)} frei. Als Nächstes kommen die DATEV-Datei und der Abschluss.`);
 }
 /** Eine oder mehrere Freigaben gehen zurück. `frei` : heute frei. */
 export function ruecknahmeSicht({ namen = [], frei, alle, monat }) {
@@ -49,6 +49,16 @@ export function bueroWegSicht({ name, stunden, summe, soll = null, fix = false, 
   if (summe == null) return null; const rest = Math.max(0, r2(+summe - +stunden));
   return ruhig(`${txt(name) || "Die Person"} hat dann im ${mon(monat)} noch ${std(rest)}${+soll > 0 ? ` von ${std(soll)}` : ""} im Büro.${fix ? " Das Fixgehalt bleibt gleich." : ""}`);
 }
+/** Büro-Stunden kommen dazu. */
+export function bueroNeuSicht({ name, stunden, summe, soll = null, fix = false, monat }) {
+  if (summe == null || !(+stunden > 0)) return null; const neu = r2(+summe + +stunden), ueber = +soll > 0 ? r2(neu - +soll) : 0;
+  return ruhig(`${txt(name) || "Die Person"} hat dann im ${mon(monat)} ${std(neu)}${+soll > 0 ? ` von ${std(soll)}` : ""} im Büro.${ueber > 0 ? ` Das sind ${std(ueber)} mehr als vereinbart.` : ""}${fix ? " Das Fixgehalt bleibt gleich." : ""}`);
+}
+/** Büro-Kondition : Fixgehalt oder Stundenlohn, ab dem gezeigten Monat. */
+export function bueroKonditionSicht({ name, monat, vorher = {}, nachher = {} }) {
+  const fix = (k) => (k && k.modus && k.modus !== "stunden" && +k.fixgehalt > 0 ? r2(k.fixgehalt) : 0), a = fix(vorher), b = fix(nachher), wer = txt(name) || "Die Person"; if (a === b) return null;
+  return ruhig(b ? `${wer} bekommt ab ${mon(monat)} ${euro(b)} fest im Monat${a ? `, heute sind es ${euro(a)}` : " statt Stundenlohn"}.` : `${wer} bekommt ab ${mon(monat)} Stundenlohn, das Fixgehalt von ${euro(a)} fällt weg.`);
+}
 /** Büro-Monat zu oder wieder auf. */
 export function bueroMonatSicht({ stunden, personen, monat, auf = false }) {
   if (!(personen > 0)) return null; const wer = `${std(stunden)} von ${personen} ${personen === 1 ? "Person" : "Personen"} im ${mon(monat)}`;
@@ -62,7 +72,7 @@ export function auszahlungSicht(D, { maId = "", name = "", betrag, monat = "", t
   const A = zeile(D.res.rows, { maId, name }), wer = txt(name) || (A && A.name) || "Die Person"; if (!A) return b > 0 ? sicht({ zahl: euro(b), was: `gehen ab, aber ${wer} hat im ${mon(D.monat)} keinen Lohn`, loesung: { da: true, satz: "Beste Lösung: erst abziehen, wenn wieder ein Lohn da ist." } }) : null;
   if (D.istFrei && D.istFrei(A)) return ruhig(`Der Lohn von ${wer} für ${mon(D.monat)} ist schon frei und bleibt bei ${euro(A.auszahlung)}. Der Betrag kommt in den nächsten offenen Monat.`);
   const vorher = r2(A.auszahlung), nachher = r2(vorher - b); if (nachher >= 0) return ruhig(`${wer} bekommt für ${mon(D.monat)} dann ${euro(nachher)} statt ${euro(vorher)} ausgezahlt.`);
-  const geht = Math.max(0, vorher); return sicht({ zahl: euro(r2(b - geht)), was: `fehlen dafür: ${wer} bekommt für ${mon(D.monat)} nur ${euro(geht)}`, loesung: geht > 0 ? { da: true, satz: `Beste Lösung: jetzt ${euro(geht)} abziehen, der Rest bleibt offen.` } : { da: true, satz: "Beste Lösung: warten, bis wieder Lohn da ist." }, ...(geht > 0 && teilbar ? { neu: { betrag: geht }, knopf: `Nur ${euro(geht)} abziehen` } : {}) });
+  const geht = Math.max(0, vorher); return sicht({ zahl: euro(r2(b - geht)), was: `fehlen dafür: ${wer} bekommt für ${mon(D.monat)} ${geht > 0 ? `nur ${euro(geht)}` : "noch nichts"}`, loesung: geht > 0 ? { da: true, satz: `Beste Lösung: jetzt ${euro(geht)} abziehen, der Rest bleibt offen.` } : { da: true, satz: "Beste Lösung: warten, bis wieder Lohn da ist." }, ...(geht > 0 && teilbar ? { neu: { betrag: geht }, knopf: `Nur ${euro(geht)} abziehen` } : {}) });
 }
 /** Ein Satz oder eine Regel ändert sich : der Lohn vorher und nachher, je Monat gerechnet. `laeufe` : [{ monat, vorher, nachher }]. */
 export function satzSicht(laeufe, { ab = "", nurZukunft = false } = {}) {
@@ -74,4 +84,4 @@ export function satzSicht(laeufe, { ab = "", nurZukunft = false } = {}) {
 }
 
 /** Aus dem Schirm selbst, sofort. */
-export const SOFORT = Object.freeze({ freigabe: freigabeSicht, ruecknahme: ruecknahmeSicht, datev: datevSicht, klaerung: klaerungSicht, kuerzung: kuerzungSicht, azk: azkSicht, buero_weg: bueroWegSicht, buero_monat: bueroMonatSicht });
+export const SOFORT = Object.freeze({ freigabe: freigabeSicht, ruecknahme: ruecknahmeSicht, datev: datevSicht, klaerung: klaerungSicht, kuerzung: kuerzungSicht, azk: azkSicht, buero_weg: bueroWegSicht, buero_neu: bueroNeuSicht, buero_kondition: bueroKonditionSicht, buero_monat: bueroMonatSicht });

@@ -497,6 +497,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
     } catch (err) { toast && toast(err.message, "err"); }
   };
 
+  const kondVon = (maId) => konfigImMonat(bkonfig, monat)[maId] || {}, nameVon = (maId) => ((sd.mitarbeiter || []).find((x) => x.id === maId) || {}).name || "";
   const kWahl = (maId) => {
     const k = konfigImMonat(bkonfig, monat)[maId] || {};   // P7-LOHN : AN, la condition du mois affiché
     setKForm({ maId, modus: k.modus || "stunden",
@@ -587,6 +588,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                 <label className="f2">{tt("Zahlungskonditionen / Notiz")}
                   <input className="inp" value={kForm.notiz} onChange={(e) => setKForm({ ...kForm, notiz: e.target.value })} /></label>
                 <div className="fakt">
+                  {kForm.maId && <FolgenLohnTor geste="buero_kondition" daten={{ name: nameVon(kForm.maId), monat, vorher: kondVon(kForm.maId), nachher: kForm }} />}
                   <button data-anker="lohn-buero-konditionen" className="btn-mini" onClick={konditionSpeichern}>{tt("Speichern")}</button>
                   {/* 24.09.2026 (VT2609, BE|lohn|lohn-buero-konditionen) — ne se
                       rend que si une condition existe déjà pour cet homme : la
@@ -660,6 +662,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                   <input className="inp" value={form.notiz}
                     onChange={(e) => setForm({ ...form, notiz: e.target.value })} /></label>
                 <div className="fakt">
+                  {form.maId && +form.stunden > 0 && <FolgenLohnTor geste="buero_neu" daten={{ name: nameVon(form.maId), monat: String(form.datum || monat).slice(0, 7), stunden: form.stunden, summe: String(form.datum || "").slice(0, 7) === monat ? eintraege.filter((x) => x.maId === form.maId).reduce((s, x) => s + (+x.stunden || 0), 0) : null, soll: kondVon(form.maId).stundenMonat || null, fix: +kondVon(form.maId).fixgehalt > 0 }} />}
                   <button data-anker="lohn-buero-eintragen" className="btn-prim" style={{ width: "auto" }} onClick={speichern}>{tt("Erfassen")}</button>
                 </div>
               </div>
@@ -754,7 +757,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                         const a = await frage({ gefahr: true,
                           titel: tt("Büro-Stunden in den Papierkorb legen?"),
                           text: `${berlinDatum(e.datum)} · ${fh(e.stunden)} h${m ? " · " + m.name : ""}`,
-                          details: <>{tt("Der Eintrag bleibt im Papierkorb und kann wiederhergestellt werden. Für den Lohn zählt er ab sofort nicht mehr.")}<FolgenLohnTor geste="buero_weg" daten={{ monat, name: m ? m.name : "", stunden: e.stunden, summe: eintraege.filter((x) => x.maId === e.maId).reduce((s, x) => s + (+x.stunden || 0), 0), soll: kWahl(e.maId).stundenMonat || null, fix: +kWahl(e.maId).fixgehalt > 0 }} /></>,
+                          details: <>{tt("Der Eintrag bleibt im Papierkorb und kann wiederhergestellt werden. Für den Lohn zählt er ab sofort nicht mehr.")}<FolgenLohnTor geste="buero_weg" daten={{ monat, name: m ? m.name : "", stunden: e.stunden, summe: eintraege.filter((x) => x.maId === e.maId).reduce((s, x) => s + (+x.stunden || 0), 0), soll: kondVon(e.maId).stundenMonat || null, fix: +kondVon(e.maId).fixgehalt > 0 }} /></>,
                           okLabel: tt("In den Papierkorb"),
                           eingabe: { label: tt("Grund (Pflicht)"), pflicht: true } });
                         if (!a || !a.ok) return;

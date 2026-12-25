@@ -349,11 +349,11 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
     const ja = await frage({
       titel: tt("Vom Lohn abziehen?"),
       text: `${a.name || a.maId || "—"} · ${euro(teil == null ? offenerRest(a) : teil)}`,
-      details: <>{[
+      details: (zu) => <>{[
         tt("Der Betrag wird beim Gehalt am 15. einbehalten. Der Mitarbeiter wird benachrichtigt."),
         teil == null ? "" : `${tt("Teilbetrag von")} ${euro(a.betrag)} — ${tt("der Rest bleibt offen.")}`,
         extra.aenderungsGrund ? `${tt("Grund der Abweichung")}: „${extra.aenderungsGrund}“` : "",
-      ].filter(Boolean).join("\n")}<FolgenLohnTor geste="auszahlung" drole={drole} daten={{ maId: a.mitarbeiterId || "", name: a.name || "", betrag: teil == null ? offenerRest(a) : teil, monat: a.abzugFaellig || abzugFaelligkeit(a.entschiedenAm || a.updatedAt || a.createdAt) || "" }} /></>,
+      ].filter(Boolean).join("\n")}<FolgenLohnTor geste="auszahlung" drole={drole} onBesser={(s) => { setTeilFuer(a.id); setTeilBetrag(String(s.neu.betrag)); setTeilGrund(""); zu(); }} daten={{ maId: a.mitarbeiterId || "", name: a.name || "", betrag: teil == null ? offenerRest(a) : teil, teilbar: teil == null, monat: a.abzugFaellig || abzugFaelligkeit(a.entschiedenAm || a.updatedAt || a.createdAt) || "" }} /></>,
       gefahr: true,
       okLabel: tt("Abziehen"),
     });

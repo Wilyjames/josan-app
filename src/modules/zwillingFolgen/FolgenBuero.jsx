@@ -7,16 +7,16 @@ import Loesungen from "../../components/loesen/Loesungen.jsx";
 import { imLeerlauf } from "../../lib/imLeerlauf.js";
 import { loestAllesAn } from "./schalter.js";
 import { FolgenZeile } from "./FolgenVorGeste.jsx";
-import { BUERO } from "./buero.js";
+import { BUERO, BUERO_SOFORT } from "./buero.js";
 
 export default function FolgenBuero({ geste, daten, onBesser = null, stand = null, tueren }) {
-  const k = JSON.stringify(daten || {}), [erg, setErg] = useState({ k: "", s: null }), [auf, setAuf] = useState(false), lauf = useRef(0);
+  const k = JSON.stringify(daten || {}), sofort = BUERO_SOFORT[geste], [erg, setErg] = useState({ k: "", s: null }), [auf, setAuf] = useState(false), lauf = useRef(0);
   useEffect(() => {
-    const nr = ++lauf.current; let lebt = true;
+    if (sofort) return undefined; const nr = ++lauf.current; let lebt = true;
     const halt = imLeerlauf(async () => { let s = null; try { const S = await (stand || (await import("./bueroLesen.js")).bueroStand)(); s = S ? BUERO[geste](S, { heute: S.heute, ...JSON.parse(k) }) : null; } catch (e) { console.warn("[folgen] nicht gerechnet", e && e.message); } if (lebt && nr === lauf.current) setErg({ k, s }); }, 600);
     return () => { lebt = false; if (typeof halt === "function") halt(); };
-  }, [geste, k, stand]);
-  const s = erg.k === k ? erg.s : null; if (!s) return null;
+  }, [geste, k, stand, sofort]);
+  const s = sofort ? sofort(null, daten || {}) : erg.k === k ? erg.s : null; if (!s) return null;
   return <FolgenZeile sicht={s} geste={geste} auf={auf} onAuf={s.teile && s.teile.length > 1 ? () => setAuf(!auf) : null} nehmenText={s.knopf || "Übernehmen"} onNehmen={onBesser && (s.neu || s.behalten) ? () => onBesser(s) : null}
     knoepfe={s.loesen && loestAllesAn() ? <Loesungen klein ursache={s.loesen.ursache} dinge={s.loesen.dinge} tueren={tueren} /> : null} />;
 }
