@@ -1,6 +1,7 @@
 // Jedes Gebäude trägt immer seinen Namen und seine Farbe (Ordre du Chef, 24.12.2026, 23:16 und 23:19).
 //   PS_NUR=1440 PS_DIREKT=… PS_APP_DATEN=… node abnahme/test-65-schilder.mjs      Ausgabe: nur Kennungen und Zahlen.
 import { mitD3, probe } from './lib.mjs';
+if (!process.env.PS_DIREKT) { console.log('Diese Probe läuft an der direkten Seite: PS_DIREKT und PS_APP_DATEN setzen (die Musterseite kennt die ruhige Karte nicht)'); process.exit(2); }
 const ZAEHLE = () => {
   const b = document.getElementById('szene').getBoundingClientRect(), H = Object.values(O).filter(o => MUSS(o.id) && !(o.id === 'bs' && S.scale > 1.35)), s = [...document.querySelectorAll('#schilder button.s')], je = new Map(s.map(e => [e.dataset.ort, e]));
   const drauf = o => { const x = S.ox + o.x * S.scale, y = S.oy + o.y * S.scale, d = S.oy + (o.y - o.hh) * S.scale, bl = document.getElementById('tafelR').getBoundingClientRect(); return x > 8 && x < b.width - 8 && d > 70 && y < Math.min(b.height - 110, innerWidth < 700 ? bl.top - b.top - 10 : 1e4); };
