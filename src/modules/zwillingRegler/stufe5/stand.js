@@ -4,6 +4,7 @@
 //  « bald » comme hier. Les portes rendent { … } ou { fehler, code } ; le texte montré vient de REFUS5 (allemand, sans
 //  mot technique), jamais le message brut du serveur.
 // ============================================================
+import { einstellungGeaendert } from "../leitstand/einstellungSofort1225.js";
 import { schalterAn } from "../../../data/backendFlag.js"; import { nurAnsehen } from "../../../lib/planspielRecht1223.js";
 
 export const STUFE5_SCHALTER = "zwilling:stufe5_1213";
@@ -50,12 +51,12 @@ export function stufe5Porten(rpc = echtesRpc) {
     lesen: () => t("zwilling_stufe5_lesen", {}),
     async setzen({ id, min, max, grund = "" }) {
       const r = await t("zwilling_stufe5_setzen", { p_id: id, p_min: min, p_max: max, p_grund: grund || null });
-      if (!r.fehler) await verlauf("zwilling_autonomie", id, { stufe: r.vorher }, { stufe: 5, min, max }, grund || null);
+      if (!r.fehler) { einstellungGeaendert(); await verlauf("zwilling_autonomie", id, { stufe: r.vorher }, { stufe: 5, min, max }, grund || null); }
       return r;
     },
     async zurueck({ anpassung, vorher, nachher, grund = "" }) {
       const r = await t("zwilling_stufe5_rueckgaengig", { p_anpassung: anpassung, p_grund: grund || null });
-      if (!r.fehler) await verlauf("zwilling_frist", `stufe5:${anpassung}`, { wert: nachher }, { wert: vorher }, grund || "Anpassung des Zwillings zurückgenommen");
+      if (!r.fehler) { einstellungGeaendert(); await verlauf("zwilling_frist", `stufe5:${anpassung}`, { wert: nachher }, { wert: vorher }, grund || "Anpassung des Zwillings zurückgenommen"); }
       return r;
     },
   };

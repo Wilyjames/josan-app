@@ -30,6 +30,8 @@ export function fristenSetzen(liste, jetzt = Date.now()) {
   GELESEN_AM = FRISTEN ? jetzt : 0;
 }
 export const fristenStand = () => FRISTEN;
+/** REGLER-100 (25.12.) : les Fristen gardées ne sont plus sûres ; elles valent encore, la prochaine lecture part tout de suite (einstellungSofort1225.js). */
+export function fristenVeraltet() { GELESEN_AM = 0; }
 
 async function lesen() {
   try {
