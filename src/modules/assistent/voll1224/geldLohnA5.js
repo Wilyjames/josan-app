@@ -2,7 +2,7 @@
 // dire à une personne que sa Lohnabrechnung est là, faire le fichier DATEV. Chaque porte est celle de l'écran : elle juge le droit, le mois clos et les verrous ; rien ne part sans le « Ja ».
 import { txt, klein, nein, stand, nachrichten, RUECKNAHME, maVon } from "../handelnBueroHilfe.js"; import { personenImSatz } from "../handelnEmpfaenger.js";
 import { eine, euro, betragIm, monatText, kurz, wer, spur, MONATE, tagWort } from "./geldHilfe.js";
-import { monatDesSatzes, lesenMonat } from "./geldMonat.js";
+import { monatDesSatzes, lesenMonat } from "./geldMonat.js"; import { darfLohnKette } from "../../../lib/lohnRecht1223.js";
 import { berlinTag, heuteIso } from "../../../lib/dates.js";
 import { rechtOderStandard } from "../../../lib/rechteSpeicher.js";
 /** Qui décide un Vorschuss : le même droit que la porte (`kannBearbeiten`, antraege/logic.js). */
@@ -48,11 +48,17 @@ async function freiLesen(o) {
     offen: [...draussen.slice(0, 8).map((x) => `Nicht dabei: ${x}`), ...(draussen.length > 8 ? [`Und ${draussen.length - 8} weitere sind nicht dabei.`] : []), ...(D.monat >= heuteIso().slice(0, 7) ? ["Der Monat läuft noch. Ändert sich ein Betrag, zählt die Freigabe nicht mehr."] : []), `${n === 1 ? "Die Person bekommt" : "Jede Person bekommt"} die Nachricht „Lohn freigegeben“.`],
     schritt: { porte: LOHN5_TUER.FREI, args: { monat: D.monat, ids: frei.map((x) => x.id), stempel: stempelVon(frei), ...wer(o) }, text: n === 1 ? `Den Lohn von ${frei[0].name} für ${monatText(D.monat)} freigeben` : `${n} Löhne für ${monatText(D.monat)} freigeben` } };
 }
-async function freigeben({ monat, ids = [], stempel = null, bruttos = null, profil, schreibRechte, von } = {}) {
-  const D = await lesenMonat(monat, profil); const halt = ungelesen(D); if (halt) return nein("nicht_gelesen", halt); const l = (await zeilenVon(D)).filter((x) => ids.includes(x.id));
-  if (stempel != null ? stempelVon(l) !== stempel : l.length !== ids.length || l.some((x) => cent(x.A.brutto) !== cent((bruttos || {})[x.id]))) return nein("geaendert", "Ein Betrag hat sich inzwischen geändert. Es wurde nichts freigegeben.");
-  const { lohnSammelRepository } = await import("../../lohn/sammelfreigabe.js");
-  const r = await lohnSammelRepository.sammelFreigeben({ monat, kandidaten: l.map((x) => ({ name: x.name, mitarbeiterId: x.id, auszahlung: x.A.auszahlung })), nur: ids, akteur: von, drole: profil, schreibRechte, stammdaten: D.sd, lohnRes: D.res });
+/** Der Monat wird EINMAL gelesen, während die Freigabe schon ihre Prüfungen liest (sammelfreigabe.js, `laden` ; Z4 25.12.2026 : langsames Netz, vorher dreizehn Gänge hintereinander).
+ *  `wahl` (die Stadt) : () → { D, ids, bruttos } oder { abbruch } ; sonst sagt die Karte den Monat und die Personen. */
+async function freigeben({ monat = null, ids = [], stempel = null, bruttos = null, wahl = null, profil, schreibRechte, von } = {}) {
+  if (!darfLohnKette(profil)) return nein("nicht_gelesen", ungelesen(null)); const { lohnSammelRepository } = await import("../../lohn/sammelfreigabe.js");
+  const laden = async () => {
+    const w = wahl ? await wahl() : { ids, bruttos, D: await lesenMonat(monat, profil) }; if (w.abbruch) return w; const { D } = w, halt = ungelesen(D); if (halt) return { abbruch: nein("nicht_gelesen", halt) };
+    const l = (await zeilenVon(D)).filter((x) => w.ids.includes(x.id));
+    if (stempel != null ? stempelVon(l) !== stempel : l.length !== w.ids.length || l.some((x) => cent(x.A.brutto) !== cent((w.bruttos || {})[x.id]))) return { abbruch: nein("geaendert", "Ein Betrag hat sich inzwischen geändert. Es wurde nichts freigegeben.") };
+    return { monat: D.monat, kandidaten: l.map((x) => ({ name: x.name, mitarbeiterId: x.id, auszahlung: x.A.auszahlung })), nur: w.ids, stammdaten: D.sd, lohnRes: D.res };
+  };
+  const r = await lohnSammelRepository.sammelFreigeben({ laden, akteur: von, drole: profil, schreibRechte }); if (r.abbruch) return r.abbruch;
   const rest = r.draussen.map((x) => `${x.name}: ${x.grund}`); if (!r.freigegeben.length) return r.schon.length && !rest.length ? { ok: true, neu: [], hinweis: "War schon freigegeben." } : nein("nicht_frei", rest.length ? kurz(rest, 3) : "Es wurde nichts freigegeben.");
   return { ok: true, neu: r.freigegeben.map((x) => [x.mitarbeiterId, x.freigabeTs]), hinweis: [r.wartet ? "Die Freigabe wartet noch auf den Server." : "", rest.length ? `Nicht freigegeben: ${kurz(rest, 3)}` : ""].filter(Boolean).join(" · ") || null };
 }
@@ -206,8 +212,8 @@ export const istLohnOrdre = (s) => LOHN5_GESTEN.some((g) => g.re.test(s) && (!g.
 export const lohn5Tueren = () => ({
   [LOHN5_TUER.FREI]: freigeben,
   loehneFreigebenZurueck: async ({ monat, profil, schreibRechte, ergebnis, von } = {}) => {
-    const l = (ergebnis && ergebnis.neu) || []; if (!l.length) return nein("nichts", "Hier ist nichts zurückzunehmen: der Lohn war schon freigegeben."); const [{ freigabeSchluessel }, r] = await Promise.all([import("../../lohn/repository.js"), lohnRepo()]); let offen = 0;
-    for (const [id, ts] of l) { const f = ((await stand("state:lohnfreigabe", {})) || {})[freigabeSchluessel(monat, id)]; if (!ist(f) || f.freigabeTs !== ts) { offen += 1; continue; } try { await r.freigabeZuruecknehmen({ monat, mitarbeiterId: id, grund: RUECKNAHME, akteur: von, drole: profil, schreibRechte }); } catch (e) { if (l.length === 1) throw e; offen += 1; } }
+    const l = (ergebnis && ergebnis.neu) || []; if (!l.length) return nein("nichts", "Hier ist nichts zurückzunehmen: der Lohn war schon freigegeben.");
+    const { nicht } = await (await lohnRepo()).freigabenZuruecknehmen({ monat, liste: l.map(([mitarbeiterId, ts]) => ({ mitarbeiterId, ts })), grund: RUECKNAHME, akteur: von, drole: profil, schreibRechte }), offen = nicht.length;
     return offen ? nein("teilweise", `${offen} von ${l.length} Freigaben ließen sich nicht zurücknehmen.`) : { ok: true };
   },
   [LOHN5_TUER.ZURUECK]: async ({ monat, maId, ts, grund, profil, schreibRechte, von } = {}) => {
