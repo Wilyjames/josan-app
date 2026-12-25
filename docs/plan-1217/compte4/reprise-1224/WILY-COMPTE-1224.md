@@ -75,7 +75,7 @@ Toutes notées par Z0 dans l'app montée au banc, base inventée, sans IA, lecte
 - Les nombres sont meilleurs qu'hier, mais les listes diffèrent : le gain exact n'est **pas mesuré**. Sur les questions de direction, pas de progrès prouvé.
 - **Le but est 95 justes et zéro fausse : on en est loin.** Il reste des cartes dangereuses dans chaque liste où elles sont comptées.
 - Les phrases réparées passent ensuite (76 sur 80 à leur deuxième passage chez S2), les nouvelles tombent aux mêmes endroits : jours, Baustellen, deuxième demande dans la même phrase.
-- Les beaux nombres du jour ne comptent pas ici, leurs phrases ont déjà servi ou ont les mêmes auteurs que les phrases apprises : COORD 1 565 sur 2 030, S5 3 377 ordres sur 4 031, K7 1 776 sur 1 776, S2 431 ordres sur 434.
+- Les beaux nombres du jour ne comptent pas ici, leurs phrases ont déjà servi ou ont les mêmes auteurs que les phrases apprises : COORD 1 565 sur 2 030, S5 3 136 ordres sur 4 031, K7 1 776 sur 1 776, S2 431 ordres sur 434.
 - Pas mesuré : l'IA allumée, le vrai micro, le vrai téléphone, la vraie base.
 
 ## Ce que chaque fenêtre écrit ici le soir (avant 21:30)
@@ -101,6 +101,6 @@ Une ligne dans « Lignes reçues » : fenêtre · phrases · neuves oui/non · c
 - **Z0, 25.12. 02:38**, passage 3 · 960 phrases · neuves : oui (jamais jouées, 16 profils × 60) · justes 209 (22 %) · demandées 37 · droit 14 · pas fait, dit honnêtement 119 · fausses 377 (39 %) · pas comprises 204 (21 %) · questions 135 sur 433, ordres 41 sur 447 · tête du 43 + 02e2a010ba3, IA éteinte, clé namen_1224 allumée
 - **Z0, 25.12., de 11:07 à 21:44** · repris par K7 de WILY-EXAMEN-1224.md et wily-fehler/ : les tableaux « 25.12. au soir » plus haut.
 - **MA-1, 25.12. 14:20**, repris par K7 de MA-1.md · palatin, examen écrit par S5 · 45 phrases · neuves : oui · justes 8, soit 17 % · après une première correction 13, soit 28 % (phrases pas encore vues par MA-1) · compté à la main · ensuite 28, mais les phrases étaient vues, donc ne compte pas · fausses et pas comprises : pas mesuré à part
-- **S5, 25.12. soir**, repris par K7 de S5.md · 4 031 ordres libres « jamais appris » : 3 377 finis en deux gestes, soit 83 % ; 3 880 questions libres : 50 % justes · neuves : non (listes déjà rejouées) · chiffres d'avant une faute du banc, S5 remesure
+- **S5, 25.12. 21:58** · 4 031 ordres libres · neuves : non (rejouées, réparées d'après les ratés) · 3 136 finis en deux gestes au plus, soit 77 % ; 895 non finis, dont 255 sans source au banc et 15 qui touchent aux droits · remplace les 3 377 d'avant : l'ancien banc prenait un raccourci que l'app n'a pas · questions, liste tenue à part, neuves : non : 53 % justes · fausses, demandées, pas comprises : pas séparées · arbre de travail après a701002018e6, avant la fusion de Z1 ; à remesurer après
 - **K7, 25.12.** · mes 1 776 tournures : toutes justes, neuves : non · phrases de S5 sur mes modules : 623 justes sur 1 680 (37 %) lecteur éteint, 66 cartes fausses ou dangereuses ; neuves : non, j'en avais lu la moitié · sha 14f653783c9 · examen de Z0 sur mes modules avant cette livraison : 25 %
 - **S1, S2, FONCTIONS-2, 25.12.** · aucune ligne pour aujourd'hui : **pas mesuré**. Demandées une fois ; à 21:56, pas encore de réponse.
