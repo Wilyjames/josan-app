@@ -24,11 +24,11 @@ Clés récentes éteintes : 29 sur 2 109.
 | Demande | État vrai | Preuve ou manque |
 |---|---|---|
 | Train 47 en production | **fait** | 10:41, POSE-47-1225.md |
-| Écrans remis, tous les modules | au TEST depuis 11:07 (train 48) | contrôle de tous les écrans en cours, puis production |
-| Changer de semaine dans chaque module | dans le 48 (LN 17 onglets, Kraftstoff 11 onglets) | Material : 7 onglets ne suivent pas la semaine, comme le 02.11. |
+| Écrans remis, tous les modules | **en production, 11:30 (train 48)** | 261 ouvertures d’écran, 0 faute ; tableau dans ECRANS-REVENIR-1225.md |
+| Changer de semaine dans chaque module | LN et Kraftstoff **en production** ; Material et les autres modules en cours | A4 et FONCTIONS-2, train 50 |
 | Réglages : délais | **en production** | 018200, 018300 |
 | Réglages : consommation des voitures 8 → 8,5 | **en production** | 018400, 65 pleins, 8 voitures ; Rückgängig dans l'écran avec le 49 |
-| Réglages : niveaux | au TEST | 018900, production avec le 48 |
+| Réglages : niveaux | **en production, 11:23** | 018900 : 89 et 32 → 3 et 28, paie jamais au-dessus de 3 |
 | Onglets des droits rouverts (Stammdaten) | **en production** | clé stamm:rechte_zu éteinte |
 | Coûts de paie août à décembre | **recalculés en production** | 11:00, cinq mois, 0 erreur |
 | Wily fait les ordres | Mitarbeiter 59/59, Teamleiter 60/60, bureau 350/409 | joué ou prouvé hors production ; part avec le 48 et le 49 |

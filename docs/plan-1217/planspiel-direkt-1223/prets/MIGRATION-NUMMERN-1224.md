@@ -225,4 +225,4 @@ Prendre le prochain numéro libre, écrire sa ligne, pousser. Un numéro donné 
 | 20261224018300 | zwilling_zeiten_werte_1225 (pris par Z1, voir REGLER-100 n° 3) | Z1 |
 | 20261224018400 | annoncé dans REGLER-100 n° 3, argent | Z2 |
 | 20261224018900 | annoncé dans REGLER-100, les niveaux | S2 |
-| 20261224019100 | zwilling_einstellung_sofort_1225 (avant : 018300 ; un délai, un seuil, un objectif ou un niveau change : signal vide aux autres appareils ; aucune valeur changée) ; inverse et banc PGlite | ZWILLING-SMART-3, c4/zwilling-smart-3b-1224 |
+| 20261224019300 | zwilling_einstellung_sofort_1225 (avant : 018300, 019100 ; un délai, un seuil, un objectif ou un niveau change : signal vide aux autres appareils ; aucune valeur changée) ; inverse et banc PGlite | ZWILLING-SMART-3, c4/zwilling-smart-3b-1224 |

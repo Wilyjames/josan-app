@@ -6,7 +6,7 @@ Calculé sur le train 47 : 7 844 fichiers, 7 608 ouverts par l'app, **236 ouvert
 ## Les 16 écrans
 | Écran | Fenêtre | Fait |
 |---|---|---|
-| dispoteam/TeamPushHinweis, todo/TeamAufgaben | FONCTIONS-1 | |
+| dispoteam/TeamPushHinweis, todo/TeamAufgaben | FONCTIONS-1 | remplacés par Team lui-même : le bandeau des notifications (haut ouvert de Chats) et la rubrique Aufgaben, mêmes filtres. Image images-fonctions-1/88. Deux pertes réparées : la notification d’essai après « Aktivieren », et les lignes qui se touchaient au téléphone (c3bd1f5c608) |
 | tagesbericht/KommAutopilotKarte | Z1 | branché : Leitwerk › Entscheidungen & Abläufe, sous « Das Netz arbeitet selbst » (2ed8dfa9190, image bilder-revenir-1225/z1-kommunikation-karte.jpg) |
 | v2 : rechnungen/RechnungenEcht, repli22/Repli22Echt, tausch/TauschEcht | JUMEAU-3 | Images dans planspiel-direkt-1223/prets/bilder-JUMEAU-3. **RechnungenEcht : ses contrôles sont branchés** dans la ville, maison Finanzen : payée deux fois, autre montant reçu, annulée mais payée → « Zahlung prüfen » (app 2d26a7b2352, page df6740e1a3b, images l58). **TauschEcht : remplacé** par la maison Anträge, « Genehmigt, aber der Plan zeigt noch die alte Einteilung » (image l59). **Repli22Echt : remplacé** : horloge du serveur arrêtée → Lage › Zugänge und Server, pour l'Administrator (images l60, réponse du serveur simulée au banc) ; véhicule ou lit donné deux fois → la base refuse l'enregistrement (essayé au banc) ; véhicule supprimé → l'affectation part avec lui ; dossier incomplet → deuxième véhicule seulement avec un Grund, lit manquant dans Unterkunft (ces deux derniers lus dans le code, pas en image) |
 | ma-design : MaKopf, MaLage, MaWeitereSchichten ; maHeute/TabBadges | MA-TELEFON |  TabBadges : branché (par maHeute/cablage.js). MaKopf : remplacé par MaKopfTor (image). MaLage : remplacé par DeineLage, de nouveau visible (5799bb5b081, image). MaWeitereSchichten : remplacé par WeitereSchichten, branché dans Heute ; image : captures/premium-1224/ma-weitere-schichten-390.jpg |
@@ -374,3 +374,13 @@ Comparés aux fichiers que l'app ouvre vraiment (tous les chemins suivis depuis 
 | `ressourcen/aufenthalt1219/aufenthaltGrenze.js` | « ce séjour dépasse la semaine calculée » |
 | `szenario/entwurf1219/entwurf.js` | garder une simulation comme brouillon : il manque l'endroit où l'enregistrer |
 | `zeit/ablesung1219/ablesungDiff.js` | « pourquoi ce chiffre a changé depuis la dernière lecture », Schicht par Schicht |
+
+## FONCTIONS-1, 25.12. : les fichiers de mes modules
+| Fichier | Verdict |
+|---|---|
+| abschluss, antraege, koordination, notation, todo, zeitbefund : `index.js` | portes de module, sans contenu à elles ; les écrans ouvrent les fichiers directement |
+| dispoteam/teamRail | remplacé par la barre de Team (Chats, Meldungen, Postfach, Aufgaben, Anträge, Anforderung, Anfragen) ; image 88 |
+| bestaetigung/verdiktSetter | remplacé : `setWaState` de App.jsx rend maintenant lui-même le résultat de l'écriture (lu dans le code) |
+| einsatzsteuerung/nachweisAnker | liste de repères pour les essais |
+| ln/leistungszeitraumZuordnung | remplacé par « Postfach » de la Baustelle : LN, Rechnung et Tankbeleg sur toute la période, toutes semaines (`BaustellenPostfach`, lu dans le code, sans image) |
+| zwillingNeu/kern/beispiel | données inventées des essais |
