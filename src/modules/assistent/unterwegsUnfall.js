@@ -30,6 +30,7 @@ export const BEINAHE_KOPF = "Geht sofort aus dem Gleis und sagt es dem Teamleite
 export function unfallGemeldet(roh, { jetzt = new Date() } = {}) {
   const q = txt(roh); if (beinaheUnfall(q)) return { kopf: BEINAHE_KOPF, mehr: ["Eingetragen ist noch nichts."], frage: "Soll ich dem Qualitätsmanagement Bescheid geben?",
     chips: [{ text: "Ja, QM", frage: `Weise dem Qualitätsmanagement eine Aufgabe zu: Es gab einen Beinahe-Unfall, bitte sofort bei mir melden und den Fall aufnehmen, bis ${anzeigeTag(berlinTag(jetzt))}` }] };
+  if (/\b(?:regel|vorschrift|ruhezeit|pausenzeit|arbeitszeit|gesetz|pflicht|frist)\p{L}*\s+(?:ist\s+|wurde\s+|sind\s+)?verletzt\b/iu.test(q) && !/\b(?:blut\p{L}*|bewusstlos|unfall|gestürzt|ohnmächtig|kolleg\p{L}*|jemand|einer|mann|frau)\b/iu.test(q)) return null;   // 25.12 : verletzt ist eine Regel, kein Mensch ; steht ein Mensch im Satz, gilt die Hilfe
   if (!notfallJetzt(q) && (!(UNFALL.test(q) || /\b(?:verkehrs|auto)unfall\b/iu.test(q)) || KEINER.test(q) || (/\bverletzt\b/iu.test(q) && SACHE.test(q)) || (LISTE.test(q) && !RAT.test(q)))) return null;
   const heute = anzeigeTag(berlinTag(jetzt)), wagen = WAGEN.test(q);
   return { kopf: "Zuerst helfen. Bei einer schweren Verletzung sofort 112 anrufen.",
