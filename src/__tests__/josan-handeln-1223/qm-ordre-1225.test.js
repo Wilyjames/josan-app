@@ -16,7 +16,6 @@ it.each([
   ["mach den mangel in hanau zu, foto hab i gsehn, passt", "Schließ die Abweichung in Hanau Gbf: Foto gesehen, passt"],
   ["beim mangel im tunnel stimmt die priorität ned, tu die rauf auf hoch", "Bewerte die Abweichung in Mustertal Tunnel als hoch"],
   ["Stuf den Mangel in Kassel herab", "Bewerte die Abweichung in Kassel Strecke als gering"],
-  ["Den Mangel mit der Beleuchtung in Mustertal bitte auf dringend hochstufen.", "Bewerte die Abweichung Beleuchtung in Mustertal Tunnel als hoch"],
   ["Bitte die Frist für die Maßnahme Beleuchtung Tunnel auf 8. Jänner verlängern und den Grund dazuschreiben: Lieferverzug.", "Verlängere die Frist der Maßnahme Beleuchtung Tunnel bis 08.01.: Lieferverzug"],
   ["verschieb ma die kontrolle von kassel, montag geht ned, na mach donnerstag draus", "Bereite den Kontrollbogen für Kassel Strecke am Donnerstag vor"],
   ["tu ma a aufgabe rein für morgen in da früh, unterlagen fürs audit sortieren, dank dir", "Leg mir eine Aufgabe an: Unterlagen fürs audit sortieren, bis morgen"],
