@@ -27,4 +27,9 @@ describe("Antworten im Büro", () => {
   it("wer eine Fahrt absagt, sagt sie nur für die genannte Person ab", () => {
     const o = (q) => hausFahrtOrdre(q, { welt: welt(), kontext: { drole: "fahrgemeinschaft" } }); expect(o("fahrt max muster morgen absagen")).toBe("Lösch die Fahrt von Max Muster morgen"); expect(o("die fahrt fällt morgen aus")).toBe("Lösch die Fahrt morgen");
   });
+  it("Tankkarte, bar bezahlt, Karte der Fahrten : ehrlich oder gezeigt, nie « kenne ich nicht »", () => {
+    for (const q of ["welche karte hat max muster", "wer hat die karte"]) expect(kopf(q, "kraftstoff"), q).toBe("Eine Liste der Tankkarten führt die App nicht.");
+    expect(kopf("wer hat mit karte getankt", "kraftstoff")).toBe("Ob bar, mit Karte oder privat bezahlt wurde, führt die App nicht.");
+    expect(kopf("zeig mir die karte", "fahrgemeinschaft")).toContain("1 Fahrt ist eingetragen"); expect(kopf("zeig die route von max muster", "fahrgemeinschaft")).toContain("Max Muster fährt um 05:15 Uhr");
+  });
 });

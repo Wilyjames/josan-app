@@ -9,6 +9,7 @@ const MONAT = "januar|februar|marz|april|mai|juni|juli|august|september|oktober|
 
 export const HAUS_ZEILEN = [
   // ---- Fahrgemeinschaft ----
+  ["fg-f1", ["landkarte|karte|routen?|strecken?", "zeig\\w*|offne|offnen|wo ist|wo finde"], "tankkarte|umweg|kurzere?|schnellere?|lang|weit", { nur: NUR_FG, frage: true, vorn: "fahrten" }],
   ["fz-f20", [AUTO, "werkstatt|tuv|einsatzbereit|kaputt|repariert"], "termin|bring|kosten|kostet", { nur: NUR_FG, frage: true }],
   ["fz-f1", [AUTO, "frei|verfugbar", TAG], "platze?|sitze?|heute", { nur: FG, frage: true }],
   ["fz-f15", [AUTO, "wie ?viele?|wieviele?|sitze|sitzplatze", "rein|passen|passt|sitze|sitzplatze|leute|personen"], "frei|fahren|liter", { nur: FG, frage: true }],
@@ -45,6 +46,8 @@ export const HAUS_ZEILEN = [
   ["fuel-f10", [P, BELEG, "da|eingegangen|angekommen|gekommen|abgegeben|eingereicht|drin", "ob|schon|hat|ist"], "fehlt|falsch|offen", { nur: NUR_KF, frage: true }],
   ["fz-f9", [AUTO, "wie weit|wie ?viele? kilometer|kilometer", "gefahren|tankung|getankt"], "nachtragen|trag|eintragen", { nur: ["kraftstoff", "fuhrpark"], frage: true }],
   ["fuel-f5", ["kilometerstand|kilometer|km stand", "fehlt|fehlen|ohne|kein\\w*", `tankungen|${BELEG}|tankanfragen`], `${P}|bei welchen belegen`, { nur: NUR_KF, frage: true, rest: "#ohnekm" }],
+  ["koo-f7", ["karten?", "welche|wessen|wer", "hat|haben|gehort|nimmt", `${P}|${AUTO}|wer|wessen`], "landkarte|bezahlt|getankt", { nur: ["kraftstoff", "fuhrpark"], frage: true, vorn: "tankkarte" }],
+  ["fuel-f20", ["mit(?: der)? karte|bar|mit bargeld", "getankt|bezahlt", "wer|hat|wie ?viele?|welche\\w*"], "", { nur: NUR_KF, frage: true, vorn: "tankkarte" }],
   ["fuel-f20", ["sprit|kraftstoff|tanken|tankkosten|diesel", "mehr|weniger|teurer|billiger|vergleich\\w*|verglichen", MONAT], `${P}|${AUTO}|${ORT}|wer|jahr|ausgegeben`, { nur: NUR_KF, frage: true, rest: "vergleich" }],
   ["fuel-f20", ["wie teuer|wie hoch", "sprit|kraftstoff|tanken|tankkosten|diesel", `war|waren|gekostet|${MONAT}`, MONAT], `${P}|${AUTO}|${ORT}|liter|tankstelle`, { nur: KF, frage: true, vorn: "wie viel haben wir getankt" }],
   ["fuel-f20", [`monat|${MONAT}`, "teurer|billiger|hoher|weniger", "als", "raus|kostet|kommt|war|ist"], `${P}|${AUTO}|${ORT}|wer|jahr`, { nur: NUR_KF, frage: true, vorn: "Sprit", rest: "vergleich" }],
