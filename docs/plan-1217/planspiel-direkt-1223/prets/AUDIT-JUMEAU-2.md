@@ -164,3 +164,10 @@ Compte à ce stade : **données vraiment lues 2 · champs lus et vides 1 (« noc
 | « Antrag genehmigen » sur un Tausch sans l'accord du collègue | toujours non | il n'est plus dans la liste ; « ablehnen » reste | app 33b2d399adb | **fermé** |
 | Fenêtre « Zeit » : « Ob sie eine Unterkunft brauchen, ist nicht eingetragen » | une question déjà tranchée y restait | même lecture que la maison Unterkunft | app ea1dc0e6014 | **fermé** |
 | Appuis chez les 14 autres profils | six profils finis, les autres en cours | — | — | **ouvert** |
+| Les Aufgaben sous « Leistungsnachweis fehlt » | 15 lignes, seulement « Aufgabe an das LN-Management » | leur propre cause, quatre vrais boutons, joués et repris | app abe41340885, page 401c4141348 | **fermé** |
+| Fahrgemeinschaft : Zusage d'un passager, voiture sans TÜV, proposition dépassée, problème signalé, voiture manquante | seulement « Aufgabe an … » | cinq vrais boutons, joués dans la base. Sans retour : une voiture sans TÜV ne revient pas, et un Vorschlag tant que sa corbeille est éteinte | app abe41340885 | **fermé** |
+| « Plan senden » | « Dein Profil darf das nicht schreiben », alors que si | la réponse déjà lue n'est plus effacée par une autre lecture ; joué : « Plan an 1 Person gesendet » | app abe41340885 | **fermé** |
+| « Ist ausgezogen », « Startadresse eintragen », « Fahrt eintragen » | jamais joués au banc | les trois joués, écrits et repris | app abe41340885 | **fermé** |
+| « Uhrzeit: fehlt » sur une Baustelle | classé « Zusage fehlt » ; la Schicht, elle, a le bon bouton | — | — | **ouvert** |
+| « Anderes Auto nehmen » après un échange de voiture repris | la voiture libre ne se proposait plus ; joué dans un monde neuf, c'est bon | à regarder : la reprise laisse peut-être un jour occupé | — | **ouvert** |
+| Une Aufgabe seule | sa carte dit « 5 Aufgaben sind überfällig · Dran: Fuhrpark » : c'est la phrase du groupe | — | — | **ouvert** |
