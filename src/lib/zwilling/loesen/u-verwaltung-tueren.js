@@ -3,6 +3,7 @@
 //  und die Entscheidung über Anträge, dieselbe wie im Schirm und bei Wily (abwesenheitTueren, antragTueren). Eine Tür handelt auf GENAU die gezeigten Dinge und liest vorher frisch.
 //  Gesundheit : ein Gesundheits-Nachweis wird nie beim Namen genannt, und nur bearbeitet, wer ihn im Schirm liest.
 // ============================================================
+import { relaisFeld } from "./relais.js";
 import { darfSchreiben, schreibRechteAktuell } from "../../roles.js"; import { berlinTag, berlinTagPlus, anzeigeTag, dayDate, isoDay } from "../../dates.js"; import { VERW_TUER, verwDing, verwWissenSetzen } from "./u-verwaltung.js"; import { nichts, uhr, viele } from "./vertrag.js";
 
 const L = (l) => (Array.isArray(l) ? l.filter(Boolean) : []), txt = (v) => String(v == null ? "" : v).trim(), kurz = (v) => txt(v).toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
@@ -145,7 +146,7 @@ async function ersatzAufgabe({ dinge }, wer, H) {
   const l = await H.abwesenheiten().catch(() => null); if (!Array.isArray(l)) return nichts(dinge, UNGELESEN); const heute = berlinTag(wer.jetzt), getan = [], nicht = [], zeilen = [], namen = [];
   for (const id of dinge) { const x = verwDing(id), a = x && l.find((y) => y && txt(y.id) === x.antrag); if (!a) { nicht.push([id, "Diesen Antrag gibt es nicht mehr."]); continue; } const s = await H.schichtenVon({ ...a, von: txt(a.von) > heute ? txt(a.von).slice(0, 10) : heute }); if (!s) { nicht.push([id, UNGELESEN]); continue; } if (!s.length) { nicht.push([id, `${txt(a.name)} ist an diesen Tagen nicht eingeteilt. Es braucht keinen Ersatz.`]); continue; } getan.push(id); namen.push(txt(a.name)); for (const e of s) zeilen.push([e.iso, `${anzeigeTag(e.iso)}, ${e.ort}: für ${txt(a.name)}`]); }
   if (!getan.length) return fertig(getan, nicht, ""); zeilen.sort((a, b) => a[0].localeCompare(b[0])); const selbst = wer.drole === "einsatzleiter", bis = zeilen[0][0] > berlinTagPlus(heute, 1) ? berlinTagPlus(heute, 1) : heute;
-  const t = await (await H.koordination()).todoSpeichern({ titel: `Ersatz einteilen: ${viele(zeilen.length, "Schicht", "Schichten")}, ${[...new Set(namen)].slice(0, 2).join(", ")}${new Set(namen).size > 2 ? " und weitere" : ""}`, beschreibung: zeilen.map(([, z]) => z).join("\n"), besitzerRolle: "einsatzleiter", deadline: bis, prioritaet: "wichtig", quelle: selbst ? "selbst" : "zugewiesen", ...(selbst ? {} : { zugewiesenVon: wer.drole }), gesetztVon: wer.drole });
+  const t = await (await H.koordination()).todoSpeichern({ titel: `Ersatz einteilen: ${viele(zeilen.length, "Schicht", "Schichten")}, ${[...new Set(namen)].slice(0, 2).join(", ")}${new Set(namen).size > 2 ? " und weitere" : ""}`, beschreibung: zeilen.map(([, z]) => z).join("\n"), besitzerRolle: "einsatzleiter", deadline: bis, prioritaet: "wichtig", quelle: selbst ? "selbst" : "zugewiesen", ...(selbst ? {} : { zugewiesenVon: wer.drole }), gesetztVon: wer.drole, ...relaisFeld(wer) });
   return fertig(getan, nicht, `Ersatz für ${viele(zeilen.length, "Schicht", "Schichten")} ${selbst ? "in deinen Aufgaben" : "bei der Einsatzleitung"}, ${uhr(wer.jetzt)}`, { namen: [...new Set(namen)], zurueck: t && t.id ? { porte: "aufgabeZurueck", args: { id: t.id, dinge: getan } } : null });
 }
 

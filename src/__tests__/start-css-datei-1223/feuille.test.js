@@ -30,7 +30,7 @@ describe("l'interrupteur de build", () => {
     expect(cssDateiPlugin({ env: AN })).toHaveLength(1);
   });
   it("chaque chargement de l'app attend la feuille ; un chargeur sans App.jsx arrête le build", () => {
-    for (const f of LADER) { const roh = fs.readFileSync(PFADE.racine + f, "utf8"), neu = laderUmschreiben(roh, f); const n = roh.split(/import\(\s*"(?:\.{1,2}\/)+legacy\/App\.jsx"/).length - 1; expect(n).toBeGreaterThan(0); expect(neu.split("__mitAppStil(import(").length - 1).toBe(n); }
+    for (const f of LADER) { const roh = fs.readFileSync(PFADE.racine + f, "utf8"), neu = laderUmschreiben(roh, f); const n = roh.split(/import\(\s*"\.{1,2}\/legacy\/App\.jsx"/).length - 1; expect(n).toBeGreaterThan(0); expect(neu.split("__mitAppStil(import(").length - 1).toBe(n); }
     expect(() => laderUmschreiben("const a = 1;", "/src/x.js")).toThrow(/introuvable/);
   });
   it("aucun autre fichier ne charge App.jsx à la demande", () => {
