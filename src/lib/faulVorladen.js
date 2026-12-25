@@ -69,7 +69,11 @@ const navJetzt = () => (typeof navigator !== "undefined" ? navigator : null);
 const fensterJetzt = () => (typeof window !== "undefined" ? window : null);
 /** 25.12.2026 (Z1) : ce que l'appareil garde déjà (cache du Service Worker) ne repasse pas par la page. À chaque ouverture du bureau, la page redemandait
  *  49 fichiers (29 Mo de code) 38 s après le départ, presque tous déjà là. Cache absent ou illisible : la demande, comme avant. */
-const holenStandard = async (u) => { try { if (globalThis.caches && (await globalThis.caches.match(u))) return null; } catch { /* la demande */ } return fetch(u, { credentials: "same-origin" }); };
+const eineHolen = async (u) => { try { if (globalThis.caches && (await globalThis.caches.match(u))) return null; } catch { /* la demande */ } const r = await fetch(u, { credentials: "same-origin", priority: "low" }); await r.arrayBuffer(); return null; };
+/** 25.12.2026 (A5) : une à la fois, et lue JUSQU'AU BOUT. Avant, 53 demandes partaient ensemble et aucune réponse n'était lue : sans Service Worker (première
+ *  visite, page rechargée de force) elles gardaient toutes les liaisons, et plus rien ne passait, même pas un rechargement (mesuré : 100 s sans réponse). */
+let reihe = Promise.resolve();
+const holenStandard = (u) => (reihe = reihe.then(() => eineHolen(u)).catch(() => null));
 
 let gestartet = false;
 
