@@ -20,7 +20,7 @@ export const ZP_WIDERRUF = Object.freeze({ zielPlanUebernehmen: { porte: "zielPl
 const txt = (v) => (v == null ? "" : String(v)).trim();
 const klein = (v) => txt(v).toLocaleLowerCase("de");
 const punkt = (s) => (/[.!?…]$/u.test(txt(s)) ? txt(s) : `${txt(s)}.`);
-const LEUTE = /(\d{1,3})\s*(?:leuten?|personen|mann|mitarbeiter(?:n|innen)?|kolleg(?:en|innen))(?![\p{L}])/iu;
+const LEUTE = /(\d{1,3})\s*(?:(?:zusätzlichen?|weiteren?|extra)\s+)?(?:leuten?|personen|mann|mitarbeiter(?:n|innen)?|kolleg(?:en|innen))(?![\p{L}])/iu;
 const KW = /(?:^|[^\p{L}])kw\s*(\d{1,2})(?!\d)/iu;
 const ANFANG = /^(?:bitte\s+)?(?:(?:plane?|besetze?|mache?|rechne?|suche?|finde?|zeige?)\s+(?:mir\s+)?(?:(?:einen|den|drei)\s+pl[aä]ne?\s+für\s+)?|(?:ich\s+brauche|wir\s+brauchen|brauche)\s+)?(?:(?:für|auf)\s+)?(?:die\s+|eine\s+)?(?:neue\s+)?(?:baustelle\b|\d{1,3}\s*(?:leute|personen|mann|mitarbeiter))/iu;
 /** « Mach mir einen Plan für 30 Mann in Hanau » : un ordre de plan. Sans semaine dite, le calcul prend la semaine en cours (le week-end : la suivante) et le DIT. */
@@ -52,7 +52,7 @@ export function zielAusSatz(satz, { orte = [] } = {}) {
   const idx = (w) => (TAGE.find(([t]) => klein(w).startsWith(t)) || [null, null])[1];
   const tage = bisTag && idx(bisTag[1]) != null && idx(bisTag[2]) != null && idx(bisTag[1]) <= idx(bisTag[2]) ? Array.from({ length: idx(bisTag[2]) - idx(bisTag[1]) + 1 }, (_, i) => idx(bisTag[1]) + i) : null;
   const fehlt = [...(baustelle ? [] : ["Baustelle"]), ...(leute ? [] : ["Anzahl der Personen"]), ...(kw || woche || befehl ? [] : ["Kalenderwoche"])];
-  return { baustelle, anzahl: leute ? Number(leute[1]) : null, kw: kw ? Number(kw[1]) : null, ...(woche ? { woche } : {}), ...(tage ? { tage } : {}),
+  return { baustelle, anzahl: leute ? Number(leute[1]) : null, kw: kw ? Number(kw[1]) : null, ...(leute && /\d\s*(?:zusätzlich|weitere|extra)/iu.test(leute[0]) ? { zusaetzlich: true } : {}), ...(woche ? { woche } : {}), ...(tage ? { tage } : {}),
     ...(uhr && Number(uhr[1]) < 24 && Number(uhr[3]) <= 24 ? { von: zwei(uhr[1], uhr[2]), bis: zwei(Number(uhr[3]) === 24 ? 0 : uhr[3], uhr[4]) } : {}), fehlt };
 }
 
@@ -115,12 +115,12 @@ async function zielLesen(o, mit = null) {
   const { dreiPlaene, betragRolleFuer: betragRolle } = await import("./dreiPlaene.js");
   const jetzt = o.jetzt || new Date(), drole = o.kontext && o.kontext.drole;
   const lehren = await (await import("../erfahrung/lehrenVorschlag1224.js")).lehrenHolen(), heute = heuteVon(jetzt), { montagAb } = await import("./montag.js");
-  const frage = { heute, lehren, ziel: { baustelle: z.baustelle, anzahl: z.anzahl, ...(z.kw ? { kw: z.kw } : z.woche ? { montag: montagAb(heute, z.woche === "diese" ? 0 : 1) } : {}), ...(z.tage ? { tage: z.tage } : {}), ...(z.von ? { von: z.von, bis: z.bis } : {}) }, rolle: betragRolle(drole ? { drole } : undefined) };
+  const frage = { heute, lehren, ziel: { baustelle: z.baustelle, anzahl: z.anzahl, ...(z.kw ? { kw: z.kw } : z.woche ? { montag: montagAb(heute, z.woche === "diese" ? 0 : 1) } : {}), ...(z.zusaetzlich ? { zusaetzlich: true } : {}), ...(z.tage ? { tage: z.tage } : {}), ...(z.von ? { von: z.von, bis: z.bis } : {}) }, rolle: betragRolle(drole ? { drole } : undefined) };
   //  dans un Worker, pour que la fenêtre de Wily reste vivante ; un banc qui pose ses propres options calcule ici
   const r = mit && mit.opt ? dreiPlaene(stand, { ...frage, ...mit.opt }) : await (await import("./hintergrund.js")).dreiPlaeneHinten(stand, frage);
   if (!r.gelesen) return { halt: r.woche ? `Der Wochenplan der ${r.woche.text} ist noch nicht geladen. Öffne diese Woche im Wochenplan, dann rechne ich die drei Pläne.` : "Der Plan ist nicht gelesen. Öffne den Wochenplan, dann rechne ich die drei Pläne." };
   merken(o.kontext && o.kontext.person && o.kontext.person.name, { r, stand }, jetzt);
-  const k = r.ziel, zeilen = [["Baustelle", k.baustelle], ["Woche", k.woche.text], ["Tage", k.tage.map((t) => t.name).join(", ")], ["Schicht", k.schicht.text], ["Team", k.team.map((p) => `${p.anzahl} × ${p.funktion}`).join(", ")]];
+  const k = r.ziel, zeilen = [["Baustelle", k.baustelle], ["Woche", k.woche.text], ["Tage", k.tage.map((t) => t.name).join(", ")], ["Schicht", k.schicht.text], ["Team", k.team.map((p) => `${p.anzahl} × ${p.funktion}`).join(", ")], ...(k.schonDa ? [["Schon da", k.schonDa.satz]] : [])];
   const annahmen = [...(z.kw || z.woche ? [] : [`Annahme: ${k.woche.text}, du hast keine Woche gesagt`]), ...k.annahmen.map((a) => a.text)];
   if (!r.plaene.length) return { zeilen, antwort: antwortBauen(r.satz, { mehr: annahmen }) };
   const { unterschiedZeilen, namenAus } = await import("./dreiPlaeneSicht.js"), anders = unterschiedZeilen(r.plaene, namenAus(stand.sd));

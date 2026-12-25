@@ -67,6 +67,8 @@ try {
   if (flag("neu-bauen") || !fs.existsSync(path.join(DIST, "index.html")) || !fs.existsSync(KARTE)) {
     console.error("vite build → " + DIST);
     Object.assign(process.env, { VITE_SUPABASE_URL_STAGING: FAKE, VITE_SUPABASE_KEY_STAGING: "sb_publishable_bank", VITE_MA_SCHLANK: "aus" });
+    // 25.12.2026 : vite.config.js ne pose build-schalter.json qu'au « vite build » de la ligne de commande ; ici il manquait, et le banc jugeait un découpage que la production n'a pas.
+    for (const [k, v] of Object.entries(JSON.parse(fs.readFileSync("build-schalter.json", "utf8")))) if (k.startsWith("VITE_") && process.env[k] === undefined) process.env[k] = String(v);
     const { build } = await import("vite");
     const ROOT = process.cwd();
     const base = (await import(path.join(ROOT, "vite.config.js"))).default;

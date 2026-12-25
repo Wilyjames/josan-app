@@ -34,7 +34,7 @@
 //  que la lecture n'a pas abouti, on ne dit rien du tout, on ne dit pas
 //  « aucune recherche en cours » (la règle de l'écran voisin, l.236-238).
 // ============================================================
-import { useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { anzeigeTag } from "../../../lib/dates.js"; import { useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
 import { darfSchreiben } from "../../../lib/roles.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
@@ -87,7 +87,7 @@ function SucheKoerper({ suche, ...zuordnung }) {
   return (
     <div className="uke-suche" data-anker="unterkunft.uebersicht.suche.start">
       <span className="uke-wert">{suche.ziel || tt("unbekannt")}
-        {suche.anreise ? ` · ${suche.anreise} → ${suche.abreise}` : ""}</span>
+        {suche.anreise ? ` · ${anzeigeTag(suche.anreise)} → ${anzeigeTag(suche.abreise)}` : ""}</span>
       {suche.fehlt
         ? <span className="hint" data-anker={"unterkunft.uebersicht.suche.fehlt-" + suche.fehlt}>{tt(suche.fehltText)}</span>
         : suche.links.map((l) => (

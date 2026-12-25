@@ -54,5 +54,5 @@ it("pas de droit, pas lu, pas de voiture, une seule personne : dit ou laissé, l
   const s = welt(); expect((await mitFahrten(auftrag(), s, { ...O, darf: async () => false })).offen[0]).toMatch(/keine Fahrten vorschlagen/);
   expect((await mitFahrten(auftrag(), s, { ...O, rechnen: async () => null })).offen[0]).toMatch(/nicht gelesen/);
   const k = await mitFahrten(auftrag(), s, { ...O, rechnen: async () => ({ ziele: [], autos: 0, ohne: ["Testperson 001 (kein Führerschein)", "x"] }) }); expect(k.offen[0]).toBe("Es lässt sich kein gemeinsames Auto vorschlagen: Testperson 001 (kein Führerschein) und 1 weitere."); expect(k.args.fahrten).toBeUndefined();
-  const eins = auftrag(); eins.args.zeilen = eins.args.zeilen.slice(0, 1); expect(await mitFahrten(eins, s, O)).toBe(eins);
+  const eins = auftrag(); eins.args.zeilen = eins.args.zeilen.slice(0, 1); const allein = await mitFahrten(eins, s, O); expect(allein).toMatchObject({ args: eins.args, offen: eins.offen, zeilen: eins.zeilen, nachJa: { fahrten: { stand: "nichts" } } }); expect(allein.args.fahrten).toBeUndefined();
 });
