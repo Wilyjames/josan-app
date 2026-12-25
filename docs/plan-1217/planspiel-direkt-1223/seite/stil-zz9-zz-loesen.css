@@ -48,3 +48,10 @@
 .loes-r .loes-p .loes-s{display:block;max-width:8.5rem;white-space:normal;text-align:right;text-wrap:balance}
 /* Ein Fenster mit „Jetzt lösen“ ist am Schreibtisch 760 px breit: drei Knöpfe stehen in einer Zeile (CSS-BUERO, 25.12.2026). Ist weniger Platz, bleibt es wie jedes Fenster. */
 @media(min-width:951px){#fenster:has(.loes[data-loes]:not([hidden])){width:760px}#fenster .loes-r .loes-p .loes-s{max-width:176px}}
+/* Was nach einem Druck auf viele übrig bleibt: Name, Grund, der nächste Knopf (V3, JUMEAU-2, 25.12.2026) */
+.loes-rest{display:grid;gap:0;margin-top:var(--a2,8px)}
+.loes-rest .loes-w b{color:var(--txt,#eef4f9);font-weight:600}
+.loes-rest .loes-r{padding:var(--a2,8px) 0;border-top:1px solid #ffffff14}.loes-rest .loes-w+.loes-r{margin-top:var(--a2,8px)}
+.loes-rest .loes-r>p{flex:1 1 11rem;min-width:0;margin:0;font-size:14px;line-height:20px;color:var(--txt,#eef4f9)}
+.loes-rest .loes-r>p b{display:block;font-weight:500;overflow-wrap:anywhere}
+.loes-rest .loes-r>p small{display:block;font-size:12.5px;line-height:18px;color:var(--txt2,#a9bccb)}

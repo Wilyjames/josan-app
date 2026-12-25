@@ -31,6 +31,13 @@ const LOESEN = (() => {
   /* Das Wort sagt die App mit jedem Druck selbst (worte, aus dem Vertrag). Mehrere Wirkungen nebeneinander heißen zusammen „bearbeitet“, nie „erledigt“. */
   const tat = l => { const w = [...new Set(l.map(q => String(q.wort).replace(/, \d\d:\d\d.*$/, '').replace(/^(An|In) /, x => x.toLowerCase())))]; return w.length === 1 ? rein(w[0]) : 'bearbeitet'; };
   const nichtT = l => { const m = new Map(); L(l).forEach(q => m.set(q[1], (m.get(q[1]) || 0) + 1)); return [...m].slice(0, 4).map(([g, n]) => `<p class="loes-w nein">${l.length > 1 ? n + '-mal: ' : ''}${rein(g)}</p>`).join(''); };
+  /** Nach dem Druck auf viele: wer übrig bleibt, warum, und der nächste Weg für ihn (V3, JUMEAU-2, 25.12.2026). „17 erinnert“, darunter „Noch 2 offen“ */
+  const naechster = (z, f, id) => L(z.zeilen[id]).find(q => q.id !== f.loesung) || null, stelle = (z, id) => { for (const [d, l] of z.von) if (l.includes(id)) return d; return -1; };
+  function restT(z, f) {
+    const l = f.nicht.map(([id, g]) => ({ id, g, d: stelle(z, id), n: (z.dinge.find(x => x.id === id) || {}).name || '' })).filter(x => x.d >= 0), mal = new Map(); if (!l.length) return nichtT(f.nicht); l.forEach(x => mal.set(x.g, (mal.get(x.g) || 0) + 1));
+    const eins = mal.size === 1 && l.length > 1, zeig = l.slice(0, 5), mehr = l.length - zeig.length;
+    return `<div class="loes-rest"><p class="loes-w"><b>Noch ${l.length} offen</b>${eins ? ': ' + rein(l[0].g) : ''}</p>${zeig.map(x => { const b = naechster(z, f, x.id); return `<div class="loes-r"><p><b>${rein(x.n)}</b>${eins ? '' : `<small>${rein(x.g)}</small>`}</p><span class="loes-p">${b ? `<button class="loes-z" data-do="loesungZ:${z.k}:${x.d}:${b.id}" title="${rein(b.knopf)}">${rein(b.kurz)}</button>` : ''}</span></div>`; }).join('')}${mehr ? `<p class="loes-w">und ${mehr} weitere, unten in der Liste.</p>` : ''}</div>`;
+  }
   const namenT = l => (l.length > 1 ? `<small>${l.slice(0, 12).map(rein).join(', ')}${l.length > 12 ? ` und ${l.length - 12} weitere` : ''}</small>` : '');
   function feld(e) {
     const id = `loes-${rein(e.id)}`, a = `id="${id}" name="${rein(e.id)}"${e.frei ? '' : ' required'}`; if (e.art === 'wahl') return `<label>${rein(e.wort)}<select ${a}>${e.wahl ? `<option value="">Bitte wählen</option>${e.wahl.map(w => `<option value="${rein(w[0])}">${rein(w[1])}${w[2] ? ` · ${rein(w[2])}` : ''}</option>`).join('')}` : '<option value="">Wird gelesen …</option>'}</select></label>`;
@@ -43,7 +50,7 @@ const LOESEN = (() => {
     if (SCHRITT && SCHRITT.z === z) return schrittT(SCHRITT); const f = z.fertig;
     const hin = f && f.oeffnen ? `<div class="loes-haupt"><button class="loes-ja" data-do="loesungOeffnen:${f.nr}">${rein(f.oeffnen.text)}</button></div>` : '';
     if (hin && !f.ok) return `<p class="loes-w" role="status">${rein(f.text)}</p>${hin}`;   /* hier entscheidet nur ein Mensch: der Satz und die Tür dorthin */
-    const getan = !f || !f.ok ? '' : `<div class="loes fertig" role="status"><i></i><p><b>${rein(f.text)}</b>${namenT(f.namen)}${f.hinweis ? `<small>${rein(f.hinweis)}</small>` : ''}</p>${f.zurueck ? `<button class="loes-weg" data-do="loesungZurueck:${f.nr}"${z.laeuft ? ' aria-busy="true"' : ''}>Rückgängig</button>` : ''}</div>${f.nicht.length ? nichtT(f.nicht) : ''}${hin}`;
+    const getan = !f || !f.ok ? '' : `<div class="loes fertig" role="status"><i></i><p><b>${rein(f.text)}</b>${namenT(f.namen)}${f.hinweis ? `<small>${rein(f.hinweis)}</small>` : ''}</p>${f.zurueck ? `<button class="loes-weg" data-do="loesungZurueck:${f.nr}"${z.laeuft ? ' aria-busy="true"' : ''}>Rückgängig</button>` : ''}</div>${f.nicht.length ? (f.einzeln ? nichtT(f.nicht) : restT(z, f)) : ''}${hin}`;
     if (getan && !(f.einzeln && L(z.rest).length)) return getan;   /* nach dem Knopf einer Zeile bleibt oben der Knopf für die übrigen */
     if (getan) return getan + (z.knoepfe ? `<div class="loes-haupt">${knoepfeT(z)}</div>` : '');
     if (!z.knoepfe) return ''; const hs = Object.values(z.schon).filter(q => heute(q.am)), n = hs.length, b = z.knoepfe[0], neu = Object.values(z.schon).sort((a, c) => (a.am < c.am ? 1 : -1))[0];
@@ -60,7 +67,7 @@ const LOESEN = (() => {
   function zeile(u, d, html, l) { if (!da() || !u || !(d >= 0) || !dinge(d).length) return html; const z = zoneVon(u, l); return z ? `<div class="loes-r">${html}<span class="loes-p" data-loesz="${z.k}:${d}">${innenZ(z, d)}</span></div>` : html; }
   /* ---------- Der Druck ---------- */
   function los(z, b, D, eingabe, an) {
-    if (z.laeuft) return; z.laeuft = an; z.fertig = null; malen(z); const nr = senden('loesung-tun', { ursache: z.u, loesung: b.id, dinge: D, ...(eingabe == null ? {} : { eingabe }) }, { z, art: 'tun', einzeln: an !== b.id });
+    if (z.laeuft) return; z.laeuft = an; z.fertig = null; malen(z); const nr = senden('loesung-tun', { ursache: z.u, loesung: b.id, dinge: D, ...(eingabe == null ? {} : { eingabe }) }, { z, art: 'tun', loesung: b.id, einzeln: an !== b.id });
     const warten = () => { const r = RUF.get(nr); if (r && Date.now() - (r.lebt || 0) < GEDULD) return setTimeout(warten, GEDULD); if (r) { z.laeuft = ''; z.fertig = { ok: false, nicht: [], text: 'Die App hat noch nicht geantwortet. Ob es geschrieben ist, siehst du nach dem Neuladen hier.', namen: [] }; malen(z); } }; setTimeout(warten, GEDULD);
   }
   function drueck(z, b, D, an) {
@@ -83,9 +90,9 @@ const LOESEN = (() => {
     if (d.art === 'loesung-laeuft') { r.lebt = Date.now(); return; }
     if (d.art === 'loesung-schon') { RUF.delete(d.nr); z.schon = { ...d.schon, ...z.schon }; return malen(z); }
     RUF.delete(d.nr); if (d.art === 'loesung-wahl-da') { r.f.wahl = L(d.wahl); if (SCHRITT && SCHRITT.z === z) malen(z); return; }
-    if (d.art !== 'loesung-stand') return; z.laeuft = ''; const getan = L(d.getan), f = { nr: d.nr, ok: !!d.ok, getan, nicht: L(d.nicht), text: String(d.text || ''), namen: L(d.namen).map(String), hinweis: String(d.hinweis || ''), um: Date.now(), einzeln: !!r.einzeln, zurueck: !!d.zurueck, zurueckgenommen: !!d.zurueckgenommen, oeffnen: d.oeffnen && d.oeffnen.pfad ? d.oeffnen : null };
+    if (d.art !== 'loesung-stand') return; z.laeuft = ''; const getan = L(d.getan), f = { nr: d.nr, loesung: r.loesung || '', ok: !!d.ok, getan, nicht: L(d.nicht), text: String(d.text || ''), namen: L(d.namen).map(String), hinweis: String(d.hinweis || ''), um: Date.now(), einzeln: !!r.einzeln, zurueck: !!d.zurueck, zurueckgenommen: !!d.zurueckgenommen, oeffnen: d.oeffnen && d.oeffnen.pfad ? d.oeffnen : null };
     if (f.zurueckgenommen) { getan.forEach(x => { delete z.schon[x]; }); z.fertig = { ...f, ok: false, nicht: [] }; } else if (r.art === 'zurueck') { z.fertig = { ...f, ok: false }; } else { z.fertig = f; const um = new Date(), uz = um.toLocaleTimeString('de-DE', { timeZone: 'Europe/Berlin', hour: '2-digit', minute: '2-digit' }), W = d.worte || {}; getan.forEach(x => { z.schon[x] = { wort: `${W[x] || 'geschrieben'}, ${uz}`, am: um.toISOString(), von: 'dir' }; }); }
-    const rest = z.dinge.filter(x => !z.schon[x.id] || !heute(z.schon[x.id].am)); if (f.ok || f.zurueckgenommen) { z.rest = f.zurueckgenommen ? z.dinge : rest; if (z.rest.length && (r.einzeln || f.zurueckgenommen)) { if (!f.zurueckgenommen) z.knoepfe = null; senden('loesung-lesen', { ursache: z.u, dinge: z.rest }, { z, art: 'rest' }); } }
+    const rest = z.dinge.filter(x => !z.schon[x.id] || !heute(z.schon[x.id].am)); if (f.ok || f.zurueckgenommen) { z.rest = f.zurueckgenommen ? z.dinge : rest; if (z.rest.length && (r.einzeln || f.zurueckgenommen || f.nicht.length)) { if (!f.zurueckgenommen) z.knoepfe = null; senden('loesung-lesen', { ursache: z.u, dinge: z.rest }, { z, art: 'rest' }); } }
     malen(z); if (typeof PROT !== 'undefined' && (f.ok || f.zurueckgenommen)) PROT.neu({ art: f.zurueckgenommen ? 'zurueck' : 'ausfuehrung', titel: 'In der App: ' + rein(f.text), wer: 'du' });
   });
   return { da, zone, zeile, dinge, ruht, raus, nimm: l => { MIT = L(l); }, sorte: so => { const q = quelle(); return (q && q.s && q.s[so]) || ''; }, zonen: Z };

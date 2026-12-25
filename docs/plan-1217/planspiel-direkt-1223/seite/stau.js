@@ -106,7 +106,7 @@ const STAU = (() => {
     ['sakra', (o, t) => /Sakra eingeteilt|Sakra: nicht/.test(t)],
     ['plan', (o, t) => /Planentwurf|noch nicht gesendet/.test(t)],
     ['durch', (o, t) => /Durchgeführt festgestellt|Durchführung nicht|Stand offen/.test(t)],
-    ['uhrzeit', (o, t) => /^Uhrzeit|das Ende fehlt/.test(t)],
+    ['uhrzeit', (o, t) => /^Uhrzeit|(^|: )Uhrzeit: fehlt|das Ende fehlt/.test(t)],
     ['zusage', (o, t) => /Zusage|Bestätigt: |nicht bestätigt|neu zu bestätigen|¦ (\S+ · )?noch offen/.test(t)],
     ['beleg', (o, t) => /[Bb]eleg/.test(t)],
     ['rechnung', (o, t) => /Rechnung/.test(t)],
