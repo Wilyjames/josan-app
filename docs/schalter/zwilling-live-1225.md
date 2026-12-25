@@ -13,3 +13,11 @@
 - **AUS** : rien n'est chargé, rien n'est lu, aucune ligne en plus, le serveur n'envoie aucun signal.
 
 **Retour** : clé sur « aus » ; `supabase/rollback/20261224022400_live_signal_1225_inverse.sql`. **Essais** : `src/modules/zwillingNeu/live/__tests__/`.
+
+## Ergänzung Z1 (25.12.2026) : was der Server von selbst tut
+
+- Migration `20261224021100_live_server_1225.sql`, gleicher Schlüssel `zwilling:live_1225`. Aus : nichts ändert sich.
+- Bisher fehlten im Verlauf alle Zeilen aus `verlauf_schreiben` (Abwesenheits-Abgleich, Stufe 4, Fenster-Lauf, Rappel, Ablage des Zwillings) : sie standen im Journal ohne die Marke, nach der `verlauf_seite` liest.
+- Neu sichtbar, je Lauf und Art eine Zeile mit Anzahl : Hinweise, Aufträge des Zwillings, Papierkorb nach Frist, Sicherung. Kein Name, kein Text, kein Betrag.
+- Begleitzeile ohne Nummer und Grund : Führerschein, Umbenennung, Abwesenheit aus dem Büro, Sicherheitsrisiko (nur wer alles liest), Konto nach Austritt, Löschungen nach Frist.
+- Last am Prüfstand (4 Kerne, 49 000 Zeilen im Journal, Prüfstand ohne Realtime-Dienst) : eine Lesung 5 bis 7 ms ; 100 Lesungen auf einmal in etwa 0,35 s ; ein Hinweis schreiben 0,5 ms aus, 1,7 ms an.

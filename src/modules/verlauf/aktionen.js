@@ -1573,6 +1573,9 @@ export const AKTION_LABEL = {
 /** S2 · Texte (23.12.2026) : codes écrits par le SERVEUR (migrations) ou par une constante, que le balayage des littéraux (K-1676) ne voit pas.
  *  Ils se lisaient bruts au journal. */
 const AKTION_ANDERSWO = {
+  // Z1 (25.12.2026, 20261224021100) : was der Server von selbst tut, mit der Anzahl
+  server_hinweise: "Hinweise vom Server verschickt", server_auftraege: "Aufträge des Zwillings vom Server bewegt", server_papierkorb: "Papierkorb nach der Frist geleert", server_sicherung: "Sicherung erstellt",
+  baustelle_archiviert: "Baustelle ins Archiv gelegt", baustelle_zurueckgeholt: "Baustelle aus dem Archiv geholt",
   zwilling_band_gehandelt: "Im Zwilling gehandelt",
   zwilling_band_rueckgaengig: "Handlung im Zwilling rückgängig gemacht",
   arbzg_ausnahme: "Arbeitszeit: Ausnahme eingetragen",
