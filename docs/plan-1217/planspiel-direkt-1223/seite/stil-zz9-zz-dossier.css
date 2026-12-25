@@ -35,3 +35,5 @@ html.dos #boden.neu>g[transform]{animation:dosauf .18s ease-out both}
 html.dos .steht #boden.neu>g[transform]{animation:none}
 /* „Neue Daten sind da“ und „n Änderungen“ stehen unter der Taste, nie auf ihr */
 @media(min-width:951px){html.dos #rahmen:not(.voll):has(#wandel:not([hidden])) #zband :is(.dda,.dwas){left:76px;top:calc(100% + var(--mvb,0px) + 80px)}html.dos #rahmen:not(.voll):has(#modi [data-do="modus:2"].an):has(#wandel:not([hidden])) #zband :is(.dda,.dwas){top:calc(100% + var(--mvb,0px) + 164px)}}
+/* Am Telefon steht im Dossier nichts über der Taste: Sie rückt unter die Leiste und lässt die Schilder der Stadt frei (LOTS-VILLE, 25.12.2026) */
+@media(max-width:760px){#rahmen.dostel:not(.voll):not(:has(#modi [data-do="modus:2"].an)) #wandel{top:calc(var(--ob,0px) + 4px);padding:0}}
