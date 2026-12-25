@@ -90,3 +90,7 @@
 .teil>.mini+.mini{margin-inline-start:16px}body:has(#zband.d-aus){--standf:#ffcf80}
 /* Am Telefon steht „Rückgängig“ rechts neben dem Satz wie „Abbrechen“: darunter verdeckte ihn „Nächster Raum“ */
 @media(max-width:740px){.loes.fertig:has(.loes-m){grid-template-columns:8px minmax(0,1fr) auto}.loes.fertig:has(.loes-m)>.loes-weg{grid-column:3;grid-row:1;align-self:center}}
+/* Nachgelesen und noch offen: kein grüner Punkt (A4, 25.12.2026). „Vergessen“ ist ein leiser Verweis (SMART-3) */
+.loes.fertig.nochoffen>i{background:var(--gelb,#ffce73)}
+.loes .loes-link{display:inline;min-height:0;padding:6px 2px;border:0;background:none;box-shadow:none;color:var(--mint,#61ebc5);font:inherit;cursor:pointer}.loes .loes-link:focus-visible{outline:2px solid var(--mint,#61ebc5);outline-offset:2px;border-radius:4px}
+.loes-p:has(.loes-s+.loes-z){display:grid;justify-items:end;gap:4px}
