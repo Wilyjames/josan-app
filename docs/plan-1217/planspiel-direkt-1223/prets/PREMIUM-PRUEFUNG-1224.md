@@ -129,6 +129,8 @@ Regardé en images dans l'app montée, données inventées. Images : captures/pr
 | Boutons du Zwilling dans la vraie ville | page ffdc4ef0dd6 + feuille 2f75686bc4a | **OUI**, 360 et 390 : 417 boutons, tous au pouce | refait par moi | à prendre à la construction de la page |
 | Mots clairs, app du Mitarbeiter | MA-TELEFON, ad509173e54 | **OUI**, 360 et 390, clair et sombre | refait par moi | clé ma:klare_worte_1225 |
 | Les neuf moteurs de la ville, nouveaux noms | JUMEAU-1, ce59f782bb3 | **OUI**, 360 et 390 | Mehrkosten : le bandeau dit « unbekannt », la fenêtre « Kosten vollständig » | dit à JUMEAU-1 |
+| « Person fehlt », tous d'un coup (ville) | SMART-2 lot 25, c84ebe29d4f | **OUI**, 390, avec la feuille du téléphone | l'horloge reste rouge quand la ligne est « erledigt » | dit à SMART-2 |
+| « Einsatz freigeben », avec remplaçants | SMART-2 lot 26, c84ebe29d4f | **pas encore**, 390 | le bouton qui résout est le plus pâle ; un pavé en gras | dit à SMART-2 |
 <!-- /Telefon -->
 
 <!-- Büro -->
