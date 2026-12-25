@@ -167,7 +167,7 @@ function useAuftraege(profil, porten, gelesenAm) {
   const nennen = useCallback((l) => getanNamen(l, porten), [porten]);
   const oeffnen = (ziel, e, wo) => { const g = porten.oeffnen(ziel && ziel.pfad, (ziel && ziel.unteransicht) || null);   /* l'onglet du LN-Management */ setMeldung(g ? { wo, fehler: true, text: GRUND[g] || "Der Bildschirm ließ sich nicht öffnen." } : null); return g; };
   return { unklar, onKlaeren, offeneEntscheidungen: (auf && auf.entscheidungen && auf.entscheidungen.offen) || 0, vorschlaege, getan, weil: auf && auf.weil, jeProfil: !!(auf && auf.server), leitung, laeuft, meldung, gruppeLaden, nennen, onAlle, onZiel: oeffnen,
-    onEiner: (art, a, wo) => { const was = a.worauf || inhaltVon(a.entwurf); return tun(() => einer(art, a), `${art === "ja" || art === "vorschlag_ja" || art === "noch_einmal" ? "Ausgeführt" : a.status === "einspruch_frist" ? "Einspruch eingelegt" : "Verworfen"}${was ? `: ${was}` : ""}.`, wo); }, onRueck: (a, wo) => tun(() => rueckgaengigMachen(a, {}, porten.auftraege), "Rückgängig gemacht.", wo) };
+    onEiner: (art, a, wo) => { const was = a.worauf || inhaltVon(a.entwurf); return tun(() => einer(art, a), `${art === "ja" || art === "vorschlag_ja" || art === "noch_einmal" ? "Ausgeführt" : a.status === "einspruch_frist" ? "Einspruch eingelegt" : "Verworfen"}${was ? `: ${was}` : ""}.`, wo); }, onRueck: (a, wo) => { const g = gesteVon(a.geste); return tun(() => rueckgaengigMachen(a, {}, porten.auftraege), g && g.text ? `Rückgängig gemacht: ${g.text}.` : "Rückgängig gemacht.", wo); } };
 }
 
 export function MeinZwillingLive({ profil, Alt, props = {}, porten = PORTEN }) {
