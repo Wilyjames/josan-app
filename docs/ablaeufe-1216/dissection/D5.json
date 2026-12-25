@@ -1797,6 +1797,30 @@
    ]
   },
   {
+   "id": "erfahrung.lehre_bestaetigen",
+   "titel": "Lehre prüfen: « Stimmt noch » und « Rückgängig »",
+   "schreibt": "KV (LEHREN_KEY), Verlauf lehre_bestaetigt / lehre_bestaetigung_zurueck ; zieht die Glocke lektion_revision zurück, wenn es die letzte war",
+   "ecran": "Lage › Das habe ich gelernt (Gelernt1224.jsx, « Stimmt noch »)",
+   "ausloeser": "clic",
+   "profil": "teamleiter",
+   "recht": "src/lib/roles.js:1740 (erfahrung : master, chefin, teamleiter)",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "folge": [
+    "erfahrung.lehre_schliessen"
+   ],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "src/lib/erfahrung/repository.js:264",
+    "src/lib/gedaechtnisEins1224/lesen.js:49"
+   ]
+  },
+  {
    "id": "diagnose.divergenz_aufheben",
    "titel": "Divergenz-Marke aufheben",
    "schreibt": "RPC divergenz_marke_aufheben → divergenz_marken (update)",

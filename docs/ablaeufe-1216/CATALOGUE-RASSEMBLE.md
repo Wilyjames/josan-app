@@ -8,14 +8,14 @@ Dissections rassemblées : **D1, D2, D3, D4, D5, D6**. Pas encore livrées : auc
 
 |  | nombre |
 |---|---|
-| gestes des dissections (ids uniques) | 1804 |
+| gestes des dissections (ids uniques) | 1805 |
 | Schritte du catalogue (un geste = un Schritt) | 1379 |
 | … dont tirés d'une dissection | 1334 |
 | … dont tirés du scan | 45 |
 | Schritte de paie (titre seul, gris) | 16 |
 | Abläufe (un profil chacun) | 535 |
 | gestes du système (pas un Schritt) | 196 |
-| gestes sans écran de l'app (pas un Schritt) | 257 |
+| gestes sans écran de l'app (pas un Schritt) | 258 |
 | préférences d'appareil (techniques, pas un Schritt) | 1 |
 | reprises d'un geste par un second Ablauf (citées, pas recopiées) | 176 |
 
@@ -119,7 +119,7 @@ Le scan voit 458 gestes. **375** sont repris par une dissection (une ligne de le
 |---|---|
 | hors périmètre | 37 |
 
-### Des dissections, absents du scan : 1333 — TRANCHÉ : gardés (la dissection a lu le code ; le scan est mécanique)
+### Des dissections, absents du scan : 1334 — TRANCHÉ : gardés (la dissection a lu le code ; le scan est mécanique)
 
 | geste | fichier:ligne | dissection | pourquoi le scan ne le voit pas | dans le catalogue |
 |---|---|---|---|---|
@@ -1082,6 +1082,7 @@ Le scan voit 458 gestes. **375** sont repris par une dissection (une ligne de le
 | erfahrung.lehre_schreiben | `src/lib/erfahrung/repository.js:63` | D5 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | liste à part |
 | erfahrung.lehre_schliessen | `src/lib/erfahrung/repository.js:94` | D5 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | liste à part |
 | erfahrung.lehre_wiederoeffnen | `src/lib/erfahrung/repository.js:94` | D5 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | liste à part |
+| erfahrung.lehre_bestaetigen | `src/lib/erfahrung/repository.js:264` | D5 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | liste à part |
 | diagnose.divergenz_aufheben | `src/modules/diagnose/divergenzAufheben.js:33` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | diagnose.meldungen_zurueckziehen | `src/modules/diagnose/components/DiagnoseView.jsx:198` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | diagnose.backfill | `src/modules/diagnose/components/DiagnoseView.jsx:609` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
@@ -1460,7 +1461,7 @@ Le scan voit 458 gestes. **375** sont repris par une dissection (une ligne de le
 ## Choix du rassemblement
 
 - **Gestes du système** (196, profil « system » d'une dissection) : aucune personne ne les fait ; ils sont listés dans `automatisch` du catalogue, hors Schritte.
-- **Gestes sans écran** (257) : ni la dissection ni le scan ne trouvent un écran `.jsx` qui les déclenche (porte sans appelant, commande jamais appelée, suite d'un autre geste sans écran propre) ; hors Schritte, listés ci-dessous.
+- **Gestes sans écran** (258) : ni la dissection ni le scan ne trouvent un écran `.jsx` qui les déclenche (porte sans appelant, commande jamais appelée, suite d'un autre geste sans écran propre) ; hors Schritte, listés ci-dessous.
 - **Préférences d'appareil** (1) : un geste qui n'écrit que dans le navigateur (localStorage) est technique (règle 4 des consignes) : hors catalogue (koordination.leserBreiteMerken).
 - **Reprises** (176) : un geste qu'un second Ablauf de dissection reprend n'y est pas recopié ; l'Ablauf le cite dans `geteilt` (`ablaufId#nr`).
 - **Profil corrigé** (0) : quand le pas d'un Ablauf de dissection donne un autre profil que le geste, le profil du geste (son droit) l'emporte.
@@ -1645,6 +1646,7 @@ Le scan voit 458 gestes. **375** sont repris par une dissection (une ligne de le
 | erfahrung.lehre_schreiben | `src/lib/erfahrung/repository.js:63` | D5 | ErfahrungAbschnitt (LN, Material, Unterkunft : « + Lehre festhalten ») |
 | erfahrung.lehre_schliessen | `src/lib/erfahrung/repository.js:94` | D5 | ErfahrungAbschnitt (« Schließen ») |
 | erfahrung.lehre_wiederoeffnen | `src/lib/erfahrung/repository.js:94` | D5 | ErfahrungAbschnitt (« Wieder öffnen ») |
+| erfahrung.lehre_bestaetigen | `src/lib/erfahrung/repository.js:264` | D5 | Lage › Das habe ich gelernt (Gelernt1224.jsx, « Stimmt noch ») |
 | diagnose.divergenz_aufheben | `src/modules/diagnose/divergenzAufheben.js:33` | D5 | Diagnose (DivergenzAufheben.jsx) |
 | diagnose.meldungen_zurueckziehen | `src/modules/diagnose/components/DiagnoseView.jsx:198` | D5 | Diagnose › Reparatur (DiagnoseView.jsx) |
 | diagnose.backfill | `src/modules/diagnose/components/DiagnoseView.jsx:609` | D5 | Diagnose (DiagnoseView.jsx « Backfill ») |

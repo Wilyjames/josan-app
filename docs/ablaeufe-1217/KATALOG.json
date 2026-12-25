@@ -39,7 +39,7 @@
   },
   "alt_widerspruch": 2,
   "gestes_ohne_ablauf": {
-   "D5": 221,
+   "D5": 222,
    "DL": 16
   }
  },
@@ -34057,6 +34057,11 @@
    {
     "id": "erfahrung.lehre_wiederoeffnen",
     "titel_de": "Lehre wieder öffnen",
+    "profil": "teamleiter"
+   },
+   {
+    "id": "erfahrung.lehre_bestaetigen",
+    "titel_de": "Lehre prüfen: « Stimmt noch » und « Rückgängig »",
     "profil": "teamleiter"
    },
    {
