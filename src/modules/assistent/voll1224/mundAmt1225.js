@@ -3,6 +3,8 @@
 import { euro } from "../../../lib/format.js"; import { REST_TAFEL } from "./mundRest1225.js"; import { gross } from "./werteImSatz1225.js"; import { zahlwort } from "./klartextWorte.js"; import { LAGER_TAFEL } from "./mundLager1225.js"; import { werteImSatz } from "./werteImSatz1225.js"; import { txt, orteIm } from "../handelnBueroHilfe.js";
 
 const X = (s) => new RegExp(s, "iu"), L = ["lohn", "chefin", "master"], V = ["verwaltung", "chefin", "master"], C = ["chefin", "master"], Q = ["qm"], P = ["projektmanager", "chefin", "master"], E = ["einsatzleiter", "chefin", "master"], S = ["statistiker", "chefin", "master"], alle = null;
+/** « heute früh », « gestern Abend um 7 » : wann es war, gehört in die Abweichung. */
+const wannGesagt = (s) => { const m = /(?:^|[^\p{L}])((?:heute|gestern|vorgestern|am\s+(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag))(?:\s+(?:früh|morgen|vormittag|mittag|nachmittag|abend|nacht))?(?:\s+(?:um|gegen)\s+\d{1,2}(?::\d{2})?(?:\s+uhr)?)?)(?![\p{L}\d])/iu.exec(String(s || "")); return m ? `, ${m[1]}` : ""; };
 const am = (w) => (w.tag ? `am ${w.tag}` : "");
 /** « siebzehn achtzig », « 18 fuffzig » → 17,80 und 18,50 : ein Stundensatz, wie man ihn sagt. */
 export function satzGesagt(s) {
@@ -66,7 +68,7 @@ const AMT_TAFEL = [
   [Q, (s, w) => w.wer && X("unfall").test(s) && X("abschließ|abgeschlossen|schließ").test(s), (w) => `Frag die Lohnbuchhaltung: Bitte den Unfall von ${w.wer} abschließen${w.personen.length > 1 ? ` und den Bericht an ${w.personen[1]} geben` : ""}`],
   [Q, (s, w) => w.wer && X("unfall").test(s) && X("(?:^|\\s)(?:bg|berufsgenossenschaft)(?!\\p{L})").test(s) && X("gemeldet").test(s), (w) => `Frag die Lohnbuchhaltung: Ist der Unfall von ${w.wer} schon an die BG gemeldet?`],
   [Q, (s) => X("^(?:sag|zeig|wer)\\p{L}*\\s.*aufsicht\\s.*unfall|^wer\\s+war\\s+aufsicht\\s.*unfall").test(s), "Frag die Einsatzleitung: Wer war beim letzten Unfall die Aufsicht, und stand die Person im Plan?"],
-  [Q, (s, w) => w.wer && w.ort && X("ohne\\s+(?:warn)?(?:weste|helm|schuhe|psa|schutz\\p{L}*)").test(s) && X("^(?:nun?,?\\s+|na,?\\s+)?(?:schreib|halt|trag|notier|erfass|nimm)").test(s), (w) => `Leg einen Mangel in ${w.ort} an: ${w.wer} war ohne ${X("helm").test(w.s) ? "Helm" : X("schuhe").test(w.s) ? "Sicherheitsschuhe" : X("weste").test(w.s) ? "Warnweste" : "Schutzausrüstung"} am Gleis`],
+  [Q, (s, w) => w.wer && w.ort && X("ohne\\s+(?:warn)?(?:weste|helm|schuhe|psa|schutz\\p{L}*)").test(s) && X("^(?:nun?,?\\s+|na,?\\s+)?(?:schreib|halt|trag|notier|erfass|nimm)").test(s), (w) => `Leg einen Mangel in ${w.ort} an: ${w.wer} war ohne ${X("helm").test(w.s) ? "Helm" : X("schuhe").test(w.s) ? "Sicherheitsschuhe" : X("weste").test(w.s) ? "Warnweste" : "Schutzausrüstung"} am Gleis${wannGesagt(w.s)}`],
   [["qm", "einsatzleiter"], (s, w) => w.wer && X("schulung").test(s) && X("aufgabe").test(s) && X("meld").test(s), (w) => `Frag die Verwaltung: ${w.wer} fehlt eine Schulung, bitte anmelden. Dann leg mir eine Aufgabe an: Schulung von ${w.wer} nachprüfen`],
   [Q, (s, w) => X("(?:verband|erste-?\\s?hilfe)-?\\s?kasten").test(s) && !!w.wagen, (w) => `Frag den Fuhrpark: Ist der Verbandkasten im ${w.wagen} noch gültig?`],
   [Q, (s) => X("prüfbericht\\p{L}*").test(s) && X("^(?:zeig|zeich|öffne|such|wo)").test(s), (w) => `⇢dok-f2 Prüfbericht${w.monat ? ` ${w.monat}` : ""}${/projekt\s+(\S+\s+\S+)/iu.test(w.s) ? ` Projekt ${gross(/projekt\s+(\S+\s+\S+)/iu.exec(w.s)[1])}` : ""}`],
