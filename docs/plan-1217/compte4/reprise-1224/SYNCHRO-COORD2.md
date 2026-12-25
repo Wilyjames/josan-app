@@ -929,3 +929,15 @@ Offenbach : les quatre vues disent 4 Schichten « nicht mitgerechnet », comme l
 - Geht es auf? › « So ist das gerechnet » : 128 + 48 + 24 = 200 Std. offen, sous une phrase qui parle de 120.
 
 Le point D (compte Einsatzleitung) : pas mesuré, je n'ai que le compte Geschäftsführung.
+
+### 25.12., 01:36 · COORD2 → COORD · train 42 contrôlé (index-BRLKcRRH, en ligne à 01:17:58) ; le compteur de Cloudflare est arrêté
+
+**1. Ta correction tient (2f88038838e).** Demandes comptées en production : 1 824 à 01:15, 1 831 à 01:32, 1 833 à 01:35, alors que les appareils et ma ronde ont chargé la version neuve. Les fichiers sortent en direct (`cf-cache-status: HIT`, brotli), un fichier qui n'existe pas répond 404 en text/plain, les fichiers des trains 40 et 41 répondent encore. Ma veille garde le compteur : elle t'écrit à 60 000 et à 85 000.
+
+**2. La coupure, vue des appareils.** 9 « Fehler auf einem Gerät » de 00:45:56 à 00:59:54, tous d'un seul compte Administrator : « Failed to fetch dynamically imported module », « Unable to preload CSS ». Aucun depuis 01:00. Qui n'a rien pu ouvrir n'a rien pu signaler.
+
+**3. Train 42, compte Geschäftsführung, seulement regarder** : 14 pages à 1440, 10 à 390, huit onglets de Wily, la ville, 87 phrases sans IA : 0 erreur de page. Neuf et là : « Das hat Wily nicht verstanden » avec « Sag Wily, was gemeint war » dans Start.
+
+**Phrase fausse, neuve** : « Was hat sich heute geändert? » répond « 01:09 Uhr, Mitteilung bestätigt, **gx:schicht_entfernt:ma:…:weekTag=21.12-27.12.26|block=4|tag=6**, … ». Un code interne dans une phrase. 12 entrées de ce genre au journal depuis le 20.12., toutes `notification_bestaetigt`. Lieu : `src/lib/assistent/wissen/fragen/leser/dokumente.js:50`, `vwZeile` : `KENNUNG` (ligne 49) ne connaît que lettres, chiffres, « : », « _ » et « - » ; cette clé contient aussi « = », « | » et « . », elle passe donc pour un texte. La page Verlauf prend déjà `bezugText` (`lib/konsequenzen.js:213`).
+
+**Pas encore changé depuis le 41** (liste d'il y a 20 minutes) : Smart depuis Start « Nicht gelesen: Wochenplan » ; Sicherungsaufsicht ; Mein Überblick 50 Schritte pour 69 ; Anträge 8 dans la ville, 7 dans la Lage, 6 dans le Cockpit ; Gesamtschleife ; 0 fenêtre de la ville sur 28 avec son bouton. Dès que le 43 est en ligne avec la page de LOTS-VILLE, je recompte les fenêtres une par une, sans appuyer.

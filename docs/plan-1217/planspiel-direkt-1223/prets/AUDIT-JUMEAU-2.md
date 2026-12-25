@@ -158,4 +158,9 @@ Compte à ce stade : **données vraiment lues 2 · champs lus et vides 1 (« noc
 | « Ist geprüft » sur un Nachweis déjà contrôlé ; « Ausgeben, was da ist » avec un dépôt vide | le bouton répondait non | il n'apparaît plus | app 44ec12a313d, f718b29d54a | **fermé** |
 | « Den Fuhrpark bekommt eine Aufgabe », « Die Meldung … verlassen deine Liste » | deux fautes d'allemand | corrigées | app 44ec12a313d | **fermé** |
 | Pilot et Krise en rouge dans les essais | l'écran n'a rien perdu, l'essai attendait 400 ms fixes | l'essai attend la zone | c75d840168a | **fermé** |
-| Les 14 autres profils, refaits sur cet état | compte en cours | la table suit dans ZWILLING-LOEST-ZAEHLUNG-1224.md | — | **ouvert** |
+| Les 15 profils recomptés (app 0e6cb811317, page ee962523bc4) | 0 fenêtre sans bouton sur 5475, 0 cas sur 102 ; 278 cartes sur 1231 | les cartes sont corrigées dans la page d9fc6eb757c, à recompter | — | **ouvert** (recompte des cartes) |
+| Unterkunft, Aufenthalt, Fahrt, Adresse | seulement « Aufgabe an … » | sept vrais boutons, chacun relu dans la base ; `wohnen-fahrt-vorher-nachher.png`, `fahrer-waehlen-nachher.png` | app ea1dc0e6014 | **fermé** |
+| « Bestätigen » sur la Meldung d'un autre profil | « Diese Meldung gehört jemand anderem » | le bouton n'apparaît que sur ses propres Meldungen | app 33b2d399adb | **fermé** |
+| « Antrag genehmigen » sur un Tausch sans l'accord du collègue | toujours non | il n'est plus dans la liste ; « ablehnen » reste | app 33b2d399adb | **fermé** |
+| Fenêtre « Zeit » : « Ob sie eine Unterkunft brauchen, ist nicht eingetragen » | une question déjà tranchée y restait | même lecture que la maison Unterkunft | app ea1dc0e6014 | **fermé** |
+| Appuis chez les 14 autres profils | six profils finis, les autres en cours | — | — | **ouvert** |

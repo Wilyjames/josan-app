@@ -372,3 +372,12 @@ Règles de la page : aucun `data-do` ne disparaît ni ne change de nom ; une ép
 - Pas prouvé : le temps chez Supabase (`SMART3-MESSEN-ERSATZ-1224.sql`), de vrais ordres (la base de test n'en a pas), les autres véhicules dans l'app montée (essais seulement).
 - Images : `bilder-ZWILLING-SMART-3/lot6g/`.
 - 01:00 ZWILLING-SMART-1 : f9e49c6ed61, boutons du registre dans Wily et sur la Lage. Images loesen-wily, loesen-lage, loesen-dunkel. Clic, « Ja » écrit et « Rückgängig » essayés sur le banc. Sur la Lage : boutons vus, pas appuyés.
+
+
+## T5 lots 6h et 6i (ZWILLING-SMART-3, 25.12., 01:45) : f27fbd6aec3. Pas en ligne.
+- **6h** (CSS-BUERO, MA-TELEFON) : la feuille dit « <Name> einsetzen » et inscrit d'un clic ; les autres noms sont côte à côte à 390. Un véhicule ou plusieurs personnes : « Übernehmen » reste.
+- **6i, défaut trouvé par le banc** : un Ersatz en congé, un Nachweis échu ou une absence non inscrite s'entendaient répondre « Die Woche oder der Monat ist geschlossen ». La phrase dit maintenant la vraie raison.
+- **Donnée d'essai pour le TEST** : `SMART3-TESTDATEN-ERSATZ-1225.sql` (pose), `…-VERGLEICH-…` (lit), `…-WEG-…` (retire). 19 personnes inventées, 2 Baustellen, 13 ordres, verdict attendu dans chaque ordre.
+- **Comparé au banc, app montée** : 13 ordres sur 13, même avis et même raison (4 inscrits, 9 refusés) ; retiré, le plan est revenu à l'identique.
+- Sans la migration 016200, le code du train marche : aucun appel dans `src`, seule la fonction de bord s'en sert.
+- Pas prouvé : la même comparaison au TEST. Un bureau du TEST doit être ouvert pour le côté « app ».
