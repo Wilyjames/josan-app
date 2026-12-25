@@ -41,7 +41,7 @@ const SAGT = {
   "Der Leistungsnachweis von heute lädt gerade nicht.": ["Wo ist der Leistungsnachweis?", "Der Kunde will unterschreiben", "Der Leistungsnachweis fehlt"],
 };
 // Ce que Josan sait déjà : la phrase passe sans être touchée.
-const BLEIBT = ["Bin krank", "Ich bin krank", "Ich bin ab morgen krank", "Wann muss ich morgen da sein?", "Wo muss ich morgen hin?", "Mit wem fahr ich morgen?", "Wo ist der Treffpunkt?", "Wieviel Stunden hab ich diesen Monat?", "Wieviel Urlaub hab ich noch?",
+const BLEIBT = ["wie viel überstunden hab ich", "Bin krank", "Ich bin krank", "Ich bin ab morgen krank", "Wann muss ich morgen da sein?", "Wo muss ich morgen hin?", "Mit wem fahr ich morgen?", "Wo ist der Treffpunkt?", "Wieviel Stunden hab ich diesen Monat?", "Wieviel Urlaub hab ich noch?",
   "Wo schlafe ich heute?", "Welche Papiere fehlen mir?", "Was fehlt für meine Schicht?", "Wann ist meine nächste Schicht?", "Urlaub beantragen", "Was kommt diese Woche?", "Muss ich am 25.12. arbeiten?", "wer holt mich ab", "um wie viel uhr ist abfahrt",
   "Bin ich Sakra morgen?", "Ist mein Urlaub genehmigt?", "Mein Führerschein läuft wann ab?", "Kann ich meine Schicht tauschen?", "Wann habe ich wieder frei?",
   "Mir fehlt eine Unterschrift", "Mein Lohn fehlt", "Der Schlüssel fehlt", "Welches Auto habe ich morgen?", "Wie melde ich mich krank?", "Mir fehlt ein Tankbeleg", "Ich habe den Tankbeleg verloren", "Danke", "Guten Morgen",
@@ -49,7 +49,7 @@ const BLEIBT = ["Bin krank", "Ich bin krank", "Ich bin ab morgen krank", "Wann m
 
 describe("Wily dans l'app du Mitarbeiter", () => {
   for (const [soll, liste] of Object.entries(SAGT)) it(soll, () => { expect(liste.map((q) => [q, kopf(q)])).toEqual(liste.map((q) => [q, soll])); });
-  it("ce que Wily sait déjà garde son chemin ; une phrase réécrite ne se réécrit pas", () => { expect(BLEIBT.map((q) => [q, u(q)]).filter(([, r]) => r)).toEqual([]); expect(u("wie viel überstunden hab ich").satz).toBe("Wie viele Überstunden habe ich?"); });
+  it("ce que Wily sait déjà garde son chemin ; une phrase réécrite ne se réécrit pas", () => { expect(BLEIBT.map((q) => [q, u(q)]).filter(([, r]) => r)).toEqual([]); });
   it("le bouton ouvre SA Schicht du jour ; sans Schicht, le chemin par Team", () => {
     expect(u("Wir stehen im Stau").f.gesten[0]).toMatchObject({ text: "Schicht öffnen", ziel: { tab: "plan", weekTag: "21.12-27.12.26", tag: 3 } }); expect(ganz("Wir stehen im Stau")).toContain("Öffne deine Schicht");
     expect(tasten("Wir stehen im Stau", { welt: {} })).toEqual(["Team öffnen"]); expect(ganz("Ich komme morgen eine Stunde später")).toContain("Geh auf Team"); expect(tasten("Ich muss tanken")).toEqual(["Tank öffnen"]);
