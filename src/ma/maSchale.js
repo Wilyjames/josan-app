@@ -105,7 +105,7 @@ export const MA_HEUTE_BLOCK_SCHALTER = "ma:heute_block_1219";
 export const SCHALTER_GEMERKT_KEY = "v2:schalter_gemerkt";
 const gemerktAn = (key, speicher) => { try { return !!speicher && JSON.parse(speicher.getItem(SCHALTER_GEMERKT_KEY) || "{}")[key] === "an"; } catch { return false; } };
 export function heuteBlockAn(speicher = (typeof localStorage !== "undefined" ? localStorage : null)) { return gemerktAn(MA_HEUTE_BLOCK_SCHALTER, speicher); }
-/** Z4 (23.12.2026) — sans carte valable sur ce téléphone, la coque la demande au serveur (ma/heuteSofort.js). AUS : « nicht gelesen », comme hier. */
+/** Z4 (23.12.2026) — sans carte valable sur ce téléphone, la coque la demande au serveur (25.12. : plus rien au démarrage, le fichier est parti). AUS : « nicht gelesen », comme hier. */
 export const MA_HEUTE_SOFORT_SCHALTER = "perf:ma_heute_sofort_1223";
 export function heuteSofortAn(speicher = (typeof localStorage !== "undefined" ? localStorage : null)) { return gemerktAn(MA_HEUTE_SOFORT_SCHALTER, speicher); }
 /** Même clé — la coque reste devant l'app tant que celle-ci n'a rien à montrer (sinon la carte lue disparaît 1 à 2 s derrière « WIRD GELADEN »).
@@ -114,7 +114,7 @@ export function heuteSofortAn(speicher = (typeof localStorage !== "undefined" ? 
 export const SCHALE_HOECHSTENS_MS = 8000;
 export function appHatEtwas(schale) {
   const haus = schale && schale.parentElement; if (!haus) return true;
-  if (haus.querySelector(".boot,#boot0,.skel-lade")) return false;
+  if ([...haus.querySelectorAll(".boot,#boot0,.skel-lade")].some((e) => !(schale.contains && schale.contains(e)))) return false;   // l'image de démarrage de la coque elle-même ne compte pas
   const m = haus.querySelector(".macontent"), laenge = (e) => (e.textContent || "").trim().length;
   return m ? laenge(m) > 150 : laenge(haus) - laenge(schale) > 60;
 }
