@@ -27,7 +27,13 @@ export const ERINNERT_TUER = "bestaetigungErinnert";
 const ZU_VIELE = 200;
 
 /** « Remind everyone who has not confirmed » : la phrase en allemand, pour le catalogue des ordres. AUS, ou allemand : la phrase elle-même. */
-export const satzDeutsch = (satz, welt = null) => (kontoHandelnAn() && (satzAufDeutsch(satz, { namen: leuteVon(welt).map((m) => m && m.name) }) || {}).satz) || satz;
+const LEUTE_WORT = "(?:alle[nr]?|(?:meine[mnr]|unsere[mnr]|unserm|de[mn])\\s+(?:leuten?|team|teams|mannschaft|mitarbeitern|kollegen|teamleitern|kolonne))(?![\\p{L}])", AN_SIE = new RegExp(`^${LEUTE_WORT}`, "iu"), SACHE = /(?:^|\s)(?:nachricht|mail|e-mail|notiz|aufgabe|brief|kommentar|bericht|auf|ein|rein|dazu)$/iu;
+/** A5 25.12 : « Schreib allen: … » und « Teil Alba mit: … » sind dasselbe wie « Sag allen: … » ; sie wurden nur eine Aufgabe. */
+export function schreibAlsSag(satz, welt = null) {
+  const s = txt(satz), m = /^((?:bitte\s+)?)(?:schreibe?|teile?)\s+((?:mal\s+|bitte\s+|kurz\s+)*)(?:an\s+)?([^:]{2,80}?)(\s+mit)?\s*:\s*(\S.*)$/isu.exec(s); if (!m || (/^(?:bitte\s+)?teil/iu.test(s) !== !!m[4])) return satz; const wem = m[3], erstes = wem.split(/[\s,]+/u)[0].toLowerCase();
+  if (SACHE.test(wem)) return satz; const name = erstes.length > 2 && leuteVon(welt).some((x) => txt(x && x.name).toLowerCase().split(/\s+/u).includes(erstes)); return name || AN_SIE.test(wem) ? `${m[1]}Sag ${wem}: ${m[5].charAt(0).toUpperCase()}${m[5].slice(1)}` : satz;
+}
+export const satzDeutsch = (satz, welt = null) => { if (!kontoHandelnAn()) return satz; const s = (satzAufDeutsch(satz, { namen: leuteVon(welt).map((m) => m && m.name) }) || {}).satz || satz; return schreibAlsSag(s, welt); };
 
 // ---- le texte ---------------------------------------------------------------
 /** Le texte de la nouvelle, sans les mots de l'ordre ; `null` si la phrase n'en porte pas. */

@@ -118,6 +118,7 @@ export const FUEHRT_NICHT = Object.freeze({
   bestellungwer: ["Bestellungen für Material führt die App nicht, also auch nicht, wer sie freigegeben hat.", "Letzte Buchungen im Lager sage ich dir."],
   ausbezahlteueber: ["Ob Überstunden ausbezahlt oder gutgeschrieben wurden, führt die App nicht getrennt.", "Der Stand steht im Stundennachweis der Person, in der Zeile „AZK“."],
   naehe: ["Wer in der Nähe einer Person wohnt, sage ich nicht.", "Private Adressen nenne ich nicht. Passende Mitfahrten schlägt die Seite Fahrgemeinschaft vor."],
+  unterkunftfoto: ["Ein Foto legt Wily nicht in der Unterkunft ab.", "Fotos hängen dort an einem gemeldeten Problem: die Person fügt es in ihrer App bei der Meldung an, du siehst es in der Unterkunft unter „Probleme“."],
   baufotos: ["Fotos einer Baustelle zeige ich hier nicht.", "Sie stehen in der Dokumentation der Baustelle, mit Datum und Namen, auch die aus dem Bautagebuch."],
   wartezeitunterschrift: ["Wie lange ein Kunde bis zur Unterschrift braucht, misst die App nicht.", "Welche Leistungsnachweise auf die Unterschrift warten, sage ich dir."],
   kundezeiten: ["Ob der Kunde die Zeiten einer Schicht bestätigt hat, führt die App nicht.", "Ob unsere Leute zugesagt haben, sage ich dir. Was der Kunde unterschreibt, steht im Leistungsnachweis."],
@@ -142,6 +143,7 @@ const antwort = (x) => {
   if (k === "meinerolle") return satz(`Du bist als ${DROLE_LABEL[x.drole] || "Mitarbeiter"} angemeldet.`, [], { grenze: "Was dieses Profil sieht und ändert, steht in den Rechten. Ein anderes Profil gibt dir die Geschäftsführung oder der Administrator." });
   if (k === "pausenlaenge") { const m = (h) => pauseMinFor(h * 60, x.heute); return satz(`Die Pause richtet sich nach der Länge der Schicht: ${m(8)} Minuten bei 8 Stunden, ${m(10)} Minuten bei 10 Stunden, ${m(12)} Minuten bei 12 Stunden.`, [], { grenze: "Gemessen von Beginn bis Ende. Eine feste Uhrzeit dafür steht nicht im Plan." }); }
   const pf = k === "pfaendung" ? pfaendungSatz(x) : null; if (pf) return pf;
+  if (k === "unterkunftfoto" && txt(x.f.haus)) return satz(`${txt(x.f.haus)}: ${e[0]}`, [], { grenze: e[1] });
   return e ? satz(e[0], [], { grenze: e[1] }) : satz("Manches führt die App nicht, zum Beispiel Bankverbindungen oder Pfändungen.", [], { grenze: "Frag nach einer Sache, dann sage ich dir, ob es sie gibt." });
 };
 export const FUEHRT = {
