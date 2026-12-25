@@ -40,8 +40,8 @@ html.dos #fenster .zf .stauo{padding:0 0 var(--a4)}html.dos #fenster .zf .stauo>
 html.dos #fenster .zf .stauo .zz strong{font-size:14px;line-height:20px}
 html.dos #fenster .zf .blaett{margin-top:var(--a4);font-size:12px;color:var(--txt3)}
 /* Wege aus dem Fenster: Worte */
-html.dos #fenster#fenster>.zwege{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:0 var(--a5);margin:var(--a4) 0 0!important}
-html.dos #fenster#fenster>.zwege>button{flex:0 0 auto;width:auto;min-height:40px;padding:0!important;border:0;background:none;box-shadow:none;font-size:14px;font-weight:500;color:var(--txt2)}
+html.dos #fenster#fenster>.zwege{position:static;display:flex;flex-wrap:wrap;justify-content:flex-start;gap:0 var(--a5);margin:var(--a4) 0 0!important}
+html.dos #fenster#fenster>.zwege>button{flex:0 0 auto;width:auto;min-width:0;max-width:none;min-height:40px;margin:0;padding:0!important;border:0;background:none;box-shadow:none;font-size:14px;font-weight:500;color:var(--txt2)}
 html.dos #fenster#fenster>.zwege>button:hover{color:var(--txt)}html.dos #fenster#fenster>.zwege .ico{width:14px;height:14px;color:currentColor}
 @media(max-width:740px){
 html.dos #fenster:has(>.zf){width:100%;padding:var(--a5) var(--a4) max(16px,env(safe-area-inset-bottom))}
@@ -50,5 +50,7 @@ html.dos #fenster .zf :is(.zz,.staur) strong,html.dos #fenster .zf .staur,html.d
 html.dos #fenster .zf :is(.loes-ja,.loes-weg,.loes-z,.loes-mehr),html.dos #fenster#fenster>.zwege>button{min-height:44px}
 html.dos #fenster .zf .loes-ja{flex:1 1 auto}
 html.dos #fenster .zf .loes-r>.loes-p:not(:empty){padding:0 0 var(--a3) 0}
+html.dos #fenster .zf .loes-r .loes-z{width:120px}
+html.dos #fenster#fenster>.zwege{position:sticky;bottom:calc(-1*max(16px,env(safe-area-inset-bottom)));padding:var(--a2) 0;background:var(--p1)}
 html.dos #fenster .zf .zz small{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
 }
