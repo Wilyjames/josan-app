@@ -695,7 +695,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "lohn",
-   "recht": "src/modules/lohn/buero.js:393",
+   "recht": "src/modules/lohn/buero.js:391",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -703,7 +703,7 @@
    "notiz": "D5bis, Lot 2",
    "aktiv": true,
    "wo": [
-    "src/modules/lohn/buero.js:390"
+    "src/modules/lohn/buero.js:388"
    ]
   },
   {
@@ -713,7 +713,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "lohn",
-   "recht": "src/modules/lohn/buero.js:328",
+   "recht": "src/modules/lohn/buero.js:326",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -721,7 +721,7 @@
    "notiz": "D5bis, Lot 2",
    "aktiv": true,
    "wo": [
-    "src/modules/lohn/buero.js:323"
+    "src/modules/lohn/buero.js:321"
    ]
   },
   {
@@ -731,7 +731,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "lohn",
-   "recht": "src/modules/lohn/buero.js:354",
+   "recht": "src/modules/lohn/buero.js:352",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -739,7 +739,7 @@
    "notiz": "D5bis, Lot 2",
    "aktiv": true,
    "wo": [
-    "src/modules/lohn/buero.js:353"
+    "src/modules/lohn/buero.js:351"
    ]
   },
   {
@@ -785,7 +785,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "lohn",
-   "recht": "src/modules/lohn/buero.js:491",
+   "recht": "src/modules/lohn/buero.js:489",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -793,7 +793,7 @@
    "notiz": "D5bis, Lot 2",
    "aktiv": true,
    "wo": [
-    "src/modules/lohn/buero.js:467"
+    "src/modules/lohn/buero.js:465"
    ]
   },
   {
@@ -803,7 +803,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "lohn",
-   "recht": "src/modules/lohn/buero.js:904",
+   "recht": "src/modules/lohn/buero.js:902",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -811,7 +811,7 @@
    "notiz": "D5bis, Lot 2",
    "aktiv": true,
    "wo": [
-    "src/modules/lohn/buero.js:523"
+    "src/modules/lohn/buero.js:521"
    ]
   },
   {
@@ -821,7 +821,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "lohn",
-   "recht": "src/modules/lohn/buero.js:588",
+   "recht": "src/modules/lohn/buero.js:586",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -829,7 +829,7 @@
    "notiz": "D5bis, Lot 2",
    "aktiv": true,
    "wo": [
-    "src/modules/lohn/buero.js:586"
+    "src/modules/lohn/buero.js:584"
    ]
   },
   {
@@ -847,7 +847,7 @@
    "notiz": "D5bis, Lot 2",
    "aktiv": true,
    "wo": [
-    "src/modules/lohn/buero.js:710"
+    "src/modules/lohn/buero.js:708"
    ]
   },
   {
@@ -865,7 +865,7 @@
    "notiz": "D5bis, Lot 2",
    "aktiv": true,
    "wo": [
-    "src/modules/lohn/buero.js:836"
+    "src/modules/lohn/buero.js:834"
    ]
   },
   {
@@ -883,7 +883,7 @@
    "notiz": "D5bis, Lot 2",
    "aktiv": true,
    "wo": [
-    "src/modules/lohn/components/BueroTab.jsx:528"
+    "src/modules/lohn/components/BueroTab.jsx:530"
    ]
   },
   {
@@ -893,7 +893,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "lohn",
-   "recht": "src/modules/lohn/buero.js:904",
+   "recht": "src/modules/lohn/buero.js:902",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -901,7 +901,7 @@
    "notiz": "D5bis, Lot 2",
    "aktiv": true,
    "wo": [
-    "src/modules/lohn/buero.js:648"
+    "src/modules/lohn/buero.js:646"
    ]
   },
   {
@@ -929,7 +929,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "lohn",
-   "recht": "src/modules/lohn/buero.js:904",
+   "recht": "src/modules/lohn/buero.js:902",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -937,7 +937,7 @@
    "notiz": "D5bis, Lot 2",
    "aktiv": true,
    "wo": [
-    "src/modules/lohn/buero.js:686"
+    "src/modules/lohn/buero.js:684"
    ]
   },
   {
@@ -4221,7 +4221,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Der Lohnmanager speichert eine AZK-Einstellung ab Monat, einen Modus je MA oder einen Auszahlungsschalter.",
-    "beleg": "src/modules/lohn/components/AzkEinstellungen.jsx:58"
+    "beleg": "src/modules/lohn/components/AzkEinstellungen.jsx:59"
    },
    "erkennung": {
     "heute": null,
@@ -4233,19 +4233,19 @@
    },
    "endSignal": {
     "name": "Toast 'AZK-Einstellung gespeichert'",
-    "beleg": "src/modules/lohn/components/AzkEinstellungen.jsx:62"
+    "beleg": "src/modules/lohn/components/AzkEinstellungen.jsx:63"
    },
    "schritte": [
     {
      "geste": "lohn.azkEinstellungSetzen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/AzkEinstellungen.jsx:152",
+     "ecran": "src/modules/lohn/components/AzkEinstellungen.jsx:153",
      "nr": 1,
      "titel_de": "Einstellung ab Monat speichern / zuruecknehmen",
-     "beleg": "src/modules/lohn/components/AzkEinstellungen.jsx:60",
+     "beleg": "src/modules/lohn/components/AzkEinstellungen.jsx:61",
      "schreibt": "state:azkeinstellungen (append-only)",
      "auch": [],
-     "rechtZeile": "src/modules/lohn/components/AzkEinstellungen.jsx:39",
+     "rechtZeile": "src/modules/lohn/components/AzkEinstellungen.jsx:40",
      "stufen": {
       "1": "Regler ohne Wirkung: kein Code informiert vor der Geste; der Zwilling muesste eine Glocke/Kachel an dispo:lohn senden.",
       "2": "Regler ohne Wirkung: kein Vorschlag wird vorbereitet; der Zwilling muesste den Entwurf der Geste vorbefuellen.",
@@ -4256,14 +4256,14 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/AzkEinstellungen.jsx:72",
+      "3": "src/modules/lohn/components/AzkEinstellungen.jsx:73",
       "4": null,
       "5": null
      },
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/lohn/components/AzkEinstellungen.jsx:39"
+      "beleg": "src/modules/lohn/components/AzkEinstellungen.jsx:40"
      },
      "schutz": null
     },
@@ -4813,7 +4813,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Klick auf 'DATEV (Buero)'.",
-    "beleg": "src/modules/lohn/components/BueroTab.jsx:519"
+    "beleg": "src/modules/lohn/components/BueroTab.jsx:521"
    },
    "erkennung": {
     "heute": null,
@@ -4825,16 +4825,16 @@
    },
    "endSignal": {
     "name": "export_datev (Verlauf)",
-    "beleg": "src/modules/lohn/components/BueroTab.jsx:546"
+    "beleg": "src/modules/lohn/components/BueroTab.jsx:548"
    },
    "schritte": [
     {
      "geste": "lohn.bueroDatevExportieren",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroTab.jsx:550",
+     "ecran": "src/modules/lohn/components/BueroTab.jsx:552",
      "nr": 1,
      "titel_de": "Prueflisten (DATEV-PNr., ohne Stundenlohn), Vermerk, Datei, Verlauf",
-     "beleg": "src/modules/lohn/components/BueroTab.jsx:528",
+     "beleg": "src/modules/lohn/components/BueroTab.jsx:530",
      "schreibt": "Datei (dateiAusgeben) + Verlauf export_datev",
      "auch": [],
      "rechtZeile": "src/modules/lohn/components/BueroTab.jsx:140",
@@ -4848,14 +4848,14 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/BueroTab.jsx:539",
+      "3": "src/modules/lohn/components/BueroTab.jsx:541",
       "4": null,
       "5": null
      },
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/lohn/components/BueroTab.jsx:525"
+      "beleg": "src/modules/lohn/components/BueroTab.jsx:527"
      },
      "schutz": "lohn.buero.exportOhneSatz"
     }
@@ -4888,7 +4888,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Der Lohnmanager speichert Konditionen in der Karte Buero-Konditionen oder im Formular Buero-Personal.",
-    "beleg": "src/modules/lohn/components/BueroTab.jsx:451"
+    "beleg": "src/modules/lohn/components/BueroTab.jsx:452"
    },
    "erkennung": {
     "heute": null,
@@ -4896,23 +4896,23 @@
    },
    "signal": {
     "name": "buero_kondition (Verlauf)",
-    "beleg": "src/modules/lohn/buero.js:656"
+    "beleg": "src/modules/lohn/buero.js:654"
    },
    "endSignal": {
     "name": "buero_kondition / buero_kondition_entfernt (Verlauf)",
-    "beleg": "src/modules/lohn/buero.js:697"
+    "beleg": "src/modules/lohn/buero.js:695"
    },
    "schritte": [
     {
      "geste": "lohn.bueroKonditionSetzen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroTab.jsx:589",
+     "ecran": "src/modules/lohn/components/BueroTab.jsx:592",
      "nr": 1,
      "titel_de": "Fixgehalt/Soll in state:buerokonfig (Monat offen)",
-     "beleg": "src/modules/lohn/buero.js:648",
+     "beleg": "src/modules/lohn/buero.js:646",
      "schreibt": "state:buerokonfig + Verlauf buero_kondition",
      "auch": [],
-     "rechtZeile": "src/modules/lohn/buero.js:904",
+     "rechtZeile": "src/modules/lohn/buero.js:902",
      "stufen": {
       "1": "Regler ohne Wirkung: kein Code informiert vor der Geste; der Zwilling muesste eine Glocke/Kachel an dispo:lohn senden.",
       "2": "Regler ohne Wirkung: kein Vorschlag wird vorbereitet; der Zwilling muesste den Entwurf der Geste vorbefuellen.",
@@ -4923,14 +4923,14 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/BueroTab.jsx:454",
+      "3": "src/modules/lohn/components/BueroTab.jsx:455",
       "4": null,
       "5": null
      },
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/lohn/buero.js:651"
+      "beleg": "src/modules/lohn/buero.js:649"
      },
      "schutz": "lohn.buero.monatGeschlossen"
     },
@@ -4968,13 +4968,13 @@
     {
      "geste": "lohn.bueroKonditionEntfernen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroTab.jsx:594",
+     "ecran": "src/modules/lohn/components/BueroTab.jsx:597",
      "nr": 3,
      "titel_de": "Kondition entfernen (Pflichtgrund)",
-     "beleg": "src/modules/lohn/buero.js:686",
+     "beleg": "src/modules/lohn/buero.js:684",
      "schreibt": "state:buerokonfig + Verlauf buero_kondition_entfernt",
      "auch": [],
-     "rechtZeile": "src/modules/lohn/buero.js:904",
+     "rechtZeile": "src/modules/lohn/buero.js:902",
      "stufen": {
       "1": "Regler ohne Wirkung: kein Code informiert vor der Geste; der Zwilling muesste eine Glocke/Kachel an dispo:lohn senden.",
       "2": "Regler ohne Wirkung: kein Vorschlag wird vorbereitet; der Zwilling muesste den Entwurf der Geste vorbefuellen.",
@@ -4985,14 +4985,14 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/BueroTab.jsx:493",
+      "3": "src/modules/lohn/components/BueroTab.jsx:494",
       "4": null,
       "5": null
      },
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/lohn/buero.js:688"
+      "beleg": "src/modules/lohn/buero.js:686"
      },
      "schutz": "lohn.buero.pflichtgrund"
     }
@@ -5023,10 +5023,10 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Der Lohnmanager schliesst den Buero-Monat (alle Zeilen geprueft).",
-    "beleg": "src/modules/lohn/components/BueroTab.jsx:925"
+    "beleg": "src/modules/lohn/components/BueroTab.jsx:929"
    },
    "erkennung": {
-    "heute": "src/modules/lohn/components/BueroTab.jsx:350",
+    "heute": "src/modules/lohn/components/BueroTab.jsx:351",
     "fehlt_de": "Der Monatswechsel ist kein Ausloeser: kein frist_cron meldet 'Buero-Monat M noch offen'."
    },
    "signal": {
@@ -5035,16 +5035,16 @@
    },
    "endSignal": {
     "name": "Glocke buero_monat_geschlossen",
-    "beleg": "src/modules/lohn/buero.js:818"
+    "beleg": "src/modules/lohn/buero.js:816"
    },
    "schritte": [
     {
      "geste": "lohn.bueroMonatSchliessen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroTab.jsx:925",
+     "ecran": "src/modules/lohn/components/BueroTab.jsx:929",
      "nr": 1,
      "titel_de": "Monat schliessen: Photo bueroSchnappschuss, Verriegelung, Glocke",
-     "beleg": "src/modules/lohn/buero.js:710",
+     "beleg": "src/modules/lohn/buero.js:708",
      "schreibt": "state:bueroabschluss + Verlauf buero_monat_geschlossen + Glocke dispo:lohn (und dispo:chefin)",
      "auch": [
       "chefin (Glocke, ohne lohn:glocken_nur_lohn)"
@@ -5060,24 +5060,24 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/BueroTab.jsx:947",
+      "3": "src/modules/lohn/components/BueroTab.jsx:951",
       "4": null,
       "5": null
      },
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/lohn/buero.js:711"
+      "beleg": "src/modules/lohn/buero.js:709"
      },
      "schutz": "lohn.katalog.paie"
     },
     {
      "geste": "lohn.bueroMonatOeffnen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroTab.jsx:897",
+     "ecran": "src/modules/lohn/components/BueroTab.jsx:901",
      "nr": 2,
      "titel_de": "Buero-Monat wieder oeffnen (Pflichtgrund, Glocke)",
-     "beleg": "src/modules/lohn/buero.js:836",
+     "beleg": "src/modules/lohn/buero.js:834",
      "schreibt": "state:bueroabschluss status offen + Verlauf buero_monat_geoeffnet + Glocke",
      "auch": [],
      "rechtZeile": "src/lib/roles.js:1142",
@@ -5091,14 +5091,14 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/BueroTab.jsx:899",
+      "3": "src/modules/lohn/components/BueroTab.jsx:903",
       "4": null,
       "5": null
      },
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/lohn/buero.js:837"
+      "beleg": "src/modules/lohn/buero.js:835"
      },
      "schutz": "lohn.buero.pflichtgrund"
     }
@@ -5454,7 +5454,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Der Lohnmanager traegt einen Buero-Tag ein (Formular Buero-Tag erfassen) oder korrigiert/loescht eine Zeile.",
-    "beleg": "src/modules/lohn/components/BueroTab.jsx:442"
+    "beleg": "src/modules/lohn/components/BueroTab.jsx:443"
    },
    "erkennung": {
     "heute": null,
@@ -5462,17 +5462,17 @@
    },
    "signal": {
     "name": "buero_erfasst (Verlauf)",
-    "beleg": "src/modules/lohn/buero.js:313"
+    "beleg": "src/modules/lohn/buero.js:311"
    },
    "endSignal": {
     "name": "buero_erfasst / buero_bearbeitet (Verlauf)",
-    "beleg": "src/modules/lohn/buero.js:440"
+    "beleg": "src/modules/lohn/buero.js:438"
    },
    "schritte": [
     {
      "geste": "lohn.bueroEintragen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroTab.jsx:662",
+     "ecran": "src/modules/lohn/components/BueroTab.jsx:666",
      "nr": 1,
      "titel_de": "Buero-Tag erfassen (Rueckfragen, Sendeschluessel, Porte eintragen)",
      "beleg": "src/modules/lohn/buero.js:219",
@@ -5489,7 +5489,7 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/BueroTab.jsx:444",
+      "3": "src/modules/lohn/components/BueroTab.jsx:445",
       "4": null,
       "5": null
      },
@@ -5503,15 +5503,15 @@
     {
      "geste": "lohn.bueroBearbeiten",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroTab.jsx:799",
+     "ecran": "src/modules/lohn/components/BueroTab.jsx:803",
      "nr": 2,
      "titel_de": "Buero-Zeile korrigieren (Pflichtgrund, Haken faellt, Glocke an MA)",
-     "beleg": "src/modules/lohn/buero.js:390",
+     "beleg": "src/modules/lohn/buero.js:388",
      "schreibt": "state:buero + Verlauf buero_bearbeitet + Glocke ma:<id> buero_pruefung",
      "auch": [
       "mitarbeiter (Glocke)"
      ],
-     "rechtZeile": "src/modules/lohn/buero.js:393",
+     "rechtZeile": "src/modules/lohn/buero.js:391",
      "stufen": {
       "1": "Regler ohne Wirkung: kein Code informiert vor der Geste; der Zwilling muesste eine Glocke/Kachel an dispo:lohn senden.",
       "2": "Regler ohne Wirkung: kein Vorschlag wird vorbereitet; der Zwilling muesste den Entwurf der Geste vorbefuellen.",
@@ -5522,27 +5522,27 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/BueroTab.jsx:803",
+      "3": "src/modules/lohn/components/BueroTab.jsx:807",
       "4": null,
       "5": null
      },
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/lohn/buero.js:392"
+      "beleg": "src/modules/lohn/buero.js:390"
      },
      "schutz": "lohn.buero.pflichtgrund"
     },
     {
      "geste": "lohn.bueroLoeschen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroTab.jsx:752",
+     "ecran": "src/modules/lohn/components/BueroTab.jsx:756",
      "nr": 3,
      "titel_de": "Buero-Zeile in den Papierkorb (Pflichtgrund; Halbtag-Urlaub zurueck)",
-     "beleg": "src/modules/lohn/buero.js:323",
+     "beleg": "src/modules/lohn/buero.js:321",
      "schreibt": "state:buero (geloescht) + Verlauf buero_geloescht; bei Quelle ausnahme urlaubStornieren",
      "auch": [],
-     "rechtZeile": "src/modules/lohn/buero.js:328",
+     "rechtZeile": "src/modules/lohn/buero.js:326",
      "stufen": {
       "1": "Regler ohne Wirkung: kein Code informiert vor der Geste; der Zwilling muesste eine Glocke/Kachel an dispo:lohn senden.",
       "2": "Regler ohne Wirkung: kein Vorschlag wird vorbereitet; der Zwilling muesste den Entwurf der Geste vorbefuellen.",
@@ -5553,27 +5553,27 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/BueroTab.jsx:760",
+      "3": "src/modules/lohn/components/BueroTab.jsx:764",
       "4": null,
       "5": null
      },
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/lohn/buero.js:338"
+      "beleg": "src/modules/lohn/buero.js:336"
      },
      "schutz": "lohn.buero.pflichtgrund"
     },
     {
      "geste": "lohn.bueroWiederherstellen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroTab.jsx:841",
+     "ecran": "src/modules/lohn/components/BueroTab.jsx:845",
      "nr": 4,
      "titel_de": "Buero-Zeile aus dem Papierkorb zurueckholen",
-     "beleg": "src/modules/lohn/buero.js:353",
+     "beleg": "src/modules/lohn/buero.js:351",
      "schreibt": "state:buero + Verlauf buero_wiederhergestellt",
      "auch": [],
-     "rechtZeile": "src/modules/lohn/buero.js:354",
+     "rechtZeile": "src/modules/lohn/buero.js:352",
      "stufen": {
       "1": "Regler ohne Wirkung: kein Code informiert vor der Geste; der Zwilling muesste eine Glocke/Kachel an dispo:lohn senden.",
       "2": "Regler ohne Wirkung: kein Vorschlag wird vorbereitet; der Zwilling muesste den Entwurf der Geste vorbefuellen.",
@@ -5584,14 +5584,14 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/BueroTab.jsx:842",
+      "3": "src/modules/lohn/components/BueroTab.jsx:846",
       "4": null,
       "5": null
      },
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/lohn/buero.js:354"
+      "beleg": "src/modules/lohn/buero.js:352"
      },
      "schutz": null
     }
@@ -5622,10 +5622,10 @@
    "ereignis": {
     "art": "db_schreiben",
     "text_de": "Eine Buero-Zeile ohne Haken liegt in state:buero (nach eintragen oder Monat uebernehmen).",
-    "beleg": "src/modules/lohn/buero.js:312"
+    "beleg": "src/modules/lohn/buero.js:310"
    },
    "erkennung": {
-    "heute": "src/modules/lohn/buero.js:1168",
+    "heute": "src/modules/lohn/buero.js:1166",
     "fehlt_de": "bueroOffeneEintraege zaehlt nur am Schirm; kein Signal/keine Glocke an die pruefende zweite Person."
    },
    "signal": {
@@ -5634,21 +5634,21 @@
    },
    "endSignal": {
     "name": "Glocke buero_geprueft an ma:<id>",
-    "beleg": "src/modules/lohn/buero.js:512"
+    "beleg": "src/modules/lohn/buero.js:510"
    },
    "schritte": [
     {
      "geste": "lohn.bueroPruefen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroTab.jsx:725",
+     "ecran": "src/modules/lohn/components/BueroTab.jsx:729",
      "nr": 1,
      "titel_de": "Eine Zeile validieren (Vier-Augen, Freigabe-Sperre)",
-     "beleg": "src/modules/lohn/buero.js:467",
+     "beleg": "src/modules/lohn/buero.js:465",
      "schreibt": "state:buero geprueft + Verlauf buero_geprueft + Glocke ma:<id>",
      "auch": [
       "mitarbeiter (Glocke)"
      ],
-     "rechtZeile": "src/modules/lohn/buero.js:491",
+     "rechtZeile": "src/modules/lohn/buero.js:489",
      "stufen": {
       "1": "Regler ohne Wirkung: kein Code informiert vor der Geste; der Zwilling muesste eine Glocke/Kachel an dispo:lohn senden.",
       "2": "Regler ohne Wirkung: kein Vorschlag wird vorbereitet; der Zwilling muesste den Entwurf der Geste vorbefuellen.",
@@ -5659,29 +5659,29 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/BueroTab.jsx:731",
+      "3": "src/modules/lohn/components/BueroTab.jsx:735",
       "4": null,
       "5": null
      },
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/lohn/buero.js:491"
+      "beleg": "src/modules/lohn/buero.js:489"
      },
      "schutz": "lohn.buero.vierAugen"
     },
     {
      "geste": "lohn.bueroMonatPruefen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroTab.jsx:916",
+     "ecran": "src/modules/lohn/components/BueroTab.jsx:920",
      "nr": 2,
      "titel_de": "Alle offenen Zeilen des Monats validieren",
-     "beleg": "src/modules/lohn/buero.js:523",
+     "beleg": "src/modules/lohn/buero.js:521",
      "schreibt": "state:buero (Haken je Zeile) + Verlauf buero_monat_geprueft + Glocke je MA",
      "auch": [
       "mitarbeiter (Glocke)"
      ],
-     "rechtZeile": "src/modules/lohn/buero.js:904",
+     "rechtZeile": "src/modules/lohn/buero.js:902",
      "stufen": {
       "1": "Regler ohne Wirkung: kein Code informiert vor der Geste; der Zwilling muesste eine Glocke/Kachel an dispo:lohn senden.",
       "2": "Regler ohne Wirkung: kein Vorschlag wird vorbereitet; der Zwilling muesste den Entwurf der Geste vorbefuellen.",
@@ -5692,29 +5692,29 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/BueroTab.jsx:917",
+      "3": "src/modules/lohn/components/BueroTab.jsx:921",
       "4": null,
       "5": null
      },
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/lohn/buero.js:904"
+      "beleg": "src/modules/lohn/buero.js:902"
      },
      "schutz": "lohn.buero.vierAugen"
     },
     {
      "geste": "lohn.bueroPruefungAufheben",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroTab.jsx:714",
+     "ecran": "src/modules/lohn/components/BueroTab.jsx:718",
      "nr": 3,
      "titel_de": "Validierung zuruecknehmen (Pflichtgrund, Glocke)",
-     "beleg": "src/modules/lohn/buero.js:586",
+     "beleg": "src/modules/lohn/buero.js:584",
      "schreibt": "state:buero (gepruefetZurueck) + Verlauf buero_pruefung_aufgehoben + Glocke ma:<id>",
      "auch": [
       "mitarbeiter (Glocke)"
      ],
-     "rechtZeile": "src/modules/lohn/buero.js:588",
+     "rechtZeile": "src/modules/lohn/buero.js:586",
      "stufen": {
       "1": "Regler ohne Wirkung: kein Code informiert vor der Geste; der Zwilling muesste eine Glocke/Kachel an dispo:lohn senden.",
       "2": "Regler ohne Wirkung: kein Vorschlag wird vorbereitet; der Zwilling muesste den Entwurf der Geste vorbefuellen.",
@@ -5725,14 +5725,14 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/BueroTab.jsx:716",
+      "3": "src/modules/lohn/components/BueroTab.jsx:720",
       "4": null,
       "5": null
      },
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/lohn/buero.js:587"
+      "beleg": "src/modules/lohn/buero.js:585"
      },
      "schutz": "lohn.buero.pflichtgrund"
     }
@@ -6591,7 +6591,7 @@
     {
      "geste": "lohn.fuhrparkAbzugBestaetigen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:80",
+     "ecran": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:81",
      "nr": 3,
      "titel_de": "Abzug bestaetigen (bei geschlossenem Monat: Folgemonat)",
      "beleg": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:37",
@@ -6610,7 +6610,7 @@
      },
      "ausfuehrung": {
       "1": null,
-      "2": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:69",
+      "2": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:70",
       "3": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:44",
       "4": null,
       "5": null
@@ -6625,7 +6625,7 @@
     {
      "geste": "lohn.fuhrparkAbzugAblehnen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:81",
+     "ecran": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:82",
      "nr": 4,
      "titel_de": "Abzug ablehnen (Pflichtgrund)",
      "beleg": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:49",
@@ -6642,7 +6642,7 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:54",
+      "3": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:55",
       "4": null,
       "5": null
      },
@@ -6957,7 +6957,7 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/KlaerungTab.jsx:585",
+      "3": "src/modules/lohn/components/KlaerungTab.jsx:586",
       "4": null,
       "5": null
      },
@@ -7716,7 +7716,7 @@
     {
      "geste": "lohn.konditionenZuruecknehmen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/KonditionenGueltigAb.jsx:355",
+     "ecran": "src/modules/lohn/components/KonditionenGueltigAb.jsx:356",
      "nr": 3,
      "titel_de": "Version zuruecknehmen (Pflichtgrund)",
      "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:136",
@@ -7733,7 +7733,7 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/KonditionenGueltigAb.jsx:358",
+      "3": "src/modules/lohn/components/KonditionenGueltigAb.jsx:359",
       "4": null,
       "5": null
      },
@@ -12267,7 +12267,7 @@
    "ablauf": "DL.lohn.azkEinstellungenPflegen",
    "art": "app_eingabe",
    "text_de": "Der Lohnmanager speichert eine AZK-Einstellung ab Monat, einen Modus je MA oder einen Auszahlungsschalter.",
-   "beleg": "src/modules/lohn/components/AzkEinstellungen.jsx:58",
+   "beleg": "src/modules/lohn/components/AzkEinstellungen.jsx:59",
    "erkennung": {
     "heute": null,
     "fehlt_de": "Keine Erkennung noetig (Regelpflege); fehlt hoechstens ein Hinweis bei Vertragswechsel eines MA."
@@ -12323,7 +12323,7 @@
    "ablauf": "DL.lohn.bueroDatevExport",
    "art": "app_eingabe",
    "text_de": "Klick auf 'DATEV (Buero)'.",
-   "beleg": "src/modules/lohn/components/BueroTab.jsx:519",
+   "beleg": "src/modules/lohn/components/BueroTab.jsx:521",
    "erkennung": {
     "heute": null,
     "fehlt_de": "Kein Anschluss an das Ende von DL.lohn.bueroMonatSchliessen."
@@ -12337,23 +12337,23 @@
    "ablauf": "DL.lohn.bueroKonditionSetzen",
    "art": "app_eingabe",
    "text_de": "Der Lohnmanager speichert Konditionen in der Karte Buero-Konditionen oder im Formular Buero-Personal.",
-   "beleg": "src/modules/lohn/components/BueroTab.jsx:451",
+   "beleg": "src/modules/lohn/components/BueroTab.jsx:452",
    "erkennung": {
     "heute": null,
     "fehlt_de": "Kein Signal fuer Buero-MA ohne Kondition (bueroOhneSatzPruefliste wirkt erst beim Export)."
    },
    "signal": {
     "name": "buero_kondition (Verlauf)",
-    "beleg": "src/modules/lohn/buero.js:656"
+    "beleg": "src/modules/lohn/buero.js:654"
    }
   },
   {
    "ablauf": "DL.lohn.bueroMonatSchliessen",
    "art": "app_eingabe",
    "text_de": "Der Lohnmanager schliesst den Buero-Monat (alle Zeilen geprueft).",
-   "beleg": "src/modules/lohn/components/BueroTab.jsx:925",
+   "beleg": "src/modules/lohn/components/BueroTab.jsx:929",
    "erkennung": {
-    "heute": "src/modules/lohn/components/BueroTab.jsx:350",
+    "heute": "src/modules/lohn/components/BueroTab.jsx:351",
     "fehlt_de": "Der Monatswechsel ist kein Ausloeser: kein frist_cron meldet 'Buero-Monat M noch offen'."
    },
    "signal": {
@@ -12393,23 +12393,23 @@
    "ablauf": "DL.lohn.bueroStundenErfassen",
    "art": "app_eingabe",
    "text_de": "Der Lohnmanager traegt einen Buero-Tag ein (Formular Buero-Tag erfassen) oder korrigiert/loescht eine Zeile.",
-   "beleg": "src/modules/lohn/components/BueroTab.jsx:442",
+   "beleg": "src/modules/lohn/components/BueroTab.jsx:443",
    "erkennung": {
     "heute": null,
     "fehlt_de": "Keine Erkennung: Buero-Stunden entstehen nur aus Eingabe. Ein Signal 'Buero-Tag ohne Eintrag' (Werktag im Vertrag ohne state:buero-Zeile und ohne Abwesenheit) fehlt; Grundlage waere kalenderVorschlag."
    },
    "signal": {
     "name": "buero_erfasst (Verlauf)",
-    "beleg": "src/modules/lohn/buero.js:313"
+    "beleg": "src/modules/lohn/buero.js:311"
    }
   },
   {
    "ablauf": "DL.lohn.bueroStundenPruefen",
    "art": "db_schreiben",
    "text_de": "Eine Buero-Zeile ohne Haken liegt in state:buero (nach eintragen oder Monat uebernehmen).",
-   "beleg": "src/modules/lohn/buero.js:312",
+   "beleg": "src/modules/lohn/buero.js:310",
    "erkennung": {
-    "heute": "src/modules/lohn/buero.js:1168",
+    "heute": "src/modules/lohn/buero.js:1166",
     "fehlt_de": "bueroOffeneEintraege zaehlt nur am Schirm; kein Signal/keine Glocke an die pruefende zweite Person."
    },
    "signal": {
@@ -13638,7 +13638,7 @@
    "id": "lohn.buero.vierAugen",
    "art": "garde_mensch",
    "deckel": 3,
-   "beleg": "src/modules/lohn/buero.js:1435",
+   "beleg": "src/modules/lohn/buero.js:1433",
    "text_de": "Wer eine Buero-Zeile erfasst oder zuletzt korrigiert hat, kann sie nicht selbst validieren (buero.js:496, monatPruefen buero.js:535).",
    "als_regler_de": "Stufe 1-2: Zwilling meldet/bereitet Pruefung fuer eine zweite Person vor. Stufe 3: heute. Stufe 4/5: der Zwilling darf nie selbst pruefen (er waere Erfasser und Pruefer zugleich).",
    "lot": 2
@@ -13647,7 +13647,7 @@
    "id": "lohn.buero.pflichtgrund",
    "art": "garde_mensch",
    "deckel": 3,
-   "beleg": "src/modules/lohn/buero.js:338",
+   "beleg": "src/modules/lohn/buero.js:336",
    "text_de": "Pflichtgrund fuer Papierkorb, Korrektur (buero.js:395), Pruefung aufheben (buero.js:590), Kondition entfernen (buero.js:688), Monat oeffnen (buero.js:844), Fiche loeschen (bueroPersonal.js:383).",
    "als_regler_de": "Stufe 3 bleibt Pflicht: ein vom Zwilling erzeugter Grund ist kein menschlicher Grund. Hoehere Stufen nur fuer reine Vorschlaege.",
    "lot": 2
@@ -14258,7 +14258,7 @@
    "quelle": "D4",
    "eintrag": "queryFn bueroRepository.konfigListe() vorgeladen, keine Schreibung",
    "ablauf": "DL.lohn.bueroKonditionSetzen",
-   "beleg": "src/modules/lohn/buero.js:623",
+   "beleg": "src/modules/lohn/buero.js:621",
    "lot": 2
   },
   {
@@ -14279,7 +14279,7 @@
    "quelle": "D5bis",
    "eintrag": "Sicherung schlank: Wiederherstellung spielt buero_monatsabschluss zuletzt ein",
    "ablauf": "DL.lohn.bueroMonatSchliessen",
-   "beleg": "src/modules/lohn/buero.js:777",
+   "beleg": "src/modules/lohn/buero.js:775",
    "lot": 2
   },
   {
@@ -14757,7 +14757,7 @@
    "lot": 1,
    "belege": [
     "src/lib/vorschau/lohn.js:31",
-    "src/modules/lohn/buero.js:710",
+    "src/modules/lohn/buero.js:708",
     "src/modules/lohn/components/LohnBereich.jsx:553",
     "src/modules/lohn/logic.js:298",
     "src/modules/lohn/repository.js:580",
