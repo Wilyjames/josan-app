@@ -539,7 +539,7 @@ export default function AuthGate() {
     //
     //  Le profil et l'etat suffisent : c'est eux, et eux seuls, que l'app lit
     //  pour decider des droits.
-    appVorladen(); if (letzteRolleLesen() === "mitarbeiter") maStartCodeVorladenBeimToken();   // r3638 TEMPO Folge 3) : der Code der MA-Startansicht schon beim Token (nur Chunks, keine Daten)
+    appVorladen(); if (letzteRolleLesen() === "mitarbeiter") maStartCodeVorladenBeimToken(); if (letzteRolleLesen() === "mitarbeiter") import("./ma/startKarte1225.js").then((m) => m.startKarteZeigen({ konto: session.user.id, profil: profilErinnert(session.user.id) })).catch(() => {});   // r3638 TEMPO Folge 3) : der Code der MA-Startansicht schon beim Token (nur Chunks, keine Daten)
     const werJetzt = (session.user && session.user.id) || null;
     if (profilFuer.current && werJetzt && profilFuer.current !== werJetzt) {
       setProfile(undefined); setZustand("laedt");
