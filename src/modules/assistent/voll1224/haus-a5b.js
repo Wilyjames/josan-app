@@ -82,6 +82,12 @@ async function stornoHaus(o) {
 }
 async function stornoLesen(o) {
   const A = await aufenthalt(o, BSP_STORNO); if (!A.b) return A; const { u, b, p, heute, zeilen } = A; const von = txt(b.von).slice(0, 10);
+  // A5 25.12 : « Storniere das Zimmer von Cleo ab Montag » : die Nächte davor bleiben
+  const abWort = /\bab\s+(?:dem\s+|dieser?\s+)?(\S+(?:\s+\S+)?)/iu.exec(o.satz), ab = abWort ? A5_INNEN.tagIm(abWort[1], o.jetzt) : null;
+  if (ab && ab > heute && von < ab) {
+    const letzte = berlinTagPlus(ab, -1), bis = txt(b.bis).slice(0, 10); if (bis && bis < ab) return { zeilen, halt: `Der Aufenthalt von ${p.name} endet schon am ${anzeigeTag(bis)}. Ab ${anzeigeTag(ab)} ist nichts reserviert.` };
+    return { zeilen: [...zeilen, ["Frei ab", anzeigeTag(ab)], ["Letzte Nacht", anzeigeTag(letzte)]], offen: ["Die Nächte davor bleiben stehen.", "Vertrag und Miete der Unterkunft ändern sich nicht."], schritt: { porte: UK_TUER.AUSZUG, args: { unterkunftId: u.id, belegungId: b.id, tag: letzte, vorher: { von: b.von, bis: b.bis || "" }, ...profil(o) }, text: `Das Bett ab ${anzeigeTag(ab)} freigeben${txt(b.maId) ? "; die Person bekommt eine Nachricht" : ""}` } };
+  }
   if (von <= heute) {   // schon begonnen : die Nächte bis heute bleiben, der Aufenthalt endet heute (Tür des Auszugs)
     if (txt(b.bis).slice(0, 10) === heute) return { zeilen, halt: `Der Aufenthalt von ${p.name} endet schon heute.` };
     return { zeilen: [...zeilen, ["Neu", `Auszug heute, ${anzeigeTag(heute)}`]], offen: [`Der Aufenthalt hat am ${anzeigeTag(von)} begonnen: die Nächte bis heute bleiben stehen. Soll er an einem anderen Tag enden, sag: Trag den Auszug von ${p.name} am … ein`],

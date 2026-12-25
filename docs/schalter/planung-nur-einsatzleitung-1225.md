@@ -12,3 +12,5 @@ Allumée au test et en production le 25.12.2026. Migrations `20261224019800`, `2
 **Pas touché.** Les rappels et messages, les délais (TÜV, Führerschein), ce que l'ouvrier fait lui-même. Les droits d'écriture à la main dans les écrans : lot à part.
 
 **Éteinte.** Les règles d'hier ; les niveaux restent à 3 tant que l'inverse n'est pas jouée.
+
+**Correction du Chef, 25.12. vers 15:00 (vaut sur tout ce qui précède).** 1) Par standard rien ne part seul en planification et en paie, mais tout se fait sur commande, et tout se règle, automatique compris : 3 est le standard, un niveau 4 posé exprès vaut (`20261224020700`). 2) On n'enlève à personne les droits de son travail : le Ja revient aux métiers (`20261224020800`), dans l'app les droits d'écriture d'avant décident seuls. La clé ne dit plus qui planifie.
