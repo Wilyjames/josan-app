@@ -26,7 +26,7 @@ const RUHET = (() => {
     suchen(f.value); if (FRAGE.test(t) || (STIMME.an && !document.querySelector('#treffer button:not(.rfrag)'))) act('ruheFrage');   /* gesprochen und kein Ort heißt so: Es war ein Satz für Wily */
   }
   function hoeren() {
-    if (STIMME.hoert) { if (!$('suche') || !$('fenster').open) oeffneSuche(); return STIMME.hoere({ feld: () => $('suche'), sagt, fertig }); }
+    if (STIMME.hoert) { if (!$('suche') || !$('fenster').open) oeffneSuche(); return STIMME.hoere({ suche: true, feld: () => $('suche'), sagt, fertig }); }
     if (R) return stille(); if (!$('suche') || !$('fenster').open) oeffneSuche();   /* gerade geschlossen, steht das alte Feld noch unsichtbar da */
     const r = R = new HOERT(); r.lang = 'de-DE'; r.interimResults = true; r.continuous = false; let text = ''; sagt('Ich höre zu …');
     r.onresult = e => { text = [...e.results].map(x => x[0].transcript).join(' ').trim(); const f = $('suche'); if (f) f.value = text; };

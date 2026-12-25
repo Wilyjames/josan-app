@@ -12,7 +12,7 @@ const STIMME = (() => {
   const GRUND = { stumm: 'Ich habe nichts gehört. Tippe noch einmal auf das Mikrofon.', gesperrt: 'Das Mikrofon ist nicht freigegeben. Du kannst es im Browser erlauben oder tippen.', kein_mikrofon: 'Dieses Gerät hat kein Mikrofon frei. Du kannst tippen.', geraet: 'Ich kann gerade nicht zuhören. Bitte Netz und freien Speicher prüfen, oder tippen.' };
   /* ---------- Hören: { feld(), sagt(Text), fertig(Text) } ---------- */
   let NR = 0, L = null, uhr = 0;
-  const zeichen = () => { for (const b of document.querySelectorAll('[data-do="ruheMikro"].rmik,.wmik')) { b.classList.toggle('hoert', !!L); b.setAttribute('aria-pressed', L ? 'true' : 'false'); b.setAttribute('aria-label', L ? 'Fertig gesprochen' : 'Sprechen'); } };
+  const zeichen = () => { for (const b of document.querySelectorAll('[data-do="ruheMikro"].rmik,.wmik')) { const j = !!L && b.matches('.rmik') === !!L.suche; /* nur das Feld, in das gerade gesprochen wird */ b.classList.toggle('hoert', j); b.setAttribute('aria-pressed', j ? 'true' : 'false'); b.setAttribute('aria-label', j ? 'Fertig gesprochen' : 'Sprechen'); } };
   const weg = () => { clearTimeout(uhr); L = null; zeichen(); };
   function hoere(o) {
     if (L) { post({ art: 'stadt-ohr', nr: L.nr, tun: 'fertig' }); return; }   /* der zweite Tipp: fertig gesprochen */
@@ -56,23 +56,24 @@ const STIMME = (() => {
   let MN = 0, SP = 0, GEFRAGT = 0, GELESEN = null;
   const satz = t => { const s = String(t || '').replace(/\s*·\s*/g, ', ').replace(/\s+/g, ' ').trim(); return !s ? '' : /[.!?…:]$/.test(s) ? s : s + '.'; };
   const zeile = e => [...e.childNodes].map(n => n.textContent.trim()).filter(Boolean).join(', ');
-  function worte() {
-    const F = $('fenster'), k = F.querySelector('.sprich span'); if (!k) return ''; const W = k.closest('[data-jo],.dtWily') || F, aus = [satz(k.textContent)];
-    for (const e of W.querySelectorAll('p,.zeile strong,.joka .split')) { if (e.matches('.jofr,.joq,#josanSagt,.hinw') || e.closest('.pl,.josan-feld,details:not([open])') || (e.closest('.zeile') && !e.matches('strong'))) continue; aus.push(satz(zeile(e))); }
+  function worte(F = $('fenster')) {
+    const k = F.querySelector('.sprich span'); if (!k) return ''; const W = k.closest('[data-jo],.dtWily') || F, aus = [satz(k.textContent)];
+    for (const e of W.querySelectorAll('p,.zeile strong,.joka .split')) { if (e.matches('.jofr,.joq,#josanSagt,.hinw') || e.closest('.pl,.josan-feld,.wwahl,details:not([open])') || (e.closest('.zeile') && !e.matches('strong'))) continue; aus.push(satz(zeile(e))); }
     const g = W.querySelector('.hinw span'); if (g) aus.push(satz(g.textContent));   /* der erste Vorbehalt gehört zur Antwort */
     return aus.filter(Boolean).join(' ');
   }
-  const lautZ = () => { const b = $('wilyLaut'); if (!b) return; b.innerHTML = SP ? ico('ruhig') : ico('laut'); b.setAttribute('aria-pressed', SP ? 'true' : 'false'); b.setAttribute('aria-label', SP ? 'Vorlesen stoppen' : 'Antwort vorlesen'); b.title = b.getAttribute('aria-label'); };
+  const lautZ = () => { for (const b of document.querySelectorAll('.wlaut')) lautB(b); }, lautB = b => { b.innerHTML = SP ? ico('ruhig') : ico('laut'); b.setAttribute('aria-pressed', SP ? 'true' : 'false'); b.setAttribute('aria-label', SP ? 'Vorlesen stoppen' : 'Antwort vorlesen'); b.title = b.getAttribute('aria-label'); };
   const schweig = () => { if (!SP) return; post({ art: 'stadt-mund', nr: SP, tun: 'still' }); SP = 0; lautZ(); };
-  const lies = (text) => { const t = typeof text === 'string' ? text.trim() : worte(); if (!t) return; schweig(); SP = ++MN; GELESEN = t; post({ art: 'stadt-mund', nr: SP, tun: 'lesen', text: t }); lautZ(); };
-  ACT.wilyLaut = () => (SP ? schweig() : lies());
-  /** Für ein Feld, dessen Antwort nicht im Fenster steht (Smart und Wily in der Tafel): vorgelesen nur, wenn gerade gesprochen gefragt wurde */
-  const antwortet = t => { if (GEFRAGT) { GEFRAGT = 0; lies(String(t || '')); } };
+  const lies = (was) => { const t = typeof was === 'string' ? was.trim() : worte(was && was.querySelector ? was : undefined); if (!t) return; schweig(); SP = ++MN; GELESEN = t; post({ art: 'stadt-mund', nr: SP, tun: 'lesen', text: t }); lautZ(); };
+  let WO = null; ACT.wilyLaut = () => (SP ? schweig() : lies($('fenster').open ? $('fenster') : WO && WO.isConnected ? WO : $('smartAntwort')));   /* über der Tafel ein Fenster: dessen Antwort */
+  const mitKnopf = W => { const s = W.querySelector('.sprich'); if (s && s.querySelector('span') && !s.querySelector('.wlaut')) s.insertAdjacentHTML('beforeend', '<button type="button" class="wlaut" data-do="wilyLaut"></button>'); lautZ(); };
+  /** Für ein Feld, dessen Antwort nicht im Fenster steht (Smart und Wily in der Tafel, smart-tafel.js): `W` ihr Platz, `z` ihr Stand (JOSANHIER.stand). Vorgelesen nur, wenn gerade gesprochen gefragt wurde, und erst die fertige Antwort */
+  const antwortet = (W, z) => { if (!W || !W.querySelector) return; WO = W; if (!z || z.stand !== 'da' || (z.a && z.a.wartet)) { schweig(); return; } mitKnopf(W); if (GEFRAGT) { GEFRAGT = 0; lies(W); } };
   /** Gerade gesprochen gefragt: Die Antwort darauf wird vorgelesen, einmal, sobald sie ganz da steht. */
   function antwort() {
     const F = $('fenster'), s = F.querySelector('.sprich'); if (!s || !s.querySelector('span')) return; const st = typeof JOSANHIER !== 'undefined' ? JOSANHIER.stand : null;
     if (F.querySelector('[data-jo="liest"]') || (F.querySelector('[data-jo="da"]') && st && st.a && st.a.wartet)) return;   /* „wird gerade gelesen“ ist noch keine Antwort */
-    if (!F.querySelector('#wilyLaut')) s.insertAdjacentHTML('beforeend', '<button type="button" id="wilyLaut" class="wlaut" data-do="wilyLaut"></button>'); lautZ();
+    mitKnopf(F);
     if (GEFRAGT && F.querySelector('[data-jo="da"],.dtWily .sprich')) { GEFRAGT = 0; lies(); }
   }
   { const alt = fenster; fenster = function (...x) { still(); schweig(); const o = alt(...x); mikro($('fenster')); setTimeout(() => { mikro($('fenster')); antwort(); }, 0); /* josan.js hängt sein Feld erst danach an */ return o; }; }
