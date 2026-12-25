@@ -9,6 +9,7 @@
 //  390 / 1440 / 1920, clair et sombre :
 //   ① aucun libellé de fonction ni de projet tronqué (ni « … », ni débord), la valeur collée au bord droit de sa ligne ;
 //   ② titre de section (« Soll je Projekt und Funktion », « LN-Schritte ») plus grand que le nom du projet ;
+import { readFileSync } from "node:fs";
 //   ③ aucun bloc de la carte étiré au-delà de son contenu ;
 //   ④ une seule unité par ligne d'attente (« 74 Tage », jamais « 1784,7 Std. » à côté de « Tage ») ;
 //   ⑤ chiffres de Totzeit et du Beobachter à la taille de valeur du kit (--tbd-t-md), en encre ; l'alerte reste au
@@ -80,6 +81,7 @@ async function lageRendern(karte) {
   return { html, lage, kette, zeilen };
 }
 
+const MASSE = readFileSync(new URL("../../../public/fonts/josan-1.css", import.meta.url), "utf8");   // --jo-… : index.html lädt sie vor allem anderen
 const SCHRIFT = "html,body{margin:0;font-family:var(--jf)}";
 let c;
 const RENDER = {};
@@ -97,7 +99,7 @@ async function seite(k, html) {
   const page = await ctx.newPage();
   const fehler = [];
   page.on("pageerror", (e) => fehler.push(String(e && e.message)));
-  await page.setContent(`<!doctype html><html data-theme="${k.dunkel ? "dark" : "light"}"${k.hf ? ' data-hf-texte-1214=""' : ""}><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}\n${SCHRIFT}</style></head><body><div class="shell"><aside class="side no-print"></aside><main class="main"><div class="content">${html}</div></main></div></body></html>`);
+  await page.setContent(`<!doctype html><html data-theme="${k.dunkel ? "dark" : "light"}"${k.hf ? ' data-hf-texte-1214=""' : ""}><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>${MASSE}\n${css}\n${SCHRIFT}</style></head><body><div class="shell"><aside class="side no-print"></aside><main class="main"><div class="content">${html}</div></main></div></body></html>`);
   page.fehler = fehler;
   return page;
 }
@@ -133,7 +135,7 @@ const MESSEN = () => {
     md: probe("font-size:var(--tbd-t-md)").fs, ink: probe("color:var(--tbd-ink)").farbe, warn: probe("color:var(--tbd-warn)").farbe,
     labels, bloecke, tz, bo,
     fsSektion: fs(K.querySelector(".kvl h4")), fsLn: fs(K.querySelector('[data-anker="zwilling.leitstand.ln-schritte"] h4')), fsProjekt: fs(K.querySelector(".kvl-kopf>span")),
-    karte: { l: ref.left, r: ref.right, rad: ks.borderTopLeftRadius, bg: ks.backgroundColor, pad: ks.paddingLeft },
+    karte: { l: ref.left, r: ref.right, rad: ks.borderTopLeftRadius, bg: ks.backgroundColor, pad: ks.paddingLeft, rand: ks.borderTopWidth },
     tempo: { l: tr.left, r: tr.right, rad: ts.borderTopLeftRadius, bg: ts.backgroundColor, pad: ts.paddingLeft, rand: ts.borderTopWidth, titelInnen: T.querySelector(":scope>h3").getBoundingClientRect().left - tr.left },
     doc: [document.documentElement.scrollWidth, window.innerWidth],
     textKette: K.innerText, textTempo: T.querySelector(":scope>h3").innerText + "\n" + [...T.children].filter((x) => x.tagName !== "STYLE" && x.tagName !== "H3").map((x) => x.innerText).join("\n"),
@@ -203,7 +205,9 @@ describe("Leitstand › Lage · Kette der Stunde et Tempo des Regelkreises (hotf
       for (const s of m.bo.filter((x) => !x.leer)) { expect(s.fs, `${wo} : ⑤ Beobachter`).toBe(m.md); expect(s.farbe).toBe(m.ink); }
       expect(Math.abs(m.tempo.l - m.karte.l), `${wo} : ⑥ même bord gauche que les cartes`).toBeLessThan(1);
       expect(Math.abs(m.tempo.r - m.karte.r), `${wo} : ⑥ même bord droit`).toBeLessThan(1);
-      expect([m.tempo.rad, m.tempo.bg, m.tempo.pad, m.tempo.rand], `${wo} : ⑥ cadre de carte`).toEqual([m.karte.rad, m.karte.bg, m.karte.pad, "1px"]);
+      expect([m.tempo.rad, m.tempo.bg, m.tempo.pad, m.tempo.rand], `${wo} : ⑥ cadre de carte`).toEqual([m.karte.rad, m.karte.bg, m.karte.pad, m.karte.rand]);
+      // téléphone (25.12, Chef : « premium même au tél ») : la carte sans filet, coins de 16 ; au bureau le filet d'hier
+      expect([m.karte.rad, m.karte.rand], `${wo} : ⑥ une seule sorte de carte`).toEqual(breite <= 640 ? ["16px", "0px"] : [m.tempo.rad, "1px"]);
       expect(m.tempo.titelInnen, `${wo} : ⑥ le titre dans la carte`).toBeGreaterThan(1);
       expect(m.doc[0], `${wo} : ⑦ pas de défilement en largeur`).toBeLessThanOrEqual(m.doc[1]);
     }, 120000);
