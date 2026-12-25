@@ -17,6 +17,10 @@ describe("was die Zeile im Plan meint", () => {
     expect(S({ id: "mitarbeiter:p3" })).toEqual([SUED]); expect(S({ id: "signal:x", name: "1 Posten ohne Person: Süd", tag: MI })).toEqual([SUED]); expect(S({ id: "signal:x", name: "etwas" })).toEqual([]);
     expect(kommendeSchichten(w, Date.parse("2026-12-23T06:00:00Z")).some((s) => s.id === SUED)).toBe(false);
   });
+  it("eine Abwesenheit meint nur die Schichten dieser Person in ihren Tagen, nie den ganzen Tag ; nicht gelesen : keine", () => {
+    const w = voll().weeks, alle = kommendeSchichten(w, JETZT), S = (a) => schichtenVon({ id: "abwesenheit:a1", name: "Abwesenheit", tag: MI }, alle, w, { heute: "2026-12-21", antraege: a }).map((s) => s.id), A = (m) => [{ id: "a1", maId: "p3", name: "Person p3", von: MI, bis: MI, ...m }];
+    expect(S(A())).toEqual([SUED]); expect(S(A({ maId: "fremd", name: "Fremd" }))).toEqual([]); expect(S(A({ von: "2026-12-24", bis: "2026-12-24" }))).not.toContain(SUED); expect(S(null)).toEqual([]);
+  });
 });
 describe("die Wege", () => {
   it("Posten leer : die beste Person mit Namen, andere daneben ; der Plan der App bleibt unberührt", async () => {
