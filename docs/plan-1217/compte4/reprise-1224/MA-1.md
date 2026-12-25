@@ -169,3 +169,9 @@ Lot `aad327a88ce` (`c4/ma-buero-worte-1224`, contient zug41-stand-2326).
 - Pour le micro : `ohrSaetze("de")` dans `ohrSaetze1224.js`.
 - Reste faux ou pas compris : « wo steht der weiße bus », « top 5 baustellen nach stunden », « gleis beispiel bis wann », « letzte sicherung wann ». Phrases rares : pour l'IA de S5.
 - Pas essayé : vrai micro, vraie base, l'examen secret de Z0 sur ce sha.
+
+## 25.12. 01:31 · les questions « Mitarbeiter » de Z0
+- Fait : 5eabaaec7ec sur c4/ma-buero-worte-1224, dans « À poser ». Les 23 questions « Mitarbeiter » de l'examen de Z0 (part1 et part3) ont leur réponse. Ce sont des phrases connues : ce n'est pas une mesure sur des phrases neuves.
+- Cause trouvée : une vieille couche disait « je connais » et ma lecture n'était pas essayée.
+- Réparé aussi : « trag ein Mangel ein » et « wen anders der fährt », deux mauvaises cartes du train 41b.
+- En cours : les dates (c4/ma-zeit-1224). « seit Montag », « von Montag bis Mittwoch », « bis Ende Januar », « vor zwei Wochen », « über die Feiertage » : un seul endroit pour toutes les questions.
