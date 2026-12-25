@@ -1,0 +1,4 @@
+/* Team in der Stadt (JUMEAU-2, 25.12.2026) : team-stadt.js ; ein ruhiger Knopf neben dem, der löst */
+#seite .teamk,#fenster .teamk{display:inline-flex;align-items:center;justify-content:flex-start;gap:8px;width:auto;min-height:40px;margin:4px 16px 4px 0;padding:0}
+#seite .teamr{display:flex;flex-wrap:wrap;margin:0}
+@media (pointer:coarse){#seite .teamk,#fenster .teamk{min-height:44px}}
