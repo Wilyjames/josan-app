@@ -16,7 +16,12 @@ export const zeitMs = (v) => { const s = txt(v); if (!s) return null; const t = 
 export const mehrzahl = (n, eins, viele) => `${n} ${n === 1 ? eins : viele}`;
 
 const F = new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
-const teile = (ms) => Object.fromEntries(F.formatToParts(new Date(ms)).map((p) => [p.type, p.value]));
+// Intl est lent (0,05 ms) et la même minute revient trois fois par ligne : chaque minute n'est formatée qu'une fois (épreuve des moteurs, 25.12.2026 : 5 000 pas, 886 ms avant)
+const TEILE = new Map();
+function teile(ms) {
+  const k = Math.floor(ms / MIN); let t = TEILE.get(k); if (t) return t;
+  t = Object.fromEntries(F.formatToParts(new Date(ms)).map((p) => [p.type, p.value])); if (TEILE.size >= 20000) TEILE.clear(); TEILE.set(k, t); return t;
+}
 /** TT.MM.JJJJ (Berlin) ; un jour nu « AAAA-MM-JJ » reste ce jour. */
 export function datumDe(v) {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(txt(v)); if (m) return `${m[3]}.${m[2]}.${m[1]}`;

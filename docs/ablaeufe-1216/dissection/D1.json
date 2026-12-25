@@ -3260,13 +3260,13 @@
    "signaux": [
     {
      "type": "notification",
-     "ou": "src/modules/bestaetigung/repository.js:1089",
+     "ou": "src/modules/bestaetigung/repository.js:1090",
      "quoi": "Einsatzleitung benachrichtigt (Zuweisung → « noch unsicher »)",
      "devrait": false
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/bestaetigung/repository.js:1071",
+     "ou": "src/modules/bestaetigung/repository.js:1072",
      "quoi": "abwesenheit_abgeglichen (System)",
      "devrait": false
     }
@@ -14016,11 +14016,11 @@
    "id": "bestaetigung.abwesenheitAbgleichen",
    "titre_de": "Abwesenheit mit bestätigter Zuweisung abgleichen (automatisch)",
    "appels": [
-    "src/modules/bestaetigung/repository.js:1066",
-    "src/modules/bestaetigung/repository.js:1068",
-    "src/modules/bestaetigung/repository.js:1076",
-    "src/modules/bestaetigung/repository.js:1076",
-    "src/modules/bestaetigung/repository.js:1084"
+    "src/modules/bestaetigung/repository.js:1067",
+    "src/modules/bestaetigung/repository.js:1069",
+    "src/modules/bestaetigung/repository.js:1077",
+    "src/modules/bestaetigung/repository.js:1077",
+    "src/modules/bestaetigung/repository.js:1085"
    ],
    "ecrit": [
     {
@@ -14048,7 +14048,7 @@
     "bestaetigung.schichtBeantworten"
    ],
    "profil": "einsatzleiter",
-   "droit": "src/modules/bestaetigung/repository.js:1108 (torWache bestaetigung) → src/lib/roles.js:1101 ; supabase/migrations/20260717000002_tables_kern.sql (planungs_faelle)",
+   "droit": "src/modules/bestaetigung/repository.js:1109 (torWache bestaetigung) → src/lib/roles.js:1101 ; supabase/migrations/20260717000002_tables_kern.sql (planungs_faelle)",
    "peutAussi": [
     "master",
     "chefin"
@@ -14056,13 +14056,13 @@
    "signaux": [
     {
      "type": "notification",
-     "ou": "src/modules/bestaetigung/repository.js:1088",
+     "ou": "src/modules/bestaetigung/repository.js:1089",
      "quoi": "abwesenheitNotif an dispo:einsatzleiter (absenz.js:111) + abwesenheitMaNotif an ma:<id> « Deine Zusage ist aufgehoben » (absenz.js:125)",
      "devrait": false
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/bestaetigung/repository.js:1070",
+     "ou": "src/modules/bestaetigung/repository.js:1071",
      "quoi": "abwesenheit_abgeglichen (akteur System)",
      "devrait": false
     }
@@ -22158,7 +22158,7 @@
      "geste": "bestaetigung.abwesenheitAbgleichen",
      "profil": "einsatzleiter",
      "ecran": "Wochenplan (automatisch)",
-     "frist": "nach dem Ladefenster (nachLadefenster, src/modules/bestaetigung/repository.js:998) ; nie in einem geschlossenen Monat (repository.js:997)"
+     "frist": "nach dem Ladefenster (nachLadefenster, src/modules/bestaetigung/repository.js:999) ; nie in einem geschlossenen Monat (repository.js:997)"
     },
     {
      "geste": "bestaetigung.planungsfallErledigen",
@@ -24127,10 +24127,10 @@
   {
    "id": "bestaetigung.demoSeed",
    "appels": [
-    "src/modules/bestaetigung/repository.js:1158",
-    "src/modules/bestaetigung/repository.js:1177",
+    "src/modules/bestaetigung/repository.js:1159",
     "src/modules/bestaetigung/repository.js:1178",
-    "src/modules/bestaetigung/repository.js:1179"
+    "src/modules/bestaetigung/repository.js:1179",
+    "src/modules/bestaetigung/repository.js:1180"
    ],
    "raison": "semis démo (seedeDemoBestaetigung) : conf2, warueck, planungsfaelle, erinner",
    "teil": "bestdurch"
@@ -24631,7 +24631,7 @@
     "src/modules/bestaetigung/rueckweg1224.js:42",
     "src/modules/bestaetigung/rueckweg1224.js:59",
     "src/modules/bestaetigung/rueckweg1224.js:60",
-    "src/modules/bestaetigung/rueckweg1224.js:75"
+    "src/modules/bestaetigung/rueckweg1224.js:90"
    ],
    "raison": "« Rückgängig » d'une reprise de semaine, d'un retour WhatsApp ou d'un cas clos : l'image d'avant se remet si rien n'a changé depuis ; motif et Verlauf ; inverse des gestes de toujours",
    "teil": "bestdurch"
