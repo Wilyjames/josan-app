@@ -1414,7 +1414,7 @@
     "src/modules/projekte/repository.js:555",
     "src/modules/projekte/repository.js:567",
     "src/modules/projekte/repository.js:569",
-    "src/modules/projekte/repository.js:292"
+    "src/modules/projekte/repository.js:293"
    ],
    "ecrit": [
     {
@@ -3244,7 +3244,7 @@
  "bugs": [
   "src/modules/projekte/trackerDaten.js:31 — commentaire périmé : toleranzEur « ignoré d'ici là » alors que tracker.js:77 le lit.",
   "src/modules/projekte/nachtragTerrainRepository.js:40 — glocke() avale toute erreur sans trace (catch vide) : une cloche mehrleistung_gemeldet perdue ne se voit nulle part.",
-  "src/modules/projekte/repository.js:292 — melde() de varianteAnnehmen avale l'échec : la cloche « Auftrag angenommen » au Teamleiter peut manquer sans signal."
+  "src/modules/projekte/repository.js:293 — melde() de varianteAnnehmen avale l'échec : la cloche « Auftrag angenommen » au Teamleiter peut manquer sans signal."
  ],
  "regler_ohne_wirkung": [
   {
