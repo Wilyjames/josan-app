@@ -1,7 +1,7 @@
 // 24.12.2026 — essayé dans la vraie app : 16 ordres du catalogue sur 32 répondaient à côté. Chaque ordre qui ouvre un écran, mot pour mot et dit de trois autres façons, est reconnu avant toute question ;
 // l'écran s'ouvre sans « Ja » et par son nom. Une vraie question reste une question.
 import { it, expect, beforeEach, afterAll } from "vitest";
-import { schalterLeserSetzen } from "../../lib/schalterKarte.js"; import { katalogOrdre, katalogSchirm, schirmAuf, SCHIRM_NAME } from "../../lib/assistent/katalogOrdre1224.js"; import { alsBefehl } from "../../lib/assistent/hoeflich1224.js";
+import { schalterLeserSetzen } from "../../lib/schalterKarte.js"; import { katalogOrdre, katalogSchirm, schirmAuf, schirmRichtig, SCHIRM_NAME } from "../../lib/assistent/katalogOrdre1224.js"; import { alsBefehl } from "../../lib/assistent/hoeflich1224.js";
 import { KATALOG_AUFTRAG_1219 as REGEL } from "../../lib/assistent/auftragKatalog1219.js"; import { SMART_KATALOG } from "../../lib/smart/katalog.js"; import { auftragAusSatz } from "../../lib/assistent/auftragAusSatz.js"; import { vollBefehl } from "../../lib/assistent/wissen/vollHandeln.js";
 import { nurFrage } from "../../lib/assistent/wissen/planbar1224.js"; import { bueroBefehl } from "../../modules/assistent/handelnBuero.js"; import { ansichtenVon } from "../../lib/roles.js";
 const AN = { "josan:zwilling_eins_1223": "an", "josan:auftraege_katalog_1219": "an", "josan:voll_handeln_1213": "an" };
@@ -56,4 +56,18 @@ it("« Öffne … » : l'écran par son nom du menu, tout de suite ; un mot de p
 it("A5 24.12. : « Zeig mir den Lohn-Monat November » öffnet den Lohn-Monat ; eine Person dahinter ist kein Bildschirm", () => {
   expect(katalogOrdre("Zeig mir den Lohn-Monat November")).toMatchObject({ ansicht: "lohnmonat", schirm: true }); expect(katalogOrdre("Zeig mir die Lohnabzüge")).toMatchObject({ ansicht: "lohnauto", schirm: true }); expect(katalogOrdre("Öffne die Stundensätze")).toMatchObject({ ansicht: "loehne" });
   expect((katalogOrdre("Zeig mir die Lohnabrechnung von Max Muster") || {}).schirm).toBeUndefined(); expect((katalogOrdre("Zeig mir den Lohn von November") || {}).schirm).toBeUndefined();
+});
+it("un bouton par son mot clair ou par celui d'avant (klareWorte1225.js) : son écran s'ouvre et la réponse dit le mot qu'on y lit ; un mot de plusieurs écrans, ou « Zeig mir » : comme hier", () => {
+  const k = (s) => { const x = katalogOrdre(s); return x && [x.ansicht, x.knopf || null]; };
+  for (const s of ["Öffne den Bettenbedarf", "öffne bettenbedarf bitte", "Geh zum Bettenbedarf"]) expect(k(s)).toEqual(["unterkunft", "Bettenbedarf"]);
+  expect(k("Öffne die Vorgeschlagenen Fahrgemeinschaften")).toBe(null); expect(k("Öffne Vorgeschlagene Fahrgemeinschaften")).toEqual(["fahrgemeinschaft", "Vorgeschlagene Fahrgemeinschaften"]); expect(k("Öffne Konditionen")).toEqual(["lohnauto", "Lohnkonditionen"]); expect(k("Öffne die Lohnkonditionen")).toEqual(["lohnauto", "Lohnkonditionen"]);
+  expect(k("Öffne das Postfach")).toEqual(["postfach", null]); expect(k("Öffne das Archiv")).toBe(null); expect(k("Öffne das Lohn-Postfach")).toEqual(["lohnauto", "Lohn-Postfach"]); expect(k("Zeig mir die Tankanfragen")).toBe(null); expect(k("Öffne den Wochenplan")).toEqual(["plan", null]);
+  const kat = katalogOrdre("Öffne Konditionen"), a = schirmAuf(katalogSchirm(kat), { kontext: { drole: "chefin" }, kat }); expect(a.ziel.view).toBe("lohnauto"); expect(a.f.saetze.map((x) => x.text)).toEqual(["Ich öffne „Lohn (automatisch)“.", "Dort findest du „Lohnkonditionen“."]);
+  const b = schirmAuf(katalogSchirm(kat), { kontext: { drole: "fuhrpark" }, kat }); expect(b.ziel).toBe(null); expect(b.f.saetze).toHaveLength(1);
+});
+it("l'écran nommé gagne sur l'écran deviné, dans la chaîne de la vraie app ; le même écran garde ce que la phrase dit de plus", () => {
+  const auf = (s) => { const kat = katalogOrdre(s), b = schirmRichtig(kat, vollBefehl(auftragAusSatz(s, { tueren: { gehZu: () => {} } })) || katalogSchirm(kat)), a = schirmAuf(b, { kontext: { drole: "master" }, kat }); return a && a.ziel && a.ziel.view; }; const faux = [];
+  for (const [v, n] of Object.entries(SCHIRM_NAME)) if (ansichtenVon("master").includes(v) && auf(`Öffne ${n}`) !== v) faux.push([n, auf(`Öffne ${n}`)]); expect(faux).toEqual([]);
+  expect([auf("Öffne die Lohnkonditionen"), auf("Öffne Konditionen"), auf("Öffne den Bettenbedarf"), auf("Öffne die Checkliste")]).toEqual(["lohnauto", "lohnauto", "unterkunft", "postfach"]);
+  const gleich = { auftrag: { id: "oeffnen", schritte: [{ args: { view: "lohnmonat", monat: "2026-11" } }] } }; expect(schirmRichtig({ schirm: true, ansicht: "lohnmonat" }, gleich)).toBe(gleich); const buero = { buero: true }; expect(schirmRichtig({ schirm: true, ansicht: "plan" }, buero)).toBe(buero); expect(schirmRichtig(null, gleich)).toBe(gleich);
 });
