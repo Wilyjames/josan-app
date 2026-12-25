@@ -1,6 +1,6 @@
 // S5, 25.12.2026 (Auftrag von COORD) — DIE WERTE EINES SATZES : WER, WANN, WO, WIE VIEL, WARUM. Ein einziger Leser für alle Aufträge ; er kennt keinen Auftrag, nur Werte.
 // Die Tafel (auftragTafel1225.js) sagt, welcher Auftrag welche Werte braucht. Was nicht gesagt ist, bleibt leer : hier wird nichts erfunden. PUR.
-import { txt, klein, maVon, orteImSatz, tagLesen } from "../handelnBueroHilfe.js"; import { berlinTag, berlinTagPlus } from "../../../lib/dates.js";
+import { txt, klein, maVon, orteImSatz, tagLesen } from "../handelnBueroHilfe.js"; import { berlinTag, berlinTagPlus } from "../../../lib/dates.js"; import { euroGesagt } from "../../../lib/format.js";
 import { schriftdeutsch, zahlwort } from "./klartextWorte.js"; import { genannte } from "./kartenWache.js"; import { selbstKorrektur } from "./selbstKorrektur.js";
 
 export const gross = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
@@ -62,7 +62,7 @@ export function werteImSatz(roh, { welt = null, jetzt = new Date(), zurueck = fa
   return { s, k: klein(s), personen: P, orte: O, tageListe: T, wer: neu(P, 0), wer2: neu(P, 1), leute: P.length > 1 ? `${P.slice(0, -1).join(", ")} und ${P.at(-1)}` : neu(P, 0), ort: neu(O, 0), ort2: neu(O, 1), wagen: neu(wagen, 0), wagen2: neu(wagen, 1), kz: kz.toUpperCase(),
     wann, am: letzter ? `am ${de(letzter.iso)}` : "", tag: letzter ? de(letzter.iso) : ab ? de(ab.iso) : "", zuTag: zuTag ? de(zuTag.iso) : letzter ? de(letzter.iso) : "", ab: ab ? `ab ${de(ab.iso)}` : monat && /\bab\b/iu.test(s) ? `ab ${monat}` : "", bis: bisT ? `bis ${de(bisT.iso)}` : "", bisTag: bisT ? de(bisT.iso) : letzter ? de(letzter.iso) : "", monat, kw, woche: wochen || (kw ? `KW ${kw}` : ""), heute: de(heute),
     uhr: neu(U, 0), uhrEnde: U.at(-1) || "", uhrZwei: U.length > 1 ? `${U[0]} bis ${U[1]} Uhr` : "", min: min ? String(min) : "", std, spaeter: /\bfrüher|eher\b/iu.test(s) ? "früher" : /\bspäter\b/iu.test(s) ? "später" : "",
-    betrag: euro.length ? `${euro.at(-1).t} Euro` : "", zahl: statt || (nackt.length ? nackt.at(-1).t : ""), geld: euro.length ? `${euro.at(-1).t} Euro` : statt || nackt.length ? `${statt || nackt.at(-1).t} Euro` : "", n: mm ? (/^\d/u.test(mm[1]) ? mm[1] : "1") : "", ding: mm ? mm[2].split(/\s+/u).map(gross).join(" ") : "",
+    betrag: euro.length ? euroGesagt(euro.at(-1).t) : "", zahl: statt || (nackt.length ? nackt.at(-1).t : ""), geld: euro.length ? euroGesagt(euro.at(-1).t) : statt || nackt.length ? euroGesagt(statt || nackt.at(-1).t) : "", n: mm ? (/^\d/u.test(mm[1]) ? mm[1] : "1") : "", ding: mm ? mm[2].split(/\s+/u).map(gross).join(" ") : "",
     auftrag: anr || (/\b(9\d{3})\b/u.test(s) && /\b(?:soll|auftrag|projekt)/iu.test(s) ? `A-${/\b(9\d{3})\b/u.exec(s)[1]}` : ""), projekt: pnr || (proj ? proj[1].split(/\s+/u).map(gross).join(" ") : ""), kunde: kd && !/^(?:an|neu|mit|für|der|die|das|will|hat|ist|zum|wegen|möchte|anlegen|raus|per)$/iu.test(kd[1]) ? `Kunde ${gross(kd[1])}` : "",
     haus: haus.split(/\s+/u).map(gross).join(" "), zimmer: (/\bzimmer\s+(\d{1,3})/iu.exec(s) || [])[1] || "", bett: (/\bbett\s+(\d{1,2})/iu.exec(s) || [])[1] || "", funktion: ((FUNKTION.exec(s) || [])[1] || "").toUpperCase(), mail: (/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/u.exec(s) || [])[0] || "", tel: txt((/(?:\+\d{2}|0)[\d\s/-]{6,}\d/u.exec(s) || [])[0]),
     grund, text: doppelp ? txt(doppelp[1]).replace(/[\s.!]+$/u, "") : "" };
