@@ -13,6 +13,8 @@
 
 **AN, « Ein Ziel, drei Pläne »** (`src/modules/zielPlan1224/nachJa.js`) : « Was passiert nach dem Ja? » en cinq lignes (Wochenplan, Material, Unterkunft, Fahrten, Team informieren) ; « Einsetzen und alles mitregeln » fait les cinq en un appui, message au Team compris ; un seul « Rückgängig ». Plan changé entre-temps : rien n'est écrit, la semaine se relit et les trois plans se refont. Essai : `src/modules/zielPlan1224/__tests__/nach-ja-1225.test.js`.
 
+**AN, le dossier en main donne le but des trois plans** (`src/modules/zielPlan1224/dossierZiel.js`) : seules les Schichten cochées sont cherchées ; lieu, heure et places ouvertes se relisent dans le Wochenplan ; la variante choisie et la preuve (« eingetragen », « gesendet », jamais « geprüft ») retournent dans le dossier ; une Probe n'écrit rien. Dans la ville, « Neue Baustelle » ouvre toujours une Baustelle neuve ; avec `dossier: true` dans la demande, la page s'ouvre sur le dossier.
+
 **Ne change pas** : les droits, le calcul, les portes d'écriture, l'envoi (celui de « Plan senden »).
 
 ## La preuve après l'appui (ZWILLING-SMART-3 ; `src/lib/zwilling/loesen/beweis*.js`)
