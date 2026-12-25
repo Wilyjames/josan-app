@@ -34,7 +34,7 @@ function andereUrsache(u, d) {
 }
 
 /** Was erst eine Lesung sagt : Ding + Ursache → { um, l }. */
-const GELESEN = new Map(), HALTBAR = 60000, schluessel = (u, d) => `${u}|${d.id}|${txt(d.grund)}`;
+const GELESEN = new Map(), HALTBAR = 60000, schluessel = (u, d) => `${u}|${d.id}|${txt(d.grund)}|${L(d.leute).join(",")}`;
 export const meldungVergessen = () => GELESEN.clear();
 /** Die Sachen hinter einem Ding : [{ …ding, id, u, von }] ; leer : es steht für sich. */
 export function gemeintVon(ursache, d) {
@@ -55,6 +55,12 @@ export const MELDUNG_HAUS = Object.freeze({
   async wochen() { const { planungRepository, wochenLesen } = await import("../../../data/repositories/planung.js"), w = await wochenLesen(L(await planungRepository.listWeeks()), { basis: false }); return w ? w.filter(Boolean) : null; },
   async ln() { return (await import("../../../modules/ln/repository.js")).lnRepository.list(); },
   async tanken() { const s = await (await import("../../../modules/kraftstoff/repository.js")).kraftstoffRepository.leitstand(), l = Array.isArray(s) ? s : s && s.anfragen; return Array.isArray(l) ? l : null; },
+  /** Wer in dieser Woche noch nicht zugesagt hat, so wie « Unbestätigt » es gerade zählt ; null : nicht gelesen. Die Meldung zählt auch offene Fälle : die haben ihre eigene Zeile. */
+  async zusagen() {
+    const [{ memJetzt }, { zusagenStand }] = await Promise.all([import("../../../components/loesen/speicher.js"), import("../../../components/loesen/zusagenStand.js")]), M = memJetzt(), w = L(M.weeks).find((x) => M.montag(x) === M.montagHeute), z = w && zusagenStand(w.tag); if (!z) return null;
+    const je = new Map(); for (const x of L(z.zeilen)) for (const e of [...L(x.offen), ...L(x.pendeln), ...L(x.geaendert)]) { const id = `schicht:${M.montagHeute}:${e.block}-${e.tag}`, d = je.get(id) || { id, name: txt(e.baustelle), leute: [], namen: [] }; if (!d.namen.includes(txt(e.name))) { d.namen.push(txt(e.name)); if (txt(e.maId)) d.leute.push(txt(e.maId)); } je.set(id, d); }
+    return { dinge: [...je.values()].map((d) => (d.leute.length === d.namen.length ? d : { ...d, leute: [] })) };
+  },
   async fuhrpark() { return (await import("../../../modules/fuhrpark/repository.js")).fuhrparkRepository.uebersicht(); },
 });
 const montag = (w) => { const d = dayDate(w && w.monday, 0); return d ? berlinTag(d) : ""; }, tage = (t) => [...txt(t).matchAll(/(\d\d)\.(\d\d)\.(\d{4})/gu)].map((m) => `${m[3]}-${m[2]}-${m[1]}`), tagVon = (w, d) => isoDay(dayDate(w.monday, d));
@@ -69,20 +75,16 @@ function lesungFuer(u, d) {
 async function loese(art, u, d, Q, jetzt) {
   const m = meldungLesenId(d.id), r = m ? m.rest : txt(d.id).replace(/^[a-z]+:/u, "");
   if (art === "beleg") { const l = await Q.tanken(), { belegFehlt } = await import("../../../modules/kraftstoff/logic.js"); return l && l.filter((a) => belegFehlt(a, jetzt)).map((a) => ({ u: "beleg", id: `anfrage:${txt(a.id)}` })); }
-  if (art === "tanken" || art === "tanktag") { const l = await Q.tanken(); if (!l) return null; const tag = r.slice(0, 10), o = l.filter((a) => a.status === "eingereicht" && (art === "tanken" || berlinTag(a.schichtDatum || a.datum || a.createdAt) === tag)); return art === "tanktag" && o.length !== 1 ? [] : o.map((a) => ({ u: "ja", id: `anfrage:${txt(a.id)}` })); }
+  if (art === "tanken" || art === "tanktag") { const l = await Q.tanken(); if (!l) return null; const tag = r.slice(0, 10), o = l.filter((a) => a.status === "eingereicht" && (art === "tanken" || berlinTag(a.schichtDatum || a.datum || a.createdAt) === tag && (!L(d.leute).length || d.leute.includes(txt(a.maId))))); return art === "tanktag" && o.length !== 1 ? [] : o.map((a) => ({ u: "ja", id: `anfrage:${txt(a.id)}` })); }
   if (art === "panne") { const s = await Q.fuhrpark(), e = L(s && s.ereignisse).find((x) => txt(x.id) === r); return s ? (e && txt(e.fahrzeugId) ? eins("fahrzeug", `fahrzeug:${txt(e.fahrzeugId)}`, { grund: `Panne. ${txt(d.grund)}` }) : []) : null; }
   if (art === "ruecklauf") {   // « kl:<Woche>|<Kasten>#<Datei oder Tag> »
     const k = /^kl:([^|]+)\|(\d+)#(.+)$/u.exec(r), mo = k && montagVonWeekTag(k[1]); if (!mo) return []; const st = await Q.ln(); if (!st) return null; const vorn = `${k[1]}|${k[2]}|`;
     const t = /^[0-6]$/u.test(k[3]) ? [k[3]] : Object.entries(st).filter(([key, x]) => key.startsWith(vorn) && x && (klein(x.fileId) === klein(k[3]) || L(x.fileIds).some((y) => klein(y) === klein(k[3])))).map(([key]) => key.slice(vorn.length));
     return t.filter((x) => /^[0-6]$/u.test(x)).map((x) => ({ u: "ln", id: `ln:${isoDay(new Date(mo))}:${k[2]}-${x}`, grund: "Leistungsnachweis wartet auf die Prüfung" }));
   }
+  if (art === "zusage") { const z = await Q.zusagen(); return z ? L(z.dinge).map((x) => ({ ...x, u: "zusage" })) : null; }   // genau die, die die Meldung zählt
   const W = await Q.wochen(); if (!W) return null; const aus = [];
   if (art === "sid") { for (const w of W) (w.blocks || []).forEach((b, i) => L(b && b.days).length && b.days.forEach((x, t) => { if (x && klein(x.sid) === klein(r)) aus.push({ u: "ln", id: `ln:${montag(w)}:${i}-${t}` }); })); return aus; }
-  if (art === "zusage") {   // wer ab heute eingeteilt ist und noch nicht zugesagt hat
-    const [{ weekEinsaetze, geplanteSchicht }, { schichtBestaetigt }, { istKeinName }] = await Promise.all([import("../../woche.js"), import("../../abwesendGedeckt1224.js"), import("../../dispo/wocheErsetzenPlan.js")]), heute = berlinTag(jetzt);
-    for (const w of W) if (tagVon(w, 6) >= heute) for (const e of weekEinsaetze(w)) if (tagVon(w, e.tag) >= heute && !istKeinName(e.name) && !schichtBestaetigt(e, geplanteSchicht(e))) aus.push({ u: "zusage", id: `schicht:${montag(w)}:${e.block}-${e.tag}` });
-    return [...new Map(aus.map((x) => [x.id, x])).values()];
-  }
   const T = new Set(tage(d.grund)), { weekEinsaetze } = await import("../../woche.js"), person = /^mitarbeiter:/u.test(d.id), name = klein(person ? d.name : r);
   for (const w of W) { const mo = montag(w); if (![0, 1, 2, 3, 4, 5, 6].some((t) => T.has(tagVon(w, t)))) continue;
     if (person) { for (const e of weekEinsaetze(w)) if (T.has(tagVon(w, e.tag)) && (txt(e.maId) === r || klein(e.name) === name)) aus.push({ u: "ln", id: `ln:${mo}:${e.block}-${e.tag}` }); }
