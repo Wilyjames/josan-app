@@ -7,8 +7,8 @@ const FILMSZ = (() => {
   if (!FILM.an) return { an: false };
   const TAG = 1440, VOR = 1 * TAG, NACH = 2 * TAG, BLENDE = 3, F = new Map(), html = document.documentElement; let W0 = 0, W1 = 0, reihe = [], blatt = null;
   /* ---- Orte: Wer am selben Ort ist, steht nebeneinander, immer an derselben Stelle ---- */
-  const FIG = () => FILM.alle.filter(p => p.art !== 'baustelle'); const PLATZ = new Map(); function plaetze() { PLATZ.clear(); const je = new Map(); for (const p of FIG()) for (const s of p.s) if (s.ort || s.weg) for (const o of s.ort ? [s.ort] : [s.weg.von, s.weg.nach]) { if (o === p.id) continue; const k = o + '|' + p.art, m = je.get(k) || new Set(); m.add(p.id); je.set(k, m); }
-    for (const [k, m] of je) { const [o, art] = k.split('|'); [...m].sort().forEach((id, i) => { const auto = art === 'fahrzeug', r = Math.floor(i / 5), c = i % 5; PLATZ.set(o + '|' + id, auto ? [-34 - c * 30 + r * 14, 20 + c * 4 + r * 16] : [-30 + c * 17 + (r % 2) * 8, 16 + r * 13 + (c % 2) * 5]); }); } }
+  const FIG = () => FILM.alle.filter(p => KL[p.art]), KL = { person: 'person', fahrzeug: 'fahrzeug', ln: 'blatt', nachricht: 'blatt', aufgabe: 'blatt', auftrag: 'blatt', bett: 'ding', material: 'ding' }; const PLATZ = new Map(); function plaetze() { PLATZ.clear(); const je = new Map(); for (const p of FIG()) for (const s of p.s) if (s.ort || s.weg) for (const o of s.ort ? [s.ort] : [s.weg.von, s.weg.nach]) { if (o === p.id) continue; const k = o + '|' + KL[p.art], m = je.get(k) || new Set(); m.add(p.id); je.set(k, m); }
+    for (const [k, m] of je) { const [o, art] = k.split('|'); [...m].sort().forEach((id, i) => { if (art === 'blatt') return PLATZ.set(o + '|' + id, [30 + (i % 5) * 14, -20 - Math.floor(i / 5) % 6 * 13]); if (art === 'ding') return PLATZ.set(o + '|' + id, [-46 - Math.floor(i / 5) % 4 * 15, 2 + (i % 5) * 9]); const auto = art === 'fahrzeug', r = Math.floor(i / 5), c = i % 5; PLATZ.set(o + '|' + id, auto ? [-34 - c * 30 + r * 14, 20 + c * 4 + r * 16] : [-30 + c * 17 + (r % 2) * 8, 16 + r * 13 + (c % 2) * 5]); }); } }
   const punkt = (ort, id) => { const o = O[ort] || O[id]; if (!o) return null; const d = PLATZ.get(ort + '|' + id) || [0, 0]; return [o.x + d[0], o.y + d[1]]; };
   const WEGE = new Map(); function strecke(w, id) { const k = w.von + '>' + w.nach + '|' + id; if (WEGE.has(k)) return WEGE.get(k); const a = punkt(w.von, id), b = punkt(w.nach, id); let r = null; if (a && b) { const R0 = Wege.route(O[w.von] || O[id], O[w.nach] || O[id]); r = Wege.linie([a, ...R0.pts.slice(1, -1), b]); } WEGE.set(k, r); return r; }
   /* Anfahren und Bremsen: q = Teil der Zeit → Teil der Strecke, stetig und in beide Richtungen gleich */
@@ -20,14 +20,14 @@ const FILMSZ = (() => {
   function lage1(p, t) { const s = FILM.stueck(p, t); if (!s) return null; if (s.weg) { const r = strecke(s.weg, p.id); if (!r) return null; const q = Math.max(0, Math.min(1, (t - s.de) / (s.bis - s.de))), l = r.proben || (r.proben = proben(r)); let k = 1; while (k < l.length - 1 && l[k][0] < q) k++; const [q0, x0, y0] = l[k - 1], [q1, x1, y1] = l[k], u = (q - q0) / ((q1 - q0) || 1), d = Wege.bei(r, fahrt(q))[2]; return { x: x0 + (x1 - x0) * u, y: y0 + (y1 - y0) * u, d, o: sicht(p, s), s }; }
     const q = punkt(s.ort, p.id); return q ? { x: q[0], y: q[1], d: 1, o: sicht(p, s), s } : null; }
   /* Wer im Fahrzeug sitzt, ist nicht noch einmal daneben zu sehen */
-  const sicht = (p, s) => (p.art === 'person' && s.zustand === 'faehrt' && (s.mit || []).some(m => FILM.piste(m)) ? 0 : TON[s.zustand] && (p.art === 'person' || s.zustand !== 'frei') ? TON[s.zustand] : 1), TON = { abwesend: .35, schlaeft: .42, unbekannt: .5, werkstatt: .5, frei: .66 };
+  const sicht = (p, s) => (KL[p.art] === 'blatt' ? RUHT[s.zustand] ?? .9 : KL[p.art] === 'ding' ? DING[s.zustand] ?? .85 : p.art === 'person' && s.zustand === 'faehrt' && (s.mit || []).some(m => FILM.piste(m)) ? 0 : TON[s.zustand] && (p.art === 'person' || s.zustand !== 'frei') ? TON[s.zustand] : 1), RUHT = { nicht_da: 0, weg: 0, erledigt: 0, gelesen: 0, angenommen: 0, unterwegs: 1, fehlt: .45, unbekannt: .4 }, DING = { frei: .4, unbekannt: .35, nicht_da: 0 }, TON = { abwesend: .35, schlaeft: .42, unbekannt: .5, werkstatt: .5, frei: .66 };
   /* ---- Die Bilder einer Piste im Zeitfenster ---- */
   function bilder(p) {
     const l = [], tun = (t, x, y, o) => l.push({ offset: Math.max(0, Math.min(1, (t - W0) / (W1 - W0))), transform: `translate(${x.toFixed(2)}px,${y.toFixed(2)}px)`, opacity: +o.toFixed(3) }), S = p.s.filter(s => s.bis > W0 && s.de < W1); let vor = null;
     S.forEach((s, i) => {
       const a = Math.max(W0, s.de), b = Math.min(W1, s.bis), o = sicht(p, s);
       if (s.weg) { const r = strecke(s.weg, p.id); if (!r) return; const D = s.bis - s.de; for (const [q, x, y] of r.proben || (r.proben = proben(r))) { const t = s.de + q * D; if (t < a || t > b) continue; tun(t, x, y, o); } if (a > s.de) { const z = lage1(p, a); l.splice(l.findIndex(k => k.offset > 0) < 0 ? l.length : l.findIndex(k => k.offset > 0), 0, { offset: 0, transform: `translate(${z.x.toFixed(2)}px,${z.y.toFixed(2)}px)`, opacity: o }); } if (b < s.bis) { const z = lage1(p, b - 1e-6); tun(b, z.x, z.y, o); } }
-      else { const q = punkt(s.ort, p.id); if (!q) return; const sprung = vor && !vor.weg && vor.ort !== s.ort, nx = S[i + 1], geht = nx && !nx.weg && nx.ort !== s.ort, m = Math.min(BLENDE, (b - a) / 3); if (sprung) tun(a, q[0], q[1], 0); tun(sprung ? a + m : a, q[0], q[1], o); tun(geht ? b - m : b, q[0], q[1], o); if (geht) tun(b, q[0], q[1], 0); }
+      else { const q = punkt(s.ort, p.id); if (!q) return; const sprung = vor && !vor.weg && vor.ort !== s.ort, nx = S[i + 1], geht = nx && !nx.weg && nx.ort !== s.ort, m = Math.min(BLENDE, (b - a) / 3); const vo = i && !sprung && vor && !vor.weg && l.length ? l[l.length - 1].opacity : o; if (sprung) tun(a, q[0], q[1], 0); else if (vo !== o) tun(a, q[0], q[1], vo); tun(sprung || vo !== o ? a + m : a, q[0], q[1], o); tun(geht ? b - m : b, q[0], q[1], o); if (geht) tun(b, q[0], q[1], 0); }
       vor = s;
     });
     if (!l.length) return null; if (l[0].offset > 0) l.unshift({ ...l[0], offset: 0 }); if (l[l.length - 1].offset < 1) l.push({ ...l[l.length - 1], offset: 1 }); return l;
@@ -41,9 +41,17 @@ const FILMSZ = (() => {
   function springe(t) { fenster(t); reihe = [...F.values()]; reihe.forEach(f => stelleHin(f, t)); }
   /* ---- Figuren: einmal hingestellt, dann nur noch bewegt ---- */
   const FARBE = { arbeitet: C.mint, faehrt: C.gelb, geht: C.gelb, abwesend: '#8a99a5' };
+  const BILD = {
+    ln: '<path d="M-6 0V-16H3L6 -13V0Z" fill="#eef5f7" stroke="#0a1620"/><path d="M-3.5 -10.5H3.5M-3.5 -7.5H3.5M-3.5 -4.5H1" stroke="#5a7a8c" stroke-width="1.3"/>',
+    nachricht: '<path d="M-8 -1V-13H8V-1Z" fill="#8fd3ff" stroke="#0a1620"/><path d="M-8 -13L0 -6L8 -13" fill="none" stroke="#0a1620" stroke-width="1.2"/>',
+    aufgabe: '<rect x="-6.5" y="-14" width="13" height="13" rx="3" fill="#ffd27a" stroke="#0a1620"/><path d="M-3 -7.5L-.8 -5L3.4 -10" fill="none" stroke="#0a1620" stroke-width="1.8"/>',
+    auftrag: '<path d="M0 -17L8 -8.5L0 0L-8 -8.5Z" fill="#6fe0b0" stroke="#0a1620"/><path d="M1 -13.5L-3 -8H0L-1 -3.5L3 -9H0Z" fill="#0a1620"/>',
+    bett: '<path d="M-9 0V-9M-9 -3H9V0M9 -3V-6H-3" fill="none" stroke="#d9b8f5" stroke-width="2"/><rect x="-7.5" y="-7.5" width="4" height="3" rx="1" fill="#fff"/>',
+    material: '<path d="M-7 -2V-10L0 -13L7 -10V-2L0 1Z" fill="#c98f4e" stroke="#0a1620"/><path d="M-7 -10L0 -7L7 -10M0 -7V1" fill="none" stroke="#0a1620"/>',
+  };
   function hinstellen() {
     if (!blatt) { blatt = document.createElement('div'); blatt.id = 'film'; blatt.setAttribute('aria-hidden', 'true'); $('welt2').prepend(blatt); }
-    for (const p of FIG()) { if (F.has(p.id) || !O[p.id]) continue; const el = document.createElement('div'); el.className = 'ff ff-' + p.art; el.dataset.id = p.id; el.innerHTML = `<div class="ff2"><svg viewBox="-50 -64 100 90" width="100" height="90"><g>${Figur(p.art === 'fahrzeug' ? 'wagen' : 'mensch', p.art === 'fahrzeug' ? C.blau : '#9db4c6')}</g></svg></div>`; blatt.append(el); F.set(p.id, { p, el, in: el.firstChild, k: '' }); }
+    for (const p of FIG()) { if (F.has(p.id) || (!O[p.id] && !BILD[p.art])) continue; const el = document.createElement('div'); el.className = 'ff ff-' + p.art; el.dataset.id = p.id; el.innerHTML = BILD[p.art] ? `<div class="ff2 ffk"><svg viewBox="-10 -20 20 20" width="20" height="20">${BILD[p.art]}</svg></div>` : `<div class="ff2"><svg viewBox="-50 -64 100 90" width="100" height="90"><g>${Figur(p.art === 'fahrzeug' ? 'wagen' : 'mensch', p.art === 'fahrzeug' ? C.blau : '#9db4c6')}</g></svg></div>`; blatt.append(el); F.set(p.id, { p, el, in: el.firstChild, k: '' }); }
   }
   /* Haltung und Farbe: nur, wenn sich der Zustand ändert */
   function haltung(t) { F.forEach(f => { const s = FILM.stueck(f.p, t); if (!s) return; const d = s.weg ? (lage1(f.p, t) || {}).d || 1 : f.d || 1, k = s.zustand + '|' + d; if (k === f.k) return; f.k = k; f.d = d; f.in.dataset.z = s.zustand; f.in.style.setProperty('--bl', f.p.art === 'fahrzeug' ? d : 1); if (f.p.art === 'person') { const r = f.in.querySelector('rect'); if (r) r.style.fill = FARBE[s.zustand] || '#9db4c6'; } }); }
@@ -58,7 +66,7 @@ const FILMSZ = (() => {
   FILM.hoeren(() => { const t = FILM.t(); if (t > W1 - TAG / 2 || t < W0 + 60) springe(t); else F.forEach(f => (f.anim ? haengen(f) : stelleHin(f, t))); haltung(t); FILMZ.zeigen(t, 1); });
   document.addEventListener('visibilitychange', () => { vorher = 0; });
   /* ---- Tippen und Zeigen: die Figur dort, wo sie gerade ist ---- */
-  { const alt = unter; unter = (cx, cy, dick) => { const x = (cx - S.ox) / S.scale, y = (cy - S.oy) / S.scale, r = Math.max(9, (dick ? 20 : 12) / S.scale), t = FILM.t(); let b = null, bd = r; F.forEach(f => { const q = lage1(f.p, t); if (!q || q.o < .1) return; const d = Math.hypot(q.x - x, q.y - 10 - y); if (d < bd) { bd = d; b = { ...O[f.p.id], x: q.x, y: q.y, film: q.s }; } }); if (b) return { o: b, n: 1, x, y }; const u = alt(cx, cy, dick); return u && /^(ma|fz)\./.test(u.o.id) ? null : u; }; }
+  { const alt = unter; unter = (cx, cy, dick) => { const x = (cx - S.ox) / S.scale, y = (cy - S.oy) / S.scale, r = Math.max(9, (dick ? 20 : 12) / S.scale), t = FILM.t(); let b = null, bd = r; F.forEach(f => { const q = lage1(f.p, t); if (!q || q.o < .1) return; const d = Math.hypot(q.x - x, q.y - 10 - y); if (d < bd) { const zu = O[f.p.id] || O[q.s.ort || q.s.weg.nach]; if (!zu) return; bd = d; b = { ...zu, x: q.x, y: q.y, film: q.s }; } }); if (b) return { o: b, n: 1, x, y }; const u = alt(cx, cy, dick); return u && /^(ma|fz)\./.test(u.o.id) ? null : u; }; }
   { const alt = zeige; zeige = (cx, cy) => { alt(cx, cy); const h = $('hinweis'); if (h.hidden || cx == null) return; const u = unter(cx, cy); if (u && u.o.film && u.o.film.text) { const s = h.querySelector('small') || h.appendChild(document.createElement('small')); s.textContent = u.o.film.text; } }; }
   { const alt = lage; lage = (...a) => { const r = alt(...a); groesse(); return r; }; }
   function bauen() {
@@ -67,7 +75,7 @@ const FILMSZ = (() => {
     WEGE.clear(); plaetze(); hinstellen(); groesse(); FILM.live(); if (!R) R = requestAnimationFrame(takt1);
   }
   /* ---- Eine neue Lesung baut die Seite neu auf: Uhr, Tempo und die letzten Orte gehen mit (S.film, siehe sicht() in e1-direkt.js). Wer woanders ist als eben, gleitet hin ---- */
-  const nameVon = p => p.art + '|' + (p.name || (O[p.id] || {}).name);
+  const nameVon = p => p.art + '|' + ((O[p.id] ? p.name : p.id) || (O[p.id] || {}).name);
   Object.defineProperty(S, 'film', { enumerable: true, configurable: true, get() { const t = FILM.t(), o = {}; F.forEach(f => { const q = lage1(f.p, t); if (q) o[nameVon(f.p)] = [Math.round(q.x), Math.round(q.y)]; }); return { t, am: Date.now(), tempo: FILM.tempo, lauf: FILM.lauf, folgt: FILM.folgt, o }; },
     set(v) { if (!v || !F.size) return; if (v.folgt) FILM.live(); else FILM.setzen(v.t + (v.lauf ? (Date.now() - v.am) / 60000 * v.tempo : 0), v); const t = FILM.t(); F.forEach(f => { const a = (v.o || {})[nameVon(f.p)], q = lage1(f.p, t); if (a && q && Math.hypot(a[0] - q.x, a[1] - q.y) > 6) f.in.animate([{ translate: `${a[0] - q.x}px ${a[1] - q.y}px` }, { translate: '0 0' }], { duration: 600, easing: 'cubic-bezier(.3,0,.2,1)' }); }); } });
   BEW.push(bauen);
