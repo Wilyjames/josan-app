@@ -24,8 +24,8 @@ const kurz = (s) => [...s].map((x) => x.split("/").pop()).sort();
 
 describe("le bureau et ce qu'il partage", () => {
   it("seul le partagé est dans les deux petits morceaux ; le reste de l'assistant, du moteur et du Mitarbeiter reste chez eux", () => {
-    expect(kurz(p.gemein)).toEqual(["ausFrage.js", "ausLauf.js", "tief.js"]);
-    expect(kurz(p.gemeinMa)).toEqual(["ausMa.js"]);
+    expect(kurz(p.gemein)).toEqual(["ausFrage.js", "ausLauf.js", "ausMa.js", "tief.js"]);
+    expect(kurz(p.gemeinMa)).toEqual([]);   // 25.12.2026 : `ausMa.js` ne vient que d'écrans TARDIFS du Mitarbeiter ; geteilt-gemein-ma ne tient plus que ce que sa première page importe (banc : ma-telefon-ohne-buero-1225)
   });
   it("fermé : ce que le bureau importe est dans l'app, dans ces deux morceaux ou dans le sien ; donc rien d'autre ne se charge avec lui", () => {
     for (const x of huelleVon(B, info)) expect(p.huelle.has(x) || p.gemein.has(x) || p.gemeinMa.has(x) || p.buero.has(x), x).toBe(true);
