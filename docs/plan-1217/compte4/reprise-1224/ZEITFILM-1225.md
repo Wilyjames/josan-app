@@ -46,3 +46,30 @@ Mesuré en production, 15:35 : 674 tables, 250 avec un déclencheur ; `event_log
 - **Z1** : le courant au serveur (complet, rapide, droits), et la liste des gestes sans trace.
 - **SMART-2** : la bande « Live », tous profils, 1440 et 390.
 - **JUMEAU-1** : le courant dans le film.
+
+## Contrat 1 · La forme d'une piste (JUMEAU-1, 25.12. ; pour JUMEAU-2)
+Fichier `seite/film-pisten.js`, pur (aucun écran, aucune horloge) : `PISTEN.bauen({ kern, naechste, fakten }) → [PISTE]`, rangées par `id`. `kern` = `ZUSATZ.kern` de la page (Schichten de la semaine, personnes, véhicules, lits, absences) ; `naechste` = `kern.naechste.kern`.
+
+    PISTE   = { id, art, name, s: [STUECK] }
+      id    : 'ma.12' · 'fz.3' · 'bs.0' : la même clé que la place dans la ville (O[id]) ; pour ce qui n'a pas de place : 'lit:…', 'ln:…', 'aufgabe:…'
+      art   : 'person' | 'fahrzeug' | 'gruppe' | 'bett' | 'material' | 'baustelle' | 'ln' | 'nachricht' | 'aufgabe' | 'auftrag'
+    STUECK  = { de, bis, zustand, ort | weg, quelle, mit?, text? }
+      de, bis : minutes depuis 1970, UTC, comme `kern.jetzt` (nombre, décimales permises). Sans trou ni recouvrement : s[i].bis === s[i+1].de ; triées
+      zustand : 'frei' | 'schlaeft' | 'faehrt' | 'geht' | 'arbeitet' | 'pause' | 'steht' | 'werkstatt' | 'abwesend' | 'unbekannt'
+      ort     : la clé de la place dans la ville ('bs.2', 'prof.unterkunft', 'ma.12' = chez soi, 'fz.3' = sa place au Fuhrpark)
+      weg     : { von, nach } (deux clés) à la place de `ort`, pour 'faehrt' et 'geht'
+      quelle  : 'gemessen' (Istzeit, Übergabe, Bestätigung) | 'plan' | 'probe' | 'fehlt'
+      mit     : les ids qui bougent ensemble (le véhicule porte ses personnes : la personne a `mit: ['fz.3']` et n'est pas dessinée deux fois)
+      text    : une phrase courte pour le doigt (« fährt nach …, laut Plan »)
+Règles : durée du trajet pas lue → pas de trajet inventé : un STUECK 'unbekannt' avec quelle 'fehlt' de la fin de l'état connu au début du suivant, dit dans `text`. Une absence vaut toujours plus que le plan. Même entrée → même sortie, à l'octet.
+
+## Contrat 2 · L'horloge et la scène (JUMEAU-1)
+Fichiers `seite/film-uhr.js`, `seite/film-szene.js`, `seite/stil-film.css`, clé `zwilling:zeitfilm_1225` (absente : l'ancienne scène, rien ne change).
+`FILM.t` (minutes, décimales) · `FILM.tempo` (1 = temps réel) · `FILM.setzen(t)` · `FILM.jetzt()` · `WELT(t)` → Map id → { stueck, q (part faite 0…1) }. Aucune fenêtre, maison ou nouvelle donnée n'arrête l'horloge.
+Nouvelles données : la scène garde ses nœuds, chaque chose glisse en 0,6 s vers sa place juste.
+
+## Contrat 3 · Les figures (MAQUETTE, seite/leben-*.js) : accepté, avec trois ajouts
+- `LEBEN.weg(punkte, art, dauer)` : la durée vient du plan (en secondes), le départ, les virages et le freinage se règlent dedans. `bei(t)` doit marcher pour n'importe quel t, dans n'importe quel ordre.
+- `zustand.tempo` reste la vitesse de la figure ; en plus `zustand.raffer` = vitesse du film (1 = réel). Au-delà de 8, plus de pas ni de roues qui tournent en scintillant : la figure glisse.
+- `haltung` s'obtient de l'état : geht → 'geht' · faehrt → 'sitzt' (la personne est dans le véhicule, pas dessinée) · arbeitet → 'arbeitet' · schlaeft → 'liegt' (à ajouter) · sinon 'steht'. `strecke` est continue à l'intérieur d'un trajet et repart à 0 au trajet suivant, seulement à l'arrêt.
+Les nœuds `<g>` d'une figure sont posés une fois et restent.
