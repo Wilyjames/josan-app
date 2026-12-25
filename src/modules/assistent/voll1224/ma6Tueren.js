@@ -21,7 +21,7 @@ export function ma6Tueren(K, tuer, finde, WEG, dateiWaehlen, T) {
   /** Les jours dits ; `vorher` rend l'état d'avant au retour. */
   const verf = async (a, zurueck = false) => {
     if (typeof K.setVerf !== "function" || !ich().maId) return nein("nicht_bereit", "Deine Verfügbarkeit ist gerade nicht bereit. Es ist nichts gespeichert."); const { rueckmeldung } = await import("../../../lib/ehrlicheRueckmeldung.js"); const id = ich().maId, alt = { ...((K.verf || {})[id] || {}) }, neu = { ...alt }, vorher = {}; const war = (a.ergebnis && a.ergebnis.vorher) || {};
-    for (const t of a.tage) { vorher[t] = alt[t] || null; const w = zurueck ? war[t] : a.wert; if (w) neu[t] = w; else delete neu[t]; } const r = await rueckmeldung(K.setVerf({ ...(K.verf || {}), [id]: neu }), "state:verfuegbar"); if (r && !r.ok) return { ok: false, fehler: "Deine Verfügbarkeit ist nicht gespeichert. Bitte versuch es gleich noch einmal." };
+    for (const t of a.tage) { vorher[t] = alt[t] || null; const w = zurueck ? war[t] : a.wert; if (w) neu[t] = w; else delete neu[t]; } const r = await rueckmeldung(K.setVerf({ ...(K.verf || {}), [id]: neu }), "state:verf"); if (r && !r.ok) return { ok: false, fehler: "Deine Verfügbarkeit ist nicht gespeichert. Bitte versuch es gleich noch einmal." };
     if (!zurueck) { const { verfuegbarkeitBeantwortet } = await import("../../../lib/assistent/verfuegbarkeitAntwort.js"); for (const t of a.tage) verfuegbarkeitBeantwortet({ maId: id, name: K.name, datum: t }).catch(() => {}); } return { ok: true, vorher, wartet: !!(r && r.wartet) };
   };
   const panne = async (a) => {

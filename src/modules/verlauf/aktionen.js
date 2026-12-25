@@ -315,7 +315,6 @@ export const AKTION_LABEL = {
   beleg_ergaenzt: "Beleg ergänzt",
   belegt: "Belegt",
   belegung_geaendert: "Belegung geändert",
-  mitgeteilt: "Mitgeteilt",
   belegverlust: "Beleg verloren gemeldet",
   belegverlust_gemeldet: "Belegverlust vom Mitarbeiter gemeldet", // 13.11.2026 · T04, maNachtraeglich.belegVerlustMelden
   // 30.09.2026 · §E1 (update 9 du concept, Wortlaut 219) — LES SIX CODES DU
@@ -1014,7 +1013,7 @@ export const AKTION_LABEL = {
   mitfahrer_entfallen: "Mitfahrer entfallen — Mitarbeiter entfernt",
   belegung_beendet: "Belegung beendet",
   ausgabe_offen_nach_austritt: "Ausgabe offen nach Austritt",
-  freigabe_korrigiert: "Freigabe korrigiert",
+  freigabe_korrigiert: "Freigabe korrigiert", freigabe_zurueckgenommen: "Freigabe zurückgenommen",
   lesung_zurueckgenommen: "Lesebestätigung zurückgenommen",
   ln_akzeptanz_zurueckgenommen: "Annahme des Leistungsnachweises zurückgenommen",
   lohnabzug_storniert: "Lohnabzug storniert", lohnabzug_erstattet: "Zu viel abgezogen: zurückgezahlt",
@@ -1206,7 +1205,7 @@ export const AKTION_LABEL = {
   // d'Unterkunft s'enregistre, se reprend avec son motif, et ses seuils de la
   // clause 224 se règlent. Trois codes, trois libellés, cinq langues : sans
   // eux, l'écran Verlauf retomberait sur l'allemand bricolé (K-1676).
-  unterkunft_entscheidung_festgehalten: "Unterkunft-Entscheidung festgehalten", unterkunft_wiederhergestellt: "Unterkunft wiederhergestellt",
+  mitgeteilt: "Unterkunft dem Mitarbeiter mitgeteilt", unterkunft_entscheidung_festgehalten: "Unterkunft-Entscheidung festgehalten", unterkunft_wiederhergestellt: "Unterkunft wiederhergestellt",
   unterkunft_entscheidung_zurueckgenommen: "Unterkunft-Entscheidung zurückgenommen",
   unterkunft_entscheidung_regeln_geaendert: "Unterkunft-Entscheidungsregeln geändert",
   // 30.09.2026 · Wortlaut 269 §3 et 271 (fenêtre « Module Unterkunft et
@@ -1380,7 +1379,7 @@ export const AKTION_LABEL = {
   // « tag_duplizieren_zurueck » : la trace nommait un autre acte.
   aenderung_uebertragen: "Änderung übertragen",
   aenderung_uebertragen_zurueck: "Übertragung zurückgenommen",
-  schichten_angelegt: "Schichten der Baustelle angelegt",
+  schichten_angelegt: "Schichten der Baustelle angelegt", posten_besetzt: "Offene Posten besetzt", posten_wieder_frei: "Besetzte Posten wieder freigegeben",
   sollbesetzung_gesetzt: "Sollbesetzung festgelegt",
   sollbesetzung_entfernt_zurueck: "Entfernen der Sollbesetzung rückgängig gemacht",   // T29 (12.11)
   woche_archiviert: "Woche archiviert",   // kraftstoff/repository.js

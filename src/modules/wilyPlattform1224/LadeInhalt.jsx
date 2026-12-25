@@ -8,6 +8,7 @@
 // ============================================================
 import { useState } from "react";
 import { tt } from "../../i18n.js";
+import { useLoest } from "../../components/loesen/useLoest.js";
 import { anzeigeTag } from "../../lib/dates.js";
 import { fehlerKlartext } from "../../lib/fehlerKlartext.js";
 import { dimension } from "../../lib/smart/dimensionen.js";
@@ -29,10 +30,11 @@ const fest = (t) => String(t).replace(/(\d)\s?–\s?(\d)/g, "$1\u2060–\u2060$2
 const Fakten = ({ zeilen }) => (zeilen.length ? <ul className="wpl-lade-fakten">{zeilen.map(([a, b], i) => <li key={`${i}|${a}`}><b>{fest(a)}</b>{b ? <span>{fest(b)}</span> : null}</li>)}</ul> : null);
 
 /** Ce qu'on sait d'une chose, et les gestes qui n'ont pas leur bouton au-dessus. */
-function Mehr({ z, onGehZu, onSpaeter, onDossier }) {
+function Mehr({ z, lage = null, fragen, onGehZu, onSpaeter, onDossier }) {
   const { satz: s, auftrag } = z, d = dimension(s.dimension), kette = warumErstesAn();
   const taten = [
-    auftrag && onGehZu && s.aktion && s.aktion.view ? ["josan-erledigen", "Öffnen", () => onGehZu(s.aktion, s)] : null,   // le grand bouton est un ordre à Wily : l'endroit reste à un clic
+    lage && lage.echt && auftrag && z.knopf && z.knopf.satz ? ["wily.lade.auftrag", z.knopf.wort, () => fragen(z.knopf.satz)] : null,   // der Zwilling löst es mit seinem Knopf : der Auftrag an Wily bleibt der andere Weg
+    (auftrag || (lage && lage.echt && z.knopf)) && onGehZu && s.aktion && s.aktion.view ? ["josan-erledigen", "Öffnen", () => onGehZu(s.aktion, s)] : null,   // le grand bouton est un ordre à Wily : l'endroit reste à un clic
     onSpaeter ? ["josan-spaeter", "Später", () => onSpaeter(s)] : null,
     onDossier ? ["josan-dossier", "Dossier öffnen", () => onDossier(s)] : null,
   ].filter(Boolean);
@@ -57,29 +59,36 @@ function Tat({ z, haupt = false, fragen, onGehZu }) {
   return <button type="button" className={haupt ? "wpl-lade-ja" : "wpl-lade-knopf"} data-anker={k.satz ? "wily.lade.auftrag" : "josan-erledigen"} aria-label={k.name} onClick={() => (k.satz ? fragen(k.satz) : onGehZu(z.satz.aktion, z.satz))}>{k.wort}</button>;
 }
 
+/** « Der Zwilling löst » (zwilling:loest_alles_1224) : ses boutons à la place du geste d'aujourd'hui ; aucune solution, ou seulement « Aufgabe an … » : celui d'aujourd'hui reste le premier. */
+const Loest = ({ lage: l, klein = false, heute, onErledigt }) => (l ? <l.Loesungen ursache={l.ursache} dinge={l.dinge} klein={klein} sonst={heute} neben={klein || l.echt ? null : heute} onErledigt={onErledigt} /> : heute);
+
 /** La carte au filet d'or. */
 const Karte = ({ ueber, titel, children, ...p }) => <section className="wpl-lade-karte" aria-label={titel} {...p}><p className="wpl-lade-ueber">{ueber}</p><h3>{titel}</h3>{children}</section>;
 
 /** La première chose de cet écran. */
-function Erste({ z, auf, onAuf, ...tueren }) {
+function Erste({ z, auf, onAuf, lage = null, onErledigt, ...tueren }) {
+  const heute = <Tat z={z} haupt fragen={tueren.fragen} onGehZu={tueren.onGehZu} />;
   return (
     <Karte ueber={tt(z.satz.anderswo ? "Am dringendsten" : "Zuerst")} titel={z.lang} data-anker="josan-satz" data-regel={z.satz.regel} data-entscheidung={z.id}>
       <Fakten zeilen={z.fakten} />
-      <p className="wpl-lade-taten"><Tat z={z} haupt fragen={tueren.fragen} onGehZu={tueren.onGehZu} /><button type="button" className="wpl-lade-text" data-anker="josan-warum" aria-expanded={auf} onClick={onAuf}>{tt("Warum?")}</button></p>
-      {auf ? <Mehr z={z} {...tueren} /> : null}
+      {lage ? <Loest lage={lage} heute={heute} onErledigt={onErledigt} /> : null}
+      <p className="wpl-lade-taten">{lage ? null : heute}<button type="button" className="wpl-lade-text" data-anker="josan-warum" aria-expanded={auf} onClick={onAuf}>{tt("Warum?")}</button></p>
+      {auf ? <Mehr z={z} lage={lage} {...tueren} /> : null}
     </Karte>
   );
 }
 
 /** Une autre chose de cet écran, en une ligne ; la toucher ouvre ce qu'on en sait. */
-function Zeile({ z, auf, onAuf, ...tueren }) {
+function Zeile({ z, auf, onAuf, lage = null, onErledigt, ...tueren }) {
+  const heute = <Tat z={z} fragen={tueren.fragen} onGehZu={tueren.onGehZu} />, ganz = auf && !!lage;   // ouverte : tous les chemins, au même endroit que le reste ; fermée : un seul petit bouton
   return (
     <li data-anker="josan-satz" data-regel={z.satz.regel} data-entscheidung={z.id} data-ton={z.ton}>
       <div className="wpl-lade-zeile">
         <button type="button" data-anker="josan-warum" aria-expanded={auf} onClick={onAuf}><strong>{z.titel}</strong>{z.tag || z.unter ? <small>{z.tag ? <b>{z.tag}</b> : null}{z.tag && z.unter ? " · " : ""}{z.unter}</small> : null}</button>
-        <Tat z={z} fragen={tueren.fragen} onGehZu={tueren.onGehZu} />
+        {ganz ? null : <Loest lage={lage} klein heute={heute} onErledigt={onErledigt} />}
       </div>
-      {auf ? <Mehr z={z} {...tueren} /> : null}
+      {ganz ? <Loest lage={lage} heute={heute} onErledigt={onErledigt} /> : null}
+      {auf ? <Mehr z={z} lage={lage} {...tueren} /> : null}
     </li>
   );
 }
@@ -111,14 +120,14 @@ function Plan({ bild, wert, onZu, onAnsehen }) {
 }
 
 function Bild({ kontext, beifahrer, ctx, wert = null, rechnet = false, onZu, onAnsehen, onLage, onWeiter, onGanz, ...tueren }) {
-  const [auf, setAuf] = useState(null), opt = { kontext, profil: profilVon(ctx), jetzt: zeitVon(ctx).getTime(), schreibRechte: (ctx.kontext && ctx.kontext.schreibRechte) || null };
-  const { gelesen, zeilen, mehr, still } = ladeBild(beifahrer, opt), plan = wert ? planBild(wert, opt) : null, rest = plan || rechnet ? zeilen : zeilen.slice(1), auch = tt(rest.some((z) => z.satz.anderswo) ? "Am dringendsten" : "Auch hier");
-  const je = (z) => ({ z, auf: auf === z.id, onAuf: () => setAuf((x) => (x === z.id ? null : z.id)), ...tueren });
+  const Z = useLoest(), [auf, setAuf] = useState(null), opt = { kontext, profil: profilVon(ctx), jetzt: zeitVon(ctx).getTime(), schreibRechte: (ctx.kontext && ctx.kontext.schreibRechte) || null };
+  const { gelesen, zeilen: heute, mehr, still } = ladeBild(beifahrer, opt), zeilen = Z.mit(heute), plan = wert ? planBild(wert, opt) : null, rest = plan || rechnet ? zeilen : zeilen.slice(1), auch = tt(rest.some((z) => z.satz.anderswo) ? "Am dringendsten" : "Auch hier");
+  const je = (z) => { const lage = Z.von({ id: z.id, eintrag: z.satz.eintrag }); return { z, lage, onErledigt: Z.merken(z, lage, zeilen.indexOf(z)), auf: auf === z.id, onAuf: () => setAuf((x) => (x === z.id ? null : z.id)), ...tueren }; };
   return (
     <div className="wpl-lade-inhalt" data-anker="josan-tiroir-saetze">
       {plan ? <Plan bild={plan} wert={wert} onZu={onZu} onAnsehen={onAnsehen} /> : rechnet ? <p className="wpl-lade-still" role="status" data-anker="wily.lade.rechnet">{tt("Die Woche wird gerechnet …")}</p> : zeilen.length ? <Erste {...je(zeilen[0])} /> : null}
       {rest.length ? <section aria-label={auch}><h4>{auch}</h4><ul className="wpl-lade-reihe">{rest.map((z) => <Zeile key={z.id} {...je(z)} />)}</ul></section> : null}
-      {still && !(plan && gelesen) ? <p className="wpl-lade-still" data-anker={gelesen ? "josan-tiroir-still" : "josan-tiroir-ungelesen"}>{still}</p> : null}
+      {still && !(gelesen && (plan || zeilen.length)) ? <p className="wpl-lade-still" data-anker={gelesen ? "josan-tiroir-still" : "josan-tiroir-ungelesen"}>{still}</p> : null}
       {mehr && onLage ? <button type="button" className="wpl-lade-text" data-anker={mehr === "hier" ? "josan-tiroir-weitere" : "josan-tiroir-lage"} onClick={onLage}>{tt(mehr === "hier" ? "Weitere Hinweise auf diesem Schirm" : "Auf anderen Schirmen wartet noch etwas")}<Zeichen name="chevron" /></button> : null}
       <ZwillingStimme onGehZu={tueren.onGehZu} />
       {onWeiter ? <button type="button" className="wpl-lade-text" data-anker="wily.lade.weiter" onClick={onWeiter}>{tt("Weiter im Gespräch")}<Zeichen name="chevron" /></button>

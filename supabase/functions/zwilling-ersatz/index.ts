@@ -1,12 +1,12 @@
 // Edge Function "zwilling-ersatz" — T5, l'Ersatz sans bureau ouvert, À BLANC (24.12.2026, ZWILLING-SMART-3).
-// Un appel = les ordres « Ersatz » du niveau 4 dont le délai finit : lus, jugés avec les règles de l'app, notés (kern.js). N'écrit JAMAIS dans le plan, n'envoie rien.
+// Un appel = les ordres « Ersatz » du niveau 4 dont le délai finit : lus, jugés avec les règles de l'app, notés (kern.js). Lui n'écrit jamais dans le plan ; schreiben.js inscrit, sous sa propre clé. N'envoie rien.
 // PORTE : la clé service (Authorization: Bearer <SUPABASE_SERVICE_ROLE_KEY>), ou l'horloge (x-uhr-zeit / x-uhr-sig, HMAC jugé par la base :
 // zwilling_ersatz_tor, migration 20261224016200) ; sinon 401. Déploiement avec --no-verify-jwt. {"messen":true} : mesure à blanc, des nombres seulement.
 // DÉPLOIEMENT : le coordinateur, projet de test d'abord (docs/schalter/zwilling-ersatz-server-1224.md). Jamais par le lot.
 // Env (injectés par la plateforme, aucun secret dans le dépôt) : SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY.
 
 import { createClient } from "npm:@supabase/supabase-js@2";
-import { ersatzLauf, ersatzMessen, standLesen, FUNKTION_VERSION } from "./rechner.gen.js";
+import { ersatzLauf, ersatzMessen, ersatzSchreiben, standLesen, FUNKTION_VERSION } from "./rechner.gen.js";
 
 // ---- f3:grenzen — AUDIT-SERVEUR S2/F3 (24.12.2026). Dieser Block steht wortgleich in jeder Funktion
 //  (Bank : src/__tests__/ma2-edge-1224/edge-grenzen-1224.test.js).
@@ -97,7 +97,13 @@ Deno.serve(async (req: Request) => {
       return Response.json({ version: FUNKTION_VERSION, ...(await ersatzMessen({ karteLesen, standHolen, weekTag: w.tag })) });
     }
     const r = await ersatzLauf({ karteLesen, standHolen, nehmen: () => rpc("zwilling_ersatz_nehmen", {}), speichern: (m: string, p: unknown) => rpc("zwilling_ersatz_speichern", { p_marke: m, p }) });
-    return Response.json({ version: FUNKTION_VERSION, ...r });
+    // T5 lot 2 (migration 20261224017200, clé zwilling:ersatz_server_schreibt_1225) : éteinte, seule la carte est lue
+    const geschrieben = await ersatzSchreiben({ karteLesen, standHolen, reifen: () => rpc("zwilling_ersatz_reifen", {}),
+      kettenLesen: async () => { const t = await db.appState("state:ketten"); return t == null ? null : JSON.parse(t); },
+      schreiben: (id: string, m: string, p: unknown) => rpc("zwilling_ersatz_schreiben", { p_id: id, p_marke: m, p }),
+      ablehnen: (id: string, m: string, g: string, t: string) => rpc("zwilling_ersatz_ablehnen", { p_id: id, p_marke: m, p_grund: g, p_text: t }),
+      loslassen: (id: string, m: string) => rpc("zwilling_ersatz_loslassen", { p_id: id, p_marke: m }) });
+    return Response.json({ version: FUNKTION_VERSION, ...r, geschrieben });
   } catch (e) {
     console.error("zwilling-ersatz:", String((e as Error)?.message || e).slice(0, 300));   // le texte brut reste au journal du serveur
     return Response.json({ version: FUNKTION_VERSION, fehler: "Abbruch" }, { status: 500 });

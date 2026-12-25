@@ -1,11 +1,26 @@
 // 25.12.2026 · Was heute schon gedrückt wurde, bleibt an seiner Stelle stehen, auch wenn die Zeile neu gezeichnet wird : Ursache + genau diese Dinge + diese Person + dieser Tag. Nur im Speicher dieser Sitzung.
 import { berlinTag } from "../../lib/dates.js";
 
-const DA = new Map(), GEDRUECKT = new Set(), HOERER = new Set();
+const DA = new Map(), GEDRUECKT = new Set(), LAEUFT = new Set(), HOERER = new Set();
 export const schluessel = (ursache, dinge, wer) => [berlinTag(wer.jetzt || new Date()), wer.id || wer.name || "", wer.drole || "", ursache, dinge.map((d) => d.id).sort().join("|")].join("¦");
 export const erledigtLesen = (k) => DA.get(k) || null;
 export function erledigtLegen(k, x) { if (x) DA.set(k, x); else DA.delete(k); for (const f of [...HOERER]) f(); }
 export const erledigtAbonnieren = (f) => { HOERER.add(f); return () => HOERER.delete(f); };
-/** « Ja » zu Wily drückt einen Knopf ohne Klick, ein einziges Mal je Stelle und Lösung : true nur beim ersten Fragen. */
-export function einmalDruecken(k, id) { const x = `${k}¦${id}`; if (GEDRUECKT.has(x)) return false; GEDRUECKT.add(x); return true; }
-export const erledigtLeer = () => { DA.clear(); GEDRUECKT.clear(); };
+/** An dieser Stelle läuft gerade ein Druck, auch wenn sie inzwischen neu eingehängt ist. */
+export const laeuftSetzen = (k, an) => { if (an) LAEUFT.add(k); else LAEUFT.delete(k); };
+export const laeuftHier = (k) => LAEUFT.has(k);
+/** « Ja » zu Wily drückt einen Knopf ohne Klick, ein einziges Mal je Stelle, Lösung und `nr` (jedes neue « Ja » hat seine) : true nur beim ersten Fragen. */
+export function einmalDruecken(k, id, nr = "") { const x = `${k}¦${id}¦${nr}`; if (GEDRUECKT.has(x)) return false; GEDRUECKT.add(x); return true; }
+export const erledigtLeer = () => { DA.clear(); GEDRUECKT.clear(); LAEUFT.clear(); };
+
+// ---------- der Beweis (ZWILLING-SMART-3, 25.12. ; lib/zwilling/loesen/beweis.js) : er gehört zum Druck, nicht zur Zeichnung, und läuft weiter, wenn die Zeile verschwindet ----------
+const LAUF = new Map();
+/** Nach einem Druck mit `nachlesen` (Schlüssel an) : die Quelle nachlesen und den Stand an die Stelle legen. Ohne `nachlesen` oder ohne Leser : nichts, die Stelle bleibt wie gestern. */
+export async function beweisLegen(k, r, melden = () => {}) {
+  beweisWeg(k); if (!r || !r.nachlesen) return; const zeichen = {}; LAUF.set(k, zeichen);
+  try { const B = await import("../../lib/zwilling/loesen/beweis-lauf.js"), l = await B.beweisStarten(r.nachlesen, (b) => { const da = DA.get(k); if (!da || LAUF.get(k) !== zeichen) return; erledigtLegen(k, { ...da, beweis: b }); if (b.stand !== "liest") melden(b); }); if (LAUF.get(k) !== zeichen) { if (l) l.aus(); return; } if (l) zeichen.l = l; else LAUF.delete(k); } catch (e) { LAUF.delete(k); console.warn("[beweis]", e && e.message); }
+}
+export function beweisWeg(k) { const x = LAUF.get(k); LAUF.delete(k); if (x && x.l) x.l.aus(); }
+export const beweisNeu = (k) => { const x = LAUF.get(k); return x && x.l ? x.l.neu() : undefined; };
+/** Was gerade wieder offen ist : { [ding.id]: Satz } — die Liste stellt es nach oben. */
+export function wiederOffen() { const aus = {}; for (const x of DA.values()) if (x && x.beweis && x.beweis.stand === "offen") for (const [id] of x.beweis.offen) aus[id] = x.beweis.satz; return aus; }

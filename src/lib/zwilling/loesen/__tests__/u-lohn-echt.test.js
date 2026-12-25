@@ -24,11 +24,19 @@ describe("Lohn lösen, bis in den Speicher", () => {
   it("jedes Profil hat einen Knopf ; ohne das Recht des Lohns nur die Aufgabe", () => {
     for (const u of ["lohn", "stunden"]) for (const drole of ["lohn", "chefin", "master", "einsatzleiter", "verwaltung", "qm", "fuhrpark"]) { const k = knoepfeFuer(u, [{ id: u === "lohn" ? "haus:lohn" : "kompass:lohn_ist_abweichung:alle" }], { ...ich, drole }).knoepfe; expect(k.length, `${u} ${drole}`).toBeGreaterThan(0); expect(k[0].haupt).toBe(true); if (["einsatzleiter", "verwaltung", "fuhrpark"].includes(drole)) expect(k.map((x) => x.knopf)).toEqual(["Aufgabe an die Lohnbuchhaltung"]); }
   });
+  it("die Kennungen, wie die Stadt sie wirklich schickt (mit ihrer Quelle davor)", async () => {
+    const { lohnDing, schichtDing } = await import("../u-lohn.js"); expect(lohnDing("stoerungen:kompass:lohn_ist_abweichung:alle")).toEqual({ art: "stunden", schluessel: "alle" }); expect(lohnDing("stoerungen:gruppe:lohn_ist_abweichung|2026-12").schluessel).toBe("monat:2026-12");
+    expect(schichtDing("stoerungen:ereignis:schicht_offen:schicht:07.12-13.12.26:0:1")).toEqual({ montag: "07.12-13.12.26", block: 0, tag: 1 }); expect(knoepfeFuer("stunden", [{ id: "stoerungen:kompass:lohn_ist_abweichung:alle" }], wer()).knoepfe.map((x) => x.knopf).slice(0, 3)).toEqual(["Überall die Ist-Stunden übernehmen", "Überall die geplanten Stunden übernehmen", "Bei der Person nachfragen"]);
+  });
   it("Ist-Stunden übernehmen : beide Abrechnungen stehen im Speicher, Rückgängig nimmt genau diese zurück", async () => {
-    const dinge = [{ id: "kompass:lohn_ist_abweichung:alle" }], r = await ausfuehren({ ursache: "stunden", loesung: "stunden-ist", dinge, wer: wer() }); expect(r.text).toContain("Bei 2 Schichten die Ist-Stunden übernommen"); expect(r.ok).toBe(true);
+    const dinge = [{ id: "stoerungen:kompass:lohn_ist_abweichung:alle" }], r = await ausfuehren({ ursache: "stunden", loesung: "stunden-ist", dinge, wer: wer() }); expect(r.text).toContain("Bei 2 Schichten die Ist-Stunden übernommen"); expect(r.ok).toBe(true);
     const k = await korrekturen(); expect(k).toHaveLength(2); expect(k.every((x) => x.minuten === x.vorschlagMinuten && x.rolle === "lohn")).toBe(true);
     const nochmal = await ausfuehren({ ursache: "stunden", loesung: "stunden-ist", dinge, wer: wer() }); expect(nochmal.ok).toBe(false); expect(await korrekturen()).toHaveLength(2);
     const z = await zuruecknehmen(r.zurueck, dinge, wer()); expect(z.ok).toBe(true); expect((await korrekturen()).every((x) => x.zurueckgenommen)).toBe(true);
+  });
+  it("unter 8 Stunden : ohne Grund sagt der Knopf warum, mit Grund ist es geschrieben", async () => {
+    await sSet("state:ist", { [eKey(TAG, 0, 0, 0)]: { von: "07:00", bis: "12:00", st: "ok" } }); const dinge = [{ id: "stoerungen:kompass:lohn_ist_abweichung:alle" }], tun = (loesung, eingabe) => ausfuehren({ ursache: "stunden", loesung, dinge, eingabe, wer: wer() });
+    expect((await tun("stunden-ist")).ok).toBe(false); expect(await korrekturen()).toHaveLength(0); expect((await tun("stunden-ist-grund", "")).text).toContain("Es fehlt"); const r = await tun("stunden-ist-grund", "Kunde hat abgebrochen"); expect(r.ok, JSON.stringify(r)).toBe(true); expect(await korrekturen()).toMatchObject([{ minuten: 300, mindestGrund: "Kunde hat abgebrochen" }]);
   });
   it("im strengen Lohn : zusammen bleibt die nicht gezählte Schicht offen, einzeln entscheidet der Druck", async () => {
     await sSet("state:lohnkonfig", { nurBestaetigt: true }); const alle = await ausfuehren({ ursache: "stunden", loesung: "stunden-ist", dinge: [{ id: "kompass:lohn_ist_abweichung:alle" }], wer: wer() }); expect(alle.ok).toBe(false); expect(alle.text).toContain("einzeln entscheiden"); expect(await korrekturen()).toHaveLength(0);

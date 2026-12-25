@@ -32,10 +32,10 @@ const SAETZE = {
   },
   erhoehung(x) {
     const S = x.q.lohnGeld.saetze; if (!Array.isArray(S)) return nichtGelesen("Stundensätze", "Die Stundensätze sind gerade nicht gelesen.", SATZ);
-    const wort = (s) => `ab ${datum(s.ab)}: ${euro(s.satz)}${s.vor != null ? `, davor ${euro(s.vor)}` : ""} je Stunde`;
+    const wort = (s) => `ab ${datum(s.ab)}: ${euro(s.satz)}${s.davor != null ? `, davor ${euro(s.davor)}` : ""} je Stunde`;
     if (x.f.person) { const m = S.filter((s) => istPerson(x, s.name, s.maId))[0], s = m && m.std; if (!s) return satz(`Für ${x.f.person} ist kein Stundensatz eingetragen.`, [], { ziel: SATZ }); if (!datum(s.ab)) return satz(`${x.f.person} bekommt ${euro(s.satz)} je Stunde. Eine Änderung mit Datum ist nicht eingetragen.`, [], { ziel: SATZ });
-      return satz(s.vor != null && s.vor !== s.satz ? `${x.f.person} bekommt seit ${datum(s.ab)} ${s.satz > s.vor ? "mehr" : "weniger"}: ${euro(s.satz)} statt ${euro(s.vor)} je Stunde.` : `${x.f.person}: Der Stundensatz von ${euro(s.satz)} gilt seit ${datum(s.ab)}. Einen früheren Satz gibt es nicht.`, [], { ziel: SATZ, grenze: "Ohne Zuschläge und ohne Sätze je Funktion." }); }
-    const l = S.filter((s) => s.std && datum(s.std.ab) && s.std.vor != null).sort((a, b) => b.std.ab.localeCompare(a.std.ab)); return satz(l.length ? `Bei ${zahlWort(l.length, "Person", "Personen")} hat sich der Stundensatz geändert.` : "Es ist keine Änderung eines Stundensatzes mit Datum eingetragen.", l.map((s) => ({ text: `${s.name}, ${wort(s.std)}`, ziel: SATZ })), { ziel: SATZ, max: 20 });
+      return satz(s.davor != null ? `${x.f.person} bekommt seit ${datum(s.ab)} ${+s.satz >= +s.davor ? "mehr" : "weniger"}: ${euro(s.satz)} statt ${euro(s.davor)} je Stunde.` : `${x.f.person}: Der Stundensatz von ${euro(s.satz)} gilt seit ${datum(s.ab)}. Einen früheren Satz gibt es nicht.`, [], { ziel: SATZ, grenze: "Ohne Zuschläge und ohne Sätze je Funktion." }); }
+    const l = S.filter((s) => s.std && datum(s.std.ab) && s.std.davor != null).sort((a, b) => b.std.ab.localeCompare(a.std.ab)); return satz(l.length ? `Bei ${zahlWort(l.length, "Person", "Personen")} hat sich der Stundensatz geändert.` : "Es ist keine Änderung eines Stundensatzes mit Datum eingetragen.", l.map((s) => ({ text: `${s.name}, ${wort(s.std)}`, ziel: SATZ })), { ziel: SATZ, max: 20 });
   },
   ohnesatz(x) {
     const S = x.q.lohnGeld.saetze; if (!Array.isArray(S)) return nichtGelesen("Stundensätze", "Die Stundensätze sind gerade nicht gelesen. Das heißt nicht, dass keiner eingetragen ist.", SATZ);

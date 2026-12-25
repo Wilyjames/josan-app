@@ -17,6 +17,8 @@ la porte de toujours, une cloche par personne ; seul « wer und wann » manque.
 3. Au même endroit : ce qui est fait, les noms, « Rückgängig ». Ce qui n'est pas parti dit pourquoi.
 4. Le rappel d'un Tankbeleg d'ici ne monte pas la Mahnstufe (elle mène à la retenue sur salaire) ; l'écran Kraftstoff la monte toujours, un par un.
 
+5. Avant un geste (Urlaub, Krankmeldung, refus, Tausch, personne sur deux Baustellen, jour copié, Fuhrpark, Kasten, Präsenz) : « Übernehmen » n'ouvre plus la feuille, l'appui inscrit la solution ; la réponse et « Rückgängig » restent à l'écran. Qui l'app ne sait pas placer est nommé avant l'appui. Une semaine pas chargée : la feuille, comme sans la clé.
+
 Contrat pour ajouter une solution : l'entête de `src/lib/zwilling/loesen/vertrag.js`.
 
 ## Empfehlung

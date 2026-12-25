@@ -54,7 +54,7 @@ import { sGet, sSet, seriellesRepository } from "../storage.js"; import { neueEl
 import { torWache } from "../torwache.js";
 import { logEreignis, ohneWarten, akteurPerson, verlaufAkteur } from "../verlauf.js";
 import { clean, gleicherName } from "../format.js";
-import { berlinTag } from "../dates.js"; import { kennungsTag } from "./kennungsTag.js";   // M3 c3ox (29.11)
+import { berlinTag, anzeigeTag } from "../dates.js"; import { kennungsTag } from "./kennungsTag.js";   // M3 c3ox (29.11)
 import { DROLE_LABEL, darfSchreiben } from "../roles.js"; import { nkErfasstMaId, nkAbschlussMaNach } from "./nkAbschlussMa.js";   // n°154 (M8 nuit 21.11) : audit:nk_abschluss_ma, AUS
 import { notificationsRepository } from "../../modules/notifications/repository.js"; import { nkMassnahmeMaNach } from "./nkMassnahmeMa.js"; import { schalterAn } from "../../data/backendFlag.js"; export const NK_EIGENE_GLOCKE_SCHALTER = "qm:nk_eigene_glocke"; const nkEigeneGlocke = () => { try { return schalterAn(NK_EIGENE_GLOCKE_SCHALTER); } catch { return false; } }; const nkBewertungAn = () => { try { return schalterAn("qm:nk_bewertung_offen"); } catch { return false; } }; export const NK_KEINE_DOPPEL_SCHALTER = "nk:keine_doppel_massnahme"; const nkKeineDoppel = () => { try { return schalterAn(NK_KEINE_DOPPEL_SCHALTER); } catch { return false; } }; export const NK_ERKLAERUNG_GLOCKE_SCHALTER = "qm:erklaerung_glocke_faellt_1121"; const nkErklaerungGlockeAn = () => { try { return schalterAn(NK_ERKLAERUNG_GLOCKE_SCHALTER) === true; } catch { return false; } }; export const nkErklaerungGlockeWeg = (eid, lauf) => { if (!nkErklaerungGlockeAn()) return lauf; return lauf.then((r) => { if (r && !r.refus) void Promise.resolve().then(() => notificationsRepository.zurueckziehen("nk-erklaerung:" + String(eid == null ? "" : eid).trim())).catch(() => {}); return r; }); }; import { uploadsVerbundenAn, istNkFoto } from "../../modules/zwillingZustand/uploadsVerbunden1214.js"; /* ULTRA 14.12 · zwilling:uploads_verbunden_1214 (photo de Meldung) */   // P86 (T41) : D1 Gate Sweep ⑦ (l4c-d1 @17d296bb40), Standard AUS   // P84 (T41) : QCM E4.b derrière un Schalter, Standard AUS = la liste commune d'hier (le QM y reste) ; fiche docs/schalter/qm-nk-eigene-glocke.md   // NUIT 21.11 (M8) : clé AUS — la réponse du Mitarbeiter retire « Deine Erklärung ist gefragt », jamais attendue (docs/schalter/qm-erklaerung-glocke-faellt-1121.md)
 
@@ -713,7 +713,7 @@ const _nkRoh = {
         neu: { ...n, massnahmen: [...liste(n.massnahmen), m] },
         spur: {
           aktion: "nichtkonformitaet_massnahme", vorher: null,
-          nachher: `${a === "korrektur" ? "Korrektur" : "Vorbeugung"} · ${m.verantwortlich} · ${m.frist}`,
+          nachher: `${a === "korrektur" ? "Korrektur" : "Vorbeugung"} · ${m.verantwortlich} · ${anzeigeTag(m.frist)}`,
           details: { massnahme: m.id, art: a },
         },
         art: "massnahme", rolleDesAktes: rolle, zusatz: { massnahme: m },
@@ -785,7 +785,7 @@ const _nkRoh = {
         },
         spur: {
           aktion: "nichtkonformitaet_massnahme_zurueckgezogen",
-          vorher: `${m.art === "korrektur" ? "Korrektur" : "Vorbeugung"} · ${m.verantwortlich} · ${m.frist}`,
+          vorher: `${m.art === "korrektur" ? "Korrektur" : "Vorbeugung"} · ${m.verantwortlich} · ${anzeigeTag(m.frist)}`,
           nachher: null, grund: txt(grund),
           details: { massnahme: mid },
         },

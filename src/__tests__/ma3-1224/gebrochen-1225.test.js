@@ -1,5 +1,5 @@
 // MA-3 (25.12.2026) — Gebrochenes Deutsch, Prüfung von Z0 auf Zug 43 : zuerst Thema und Tag. Eine Frage zum Krankenschein oder ein Foto davon ist nie eine neue Krankmeldung.
-import { it, expect, vi, beforeAll } from "vitest"; import { schalterLeserSetzen } from "../../lib/schalterKarte.js"; import { PROD } from "../josan-handeln-1223/browser/prod-karte.js";
+import { describe, it, expect, vi, beforeAll } from "vitest"; import { schalterLeserSetzen } from "../../lib/schalterKarte.js"; import { PROD } from "../josan-handeln-1223/browser/prod-karte.js";
 import { maFrage, tageWorte, zahlWert } from "../../modules/assistent/voll1224/maFrage1225.js"; import { kartenLuecke } from "../../modules/assistent/voll1224/kartenWache.js";
 const K = {}; vi.mock("../../data/backendFlag.js", async (o) => ({ ...(await o()), readFromKarte: () => K, schalterAn: (k) => K[k] === "an" }));
 const { lauf, laden, welt } = await import("../ma-stimme-1224/_lauf.js"); let w;
@@ -25,4 +25,13 @@ it("die Wache vor dem « Ja » : derselbe Wochentag genügt in der App des Mitar
 it("zwei Sachen in einem Satz : beide stehen als Knopf da, und jeder Knopf führt zu seiner Karte", () => {
   const f = maFrage("heute keiner holt mich, ich fahr mit eigene auto, sag Eva muss nicht warten", { welt: w, jetzt: JETZT }).f; expect(f.kopf).toBe("Das sind zwei Sachen."); expect(f.chips.map((c) => c.frage)).toEqual(["Schreib Eva: Muss nicht warten", "Heute keiner holt mich, ich fahr mit eigene auto"]);
   w.ma.stamm = [{ id: "m1", name: "Max Muster" }, { id: "x2", name: "Eva Probe" }]; expect(f.chips.map((c) => lauf(c.frage, w).ziel)).toEqual(["g:ma_kollege", "g:ma_nachricht"]); for (const s of ["sag Eva ich komme später", "Ich komme später, sag dem Team Bescheid", "Schreib Eva: ich fahre selbst, sag Udo auch was"]) expect((maFrage(s, { welt: w, jetzt: JETZT }) || {}).f, s).toBeUndefined();
+});
+describe("Z0, 25.12. : gesprochen, mit Akzent", () => {
+  it.each([["wann meine ur laub anfang", "Wann ist mein nächster Urlaub?"], ["meine stunden letzte woche", "Wie viele Stunden habe ich letzte Woche?"], ["Meine Stunden im Monat", undefined], ["stunden diesen monat", "Wie viele Stunden habe ich diesen Monat?"], ["mein ausweis geht bis wann", "Läuft mein Nachweis SIPO ab?"], ["mein uhr laub ist ok oder nischt", "Ist mein Urlaub genehmigt?"], ["mein Urlaub ist ok", undefined], ["isch abe über stunden wie viel", "Wie viele Überstunden habe ich?"]])("%s", (q, s) => expect(satz(q)).toBe(s));
+  it("die Nummer vom Fahrer steht nicht in der App : gesagt, mit zwei Wegen", () => { expect(kopf("telefon von mein fahrer")).toBe("Die Nummer von deinem Fahrer steht nicht in deiner App."); expect(kopf("schreib dem Fahrer meine Nummer")).toBe(""); });
+  it("acht Stunden ohne Uhrzeit : Vorschlag aus dem Plan, gesendet wird nichts ohne « Ja »", () => {
+    const f = (maFrage("heute acht stunden gearbeitet schreib", { welt: w, jetzt: new Date("2026-12-16T09:00:00Z") }) || {}).f; expect(f.frage).toBe("Stimmt das so?"); expect(f.chips[0].frage).toMatch(/^Melde meine Ist-Zeiten heute \d\d:\d\d bis \d\d:\d\d Uhr$/); expect(f.mehr[0]).toContain("Laut Plan hast du um"); expect(lauf(f.chips[0].frage, w).ziel).toBe("g:ma_ist"); expect(lauf(f.chips[1].frage, w).ziel).toBe("g:ma_ist");
+    expect(maFrage("heute nicht acht stunden gearbeitet", { welt: w, jetzt: JETZT })?.f).toBeUndefined(); expect(maFrage("heute acht stunden gearbeitet", { welt: { ma: { ...w.ma, weeks: [] } }, jetzt: JETZT })?.f).toBeUndefined();
+  });
+  it("mein nächster Urlaub, auch im neuen Jahr", () => expect(lauf("Wann ist mein nächster Urlaub?", w).ziel).toBe("ma-f6"));
 });

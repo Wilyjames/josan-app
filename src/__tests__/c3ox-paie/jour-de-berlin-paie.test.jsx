@@ -167,8 +167,10 @@ describe("② WirtschaftCockpit.jsx l.764 — le Verlauf d'une Entscheidung dit 
   const tag = (x) => (typeof Cockpit.c3oxPaieTag === "function" ? Cockpit.c3oxPaieTag(x) : String(x || "").slice(0, 10));
   it("la ligne du Verlauf passe par le juge du jour (et plus par les dix premiers caractères)", () => {
     const src = lies("src/modules/statistik/components/WirtschaftCockpit.jsx").split("\n");
-    expect(src[775]).toContain("{c3oxPaieTag(v.ts)}");   // M9 (01.12) : l.765, le lot g (m9/fuenf-maengel 05fa8b3ca4) a ajouté l'import de fuenfMaengel.js plus haut (hier : src[763], l.764)
-    expect(src[775]).not.toContain('String(v.ts || "").slice(0, 10)');   // M9 (01.12) : même ligne (hier : src[763])
+    const stellen = src.map((z, n) => [z, n]).filter(([z]) => z.includes("{c3oxPaieTag(v.ts)}"));   // 25.12 : trouvée par ce qu'elle dit, plus par son numéro (hier src[775])
+    expect(stellen, "exactement une ligne du Verlauf").toHaveLength(1);
+    expect(stellen[0][0]).not.toContain('String(v.ts || "").slice(0, 10)');
+    expect(src.join("\n")).not.toMatch(/\{"\s"\}\{String\(v\.ts \|\| ""\)\.slice\(0, 10\)\}/);   // nulle part ailleurs l'ancien jour UTC
   });
   it.each([
     ["hiver, 00:30 à Berlin", "2026-11-30T23:30:00.000Z", "2026-12-01"],

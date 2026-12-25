@@ -31,14 +31,14 @@ const RELAIS = "/src/modules/zwillingRegler/f5bAppHosts.js";
 /** Qui importe → les modules du bureau qu'il ne prend plus d'office. `gross` : un écran entier (l'attente montre son gabarit). */
 export const BUERO = [
   { von: APP, gross: true, module: ["../modules/smart/components/Lage.jsx"] },
-  { von: APP, module: ["../modules/koordination/components/GfAbteilungLeiste.jsx", "../modules/zwillingRegler/etape5/ZwillingModulBand.jsx",
+  { von: APP, module: ["../modules/zwillingRegler/etape5/ZwillingModulBand.jsx",
     "../modules/projektierung/components/SchichtProjektierung.jsx", "../modules/smart/components/BilanzWoche.jsx", "../modules/dispoteam/components/DispoTeamKopf.jsx",
     "../modules/fuhrpark/components/FuhrparkWaechter.jsx", "../modules/smart/components/JosanTiroir.jsx", "../modules/material/components/MaterialWaechter.jsx",
     "../modules/cockpitMetier/CockpitMetier.jsx"] },
   // START-APP-TEILE 24.12.2026 — `spaet` : le premier écran n'en appelle aucun (relevé au navigateur, cinq profils, 360 et 1440). Ils partent après lui, avec les grands écrans d'App.jsx.
   { von: APP, gross: true, spaet: true, module: ["../modules/stammdaten/StammdatenSchirm.jsx", "../modules/dateien/SpeicherView.jsx", "../modules/mitteilungen/MsgsView.jsx",
     "../modules/abschluss/components/MonatsAbschluss.jsx"] },
-  { von: APP, spaet: true, module: ["../modules/bestaetigung/components/UnbestaetigtBoard.jsx", "../modules/einsatzsteuerung/components/PlanSendenKnopf.jsx",
+  { von: APP, spaet: true, module: ["../modules/koordination/components/GfAbteilungLeiste.jsx", "../modules/bestaetigung/components/UnbestaetigtBoard.jsx", "../modules/einsatzsteuerung/components/PlanSendenKnopf.jsx",
     "../modules/zwillingRegler/etape5/ImpaktVorschau.jsx", "../components/GlobalSearch.jsx", "../modules/projektierung/components/KastenSipla.jsx",
     "../modules/smart/components/LageTag.jsx", "../modules/rechte/RechteMatrix.jsx", "../modules/rechte/ModuleJeProfil.jsx", "../modules/projekte/components/EinsatzProjektChip.jsx",
     "../modules/koordination/components/KoordinationWaechter.jsx", "../modules/stammdaten/PlanungNachVertrag.jsx", "../modules/unterkunft/components/UnterkunftWaechter.jsx",
@@ -50,13 +50,15 @@ export const BUERO = [
  *  `spaet` : avec les grands écrans du bureau. `beide` : aussi chez le Mitarbeiter, seulement ce qu'un geste ouvre (cloche, recherche, aide, document).
  *  LISTE SOUPLE : si l'import change ou si le composant est employé autrement, la feuille reste simplement où elle est, et le build le dit. Rien ne s'arrête. */
 export const BLAETTER = [
-  { von: APP, gruppe: "beide", module: ["../modules/tutorial/TutorialHost.jsx"] },
+  { von: APP, gruppe: "beide", module: ["../modules/tutorial/TutorialHost.jsx", "../modules/ma-einreichen/MaC2Antrag.jsx"] },
   { von: "/src/components/DateiAusgabeHost.jsx", gruppe: "beide", module: ["./DokumentLeser.jsx"] },
   { von: "/src/modules/ketten/components/AufgabenKetteBlock.jsx", gruppe: "spaet", module: ["./ErsatzKetteHost.jsx"] },
   { von: "/src/modules/koordination/components/GfCockpit.jsx", gruppe: "spaet", module: ["./BerichtLeser.jsx", "./Entscheidungsfeld.jsx", "./GfKontrolle.jsx", "../../zwillingRegler/verhalten/AlarmZwilling.jsx"] },
   { von: "/src/modules/ma-suche/MaC2SucheTor.jsx", gruppe: "beide", module: ["./MaC2Suche.jsx"] },
   { von: "/src/modules/notifications/components/NotificationBell.jsx", gruppe: "beide", module: ["./NotificationCenter.jsx"] },
   { von: "/src/modules/smart/components/Lage.jsx", gruppe: "spaet", module: ["../profil/ProfilTag.jsx", "../../zwillingRegler/etape4/ProfilRegelkreis.jsx"] },
+  { von: "/src/modules/smart/components/LageNeu.jsx", gruppe: "spaet", module: ["../admin/AdminMorgen.jsx", "../../zwillingNacht/ErsatzplaeneZeile.jsx", "../../zwillingBericht/BerichtZeile.jsx"] },
+  { von: "/src/modules/notifications/components/PushOptIn.jsx", gruppe: "beide", module: ["./PushAufsHandy.jsx"] },
   { von: "/src/modules/tutorial/TutorialHost.jsx", gruppe: "beide", module: ["../tutorial-integriert/SeitenFuehrung.jsx", "./TutorialSpieler.jsx", "./TutorialStart.jsx"] },
   { von: "/src/modules/v2/anschluss/EchtAnsicht.jsx", gruppe: "spaet", module: ["./SignalMarken.jsx", "../ansicht/teamEcran1219/NeueBaustelleKarte.jsx"] },
   { von: "/src/modules/v2/ansicht/V2LageKopf.jsx", gruppe: "spaet", module: ["./V2Dossier.jsx"] },
@@ -87,8 +89,9 @@ export const TEILE = "/src/legacy/bueroTeile.gebaut.js";
 export const TEILE_SPAET = "/src/legacy/bueroSpaet.gebaut.js";   // ceux de `spaet`
 export const TEILE_BEIDE = "/src/legacy/blaetter.gebaut.js";   // les feuilles de `beide`
 export const TOR = "/src/legacy/bueroTor.jsx", NACH = "/src/legacy/nachApp.js";
-/** La réserve hors ligne du Mitarbeiter tenait ces morceaux d'office (ils étaient dans `geteilt`) : elle les garde. */
-export const MA_LEICHT_VORRAT = [TEILE.slice(1), TEILE_SPAET.slice(1), TEILE_BEIDE.slice(1), APP_DISPO.slice(1), APP_MA.slice(1), APP_SPAET.slice(1), "src/lib/vernetzung/lauf.js", "src/lib/vernetzung/ausfuehren.js", "src/lib/vernetzung/pont.js"];
+/** La réserve hors ligne tenait ces morceaux d'office (ils étaient dans `geteilt`). 25.12.2026 : ce qui n'est qu'au bureau (BUERO_VORRAT) n'y va plus que sur un appareil de bureau (public/sw.js, vorratListe). */
+export const BUERO_VORRAT = [TEILE.slice(1), TEILE_SPAET.slice(1), APP_DISPO.slice(1), APP_SPAET.slice(1)];
+export const MA_LEICHT_VORRAT = [TEILE_BEIDE.slice(1), APP_MA.slice(1), "src/lib/vernetzung/lauf.js", "src/lib/vernetzung/ausfuehren.js", "src/lib/vernetzung/pont.js"];
 
 const norm = (id) => String(id).split("\\").join("/").split("?")[0];
 const ziel = (von, quelle) => path.posix.join(path.posix.dirname(von), quelle);

@@ -26,7 +26,7 @@ const was = (typen, n) => (typen.length > 1 ? (n === 1 ? "den Antrag" : `${n} An
 export async function weitergeben(o, typ, k, verb = "entscheidet", ziel = null) {
   const an = ziel || k.werEntscheidet(typ, o.kontext.drole); if (!an) return { halt: "Dafür hat gerade kein Profil das Recht." }; const wer = DROLE_LABEL[an];
   const { josanRelaisAn } = await import("../../smart/relaisRepository.js"); if (!josanRelaisAn()) return { halt: `Das ${verb} die Abteilung ${wer}. Dein Profil darf das nicht.` };
-  const frage = `Bitte prüfen: ${txt(o.satz).replace(/[\s.!]+$/u, "")}`;
+  const s = txt(o.satz), frage = `Bitte prüfen: ${/\d\.$/u.test(s) ? s : s.replace(/[\s.!]+$/u, "")}`;   // « bis 15.01. » : der Punkt gehört zum Datum
   return { zeilen: [["An", wer], ["Text", frage]], offen: [`Das ${verb} nicht dein Profil. Wily gibt es weiter; die Antwort kommt zu dir zurück.`], schritt: { porte: "abteilungFragen", args: { an, frage, profil: o.kontext.drole }, text: `An ${wer} weitergeben` } };
 }
 /** Qui manque déjà ces jours-là : les noms, jamais pourquoi. */

@@ -323,7 +323,9 @@ describe("③ Le Gate Sweep affiche CLOSED MONTH vert sur une preuve qui n'est p
     // Train 41 · 14.11.2026 (DIAG) : quarante-six — « unterkunftEntscheidungRepository.beides », entrée au
     // registre par la régénération ordonnée du 41 (752 → 762 portes, dix entrées, aucune sortie). Porte NON
     // écrivante (repository.js:2060) : son CLOSED MONTH est « ohne L », donc rien à juger ici non plus.
-    expect(uk).toHaveLength(46);
+    // Train 43 · 25.12.2026 (A6) : quarante-sept — « unterkunftRepository.stilleMelden » (un séjour posé sans avis est dit
+    // à la personne) ; son CLOSED MONTH est « ohne M2 », donc rien à juger ici.
+    expect(uk).toHaveLength(47);
 
     const q = REPO_SRC.split("\n");
     const ligneDe = (motif, quoi) => {
