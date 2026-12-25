@@ -4,6 +4,7 @@
 //  Nichts wird erfunden : jedes Wort kommt aus dem gesagten Satz. Tür, Recht und « Ja » bleiben die der Karte.
 //  Zeile : [ Muster, neuer Satz oder Funktion, Profile oder null ].
 // ============================================================
+import { mundRessourcen } from "./mundRessourcen1225.js";
 const X = (s) => new RegExp(`^(?:bitte\\s+)?${s}$`, "iu"), O = "(?:\\s+ein)?", PSA = "schutzausrüstung|psa|arbeitskleidung|warnweste\\p{L}*|helm\\p{L}*|sicherheitsschuh\\p{L}*";
 const WERT = "(auf\\s+dringend|auf\\s+hoch|auf\\s+normal|auf\\s+niedrig)";
 const TAFEL = [
@@ -53,6 +54,8 @@ const TAFEL = [
   [X("(?:trag|übernimm|übernehm)\\p{L}*\\s+die\\s+(?:stunden|zeiten|arbeitszeit(?:en)?)\\s+von\\s+(.+?)\\s+(?:so\\s+)?wie\\s+(?:im\\s+plan|geplant)(?:\\s+ein)?"), "Übernimm die Planzeit von $1 als Ist"],
   [X("trag\\p{L}*\\s+die\\s+anwesenheit\\s+ein:\\s+(.+?)\\s+war\\s+(.+?)\\s+(nicht\\s+)?da"), "Trag $1 $2 als $3anwesend ein"],
   [X("(?:sag|teil|schreib)\\p{L}*\\s+allen(?:\\s+mit)?,?\\s+dass\\s+die\\s+(?:lohn)?abrechnung(?:en)?\\s+(?:da|fertig)\\s+(?:ist|sind)"), "Schick allen die Lohnabrechnung", ["lohn"]],
+  // Bewertung
+  [X("gib\\p{L}*\\s+(.+?)\\s+(?:in|bei)\\s+der\\s+bewertung\\s+(.+)"), "Trag bei $1 in die Bewertung ein: $2"],
   // Wily selbst
   [X("merk\\p{L}*\\s+dir\\s+das\\s+wort:?\\s+(\\S+)\\s+(?:heißt|ist|bedeutet|meint)\\s+(.+)"), "Merk dir das Wort $1 für $2"],
 ];
@@ -61,6 +64,7 @@ const SCHON = [/^(?:bitte\s+)?(?:leg|erstell|mach)\p{L}*\s+(?:eine\s+)?neue\s+(?
   /^(?:bitte\s+)?nimm\s+die\s+entscheidung\s.*\burlaub\b.*\szurück$/iu, /^(?:die\s+)?schulung\s.+\s(?:ist|gilt)\s.*bis\s.*\d/iu];
 export const klarSchon = (s, drole = "") => SCHON.some((r) => r.test(s)) || (drole === "einsatzleiter" && /^(?:bitte\s+)?gib\s.+\sfür\s+den\s+urlaub\s+frei$/iu.test(s));   // die Einsatzleitung gibt frei, sie genehmigt nicht
 export function klarSatz(roh, drole) {
+  const m = mundRessourcen(roh, drole); if (m) return m;   // S2 25.12 : Fuhrpark, Material, Kraftstoff im Mund (mundRessourcen1225.js)
   const s = String(roh || "").trim().replace(/^(wer\s+kann\s.+mitnehmen)\?$/iu, "$1").replace(/[.!]+$/u, "").replace(/\s+/gu, " "); if (!s || !drole || drole === "mitarbeiter" || s.length > 260 || /\?$/u.test(s)) return null;
   for (const [re, neu, profile] of TAFEL) if ((!profile || profile.includes(drole)) && re.test(s)) { const n = s.replace(re, neu).replace(/\s+/gu, " ").replace(/\s+,/gu, ",").trim(), g = n[0].toUpperCase() + n.slice(1); return g.toLowerCase() === s.toLowerCase() ? null : g; }
   return null;

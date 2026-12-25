@@ -7,7 +7,9 @@ if os.path.exists(P):
         p = l.rstrip("\n").split("\t")
         if len(p) == 5 and p[0] != "id": D[(p[0], p[1])] = p
 ALLE = {g["id"] for g in json.load(open(os.path.join(H, "auftraege.json"), encoding="utf-8"))}
+REGLER = {"0": "regler_frage", "1": "regler_frage", "2": "regler_frage", "6": "regler_stufe", "9": "regler_frage", "10": "regler_frage", "12": "regler_frage", "13": "regler_frage"}
 def kennung(i):
+    if re.fullmatch(r"regler\d+", i): return REGLER.get(i[6:], "regler_setzen")
     j = re.sub(r"\d$", "", i); return i if i in ALLE or j not in ALLE else j
 RANG = {"zurueck": 4, "ja": 3, "antwort": 2, "karte": 1, "fehler": 0}
 for f in sys.argv[1:]:

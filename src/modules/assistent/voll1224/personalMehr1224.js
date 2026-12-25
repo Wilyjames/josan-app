@@ -6,7 +6,7 @@
 //  Avant d'écrire, la pièce est relue : changée ou partie, rien ne s'écrit. Un papier de santé ne se touche qu'à l'écran. Un mois clos reste clos (la porte le dit).
 // ============================================================
 import { darfSchreiben, schreibRechteAktuell } from "../../../lib/roles.js"; import { anzeigeTag, berlinTag } from "../../../lib/dates.js"; import { selbstLesen } from "../../../lib/assistent/selbstLesen1224.js";
-import { txt, klein, nein, rufNeu, RUECKNAHME, maVon, stand, orteImSatz } from "../handelnBueroHilfe.js"; import { euro, betragIm } from "./geldHilfe.js";
+import { personenImSatz } from "../handelnEmpfaenger.js"; import { txt, klein, nein, rufNeu, RUECKNAHME, maVon, stand, orteImSatz } from "../handelnBueroHilfe.js"; import { euro, betragIm } from "./geldHilfe.js";
 import { kurz, spanne, grundTrennen, personenLesen, zeitraumLesen, ohneNamen } from "./personalHilfe.js"; import { typGenannt, verwaltungLesen, darf, nichtMein, fehler, nachlesen, wer, rechte, PANNE } from "./personalPapier.js"; import { antraegeLesen, UNGELESEN } from "./personalAbwesenheit.js";
 
 export const MEHR_TUER = Object.freeze({ ANLEGEN: "verwaltungAnlegen", LOESCHEN: "verwaltungLoeschen", HOLEN: "verwaltungZurueckholen", ZAHL: "psaArtikelZahlSetzen", GELIEFERT: "psaBestellungGeliefert", PRUEFEN: "nachweisPruefen", PFLICHT: "dokumentPflichtSetzen", FREIGABE: "einsatzFreigeben", FUNKTION: "funktionenAendern", CHECKIN: "checkinZeitSetzen", VERFALL: "urlaubVerfallAufheben" });
@@ -204,6 +204,7 @@ async function aenderungSetzen({ id, wunsch, annehmen, grund, profil }) {
 // ---- 7. der Verfall des Resturlaubs : die Marke des Jahres nehmen, wie der Knopf unter « Urlaub » ----------------------
 async function verfallLesen(o) {
   const q = await lesenV(o); if (q.halt) return q; const { kopf, grund } = grundTrennen(o.satz), heute = berlinTag(o.jetzt), jahr = Number((/\b(20\d\d)\b/u.exec(kopf) || [])[1] || heute.slice(0, 4)), am = (q.v.uebertragVerfallGebucht || {})[jahr], zeilen = [["Jahr", String(jahr)], ["Verfall gebucht", am ? anzeigeTag(berlinTag(new Date(am))) : "nein"], ...(grund ? [["Grund", grund]] : [])];
+  if (personenImSatz(kopf, maVon(o.welt)).personen.length) return { zeilen, halt: "Den Verfall hebt die App nur für alle zusammen auf, nicht für eine Person. Einzelne Tage änderst du im Urlaubskonto der Person." };
   if (!am) return { zeilen, halt: "Für dieses Jahr ist kein Verfall gebucht. Es gibt nichts aufzuheben." }; if (!grund) return { zeilen, halt: brauchtGrund(`Heb den Urlaubsverfall ${jahr} auf: falsch gebucht`) };
   return { zeilen, offen: ["Das gilt für alle Urlaubskonten zusammen, nicht für eine Person.", "Ist der Verfall fällig, bucht die App ihn beim nächsten Öffnen wieder. Einzelne Tage änderst du im Urlaubskonto der Person."], schritt: { porte: MEHR_TUER.VERFALL, args: { jahr, am, grund, profil: o.kontext.drole }, text: `Den Urlaubsverfall ${jahr} aufheben` } };
 }
