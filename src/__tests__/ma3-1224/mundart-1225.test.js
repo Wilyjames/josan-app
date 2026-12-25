@@ -37,11 +37,12 @@ describe("Wendungen der Baustelle : der ganze Weg", () => {
 });
 describe("Dritte neue Liste, und die Wache vor der Antwort", () => {
   it.each([
-    ["arvid is ned da, was solln mia mocha", "Arvid ist nicht da"], ["hab strom schlag gekriegt", "Es gab einen Unfall"], ["brauche dringend 150 euro", "Ich brauche einen Vorschuss von 150 Euro"],
+    ["arvid is ned da, was solln mia mocha", "Arvid ist nicht da"], ["brauche dringend 150 euro", "Ich brauche einen Vorschuss von 150 Euro"],
     ["kann ich lohn früher bekommen", "Ich brauche einen Vorschuss"], ["kranke ich bis sonntag", "Ich bin krank bis Sonntag"], ["auto voll getankt 61,30", "Lade meinen Tankbeleg hoch: 61,30 Euro"],
     ["kann eva mich morgen abholen", "Schreib Eva: Kannst du mich morgen abholen?"], ["ich hab meinen plan nicht bestätigt mach das", "Bestätige meine Woche"], ["muss mein kind abholen kann ich 14 uhr gehen", "Schreib der Disposition: Muss mein kind abholen kann ich 14 uhr gehen"],
   ])("%s → %s", (a, b) => expect(satz(a)).toBe(b));
   it("ein anderer Tag wird nie « heute von 3 bis 8 »", () => { expect(maTreu("Ich habe heute von 3 bis 8 gearbeitet", "hab am 3 dezember 10 stunden gemacht nicht 8")).toMatch(/^Schreib der Disposition: /u); expect(maTreu("Ich habe heute von 7 bis 15 gearbeitet", "heute sieben bis drei gearbeitet")).toBe("Ich habe heute von 7 bis 15 gearbeitet"); });
+  it("ein Stromschlag : zuerst helfen, 112", () => expect(satz("hab strom schlag gekriegt")).toContain("112"));
   it("« du verstehst mich nicht » geht nicht als Nachricht ans Büro", () => expect(satz("du verstehst mich nicht")).toContain("Entschuldigung"));
   it.each([["ma-f8", "rede polnisch mit mir"], ["ma-f8", "wieviel km darf ich fahren"], ["ma-f14", "wann muss ich hier raus"], ["ma-f7", "wo bleibt mein tankgeld"], ["ma-f17", "wer wohnt mit mir"]])("%s antwortet nicht auf « %s »", (id, q) => expect(antwortFremd(id, q)).toBeTruthy());
   it.each([["ma-f8", "Wer fährt mit mir?"], ["ma-f8", "wer nimmt mich mit"], ["ma-f8", "wer holt mich ab"], ["ma-f14", "Läuft mein Führerschein ab?"], ["ma-f7", "Wo schlafe ich?"], ["ma-f17", "Mit wem arbeite ich heute?"], ["ma-f6", "Hab ich am Montag Urlaub?"], ["ma-f8", "cine conduce mâine?"], ["ma-f8", "who drives with me"], ["ma-f1", "irgendwas mit mir"]])("%s bleibt für « %s »", (id, q) => expect(antwortFremd(id, q)).toBe(null));
