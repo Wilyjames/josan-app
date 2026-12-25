@@ -85,6 +85,7 @@ teile/c5-tour.js
 loesen.js
 listen-hin.js
 dossier.js
+smart-tafel.js
 drei-plaene.js
 teile/c7-zahlen.js
 teile/c8-lesung.js

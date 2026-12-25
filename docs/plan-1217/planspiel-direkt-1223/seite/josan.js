@@ -28,7 +28,7 @@ const JOSAN = (() => {
     LISTE = fragen(S.haus, offenesDing());
     return `<h3 class="grp">Wily fragen${S.haus && HAUS[S.haus] ? ': ' + HAUS[S.haus].n : ''}</h3><div class="pl">${LISTE.map((f, i) => `<button data-do="josanFrage:${i}">${sym('chat', C.mint)}<span>${f}</span>${ico('next')}</button>`).join('')}</div><div class="josan-feld"><input id="josanText" type="text" maxlength="300" placeholder="Eigene Frage …" aria-label="Eigene Frage an Wily" autocomplete="off"><button class="neben" data-do="josanFrage:eigen">Fragen</button></div><p class="hinw">${ico('info')}${typeof JOSANHIER !== 'undefined' && JOSANHIER.da() ? 'Wily antwortet hier, mit Quelle und Uhrzeit. Was die Stadt nicht weiß, öffnet er in der App.' : 'Die App öffnet Wily, deine Frage steht schon im Feld. Du liest sie und schickst sie ab.'}</p><p id="josanSagt" role="status"></p>`;
   };
-  const sagt = t => { const e = $('josanSagt'); if (e) e.textContent = t; else toast(t); };
+  const sagt = t => { const l = [...document.querySelectorAll('#josanSagt')], e = l.find(x => x.closest('dialog[open]')) || l.find(x => x.getClientRects().length) || l[0]; if (e) e.textContent = t; else toast(t); };
   /* Zuerst antwortet die Stadt selbst (josan-antwort.js), im selben Fenster. Nur was hier keiner weiß, geht in den Assistenten. */
   function schicken(text) {
     const t = String(text || '').replace(/\s+/g, ' ').trim(); if (!t) return sagt('Schreib zuerst eine Frage.');
