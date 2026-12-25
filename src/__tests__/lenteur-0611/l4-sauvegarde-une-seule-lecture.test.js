@@ -17,19 +17,25 @@
 // AUS (défaut) : tout se passe exactement comme avant. Ce banc le mesure aussi.
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 
-const faux = vi.hoisted(() => ({ aufrufe: [], antworten: {} }));
-vi.mock("../../supabase.js", () => ({
-  supabase: {
+const faux = vi.hoisted(() => {
+  const f = { aufrufe: [], antworten: {} };
+  f.client = {
     rpc: async (nom, args) => {
-      faux.aufrufe.push({ nom, args });
-      const a = faux.antworten[nom];
+      f.aufrufe.push({ nom, args });
+      const a = f.antworten[nom];
       return typeof a === "function" ? a(args) : { data: a, error: null };
     },
     from: (table) => ({
       select: () => ({ eq: () => ({ maybeSingle: async () => (table === "app_config" ? { data: { value: { planung: "tables" } }, error: null } : { data: null, error: null }) }) }),
     }),
-  },
-}));
+    auth: { onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }), getSession: async () => ({ data: { session: null }, error: null }) },
+  };
+  return f;
+});
+vi.mock("../../supabase.js", () => ({ supabase: faux.client }));
+// 25.12 : une semaine vide fait demander « plan_da » (171c7bcc1c3) pendant que la sauvegarde lit : deux import() du même faux module à la fois, et
+// vitest rend alors le VRAI au second (sa limite, écrite dans son code). Le vrai module reçoit donc le même client : la sauvegarde lit toujours nos tables.
+vi.mock("@supabase/supabase-js", () => ({ createClient: () => faux.client }));
 
 const TAG = "30.11-06.12.26";
 let store, kvGets, P, S, W, B;
@@ -79,7 +85,9 @@ describe("P122 · § 3.2 — la sauvegarde ne relit pas DEUX fois la semaine", (
     await laden();
     await P.planungRepository.readWeek(TAG).catch(() => {});   // sans base de confiance, pas de fusion (n°428) : l'écran a d'abord lu
     kvGets.length = 0;
+    faux.aufrufe.length = 0;
     await P.planungRepository.writeWeekZusammengefuehrt(TAG, woche()).catch(() => {});
+    expect(faux.aufrufe.map((x) => x.nom), "la sauvegarde a lu les tables").toContain("plan_woche_lesen");
     expect(kvWochenLesungen(), "la copie KV est relue, comme avant").toBeGreaterThan(0);
   });
 
@@ -90,7 +98,9 @@ describe("P122 · § 3.2 — la sauvegarde ne relit pas DEUX fois la semaine", (
     faux.antworten.plan_woche_lesen = { woche: W2.packWeek(woche()), gelesen: null };   // les tables RENDENT la semaine : c'est le seul cas où le KV se saute
     await P.planungRepository.readWeek(TAG).catch(() => {});   // même départ que le cas AUS : l'écran a lu, la base est posée
     kvGets.length = 0;
+    faux.aufrufe.length = 0;
     await P.planungRepository.writeWeekZusammengefuehrt(TAG, woche()).catch(() => {});
+    expect(faux.aufrufe.map((x) => x.nom), "la sauvegarde a lu les tables").toContain("plan_woche_lesen");
     expect(kvWochenLesungen(), "plus de seconde lecture par pause de frappe").toBe(0);
   });
 
@@ -102,7 +112,9 @@ describe("P122 · § 3.2 — la sauvegarde ne relit pas DEUX fois la semaine", (
     await laden({ schalter: { "plan:schreiben_eine_lesung": "an" } });
     await P.planungRepository.readWeek(TAG).catch(() => {});
     kvGets.length = 0;
+    faux.aufrufe.length = 0;
     await P.planungRepository.writeWeekZusammengefuehrt(TAG, woche()).catch(() => {});
+    expect(faux.aufrufe.map((x) => x.nom), "la sauvegarde a lu les tables").toContain("plan_woche_lesen");
     expect(kvWochenLesungen(), "tables vides → la copie KV est lue, comme avant").toBeGreaterThan(0);
   });
 
