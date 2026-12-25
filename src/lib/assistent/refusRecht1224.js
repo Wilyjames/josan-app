@@ -26,7 +26,7 @@ const FELD = [
   [/^pers-f(?:1[5-8]|2\d|30|35)$/, /\b(vertrag\w*|wochenstunden|geburtstag\w*|steuerklasse|eintritt\w*|ausgetreten|angefangen|bei uns|neue? (?:mitarbeiter|leute)|probezeit|befristet\w*|personalnummer)\b/],
   [/^pers-f(?:17|38)$/, /\b(\w*jacken?|helme?|\w*schuhe|stiefel|psa|schutzkleidung|arbeitskleidung|handschuh\w*|\w*weste\w*|groessen?)\b/],
   [/^pers-f(?:1|2|4|12|31)$/, /\b(erste hilfe|ersthelfer|sipo|buep|bup|hbuep|sakra|sas|hib|bahnerder|planbar|einsetzbar|(?:kann|darf|hat) .*\b(?:machen|arbeiten|uebernehmen))\b/],
-  [/^plan-f22$/, /\b(gekommen|erschienen|aufgetaucht|angetreten|gemeldet|vor ort)\b/],
+  [/^plan-f22$/, /\b(gekommen|erschienen|aufgetaucht|angetreten|gemeldet|vor ort|eingecheckt|eingestempelt)\b/],
   [/^unt-/, /\b(schlaf\w*|schlaeft|penn\w*|bett|betten|zimmer|wohn\w*|pension|haus|hotel|unterkunft|unterkuenfte|quartier|miete|vermieter|schluessel)\b/],
   [/^mat-/, /\b(lager\w*|bestand|material\w*|handlampe\w*|warnleuchte\w*|absperr\w*|gitter|baken|geraet\w*|mindestbestand|inventur|ausgegeben|\w*bestell\w*|artikel|warnleucht\w*|\w*bagger|lichtmast)\b/],
   [/^ln-/, /\b(lns?|leistungsnachweis\w*|unterschr\w*|unterzeichn\w*)\b/],

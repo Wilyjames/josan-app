@@ -1,5 +1,6 @@
 // JOSAN HANDELN 12 — porte de l'aller → { porte du retour, phrase } : Projekte, Leistungsnachweise, Qualität, Dokumente, Berichte. Pur, lu par auftragLauf.js.
 export const PROJEKT_WIDERRUF = Object.freeze({
+  bussgeldEintragen1225: { porte: "bussgeldEintragen1225Zurueck", text: "Das Bußgeld wieder löschen" },
   baustellenAdresse1225: { porte: "baustellenAdresse1225Zurueck", text: "Die alte Adresse wieder eintragen" },
   auftragProjekt1225: { porte: "auftragProjekt1225Zurueck", text: "Den Auftrag wieder zum alten Projekt legen" },
   fahrzeugTausch1225: { porte: "fahrzeugTausch1225Zurueck", text: "Die Fahrzeuge wieder zurücktauschen" },

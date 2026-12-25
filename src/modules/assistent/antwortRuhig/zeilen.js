@@ -60,7 +60,7 @@ const kern = (s) => txt(s).toLocaleLowerCase("de").replace(/[\s.,;:!?„“"']+/
 /** Hat Wily etwas angenommen ? Dann der Satz, den er wirklich gelesen hat ; sonst "". */
 export function angenommen(eintrag) {
   if (!eintrag || eintrag.briefing || eintrag.denkt) return "";
-  const satz = txt(lesartSatz(eintrag)); return satz && kern(satz) !== kern(eintrag.text) ? satz : "";
+  const satz = txt(lesartSatz(eintrag)); return satz && !satz.startsWith("⇢") && kern(satz) !== kern(eintrag.text) ? satz : "";
 }
 /** Die ganze Antwort als Text (Kopieren) : Satz, Zeilen, Hinweise. */
 export function alsText(g) {

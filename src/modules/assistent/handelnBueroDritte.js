@@ -77,8 +77,16 @@ async function massnahmeLesen(o) {
 
 // ---- 4. une formation ----------------------------------------------------------------------
 const ZEITRAUM = new RegExp(`[,;]?\\s*(?:\\bvo[nm]\\s+${TAGWORT}\\s+bis\\s+(?:zum\\s+)?${TAGWORT}|\\b(?:am\\s+)?${TAGWORT})(?=[\\s,;.]|$)`, "iu"); const ORT = /[,;]?\s*\bort:?\s+(.+)$/iu;
+/** S2 25.12 : « Lege eine Schulung für Max Muster und Erika Muster an: … » : je Person eine Schulung, eine Karte. */
 async function schulungLesen(o) {
-  const geteilt = teilen(mitZitat(o.satz)), kopf = datumZahlen(geteilt.kopf), text = datumZahlen(geteilt.text || ""); const p = eine(kopf, o); if (p.halt) return p; const wann = periodeLesen(kopf, o.jetzt) || periodeLesen(text, o.jetzt); const wo = ORT.exec(text); const ort = wo ? txt(wo[1].replace(ZEITRAUM, "")).replace(/[.,;]+$/u, "") : "";
+  const t = teilen(mitZitat(o.satz)), P = t.text ? personenImSatz(datumZahlen(t.kopf), maVon(o.welt)) : null; if (!P || P.mehrdeutig.length || P.personen.length < 2) return schulungEine(o);
+  const l = []; for (const p of P.personen) l.push([p, await schulungEine({ ...o, satz: `Lege eine Schulung für ${p.name} an: ${t.text}` })]); const gut = l.filter(([, x]) => x.schritt), nicht = l.filter(([, x]) => !x.schritt); if (!gut.length) return nicht[0][1];
+  return { zeilen: [["Personen", gut.map(([p]) => p.name).join(", ")], ...gut[0][1].zeilen.filter(([k]) => k !== "Person" && !/^schicht/iu.test(k)), ...nicht.map(([p, x]) => [p.name, txt(x.halt)])], offen: [...new Set(gut.flatMap(([, x]) => x.offen || []))], schritte: gut.map(([, x]) => x.schritt) };
+}
+/** « am 15.12.2026 », vorbei und mit Jahr gesagt : die Schulung war schon und wird nachgetragen. */
+const warSchon = (s) => { const l = [...s.matchAll(/(\d{1,2})\.(\d{1,2})\.(20\d{2})(?!\d)/gu)].map((m) => `${m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}`).filter((t) => !Number.isNaN(Date.parse(t))); return l.length && l.length < 3 && l[0] <= l.at(-1) ? { von: l[0], bis: l.at(-1) } : null; };
+async function schulungEine(o) {
+  const geteilt = teilen(mitZitat(o.satz)), kopf = datumZahlen(geteilt.kopf), text = datumZahlen(geteilt.text || ""); const p = eine(kopf, o); if (p.halt) return p; const wann = periodeLesen(kopf, o.jetzt) || periodeLesen(text, o.jetzt) || warSchon(`${kopf} ${text}`); const wo = ORT.exec(text); const ort = wo ? txt(wo[1].replace(ZEITRAUM, "")).replace(/[.,;]+$/u, "") : "";
   let thema = txt(text.replace(ORT, "").replace(ZEITRAUM, "")).replace(/^[,;\s]+|[.,;\s]+$/gu, "");
   // A6 24.12 : « Trag für … eine Schulung Brandschutz am 15.01. ein » : das Thema steht gleich nach dem Wort Schulung
   if (!thema && p.person) { const k = kopf.replace(ORT, "").replace(ZEITRAUM, "").split(p.person.name).join("·"), m = /\b(?:schulung|unterweisung|lehrgang)\s+(?:(?:in|zu|zum|zur|über)\s+)?(.+)$/iu.exec(k); if (m) thema = txt(m[1].replace(/\s*\b(?:für|von|mit)\s+·.*$/iu, "").replace(/·/gu, " ").replace(/\s+(?:ein|an)[\s.!]*$/iu, "")).replace(/^(?:ein|an|für|von|mit)$/iu, "").replace(/[.,;:\s]+$/u, ""); }
@@ -89,7 +97,7 @@ async function schulungLesen(o) {
   const v = wissen(o, "r_verwaltung"); if (v && Array.isArray(v.schulungen) && v.schulungen.some((s) => s && txt(s.mitarbeiterId) === p.person.maId && klein(s.thema) === klein(thema) && txt(s.von || s.datum).slice(0, 10) === wann.von)) return { halt: "Diese Schulung steht schon in der App.", zeilen };
   const s = { mitarbeiterId: p.person.maId, thema, von: wann.von, bis: wann.bis, ort: ort || null }; const { schulungFehler } = await import("../verwaltung/logic.js"); const fehler = schulungFehler(s); if (fehler) return { halt: fehler, zeilen };
   const da = schichten(o, p.person.name, wann.von, wann.bis);
-  return { zeilen: [...zeilen, schichtZeile(da)], offen: [...(ohneJahr ? [ohneJahr] : []), ...(v ? [] : ["Ob diese Schulung schon eingetragen ist, konnte Wily gerade nicht nachsehen."]), `An diesen Tagen lässt sich ${p.person.name} nicht mehr neu einplanen.${da.length ? " Die Schichten oben bleiben im Plan stehen: bitte dort umbesetzen." : ""}`, "Kosten trägt Wily nicht ein. Das machst du bei den Schulungen."],
+  return { zeilen: [...zeilen, schichtZeile(da)], offen: [...(ohneJahr ? [ohneJahr] : []), ...(v ? [] : ["Ob diese Schulung schon eingetragen ist, konnte Wily gerade nicht nachsehen."]), ...(wann.bis < berlinTag(o.jetzt) ? [] : [`An diesen Tagen lässt sich ${p.person.name} nicht mehr neu einplanen.${da.length ? " Die Schichten oben bleiben im Plan stehen: bitte dort umbesetzen." : ""}`]), "Kosten trägt Wily nicht ein. Das machst du bei den Schulungen."],
     schritt: { porte: DRITTE_TUER.SCHULUNG, args: { schulung: s, ruf: rufNeu() }, text: `Die Schulung für ${p.person.name} anlegen` } };
 }
 

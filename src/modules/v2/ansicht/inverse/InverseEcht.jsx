@@ -8,8 +8,8 @@
 //  · Plan non chargé : « nicht gelesen » ; la Strategie GF retombe alors sur l'Übung existante (StrategieGF).
 //  Aucune liste déroulante, aucun nom, aucune ville, aucun montant de paie.
 // ============================================================
-import { useMemo, useState } from "react";
-import { tt } from "../../../../i18n.js"; import { NeueBaustelleTermin } from "./NeueBaustelleTermin1224.jsx"; import { ZielPlanHost } from "../../../zielPlan1224/ZielPlanHost.jsx";
+import { useMemo, useState } from "react"; import { dreiPlaeneAn } from "../../../zielPlan1224/dreiPlaene.js";
+import { tt } from "../../../../i18n.js"; import { NeueBaustelleTermin } from "./NeueBaustelleTermin1224.jsx"; import { ZielSuchen } from "../../../zielPlan1224/ZielSuchen1225.jsx";
 import { V2Stil, NeuMarke } from "../Teile.jsx"; import { ohneKopieAn } from "../ohnekopie/schalter.js"; import { NichtGelesen } from "../ohnekopie/NichtGelesen.jsx";   /* C2-SANS-KOPIE (I159) : fix:v2_sans_kopie_1219 + echte_daten AN → l'Übung GF devient « nicht gelesen » ; AUS : à l'octet */
 import { useAppStand } from "../../anschluss/QuellenBand.jsx"; import { echtOptionen } from "./reelWelt.js";
 import { v2InverseReelAn, betragRolle, v2InverseSichtAn } from "./reelSchalter.js"; import { aktuellerLeser } from "../../anschluss/sicht.js";   /* I150k : fix:v2_inverse_sicht_1219 (AUS : à l'octet) */
@@ -76,22 +76,22 @@ export function InverseEcht({ gf = false, uebung = null, stand: standVon = undef
       </>
     );
   }
-  const n = z.nacht;
+  const n = z.nacht, plaeneDa = dreiPlaeneAn();   // allumée : on prend un plan, au lieu de lire trois variantes ; la « Störung » ne servait qu'à elles
   return (
     <section className="v2e" aria-label={tt("Ziel suchen mit dem echten Plan")} data-anker="v2.inverse.echt" data-v2-inverse-echt="">
       <V2Stil />
       <div className="v2e-karte v2e-neu">
         <NeuMarke />
-        <p className="v2e-ueber">{tt("Ziel suchen · echter Plan · nur lesen")}</p>
+        <p className="v2e-ueber">{tt(plaeneDa ? "Engste Nacht · echter Plan · nur lesen" : "Ziel suchen · echter Plan · nur lesen")}</p>
         <h2>{tt("Welche Nacht ist diese Woche am engsten?")}</h2>
         <p className="v2e-satz" data-nacht={n.angespannt ? n.angespannt.tag : ""}>{tt(n.text)}</p>
-        {n.stoerung ? (
+        {n.stoerung && !plaeneDa ? (
           <div className="v2e-wahl" role="group" aria-label={tt("Vorschlag für das Mandat")}>
             <button type="button" aria-pressed={mitStoerung} data-vorschlag="an" onClick={() => setMitStoerung(true)}>{tt("Vorschlag ins Mandat übernehmen")}</button>
             <button type="button" aria-pressed={!mitStoerung} data-vorschlag="aus" onClick={() => setMitStoerung(false)}>{tt("ohne diese Störung rechnen")}</button>
           </div>
         ) : null}
-        {n.stoerung ? <p className="v2e-leise">{tt(n.stoerung.text)} {tt("Du entscheidest.")}</p> : null}
+        {n.stoerung && !plaeneDa ? <p className="v2e-leise">{tt(n.stoerung.text)} {tt("Du entscheidest.")}</p> : null}
         <p className="v2e-leise">{tt(z.grundlage || GRUNDLAGE)}</p>
       </div>
       <div className="v2e-karte" data-naechte="">
@@ -102,7 +102,7 @@ export function InverseEcht({ gf = false, uebung = null, stand: standVon = undef
           </div>
         ))}
       </div>
-      <div className="v2e-karte" data-varianten="">
+      {plaeneDa ? null : <div className="v2e-karte" data-varianten="">
         <p className="v2e-satz">{tt(z.satz)}</p>
         {z.varianten.map((v) => (
           <div key={v.key} className="v2e-vgl-zeile" data-variante={v.key}>
@@ -113,7 +113,7 @@ export function InverseEcht({ gf = false, uebung = null, stand: standVon = undef
         ))}
         {z.hinweise.map((h) => <p key={h} className="v2e-leise">{tt(h)}</p>)}
         {z.mittel && z.mittel.length ? <p className="v2e-leise" data-mittel="">{tt("Fahrzeug, Unterkunft und Material der Schichten, wie geplant")}: {z.mittel.map((x) => tt(x)).join(" · ")}</p> : null}<p className="v2e-leise" data-quellen="">{z.mittel && !z.quellenFehlen.length ? tt("Alle Quellen gelesen") : <>{tt("nicht gelesen")}: {z.quellenFehlen.map((q) => tt(q)).join(", ") || "—"}</>}{z.wochen.fehlt.length ? ` · ${tt("Wochen ab")} ${z.wochen.fehlt.map(datumText).join(", ")}` : ""}</p>
-      </div>
+      </div>}
       <NeueBaustelleTermin stand={stand} heute={heute} />{gf ? <Strategie stand={stand} heute={heute} rolle={rolle} funktion={n.angespannt ? n.angespannt.engpass : null} /> : null}
     </section>
   );
@@ -127,5 +127,5 @@ export function InverseEcht({ gf = false, uebung = null, stand: standVon = undef
  */
 export function mitInverseEcht(element, { uebung: u = null } = {}) { const uebung = u && ohneKopieAn() ? <NichtGelesen titel="Strategie · 30 und 90 Tage" anker="v2.strategie" /> : u;
   if (!v2InverseReelAn() || (v2InverseSichtAn() && !aktuellerLeser().darf.plan)) return uebung ? <>{element}{uebung}</> : element;   // I150k : sans droit plan, pas de simulation
-  return <>{element}<InverseEcht gf={!!uebung} uebung={uebung} /><ZielPlanHost /></>;
+  return <>{element}<ZielSuchen /><InverseEcht gf={!!uebung} uebung={uebung} /></>;
 }

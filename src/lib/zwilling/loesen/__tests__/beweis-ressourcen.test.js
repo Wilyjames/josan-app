@@ -49,3 +49,16 @@ describe("die vergangenen Nächte lassen sich nicht mehr klären (Modell Unterku
   it("bis heute im zweiten Bett : zu klären ; seit gestern ausgezogen : weg", () => { expect(da(welt(""))).toEqual(expect.arrayContaining(["ueberbelegt:h1", "zweibetten:ma-b"])); const l = da(welt("2026-12-24")); expect(l).not.toContain("ueberbelegt:h1"); expect(l).not.toContain("zweibetten:ma-b"); expect(l).not.toContain("haus:h1"); });
   it("der Vertrag ist vorbei : wer heute auszieht, zählt nicht mehr", () => { expect(da(welt("2026-12-22"))).toContain("vertrag:v1"); expect(da(welt("2026-12-22", HEUTE))).not.toContain("vertrag:v1"); });
 });
+
+describe("Material laut Sicherungsplan", () => {
+  const weeks = [{ monday: new Date("2026-12-21T00:00:00"), tag: "21.12-27.12.26", blocks: [{ titles: Array(7).fill("Musterstadt Nord"), days: Array.from({ length: 7 }, (_, d) => (d === 6 ? { uhrzeit: "06:00-14:00", z: { sipla: "SiPla XX9-26-00001" } } : {})), pers: [], mat: [] }] }], lager = { inventar: [{ id: "a1", name: "Prüfscheibe", bestand: 9, einheit: "Stück", kategorie: "sonstiges" }], bewegungen: [], miete: [] };
+  const plan = (mehr = {}, w = weeks) => ({ ...Q({}), wochen: async () => w, lies: async (k, leer) => (k === "state:projektierung_index" ? [{ id: "d1", nummer: "XX9-26-00001", bedarf: { p: [["s1", "sonstiges", "Prüfscheibe", "Prüfscheibe", "Stück", 6]], b: null, z: { s1: "a1" } } }] : k === "state:material" ? lager : leer), nachlesen: async (x) => x, ...mehr });
+  it("steht es in keiner Schicht, ist es offen, mit Namen ; steht es drin, gelöst ; unbekannter Plan : kein Urteil ; ohne Lager : wirft", async () => {
+    expect(await eins("material", "planbedarf:d1", plan())).toMatchObject({ offen: true, weiter: true, grund: "Im Wochenplan fehlt noch: Prüfscheibe." });
+    const drin = structuredClone(weeks); drin[0].blocks[0].mat = [{ tag: 6, artikelId: "a1", name: "Prüfscheibe", menge: "6", einheit: "Stück" }]; expect(await eins("material", "planbedarf:d1", plan({}, drin))).toMatchObject({ offen: false });
+    expect(await eins("material", "planbedarf:d9", plan())).toBe(null); await expect(eins("material", "planbedarf:d1", plan({ lies: async (_k, leer) => leer }))).rejects.toThrow(/nicht gelesen/);
+  });
+  it("nach der Bestellung bleibt das Reservieren offen, die Knöpfe kommen zurück ; andere Bitten warten weiter", () => {
+    const l = (x) => new Map([["i", { offen: true, grund: "G", ...x }]]); expect(beweisAus({ ids: ["i"], porte: "pbBestellAufgabe", lagen: l({ weiter: true }) }).stand).toBe("offen"); expect(beweisAus({ ids: ["i"], porte: "rsBestellAufgabe", lagen: l({}) }).stand).toBe("wartet");
+  });
+});

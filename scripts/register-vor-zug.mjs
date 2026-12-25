@@ -5,6 +5,12 @@
 import { execFileSync } from "node:child_process";
 const SCHRITTE = [
   ["scripts/ablaeufe-1216/zeilen-nachziehen.mjs", "--schreiben"],     // relevés des Abläufe : chaque ligne citée suit le code
+  ["docs/ablaeufe-1216/dissection/lohn/zusammenfuehren.mjs"],        // les lots de la paie → DL
+  ["docs/ablaeufe-1216/dissection/d5bis/zusammenfuehren.mjs"],       // les lots d'autonomie → D5
+  ["docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs"],               // où les anciens ids vivent encore
+  ["docs/ablaeufe-1217/katalog-bauen.mjs"],                          // les 705 Abläufe
+  ["docs/ablaeufe-1217/vernetzung-bauen.mjs"],                       // leurs liens
+  ["scripts/vernetzung/luecken-bauen.mjs"],                          // les trous du catalogue (V8)
   ["scripts/ablaeufe-1216/rassembler.mjs"],                          // le catalogue
   ["scripts/adapt-jumeau-1216/entsprechung.mjs"],                    // fonctions du jumeau ↔ pas
   ["scripts/c2-maxalter/maxalter.mjs"],                              // âge maximal par source
@@ -14,6 +20,7 @@ const SCHRITTE = [
   ["scripts/v10/lauf4/recalage-par-motif.mjs", "--ecrire"],          // LAUF 4 : un refus cité se retrouve par son texte
   ["scripts/v10/lauf4/kontrollen.mjs"],                              // LAUF 4 : les jours des contrôles
   ["scripts/v10/lauf4/liens.mjs"],
+  ["scripts/v10/lauf4/liens.mjs", "--plan"],
   ["scripts/v10/lauf4/leser-anker-poser.mjs"],
   ["scripts/c2-gate-sweep/inventar-outils.mjs", "--schreiben"],
   ["scripts/v10/loi/wortlaut-abdeckung.mjs"],

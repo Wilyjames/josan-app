@@ -48,6 +48,7 @@ describe("planIst : ce que le plan choisi a donné", () => {
     expect(r.ok).toBe(true);
     expect(spur[0].details.geplant).toEqual({ 0: ["m1"] }); expect(JSON.stringify(spur[0].details)).not.toMatch(/Testperson/);
     const [z] = planIstAus([{ id: 1, ts: "2027-01-05T10:00:00Z", ...spur[0] }], new Map([["2027-01-11", lager]]), { heute: "2027-01-18" });
-    expect(z.text).toBe("Baustelle X, KW 2, Plan A: 1 von 1 geplanten Einsatz blieb wie geplant");
+    expect(spur[0].details).toMatchObject({ uhrzeit: "07:00-15:00", minuten: 480 });
+    expect(z.text).toBe("Baustelle X, KW 2, Plan A: 8 Std. geplant, 0 gelaufen, 8 noch nicht abgerechnet"); expect(z.beleg).toBe("1 von 1 geplanten Einsatz blieb wie geplant. 0 von 1 sind abgerechnet.");
   });
 });
