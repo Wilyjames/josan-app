@@ -32,6 +32,7 @@ const ABDRUCK = /^(anfrage|artikel|unterkunft|los|ln|baustelle|schicht|entscheid
 function andereUrsache(u, d) {
   const id = txt(d.id); let m;
   if (u === "pruefen" && /^(?:ln|schicht|ln-woche):/u.test(id) && LIEGT.test(txt(d.grund))) return eins("ln", id);
+  if (u !== "ln" && /^lnanfrage:/u.test(id)) return eins("ln", id);   // eine laufende Anforderung stand unter « Entscheiden » : zu entscheiden ist da nichts, es fehlt der Nachweis (JUMEAU-3, 25.12.)
   if (u === "zusage" && (m = /^bestaetigung:(.+)$/u.exec(id))) return eins("zusage", `mitarbeiter:${m[1]}`);
   // JUMEAU-2 25.12 (Concept 1 n° 3) : diese drei hatten nur « Aufgabe an … »
   if (u === "absage" && /^mitarbeiter:./u.test(id)) return eins("zusage", id);

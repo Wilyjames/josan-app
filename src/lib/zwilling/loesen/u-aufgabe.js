@@ -2,7 +2,7 @@
 //  DER ZWILLING LÖST · AUFGABE AN DEN DIENST (JUMEAU-1, 24.12.2026). PUR. Vaut für JEDE Ursache: Wer selbst nicht schreiben darf, gibt es mit einem Druck weiter.
 //  Der eigene Dienst bekommt keine Aufgabe von sich selbst. Tür: u-aufgabe-tueren.js (Koordination, dieselbe wie im Schirm Aufgaben).
 // ============================================================
-import { DIENST, dienstVon, ids, immerDienst, viele } from "./vertrag.js";
+import { lnNur } from "./lnStand.js"; import { DIENST, dienstVon, ids, immerDienst, viele } from "./vertrag.js";
 
 /** Was der Dienst tun soll, kurz genug für einen Titel. Kein Name, kein Betrag. */
 export const AUFGABE_WORT = Object.freeze({
@@ -12,11 +12,12 @@ export const AUFGABE_WORT = Object.freeze({
   projekt: "Auftrag oder Projekt ergänzen", adresse: "Adresse ergänzen", konto: "Zugang klären", recht: "Recht geben", lager: "Ausgabe buchen", nachricht: "Nachricht beantworten", abweichung: "Abweichung bewerten", unfall: "Unfall bearbeiten", bestand: "Material nachbestellen",
   material: "Material auf die Baustelle bringen", rueckgabe: "Rückgabe buchen", defekt: "Defektes Material entscheiden", bau: "In der App ergänzen", anders: "Ansehen und erledigen", termin: "Vor der Frist erledigen", spaet: "Meldung erledigen", offen: "Meldung bestätigen",
   alt: "Alte Meldung erledigen", stunden: "Stunden prüfen", kenntnis: "Ansehen", todo: "Ansehen und erledigen",
+  ln_liegt: "Leistungsnachweis prüfen", ln_abgelehnt: "Leistungsnachweis korrigieren lassen", ln_unterschrift: "Unterschrift für den Leistungsnachweis einholen",   // je Stand (lnStand.js), keine eigene Ursache
 });
 export const wortFuer = (ursache) => AUFGABE_WORT[ursache] || "Ansehen und erledigen";
 /** Liegt eine Sache der Unterkunft oder des Materials unter einer fremden Ursache, sagt die Aufgabe trotzdem, worum es geht : nie « Leistungsnachweis anfordern » für ein Bett. */
-const EIGEN = { unterkunft: ["haus", ["bett", "aufenthalt", "haus", "adresse", "termin"]], material: ["uebergabe", ["lager", "defekt", "rueckgabe", "pruefen", "uebergabe", "bestand", "material", "termin"]] };
-const sacheVon = (ursache, dinge) => { if (dinge.length && dinge.every((d) => /^ziel:/u.test(d.id))) return "anders"; const e = EIGEN[immerDienst(dinge)]; return e && !e[1].includes(ursache) ? e[0] : ursache; };
+const EIGEN = { lnb: ["ln_liegt", ["ln", "pruefen", "rechnung", "todo"]], unterkunft: ["haus", ["bett", "aufenthalt", "haus", "adresse", "termin"]], material: ["uebergabe", ["lager", "defekt", "rueckgabe", "pruefen", "uebergabe", "bestand", "material", "termin"]] };
+const LN_DING = /^(?:ln|ln-woche|schicht):/u, sacheVon = (ursache, dinge) => { if (dinge.length && dinge.every((d) => /^ziel:/u.test(d.id))) return "anders"; if (dinge.length && dinge.every((d) => /^lnanfrage:/u.test(d.id))) return "ln"; if ((ursache === "ln" || ursache === "pruefen") && dinge.length && dinge.every((d) => LN_DING.test(d.id))) { const s = lnNur(dinge); if (AUFGABE_WORT[`ln_${s}`]) return `ln_${s}`; } const e = EIGEN[immerDienst(dinge)]; return e && !e[1].includes(ursache) ? e[0] : ursache; };
 /** « Aufgabe an die Lohnbuchhaltung » ; le service lui-même : null (il a ses propres boutons), sauf s'il n'y a que lui : la tâche se pose alors dans sa liste. */
 export function aufgabeFuer(ursache, dinge, wer) {
   const sache = sacheVon(ursache, dinge), wort = AUFGABE_WORT[sache]; if (!wort || !dinge.length || dinge.every((d) => d.fuer) || (ursache === "todo" && dinge.every((d) => /^aufgabe:/u.test(d.id)))) return null;   // eine Aufgabe über eine Aufgabe hilft niemandem (JUMEAU-2 25.12)

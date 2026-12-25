@@ -66,5 +66,7 @@ export function knoepfeFuer(ursache, dinge, wer, { zeilen = true, geht = null, g
   // Meldungen mit verschiedenen Sachen in einem Fenster : oben der volle Knopf, seine Alternativen und der beste Weg der anderen, höchstens sechs ; alles andere steht auf seiner Zeile
   const eng = () => { const e = oben.filter((x) => x.haupt || x.loesung.haupt || x.loesung.ursache === h.loesung.ursache).slice(0, OBEN); if (e.length >= 3 || !dossierAn()) return e;
     const mehr = [...e, ...oben.filter((x) => !e.includes(x) && !HART.test(x.loesung.id))].slice(0, 3); return [...mehr, ...weitereFuer(ursache, l, wer, mehr.length).filter((w) => !mehr.some((x) => x.loesung.id === w.id)).map((loesung) => ({ loesung, dinge: l }))]; };
-  return { knoepfe: (fremd && l.length > 1 ? eng() : nach(oben)).map(knopfVon), zeilen: je };
+  // nie ein einziger Weg : bleibt nur der volle Knopf, steht die Aufgabe daneben (JUMEAU-3, 25.12., « 5 Rückläufe warten »)
+  const zeigt = fremd && l.length > 1 ? eng() : nach(oben);
+  return { knoepfe: (zeigt.length > 1 ? zeigt : [...zeigt, ...oben.filter((x) => x.loesung.aufgabe && !zeigt.some((z) => z.loesung.id === x.loesung.id))]).map(knopfVon), zeilen: je };
 }
