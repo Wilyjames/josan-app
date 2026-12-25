@@ -449,7 +449,7 @@
       "id": "S.tausch.nur_zukunft",
       "art": "garde_zeit",
       "deckel": 3,
-      "beleg": "src/modules/autopilotPlanung/tauschAuto.js:33",
+      "beleg": "src/modules/autopilotPlanung/tauschAuto.js:38",
       "text_de": "Nur datierte, nicht vergangene Schicht (vergangene koennten geleistete Stunden beruehren)",
       "als_regler_de": "Fest"
     },
@@ -517,10 +517,10 @@
     },
     {
       "id": "glocke.geschwisterQuittieren",
-      "beleg": "src/lib/zwilling/signalEinmal.js:316",
+      "beleg": "src/lib/zwilling/signalEinmal.js:323",
       "schreibt": "notifications (markGelesen/bestaetigen/ablehnen fuer alle Glocken desselben Fakts, Schluessel netz:signal_einmal_1204)",
       "profil": "jedes angemeldete Konto (eigene Glocken)",
-      "rechtZeile": "src/lib/zwilling/signalEinmal.js:309"
+      "rechtZeile": "src/lib/zwilling/signalEinmal.js:315"
     },
     {
       "id": "planung.tauschUmsetzen",
