@@ -140,7 +140,7 @@ export function refTabelleInfo(tabelle) {
 export function aufgabeQuelle(t) {
   const x = t || {};
   const tabelle = text(x.refTabelle);
-  if (!tabelle) return null;
+  if (!tabelle || tabelle === "zwilling") return null;   // V7 25.12 : der Faden des Digitalen Zwillings ist keine Seite ; seine Knöpfe stehen auf der Aufgabe (AufgabeSachen.jsx)
   const info = refTabelleInfo(tabelle);
   return {
     tabelle,

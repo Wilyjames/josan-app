@@ -1,5 +1,5 @@
 // MA-1 (25.12.2026) : freie Sätze im Büro. Links der Satz (frei gewählt, nicht aus dem Examen), rechts die Frage. Alle Namen erfunden.
-import { it, expect } from "vitest"; import { schriftlich, reinerSatz } from "../gesprochen.js"; import { istFreieFrage, verbessert, geglaettet } from "../freieSaetze1225.js"; import { mundart } from "../mundart1225.js"; import { zeitLesen } from "../wissen/fragen/erkennen.js";
+import { it, expect } from "vitest"; import { nurFrage } from "../wissen/planbar1224.js"; import { schalterLeserSetzen } from "../../schalterKarte.js"; import { schriftlich, reinerSatz } from "../gesprochen.js"; import { istFreieFrage, verbessert, geglaettet } from "../freieSaetze1225.js"; import { mundart } from "../mundart1225.js"; import { zeitLesen } from "../wissen/fragen/erkennen.js";
 const W = { personen: ["Max Muster", "Beispiel Ben", "Rosa Probe"], baustellen: ["Bahnhof Muster", "Gleis Beispiel"], kunden: ["Kunde Eins"], haeuser: ["Pension Probe"] };
 const id = (q, r) => (/^⇢(\S+)/.exec(schriftlich(q, W, r)) || [])[1] || null;
 it("dieselbe Sache, anders gesagt, findet ihre Frage", () => {
@@ -34,4 +34,8 @@ it("zweite Runde : Frage im Dialekt, höflich oder gemischt", () => {
     ["einsatzleiter", "sind heute alle erschienen", "plan-f22"], ["einsatzleiter", "Welche Baustellen laufen über den Jahreswechsel weiter", "plan-f44"], ["master", "wer von uns hat Adminrechte", "sys-f20"], ["material", "hot oiner ebbes verlora", "mat-f8"],
     ["material", "was isch ondrem Mindeschtbestand", "mat-f7"], ["lnb", "welche LNs hat noch keiner geprüft", "ln-f7"], ["chefin", "wie läufts in Muster", "plan-f47"], ["teamleiter", "bis wann muss der Bagger zurück", "mat-f20"], ["verwaltung", "wer hat sich heut krankjemeldet", "plan-f8"],
   ]) expect([q, id(q, r)]).toEqual([q, soll]);
+});
+it("die freien Sätze des Büros nehmen dem Mitarbeiter keine Karte weg", () => {
+  schalterLeserSetzen(() => ({ "josan:zwilling_eins_1223": "an" }));
+  try { for (const q of ["Der Sakra ist nicht da", "hab neues handy", "meine nummer ist nicht mehr aktuell", "Schreib der Disposition: Push kommt nicht an"]) expect([q, nurFrage(q, null)]).toEqual([q, false]); expect(nurFrage("ist die Bestellung schon gekommen", { drole: "fuhrpark" })).toBe(true); expect(nurFrage("Wann ist meine Schicht?", null)).toBe(true); } finally { schalterLeserSetzen(null); }
 });

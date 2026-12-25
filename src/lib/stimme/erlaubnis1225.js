@@ -25,3 +25,11 @@ export function erlauben(speicher, key, ja) {
   try { if (s) s.setItem(key, "ja"); } catch { /* dann gilt sie, bis die Seite neu lädt */ }
   return true;
 }
+
+/** Kann dieser Browser den Motor tragen ? `null` = kein Browser (Bank). */
+export function geraetVerfuegbar(w = typeof window === "undefined" ? null : window) {
+  if (!w) return null;
+  const md = w.navigator && w.navigator.mediaDevices;
+  return !!(typeof w.Worker === "function" && typeof w.WebAssembly === "object" && typeof w.DecompressionStream === "function" && w.caches
+    && (w.AudioContext || w.webkitAudioContext) && md && typeof md.getUserMedia === "function");
+}

@@ -37,13 +37,29 @@ import { schalterAn } from "../../lib/schalterKarte.js";
 import { dikatVerfuegbar, dikatErlaubt, diktieren } from "./stimme.js";
 import * as GERAET from "../../lib/stimme/geraet.js";
 import * as ZWEIT from "../../lib/stimme/zweit.js";
+import { befehl, hausListe, mitKomma, sichereStuecke, sprachListe, zusammen } from "../../lib/stimme/hausSprache.js";
+import { rumaenischListe } from "../../lib/stimme/rumaenisch.js";
+import { zahlenSchreiben } from "../../lib/stimme/zahlenSprachen.js";
+import { ideen, maStimme } from "../../lib/assistent/maStimme1224.js";
 import { OHR_MAX_S, ohrBereit, ohrHoeren, pausenHoerer } from "./ohrServer.js";
 import { hausSatz } from "../../lib/stimme/hausSatz.js";
-import { befehl, hausListe, mitKomma, sichereStuecke, zusammen } from "../../lib/stimme/hausSprache.js";
+import { geraetVerfuegbar } from "../../lib/stimme/erlaubnis1225.js"; export { geraetVerfuegbar };
 
 export const GERAET_SCHALTER = "josan:stimme_geraet_1224";
 /** Sprachen, für die ein Modell auf dem Gerät liegt (lib/stimme/geraet-liste.js). */
 export const SPRACHEN = Object.freeze(["de"]);
+/** Schalter `josan:stimme_sprachen_1224` : auch Französisch, Englisch, Türkisch, Polnisch und Rumänisch hört der Motor auf dem Gerät, jede Sprache mit ihrem kleinen Modell, eines je Gerät. */
+export const SPRACHEN_SCHALTER = "josan:stimme_sprachen_1224", MEHR_SPRACHEN = Object.freeze(["fr", "en", "tr", "pl", "ro"]);
+const hoertSprache = (s) => { if (SPRACHEN.includes(s)) return true; try { return MEHR_SPRACHEN.includes(s) && schalterAn(SPRACHEN_SCHALTER) === true; } catch { return false; } };
+/** 2 : Wily kennt jedes Wort und versteht den Satz ; 1 : er versteht ihn, obwohl ein Wort fremd ist ; 0 : gar nicht. */
+export const sicherVerstanden = (t, sprache) => (!maStimme(t) ? 0 : ideen(t, sprache) ? 2 : 1);
+/** Der gehörte Satz einer anderen Sprache : Ziffern, wo Josan Ziffern liest ; versteht Wily den Satz nur in Wörtern, bleiben die Wörter. */
+export function textDerSprache(roh, sprache) {
+  let t = String(roh || "").replace(/i\u0307/g, "i").replace(/\s+/g, " ").trim();
+  if (sprache === "fr") t = t.replace(/(^| )(?:mes|mais) (?:épices|épis|épi|et pays)(?= |$)/gi, "$1mes EPI").replace(/(^| )suis of(?= |$)/gi, "$1suis off");   // « EPI » und « off » kennt das französische Modell nicht
+  const z = zahlenSchreiben(t, sprache), x = z !== t && sicherVerstanden(z, sprache) < sicherVerstanden(t, sprache) ? t : z;
+  return x ? x[0].toLocaleUpperCase(sprache) + x.slice(1) : "";
+}
 /** Stille nach dem Start, ohne ein einziges Wort : dann « no-speech ». */
 export const STILLE_MS = 9000;
 /** Vosk schließt einen Satz nach 20 s Ton von selbst, auch mitten im Wort. Ab so viel Ton gilt sein Satzende nicht als Pause :
@@ -51,17 +67,11 @@ export const STILLE_MS = 9000;
 export const SCHNITT_S = 17, WEITER_MS = 1800;
 /** Vosk hat Wörter gezeigt, schließt den Satz aber nie ab (es hat ihn verworfen) : so lange ohne ein neues Wort, dann gilt « Aufnahme beenden ». Sonst bliebe « Ich höre zu … » stehen. */
 export const FEST_MS = 7000;
+/** Ein Bericht : so lange darf man nachdenken, ohne dass das Diktat endet. */
+export const FREI_MS = 4000;
 
 const fenster = () => (typeof window === "undefined" ? null : window);
 export const geraetAn = () => schalterAn(GERAET_SCHALTER);
-
-/** Kann dieser Browser den Motor tragen ? `null` = kein Browser (Bank). */
-export function geraetVerfuegbar(w = fenster()) {
-  if (!w) return null;
-  const md = w.navigator && w.navigator.mediaDevices;
-  return !!(typeof w.Worker === "function" && typeof w.WebAssembly === "object" && typeof w.DecompressionStream === "function" && w.caches
-    && (w.AudioContext || w.webkitAudioContext) && md && typeof md.getUserMedia === "function");
-}
 
 /** Bietet der Schirm ein Mikrofon an ? Wie `dikatVerfuegbar`, plus der Motor auf dem Gerät unter dem Schalter. */
 export function dikatVerfuegbarWahl(w = fenster()) {
@@ -176,7 +186,8 @@ export const HAUS_SCHALTER = "josan:stimme_haus_1224", HAUS_WARTET_MS = 12000;
 export const hausAn = () => { try { return schalterAn(HAUS_SCHALTER) === true; } catch { return false; } };
 const hausMerk = { schluessel: null, liste: null };
 /** Die Liste für die Namen, die dieser Schirm schon zeigt ; einmal gebaut, solange die Namen gleich bleiben. */
-export async function hausBereit(geraet, namen) {
+export async function hausBereit(geraet, namen, sprache = "de") {
+  if (sprache !== "de") { if (hausMerk.schluessel === sprache) return hausMerk.liste; const da = await geraet.vokabeln(); if (!da) return null; hausMerk.liste = (sprache === "ro" ? rumaenischListe : (k) => sprachListe(sprache, k))((x) => da.has(x)); hausMerk.schluessel = sprache; return hausMerk.liste; }
   const n = namen || {}, personen = Array.isArray(n.personen) ? n.personen : [], orte = [...(Array.isArray(n.baustellen) ? n.baustellen : []), ...(Array.isArray(n.haeuser) ? n.haeuser : [])];
   const schluessel = JSON.stringify([personen, orte]); if (hausMerk.schluessel === schluessel) return hausMerk.liste;
   const worte = await geraet.vokabeln(); if (!worte) return null;
@@ -203,15 +214,19 @@ async function nurSaetze(geraet, saetze, ton) {
   try { for (let i = 0; i < ton.length; i += 16000) h.ton(ton.subarray(i, i + 16000), ZWEIT_TAKT); await h.fertig(); } finally { h.zu(); } return zwei;
 }
 /** Noch einmal hören, mit der Liste. → { text, vertraut, gleich } oder null. */
-export async function hausHoeren({ geraet, liste, ton, woerter }) {
+export async function hausHoeren({ geraet, liste, ton, woerter, sprache = "de" }) {
   if (!liste || !woerter.length) return null; const zwei = [];
-  if (akzentAn() && typeof liste.stelle === "function") {
+  const erst = sprache === "de" ? "" : textDerSprache(woerter.map((x) => x.word).join(" "), sprache), fertig = (text) => ({ text, vertraut: true, gleich: null });
+  if (erst && sicherVerstanden(erst, sprache) === 2) return fertig(erst);   // Wily versteht den Satz schon, Wort für Wort : nichts wird daran geändert, auch nicht vom zweiten Hörer
+  if (sprache === "de" && akzentAn() && typeof liste.stelle === "function") {
     ton = angehoben(ton); const streng = await nurSaetze(geraet, liste.saetze, ton), r = streng.length ? (liste.satz ||= hausSatz(liste))(streng, woerter) : null;
-    if (r) { const roh = r.worte.join(" "); return { text: mitKomma(textAufbereiten(befehl(liste.zurueck(roh)))), vertraut: true, gleich: liste.gleich(roh) }; }
+    if (r) { const roh = r.worte.join(" "), sag = (x) => mitKomma(textAufbereiten(befehl(liste.zurueck(x)))), text = sag(roh), gleich = liste.gleich(roh), auch = r.frage && !gleich ? sag(r.anderer || woerter.map((x) => x.word).join(" ")) : "";
+      return { text, vertraut: true, gleich: auch && auch !== text ? { meinst: [text, auch], gehoert: !r.anderer } : gleich }; }   // nur wahrscheinlich : Wily fragt, statt zu wählen
   }
   const h = geraet.hoerer({ saetze: [...liste.saetze, ...sichereStuecke(woerter, liste)], onText: (_t, m) => { zwei.push(...((m && m.woerter) || [])); } });
   try { for (let i = 0; i < ton.length; i += 16000) h.ton(ton.subarray(i, i + 16000), ZWEIT_TAKT); await h.fertig(); } finally { h.zu(); }
-  if (!zwei.length) return null; const { worte, vertraut } = zusammen(woerter, zwei, liste), roh = worte.join(" ");
+  if (!zwei.length) return erst && maStimme(erst) ? fertig(erst) : null; const { worte, vertraut } = zusammen(woerter, zwei, liste), roh = worte.join(" ");
+  if (erst) { const neu = textDerSprache(liste.zurueck(roh), sprache), n = sicherVerstanden(neu, sprache), e = sicherVerstanden(erst, sprache); return n > e ? fertig(neu) : e ? fertig(erst) : null; }   // das zweite Hören gilt nur, wenn Wily es besser versteht
   return roh ? { text: mitKomma(textAufbereiten(befehl(liste.zurueck(roh)))), vertraut, gleich: liste.gleich(roh) } : null;
 }
 
@@ -225,19 +240,20 @@ const mikroGrund = (e) => {
  *  « ende », « fehler:not-allowed », « fehler:audio-capture », « fehler:no-speech », « fehler:geraet »
  *  (Motor oder Modell ließ sich nicht laden ; `onZustand("fehler", { grund, text })` nennt den Kode von
  *  lib/stimme/geraet.js : platz, speicher, browser, netz, beschaedigt …), « nicht_verfuegbar », « nicht_erlaubt ».
- *  `geraet` : nur für Bänke. */
-export function diktierenGeraet({ sprache = "de", speicher = null, onText, onEnde, onZustand, w = fenster(), geraet = GERAET, zweit = ZWEIT, namen = null, fern = ohrHoeren } = {}) {
+ *  `geraet` : nur für Bänke. `frei` : ein Bericht statt eines Auftrags, ohne die Sätze des Hauses, und eine Denkpause beendet ihn nicht ; `darf` : die Erlaubnis ist schon geklärt (Tagesbericht). */
+export function diktierenGeraet({ sprache = "de", speicher = null, onText, onEnde, onZustand, w = fenster(), geraet: motor = null, zweit = ZWEIT, namen = null, fern = ohrHoeren, frei = false, darf = false } = {}) {
+  const fremd = sprache !== "de", geraet = motor || (fremd ? GERAET.geraetFuer(sprache) : GERAET), nurListe = sprache === "ro", schreiben = (x) => (fremd ? textDerSprache(nurListe && haus ? haus.zurueck(x) : x, sprache) : textAufbereiten(x)), nachAn = () => fremd || hausAn();   // eine andere Sprache hört immer zweimal
   const nichts = { stop: () => {}, verwerfen: () => {} };
-  if (geraetVerfuegbar(w) !== true || !SPRACHEN.includes(sprache)) { if (onEnde) onEnde("nicht_verfuegbar"); return nichts; }
-  if (dikatErlaubt(speicher) !== true) { if (onEnde) onEnde("nicht_erlaubt"); return nichts; }
+  if (geraetVerfuegbar(w) !== true || !hoertSprache(sprache) || !geraet) { if (onEnde) onEnde("nicht_verfuegbar"); return nichts; }
+  if (!darf && dikatErlaubt(speicher) !== true) { if (onEnde) onEnde("nicht_erlaubt"); return nichts; }
 
   let fertig = false, gestoppt = false, verworfen = false, gesagt = false;
   let gehoert = "", strom = null, ctx = null, knoten = null, quelle = null, h = null, uhrStille = null, uhrFest = null;   // keine Obergrenze : weder für die Dauer noch für die Länge des Auftrags (COORD, 24.12.)
   let vorher = "", tonS = 0;   // was Vosk wegen der Länge schon abgeschlossen hat ; Sekunden Ton seit seinem letzten Satzende
   let zweitStand = null, sicher = null, wartetZweit = false; const aufnahme = []; let aufnahmeLaenge = 0;   // der Ton des Satzes, für den zweiten Hörer
-  const server = ohrBereit(speicher, w); let nurServer = false, fernDran = server; const pause = pausenHoerer();   // josan:ohr_server_1225 : der Server hört zuerst ; `nurServer` : der Motor dieses Geräts ist noch nicht geladen
-  const akzent = akzentAn(); let haus = null, vorab = null; const woerter = [];   // `vorab` : das Nachhören, das schon in der Pause begonnen hat   // die Sprache des Hauses : ihre Liste, und die Wörter des ersten Hörens mit ihrer Zeit
-const hausHolen = () => (hausAn() && typeof geraet.vokabeln === "function" ? Promise.resolve().then(() => hausBereit(geraet, typeof namen === "function" ? namen() : namen)).then((l) => { haus = l; }, () => {}) : null);
+  const server = !fremd && !frei && ohrBereit(speicher, w); let nurServer = false, fernDran = server; const pause = pausenHoerer();   // josan:ohr_server_1225 : der Server hört zuerst ; `nurServer` : der Motor dieses Geräts ist noch nicht geladen
+  const akzent = !fremd && !frei && akzentAn(); let haus = null, vorab = null; const woerter = [];   // `vorab` : das Nachhören, das schon in der Pause begonnen hat   // die Sprache des Hauses : ihre Liste, und die Wörter des ersten Hörens mit ihrer Zeit
+const hausHolen = () => (!frei && nachAn() && typeof geraet.vokabeln === "function" ? Promise.resolve().then(() => hausBereit(geraet, typeof namen === "function" ? namen() : namen, sprache)).then((l) => { haus = l; }, () => {}) : null);
   if (zweitAn()) Promise.resolve().then(() => zweit.stand()).then((s) => { zweitStand = s || null; if (s && s.kann && s.da) zweit.bereit().catch(() => {}); }, () => {});
   const abbruch = typeof w.AbortController === "function" ? new w.AbortController() : null;
   const zustand = (z, mehr) => { if (onZustand && !fertig) { try { onZustand(z, mehr || {}); } catch { /* der Schirm ist weg */ } } };
@@ -267,11 +283,11 @@ const hausHolen = () => (hausAn() && typeof geraet.vokabeln === "function" ? Pro
     }
     const liefern = !gesagt && !verworfen && gehoert.trim() && (g === "ende" || gestoppt);
     const kannZweit = !!(liefern && zweitStand && zweitStand.kann && zweifelt(gehoert, sicher)), hoertZweit = kannZweit && zweitStand.da && aufnahmeLaenge > ZWEIT_TAKT / 2;
-    const hoertHaus = !!(liefern && haus && woerter.length && aufnahmeLaenge > ZWEIT_TAKT / 4);
+    const hoertHaus = !!(liefern && haus && !nurListe && woerter.length && aufnahmeLaenge > ZWEIT_TAKT / 4);
     if (kannZweit && !zweitStand.da && !hoertHaus) zustand("zweit_fehlt", { mb: zweitStand.fehltMb || zweitStand.mb });   // der Schirm BIETET das Laden an ; dieser Satz geht mit Vosk
     if (hoertHaus || hoertZweit) {
       //  Das Mikrofon geht sofort zu ; der Satz von Vosk steht schon im Feld ; dann wird derselbe Ton nachgehört.
-      let erst = textAufbereiten(gehoert), gleich = null;
+      let erst = schreiben(gehoert), gleich = null;
       gesagt = true; wartetZweit = true; aufraeumen(); zustand("genauer", { text: erst });
       const ton = new Float32Array(aufnahmeLaenge); let p = 0; for (const a of aufnahme) { ton.set(a, p); p += a.length; }
       const schluss2 = (text) => { if (!wartetZweit) return; wartetZweit = false; if (!verworfen && onText) { if (gleich) onText(text, true, { gleich }); else onText(text, true); } fertig = true; if (onEnde) onEnde(g); };
@@ -285,10 +301,10 @@ const hausHolen = () => (hausAn() && typeof geraet.vokabeln === "function" ? Pro
         if (hoertZweit && !(r && r.vertraut)) { if (r) zustand("genauer", { text: erst }); nachhoeren(); return; }
         if (kannZweit && !zweitStand.da && !(r && r.vertraut)) zustand("zweit_fehlt", { mb: zweitStand.fehltMb || zweitStand.mb }); schluss2(erst); };
       const uhrHaus = w.setTimeout(() => weiter(null), HAUS_WARTET_MS + (aufnahmeLaenge / ZWEIT_TAKT) * 500);
-      (vorab && vorab.n === woerter.length ? vorab.p : hausHoeren({ geraet, liste: haus, ton, woerter })).then(weiter, () => weiter(null));
+      (vorab && vorab.n === woerter.length ? vorab.p : hausHoeren({ geraet, liste: haus, ton, woerter, sprache })).then(weiter, () => weiter(null));
       return;
     }
-    if (liefern) { gesagt = true; if (onText) onText(textAufbereiten(gehoert), true); }
+    if (liefern) { gesagt = true; if (onText) onText(schreiben(gehoert), true); }
     fertig = true;
     aufraeumen();
     if (onEnde) onEnde(g);
@@ -297,7 +313,7 @@ const hausHolen = () => (hausAn() && typeof geraet.vokabeln === "function" ? Pro
   const schluss = () => {   // « Aufnahme beenden » : sagen, was gehört wurde
     if (fertig || gestoppt) return;
     gestoppt = true;
-    if (!h) { if (nurServer) return ende("ende"); if ((server || hausAn()) && knoten) { zustand("denkt"); return; } return ende("ende"); }   // mit der Liste des Hauses : was schon gesagt ist, wird gleich noch gehört
+    if (!h) { if (nurServer) return ende("ende"); if ((server || frei || nachAn()) && knoten) { zustand("denkt"); return; } return ende("ende"); }   // mit der Liste des Hauses : was schon gesagt ist, wird gleich noch gehört
     zustand("denkt");
     Promise.resolve().then(() => h.fertig()).then((alles) => {
       if (fertig) return;
@@ -313,7 +329,7 @@ const hausHolen = () => (hausAn() && typeof geraet.vokabeln === "function" ? Pro
     if (fertig || gestoppt) return ende("ende");
 
     // Der Ton läuft unter josan:stimme_haus_1224 SOFORT an : wer gleich nach dem Griff zum Mikrofon spricht, verliert nichts, auch wenn das Gerät erst seine Dateien prüft.
-    const AC = w.AudioContext || w.webkitAudioContext, nimmtAuf = server || hausAn(); let takt = 0;
+    const AC = w.AudioContext || w.webkitAudioContext, nimmtAuf = server || frei || nachAn(); let takt = 0;
     let gehoertStimme = false; const vorrat = []; let frisch = false;   // der Ton, bis Motor und Liste bereit sind ; `frisch` : das Modell wurde eben erst geladen, der Ton davor zählt nicht
     const anschliessen = async () => {
       try { ctx = new AC(); if (ctx.state === "suspended") await ctx.resume(); } catch { ende("fehler:audio-capture"); return false; }
@@ -322,7 +338,7 @@ const hausHolen = () => (hausAn() && typeof geraet.vokabeln === "function" ? Pro
         quelle = ctx.createMediaStreamSource(strom);
         const nimm = (d) => {
           if (fertig || gestoppt) return;
-          if ((zweitStand && zweitStand.kann && zweitStand.da) || nimmtAuf) { const k = auf16k(d, takt); aufnahme.push(k); aufnahmeLaenge += k.length; }
+          if ((zweitStand && zweitStand.kann && zweitStand.da) || (nimmtAuf && !frei)) { const k = auf16k(d, takt); aufnahme.push(k); aufnahmeLaenge += k.length; }
           if (server && !h) { const st = pause(d, takt); if (nurServer) { if (st && !gehoertStimme) { gehoertStimme = true; if (uhrStille != null) { w.clearTimeout(uhrStille); uhrStille = null; } } if (st === "fertig" || aufnahmeLaenge >= ZWEIT_TAKT * (OHR_MAX_S - 0.5)) ende("ende"); return; } }
           tonS += d.length / takt; if (h) h.ton(d, takt); else vorrat.push(Float32Array.from(d));
         };
@@ -347,43 +363,43 @@ const hausHolen = () => (hausAn() && typeof geraet.vokabeln === "function" ? Pro
       if (!st || !st.kann) return motorFehler({ code: (st && st.grund) || "browser" });
       if (!st.da) {
         zustand("laedt", { anteil: 0, mb: st.fehltMb });
-        frisch = true; await geraet.laden({ onFortschritt: (a) => zustand("laedt", { anteil: a, mb: st.fehltMb }), signal: abbruch ? abbruch.signal : undefined });
+        frisch = true; await geraet.laden({ onFortschritt: (a) => zustand("laedt", { anteil: a, mb: st.fehltMb }), signal: abbruch ? abbruch.signal : undefined }); if (!motor && (fremd || hoertSprache("fr"))) GERAET.nurSprache(sprache);
       }
     } catch (e) { return fertig ? undefined : motorFehler(e); }
     if (fertig || (gestoppt && (frisch || !nimmtAuf))) return ende("ende");
 
     // ③ Zuhören. Der Motor startet im Hintergrund ; was währenddessen gesagt wird, wartet und geht nicht verloren.
-    const hoeren = () => geraet.hoerer({
+    const hoeren = () => geraet.hoerer({ saetze: nurListe && haus ? haus.saetze : null,   // Rumänisch : das italienische Modell hört nur in den Sätzen des Berufs
       onTeil: (t) => {
         if (fertig || verworfen || !t || (vorher ? `${vorher} ${t}` : t) === gehoert) return;
         gehoert = vorher ? `${vorher} ${t}` : t; if (uhrStille != null) { w.clearTimeout(uhrStille); uhrStille = null; }
         if (uhrFest != null) w.clearTimeout(uhrFest); uhrFest = w.setTimeout(() => { uhrFest = null; schluss(); }, FEST_MS);
-        if (onText) onText(textAufbereiten(gehoert), false);
+        if (onText) onText(schreiben(gehoert), false);
       },
       onText: (t, mehr) => {   // Vosk hat das Satzende selbst erkannt (Pause)
         if (mehr && mehr.woerter) woerter.push(...mehr.woerter);
         if (fertig || gestoppt || !String(t || "").trim()) return;
         gehoert = vorher ? `${vorher} ${t}` : String(t); const s1 = mehr && typeof mehr.sicher === "number" ? mehr.sicher : null;
         sicher = vorher && sicher != null && s1 != null ? Math.min(sicher, s1) : s1;
-        const lang = tonS >= SCHNITT_S; tonS = 0;
+        const lang = frei || tonS >= SCHNITT_S; tonS = 0;
         if ((lang || akzent) && !verworfen) {   // von der Länge geschnitten, nicht von einer Pause : weiter zuhören ; unter josan:stimme_akzent_1225 auch nach einer kurzen Pause
-          vorher = gehoert; if (onText) onText(textAufbereiten(gehoert), false);
+          vorher = gehoert; if (onText) onText(schreiben(gehoert), false);
           if (akzent && !lang && haus && woerter.length) {   // schon in der Pause nachhören : spricht die Person weiter, zählt es nicht
             const ton = new Float32Array(aufnahmeLaenge); let q = 0; for (const a of aufnahme) { ton.set(a, q); q += a.length; }
             const p = hausHoeren({ geraet, liste: haus, ton, woerter: woerter.slice() }); p.catch(() => {}); vorab = { n: woerter.length, p };
           }
-          if (uhrStille != null) w.clearTimeout(uhrStille); uhrStille = w.setTimeout(() => { uhrStille = null; ende("ende"); }, lang ? WEITER_MS : offenesEnde(gehoert) ? PAUSE_OFFEN_MS : PAUSE_MS);
+          if (uhrStille != null) w.clearTimeout(uhrStille); uhrStille = w.setTimeout(() => { uhrStille = null; ende("ende"); }, frei ? FREI_MS : lang ? WEITER_MS : offenesEnde(gehoert) ? PAUSE_OFFEN_MS : PAUSE_MS);
           return;
         }
         ende("ende");   // sagt den Satz ; zweifelt Vosk, hört am Rechner der zweite Hörer nach
       },
     });
-    if (frisch && akzent && nimmtAuf) { const ab = abLetzterPause(aufnahme); vorrat.splice(0, ab); aufnahme.splice(0, ab); aufnahmeLaenge = aufnahme.reduce((n, d) => n + d.length, 0); tonS = aufnahmeLaenge / ZWEIT_TAKT; }
+    if (frisch && (akzent || frei) && nimmtAuf) { const ab = abLetzterPause(vorrat, takt); vorrat.splice(0, ab); aufnahme.splice(0, ab); aufnahmeLaenge = aufnahme.reduce((n, d) => n + d.length, 0); tonS = vorrat.reduce((n, d) => n + d.length, 0) / takt; }
     else if (frisch) { vorrat.length = 0; aufnahme.length = 0; aufnahmeLaenge = 0; tonS = 0; }
     if (!nimmtAuf) { if (!(await anschliessen())) return; h = hoeren(); for (const d of vorrat.splice(0)) h.ton(d, takt); }
     if (nimmtAuf) {   // die Liste entsteht nur beim ersten Mal (höchstens 5 s) ; der Ton wartet solange im Vorrat
-      let uhr = null; if (typeof geraet.bereit === "function") geraet.bereit().catch(() => {}); const h0 = hausHolen(); zustand("hoert"); if (h0) { await Promise.race([h0, new Promise((ok) => { uhr = w.setTimeout(ok, 5000); })]); w.clearTimeout(uhr); }
-      if (fertig) return; h = hoeren(); for (const d of vorrat.splice(0)) h.ton(d, takt); if (gestoppt) { h.fertig().then((alles) => { if (fertig) return; if (String(alles || "").trim()) gehoert = String(alles); ende(gehoert.trim() ? "ende" : "fehler:no-speech"); }, motorFehler); return; }
+      let uhr = null; if (typeof geraet.bereit === "function") geraet.bereit().catch(() => {}); const h0 = hausHolen(); zustand("hoert"); if (h0) { await Promise.race([h0, new Promise((ok) => { uhr = w.setTimeout(ok, nurListe ? 30000 : 5000); })]); w.clearTimeout(uhr); }
+      if (!fertig && nurListe && !haus) return motorFehler({ code: "start" }); if (fertig) return; h = hoeren(); for (const d of vorrat.splice(0)) h.ton(d, takt); if (gestoppt) { h.fertig().then((alles) => { if (fertig) return; if (String(alles || "").trim()) gehoert = String(alles); ende(gehoert.trim() ? "ende" : "fehler:no-speech"); }, motorFehler); return; }
     }
     zustand("hoert");
     uhrStille = w.setTimeout(() => { uhrStille = null; if (!gehoert.trim()) ende("fehler:no-speech"); }, STILLE_MS);
@@ -396,7 +412,7 @@ const hausHolen = () => (hausAn() && typeof geraet.vokabeln === "function" ? Pro
 }
 
 /** Hört hier der Motor auf dem Gerät zu ? (Schalter, Browser, Sprache) — auch für den Satz der Erlaubnis. */
-export const aufGeraet = (sprache = "de", w = fenster()) => geraetAn() && geraetVerfuegbar(w) === true && SPRACHEN.includes(sprache || "de");
+export const aufGeraet = (sprache = "de", w = fenster()) => geraetAn() && geraetVerfuegbar(w) === true && hoertSprache(sprache || "de");
 
 /** Die Wahl des Motors. Schalter AUS, andere Sprache oder Browser ohne Worker : `diktieren` von stimme.js,
  *  unverändert. Sonst der Motor auf dem Gerät ; lässt er sich nicht laden, übernimmt der Browser-Motor,

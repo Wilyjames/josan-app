@@ -10,6 +10,7 @@
 //  Les morceaux et le moteur sont faits par scripts/stimme/vosk-packen.mjs.
 // ============================================================
 import { LISTE } from "./geraet-liste.js";
+import { SPRACH_LISTEN } from "./geraet-sprachen.js";
 import { fehler, lagerBauen } from "./lager.js";
 import { vokabelnLesen } from "./hausSprache.js";
 
@@ -20,7 +21,7 @@ const WORTE = { fehlt: "Die Spracherkennung ist noch nicht geladen.", beschaedig
   speicher: "Dieses Gerät hat zu wenig Speicher für die Spracherkennung.", browser: "Dieser Browser kann die Spracherkennung auf dem Gerät nicht." };
 
 /** `welt` : seulement pour les essais ; dans l'app, la fenêtre. */
-export function geraetBauen(welt = globalThis, L = LISTE) {
+export function geraetBauen(welt = globalThis, L = LISTE, name = LAGER) {
   let motor = null, zuhoerer = 0, ruhe = null, nr = 0;
 
   function grund() {
@@ -28,7 +29,7 @@ export function geraetBauen(welt = globalThis, L = LISTE) {
     if (welt.navigator?.deviceMemory && welt.navigator.deviceMemory < 3) return "speicher";   // le moteur demande jusqu'à 440 Mo
     return null;
   }
-  const { stand, laden, lies, leeren } = lagerBauen({ welt, name: LAGER, L, grund, worte: WORTE });
+  const { stand, laden, lies, leeren } = lagerBauen({ welt, name, L, grund, worte: WORTE });
 
   const beenden = () => { welt.clearTimeout(ruhe); const m = motor; motor = null; if (m) m.zu(); };
 
@@ -101,7 +102,7 @@ export function geraetBauen(welt = globalThis, L = LISTE) {
   let worte = null;
   function vokabeln() {
     if (!worte) { worte = (async () => {
-      const d = L.dateien.find((x) => x.pfad === "graph/Gr.fst"), T = L.teilGroesse, von = Math.floor(d.ab / T), stueck = []; for (const t of L.teile.slice(von, von + 2)) stueck.push(await (await lies(t)).blob());   // les mots sont au début du fichier
+      const d = L.dateien.find((x) => /(^|\/)Gr\.fst$/.test(x.pfad)), T = L.teilGroesse, von = Math.floor(d.ab / T), stueck = []; for (const t of L.teile.slice(von, von + 2)) stueck.push(await (await lies(t)).blob());   // les mots sont au début du fichier
       const leser = new welt.Blob(stueck).slice(d.ab - von * T).stream().pipeThrough(new welt.DecompressionStream("gzip")).getReader(), teile = []; let n = 0;
       try { while (n < 8e6) { const { done, value } = await leser.read(); if (done) break; teile.push(value); n += value.length; } } catch { /* coupé exprès avant la fin */ } leser.cancel().catch(() => {});
       const b = new Uint8Array(n); let o = 0; for (const t of teile) { b.set(t, o); o += t.length; }
@@ -116,5 +117,9 @@ export function geraetBauen(welt = globalThis, L = LISTE) {
   return { stand, laden, bereit, hoerer, vokabeln, loeschen, beenden };
 }
 
-const G = geraetBauen();
+const G = geraetBauen(), SPRACHEN = { de: G };
+/** Der Motor für eine andere Sprache des Mitarbeiters (josan:stimme_sprachen_1224), mit seinem eigenen Lager ; `null` : dafür gibt es kein Modell. Lädt nichts. */
+export const geraetFuer = (sprache) => { if (!SPRACHEN[sprache] && SPRACH_LISTEN[sprache]) SPRACHEN[sprache] = geraetBauen(globalThis, SPRACH_LISTEN[sprache], `${LAGER}-${sprache}`); return SPRACHEN[sprache] || null; };
+/** Ein Modell je Gerät : ist eine Sprache geladen, gehen die anderen. */
+export const nurSprache = (sprache) => Promise.all(["de", ...Object.keys(SPRACH_LISTEN)].filter((s) => s !== sprache).map((s) => geraetFuer(s).loeschen().catch(() => false)));
 export const { stand, laden, bereit, hoerer, vokabeln, loeschen, beenden } = G;
