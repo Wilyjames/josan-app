@@ -11352,7 +11352,7 @@
     "Un Tausch genehmigt qui dort n'est signalé que par la puce liegengebliebene (timeline.js:449), sans relance"
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/modules/autopilotPlanung/tauschAuto.js:63 (autopilotPlanungAn noetig 4, ET TAUSCH_AUTO_FREIGEGEBEN l.21)\",\"src/modules/autopilotPlanung/schalter.js:39\",\"supabase/migrations/20261214130100…",
+    "regler": "{\"wo\":[\"src/modules/autopilotPlanung/tauschAuto.js:64 (autopilotPlanungAn noetig 4, ET TAUSCH_AUTO_FREIGEGEBEN l.21)\",\"src/modules/autopilotPlanung/schalter.js:45\",\"supabase/migrations/20261214130100…",
     "kette": "propre (domaine plan) pour l'inscription ; la décision n'a aucun niveau"
    },
    "paie": false,
@@ -11575,7 +11575,7 @@
     "Aucun départ sans phrase humaine (voir erkennung)"
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/assistent/wissen/vollHandeln.js:144 (autonomieAnwenden : niveau de la ligne vs STUFE_NOETIG l.64)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:139 (zwilling_autonomie_…",
+    "regler": "{\"wo\":[\"src/lib/assistent/wissen/vollHandeln.js:145 (autonomieAnwenden : niveau de la ligne vs STUFE_NOETIG l.64)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:139 (zwilling_autonomie_…",
     "kette": "propre (ligne du catalogue de chaque Auftrag, pas le domaine autopilot « plan » : autopilotDarf n'est lu nulle part dans le module) ; la suite (Wochenplan, cloche) démarre par l'écriture de la porte,…"
    },
    "paie": false,
@@ -11703,7 +11703,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "réponse affichée sous une question",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:996"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:998"
    },
    "schritte": [
     {
@@ -11742,7 +11742,7 @@
    "ereignis": {
     "art": "signal",
     "was": "refus de droit dans une réponse de Wily",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:751"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:753"
    },
    "schritte": [
     {
@@ -11800,7 +11800,7 @@
     "Aucune suite automatique : l'Entwurf attend dans le Regler sans cloche — brancher une cloche à la Chefin à la création d'un Entwurf"
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/assistent/wissen/vollHandeln.js:144\",\"src/modules/assistent/vollHandelnTueren.js:72 (josan:voll_handeln_1213)\"],\"granularite\":\"ablauf\"}",
+    "regler": "{\"wo\":[\"src/lib/assistent/wissen/vollHandeln.js:145\",\"src/modules/assistent/vollHandelnTueren.js:72 (josan:voll_handeln_1213)\"],\"granularite\":\"ablauf\"}",
     "kette": "rien ne le démarre seul ; l'application dans le Regler a son propre Ja (vollHandelnTueren.js:98)"
    },
    "paie": false,
@@ -15301,7 +15301,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "question relayée depuis l'assistant ou le PlanungsPanel",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:772"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:774"
    },
    "schritte": [
     {
@@ -16522,7 +16522,7 @@
     "Le niveau n'est lu que par Wily, pas par le panneau AufgabePanel"
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/assistent/wissen/vollHandeln.js:92\",\"src/lib/assistent/wissen/vollHandeln.js:144\"],\"granularite\":\"ablauf\"}",
+    "regler": "{\"wo\":[\"src/lib/assistent/wissen/vollHandeln.js:93\",\"src/lib/assistent/wissen/vollHandeln.js:145\"],\"granularite\":\"ablauf\"}",
     "kette": "propre (ligne catalogue 9963932999) ; la suite chez le porteur n'hérite pas du niveau"
    },
    "paie": false,
@@ -18717,7 +18717,7 @@
    "weiter": [],
    "suite_hors": [],
    "trous": [
-    "D5.autopilotPlanung.tauschImPlanEintragen — Die menschliche Entscheidung genehmigt ist bereits das Ereignis von tauschImPlanEintragen (src/modules/autopilotPlanung/tauschAuto.js:34); auf Stufe 2 den Prüfbefund als Vorschlag an die Disposition geben."
+    "D5.autopilotPlanung.tauschImPlanEintragen — Die menschliche Entscheidung genehmigt ist bereits das Ereignis von tauschImPlanEintragen (src/modules/autopilotPlanung/tauschAuto.js:35); auf Stufe 2 den Prüfbefund als Vorschlag an die Disposition geben."
    ],
    "niveau": {
     "regler": "keiner",
@@ -18856,20 +18856,20 @@
    "ereignis": {
     "art": "datenaenderung",
     "was": "Ein Antrag typ tausch wechselt auf status genehmigt (Entscheidung der Disposition bleibt menschlich)",
-    "beleg": "src/modules/autopilotPlanung/tauschAuto.js:34"
+    "beleg": "src/modules/autopilotPlanung/tauschAuto.js:35"
    },
    "schritte": [
     {
      "geste": "planung.tauschUmsetzen",
      "profil": "jedes",
      "ecran": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:99",
-     "beleg": "src/modules/autopilotPlanung/tauschAuto.js:54"
+     "beleg": "src/modules/autopilotPlanung/tauschAuto.js:55"
     },
     {
      "geste": "autopilot.planungMelden",
      "profil": "jedes",
      "ecran": "src/modules/autopilotPlanung/AutopilotPlanKarte.jsx:46",
-     "beleg": "src/modules/autopilotPlanung/tauschAuto.js:45"
+     "beleg": "src/modules/autopilotPlanung/tauschAuto.js:46"
     }
    ],
    "endSignal": {

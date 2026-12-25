@@ -20,10 +20,10 @@ Il y a trois lecteurs, et un seul agit vraiment.
 1. **`src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27`.** Il appelle `autopilotDarf("verw", 4)`.
    - C'est la seule exécution autonome réelle de D4 : la demande d'une pièce qui arrive à échéance.
    - Elle ne tourne que dans un navigateur ouvert sur l'écran Dokumente, une fois par session.
-2. **`src/lib/assistent/wissen/vollHandeln.js:144-154`.** Josan lit le niveau de la ligne du catalogue jumeau.
+2. **`src/lib/assistent/wissen/vollHandeln.js:145-155`.** Josan lit le niveau de la ligne du catalogue jumeau.
    - Au niveau 4 et plus, il pose quand même `wartetAufJa: true` (l.152).
    - Les niveaux 4 et 5 sont donc « Regler ohne Wirkung, gelesen ohne Wirkung ».
-3. **`src/modules/autopilotPlanung/tauschAuto.js:23`.** `TAUSCH_AUTO_FREIGEGEBEN = false` est écrit en dur.
+3. **`src/modules/autopilotPlanung/tauschAuto.js:24`.** `TAUSCH_AUTO_FREIGEGEBEN = false` est écrit en dur.
    - Le niveau « plan » est lu, mais l'inscription automatique d'un Tausch ne se fait jamais.
    - C'est encore « gelesen ohne Wirkung ».
 
@@ -68,7 +68,7 @@ La liste complète est dans `D4.json › schutz`. Ceux que la Chefin veut transf
   - sinon 4, et 5 seulement avec seuil stufe5.
 - `…autopilot_autonomie.sql:301` : `Lohn bleibt immer Stufe 1` (22023) dans `zwilling_selbststaendigkeit_setzen`.
 - `src/lib/autopilot/autopilot.js:25-31` : un domaine « lohn » ou « paie » est toujours faux.
-- `src/modules/autopilotPlanung/tauschAuto.js:23` : Tausch automatique 0, en dur.
+- `src/modules/autopilotPlanung/tauschAuto.js:24` : Tausch automatique 0, en dur.
 - `src/modules/datencenter/planAusfuehrung.js:45` : un Ja par étape (garde-fou 3).
 - `src/modules/datencenter/domaenen.js:75` : le domaine lohn n'est jamais nachgeführt.
 

@@ -358,7 +358,7 @@
       "art": "code",
       "schreibt": "src/modules/antraege/repository.js:754",
       "liest": "supabase/migrations/20261204200400_netz_schritt_ende.sql:234",
-      "signal": "tauschUmsetzen (src/modules/autopilotPlanung/tauschAuto.js:54) → glocke:tausch_umgesetzt → B02 beendet schicht_tausch → F16 startet wochenplan_bestaetigung (src/lib/zwilling/drahtVorschlaege.js:208, :155)"
+      "signal": "tauschUmsetzen (src/modules/autopilotPlanung/tauschAuto.js:55) → glocke:tausch_umgesetzt → B02 beendet schicht_tausch → F16 startet wochenplan_bestaetigung (src/lib/zwilling/drahtVorschlaege.js:208, :155)"
     },
     {
       "von": "D5.dispo.wiedervorlageZurMinute",
@@ -483,7 +483,7 @@
     {
       "von": "D5.antraege.tauschPruefen",
       "nach": "D5.autopilotPlanung.tauschImPlanEintragen",
-      "anschluss_de": "Die menschliche Entscheidung genehmigt ist bereits das Ereignis von tauschImPlanEintragen (src/modules/autopilotPlanung/tauschAuto.js:34); auf Stufe 2 den Prüfbefund als Vorschlag an die Disposition geben."
+      "anschluss_de": "Die menschliche Entscheidung genehmigt ist bereits das Ereignis von tauschImPlanEintragen (src/modules/autopilotPlanung/tauschAuto.js:35); auf Stufe 2 den Prüfbefund als Vorschlag an die Disposition geben."
     },
     {
       "von": "D5.geld.lexofficeFreigabe",

@@ -10143,7 +10143,7 @@
     "src/modules/antraege/repository.js:748",
     "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:95",
     "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:311",
-    "src/modules/autopilotPlanung/tauschAuto.js:54",
+    "src/modules/autopilotPlanung/tauschAuto.js:55",
     "src/modules/antraege/hooks.js:55"
    ],
    "ecrit": [
@@ -12022,7 +12022,7 @@
      "cible": "smart_ki_setzen → app_config.read_from[smart.kein_modell]"
     }
    ],
-   "ecran": "AssistentFrage › grand écran (src/modules/assistent/components/AssistentFrage.jsx:865)",
+   "ecran": "AssistentFrage › grand écran (src/modules/assistent/components/AssistentFrage.jsx:867)",
    "bouton": "Assistent KI: an / aus",
    "declencheur": "clic",
    "suivants": [],
@@ -12091,7 +12091,7 @@
      "cible": "smart_relais_stellen → table smart_relais (insert)"
     }
    ],
-   "ecran": "AssistentFrage › Relais (src/modules/assistent/components/AssistentFrage.jsx:772) ; PlanungsPanel (src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:332)",
+   "ecran": "AssistentFrage › Relais (src/modules/assistent/components/AssistentFrage.jsx:774) ; PlanungsPanel (src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:332)",
    "bouton": null,
    "declencheur": "événement:relais envoyé (notification partie)",
    "suivants": [
@@ -12668,7 +12668,7 @@
    "id": "assistent.befehlAblehnen",
    "titre_de": "Auftrag ablehnen (Nein)",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:636",
+    "src/modules/assistent/components/AssistentFrage.jsx:637",
     "src/modules/assistent/handeln.js:203"
    ],
    "ecrit": [
@@ -12717,8 +12717,8 @@
    "id": "assistent.auftragAusfuehren",
    "titre_de": "Auftrag nach Ja ausführen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:629",
-    "src/modules/assistent/components/AssistentFrage.jsx:631",
+    "src/modules/assistent/components/AssistentFrage.jsx:630",
+    "src/modules/assistent/components/AssistentFrage.jsx:632",
     "src/modules/assistent/handeln.js:281",
     "src/lib/assistent/auftragLauf.js:224"
    ],
@@ -12809,7 +12809,7 @@
    "id": "assistent.auftragZuruecknehmen",
    "titre_de": "Ausgeführten Auftrag rückgängig machen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:641",
+    "src/modules/assistent/components/AssistentFrage.jsx:643",
     "src/modules/assistent/vollHandelnTueren.js:85",
     "src/lib/assistent/auftragLauf.js:328"
    ],
@@ -12838,7 +12838,7 @@
    "appels": [
     "src/modules/assistent/vollHandelnTueren.js:77",
     "src/modules/assistent/vollHandelnTueren.js:94",
-    "src/modules/assistent/components/AssistentFrage.jsx:785"
+    "src/modules/assistent/components/AssistentFrage.jsx:787"
    ],
    "ecrit": [
     {
@@ -12873,7 +12873,7 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/modules/assistent/components/AssistentFrage.jsx:768",
+     "ou": "src/modules/assistent/components/AssistentFrage.jsx:770",
      "quoi": "meldung du relais (porte sende)",
      "devrait": false
     },
@@ -12889,8 +12889,8 @@
    "id": "assistent.relaisSenden",
    "titre_de": "Frage an den zuständigen Profil weitergeben (Relais)",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:772",
-    "src/modules/assistent/components/AssistentFrage.jsx:772",
+    "src/modules/assistent/components/AssistentFrage.jsx:774",
+    "src/modules/assistent/components/AssistentFrage.jsx:774",
     "src/modules/smart/relaisRepository.js:42"
    ],
    "ecrit": [
@@ -12946,7 +12946,7 @@
    "id": "assistent.gesteAusfuehren",
    "titre_de": "Vorgeschlagene Geste ausführen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:789",
+    "src/modules/assistent/components/AssistentFrage.jsx:791",
     "src/lib/assistent/geste.js:74",
     "src/lib/assistent/geste.js:84"
    ],
@@ -12985,8 +12985,8 @@
    "id": "assistent.auftragAnnehmen",
    "titre_de": "Auftrag aus der Liste annehmen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:804",
-    "src/modules/assistent/components/AssistentFrage.jsx:809"
+    "src/modules/assistent/components/AssistentFrage.jsx:806",
+    "src/modules/assistent/components/AssistentFrage.jsx:811"
    ],
    "ecrit": [
     {
@@ -13027,7 +13027,7 @@
    "id": "assistent.auftragVerwerfen",
    "titre_de": "Auftrag aus der Liste verwerfen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:818"
+    "src/modules/assistent/components/AssistentFrage.jsx:820"
    ],
    "ecrit": [
     {
@@ -13066,8 +13066,8 @@
    "id": "assistent.dauerauftragAnlegen",
    "titre_de": "Dauerauftrag anlegen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:673",
-    "src/modules/assistent/components/AssistentFrage.jsx:675"
+    "src/modules/assistent/components/AssistentFrage.jsx:675",
+    "src/modules/assistent/components/AssistentFrage.jsx:677"
    ],
    "ecrit": [
     {
@@ -13103,7 +13103,7 @@
    "id": "assistent.dauerauftragStand",
    "titre_de": "Dauerauftrag pausieren, fortsetzen oder beenden",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:683"
+    "src/modules/assistent/components/AssistentFrage.jsx:685"
    ],
    "ecrit": [
     {
@@ -13141,7 +13141,7 @@
    "appels": [
     "src/modules/assistent/components/AssistentFrage.jsx:621",
     "src/modules/assistent/components/AssistentFrage.jsx:571",
-    "src/modules/assistent/components/AssistentFrage.jsx:633"
+    "src/modules/assistent/components/AssistentFrage.jsx:634"
    ],
    "ecrit": [
     {
@@ -13266,8 +13266,8 @@
    "id": "assistent.rueckmeldungGeben",
    "titre_de": "Antwort als hilfreich / nicht hilfreich bewerten",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:832",
-    "src/modules/assistent/components/AssistentFrage.jsx:832",
+    "src/modules/assistent/components/AssistentFrage.jsx:834",
+    "src/modules/assistent/components/AssistentFrage.jsx:834",
     "src/modules/assistent/lernenRepository.js:29",
     "src/modules/assistent/lernenRepository.js:68"
    ],
@@ -13310,7 +13310,7 @@
    "id": "assistent.lernenZuruecksetzen",
    "titre_de": "Gelernte Ablehnungen zurücksetzen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:835",
+    "src/modules/assistent/components/AssistentFrage.jsx:837",
     "src/modules/assistent/lernenRepository.js:77"
    ],
    "ecrit": [
@@ -14234,7 +14234,7 @@
      "devrait": false
     }
    ],
-   "doutes": "Même geste préparé par Wily (Auftrag aufgabe-zuweisen, src/lib/assistent/wissen/vollHandeln.js:92) avec niveau de la ligne catalogue.",
+   "doutes": "Même geste préparé par Wily (Auftrag aufgabe-zuweisen, src/lib/assistent/wissen/vollHandeln.js:93) avec niveau de la ligne catalogue.",
    "lot": "todoVerlauf"
   },
   {
@@ -27915,8 +27915,8 @@
    "domaene": "plan",
    "regler": {
     "wo": [
-     "src/modules/autopilotPlanung/tauschAuto.js:63 (autopilotPlanungAn noetig 4, ET TAUSCH_AUTO_FREIGEGEBEN l.21)",
-     "src/modules/autopilotPlanung/schalter.js:39",
+     "src/modules/autopilotPlanung/tauschAuto.js:64 (autopilotPlanungAn noetig 4, ET TAUSCH_AUTO_FREIGEGEBEN l.21)",
+     "src/modules/autopilotPlanung/schalter.js:45",
      "supabase/migrations/20261214130100_autopilot_planung_tausch.sql:22 (trace autopilot_planung_melden)"
     ],
     "granularite": "domaene"
@@ -27945,7 +27945,7 @@
    "endSignal": "statut « umgesetzt » (src/modules/antraege/repository.js:748) et plan écrit (src/legacy/App.jsx:5049)",
    "schutz": [
     {
-     "ou": "src/modules/autopilotPlanung/tauschAuto.js:23",
+     "ou": "src/modules/autopilotPlanung/tauschAuto.js:24",
      "plafond": "TAUSCH_AUTO_FREIGEGEBEN = false",
      "quoi": "l'inscription automatique reste éteinte même sous autopilote niveau 4"
     }
@@ -27999,7 +27999,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "tauschAutoBereit (src/modules/autopilotPlanung/tauschAuto.js:32) : genehmigt, Schicht datée ≥ aujourd'hui, droit kannBearbeiten",
+      "daten": "tauschAutoBereit (src/modules/autopilotPlanung/tauschAuto.js:33) : genehmigt, Schicht datée ≥ aujourd'hui, droit kannBearbeiten",
       "schwelle": "autopilotDarf('plan', 4)",
       "sichtbar": "toast « Tausch automatisch im Plan eingetragen », trace autopilot_planung_melden, cloches tausch_umgesetzt",
       "zurueck": "fehlt (aucune porte pour défaire un Tausch inscrit, src/modules/antraege/repository.js:1389)"
@@ -28015,7 +28015,7 @@
       "1": "src/modules/antraege/repository.js:634 (cloche émise à tout niveau)",
       "2": "Regler ohne Wirkung (nicht gelesen)",
       "3": "Regler ohne Wirkung (nicht gelesen ; geste humain src/modules/antraege/components/SonstigeAntraegeBereich.jsx:311)",
-      "4": "Regler ohne Wirkung (gelesen ohne Wirkung : src/modules/autopilotPlanung/tauschAuto.js:63 lit le niveau mais TAUSCH_AUTO_FREIGEGEBEN = false (l.21))",
+      "4": "Regler ohne Wirkung (gelesen ohne Wirkung : src/modules/autopilotPlanung/tauschAuto.js:64 lit le niveau mais TAUSCH_AUTO_FREIGEGEBEN = false (l.21))",
       "5": "Regler ohne Wirkung (nicht gelesen)"
      }
     }
@@ -30402,10 +30402,10 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "question relayée depuis l'assistant ou le PlanungsPanel",
-    "ou": "src/modules/assistent/components/AssistentFrage.jsx:772"
+    "ou": "src/modules/assistent/components/AssistentFrage.jsx:774"
    },
    "erkennung": {
-    "heute": "src/modules/assistent/components/AssistentFrage.jsx:772 (écrit avec l'envoi de la cloche)",
+    "heute": "src/modules/assistent/components/AssistentFrage.jsx:774 (écrit avec l'envoi de la cloche)",
     "brancher": "relayer seul une question que l'assistant ne peut pas lire pour ce profil (katalogFuer gesperrt)"
    },
    "signal_aus": [
@@ -30441,7 +30441,7 @@
      "profil": "einsatzleiter",
      "ecran": "AssistentFrage › Relais",
      "auto": "automatisch",
-     "auto_beleg": "src/modules/assistent/components/AssistentFrage.jsx:772",
+     "auto_beleg": "src/modules/assistent/components/AssistentFrage.jsx:774",
      "stufen": {
       "1": "écrire le relais avec la cloche (fait)",
       "2": "proposer le profil cible",
@@ -30450,7 +30450,7 @@
       "5": "apprendre qui répond à quoi"
      },
      "ausfuehrung": {
-      "1": "src/modules/assistent/components/AssistentFrage.jsx:772 (automatique avec l'envoi)",
+      "1": "src/modules/assistent/components/AssistentFrage.jsx:774 (automatique avec l'envoi)",
       "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
       "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
       "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
@@ -30695,7 +30695,7 @@
      },
      "ausfuehrung": {
       "1": "src/modules/assistent/handeln.js:183",
-      "2": "src/lib/assistent/wissen/vollHandeln.js:161",
+      "2": "src/lib/assistent/wissen/vollHandeln.js:162",
       "3": "src/modules/assistent/handeln.js:151",
       "4": "Regler ohne Wirkung — rien ne prépare un brouillon sans phrase humaine (stellen AssistentFrage.jsx:446 est le seul départ)",
       "5": "Regler ohne Wirkung — lernenRepository ne fait que réordonner les exemples (lernenRepository.js:87)"
@@ -30713,7 +30713,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "niveau de la ligne du catalogue autonomieVon src/lib/assistent/wissen/vollHandeln.js:109 (zwilling_autonomie_lesen) ; contrôles handeln.js:150 (ArbZG, plan, destinataire)",
+      "daten": "niveau de la ligne du catalogue autonomieVon src/lib/assistent/wissen/vollHandeln.js:110 (zwilling_autonomie_lesen) ; contrôles handeln.js:150 (ArbZG, plan, destinataire)",
       "schwelle": "niveau ≥ 4 ET aucun contrôle « verweigert » ET ArbZG frei ; plan-schreiben seulement sur une ligne libre (planTuerDarf)",
       "sichtbar": "compte rendu AuftragKarte + Verlauf assistent_anfrage_gesendet (src/lib/assistent/auftragLauf.js:268) + ligne Aufträge",
       "zurueck": "rueckgaengigAusfuehren src/lib/assistent/auftragLauf.js:328"
@@ -30727,9 +30727,9 @@
      },
      "ausfuehrung": {
       "1": "src/modules/assistent/components/AuftraegeListe.jsx:79",
-      "2": "src/lib/assistent/wissen/vollHandeln.js:161",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:629",
-      "4": "Regler ohne Wirkung — gelesen ohne Wirkung : à niveau ≥ 4 la carte attend quand même le Ja (wartetAufJa: true, src/lib/assistent/wissen/vollHandeln.js:154)",
+      "2": "src/lib/assistent/wissen/vollHandeln.js:162",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:630",
+      "4": "Regler ohne Wirkung — gelesen ohne Wirkung : à niveau ≥ 4 la carte attend quand même le Ja (wartetAufJa: true, src/lib/assistent/wissen/vollHandeln.js:155)",
       "5": "Regler ohne Wirkung — jaMessen écrit la mesure mais ne règle aucun niveau (vollHandelnTueren.js:16)"
      }
     },
@@ -30755,7 +30755,7 @@
      "ausfuehrung": {
       "1": "src/modules/assistent/components/AuftragKarte.jsx:133",
       "2": "src/modules/assistent/components/AuftragKarte.jsx:135",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:641",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:643",
       "4": "Regler ohne Wirkung — aucun retour automatique ; seul l'écran est remis (planBestaetigt.js:144)",
       "5": "Regler ohne Wirkung — la mesure korrigiert n'abaisse aucun niveau"
      }
@@ -30801,7 +30801,7 @@
    "domaene": "plan",
    "regler": {
     "wo": [
-     "src/lib/assistent/wissen/vollHandeln.js:144 (autonomieAnwenden : niveau de la ligne vs STUFE_NOETIG l.64)",
+     "src/lib/assistent/wissen/vollHandeln.js:145 (autonomieAnwenden : niveau de la ligne vs STUFE_NOETIG l.64)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:139 (zwilling_autonomie_setzen, Chefin)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:107 (zwilling_autonomie_grenze)",
      "src/modules/assistent/handeln.js:63 (josan.handeln)",
@@ -30887,7 +30887,7 @@
    "domaene": "verw",
    "regler": {
     "wo": [
-     "src/lib/assistent/wissen/vollHandeln.js:144",
+     "src/lib/assistent/wissen/vollHandeln.js:145",
      "src/modules/assistent/vollHandelnTueren.js:72 (josan:voll_handeln_1213)"
     ],
     "granularite": "ablauf"
@@ -30932,7 +30932,7 @@
      "ausfuehrung": {
       "1": "src/modules/assistent/zustaendig.js:95",
       "2": "src/modules/assistent/components/AssistentFrage.jsx:334",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:768",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:770",
       "4": "Regler ohne Wirkung — aucun envoi sans clic",
       "5": "Regler ohne Wirkung — aucune lecture des réponses pour régler le relais"
      }
@@ -30945,17 +30945,17 @@
    "ereignis": {
     "art": "signal",
     "quoi": "refus de droit dans une réponse de Wily",
-    "ou": "src/modules/assistent/components/AssistentFrage.jsx:751"
+    "ou": "src/modules/assistent/components/AssistentFrage.jsx:753"
    },
    "erkennung": {
-    "heute": "src/modules/assistent/components/AssistentFrage.jsx:749 (relaisFuer au rendu de la réponse)",
+    "heute": "src/modules/assistent/components/AssistentFrage.jsx:751 (relaisFuer au rendu de la réponse)",
     "brancher": null
    },
    "signal_aus": [
     {
      "art": "glocke",
      "typ": "meldung relais (porte sende)",
-     "ou": "src/modules/assistent/components/AssistentFrage.jsx:768",
+     "ou": "src/modules/assistent/components/AssistentFrage.jsx:770",
      "soll": false
     },
     {
@@ -31011,7 +31011,7 @@
      "ausfuehrung": {
       "1": "src/modules/assistent/components/AssistentFrage.jsx:343",
       "2": "src/modules/assistent/components/AssistentFrage.jsx:346",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:789",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:791",
       "4": "Regler ohne Wirkung — aucun envoi sans clic",
       "5": "Regler ohne Wirkung — aucun apprentissage des gestes"
      }
@@ -31089,7 +31089,7 @@
      "ausfuehrung": {
       "1": "src/modules/assistent/components/AuftraegeListe.jsx:65",
       "2": "src/modules/assistent/components/AuftraegeListe.jsx:98",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:804",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:806",
       "4": "Regler ohne Wirkung — aucun délai ne déclenche l'exécution",
       "5": "Regler ohne Wirkung — aucun apprentissage"
      }
@@ -31154,7 +31154,7 @@
      "ausfuehrung": {
       "1": "src/modules/assistent/components/HeuteReiter.jsx:112",
       "2": "src/modules/assistent/components/HeuteReiter.jsx:132",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:675",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:677",
       "4": "Regler ohne Wirkung — aucune création automatique",
       "5": "Regler ohne Wirkung — aucun apprentissage du rythme"
      }
@@ -31175,7 +31175,7 @@
      "ausfuehrung": {
       "1": "src/modules/assistent/components/HeuteReiter.jsx:102",
       "2": "src/modules/assistent/components/HeuteReiter.jsx:105",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:888",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:890",
       "4": "Regler ohne Wirkung — sur l'appareil rien ne prépare à l'heure (seul le serveur le fait, D4.assistent.dauerauftragServer)",
       "5": "Regler ohne Wirkung — aucun apprentissage"
      }
@@ -31341,7 +31341,7 @@
      "ausfuehrung": {
       "1": "src/modules/assistent/components/RueckmeldungLeiste.jsx:52",
       "2": "src/modules/assistent/components/RueckmeldungLeiste.jsx:31",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:823",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:825",
       "4": "Regler ohne Wirkung — aucun avis implicite",
       "5": "src/modules/assistent/lernenRepository.js:89"
      }
@@ -31366,9 +31366,9 @@
       "5": "Oublier les refus anciens"
      },
      "ausfuehrung": {
-      "1": "src/modules/assistent/components/AssistentFrage.jsx:1055",
-      "2": "src/modules/assistent/components/AssistentFrage.jsx:1060",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:835",
+      "1": "src/modules/assistent/components/AssistentFrage.jsx:1057",
+      "2": "src/modules/assistent/components/AssistentFrage.jsx:1062",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:837",
       "4": "Regler ohne Wirkung — aucune remise automatique",
       "5": "Regler ohne Wirkung — aucun oubli dans le temps"
      }
@@ -31379,10 +31379,10 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "réponse affichée sous une question",
-    "ou": "src/modules/assistent/components/AssistentFrage.jsx:996"
+    "ou": "src/modules/assistent/components/AssistentFrage.jsx:998"
    },
    "erkennung": {
-    "heute": "src/modules/assistent/components/AssistentFrage.jsx:996 (zeigtRueckmeldung)",
+    "heute": "src/modules/assistent/components/AssistentFrage.jsx:998 (zeigtRueckmeldung)",
     "brancher": null
    },
    "signal_aus": [
@@ -32283,15 +32283,15 @@
       "5": "apprendre l'Abteilung choisie par type de source"
      },
      "ausfuehrung": {
-      "1": "src/lib/assistent/wissen/vollHandeln.js:162 (niveau < 3 : vorbereitet, ouvre l'écran todos)",
-      "2": "src/lib/assistent/wissen/vollHandeln.js:162 (même chemin que 1 : 1 et 2 ne diffèrent pas)",
-      "3": "src/lib/assistent/wissen/vollHandeln.js:153 (niveau ≥ 3 : wartetAufJa, exécute après Ja)",
+      "1": "src/lib/assistent/wissen/vollHandeln.js:163 (niveau < 3 : vorbereitet, ouvre l'écran todos)",
+      "2": "src/lib/assistent/wissen/vollHandeln.js:163 (même chemin que 1 : 1 et 2 ne diffèrent pas)",
+      "3": "src/lib/assistent/wissen/vollHandeln.js:154 (niveau ≥ 3 : wartetAufJa, exécute après Ja)",
       "4": "Regler ohne Wirkung — le niveau 4 est lu (vollHandeln.js:151) mais rend la même chose que 3 : rien n'agit seul",
       "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (zwillingRegler/etape7/stand.js:95)"
      },
      "regel": {
       "akteur": "autopilot",
-      "daten": "tâches ouvertes sans porteur ou d'une Abteilung qui ne répond pas (offeneFristen) ; ligne catalogue 9963932999 src/lib/assistent/wissen/vollHandeln.js:92",
+      "daten": "tâches ouvertes sans porteur ou d'une Abteilung qui ne répond pas (offeneFristen) ; ligne catalogue 9963932999 src/lib/assistent/wissen/vollHandeln.js:93",
       "schwelle": "tâche sans besitzerRolle ou Abteilung source = VORSCHLAG_ROLLE (src/modules/todo/logic.js:188)",
       "sichtbar": "cloche aufgabeZugewiesenNotif + Verlauf aufgabe_geaendert",
       "zurueck": "réattribuer par le même geste (zuweisungsNutzlast efface porteur et Frist, src/modules/todo/aufgabe.js:608)"
@@ -32308,7 +32308,7 @@
     "ou": "src/modules/todo/components/AufgabePanel.jsx:309"
    },
    "erkennung": {
-    "heute": "src/lib/assistent/wissen/vollHandeln.js:223 (geste aufgabe-zuweisen proposé depuis zwilling_mein_offen)",
+    "heute": "src/lib/assistent/wissen/vollHandeln.js:224 (geste aufgabe-zuweisen proposé depuis zwilling_mein_offen)",
     "brancher": "détecter une tâche sans porteur dans state:koordination"
    },
    "signal_aus": [
@@ -32323,8 +32323,8 @@
    "domaene": "komm",
    "regler": {
     "wo": [
-     "src/lib/assistent/wissen/vollHandeln.js:92",
-     "src/lib/assistent/wissen/vollHandeln.js:144"
+     "src/lib/assistent/wissen/vollHandeln.js:93",
+     "src/lib/assistent/wissen/vollHandeln.js:145"
     ],
     "granularite": "ablauf"
    },
@@ -35761,7 +35761,7 @@
   {
    "id": "assistent.favoritUmschalten",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:839"
+    "src/modules/assistent/components/AssistentFrage.jsx:841"
    ],
    "raison": "Favori d'une question (étoile), préférence de l'appareil.",
    "lot": "assistent"
@@ -35769,7 +35769,7 @@
   {
    "id": "assistent.verlaufLeeren",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:920"
+    "src/modules/assistent/components/AssistentFrage.jsx:922"
    ],
    "raison": "Effacer l'historique de l'appareil : préférence locale.",
    "lot": "assistent"
@@ -35777,7 +35777,7 @@
   {
    "id": "assistent.diktatErlauben",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:741",
+    "src/modules/assistent/components/AssistentFrage.jsx:743",
     "src/modules/assistent/stimme.js:47"
    ],
    "raison": "Accord du micro stocké en localStorage (josan:assistent:stimme) : préférence de l'appareil.",
@@ -35786,7 +35786,7 @@
   {
    "id": "assistent.planSatzAblegen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:924"
+    "src/modules/assistent/components/AssistentFrage.jsx:926"
    ],
    "raison": "Dépose la phrase « Plane … » en sessionStorage pour le Planungsassistent (boîte aux lettres, src/lib/planung/satzPost.js:27) ; rien n'est écrit au plan.",
    "lot": "assistent"
@@ -36922,7 +36922,7 @@
    "lot": "antraege"
   },
   {
-   "ou": "src/modules/autopilotPlanung/tauschAuto.js:23",
+   "ou": "src/modules/autopilotPlanung/tauschAuto.js:24",
    "quoi": "TAUSCH_AUTO_FREIGEGEBEN = false : l'inscription automatique du Tausch est lue sous niveau 4 mais coupée en dur.",
    "lot": "antraege"
   },
@@ -36952,7 +36952,7 @@
    "lot": "smartAudit"
   },
   {
-   "ou": "src/lib/assistent/wissen/vollHandeln.js:154",
+   "ou": "src/lib/assistent/wissen/vollHandeln.js:155",
    "quoi": "À niveau ≥ 4 la carte attend quand même le Ja (wartetAufJa: true) : niveau 4 sans effet.",
    "lot": "assistent"
   },
@@ -46119,7 +46119,7 @@
    "schritt": 1,
    "stufe": 1,
    "fall": "nicht gelesen",
-   "brancher": "aucun domaine ne règle ce pas : brancher autopilotDarf('plan', n) côté MA (src/modules/autopilotPlanung/schalter.js:39)",
+   "brancher": "aucun domaine ne règle ce pas : brancher autopilotDarf('plan', n) côté MA (src/modules/autopilotPlanung/schalter.js:45)",
    "lot": "antraege"
   },
   {
@@ -46127,7 +46127,7 @@
    "schritt": 1,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "aucun domaine ne règle ce pas : brancher autopilotDarf('plan', n) côté MA (src/modules/autopilotPlanung/schalter.js:39)",
+   "brancher": "aucun domaine ne règle ce pas : brancher autopilotDarf('plan', n) côté MA (src/modules/autopilotPlanung/schalter.js:45)",
    "lot": "antraege"
   },
   {
@@ -46135,7 +46135,7 @@
    "schritt": 1,
    "stufe": 3,
    "fall": "nicht gelesen",
-   "brancher": "aucun domaine ne règle ce pas : brancher autopilotDarf('plan', n) côté MA (src/modules/autopilotPlanung/schalter.js:39)",
+   "brancher": "aucun domaine ne règle ce pas : brancher autopilotDarf('plan', n) côté MA (src/modules/autopilotPlanung/schalter.js:45)",
    "lot": "antraege"
   },
   {
@@ -46143,7 +46143,7 @@
    "schritt": 1,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "aucun domaine ne règle ce pas : brancher autopilotDarf('plan', n) côté MA (src/modules/autopilotPlanung/schalter.js:39)",
+   "brancher": "aucun domaine ne règle ce pas : brancher autopilotDarf('plan', n) côté MA (src/modules/autopilotPlanung/schalter.js:45)",
    "lot": "antraege"
   },
   {
@@ -46151,7 +46151,7 @@
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "aucun domaine ne règle ce pas : brancher autopilotDarf('plan', n) côté MA (src/modules/autopilotPlanung/schalter.js:39)",
+   "brancher": "aucun domaine ne règle ce pas : brancher autopilotDarf('plan', n) côté MA (src/modules/autopilotPlanung/schalter.js:45)",
    "lot": "antraege"
   },
   {
@@ -46279,7 +46279,7 @@
    "schritt": 2,
    "stufe": 4,
    "fall": "gelesen ohne Wirkung",
-   "brancher": "décision de la propriétaire puis TAUSCH_AUTO_FREIGEGEBEN = true (src/modules/autopilotPlanung/tauschAuto.js:23)",
+   "brancher": "décision de la propriétaire puis TAUSCH_AUTO_FREIGEGEBEN = true (src/modules/autopilotPlanung/tauschAuto.js:24)",
    "lot": "antraege"
   },
   {
@@ -47823,7 +47823,7 @@
    "schritt": 2,
    "stufe": 4,
    "fall": "gelesen ohne Wirkung",
-   "brancher": "gelesen ohne Wirkung : à niveau ≥ 4 la carte attend quand même le Ja (wartetAufJa: true, src/lib/assistent/wissen/vollHandeln.js:154)",
+   "brancher": "gelesen ohne Wirkung : à niveau ≥ 4 la carte attend quand même le Ja (wartetAufJa: true, src/lib/assistent/wissen/vollHandeln.js:155)",
    "lot": "assistent"
   },
   {
@@ -50403,7 +50403,7 @@
    "lot": "dateien"
   },
   {
-   "ou": "src/modules/autopilotPlanung/tauschAuto.js:23",
+   "ou": "src/modules/autopilotPlanung/tauschAuto.js:24",
    "plafond": "Tausch auto 0",
    "quoi": "TAUSCH_AUTO_FREIGEGEBEN = false",
    "lot": "antraege"
@@ -50433,7 +50433,7 @@
    "lot": "assistent"
   },
   {
-   "ou": "src/lib/assistent/wissen/vollHandeln.js:149",
+   "ou": "src/lib/assistent/wissen/vollHandeln.js:150",
    "plafond": "STUFE_NOETIG",
    "quoi": "ausfuehren exige stufe 3 de la ligne",
    "lot": "assistent"
