@@ -1,6 +1,6 @@
 // ZWILLING NEU — les pièces communes, au style du nouveau Planspiel : cadre, section, carte d'une chose à faire, groupe, état, bouton, « nicht gelesen ».
 // `oeffnen(ziel, eintrag)` est donné par l'écran : ces pièces n'ouvrent, ne lisent et n'écrivent rien. L'écran ouvert commence en haut, puis vient la ligne de la carte (./zeigen.js).
-import Loesungen from "../../../components/loesen/Loesungen.jsx";
+import Loesungen from "../../../components/loesen/Loesungen.jsx"; import ImZwilling from "../../../components/loesen/ImZwilling.jsx";
 import { loesenGruppe, loesenVon } from "./loesen1225.js";
 import { tt } from "../../../i18n.js";
 import { useEffect, useId, useRef, useState } from "react";
@@ -49,6 +49,7 @@ export function ZnGrosseKarte({ eintrag: e, tun, tunTeil = null }) {
       </div>
       {e.teile ? <ul className="zn-teile" aria-label={tt("Wen es trifft")}>{e.teile.map((x) => <li key={x.id}><span><strong>{x.dokument}</strong>{x.person ? <small>{x.person}</small> : null}</span>{tunTeil ? <ZnKnopf aria-label={[tt(x.geste), x.dokument, x.person].filter(Boolean).join(": ")} onClick={() => tunTeil(x)}>{kurzGeste(tt(x.geste))}</ZnKnopf> : null}</li>)}</ul> : null}
       {e.entscheidet ? <ZnEntscheidet wer={e.entscheidet} /> : loesen && loesen.eigen ? <Loesungen ursache={loesen.ursache} dinge={loesen.dinge} neben={<ZnKnopf onClick={tun}>{tt(e.geste)}</ZnKnopf>} sonst={<ZnKnopf haupt onClick={tun}>{tt(e.geste)}</ZnKnopf>} /> : <><ZnKnopf haupt onClick={tun}>{tt(e.geste)}</ZnKnopf>{loesen ? <Loesungen klein kleid="zn-knopf" ursache={loesen.ursache} dinge={loesen.dinge} /> : null}</>}
+      {loesen && !e.entscheidet ? <ImZwilling loesen={loesen} titel={tt(e.was)} ort={e.wo || ""} /> : null}
       {e.tun ? null : <JosanTat e={e} klasse="zn-knopf" />}{/* `tun` : le bouton d'au-dessus est déjà un ordre à Josan (assistent/HeuteListe.jsx), pas deux fois */}
       {e.auch && tunTeil ? e.auch.map((x) => <ZnKnopf key={x.geste} onClick={() => tunTeil(x)}>{tt(x.geste)}</ZnKnopf>) : null}
       {mehr && nur.length ? <InfoAntworten id={id} nur={nur} punkt={punktVon(e)} ohne={["folge"]} /> : null}
