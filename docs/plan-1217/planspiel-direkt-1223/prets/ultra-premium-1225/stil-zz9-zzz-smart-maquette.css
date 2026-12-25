@@ -1,0 +1,76 @@
+/* MAQUETTE · 25.12.2026 · Smart und Wily in der Tafel der Stadt, fein. Nur Stil, auf dem Aufbau von smart-tafel.js (LOTS-VILLE). Lädt nach stil-zz9-zz-smart-tafel.css.
+   Maße: josan-1.css (--jo-), also <html data-jo="stadt">. Der erste Fall trägt den einen vollen Knopf ; die nächsten stehen ruhig darunter ; Wily ist ein Feld, keine zweite Tafel. */
+#rahmen #tafelR>.smart{gap:0;padding:var(--jo-2) var(--jo-3) var(--jo-3);color:var(--jo-text);font-size:var(--jo-14);line-height:var(--jo-zeile)}
+#rahmen .smart button{letter-spacing:0;transition:background-color var(--jo-takt),color var(--jo-takt)}
+#rahmen .smart button:focus-visible{outline:2px solid var(--jo-tat);outline-offset:2px}
+/* Kopf: das Wort, klein, in Gold ; darunter der eine Satz */
+#rahmen .sm-tafelkopf{min-height:var(--jo-knopf);margin:0;padding:0;border-radius:var(--jo-r)}
+#rahmen .sm-tafelkopf:hover{background:none}
+#rahmen .sm-tafelkopf b{color:var(--jo-gold);font-size:var(--jo-14);font-weight:var(--jo-fest)}
+#rahmen .sm-tafelkopf small{margin-left:var(--jo-1);color:var(--jo-leise);font-size:var(--jo-12)}
+#rahmen .sm-tafelkopf .ico{width:16px;height:16px;color:var(--jo-leise)}
+#rahmen #tafelR>.smart.zu{padding-block:4px}
+#rahmen #seite .smart>h2{margin:0;color:var(--jo-tinte);font-size:var(--jo-28);font-weight:var(--jo-fest);line-height:var(--jo-zeile-titel);letter-spacing:var(--jo-eng);text-wrap:balance}
+#rahmen #seite .smart>.sm-neben{margin:var(--jo-1) 0 0;color:var(--jo-leise);font-size:var(--jo-12);line-height:var(--jo-zeile)}
+#rahmen #seite .smart>.sm-dann{margin:var(--jo-2) 0 0;color:var(--jo-text);font-size:var(--jo-14);line-height:var(--jo-zeile)}
+/* ein Fall */
+#rahmen .smart .sm-fall{padding:var(--jo-2) 0;border-top:1px solid var(--jo-linie)}
+#rahmen .smart .sm-fall:not(.sm-fall~.sm-fall){margin-top:var(--jo-2);padding:var(--jo-2);border:0;border-radius:var(--jo-r-karte);background:var(--jo-hauch)}
+#rahmen .smart .sm-fall:not(.sm-fall~.sm-fall)+.sm-fall{margin-top:var(--jo-1);border-top:0}
+#rahmen .smart .sm-kopf{grid-template-columns:var(--jo-2) minmax(0,1fr) auto;gap:0 var(--jo-1);color:var(--jo-tinte)}
+#rahmen .smart .sm-kopf>i{display:block;width:auto;height:auto;border-radius:0;background:none;color:var(--jo-leise);font-size:var(--jo-17);font-weight:var(--jo-ruhig);line-height:var(--jo-zeile)}
+#rahmen .smart .sm-fall:not(.sm-fall~.sm-fall) .sm-kopf>i{color:var(--jo-gold);font-weight:var(--jo-fest)}
+#rahmen .smart .sm-kopf strong{color:var(--jo-tinte);font-size:var(--jo-17);font-weight:var(--jo-fest);line-height:var(--jo-zeile)}
+#rahmen .smart .sm-kopf small{color:var(--jo-leise);font-size:var(--jo-14);line-height:var(--jo-zeile)}
+#rahmen .smart .sm-kopf em{color:var(--jo-gold)}
+#rahmen .smart .sm-kopf>.ico{width:16px;height:16px;margin-top:5px;color:var(--jo-leise)}
+#rahmen .smart button.sm-kopf:hover strong{color:#fff}
+/* seine Knöpfe: bündig mit dem Titel */
+#rahmen .smart .sm-fall .loes{gap:var(--jo-1);margin:12px 0 0 24px}
+#rahmen .smart .sm-fall:not(.sm-fall~.sm-fall) .loes{margin-inline-start:0}
+#rahmen .smart .sm-fall .loes :is(.loes-ja,.loes-weg,.loes-mehr){min-height:var(--jo-knopf);border-radius:var(--jo-r);font-size:var(--jo-14);font-weight:var(--jo-fest)}
+#rahmen .smart .sm-fall .loes .loes-ja{background:var(--jo-tat);color:var(--jo-auf-tat);box-shadow:none}
+#rahmen .smart .sm-fall .loes .loes-ja:hover{background:var(--jo-tat-hover)}
+#rahmen .smart .sm-fall~.sm-fall .loes:not(:has(.loes-e)) .loes-ja{flex:0 1 auto;padding:0 14px;background:none;color:var(--jo-tat);box-shadow:inset 0 0 0 1px var(--jo-kontur)}
+#rahmen .smart .sm-fall~.sm-fall .loes:not(:has(.loes-e)) .loes-ja:hover{background:var(--jo-hauch)}
+#rahmen .smart .sm-fall .loes .loes-weg{padding:0 14px;color:var(--jo-text);box-shadow:inset 0 0 0 1px var(--jo-kontur)}
+#rahmen #seite .smart .sm-fall .loes-w{color:var(--jo-leise);font-size:var(--jo-12);line-height:var(--jo-zeile)}
+#rahmen .smart .loes.fertig b{color:var(--jo-tinte);font-size:var(--jo-14);font-weight:var(--jo-fest)}
+#rahmen .smart .loes.fertig small{color:var(--jo-leise);font-size:var(--jo-12)}
+#rahmen .smart .sm-fall~.sm-fall .loes:not(.fertig):not(:has(.loes-e)) .loes-w:not(.nein){display:none}   /* der Satz zum Knopf steht nur beim ersten ; die anderen zeigen ihn offen (.auf) */
+#rahmen .smart .sm-fall~.sm-fall.auf .loes:not(.fertig) .loes-w.loes-w{display:block}
+#rahmen .smart .sm-andere{min-height:32px;margin:4px 0 -8px 24px;color:var(--jo-leise);font-size:var(--jo-14);font-weight:var(--jo-ruhig)}
+#rahmen .smart .sm-fall:not(.sm-fall~.sm-fall) .sm-andere{margin-inline-start:0}
+#rahmen .smart .sm-andere:hover{color:var(--jo-tinte)}
+#rahmen .smart :is(.sm-mehr,.sm-ganz){min-height:var(--jo-knopf);border-top:1px solid var(--jo-linie);color:var(--jo-leise);font-size:var(--jo-14);font-weight:var(--jo-ruhig)}
+#rahmen .smart :is(.sm-mehr,.sm-ganz):hover{color:var(--jo-tinte)}
+#rahmen .smart :is(.sm-mehr,.sm-ganz) .ico{width:16px;height:16px}
+/* Wily: das Feld zuerst, die Fragen leise darunter */
+#rahmen .smart .sm-wily{margin-top:var(--jo-2);padding:var(--jo-2) 0 0;border-top:1px solid var(--jo-linie)}
+#rahmen #seite .smart .sm-wily h3{margin:0 0 var(--jo-1);color:var(--jo-gold);font-size:var(--jo-14);font-weight:var(--jo-fest);line-height:var(--jo-zeile)}
+#rahmen .smart .sm-wily h3 .ico{display:none}
+#rahmen .smart .sm-feld{gap:0;margin:var(--jo-1) 0;padding:3px;border-radius:var(--jo-r);background:var(--jo-hauch);box-shadow:inset 0 0 0 1px var(--jo-kontur)}
+#rahmen .smart .sm-feld:focus-within{box-shadow:inset 0 0 0 1.5px var(--jo-gold)}
+#rahmen .smart .sm-feld>span{display:none}
+#rahmen #seite .smart .sm-feld input{height:38px;padding:0 12px;color:var(--jo-tinte);font-size:var(--jo-14)}
+#rahmen .smart .sm-feld input::placeholder{color:var(--jo-leise)}
+#rahmen .smart .sm-feld button{width:38px;height:38px;border-radius:8px;color:var(--jo-leise)}
+#rahmen .smart .sm-feld .sm-los{color:var(--jo-gold)}
+#rahmen .smart .sm-feld button:hover{background:var(--jo-hauch);color:var(--jo-tinte)}
+#rahmen .smart .sm-feld .ico{width:18px;height:18px}
+#rahmen .smart .sm-fragen{margin-top:4px}
+#rahmen #seite .smart .sm-fragen button{min-height:32px;padding:5px 0;color:var(--jo-leise);font-size:var(--jo-14);line-height:var(--jo-zeile)}
+#rahmen #seite .smart .sm-fragen button:hover{color:var(--jo-tinte)}
+#rahmen .smart #smartAntwort{margin-top:var(--jo-2);padding-top:var(--jo-2);border-top:1px solid var(--jo-linie);color:var(--jo-tinte)}
+#rahmen .smart #smartAntwort .jofr{color:var(--jo-leise);font-size:var(--jo-12)}
+/* in einem Haus */
+#rahmen #seite .smart.hier>h3{color:var(--jo-gold);font-size:var(--jo-14);font-weight:var(--jo-fest)}
+#rahmen .smart.hier>h3 small{color:var(--jo-leise);font-size:var(--jo-12)}
+@media(min-width:761px){#rahmen .smart .sm-feld{background:color-mix(in srgb,#fff 5%,var(--jo-flaeche));box-shadow:inset 0 0 0 1px var(--jo-kontur),0 0 0 12px var(--p1)}#rahmen .smart .sm-feld:focus-within{box-shadow:inset 0 0 0 1.5px var(--jo-gold),0 0 0 12px var(--p1)}}
+@media(max-width:760px){
+#rahmen #tafelR>.smart{padding:0 var(--jo-2) var(--jo-3)}
+#rahmen .smart .sm-andere,#rahmen #seite .smart .sm-fragen button{min-height:44px}
+#rahmen .smart .sm-feld button{width:44px;height:44px}
+#rahmen #seite .smart .sm-feld input{height:44px;font-size:16px}   /* unter 16 vergrößert das iPhone die Seite */
+}
+@media(prefers-reduced-motion:reduce){#rahmen .smart button{transition:none}}
