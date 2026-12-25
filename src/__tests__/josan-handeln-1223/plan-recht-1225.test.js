@@ -21,5 +21,5 @@ describe("« am 28. » ohne Monat", () => {
   it("die Einsatzleitung wird nicht mehr nach dem Tag gefragt", () => { const u = unterwegs("nimm linus am 29. raus", { ...z("einsatzleiter"), faden: [] }); expect(u.satz).toBe("Nimm Linus Tannreich am 29.12.2026 aus dem Plan"); });
 });
 describe("Mitarbeiter", () => {
-  it("sein Wunsch für den Plan geht an das Büro", () => { for (const [q, s] of [["plan mich montag in testdorf ein", "Schreib der Disposition: Plan mich montag in testdorf ein"], ["nimm mich am 28. aus dem plan", "Schreib der Disposition: Nimm mich am 28. aus dem plan"]]) expect((unterwegs(q, { ...z(""), faden: [] }) || {}).satz).toBe(s); });
+  it("sein Wunsch für den Plan geht an das Büro", () => { for (const [q, s] of [["plan mich montag in testdorf ein", "Schreib der Disposition: Plan mich montag in testdorf ein"], ["nimm mich am 28. aus dem plan", "Schreib der Disposition: Nimm mich am 28.12.2026 aus dem plan"]]) expect((unterwegs(q, { ...z(""), faden: [] }) || {}).satz).toBe(s); });
 });

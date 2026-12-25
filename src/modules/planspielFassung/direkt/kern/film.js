@@ -152,4 +152,26 @@ export function filmAntraege(antraege, o) {
   }
   return { gesten: aus.sort((a, b) => a.zeit - b.zeit || (a.id < b.id ? -1 : 1)), nichtGelesen: [] }
 }
+/**
+ * TEAM (zwilling:team_1225) : qui du bureau a écrit à quel service, et quand ce fut lu (zwilling_team_zeichen_lesen, jamais le texte). Une piste par destinataire, mêmes étapes que filmVorgaenge.
+ * `faden` : le fil à ouvrir, seulement quand le serveur l'a donné (la personne y participe). `l` null : pas lisible.
+ */
+const TEAM_ART = { nachricht: ['nachricht', 'Nachricht im Team'], aufgabe: ['aufgabe', 'Aufgabe im Team'], gruppe: ['nachricht', 'Nachricht in einer Gruppe'], anforderung: ['anforderung', 'Anforderung'] }
+export function filmTeam(l, o) {
+  if (!Array.isArray(l)) return { vorgaenge: [], nichtGelesen: ['Nachrichten im Team'] }
+  const aus = [], zeit = (x) => { const m = o.minutenVon(x); return Number.isFinite(m) ? m : null }, fertig = (t) => t != null && t < o.von
+  for (const z of l) {
+    const w = z && TEAM_ART[z.art], ab = w ? zeit(z.am) : null; if (ab == null || !z.id || !HAUS.test(txt(z.von)) || ab >= o.bis || ab > o.jetzt) continue
+    L(z.an).forEach((a, i) => {
+      const p = a && a.ma ? o.person(a.ma, '') : -1, nach = p >= 0 ? 'ma.' + p : a && HAUS.test(txt(a.d)) ? 'prof.' + a.d : ''; if (!nach) return
+      const von = 'prof.' + z.von, da = von === nach ? ab : ab + 1, g = zeit(a.g), anf = z.art === 'anforderung', gelesen = a.gelesen === true, fern = ab < o.von && (a.gelesen === null || fertig(g) || (gelesen && g == null)); if (fern) return   // abgeschlossen, bevor das Fenster beginnt
+      const s = von === nach ? [] : [{ ab, zustand: 'unterwegs', weg: { von, nach }, text: 'wird gesendet' }], hier = (t, zustand, text) => s.push({ ab: t, zustand, ort: nach, text })
+      if (a.gelesen === null || a.gelesen === undefined) hier(da, 'angekommen', 'in der Gruppe angekommen')
+      else if (gelesen && g == null) hier(da, 'gelesen', `${anf ? 'beantwortet' : 'gelesen'}, wann genau ist nicht festgehalten`)
+      else { hier(da, 'ungelesen', anf ? 'noch nicht beantwortet' : 'noch nicht gelesen'); if (gelesen && g <= o.jetzt) hier(Math.max(g, da + 0.01), 'gelesen', anf ? 'beantwortet' : 'gelesen') }
+      aus.push({ id: `team:${z.id}:${a.ma || a.d}:${i}`, art: w[0], name: w[1], quelle: { art: w[1], id: String(z.id) }, ...(txt(z.faden) ? { faden: txt(z.faden) } : {}), schritte: s })
+    })
+  }
+  return { vorgaenge: aus.sort((a, b) => (a.id < b.id ? -1 : 1)), nichtGelesen: [] }
+}
 export const kleinName = klein

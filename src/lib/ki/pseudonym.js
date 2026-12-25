@@ -36,6 +36,8 @@ const MUSTER = [
 /** S5 24.12.2026 : « Cleo kriegt ab Januar 19,50 » : deux chiffres après la virgule, sans unité, c'est un montant. */
 const BETRAG_OHNE = /(^|\s)(\d{1,5},\d{2})(?![\d.,:])(?!\s*(?:%|uhr|std|stunden?|h\b|km|kilometer|liter|l\b|meter|m\b|t\b|tonnen|kg|tage?|prozent|mann))(?=$|[\s?!.;])/giu;
 
+/** A5 25.12.2026 : « Jan von der Probe » machte aus « wo ist der Bus » « wo ist ⟦P1⟧ Bus » : diese Wörter stehen in jedem Satz und nennen niemanden. */
+const NAMENS_WORT = /^(?:der|die|das|den|dem|des|von|vom|van|zum|zur|und|auf|aus|ter|ten|del|dos)$/iu;
 /**
  *  La phrase, sans ce qui est à la maison.
  *  @param text    la phrase de l'utilisateur
@@ -67,7 +69,7 @@ export function pseudonymisieren(text, woerter = null) {
       if (s.length < 2) continue;
       namen.push({ s, art });
       // Un prénom ou un nom seul désigne aussi la personne (« Jonas »).
-      if (mitTeilen) for (const teil of s.split(/\s+/)) if (teil.length >= 3 && teil !== s) namen.push({ s: teil, art });
+      if (mitTeilen) for (const teil of s.split(/\s+/)) if (teil.length >= 3 && teil !== s && !NAMENS_WORT.test(teil)) namen.push({ s: teil, art });
     }
   };
   dazu(w.personen, "P", true);

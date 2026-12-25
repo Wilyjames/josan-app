@@ -1741,6 +1741,13 @@ html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp #right .
   html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp #form{padding:6px 8px calc(8px + env(safe-area-inset-bottom,0px))}
 }
 #komm-maquette#komm-maquette#komm-maquette.teamapp #form .crow{padding:0;gap:8px}
+/* 25.12.2026 (JUMEAU-2) : les ronds DANS le champ se calculent sur l'écart (8 px) et leur vraie taille (--rund : 40 à la souris, 44 au doigt) ; écrits pour 6 et 40, l'appareil photo dépassait du champ de 20 px. */
+#komm-maquette#komm-maquette#komm-maquette.teamapp #form .crow{--rund:40px}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #form .crow>#emoBtn{margin-right:calc(-1*var(--rund) - 12px)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #form .crow>#attBtn{margin:0 4px 4px calc(-1*var(--rund) - 12px)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #form .crow:has(#camBtn)>#attBtn{margin-right:0;margin-left:calc(-2*var(--rund) - 20px)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #form .crow:has(#attBtn):has(#camBtn)>.field{padding-right:calc(2*var(--rund) + 12px)}
+@media (pointer:coarse){#komm-maquette#komm-maquette#komm-maquette.teamapp #form .crow{--rund:var(--tap)}}
 #komm-maquette#komm-maquette#komm-maquette.teamapp #form .types{display:flex;gap:6px;padding:2px 0 8px;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
 #komm-maquette#komm-maquette#komm-maquette.teamapp #form .types::-webkit-scrollbar{display:none}
 #komm-maquette#komm-maquette#komm-maquette.teamapp #form .types>button{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;height:30px;min-height:30px;padding:0 12px;border:1px solid var(--wa-pille-rand);border-radius:999px;background:color-mix(in srgb,var(--wa-feld) 86%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:none;color:var(--wa-tx);font-size:13px;font-weight:500;letter-spacing:0;white-space:nowrap}
@@ -1780,7 +1787,7 @@ html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp #right .
 /* sous 431 px de haut (zoom fort, paysage bas), le 📎 se range dans la bande des sortes : le 📷 reste DANS la pilule */
 @media (max-height:430px){
   #komm-maquette#komm-maquette#komm-maquette.teamapp #form .crow:has(#camBtn)>.field{padding-right:44px}
-  #komm-maquette#komm-maquette#komm-maquette.teamapp #form .crow>#camBtn{margin:0 4px 4px -44px}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp #form .crow>#camBtn{margin:0 4px 4px calc(-1*var(--rund) - 12px)}
 }
 
 /* §59 · TEAM CONFORT 2 (Proprietaire, 10.11 : « Bouton Josan : au téléphone, il est masqué tant qu'une conversation est ouverte.
