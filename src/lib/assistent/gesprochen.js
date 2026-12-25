@@ -6,7 +6,7 @@
 //   · la bulle montre toujours la phrase de la personne, jamais celle-ci.
 // ============================================================
 import { mitZeitstueck, nameMitZeit } from "./wissen/fragen/zeitStueck1225.js";
-import { mundart } from "./mundart1225.js"; import { freieFrage, verbessert } from "./freieSaetze1225.js"; import { satzKern } from "./satzKern1225.js"; import { lohnKurzFrage } from "./gesprochenLohnKurz1224.js"; import { hausFahrtFrage } from "./gesprochenHausFahrt1224.js";
+import { mundart } from "./mundart1225.js"; import { freieFrage, geglaettet } from "./freieSaetze1225.js"; import { satzKern } from "./satzKern1225.js"; import { lohnKurzFrage } from "./gesprochenLohnKurz1224.js"; import { hausFahrtFrage } from "./gesprochenHausFahrt1224.js";
 import { bueroZiel, ohneArtikel } from "./bueroVerstehen1224.js";
 import { normalisieren } from "./lesehilfe.js";
 import { phraseLesen, themaZiel, wortBekannt, auftragAmEnde } from "./themaWahl1224.js"; import { fastGleich } from "./grammatik.js"; import { unbekannteFrage } from "./wissen/fragen/personFrage.js"; import { SMART_KATALOG } from "../smart/katalog.js"; import { FRAGEN_NEU } from "../smart/katalogNeu1223.js"; import { zwillingDazu } from "./gesprochenZwilling1224.js"; import { verwaltungFrage } from "./gesprochenVerwaltung1224.js"; import { mehrFragen, fremdeFragen } from "./gesprochenMehr.js"; import { maMehr } from "./gesprochenMa1224.js"; import { geldFragen } from "./gesprochenGeld.js"; import { ressourcenFragen } from "./gesprochenRessourcen.js"; import { zahlFragen } from "./gesprochenZahl1224.js"; import { personalFragen } from "./gesprochenPersonal.js"; import { istSieben, siebenFrage, siebenWorte } from "./gesprochenSieben1224.js"; import { nebenFrage } from "./gesprochenNeben1224.js"; import { lohnSaetze } from "./gesprochenLohn.js"; import { hausSaetze } from "./gesprochenHaus.js";
@@ -374,7 +374,7 @@ function zusammen(text, woerter) {
 /** S1 25.12 : Mundart → Schriftdeutsch, dann der Kern des Satzes. Ein Satz des Katalogs und ein Auftrag bleiben, wie sie sind. Auch der Faktenraum liest diesen Satz : was in der Klammer stand, darf keine Zeit setzen. */
 export function reinerSatz(text, woerter = null) {
   const t = String(text == null ? "" : text); if (!t.trim() || t.startsWith("⇢") || KATALOGSATZ().has(flach(t).replace(/[^a-z0-9]+/g, " ").trim())) return text;
-  const m = zusammen(verbessert(mundart(t, woerter)), woerter); return BEFEHL.test(` ${flach(m).replace(/[^a-z0-9]+/g, " ").trim()} `) && !/\?/.test(m) && !/^\s*ich (?:möchte|will|habe|hätte) (?:gern\w* )?(?:wissen|gewusst)/iu.test(m) ? m : satzKern(m, woerter);
+  const m = zusammen(geglaettet(t, woerter), woerter); return BEFEHL.test(` ${flach(m).replace(/[^a-z0-9]+/g, " ").trim()} `) && !/\?/.test(m) && !/^\s*ich (?:möchte|will|habe|hätte) (?:gern\w* )?(?:wissen|gewusst)/iu.test(m) ? m : satzKern(m, woerter);
 }
 /** Les règles d'abord ; puis le sujet lu par idées (themaWahl1224.js) quand il est sûr : aucune règle n'a parlé, ou elle n'a fait que recopier la phrase. Un ordre n'est jamais lu ici. */
 export function schriftlich(text, woerter = null, drole = null) {

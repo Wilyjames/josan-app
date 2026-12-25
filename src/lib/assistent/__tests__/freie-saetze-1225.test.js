@@ -1,5 +1,5 @@
 // MA-1 (25.12.2026) : freie Sätze im Büro. Links der Satz (frei gewählt, nicht aus dem Examen), rechts die Frage. Alle Namen erfunden.
-import { it, expect } from "vitest"; import { schriftlich, reinerSatz } from "../gesprochen.js"; import { istFreieFrage, verbessert } from "../freieSaetze1225.js"; import { mundart } from "../mundart1225.js"; import { zeitLesen } from "../wissen/fragen/erkennen.js";
+import { it, expect } from "vitest"; import { schriftlich, reinerSatz } from "../gesprochen.js"; import { istFreieFrage, verbessert, geglaettet } from "../freieSaetze1225.js"; import { mundart } from "../mundart1225.js"; import { zeitLesen } from "../wissen/fragen/erkennen.js";
 const W = { personen: ["Max Muster", "Beispiel Ben", "Rosa Probe"], baustellen: ["Bahnhof Muster", "Gleis Beispiel"], kunden: ["Kunde Eins"], haeuser: ["Pension Probe"] };
 const id = (q, r) => (/^⇢(\S+)/.exec(schriftlich(q, W, r)) || [])[1] || null;
 it("dieselbe Sache, anders gesagt, findet ihre Frage", () => {
@@ -25,3 +25,13 @@ it("Laute, die sich verschieben ; ein bekanntes Wort bleibt", () => {
   expect(reinerSatz("Liter Kasten 1 November", W)).toBe("Liter Kasten 1 im November"); expect(reinerSatz("wo steht der kleine siebener", W)).toBe("wo steht Kleinwagen 7");
 });
 it("« hätten » fragt nach vorn, « hatten » nach hinten", () => { const J = new Date("2026-12-16T10:00:00+01:00"); expect(zeitLesen("wie viele Betten hätten wir am Montag", J).tag).toBe("2026-12-21"); expect(zeitLesen("wie viele Betten hatten wir am Montag", J).tag).toBe("2026-12-14"); });
+it("Höflichkeit, Gruß und englische Wörter fallen weg ; ein ganzer englischer Satz bleibt", () => {
+  for (const [q, soll] of [["Morgen Wily, wer fehlt heute", "wer fehlt heute"], ["Es tut mir leid, dass ich störe, aber ist die Nachtschicht besetzt", "ist die Nachtschicht besetzt"], ["welche orders haben staffing gaps", "welche Aufträge haben offene Posten"], ["wer ist montag double booked", "wer ist montag doppelt eingeplant"]]) expect([q, geglaettet(q, W)]).toEqual([q, soll]);
+  for (const q of ["Who is sick on Monday?", "Which invoices are overdue?", "Wer arbeitet morgen?"]) expect(geglaettet(q, W)).toBe(q);
+});
+it("zweite Runde : Frage im Dialekt, höflich oder gemischt", () => {
+  for (const [r, q, soll] of [
+    ["einsatzleiter", "sind heute alle erschienen", "plan-f22"], ["einsatzleiter", "Welche Baustellen laufen über den Jahreswechsel weiter", "plan-f44"], ["master", "wer von uns hat Adminrechte", "sys-f20"], ["material", "hot oiner ebbes verlora", "mat-f8"],
+    ["material", "was isch ondrem Mindeschtbestand", "mat-f7"], ["lnb", "welche LNs hat noch keiner geprüft", "ln-f7"], ["chefin", "wie läufts in Muster", "plan-f47"], ["teamleiter", "bis wann muss der Bagger zurück", "mat-f20"], ["verwaltung", "wer hat sich heut krankjemeldet", "plan-f8"],
+  ]) expect([q, id(q, r)]).toEqual([q, soll]);
+});
