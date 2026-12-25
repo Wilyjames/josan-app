@@ -3,7 +3,7 @@
 --   wily_lernt_pruefen refusait (« name ») toute phrase qui porte un bout d'un nom des Stammdaten : avec un seul « von der … » dans l'équipe,
 --   chaque phrase avec « von » ou « der » tombait, sans bruit. Les mots de tous les jours ne comptent plus comme un nom ; tout autre bout de nom refuse toujours.
 --   Rien d'autre ne change : mêmes droits, même signature, même clé josan:wily_lernt_1224.
--- Inverse : supabase/rollback/20261224020500_wily_lernt_namen_1225_inverse.sql
+-- Inverse : supabase/rollback/20261224022000_wily_lernt_namen_1225_inverse.sql
 -- =============================================================================
 create or replace function public.wily_lernt_pruefen(p text)
 returns text language plpgsql stable security definer set search_path = '' as $$

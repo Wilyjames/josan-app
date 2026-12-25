@@ -1,4 +1,4 @@
--- INVERSE de 20261224020500 (A5, 25.12.2026) : wily_lernt_pruefen redevient celle de 20261224013300. Rejouable.
+-- INVERSE de 20261224022000 (A5, 25.12.2026) : wily_lernt_pruefen redevient celle de 20261224013300. Rejouable.
 create or replace function public.wily_lernt_pruefen(p text)
 returns text language plpgsql stable security definer set search_path = '' as $$
 declare
