@@ -16,7 +16,7 @@ import Abschnitt from "./teile/Abschnitt.jsx";
 import Zeichen from "./teile/Zeichen.jsx";
 import { useGemeinsameListe } from "./daten/liste.js";
 import { dossierMerken } from "../../lib/zwilling/dossierSpeicher1225.js";
-import { hoeheVon, mitgebracht } from "./dossierWeg.js";
+import { hoeheVon, mitgebracht, getanMerken, schonGetan, wiederOffen } from "./dossierWeg.js";
 import { zeitVon } from "./daten/quellen.js";
 import { HIER, nachDruck, schrittKey as key, wocheFertig } from "./daten/smartDossier.js";
 import "./stil/weg.css";
@@ -30,13 +30,17 @@ export default function WegZurNull({ ctx, start = null, entscheidungen = null, o
   const vorbei = !!start && !!woche && woche.zaehlt && !woche.schritte.some((x) => x.id === start); useEffect(() => { if (vorbei && mitgebracht()) dossierMerken(null, werJetzt()); }, [vorbei]);   // der Fall, mit dem man in die Stadt ging, steht nicht mehr in der Liste : sein Dossier geht zu
   return woche ? <Weg ctx={ctx} woche={woche} start={start} vorbei={vorbei} oeffne={oeffne} sonst={liste ? sonst && liest(ctx) : sonst} /> : liste && sonst ? liest(ctx) : sonst;
 }
+/** Dans la ville, une partie seulement a été réglée : l'étape garde les autres choses, son bouton ne reprend pas ce qui est fait. */
+const restVon = (x, getan) => { const l = x.loesen ? x.loesen.dinge.filter((d) => !getan.has(`${x.id}|${d.id}`)) : []; return !x.loesen || l.length === x.loesen.dinge.length ? x : { ...x, teil: [x.loesen.dinge.length - l.length, x.loesen.dinge.length], loesen: { ...x.loesen, dinge: l } }; };
 /** `bank` : des portes comptées, pour les essais seulement. */
 export function Weg({ ctx, woche, start = null, oeffne = null, vorbei = false, sonst = null, bank = {}, tuer }) {
-  const { tt, tueren } = ctx, [fertig, setFertig] = useState([]), [auf, setAuf] = useState(start);
+  const { tt, tueren } = ctx, [fertig, setFertig] = useState(() => schonGetan()), [auf, setAuf] = useState(start);
+  useEffect(() => erledigtAbonnieren(() => setFertig((l) => (l.some(wiederOffen) ? l.filter((x) => !wiederOffen(x)) : l))), []);   // der Beweis aus der Stadt kommt oft erst hier an
+  useEffect(() => { getanMerken(fertig); }, [fertig]);
   // la source relue a dit « geprüft » (components/loesen/erledigt.js#beweisLegen) : cette étape n'attend plus rien, même si la liste la porte encore un moment
   const wer = (bank.tueren && bank.tueren.werJetzt) || werJetzt, lesen = () => fertig.filter((x) => { const e = erledigtLesen(schluessel(x.loesen.ursache, x.loesen.dinge, wer())); return !!e && !!e.beweis && e.beweis.stand === "geprueft"; }).map((x) => x.id).join("\n"), geprueft = new Set(useSyncExternalStore(erledigtAbonnieren, lesen, lesen).split("\n"));
   // réglé ici : seulement CES choses-là ; une nouvelle du même genre arrive, elle est une étape de plus
-  const nr = (x) => (x.loesen ? x.loesen.dinge.map((d) => `${x.id}|${d.id}`) : []), getan = new Set(fertig.flatMap(nr)), durch = (x) => !!x.loesen && nr(x).every((id) => getan.has(id)), offen = woche.schritte.filter((x) => !durch(x)), steht = woche.schritte.filter((x) => durch(x) && !geprueft.has(x.id)).length, n = offen.length, vorn = offen.slice(0, WEG_VORN), offenId = vorn.some((x) => x.id === auf) ? auf : vorn[0] && vorn[0].id;
+  const nr = (x) => (x.loesen ? x.loesen.dinge.map((d) => `${x.id}|${d.id}`) : []), getan = new Set(fertig.flatMap(nr)), durch = (x) => !!x.loesen && nr(x).every((id) => getan.has(id)), offen = woche.schritte.filter((x) => !durch(x)).map((x) => restVon(x, getan)), steht = woche.schritte.filter((x) => durch(x) && !geprueft.has(x.id)).length, n = offen.length, vorn = offen.slice(0, WEG_VORN), offenId = vorn.some((x) => x.id === auf) ? auf : vorn[0] && vorn[0].id;
   if (!n && !fertig.length && !woche.ganz && (woche.laedt || !woche.fehlt.length)) return sonst;
   const titel = !woche.zaehlt || (!woche.ganz && !n) ? tt("Deine nächsten Schritte") : !woche.ganz ? `${tt("Noch")} ${n} ${tt(n === 1 ? "Schritt für diese Woche" : "Schritte für diese Woche")}` : n ? `${tt("Noch")} ${n}, ${tt("dann ist deine Woche fertig")}` : tt("Diese Woche ist bei dir nichts mehr zu tun");
   const neben = woche.laedt ? tt("Die Liste wird noch gelesen.") : woche.fehlt.length ? `${tt("Nicht gelesen")}: ${woche.fehlt.slice(0, 2).join(", ")}${woche.fehlt.length > 2 ? ` +${woche.fehlt.length - 2}` : ""}` : steht ? `${steht} ${tt("noch nicht bestätigt")}` : "";
@@ -46,14 +50,14 @@ export function Weg({ ctx, woche, start = null, oeffne = null, vorbei = false, s
   const geh = (e) => hin((z) => (tueren && tueren.gehZu ? tueren.gehZu(z) : false), e, sucheVon(e)), oeffnen = (x) => <button type="button" className={x.loesen ? "loes-weg" : "loes-ja"} onClick={() => (x.karte ? oeffne && oeffne(x.karte) : geh(x.eintrag))}>{tt(x.karte ? "Ansehen" : x.eintrag.geste || "Öffnen")}</button>;
   return (
     <Abschnitt titel={titel} neben={neben}>
-      {vorbei ? <p className="wpl-weg-satz" role="status">{tt("Der Fall von vorhin ist nicht mehr offen.")}</p> : null}
+      {vorbei && !fertig.some((x) => x.id === start) ? <p className="wpl-weg-satz" role="status">{tt("Der Fall von vorhin ist nicht mehr offen.")}</p> : null}
       {n || fertig.length ? <ol className="wpl-weg" data-anker="wily.smart.weg" data-zahl={woche.zaehlt ? n : undefined}>
-        {fertig.map((x) => <li key={`fertig ${key(x)}`} className="wpl-weg-schritt" data-stand="fertig"><i aria-hidden="true"><Zeichen name="check" /></i><div><strong>{tt(x.titel)}</strong><Loesungen ursache={x.loesen.ursache} dinge={x.loesen.dinge} {...bank} onErledigt={danach(x)} /></div></li>)}
+        {fertig.map((x) => <li key={`fertig ${key(x)}`} className="wpl-weg-schritt" data-stand="fertig"><i aria-hidden="true"><Zeichen name="check" /></i><div><strong>{tt(x.titel)}</strong><Loesungen einzeln ursache={x.loesen.ursache} dinge={x.loesen.dinge} {...bank} onErledigt={danach(x)} /></div></li>)}
         {vorn.map((x, i) => { const da = x.id === offenId; return (
           <li key={x.id} className="wpl-weg-schritt" data-stand={da ? "auf" : "zu"} data-schritt={x.id}>
             <i aria-hidden="true">{i + 1}</i>
-            {da ? <div><strong>{tt(x.titel)}</strong>{x.ort ? <small>{x.ort}</small> : null}{x.eintrag && x.eintrag.folge ? <p>{tt("Sonst")}: {tt(x.eintrag.folge)}</p> : null}
-              {x.loesen ? <Loesungen ursache={x.loesen.ursache} dinge={x.loesen.dinge} {...bank} onErledigt={danach(x)} sonst={oeffnen(x)} neben={!x.loesen.eigen ? oeffnen(x) : <ImZwilling loesen={x.loesen} titel={x.titel} ort={x.ort} zurueck={{ ...HIER, filter: { schritt: x.id }, get scroll() { return hoeheVon(); } }} klasse="loes-weg" {...(tuer ? { tuer } : {})} />} /> : <div className="loes"><div className="loes-haupt">{oeffnen(x)}</div></div>}</div>
+            {da ? <div><strong>{tt(x.titel)}</strong>{x.ort ? <small>{x.ort}</small> : null}{x.teil ? <p>{x.teil[0]} {tt("von")} {x.teil[1]} {tt("schon getan")}</p> : null}{x.eintrag && x.eintrag.folge ? <p>{tt("Sonst")}: {tt(x.eintrag.folge)}</p> : null}
+              {x.loesen ? <Loesungen einzeln ursache={x.loesen.ursache} dinge={x.loesen.dinge} {...bank} onErledigt={danach(x)} sonst={oeffnen(x)} neben={<>{x.loesen.eigen ? null : oeffnen(x)}<ImZwilling loesen={x.loesen} titel={x.titel} ort={x.ort} zurueck={{ ...HIER, filter: { schritt: x.id }, get scroll() { return hoeheVon(); } }} klasse="loes-weg" {...(tuer ? { tuer } : {})} /></>} /> : <div className="loes"><div className="loes-haupt">{oeffnen(x)}</div></div>}</div>
               : <button type="button" className="wpl-weg-zeile" aria-expanded="false" onClick={() => setAuf(x.id)}><span><strong>{tt(x.titel)}</strong>{x.ort ? <small>{x.ort}</small> : null}</span><Zeichen name="chevron" /></button>}
           </li>); })}
       </ol> : null}

@@ -23,7 +23,7 @@ export const SPAET = ["PlanEdit", "LohnMonatView", "FinanzenView", "MaterialView
 /** Atteints seulement par un morceau sorti, mais ils AGISSENT à leur chargement (une lecture ou une écriture s'inscrit, un geste s'écoute) : le noyau les charge
  *  pour eux-mêmes, chez tout le monde, comme avant. Banc qui les cherche : src/__tests__/start-app-teile-1224/. */
 export const WIRKEN = ["../hooks/einmalTor1224.js", "../modules/smart/zeilenTuer.js", "../lib/fixProfileSicht1216.js", "../modules/standardwerte/repository.js", "../lib/boxMehr.js",
-  "../modules/stammdaten/baustellenAdressen.js", "../modules/smart/StartLage.jsx",
+  "../modules/stammdaten/baustellenAdressen.js",
   "../lib/reiterOben.js", "../components/sichtbarDruck.js", "../modules/arbeitsunfall/repository.js",
   "../lib/homonymRestMaId.js", "../modules/antraege/checkinStatus.js", "../modules/chat/eingangWarten.js", "../modules/einsatzsteuerung/repository.js"];
 /** Les écrans sortis d'App.jsx dans leur propre fichier, qui y lisent encore des noms → le morceau avec lequel ils arrivent. */
@@ -182,6 +182,7 @@ export function leserSpaeter(code) {
       const id = eltern && eltern.type === "AwaitExpression" && gross && gross.type === "VariableDeclarator" && gross.id.type === "ObjectPattern" ? gross.id : null;
       if (!id || !id.properties.length || id.properties.some((p) => p.type !== "Property" || p.computed || p.key.type !== "Identifier")) throw new Error("app-teile : import() d'App.jsx sans les noms attendus ; écrire « const { Nom } = await import(…) »");
       aus.push({ n: n.source, namen: id.properties.map((p) => p.key.name), quelle: n.source.value }); }
+    if (n.type === "CallExpression" && n.callee && n.callee.name === "__mitAppStil") { geh(n.arguments, eltern, gross); return; }   // S5 25.12 : css-datei-1223.mjs a déjà entouré l'import() (la feuille d'abord) ; le nom attendu est au même endroit
     for (const k of Object.keys(n)) if (k !== "type" && k !== "start" && k !== "end") geh(n[k], n, eltern);
   };
   geh(parseAst(code, { lang: "jsx" }).body, null, null); return aus;

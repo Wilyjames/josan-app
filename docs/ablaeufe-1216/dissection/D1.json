@@ -966,7 +966,7 @@
      "cible": "planSchreibenTuer → updateWeek → planungRepository.writeWeekZusammengefuehrt"
     }
    ],
-   "ecran": "AssistentFrage (vue assistent) src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:106",
+   "ecran": "AssistentFrage (vue assistent) src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:109",
    "bouton": "Ja, ausführen",
    "declencheur": "clic",
    "suivants": [
@@ -1010,7 +1010,7 @@
      "cible": "planZuruecknehmenTuer → updateWeek → planungRepository.writeWeekZusammengefuehrt"
     }
    ],
-   "ecran": "AssistentFrage src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:128",
+   "ecran": "AssistentFrage src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:131",
    "bouton": "Ja, rückgängig machen",
    "declencheur": "clic",
    "suivants": [],
@@ -3581,19 +3581,19 @@
     },
     {
      "type": "nachricht",
-     "ou": "src/modules/abwesenheit/wirkung.js:343",
+     "ou": "src/modules/abwesenheit/wirkung.js:345",
      "quoi": "message + cloche antrag_entschieden au Mitarbeiter",
      "devrait": false
     },
     {
      "type": "notification",
-     "ou": "src/modules/abwesenheit/wirkung.js:112",
+     "ou": "src/modules/abwesenheit/wirkung.js:114",
      "quoi": "urlaub_freigabe → dispo:einsatzleiter (Urlaub accordé sur-le-champ)",
      "devrait": false
     },
     {
      "type": "notification",
-     "ou": "src/modules/abwesenheit/wirkung.js:157",
+     "ou": "src/modules/abwesenheit/wirkung.js:159",
      "quoi": "antrag_neu → dispo:einsatzleiter (Krank)",
      "devrait": false
     }
@@ -3643,7 +3643,7 @@
     },
     {
      "type": "nachricht",
-     "ou": "src/modules/abwesenheit/wirkung.js:343",
+     "ou": "src/modules/abwesenheit/wirkung.js:345",
      "quoi": "message au Mitarbeiter (statut)",
      "devrait": false
     }
@@ -3705,13 +3705,13 @@
     },
     {
      "type": "nachricht",
-     "ou": "src/modules/abwesenheit/wirkung.js:343",
+     "ou": "src/modules/abwesenheit/wirkung.js:345",
      "quoi": "message + cloche au Mitarbeiter",
      "devrait": false
     },
     {
      "type": "notification",
-     "ou": "src/modules/abwesenheit/wirkung.js:112",
+     "ou": "src/modules/abwesenheit/wirkung.js:114",
      "quoi": "urlaub_freigabe → dispo:einsatzleiter, wenn Schichten betroffen sind",
      "devrait": false
     }
@@ -3762,13 +3762,13 @@
     },
     {
      "type": "notification",
-     "ou": "src/modules/abwesenheit/wirkung.js:139",
+     "ou": "src/modules/abwesenheit/wirkung.js:141",
      "quoi": "krank_im_urlaub → Verwaltung/Lohn",
      "devrait": false
     },
     {
      "type": "nachricht",
-     "ou": "src/modules/abwesenheit/wirkung.js:343",
+     "ou": "src/modules/abwesenheit/wirkung.js:345",
      "quoi": "message + cloche au Mitarbeiter",
      "devrait": false
     }
@@ -3875,7 +3875,7 @@
     },
     {
      "type": "nachricht",
-     "ou": "src/modules/abwesenheit/wirkung.js:343",
+     "ou": "src/modules/abwesenheit/wirkung.js:345",
      "quoi": "Nachricht an den Mitarbeiter mit der Begründung",
      "devrait": false
     },
@@ -7547,7 +7547,7 @@
    "id": "einsatzsteuerung.planAenderungRueckgaengig",
    "titre_de": "Planänderung rückgängig machen",
    "appels": [
-    "src/modules/einsatzsteuerung/planWirkung/PlanWirkungBand.jsx:135"
+    "src/modules/einsatzsteuerung/planWirkung/PlanWirkungBand.jsx:134"
    ],
    "ecrit": [
     {
@@ -7555,7 +7555,7 @@
      "cible": "planungRepository (semaine du plan, écrite par l'hôte App.jsx via updateWeek/setP/setZusatz/setNachweis/setDay)"
     }
    ],
-   "ecran": "Bandeau « Wirkung dieser Änderung » (PlanWirkungBand src/modules/einsatzsteuerung/planWirkung/PlanWirkungBand.jsx:201, monté par lib/planung/planWirkung.js:155)",
+   "ecran": "Bandeau « Wirkung dieser Änderung » (PlanWirkungBand src/modules/einsatzsteuerung/planWirkung/PlanWirkungBand.jsx:200, monté par lib/planung/planWirkung.js:155)",
    "bouton": "Rückgängig",
    "declencheur": "clic",
    "profil": "einsatzleiter",
@@ -14988,9 +14988,9 @@
    "id": "abwesenheit.urlaubVerbuchen",
    "titre_de": "Genehmigten Urlaub vom Konto abziehen und Einsatz-Freigabe anfordern",
    "appels": [
-    "src/modules/abwesenheit/wirkung.js:91",
-    "src/modules/abwesenheit/wirkung.js:105",
-    "src/modules/abwesenheit/wirkung.js:309"
+    "src/modules/abwesenheit/wirkung.js:92",
+    "src/modules/abwesenheit/wirkung.js:107",
+    "src/modules/abwesenheit/wirkung.js:311"
    ],
    "ecrit": [
     {
@@ -15002,7 +15002,7 @@
      "cible": "verwaltungRepository.einsatzFreigabeAnfordern"
     }
    ],
-   "ecran": "keine (Folge von abwesenheitWirkung, src/modules/abwesenheit/wirkung.js:81)",
+   "ecran": "keine (Folge von abwesenheitWirkung, src/modules/abwesenheit/wirkung.js:82)",
    "bouton": null,
    "declencheur": "geste:abwesenheit.entscheidTor",
    "suivants": [
@@ -15018,7 +15018,7 @@
    "signaux": [
     {
      "type": "notification",
-     "ou": "src/modules/abwesenheit/wirkung.js:112",
+     "ou": "src/modules/abwesenheit/wirkung.js:114",
      "quoi": "dispo:einsatzleiter « Urlaub genehmigt — Einsatz freigeben? » (id einsatz-freigabe:<antragId>)",
      "devrait": false
     }
@@ -15030,8 +15030,8 @@
    "id": "abwesenheit.krankGenehmigtMelden",
    "titre_de": "Genehmigte Krankmeldung melden (Krank im Urlaub, betroffene Schichten)",
    "appels": [
-    "src/modules/abwesenheit/wirkung.js:311",
-    "src/modules/abwesenheit/wirkung.js:312"
+    "src/modules/abwesenheit/wirkung.js:313",
+    "src/modules/abwesenheit/wirkung.js:314"
    ],
    "ecrit": [
     {
@@ -15039,7 +15039,7 @@
      "cible": "notificationsRepository.sende"
     }
    ],
-   "ecran": "keine (Folge von abwesenheitWirkung, src/modules/abwesenheit/wirkung.js:129 und :153)",
+   "ecran": "keine (Folge von abwesenheitWirkung, src/modules/abwesenheit/wirkung.js:131 und :153)",
    "bouton": null,
    "declencheur": "geste:abwesenheit.entscheidTor",
    "suivants": [
@@ -15056,13 +15056,13 @@
    "signaux": [
     {
      "type": "notification",
-     "ou": "src/modules/abwesenheit/wirkung.js:139",
+     "ou": "src/modules/abwesenheit/wirkung.js:141",
      "quoi": "dispo:verwaltung und dispo:lohn « Krank im genehmigten Urlaub — Urlaubskonto prüfen »",
      "devrait": false
     },
     {
      "type": "notification",
-     "ou": "src/modules/abwesenheit/wirkung.js:157",
+     "ou": "src/modules/abwesenheit/wirkung.js:159",
      "quoi": "dispo:einsatzleiter « Neu: Krankmeldung » kritisch, geplante Schichten betroffen (id antrag:<id>)",
      "devrait": false
     }
@@ -15074,7 +15074,7 @@
    "id": "abwesenheit.krankZurueckMelden",
    "titre_de": "Zurückgenommene Krankmeldung melden — wieder verfügbar",
    "appels": [
-    "src/modules/abwesenheit/wirkung.js:315"
+    "src/modules/abwesenheit/wirkung.js:317"
    ],
    "ecrit": [
     {
@@ -15082,7 +15082,7 @@
      "cible": "notificationsRepository.sende"
     }
    ],
-   "ecran": "keine (Folge, src/modules/abwesenheit/wirkung.js:170)",
+   "ecran": "keine (Folge, src/modules/abwesenheit/wirkung.js:172)",
    "bouton": null,
    "declencheur": "geste:abwesenheit.entscheidTor",
    "suivants": [],
@@ -15097,7 +15097,7 @@
    "signaux": [
     {
      "type": "notification",
-     "ou": "src/modules/abwesenheit/wirkung.js:175",
+     "ou": "src/modules/abwesenheit/wirkung.js:177",
      "quoi": "dispo:einsatzleiter « Krankmeldung zurückgenommen — wieder verfügbar » (nur unter zeit:zf_mineurs)",
      "devrait": false
     }
@@ -15108,8 +15108,8 @@
    "id": "abwesenheit.urlaubZurueckbuchen",
    "titre_de": "Urlaubstage aufs Konto zurückbuchen (Storno / Ablehnung nach Genehmigung)",
    "appels": [
-    "src/modules/abwesenheit/wirkung.js:192",
-    "src/modules/abwesenheit/wirkung.js:317"
+    "src/modules/abwesenheit/wirkung.js:194",
+    "src/modules/abwesenheit/wirkung.js:319"
    ],
    "ecrit": [
     {
@@ -15117,7 +15117,7 @@
      "cible": "verwaltungRepository.urlaubStornieren"
     }
    ],
-   "ecran": "keine (Folge, src/modules/abwesenheit/wirkung.js:187)",
+   "ecran": "keine (Folge, src/modules/abwesenheit/wirkung.js:189)",
    "bouton": null,
    "declencheur": "geste:abwesenheit.entscheidTor",
    "suivants": [],
@@ -15142,8 +15142,8 @@
    "id": "abwesenheit.entscheidMaBenachrichtigen",
    "titre_de": "Mitarbeiter über die Entscheidung benachrichtigen (Chat + Glocke)",
    "appels": [
-    "src/modules/abwesenheit/wirkung.js:278",
-    "src/modules/abwesenheit/wirkung.js:336"
+    "src/modules/abwesenheit/wirkung.js:280",
+    "src/modules/abwesenheit/wirkung.js:338"
    ],
    "ecrit": [
     {
@@ -15155,7 +15155,7 @@
      "cible": "notificationsRepository.sende"
     }
    ],
-   "ecran": "keine (Folge, src/modules/abwesenheit/wirkung.js:333)",
+   "ecran": "keine (Folge, src/modules/abwesenheit/wirkung.js:335)",
    "bouton": null,
    "declencheur": "geste:abwesenheit.entscheidTor",
    "suivants": [
@@ -15174,13 +15174,13 @@
    "signaux": [
     {
      "type": "nachricht",
-     "ou": "src/modules/abwesenheit/wirkung.js:278",
+     "ou": "src/modules/abwesenheit/wirkung.js:280",
      "quoi": "Nachricht in state:msgs « ✅/✕ Urlaub — genehmigt/abgelehnt … » (id abw:<id>:<status>)",
      "devrait": false
     },
     {
      "type": "notification",
-     "ou": "src/modules/abwesenheit/wirkung.js:343",
+     "ou": "src/modules/abwesenheit/wirkung.js:345",
      "quoi": "ma:<id> « antrag_entschieden » (nur herkunft entscheidung)",
      "devrait": false
     }
@@ -15193,7 +15193,7 @@
    "appels": [
     "src/modules/abwesenheit/zeitMeldungFolgeTor.js:26",
     "src/modules/abwesenheit/zeitMeldungFolgeTor.js:27",
-    "src/modules/abwesenheit/wirkung.js:331"
+    "src/modules/abwesenheit/wirkung.js:333"
    ],
    "ecrit": [
     {
@@ -15422,10 +15422,10 @@
     "src/modules/abwesenheit/repository.js:471",
     "src/modules/abwesenheit/repository.js:399",
     "src/modules/abwesenheit/repository.js:474",
-    "src/modules/abwesenheit/wirkung.js:213",
-    "src/modules/abwesenheit/wirkung.js:219",
+    "src/modules/abwesenheit/wirkung.js:215",
+    "src/modules/abwesenheit/wirkung.js:221",
     "src/modules/abwesenheit/repository.js:476",
-    "src/modules/abwesenheit/wirkung.js:224"
+    "src/modules/abwesenheit/wirkung.js:226"
    ],
    "ecrit": [
     {
@@ -25730,7 +25730,7 @@
   },
   {
    "ecran": "Wirkung dieser Änderung",
-   "ou": "src/modules/einsatzsteuerung/planWirkung/PlanWirkungBand.jsx:201",
+   "ou": "src/modules/einsatzsteuerung/planWirkung/PlanWirkungBand.jsx:200",
    "profils_vue": "après un geste d'écriture du plan",
    "teil": "einsatz"
   },

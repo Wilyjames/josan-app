@@ -30,14 +30,14 @@ export function startKarteWorte(karte) {
 export const nurMitarbeiter = (p) => !!p && p.role === "mitarbeiter" && p.aktiv !== false && !(Array.isArray(p.droles) && p.droles.some((r) => r && r !== "mitarbeiter"));
 
 const CSS = `.startkarte{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(358px,calc(100vw - 32px));box-sizing:border-box;z-index:8950;pointer-events:none;
- padding:16px 18px;border-radius:14px;background:#14233A;border:1px solid rgba(194,154,75,.34);color:#EFE6CE;font-family:var(--jf,Inter,system-ui,sans-serif);text-align:left;animation:startkarte .22s ease-out}
+ padding:16px 18px;border-radius:14px;background:#14233A;border:1px solid rgba(194,154,75,.34);color:#EFE6CE;font-family:var(--jf);text-align:left;animation:startkarte .22s ease-out}
 .startkarte[hidden]{display:none}
-.startkarte small{display:block;color:#D0AE67;font-size:13px;line-height:18px;font-weight:600}
-.startkarte b{display:block;font-size:24px;line-height:32px;font-weight:700;font-variant-numeric:tabular-nums}
-.startkarte span{display:block;font-size:16px;line-height:22px;overflow-wrap:anywhere}
-.startkarte em{display:block;margin-top:10px;padding-top:10px;border-top:1px solid rgba(239,230,206,.14);font-style:normal;font-size:13px;line-height:18px;color:#B4BFCC;overflow-wrap:anywhere}
-.startkarte i{display:block;margin-top:6px;font-style:normal;font-size:13px;line-height:18px;color:#93A1B2}
-body:has(>.startkarte:not([hidden])) [data-anker="start.letzter-plan"]{display:none}
+.startkarte small{display:block;color:#D0AE67;font-size:var(--fs-md);line-height:18px;font-weight:600}
+.startkarte b{display:block;font-size:var(--fs-4xl);line-height:32px;font-weight:700;font-variant-numeric:tabular-nums}
+.startkarte span{display:block;font-size:var(--fs-xl);line-height:22px;overflow-wrap:anywhere}
+.startkarte em{display:block;margin-top:10px;padding-top:10px;border-top:1px solid rgba(239,230,206,.14);font-style:normal;font-size:var(--fs-md);line-height:18px;color:#B4BFCC;overflow-wrap:anywhere}
+.startkarte i{display:block;margin-top:6px;font-style:normal;font-size:var(--fs-md);line-height:18px;color:#93A1B2}
+html[data-startkarte] [data-anker="start.letzter-plan"]{display:none}
 @keyframes startkarte{from{opacity:0}to{opacity:1}}@media (prefers-reduced-motion:reduce){.startkarte{animation:none}}`;
 
 /** La même Schicht ne se lit pas deux fois : tant que la carte est là, la phrase « Zuletzt gelesen … » (components/StartLetzterPlan.jsx) se tait, et son heure passe dans la carte. */
@@ -60,8 +60,8 @@ export async function startKarteZeigen({ konto, profil, jetzt = new Date(), doc 
     if (!(karte && karte.heute) && heuteSofortAn() && profil.mitarbeiter_id) karte = await (lesenServer || (async (x) => (await import("./heuteSofort.js")).heuteSofortLesen(x)))({ konto, maId: profil.mitarbeiter_id, jetzt }).catch(() => null);   // la carte du téléphone oublie la Schicht du jour 6 h après son début : sans elle, on demande
     else if (!(karte && karte.heute)) karte = null; else stand = gelesenUm(profil.mitarbeiter_id, jetzt);
     const w = startKarteWorte(karte); if (!w || !bild()) return false;
-    e = bauen(w, doc, stand); doc.body.appendChild(e);
-    let fort = 0; while (Date.now() < bis && fort < 3) { await warten(60); const da = bild(); e.hidden = !da; fort = da ? 0 : fort + 1; }   // l'image change de parent : un instant sans elle ne retire pas la carte
+    e = bauen(w, doc, stand); doc.body.appendChild(e); const wurzel = doc.documentElement, melden = (da) => { if (wurzel && wurzel.toggleAttribute) wurzel.toggleAttribute("data-startkarte", da); }; melden(true);
+    let fort = 0; while (Date.now() < bis && fort < 3) { await warten(60); const da = bild(); if (e.hidden === da) { e.hidden = !da; melden(da); } fort = da ? 0 : fort + 1; }   // l'image change de parent : un instant sans elle ne retire pas la carte
     return true;
-  } catch { return false; } finally { if (e) e.remove(); laeuft = false; }
+  } catch { return false; } finally { if (e) { e.remove(); if (doc.documentElement && doc.documentElement.removeAttribute) doc.documentElement.removeAttribute("data-startkarte"); } laeuft = false; }
 }

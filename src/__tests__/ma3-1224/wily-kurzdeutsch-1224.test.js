@@ -19,7 +19,7 @@ const SAETZE = [
   ["brauch ne arbeitsbescheinigung fürs amt", "ma_anliegen"], ["neue handynummer 0151 0000000", "ma_daten"], ["bin umgezogen", "ma_daten"], ["hab ne neue iban", "ma_anliegen"],
   ["meine frau is notfallkontakt 0151 0000000", "ma_daten"], ["zimmer is kalt", "ma_unterkunft"], ["dusche geht nich", "ma_unterkunft"], ["brauch ein bett für montag bis mittwoch", "ma_nachricht"],
   ["kollege fehlt", "ma_kollege_fehlt"], ["udo is net da", "ma_kollege_fehlt"], ["wir sind nur zu zweit statt zu dritt", "ma_nachricht"], ["zaun is umgefallen", "ma_problem"],
-  ["strom weg auf baustelle", "ma_problem"], ["kunde meckert wegen lärm", "ma_problem"], ["hab mir in den daumen geschnitten", "ma_unfall"], ["udo is gestürzt", "ma_problem"],
+  ["strom weg auf baustelle", "ma_problem"], ["kunde meckert wegen lärm", "ma_problem"], ["hab mir in den daumen geschnitten", "112"], ["udo is gestürzt", "112"],
   ["sag eva sie soll den schlüssel mitbringen", "ma_kollege"], ["schreib udo ich bin gleich da", "ma_kollege"], ["sag dem chef bescheid dass ich später komm", "ma_nachricht"], ["ruf mich an", "ma_nachricht"],
   ["büro soll mich anrufen", "ma_nachricht"], ["tausch mit eva am donnerstag, hab termin", "ma_tausch"], ["eva übernimmt meine schicht morgen", "ma_tausch"], ["ok für montag", "ma_ja"],
   ["passt, bin dabei", "ma_ja"], ["nee montag kann ich nich", "ma_verf_nein"], ["bin fertig für heute", "ma_feierabend"], ["schicht zu ende", "ma_feierabend"],
@@ -57,7 +57,7 @@ const SAETZE = [
   ["zu glatt draußen", "ma_problem"], ["sag dem büro danke", "ma_nachricht"], ["sag büro ich ruf später an", "ma_nachricht"], ["frag das büro ob ich am freitag frei hab", "ma_frage"],
   ["frag eva wann sie losfährt", "ma_kollege"], ["schreib eva happy birthday", "ma_kollege"],
 ];
-it("jeder Satz findet seine Karte", () => { expect(SAETZE.map(([s]) => [s, lauf(s, w).ziel]).filter((x, i) => x[1] !== `g:${SAETZE[i][1]}`)).toEqual([]); }, 60000);
+it("jeder Satz findet seine Karte", () => { expect(SAETZE.map(([s]) => [s, lauf(s, w).ziel]).filter((x, i) => x[1] !== (SAETZE[i][1] === "112" ? "unterwegs" : `g:${SAETZE[i][1]}`)   /* 112 zuerst, dann der Knopf « Unfall melden » (notfall1225.js) */)).toEqual([]); }, 60000);
 it("die letzte Zahl gilt, der letzte Tag gilt", () => { expect(gesprochenGerade("vorschuss 200 ne 250 euro")).toBe("vorschuss 250 euro"); expect(gesprochenGerade("heute 7 bis 15, ne, 16 uhr")).toBe("heute 7 bis 16 uhr"); expect(gesprochenGerade("frei am montag, nein dienstag")).toBe("frei am dienstag"); expect(gesprochenGerade("brauch ne neue karte")).toBe("ich brauche eine neue karte"); });
 it("das Diktat nach dem Doppelpunkt bleibt, wie es ist", () => expect(gesprochenGerade("Schreib Eva: is heut net da")).toBe("Schreib Eva: is heut net da"));
 it("eine Stunde länger, zwei Überstunden", () => { expect(laengerMinuten("eine stunde länger")).toBe(60); expect(laengerMinuten("zwei überstunden gemacht")).toBe(120); expect(laengerMinuten("20 minuten länger")).toBe(20); expect(laengerMinuten("8 stunden gearbeitet")).toBeNull(); });

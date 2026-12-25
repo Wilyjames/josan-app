@@ -11,7 +11,7 @@
 //  de diffusion, et il reste réservé à Master / GF / TL.
 // ============================================================
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"; import { activeLocale } from "../../../i18n.js";
-import MitgliedPastille from "./MitgliedPastille.jsx";
+import { useChatDiktat } from "../diktat/useChatDiktat.js"; import { ChatDiktatKnopf, ChatDiktatZeile } from "../diktat/ChatDiktat.jsx"; import MitgliedPastille from "./MitgliedPastille.jsx";
 import { teamServer } from "../teamRechte.js";
 import { kanalWarten } from "../kanalWarten.js"; import { useWartende } from "../../../lib/wartelisteHook.js"; import WartendeBlasen from "./WartendeBlasen.jsx";   // MA-TELEFON 23.12 : sans réseau, le message attend
 import { alleKanalKopf, alleKanalZustand, alleKanalText, alleSendenSchritt, entwurfFuer, alleSeit, alleDeltaMischen } from "../alleKanal.js";
@@ -44,7 +44,7 @@ export default function AlleMitarbeiterKanal({ server = teamServer, tt = (s) => 
   const [laeuft, setLaeuft] = useState(false);
   const entwurfId = useRef(null);
   const [zitat, setZitat] = useState(null); const [gewaehlt, setGewaehlt] = useState(null); const [karte, setKarte] = useState(null);   // la réponse en cours ; la bulle touchée ; { id : citation }
-  const box = useRef(null); const eingabe = useRef(null);
+  const box = useRef(null); const eingabe = useRef(null); const dikt = useChatDiktat({ setText: setTxt, feld: () => eingabe.current, faden: "alle" });
   const z = alleKanalZustand(antwort, { nurLesen });
   // HOTFIX 10.11 (Proprietaire, capture MA : la liste dit « Josan Mitarbeiter » + photo, le fil ouvert « Alle Mitarbeiter » + mégaphone ;
   // l'auteur « ROIDEDIEU », tiré de l'e-mail) : l'en-tête lit le profil du groupe, les auteurs leur nom complet (team_namen_lesen).
@@ -195,11 +195,11 @@ export default function AlleMitarbeiterKanal({ server = teamServer, tt = (s) => 
       {!z.darfSchreiben ? <div className="mx-ro">{tt(nurLesen ? MA_ANSICHT_SPERRWORT : "Nur lesen")}</div> : (
         <>{zitat && <div className="mx-antw-band" data-anker="alle-zitat-band"><span className="mx-tx"><b>{tt("Antwort an")} {zitat.name}</b><small>{zitat.text}</small></span>
           <button type="button" className="mx-mini" aria-label={tt("Antwort abbrechen")} onClick={() => setZitat(null)}>{"✕"}</button></div>}
-        <div className="mx-comp mx-wa-comp">
+        <ChatDiktatZeile d={dikt} text={txt} /><div className="mx-comp mx-wa-comp">
           <WaEmoji onWahl={(x) => { setTxt((t) => t + x); if (eingabe.current) eingabe.current.focus(); }} />
           <input ref={eingabe} data-anker="alle-text" value={txt} onChange={(e) => setTxt(e.target.value)}
             onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); senden(); } }}
-            placeholder={tt("Nachricht an alle Mitarbeiter …")} aria-label={tt("Nachricht an alle Mitarbeiter …")} />
+            placeholder={tt("Nachricht an alle Mitarbeiter …")} aria-label={tt("Nachricht an alle Mitarbeiter …")} /><ChatDiktatKnopf d={dikt} zu={laeuft} />
           <button type="button" className="mx-sendb" data-anker="alle-senden" aria-label={tt("Senden")} disabled={laeuft || !txt.trim()} onClick={senden}><Ik d={P_SENDEN} /></button>
         </div></>)}
     </div>);
@@ -219,11 +219,11 @@ export default function AlleMitarbeiterKanal({ server = teamServer, tt = (s) => 
           </div>))}
         {karteGeb}
       </div>
-      <div className="chat-input">
+      <ChatDiktatZeile d={dikt} text={txt} /><div className="chat-input">
         <textarea ref={eingabe} className="inp chat-ta" rows={2} data-anker="alle-text" readOnly={!z.darfSchreiben} disabled={!z.darfSchreiben}
           placeholder={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : tt("Nachricht an alle Mitarbeiter …")} value={txt}
           onChange={(e) => setTxt(e.target.value)}
-          onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); senden(); } }} />
+          onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); senden(); } }} />{z.darfSchreiben ? <ChatDiktatKnopf d={dikt} klasse="btn-ghost sm" zu={laeuft} /> : null}
         <button className="btn-prim sendbtn" data-anker="alle-senden" disabled={!z.darfSchreiben || laeuft}
           title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={senden}>{tt("Senden")}</button>
       </div>

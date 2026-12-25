@@ -84,6 +84,7 @@ export function besser(s, welt, jetzt = new Date(), drole = null) {
  */
 export function deckung(saetze, b, { welt = null, jetzt = new Date(), kontext = null, leute = [], genannte = () => [], roh = null } = {}) {
   const worte = (saetze || []).map((x) => txt(x).replace(TACH, "$1tag")).filter(Boolean), s = worte.join(" . "), selbst = worte.at(-1) || ""; if (!s || !b || !b.auftrag) return null;
+  if (/^fg_/u.test(txt(b.buero && b.buero.id)) && (b.pruefungen || []).some((p) => p && p.art === "halt")) return null;   // A5 25.12 : diese Karte tut nichts und sagt selbst, was fehlt (« an dem Tag steht keine Fahrt »)
   const a = b.auftrag, titel = txt(b.titel || a.titel), Z = zeilenVon(b), ma = !(kontext && kontext.drole);
   const nein = (art, text, dazu = [], o = {}) => ({ art, text, wege: wege(selbst, { kontext, jetzt, dazu, ...o }) });
   if (/^oeffnen/u.test(txt(a.id)) && !Z.length) return b.buero || b.gruppe || OEFFNET.test(s) ? null : nein("leer", "Ich hätte nur einen Bereich geöffnet. Das hast du nicht verlangt.", besser(s, welt, jetzt, kontext && kontext.drole));
@@ -98,7 +99,7 @@ export function deckung(saetze, b, { welt = null, jetzt = new Date(), kontext = 
     return nein("frage", "Das klingt wie eine Frage. Die Karte hätte aber etwas eingetragen.", dazu);
   }
   const tat = [titel, wert(b, /^was$/iu)].filter(Boolean).join(", "); for (const [t, braucht] of DAZU) if (t.test(tat) && !braucht.test(s)) return nein("verb", `Gelesen habe ich „${wert(b, /^was$/iu) || titel}“, das hast du nicht gesagt.`, besser(s, welt, jetzt, kontext && kontext.drole));
-  if (WEG.test(s) && !relais && !WEG_KARTE.test(`${fest} ${wert(b, /^was$/iu)}`)) return nein("verb", `Du willst etwas wegnehmen, „${titel}“ würde etwas eintragen.`);
+  if (WEG.test(s) && !relais && !(/\bdoppelt/iu.test(K) && !/\blösch|\bstorn|\bschmei/iu.test(s)) && !WEG_KARTE.test(`${fest} ${wert(b, /^was$/iu)}`)) return nein("verb", `Du willst etwas wegnehmen, „${titel}“ würde etwas eintragen.`);
   if (ZU.test(s) && !relais && AUFMACHEN.test(titel) && !ZU_KARTE.test(`${titel} ${(a.schritte || []).map((x) => x && x.text).join(" ")}`)) return nein("verb", `Du willst etwas schließen, „${titel}“ würde etwas Neues eintragen.`, /mangel|abweichung/iu.test(s) ? [{ text: "Offene Abweichungen zeigen", frage: "Welche Abweichungen sind offen?" }] : []);
   if (SPERR.test(s) && !relais && !SPERR_KARTE.test(K)) return nein("verb", `Du sagst „sperren“, gelesen habe ich „${titel}“.`);
 
@@ -119,6 +120,10 @@ export function deckung(saetze, b, { welt = null, jetzt = new Date(), kontext = 
   if (/ohne frist/iu.test(wert(b, /^bis$/iu))) { const t = new RegExp(`(?:^|[\\s,(])(?:am\\s+|bis\\s+(?:zum\\s+)?)?(${TAGWORT})(?=$|[\\s,.!?)])`, "iu").exec(datumZahlen(s)), iso = t ? tagLesen(t[1], jetzt) : null; if (iso) { const rest = txt(datumZahlen(text).replace(t[1], "")).replace(/^[\s,.]+|[\s,.]+$/gu, "").replace(/\s*,\s*,\s*/gu, ", "), an = EIGEN[kontext && kontext.drole] || null; return { ...nein("tag", `Den ${anzeigeTag(iso)} hast du genannt, die Aufgabe hätte keine Frist.`), ...(an && rest ? { wege: [{ text: `Mit Frist ${anzeigeTag(iso)}`, frage: `Weise ${an} eine Aufgabe zu: ${rest}, bis ${anzeigeTag(iso)}` }] } : {}) }; } }
 
   if (/^urlaub-beantragen/u.test(txt(a.id)) && !Z.length && !ma) { const l = besser(s, welt, jetzt, kontext && kontext.drole)[0], m = l && /vom (.+)$/u.exec(l.frage); if (m) return nein("tag", "Die Karte öffnet nur die Seite der Anträge. Deine Tage stünden dort nicht.", [{ text: `An die Verwaltung: ${l.text}`, frage: `Weise der Verwaltung eine Aufgabe zu: Urlaub für mich eintragen ${dauer(m[1])}, bis ${anzeigeTag(berlinTagPlus(berlinTag(jetzt), 2))}` }]); }
+  if (!ma && !Z.length && /^(?:urlaub-beantragen|krank-melden|material-anfragen)$/u.test(txt(a.id))) {   // MA-3 25.12 : ces formulaires vivent dans l'app du Mitarbeiter ; au bureau le « Ja » disait « durchgeführt » et rien ne s'ouvrait
+    const an = /^material/u.test(txt(a.id)) ? "Materialwirtschaft" : kontext && kontext.drole === "verwaltung" ? "Geschäftsführung" : "Verwaltung", was = /^krank/u.test(txt(a.id)) ? "Ich bin krank. Könnt ihr es eintragen?" : `${selbst.replace(/[\s.!]+$/u, "").replace(/^\p{Ll}/u, (c) => c.toUpperCase())}. Könnt ihr euch bei mir melden?`;
+    return nein("leer", /^urlaub/u.test(txt(a.id)) ? "Mir fehlen deine Tage. Schreib zum Beispiel: Ich möchte Urlaub vom 11.1. bis 15.1." : "Das Formular gibt es in deinem Profil nicht. Ich kann die Abteilung fragen.", [{ text: `Die ${an} fragen`, frage: `Frag die ${an}: ${was}` }]);
+  }
   const an = wert(b, /^(?:an|kommt an|an \(\d+\))$/iu) || (/büro/iu.test(titel) ? "Büro" : ""), ziele = (a.schritte || []).filter((x) => x && x.args && /^ma:/u.test(txt(x.args.an))).length;
   if (/^(?:nachricht|erinner)/iu.test(titel) || (ma && /büro|disposition/iu.test(an))) {
     if (/\b(?:an\s+alle|allen|alle\s+(?:fahrer|leute|mitarbeiter|kollegen))\b/iu.test(selbst) && ziele < 2 && !/\bbüro\b|\(\d+\)|,/iu.test(an) && !Z.some((z) => /\(\d+\)/u.test(txt(z[0])))) return nein("empfaenger", `Du meinst alle, die Nachricht ginge nur an ${an || "eine Person"}.`, text ? [{ text: "An alle Mitarbeiter", frage: allen((/\bdass\s+.+$/iu.exec(selbst) || [text])[0]) }] : []);

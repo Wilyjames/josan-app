@@ -45,7 +45,7 @@ export function kastenZiel(w, { kaesten, andereWochen = 0 }, { heute, uhrJetzt =
 }
 
 /** La personne change le but à la main : il quitte le dossier et devient un but ordinaire ; les postes montrés viennent en plus de qui est déjà là, comme avant le changement. */
-export const vomDossierGeloest = (z, k) => { if (!z || !z.kaesten || !k) return z; const frei = { ...z }; delete frei.kaesten; delete frei.andereWochen; return { ...frei, baustelle: k.baustelle, von: k.schicht.von, bis: k.schicht.bis, tage: k.tage.map((t) => t.index), posten: k.team, zusaetzlich: true }; };
+export const vomDossierGeloest = (z, k) => { if (!z || !z.kaesten || !k) return z; const frei = { ...z }; delete frei.kaesten; delete frei.andereWochen; delete frei.schluessel; return { ...frei, baustelle: k.baustelle, von: k.schicht.von, bis: k.schicht.bis, tage: k.tage.map((t) => t.index), posten: k.team, zusaetzlich: true }; };
 
 /** Après le oui : la preuve, chose par chose. `woche` : la semaine d'avant le oui, celle que la carte a montrée. */
 export function beweisNach(d, woche, ergebnis, am) {

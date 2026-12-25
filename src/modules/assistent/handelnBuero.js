@@ -6,7 +6,7 @@
 //  Pas lu n'est pas « rien » : c'est dit, et rien ne part. L'échelle d'autonomie reste devant : sous sa Stufe, Josan prépare seulement.
 //  Le plan : Josan passe la phrase au Planungsassistent (planenSmart), qui calcule, montre et demande le oui ; pas de second moteur ici.
 // ============================================================
-import { gehoertIhm } from "./voll1224/gestenSperre1225.js"; import { ausNebensatz } from "./ausNebensatz1225.js"; import { ersatzFragen } from "./voll1224/planWorte.js";
+import { einmalLesen } from "./fehltKnopf1225.js"; import { gehoertIhm } from "./voll1224/gestenSperre1225.js"; import { ausNebensatz } from "./ausNebensatz1225.js"; import { ersatzFragen } from "./voll1224/planWorte.js";
 import { dasMerken, dasBekannt } from "../../lib/assistent/dasBezug1224.js";
 import { kontoHandelnAn } from "./handelnKonto.js";
 import { personenImSatz, wocheFinden } from "./handelnEmpfaenger.js";
@@ -186,7 +186,7 @@ async function rueckgabeLesen(o) {
 async function besatzungLesen(o) {
   const q = o.welt && o.welt.wissen ? o.welt.wissen.r_fahrgemeinschaften : null; if (!Array.isArray(q)) return { halt: "Die Fahrgemeinschaften sind nicht gelesen. Es wird nichts gesendet." };
   const d = /^(.*?),?\s+(dass\s+.+)$/iu.exec(o.satz), i = o.satz.search(/:\s/u);   // A5 24.12 : « Schreib den Mitfahrern, dass es morgen um fünf losgeht » : le texte est dit, il part tel quel
-  const kopf = i > 0 ? o.satz.slice(0, i) : d ? `${d[1]} ${(/\b(?:heute|morgen|übermorgen|am\s+\p{Lu}\p{L}+|am\s+\d{1,2}\.\d{1,2}\.)/iu.exec(d[2]) || [""])[0]}` : o.satz; const roh = i > 0 ? txt(o.satz.slice(i + 1)) : d ? ausNebensatz(d[2]) : ""; const eigen = roh ? roh.charAt(0).toUpperCase() + roh.slice(1) : ""; const p = periodeLesen(kopf, o.jetzt); const heute = berlinTag(o.jetzt);
+  const kopf = i > 0 ? o.satz.slice(0, i) : d ? `${d[1]} ${(/\b(?:(?:heute|morgen|übermorgen)(?!\p{L})|am\s+\p{Lu}\p{L}+|am\s+\d{1,2}\.\d{1,2}\.)/iu.exec(d[2]) || [""])[0]}` : o.satz; const roh = i > 0 ? txt(o.satz.slice(i + 1)) : d ? ausNebensatz(d[2]) : ""; const eigen = roh ? roh.charAt(0).toUpperCase() + roh.slice(1) : ""; const p = periodeLesen(kopf, o.jetzt); const heute = berlinTag(o.jetzt);
   const { personen, mehrdeutig } = personenImSatz(kopf, maVon(o.welt)); if (mehrdeutig.length) return { halt: homonym(mehrdeutig) };
   const leute = (f) => [f.fahrer, ...(f.mitfahrer || [])].filter((x) => x && txt(x.name)); const tag = (f) => txt(f.datum).slice(0, 10);
   const l = q.filter((f) => f && !f.deletedAt && ["Bestätigt", "Problem", "Änderung erforderlich"].includes(f.status || "Bestätigt") && tag(f) >= heute && (!p || (tag(f) >= p.von && tag(f) <= p.bis)) && (personen.length ? personen.every((x) => leute(f).some((y) => klein(y.name) === klein(x.name))) : txt(f.baustelle) && klein(kopf).includes(klein(f.baustelle)))).sort((a, b) => tag(a).localeCompare(tag(b)));
@@ -269,7 +269,7 @@ const EMPFAENGER = new Set(["ist", "beleg", "ln", "rueckgabe"]);
 const ohneSchlusspunkt = (s) => (/:\s/u.test(s) || /\d\.\s*$/u.test(s) ? s : s.replace(/[\s.!]+$/u, ""));
 /** Première passe, synchrone. `null` : une autre phrase, ou AUS. */
 export function bueroBefehl(roh, { welt = null, kontext = null, jetzt = new Date() } = {}) {
-  if (!kontoHandelnAn() || !kontext) return null; if (!kontext.drole) { if (!welt || !welt.ma) return null; const m = maSatzAufDeutsch(roh), sm = datumZahlen(m || roh); return maBefehl(sm, { welt }, { STUFE, VERLAUF }) || bueroFuerMa(sm); }   // l'app du Mitarbeiter : ses gestes à lui, pour lui
+  if (!kontoHandelnAn() || !kontext || /^\s*⇢/u.test(String(roh || ""))) return null; if (!kontext.drole) { if (!welt || !welt.ma) return null; const m = maSatzAufDeutsch(roh), sm = datumZahlen(m || roh); return maBefehl(sm, { welt }, { STUFE, VERLAUF }) || bueroFuerMa(sm); }   // l'app du Mitarbeiter : ses gestes à lui, pour lui
   const d = satzAufDeutsch(roh, { namen: maVon(welt).map((m) => m && m.name), orte: orteIm(welt) });   // fr, en, tr, pl, ro : la même phrase en allemand, puis les mêmes règles
   const satz = ohneSchlusspunkt(datumZahlen(d ? d.satz : roh)); if (ICH.test(satz)) return null; const was = planWas(satz) || (bedarfSatz(satz, welt) ? "Baustelle planen" : null); const menue = (() => { try { return ansichtenVon(kontext.drole) || []; } catch { return []; } })();
   const hand = was || (menue.includes("plan") && darf(["plan"], kontext)) ? null : planHand(satz, welt);   // S1 24.12 : « Plane Max … », « Tausche … » demandaient d'abord des détails à qui n'écrit pas le plan
@@ -328,6 +328,9 @@ const STANDARD_LESEN = Object.freeze({ ...LESEN_MEHR, ...LESEN_DRITTE, ...HAUS_L
   ist: () => stand("state:ist"), anwesen: () => stand("state:anwesen", {}), durchfuehrung: () => stand("state:durchfuehrung", {}), ln: () => stand("state:ln"),
   todos: async (drole) => { const { koordinationRepository } = await import("../koordination/repository.js"); const s = await koordinationRepository.uebersicht({ drole }); return s && !s.leseFehler && Array.isArray(s.todos) ? s.todos : null; },
 });
+
+/** S5 25.12 (fehltKnopf1225.js) : les mêmes sources, chacune lue une seule fois pour toutes les valeurs à essayer. */
+export const quellenEinmal = () => einmalLesen(STANDARD_LESEN);
 
 // ---- les portes ---------------------------------------------------------------
 /** AUS : `tueren` lui-même. Chaque porte est l'écriture que l'écran du module fait déjà. */

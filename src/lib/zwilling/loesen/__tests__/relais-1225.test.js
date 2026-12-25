@@ -1,7 +1,7 @@
 // V7 : das Dossier wandert zwischen den Diensten und kommt mit seiner Antwort zurück (relais.js, u-relais-tueren.js).
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { dossierSetzen } from "../beweis-lauf.js";
-import { relaisFeld, relaisStand, relaisSatz, relaisVon, sachenVon, schonMit, loestWirklich, dossierMitRelais, relaisLesen, RELAIS_REF } from "../relais.js";
+import { relaisFeld, relaisStand, relaisSatz, relaisVon, sachenVon, schonMit, loestWirklich, LOEST, LOEST_KNOPF, dossierMitRelais, relaisLesen, RELAIS_REF } from "../relais.js";
 import { relaisTueren } from "../u-relais-tueren.js";
 import { meldungLesen, meldungVergessen } from "../meldung.js";
 import { alleLoesungen, knoepfeFuer } from "../register.js";
@@ -35,6 +35,10 @@ describe("V7 · der Faden", () => {
     expect(dossierMitRelais({ dinge: [{ id: "anfrage:a1" }] }, l).liegtBei).toEqual({ dienst: "kraftstoff", seit: "2026-12-25T09:20:00Z" }); expect(dossierMitRelais({ dinge: [{ id: "anfrage:a1" }] }, je).liegtBei).toBe(null);
   });
   it("jede Tür der Liste gibt es, bitten löst nicht", () => { const p = new Set([...Object.keys(ALLE_TUEREN)]); for (const n of ["rsBelegFreigeben", "vwAntragGenehmigen", "ukMietende", "wfBettBuchen", "ersatzEinsetzen", "nwNachtrag"]) { expect(loestWirklich(n), n).toBe(true); expect(p.has(n), n).toBe(true); } for (const n of ["belegErinnern", "aufgabeGeben", "vorgangErledigt", "mnFrist", "rsBelegFrage", "lohnNaechsterSchritt"]) expect(loestWirklich(n), n).toBe(false); });
+  it("keine Tür und kein Knopf der Liste ist verschrieben ; bei mehreren Schritten entscheidet der Knopf", () => {
+    expect([...LOEST].filter((n) => !(n in ALLE_TUEREN))).toEqual([]); const ids = new Set(alleLoesungen().map((l) => l.id)); expect([...LOEST_KNOPF].filter((n) => !ids.has(n))).toEqual([]);
+    expect(loestWirklich("qualitaetTun", "nk-massnahme")).toBe(true); expect(loestWirklich("qualitaetTun", "nk-stellungnahme")).toBe(false); expect(loestWirklich("wfWohntNoch", "aufenthalt-ja")).toBe(true); expect(loestWirklich("btProblemNehmen", "haus-uk-problem-nehmen")).toBe(false);
+  });
 });
 
 describe("V7 · beim Dienst", () => {
@@ -61,10 +65,20 @@ describe("V7 · beim Dienst", () => {
     const r = await ausfuehren({ ursache: "beleg", loesung: "aufgabe-beleg", dinge: [{ id: "anfrage:a1", name: "Beleg A" }], wer: CHEF }); if (r.ok) expect(sachenVon(gesehen).map((x) => x.id)).toEqual(["anfrage:a1"]); else expect(r.text).toBeTruthy(); expect(r.ok).toBe(true); expect(los).toEqual([]);
   });
 });
+describe("V7 · ein Rest bleibt, und wer nicht weiterkommt, sagt es", () => {
+  it("löst der Druck nur einen Teil, bleibt die Aufgabe offen", async () => {
+    for (const rest of [false, true]) { const d = { id: "bett:u1:Bett 1", name: "Bett 1" }, zu = []; tuerenSetzen({ wfWohntNoch: async ({ dinge }) => ({ getan: dinge, nicht: [], ...(rest ? { rest: true, hinweis: "Noch 9 Personen." } : {}) }), relaisSchliessen: async (a) => { zu.push(a.geloest.map((x) => x.id)); return null; } });
+      const r = await ausfuehren({ ursache: "aufenthalt", loesung: "aufenthalt-ja", dinge: [d], wer: { ...CHEF, drole: "chefin" } }); expect(r.ok, r.text).toBe(true); expect(zu).toEqual(rest ? [] : [["bett:u1:Bett 1"]]); }
+  });
+  it("die Glocke nennt die Abteilung beim Namen ; blockiert hat ihre eigene, mit dem Grund", async () => {
+    const { aufgabeRueckmeldungNotif: G } = await import("../../../../modules/notifications/ereignisse.js"), a = { aufgabeId: "t1", titel: "Führerschein", rolle: "qm" }, fertig = G("chefin", a), halt = G("chefin", { ...a, blockiert: "Der Schein kommt im Januar" });
+    expect(fertig.text).not.toMatch(/Abteilung|\(qm\)/u); expect(fertig.id).toBe("aufgabe:t1:rueckmeldung"); expect(halt).toMatchObject({ id: "aufgabe:t1:blockiert", titel: "Eine Aufgabe geht nicht weiter", an: "dispo:chefin" }); expect(halt.text).toMatch(/^„Führerschein“ geht nicht weiter \(.+\)\. Grund: Der Schein kommt im Januar$/u);
+  });
+});
 describe("V7 · Meine Aufgaben", () => {
   it("die Frist und wer sie gegeben hat stehen in Worten da, nie die Adresse des Fadens", async () => {
     const { createElement } = await import("react"), { renderToStaticMarkup } = await import("react-dom/server"), { default: Panel } = await import("../../../../modules/todo/components/AufgabePanel.jsx");
-    const h = renderToStaticMarkup(createElement(Panel, { todos: [todo({ titel: "TÜV-Termin machen", deadline: "2026-12-26", gesetztVon: "chefin" })], profil: "kraftstoff", gewaehltId: "t1", now: JETZT })); expect(h).toMatch(/26\.12\./u); expect(h).toContain("Geschäftsführ"); expect(h).not.toContain("anfrage:a1"); expect(h).not.toContain("<dd>chefin");
+    const h = renderToStaticMarkup(createElement(Panel, { todos: [todo({ titel: "TÜV-Termin machen", deadline: "2026-12-26", gesetztVon: "chefin" })], profil: "kraftstoff", gewaehltId: "t1", now: JETZT })); expect(h).toMatch(/26\.12\./u); expect(h).toContain("Geschäftsführ"); expect(h).not.toContain("anfrage:a1"); expect(h).not.toContain("<dd>chefin"); expect(h).not.toContain("zu ergänzen");
   });
   it("beim Dienst steht nicht noch einmal « Aufgabe geben »", async () => {
     const d = { id: "aufgabe:t1", name: "TÜV" }, t = todo({ besitzerRolle: "fuhrpark", ...feld([{ u: "termin", id: "fahrzeug:f1", name: "XX", grund: "TÜV läuft ab" }]) }); await meldungLesen("termin", [d], { H: { aufgaben: async () => [t] }, wer: { ...KRAFT, drole: "fuhrpark" } });

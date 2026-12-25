@@ -70,6 +70,7 @@ describe("un appui, relu dans la base en mémoire", () => {
   it("Schritt erledigt : la porte des Abläufe juge ; un pas disparu ou d'un autre reste, avec sa raison ; pas de faux « Rückgängig »", async () => {
     const F = { ...WER, drole: "fuhrpark" }; A.liste.mockResolvedValue({ ketten: [{ kette: { id: "k:1" }, lage: [{ nr: 1, stand: "offen", aufgabe: { id: "t1" } }, { nr: 2, stand: "offen", aufgabe: { id: "t2" } }] }] });
     const w = A.weitergeben.mockImplementation(async ({ aufgabeId }) => (aufgabeId === "t2" ? { erledigt: "t2", weitergegeben: "t3" } : { refus: { text: "Dieser Schritt ist nicht deine Aufgabe." } })), d = ["k:1:2", "k:1:1", "k:9:1"].map((x) => ({ id: `ablauf:${x}`, name: "TÜV", dran: "Fuhrpark" }));
+    const { TUEREN: TM } = await import("../u-meldungen-tueren.js"), alleIds = d.map((x) => x.id); expect(await TM.schrittKann({ dinge: alleIds }, F)).toEqual(["ablauf:k:1:2", "ablauf:k:1:1"]);   // le pas disparu ne montre plus le bouton ; pas lu : on ne sait pas
     expect(await tu("ablauf", "ablauf-erledigen", d, "", F)).toMatchObject({ getan: ["ablauf:k:1:2"], nicht: [["ablauf:k:1:1", "Dieser Schritt ist nicht deine Aufgabe."], ["ablauf:k:9:1", "Diesen Schritt gibt es nicht mehr."]], text: "1 Schritt erledigt und weitergegeben, 11:00", zurueck: null }); expect(w).toHaveBeenCalledTimes(2);
     expect((await tu("ablauf", "ablauf-erledigen", d)).ok).toBe(false); expect(w).toHaveBeenCalledTimes(2);
   });

@@ -230,6 +230,11 @@ export async function innenW3Quellen1222(domaene, quellen, { rechte = null, prof
   if (Array.isArray(quellen.weeks)) { const p = await c.plan().catch(() => null); if (p && Array.isArray(p.schichten)) neu.schichten = p.schichten; }
   if (namen.includes("meldungen") && tag) { const F = await import("../../../lib/feiertageLand.js").catch(() => null), j = +tag.slice(0, 4); if (F) neu.feiertage = [j - 1, j, j + 1].flatMap((x) => F.feiertageLand(x, "RP")); }
   if (namen.includes("meldungen") && an(SIGNAL_FRISTEN_SCHALTER) === true) { const l = await import("../../zwillingRegler/leitstand/fristenWirken.js").then((F) => F.fristenGelesen()).catch(() => null); if (Array.isArray(l)) neu.signalFristen = l; }   // les délais que l'Administrator a posés ; non lus : le standard
+  // Z1 25.12 : die Glocke « Neuer Antrag » bleibt manchmal, wenn der Antrag entschieden oder zurückgenommen ist ; die Stadt zählte sie (8 statt 7). Welche Anträge noch warten, sagen ihre eigenen Listen ; eine nicht gelesen : keine Glocke wird weggelassen
+  if (Array.isArray(neu.meldungen || out.meldungen) && (neu.meldungen || out.meldungen).some((m) => m && m.typ === "antrag_neu") && darfInnen(rechte, ["antr"])) {
+    const [W, a, s] = await Promise.all([import("../../../lib/antraegeWarten1225.js"), ...["state:antraege", "state:sonstige_antraege"].map((x) => Promise.resolve().then(() => L.schluessel(x)).catch(() => null))]);
+    if (Array.isArray(a) && s && Array.isArray(s.antraege)) neu.antraegeWarten = W.offeneKennungen(a, s.antraege);
+  }
   if (domaene === "signale" && neu.meldungen && an(EIN_NAME_SCHALTER) === true) { const l = await Promise.resolve().then(() => L.selbstErledigt(jetzt)).catch(() => null); if (Array.isArray(l)) neu.selbstErledigt = l.filter((m) => berlinTag(m.zurueckgezogen_am) === berlinTag(new Date(jetzt))); }
   // le serveur donne la Verwaltung « en partie » : sans ses coûts, la liste est plus courte que la vraie, et la carte le dit (C2-ANSCHLUSS-MITTEL)
   if (Array.isArray(neu.kostenOffen) && ["teil", "zu"].includes(sichtWort(quellen, "state:verwaltung")) && feldZu(quellen, "state:verwaltung", await Promise.resolve().then(() => L.schluessel("state:verwaltung")).catch(() => null), "kostenPositionen")) neu.kostenTeil = true;
