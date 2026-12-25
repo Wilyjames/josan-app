@@ -20,7 +20,7 @@ export const haltText = (b) => (ohneAuftrag(b) ? b.fehlt.map(fehltWort).join(" "
 const kernVon = (t) => txt(t).split(/\bZum Beispiel\b|\bz\. B\./u)[0];
 const ART = [
   ["uhrzeit", /\bvon wann bis wann hast du\b|\bdeine zeit\b/iu], ["mitWem", /\bmit wem\b/iu],
-  ["tagVorbei", /\bwelcher tag ist falsch\b/iu], ["tag", /\ban welchem tag\b|\bwelche[rnm]? tag\b|\bbraucht\b[^.]*\b(?:einen|den) tag\b|\bab wann\b|\bden beginn\b|\bseit wann\b|\bes fehlt (?:ein|der) tag\b/iu], ["woche", /\bin welcher woche\b|\bbraucht\b[^.]*\bdie woche\b/iu], ["kunde", /\bbraucht\b[^.]*\bden kunden\b/iu],
+  ["tagVorbei", /\bwelcher tag ist falsch\b/iu], ["tag", /\ban welchem tag\b|\bwelche[rnm]? tag\b|\bbraucht\b[^.]*\b(?:einen|den) tag\b|\bab wann\b|\bden beginn\b|\bseit wann\b|\bes fehlt (?:ein|der) tag\b/iu], ["woche", /\bin welcher woche\b|\bwelche woche\b|\bbraucht\b[^.]*\bdie woche\b/iu], ["kunde", /\bbraucht\b[^.]*\bden kunden\b/iu],
   ["zeitraum", /\bvon wann bis wann\b|\bwelcher zeitraum\b|\bbraucht\b[^.]*\bden zeitraum\b|\bbraucht\b[^.]*\bdie (?:tage|nächte)\b/iu],
   ["betrag", /\bwie viel brauchst du\b|\bwelcher betrag\b/iu], ["monat", /\bwelcher monat\b|\bbraucht\b[^.]*\bden (?:ersten )?monat\b/iu],
   ["person", /\bfür wen\b|\bwer fehlt\b|\bwen soll\b|\bbraucht\b[^.]*\b(?:die|eine|genau eine) person(?:en)?\b|\bes fehlt ein name\b|\bempfänger unbekannt\b|\bnenn\b[^.]*\bperson\b/iu],
@@ -65,6 +65,7 @@ export function kandidaten(art, satz, b, { welt = null, jetzt = new Date() } = {
   if (art === "tagVorbei") return [["Heute", heute], ["Gestern", berlinTagPlus(heute, -1)], ...[2, 3, 4].map((n) => { const t = berlinTagPlus(heute, -n); return [`${WOCHENTAG[wt(t)]}, ${anzeigeTag(t).replace(/\.\d{4}$/u, ".")}`, t]; })].map(([t, iso]) => [t, [ein(`am ${datum(iso)}`), satz.replace(/\bstunden\b/iu, (x) => `${x} vom ${datum(iso)}`)]]);
   if (art === "zeitraum") return [...(/krank/iu.test(satz) ? krankTage(heute) : []), ...wochenVon(satz, heute)].map(([t, w]) => [t, [ein(w), satz.replace(new RegExp(`\\s+(?:im\\s+|in\\s+)?(?:${MONATE.join("|")})(?![\\p{L}])`, "iu"), "") + ` ${w}`]]);
   if (art === "betrag") return [100, 200, 300, 500].map((n) => [`${euroGesagt(n, true)}`, [ein(`von ${euroGesagt(n)}`), ein(`${euroGesagt(n)}`)]]);
+  if (art === "woche") return liste.some((x) => /^KW \d/u.test(x)) ? liste.filter((x) => /^KW \d/u.test(x)).map((x) => [x, [ein(`in ${x}`), ein(x)]]) : [0, -7, 7].map((n) => `KW ${isoWeek(new Date(`${berlinTagPlus(heute, n)}T12:00:00Z`))}`).map((x, i) => [`${["Diese Woche", "Letzte Woche", "Nächste Woche"][i]}, ${x}`, [ein(x), ein(`in ${x}`), ein(`für ${x}`)]]);
   if (art === "monat") { const l = [0, -1, 1].map((n) => { const d = new Date(Date.UTC(+heute.slice(0, 4), +heute.slice(5, 7) - 1 + n, 1)); return `${MONATE[d.getUTCMonth()]} ${d.getUTCFullYear()}`; }); return l.map((x) => [x, [ein(`für ${x}`), ein(`im ${x}`), ein(`ab ${x}`)]]); }
   if (art === "uhrzeit") {
     const s = zeilenVon(b).filter(([k]) => k === "Schicht").map(([, w]) => txt(w))[0] || "", d = /\b\d{2}\.\d{2}\.\d{4}\b/u.exec(s), u = /(\d{2}):(\d{2})(?:\s*[–-]\s*(\d{2}:\d{2}))?/u.exec(s); if (!d || !u) return [];
@@ -77,7 +78,6 @@ export function kandidaten(art, satz, b, { welt = null, jetzt = new Date() } = {
   if (art === "ort") return [...new Set([...liste, ...namen(W.baustellen)])].map((x) => [x, [ein(`in ${x}`), ein(`nach ${x}`), ein(`für ${x}`), ein(`auf ${x}`)]]);
   if (art === "fahrzeug") return [...new Set([...((((welt || {}).data || {}).fuhrpark || {}).fahrzeuge || []).map((f) => txt(f && f.kennzeichen)).filter(Boolean), ...liste.map((x) => (/\b[A-ZÄÖÜ]{1,3}-[A-Z]{1,2} ?\d{1,4}\b/u.exec(x) || [""])[0]).filter(Boolean)])].map((x) => [x, [ein(`für ${x}`), ein(x)]]);
   if (art === "kunde") return [...new Set([...liste, ...namen(W.kunden)])].map((x) => [x, [ein(`für ${x}`), ein(`vom Kunden ${x}`)]]);
-  if (art === "woche") { const m = berlinTagPlus(heute, 1 - (wt(heute) || 7)); return liste.some((x) => /^KW \d/u.test(x)) ? liste.filter((x) => /^KW \d/u.test(x)).map((x) => [x, [ein(`in ${x}`), ein(x)]]) : [["Diese Woche", 0], ["Letzte Woche", -7], ["Nächste Woche", 7]].map(([t, n]) => { const kw = `KW ${isoWeek(berlinTagPlus(m, n + 3))}`; return [`${t}, ${kw}`, [ein(`in ${kw}`), ein(`der ${kw}`), ein(kw)]]; }); }
   if (art === "abteilung") return ["Einsatzleitung", "Verwaltung", "Lohnbuchhaltung", "Koordination"].map((x) => [x, [ein(`der ${x}`), ein(`für die ${x}`)]]);
   return liste.map((x) => [x, /:\s/u.test(x) ? [...ding(x), ...anPlatz(art, satz, x.split(/:\s/u)[0]), ein(`zu ${x.split(/:\s/u)[0]}`)] : ding(x)]);
 }
@@ -128,6 +128,30 @@ export async function angabeSatz(q, befehl, satz, { lies } = {}) {
     const p = (fertig ? 10 : 0) + 3 * Math.max(0, plus) + 2 * teil; if (p > wert) { wert = p; best = f; } if (fertig && teil === 1) break;
   }
   return best;
+}
+/** Sieht das wie ein Wert aus (« KW 52 », « Musterstadt », « am Freitag », « 300 Euro »), nicht wie eine Frage oder ein neuer Auftrag? */
+export const istWert = (q) => { const s = txt(q).replace(/[.!\s]+$/u, ""); return !!s && s.split(/\s+/u).length < 7 && !/\?|^⇢/u.test(s) && !/^(?:ja|nein|nee|nö|ok|okay|doch|stopp?|abbrechen|danke|mach|und|wer|wen|wem|was|wie|wo|wohin|wann|warum|wieso|welche[rsnm]?|zeig|öffne)(?![\p{L}])/iu.test(s); };
+const FORM = { woche: ["", "in ", "für "], tag: ["", "am ", "ab "], tagVorbei: ["am ", "vom ", ""], zeitraum: ["", "vom "], ort: ["in ", "nach ", "für ", "auf ", ""], person: ["", "für ", "von "], mitWem: ["mit ", ""], betrag: ["von ", ""], monat: ["für ", "im ", ""], grund: [": "], uhrzeit: ["von ", ""], liste: ["", "in ", "für ", "von ", ": "] };
+/** Die Karte hat gefragt, die Person tippt nur den Wert : → der ganze Satz mit dem Wert, wenn die Karte damit weiterkommt ; sonst null (dann wird der Text wie immer gelesen). */
+export async function wertAufKarte(befehl, satz, wert, { lies, welt = null } = {}) {
+  if (befehl && !befehl.blockiert) return wertAufFertige(befehl, satz, wert, { lies, welt });
+  if (!befehl || !befehl.blockiert || befehl.antwort || (befehl.buero && befehl.buero.fremd) || typeof lies !== "function" || !istWert(wert)) return null;
+  const w = txt(wert).replace(/[.!\s]+$/u, ""), k = klein(w), knopf = (befehl.wahl || []).filter((x) => klein(x.text) === k || (k.length > 3 && klein(x.text).startsWith(k))); if (knopf.length === 1) return knopf[0].frage;
+  const h = haltText(befehl), art = fehlArt(h) || "liste", ort = ((woerterDerWelt(welt) || {}).baustellen || []).map((x) => txt(x && x.name !== undefined ? x.name : x)).filter((x) => k.length > 3 && klein(x).startsWith(k)), voll = ort.length === 1 ? ort[0] : w;
+  const vor = /^(?:am|ab|vom|von|in|im|nach|für|auf|mit|bis|heute|morgen|gestern|übermorgen)(?![\p{L}])/iu.test(voll) ? ["", ": "] : [...new Set([...FORM[art], ...FORM.liste])]; let halb = null;
+  for (const v of vor) { const s = (v === ": " ? `${txt(satz).replace(/[\s.!?:]+$/u, "")}: ${voll}` : hinein(satz, `${v}${voll}`)); let r; try { const neu = await lies(s); r = weiter(befehl, neu, art); if (!r && neu && !neu.antwort && txt(neu.titel) === txt(befehl.titel) && wissen(neu) > wissen(befehl)) r = 1; } catch { r = 0; } if (r === 2) return s; if (r === 1 && !halb) halb = s; }
+  return halb;
+}
+const TAGWERT = "(?:heute|morgen|übermorgen|gestern|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|\\d{1,2}\\.\\d{1,2}\\.(?:\\d{2,4})?)", REIN = new RegExp(`^(?:(?:in |für |die )*(?:kw|kalenderwoche) ?\\d{1,2}|(?:am |ab |bis |für |erst )*${TAGWERT}|(?:um |ab )?\\d{1,2}(?::\\d{2}| uhr(?: \\d{2})?)|\\d+(?:[.,]\\d+)? ?(?:€|euro|stück))$`, "iu");
+/** Die Karte ist fertig und wartet auf das Ja ; die Person sagt noch « KW 52 » oder « am Dienstag » : das meint diese Karte, nie eine ältere Frage. Steht es schon darauf, kommt dieselbe Karte wieder. */
+async function wertAufFertige(befehl, satz, wert, { lies, welt }) {
+  const w = txt(wert).replace(/[.!\s]+$/u, ""), k = klein(w), orte = ((woerterDerWelt(welt) || {}).baustellen || []).map((x) => klein(x && x.name !== undefined ? x.name : x)), ort = k.length > 3 && orte.filter((n) => n === k || n.startsWith(`${k} `)).length === 1; if (befehl.antwort || (befehl.buero && befehl.buero.fremd) || typeof lies !== "function" || !(REIN.test(w) || ort)) return null;
+  const bild = (b) => klein(JSON.stringify(zeilenVon(b))), gut = (b) => !!b && !b.antwort && !b.blockiert && txt(b.titel) === txt(befehl.titel), nr = /kw|kalenderwoche/iu.test(w) ? Number(/\d{1,2}/.exec(w)[0]) : 0, lesen = async (s) => { try { return await lies(s); } catch { return null; } }; if (!nr && bild(befehl).includes(k)) return satz;
+  for (const v of /^(?:am|ab|in|für|bis|um|heute|morgen|gestern|übermorgen)(?![\p{L}])/iu.test(w) ? [""] : nr || ort ? ["in ", "für ", ""] : ["", "am "]) {
+    const s = hinein(satz, `${v}${w}`), neu = await lesen(s); if (!gut(neu)) continue; if (bild(neu) !== bild(befehl)) return s;
+    if (nr) { const andere = await lesen(hinein(satz, `${v}KW ${nr > 1 ? nr - 1 : nr + 1}`)); if (gut(andere) && bild(andere) !== bild(befehl)) return s; }   // die Karte liest die Woche und zeigt sie schon
+  }
+  return null;
 }
 /** Dieselbe Quelle für alle Proben nur einmal lesen. */
 export function einmalLesen(quellen) { const m = new Map(); return Object.fromEntries(Object.entries(quellen || {}).map(([k, f]) => [k, typeof f !== "function" ? f : (...a) => { const s = `${k}:${JSON.stringify(a)}`; if (!m.has(s)) m.set(s, f(...a)); return m.get(s); }])); }
