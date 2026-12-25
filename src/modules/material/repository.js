@@ -2041,7 +2041,7 @@ const kv = {
       vorher: { status: "Rückgabe abgelehnt", rueckgabe: { ...alt } }, nachher: { status: "Rückgabe in Prüfung", bewegung: null }, daten: { rueckgabe: { ...neu }, bewegung: null } }];
     await sSet(MATERIAL_KEY, { ...S, rueckgaben: S.rueckgaben.map((r) => (r.id === id ? neu : r)), audit });
     await logEreignis({ domaene: "material", aktion: "rueckgabe_ablehnung_zurueck", akteur: wer2, ref: id, vorher: "abgelehnt", nachher: "pruefung", grund: clean(grund), details: { artikelId: alt.artikelId || null, menge: alt.menge ?? null, baustelle: alt.baustelle || null, maId: alt.maId || null } });
-    if (alt.maId) materialMelden({ an: `ma:${alt.maId}`, typ: "material_rueckgabe_wieder_offen", prioritaet: "info", titel: "Material-Rückgabe wird noch einmal geprüft", text: `${(artikel && artikel.name) || "Material"}: Die Ablehnung wurde zurückgenommen. Du musst nichts tun.`, ziel: { tab: "material" } });
+    if (alt.maId) materialMelden({ an: `ma:${alt.maId}`, id: `material-rueckgabe-wieder-offen:${id}:${pruefTs}`, typ: "material_rueckgabe_wieder_offen", prioritaet: "info", titel: "Material-Rückgabe wird noch einmal geprüft", text: `${(artikel && artikel.name) || "Material"}: Die Ablehnung wurde zurückgenommen. Du musst nichts tun.`, ziel: { tab: "material" } });
     return neu;
   },
 

@@ -58,7 +58,7 @@ async function adresseLesen(o) {
   }
   if (!post.length) return { halt: `${ohne.join(", ")}: in keiner Unterkunft eingetragen, die noch läuft. Es gibt keine Adresse zu schicken.` };
   const leer = post.filter((x) => x.ohneAdresse); if (leer.length === post.length) return { halt: `Bei ${kurz([...new Set(leer.map((x) => x.haus))])} ist keine Adresse eingetragen. Trag sie in der Unterkunft ein, dann schicke ich sie.` };
-  const r = nachrichten(post.filter((x) => !x.ohneAdresse), { ...o, zeilen: [], mitText: false }); return { ...r, offen: [...(r.offen || []), ...(ohne.length ? [`Ohne Unterkunft, bekommt nichts: ${ohne.join(", ")}`] : []), ...(leer.length ? [`Ohne eingetragene Adresse, bekommt nichts: ${leer.map((x) => x.name).join(", ")}`] : [])] };
+  const r = nachrichten(post.filter((x) => !x.ohneAdresse), { ...o, zeilen: [], mitText: false }); return { ...r, offen: [...(r.offen || []), ...(/schlüssel|\bcode\b/iu.test(o.satz) ? ["Der Code für den Schlüssel geht nicht mit: Er steht nicht in der App. Schick ihn bitte selbst."] : []), ...(ohne.length ? [`Ohne Unterkunft, bekommt nichts: ${ohne.join(", ")}`] : []), ...(leer.length ? [`Ohne eingetragene Adresse, bekommt nichts: ${leer.map((x) => x.name).join(", ")}`] : [])] };
 }
 
 // ---- Unterkunft : eine neue anlegen -------------------------------------------------------

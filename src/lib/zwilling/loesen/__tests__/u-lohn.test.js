@@ -43,6 +43,11 @@ describe("Der Zwilling löst · Lohn", () => {
     const G = haus({ schritte: { stunden: { personen: [{ maId: "ma-1", name: "Test Geheim" }] } } }), T = lohnLoesenTueren(G), r = await T.lohnNaechsterSchritt({ dinge: ["haus:lohn"] }, LO), t = G.tat.find((x) => x[0] === "aufgabe")[1]; expect(t.besitzerRolle).toBe("einsatzleiter"); expect(JSON.stringify(t)).not.toMatch(/Geheim|€|\d,\d\d/u);
     await T[r.zurueck.porte](r.zurueck.args, LO); expect(G.tat.at(-1)).toEqual(["aufgabeWeg", "t1"]);
   });
+  it("« Nächsten Schritt erledigen » steht nur da, wo er mehr als einen Satz bringt ; nicht gelesen : er bleibt", async () => {
+    const mit = (o) => lohnLoesenTueren(haus(o)).lohnSchrittKann({ dinge: ["haus:lohn"] }, LO); expect(await mit({ aktuell: "stunden" })).toEqual(["haus:lohn"]);
+    expect(await mit({ aktuell: "pruefung", schritte: { pruefung: { grund: ["165 Schichten haben keinen Stundensatz"] } } })).toEqual([]);
+    const H = haus(); H.monat = async () => null; expect(await lohnLoesenTueren(H).lohnSchrittKann({ dinge: ["haus:lohn"] }, LO)).toBeNull();
+  });
   it("ein Schritt, den nur ein Mensch im Lohn entscheidet, öffnet seine Stelle und tut nichts", async () => { const H = haus({ aktuell: "pruefung" }), r = await lohnLoesenTueren(H).lohnNaechsterSchritt({ dinge: ["haus:lohn"] }, LO); expect(H.tat).toEqual([]); expect(r.getan).toEqual([]); expect(r.oeffnen.view).toBe("lohnauto"); });
   it("nicht gelesen ist nicht « nichts offen » ; ohne Recht wird nichts gelesen und nichts geschrieben", async () => {
     vi.spyOn(console, "warn").mockImplementation(() => {}); const H = haus(); H.monat = async () => { throw new Error("weg"); }; for (const p of ["lohnNaechsterSchritt", "lohnIstAnfordern", "lohnFertigeFreigeben", "lohnStundenEntscheiden"]) { const r = await lohnLoesenTueren(H)[p]({ dinge: ["haus:lohn"], wahl: "ist" }, LO); expect(r.getan, p).toEqual([]); expect(r.text, p).toContain("nicht gelesen"); }

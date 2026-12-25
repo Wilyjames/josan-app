@@ -37,14 +37,14 @@ export function getanText(e, vorab = "") {
 const bandWeg = async () => { try { (await import("../../lib/planung/planWirkung.js")).planWirkungSchliessen(); } catch { /* pas monté */ } };
 /** L'appui. `vorab` : le geste de l'écran qui vient d'être fait (« Genehmigt ») ; il garde son propre retour, ici ne revient que l'Ersatz. */
 export async function direktTun({ id, weg, vorab = "" }, { tun = null, zeigen = null } = {}) {
-  merken(id, { art: "band", text: tt("Wird eingetragen …") }); if (typeof document !== "undefined" || zeigen) (zeigen || (await import("./GetanBand.jsx")).bandZeigen)();
-  try { const e = await (tun || (await import("./ersatzLoesen.js")).wegeTun)([{ ding: id, weg }]); await bandWeg(); merken(id, { art: "band", text: getanText(e, vorab), erg: L(e.ergebnisse).length ? e : null, knopf: vorab ? "Ersatz zurücknehmen" : "Rückgängig" }); }
+  let ok = false; merken(id, { art: "band", text: tt("Wird eingetragen …") }); if (typeof document !== "undefined" || zeigen) (zeigen || (await import("./GetanBand.jsx")).bandZeigen)();
+  try { const e = await (tun || (await import("./ersatzLoesen.js")).wegeTun)([{ ding: id, weg }]); ok = L(e.getan).length > 0 && !L(e.nicht).length; await bandWeg(); merken(id, { art: "band", text: getanText(e, vorab), erg: L(e.ergebnisse).length ? e : null, knopf: vorab ? "Ersatz zurücknehmen" : "Rückgängig" }); }
   catch (f) { merken(id, { art: "band", text: getanText({ nicht: [[id, (f && f.message) || String(f)]] }, vorab) }); }
-  return true;
+  return { ok };
 }
 /** « Rückgängig » : revenu → la ligne redevient ce qu'elle était ; sinon la raison reste écrite. */
 export async function direktZurueck(id, x, { zurueck = null } = {}) {
   merken(id, { art: "band", text: tt("Wird zurückgenommen …") });
-  try { const nein = await (zurueck || (await import("./ersatzLoesen.js")).wegeZurueck)(x.erg); await bandWeg(); merken(id, { art: "band", text: nein.length ? nein[0] : tt("Zurückgenommen."), weg: !nein.length }); }
+  try { const nein = await (zurueck || (await import("./ersatzLoesen.js")).wegeZurueck)(x.erg); await bandWeg(); merken(id, { art: "band", text: nein.length ? nein[0] : tt(x.knopf === "Ersatz zurücknehmen" ? "Ersatz zurückgenommen." : "Zurückgenommen."), weg: !nein.length }); }
   catch (f) { merken(id, { ...x, text: `${x.text} ${(f && f.message) || f}` }); }
 }
