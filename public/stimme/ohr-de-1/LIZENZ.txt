@@ -1,0 +1,5 @@
+Hören auf dem Gerät (Deutsch)
+Modell: NVIDIA « stt_de_fastconformer_hybrid_large_pc », Copyright NVIDIA Corporation, Creative Commons Attribution 4.0 International (https://huggingface.co/nvidia/stt_de_fastconformer_hybrid_large_pc) ; geändert: nur der CTC-Zweig, in ONNX umgewandelt und auf 8 Bit verkleinert vom Projekt sherpa-onnx (https://github.com/k2-fsa/sherpa-onnx)
+Rechnen: onnxruntime-web, Copyright Microsoft Corporation, MIT License (https://github.com/microsoft/onnxruntime)
+Wörterliste: aus dem kleinen deutschen Modell von Vosk, Alpha Cephei, Apache License 2.0 (https://alphacephei.com/vosk/models)
+Die Lizenztexte: https://creativecommons.org/licenses/by/4.0/legalcode · https://opensource.org/license/mit · https://www.apache.org/licenses/LICENSE-2.0

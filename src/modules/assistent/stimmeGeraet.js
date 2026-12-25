@@ -36,7 +36,7 @@
 import { schalterAn } from "../../lib/schalterKarte.js";
 import { dikatVerfuegbar, dikatErlaubt, diktieren, vorlesenVorbereiten } from "./stimme.js";
 import * as GERAET from "../../lib/stimme/geraet.js";
-import * as ZWEIT from "../../lib/stimme/zweit.js";
+import * as ZWEIT from "../../lib/stimme/zweit.js"; import * as OHR from "../../lib/stimme/ohr1225.js";
 import { befehl, hausListe, mitKomma, sichereStuecke, sprachListe, zusammen } from "../../lib/stimme/hausSprache.js";
 import { BERICHT_FACH, BERICHT_ORT, BERICHT_PERSON, BERICHT_SAETZE } from "../../lib/stimme/berichtSprache.js";
 import { CHAT_SAETZE } from "../../lib/stimme/chatSprache.js"; import { derb } from "../../lib/stimme/gross.js"; import { rumaenischListe } from "../../lib/stimme/rumaenisch.js";
@@ -252,7 +252,7 @@ export async function berichtHoeren({ geraet, liste, ton, woerter: gehoert }) {
   const { worte, strittig } = zusammen(woerter, zwei, { ...liste, fremd: true, streit: true }), text = liste.zurueck(nameGanz(nameErgaenzen(worte, liste.rufe), liste.rufe).join(" ")), da = new Set(text.toLowerCase().split(" ")); return { text, unsicher: wach(strittig.filter((x) => da.has(x))) };
 }
 
-const mikroGrund = (e) => {
+export const mikroGrund = (e) => {
   const n = e && e.name;
   if (n === "NotAllowedError" || n === "SecurityError" || n === "PermissionDeniedError") return "fehler:not-allowed";
   return "fehler:audio-capture";
@@ -467,6 +467,20 @@ export const aufGeraet = (sprache = "de", w = fenster()) => geraetAn() && geraet
 export function diktierenWahl(opt = {}) {
   const w = opt.w === undefined ? fenster() : opt.w;
   if (!aufGeraet(opt.sprache, w)) return diktieren(opt);
+  //  josan:stimme_ohr_1225 : liegt das neue Ohr auf dem Gerät, hört es ; sonst das kleine wie bisher. Ein Bericht oder Chat (`frei`) bleibt beim kleinen.
+  let aktuell = null; if (OHR.ohrNeuAn() && (opt.sprache || "de") === "de" && !opt.frei && !opt.geraet && !ohrFehlt) {
+    let halt = null; if (opt.onZustand) { try { opt.onZustand("laedt", { anteil: 0 }); } catch { /* der Schirm ist weg */ } }
+    const klein = () => { aktuell = diktierenKlein(opt, w); if (halt) aktuell[halt](); };
+    Promise.resolve().then(() => OHR.stand()).then(async (st) => {
+      if (!st || !st.kann || !st.da || ohrBereit(opt.speicher, w)) return klein(); const { diktierenOhr } = await import("./ohrGespraech1225.js"); if (halt) { if (opt.onEnde) opt.onEnde("ende"); return undefined; }
+      aktuell = diktierenOhr({ ...opt, w, onEnde: (g) => { if (g === "fehler:geraet") { ohrFehlt = true; klein(); return; } if (opt.onEnde) opt.onEnde(g); } }); return undefined;
+    }).catch(() => { ohrFehlt = true; klein(); });
+    return { stop: () => (aktuell ? aktuell.stop() : (halt = "stop")), verwerfen: () => (aktuell ? aktuell.verwerfen() : (halt = "verwerfen")) };
+  }
+  return diktierenKlein(opt, w);
+}
+let ohrFehlt = false;   // das neue Ohr ließ sich nicht starten : bis zum nächsten Öffnen hört das kleine
+function diktierenKlein(opt, w) {
   let aktuell = null;
   const sag = (z, mehr) => { try { if (opt.onZustand) opt.onZustand(z, mehr || {}); } catch { /* der Schirm ist weg */ } };
   sag("laedt", { anteil: 0 });   // bis das Mikrofon erlaubt und der Motor wach ist : « Einen Moment … », nie « Ich höre zu » zu früh

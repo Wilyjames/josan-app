@@ -95,7 +95,7 @@ const STIMME_TEXT = Object.freeze({
   diktat_netz: "Die Spracherkennung braucht eine Internetverbindung.",
   diktat_fehler: "Die Spracherkennung wurde abgebrochen.",
   diktat_nicht_verfuegbar: "Dieses Gerät kann keine Sprache erkennen.",
-  diktat_nichts_gehoert: "Ich habe nichts gehört. Bitte auf das Mikrofon tippen und gleich danach sprechen.",
+  diktat_nichts_gehoert: "Ich habe nichts gehört. Bitte auf das Mikrofon tippen und gleich danach sprechen.", diktat_unklar: "Ich habe dich nicht gut verstanden. Bitte sag es noch einmal.", kein_mann: "Wilys Stimme kommt noch auf dieses Gerät. Die Antwort steht hier.",
   diktat_dienst_fehlt: "Dieser Browser bietet hier keine Spracherkennung an. Bitte Chrome oder Edge verwenden, oder mit Windows-Taste + H in das Feld diktieren.",
   diktat_dienst_fehlt_mobil: "Dieser Browser bietet hier keine Spracherkennung an. Bitte in das Feld tippen und die Mikrofon-Taste der Tastatur benutzen.",
   diktat_sprache: "Die Spracherkennung dieses Browsers kennt die eingestellte Sprache nicht.",  diktat_speicher: "Die Erlaubnis lässt sich auf diesem Gerät nicht speichern (Speicher voll oder privates Fenster). Ohne gespeicherte Erlaubnis bleibt das Mikrofon aus.",   // TRANCHÉ 11.11 (D1)

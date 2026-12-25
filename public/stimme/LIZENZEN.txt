@@ -5,6 +5,10 @@ Spracherkennung
   Weitere kleine Modelle von Alpha Cephei, für die Mitarbeiter (Französisch, Englisch, Türkisch, Polnisch;
   das italienische hört Rumänisch): Apache-2.0.                                                 → vosk-fr-1, vosk-en-1, vosk-tr-1, vosk-pl-1, vosk-ro-1, je LIZENZ.txt
 
+Neues Hören auf dem Gerät (Deutsch)
+  FastConformer „stt_de_fastconformer_hybrid_large_pc“: CC-BY-4.0, NVIDIA; in ONNX umgewandelt und verkleinert von sherpa-onnx.
+  ONNX Runtime Web: MIT, Microsoft. Wörterliste aus dem deutschen Vosk-Modell: Apache-2.0.       → ohr-de-1/LIZENZ.txt
+
 Genaues Hören am Rechner (zweiter Hörer für lange Sätze)
   Whisper „small“: MIT, OpenAI. Transformers.js: Apache-2.0, Hugging Face. ONNX Runtime Web: MIT, Microsoft.   → whisper-small-1/LIZENZ.txt
 
