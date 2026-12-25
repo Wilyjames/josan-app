@@ -93,3 +93,15 @@ Méthode : une réparation = une petite branche sur la version en ligne, essais 
 - START-DIFFERENZ ne passe plus par le Worker : `/delta/liste.json` et `/delta/*.gz` sont de simples fichiers. Mesures : docs/schalter/start-differenz-1224.md.
 - En cours : c4/zp-daten-1224 (dates brutes, carte « Zwilling », rouges du train 41, planFrei « abgerechnet als » d'abord).
 - Piège, payé deux fois cette nuit : `c2-garde-hotes` construit l'app pendant ses essais. Jamais pendant un inventaire : Chromium meurt, et une vue manque sans qu'elle soit perdue.
+
+## 25.12., 02:55
+- **166c3cb5102** (c4/zp-daten-1224), dans « À poser ». **9fd5010e841** (c4/bisher-gelesen-1225) : pris pour le train 44.
+- Compte des écrans sur la tête du 43, avec et sans START-KERN : 46 vues, aucun élément perdu.
+- En cours : les rouges de la grande série sur c4/zug44-stand-0225 (styles.js, hf-lage 390, l4-sauvegarde-une-seule-lecture, k436).
+
+## 25.12., 03:40
+- **ed87cf034c1** (c4/zug44-rouges-1225), dans « À poser ».
+- Défaut du 43 : `alltag1224.js` prend `printEinsatzplan` d'App.jsx au clic ; le découpage ne l'exportait plus. 5245 noms relus dans tout le build, un seul manquait. Lister sans arrêter : `IMPORT_NAMEN_LISTE=1 npm run build`.
+- Piège de vitest : deux `import()` du même module factice en même temps, le second reçoit le vrai. Vu dans l4-sauvegarde ; factice posé aussi sur `@supabase/supabase-js`.
+- `start-ma-leicht.test.js` construit l'app (7,6 Go) : toujours seul.
+- En cours : la grande série entière sur la tête réunie, en 24 tranches.

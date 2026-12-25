@@ -27,6 +27,29 @@ Vorschuss (oui et non) : `vorschuss-ja`, `vorschuss-nein` d'A5 (geldLohnA5.js). 
 
 Règle du Chef, dans toutes les cartes : Wily exécute la Genehmigung seulement si celui qui a le droit de décider dit « Ja ». Sans ce droit, rien n'est approuvé, et la demande part chez celui qui décide.
 
+## 25.12. : treize ordres de plus (branche `c4/a6-loesen-verwaltung-1224`)
+
+Portes sans ordre pour Wily : 181 → 160 environ (`gesten-karte.mjs`). Tous attendent le « Ja ».
+
+| id | phrase que la carte lit | Rückgängig |
+|---|---|---|
+| `nachweis_pruefen` | Markier den Nachweis X von P als geprüft / ungültig: grund / unklar: grund | oui (« unklar », comme dans le Zwilling) |
+| `verwaltung_loeschen` | Lösch den Nachweis X von P / den Artikel / die Bestellung / die Kosten / den Dokumenttyp …: grund | oui |
+| `verwaltung_zurueckholen` | Hol … aus dem Papierkorb: grund | oui |
+| `psa_artikel_neu` | Leg einen Artikel für Schutzausrüstung an: Helm, Größe M, Bestand 10, Mindestbestand 4 | oui |
+| `psa_bestand` | Setz den Bestand / Mindestbestand von Helm auf 12 | oui |
+| `psa_geliefert` | Trag die Bestellung Helm als geliefert ein · Storniere die Lieferung der Bestellung Helm: grund | oui |
+| `kosten_neu` | Trag Kosten ein: Miete Büro 250 €, am 12.12. [für Baustelle] | oui |
+| `dokumenttyp_neu` | Leg einen Dokumenttyp an: Kranschein | oui |
+| `dokument_pflicht` | Mach X [nicht mehr] zur Pflicht (la carte dit à combien de personnes le papier manque) | oui |
+| `einsatz_freigeben` | Gib P für den Urlaub frei · Lehne die Freigabe von P ab: grund (Einsatzleitung seule) | oui |
+| `funktion_aendern` | Trag bei P die Funktion SA ein · Nimm P die Funktion SA weg: grund | oui |
+| `checkin_korrigieren` | Korrigier den Check-in von P am 23.12. auf 6:00: grund (qui a le droit « Durchführung ») | oui |
+| `urlaub_aenderung` | Genehmige die Urlaubsänderung von P · Lehne … ab: grund | non, la carte le dit avant le « Ja » |
+
+Un papier de santé ne se prüft, ne se löscht et ne se holt jamais par Wily : la carte renvoie à l'écran, sans date. Sans motif, rien ne se supprime.
+Reste volontairement à l'écran : endgültig löschen, medizinisch öffnen, Personalakte trennen. Tausch umsetzen : l'ordre du plan « Tausche … » le fait déjà.
+
 ## À décider par le Chef
 - « bei wem läuft die g25 ab », « wann war X beim Betriebsarzt » : l'examen voulait la date. Une garde existante l'interdit à Wily dans tous les profils (ni nom, ni date d'un examen médical) ; je l'ai gardée. Wily dit où la date se lit (Dokumente & Scheine).
 - « X, wie oft krank » : l'examen voulait un nombre ; S1 a choisi « sage ich nicht ». Rien changé.

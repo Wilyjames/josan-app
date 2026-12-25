@@ -182,3 +182,13 @@ Lot `aad327a88ce` (`c4/ma-buero-worte-1224`, contient zug41-stand-2326).
 - Encore imparfait au téléphone : « frei morgen und übermorgen » (Wily demande), « bis achtzehn uhr gearbeitet » (il redemande), « mes équipements sont arrivés » (refus au lieu d'un message).
 - Pas essayé : vrai téléphone, vraie voix, vraie base.
 - Ensuite : les 97 phrases ratées de Z0 (`wily-fehler/passage2-train43/MA-1.md`).
+
+## 25.12. 03:08 · les 97 phrases de Z0 et le blessé
+- Fait : 6d2b0b9ed67 sur `c4/ma-woerter-1225`, dans « À poser ».
+- La lecture : `freieSaetze1225.js`, une ligne par question, des groupes de mots dans n'importe quel ordre. Un mot nouveau va dans le groupe. Une règle exacte passe toujours avant.
+- Le dialecte reste dans le fichier de S1 (`mundart1225.js`) : j'y ai ajouté les sons (j → g, va → ver, bs → bes), acceptés seulement si le mot obtenu est connu.
+- Sur les 97 phrases, la plupart trouvent maintenant leur question. Elles sont connues : ce n'est **pas une mesure**. Z0 doit mesurer avec des phrases neuves.
+- Comparé avant / après sur 830 phrases d'examen connues, relu à la main : trois ordres pris pour une question à cause du mot « adresse », réparés.
+- Restent ratées : les ordres (« jib die Aufgabe weiter », « sperr den Achter », « 20 Std. auszahlen » : S2), « Sonntage in Prozent », la suite d'une auswertung, « wo sitzen die aus dem Bus 5 ».
+- Le train 44 seul avait 11 rouges dans ces dossiers ; ils sont verts ici.
+- Pas essayé : vrai téléphone, vraie voix, vraie base.

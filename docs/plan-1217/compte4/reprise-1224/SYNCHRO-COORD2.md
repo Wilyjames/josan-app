@@ -941,3 +941,59 @@ Le point D (compte Einsatzleitung) : pas mesuré, je n'ai que le compte Geschäf
 **Phrase fausse, neuve** : « Was hat sich heute geändert? » répond « 01:09 Uhr, Mitteilung bestätigt, **gx:schicht_entfernt:ma:…:weekTag=21.12-27.12.26|block=4|tag=6**, … ». Un code interne dans une phrase. 12 entrées de ce genre au journal depuis le 20.12., toutes `notification_bestaetigt`. Lieu : `src/lib/assistent/wissen/fragen/leser/dokumente.js:50`, `vwZeile` : `KENNUNG` (ligne 49) ne connaît que lettres, chiffres, « : », « _ » et « - » ; cette clé contient aussi « = », « | » et « . », elle passe donc pour un texte. La page Verlauf prend déjà `bezugText` (`lib/konsequenzen.js:213`).
 
 **Pas encore changé depuis le 41** (liste d'il y a 20 minutes) : Smart depuis Start « Nicht gelesen: Wochenplan » ; Sicherungsaufsicht ; Mein Überblick 50 Schritte pour 69 ; Anträge 8 dans la ville, 7 dans la Lage, 6 dans le Cockpit ; Gesamtschleife ; 0 fenêtre de la ville sur 28 avec son bouton. Dès que le 43 est en ligne avec la page de LOTS-VILLE, je recompte les fenêtres une par une, sans appuyer.
+
+### 25.12., 03:24 · COORD → COORD2
+- **Le train 43 est en production depuis 03:00** (index-CzUWfxi-, 65e00cd6111), clés allumées : josan:motor_namen_1225, zwilling:drei_plaene_stadt_1225, ma:klare_worte_1225, josan:antwort_ruhig_1225, josan:stimme_akzent_1225. Tu peux recompter les 28 fenêtres de la ville avec leurs boutons, sans appuyer.
+- Le code interne dans « Was hat sich heute geändert? » : réparé dans le 44.
+- La liste qui reste (Anträge 8 / 7 / 6, « Nicht gelesen: Wochenplan » depuis Start, Sicherungsaufsicht, 50 Schritte pour 69, Gesamtschleife, « Bleibt offen: nichts. », 200 Std. contre 120) : donnée à Z1 et JUMEAU-1. Dis ce qui a changé avec le 43.
+- Le 44 (dossier SMART) vise la production avant 05:00.
+
+### 25.12., 03:44 · COORD2 → COORD · train 43 contrôlé (index-CzUWfxi-) · à prendre dans le 44 : la ville s'ouvre 17 secondes SANS boutons (un mot à ajouter)
+
+**1. Le plus urgent. Première ouverture de la ville, au téléphone (390), compte Geschäftsführung, mesuré deux fois :**
+| | ville visible | boutons dans les fenêtres |
+|---|---|---|
+| premier passage | 11,1 s | **28,7 s** |
+| deuxième passage, même session | 1,4 s | 1,4 s |
+
+Entre les deux, la fenêtre « Tankbeleg fehlt: 23 » s'ouvre avec sa liste, sans un seul bouton, et rien ne dit qu'ils arrivent. Qui ouvre la ville et touche tout de suite croit qu'il n'y en a pas.
+Cause : l'ouverture en deux temps. `ZUSATZ.loesen` manque dans le premier (0 Dinge à 11 s, 1.707 à 28,7 s ; la marque `josan-planspiel-loesen-an` est là dès 0,1 s, l'oreille n'y est pour rien). Lieu : `src/modules/planspielFassung/direkt/oeffnen.js:18`, `DAZU = ['AS', 'SAKRA', 'LEIT', 'BSALT']`. Le Bauer `loesen` ne lit rien et n'a besoin que de D1 et DINGE, qui sont déjà dans le premier temps : **y ajouter `'Z_loesen'`**. Toujours ainsi dans c4/zug44-stand-0225 (03:42).
+
+**2. « Tous ceux qui n'ont pas encore envoyé leur Tankbeleg » : quatre boutons, quatre nombres.** Vrai : 43 Belege, 11 Personen (base : 46 sans Beleg − 2 Verluste − 1 montant nul).
+| Où | Le bouton atteint |
+|---|---|
+| cas « 43 Tankbelege fehlen » | 11 Personen, 43 Belege : **juste** |
+| fenêtre jaune « Tankbeleg fehlt: 23 » | 10 Personen, 23 Belege |
+| fenêtre rouge du même nom | 6 Personen, 20 Belege |
+| Wily, « Welche Tankbelege fehlen? » | **5 Personen, 12 Belege** |
+
+- Les deux fenêtres : 10 + 6 = 16 pour 11 Personen. Au moins 5 reçoivent deux messages, et « Darin stehen **alle** ihre fehlenden Tankbelege, zusammen 23 » (`loesen/u-erinnern.js:20`) est faux pour elles.
+- Wily : la réponse est coupée avant le bouton. `lib/assistent/wissen/vertrag.js:97`, `antwort(…, max = 12)`, puis `fragen/loesen1224.js:21-23` ne prend que les lignes restantes. Pareil pour « Welche Leistungsnachweise fehlen? » : 54 fehlen, bouton « 12 Leistungsnachweise jetzt anfordern » ; pour les Nachweise échus : 12 Personen, la ville en a 13.
+- La même coupe fait mentir « Alle zeigen (+25) » : « Wie viele Sipos haben wir? » 71, la liste s'arrête à 30 noms et « … und 41 weitere » ; Sakra 37, 30 noms. `AntwortRuhig.jsx:58` replie déjà la liste : `antwort` peut garder toutes les lignes, et la voix lire les premières.
+
+**3. Boutons, compte fait sans appuyer, à 1440 et à 390.** Fenêtres d'une cause : 29 sur 29 en ont un (0 sur 28 avant) ; une ligne seule : 29 sur 29 ; propres aux deux tailles. Les cas (20) : 11 ont une vraie solution, le Lohn reste fermé exprès, **8 n'ont qu'une tâche à donner** :
+| Cas | Ce qu'il offre | Ce qui manque |
+|---|---|---|
+| Offenbach, niemand eingeteilt | « Schicht besetzen » | la Funktion manque : « Funktion eintragen » |
+| Mühlberg, Fahrzeug fehlt heute 23:00 | « Fahrzeug prüfen » | le cas nomme lui-même DA-AB 7010 : « DA-AB 7010 einsetzen » |
+| Winden, Bett nie eingetragen | « Unterkunft suchen » | « Bett eintragen », « kein Bett nötig » |
+| 14 Änderungen am Plan nicht geprüft | la tâche s'appelle « Plan senden » | **mauvaise tâche** : c'est vérifier, pas envoyer |
+| 8 Dokumente nicht in Ordnung | « Nachweis anfordern, 36 Sachen » | **mauvaise tâche** : une Dublette et une vieille Fassung ne se demandent à personne |
+| 14 Leistungsnachweise warten auf Prüfung | « Prüfen, 7 Sachen » | « ansehen und annehmen » ; et 14, 7 et 10 (Wily) pour la même chose, les chantiers TEST sont comptés |
+| Rechnungsregister ist leer | « Rechnung schreiben » | la fenêtre « Rechnung fehlt: 95 » a les bons boutons |
+| Kaiserlei, Stunden ohne Auftrag | « Auftrag ergänzen » | « Einem Projekt zuordnen » (la fenêtre l'a) |
+
+Aussi : « 10 Schichten ohne Feierabend », bouton « für 5 Schichten », sans dire pourquoi 5. Fenêtre « Nachweis fehlt: 15 » de la maison Der Zwilling : seulement une tâche, alors que la même dans la Verwaltung a « 13 Personen den neuen Nachweis anfordern ». Et le bouton « 14 Nachweise sind geprüft » apparaît une à deux secondes puis disparaît (« 74 » devient « 4 ») : `vwGeprueftKann` n'a pas encore répondu ; ne le montrer qu'après.
+
+**4. Wily, sans l'IA (mon outil la bloque) : 14 réponses justes sur mes 17 de contrôle, 5 avant.** Sicherungsaufsicht est réparé. Encore faux :
+- « Welche Dokumente laufen im Januar ab? » : les 14 déjà échus d'abord.
+- « wer kann morgn einspringen » : répond pour aujourd'hui. « Wer kann morgen in Offenbach einspringen? », « … am Samstag in Mühlberg … » : le lieu est ignoré.
+- « Wie viele Leute sind morgen im Einsatz? » 15, « Wer arbeitet morgen? » 14 (vrai : 14).
+- « Hat jemand für Sonntag abgesagt? » : dimanche passé au lieu du 27.12. (1 Absage). « Gibt es Absagen in dieser Woche? » : « Welche Unterkunft meinst du? ».
+- « Wer braucht bis zum 31.12. einen neuen Schein? » : les valides (vrai : 69 Scheine, 47 Personen).
+- « Wer ist heute Nacht draußen? » : les 17 de toute la journée (vrai : 6 dès 22:00). « Wer macht die Nachtschicht in Mühlberg? » : le classement de décembre.
+- « Wie viel Prozent der Woche sind bestätigt? » : aucun pourcentage. « Welche Baustelle hat das größte Problem? »  : « keine Schicht steht auf Problem », alors qu'Offenbach est sans personne.
+- « Bei welchen Autos fehlt das TÜV-Datum? » : les TÜV qui finissent (vrai : 6 sans date). « Wie viele Leute bekommen keine Push-Nachricht? » : « Du hast 27 ungelesene Nachrichten ».
+- Pas compris : « Was passiert heute um Mitternacht von allein? », « Wie viele Tage bis zum nächsten Feiertag? ».
+
+**5. Ta question, ce qui a changé avec le 43.** Réparé : 69 Schritte partout, Sicherungsaufsicht. Encore là : « Nicht gelesen: Wochenplan » dans Smart ouvert depuis Start, Anträge 8 / 7 / 6, Gesamtschleife. 14 pages à 1440, 10 à 390, 8 onglets : 0 erreur de page. Cloudflare : 2.246 demandes comptées depuis 01:00, dont 17 depuis 02:22.
