@@ -22,7 +22,7 @@ const FILMSZ = (() => {
   function lage1(p, t) { const s = FILM.stueck(p, t); if (!s) return null; if (s.weg) { const r = strecke(s.weg, p.id); if (!r) return null; const q = Math.max(0, Math.min(1, (t - s.de) / (s.bis - s.de))), l = r.proben || (r.proben = proben(r)); let k = 1; while (k < l.length - 1 && l[k][0] < q) k++; const [q0, x0, y0] = l[k - 1], [q1, x1, y1] = l[k], u = (q - q0) / ((q1 - q0) || 1), d = Wege.bei(r, fahrt(q))[2]; return { x: x0 + (x1 - x0) * u, y: y0 + (y1 - y0) * u, d, o: sicht(p, s), s }; }
     const q = punkt(s.ort, p.id); return q ? { x: q[0], y: q[1], d: 1, o: sicht(p, s), s } : null; }
   /* Wer im Fahrzeug sitzt, ist nicht noch einmal daneben zu sehen */
-  const sicht = (p, s) => (!s.weg || (KL[p.art] === 'blatt' && NE) || (p.art === 'person' && (s.mit || []).some(m => FILM.piste(m))) ? 0 : s.quelle === 'gemessen' ? 1 : .8);   /* Was steht, zählt eine Gruppe mit (film-gruppen.js) ; Blätter bewegt der Eintrag im Verlauf (film-gesten.js) */
+  const sicht = (p, s) => (!s.weg || (KL[p.art] === 'blatt' && NE) || (p.art === 'person' && (s.mit || []).some(m => FILM.piste(m))) ? 0 : s.stand === 'gemeldet' ? 1 : .8);   /* Was steht, zählt eine Gruppe mit (film-gruppen.js) ; Blätter bewegt der Eintrag im Verlauf (film-gesten.js) */
   /* ---- Die Bilder einer Piste im Zeitfenster ---- */
   function bilder(p) {
     const l = [], tun = (t, x, y, o) => l.push({ offset: Math.max(0, Math.min(1, (t - W0) / (W1 - W0))), transform: `translate(${x.toFixed(2)}px,${y.toFixed(2)}px)`, opacity: +o.toFixed(3) }), S = p.s.filter(s => s.bis > W0 && s.de < W1); let vor = null;
@@ -62,7 +62,7 @@ const FILMSZ = (() => {
   let R = 0, letzt = 0, bilderN = 0, lang = 0, vorher = 0; function takt1(n) {
     R = requestAnimationFrame(takt1); if (vorher) lang = Math.max(lang, n - vorher); vorher = n; bilderN++;
     if (FILM.folgt && Math.abs(FILM.t() - FILM.jetzt()) > .05) FILM.live(); let t = FILM.t(); if (t >= FILM.bis || t <= FILM.von) { if (FILM.lauf) FILM.setzen(t, { lauf: false }); }
-    if (reihe.length) { const bis = performance.now() + 3; do eine(reihe.shift()); while (reihe.length && performance.now() < bis); if (FILM.lauf) for (const f of reihe) if (!f.anim) stelleHin(f, t); } else if (t > W1 - TAG || t < W0 + VOR / 4) { fenster(t); reihe = [...F.values()]; }
+    if (reihe.length) { const bis = performance.now() + 3; do eine(reihe.shift()); while (reihe.length && performance.now() < bis); if (FILM.lauf) for (const f of reihe) if (!f.anim) stelleHin(f, t); } else if (Date.now() - RECH > 120000 && !document.hidden) erneuern(); else if (t > W1 - TAG || t < W0 + VOR / 4) { fenster(t); reihe = [...F.values()]; }
     if (n - letzt > 90) { letzt = n; haltung(t); FILMZ.zeigen(t); FILMGR.zeigen(t); } FILMG.zeigen(t);
   }
   FILM.hoeren(() => { const t = FILM.t(); if (t > W1 - TAG / 2 || t < W0 + 60) springe(t); else F.forEach(f => (f.anim ? haengen(f) : stelleHin(f, t))); haltung(t); FILMZ.zeigen(t, 1); FILMGR.zeigen(t); FILMG.neu(t); });
@@ -71,9 +71,11 @@ const FILMSZ = (() => {
   { const alt = unter; unter = (cx, cy, dick) => { const x = (cx - S.ox) / S.scale, y = (cy - S.oy) / S.scale, r = Math.max(9, (dick ? 20 : 12) / S.scale), t = FILM.t(); let b = null, bd = r; F.forEach(f => { const q = lage1(f.p, t); if (!q || q.o < .1) return; const d = Math.hypot(q.x - x, q.y - 10 - y); if (d < bd) { const zu = O[f.p.id] || O[q.s.ort || q.s.weg.nach]; if (!zu) return; bd = d; b = { ...zu, x: q.x, y: q.y, film: q.s, figur: f.p }; } }); if (b) return { o: b, n: 1, x, y }; const u = alt(cx, cy, dick); return u && /^(ma|fz)\./.test(u.o.id) ? null : u; }; }
   { const alt = zeige; zeige = (cx, cy) => { alt(cx, cy); const h = $('hinweis'); if (h.hidden || cx == null) return; const u = unter(cx, cy); if (u && u.o.film && u.o.film.text) { const s = h.querySelector('small') || h.appendChild(document.createElement('small')); s.textContent = u.o.film.text; } }; }
   { const alt = lage; lage = (...a) => { const r = alt(...a); groesse(); return r; }; }
+  const rechnen = () => { const K = ZUSATZ.kern; RECH = Date.now(); FILM.pisten(PISTEN.bauen({ kern: K, naechste: K.naechste && K.naechste.kern, stadt: { ma: MA, bs: BS, fz: DATEN.fz }, kmh: AN.kmh, puffer: FPUFFER(), jetzt: FILM.jetzt() })); };
+  /* Alle zwei Minuten neu gerechnet: Was geplant war und wo sich niemand gemeldet hat, heißt dann auch so. Die Figuren bleiben, die Uhr läuft. */
+  let RECH = 0; const erneuern = () => { rechnen(); F.forEach(f => { f.p = FILM.piste(f.p.id) || f.p; }); fenster(FILM.t()); reihe = [...F.values()]; };
   function bauen() {
-    const K = ZUSATZ.kern; if (!K || !K.welt) return;
-    FILM.pisten(PISTEN.bauen({ kern: K, naechste: K.naechste && K.naechste.kern, stadt: { ma: MA, bs: BS, fz: DATEN.fz }, kmh: AN.kmh, puffer: FPUFFER() })); if (!FILM.alle.length) return;
+    const K = ZUSATZ.kern; if (!K || !K.welt) return; rechnen(); if (!FILM.alle.length) return;
     WEGE.clear(); plaetze(); hinstellen(); groesse(); FILM.live(); typeof FILMG !== 'undefined' && FILMG.bauen(); typeof FILMGR !== 'undefined' && FILMGR.bauen(); if (!R) R = requestAnimationFrame(takt1);
   }
   /* ---- Eine neue Lesung baut die Seite neu auf: Uhr, Tempo und die letzten Orte gehen mit (S.film, siehe sicht() in e1-direkt.js). Wer woanders ist als eben, gleitet hin ---- */
@@ -94,12 +96,12 @@ const FILMZ = (() => {
     const r = el.querySelector('input'); r.addEventListener('input', e => { e.stopPropagation(); zieht = 1; FILM.setzen(M0 + +r.value, { lauf: false }); }); const los = () => { if (!zieht) return; zieht = 0; if (weiter) FILM.los(); }; r.addEventListener('pointerdown', () => { weiter = FILM.lauf; }); r.addEventListener('change', los); }
   let M0 = 0, weiter = true;
   /* Was gerade passiert, in einem Satz. Eine Fahrt ohne bekannte Dauer wird gesagt, nicht gezeigt. */
-  function satz(t) { let da = 0, a = 0, f = 0, o = 0; for (const p of FILM.alle) { if (p.art !== 'person') continue; const s = FILM.stueck(p, t); if (!s) continue; da++; if (s.weg) f++; else if (s.zustand === 'unbekannt') o++; } const [n, g] = FILMGR.zahlen(t); a = n; const l = [a ? `${a} eingeteilt, ${g || 'niemand'} gemeldet` : '', f ? `${f} unterwegs` : '', o ? `bei ${o} fehlt der Ort` : '']; if (!da) return 'Nur der Verlauf, der Wochenplan ist für diesen Tag nicht geladen'; return l.filter(Boolean).join(' · ') || 'Gerade ist niemand im Einsatz'; }
+  function satz(t) { let da = 0, a = 0, f = 0, o = 0; for (const p of FILM.alle) { if (p.art !== 'person') continue; const s = FILM.stueck(p, t); if (!s) continue; da++; if (s.weg) f++; else if (s.zustand === 'unbekannt') o++; } const [n, g] = FILMGR.zahlen(t); a = n; const l = [a ? (g === a ? `${a} gemeldet` : `${a} eingeteilt, ${g || 'niemand'} gemeldet`) : '', f ? `${f} unterwegs laut Plan` : '', o ? `bei ${o} fehlt der Ort` : '']; if (!da) return 'Nur der Verlauf, der Wochenplan ist für diesen Tag nicht geladen'; return l.filter(Boolean).join(' · ') || 'Gerade ist niemand im Einsatz'; }
   function zeigen(t, ganz) {
     const da = hier(); $('zeit').classList.toggle('film', !!da); document.documentElement.classList.toggle('filmt', S.modus < 2 && !S.live && !S.tour && !S.bezug && FILM.alle.length > 0); $('welt2').classList.toggle('filmt', S.modus < 2 && !S.live && !S.tour && !S.bezug); if (!da) { war = ''; return; } if (!el) bauen();
     M0 = t < M0 || t >= M0 + 1440 || !M0 ? mitternacht(t) : M0; const u = KERN.berlinTeile(Math.floor(t)).uhr, sek = FILM.tempo === 1 && FILM.lauf ? ':' + String(Math.floor((t % 1) * 60)).padStart(2, '0') : '', r = el.querySelector('input'); if (!zieht) r.value = t - M0; r.style.setProperty('--p', ((t - M0) / 14.4) + '%');
     const d = new Date((M0 + 720) * 60000), k = [u, sek, FILM.tempo, FILM.lauf, FILM.folgt].join(); if (k === war && !ganz) return; war = k;
-    el.querySelector('.fz-uhr small').textContent = `${WT[d.getUTCDay()]} ${String(d.getUTCDate()).padStart(2, '0')}.${String(d.getUTCMonth() + 1).padStart(2, '0')}.`; el.querySelector('.fz-uhr b').textContent = u + sek; { const s = satz(t); el.querySelector('.fz-satz span').textContent = s + (/\d/.test(s) ? ' · laut Plan' : ''); };
+    el.querySelector('.fz-uhr small').textContent = `${WT[d.getUTCDay()]} ${String(d.getUTCDate()).padStart(2, '0')}.${String(d.getUTCMonth() + 1).padStart(2, '0')}.`; el.querySelector('.fz-uhr b').textContent = u + sek; { const s = satz(t); el.querySelector('.fz-satz span').textContent = s; };
     { const g = FILMG.letzte(t), k = g ? g.k : '', x = el.querySelector('.fz-geste'); if (x.dataset.k !== k) { x.dataset.k = k; x.hidden = !g; if (g) { x.querySelector('time').textContent = g.z; x.querySelector('span').textContent = FILMG.satz(g); } } if (tag !== M0) { tag = M0; el.querySelector('.fz-striche path').setAttribute('d', FILMG.striche(M0)); } }
     const b = el.querySelector('.fz-los'), bk = FILM.lauf || zieht ? 'pause' : 'play'; if (b.dataset.k !== bk) { b.dataset.k = bk; b.innerHTML = ico(bk); b.setAttribute('aria-label', bk === 'pause' ? 'Pause' : 'Abspielen'); } el.querySelector('.fz-tempo').textContent = (TEMPI.find(q => q[0] === FILM.tempo) || TEMPI[0])[1]; el.querySelector('.fz-live').classList.toggle('an', FILM.folgt);
     const j = (FILM.jetzt() - M0) / 14.4, jz = el.querySelector('.fz-jetzt'); jz.hidden = j < 0 || j > 100; jz.style.left = j + '%';

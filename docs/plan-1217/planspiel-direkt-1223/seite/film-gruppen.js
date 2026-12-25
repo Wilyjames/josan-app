@@ -8,10 +8,10 @@ const FILMGR = (() => {
   const ICO = { person: 'mensch', fahrzeug: 'wagen', bett: 'bett', ln: 'blatt', nachricht: 'brief', aufgabe: 'mappe', auftrag: 'blatt', material: 'paket' }, FARBE = { person: C.mint, fahrzeug: C.blau, bett: C.lila || '#c7a6ff', ln: C.mint, nachricht: C.blau, aufgabe: C.gelb, auftrag: C.mint, material: C.gelb };
   const WORT = { person: ['Person', 'Personen'], fahrzeug: ['Fahrzeug', 'Fahrzeuge'], bett: ['Bett belegt', 'Betten belegt'], ln: ['Nachweis liegt hier', 'Nachweise liegen hier'], nachricht: ['Nachricht ungelesen', 'Nachrichten ungelesen'], aufgabe: ['Aufgabe offen', 'Aufgaben offen'], auftrag: ['Auftrag des Zwillings läuft', 'Aufträge des Zwillings laufen'], material: ['Artikel hier', 'Artikel hier'] };
   /* Was zählt an einem Ort? Zu Hause und frei ist niemand im Einsatz ; ein freies Bett ist kein belegtes. */
-  const ZAEHLT = { person: s => /^bs\./.test(s.ort) && /^(arbeitet|pause|steht)$/.test(s.zustand), fahrzeug: s => !/^ma\./.test(s.ort) && s.zustand !== 'unbekannt', bett: s => /^(schlaeft|steht)$/.test(s.zustand), ln: s => s.zustand === 'eingereicht' || s.zustand === 'abgelehnt', nachricht: s => s.zustand === 'ungelesen', aufgabe: s => /^(offen|laeuft|wartet)$/.test(s.zustand), auftrag: s => /^(offen|laeuft|wartet|fehler)$/.test(s.zustand), material: s => s.zustand === 'steht' && /^bs\./.test(s.ort) };
-  const ortVon = s => (/^fz\./.test(s.ort) ? 'prof.fuhrpark' : s.ort);
+  const ZAEHLT = { person: s => (/^bs\./.test(s.ort) && /^(arbeitet|pause|steht)$/.test(s.zustand)) || (s.zustand === 'nicht_gemeldet' && /^bs\./.test(s.bei || '')), fahrzeug: s => !/^ma\./.test(s.ort) && s.zustand !== 'unbekannt', bett: s => /^(schlaeft|steht|belegt)$/.test(s.zustand), ln: s => s.zustand === 'eingereicht' || s.zustand === 'abgelehnt', nachricht: s => s.zustand === 'ungelesen', aufgabe: s => /^(offen|laeuft|wartet)$/.test(s.zustand), auftrag: s => /^(offen|laeuft|wartet|fehler)$/.test(s.zustand), material: s => s.zustand === 'steht' && /^bs\./.test(s.ort) };
+  const ortVon = s => (s.zustand === 'nicht_gemeldet' ? s.bei : /^fz\./.test(s.ort) ? 'prof.fuhrpark' : s.ort);
   /** gemeldet | plan (kommt noch, oder der Verlauf ist hier nicht zu lesen) | offen (hat begonnen, keine Meldung) */
-  function stand(p, s) { if (p.art !== 'person') return s.quelle === 'gemessen' ? 'gemeldet' : 'da'; if (s.quelle === 'gemessen') return 'gemeldet'; const l = melder.get(p.id) || []; if (l.some(t => t >= s.de - 180 && t <= s.bis + 1440)) return 'gemeldet'; return s.de > jetzt || !NE ? 'plan' : 'offen'; }
+  function stand(p, s) { if (p.art !== 'person') return s.stand === 'gemeldet' ? 'gemeldet' : 'da'; if (s.stand === 'gemeldet') return 'gemeldet'; const l = melder.get(p.id) || []; if (l.some(t => t >= s.de - 180 && t <= s.bis + 1440)) return 'gemeldet'; return s.de > jetzt || !NE ? 'plan' : 'offen'; }
   function zaehlen(t) { const m = new Map(); for (const p of FILM.alle) { const z = ZAEHLT[p.art]; if (!z) continue; const s = FILM.stueck(p, t); if (!s || !s.ort || !z(s)) continue; const o = ortVon(s), k = o + '|' + p.art, g = m.get(k) || { o, art: p.art, l: [], gemeldet: 0, plan: 0, offen: 0, da: 0 }; g.l.push([p, s]); g[stand(p, s)]++; m.set(k, g); } return m; }
   function wort(g) { const n = g.l.length; if (g.art !== 'person') return WORT[g.art][n === 1 ? 0 : 1]; return g.offen ? (g.gemeldet ? `${g.offen} noch nicht gemeldet` : 'noch nicht gemeldet') : g.plan ? 'laut Plan' : 'gemeldet'; }
   function zeigen(t) {
@@ -42,6 +42,6 @@ const FILMGR = (() => {
     G.forEach(e => e.el.remove()); G.clear(); jetzt = FILM.jetzt(); melder = new Map(); if (NE) FAKT.forEach((q, i) => { if (q.m >= 0 && MELD.test(q.a)) { const k = 'ma.' + q.m; if (!melder.has(k)) melder.set(k, []); melder.get(k).push(FILMG.wann(i)); } });
   }
   const melde = (m, a, t) => { if (!MELD.test(a)) return; const k = 'ma.' + m; melder.set(k, [...(melder.get(k) || []), t]); };
-  return { bauen, zeigen, melde, liste: () => [...G].filter(([, e]) => e.an).map(([k, e]) => ({ k, n: e.n, quelle: e.g.l.map(([, s]) => s.quelle), el: e.el })), platz, frei, zahlen };
+  return { bauen, zeigen, melde, liste: () => [...G].filter(([, e]) => e.an).map(([k, e]) => ({ k, n: e.n, quelle: e.g.l.map(([, s]) => (s.quelle || {}).art), el: e.el })), platz, frei, zahlen };
 })();
 window.FILMGR = FILMGR;
