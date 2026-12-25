@@ -4,19 +4,66 @@
 //  maison Fahrgemeinschaft (assistent/voll1224/haus-fahrten.js : `vorschlaegeFuer`, `fahrtenPlanen` avec `fest: false`). Aucune personne
 //  n'est prévenue : seul le bureau voit les Vorschläge. Calculés après les lits, parce qu'un lit change le point de départ.
 // ============================================================
+import { dossierAn } from "./nachJa.js";
 const txt = (v) => (v == null ? "" : String(v)).trim();
 const L = (x) => (Array.isArray(x) ? x : []);
 const haus = () => import("../assistent/voll1224/haus-fahrten.js");
 const hausDarf = async (drole, schreibRechte) => (await import("../../lib/roles.js")).darfSchreiben("fahrgemeinschaft", drole, schreibRechte) === true;
 const isoTag = (montag, d) => new Date(Date.parse(`${montag}T12:00:00Z`) + d * 864e5).toISOString().slice(0, 10);
 
+/**
+ *  UNE PLACE DANS UNE VOITURE DÉJÀ INSCRITE (25.12, clé zwilling:dossier_1225) : la règle et la porte sont celles de SMART-2 (zwillingFolgen/begleitung.js `fahrtVon`, la main `mitfahren`), rien de neuf.
+ *  La personne qui complète une équipe monte dans la même voiture que l'équipe ; une place prise entre-temps ne défait pas le plan, elle se dit.
+ */
+const hausEingetragen = async () => (await import("../zwillingFolgen/begleitung.js")).fahrtenLesen();
+/** Le droit jugé par la main elle-même, la même règle qu'au moment d'écrire : la carte ne promet pas ce que la porte refuserait. */
+const hausHandDarf = async () => (await (await import("../zwillingFolgen/begleitung.js")).rechte())("fahrgemeinschaft") === true;
+async function platzFrei(a, montag, eingetragen) {
+  const F = await Promise.resolve().then(eingetragen).catch(() => null); if (!Array.isArray(F)) return null;
+  const { fahrtVon } = await import("../zwillingFolgen/begleitung.js"), schichten = a.args.tage.map((d) => ({ id: String(d), bau: a.args.baustelle, personen: a.args.zeilen.map((z) => z.perDay[d]).filter((x) => x && x.maId).map((x) => ({ id: x.maId, name: x.name })) }));
+  return fahrtVon(F, { teil: { schichten }, tagVon: (id) => isoTag(montag, Number(id)) }).map((x) => ({ selbst: x.nurAufgabe, auftrag: x.auftrag, tag: Number(x.ids[0]), maId: x.aktion.werte.maId, name: x.aktion.werte.name, wort: x.wort, aktion: x.aktion }));
+}
+const TAGE = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
+/** « Testperson 1 fährt bei Testperson 9 mit (Mo, Di) » ; à partir de quatre phrases : le nombre. */
+export function zusteigText(mit) {
+  const je = new Map(); for (const x of L(mit)) je.set(x.wort, [...(je.get(x.wort) || []), x.tag]);
+  if (je.size > 3) return `${new Set(mit.map((x) => x.maId)).size} Personen fahren in eingetragenen Fahrten mit`;
+  return [...je].map(([w, t]) => `${w} (${t.sort((p, q) => p - q).map((d) => TAGE[d]).join(", ")})`).join(", ");
+}
+const hausHand = async () => { const [H, P] = await Promise.all([import("../planspiel1215/host/plan1222/hand/index.js"), import("../planspiel1215/host/plan1222/hand/porten.js")]); return { H, porten: P.echtePorten() }; };
+/** Après le oui : chacun monte dans sa voiture. Ne lève jamais. → { da: [mit], ohne: [{ name, grund }], ergebnis } */
+export async function zusteigen(mit, { hand = hausHand } = {}) {
+  try {
+    const { H, porten } = await hand(), plan = await H.handPlan(mit.map((x) => x.aktion), { titel: "Mitfahren lassen", porten, accord: false }), erg = await H.handAusfuehren(plan, { ja: true, porten, accord: false }), da = [], ohne = [];
+    mit.forEach((x) => { const s = erg.schritte.find((y) => y.aktion && y.aktion.objekt.id === x.aktion.objekt.id && y.aktion.werte.maId === x.maId), grund = txt(s && s.grund); if (s && (s.stand === H.STAND.erledigt || /fährt schon/.test(grund))) da.push(x); else ohne.push({ name: x.name, tag: x.tag, grund: grund || "Der Schritt ging nicht." }); });
+    return { da, ohne, ergebnis: erg.schritte.some((s) => H.kannZurueck(s)) ? erg : null };
+  } catch (e) { console.warn("[ziel] Mitfahren", e); return { da: [], ohne: mit.map((x) => ({ name: x.name, tag: x.tag, grund: "Die Antwort des Servers fehlt. Sieh bitte in der Fahrgemeinschaft nach." })), ergebnis: null }; }
+}
+/** « Rückgängig » : chacun redescend. */
+export async function zusteigenZurueck(ergebnis, { hand = hausHand } = {}) {
+  if (!ergebnis) return { ok: true };
+  try { const { H, porten } = await hand(), r = await H.handZurueck(ergebnis, { porten }), s = r.schritte.find((x) => x.stand === H.STAND.erledigt && H.kannZurueck(x)); return s ? { ok: false, text: txt(s.grund) || "Das ließ sich nicht zurücknehmen." } : { ok: true }; } catch (e) { return { ok: false, text: txt(e && e.message) || "Die Antwort des Servers fehlt." }; }
+}
+
 /** L'ordre (lits compris) → le même avec les trajets à proposer, ou la phrase qui dit pourquoi il n'y en a pas. N'écrit rien. */
-export async function mitFahrten(a, stand, { drole = "", schreibRechte = null, rechnen = null, darf = hausDarf } = {}) {
+export async function mitFahrten(a, stand, { drole = "", schreibRechte = null, rechnen = null, darf = hausDarf, eingetragen = hausEingetragen, handDarf = hausHandDarf, an = dossierAn } = {}) {
   if (!a || !a.ok) return a;
   const [{ einsetzen }, { montagVon }, { wocheEntpacken }] = await Promise.all([import("./uebernehmenTuer.js"), import("./uebernehmen.js"), import("../v2/ziel/lesen/wocheEntpacken.js")]);
   const w = wocheEntpacken(L(stand && stand.weeks).find((x) => x && x.tag === a.args.weekTag)), montag = montagVon(w); if (!w || !montag) return a;
   //  une voiture à plusieurs demande deux personnes le même jour (règle de la maison)
-  const tage = a.args.tage.filter((d) => a.args.zeilen.filter((z) => z.perDay[d] && z.perDay[d].maId).length > 1).map((d) => isoTag(montag, d)); const bericht = (stand, text) => ({ ...a.nachJa, fahrten: { stand, text } }); if (!tage.length) return { ...a, nachJa: bericht("nichts", "Je Tag höchstens eine Person: kein gemeinsames Auto nötig") };
+  const mitDossier = an(), frei = mitDossier && (await Promise.resolve().then(handDarf).catch(() => false)) === true ? await platzFrei(a, montag, eingetragen) : [];   // [] : keine passende Fahrt ; null : nicht gelesen
+  const mit = frei && frei.filter((x) => !x.selbst), selbst = (frei || []).filter((x) => x.selbst);   // `selbst` : une Fahrgemeinschaft, que la main ne sait pas compléter : le service la complète
+  const mitTage = new Set((mit || []).map((x) => x.tag)), steigtEin = mit && mit.length ? zusteigText(mit) : "";
+  const tage = a.args.tage.filter((d) => !mitTage.has(d)).filter((d) => a.args.zeilen.filter((z) => z.perDay[d] && z.perDay[d].maId).length > 1).map((d) => isoTag(montag, d)); const bericht = (stand, text) => ({ ...a.nachJa, fahrten: { stand, text } });
+  if (steigtEin) {
+    //  un jour où quelqu'un monte dans une voiture déjà inscrite : aucune deuxième voiture n'est proposée ce jour-là ; qui reste sans place se nomme
+    const ohne = [...mitTage].reduce((n, d) => n + a.args.zeilen.filter((z) => z.perDay[d] && z.perDay[d].maId && !mit.some((x) => x.tag === d && x.maId === txt(z.perDay[d].maId))).length, 0), dazu = ohne || tage.length ? "Für die anderen trägst du die Fahrt danach ein" : "";
+    return { ...a, nachJa: bericht(dazu ? "teil" : "macht", [steigtEin, dazu].filter(Boolean).join(". ")), args: { ...a.args, fahrten: { tage: [], mit } }, zeilen: [...a.zeilen, ["Fahrten", steigtEin]],
+      offen: [...(dazu ? [`${dazu}.`] : []), ...a.offen.map((s) => s.replace("Unterkunft, Fahrzeug und Fahrt trägst du danach ein.", "Unterkunft trägst du danach ein.").replace("Fahrzeug und Fahrt trägst du danach ein.", "").trim()).filter(Boolean)] };
+  }
+  if (mitDossier && mit === null && !tage.length) return { ...a, nachJa: bericht("offen", "Die eingetragenen Fahrten sind nicht gelesen"), offen: ["Die eingetragenen Fahrten sind nicht gelesen.", ...a.offen] };
+  if (selbst.length && !tage.length) { const s = `${selbst[0].auftrag}${selbst.length > 1 ? ` und ${selbst.length - 1} weitere` : ""}`; return { ...a, nachJa: bericht("offen", `In der Fahrgemeinschaft eintragen: ${s}`), offen: [`In der Fahrgemeinschaft eintragen: ${s}.`, ...a.offen] }; }
+  if (!tage.length) return { ...a, nachJa: bericht("nichts", "Je Tag höchstens eine Person: kein gemeinsames Auto nötig") };
   const sagen = (s) => ({ ...a, nachJa: bericht("offen", s), offen: [s, ...a.offen] });
   if (!(await darf(drole, schreibRechte).catch(() => false))) return sagen("Dein Profil darf keine Fahrten vorschlagen. Das macht die Fahrgemeinschaft.");
   const danach = JSON.parse(JSON.stringify(w)); einsetzen(danach, a.args);   // la semaine telle que le « Ja » la laissera

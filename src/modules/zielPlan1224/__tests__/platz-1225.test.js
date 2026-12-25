@@ -3,11 +3,12 @@
 import { describe, it, expect } from "vitest";
 import { welt4Wochen } from "../../v2/ziel/__tests__/_welt4wochen.js";
 import { wocheEntpacken } from "../../v2/ziel/lesen/wocheEntpacken.js";
+import { normFunktion } from "../../../lib/funktionen.js";
 import { offenePosten } from "../../../lib/planung/wochenVorschlag.js";
 import { dreiPlaene } from "../dreiPlaene.js";
 import { auftragAus, ZP_TUER } from "../uebernehmen.js";
 import { kastenAus, zielPlanTueren } from "../uebernehmenTuer.js";
-import { platzVerteilen } from "../platz.js";
+import { nochGesucht, platzVerteilen } from "../platz.js";
 import { planIstAus } from "../planIst.js";
 
 const W = welt4Wochen({ wochen: 2 }), MONTAG = "2026-11-30", X = "Baustelle X", T5 = [0, 1, 2, 3, 4], kopie = (x) => JSON.parse(JSON.stringify(x));
@@ -41,7 +42,7 @@ describe("les places ouvertes d'abord", () => {
     expect(l.filter((x) => x.ok)).toHaveLength(1); expect(l.find((x) => !x.ok).refus.code).toBe("geaendert"); expect(h.lager.n).toBe(1); expect(h.lager.woche.blocks).toHaveLength(m.woche.blocks.length);
   });
   it("une place manque : elle seule fait un nouveau Kasten ; un « Rückgängig » reprend les deux par une écriture", async () => {
-    const m = mit([{ funktion: "100 SI" }, { funktion: "150 SA" }, { funktion: "300 SAS", wer: "Testperson 999" }]), R = rechne(m.stand), a = auftragAus(R.plaene[0], R, m.stand), h = haus(m.woche), vorher = JSON.stringify(h.lager.woche);
+    const m = mit([{ funktion: "100 SI" }, { funktion: "150 SA" }, { funktion: "300 SAS", wer: "Testperson 999" }]), R = rechne(m.stand, 3, { zusaetzlich: true }), a = auftragAus(R.plaene[0], R, m.stand), h = haus(m.woche), vorher = JSON.stringify(h.lager.woche);
     expect(zeile(a, "Im Plan")).toBe(`füllt 10 offene Posten in ${X} (Mo, Di, Mi, Do, Fr); neuer Eintrag für 5 weitere Posten (Mo, Di, Mi, Do, Fr)`); expect(a.offen.join(" ")).toContain("ist dort schon 1 Person eingeteilt");
     const r = await nimm(h, a); expect(r.neu).toBe(m.block + 1); expect(h.lager.woche.blocks[r.neu].pers).toHaveLength(1); expect(h.lager.woche.blocks[m.block].pers[2].perDay[0].gemeldet).toBe("Testperson 999");
     expect(await zurueck(h, a, r)).toEqual({ ok: true }); expect(h.lager.n).toBe(2); expect(JSON.stringify(h.lager.woche)).toBe(vorher);
@@ -68,6 +69,24 @@ describe("les places ouvertes d'abord", () => {
     expect(platzVerteilen(m.woche, a)).toMatchObject({ offenBleibt: 1, rest: { tage: [], zeilen: [] } }); expect(platzVerteilen(m.woche, a).fuellen).toHaveLength(1);
   });
 });
+describe("qui est déjà là compte (COORD, 25.12)", () => {
+  const voll = (n, tage = T5) => mit(["100 SI", "150 SA", "300 SAS"].slice(0, n).map((funktion, i) => ({ funktion, wer: `Schon ${i}` })), { tage });
+  const eigen = (m) => { m.woche.blocks[m.block].pers.forEach((p, i) => p.perDay.forEach((z) => { if (z.maId) z.maId = `ma-schon-${i}`; })); return m; };
+  it("« 3 Leute », 2 sont là : 1 est cherchée ; la phrase le dit ; « zusätzliche » en cherche 3", () => {
+    const m = eigen(voll(2)), R = rechne(m.stand); expect(R.ziel.schonDa).toEqual({ satz: "2 sind schon da, 1 wird gesucht.", zusaetzlich: false }); expect(R.ziel.personenJeSchicht).toBe(3);
+    for (const p of R.plaene) for (const t of p.tage) expect(t.personen).toHaveLength(1); const a = auftragAus(R.plaene[0], R, m.stand); expect(a.args.zeilen).toHaveLength(1);
+    const Z = rechne(m.stand, 3, { zusaetzlich: true }); expect(Z.ziel.schonDa).toEqual({ satz: "2 sind schon da. Das neue Team kommt dazu.", zusaetzlich: true }); expect(Z.plaene[0].tage[0].personen).toHaveLength(3);
+  });
+  it("tout le monde est là : aucun plan, et c'est dit ; un jour manque : ce jour seulement", async () => {
+    expect(rechne(eigen(voll(3)).stand)).toMatchObject({ plaene: [], satz: "Hier fehlt niemand: an allen gewählten Tagen sind schon genug Personen eingeteilt." });
+    const m = eigen(voll(3, [0, 1, 2, 3])), R = rechne(m.stand); expect(R.plaene[0].tage.map((t) => t.name)).toEqual(["Freitag"]); expect(R.ziel.schonDa.satz).toBe("Schon da: Mo 3, Di 3, Mi 3, Do 3, Fr 0. Noch gesucht: Mo 0, Di 0, Mi 0, Do 0, Fr 3.");
+    const h = haus(m.woche), r = await nimm(h, auftragAus(R.plaene[0], R, m.stand)); expect(r).toMatchObject({ ok: true, offen: 0 }); expect(h.lager.woche.blocks[r.neu].titles).toEqual(["", "", "", "", X, "", ""]);
+  });
+  it("autre heure ou Schicht annulée : ces personnes ne comptent pas ; un nombre dit ne se dépasse jamais", () => {
+    for (const o of [{ uhr: "22:00-06:00" }, { status: "Storniert" }]) expect(rechne(mit([{ funktion: "100 SI", wer: "Schon 1" }], o).stand).ziel.schonDa).toBeUndefined();
+    const team = [{ funktion: "100", anzahl: 1 }, { funktion: "150", anzahl: 1 }, { funktion: "300", anzahl: 1 }], da = { personen: 2, je: new Map([[normFunktion("100") || "100", 2]]) }; expect(nochGesucht(team, da, 3).reduce((s, p) => s + p.anzahl, 0)).toBe(1); expect(nochGesucht(team, da).reduce((s, p) => s + p.anzahl, 0)).toBe(2); expect(nochGesucht(team, { personen: 9, je: new Map() }, 3)).toEqual([]);
+  });
+});
 describe("ce qui a changé entre-temps", () => {
   it("une place prise avant le oui : rien ne s'écrit ; une place touchée après : rien n'est repris", async () => {
     const m = mit(DREI), R = rechne(m.stand), a = auftragAus(R.plaene[0], R, m.stand), h = haus(m.woche); h.lager.woche.blocks[m.block].pers[0].perDay[0].gemeldet = "Testperson 777"; expect((await nimm(h, a)).refus.code).toBe("geaendert"); expect(h.lager.n).toBe(0);
@@ -75,7 +94,7 @@ describe("ce qui a changé entre-temps", () => {
     const z = haus(m.woche), r3 = await nimm(z, a); z.lager.monate = "November 2026: Monat abgeschlossen, keine Änderung mehr möglich."; expect((await zurueck(z, a, r3)).refus.code).toBe("monat_geschlossen");
   });
   it("prévu et réel : un plan réparti sur deux Kästen se relit en entier", async () => {
-    const m = mit([{ funktion: "100 SI" }, { funktion: "150 SA" }, { funktion: "300 SAS", wer: "Testperson 999" }]), R = rechne(m.stand), a = auftragAus(R.plaene[0], R, m.stand), h = haus(m.woche); await nimm(h, a);
+    const m = mit([{ funktion: "100 SI" }, { funktion: "150 SA" }, { funktion: "300 SAS", wer: "Testperson 999" }]), R = rechne(m.stand, 3, { zusaetzlich: true }), a = auftragAus(R.plaene[0], R, m.stand), h = haus(m.woche); await nimm(h, a);
     const l = planIstAus([{ id: "v1", ts: "2026-11-28T08:00:00Z", ...h.lager.verlauf[0] }], new Map([[a.args.weekTag, h.lager.woche]]), { heute: "2026-12-10" }); expect(l[0].text).toContain("15 von 15 geplanten Einsätzen blieben wie geplant");
   });
 });
