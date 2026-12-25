@@ -20,7 +20,7 @@
 // ============================================================
 import { normalisieren, datumAus, uhrzeitAus } from "../assistent/lesehilfe.js";   // 23.12 : là où ces trois lectures vivent ; faktenraum.js emmenait la connaissance de Josan dans le Wochenplan
 import { FUNKTIONS_KATALOG } from "../funktionen.js";
-import { WOCHENTAG, postenAus, wochentagAus } from "./planSatzLesen.js"; export { postenAus, wochentagAus };
+import { postenAus, wochentagAus } from "./planSatzLesen.js"; export { postenAus, wochentagAus };
 import { emptyBlock } from "../woche.js";
 import { dayDate, isoDay } from "../dates.js";
 

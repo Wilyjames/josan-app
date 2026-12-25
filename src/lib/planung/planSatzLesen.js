@@ -8,7 +8,7 @@ import { FUNKTIONS_KATALOG } from "../funktionen.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
 
-export const WOCHENTAG = [
+const WOCHENTAG = [
   ["montag", "lundi", "monday"], ["dienstag", "mardi", "tuesday"], ["mittwoch", "mercredi", "wednesday"],
   ["donnerstag", "jeudi", "thursday"], ["freitag", "vendredi", "friday"], ["samstag", "sonnabend", "samedi", "saturday"],
   ["sonntag", "dimanche", "sunday"],
