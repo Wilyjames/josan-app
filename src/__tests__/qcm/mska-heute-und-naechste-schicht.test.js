@@ -203,7 +203,7 @@ describe("MSK.A ④ die Schale zeigt sie, die App schreibt sie", () => {
 
   it("AUS : die Schale trägt genau die drei `data-anker` von EXT-52, im Rendu kein data-testid", async () => {
     const anker = [...SCHLANK.matchAll(/data-anker=(?:"([^"]+)"|\{"([^"]+)"\s*\+)/g)].map((m) => m[1] || `${m[2]}<id>`).sort();
-    expect(anker).toEqual(["ma-schlank", "ma-tab-<id>", "ma-tabbar"]);
+    expect([...new Set(anker)]).toEqual(["ma-schlank", "ma-tab-<id>", "ma-tabbar"]);   // 25.12 : le dessin de perf:ma_erstes_bild_1225 porte les mêmes trois, aucun de plus
     expect(await rendern(telefon(undefined, KARTE_A()))).not.toContain("data-testid");
     for (const a of ['data-anker="ma-schlank"', 'data-anker="ma-tabbar"']) expect(SCHLANK, a).toContain(a);
   });

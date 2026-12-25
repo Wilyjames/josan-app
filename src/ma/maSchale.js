@@ -118,3 +118,68 @@ export function appHatEtwas(schale) {
   const m = haus.querySelector(".macontent"), laenge = (e) => (e.textContent || "").trim().length;
   return m ? laenge(m) > 150 : laenge(haus) - laenge(schale) > 60;
 }
+/** MA-TELEFON (25.12.2026, clé perf:ma_erstes_bild_1225) — l'écran de la Schicht d'abord, l'app après : `los` part quand cet écran est peint.
+ *  Un onglet caché ne peint pas : 120 ms au plus. */
+export const MA_BILD_ZUERST_SCHALTER = "perf:ma_erstes_bild_1225";
+export function bildZuerstAn(speicher = (typeof localStorage !== "undefined" ? localStorage : null)) { return heuteBlockAn(speicher) && gemerktAn(MA_BILD_ZUERST_SCHALTER, speicher); }
+export function nachDemBild(los) {
+  let da = false; const geh = () => { if (!da) { da = true; clearTimeout(uhr); los(); } }, uhr = setTimeout(geh, 120);
+  if (typeof requestAnimationFrame === "function") requestAnimationFrame(() => setTimeout(geh, 0));
+}
+
+// ------------------------------------------------------------------------------------------------
+//  Même clé — LE DESSIN DU PREMIER ÉCRAN. La tête et la barre du bas sont celles de l'app, au pixel (mesurées à 390 et 360, clair et sombre) :
+//  quand l'app prend la suite, elles ne bougent pas, seul le contenu change. Les feuilles de l'app ne sont pas encore là : tout est dit ici.
+//  Le thème et la taille choisis par la personne sont lus sur ce téléphone (josan:anzeige), comme l'app le fera.
+// ------------------------------------------------------------------------------------------------
+export const REITER_BILD = Object.freeze({
+  heute: "M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",
+  plan: "M5.5 4h13a2.5 2.5 0 0 1 2.5 2.5v13a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 19.5v-13A2.5 2.5 0 0 1 5.5 4zM8 2v4M16 2v4M3 10h18M8 14h2M14 14h2M8 18h2",
+  stunden: "M2.5 12a9.5 9.5 0 1 0 19 0 9.5 9.5 0 1 0-19 0M12 6.5V12l3.5 2",
+  chat: "M20.5 11.5a8.4 8.4 0 0 1-12.3 7.5L3.5 20.5l1.5-4.4a8.4 8.4 0 1 1 15.5-4.6zM8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01",
+  tank: "M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16M3 21h13M15 9h2a2 2 0 0 1 2 2v5.5a1.5 1.5 0 0 0 3 0V8l-3-3M7 7h5",
+  material: "M21 8 12 3 3 8v8l9 5 9-5zM3 8l9 5 9-5M12 13v8",
+});
+export const GLOCKE_BILD = "M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0";
+
+/** Thème et taille gardés sur ce téléphone. Rien de lu : clair, 100 %. */
+export function anzeigeHier(speicher = (typeof localStorage !== "undefined" ? localStorage : null)) {
+  try { const a = JSON.parse(speicher.getItem("josan:anzeige") || "{}"), f = Number(a.fsProzent) || (a.fs === "gross" ? 115 : 100); return { dunkel: a.theme === "dunkel", mal: Math.min(1.6, Math.max(0.8, f / 100)) }; } catch { return { dunkel: false, mal: 1 }; }
+}
+
+/** Son propre nom, gardé avec le dernier plan lu (modules/ma-design/letzterPlan.js), pour ce Mitarbeiter seulement ; sinon « ». */
+export function namenHier(maId, speicher = (typeof localStorage !== "undefined" ? localStorage : null)) {
+  try { const k = JSON.parse(speicher.getItem("josan:ma:letzter_plan") || "null"); return k && maId && k.konto === String(maId) && typeof k.wer === "string" ? k.wer : ""; } catch { return ""; }
+}
+
+/** Le salut, le prénom, le jour et les initiales, comme dans la tête de l'app (lib/hotfixEntlasten1215.js) ; à l'heure de Berlin. */
+export function kopfWorte(name, jetzt = new Date()) {
+  const teile = String(name || "").trim().split(/\s+/).filter(Boolean); let std = jetzt.getHours(), datum = "";
+  try { std = Number(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Berlin", hour: "2-digit", hourCycle: "h23" }).format(jetzt)); datum = new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", weekday: "short", day: "2-digit", month: "2-digit", year: "numeric" }).format(jetzt); } catch { /* vieux WebView : l'heure du téléphone, sans date */ }
+  return { wort: std < 5 ? "Schöne Nacht" : std < 11 ? "Guten Morgen" : std < 18 ? "Guten Tag" : "Guten Abend", vorname: /@|^[0-9a-f-]{16,}$/i.test(teile[0] || "") || /^(master|admin|administrator|dispo|disposition|mitarbeiter)$/i.test(teile[0] || "") ? "" : teile[0] || "", datum, kurz: (/(\d+)\s*$/.exec(String(name || "")) || [])[1] || teile.slice(0, 2).map((w) => Array.from(w)[0].toUpperCase()).join("") };
+}
+
+const HELL = "--g:#FAF8F4;--k:#F6F4EE;--t:#1A2738;--t2:#1C2027;--l:#5F6672;--o:#6F5926;--og:#8A6F31;--ob:#7A5A12;--fl:#FFFFFF;--li:#EAE5DB;--n:#FFFDF8;--nl:#EEEAE1;--s:#45505F;--rh:#0C1826";
+const DUNKEL = "--g:#141922;--k:#171A20;--t:#E4EAF2;--t2:#F1ECE2;--l:#9AA4B2;--o:#D4BC85;--og:#D4BC85;--ob:#E0C27A;--fl:#1B222D;--li:#28323F;--n:#1F232B;--nl:#282D37;--s:#A4AFBE;--rh:#28323F";
+export const BILD_CSS = `.masb{${HELL};--m:1;min-height:100vh;box-sizing:border-box;background:var(--g);color:var(--t);font:400 calc(15px*var(--m))/1.45 var(--jf);-webkit-font-smoothing:antialiased}
+.masb.dunkel{${DUNKEL}}
+.masb *{box-sizing:border-box}.masb svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+.masb-k{display:flex;align-items:center;gap:12px;padding:max(16px,env(safe-area-inset-top,0px)) 16px 4px;background:var(--k)}
+.masb-h{flex:1;min-width:0;position:relative;top:-1.5px}
+.masb-h small{display:block;font-size:calc(13px*var(--m));font-weight:600;line-height:1.3;color:var(--t2)}.masb-h small+small{margin-top:1.6px;line-height:1.4;color:var(--l)}.masb-h i{font-style:normal;color:var(--o)}
+.masb-h b{display:block;font-size:calc(20px*var(--m));font-weight:600;line-height:1.25;letter-spacing:-.01em;color:var(--t2)}
+.masb-r{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--fl);box-shadow:inset 0 0 0 1px var(--li)}
+.masb-a{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#1B324E;color:#FFFFFF;font-size:14px;font-weight:600;box-shadow:0 0 0 2px var(--fl),0 0 0 3px #D4BC85}
+.masb-i{padding:14px 16px 96px;animation:masb .16s ease-out}
+.masb-z{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px}
+.masb-d{display:flex;flex-direction:column;align-items:center;padding-top:10px;color:var(--l)}.masb-d small{font-size:calc(13px*var(--m));font-weight:600;letter-spacing:.05em;text-transform:uppercase}.masb-d b{font-size:calc(17px*var(--m));font-weight:600;line-height:1.3;font-variant-numeric:tabular-nums}
+.masb-d.heute small{color:var(--og)}.masb-d.heute b{width:34px;height:34px;margin-top:2px;border-radius:50%;display:grid;place-items:center;background:#0C1826;color:#FFFFFF;font-size:15px;box-shadow:0 0 0 3px rgba(176,137,60,.55)}
+.masb-c{padding:12px 16px 14px;border-radius:20px;background:var(--fl);box-shadow:inset 0 0 0 1px var(--li)}.masb-c.heute{box-shadow:inset 0 0 0 2px var(--rh)}
+.masb-c b{display:block;font-size:calc(17px*var(--m));font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums}.masb-c span{display:block;margin-top:3px;font-weight:500;color:var(--s);overflow-wrap:anywhere}
+.masb-w{margin:24px 0 8px 54px;font-size:calc(13px*var(--m));font-weight:500;color:var(--l)}
+.masb-s{margin:16px 0 0 54px;font-size:calc(13px*var(--m));color:var(--l)}
+.masb-n{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(6,1fr);padding:4px 6px max(1px,env(safe-area-inset-bottom));background:var(--n);border-top:1px solid var(--nl)}
+.masb-n button{position:relative;min-width:0;min-height:48px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0;border:0;background:none;font:500 calc(12px*var(--m))/1.2 var(--jf);color:var(--l);cursor:pointer}
+.masb-n button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.masb-n button.on{color:var(--t2)}.masb-n button.on svg{color:var(--ob);stroke-width:2.1}.masb-n button.on:before{content:"";position:absolute;top:-4px;width:22px;height:3px;border-radius:0 0 3px 3px;background:#C29A4B}
+@keyframes masb{from{opacity:0}to{opacity:1}}@media (prefers-reduced-motion:reduce){.masb-i{animation:none}}`;
+

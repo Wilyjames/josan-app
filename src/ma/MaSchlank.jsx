@@ -27,10 +27,11 @@ import { useEffect, useRef, useState } from "react";
 import { tt } from "../i18n.js";
 import { faul } from "../components/FaulerBildschirm.jsx";
 import { C } from "../styles/tokens.js";
-import { MA_REITER, MA_START_REITER, schaleFuer, heuteKarteLesen, heuteBlockAn, heuteSofortAn, appHatEtwas, SCHALE_HOECHSTENS_MS } from "./maSchale.js";   // MSK.A : la Heute-Karte et sa clé (ma:heute_block_1219), même chunk
+import { MA_REITER, MA_START_REITER, schaleFuer, heuteKarteLesen, heuteBlockAn, heuteSofortAn, appHatEtwas, bildZuerstAn, nachDemBild, REITER_BILD, GLOCKE_BILD, BILD_CSS, anzeigeHier, namenHier, kopfWorte, SCHALE_HOECHSTENS_MS } from "./maSchale.js";   // MSK.A : la Heute-Karte et sa clé (ma:heute_block_1219), même chunk
 
-const ladeApp = () => import("../legacy/App.jsx");
-const App = faul(ladeApp);
+const ladeAppRoh = () => import("../legacy/App.jsx");
+const ladeApp = () => ladeAppRoh().then((m) => (bildZuerstAn() ? new Promise((da) => nachDemBild(() => da(m))) : m));   // MA-TELEFON 25.12 : sous la clé, l'écran de la Schicht est peint avant que l'app ne se dessine
+const App = faul(ladeAppRoh);
 
 const S = {
   kopf: { display: "flex", alignItems: "center", gap: 12, padding: "12px 16px", fontWeight: 600, fontFamily: "var(--jf)" },
@@ -97,10 +98,41 @@ function HeuteBlock({ karte }) {
   );
 }
 
+/** MA-TELEFON 25.12 (clé perf:ma_erstes_bild_1225, AUS : jamais rendu) — le premier écran : la tête et la barre de l'app, et la Schicht gardée au milieu.
+ *  La vraie semaine se dessine derrière et prend sa place. Rien d'inventé : sans carte, une seule ligne dit « Wird geladen … ». */
+const Bild = ({ d, g = 22 }) => <svg width={g} height={g} viewBox="0 0 24 24" aria-hidden="true"><path d={d} /></svg>;
+const zeitWort = (z) => String(z || "").replace(/^(\d{1,2}:\d{2})\s*[-–]\s*(\d{1,2}:\d{2})$/, "$1 – $2");
+function Tag({ z, heute = false }) {
+  const [wt, dat] = tagKurz(z.tag || heuteIso()).split(" ");
+  return <div className="masb-z"><div className={"masb-d" + (heute ? " heute" : "")}><small>{wt}</small><b>{(dat || "").slice(0, 2)}</b></div><div className={"masb-c" + (heute ? " heute" : "")}><b>{zeitWort(z.zeit)}</b><span>{z.ort}</span></div></div>;
+}
+function BildSchale({ name, karte, jetzt, waehlen, gewaehlt, innen, davor }) {
+  const [a] = useState(() => anzeigeHier()), k = kopfWorte(name), titel = (MA_REITER.find(([id]) => id === jetzt) || MA_REITER[1])[1], zeigt = karte && !gewaehlt;
+  return (
+    <div className={"ma-schlank masb" + (a.dunkel ? " dunkel" : "")} data-anker="ma-schlank" ref={innen} style={{ "--m": a.mal, ...(davor ? { position: "fixed", inset: 0, zIndex: 8900, overflowY: "auto" } : {}) }}>
+      <style>{BILD_CSS}</style>
+      <header className="masb-k">
+        <div className="masb-h"><small>{tt(k.wort)}{k.vorname ? <>, <i>{k.vorname}</i></> : null}</small><small>{k.datum}</small><b>{tt(titel)}</b></div>
+        <span className="masb-r" aria-hidden="true"><Bild d={GLOCKE_BILD} g={18} /></span><span className="masb-a" aria-hidden="true">{k.kurz}</span>
+      </header>
+      <main className="masb-i">
+        {zeigt ? <section aria-label={tt("Deine Schichten")} data-testid="ma-schlank-heute">
+          {karte.heute ? <Tag z={karte.heute} heute /> : null}
+          {karte.naechste ? <><p className="masb-w">{tt("Nächste Schicht")}</p><Tag z={karte.naechste} /></> : null}
+        </section> : null}
+        <p role="status" aria-live="polite" className="masb-s">{gewaehlt ? tt("Wird geöffnet …") : tt("Wird geladen …")}</p>
+      </main>
+      <nav className="masb-n" data-anker="ma-tabbar">
+        {MA_REITER.map(([id, wort]) => <button key={id} type="button" data-anker={"ma-tab-" + id} className={jetzt === id ? "on" : ""} aria-current={jetzt === id ? "page" : undefined} onClick={() => waehlen(id)}><Bild d={REITER_BILD[id]} /><span>{tt(wort)}</span></button>)}
+      </nav>
+    </div>
+  );
+}
+
 export default function MaSchlank(props) {
   const { account } = props;
   const schale = schaleFuer(account, typeof window !== "undefined" ? window.location : null);   // K3-MA : unbekannte Route → App
-  const [voll, setVoll] = useState(!schale);
+  const [voll, setVoll] = useState(!schale), [bildZuerst] = useState(() => !!schale && bildZuerstAn());
   // H7 · K3 04-16 (constat du 30.10.2026) — UN TAP SUR UN ONGLET NE DOIT PAS VIDER L'ÉCRAN.
   // `waehlen` posait `setVoll(true)` au tap : la coque disparaissait aussitôt et
   // rendait <App/>, dont le code n'est pas forcément là — l'écran restait vide
@@ -127,7 +159,7 @@ export default function MaSchlank(props) {
   }, [fragt, kontoId, maId]);
 
   // Même clé : l'app est là mais n'a encore rien écrit → la coque reste devant elle, un onglet touché passe à l'app (elle écoute `popstate`).
-  const [vorhang] = useState(() => !!schale && heuteBlockAn() && heuteSofortAn()), [davor, setDavor] = useState(vorhang); const schaleRef = useRef(null);
+  const [vorhang] = useState(() => !!schale && heuteBlockAn() && (heuteSofortAn() || bildZuerst)), [davor, setDavor] = useState(vorhang); const schaleRef = useRef(null);
   useEffect(() => {
     if (!voll || !davor) return undefined;
     const bis = Date.now() + SCHALE_HOECHSTENS_MS, uhr = setInterval(() => { if (Date.now() >= bis || appHatEtwas(schaleRef.current)) setDavor(false); }, 80);
@@ -147,7 +179,8 @@ export default function MaSchlank(props) {
   // MSK.A : clé AUS → null, la coque d'hier à l'octet ; AN → la carte de CE compte pour AUJOURD'HUI (téléphone partagé).
   const gemerkt = heuteBlockAn() ? heuteKarteLesen({ konto: account && account.id, heute: heuteIso(), uhr: jetztUhr() }) : null;
   const heuteBlock = heuteBlockAn() && !fragt ? <HeuteBlock karte={(sofort && sofort.karte) || (sofort && gemerkt ? { ...gemerkt, unklar: true } : gemerkt)} /> : null;   // fragt : « Wird geladen … » steht darunter, noch kein Urteil
-  const schirm = (
+  const karteJetzt = (sofort && sofort.karte) || (gemerkt && (gemerkt.heute || !sofort) ? gemerkt : null);   // une carte sans la Schicht d'aujourd'hui, pendant qu'on la redemande : pas encore de réponse
+  const schirm = bildZuerst ? <BildSchale name={name || namenHier(maId)} karte={fragt ? null : karteJetzt} jetzt={jetzt} waehlen={waehlen} gewaehlt={gewaehlt} innen={schaleRef} davor={voll} /> : (
     <div className="ma-schlank" data-anker="ma-schlank" ref={schaleRef} style={voll ? S.davor : undefined}>
       <header style={S.kopf}><span>JOSAN</span>{name ? <span style={{ fontWeight: 400 }}>{name}</span> : null}</header>
       <nav className="tabbar" data-anker="ma-tabbar" style={S.nav}>
