@@ -9,7 +9,7 @@
 /* `data-wpl-da`, posé sur la coque (`.shell`) : au bureau, le rond « W » flotte au-dessus de la page et ouvrirait un second champ, même `id`, par-dessus celui de Wily, qui est déjà là.
    Il se tait, et revient dès qu'on part ; seul le bouton : sa fenêtre, ouverte d'un autre écran, resterait. Jusqu'à 620 px il vit dans la barre du bas, qui ne bouge jamais d'un écran à l'autre : il y reste. */
 @media (min-width:621px){[data-wpl-da]>.jt-tor>.jd-knopf:not(#_){display:none}}
-[data-wpl-schmal]>:is([data-anker="katalog.tor"],[data-anker="woerterbuch.tor"]):not(#_):not(#_){width:min(var(--wpl-spalte,49.5rem),100%);margin-inline:auto}   /* sous l'Unterhaltung : la même colonne qu'elle (Kopf.jsx) */
+[data-wpl-schmal]>:is([data-anker="katalog.tor"],[data-anker="woerterbuch.tor"]):not(#_):not(#_){width:min(49.5rem,100%);margin-inline:auto}   /* sous l'Unterhaltung : la même colonne qu'elle (Kopf.jsx) */
 [data-wpl-auf]:not([data-wpl-fragt])>:is([data-anker="katalog.tor"],[data-anker="woerterbuch.tor"]):not(#_){display:none}
 [data-wpl-auf]>:is([data-anker="katalog.tor"],[data-anker="woerterbuch.tor"]):not(#_){--wpl-fs-titel:var(--fs-lg);--wpl-fs-text:calc(var(--fs-md)*1.077);--wpl-fs-note:calc(var(--fs-sm)*1.0417);min-width:0;margin:2rem 0 0;color:var(--tinte)}
 [data-wpl-auf]>:is([data-anker="katalog.tor"],[data-anker="woerterbuch.tor"]):not(#_) :is(.kat-wrap,.wb){position:relative;isolation:isolate;display:grid;grid-template-rows:auto auto;gap:0;min-width:0;max-height:none;margin:0;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible}

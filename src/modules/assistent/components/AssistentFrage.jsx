@@ -65,7 +65,7 @@ import {
   urteilFuer,
 } from "../../../lib/assistent/rueckmeldung.js";
 import AuftraegeListe from "./AuftraegeListe.jsx";
-import RueckmeldungLeiste from "./RueckmeldungLeiste.jsx"; import AntwortRuhig from "../antwortRuhig/AntwortRuhig.jsx"; import { ruhigFuer } from "../antwortRuhig/schalter.js";   /* 25.12 (josan:antwort_ruhig_1225, AUS : la réponse d hier) */ import JosanHoert, { ladeWort } from "./JosanHoert.jsx";
+import RueckmeldungLeiste from "./RueckmeldungLeiste.jsx"; import AntwortRuhig from "../antwortRuhig/AntwortRuhig.jsx"; import { ruhigFuer } from "../antwortRuhig/schalter.js"; import { useFeldUnten } from "../antwortRuhig/feldUnten.js";   /* 25.12 (josan:antwort_ruhig_1225, AUS : la réponse d hier) */ import JosanHoert, { ladeWort } from "./JosanHoert.jsx";
 import { geraeteSpeicher } from "../../smart/speicher.js";   // SMART CH3 (12.11) : un seul stockage pour la coque et l'assistant
 import Loesungen from "../../../components/loesen/Loesungen.jsx"; import { loestAn } from "../../../components/loesen/schalter.js";
 import { aufGezeigte, nurGezeigt } from "../sofort1224.js"; import { genauOeffnen } from "../genauOeffnen1224.js"; import { teileOrdre, teileOrdnen } from "../korrektur1224.js"; import { zusammenBefehl, zusammenLesen } from "../zusammen1224.js"; import { gewacht } from "../voll1224/kartenWache.js"; import { planFrei } from "../voll1224/planFrei.js"; import { mitTelefon } from "../telefonLink.jsx"; import { mitDatei } from "../antwortDatei1224.js"; import { offeneAntwort, vorFolge } from "../alltag1224.js"; import { anzeigeSetzen } from "../anzeige1224.js"; import { fuersOhr, gliedern, sprechtext, berufFuer, grussFuer, vorname, BLOCK_SICHTBAR } from "../../../lib/assistent/lesart.js"; import AntwortPremium from "../antwortPremium/AntwortPremium.jsx"; import { mitwachsen, unterwegs, nichtsBereit, orteAnTagen, kurzGesagt, fragtZurueck, ergebnisGesagt, fertigGelesen } from "../unterwegs.js"; import { weltMitPlan, zwillingFragt, warumSache, motorSagt, zwillingWaermen, zwillingAntwort, zwillingOeffnen, WARTET } from "../../planspielFassung/josan/kopf.js"; /* EIN KOPF (S7-EINS, josan:zwilling_eins_1223 ; AUS : null, rien) */ import { reiterUmbruch } from "../antwortPremium/AntwortBreit.jsx";   // D16 (Z1, 13.12.2026) : la réponse en carte à chiffres, josan:antwort_premium_1213 (AUS = Antwort tel quel)
@@ -444,7 +444,7 @@ export default function AssistentFrage({
   // Wortlaut 455 lot C — les ordres permanents de l'appareil (`null` = non lus).
   const [dauer, setDauer] = useState(() => (gross ? dauerauftraegeLesen(sp) : null));
   const diktat = useRef(null);
-  const ende = useRef(null);
+  const ende = useRef(null); useFeldUnten(ende, ruhig && gross, faden.length);
   const zaehler = useRef(0); const jaRef = useRef(false); const sprichDann = useRef(null);
   // JOSAN HANDELN 3 : le livre des ordres change aussi quand un AUTRE appareil écrit ; les ordres qu une app fermée a laissés « offen » se soldent.
   useEffect(() => {

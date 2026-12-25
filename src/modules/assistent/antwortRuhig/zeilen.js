@@ -1,4 +1,5 @@
 // 25.12.2026 · DIE RUHIGE ANTWORT — was in welcher Spalte steht. PUR : aus den Blöcken von lesart.js#gliedern, kein Wort erfunden, keines verloren.
+import { BLOCK_TITEL } from "../../../lib/assistent/lesart.js";
 import { lesartSatz } from "../fadenRegeln.js";
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
@@ -13,6 +14,8 @@ function stuecke(zeile) {
 }
 /** Erst die Angaben, dann « Was jetzt? » und die Frage dazu. */
 export const geordnet = (bloecke) => [...bloecke.filter((b) => !DANACH.has(b.id)), ...bloecke.filter((b) => DANACH.has(b.id))];
+/** « Fakten » sagt nichts : die Zeilen stehen ohne Überschrift. */
+export const titelVon = (b) => (b.titel && b.titel !== BLOCK_TITEL.fakten ? b.titel : "");
 /** Eine Zeile je Ding : { name, teile, pille, tun }. `teile` sind die Stücke zwischen « · » : jedes bekommt seine Spalte. */
 export function zeilenVon(b) {
   const karten = (b.karten || []).map((k) => { return { name: txt(k.name), ...stuecke(txt(k.zeile)), pille: txt(k.pastille), tun: null }; });
@@ -35,7 +38,7 @@ export function angenommen(eintrag) {
 /** Die ganze Antwort als Text (Kopieren) : Satz, Zeilen, Hinweise. */
 export function alsText(g) {
   const l = []; if (g.kopf) l.push(txt(g.kopf.text));
-  for (const b of geordnet(g.bloecke)) { l.push(""); if (b.titel && b.id !== "fakten") l.push(`${b.titel}:`); for (const z of zeilenVon(b)) l.push(`– ${[z.name, z.teile.join(z.trenner), z.pille].filter(Boolean).join(z.wort ? ": " : " · ")}`); }
+  for (const b of geordnet(g.bloecke)) { l.push(""); if (titelVon(b)) l.push(`${titelVon(b)}:`); for (const z of zeilenVon(b)) l.push(`– ${[z.name, z.teile.join(z.trenner), z.pille].filter(Boolean).join(z.wort ? ": " : " · ")}`); }
   if (g.hinweise.length) l.push("", ...g.hinweise.map((s) => txt(s.text))); if (g.rueckfrage) l.push("", txt(g.rueckfrage.text));
   return l.join("\n").replace(/\n{3,}/g, "\n\n").trim();
 }

@@ -46,7 +46,6 @@
 .jr-knopf:disabled{opacity:.55;cursor:default}
 .jr-klein{flex:none;margin:0;padding:.25rem .625rem;border:1px solid var(--linie-stark,var(--linie));border-radius:.5rem;background:none;color:var(--tinte);font:inherit;font-size:var(--fs-md);font-weight:600;line-height:1.4;cursor:pointer}
 .jr-icons{display:inline-flex;align-items:center;gap:.125rem;margin-inline-start:-.4375rem}
-.jr-tun>*+.jr-icons{margin-inline-start:.125rem}
 .jr-ic{display:grid;place-items:center;width:2.125rem;height:2.125rem;min-width:0;min-height:0;margin:0;padding:0;border:0;border-radius:.5rem;background:none;color:var(--tx-muted);cursor:pointer;transition:background-color .15s,color .15s}
 .jr-ic:hover:not(:disabled){background:var(--jr-form,transparent);color:var(--tinte)}
 .jr-ic.an{color:var(--akzent-tx)}
@@ -77,6 +76,8 @@
 .ja.ja-ruhig:not(#_):not(#_)>.ja-beispiele{display:flex;flex-flow:row wrap;justify-content:center;gap:.5rem;width:min(var(--jr-spalte),100%);margin:auto auto .75rem;padding:0;border:0;background:none}
 .ja.ja-ruhig:not(#_):not(#_)>.ja-beispiele>.ja-chip{display:inline-flex;align-items:center;width:auto;min-height:2.25rem;margin:0;padding:.375rem .9375rem;border:1px solid var(--linie-stark,var(--linie));border-radius:1.25rem;background:var(--flaeche);box-shadow:none;color:var(--tx-body);font-size:var(--fs-md);font-weight:500;line-height:1.35;text-align:start}
 .ja.ja-ruhig:not(#_):not(#_)>.ja-beispiele>.ja-chip::before,.ja.ja-ruhig:not(#_):not(#_)>.ja-beispiele>.ja-chip::after{content:none}
+
+.ja.ja-gross.ja-ruhig:not(#_):not(#_)>.gl-tuer{box-sizing:border-box;width:min(var(--jr-spalte),100%);margin-inline:auto;margin-bottom:1rem}
 
 /* ---------- la page de Wily sans la plateforme : la même colonne, le champ au pied ---------- */
 .ja.ja-gross.ja-ruhig:not(#_):not(.wpl *){display:flex;flex-direction:column;min-height:calc(100dvh - 9rem)}

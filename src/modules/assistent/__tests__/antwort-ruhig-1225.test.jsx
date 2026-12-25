@@ -5,6 +5,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import AntwortRuhig from "../antwortRuhig/AntwortRuhig.jsx";
 import { alsText, angenommen, geordnet, spaltenVon, zeilenVon } from "../antwortRuhig/zeilen.js";
 import { ANTWORT_RUHIG_SCHALTER, antwortRuhigAn, antwortRuhigSetzen, ruhigFuer } from "../antwortRuhig/schalter.js";
+import { zurueckUm } from "../antwortRuhig/feldUnten.js";
 import { gliedern } from "../../../lib/assistent/lesart.js";
 
 const F = { art: "antwort", saetze: [
@@ -56,6 +57,12 @@ describe("ein Block, eine Reihe", () => {
     expect(bild({ eintrag: { ...X, f: { ...F, gesten: [{ id: "x", text: "Senden", refus: { text: "Dafür fehlt dir das Recht." } }] } } })).toMatch(/disabled=""[^>]*title="Dafür fehlt dir das Recht\."/);
   });
   it("die Annahme als Satz, mit « Ändern »", () => { const h = bild({ eintrag: { ...X, text: "und morgen" }, onAendern: () => {} }); expect(h).toContain("Ich habe „Wer arbeitet morgen?“ verstanden."); expect(h).toContain("Ändern"); });
+});
+
+describe("das Feld am Fuß", () => {
+  it("eine kurze Antwort : die Seite geht genau so weit zurück, dass das Feld am Fuß liegt ; nie vorwärts, nie über den Anfang", () => {
+    expect(zurueckUm({ feld: 740, hoehe: 950, abstand: 12, oben: 600 })).toBe(198); expect(zurueckUm({ feld: 938, hoehe: 950, abstand: 12, oben: 600 })).toBe(0); expect(zurueckUm({ feld: 740, hoehe: 950, abstand: 12, oben: 50 })).toBe(50);
+  });
 });
 
 describe("AssistentFrage", () => {

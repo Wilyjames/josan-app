@@ -14,7 +14,7 @@ import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
 import Herkunft from "../../smart/components/Herkunft.jsx";
 import { mitTelefon } from "../telefonLink.jsx";
 import { zustaendigZeile } from "../zustaendig.js";
-import { alsText, angenommen, geordnet, spaltenVon, zeilenVon } from "./zeilen.js";
+import { alsText, angenommen, geordnet, spaltenVon, titelVon, zeilenVon } from "./zeilen.js";
 import "./ruhig.css";
 
 const PFAD = Object.freeze({
@@ -34,7 +34,7 @@ function Zeilen({ b, onTun }) {
   const nurNamen = alle.length > 1 && alle.every((z) => z.name && !z.teile.length && !z.pille), n = spaltenVon(alle), zeigt = offen || alle.length <= grenze + 1 ? alle : alle.slice(0, grenze), rest = alle.length - zeigt.length;
   return (
     <section className="jr-block" data-anker="assistent.block" data-block={b.id}>
-      {b.titel && b.id !== "fakten" ? <h4 className="jr-titel">{tt(b.titel)}{b.zahl ? <span>{b.zahl}</span> : null}</h4> : null}
+      {titelVon(b) ? <h4 className="jr-titel">{tt(b.titel)}{b.zahl ? <span>{b.zahl}</span> : null}</h4> : null}
       <ul className={"jr-liste" + (nurNamen ? " namen" : "")} data-spalten={n}>
         {zeigt.map((z, i) => (
           <li key={i} className={"jr-zeile" + (z.name ? "" : " satz") + (z.wort ? " wort" : "") + (z.pille || z.tun ? " mit" : "")} data-anker="assistent.satz">
