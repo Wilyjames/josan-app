@@ -28,7 +28,7 @@ function nichtSondern(s, welt, jetzt) {
 }
 /** → `{ satz }`, `{ kopf, mehr, chips }` (nichts wird geändert) oder null. */
 function planNicht(s, weeks, welt, jetzt) {
-  const k = txt(ohneGrund(s).satz).replace(/[\s.!]+$/u, ""); if (!NEG.test(k) || ANDERS.test(k) || FREMD.test(k) || /\?/u.test(s)) return null; if (SONDERN.test(s)) return nichtSondern(s, welt, jetzt);
+  const k = txt(ohneGrund(s).satz).replace(/[\s.!]+$/u, ""); if (!NEG.test(k) || ANDERS.test(k) || FREMD.test(s) || /(?:^|\s)(?:\p{L}*kontroll\p{L}*|audits?|prüfung\p{L}*|\p{L}*termin\p{L}*|besprechung|wartung)(?!\p{L})/iu.test(s) || /\?/u.test(s)) return null; if (SONDERN.test(s)) return nichtSondern(s, welt, jetzt);
   const P = leute(k, welt).personen, O = orte(k, welt), T = tage(k, jetzt), iso = (T && T.iso) || [], ohne = k.replace(NEG, "").replace(/\s+(?:doch|mehr|bitte)(?=\s|$)/giu, "").trim(); if (!P.length && !O.length) return null;
   if (!P.length && O.length === 1 && iso.length === 1 && ABSAGE.test(ohne)) return { satz: `Nimm die Absage in ${O[0]} ${am(iso)} zurück` };
   const da = (p) => iso.flatMap((i) => schichtenDer(weeks, p, i).map((x) => ({ i, ...x }))), geht = P.length === 1 && O.length === 1 && iso.length === 1 && !BEFEHL.test(k) && !GRUNDFORM.test(ohne) && GEHT.test(k) && teile(k).every((w) => teile(P[0].name).includes(w) || teile(O[0]).includes(w) || FUELL.test(w) || GEHT.test(w) || /^(?:nicht|nich|mehr|doch)$/iu.test(w));
