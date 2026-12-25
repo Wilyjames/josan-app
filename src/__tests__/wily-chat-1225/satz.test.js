@@ -1,0 +1,39 @@
+// « Wily damit beauftragen » (team:wily_aus_chat_1225) : aus der Nachricht eines Kollegen der Satz, den man selbst sagen würde ; was in den Chat zurückgeht. Erfundene Welt.
+import { describe, it, expect } from "vitest";
+import { satzAusNachricht, andereSicht, mitTag } from "../../modules/wilyChat1225/satz.js";
+import { weitereZeilen } from "../../modules/assistent/wirt1224.js";
+import { ergebnisText } from "../../modules/wilyChat1225/post.js";
+const W = { personen: ["Linus Tannreich", "Bruno Probst-Probe", "Dario Beispiel"], baustellen: ["Testdorf BÜ", "Musterstadt Gbf"], kunden: [] }, JETZT = new Date("2026-12-25T10:00:00Z"), HEUTE = "2026-12-25T08:00:00Z";
+const s = (text, mehr = {}) => (satzAusNachricht({ text, von: "Linus Tannreich", am: HEUTE, woerter: W, jetzt: JETZT, ...mehr }) || {}).satz;
+describe("der Satz", () => {
+  it.each([
+    ["ich brauche am Montag ein Auto", "Linus Tannreich braucht am Montag ein Auto"], ["Hi Chef, kannst du mir den Bus 5 geben?", "kannst du Linus Tannreich den Bus 5 geben?"],
+    ["Hallo zusammen, am Dienstag kann ich nicht", "am Dienstag kann Linus Tannreich nicht"], ["ich hab noch keine Unterkunft für nächste Woche", "Linus Tannreich hat noch keine Unterkunft für nächste Woche"],
+    ["ich fahre morgen nach Testdorf BÜ, trag mich bitte ein", "Linus Tannreich fährt morgen nach Testdorf BÜ, trag Linus Tannreich bitte ein"], ["Mein Auto ist kaputt", "Auto von Linus Tannreich ist kaputt"],
+    ["↪ Weitergeleitet\nWer fährt morgen?", "Wer fährt morgen?"], ["Schick Bruno den Plan\nDanke", "Schick Bruno den Plan. Danke"], ["ich xyzt das", "ich xyzt das"],
+  ])("%s → %s", (von, nach) => expect(s(von)).toBe(nach));
+  it("ohne Namen bleibt das Ich, eine eigene Nachricht auch ; zu kurz : nichts", () => { expect(andereSicht("ich brauche Hilfe", "")).toBe("ich brauche Hilfe"); expect(s("ich brauche Hilfe", { mein: true })).toBe("ich brauche Hilfe"); expect(satzAusNachricht({ text: "ok" })).toBe(null); });
+  it("« morgen » und « Montag » gelten vom Tag der Nachricht aus", () => {
+    const g = "2026-12-23T16:00:00Z"; expect(mitTag("Plan Bruno morgen ein", g, JETZT)).toBe("Plan Bruno am 24.12.2026 ein"); expect(mitTag("ab Montag fehlt einer", g, JETZT)).toBe("ab 28.12.2026 fehlt einer"); expect(mitTag("Am Mittwoch ist Prüfung", g, JETZT)).toBe("Am 30.12.2026 ist Prüfung");
+    expect(mitTag("jeden Morgen um 6", g, JETZT)).toBe("jeden Morgen um 6"); expect(mitTag("Plan Bruno morgen ein", HEUTE, JETZT)).toBe("Plan Bruno morgen ein"); expect(mitTag("bis übermorgen", g, JETZT)).toBe("bis 25.12.2026");
+  });
+  it("« ihm » und « dort » kommen aus dem Verlauf, nur wenn es eindeutig ist, und man sieht es", () => {
+    const vorher = [{ text: "Bruno ist ab Montag in Testdorf BÜ" }, { text: "alles klar" }], r = satzAusNachricht({ text: "Gib ihm ein Bett dort", von: "Dario Beispiel", am: HEUTE, vorher, woerter: W, jetzt: JETZT });
+    expect(r).toEqual({ satz: "Gib Bruno Probst-Probe ein Bett in Testdorf BÜ", dazu: ["Bruno Probst-Probe", "Testdorf BÜ"] });
+    expect(s("Gib ihm ein Bett", { vorher: [{ text: "Bruno und Dario kommen" }] })).toBe("Gib ihm ein Bett"); expect(s("Gib ihm ein Bett", { vorher: [] })).toBe("Gib ihm ein Bett");
+  });
+});
+describe("was in den Chat zurückgeht", () => {
+  const q = { text: "ich brauche am Montag ein Auto" };
+  it("ein Auftrag : erst wenn er getan ist, und nur dass er getan ist", () => {
+    expect(ergebnisText(q, { befehl: true, titel: "Fahrzeug zuweisen", text: "x" })).toBe(null); expect(ergebnisText(q, { befehl: true, stand: "nicht", titel: "Fahrzeug zuweisen" })).toBe(null); expect(ergebnisText(q, { befehl: true, stand: "zurueck", titel: "Fahrzeug zuweisen" })).toBe(null);
+    expect(ergebnisText(q, { befehl: true, stand: "getan", titel: "Fahrzeug zuweisen", text: "Bruno verdient 20" })).toEqual({ text: "Erledigt: „ich brauche am Montag ein Auto“" });
+  });
+  it("eine Frage : Wilys erster Satz ; Lohn und Gesundheit nie ; eine Rückfrage ist kein Ergebnis", () => {
+    expect(ergebnisText(q, { art: "antwort", text: "2 Fahrzeuge sind frei." })).toEqual({ text: "2 Fahrzeuge sind frei." }); expect(ergebnisText(q, { art: "antwort", text: "Welches Fahrzeug?" })).toBe(null); expect(ergebnisText(q, { art: "praezisierung", text: "Meintest du" })).toBe(null);
+    const f = (n) => Array.from({ length: n }, (_, i) => `Frei: Wagen ${i + 1}`), z = (n) => ergebnisText(q, { art: "antwort", text: "Frei sind:", weitere: f(n) }).text.split("\n");
+    expect(z(2)).toEqual(["Frei sind:", "Frei: Wagen 1", "Frei: Wagen 2"]); expect(z(5)).toHaveLength(6); expect(z(9).at(-1)).toBe("… und 5 weitere Zeilen"); expect(ergebnisText(q, { art: "antwort", text: "Es fehlt einer.", weitere: ["Bruno ist krank"] })).toEqual({ geheim: true });
+    for (const t of ["Der Lohn ist freigegeben.", "Bruno ist krank gemeldet.", "Das kostet 40 €."]) expect(ergebnisText(q, { art: "antwort", text: t })).toEqual({ geheim: true }); expect(ergebnisText({ text: "ich bin krank" }, { befehl: true, stand: "getan", titel: "Abwesenheit" })).toEqual({ geheim: true });
+  });
+  it("die Zeilen unter dem ersten Satz ; eine Karte hat keine", () => { const saetze = [{ text: "Frei sind:", kopf: true }, { text: "Wagen 1" }, { text: "" }]; expect(weitereZeilen([{ f: { saetze } }])).toEqual(["Wagen 1"]); expect(weitereZeilen([{ befehl: {}, f: { saetze } }])).toEqual([]); expect(weitereZeilen([])).toEqual([]); });
+});

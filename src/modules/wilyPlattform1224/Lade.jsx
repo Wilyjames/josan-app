@@ -29,7 +29,7 @@ import "../wilyTeam1224/stil/feld.css";
 import "../wilyTeam1224/stil/antwort.css";
 import "../wilyTeam1224/stil/ja.css";
 import "../wilyTeam1224/stil/hoert.css";
-import "./stil/lade.css";
+import "./stil/lade.css"; import ChatRueck, { ChatHerkunft } from "../wilyChat1225/ChatRueck.jsx"; import { satzAusNachricht } from "../wilyChat1225/satz.js"; import { woerterDerWelt } from "../../lib/assistent/faktenraum.js";
 
 const BREIT = "(min-width:80rem)", KEINE_BEISPIELE = ["-"];   // les exemples d'AssistentFrage : aucun ici, son champ garde « Frag mich etwas … »
 const schmal = () => { try { return !window.matchMedia(BREIT).matches; } catch { return false; } };
@@ -50,7 +50,7 @@ const ohneSprung = (tun) => {
   tun(); if (da) window.scrollBy({ top: da.getBoundingClientRect().top - vor, behavior: "instant" });
 };
 
-function Fenster({ sitz, gehen, onZu, kontext, beifahrer = null, onGehZu = null, onSpaeter = null, onDossier = null, onGanz = null, onLage = null, stadtFrage = null, children }) {
+function Fenster({ sitz, gehen, onZu, kontext, beifahrer = null, onGehZu = null, onSpaeter = null, onDossier = null, onGanz = null, onLage = null, stadtFrage = null, chatFrage = null, children }) {
   const huelle = useRef(null), kopf = useRef(null), wurzel = useRef(null), offenMarke = useWurzelMarke("data-wpl-lade-auf", null, ".jt-tor");   // tant qu'elle est là, le rond « W » se tait (stil/lade.css)
   const [frage, setFrage] = useState(null), [letzte, setLetzte] = useState(null), [begonnen, setBegonnen] = useState(false), [abbruch, setAbbruch] = useState(0);
   const feld = isValidElement(children) ? children : null, host = feld ? feld.props : {}, redet = !!feld && sitz.ort === GESPRAECH;
@@ -61,6 +61,12 @@ function Fenster({ sitz, gehen, onZu, kontext, beifahrer = null, onGehZu = null,
   // 25.12 (FONCTIONS-2) : la ville n'a pas su répondre ; la question est posée ici, par-dessus elle. Dite, elle reçoit une réponse dite (AssistentFrage, `gesprochen`).
   const vonStadt = stadtFrage ? stadtFrage.t : 0, zuletztStadt = useRef(0);
   useEffect(() => { if (!vonStadt || zuletztStadt.current === vonStadt) return; zuletztStadt.current = vonStadt; setFrage((f) => ({ text: stadtFrage.text, t: (f ? f.t : 0) + 1, gesprochen: stadtFrage.gesprochen })); insGespraech(); }, [vonStadt, stadtFrage, insGespraech]);
+  // 25.12 (ZWILLING-SMART-4, team:wily_aus_chat_1225) : une nachricht d'un chat, dite comme on la dirait soi-même ; sa réponse peut y retourner, après un Ja (ChatRueck.jsx)
+  const vomChat = chatFrage ? chatFrage.t : 0, zuletztChat = useRef(0), [ausChat, setAusChat] = useState(null);
+  useEffect(() => {
+    if (!vomChat || zuletztChat.current === vomChat) return; zuletztChat.current = vomChat; let w = null; try { w = woerterDerWelt(typeof host.welt === "function" ? host.welt() : host.welt); } catch { /* ohne Namen geht es auch */ }
+    const s = satzAusNachricht({ ...chatFrage, woerter: w }); if (!s) return; setLetzte(null); setAusChat({ q: chatFrage, dazu: s.dazu }); setFrage((f) => ({ text: s.satz, t: (f ? f.t : 0) + 1 })); insGespraech();
+  }, [vomChat, chatFrage, insGespraech]);   // eslint-disable-line react-hooks/exhaustive-deps -- je Nachricht einmal
   const hoert = () => !!(wurzel.current && wurzel.current.querySelector(".ja-hoert")), verwerfen = () => setAbbruch((n) => n + 1);
   /** Fermer : ce que le micro entend est jeté, la voix se tait (AssistentFrage les coupe en se cachant ; ici on le lui dit, pour que ses boutons soient au repos au retour). */
   const zu = () => {
@@ -114,6 +120,7 @@ function Fenster({ sitz, gehen, onZu, kontext, beifahrer = null, onGehZu = null,
             onAnsehen={onGanz ? () => { briefLegen({ reiter: "smart" }); onGanz(); } : null} onGanz={onGanz ? ganz : null}
             onWeiter={feld && (begonnen || (Array.isArray(host.meldungen) && host.meldungen.some(istRelaisAntwort))) ? () => gehen(GESPRAECH) : null} />
         )}
+        {redet && ausChat && chatFrage ? <ChatHerkunft q={ausChat.q} dazu={ausChat.dazu} /> : null}
         {feld ? (
           <section className="wpl-lade" data-wtm={redet ? GESPRAECH : START} data-anker="josan-tiroir-frage" ref={wurzel}>
             {cloneElement(feld, { ganzerFaden: true, ohneKopf: true, ohneReiter: true, ohneKi: true, ohneBriefing: true, beispiele: KEINE_BEISPIELE,
@@ -121,6 +128,7 @@ function Fenster({ sitz, gehen, onZu, kontext, beifahrer = null, onGehZu = null,
             <button type="button" className="wtm-abbruch" onClick={verwerfen}>{tt("Abbrechen")}</button>
           </section>
         ) : null}
+        {redet && ausChat && chatFrage ? <ChatRueck q={ausChat.q} letzte={letzte} /> : null}
       </aside>
     </div>
   );
