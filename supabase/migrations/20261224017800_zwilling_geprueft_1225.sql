@@ -1,11 +1,12 @@
 -- =============================================================================
--- 20261224017600_zwilling_geprueft_1225 · ZWILLING-SMART-3 (25.12.2026 ; ordre de COORD, 04:17 : « une petite table, droits du dossier, effacement automatique après sept jours, jamais de raison d'absence dedans »)
+-- 20261224017800_zwilling_geprueft_1225 · ZWILLING-SMART-3 (25.12.2026 ; ordre de COORD, 04:17 : « une petite table, droits du dossier, effacement automatique après sept jours, jamais de raison d'absence dedans »)
 -- CE QU'UN BOUTON A RÉGLÉ ET QUE LA SOURCE RELUE A CONFIRMÉ, gardé jusqu'au lendemain et vu par les collègues du même service.
 -- Une ligne = la cause, la chose par son numéro, l'écran qu'il faut avoir, l'heure. Aucun nom, aucun texte, aucun montant, aucun motif ; ni qui a appuyé.
 -- DROITS : ceux du dossier (src/lib/zwilling/dossierSpeicher1225.js#dossierDarf) : le service de la chose → la permission « ansicht.<écran> ». Lire et écrire demandent la même.
 -- CLÉ : read_from["zwilling:dossier_1225"]. AUS : la porte rend une liste vide et n'écrit rien. Sans cette migration, l'app garde ses lignes sur l'appareil.
 -- EFFACEMENT : après sept jours une ligne n'est plus rendue, et la tâche de nuit l'enlève.
--- INVERSE : supabase/rollback/20261224017600_zwilling_geprueft_1225_inverse.sql · BANC : src/__tests__/smart-srv/zwilling-geprueft-1225-pglite.test.js
+-- La liste « geprueft » du compte (20261224017600) reste où elle est ; l'app ne la lit plus.
+-- INVERSE : supabase/rollback/20261224017800_zwilling_geprueft_1225_inverse.sql · BANC : src/__tests__/smart-srv/zwilling-geprueft-1225-pglite.test.js
 -- =============================================================================
 create table if not exists public.zwilling_geprueft (
   ursache text not null check (ursache ~ '^[a-z_]{2,40}$'),
@@ -22,7 +23,7 @@ do $kl$
 begin
   if to_regclass('public.tabellen_klassen') is null then return; end if;
   insert into public.tabellen_klassen (tabelle, klasse, begruendung, quelle_key, ordnung) values
-    ('zwilling_geprueft', 'system', '25.12 (20261224017600) : was gelöst und nachgelesen ist, nur Kennungen, sieben Tage.', null, 0)
+    ('zwilling_geprueft', 'system', '25.12 (20261224017800) : was gelöst und nachgelesen ist, nur Kennungen, sieben Tage.', null, 0)
   on conflict (tabelle) do nothing;
 end $kl$;
 

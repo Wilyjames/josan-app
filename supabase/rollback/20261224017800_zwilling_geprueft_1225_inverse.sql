@@ -1,4 +1,4 @@
--- Inverse de 20261224017600 : la tâche, les portes et la table disparaissent. L'app garde ses lignes sur l'appareil.
+-- Inverse de 20261224017800 : la tâche, les portes et la table disparaissent. L'app garde ses lignes sur l'appareil.
 do $cron$
 begin
   if to_regprocedure('cron.unschedule(text)') is not null then

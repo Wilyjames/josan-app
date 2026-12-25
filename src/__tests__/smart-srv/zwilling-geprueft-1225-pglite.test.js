@@ -1,4 +1,4 @@
-// 20261224017600 : die kleine gemeinsame Tabelle « geprüft », unter einem echten Postgres (PGlite), mit dem echten Client. Konten erfunden.
+// 20261224017800 : die kleine gemeinsame Tabelle « geprüft », unter einem echten Postgres (PGlite), mit dem echten Client. Konten erfunden.
 import { readFileSync } from "node:fs";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { als, KONTEN, weltAufbauen } from "../team-t2k/_welt.js";
@@ -6,7 +6,7 @@ import { geprueftListe, geprueftMerken, geprueftSetzen, geprueftWarten } from ".
 import { merkId } from "../../lib/zwilling/loesen/geprueft.js";
 import { dossierSetzen } from "../../lib/zwilling/loesen/beweis-lauf.js";
 
-const DATEI = "20261224017600_zwilling_geprueft_1225", hin = readFileSync(`supabase/migrations/${DATEI}.sql`, "utf8"), her = readFileSync(`supabase/rollback/${DATEI}_inverse.sql`, "utf8");
+const DATEI = "20261224017800_zwilling_geprueft_1225", hin = readFileSync(`supabase/migrations/${DATEI}.sql`, "utf8"), her = readFileSync(`supabase/rollback/${DATEI}_inverse.sql`, "utf8");
 let db;
 const rpc = (wer) => (name, args) => als(db, wer, () => db.query(`select public.${name}(${Object.keys(args).map((k, i) => `${k} => $${i + 1}`).join(", ")}) r`, Object.values(args).map((v) => JSON.stringify(v)))).then((x) => x.rows[0].r);
 const code = (p) => p.then(() => "ok", (e) => e.code), t = (wer, p = []) => rpc(wer)("zwilling_geprueft_tausch", { p }), ids = async (wer) => (await t(wer)).map((x) => x.id);
@@ -16,7 +16,7 @@ beforeAll(async () => { db = await weltAufbauen(); await db.query("insert into p
 beforeEach(async () => { await an("an"); await db.exec("truncate public.zwilling_geprueft"); });
 afterAll(async () => { dossierSetzen(null); geprueftSetzen(); await db?.close(); });
 
-describe("20261224017600", () => {
+describe("20261224017800", () => {
   it("zweimal hin geht ; zurück ist nichts mehr da", async () => {
     await db.exec(hin); await db.exec(her); expect((await db.query("select to_regclass('public.zwilling_geprueft') a, (select count(*)::int from pg_proc where proname like 'zwilling_geprueft%') n")).rows[0]).toEqual({ a: null, n: 0 });
     await db.exec(her); await db.exec(hin); await db.exec(hin); expect(await ids("eva")).toEqual([]);

@@ -1,5 +1,5 @@
 // ============================================================
-//  WAS GEPRÜFT IST (geprueft.js) : eine kleine gemeinsame Tabelle auf dem Server (20261224017600), sieben Tage, nur für Profile, die den Schirm der Sache haben ; eine Kopie je Konto auf dem Gerät (konto-liste.js).
+//  WAS GEPRÜFT IST (geprueft.js) : eine kleine gemeinsame Tabelle auf dem Server (20261224017800), sieben Tage, nur für Profile, die den Schirm der Sache haben ; eine Kopie je Konto auf dem Gerät (konto-liste.js).
 //  Gelegt vom Beweis selbst (beweis-lauf.js), in der App und in der Stadt.
 // ============================================================
 import { verlaufAkteur } from "../../akteurKarte.js";

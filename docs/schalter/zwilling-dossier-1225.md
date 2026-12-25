@@ -53,7 +53,7 @@ Pour une cause sans lecteur (Kosten ohne Baustelle, Defizit, Projekt …), rien 
 
 ## Le lendemain (ZWILLING-SMART-3 ; `src/lib/zwilling/loesen/geprueft*.js`, `src/components/loesen/Geloest.jsx`)
 
-1. Une chose réglée puis relue « geprüft » est notée dans une petite table du serveur (`zwilling_geprueft`, migration 20261224017600) : sa cause, son numéro, l'écran qu'il faut avoir et l'heure. Jamais un nom (il part en empreinte), un montant, ni une raison d'absence. Qui a l'écran la voit, le collègue aussi ; qui ne l'a pas ne la lit pas et n'y écrit pas. Après sept jours, elle est effacée. Sans la migration : seulement sur l'appareil.
+1. Une chose réglée puis relue « geprüft » est notée dans une petite table du serveur (`zwilling_geprueft`, migration 20261224017800) : sa cause, son numéro, l'écran qu'il faut avoir et l'heure. Jamais un nom (il part en empreinte), un montant, ni une raison d'absence. Qui a l'écran la voit, le collègue aussi ; qui ne l'a pas ne la lit pas et n'y écrit pas. Après sept jours, elle est effacée. Sans la migration : seulement sur l'appareil.
 2. Sous la liste, « Zuletzt gelöst » le montre avec l'heure, aussi le lendemain et sur un autre appareil.
 3. Elle revient dans la liste : la source est relue d'abord. Seulement si le problème y est, la ligne dit « Wieder offen: war am … gelöst » et passe en tête.
 4. « Rückgängig » l'enlève, pour tous.
