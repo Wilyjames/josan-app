@@ -29,11 +29,12 @@ export function welt() {
 /** Les portes que l'app donne à Josan (App.jsx) : ici elles ne font rien. */
 const TUEREN = Object.fromEntries(["sende", "logEreignis", "gehZu", "empfaengerFuer", "unterkunftEntscheiden"].map((n) => [n, () => true]));
 const T = (f) => (f && f.saetze ? f.saetze.map((s) => s.text).join(" / ") : "");
-export function lauf(satz, drole, w = welt(), tiefe = 0) {
+/** `app` : avec le juge de l’app (« cette phrase a-t-elle déjà sa carte ? »), comme AssistentFrage.jsx. */
+export function lauf(satz, drole, w = welt(), tiefe = 0, app = false) {
   const kontext = { drole, person: { name: "Muster Büro" } }, jetzt = new Date(`${JETZT}+01:00`), iso = jetzt.toISOString(), q = satz.trim(), qB = alsBefehl(q), qs = qB || q;
   const kat = katalogOrdre(qs), k = kat ? [`kat:${kat.id}`] : [];
-  const uw = !kat && tiefe < 3 ? unterwegs(q, { welt: w, kontext, faden: [], jetzt, ordre: (s) => !!bueroBefehl(s, { welt: w, kontext, jetzt }), kennt: (s) => { const y = frageStellen(s, kontext, w); return !!y.erkannt && !y.refus && !y.praezisierung && ((y.frageStand && y.frageStand.id) || true); }, karte: (s) => ((bueroBefehl(s, { welt: w, kontext, jetzt }) || {}).buero || {}).id || null }, tiefe > 0) : null;
-  if (uw && uw.satz) return lauf(uw.satz, drole, w, tiefe + 1);
+  const uw = !kat && tiefe < 3 ? unterwegs(q, { welt: w, kontext, faden: [], jetzt, ordre: (s) => !!((app && katalogOrdre(s)) || bueroBefehl(s, { welt: w, kontext, jetzt })), kennt: (s) => { const y = frageStellen(s, kontext, w); return !!y.erkannt && !y.refus && !y.praezisierung && ((y.frageStand && y.frageStand.id) || true); }, karte: (s) => ((bueroBefehl(s, { welt: w, kontext, jetzt }) || {}).buero || {}).id || null }, tiefe > 0) : null;
+  if (uw && uw.satz) return lauf(uw.satz, drole, w, tiefe + 1, app);
   if (uw) return { ziel: ["unterwegs"], art: "unterwegs", text: T(uw.f) };
   const zwei = kat ? null : zwillingFragt(schriftlich(qs, woerterDerWelt(w), drole), kontext); if (zwei && zwei.q) return { ziel: ["zwilling"], art: "zwilling", text: String(zwei.q) };
   const e = frageStellen(q, kontext, w), brief = briefKopf(qs), W = { welt: w, kontext, jetzt }, wo = woerterDerWelt(w);
