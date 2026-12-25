@@ -26,3 +26,5 @@
 .ts-team #komm-maquette.teamapp #form .crow{padding-right:0!important}
 /* Der Vollbild-Knopf von Team gehört zu seinem eigenen Schirm. */
 .ts-team #komm-maquette.teamapp .km-voll{display:none}
+/* « Auftrag an Wily » steht schon oben : kein zweiter Knopf dafür im Kopf des Fadens. */
+.ts-team #komm-maquette#komm-maquette#komm-maquette.teamapp #chead .ib.km-josan-kopf{display:none!important}
