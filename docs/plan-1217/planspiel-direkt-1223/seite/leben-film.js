@@ -31,7 +31,7 @@ const LEBENFILM = (() => {
     if (auto) { const auf = x => sanft(x / dm(.8)) * (1 - sanft((x - dm(3)) / dm(.8))); z.tuer = Math.max(v && v.weg ? auf(seit) : 0, n && n.weg ? auf(bis) : 0); }
     return z;
   }
-  function liste(t, sek, k) { const l = []; for (const f of FILMSZ.F.values()) { const z = ding(f.p, t, sek, k); if (z) l.push(z); }
+  function liste(t, sek, k) { const l = []; for (const f of FILMSZ.F.values()) { if (f.p.art !== 'person' && f.p.art !== 'fahrzeug') continue; const z = ding(f.p, t, sek, k); if (z) l.push(z); }
     for (const p of FILM.alle) if (p.art === 'baustelle') { const s = FILM.stueck(p, t), o = O[p.id]; if (!o || !s || s.zustand !== 'arbeitet') continue; const e = Math.min(5, (s.bis - s.de) / 4), deck = sanft((t - s.de) / e) * sanft((s.bis - t) / e); l.push({ art: 'mast', x: o.x + 46, y: o.y + 4, blick: 2.4, keim: nr(p.id), sz: Math.min(1.5, L.groesse(k, 'wagen')), weit: 13, deck }); }
     return l; }
   /* Die Kamera ist die der Karte ; im Flug wird sie Bild für Bild abgelesen */
