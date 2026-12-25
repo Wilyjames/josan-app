@@ -6,7 +6,7 @@
 //  Pas lu n'est pas « rien » : c'est dit, et rien ne part. L'échelle d'autonomie reste devant : sous sa Stufe, Josan prépare seulement.
 //  Le plan : Josan passe la phrase au Planungsassistent (planenSmart), qui calcule, montre et demande le oui ; pas de second moteur ici.
 // ============================================================
-import { fremdePlanung } from "./voll1224/nurVorschlag1225.js"; import { nurMitKonto } from "./voll1224/kontoDa1225.js"; import { einmalLesen } from "./fehltKnopf1225.js"; import { gehoertIhm } from "./voll1224/gestenSperre1225.js"; import { ausNebensatz } from "./ausNebensatz1225.js"; import { ersatzFragen } from "./voll1224/planWorte.js";
+import { nurMitKonto } from "./voll1224/kontoDa1225.js"; import { einmalLesen } from "./fehltKnopf1225.js"; import { gehoertIhm } from "./voll1224/gestenSperre1225.js"; import { ausNebensatz } from "./ausNebensatz1225.js"; import { ersatzFragen } from "./voll1224/planWorte.js";
 import { dasMerken, dasBekannt } from "../../lib/assistent/dasBezug1224.js";
 import { kontoHandelnAn } from "./handelnKonto.js";
 import { personenImSatz, wocheFinden } from "./handelnEmpfaenger.js";
@@ -319,7 +319,7 @@ export async function bueroLesen(befehl, { welt = null, kontext = null, jetzt = 
   const g = GESTEN.find((x) => x.id === b.id) || MA_GESTEN.find((x) => x.id === b.id) || (b.id === "plan-fremd" ? PLAN_GESTE : undefined); const autonomie = (befehl.pruefungen || []).filter((p) => p && p.art === "autonomie");
   const nurVorbereitet = !befehl.auftrag || /:vorbereitet$/.test(txt(befehl.auftrag.id));
   let r;
-  if (b.fremd) r = { halt: "Das gehört nicht zu deinem Bereich.", weiter: fremdePlanung(b.id, { satz: b.satz, kontext, jetzt }) || weitergeben(g, { satz: b.satz, kontext, jetzt }) };
+  if (b.fremd) r = { halt: "Das gehört nicht zu deinem Bereich.", weiter: weitergeben(g, { satz: b.satz, kontext, jetzt }) };
   else if (b.unklar || b.zu) r = { halt: b.zu || unbekanntText(b.unklar) };
   else {
     const lies = async () => { try { return await g.lesen({ satz: b.satz, welt, kontext, jetzt, lesen: { ...STANDARD_LESEN, ...(lesen || {}) } }); } catch { return { halt: NICHT_GELESEN }; } }; r = await lies();

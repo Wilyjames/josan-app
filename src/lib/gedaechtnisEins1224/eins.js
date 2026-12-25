@@ -35,7 +35,8 @@ const punkt = (t) => txt(t).replace(/[.\s]+$/, "") + ".";
 const mal = (n) => (n === 1 ? "einmal" : `${n}-mal`);
 const tagDe = (iso) => { const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(txt(iso)); return m ? `${m[3]}.${m[2]}.${m[1]}` : txt(iso) || null; };
 
-function ausLehren(lehren, darfKorrigieren) {
+function ausLehren(lehren, darfKorrigieren, faellig) {
+  const pruefen = new Set(L(faellig).map((l) => l.id));
   return L(lehren).map(normLehre).filter(Boolean).map((l) => {
     const zu = lehreStand(l) === "geschlossen", s = zu ? letzterSchluss(l) : null;
     const gilt = Object.entries(l.geltung || {}).filter(([, v]) => txt(v)).map(([k, v]) => `${GELTUNG_TEXT[k] || k}: ${txt(v)}`);
@@ -43,7 +44,7 @@ function ausLehren(lehren, darfKorrigieren) {
       id: "lehre:" + l.id, quelle: "erfahrung", text: punkt(l.text), wo: BEREICH_TEXT[l.bereich] || l.bereich,
       gilt: gilt.join(" · ") || null, seit: tagDe(l.am), von: DROLE_LABEL[l.autorRolle] || null,   // jamais le mot interne du profil
       stand: zu ? "geschlossen" : "aktiv", zaehlt: !zu, beleg: zu && s && txt(s.grund) ? `Geschlossen: ${punkt(s.grund)}` : null,
-      korrektur: darfKorrigieren ? { art: zu ? "lehre_oeffnen" : "lehre_schliessen", id: l.id } : null,
+      korrektur: darfKorrigieren ? { art: zu ? "lehre_oeffnen" : "lehre_schliessen", id: l.id } : null, ...(pruefen.has(l.id) ? { pruefen: true } : {}),
     };
   });
 }
@@ -115,7 +116,7 @@ const ORDNUNG = ["erfahrung", "plan", "entscheidung", "antworten", "knoepfe", "w
 
 /**
  * LA lecture. Chaque source : undefined = pas demandée ; null = demandée, pas lue ; sinon sa valeur telle que sa porte la rend.
- * @param q { lehren, ged, entschieden, wily, plan, knoepfe, D1 }
+ * @param q { lehren, faellig (celles à revoir, lib/erfahrung/lehreRevision1225.js), ged, entschieden, wily, plan, knoepfe, D1 }
  * @param o { darfKorrigieren } : le droit « erfahrung » de la matrice, décidé par l'hôte (roles.js), jamais ici.
  * @returns { eintraege, zahl, jeQuelle, nichtGelesen, satz }
  */
@@ -129,7 +130,7 @@ export function gedaechtnisEins(q = {}, { darfKorrigieren = false } = {}) {
   const antwortQuelle = q.ged === undefined && q.entschieden === undefined ? undefined : q.ged || (q.entschieden && Array.isArray(q.entschieden.gruende)) ? true : null;
   const entQuelle = q.entschieden === undefined ? undefined : q.entschieden && Array.isArray(q.entschieden.wahlen) ? q.entschieden : null;
   const alle = [
-    ...nimm("erfahrung", q.lehren === undefined ? undefined : Array.isArray(q.lehren) ? q.lehren : null, (v) => ausLehren(v, darfKorrigieren)),
+    ...nimm("erfahrung", q.lehren === undefined ? undefined : Array.isArray(q.lehren) ? q.lehren : null, (v) => ausLehren(v, darfKorrigieren, darfKorrigieren ? q.faellig : null)),
     ...nimm("plan", q.plan === undefined ? undefined : Array.isArray(q.plan) ? q.plan : null, ausPlan),
     ...nimm("entscheidung", entQuelle, ausEntschieden),
     ...nimm("antworten", antwortQuelle, () => ausAntworten(q.ged || null, q.entschieden || null, q.D1 || null)),
@@ -139,14 +140,14 @@ export function gedaechtnisEins(q = {}, { darfKorrigieren = false } = {}) {
   const eintraege = alle.sort((a, b) => ORDNUNG.indexOf(a.quelle) - ORDNUNG.indexOf(b.quelle) || Number(b.zaehlt) - Number(a.zaehlt) || String(b.seit || "").split(".").reverse().join("").localeCompare(String(a.seit || "").split(".").reverse().join("")) || a.id.localeCompare(b.id));
   const zaehlt = eintraege.filter((e) => e.zaehlt), jeQuelle = {};
   for (const n of da) jeQuelle[n] = zaehlt.filter((e) => e.quelle === n).length;
-  return { eintraege, zahl: zaehlt.length, jeQuelle, gelesen: da, nichtGelesen, satz: gedaechtnisSatz(zaehlt.length, da, nichtGelesen) };
+  return { eintraege, zahl: zaehlt.length, jeQuelle, gelesen: da, nichtGelesen, satz: gedaechtnisSatz(zaehlt.length, da, nichtGelesen, alle.filter((e) => e.pruefen).length) };
 }
 
 /** LA phrase, la même aux trois endroits. */
-export function gedaechtnisSatz(zahl, gelesen, nichtGelesen) {
+export function gedaechtnisSatz(zahl, gelesen, nichtGelesen, pruefen = 0) {
   const fehlt = L(nichtGelesen).map((x) => x.wort);
   if (!L(gelesen).length) return fehlt.length ? `Das Gedächtnis ist gerade nicht gelesen (${fehlt.join(", ")}).` : "Das Gedächtnis ist nicht gefragt.";
-  const kopf = zahl === 0 ? "Noch nichts gelernt." : zahl === 1 ? "1 Sache gelernt." : `${zahl} Sachen gelernt.`;
+  const kopf = `${zahl === 0 ? "Noch nichts gelernt." : zahl === 1 ? "1 Sache gelernt." : `${zahl} Sachen gelernt.`}${pruefen ? ` ${pruefen === zahl ? (zahl === 1 ? "Bitte prüfen." : "Bitte alle prüfen.") : `${pruefen} davon bitte prüfen.`}` : ""}`;
   return fehlt.length ? `${kopf} Nicht gelesen: ${fehlt.join(", ")}.` : kopf;
 }
 

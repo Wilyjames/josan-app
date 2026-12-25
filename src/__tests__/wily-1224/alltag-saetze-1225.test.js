@@ -71,7 +71,19 @@ describe("achte Reihe (S1, 25.12. mittags) : nach 82 neuen Sätzen, davon 27 dan
   it("Aussagen, aus denen eine richtige Karte wird", async () => {
     const { klartext } = await import("../../modules/assistent/voll1224/klartext1225.js"), z = (drole) => ({ kontext: { drole }, jetzt: new Date("2026-12-25T09:00:00Z"), welt: { data: { stammdaten: { mitarbeiter: W.personen.map((name, i) => ({ id: "m" + i, name })) }, weeks: [{ monday: "2026-12-20T23:00:00Z", blocks: W.baustellen.map((t) => ({ titles: [t], days: [], pers: [] })) }] } } });
     expect(klartext("Eva braucht noch Spritgeld", z("kraftstoff"))).toBe("Bereite eine Tankanfrage für Eva Beispiel vor");
-    expect(klartext("Wir sind in Musterstadt fertig und machen Feierabend", z("teamleiter"))).toMatch(/^Schick der Einsatzleitung eine Nachricht: Wir sind in Musterstadt Gbf fertig/);
     expect(klartext("Gib Max Muster 3 Paar Handschuhe aus", z("verwaltung"))).toContain("3 Handschuhe");
   });
+});
+describe("neunte Reihe (S1, 25.12. nachmittags) : nach 76 neuen Sätzen, davon 14 daneben", () => {
+  const z = (drole) => ({ kontext: { drole }, jetzt: new Date("2026-12-25T09:00:00Z"), welt: { data: { stammdaten: { mitarbeiter: W.personen.map((name, i) => ({ id: "m" + i, name })) }, weeks: [{ monday: "2026-12-20T23:00:00Z", blocks: W.baustellen.map((t) => ({ titles: [t], days: [], pers: [] })) }] } } });
+  it("aus dem gesagten Satz wird der richtige Auftrag", async () => {
+    const { klartext } = await import("../../modules/assistent/voll1224/klartext1225.js"), { teamleiterSatz } = await import("../../modules/assistent/voll1224/teamleiter1225.js"), { mundart } = await import("../../modules/assistent/voll1224/maMundart1225.js");
+    expect(klartext("Schick Eva bitte die Einladung zur App", z("verwaltung"))).toBe("Lade Eva Beispiel in die App ein");
+    expect(klartext("In Testdorf fehlt ein Schild, bitte nimm das auf", z("qm"))).toMatch(/^Erfasse eine Abweichung zu Testdorf BÜ: .*Schild/);
+    expect(klartext("Mach Musterstadt am 30.12.2026 dicht", z("einsatzleiter"))).toBe("Sag die Schicht am 30.12.2026 auf Musterstadt Gbf ab");
+    expect(klartext("Max braucht Sicherheitsschuhe in 43", z("verwaltung"))).toContain("Größe 43");
+    expect(teamleiterSatz("Sind in Testdorf fertig und machen Feierabend", new Date("2026-12-25T09:00:00Z"), W.personen, null)).toBe("Frag die Einsatzleitung: Wir sind in Testdorf fertig und fahren nach Hause");
+    expect(mundart("Wer steht heute auf dem Plan?")).toBe("Wer steht heute auf dem Plan?");
+  });
+  it("eine neue Frage ist kein Wert für die offene Karte", async () => { const { istWert } = await import("../../modules/assistent/fehltKnopf1225.js"); expect(istWert("krieg ich weihnachten zuschläge")).toBe(false); expect(istWert("ein Absperrgitter")).toBe(true); });
 });

@@ -20,3 +20,4 @@
 
 # 24.12.2026 : la reconnaissance vocale porte son empreinte dans son nom, octet pour octet
 public/stimme/** -text
+docs/ablaeufe-1216/dissection/zeilen-stand.txt merge=union

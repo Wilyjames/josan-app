@@ -188,7 +188,7 @@
    ]
   },
   "src/lib/lohn.js": {
-   "lignes": 1510,
+   "lignes": 1512,
    "tranches": [
     [
      1,
@@ -264,6 +264,11 @@
      1443,
      1510,
      "MINDEST_TAG_MINUTEN 480, mindestAufstockung (Fehlminuten bis 8 h zum höchsten Tagessatz, Sonderfall ausgenommen), MINDEST_PFLICHT_AB 2026-10-22, Schichtmodell-Pausenzustand, pauseFuerSchicht, Schalterkonstanten netminutes_24h_null/lnw_zuschlaege_wie_paie/lnw_bis_2400/rentabilitaet_wie_paie, lohnSchalterLeserSetzen/lohnSchalterAn, gelebteBerlin, mitUezTagesVorlauf (Tagesvorlauf je Person), uhrzeitStattGelebtAb/uhrzeitStattGelebt; kein Ereignis, kein Schreiben. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     1511,
+     1512,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : normSd garde quatre champs du Kunde (lnwMitIstzeiten, lnwUezAb, sperreSeit, sperreGrund) perdus à chaque enregistrement des Stammdaten ; vide, null ou false ne sont pas écrits ; aucun calcul de paie touché"
     ]
    ]
   },
@@ -5363,7 +5368,7 @@
    ]
   },
   "src/modules/lohn/lohnAutoZiele.css": {
-   "lignes": 65,
+   "lignes": 67,
    "tranches": [
     [
      1,
@@ -5374,6 +5379,11 @@
      59,
      65,
      "Changement depuis le registre, relu le 2026-12-25 (diff entier) : deux règles d'écran : le Monatsabschluss sans boîte à toutes les largeurs, la liste AZK entière à partir de 621 px ; que de la hauteur, aucun montant ni bouton caché"
+    ],
+    [
+     66,
+     67,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : A6 (25.12) : ein Grundfeld neben Frage und Knopf bekommt mindestens 280px Breite, damit es am Telefon umbricht statt einen Buchstaben breit zu sein. Nur Maß, keine Regel des Lohns, nichts verschwindet."
     ]
    ]
   },

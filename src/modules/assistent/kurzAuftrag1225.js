@@ -141,6 +141,6 @@ export function kurzAuftrag(q, z = {}, { nurNeu = false } = {}) {
 }
 /** A5 25.12 : zwei Bitten, bei denen die zweite nur mit der ersten zu verstehen ist (kurzHausZwei1225.js#paare), mit Baustelle, Personen und Tag des ganzen Satzes. */
 export function zusammenGesagt(q, z = {}) {
-  const drole = z.kontext && z.kontext.drole; if (!drole || drole === "mitarbeiter" || txt(q).length > 260) return null; const s = geglaettet(ohnePunkt(q), woerterDerWelt(z.welt) || {}), P = personenImSatz(s, maVon(z.welt)); if (P.mehrdeutig.length) return null;
-  return paare(s, { drole, ort: orteImSatz(s, z.welt)[0] || "", personen: P.personen.map((x) => x.name), tag: T(s) || "", wie });
+  const drole = z.kontext && z.kontext.drole; if (!drole || drole === "mitarbeiter" || txt(q).length > 260) return null; const s = geglaettet(ohnePunkt(q).replace(/^((?:bitte\s+)?(?:wechsel|tausch|änder)\p{L}*\s[^:]{2,30}):\s+/iu, "$1, "), woerterDerWelt(z.welt) || {}), P = personenImSatz(s, maVon(z.welt)); if (P.mehrdeutig.length) return null;
+  return paare(s, { drole, ort: orteImSatz(s, z.welt)[0] || "", personen: P.personen.map((x) => x.name), tag: T(s) || "", wie, haeuser: (woerterDerWelt(z.welt) || {}).haeuser || [] });
 }

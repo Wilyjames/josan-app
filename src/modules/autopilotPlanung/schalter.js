@@ -8,8 +8,8 @@
 //  Une clé absente, illisible ou ≠ « an » : AUS — l'app d'hier, à l'octet, aucune lecture.
 //  Même règle côté serveur : public.autopilot_planung_an() = autopilot_darf('plan', 2) (migration 20261214130000).
 // ============================================================
-import { schalterAn } from "../../lib/schalterKarte.js";
-import { autopilotAn, autopilotStufe, autopilotDarf, autopilotStufenLaden, AUTOPILOT_REGEL, AUTOPILOT_SCHALTER, autopilotDomaeneSchalter } from "../../lib/autopilot/autopilot.js";
+import { PLANUNG_NUR } from "../../lib/planungNurEl1225.js"; import { schalterAn } from "../../lib/schalterKarte.js";
+import { autopilotAn, autopilotStufe, autopilotDarf, autopilotGewollt, autopilotStufenLaden, AUTOPILOT_REGEL, AUTOPILOT_SCHALTER, autopilotDomaeneSchalter } from "../../lib/autopilot/autopilot.js";
 
 export const AUTOPILOT_DOMAENE = "plan";
 export const AUTOPILOT_PLANUNG_SCHALTER = autopilotDomaeneSchalter(AUTOPILOT_DOMAENE);
@@ -27,8 +27,8 @@ export function autopilotPlanungSchalterAn() {
   try { return autopilotAn(AUTOPILOT_DOMAENE); } catch { return false; }
 }
 
-/** 25.12.2026 (ordre du Chef, 13:18 et 13:30) : clé AN, la planification n'est jamais écrite sans un Ja ; « agir seul » (4) n'existe plus ici, proposer (2, 3) reste. */
-export const NUR_VORSCHLAG_SCHALTER = "planung:nur_einsatzleitung_1225";
+/** 25.12.2026 (ordre du Chef, 13:18 et 13:30) : clé AN, la planification n'est jamais écrite sans un Ja ; proposer (2, 3) est le standard ; « agir seul » (4) seulement si quelqu'un l'a réglé exprès. */
+export const NUR_VORSCHLAG_SCHALTER = PLANUNG_NUR;
 export const planungNurVorschlag = (lies = schalterAn) => { try { return lies(NUR_VORSCHLAG_SCHALTER) === true; } catch { return false; } };
 
 /**
@@ -41,7 +41,7 @@ export function autopilotPlanungAn(o = {}) {
       const st = o.stufe === undefined ? AUTOPILOT_REGEL.VORSCHLAG : o.stufe;
       return o.an === true && o.meister === true && Number.isInteger(st) && st >= noetig;
     }
-    if (noetig >= AUTOPILOT_REGEL.ALLEIN && planungNurVorschlag()) return false;
+    if (noetig >= AUTOPILOT_REGEL.ALLEIN && planungNurVorschlag() && !autopilotGewollt(AUTOPILOT_DOMAENE)) return false;
     if (!autopilotAn(AUTOPILOT_DOMAENE)) return false;
     if (autopilotStufe(AUTOPILOT_DOMAENE) == null) { stufenNachladen(); return false; }
     return autopilotDarf(AUTOPILOT_DOMAENE, noetig);

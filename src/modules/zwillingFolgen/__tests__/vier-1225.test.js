@@ -30,10 +30,15 @@ describe("Unterkunft", () => {
 });
 describe("Fahrgemeinschaft", () => {
   const f = { id: "f1", datum: DI, baustelle: "Testort Bf", status: "Bestätigt", fahrer: { maId: "a", name: "Ada Alt" }, mitfahrer: [{ maId: "b", name: "Bo Bach" }] }, w = { weeks, heute, fgs: [f] };
+  it("ablehnen : wer ohne gültigen Führerschein ohne Fahrt bleibt, wird genannt, mit einem Schritt ; sonst kein geratenes « jede für sich »", () => {
+    const n = (scheine) => vierFolge("fg_nein", { v: f }, { ...w, scheine }), alle = n({}); expect(alle).toMatchObject({ zahl: "2", knopf: "Aufgabe anlegen" }); echt(alle); expect(alle.schritte[0].loesung).toBe("aufgabe-fahrt"); expect(alle.was).toContain("keinen gültigen Führerschein");
+    expect(n(null)).toMatchObject({ art: "ruhig" }); expect(n(null).satz).toContain("2 Personen haben dann keine gemeinsame Fahrt"); expect(vierFolge("fg_nein", { v: { ...f, datum: "2020-01-01" } }, { ...w, scheine: {} }).art).toBe("ruhig");
+  });
   it("auflösen : nur wer dort arbeitet, zählt ; vorbei : ruhig ; Woche nicht gelesen : nichts", () => {
     const s = vierFolge("fg_aufloesen", { f }, w); expect(s).toMatchObject({ zahl: "2", knopf: "Aufgabe anlegen" }); echt(s); expect(vierFolge("fg_aufloesen", { f: { ...f, mitfahrer: [], fahrer: { name: "Zed" } } }, w).art).toBe("ruhig"); expect(vierFolge("fg_aufloesen", { f: { ...f, datum: "2020-01-01" } }, w).satz).toContain("vorbei"); expect(vierFolge("fg_aufloesen", { f: { ...f, datum: "2099-01-01" } }, w)).toBeNull();
   });
   it("aussteigen, Fahrer wechseln, Vorschlag ablehnen", () => {
+    for (const s of [vierFolge("fg_aussteigen", { f, person: f.mitfahrer[0] }, w), vierFolge("fg_fahrer", { f, neu: f.mitfahrer[0] }, w)]) { expect(s).toMatchObject({ knopf: "Aufgabe anlegen" }); expect(s.schritte[0].loesung).toBe("aufgabe-fahrt"); echt(s); }
     expect(vierFolge("fg_aussteigen", { f, person: f.mitfahrer[0] }, w).zahl).toBe("Bo Bach"); expect(vierFolge("fg_aussteigen", { f, person: { name: "Zed" } }, w).art).toBe("ruhig"); expect(vierFolge("fg_fahrer", { f, neu: f.mitfahrer[0] }, w).zahl).toBe("Ada Alt");
     expect(vierFolge("fg_fahrer", { f, neu: { maId: "z", name: "Zed" } }, { ...w, fgs: [f, { ...f, id: "f2", baustelle: "Nord", fahrer: { maId: "z", name: "Zed" }, mitfahrer: [] }] }).was).toContain("schon nach Nord"); expect(vierFolge("fg_fahrer", { f, neu: f.mitfahrer[0] }, { ...w, scheine: {} }).was).toBe("hat keinen Führerschein in der App"); expect(vierFolge("fg_nein", { v: { ...f, kmErsparnis: 41.6 } }, w).satz).toContain("42 km");
   });

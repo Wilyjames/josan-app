@@ -24693,7 +24693,7 @@
   {
    "appels": [
     "src/modules/abwesenheit/useAbwesenheitsPruefer.js:17",
-    "src/modules/abwesenheit/components/UrlaubArbeitHinweis.jsx:19",
+    "src/modules/abwesenheit/components/UrlaubArbeitHinweis.jsx:26",
     "src/modules/ma-design/neuInTeamDaten.js:21",
     "src/modules/ma-einreichen/MaC2Antrag.jsx:49"
    ],

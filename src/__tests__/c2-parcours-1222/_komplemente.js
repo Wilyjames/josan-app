@@ -68,6 +68,7 @@ export const PARCOURS_KOMPLEMENTE = Object.freeze({
     Object.freeze([" ar={ar} kopf={kopf} ", " ar={ar} "]),
     Object.freeze(["<LeitstandLexoffice lt={lt} wochenFilter={wochenFilter} ", "<LeitstandLexoffice lt={lt} "]),
     Object.freeze(["<LeitstandBericht kopf={kopf} ", "<LeitstandBericht "]),
+    Object.freeze(["{seg === \"einstellungen\" && kopf && kopf.andere && <p className=\"hint no-print\" role=\"status\" data-anker=\"kraftstoff.woche-ohne-datum\">{tt(\"Die Einstellungen gelten für alle Wochen.\")}</p>}", ""]),
     // kraftstoff:nicht_durchgefuehrt_lesen_1224 (24.12, AUS) : une seule lecture du constat ; éteinte, la lecture d'hier
     Object.freeze([" import { nichtDurchgefuehrtAn, nichtDurchgefuehrtLeser } from \"../nichtDurchgefuehrt1224.js\";", ""]),
     Object.freeze(["  // 24.12 (kraftstoff:nicht_durchgefuehrt_lesen_1224, AUS) : une seule lecture du constat, partagée avec les Fragen.\n  // AN et lecture tombée : ni chiffre ni « alles sauber », l'écran dit « nicht gelesen ».\n  const durchfuehrungNicht = nichtDurchgefuehrtLeser(durchQ.data);\n  const durchNichtGelesen = nichtDurchgefuehrtAn() && durchFehlt;\n\n", "  const durchfuehrungNicht = ({ tag, bi, d, pi, name }) => {\n    const wk = (durchQ.data || {})[`${tag}_${name}`];\n    const rec = wk && wk.schichten && wk.schichten[`b${bi}:t${d}:p${pi}`];\n    return !!(rec && rec.status === \"nicht_durchgefuehrt\");\n  };\n"]),

@@ -127,6 +127,15 @@ const BSP_FAHRER = "Zum Beispiel: Mach Max Muster morgen zum Fahrer";
 async function fahrerLesen(o) {
   const { personen, halt } = leuteIm(o.satz, o); if (halt) return { halt }; if (!personen.length) return { halt: `Wen? ${BSP_FAHRER}` };
   const A = await autos(o, personen); if (!A) return { halt: FG_NICHT }; const { tag, l } = A; const zeilen = [["Tag", anzeigeTag(tag)]], hin = orteImSatz(o.satz, o.welt);
+  // A5 25.12 : « Setz Enno als Fahrer statt Sverre ein » : Enno sitzt noch nicht im Auto, Sverre fährt nicht mehr mit
+  const st = /\bstatt\s+(?:von\s+|de[mrs]\s+)?(.+)$/iu.exec(o.satz), weg = st && personen.length === 2 ? personen.find((p) => st[1].includes(p.name)) : null, er = weg && personen.find((p) => p !== weg);
+  if (weg && er) {
+    const seine = l.filter((f) => gleich(f.fahrer, weg) && (!hin.length || hin.includes(txt(f.baustelle)))); if (!seine.length) return { zeilen, halt: `${weg.name} fährt am ${anzeigeTag(tag)} kein Auto einer bestätigten Fahrgemeinschaft.` };
+    if (seine.length > 1) return { zeilen, halt: `Das betrifft mehrere Autos: ${kurz(seine.map((f) => txt(f.baustelle) || "ohne Baustelle"))}. Nenn bitte die Baustelle.` };
+    const f = seine[0], anders = l.find((x) => x.id !== f.id && leute(x).some((y) => gleich(y, er))); zeilen.push(["Auto", autoWort(f)]); if (anders) return { zeilen, halt: `${er.name} fährt an diesem Tag schon im Auto von ${txt((anders.fahrer || {}).name) || "jemand anderem"}. Das geht: zuerst dort herausnehmen.` };
+    const bleiben = (f.mitfahrer || []).filter((x) => !gleich(x, er)); return { zeilen: [...zeilen, ["Neuer Fahrer", er.name], ["Fährt nicht mehr mit", weg.name], ["Mitfahrer", bleiben.map((x) => txt(x.name)).join(", ") || "niemand"]], offen: ["Der Führerschein wird beim Eintragen geprüft: ohne gültige Klasse wird nichts geändert.", "Schau bitte, ob das Auto beim neuen Fahrer steht: die Zuordnung im Fuhrpark ändert Wily hier nicht.", "Wer im Auto sitzt, bekommt eine Nachricht."],
+      schritt: { porte: A5_TUER.FAHRER, args: { id: f.id, vorher: bildFg(f), fahrer: { maId: er.maId || null, name: er.name }, alt: null, ...profil(o) }, text: `${er.name} als Fahrer eintragen statt ${weg.name}` } };
+  }
   const drin = l.filter((f) => (!hin.length || hin.includes(txt(f.baustelle))) && personen.some((p) => leute(f).some((x) => gleich(x, p)))); if (!drin.length) return { zeilen, halt: `${personen[0].name} sitzt am ${anzeigeTag(tag)} in keiner bestätigten Fahrgemeinschaft${hin.length ? ` nach ${hin.join(", ")}` : ""}. Das geht: zuerst ${personen[0].name} in ein Auto setzen. ${BSP_DAZU.replace("Max Muster", personen[0].name)}` };
   if (drin.length > 1) return { zeilen, halt: `Das betrifft mehrere Autos: ${kurz(drin.map((f) => txt((f.fahrer || {}).name) || "Fahrer offen"))}. Nenn bitte nur die Person, die fahren soll.` };
   const f = drin[0]; const neu = personen.find((p) => !gleich(f.fahrer, p) && leute(f).some((x) => gleich(x, p))); zeilen.push(["Auto", autoWort(f)]);
@@ -199,7 +208,7 @@ export function a5HausTueren() {
       const [r, { fuehrerscheinPruefen }] = await Promise.all([R(), import("../../fahrgemeinschaft/logic.js")]); fuehrerscheinPruefen(fahrer.maId, fuehrerscheine, f.datum);   // sans permis valable, rien ne s'écrit
       const rest = (f.mitfahrer || []).filter((x) => !gleich(x, fahrer)); const danach = alt ? [...rest, alt] : rest; const klein2 = !rest.length;   // deux personnes : la porte « Fahrer wechseln » laisserait l'auto sans Mitfahrer, donc une seule écriture
       if (klein2) await r.aendern(id, { fahrer: { maId: fahrer.maId || null, name: fahrer.name }, mitfahrer: danach }, wer); else { await r.fahrerWechseln(id, { fahrerId: fahrer.maId, fahrerName: fahrer.name, fuehrerscheine }, GRUND, wer); if (alt) await r.aendern(id, { mitfahrer: danach }, wer, { altFahrer: alt }); }
-      const nach = ((await fgs()) || []).find((x) => x && x.id === id); return { ok: true, neu: true, klein: klein2, alt, altMit: f.mitfahrer || [], nachher: nach ? bildFg(nach) : "" };
+      const nach = ((await fgs()) || []).find((x) => x && x.id === id); return { ok: true, neu: true, klein: klein2, alt: alt || f.fahrer || null, altMit: f.mitfahrer || [], nachher: nach ? bildFg(nach) : "" };
     },
     fahrtFahrerSetzenZurueck: async ({ id, ergebnis, von: wer } = {}) => {
       const fuehrerscheine = await scheine(); if (!fuehrerscheine) return nein("nicht_gelesen", "Die Führerscheine sind nicht gelesen. Es wird nichts geändert.");
