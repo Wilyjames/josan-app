@@ -96,7 +96,7 @@ function EinsatzFreigaben({ darfEntscheiden, akteur, drole, toast, schreibRechte
     queryFn: () => verwaltungRepository.einsatzFreigaben(),
   });
   const [busy, setBusy] = useState(null);
-  const [grund, setGrund] = useState({});
+  const [grund, setGrund] = useState({}); const [loest, setLoest] = useState({});   // je Antrag : la ligne « Wenn freigegeben » a une solution ; son bouton est alors le premier
   const offen = (q.data || []).filter((f) => f.status === "offen");
   const entschieden = (q.data || []).filter((f) => f.status !== "offen");
 
@@ -113,11 +113,11 @@ function EinsatzFreigaben({ darfEntscheiden, akteur, drole, toast, schreibRechte
   //  tant qu'il est vide) — on le RELIT dans la boîte, ce qui est justement
   //  l'occasion de voir ce qui partira au Mitarbeiter.
   // ------------------------------------------------------------
-  const entscheiden = async (f, status) => {
+  const entscheiden = async (f, status, direkt = false) => {
     const frei = status === "freigegeben";
     const motiv = (grund[f.antragId] || "").trim();
     const stellen = (f.schichten || []).map((s) => s.baustelle).filter(Boolean);
-    const ja = await frage({
+    const ja = direkt || await frage({
       titel: frei ? tt("Einsatz wirklich freigeben?") : tt("Freigabe wirklich ablehnen?"),
       gefahr: false,
       text: `${f.maName || "—"} · ${tagLabel(f.von)} – ${tagLabel(f.bis || f.von)} · `
@@ -155,8 +155,8 @@ function EinsatzFreigaben({ darfEntscheiden, akteur, drole, toast, schreibRechte
   // `frage()` de la maison (modèle `PraesenzKontrolle.jsx:81-91`) : la
   // personne voit la règle avant de buter dessus. La porte le réclame de
   // toute façon, et refuse sur un mois clos.
-  const zuruecknehmen = async (f) => {
-    const a = await frage({
+  const zuruecknehmen = async (f, fest = "") => {
+    const a = fest ? { ok: true, text: fest } : await frage({
       titel: tt("Entscheidung zurücknehmen — Grund ist Pflicht"), gefahr: false,
       text: `${f.maName || "—"} · ${tagLabel(f.von)} – ${tagLabel(f.bis || f.von)}`,
       details: tt("Die Freigabe wird wieder „offen“: der Konflikt zwischen dem genehmigten Urlaub und den geplanten Schichten muss erneut entschieden werden. Der Mitarbeiter und die Verwaltung werden benachrichtigt, und der Vorgang steht mit deinem Namen und diesem Grund im Verlauf."),
@@ -170,7 +170,7 @@ function EinsatzFreigaben({ darfEntscheiden, akteur, drole, toast, schreibRechte
         antragId: f.antragId, grund: (a.text || "").trim(), akteur, drole, schreibRechte,
       });
       queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); queryClient.invalidateQueries({ queryKey: ["vertretung"] });
-      toast && toast(tt("Entscheidung zurückgenommen — die Freigabe ist wieder offen"));
+      if (fest) { setBusy(null); return true; } toast && toast(tt("Entscheidung zurückgenommen — die Freigabe ist wieder offen"));
     } catch (e) {
       toast && toast(tt((e && e.message) || "Zurücknehmen fehlgeschlagen"), "err");
     }
@@ -232,15 +232,15 @@ function EinsatzFreigaben({ darfEntscheiden, akteur, drole, toast, schreibRechte
                   <textarea className="inp ta" rows={3} placeholder={tt("Warum bleibt die Schicht stehen? …")}
                     value={grund[f.antragId] || ""}
                     onChange={(e) => setGrund((g) => ({ ...g, [f.antragId]: e.target.value }))} /></label>
-                <div className="fakt">
-                  <button className="bst-ok" disabled={busy === f.antragId}
+                <FolgenFreigabeTor f={f} toast={toast} freigeben={(direkt) => entscheiden(f, "freigegeben", direkt)} onLoesung={(da) => setLoest((m) => (!!m[f.antragId] === da ? m : { ...m, [f.antragId]: da }))} /><div className="fakt">
+                  <button className={loest[f.antragId] ? "btn-ghost" : "bst-ok"} disabled={busy === f.antragId}
                     onClick={() => entscheiden(f, "freigegeben")}>
-                    {tt("✓ Freigeben — er geht aus der Schicht")}</button>
+                    {loest[f.antragId] ? tt((f.schichten || []).length > 1 ? "Nur freigeben, Schichten bleiben offen" : "Nur freigeben, Schicht bleibt offen") : tt("✓ Freigeben — er geht aus der Schicht")}</button>
                   <button className="bst-nein" disabled={busy === f.antragId || !(grund[f.antragId] || "").trim()}
                     title={!(grund[f.antragId] || "").trim() ? tt("Grund angeben") : undefined}
                     onClick={() => entscheiden(f, "abgelehnt")}>
                     {tt("✕ Ablehnen — Schicht bleibt")}</button>
-                </div><FolgenFreigabeTor f={f} toast={toast} freigeben={() => entscheiden(f, "freigegeben")} />
+                </div>
               </div>
             ) : (
               <div className="hint" style={{ marginTop: 4 }}>
@@ -265,7 +265,7 @@ function EinsatzFreigaben({ darfEntscheiden, akteur, drole, toast, schreibRechte
         {!!entschieden.length && (
           <div className="hint" style={{ marginTop: 10 }}>
             {entschieden.map((f) => (
-              <div key={f.antragId} className="abw-fg-entschieden">
+              <div key={f.antragId} className="abw-fg-entschieden" data-fg={f.antragId}>
                 {FREIGABE_ZEICHEN[f.status] || "·"} <b>{f.maName}</b> · {tagLabel(f.von)}{f.bis && f.bis !== f.von ? ` – ${tagLabel(f.bis)}` : ""} —{/* audit 10.11 Urlaub m6 : la période entière, pas son premier jour */}
                 {" "}{tt(FREIGABE_WORT[f.status] || f.status || "")}
                 {f.entschiedenVon ? ` · ${f.entschiedenVon}` : ""}
@@ -296,7 +296,7 @@ function EinsatzFreigaben({ darfEntscheiden, akteur, drole, toast, schreibRechte
                     onClick={() => zuruecknehmen(f)}>
                     {tt("↩ Entscheidung zurücknehmen")}</button>)}
                 {f.zurueckgenommenGrund && <span className="wchip" style={{ marginLeft: 6 }}>
-                  ↩ {tt("zurückgenommen")} · {f.zurueckgenommenVon || "—"}</span>}{darfEntscheiden && <FolgenFreigabeTor f={f} toast={toast} />}
+                  ↩ {tt("zurückgenommen")} · {f.zurueckgenommenVon || "—"}</span>}{darfEntscheiden && <FolgenFreigabeTor f={f} toast={toast} entscheidungZurueck={() => zuruecknehmen(f, tt("Rückgängig: Freigabe und Ersatz zusammen zurückgenommen"))} />}
               </div>))}
           </div>)}
       </div>

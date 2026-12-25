@@ -45,9 +45,10 @@ export const erfuellt = (s, n) => (!s ? true : s.op === "<" ? n < s.zahl : s.op 
 export const schwelleWort = (s, einheit) => `${s.op === "<" ? "unter" : s.op === ">=" ? "mindestens" : "über"} ${zahl(s.zahl, Number.isInteger(s.zahl) ? 0 : 2)} ${einheit}`;
 /** Toutes les personnes nommées dans la phrase (« Linus und Arvid »). */
 export function leuteDer(x) {
+  if (x.f.person && x.f.allein) return x.leute.filter((p) => txt(p.name) === x.f.person).slice(0, 1).concat({ id: "", name: x.f.person }).slice(0, 1);   // jede Person einzeln gefragt (fuerJeden)
   if (x.f.person && !/\bund\b|\bmit\b|,/.test(String(x.f.roh || ""))) { const m = x.leute.find((p) => txt(p.name) === x.f.person); return m ? [m] : [{ id: "", name: x.f.person }]; }
   const w = new Set(wortlaut(x).split(" ").flatMap((k) => [k, k.replace(/s$/, "")])), l = liste(x.leute).filter((m) => { const k = flachWorte(m.name).split(" "); return k.length && (w.has(k[0]) || (k.length > 1 && k.slice(1).some((y) => (y.length > 4 || (y.length > 2 && !wortBekannt(y))) && w.has(y)))); });
-  const voll = l.filter((m) => flachWorte(m.name).split(" ").every((k) => w.has(k))); const r = voll.length ? voll : l;
+  const voll = l.filter((m) => flachWorte(m.name).split(" ").every((k) => w.has(k))); const vor = new Set(voll.map((m) => flachWorte(m.name).split(" ")[0])), r = voll.length ? l.filter((m) => voll.includes(m) || (w.has(flachWorte(m.name).split(" ")[0]) && !vor.has(flachWorte(m.name).split(" ")[0]))) : l;
   return r.length ? r : x.f.person ? [{ id: "", name: x.f.person }] : [];
 }
 /** Un nom de la liste dont chaque mot utile est dans la phrase. */
