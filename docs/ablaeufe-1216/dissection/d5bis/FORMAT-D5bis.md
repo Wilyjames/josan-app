@@ -8,7 +8,7 @@ Tout ce qui suit est AJOUTÉ par `d5bis/zusammenfuehren.mjs` à partir de la lec
 
 | champ | sens |
 |---|---|
-| `stufen` | les 5 niveaux de `STUFEN` (`src/modules/zwillingRegler/etape7/stand.js:104`) |
+| `stufen` | les 5 niveaux de `STUFEN` (`src/modules/zwillingRegler/etape7/stand.js:112`) |
 | `lecture` | lots, fichiers, lignes lus (registre `d5bis/registre-lecture.json`) |
 | `ereignisse` | un par Ablauf : `art` ∈ `db_schreiben`, `frist_cron`, `signal`, `app_eingabe` ; `text_de`, `beleg`, `erkennung`, `signal` |
 | `isoliert` | Abläufe sans `weiter` réel ni `von` : `{ ablauf, titel_de, anschluss_de }` (le branchement proposé) |

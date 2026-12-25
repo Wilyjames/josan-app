@@ -30,7 +30,6 @@ import { problemRueckweg, problemStand } from "../../../modules/unterkunft/probl
 
 const txt = (v) => (v == null ? "" : String(v).trim());
 const zahl = (v) => { const n = Number(String(v == null ? "" : v).replace(",", ".")); return Number.isFinite(n) ? n : null; };
-const GRUND = "Vorschlag des Zwillings";
 const RUECK = "Rückgängig (Zwilling)";
 const UNWIDERRUF = "Ohne Rückweg in der Porte: nur nach Ja";
 const r0 = (c) => txt(c.rolle) || null;

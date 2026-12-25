@@ -3568,6 +3568,48 @@ html.dos .steht #boden.neu>g[transform]{animation:none}
 @media(min-width:951px){html.dos #rahmen:not(.voll):has(#wandel:not([hidden])) #zband :is(.dda,.dwas){left:76px;top:calc(100% + var(--mvb,0px) + 80px)}html.dos #rahmen:not(.voll):has(#modi [data-do="modus:2"].an):has(#wandel:not([hidden])) #zband :is(.dda,.dwas){top:calc(100% + var(--mvb,0px) + 164px)}}
 /* Am Telefon steht im Dossier nichts über der Taste: Sie rückt unter die Leiste und lässt die Schilder der Stadt frei (LOTS-VILLE, 25.12.2026) */
 @media(max-width:760px){#rahmen.dostel:not(.voll):not(:has(#modi [data-do="modus:2"].an)) #wandel{top:calc(var(--ob,0px) + 4px);padding:0}}
+/* JUMEAU-1 · 25.12.2026 · REGLER-100-1225.md Nr. 4: „Einstellungen“ nach Themen (einst-themen.js ; zwilling:dossier_1225). Name links, Wert rechts, darunter klein der Standard und was er betrifft. */
+html.dos #tafelR .et .teil.eng{padding-top:16px;border:0}
+html.dos #tafelR .et>.teil:first-child{padding-bottom:8px}
+html.dos #tafelR .et h2+p{margin-top:8px;font-size:var(--jo-14);line-height:20px;color:var(--jo-text)}
+html.dos #tafelR .etsuch{display:flex;align-items:center;gap:10px;margin-top:16px;padding:0 14px;min-height:44px;border-radius:var(--jo-r);background:var(--jo-hauch);color:var(--jo-leise)}
+html.dos #tafelR .etsuch input{flex:1;min-width:0;width:auto;height:44px;padding:0;border:0;background:none;color:var(--jo-tinte);font:inherit;font-size:16px;text-align:left;outline:0}
+html.dos #tafelR .etsuch input::placeholder{color:var(--jo-leise)}
+html.dos #tafelR .etsuch:focus-within{box-shadow:0 0 0 2px var(--mode)}
+html.dos #tafelR .etsuch .ico{width:18px;height:18px;flex:none}
+html.dos #tafelR .et h3{font-size:var(--jo-17);line-height:24px;font-weight:var(--jo-fest)}
+html.dos #tafelR .et h3 em{margin-left:6px;font-style:normal;font-weight:var(--jo-ruhig);color:var(--jo-leise)}
+/* Themen */
+html.dos #tafelR .ett{margin:0 -12px}html.dos #tafelR h3+.ett{margin-top:4px}
+html.dos #tafelR .ett button{display:grid;grid-template-columns:minmax(0,1fr) auto 16px;gap:12px;align-items:center;width:100%;min-height:60px;padding:8px 12px;border:0;border-radius:var(--jo-r);background:none;text-align:left;color:var(--jo-tinte)}
+html.dos #tafelR .ett button:hover{background:var(--jo-hauch)}
+html.dos #tafelR .ett strong{display:block;font-size:var(--jo-14);line-height:20px;font-weight:var(--jo-fest)}
+html.dos #tafelR .ett small{display:block;margin-top:2px;font-size:var(--jo-12);line-height:16px;color:var(--jo-leise)}
+html.dos #tafelR .ett b{font-size:var(--jo-14);font-weight:var(--jo-ruhig);color:var(--jo-leise);font-variant-numeric:tabular-nums}
+html.dos #tafelR .ett .ico{width:16px;height:16px;color:var(--jo-leise)}
+html.dos #tafelR .ett.klein button{grid-template-columns:minmax(0,1fr) 16px;min-height:44px}html.dos #tafelR .ett.klein strong{font-weight:var(--jo-ruhig)}
+/* Eine Zeile */
+html.dos #tafelR .etz{margin:0 -12px;border-radius:var(--jo-r)}
+html.dos #tafelR h3+.etz,html.dos #tafelR .etg+.etz{margin-top:4px}
+html.dos #tafelR .etk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:baseline;width:100%;min-height:56px;padding:10px 12px;border:0;border-radius:var(--jo-r);background:none;text-align:left}
+html.dos #tafelR .etk:hover{background:var(--jo-hauch)}
+html.dos #tafelR .etk strong{font-size:var(--jo-14);line-height:20px;font-weight:var(--jo-ruhig);color:var(--jo-tinte);text-wrap:pretty}
+html.dos #tafelR .etk b{max-width:150px;white-space:normal;overflow-wrap:anywhere;font-size:var(--jo-14);line-height:20px;font-weight:var(--jo-fest);color:var(--jo-tinte);text-align:right;text-wrap:balance;font-variant-numeric:tabular-nums}
+html.dos #tafelR .etk small{grid-column:1/-1;font-size:var(--jo-12);line-height:16px;color:var(--jo-leise)}
+html.dos #tafelR .etz.auf{margin-block:8px;background:var(--jo-hauch)}html.dos #tafelR .etz.auf .etk:hover{background:none}
+html.dos #tafelR .etz.neu .etk b{color:var(--mode)}
+html.dos #tafelR .etd,html.dos #tafelR .etz .ezd{padding:0 12px 16px;border:0;background:none}
+html.dos #tafelR .etd>p{margin:0;font-size:var(--jo-14);line-height:20px;color:var(--jo-text)}
+html.dos #tafelR .etd .etw{margin-top:12px}html.dos #tafelR .etd .etw b{color:var(--jo-tinte);font-weight:var(--jo-fest)}
+html.dos #tafelR .etd .edreh{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:8px;margin-top:16px}
+html.dos #tafelR .etd .edreh b{font-size:var(--jo-17);line-height:24px;font-weight:var(--jo-fest);text-align:center}
+html.dos #tafelR .etd .edreh .neben{width:44px;height:44px;min-height:44px;padding:0;border:0;border-radius:var(--jo-r);background:var(--jo-hauch);box-shadow:none}
+html.dos #tafelR .etd .chips{margin-top:12px}
+html.dos #tafelR .etd .einapp{margin-top:16px;padding:0;border:0}
+html.dos #tafelR .etm{margin-top:12px}html.dos #tafelR .etm summary{display:flex;align-items:center;gap:6px;min-height:44px;font-size:var(--jo-14);color:var(--jo-leise);cursor:pointer;list-style:none}
+html.dos #tafelR .etm summary::-webkit-details-marker{display:none}html.dos #tafelR .etm summary .ico{width:16px;height:16px}html.dos #tafelR .etm[open] summary .ico{transform:rotate(90deg)}
+html.dos #tafelR .etg{margin:20px 0 0;font-size:var(--jo-12);line-height:16px;color:var(--jo-leise)}
+html.dos #tafelR .etmehr{display:flex;align-items:center;gap:6px;min-height:44px;margin-top:4px;padding:0;border:0;background:none;font-size:var(--jo-14);color:var(--jo-text)}html.dos #tafelR .etmehr .ico{width:16px;height:16px}
 /* JUMEAU-1 · 25.12.2026 · ULTRA-PREMIUM-1225.md (zwilling:dossier_1225): alle übrigen Fenster im selben Kleid wie die Fenster einer Ursache (stil-zz9-zz-ursache.css). Nur Maße, Gewichte und Linien ; Inhalt und Knöpfe bleiben. */
 html.dos #fenster{border:0;border-radius:var(--jo-r-karte);box-shadow:0 32px 80px -32px #000}
 html.dos #fenster .fkopf h2{font-size:var(--jo-28);line-height:1.25;font-weight:var(--jo-fest);letter-spacing:var(--jo-eng)}
@@ -3798,6 +3840,10 @@ html.dos #fenster .lz{border:0;box-shadow:none}
 .smart>.loes.fertig{margin:var(--a3) 0}
 /* Was getan ist, zuerst ; der Beweis leise darunter, ein Satz */
 .smart .loes.fertig{align-items:start}.smart .loes.fertig>i{margin-top:6px}.smart .loes.fertig .loes-bw{margin-top:2px}.smart .loes-bw>b{font-weight:400;color:var(--txt2)}.smart .loes-bw>span{display:none}.smart .loes.fertig .loes-mehr{min-height:32px;padding:0}
+/* In einem Haus steht das Feld still unter den Fragen: unten liegen dort schon die Wege des Hauses */
+#rahmen #tafelR>.smart.hier .sm-feld{position:static;box-shadow:inset 0 0 0 1px #ffffff24}
+#seite .joh{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;border-radius:var(--jo-r,8px)}
+#rahmen #seite #tafelR:has(.joh) .tun>.haupt{position:static;background:none;color:var(--txt);box-shadow:inset 0 0 0 1px #ffffff24}
 /* JUMEAU-1 · 25.12.2026 · ULTRA-PREMIUM-1225.md (zwilling:dossier_1225): die Tafel rechts im selben Kleid wie die Fenster. Nur Maße, Gewichte, Linien ; Inhalt und Knöpfe bleiben. Smart und Dossier (LOTS-VILLE) haben ihre eigenen Dateien. */
 html.dos #tafelR :is(.teil>h2,.simk+h2){font-size:24px;line-height:32px;font-weight:var(--jo-fest);letter-spacing:var(--jo-eng)}
 html.dos #tafelR .teil :is(h3,h4){font-weight:var(--jo-fest)}
@@ -3814,6 +3860,20 @@ html.dos #tafelR .tun{border-top-color:transparent}
 html.dos #tafelR .tun :is(.haupt,.neben){border-radius:var(--jo-r);font-weight:var(--jo-fest)}
 html.dos #tafelR .tun .neben{border-color:transparent;background:var(--jo-hauch);box-shadow:none;color:var(--jo-text)}
 html.dos #tafelR .tun .neben:hover{color:var(--jo-tinte)}
+/* Die Reiter einer Ansicht (Einstellungen, Autopilot, Verlauf, Vorschau): so breit wie ihr Wort, hintereinander. Am Telefon eine Zeile zum Wischen, der gewählte Reiter ist immer zu sehen (motoren-vorn.js) ; so steht der Inhalt vorn, nicht die Knöpfe. */
+html.dos #tafelR.modi .fkt{display:flex;flex-wrap:wrap;gap:4px;margin:12px -8px 0;padding:0}
+html.dos #tafelR.modi .fkt button,html.dos #tafelR .fkt>button:last-child:nth-child(odd){flex:none;width:auto;max-width:100%;min-height:32px;gap:6px;padding:0 10px;border-radius:var(--jo-r);font-size:var(--jo-12);white-space:nowrap}
+html.dos #tafelR.modi .fkt button.an{font-weight:var(--jo-fest);box-shadow:none}
+html.dos #tafelR.modi .fkt .ico{display:none}
+html.dos #tafelR .teil.eng:has(>.fkt:last-child){padding-bottom:12px}
+@media(max-width:950px){
+html.dos #tafelR.modi .fkt{flex-wrap:nowrap;margin:8px -24px 0;padding:0 16px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#0000,#000 16px calc(100% - 40px),#0000);mask:linear-gradient(90deg,#0000,#000 16px calc(100% - 40px),#0000)}
+html.dos #tafelR.modi .fkt::-webkit-scrollbar{display:none}
+html.dos #tafelR.modi .fkt button,html.dos #tafelR .fkt>button:last-child:nth-child(odd){min-height:44px;font-size:var(--jo-14)}
+html.dos #tafelR.modi .fkt::after{content:"";flex:0 0 24px}
+}
+/* Der Kalender im Verlauf: eine ruhige Fläche statt Rahmen im Rahmen */
+html.dos #tafelR.modi .vtag{border-color:transparent;background:var(--jo-hauch);border-radius:var(--jo-r)}
 /* JUMEAU-1 · 25.12.2026 · ULTRA-PREMIUM-1225.md ④ (zwilling:dossier_1225): jedes Fenster mit einer Liste. Vier Größen (28, 17, 14, 12), Abstand statt Linien, ein voller Knopf, alles andere leise. Nur mit .zf (c7-zahlen.js), sonst ändert sich nichts. */
 html.dos #fenster:has(>.zf){width:min(720px,calc(100vw - 48px));padding:32px 32px 24px;border:0;border-radius:var(--jo-r-karte);box-shadow:0 32px 80px -32px #000}
 html.dos #fenster:has(>.zf) .fkopf{align-items:flex-start}
@@ -4129,5 +4189,7 @@ html.ruhe #rahmen.dostel #ruheSuche{display:none}
 @keyframes whoert{50%{opacity:.62}}@media (prefers-reduced-motion:reduce){.wmik.hoert,.rmik.hoert{animation:none!important}}
 #fenster .sprich .wlaut,#smartAntwort .sprich .wlaut{flex:none;margin-left:auto;align-self:flex-start;width:44px;min-width:44px;height:44px;min-height:44px;padding:0;display:grid;place-items:center;border:0;border-radius:var(--r2);background:var(--p2);color:var(--mint)}
 .wwahl{margin:8px 0}
+/* Wilys Menü hängt rechts oben an seinem Knopf: Es bleibt schmal, auch wenn der lösende Knopf darin steht. Mit 760 lief es rechts aus dem Bild (FONCTIONS-2, 25.12.2026) */
+@media(min-width:951px){#fenster.menue:has(.loes[data-loes]:not([hidden])){width:440px}}
 
 #zurApp{display:inline-flex;align-items:center;gap:7px;color:inherit;text-decoration:none;border-radius:8px;padding:4px 6px;margin:-4px -6px}#zurApp span{font-size:22px;line-height:1;color:#ffe1a0;opacity:.8}#zurApp:hover span,#zurApp:focus-visible span{opacity:1}#zurApp:focus-visible{outline:2px solid #83baff;outline-offset:2px}
