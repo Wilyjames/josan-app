@@ -383,8 +383,8 @@ export function mitBueroTueren(tueren) {
       const keys = (ergebnis && ergebnis.keys) || []; if (!keys.length) return nein("nichts", "Eine Erinnerung an eine ältere Anforderung lässt sich nicht zurücknehmen.");
       const repo = await lnR(); for (const key of keys) await repo.erledigen({ key, grund: RUECKNAHME }); return { ok: true };
     },
-    [BUERO_TUER.AUFGABE]: async ({ an, titel, bis, profil, ruf, person, sachen } = {}) => {
-      const t = await (await koord()).todoSpeichern({ titel, ...(sachen && sachen.length ? (await import("./aufgabeSache1225.js")).sacheFeld(sachen) : {}), besitzerRolle: an, ...(person ? { besitzerName: person.name, ...(person.kontoId ? { besitzerId: person.kontoId } : {}), status: "zugewiesen" } : {}), deadline: bis, prioritaet: "wichtig", quelle: "zugewiesen", zugewiesenVon: profil, gesetztVon: profil, clientRequestId: ruf || null });
+    [BUERO_TUER.AUFGABE]: async ({ an, titel, bis, profil, ruf, person, sachen, notiz } = {}) => {
+      const t = await (await koord()).todoSpeichern({ titel, ...(notiz ? { beschreibung: notiz } : {}), ...(sachen && sachen.length ? (await import("./aufgabeSache1225.js")).sacheFeld(sachen) : {}), besitzerRolle: an, ...(person ? { besitzerName: person.name, ...(person.kontoId ? { besitzerId: person.kontoId } : {}), status: "zugewiesen" } : {}), deadline: bis, prioritaet: "wichtig", quelle: "zugewiesen", zugewiesenVon: profil, gesetztVon: profil, clientRequestId: ruf || null });
       return { ok: true, id: t.id, hinweis: t.glockeFehler ? "Die Aufgabe steht, aber die Abteilung ist noch nicht benachrichtigt." : null };
     },
     aufgabeWeg: async ({ profil, ergebnis } = {}) => {

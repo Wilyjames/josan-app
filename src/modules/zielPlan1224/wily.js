@@ -8,7 +8,7 @@
 //  Ce fichier reste léger : le calcul et les portes sont chargés à la demande (ils tirent les moteurs V2 et lib/woche.js).
 //  Le dernier calcul d'une personne est gardé 10 minutes (comme le cas ouvert de la ville chez Wily) : « Nimm Plan B » sans calcul récent le dit.
 // ============================================================
-import { schalterAn } from "../../lib/schalterKarte.js";
+import { schalterAn } from "../../lib/schalterKarte.js"; import { darfPlanen, ENTSCHEIDET } from "../../lib/zwilling/planungNur1225.js";
 
 const SCHALTER = "zwilling:ziel_drei_plaene_1224";
 const an = () => { try { return schalterAn(SCHALTER) === true; } catch { return false; } };
@@ -127,7 +127,7 @@ async function zielLesen(o, mit = null) {
   const annahmen = [...(z.kw || z.woche || k.annahmen.some((a) => a.feld === "woche") ? [] : [`Annahme: ${k.woche.text}, du hast keine Woche gesagt`]), ...k.annahmen.map((a) => a.text)];
   if (!r.plaene.length) return { zeilen, antwort: antwortBauen(r.satz, { mehr: annahmen }) };
   const { unterschiedZeilen, namenAus } = await import("./dreiPlaeneSicht.js"), anders = unterschiedZeilen(r.plaene, namenAus(stand.sd));
-  return { zeilen, antwort: antwortBauen(r.satz, { karten: planKarten(r.plaene, anders), mehr: [...annahmen, "Der Wochenplan ändert sich erst, wenn du einen Plan nimmst und Ja sagst"], chips: r.plaene.map((p) => `Nimm Plan ${p.buchstabe}`) }) };
+  return { zeilen, antwort: antwortBauen(r.satz, { karten: planKarten(r.plaene, anders), mehr: [...annahmen, darfPlanen(drole) ? "Der Wochenplan ändert sich erst, wenn du einen Plan nimmst und Ja sagst" : `${ENTSCHEIDET} Nimmst du einen Plan, geht er als Vorschlag dorthin`], chips: r.plaene.map((p) => `Nimm Plan ${p.buchstabe}`) }) };
 }
 
 async function nimmLesen(o) {
@@ -137,6 +137,12 @@ async function nimmLesen(o) {
   const p = x.r.plaene.find((y) => y.buchstabe === b);
   if (!p) return { halt: `Plan ${b} gibt es in dieser Rechnung nicht. Es gibt: ${x.r.plaene.map((y) => y.buchstabe).join(", ")}.` };
   const { auftragAus } = await import("./uebernehmen.js");
+  const drole = o.kontext && o.kontext.drole;
+  if (!darfPlanen(drole)) {   // ordre du Chef du 25.12 : seule l'Einsatzleitung planifie ; le même plan part comme tâche chez elle
+    const a = auftragAus(p, x.r, x.stand); if (!a.ok) return { halt: a.halt };
+    const [{ vorschlagAus }, { rufNeu }] = await Promise.all([import("./vorschlag1225.js"), import("../assistent/handelnBueroHilfe.js")]), { an: wem, titel, bis, notiz } = vorschlagAus(a, { anzahl: x.r.ziel.personenJeSchicht, kw: x.r.ziel.woche.kw, jetzt });
+    return { zeilen: a.zeilen, offen: [`${ENTSCHEIDET} Der Wochenplan ändert sich dadurch nicht.`], schritt: { porte: "aufgabeAnlegen", args: { an: wem, titel, bis, notiz, ruf: rufNeu(), profil: drole }, text: `Plan ${b} der Einsatzleitung vorschlagen` } };
+  }
   const { vorbereiten } = await import("./betten.js");
   const a = await vorbereiten(auftragAus(p, x.r, x.stand), x.stand, { drole: o.kontext && o.kontext.drole, schreibRechte: (o.welt && o.welt.data && o.welt.data.stammdaten && o.welt.data.stammdaten.schreibrechte) || null });
   if (!a.ok) return { halt: a.halt };

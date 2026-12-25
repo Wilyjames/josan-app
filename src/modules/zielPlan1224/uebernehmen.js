@@ -14,7 +14,7 @@ import { materialGebrauchtAus } from "./gebraucht.js";
 import { adresseVon } from "./anfahrt.js";
 import { normFunktion } from "../../lib/funktionen.js";
 import { wocheEntpacken } from "../v2/ziel/lesen/wocheEntpacken.js";
-import { montagVon } from "./montag.js";
+import { montagVon } from "./montag.js"; import { darfPlanen, ENTSCHEIDET } from "../../lib/zwilling/planungNur1225.js"; import { verlaufAkteur } from "../../lib/akteurKarte.js";
 import { platzVerteilen, platzText } from "./platz.js";
 export { montagVon };
 
@@ -103,5 +103,6 @@ export function auftragAus(plan, ergebnis, stand, { adresse = "" } = {}) {
 /** Les deux portes, chargées au premier appel (elles tirent lib/woche.js). */
 export function zielPlanTuerenFaul() {
   const echt = async () => (await import("./uebernehmenTuer.js")).zielPlanTueren();
-  return { [ZP_TUER.NEHMEN]: async (args) => (await echt())[ZP_TUER.NEHMEN](args), [ZP_TUER.ZURUECK]: async (args) => (await echt())[ZP_TUER.ZURUECK](args) };
+  const los = (tuer) => async (args) => (darfPlanen((verlaufAkteur() || {}).drole) ? (await echt())[tuer](args) : { ok: false, refus: { code: "nur_einsatzleitung", text: ENTSCHEIDET } });   // relu au moment du oui, pour la page comme pour Wily
+  return { [ZP_TUER.NEHMEN]: los(ZP_TUER.NEHMEN), [ZP_TUER.ZURUECK]: los(ZP_TUER.ZURUECK) };
 }

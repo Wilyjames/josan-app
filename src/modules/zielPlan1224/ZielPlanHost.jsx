@@ -14,7 +14,7 @@ import { betragRolle } from "../v2/ansicht/inverse/reelSchalter.js";
 import { verlaufAkteur } from "../../lib/akteurKarte.js";
 import { dossierAn } from "./nachJa.js"; import { dreiPlaeneAn } from "./dreiPlaene.js";
 import { DreiPlaene } from "./DreiPlaene1224.jsx";
-import { zielPlanTuerenFaul } from "./uebernehmen.js";
+import { zielPlanTuerenFaul } from "./uebernehmen.js"; import { vorschlagTueren } from "./vorschlag1225.js"; import { darfPlanen } from "../../lib/zwilling/planungNur1225.js";
 
 const heuteBerlin = () => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
 const akteur = () => { try { return verlaufAkteur() || {}; } catch { return {}; } };
@@ -25,7 +25,9 @@ function Innen({ mitDossier, offene, ziel, stand: standVon, heute: heuteVon }) {
   const live = useAppStand(), a = akteur(), [regel, setRegel] = useState(null);
   useEffect(() => { let lebt = true; import("../../lib/roles.js").then((m) => { if (lebt) setRegel(() => m.darfSchreiben); }, () => {}); return () => { lebt = false; }; }, []);
   const schreibt = darfPlanSchreiben(regel, a);
-  const tueren = useMemo(() => (schreibt ? zielPlanTuerenFaul() : null), [schreibt]);
+  const plant = schreibt && darfPlanen(a.drole), tueren = useMemo(() => (plant ? zielPlanTuerenFaul() : null), [plant]);
+  //  ordre du Chef du 25.12 : seule l'Einsatzleitung planifie ; les autres qui écrivaient le plan le lui proposent
+  const vorschlag = useMemo(() => (schreibt && !plant ? vorschlagTueren(a.drole) : null), [schreibt, plant, a.drole]);
   //  la semaine du but, relue par la page elle-même : gardée ici, à côté du plan de l'app (jamais écrite)
   const [dazu, setDazu] = useState([]);
   const basis = standVon === undefined ? live : standVon;
@@ -44,7 +46,7 @@ function Innen({ mitDossier, offene, ziel, stand: standVon, heute: heuteVon }) {
   const [hand, setHand] = useState(() => (mitDossier && dossierAn() ? { laedt: true } : null));
   useEffect(() => { if (!hand || !hand.laedt) return undefined; let lebt = true; import("./dossierHand.js").then((m) => { if (lebt) setHand(m.dossierHand); }, () => { if (lebt) setHand(null); }); return () => { lebt = false; }; }, [hand]);
   if (hand && hand.laedt && typeof window !== "undefined") return null;
-  return <DreiPlaene offene={offene} ziel={ziel} dossierHand={hand && !hand.laedt ? hand : null} stand={stand} heute={heuteVon || heuteBerlin()} rolle={betragRolle()} tueren={tueren} wer={String(a.name || "").trim()} onWocheLaden={laden} onNeuLesen={neuLesen} anfahrtVon={anfahrtVon} bettenVon={bettenVon} />;
+  return <DreiPlaene offene={offene} ziel={ziel} dossierHand={hand && !hand.laedt ? hand : null} stand={stand} heute={heuteVon || heuteBerlin()} rolle={betragRolle()} tueren={tueren} vorschlag={vorschlag} wer={String(a.name || "").trim()} onWocheLaden={laden} onNeuLesen={neuLesen} anfahrtVon={anfahrtVon} bettenVon={bettenVon} />;
 }
 
 /** `offene` : la page propose d'abord ce qui manque dans les 7 jours (« Ziel suchen »). `mitDossier` faux : une nouvelle Baustelle, le dossier en main ne donne pas le but. `ziel` : le but déjà dit (dans la ville). */
