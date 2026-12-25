@@ -15555,7 +15555,7 @@
     "anker": [
      "kraftstoff-belegverlust"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:376 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegverlustErfassen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (carte « FREIGEGEBEN, BELEG FEHLT », « 🚫 Beleg verloren ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:378 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegverlustErfassen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (carte « FREIGEGEBEN, BELEG FEHLT », « 🚫 Beleg verloren ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-belegverlust"
@@ -15701,7 +15701,7 @@
     "anker": [
      "kraftstoff-belegverlust"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:376 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegverlustErfassen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (carte « FREIGEGEBEN, BELEG FEHLT », « 🚫 Beleg verloren ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:378 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegverlustErfassen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (carte « FREIGEGEBEN, BELEG FEHLT », « 🚫 Beleg verloren ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-belegverlust"
@@ -15782,7 +15782,7 @@
     "anker": [
      "kraftstoff-belegverlust"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:376 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegverlustErfassen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (carte « FREIGEGEBEN, BELEG FEHLT », « 🚫 Beleg verloren ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:378 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegverlustErfassen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (carte « FREIGEGEBEN, BELEG FEHLT », « 🚫 Beleg verloren ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-belegverlust"
@@ -15888,7 +15888,7 @@
     "anker": [
      "kraftstoff-belegverlust"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:376 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegverlustErfassen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (carte « FREIGEGEBEN, BELEG FEHLT », « 🚫 Beleg verloren ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:378 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegverlustErfassen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (carte « FREIGEGEBEN, BELEG FEHLT », « 🚫 Beleg verloren ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-belegverlust"
@@ -19011,7 +19011,7 @@
     "anker": [
      "lnb-rechnung-abgleich"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:229 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.bestaetigen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Bestätigen & RE setzen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:231 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.bestaetigen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Bestätigen & RE setzen »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-abgleich",
@@ -19094,7 +19094,7 @@
     "anker": [
      "lnb-rechnung-abgleich"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:229 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.bestaetigen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Bestätigen & RE setzen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:231 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.bestaetigen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Bestätigen & RE setzen »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-abgleich",
@@ -19201,7 +19201,7 @@
     "anker": [
      "lnb-rechnung-abgleich"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:229 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.bestaetigen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Bestätigen & RE setzen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:231 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.bestaetigen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Bestätigen & RE setzen »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-abgleich",
@@ -25518,7 +25518,7 @@
     "anker": [
      "material-ausgeben-direkt"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1666 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.bewegungBuchen : ansicht « matverfolgung », chemin « Material-QR › Artikel › Ausgeben (Ausgabe par QR) »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1678 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.bewegungBuchen : ansicht « matverfolgung », chemin « Material-QR › Artikel › Ausgeben (Ausgabe par QR) »"
    },
    "funktion": [
     "BE|material|material-ausgeben-direkt",
@@ -25680,7 +25680,7 @@
     "anker": [
      "material-ausgeben-direkt"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1666 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.bewegungBuchen : ansicht « matverfolgung », chemin « Material-QR › Artikel › Ausgeben (Ausgabe par QR) »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1678 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.bewegungBuchen : ansicht « matverfolgung », chemin « Material-QR › Artikel › Ausgeben (Ausgabe par QR) »"
    },
    "funktion": [
     "BE|material|material-ausgeben-direkt",
@@ -25771,7 +25771,7 @@
     "anker": [
      "material-ausgeben-direkt"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1666 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.bewegungBuchen : ansicht « matverfolgung », chemin « Material-QR › Artikel › Ausgeben (Ausgabe par QR) »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1678 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.bewegungBuchen : ansicht « matverfolgung », chemin « Material-QR › Artikel › Ausgeben (Ausgabe par QR) »"
    },
    "funktion": [
     "BE|material|material-ausgeben-direkt",
@@ -25883,7 +25883,7 @@
     "anker": [
      "material-ausgeben-direkt"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1666 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.bewegungBuchen : ansicht « matverfolgung », chemin « Material-QR › Artikel › Ausgeben (Ausgabe par QR) »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1678 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.bewegungBuchen : ansicht « matverfolgung », chemin « Material-QR › Artikel › Ausgeben (Ausgabe par QR) »"
    },
    "funktion": [
     "BE|material|material-ausgeben-direkt",
@@ -26802,7 +26802,7 @@
     "anker": [
      "material-etiketten-qr-einzel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1628 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.qrEinzelKategorieSetzen : ansicht « matverfolgung », chemin « QR-Verfolgung › Artikel › Individuelle QR-Codes je Kategorie (Administrator) »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1640 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.qrEinzelKategorieSetzen : ansicht « matverfolgung », chemin « QR-Verfolgung › Artikel › Individuelle QR-Codes je Kategorie (Administrator) »"
    },
    "funktion": [
     "BE|material|material-etiketten-qr-einzel"
@@ -26889,7 +26889,7 @@
     "anker": [
      "material-etiketten-qr-einzel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1628 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.qrEinzelKategorieSetzen : ansicht « matverfolgung », chemin « QR-Verfolgung › Artikel › Individuelle QR-Codes je Kategorie (Administrator) »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1640 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.qrEinzelKategorieSetzen : ansicht « matverfolgung », chemin « QR-Verfolgung › Artikel › Individuelle QR-Codes je Kategorie (Administrator) »"
    },
    "funktion": [
     "BE|material|material-etiketten-qr-einzel"
@@ -26990,7 +26990,7 @@
     "anker": [
      "material-etiketten-qr-einzel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1628 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.qrEinzelKategorieSetzen : ansicht « matverfolgung », chemin « QR-Verfolgung › Artikel › Individuelle QR-Codes je Kategorie (Administrator) »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1640 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.qrEinzelKategorieSetzen : ansicht « matverfolgung », chemin « QR-Verfolgung › Artikel › Individuelle QR-Codes je Kategorie (Administrator) »"
    },
    "funktion": [
     "BE|material|material-etiketten-qr-einzel"
@@ -27075,7 +27075,7 @@
     "anker": [
      "material-verlust-melden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1591 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustBuchen : ansicht « matverfolgung », chemin « QR-Verfolgung › Journal › ✖ Verlust / 💥 Schaden »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1603 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustBuchen : ansicht « matverfolgung », chemin « QR-Verfolgung › Journal › ✖ Verlust / 💥 Schaden »"
    },
    "funktion": [
     "BE|material|material-verlust-melden",
@@ -27230,7 +27230,7 @@
     "anker": [
      "material-verlust-melden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1591 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustBuchen : ansicht « matverfolgung », chemin « QR-Verfolgung › Journal › ✖ Verlust / 💥 Schaden »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1603 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustBuchen : ansicht « matverfolgung », chemin « QR-Verfolgung › Journal › ✖ Verlust / 💥 Schaden »"
    },
    "funktion": [
     "BE|material|material-verlust-melden",
@@ -27318,7 +27318,7 @@
     "anker": [
      "material-verlust-melden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1591 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustBuchen : ansicht « matverfolgung », chemin « QR-Verfolgung › Journal › ✖ Verlust / 💥 Schaden »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1603 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustBuchen : ansicht « matverfolgung », chemin « QR-Verfolgung › Journal › ✖ Verlust / 💥 Schaden »"
    },
    "funktion": [
     "BE|material|material-verlust-melden",
@@ -27427,7 +27427,7 @@
     "anker": [
      "material-verlust-melden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1591 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustBuchen : ansicht « matverfolgung », chemin « QR-Verfolgung › Journal › ✖ Verlust / 💥 Schaden »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1603 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustBuchen : ansicht « matverfolgung », chemin « QR-Verfolgung › Journal › ✖ Verlust / 💥 Schaden »"
    },
    "funktion": [
     "BE|material|material-verlust-melden",
@@ -27510,7 +27510,7 @@
     "anker": [
      "material-verlust-melden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1591 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustFeststellen : ansicht « matverfolgung », chemin « QR-Verfolgung › ⚠ Verlust melden (feuille « Material als verloren melden ») »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1603 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustFeststellen : ansicht « matverfolgung », chemin « QR-Verfolgung › ⚠ Verlust melden (feuille « Material als verloren melden ») »"
    },
    "funktion": [
     "BE|material|material-verlust-melden"
@@ -27654,7 +27654,7 @@
     "anker": [
      "material-verlust-melden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1591 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustFeststellen : ansicht « matverfolgung », chemin « QR-Verfolgung › ⚠ Verlust melden (feuille « Material als verloren melden ») »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1603 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustFeststellen : ansicht « matverfolgung », chemin « QR-Verfolgung › ⚠ Verlust melden (feuille « Material als verloren melden ») »"
    },
    "funktion": [
     "BE|material|material-verlust-melden"
@@ -27738,7 +27738,7 @@
     "anker": [
      "material-verlust-melden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1591 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustFeststellen : ansicht « matverfolgung », chemin « QR-Verfolgung › ⚠ Verlust melden (feuille « Material als verloren melden ») »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1603 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustFeststellen : ansicht « matverfolgung », chemin « QR-Verfolgung › ⚠ Verlust melden (feuille « Material als verloren melden ») »"
    },
    "funktion": [
     "BE|material|material-verlust-melden"
@@ -27843,7 +27843,7 @@
     "anker": [
      "material-verlust-melden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1591 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustFeststellen : ansicht « matverfolgung », chemin « QR-Verfolgung › ⚠ Verlust melden (feuille « Material als verloren melden ») »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1603 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustFeststellen : ansicht « matverfolgung », chemin « QR-Verfolgung › ⚠ Verlust melden (feuille « Material als verloren melden ») »"
    },
    "funktion": [
     "BE|material|material-verlust-melden"
@@ -50033,7 +50033,7 @@
     "anker": [
      "kraftstoff-belegverlust-zuruecknehmen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:345 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegverlustZuruecknehmen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Belegverlust zurücknehmen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:347 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegverlustZuruecknehmen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Belegverlust zurücknehmen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-belegverlust-zuruecknehmen"
@@ -50114,7 +50114,7 @@
     "anker": [
      "kraftstoff-freigabe-korrigieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandAnfragen.jsx:452 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.freigabeKorrigieren : ansicht « fuel », chemin « Kraftstoff › Leitstand › Anfragen (carte angenommen, bouton « ✎ Korrigieren ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandAnfragen.jsx:453 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.freigabeKorrigieren : ansicht « fuel », chemin « Kraftstoff › Leitstand › Anfragen (carte angenommen, bouton « ✎ Korrigieren ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-freigabe-korrigieren"
@@ -50274,7 +50274,7 @@
     "anker": [
      "kraftstoff-freigabe-korrigieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandAnfragen.jsx:452 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.freigabeKorrigieren : ansicht « fuel », chemin « Kraftstoff › Leitstand › Anfragen (carte angenommen, bouton « ✎ Korrigieren ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandAnfragen.jsx:453 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.freigabeKorrigieren : ansicht « fuel », chemin « Kraftstoff › Leitstand › Anfragen (carte angenommen, bouton « ✎ Korrigieren ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-freigabe-korrigieren"
@@ -50358,7 +50358,7 @@
     "anker": [
      "kraftstoff-freigabe-korrigieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandAnfragen.jsx:452 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.freigabeKorrigieren : ansicht « fuel », chemin « Kraftstoff › Leitstand › Anfragen (carte angenommen, bouton « ✎ Korrigieren ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandAnfragen.jsx:453 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.freigabeKorrigieren : ansicht « fuel », chemin « Kraftstoff › Leitstand › Anfragen (carte angenommen, bouton « ✎ Korrigieren ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-freigabe-korrigieren"
@@ -50462,7 +50462,7 @@
     "anker": [
      "kraftstoff-freigabe-korrigieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandAnfragen.jsx:452 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.freigabeKorrigieren : ansicht « fuel », chemin « Kraftstoff › Leitstand › Anfragen (carte angenommen, bouton « ✎ Korrigieren ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandAnfragen.jsx:453 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.freigabeKorrigieren : ansicht « fuel », chemin « Kraftstoff › Leitstand › Anfragen (carte angenommen, bouton « ✎ Korrigieren ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-freigabe-korrigieren"
@@ -51821,7 +51821,7 @@
     "anker": [
      "lnb-rechnung-abgleich"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:229 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag ablehnen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:231 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag ablehnen »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-abgleich"
@@ -51985,7 +51985,7 @@
     "anker": [
      "lnb-rechnung-abgleich"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:229 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag ablehnen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:231 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag ablehnen »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-abgleich"
@@ -52073,7 +52073,7 @@
     "anker": [
      "lnb-rechnung-abgleich"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:229 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag ablehnen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:231 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag ablehnen »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-abgleich"
@@ -52177,7 +52177,7 @@
     "anker": [
      "lnb-rechnung-abgleich"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:229 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag ablehnen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:231 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag ablehnen »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-abgleich"
@@ -57786,7 +57786,7 @@
     "anker": [
      "material-storno-position"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1511 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.ausgabeStornieren : ansicht « matverfolgung », chemin « QR-Verfolgung › Übersicht / Journal › ↩ Storno »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1523 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.ausgabeStornieren : ansicht « matverfolgung », chemin « QR-Verfolgung › Übersicht / Journal › ↩ Storno »"
    },
    "funktion": [
     "BE|material|material-storno-position",
@@ -59647,7 +59647,7 @@
     "anker": [
      "material-mitarbeiter-entfernt"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1300 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Cascade de l'Austritt (Mitarbeiter entfernen) › branche Material »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1312 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Cascade de l'Austritt (Mitarbeiter entfernen) › branche Material »"
    },
    "funktion": [
     "BE|material|material-mitarbeiter-entfernt · H2|material|material-mitarbeiter-entfernt"
@@ -60097,7 +60097,7 @@
     "anker": [
      "material-verlust-storno"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/VerlustMelden.jsx:129 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustNachtraeglichStornieren : ansicht « matverfolgung », chemin « QR-Verfolgung › ⚠ Verlust melden › Zuletzt nachträglich gemeldet › Stornieren »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/VerlustMelden.jsx:132 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustNachtraeglichStornieren : ansicht « matverfolgung », chemin « QR-Verfolgung › ⚠ Verlust melden › Zuletzt nachträglich gemeldet › Stornieren »"
    },
    "funktion": [
     "BE|material|material-verlust-melden"
@@ -60242,7 +60242,7 @@
     "anker": [
      "material-verlust-storno"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/VerlustMelden.jsx:129 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustNachtraeglichStornieren : ansicht « matverfolgung », chemin « QR-Verfolgung › ⚠ Verlust melden › Zuletzt nachträglich gemeldet › Stornieren »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/VerlustMelden.jsx:132 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustNachtraeglichStornieren : ansicht « matverfolgung », chemin « QR-Verfolgung › ⚠ Verlust melden › Zuletzt nachträglich gemeldet › Stornieren »"
    },
    "funktion": [
     "BE|material|material-verlust-melden"
@@ -60323,7 +60323,7 @@
     "anker": [
      "material-verlust-storno"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/VerlustMelden.jsx:129 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustNachtraeglichStornieren : ansicht « matverfolgung », chemin « QR-Verfolgung › ⚠ Verlust melden › Zuletzt nachträglich gemeldet › Stornieren »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/VerlustMelden.jsx:132 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustNachtraeglichStornieren : ansicht « matverfolgung », chemin « QR-Verfolgung › ⚠ Verlust melden › Zuletzt nachträglich gemeldet › Stornieren »"
    },
    "funktion": [
     "BE|material|material-verlust-melden"
@@ -60424,7 +60424,7 @@
     "anker": [
      "material-verlust-storno"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/VerlustMelden.jsx:129 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustNachtraeglichStornieren : ansicht « matverfolgung », chemin « QR-Verfolgung › ⚠ Verlust melden › Zuletzt nachträglich gemeldet › Stornieren »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/VerlustMelden.jsx:132 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustNachtraeglichStornieren : ansicht « matverfolgung », chemin « QR-Verfolgung › ⚠ Verlust melden › Zuletzt nachträglich gemeldet › Stornieren »"
    },
    "funktion": [
     "BE|material|material-verlust-melden"
@@ -67397,7 +67397,7 @@
     "anker": [
      "kraftstoff-wieder-oeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandAnfragen.jsx:449 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.anfrageWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Anfragen (carte abgelehnt, « ↩ Entscheidung zurücknehmen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandAnfragen.jsx:450 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.anfrageWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Anfragen (carte abgelehnt, « ↩ Entscheidung zurücknehmen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-wieder-oeffnen"
@@ -67550,7 +67550,7 @@
     "anker": [
      "kraftstoff-wieder-oeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandAnfragen.jsx:449 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.anfrageWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Anfragen (carte abgelehnt, « ↩ Entscheidung zurücknehmen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandAnfragen.jsx:450 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.anfrageWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Anfragen (carte abgelehnt, « ↩ Entscheidung zurücknehmen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-wieder-oeffnen"
@@ -67633,7 +67633,7 @@
     "anker": [
      "kraftstoff-wieder-oeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandAnfragen.jsx:449 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.anfrageWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Anfragen (carte abgelehnt, « ↩ Entscheidung zurücknehmen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandAnfragen.jsx:450 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.anfrageWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Anfragen (carte abgelehnt, « ↩ Entscheidung zurücknehmen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-wieder-oeffnen"
@@ -67740,7 +67740,7 @@
     "anker": [
      "kraftstoff-wieder-oeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandAnfragen.jsx:449 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.anfrageWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Anfragen (carte abgelehnt, « ↩ Entscheidung zurücknehmen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandAnfragen.jsx:450 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.anfrageWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Anfragen (carte abgelehnt, « ↩ Entscheidung zurücknehmen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-wieder-oeffnen"
@@ -67905,7 +67905,7 @@
     "anker": [
      "lnb-rechnung-abgleich"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:229 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.vorschlagWiederherstellen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag wiederherstellen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:231 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.vorschlagWiederherstellen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag wiederherstellen »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-abgleich"
@@ -67990,7 +67990,7 @@
     "anker": [
      "lnb-rechnung-abgleich"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:229 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.vorschlagWiederherstellen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag wiederherstellen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:231 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.vorschlagWiederherstellen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag wiederherstellen »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-abgleich"
@@ -68091,7 +68091,7 @@
     "anker": [
      "lnb-rechnung-abgleich"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:229 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.vorschlagWiederherstellen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag wiederherstellen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:231 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.vorschlagWiederherstellen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag wiederherstellen »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-abgleich"
@@ -75873,7 +75873,7 @@
     "anker": [
      "kraftstoff-belegverlust-zuruecknehmen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:345 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegverlustZuruecknehmen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Belegverlust zurücknehmen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:347 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegverlustZuruecknehmen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Belegverlust zurücknehmen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-belegverlust-zuruecknehmen"
@@ -75954,7 +75954,7 @@
     "anker": [
      "kraftstoff-freigabe-korrigieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandAnfragen.jsx:452 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.freigabeKorrigieren : ansicht « fuel », chemin « Kraftstoff › Leitstand › Anfragen (carte angenommen, bouton « ✎ Korrigieren ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandAnfragen.jsx:453 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.freigabeKorrigieren : ansicht « fuel », chemin « Kraftstoff › Leitstand › Anfragen (carte angenommen, bouton « ✎ Korrigieren ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-freigabe-korrigieren"
@@ -76108,7 +76108,7 @@
     "anker": [
      "material-verlust-storno"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/VerlustMelden.jsx:129 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustNachtraeglichStornieren : ansicht « matverfolgung », chemin « QR-Verfolgung › ⚠ Verlust melden › Zuletzt nachträglich gemeldet › Stornieren »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/VerlustMelden.jsx:132 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustNachtraeglichStornieren : ansicht « matverfolgung », chemin « QR-Verfolgung › ⚠ Verlust melden › Zuletzt nachträglich gemeldet › Stornieren »"
    },
    "funktion": [
     "BE|material|material-verlust-melden"
@@ -76650,7 +76650,7 @@
     "anker": [
      "kraftstoff-wieder-oeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandAnfragen.jsx:449 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.anfrageWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Anfragen (carte abgelehnt, « ↩ Entscheidung zurücknehmen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandAnfragen.jsx:450 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.anfrageWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Anfragen (carte abgelehnt, « ↩ Entscheidung zurücknehmen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-wieder-oeffnen"
@@ -77709,7 +77709,7 @@
     "anker": [
      "material-verlust-melden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1591 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustBuchen : ansicht « matverfolgung », chemin « QR-Verfolgung › Journal › ✖ Verlust / 💥 Schaden »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1603 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustBuchen : ansicht « matverfolgung », chemin « QR-Verfolgung › Journal › ✖ Verlust / 💥 Schaden »"
    },
    "funktion": [
     "BE|material|material-verlust-melden",

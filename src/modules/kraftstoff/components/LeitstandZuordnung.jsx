@@ -11,6 +11,7 @@
 //  Baustellenkasten (une seule source) via onZuordnen/onAufheben (câblés au
 //  niveau legacy avec le repository partagé).
 // ============================================================
+import FolgenTor from "../../zwillingFolgen/FolgenTor.jsx"; import { folgeFuer } from "../../zwillingFolgen/folge.js";   // A4 25.12 : die Folge vor jeder Geste
 import { useMemo, useState } from "react"; import { leerSatz, LUECKE_TEXT, nichtAllesGeladen, QUELLE } from "../../../lib/planUngelesen.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
@@ -113,6 +114,7 @@ export default function LeitstandZuordnung({ lt, kaesten = [], zuordnung = {}, o
       <textarea className="inp" rows={2} value={note}
         placeholder={tt("Erklärende Notiz (z. B. „Diesel Materialfahrt Lager → Baustelle“)")}
         onChange={(e) => setNote(e.target.value)} />
+      {pickKey ? <FolgenTor geste="haus" folge={folgeFuer("kf_zuordnung", { baustelle: kastenTitel(pickKey), betrag: t.betrag, schon: Object.values(gruppen).flat().filter((x) => x && x.belegId !== t.belegId && x.status === "manuell" && x.baustelle === kastenTitel(pickKey)).reduce((n, x) => n + (+x.betrag || 0), 0), pauschal: t.status === "pauschal" })} /> : null}
       <div className="kf-lt-akt">
         {/* S38 (11.09.2026) — SOURCE UNIQUE : la phrase est celle du `hint`
             qui remplace déjà le sélecteur quand aucune Baustelle n'est là. */}

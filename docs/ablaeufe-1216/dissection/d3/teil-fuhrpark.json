@@ -925,12 +925,12 @@
     {
      "art": "datei",
      "ziel": "Unterschrift (saveFile)",
-     "fundstelle": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx:107"
+     "fundstelle": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx:108"
     },
     {
      "art": "datei",
      "ziel": "Unterschriften + Skizze (Josan-Formular)",
-     "fundstelle": "src/modules/fuhrpark/josanSheet.jsx:114"
+     "fundstelle": "src/modules/fuhrpark/josanSheet.jsx:115"
     },
     {
      "art": "kv",
@@ -944,7 +944,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx:109",
+    "datei": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx:110",
     "komponente": "FahrzeugProtokollSheet (ouvert depuis ProfilMaquette.jsx:782/926, src/legacy/App.jsx:20486 ; QR)",
     "knopf_de": "Übernahme verbindlich unterschreiben / Rückgabe verbindlich unterschreiben"
    },
@@ -994,10 +994,10 @@
     }
    ],
    "fundstellen": [
-    "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx:107",
-    "src/modules/fuhrpark/josanSheet.jsx:114",
-    "src/modules/fuhrpark/josanSheet.jsx:116",
-    "src/modules/fuhrpark/josanSheet.jsx:117",
+    "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx:108",
+    "src/modules/fuhrpark/josanSheet.jsx:115",
+    "src/modules/fuhrpark/josanSheet.jsx:118",
+    "src/modules/fuhrpark/josanSheet.jsx:118",
     "src/modules/fuhrpark/repository.js:1372",
     "src/modules/fuhrpark/repository.js:72",
     "src/modules/fuhrpark/repository.js:57"
@@ -1346,7 +1346,7 @@
     {
      "art": "datei",
      "ziel": "Unterschrift (saveFile)",
-     "fundstelle": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx:107"
+     "fundstelle": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx:108"
     },
     {
      "art": "kv",
@@ -1400,10 +1400,10 @@
     }
    ],
    "fundstellen": [
-    "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx:107",
-    "src/modules/fuhrpark/josanSheet.jsx:114",
-    "src/modules/fuhrpark/josanSheet.jsx:116",
-    "src/modules/fuhrpark/josanSheet.jsx:117",
+    "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx:108",
+    "src/modules/fuhrpark/josanSheet.jsx:115",
+    "src/modules/fuhrpark/josanSheet.jsx:118",
+    "src/modules/fuhrpark/josanSheet.jsx:118",
     "src/modules/fuhrpark/repository.js:1372",
     "src/modules/fuhrpark/repository.js:72",
     "src/modules/fuhrpark/repository.js:57"

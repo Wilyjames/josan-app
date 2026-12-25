@@ -29,7 +29,7 @@ async function einsetzen({ ursache, dinge }, wer) {
   return { getan: e.getan, nicht: alle, ...(x || frisch ? { neu: true } : {}), text: worte.map((t) => t.replace(/\.$/, "")).join(". "), namen, ...nachholen(e), zurueck: e.ergebnisse.length ? { porte: ERSATZ_TUER.ZURUECK, args: { dinge: e.getan, ergebnisse: e.ergebnisse, eingesetzt: e.eingesetzt } } : null };
 }
 async function zurueck({ dinge, ergebnisse, eingesetzt }, wer) {
-  const nein = await (await motor()).wegeZurueck({ ergebnisse, eingesetzt }); ersatzWissenSetzen("", null);
-  return nein.length ? { getan: [], nicht: L(dinge).map((d) => [d, nein[0]]), text: nein[0], zurueck: null } : { getan: L(dinge), nicht: [], text: `Zurückgenommen, ${uhr(wer.jetzt)}`, zurueck: null };
+  const M = await motor(), bescheid = { ja: [], nein: [] }, nein = await M.wegeZurueck({ ergebnisse, eingesetzt }, { bescheid }); ersatzWissenSetzen("", null);
+  return nein.length ? { getan: [], nicht: L(dinge).map((d) => [d, nein[0]]), text: nein[0], zurueck: null } : { getan: L(dinge), nicht: [], text: `Zurückgenommen, ${uhr(wer.jetzt)}${M.bescheidSatz ? M.bescheidSatz(bescheid) : ""}`, zurueck: null };
 }
 export const TUEREN = Object.freeze({ [ERSATZ_TUER.WISSEN]: wissen, [ERSATZ_TUER.EINSETZEN]: einsetzen, [ERSATZ_TUER.ZURUECK]: zurueck });

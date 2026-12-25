@@ -74,6 +74,7 @@ const ZEILEN = [
   ["pers-f9", ["wie ?viele?|wieviele?", "leute|mitarbeiter", "haben wir|gibt es bei uns", "gerade|grad|zur zeit|aktuell|zurzeit|$"], `${TAG}|${ORT}|frei|krank|urlaub|plan|einsatz|geplant|abwesend|konto|dezember|november|januar|unter vertrag`, { nur: ["chefin", "master", "verwaltung", "teamleiter", "einsatzleiter"], vor: true }],
   ["pers-f7", ["psa|schutzausrustung|schutzkleidung|kleidung", "bestellung|bestellungen|bestellt", "offen|offene|offenen|laufen"], "", { nur: ["verwaltung", "chefin", "master"], vor: true }],
   ["mat-f3", ["reicht|reichen|genug", "das material|unser material"], "", { vor: true }],
+  ["wi-f35", ["wie ?viele?|wieviele?", "stunden", "noch geplant|noch im plan|noch verplant"], `${PERSON}|${ORT}|${TAG}`, { satz: "⇢wi-f35 Wie viele Ist-Stunden haben wir?", nur: ["statistiker", "chefin", "master"], vor: true }],
   ["wi-f35", ["wie ?viele?|wieviele?", "ist stunden"], `${PERSON}|nachweis`, { nur: ["statistiker", "chefin", "master"], vor: true }],
   ["plan-f13", ["wie ?viele?|wieviele?", "einsatze|schichten", "haben wir|gibt es", `${TAG}`], "auto|autos|wagen|offen|frei|bestatigt", { vor: true }],
   ["nb-f6", ["wie ?viel|was|wieviel", PERSON, "freigegeben|genehmigt"], "", { nur: ["kraftstoff"], vor: true }],
@@ -180,8 +181,10 @@ function ortKlar(t, woerter) {
   let neu = t; for (const n of l) { const w = wort(n), arten = [w.replace(/en$/iu, ""), w.replace(/stadt$/iu, "städt"), w, w.replace(/hausen$/iu, "häus")].map((x) => `${x}ern?`); if (w.length > 4 && l.filter((x) => wort(x) === w).length === 1) neu = neu.replace(new RegExp(`(^|\\s)(?:die|den|der)\\s+(?:${arten.map((x) => x.replace(/[.*+^${}()|[\]\\]/gu, "\\$&")).join("|")})(?![\\p{L}-])`, "iu"), (g, v) => `${v}die Leute in ${n}`); }
   const tunnel = l.filter((n) => /\stunnel$/iu.test(n)); return tunnel.length === 1 && !l.some((n) => neu.toLowerCase().includes(wort(n).toLowerCase())) ? neu.replace(/(^|\s)(im|den|dem|zum|am)\s+tunnel(?![\p{L}])/iu, (g, v, p) => `${v}${/^(?:im|am)$/iu.test(p) ? "in " : /^zum$/iu.test(p) ? "nach " : ""}${tunnel[0]}`) : neu;
 }
+/** S1 25.12 : « vom 01.01. bis 24.12.2026 » : das Jahr am Ende gilt für beide Tage ; sonst las die App Januar 2027. Der Anfang liegt nie nach dem Ende. */
+const jahrDazu = (text) => String(text == null ? "" : text).replace(/(\b\d{1,2})\.(\d{1,2})\.(\s*(?:bis(?:\s+zum)?|–|-)\s*)(\d{1,2})\.(\d{1,2})\.(20\d{2})/giu, (g, t, m, bis, t2, m2, j) => `${t}.${m}.${+m > +m2 || (+m === +m2 && +t > +t2) ? +j - 1 : j}${bis}${t2}.${m2}.${j}`);
 /** Dialekt, Verbesserung, Höflichkeit, englische Wörter : danach steht der Satz so da, wie ihn die Leser kennen. */
-export const geglaettet = (text, woerter = null) => ortKlar(TAUSCH.reduce((t, [a, b]) => t.replace(a, b), denglisch(verbessert(HOEFLICH.reduce((t, r) => t.replace(r, ""), mundart(text, woerter))))), woerter);
+export const geglaettet = (text, woerter = null) => ortKlar(TAUSCH.reduce((t, [a, b]) => t.replace(a, b), denglisch(verbessert(HOEFLICH.reduce((t, r) => t.replace(r, ""), mundart(jahrDazu(text), woerter))))), woerter);
 
 const teile = (l) => new Set((l || []).flatMap((n) => flach(n).trim().split(" ")).filter((w) => w.length > 2 && !/^\d+$/.test(w)));
 /** Der flache Satz ; wer, welcher Kunde und welches Haus darin stehen, steht als Zeichen am Ende. Ein Wort aus dem Namen eines Hauses (« Pension Probe ») ist keine Person. */

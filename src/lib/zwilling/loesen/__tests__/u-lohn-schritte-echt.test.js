@@ -45,6 +45,25 @@ describe("die Schritte des Lohn-Monats lösen, bis in den Speicher", () => {
     expect((await zurueck(r, d(1, "2026-10"))).ok).toBe(true); expect(await l()).toEqual([]);
     await sSet("state:monatsabschluss", { "2026-10": { status: "geschlossen" } }); const zu = await druck("lohn-satz-person", d(1, "2026-10"), "18"); expect(zu.ok).toBe(false); expect(zu.text).toContain("ist abgeschlossen"); expect(await l()).toEqual([]);
   });
+  it("ein ausgetretener Mensch ohne Satz : derselbe Knopf, und seine Schichten sind danach bezahlt", async () => {
+    const sd = await sGet("app:stammdaten", {}), pr = ding("pruefung", "2 Schichten haben keinen Stundensatz"), ohne = async () => (await wahlLesen({ ursache: "lohn", loesung: "lohn-satz", feld: "person", dinge: [pr], wer: wer() })).map((x) => x[1]);
+    await sSet("app:stammdaten", { ...sd, mitarbeiter: sd.mitarbeiter.slice(0, 1), austritte: { "ma-1": { name: LEUTE[1], datum: "2026-12-20", vertrag: "vollzeit", satz: null } } }); expect(await ohne()).toEqual([LEUTE[1]]);
+    const d = { id: "lohnschritt:satz:ma-1:2026-12-01", name: LEUTE[1] }, r = await druck("lohn-satz-person", d, "18"); expect(r.text, JSON.stringify(r)).toContain("1 Stundensatz eingetragen"); expect(await ohne()).toEqual([]);
+  });
+  it("ein Name aus dem Plan : fast gleich = ein Druck ; sonst wählt man die Person ; zurück", async () => {
+    const d = (n, grund) => ({ id: `lohnschritt:satzperson:${n}`, name: n, grund }), nah = d("timo erfundem", "Name anders geschrieben"), fremd = d("anton neuwort", "Name nicht im Personal"), k = (x, w = wer()) => knoepfeFuer("lohn", [x], w).knoepfe.map((y) => y.id), pn = async () => (await sGet("app:stammdaten", {})).mitarbeiter.map((m) => m.planNamen || []);
+    expect(k(nah).slice(0, 2)).toEqual(["lohn-name-ja", "lohn-name-wahl"]); expect(k(fremd)[0]).toBe("lohn-name-wahl"); expect(k(d("sub eins gmbh", "Firma"))).not.toContain("lohn-name-wahl"); expect(k(nah, wer({ drole: "statistiker" }))).toEqual(["aufgabe-lohn"]);
+    const r = await druck("lohn-name-ja", nah); expect(r.text, JSON.stringify(r)).toContain("1 Name zugeordnet"); expect(r.namen).toEqual([LEUTE[1]]); expect(await pn()).toEqual([[], ["timo erfundem"]]); expect((await zurueck(r, nah)).ok).toBe(true); expect(await pn()).toEqual([[], []]);
+    expect((await wahlLesen({ ursache: "lohn", loesung: "lohn-name-wahl", feld: "person", dinge: [nah], wer: wer() }))[0]).toEqual(["ma-1", "Timo Erfunden", "fast gleich geschrieben"]);
+    expect((await druck("lohn-name-ja", fremd)).ok).toBe(false); await druck("lohn-name-wahl", fremd, { person: "ma-0" }); const zwei = await druck("lohn-name-wahl", fremd, { person: "ma-1" }); expect(zwei.ok, JSON.stringify(zwei)).toBe(true); expect(await pn()).toEqual([[], ["anton neuwort"]]);
+    expect((await druck("lohn-name-wahl", d("nora erfunden", "Name nicht im Personal"), { person: "ma-1" })).ok).toBe(false);
+  });
+  it("im Lohn-Monat : ein Name ohne Person steht als solcher da und wird dort zugeordnet, dann ist die Schicht bezahlt", async () => {
+    const w = woche(); w.blocks[0].pers[1].perDay.forEach((x) => { if (x.gemeldet) x.gemeldet = "Anton Neuwort"; }); await sSet(`plan:week:${TAG}`, packWeek(w)); const { lohnLesen, LOHN_HAUS } = await import("../u-lohn-tueren.js"), grund = async () => (await lohnLesen(LOHN_HAUS, wer())).kette.schritte.find((x) => x.id === "pruefung").grund;
+    expect(await grund()).toContain("1 Name im Plan steht nicht im Personal"); const d = ding("pruefung", (await grund()).join(", ")), wahl = (feld) => wahlLesen({ ursache: "lohn", loesung: "lohn-name-monat", feld, dinge: [d], wer: wer() }); expect(knoepfeFuer("lohn", [d], wer()).knoepfe.map((x) => x.id)).toContain("lohn-name-monat");
+    expect(await wahl("name")).toEqual([["Anton Neuwort", "Anton Neuwort", "2 Schichten"]]); expect((await wahl("person")).map((x) => x[1])).toEqual(LEUTE);
+    const r = await druck("lohn-name-monat", d, { name: "Anton Neuwort", person: "ma-0" }); expect(r.text, JSON.stringify(r)).toContain("1 Name zugeordnet"); expect(r.getan).toEqual([d.id]); expect(await wahl("name")).toEqual([]); expect(await grund()).not.toContain("1 Name im Plan steht nicht im Personal"); expect((await zurueck(r, d)).ok).toBe(true); expect(await wahl("name")).toHaveLength(1);
+  });
   it("vom ganzen Monat aus : fehlt ein Stundensatz, steht dieser Knopf da statt eines Satzes ohne Folge ; ist keiner offen, fällt er weg", async () => {
     const { machbarLesen } = await import("../ausfuehren.js"), d = { id: "haus:lohn", name: "Lohn" }, da = async () => { const geht = await machbarLesen({ ursache: "lohn", dinge: [d], wer: wer() }); return knoepfeFuer("lohn", [d], wer(), { geht }).knoepfe.map((x) => x.id); };
     expect(await da()).toContain("lohn-satz-monat");

@@ -541,7 +541,7 @@
    ]
   },
   "src/modules/lohn/components/PruefassistentPanel.jsx": {
-   "lignes": 408,
+   "lignes": 409,
    "tranches": [
     [
      1,
@@ -557,6 +557,11 @@
      250,
      408,
      "Nach Person: Null-Euro-Schichten zuerst mit Sprung zu Stundenlöhne, Anomalien je Person mit Sprung, Erklärung des Betrags (Durchschnittssatz), Gedächtnis wiederholter Punkte (3 Monate), gemischte Monate Büro/Baustelle. Nur Lesen, kein Schreiben; Abschluss bleibt Klick des Lohns. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01479186572) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici. · Relu 24.12 : Points ouverts une ligne chacun, « kommt wieder » groupé par cause, emojis retirés. Affichage seul."
+    ],
+    [
+     409,
+     409,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : le solde AZK inscrit contre le solde calculé, dit en une phrase ; affichage."
     ]
    ]
   },
@@ -636,7 +641,7 @@
    ]
   },
   "src/modules/lohn/components/LohnBereich.jsx": {
-   "lignes": 2855,
+   "lignes": 2856,
    "tranches": [
     [
      1,
@@ -777,6 +782,11 @@
      2765,
      2855,
      "Prefetch, useLohnStatusMap, Einsätze mit lohnZaehltMarkiert, fremde Bestätigungen; Skelett beim Laden; zielOeffnen (lohnSeg + Name oder Host-Ziel), lohnkostenRechnen für den Abschluss; Reiterleiste (Postfach unter postfach:lohn, Einstellungen unter lohn:einstellungen); Segmente MonatTab, VerlaufTab, NachweisTab im StammdatenSchreiben-Provider, Büro mit Verbandbuch (Schalter Arbeitsunfall, Z.2826), RechnungsausgangImport, BueroTab, LohnabzuegeTab, LohnPostfach, KlaerungTab, KonditionenTab, LohnEinstellungen, AzkEinstellungen, AzkModusJeMa. Kein eigener Zwillings-Regler. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. 24.12 (Z5) : sous planenSmartAn, les Tankbelege manquants du mois (useTankbelege, belegeImMonat ; pas lus = null) entrent dans abschlussPruefung ; gruende (befund.fuerEinsatz, seulement si Ist et Zeitbefunde sont bien lus) et nachweise (nachweiseVorbereiten1224, chargé à la demande) passent à l'onglet du mois ; pas de Nachweise tant qu'une Abzugs-Sperre ou satzWeg tient."
+    ],
+    [
+     2856,
+     2856,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : la Pfändung est lue, neutre pour qui n'est pas au Lohn, avec sa Lohnart ; colonnes et marques Kurzarbeit / Schlechtwetter ; « War vor Ort » dit le VMA avant et après ; le Verlauf la montre par mois."
     ]
    ]
   }

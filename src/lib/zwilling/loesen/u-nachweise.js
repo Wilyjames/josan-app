@@ -5,9 +5,9 @@
 //  `darf(wer)` : ein Recht, das kein Schreibbereich ist (Tagesbericht-Stand) .
 //  Nichts geht von hier an einen Kunden oder an Lexoffice.
 // ============================================================
-import { darfTagesberichtStand } from "../../../modules/tagesbericht/schalter.js"; import { berlinTag, berlinTagPlus } from "../../dates.js";
+import { lnStand } from "./lnStand.js"; import { darfTagesberichtStand } from "../../../modules/tagesbericht/schalter.js"; import { berlinTag, berlinTagPlus } from "../../dates.js";
 
-export const NACHWEIS_TUER = Object.freeze({ WISSEN: "nwWissen", LN_PLAN: "nwLnVorbereiten", BERICHT: "nwBerichtErinnern", DURCH: "nwDurchgefuehrt", NICHT: "nwNichtStattgefunden", PROJEKT_NEU: "nwProjektAnlegen", PROJEKT_ZU: "nwProjektZuordnen", PROJEKT_PLAN: "nwProjektErgaenzen", NACHTRAG: "nwNachtrag", WERT: "nwProjektWert", LN_JA: "nwLnAnnehmen", LN_NEIN: "nwLnZurueckgeben" });
+export const NACHWEIS_TUER = Object.freeze({ WISSEN: "nwWissen", LN_PLAN: "nwLnVorbereiten", BERICHT: "nwBerichtErinnern", DURCH: "nwDurchgefuehrt", NICHT: "nwNichtStattgefunden", PROJEKT_NEU: "nwProjektAnlegen", PROJEKT_ZU: "nwProjektZuordnen", PROJEKT_PLAN: "nwProjektErgaenzen", NACHTRAG: "nwNachtrag", WERT: "nwProjektWert", LN_JA: "nwLnAnnehmen", LN_NEIN: "nwLnZurueckgeben", LN_DOCH: "nwLnDochAnnehmen", LN_SEHEN: "nwLnAnsehen" });
 
 const L = (l) => (Array.isArray(l) ? l.filter(Boolean) : []), txt = (v) => String(v == null ? "" : v).trim(), n1 = (n, ein, viele) => (n === 1 ? ein : viele(n));
 export const kennung = (d) => txt(d && typeof d === "object" ? d.id : d);
@@ -33,8 +33,8 @@ const LN = { ursache: "ln", recht: ["ln", "ln_anforderung"], passt: art("tag", "
 const wegen = (re) => (d) => { const x = dingLesen(d), g = txt(d && d.grund); return !!x && x.art === "projekt" && (x.meldung ? re === MEHR : !g || re.test(g)); };
 const ENDE = /Projektende|außerhalb des Zeitraums/u, WERT = /Vertragswert|Preis/u, STUNDEN = /Stunden im Vertrag/u, MEHR = /mehr als im Vertrag|Nachtrag|% des Vertrag/u, ANGABE = /Zuordnung|Nummer|Zeitraum|Kunde/u;
 const wert = (feld) => ({ porte: NACHWEIS_TUER.WERT, args: (dinge, { eingabe = "" } = {}) => ({ dinge: ids(dinge).slice(0, 1), feld, wert: txt(eingabe) }) });
-/** Da liegt schon einer : dann hilft keine Erinnerung, sondern ein Urteil. */
-const LIEGT = /nicht geprüft|wartet auf (?:die |eine )?Prüfung|zu prüfen/iu, liegtDa = (d) => art("beleg")(d) || LIEGT.test(txt(d && d.grund)), lnFehlt = (d) => LN.passt(d) && !liegtDa(d);
+/** Der Stand kommt aus dem Satz der Zeile (lnStand.js) : fehlt, abgelehnt, wartet auf die Unterschrift, wartet auf die Prüfung ; eine Woche kann mehreres sein. */
+const liegtDa = (d) => art("beleg")(d) || lnStand(d).liegt, zurueckDa = (d) => art("tag", "woche")(d) && lnStand(d).abgelehnt, lnFehlt = (d) => art("tag", "woche", "lnanfrage")(d) && lnStand(d).fehlt;
 const alles = (dinge) => ({ dinge: ids(dinge) });
 /** Was `nwWissen` vorher gelesen hat (die Tür schreibt nichts) : { [ding.id]: { zu: [Lösung, die hier sicher nein sagt], n: { [Lösung]: Zahl } } }. Ungelesen : alles bleibt, wie es ist ; die Tür prüft beim Druck noch einmal. */
 const WISSEN = new Map(); export function nachweisWissenSetzen(je) { if (!je) return WISSEN.clear(); for (const [id, w] of Object.entries(je)) WISSEN.set(id, w); }
@@ -47,6 +47,8 @@ export const LOESUNGEN = Object.freeze([
   { ...LN, id: "ln-annehmen", passt: (d) => LN.passt(d) && liegtDa(d), recht: ["ln"], haupt: true, einzeln: true, porte: NACHWEIS_TUER.LN_JA, args: alles, kurz: "Annehmen", knopf: (n) => n1(n, "Geprüft, annehmen", () => "Alle geprüft, annehmen"), wirkung: (n) => n1(n, "Der eingereichte Leistungsnachweis gilt, und der Tag kann abgerechnet werden. An den Kunden geht nichts.", () => "Die eingereichten Leistungsnachweise gelten, und ihre Tage können abgerechnet werden. An den Kunden geht nichts.") },
   { ...LN, id: "ln-zurueckgeben", kurz: "Zurückgeben", danach: "zurückgegeben", passt: (d) => LN.passt(d) && liegtDa(d), recht: ["ln"], haupt: false, einzeln: true, nurEinzeln: true, porte: NACHWEIS_TUER.LN_NEIN, eingabe: [{ id: "grund", art: "wahl", wort: "Was stimmt nicht?", wahl: () => LN_GRUND }, { id: "notiz", art: "text", wort: "Notiz", frei: true }],
     args: (dinge, { eingabe } = {}) => ({ dinge: ids(dinge), grund: txt(eingabe && eingabe.grund), notiz: txt(eingabe && eingabe.notiz) }), knopf: () => "Mit Grund zurückgeben", wirkung: () => "Wer ihn geschickt hat, bekommt den Grund aufs Telefon und schickt einen neuen.", bestaetigen: "Die Nachricht geht sofort raus und lässt sich nicht zurückholen." },
+  { ...LN, id: "ln-doch-annehmen", kurz: "Doch annehmen", danach: "angenommen", passt: zurueckDa, recht: ["ln"], haupt: false, einzeln: true, porte: NACHWEIS_TUER.LN_DOCH, args: alles, knopf: (n) => n1(n, "Doch annehmen", () => "Alle doch annehmen"), wirkung: () => "Der zurückgegebene Leistungsnachweis gilt jetzt doch, und der Tag kann abgerechnet werden. An den Kunden geht nichts." },
+  { ...LN, id: "ln-ansehen", kurz: "Ansehen", passt: (d) => LN.passt(d) && (liegtDa(d) || zurueckDa(d)), recht: ["ln", "ln_anforderung"], haupt: false, einzeln: true, nurEinzeln: true, porte: NACHWEIS_TUER.LN_SEHEN, args: alles, knopf: () => "Nachweis ansehen", wirkung: () => "Öffnet genau dieses Blatt." },
   // --- Tagesbericht fehlt
   { ...TB, id: "bericht-erinnern", passt: geht("bericht-erinnern", TB.passt), wissen: NACHWEIS_TUER.WISSEN, haupt: true, einzeln: true, porte: NACHWEIS_TUER.BERICHT, args: alles, knopf: (n) => n1(n, "Jetzt erinnern", (z) => `${z} Personen jetzt erinnern`), wirkung: () => "Jede Person bekommt eine Nachricht mit ihren offenen Tagen, höchstens eine am Tag. Das lässt sich nicht zurücknehmen." },
   // --- Durchführung nicht eingetragen

@@ -158,7 +158,7 @@ export function maBefehl(roh, { welt = null } = {}, { STUFE, VERLAUF }) {
 }
 
 /** « Lies mir meine Schicht vor » : la prochaine Schicht pas finie, celle d'aujourd'hui comprise. */
-export const VORLESEN = /^(?:bitte\s+)?(?:lies|les)\b.*\b(?:schicht|plan)\b.*\bvor\b/iu;
+export const VORLESEN = /^(?:bitte\s+)?(?:(?:lies|les)\b.*\b(?:schicht|plan)\b.*\bvor|(?:lies|les)\b.*\bvor\b.*\b(?:schicht|plan|arbeite))\b/iu;
 export function vorleseSatz(M, jetzt = new Date()) {
   const alle = meine(M); if (!alle) return "Dein Plan lädt gerade nicht."; const heute = berlinTag(jetzt); const uhr = jetzt.toLocaleTimeString("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit" });
   const x = alle.find((y) => y.tag > heute || (y.tag === heute && (!txt(y.e.bis) || txt(y.e.bis) > uhr || txt(y.e.bis) <= txt(y.e.von)))); if (!x) return "In deinem Plan steht keine kommende Schicht.";

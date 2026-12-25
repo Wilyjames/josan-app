@@ -98,19 +98,23 @@ describe("la police est uniforme dans toute l'app", () => {
     //  du lien extérieur — c'est le seul moyen que l'état cassé ne revienne
     //  pas par un copier-coller.
     // ============================================================
-    expect(html, "Inter est servie par nous, jamais par un tiers")
-      .toContain('href="/fonts/inter.css"');
+    // 25.12.2026, ordre du Chef (« les polices … plus raffiné ») : le fichier derrière le nom « Inter » est Hanken Grotesk (josan-1.css), la pile ne change pas.
+    expect(html, "la police est servie par nous, jamais par un tiers")
+      .toContain('href="/fonts/josan-1.css"');
     expect(html, "et elle est préchargée pour ne pas clignoter")
-      .toMatch(/rel="preload"[^>]*\/fonts\/inter-latin\.woff2/);
+      .toMatch(/rel="preload"[^>]*\/fonts\/josan-1\.woff2/);
     expect(html, "le lien extérieur est refusé par le CSP : il ne doit pas revenir")
       .not.toContain("fonts.googleapis.com");
     // La fonte doit EXISTER : un chemin juste vers un fichier absent rend le
     // même écran sans police, et sans erreur cette fois.
-    for (const f of ["inter.css", "inter-latin.woff2"]) {
+    for (const f of ["josan-1.css", "josan-1.woff2"]) {
       const chemin = path.resolve(process.cwd(), "public", "fonts", f);
       expect(fs.existsSync(chemin), `public/fonts/${f} manque`).toBe(true);
       expect(fs.statSync(chemin).size, `public/fonts/${f} est vide`).toBeGreaterThan(1000);
     }
+    const f1 = fs.readFileSync(path.resolve(process.cwd(), "public", "fonts", "josan-1.css"), "utf8");
+    expect(f1, "elle répond au nom que tout l'app demande").toMatch(/@font-face\{font-family:'Inter';[^}]*\/fonts\/josan-1\.woff2/);
+    expect(fs.statSync(path.resolve(process.cwd(), "public", "fonts", "josan-1.woff2")).size, "moins de 70 Ko").toBeLessThan(70000);
     // …et la politique de sécurité doit la permettre depuis notre domaine.
     const headers = fs.readFileSync(path.resolve(process.cwd(), "public", "_headers"), "utf8");
     expect(headers, "font-src doit autoriser notre propre domaine").toMatch(/font-src[^;]*'self'/);
