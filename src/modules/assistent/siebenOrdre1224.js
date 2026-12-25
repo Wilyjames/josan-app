@@ -71,7 +71,7 @@ const LESER = {
       const vor = (/(?:^|\s)(ein|eine|der|die|das|unser|unsere)\s/iu.exec(klar) || [])[1]; return `${vor ? `${gross(vor.toLowerCase())} ` : ""}${gross(wort)} ist ${/geklaut|gestohlen|verschwunden|verloren|weg$/.test(schaden) ? "weg" : "kaputt"}`;
     }
     if (/\b(?:bestell\w*|nachbestell\w*|kauf\w*|order\w*|nachkaufen)\b/.test(t) || (/\bbrauche?n?\b/.test(t) && /\b(?:wir|ich)\b/.test(t) && /\b(?:neue\w*|mehr|nachschub)\b/.test(t))) return a ? fuge("Bestell", n, a, "nach") : null;
-    if (a && (p || ort) && !/\b(?:hat|hatte|bestand|nicht)\b|\bvon .* nach |\b(?:umlager\w*|geklaut|gestohlen|verbraucht|geliefert|lieferung|repariert)\b/.test(t) && (n || /\b(?:gib|gebt|schick\w*|bring\w*|liefer\w*|bekommt|kriegt|braucht|pack\w*|rausgeben|ausgeben|geben)\b/.test(t))) return p ? fuge("Gib", p, n, a, ort ? `für ${ort}` : "", z) : fuge("Gib", n, a, "aus für", ort, z);
+    if (a && (p || ort) && !/\b(?:hat|hatte|bestand|nicht|bedarf)\b|\bvon .* nach |\b(?:umlager\w*|geklaut|gestohlen|verbraucht|geliefert|lieferung|repariert)\b/.test(t) && (n || /\b(?:gib|gebt|schick\w*|bring\w*|liefer\w*|bekommt|kriegt|braucht|pack\w*|rausgeben|ausgeben|geben)\b/.test(t))) return p ? fuge("Gib", p, n, a, ort ? `für ${ort}` : "", z) : fuge("Gib", n, a, "aus für", ort, z);
     return null;
   },
   unterkunft({ t, klar, p, ort, leute }) {

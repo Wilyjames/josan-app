@@ -4,7 +4,15 @@ const GELD = ["chefin", "master", "statistiker"], LOHN = ["lohn", "chefin", "mas
 const ohne = (s, ...w) => w.reduce((t, r) => t.replace(r, " "), s).replace(/\bden\s+monat\b/iu, "diesen Monat").replace(/\s+/gu, " ").trim();
 const W = (l) => new RegExp(`(?:^|\\s)(?:${l})(?![\\p{L}])`, "giu");
 
+/** « vom 17. » ohne Monat bei etwas, das schon war : der letzte solche Tag. */
+const warTag = (s, heute) => { const m = /\b(?:vom|am)\s+([0-3]?\d)\.(?!\s*\d)/iu.exec(s); if (!m) return ""; const t = Number(m[1]); let j = Number(heute.slice(0, 4)), k = Number(heute.slice(5, 7)); if (t > Number(heute.slice(8, 10))) { k -= 1; if (!k) { k = 12; j -= 1; } } return t ? `${String(t).padStart(2, "0")}.${String(k).padStart(2, "0")}.${j}` : ""; };
+
 export const REGELN = [
+  // « Freigabe zurücknehmen bei Testdorf vom 17. » : beim LN-Management ist das der Leistungsnachweis, nicht der Lohn
+  [/\bfreigabe\b.*\b(?:zurück\p{L}*|wieder\s+weg)\b/iu, (x) => { const tag = x.vergangen || warTag(x.roh, x.heute); return x.O.length === 1 && !/\blohn|\bist-?zeit|\burlaub/iu.test(x.s) ? `Nimm die Freigabe des Leistungsnachweises von ${x.O[0]}${tag ? ` vom ${tag}` : ""} zurück` : null; }, true, ["lnb"]],
+  // « nimm den Piet wieder raus aus der Schulung » : die Schulung, nie der Plan
+  [/\b(?:raus|streich\p{L}*|abmeld\p{L}*|meld\p{L}*|aus\s+der)\b.*\bschulung\b|\bschulung\b.*\b(?:raus|streich\p{L}*|abmeld\p{L}*)\b/iu, (x) => { const g = /,\s*(?:(?:der|die|er|sie)\s+)?(?:ist\s+|weil\s+(?:er|sie)\s+)?(.{3,60})$/iu.exec(x.s); return x.P.length === 1 && !/\bplan\b/iu.test(x.s) ? `Lösch die Schulung von ${x.P[0]}${g ? `: ${g[1].replace(/\s+ist$/iu, "")}` : ""}` : null; }, true, ["verwaltung", "qm", "chefin", "master"]],
+  [/\b(?:raus|aus\s+der)\b.*\bschulung\b|\bschulung\b.*\b(?:raus|streich\p{L}*)\b/iu, (x) => (x.P.length === 1 && !/\bplan\b/iu.test(x.s) ? `Frag die Verwaltung: Könnt ihr ${x.P[0]} bitte aus der Schulung${x.tag ? ` am ${x.tag}` : ""} nehmen?` : null), true, ["einsatzleiter", "teamleiter", "projektmanager"]],
 ];
 export const ZEILEN = [
   // Hat er einen Vorschuss BEKOMMEN (nicht : ist einer offen)
