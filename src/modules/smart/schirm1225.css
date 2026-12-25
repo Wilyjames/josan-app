@@ -35,3 +35,32 @@
   .shell .content .rf-kraft .kf-liste.kf-liste { column-gap: 40px !important; }
   .shell .content .rf-kraft .kf-liste.kf-liste > .kf-item[data-anker="kraftstoff.anfrage"]:nth-child(-n + 2) { padding: 4px 0 16px !important; border-top: 0 !important; }
 }
+
+@media screen and (min-width: 1021px) {
+  /* Aufgaben, Überwachung, Wochen-Übersicht : la page défile, pas la liste (Eskalationen et Entscheidungen, très longues, gardent leur cadre). */
+  .shell .content .kf-liste:not(#_):not(.esk-liste, .ef-liste, .rf-komm-antr *):not(:has(> :nth-child(31))) { max-height: none; }
+  .shell .content .matrix-scroll:not(#_):not(.wochenplan *):not(:has(tbody > tr:nth-child(41))) { max-height: none; }
+  /* Vertragliche Wochenstunden : tout sur une ligne, aussi à 1280. */
+  .shell .content [data-testid="vertrags-wochenstunden"] tbody td:last-child:not(:first-child) { white-space: nowrap; }
+  .shell .content [data-testid="vertrags-wochenstunden"] tbody td:last-child .inp { max-width: 9.5rem; }
+}
+@media screen and (min-width: 1440px) {
+  /* Une liste sur deux colonnes : la fin de l'une ne touche plus le début de l'autre. */
+  .shell .content .kf-liste:not(#_):not(.pj-zeilen) { column-gap: 40px; }
+  .shell .content .zvh .zvh-liste { column-gap: 40px; }
+  /* Eskalationen : libellé et valeur ont la place de leur texte. */
+  .shell .content .esk-liste .d4-gitter { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 24px; }
+  /* Alle Aufgaben : tous les filtres sur une ligne. */
+  .shell .content .taa-filter > .taa-f { flex: 1 1 0; min-width: 7rem; }
+  .shell .content .taa-filter > .taa-f:has(input[type="search"], .suche, [class*="such"]) { flex-grow: 2; }
+  .shell .content .taa-filter > .taa-f > * { max-width: 100%; }
+  /* Wochenbilanz et Wochen-Übersicht : un nom, une ligne. */
+  .shell .content .wb-bilanz .drow > .w150:not(#_) { width: 20rem; max-width: none; }
+}
+@media screen and (min-width: 1600px) {
+  .shell .content .matrix-scroll .matrix td.stick.b { white-space: nowrap; }
+  /* Datencenter : la Baustelle sur une ou deux lignes, les gestes sur une. */
+  .shell .content .dz-tabelle tbody td:nth-child(3) { min-width: 21rem; }
+  .shell .content .dz-tabelle tbody td:nth-child(6) { min-width: 11rem; }
+  .shell .content .dz-tabelle tbody td:nth-child(2) { max-width: 16rem; overflow-wrap: break-word; }
+}
