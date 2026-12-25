@@ -7,7 +7,7 @@ import { emptyBlock } from "../../lib/woche.js";
 import { hausBetten, bettenReservieren, bettenZurueck } from "./betten.js";
 import { hausFahrten, fahrtenVorschlagen, fahrtenZurueck, zusteigen, zusteigenZurueck } from "./fahrten.js";
 import { hausSenden, leuteAus, teamSenden } from "./nachJa.js"; import { platzVerteilen } from "./platz.js"; import { normOrt } from "../../lib/schichtNorm.js";
-import { ZP_TUER, wocheBild, kastenBild, montagVon } from "./uebernehmen.js";
+import { ZP_TUER, wocheBild, kastenBild, montagVon } from "./uebernehmen.js"; import { versprochenAus } from "./planStunden1225.js"; import { hausSchlange, wartetNoch, wartetSatz } from "./wartet1225.js";
 
 const NICHT = "Der Plan ist nicht gelesen. Es wird nichts geändert.";
 const GEAENDERT = "Im Plan wurde inzwischen etwas geändert. Es wird nichts überschrieben. Rechne die Pläne bitte neu.";
@@ -76,7 +76,7 @@ export function geplantAus(tage, zeilen) {
   for (const d of liste(tage)) { const ids = liste(zeilen).map((z) => z && z.perDay && z.perDay[d] && txt(z.perDay[d].maId)).filter(Boolean); if (ids.length) g[d] = ids; }
   return g;
 }
-export function zielPlanTueren({ repo = hausRepo, verlauf = hausVerlauf, monatZu = hausMonatZu, nachlesen = hausNachlesen, bettHaus = hausBetten, fahrtHaus = hausFahrten, personenHaus = hausPersonen, sendenHaus = hausSenden, mitfahrt = { zusteigen, zurueck: zusteigenZurueck } } = {}) {
+export function zielPlanTueren({ repo = hausRepo, verlauf = hausVerlauf, monatZu = hausMonatZu, nachlesen = hausNachlesen, bettHaus = hausBetten, fahrtHaus = hausFahrten, personenHaus = hausPersonen, sendenHaus = hausSenden, mitfahrt = { zusteigen, zurueck: zusteigenZurueck }, schlange = hausSchlange } = {}) {
   const monate = (w, tage) => { const mo = montagVon(w); return mo ? [...new Set(tage.map((d) => { const t = new Date(`${mo}T12:00:00Z`); t.setUTCDate(t.getUTCDate() + d); return t.toISOString().slice(0, 7); }))] : []; };
   async function schreiben(weekTag, bauen) {
     const r0 = await repo(); let grund = null;
@@ -119,7 +119,7 @@ export function zielPlanTueren({ repo = hausRepo, verlauf = hausVerlauf, monatZu
       if ((neu != null && (!n || !liste(n.titles).some((t) => txt(t) === txt(baustelle)))) || !gefuellt.every(steht)) return nein(FEHLT.code, FEHLT.text);
       const inhalt = n ? kastenBild(n) : null, weg = { weekTag, baustelle, neu, inhalt, gefuellt, wer }, was = n ? "Die Baustelle" : "Das Team";
       const offen = zeilen.reduce((s, z) => s + tage.filter((d) => z.perDay[d] && !txt(z.perDay[d].maId || z.perDay[d].name)).length, 0);
-      await verlauf({ ...(n ? { aktion: "schichten_angelegt" } : { aktion: "posten_besetzt" }), ref: weekTag, nachher: baustelle, details: { woche: weekTag, block: n ? neu : gefuellt[0].block, neu: n ? [neu] : [], ...(gefuellt.length ? { gefuellt: gefuellt.length, kaesten: [...new Set([...(n ? [neu] : []), ...gefuellt.map((g) => g.block)])] } : {}), zielPlan: plan, tage, posten: zeilen.length, offen, geplant: geplantAus(tage, zeilen), material: n ? liste(material).length : 0, ueber: "zwilling", freigegebenVon: txt(wer) || null } });
+      await verlauf({ ...(n ? { aktion: "schichten_angelegt" } : { aktion: "posten_besetzt" }), ref: weekTag, nachher: baustelle, details: { woche: weekTag, block: n ? neu : gefuellt[0].block, neu: n ? [neu] : [], ...(gefuellt.length ? { gefuellt: gefuellt.length, kaesten: [...new Set([...(n ? [neu] : []), ...gefuellt.map((g) => g.block)])], plaetze: gefuellt.map((g) => [g.block, g.pi, g.tag]) } : {}), zielPlan: plan, tage, posten: zeilen.length, offen, geplant: geplantAus(tage, zeilen), ...versprochenAus(uhrzeit, geplantAus(tage, zeilen)), material: n ? liste(material).length : 0, ueber: "zwilling", freigegebenVon: txt(wer) || null } });
       let reserviert = null;
       if (liste(betten).length) {
         //  deuxième pas : les lits. Un refus reprend tout, dans l'ordre inverse, et dit quel pas a manqué.
@@ -151,7 +151,8 @@ export function zielPlanTueren({ repo = hausRepo, verlauf = hausVerlauf, monatZu
       //  tout est écrit : le Team l'apprend dans le même appui. Un envoi raté ne défait rien, il se dit (nachJa.js `schritteNach`).
       let team = null; if (senden) { try { team = await teamSenden({ weekTag, wi: senden.wi, leute: leuteAus(zeilen), von: wer }, await sendenHaus()); } catch (e) { team = { an: [], ohne: leuteAus(zeilen).map((p) => p.name), grund: txt(e && e.message) || "Der Versand hat nicht geantwortet." }; } }
       const nichtAlle = team && (team.grund || team.ohne.length) ? `Team informieren: ${team.grund || `${team.ohne.length} ${team.ohne.length === 1 ? "Person hat" : "Personen haben"} den Plan nicht bekommen.`}` : "";
-      return { ok: true, ...(team ? { team } : {}), neu, inhalt, ...(gefuellt.length ? { gefuellt } : {}), offen, ...(vorgeschlagen ? { fahrten: vorgeschlagen } : {}), ...(mitfahren ? { mitfahrt: mitfahren } : {}), ...(reserviert ? { betten: reserviert } : {}), hinweis: [offen ? `${offen} ${offen === 1 ? "Posten ist" : "Posten sind"} offen geblieben.` : "", nichtAlle].filter(Boolean).join(" ") || null };
+      const wartet = await wartetNoch({ betten: reserviert, fahrten: vorgeschlagen, mitfahrt: mitfahren }, schlange);   // à la fin : ce qui est parti entre-temps ne s'annonce plus
+      return { ok: true, ...(wartet ? { wartet } : {}), ...(team ? { team } : {}), neu, inhalt, ...(gefuellt.length ? { gefuellt } : {}), offen, ...(vorgeschlagen ? { fahrten: vorgeschlagen } : {}), ...(mitfahren ? { mitfahrt: mitfahren } : {}), ...(reserviert ? { betten: reserviert } : {}), hinweis: [offen ? `${offen} ${offen === 1 ? "Posten ist" : "Posten sind"} offen geblieben.` : "", nichtAlle, wartetSatz(wartet)].filter(Boolean).join(" ") || null };
     },
     [ZP_TUER.ZURUECK]: async ({ weekTag, baustelle, ergebnis, von: wer } = {}) => {
       const e = ergebnis || {}, gefuellt = liste(e.gefuellt), neu = Number.isInteger(e.neu) ? e.neu : null;
@@ -170,11 +171,12 @@ export function zielPlanTueren({ repo = hausRepo, verlauf = hausVerlauf, monatZu
         if (!z.ok) return nein("schritt_unterkunft", `Unterkunft: ${txt(z.text).replace(/\.?$/, ".")} ${neu == null ? "Das Team" : "Die Baustelle"} bleibt im Plan.${e.fahrten ? " Die Vorschläge für Fahrten sind schon zurückgenommen." : ""}`);
       }
       const r = await kastenWeg({ weekTag, baustelle, neu, inhalt: e.inhalt, gefuellt, wer });
-      if (!r.ok || !zellen) return r.ok ? { ok: true } : r;
+      if (!r.ok) return r;
+      const nochDa = wartetSatz(await wartetNoch(e, schlange)), dazu = nochDa ? `Das Zurücknehmen ist noch nicht überall angekommen. ${nochDa}` : ""; if (!zellen) return dazu ? { ok: true, hinweis: dazu } : { ok: true };
       const ja = new Set(zellen.filter((z) => z.zugesagt).map((z) => z.maId)), ohne = new Set(zellen.filter((z) => !ja.has(z.maId)).map((z) => z.maId));
       try { await (await personenHaus()).sagen(zellen); } catch (f) { console.warn("[ziel] Personen", f); return { ok: true, hinweis: "Der Plan war schon gesendet. Ob alle Personen Bescheid wissen, ist nicht bestätigt: Sag es ihnen bitte selbst." }; }
       const leute = (n) => `${n} ${n === 1 ? "Person" : "Personen"}`;
-      return { ok: true, hinweis: ["Der Plan war schon gesendet.", ja.size ? `${leute(ja.size)}${bekam.size ? "" : " mit Zusage"} ${ja.size === 1 ? "hat" : "haben"} die Nachricht bekommen, dass der Einsatz entfällt.` : "", ohne.size ? `${leute(ohne.size)}${bekam.size ? "" : " ohne Zusage"} ${ohne.size === 1 ? "bekommt" : "bekommen"} keine eigene Nachricht: Die Schicht steht nicht mehr in ihrem Plan.` : ""].filter(Boolean).join(" ") };
+      return { ok: true, hinweis: ["Der Plan war schon gesendet.", ja.size ? `${leute(ja.size)}${bekam.size ? "" : " mit Zusage"} ${ja.size === 1 ? "hat" : "haben"} die Nachricht bekommen, dass der Einsatz entfällt.` : "", ohne.size ? `${leute(ohne.size)}${bekam.size ? "" : " ohne Zusage"} ${ohne.size === 1 ? "bekommt" : "bekommen"} keine eigene Nachricht: Die Schicht steht nicht mehr in ihrem Plan.` : "", dazu].filter(Boolean).join(" ") };
     },
   };
 }

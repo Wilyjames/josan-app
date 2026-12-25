@@ -9162,7 +9162,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "PDF du Sicherungsplan (Vordruck 132.0118V10) choisi",
-    "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:448"
+    "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:458"
    },
    "schritte": [
     {
@@ -9223,7 +9223,7 @@
    ],
    "endSignal": {
     "was": "dossier geprueft puis document au registre",
-    "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:574"
+    "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:584"
    },
    "weiter": [
     "D2.projektierung.wochenplan"
@@ -11536,7 +11536,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "phrase tapée ou dictée dans le champ Wily, lue comme ordre (auftragAusSatz)",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:520"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:530"
    },
    "schritte": [
     {
@@ -11703,7 +11703,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "réponse affichée sous une question",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:973"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:983"
    },
    "schritte": [
     {
@@ -11742,7 +11742,7 @@
    "ereignis": {
     "art": "signal",
     "was": "refus de droit dans une réponse de Wily",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:731"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:741"
    },
    "schritte": [
     {
@@ -15301,7 +15301,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "question relayée depuis l'assistant ou le PlanungsPanel",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:752"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:762"
    },
    "schritte": [
     {
@@ -24578,19 +24578,19 @@
      "geste": "lohn.freigabeSperrenPruefen",
      "profil": "lohn",
      "ecran": "src/modules/lohn/components/LohnBereich.jsx:799",
-     "beleg": "src/modules/lohn/repository.js:585"
+     "beleg": "src/modules/lohn/repository.js:582"
     },
     {
      "geste": "lohn.freigeben",
      "profil": "lohn",
      "ecran": "src/modules/lohn/components/LohnBereich.jsx:799",
-     "beleg": "src/modules/lohn/repository.js:628"
+     "beleg": "src/modules/lohn/repository.js:625"
     },
     {
      "geste": "lohn.freigabeMelden",
      "profil": "lohn",
      "ecran": null,
-     "beleg": "src/modules/lohn/repository.js:648"
+     "beleg": "src/modules/lohn/repository.js:645"
     },
     {
      "geste": "lohn.freigabeSpiegeln",
@@ -24607,7 +24607,7 @@
    ],
    "endSignal": {
     "was": "Glocke lohn_freigabe an ma:<id>",
-    "beleg": "src/modules/lohn/repository.js:648"
+    "beleg": "src/modules/lohn/repository.js:645"
    },
    "weiter": [
     "DL.lohn.lohnExport",
@@ -24644,18 +24644,18 @@
      "geste": "lohn.freigabeZuruecknehmen",
      "profil": "lohn",
      "ecran": "src/modules/lohn/components/LohnBereich.jsx:811",
-     "beleg": "src/modules/lohn/repository.js:668"
+     "beleg": "src/modules/lohn/repository.js:665"
     },
     {
      "geste": "lohn.sammelZuruecknehmen",
      "profil": "lohn",
      "ecran": "src/modules/lohn/components/SammelRuecknahmeKnopf.jsx:65",
-     "beleg": "src/modules/lohn/sammelfreigabe.js:289"
+     "beleg": "src/modules/lohn/sammelfreigabe.js:306"
     }
    ],
    "endSignal": {
     "was": "Glocke lohn_freigabe (Rücknahme) an ma:<id>",
-    "beleg": "src/modules/lohn/repository.js:672"
+    "beleg": "src/modules/lohn/repository.js:669"
    },
    "weiter": [],
    "suite_hors": [],
@@ -25012,8 +25012,8 @@
    "weiter": [],
    "suite_hors": [],
    "trous": [
-    "Glocke an chefin/lohn — Wie bei vmaRegelSetzen (src/modules/lohn/repository.js:806) eine Glocke bei Änderung senden.",
-    "Glocke chefin/lohn — Gleiche Glocke wie src/modules/lohn/repository.js:806 senden."
+    "Glocke an chefin/lohn — Wie bei vmaRegelSetzen (src/modules/lohn/repository.js:818) eine Glocke bei Änderung senden.",
+    "Glocke chefin/lohn — Gleiche Glocke wie src/modules/lohn/repository.js:818 senden."
    ],
    "niveau": {
     "regler": "keiner",
@@ -25042,7 +25042,7 @@
      "geste": "lohn.konditionenSetzen",
      "profil": "lohn",
      "ecran": "src/modules/lohn/components/KonditionenGueltigAb.jsx:126",
-     "beleg": "src/modules/lohn/repository.js:906"
+     "beleg": "src/modules/lohn/repository.js:918"
     },
     {
      "geste": "lohn.konditionenZuruecknehmen",
@@ -25053,7 +25053,7 @@
    ],
    "endSignal": {
     "was": "Glocke lohn_kondition ‚Kondition geändert‘",
-    "beleg": "src/modules/lohn/repository.js:925"
+    "beleg": "src/modules/lohn/repository.js:937"
    },
    "weiter": [
     "DL.lohn.konditionDatiertWirken"
@@ -25733,7 +25733,7 @@
      "geste": "lohn.sammelPruefen",
      "profil": "lohn",
      "ecran": "src/modules/lohn/components/SammelFreigabeKnopf.jsx:48",
-     "beleg": "src/modules/lohn/sammelfreigabe.js:152"
+     "beleg": "src/modules/lohn/sammelfreigabe.js:158"
     }
    ],
    "endSignal": {
@@ -31767,6 +31767,7 @@
     "src/lib/assistent/themenSatz1224.js",
     "src/lib/assistent/wissen/fragen/katalog-wily-1224.json",
     "src/lib/assistent/wissen/fragen/leser/fuehrtNicht.js",
+    "src/modules/assistent/kurzBuero1225.js",
     "src/modules/assistent/voll1224/klartext1225.js",
     "src/modules/assistent/voll1224/projektAkte.js",
     "src/modules/assistent/voll1224/rsMaterialMehr.js",
@@ -33362,6 +33363,7 @@
     "src/lib/assistent/themenSatz1224.js",
     "src/lib/assistent/wissen/fragen/katalog-wily-1224.json",
     "src/lib/assistent/wissen/fragen/leser/fuehrtNicht.js",
+    "src/modules/assistent/kurzBuero1225.js",
     "src/modules/assistent/voll1224/klartext1225.js",
     "src/modules/assistent/voll1224/projektAkte.js",
     "src/modules/assistent/voll1224/rsMaterialMehr.js",

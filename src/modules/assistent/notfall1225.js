@@ -5,6 +5,7 @@
 //  Lieber einmal zu viel. Ein Ding als Subjekt (« der Reifen ist tot », « Strom ist weg ») ist kein Verletzter.
 //  Gelesen wird ohne Umlaute und klein (flach) : `\b` trennt dann überall richtig.
 // ============================================================
+import { notfallFremd } from "./notfallSprachen1225.js";
 export const flach = (s) => String(s == null ? "" : s).toLowerCase().replace(/ß/gu, "ss").normalize("NFD").replace(/[\u0300-\u036f]/gu, "").replace(/ł/gu, "l").replace(/ı/gu, "i").replace(/[’']/gu, "").replace(/\s+/gu, " ").trim();
 const R = (...t) => new RegExp(t.join(""), "u");
 
@@ -12,19 +13,19 @@ const NICHT = "(?:nicht|nich|nisch|nischt|net|ned|nit|nimma|nimmer|nix|nichts|ni
 /** Ein Mensch, der gemeint sein kann. « mir », « uns » zählen nur mit einem Körperteil. */
 const MENSCH = "(?:kolleg\\w*|kumpel|jemand|jmd|wer|einer|eener|einen|einem|oana|oaner|oan|oiner|eine\\s+frau|mann|manne|frau|person|mitarbeiter\\w*|arbeiter\\w*|bauarbeiter|fahrer\\w*|baggerfahrer\\w*|azubi|lehrling|helfer|posten|sakra|sipo|sicherungsposten|chef|polier|bauleiter|teamleiter|vorarbeiter|junge|typ|passant|kind|radfahrer|fussgan\\w*|leute|zwei\\s+(?:mann|leute)|ich|i|ick|icke|isch|mich|mi|er|sie|ihn|eam|sich)";
 const TIER = "(?:reh|hund|katze|vogel|fuchs|hase|tier|wildschwein)";
-const KOERPER = "(?:arm|bein|bana|haxn|haxen|hax|fuss|fusse|fussn|fuassn?|hand|hande|hend|handl?|pfote|finger\\w*|finga|daumen|zeh\\w*|kopf|kopp|kopfal|schadel|stirn|gesicht|auge|augen|aug|nase|ohr|zahn|zahne|kiefer|kinn|hals|nacken|schulter|ellbogen|handgelenk|gelenk|knie|knochel|wade|oberschenkel|unterarm|unterschenkel|schienbein|hufte|rucken|ruckn|kreuz|bauch|brust|brustkorb|rippe\\w*)";
+const KOERPER = "(?:arm|bein|bana|haxn|haxen|hax|fuss|fusse|fussn|fuassn?|hand|hande|hend|handl?|pfote|finger\\w*|finga|daumen|zeh|zehe|zehen|kopf|kopp|kopfal|schadel|stirn|gesicht|auge|augen|aug|nase|ohr|zahn|zahne|kiefer|kinn|hals|nacken|schulter|ellbogen|handgelenk|gelenk|knie|knochel|wade|oberschenkel|unterarm|unterschenkel|schienbein|hufte|rucken|ruckn|kreuz|bauch|brust|brustkorb|rippe\\w*)";
 const G = "(?:ge|g|je|j)?";
 const FALL = `(?:(?:hin|runter|herunter|herab|hinab|rein|ab|um|nieder|raus|aus|na|o|obi|owe|nei|eini|drauf|uffe|auf)?${G}(?:fallen|falln|falle|falla|foin|foi|sturzt|stuerzt|flogen|flogn|floga|flong|kippt|knallt|segelt|rutscht)|zusammen${G}(?:brochen|brocha|klappt|sackt|sackn)|zammg?(?:ebrochen|brocha|klappt|sackt)|um${G}kippt|aus${G}rutscht)`;
 const SCHNITT = `(?:auf|rein|ein|ab|ver|va|vo)?${G}(?:schnitten|schnittn|schnitta|schniddn|schnidde|schnidden|schnitt|saegt|sagt|hackt|bohrt|stochen|stocha|ritzt|schlitzt|spiesst)`;
 const KLEMMT = `(?:ein|fest|ab)?${G}(?:klemmt|quetscht|zwickt)|zerquetscht|zerdruckt|erdruckt|begraben|verschuttet|uberfahren|uberrollt|angefahren|z[ua]m+(?:en)?g(?:e)?fahr(?:en|n)|umgefahren`;
 const BRAND = "(?:ver|va)(?:brannt|brennt|bruht|briaht|atzt|giftet)";
-const BRUCH = `(?:${G}(?:brochen|brocha|brocken|broche)|ver(?:staucht|dreht|renkt)|ausgekugelt|ausgerenkt|um${G}knickt|um${G}knackst|angeknackst|aufgeplatzt|aufgerissen|aufgeschurft|zertrummert|abgetrennt|abgerissen|amputiert|abg?(?:e)?sagt|ab)`;
+const BRUCH = `(?:${G}(?:brochen|brocha|brocken|broche)|ver(?:staucht|dreht|renkt)|ausgekugelt|ausgerenkt|um${G}knickt|um${G}knackst|angeknackst|aufgeplatzt|aufgerissen|aufgeschurft|zertrummert|abgetrennt|abgerissen|amputiert|abg?(?:e)?sagt|ab(?!\\s+(?:\\d|heute|morgen|ubermorgen|sofort|jetzt|wann|dem|der|nachste\\w*|mitte|anfang|ende|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|januar|februar|marz|april|mai|juni|juli|august|september|oktober|november|dezember)))`;
 
 /** Allein genug : das sagt niemand von einem Ding. */
 const SICHER = R("\\b(?:bewusst?los|bewussts?los|ohnmacht\\w*|leblos|reglos|regungslos|verblutet?|blutet|blute|bluten|blutend|bluadt?|bluat|bluatet|blut|blud|blutige?[rns]?|platzwunde|schnittwunde|wunde|reanimier\\w*|wiederbeleb\\w*|herzmassage|herzinfarkt|herzstillstand|schlaganfall|krampfanfall|krampft|epilep\\w*|hitzschlag|sonnenstich|kreislaufkollaps|schwer\\s*verletzt\\w*|schwerverletzt\\w*|verungluckt|stromschlag|strom\\s+schlag|elektrisiert|",
   "stirbt|verbrannte?|ertrinkt|ertrunken|krankenwagen|krankawagn|rettungswagen|notarzt|sanitater|sani|sanka|rettungsdienst|rettungshubschrauber)\\b|\\bkrieg\\w*\\s+(?:koa|koan|kei|kein\\w*|kaum|schlecht|fast\\s+kein\\w*)\\s+luft\\b|\\b(?:bekomm\\w*|hat|hab\\w*)\\s+(?:koa|kei|kein\\w*|kaum)\\s+luft\\b|\\batmet?\\s+(?:er\\s+|sie\\s+|kaum|schwer|", NICHT, ")|\\b", NICHT, "\\s+(?:mehr\\s+)?ansprechbar\\b|\\bschmerz\\w*\\s+schrei\\w*|\\bschrei\\w*\\s+(?:vor|wegen)\\s+schmerz|\\bvom\\s+(?:zug|bagger|auto|lkw|bus)\\s+(?:erfasst|erwischt|getroffen)\\b|",
-  // andere Sprachen auf der Baustelle : nur Wörter, die dort nichts anderes heißen
-  "\\b(?:einen|zwei|drei|mehrere|viele|hier|a|n)\\s+(?:\\w+\\s+)?verletzte[nr]?\\b|\\b", NICHT, "\\s+(?:mehr\\s+)?atm(?:en|et)\\b|\\bstrom\\s+hat\\s+(?:mich|ihn|einen|den\\s+kollegen)\\b|\\b(?:krwawi\\w*|nieprzytomn\\w*|wypadek|krew|ranny|ranna|yarali|yaralandi|bayildi|kaniyor|ranit\\w*|raniti|sange|sangereaza|inconstient\\w*|bleeding|unconscious|injured|not\\s+breathing|nije\\s+pri\\s+svijesti|krvari|kanama)\\b");
+  // andere Sprachen : notfallSprachen1225.js
+  "\\b(?:einen|zwei|drei|mehrere|viele|hier|a|n)\\s+(?:\\w+\\s+)?verletzte[nr]?\\b|\\b", NICHT, "\\s+(?:mehr\\s+)?atm(?:en|et)\\b|\\bstrom\\s+hat\\s+(?:mich|ihn|einen|den\\s+kollegen)\\b");
 const KEIN_BLUT = /\bblut(?:spende\w*|druck\w*|gruppe\w*|probe\w*|test\w*|abnahme|wurst|abnehmen)\b|\bblut\s+(?:spenden|abnehmen|abgeben)\b/u;
 /** Dinge : fallen um, gehen kaputt, sind tot, und niemand ist verletzt. */
 const DING = "(?:absperrung|absperrgitter|gitter|zaun|bauzaun|schild\\w*|leiter|gerust|lichtmast|mast|bake|warnbake|signal\\w*|baum|ast|kabel|kiste|palette|handy|telefon|tablet|laptop|computer|rechner|drucker|app|programm|system|server|internet|netz|wlan|akku|akkus|batterie|reifen|motor|auto|wagen|bus|transporter|sprinter|kombi|bagger|lkw|fahrzeug|anhanger|kran|maschine|gerat|funkgerat\\w*|funkgeraete?|lampe\\w*|licht|leuchte|birne|horn|warnhorn|funk|messgerat|akkuschrauber|bohrmaschine|sage|werkzeug|hammer|material|kaffee|flasche|tur|tor|fenster|schranke|schloss|schlussel|karte|tankkarte|zettel|beleg|papier|plan|schicht\\w*|termin|zug|bahn|preis\\w*|kurs|zimmer|heizung|dusche|klo|toilette|wasser|dach|container|helm|brille|jacke|weste|schuh\\w*|handschuh\\w*|hose|uhr|geldbeutel|portemonnaie|rucksack|tasche|mull|schrott|schotter|schwelle\\w*|schiene\\w*|stein\\w*|rohr\\w*|brett\\w*|sicherung|anlage|warnanlage|strom|leitung|umsatz|projekt|auftrag|kunde|firma|regel|laptop|monitor|bildschirm|stuhl|tisch|schrank|regal|eis|schnee|lohn|gehalt|stimmung|verkehr|ladung|deckel|bremse\\w*|temperatur\\w*|zahl\\w*)";
@@ -66,7 +67,7 @@ function klausel(f, namen) {
   if (SICHER.test(f)) return ding1 && /\bluft\b|\bkrampft\b/u.test(f) ? 0 : 2;
   if (STROM.test(f) && !KEIN_STROMSCHLAG.test(f) && !ding1 && /\b(?:strom|spannung|volt|leitung|oberleitung|fahrleitung|stromkabel|gewischt|gwischt|gwischd|schlag)\b/u.test(f)) return 2;
   // ein Mensch : gefallen, geklemmt, getroffen, geschnitten, verbrannt
-  const gefallen = !/\bfall\w*\b.*\baus\b/u.test(f) && W(FALL).test(f) && !GEFAELLT.test(f) && !/\b(?:ausgefallen|aufgefallen|eingefallen|entfallen|(?:plan|liste|system)\s+(?:raus\s*)?gefallen|weggefallen)\b/u.test(f);
+  const gefallen = !/\bfall\w*\b.*\baus\b/u.test(f) && W(FALL).test(f.replace(/\b(?:aus|auf|ein)fall\w*/gu, " ")) && !GEFAELLT.test(f) && !/\b(?:ausgefallen|aufgefallen|eingefallen|entfallen|(?:plan|liste|system)\s+(?:raus\s*)?gefallen|weggefallen)\b/u.test(f);
   if (gefallen) { if (/\b(?:urlaub|heimat|nachhause|flugzeug)\b/u.test(f)) return 0; if (mensch && !ding1) return 2; if (ding1 && !/\b(?:drunter|darunter|drin)\b/u.test(f)) return 0; if (unbekannt && /\b(?:von|vom|runter|ins|in|treppe|leiter)\b/u.test(f)) return 2; return ding && !/\b(?:von|vom)\b/u.test(f) ? 0 : /\b(?:vom|von)\s+(?:der\s+|einer\s+|dem\s+)?(?:leiter|gerust|dach|bagger|treppe|mast|kran|lkw|wagen|bus|boschung)\b|\bausgerutscht\b/u.test(f) ? 2 : 1; }
   if (R("\\b", LIEGT, "\\b").test(f) && R("\\b", BODEN, "\\b").test(f)) return mensch && !ding1 ? 2 : ding1 || ding ? (/\b(?:drunter|darunter)\b/u.test(f) && mensch ? 2 : 0) : 1;
   if (mensch && !ding1 && R("\\b", LIEGT, "\\s+(?:nur\\s+|einfach\\s+)?(?:da|hier)\\b|\\bsagt\\s+(?:nix|nichts)\\s+mehr\\b").test(f)) return 1;
@@ -88,8 +89,8 @@ function klausel(f, namen) {
   return 0;
 }
 
-/** → 2 : ein Verletzter · 1 : vielleicht · 0 : nein. `namen` : Vornamen und Namen der Kollegen. */
-export function notfallStufe(roh, { namen = [] } = {}) {
+/** 2 : ein Verletzter · 1 : vielleicht · 0 : nein. `namen` : Vornamen und Namen der Kollegen. */
+function stufeDeutsch(roh, { namen = [] } = {}) {
   const ganz = String(roh == null ? "" : roh); if (!ganz.trim() || ganz.length > 600) return 0;
   if (/^[^:]{2,90}:\s/u.test(ganz) && !/^\s*(?:hilfe|notfall|achtung|schnell|dringend)\s*:/iu.test(ganz)) return 0;   // « Schreib Max: … », « Problem auf der Baustelle: … » : ein fertiger Auftrag, die Leser danach
   const f = flach(ganz); if (MELDET.test(f)) return 0; const N = [...new Set(namen.flatMap((n) => flach(n).split(/\s+/u)).filter((n) => /^[a-z]{3,}$/u.test(n)))];
@@ -99,3 +100,9 @@ export function notfallStufe(roh, { namen = [] } = {}) {
   if (FRUEHER.test(f) && !JETZT.test(f)) st = KRANK.test(f) ? 0 : 1; else if (KRANK.test(f) && st < 2) st = 0;
   return st === 1 && SCHREIB.test(f) ? 0 : st;
 }
+/** → { stufe, sprache } : Deutsch und Mundart zuerst, dann die Sprachen der Baustelle ; das Schwerere gilt. */
+export function notfallLesen(roh, o = {}) {
+  const de = stufeDeutsch(roh, o), ganz = String(roh == null ? "" : roh); if (!ganz.trim() || ganz.length > 600 || /^[^:]{2,90}:\s/u.test(ganz)) return { stufe: de, sprache: "de" };
+  const x = notfallFremd(flach(ganz.replace(/[’']/gu, " "))); return x && x.stufe >= de ? x : { stufe: de, sprache: "de" };
+}
+export const notfallStufe = (roh, o = {}) => notfallLesen(roh, o).stufe;

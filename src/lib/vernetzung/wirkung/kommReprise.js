@@ -45,6 +45,7 @@ export const KOMM_GRUENDE = Object.freeze({
   NAMENS: "Handlung der Abteilung selbst: der Zwilling schreibt nicht in ihrem Namen",
   DEMO: "Kein Vorführtermin ist gespeichert: Demodaten legt der Zwilling nicht ungefragt an",
   MA: "Handlung des Mitarbeiters selbst",
+  LEITUNG: "Ob eine Nachricht aus „Alle“ weg muss, entscheidet nur ein Mensch der Leitung",
   SERVER: "Der Server archiviert beantwortete Fäden selbst, 30 Tage nach der letzten Antwort",
 });
 const G = KOMM_GRUENDE;
@@ -77,7 +78,8 @@ const ARCHIV_KONV = { entwurf: (c) => ({ konvId: txt(c.konvId), drole: txt(c.dro
 /** C2-PLAFONDS lot 4 (23.12., clé zwilling:fenster_server_1223) : le serveur trouve le fil et l'archive ; l'app ne le lance pas elle-même (plafond 1) et sait le rouvrir. */
 const FADEN_SERVER = { entwurf: (c) => ({ konvId: txt(c.konvId), letzte: txt(c.letzte) }), deckel: 1, deckelGrund: G.SERVER,
   ausfuehren: (e) => fensterSchritt("km.mitteilungen.fadenArchivieren.fadenArchivieren", e), rueckgaengig: async (e, ctx) => { await chatRepository.reaktivieren(e.konvId, { akteur: wer(ctx) }); } };
-const ALLE_ENTFERNEN = zurueckBar("alle_entfernt", (id, grund) => teamServer.alleEntfernen(id, grund));
+/** 25.12. (ZWILLING-SMART-3) : « An „Alle“ schreiben » hat diese Folge ; auf Stufe 4 wäre die eben geschriebene Nachricht nach 24 Stunden wieder verschwunden. */
+const ALLE_ENTFERNEN = nur(G.LEITUNG);   // ohne Tür : auch ein schon wartender Auftrag entfernt nichts mehr
 
 export const KOMM_REPRISE = Object.freeze({
   // ---------- notifications ----------

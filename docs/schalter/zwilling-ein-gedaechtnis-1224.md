@@ -23,6 +23,8 @@ Montage (décisions COORD 24.12) : une seule page, trois portes, rien en haut. `
 
 Meilleure proposition suivante (décision COORD 24.12 : les hypothèses, jamais un classement de personnes) : `zielPlan1224/gebraucht.js` lit, dans les semaines déjà chargées, ce que le chantier a vraiment demandé la dernière fois (personnes abgerechnet par Schicht, jours, heures). Clé allumée, « Ein Ziel, drei Pläne » part de là quand la personne n'a rien dit, et le dit : « Gelernt: 12 statt 10 Leute je Schicht, wie zuletzt gebraucht (KW 51). » Ce que la personne dit elle-même n'est jamais écrasé (« Du hast 10 gesagt, das gilt. »). Pas encore : trajet et matériel.
 
+Heures promises et gelaufen (décision COORD 25.12, sans table) : le « Ja » ajoute à sa trace au Verlauf l'heure de la Schicht, les minutes promises et les places remplies (positions, aucun nom, aucun montant). `zielPlan1224/planStunden1225.js` compte la même chose dans la semaine d'aujourd'hui : « 60 Std. geplant, 52 gelaufen ». Gelaufen : les Einsätze abgerechnet, avec l'heure du Wochenplan ; qui remplace compte ; les heures réelles de la paie ne sont pas lues. Passé mais pas encore abgerechnet : nommé à part. La mémoire dit cette phrase, les Einsätze passent dans le Beleg ; un « Ja » d'avant le 25.12 garde sa phrase. Au-dessus des trois plans du même chantier : « Letzter Plan (KW 2): 60 Std. geplant, 52 gelaufen. », puis la raison dans la ligne « Gelernt ». La semaine de ce plan est relue (`planErfahrung1225.js`), même si l'écran ne l'a pas chargée. Pas encore tout abgerechnet : ni Team ni jours n'en sont tirés, et la ligne le dit. Verlauf éteint, refusé ou en panne : la proposition d'avant.
+
 ## Ce qui ne change pas
 
 Rien n'est gardé à côté : aucune table, aucune clé de stockage. Aucune ligne ne nomme une personne. Les droits de chaque source restent ceux de sa porte. La ville d'aujourd'hui est une page statique dans un cadre : la ligne « n Sachen gelernt. · Ansehen » y est posée côté page par JUMEAU-1 (seite/gelernt-eins.js). Côté app : `gedaechtnisEins1224/stadtAnschluss.js` écoute « gelernt-oeffnen » et ouvre Wily sur « Was hast du gelernt? » ; `host/Host.jsx` branche l'écoute et l'arrête au démontage ; `host/buehne.js` joint `gelerntEins = { an, n }` aux données (le nombre d'aujourd'hui, jamais celui d'une lecture gardée). Clé éteinte : pas de champ, donc pas de ligne.
@@ -30,6 +32,8 @@ Rien n'est gardé à côté : aucune table, aucune clé de stockage. Aucune lign
 ## Essais
 
 `src/modules/zielPlan1224/__tests__/gebraucht-1224.test.js` : dernière semaine passée, avant/après en clair, clé éteinte = hypothèses d'hier à l'identique.
+
+`src/modules/zielPlan1224/__tests__/plan-stunden-1225.test.js` : heures promises, gelaufen, pas abgerechnet ; places remplies ; passage de l'année ; la proposition suivante ; une seule lecture, aucune clé éteinte.
 
 `src/modules/zielPlan1224/__tests__/plan-ist-1224.test.js` : avant, pendant, après la semaine ; repris ; semaine pas lue ; aucune personne dans la phrase.
 

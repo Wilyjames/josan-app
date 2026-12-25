@@ -50,14 +50,14 @@ export function schichtenVon(ding, alle, weeks, { heute, person = null, antraege
   return ding.tag ? alle.filter((s) => s.iso === ding.tag) : [];
 }
 
-/** Qui a refusé ou écrit « Kann nicht » pour ces Schichten : le plan les porte encore, le moteur doit les savoir partis. → { [schichtId]: [{ name, maId }] } */
-export async function absagenLesen(schichten, weeks, { bestaetigung = null, msgs = undefined } = {}) {
+/** Qui a refusé ou écrit « Kann nicht » pour ces Schichten : le plan les porte encore, le moteur doit les savoir partis. → { [schichtId]: [{ name, maId }] } ; `wartet` (un objet vide) reçoit, de la même forme, qui n'a pas encore répondu. */
+export async function absagenLesen(schichten, weeks, { bestaetigung = null, msgs = undefined, wartet = null } = {}) {
   const [B, { wochenStatus }, { absagePruefer }] = await Promise.all([bestaetigung || import("../bestaetigung/repository.js").then((m) => m.bestaetigungRepository), import("../bestaetigung/logic.js"), import("../../lib/planung/absageImPlan1223.js")]);
   const M = msgs !== undefined ? msgs : await import("../assistent/handelnBueroHilfe.js").then((m) => m.stand("state:msgs", [])).catch(() => null), aus = {};
   for (const tag of new Set(schichten.map((s) => s.weekTag))) {
     const week = weeks.find((w) => txt(w.tag) === tag), d = await B.list(tag); if (!d) throw new Error("Die Bestätigungen sind gerade nicht gelesen.");
     const st = wochenStatus(week, d.conf || {}, d.conf2 || {}), kann = absagePruefer({ msgs: M, week, statusMap: st, immer: true });
-    for (const s of schichten.filter((x) => x.weekTag === tag)) for (const p of s.leute) { const e = st.get(`${tag}_${s.block}_${s.tag}_${p.pi}`); if ((e && e.st === "abgelehnt") || kann(p, s.block, s.tag, p.pi)) (aus[s.id] ||= []).push({ name: p.name, maId: p.maId }); }
+    for (const s of schichten.filter((x) => x.weekTag === tag)) for (const p of s.leute) { const e = st.get(`${tag}_${s.block}_${s.tag}_${p.pi}`); if ((e && e.st === "abgelehnt") || kann(p, s.block, s.tag, p.pi)) (aus[s.id] ||= []).push({ name: p.name, maId: p.maId }); else if (wartet && !(e && e.st === "bestaetigt")) (wartet[s.id] ||= []).push({ name: p.name, maId: p.maId }); }
   }
   return aus;
 }
@@ -65,6 +65,8 @@ export async function absagenLesen(schichten, weeks, { bestaetigung = null, msgs
 const abwesendLeser = async (stand) => { const { abwesenheitsLeser } = await import("../einsatzsteuerung/planSenden.js"), je = new Map(); return async (s, p) => { if (!je.has(s.weekTag)) je.set(s.weekTag, await abwesenheitsLeser({ antraege: L(stand.antraege), monday: stand.weeks.find((w) => txt(w.tag) === s.weekTag).monday })); return !!je.get(s.weekTag)({ name: p.name, maId: p.maId || null, weekTag: s.weekTag, block: s.block, tag: s.tag, pi: p.pi }); }; };
 
 const teilVon = (g, ids) => { const M = new Set(ids), schichten = g.schichten.filter((s) => M.has(s.id)); return { ...g, schichten, offen: L(g.offen).filter((o) => !Array.isArray(o.ids) || o.ids.some((i) => M.has(i))) }; };
+/** Wer beim Rechnen in jeder Schicht stand : die Hand legt nur dann eine Zeile dazu, wenn seither niemand gekommen ist (geste/uebersetzen.js). */
+const mitDa = (g, alle) => ({ ...g, da: Object.fromEntries(g.schichten.map((s) => [s.id, alle.find((x) => x.id === s.id)]).filter(([, x]) => x).map(([id, x]) => [id, x.leute.map((p) => p.name)])) });
 export const kennungVon = (g) => g.schichten.map((s) => `${s.id}=${s.personen.map((p) => p.id || p.name).sort().join("+")}`).sort().join(";");
 const namenVon = (g) => [...new Set(g.schichten.flatMap((s) => s.personen.map((p) => p.name)))];
 /** Ce que la solution entraîne, dit avant l'appui : véhicule, et la tâche d'un autre service. */
@@ -107,7 +109,7 @@ async function wegeJetzt(dinge, { standVon, jetzt, absagen, anzahl, darf, fahrte
   // Ici seule la personne est cherchée. Du Material qui manque est une autre cause de la ville, avec ses propres boutons : il ne doit pas cacher qui est libre. De même un véhicule ou un lit introuvable,
   // au deuxième passage seulement : la personne vient, et ce qui reste à régler est dit.
   const suchen = (st, l) => sucheFuer(st, { ids: l, ereignisse: ev, anzahl: dinge.length === 1 || mehrere ? anzahl : 1, bis: S.reduce((a, s) => (s.iso > a ? s.iso : a), heute) }, jetzt), ohneMaterial = { ...stand, material: null };
-  const wegeVon = (e) => L(e.r.optionen).map((o) => { const r = { ...e.r, optionen: [o] }, sicht = besterPlanSicht(r, { name: namenAus(e.stand), fahrzeug: fahrzeugeAus(e.stand), titelVon: e.titelVon || ((x) => x.titel) }); let g; try { g = ohneAbwesenheitSchritt(gesteAus(r, sicht, { ruf: "loesung" })); } catch { g = null; } return g ? { o, g: { ...g, faelltAus }, danach: new Map(L(o.woche).map((x) => [x.schichtId, x.minutenOffen])) } : null; }).filter(Boolean);
+  const wegeVon = (e) => L(e.r.optionen).map((o) => { const r = { ...e.r, optionen: [o] }, sicht = besterPlanSicht(r, { name: namenAus(e.stand), fahrzeug: fahrzeugeAus(e.stand), titelVon: e.titelVon || ((x) => x.titel) }); let g; try { g = ohneAbwesenheitSchritt(gesteAus(r, sicht, { ruf: "loesung" })); } catch { g = null; } return g ? { o, g: mitDa({ ...g, faelltAus }, alle), danach: new Map(L(o.woche).map((x) => [x.schichtId, x.minutenOffen])) } : null; }).filter(Boolean);
   const eintragen = (e, l, mehr = []) => {
     const offen = new Map(L(e.r.woche).map((x) => [x.schichtId, x.minutenOffen])), wege = wegeVon(e);
     for (const d of l) {
@@ -149,7 +151,7 @@ export async function doppeltWege(dinge, { standVon = null, jetzt = Date.now(), 
     const mm = /^(?:mitarbeiter|mensch|person):(.+)$/.exec(txt(d.id)), person = mm && txt((leute.find((x) => txt(x.id) === mm[1]) || {}).name), ids = new Set(schichtenVon(d, alle, stand.weeks, { heute, person, antraege: stand.antraege }).map((s) => s.id));
     const meine = gruppen.filter((g) => (person ? (g.maId ? g.maId === mm[1] : gleicherName(g.name, person)) : g.liste.some((k) => ids.has(k.a.id) || ids.has(k.b.id)))), g = meine[0];
     if (!g) { je[d.id] = { wege: [], grund: NICHT_DOPPELT }; continue; }
-    if (!fertig.has(g.id)) { const e = await rechnen(g, { standVon, jetzt }), sicht = e && e.r ? besterPlanSicht(e.r, { name: namenAus(e.stand), fahrzeug: fahrzeugeAus(e.stand), titelVon: e.titelVon || ((x) => x.titel) }) : null, z = sicht ? zweiOrteGeste(e, sicht, g, "loesung") : null, begleit = z ? [...begleitungVon(L(e.r.optionen)[0], { g: z.g, teil: z.g, faelltAus: z.g.faelltAus, haeuser: stand.unterkuenfte, heute, darf: kann }), ...fahrtVon(F, { teil: z.g, faelltAus: z.g.faelltAus, tagVon, darf: kann })] : []; fertig.set(g.id, z ? { kennung: kennungVon(z.g), namen: namenVon(z.g), begleit, folgen: [...z.saetze, ...folgenWort(z.g, begleit)], rest: e.sicht.rest ? 1 : 0, schichten: z.g.schichten.map((s) => s.id), bleibt: `${g.name} bleibt auf ${e.bleibt.baustelle}`, g: z.g, nr: [0], tage: Object.fromEntries(z.g.schichten.map((s) => [s.id, tagVon(s.id)])), fahrzeug: z.g.schichten.some((s) => s.fahrzeug && s.fahrzeug.fahrer), frist: fristVon(z.g, begleit, jetzt) } : null); }
+    if (!fertig.has(g.id)) { const e = await rechnen(g, { standVon, jetzt }), sicht = e && e.r ? besterPlanSicht(e.r, { name: namenAus(e.stand), fahrzeug: fahrzeugeAus(e.stand), titelVon: e.titelVon || ((x) => x.titel) }) : null, z = sicht ? zweiOrteGeste(e, sicht, g, "loesung") : null, begleit = z ? [...begleitungVon(L(e.r.optionen)[0], { g: z.g, teil: z.g, faelltAus: z.g.faelltAus, haeuser: stand.unterkuenfte, heute, darf: kann }), ...fahrtVon(F, { teil: z.g, faelltAus: z.g.faelltAus, tagVon, darf: kann })] : []; fertig.set(g.id, z ? { kennung: kennungVon(z.g), namen: namenVon(z.g), begleit, folgen: [...z.saetze, ...folgenWort(z.g, begleit)], rest: e.sicht.rest ? 1 : 0, schichten: z.g.schichten.map((s) => s.id), bleibt: `${g.name} bleibt auf ${e.bleibt.baustelle}`, g: mitDa(z.g, alle), nr: [0], tage: Object.fromEntries(z.g.schichten.map((s) => [s.id, tagVon(s.id)])), fahrzeug: z.g.schichten.some((s) => s.fahrzeug && s.fahrzeug.fahrer), frist: fristVon(z.g, begleit, jetzt) } : null); }
     const w = fertig.get(g.id); je[d.id] = w ? { wege: [w] } : { wege: [], grund: KEIN_ERSATZ };
   }
   return { je };
@@ -159,7 +161,7 @@ export async function doppeltWege(dinge, { standVon = null, jetzt = Date.now(), 
 export async function tauschWeg(e, g, platz = null, { darf = null, fahrten = undefined, jetzt = Date.now() } = {}) {
   const [kann, F] = await Promise.all([darfLesen(darf), fahrten !== undefined ? fahrten : fahrtenLesen()]), stand = e.stand, alle = kommendeSchichten(stand.weeks, jetzt), tagVon = (id) => (alle.find((s) => s.id === id) || {}).iso || "", o = L(e.r && e.r.optionen)[0];
   const begleit = [...begleitungVon(o, { g, teil: g, faelltAus: g.faelltAus, haeuser: stand.unterkuenfte, heute: berlinTag(new Date(jetzt)), darf: kann }), ...(platz ? fahrtVon(F, { teil: { schichten: [{ id: platz.id, bau: platz.bau, personen: [platz.ziel] }] }, faelltAus: [{ ...platz.von, von: platz.iso, bis: platz.iso }], tagVon, darf: kann }) : []), ...fahrtVon(F, { teil: g, faelltAus: g.faelltAus, tagVon, darf: kann })];
-  return { kennung: kennungVon(g), namen: namenVon(g), begleit, folgen: folgenWort(g, begleit), rest: 0, schichten: g.schichten.map((s) => s.id), g };
+  return { kennung: kennungVon(g), namen: namenVon(g), begleit, folgen: folgenWort(g, begleit), rest: 0, schichten: g.schichten.map((s) => s.id), g: mitDa(g, alle) };
 }
 
 // ---------- faire, et défaire ----------
@@ -168,7 +170,7 @@ export async function wegePruefen(weg, { hand = handHolen } = {}) {
   const nein = new Map(), neu = new Set(), L0 = weg.g.schichten;
   for (const tag of new Set(L0.map((s) => s.id.split("|")[0]))) {
     const { U, V, porten } = await hand(tag), schichten = L0.filter((s) => s.id.startsWith(`${tag}|`)), { ok, wahl } = V.wahlLesen({ kanal: V.KANAL, v: V.VERSION, art: "uebernehmen", ruf: "loesung", titel: "Ersatz einsetzen", schichten, faelltAus: L(weg.g.faelltAus), offen: [] });
-    const T = ok && porten.fenster() ? await U.uebersetzen({ ...wahl, genau: true }, porten) : null; if (!T || T.nichtGelesen) return null;
+    const T = ok && porten.fenster() ? await U.uebersetzen({ ...wahl, genau: true, da: weg.g.da }, porten) : null; if (!T || T.nichtGelesen) return null;
     for (const a of L(T.aktionen)) if (a.werte && a.werte.neueZeile) neu.add(txt(a.werte.name));
     for (const s of schichten) for (const p of s.personen) { const x = L(T.selbst).find((y) => y.ziel && y.ziel.weekTag === tag && y.ziel.bi === Number(s.id.split("|")[1]) && y.text.startsWith(`${p.name} einplanen`)); if (x) nein.set(`${s.id}|${p.name}`, { name: p.name, grund: txt(x.grund) }); }
   }
@@ -198,7 +200,7 @@ export async function wegeTun(auftraege, { hand = handHolen, senden = planAn, dr
   for (const tag of new Set([...gs.keys()].map((id) => id.split("|")[0]))) {
     const ohnePerson = (l) => l.every((s) => !L(s.personen).length); const { H, U, V, porten } = await hand(tag), schichten = [...gs.values()].filter((s) => s.id.startsWith(`${tag}|`)), f = porten.fenster(), titel = "Ersatz einsetzen", rest = [];
     const { ok, wahl, grund } = V.wahlLesen({ kanal: V.KANAL, v: V.VERSION, art: "uebernehmen", ruf: "loesung", titel, schichten, faelltAus: [...aus.values()], offen: [...offen.values()].filter((o) => !Array.isArray(o.ids) || o.ids.some((i) => i.startsWith(`${tag}|`))) });
-    const T = ok && f ? await U.uebersetzen({ ...wahl, genau: true }, porten) : { nichtGelesen: grund || "Der Wochenplan ist hier gerade nicht geladen.", aktionen: [], selbst: [] };
+    const T = ok && f ? await U.uebersetzen({ ...wahl, genau: true, da: Object.assign({}, ...auftraege.map((a) => a.weg.g.da)) }, porten) : { nichtGelesen: grund || "Der Wochenplan ist hier gerade nicht geladen.", aktionen: [], selbst: [] };
     if (T.nichtGelesen) { for (const s of schichten) schlecht.set(s.id, T.nichtGelesen); continue; }
     const tun = async (aktionen, mehr = {}) => { const plan = await H.handPlan(aktionen, { titel, porten, accord: false }), erg = await H.handAusfuehren(plan, { ja: true, porten, accord: false }); if (erg.schritte.some((s) => H.kannZurueck(s))) ergebnisse.push({ weekTag: tag, erg, ...mehr }); return erg.schritte; };
     const wer = new Map(); for (const a of T.aktionen) { if (a.art === H.ART.planSenden) continue; if ([H.ART.besetzen, H.ART.ersatz].includes(a.art)) wer.set(a.objekt.id, [...(wer.get(a.objekt.id) || []), a]); else rest.push(a); }

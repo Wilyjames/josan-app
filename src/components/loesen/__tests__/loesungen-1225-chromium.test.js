@@ -16,7 +16,7 @@ window.__zeigen = (p, { drole = "chefin", antwort = null, wahl = [], ohne = [] }
   window.__rufe = []; window.__erledigt = []; window.__dazu = null; erledigtLeer(); if (window.__root) window.__root.unmount();
   const wer = () => ({ drole, name: "Testleitung", id: "k1", schreibRechte: null, jetzt: new Date("2026-12-24T22:12:00Z") });
   const tueren = { werJetzt: wer, machbarLesen: async () => { window.__gelesen = (window.__gelesen || 0) + 1; return ohne.length ? (l) => !ohne.includes(l.id) : null; }, wahlLesen: async (x) => { window.__rufe.push(["wahl", x.loesung]); return wahl; },
-    ausfuehren: async (x) => { window.__rufe.push(["tun", x.loesung, x.dinge.map((d) => d.id), x.eingabe]); await new Promise((r) => setTimeout(r, 60)); const a = antwort || { nicht: [] }, weg = new Set(a.nicht.map(([d]) => d)), getan = a.keins ? [] : x.dinge.map((d) => d.id).filter((d) => !weg.has(d));
+    ausfuehren: async (x) => { window.__rufe.push(["tun", x.loesung, x.dinge.map((d) => d.id), x.eingabe]); await new Promise((r) => setTimeout(r, 60)); if (antwort && antwort.weiter && x.dinge[0].id !== "schicht:w") return { ok: false, getan: [], nicht: [], zurueck: null, namen: [], ...antwort }; const a = antwort && !antwort.weiter ? antwort : { nicht: [] }, weg = new Set(a.nicht.map(([d]) => d)), getan = a.keins ? [] : x.dinge.map((d) => d.id).filter((d) => !weg.has(d));
       return { ok: getan.length > 0, getan, nicht: a.nicht, text: getan.length ? "2 Personen erinnert, 23:12" : a.nicht[0][1], namen: getan.length ? ["Alba Testmann"] : [], zurueck: getan.length && !a.ohneZurueck ? { porte: "z", args: {} } : null }; },
     zuruecknehmen: async (z, getan) => { window.__rufe.push(["zurueck", getan]); return { ok: true, getan, nicht: [], text: "Zurückgenommen, 23:13", namen: [], zurueck: null, zurueckgenommen: true }; } };
   if (p.neben) p = { ...p, neben: h("button", { id: "seite" }, "Öffnen") };
@@ -50,6 +50,15 @@ describe("ein Druck", () => {
   });
   it("keine Lösung oder keine Sache : der Knopf von gestern", async () => { if (!browser()) return; await zeigen({ ursache: "gibt-es-nicht", dinge: [{ id: "x:1" }] }); expect(await page.locator("#gestern").count()).toBe(1); await zeigen({ ursache: "zusage", dinge: [] }); expect(await page.locator("#gestern").count()).toBe(1); });
   it("klein, für eine Zeile : ein Knopf", async () => { if (!browser()) return; await zeigen({ ...ZUSAGEN, klein: true }); expect(await page.locator("#wurzel button").count()).toBe(1); });
+});
+describe("was danach noch ein Mensch entscheidet", () => {
+  it("ruhig gesagt, je Sache ein Knopf, mehr auf Wunsch, und die Stelle nur für den, der sie sieht", async () => {
+    if (!browser()) return; const antwort = { text: "7 Personen fehlen.", weiter: { ursache: "zusage", dinge: ["schicht:w", ...[1, 2, 3, 4, 5, 6].map((i) => "schicht:2026-12-21:" + i)].map((id, i) => ({ id, name: "Test " + i, namen: ["Test " + i] })) }, oeffnen: { text: "Lohn öffnen", view: "lohnauto" } };
+    await zeigen(ZUSAGEN, { drole: "chefin", antwort }); await knopf("2 Personen jetzt erinnern").click(); await page.getByText("7 Personen fehlen.").waitFor(); expect(await page.locator(".loes-w.nein").count()).toBe(0); expect(await page.locator(".loes-je > li").count()).toBe(6); await knopf("Alle zeigen (7)").click(); expect(await page.locator(".loes-je > li").count()).toBe(7); expect(await knopf("Lohn öffnen").count()).toBe(1);
+    await page.locator(".loes-je > li").first().locator("button").first().click(); await page.locator(".loes-je > li").first().getByText("23:12").waitFor(); expect(await page.locator(".loes-je > li").first().getByText("Rückgängig").count()).toBe(1); expect((await lesen()).rufe.at(-1)[2]).toEqual(["schicht:w"]);
+    await page.evaluate(() => window.__neu()); expect(await page.locator(".loes-je > li").count()).toBe(6); expect(await page.locator(".loes-je > li").first().getByText("Rückgängig").count()).toBe(1);   // neu eingehängt : die Liste bleibt, mit dem Rückweg
+    await zeigen(ZUSAGEN, { drole: "disponent", antwort }); await page.locator(".loes-ja").first().click(); await page.getByText("7 Personen fehlen.").waitFor(); expect(await knopf("Lohn öffnen").count()).toBe(0);
+  });
 });
 describe("neben dem Knopf der Seite", () => {
   const RECHNUNG = { ursache: "rechnung", dinge: [{ id: "kompass:rechnung_fehlt:14.12-20.12.26|0" }] }, reihe = () => page.locator("#wurzel .loes-haupt button").evaluateAll((l) => l.map((x) => `${x.className || x.id}: ${x.innerText}`));
@@ -117,5 +126,11 @@ describe("der Beweis (25.12., ZWILLING-SMART-3 ; zwilling:dossier_1225)", () => 
     expect(await b({ stand: "offen", satz: "Wieder offen: 2 Zusagen fehlen noch.", offen: [["schicht:2026-12-21:1-3", "x"]] })).toEqual({ "zusage¦schicht:2026-12-21:1-3": "Wieder offen: 2 Zusagen fehlen noch." }); await page.getByText("Wieder offen: 2 Zusagen fehlen noch.").waitFor(); expect(await knopf("2 Personen jetzt erinnern").count()).toBe(1);
     // die Liste fasst sie mit einer anderen Sache zusammen : auch diese Zeile sagt es
     await page.evaluate((x) => window.__auch(x), { ursache: "zusage", dinge: [ZUSAGEN.dinge[0], { id: "schicht:2026-12-21:2-2", name: "Musterstadt Gbf", namen: ["Bruno Probe"] }] }); await page.getByText("Wieder offen: 2 Zusagen fehlen noch.").waitFor(); expect(await page.locator('[data-beweis="offen"] button').count()).toBeGreaterThan(0); await page.evaluate((x) => window.__auch(x), { ursache: "zahlung", dinge: [ZUSAGEN.dinge[0]] }); await page.waitForTimeout(200); expect(await page.locator('[data-beweis="offen"]').count()).toBe(0);   // dieselbe Schicht, eine andere Sache
+  });
+  it("ein offener Fall : gedrückt und noch offen, dann ist derselbe Druck nicht mehr der goldene Knopf ; « Wieder offen » bringt ihn zurück", async () => {
+    if (!browser()) return; const F = { ...ZUSAGEN, einzeln: true }; await zeigen(F); await page.locator(".loes-ja").click(); await page.getByText("2 Personen erinnert, 23:12").waitFor(); const b = (satz) => page.evaluate(([p, y]) => window.__beweis(p, y), [F, { schritte: [], stand: "offen", satz, offen: [["schicht:2026-12-21:1-3", "x"]] }]);
+    await b("Noch offen: 2 Zusagen fehlen noch."); await page.getByText("Noch offen: 2 Zusagen fehlen noch.").waitFor(); expect(await page.locator(".loes-ja").count()).toBe(0); expect(await knopf("Rückgängig").count()).toBe(1); expect((await lesen()).text).toContain("2 Personen erinnert, 23:12");
+    await knopf("Andere Lösung").click(); expect(await page.locator("[data-loesung]").last().getAttribute("data-loesung")).toBe("zusage-erinnern"); expect(await page.locator(".loes-ja").count()).toBe(0);
+    await b("Wieder offen: 2 Zusagen fehlen noch."); await page.getByText("Wieder offen: 2 Zusagen fehlen noch.").waitFor(); expect(await page.locator(".loes-ja").count()).toBe(1);
   });
 });
