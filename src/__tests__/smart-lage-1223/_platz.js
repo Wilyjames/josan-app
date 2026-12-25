@@ -57,10 +57,12 @@ export const LAGE_JSX_S5 = Object.freeze([
   Object.freeze(["ersatzZuerst(erledigenEhrlich(erledigen), ersatz)", "erledigenEhrlich(erledigen)"]),
   Object.freeze(["erledigen = null, ersatz = null,", "erledigen = null,"]),
   ...LAGE_JSX_ZAHL, ...GELESEN_3, ...LAGE_JSX_WAHR,
+  // 25.12 (JUMEAU-2) : le titre dit de qui sont les Aufgaben quand on regarde un autre profil
+  Object.freeze(["{tt(aufgabenTitel(fremd))}", "{tt(\"Deine Aufgaben\")}"]), Object.freeze(["import { useContext, useInsertionEffect, useState }", "import { useInsertionEffect, useState }"]),
   // 24.12 : le compteur dit les lignes et les cas, comme le Kompass (lib/entscheidungZeilen.js)
-  Object.freeze([" import { kompassFaelle, kompassZahl } from \"../../../lib/entscheidungZeilen.js\"; import { useGleicherBestand } from \"../lageBestand1224.js\"; import { zeilenFaelle } from \"../../../components/zeilenWorte.js\";", ""]),
+  Object.freeze([" import { kompassFaelle, kompassZahl } from \"../../../lib/entscheidungZeilen.js\"; import { aufgabenTitel, LageFremd, useGleicherBestand } from \"../lageBestand1224.js\"; import { zeilenFaelle } from \"../../../components/zeilenWorte.js\";", ""]),
   // 24.12 (3c470aeafbc) : la liste montre le même nombre que le haut de la page ; (7b947ecefd3) « · 2 auf später » à côté
-  Object.freeze(["export default function Lage(p) { const k = p.lage && p.lage.kompass, wieOben = useGleicherBestand(kompassFaelle(k) ? { zeilen: kompassZahl(k), faelle: kompassFaelle(k) } : null); return <LageSchirm {...p} wieOben={wieOben} />; } function LageSchirm({ wieOben = null,", "export default function Lage({"]),
+  Object.freeze(["export default function Lage(p) { const k = p.lage && p.lage.kompass, fremd = useContext(LageFremd), wieOben = useGleicherBestand(kompassFaelle(k) ? { zeilen: kompassZahl(k), faelle: kompassFaelle(k) } : null); return <LageSchirm {...p} wieOben={wieOben} fremd={fremd} />; } function LageSchirm({ wieOben = null, fremd = false,", "export default function Lage({"]),
   Object.freeze(["const offen = wieOben ? wieOben.faelle : kompassFaelle(k);   // S5 (24.12) : des cas, comme la pastille ; le nombre de lignes est écrit à côté", "const offen = k && k.gelesen ? k.aufgaben.length : null;"]),
   Object.freeze(["nPlan + (offen || 0)", "nPlan + (k && k.gelesen ? k.aufgaben.length : 0)"]),
   Object.freeze([" ohneTag = false, teil = null, vorausblick = ", " ohneTag = false, vorausblick = "]),

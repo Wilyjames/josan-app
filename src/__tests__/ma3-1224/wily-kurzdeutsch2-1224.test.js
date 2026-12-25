@@ -27,11 +27,11 @@ const SAETZE = [
   ["geld für hotel ausgelegt 80 euro", "ma_anliegen"], ["gestern 7 bis 16 eingetragen war aber 17", "ma_ist"], ["gestern von sieben bis vier", "ma_ist"],
   ["getankt 72,50 beleg hab ich", "ma_beleg"], ["hab dem kollegen meine schuhe geliehen brauch neue", "ma_anliegen"], ["hab die 2 lampen bekommen", "ma_uebergabe_ja"],
   ["hab fieber", "ma_krank"], ["hab grippe", "ma_krank"], ["hab kein lohn bekommen", "ma_anliegen"],
-  ["hab mich geschnitten", "ma_unfall"], ["hab privat getankt 40 euro", "ma_beleg"], ["hab samstag gearbeitet steht nicht drin", "ma_tag_fehlt"],
+  ["hab mich geschnitten", "112"], ["hab privat getankt 40 euro", "ma_beleg"], ["hab samstag gearbeitet steht nicht drin", "ma_tag_fehlt"],
   ["habe 12 euro parkgebühr bezahlt", "ma_anliegen"], ["habe das auto beschädigt", "ma_panne"], ["habe keinen helm dabei", "ma_nachricht"],
   ["habe neuen führerschein", "ma_selbst"], ["halber tag urlaub am freitag", "ma_anliegen"], ["heizung geht net", "ma_unterkunft"],
   ["helm hat einen riss", "ma_anliegen"], ["heute 1 stunde länger wegen zugverspätung", "ma_ist"], ["heute länger, bis 18 uhr", "ma_ist"],
-  ["heute nur bis mittag gearbeitet", "ma_ist"], ["hier riecht es nach gas", "ma_problem"], ["hol mich morgen um 5 ab", "ma_nachricht"],
+  ["heute nur bis mittag gearbeitet", "ma_ist"], ["hier riecht es nach gas", "112"], ["hol mich morgen um 5 ab", "ma_nachricht"],
   ["horn geht nicht", "ma_anliegen"], ["i kann am samstag schaffe", "ma_verf_ja"], ["ich fahr mit eva", "ma_nachricht"],
   ["ich hab gestern vergessen feierabend zu drücken", "ma_ist"], ["ich kann samstag, nein sonntag arbeiten", "ma_verf_ja"], ["im zimmer sind wanzen", "ma_unterkunft"],
   ["kabel liegt offen auf dem bahnsteig", "ma_problem"], ["kann die schicht am 2. januar nicht machen", "ma_absage"], ["kann ich 150 euro vorschuss haben", "ma_vorschuss"],
@@ -95,7 +95,7 @@ const SAETZE = [
   ["hab den tausch mit eva ausgemacht für mittwoch", "ma_nachricht"], ["eva kann meine schicht nehmen", "ma_nachricht"], ["will keine nachtschicht mehr", "ma_nachricht"],
   ["ich will mehr stunden arbeiten", "ma_nachricht"], ["kann auch am wochenende arbeiten", "ma_nachricht"], ["schreib dem teamleiter dass ich da bin", "ma_team_schreiben"],
   ["sag udo danke", "ma_kollege"], ["kollege hat keinen helm auf", "ma_problem"], ["der sakra ist nicht da", "ma_kollege_fehlt"],
-  ["sicherungsposten hat nicht gewarnt", "ma_problem"], ["zug kam zu schnell", "ma_nachricht"], ["es brennt im container", "ma_problem"],
+  ["sicherungsposten hat nicht gewarnt", "ma_problem"], ["zug kam zu schnell", "ma_nachricht"], ["es brennt im container", "112"],
   ["schiene ist gebrochen", "ma_problem"], ["kabel durchgeschnitten aus versehen", "ma_problem"], ["werkzeug liegt noch auf dem gleis", "ma_problem"],
   ["material für morgen fehlt", "ma_nachricht"], ["bringt bitte noch 10 pylonen mit", "ma_anliegen"], ["rückgabe funkgerät", "ma_material_zurueck"],
   ["kann das gerät nicht einschalten", "ma_nachricht"], ["akku ist leer", "ma_nachricht"], ["ladegerät fehlt", "ma_anliegen"],
@@ -132,7 +132,7 @@ const SAETZE = [
   ["schreib mir den samstag gut", "ma_nachricht"], ["pause von 12 bis 12.30", "ma_nachricht"], ["hab doppelschicht gemacht", "ma_nachricht"],
   ["freitag brauch ich frei für umzug", "ma_urlaub"], ["urlaub ende januar eine woche", "ma_anliegen"], ["mach meinen urlaubsantrag rückgängig", "ma_antrag_weg"],
   ["bin positiv getestet corona", "ma_krank"], ["migräne heute geht nix", "ma_krank"], ["kind im krankenhaus komme nicht", "ma_nachricht"],
-  ["hab mich beim heben verletzt", "ma_unfall"], ["schein vom arzt hab ich fotografiert", "ma_schein"], ["montag früh kann ich erst um neun", "ma_nachricht"],
+  ["hab mich beim heben verletzt", "112"], ["schein vom arzt hab ich fotografiert", "ma_schein"], ["montag früh kann ich erst um neun", "ma_nachricht"],
   ["übernehm gern noch eine schicht diese woche", "ma_nachricht"], ["sonntag lieber nicht arbeiten", "ma_nachricht"], ["bestätigt für dienstag", "ma_ja"],
   ["dienstag abgelehnt bitte", "ma_nachricht"], ["eva will mit mir tauschen ich sag ja", "ma_nachricht"], ["kann jemand für mich einspringen am 30.", "ma_nachricht"],
   ["finde keinen parkplatz komm gleich", "ma_nachricht"], ["zug steht auf der strecke halbe stunde", "ma_nachricht"], ["bin schon auf der baustelle", "ma_vorort"],
@@ -165,7 +165,7 @@ const SAETZE = [
   ["meine stunden vom 23. bitte ändern auf 6 bis 14", "ma_ist"], ["möchte silvester frei haben", "ma_urlaub"], ["kann den urlaub im juni nicht nehmen", "ma_nachricht"],
   ["bin wieder zuhause vom krankenhaus", "ma_nachricht"], ["komm am donnerstag nur bis mittag", "ma_nachricht"], ["mich nicht einplanen am 6. januar", "ma_nachricht"],
   ["eva fährt mich", "ma_nachricht"], ["hab kein auto ab montag", "ma_nachricht"], ["fahrgemeinschaft ohne mich diese woche", "ma_fahrt_problem"],
-  ["sitze im zug bin in 15 minuten da", "ma_nachricht"], ["hier brennt eine böschung", "ma_problem"], ["jemand läuft auf den schienen", "ma_problem"],
+  ["sitze im zug bin in 15 minuten da", "ma_nachricht"], ["hier brennt eine böschung", "112"], ["jemand läuft auf den schienen", "ma_problem"],
   ["mir wurde schwindlig", "ma_krank"], ["helm passt nicht", "ma_anliegen"], ["brauche gehörschutz", "ma_anliegen"],
   ["wir brauchen mehr licht", "ma_nachricht"], ["habe für 70 euro getankt karte ging nicht", "ma_nachricht"], ["kann ich 200 euro bekommen vorab", "ma_vorschuss"],
   ["lohnzettel dezember fehlt", "ma_anliegen"], ["falsche steuerklasse auf der abrechnung", "ma_anliegen"], ["licht vorne am bus kaputt", "ma_panne"],
@@ -173,7 +173,7 @@ const SAETZE = [
   ["schreib dem team pause um 10", "ma_team_schreiben"], ["sag udo er hat seine jacke vergessen", "ma_kollege"], ["bautagebuch wetter sonnig 12 grad", "ma_buch"],
   ["kunde wünscht andere arbeitszeit", "ma_nachricht"],
 ];
-it("jeder Satz findet seine Karte", () => { expect(SAETZE.map(([s]) => [s, lauf(s, w).ziel]).filter((x, i) => x[1] !== `g:${SAETZE[i][1]}`)).toEqual([]); }, 60000);
+it("jeder Satz findet seine Karte", () => { expect(SAETZE.map(([s]) => [s, lauf(s, w).ziel]).filter((x, i) => x[1] !== (SAETZE[i][1] === "112" ? "unterwegs" : `g:${SAETZE[i][1]}`)   /* 112 zuerst, dann der Knopf « Unfall melden » (notfall1225.js) */)).toEqual([]); }, 60000);
 it("der gesagte Tag bleibt, auch in den zwei Knöpfen", () => { const r = JSON.stringify(lauf("Ich kann am Montag nicht kommen", w)); expect(r).toContain("du kommst am Montag nicht"); expect(r).not.toContain("heute nicht"); });
 it("ein anderer kommt später : nie « ich komme später » ; wer etwas erzählt, hört nie « Dann melde ich nichts »", () => { for (const s of ["sakra kommt eine stunde später", "udo kommt später", "der bagger kommt zu spät"]) expect(lauf(s, w).ziel, s).toBe("g:ma_nachricht"); for (const s of ["mein kind ist krank ich muss zuhause bleiben", "kollege hat keinen helm auf", "haben heute 200 meter kabel gezogen", "stunden von letzter woche fehlen auf der abrechnung"]) expect(JSON.stringify(lauf(s, w)), s).not.toContain("Dann melde ich nichts"); });
 it("früher gehen, später anfangen : das Büro entscheidet, und Wily fragt es auf Wunsch", () => { expect(lauf("kann ich morgen später anfangen", w).text).toContain("Das entscheidet das Büro"); });

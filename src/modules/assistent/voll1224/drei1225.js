@@ -93,7 +93,7 @@ async function tauschen({ a, b, von: wer, ...p }) {
 }
 const adresse = async ({ ort, alt, neu, profil }) => {
   const { darfBaustellenAdresseBearbeiten } = await import("../../stammdaten/baustellenAdressen.js"); const r = await stammAendern(profil, () => darfBaustellenAdresseBearbeiten(profil), (sd) => (baustellenAdresse(sd.baustellenAdr, ort) !== txt(alt) ? nein("geaendert", GEAENDERT) : mitBaustellenAdresse(sd, ort, neu))); if (!r.ok) return r;
-  let hinweis = null; try { const { distanzRepository } = await import("../../einsatzsteuerung/repository.js"); if (alt) { const n = await distanzRepository.adresseGeaendert({ alt, neu }, null); if (n) hinweis = `${n} Strecken werden neu gemessen, weil die Adresse neu ist.`; } } catch { /* die Strecken messen sich beim nächsten Blick */ } const { logEreignis } = await import("../../../lib/verlauf.js"); await logEreignis({ domaene: "stammdaten", aktion: "baustellen_adresse", ref: ort, vorher: alt || null, nachher: neu || null }).catch(() => {}); return { ok: true, hinweis };
+  let hinweis = null; try { const { distanzRepository } = await import("../../einsatzsteuerung/repository.js"); if (alt) { const n = await distanzRepository.adresseGeaendert({ alt, neu }, null); if (n) hinweis = `${n} Strecken werden neu gemessen, weil die Adresse neu ist.`; } } catch { /* die Strecken messen sich beim nächsten Blick */ } const { logEreignis } = await import("../../../lib/verlauf.js"); await logEreignis({ domaene: "stammdaten", aktion: "baustellen_adresse_geaendert", ref: ort, vorher: alt || null, nachher: neu || null }).catch(() => {}); return { ok: true, hinweis };
 };
 export const drei1225Tueren = () => ({
   lnFreigabeWeg1225: async ({ posten: p, grund, profil, schreibRechte, von: wer } = {}) => {
