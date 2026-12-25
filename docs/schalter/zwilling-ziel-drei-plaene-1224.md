@@ -69,3 +69,5 @@ Un service qui tombe pendant le « Ja » (25.12., `wartet1225.js`, sonde `script
 Un lit ou un trajet refusé pendant le « Ja » (25.12.) : la page nomme l'étape et offre deux boutons, « Noch einmal versuchen » et « Ohne Unterkunft eintragen » (ou « Ohne Fahrten eintragen »). Rien n'est inscrit à moitié sans que ce soit dit.
 
 Le but en une phrase (25.12.) : sans semaine dite, si celle-ci n'a plus rien à planifier, la page et Wily prennent la suivante et le disent (« Annahme: KW 53 …, denn in dieser Woche ist es dafür schon zu spät »). Une semaine pas encore en mémoire : Wily la lit lui-même, comme la page.
+
+L'Anfahrt en argent (25.12.) : sous les kilomètres, « etwa 595 € Sprit hin und zurück, wenn jeder selbst fährt », avec la règle du Kraftstoff (`betragVorschlag`), Verbrauch et Preis des Stammdaten. Seulement avec le droit de voir les montants, sinon le montant n'est pas dans le résultat. Verbrauch ou Preis absent : nommé. La durée du trajet n'est enregistrée nulle part : la page le dit, rien n'est estimé.
