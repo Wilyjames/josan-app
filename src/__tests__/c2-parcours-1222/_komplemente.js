@@ -1246,6 +1246,11 @@ const ZUG25_APP = Object.freeze([
 ]);
 /** WILY-1224 (ordre du Chef, 24.12.) : l'assistant s'appelle Wily. LISTE FERMÉE des mots changés, par fichier (AssistentFrage.jsx : ses mots sont dans la liste générée de smart-assistent-1223) ; toute autre ligne reste rouge. */
 export const WILY_1224 = Object.freeze({ "src/legacy/App.jsx": Object.freeze([
+  // ZWILLING-SMART-2 (25.12, lot 45) : « Ablehnen » und « Zurücknehmen » sagen, wer im Plan bleibt
+  Object.freeze(["import { ohneGrundOk } from \"../modules/antraege/ohneGrund.js\"; import { satzVorAblehnen, satzVorZurueck } from \"../modules/zwillingFolgen/bleibtImPlan1225.js\";", "import { ohneGrundOk } from \"../modules/antraege/ohneGrund.js\";"]),
+  Object.freeze(["      details:satzVorAblehnen(a,data&&data.weeks)||undefined,eingabe:{label:tt(ohneGrundOk(a.typ)?\"Grund\":\"Grund der Ablehnung (geht an den Antragsteller)\"),", "      eingabe:{label:tt(ohneGrundOk(a.typ)?\"Grund\":\"Grund der Ablehnung (geht an den Antragsteller)\"),"]),
+  Object.freeze(["                      details:[satzVorZurueck(a,data&&data.weeks),tt(stornoDetails(a))].filter(Boolean).join(\"\\n\"),", "                      details:tt(stornoDetails(a)),"]),
+  Object.freeze(["details:st===\"genehmigt\"?[satzVorZurueck(a,data&&data.weeks),tt(stornoDetails(a))].filter(Boolean).join(\"\\n\"):undefined,gefahr:false,okLabel:tt(\"Ja, wieder öffnen\")", "details:st===\"genehmigt\"?tt(stornoDetails(a)):undefined,gefahr:false,okLabel:tt(\"Ja, wieder öffnen\")"]),
   Object.freeze(["`${r.faelle.length===1?\"1 Schicht steht\":`${r.faelle.length} Schichten stehen`} wieder auf „noch unsicher“: Jemand ist abwesend. Die Einsatzleitung weiß Bescheid.`,\"warn\"", "`${r.faelle.length} bestätigte Zuweisung(en) wegen Abwesenheit auf „noch unsicher“ gesetzt — Einsatzleitung benachrichtigt.`,\"err\""]),   // ZWILLING-SMART-2 (25.12, MA-TELEFON et COORD) : kein Rot, « Schichten » statt « Zuweisung(en) »
   Object.freeze(['["assistent","Wily",I.chat]', '["assistent","Josan-Assistent",I.chat]']),
   Object.freeze(['titel={tt("Wily denkt mit")} zahl={josanBeifahrer&&', 'titel={tt("Josan denkt mit")} zahl={josanBeifahrer&&']),
