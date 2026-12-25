@@ -100,8 +100,8 @@ describe("s14 · le tampon d'inactivité échu se juge à la porte", () => {
 
   it("⑤ la porte d'entrée passe les DEUX lectures du démarrage par ce verdict", () => {
     const q = readFileSync(new URL("../../AuthGate.jsx", import.meta.url), "utf8");
-    expect(q).toContain("supabase.auth.getSession().then(startTor.current.durch).then(({ data }) => {");
-    expect(q).toMatch(/onAuthStateChange\(\(event, s\) => \{\n\s+setZustand\(zustandBeiNeuerSitzung\); s = startTor\.current\.pruefen\(s\);[^\n]*\n\s+setSession\(s\);/);
+    expect(q).toContain("sitzungLesen(supabase.auth).then(startTor.current.durch).then(({ data }) => {");
+    expect(q).toMatch(/onAuthStateChange\(\(event, s\) => \{\n\s+setZustand\(zustandBeiNeuerSitzung\); s = startTor\.current\.pruefen\(s \|\| \(event === "INITIAL_SESSION" \? sitzungVomGeraet\(supabase\.auth\) : null\)\);[^\n]*\n\s+setSession\(s\);/);
     expect(q).toContain('abmeldeGrundSetzen("inaktiv"); try { await startSchluss.current(); }');   // sortie « inaktiv » : le push reste au téléphone (G30)
     expect(q).toContain("useEffect(() => { startSchluss.current = signOut; });");
   });

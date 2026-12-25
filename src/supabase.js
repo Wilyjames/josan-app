@@ -4,7 +4,7 @@ import { createClient } from "@supabase/supabase-js"; import { LIVE_SPUR, liveSp
 import { umgebungVonHost } from "./lib/umgebung.js"; import { HOSTS_PRODUKTION } from "./lib/umgebung.js"; import { nullZeilenIstRefus, nurLesenRefus } from "./lib/nullZeilenRefus.js"; // T6-S (23.10) : module-feuille, sans import
 // n°342 — le statut du canal temps réel, lu au lieu d'être jeté. Module-feuille
 // sans aucun import : rien à craindre de l'ordre d'évaluation des chunks (n°98).
-import { kanalStatusLeser, kanalAbsichtlichSchliessen, kanalZustand } from "./lib/kanalstatus.js"; import { frischeFetch as frischeKern, frischEreignis, istLeseRpc } from "./lib/frische.js"; import { antwortSpurFetch } from "./lib/antwortSpur.js"; /* 24.12 : la trace des écritures sans réponse enveloppe la fraîcheur */ function frischeFetch(f) { return antwortSpurFetch(frischeKern(f)); } import { teilenFetch } from "./lib/startTeilen1223.js";   // LOT FRAÎCHEUR 11.11 (lesen:frische_15s, AUS)
+import { kanalStatusLeser, kanalAbsichtlichSchliessen, kanalZustand } from "./lib/kanalstatus.js"; import { frischeFetch as frischeKern, frischEreignis, istLeseRpc } from "./lib/frische.js"; import { antwortSpurFetch } from "./lib/antwortSpur.js"; /* 24.12 : la trace des écritures sans réponse enveloppe la fraîcheur */ function frischeFetch(f) { return antwortSpurFetch(frischeKern(f)); } import { startFristFetch } from "./lib/startFrist1225.js"; import { sitzungLesen, sitzungVomGeraet } from "./lib/sitzungGeraet1225.js"; import { teilenFetch } from "./lib/startTeilen1223.js";   // LOT FRAÎCHEUR 11.11 (lesen:frische_15s, AUS)
 // S70 (05.09) — le geste que `signOut()` refuse de faire précisément quand on
 // en a besoin. Module-feuille sans aucun import, lui aussi (n°98).
 import { sitzungsSchluessel, sitzungMagazinLeeren, sitzungsSpeicher } from "./lib/sitzungsmagazin.js"; import { sitzungErneuernFetch, sitzungHaengtAn } from "./lib/sitzungErneuern.js"; import { bilanzUnsicher } from "./lib/chatBilanzUnsicher.js"; import { vieleNurNeues, leihenBauen, leiheNachholen } from "./lib/nurNeues1224.js"; import { tabellenSchluessel, ueberTabellenLesen, tuerKontoSetzen, tuerGelesen, tuerNehmen } from "./data/kvTabellenLesen.js"; let leseModus = null; const parTuer = (k) => tabellenSchluessel([k], leseModus).length > 0; tuerKontoSetzen(() => aktuellesKonto);   /* R3.4 P5a : le tampon de la porte suit le compte connecté */ import("./data/backendFlag.js").then((m) => { leseModus = m.modusFuer; }).catch((e) => console.warn("[w4-lesen] backendFlag nicht ladbar — alles bleibt beim KV", e)); const tuerKeys = (l) => tabellenSchluessel(l, leseModus);   // 27.10.2026 W4 Lese-Umstellung : les clés miroitées se relisent par leurs tables (read_from["kvs:<d>"]) ; backendFlag par import dynamique (n°98) ; ligne neutre : supabase.js est cité par numéro de ligne (LAUF 4)
@@ -65,7 +65,7 @@ export const supabase = createClient(welt.url, welt.key, { global: { fetch: fehl
 // base, et sans ce marqueur rien ne disait à quel monde elle parlerait.
 // Rien de secret : la clé n'y est pas, seule l'adresse, déjà publique.
 if (typeof window !== "undefined")
-  window.__JOSAN_WELT__ = Object.freeze({ umgebung: UMGEBUNG, projekt: welt.url });
+  window.__JOSAN_WELT__ = Object.freeze({ umgebung: UMGEBUNG, projekt: welt.url }); try { if (supabase.rest && typeof supabase.rest.fetch === "function") supabase.rest.fetch = startFristFetch(supabase.rest.fetch); } catch { /* double de banc */ }   // 25.12 : réseau très lent au départ, l'app s'ouvre avec ses copies ; tout dehors, l'attente d'une session à renouveler compte aussi
 
 // ============================================================
 //  COLLISIONS ENTRE NAVIGATEURS — compare-and-swap sur la table unique.
@@ -138,9 +138,9 @@ let kontoGemeldet = false;
 try {
   supabase.auth.onAuthStateChange((_ereignis, s) => {
     kontoGemeldet = true;
-    aktuellesKonto = (s && s.user && s.user.id) || null;
+    if (!s && _ereignis === "INITIAL_SESSION") s = sitzungVomGeraet(supabase.auth); aktuellesKonto = (s && s.user && s.user.id) || null;   // 25.12 : réseau muet, la session enregistrée dit toujours qui écrit
   });
-  supabase.auth.getSession()
+  sitzungLesen(supabase.auth)
     .then(({ data }) => {
       if (kontoGemeldet) return;
       aktuellesKonto = (data && data.session && data.session.user && data.session.user.id) || null;
@@ -204,7 +204,7 @@ const eigenGelesen = gemerkteTeile(eigenGedaechtnis());   // 23.12 : die Namen d
 // de compte sans événement (onAuthStateChange muet) ne doit pas hériter des parts
 // du compte d'avant. Sans session lisible : null, donc pas de raccourci.
 async function sitzungsKonto() {
-  try { const { data } = await supabase.auth.getSession(); return (data && data.session && data.session.user && data.session.user.id) || null; }
+  try { const { data } = await sitzungLesen(supabase.auth, 800); return (data && data.session && data.session.user && data.session.user.id) || null; }
   catch { return null; }
 }
 async function eigenTeil(key, sig, vor) {   // M3.perf-double (12.11.2026) : `vor` = la part déjà lue AVEC la ligne (lib/eigenVorab.js) — mêmes contrôles, mêmes marques
