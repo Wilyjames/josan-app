@@ -11,11 +11,11 @@ import { fehlerKlartext } from "../../lib/fehlerKlartext.js";
 import { verlaufAkteur } from "../../lib/akteurKarte.js";
 import { namenAus, fahrzeugeAus, heuteBerlin } from "../einsatzsteuerung/besterPlan/sicht.js";
 import { merkLesen } from "./merken.js";
-import { panneAusAbwesenheit, panneAusFahrzeug, panneAusHaus, gemerktFuer, sofortSicht, sofortGeste, bettAufgabe, mitWeg } from "./sofort.js";
+import { panneAusAbwesenheit, panneAusFahrzeug, panneAusHaus, gemerktFuer, sofortSicht, sofortGeste, bettAufgabe, mitWeg, direktWeg } from "./sofort.js";
 import { eiltEinsetzen, eiltZuruecknehmen } from "./eiltTun.js";
 import { eiltGetanMelden } from "./eilt.js";
 import { haeuserAus } from "./sicht.js";
-import { nachtTeilenAn } from "./schalter.js";
+import { nachtTeilenAn, andereAn } from "./schalter.js";
 
 const CSS = `.zes{position:fixed;z-index:60;right:24px;bottom:24px;width:min(30rem,calc(100vw - 32px));max-height:min(70vh,36rem);overflow-y:auto;padding:16px;border:1px solid var(--linie-weich);border-radius:14px;background:var(--flaeche);color:var(--tinte);box-shadow:var(--sh)}
 .zes-kopf{display:flex;align-items:flex-start;gap:10px;min-width:0}
@@ -63,17 +63,17 @@ export function SofortBild({ sicht, onNehmen, onSpaeter, onUnterkunft = null, on
       {eilt ? <p className="zes-an" role="status" data-anker="zwilling.ersatzplan-eilt">{tt(eilt)}</p> : null}
       {fehler ? <p className="zes-fehler" role="alert">{tt(fehler)}</p> : null}
       {abgesagt && !ankuendigung ? <p className="zes-an" role="status" data-anker="zwilling.ersatzplan-abgesagt">{tt("Nicht eingesetzt. Wily setzt hier niemanden ein.")}</p> : null}
-      {getan ? <p className="zes-an" role="status" data-anker="zwilling.ersatzplan-getan">{getan.erg.length ? <><b>{getan.name}</b> {tt("ist eingesetzt. Noch weiß es niemand: Bitte im Wochenplan „Plan senden“.")}</> : tt("Zurückgenommen. Der Wochenplan ist wieder wie vorher.")}</p> : null}
+      {getan && !getan.laeuft ? <p className="zes-an" role="status" data-anker="zwilling.ersatzplan-getan">{getan.erg.length ? <><b>{getan.name}</b> {tt("ist eingesetzt. Noch weiß es niemand: Bitte im Wochenplan „Plan senden“.")}</> : tt("Zurückgenommen. Der Wochenplan ist wieder wie vorher.")}</p> : null}
       <div className="zes-tun">
         {fertig ? <button type="button" className="btn-ghost" data-geste="ersatzplan-andere-zurueck" onClick={onGetanZurueck}>{tt("Rückgängig")}</button> : null}
         {sicht.betten && onUnterkunft ? <button type="button" className="btn-prim" data-geste="ersatzplan-unterkunft" onClick={onUnterkunft}>{tt("Unterkunft öffnen")}</button> : null}
         {sicht.betten && onAufgabe && (!aufgabe || aufgabe === "laeuft") ? <button type="button" className="btn-ghost" data-geste="ersatzplan-aufgabe" disabled={aufgabe === "laeuft"} onClick={onAufgabe}>{tt("Aufgabe an Unterkunft")}</button> : null}
         {ankuendigung && onAbsagen ? <button type="button" className="btn-ghost" data-geste="ersatzplan-absagen" onClick={onAbsagen}>{tt("Nicht einsetzen")}</button> : null}
-        {sicht.kannNehmen && !ankuendigung && !fertig ? <button type="button" className="btn-prim" data-geste="ersatzplan-uebernehmen" onClick={onNehmen}>{tt("Übernehmen")}</button> : null}
+        {sicht.kannNehmen && !ankuendigung && !fertig ? <button type="button" className="btn-prim" data-geste="ersatzplan-uebernehmen" disabled={!!(getan && getan.laeuft)} onClick={sicht.direkt && onAndere ? () => onAndere(sicht.direkt) : onNehmen}>{sicht.direkt && onAndere ? `${sicht.direkt.name} ${tt("einsetzen")}` : tt("Übernehmen")}</button> : null}
         <button type="button" className="btn-ghost" data-geste="ersatzplan-spaeter" onClick={onSpaeter}>{tt(sicht.kannNehmen && !ankuendigung && !fertig ? "Später" : "Schließen")}</button>
       </div>
-      {onAndere && !fertig && (sicht.andere || []).length ? <div className="zes-oder" data-anker="zwilling.ersatzplan-andere"><span>{tt(sicht.andere[0].art === "person" ? "Oder jemand anderes" : "Oder ein anderes Fahrzeug")}</span>
-        {sicht.andere.map((o) => <button key={o.nr} type="button" className="btn-ghost" data-geste="ersatzplan-andere" disabled={!!(getan && getan.laeuft)} onClick={() => onAndere(o)}>{`${o.name} ${tt(o.art === "person" ? "einsetzen" : "nehmen")}`}</button>)}</div> : null}
+      {onAndere && !fertig && (sicht.andere || []).length ? <div className="zes-oder" data-anker="zwilling.ersatzplan-andere"><span>{tt(sicht.andere[0].art === "person" ? "Oder jemand anderes einsetzen" : "Oder ein anderes Fahrzeug nehmen")}</span>
+        {sicht.andere.map((o) => <button key={o.nr} type="button" className="btn-ghost" data-geste="ersatzplan-andere" disabled={!!(getan && getan.laeuft)} aria-label={`${o.name} ${tt(o.art === "person" ? "einsetzen" : "nehmen")}`} onClick={() => onAndere(o)}>{o.name}</button>)}</div> : null}
     </section>
   </>);
 }
@@ -98,10 +98,11 @@ export function Sofort({ quelle, onZu, pruefen = null, uebergeben = null, jetzt 
         const sicht = sofortSicht(pr, { gemerkt, name: namenAus(stand), fahrzeug: fahrzeugeAus(stand), haus: haeuserAus(stand), abwesenheitDa: !!q.antrag || !!q.panne });
         if (!lebt) return;
         if (!sicht) { onZu(); return; }
-        setLage({ pr, sicht, stand });
         // lot 6 : au niveau 4 réglé par le Chef, le remplaçant est annoncé (clé zwilling:ersatz_stufe_1224 ; éteinte : rien n'est chargé)
-        const ST = stufe || (await import("./sofortStufe.js"));
-        if (sicht.kannNehmen && ST.ersatzStufeAn()) { const an = await ST.ersatzAnkuendigen(sicht.pr.plan, { weeks: stand && stand.weeks, jetzt: ms });
+        const ST = stufe || (await import("./sofortStufe.js")), selbst = ST.ersatzStufeAn();   // inscrire d'ici demande le plan prêté par la coque : la même clé
+        if (!lebt) return;
+        setLage({ pr, stand, sicht: { ...sicht, ...(sicht.kannNehmen && selbst && andereAn() ? { direkt: direktWeg(sicht.pr.plan, { name: namenAus(stand) }) } : {}), ...(selbst || !sicht.andere ? {} : { andere: sicht.andere.filter((o) => o.art !== "person") }) } });
+        if (sicht.kannNehmen && selbst) { const an = await ST.ersatzAnkuendigen(sicht.pr.plan, { weeks: stand && stand.weeks, jetzt: ms });
           if (an.eilt && an.eilt.length) { if (lebt) setEilt(ST.eiltSatz(an.eilt, ms)); ST.ersatzEiltMelden(an.eilt, { jetzt: ms }).catch((e) => console.warn("[ersatz] Glocke nicht gesendet", e)); }   // lot 6c : trop tard pour agir seul
           if (lebt && an.angekuendigt.length) setAn({ liste: an.angekuendigt, satz: ST.ankuendigungSatz(an.angekuendigt, ms) }); }
       } catch (f) { console.warn("[nacht-probe] Ersatzplan nicht gerechnet", f); if (lebt) onZu(); }
@@ -129,7 +130,7 @@ export function Sofort({ quelle, onZu, pruefen = null, uebergeben = null, jetzt 
       if (o.art !== "person") { const w = mitWeg(pr, o.nr, { name: namenAus(stand), fahrzeug: fahrzeugeAus(stand) }), g = w && sofortGeste(w.pr, { ...lage.sicht, pr: w.pr, karte: w.karte }, { ruf: `ersatzplan-${Date.now()}` });
         if (g && await (uebergeben || (await import("../zwillingNeu/entscheidung/anschluss.js")).uebergeben)(g)) onZu(); else setFehler("Übernehmen ist hier gerade nicht möglich. Der Plan bleibt, wie er ist."); return; }
       setGetan({ name: o.name, erg: [], laeuft: true });
-      const ST = stufe || (await import("./sofortStufe.js")), weg = pr.plan.andere.find((x) => x.nr === o.nr), eilt = ST.ersatzAuftraege({ ...pr.plan, option: weg }, stand && stand.weeks);
+      const ST = stufe || (await import("./sofortStufe.js")), weg = o.nr === 0 ? pr.plan.option : pr.plan.andere.find((x) => x.nr === o.nr), eilt = ST.ersatzAuftraege({ ...pr.plan, option: weg }, stand && stand.weeks);
       if (an) { if (!(await ST.ersatzAbsagen(an.liste))) { setGetan(null); setFehler("Der Einspruch ist nicht bestätigt. Bitte in der Zwilling-Steuerung prüfen."); return; } setAn(null); }
       const r = await eiltEinsetzen({ eilt }); setGetan(r.erg.length ? { name: o.name, erg: r.erg } : null); setFehler(r.fehler); if (r.erg.length) { setEilt(""); eiltGetanMelden(); }
     } catch (e) { setGetan(null); setFehler(fehlerKlartext(e)); }
@@ -154,5 +155,5 @@ export function Sofort({ quelle, onZu, pruefen = null, uebergeben = null, jetzt 
       if (await f(geste)) onZu(); else setFehler("Übernehmen ist hier gerade nicht möglich. Der Plan bleibt, wie er ist.");
     } catch (e) { setFehler(fehlerKlartext(e)); }
   };
-  return <SofortBild sicht={lage.sicht} onNehmen={nehmen} onUnterkunft={zurUnterkunft} onAufgabe={aufgabeGeben} aufgabe={aufgabe} onSpaeter={onZu} fehler={fehler} ankuendigung={an ? an.satz : ""} eilt={eilt} abgesagt={abgesagt} onAbsagen={an ? absagen : null} onAndere={andere} getan={getan && !getan.laeuft ? getan : null} onGetanZurueck={getanZurueck} ort={ort} />;
+  return <SofortBild sicht={lage.sicht} onNehmen={nehmen} onUnterkunft={zurUnterkunft} onAufgabe={aufgabeGeben} aufgabe={aufgabe} onSpaeter={onZu} fehler={fehler} ankuendigung={an ? an.satz : ""} eilt={eilt} abgesagt={abgesagt} onAbsagen={an ? absagen : null} onAndere={andere} getan={getan} onGetanZurueck={getanZurueck} ort={ort} />;
 }
