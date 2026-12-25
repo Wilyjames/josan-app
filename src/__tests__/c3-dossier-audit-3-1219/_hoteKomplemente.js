@@ -26,7 +26,12 @@ export const A5_KOMM = Object.freeze([
   Object.freeze(['const { wartet: wartetListe, von: wartetVon, sicht: zeilenSicht } = useOhneAntwort({ msgs, themen, weeks: data && data.weeks, jetzt, alle: zeilenAlle, zeilen, filter }); /* A5 (23.12, clé komm:ohne_antwort_1223) */ ', '']),
   Object.freeze([', ...(wartetVon(z.id) ? { height: "auto", paddingBlock: "var(--sp-2)" } : null) }}', ' }}']),
   Object.freeze(['{wartetVon(z.id) && <span className="km-wartet-z" data-anker="team.zeile.wartet">{tt(wartetVon(z.id).satz)}</span>}', '']),
-  Object.freeze(['{!q && wartetListe && <OhneAntwort liste={wartetListe} an={filter === "wartet"} onWahl={setFilter} />}', '']),
+  Object.freeze(['{!q && wartetListe && <OhneAntwort liste={wartetListe} an={filter === "wartet" || filter === "ungelesen"} onWahl={setFilter} />}', '']),   // 7dd073b661b (25.12.) : « Alle Chats zeigen » auch, wenn die Liste schon nur Ungelesene zeigt
+  // c3bd1f5c608 (25.12., Chef 09.11.) : nach dem Einschalten kommt sofort eine Testnachricht
+  Object.freeze([", pushProbeSenden } from", " } from"]),
+  Object.freeze([" — eine Testnachricht kommt gleich.", ""]),
+  Object.freeze([" pushProbeSenden({ titel: \"Josan\", text: tt(\"Benachrichtigungen sind aktiv ✓\") }).catch(() => {});", ""]),
+  Object.freeze(["   // Chef, 09.11. : la preuve tout de suite ; perdue au passage de TeamPushHinweis à ce bandeau (08.11., remise le 25.12.)", ""]),
   Object.freeze(['{zeilenSicht.map((z, i) => [(i === 0 || zeilenSicht[i - 1].seite !== z.seite)', '{zeilen.map((z, i) => [(i === 0 || zeilen[i - 1].seite !== z.seite)']),
   Object.freeze(['{!zeilenSicht.length && <div className="empty-l">{tt(q', '{!zeilen.length && <div className="empty-l">{tt(q']),
   Object.freeze([' maNachrichtWeg(msgs.filter((m, i) => m && n[i] !== m)); /* A5 */', '']),

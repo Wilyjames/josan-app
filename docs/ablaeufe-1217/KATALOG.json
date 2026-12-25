@@ -23494,19 +23494,19 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Erstes Öffnen des Vorausblicks am Berliner Tag (Merker im Modul und localStorage).",
-    "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:38"
+    "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:46"
    },
    "schritte": [
     {
      "geste": "n3.prognoseIstMerken",
      "profil": "chefin",
      "ecran": "src/modules/zwillingRegler/q2rest/PrognoseIstKarte.jsx:90",
-     "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:45"
+     "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:54"
     }
    ],
    "endSignal": {
     "was": "Tabelle Prognose gegen Ist",
-    "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:65"
+    "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:63"
    },
    "weiter": [],
    "suite_hors": [],
