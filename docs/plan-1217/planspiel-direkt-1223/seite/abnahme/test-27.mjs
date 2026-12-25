@@ -30,12 +30,12 @@ await probe('test-27', null, async T => {
   const A0 = await T.js(() => ({ n: document.querySelectorAll('#motoren button').length, namen: [...document.querySelectorAll('#motoren .mvn')].every(e => e.innerText.trim()) }));
   T.pruefe('A1 Neun Schilder stehen beim Öffnen da, jedes mit Namen', A0.n === 9 && A0.namen);
   await fertig(T); const S1 = await schilder(T); console.log(S1.map(q => `   ${q.n}: ${/€/.test(q.t) ? '(Betrag)' : q.t} · ${q.s}`).join('\n'));
-  T.pruefe('A2 Jedes Schild trägt ein Ergebnis und einen Zustand', S1.every(q => q.t.length > 3 && /^(ruft dich|ruhig|rechnet|fehlt|geschlossen)$/.test(q.s)));
+  T.pruefe('A2 Jedes Schild trägt ein Ergebnis und einen Zustand', S1.every(q => q.t.length > 3 && /^(du bist dran|ruhig|rechnet|fehlt|geschlossen)$/.test(q.s)));
   const eng = await T.js(() => [...document.querySelectorAll('#motoren button, #motoren .mvn, #motoren .mvz, #motoren .mvt')].filter(e => getComputedStyle(e).clipPath === 'none' /* nur für die Stimme: nicht gemeint */ && (e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1)).length);
   T.pruefe('A3 Kein Text ist abgeschnitten', eng === 0, eng + ' Stellen');
   const stadt = await T.js(() => { const r = document.getElementById('stadt').getBoundingClientRect(), b = document.getElementById('motoren').getBoundingClientRect(); return { h: Math.min(innerHeight, r.bottom) - r.top, b: b.height, quer: document.documentElement.scrollWidth - innerWidth }; });
   T.pruefe('A4 Die Stadt bleibt sichtbar, die Seite wird nicht breiter', stadt.h >= (T.klein ? 380 : 560) && stadt.b <= 115 && stadt.quer <= 0, JSON.stringify(stadt));
-  /* jedes Schild an der Quelle: „ruft dich“ hat einen Grund, „fehlt“ sagt, was fehlt */
+  /* jedes Schild an der Quelle: „du bist dran“ hat einen Grund, „fehlt“ sagt, was fehlt */
   T.pruefe('A5 „fehlt“ nennt, was fehlt', S1.filter(q => q.s === 'fehlt').every(q => /fehl|nicht gelesen|nicht gerechnet/.test(q.t)));
   await T.bild('band');
   /* ---------- B und C ---------- */

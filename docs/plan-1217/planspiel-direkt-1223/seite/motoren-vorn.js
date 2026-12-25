@@ -4,7 +4,7 @@
    Jede Zahl kommt aus derselben Rechnung wie die Ansicht (zielSchritte, STUNDEN, KOMB, R.halt, VORAUSK, KOSTEN, GED, AUTO). Nichts wird hier selbst gerechnet.
    Das Band rechnet in den Pausen des Browsers, ein Schild nach dem anderen, und nur, wenn sich etwas geändert hat. Es gibt keine Schleife. */
 const MOTV = (() => {
-  const FARBE = { ruft: C.gelb, rechnet: C.lila, ruhig: C.mint, fehlt: C.soft, zu: C.soft }, WORT = { ruft: 'ruft dich', rechnet: 'rechnet', ruhig: 'ruhig', fehlt: 'fehlt', zu: 'geschlossen' };
+  const FARBE = { ruft: C.gelb, rechnet: C.lila, ruhig: C.mint, fehlt: C.soft, zu: C.soft }, WORT = { ruft: 'du bist dran', rechnet: 'rechnet', ruhig: 'ruhig', fehlt: 'fehlt', zu: 'geschlossen' };
   const da = (s, z, t, e = '') => ({ s, z, t, e }), RECH = t => da('rechnet', '', t || 'wird gerade gerechnet'), fehlt = t => ({ s: 'fehlt', z: '', t: BALD ? String(t).replace(/ nicht gelesen$/, ' werden gelesen') : t, e: '' }), DE = n => n.toLocaleString('de-DE');
   /* Was der Server diesem Profil nicht gibt, fehlt nicht: Es ist geschlossen und trägt das Schloss. Der Grund kommt mit den Daten (REST.ng, ZUSATZ.ged.ng). */
   const zuT = t => ({ s: 'zu', z: '', t, e: '' }), grundNg = k => ([...(REST.ng || []), ...((ZUSATZ.ged || {}).ng || [])].find(q => q[0] === k) || [])[1] || '', ngT = (k, was) => (/^nur für|nicht sichtbar|nicht freigegeben/.test(grundNg(k)) ? zuT(`${was} sind für dich nicht freigegeben.`) : fehlt(`${was} nicht gelesen`));
