@@ -6,7 +6,7 @@
 //  Pas lu n'est pas « rien » : c'est dit, et rien ne part. L'échelle d'autonomie reste devant : sous sa Stufe, Josan prépare seulement.
 //  Le plan : Josan passe la phrase au Planungsassistent (planenSmart), qui calcule, montre et demande le oui ; pas de second moteur ici.
 // ============================================================
-import { einmalLesen } from "./fehltKnopf1225.js"; import { gehoertIhm } from "./voll1224/gestenSperre1225.js"; import { ausNebensatz } from "./ausNebensatz1225.js"; import { ersatzFragen } from "./voll1224/planWorte.js";
+import { nurMitKonto } from "./voll1224/kontoDa1225.js"; import { einmalLesen } from "./fehltKnopf1225.js"; import { gehoertIhm } from "./voll1224/gestenSperre1225.js"; import { ausNebensatz } from "./ausNebensatz1225.js"; import { ersatzFragen } from "./voll1224/planWorte.js";
 import { dasMerken, dasBekannt } from "../../lib/assistent/dasBezug1224.js";
 import { kontoHandelnAn } from "./handelnKonto.js";
 import { personenImSatz, wocheFinden } from "./handelnEmpfaenger.js";
@@ -242,7 +242,7 @@ const GESTEN = Object.freeze([
   { id: "unterschrift", titel: "Unterschrift des Kunden anfordern", auftrag: "erinnern", ansichten: ["ln"], recht: ["ln", "ln_anforderung"], re: /^(?:bitte\s+)?(?:fordere|hol\S*|besorg\S*)\b.*\bunterschrift\b.*\b(?:kunde\S*|auftraggeber\S*)/iu, lesen: unterschriftLesen },
   { id: "ln", titel: "Leistungsnachweise anmahnen", auftrag: "erinnern", ansichten: ["ln"], recht: ["ln", "ln_anforderung"], re: /^(?:bitte\s+)?(?:fordere\b(?!.*unterschrift).*(?:\bfehlend|\boffen|\balle\b)|mahne\b).*(?:\bleistungsnachweis|\blns?\b)/iu, lesen: lnLesen },
   { id: "abteilung-erinnern", titel: "Abteilung erinnern", auftrag: "aufgabe-zuweisen", ansichten: ["todos"], re: ERINNERE_ABT, passt: (s) => { const m = ERINNERE_ABT.exec(s); return !!m && !!abteilungIm(m[1]); }, lesen: (o) => { const m = ERINNERE_ABT.exec(o.satz); return aufgabeLesen({ ...o, satz: `${m[1]}: Erinnerung: ${txt(m[2]).replace(/[.!]+$/u, "")}${/\bbis\s+\S/iu.test(m[2]) ? "" : `, bis ${anzeigeTag(berlinTagPlus(berlinTag(o.jetzt), 3))}`}` }); } },
-  { id: "aufgabe", titel: "Aufgabe zuweisen", auftrag: "aufgabe-zuweisen", ansichten: ["todos"], re: AUFGABE, passt: (s) => !/^(?:bitte\s+)?gib\S*\b[^:]*\bzurück\b|^(?:bitte\s+)?\S+\s+(?:mir|für\s+mich)\s+(?:bitte\s+)?(?:eine?\s+)?(?:neue\s+)?aufgabe\b|\baufgabe\s+zum\s+befund\b[^:]*$|\baus\s+dem\s+befund\b/iu.test(s), lesen: aufgabeLesen },
+  { id: "aufgabe", titel: "Aufgabe zuweisen", auftrag: "aufgabe-zuweisen", ansichten: ["todos"], re: AUFGABE, passt: (s) => !/^(?:bitte\s+)?gib\S*\b[^:]*\bzurück\b|^(?:bitte\s+)?\S+\s+(?:mir|für\s+mich)\s+(?:bitte\s+)?(?:eine?\s+)?(?:neue\s+)?aufgabe\b|\baufgabe\s+für\s+mich(?!\p{L})|\baufgabe\s+zum\s+befund\b[^:]*$|\baus\s+dem\s+befund\b/iu.test(s), lesen: aufgabeLesen },
   { id: "frist", titel: "Aufgabe verschieben", auftrag: "aufgabe-zuweisen", ansichten: ["todos"], re: /^(?:bitte\s+)?verschieb\S*\s+(?:die\s+|eine\s+)?aufgabe\b/iu, lesen: fristLesen },
   { id: "frist-das", titel: "Aufgabe verschieben", auftrag: "aufgabe-zuweisen", ansichten: ["todos"], re: FRIST_DAS, passt: () => !!dasBekannt(), lesen: (o) => { const m = FRIST_DAS.exec(o.satz), t = dasBekannt(); return m && t ? fristLesen({ ...o, satz: `Verschieb die Aufgabe ${t} auf ${m[1]}` }) : { halt: "Welche Aufgabe meinst du? Zum Beispiel: Verschieb die Aufgabe „Vertrag prüfen“ auf Freitag." }; } },   // Z0 24.12 (COORD) : « das » = die eine Aufgabe, die das Gespräch gerade genannt hat ; sonst greift diese Zeile nicht
   { id: "fragen", titel: "Andere Abteilung fragen", auftrag: "nachricht-senden", ansichten: null, re: /^(?:bitte\s+)?frage?\b.*\babteilung\b|^(?:bitte\s+)?frage?\s+(?:bitte\s+)?(?:die|den|das|bei|beim|im)\b/iu, passt: (s) => /\bandere\s+abteilung\b/iu.test(s) || !!nurAbteilung(s) || !!(fragTeile(s) && abteilungIm(fragTeile(s)[1])), lesen: fragenLesen },
@@ -279,6 +279,8 @@ function bueroFuerMa(satz) {
 const EMPFAENGER = new Set(["ist", "beleg", "ln", "rueckgabe"]);
 /** « … aus dem Plan. » se lit comme « … aus dem Plan » ; le point d'une date (« am 28.12. ») et la fin d'un texte après « : » restent. */
 const ohneSchlusspunkt = (s) => (/:\s/u.test(s) || /\d\.\s*$/u.test(s) ? s : s.replace(/[\s.!]+$/u, ""));
+/** « Kopier die KW 52 nach KW 53 » : der Plan kopiert um sieben Tage (`copyWeek`), und nie in eine Woche, die es schon gibt. Rend die KW, die schon da ist, sonst `null`. */
+function kopieZielDa(satz, w, welt) { const n = [...satz.matchAll(/\bkw\s*(\d{1,2})\b/giu)].map((m) => Number(m[1])), da = w && wocheFinden(welt, { kw: n.length > 1 ? n[1] : -1 }), i = (x) => Date.parse(String(x.monday)) / 864e5; return da && da !== w && Math.abs(i(da) - i(w) - 7) < 0.2 ? kwVon(da) : null; }
 /** Première passe, synchrone. `null` : une autre phrase, ou AUS. */
 export function bueroBefehl(roh, { welt = null, kontext = null, jetzt = new Date() } = {}) {
   if (!kontoHandelnAn() || !kontext || /^\s*⇢/u.test(String(roh || ""))) return null; if (!kontext.drole) { if (!welt || !welt.ma) return null; const m = maSatzAufDeutsch(roh), sm = datumZahlen(m || roh); return maBefehl(sm, { welt }, { STUFE, VERLAUF }) || bueroFuerMa(sm); }   // l'app du Mitarbeiter : ses gestes à lui, pour lui
@@ -292,9 +294,10 @@ export function bueroBefehl(roh, { welt = null, kontext = null, jetzt = new Date
       return planFremd(was, satz);
     }
     const kw = kwIm(satz) ?? (/\bwoche\s+(\d{1,2})\b/iu.exec(satz) || [])[1]; const w = kw == null ? wocheDesTags(satz, welt, jetzt) : wocheFinden(welt, { kw: Number(kw) }, jetzt);
+    const voll = was === "Woche kopieren" ? kopieZielDa(satz, w, welt) : null; if (voll) { const zu = `KW ${voll} gibt es im Wochenplan schon. Kopiert wird nur in eine Woche, die noch nicht angelegt ist, damit nichts überschrieben wird. Es wird nichts geändert.`; return { titel: was, fehlt: [], lesart: { roh: satz }, buero: { id: "kopie-da", satz, unklar: null, fremd: false, zu }, wartetAufJa: true, blockiert: true, pruefungen: [{ art: "buero", stand: "fehlt", text: zu }], entwurf: { art: "plan-satz", zeilen: [["Von", `KW ${kwVon(w)}`], ["Nach", `KW ${voll}, ist schon angelegt`]] }, auftrag: { id: "oeffnen", titel: was, stufe: STUFE.ZEIGEN, schritte: [{ porte: "", args: {}, text: was }], vorschau: [was, VERLAUF] } }; }   // 25.12. ZWILLING-SMART-4 : bisher sagte es der Plan erst nach dem « Ja »
     const ja = PLAN_MIT_JA.has(was), titel = ja ? "Im Plan ausführen" : "Im Plan vorbereiten";   // un geste : ton Ja ici suffit ; une question : le plan répond là-bas
     const t = ja ? "Im Plan ausführen, mit den Prüfungen des Plans. Braucht er noch eine Entscheidung, fragt er dort" : "Den Satz an den Planungsassistenten geben: dort steht die Vorschau, und dort sagst du Ja";
-    return { titel, fehlt: [], lesart: { roh: satz }, wartetAufJa: true, pruefungen: [], entwurf: { art: "plan-satz", zeilen: [["Was", was], ["Satz", satz], ...(w ? [["Woche", `KW ${kwVon(w)}`]] : [])] },
+    return { titel, fehlt: [], lesart: { roh: satz }, wartetAufJa: true, pruefungen: [], entwurf: { art: "plan-satz", zeilen: [["Was", was], ["Satz", satz], ...(orteImSatz(satz, welt).length ? [["Baustelle", orteImSatz(satz, welt).join(", ")]] : []), ...(was === "Tag kopieren" && (satz.match(/\d{2}\.\d{2}\.\d{4}/gu) || []).length > 1 ? [["Von", satz.match(/\d{2}\.\d{2}\.\d{4}/gu)[0]], ["Auf", satz.match(/\d{2}\.\d{2}\.\d{4}/gu).slice(1).join(", ")]] : []), ...(w ? [["Woche", `KW ${kwVon(w)}`]] : [])] },
       auftrag: { id: "oeffnen", titel, stufe: STUFE.ZEIGEN, schritte: [{ porte: BUERO_TUER.PLAN, args: { satz: planSatzFuer(satz, w), weekTag: w ? w.tag : null, ...(ja ? { ja: true } : {}) }, text: t }], vorschau: [t, VERLAUF] } };
   }
   const g = GESTEN.find((x) => x.re.test(satz) && (!x.passt || x.passt(satz, welt, kontext)) && gehoertIhm(x.id, satz)); if (!g) return null;
@@ -332,7 +335,7 @@ export async function bueroLesen(befehl, { welt = null, kontext = null, jetzt = 
   if (r.weiter) return { ...befehl, blockiert: true, entwurf, pruefungen, antwort: r.weiter };
   const schritte = r.schritte || (r.schritt ? [r.schritt] : []);
   if (r.halt || !schritte.length) return { ...befehl, blockiert: true, entwurf, pruefungen };
-  return { ...befehl, blockiert: false, entwurf, pruefungen, auftrag: { ...befehl.auftrag, schritte, vorschau: [...schritte.map((x) => x.text), VERLAUF] } };
+  return nurMitKonto({ ...befehl, blockiert: false, entwurf, pruefungen, auftrag: { ...befehl.auftrag, schritte, vorschau: [...schritte.map((x) => x.text), VERLAUF] } }, { welt, ...(lesen && lesen.konto ? { konto: lesen.konto } : {}) });   // 25.12. : wer kein Konto hat, liest nichts
 }
 const STANDARD_LESEN = Object.freeze({ ...LESEN_MEHR, ...LESEN_DRITTE, ...HAUS_LESEN, ...PROJEKT_LESEN, ...GELD_LESEN, ...MA_LESEN, ...RESSOURCEN_LESEN,
   ohneKonto: async (ids = []) => {   // d'abord la règle de l'envoi lui-même (20261223306000), pour qui a le droit d'envoyer ; sinon la lecture d'hier, avec le droit du plan

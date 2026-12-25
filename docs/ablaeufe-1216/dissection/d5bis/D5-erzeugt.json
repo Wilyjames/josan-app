@@ -3164,7 +3164,7 @@
    "ecran": "Planspiel › Einstellen",
    "ausloeser": "clic",
    "profil": "chefin",
-   "recht": "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:147",
+   "recht": "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:150",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -3172,10 +3172,10 @@
    "notiz": "Der Server urteilt ; die Seite liest den Wert vorher neu.",
    "aktiv": true,
    "wo": [
-    "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:83",
-    "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:90",
-    "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:93",
-    "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:94"
+    "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:85",
+    "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:92",
+    "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:95",
+    "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:96"
    ]
   },
   {

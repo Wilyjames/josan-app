@@ -1083,7 +1083,7 @@ export const BERICHT_SORTIERUNG = ["datum", "autor", "abteilung", "typ", "status
 const suchText = (b) => [b.titel, b.text, b.autor, b.abteilung,
   ...berichtAnlagen(b).map((a) => a.dateiName)].filter(Boolean).join(" ").toLowerCase();
 
-export function berichteEingang(berichte, { status = "", abteilung = "", periode = "",
+/** 25.12.2026 (Chef : « changer les dates ») : die Wochen und Monate, aus denen es Berichte gibt, das Neueste zuerst. `wert` : « woche:2026-W52 » | « monat:2026-12 ». PUR. */ export function berichtZeiten(berichte) { const von = (p) => [...new Set((berichte || []).map((b) => periodenKey(berichtPeriode(b).datum, p)).filter((k) => /^\d{4}-/.test(k || "")))].sort().reverse().map((k) => ({ wert: `${p}:${k}`, titel: periodenLabel(k, p) })); return { wochen: von("woche"), monate: von("monat") }; } const berichtInZeit = (b, zeit) => { const [p, k] = String(zeit).split(":"); return periodenKey(berichtPeriode(b).datum, p) === k; }; export function berichteEingang(berichte, { zeit = "", status = "", abteilung = "", periode = "",
   suche = "", sortierung = "datum", archiv = false, ...sicht } = {}) {
   const basis = sichtbareBerichte(berichte, sicht)
     .filter((b) => istArchiviert(b) === !!archiv);
@@ -1091,7 +1091,7 @@ export function berichteEingang(berichte, { status = "", abteilung = "", periode
   const gefiltert = basis.filter((b) => {
     if (status && berichtStatus(b) !== status) return false;
     if (abteilung && b.abteilung !== abteilung) return false;
-    if (periode && berichtPeriode(b).periode !== periode) return false;
+    if ((periode && berichtPeriode(b).periode !== periode) || (zeit && !berichtInZeit(b, zeit))) return false;
     if (q && !suchText(b).includes(q)) return false;
     return true;
   });

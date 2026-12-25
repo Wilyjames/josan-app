@@ -607,6 +607,8 @@
 {"schluessel":"quote","satz":null,"kopf":"Solche Anteile und Durchschnitte rechne ich hier nicht.","statt":"Einzelne Zahlen sage ich dir, zum Beispiel Umsatz, Stunden oder offene Nachträge."},
 {"schluessel":"leistungsverzeichnis","satz":null,"kopf":"Positionen eines Leistungsverzeichnisses lese und ändere ich hier nicht.","statt":"Geändert ist nichts. Welche Position knapp wird, sage ich dir."},
 {"schluessel":"letzteaenderung","satz":null,"kopf":"Die letzte Änderung nehme ich hier nicht allgemein zurück.","statt":"Sag mir, was zurück soll. Den letzten Eintrag im Plan kann ich vorbereiten."},
+{"schluessel":"vertragsstunden","satz":null,"kopf":"Ein Vollzeitvertrag hat 168 Stunden im Monat.","statt":"Teilzeit hat 80 oder 100, Werkstudent 80, Geringfügig 36 oder 40 Stunden im Monat. Steht bei einer Person etwas anderes, gilt das."},
+{"schluessel":"kundenlogo","satz":null,"kopf":"Ein Logo je Kunde führt die App nicht.","statt":"Was zu einem Kunden eingetragen ist, sage ich dir. Frag mich: „Welche Kunden haben wir?“"},
 {"schluessel":"papierunterschrift","satz":null,"kopf":"Eine Unterschrift auf Papier vermerke ich hier nicht.","statt":"Welche Leistungsnachweise noch auf die Unterschrift warten, sage ich dir."}
 ]
 }

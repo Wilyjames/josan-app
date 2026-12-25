@@ -54,6 +54,8 @@ describe("Sätze, die neben ihrem Schirm landeten", () => {
   });
   jede("master", [["Gibt es Fehler in der App?", "sys-f1", ""]]);
   jede("chefin", [["Welche Stammdaten fehlen bei einem Mitarbeiter?", "pers-f15", "fehlen Pflichtangaben in der Akte"]]);
+  jede("chefin", [["Wie viele Stunden hat ein Vollzeitvertrag?", "koo-f7", "168 Stunden im Monat"], ["Welches Kundenlogo fehlt?", "koo-f7", "Ein Logo je Kunde führt die App nicht"], ["Welche Aufträge habe ich verschickt?", "plan-f24", "Schicht"], ["Welche Aufträge sind schon verschickt?", "plan-f24", "Schicht"]]);
+  it("der Vertrag einer Person und verschickte Rechnungen bleiben bei ihrem Leser", () => { for (const t of ["Wie viele Stunden hat Max Muster im Vertrag?", "Wer hat einen Vollzeitvertrag?"]) expect(id(frag("chefin", t)), t).not.toBe("koo-f7"); expect(id(frag("chefin", "Welche Rechnungen sind verschickt?"))).not.toBe("plan-f24"); });
   it("höchstens planbare Stunden : was in den Stammdaten eingestellt ist", () => {
     const f = "Wie viele Stunden pro Woche darf jemand höchstens geplant werden?"; karte = {}; expect(id(frag("chefin", f))).toBe("plan-f48"); expect(text(frag("chefin", f))).toContain("Die Planung nach Vertrag ist aus");
     karte = { "planung:vertrag_kontingent_1119": "an", "planung:vertrag_kontingent_sperre_1119": "an", "planung:vertrag_kontingent_durchgehend_1120": "an", "planung:vertrag_kontingent_toleranz_1120": 10 };

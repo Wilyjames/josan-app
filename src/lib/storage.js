@@ -4,7 +4,7 @@
 // était une session morte. Le fait est désormais LU. La règle de
 // reconnaissance vit à côté, sans import, pour rester relisible.
 import { outboxIdbAn, outboxSchreiben, outboxDepot, outboxStarten, outboxBereit } from "./outboxIdb.js"; import { rohLeseBuendel } from "./rohLesung.js"; import { platzAn, kopieAblegen, grossLesen, grossFehlt, grossHolen, grossVergessen, platzRaeumen } from "./platzAufGeraet1225.js"; import { wachFrist } from "./wachUhr.js";   // AUD-X-003 (04.11.2026)
-import { elementKennung, elementSchluessel, idsEntkollidieren } from "./elementSid.js"; import { istSitzungTot, sitzungTotMelden, sitzungWiederDa } from "./sitzung-tot.js"; import { istSchrumpfRefus, schrumpfRefusMelden, SCHRUMPF_SCHLUESSEL, listenFormen, entfernenNehmen } from "./schrumpfRefus.js";   // EXT-19 (3.5.2) : sans import retour
+import { elementKennung, elementSchluessel, idsEntkollidieren } from "./elementSid.js"; import { istSitzungTot, sitzungTotMelden, sitzungWiederDa } from "./sitzung-tot.js"; import { istSchrumpfRefus, schrumpfRefusMelden, SCHRUMPF_SCHLUESSEL, listenFormen, entfernenNehmen } from "./schrumpfRefus.js"; import { pontFrueh } from "./vernetzung/pontHoerer.js";   // EXT-19 (3.5.2) : sans import retour
 
 // 02.09.2026, agents — UN REFUS QUE LE TEMPS NE GUÉRIRA PAS. Le serveur a
 // répondu, il a compris, et il a dit NON : RLS qui refuse l'écriture à ce rôle
@@ -1801,7 +1801,7 @@ export function seriellesRepository(key,repo,{nurLesen=[],wache=null,verweigert=
       return wert.apply(repo,a);
     },versuche);
   }
-  return raus;
+  return pontFrueh(raus);   // K7 25.12 : un geste fait avant le pont des Abläufe attend dans sa file
 }
 // ---------- Bascule tables (24.07) : Doppelschreiben par défaut ----------
 // En mode ÉQUIPE, les repositories font AUSSI leur miroir tables (best-effort,
