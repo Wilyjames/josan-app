@@ -191,3 +191,17 @@ Voix de synthèse, pas un vrai micro. Lots : 8650d0307b9 (ordres longs), 0bf99e8
 | Bin ich morgen Sicherungsposten oder arbeite ich als Helfer? | Bin ich morgen sicherungskasten oder arbeite ich als helfer |
 | Meine Pause war gestern nur eine halbe Stunde, bitte ändere das. | Meine pause war gestern nur eine halbe stunde bitte ändere das |
 | Sag Bruno, dass ich zehn Minuten später komme und er warten soll. | Sag bruno dass ich 10 minuten später kommen und erwarten |
+
+## Accent français (25.12., clé `josan:stimme_akzent_1225`)
+
+Voix fabriquées, noms inventés, 15 phrases dites par deux voix.
+
+| Essai | juste |
+|---|---|
+| Vosk avec les phrases de la maison (avant) | 10 / 30 |
+| Whisper small seul | 1 / 30 |
+| Whisper small avec noms et phrases de la maison en aide | 5 / 30 |
+| Nouvelle écoute stricte | 23 / 30 |
+| Questions neuves, avant → après | 7 → 14 / 30 |
+
+Whisper en premier est donc écarté. Reste mal entendu : « Wer hat heute noch nicht gestempelt? », « Wer kann morgen für Jaro einspringen? », « krank » (→ « gern »).
