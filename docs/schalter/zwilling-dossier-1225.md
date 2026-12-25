@@ -8,6 +8,7 @@
   - chaque moteur dit d'abord ce qu'il pense du cas ouvert ; sans réponse, il ne dit rien ;
   - « Jetzt | Danach » : la même carte, une touche, les lieux qui changent s'allument (`seite/dossier-stadt.js`) ; jaune tant qu'une Zusage manque, vert seulement quand rien ne manque ;
   - rien ne bouge sans événement ; mouvement réduit = état final.
+- **AN, « Ein Ziel, drei Pläne »** (`src/modules/zielPlan1224/dossierZiel.js`) : les Schichten cochées du dossier sont le but ; lieu, heure et places ouvertes se relisent dans le Wochenplan ; la variante choisie et la preuve (« eingetragen », « gesendet », jamais « geprüft ») retournent dans le dossier ; une Probe n'écrit rien. Un seul « Ja » règle Wochenplan, Material, Unterkunft, Fahrten et le message au Team ; un seul « Rückgängig ».
 - D'autres fenêtres lisent la même clé pour leur part (voir le concept).
 
 **Retour** : `aus`. **Bancs** : `src/modules/planspielFassung/direkt/__tests__/dossier-schalter-1225.test.js`, `src/modules/planspielFassung/host/__tests__/host.test.js`.

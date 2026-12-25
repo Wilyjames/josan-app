@@ -23,7 +23,7 @@ import { sucheFuer } from "../v2/ansicht/haus/hausSchalter.js";
 import { betraegeDarf, betragRolle } from "../v2/ansicht/inverse/reelSchalter.js";
 import { mittelImHorizont, echtMitAllem, fahrerVorzug } from "../v2/ansicht/inverse/alleQuellen1224.js";
 import { echteQuellen } from "../v2/ansicht/inverse/kriseReserve1222.js";
-import { gebrauchtAus, hypothesenLernen } from "./gebraucht.js"; import { montagVon } from "./montag.js"; import { daSatz, nochGesucht, schonDaJeTag } from "./platz.js"; import { wocheEntpacken } from "../v2/ziel/lesen/wocheEntpacken.js"; import { hypothesenMitLehre } from "../../lib/erfahrung/lehreWirkt1224.js"; import { lehreAmOrt } from "../erfahrung/lehreOrt1224.js";
+import { funktionsCode, normFunktion } from "../../lib/funktionen.js"; import { kastenZiel } from "./dossierZiel.js"; import { gebrauchtAus, hypothesenLernen } from "./gebraucht.js"; import { montagVon } from "./montag.js"; import { daSatz, nochGesucht, schonDaJeTag } from "./platz.js"; import { wocheEntpacken } from "../v2/ziel/lesen/wocheEntpacken.js"; import { hypothesenMitLehre } from "../../lib/erfahrung/lehreWirkt1224.js"; import { lehreAmOrt } from "../erfahrung/lehreOrt1224.js";
 import { anfahrtDesPlans } from "./anfahrt.js"; import { uhrVon } from "./uhr.js";
 import { haeufigsteSchicht } from "../v2/ansicht/inverse/neueBaustelleTermin1224.js";
 import { gesamtRechnen } from "../v2/anschluss/gesamtEcht.js";
@@ -166,13 +166,16 @@ export function dreiPlaene(stand, o = {}) { let r = null; for (const x of dreiPl
 export function* dreiPlaeneSchritte(stand, { heute, uhrJetzt = uhrVon(heute), ziel = {}, rolle = null, suche = sucheFuer(), rechnen = gesamtRechnen, mittelAn = () => true, lernen = lernenAn(), anfahrt = null, darfBetraege = betraegeDarf, lehren = null } = {}) {
   const ende1 = (x) => Object.freeze({ ...x, fertig: true });
   if (!stand || !Array.isArray(stand.weeks) || !stand.weeks.length) return yield ende1({ gelesen: false, grund: NICHT_GELADEN, schreibt: false });
-  const z = ziel || {}, baustelle = txt(z.baustelle) || "Neue Baustelle";
+  const roh = ziel || {}, dos = roh.kaesten ? kastenZiel([...stand.weeks].map(wocheEntpacken).filter(Boolean).find((w) => montagVon(w) === roh.montag), roh, { heute, uhrJetzt }) : null, z = dos ? { ...roh, ...dos.ziel } : roh, baustelle = txt(z.baustelle) || "Neue Baustelle";
   const wo = z.montag && istIsoTag(z.montag) ? { montag: isoWoche(z.montag).montag, jahr: Number(plusTage(isoWoche(z.montag).montag, 3).slice(0, 4)) }
     : Number.isFinite(Number(z.kw)) && Number(z.kw) >= 1 && Number(z.kw) <= 53 ? (z.jahr ? { montag: montagDerKw(z.kw, z.jahr), jahr: Number(z.jahr) } : kwAb(Number(z.kw), heute))
       : ((m) => ({ montag: m, jahr: Number(plusTage(m, 3).slice(0, 4)) }))(!liste(z.tage).length && heute > plusTage(isoWoche(heute).montag, 4) ? plusTage(isoWoche(heute).montag, 7) : isoWoche(heute).montag);   // le week-end, sans jour dit : la semaine qui vient
   const kw = isoWoche(wo.montag).woche, bis = plusTage(wo.montag, 7);
   const wocheText = `KW ${kw} (${datumText(wo.montag)} bis ${datumText(plusTage(wo.montag, 6))})`;
   if (!geladen(stand.weeks).has(wo.montag)) return yield ende1({ gelesen: false, grund: NICHT_GELADEN, schreibt: false, fehlt: [wo.montag], woche: { montag: wo.montag, kw, jahr: wo.jahr, text: wocheText } });
+
+  //  venu d'un dossier : les Schichten choisies n'ont plus de place à remplir ; rien n'est cherché (dossierZiel.js)
+  if (dos && dos.satz) return yield ende1({ gelesen: true, schreibt: false, kopie: true, dossier: { satz: "", weg: true }, plaene: [], woche: { montag: wo.montag, kw, jahr: wo.jahr, text: wocheText }, satz: dos.satz });
 
   // 1. le plan lu, sur la semaine du but (un jour de marge de chaque côté : le repos se juge contre la veille et le lendemain)
   const von = plusTage(wo.montag, -1), ende = plusTage(bis, 1);
@@ -202,10 +205,12 @@ export function* dreiPlaeneSchritte(stand, { heute, uhrJetzt = uhrVon(heute), zi
   //  on ne planifie pas ce qui est passé : un jour d'hier, ou la Schicht d'aujourd'hui qui a déjà commencé
   const vorbei = (d) => { const t = plusTage(wo.montag, d); return t < heute || (t === heute && !!uhrJetzt && sVon <= uhrJetzt); }, weg = tageAlle.filter(vorbei), tageIdx = tageAlle.filter((d) => !vorbei(d));
   if (weg.length && tageIdx.length) annahmen.push({ feld: "vorbei", text: `Schon vorbei, nicht mehr geplant: ${weg.map((d) => WOCHENTAG[d]).join(", ")}.` });
-  const gegeben = liste(z.posten).map((p) => ({ funktion: txt(p && p.funktion), anzahl: Math.trunc(Number(p && p.anzahl) || 0) })).filter((p) => p.funktion && p.anzahl > 0);
+  const funktionen = [...new Set(rz.zustand.engagements.flatMap((e) => liste(e.posten).map((p) => txt(p.funktion))))].filter(Boolean).sort();
+  //  « 100 SI » et « 100 » sont la même Funktion : le juge ne connaît que l'écriture du plan lu ; sinon personne ne conviendrait et tout serait dit « extern »
+  const imPlan = (f) => (funktionen.includes(f) ? f : funktionen.find((x) => (normFunktion(x) || x) === (normFunktion(f) || f)) || funktionsCode(f) || f);
+  const gegeben = liste(z.posten).map((p) => ({ funktion: imPlan(txt(p && p.funktion)), anzahl: Math.trunc(Number(p && p.anzahl) || 0) })).filter((p) => p.funktion && p.anzahl > 0);
   const team = gegeben.length ? gegeben : teamVerteilen(z.anzahl != null ? z.anzahl : lern("team") ? L.personen : muster ? muster.posten.reduce((s, p) => s + p.anzahl, 0) : 0, muster ? muster.posten : []);
   if (!gegeben.length && team.length) annahmen.push({ feld: "team", text: `Annahme: ${team.map((p) => `${p.anzahl} × ${p.funktion}`).join(", ")}, verteilt wie das häufigste Team ${eigene.length ? "dieser Baustelle" : "im Plan"}.` });
-  const funktionen = [...new Set(rz.zustand.engagements.flatMap((e) => liste(e.posten).map((p) => txt(p.funktion))))].filter(Boolean).sort();
   const kopf = { baustelle, woche: { montag: wo.montag, kw, jahr: wo.jahr, text: wocheText }, tage: tageIdx.map((d) => ({ index: d, tag: plusTage(wo.montag, d), name: WOCHENTAG[d] })),
     schicht: { von: sVon, bis: sBis, text: `${sVon}–${sBis} Uhr` }, team, personenJeSchicht: team.reduce((s, p) => s + p.anzahl, 0), funktionen, annahmen, gelernt: L.gelernt };
   if (!tageIdx.length) return yield ende1({ gelesen: true, schreibt: false, kopie: true, ziel: kopf, plaene: [], satz: "Die gewählten Tage dieser Woche sind schon vorbei: wähle eine spätere Woche." });
@@ -213,8 +218,9 @@ export function* dreiPlaeneSchritte(stand, { heute, uhrJetzt = uhrVon(heute), zi
 
   // 2b. qui est déjà là compte (COORD, 25.12) : « 12 Leute » avec 10 déjà eingeteilt = chercher 2 ; « 12 zusätzliche » (ziel.zusaetzlich) garde le compte entier
   const wocheDa = [...stand.weeks].map(wocheEntpacken).filter(Boolean).find((w) => montagVon(w) === wo.montag), da = schonDaJeTag(wocheDa, { baustelle, uhrzeit: `${sVon}-${sBis}`, tage: tageIdx });
-  const jeTag = new Map(tageIdx.map((d) => [d, z.zusaetzlich === true ? team : nochGesucht(team, da.get(d), gegeben.length ? null : kopf.personenJeSchicht)])), satzDa = daSatz(da, jeTag);
-  if (satzDa) { kopf.schonDa = { satz: z.zusaetzlich === true ? `${satzDa.split(",")[0].replace(/\. Noch.*$/, "")}. Das neue Team kommt dazu.` : satzDa, zusaetzlich: z.zusaetzlich === true }; }
+  const jeTag = new Map(tageIdx.map((d) => [d, dos ? (dos.jeTag[d] || []).map((p) => ({ ...p, funktion: imPlan(p.funktion) })) : z.zusaetzlich === true ? team : nochGesucht(team, da.get(d), gegeben.length ? null : kopf.personenJeSchicht)])), satzDa = daSatz(da, jeTag);
+  if (dos) { kopf.dossier = { satz: [satzDa, dos.dazu].filter(Boolean).join(" ") }; kopf.kaesten = dos.kaesten; }
+  else if (satzDa) { kopf.schonDa = { satz: z.zusaetzlich === true ? `${satzDa.split(",")[0].replace(/\. Noch.*$/, "")}. Das neue Team kommt dazu.` : satzDa, zusaetzlich: z.zusaetzlich === true }; }
   if ([...jeTag.values()].every((l) => !l.length)) return yield ende1({ gelesen: true, schreibt: false, kopie: true, ziel: kopf, plaene: [], satz: `Hier fehlt niemand: an ${tageIdx.length === 1 ? "diesem Tag" : "allen gewählten Tagen"} sind schon genug Personen eingeteilt.` });
   kopf.gesucht = Object.fromEntries([...jeTag].map(([d, l]) => [d, l]));
 

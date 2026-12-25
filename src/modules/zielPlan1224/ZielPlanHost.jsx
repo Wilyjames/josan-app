@@ -13,7 +13,7 @@ import { wocheLadenFuer } from "./wocheLaden.js";
 import { useAppStand } from "../v2/anschluss/QuellenBand.jsx";
 import { betragRolle } from "../v2/ansicht/inverse/reelSchalter.js";
 import { verlaufAkteur } from "../../lib/akteurKarte.js";
-import { dreiPlaeneAn } from "./dreiPlaene.js";
+import { dossierAn } from "./nachJa.js"; import { dreiPlaeneAn } from "./dreiPlaene.js";
 import { DreiPlaene } from "./DreiPlaene1224.jsx";
 import { zielPlanTuerenFaul } from "./uebernehmen.js";
 
@@ -41,7 +41,11 @@ function Innen({ stand: standVon, heute: heuteVon }) {
   useEffect(() => { let lebt = true; Promise.all([import("../einsatzsteuerung/repository.js").then((m) => m.distanzRepository.lesen()), import("../planenSmart/planung/saetze.js")]).then(([matrix, S]) => { if (lebt) setMx({ matrix, entfernung: S.entfernung }); }, () => {}); return () => { lebt = false; }; }, []);
   const anfahrtVon = useMemo(() => (mx && stand ? (ziel) => { const addr = adresseVon(stand.weeks, ziel && ziel.baustelle, ziel && ziel.adresse); return (id) => mx.entfernung(mx.matrix, { id }, { addr }, stand.sd); } : null), [mx, stand]);
   const bettenVon = useCallback(async (auftrag, s) => (await import("./betten.js")).vorbereiten(auftrag, s, { drole: akteur().drole, schreibRechte: (s && s.sd && s.sd.schreibrechte) || null }), []);
-  return <DreiPlaene stand={stand} heute={heuteVon || heuteBerlin()} rolle={betragRolle()} tueren={tueren} wer={String(a.name || "").trim()} onWocheLaden={laden} onNeuLesen={neuLesen} anfahrtVon={anfahrtVon} bettenVon={bettenVon} />;
+  //  le dossier en main (dossierZiel.js) : lu avant le premier calcul ; clé éteinte : null, rien n'est chargé
+  const [hand, setHand] = useState(() => (dossierAn() ? { laedt: true } : null));
+  useEffect(() => { if (!hand || !hand.laedt) return undefined; let lebt = true; import("./dossierHand.js").then((m) => { if (lebt) setHand(m.dossierHand); }, () => { if (lebt) setHand(null); }); return () => { lebt = false; }; }, [hand]);
+  if (hand && hand.laedt && typeof window !== "undefined") return null;
+  return <DreiPlaene dossierHand={hand && !hand.laedt ? hand : null} stand={stand} heute={heuteVon || heuteBerlin()} rolle={betragRolle()} tueren={tueren} wer={String(a.name || "").trim()} onWocheLaden={laden} onNeuLesen={neuLesen} anfahrtVon={anfahrtVon} bettenVon={bettenVon} />;
 }
 
 export function ZielPlanHost({ stand = undefined, heute = undefined, an = dreiPlaeneAn }) {

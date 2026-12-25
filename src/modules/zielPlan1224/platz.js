@@ -15,23 +15,35 @@ const L = (v) => (Array.isArray(v) ? v : []);
 const code = (f) => normFunktion(txt(f)) || txt(f);
 const leer = (z) => !txt(z && z.gemeldet) && !txt(z && z.abgerechnet);
 
+/** Les places ouvertes d'un Kasten ce jour-là. */
+function offenHier(b, block, d) {
+  const hier = [];
+  L(b.pers).forEach((p, pi) => { const z = L(p && p.perDay)[d] || {}; if (leer(z) && txt(z.funktion) && !txt(z.zweitfunktion)) hier.push({ block, pi, code: code(z.funktion) }); });
+  for (const s of sollAbgleich(b, d)) { const c = code(s.funktion), schon = L(b.pers).filter((p) => { const z = L(p && p.perDay)[d] || {}; return leer(z) && txt(z.funktion) && code(z.funktion) === c; }).length; for (let i = schon; i < s.fehlt; i += 1) hier.push({ block, pi: null, code: c }); }
+  return hier;
+}
+/** Une Schicht du plan : où, quand, ce qui manque ; `doppelt` : places à deux Funktionen, que cette page ne remplit pas. null : elle n'existe pas ou plus. */
+export function schichtOffen(w, block, d) {
+  const b = L(w && w.blocks)[block], D = L(b && b.days)[d] || {}, ort = txt(L(b && b.titles)[d]); if (!ort || txt(D.status) === "Storniert") return null;
+  return { block, tag: d, baustelle: ort, uhrzeit: normZeit(D.uhrzeit), offen: offenHier(b, block, d).map((x) => x.code), doppelt: L(b.pers).filter((p) => { const z = L(p && p.perDay)[d] || {}; return leer(z) && txt(z.funktion) && txt(z.zweitfunktion); }).length };
+}
+
 /**
  * @param w  la semaine (dépliée)    @param a  { baustelle, uhrzeit, tage, zeilen: [{ funktion, perDay: { tag: { name, maId } } }] }
  * @returns { fuellen: [{ block, pi | null, zeile, tag, funktion, name, maId }], rest: { tage, zeilen }, offenBleibt, schonDa }
  *   pi null : la place vient de la Sollbesetzung, sa ligne est à ajouter ; `offenBleibt` : places déjà ouvertes que le plan laisse ouvertes ; `schonDa` : personnes déjà là
  */
-export function platzVerteilen(w, { baustelle, uhrzeit, tage, zeilen }) {
+export function platzVerteilen(w, { baustelle, uhrzeit, tage, zeilen, kaesten = null }) {
   const fuellen = [], je = L(zeilen).map(() => new Set()), zuletzt = new Map(), da = new Set(); let offenBleibt = 0;
   for (const d of L(tage)) {
     const frei = [];
     L(w && w.blocks).forEach((b, block) => {
       const D = L(b && b.days)[d] || {};
       if (!b || !txt(baustelle) || normOrt(L(b.titles)[d]) !== normOrt(baustelle) || normZeit(D.uhrzeit) !== normZeit(uhrzeit) || txt(D.status) === "Storniert") return;
-      const hier = [];
-      L(b.pers).forEach((p, pi) => { const z = L(p && p.perDay)[d] || {}; if (!leer(z)) da.add(txt(z.maId) || txt(z.gemeldet) || txt(z.abgerechnet)); else if (txt(z.funktion) && !txt(z.zweitfunktion)) hier.push({ block, pi, code: code(z.funktion) }); });
-      for (const s of sollAbgleich(b, d)) { const c = code(s.funktion), schon = L(b.pers).filter((p) => { const z = L(p && p.perDay)[d] || {}; return leer(z) && txt(z.funktion) && code(z.funktion) === c; }).length; for (let i = schon; i < s.fehlt; i += 1) hier.push({ block, pi: null, code: c }); }
-      frei.push(...hier);
+      for (const p of L(b.pers)) { const z = L(p && p.perDay)[d] || {}; if (!leer(z)) da.add(txt(z.maId) || txt(z.gemeldet) || txt(z.abgerechnet)); }
+      frei.push(...offenHier(b, block, d));
     });
+    if (kaesten) { const zuerst = new Set(L(kaesten[d])); frei.sort((x, y) => Number(zuerst.has(y.block)) - Number(zuerst.has(x.block))); }   // les Schichten du dossier d'abord ; tri stable
     //  d'abord les personnes du plan, puis ses postes sans personne : une place ouverte leur suffit telle quelle
     const reihe = L(zeilen).map((z, i) => ({ z, i, x: z && z.perDay && z.perDay[d] })).filter((r) => r.x), mit = (r) => !!(txt(r.x.maId) || txt(r.x.name));
     for (const r of [...reihe.filter(mit), ...reihe.filter((q) => !mit(q))]) {
