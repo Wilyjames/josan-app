@@ -58,7 +58,7 @@ const ZEILEN = [
   ["pers-f9", ["wie ?viele?", "angestellt|beschaftigt|festangestellt"], "kunde|teilzeit|minijob"],
   ["pers-f38", [KLEID, "xs|s|m|l|xl|xxl|xxxl|3xl|4xl|3[6-9]|4\\d|5\\d|grosse", "da|dahaben|haben|gibt|lager|vorratig|noch"], `bekommt|gib|${PERSON}|ausgeben|brauche`, { frage: true }],
   // Aufgaben, Meldungen
-  ["zw-f1", ["wartet|warten|liegt", "auf mich|bei mir|mein ja|meine freigabe", "alles|was|heute|noch"], "antrag|antrage|nachricht", { nur: ["chefin"] }],
+  ["zw-f1", ["wartet|warten|liegt", "auf mich|bei mir|mein ja|meine freigabe", "alles|was|heute|noch"], "antrag|antrage|nachricht|freigaben|entscheidungen", { nur: ["chefin"] }],
   ["kom-f1", ["neues|neuigkeiten", "buro|chat|zentrale"], "auto|mitarbeiter"],
   ["sys-f20", ["administrator\\w*|admin\\w*", "wer|welche", "hat|haben|ist|sind"], PERSON, { nur: ["master", "chefin"], statt: [/^.*$/u, "wer ist Administrator"], vor: true }],
   ["dok-f20", ["budget|rechnung|rechnungen", "geandert|verandert|rumgefuhrwerkt|angefasst|umgestellt", "wer|wann"], "", { nur: ["chefin", "master"], frage: true }],
