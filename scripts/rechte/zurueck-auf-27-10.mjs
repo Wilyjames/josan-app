@@ -421,7 +421,8 @@ export function rueckwaerts(istRp, istPsr, journal, behaltenAb = null) {
   const heuteSchirm = new Set();  // Schlüssel, die ab behaltenAb am Schirm gesetzt/entzogen wurden
   const ab = behaltenAb ? new Date(behaltenAb).getTime() : Infinity;   // new Date : ein Date-Objekt (PGlite) behält die Millisekunden
   for (const e of journal) {            // neueste zuerst
-    const p = typeof e.payload === "string" ? JSON.parse(e.payload) : e.payload;
+    const roh = typeof e.payload === "string" ? JSON.parse(e.payload) : e.payload;
+    const p = roh && roh.alt && roh.neu ? { ...roh, alt: { ...roh.neu, ...roh.alt } } : roh;   // 25.12.2026 : alt trägt nur das Geänderte (20261224016900)
     const [tab, op] = e.typ.split(".");
     if (e.ueber_schirm) schirm++;
     const m = tab === "role_permissions" ? rp : psr;

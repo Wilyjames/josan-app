@@ -24,5 +24,5 @@ export function loesenForm(D1, DINGE) {
 }
 export const teil = {
   name: 'loesen', braucht: ['D1', 'DINGE'], liefert: ['Z_loesen'], tabellen: [],
-  async rechne(K) { return schalterAn(LOEST_SCHALTER) ? { Z_loesen: loesenForm(K.D1, K.DINGE) } : {} },
+  async rechne(K) { return { Z_loesen: schalterAn(LOEST_SCHALTER) ? loesenForm(K.D1, K.DINGE) : null } },   // clé éteinte : null, « il n'y en a pas » ; un nom absent se dirait « nicht gelesen » en tête de la ville
 }

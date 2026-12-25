@@ -7,7 +7,7 @@
 // ============================================================
 import { darfTagesberichtStand } from "../../../modules/tagesbericht/schalter.js"; import { berlinTag, berlinTagPlus } from "../../dates.js";
 
-export const NACHWEIS_TUER = Object.freeze({ LN: "nwLnErinnern", LN_PLAN: "nwLnVorbereiten", BERICHT: "nwBerichtErinnern", DURCH: "nwDurchgefuehrt", NICHT: "nwNichtStattgefunden", PROJEKT_NEU: "nwProjektAnlegen", PROJEKT_ZU: "nwProjektZuordnen", PROJEKT_PLAN: "nwProjektErgaenzen", NACHTRAG: "nwNachtrag", WERT: "nwProjektWert", LN_JA: "nwLnAnnehmen" });
+export const NACHWEIS_TUER = Object.freeze({ LN_PLAN: "nwLnVorbereiten", BERICHT: "nwBerichtErinnern", DURCH: "nwDurchgefuehrt", NICHT: "nwNichtStattgefunden", PROJEKT_NEU: "nwProjektAnlegen", PROJEKT_ZU: "nwProjektZuordnen", PROJEKT_PLAN: "nwProjektErgaenzen", NACHTRAG: "nwNachtrag", WERT: "nwProjektWert", LN_JA: "nwLnAnnehmen" });
 
 const L = (l) => (Array.isArray(l) ? l.filter(Boolean) : []), txt = (v) => String(v == null ? "" : v).trim(), n1 = (n, ein, viele) => (n === 1 ? ein : viele(n));
 export const kennung = (d) => txt(d && typeof d === "object" ? d.id : d);
@@ -36,13 +36,11 @@ const alles = (dinge) => ({ dinge: ids(dinge) });
 
 export const LOESUNGEN = Object.freeze([
   // --- Leistungsnachweis fehlt
-  { ...LN, id: "ln-erinnern", passt: lnFehlt, haupt: true, einzeln: true, porte: NACHWEIS_TUER.LN, args: alles, knopf: (n) => n1(n, "Jetzt erinnern", (z) => `Alle ${z} jetzt anmahnen`),
-    wirkung: () => "Die Verantwortlichen vor Ort bekommen eine Nachricht aufs Telefon. Wer mehrere schuldet, bekommt eine einzige, in der alle stehen." },
   { ...LN, id: "ln-plan", passt: lnFehlt, recht: ["dateien"], haupt: false, einzeln: true, porte: NACHWEIS_TUER.LN_PLAN, args: alles, knopf: (n) => n1(n, "Aus dem Plan ausfüllen", () => "Alle aus dem Plan ausfüllen"),
     wirkung: () => "Der Leistungsnachweis wird mit den Zeiten und Personen aus dem Plan vorbereitet. Es fehlt dann nur noch die Unterschrift." },
   { ...LN, id: "ln-annehmen", passt: (d) => LN.passt(d) && liegtDa(d), recht: ["ln"], haupt: true, einzeln: true, nurEinzeln: true, porte: NACHWEIS_TUER.LN_JA, args: alles, knopf: () => "Geprüft, annehmen", wirkung: () => "Der eingereichte Leistungsnachweis gilt, und der Tag kann abgerechnet werden. An den Kunden geht nichts." },
   // --- Tagesbericht fehlt
-  { ...TB, id: "bericht-erinnern", haupt: true, einzeln: true, porte: NACHWEIS_TUER.BERICHT, args: alles, knopf: (n) => n1(n, "Jetzt erinnern", (z) => `${z} Personen jetzt erinnern`), wirkung: () => "Jede Person bekommt eine Nachricht mit ihren offenen Tagen, höchstens eine am Tag." },
+  { ...TB, id: "bericht-erinnern", haupt: true, einzeln: true, porte: NACHWEIS_TUER.BERICHT, args: alles, knopf: (n) => n1(n, "Jetzt erinnern", (z) => `${z} Personen jetzt erinnern`), wirkung: () => "Jede Person bekommt eine Nachricht mit ihren offenen Tagen, höchstens eine am Tag. Das lässt sich nicht zurücknehmen." },
   // --- Durchführung nicht eingetragen
   { ...DF, id: "durch-ja", haupt: true, einzeln: true, porte: NACHWEIS_TUER.DURCH, args: alles, knopf: (n) => n1(n, "Hat stattgefunden", (z) => `Alle ${z} haben stattgefunden`), wirkung: () => "Alle eingeteilten Personen gelten an diesem Tag als da. Das zählt für den Lohn. Wer abwesend gemeldet ist, bleibt offen." },
   { ...DF, id: "durch-nein", kurz: "Fand nicht statt", haupt: false, einzeln: true, nurEinzeln: true, porte: NACHWEIS_TUER.NICHT, knopf: () => "Hat nicht stattgefunden", wirkung: () => "Die Schicht zählt für niemanden, und die Personen bekommen Bescheid.",

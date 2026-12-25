@@ -1,4 +1,4 @@
-# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 585, via une aide : 1314, via un processus ou un import calculé : 36
+# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 588, via une aide : 1322, via un processus ou un import calculé : 36
 # LIMITE : détection statique ; un chemin calculé à l'exécution (concaténation, boucle, lecture, argument) n'est pas vu — filet : la garde n°46 (refus résolution + lecture)
 ## direct
 src/__tests__/a-mig-1111/schicht-nach-versand-streng-pglite.test.js
@@ -475,6 +475,7 @@ src/__tests__/w2/rls-azkkorrektur-lesen-pglite.test.js
 src/__tests__/w2/rls-backup-reset-lesen-pglite.test.js
 src/__tests__/w2/s0x-korrektur-pglite.test.js
 src/__tests__/w4/antraege-kraftstoff-ma-pglite.test.js
+src/__tests__/w4/dateien-auslagern-1225-pglite.test.js
 src/__tests__/w4/dateien-register-pglite.test.js
 src/__tests__/w4/dateien-stand-pglite.test.js
 src/__tests__/w4/dispo-praesenz-kanal-pglite.test.js
@@ -484,6 +485,7 @@ src/__tests__/w4/ext04-realtime-kanaele-pglite.test.js
 src/__tests__/w4/ext18-dokumentverlust-pglite.test.js
 src/__tests__/w4/g41-planwoche-journale-pglite.test.js
 src/__tests__/w4/gesundheit-dateien-pglite.test.js
+src/__tests__/w4/journal-vorher-1225-pglite.test.js
 src/__tests__/w4/k3-dokument-kette-archiv-pglite.test.js
 src/__tests__/w4/k3-dokumente-vorversionen-pglite.test.js
 src/__tests__/w4/k3-dokumente-vorversionen-unlesbar-pglite.test.js
@@ -538,6 +540,7 @@ src/__tests__/w4/w4-rechte-einheit-pglite.test.js
 src/__tests__/w4/w4-reihenfolge-31-32-pglite.test.js
 src/__tests__/w4/w4-spiegel-bestaetigungen-material-pglite.test.js
 src/__tests__/w4/w4-spiegel-kaskaden-sentinelle-pglite.test.js
+src/__tests__/wily-lernt-1224/sql.test.js
 src/__tests__/woche-leeren-pglite.test.js
 src/__tests__/wortlaut-532-k14-plan-montag-in-berlin-pglite.test.js
 src/__tests__/wortlaut-532-plan-woche-tabellen-pglite.test.js
@@ -900,6 +903,7 @@ src/__tests__/josan-handeln-1223/wachen-fakten-pglite.test.js
 src/__tests__/josan-handeln-1223/wachen-pglite.test.js
 src/__tests__/jumeau-nr-filter-1217/jumeau-nr-filter-1217-pglite.test.js
 src/__tests__/jumeau2-1224/fakt-katalogzeile-pglite.test.js
+src/__tests__/jumeau2-1224/komm-rueckweg-pglite.test.js
 src/__tests__/jumeau2-1224/schritt-an-traeger.test.js
 src/__tests__/jumeau2-1224/schritt-teile.test.js
 src/__tests__/jumeau3-papierkorb-1224/fuhrpark-papierkorb-server-pglite.test.js
@@ -1282,11 +1286,14 @@ src/__tests__/sakra-conf2-1122/sakra-conf2-projektion-pglite.test.js
 src/__tests__/sakra-grund-neutral-1122/sakra-grund-neutral-pglite.test.js
 src/__tests__/sans-collision/sc1-ma-eigene-zeile-pglite.test.js
 src/__tests__/schalter/d2-egress.test.js
+src/__tests__/serveur-1224/ablauf-faecher-pglite.test.js
 src/__tests__/serveur-1224/dok-ablauf-bestand-liste-pglite.test.js
 src/__tests__/serveur-1224/dok-ablauf-eine-glocke-pglite.test.js
 src/__tests__/serveur-1224/dok-eskalation-eine-glocke-pglite.test.js
 src/__tests__/serveur-1224/eigen-teil-pglite.test.js
+src/__tests__/serveur-1224/einmal-rechnen-pglite.test.js
 src/__tests__/serveur-1224/ersatz-optionen-schnell-pglite.test.js
+src/__tests__/serveur-1224/glocke-tag-berlin-pglite.test.js
 src/__tests__/serveur-1224/lese-sicht-teil-pglite.test.js
 src/__tests__/serveur-1224/lot-nur-neues-pglite.test.js
 src/__tests__/serveur-1224/oeffnung-kleine-teile-pglite.test.js
@@ -1294,6 +1301,7 @@ src/__tests__/serveur-1224/oeffnung-kopie-pglite.test.js
 src/__tests__/serveur-1224/oeffnung-teil-pglite.test.js
 src/__tests__/serveur-1224/oeffnung-wochen-pglite.test.js
 src/__tests__/serveur-1224/oeffnung-zeilen-pglite.test.js
+src/__tests__/serveur-1224/plaene-behalten-zwei-pglite.test.js
 src/__tests__/serveur-1224/plan-wochen-text-pglite.test.js
 src/__tests__/serveur-1224/planspiel-lesungen-pglite.test.js
 src/__tests__/serveur-1224/planspiel-teile-schnell-pglite.test.js
@@ -1302,6 +1310,7 @@ src/__tests__/serveur-1224/schutz-abdruck-pglite.test.js
 src/__tests__/serveur-1224/verlauf-direkt-pglite.test.js
 src/__tests__/serveur-1224/verlauf-fenster-pglite.test.js
 src/__tests__/serveur-1224/zeilen-neu-pglite.test.js
+src/__tests__/serveur-1224/zwilling-erinnern-pglite.test.js
 src/__tests__/serveur-rapide-1011/glocke-meldungen-paritaet-pglite.test.js
 src/__tests__/serveur-rapide-1011/team-lesen-seit-pglite.test.js
 src/__tests__/sim5-korrektur-perf/app-state-key-pattern-idx-pglite.test.js
@@ -1532,9 +1541,11 @@ src/__tests__/zwei-tabs-c1/selbst-stopp-zwei-tabs.test.js
 src/__tests__/zwilling-medizin-filter-1223/falsch-fehlt-pglite.test.js
 src/__tests__/zwilling-medizin-filter-1223/filter-pglite.test.js
 src/__tests__/zwilling-nacht-1224/ersatz-deckel-pglite.test.js
+src/__tests__/zwilling-nacht-1224/ersatz-server-pglite.test.js
 src/__tests__/zwilling-nacht-1224/frist-minute-pglite.test.js
 src/__tests__/zwilling-nacht-1224/nacht-server-pglite.test.js
 src/__tests__/zwilling-nacht-1224/teilen-pglite.test.js
+src/__tests__/zwilling-nacht-1224/testdaten-ersatz-pglite.test.js
 src/__tests__/zwilling-schirm-1223/zwilling-direkt-1223-pglite.test.js
 src/__tests__/zwilling-schirm-1223/zwilling-einmal-1223-pglite.test.js
 src/__tests__/zwilling-schirm-1223/zwilling-schirm-1223-pglite.test.js

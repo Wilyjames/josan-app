@@ -15,7 +15,7 @@
 // ============================================================
 import { gruppenKurz } from "./gesendetGruppen.js";
 import { abteilungIkone } from "../../lib/abteilungIkonen.js";
-import { trifft } from "../chat/teamHeld.js"; import { glockenFaden } from "../chat/privatFaeden.js";
+import { trifft } from "../chat/teamHeld.js"; import { glockenFaden } from "../chat/privatFaeden.js"; import { klarerTitel, klarerText } from "../notifications/klareWorte1225.js";
 
 export const STELLEN_REIHE = Object.freeze(["ln", "disposition", "sakra", "kraftstoff", "qm", "brett", "einsatzleitung", "material", "verwaltung",
   "lohn", "fuhrpark", "unterkunft", "fahrgemeinschaft", "chefin"]);
@@ -198,7 +198,7 @@ export function hinweisZiel(n) {
 export function mitteilungsZeilen(list = [], jetzt = new Date()) {
   return (list || []).filter(Boolean).map((n, i) => {
     const stelle = hinweisStelle(n);
-    return { id: "mi-" + (n.id != null ? n.id : i), nid: n.id != null ? n.id : null, titel: String(n.titel || "Mitteilung"), vorschau: String(n.text || ""),
+    return { id: "mi-" + (n.id != null ? n.id : i), nid: n.id != null ? n.id : null, titel: klarerTitel(String(n.titel || "Mitteilung")), vorschau: klarerText(String(n.text || "")),
       zeit: zeitWort(n.erstellt_am || n.created_at || n.ts || null, jetzt), /* AUDIT2-1113 A2-ma-14 : les cloches de prod portent created_at */ ungelesen: !n.gelesen_am, typ: n.typ || null, ziel: hinweisZiel(n), ...(stelle ? { stelle, ...ikonFelder(stelle, "") } : {}) };
   });
 }

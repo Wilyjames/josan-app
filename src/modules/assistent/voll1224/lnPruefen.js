@@ -14,11 +14,11 @@ const kopfVon = (s) => { const g = /(?::\s+|,?\s+(?:weil|denn|grund|da)\s+)/iu.e
 function zeitIm(s, jetzt) { const fern = berlinTagPlus(berlinTag(jetzt), 180), g = /\bvorgestern\b/iu.test(s) ? 2 : /\bgestern\b/iu.test(s) ? 1 : 0, l = [...(g ? [berlinTagPlus(berlinTag(jetzt), -g)] : []), ...tageIm(s, jetzt)].map((t) => (t > fern ? `${Number(t.slice(0, 4)) - 1}${t.slice(4)}` : t)); if (l.length) return { tage: l, wort: l.map(anzeigeTag).join(", ") }; const mo = wocheDit(s, jetzt); return mo ? { tage: Array.from({ length: 7 }, (_, i) => berlinTagPlus(mo, i)), wort: `KW ${kwVonTag(mo)}` } : null; }
 
 /** Ce qui attend un jugement, dans les semaines chargées : un Nachweis, une ligne (une période n'apparaît qu'une fois). */
-async function eintraege(o, stufen) {
+export async function eintraege(o, stufen) {
   const weeks = await planWochen(o); if (!weeks) return { halt: PLAN_FEHLT }; const [st, dok, M] = await Promise.all([o.lesen.lnStand(), o.lesen.pjDokumente(), import("../../ln/management.js")]); if (!st) return { halt: NICHT };
   const da = new Set(), l = []; for (const w of weeks) for (const e of M.lnManagementListe(w, st, sdVon(o.welt), dok, o.jetzt)) { if (!e.rec || !stufen.includes(e.lnStatus)) continue; const key = e.gedecktVon || e.key; if (da.has(key)) continue; da.add(key); l.push({ ...e, key0: key, week: w, iso: isoDay(e.dd) }); } return { l };
 }
-const spanne = (e) => { const z = (e.rec || {}).zeitraum; return z && z.von && z.bis ? [z.von, z.bis] : [e.iso, e.iso]; }, wann = (e) => { const [v, b] = spanne(e); return v === b ? anzeigeTag(v) : `${anzeigeTag(v)} bis ${anzeigeTag(b)}`; };
+export const spanne = (e) => { const z = (e.rec || {}).zeitraum; return z && z.von && z.bis ? [z.von, z.bis] : [e.iso, e.iso]; }, wann = (e) => { const [v, b] = spanne(e); return v === b ? anzeigeTag(v) : `${anzeigeTag(v)} bis ${anzeigeTag(b)}`; };
 function waehle(o, alle0, bsp, viele = true) { const l = [...alle0].sort((a, b) => b.iso.localeCompare(a.iso));
   const s = kopfVon(o.satz), heute = berlinTag(o.jetzt), z0 = zeitIm(s, o.jetzt), z = z0 && { ...z0, tage: z0.tage.map((t) => (t > heute && z0.tage.length < 7 ? berlinTagPlus(t, -7) : t)) }, orte = l.filter((e) => teil(s, e.title)), leute = maVon(o.welt).filter((m) => m && txt(m.name) && teil(s, m.name)).map((m) => klein(m.name)), basis = orte.length ? orte : l.filter((e) => leute.includes(klein(e.sakra || (e.rec || {}).wer)));
   const r = basis.filter((e) => !z || z.tage.some((t) => { const [v, b] = spanne(e); return t >= v && t <= b; })), liste = (x) => x.slice(0, 6).map((e) => [e.title, `${wann(e)}${txt(e.sakra) ? `, von ${txt(e.sakra)}` : ""}`]);
@@ -83,12 +83,12 @@ export const LNP_LESEN = Object.freeze({
 });
 
 /** La croix LN des jours dans la semaine du magasin (et le RE qui en découle) ; rend les jours réellement changés. */
-async function haken(p, tage, an) {
+export async function haken(p, tage, an) {
   const [{ planungRepository }, { lnSetzenMitRe }] = await Promise.all([import("../../../data/repositories/planung.js"), import("../../ln/rechnungInsPlan.js")]);
   const w0 = await planungRepository.readWeek(p.weekTag, { basis: false }); if (!w0 || !w0.blocks || !w0.blocks[p.bi]) return []; const w = JSON.parse(JSON.stringify(w0)), aendert = tage.filter((d) => w.blocks[p.bi].days && w.blocks[p.bi].days[d] && !!txt(w.blocks[p.bi].days[d].ln) !== an); if (!aendert.length) return [];
   lnSetzenMitRe(w, p.bi, aendert, an); await planungRepository.writeWeekZusammengefuehrt(p.weekTag, w); return aendert;
 }
-const recJetzt = async (R, p) => { const r = ((await R.list()) || {})[p.key]; return r && (r.st || "") === p.st && txt(r.ts) === p.ts && (r.fileId || null) === p.fileId ? r : null; }, WEITER = "Dieser Leistungsnachweis wurde inzwischen geändert. Bitte noch einmal fragen.";
+export const recJetzt = async (R, p) => { const r = ((await R.list()) || {})[p.key]; return r && (r.st || "") === p.st && txt(r.ts) === p.ts && (r.fileId || null) === p.fileId ? r : null; }, WEITER = "Dieser Leistungsnachweis wurde inzwischen geändert. Bitte noch einmal fragen.";
 const mgmt = async () => (await import("../../ln/managementRepository.js")).lnManagementRepository, pf = async () => (await import("../../ln/postfachRepository.js")).lnPostfachRepository, wort = (r) => txt(r && r.refus && (r.refus.text || r.refus.grund)) || "Das hat nicht geklappt.";
 export function lnpTueren() {
   return {

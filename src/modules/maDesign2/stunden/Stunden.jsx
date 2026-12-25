@@ -12,7 +12,7 @@
 //  Anschluss bräuchte, bleibt sichtbar und leer : MQ2_MANQUE_STUNDEN.
 // ============================================================
 import { useEffect, useMemo, useState } from "react"; import { istUngelesen, monatWort, UNGELESEN_TITEL } from "../../../lib/monatUngelesen1224.js"; import { standHalten, standWieder } from "../../ma-design/standHerkunft.js"; import { stundenSchichtGehoert, stundenFiche, stundenSitzungMaId } from "./stundenNachFiche.js";   // n°38 (21.11)
-import { useBreit } from "../breit.js"; import { maPlatzAn } from "../../../lib/maPlatz1223.js";
+import { useBreit } from "../breit.js"; import { maPlatzAn } from "../../../lib/maPlatz1223.js"; import { maWort } from "../../../lib/maWorte1225.js";
 import { Blatt, BlattKopf } from "../Blatt.jsx";
 import { tt } from "../../../i18n.js";
 import { allEinsaetze, geplanteSchicht } from "../../../lib/woche.js";
@@ -120,7 +120,7 @@ function StdRow({ r, onOpen }) {
   return (
     <button className={"mx-srow" + (r.geplant ? " dim" : "")} onClick={() => onOpen(r.id)} data-testid={r.geplant ? "ma-stunden-tag-geplant" : "ma-stunden-tag-zeile"}>
       <span className="mx-sdt"><small>{r.d}</small><b>{r.n}.{r.m}.</b></span>
-      <span className="mx-tx"><b title={r.site}>{baustelleKurz(r.site)}</b><small>{r.fn ? r.fn + " · " : ""}{r.src === "ist" || r.src === "korr" || r.src === "pruef" ? r.ist : r.plan}{r.night ? " · Nacht" : ""}{r.lohnKorr ? ` · ${tt(r.lohnKorr.label)}` : ""}{r.boden ? ` · ${tt("8-h-Minimum")} +${fmtH(r.boden)}` : ""}</small></span>
+      <span className="mx-tx"><b title={r.site}>{baustelleKurz(r.site)}</b><small>{r.fn ? r.fn + " · " : ""}{r.src === "ist" || r.src === "korr" || r.src === "pruef" ? r.ist : r.plan}{r.night ? " · Nacht" : ""}{r.lohnKorr ? ` · ${tt(r.lohnKorr.label)}` : ""}{r.boden ? ` · ${tt(maWort("8-h-Minimum", "auf 8 Std. aufgefüllt"))} +${fmtH(r.boden)}` : ""}</small></span>
       <span className={"mx-mst " + c}>{r.src === "pruef" && !r.today ? <WartetAufNetz schluessel="state:ist" id={r.id} klasse="">{tt(l)}</WartetAufNetz> : tt(l)}</span>
       <b className="mx-hh" data-testid={r.boden ? "ma-stunden-tag-boden" : undefined}>{fmtH(r.net + (r.boden || 0))}</b>
     </button>

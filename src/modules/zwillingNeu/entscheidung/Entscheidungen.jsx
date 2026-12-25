@@ -9,6 +9,7 @@ import { stilSetzen } from "./stil.js";
 import { std, NICHT } from "./modell.js";
 import { fkt } from "./worte.js";
 import { kurzTitel, ohneTag } from "../kern/zeile.js";
+import { useLoest } from "../../../components/loesen/useLoest.js";
 
 const L = (x) => (Array.isArray(x) ? x : []);
 const Knopf = ({ art = "sek", children, onClick, ...rest }) => <button type="button" className="zne-knopf" data-art={art} {...rest} onClick={onClick}>{children}</button>;
@@ -31,10 +32,14 @@ function Weg({ w, erst, onNehmen, gesagt = "" }) {
   );
 }
 
+/** Kein Weg zum Nehmen : der Zwilling löst es selbst (Schalter zwilling:loest_alles_1224), daneben der Knopf von heute, der die Stelle öffnet. */
+const Selbst = ({ lage: l, heute, onErledigt }) => (l ? <l.Loesungen ursache={l.ursache} dinge={l.dinge} neben={heute} onErledigt={onErledigt(l)} /> : heute);
+
 export function Fall({ e, auf, onAuf, onNehmen, onZiel, um = "" }) {
+  const Z = useLoest(), satz = { id: e.id, eintrag: e.zeile };
   const erst = e.wege[0], id = `zne-${e.id}`, nimm = erst ? onNehmen(e, erst) : null, hand = typeof nimm === "string" ? nimm : "";   // pourquoi la personne agit elle-même : dit AVANT les Wege, avec le bouton qui ouvre l'endroit
   const wo = /^([^:]{2,60}): \S/.exec(e.titel) ? e.titel.slice(0, e.titel.indexOf(": ")) : "", tag = e.tag || e.bisWort || "", kurz = ohneTag(kurzTitel({ was: e.titel, wo }), `${tag} ${e.bisWort || ""}`);   // la ligne : la chose, dessous le jour (jamais coupé) et le lieu ; ouverte, le titre entier
-  const knoepfe = e.ziele.map((z, i) => <Knopf key={z.ziel + z.name} art={i ? "sek" : "prim"} data-geste="zne-oeffnen" onClick={() => onZiel(z, e)}>{tt(z.name || "Öffnen")}</Knopf>);
+  const lage = auf ? Z.von(satz) : null, knoepfe = e.ziele.map((z, i) => <Knopf key={z.ziel + z.name} art={i || (lage && lage.echt) ? "sek" : "prim"} data-geste="zne-oeffnen" onClick={() => onZiel(z, e)}>{tt(z.name || "Öffnen")}</Knopf>);
   return (
     <li className="zne-fall" data-fall={e.id} data-dringend={e.dringend ? "" : undefined}>
       <button type="button" className="zne-zeile" aria-expanded={auf} aria-controls={id} onClick={onAuf}>
@@ -51,7 +56,7 @@ export function Fall({ e, auf, onAuf, onNehmen, onZiel, um = "" }) {
           {hand ? <p className="zne-satz" data-anker="zne.von-hand">{tt(hand)}</p> : null}
           {erst && !nimm ? <p className="zne-satz" data-anker="zne.nur-lesen">{tt("Das entscheidet")} {tt(e.profilKurz)}. {tt("Du kannst die Wege hier ansehen.")}</p> : null}
           {typeof nimm === "function" ? <Knopf art="prim" data-geste="zne-nehmen" onClick={nimm}>{tt("Diesen Weg nehmen")}</Knopf> : null}
-          {hand || !erst ? knoepfe.slice(0, 1) : null}
+          {hand || !erst ? <Selbst lage={lage} heute={knoepfe.slice(0, 1)} onErledigt={(l) => Z.merken(satz, l, 0)} /> : null}
           <dl className="zne-werte zne-fragen" data-anker="zne.fragen">
             {e.antworten.warum !== e.was ? <Wert name="Warum" wert={tt(e.antworten.warum)} /> : null}
             <Wert name="Betrifft" wert={tt(e.antworten.wen)} />
