@@ -10,10 +10,14 @@ describe("mitten in « Genehmigen und Ersatz übernehmen »", () => {
 });
 const welt = () => { const week = { tag: "04.01-10.01.99", monday: "2099-01-05", blocks: [{ titles: ["Süd"], days: [{}], pers: [{ n: "Bert Beispiel", f: "HELFER" }] }] };
   return { fenster: () => ({ stammdaten: { mitarbeiter: [{ id: "a", name: "Ada Beispiel" }] }, weeks: [week], updateWeek: () => {}, antraege: [] }), woche: async () => week, plan: async () => ({ lage: (w, o) => { const x = w.blocks[o.block].pers[o.pi]; return { abwesender: x.n, funktion: x.f }; } }) }; };
-const wahl = (genau) => ({ titel: "T", genau, faelltAus: [], offen: [], schichten: [{ id: "04.01-10.01.99|0|0", weekTag: "04.01-10.01.99", block: 0, tag: 0, bau: "Süd", personen: [{ name: "Ada Beispiel", id: "a", funktion: "HELFER" }], bleiben: null }] });
+const ORT = "04.01-10.01.99|0|0", wahl = (genau, da = { [ORT]: ["Bert Beispiel"] }) => ({ titel: "T", genau, da, faelltAus: [], offen: [], schichten: [{ id: "04.01-10.01.99|0|0", weekTag: "04.01-10.01.99", block: 0, tag: 0, bau: "Süd", personen: [{ name: "Ada Beispiel", id: "a", funktion: "HELFER" }], bleiben: null }] });
 describe("in der Schicht ist keine Zeile frei", () => {
   it("der Knopf legt sie an, hinter den anderen ; das Blatt fragt weiter wie bisher", async () => {
     const T = await uebersetzen(wahl(true), welt()); expect(T.selbst).toEqual([]); expect(T.aktionen[0].werte).toMatchObject({ name: "Ada Beispiel", pi: 1, neueZeile: "HELFER" });
     expect((await uebersetzen(wahl(false), welt())).selbst[0].grund).toMatch(/keinen eindeutigen Platz/);
+  });
+  it("inzwischen hat jemand den Platz genommen : nichts wird dazugelegt, niemand steht zu viel da", async () => {
+    const T = await uebersetzen(wahl(true, { [ORT]: [] }), welt()); expect(T.aktionen.filter((a) => a.werte && a.werte.neueZeile)).toEqual([]); expect(T.selbst[0].grund).toBe("Inzwischen ist Bert Beispiel dort eingeteilt.");
+    const U = await uebersetzen(wahl(true, null), welt()); expect(U.aktionen.filter((a) => a.werte && a.werte.neueZeile)).toEqual([]); expect(U.selbst[0].grund).toMatch(/keinen eindeutigen Platz/);   // nicht bekannt, wer da stand : keine neue Zeile
   });
 });
