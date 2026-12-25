@@ -108,22 +108,32 @@
    ]
   },
   "src/modules/bestaetigung/repository.js": {
-   "lignes": 1186,
+   "lignes": 1187,
    "tranches": [
     [
      1177,
      1186,
      "Changement depuis le registre, relu le 25.12 (diff entier) : erinnerungZurueck : le rappel repris sort du compteur des rappels (seulement l'heure de ce geste) avec sa ligne de Verlauf ; bestaetigungTueren1224 donne les portes nues à rueckweg1224.js."
+    ],
+    [
+     1187,
+     1187,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : Z4 (25.12) : das bloße Öffnen einer Woche hebt unter der Planungsregel keine Zusage mehr auf ; `nurLesen` gibt die Konflikte ohne zu schreiben, `nur` schreibt nur den bejahten Fall und gibt die Antwort von vorher zurück. Ohne beides und mit Schlüssel aus : wie gestern."
     ]
    ]
   },
   "src/modules/bestaetigung/rueckweg1224.js": {
-   "lignes": 81,
+   "lignes": 96,
    "tranches": [
     [
      1,
      81,
      "Neuf, lu en entier le 25.12 : les retours : reprendre une semaine, un retour WhatsApp ou un cas clos ; motif obligatoire, l'image d'avant se remet seulement si rien n'a changé depuis ; Verlauf à chaque fois ; les cloches « bitte bestätigen » s'éteignent ; même file et même droit que la Bestätigung."
+    ],
+    [
+     82,
+     96,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : Z4 (25.12) : abwesenheitAufheben hebt nach einem Ja eine Zusage auf ; abwesenheitZurueckstellen stellt sie mit Grund zurück, nur wenn die geschriebene Uhrzeit noch steht, schließt den Fall, löscht beide Glocken und schreibt eine Zeile ins Verlauf."
     ]
    ]
   },
