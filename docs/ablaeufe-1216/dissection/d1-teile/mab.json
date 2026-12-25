@@ -43,7 +43,7 @@
       "profil": "mitarbeiter",
       "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht ; garde nurLesen SchichtFahrgemeinschaft.jsx:26) ; la porte exige d'être passager (fahrgemeinschaft/repository.js:1252 fgIstDabei)",
       "peutAussi": [],
-      "signaux": [{"type": "cloche", "ou": "src/modules/fahrgemeinschaft/repository.js:1268", "quoi": "fg-empfang → ma:<Fahrer> (Zusage du passager)", "devrait": false}, {"type": "verlauf", "ou": "src/modules/fahrgemeinschaft/repository.js:1259", "quoi": "empfang_bestaetigt", "devrait": false}],
+      "signaux": [{"type": "cloche", "ou": "src/modules/fahrgemeinschaft/repository.js:1271", "quoi": "fg-empfang → ma:<Fahrer> (Zusage du passager)", "devrait": false}, {"type": "verlauf", "ou": "src/modules/fahrgemeinschaft/repository.js:1262", "quoi": "empfang_bestaetigt", "devrait": false}],
       "doutes": "Monté par MaPlan (repli MQ2.plan aus, slot fahrgemeinschaft) ; le Plan palette a sa propre copie (maDesign2.fgIchKomme)."
     },
     {
@@ -58,7 +58,7 @@
       "profil": "mitarbeiter",
       "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht ; garde nurLesen SchichtFahrgemeinschaft.jsx:31)",
       "peutAussi": [],
-      "signaux": [{"type": "cloche", "ou": "src/modules/fahrgemeinschaft/repository.js:1601", "quoi": "Fahrgemeinschaft-Problem (passagier_offen) → dispo:fahrgemeinschaft + dispo:einsatzleiter", "devrait": false}],
+      "signaux": [{"type": "cloche", "ou": "src/modules/fahrgemeinschaft/repository.js:1604", "quoi": "Fahrgemeinschaft-Problem (passagier_offen) → dispo:fahrgemeinschaft + dispo:einsatzleiter", "devrait": false}],
       "doutes": "Motif obligatoire (frage pflicht). La Schicht n'est pas touchée, seulement la voiture."
     },
     {
@@ -73,7 +73,7 @@
       "profil": "mitarbeiter",
       "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht ; garde nurLesen SchichtFahrgemeinschaft.jsx:40)",
       "peutAussi": [],
-      "signaux": [{"type": "cloche", "ou": "src/modules/fahrgemeinschaft/repository.js:1601", "quoi": "Fahrgemeinschaft-Problem (sonstiges) → dispo:fahrgemeinschaft + dispo:einsatzleiter", "devrait": false}, {"type": "verlauf", "ou": "src/modules/fahrgemeinschaft/repository.js:1595", "quoi": "problem_gemeldet", "devrait": false}],
+      "signaux": [{"type": "cloche", "ou": "src/modules/fahrgemeinschaft/repository.js:1604", "quoi": "Fahrgemeinschaft-Problem (sonstiges) → dispo:fahrgemeinschaft + dispo:einsatzleiter", "devrait": false}, {"type": "verlauf", "ou": "src/modules/fahrgemeinschaft/repository.js:1598", "quoi": "problem_gemeldet", "devrait": false}],
       "doutes": ""
     },
     {
@@ -81,7 +81,7 @@
       "titre_de": "Automatischen Schritt stoppen (Nicht ausführen)",
       "appels": ["src/modules/maHeute/autopilotTerrain.js:57", "src/modules/maHeute/components/AutopilotTerrainKarte.jsx:42"],
       "ecrit": [{"art": "rpc", "cible": "autopilot_terrain_1214_einspruch (autopilot_terrain_1214_journal)"}],
-      "ecran": "Karte « Mitarbeiter-App » dans DispoAnforderungen (KommTeam) — src/modules/maHeute/components/AutopilotTerrainKarte.jsx:34 (monté src/modules/anforderungen/components/DispoAnforderungen.jsx:123)",
+      "ecran": "Karte « Mitarbeiter-App » dans DispoAnforderungen (KommTeam) — src/modules/maHeute/components/AutopilotTerrainKarte.jsx:34 (monté src/modules/anforderungen/components/DispoAnforderungen.jsx:125)",
       "bouton": "Nicht ausführen",
       "declencheur": "clic",
       "suivants": [],
@@ -508,7 +508,7 @@
       "profil": "mitarbeiter",
       "droit": "src/lib/roles.js:780 + Plan.jsx:492 (nurLesen)",
       "peutAussi": [],
-      "signaux": [{"type": "cloche", "ou": "src/modules/fahrgemeinschaft/repository.js:1268", "quoi": "fg-empfang → ma:<Fahrer>", "devrait": false}],
+      "signaux": [{"type": "cloche", "ou": "src/modules/fahrgemeinschaft/repository.js:1271", "quoi": "fg-empfang → ma:<Fahrer>", "devrait": false}],
       "doutes": "Copie de maHeute.fgIchKomme (même porte)."
     },
     {
@@ -523,7 +523,7 @@
       "profil": "mitarbeiter",
       "droit": "src/lib/roles.js:780 + Plan.jsx:492",
       "peutAussi": [],
-      "signaux": [{"type": "cloche", "ou": "src/modules/fahrgemeinschaft/repository.js:1601", "quoi": "passagier_offen → dispo:fahrgemeinschaft + dispo:einsatzleiter", "devrait": false}],
+      "signaux": [{"type": "cloche", "ou": "src/modules/fahrgemeinschaft/repository.js:1604", "quoi": "passagier_offen → dispo:fahrgemeinschaft + dispo:einsatzleiter", "devrait": false}],
       "doutes": ""
     },
     {
@@ -538,15 +538,15 @@
       "profil": "mitarbeiter",
       "droit": "src/lib/roles.js:780 + Plan.jsx:492",
       "peutAussi": [],
-      "signaux": [{"type": "cloche", "ou": "src/modules/fahrgemeinschaft/repository.js:1601", "quoi": "sonstiges → dispo:fahrgemeinschaft + dispo:einsatzleiter", "devrait": false}],
+      "signaux": [{"type": "cloche", "ou": "src/modules/fahrgemeinschaft/repository.js:1604", "quoi": "sonstiges → dispo:fahrgemeinschaft + dispo:einsatzleiter", "devrait": false}],
       "doutes": ""
     },
     {
       "id": "maDesign2.tagNachmelden",
       "titre_de": "Arbeitstag nachmelden",
-      "appels": ["src/modules/maDesign2/stunden/Stunden.jsx:392", "src/legacy/App.jsx:19658"],
+      "appels": ["src/modules/maDesign2/stunden/Stunden.jsx:394", "src/legacy/App.jsx:19658"],
       "ecrit": [{"art": "kv", "cible": "state:antraege (submit NACHMELDUNG)"}],
-      "ecran": "Stunden · Feuille « Tag nachmelden » (NachmeldenForm) — src/modules/maDesign2/stunden/Stunden.jsx:389",
+      "ecran": "Stunden · Feuille « Tag nachmelden » (NachmeldenForm) — src/modules/maDesign2/stunden/Stunden.jsx:391",
       "bouton": "Tag nachmelden",
       "declencheur": "clic",
       "suivants": ["zeitMeldung.pruefen"],
@@ -559,9 +559,9 @@
     {
       "id": "maDesign2.zeitReklamieren",
       "titre_de": "Zeiten reklamieren / bestreiten",
-      "appels": ["src/modules/maDesign2/stunden/Stunden.jsx:393", "src/legacy/App.jsx:19658"],
+      "appels": ["src/modules/maDesign2/stunden/Stunden.jsx:395", "src/legacy/App.jsx:19658"],
       "ecrit": [{"art": "kv", "cible": "state:antraege (submit Reklamation)"}],
-      "ecran": "Stunden · Tag-Blatt → Feuille « Reklamieren » — src/modules/maDesign2/stunden/Stunden.jsx:400",
+      "ecran": "Stunden · Tag-Blatt → Feuille « Reklamieren » — src/modules/maDesign2/stunden/Stunden.jsx:402",
       "bouton": "Reklamieren",
       "declencheur": "clic",
       "suivants": ["zeitMeldung.pruefen"],
@@ -613,7 +613,7 @@
       "profil": "mitarbeiter",
       "droit": "src/lib/roles.js:780 + teamSprache.js:22 (nurLesen) + supabase/migrations/20261108220200_ma_chat_sprachnachrichten.sql:164",
       "peutAussi": [],
-      "signaux": [{"type": "nachricht", "ou": "src/modules/maTeamB1/teamSprache.js:37", "quoi": "bulle vocale dans le fil", "devrait": false}],
+      "signaux": [{"type": "nachricht", "ou": "src/modules/maTeamB1/teamSprache.js:36", "quoi": "bulle vocale dans le fil", "devrait": false}],
       "doutes": "Bouton du micro dans chat/components/ChatSprache.jsx (hors part)."
     },
     {

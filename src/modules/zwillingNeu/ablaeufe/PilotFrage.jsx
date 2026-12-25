@@ -3,6 +3,7 @@
 // et se lit ici. Ce qui est déjà demandé est relu au serveur : rouvrir la feuille ne redemande rien. Aucune étape, aucune Frist, aucun porteur ne change.
 import { useEffect, useState } from "react";
 import { tt } from "../../../i18n.js";
+import { fehlerKlartext } from "../../../lib/fehlerKlartext.js";
 import { ZnKnopf } from "../kern/Karten.jsx";
 import { pilotFrage } from "./pilotFrage.js";
 
@@ -32,7 +33,7 @@ export default function PilotFrage({ e, ich, heute, porten = PORTEN }) {
   const f = pilotFrage(e, { heute, ich }), id = f && f.id, [meine, setMeine] = useState(undefined), [laeuft, setLaeuft] = useState(false), [nein, setNein] = useState(null);
   useEffect(() => { let lebt = true; if (id) (async () => { if (!(await porten.an())) return; const m = await porten.meine(); if (lebt) setMeine(m); })().catch(() => {}); return () => { lebt = false; }; }, [id, porten]);
   if (!f || !meine) return null;   // pas lu : on ne propose pas une question qui est peut-être déjà partie
-  const tun = async (was) => { if (laeuft) return; setLaeuft(true); setNein(null); try { const t = await was(); if (t) setNein(t); } catch (x) { setNein((x && x.message) || "Der Server hat das nicht angenommen."); } const m = await porten.meine(); if (m) setMeine(m); setLaeuft(false); };
+  const tun = async (was) => { if (laeuft) return; setLaeuft(true); setNein(null); try { const t = await was(); if (t) setNein(t); } catch (x) { setNein(fehlerKlartext(x) || "Der Server hat das nicht angenommen."); } const m = await porten.meine(); if (m) setMeine(m); setLaeuft(false); };
   return <PilotFrageBild f={f} stand={meine.find((x) => x.id === f.id) || null} laeuft={laeuft} nein={nein} onJa={() => tun(async () => { await porten.fragen(f, ich); })}
     onZurueck={() => tun(async () => ((await porten.zurueck(f.id)) ? null : "Diese Frage ist schon beantwortet oder zurückgenommen."))} />;
 }

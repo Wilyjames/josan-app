@@ -1083,7 +1083,7 @@ SUPABASE_SPEICHER.stillSeit = function stillSeit(key, ab) {
   if (!z || z.status !== "SUBSCRIBED" || !z.seit || !(Date.parse(z.seit) <= ab)) return false;
   const zuletzt = echtzeitZuletzt.get(key);
   return !(zuletzt >= ab);
-};
+}; SUPABASE_SPEICHER.stillZeugnis = function stillZeugnis() { const z = echtzeitKanal ? kanalZustand("app_state_rt") : null, seit = z && z.status === "SUBSCRIBED" ? Date.parse(z.seit) : NaN; return seit > 0 ? { seit, keys: [...echtzeitZuletzt] } : null; };   // Z1 25.12 (lesen:still_1225, AUS) : la même preuve, à remettre au Worker (lib/frische.js)
 let liesZeileModul = null; SUPABASE_SPEICHER.abwesendStillSeit = function abwesendStillSeit(key, ab) { if (typeof key !== "string" || !key || !liesZeileModul) return false; try { if (eigenSchluessel(key) || parTuer(key) || liesZeileModul.liesZeileDomaene(key)) return false; } catch { return false; } return SUPABASE_SPEICHER.stillSeit(key, ab) === true; };   // LOT H (03.11.2026) — L'ABSENCE ATTESTÉE : vrai seulement si la clé est lue de la LIGNE app_state (ni porte de tables kv_tabellen_lesen, ni part du Mitarbeiter, ni lignes kv_zeilen_lesen — leurs écritures ne passent pas toutes par app_state_signal) ET que stillSeit(key, ab) tient ; lu par lib/storage.js#abwesendGilt (une clé lue absente n'est pas relue tant que rien n'a été signalé) ; modules pas encore chargés ou doute : faux, on relit comme avant ; ligne neutre (LAUF 4) /** Banc : la porte paginée comme au premier appel. */
 SUPABASE_SPEICHER._praefixSeiteFuerBank = () => { praefixSeiteTuerFehlt = false; };
 

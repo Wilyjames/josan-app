@@ -3,6 +3,7 @@
 .loes .loes-feld label { display: grid; gap: 4px; margin: 0; font-size: 12.5px; line-height: 18px; font-weight: 500; color: var(--tx-muted); }
 .loes .loes-feld :is(input, select, textarea) { width: 100%; min-width: 0; min-height: 40px; margin: 0; box-sizing: border-box; }
 .loes .loes-feld .datum-feld { width: 100%; }
+.loes .loes-feld .datum-feld.datum-feld input { min-height: 0; height: 100%; }
 .loes .loes-paar { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
 .loes .loes-wahl { display: grid; gap: 6px; }
 .loes .loes-wahl button.loes-weg { display: grid; gap: 0; justify-items: start; width: 100%; padding: 8px 12px; text-align: left; white-space: normal; }
@@ -13,6 +14,7 @@
 .loes.loes.fertig { grid-template-columns: 8px minmax(0, 1fr); align-items: baseline; gap: 0 10px; }
 .loes.fertig > i { translate: 0 -1px; }
 .loes.fertig p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; }
+.loes-links { display: inline-flex; flex: none; gap: 0 10px; }
 .loes.fertig p > small { flex: 1 0 100%; }
 .loes button.loes-link.loes-link { flex: none; width: auto; min-height: 32px; margin: 0; padding: 0; border: 0; border-radius: 4px; background: none; box-shadow: none; color: var(--tx-body); font: inherit; font-size: 13.5px; line-height: 20px; font-weight: 600; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 3px; cursor: pointer; }
 .loes button.loes-link.loes-link:hover:not(:disabled) { color: var(--tinte); text-decoration-color: currentColor; }
@@ -73,3 +75,5 @@
 .loes .loes-stand li b { font-weight: 600; color: var(--tinte); }
 .loes .loes-stand > .loes-hilfe { color: var(--tinte); }
 .loes .loes-stand > button.loes-weg { background: var(--flaeche); }
+/* im offenen Fall : keine Kiste in der Karte, nur die Zeilen */
+.loes.loes[data-einzeln] .loes-stand { margin: 0; padding: 0; border-radius: 0; background: none; }

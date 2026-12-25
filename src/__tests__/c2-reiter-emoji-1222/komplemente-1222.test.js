@@ -90,7 +90,7 @@ describe("④ PLAN 22.12 — les deux compléments de « Übernehmen » dans App
   it("un seul des deux, un doublé ou un mot changé → lève", () => {
     expect(() => ohneHand(t.replace(HAND_APP.imp, ""), p)).toThrow(/import ×0/);
     expect(() => ohneHand(t + HAND_APP.imp, p)).toThrow(/import ×2/);
-    expect(() => ohneHand(t.replace("updateWeek:props.updateWeek,wocheFertig", "updateWeek:props.updateWeek,geheim:1,wocheFertig"), p)).toThrow(/appel ×0/);
+    expect(() => ohneHand(t.replace(HAND_APP.auf, HAND_APP.auf.replace("updateWeek:props.updateWeek,", "updateWeek:props.updateWeek,geheim:1,")), p)).toThrow(/appel ×0/);
   });
 });
 
