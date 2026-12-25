@@ -269,5 +269,15 @@ Comment : 63 écrans, chacun de leurs onglets ouvert par un appui, direction, 14
 | Planung, Lohn, Zeiterfassung, Urlaub, Personal, Verwaltung, Fuhrpark, Unterkunft, Kunden, Chat | rien : chaque onglet, bouton, filtre, date, colonne et recherche retrouvé | — |
 | Einstellungen | rien dans les écrans (Mein Konto, Stammdaten, Speicher) ; « Einstellungen » du Zwilling n'existait pas le 17.12. | — |
 
-**Mots changés, pas remis, à dire au Chef s'il les veut comme avant** (l'écran et le geste sont là) : « Reset » → « Passwort zurücksetzen » ; « App-Cache leeren & neu laden » → « App neu laden » (table des mots du 23.12.) ; « Alle empfangenen Uploads löschen » → « Empfangene Uploads löschen » (les LN seulement si on coche) ; « Führerschein-Datenbank » → « Führerscheine » ; « Neue Anfragen von Mitarbeitern » → « Eingeplant, noch ohne Unterkunft » ; « Netto h » → « Netto Std. » ; « Josan-Assistent » → « Wily ».
+**Mots changés depuis le 17.12. : d'où ils viennent, ce qui est fait**
+| 17.12. | Changé en | D'où | Fait |
+|---|---|---|---|
+| Neue Anfragen von Mitarbeitern | Eingeplant, noch ohne Unterkunft | 14fb2c037bd, 23.12. ; décidé par COORD4, pas un mot du Chef | ancien nom remis, 25175be92a8 ; la deuxième ligne dit que la liste vient du plan |
+| Führerschein-Datenbank | Führerscheine | ea6a605e3e5, 23.12., table des mots d'informatique ; aucun mot du Chef trouvé | ancien nom remis, 25175be92a8 |
+| Parameter bearbeiten · Parameter speichern | Werte ändern · Werte speichern | la même table | anciens noms remis, 25175be92a8 |
+| Reset | Passwort zurücksetzen | 67484970c31, 23.12., boutons anglais en allemand | gardé : mot étranger traduit (COORD) |
+| App-Cache leeren & neu laden | App neu laden | ea6a605e3e5, 23.12. | gardé : mot étranger traduit |
+| Netto h · Ist h · Σ h | Netto Std. · Ist Std. · Σ Std. | feuille des ordres 01-ORDRES-CHEF.md : « Std. », jamais « h » | gardé |
+| Alle empfangenen Uploads löschen | Empfangene Uploads löschen | 2cff4978d21, 23.12. : le bouton n'efface plus les LN d'office | gardé, sinon il promettrait trop ; avec la case cochée il s'appelle de nouveau « Alle empfangenen … » |
+| Josan-Assistent | Wily | le Chef | gardé |
 **Pas regardé ici** : les autres profils au bureau (Z3 a joué l'Administrator), le téléphone (MA-TELEFON), Lage (Z1), et si les boutons font encore leur travail.
