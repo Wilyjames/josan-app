@@ -21,3 +21,8 @@ it("nach einer offenen Karte ist eine kurze Frage eine neue Frage, kein fehlende
   expect(["freie betten", "in welchem haus wohnt anna"].map((s) => neuerAuftragHaus(s, o))).toEqual([true, true]);
   expect(["bis Freitag", "Haus Muster", "1.800 Euro"].map((s) => neuerAuftragHaus(s, o))).toEqual([false, false, false]);
 });
+it("« Vom 28.12. bis 30.12. » nachgereicht : « Vom » ist kein Name", async () => {
+  const { fremdesWort } = await import("../../modules/assistent/voll1224/haus-hilfe.js"), P1 = [{ name: "Max Muster" }];
+  for (const s of ["Vom 28.12. bis 30.12.", "Ab Montag", "Bis Freitag", "Für drei Nächte"]) expect([s, fremdesWort(`Buche eine Unterkunft für Max Muster in , : ${s}`, P1)]).toEqual([s, null]);
+  expect(fremdesWort("Buche eine Unterkunft für Max Muster und Xaver", P1)).toBe("Xaver");
+});
