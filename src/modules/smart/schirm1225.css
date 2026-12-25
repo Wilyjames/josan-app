@@ -6,8 +6,8 @@
 @media screen and (min-width: 1021px) {
   .side .side-nav.side-nav { overflow-x: hidden; }
 
-  .shell .content :is(.table-scroll, .tbl-wrap, .table-scroll > .tbl):not(#_):not(.stamm-schirm *, .rf-komm-antr *, .dz-tabelle > *, .mat-mod *, .mat-verf *):not(:has(tbody > tr:nth-child(41))) { max-height: none; }
-  .shell .content .sec-b:not(#_):not(.stamm-schirm *, .rf-komm-antr *, .mat-mod *, .mat-verf *):not(:has(> :nth-child(31))) { max-height: none; }
+  .shell .content :is(.table-scroll, .tbl-wrap, .table-scroll > .tbl):not(#_):not(.stamm-schirm *, .rf-komm-antr *, .dz-tabelle > *, .mat-mod *, .mat-verf *, .rf-fuhrpark, .rf-fuhrpark *, .uk-bereich *, .fg-bereich *, [data-anker="fzzuord"] *, [data-anker^="fzbedarf"] *):not(:has(tbody > tr:nth-child(41))) { max-height: none; }
+  .shell .content .sec-b:not(#_):not(.stamm-schirm *, .rf-komm-antr *, .mat-mod *, .mat-verf *, .rf-fuhrpark, .rf-fuhrpark *, .uk-bereich *, .fg-bereich *, [data-anker="fzzuord"] *, [data-anker^="fzbedarf"] *):not(:has(> :nth-child(31))) { max-height: none; }
 
   .rf-lohn-monat .sec.no-print > .sec-b:has(> .drow > .linkbtn) { padding-block: 4px 8px; }
   .rf-lohn-monat .sec.no-print > .sec-b:has(> .drow:nth-child(31)) { max-height: 572px; scroll-snap-type: y mandatory; }
@@ -18,7 +18,7 @@
 
 @media screen and (min-width: 1021px) {
   /* Bestätigungen · Stand der ganzen Woche : la liste entière, pas une boîte. */
-  .shell .content :is(.feed-scroll, .uke-liste):not(#_):not(:has(> :nth-child(31))) { max-height: none; }
+  .shell .content :is(.feed-scroll, .uke-liste):not(#_):not(.uk-bereich *):not(:has(> :nth-child(31))) { max-height: none; }
   /* Lohn-Monat : la barre d'outils tient sur une ligne. */
   .rf-lohn-monat .plan-toolbar > .inp.search { flex: 1 1 130px; width: auto; min-width: 130px; max-width: 280px; }
   /* Stundenlöhne : les treize fonctions tiennent dans la carte, le nom sur deux lignes au plus. */
@@ -38,7 +38,7 @@
 
 @media screen and (min-width: 1021px) {
   /* Aufgaben, Überwachung, Wochen-Übersicht : la page défile, pas la liste (Eskalationen et Entscheidungen, très longues, gardent leur cadre). */
-  .shell .content .kf-liste:not(#_):not(.esk-liste, .ef-liste, .rf-komm-antr *, .mat-mod *, .mat-verf *):not(:has(> :nth-child(31))) { max-height: none; }
+  .shell .content .kf-liste:not(#_):not(.esk-liste, .ef-liste, .rf-komm-antr *, .mat-mod *, .mat-verf *, .rf-fuhrpark, .rf-fuhrpark *, .uk-bereich *, .fg-bereich *, [data-anker="fzzuord"] *, [data-anker^="fzbedarf"] *):not(:has(> :nth-child(31))) { max-height: none; }
   .shell .content .matrix-scroll:not(#_):not(.wochenplan *):not(:has(tbody > tr:nth-child(41))) { max-height: none; }
   /* Vertragliche Wochenstunden : tout sur une ligne, aussi à 1280. */
   .shell .content [data-testid="vws-zeile"] > .kf-lt-akt:not(#_) { display: flex; flex-flow: row nowrap; align-items: center; justify-content: flex-start; gap: 12px; margin: 0; padding: 0; }
