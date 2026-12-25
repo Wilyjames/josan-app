@@ -47,8 +47,12 @@ describe("MA-Weg · direkte Pfade, faule Reiter-Teile", () => {
     // App.jsx die Datei direkt, verwechselt scripts/v10/lauf4/liens.mjs die beiden gleichnamigen
     // Funktionen und LIENS-PLAN verliert ≈ 990 Zeilen (Bisektion : App.jsx:427). Die fünf Namen
     // dieser Datei kommen deshalb weiter über das Barrel ; alles andere aus ln direkt.
-    // AUSNAHME wilyPlattform1224 (24.12) : index.js ist kein Barrel, es IST die kleine Tür (WilyTor, der Start) ; der Schirm selbst kommt faul nach.
-    expect(barrels).toEqual(["src/modules/ln/index.js", "src/modules/wilyPlattform1224/index.js"]);
+    // 25.12 : `wilyPlattform1224/index.js` est la PORTE du module (WilyTor, wilyStartVorab : son propre code), pas un barrel —
+    // il ne réexporte que les clés de schalter.js, et le cadre (Plattform.jsx) reste paresseux. Vérifié ici, pas cru.
+    const PORTE = "src/modules/wilyPlattform1224/index.js", tor = fs.readFileSync(path.resolve(PORTE), "utf8");
+    expect([...ohneKommentar(tor).matchAll(/export\s*(?:\*|\{[^}]*\})\s*from\s*["']([^"']+)["']/g)].map((m) => m[1])).toEqual(["./schalter.js"]);
+    expect(H).not.toContain("src/modules/wilyPlattform1224/Plattform.jsx");
+    expect(barrels.filter((f) => f !== PORTE)).toEqual(["src/modules/ln/index.js"]);
     expect(APP).toMatch(/^import \{ seedeDemoLn \} from "\.\.\/modules\/ln\/repository\.js"; import \{ seedeDemoLnManagement, lnManagementRepository, TANKBELEG_ZUORDNUNG_QK, LN_ESKALATION_SCHWELLE, lnAblehnungEskalieren \} from "\.\.\/modules\/ln\/index\.js";/m);
     expect(APP.match(/from "\.\.\/modules\/[a-z_]+\/index\.js"/g)).toHaveLength(1);
     expect(H.length).toBeGreaterThan(400);   // die Hülle ist wirklich gelaufen

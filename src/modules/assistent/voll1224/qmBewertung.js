@@ -4,7 +4,7 @@
 import { txt, klein, nein, rufNeu, RUECKNAHME, maVon, homonym, ortGenannt } from "../handelnBueroHilfe.js"; import { personenImSatz } from "../handelnEmpfaenger.js";
 import { anzeigeTag, berlinTag } from "../../../lib/dates.js"; import { kurz, teilen, ohneEnde, enthaelt, lies } from "./projektHilfe.js";
 
-export const BW_TUER = Object.freeze({ NEU: "vorfallErfassen", ERLEDIGT: "vorfallErledigt", LOESCHEN: "vorfallLoeschen", SCHULD: "schuldfrageEntscheiden", VORSCHLAG: "notenVorschlagEntscheiden", PUNKT: "notenPunktEintragen", PUNKT_WEG: "notenPunktZurueck" });
+export const BW_TUER = Object.freeze({ NEU: "vorfallErfassen", ERLEDIGT: "vorfallErledigt", ANTWORT: "vorfallAntwort", LOESCHEN: "vorfallLoeschen", SCHULD: "schuldfrageEntscheiden", VORSCHLAG: "notenVorschlagEntscheiden", PUNKT: "notenPunktEintragen", PUNKT_WEG: "notenPunktZurueck" });
 const L = (x) => (Array.isArray(x) ? x : []), KEY = "state:notation", UNGELESEN = "Die Bewertungen sind nicht gelesen. Es wird nichts geändert.", BLEIBT = "Das lässt sich nicht zurückholen.";
 const repo = async () => (await import("../../notation/repository.js")).notationRepository, logik = () => import("../../notation/logic.js");
 const tagVon = (iso) => anzeigeTag(berlinTag(iso) || txt(iso).slice(0, 10)), schritt = (porte, args, text) => ({ porte, args, text });
@@ -14,7 +14,7 @@ const nameVon = (o, id) => txt((maVon(o.welt).find((m) => m && txt(m.id) === txt
 /** Qui est nommé : une personne, sinon la phrase d'arrêt. `frei` : personne n'est nommé, ce n'est pas une erreur. */
 function person(o, kopf) { const { personen, mehrdeutig } = personenImSatz(kopf, maVon(o.welt)); return mehrdeutig.length ? { halt: homonym(mehrdeutig) } : { p: personen.length === 1 ? personen[0] : null, alle: personen }; }
 const fall = (s) => [txt(s.baustelle), txt(s.betreff)].filter(Boolean).join(": "), NUMMER = /\b(?:nummer|nr\.?)\s*(\d{1,2})\b/iu;
-const LEER = /^(?:die|der|das|den|dem|zur|zum|von|vom|mit|bei|auf|und|ist|wird|bitte|stellungnahme|stellungnahmen|vorfall|vorfalls|erledigt|fertig|schuldfrage|schuld|verschulden|verschuldet|unverschuldet|kein|keine|keinen|nicht|trägt|hat|setz\p{L}*|schließ\p{L}*|lösch\p{L}*|entscheid\p{L}*|nummer|fall|baustelle)$/u;
+const LEER = /^(?:die|der|das|den|dem|zur|zum|von|vom|mit|bei|auf|und|ist|wird|bitte|stellungnahme|stellungnahmen|vorfall|vorfalls|erledigt|fertig|schuldfrage|schuld|verschulden|verschuldet|unverschuldet|kein|keine|keinen|nicht|trägt|hat|setz\p{L}*|schließ\p{L}*|lösch\p{L}*|entscheid\p{L}*|nummer|fall|baustelle|antwort|trag|eintragen|schreib|erfass|notier|ein)$/u;
 const worte = (s) => klein(s).split(/[^\p{L}\p{N}]+/u).filter((w) => w.length >= 3 && !LEER.test(w));
 /** Un seul Vorfall : la personne nommée, puis la Baustelle ou les mots du Betreff ; « Nummer 2 » dans la liste montrée. */
 async function vorfall(o, kopf, bsp, { p = null, passt = () => true, leer }) {
@@ -35,6 +35,11 @@ async function neuLesenGeste(o) {
 async function erledigtLesen(o) {
   const v = await vorfall(o, o.satz, "Zum Beispiel: Die Stellungnahme zu Hanau ist erledigt", { passt: (s) => s.status !== "erledigt", leer: "Es gibt keinen offenen Vorfall." }); if (v.halt) return v;
   const { unbeantwortetVon } = await logik(), stumm = L(unbeantwortetVon(v.s)).map((id) => nameVon(o, id)); return { zeilen: [["Vorfall", fall(v.s)], ["Noch ohne Antwort", stumm.length ? kurz(stumm) : "niemand"]], offen: stumm.length ? ["Danach wird niemand mehr nach einer Antwort gefragt."] : [], schritt: schritt(BW_TUER.ERLEDIGT, { id: v.s.id, status: "erledigt" }, "Den Vorfall auf erledigt setzen") };
+}
+async function antwortLesen(o) {
+  const bsp = "Zum Beispiel: Trag die Antwort von Max Muster zum Vorfall in Hanau ein: Weste lag im Auto"; const { kopf, text } = teilen(o.satz), w = person(o, kopf); if (w.halt) return w; if (!w.p) return { halt: `Wily braucht genau eine Person. ${bsp}` }; const v = await vorfall(o, kopf, bsp, { p: w.p, leer: `${w.p.name} ist in keinem Vorfall genannt.` }); if (v.halt) return v;
+  const alt = txt(((v.s.antworten || {})[w.p.maId] || {}).text), zeilen = [["Vorfall", fall(v.s)], ["Person", w.p.name], ["Antwort", text || "fehlt"], ...(alt ? [["Bisher", alt]] : [])]; if (!text) return { halt: `Was hat ${w.p.name} gesagt? ${bsp}`, zeilen };
+  return { zeilen, offen: [alt ? "Die frühere Antwort bleibt im Vorfall stehen." : "Wenn alle geantwortet haben, ist der Vorfall erledigt.", BLEIBT], schritt: schritt(BW_TUER.ANTWORT, { id: v.s.id, mitarbeiterId: w.p.maId, text }, "Die Antwort eintragen") };
 }
 async function loeschenLesen(o) {
   const bsp = "Zum Beispiel: Lösche den Vorfall in Hanau: doppelt erfasst"; const { kopf, text } = teilen(o.satz), v = await vorfall(o, kopf, bsp, { leer: "Es ist kein Vorfall erfasst." }); if (v.halt) return v;
@@ -76,6 +81,7 @@ const FRAGE = /\?$|^(?:wer|was|wie|wo|wann|welche\w*|warum|wieso|weshalb|gibt|is
 export const BEWERTUNG_GESTEN = Object.freeze([
   G("bw-vorschlag", "Vorschlag zur Bewertung entscheiden", /^(?:bitte\s+)?(?:nimm|lehn\p{L}*|akzeptier\p{L}*|verwirf)\s+.*\b(?:notenvorschlag|bewertungsvorschlag|vorschlag\s+(?:zur|für\s+die)\s+(?:bewertung|note|pünktlichkeit))\b/iu, vorschlagLesen),
   G("bw-schuld", "Schuldfrage entscheiden", new RegExp(`\\bschuldfrage\\b|\\b(?:verschuldet|unverschuldet|verschulden|schuld)\\b.*\\b${VOR}\\b|\\b${VOR}\\b.*\\b(?:verschuldet|unverschuldet|verschulden|schuld)\\b`, "iu"), schuldLesen),
+  G("bw-antwort", "Antwort zum Vorfall eintragen", new RegExp(`^(?:bitte\\s+)?(?:trag|schreib|erfass|notier)\\p{L}*\\s+(?:die\\s+)?antwort\\b.*\\b${VOR}\\b|^(?:bitte\\s+)?(?:trag|schreib|erfass|notier)\\p{L}*\\s+(?:die\\s+)?stellungnahme\\s+von\\b`, "iu"), antwortLesen),
   G("bw-erledigt", "Vorfall erledigt", new RegExp(`^(?:bitte\\s+)?(?:(?:der|die)\\s+)?${VOR}\\b.*\\b(?:erledigt|abgeschlossen)[.!]*$|^(?:bitte\\s+)?(?:schließ|schliess|setz|hak)\\p{L}*\\s+.*\\b${VOR}\\b`, "iu"), erledigtLesen),
   G("bw-loeschen", "Vorfall löschen", new RegExp(`^(?:bitte\\s+)?(?:lösch|entfern)\\p{L}*\\s+.*\\b${VOR}\\b`, "iu"), loeschenLesen),
   G("bw-neu", "Vorfall erfassen", new RegExp(`^(?:bitte\\s+)?(?:erfass|öffne|leg|schreib|trag|notier|halt)\\p{L}*\\s+.*\\b${VOR}\\b`, "iu"), neuLesenGeste),
@@ -89,6 +95,7 @@ export const bewertungTueren = () => ({
   [BW_TUER.NEU]: mit(async (r, { baustelle, betreff, verursacher, ruf, von }) => (await r.stellungnahmeSpeichern({ baustelle, betreff, verursacher, erstelltVon: von, clientRequestId: ruf })).id),
   vorfallErfassenWeg: mit((r, { ergebnis }) => r.stellungnahmeLoeschen((ergebnis || {}).id, RUECKNAHME).then((x) => x.id)),
   [BW_TUER.ERLEDIGT]: mit(async (r, { id, status, von }) => (await r.stellungnahmeStatus({ id, status, wer: von })).id), vorfallErledigtWeg: mit(async (r, { id, von }) => (await r.stellungnahmeStatus({ id, status: "offen", wer: von })).id),
+  [BW_TUER.ANTWORT]: mit(async (r, { id, mitarbeiterId, text, von }) => { await r.stellungnahmeAntworten({ id, mitarbeiterId, text, wer: von }); return id; }),
   [BW_TUER.LOESCHEN]: mit(async (r, { id, grund }) => (await r.stellungnahmeLoeschen(id, grund)).id),
   [BW_TUER.SCHULD]: mit(async (r, { id, mitarbeiterId, entscheidung, begruendung, von }) => { await r.schuldEntscheiden({ id, mitarbeiterId, entscheidung, begruendung, entschiedenVon: von }); return id; }),
   schuldfrageZurueck: mit(async (r, { id, mitarbeiterId, vorher, vorherGrund, von }) => { await r.schuldEntscheiden({ id, mitarbeiterId, entscheidung: vorher || "offen", begruendung: vorherGrund || RUECKNAHME, entschiedenVon: von }); return id; }),

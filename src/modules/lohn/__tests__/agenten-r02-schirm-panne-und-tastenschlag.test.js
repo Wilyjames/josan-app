@@ -130,7 +130,7 @@ describe("R02 · l'écran du Stundenzettel et la panne de ses sources", () => {
     expect(BUERO).toContain("const k = await sGet(BUERO_KONFIG_KEY, {});");
     // Et `sGet` attrape tout : le rejet n'atteint jamais la requête.
     expect(SPEICHER, "hors ligne : dernier état connu, pas une erreur")
-      .toContain("catch(e){ // hors ligne / réseau : dernier état connu");
+      .toMatch(/catch\(e\)\{(?:if\(grossFehlt\(key\)\)await grossHolen\(key\);)? \/\/ hors ligne \/ réseau : dernier état connu/);   // 25.12 : une grande copie se cherche d'abord en IndexedDB, même repli
     // 03.09 (15 h 30) : le repli n'est plus PARTAGÉ (finition) — `repliKopie(fb)`
     // rend une copie, deux lectures ne se passent plus le même objet. Ce que
     // ce banc garde est inchangé : ce `catch` rend un repli, jamais un rejet.

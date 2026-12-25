@@ -9,11 +9,13 @@ import { darfPlanspiel } from "../rechte/planspielRechte.js";
 import { KANAL, LOEST_SCHALTER, VERSION, URSACHEN, dingeRein, ids } from "../../../lib/zwilling/loesen/vertrag.js";
 import { knoepfeFuer } from "../../../lib/zwilling/loesen/register.js";
 import { ausfuehren, machbarLesen, wahlLesen, werJetzt, wissenLesen, zuruecknehmen } from "../../../lib/zwilling/loesen/ausfuehren.js";
+import { beweisStarten } from "../../../lib/zwilling/loesen/beweis-lauf.js";
+import { schrittWort } from "../../../lib/zwilling/loesen/beweis.js";
 import { erinnertLesen } from "../../../lib/zwilling/loesen/erinnern.js";
 import { pfad as adresseVon, schirmName } from "../direkt/gesten/tabelle.js";
 import { schalterAn } from "../../../lib/schalterKarte.js";
 
-export const AN_MARKE = "josan-planspiel-loesen-an", ARTEN = Object.freeze(["loesung-lesen", "loesung-wahl", "loesung-tun", "loesung-zurueck"]);
+export const AN_MARKE = "josan-planspiel-loesen-an", ARTEN = Object.freeze(["loesung-lesen", "loesung-wahl", "loesung-tun", "loesung-zurueck", "loesung-nachlesen"]);
 export const loestAn = (an = schalterAn) => { try { return an(LOEST_SCHALTER) === true; } catch { return false; } };
 const TAKT = 20000, MERKEN = 200, txt = (v, n = 80) => (typeof v === "string" || typeof v === "number" ? String(v).slice(0, n) : "");
 
@@ -21,15 +23,17 @@ const TAKT = 20000, MERKEN = 200, txt = (v, n = 80) => (typeof v === "string" ||
 const oeffnenVon = (o) => { const pfad = o && adresseVon(o.view); return pfad ? { oeffnen: { text: txt(o.text), pfad, schirm: schirmName(o.view), seg: txt(o.lohnSeg) || null, anker: txt(o.anker) || null, monat: txt(o.monat, 7) || null } } : {}; };
 
 /** @param sag (message) → la page ; les autres pièces : les vraies, ou celles d'un banc */
-export function empfangNeu({ wer = werJetzt, tun = ausfuehren, zurueck = zuruecknehmen, wahl = wahlLesen, wissen = wissenLesen, machbar = machbarLesen, erinnert = erinnertLesen, darf = () => darfPlanspiel("lesen") } = {}) {
+export function empfangNeu({ wer = werJetzt, tun = ausfuehren, zurueck = zuruecknehmen, wahl = wahlLesen, wissen = wissenLesen, machbar = machbarLesen, erinnert = erinnertLesen, beweis = beweisStarten, darf = () => darfPlanspiel("lesen") } = {}) {
+  const BLICK = new Map();   // nr de l'appui → la relecture en cours (beweis-lauf.js, clé zwilling:dossier_1225)
   const LAUF = new Map();   // nr de l'appui → { zurueck, getan } : le retour reste ici, la page n'en connaît que l'existence
   return async function annehmen(d, sag) {
     const nr = txt(d.nr), m = (art, x) => sag({ kanal: KANAL, v: VERSION, art, nr, ...x }), nein = (text) => m("loesung-stand", { ok: false, getan: [], nicht: [], text, namen: [], zurueck: false });
     if (!nr) return; if (d.v !== VERSION) return nein("Der Digitale Zwilling ist eine andere Fassung als die App. Bitte neu laden.");
     const w = wer(), ursache = txt(d.ursache), dinge = dingeRein(d.dinge); if (!w.drole || !darf()) return nein("Dein Profil hat den Digitalen Zwilling nicht offen.");
+    if (d.art === "loesung-nachlesen") { const b = BLICK.get(txt(d.von)); return b ? b.neu() : undefined; }
     if (d.art === "loesung-zurueck") {
       const x = LAUF.get(txt(d.von)); if (!x) return nein("Das lässt sich von hier nicht mehr zurücknehmen."); LAUF.delete(txt(d.von));
-      const r = await zurueck(x.zurueck, x.getan, w); if (!r.ok) LAUF.set(txt(d.von), x); return m("loesung-stand", { ok: r.ok, getan: r.getan, nicht: r.nicht, text: r.text, namen: [], zurueck: false, zurueckgenommen: r.ok });
+      const r = await zurueck(x.zurueck, x.getan, w); if (!r.ok) LAUF.set(txt(d.von), x); else { const b = BLICK.get(txt(d.von)); BLICK.delete(txt(d.von)); if (b) b.aus(); } return m("loesung-stand", { ok: r.ok, getan: r.getan, nicht: r.nicht, text: r.text, namen: [], zurueck: false, zurueckgenommen: r.ok });
     }
     if (!Object.hasOwn(URSACHEN, ursache) || !dinge.length) return d.art === "loesung-lesen" ? m("loesung-knoepfe", { ursache, knoepfe: [], zeilen: {} }) : nein("Diese Sache ist nicht bekannt. Es wurde nichts geändert.");
     if (d.art === "loesung-lesen") {
@@ -41,7 +45,9 @@ export function empfangNeu({ wer = werJetzt, tun = ausfuehren, zurueck = zurueck
     const takt = setInterval(() => m("loesung-laeuft", {}), TAKT);   // eine Tür kann eine Karte öffnen (Foto, Grund) : die Seite wartet, so lange jemand ausfüllt
     const r = await tun({ ursache, loesung: txt(d.loesung), dinge, eingabe: d.eingabe && typeof d.eingabe === "object" ? Object.fromEntries(Object.entries(d.eingabe).slice(0, 12).map(([k, v]) => [txt(k), txt(v, 500)])) : txt(d.eingabe, 500), wer: w }).finally(() => clearInterval(takt));
     if (r.zurueck) { LAUF.set(nr, { zurueck: r.zurueck, getan: r.getan }); if (LAUF.size > MERKEN) LAUF.delete(LAUF.keys().next().value); }
-    return m("loesung-stand", { ok: r.ok, getan: r.getan, nicht: r.nicht, text: r.text, namen: r.namen, hinweis: r.hinweis || "", worte: r.worte || {}, zurueck: !!r.zurueck, ...oeffnenVon(r.oeffnen) });
+    m("loesung-stand", { ok: r.ok, getan: r.getan, nicht: r.nicht, text: r.text, namen: r.namen, hinweis: r.hinweis || "", worte: r.worte || {}, zurueck: !!r.zurueck, ...oeffnenVon(r.oeffnen) });
+    if (!r.nachlesen) return undefined;   // la preuve arrive toute seule, après : la page n'attend rien
+    const b = await beweis(r.nachlesen, (x) => m("loesung-beweis", { von: nr, stand: x.stand, satz: x.satz, schritte: x.schritte.map((s) => ({ id: s.id, da: s.da, wort: schrittWort(s) })), offen: x.offen })); if (b) { BLICK.set(nr, b); if (BLICK.size > MERKEN) BLICK.delete(BLICK.keys().next().value); } return undefined;
   };
 }
 /** Écoute la page ; rend la fonction qui arrête. */

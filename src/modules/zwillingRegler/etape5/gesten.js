@@ -13,7 +13,7 @@
 //   · simulatorFuer — « Was wäre wenn? » : le simulateur existant de ce module, si le profil l'atteint.
 //  Écran de paie (`schutz: "lohn"`) : seuls le nombre et le libellé des blocages ; aucune personne, aucun objet.
 // ============================================================
-import { entscheidungenFuer, entscheidungRang, schirmLaedt, schirmUnterwegs } from "../../../lib/entscheidungen.js";
+import { zeitPunkt } from "../../../lib/zeitPunkt1225.js"; import { entscheidungenFuer, entscheidungRang, schirmLaedt, schirmUnterwegs } from "../../../lib/entscheidungen.js";
 import { modulFuer } from "./modulKarte.js"; import { gemeinsamerSimulator } from "../q6/simAbsicht.js";   // Z1 · Q6 l.87 (13.12)
 import { REGEL_AUSLOESER } from "./regelAusloeser.js"; import { vorbeiZuletzt } from "../../../lib/ausfallVorbei1224.js";   // A1 24.12 : la Schicht d'hier sans Besetzung n'est plus « Zuerst »
 import { satzStand } from "../verhalten/register.js";   // fix 5 : « geplant » tant que le comportement n'est pas codé
@@ -50,9 +50,15 @@ export function warumKette(e, { schutz = null } = {}) {
   if (a && ohneCode(a.eintrag) && !technisch(ohneCode(a.eintrag))) k.push({ art: "katalog", text: ohneCode(a.eintrag), eig: a.eig });
   if (schutz !== "lohn") {
     const b = e.beleg || {};
-    if (b.autor || b.zeit) k.push({ art: "erstes", text: [b.autor, b.zeit].filter(Boolean).join(" · ") });
+    if (b.autor || b.zeit) k.push({ art: "erstes", text: [b.autor, zeitPunkt(b.zeit)].filter(Boolean).join(" · ") });
   }
   return k;
+}
+const gleich = (s) => String(s || "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+/** Ce que « Warum? » ajoute à la ligne qu'il déplie : le constat y est déjà écrit en titre, et une phrase ne se dit qu'une fois. Rien d'autre à dire : le constat reste. */
+export function warumZeilen(k, titel = "") {
+  const da = new Set([gleich(titel)].filter(Boolean)), l = (Array.isArray(k) ? k : []).filter((x) => { const t = gleich(x.text); if (x.art === "fakt" && !da.size) da.add(t); if (!t || (da.has(t) && (x.art === "fakt" || !x.zeit))) return false; da.add(t); return true; });
+  return l.length ? l : (k || []).slice(0, 1);
 }
 
 /** L'objet dont on montre le fil : Schicht (sid) ou Baustelle, selon ce que l'écran permet. Jamais une personne. */

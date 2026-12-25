@@ -7,6 +7,8 @@
 import { personenZahl, viele } from "./vertrag.js";
 
 export const VERW_TUER = Object.freeze({ ANFORDERN: "vwNachweisAnfordern", DATUM: "vwNachweisDatum", GEPRUEFT: "vwNachweisGeprueft", STUECKE: "vwNachweisStuecke", GENEHMIGEN: "vwAntragGenehmigen", ABLEHNEN: "vwAntragAblehnen", FRAGEN: "vwAntragNachfragen", ANTRAEGE: "vwAntraegeOffen", FREI: "vwAntraegeFrei", ERSATZ: "vwErsatzAufgabe", WISSEN: "vwWissen" });
+/** Wer nur vorschlägt und keine Aufgabe zuweist : dieselbe Liste wie koordination/logic.js NUR_VORSCHLAG_ROLLEN (die Probe hält beide gleich ; jene Datei wäre hier zu schwer). */
+export const NUR_VORSCHLAG = Object.freeze(["qm"]);
 const txt = (v) => String(v == null ? "" : v).trim();
 
 /** Ein Ding der Stadt → was es meint ; null : nichts von hier. */
@@ -48,7 +50,7 @@ const antraege = (u) => [
   { ...AN, ursache: u, id: `${u}-nachfragen`, haupt: false, einzeln: true, nurEinzeln: true, passt: geht("fragen", ANTRAG), porte: VERW_TUER.FRAGEN, eingabe: { art: "text", wort: "Frage" }, knopf: () => "Nachfragen", wirkung: () => "Die Person bekommt deine Frage. Der Antrag bleibt offen, bis sie antwortet." },
   { ...AN, ursache: u, id: `${u}-wahl-genehmigen`, haupt: true, einzeln: true, nurEinzeln: true, passt: MELDUNG, porte: VERW_TUER.GENEHMIGEN, eingabe: { art: "wahl", wort: "Antrag", quelle: VERW_TUER.FREI }, knopf: () => "Antrag genehmigen", wirkung: () => "Du wählst den Antrag und entscheidest. Die Person bekommt Bescheid.", args: (dinge, { eingabe = "" } = {}) => ({ dinge: dinge.map((d) => d.id), wahl: txt(eingabe) }) },
   { ...AN, ursache: u, id: `${u}-wahl-ablehnen`, haupt: false, einzeln: true, nurEinzeln: true, passt: MELDUNG, porte: VERW_TUER.ABLEHNEN, eingabe: [{ id: "antrag", art: "wahl", wort: "Antrag", quelle: VERW_TUER.ANTRAEGE }, { id: "grund", art: "text", wort: "Grund" }], knopf: () => "Antrag ablehnen", wirkung: () => "Du wählst den Antrag. Die Person bekommt deinen Grund.", args: (dinge, { eingabe = {} } = {}) => ({ dinge: dinge.map((d) => d.id), wahl: txt(eingabe && eingabe.antrag), eingabe: txt(eingabe && eingabe.grund) }) },
-  { ursache: u, recht: null, id: `${u}-ersatz`, haupt: false, einzeln: true, passt: ist("abwesenheit"), porte: VERW_TUER.ERSATZ, knopf: (n) => (n === 1 ? "Ersatz suchen lassen" : `Für ${n} Abwesenheiten Ersatz suchen lassen`), wirkung: () => "Die Einsatzleitung bekommt eine Aufgabe mit den Schichten dieser Tage. Der Grund der Abwesenheit steht nicht darin." },
+  { ursache: u, recht: null, id: `${u}-ersatz`, darf: (wer) => !NUR_VORSCHLAG.includes(wer.drole), haupt: false, einzeln: true, passt: ist("abwesenheit"), porte: VERW_TUER.ERSATZ, knopf: (n) => (n === 1 ? "Ersatz suchen lassen" : `Für ${n} Abwesenheiten Ersatz suchen lassen`), wirkung: () => "Die Einsatzleitung bekommt eine Aufgabe mit den Schichten dieser Tage. Der Grund der Abwesenheit steht nicht darin." },
 ];
 
 /** Fehlende und ablaufende Papiere ; bei « Frist kommt erst » dieselben Knöpfe, bevor die Frist da ist. */

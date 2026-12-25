@@ -26,7 +26,7 @@
 //    danach        le mot de la ligne après l'appui, le vrai effet : « erinnert », « angefordert », ou danach(ding, { eingabe, wer }). Absent : la liste de danach.js, par porte. « erledigt » seulement si la chose est vraiment finie
 //    bestaetigen   facultatif : la question de la petite carte, SEULEMENT là où l'app la pose déjà (argent, suppression définitive)
 //  }
-//  FELD = { id?, frei?: true (peut rester vide), art: 'text' | 'tag' | 'uhrzeit' | 'zahl' | 'wahl', wort, vor?(dinge) → valeur proposée | 'heute', wahl?(dinge) → [[valeur, mot, raison?]], quelle?: nom d'une porte qui rend { wahl: [[valeur, mot, raison?]] } }
+//  FELD = { id?, frei?: true (peut rester vide), art: 'text' | 'tag' | 'uhrzeit' | 'zahl' | 'wahl', wort, vor?(dinge) → valeur proposée | 'heute', wahl?(dinge) → [[valeur, mot, raison?, knopf? (le mot du bouton plein quand ce choix est pris)]], quelle?: nom d'une porte qui rend { wahl: [[valeur, mot, raison?]] } }
 //    « Andere Baustelle », « Wer springt ein » : art 'wahl' avec quelle (la porte reçoit { dinge: [id], namen: { [id]: nom montré } })
 //
 //  DING = { id, name?, leute?, namen?, tag?, auch?, dran?, grund? }
@@ -54,6 +54,9 @@
 //    app → page  { art: 'loesung-laeuft', nr }                                            toutes les 20 secondes tant que la porte travaille
 //    page → app  { art: 'loesung-zurueck', nr, von: <nr de l'appui> }                     → 'loesung-stand' avec zurueckgenommen: true
 //    app → page  { art: 'loesung-schon', nr, schon: { [ding.id]: { wort: 'erinnert, 23:12', am, von } } }      après « loesung-knoepfe », quand le serveur a répondu
+//    app → page  { art: 'loesung-beweis', nr, von: <nr de l'appui>, stand, satz, schritte: [{ id, da, wort }], offen: [[ding.id, raison]] }   la source relue, toute seule, plusieurs fois (beweis.js ; clé zwilling:dossier_1225)
+//                  stand : 'liest' | 'geprueft' (« Gelöst um 14:05 · geprüft ») | 'wartet' | 'offen' (le problème est encore ou de nouveau là : ses boutons reviennent, la ligne remonte) | 'ungelesen' (jamais un succès)
+//    page → app  { art: 'loesung-nachlesen', nr, von: <nr de l'appui> }                    « Neu lesen »
 //  KNOPF = { id, knopf, kurz, wirkung, haupt, n, dinge: [ding.id], eingabe?: [{ id, art, wort, vor, wahl? , quelle: bool }], bestaetigen? }
 //  Dans la page : data-do="loesung:<Zone>:<id>" (tout le groupe), "loesungZ:<Zone>:<Ding>:<id>" (une ligne), "loesungZurueck:<nr>".
 // ============================================================

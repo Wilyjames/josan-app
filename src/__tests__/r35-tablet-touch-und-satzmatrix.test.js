@@ -98,7 +98,7 @@ describe("R35 3.5 — Tablett : Touch-Ziele und Satz-Matrix", () => {
 
   it("⑥ styles.js zeilenneutral angeschlossen, keine Backticks im Template", () => {
     const quelle = readFileSync(join(ICI, "..", "styles.js"), "utf8").split("\n");
-    expect(quelle[5]).toMatch(/^import \{ C, FONT_STACK, FONT_MONO, FS_SKALA, SEITE_SKALA \} from "\.\/styles\/tokens\.js"; import \{ TABLET_CSS \} from "\.\/styles\/tablet\.js"; import \{ QUALITAET_CSS \} from "\.\/styles\/qualitaet\.js";$/);
+    expect(quelle[5]).toMatch(/^import \{ C, FONT_STACK, FONT_MONO, FS_SKALA, SEITE_SKALA, SEITE_VERLAUF \} from "\.\/styles\/tokens\.js"; import \{ TABLET_CSS \} from "\.\/styles\/tablet\.js"; import \{ QUALITAET_CSS \} from "\.\/styles\/qualitaet\.js";$/);
     // rouges-1202 : MOBIL-A (30.11, f0c191eabd) ferme le gabarit après TABLET + QUALITAET, son import est la dernière ligne
     const zeilenVoll = quelle.filter((z) => z.trim());
     expect(zeilenVoll.at(-1)).toBe('import { MOBIL_A_CSS } from "./styles/mobilA.js";');
