@@ -355,6 +355,7 @@ export const AKTION_LABEL = {
   buero_monat_geprueft: "Büromonat geprüft",
   buero_monat_geschlossen: "Büromonat geschlossen",
   checkin_gebucht: "Check-in gebucht",
+  unterwegs_gemeldet: "Unterwegs gemeldet", feierabend_gemeldet: "Feierabend gemeldet", psa_bestaetigt: "Schutzausrüstung vollständig bestätigt", psa_bestaetigung_zurueckgenommen: "Bestätigung der Schutzausrüstung zurückgenommen",   // JUMEAU-1 (25.12) : écrits par le serveur, 20261224022800
   // 22.10.2026 · A14 — le code que `aktenRepository.punktGeprueft` emet. Sans
   // libelle il retombait sur le repli brut (« checkliste punkt geprueft »),
   // donc hors de tt() : l'ecran qui prouve QUI a vise QUOI aurait dit le quoi
