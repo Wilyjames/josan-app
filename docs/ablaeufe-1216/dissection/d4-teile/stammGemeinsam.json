@@ -2189,8 +2189,8 @@
    "endSignal": "funktionenRepository.funktionenBestaetigen (src/modules/stammdaten/StammdatenSchirm.jsx:1273) — la fiche porte une Funktion confirmée ; ou invitation tracée côté serveur (src/modules/stammdaten/StammdatenSchirm.jsx:566)",
    "regler": {
     "wo": [
-     "src/lib/autopilot/autopilot.js:51 (autopilotStufe('verw') — existe, non lu ici)",
-     "src/lib/autopilot/autopilot.js:59 (autopilotDarf)",
+     "src/lib/autopilot/autopilot.js:55 (autopilotStufe('verw') — existe, non lu ici)",
+     "src/lib/autopilot/autopilot.js:64 (autopilotDarf)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, réglage par domaine)"
     ],
     "granularite": "domaene"
@@ -2367,8 +2367,8 @@
    "endSignal": "RPC konto_akte_verknuepfen / konto_zweitkonto_deaktivieren puis loadKonten (src/modules/stammdaten/StammdatenSchirm.jsx:638) — plus rien dans verwaist/doppelt",
    "regler": {
     "wo": [
-     "src/lib/autopilot/autopilot.js:51 (autopilotStufe('verw') — existe, non lu ici)",
-     "src/lib/autopilot/autopilot.js:59 (autopilotDarf)",
+     "src/lib/autopilot/autopilot.js:55 (autopilotStufe('verw') — existe, non lu ici)",
+     "src/lib/autopilot/autopilot.js:64 (autopilotDarf)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, réglage par domaine)"
     ],
     "granularite": "domaene"
@@ -2449,8 +2449,8 @@
    "endSignal": "loadKonten après callAdmin (src/modules/stammdaten/StammdatenSchirm.jsx:561)",
    "regler": {
     "wo": [
-     "src/lib/autopilot/autopilot.js:51 (autopilotStufe('verw') — existe, non lu ici)",
-     "src/lib/autopilot/autopilot.js:59 (autopilotDarf)",
+     "src/lib/autopilot/autopilot.js:55 (autopilotStufe('verw') — existe, non lu ici)",
+     "src/lib/autopilot/autopilot.js:64 (autopilotDarf)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, réglage par domaine)"
     ],
     "granularite": "domaene"
@@ -2560,8 +2560,8 @@
    "endSignal": "notificationsRepository.sende austritt_lohn_schluss (src/modules/stammdaten/austrittLohnGlocke.js:82) — la paie est prévenue",
    "regler": {
     "wo": [
-     "src/lib/autopilot/autopilot.js:51 (autopilotStufe('verw') — existe, non lu ici)",
-     "src/lib/autopilot/autopilot.js:59 (autopilotDarf)",
+     "src/lib/autopilot/autopilot.js:55 (autopilotStufe('verw') — existe, non lu ici)",
+     "src/lib/autopilot/autopilot.js:64 (autopilotDarf)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, réglage par domaine)"
     ],
     "granularite": "domaene"
@@ -2707,8 +2707,8 @@
    "endSignal": "dokumentregel_geaendert au Verlauf (src/modules/verwaltung/repository.js:3838) ; la Planung lit la règle",
    "regler": {
     "wo": [
-     "src/lib/autopilot/autopilot.js:51 (autopilotStufe('verw') — existe, non lu ici)",
-     "src/lib/autopilot/autopilot.js:59 (autopilotDarf)",
+     "src/lib/autopilot/autopilot.js:55 (autopilotStufe('verw') — existe, non lu ici)",
+     "src/lib/autopilot/autopilot.js:64 (autopilotDarf)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, réglage par domaine)"
     ],
     "granularite": "domaene"
@@ -2795,8 +2795,8 @@
    "endSignal": "rechte_setzen puis rechteSpur (src/modules/stammdaten/StammdatenSchirm.jsx:293)",
    "regler": {
     "wo": [
-     "src/lib/autopilot/autopilot.js:51 (autopilotStufe('verw') — existe, non lu ici)",
-     "src/lib/autopilot/autopilot.js:59 (autopilotDarf)",
+     "src/lib/autopilot/autopilot.js:55 (autopilotStufe('verw') — existe, non lu ici)",
+     "src/lib/autopilot/autopilot.js:64 (autopilotDarf)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, réglage par domaine)"
     ],
     "granularite": "domaene"
@@ -2877,8 +2877,8 @@
    "endSignal": "setEigeneFunktionen(nr) (src/modules/stammdaten/StammdatenSchirm.jsx:847) — le sigle est reconnu dans les imports",
    "regler": {
     "wo": [
-     "src/lib/autopilot/autopilot.js:51 (autopilotStufe('plan') — existe, non lu ici)",
-     "src/lib/autopilot/autopilot.js:59 (autopilotDarf)",
+     "src/lib/autopilot/autopilot.js:55 (autopilotStufe('plan') — existe, non lu ici)",
+     "src/lib/autopilot/autopilot.js:64 (autopilotDarf)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, réglage par domaine)"
     ],
     "granularite": "domaene"
@@ -2962,8 +2962,8 @@
    "endSignal": "app:stammdaten.vorschauHorizontTage écrit (src/modules/stammdaten/StammdatenSchirm.jsx:1081)",
    "regler": {
     "wo": [
-     "src/lib/autopilot/autopilot.js:51 (autopilotStufe('verw') — existe, non lu ici)",
-     "src/lib/autopilot/autopilot.js:59 (autopilotDarf)",
+     "src/lib/autopilot/autopilot.js:55 (autopilotStufe('verw') — existe, non lu ici)",
+     "src/lib/autopilot/autopilot.js:64 (autopilotDarf)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, réglage par domaine)"
     ],
     "granularite": "domaene"
@@ -3038,8 +3038,8 @@
    "endSignal": "read_from['planung:arbzg_streng'] écrit par la RPC (src/modules/stammdaten/ArbzgRegelungSchalter.jsx:38)",
    "regler": {
     "wo": [
-     "src/lib/autopilot/autopilot.js:51 (autopilotStufe('plan') — existe, non lu ici)",
-     "src/lib/autopilot/autopilot.js:59 (autopilotDarf)",
+     "src/lib/autopilot/autopilot.js:55 (autopilotStufe('plan') — existe, non lu ici)",
+     "src/lib/autopilot/autopilot.js:64 (autopilotDarf)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, réglage par domaine)"
     ],
     "granularite": "domaene"
@@ -3114,8 +3114,8 @@
    "endSignal": "setStammdaten (src/modules/stammdaten/StammdatenSchirm.jsx:798)",
    "regler": {
     "wo": [
-     "src/lib/autopilot/autopilot.js:51 (autopilotStufe('verw') — existe, non lu ici)",
-     "src/lib/autopilot/autopilot.js:59 (autopilotDarf)",
+     "src/lib/autopilot/autopilot.js:55 (autopilotStufe('verw') — existe, non lu ici)",
+     "src/lib/autopilot/autopilot.js:64 (autopilotDarf)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, réglage par domaine)"
     ],
     "granularite": "domaene"
@@ -3189,8 +3189,8 @@
    "endSignal": "mitKoordinaten écrit lat/lon/geprueft (src/modules/stammdaten/BaustellenAdressenPanel.jsx:48)",
    "regler": {
     "wo": [
-     "src/lib/autopilot/autopilot.js:51 (autopilotStufe('plan') — existe, non lu ici)",
-     "src/lib/autopilot/autopilot.js:59 (autopilotDarf)",
+     "src/lib/autopilot/autopilot.js:55 (autopilotStufe('plan') — existe, non lu ici)",
+     "src/lib/autopilot/autopilot.js:64 (autopilotDarf)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, réglage par domaine)"
     ],
     "granularite": "domaene"
@@ -3302,8 +3302,8 @@
    "endSignal": "n3Emittieren(baustelleEreignis) (src/modules/zwillingZustand/n3Emittenten1213.js:74)",
    "regler": {
     "wo": [
-     "src/lib/autopilot/autopilot.js:51 (autopilotStufe('plan') — existe, non lu ici)",
-     "src/lib/autopilot/autopilot.js:59 (autopilotDarf)",
+     "src/lib/autopilot/autopilot.js:55 (autopilotStufe('plan') — existe, non lu ici)",
+     "src/lib/autopilot/autopilot.js:64 (autopilotDarf)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, réglage par domaine)"
     ],
     "granularite": "domaene"
@@ -3387,8 +3387,8 @@
    "endSignal": "vertrag_kontingent_freigabe_setzen (src/modules/stammdaten/PlanungNachVertrag.jsx:161) — la semaine est libérée",
    "regler": {
     "wo": [
-     "src/lib/autopilot/autopilot.js:51 (autopilotStufe('plan') — existe, non lu ici)",
-     "src/lib/autopilot/autopilot.js:59 (autopilotDarf)",
+     "src/lib/autopilot/autopilot.js:55 (autopilotStufe('plan') — existe, non lu ici)",
+     "src/lib/autopilot/autopilot.js:64 (autopilotDarf)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, réglage par domaine)"
     ],
     "granularite": "domaene"
@@ -3690,245 +3690,245 @@
    "schritt": 1,
    "stufe": 1,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:373 avant le geste ; niveau 1 : cloche seule"
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/StammdatenSchirm.jsx:373 avant le geste ; niveau 1 : cloche seule"
   },
   {
    "ablauf": "D4.stammdaten.neueinstellung",
    "schritt": 1,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:373 avant le geste ; niveau 2 : proposition"
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/StammdatenSchirm.jsx:373 avant le geste ; niveau 2 : proposition"
   },
   {
    "ablauf": "D4.stammdaten.neueinstellung",
    "schritt": 1,
    "stufe": 3,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:373 avant le geste ; niveau 3 : préparer + attendre Ja"
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/StammdatenSchirm.jsx:373 avant le geste ; niveau 3 : préparer + attendre Ja"
   },
   {
    "ablauf": "D4.stammdaten.neueinstellung",
    "schritt": 1,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:373 avant le geste ; niveau 4 : exécuter seul avec délai d'opposition"
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/StammdatenSchirm.jsx:373 avant le geste ; niveau 4 : exécuter seul avec délai d'opposition"
   },
   {
    "ablauf": "D4.stammdaten.neueinstellung",
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:373 avant le geste ; niveau 5 : apprendre du Verlauf"
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/StammdatenSchirm.jsx:373 avant le geste ; niveau 5 : apprendre du Verlauf"
   },
   {
    "ablauf": "D4.stammdaten.neueinstellung",
    "schritt": 2,
    "stufe": 1,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:326 avant le geste ; niveau 1 : cloche seule"
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/StammdatenSchirm.jsx:326 avant le geste ; niveau 1 : cloche seule"
   },
   {
    "ablauf": "D4.stammdaten.neueinstellung",
    "schritt": 2,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:326 avant le geste ; niveau 2 : proposition"
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/StammdatenSchirm.jsx:326 avant le geste ; niveau 2 : proposition"
   },
   {
    "ablauf": "D4.stammdaten.neueinstellung",
    "schritt": 2,
    "stufe": 3,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:326 avant le geste ; niveau 3 : préparer + attendre Ja"
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/StammdatenSchirm.jsx:326 avant le geste ; niveau 3 : préparer + attendre Ja"
   },
   {
    "ablauf": "D4.stammdaten.neueinstellung",
    "schritt": 2,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:326 avant le geste ; niveau 4 : exécuter seul avec délai d'opposition"
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/StammdatenSchirm.jsx:326 avant le geste ; niveau 4 : exécuter seul avec délai d'opposition"
   },
   {
    "ablauf": "D4.stammdaten.neueinstellung",
    "schritt": 2,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:326 avant le geste ; niveau 5 : apprendre du Verlauf"
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/StammdatenSchirm.jsx:326 avant le geste ; niveau 5 : apprendre du Verlauf"
   },
   {
    "ablauf": "D4.stammdaten.neueinstellung",
    "schritt": 3,
    "stufe": 1,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:565 avant le geste ; niveau 1 : cloche seule"
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/StammdatenSchirm.jsx:565 avant le geste ; niveau 1 : cloche seule"
   },
   {
    "ablauf": "D4.stammdaten.neueinstellung",
    "schritt": 3,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:565 avant le geste ; niveau 2 : proposition"
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/StammdatenSchirm.jsx:565 avant le geste ; niveau 2 : proposition"
   },
   {
    "ablauf": "D4.stammdaten.neueinstellung",
    "schritt": 3,
    "stufe": 3,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:565 avant le geste ; niveau 3 : préparer + attendre Ja"
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/StammdatenSchirm.jsx:565 avant le geste ; niveau 3 : préparer + attendre Ja"
   },
   {
    "ablauf": "D4.stammdaten.neueinstellung",
    "schritt": 3,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:565 avant le geste ; niveau 4 : exécuter seul avec délai d'opposition"
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/StammdatenSchirm.jsx:565 avant le geste ; niveau 4 : exécuter seul avec délai d'opposition"
   },
   {
    "ablauf": "D4.stammdaten.neueinstellung",
    "schritt": 3,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:565 avant le geste ; niveau 5 : apprendre du Verlauf"
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/StammdatenSchirm.jsx:565 avant le geste ; niveau 5 : apprendre du Verlauf"
   },
   {
    "ablauf": "D4.stammdaten.neueinstellung",
    "schritt": 4,
    "stufe": 1,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:1273 avant le geste ; niveau 1 : cloche seule"
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/StammdatenSchirm.jsx:1273 avant le geste ; niveau 1 : cloche seule"
   },
   {
    "ablauf": "D4.stammdaten.neueinstellung",
    "schritt": 4,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:1273 avant le geste ; niveau 2 : proposition"
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/StammdatenSchirm.jsx:1273 avant le geste ; niveau 2 : proposition"
   },
   {
    "ablauf": "D4.stammdaten.neueinstellung",
    "schritt": 4,
    "stufe": 3,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:1273 avant le geste ; niveau 3 : préparer + attendre Ja"
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/StammdatenSchirm.jsx:1273 avant le geste ; niveau 3 : préparer + attendre Ja"
   },
   {
    "ablauf": "D4.stammdaten.neueinstellung",
    "schritt": 4,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:1273 avant le geste ; niveau 4 : exécuter seul avec délai d'opposition"
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/StammdatenSchirm.jsx:1273 avant le geste ; niveau 4 : exécuter seul avec délai d'opposition"
   },
   {
    "ablauf": "D4.stammdaten.neueinstellung",
    "schritt": 4,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:1273 avant le geste ; niveau 5 : apprendre du Verlauf"
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/StammdatenSchirm.jsx:1273 avant le geste ; niveau 5 : apprendre du Verlauf"
   },
   {
    "ablauf": "D4.stammdaten.kontenPruefen",
    "schritt": 1,
    "stufe": 1,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:638 avant le geste ; niveau 1 : cloche seule"
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/StammdatenSchirm.jsx:638 avant le geste ; niveau 1 : cloche seule"
   },
   {
    "ablauf": "D4.stammdaten.kontenPruefen",
    "schritt": 1,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:638 avant le geste ; niveau 2 : proposition"
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/StammdatenSchirm.jsx:638 avant le geste ; niveau 2 : proposition"
   },
   {
    "ablauf": "D4.stammdaten.kontenPruefen",
    "schritt": 1,
    "stufe": 3,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:638 avant le geste ; niveau 3 : préparer + attendre Ja"
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/StammdatenSchirm.jsx:638 avant le geste ; niveau 3 : préparer + attendre Ja"
   },
   {
    "ablauf": "D4.stammdaten.kontenPruefen",
    "schritt": 1,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:638 avant le geste ; niveau 4 : exécuter seul avec délai d'opposition"
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/StammdatenSchirm.jsx:638 avant le geste ; niveau 4 : exécuter seul avec délai d'opposition"
   },
   {
    "ablauf": "D4.stammdaten.kontenPruefen",
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:638 avant le geste ; niveau 5 : apprendre du Verlauf"
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/StammdatenSchirm.jsx:638 avant le geste ; niveau 5 : apprendre du Verlauf"
   },
   {
    "ablauf": "D4.stammdaten.kontenPflegen",
    "schritt": 1,
    "stufe": 1,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/kontoUmhaengen.js:40 avant le geste ; niveau 1 : cloche seule"
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/kontoUmhaengen.js:40 avant le geste ; niveau 1 : cloche seule"
   },
   {
    "ablauf": "D4.stammdaten.kontenPflegen",
    "schritt": 1,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/kontoUmhaengen.js:40 avant le geste ; niveau 2 : proposition"
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/kontoUmhaengen.js:40 avant le geste ; niveau 2 : proposition"
   },
   {
    "ablauf": "D4.stammdaten.kontenPflegen",
    "schritt": 1,
    "stufe": 3,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/kontoUmhaengen.js:40 avant le geste ; niveau 3 : préparer + attendre Ja"
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/kontoUmhaengen.js:40 avant le geste ; niveau 3 : préparer + attendre Ja"
   },
   {
    "ablauf": "D4.stammdaten.kontenPflegen",
    "schritt": 1,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/kontoUmhaengen.js:40 avant le geste ; niveau 4 : exécuter seul avec délai d'opposition"
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/kontoUmhaengen.js:40 avant le geste ; niveau 4 : exécuter seul avec délai d'opposition"
   },
   {
    "ablauf": "D4.stammdaten.kontenPflegen",
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/kontoUmhaengen.js:40 avant le geste ; niveau 5 : apprendre du Verlauf"
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/kontoUmhaengen.js:40 avant le geste ; niveau 5 : apprendre du Verlauf"
   },
   {
    "ablauf": "D4.stammdaten.austritt",
    "schritt": 1,
    "stufe": 1,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:388 avant le geste ; niveau 1 : cloche seule"
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/StammdatenSchirm.jsx:388 avant le geste ; niveau 1 : cloche seule"
   },
   {
    "ablauf": "D4.stammdaten.austritt",
    "schritt": 1,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:388 avant le geste ; niveau 2 : proposition"
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/StammdatenSchirm.jsx:388 avant le geste ; niveau 2 : proposition"
   },
   {
    "ablauf": "D4.stammdaten.austritt",
    "schritt": 1,
    "stufe": 3,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:388 avant le geste ; niveau 3 : préparer + attendre Ja"
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/StammdatenSchirm.jsx:388 avant le geste ; niveau 3 : préparer + attendre Ja"
   },
   {
    "ablauf": "D4.stammdaten.austritt",
    "schritt": 1,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:388 avant le geste ; niveau 4 : exécuter seul avec délai d'opposition"
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/StammdatenSchirm.jsx:388 avant le geste ; niveau 4 : exécuter seul avec délai d'opposition"
   },
   {
    "ablauf": "D4.stammdaten.austritt",
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:388 avant le geste ; niveau 5 : apprendre du Verlauf"
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/StammdatenSchirm.jsx:388 avant le geste ; niveau 5 : apprendre du Verlauf"
   },
   {
    "ablauf": "D4.stammdaten.austritt",
@@ -3991,420 +3991,420 @@
    "schritt": 1,
    "stufe": 1,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:176 avant le geste ; niveau 1 : cloche seule"
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/StammdatenSchirm.jsx:176 avant le geste ; niveau 1 : cloche seule"
   },
   {
    "ablauf": "D4.stammdaten.sperrregel",
    "schritt": 1,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:176 avant le geste ; niveau 2 : proposition"
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/StammdatenSchirm.jsx:176 avant le geste ; niveau 2 : proposition"
   },
   {
    "ablauf": "D4.stammdaten.sperrregel",
    "schritt": 1,
    "stufe": 3,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:176 avant le geste ; niveau 3 : préparer + attendre Ja"
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/StammdatenSchirm.jsx:176 avant le geste ; niveau 3 : préparer + attendre Ja"
   },
   {
    "ablauf": "D4.stammdaten.sperrregel",
    "schritt": 1,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:176 avant le geste ; niveau 4 : exécuter seul avec délai d'opposition"
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/StammdatenSchirm.jsx:176 avant le geste ; niveau 4 : exécuter seul avec délai d'opposition"
   },
   {
    "ablauf": "D4.stammdaten.sperrregel",
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:176 avant le geste ; niveau 5 : apprendre du Verlauf"
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/StammdatenSchirm.jsx:176 avant le geste ; niveau 5 : apprendre du Verlauf"
   },
   {
    "ablauf": "D4.stammdaten.schreibrechte",
    "schritt": 1,
    "stufe": 1,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:286 avant le geste ; niveau 1 : cloche seule"
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/StammdatenSchirm.jsx:286 avant le geste ; niveau 1 : cloche seule"
   },
   {
    "ablauf": "D4.stammdaten.schreibrechte",
    "schritt": 1,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:286 avant le geste ; niveau 2 : proposition"
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/StammdatenSchirm.jsx:286 avant le geste ; niveau 2 : proposition"
   },
   {
    "ablauf": "D4.stammdaten.schreibrechte",
    "schritt": 1,
    "stufe": 3,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:286 avant le geste ; niveau 3 : préparer + attendre Ja"
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/StammdatenSchirm.jsx:286 avant le geste ; niveau 3 : préparer + attendre Ja"
   },
   {
    "ablauf": "D4.stammdaten.schreibrechte",
    "schritt": 1,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:286 avant le geste ; niveau 4 : exécuter seul avec délai d'opposition"
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/StammdatenSchirm.jsx:286 avant le geste ; niveau 4 : exécuter seul avec délai d'opposition"
   },
   {
    "ablauf": "D4.stammdaten.schreibrechte",
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:286 avant le geste ; niveau 5 : apprendre du Verlauf"
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/StammdatenSchirm.jsx:286 avant le geste ; niveau 5 : apprendre du Verlauf"
   },
   {
    "ablauf": "D4.stammdaten.funktionsKatalog",
    "schritt": 1,
    "stufe": 1,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:846 avant le geste ; niveau 1 : cloche seule"
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/StammdatenSchirm.jsx:846 avant le geste ; niveau 1 : cloche seule"
   },
   {
    "ablauf": "D4.stammdaten.funktionsKatalog",
    "schritt": 1,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:846 avant le geste ; niveau 2 : proposition"
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/StammdatenSchirm.jsx:846 avant le geste ; niveau 2 : proposition"
   },
   {
    "ablauf": "D4.stammdaten.funktionsKatalog",
    "schritt": 1,
    "stufe": 3,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:846 avant le geste ; niveau 3 : préparer + attendre Ja"
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/StammdatenSchirm.jsx:846 avant le geste ; niveau 3 : préparer + attendre Ja"
   },
   {
    "ablauf": "D4.stammdaten.funktionsKatalog",
    "schritt": 1,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:846 avant le geste ; niveau 4 : exécuter seul avec délai d'opposition"
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/StammdatenSchirm.jsx:846 avant le geste ; niveau 4 : exécuter seul avec délai d'opposition"
   },
   {
    "ablauf": "D4.stammdaten.funktionsKatalog",
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:846 avant le geste ; niveau 5 : apprendre du Verlauf"
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/StammdatenSchirm.jsx:846 avant le geste ; niveau 5 : apprendre du Verlauf"
   },
   {
    "ablauf": "D4.stammdaten.vorschauHorizont",
    "schritt": 1,
    "stufe": 1,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:1080 avant le geste ; niveau 1 : cloche seule"
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/StammdatenSchirm.jsx:1080 avant le geste ; niveau 1 : cloche seule"
   },
   {
    "ablauf": "D4.stammdaten.vorschauHorizont",
    "schritt": 1,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:1080 avant le geste ; niveau 2 : proposition"
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/StammdatenSchirm.jsx:1080 avant le geste ; niveau 2 : proposition"
   },
   {
    "ablauf": "D4.stammdaten.vorschauHorizont",
    "schritt": 1,
    "stufe": 3,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:1080 avant le geste ; niveau 3 : préparer + attendre Ja"
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/StammdatenSchirm.jsx:1080 avant le geste ; niveau 3 : préparer + attendre Ja"
   },
   {
    "ablauf": "D4.stammdaten.vorschauHorizont",
    "schritt": 1,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:1080 avant le geste ; niveau 4 : exécuter seul avec délai d'opposition"
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/StammdatenSchirm.jsx:1080 avant le geste ; niveau 4 : exécuter seul avec délai d'opposition"
   },
   {
    "ablauf": "D4.stammdaten.vorschauHorizont",
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:1080 avant le geste ; niveau 5 : apprendre du Verlauf"
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/StammdatenSchirm.jsx:1080 avant le geste ; niveau 5 : apprendre du Verlauf"
   },
   {
    "ablauf": "D4.stammdaten.arbzgRegelung",
    "schritt": 1,
    "stufe": 1,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/ArbzgRegelungSchalter.jsx:60 avant le geste ; niveau 1 : cloche seule"
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/ArbzgRegelungSchalter.jsx:60 avant le geste ; niveau 1 : cloche seule"
   },
   {
    "ablauf": "D4.stammdaten.arbzgRegelung",
    "schritt": 1,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/ArbzgRegelungSchalter.jsx:60 avant le geste ; niveau 2 : proposition"
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/ArbzgRegelungSchalter.jsx:60 avant le geste ; niveau 2 : proposition"
   },
   {
    "ablauf": "D4.stammdaten.arbzgRegelung",
    "schritt": 1,
    "stufe": 3,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/ArbzgRegelungSchalter.jsx:60 avant le geste ; niveau 3 : préparer + attendre Ja"
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/ArbzgRegelungSchalter.jsx:60 avant le geste ; niveau 3 : préparer + attendre Ja"
   },
   {
    "ablauf": "D4.stammdaten.arbzgRegelung",
    "schritt": 1,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/ArbzgRegelungSchalter.jsx:60 avant le geste ; niveau 4 : exécuter seul avec délai d'opposition"
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/ArbzgRegelungSchalter.jsx:60 avant le geste ; niveau 4 : exécuter seul avec délai d'opposition"
   },
   {
    "ablauf": "D4.stammdaten.arbzgRegelung",
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/ArbzgRegelungSchalter.jsx:60 avant le geste ; niveau 5 : apprendre du Verlauf"
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/ArbzgRegelungSchalter.jsx:60 avant le geste ; niveau 5 : apprendre du Verlauf"
   },
   {
    "ablauf": "D4.stammdaten.parameter",
    "schritt": 1,
    "stufe": 1,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:796 avant le geste ; niveau 1 : cloche seule"
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/StammdatenSchirm.jsx:796 avant le geste ; niveau 1 : cloche seule"
   },
   {
    "ablauf": "D4.stammdaten.parameter",
    "schritt": 1,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:796 avant le geste ; niveau 2 : proposition"
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/StammdatenSchirm.jsx:796 avant le geste ; niveau 2 : proposition"
   },
   {
    "ablauf": "D4.stammdaten.parameter",
    "schritt": 1,
    "stufe": 3,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:796 avant le geste ; niveau 3 : préparer + attendre Ja"
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/StammdatenSchirm.jsx:796 avant le geste ; niveau 3 : préparer + attendre Ja"
   },
   {
    "ablauf": "D4.stammdaten.parameter",
    "schritt": 1,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:796 avant le geste ; niveau 4 : exécuter seul avec délai d'opposition"
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/StammdatenSchirm.jsx:796 avant le geste ; niveau 4 : exécuter seul avec délai d'opposition"
   },
   {
    "ablauf": "D4.stammdaten.parameter",
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:796 avant le geste ; niveau 5 : apprendre du Verlauf"
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/StammdatenSchirm.jsx:796 avant le geste ; niveau 5 : apprendre du Verlauf"
   },
   {
    "ablauf": "D4.stammdaten.baustellenAdressen",
    "schritt": 1,
    "stufe": 1,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/BaustellenAdressenPanel.jsx:74 avant le geste ; niveau 1 : cloche seule"
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/BaustellenAdressenPanel.jsx:74 avant le geste ; niveau 1 : cloche seule"
   },
   {
    "ablauf": "D4.stammdaten.baustellenAdressen",
    "schritt": 1,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/BaustellenAdressenPanel.jsx:74 avant le geste ; niveau 2 : proposition"
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/BaustellenAdressenPanel.jsx:74 avant le geste ; niveau 2 : proposition"
   },
   {
    "ablauf": "D4.stammdaten.baustellenAdressen",
    "schritt": 1,
    "stufe": 3,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/BaustellenAdressenPanel.jsx:74 avant le geste ; niveau 3 : préparer + attendre Ja"
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/BaustellenAdressenPanel.jsx:74 avant le geste ; niveau 3 : préparer + attendre Ja"
   },
   {
    "ablauf": "D4.stammdaten.baustellenAdressen",
    "schritt": 1,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/BaustellenAdressenPanel.jsx:74 avant le geste ; niveau 4 : exécuter seul avec délai d'opposition"
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/BaustellenAdressenPanel.jsx:74 avant le geste ; niveau 4 : exécuter seul avec délai d'opposition"
   },
   {
    "ablauf": "D4.stammdaten.baustellenAdressen",
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/BaustellenAdressenPanel.jsx:74 avant le geste ; niveau 5 : apprendre du Verlauf"
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/BaustellenAdressenPanel.jsx:74 avant le geste ; niveau 5 : apprendre du Verlauf"
   },
   {
    "ablauf": "D4.stammdaten.baustellenAdressen",
    "schritt": 2,
    "stufe": 1,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/BaustellenAdressenPanel.jsx:41 avant le geste ; niveau 1 : cloche seule"
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/BaustellenAdressenPanel.jsx:41 avant le geste ; niveau 1 : cloche seule"
   },
   {
    "ablauf": "D4.stammdaten.baustellenAdressen",
    "schritt": 2,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/BaustellenAdressenPanel.jsx:41 avant le geste ; niveau 2 : proposition"
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/BaustellenAdressenPanel.jsx:41 avant le geste ; niveau 2 : proposition"
   },
   {
    "ablauf": "D4.stammdaten.baustellenAdressen",
    "schritt": 2,
    "stufe": 3,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/BaustellenAdressenPanel.jsx:41 avant le geste ; niveau 3 : préparer + attendre Ja"
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/BaustellenAdressenPanel.jsx:41 avant le geste ; niveau 3 : préparer + attendre Ja"
   },
   {
    "ablauf": "D4.stammdaten.baustellenAdressen",
    "schritt": 2,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/BaustellenAdressenPanel.jsx:41 avant le geste ; niveau 4 : exécuter seul avec délai d'opposition"
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/BaustellenAdressenPanel.jsx:41 avant le geste ; niveau 4 : exécuter seul avec délai d'opposition"
   },
   {
    "ablauf": "D4.stammdaten.baustellenAdressen",
    "schritt": 2,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/BaustellenAdressenPanel.jsx:41 avant le geste ; niveau 5 : apprendre du Verlauf"
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/BaustellenAdressenPanel.jsx:41 avant le geste ; niveau 5 : apprendre du Verlauf"
   },
   {
    "ablauf": "D4.stammdaten.baustelleArchivieren",
    "schritt": 1,
    "stufe": 1,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/BaustellenAdressenPanel.jsx:72 avant le geste ; niveau 1 : cloche seule"
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/BaustellenAdressenPanel.jsx:72 avant le geste ; niveau 1 : cloche seule"
   },
   {
    "ablauf": "D4.stammdaten.baustelleArchivieren",
    "schritt": 1,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/BaustellenAdressenPanel.jsx:72 avant le geste ; niveau 2 : proposition"
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/BaustellenAdressenPanel.jsx:72 avant le geste ; niveau 2 : proposition"
   },
   {
    "ablauf": "D4.stammdaten.baustelleArchivieren",
    "schritt": 1,
    "stufe": 3,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/BaustellenAdressenPanel.jsx:72 avant le geste ; niveau 3 : préparer + attendre Ja"
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/BaustellenAdressenPanel.jsx:72 avant le geste ; niveau 3 : préparer + attendre Ja"
   },
   {
    "ablauf": "D4.stammdaten.baustelleArchivieren",
    "schritt": 1,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/BaustellenAdressenPanel.jsx:72 avant le geste ; niveau 4 : exécuter seul avec délai d'opposition"
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/BaustellenAdressenPanel.jsx:72 avant le geste ; niveau 4 : exécuter seul avec délai d'opposition"
   },
   {
    "ablauf": "D4.stammdaten.baustelleArchivieren",
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/BaustellenAdressenPanel.jsx:72 avant le geste ; niveau 5 : apprendre du Verlauf"
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/BaustellenAdressenPanel.jsx:72 avant le geste ; niveau 5 : apprendre du Verlauf"
   },
   {
    "ablauf": "D4.stammdaten.planungNachVertrag",
    "schritt": 1,
    "stufe": 1,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/PlanungNachVertrag.jsx:54 avant le geste ; niveau 1 : cloche seule"
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/PlanungNachVertrag.jsx:54 avant le geste ; niveau 1 : cloche seule"
   },
   {
    "ablauf": "D4.stammdaten.planungNachVertrag",
    "schritt": 1,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/PlanungNachVertrag.jsx:54 avant le geste ; niveau 2 : proposition"
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/PlanungNachVertrag.jsx:54 avant le geste ; niveau 2 : proposition"
   },
   {
    "ablauf": "D4.stammdaten.planungNachVertrag",
    "schritt": 1,
    "stufe": 3,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/PlanungNachVertrag.jsx:54 avant le geste ; niveau 3 : préparer + attendre Ja"
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/PlanungNachVertrag.jsx:54 avant le geste ; niveau 3 : préparer + attendre Ja"
   },
   {
    "ablauf": "D4.stammdaten.planungNachVertrag",
    "schritt": 1,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/PlanungNachVertrag.jsx:54 avant le geste ; niveau 4 : exécuter seul avec délai d'opposition"
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/PlanungNachVertrag.jsx:54 avant le geste ; niveau 4 : exécuter seul avec délai d'opposition"
   },
   {
    "ablauf": "D4.stammdaten.planungNachVertrag",
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/PlanungNachVertrag.jsx:54 avant le geste ; niveau 5 : apprendre du Verlauf"
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/PlanungNachVertrag.jsx:54 avant le geste ; niveau 5 : apprendre du Verlauf"
   },
   {
    "ablauf": "D4.stammdaten.planungNachVertrag",
    "schritt": 2,
    "stufe": 1,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/PlanungNachVertrag.jsx:110 avant le geste ; niveau 1 : cloche seule"
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/PlanungNachVertrag.jsx:110 avant le geste ; niveau 1 : cloche seule"
   },
   {
    "ablauf": "D4.stammdaten.planungNachVertrag",
    "schritt": 2,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/PlanungNachVertrag.jsx:110 avant le geste ; niveau 2 : proposition"
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/PlanungNachVertrag.jsx:110 avant le geste ; niveau 2 : proposition"
   },
   {
    "ablauf": "D4.stammdaten.planungNachVertrag",
    "schritt": 2,
    "stufe": 3,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/PlanungNachVertrag.jsx:110 avant le geste ; niveau 3 : préparer + attendre Ja"
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/PlanungNachVertrag.jsx:110 avant le geste ; niveau 3 : préparer + attendre Ja"
   },
   {
    "ablauf": "D4.stammdaten.planungNachVertrag",
    "schritt": 2,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/PlanungNachVertrag.jsx:110 avant le geste ; niveau 4 : exécuter seul avec délai d'opposition"
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/PlanungNachVertrag.jsx:110 avant le geste ; niveau 4 : exécuter seul avec délai d'opposition"
   },
   {
    "ablauf": "D4.stammdaten.planungNachVertrag",
    "schritt": 2,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/PlanungNachVertrag.jsx:110 avant le geste ; niveau 5 : apprendre du Verlauf"
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/PlanungNachVertrag.jsx:110 avant le geste ; niveau 5 : apprendre du Verlauf"
   },
   {
    "ablauf": "D4.stammdaten.planungNachVertrag",
    "schritt": 3,
    "stufe": 1,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/PlanungNachVertrag.jsx:159 avant le geste ; niveau 1 : cloche seule"
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/PlanungNachVertrag.jsx:159 avant le geste ; niveau 1 : cloche seule"
   },
   {
    "ablauf": "D4.stammdaten.planungNachVertrag",
    "schritt": 3,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/PlanungNachVertrag.jsx:159 avant le geste ; niveau 2 : proposition"
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/PlanungNachVertrag.jsx:159 avant le geste ; niveau 2 : proposition"
   },
   {
    "ablauf": "D4.stammdaten.planungNachVertrag",
    "schritt": 3,
    "stufe": 3,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/PlanungNachVertrag.jsx:159 avant le geste ; niveau 3 : préparer + attendre Ja"
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/PlanungNachVertrag.jsx:159 avant le geste ; niveau 3 : préparer + attendre Ja"
   },
   {
    "ablauf": "D4.stammdaten.planungNachVertrag",
    "schritt": 3,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/PlanungNachVertrag.jsx:159 avant le geste ; niveau 4 : exécuter seul avec délai d'opposition"
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/PlanungNachVertrag.jsx:159 avant le geste ; niveau 4 : exécuter seul avec délai d'opposition"
   },
   {
    "ablauf": "D4.stammdaten.planungNachVertrag",
    "schritt": 3,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/PlanungNachVertrag.jsx:159 avant le geste ; niveau 5 : apprendre du Verlauf"
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:55) dans src/modules/stammdaten/PlanungNachVertrag.jsx:159 avant le geste ; niveau 5 : apprendre du Verlauf"
   }
  ],
  "schutz": [

@@ -29,7 +29,7 @@ export const OFFEN = Object.freeze(["offen", "zugewiesen", "in_arbeit", "blockie
 /** Nach diesen Türen ist die Sache selbst zu Ende. Bitten, weitergeben, erinnern, eine neue Frist, ein Zwischenschritt stehen nicht hier : dann bleibt die Aufgabe offen. */
 const LOEST = new Set(`planZusageBestaetigen planZusageErsatz ersatzEinsetzen rsBelegFreigeben rsBelegAblehnen rsBelegSelbst rsBelegVerloren rsTankgeldFrei rsTankgeldNein rsRueckgabeAnnehmen rsRueckgabeBuchen rsTuev rsSchein rsVersicherung rsFahrzeugBereit
   rsBedarfGeben rsWunschGeben rsWunschNein rsLieferung rsRepariert vwNachweisDatum vwNachweisGeprueft vwAntragGenehmigen vwAntragAblehnen lohnSatzEintragen lohnPnrEintragen lohnVorschussEntscheiden lohnAbzuegeEntscheiden lohnKlaerungGeklaert lohnBezahltBestaetigen
-  geldRechnungBezahlt geldKostenEntscheiden geldKostenBaustelle nwLnAnnehmen nwNichtStattgefunden nwProjektAnlegen nwProjektZuordnen nwProjektErgaenzen nwNachtrag ukMietende wfBettBuchen wfKeinBett wfAuszug fahrtenPlanen stammAdresse stammAdressePlan`.split(/\s+/u));
+  geldRechnungBezahlt geldKostenEntscheiden geldKostenBaustelle nwLnAnnehmen nwNichtStattgefunden nwProjektAnlegen nwProjektZuordnen nwProjektErgaenzen nwNachtrag pbVormerken ukMietende wfBettBuchen wfKeinBett wfAuszug fahrtenPlanen stammAdresse stammAdressePlan`.split(/\s+/u));
 export const loestWirklich = (porte) => LOEST.has(String(porte || ""));
 const WEG = ["storniert", "verworfen"], dienst = (p) => txt(DIENST[p]).replace(/^(?:die|den|das) /u, "");
 /** « beim Fuhrpark », « bei der Verwaltung », « bei Kraftstoff » ; « vom … », « von der … », « von … ». */

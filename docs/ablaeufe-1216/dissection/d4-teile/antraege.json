@@ -833,8 +833,8 @@
    "id": "anforderungen.anforderungErinnern",
    "titre_de": "Anforderung erinnern (einzeln oder alle Überfälligen)",
    "appels": [
-    "src/modules/anforderungen/components/DispoAnforderungen.jsx:114",
-    "src/modules/anforderungen/components/DispoAnforderungen.jsx:131",
+    "src/modules/anforderungen/components/DispoAnforderungen.jsx:116",
+    "src/modules/anforderungen/components/DispoAnforderungen.jsx:133",
     "src/modules/anforderungen/components/DispoAnforderungen.jsx:33",
     "src/modules/anforderungen/anforderungen.js:61"
    ],
@@ -844,7 +844,7 @@
      "cible": "team_anforderung_erinnern (team_anforderung_empfaenger.erinnert_zahl, team_anforderung_verlauf)"
     }
    ],
-   "ecran": "KommTeam › Anforderungen (src/modules/anforderungen/components/DispoAnforderungen.jsx:118)",
+   "ecran": "KommTeam › Anforderungen (src/modules/anforderungen/components/DispoAnforderungen.jsx:120)",
    "bouton": "Erinnern / Alle Überfälligen erinnern",
    "declencheur": "clic",
    "suivants": [
@@ -877,7 +877,7 @@
    "id": "anforderungen.anforderungZurueckziehen",
    "titre_de": "Anforderung zurückziehen",
    "appels": [
-    "src/modules/anforderungen/components/DispoAnforderungen.jsx:115",
+    "src/modules/anforderungen/components/DispoAnforderungen.jsx:117",
     "src/modules/anforderungen/components/DispoAnforderungen.jsx:34",
     "src/modules/anforderungen/anforderungen.js:63"
    ],
@@ -978,7 +978,7 @@
     "antraege.tauschZurueckziehen"
    ],
    "profil": "mitarbeiter",
-   "droit": "src/modules/antraege/repository.js:1823 (torWache('antraege') se tait devant le rôle mitarbeiter, cf. src/lib/torwache.js:77 (istProfil)) ; gardes antragFehler src/modules/antraege/logic.js:464 et schichtTorFehler src/modules/antraege/repository.js:310",
+   "droit": "src/modules/antraege/repository.js:1845 (torWache('antraege') se tait devant le rôle mitarbeiter, cf. src/lib/torwache.js:77 (istProfil)) ; gardes antragFehler src/modules/antraege/logic.js:464 et schichtTorFehler src/modules/antraege/repository.js:310",
    "peutAussi": [],
    "signaux": [
     {
@@ -1022,7 +1022,7 @@
    "declencheur": "clic",
    "suivants": [],
    "profil": "mitarbeiter",
-   "droit": "src/modules/antraege/repository.js:1823 (torWache('antraege') se tait devant le rôle mitarbeiter, cf. src/lib/torwache.js:77 (istProfil)) ; seul le demandeur ou un rôle décideur, src/modules/antraege/repository.js:1071",
+   "droit": "src/modules/antraege/repository.js:1845 (torWache('antraege') se tait devant le rôle mitarbeiter, cf. src/lib/torwache.js:77 (istProfil)) ; seul le demandeur ou un rôle décideur, src/modules/antraege/repository.js:1071",
    "peutAussi": [],
    "signaux": [
     {
@@ -1069,7 +1069,7 @@
     "antraege.tauschEntscheiden"
    ],
    "profil": "mitarbeiter",
-   "droit": "src/modules/antraege/repository.js:1823 (torWache('antraege') se tait devant le rôle mitarbeiter, cf. src/lib/torwache.js:77 (istProfil)) ; seul le collègue nommé, src/modules/antraege/repository.js:469 ; garde N3 Q2 tauschZusageSperre l.475",
+   "droit": "src/modules/antraege/repository.js:1845 (torWache('antraege') se tait devant le rôle mitarbeiter, cf. src/lib/torwache.js:77 (istProfil)) ; seul le collègue nommé, src/modules/antraege/repository.js:469 ; garde N3 Q2 tauschZusageSperre l.475",
    "peutAussi": [],
    "signaux": [
     {
@@ -1119,7 +1119,7 @@
     "antraege.antraegeEntfallen"
    ],
    "profil": "einsatzleiter",
-   "droit": "src/modules/antraege/logic.js:325 (ENTSCHEID_RECHT tausch : sonder.antrag_tausch [einsatzleiter, teamleiter, chefin, master]) ; porte src/modules/antraege/repository.js:558 (kannBearbeiten si bearbeitetVon nomme un rôle) ; src/lib/roles.js:1540 (SCHREIB_BEREICHE.antraege) ; porte torWache('antraege') src/modules/antraege/repository.js:1823",
+   "droit": "src/modules/antraege/logic.js:325 (ENTSCHEID_RECHT tausch : sonder.antrag_tausch [einsatzleiter, teamleiter, chefin, master]) ; porte src/modules/antraege/repository.js:558 (kannBearbeiten si bearbeitetVon nomme un rôle) ; src/lib/roles.js:1540 (SCHREIB_BEREICHE.antraege) ; porte torWache('antraege') src/modules/antraege/repository.js:1845",
    "peutAussi": [
     "teamleiter",
     "chefin",
@@ -1175,7 +1175,7 @@
     "antraege.vorschussAbziehen"
    ],
    "profil": "lohn",
-   "droit": "src/modules/antraege/logic.js:325 (ENTSCHEID_RECHT vorschuss : antraege.vorschuss_entscheiden [master, chefin, lohn]) ; refus de son propre Vorschuss src/modules/antraege/vorschussNichtSelbst.js:44 ; src/lib/roles.js:1540 (SCHREIB_BEREICHE.antraege) ; porte torWache('antraege') src/modules/antraege/repository.js:1823",
+   "droit": "src/modules/antraege/logic.js:325 (ENTSCHEID_RECHT vorschuss : antraege.vorschuss_entscheiden [master, chefin, lohn]) ; refus de son propre Vorschuss src/modules/antraege/vorschussNichtSelbst.js:44 ; src/lib/roles.js:1540 (SCHREIB_BEREICHE.antraege) ; porte torWache('antraege') src/modules/antraege/repository.js:1845",
    "peutAussi": [
     "chefin",
     "master"
@@ -1205,7 +1205,7 @@
     "src/modules/antraege/repository.js:748",
     "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:95",
     "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:311",
-    "src/modules/autopilotPlanung/tauschAuto.js:49",
+    "src/modules/autopilotPlanung/tauschAuto.js:54",
     "src/modules/antraege/hooks.js:55"
    ],
    "ecrit": [
@@ -1223,7 +1223,7 @@
    "declencheur": "geste:antraege.tauschEntscheiden",
    "suivants": [],
    "profil": "einsatzleiter",
-   "droit": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:305 (kannBearbeiten) ; src/lib/roles.js:1540 (SCHREIB_BEREICHE.antraege) ; porte torWache('antraege') src/modules/antraege/repository.js:1823 ; plan : porte de l'hôte src/legacy/App.jsx:5049",
+   "droit": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:305 (kannBearbeiten) ; src/lib/roles.js:1540 (SCHREIB_BEREICHE.antraege) ; porte torWache('antraege') src/modules/antraege/repository.js:1845 ; plan : porte de l'hôte src/legacy/App.jsx:5049",
    "peutAussi": [
     "teamleiter",
     "chefin",
@@ -1343,7 +1343,7 @@
     "antraege.tauschEntscheiden"
    ],
    "profil": "einsatzleiter",
-   "droit": "src/modules/antraege/repository.js:975 (kannBearbeiten(rolle, typ)) ; src/lib/roles.js:1540 (SCHREIB_BEREICHE.antraege) ; porte torWache('antraege') src/modules/antraege/repository.js:1823",
+   "droit": "src/modules/antraege/repository.js:975 (kannBearbeiten(rolle, typ)) ; src/lib/roles.js:1540 (SCHREIB_BEREICHE.antraege) ; porte torWache('antraege') src/modules/antraege/repository.js:1845",
    "peutAussi": [
     "teamleiter",
     "lohn",
@@ -1385,7 +1385,7 @@
    "declencheur": "clic",
    "suivants": [],
    "profil": "einsatzleiter",
-   "droit": "src/modules/antraege/repository.js:1070 (kannBearbeiten(rolle, 'tausch')) ; src/lib/roles.js:1540 (SCHREIB_BEREICHE.antraege) ; porte torWache('antraege') src/modules/antraege/repository.js:1823",
+   "droit": "src/modules/antraege/repository.js:1070 (kannBearbeiten(rolle, 'tausch')) ; src/lib/roles.js:1540 (SCHREIB_BEREICHE.antraege) ; porte torWache('antraege') src/modules/antraege/repository.js:1845",
    "peutAussi": [
     "teamleiter",
     "chefin",
@@ -1429,7 +1429,7 @@
     "antraege.tauschKollegeAntwort"
    ],
    "profil": "einsatzleiter",
-   "droit": "src/modules/antraege/repository.js:1383 (collègue nommé ou kannBearbeiten) ; src/lib/roles.js:1540 (SCHREIB_BEREICHE.antraege) ; porte torWache('antraege') src/modules/antraege/repository.js:1823",
+   "droit": "src/modules/antraege/repository.js:1383 (collègue nommé ou kannBearbeiten) ; src/lib/roles.js:1540 (SCHREIB_BEREICHE.antraege) ; porte torWache('antraege') src/modules/antraege/repository.js:1845",
    "peutAussi": [
     "teamleiter",
     "chefin",
@@ -1473,7 +1473,7 @@
     "antraege.tauschEntscheiden"
    ],
    "profil": "einsatzleiter",
-   "droit": "src/modules/antraege/repository.js:1311 (kannBearbeiten(rolle, typ)) ; src/lib/roles.js:1540 (SCHREIB_BEREICHE.antraege) ; porte torWache('antraege') src/modules/antraege/repository.js:1823",
+   "droit": "src/modules/antraege/repository.js:1311 (kannBearbeiten(rolle, typ)) ; src/lib/roles.js:1540 (SCHREIB_BEREICHE.antraege) ; porte torWache('antraege') src/modules/antraege/repository.js:1845",
    "peutAussi": [
     "teamleiter",
     "lohn",
@@ -1499,7 +1499,7 @@
     "src/modules/antraege/repository.js:1528",
     "src/modules/antraege/repository.js:1555",
     "src/modules/antraege/repository.js:1558",
-    "src/modules/antraege/repository.js:1762",
+    "src/modules/antraege/repository.js:1783",
     "src/modules/antraege/repository.js:709",
     "src/modules/antraege/repository.js:648",
     "src/legacy/App.jsx:9387"
@@ -1515,7 +1515,7 @@
    "declencheur": "événement:Schicht storniert / lecture uebersicht / Austritt / Tausch accordé sur la même case",
    "suivants": [],
    "profil": "einsatzleiter",
-   "droit": "src/modules/antraege/repository.js:1824 (ohneWache : mitarbeiterEntfernt, schichtenAbgleichen, schichtStorniert sans garde de droit — cascades)",
+   "droit": "src/modules/antraege/repository.js:1846 (ohneWache : mitarbeiterEntfernt, schichtenAbgleichen, schichtStorniert sans garde de droit — cascades)",
    "peutAussi": [
     "verwaltung",
     "chefin",
@@ -1571,7 +1571,7 @@
     "antraege.checkinKorrigieren"
    ],
    "profil": "mitarbeiter",
-   "droit": "src/modules/antraege/repository.js:1823 (torWache('antraege') se tait devant le rôle mitarbeiter, cf. src/lib/torwache.js:77 (istProfil)) ; gardes schichtTorFehler src/modules/antraege/repository.js:1570 et checkinAbwesenheitFehler l.1574",
+   "droit": "src/modules/antraege/repository.js:1845 (torWache('antraege') se tait devant le rôle mitarbeiter, cf. src/lib/torwache.js:77 (istProfil)) ; gardes schichtTorFehler src/modules/antraege/repository.js:1570 et checkinAbwesenheitFehler l.1574",
    "peutAussi": [],
    "signaux": [
     {
@@ -1619,7 +1619,7 @@
    "titre_de": "Check-in korrigieren",
    "appels": [
     "src/modules/antraege/repository.js:1706",
-    "src/modules/antraege/repository.js:1721",
+    "src/modules/antraege/repository.js:1723",
     "src/modules/antraege/repository.js:1723",
     "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:406",
     "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:437",
@@ -1668,7 +1668,7 @@
    "titre_de": "Arbeitsunfall melden",
    "appels": [
     "src/modules/arbeitsunfall/repository.js:49",
-    "src/modules/arbeitsunfall/repository.js:22",
+    "src/modules/arbeitsunfall/repository.js:23",
     "src/modules/arbeitsunfall/repository.js:62",
     "src/modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx:66",
     "src/modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx:126",
@@ -1715,7 +1715,7 @@
    "titre_de": "Wartende Unfallmeldungen nachsenden",
    "appels": [
     "src/modules/arbeitsunfall/repository.js:71",
-    "src/modules/arbeitsunfall/repository.js:86",
+    "src/modules/arbeitsunfall/repository.js:88",
     "src/modules/arbeitsunfall/repository.js:87",
     "src/modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx:47"
    ],
@@ -1784,7 +1784,7 @@
      "cible": "verbandbuch_bearbeiten (arbeitsunfaelle.bearbeitet_am, bg_anzeige, bg_anzeige_am)"
     }
    ],
-   "ecran": "Verwaltung › medizinisch (src/modules/verwaltung/components/VerwaltungBereich.jsx:3104) ; Lohn › Büro (src/modules/lohn/components/LohnBereich.jsx:2826)",
+   "ecran": "Verwaltung › medizinisch (src/modules/verwaltung/components/VerwaltungBereich.jsx:3104) ; Lohn › Büro (src/modules/lohn/components/LohnBereich.jsx:2842)",
    "bouton": "Als bearbeitet markieren / BG-Unfallanzeige erstattet / Keine BG-Anzeige nötig",
    "declencheur": "clic",
    "suivants": [
@@ -1853,7 +1853,7 @@
      "cible": "state:antraege (typ nachmeldung)"
     }
    ],
-   "ecran": "MA-App › Stunden › Tag nachmelden (src/modules/maDesign2/stunden/Stunden.jsx:392)",
+   "ecran": "MA-App › Stunden › Tag nachmelden (src/modules/maDesign2/stunden/Stunden.jsx:394)",
    "bouton": "Zur Prüfung senden",
    "declencheur": "clic",
    "suivants": [
@@ -1886,7 +1886,7 @@
      "cible": "state:antraege (typ reklamation, pièce jointe)"
     }
    ],
-   "ecran": "MA-App › Stunden › Reklamieren (src/modules/maDesign2/stunden/Stunden.jsx:393)",
+   "ecran": "MA-App › Stunden › Reklamieren (src/modules/maDesign2/stunden/Stunden.jsx:395)",
    "bouton": "Reklamation senden / Zeiten bestreiten",
    "declencheur": "clic",
    "suivants": [
@@ -2024,7 +2024,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "la Disposition ouvre « Neue Anforderung » (ou ＋ depuis un fil / un Aushang, bezug)",
-    "ou": "src/modules/anforderungen/components/DispoAnforderungen.jsx:121"
+    "ou": "src/modules/anforderungen/components/DispoAnforderungen.jsx:123"
    },
    "erkennung": {
     "heute": null,
@@ -2035,7 +2035,7 @@
     "wo": [
      "supabase/migrations/20261214140000_autopilot_terrain.sql:176 (A1 autopilot_terrain_1214_darf noetig 1)",
      "supabase/migrations/20261214140000_autopilot_terrain.sql:208 (A2 noetig 4)",
-     "src/modules/anforderungen/components/DispoAnforderungen.jsx:123 (AutopilotTerrainKarte)"
+     "src/modules/anforderungen/components/DispoAnforderungen.jsx:125 (AutopilotTerrainKarte)"
     ],
     "granularite": "domaene"
    },
@@ -2432,7 +2432,7 @@
    "domaene": "plan",
    "regler": {
     "wo": [
-     "src/modules/autopilotPlanung/tauschAuto.js:57 (autopilotPlanungAn noetig 4, ET TAUSCH_AUTO_FREIGEGEBEN l.21)",
+     "src/modules/autopilotPlanung/tauschAuto.js:63 (autopilotPlanungAn noetig 4, ET TAUSCH_AUTO_FREIGEGEBEN l.21)",
      "src/modules/autopilotPlanung/schalter.js:39",
      "supabase/migrations/20261214130100_autopilot_planung_tausch.sql:22 (trace autopilot_planung_melden)"
     ],
@@ -2532,7 +2532,7 @@
       "1": "src/modules/antraege/repository.js:634 (cloche émise à tout niveau)",
       "2": "Regler ohne Wirkung (nicht gelesen)",
       "3": "Regler ohne Wirkung (nicht gelesen ; geste humain src/modules/antraege/components/SonstigeAntraegeBereich.jsx:311)",
-      "4": "Regler ohne Wirkung (gelesen ohne Wirkung : src/modules/autopilotPlanung/tauschAuto.js:57 lit le niveau mais TAUSCH_AUTO_FREIGEGEBEN = false (l.21))",
+      "4": "Regler ohne Wirkung (gelesen ohne Wirkung : src/modules/autopilotPlanung/tauschAuto.js:63 lit le niveau mais TAUSCH_AUTO_FREIGEGEBEN = false (l.21))",
       "5": "Regler ohne Wirkung (nicht gelesen)"
      }
     }
@@ -2635,7 +2635,7 @@
     "ou": "src/legacy/App.jsx:9387"
    },
    "erkennung": {
-    "heute": "src/modules/antraege/repository.js:1762 (schichtenAbgleichen à chaque lecture de la liste) ; src/legacy/App.jsx:9387 ; src/modules/verwaltung/repository.js:1151",
+    "heute": "src/modules/antraege/repository.js:1783 (schichtenAbgleichen à chaque lecture de la liste) ; src/legacy/App.jsx:9387 ; src/modules/verwaltung/repository.js:1151",
     "brancher": "rien : déjà automatique ; manque seulement un rapprochement sans écran ouvert (cron)"
    },
    "domaene": "plan",
@@ -2699,7 +2699,7 @@
       "1": "src/modules/antraege/repository.js:263",
       "2": "Regler ohne Wirkung (nicht gelesen ; sans objet)",
       "3": "Regler ohne Wirkung (nicht gelesen ; sans objet)",
-      "4": "src/modules/antraege/repository.js:1762 (à tout niveau, aucun niveau lu)",
+      "4": "src/modules/antraege/repository.js:1783 (à tout niveau, aucun niveau lu)",
       "5": "Regler ohne Wirkung (nicht gelesen)"
      }
     }
@@ -2724,7 +2724,7 @@
     ],
     "granularite": "aucun"
    },
-   "kette": "rien ne le démarre en niveau : la paie n'a pas de domaine (src/lib/autopilot/autopilot.js:12)",
+   "kette": "rien ne le démarre en niveau : la paie n'a pas de domaine (src/lib/autopilot/autopilot.js:13)",
    "signal_aus": [
     {
      "art": "glocke",
@@ -3216,7 +3216,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "le MA a travaillé un jour absent du plan",
-    "ou": "src/modules/maDesign2/stunden/Stunden.jsx:392"
+    "ou": "src/modules/maDesign2/stunden/Stunden.jsx:394"
    },
    "erkennung": {
     "heute": null,
@@ -3284,7 +3284,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "le MA conteste une ligne de ses heures",
-    "ou": "src/modules/maDesign2/stunden/Stunden.jsx:393"
+    "ou": "src/modules/maDesign2/stunden/Stunden.jsx:395"
    },
    "erkennung": {
     "heute": null,
@@ -3511,7 +3511,7 @@
   {
    "id": "antraege.demoSeed",
    "appels": [
-    "src/modules/antraege/repository.js:1836"
+    "src/modules/antraege/repository.js:1858"
    ],
    "raison": "semis démo de state:sonstige_antraege (src/legacy/App.jsx:1475 et :3011, mode démo seulement)"
   },

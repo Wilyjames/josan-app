@@ -178,7 +178,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Leitung öffnet 'Wartet auf dich', mindestens zwei Karten gleicher Natur (Vorschlag gleicher Quelle oder gleiche Motor-Geste) werden gebündelt; Klick 'Alle bestätigen' + Bestätigung.",
-    "beleg": "src/modules/zwillingRegler/ablaeufeNeu/AblaeufeNeu.jsx:70"
+    "beleg": "src/modules/zwillingRegler/ablaeufeNeu/AblaeufeNeu.jsx:74"
    },
    "erkennung": {
     "heute": "src/modules/zwillingRegler/ablaeufeNeu/schalter.js:98 (nachNatur bündelt die Karten des Cockpits)",
@@ -200,7 +200,7 @@
       "master"
      ],
      "rechtZeile": "src/modules/zwillingRegler/ablaeufeNeu/schalter.js:32",
-     "schirm": "src/modules/zwillingRegler/ablaeufeNeu/AblaeufeNeu.jsx:56",
+     "schirm": "src/modules/zwillingRegler/ablaeufeNeu/AblaeufeNeu.jsx:60",
      "stufen": {
       "1": "Informieren: 'n × Titel' mit Stufen-Chip (stufeChip) der Natur.",
       "2": "Vorschlagen: jede Karte ist ein Vorschlag des Netzes/Motors.",
@@ -209,7 +209,7 @@
       "5": "Regler ohne Wirkung: kein Lernen aus Sammel-Ja."
      },
      "ausfuehrung": {
-      "1": "src/modules/zwillingRegler/ablaeufeNeu/AblaeufeNeu.jsx:50",
+      "1": "src/modules/zwillingRegler/ablaeufeNeu/AblaeufeNeu.jsx:54",
       "2": "src/modules/zwillingRegler/ablaeufeNeu/schalter.js:80",
       "3": "src/modules/zwillingRegler/ablaeufeNeu/schalter.js:125",
       "4": null,
@@ -361,7 +361,7 @@
    "id": "D5.schutz.regelGeschuetztZielschirm",
    "art": "lohn_zielschirm",
    "deckel": 1,
-   "beleg": "src/modules/planspiel1215/lesen/signale.js:175",
+   "beleg": "src/modules/planspiel1215/lesen/signale.js:181",
    "text_de": "Die 4 Regeln lohn_ist_abweichung, monat_nicht_abschliessbar, lohn_abrechnung_ungesehen, abwesenheit_offen gehen nur an wer den Zielschirm öffnet (Kopie von ZWILLING_GESCHUETZT).",
    "als_regler_de": "Empfängerweg je geschützter Regel als Regler, Standard Zielschirm (heute)."
   },
@@ -385,7 +385,7 @@
    "id": "D5.schutz.gesundheitNieUeberEreignisTor",
    "art": "gesundheit_fest",
    "deckel": 1,
-   "beleg": "src/modules/planspiel1215/lesen/signale.js:69",
+   "beleg": "src/modules/planspiel1215/lesen/signale.js:72",
    "text_de": "krankmeldung/arbeitsunfall/ausfall behalten immer die alte Empfängerliste; zwilling_ereignis_melden lehnt sie ab (Migration 20261213730700:32).",
    "als_regler_de": "Kein Regler — fester Schutz; Anzeige als gesperrte Zeile."
   },

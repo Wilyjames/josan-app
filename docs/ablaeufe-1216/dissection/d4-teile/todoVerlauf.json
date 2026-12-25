@@ -512,7 +512,7 @@
     "todo.aufgabeLoeschen"
    ],
    "profil": "einsatzleiter",
-   "droit": "src/lib/roles.js:1567 (koordination — standard ALLE_PROFILE : geste ouvert à tout profil Dispo) ; porte torWache src/modules/koordination/repository.js:2054",
+   "droit": "src/lib/roles.js:1567 (koordination — standard ALLE_PROFILE : geste ouvert à tout profil Dispo) ; porte torWache src/modules/koordination/repository.js:2057",
    "peutAussi": [
     "teamleiter",
     "kraftstoff",
@@ -562,7 +562,7 @@
     "todo.aufgabeErledigtMelden"
    ],
    "profil": "einsatzleiter",
-   "droit": "src/lib/roles.js:1567 (koordination — standard ALLE_PROFILE : geste ouvert à tout profil Dispo) ; porte torWache src/modules/koordination/repository.js:2054 ; filtre vorschlaegeFuer src/modules/todo/logic.js:499 (chaque Abteilung ne voit que ses brouillons, sonder.vorschlaege_alle pour master/chefin/teamleiter)",
+   "droit": "src/lib/roles.js:1567 (koordination — standard ALLE_PROFILE : geste ouvert à tout profil Dispo) ; porte torWache src/modules/koordination/repository.js:2057 ; filtre vorschlaegeFuer src/modules/todo/logic.js:499 (chaque Abteilung ne voit que ses brouillons, sonder.vorschlaege_alle pour master/chefin/teamleiter)",
    "peutAussi": [
     "lnb",
     "kraftstoff",
@@ -607,7 +607,7 @@
     "todo.aufgabeErledigtMelden"
    ],
    "profil": "einsatzleiter",
-   "droit": "src/lib/roles.js:1567 (koordination — standard ALLE_PROFILE : geste ouvert à tout profil Dispo) ; porte torWache src/modules/koordination/repository.js:2054 ; garde fremdeAbteilungGesperrt src/modules/todo/aufgabe.js:619 (clé AUS)",
+   "droit": "src/lib/roles.js:1567 (koordination — standard ALLE_PROFILE : geste ouvert à tout profil Dispo) ; porte torWache src/modules/koordination/repository.js:2057 ; garde fremdeAbteilungGesperrt src/modules/todo/aufgabe.js:619 (clé AUS)",
    "peutAussi": [
     "teamleiter",
     "kraftstoff",
@@ -654,7 +654,7 @@
     "todo.aufgabeStarten"
    ],
    "profil": "einsatzleiter",
-   "droit": "src/lib/roles.js:1567 (koordination — standard ALLE_PROFILE : geste ouvert à tout profil Dispo) ; porte torWache src/modules/koordination/repository.js:2054 ; motif exigé src/modules/todo/aufgabe.js:273",
+   "droit": "src/lib/roles.js:1567 (koordination — standard ALLE_PROFILE : geste ouvert à tout profil Dispo) ; porte torWache src/modules/koordination/repository.js:2057 ; motif exigé src/modules/todo/aufgabe.js:273",
    "peutAussi": [
     "teamleiter",
     "kraftstoff",
@@ -712,7 +712,7 @@
     "todo.erledigungZuruecknehmen"
    ],
    "profil": "einsatzleiter",
-   "droit": "src/lib/roles.js:1567 (koordination — standard ALLE_PROFILE : geste ouvert à tout profil Dispo) ; porte torWache src/modules/koordination/repository.js:2054 ; darfAufgabeMelden src/modules/koordination/logic.js:2152 ; nachweis/abhängigkeit src/modules/todo/aufgabe.js:332",
+   "droit": "src/lib/roles.js:1567 (koordination — standard ALLE_PROFILE : geste ouvert à tout profil Dispo) ; porte torWache src/modules/koordination/repository.js:2057 ; darfAufgabeMelden src/modules/koordination/logic.js:2152 ; nachweis/abhängigkeit src/modules/todo/aufgabe.js:332",
    "peutAussi": [
     "teamleiter",
     "kraftstoff",
@@ -765,7 +765,7 @@
     "todo.aufgabeStarten"
    ],
    "profil": "einsatzleiter",
-   "droit": "src/lib/roles.js:1567 (koordination — standard ALLE_PROFILE : geste ouvert à tout profil Dispo) ; porte torWache src/modules/koordination/repository.js:2054",
+   "droit": "src/lib/roles.js:1567 (koordination — standard ALLE_PROFILE : geste ouvert à tout profil Dispo) ; porte torWache src/modules/koordination/repository.js:2057",
    "peutAussi": [
     "teamleiter",
     "kraftstoff",
@@ -812,7 +812,7 @@
     "todo.aufgabeStarten"
    ],
    "profil": "einsatzleiter",
-   "droit": "src/lib/roles.js:1567 (koordination — standard ALLE_PROFILE : geste ouvert à tout profil Dispo) ; porte torWache src/modules/koordination/repository.js:2054 ; organisationMoeglich src/modules/todo/logic.js:588",
+   "droit": "src/lib/roles.js:1567 (koordination — standard ALLE_PROFILE : geste ouvert à tout profil Dispo) ; porte torWache src/modules/koordination/repository.js:2057 ; organisationMoeglich src/modules/todo/logic.js:588",
    "peutAussi": [
     "teamleiter",
     "kraftstoff",
@@ -865,7 +865,7 @@
    "declencheur": "clic",
    "suivants": [],
    "profil": "einsatzleiter",
-   "droit": "src/lib/roles.js:1567 (koordination — standard ALLE_PROFILE : geste ouvert à tout profil Dispo) ; porte torWache src/modules/koordination/repository.js:2054",
+   "droit": "src/lib/roles.js:1567 (koordination — standard ALLE_PROFILE : geste ouvert à tout profil Dispo) ; porte torWache src/modules/koordination/repository.js:2057",
    "peutAussi": [
     "teamleiter",
     "kraftstoff",
@@ -917,7 +917,7 @@
    "declencheur": "clic",
    "suivants": [],
    "profil": "einsatzleiter",
-   "droit": "src/lib/roles.js:1567 (koordination — standard ALLE_PROFILE : geste ouvert à tout profil Dispo) ; porte torWache src/modules/koordination/repository.js:2054 ; seulement quelle selbst src/modules/todo/components/TodoEcke.jsx:669 ; motif exigé l.459",
+   "droit": "src/lib/roles.js:1567 (koordination — standard ALLE_PROFILE : geste ouvert à tout profil Dispo) ; porte torWache src/modules/koordination/repository.js:2057 ; seulement quelle selbst src/modules/todo/components/TodoEcke.jsx:669 ; motif exigé l.459",
    "peutAussi": [
     "teamleiter",
     "kraftstoff",
@@ -966,7 +966,7 @@
     "todo.aufgabeStarten"
    ],
    "profil": "teamleiter",
-   "droit": "src/lib/roles.js:1567 (koordination — standard ALLE_PROFILE : geste ouvert à tout profil Dispo) ; porte torWache src/modules/koordination/repository.js:2054 ; darfAufgabeZuweisen src/modules/koordination/logic.js:2301 (exclut NUR_VORSCHLAG_ROLLEN) appliqué src/modules/koordination/repository.js:270",
+   "droit": "src/lib/roles.js:1567 (koordination — standard ALLE_PROFILE : geste ouvert à tout profil Dispo) ; porte torWache src/modules/koordination/repository.js:2057 ; darfAufgabeZuweisen src/modules/koordination/logic.js:2301 (exclut NUR_VORSCHLAG_ROLLEN) appliqué src/modules/koordination/repository.js:270",
    "peutAussi": [
     "einsatzleiter",
     "chefin",
@@ -1007,7 +1007,7 @@
    "declencheur": "clic",
    "suivants": [],
    "profil": "teamleiter",
-   "droit": "src/lib/roles.js:1567 (koordination — standard ALLE_PROFILE : geste ouvert à tout profil Dispo) ; porte torWache src/modules/koordination/repository.js:2054 ; darfAufgabePruefen src/modules/koordination/logic.js:2169 ; juge et partie refusé src/modules/todo/aufgabe.js:287",
+   "droit": "src/lib/roles.js:1567 (koordination — standard ALLE_PROFILE : geste ouvert à tout profil Dispo) ; porte torWache src/modules/koordination/repository.js:2057 ; darfAufgabePruefen src/modules/koordination/logic.js:2169 ; juge et partie refusé src/modules/todo/aufgabe.js:287",
    "peutAussi": [
     "chefin",
     "master",
@@ -1051,7 +1051,7 @@
     "todo.aufgabeErledigtMelden"
    ],
    "profil": "teamleiter",
-   "droit": "src/lib/roles.js:1567 (koordination — standard ALLE_PROFILE : geste ouvert à tout profil Dispo) ; porte torWache src/modules/koordination/repository.js:2054 ; darfAufgabePruefen src/modules/koordination/logic.js:2169 ; motif src/modules/todo/aufgabe.js:328",
+   "droit": "src/lib/roles.js:1567 (koordination — standard ALLE_PROFILE : geste ouvert à tout profil Dispo) ; porte torWache src/modules/koordination/repository.js:2057 ; darfAufgabePruefen src/modules/koordination/logic.js:2169 ; motif src/modules/todo/aufgabe.js:328",
    "peutAussi": [
     "chefin",
     "master",
@@ -1094,7 +1094,7 @@
     "todo.aufgabeStarten"
    ],
    "profil": "chefin",
-   "droit": "src/modules/koordination/logic.js:1998 (darfAufgabeWiederoeffnen, sonder.koordination_ueber) ; src/modules/todo/aufgabe.js:261",
+   "droit": "src/modules/koordination/logic.js:1999 (darfAufgabeWiederoeffnen, sonder.koordination_ueber) ; src/modules/todo/aufgabe.js:261",
    "peutAussi": [
     "master"
    ],
@@ -1201,7 +1201,7 @@
     "todo.berichtAnlageEntfernen"
    ],
    "profil": "einsatzleiter",
-   "droit": "src/lib/roles.js:1567 (koordination — standard ALLE_PROFILE : geste ouvert à tout profil Dispo) ; porte torWache src/modules/koordination/repository.js:2054 ; berichtFehler src/modules/todo/components/TodoEcke.jsx:119",
+   "droit": "src/lib/roles.js:1567 (koordination — standard ALLE_PROFILE : geste ouvert à tout profil Dispo) ; porte torWache src/modules/koordination/repository.js:2057 ; berichtFehler src/modules/todo/components/TodoEcke.jsx:119",
    "peutAussi": [
     "teamleiter",
     "kraftstoff",
@@ -1220,13 +1220,13 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/modules/koordination/repository.js:1424",
+     "ou": "src/modules/koordination/repository.js:1427",
      "quoi": "bericht_gemeldet aux trois lecteurs (GF, Teamleiter, Admin)",
      "devrait": false
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/koordination/repository.js:1405",
+     "ou": "src/modules/koordination/repository.js:1408",
      "quoi": "bericht_erstellt",
      "devrait": false
     }
@@ -1250,7 +1250,7 @@
    "declencheur": "clic",
    "suivants": [],
    "profil": "einsatzleiter",
-   "droit": "src/lib/roles.js:1567 (koordination — standard ALLE_PROFILE : geste ouvert à tout profil Dispo) ; porte torWache src/modules/koordination/repository.js:2054 ; darfAnlageEntfernen src/modules/koordination/repository.js:1690",
+   "droit": "src/lib/roles.js:1567 (koordination — standard ALLE_PROFILE : geste ouvert à tout profil Dispo) ; porte torWache src/modules/koordination/repository.js:2057 ; darfAnlageEntfernen src/modules/koordination/repository.js:1693",
    "peutAussi": [
     "teamleiter",
     "kraftstoff",
@@ -1269,7 +1269,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/koordination/repository.js:1704",
+     "ou": "src/modules/koordination/repository.js:1707",
      "quoi": "bericht_anlage_archiviert",
      "devrait": false
     }
@@ -1479,7 +1479,7 @@
      },
      "regel": {
       "akteur": "autopilot",
-      "daten": "anomalies du radar src/modules/todo/components/TodoEcke.jsx:312 (Leitstand, Verwaltung, LN, Unbestätigt) → autoTodos src/modules/todo/logic.js:348, neueVorschlaege l.470",
+      "daten": "anomalies du radar src/modules/todo/components/TodoEcke.jsx:316 (Leitstand, Verwaltung, LN, Unbestätigt) → autoTodos src/modules/todo/logic.js:348, neueVorschlaege l.470",
       "schwelle": "brouillon neuf (vorschlagKey absent du magasin) et fristAusEreignis vrai",
       "sichtbar": "tâche quelle auto_vorschlag + Verlauf aufgabe_angelegt",
       "zurueck": "fehlt — la corbeille n'existe que pour quelle selbst (src/modules/todo/components/TodoEcke.jsx:669)"
@@ -1550,7 +1550,7 @@
     "ou": "src/modules/todo/logic.js:348"
    },
    "erkennung": {
-    "heute": "src/modules/todo/components/TodoEcke.jsx:312 (useVorschlaege, seulement écran ouvert)",
+    "heute": "src/modules/todo/components/TodoEcke.jsx:316 (useVorschlaege, seulement écran ouvert)",
     "brancher": "calculer autoTodos côté serveur/veilleur (comme KoordinationWaechter) pour que le brouillon existe sans ouvrir l'écran"
    },
    "signal_aus": [
@@ -1952,7 +1952,7 @@
    "kette": "rien ne le démarre",
    "schutz": [
     {
-     "ou": "src/modules/koordination/logic.js:1998",
+     "ou": "src/modules/koordination/logic.js:1999",
      "plafond": "GF/Administrator seuls",
      "quoi": "sortie d'un état final"
     }
@@ -2091,7 +2091,7 @@
    ],
    "weiter": [],
    "weiter_extern": [
-    "koordination › BerichtEingang : GF/Teamleiter lisent et marquent gelesen (berichtAlsGelesen, src/modules/koordination/repository.js:1555)"
+    "koordination › BerichtEingang : GF/Teamleiter lisent et marquent gelesen (berichtAlsGelesen, src/modules/koordination/repository.js:1558)"
    ],
    "ereignis": {
     "art": "eingabe",
@@ -2106,11 +2106,11 @@
     {
      "art": "glocke",
      "typ": "bericht_gemeldet",
-     "ou": "src/modules/koordination/repository.js:1424",
+     "ou": "src/modules/koordination/repository.js:1427",
      "soll": false
     }
    ],
-   "endSignal": "state:koordination.berichte écrit + cloches aux lecteurs (src/modules/koordination/repository.js:1424)",
+   "endSignal": "state:koordination.berichte écrit + cloches aux lecteurs (src/modules/koordination/repository.js:1427)",
    "domaene": "komm",
    "regler": {
     "wo": [
@@ -2796,7 +2796,7 @@
    "quoi": "l'exécutant ne signe pas sa propre Endabnahme"
   },
   {
-   "ou": "src/modules/koordination/logic.js:1998",
+   "ou": "src/modules/koordination/logic.js:1999",
    "plafond": "GF/Admin",
    "quoi": "Wiederöffnen d'un état final"
   },
