@@ -67,13 +67,7 @@ export const SCROLL_FEIN_CSS = `
 // ============================================================
 export const SCROLL_FEIN_VOILE_CSS = `
 @media screen and (min-width:1021px){
- /* L'EFFET COCKPIT, DROIT (Chef, 25.12. : « l'app est toujours penchée … laisse le cockpit mais répare le problème »).
-    L'ombre faisait le tour de la fenêtre entière : son bord gauche tombait sur le menu sombre, où elle ne se voit pas, et la page
-    n'était assombrie et arrondie qu'à droite ; l'œil lisait un écran penché. La dalle courbe est maintenant la PAGE, à côté du menu :
-    même ombre et même coin à gauche et à droite (mesuré au pixel), dans la marge, jamais sur une carte. Le menu garde son dégradé
-    et ne jette plus d'ombre sur la page. */
- .app-bg::after{box-shadow:inset 0 1px 0 var(--kurve-licht),inset 0 0 calc(var(--sp-5) + var(--sp-6)) calc(var(--sp-2) * -1) var(--kurve-rand)}
- .app-bg:has(.shell>.side)::after{left:var(--side-w)}
+ /* L'effet cockpit est retiré (Chef, 25.12. : « enlève l'effet cockpit »). Le menu ne jette pas d'ombre sur la page. */
  .shell>.side{box-shadow:inset -1px 0 0 rgba(194,154,75,.16)}
  html{scroll-padding-top:calc(var(--sp-7) + var(--sp-6))}
 }
