@@ -25236,7 +25236,7 @@
   {
    "appels": [
     "src/modules/abwesenheit/trittAn1224.js:26",
-    "src/modules/einsatzsteuerung/besterPlan/BesterPlanVorSenden.jsx:170",
+    "src/modules/einsatzsteuerung/besterPlan/BesterPlanVorSenden.jsx:172",
     "src/modules/ma-design/planGeoeffnet1224.js:40",
     "src/modules/ma-design/planGeoeffnet1224.js:42"
    ],
