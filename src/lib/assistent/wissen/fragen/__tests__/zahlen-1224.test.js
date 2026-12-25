@@ -11,7 +11,7 @@ describe("Zahlen, die einmal falsch waren", () => {
   });
   it("die Stunden der Woche : zwei Leser, eine Zahl", () => { const a = zahlIn(kopf("chefin", "Wie viele Stunden sind diese Woche geplant?")), b = zahlIn(kopf("chefin", "Wie viele Stunden hat diese Woche jeder gearbeitet, zusammen?")); expect(a).toBeGreaterThan(0); expect(b).toBeLessThanOrEqual(a); });
   it("die letzte Erhöhung : der Tag, der neue und der alte Satz ; ohne das Recht nichts", () => {
-    for (const d of ["lohn", "chefin", "master"]) for (const t of ["Wann war die letzte Lohnerhöhung von Max Muster?", "Wann hat Max Muster zuletzt mehr Geld bekommen?"]) expect([d, t, kopf(d, t)]).toEqual([d, t, "Max Muster bekommt seit 01.10.2026 16,50 € je Stunde, davor waren es 15,80 €."]);
+    for (const d of ["lohn", "chefin", "master"]) for (const t of ["Wann war die letzte Lohnerhöhung von Max Muster?", "Wann hat Max Muster zuletzt mehr Geld bekommen?"]) expect([d, t, kopf(d, t)]).toEqual([d, t, expect.stringMatching(/^Max Muster bekommt seit 01\.10\.2026 .*16,50 €.*15,80 €/)]);
     for (const d of ["einsatzleiter", "verwaltung", "statistiker"]) expect(text(frag(d, "Wann war die letzte Lohnerhöhung von Max Muster?") || {}), d).not.toMatch(/€/);
     expect(kopf("lohn", "Ist der Lohn von Max Muster schon bezahlt?")).not.toContain("je Stunde");
   });

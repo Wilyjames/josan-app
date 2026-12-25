@@ -48,7 +48,7 @@ export function hatZahl(f) {
 }
 
 /** Des cases de l'aiguillage, pas des filtres de la personne (MA-2 : « absicht: liste », « katalog: fg-f1 »). */
-const INNEN = new Set(["absicht", "katalog"]);
+const INNEN = new Set(["absicht", "katalog", "jahrQuelle"])   /* 25.12. : « jahrQuelle: relativ » est un mot de machine */;
 
 const wertText = (v) => {
   if (v == null || v === "") return null;

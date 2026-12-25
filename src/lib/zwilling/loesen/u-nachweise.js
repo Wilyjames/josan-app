@@ -7,7 +7,7 @@
 // ============================================================
 import { darfTagesberichtStand } from "../../../modules/tagesbericht/schalter.js"; import { berlinTag, berlinTagPlus } from "../../dates.js";
 
-export const NACHWEIS_TUER = Object.freeze({ LN_PLAN: "nwLnVorbereiten", LN_NEIN: "nwLnZurueckgeben", LN_GRUND: "nwLnGruende", BERICHT: "nwBerichtErinnern", DURCH: "nwDurchgefuehrt", NICHT: "nwNichtStattgefunden", PROJEKT_NEU: "nwProjektAnlegen", PROJEKT_ZU: "nwProjektZuordnen", PROJEKT_PLAN: "nwProjektErgaenzen", NACHTRAG: "nwNachtrag", WERT: "nwProjektWert", LN_JA: "nwLnAnnehmen" });
+export const NACHWEIS_TUER = Object.freeze({ LN_PLAN: "nwLnVorbereiten", BERICHT: "nwBerichtErinnern", DURCH: "nwDurchgefuehrt", NICHT: "nwNichtStattgefunden", PROJEKT_NEU: "nwProjektAnlegen", PROJEKT_ZU: "nwProjektZuordnen", PROJEKT_PLAN: "nwProjektErgaenzen", NACHTRAG: "nwNachtrag", WERT: "nwProjektWert", LN_JA: "nwLnAnnehmen", LN_NEIN: "nwLnZurueckgeben" });
 
 const L = (l) => (Array.isArray(l) ? l.filter(Boolean) : []), txt = (v) => String(v == null ? "" : v).trim(), n1 = (n, ein, viele) => (n === 1 ? ein : viele(n));
 export const kennung = (d) => txt(d && typeof d === "object" ? d.id : d);
@@ -26,6 +26,8 @@ export function dingLesen(id) {
   return null;
 }
 const art = (...a) => (d) => { const x = dingLesen(d); return !!x && a.includes(x.art); }, konto = (d) => { const x = dingLesen(d); return !!x && x.art === "tagesbericht" && !/^\d{4}-\d\d-\d\d$/u.test(x.schluessel); };
+/** Dieselben Gründe wie im LN-Management (ln/management.js, ABLEHNUNG_GRUENDE ; der Versuch vergleicht) : hier noch einmal, damit die Knöpfe nicht das ganze Modul laden. */
+export const LN_GRUND = Object.freeze([["unleserlich", "Unleserlich / schlechte Qualität"], ["unvollstaendig", "Unvollständig (Zeiten fehlen)"], ["unterschrift_fehlt", "Unterschrift fehlt"], ["falsches_datum", "Falsches Datum"], ["falsche_baustelle", "Falsche Baustelle"], ["falsches_formular", "Falsches Formular"], ["sonstiges", "Sonstiges (siehe Notiz)"]]);
 const LN = { ursache: "ln", recht: ["ln", "ln_anforderung"], passt: art("tag", "woche", "lnanfrage", "beleg") }, TB = { ursache: "bericht", recht: null, darf: (wer) => darfTagesberichtStand(wer && wer.drole), passt: konto }, DF = { ursache: "durch", recht: ["durchfuehrung"], passt: art("tag") }, PJ = { ursache: "projekt", recht: ["projekte"] };
 /** Der Satz der Zeile sagt, was dem Projekt fehlt ; ohne Satz gilt jeder Weg. */
 const wegen = (re) => (d) => { const x = dingLesen(d), g = txt(d && d.grund); return !!x && x.art === "projekt" && (x.meldung ? re === MEHR : !g || re.test(g)); };
@@ -40,8 +42,8 @@ export const LOESUNGEN = Object.freeze([
   { ...LN, id: "ln-plan", passt: lnFehlt, recht: ["dateien"], haupt: false, einzeln: true, porte: NACHWEIS_TUER.LN_PLAN, args: alles, knopf: (n) => n1(n, "Aus dem Plan ausfüllen", () => "Alle aus dem Plan ausfüllen"),
     wirkung: () => "Der Leistungsnachweis wird mit den Zeiten und Personen aus dem Plan vorbereitet. Es fehlt dann nur noch die Unterschrift." },
   { ...LN, id: "ln-annehmen", passt: (d) => LN.passt(d) && liegtDa(d), recht: ["ln"], haupt: true, einzeln: true, porte: NACHWEIS_TUER.LN_JA, args: alles, kurz: "Annehmen", knopf: (n) => n1(n, "Geprüft, annehmen", () => "Alle geprüft, annehmen"), wirkung: (n) => n1(n, "Der eingereichte Leistungsnachweis gilt, und der Tag kann abgerechnet werden. An den Kunden geht nichts.", () => "Die eingereichten Leistungsnachweise gelten, und ihre Tage können abgerechnet werden. An den Kunden geht nichts.") },
-  { ...LN, id: "ln-zurueckgeben", passt: (d) => LN.passt(d) && liegtDa(d), recht: ["ln"], haupt: false, einzeln: true, nurEinzeln: true, porte: NACHWEIS_TUER.LN_NEIN, kurz: "Zurückgeben", eingabe: { art: "wahl", wort: "Was stimmt nicht?", quelle: NACHWEIS_TUER.LN_GRUND }, danach: "zurückgegeben", args: (dinge, { eingabe = "" } = {}) => ({ dinge: ids(dinge).slice(0, 1), grund: txt(eingabe) }),
-    knopf: () => "Zurückgeben", wirkung: () => "Wer ihn geschickt hat, bekommt den Grund als Nachricht und schickt einen neuen. Das lässt sich nicht zurücknehmen." },
+  { ...LN, id: "ln-zurueckgeben", kurz: "Zurückgeben", danach: "zurückgegeben", passt: (d) => LN.passt(d) && liegtDa(d), recht: ["ln"], haupt: false, einzeln: true, nurEinzeln: true, porte: NACHWEIS_TUER.LN_NEIN, eingabe: [{ id: "grund", art: "wahl", wort: "Was stimmt nicht?", wahl: () => LN_GRUND }, { id: "notiz", art: "text", wort: "Notiz", frei: true }],
+    args: (dinge, { eingabe } = {}) => ({ dinge: ids(dinge), grund: txt(eingabe && eingabe.grund), notiz: txt(eingabe && eingabe.notiz) }), knopf: () => "Mit Grund zurückgeben", wirkung: () => "Wer ihn geschickt hat, bekommt den Grund aufs Telefon und schickt einen neuen.", bestaetigen: "Die Nachricht geht sofort raus und lässt sich nicht zurückholen." },
   // --- Tagesbericht fehlt
   { ...TB, id: "bericht-erinnern", haupt: true, einzeln: true, porte: NACHWEIS_TUER.BERICHT, args: alles, knopf: (n) => n1(n, "Jetzt erinnern", (z) => `${z} Personen jetzt erinnern`), wirkung: () => "Jede Person bekommt eine Nachricht mit ihren offenen Tagen, höchstens eine am Tag. Das lässt sich nicht zurücknehmen." },
   // --- Durchführung nicht eingetragen

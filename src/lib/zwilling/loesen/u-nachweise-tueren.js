@@ -4,7 +4,7 @@
 //  tür(args, wer) → { getan: [id], nicht: [[id, Grund]], text, zurueck: { porte, args } | null } ; wer = { drole, name, schreibRechte }
 // ============================================================
 import { darfSchreiben } from "../../roles.js"; import { berlinTag, berlinTagPlus, anzeigeTag, isoWeek, isoDay, dayDate } from "../../dates.js"; import { weekEinsaetze } from "../../woche.js";
-import { NACHWEIS_TUER, dingLesen } from "./u-nachweise.js";
+import { LN_GRUND, NACHWEIS_TUER, dingLesen } from "./u-nachweise.js";
 
 const L = (l) => (Array.isArray(l) ? l.filter(Boolean) : []), txt = (v) => String(v == null ? "" : v).trim(), klein = (v) => txt(v).toLowerCase(), wort = (e) => txt((e && e.message) || e) || "Unbekannter Fehler";
 const viele = (n, ein, mehr) => `${n} ${n === 1 ? ein : mehr}`, uhr = () => new Date().toLocaleTimeString("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit" }), nichts = (dinge, grund) => ({ getan: [], nicht: L(dinge).map((id) => [id, grund]), text: grund, zurueck: null });
@@ -79,10 +79,11 @@ async function lnAnnehmen({ dinge }, wer, H) {
   });
   return fertig(r, neu.length === 1 ? "Leistungsnachweis angenommen" : r.getan.length > 1 && neu.length > r.getan.length ? `${r.getan.length} Rückläufe angenommen, zusammen ${neu.length} Leistungsnachweise` : `${neu.length} Leistungsnachweise angenommen`, { porte: "nwLnAnnehmenZurueck", args: { dinge: r.getan, neu } });
 }
-async function lnGruende() { return { wahl: (await import("../../../modules/ln/management.js")).ABLEHNUNG_GRUENDE.filter((g) => g.id !== "sonstiges").map((g) => [g.id, g.label]) }; }
-async function lnZurueckgeben({ dinge, grund }, wer, H) {
-  if (!darf(["ln"], wer)) return nichts(dinge, KEIN_RECHT); const E = await eingereicht(H), g = (await lnGruende()).wahl.find(([id]) => id === grund); if (!E) return nichts(dinge, UNGELESEN); if (!g) return nichts(dinge, "Bitte wählen, was nicht stimmt."); const t = await H.lnPruefen();
-  const r = await einzeln(dinge, async (id) => { const l = E(id); if (typeof l === "string") return l; for (const p of l) { const a = await t.lnZurueckgeben({ posten: [p], grundId: g[0], note: "", von: wer.name }); if (!a.ok) return a.refus.text; } return ""; });
+/** Zurück an den, der ihn geschickt hat : die Tür des LN-Managements, mit Grund. Eine Nachricht geht raus, darum kein « Rückgängig ». */
+async function lnZurueckgeben({ dinge, grund, notiz = "" }, wer, H) {
+  if (!darf(["ln"], wer)) return nichts(dinge, KEIN_RECHT); if (!LN_GRUND.some(([k]) => k === grund)) return nichts(dinge, "Bitte wählen, was nicht stimmt."); if (grund === "sonstiges" && !txt(notiz)) return nichts(dinge, "Bitte in die Notiz schreiben, was nicht stimmt.");
+  const E = await eingereicht(H); if (!E) return nichts(dinge, UNGELESEN); const t = await H.lnPruefen();
+  const r = await einzeln(L(dinge).slice(0, 1), async (id) => { const l = E(id); if (typeof l === "string") return l; if (l.length > 1) return "Hier warten mehrere Leistungsnachweise. Bitte den einzelnen Tag wählen."; const a = await t.lnZurueckgeben({ posten: l, grundId: grund, note: txt(notiz), von: wer.name }); return a.ok ? "" : a.refus.text; });
   return fertig(r, "Leistungsnachweis zurückgegeben", null);
 }
 async function lnAnnehmenZurueck({ dinge, neu }, wer, H) { const a = await (await H.lnPruefen()).lnAnnahmeZurueck({ ergebnis: { neu }, profil: wer.drole, schreibRechte: wer.schreibRechte, von: wer.name }); return a.ok ? { getan: L(dinge), nicht: [], text: `Zurückgenommen, ${uhr()}`, zurueck: null } : nichts(dinge, a.refus.text); }
@@ -192,7 +193,7 @@ async function projektWert({ dinge, feld, wert }, wer, H) {
   return fertig(r, feld === "bis" ? `Läuft jetzt bis ${anzeigeTag(txt(wert))}` : feld === "budget" ? "Vertragswert eingetragen" : "Vertragsstunden eingetragen", { porte: "nwProjektZurueck", args: { dinge: r.getan, davor } });
 }
 
-const N = NACHWEIS_TUER, alle = { [N.LN_PLAN]: lnVorbereiten, [N.LN_JA]: lnAnnehmen, nwLnAnnehmenZurueck: lnAnnehmenZurueck, [N.LN_NEIN]: lnZurueckgeben, [N.LN_GRUND]: lnGruende, nwLnVorbereitenZurueck: lnVorbereitenZurueck, [N.BERICHT]: berichtErinnern, [N.DURCH]: durchgefuehrt, [N.NICHT]: nichtStattgefunden, nwDurchZurueck: durchZurueck, [N.PROJEKT_NEU]: projektAnlegen, nwProjektWeg: projektWeg, [N.PROJEKT_ZU]: projektZuordnen, [N.PROJEKT_PLAN]: projektErgaenzen, nwProjektZurueck: projektZurueck, [N.NACHTRAG]: nachtrag, nwNachtragWeg: nachtragWeg, [N.WERT]: projektWert, nwProjektWahl: async (_, wer, H) => ({ wahl: (await projektWahl(H)).map((p) => [p.id, p.name]) }) };
+const N = NACHWEIS_TUER, alle = { [N.LN_PLAN]: lnVorbereiten, [N.LN_JA]: lnAnnehmen, [N.LN_NEIN]: lnZurueckgeben, nwLnAnnehmenZurueck: lnAnnehmenZurueck, nwLnVorbereitenZurueck: lnVorbereitenZurueck, [N.BERICHT]: berichtErinnern, [N.DURCH]: durchgefuehrt, [N.NICHT]: nichtStattgefunden, nwDurchZurueck: durchZurueck, [N.PROJEKT_NEU]: projektAnlegen, nwProjektWeg: projektWeg, [N.PROJEKT_ZU]: projektZuordnen, [N.PROJEKT_PLAN]: projektErgaenzen, nwProjektZurueck: projektZurueck, [N.NACHTRAG]: nachtrag, nwNachtragWeg: nachtragWeg, [N.WERT]: projektWert, nwProjektWahl: async (_, wer, H) => ({ wahl: (await projektWahl(H)).map((p) => [p.id, p.name]) }) };
 /** Die Türen, je Name eine ; `H` nur für die Bänke. */
 export const nachweisTueren = (H = NACHWEIS_HAUS) => Object.fromEntries(Object.entries(alle).map(([k, f]) => [k, (args, wer) => f(args || {}, wer || {}, H)]));
 export const TUEREN = nachweisTueren();

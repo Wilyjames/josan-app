@@ -128,14 +128,15 @@ export const QUALITAET_HAUS = Object.freeze({
   async schichten() { const [{ planungRepository, wochenLesen }, { planEinsaetze }] = await Promise.all([import("../../../data/repositories/planung.js"), import("../../../modules/zwillingRegler/verhalten/PersonalZwilling.jsx")]); const w = await wochenLesen(L(await planungRepository.listWeeks()), { basis: false }); return w ? planEinsaetze(w.filter(Boolean)) : null; },
   async mitarbeiter() { const { sGet } = await import("../../storage.js"); return L((await sGet("app:stammdaten", {})).mitarbeiter); },
 });
-async function woNk(dinge, haus, gilt) { try { const R = haus.nk || (await nkRepo()), je = new Map((await R.liste()).map((n) => [txt(n.id), n])); return L(dinge).map(idVon).filter((d) => { const n = je.get(nummer(d, "abweichung")); return !!n && !n.abschluss && gilt(n); }); } catch { return null; } }
 const PLAN = new Set(["nk-stellungnahme", "schulung-termin"]), LEUTE = new Set(["schulung-termin"]);
 export function qualitaetTueren(haus = QUALITAET_HAUS) {
   const k0 = async (id, wer) => ({ ...haus, akteur: (wer && wer.name) || null, drole: (wer && wer.drole) || null, ...(PLAN.has(id) ? { schichten: await haus.schichten() } : {}), ...(LEUTE.has(id) ? { mitarbeiter: await haus.mitarbeiter() } : {}) });
+  /* Wo der Druck etwas ausrichtet (LOESUNG.kann): eine Frist nur mit offener Maßnahme, Abschließen nur, wenn nichts mehr fehlt. Nicht gelesen → null: der Knopf bleibt stehen. */
+  const kann = (gut) => async ({ dinge } = {}) => { const alle = await (haus.nk || await nkRepo()).liste(); if (!Array.isArray(alle)) return null; const je = new Map(alle.map((n) => [txt(n.id), n])), f = await gut(); return L(dinge).map(idVon).filter((d) => { const n = je.get(nummer(d, "abweichung")); return !!n && !n.abschluss && f(n); }); };
   return {
-    /** Lesen nur : wo eine Frist läuft, die man verlängern kann ; wo nichts mehr fehlt und man schließen kann. Nicht gelesen : null, der Knopf bleibt. */
-    qualitaetFristKann: ({ dinge } = {}) => woNk(dinge, haus, (n) => lebend(n).some((m) => !m.gemeldetAm)),
-    async qualitaetSchliessenKann({ dinge } = {}) { const { nkFehlendeSchritte } = await import("../../audit/nichtkonformitaeten.js"); return woNk(dinge, haus, (n) => nkFehlendeSchritte(n).every((x) => x === "abschluss")); },
+    qualitaetSchliessenKann: kann(async () => { const { nkFehlendeSchritte } = await import("../../audit/nichtkonformitaeten.js"); return (n) => !nkFehlendeSchritte(n).some((x) => x !== "abschluss"); }),
+    /** Liest nur : wo wirklich eine Frist läuft, die man verlängern kann. Nicht gelesen : null, der Knopf bleibt. */
+    async qualitaetFristKann({ dinge } = {}) { try { const R = haus.nk || (await nkRepo()), je = new Map((await R.liste()).map((n) => [txt(n.id), n])); return L(dinge).map(idVon).filter((d) => { const n = je.get(nummer(d, "abweichung")); return !!n && !n.abschluss && lebend(n).some((m) => !m.gemeldetAm); }); } catch { return null; } },
     async qualitaetTun({ loesung, dinge, eingabe = "", nr = null } = {}, wer = {}) {
       const x = TATEN.get(txt(loesung)), l = L(dinge), nichts = (g) => ({ getan: [], nicht: l.map((d) => [idVon(d), g]), text: g, zurueck: null }); if (!x) return nichts("Diesen Knopf gibt es nicht."); if (!darf(x.recht, wer)) return nichts(KEIN_RECHT);
       let k; try { k = await k0(x.id, wer); } catch { k = null; } if (!k || (PLAN.has(x.id) && !k.schichten)) return nichts("Der Wochenplan ist gerade nicht gelesen. Es wurde nichts geändert.");
