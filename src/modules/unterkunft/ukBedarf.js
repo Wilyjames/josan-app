@@ -23,7 +23,7 @@
 //  einer URL, die der Mensch selbst öffnet : kein Schlüssel, kein Aufruf.
 // ============================================================
 import { clean, gleicherName } from "../../lib/format.js";
-import { adresseZerlegen } from "../../lib/baustellen-adresse.js";
+import { adresseZerlegen } from "../../lib/baustellen-adresse.js"; import { plzVon } from "../../lib/geoNaehe.js";
 import { kwAus, kwVon, kwSchluessel, kwVerschieben, kwLabel, zahlDe, datumDe, einheitFuer } from "../gemeinsam/modulNavigation.js";
 import { planImKw, kwTage, einsatzAdresse } from "./kwBelegung.js";
 import { maHausStatus, maUnterkunftAm, koepfeAm, belegungAm, hausKonfliktSatz, bettKonfliktSatz } from "./logic.js";
@@ -140,6 +140,7 @@ export function ukBedarf({ kw, weeks = [], unterkuenfte = [], mitarbeiter = [], 
     if (!bAdr.adresse) fehlt.push("Baustellen-Adresse");
     else if (!bAdr.vollstaendig) fehlt.push("PLZ/Ort der Baustelle");
     if (!clean(ma && ma.start)) fehlt.push("Startadresse");
+    else if (status === "pruefen" && bAdr.vollstaendig && !plzVon(ma.start)) fehlt.push("PLZ/Ort der Startadresse");   // JUMEAU-3 25.12 : la règle compare deux codes postaux ; il manque celui de la personne, et personne ne le disait
     const zeiten = [...new Set(p.tage.map((t) => p.zeiten && p.zeiten[t]).filter(Boolean))];
     const unterkunft = [...haeuser.values()][0] || null;
     return {
@@ -312,6 +313,6 @@ export function sammelMeldungen(haus, erg) {
 export function bedarfStatusKurz(p, kurz = {}) {
   const s = p && p.status;
   const fehlt = (p && Array.isArray(p.fehlt)) ? p.fehlt : [];
-  if (s === "pruefen" && fehlt.length === 1 && fehlt[0] === "Startadresse") return "Startadresse ergänzen";
+  if (s === "pruefen" && fehlt.length === 1 && /Startadresse$/.test(fehlt[0])) return "Startadresse ergänzen";
   return kurz[s] || s;
 }

@@ -297,6 +297,7 @@ const SANS_IMPORT = new Set(["diagnose/DiagnoseView"]);
 // maHeute/TabBadges (Pastille, TankPastille, TeamPastille, PlanPastille : les pastilles des onglets). Leurs exports sont PEINTS
 // et mesurés comme tout écran (FEHLER 83) : la tolérance ne dispense pas du rendu.
 const SANS_DEFAUT = new Set([
+  "ln/LnBlattZeigen",   // 25.12. : une porte (lnBlattZeigen ouvre le bon dans sa fenêtre), aucun composant à peindre seul ; appelée par u-nachweise-tueren.js
   "fahrgemeinschaft/FgEchtPlatz1223",   // A4 23.12. : trois morceaux nommés d'une liste, null sans lecture ni clé ; peints nourris : fahrgemeinschaft/__tests__/a4-eine-liste-1223
   "statistik/FinanzHinweise",   // 24.12. : quatre notes nommées sous les chiffres de Kosten & Erlöse, aucun défaut ; peintes : src/__tests__/finanzen-gleiche-zahlen-1224
   "audit/MassnahmeErgebnis",   // N6 24.12. : la ligne et le panneau du résultat, deux noms, aucun défaut ; peints dans le registre
@@ -826,7 +827,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // 10.11.2026 · HOTFIX Ablehnung (Proprietaire : « rattraper une Schicht abgelehnt, avec Grund ») : `bestaetigung/AblehnungKorrigieren`
       // rend `null` sans Schicht dont le statut courant est « abgelehnt » — le sac de ce banc n'en a pas. Il PEINT nourri :
       // modules/bestaetigung/__tests__/hotfix-1011-ablehnung-korrigieren.
-      "bestaetigung/AblehnungKorrigieren",
+      "bestaetigung/AblehnungKorrigieren", "bestaetigung/ErinnertStand", // 25.12 : ohne Druck auf « Alle erinnern » nichts ; peint nourri dans bestaetigung/__tests__/erinnert-stand-1225
       "antraege/StatusOffen", // MA-1 (23.12) D20 : rien tant qu'aucun « Vor Ort » / « Feierabend » n'est refusé sur ce téléphone ; peint nourri dans ma1-arbeit-1223/ma1-feierabend-netz-1223
       // 10.11.2026 · KOMM-12 ⑨ (Proprietaire : anniversaires dans « Alle Mitarbeiter ») : `chat/GeburtstagKarte` rend `null` sans
       // anniversaire du jour (team_alle_geburtstage_heute) — le sac de ce banc n'en a pas. Il PEINT nourri : chat/__tests__/geburtstag-feier.

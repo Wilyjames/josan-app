@@ -107,9 +107,9 @@ async function schrittKann({ dinge }, wer, H) {
 }
 
 // ---------- Freigabe ----------
-/** Beim Druck auf « freigeben » fragt die Stadt zuerst, ob das Netz trägt (warten1225.js) : in derselben Zeit liest der Lohn schon den Monat (nur lesen). Er gilt für diesen einen Druck, höchstens zehn Sekunden ; sonst wird neu gelesen. */
+/** Beim Druck auf « freigeben » fragt die Stadt zuerst, ob das Netz trägt (warten1225.js) : in derselben Zeit liest der Lohn schon den Monat (nur lesen). Er gilt für diesen einen Druck, höchstens zehn Sekunden ; sonst wird neu gelesen. Auch wenn die Stadt den Knopf zeigt, wird schon einmal gelesen (COORD, 25.12.) : der erste Druck findet alles warm. */
 let VORAB = null;
-async function freigebenVorab(_a, wer, H) { if (!darf(wer)) return; const v = VORAB = { H, drole: wer.drole, am: Date.now(), M: lohnLesen(H, wer) }; await v.M; }
+async function freigebenVorab(_a, wer, H) { if (!darf(wer)) return; if (VORAB && VORAB.H === H && VORAB.drole === wer.drole && Date.now() - VORAB.am < 5000) return void await VORAB.M; const v = VORAB = { H, drole: wer.drole, am: Date.now(), M: lohnLesen(H, wer) }; await v.M; }
 const vorabOderJetzt = async (H, wer) => {
   const v = VORAB; VORAB = null; const M = v && v.H === H && v.drole === wer.drole && Date.now() - v.am < 10000 ? await v.M : null;
   return M && L(M.kette.schritte).some((x) => x.id === "freigabe" && x.stand !== "nicht_gelesen") ? M : lohnLesen(H, wer);

@@ -1,4 +1,5 @@
 // 25.12.2026 · LE DOSSIER DE SMART (clé zwilling:dossier_1225) : ce qu'on emporte dans la ville et ce qui revient ; « Noch 3, dann ist die Woche fertig ». Mondes INVENTÉS.
+import { ersterSatz } from "../../../components/loesen/Loesungen.jsx";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { chromiumOeffnen, buendeln } from "../../../__tests__/mod-gemeinsam-1111/_chromium.js";
 import { dossierLoesen, dossierRein, dossierWahl } from "../../../lib/zwilling/dossier1225.js";
@@ -92,6 +93,12 @@ window.__liste = (ids, { neuerName = false, ...mehr } = {}) => root.render(h(Str
   { jetzt: Date.parse("2026-12-24T17:42:00Z"), loesen: (l) => ({ ursache: U[(+l[0].id.slice(1) % 10) - 1], dinge: l.map((x) => ({ id: "ding:" + x.id })), eigen: true }) }), neuerName) })));`;
 let c, page; beforeAll(async () => { c = await chromiumOeffnen(); if (c.browser) { const skript = await buendeln(BUEHNE); page = await c.browser.newPage(); page.on("pageerror", (x) => console.warn("page:", x.message)); await page.route(/^(https?|wss?):\/\//, (r) => r.abort()); await page.setContent('<!doctype html><html lang="de"><body><div id="wurzel"></div></body></html>'); await page.addScriptTag({ content: skript }); } }, 240000);
 afterAll(async () => { if (c && c.browser) await c.browser.close(); });
+describe("die knappe Form am Telefon : ein Satz vor dem Knopf", () => {
+  it("der erste Satz steht da, der Rest hinter « Einzelheiten » ; eine Abkürzung endet keinen Satz", () => {
+    expect(ersterSatz("Die Verwaltung bekommt eine Aufgabe bis morgen. An den Kunden geht von hier nichts.")).toEqual(["Die Verwaltung bekommt eine Aufgabe bis morgen.", "An den Kunden geht von hier nichts."]);
+    expect(ersterSatz("Es fehlen 15 Std. Fahrt am 25.12. Bitte prüfen")).toEqual(["Es fehlen 15 Std. Fahrt am 25.12. Bitte prüfen", ""]); expect(ersterSatz(null)).toEqual(["", ""]);
+  });
+});
 describe("im Browser gedrückt", () => {
   const titel = () => page.locator("h2").innerText(), offen = () => page.locator('[data-stand="auf"] strong').innerText(), druck = (n) => page.getByRole("button", { name: n, exact: true }).click(), zeig = (l, m) => page.evaluate(([a, b]) => { window.__liste(a, b); return new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => r()))); }, [l, m]);
   it("ein Druck, der nächste Schritt geht von selbst auf ; das Ergebnis bleibt, auch wenn die Liste neu kommt ; Rückgängig öffnet ihn wieder", async () => {

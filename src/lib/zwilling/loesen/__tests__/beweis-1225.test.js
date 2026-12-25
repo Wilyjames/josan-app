@@ -27,6 +27,14 @@ describe("der Stand", () => {
   it("die Blicke enden", () => { for (const s of ["geprueft", "wartet", "offen", "ungelesen"]) { let n = 0; while (naechsteLesung(s, n) != null) n += 1; expect(n).toBeLessThan(6); } });
 });
 
+describe("Abweichung", () => {
+  it("eine Maßnahme heißt nie gelöst : es wartet, bis geschlossen ist ; nicht gelesen ist kein Urteil", async () => {
+    let R = [{ id: "NK-20261222-1", massnahmen: [] }]; const Q = { lies: async () => R }, D = [{ id: "abweichung:NK-20261222-1" }], lies = async () => (await lageLesen("abweichung", D, Q)).get(D[0].id); expect(leserFuer("abweichung", D)).toBeTruthy();
+    expect(await lies()).toMatchObject({ offen: true, eingetragen: false, wartet: false }); R = [{ ...R[0], massnahmen: [{ id: "m1" }] }]; const l = await lies(); expect(l).toMatchObject({ offen: true, eingetragen: true, wartet: true }); expect(beweisAus({ ids: [D[0].id], lagen: M1({ [D[0].id]: l }), porte: "qualitaetTun", am }).stand).toBe("wartet");
+    R = [{ ...R[0], massnahmen: [{ id: "m1", gemeldetAm: "x" }] }]; expect((await lies()).grund).toBe("Die Wirkung muss noch geprüft werden."); R = [{ ...R[0], abschluss: { am: "x" } }]; expect(await lies()).toMatchObject({ offen: false }); R = null; await expect(lies()).rejects.toThrow();
+  });
+});
+
 describe("der Lauf", () => {
   const nl = { ursache: "person", porte: "ersatzEinsetzen", dinge: [{ id: "schicht:2026-12-28:0-1", von: ["meldung:1"] }] }, uhrwerk = () => { const l = []; return { warte: (f, ms) => { l.push([f, ms]); return l.length; }, stopp: () => {}, weiter: async () => { const [f] = l.shift(); f(); for (let i = 0; i < 12; i++) await Promise.resolve(); }, l }; };
   it("liest nach, dann « geprüft » ; kommt das Problem zurück, liest er zweimal, bevor er es sagt, und nennt die Zeile der Seite", async () => {
