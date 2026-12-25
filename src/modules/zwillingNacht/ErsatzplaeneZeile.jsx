@@ -66,7 +66,7 @@ export function ErsatzplaeneBild({ sicht, merk = null, um = null, jetzt = 0, auf
         <LinienIcon name="schild" size={18} />
         <p className="zep-satz" role="status">{sicht && schon ? <span className="zep-schon" data-anker="lage.ersatzplaene-schon">{tt(schonSatz(schon.zeilen))}</span> : null}{tt(satz)}{sicht && woche ? <span className="zep-woche" data-anker="lage.ersatzplaene-woche">{tt(woche.satz)}</span> : null}
           <span className="zep-um">{alt ? `${tt("Gerechnet")} ${tt(umWort(merk.um, jetzt))}.${laeuft ? ` ${tt("Wird gerade neu gerechnet.")}` : ""}` : um ? `${tt("Gerechnet")} ${tt(umWort(um, jetzt))}.` : ""}</span></p>
-        {sicht && (zeilen.length > 0 || sicht.fuss) && onAuf ? <button type="button" className="btn-ghost" aria-expanded={auf} data-geste="ersatzplaene-ansehen" onClick={onAuf}>{auf ? tt("Schließen") : tt("Ansehen")}</button> : null}
+        {sicht && (zeilen.length > 0 || sicht.fuss) && onAuf ? <button type="button" className="btn-ghost" aria-expanded={auf} data-geste="ersatzplaene-ansehen" onClick={onAuf}>{auf ? tt("Schließen") : tt(zeilen.length === 1 ? "Ersatzplan ansehen" : "Ersatzpläne ansehen")}</button> : null}
       </div>
       {sicht && auf ? <>
         {schon ? <div className="zep-sblock" data-anker="lage.ersatzplaene-schon-liste"><h4>{tt("Schon ausgefallen")}</h4>

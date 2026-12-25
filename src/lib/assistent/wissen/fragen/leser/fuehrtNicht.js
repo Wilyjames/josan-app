@@ -16,6 +16,8 @@ export const FUEHRT_NICHT = Object.freeze({
   abgabe: ["Einen Abgabetermin für den Lohn führt die App nicht.", "Was noch fehlt, sage ich dir. Frag mich: „Was blockiert den Abschluss des Monats?“"],
   lohnlauf: ["Einen festen Termin für den Lohnlauf oder für den Abschluss führt die App nicht.", "Ab wann ein Monat geschlossen werden kann und was noch fehlt, sage ich dir. Frag mich: „Was blockiert den Abschluss des Monats?“"],
   mindestlohn: ["Den gesetzlichen Mindestlohn führt die App nicht.", "Der Lohn rechnet mit dem Stundensatz, der je Person und Funktion unter „Stundenlöhne“ eingetragen ist. Welche Schichten keinen Satz haben, sage ich dir."],
+  fahrgeld: ["Fahrgeld führt die App nicht, auch keine Tage dafür.", "Wer bei wem mitgefahren ist, steht in der Fahrgemeinschaft. Tage mit Verpflegungspauschale sage ich dir."],
+  einmalzahlung: ["Einmalzahlungen wie Weihnachtsgeld führt die App nicht.", "Der Lohn rechnet Stunden, Zuschläge und Abzüge. Eine Einmalzahlung meldest du dem Steuerbüro."],
   aufstockung: ["Aufstockung: Kommt jemand an einem Arbeitstag auf weniger als die eingestellte Mindestzeit, in der Regel 8 Stunden, zahlt der Lohn den Tag bis dahin auf.", "Der Betrag steht im Lohn-Monat in der Spalte „Aufstockung 8 h“ und zählt zum Brutto."],
   urlaubsgeld: ["Ein eigenes Urlaubsgeld führt die App nicht.", "Bezahlter Urlaub steht im Lohn-Monat als bezahlte Abwesenheit und zählt zum Brutto. Den Resturlaub einer Person sage ich dir."],
   abrechnunggelesen: ["Ob jemand seine Lohnabrechnung gelesen hat, führt die App nicht.", "Welche Abrechnung abgelegt ist und welche fehlt, sage ich dir. Frag mich: „Welche Abrechnung fehlt?“"],

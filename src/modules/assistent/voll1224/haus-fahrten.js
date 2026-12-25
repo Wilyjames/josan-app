@@ -179,11 +179,12 @@ export const FG_LESEN = Object.freeze({ fahrtWelt });
  * Pour « Ein Ziel, drei Pläne » (zielPlan1224/fahrten.js). Sans `weeks` : le plan est relu au serveur. `betten` : des séjours pas encore écrits.
  * → null : pas lu ; sinon { ziele, autos, ohne: [phrases] }
  */
-export async function vorschlaegeFuer({ weekTag, baustelle, tage, weeks = null, stamm = null, betten = null }) {
+/** `nurFest` : nur Autos, die sich gleich bestätigen lassen (JUMEAU-2 25.12, Zwilling « Fahrt eintragen ») ; `fest` zählt sie. */
+export async function vorschlaegeFuer({ weekTag, baustelle, tage, weeks = null, stamm = null, betten = null, nurFest = false }) {
   const plan = weeks ? { weeks, stamm: stamm || {} } : await planFrisch([weekTag]).catch(() => null); const W0 = await fahrtWelt(); if (!plan || !W0) return null;
   const W = betten ? { ...W0, haeuser: W0.haeuser.map((u) => { const l = betten.filter((b) => u && b.unterkunftId === u.id); return l.length ? { ...u, belegungen: [...(u.belegungen || []), ...l.flatMap((b) => b.leute.map((p) => ({ maId: p.maId, name: p.name, von: b.zeit.von, bis: b.zeit.bis })))] } : u; }) } : W0;
   const alle = await rechnen({ ...plan, W, ziele: tage.map((tag) => ({ tag, weekTag, baustelle })) }); const mit = alle.filter((x) => x.r.vorschlaege.length);
-  return { ziele: mit.map((x) => ({ tag: x.tag, weekTag, baustelle: x.baustelle, marke: marke(x), ids: x.r.vorschlaege.map(idVon) })), autos: mit.reduce((n, x) => n + x.r.vorschlaege.length, 0), ohne: ohneAuto(alle) };
+  return { ziele: mit.map((x) => ({ tag: x.tag, weekTag, baustelle: x.baustelle, marke: marke(x), ids: x.r.vorschlaege.filter((v) => !nurFest || !v.simulation).map(idVon) })), autos: mit.reduce((n, x) => n + x.r.vorschlaege.length, 0), fest: mit.reduce((n, x) => n + x.r.vorschlaege.filter((v) => !v.simulation).length, 0), ohne: ohneAuto(alle) };
 }
 
 export function fgTueren() {

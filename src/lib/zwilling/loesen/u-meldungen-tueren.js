@@ -88,6 +88,8 @@ export const TUEREN = {
     const r = await anGlocken(zeilen, wer, { tun: (repo, w, id) => repo.bestaetigen(w, id), fertig: (x) => !!x.bestaetigt_am });
     return { getan: r.getan, nicht: r.nicht, text: r.getan.length ? zeit(`${wieviel(r.getan.length, "Meldung", "Meldungen")} bestätigt`, wer) : "Nichts bestätigt", zurueck: r.ids.length ? { porte: "meldungBestaetigenZurueck", args: { glocken: r.ids, dinge: r.getan } } : null };
   },
+  /** Liest nur : welche Zeilen meine eigene Glocke trägt. Was jemand anderem gehört, hat keinen Knopf « Bestätigen » (JUMEAU-2 25.12). null : nicht gelesen. */
+  async meldungMeine({ dinge, auch }, wer0) { const vor = await (await glocke()).list(werVon(wer0)); if (!Array.isArray(vor)) return null; const da = new Set(vor.map((n) => txt(n.id))); return L(dinge).filter((id) => { const l = glockenIds({ id, auch: (auch || {})[id] }); return l.length > 0 && l.every((i) => da.has(i)); }); },
   meldungBestaetigenZurueck: (a, wer) => markeZurueck(a, wer, "quittungZuruecknehmen", (x) => !!x.bestaetigt_am),
   async meldungGelesen({ zeilen }, wer) {
     const r = await anGlocken(zeilen, wer, { tun: (repo, w, id) => repo.markGelesen(w, id), fertig: (x) => !!x.gelesen_am });

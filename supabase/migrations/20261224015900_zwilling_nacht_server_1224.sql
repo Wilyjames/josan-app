@@ -40,7 +40,7 @@ alter table public.zwilling_nacht_uhr enable row level security;
 alter table public.zwilling_nacht_verbraucht enable row level security;
 revoke all on public.zwilling_nacht_lauf, public.zwilling_nacht_uhr, public.zwilling_nacht_verbraucht from public, anon, authenticated, service_role;
 
-do $$
+do $kl$
 begin
   if to_regclass('public.tabellen_klassen') is null then return; end if;
   insert into public.tabellen_klassen (tabelle, klasse, begruendung, quelle_key, ordnung) values
@@ -48,7 +48,7 @@ begin
     ('zwilling_nacht_uhr', 'system', '24.12 (20261224015900) : Adresse und letzter Aufruf der Nachtprobe (eine Zeile).', null, 0),
     ('zwilling_nacht_verbraucht', 'system', '24.12 (20261224015900) : verbrauchte Signaturen der Nacht-Uhr, 10 Minuten.', null, 0)
   on conflict (tabelle) do nothing;
-end $$;
+end $kl$;
 
 create or replace function public.zwilling_nacht_server_an()
 returns boolean language sql stable security definer set search_path = '' as $$
