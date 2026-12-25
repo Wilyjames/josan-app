@@ -1059,6 +1059,13 @@ export const STD_APP = Object.freeze([
 ]);
 // Vor ZAHL_OEFFNET : jene Paare zitieren dieselbe Zeile.
 const EIN_EURO_APP = Object.freeze([
+  // Z2 (25.12.2026, Chef : Werte aus dem Verlauf) : unter den Feldern « Verbrauch » steht der Vorschlag aus den Tankbelegen (standardwerte/GeldwertVorschlag.jsx)
+  ["const GeldwertVorschlag=faul(()=>import(\"../modules/standardwerte/GeldwertVorschlag.jsx\"));", ""],
+  ["function FuelSec({week,sd,drole,setStammdaten,mutiereStammdaten,anfragen,toast}){", "function FuelSec({week,sd,drole,setStammdaten,anfragen}){"],
+  ["{canParam&&<GeldwertVorschlag toast={toast} onWert={(f,w)=>mutiereStammdaten&&mutiereStammdaten(x=>({...x,[f]:w})).catch(()=>{})}/>}", ""],
+  ["<FuelSec week={week} sd={sd} drole={drole} setStammdaten={setStammdaten} mutiereStammdaten={mutiereStammdaten} anfragen={anfragen} toast={toast}/>", "<FuelSec week={week} sd={sd} drole={drole} setStammdaten={setStammdaten} anfragen={anfragen}/>"],
+  ["drole,setStammdaten,mutiereStammdaten,anfragen,onBeleg}){", "drole,setStammdaten,anfragen,onBeleg}){"],
+  ["Liter = km × ${String(ft3()?(+sd.verbrauch||8):sd.verbrauch).replace(\".\",\",\")} l/100 (Bus ${String(+sd.verbrauchBus||12).replace(\".\",\",\")} l/100)", "Liter = km × ${ft3()?(+sd.verbrauch||8):sd.verbrauch} l/100 (Bus ${+sd.verbrauchBus||12} l/100)"],   // 8,5 mit Komma
   // Z2 (25.12.2026, Chef : « remis comme c'était avant ») : Ist-Zeiten wieder mit ihrer Zahl im Titel ; « Woche » in Kosten & Erlöse beginnt mit dieser Woche
   ["?<span style={{display:\"inline-block\",maxWidth:\"9em\",whiteSpace:\"normal\"}}>{tt(\"nicht berechenbar — Lohn fehlt\")}</span>:", "?tt(\"nicht berechenbar — Lohn fehlt\"):"],   // der Satz passt am Telefon in seine Spalte
   ["const[selW,setSelW]=useState(()=>{const i=weekIndexForDate(data,new Date());return (data.weeks[i]&&data.weeks[i].tag)||weekTags[0]||\"\";});", "const[selW,setSelW]=useState(weekTags[0]||\"\");"],
