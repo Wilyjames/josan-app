@@ -151,10 +151,10 @@ function Leiste({ lage, Z }) {
 }
 
 /** L'écran, une fois lu. `quelle` : laden1225.js#quelleBauen ; `start` : bancs et captures. */
-export function EinstellungenSicht({ quelle, standard = null, nurLesen = false, zeigen = (view) => zuSchirm(view, ""), start = {} }) {
+export function EinstellungenSicht({ quelle, nr = 0, standard = null, nurLesen = false, zeigen = (view) => zuSchirm(view, ""), start = {} }) {
   const { lage } = quelle, Z = useLage(lage), kat = lage.katalog(), betrieb = quelle.betrieb(), neu = Object.keys(Z.entwurf);
   const [such, setSuch] = useState(start.such || ""), [ansicht, setAnsicht] = useState(start.ansicht || ""), [thema, setThema] = useState(start.thema ?? 0), oben = useRef(null);
-  const zeilen = useMemo(() => zeilenBauen({ regler: kat.regler, quellen: quelle.app._q, werte: wertRegler(standard), betrieb: betrieb || [] }), [kat, quelle, standard, betrieb]);
+  const zeilen = useMemo(() => zeilenBauen({ regler: kat.regler, quellen: quelle.app._q, werte: [...quelle.fristen(), ...wertRegler(standard)], betrieb: betrieb || [] }), [kat, quelle, standard, betrieb, Z.letzte, Z.meldung, Z.fehler, nr]);
   const frei = !!such.trim() || !!ansicht, sicht = filtern(zeilen, { such, ansicht, neu, thema: frei ? -1 : thema });
   const zahl = (a) => filtern(zeilen, { ansicht: a, neu }).length, jeThema = THEMEN.map((_, i) => zeilen.filter((z) => z.thema === i).length);
   const wahl = (i) => { setSuch(""); setAnsicht(""); setThema(i); const e = oben.current; if (e && e.getBoundingClientRect().top < 0) e.scrollIntoView({ block: "start" }); };
@@ -191,7 +191,7 @@ export function EinstellungenSicht({ quelle, standard = null, nurLesen = false, 
 const profilEcht = () => { try { return (verlaufAkteur() || {}).drole || null; } catch { return null; } };
 /** L'onglet « Einstellungen » : lit une fois, puis relit quand le serveur signale un changement et qu'aucun brouillon n'est ouvert. `gespeichert` : la page relit ses autres onglets. */
 export default function EinstellungenThemen({ nurLesen = false, gespeichert = () => {} }) {
-  const standard = useStandardwerte(), stRef = useRef(standard), [quelle, setQuelle] = useState(null), [, setNr] = useState(0), [versuch, setVersuch] = useState(0), sagen = useRef(gespeichert);
+  const standard = useStandardwerte(), stRef = useRef(standard), [quelle, setQuelle] = useState(null), [nr, setNr] = useState(0), [versuch, setVersuch] = useState(0), sagen = useRef(gespeichert);
   useEffect(() => { stRef.current = standard; sagen.current = gespeichert; });
   useEffect(() => {
     let lebt = true, q = null, ab = () => {};
@@ -206,5 +206,5 @@ export default function EinstellungenThemen({ nurLesen = false, gespeichert = ()
   }, [versuch]);
   if (!quelle) return <p className="ez-hinweis" role="status">{tt("Die Einstellungen werden gelesen …")}</p>;
   if (quelle.fehler) return <div className="ez-hinweis" role="alert"><p>{tt("Die Einstellungen der App sind gerade nicht lesbar.")}</p><button type="button" className="ez-knopf" onClick={() => { setQuelle(null); setVersuch((n) => n + 1); }}>{tt("Noch einmal lesen")}</button></div>;
-  return <EinstellungenSicht quelle={quelle} standard={standard} nurLesen={nurLesen} />;
+  return <EinstellungenSicht quelle={quelle} nr={nr} standard={standard} nurLesen={nurLesen} />;
 }

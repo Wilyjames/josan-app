@@ -5,6 +5,7 @@ import * as REGLER from "../../../planspiel1215/host/plan1222/regler/index.js";
 import { standardSatz } from "../../../standardwerte/katalog.js";
 import { LOHN, THEMEN, filtern, standardText, standardVon, wirktText, zahlLesen, zeilenBauen } from "../themen1225.js";
 import { EINGESTELLT, betriebZeilen, quelleBauen, wertRegler } from "../laden1225.js";
+import { BETRIEBSWERTE, betriebswert, betriebswerteVergessen } from "../../../../lib/betriebswerte1225.js";
 import { EinstellungenSicht } from "../EinstellungenThemen.jsx";
 
 const stand = (zeilen = null, mehr = {}) => ({ satz: standardSatz(zeilen), darf: true, gelesen: true, fehler: false, ...mehr });
@@ -76,10 +77,11 @@ describe("Einstellungen nach Themen", () => {
   });
 });
 
+const FRISTEN = () => ({ werte: BETRIEBSWERTE.map((d) => ({ schluessel: d.key, wert: d.standard })), darf_regeln: true });
 async function quelle(o = {}) {
   const speichern = vi.fn(async () => {}), gesetzt = vi.fn();
   const R = { ...REGLER, reglerLesen: async () => probeQuellen(), reglerUebernehmen: async (r, w) => { gesetzt(r.id, w); return { ok: true, beleg: { id: r.id, vorher: r.heute.wert } }; } };
-  const q = await quelleBauen({ profil: "master", R, recht: async () => "", standard: { stand: () => stand(), speichern }, betrieb: { lesen: async () => BETR }, darf: () => true, ...o });
+  const q = await quelleBauen({ profil: "master", R, recht: async () => "", standard: { stand: () => stand(), speichern }, betrieb: { lesen: async () => BETR }, fristen: { lesen: async () => FRISTEN(), setzen: async (...a) => { gesetzt(...a); } }, darf: () => true, ...o });
   await new Promise((r) => setTimeout(r, 0)); return { q, speichern, gesetzt };
 }
 describe("lire et écrire", () => {
@@ -93,6 +95,15 @@ describe("lire et écrire", () => {
     const { q, speichern } = await quelle(); q.lage.waehlen(q.lage.nach("wert.nacht"), 40);
     const { getan } = await q.lage.uebernehmen(); expect(speichern).toHaveBeenLastCalledWith("nacht", 40);
     await q.lage.zurueck(getan); expect(speichern).toHaveBeenLastCalledWith("nacht", null); q.ab();
+  });
+  it("un délai de l'entreprise : enregistré avec la valeur vue, l'app compte aussitôt avec, puis rendu ; refus : la raison", async () => {
+    const { q, gesetzt } = await quelle(); q.lage.waehlen(q.lage.nach("betriebswert.deadline_bestaetigung_h"), 36);
+    const { getan } = await q.lage.uebernehmen(); expect(gesetzt).toHaveBeenLastCalledWith("deadline_bestaetigung_h", 36, 24); expect(betriebswert("deadline_bestaetigung_h")).toBe(36);
+    expect(standardText(q.lage.nach("betriebswert.deadline_bestaetigung_h"))).toBe("Von der Leitung · Standard: 24 Stunden");
+    await q.lage.zurueck(getan); expect(gesetzt).toHaveBeenLastCalledWith("deadline_bestaetigung_h", 24, 36); expect(betriebswert("deadline_bestaetigung_h")).toBe(24); q.ab(); betriebswerteVergessen();
+    const zu = (await quelle({ fristen: { lesen: async () => { throw new Error("x"); } } })).q; expect(zu.lage.nach("betriebswert.vorabfahrt_alarm_h").darf.ja).toBe(false); zu.ab();
+    const r = (await quelle({ fristen: { lesen: async () => FRISTEN(), setzen: async () => { throw { code: "22023", hint: "reihenfolge" }; } } })).q; r.lage.waehlen(r.lage.nach("betriebswert.vorabfahrt_alarm_h"), 60);
+    expect((await r.lage.uebernehmen()).fehler["betriebswert.vorabfahrt_alarm_h"]).toContain("Reihenfolge"); r.ab();
   });
   it("sans le droit « tief » : l'objectif est fermé avec sa raison, la Frist reste ouverte", async () => {
     const { q } = await quelle({ darf: () => false });
