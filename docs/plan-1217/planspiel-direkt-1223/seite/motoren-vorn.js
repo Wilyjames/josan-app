@@ -141,7 +141,7 @@ const MOTV = (() => {
     o => { const l = o && !o.x.statisch ? o.x.wahl.map(ANFAHRT.bis).filter(Number.isFinite) : []; if (!l.length) return ''; const t = Math.min(...l); return t <= ZUSATZ.kern.jetzt ? 'Entscheide jetzt.' : `Entscheide bis ${uhrM(t)}.`; },
     o => { if (!o || o.x.statisch) return ''; const t = KOSTEN.kostenWort(KOSTEN.von(o.x)); return t[0].toUpperCase() + t.slice(1) + '.'; },
     o => { if (!o || !(o.x.p || []).length) return ''; for (const i of o.x.p) { const e = GED.erfahrung(i); if (e && e.n) return `${NM(i)}: ${String(e.satz).replace(/\.?$/, '.')}`; } return ''; },
-    () => '',
+    () => { if (AUTO.verdeckt) return ''; AUTO.stand(); const a = (AUTO.st.akt || []).find(x => x.fall === S.fall), W = { getan: 'Schon ausgeführt', hand: 'Von Hand erledigt', bereit: 'Er macht es sofort', frist: 'Er macht es, wenn niemand widerspricht', wartetJa: 'Er wartet auf dein Ja', vorschlag: 'Er schlägt vor, du entscheidest', nein: 'Abgelehnt', ueberholt: 'Überholt', fehler: 'Nicht gelungen' }; return !a ? '' : a.s === 'block' ? 'Hier darf der Autopilot nichts tun.' : W[a.s] ? `${W[a.s]}: ${a.titel.replace(/\.$/, '')}.` : ''; },
   ];
   const fuerFall = i => { if (!DOS.fall()) return ''; try { const l = opts(), t = FUER[i](l[S.opt] || l[0] || null); return t ? `<p class="mvfall"><small>${KLAR.titel(F())}</small>${t}</p>` : ''; } catch (e) { return ''; } };
   if (DOS.an) { const a = fallSetzen; fallSetzen = (id, ...x) => { const q = a(id, ...x); if (q !== false) DOS.setzen(id); return q; }; const p = profil; profil = x => { const q = p(x); DOS.setzen(null); return q; }; }

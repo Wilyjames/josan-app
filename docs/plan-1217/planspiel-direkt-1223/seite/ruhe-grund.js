@@ -15,7 +15,10 @@ const MOTN = [
 ];
 ['ziel', 'geht', 'folgen', 'plan', 'halt', 'kommt', 'kosten', 'gelernt', 'selbst'].forEach((id, i) => { const m = RE.m && RE.m[id]; if (m) { m.n = MOTN[i][0]; m.macht = MOTN[i][1]; } });
 /* Der Schalter zwilling:dossier_1225 (DOSSIER-SMART-1225.md): Die App schickt ZUSATZ.dossier1225 === true. DOS.fall() = der Fall, den die Person geöffnet hat, sonst null (der erste Fall der Liste ist keine Wahl). */
-const DOS = (() => { const an = (typeof ZUSATZ !== 'undefined' && ZUSATZ && ZUSATZ.dossier1225) === true; if (an) document.documentElement.classList.add('dos'); let hand = null; return { an, setzen: id => { hand = id || null; }, fall: () => (an && hand && hand === S.fall && hatFall() ? S.fall : null) }; })();
+const DOS = (() => { const an = (typeof ZUSATZ !== 'undefined' && ZUSATZ && ZUSATZ.dossier1225) === true; if (an) document.documentElement.classList.add('dos'); let hand = null; return { an, setzen: id => { hand = id || null; }, fall: () => (an && hand && hand === S.fall && hatFall() ? S.fall : null),
+  /* Das eine Dossier (dossier.js, LOTS-VILLE ; Vertrag: src/lib/zwilling/dossier1225.js) oder null ; aus: die abgewählten Dinge, tage: die Tage, die noch gewählt sind (null: alle) */
+  dossier: () => { try { return an && typeof DOSSIER !== 'undefined' && DOSSIER.jetzt ? DOSSIER.jetzt() || null : null; } catch (e) { return null; } },
+  tage: () => { const d = DOS.dossier(), l = d && Array.isArray(d.dinge) ? d.dinge : []; if (!l.some(x => x.gewaehlt === false) || l.some(x => !x.tag)) return null; return new Set(l.filter(x => x.gewaehlt !== false).map(x => x.tag)); } }; })();
 const RUHE = (() => {
   const Z = typeof ZUSATZ !== 'undefined' && ZUSATZ ? ZUSATZ : {}, an = Z.ruhe === true, T = matchMedia('(max-width:950px)');
   if (an) document.documentElement.classList.add('ruhe');

@@ -28,6 +28,9 @@ const ok = await probe('test-71-dossier-stadt', null, async T => {
   pruefe('Ausschnitt und Tafel bleiben stehen', d.zoom === a.zoom && d.tafel === a.tafel);
   pruefe('Grün gibt es nur, wenn keine Zusage fehlt', /Zusage fehlt noch/.test(d.t) === (d.c !== await js(() => szene().wandel && '#61ebc5')), d.c);
   pruefe('die Orte tragen ihren Namen', await js(k => k.every(x => { const b = document.querySelector(`#schilder [data-ort="${x}"]`); return b && b.classList.contains('h'); }), d.orte));
+  /* Das Dossier entscheidet mit: ein abgewählter Tag zählt nicht mehr */
+  if (await js(() => typeof DOSSIER === 'undefined')) { const x = await js(() => { const o = DANACH.weg(), t = KERN.tagVon(o.x.wahl[0].von), D = an => { window.DOSSIER = { jetzt: () => ({ variante: null, dinge: [{ id: 'a', tag: t, gewaehlt: an }, { id: 'b', tag: '2001-01-01', gewaehlt: !an }] }) }; const w = DANACH.weg(); return w ? w.x.wahl.length : 0; }; const r = [o.x.wahl.length, D(true), D(false)]; delete window.DOSSIER; return r; }); pruefe('ein Tag, der im Dossier abgewählt ist, fällt weg', x[1] > 0 && x[1] <= x[0] && x[2] === 0, x.join(' ')); }
+  await js(() => act('motor:8')); await w(1200); { const m = await js(() => { const e = document.querySelector('.mvfall'); return e ? e.innerText : ''; }); pruefe('Autopilot sagt, was er mit diesem Fall macht', /:|darf der Autopilot/.test(m.split('\n').pop()) && m.length > 0, m.split('\n').pop()); } await js(() => act('modus:0')); await w(500);
   if (await js(() => KOMB().length > 0)) { await js(() => act('motor:3')); await w(1500); const m = await js(() => { const e = document.querySelector('.mvfall'); return e ? e.innerText : ''; }); pruefe('Planempfehlung sagt, was sie für diesen Fall tut', /Planempfehlung löst/.test(m), m.split('\n').pop()); }
   await js(() => act('modus:3')); await w(800); pruefe('in der Vorschau ändert sich nichts: keine Taste', (await wandel()) === '');
   delete mitD3.ruhe; delete mitD3.dossier1225;
