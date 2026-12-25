@@ -33,10 +33,12 @@ const FILMSZ = (() => {
     if (!l.length) return null; if (l[0].offset > 0) l.unshift({ ...l[0], offset: 0 }); if (l[l.length - 1].offset < 1) l.push({ ...l[l.length - 1], offset: 1 }); return l;
   }
   /* ---- Eine Bewegung an die Uhr hängen: alle rechnen vom selben Anker, darum laufen sie auf das Bild genau zusammen ---- */
-  function haengen(f) { const a = f.anim; if (!a) return; const [t0, p0] = FILM.anker, ms = (t0 - W0) * 60000; if (FILM.lauf) { a.playbackRate = FILM.tempo; a.startTime = p0 - ms / FILM.tempo; } else { a.pause(); a.currentTime = ms; } }
-  function eine(f) { const k = bilder(f.p); if (!k) return; const alt = f.anim; f.anim = f.el.animate(k, { duration: (W1 - W0) * 60000, fill: 'both', easing: 'linear' }); haengen(f); if (alt) alt.cancel(); f.w = W0; }
+  function haengen(f) { const a = f.anim; if (!a) return; const [t0, p0] = FILM.anker, ms = (t0 - f.w) * 60000; if (FILM.lauf) { a.playbackRate = FILM.tempo; a.startTime = p0 - ms / FILM.tempo; } else { a.pause(); a.currentTime = ms; } }
+  function eine(f) { const k = bilder(f.p); if (!k) return; const alt = f.anim; f.anim = f.el.animate(k, { duration: (W1 - W0) * 60000, fill: 'both', easing: 'linear' }); f.w = W0; haengen(f); if (alt) alt.cancel(); }
+  /* Ein weiter Sprung: Jede Figur steht sofort richtig, ihre Bewegung wird danach Bild für Bild wieder angehängt. Bis dahin führt der Takt sie. */
+  function stelleHin(f, t) { if (f.anim) { f.anim.cancel(); f.anim = null; } const q = lage1(f.p, t); f.el.style.transform = q ? `translate(${q.x.toFixed(2)}px,${q.y.toFixed(2)}px)` : ''; f.el.style.opacity = q ? q.o : 0; }
   function fenster(t) { W0 = Math.floor(t / TAG) * TAG - VOR; W1 = W0 + VOR + TAG + NACH; }
-  function alle() { reihe = []; F.forEach(eine); }
+  function springe(t) { fenster(t); reihe = [...F.values()]; reihe.forEach(f => stelleHin(f, t)); }
   /* ---- Figuren: einmal hingestellt, dann nur noch bewegt ---- */
   const FARBE = { arbeitet: C.mint, faehrt: C.gelb, geht: C.gelb, abwesend: '#8a99a5' };
   function hinstellen() {
@@ -50,10 +52,10 @@ const FILMSZ = (() => {
   let R = 0, letzt = 0, bilderN = 0, lang = 0, vorher = 0; function takt1(n) {
     R = requestAnimationFrame(takt1); if (vorher) lang = Math.max(lang, n - vorher); vorher = n; bilderN++;
     if (FILM.folgt && Math.abs(FILM.t() - FILM.jetzt()) > .05) FILM.live(); let t = FILM.t(); if (t >= FILM.bis || t <= FILM.von) { if (FILM.lauf) FILM.setzen(t, { lauf: false }); }
-    if (reihe.length) reihe.splice(0, 4).forEach(eine); else if (t > W1 - TAG || t < W0 + VOR / 4) { fenster(t); reihe = [...F.values()]; }
+    if (reihe.length) { const bis = performance.now() + 3; do eine(reihe.shift()); while (reihe.length && performance.now() < bis); if (FILM.lauf) for (const f of reihe) if (!f.anim) stelleHin(f, t); } else if (t > W1 - TAG || t < W0 + VOR / 4) { fenster(t); reihe = [...F.values()]; }
     if (n - letzt > 90) { letzt = n; haltung(t); FILMZ.zeigen(t); }
   }
-  FILM.hoeren(() => { const t = FILM.t(); if (t > W1 - TAG / 2 || t < W0 + 60) { fenster(t); alle(); } else { if (reihe.length) { reihe.forEach(eine); reihe = []; } F.forEach(haengen); } haltung(t); FILMZ.zeigen(t, 1); });
+  FILM.hoeren(() => { const t = FILM.t(); if (t > W1 - TAG / 2 || t < W0 + 60) springe(t); else F.forEach(f => (f.anim ? haengen(f) : stelleHin(f, t))); haltung(t); FILMZ.zeigen(t, 1); });
   document.addEventListener('visibilitychange', () => { vorher = 0; });
   /* ---- Tippen und Zeigen: die Figur dort, wo sie gerade ist ---- */
   { const alt = unter; unter = (cx, cy, dick) => { const x = (cx - S.ox) / S.scale, y = (cy - S.oy) / S.scale, r = Math.max(9, (dick ? 20 : 12) / S.scale), t = FILM.t(); let b = null, bd = r; F.forEach(f => { const q = lage1(f.p, t); if (!q || q.o < .1) return; const d = Math.hypot(q.x - x, q.y - 10 - y); if (d < bd) { bd = d; b = { ...O[f.p.id], x: q.x, y: q.y, film: q.s }; } }); if (b) return { o: b, n: 1, x, y }; const u = alt(cx, cy, dick); return u && /^(ma|fz)\./.test(u.o.id) ? null : u; }; }
