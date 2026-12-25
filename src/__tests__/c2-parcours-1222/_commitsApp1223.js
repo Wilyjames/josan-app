@@ -381,4 +381,5 @@ export const FUSIONEN_MAHEUTE_1223 = Object.freeze([
   "320f8a6a065f99a01e575003cc3d4a3e003684c7",   // ZWILLING-SMART-2 (24.12, lot 21) : zwei Orte zur selben Zeit, rot in der Tagesübersicht (clé wochenplan:zwei_orte_1224, éteinte)
   "f6ba96074dc534b899c3e18fbefc1d6b91b3c4de",   // ZWILLING-SMART-2 (24.12, lot 21b) : le même import, posé à un endroit où les couches d'avant se relisent
   "750f2430e64edf7ab6f9cf20e54300aac3181fb6",   // ZWILLING-SMART-2 (24.12, lot 22b) : la fenêtre prêtée porte wocheFertig
+  "7b8a4c73bbf8ff50e0c53c18099666482872dc6e",   // ZWILLING-SMART-2 (25.12) : die Meldung im Planungsassistenten ohne Rot, « Schichten »
 ]);
