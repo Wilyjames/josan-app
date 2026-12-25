@@ -33,6 +33,6 @@ export default [
   ["unterkunft", "Max und Anna ziehen am Sonntag aus", "g:uk_auszug"],
   ["unterkunft", "haus muster hat jetzt fünf betten", "g:uk_betten"],
   ["kraftstoff", "Gib Max 80 Euro zum Tanken", "g:tank_entscheiden"],
-  ["lohn", "Sind alle Stunden für Dezember da?", "lohn-f1"],
+  ["lohn", "Sind alle Stunden für Dezember da?", "lohn-f4"],
   ["lohn", "mach die datev datei", "g:datev-datei"],
 ];
