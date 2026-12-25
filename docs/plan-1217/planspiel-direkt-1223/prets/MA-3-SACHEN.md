@@ -475,3 +475,5 @@ Restent sans réponse sûre : Weihnachtsgeld, Betriebsferien, première Baustell
 
 **25.12., 10:10** L'allemand seul (ordre du Chef) : ② cinq langues retiré, gardé de côté au sha b8d65a728f3. Rendu 0d645da81c1 : allemand parlé des chantiers, Mitarbeiter (maBau1225.js) et Teamleiter (teamBau1225.js), retour des heures réparé.
 Restes : AZK (l'app ne calcule pas le solde) ; numéro de l'Aufsicht (pas dans l'app) ; « Trag 8 Stunden ein und zeig die Summe » et autres deuxièmes demandes (garde de Z0) ; « wer hat noch nicht angemeldet von meine Leute » (pas le droit) ; Teamleiter : le Bautagebuch ne s'écrit pas encore par une phrase.
+
+**25.12., 11:35** Cloche qui restait au bureau après Rückgängig (S5) : pas de migration. Le refus vient du banc, qui n'a pas notifications = tables et notifications:kv = aus. Avec ces deux valeurs de la carte, toutes les cloches se retirent ou se changent. Numéro 20261224019400 rendu. 3e lot allemand rendu : 8360130985c. En cours : liste neuve de 100 phrases (spr6, tls6), les trous se réparent dans un 4e lot.
