@@ -20,7 +20,7 @@ import { azkAuszahlungGilt, azkAuszahlungEinstellungen, azkBrauchtGuthaben, azkG
 import { namensSchluessel } from "../../lib/format.js"; import { ausgeschiedenerStamm } from "../../lib/stammdaten.js"; import { lohnFicheSchluessel, lohnGruppeResolver, trenntVonAusgetretenen } from "./lohnGruppeMaId.js"; import { nachweisFicheSicht } from "./nachweisFiche.js";   /* lohn:gruppe_maid_1122 (T3) */
 import { ausgetretenesPersonal, monatsPersonal, bisAustritt } from "./ausgetretenePersonal.js"; import { baustellenPersonal } from "../../lib/einsatzbereich.js";
 import { lnAbgleichGilt } from "../../lib/lnAbgleich.js"; import { azkImKontoGilt } from "../../lib/lnOptimierung.js";   // 09.11.2026 · LN-OPTIMIERUNG ①
-import { azkMonatsentscheidAm, ohneEntscheideDesMonats, monatVerschieben, aufbauAuszahlungStunden } from "./azkMonatsentscheidRegel.js";
+import { azkKostenSchritte } from "./azkKosten1225.js"; import { azkMonatsentscheidAm, ohneEntscheideDesMonats, monatVerschieben, aufbauAuszahlungStunden } from "./azkMonatsentscheidRegel.js";
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 
@@ -195,7 +195,7 @@ export function azkAuszahlungSumme(fuer, monate = []) {
   return { betrag: ct / 100, abbauStunden: R2(st), jeMonat };
 }
 
-/** Die Statistik (firmenkosten.js, Seau „azk“) : das AZK-Geld der Monate,
+/** Die Statistik (firmenkosten.js, Seau „azk“) : was das Stundenkonto in diesen Monaten KOSTET (azkKosten1225.js),
  *  mit denselben Eingaben wie Lohn-Monat (Kategorien je Monat, Kette aus
  *  `state:nachweis` + Korrekturzeilen + AZK-Einstellungen). Ohne „Abbau
  *  bezahlen“ : 0, keine Rechnung. */
@@ -204,7 +204,7 @@ export const azkAuszahlungStatistik = (q) => durchziehen(azkAuszahlungStatistikS
   if (!azkAuszahlungEinstellungen(sd).abbauBezahlt || !(monate || []).length) return { betrag: 0, abbauStunden: 0, jeMonat: {} };
   const kategorienJeMaFuer = azkKategorienJeMaBauer({ antraege, schulungen, sd, einsaetze, ist, befund });
   const fuer = azkAuszahlungBauer({ sd, einsaetze, kategorienJeMaFuer, ist, befund, azkEinstellungen, azkKorrekturen, merk });
-  for (const m of monate) { fuer(m); yield; } return azkAuszahlungSumme(fuer, monate);   // un mois par étape ; `fuer` garde chaque mois fait
+  return yield* azkKostenSchritte(fuer, monate, sd);   // 25.12.2026 : Kosten statt Zahlung (azkKosten1225.js) ; un mois par étape
 }
 
 /*  05.11.2026 · AZK-MONATSENTSCHEID — DIE ÜBERSICHT DES LOHN-MONATS : je Mitarbeiter der Baustelle mit
