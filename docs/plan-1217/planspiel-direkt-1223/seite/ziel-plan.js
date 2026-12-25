@@ -109,3 +109,4 @@ const ZIELP = (() => {
   const werte = () => { const y = MZ(), q = zielSchritte(); if (!q || !y.id) return null; const n = offenVon(y), w = S.zp === 1 ? weg(q) : null, o = w && w.l[Math.min(S.zw || 0, w.l.length - 1)], F = k => (k ? C.gelb : C.mint); return S.zp === 1 ? [['Ziel', name(y), C.ink], ['Jetzt offen', sch(n), F(n)], ...(w ? [['Danach offen', sch(rest(q, o ? o.x.wahl : []).n), F(rest(q, o ? o.x.wahl : []).n)]] : [])] : [['Diese Woche offen', sch(offenVon(ZIELE()[0])), F(offenVon(ZIELE()[0]))]]; };
   return { an: true, werte, name, offenVon, saetze, rest, wann, jetzt };
 })();
+window.ZIELP = ZIELP;
