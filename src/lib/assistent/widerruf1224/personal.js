@@ -2,6 +2,8 @@
 export const PERSONAL_WIDERRUF = Object.freeze({
   abwesenheitEntscheiden: { porte: "abwesenheitEntscheidenZurueck", text: "Die Entscheidung zurücknehmen" },
   abwesenheitEintragen: { porte: "abwesenheitEintragenZurueck", text: "Den Eintrag wieder stornieren" },
+  krankBeenden: { porte: "krankBeendenZurueck", text: "Die alte Krankmeldung wieder eintragen" },
+  krankVerlaengern: { porte: "krankVerlaengernZurueck", text: "Die Verlängerung wieder stornieren" },
   sonstigenAntragEntscheiden: { porte: "sonstigenAntragZurueck", text: "Den Antrag wieder in Prüfung nehmen" },
   nachweisEintragen: { porte: "nachweisZurueck", text: "Den Nachweis wieder in den Papierkorb legen" },
   psaAusgabeEintragen: { porte: "psaAusgabeZurueck", text: "Die Ausgabe stornieren" },
