@@ -140,7 +140,7 @@
    "aktiv": true,
    "wo": [
     "src/modules/zwillingRegler/components/VerteilungRegler.jsx:506",
-    "src/modules/zwillingRegler/components/VerteilungRegler.jsx:555",
+    "src/modules/zwillingRegler/components/VerteilungRegler.jsx:557",
     "src/modules/zwillingRegler/components/VerteilungRegler.jsx:557",
     "src/modules/zwillingRegler/eineSeite/EineSeite.jsx:81",
     "src/modules/zwillingRegler/traeger.js:31",
@@ -1211,7 +1211,7 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingZustand/laden.js:72"
+    "src/modules/zwillingZustand/laden.js:85"
    ]
   },
   {
@@ -1283,7 +1283,7 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingZustand/laden.js:80"
+    "src/modules/zwillingZustand/laden.js:93"
    ]
   },
   {
@@ -1308,7 +1308,7 @@
    "notiz": "Garde serveur « Nur wer den Plan führt » : relue sur le message d'erreur, ligne exacte à recouper.",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingZustand/laden.js:91"
+    "src/modules/zwillingZustand/laden.js:104"
    ]
   },
   {
@@ -3003,7 +3003,7 @@
    "ecran": "aucun appelant trouvé dans src/ (doute)",
    "ausloeser": "appel de l'app ou du serveur",
    "profil": "system",
-   "recht": "supabase/functions/assistent-ki/index.ts:199",
+   "recht": "supabase/functions/assistent-ki/index.ts:260",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -3540,7 +3540,7 @@
    "ausloeser": "lecture",
    "profil": "jedes",
    "profil_text": "jedes angemeldete Konto (eigene Glocken)",
-   "recht": "src/lib/zwilling/signalEinmal.js:309",
+   "recht": "src/lib/zwilling/signalEinmal.js:315",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -3548,7 +3548,7 @@
    "notiz": "D5bis, Lot 2",
    "aktiv": true,
    "wo": [
-    "src/lib/zwilling/signalEinmal.js:316"
+    "src/lib/zwilling/signalEinmal.js:323"
    ]
   },
   {
@@ -4440,7 +4440,7 @@
    "ausloeser": "lecture",
    "profil": "jedes",
    "profil_text": "jedes Büro-Profil",
-   "recht": "src/modules/zwillingRegler/etape5/gesten.js:67",
+   "recht": "src/modules/zwillingRegler/etape5/gesten.js:73",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -4738,7 +4738,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "chefin",
-   "recht": "src/modules/fahrgemeinschaft/repository.js:699",
+   "recht": "src/modules/fahrgemeinschaft/repository.js:701",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -5173,7 +5173,7 @@
    "ausloeser": "lecture",
    "profil": "jedes",
    "profil_text": "angemeldetes Dispositions-Profil",
-   "recht": "src/modules/zwillingZustand/laden.js:65",
+   "recht": "src/modules/zwillingZustand/laden.js:78",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -5181,7 +5181,7 @@
    "notiz": "D5bis, Lot 9",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingZustand/laden.js:72"
+    "src/modules/zwillingZustand/laden.js:85"
    ]
   },
   {
@@ -5211,7 +5211,7 @@
    "ausloeser": "lecture",
    "profil": "jedes",
    "profil_text": "angemeldetes Profil",
-   "recht": "src/modules/zwillingZustand/laden.js:78",
+   "recht": "src/modules/zwillingZustand/laden.js:91",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -5219,7 +5219,7 @@
    "notiz": "D5bis, Lot 9",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingZustand/laden.js:80"
+    "src/modules/zwillingZustand/laden.js:93"
    ]
   },
   {
@@ -5229,7 +5229,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "einsatzleiter",
-   "recht": "src/modules/zwillingZustand/laden.js:89",
+   "recht": "src/modules/zwillingZustand/laden.js:102",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -5237,7 +5237,7 @@
    "notiz": "D5bis, Lot 9",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingZustand/laden.js:91"
+    "src/modules/zwillingZustand/laden.js:104"
    ]
   },
   {
@@ -5302,7 +5302,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "system",
-   "recht": "supabase/functions/ks-schaetz-waechter/index.ts:69",
+   "recht": "supabase/functions/ks-schaetz-waechter/index.ts:67",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -5310,7 +5310,7 @@
    "notiz": "D5bis, Lot 9",
    "aktiv": true,
    "wo": [
-    "supabase/functions/ks-schaetz-waechter/index.ts:94"
+    "supabase/functions/ks-schaetz-waechter/index.ts:109"
    ]
   },
   {
@@ -5382,7 +5382,7 @@
    "notiz": "D5bis, Lot 10",
    "aktiv": true,
    "wo": [
-    "supabase/functions/lexoffice-tankbeleg/index.ts:352"
+    "supabase/functions/lexoffice-tankbeleg/index.ts:360"
    ]
   },
   {
@@ -5542,7 +5542,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "system",
-   "recht": "supabase/functions/push-dispatch/index.ts:303",
+   "recht": "supabase/functions/push-dispatch/index.ts:391",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -5550,7 +5550,7 @@
    "notiz": "D5bis, Lot 10",
    "aktiv": true,
    "wo": [
-    "supabase/functions/push-dispatch/index.ts:472"
+    "supabase/functions/push-dispatch/index.ts:565"
    ]
   },
   {
@@ -7371,7 +7371,7 @@
    "notiz": "D5bis, D5.ketten.neuerAuftrag",
    "aktiv": true,
    "wo": [
-    "src/lib/ketten/neuerAuftrag.js:56"
+    "src/lib/ketten/neuerAuftrag.js:57"
    ]
   },
   {
@@ -7389,7 +7389,7 @@
    "notiz": "D5bis, D5.ketten.neuerAuftrag",
    "aktiv": true,
    "wo": [
-    "src/lib/ketten/neuerAuftrag.js:152"
+    "src/lib/ketten/neuerAuftrag.js:157"
    ]
   },
   {
@@ -7407,7 +7407,7 @@
    "notiz": "D5bis, D5.ketten.neuerAuftrag",
    "aktiv": true,
    "wo": [
-    "src/lib/ketten/neuerAuftrag.js:154"
+    "src/lib/ketten/neuerAuftrag.js:159"
    ]
   },
   {
@@ -7425,7 +7425,7 @@
    "notiz": "D5bis, D5.ketten.neuerAuftrag",
    "aktiv": true,
    "wo": [
-    "src/lib/ketten/neuerAuftrag.js:156"
+    "src/lib/ketten/neuerAuftrag.js:161"
    ]
   },
   {
@@ -7443,7 +7443,7 @@
    "notiz": "D5bis, D5.ketten.neuerAuftrag",
    "aktiv": true,
    "wo": [
-    "src/lib/ketten/neuerAuftrag.js:158"
+    "src/lib/ketten/neuerAuftrag.js:163"
    ]
   },
   {
@@ -7461,7 +7461,7 @@
    "notiz": "D5bis, D5.ketten.neuerAuftrag",
    "aktiv": true,
    "wo": [
-    "src/lib/ketten/neuerAuftrag.js:160"
+    "src/lib/ketten/neuerAuftrag.js:165"
    ]
   },
   {
@@ -8994,7 +8994,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "einsatzleiter",
-   "recht": "src/modules/zwillingZustand/laden.js:78",
+   "recht": "src/modules/zwillingZustand/laden.js:91",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -10388,7 +10388,7 @@
    "weiter_beleg": [
     {
      "schreibt": "supabase/migrations/20261106140000_dispoteam_erinnerung_sichtbar_ab.sql:315",
-     "liest": "supabase/functions/push-dispatch/index.ts:336",
+     "liest": "supabase/functions/push-dispatch/index.ts:424",
      "signal": "push_uhr_ticken → net.http_post an push-dispatch → push_faellige_beanspruchen (sichtbar_ab erreicht)"
     }
    ],
@@ -11602,7 +11602,7 @@
    "weiter_beleg": [
     {
      "schreibt": "supabase/migrations/20261214160100_geld_autopilot_lot2.sql:229",
-     "liest": "supabase/functions/lexoffice-tankbeleg/index.ts:260",
+     "liest": "supabase/functions/lexoffice-tankbeleg/index.ts:262",
      "signal": "net.http_post {aktion: abgleichen} an Edge lexoffice-tankbeleg (Abgleich ohne POST)"
     }
    ],
@@ -12973,13 +12973,13 @@
      "geste": "ketten.vorbereiten",
      "profil": "teamleiter",
      "profil_text": "Einsatzleitung, Teamleiter, Geschaeftsfuehrung (k.oeffnen, sonst nur lesen)",
-     "ecran": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:80",
+     "ecran": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:83",
      "nr": 3,
      "titel_de": "Erneuerungskette als Dossier vorbereiten",
      "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:262",
      "schreibt": "Kettenregister; Aufgaben *_erneuern und *_einsaetze_sichern",
      "auch": [],
-     "rechtZeile": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:80",
+     "rechtZeile": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:83",
      "stufen": {
       "1": "Frist und betroffene Schichten werden in der Lage gezeigt.",
       "2": "Die passende Kette wird mit ihren Schritten vorgeschlagen.",
@@ -12988,8 +12988,8 @@
       "5": "Regler ohne Wirkung: kein Lernen."
      },
      "ausfuehrung": {
-      "1": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:68",
-      "2": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:68",
+      "1": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:71",
+      "2": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:71",
       "3": "src/modules/ketten/components/ErsatzKetteHost.jsx:280",
       "4": null,
       "5": null
@@ -12997,7 +12997,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:80"
+      "beleg": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:83"
      },
      "schutz": "S5.ketten.eigenesJa"
     }
@@ -13879,7 +13879,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Baustelle aus dem Auftrag anlegen (Akte, nach Machbarkeit).",
-    "beleg": "src/lib/ketten/neuerAuftrag.js:143"
+    "beleg": "src/lib/ketten/neuerAuftrag.js:148"
    },
    "erkennung": {
     "heute": null,
@@ -13900,7 +13900,7 @@
      "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "nr": 1,
      "titel_de": "Baustelle im Wochenplan anlegen (einsatzleiter, Kern)",
-     "beleg": "src/lib/ketten/neuerAuftrag.js:56",
+     "beleg": "src/lib/ketten/neuerAuftrag.js:57",
      "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
      "auch": [],
      "rechtZeile": "src/lib/roles.js:1567",
@@ -13931,7 +13931,7 @@
      "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "nr": 2,
      "titel_de": "Machbarkeit pruefen und entscheiden (projektmanager)",
-     "beleg": "src/lib/ketten/neuerAuftrag.js:152",
+     "beleg": "src/lib/ketten/neuerAuftrag.js:157",
      "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
      "auch": [],
      "rechtZeile": "src/lib/roles.js:1567",
@@ -13962,7 +13962,7 @@
      "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "nr": 3,
      "titel_de": "Offene Posten je Funktion eroeffnen",
-     "beleg": "src/lib/ketten/neuerAuftrag.js:154",
+     "beleg": "src/lib/ketten/neuerAuftrag.js:159",
      "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
      "auch": [],
      "rechtZeile": "src/lib/roles.js:1567",
@@ -13993,7 +13993,7 @@
      "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "nr": 4,
      "titel_de": "Material planen (material)",
-     "beleg": "src/lib/ketten/neuerAuftrag.js:156",
+     "beleg": "src/lib/ketten/neuerAuftrag.js:161",
      "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
      "auch": [],
      "rechtZeile": "src/lib/roles.js:1567",
@@ -14024,7 +14024,7 @@
      "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "nr": 5,
      "titel_de": "Unterkunft pruefen (unterkunft)",
-     "beleg": "src/lib/ketten/neuerAuftrag.js:158",
+     "beleg": "src/lib/ketten/neuerAuftrag.js:163",
      "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
      "auch": [],
      "rechtZeile": "src/lib/roles.js:1567",
@@ -14055,7 +14055,7 @@
      "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:281",
      "nr": 6,
      "titel_de": "Einweisung vorbereiten",
-     "beleg": "src/lib/ketten/neuerAuftrag.js:160",
+     "beleg": "src/lib/ketten/neuerAuftrag.js:165",
      "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
      "auch": [],
      "rechtZeile": "src/lib/roles.js:1567",
@@ -14556,15 +14556,15 @@
    "ereignis": {
     "art": "frist_cron",
     "text_de": "Wöchentlicher Kraftstoff-Verbrauch über der Schätzung.",
-    "beleg": "supabase/functions/ks-schaetz-waechter/kern.js:31"
+    "beleg": "supabase/functions/ks-schaetz-waechter/kern.js:33"
    },
    "erkennung": {
-    "heute": "Edge-Funktion ks-schaetz-waechter nur bei Aufruf mit Service-Key supabase/functions/ks-schaetz-waechter/index.ts:69",
+    "heute": "Edge-Funktion ks-schaetz-waechter nur bei Aufruf mit Service-Key supabase/functions/ks-schaetz-waechter/index.ts:67",
     "fehlt_de": "pg_cron + HMAC (Etappe 6, nicht begonnen); planung=tables-Quelle nicht angeschlossen."
    },
    "signal": {
     "name": "ks_schaetz_glocken_fuehren",
-    "beleg": "supabase/functions/ks-schaetz-waechter/index.ts:94"
+    "beleg": "supabase/functions/ks-schaetz-waechter/index.ts:109"
    },
    "endSignal": {
     "name": "keins",
@@ -14577,12 +14577,12 @@
      "ecran": null,
      "nr": 1,
      "titel_de": "Glocken je Woche einmal schreiben",
-     "beleg": "supabase/functions/ks-schaetz-waechter/index.ts:94",
+     "beleg": "supabase/functions/ks-schaetz-waechter/index.ts:109",
      "schreibt": "RPC ks_schaetz_glocken_fuehren",
      "auch": [
       "kraftstoff"
      ],
-     "rechtZeile": "supabase/functions/ks-schaetz-waechter/index.ts:69",
+     "rechtZeile": "supabase/functions/ks-schaetz-waechter/index.ts:67",
      "stufen": {
       "1": "Glocke an Kraftstoff, wenn Schalter kraftstoff:alarm_server an.",
       "2": "Regler ohne Wirkung: keine Stufe gelesen.",
@@ -14591,7 +14591,7 @@
       "5": "Regler ohne Wirkung: kein Lernen."
      },
      "ausfuehrung": {
-      "1": "supabase/functions/ks-schaetz-waechter/index.ts:94",
+      "1": "supabase/functions/ks-schaetz-waechter/index.ts:109",
       "2": null,
       "3": null,
       "4": null,
@@ -14600,7 +14600,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "global",
-      "beleg": "supabase/functions/ks-schaetz-waechter/kern.js:31"
+      "beleg": "supabase/functions/ks-schaetz-waechter/kern.js:33"
      },
      "schutz": null
     }
@@ -14610,7 +14610,7 @@
    ],
    "weiter_beleg": [
     {
-     "schreibt": "supabase/functions/ks-schaetz-waechter/index.ts:94",
+     "schreibt": "supabase/functions/ks-schaetz-waechter/index.ts:109",
      "liest": "supabase/migrations/20261130198000_g4_meneurs_garde_1064.sql:178",
      "signal": "RPC ks_schaetz_glocken_fuehren(p) mit lot/jeWoche"
     }
@@ -14639,7 +14639,7 @@
    "ereignis": {
     "art": "db_schreiben",
     "text_de": "Freigegebener Tankbeleg liegt in der Warteschlange kraftstoff_lexoffice_belege (vom Cron */5 über kraftstoff_lexoffice_holen abgeholt)",
-    "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:325"
+    "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:333"
    },
    "erkennung": {
     "heute": "pg_cron kraftstoff-lexoffice */5 -> pg_net -> Deno.serve supabase/functions/lexoffice-tankbeleg/index.ts:207",
@@ -14647,11 +14647,11 @@
    },
    "signal": {
     "name": "kraftstoff_lexoffice_holen (Warteschlange)",
-    "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:325"
+    "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:333"
    },
    "endSignal": {
     "name": "kraftstoff_lexoffice_ergebnis (gesendet|trocken|fehler|bereits_in_lexoffice)",
-    "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:352"
+    "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:360"
    },
    "schritte": [
     {
@@ -14660,7 +14660,7 @@
      "ecran": null,
      "nr": 1,
      "titel_de": "Vor dem Senden prüfen, ob derselbe Beleg schon in Lexoffice liegt (schon_da / streng / vorab)",
-     "beleg": "supabase/functions/lexoffice-tankbeleg/kern.js:356",
+     "beleg": "supabase/functions/lexoffice-tankbeleg/kern.js:357",
      "schreibt": "RPC kraftstoff_lexoffice_schon_da_melden (Status bereits_in_lexoffice)",
      "auch": [
       "Nutzer mit kraftstoff.bearbeiten/sonder.vollzugriff (Aktion pruefen, serverseitig über kraftstoff_lexoffice_streng_auftrag)"
@@ -14677,13 +14677,13 @@
       "1": null,
       "2": null,
       "3": null,
-      "4": "supabase/functions/lexoffice-tankbeleg/kern.js:356",
+      "4": "supabase/functions/lexoffice-tankbeleg/kern.js:357",
       "5": null
      },
      "regler": {
       "wo": "keiner",
       "ebene": "global",
-      "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:252"
+      "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:253"
      },
      "schutz": "lexoffice_streng_schon_da"
     },
@@ -14693,7 +14693,7 @@
      "ecran": null,
      "nr": 2,
      "titel_de": "Voucher anlegen und Belegdateien hochladen",
-     "beleg": "supabase/functions/lexoffice-tankbeleg/kern.js:370",
+     "beleg": "supabase/functions/lexoffice-tankbeleg/kern.js:371",
      "schreibt": "Lexware POST /v1/vouchers + /files; RPC kraftstoff_lexoffice_ergebnis",
      "auch": [],
      "rechtZeile": "supabase/functions/lexoffice-tankbeleg/index.ts:214",
@@ -14707,7 +14707,7 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "supabase/functions/lexoffice-tankbeleg/kern.js:391",
+      "3": "supabase/functions/lexoffice-tankbeleg/kern.js:392",
       "4": null,
       "5": null
      },
@@ -15142,7 +15142,7 @@
     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:402"
    },
    "erkennung": {
-    "heute": "useLeitstandDaten → vorwocheSichern/prognoseSichern beim Öffnen durch Profil chefin/master src/modules/zwillingRegler/leitstand/laden.js:402-322",
+    "heute": "useLeitstandDaten → vorwocheSichern/prognoseSichern beim Öffnen durch Profil chefin/master src/modules/zwillingRegler/leitstand/laden.js:402-402",
     "fehlt_de": "Wochen-Cron (system) für zwilling_kette_woche_schreiben und zwilling_prognose_schreiben; ohne Öffnen des Leitstands keine Historie, keine Prognose, kein Lernen"
    },
    "signal": {
@@ -15624,7 +15624,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "supabase/functions/ln-mail/kern.js:257"
+      "beleg": "supabase/functions/ln-mail/kern.js:260"
      },
      "schutz": "ln_verpasst_nur_glocke"
     },
@@ -16999,11 +16999,11 @@
    },
    "signal": {
     "name": "notifications (Zeile) -> push_faellige_beanspruchen",
-    "beleg": "supabase/functions/push-dispatch/index.ts:336"
+    "beleg": "supabase/functions/push-dispatch/index.ts:424"
    },
    "endSignal": {
     "name": "notifications.push_ergebnis",
-    "beleg": "supabase/functions/push-dispatch/index.ts:472"
+    "beleg": "supabase/functions/push-dispatch/index.ts:565"
    },
    "schritte": [
     {
@@ -17046,10 +17046,10 @@
      "ecran": null,
      "nr": 2,
      "titel_de": "Fällige Avise per Web-Push an Geräte senden, sammeln, Nicht-stören beachten",
-     "beleg": "supabase/functions/push-dispatch/index.ts:443",
+     "beleg": "supabase/functions/push-dispatch/index.ts:536",
      "schreibt": "RPC push_ergebnis_melden, push_abos_archivieren, push_subscriptions.abgelehnt_am, push_uhr_melden",
      "auch": [],
-     "rechtZeile": "supabase/functions/push-dispatch/index.ts:303",
+     "rechtZeile": "supabase/functions/push-dispatch/index.ts:391",
      "stufen": {
       "1": "Stellt zu (Informieren); bündelt ab 3 Avisen, hält außerhalb der Schicht zurück",
       "2": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 2 wird nie ausgeführt",
@@ -17058,7 +17058,7 @@
       "5": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 5 wird nie ausgeführt"
      },
      "ausfuehrung": {
-      "1": "supabase/functions/push-dispatch/index.ts:443",
+      "1": "supabase/functions/push-dispatch/index.ts:536",
       "2": null,
       "3": null,
       "4": null,
@@ -17067,7 +17067,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "supabase/functions/push-dispatch/index.ts:254"
+      "beleg": "supabase/functions/push-dispatch/index.ts:342"
      },
      "schutz": "push_nicht_stoeren"
     }
@@ -18476,7 +18476,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Leitung öffnet 'Wartet auf dich', mindestens zwei Karten gleicher Natur (Vorschlag gleicher Quelle oder gleiche Motor-Geste) werden gebündelt; Klick 'Alle bestätigen' + Bestätigung.",
-    "beleg": "src/modules/zwillingRegler/ablaeufeNeu/AblaeufeNeu.jsx:70"
+    "beleg": "src/modules/zwillingRegler/ablaeufeNeu/AblaeufeNeu.jsx:74"
    },
    "erkennung": {
     "heute": "src/modules/zwillingRegler/ablaeufeNeu/schalter.js:98 (nachNatur bündelt die Karten des Cockpits)",
@@ -18494,7 +18494,7 @@
     {
      "geste": "tagesbericht.naturAlleTun",
      "profil": "chefin",
-     "ecran": "src/modules/zwillingRegler/ablaeufeNeu/AblaeufeNeu.jsx:56",
+     "ecran": "src/modules/zwillingRegler/ablaeufeNeu/AblaeufeNeu.jsx:60",
      "nr": 1,
      "titel_de": "Für jede Karte genau 'Ja' — annehmen(vorschlag) oder leitungRepo.entscheiden(ja), Stopp beim ersten Fehler",
      "beleg": "src/modules/zwillingRegler/ablaeufeNeu/schalter.js:125",
@@ -18511,7 +18511,7 @@
       "5": "Regler ohne Wirkung: kein Lernen aus Sammel-Ja."
      },
      "ausfuehrung": {
-      "1": "src/modules/zwillingRegler/ablaeufeNeu/AblaeufeNeu.jsx:50",
+      "1": "src/modules/zwillingRegler/ablaeufeNeu/AblaeufeNeu.jsx:54",
       "2": "src/modules/zwillingRegler/ablaeufeNeu/schalter.js:80",
       "3": "src/modules/zwillingRegler/ablaeufeNeu/schalter.js:125",
       "4": null,
@@ -19766,7 +19766,7 @@
    },
    "signal": {
     "name": "zwilling_ereignis_melden (art aufnahme)",
-    "beleg": "src/modules/zwillingZustand/laden.js:80"
+    "beleg": "src/modules/zwillingZustand/laden.js:93"
    },
    "endSignal": {
     "name": "unbekannt (Server-Ablauf nicht im Lot)",
@@ -19782,7 +19782,7 @@
      "beleg": "src/modules/zwillingZustand/n3Emittenten1213.js:74",
      "schreibt": "RPC zwilling_ereignis_melden",
      "auch": [],
-     "rechtZeile": "src/modules/zwillingZustand/laden.js:77",
+     "rechtZeile": "src/modules/zwillingZustand/laden.js:90",
      "stufen": {
       "1": "Startet das Server-Ablauf aufnahme; offene Onboarding-Schritte zeigt stammBefund.",
       "2": "Regler ohne Wirkung: keine Vorschläge im Client.",
@@ -19811,7 +19811,7 @@
    ],
    "weiter_beleg": [
     {
-     "schreibt": "src/modules/zwillingZustand/laden.js:80",
+     "schreibt": "src/modules/zwillingZustand/laden.js:93",
      "liest": "src/modules/zwillingRegler/q2rest/ereignisStart.js:28",
      "signal": "zwilling_ereignis_melden → perform n3_ereignis_start (supabase/migrations/20261213730700_n4_zwilling_ereignis_n3_material.sql:52) → Zeile n3_ereignis_start (supabase/migrations/20261213661000_n3_ereignis_start.sql:129) → neueinstellung; Schalter n3:q2_reste_1213"
     },
@@ -19853,7 +19853,7 @@
    },
    "signal": {
     "name": "zwilling_ausfall_melden",
-    "beleg": "src/modules/zwillingZustand/laden.js:91"
+    "beleg": "src/modules/zwillingZustand/laden.js:104"
    },
    "endSignal": {
     "name": "Fakt geschlossen durch Server bei Datumswechsel (laut Kommentar)",
@@ -19901,7 +19901,7 @@
    ],
    "weiter_beleg": [
     {
-     "schreibt": "src/modules/zwillingZustand/laden.js:91",
+     "schreibt": "src/modules/zwillingZustand/laden.js:104",
      "liest": "src/modules/zwillingRegler/q2rest/ereignisStart.js:28",
      "signal": "zwilling_ausfall_melden → perform n3_ereignis_start (supabase/migrations/20261213661000_n3_ereignis_start.sql:276) → starten abwesenheit_ersatz"
     },
@@ -19911,7 +19911,7 @@
      "signal": "Netz-Vorschlag starten abwesenheit_ersatz (aus Fakt ausfall)"
     },
     {
-     "schreibt": "src/modules/zwillingZustand/laden.js:91",
+     "schreibt": "src/modules/zwillingZustand/laden.js:104",
      "liest": "src/modules/zwillingRegler/premium/BandPremium.jsx:80",
      "signal": "Fakt regel ausfall (zwillingVia zustand) in zwilling_fakten → AbwesenheitErsatz-Knopf in der Bande"
     }
@@ -19948,7 +19948,7 @@
    },
    "signal": {
     "name": "zwilling_ereignis_melden (art baustellenende)",
-    "beleg": "src/modules/zwillingZustand/laden.js:80"
+    "beleg": "src/modules/zwillingZustand/laden.js:93"
    },
    "endSignal": {
     "name": "unbekannt (Server-Ablauf nicht im Lot)",
@@ -19968,7 +19968,7 @@
       "unterkunft",
       "fuhrpark"
      ],
-     "rechtZeile": "src/modules/zwillingZustand/laden.js:77",
+     "rechtZeile": "src/modules/zwillingZustand/laden.js:90",
      "stufen": {
       "1": "Startet das Server-Ablauf baustellenende.",
       "2": "Regler ohne Wirkung: Material-Rückgaben werden nur angezeigt (materialZwilling), nicht ausgelöst.",
@@ -19997,7 +19997,7 @@
    ],
    "weiter_beleg": [
     {
-     "schreibt": "src/modules/zwillingZustand/laden.js:80",
+     "schreibt": "src/modules/zwillingZustand/laden.js:93",
      "liest": "src/modules/zwillingRegler/q2rest/ereignisStart.js:28",
      "signal": "zwilling_ereignis_melden → perform n3_ereignis_start (supabase/migrations/20261213730700_n4_zwilling_ereignis_n3_material.sql:52) → Zeile n3_ereignis_start (supabase/migrations/20261213661000_n3_ereignis_start.sql:129) → baustellenende; Schalter n3:q2_reste_1213"
     },
@@ -20039,7 +20039,7 @@
    },
    "signal": {
     "name": "zwilling_ereignis_melden (art ln_abgelehnt)",
-    "beleg": "src/modules/zwillingZustand/laden.js:80"
+    "beleg": "src/modules/zwillingZustand/laden.js:93"
    },
    "endSignal": {
     "name": "keins",
@@ -20055,7 +20055,7 @@
      "beleg": "src/modules/zwillingZustand/assistenten.js:89",
      "schreibt": "RPC zwilling_ereignis_melden",
      "auch": [],
-     "rechtZeile": "src/modules/zwillingZustand/laden.js:77",
+     "rechtZeile": "src/modules/zwillingZustand/laden.js:90",
      "stufen": {
       "1": "Meldet den abgelehnten LN; lnBefund zeigt ihn rot.",
       "2": "Regler ohne Wirkung: kein Neu-Einreichen vorgeschlagen.",
@@ -20084,7 +20084,7 @@
    ],
    "weiter_beleg": [
     {
-     "schreibt": "src/modules/zwillingZustand/laden.js:80",
+     "schreibt": "src/modules/zwillingZustand/laden.js:93",
      "liest": "src/modules/zwillingRegler/q2rest/ereignisStart.js:28",
      "signal": "zwilling_ereignis_melden → perform n3_ereignis_start (supabase/migrations/20261213730700_n4_zwilling_ereignis_n3_material.sql:52) → Zeile n3_ereignis_start (supabase/migrations/20261213661000_n3_ereignis_start.sql:129) → ln_anforderung#4 (melden); Schalter n3:q2_reste_1213"
     },
@@ -20240,7 +20240,7 @@
    },
    "signal": {
     "name": "zwilling_ereignis_melden (art nachweis_ablauf)",
-    "beleg": "src/modules/zwillingZustand/laden.js:80"
+    "beleg": "src/modules/zwillingZustand/laden.js:93"
    },
    "endSignal": {
     "name": "unbekannt (Server-Ablauf nicht im Lot)",
@@ -20258,7 +20258,7 @@
      "auch": [
       "einsatzleiter"
      ],
-     "rechtZeile": "src/modules/zwillingZustand/laden.js:77",
+     "rechtZeile": "src/modules/zwillingZustand/laden.js:90",
      "stufen": {
       "1": "Startet das Server-Ablauf; nachweisBefund zeigt die betroffenen Schichten.",
       "2": "Regler ohne Wirkung: keine Vorschläge im Client.",
@@ -20287,7 +20287,7 @@
    ],
    "weiter_beleg": [
     {
-     "schreibt": "src/modules/zwillingZustand/laden.js:80",
+     "schreibt": "src/modules/zwillingZustand/laden.js:93",
      "liest": "src/modules/zwillingRegler/q2rest/ereignisStart.js:28",
      "signal": "zwilling_ereignis_melden → perform n3_ereignis_start (supabase/migrations/20261213730700_n4_zwilling_ereignis_n3_material.sql:52) → Zeile n3_ereignis_start (supabase/migrations/20261213661000_n3_ereignis_start.sql:129) → nachweis_ablauf; Schalter n3:q2_reste_1213"
     },
@@ -20329,7 +20329,7 @@
    },
    "signal": {
     "name": "zwilling_ereignis_melden (art neuer_auftrag)",
-    "beleg": "src/modules/zwillingZustand/laden.js:80"
+    "beleg": "src/modules/zwillingZustand/laden.js:93"
    },
    "endSignal": {
     "name": "unbekannt (Server-Ablauf nicht im Lot)",
@@ -20347,7 +20347,7 @@
      "auch": [
       "chefin"
      ],
-     "rechtZeile": "src/modules/zwillingZustand/laden.js:77",
+     "rechtZeile": "src/modules/zwillingZustand/laden.js:90",
      "stufen": {
       "1": "Startet das Server-Ablauf neuer_auftrag (Migration 20261213661000 laut Kopf).",
       "2": "Regler ohne Wirkung: im Client keine Stufe gelesen.",
@@ -20376,7 +20376,7 @@
    ],
    "weiter_beleg": [
     {
-     "schreibt": "src/modules/zwillingZustand/laden.js:80",
+     "schreibt": "src/modules/zwillingZustand/laden.js:93",
      "liest": "src/modules/zwillingRegler/q2rest/ereignisStart.js:28",
      "signal": "zwilling_ereignis_melden → perform n3_ereignis_start (supabase/migrations/20261213730700_n4_zwilling_ereignis_n3_material.sql:52) → Zeile n3_ereignis_start (supabase/migrations/20261213661000_n3_ereignis_start.sql:129) → neue_baustelle; Schalter n3:q2_reste_1213"
     },
@@ -20422,7 +20422,7 @@
    },
    "signal": {
     "name": "zwilling_fakten_melden",
-    "beleg": "src/modules/zwillingZustand/laden.js:72"
+    "beleg": "src/modules/zwillingZustand/laden.js:85"
    },
    "endSignal": {
     "name": "Fakt schliesst, wenn Server ihn nicht mehr gemeldet bekommt (Gruppe)",
@@ -20448,7 +20448,7 @@
       "lnb",
       "qm"
      ],
-     "rechtZeile": "src/modules/zwillingZustand/laden.js:65",
+     "rechtZeile": "src/modules/zwillingZustand/laden.js:78",
      "stufen": {
       "1": "Fakt erscheint in der Warteschlange der Inhaber-Profile.",
       "2": "Regler ohne Wirkung: Vorschläge nur über Band-Aktion (D5.band.bandHandeln).",
@@ -20457,7 +20457,7 @@
       "5": "Regler ohne Wirkung: kein Lernen."
      },
      "ausfuehrung": {
-      "1": "src/modules/zwillingZustand/laden.js:72",
+      "1": "src/modules/zwillingZustand/laden.js:85",
       "2": null,
       "3": null,
       "4": null,
@@ -21539,7 +21539,7 @@
      "beleg": "src/modules/zwillingRegler/q6/fgUebernehmen.js:70",
      "schreibt": "fgVorschlagRepository.speichern (Fahrgemeinschaft-Vorschläge) + zwilling_szenario_angewendet",
      "auch": [],
-     "rechtZeile": "src/modules/fahrgemeinschaft/repository.js:699",
+     "rechtZeile": "src/modules/fahrgemeinschaft/repository.js:701",
      "stufen": {
       "1": "Regler ohne Wirkung: keine Stufe gelesen.",
       "2": "Regler ohne Wirkung: keine Stufe gelesen.",
@@ -21589,7 +21589,7 @@
     "beleg": "src/modules/zwillingRegler/laden.js:115"
    },
    "erkennung": {
-    "heute": "Stempel zwilling_verteilung_stempel alle 30 s und Echtzeitsignal src/modules/zwillingRegler/laden.js:74-73",
+    "heute": "Stempel zwilling_verteilung_stempel alle 30 s und Echtzeitsignal src/modules/zwillingRegler/laden.js:74-74",
     "fehlt_de": null
    },
    "signal": {
@@ -21726,7 +21726,7 @@
    },
    "signal": {
     "name": "monatsLernen().vorschlag",
-    "beleg": "src/modules/zwillingRegler/q5t7/tempo.js:180"
+    "beleg": "src/modules/zwillingRegler/q5t7/tempo.js:181"
    },
    "endSignal": {
     "name": "Meldung „Gesamt-Soll gespeichert“",
@@ -21882,7 +21882,7 @@
      "beleg": "src/modules/zwillingZustand/planAenderung.js:28",
      "schreibt": "RPC zwilling_ereignis_melden",
      "auch": [],
-     "rechtZeile": "src/modules/zwillingZustand/laden.js:78",
+     "rechtZeile": "src/modules/zwillingZustand/laden.js:91",
      "stufen": {
       "1": "Meldet die Planänderung an alle Profile des Ereignisses.",
       "2": "Regler ohne Wirkung: kein Folgevorschlag.",
@@ -22612,10 +22612,10 @@
   "erkennung_fehlt": 69,
   "stufen_speicher_de": [
    "Katalogzeile (zwilling_autonomie, 1–5): gesetzt über RPC zwilling_autonomie_setzen supabase/migrations/20261213090000_zwilling_regler.sql:459 (Regler); gelesen nur vom gemeinsamen Ja der Ketten src/lib/ketten/eineHand.js:66 (ab Stufe 3) und dauerauftragHand src/lib/ketten/eineHand.js:82 (ab Stufe 4); Kern- und zugewiesene Schritte ignorieren die Stufe src/lib/ketten/eineHand.js:67.",
-   "Autopilot-Domäne (1–5): gelesen einmal beim Start über autopilot_stufen_lesen src/lib/autopilot/autopilot.js:45, ausgewertet in autopilotStufe/autopilotDarf src/lib/autopilot/autopilot.js:51; nach einer Änderung am Regler bis zum Neuladen veraltet.",
+   "Autopilot-Domäne (1–5): gelesen einmal beim Start über autopilot_stufen_lesen src/lib/autopilot/autopilot.js:49, ausgewertet in autopilotStufe/autopilotDarf src/lib/autopilot/autopilot.js:55; nach einer Änderung am Regler bis zum Neuladen veraltet.",
    "Netz-Steuerung (0–3, je Funktion oder global): Auswahl nur 0–3 src/modules/tagesbericht/components/NetzSteuerung.jsx:257, angewandt über src/modules/planspiel1215/gesten/netzSteuerung.js:72; Lohn auf 0, Schutz auf 1 gedeckelt src/modules/tagesbericht/components/NetzSteuerung.jsx:261; Stufen 4 und 5 gibt es dort nicht.",
-   "Katalog-Standard: NIVEAU_MAX = 3 src/lib/zwilling/katalog.js:76, ein Schutz deckelt auf 1 src/lib/zwilling/katalog.js:360 — als Konstante, nicht als Regler.",
-   "Stufe 5 „Lernt selbst“ ist in STUFEN als „Noch nicht verfügbar“ beschrieben src/modules/zwillingRegler/etape7/stand.js:100."
+   "Katalog-Standard: NIVEAU_MAX = 3 src/lib/zwilling/katalog.js:77, ein Schutz deckelt auf 1 src/lib/zwilling/katalog.js:362 — als Konstante, nicht als Regler.",
+   "Stufe 5 „Lernt selbst“ ist in STUFEN als „Noch nicht verfügbar“ beschrieben src/modules/zwillingRegler/etape7/stand.js:109."
   ],
   "anschluss_de": [
    "EIN Lesepunkt für die Stufe: eine RPC zwilling_stufe_fuer(ablauf, schritt), die Schritt > Ablauf > Bereich > Standard auflöst und die heutigen vier Speicher (Katalogzeile, Autopilot-Domäne, Netz-Steuerung, katalog.js) zusammenführt; JEDER Ausführer (Ketten-Repository, Netz-Motor, Autopilot-Crons, verhalten/*, Edge-Funktionen) fragt sie vor jedem Schritt — heute lesen 213 von 245 Schritten keine Stufe.",
@@ -23176,7 +23176,7 @@
    "ablauf": "D5.ketten.neuerAuftrag",
    "art": "app_eingabe",
    "text_de": "Baustelle aus dem Auftrag anlegen (Akte, nach Machbarkeit).",
-   "beleg": "src/lib/ketten/neuerAuftrag.js:143",
+   "beleg": "src/lib/ketten/neuerAuftrag.js:148",
    "erkennung": {
     "heute": null,
     "fehlt_de": "Glocke machbarkeit_angenommen startet nur als Netz-Vorschlag S20 das Modell neue_baustelle; keine automatische Kettenoeffnung bei angenommener Variante."
@@ -23260,28 +23260,28 @@
    "ablauf": "D5.kraftstoff.schaetzWaechter",
    "art": "frist_cron",
    "text_de": "Wöchentlicher Kraftstoff-Verbrauch über der Schätzung.",
-   "beleg": "supabase/functions/ks-schaetz-waechter/kern.js:31",
+   "beleg": "supabase/functions/ks-schaetz-waechter/kern.js:33",
    "erkennung": {
-    "heute": "Edge-Funktion ks-schaetz-waechter nur bei Aufruf mit Service-Key supabase/functions/ks-schaetz-waechter/index.ts:69",
+    "heute": "Edge-Funktion ks-schaetz-waechter nur bei Aufruf mit Service-Key supabase/functions/ks-schaetz-waechter/index.ts:67",
     "fehlt_de": "pg_cron + HMAC (Etappe 6, nicht begonnen); planung=tables-Quelle nicht angeschlossen."
    },
    "signal": {
     "name": "ks_schaetz_glocken_fuehren",
-    "beleg": "supabase/functions/ks-schaetz-waechter/index.ts:94"
+    "beleg": "supabase/functions/ks-schaetz-waechter/index.ts:109"
    }
   },
   {
    "ablauf": "D5.kraftstoff.tankbelegLexoffice",
    "art": "db_schreiben",
    "text_de": "Freigegebener Tankbeleg liegt in der Warteschlange kraftstoff_lexoffice_belege (vom Cron */5 über kraftstoff_lexoffice_holen abgeholt)",
-   "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:325",
+   "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:333",
    "erkennung": {
     "heute": "pg_cron kraftstoff-lexoffice */5 -> pg_net -> Deno.serve supabase/functions/lexoffice-tankbeleg/index.ts:207",
     "fehlt_de": "Kein Zwilling-Signal bei Erfolg/Fehler: Ergebnis landet nur in kraftstoff_lexoffice_ergebnis; keine Glocke bei Klasse schluessel (401/403) in diesem Code."
    },
    "signal": {
     "name": "kraftstoff_lexoffice_holen (Warteschlange)",
-    "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:325"
+    "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:333"
    }
   },
   {
@@ -23346,7 +23346,7 @@
    "text_de": "Eine Woche ist abgeschlossen (Montag) — heute nur erkannt, wenn chefin/master den Leitstand öffnet",
    "beleg": "src/modules/zwillingRegler/leitstand/laden.js:402",
    "erkennung": {
-    "heute": "useLeitstandDaten → vorwocheSichern/prognoseSichern beim Öffnen durch Profil chefin/master src/modules/zwillingRegler/leitstand/laden.js:402-322",
+    "heute": "useLeitstandDaten → vorwocheSichern/prognoseSichern beim Öffnen durch Profil chefin/master src/modules/zwillingRegler/leitstand/laden.js:402-402",
     "fehlt_de": "Wochen-Cron (system) für zwilling_kette_woche_schreiben und zwilling_prognose_schreiben; ohne Öffnen des Leitstands keine Historie, keine Prognose, kein Lernen"
    },
    "signal": {
@@ -23575,7 +23575,7 @@
    },
    "signal": {
     "name": "notifications (Zeile) -> push_faellige_beanspruchen",
-    "beleg": "supabase/functions/push-dispatch/index.ts:336"
+    "beleg": "supabase/functions/push-dispatch/index.ts:424"
    }
   },
   {
@@ -23792,7 +23792,7 @@
    "ablauf": "D5.tagesbericht.naturAlleBestaetigen",
    "art": "app_eingabe",
    "text_de": "Leitung öffnet 'Wartet auf dich', mindestens zwei Karten gleicher Natur (Vorschlag gleicher Quelle oder gleiche Motor-Geste) werden gebündelt; Klick 'Alle bestätigen' + Bestätigung.",
-   "beleg": "src/modules/zwillingRegler/ablaeufeNeu/AblaeufeNeu.jsx:70",
+   "beleg": "src/modules/zwillingRegler/ablaeufeNeu/AblaeufeNeu.jsx:74",
    "erkennung": {
     "heute": "src/modules/zwillingRegler/ablaeufeNeu/schalter.js:98 (nachNatur bündelt die Karten des Cockpits)",
     "fehlt_de": null
@@ -24009,7 +24009,7 @@
    },
    "signal": {
     "name": "zwilling_ereignis_melden (art aufnahme)",
-    "beleg": "src/modules/zwillingZustand/laden.js:80"
+    "beleg": "src/modules/zwillingZustand/laden.js:93"
    }
   },
   {
@@ -24023,7 +24023,7 @@
    },
    "signal": {
     "name": "zwilling_ausfall_melden",
-    "beleg": "src/modules/zwillingZustand/laden.js:91"
+    "beleg": "src/modules/zwillingZustand/laden.js:104"
    }
   },
   {
@@ -24037,7 +24037,7 @@
    },
    "signal": {
     "name": "zwilling_ereignis_melden (art baustellenende)",
-    "beleg": "src/modules/zwillingZustand/laden.js:80"
+    "beleg": "src/modules/zwillingZustand/laden.js:93"
    }
   },
   {
@@ -24051,7 +24051,7 @@
    },
    "signal": {
     "name": "zwilling_ereignis_melden (art ln_abgelehnt)",
-    "beleg": "src/modules/zwillingZustand/laden.js:80"
+    "beleg": "src/modules/zwillingZustand/laden.js:93"
    }
   },
   {
@@ -24079,7 +24079,7 @@
    },
    "signal": {
     "name": "zwilling_ereignis_melden (art nachweis_ablauf)",
-    "beleg": "src/modules/zwillingZustand/laden.js:80"
+    "beleg": "src/modules/zwillingZustand/laden.js:93"
    }
   },
   {
@@ -24093,7 +24093,7 @@
    },
    "signal": {
     "name": "zwilling_ereignis_melden (art neuer_auftrag)",
-    "beleg": "src/modules/zwillingZustand/laden.js:80"
+    "beleg": "src/modules/zwillingZustand/laden.js:93"
    }
   },
   {
@@ -24107,7 +24107,7 @@
    },
    "signal": {
     "name": "zwilling_fakten_melden",
-    "beleg": "src/modules/zwillingZustand/laden.js:72"
+    "beleg": "src/modules/zwillingZustand/laden.js:85"
    }
   },
   {
@@ -24298,7 +24298,7 @@
    "text_de": "Leitung ändert Profile einer Katalogzeile oder die Vertretung eines Profils",
    "beleg": "src/modules/zwillingRegler/laden.js:115",
    "erkennung": {
-    "heute": "Stempel zwilling_verteilung_stempel alle 30 s und Echtzeitsignal src/modules/zwillingRegler/laden.js:74-73",
+    "heute": "Stempel zwilling_verteilung_stempel alle 30 s und Echtzeitsignal src/modules/zwillingRegler/laden.js:74-74",
     "fehlt_de": null
    },
    "signal": {
@@ -24317,7 +24317,7 @@
    },
    "signal": {
     "name": "monatsLernen().vorschlag",
-    "beleg": "src/modules/zwillingRegler/q5t7/tempo.js:180"
+    "beleg": "src/modules/zwillingRegler/q5t7/tempo.js:181"
    }
   },
   {
@@ -24778,7 +24778,7 @@
    "id": "RW3",
    "art": "gelesen_ohne_wirkung",
    "regler": "autopilot_stufen_lesen Stufe 5",
-   "beleg": "src/lib/autopilot/autopilot.js:52",
+   "beleg": "src/lib/autopilot/autopilot.js:55",
    "anschluss_de": "AUTOPILOT_REGEL kennt nur 2/3/4; Stufe 5 (lernt selbst) wirkt wie 4 - eigene Regel (z.B. Vorschlag aus Erfahrung/Statistik) anschliessen.",
    "lot": 1
   },
@@ -24786,7 +24786,7 @@
    "id": "RW4",
    "art": "gelesen_ohne_wirkung",
    "regler": "autopilot_stufen_lesen nach Aenderung im Regler",
-   "beleg": "src/lib/autopilot/autopilot.js:46",
+   "beleg": "src/lib/autopilot/autopilot.js:49",
    "anschluss_de": "Stufen werden nur beim Wechsel AUS->AN gelesen; nach Aenderung der Stufe (Regler) bis zum Neuladen veraltet - bei Karten-Refresh (5 min) oder nach Regler-Ja neu lesen.",
    "lot": 1
   },
@@ -25026,7 +25026,7 @@
    "id": "ROW.monatsLernen",
    "art": "nie_gelesen",
    "regler": "Autonomiestufe (Katalog) für Gesamt-Soll",
-   "beleg": "src/modules/zwillingRegler/q5t7/tempo.js:180",
+   "beleg": "src/modules/zwillingRegler/q5t7/tempo.js:181",
    "anschluss_de": "Stufe der Monatsschleife lesen; ab Stufe 4 Vorschlag innerhalb Spanne selbst setzen.",
    "lot": 7
   },
@@ -25122,7 +25122,7 @@
    "id": "row.lot09.ereignisStufe",
    "art": "nie_gelesen",
    "regler": "Autonomie-Stufe der Ereignis-Abläufe (ausfall, neuer_auftrag, baustellenende, aufnahme, nachweis_ablauf, ln_abgelehnt, planaenderung)",
-   "beleg": "src/modules/zwillingZustand/laden.js:77",
+   "beleg": "src/modules/zwillingZustand/laden.js:90",
    "anschluss_de": "Client meldet nur das Ereignis; die Stufe muss im Server-Ablauf gelesen werden und Schritt 2–4 (Vorschlag, nach Ja, selbst) auslösen.",
    "lot": 9
   },
@@ -25154,7 +25154,7 @@
    "id": "row.lot09.ksWaechter",
    "art": "server_ignoriert",
    "regler": "Stufe für die Kraftstoff-Glocke des Servers",
-   "beleg": "supabase/functions/ks-schaetz-waechter/kern.js:31",
+   "beleg": "supabase/functions/ks-schaetz-waechter/kern.js:33",
    "anschluss_de": "Nur Schalter kraftstoff:alarm_server; Stufe aus autopilot_stufen_lesen lesen.",
    "lot": 9
   },
@@ -25445,7 +25445,7 @@
    "id": "S2.garde_1_katalog",
    "art": "garde_1",
    "deckel": 1,
-   "beleg": "src/lib/zwilling/katalog.js:359",
+   "beleg": "src/lib/zwilling/katalog.js:360",
    "text_de": "Jeder Schritt mit Schutz paie/person/signatur/kunde/geld/unumkehrbar ist im Katalog auf Stufe 1 gedeckelt.",
    "als_regler_de": "Schutz je Art als Deckel-Regler (Standard 1, paie 0), sichtbar im Regler.",
    "lot": 1
@@ -25472,7 +25472,7 @@
    "id": "S5.freigabe_pflicht",
    "art": "garde_ja",
    "deckel": 3,
-   "beleg": "src/lib/ketten/kette.js:448",
+   "beleg": "src/lib/ketten/kette.js:454",
    "text_de": "Kein Ketten-Schritt ohne ausdrueckliches Ja einer Person; zurueckgezogener Schritt verlangt neues Ja (repository.js:1071).",
    "als_regler_de": "Ab Stufe 4 der Katalogzeile koennte ein System-Ja gelten; Standard = heute (Mensch).",
    "lot": 1
@@ -25490,7 +25490,7 @@
    "id": "S7.lehre_nie_person",
    "art": "garde_1",
    "deckel": 1,
-   "beleg": "src/lib/erfahrung/lehren.js:191",
+   "beleg": "src/lib/erfahrung/lehren.js:192",
    "text_de": "Lehre gilt nie fuer eine Person, Aktionen schreiben nie (schreibt:false).",
    "als_regler_de": "Fest; Lehre bleibt Anzeige.",
    "lot": 1
@@ -25526,7 +25526,7 @@
    "id": "S11.erneuerung_nur_vorschlag",
    "art": "garde_2",
    "deckel": 2,
-   "beleg": "src/lib/ketten/erneuerung.js:173",
+   "beleg": "src/lib/ketten/erneuerung.js:201",
    "text_de": "Frist-Vorschlaege oeffnen nie selbst ein Dossier (gestartet:false).",
    "als_regler_de": "Regler je Fristkette: ab Stufe 3 Dossier vorbereiten (ohne Effekt), Standard 2.",
    "lot": 1
@@ -25643,7 +25643,7 @@
    "id": "S.tausch.nur_zukunft",
    "art": "garde_zeit",
    "deckel": 3,
-   "beleg": "src/modules/autopilotPlanung/tauschAuto.js:33",
+   "beleg": "src/modules/autopilotPlanung/tauschAuto.js:38",
    "text_de": "Nur datierte, nicht vergangene Schicht (vergangene koennten geleistete Stunden beruehren)",
    "als_regler_de": "Fest",
    "lot": 2
@@ -25688,7 +25688,7 @@
    "id": "S5.planspiel.sollGlied6",
    "art": "lohn_0",
    "deckel": 0,
-   "beleg": "src/modules/planspiel1215/gesten/soll.js:20",
+   "beleg": "src/modules/planspiel1215/gesten/soll.js:38",
    "text_de": "Bahnhof 6 (Freigabe, nahe Lohn) und Bahnhof 1 (Vertrag) werden nicht eingestellt; Probe ueberspringt 6 (Zeile 61).",
    "als_regler_de": "Ziel Bahnhof 6 nur im Lohnbereich, Standard gesperrt.",
    "lot": 3
@@ -25697,7 +25697,7 @@
    "id": "S5.planspiel.grau",
    "art": "mensch_entscheidet",
    "deckel": 2,
-   "beleg": "src/modules/planspiel1215/gesten/index.js:50",
+   "beleg": "src/modules/planspiel1215/gesten/index.js:58",
    "text_de": "Lohn, Machbarkeit (Mensch entscheidet) und Lexoffice (nie automatisch) sind grau, ohne Adapter (Zeilen 50-59, 72-73).",
    "als_regler_de": "Obergrenze je Bereich (Machbarkeit, Geld/Lexoffice) mit Standard 2 = Vorschlag; Lohn 0.",
    "lot": 3
@@ -25706,7 +25706,7 @@
    "id": "S5.planspiel.lohnRe",
    "art": "lohn_0",
    "deckel": 0,
-   "beleg": "src/modules/planspiel1215/host/einstellen/steuerung.js:58",
+   "beleg": "src/modules/planspiel1215/host/einstellen/steuerung.js:59",
    "text_de": "LOHN_RE (lohn|paie|vorschuss|soll.glied.6) macht jede Einstellung grau, auch in gestenBruecke.js:40 und Optionen (steuerung.js:50).",
    "als_regler_de": "Keiner: bleibt fest (Entscheid 15.12).",
    "lot": 3
@@ -25715,7 +25715,7 @@
    "id": "S5.planspiel.lohnSchritte",
    "art": "lohn_0",
    "deckel": 0,
-   "beleg": "src/modules/planspiel1215/lesen/ablaeufe.js:110",
+   "beleg": "src/modules/planspiel1215/lesen/ablaeufe.js:114",
    "text_de": "Lohn-Schritte der Ablaeufe sind geschuetzt, nur sichtbar ('Bleibt bei dir', Zeilen 262, 273-282).",
    "als_regler_de": "Keiner.",
    "lot": 3
@@ -25724,7 +25724,7 @@
    "id": "S5.signale.geschuetzt",
    "art": "signal_geschuetzt",
    "deckel": 1,
-   "beleg": "src/modules/planspiel1215/lesen/fiche.js:315",
+   "beleg": "src/modules/planspiel1215/lesen/fiche.js:324",
    "text_de": "Vier geschuetzte Signale (lohn_ist_abweichung, monat_nicht_abschliessbar, lohn_abrechnung_ungesehen, abwesenheit_offen) gehen nur an Profile, die den Zielschirm oeffnen (auch geschichten.js:80, 391).",
    "als_regler_de": "Empfaengerkreis je geschuetztem Signal, Standard Zielschirm.",
    "lot": 3
@@ -25742,7 +25742,7 @@
    "id": "S5.ketten.eigenesJa",
    "art": "eigenes_ja",
    "deckel": 3,
-   "beleg": "src/modules/ketten/components/ErsatzVorbereiten.jsx:285",
+   "beleg": "src/modules/ketten/components/ErsatzVorbereiten.jsx:286",
    "text_de": "Jeder Kettenschritt behaelt sein eigenes Ja, solange die GF ueber Sammel-Freigabe nicht entschieden hat (wortlaut.js:183, Start nur mit sichtbaren Schritten Zeile 304).",
    "als_regler_de": "Sammel-Freigabe als Regler (Standard: eigenes Ja je Schritt = Stufe 3 max).",
    "lot": 3
@@ -25751,7 +25751,7 @@
    "id": "S5.geschichten.lohnStart",
    "art": "garde_3",
    "deckel": 3,
-   "beleg": "src/modules/planspiel1215/lesen/geschichten.js:485",
+   "beleg": "src/modules/planspiel1215/lesen/geschichten.js:490",
    "text_de": "Ein Ablauf mit Lohn-Erstschritt startet nie von selbst, nur mit Ja; geschuetzte Draehte: Mensch startet (Zeile 273-274).",
    "als_regler_de": "Obergrenze Start bei Schutz, Standard 3 (Lohn 2).",
    "lot": 3
@@ -25760,7 +25760,7 @@
    "id": "S5.arbeitsunfall.direkt",
    "art": "alarm_direkt",
    "deckel": 1,
-   "beleg": "src/modules/planspiel1215/lesen/geschichten.js:466",
+   "beleg": "src/modules/planspiel1215/lesen/geschichten.js:471",
    "text_de": "Arbeitsunfall geht ohne Stufen direkt an die GF und startet keinen Ablauf (Zeile 477).",
    "als_regler_de": "Keiner: Pflichtalarm.",
    "lot": 3
@@ -25796,7 +25796,7 @@
    "id": "D5.schutz.regelGeschuetztZielschirm",
    "art": "lohn_zielschirm",
    "deckel": 1,
-   "beleg": "src/modules/planspiel1215/lesen/signale.js:175",
+   "beleg": "src/modules/planspiel1215/lesen/signale.js:181",
    "text_de": "Die 4 Regeln lohn_ist_abweichung, monat_nicht_abschliessbar, lohn_abrechnung_ungesehen, abwesenheit_offen gehen nur an wer den Zielschirm öffnet (Kopie von ZWILLING_GESCHUETZT).",
    "als_regler_de": "Empfängerweg je geschützter Regel als Regler, Standard Zielschirm (heute).",
    "lot": 4
@@ -25823,7 +25823,7 @@
    "id": "D5.schutz.gesundheitNieUeberEreignisTor",
    "art": "gesundheit_fest",
    "deckel": 1,
-   "beleg": "src/modules/planspiel1215/lesen/signale.js:69",
+   "beleg": "src/modules/planspiel1215/lesen/signale.js:72",
    "text_de": "krankmeldung/arbeitsunfall/ausfall behalten immer die alte Empfängerliste; zwilling_ereignis_melden lehnt sie ab (Migration 20261213730700:32).",
    "als_regler_de": "Kein Regler — fester Schutz; Anzeige als gesperrte Zeile.",
    "lot": 4
@@ -25868,7 +25868,7 @@
    "id": "lohn_freigabe_impakt",
    "art": "lohn_0",
    "deckel": 0,
-   "beleg": "src/modules/zwillingRegler/etape5/impakt.js:217",
+   "beleg": "src/modules/zwillingRegler/etape5/impakt.js:229",
    "text_de": "Impakt-Vorschau 'Einsatz freigeben' gebaut, aber wegen Lohn-Invarianzwache nicht eingehängt",
    "als_regler_de": "Regler 'Impakt auf Abwesenheit' Standard 0; Einhängen nur mit D-LOHN",
    "lot": 5
@@ -25886,7 +25886,7 @@
    "id": "autonomie_grenze",
    "art": "garde_grenze",
    "deckel": 4,
-   "beleg": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:457",
+   "beleg": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:462",
    "text_de": "Stufe > Grenze der Zeile gesperrt, Stufe >2 nur mit Verlauf, Stufe 5 nur mit stufe5Frei; Hinweis 'Lohn bleibt bei 1' (Server 23514)",
    "als_regler_de": "Grenze je Zeile ist schon Regler (Leitung), Standard heute",
    "lot": 5
@@ -25913,7 +25913,7 @@
    "id": "SCH.prognose.lohn",
    "art": "lohn_0",
    "deckel": 0,
-   "beleg": "src/modules/zwillingRegler/q2/bandPrognose.js:44",
+   "beleg": "src/modules/zwillingRegler/q2/bandPrognose.js:47",
    "text_de": "Keine Prognose auf Lohn-Bildschirmen.",
    "als_regler_de": "Gleicher Lohn-Deckel 0.",
    "lot": 6
@@ -25931,7 +25931,7 @@
    "id": "SCH.q1.glied6Frist",
    "art": "lohn_0",
    "deckel": 0,
-   "beleg": "src/modules/zwillingRegler/q1Konzept/q1Konzept.js:145",
+   "beleg": "src/modules/zwillingRegler/q1Konzept/q1Konzept.js:148",
    "text_de": "faelligAm gibt fuer Glied 6 keine Frist: keine Soll-Faelligkeit aus der Lohn-Freigabe.",
    "als_regler_de": "Lohn-Deckel 0.",
    "lot": 6
@@ -25949,7 +25949,7 @@
    "id": "garde_medizinisch_anzahl",
    "art": "garde_1",
    "deckel": 1,
-   "beleg": "src/modules/zwillingRegler/q2/anforderungErfuellt.js:44",
+   "beleg": "src/modules/zwillingRegler/q2/anforderungErfuellt.js:45",
    "text_de": "Bei medizinischen Dokumenten schreibt der Verlauf nur die Anzahl geschlossener Anforderungen, nie Typ oder Namen.",
    "als_regler_de": "Fester Datenschutz, kein Regler.",
    "lot": 6
@@ -25958,7 +25958,7 @@
    "id": "SCH.ziele.gesundheit",
    "art": "garde_1",
    "deckel": 1,
-   "beleg": "src/modules/zwillingRegler/leitstand/ziele.js:59",
+   "beleg": "src/modules/zwillingRegler/leitstand/ziele.js:61",
    "text_de": "Ziel lohn:au_3t ohne Quelle: Gesundheitsdaten werden vom Zwilling nicht gelesen.",
    "als_regler_de": "Fester Datenschutz.",
    "lot": 6
@@ -25994,7 +25994,7 @@
    "id": "lohn_band_prognose",
    "art": "lohn_0",
    "deckel": 0,
-   "beleg": "src/modules/zwillingRegler/q2/bandPrognose.js:44",
+   "beleg": "src/modules/zwillingRegler/q2/bandPrognose.js:47",
    "text_de": "Vorausblick-Prognose im Band auf Lohn-Bildschirmen aus.",
    "als_regler_de": "Lohn-Deckel 0.",
    "lot": 6
@@ -26039,7 +26039,7 @@
    "id": "S7.stimmeLohnMarke",
    "art": "lohn_markierung",
    "deckel": 1,
-   "beleg": "src/modules/zwillingRegler/raccord7/stimme.js:79",
+   "beleg": "src/modules/zwillingRegler/raccord7/stimme.js:80",
    "text_de": "Beste Aktion einer Regel in ZWILLING_GESCHUETZT wird als schutz lohn gekennzeichnet.",
    "als_regler_de": "Kennzeichnung an den Katalog-Schutz koppeln (katalog.js schutz → Deckel 1).",
    "lot": 7
@@ -26075,7 +26075,7 @@
    "id": "S.datencenter.auLohn",
    "art": "lohn_0",
    "deckel": 0,
-   "beleg": "src/modules/zwillingRegler/verhalten/alarmZwilling.js:131",
+   "beleg": "src/modules/zwillingRegler/verhalten/alarmZwilling.js:132",
    "text_de": "Dokumente der Kategorien au und lohn erscheinen nie im Datencenter-Panel.",
    "als_regler_de": "Fest (Deckel 0) — kein Regler.",
    "lot": 8
@@ -26084,7 +26084,7 @@
    "id": "S.datencenter.medizinisch",
    "art": "gesundheit_0",
    "deckel": 0,
-   "beleg": "src/modules/zwillingRegler/verhalten/alarmZwilling.js:171",
+   "beleg": "src/modules/zwillingRegler/verhalten/alarmZwilling.js:172",
    "text_de": "Medizinische Dokumenttypen werden keiner Anfrage zugeordnet.",
    "als_regler_de": "Fest (Deckel 0).",
    "lot": 8
@@ -26093,7 +26093,7 @@
    "id": "S.glocke.kritisch",
    "art": "garde_empfaenger",
    "deckel": null,
-   "beleg": "src/modules/zwillingRegler/ueberall.js:87",
+   "beleg": "src/modules/zwillingRegler/ueberall.js:112",
    "text_de": "Kritische Glocke verliert beim Umleiten nie einen Empfänger (nur ergänzen).",
    "als_regler_de": "Rückbau-Regler (zwilling:alt_rueckbau_1213) gilt nicht für kritisch — als feste Ausnahme lassen.",
    "lot": 8
@@ -26111,7 +26111,7 @@
    "id": "S.vorschuss.keinBetrag",
    "art": "lohn_1",
    "deckel": 1,
-   "beleg": "src/modules/zwillingRegler/verhalten/appZwilling.js:232",
+   "beleg": "src/modules/zwillingRegler/verhalten/appZwilling.js:241",
    "text_de": "Vorschuss: nur das entscheidende Profil, nie Betrag oder Rechnung.",
    "als_regler_de": "Fest Stufe 1 (Information).",
    "lot": 8
@@ -26120,7 +26120,7 @@
    "id": "S.selbst.lohnStufe1",
    "art": "lohn_1",
    "deckel": 1,
-   "beleg": "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:136",
+   "beleg": "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:138",
    "text_de": "Selbstständigkeit: Lohn immer Stufe 1 (im Client nur als Text, kein Bereich lohn wählbar).",
    "als_regler_de": "Als gesperrte Zeile 'Lohn — Stufe 1' im Regler zeigen; Server muss erzwingen (hier nicht belegt).",
    "lot": 8
@@ -26138,7 +26138,7 @@
    "id": "S.ln.nurErsteAnforderung",
    "art": "garde_nicht_umkehrbar",
    "deckel": 2,
-   "beleg": "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:108",
+   "beleg": "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:115",
    "text_de": "LN-Mahnung (zweite Anforderung) läuft nie allein, weil der Mahnungszähler nicht zurückgeht.",
    "als_regler_de": "Mahnung als Vorschlag (Stufe 2) mit eigenem Regler, Standard heute = nie allein.",
    "lot": 8
@@ -26165,7 +26165,7 @@
    "id": "S.unfall.keineVerletzungsdaten",
    "art": "gesundheit_0",
    "deckel": 1,
-   "beleg": "src/modules/zwillingRegler/verhalten/alarmZwilling.js:390",
+   "beleg": "src/modules/zwillingRegler/verhalten/alarmZwilling.js:391",
    "text_de": "Aus dem Unfall-Eintrag wird nur die Baustelle gelesen, keine Person, keine Verletzung.",
    "als_regler_de": "Fest.",
    "lot": 8
@@ -26228,7 +26228,7 @@
    "id": "lexoffice_streng_schon_da",
    "art": "garde_doppelt",
    "deckel": 3,
-   "beleg": "supabase/functions/lexoffice-tankbeleg/kern.js:674",
+   "beleg": "supabase/functions/lexoffice-tankbeleg/kern.js:675",
    "text_de": "Streng (beide Schalter an): vor jedem Senden Suche nach gleichem Betrag ±1 Tag, Doch senden ignoriert, Lexware nicht erreichbar -> 502 und Client verweigert.",
    "als_regler_de": "Als Grenze des Reglers: Stufe 4 nur mit aktiver Doppelprüfung (heute Schalter kraftstoff:lexoffice_streng_1208).",
    "lot": 10
@@ -26237,7 +26237,7 @@
    "id": "ln_goldregel_freigabe",
    "art": "garde_freigabe",
    "deckel": 4,
-   "beleg": "supabase/functions/ln-mail/kern.js:125",
+   "beleg": "supabase/functions/ln-mail/kern.js:128",
    "text_de": "Nur freigegebene LN werden gesendet; ln_mail_freigabe_pruefen unmittelbar vor sendMail, sonst Abbruch.",
    "als_regler_de": "Fest als Grenze jeder Stufe belassen (nicht abschaltbar).",
    "lot": 10
@@ -26246,7 +26246,7 @@
    "id": "ln_verpasst_nur_glocke",
    "art": "garde_2",
    "deckel": 2,
-   "beleg": "supabase/functions/ln-mail/kern.js:257",
+   "beleg": "supabase/functions/ln-mail/kern.js:260",
    "text_de": "Termin länger als eine Periode verpasst: nichts geht selbst raus, nur Glocke « Versand nachholen? ».",
    "als_regler_de": "Regler « Verpasste Termine nachholen » Standard 2 (heute), 4 = selbst nachsenden.",
    "lot": 10
@@ -26273,7 +26273,7 @@
    "id": "push_nicht_stoeren",
    "art": "garde_ruhe",
    "deckel": 1,
-   "beleg": "supabase/functions/push-dispatch/index.ts:254",
+   "beleg": "supabase/functions/push-dispatch/index.ts:342",
    "text_de": "Außerhalb der Schicht kein Push (Glocke bleibt), Ausnahmen Notfall, kritisch, eigene Schicht heute/morgen.",
    "als_regler_de": "Persönlicher Schalter existiert (MA); als Regler pro Profil belassen.",
    "lot": 10
@@ -26575,7 +26575,7 @@
    "lot": 1
   },
   {
-   "beleg": "src/lib/zwilling/katalog.js:153",
+   "beleg": "src/lib/zwilling/katalog.js:154",
    "text_de": "SCHUTZ_ABLAUF/SCHUTZ_FUNKTION paie fuer monatsabschluss_lohn, urlaub_antrag, personal_lohn.",
    "marke": "Lohn — D-LOHN",
    "lot": 1
@@ -26815,7 +26815,7 @@
    "lot": 7
   },
   {
-   "beleg": "src/modules/zwillingRegler/raccord7/stimme.js:88",
+   "beleg": "src/modules/zwillingRegler/raccord7/stimme.js:89",
    "text_de": "Mitarbeiter-Band schließt Fäden vorschuss, kf-abzug, bussgeld, mat-verlust aus.",
    "marke": "Lohn — D-LOHN",
    "lot": 7
@@ -26977,13 +26977,13 @@
    "lot": 9
   },
   {
-   "beleg": "supabase/functions/ks-schaetz-waechter/serverQuellen.js:22",
+   "beleg": "supabase/functions/ks-schaetz-waechter/serverQuellen.js:25",
    "text_de": "Serverquelle des Kraftstoff-Schätzwächters importiert normSd aus src/lib/lohn.js (Stammdaten-Normalisierung).",
    "marke": "Lohn — D-LOHN",
    "lot": 10
   },
   {
-   "beleg": "supabase/functions/ks-schaetz-waechter/serverQuellen.js:21",
+   "beleg": "supabase/functions/ks-schaetz-waechter/serverQuellen.js:24",
    "text_de": "Serverquelle importiert unpackWeek aus src/lib/woche.js (gesperrter Pfad laut Brief).",
    "marke": "Lohn — D-LOHN",
    "lot": 10

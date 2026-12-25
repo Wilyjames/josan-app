@@ -662,7 +662,7 @@
      "regler": {
       "wo": "katalog",
       "ebene": "ablauf",
-      "beleg": "src/lib/zwilling/katalog.js:153"
+      "beleg": "src/lib/zwilling/katalog.js:154"
      },
      "schutz": "monatsabschluss_oeffnen"
     },
@@ -834,7 +834,7 @@
      "regler": {
       "wo": "katalog",
       "ebene": "ablauf",
-      "beleg": "src/lib/zwilling/katalog.js:153"
+      "beleg": "src/lib/zwilling/katalog.js:154"
      },
      "schutz": "monatsabschluss_oeffnen"
     },
@@ -1491,7 +1491,7 @@
    "id": "katalog_paie",
    "art": "lohn_1",
    "deckel": 1,
-   "beleg": "src/lib/zwilling/katalog.js:153",
+   "beleg": "src/lib/zwilling/katalog.js:154",
    "text_de": "Ausserhalb dieses Lots: SCHUTZ_ABLAUF paie fuer monatsabschluss_lohn.",
    "als_regler_de": "Schutz als Regler im Katalog je Ablauf (Standard = paie)."
   },
@@ -1711,7 +1711,7 @@
    "quelle": "D5bis",
    "eintrag": "katalog.js:153 SCHUTZ_ABLAUF paie fuer monatsabschluss_lohn",
    "ablauf": "DL.lohn.monatsabschlussSchliessen",
-   "beleg": "src/lib/zwilling/katalog.js:153"
+   "beleg": "src/lib/zwilling/katalog.js:154"
   },
   {
    "quelle": "D5bis",

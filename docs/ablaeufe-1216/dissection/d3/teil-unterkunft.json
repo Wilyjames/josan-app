@@ -2986,7 +2986,7 @@
             "unterkunft",
             "einsatzleiter"
           ],
-          "fundstelle": "src/modules/unterkunft/components/UnterkunftWaechter.jsx:258"
+          "fundstelle": "src/modules/unterkunft/components/UnterkunftWaechter.jsx:261"
         },
         {
           "art": "raeumen",
@@ -2995,20 +2995,20 @@
             "unterkunft",
             "einsatzleiter"
           ],
-          "fundstelle": "src/modules/unterkunft/components/UnterkunftWaechter.jsx:259"
+          "fundstelle": "src/modules/unterkunft/components/UnterkunftWaechter.jsx:262"
         }
       ],
       "fundstellen": [
         "src/modules/unterkunft/components/UnterkunftWaechter.jsx:246",
         "src/modules/unterkunft/components/UnterkunftWaechter.jsx:247",
-        "src/modules/unterkunft/components/UnterkunftWaechter.jsx:258",
-        "src/modules/unterkunft/components/UnterkunftWaechter.jsx:259"
+        "src/modules/unterkunft/components/UnterkunftWaechter.jsx:261",
+        "src/modules/unterkunft/components/UnterkunftWaechter.jsx:262"
       ]
     },
     {
       "id": "unterkunft.freigabeMelden",
       "titel_de": "Unterkunft freigegeben (Hinweis an den Mitarbeiter)",
-      "definition": "src/modules/unterkunft/components/UnterkunftWaechter.jsx:282",
+      "definition": "src/modules/unterkunft/components/UnterkunftWaechter.jsx:286",
       "schreibt": [],
       "ecran": {
         "datei": "src/legacy/App.jsx:5571",
@@ -3027,7 +3027,7 @@
           "an": [
             "ma"
           ],
-          "fundstelle": "src/modules/unterkunft/components/UnterkunftWaechter.jsx:292"
+          "fundstelle": "src/modules/unterkunft/components/UnterkunftWaechter.jsx:296"
         },
         {
           "art": "raeumen",
@@ -3035,12 +3035,12 @@
           "an": [
             "ma"
           ],
-          "fundstelle": "src/modules/unterkunft/components/UnterkunftWaechter.jsx:293"
+          "fundstelle": "src/modules/unterkunft/components/UnterkunftWaechter.jsx:297"
         }
       ],
       "fundstellen": [
-        "src/modules/unterkunft/components/UnterkunftWaechter.jsx:292",
-        "src/modules/unterkunft/components/UnterkunftWaechter.jsx:293"
+        "src/modules/unterkunft/components/UnterkunftWaechter.jsx:296",
+        "src/modules/unterkunft/components/UnterkunftWaechter.jsx:297"
       ]
     },
     {
