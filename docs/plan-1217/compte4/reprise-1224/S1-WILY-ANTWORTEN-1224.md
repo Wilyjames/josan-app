@@ -29,6 +29,19 @@ App montée, monde inventé, clés de production allumées. 507 phrases libres +
 - Défaut trouvé : wi-f18 donné deux fois dans le train 41 (COORD l'a réparé aussi). Un essai l'empêche maintenant.
 - À savoir par le Chef : « X, wie oft krank dieses Jahr » donne le nombre de jours aux profils qui ont déjà le droit de le lire (Verwaltung, Geschäftsführung, Administrator, Lohn). Avant, Wily ne le disait pas.
 
+## 25.12., matin : la lecture elle-même (branche c4/josan-fragen-1224)
+- **Dialecte** (`mundart1225.js`) : « wer isch heut net do », « jemacht », « gfahrn » deviennent de l'allemand écrit, après l'oreille de Z0. Un nom n'est jamais changé.
+- **Le cœur de la phrase** (`satzKern1225.js`) : la forme demandée (« Liste mit … »), les parenthèses, les introductions et les phrases vides partent. Ce qui restreint (« obwohl … », « ohne … ») reste. S'il n'y a rien à enlever, la phrase reste telle quelle.
+- **« Was muss ich freigeben? »** : une seule réponse avec les demandes, les LN à contrôler, le carburant, les décisions et le Zwilling, chacun avec son droit (sm-f17).
+- **Les sept points de Z0** sont justes : Umsatz, « welche … fehlen », « wer fehlt heute », Freigaben, « wo schläft », un seul Bus ou projet nommé, Unfälle.
+- **Deux personnes dans une phrase** : « Elif und Enno, wo sind die heute? » répond pour chacune.
+- **« Wo sind meine Leute? »** : les noms par Baustelle, plus seulement les Baustellen.
+- **Un ordre d'un autre domaine** dit qui s'en occupe (`gebiet1225.js`), avec le bouton pour transmettre. Avant : « kann ich noch nicht ausführen ».
+- **Les propositions portent ce qui est déjà dit** (`chipSatz1225.js`) : « Wer arbeitet morgen? », jamais « an einem bestimmten Tag ».
+- **Droit réparé** : la Steuerklasse n'est dite qu'à Lohn, Geschäftsführung et Administrator, comme à l'écran. Les autres lisaient « nicht eingetragen », ce qui était faux.
+- Mesure au banc de calcul, par S1 : les 31 phrases parlées que Z0 m’avait rendues, 26 vont au bon sujet. Sur 40 phrases neuves écrites par S1, 29 justes au premier essai. S1 connaît le code ; seul le passage de Z0 compte.
+- Encore faux ou non lu : un prénom mal entendu sans parenté de son (« george », « elfe », « pit »).
+
 ## Reste
 - Rejouer les 1339 phrases connues dans l'app montée sur ce sha.
 - Dernière augmentation de salaire avec sa date : pas encore lue.
