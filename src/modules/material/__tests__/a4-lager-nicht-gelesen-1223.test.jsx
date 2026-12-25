@@ -39,7 +39,7 @@ describe("Lager und Unterkunft : Lesung gefallen ≠ leer", () => {
   });
   it("Unterkunft : ohne gelesene Häuser weder Anfragen-Zahl noch Zwilling-Urteil", () => {
     const uk = () => renderToStaticMarkup(h("div", null, h(NeueAnfragen, {}), h(UnterkunftBedarf, {}), h(UnterkunftZwilling, { an: true, unterkuenfte: [], weeks: [], heute: "2026-12-23" })));
-    expect(uk()).toContain("Eingeplant, noch ohne Unterkunft");
+    expect(uk()).toContain("Neue Anfragen von Mitarbeitern");
     gefallen = { key: "state:unterkunft" };
     expect(uk()).toBe("<div></div>");
   });

@@ -33,6 +33,22 @@ describe("Der Zwilling löst · Unterkunft, Fahrt, Adresse", () => {
     expect(r.nicht).toEqual([]); expect(r.text).toMatch(/^2 Personen wohnen in Haus Beispiel, \d\d:\d\d$/); expect(rufe[0][1]).toMatchObject({ unterkunftId: "h1", zeit: { von: di, bis: di } }); expect(r.zurueck.porte).toBe("wfZurueck"); expect((await TUEREN.wfZurueck(r.zurueck.args, wer)).getan).toEqual([ZEILE]);
   });
   it("fährt täglich : eine Entscheidung je Person", async () => { const r = await TUEREN.wfKeinBett({ dinge: [ZEILE] }, wer); expect(r.text).toMatch(/^2 Personen fahren täglich/); expect(rufe.map(([, a]) => a.daten.wahl)).toEqual(["fahrt", "fahrt"]); });
+  it("eine Entscheidung ohne Bett : es geht um ihre Person, ihre Baustelle und ihre Tage, und danach ist sie erledigt", async () => {
+    const id = "unterkunft:e7", name = "Ada Muster", von = berlinTagPlus(heute, 1), bis = berlinTagPlus(heute, 2), D = { dinge: [id], namen: { [id]: name } }; let n = 0;
+    let liste = [{ id: "e7", mitarbeiterId: "a1", mitarbeiterName: name, baustelle: "Nordweg", von, bis, wahl: "unterkunft", schritt: "bedarf_bestaetigt", entschiedenVon: "Test" }];
+    const R = { liste: async () => liste, entscheidungZuruecknehmen: async ({ id: x }) => { liste = liste.map((e) => (e.id === x ? { ...e, zurueckgenommen: true } : e)); }, entscheidungFesthalten: async (d) => { const e = { ...d, id: `n${++n}`, zurueckgenommen: false }; liste = [...liste, e]; return e; } };
+    const E0 = WF_HAUS.entscheidung, T0 = WF_HAUS.tueren; WF_HAUS.entscheidung = async () => R;
+    try {
+      expect(await TUEREN.wfBettKann(D, wer)).toEqual([id]);
+      await TUEREN.wfBettBuchen({ ...D, eingabe: "h1" }, wer); const b = rufe.find(([p]) => p === "unterkunftBelegen")[1]; expect([b.zeit, b.leute]).toEqual([{ von, bis }, [{ maId: "a1", name }]]);
+      WF_HAUS.tueren = async () => { const q = await echt.tueren(); return q; };
+      const r = await TUEREN.wfKeinBett(D, wer); expect(r.text).toMatch(/^1 Person fährt täglich/); expect(liste.filter((e) => !e.zurueckgenommen).map((e) => [e.wahl, e.baustelle, e.von, e.bis])).toEqual([["fahrt", "Nordweg", von, bis]]);
+      expect(await TUEREN.wfBettKann(D, wer)).toEqual([]);
+      await TUEREN[r.zurueck.porte](r.zurueck.args, wer); expect(liste.filter((e) => !e.zurueckgenommen).map((e) => [e.wahl, e.von, e.bis])).toEqual([["unterkunft", von, bis]]); expect(await TUEREN.wfBettKann(D, wer)).toEqual([id]);   // die Knöpfe sind gleich wieder da
+      liste = [{ ...liste[0], zurueckgenommen: false }]; W.haeuser[1].belegungen = [{ id: "y", maId: "a1", name, von, bis }]; expect(await TUEREN.wfBettKann(D, wer)).toEqual([]);   // das Bett steht schon da
+      R.liste = async () => null; expect(await TUEREN.wfBettKann(D, wer)).toBeNull();   // nicht gelesen ist nie gelöst
+    } finally { WF_HAUS.entscheidung = E0; WF_HAUS.tueren = T0; }
+  });
   it("reicht das Haus nicht für alle : so viele wie Platz haben, die anderen stehen dabei ; volles Haus : ein klares Nein", async () => {
     const r = await TUEREN.wfBettBuchen({ dinge: [ZEILE], eingabe: "h2" }, wer); expect(rufe.filter((x) => x[0] === "unterkunftBelegen").flatMap((x) => x[1].leute.map((p) => p.name))).toEqual(["Ada Muster"]); expect(r.getan).toEqual([ZEILE]); expect(r.text).toMatch(/^1 Person wohnt in Haus Eng/u); expect(r.hinweis).toBe("Noch ohne Bett: Bo Muster.");
     rufe = []; W.haeuser[1].belegungen = [{ id: "y", maId: "d1", name: "Di Muster", bett: "Bett 1", von: heute, bis: "" }]; expect((await TUEREN.wfHaeuser({ dinge: [ZEILE] }, wer)).map((x) => x[0])).toEqual(["h1"]); const n = await TUEREN.wfBettBuchen({ dinge: [ZEILE], eingabe: "h2" }, wer); expect(n.getan).toEqual([]); expect(n.text).toBe("In Haus Eng ist kein Bett mehr frei."); expect(rufe).toEqual([]);

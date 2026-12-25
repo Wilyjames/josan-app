@@ -2,7 +2,7 @@
 import { txt, klein, orteImSatz, rufNeu, nein, RUECKNAHME, darf, sdVon, tagLesen, TAGWORT, datumZahlen } from "../handelnBueroHilfe.js";
 import { anzeigeTag, berlinTag } from "../../../lib/dates.js";
 import { euro, zahlAusDe } from "../../../lib/format.js";
-import { schalterAn } from "../../../lib/schalterKarte.js";
+import { schalterAn } from "../../../lib/schalterKarte.js"; import { kundeSperreText } from "../../../lib/kunden.js";
 import { kurz, teilen, ohneEnde, enthaelt, planWochen, PLAN_FEHLT, projektName, nummern, projektFinden, projektZeile, einProjekt, mitOrt, Halt, mitHalt } from "./projektHilfe.js";
 
 export const AKTE_TUER = Object.freeze({ ANLEGEN: "projektAnlegen", ABSCHLIESSEN: "projektAbschliessen", NACHTRAG: "nachtragErfassen", TERMIN: "kundenterminAnlegen" });
@@ -30,6 +30,7 @@ async function anlegenLesen(o) {
   }
   const felder = { titel: f.titel || "", kunde: f.kunde || "", pnr: f.pnr || "", anrs: f.anr ? [f.anr] : [], ...(f.budget != null ? { budget: zahlAusDe(f.budget) } : {}) }; const zeilen = [["Name", felder.titel || "ohne Namen"], ["Kunde", felder.kunde || "nicht genannt"], ["Projekt-Nr.", felder.pnr || "nicht genannt"], ...(felder.anrs.length ? [["A-Nummer", felder.anrs[0]]] : []), ["Budget", felder.budget ? euro(felder.budget) : "noch keins"]];
   for (const [k, w] of [["von", "Beginn"], ["bis", "Ende"]]) if (f[k]) { const tag = tagLesen(datumZahlen(f[k]), o.jetzt); if (!tag) return { halt: `${w}: Dieser Tag ist nicht lesbar oder schon vorbei. ${bsp}`, zeilen }; felder.zeitraum = { ...(felder.zeitraum || {}), [k]: tag }; zeilen.push([w, anzeigeTag(tag)]); }
+  { const zu = kundeSperreText(sdVon(o.welt), felder.kunde); if (zu) return { halt: zu, zeilen }; }   // S2 25.12 : der Kunde ist für neue Aufträge gesperrt
   const da = gibtEs(projekte, felder); if (da) return { halt: da.archiviert ? "Dieses Projekt gibt es schon, es liegt im Archiv." : "Dieses Projekt gibt es schon.", zeilen: kopfZeilen(da) };
   return { zeilen, offen: ["Am Wochenplan ändert sich nichts. Budget und Soll trägst du im Projekt ein.", ...(schalterAn(NUR_MIT_NACHTRAG) && !darf(["nachtrag"], o.kontext) ? ["Zurücknehmen kann das nur, wer auch Nachträge bearbeiten darf."] : [])],
     schritt: { porte: AKTE_TUER.ANLEGEN, args: { felder, profil: o.kontext.drole, schreibRechte: (sdVon(o.welt) || {}).schreibrechte || null }, text: "Das Projekt anlegen" } };
@@ -107,7 +108,7 @@ export function akteTueren() {
   return {
     [AKTE_TUER.ANLEGEN]: async ({ felder, von: wer } = {}) => {
       const r = await repo(); const da = gibtEs((await r.liste()) || [], felder); if (da) return nein("schon_da", "Dieses Projekt hat inzwischen jemand angelegt. Es wird kein zweites angelegt.");
-      const p = await r.anlegen(felder, wer); if (felder.zeitraum && !p.schonVorhanden) await r.aendern(p.id, { zeitraum: felder.zeitraum }, wer); return { ok: true, id: p.id, neu: !p.schonVorhanden };
+      let p; try { p = await r.anlegen(felder, wer); } catch (e) { if (/für neue Aufträge gesperrt/u.test(txt(e && e.message))) return nein("kunde_gesperrt", txt(e.message)); throw e; } if (felder.zeitraum && !p.schonVorhanden) await r.aendern(p.id, { zeitraum: felder.zeitraum }, wer); return { ok: true, id: p.id, neu: !p.schonVorhanden };
     },
     projektAnlegenWeg: async ({ ergebnis, profil, schreibRechte, von: wer } = {}) => {
       const id = (ergebnis || {}).id; if (!id || !ergebnis.neu) return nein("nichts", "Hier ist nichts zurückzunehmen: das Projekt gab es schon vorher."); if (schalterAn(NUR_MIT_NACHTRAG) && !darf(["nachtrag"], { drole: profil, schreibRechte })) return nein("keine_berechtigung", "Löschen darf hier nur, wer auch Nachträge bearbeiten darf.");

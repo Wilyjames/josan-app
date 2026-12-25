@@ -36,6 +36,12 @@ it("Angabe ändern und zurück ; verschicken fragt zuerst, was fehlt ; ins Archi
   const s = await karte("Schick den Leistungsnachweis LN-104 an die Sakra", k); expect(s.titel || "").toMatch(/Sakra/u); await nichtMehr("Leg den Leistungsnachweis LN-104 ins Archiv", k, /Warum/u); const fremd = bueroBefehl("Leg den Leistungsnachweis LN-104 ins Archiv: doppelt", { welt: WELT, kontext: K("lnb"), jetzt: JETZT }); expect(!!(fremd && fremd.buero && fremd.buero.fremd) || !fremd).toBe(true);
   await gut("Leg den Leistungsnachweis LN-104 ins Archiv: doppelt angelegt", k); expect(dok().zustand).toBe("archiviert");
 });
+it("Angabe ändern ohne Nummer : die Person findet den Leistungsnachweis ; die neue Baustelle zählt nicht als Suchwort (Z0)", async () => {
+  const k = K("master"); await ln(); const z = (f) => dok().tabellen.blatt1.map((r) => (r[f] && r[f].wert) || r[f]);
+  const l = await gut(`Ändere im Leistungsnachweis bei Erika Beispiel am ${DE(vorMo + 1)} die Pause auf 45`, k); expect(z("pause")).toEqual(["30", "30", "45"]); await weg(l); expect(z("pause")).toEqual(["30", "30", "30"]);
+  await gut(`Ändere im Leistungsnachweis bei Max Muster am ${DE(vorMo)} die Funktion auf SA`, k); expect(z("taetigkeit")[0]).toBe("C"); await nichtMehr(`Ändere im Leistungsnachweis bei Max Muster am ${DE(vorMo)} die Funktion auf Kapitän`, k, /Welche Funktion/u);
+  await nichtMehr("Ändere im Leistungsnachweis die Pause auf Hanau", k, /Welcher Leistungsnachweis/u);
+});
 it("Dokument : Stand setzen und wegnehmen, neues Dokument anfordern", async () => {
   const k = K("master"); MEM["state:verwaltung"] = { maDokumente: [{ id: "d1", mitarbeiterId: "m1", dateiId: "fd1", fname: "vertrag.pdf", ablaufAm: T(10) }, { id: "d2", mitarbeiterId: "m2", dateiId: "fd2", fname: "ausweis.pdf", ablaufAm: T(12) }], dokumentTypen: [] }; const S = () => Object.values(MEM["state:dateien_status"] || {});
   let lauf = await gut("Setz das Dokument vertrag.pdf auf bearbeitet", k); expect(S().map((x) => x.status)).toEqual(["bearbeitet"]); await weg(lauf); expect(S()).toEqual([]);

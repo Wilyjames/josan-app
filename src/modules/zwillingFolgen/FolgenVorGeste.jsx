@@ -22,8 +22,8 @@ import { besterPlanSicht, gesteAus, namenAus, fahrzeugeAus } from "../einsatzste
 import { ereignisseAus, gesteSchluessel } from "./ereignis.js";
 import { folgenSicht } from "./sicht.js";
 import { leiseAn, leiseAus } from "./ketteLeise.js"; import { freigabeMitErsatz } from "./freigabeMit.js";
-import { mitAusfall, nachGeste, gesteStelle, alleAbgelehnt, ersetzteEinsaetze, antragGenehmigt, ohneAbwesenheitSchritt, aufgabeAus, anEinsatzleitung, fristNoetig } from "./kette.js";
-import { laeuftSatz, laeuftSchon } from "./laeuftSchon.js"; import { merken } from "./getan.js"; import { useWeg, useGetan, direktTun, direktZurueck, namenWort } from "./direkt.js";
+import { mitAusfall, nachGeste, gesteStelle, alleAbgelehnt, ersetzteEinsaetze, antragGenehmigt, ohneAbwesenheitSchritt, aufgabeAus, anEinsatzleitung, fristNoetig, tagDerSchicht } from "./kette.js";
+import { laeuftSatz, laeuftSchon, laeuftWort } from "./laeuftSchon.js"; import { loestAllesAn } from "./schalter.js"; import { darfPlanen, ENTSCHEIDET } from "../../lib/zwilling/planungNur1225.js"; import HierWennNah from "../../components/loesen/HierWennNah.jsx"; import { merken } from "./getan.js"; import { useWeg, useGetan, direktTun, direktZurueck, namenWort } from "./direkt.js";
 
 const CSS = `.zfg{flex:1 1 100%;grid-column:1 / -1;width:100%;box-sizing:border-box;margin:8px 0;padding:10px 16px;border:1px solid var(--linie-weich);border-radius:14px;background:var(--flaeche);color:var(--tinte);min-width:0;text-align:left}
 .zfg[data-art=ruhig],.zfg[data-art=rechnet]{display:flex;align-items:center;gap:8px;font-size:var(--fs-sm);color:var(--tx-body)}
@@ -79,10 +79,10 @@ function Blatt({ kopf, onZu, children }) {
 const profilJetzt = () => { try { const a = verlaufAkteur(); return (a && a.drole) || ""; } catch { return ""; } };
 /** Ce que ce profil peut faire de la ligne : la lire (droit au plan), prendre la solution (écrit au plan), voir les montants, ouvrir la ville. */
 export function rechteJetzt(profil = profilJetzt()) {
-  let lesen = false, nehmen = false;
+  let lesen = false, nehmen = false, vorschlag = false;
   try { lesen = aktuellerLeser().darf.plan === true; } catch { lesen = false; }
-  try { nehmen = !!profil && darfSchreiben("plan", profil, schreibRechteAktuell()) === true; } catch { nehmen = false; }
-  return { profil, lesen, nehmen };
+  try { nehmen = !!profil && darfSchreiben("plan", profil, schreibRechteAktuell()) === true; vorschlag = nehmen && !darfPlanen(profil); if (vorschlag) nehmen = false; } catch { nehmen = false; }
+  return { profil, lesen, nehmen, ...(vorschlag ? { vorschlag } : {}) };   // `vorschlag` : schrieb bisher in den Plan, jetzt entscheidet die Einsatzleitung
 }
 
 /** Le bouton dit qui vient ; ce que l'appui réserve en plus se lit dans la phrase (`dazu`). */
@@ -182,9 +182,12 @@ export default function FolgenVorGeste({ geste, daten, mehr = null, still = fals
   // la note (« Grund angeben ») s'en va dès que la personne écrit
   useEffect(() => { if (!hinweis) return undefined; const weg = () => setHinweis(""); document.addEventListener("input", weg, { once: true }); return () => document.removeEventListener("input", weg); }, [hinweis]);
   const e = erg.k === schluessel ? erg.e : undefined;
+  // was heute schon läuft, rechnet der Motor nicht : darunter sucht der Zwilling für den Rest und gibt es mit einem Druck als Aufgabe weiter
+  const laeuft = useMemo(() => (e ? laeuftSchon(q && q.ereignisse, e.stand && e.stand.weeks, e.stand && e.stand.sd && e.stand.sd.mitarbeiter, jetzt == null ? undefined : jetzt) : []), [e]);   // eslint-disable-line react-hooks/exhaustive-deps -- die Geste gehört zur Rechnung (`schluessel`)
+  const rest = useMemo(() => (loestAllesAn() ? laeuft.filter((x) => x.ding) : []), [laeuft]);
   const sicht = useMemo(() => {
     const x = e ? folgenSicht(e.r, { geld: e.geld, bettJeNacht: e.bett, titelVon: e.titelVon || ((o) => o.titel), wer: e.wer || "" }) : null; if (!x || x.art !== "ruhig" || !/^Keine geplante/.test(x.satz)) return x;
-    const laeuft = laeuftSatz(laeuftSchon(q && q.ereignisse, e.stand && e.stand.weeks, e.stand && e.stand.sd && e.stand.sd.mitarbeiter, jetzt == null ? undefined : jetzt)); return laeuft ? { ...x, satz: laeuft, laeuft: true } : x;
+    const satz = laeuftSatz(laeuft, rest.length > 0); return satz ? { ...x, satz, laeuft: true } : x;
   }, [e]);   // eslint-disable-line react-hooks/exhaustive-deps -- die Geste gehört zur Rechnung (`schluessel`)
   const planRoh = useMemo(() => (e && sicht && sicht.art === "folgen" && sicht.loesung.da ? besterPlanSicht(e.r, { name: namenAus(e.stand), fahrzeug: fahrzeugeAus(e.stand), titelVon: e.titelVon || ((o) => o.titel) }) : null), [e, sicht]);
   const zeileWeg = geste === "person_weg" && !!daten && daten.platz === false, ohnePlatz = zeileWeg && !(daten.plaetze && daten.tage.every((d) => daten.plaetze[d]));   // la ligne est supprimée : la feuille la rend avec sa fonction ; fonction inconnue : à la main
@@ -202,6 +205,8 @@ export default function FolgenVorGeste({ geste, daten, mehr = null, still = fals
   };
   // « Der Zwilling löst » : le chemin est prêt avant l'appui (direkt.js) ; pas prêt, ou clé éteinte : la feuille
   const gDirekt = useMemo(() => { try { const g = kann && R.nehmen && !uebergeben ? bauen() : null; return g && (mitKette || ohneAbwesenheit) ? ohneAbwesenheitSchritt(g) : g; } catch { return null; } }, [e, plan, kann, R.nehmen, geste, daten]);   // eslint-disable-line react-hooks/exhaustive-deps
+  // wer nicht planen darf : der Vorschlag mit seinem Namen, und seine Frist ist der Tag der ersten Schicht, um die es geht ; so genügt ein Druck
+  const vorschlag = useMemo(() => { if (!R.vorschlag) return null; try { const g = plan && plan.art === "besser" ? bauen() : null, l = g ? g.schichten || [] : [], n = [...new Set(l.flatMap((x) => (x.personen || []).map((y) => y.name)))]; return { text: `${n.length ? `${tt("Vorschlag")}: ${namenWort(n)}. ` : ""}${tt(ENTSCHEIDET)}`, frist: l.map((x) => tagDerSchicht(x.id, (e.stand && e.stand.weeks) || [])).filter(Boolean).sort()[0] || "" }; } catch { return null; } }, [e, plan, R.vorschlag]);   // eslint-disable-line react-hooks/exhaustive-deps
   const weg = useWeg(e, gDirekt, true), getan = useGetan(schluessel);
   if (!q) return mehr;                                             // geste inconnu, ou pas le droit de lire le plan : l'écran d'hier
   if (getan) return <Getan id={schluessel} x={getan} geste={geste} mehr={mehr} />;
@@ -231,7 +236,7 @@ export default function FolgenVorGeste({ geste, daten, mehr = null, still = fals
   };
   // le profil n'écrit pas au plan : la solution part comme Aufgabe à la Einsatzleitung (les règles des Aufgaben jugent ; aucun droit n'est changé)
   const geben = async () => {
-    const aufgabe = aufgabeAus({ sicht, plan, fall: q.fall || "", wer: verlaufAkteur() || {}, schluessel, frist: fristWert });
+    const aufgabe = aufgabeAus({ sicht, plan, fall: q.fall || "", wer: verlaufAkteur() || {}, schluessel, frist: fristWert || (vorschlag && vorschlag.frist) || "" });
     // une Aufgabe confiée à un autre service demande une Frist (règle des Aufgaben) : elle est SAISIE ici, jamais déduite
     if (weiter !== "frist" && await fristNoetig(aufgabe, fristPflicht)) { setWeiter("frist"); return; }
     if (weiter === "frist" && !fristWert) { toast(tt("Bitte zuerst sagen, bis wann."), "err"); return; }
@@ -246,9 +251,10 @@ export default function FolgenVorGeste({ geste, daten, mehr = null, still = fals
     } catch (x) { toast(x && x.message ? x.message : String(x), "err"); }
   };
   // une seule voix par Antrag : quand cette ligne dit les suites, l'ancien panneau « Auswirkungen » de la même demande se retire (il reste dans le code, clé éteinte : intact)
+  const restHier = rest.length ? <HierWennNah ursache="person" dinge={rest.map((x) => x.ding)} satz={sicht.laeuft ? "" : laeuftWort(rest)} titel="Schicht nicht besetzt" ort={rest[0].bau} /> : null;
   const altWeg = sicht.art === "folgen" && daten && daten.antrag && daten.antrag.id != null ? <style>{`[data-anker="einsatzleiter-antr-krank-decider"][data-id=${JSON.stringify(String(daten.antrag.id))}]{display:none}`}</style> : null;
-  return <>{altWeg}<FolgenZeile onWeiter={!R.nehmen && plan && plan.art === "besser" ? geben : null} weiter={weiter} frist={{ wert: fristWert, onWert: setFristWert }} onZurueck={onZurueck} hinweis={hinweis} nehmenText={mitKette ? (geste === "bestaetigung" ? "Ablehnen und Ersatz übernehmen" : "Genehmigen und Ersatz übernehmen") : wegWort(weg).nehmenText || "Übernehmen"} dazu={wegWort(weg).dazu || ""} sicht={sicht} plan={plan} geste={geste} fall={q.fall || ""} auf={auf} onAuf={() => setAuf(!auf)} mehr={sicht.art === "ruhig" ? null : mehr /* rien de touché : l'aperçu d'hier dirait la même chose une deuxième fois */}
-    onNehmen={R.nehmen && kann ? nehmen : null} onStadt={e.stadt ? stadt : null} /></>;
+  return <>{altWeg}<FolgenZeile onWeiter={!R.nehmen && plan && plan.art === "besser" ? geben : null} weiter={weiter} frist={{ wert: fristWert, onWert: setFristWert }} onZurueck={onZurueck} hinweis={hinweis} nehmenText={mitKette ? (geste === "bestaetigung" ? "Ablehnen und Ersatz übernehmen" : "Genehmigen und Ersatz übernehmen") : wegWort(weg).nehmenText || "Übernehmen"} dazu={wegWort(weg).dazu || (vorschlag && vorschlag.text) || ""} sicht={sicht} plan={plan} geste={geste} fall={q.fall || ""} auf={auf} onAuf={() => setAuf(!auf)} mehr={sicht.art === "ruhig" ? null : mehr /* rien de touché : l'aperçu d'hier dirait la même chose une deuxième fois */}
+    onNehmen={R.nehmen && kann ? nehmen : null} onStadt={e.stadt ? stadt : null} />{restHier}</>;
 }
 
 /** « Le geste est-il dans l'app ? » : relu là où l'app l'écrit, jamais une copie en mémoire. */

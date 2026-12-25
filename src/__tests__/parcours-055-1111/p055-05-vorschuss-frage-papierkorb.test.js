@@ -23,7 +23,7 @@ function spielen(status, notiz = "") {
   const wrap = auswerten(code, {
     a: { id: "v1", typ: "vorschuss", status: "pruefung", betrag: 250.75, name: "Erfunden, Eins", mitarbeiterId: "e1" },
     dateiGeprueft: true, toast: () => {}, mitarbeiter: [], drole: "lohn", notiz, clean, euro, tt: (s) => s,
-    maName: (_m, _id, fb) => fb, vorschussBetragSichtbar: () => true, ti: { label: "Vorschuss" },
+    maName: (_m, _id, fb) => fb, vorschussBetragSichtbar: () => true, vorschussFolge: (text) => text /* 25.12 : die Zeile « Auszahlung danach » unter der Frage */, ti: { label: "Vorschuss" },
     frage: async (o) => { fragen.push(o); return false; },
     sa: { antragBearbeiten: async (x) => { gerufen.push(x); } },
   });

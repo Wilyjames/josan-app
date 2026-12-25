@@ -982,7 +982,9 @@ export const normSd=(sd)=>{sd=mitStandardStammdaten(sd||{});const pr=normPausen(
       periodizitaet:String((k&&k.periodizitaet)||""),ausfallRegel:String((k&&k.ausfallRegel)||""),
       ausfallHinweis:String((k&&k.ausfallHinweis)||""),bemerkung:String((k&&k.bemerkung)||""),
       ...(k&&k.rollenCodes&&typeof k.rollenCodes==="object"&&!Array.isArray(k.rollenCodes)
-        ?{rollenCodes:{...k.rollenCodes}}:{})}))
+        ?{rollenCodes:{...k.rollenCodes}}:{}),
+      // S2 25.12.2026 : diese Felder gingen hier bei jedem Speichern der Stammdaten verloren.
+      ...Object.fromEntries(["lnwMitIstzeiten","lnwUezAb","sperreSeit","sperreGrund"].filter(f=>k&&k[f]!=null&&k[f]!==""&&k[f]!==false).map(f=>[f,k[f]]))}))
     .filter(k=>k.name)}:{}),
   mitarbeiter:((sd&&sd.mitarbeiter)||[]).map(normMaFunktionen),
   psa:normFnSchluessel(sd&&sd.psa),

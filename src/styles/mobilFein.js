@@ -74,6 +74,7 @@
 // ============================================================
 import { LANGE_TEXTE_1223_CSS } from "./langeTexte1223.js";   // 23.12 : longs noms à 768 et 1440, posé tout à la fin
 import { BUERO_ECRANS_CSS } from "./bueroEcrans.js";   // 11.11 HOTFIX-ECRANS bureau : posé en DERNIER (tablettes, iPad, cibles tactiles)
+import { TELEFON_BUERO_CSS } from "./telefonBuero1225.js";   // 25.12 : les modules du bureau au téléphone
 export const MOBIL_FEIN_CSS = `
 /* 08.11.2026 B.css-mobile (décision B) : SOUS 360 px, la loupe se replie aussi. À 320 px il restait 104 px au titre ;
    cinq titres d un seul mot (« Leistungsnachweise » 139 px, « Lohnabrechnungen » 134 px…) étaient coupés net, et la
@@ -114,4 +115,4 @@ export const MOBIL_FEIN_CSS = `
  .maapp .tabbar button>span{letter-spacing:0}
  .shell .main>.mainbar>.wp .jw .jw-wert{font-size:min(var(--fs-xl),4.4vw);letter-spacing:-.01em}
 }
-` + LANGE_TEXTE_1223_CSS + BUERO_ECRANS_CSS;
+` + LANGE_TEXTE_1223_CSS + BUERO_ECRANS_CSS + TELEFON_BUERO_CSS;

@@ -19,3 +19,11 @@ it("fehlt, fertig, durchwinken", () => {
   expect(k("testdorf letzte woche komma sind die alle da")).toBe("Welche Leistungsnachweise fehlen für Testdorf BÜ letzte Woche?");
   expect(k("der von arvid passt komma kannste durchwinken")).toBe("Nimm den Leistungsnachweis von Arvid Brachfeld an"); expect(String(k("der von arvid passt nicht komma kannste durchwinken"))).not.toMatch(/^Nimm/);
 });
+it("eine Zelle des Nachweises berichtigen : Pause, Ende, Funktion ; Fragen und andere Profile bleiben", () => {
+  for (const [s, y] of [["bei enno die pause uff fünf und vierzig minuten gestern", "Ändere im Leistungsnachweis bei Enno Sandmark am 23.12.2026 die Pause auf 45"], ["ende war nich achtzehn uhr sondern neunzehn uhr dreißig bei arvid am montag", "Ändere im Leistungsnachweis bei Arvid Brachfeld am 21.12.2026 das Ende auf 19:30"], ["arvid war da aufsicht komma nich posten komma änder ma die funktion", "Ändere im Leistungsnachweis bei Arvid Brachfeld die Funktion auf SA"], ["das is de falsche baustelle uff dem vom arvid komma nich testdorf komma probeheim", "Ändere im Leistungsnachweis bei Arvid Brachfeld die Baustelle auf Probeheim Strecke"], ["setz die pause von enno gestern auf eine halbe stunde", "Ändere im Leistungsnachweis bei Enno Sandmark am 23.12.2026 die Pause auf 30"]]) expect(k(s), s).toBe(y);
+  for (const s of ["wie lang war die pause von enno gestern", "hat arvid gestern 45 minuten pause gemacht", "enno soll den nachweis nochmal machen die pause fehlt"]) expect(String(k(s)), s).not.toMatch(/^Ändere/u); expect(String(k("bei enno die pause uff 45 minuten gestern", "lohn"))).not.toMatch(/im Leistungsnachweis/u);
+});
+it("gefährliche Karten aus der Prüfung : die Tage der Krankmeldung, ein Austritt in der Zukunft löscht niemanden", () => {
+  expect(k("arvid krank ab heute drei tage mach rein", "verwaltung")).toBe("Melde Arvid Brachfeld krank vom 24.12.2026 bis 26.12.2026"); expect(k("arvid ist ab morgen krank, 2 tage", "einsatzleiter")).toBe("Melde Arvid Brachfeld krank vom 25.12.2026 bis 26.12.2026"); expect(String(k("arvid ist schon seit drei tage krank", "verwaltung"))).not.toMatch(/krank vom/u);
+  expect(k("arvid hört auf ende januar, mach austritt", "verwaltung")).toBe("Arvid Brachfeld hört zum 31.01.2027 auf");
+});

@@ -50,12 +50,13 @@ function weg(basis, datei) {
   wege.set(k, f); return f;
 }
 
-const liste = git("ls-files", "docs/ablaeufe-1216/dissection").split("\n").filter((f) => /\.(json|md)$/.test(f) && !/PROMPT/.test(f));
+const RELEVES = ["docs/ablaeufe-1216/dissection", "docs/c3/RECETTE-60.md"];   // + la recette : chaque cas cite la ligne de son essai
+const liste = git("ls-files", ...RELEVES).split("\n").filter((f) => /\.(json|md)$/.test(f) && !/PROMPT/.test(f));
 let bewegt = 0; const offen = [];
 /** Pour chaque ligne du relevé, le commit qui l'a écrite (git blame) : c'est dans le code de CE commit que son numéro est juste. Une ligne pas encore posée : juste aujourd'hui. */
 const basen = async (f) => [...(await gitSpaeter("blame", "--porcelain", "HEAD", "--", f)).matchAll(/^([0-9a-f]{40}) \d+ \d+/gm)].map((m) => m[1]);
 // zuerst alles sammeln, was gebraucht wird ; dann git einmal je Sache fragen
-const schmutzig = new Set(git("status", "--porcelain", "-uno", "--", "docs/ablaeufe-1216/dissection").split("\n").filter(Boolean).map((z) => z.slice(3))), arbeit = [], braucht = new Map();
+const schmutzig = new Set(git("status", "--porcelain", "-uno", "--", ...RELEVES).split("\n").filter(Boolean).map((z) => z.slice(3))), arbeit = [], braucht = new Map();
 await Promise.all(Array.from({ length: 8 }, async (_x, k) => { for (let i = k; i < liste.length; i += 8) {
   const f = liste[i]; if (schmutzig.has(f)) { console.error(`${f} a des changements pas encore posés : laissé tel quel`); continue; }
   const t = readFileSync(f, "utf8"); if (!t.match(ZITAT)) continue; const zeilen = t.split("\n"), von_ = AB ? null : await basen(f);
