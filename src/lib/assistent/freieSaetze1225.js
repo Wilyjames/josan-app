@@ -30,6 +30,8 @@ const ZEILEN = [
   ["koo-f7", ["prognose|hochrechnung|voraussichtlich\\w*|vorhersage", "monat|monats|monatsende|jahr|jahres|umsatz|gewinn|ergebnis"], "projekt|stunden|baustelle|wetter", { satz: "⇢koo-f7 monatsprognose", nur: ["chefin", "master", "statistiker"], vor: true }],
   ["koo-f7", ["von wann|wie alt|wie aktuell|stand der|letzter stand", "daten|zahlen|zahl|auswertung"], "krank\\w*|rechnung\\w*", { satz: "⇢koo-f7 datenstand", vor: true }],
   ["sys-f1", ["prufungen?|checks?|tests?|kontrollen?", "rot|rote|fehlgeschlagen|schlecht"], "fahrzeug\\w*|tuv|uvv|ln|stunden|schulung\\w*", { satz: "⇢sys-f1 Ist das System gesund", nur: ["master"], vor: true }],
+  // « Zeig mir die Woche », « Was sagt die Woche? » : der Plan der Woche in Zahlen, nie der Motor (COORD, 25.12.)
+  ["plan-f11", ["^ (?:bitte |und )?(?:zeig(?: mir| uns| mal| bitte)*|wo (?:finde|sehe) ich|was sagt|wie (?:sieht|lauft|schaut)|uberblick(?: uber)?|ubersicht(?: uber)?) (?:(?:die|unsere|diese|der|fur die) )?(?:(?:nachste|nachsten|kommende|letzte|letzten|aktuelle) )?(?:woche|kw)(?: \\d+)?(?: aus| an| bitte)*(?: \\?)? $"], "", { statt: [/^.*?(?=(?:diese|nächste|kommende|letzte|aktuelle)\S*\s+woche|kw|woche)/iu, "Überblick "], vor: true }],
   // S1 25.12 (Z0, die 44 Sätze daneben) : das Thema steht im Tun, nicht im ersten Hauptwort
   ["sm-f8", ["geandert|gemacht|erledigt|ausgefuhrt|umgestellt", "wily|du|haste|ansage"], `wer|${PERSON}|warum|wie`, { satz: "⇢sm-f8 Was hast du heute für mich gemacht", vor: true }],
   ["plan-f1", ["wer", "fahrt|macht|schiebt|ubernimmt", "schicht|dienst|nachtschicht|fruhschicht|spatschicht", ORT], "auto|bus|wagen|mit|zulage|abgesagt", { statt: [/\b(?:fährt|macht|schiebt|übernimmt)\b/iu, "arbeitet"], vor: true }],

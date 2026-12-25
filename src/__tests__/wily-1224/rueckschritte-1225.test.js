@@ -73,3 +73,7 @@ it("ein Teil vom Gerät und eine Redensart rufen nicht 112, der Mensch daneben s
   for (const q of ["Fuß vom Lichtmast ist gebrochen", "Der Arm vom Bagger ist abgebrochen", "Wir haben uns die Finger verbrannt mit dem Angebot"]) expect(!!notfallStufe(q), q).toBe(false);
   for (const q of ["Der Lichtmast hat mir den Fuß gebrochen", "Linus hat sich am Lichtmast den Arm gebrochen", "Ich hab mir die Finger verbrannt", "Mir ist der Fuß vom Lichtmast auf den Kopf gefallen", "Arm vom Kollegen gebrochen"]) expect(!!notfallStufe(q), q).toBe(true);
 });
+it("« Zeig mir die Woche » ist der Plan der Woche, « Wo finde ich die Akkus » bleibt das Lager", () => {
+  for (const s of ["Zeig mir die Woche", "Was sagt die Woche?", "Wo finde ich die Woche?", "Wie sieht die nächste Woche aus?", "Zeig mir die Woche 52", "Überblick nächste Woche"]) expect(id(s, "chefin"), s).toBe("plan-f11");
+  for (const s of ["Zeig mir die Woche von Max Muster", "Wo finde ich die Akkus?", "Wie sieht es nächste Woche mit Urlaub aus?"]) expect(id(s, "chefin"), s).not.toBe("plan-f11");
+});
