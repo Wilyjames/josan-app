@@ -27,6 +27,8 @@
 .loes-r>.zeile>.st>.ico:last-child{position:absolute;right:0;top:50%;translate:0 -50%}
 .loes-r .loes-z{min-height:36px;padding:0 var(--a3,12px)}
 .loes-r .loes-s{font-size:12.5px;line-height:18px;font-weight:400;color:var(--txt2,#a9bccb);font-variant-numeric:tabular-nums;white-space:nowrap}
+/* Am Handy steht der Knopf unter der Zeile: Daneben blieb für den Satz nur ein Wort je Zeile (Z4) */
+@media(max-width:640px){.loes-r{grid-template-columns:minmax(0,1fr)}.loes-r>.loes-p:not(:empty){padding:0 0 var(--a3,12px) 42px}.loes-r .loes-z{min-height:44px}}
 @media(prefers-reduced-motion:reduce){:is(.loes,.loes-r) button{transition:none}}
 /* JUMEAU-1 : ein Wert an Ort und Stelle (Rechnungsnummer, Tag, Baustelle), dann derselbe volle Knopf ; der Platz am Zeilenende */
 .loes-e{display:flex;flex-wrap:wrap;align-items:end;gap:var(--a2,8px)}
@@ -48,6 +50,21 @@
 .loes-r .loes-p .loes-s{display:block;max-width:8.5rem;white-space:normal;text-align:right;text-wrap:balance}
 /* Ein Fenster mit „Jetzt lösen“ ist am Schreibtisch 760 px breit: drei Knöpfe stehen in einer Zeile (CSS-BUERO, 25.12.2026). Ist weniger Platz, bleibt es wie jedes Fenster. */
 @media(min-width:951px){#fenster:has(.loes[data-loes]:not([hidden])){width:760px}#fenster .loes-r .loes-p .loes-s{max-width:176px}}
+/* Was nach einem Druck auf viele übrig bleibt: wie viele, warum, ein Knopf für alle übrigen (V3, JUMEAU-2, 25.12.2026) */
+.loes-rest{display:grid;gap:var(--a1,4px);padding-top:var(--a3,12px);border-top:1px solid #ffffff14}
+:is(#fenster,#seite,.loes) .loes-rest>p{margin:0;font-size:14px;line-height:20px;color:var(--txt,#eef4f9)}.loes-rest>p b{font-weight:600}
+.loes-rest .loes-w small{display:block;font-size:12.5px;line-height:18px;color:var(--txt3,#8ba0b1)}
+.loes-rest>.loes-haupt{margin-top:var(--a2,8px)}
+/* „Weitere Möglichkeiten (3)“: eine ruhige Zeile, die aufgeht */
+.loes .loes-mehr{display:inline-flex;align-items:center;gap:6px;flex:1 1 100%;min-height:40px;padding:0 2px;border:0;background:none;box-shadow:none;color:var(--txt2,#a9bccb);font:inherit;font-size:14px;line-height:20px;text-align:left;cursor:pointer}
+.loes .loes-mehr:is(:hover,:focus-visible){color:var(--txt,#eef4f9)}.loes .loes-mehr:focus-visible{outline:2px solid var(--mint,#61ebc5);outline-offset:2px;border-radius:var(--r1,8px)}
+.loes .loes-mehr .ico{width:16px;height:16px;rotate:90deg;transition:rotate .18s}.loes .loes-mehr[aria-expanded=true] .ico{rotate:-90deg}
+@media(max-width:740px){.loes .loes-mehr{min-height:44px}}@media(prefers-reduced-motion:reduce){.loes .loes-mehr .ico{transition:none}}
+/* Der Beweis unter dem Ergebnis: relu, warten, offen, nicht gelesen */
+.loes.fertig .loes-bw{margin-top:6px}.loes-bw b{display:block;font-size:12.5px;line-height:18px;color:var(--txt,#eef4f9)}.loes-bw[data-stand=geprueft] b{color:var(--mint,#61ebc5)}.loes-bw:is([data-stand=offen],[data-stand=ungelesen]) b{color:var(--gelb,#ffce73)}.loes-bw span{display:block}
+/* CSS-BUERO, 25.12.2026: auf der Karte kein Strich vor dem Satz, kein zweiter Ruf nach dem Druck ; am Fall ruft die Folge nicht mehr dreizeilig in Farbe, der Punkt trägt sie */
+#seite .dk .dkwas{padding-left:0;border-left:0}#seite .dk .loes:has(.fertig)~.dkeins{display:none}
+#seite .t-kopf .folgeS{display:flex;gap:var(--a2,8px);font-size:14px;line-height:21px;font-weight:400;color:var(--txt,#eef4f9)}#seite .t-kopf .folgeS::before{content:"";flex:none;width:8px;height:8px;margin-top:6.5px;border-radius:50%;background:var(--t)}
 /* Eine Adresse: zwei Zeilen mit denselben Rändern wie die Liste darunter (CSS-BUERO, 25.12.). Baustelle und Straße, dann Postleitzahl und Ort */
 .loes-e:has([name=strasse]){display:grid;grid-template-columns:110px minmax(0,1fr) minmax(0,1.4fr);align-items:end}
 .loes-e:has([name=strasse])>label{min-width:0;grid-column:1/-1}

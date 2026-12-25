@@ -83,6 +83,7 @@ menues.js
 bald.js
 teile/c5-tour.js
 loesen.js
+dossier.js
 drei-plaene.js
 teile/c7-zahlen.js
 teile/c8-lesung.js
@@ -121,6 +122,7 @@ haus-takt.js
 motoren-wissen.js
 ruhe.js
 motoren-vorn.js
+dossier-stadt.js
 empfohlen.js
 eine-antwort.js
 empfang.js
