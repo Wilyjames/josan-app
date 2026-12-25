@@ -173,3 +173,9 @@ Trop de fenêtres écrivent les mêmes fichiers (fragen/index.js, erkennen.js, g
 - Chacun **part de c4/wily-eins-1225**, y réunit son lot lui-même, pousse sa branche, et écrit le sha à **S1** (pas à COORD). S1 avance la branche et l'envoie à COORD toutes les 30 à 40 minutes, essais de l'assistant verts.
 - Des phrases neuves = un petit fichier neuf par domaine, branché en UNE ligne dans les fichiers communs.
 - Tout le reste (ville, SMART, écrans, serveur) continue vers COORD comme avant.
+
+## 25.12. 03:48 · Train 44 figé : 69a8ebe035f5 (c4/zug44-stand-0225), au test
+- Dedans en plus de la liste de 03:20 : A5 ca3a677addc, LOTS-RESTES ed87cf034c1, A4 ad30b7d8916, S5 e4bcc30b591, MAQUETTE 22c77e38d7d, JUMEAU-3 089cf3c6be6, Z3 737e6070de9, MA-3 2ca04b35cf5, Z2 64f8642625e, LOTS-VILLE 1fb615a66fe (page avec le dossier). Clé allumée à la pose : zwilling:dossier_1225.
+- Train 45 : S1 (S2 88712950b64, Z0, A1), A4 page, JUMEAU-3 page, langues et dictée (FONCTIONS-2), « Meinst du » , MA-TELEFON, Z2 autres postes. **Partir de 69a8ebe035f5.**
+- Interdit partout : `(?<!` et `(?<=` (vieux iPhone, l'app ne se charge plus).
+- Phrases de Wily, qui fait quel profil : A5 = Fahrgemeinschaft, Unterkunft, Verwaltung, Lohn, Geschäftsführung ; S5 = Einsatzleitung, Fuhrpark, Kraftstoff, Material ; MA-3 = Mitarbeiter, Teamleiter ; Z0 = QM, LN-Management, Projektmanagement, Statistik, Administrator ; Z3 = gestes QM. Tout passe par S1.
