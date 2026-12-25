@@ -1122,7 +1122,7 @@
    "declencheur": "clic",
    "id": "projekte.projektAnlegen",
    "titre_de": "Projekt anlegen (Titel/Projekt-Nr., Kunde, Zeitraum, Soll)",
-   "fichier_ligne": "src/modules/projekte/repository.js:329",
+   "fichier_ligne": "src/modules/projekte/repository.js:328",
    "appels": [
     "src/modules/projekte/repository.js:335",
     "src/modules/projekte/repository.js:360",
@@ -1412,9 +1412,9 @@
    "fichier_ligne": "src/modules/projekte/repository.js:547",
    "appels": [
     "src/modules/projekte/repository.js:555",
+    "src/modules/projekte/repository.js:567",
     "src/modules/projekte/repository.js:569",
-    "src/modules/projekte/repository.js:569",
-    "src/modules/projekte/repository.js:293"
+    "src/modules/projekte/repository.js:292"
    ],
    "ecrit": [
     {
@@ -1688,7 +1688,7 @@
    "fichier_ligne": "src/modules/projekte/repository.js:696",
    "appels": [
     "src/modules/projekte/repository.js:699",
-    "src/modules/projekte/repository.js:720",
+    "src/modules/projekte/repository.js:718",
     "src/modules/projekte/repository.js:720",
     "src/modules/projekte/repository.js:754"
    ],
@@ -1796,7 +1796,7 @@
    "fichier_ligne": "src/modules/projekte/repository.js:696",
    "appels": [
     "src/modules/projekte/repository.js:699",
-    "src/modules/projekte/repository.js:720",
+    "src/modules/projekte/repository.js:718",
     "src/modules/projekte/repository.js:720",
     "src/modules/projekte/repository.js:754"
    ],
@@ -2603,7 +2603,7 @@
    "id": "projekte.tech.nachtragZurueckstellen",
    "appels": [
     "src/modules/projekte/repository.js:985",
-    "src/modules/projekte/repository.js:991",
+    "src/modules/projekte/repository.js:989",
     "src/modules/projekte/repository.js:991",
     "src/modules/projekte/repository.js:992"
    ],
@@ -3244,7 +3244,7 @@
  "bugs": [
   "src/modules/projekte/trackerDaten.js:31 — commentaire périmé : toleranzEur « ignoré d'ici là » alors que tracker.js:77 le lit.",
   "src/modules/projekte/nachtragTerrainRepository.js:40 — glocke() avale toute erreur sans trace (catch vide) : une cloche mehrleistung_gemeldet perdue ne se voit nulle part.",
-  "src/modules/projekte/repository.js:293 — melde() de varianteAnnehmen avale l'échec : la cloche « Auftrag angenommen » au Teamleiter peut manquer sans signal."
+  "src/modules/projekte/repository.js:292 — melde() de varianteAnnehmen avale l'échec : la cloche « Auftrag angenommen » au Teamleiter peut manquer sans signal."
  ],
  "regler_ohne_wirkung": [
   {
