@@ -9,7 +9,7 @@ Calculé sur le train 47 : 7 844 fichiers, 7 608 ouverts par l'app, **236 ouvert
 | dispoteam/TeamPushHinweis, todo/TeamAufgaben | FONCTIONS-1 | |
 | tagesbericht/KommAutopilotKarte | Z1 | |
 | v2 : rechnungen/RechnungenEcht, repli22/Repli22Echt, tausch/TauschEcht | JUMEAU-3 | |
-| ma-design : MaKopf, MaLage, MaWeitereSchichten ; maHeute/TabBadges | MA-TELEFON | |
+| ma-design : MaKopf, MaLage, MaWeitereSchichten ; maHeute/TabBadges | MA-TELEFON |  TabBadges : branché (par maHeute/cablage.js). MaKopf : remplacé par MaKopfTor (image). MaLage : remplacé par DeineLage, de nouveau visible (5799bb5b081, image). MaWeitereSchichten : remplacé par WeitereSchichten, branché dans Heute ; pas encore vu en image (il faut une personne à deux Schichten) |
 | wilyPlattform1224/SmartKarte | S1 | |
 | schale : Mobbar, SchirmKopf, SeitenGruppe ; legacy/bueroTor | COORD (anciennes têtes et menu ; la construction) | rien : remplacés |
 | components/RichtigstellungMarke | — | retirée par le Chef le 15.11. |
