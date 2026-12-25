@@ -14,7 +14,7 @@ import { wirkungLaden } from "../../../lib/vernetzung/lauf.js";
 import { ABLAUF_DOMAENE } from "../../../lib/vernetzung/domaenen.gen.js";
 import { gesteOeffnen } from "../../planspielFassung/direkt/gesten/anschluss.js";
 import { BUERO_PROFILE } from "../../zwillingRegler/stand.js";
-import { tt } from "../../../i18n.js"; import { ZnAbschnitt } from "../kern/Karten.jsx"; import { angekuendigtAn } from "./angekuendigt1225.js";
+import { tt } from "../../../i18n.js"; import { ZnAbschnitt } from "../kern/Karten.jsx"; import { angekuendigtAn } from "./angekuendigt1225.js"; import { zwillingEinsAn } from "../../planspielFassung/josan/schalter.js";
 import { zwillingNeuAn } from "../kern/schalter.js";
 import { fassungGesteAn } from "../../planspielFassung/geste/schalter.js";
 import { useListe } from "../kern/useListe.js";
@@ -220,7 +220,7 @@ export function mitZwillingNeu(Alt, { an = zwillingNeuAn, akteur = verlaufAkteur
     if (!an()) return <Alt {...props} />;
     const profil = profilVon(akteur);
     if (!BUERO_PROFILE.includes(profil)) return <Alt {...props} />;
-    if (props && props.eingebettet) return <><Alt {...props} /><SpiegelEinmal porten={porten} />{angekuendigtAn() ? <Angekuendigt key={`an-${profil}`} profil={profil} huelle={inLage} /> : null}<GanzUnten hier erstOffen anker="lage.zwilling-karte" titel="Was dein Zwilling getan hat"><MeinZwillingKarteLive key={profil} profil={profil} porten={porten} /></GanzUnten></>;   // Ordre du Chef, 24.12. : « Was bei dir liegt » (Signale, Vertretung) comme avant ; la carte neuve n'est qu'information, sur une ligne dessous
+    if (props && props.eingebettet) return <><Alt {...props} /><SpiegelEinmal porten={porten} />{angekuendigtAn() && !zwillingEinsAn() /* la Lage neuve la montre en haut : LageAngekuendigt.jsx */ ? <Angekuendigt key={`an-${profil}`} profil={profil} huelle={inLage} /> : null}<GanzUnten hier erstOffen anker="lage.zwilling-karte" titel="Was dein Zwilling getan hat"><MeinZwillingKarteLive key={profil} profil={profil} porten={porten} /></GanzUnten></>;   // Ordre du Chef, 24.12. : « Was bei dir liegt » (Signale, Vertretung) comme avant ; la carte neuve n'est qu'information, sur une ligne dessous
     return <MeinZwillingLive key={profil} profil={profil} Alt={Alt} props={props} porten={porten} />;
   };
 }
