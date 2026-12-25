@@ -177,3 +177,5 @@ Banc : l'app h176 montée, base inventée, clés de production (`lots-ville/kart
 | « PSA vollständig » et « Feierabend » sans geste | ces gestes n'écrivaient aucune ligne au journal | FAIT au banc (migration 20261224022800, pas posée) : les deux sont dans la ville, à leur minute |
 | Les signes empilés en haut à gauche après des données neuves | des rappels jetés pendant la construction de la page | FAIT (page 84055c6bae1) : trois échanges vus après la correction, aucun signe sans place |
 | Image la plus longue | 183 ms | EN PARTIE : figures 17 à 50 ms le plus souvent, pointes à 113 ; page 50 à 150 ms au clic, pointes à 233. OUVERT |
+| « Feierabend » écrit deux fois au journal | ma migration et le lot 62 de SMART-2 l'écrivaient tous les deux | CORRIGÉ avant la pose (app d6bda899580) : une seule ligne, celle de SMART-2 ; ma migration ne garde que la PSA |
+| Anforderungen et chats dans la ville | pas dessinés | FAIT (page 0b15e3297ac, pas en ligne). OUVERT : l'ouverture du chat, à voir avec l'app de JUMEAU-2 |
