@@ -114,6 +114,8 @@ Comment je regarde : l'app de production (h176, 2cb1d990d49) montée dans un vra
 | 104 | Appuis joués avec d'autres profils que LN-Management : remplir depuis le plan et Aufgabe au LN-Management (Einsatzleitung, Verwaltung, Teamleiter), « Ich übernehme das selbst » (Verwaltung, Teamleiter), « An eine andere Abteilung geben » (Einsatzleitung), Aufgabe à Verwaltung et Statistik, Bestellung vormerken (Geschäftsführung), chacun avec son retour | écran | | **fait** |
 | 105 | Aufgabe à la Statistik, puis Rückgängig. **Avant** : l'écran disait encore « Liegt bei der Statistik seit … », la tâche n'existait plus. **Après** : « Aufgabe zurückgenommen » | page `loesen.js` | page `381f4bc8ba3` | **fait, à poser**. Joué à 390 et 1440 |
 | 106 | « 3 Aufgaben an Personen mit Recht geben » : la personne qui reçoit la Funktion n'a aucune cloche. L'écran Stammdaten fait pareil | `u-buero-tueren.js` | | **ouvert** : vu dans le code et à l'écran, rien changé |
+| 107 | Rechnung payée deux fois, autre montant reçu, ou annulée mais payée : la ville n'en disait rien, le contrôle n'existait que dans un écran jamais ouvert (RechnungenEcht). **Après** : maison Finanzen, « Zahlung prüfen », Aufgabe an die Verwaltung. Images l58 | app `finanzen.js`, page `stau.js` | `2d26a7b2352`, page `df6740e1a3b` | **fait, à poser**. Vu à 390 et 1440, l'appui n'a pas été joué |
+| 108 | TauschEcht et Repli22Echt, écrans sans entrée : remplacés, voir CODES-SANS-ECRAN-1225.md. Images l59, l60 | rien à changer | | **fait** |
 
 ## Ce qui marche (joué à l'écran)
 - « Alles anhalten » → « Ja, alles anhalten » : les dix Bereiche passent à « steht still », dix écritures au serveur ; « Wieder starten » les remet, dix écritures. Administrator, 1440.
