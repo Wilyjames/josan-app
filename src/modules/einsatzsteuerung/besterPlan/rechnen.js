@@ -26,14 +26,13 @@ export async function imHintergrund(EIN, { maxMs = WORKER_MAX_MS } = {}) {
 }
 /** @returns {{ V, stand } | null} null : l'état de l'app n'est pas là, la ligne se tait. */
 export async function besterPlanRechnen({ jetzt = Date.now() } = {}) {
-  const [AS, EI, OZ, TL, KG, ZF, MO] = await Promise.all([import("../../v2/anschluss/appStand.js"), import("../../planspiel1215/host/plan1222/simkern/eingang.js"),
+  const [WS, EI, OZ, TL, KG, ZF, MO] = await Promise.all([import("../../v2/anschluss/wocheSelbst1221.js"), import("../../planspiel1215/host/plan1222/simkern/eingang.js"),
     import("../../planspiel1215/host/plan1222/optimum/zwillingModell.js"), import("../../planspielFassung/direkt/faelle/tuevLuecke.js"),
     import("../../planspiel1215/lesen/ablaeufeKatalog1217.gen.json"), import("../../../lib/v2Zufuhr.js"), import("../../planspielFassung/direkt/teile/motoren.js")]);
-  // 25.12.2026 (CSS-BUERO) : « Start » est la page d'accueil ; sans le Wochenplan ouvert, Smart disait « Nicht gelesen: Wochenplan ». On le fait lire par le chemin de la maison.
-  if (!AS.appStand()) { try { await (await import("../../v2/anschluss/wocheSelbst1221.js")).wocheSelbstAnstossen({ sofort: true }); } catch (e) { console.warn("[bester-plan] Wochenplan nicht gelesen", e); } }
+  // « Start » est la page d'accueil : sans le Wochenplan ouvert, standMitWoche le fait lire (CSS-BUERO et Z1, 25.12.2026).
   try { await ZF.v2ZusatzLaden({ an: () => true, sofort: true }); } catch (e) { console.warn("[bester-plan] Zusatz nicht gelesen", e); }
-  const stand = AS.appStand();
-  if (!stand || !Array.isArray(stand.weeks)) return null;
+  const stand = await WS.standMitWoche();
+  if (!stand) return null;
   const EIN = EI.eingangAusApp({ stand: TL.mitTuevLuecke(stand, jetzt), katalog: KG.default || KG, jetzt });
   let V = await imHintergrund(EIN);                // hors du fil de l'écran : le téléphone ne se fige pas
   if (!V) { await new Promise((ok) => setTimeout(ok, 0)); V = OZ.vorschlagen(EIN); }   // pas de Worker : dans la page, comme le Zwilling

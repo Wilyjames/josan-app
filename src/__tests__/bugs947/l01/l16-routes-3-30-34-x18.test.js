@@ -98,7 +98,7 @@ describe("X18 — les compteurs du Cockpit sont filtres par role", () => {
   });
 
   it("et il la lit, avec la liste entiere comme seul repli", () => {
-    expect(APP).toContain("const openA=(antraegeSicht||antraege||[]).filter(a=>a.status===\"eingereicht\");");
+    expect(APP).toContain("openA=[...wartendeAntraegeVon(antraegeSicht||antraege),");   // Z1 25.12 : in Prüfung und Rückfrage warten auch (lib/antraegeWarten1225.js)
     expect(APP).not.toContain("const openA=antraege.filter(a=>a.status===\"eingereicht\");");
   });
 

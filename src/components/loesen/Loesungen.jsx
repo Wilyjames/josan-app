@@ -17,7 +17,7 @@ import { mitGemeint } from "../../lib/zwilling/loesen/meldung.js";
 import { bilanz } from "../../lib/zwilling/bilanz1225.js";
 import DatumFeld from "../DatumFeld.jsx"; import ZeitFeld from "../ZeitFeld.jsx"; import JosanWahl from "../../modules/gemeinsam/JosanWahl.jsx";
 import DossierStand from "./DossierStand.jsx"; import { dossierAn } from "./schalter.js";
-import { beweisLegen, beweisNeu, beweisWeg, einmalDruecken, erledigtAbonnieren, erledigtLegen, erledigtLesen, laeuftHier, laeuftSetzen, schluessel } from "./erledigt.js";
+import { beweisLegen, beweisNeu, beweisWeg, einmalDruecken, erledigtAbonnieren, erledigtLegen, erledigtLesen, laeuftHier, laeuftSetzen, schluessel, weiterLegen, weiterLesen } from "./erledigt.js";
 import WoWeiter from "./WoWeiter.jsx"; import Beweis, { Schritte } from "./Beweis.jsx";
 import "../../modules/smart/loesen1224.css"; import "./loesungen.css";
 
@@ -96,7 +96,7 @@ const ganzeNummern = (t) => String(t).replace(/\b(\p{Lu}{1,4})-(?=\d)/gu, "$1\u2
 const schritteDa = (b) => !!b && b.stand !== "liest" && Array.isArray(b.schritte) && b.schritte.length > 1;
 function Stelle({ wer, ursache, alle: roh, onErledigt, klein = false, kleid = "loes-z", ganz = false, sonst = null, neben = null, druecken = "", einzeln = false, wirkungen = null, tueren }) {
   const [dinge] = useState(roh), ort = schluessel(ursache, dinge, wer);
-  const [alle, setAlle] = useState(false), [auf, setAuf] = useState(null), [laeuft, setLaeuft] = useState(""), [satz, setSatz] = useState(null), [werAuf, setWerAuf] = useState(false), amWerk = useRef(false), lebt = useRef(true), [lage, setLage] = useState({ nr: 0, geht: null }), [gerechnet, setGerechnet] = useState(0), [runde, setRunde] = useState(0), [wo, setWo] = useState("");
+  const [alle, setAlle] = useState(false), [auf, setAuf] = useState(null), [laeuft, setLaeuft] = useState(""), [satz, setSatz] = useState(() => weiterLesen(ort)), [werAuf, setWerAuf] = useState(false), amWerk = useRef(false), lebt = useRef(true), [lage, setLage] = useState({ nr: 0, geht: null }), [gerechnet, setGerechnet] = useState(0), [runde, setRunde] = useState(0), [wo, setWo] = useState("");
   useEffect(() => { lebt.current = true; return () => { lebt.current = false; }; }, []);
   const lesen = () => erledigtLesen(ort), fertig = useSyncExternalStore(erledigtAbonnieren, lesen, lesen), knoepfe = useMemo(() => (dinge.length && wer.drole ? knoepfeFuer(ursache, dinge, wer, { zeilen: false, geht: lage.geht }).knoepfe : []), [ursache, dinge, wer.drole, wer.schreibRechte, lage]);   // eslint-disable-line react-hooks/exhaustive-deps -- `wer` trägt die Uhr, sie ändert keinen Knopf
 
@@ -111,14 +111,14 @@ function Stelle({ wer, ursache, alle: roh, onErledigt, klein = false, kleid = "l
 
   /** Ein Druck, ein Lauf : der zweite wartet nicht, er fällt weg. */
   const lauf = async (name, tun, danach) => {
-    if (amWerk.current || laeuftHier(ort)) return; amWerk.current = true; laeuftSetzen(ort, true); setLaeuft(name); setSatz(null); let r;
+    if (amWerk.current || laeuftHier(ort)) return; amWerk.current = true; laeuftSetzen(ort, true); weiterLegen(ort, null); setLaeuft(name); setSatz(null); let r;
     try { r = await tun(); } catch (e) { console.warn("[zwilling-loesen]", e && e.message); r = { getan: [], nicht: dinge.map((d) => [d.id, tt(PANNE)]), text: tt(PANNE), zurueck: null }; }
     amWerk.current = false; laeuftSetzen(ort, false); danach(r); if (lebt.current) setLaeuft("");
     if (onErledigt) onErledigt({ getan: r.getan, nicht: r.nicht, text: r.text, ...(r.zurueckgenommen ? { zurueckgenommen: true } : {}) });
   };
   const los = (k, eingabe = "") => lauf(k.id, () => tueren.ausfuehren({ ursache, loesung: k.id, dinge, eingabe, wer: tueren.werJetzt() }), (r) => {
     if (r.neu && lebt.current) setLage((l) => ({ nr: l.nr + 1, geht: l.geht }));   // der Plan war inzwischen anders, neu gerechnet : die Knöpfe nennen jetzt die nächste Lösung
-    if (r.getan.length) { erledigtLegen(ort, r); beweisLegen(ort, r, (b) => { if (b.stand === "offen" && onErledigt) onErledigt({ getan: [], nicht: b.offen, text: b.satz, wiederOffen: true }); }); setAuf(null); } else if (r.weiter || r.oeffnen) { setAuf(null); setSatz({ text: r.text, nein: false, nicht: [], weiter: r.weiter || null, oeffnen: r.oeffnen || null }); } else setSatz({ text: r.text, nein: true, nicht: r.nicht.length > 1 || (r.nicht[0] && r.nicht[0][1] !== r.text) ? r.nicht : [] });
+    if (r.getan.length) { erledigtLegen(ort, r); beweisLegen(ort, r, (b) => { if (b.stand === "offen" && onErledigt) onErledigt({ getan: [], nicht: b.offen, text: b.satz, wiederOffen: true }); }); setAuf(null); } else if (r.weiter || r.oeffnen) { const w = { text: r.text, nein: false, nicht: [], weiter: r.weiter || null, oeffnen: r.oeffnen || null }; weiterLegen(ort, r.weiter ? w : null); setAuf(null); setSatz(w); } else setSatz({ text: r.text, nein: true, nicht: r.nicht.length > 1 || (r.nicht[0] && ![r.text, "Nicht geändert."].includes(r.nicht[0][1])) ? r.nicht : [] });
   });
   const zurueck = () => lauf("zurueck", () => tueren.zuruecknehmen(fertig.zurueck, fertig.getan, tueren.werJetzt()), (r) => { if (r.getan.length) { beweisWeg(ort); erledigtLegen(ort, null); setSatz({ text: r.text, nein: false, nicht: r.nicht }); } else setSatz({ text: r.text, nein: true, nicht: [] }); });
   const druck = (k) => { setSatz(null); if ((k.eingabe && k.eingabe.length) || k.bestaetigen) setAuf((x) => (x && x.id === k.id ? null : k)); else { setAuf(null); los(k); } };

@@ -4,7 +4,7 @@
 //  Tous ceux de la même cause ensemble (V3) : gleicheZusammen ; après l'appui, bilanz dit combien c'est fait, combien reste, et pourquoi.
 //  Il LIT seulement. L'appui passe par loesen/ausfuehren.js. Contrat du dossier : dossier1225.js ; clé : zwilling:dossier_1225 (celui qui le montre la lit).
 // ============================================================
-import { anzeigeTag, berlinTag } from "../dates.js";
+import { anzeigeTag, berlinTag, berlinTagPlus } from "../dates.js";
 import { dossierBeweis, dossierGewaehlt, dossierOeffnen } from "./dossier1225.js";
 import { machbarLesen, werJetzt, wissenLesen } from "./loesen/ausfuehren.js";
 import { knoepfeFuer } from "./loesen/register.js";
@@ -29,7 +29,7 @@ const NACHHER = new Set(["ln", "pruefen", "durch", "stunden", "bericht", "lohn"]
 /** Jusqu'à quand : la première date réelle devant nous. Rien de lu, rien de connu, ou déjà passé : null, et l'écran se tait. */
 export async function fristVon(art, dinge, heute, haus = FRIST_HAUS) {
   const l = []; for (const [re, was] of FRIST) { const d = dinge.filter((x) => re.test(x.id)); if (!d.length) continue; try { const m = await haus[was](); for (const x of d) { const f = m.get(x.id); if (f && f.am) l.push(f); } } catch (e) { console.warn("[dossier] Frist", e && e.message); } }
-  for (const x of dinge) if (x.tag && SCHICHT.test(x.id) && !NACHHER.has(art)) l.push({ am: x.tag, warum: "An dem Tag beginnt die Arbeit" });
+  for (const x of dinge) if (SCHICHT.test(x.id) && tagAus(x) && !NACHHER.has(art)) l.push({ am: tagAus(x), warum: "An dem Tag beginnt die Arbeit" });
   for (const x of dinge) if (x.frist && tagVon(x.frist.am)) l.push(x.frist);   // die Stelle kennt sie selbst : der Gehaltstag beim Lohn-Monat
   return l.filter((f) => f.am >= heute).sort((a, b) => a.am.localeCompare(b.am))[0] || null;
 }
@@ -44,7 +44,14 @@ export async function problemDossier({ ursache, dinge: roh, titel = "", ort = ""
   const dinge = dingeRein(roh); if (!dinge.length || !wer.drole) return null; const jetzt = wer.jetzt || new Date(), still = (p, sonst) => p.catch((e) => { console.warn("[dossier]", e && e.message); return sonst; });
   await still(wissenLesen({ ursache, dinge, wer }), false); const [geht, frist] = await Promise.all([still(machbarLesen({ ursache, dinge, wer }), null), fristVon(ursache, dinge.map((d) => ({ ...d, frist: ((roh || []).find((x) => x && x.id === d.id) || {}).frist })), berlinTag(jetzt), haus)]);
   const k = knoepfeFuer(ursache, dinge, wer, { zeilen: false, geht }).knoepfe; if (!k.length) return null;
-  return dossierOeffnen({ art: ursache, titel: txt(titel) || (dinge.length === 1 ? txt(dinge[0].name) : `${dinge.length} ${VIELE[ursache] || "Sachen"}`), ort: txt(ort), dinge: mitTagen(roh, dinge), modus, zurueck, frist, gelesenAm: jetzt.toISOString(), loesungen: k.slice(0, WEGE).map((x, i) => ({ id: x.id, knopf: x.knopf, wirkung: x.wirkung, beste: i === 0 })) }, vorher);
+  return dossierOeffnen({ art: ursache, titel: txt(titel) || (dinge.length === 1 ? txt(dinge[0].name) : `${dinge.length} ${VIELE[ursache] || "Sachen"}`), ort: txt(ort), dinge: mitTagImNamen(mitTagen(roh, dinge)), modus, zurueck, frist, gelesenAm: jetzt.toISOString(), loesungen: k.slice(0, WEGE).map((x, i) => ({ id: x.id, knopf: x.knopf, wirkung: x.wirkung, beste: i === 0 })) }, vorher);
+}
+const TAG_ID = /^(?:ln|schicht|durch|ohnefahrt|sakra|ohne-sakra):(\d{4}-\d\d-\d\d):\d+-([0-6])(?:-\d+)?$/u, WOTAG = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
+const tagAus = (d) => { if (tagVon(d.tag)) return tagVon(d.tag); const m = TAG_ID.exec(d.id); return m ? berlinTagPlus(m[1], Number(m[2])) : ""; };
+/** Dreimal « Testdorf BÜ » untereinander : welcher Tag ? Mehrere Sachen mit demselben Namen nennen ihn ; der Tag steht in ihrer Nummer. */
+export function mitTagImNamen(dinge) {
+  const n = new Map(); for (const d of dinge) n.set(txt(d.name), (n.get(txt(d.name)) || 0) + 1);
+  return dinge.map((d) => { const t = tagAus(d), k = t ? `${t.slice(8)}.${t.slice(5, 7)}.` : ""; return { ...d, ...(t && !d.tag ? { tag: t } : {}), ...(t && txt(d.name) && n.get(txt(d.name)) > 1 && !txt(d.name).includes(k) ? { name: `${txt(d.name)}, ${WOTAG[new Date(`${t}T12:00:00Z`).getUTCDay()]} ${k}` } : {}) }; });
 }
 /** dingRein jette les heures et la fonction ; le dossier les garde. */
 const mitTagen = (roh, dinge) => { const m = new Map(L(roh).filter((d) => typeof d === "object").map((d) => [txt(d.id), d])); return dinge.map((d) => ({ ...(m.get(d.id) || {}), ...d })); };

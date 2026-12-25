@@ -41,25 +41,28 @@ export function planZurueck(dossier, karte) {
 
 /** Le dimanche de cette semaine, à Berlin. */
 export const sonntagVon = (jetzt = Date.now()) => { const h = berlinTag(new Date(jetzt)); return berlinTagPlus(h, 6 - ((new Date(`${h}T12:00:00Z`).getUTCDay() + 6) % 7)); };
-/** Une ligne de la liste commune compte-t-elle pour cette semaine ? Pressée, ou son jour tombe avant dimanche soir ; rien de daté et rien de pressé : non. Ce qu'un autre décide : non. */
-const dieseWoche = (e, bis) => e && e.meins !== false && !e.entscheidet && (tonVon(e) === "rot" || (/^\d{4}-\d\d-\d\d$/.test(s(e.tag)) && s(e.tag) <= bis));
+/** Une ligne de la liste commune compte-t-elle pour cette semaine ? Pressée, ou son jour tombe avant dimanche soir, ou sans jour mais à faire (« 2 Tankanfragen warten ») ; seulement pour information, sans jour : non. Ce qu'un autre décide : non. */
+const dieseWoche = (e, bis) => { if (!e || e.meins === false || e.entscheidet) return false; const ton = tonVon(e), tag = s(e.tag); return ton === "rot" || (/^\d{4}-\d\d-\d\d$/.test(tag) ? tag <= bis : ton === "gelb"); };
 /**
  * Deux lignes de la même sorte ne font qu'UNE étape quand un seul bouton les règle toutes (« Beide erinnern ») ; un bouton qui nomme quelqu'un pour une ligne (« Hanno einsetzen ») garde sa ligne.
  * @param liste    la liste commune (daten/liste.js) ; null : pas là
  * @param loesen   (eintraege) => { ursache, dinge, eigen, erste } | null   (kern/loesen1225.js#loesenVon)
  * @param entscheidungen  la carte « Entscheidungen » de Smart (daten/smartKarten.js) ou null : celles qui sont à cette personne font une étape
- * @returns null (pas lue) | { ganz, sachen, fehlt, laedt, schritte: [{ id, titel, ort, eintrag, eintraege, loesen, karte? }], spaeter: [comme schritte : à cette personne, sans jour ou après dimanche ; pas dans le nombre], helfen: [à un autre, réglable ici] } ; `ganz` : tout est lu, le nombre est vrai
+ * @returns null (pas lue) | { zaehlt, ganz, sachen, fehlt, laedt, spaeter, ohneTag, andere, schritte: [{ id, titel, ort, eintrag, eintraege, loesen, karte? }], danach: [comme schritte : à cette personne, sans jour ou plus tard, réglable ici ; pas dans le nombre], helfen: [à un autre, réglable ici] } ; `ganz` : tout est lu, le nombre est vrai
  */
 export function wocheFertig(liste, { jetzt = Date.now(), loesen, entscheidungen = null, profil = "" } = {}) {
   if (!liste || !Array.isArray(liste.eintraege) || !liste.gelesen) return null; const bis = sonntagVon(jetzt), { schritte, sachen } = schritteAus(liste, (x) => dieseWoche(x, bis), loesen);
-  // à moi, sans jour ou plus tard : « rien à faire » serait faux. La paie n'a pas de ligne dans la liste, seulement son nombre : ses heures font une étape
-  const spaeter = [...stundenSchritt(liste, profil, loesen), ...schritteAus(liste, (x) => x && x.meins !== false && !x.entscheidet && !dieseWoche(x, bis), loesen).schritte];
+  // à moi, sans jour ou plus tard, avec un vrai bouton : « rien à faire » serait faux. La paie n'a pas de ligne dans la liste, seulement son nombre : ses heures font une étape
+  const danach = [...stundenSchritt(liste, profil, loesen), ...schritteAus(liste, (x) => x && x.meins !== false && !x.entscheidet && !dieseWoche(x, bis), loesen).schritte.filter((x) => x.loesen && x.loesen.eigen)];
   // à un autre, et ce profil a pourtant un vrai bouton pour ça (le Lohn rappelle les Tankbelege) : jamais une simple tâche
   const helfen = schritteAus(liste, (x) => x && x.meins === false && !x.entscheidet, loesen).schritte.filter((x) => x.loesen && x.loesen.eigen);
   const E = entscheidungen, eLaedt = !!E && E.stand === "laedt", eFehlt = !!E && E.stand === "ungelesen", pressiert = schritte.filter((x) => tonVon(x.eintrag) === "rot").length;
   if (E && E.meine > 0) schritte.splice(pressiert, 0, { id: "entscheidungen", titel: E.meine === 1 ? "Eine Entscheidung wartet auf dich" : `${E.meine} Entscheidungen warten auf dich`, ort: "", eintrag: null, eintraege: [], loesen: null, karte: E.id });
   const laedt = L(liste.laedt).length > 0 || eLaedt, fehlt = [...L(liste.nichtGelesen).filter((x) => !L(liste.laedt).includes(x)), ...(eFehlt ? ["Entscheidungen"] : [])];
-  return { ganz: !laedt && !fehlt.length && !liste.vorlaeufig, fehlt, laedt, sachen, schritte, spaeter, helfen };
+  const zaehlt = !laedt && !liste.vorlaeufig && liste.ganz !== false;   // la règle de la maison (kern/bestand.js) : plus rien ne charge, le nombre s'écrit, et ce qui manque est nommé ; « fertig » demande en plus que rien ne manque
+  // ce que « fertig » ne compte pas, et que l'écran dit quand même : plus tard, sans jour fixé, chez d'autres
+  const rest = liste.eintraege.filter((e) => e && !dieseWoche(e, bis)), mein = rest.filter((e) => e.meins !== false && !e.entscheidet), spaeter = mein.filter((e) => s(e.tag) > bis).sort((a, b) => s(a.tag).localeCompare(s(b.tag)));
+  return { spaeter: spaeter[0] ? { was: s(spaeter[0].was), tag: s(spaeter[0].tag), zahl: spaeter.length } : null, ohneTag: mein.length - spaeter.length, andere: rest.filter((e) => !mein.includes(e) && tonVon(e) === "rot").length, zaehlt, ganz: zaehlt && !fehlt.length, fehlt, laedt, sachen, schritte, danach, helfen };
 }
 /** Les heures de la paie qui ne suivent pas le plan : le nombre de la liste (`zahlen.lohnStunden`), sans nom ni montant ; seulement chez la Lohnbuchhaltung. */
 function stundenSchritt(liste, profil, loesen) {

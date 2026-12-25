@@ -11,7 +11,11 @@ export const laeuftSetzen = (k, an) => { if (an) LAEUFT.add(k); else LAEUFT.dele
 export const laeuftHier = (k) => LAEUFT.has(k);
 /** « Ja » zu Wily drückt einen Knopf ohne Klick, ein einziges Mal je Stelle, Lösung und `nr` (jedes neue « Ja » hat seine) : true nur beim ersten Fragen. */
 export function einmalDruecken(k, id, nr = "") { const x = `${k}¦${id}¦${nr}`; if (GEDRUECKT.has(x)) return false; GEDRUECKT.add(x); return true; }
-export const erledigtLeer = () => { DA.clear(); GEDRUECKT.clear(); LAEUFT.clear(); };
+/** Was hier noch ein Mensch entscheidet (WoWeiter.jsx) : nach dem ersten Stundensatz liest sich der Monat neu und die Stelle wird neu eingehängt ; die Liste mit « Rückgängig » bleibt stehen, höchstens eine Viertelstunde und bis zum nächsten Druck. */
+const WEITER = new Map(), FRISCH = 9e5;
+export const weiterLegen = (k, x) => { if (x) WEITER.set(k, { x, am: Date.now() }); else WEITER.delete(k); };
+export const weiterLesen = (k) => { const w = WEITER.get(k); return w && Date.now() - w.am < FRISCH ? w.x : null; };
+export const erledigtLeer = () => { WEITER.clear(); DA.clear(); GEDRUECKT.clear(); LAEUFT.clear(); };
 
 // ---------- der Beweis (ZWILLING-SMART-3, 25.12. ; lib/zwilling/loesen/beweis.js) : er gehört zum Druck, nicht zur Zeichnung, und läuft weiter, wenn die Zeile verschwindet ----------
 const LAUF = new Map();

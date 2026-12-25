@@ -12,7 +12,7 @@
 .loes .loes-offen b { font-weight: 600; color: var(--tinte); }
 /* was noch ein Mensch entscheidet (WoWeiter.jsx) : je Person eine Zeile mit ihrem Knopf */
 .loes .loes-je { display: grid; margin: 0; padding: 0; list-style: none; }
-.loes .loes-je > li { display: flex; align-items: center; justify-content: space-between; gap: 4px 12px; min-height: 48px; border-top: 1px solid color-mix(in srgb, var(--tinte) 8%, transparent); }
+.loes .loes-je > li { display: flex; align-items: center; justify-content: space-between; gap: 4px 12px; min-height: 48px; padding-block: 6px; border-top: 1px solid color-mix(in srgb, var(--tinte) 8%, transparent); }
 .loes .loes-je > li > span { min-width: 0; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--tinte); overflow-wrap: anywhere; }
 .loes .loes-je > li > :is(.loes.loes, .loes-ganz) { flex: 0 0 auto; margin: 0; }
 .loes .loes-je > li:has(> .loes-ganz, > .loes > :is(.loes-feld, .loes-w)) { flex-wrap: wrap; padding-block: 12px; }
@@ -57,7 +57,7 @@
 @media screen and (max-width: 640px) { .loes .loes-feld :is(input, select, textarea) { min-height: 44px; font-size: 16px; } }
 /* ein offener Fall : ein Knopf ; die anderen Wege leise daneben */
 .loes[data-einzeln] .loes-wirkung { margin: 0; }
-.loes.loes[data-einzeln] button.loes-weg[data-loesen="mehr"] { padding: 0; border-color: transparent; background: none; color: var(--tx-body); }
+.loes.loes[data-einzeln] button.loes-weg:is([data-loesen="mehr"], [data-dossier="ansehen"]) { padding: 0; border-color: transparent; background: none; color: var(--tx-body); }
 .loes[data-einzeln] .loes-haupt { gap: 4px 12px; }
 /* der Beweis (Beweis.jsx) steht in der Zeile des Ergebnisses ; die Schritte auf Wunsch darunter : voll = gelesen und da, leer = fehlt noch */
 .loes.fertig .loes-gelesen { font-size: 13.5px; line-height: 20px; font-weight: 500; color: var(--tx-muted); }

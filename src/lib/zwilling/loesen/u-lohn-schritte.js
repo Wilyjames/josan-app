@@ -17,8 +17,8 @@ export const LOESUNGEN = Object.freeze([
     knopf: () => "Stundensatz eintragen", wirkung: () => "Der Stundensatz gilt ab dem Ersten dieses Lohn-Monats. Die Schichten sind danach gerechnet.",
     eingabe: [{ id: "person", art: "wahl", wort: "Person ohne Stundensatz", quelle: T.SATZ_WAHL }, { id: "satz", art: "zahl", wort: "Euro je Stunde" }], args: args() },
   // Z2 25.12 (Statistik) : die Person steht schon da, mit dem Ersten des Monats, in dem ihr der Satz zuerst fehlt ; « lohn-satz » oben kennt nur den Lohn-Monat, an dem der Lohn gerade arbeitet
-  { ...LOHN, id: "lohn-satz-person", haupt: true, porte: T.SATZ_JE, passt: (d) => !!satzDing(d), kurz: "Stundensatz",
-    knopf: (n) => (n === 1 ? "Stundensatz eintragen" : `Allen ${n} denselben Stundensatz geben`), wirkung: (n) => `${n === 1 ? "Er gilt" : "Er gilt bei jeder Person"} ab dem Ersten des Monats, in dem er zum ersten Mal fehlt. Ein abgeschlossener Monat ändert sich nicht.`,
+  { ...LOHN, id: "lohn-satz-person", haupt: true, porte: T.SATZ_JE, passt: (d) => !!satzDing(d), kurz: "Stundensatz eintragen",
+    knopf: (n) => (n === 1 ? "Stundensatz eintragen" : `Allen ${n} denselben Stundensatz geben`), wirkung: (n, dinge = []) => { const tage = [...new Set(dinge.map((d) => (satzDing(d) || {}).ab).filter(Boolean))]; return `${n === 1 ? "Er gilt" : "Er gilt bei jeder Person"} ab ${tage.length === 1 ? `dem ${tage[0].split("-").reverse().join(".")}` : "dem Ersten des Monats, in dem er zum ersten Mal fehlt"}. Ein abgeschlossener Monat ändert sich nicht.`; },
     eingabe: { art: "zahl", wort: "Euro je Stunde" }, args: (dinge, { eingabe = "" } = {}) => ({ dinge: ids(dinge), satz: eingabe, namen: Object.fromEntries(dinge.map((d) => [d.id, d.name || ""])) }) },
   { ...LOHN, id: "lohn-auffaellig", porte: T.AUFFAELLIG, passt: bei("pruefung", /Auffälligkeit/u), kurz: "Ansehen",
     knopf: () => "Schwere Auffälligkeiten ansehen", wirkung: () => "Nennt jede mit ihrem Grund und führt zu der Stelle, an der du sie klärst.", args: args() },
