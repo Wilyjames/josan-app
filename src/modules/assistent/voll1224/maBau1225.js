@@ -29,6 +29,7 @@ export function plausch(t) {
 }
 /** t : ohne Satzzeichen am Ende ; voll : der ganze Satz, mit « Aufsicht: … ». → null · { satz } · { kopf, frage, chips } */
 export function bauSatz(t, voll = t) {
+  t = t.replace(/(^|\s)is(?=\s)/giu, "$1ist");
   const hat = (x) => R(x).test(t), satz = (x) => ({ satz: x }), tag = wann(t); let m;
   if ((m = R("^(?:schreib|sag|gib|melde?)\\w*\\s+(?:bitte\\s+)?(?:der|die|meiner)\\s+(?:sicherungs)?aufsicht(?:\\s+bescheid)?\\s*[:,]?\\s*(?:dass\\s+)?(.{3,})$").exec(voll)) && !hat("\\b(?:verletzt|unfall|112|blut\\w*)\\b")) return { kopf: "Der Aufsicht selbst kann ich nicht schreiben. Sag es ihr bitte vor Ort.", frage: "Soll ich es zusätzlich der Einsatzleitung schreiben?", chips: [chip("Ja, der Einsatzleitung", `Schreib der Disposition: ${gross(m[1])}`)] };
   if (/:\s/u.test(voll)) return null;
@@ -98,5 +99,47 @@ export function bauSatz(t, voll = t) {
   if (hat("\\bzimmer\\s+(?:tauschen|wechseln)\\b")) return haus();
   if (hat("\\b(?:hotel|pension|vermieter)\\b.*\\b(?:keine\\s+reservierung|nichts\\s+(?:gebucht|reserviert)|weiß\\s+von\\s+nichts)\\b")) return buero();
   if (hat("^(?:ab\\s+|bis\\s+)?wann\\b.*\\b(?:check\\s?-?in|check\\s?-?out|einziehen|ausziehen|raus\\s+aus\\s+(?:dem|der)\\s+(?:zimmer|wohnung|hotel))\\b")) return satz("Wie lange habe ich die Unterkunft?");
+  //  unterwegs, Verspätung
+  if ((m = R("^(?:ich\\s+)?brauch\\w*\\s+(?:noch\\s+)?(\\d{1,3}|zehn|zwanzig|dreißig|eine?|eine\\s+halbe)\\s*(minuten|min|stunden?)$").exec(t))) return satz(`Ich komme ${m[1]} ${/^st/iu.test(m[2]) ? m[2] : "Minuten"} später`);
+  if (hat("^(?:mein\\s+|der\\s+|die\\s+|unser\\s+)?(?:zug|bahn|s-bahn|bus|flug)\\s+(?:fällt\\s+aus|ist\\s+ausgefallen|kommt\\s+nicht|steht)$")) return buero(`Ich komme später, ${t.replace(/^(?=bahn|s-bahn)/iu, "die ").replace(/^(?=zug|bus)/iu, "der ")}`);
+  if (hat("^(?:ich\\s+)?fahr\\w*\\s+(?:jetzt|gleich|gerade)\\s*(?:los|ab)?$")) return satz("Ich bin losgefahren");
+  if (hat("^(?:hömma|hör\\s+mal|ey|du|sag\\s+mal|sorry|wily)[\\s,]+ich\\s+komme?\\s+(?:was\\s+|etwas\\s+|bisschen\\s+)?später$") || hat("^(?:ich\\s+)?komme?\\s+zu\\s+spät$")) return satz("Ich komme später");
+  if (hat("\\b(?:fahrkarte|bahnticket|zugticket|deutschlandticket|das\\s+ticket)\\b")) return anliegen();
+  //  Kontakt
+  if ((m = R("^ruf\\w*\\s+(?:den\\s+|die\\s+|mal\\s+)*(\\p{L}{3,}(?:\\s+\\p{L}{3,})?)\\s+an$").exec(t)) && !R("^(?:mich|uns|chef|büro|bitte|dispo\\w*|einsatzleit\\w*|verwaltung|teamleiter|krankenwagen|notarzt|polizei|112|jemand|disponent\\w*)$").test(m[1])) return { kopf: "Anrufen musst du selbst.", frage: `Soll ich ${gross(m[1])} schreiben?`, chips: [chip("Ja, schreiben", `Schreib ${gross(m[1])}: Ruf mich bitte an`)] };
+  if (hat("^schreib\\w*\\s+(?:in[s\\s]\\s*|an\\s+(?:das\\s+)?|im\\s+)(?:das\\s+)?team\\b") && (m = R("\\bteam[\\s,:]+(?:dass\\s+)?(.{4,})$").exec(t))) return satz(`Schreib dem Team: ${gross(m[1])}`);
+  if (hat("^wer\\s+hat\\s+(?:mich|uns)\\s+(?:da\\s+)?eingeteilt$") || hat("^wer\\s+ist\\s+(?:mein|unser)\\s+(?:disponent|disponentin|einsatzleiter\\w*)$")) return satz("Wen kann ich anrufen?");
+  if (hat("^wo\\s+ist\\s+(?:das|dit|es)\\s+(?:hier|denn|genau)(?:\\s+(?:hier|denn|genau))*$") || hat("^wo\\s+genau\\s+ist\\s+(?:das|es)$")) return satz("Wie ist die Adresse der Baustelle?");
+  //  Plan und Stunden
+  if (hat("^hast\\s+du\\s+(?:mal\\s+)?mein\\w*\\s+(?:plan|schicht\\w*)$")) return satz("Welche Schichten habe ich diese Woche?");
+  if (hat("^hast\\s+du\\s+(?:mal\\s+)?mein\\w*\\s+stunden$")) return satz("Wie viele Stunden habe ich diesen Monat?");
+  if (hat("^muss\\s+ich\\b.*\\bfrüher\\s+(?:da\\s+sein|kommen|anfangen|los)$")) return satz(`Wann fange ich ${tag || "heute"} an?`);
+  if (hat("^hab\\w*\\s+ich\\s+(?:genug|zu\\s+wenig)\\s+(?:ruhe\\w*|pause\\s+zwischen\\b.*)$")) return { kopf: "Ob deine Ruhezeit reicht, steht nicht in deiner App.", frage: "Soll ich die Einsatzleitung fragen?", chips: [chip("Ja, fragen", "Schreib der Disposition: Habe ich genug Ruhezeit zwischen meinen Schichten?")] };
+  if (hat("^hab\\w*\\s+ich\\s+(?:zu\\s+viel|zu\\s+lange)\\s+(?:gearbeitet|geschafft)$")) return satz("Wie viele Überstunden habe ich?");
+  if ((m = R("^(gestern|vorgestern|(?:mon|diens|donners|frei|sams|sonn)tag|mittwoch)\\s+fehlt(?:\\s+(?:noch|mir|bei\\s+mir))?$").exec(t))) return satz(`${gross(m[1])} fehlt in meinen Stunden`);
+  if (hat("^(?:ich\\s+)?hab\\w*\\s+(?:eine\\s+|die\\s+)?falsche\\s+(?:zeit|stunden|uhrzeit)\\s+eingetragen$") || hat("^kann\\s+ich\\s+(?:die\\s+|meine\\s+)?(?:stunden|zeiten)\\s+(?:noch\\s+)?(?:ändern|korrigieren)$")) return satz("Zeit falsch eingetragen");
+  if (hat("^(?:komme|darf|kann)\\s+ich\\s+(?:heute\\s+)?(?:noch\\s+|früher\\s+)?(?:nach\\s+hause|heim)$")) return satz("Wie lange muss ich heute arbeiten?");
+  if ((m = R("^(?:sag|gib|melde?|schreib)\\w*\\s+(?:dem|der|am|den)\\s+(?:chef|büro|dispo\\w*|einsatzleit\\w*|teamleiter)\\s+(?:bescheid\\s+)?(?:dass\\s+)?(ich\\s+(?:bin|komme?)\\s+(?:gleich|bald|in|um|erst|später|noch)\\b.*)$").exec(t))) return buero(m[1]);
+  //  « urlaub vom 4. bis 8. januar » : der Monat gilt für beide Tage
+  if ((m = R("\\b(\\d{1,2})\\.?\\s*(?:bis|-)\\s*(?:zum\\s+)?(\\d{1,2})\\.?\\s+(januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember)\\b").exec(t)) && hat("\\burlaub\\b|\\bfrei\\b") && !frageWortAm(t)) { const n = "januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember".split("|").indexOf(m[3].toLowerCase()) + 1; return satz(`Ich möchte Urlaub vom ${m[1]}.${n}. bis ${m[2]}.${n}.`); }
+  if (hat("^(?:ich\\s+)?(?:bin|kann)\\s+von\\s+\\p{L}+\\s+bis\\s+\\p{L}+\\s+nicht(?:\\s+(?:da|arbeiten|kommen))?$")) return buero(/^ich\b/iu.test(t) ? t : `Ich ${t}`);
+  if (hat("^" + TAG + "\\s+(?:kann\\s+ich\\s+|komme?\\s+ich\\s+)?(?:erst\\s+ab|nur\\s+bis|nur\\s+ab|erst\\s+um)\\s+\\d{1,2}\\b")) return buero(hat("\\bich\\b") ? t : `Ich kann ${t}`);
+  if ((m = R("^(kann\\s+ich\\b.*\\b(?:früher|später|eher)\\s+anfangen)\\s+zu\\s+arbeiten$").exec(t))) return satz(`${gross(m[1])}?`);
+  if (hat("^(?:am\\s+|an\\s+)?(?:brückentag|silvester|neujahr|heiligabend|weihnachten|ostern|pfingsten|karneval|fasching)\\s+frei(?:\\s+(?:haben|bitte))?$")) return anliegen(`Ich möchte ${/^(?:am|an)\s/iu.test(t) ? "" : /^brücken/iu.test(t) ? "am " : "an "}${t.replace(/\s+(?:haben|bitte)$/iu, "")} haben`);
+  //  Kommen, Gehen, Pause
+  if (hat("^(?:ich\\s+)?(?:einstempeln|check\\s*-?\\s*in|einchecken|stempel\\s+(?:mich\\s+)?ein|melde?\\s+mich\\s+(?:jetzt\\s+)?an)$")) return satz("Ich bin vor Ort");
+  if (hat("^(?:ich\\s+)?(?:ausstempeln|check\\s*-?\\s*out|auschecken|stempel\\s+(?:mich\\s+)?aus|melde?\\s+mich\\s+(?:jetzt\\s+)?ab)$")) return satz("Feierabend melden");
+  if (hat("\\bvergessen\\b") && hat("\\b(?:abzumelden|auszuchecken|auszustempeln|anzumelden|einzustempeln|einzuchecken|mich\\s+einzutragen)\\b")) return tag && !/morgen/u.test(tag) ? satz(`Melde meine Ist-Zeiten ${tag}`) : { kopf: "Verstanden. Dann trag deine Zeit nach.", frage: "Für welchen Tag?", chips: [chip("Für heute", "Melde meine Ist-Zeiten für heute"), chip("Für gestern", "Melde meine Ist-Zeiten für gestern")] };
+  if (hat("^(?:die\\s+)?pause\\s+(?:ist\\s+)?(?:fertig|vorbei|zu\\s+ende|rum)$")) return { kopf: "Verstanden. Die Pause musst du mir nicht melden.", frage: null, chips: [] };
+  //  Freigabe des Gleises : das sagt nie die App
+  if (hat("^(?:ist\\s+)?(?:das\\s+)?gleis\\s+(?:schon\\s+|jetzt\\s+)?frei$") || hat("^(?:dürfen|können|darf|kann)\\s+(?:wir|ich)\\s+(?:schon\\s+|jetzt\\s+)*(?:ins\\s+gleis|anfangen|aufs\\s+gleis|loslegen|an\\s+die\\s+schienen)$") || hat("^(?:ist|steht)\\s+(?:die\\s+)?(?:sperrung|sperrpause)\\s+(?:schon\\s+|jetzt\\s+)?(?:da|drin|frei)?$")) return { kopf: "Das sagt dir nur die Sicherungsaufsicht vor Ort. Geh erst ins Gleis, wenn sie es freigibt.", frage: null, chips: [] };
+  if (hat("^wann\\b.*\\b(?:sperrpause|sperrung)\\b")) return { kopf: "Die Zeiten der Sperrung stehen nicht in deiner App.", frage: "Soll ich im Büro fragen?", chips: [chip("Ja, fragen", `Schreib der Disposition: ${gross(t)}?`)] };
+  if (hat("^was\\s+ist\\s+(?:heute\\s+)?meine\\s+(?:aufgabe|funktion|arbeit)(?:\\s+heute)?$")) return satz("Welche Funktion habe ich heute?");
+  if (hat("^wer\\s+(?:passt\\s+auf\\s+(?:mich|uns)\\s+auf|sichert\\s+(?:mich|uns))$") || hat("^wer\\s+ist\\s+(?:mein|unser|der)\\s+(?:sakra|sipo|sicherungsaufsicht)(?:\\s+heute)?$")) return satz("Mit wem arbeite ich heute?");
+  if (hat("^wie\\s+komme?\\s+ich\\s+(?:da|dort|dahin|dorthin|zur\\s+baustelle|zum\\s+treffpunkt)(?:\\s+hin)?$")) return satz("Wie ist die Adresse der Baustelle?");
+  if (hat("^(?:wo|wann)\\b.*\\blager\\b(?:\\s+(?:offen|auf|geöffnet))?$")) return { kopf: "Adresse und Zeiten vom Lager stehen nicht in deiner App.", frage: "Soll ich im Büro fragen?", chips: [chip("Ja, fragen", `Schreib der Disposition: ${gross(t)}?`)] };
+  if (hat("\\bkreuz\\b.*\\bweh\\b") || hat("\\bkreuzschmerzen\\b|\\brückenschmerzen\\b")) return satz(`Ich bin ${tag || "heute"} krank`);
+  //  Geld und Papiere, ein Wort
+  if ((m = R("^(?:(?:wann|wo|wie\\s+viel|was)\\s+(?:kommt|ist|gibt\\s+es)\\s+(?:mein\\w*\\s+|das\\s+)?|(?:krieg\\w*|bekomm\\w*)\\s+ich\\s+(?:auch\\s+)?|brauch\\w*\\s+|mein\\w*\\s+)?(urlaubsgeld|weihnachtsgeld|bonus|prämie|kindergeld|brutto\\s+netto|sozialversicherungsnummer|sv-?nummer|arbeitszeugnis|zeugnis|lohnsteuerbescheinigung|verdienstbescheinigung)$").exec(t))) return anliegen(`Ich habe eine Frage: ${gross(m[1])}`);
   return null;
 }
