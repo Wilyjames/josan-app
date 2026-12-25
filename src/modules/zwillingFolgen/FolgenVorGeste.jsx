@@ -23,7 +23,7 @@ import { ereignisseAus, gesteSchluessel } from "./ereignis.js";
 import { folgenSicht } from "./sicht.js";
 import { mitAusfall, nachGeste, gesteStelle, alleAbgelehnt, ersetzteEinsaetze, antragGenehmigt, ohneAbwesenheitSchritt, aufgabeAus, anEinsatzleitung, fristNoetig } from "./kette.js";
 
-const CSS = `.zfg{flex:1 1 100%;width:100%;box-sizing:border-box;margin:8px 0;padding:10px 16px;border:1px solid var(--linie-weich);border-radius:14px;background:var(--flaeche);color:var(--tinte);min-width:0;text-align:left}
+const CSS = `.zfg{flex:1 1 100%;grid-column:1 / -1;width:100%;box-sizing:border-box;margin:8px 0;padding:10px 16px;border:1px solid var(--linie-weich);border-radius:14px;background:var(--flaeche);color:var(--tinte);min-width:0;text-align:left}
 .zfg[data-art=ruhig],.zfg[data-art=rechnet]{display:flex;align-items:center;gap:8px;font-size:var(--fs-sm);color:var(--tx-body)}
 .zfg[data-art=ruhig]{align-items:flex-start}
 .zfg[data-art=ruhig] svg{flex:none;margin-top:1.5px;color:var(--akzent-tx)}
@@ -83,7 +83,7 @@ export function rechteJetzt(profil = profilJetzt()) {
 }
 
 /** Ce qui se voit, sans état. `sicht` : sicht.js#folgenSicht ; `plan` : les pas de la solution (besterPlan/sicht.js) ou null ; `mehr` : l'aperçu d'hier. */
-export function FolgenZeile({ sicht, plan = null, geste = "", fall = "", auf = false, onAuf, onNehmen = null, onStadt = null, mehr = null, nehmenText = "Übernehmen", hinweis = "", onZurueck = null, onWeiter = null, weiter = "", frist = null, zwei = null }) {
+export function FolgenZeile({ sicht, plan = null, geste = "", fall = "", auf = false, onAuf, onNehmen = null, onStadt = null, mehr = null, nehmenText = "Übernehmen", hinweis = "", onZurueck = null, onWeiter = null, weiter = "", frist = null, zwei = null, leise = false }) {
   if (!sicht) return null;
   if (sicht.art === "rechnet") return (<>
     <style>{CSS}</style>
@@ -94,7 +94,7 @@ export function FolgenZeile({ sicht, plan = null, geste = "", fall = "", auf = f
     <style>{CSS}</style>
     <div className="zfg no-print" data-anker="zwilling.folgen" data-art="ruhig" data-geste={geste} data-ton={sicht.ton || undefined} role="status">
       <LinienIcon name={sicht.ton === "nein" ? "alert" : "check"} size={18} /><span>{tt(sicht.satz)}</span>
-      {onNehmen ? <div className="zfg-tun"><button type="button" className="btn-prim" data-lang="" data-geste="folgen-uebernehmen" onClick={onNehmen}>{tt(nehmenText)}</button>{hinweis ? <p className="zfg-hinweis" role="alert">{tt(hinweis)}</p> : null}</div> : null}
+      {onNehmen ? <div className="zfg-tun"><button type="button" className={leise ? "btn-ghost" : "btn-prim"} data-lang="" data-geste="folgen-uebernehmen" onClick={onNehmen}>{tt(nehmenText)}</button>{hinweis ? <p className="zfg-hinweis" role="alert">{tt(hinweis)}</p> : null}</div> : null}
     </div>
     {mehr ? <div className="zfg-mehr">{mehr}</div> : null}
   </>);
@@ -104,7 +104,7 @@ export function FolgenZeile({ sicht, plan = null, geste = "", fall = "", auf = f
     {hinweis ? <p className="zfg-hinweis" role="alert">{tt(hinweis)}</p> : null}
     {!onNehmen && onWeiter && weiter === "frist" && frist ? <label className="zfg-frist" data-anker="zwilling.folgen.frist">{tt("Bis wann?")} <DatumFeld className="inp w-datum" value={frist.wert} onChange={(e) => frist.onWert(e.target.value)} /></label> : null}
     {!onNehmen && onWeiter && sicht.loesung.da ? <button type="button" className="btn-prim" data-geste="folgen-weitergeben" disabled={weiter !== "" && weiter !== "frist"} title={weiter === "gegeben" ? tt("Liegt schon bei der Einsatzleitung.") : weiter !== "" && weiter !== "frist" ? tt("Wird gerade weitergegeben.") : undefined} onClick={onWeiter}>{tt(weiter === "gegeben" ? "Bei der Einsatzleitung" : weiter === "frist" ? "An Einsatzleitung geben" : "An die Einsatzleitung geben")}</button> : null}
-    <button type="button" className="btn-ghost" aria-expanded={auf} data-geste="folgen-ansehen" onClick={onAuf}>{auf ? tt("Schließen") : tt("Ansehen")}</button>
+    {onAuf ? <button type="button" className="btn-ghost" aria-expanded={auf} data-geste="folgen-ansehen" onClick={onAuf}>{auf ? tt("Schließen") : tt("Ansehen")}</button> : null}
     {onStadt ? <button type="button" className="btn-ghost" data-geste="folgen-stadt" onClick={onStadt}>{tt("Im Zwilling öffnen")}</button> : null}
     {onZurueck ? <button type="button" className="btn-ghost" data-geste="folgen-zurueck" onClick={onZurueck}>{tt("Rückgängig")}</button> : null}
   </div>;

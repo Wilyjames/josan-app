@@ -332,6 +332,7 @@ export const AKTION_LABEL = {
   bericht_geloescht: "Bericht gelöscht",
   bestaetigt: "Bestätigt",
   bestaetigung_erinnert: "An die Bestätigung erinnert",
+  bestaetigung_erinnert_zurueck: "Erinnerung an die Bestätigung zurückgezogen",
   bestaetigung_zurueckgenommen: "Bestätigung zurückgenommen",
   bestaetigungen_verschoben: "Bestätigungen verschoben", bestaetigungen_umbenannt: "Bestätigungen auf den neuen Namen umgehängt", zeitbefunde_umbenannt: "Zeitbefunde auf den neuen Namen umgehängt", lohn_sonderfaelle_umbenannt: "Lohn-Sonderfälle auf den neuen Namen umgehängt", lohn_freigaben_umbenannt: "Lohnfreigaben auf den neuen Namen umgehängt", // 03.09 (R08, Kasten dupliziert) ; bestaetigungen_umbenannt : 27.10.2026 (Smoke R3, Umbenennung in den Stammdaten) ; R3.3 (27.10.2026) : zeitbefunde/lohn_sonderfaelle/lohn_freigaben (client et mitarbeiter_umbenennen)
   bewegung_geloescht: "Bewegung gelöscht",

@@ -4,7 +4,7 @@
 // ============================================================
 import { personenZahl, viele } from "./vertrag.js";
 export const PLAN_LOESEN = Object.freeze({ ERINNERN: "planZusageErinnern", BESTAETIGEN: "planZusageBestaetigen", ERSATZ: "planZusageErsatz", ERSATZ_LISTE: "planZusageErsatzListe", SENDEN: "planSchichtenSenden",
-  ZEIT: "planUhrzeit", SAKRA: "planSakra", SAKRA_LISTE: "planSakraListe", ZURUECK: "planLoesenZurueck", BESTAETIGT_ZURUECK: "planZusageZurueck" });
+  ZEIT: "planUhrzeit", SAKRA: "planSakra", SAKRA_LISTE: "planSakraListe", ZURUECK: "planLoesenZurueck", BESTAETIGT_ZURUECK: "planZusageZurueck", ERINNERT_ZURUECK: "planErinnertZurueck" });
 
 const L = (l) => (Array.isArray(l) ? l.filter(Boolean) : []), txt = (v) => String(v == null ? "" : v).trim(), kennung = (d) => txt(d && typeof d === "object" ? d.id : d);
 const ids = (dinge) => [...new Set(L(dinge).map(kennung).filter(Boolean))];

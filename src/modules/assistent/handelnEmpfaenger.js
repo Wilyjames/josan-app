@@ -116,9 +116,9 @@ export function teamAmTag(welt, ort, iso) {
 async function unbestaetigtLesen(week, jetzt) {
   const [{ bestaetigungRepository, rueckRepository }, { wochenStatus }, { unbestaetigteZeilen }] = await Promise.all([
     import("../bestaetigung/repository.js"), import("../bestaetigung/logic.js"), import("../bestaetigung/rueck.js")]);
-  const [d, u] = await Promise.all([bestaetigungRepository.list(week.tag), rueckRepository.uebersicht(week.tag)]);
+  const { abwesenheitsLeser } = await import("../einsatzsteuerung/planSenden.js"), [d, u, weg] = await Promise.all([bestaetigungRepository.list(week.tag), rueckRepository.uebersicht(week.tag), abwesenheitsLeser({ monday: week.monday }).catch(() => null)]);   // 25.12. : wer abwesend ist, wird nicht erinnert, wie im Schirm « Unbestätigt »
   const heute = berlinTag(jetzt); const kommt = (e) => isoDay(dayDate(week.monday, e.tag)) >= heute;
-  return unbestaetigteZeilen(week, wochenStatus(week, d.conf, d.conf2), { erinnerungen: u.erinnerungen })
+  return unbestaetigteZeilen(week, wochenStatus(week, d.conf, d.conf2), { erinnerungen: u.erinnerungen, nichtAntreten: weg })
     .map((z) => ({ name: z.name, maId: txt(z.maId) || txt((z.offen[0] || z.geaendert[0] || z.pendeln[0] || {}).maId), offen: [...z.offen, ...z.pendeln, ...z.geaendert].filter(kommt).length, erinnert: z.erinnerungen.length }))
     .filter((z) => z.offen > 0);
 }
