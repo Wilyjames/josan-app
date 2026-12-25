@@ -30,6 +30,8 @@ Chaque « FAUX avant » a été rejoué sur l'ancien code : rouge ; sur le nouve
 | Erfahrung | réponses comptées dans la base | 1.513, dont 2 Absagen | pareil | juste | 84 / 311 ms | |
 
 Les cinq autres, temps seulement (1440 / 390) : Vom Ziel zum Plan 93 / 388, Machbarkeit 72 / 260, Auswirkungen 117 / 408, Planempfehlung 76 / 368, Fristenvorschau 77 / 308 ms. Limites : 200 et 500.
+**À lire avec prudence** : c'est le temps jusqu'à la première image, une fois la ville chargée ; la page peut encore y dire « wird gerechnet ». Le temps jusqu'au résultat, au premier clic, n'est pas dans ce tableau. JUMEAU-3 l'a mesuré pour l'Absicherung : 2,26 s avant, 0,95 s maintenant au bureau, 0,63 s au téléphone. Le but (0,2 et 0,5) n'est donc pas atteint pour l'Absicherung.
+Les cas de SMART-3 rejoués sur le code de JUMEAU-3 (3212f796fe6) : 1 456 verts, 0 rouge (essais, pas l'écran).
 La page réparée a été jouée dans une construction d'essai : la page en ligne doit être bâtie à neuf avec `b9-sim.js`.
 
 **Pas fait** : le nombre « Entscheidungen gespeichert » n'est vérifié que dans la page, pas compté dans la base ; tous les cas nommés un par un dans l'app montée (seulement ceux du tableau ci-dessus) ; un vrai téléphone (CPU ×4 imité) ; « Mehrkosten » ne retire pas le trajet que la personne aurait fait ailleurs ce jour-là (aucune règle n'existe).
