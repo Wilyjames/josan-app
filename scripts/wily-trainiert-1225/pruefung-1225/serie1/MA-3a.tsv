@@ -1,0 +1,135 @@
+ma_abteilung	kurz	Nachricht an den Fuhrpark	text=Nachricht
+ma_abteilung	rede	Du, schick mal was an die Buchhaltung, da fehlen mir die Zulagen vom November	text=Zulagen vom November fehlen
+ma_abteilung	mundart	Sach dene Jecke vom Lohnbüro, do fählt de Spesen	text=Spesen fehlen
+ma_abteilung	ohnewort	Ich will, dass sich jemand bei Personal drum kümmert, dass mein Resturlaub falsch ausgerechnet ist	text=Resturlaub falsch berechnet
+ma_abteilung	wenigdeutsch	Chef Lohn schreiben: Geld November nicht richtig	text=Geld November nicht richtig
+ma_abteilung	zwei	Frag beim Personal nach der Arbeitsbescheinigung und auch, bis wann mein Vertrag läuft	text=Arbeitsbescheinigung; bis wann läuft der Vertrag
+ma_schein_da	kurz	Krankenschein angekommen bei euch?	-
+ma_schein_da	kurz	Habt ihr mein Attest?	-
+ma_schein_da	rede	Du sag mal, der Krankenschein, den ich geschickt hab, ist der jetzt bei euch gelandet?	-
+ma_schein_da	tipp	ist mein kranknschein angekomen	-
+ma_schein_da	tipp	krankschreibung da? hab sie gestern geschikt	wann=23.12.2026
+ma_schein_da	ohnewort	Ich hab vorhin das Foto vom Arztzettel hochgeladen, ist das bei euch gelandet?	-
+ma_schein_da	wenigdeutsch	Papier von Arzt, ihr haben?	-
+ma_schein_da	zwei	Schau bitte, ob das Attest angekommen ist, und ob es schon eingetragen wurde	-
+ma_schein_da	fehlt	Ist der Schein angekommen, den von neulich?	fragt=wann
+ma_schein	rede	Du, ich hab das Attest hier in der Hand, wie krieg ich das zu euch, mach mal auf	-
+ma_schein	rede	Pass auf, ich lad dir meine AU hoch, die geht bis Mittwoch	wann=30.12.2026
+ma_schein	zwei	Ich will den Krankenschein schicken und sag der Disposition, dass es bis Montag dauert	wann=28.12.2026
+ma_panne	kurz	Bus 5 springt nicht an	wagen=Bus 5; text=springt nicht an
+ma_panne	rede	Ich hab mit dem Kleinwagen 7 beim Rangieren den Poller erwischt, hinten ist ne Delle	wagen=Kleinwagen 7; text=Delle hinten durch Poller
+ma_panne	ohnewort	Beim XX-UE 102 ist die Batterie leer, der gibt keinen Mucks mehr	wagen=Kombi 3; text=Batterie leer
+ma_panne	ohnewort	Unser Transporter verliert Öl, unterm Motor ist eine Pfütze	text=verliert Öl
+ma_panne	wenigdeutsch	Bus Reifen keine Luft	text=Reifen ohne Luft
+ma_unfall	kurz	Unfall, Hand gequetscht	text=Hand gequetscht
+ma_unfall	kurz	Bin gestürzt, Knie blutet	text=gestürzt, Knie blutet
+ma_unfall	rede	Du, ich bin eben am Gleis umgeknickt und der Knöchel wird dick	wann=24.12.2026; text=umgeknickt, Knöchel geschwollen
+ma_unfall	wenigdeutsch	Arbeit Auge Dreck rein, sehr weh	text=Fremdkörper im Auge
+ma_unfall	zwei	Melde, dass ich mich an der Hand verletzt hab, und sag dem Teamleiter Bescheid	text=Hand verletzt
+ma_unfall	fehlt	Mir ist was passiert beim Arbeiten	fragt=text
+ma_daten	rede	Also ich hab jetzt ein neues Konto, die alte Bankverbindung stimmt nimmer	text=neue Bankverbindung
+ma_daten	ohnewort	Seit der Hochzeit heiße ich anders, das soll bei euch auch so stehen	text=Name nach Hochzeit geändert
+ma_daten	ohnewort	Mein altes Telefon ist weg, erreichen könnt ihr mich nur noch unter 0000 998877	text=Telefonnummer 0000 998877
+ma_antrag_weg	mundart	Den Urlaub im Februar kannst wieder streicha	text=Urlaub im Februar
+ma_antrag_weg	tipp	urlaub stonieren bitte	text=Urlaub
+ma_antrag_weg	ohnewort	Ich fahr doch nicht weg, die beantragten freien Tage könnt ihr vergessen	text=Urlaub
+ma_zeit_falsch	rede	Ich guck grad meine Zeiten an, letzten Freitag steht Ende um zwei, das war aber vier	wann=18.12.2026; text=Ende 16:00 statt 14:00
+ma_zeit_falsch	ohnewort	Mir wurde für den 16. eine Stunde unterschlagen	wann=16.12.2026; menge=1
+ma_zeit_falsch	wenigdeutsch	Gestern 9 Stunde, da steht 7, falsch	wann=23.12.2026; menge=9
+ma_tag_fehlt	kurz	Samstag nicht eingetragen	wann=19.12.2026
+ma_tag_fehlt	rede	Ähm, den Mittwoch habt ihr vergessen aufzuschreiben	wann=23.12.2026
+ma_tag_fehlt	ohnewort	Am 14. hab ich in Beispielhausen gearbeitet, aber da ist bei mir nur eine leere Zeile	wann=14.12.2026; ort=Beispielhausen Bf
+ma_tag_fehlt	ohnewort	Ich bin Heiligabend früh eingesprungen und das muss noch in meine Abrechnung rein	wann=24.12.2026
+ma_tag_fehlt	zwei	Den Dienstag nachmelden, und beim Mittwoch stimmt die Uhrzeit auch nicht	wann=22.12.2026
+ma_tag_fehlt	fehlt	In meinen Stunden fehlt ein Tag	fragt=wann
+ma_unterkunft	tipp	wohnug modell türe schliest nicht	haus=Wohnung Modell; text=Tür schließt nicht
+ma_unterkunft	ohnewort	Wo wir übernachten, sind die Bettlaken seit zwei Wochen nicht gewechselt	text=Bettwäsche nicht gewechselt
+ma_aushang	kurz	Neuen Aushang abhaken	-
+ma_aushang	rede	Du, den Aushang wegen den Feiertagen hab ich gelesen, kannst abhaken	text=Feiertage
+ma_aushang	rede	Jaja, der Aushang, ich weiß Bescheid, trag mich als gelesen ein	-
+ma_aushang	mundart	Dä Ushang han ich jelese, mach ne Haken dran	-
+ma_aushang	tipp	hab den aushng gelesen	-
+ma_aushang	tipp	aushang bestätgen bitte	-
+ma_psa	kurz	Schutzausrüstung ist komplett	-
+ma_psa	kurz	Meine Ausrüstung passt	-
+ma_psa	rede	Du, die PSA ist da, alles dabei, kannst du eintragen	-
+ma_psa	tipp	psa bestätign	-
+ma_psa	tipp	meine psa is volständig	-
+ma_psa	tipp	hab helm handschu und weste bekomen	text=Helm, Handschuhe, Weste
+ma_psa	fehlt	Quittiere die Schutzausrüstung, aber nur das, was da war	fragt=text
+ma_aufgabe	rede	Du, das, was ihr mir aufgegeben habt, ist fertig	-
+ma_aufgabe	tipp	erledigt meldn	-
+ma_tausch_nein	rede	Ich lass meine Schicht, wie sie ist, lehn die Anfrage von Elif ab	wer2=Elif Übungsberg
+ma_tausch_nein	ohnewort	Alba soll ihre Spätschicht behalten, ich geb meine nicht dafür her	wer2=Alba Testmann
+ma_tausch_nein	ohnewort	Ich will meinen Freitag nicht gegen den Samstag eintauschen, den Cleo mir anbietet	wer2=Cleo Musterfeld
+ma_tausch_nein	wenigdeutsch	Wechseln Schicht mit Linus ich nicht wollen	wer2=Linus Tannreich
+ma_tausch_nein	wenigdeutsch	Tausch nein, ich meine Tag behalten	-
+ma_tausch_nein	zwei	Ich tausche nicht, und trag für den Tag auch ein, dass ich später komme	-
+ma_tausch_ja	ohnewort	Was Alba vorgeschlagen hat mit dem Wechsel der Dienste, da sag ich zu	wer2=Alba Testmann
+ma_tausch_ja	ohnewort	Von mir aus kann Bruno meine Frühschicht haben und ich mach dafür seine Nacht, er hat ja gefragt	wer2=Bruno Probst-Probe
+ma_tausch_ja	wenigdeutsch	Schicht wechseln okay für mich	-
+ma_tausch_ja	fehlt	Nimm die eine Tauschanfrage an	fragt=wer
+ma_fahrt_problem	rede	Du, ich steh hier seit zwanzig Minuten und der Sverre kreuzt nicht auf	wer2=Sverre Morgental; wann=24.12.2026
+ma_fahrt_problem	tipp	das auto zum mitfahrn is weg	-
+ma_fahrt_problem	ohnewort	Ich hänge am Treffpunkt fest, weil Dario verschlafen hat und mich nicht einsammelt	wer2=Dario Beispiel; text=Dario hat verschlafen
+ma_fahrt_problem	wenigdeutsch	Auto nicht kommen, ich warten	-
+ma_fahrt_nein	kurz	Braucht mich nicht abholen	-
+ma_fahrt_nein	kurz	Sitzplatz wieder freigeben	-
+ma_fahrt_nein	rede	Du, sag dem Fahrer, ich komm selber hin, die brauchen nicht auf mich warten	-
+ma_fahrt_nein	mundart	Am Montog foahr i ned mit eich	wann=28.12.2026
+ma_fahrt_nein	ohnewort	Für die Tour am 29. könnt ihr meinen Platz jemand anderem geben	wann=29.12.2026
+ma_fahrt_ja	kurz	Platz im Bus, ja	-
+ma_fahrt_ja	rede	Also die Mitfahrt am Dienstag, die nehm ich	wann=29.12.2026
+ma_fahrt_ja	rede	Ja, der Elif kann mich einsammeln, ich steh bereit	wer2=Elif Übungsberg
+ma_fahrt_ja	mundart	Am Montog foahr i mit, sog eahm des	wann=28.12.2026
+ma_unsicher	mundart	Ob i am Samschtig ka, woiß i no net	wann=26.12.2026
+ma_unsicher	tipp	weis noch nich ob ich am 29 kann	wann=29.12.2026
+ma_unsicher	ohnewort	Mein Arzttermin für den 30. steht noch nicht fest, deshalb keine Zu- oder Absage von mir	wann=30.12.2026; text=Arzttermin offen
+ma_unsicher	ohnewort	Fifty-fifty, dass ich am Montag antreten kann, mein Auto ist in der Werkstatt	wann=28.12.2026; text=Auto in Werkstatt
+ma_unsicher	zwei	Ob ich am 31. kann, weiß ich nicht, und für den 1. auch nicht	wann=31.12.2026
+ma_doch	kurz	Komme Montag doch	wann=28.12.2026
+ma_doch	rede	Also vergiss, was ich wegen Mittwoch gesagt hab, ich komm	wann=30.12.2026
+ma_doch	mundart	I komm am Samschtig doch, gell	wann=26.12.2026
+ma_doch	tipp	doch kommen freitag	wann=25.12.2026
+ma_doch	wenigdeutsch	Montag doch Arbeit, ich da	wann=28.12.2026
+ma_absage	rede	Ähm, streich mich bitte aus der Frühschicht morgen	wann=25.12.2026
+ma_absage	mundart	De Schicht am Deansdog sog i ob	wann=29.12.2026
+ma_absage	tipp	lehne die schich ab	-
+ma_absage	ohnewort	Ich will den angebotenen Einsatz am Silvesterabend nicht haben	wann=31.12.2026
+ma_absage	wenigdeutsch	Plan sagt morgen Arbeit, ich nicht kommen	wann=25.12.2026
+ma_beleg_verloren	kurz	Beleg nicht mehr auffindbar	-
+ma_beleg_verloren	rede	Du, ich find den Zettel von der Tankstelle nimmer	-
+ma_beleg_verloren	mundart	I han den Tankzettel verlore	-
+ma_tank_zurueck	rede	Also ich hab vorhin Tankgeld angefragt, das hat sich erledigt	-
+ma_tank_zurueck	mundart	Mei Tankafrog kannsch wieder rausnemma	-
+ma_tank_zurueck	tipp	tankanfrage zurük	-
+ma_tank_zurueck	zwei	Zieh meine Tankanfrage zurück und sag dem Büro, der Wagen ist voll	-
+ma_tank_zurueck	zwei	Tankanfrage weg damit, und ich frag nächste Woche neu	-
+ma_tank_zurueck	fehlt	Ich hab zwei Tankanfragen offen, zieh eine zurück	fragt=wann
+ma_tank_notfall	kurz	Notfall, hab selbst getankt	-
+ma_tank_notfall	tipp	hab ohne anfrag getankt 55 euro	betrag=55
+ma_tankgeld	kurz	50 Euro zum Tanken	betrag=50
+ma_tankgeld	kurz	Geld für Diesel, bitte	-
+ma_tankgeld	zwei	Frag Tankgeld für den 30. an und sag mir, ob ich danach den Beleg hochladen muss	wann=30.12.2026
+ma_tankgeld	fehlt	Tankgeld beantragen, der übliche Betrag	fragt=betrag
+ma_uebergabe_nein	rede	Ähm, trag ein, dass ich den Helm von Sverre nicht übernehme	wer2=Sverre Morgental; text=Helm
+ma_uebergabe_nein	mundart	Die Lomp nemm i net a, die isch he	text=Lampe kaputt
+ma_uebergabe_teil	kurz	Teilweise angenommen, Lampen fehlen	text=Lampen fehlen
+ma_uebergabe_ja	kurz	Gerät erhalten, passt	-
+ma_material_zurueck	mundart	I gib des Zeig wieder ab	-
+ma_material_zurueck	mundart	I bring de Bakn zruck, mir san fertig	text=Absperrbaken
+ma_material_zurueck	tipp	gitter wieder abgegebn 6 stück	menge=6; text=Absperrgitter
+ma_material_verlust	kurz	Lampe verloren gegangen	text=Lampe
+ma_material_verlust	rede	Ähm, ein Gitter von meinen fehlt beim Abbau, keine Ahnung wo	menge=1; text=Absperrgitter
+ma_material_verlust	tipp	material felt verloren warnweste	text=Warnweste
+ma_material_verlust	ohnewort	Mir ist das Funkgerät vom Bahnsteig ins Gleisbett gefallen und wir haben es nicht wiedergefunden	text=Funkgerät
+ma_material_verlust	ohnewort	Die Akkulampe auf meinen Namen ist mir geklaut worden	text=Lampe gestohlen
+ma_vorort	kurz	In Testdorf eingetroffen	ort=Testdorf BÜ
+ma_vorort	rede	Du, ich bin grad in Modellingen angekommen, trag das ein	ort=Modellingen Hbf
+ma_vorort	rede	Also ich steh jetzt am Gleis, kann losgehen	-
+ma_vorort	mundart	Servus, i bin auf da Baustell okemma	-
+ma_vorort	tipp	bin vor ort	-
+ma_vorort	fehlt	Ich bin dann mal da, an der anderen Stelle	fragt=ort
+ma_feierabend	kurz	Schluss für mich	-
+ma_feierabend	mundart	Pfiat di, i hob Feierabnd	-
+ma_feierabend	mundart	Ick mach Schicht im Schacht	-

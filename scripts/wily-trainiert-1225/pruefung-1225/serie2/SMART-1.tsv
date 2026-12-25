@@ -1,0 +1,196 @@
+regler_frage	mundart	Was dät eigentlich bassiere, wenn i d Frist fir Tankbeleg uff oin Dag runterdreh	text=Frist Tankbelege 1 Tag
+regler_frage	ohnewort	Angenommen, Leistungsnachweise müssten noch am selben Tag da sein, wen träfe das dann	text=Frist Leistungsnachweise 0 Tage
+regler_frage	wenigdeutsch	Ich will sehen Einstellung Nachweis, wenn machen zwei Tag, was kommt	text=Frist Leistungsnachweise 2 Tage
+regler_setzen	mundart	Tua de Frist für d Leistungsnachweise auf drei Tog auffi	text=Frist Leistungsnachweise 3 Tage
+regler_setzen	mundart	Nu mache mor de Tankbelegfrist uff zwölf Stunden, ja	text=Frist Tankbelege 12 Stunden
+regler_setzen	diktat	stell die frisst für tankbelege auf zweiund siebzig stunden	text=Frist Tankbelege 72 Stunden
+regler_setzen	ohnewort	Zwei Tage für die Nachweise sind zu knapp, ab heute sollen es vier sein	text=Frist Leistungsnachweise 4 Tage
+regler_setzen	wenigdeutsch	Frist Tankzettel jetzt drei Tag, du ändern	text=Frist Tankbelege 3 Tage
+regler_setzen	wenigdeutsch	Nachweis Zeit zu wenig, mach fünf Tag bitte	text=Frist Leistungsnachweise 5 Tage
+regler_stufe	mundart	Donn den Zwilling op Stuf drei, sei su jot	text=Zwilling Stufe 3
+regler_stufe	mundart	Hau den Zwilling ma auf Stufe zwo, woll	text=Zwilling Stufe 2
+bericht_anhang	mundart	Des Foto beim Bericht vo Testdorf muasst wieda aussadoa	ort=Testdorf BÜ
+bericht_anhang	diktat	nimm den an hang vom wochen bericht raus	text=Wochenbericht
+bericht_anhang	ohnewort	Am gestrigen Bericht klebt eine Datei, die da überhaupt nichts verloren hat	wann=23.12.2026
+bericht_anhang	wenigdeutsch	Bericht gestern, Bild falsch, bitte weg	wann=23.12.2026
+bericht_anhang	fehlt	Da muss ein Anhang aus einem Bericht raus	fragt=text
+erinnerung_absagen	diktat	erinnerung kran an rufen kann weg ähm ja weg	text=Kran anrufen
+erinnerung_absagen	diktat	sag die erinnerung von morgen neun uhr wieder ab	wann=25.12.2026 09:00
+erinnerung_absagen	diktat	die erinnerung für den neun und zwanzigsten stornieren	wann=29.12.2026
+erinnerung_absagen	ohnewort	Das Angebot ist längst raus, der geplante Hinweis dazu ist überflüssig	text=Angebot
+erinnerung_absagen	zwei	Sag meine Erinnerung für morgen ab und leg mir eine Aufgabe an, Angebot prüfen	wann=25.12.2026; text=Angebot prüfen
+chat_aufgabe	mundart	Im Chat vo Modellingen de Aufgab mit de Lampn kannst obhakln, hob i erledigt	text=Lampen; ort=Modellingen Hbf
+chat_aufgabe	mundart	Hak ma die Aufgabe ausm Chat Beispielhausen ab, die Helme sind da, weißte	text=Helme; ort=Beispielhausen Bf
+chat_aufgabe	ohnewort	Aus den Nachrichten zu Beispielhausen steht noch Gitter zählen offen, dabei ist das längst gezählt	text=Gitter zählen; ort=Beispielhausen Bf
+wirkung	mundart	Die Maßnahm in Testdorf hot ebbes brocht, schreib des nei	ort=Testdorf BÜ; text=hat geholfen
+wirkung	mundart	Bei Probeheim hat die Maßnahme wat jebracht, notier det	ort=Probeheim Strecke; text=hat geholfen
+wirkung	ohnewort	Die zweite Absperrreihe in Probeheim hat leider gar nichts verändert	ort=Probeheim Strecke; text=keine Wirkung
+wirkung	ohnewort	Was wir in Beispielhausen umgestellt haben, hat es eher schlimmer gemacht, halt das an der Maßnahme fest	ort=Beispielhausen Bf; text=verschlechtert
+wirkung	rede	Ich komme gerade vom Tunnel und muss sagen, die Maßnahme dort wirkt wirklich, trag bitte ein, dass sie geholfen hat	ort=Übungstal Tunnel; text=hat geholfen
+wirkung	rede	Du, nach drei Wochen kann man es beurteilen: in Modellingen hat die Maßnahme nur halb gegriffen, vermerk das bitte als Wirkung	ort=Modellingen Hbf; text=teilweise geholfen
+wirkung	kurz	Wirkung Testdorf: geholfen	ort=Testdorf BÜ; text=hat geholfen
+vorschlag_neu	diktat	in meinem vorschlag soll statt kombi der kasten wagen zwei stehen	wagen=Kastenwagen 2
+vorschlag_neu	wenigdeutsch	Mein Vorschlag falsch, nicht zehn Lampe, zwanzig Lampe	text=Handlampen; menge=20
+vorschlag_neu	rede	Hallo, Cleo hat mich drauf gebracht, dass bei meinem Vorschlag die Regenjacken fehlen, ergänz den doch bitte entsprechend	text=Regenjacken ergänzen
+gruppe_schreiben	mundart	Schriev ens all dä Fahrer, se solle hück noch tanke	wer=alle Fahrer; wann=24.12.2026; text=noch tanken
+gruppe_schreiben	mundart	Schiggd allen draußen, dass dor Bahnhof glatt is, nu	wer=alle draußen; text=Bahnhof glatt
+gruppe_schreiben	diktat	schreib allen draußen morgen bitte winter kleidung mit bringen	wer=alle draußen; wann=25.12.2026; text=Winterkleidung mitbringen
+gruppe_schreiben	diktat	schick an die ganze kolonne fro he weihnachten	wer=Kolonne; text=Frohe Weihnachten
+gruppe_schreiben	ohnewort	Die ganze Mannschaft draußen muss wissen, dass morgen Glatteis kommt	wer=alle draußen; wann=25.12.2026; text=Glatteis
+gruppe_schreiben	ohnewort	Keiner von den Fahrern soll den Bus 5 nehmen, die Bremse spinnt, das müssen die alle lesen	wer=alle Fahrer; wagen=Bus 5; text=Bus 5 nicht nehmen, Bremse defekt
+gruppe_schreiben	zwei	Schreib allen draußen, dass Feierabend erst um fünf ist, und erinnere mich morgen ans Nachfragen	wer=alle draußen; text=Feierabend erst um 17 Uhr
+gruppe_schreiben	fehlt	Ich will was an alle draußen rausschicken	fragt=text
+schreiben	mundart	Richt ma a Zwischenzeignis für n Linus her	wer=Linus Tannreich; text=Zwischenzeugnis
+schreiben	zwei	Setz Arvids Arbeitsbescheinigung auf und übersetz die Nachricht an Sverre	wer=Arvid Brachfeld; wer2=Sverre Morgental; text=Arbeitsbescheinigung
+abteilung-erinnern	mundart	Stups d Verwaltung nomol a wege de offene Nachweis	wer=Verwaltung; text=offene Nachweise
+abteilung-erinnern	mundart	Mahn de Lohnbuchhaltung o, de Stundnzettl san no offen	wer=Lohnbuchhaltung; text=offene Stundenzettel
+abteilung-erinnern	ohnewort	Die Verwaltung hat die Nachweise anscheinend völlig vergessen, hak da mal nach	wer=Verwaltung; text=offene Nachweise
+abteilung-erinnern	wenigdeutsch	Büro Verwaltung nochmal sagen, Papier immer noch nicht da	wer=Verwaltung; text=Papier fehlt
+aufgabe	diktat	auf gabe für joris helme kontrol lieren bis acht und zwanzigsten	wer=Joris Fernbach; text=Helme kontrollieren; wann=28.12.2026
+aufgabe	wenigdeutsch	Bruno Arbeit geben: Gitter holen Freitag	wer=Bruno Probst-Probe; text=Gitter holen; wann=25.12.2026
+aufgabe	wenigdeutsch	Für Fuhrpark eine Aufgabe, Licht Bus 6 kaputt	wer=Fuhrpark; wagen=Bus 6; text=Licht kaputt
+frist	mundart	Die Nachweis-Uffgab schiebsch uff de Mittwoch	text=Nachweise; wann=30.12.2026
+frist	diktat	die auf gabe angebot prüfen frist auf frei tag	text=Angebot prüfen; wann=25.12.2026
+frist	fehlt	Die Aufgabe Schlüssel nachzählen muss verschoben werden	fragt=wann
+frist-das	mundart	Dat schiebste ma uff Dienstag	wann=29.12.2026
+frist-das	diktat	das bitte auf frei tag	wann=25.12.2026
+frist-das	rede	Du, ich komm da über die Feiertage wirklich nicht zu, sei so nett und setz das auf den 29. Dezember	wann=29.12.2026
+frist-das	kurz	Das auf Dienstag	wann=29.12.2026
+frist-das	fehlt	Schieb das bitte nach hinten	fragt=wann
+fragen	mundart	Frog emol d Verwaltung, wo dr Zaun abbliebe isch	wer=Verwaltung; text=Wo ist der Zaun
+fragen	mundart	Hak ma beim Fuhrpark nach, ob Bus 6 morgen fahren tut	wer=Fuhrpark; wagen=Bus 6; text=Fährt Bus 6 morgen
+fragen	mundart	Fraag bi de Dispo na, well an Maandag in Testdorf steiht	wer=Disposition; ort=Testdorf BÜ; wann=28.12.2026; text=Wer ist eingeteilt
+fragen	diktat	frage an fuhr park wo ist die tank karte von kombi drei	wer=Fuhrpark; wagen=Kombi 3; text=Wo ist die Tankkarte
+fragen	diktat	ähm frag mal personal ob joris vertrag schon da ist	wer=Personal; text=Ist der Vertrag von Joris da
+fragen	zwei	Frag die Verwaltung nach dem Zaun und mach mir eine Aufgabe draus für Montag	wer=Verwaltung; text=Zaun; wann=28.12.2026
+verlauf-leeren	ohnewort	Gleich nimmt Elif mein Handy, was ich dir bisher geschrieben habe, soll dann nicht mehr dastehen	-
+verlauf-leeren	fehlt	Lösch vom Verlauf nur den alten Teil	fragt=wann
+frage-merken	mundart	Die Frog merksch dr: wer fehlt heit	text=Wer fehlt heute?
+frage-merken	mundart	Speicher ma die Frage ab: wer hat morgen Frühschicht	text=Wer hat morgen Frühschicht?
+frage-merken	rede	Du, das war jetzt praktisch, heb dir doch die Frage auf, wer noch keinen Tagesbericht geschrieben hat	text=Wer hat noch keinen Tagesbericht geschrieben?
+dauer-beenden	diktat	den wöchent lichen bericht montags sieben uhr bitte be enden	text=Wochenbericht montags 7 Uhr
+dauer-beenden	ohnewort	Ich will morgens nicht länger automatisch die Liste der Kranken bekommen	text=Krankenliste
+dauer-beenden	wenigdeutsch	Jeden Tag Nachricht nicht mehr, Schluss	-
+dauer-beenden	rede	Du, mein Handy klingelt wegen deiner regelmäßigen Erinnerung an die Nachweise ständig, stell den Dauerauftrag bitte ganz ab	text=Nachweise
+ki-schalten	ohnewort	Ab jetzt bitte nur noch ohne künstliche Intelligenz antworten	text=aus
+ki-schalten	rede	Du, ich hab mir das nochmal überlegt und will es doch ausprobieren, also schalte die KI für mich wieder ein	text=an
+wort-merken	mundart	Wann i Sprinta sog, moan i an Kastenwagen 1, merk da des	text=Sprinter = Kastenwagen 1
+wort-merken	diktat	merk dir das wort musti für muster stadt g b f	text=Musti = Musterstadt Gbf
+wort-merken	ohnewort	BH ist übrigens Beispielhausen und nichts anderes, für die Zukunft	text=BH = Beispielhausen Bf
+lage-spaeter	mundart	Des mit em TÜV vom Bus 6 zeigsch mr morge nomol, jetzt weg damit	wagen=Bus 6; wann=25.12.2026
+lage-spaeter	ohnewort	Der Hinweis oben wegen Bus 5 stört gerade, heute Nachmittag kümmer ich mich	wagen=Bus 5; wann=24.12.2026
+lage-spaeter	ohnewort	Das oberste Ding in der Lage soll mich bis morgen in Ruhe lassen	wann=25.12.2026
+lage-spaeter	rede	Ich hab gerade beide Hände voll, leg die Meldung wegen der Tankkarte bitte weg und hol sie am Montag wieder hoch	text=Tankkarte; wann=28.12.2026
+zwilling-nacht-stoppen	wenigdeutsch	Automatik schlafen heute Nacht, nicht arbeiten	wann=24.12.2026
+zwilling-nacht-stoppen	kurz	Heute Nacht Pause, Zwilling	wann=24.12.2026
+zwilling-nacht-stoppen	fehlt	Halt den Zwilling mal eine Nacht an	fragt=wann
+aufgabe-mir	mundart	Pack mir ma uff meine Liste: Tankkarten einsammeln	text=Tankkarten einsammeln
+aufgabe-mir	mundart	Schriev mi dat as Opgaav op: Maandag Lampen laden	text=Lampen laden; wann=28.12.2026
+aufgabe-mir	ohnewort	Ich darf bis Montag nicht vergessen, den Dienstplan fertigzumachen, halt das als meine Aufgabe fest	text=Dienstplan fertigmachen; wann=28.12.2026
+aufgabe-mir	rede	Du, mir schwirrt der Kopf, leg mir bitte selber eine Aufgabe an, dass ich vor Silvester die Rechnungen abzeichne	text=Rechnungen abzeichnen; wann=31.12.2026
+aufgabe-mir	rede	Bevor ich es wieder verschwitze: ich brauche bei meinen Aufgaben einen Eintrag, die Wohnung Modell für Januar zu verlängern	haus=Wohnung Modell; text=für Januar verlängern
+lehre-auf	mundart	De Lektion vo Modellingen muass wieda offn sei	ort=Modellingen Hbf
+lehre-auf	ohnewort	In Testdorf ist genau derselbe Fehler wieder passiert, wir haben also noch nicht ausgelernt	ort=Testdorf BÜ
+lehre-auf	ohnewort	Was wir aus Probeheim mitgenommen haben, war voreilig abgehakt, da muss nochmal ran	ort=Probeheim Strecke
+lehre-auf	ohnewort	Die Lektion Beispielhausen habe ich versehentlich zugemacht	ort=Beispielhausen Bf
+lehre-auf	wenigdeutsch	Tunnel Lernen nicht fertig, noch mal offen machen	ort=Übungstal Tunnel
+lehre-zu	mundart	Nu kannste de Lektion Musterstadt dichtmachen, ja	ort=Musterstadt Gbf
+lehre-zu	diktat	lektion modellingen haupt bahnhof schließen punkt	ort=Modellingen Hbf
+lehre-zu	ohnewort	Am Gbf läuft es seit Wochen sauber, das Kapitel mit der Lektion ist für mich beendet	ort=Musterstadt Gbf
+lehre-zu	ohnewort	Aus Beispielhausen ist nichts mehr nachzutragen, hak die Lektion endgültig ab	ort=Beispielhausen Bf
+lehre-zu	zwei	Mach die Lektion Musterstadt zu und trag die Wirkung als geholfen ein	ort=Musterstadt Gbf; text=hat geholfen
+regel-standard	mundart	Setz de Notnregln wieda so wia am Ofang	-
+regel-standard	mundart	Donn die Notterejele widder wie vörher op Standard	-
+regel-standard	ohnewort	Unsere ganzen Änderungen an den Punktabzügen haben nur Ärger gebracht, zurück zum Ursprung	-
+regel-standard	kurz	Notenregeln zurücksetzen	-
+regel-note	mundart	LN z spät soi nur no minus zwoa Punkte kostn	text=LN verspätet; menge=-2
+regel-note	ohnewort	Fehlende Leistungsnachweise müssen in der Note richtig wehtun, zieh dafür acht ab	text=LN fehlt; menge=-8
+regel-note	zwei	Setz Tankbeleg fehlt auf minus fünf und schreib allen draußen, dass es strenger wird	text=Tankbeleg fehlt; menge=-5
+ablehnen	mundart	De Opgaav mit de Gitters nehm ik nich an, mien Rüch is twei	text=Gitter, Rücken kaputt
+ablehnen	ohnewort	Für die Inventur, die mir da zugeschoben wurde, bin ich wirklich die falsche Person	text=Inventur
+ablehnen	rede	Du, mir wurde eben die Aufgabe mit dem Rottenwarngerät zugeteilt, ich bin dafür aber nicht geschult, also lehn sie bitte ab	text=Rottenwarngerät
+ziel	wenigdeutsch	Woche Ziel: alle pünktlich	text=alle pünktlich
+ziel	kurz	Wochenziel: null Schäden	text=null Schäden
+ziel	zwei	Setz als Wochenziel alle Schlüssel erfasst und erinnere die Verwaltung daran	text=alle Schlüssel erfasst; wer=Verwaltung
+bericht	mundart	Wochenbericht raus: war nüscht los, allet ruhig	text=alles ruhig
+bericht	mundart	In den Wekenbericht schriev: Bus 5 weer in de Warksteed	wagen=Bus 5; text=Bus 5 in der Werkstatt
+bericht	diktat	ähm bericht der woche test dorf fertig geworden	text=Testdorf fertig geworden
+bericht	diktat	wochenbericht kw zwei und fünfzig keine besonderen vor kommnisse abschicken	text=keine besonderen Vorkommnisse; wann=KW 52
+bericht	ohnewort	Was bei uns seit Montag war, muss nach oben: viel Regen, trotzdem alle Schichten besetzt	text=viel Regen, alle Schichten besetzt
+bericht	zwei	Sende den Wochenbericht, dass alles lief, und melde dann Feierabend fürs Team	text=alles lief
+verlauf-richtig	mundart	In n Verloop steiht Maandag, richtig is Dingsdag	text=richtig ist Dienstag
+verlauf-richtig	ohnewort	Da ist was Falsches protokolliert: nicht Dario hat die Lampen geholt, sondern Cleo	wer=Cleo Musterfeld; text=Cleo hat die Lampen geholt
+verlauf-richtig	ohnewort	Was gestern als erledigt drinsteht, ist gar nicht passiert, der Zaun steht immer noch nicht	wann=23.12.2026; text=Zaun steht noch nicht
+ablehnung-grund	ohnewort	Warum ich die Mitteilung abgelehnt habe, soll jetzt anders lauten: falscher Empfänger	text=falscher Empfänger
+ablehnung-grund	ohnewort	Beim Nein von vorhin passt die Erklärung nicht, das Gerät ist schlicht defekt	text=Gerät defekt
+vorschlag-aufgabe	mundart	Dä Vörschlaach met de Baake weed en Opjab, maach dat	text=Absperrbaken
+vorschlag-aufgabe	diktat	mach aus dem vor schlag hand lampen eine aufgabe	text=Handlampen
+vorschlag-aufgabe	diktat	vorschlag winter jacken in eine aufgabe um wandeln	text=Winterjacken
+vorschlag-aufgabe	ohnewort	Der Vorschlag zur Frühbesprechung ist angenommen und darf nicht versanden	text=Frühbesprechung
+vorschlag-aufgabe	rede	Ich habe den Vorschlag mit den zusätzlichen Absperrgittern nochmal gelesen, der gefällt mir, übernimm ihn bitte als Aufgabe	text=Absperrgitter
+tb-auftrag	mundart	Den Opdrag A-9005 schallst in mien Dagbericht övernehmen	text=A-9005
+tb-auftrag	ohnewort	Heute habe ich den ganzen Tag an A-9002 gearbeitet, das soll in meinem Bericht stehen	text=A-9002; wann=24.12.2026
+tb-auftrag	ohnewort	Mein Tagesbericht ist noch leer, dabei war ich für A-9005 draußen	text=A-9005
+tb-hinweis	mundart	I han dr Datenschutzhinweis zum Tagesbericht glese, bstätig des	-
+tb-hinweis	diktat	daten schutz hinweis tages bericht be stätigen	-
+tb-hinweis	diktat	ähm den hinweis beim tb den bestätige ich	-
+tb-hinweis	ohnewort	Den Text, wer meinen Tagesbericht sehen darf, kenne ich jetzt, quittier das für mich	-
+tb-hinweis	ohnewort	Damit ich endlich meinen Tagesbericht schreiben kann: die Datenschutzinfo ist gelesen	-
+tb-hinweis	rede	Du, ich habe mir eben in Ruhe den Datenschutzhinweis zum Tagesbericht durchgelesen und habe keine Einwände, also bestätige ihn bitte	-
+tb-hinweis	fehlt	Bestätige den Hinweis, den habe ich gelesen	fragt=text
+tb-vorschlag	mundart	Stell den Vörslag in n Dagbericht af	text=aus
+tb-vorschlag	diktat	vorschlag im tages bericht an machen	text=an
+tb-vorschlag	ohnewort	Im Tagesbericht soll mir nichts mehr reingeraten werden	text=aus
+tb-vorschlag	wenigdeutsch	Tagbericht Vorschlag nein, weg machen	text=aus
+tb-vorschlag	rede	Mir ist der automatische Vorschlag im Tagesbericht zu ungenau, ich tippe lieber selbst, also deaktiviere den bitte für mich	text=aus
+tb-vorschlag	fehlt	Stell das mit dem Vorschlag im Tagesbericht um	fragt=text
+tb-schwarz	mundart	Maak in mien Dagbericht vun Dingsdag den Verloop swart	wann=22.12.2026
+tb-schwarz	ohnewort	Am 17. steht in meinem Tagesbericht mein Arzttermin im Verlauf, das geht keinen was an	wann=17.12.2026
+tb-schwarz	kurz	Tagesbericht-Verlauf schwärzen	-
+tb-schwarz	fehlt	Ich möchte in einem Tagesbericht den Verlauf schwärzen	fragt=wann
+aufgabe_weg	mundart	Schmeiß d Uffgab Schlüssel zähle raus, die braucht s nimme	text=Schlüssel zählen
+aufgabe_weg	ohnewort	Die Aufgabe mit den Baken habe ich doppelt angelegt, eine davon muss verschwinden	text=Baken
+aufgabe_weg	ohnewort	Das Schlüsselzählen hat sich komplett erübrigt, das soll gar nicht mehr auftauchen	text=Schlüssel zählen
+aufgabe_weg	zwei	Lösch die Aufgabe Kran prüfen und leg mir dafür eine neue für den Stapler an	text=Kran prüfen
+aufgabe_wort	mundart	Donn bei de Opjab Helme dobei schrieve, dat drei fähle	text=Helme: drei fehlen
+aufgabe_wort	diktat	ähm bei der aufgabe reifen notiz werk statt ruft zurück	text=Reifen: Werkstatt ruft zurück
+aufgabe_wort	ohnewort	Bei Baken zählen sollte Arvid noch lesen können, dass die im Hof liegen	text=Baken zählen: liegen im Hof
+aufgabe_wort	ohnewort	Zur Sache mit dem Schlüssel: der zweite hängt in der Wohnung Modell, das gehört an die Aufgabe dran	text=Schlüssel: zweiter in Wohnung Modell; haus=Wohnung Modell
+aufgabe_termin	wenigdeutsch	Kran Aufgabe Uhr neun Dienstag, Termin	text=Kran; wann=29.12.2026 09:00
+aufgabe_termin	rede	Du, die Werkstatt hat mir eben den 5. Januar um acht bestätigt, häng das bitte als Termin an die Aufgabe Bus 5	text=Bus 5; wann=05.01.2027 08:00
+aufgabe_termin	kurz	Aufgabentermin Kran: Dienstag	text=Kran; wann=29.12.2026
+aufgabe_stand	diktat	ähm kran prüfen das hab ich be gonnen	text=Kran prüfen: in Arbeit
+aufgabe_stand	ohnewort	Die Baken sind alle durchgezählt, da ist nichts mehr zu tun	text=Baken zählen: erledigt
+aufgabe_stand	ohnewort	Mit dem Dienstplan habe ich losgelegt, fertig wird er aber erst später	text=Dienstplan: in Arbeit
+aufgabe_stand	kurz	Zaunaufgabe erledigt	text=Zaun: erledigt
+ziel_stand	diktat	das ziel alle schlüssel ge zählt ist erreicht	text=Alle Schlüssel gezählt: erreicht
+ziel_stand	ohnewort	Von unserem Vorsatz mit den Westen ist gerade mal die Hälfte geworden	text=Westen: teilweise erreicht
+ziel_stand	wenigdeutsch	Ziel Fuhrpark nicht geklappt, du schreiben	text=Fuhrpark: nicht erreicht
+bericht_stand	mundart	Den Bericht vons Lager hab ick durch, mach gelesen dran	wer=Lager; text=gelesen
+bericht_stand	rede	Du, ich habe den Bericht der Buchhaltung eben beim Kaffee gelesen, setz ihn bitte auf gelesen, damit die das mitbekommen	wer=Buchhaltung; text=gelesen
+bericht_stand	rede	Nachdem die offenen Sachen aus Elifs Bericht jetzt wirklich geregelt sind, kannst du den als erledigt ablegen	wer=Elif Übungsberg; text=erledigt
+entscheidung_fall	mundart	Setz da Fall Bus 6 uff d Entscheidungslischt	wagen=Bus 6
+entscheidung_fall	zwei	Setz Bus 6 auf die Entscheidungen und informier den Fuhrpark darüber	wagen=Bus 6; wer=Fuhrpark
+uebersetzen	wenigdeutsch	Enno nicht verstehen Deutsch, du übersetzen Pause jetzt	wer=Enno Sandmark; text=Pause jetzt
+uebersetzen	kurz	Für Alba übersetzen: Stopp	wer=Alba Testmann; text=Stopp
+dauerauftrag-anlegen	mundart	Sag mr jeden Dag, ob dr Zaun fehlt	text=Zaun fehlt; wann=täglich
+dauerauftrag-anlegen	diktat	sag mir jeden tag zaun fehlt	text=Zaun fehlt; wann=täglich
+dauerauftrag-anlegen	ohnewort	Von den abgelaufenen Unterweisungen möchte ich künftig immer montags hören	text=abgelaufene Unterweisungen; wann=montags
+dauerauftrag-anlegen	ohnewort	Alle zwei Wochen brauche ich von dir die Zahl der freien Betten im Haus Übungsblick	haus=Haus Übungsblick; text=freie Betten; wann=alle zwei Wochen
+dauerauftrag-anlegen	ohnewort	Damit mir das nie wieder durchrutscht: jeden Donnerstag die offenen Stundenzettel auf mein Handy	text=offene Stundenzettel; wann=donnerstags
+dauerauftrag-anlegen	rede	Du, ich vergesse das ständig, richte es doch bitte so ein, dass du mir jeden Freitagmittag die Schichten der nächsten Woche meldest	text=Schichten nächste Woche; wann=freitags 12:00
+dauerauftrag-anlegen	rede	Weil ich morgens immer im Auto sitze, gib mir ab jetzt täglich um halb sieben eine Meldung zu den Ausfällen	text=Ausfälle; wann=täglich 06:30
+josan-wache	mundart	Dun mich öm drei aan de Tankkaat erinnere	text=Tankkarte; wann=24.12.2026 15:00
+josan-wache	ohnewort	Am 4. Januar muss mir jemand ins Ohr flüstern, dass die Pension bezahlt werden will	text=Pension bezahlen; wann=04.01.2027
+josan-wache	ohnewort	Nächsten Donnerstag früh sollte mir das mit dem Angebot wieder einfallen, sorg dafür	text=Angebot; wann=31.12.2026
+josan-wache	wenigdeutsch	Morgen sieben Uhr mir sagen, Auto tanken	text=Auto tanken; wann=25.12.2026 07:00
+josan-wache	rede	Du, ich bin gleich im Gespräch und verschwitze sonst alles, erinnere mich bitte um halb vier, dass ich Kunde Zwei zurückrufe	kunde=Kunde Zwei; text=zurückrufen; wann=24.12.2026 15:30
+nachricht-senden	mundart	Schick dem Arvid ma, er soll den Schlüssel mitbringen	wer=Arvid Brachfeld; text=Schlüssel mitbringen
+nachricht-senden	diktat	ähm an bruno schreiben treff punkt ist tor zwei	wer=Bruno Probst-Probe; text=Treffpunkt Tor zwei
+nachricht-senden	diktat	sms an cleo muster feld morgen erst um neun	wer=Cleo Musterfeld; wann=25.12.2026; text=erst um 9 Uhr
+nachricht-senden	kurz	An Alba: Danke	wer=Alba Testmann; text=Danke
+nachricht-senden	fehlt	Schreib mal, dass der Zaun fehlt	fragt=wer
+feierabend	mundart	Mia packma s, da Trupp is fertig für heit	-
+feierabend	diktat	das team macht feier abend	-
+feierabend	wenigdeutsch	Wir Ende Arbeit heute, alle	-
+feierabend	fehlt	Ein Teil der Leute hat Feierabend, trag das ein	fragt=wer

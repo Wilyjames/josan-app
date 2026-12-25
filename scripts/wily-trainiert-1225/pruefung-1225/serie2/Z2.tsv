@@ -1,0 +1,167 @@
+ln_sammel	mundart	Donn all die Leistungsnohwiese för Kunde Eins en ein Datei packe	kunde=Kunde Eins
+ln_sammel	diktat	ähm sammel pdf die zettel also die l n von testdorf	ort=Testdorf BÜ
+ln_sammel	wenigdeutsch	Alle Leistungsnachweis Woche 51 eine PDF machen	wann=14.12.2026-20.12.2026
+ln_frei_weg	mundart	Zieh ma die Freigabe vom LN Testdorf von gestern wieda ei	ort=Testdorf BÜ; wann=23.12.2026
+ln_frei_weg	diktat	freigabe leistungs nachweis beispiel hausen wieder auf heben	ort=Beispielhausen Bf
+ln_frei_weg	ohnewort	Beim Leistungsnachweis Testdorf hab ich zu schnell mein Okay gegeben, da fehlt noch ein Mann drauf	ort=Testdorf BÜ
+ln_frei_weg	ohnewort	Der freigegebene Nachweis für Modellingen von gestern darf so noch nicht als abgesegnet gelten	ort=Modellingen Hbf; wann=23.12.2026
+ln_frei_weg	ohnewort	Mein Häkchen beim Leistungsnachweis Beispielhausen vom Montag war ein Fehler	ort=Beispielhausen Bf; wann=21.12.2026
+ln_frei_weg	wenigdeutsch	Leistungsnachweis Übungstal Freigabe falsch, zurück	ort=Übungstal Tunnel
+buero_kondition_weg	mundart	Am Enno sei Bürokondition kannsch streicha	wer=Enno Sandmark
+buero_kondition_weg	mundart	Die Büro-Kondition bei Linus kannste wegmachen, braucht keener mehr	wer=Linus Tannreich
+buero_kondition_weg	mundart	Dem Arvid singe Bürokondition donn ens fottnemme	wer=Arvid Brachfeld
+buero_kondition_weg	mundart	Beim Sverre de Büro-Kondition widder rausschmeißn, ja	wer=Sverre Morgental
+buero_kondition_weg	diktat	nimm die büro kondition von joris weg	wer=Joris Fernbach
+buero_kondition_weg	diktat	bruno büro konditionen ent fernen punkt	wer=Bruno Probst-Probe
+buero_kondition_weg	diktat	da rio büro kondi tion raus nehmen ab januar	wer=Dario Beispiel; wann=01.01.2027
+buero_kondition_weg	rede	Die Chefin lässt ausrichten, Joris arbeitet künftig nur noch auf der Strecke, also bitte die hinterlegte Büro-Kondition bei Joris entfernen	wer=Joris Fernbach
+buero_kondition_weg	kurz	Büro-Kondition Bruno weg	wer=Bruno Probst-Probe
+buero_kondition	mundart	Dem Arvid donn en Bürokondition vun 60 Stund em Mond endrage	wer=Arvid Brachfeld; menge=60
+buero_kondition	kurz	Büro-Kondition Bruno 100	wer=Bruno Probst-Probe; menge=100
+buero_kondition	zwei	Trag Cleo 120 Stunden Büro-Kondition ein und setz den Stundensatz auf 18 Euro	wer=Cleo Musterfeld; menge=120
+lnmail_adresse	mundart	Trag beim Kunde Eins d'Mail ln@probe.example für d'Leischtungsnachweis ei	kunde=Kunde Eins; text=ln@probe.example
+lnmail_adresse	mundart	Bei Projekt Übung Drei kommt ma die E-Mail kunde@example.com rin, für die LN	text=kunde@example.com
+lnmail_adresse	ohnewort	Bei Projekt Übung Drei sitzt jetzt jemand anderes, Nachweise gehen an bau@test.example	text=bau@test.example
+lnmail_adresse	rede	Gerade am Telefon erfahren, dass Kunde Zwei umgestellt hat, hinterleg bitte für die Leistungsnachweise die Adresse eingang@muster.example, sonst landet alles im Nichts	kunde=Kunde Zwei; text=eingang@muster.example
+lnmail_adresse	kurz	LN-Mail Kunde Drei: post@test.example	kunde=Kunde Drei; text=post@test.example
+lnmail_adresse	fehlt	Trag bei Kunde Zwei die neue E-Mail für die Leistungsnachweise ein	fragt=text
+lnmail_senden	mundart	Schigge de LN von Projekt Übung Drei per Mail zum Kunde, gell	-
+lnmail_senden	ohnewort	Die Nachweise vom Dezember für Projekt Übung Zwei liegen fertig da und der Kunde hat noch nichts in den Mails	wann=01.12.2026-31.12.2026
+lnmail_senden	fehlt	Schick die Leistungsnachweise per E-Mail raus	fragt=kunde
+ln_erhalten	mundart	Der LN von Modellingen is üba WhatsApp einjetrudelt	ort=Modellingen Hbf
+ln_erhalten	diktat	leistungs nachweis muster stadt per whats ab erhalten punkt	ort=Musterstadt Gbf
+ln_erhalten	ohnewort	Joris hat mir eben den Nachweis aus Probeheim aufs Handy in den Chat geschickt	wer=Joris Fernbach; ort=Probeheim Strecke
+ln_erhalten	rede	Hallo, ich hab den Nachweis aus Übungstal von gestern über WhatsApp reinbekommen, bitte als erhalten vermerken, danke schön	ort=Übungstal Tunnel; wann=23.12.2026
+dk_senden	mundart	Jag dor Sakra ma den Zettel fürs Übungstal zum Gegenzeichnen, gell	ort=Übungstal Tunnel
+dk_senden	ohnewort	In Beispielhausen wartet die Sakra auf den Leistungsnachweis von Montag	ort=Beispielhausen Bf; wann=21.12.2026
+dk_senden	wenigdeutsch	Sakra Zettel Musterstadt schicken, Kunde unterschreiben	ort=Musterstadt Gbf
+dk_senden	fehlt	Schick der Sakra den Leistungsnachweis zum Unterschreiben	fragt=ort
+dk_fassung	mundart	Fürs Übungstal musste den Nachweis neu uffsetzen als zweede Fassung	ort=Übungstal Tunnel
+dk_fassung	ohnewort	In Probeheim wurde länger gearbeitet als auf dem Nachweis steht, der alte soll stehen bleiben und ein überarbeiteter daneben	ort=Probeheim Strecke; text=länger gearbeitet
+dk_fassung	ohnewort	Der Zettel Übungstal ist überholt, wir brauchen eine aktualisierte Ausgabe davon	ort=Übungstal Tunnel
+dk_fassung	ohnewort	Beim LN Beispielhausen haben sich die Funktionen geändert, SI statt SA, das muss als zweiter Entwurf neu raus	ort=Beispielhausen Bf; text=SI statt SA
+dk_abgelehnt	mundart	Da Kunde nimmt den LN Musterstadt ned o, Unterschrift verweigert	ort=Musterstadt Gbf; text=Unterschrift verweigert
+dk_abgelehnt	mundart	Dä Kunde well dä Leistungsnohwies Probeheim nit han, ze vill Lück drop	ort=Probeheim Strecke; text=zu viele Leute
+dk_abgelehnt	diktat	muster stadt nachweis vom kunden ab gelehnt stunden falsch	ort=Musterstadt Gbf; text=Stunden falsch
+dk_abgelehnt	ohnewort	Aus Musterstadt ist der LN mit einem dicken Nein vom Kunden zurückgekommen	ort=Musterstadt Gbf
+dk_abgelehnt	fehlt	Der Kunde hat den Leistungsnachweis abgelehnt	fragt=ort
+dk_archiv	mundart	Leg den Leischtungsnachweis Musterstadt ins Archiv, der isch durch	ort=Musterstadt Gbf; text=erledigt
+dk_archiv	mundart	Schieb dor ma den Zettel Übungstal nei ins Archiv	ort=Übungstal Tunnel
+dk_archiv	diktat	modellingen leistungsnachweis von montag archiv punkt	ort=Modellingen Hbf; wann=21.12.2026
+dk_feld	ohnewort	Die Bestellnummer beim LN Übungstal hat einen Dreher, richtig ist 5520	ort=Übungstal Tunnel; text=Bestellnummer 5520
+dk_feld	wenigdeutsch	Zettel Modellingen, Kommentar rein: ohne Pause	ort=Modellingen Hbf; text=ohne Pause
+dk_feld	rede	Der Kunde hat mir gerade seine Projektnummer durchgegeben, sei so gut und ergänz im Leistungsnachweis Probeheim die Nummer 2288	ort=Probeheim Strecke; text=Projektnummer 2288
+dk_feld	zwei	Trag im Nachweis Musterstadt die Bestellnummer 4711 ein und schick ihn dann der Sakra	ort=Musterstadt Gbf; text=Bestellnummer 4711
+dk_korrektur	mundart	Beim Zettel Übungstal solln die nochma ran, Datum is verkehrt, gell	ort=Übungstal Tunnel; text=Datum falsch
+dk_korrektur	diktat	ähm fordere nach besserung beim test dorf nachweis uhr zeit	ort=Testdorf BÜ; text=Uhrzeit
+dk_korrektur	wenigdeutsch	Modellingen Nachweis Stunde falsch, Korrektur wollen	ort=Modellingen Hbf; text=Stunden falsch
+ln_phase	ohnewort	Beispielhausen ist schon in Rechnung gestellt, beim Leistungsnachweis steht das noch nicht	ort=Beispielhausen Bf; text=abgerechnet
+ln_phase	rede	Damit die Kollegen nicht doppelt nachfragen, markier bitte beim Leistungsnachweis Probeheim den Stand als versendet, ich hab ihn selber losgeschickt	ort=Probeheim Strecke; text=versendet
+ln_phase	kurz	LN Beispielhausen: versendet	ort=Beispielhausen Bf; text=versendet
+gr_massnahme	mundart	Stups de Leit o, de mit ihre Maßnahmen z'spät dran san	-
+gr_massnahme	diktat	erinnere alle mit über fälligen maß nahmen	-
+gr_massnahme	diktat	über fällige maßnahmen erinnerung raus schicken punkt	-
+gr_massnahme	diktat	an maß nahmen er innern alle die zu spät sind	-
+gr_massnahme	rede	Ich mag nicht jeden einzeln anrufen, erinner du bitte sämtliche Zuständigen an die Maßnahmen, deren Termin verstrichen ist	-
+kosten_neu	mundart	Trag Kosta ei: 26 Euro fir Schilder in Musterstadt	betrag=26; ort=Musterstadt Gbf; text=Schilder
+kosten_neu	mundart	Mach ma 45 Mäuse Parkjebühr für Modellingen rin	betrag=45; ort=Modellingen Hbf; text=Parkgebühr
+kosten_neu	wenigdeutsch	Kombi vier Öl 30 Euro Geld, eintragen	betrag=30; wagen=Kombi 4; text=Öl
+kosten_neu	fehlt	Trag die Kosten für die neue Warnleuchte ein	fragt=betrag
+ln	mundart	Trät de Leut ma off de Zähen, mir fehln de Zettel aus KW 51	wann=14.12.2026-20.12.2026
+ln	ohnewort	Aus Übungstal ist diese Woche noch kein einziger Leistungszettel da, da muss jemand Druck machen	ort=Übungstal Tunnel; wann=21.12.2026-27.12.2026
+ln	wenigdeutsch	Nachweis fehlt viele, du Leute sagen schnell bringen	-
+ln	rede	Grüß dich, in Testdorf haben sie wieder vergessen, die Nachweise abzugeben, mahn das doch bitte freundlich, aber bestimmt an	ort=Testdorf BÜ
+ln_foto	mundart	I hob an Buidl vom unterschriebnen LN Musterstadt, tua des dazua	ort=Musterstadt Gbf
+ln_foto	mundart	Heft ma das Foto vom unterschriebenen Nachweis Modellingen ran	ort=Modellingen Hbf
+ln_foto	diktat	muster stadt l n mit unter schrift bild speichern	ort=Musterstadt Gbf
+ln_foto	diktat	unter schriebenen zettel modellingen von gestern als foto ab legen	ort=Modellingen Hbf; wann=23.12.2026
+ln_foto	rede	Nach langem Warten ist die Unterschrift aus Übungstal da, ich hab ein Foto gemacht, bitte pack das an den passenden Nachweis	ort=Übungstal Tunnel
+kunde_sperre	mundart	Sperr da Kunde Drei, der zahlt ned	kunde=Kunde Drei; text=zahlt nicht
+kunde_sperre	ohnewort	Bei Kunde Zwei ist das Geld jetzt eingegangen, die dürfen wieder bestellen	kunde=Kunde Zwei; text=wieder freigeben
+kunde_regel	ohnewort	Kunde Eins möchte künftig nur noch eine Sammelrechnung am Monatsende	kunde=Kunde Eins; text=Sammelrechnung monatlich
+kunde_regel	ohnewort	Kunde Eins zahlt erst nach 45 Tagen, so ist es vereinbart, hinterleg das	kunde=Kunde Eins; text=Zahlungsziel 45 Tage
+kunde_regel	wenigdeutsch	Für Kunde Drei immer Monat, so einstellen	kunde=Kunde Drei; text=monatlich
+kunde_regel	rede	Ich komme gerade aus dem Gespräch mit Kunde Eins, die stellen ihre Buchhaltung um, setz sie bitte ab Januar auf monatliche Abrechnung	kunde=Kunde Eins; text=monatlich; wann=01.01.2027
+kunde_regel	rede	Damit wir das nicht jedes Mal neu überlegen: bei Kunde Zwei gehört zu jeder Rechnung der unterschriebene Nachweis, mach daraus eine feste Regel	kunde=Kunde Zwei; text=Rechnung nur mit unterschriebenem Nachweis
+kunde_regel	fehlt	Leg für Kunde Zwei eine neue Regel fest	fragt=text
+kunde_neu	mundart	Da is a neiche Firma, Beispiel Gleisbau, trag de als Kunden ei	kunde=Beispiel Gleisbau
+re-zeitraum	mundart	Die UE-2 gehd vom 16.12. bis 31.12., trag den Zeitraum ei	text=UE-2; wann=16.12.2026-31.12.2026
+re-zeitraum	mundart	Op dr Reschnung UE-4 moss als Leistungszigg dä 7. bes 13. Dezember stonn	text=UE-4; wann=07.12.2026-13.12.2026
+re-zeitraum	ohnewort	Rechnung UE-4 muss die Zeit vom 21. bis 23.12. ausweisen	text=UE-4; wann=21.12.2026-23.12.2026
+re-zeitraum	fehlt	Ändere den Leistungszeitraum auf der Rechnung UE-3	fragt=wann
+ln-erwartung	mundart	Bestätig, dass in Testdorf in dr KW 51 gschafft worda isch, dr Kunde hot's gsait	ort=Testdorf BÜ; wann=14.12.2026-20.12.2026; text=Kunde hat bestätigt
+ln-erwartung	mundart	Hak ma ab, dass Modellingen am Dienstag jeleistet wurde, der Bauleiter sagt ja	ort=Modellingen Hbf; wann=22.12.2026; text=Bauleiter bestätigt
+ln-erwartung	ohnewort	Kunde Zwei sagt, in Testdorf sei in KW 50 alles wie bestellt gemacht worden	ort=Testdorf BÜ; wann=07.12.2026-13.12.2026; kunde=Kunde Zwei
+ln-erwartung	zwei	Bestätig die Leistung in Testdorf von gestern und setz den Nachweis auf hoch	ort=Testdorf BÜ; wann=23.12.2026
+ln-prio	mundart	Setz den Leischtungsnachweis Testdorf vom Mittwoch uff niedrig, dr Kunde hot Zeit	ort=Testdorf BÜ; wann=23.12.2026; text=niedrig
+ln-prio	mundart	Dor Zettel Übungstal gann warten, Prio runter, nu	ort=Übungstal Tunnel; text=niedrig
+ln-prio	diktat	priorität leistungs nachweis beispiel hausen auf hoch	ort=Beispielhausen Bf; text=hoch
+ln-prio	diktat	modellingen leistungs nachweis vom zwei und zwanzigsten auf normal	ort=Modellingen Hbf; wann=22.12.2026; text=normal
+ln-prio	ohnewort	Der Zettel Musterstadt kann bis Februar liegen, das soll man ihm ansehen	ort=Musterstadt Gbf; text=niedrig
+ln-prio	kurz	LN Beispielhausen Prio hoch	ort=Beispielhausen Bf; text=hoch
+ln-prio	fehlt	Ändere die Priorität vom Leistungsnachweis Testdorf	fragt=text
+ln-zeit-um	mundart	Schieb ma den Leistungszeitraum von Übungstal rüber nach Beispielhausen	ort=Beispielhausen Bf; text=von Übungstal Tunnel
+ln-zeit-um	diktat	hänge den leistungs zeit raum beispiel hausen um auf übungs tal	ort=Übungstal Tunnel; text=von Beispielhausen Bf
+ln-zeit-um	diktat	leistungszeitraum test dorf um hängen nach modellingen ka we zwei und fünfzig	ort=Modellingen Hbf; wann=21.12.2026-27.12.2026; text=von Testdorf BÜ
+ln-zeit-um	ohnewort	Die KW 51 läuft unter Modellingen, gearbeitet wurde in dem Zeitraum aber in Beispielhausen	ort=Beispielhausen Bf; wann=14.12.2026-20.12.2026; text=von Modellingen Hbf
+ln-zeit-um	ohnewort	Der Leistungszeitraum hängt bei Testdorf und gehört eigentlich zum Übungstal	ort=Übungstal Tunnel; text=von Testdorf BÜ
+ln-zeit-um	rede	Ich hab mich beim Erfassen verklickt, der ganze Leistungszeitraum der KW 51 von Testdorf sollte bei Beispielhausen liegen, häng ihn bitte dorthin	ort=Beispielhausen Bf; wann=14.12.2026-20.12.2026; text=von Testdorf BÜ
+ln-zeit	mundart	Nimm an Zeitraum vo Musterstadt am 18. so in den Nachweis	ort=Musterstadt Gbf; wann=18.12.2026
+ln-zeit	mundart	Dä Leistungszigg för Probeheim vun jestern kannste övvernemme	ort=Probeheim Strecke; wann=23.12.2026
+ln-zeit	ohnewort	Was in Musterstadt letzte Woche gelaufen ist, soll so als Leistungszeit in den Nachweis einfließen	ort=Musterstadt Gbf; wann=14.12.2026-20.12.2026
+ln-zeit	wenigdeutsch	Beispielhausen Woche 50 Leistungszeit nehmen	ort=Beispielhausen Bf; wann=07.12.2026-13.12.2026
+ln-zeit	fehlt	Übernimm den Leistungszeitraum für Beispielhausen	fragt=wann
+ln-los	mundart	Kopple den Leischtungsnachweis Beispielhausen vom 13.07. vom Projekt ab, der ghört do ned na	ort=Beispielhausen Bf; wann=13.07.2026; text=falsch zugeordnet
+ln-los	mundart	Mach ma den Nachweis Musterstadt vom Projekt los	ort=Musterstadt Gbf
+ln-los	wenigdeutsch	Musterstadt Nachweis Projekt falsch, abmachen von Projekt	ort=Musterstadt Gbf
+ln-datei	mundart	Schmeiß as PDF beim LN Testdorf raus, des is des verkehrte	ort=Testdorf BÜ; text=falsche Datei
+ln-datei	mundart	Beim Zettel Probeheim de Datei rausschmeißn, die is doppld drinne	ort=Probeheim Strecke; text=doppelt
+ln-datei	diktat	lösch die datei vom leistungs nachweis übungs tal	ort=Übungstal Tunnel
+ln-datei	diktat	beispiel hausen l n anhang ent fernen falscher scan	ort=Beispielhausen Bf; text=falscher Scan
+ln-datei	ohnewort	Die erste Aufnahme beim Leistungsnachweis Beispielhausen ist abgeschnitten, die brauchen wir nicht mehr	ort=Beispielhausen Bf; text=abgeschnitten
+ln-datei	zwei	Lösch die Datei beim Nachweis Beispielhausen und leg das neue Foto ab	ort=Beispielhausen Bf
+ln-um	mundart	Da LN vo Musterstadt ghört zu Modellingen, ordn den um	ort=Modellingen Hbf; text=von Musterstadt Gbf
+ln-um	diktat	leistungsnachweis probe heim neu zu ordnung baustelle test dorf	ort=Testdorf BÜ; text=von Probeheim Strecke
+ln-um	ohnewort	Den Zettel von Übungstal hat jemand der falschen Baustelle verpasst, er ist aus Probeheim	ort=Probeheim Strecke; text=von Übungstal Tunnel
+ln-um	wenigdeutsch	Nachweis Musterstadt falsch Ort, richtig Übungstal, ändern Zettel	ort=Übungstal Tunnel; text=von Musterstadt Gbf
+ln-um	kurz	LN Übungstal → Testdorf	ort=Testdorf BÜ; text=von Übungstal Tunnel
+ln-um	zwei	Häng den Nachweis Beispielhausen auf Modellingen um und nimm ihn dann an	ort=Modellingen Hbf; text=von Beispielhausen Bf
+ln-um	fehlt	Der Leistungsnachweis Testdorf hängt falsch, häng ihn um	fragt=ort
+re_bezahlt	mundart	Die UE-3 is bejlichen, mach ma nen Haken	text=UE-3
+re_bezahlt	mundart	Für de UE-1 is's Geld angegomm, nu trag's ei	text=UE-1
+re_bezahlt	ohnewort	Laut Kontoauszug von Dienstag ist UE-4 ausgeglichen	text=UE-4; wann=22.12.2026
+re_bezahlt	ohnewort	Endlich hat Kunde Zwei die UE-1 beglichen	text=UE-1; kunde=Kunde Zwei
+re_bezahlt	wenigdeutsch	Rechnung UE-2 Geld da, schreiben bezahlt	text=UE-2
+re_bezahlt	kurz	UE-2 bezahlt	text=UE-2
+ln_woche_zu	diktat	woche fünfzig leistungs nachweise ab schließen punkt	wann=07.12.2026-13.12.2026
+ln_woche_zu	ohnewort	Die Woche vom 14. bis 20. ist in Sachen Leistungsnachweise erledigt und soll gesperrt werden	wann=14.12.2026-20.12.2026
+ln_woche_zu	kurz	LN-Woche 50 abschließen	wann=07.12.2026-13.12.2026
+ln_woche_auf	zwei	Öffne die KW 50 der Leistungsnachweise und leg das Foto von Testdorf ab	wann=07.12.2026-13.12.2026
+ln_woche_auf	fehlt	Mach die abgeschlossene Nachweiswoche wieder auf	fragt=wann
+ln_ausnahme	diktat	für beispiel hausen kommt am acht zehnten kein leistungs nachweis	ort=Beispielhausen Bf; wann=18.12.2026
+ln_nein	ohnewort	Auf dem eingereichten Zettel Modellingen ist die Unterschrift vergessen worden, so lasse ich den nicht durch, der muss wieder raus zum Einreicher	ort=Modellingen Hbf; text=Unterschrift fehlt
+ln_nein	ohnewort	Bei meiner Prüfung fällt Übungstal vom Dienstag durch, die Zeiten sind durchgestrichen	ort=Übungstal Tunnel; wann=22.12.2026; text=Zeiten durchgestrichen
+ln_nein	wenigdeutsch	Testdorf Nachweis Name fehlt, ich nicht annehmen, zurück	ort=Testdorf BÜ; text=Name fehlt
+ln_nein	rede	Sag der Truppe nicht, ich sei kleinlich, aber den Nachweis aus Probeheim weise ich zurück, da ist Kaffee drüber gelaufen	ort=Probeheim Strecke; text=verschmutzt
+ln_nein	zwei	Gib den Nachweis Musterstadt zurück und schreib der Sakra, was fehlt	ort=Musterstadt Gbf
+ln_ja	diktat	nimm den leistungs nachweis übungs tal an	ort=Übungstal Tunnel
+ln_ja	diktat	ähm beispiel hausen nachweis gestern an genommen setzen	ort=Beispielhausen Bf; wann=23.12.2026
+ln_ja	ohnewort	Ich hab den eingereichten Zettel aus Modellingen durchgesehen, da ist alles drauf, was drauf gehört	ort=Modellingen Hbf
+ln_ja	rede	Schönen Feierabend vorweg, und bevor ich gehe: den Nachweis Probeheim von gestern bitte noch als akzeptiert eintragen	ort=Probeheim Strecke; wann=23.12.2026
+lnbereit	mundart	Richt d'Leischtungsnachweis von dr KW 51 fir da Kunde Eins her	wann=14.12.2026-20.12.2026; kunde=Kunde Eins
+lnbereit	diktat	vor bereitung leistungsnachweise modellingen montag punkt	ort=Modellingen Hbf; wann=28.12.2026
+lnbereit	rede	Bevor das neue Jahr losgeht, könntest du für Beispielhausen die Nachweise vorbereiten, die Leute fangen dort am vierten an	ort=Beispielhausen Bf; wann=04.01.2027
+lnbereit	fehlt	Bereite die Leistungsnachweise für Kunde Eins vor	fragt=wann
+meldungag	mundart	Richt a Meldung an da Auftraggeber fir Musterstadt her: zwoi Stunda Verzug	ort=Musterstadt Gbf; text=zwei Stunden Verzögerung
+meldungag	mundart	Donn för dä Opdraachjevver vun Probeheim en Meldung schrieve, mer fange speder aan	ort=Probeheim Strecke; text=späterer Beginn
+meldungag	ohnewort	In Übungstal stehen wir seit einer halben Stunde, weil die Sperrpause nicht kam, das soll der Auftraggeber schriftlich haben	ort=Übungstal Tunnel; text=Sperrpause nicht gekommen
+meldungag	wenigdeutsch	Auftraggeber Modellingen Nachricht: Problem mit Strom, vorbereiten	ort=Modellingen Hbf; text=Stromproblem
+meldungag	fehlt	Bereite eine Meldung an den Auftraggeber vor, wir sind verspätet	fragt=ort
+monatsbericht	mundart	Dor Monatsbericht Oktober muss noch naus, bereit dn vor, nu	wann=01.10.2026-31.10.2026
+monatsbericht	ohnewort	Der Dezember ist fast rum und die Leitung soll schriftlich lesen, dass wir keinen Unfall hatten	wann=01.12.2026-31.12.2026; text=kein Unfall
+monatsbericht	ohnewort	Zum Monatsende muss wieder die Zusammenfassung raus, Stand Dezember: Personal knapp	wann=01.12.2026-31.12.2026; text=Personal knapp
+monatsbericht	zwei	Bereite den Monatsbericht für Dezember vor und simuliere danach den Abschluss	wann=01.12.2026-31.12.2026
+abschlusssim	diktat	ab schluss simu lation ohne offene punkte starten	-
+abschlusssim	ohnewort	Ich will sehen, wie der Abschluss aussähe, wenn alles Offene erledigt wäre, ohne wirklich etwas zu buchen	-
+abschlusssim	ohnewort	Bevor wir echt abschließen, hätte ich gern eine Generalprobe ohne die Altlasten	-
+kosten-zuordnen	rede	Die Buchhaltung beschwert sich, dass unsere Ausgaben nirgends verbucht sind, häng doch bitte sämtliche offenen Kosten an die passenden Projekte	-

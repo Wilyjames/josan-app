@@ -1,0 +1,178 @@
+sch-bezahlt	mundart	Dä Arvid singe Staplerkurs es berapp, schriev bezahlt dran	wer=Arvid Brachfeld; text=Stapler
+sch-bezahlt	mundart	De Funkschulung vun de Cleo is betahlt, ne	wer=Cleo Musterfeld; text=Funk
+bw-vorschlag	ohnewort	Mit dem was da für Linus zur Entscheidung steht bin ich einverstanden	wer=Linus Tannreich; text=annehmen
+bw-vorschlag	rede	Hallo, ich habe mir den Notenvorschlag für Joris angesehen und nach dem Gespräch mit dem Vorarbeiter lehne ich ihn ab	wer=Joris Fernbach; text=ablehnen
+bw-vorschlag	zwei	Nimm den Notenvorschlag für Elif an und schreib den Vorarbeitern dass Bewertungen durch sind	wer=Elif Übungsberg; text=annehmen
+bw-schuld	mundart	Beim Material vergesse isch d Alba schuld, trag des so ei	wer=Alba Testmann; text=schuld
+bw-schuld	ohnewort	Nach allem was ich gehört habe war das eindeutig Linus sein Versäumnis	wer=Linus Tannreich; text=schuld
+bw-schuld	rede	Du, so leid es mir tut, nach der Stellungnahme bleibt es dabei, Sverre hat den Vorfall selber verursacht, halt das fest	wer=Sverre Morgental; text=schuld
+bw-schuld	fehlt	Bei Piets Vorfall muss die Schuldfrage entschieden werden	wer=Piet Entwurf; fragt=text
+bw-antwort	mundart	Dr Linus sagt zu dem Vorfall, sein Wecker isch hee gwä, schreib des als Antwort	wer=Linus Tannreich; text=Wecker kaputt
+bw-antwort	mundart	Die Cleo hat jesacht, se hätt de Plan zu spät jekricht, nu trach das als ihre Antwort ein	wer=Cleo Musterfeld; text=Plan zu spät bekommen
+bw-antwort	diktat	antwort enno zum vorfall ich war krank	wer=Enno Sandmark; text=Ich war krank
+bw-antwort	diktat	stellung nahme joris fern bach das gitter war schon kaputt	wer=Joris Fernbach; text=Das Gitter war schon kaputt
+bw-antwort	ohnewort	Von Bruno kam per Telefon: man habe ihm das Material nie übergeben, bitte beim Vorfall vermerken	wer=Bruno Probst-Probe; text=Material wurde nie übergeben
+bw-antwort	ohnewort	Linus behauptet, pünktlich am Tor gestanden zu haben, das soll neben dem Vorfall stehen	wer=Linus Tannreich; text=War pünktlich am Tor
+bw-antwort	fehlt	Arvid hat sich zum Vorfall geäußert, trag die Antwort ein	wer=Arvid Brachfeld; fragt=text
+bw-erledigt	mundart	Am Sverre sei Vorfall konnst abschliaßn	wer=Sverre Morgental
+bw-erledigt	mundart	Die Sache mit Arvid in Musterstadt is durch, mach den Vorfall zu, wa	wer=Arvid Brachfeld; ort=Musterstadt Gbf
+bw-erledigt	zwei	Setz Cleos Vorfall auf erledigt und trag Cleo morgen als Schlechtwetter ein	wer=Cleo Musterfeld
+bw-loeschen	mundart	Schmeiß an Vorfall vo da Cleo raus, des is nia bassiert	wer=Cleo Musterfeld
+bw-loeschen	diktat	vorfall bruno probst probe löschen	wer=Bruno Probst-Probe
+bw-loeschen	ohnewort	Sverre steht mit einem Vorfall drin, der eigentlich zu einer anderen Firma gehört, der hat bei uns nichts zu suchen	wer=Sverre Morgental
+bw-loeschen	ohnewort	Ich habe zum Testen einen Vorfall bei Arvid erfasst, der soll wieder spurlos weg	wer=Arvid Brachfeld; text=Test
+bw-loeschen	wenigdeutsch	Alba Vorfall falsch, nicht Alba, löschen bitte	wer=Alba Testmann
+bw-loeschen	rede	Du, der Vorarbeiter hat sich im Namen geirrt und Dario hat damit nichts zu tun, lösch den angelegten Vorfall bitte wieder	wer=Dario Beispiel
+bw-neu	mundart	Schreib an Vorfall für an Arvid: ohne Helm am Gleis gstandn	wer=Arvid Brachfeld; text=ohne Helm am Gleis
+bw-neu	rede	Hallo, ich muss leider was melden, der Linus hat in Musterstadt die Absperrung offen stehen lassen und ist in die Pause, erfass das als Vorfall	wer=Linus Tannreich; ort=Musterstadt Gbf; text=Absperrung offen gelassen
+bw-punkt-weg	mundart	Tua an Minuspunkt vom Sverre wieda weg	wer=Sverre Morgental
+bw-punkt-weg	mundart	Dä Abzoch beim Enno wor ne Fähler, maach dä röckjängich	wer=Enno Sandmark
+bw-punkt-weg	ohnewort	Enno hat zu Unrecht einen Punkt weniger, weil ich die falsche Zeile erwischt habe	wer=Enno Sandmark; text=falsche Zeile
+bw-punkt-weg	rede	Hallo, ich habe mit Arvid geredet und der Grund für den Abzug stimmt einfach nicht, nimm den bitte aus der Bewertung wieder heraus	wer=Arvid Brachfeld
+bw-punkt	mundart	Mach beim Dario nen Minus in die Bewertung, Stundenzettel zu spät	wer=Dario Beispiel; text=Stundenzettel zu spät
+bw-punkt	mundart	De Alba kriecht e Punkt in de Bewertung, weil se super abgesperrt hat	wer=Alba Testmann; text=sehr gut abgesperrt
+bw-punkt	kurz	Enno Minus: unrasiert	wer=Enno Sandmark; text=Minus, unrasiert
+bw-punkt	fehlt	Arvid soll was in die Bewertung bekommen, trag das ein	wer=Arvid Brachfeld; fragt=text
+qa-freigabe-weg	mundart	Dr Kontrollboge Testdorf isch doch ned in Ordnung, nimm d QM-Freigab zrück	text=Kontrollbogen Testdorf
+qa-freigabe-weg	mundart	Ziag de Freigab vom QM fürn Sicherungsplan Übungstal wieda ei	text=Sicherungsplan Übungstal
+qa-freigabe-weg	diktat	ähm check liste fuhr park q m frei gabe äh auf heben	text=Checkliste Fuhrpark
+qa-freigabe-weg	wenigdeutsch	Freigabe Vorlage Bericht zurück, nicht gut	text=Vorlage Bericht
+qa-freigabe-weg	rede	Du, bevor die Kollegen draußen nach dem falschen Blatt arbeiten, nimm bei der Unterweisung Gleisbau die QM-Freigabe wieder raus	text=Unterweisung Gleisbau
+qa-freigabe-weg	kurz	Freigabe Baustellen-Check zurück	text=Baustellen-Check
+qa-freigabe	mundart	De Vorlage Tagesbericht kriecht jetz de Freigabe vom QM, nu mach	text=Vorlage Tagesbericht
+qa-freigabe	diktat	q m frei gabe notfall plan modellingen er teilen	text=Notfallplan Modellingen
+qa-freigabe	diktat	ähm sperr plan beispiel hausen äh frei gabe q m	text=Sperrplan Beispielhausen
+qa-freigabe	diktat	vor lage über gabe proto koll ist frei gegeben ein tragen	text=Vorlage Übergabeprotokoll
+qa-freigabe	ohnewort	Am Lageplan Musterstadt hat das QM nichts mehr zu meckern, die Leute dürfen damit arbeiten	text=Lageplan Musterstadt
+qa-freigabe	wenigdeutsch	QM sagt OK für Liste Check Testdorf, Freigabe machen	text=Checkliste Testdorf
+qa-freigabe	fehlt	Ich will die QM-Freigabe erteilen, mach das mal	fragt=text
+qa-befund-aufgabe	diktat	ähm zum befund probe heim äh sverre soll unter weisen	wer=Sverre Morgental; ort=Probeheim Strecke; text=unterweisen
+qa-befund-zu	mundart	De Befund in Modellinge is fäddisch, nu schließ den	ort=Modellingen Hbf
+qa-befund-zu	diktat	den be fund test dorf zu machen nach weis foto liegt vor	ort=Testdorf BÜ; text=Nachweis Foto
+qa-befund-zu	diktat	ähm befund probe heim äh als er ledigt schließen	ort=Probeheim Strecke
+qa-befund-zu	ohnewort	Der Befund zu Testdorf taucht noch in der Statistik als offen auf, obwohl längst gestreut ist	ort=Testdorf BÜ; text=gestreut
+qa-dossier-loesung	diktat	dossier beispiel hausen lösung be stätigen	ort=Beispielhausen Bf
+qa-dossier-loesung	ohnewort	Was im Dossier Übungstal als Ausweg beschrieben ist funktioniert wirklich, das kann ich unterschreiben	ort=Übungstal Tunnel
+qa-dossier-loesung	wenigdeutsch	Musterstadt Dossier Problem fertig, Lösung stimmt	ort=Musterstadt Gbf
+qa-dossier-weiter	mundart	Reich ma dit Dossier Übungstal an die Einsatzleitung durch	ort=Übungstal Tunnel; text=Einsatzleitung
+qa-dossier-weiter	ohnewort	Beim Dossier Übungstal sind wir durch, jetzt ist der Fuhrpark am Zug	ort=Übungstal Tunnel; text=Fuhrpark
+qa-dossier-weiter	ohnewort	Das Dossier Modellingen gehört nicht zu uns, das ist eine reine Lohnsache	ort=Modellingen Hbf; text=Lohn
+qa-dossier-weiter	wenigdeutsch	Dossier Probeheim nicht wir, schicken QM	ort=Probeheim Strecke; text=QM
+qa-dossier-spaeter	ohnewort	Zum Dossier Übungstal komme ich vor Neujahr nicht mehr, am 05.01. schaue ich es mir an	ort=Übungstal Tunnel; wann=05.01.2027
+qa-dossier-spaeter	ohnewort	Das Dossier Beispielhausen soll mir erst Anfang Februar wieder unter die Nase kommen	ort=Beispielhausen Bf; wann=01.02.2027
+kt-zurueck	mundart	Ziag bei da Kettn Musterstadt an letzten Schritt zruck, war z früah	ort=Musterstadt Gbf; text=zu früh
+kt-zurueck	mundart	Die Kette Übungstal eenen Schritt zurück, wa, da fehlte noch wat	ort=Übungstal Tunnel
+kt-zurueck	diktat	ähm muster stadt kette äh einen schritt zurück	ort=Musterstadt Gbf
+kt-zurueck	wenigdeutsch	Kette Musterstadt letzte Schritt falsch, zurück machen	ort=Musterstadt Gbf
+kt-zurueck	wenigdeutsch	Testdorf Kette ein zurück bitte, Fehler ich	ort=Testdorf BÜ
+kt-zurueck	kurz	Kette Beispielhausen: Schritt zurück	ort=Beispielhausen Bf
+kt-abbrechen	mundart	D Kette Probeheim brichsch ab, dr Auftrag goht weiter	ort=Probeheim Strecke; text=Auftrag läuft weiter
+kt-abbrechen	diktat	den bau stellen ab schluss probe heim komplett stoppen	ort=Probeheim Strecke
+kt-abbrechen	ohnewort	Kunde Drei hat Übungstal nachbestellt, die Baustelle wird also gar nicht abgeschlossen und die Kette braucht keiner	kunde=Kunde Drei; ort=Übungstal Tunnel; text=Nachbestellung
+kt-abbrechen	ohnewort	Modellingen läuft bis März weiter, der begonnene Abschluss ist damit komplett hinfällig	ort=Modellingen Hbf; text=läuft bis März
+kt-abbrechen	zwei	Brich die Kette Probeheim ab und bereite dafür die von Testdorf vor	ort=Probeheim Strecke
+kt-schritt	diktat	kette beispiel hausen nächsten schritt aus führen	ort=Beispielhausen Bf
+kt-schritt	wenigdeutsch	Musterstadt Kette weiter machen, nächste	ort=Musterstadt Gbf
+kt-schritt	kurz	Beispielhausen: nächster Kettenschritt	ort=Beispielhausen Bf
+kt-start	diktat	ab schluss der bau stelle beispiel hausen vor bereiten	ort=Beispielhausen Bf
+kt-start	ohnewort	Der Auftrag Modellingen läuft aus, da brauchen wir jetzt den Fahrplan fürs Dichtmachen	ort=Modellingen Hbf
+kt-start	ohnewort	Kunde Zwei will Beispielhausen zum Jahresende übergeben haben, die Schritte dafür fehlen noch	kunde=Kunde Zwei; ort=Beispielhausen Bf; wann=31.12.2026
+kt-start	ohnewort	Probeheim geht zu Ende und bisher hat keiner den Ablauf zum Fertigmachen angestoßen	ort=Probeheim Strecke
+kt-start	rede	Du, in Modellingen stehen nur noch die letzten Gitter, stoß bitte jetzt schon mal die Vorbereitung für den Abschluss an	ort=Modellingen Hbf
+kt-start	zwei	Bereite den Abschluss von Probeheim vor und bestell Warnwesten nach	ort=Probeheim Strecke
+befund-neu	diktat	ähm befund übungs tal äh flucht weg nicht be schildert	ort=Übungstal Tunnel; text=Fluchtweg nicht beschildert
+befund-neu	ohnewort	Beim QM-Rundgang in Beispielhausen lag kein Aushang mit Notrufnummern, das muss als Feststellung mit Frist Ende Januar rein	ort=Beispielhausen Bf; text=Aushang Notrufnummern fehlt; wann=31.01.2027
+befund-neu	rede	Du, die Kontrolle heute in Probeheim hat ergeben, dass die Ladegeräte offen im Regen stehen, nimm das als neuen Befund auf	ort=Probeheim Strecke; text=Ladegeräte offen im Regen; wann=24.12.2026
+korb_zeigen	diktat	ähm zeig mir die ge löschten sachen	-
+korb_zeigen	ohnewort	Ich will erst mal sehen, was in letzter Zeit alles weggeworfen wurde, noch nichts zurückholen	-
+korb_zeigen	fehlt	Zeig mir den Papierkorb von der einen Abteilung	fragt=text
+korb_holen	diktat	den zu letzt gelöschten ein trag zurück holen	text=zuletzt gelöschter Eintrag
+korb_holen	ohnewort	Absperrbaken führen wir doch weiter, der entsorgte Artikel soll wieder in der Liste stehen	text=Artikel Absperrbake
+korb_holen	ohnewort	Was ich gerade im Lager weggeklickt habe, war falsch, das soll wieder da sein	text=zuletzt Gelöschtes im Lager
+korb_holen	wenigdeutsch	Kastenwagen 1 falsch weg, zurück aus Müll bitte	wagen=Kastenwagen 1
+korb_holen	zwei	Stell den gelöschten Kastenwagen 2 wieder her und schreib den Fahrern dass er verfügbar ist	wagen=Kastenwagen 2
+korb_holen	fehlt	Hol das Gelöschte aus dem Papierkorb wieder raus	fragt=text
+dokument	mundart	Vom Enno braucha ma no den Führerschein, frog an o	wer=Enno Sandmark; text=Führerschein
+dokument	diktat	ähm arvid äh soll seine kranken kassen karte hoch laden	wer=Arvid Brachfeld; text=Krankenkassenkarte
+dokument	ohnewort	Ennos unterschriebene Datenschutzerklärung liegt uns immer noch nicht vor	wer=Enno Sandmark; text=Datenschutzerklärung
+dokument	rede	Du, die Alba hat gestern gesagt, der Staplerschein liege daheim, fordere ihn doch bitte offiziell über die App an	wer=Alba Testmann; text=Staplerschein
+dokument	kurz	Joris: Impfpass anfordern	wer=Joris Fernbach; text=Impfpass
+dokument	zwei	Fordere von Arvid den SA-Nachweis an und lade Arvid zur App ein	wer=Arvid Brachfeld; text=SA-Nachweis
+dokument	fehlt	Von Bruno fehlt noch ein Dokument, fordere das an	wer=Bruno Probst-Probe; fragt=text
+abweichung	mundart	Schriev en Abweichung för Modellinge: Trepp vereis, nix jestreut	ort=Modellingen Hbf; text=Treppe vereist, nicht gestreut
+abweichung	mundart	Beispielhausen Bahnhof, de Absperrung is umgegippt, nu nimm das als Abweichung uff	ort=Beispielhausen Bf; text=Absperrung umgekippt
+massnahme	diktat	maß nahme muster stadt sverre ab sperrung ver stärken bis acht und zwanzigsten	wer=Sverre Morgental; ort=Musterstadt Gbf; text=Absperrung verstärken; wann=28.12.2026
+massnahme	ohnewort	Damit das in Beispielhausen nicht nochmal passiert, soll Elif ab jetzt jeden Morgen die Absperrung kontrollieren	wer=Elif Übungsberg; ort=Beispielhausen Bf; text=jeden Morgen Absperrung kontrollieren
+massnahme	rede	Du, damit die Sache in Probeheim nicht liegen bleibt, trag bitte eine Maßnahme ein, Sverre soll den Container versetzen lassen	wer=Sverre Morgental; ort=Probeheim Strecke; text=Container versetzen lassen
+massnahme	kurz	Maßnahme Musterstadt: nachstreuen	ort=Musterstadt Gbf; text=nachstreuen
+schulung	mundart	Dr Linus goht am 14.1. zur Erschte Hilfe, leg d Schulung a	wer=Linus Tannreich; text=Erste Hilfe; wann=14.01.2027
+schulung	mundart	Meld an Enno zum Brandschutz am 20. Januar o	wer=Enno Sandmark; text=Brandschutz; wann=20.01.2027
+einladung	mundart	Schick dem Elif a Eiladung für d App	wer=Elif Übungsberg
+einladung	mundart	Schick ma Enno den Link zur App, der is noch nich drin	wer=Enno Sandmark
+einladung	diktat	ein ladung an alba test mann ver schicken	wer=Alba Testmann
+einladung	wenigdeutsch	Linus App noch nicht, du Einladung schicken	wer=Linus Tannreich
+einladung	wenigdeutsch	Neue Kollege Enno Handy Programm, bitte einladen	wer=Enno Sandmark
+einladung	rede	Du, damit die Stundenzettel nicht wieder auf Papier kommen, hol den Arvid doch endlich per Einladung mit ins System	wer=Arvid Brachfeld
+einladung	zwei	Lad Alba zur App ein und trag beim Vertrag Vollzeit ein	wer=Alba Testmann
+person_notfall	diktat	cleo muster feld im not fall partner anrufen null eins fünf eins sechs sechs sechs	wer=Cleo Musterfeld; text=Partner, 0151 666
+person_notfall	ohnewort	Elif möchte, dass im Ernstfall der Onkel informiert wird, Nummer 0176 1231231	wer=Elif Übungsberg; text=Onkel, 0176 1231231
+person_notfall	ohnewort	Linus hat sich getrennt, bei Unfällen soll nun der beste Freund Bescheid kriegen, 0160 5551234	wer=Linus Tannreich; text=Freund, 0160 5551234
+person_notfall	rede	Du, für die Nachtschicht im Tunnel will ich das vollständig haben, beim Joris ist als Notfallkontakt die Mutter mit 0160 4040404 einzutragen	wer=Joris Fernbach; text=Mutter, 0160 4040404
+konto_loeschen	wenigdeutsch	Enno Konto App weg machen ganz, nie mehr	wer=Enno Sandmark
+konto_loeschen	wenigdeutsch	Arvid Benutzer löschen bitte, fertig alles	wer=Arvid Brachfeld
+konto_loeschen	rede	Du, die Chefin und ich sind uns einig, sperren reicht bei Joris nicht, das Konto soll richtig gelöscht werden	wer=Joris Fernbach
+konto_loeschen	kurz	Albas Konto löschen	wer=Alba Testmann
+konto_passwort	mundart	Hau ma der Elif nen neuet Passwort raus	wer=Elif Übungsberg
+konto_passwort	diktat	neues pass wort für alba test mann	wer=Alba Testmann
+konto_passwort	diktat	ähm cleo braucht äh ein neues pass wort schicken	wer=Cleo Musterfeld
+konto_passwort	diktat	dario bei spiel pass wort neu ver senden	wer=Dario Beispiel
+konto_passwort	ohnewort	Piet tippt dauernd das Falsche ein und erinnert sich nicht, womit Piet sich anmelden soll	wer=Piet Entwurf
+konto_passwort	ohnewort	Enno hat ein neues Handy und das alte Kennwort liegt irgendwo auf dem kaputten	wer=Enno Sandmark
+konto_passwort	zwei	Schick Cleo ein neues Passwort und trag Cleo morgen Kurzarbeit ein	wer=Cleo Musterfeld
+konto_sperren	diktat	alba test mann ent sperren bitte	wer=Alba Testmann; text=öffnen
+konto_sperren	ohnewort	Dario ist freigestellt und soll ab sofort nichts mehr in der App sehen können, gelöscht wird aber noch nichts	wer=Dario Beispiel; text=sperren
+konto_sperren	fehlt	Sperr mal den Zugang, da stimmt was nicht	text=sperren; fragt=wer
+konto_rolle	mundart	De Arvid is nu widder normaler Mitarbeiter, stuf den in dr Rolle zurück	wer=Arvid Brachfeld; text=Mitarbeiter
+konto_rolle	diktat	dario bei spiel rolle auf statistiker um stellen	wer=Dario Beispiel; text=Statistiker
+konto_rolle	ohnewort	Piet übernimmt ab Januar die Unterkünfte und braucht in der App die Ansicht, die dazu gehört	wer=Piet Entwurf; text=Unterkunft; wann=01.01.2027
+konto_rolle	wenigdeutsch	Alba jetzt Chef Team, Rolle neu machen	wer=Alba Testmann; text=Teamleiter
+konto_rolle	wenigdeutsch	Sverre Arbeit anders, Lager, Rolle Material ändern	wer=Sverre Morgental; text=Material
+qm-nachfassen	mundart	Mach ma Druck bei Arvids Spesenantrag, der schmort	wer=Arvid Brachfeld; text=Spesenantrag
+qm-nachfassen	diktat	beim antrag von cleo noch mal nach haken	wer=Cleo Musterfeld; text=Antrag
+qm-nachfassen	diktat	ähm dario urlaub äh immer noch offen nach fragen	wer=Dario Beispiel; text=Urlaubsantrag
+qm-nachfassen	rede	Hallo, die Alba hat mich gerade im Flur abgefangen wegen dem Urlaub im März, fass bitte bei dem Antrag nochmal nach	wer=Alba Testmann; text=Urlaubsantrag März
+nachweispaket	mundart	Pack ma ois Nachweise vo Übungstal in oa Paket	ort=Übungstal Tunnel
+nachweispaket	mundart	Nu stell mer de Nachweise von Probeheim als Baget zsamme	ort=Probeheim Strecke
+nachweispaket	diktat	alle nachweise test dorf zu sammen als paket	ort=Testdorf BÜ
+nachweispaket	rede	Hallo, die Bahn hat eben angefragt, ob unsere Leute in Testdorf alle berechtigt waren, stell bitte das Nachweis-Paket dafür zusammen	ort=Testdorf BÜ
+nachweispaket	rede	Du, bevor die Kundin am Montag kommt, hätte ich gern das komplette Nachweispaket zum Projekt Übung Drei auf dem Tisch	text=Projekt Übung Drei; wann=28.12.2026
+dokumonat	diktat	doku mentation q m november er stellen	text=QM; wann=11.2026
+dokumonat	diktat	monats doku fuhr park dezember bitte	text=Fuhrpark; wann=12.2026
+dokumonat	ohnewort	Was der Fuhrpark im Oktober getrieben hat, will die Chefin gesammelt in einem Schriftstück haben	text=Fuhrpark; wann=10.2026
+dokumonat	ohnewort	Für die Ablage fehlt noch der Monatsnachweis der Unterkunft aus dem August	text=Unterkunft; wann=08.2026
+dokumonat	wenigdeutsch	Büro Monat November alles schreiben, Verwaltung Doku	text=Verwaltung; wann=11.2026
+dokumonat	wenigdeutsch	Fuhrpark Papier ganze Monat Dezember machen	text=Fuhrpark; wann=12.2026
+dokumonat	zwei	Erstell die Dokumentation des Fuhrparks für November und erinnere die Fahrer ans Fahrtenbuch	text=Fuhrpark; wann=11.2026
+kontrollbogen	mundart	Maach ens ne Kontrollboge för Modellinge parat	ort=Modellingen Hbf
+kontrollbogen	ohnewort	In Probeheim steht am 05.01. eine Begehung an, die Prüfpunkte sollten vorher auf einem Blatt stehen	ort=Probeheim Strecke; wann=05.01.2027
+auditprobe	diktat	audit probe muster stadt starten	ort=Musterstadt Gbf
+auditprobe	diktat	audit general probe modellingen bitte an stoßen	ort=Modellingen Hbf
+auditprobe	ohnewort	Wenn morgen jemand Musterstadt unter die Lupe nähme, wären wir sauber? Lass den Ernstfall einmal trocken laufen	ort=Musterstadt Gbf
+auditprobe	ohnewort	Für Testdorf hätte ich gern eine Generalprobe, damit uns bei der Zertifizierung nichts überrascht	ort=Testdorf BÜ
+auditprobe	rede	Du, nach der Panne im letzten Jahr möchte die Chefin, dass wir Probeheim vorab einmal probeweise auditieren, starte das bitte	ort=Probeheim Strecke
+aufnahme	wenigdeutsch	Cleo Musterfeld neu Firma, du rein schreiben Person	wer=Cleo Musterfeld
+recht-setzen	diktat	ähm rolle material äh schreib recht auf aufträge weg	text=Material: Schreibrecht Aufträge entziehen
+recht-setzen	ohnewort	Es kann nicht sein, dass jeder Teamleiter die Löhne sieht, das muss für die ganze Rolle zu	text=Teamleiter: Recht Lohn entziehen
+recht-setzen	ohnewort	Alle mit der Rolle Verwaltung scheitern beim Speichern von Verträgen, obwohl genau die das sollen	text=Verwaltung: Schreibrecht Verträge
+recht-setzen	wenigdeutsch	Rolle Material darf schreiben Kleidung, du Erlaubnis machen	text=Material: Schreibrecht Schutzausrüstung
+import-namen	mundart	Nu gümmer dich um de fremden Namen ausm Imbort	-
+import-namen	diktat	ähm die nicht er kannten leute von der import datei äh ver knüpfen	-
+import-namen	ohnewort	In der eingespielten Tankliste steht Tannreich L. als Fremder, das ist doch Linus	wer=Linus Tannreich; text=Tankliste
+import-namen	ohnewort	Seit der Excel-Übernahme gibt es Geisterleute, die eigentlich unsere eigenen Kollegen mit Tippfehlern sind	-
+import-namen	rede	Du, bevor der Lohnlauf startet, müssen die Namen aus dem letzten Import, die niemand erkennt, an die richtigen Mitarbeiter gehängt werden	-
+import-namen	kurz	Importnamen zuordnen bitte	-
+import-namen	fehlt	Ein Name aus dem Import ist unbekannt, ordne den jemandem zu	fragt=wer
+sicherung	mundart	Lad ens de Secherung vum Sonndaach widder en	wann=20.12.2026
+sicherung	diktat	sicherung vom acht zehnten zwölften ein spielen	wann=18.12.2026
+sicherung	rede	Du, als Master darfst nur du das anstoßen lassen, also bring den Datenstand aus dem Backup vom 17.12. zurück	wann=17.12.2026
+sicherung	kurz	Backup von gestern einspielen	wann=23.12.2026

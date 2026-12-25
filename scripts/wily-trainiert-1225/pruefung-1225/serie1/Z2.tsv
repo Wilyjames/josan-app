@@ -1,0 +1,142 @@
+ln_sammel	kurz	ein Gesamt-PDF für Freitag	wann=18.12.2026
+ln_sammel	mundart	Du, tu mir amol älle Leischtungsnachweis von dr letschte Woch in oi Datei nei.	wann=KW 51
+ln_sammel	tipp	sammeldatei leistungsnachweise testdrf	ort=Testdorf BÜ
+ln_sammel	ohnewort	Die Buchhaltung von Kunde Eins will nicht zwölf Anhänge, sondern einen.	kunde=Kunde Eins
+ln_sammel	wenigdeutsch	Ich will ein PDF, alle Nachweis Woche 51 drin.	wann=KW 51
+ln_frei_weg	mundart	Nemmet die Freigab vom Bahnhof Beispielhausen wieder zrück, i han mi vertan.	ort=Beispielhausen Bf
+ln_frei_weg	ohnewort	Der Nachweis Modellingen soll wieder auf ungeprüft, mein Ja war ein Versehen.	ort=Modellingen Hbf
+ln_frei_weg	zwei	Nimm mein Okay zum Nachweis Probeheim vom 21.12. zurück und setz die Priorität auf hoch.	ort=Probeheim Strecke; wann=21.12.2026
+ln_frei_weg	fehlt	Ich muss eine Freigabe zurückholen.	fragt=ort
+buero_kondition_weg	tipp	büro kondition cleo wegnemen	wer=Cleo Musterfeld
+buero_kondition_weg	ohnewort	Bruno wird ab heute nicht mehr nach der Schreibtisch-Abmachung geführt.	wer=Bruno Probst-Probe; wann=24.12.2026
+buero_kondition	rede	Du, die Alba macht jetzt 90 Stunden im Monat Büro, trag das mal so als Kondition ein.	wer=Alba Testmann; menge=90
+buero_kondition	zwei	Trag für Dario 45 Bürostunden im Monat ein und schick mir die Übersicht.	wer=Dario Beispiel; menge=45
+buero_kondition	zwei	Hinterleg bei Bruno 120 Stunden Büro, und bei Cleo ebenfalls.	wer=Bruno Probst-Probe; wer2=Cleo Musterfeld; menge=120
+lnmail_adresse	mundart	Traag ma fürn Kunde Drei die Adress ln@example.net ei, sei so guad.	kunde=Kunde Drei; text=ln@example.net
+lnmail_adresse	tipp	email adrese kunde zwei ln@example.org	kunde=Kunde Zwei; text=ln@example.org
+lnmail_adresse	ohnewort	Kunde Zwei liest nur noch das Postfach einkauf@example.com, merk dir das für die Nachweise.	kunde=Kunde Zwei; text=einkauf@example.com
+lnmail_adresse	fehlt	Trag beim Kunde Zwei die Mailadresse für die Nachweise ein.	kunde=Kunde Zwei; fragt=text
+lnmail_adresse	fehlt	Die Adresse nachweise@example.com muss noch für die Leistungsnachweise hinterlegt werden.	text=nachweise@example.com; fragt=kunde
+lnmail_senden	kurz	Nachweise Projekt Zwei mailen	text=Projekt Übung Zwei
+lnmail_senden	kurz	Kunde Drei Zettel schicken	kunde=Kunde Drei
+lnmail_senden	mundart	Maile Se ma dem Kunde Eins die Nachweise rüber, aber fix.	kunde=Kunde Eins
+lnmail_senden	zwei	Schick die Nachweise von Projekt Übung Zwei an den Kunden und mir eine Kopie.	text=Projekt Übung Zwei
+ln_erhalten	kurz	WhatsApp: Tunnelzettel angekommen	ort=Übungstal Tunnel
+ln_erhalten	fehlt	Gerade kam ein Nachweis per WhatsApp.	fragt=ort
+dk_senden	kurz	Sakra Nachweis Gbf schicken	ort=Musterstadt Gbf
+dk_senden	kurz	LN Tunnel an Sakra	ort=Übungstal Tunnel
+dk_senden	kurz	Sakra soll unterschreiben, Modellingen	ort=Modellingen Hbf
+dk_senden	rede	Du, schick dem Sakra mal den Nachweis von Probeheim rüber, der muss noch unterschreiben.	ort=Probeheim Strecke
+dk_senden	rede	Wily, die Sakra ist noch draußen, gib ihr den Leistungsnachweis von heute aufs Gerät.	wann=24.12.2026
+dk_senden	rede	Ähm, Testdorf KW 51, ab an die Sakra damit.	ort=Testdorf BÜ; wann=KW 51
+dk_fassung	kurz	Modellingen nochmal, neue Ausgabe	ort=Modellingen Hbf
+dk_fassung	mundart	Mach a neie Fassong vom Nachweis am Tunnel, d Zeita hend sich gändert.	ort=Übungstal Tunnel; text=Zeiten geändert
+dk_fassung	wenigdeutsch	Nachweis Beispielhausen alt, machen neu Version.	ort=Beispielhausen Bf
+dk_fassung	zwei	Erstell eine neue Fassung vom Gbf-Nachweis und schick sie dann der Sakra.	ort=Musterstadt Gbf
+dk_abgelehnt	mundart	Die vom Kunde Zwee hänn de Nochweis net akzeptiert, die Paus fehlt.	kunde=Kunde Zwei; text=Pause fehlt
+dk_abgelehnt	wenigdeutsch	Kunde sagen Nachweis Tunnel nicht gut, nicht unterschreiben.	ort=Übungstal Tunnel
+dk_abgelehnt	zwei	Testdorf wurde vom Kunden abgelehnt, und leg gleich eine neue Fassung an.	ort=Testdorf BÜ
+dk_archiv	wenigdeutsch	Alte Zettel Probeheim zu Archiv.	ort=Probeheim Strecke
+dk_archiv	zwei	Archivier den Nachweis Beispielhausen und zeig mir dann die offenen.	ort=Beispielhausen Bf
+dk_feld	rede	Wily, schreib in den Testdorf-Nachweis noch die Gleisnummer 4 rein.	ort=Testdorf BÜ; text=Gleis 4
+dk_feld	mundart	Tua beim Nachweis Modellingen an Beginn auf sechse ändern.	ort=Modellingen Hbf; text=Beginn 06:00
+dk_feld	mundart	Bei Probeheim muss als Bemerkung rein: Nachtschicht, haste det?	ort=Probeheim Strecke; text=Bemerkung Nachtschicht
+dk_feld	tipp	bestelnummer 5520 in ln beispielhausen	ort=Beispielhausen Bf; text=Bestellnummer 5520
+dk_feld	ohnewort	Modellingen braucht noch den Vermerk Gleis 2 gesperrt, setz das drauf.	ort=Modellingen Hbf; text=Gleis 2 gesperrt
+dk_feld	wenigdeutsch	Zettel Beispielhausen, Pause 30, rein machen.	ort=Beispielhausen Bf; text=Pause 30 Minuten
+dk_korrektur	tipp	verlang koreckur gbf: name falsch geschriben	ort=Musterstadt Gbf; text=Name falsch geschrieben
+dk_korrektur	ohnewort	Im Tunnelblatt steckt ein Fehler bei den Stunden, der Aussteller soll das geradeziehen.	ort=Übungstal Tunnel; text=Stunden
+dk_korrektur	fehlt	Verlang eine Korrektur, die Zeiten sind falsch.	fragt=ort; text=Zeiten falsch
+ln_phase	rede	Also Beispielhausen kam unterschrieben zurück, setz das so im Status.	ort=Beispielhausen Bf; text=unterschrieben
+ln_phase	rede	Ähm, Gbf vom Dienstag, der steht falsch, der ist erst offen.	ort=Musterstadt Gbf; wann=22.12.2026; text=offen
+ln_phase	mundart	Stell dr Tunnelnachweis uff versendet, gell.	ort=Übungstal Tunnel; text=versendet
+ln_phase	mundart	Mach ma bei Probeheim den Stand uff abjerechnet.	ort=Probeheim Strecke; text=abgerechnet
+ln_phase	tipp	stand gbf nachweis abgrechnet	ort=Musterstadt Gbf; text=abgerechnet
+gr_massnahme	rede	Du, da liegen noch Maßnahmen rum, schubs die Leute mal an.	-
+gr_massnahme	rede	Ähm, vor den Feiertagen nochmal alle anpingen, die bei Maßnahmen hinterherhängen.	wann=24.12.2026
+gr_massnahme	mundart	Stups den Sverre wegen sei Maßnahm o, de is scho lang fällig.	wer=Sverre Morgental
+gr_massnahme	tipp	erinere alle an ofene maßnamen	-
+kosten_neu	rede	Ähm, Haus Übungsblick, die Reinigung, 40 Euro, buch das bei den Ausgaben.	haus=Haus Übungsblick; betrag=40; text=Reinigung
+kosten_neu	ohnewort	Zwei neue Warnwesten, zusammen 22 Euro, das soll in die Ausgaben.	menge=2; betrag=22; text=Warnwesten
+ln	kurz	fehlende Nachweise anmahnen	-
+ln	rede	Also vom Tunnel hab ich immer noch nix, hak da nach wegen dem Zettel.	ort=Übungstal Tunnel
+ln	tipp	fehlende leistungsnachweise anmanen	-
+ln	tipp	nachweis probeheim fehlt bitte mahnenn	ort=Probeheim Strecke
+ln	wenigdeutsch	Sverre nicht abgeben Zettel Leistung, bitte erinnern.	wer=Sverre Morgental
+ln_foto	mundart	Do isch s Foto vom unterschriebana Zettel vom Tunnel, leg s ab.	ort=Übungstal Tunnel
+ln_foto	ohnewort	Kamera-Bild kommt gleich, das ist der abgezeichnete Zettel von Probeheim.	ort=Probeheim Strecke
+ln_foto	zwei	Häng das Bild vom Tunnelzettel an, und gleich kommt noch eins von Testdorf.	ort=Übungstal Tunnel
+kunde_sperre	kurz	Kunde Zwei wieder freigeben	kunde=Kunde Zwei; text=freigeben
+kunde_sperre	rede	Ähm, die Chefin sagt, Kunde Drei kommt auf die Sperrliste.	kunde=Kunde Drei
+kunde_sperre	mundart	Dr Kunde Zwei zahlt it, den sperrsch jetzt.	kunde=Kunde Zwei
+kunde_sperre	wenigdeutsch	Kunde Zwei nicht mehr arbeiten, blockieren bitte.	kunde=Kunde Zwei
+kunde_regel	rede	Du, mit dem Kunde Drei machen wir das künftig alle zwei Wochen, stell das so ein.	kunde=Kunde Drei; text=alle zwei Wochen
+kunde_regel	rede	Wily, beim Kunde Zwei gilt ab Januar: jede Woche einzeln.	kunde=Kunde Zwei; text=wöchentlich; wann=01.01.2027
+kunde_regel	tipp	kunde zwei auf monatlch setzen	kunde=Kunde Zwei; text=monatlich
+kunde_neu	kurz	neuer Kunde: Probe Bau	kunde=Probe Bau
+kunde_neu	rede	Du, wir haben nen neuen Auftraggeber, Kunde Zwei, leg den mal an.	kunde=Kunde Zwei
+kunde_neu	rede	Also gerade am Telefon, Probe Bau GmbH, die wollen uns buchen, nimm die als Kunde auf.	kunde=Probe Bau GmbH
+kunde_neu	rede	Wily, Kunde Drei gibt's bei uns noch gar nicht im System, mach einen Eintrag.	kunde=Kunde Drei
+kunde_neu	ohnewort	Mit der Firma Testgleis GmbH arbeiten wir ab jetzt zusammen, nimm sie in die Kartei.	kunde=Testgleis GmbH
+re-zeitraum	tipp	re ue2 zeitrum 16 bis 31 dezember	text=UE-2; wann=16.12.2026-31.12.2026
+re-zeitraum	ohnewort	Die UE-1 soll ausweisen, dass wir zwischen dem 3. und 9. Dezember vor Ort waren.	text=UE-1; wann=03.12.2026-09.12.2026
+ln-erwartung	kurz	Modellingen wurde geleistet	ort=Modellingen Hbf
+ln-erwartung	mundart	Dass mir am Tunnel in dr KW 51 gschafft hend, kannsch bestätiga, dr Kunde hot s gsagt.	ort=Übungstal Tunnel; wann=KW 51; text=Kunde bestätigt
+ln-erwartung	mundart	Probeheim am Mittwoch, da ham wa jeliefert, kannste abnicken als erbracht.	ort=Probeheim Strecke; wann=23.12.2026
+ln-erwartung	ohnewort	Kunde Eins sagt selbst, dass wir in Probeheim alles abgeliefert haben, schreib das als Nachweis der Arbeit fest.	kunde=Kunde Eins; ort=Probeheim Strecke
+ln-erwartung	fehlt	Bestätig, dass die Leistung erbracht wurde.	fragt=ort
+ln-prio	zwei	Tunnel auf niedrig stellen und dafür Probeheim hoch.	ort=Übungstal Tunnel; text=niedrig
+ln-prio	fehlt	Beim Nachweis Modellingen soll sich die Dringlichkeit ändern.	ort=Modellingen Hbf; fragt=text
+ln-zeit-um	kurz	Zeiten KW 51: Probeheim→Beispielhausen	ort=Probeheim Strecke -> Beispielhausen Bf; wann=KW 51
+ln-zeit-um	rede	Wily, wir haben die Stunden-Spanne vom Montag auf Testdorf gebucht, die soll aber beim Gbf stehen.	ort=Testdorf BÜ -> Musterstadt Gbf; wann=21.12.2026
+ln-zeit-um	ohnewort	Die erfassten Tage von Testdorf waren in Wahrheit Einsätze in Beispielhausen, zieh sie dorthin.	ort=Testdorf BÜ -> Beispielhausen Bf
+ln-zeit-um	zwei	Schieb den Leistungszeitraum Beispielhausen KW 50 nach Testdorf, den aus KW 51 auch.	ort=Beispielhausen Bf -> Testdorf BÜ; wann=KW 50
+ln-zeit-um	fehlt	Ein Zeitraum muss auf den Gbf umgehängt werden.	ort=Musterstadt Gbf; fragt=ort
+ln-zeit	rede	Ähm, Testdorf KW 52, hol den Zeitraum rein.	ort=Testdorf BÜ; wann=KW 52
+ln-zeit	zwei	Übernimm den Zeitraum Gbf KW 51 und mach dann den Nachweis fertig.	ort=Musterstadt Gbf; wann=KW 51
+ln-zeit	fehlt	Übernimm den Leistungszeitraum für KW 51.	wann=KW 51; fragt=ort
+ln-los	kurz	Gbf-Nachweis vom Projekt lösen	ort=Musterstadt Gbf
+ln-los	kurz	Modellingen ohne Projekt, falsch	ort=Modellingen Hbf; text=falsch zugeordnet
+ln-los	mundart	Mach dr Tunnelnachweis vom Projekt weg, der ghört do it na.	ort=Übungstal Tunnel
+ln-los	ohnewort	Kapp beim Probeheim-Nachweis das Band zum Projekt.	ort=Probeheim Strecke
+ln-datei	kurz	Tunnel-PDF weg damit	ort=Übungstal Tunnel
+ln-datei	rede	Wily, ich hab beim Testdorf-Zettel ausversehen ne Tankquittung hochgeladen, nimm die wieder runter.	ort=Testdorf BÜ; text=Tankquittung
+ln-datei	rede	Ähm, Gbf, die doppelte Datei am Nachweis kann weg.	ort=Musterstadt Gbf; text=doppelt
+ln-um	rede	Ähm, der hängt falsch, von Testdorf weg und an Modellingen dran, der ganze Nachweis.	ort=Testdorf BÜ -> Modellingen Hbf
+ln-um	ohnewort	Verschieb den Zettel vom 21.12. von Beispielhausen hinüber zum Tunnel.	ort=Beispielhausen Bf -> Übungstal Tunnel; wann=21.12.2026
+ln-um	wenigdeutsch	Zettel Testdorf falsch Ort, ist Bahnhof Beispielhausen, ändern bitte.	ort=Testdorf BÜ -> Beispielhausen Bf
+ln-um	fehlt	Häng den Nachweis Beispielhausen woanders hin.	ort=Beispielhausen Bf; fragt=ort
+re_bezahlt	mundart	D Rechnung UE-1 isch zahlt, schreib s nei.	text=UE-1
+re_bezahlt	mundart	Die UE-2 hamse jelöhnt, hak die ab.	text=UE-2
+re_bezahlt	tipp	kunde drei hat ue-3 überwisen	text=UE-3; kunde=Kunde Drei
+re_bezahlt	zwei	Trag die UE-1 als bezahlt ein und heb die Sperre bei Kunde Drei auf.	text=UE-1
+re_bezahlt	fehlt	Die Rechnung ist bezahlt worden.	fragt=text
+ln_woche_zu	mundart	Mach d KW 51 bei de Nachweis zua.	wann=KW 51
+ln_woche_auf	kurz	KW 51 wieder öffnen	wann=KW 51
+ln_woche_auf	mundart	Mach d Woch 51 bei de Nachweis nomoi uff.	wann=KW 51
+ln_ausnahme	ohnewort	Modellingen am 16.12. war interne Schulung, dafür schreibt niemand was auf.	ort=Modellingen Hbf; wann=16.12.2026; text=interne Schulung
+ln_ausnahme	zwei	Vermerk für den Gbf am 23.12.: kein Nachweis nötig, und sag Cleo Bescheid.	ort=Musterstadt Gbf; wann=23.12.2026
+ln_ausnahme	fehlt	Heute kommt von einer Baustelle kein Zettel, trag die Ausnahme ein.	wann=24.12.2026; fragt=ort
+ln_nein	mundart	Dr Nachweis vom Tunnel gibsch zrück, do fehlt d Onderschrift.	ort=Übungstal Tunnel; text=Unterschrift fehlt
+ln_nein	ohnewort	So unterschreib ich das Blatt vom Gbf nicht ab, zurück damit zum Teamleiter.	ort=Musterstadt Gbf
+ln_nein	fehlt	Gib den Leistungsnachweis zurück.	fragt=ort
+ln_ja	kurz	Modellingen akzeptiert, Haken dran	ort=Modellingen Hbf
+ln_ja	mundart	Dr Nachweis vom Tunnel basst, nemm den a.	ort=Übungstal Tunnel
+ln_ja	zwei	Nimm den Nachweis Testdorf an und leg ihn gleich ins Archiv.	ort=Testdorf BÜ
+lnbereit	kurz	Nachweise Gbf schon anlegen	ort=Musterstadt Gbf
+lnbereit	rede	Also für diese Woche sollen die Blätter schon bereitliegen, mach die klar.	wann=KW 52
+lnbereit	mundart	Bereit ma die Zettel für Kunde Zwee vor, damit wa die hamm.	kunde=Kunde Zwei
+lnbereit	tipp	bereite nachwiese für kunde drei vor	kunde=Kunde Drei
+lnbereit	zwei	Mach die LNs für Kunde Drei fertig, und für Kunde Eins auch.	kunde=Kunde Drei
+lnbereit	fehlt	Bereite die Leistungsnachweise vor.	fragt=wann
+lnbereit	fehlt	Richte die Nachweise für den Kunden her.	fragt=kunde
+meldungag	rede	Du, in Probeheim fehlt uns ein Posten, das muss der Auftraggeber wissen, setz was auf.	ort=Probeheim Strecke; text=ein Posten fehlt
+meldungag	tipp	ag informiren testdorf arbeit abgebrochn	ort=Testdorf BÜ; text=Arbeit abgebrochen
+meldungag	ohnewort	Sag dem Besteller von Modellingen offiziell, dass das Material noch nicht da ist.	ort=Modellingen Hbf; text=Material fehlt
+meldungag	wenigdeutsch	Meldung Firma Auftrag, Testdorf kein Strom.	ort=Testdorf BÜ; text=kein Strom
+monatsbericht	kurz	Dezemberbericht raus	wann=Dezember 2026
+monatsbericht	rede	Du, das Jahr ist fast rum, setz den Bericht für Dezember auf.	wann=Dezember 2026
+abschlusssim	mundart	Mach ma n Probelauf vom Abschluss, aber nix festklopfen.	-
+abschlusssim	ohnewort	Tu so, als würden wir den Dezember jetzt dichtmachen, und sag, was passiert.	wann=Dezember 2026
+abschlusssim	wenigdeutsch	Monat Ende probieren, nicht echt.	-
+kosten-zuordnen	tipp	ofene kosten zurodnen	-

@@ -1,0 +1,86 @@
+plan-f1	mundart	Wer is'n heid im Übungstal auf d'Nacht eiteilt?	wer=Joris Fernbach, Bruno Probst-Probe
+plan-f1	mundart	Wer tut denn am Mittwoch nägschde Woch z Modellinge schaffe?	wer=Arvid Brachfeld; nicht=Sverre Morgental
+plan-f17	kurz	wo steckt Cleo	ort=Beispielhausen Bf
+plan-f17	diktat	was macht enno am zwei und zwanzigsten	ding=krank; tag=22.12.2026
+plan-f6	diktat	wie viele offene sie po stellen gibt es diese woche	zahl=1
+plan-f44	mundart	Wo wird'n am Samschtig gschafft?	leer=ja
+plan-f44	wenigdeutsch	Heute wie viel Baustelle?	zahl=5
+nb-f2	rede	der Dario fragt mich grad am Telefon, ab wann er morgen antreten muss	zeit=08:00; ort=Beispielhausen Bf
+nb-f2	wenigdeutsch	Morgen Modellingen Start wann?	zeit=07:00
+plan-f32	rede	falls der Arvid am Montag ausfällt, wer von den Sakras könnte da rein	wer=Elif Übungsberg, Enno Sandmark; nicht=Joris Fernbach
+plan-f32	mundart	Wen könnt mer dann heit Nacht noch als Sakra nach Testdorf schicke?	wer=Elif Übungsberg
+plan-f3	mundart	Wer derf denn bei uns ois BÜP naus?	wer=Cleo Musterfeld
+plan-f8	kurz	Urlaub nächste Woche	wer=Linus Tannreich; tag=21.12.2026, 23.12.2026
+plan-f8	rede	bevor ich den Plan für nach dem Wochenende anfasse, wer fehlt uns da eigentlich	wer=Linus Tannreich, Enno Sandmark
+plan-f8	rede	ich hab da was von einer Krankmeldung läuten hören, wen betrifft das kommende Woche	wer=Enno Sandmark; tag=22.12.2026
+plan-f8	mundart	Wer is nächste Woch ned do?	wer=Linus Tannreich, Enno Sandmark
+plan-f8	mundart	Is Alba nächste Woche im Urlaub oder wat?	ja=nein
+plan-f8	diktat	wie lange ist der linus weg	tag=21.12.2026, 23.12.2026
+plan-f8	diktat	sind die ab wesenheiten nächste woche alle genehmigt	ja=nein; wer=Enno Sandmark
+plan-f4	kurz	unbestätigte Schichten Linus	zahl=3; wer=Linus Tannreich
+plan-f4	rede	schau bitte mal nach, von wem ich diese Woche noch gar keine Rückmeldung zum Dienst hab	wer=Arvid Brachfeld, Sverre Morgental, Joris Fernbach, Bruno Probst-Probe, Cleo Musterfeld, Dario Beispiel
+plan-f10	rede	da sieht irgendwas anders aus als vorher, wer hat denn zuletzt am Plan gedreht	wer=Muster Planerin
+plan-f16	mundart	Mit wem is da Joris letzte Woch im Tunnel gstandn?	leer=ja
+frei-f1	anders	Unter welcher Auftragsnummer läuft Linus' Nachtdienst?	ding=A-9001
+frei-f1	mundart	Wat hat der Sverre letzte Woche jemacht?	ort=Modellingen Hbf; ding=Kunde Drei
+plan-f19	anders	Welche Orte laufen für Kunde Eins?	ort=Musterstadt Gbf, Testdorf BÜ
+plan-f19	diktat	a nummer und kunde von probe heim strecke	ding=A-9003, Kunde Drei
+plan-f22	anders	Liegt von Cleo eine Ankunftsmeldung vor?	ja=nein
+plan-f23	rede	ich müsste eventuell eine Aufsicht nachbesetzen, welcher Sakra hängt am Montag noch in der Luft	wer=Enno Sandmark, Elif Übungsberg; nicht=Arvid Brachfeld, Joris Fernbach
+plan-f23	diktat	wie viele sipos sind morgen noch frei	zahl=3
+plan-f20	mundart	War letzte Woch irgendwo koin Sakra dabei?	leer=ja
+plan-f21	anders	Muss irgendwer nächste Woche an einem Tag auf zwei Baustellen?	leer=ja
+plan-f21	diktat	gab es letzte woche doppel schichten am gleichen tag	leer=ja
+frei-f2	rede	bevor der Plan rausgeht, sind bei allen Diensten Anfangs- und Endzeiten drin	ja=ja
+frei-f2	anders	Wo steht noch nicht, an welcher Stelle sich die Leute sammeln?	ort=Übungstal Tunnel
+frei-f2	diktat	wie viele bau stellen haben keinen treff punkt	zahl=1
+frei-f8	mundart	Wie viel Leit brauchet mer am Freitag z Beispielhause?	zahl=2
+frei-f8	diktat	welche funktion fehlt nächste woche	leer=ja
+kom-f1	diktat	hat die einsatz leitung in muster stadt was geschrieben	ja=ja; tag=15.12.2026; zeit=09:00
+kom-f2	rede	mir ist so, als wartet noch jemand auf Antwort vom Büro, wer ist das	wer=Linus Tannreich
+kom-f20	rede	kannst du prüfen, ob Linus meine letzte Mitteilung überhaupt geöffnet hat	fehlt=ja
+kom-f20	anders	Bei wem fehlt noch der Lesehaken?	fehlt=ja
+nb-f1	kurz	lange nicht eingeplant	wer=Elif Übungsberg, Piet Entwurf
+nb-f1	rede	die Elif hat sich beschwert, stimmt es, dass da in den letzten zwei Wochen gar nichts drin war	ja=ja; wer=Elif Übungsberg
+nb-f1	anders	Hatte Piet seit Anfang letzter Woche überhaupt einen Einsatz?	ja=nein
+nb-f4	kurz	Neulinge in Modellingen	nicht=Arvid Brachfeld, Sverre Morgental
+nb-f4	mundart	Wer war denn no nie z Testdorf, dr Linus oder dr Sverre?	wer=Sverre Morgental
+plan-f5	diktat	wie viele leute unter schreiten die ruhezeit in ka we einundfünfzig	zahl=0
+plan-f43	kurz	Ruhezeit Linus okay	ja=ja
+plan-f7	kurz	unvollständige Schichten	ort=Musterstadt Gbf, Beispielhausen Bf
+plan-f7	rede	bevor ich den Plan abzeichne, welche Dienste sind noch nicht komplett besetzt	ort=Musterstadt Gbf, Beispielhausen Bf; tag=17.12.2026, 18.12.2026
+plan-f7	wenigdeutsch	Welche Arbeit nicht voll diese Woche?	ort=Musterstadt Gbf, Beispielhausen Bf
+plan-f9	kurz	Nachtdienste Joris Dezember	zahl=7
+plan-f9	anders	Wer hat im Dezember am öfteren die Spätestschicht über Mitternacht, also die meisten Nächte?	wer=Joris Fernbach; zahl=7
+plan-f9	mundart	Wia vui Nächt hod da Joris de Woch?	zahl=4
+plan-f9	wenigdeutsch	Cleo Nacht Arbeit wie viel Dezember?	zahl=0
+plan-f11	kurz	Baustellenzahl KW51	zahl=5
+plan-f11	rede	ich brauch für die Besprechung eine Zahl, wie viele Leute sind diese Woche überhaupt draußen	zahl=8
+plan-f13	anders	Wie viele Einsätze hat Joris im Dezember insgesamt?	zahl=9
+plan-f13	mundart	Wia vui Schichtn hod da Enno vo Montog bis Mittwoch?	zahl=3
+plan-f14	rede	der Lieferwagen muss da hin, gib mir mal Straße und Hausnummer von Beispielhausen	fehlt=ja
+plan-f14	rede	ich sitz schon im Auto, was soll ich für die Baustelle in Modellingen ins Navi tippen	fehlt=ja
+plan-f14	mundart	Haste die Straße von dem Bahnübergang in Testdorf?	fehlt=ja
+plan-f14	diktat	gib mir die anschrift von muster stadt güter bahnhof	fehlt=ja
+plan-f15	kurz	Ansprechpartner Modellingen	fehlt=ja
+plan-f15	mundart	Wen muss de Cleo denn do drauße arufe?	fehlt=ja
+plan-f18	anders	Wer führt letzte und diese Woche zusammen die Rangliste beim Arbeitspensum an?	wer=Arvid Brachfeld, Sverre Morgental, Enno Sandmark; zahl=80
+plan-f25	rede	für die Brotzeitbestellung, wie viele Nasen stehen heute am Güterbahnhof	zahl=1
+plan-f26	kurz	Besetzungsquote KW51	zahl=94
+plan-f26	anders	Wie hoch ist der Besetzungsgrad am Donnerstag?	zahl=89
+plan-f26	diktat	wie viel prozent der posten sind am güter bahnhof diese woche besetzt	zahl=83
+plan-f27	rede	irgendwas wurde doch abgeblasen, wann ist das im Plan gelöscht worden	tag=15.12.2026; zeit=13:05
+plan-f27	anders	Hat ein Auftraggeber in letzter Zeit etwas abgesagt?	fehlt=ja
+plan-f27	diktat	wie viele aus fälle haben wir nächste woche durch urlaub und krank	zahl=2
+plan-f27	wenigdeutsch	Wer krank nächste Woche?	wer=Enno Sandmark
+plan-f28	anders	Was ist für Freitag noch nicht in trockenen Tüchern?	ort=Beispielhausen Bf; ding=SAKRA
+plan-f30	mundart	Muss de Sverre sich kaputtschaffe die Woch, mehr wie fünf Dag?	ja=nein
+plan-f31	rede	ich will wissen, wo es qualitativ am meisten brennt, welche Baustelle ist das	ort=Testdorf BÜ; zahl=2
+plan-f31	anders	Wo sind die meisten Mängel noch nicht abgeschlossen?	ort=Testdorf BÜ; zahl=2
+plan-f24	mundart	Habta den Plan schon rumjeschickt?	fehlt=ja
+plan-f46	anders	Hat sich Enno heute Morgen verschlafen?	ja=nein; zeit=05:12
+plan-f46	mundart	Is oana de Woch z spät kemma?	leer=ja
+plan-f47	mundart	Wia schaugt's aus mit Probeheim?	tag=21.12.2026; wer=Joris Fernbach
+plan-f48	kurz	maximale Wochenstunden	fehlt=ja
+plan-f48	rede	weil Dario ja nur Minijob hat, bis wohin darf ich den im Monat verplanen	fehlt=ja
+plan-f48	wenigdeutsch	Wie viel Stunde Maximum Sverre?	fehlt=ja

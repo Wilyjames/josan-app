@@ -1,0 +1,49 @@
+lohn-f14	kurz	Ennos Lohn November	wer=Enno Sandmark; betrag=1900
+lohn-f14	wenigdeutsch	Linus Geld November wie viel?	wer=Linus Tannreich; betrag=1200
+lohn-f30	rede	Die Chefin fragt mich gerade, was uns der November an Löhnen insgesamt gekostet hat, brutto?	betrag=3100
+lohn-f30	diktat	lohnsume musterstadt november	betrag=2000
+lohn-f16	kurz	Wer noch ungeprüft freigegeben?	wer=Linus Tannreich; nicht=Enno Sandmark
+lohn-f1	anders	Gibt's im Oktober Schichten, die ohne Satz gerechnet wurden?	leer=ja
+lohn-f1	wenigdeutsch	November Lohn Problem wo?	wer=Linus Tannreich
+lohn-f4	kurz	Ennos fehlende Zeiten KW50	wer=Enno Sandmark; zahl=2
+lohn-f4	rede	Weil ich Arvid sowieso anrufe: wie viele Schichten aus der Vorwoche muss er noch nachtragen?	wer=Arvid Brachfeld; zahl=5
+lohn-f31	kurz	Stundensatz von Enno?	betrag=16.5
+lohn-f31	diktat	stunden satz alba testman	fehlt=ja
+lohn-f17	anders	Ist bei Enno eingetragen, wie viel er pro Stunde bekommt?	ja=ja; betrag=16.5
+lohn-f10	mundart	Vo wenn isch d DATEV-Datei für de Dezember?	tag=08.12.2026
+lohn-f10	diktat	wann wurde datev zuletzt erzeugt	tag=08.12.2026
+lohn-f10	wenigdeutsch	DATEV Datei wann gemacht?	tag=08.12.2026
+lohn-f2	anders	Ist der Dezember bereits fertig verbucht und gesperrt?	ja=nein
+lohn-f15	diktat	wie viel vor schuss will linus	betrag=777
+lohn-f21	rede	Weil Enno sich beschwert, sag mir mal die Summe seiner Zuschläge im November	betrag=100
+lohn-f21	diktat	zuschläge gesamt november	betrag=100; wer=Enno Sandmark
+lohn-f21	wenigdeutsch	Enno Extra Geld wie viel?	betrag=100
+lohn-f5	anders	Wie kommen bei Enno die hundert Euro über dem Grundlohn zustande?	betrag=60; betrag=40
+lohn-f5	diktat	feiertag stunden enno november wieviel und was gabs dafür	zahl=8; betrag=40
+lohn-f12	rede	Ich meine, Linus hatte was wegen November, ist das noch offen?	ja=ja; wer=Linus Tannreich
+lohn-f13	diktat	warum hat sich der lon von eno geändert	betrag=1900; betrag=2000
+lohn-f7	rede	Ich will die Tankgeschichten abrechnen, von wem warte ich noch auf eine Quittung?	wer=Linus Tannreich
+lohn-f11	mundart	Für wen hamma im Dezember scho an Stundnnachweis?	wer=Enno Sandmark; nicht=Linus Tannreich
+lohn-f25	kurz	Linus Urlaubstage Dezember?	zahl=3
+lohn-f25	diktat	war alba im dezember krank gemeldet	leer=ja
+lohn-f24	anders	Stimmt das, was Enno wirklich gearbeitet hat, mit der Einteilung überein?	ja=nein
+lohn-f24	anders	Wer hat an Ennos Zeiten nachträglich rumkorrigiert?	fehlt=ja
+lohn-f24	mundart	Wie lang hod da Enno am Mittwoch vor oana Woch garbat?	zahl=6; tag=09.12.2026
+lohn-f24	mundart	Um wie viel Uhr hät de Enno am Mäntig, em siebte, aagfange?	zeit=06:00; tag=07.12.2026
+lohn-f24	diktat	sind ennos stunden vom mitwoch den neunten schon ok	ja=nein
+lohn-f24	wenigdeutsch	Enno Montag letzte Woche Ende wann?	zeit=14:00; tag=07.12.2026
+lohn-f18	mundart	Hod si wer wega de Stundn beschwert, wos no offn is?	wer=Enno Sandmark, Linus Tannreich
+lohn-f8	rede	Linus meint, er hätte im November mehr gemacht als er musste, wie viel ist da zusammengekommen?	zahl=8; wer=Linus Tannreich
+lohn-f8	wenigdeutsch	Linus mehr Stunden wie viel?	zahl=8
+lohn-f22	anders	Wie viele Stunden hat Enno im November an gesetzlich freien Tagen geleistet?	zahl=8
+lohn-f22	anders	Ist für das kommende Wochenende am Sonntag jemand eingeteilt?	leer=ja
+lohn-f23	diktat	wann hat linus zuletzt eine lohn erhöhung bekommen	fehlt=ja
+lohn-f23	diktat	um wieviel wurde ennos satz angehoben von was auf was	betrag=15.8; betrag=16.5
+lohn-f26	rede	Ich will schauen, ob Linus dieses Jahr schon mal Geld vorab hatte, wie viel war das?	betrag=777
+lohn-f26	anders	Wer hat sich in diesem Jahr am meisten im Voraus auszahlen lassen wollen?	wer=Linus Tannreich; betrag=777
+lohn-f27	anders	Welche Lohnzettel haben wir heuer von Linus aufbewahrt?	tag=05.11.2026
+lohn-f27	mundart	Wat jibbet denn dit Jahr von Linus an Abrechnungen?	tag=05.11.2026
+lohn-f32	rede	Das Steuerbüro fragt gerade am Telefon, in welcher Klasse Linus eigentlich versteuert wird	fehlt=ja
+lohn-f32	diktat	welche steuerklase hat dario	fehlt=ja
+lohn-f9	rede	Damit ich es der Chefin erklären kann: worin liegt der Unterschied zwischen den zwei Wegen der Abrechnung?	-
+lohn-f9	mundart	Wos is'n da Unterschied zwischn Büro und Baustöll beim Abrechnen?	-

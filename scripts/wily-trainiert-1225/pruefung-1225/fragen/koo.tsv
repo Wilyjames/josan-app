@@ -1,0 +1,107 @@
+koo-f1	anders	Worum muss ich mich jetzt selber kümmern?	ding=Monatsbericht prüfen, Angebot freigeben
+koo-f3	diktat	was ist alles überfellig beim fuhr park	ding=Fahrzeug abmelden; nicht=Reifen bestellen
+koo-f3	wenigdeutsch	Was zu spät, noch nicht fertig?	ding=Angebot freigeben, Fahrzeug abmelden
+koo-f20	rede	Ich telefonier gleich mit der Verwaltung, was steht bei denen noch auf der Liste?	ding=Nachweis ablegen
+koo-f20	anders	Muss die Lohnabteilung noch die Stunden prüfen?	ja=nein
+koo-f20	diktat	bis wann muss die verwaltung den nach weis ablegen	tag=18.12.2026
+koo-f21	anders	Wer hat gestern am Wagen XX-UE 100 herumgeändert?	wer=Muster Fuhrpark
+koo-f21	mundart	Nu sag ämal, was war'n gestern Ahmd uffm Testdorfer Bahnübergang im Chat los, wer hat da geschrieben?	wer=Linus Tannreich; zeit=21:00
+koo-f21	diktat	wann wurde heute die schicht gelöscht	zeit=08:05
+koo-f6	anders	Was von dem, was wir uns für die KW 51 vorgenommen haben, ist noch nicht geschafft?	ding=Nachweise vollständig
+koo-f6	anders	Haben wir letzte Woche geschafft, was wir wollten?	ja=nein
+koo-f6	diktat	wie viele wochenzile haben wir diese woche	zahl=2
+koo-f2	rede	Beim Urlaubsablauf tut sich nichts mehr, an welchem Schritt hängt es, weil eine andere Stelle noch nichts bekommen hat?	ding=Lohn informieren
+koo-f2	diktat	seit wann wartet linus auf die verwaltung	tag=13.12.2026
+koo-f4	anders	Muss die Leitung der Firma noch irgendeinen Urlaub durchwinken?	ja=nein
+koo-f4	mundart	Wann hätt de Chefin dat Angebot freijeben müssen?	tag=14.12.2026; zeit=10:00
+koo-f5	kurz	wer hat zuviel	zahl=3
+koo-f5	diktat	wer hat zu viele auf gaben	zahl=3
+koo-f23	rede	Ich plane gerade die restliche Woche, gibt es einen Tag, an dem eine Funktion ganz ohne jemanden ist?	ja=ja; ding=Material; tag=17.12.2026
+koo-f23	rede	Weil morgen Lieferung sein könnte: wer kümmert sich da ums Material?	leer=ja
+koo-f23	mundart	Wer macht'n am Freidaach das Material?	wer=Beispiel Leitung
+koo-f24	kurz	laufende Abläufe	ding=Urlaub
+koo-f24	anders	Bei wem liegt der Urlaub gerade zur Bearbeitung?	ding=Einsatzleitung
+koo-f24	diktat	seit wann läuft das baustellen ende testdorf	tag=14.12.2026
+dok-f2	kurz	wo liegt Sipo-Schein	ding=Sipo-Schein.pdf; wer=Enno Sandmark
+dok-f2	diktat	such mir den ln muster stadt montag	ding=LN Musterstadt Gbf Montag.pdf
+dok-f7	rede	Ich hab seit heute früh nicht reingeschaut, ist inzwischen irgendwas Neues hochgeladen worden?	leer=ja
+dok-f3	mundart	Wat hebbt se güstern an'n Plan ännert?	ding=KW51
+dok-f3	diktat	was wurde gestern geendert und von wem	wer=Muster Planerin, Muster Fuhrpark
+dok-f20	rede	Ich such den Verursacher, wer war zuletzt an dem Fahrzeug XX-UE 100 dran?	wer=Muster Fuhrpark
+dok-f20	mundart	Wer hodn heit scho wos ogfasst?	-
+dok-f20	mundart	Wer hat'n do am Sunndach die Woch kopiert?	wer=Muster Planerin
+dok-f8	rede	Nur zur Sicherheit, weil ich mir nicht mehr sicher bin: hab ich heute eine Schicht rausgenommen?	ja=ja; zeit=08:05
+dok-f4	rede	Der Prüfer will wissen, womit wir Ennos Eignung belegen, welche Datei zeig ich ihm da?	ding=Sipo-Schein.pdf
+dok-f4	mundart	Für wos is denn der Sipo-Schein guat, wem sei Sach weist der noch?	wer=Enno Sandmark
+dok-f4	diktat	was be weist der sipo schein	wer=Enno Sandmark
+dok-f5	mundart	Wos hot da Fuhrpark ois an Doku beinand?	ding=DOK-2026-FUH-0002, DOK-2026-FUH-0001
+dok-f5	diktat	welche doku hat die ver waltung	ding=DOK-2026-VER-0001
+dok-f5	diktat	welche version hat fuhr park november	zahl=2
+dok-f6	mundart	Zu wat für'ner Baustelle jehört denn die LN vom Montach?	ort=Musterstadt Gbf
+zw-f1	mundart	Wo muaß i no mei Okay gebn?	-
+zw-f2	kurz	Zwilling heute getan	leer=ja
+zw-f2	anders	Was hat der automatische Helfer seit dem Morgen angepackt?	leer=ja
+zw-f2	anders	Gibt es im Verlauf vom Zwilling überhaupt schon einen Eintrag?	leer=ja
+zw-f2	diktat	was hat der zwilling heute ge tan	leer=ja
+zw-f2	diktat	hat der zwiling heute was geändert	ja=nein
+zw-f3	anders	Was erledigt die Automatik momentan ohne Zutun von jemandem?	-
+zw-f3	diktat	wie viele sachen macht er selbst	zahl=4
+zw-f4	kurz	hängende Abläufe	ding=Lohn informieren
+zw-f4	rede	Damit ich nachhaken kann: auf was wartet der Schritt, bei dem der Lohn informiert werden soll?	ding=Weitergabe
+zw-f4	mundart	Wo hakts denn grad bei de Abläuf?	ding=Lohn informieren
+zw-f5	kurz	nächster Schritt wo	ding=Einsatzleitung
+zw-f6	diktat	was soll ich bei schicht ohne be setzung tun	ort=Musterstadt Gbf, Beispielhausen Bf
+zw-f6	diktat	wann ist die erste schicht ohne besetzung	tag=17.12.2026; ort=Musterstadt Gbf
+zw-f7	anders	Kann ich sicher sein, dass in der Planung bis morgen früh nichts ohne mein Zutun passiert?	ja=ja
+sm-f12	rede	Falls Beispielhausen anruft: ist für Freitag dort noch ein Posten unbesetzt?	ja=ja; ding=SAKRA
+sm-f12	diktat	was ist offen zu test dorf	ding=Absperrung fehlt, Protokoll unvollständig
+sm-f11	rede	Ich will keine böse Überraschung im neuen Jahr, welcher Nachweis verfällt in den nächsten vier Wochen?	ding=Sipo-Schein.pdf; wer=Enno Sandmark
+sm-f13	mundart	Wo isch denn no koiner eiteilt?	ort=Musterstadt Gbf, Beispielhausen Bf
+sm-f14	anders	Gab es in Modellingen je eine Beanstandung?	leer=ja
+sm-f17	kurz	meine Freigaben	ding=Angebot freigeben
+sm-f10	rede	Wenn ich den Wagen XX-UE 100 anschaue, welches Papier gehört da dazu?	ding=Mietvertrag Transporter.pdf
+sm-f10	anders	Welche Leute hängen an der Baustelle Modellingen Hbf?	wer=Arvid Brachfeld, Sverre Morgental
+sm-f10	mundart	Welcher Kunde steckt'n hinter Testdorf?	ding=Kunde Eins
+sm-f5	kurz	wer ist dran	ding=Einsatzleitung
+sm-f5	rede	Falls ich was übersehen hab: welche Anfrage an die Verwaltung wartet noch auf Antwort?	wer=Linus Tannreich
+sm-f8	anders	Was hast du heute für uns abgearbeitet?	-
+sm-f8	anders	Steht irgendeine Bitte an dich noch offen, weil mein Okay fehlt?	-
+sm-f4	anders	Weißt du noch, worüber wir beim vorigen Mal geredet haben?	fehlt=ja
+sm-f4	diktat	was habe ich dich zu letzt gefragt	fehlt=ja
+sm-f1	mundart	Sach mal, hammer noch so Akten rumfliejen, die nich zu sind?	-
+sm-f1	diktat	welche dos siers sind offen	-
+sm-f1	wenigdeutsch	Akte offen, welche?	-
+sm-f2	rede	Die neue Kollegin fragt nach unseren Ausdrücken, hast du ein Wörterbuch von der Firma?	-
+sm-f2	anders	Welche Ausdrücke unseres Hauses sind dir geläufig?	-
+sm-f2	diktat	zeig mir das wörter buch der firma	-
+sm-f9	wenigdeutsch	BÜ Wort, was ist?	-
+sm-f7	anders	Weshalb ist die Quote bei den Tagesberichten nicht voll?	zahl=1
+sm-f6	anders	Ist der schlaue Teil von Wily momentan aktiv?	fehlt=ja
+sm-f16	mundart	Hamm'er die Probeprüfung bestanne odder net?	fehlt=ja
+sm-f16	diktat	wann war die letzte au dit probe	fehlt=ja
+sys-f4	rede	Weil Enno früh raus musste: um welche Uhrzeit war da die letzte Anmeldung?	zeit=05:00
+sys-f1	kurz	Zustand System	ding=warn; zahl=2
+sys-f1	rede	Bevor ich Daten eintippe: hängt noch etwas in der Warteschlange und ist nicht übertragen?	ja=ja; zahl=1
+sys-f1	mundart	Wia geht's dem Kaschte, gibt's Fehler?	zahl=0
+sys-f1	mundart	Wann war'n det die letzte Warnung in der App?	zeit=07:00; tag=16.12.2026
+sys-f1	diktat	wie geht es dem sys tem	ding=warn
+sys-f1	diktat	wie viele warnungen haben wir	zahl=2
+sys-f2	anders	Welche Neuerungen in den Daten gibt es seit dem Dienstag?	ding=KW51, XX-UE 100
+sys-f2	mundart	Was hot sich seit geschtern alles do?	ding=KW51, XX-UE 100
+sys-f2	mundart	Wat hat sich seit jestern am Plan jetan?	ding=KW51
+sys-f20	mundart	Hot d'Cleo a Konto?	ja=nein
+sys-f6	kurz	Anzahl Konten	zahl=4
+sys-f6	rede	Für die Lizenzabrechnung frage ich: wie viele Konten haben wir insgesamt?	zahl=4
+sys-f6	diktat	wie viele kon ten haben wir	zahl=4
+sys-f5	anders	Ist irgendwer zweimal mit einem Zugang angelegt?	wer=Enno Sandmark
+sys-f5	diktat	gibt es wider sprüchliche rollen	wer=Muster Planerin
+sys-f5	wenigdeutsch	Zwei mal gleich Person Konto, wer?	wer=Enno Sandmark
+sys-f3	rede	Ich will jemandem den Teamleiter geben, sag mir vorher, was diese Rolle alles darf.	-
+sys-f7	anders	Wer ist im Büro eigentlich für die Löhne eingetragen?	wer=Beispiel Lohn
+sys-f7	wenigdeutsch	Geld von Arbeit, wer gucken?	-
+sys-f8	rede	Mir ist aufgefallen, dass ich etwas nicht mehr sehe, hat jemand an den Rechten gedreht?	leer=ja
+sys-f8	rede	Für die Revision: wann wurde zuletzt an den Berechtigungen etwas verstellt?	leer=ja
+sys-f8	mundart	Wer hot an de Rechte rumdoktert?	leer=ja
+sys-f9	mundart	Uff welcher Stuf is'n der Zwilling beim Plane?	ding=Er fragt dich vorher
+sys-f9	mundart	Derf der Zwilling im Plan oafach selber wos macha?	ja=nein
+sys-f9	diktat	fragt der zwiling vorher beim planen	ja=ja

@@ -1,0 +1,95 @@
+resturlaub_excel	mundart	Mach mer a Excel mit de restliche Urlaubstäg	-
+resturlaub_excel	mundart	Schick ma die Restdäg vom Urlaub als Excel rüber, gell	-
+resturlaub_excel	diktat	ähm eine ex zell liste wer noch wie viel urlaub hat	-
+resturlaub_excel	diktat	resturlaubs tabelle exel aller mit arbeiter erstellen	-
+urlaub_entscheiden	diktat	elif den ur laub am dreißigsten zwölften be willigen	wer=Elif Übungsberg; wann=30.12.2026; text=genehmigen
+urlaub_entscheiden	wenigdeutsch	Arvid Urlaub nein, viel Arbeit	wer=Arvid Brachfeld; text=ablehnen: viel Arbeit
+urlaub_entscheiden	fehlt	Den Urlaubsantrag kannst du genehmigen	fragt=wer; text=genehmigen
+urlaub_oeffnen	mundart	Mach em Linus sei Urlaubsentscheidung nomol uff, i hab mi vertan	wer=Linus Tannreich
+urlaub_oeffnen	diktat	ent scheidung zu arvid urlaub zurück nehmen war falsch	wer=Arvid Brachfeld
+urlaub_oeffnen	diktat	ähm der genehmigte urlaub vom dario der muss wieder auf offen	wer=Dario Beispiel
+urlaub_oeffnen	wenigdeutsch	Arvid Urlaub Nein weg, noch mal prüfen	wer=Arvid Brachfeld
+urlaub_stornieren	mundart	Da Linus kimmt doch schaffa, streich sein Urlaub	wer=Linus Tannreich
+urlaub_stornieren	mundart	Dä Sverre verzichtet op singe Urlaub, donn dä storniere	wer=Sverre Morgental
+urlaub_stornieren	zwei	Storniere Darios Urlaub und plan ihn dafür in Testdorf ein	wer=Dario Beispiel
+krank_eintragen	mundart	Mach ne Krankmeldung für'n Joris, ab morjen bis Sonntach	wer=Joris Fernbach; wann=25.12.2026-27.12.2026
+krank_eintragen	diktat	krank meldung arvid acht und zwanzigster bis ein und dreißigster	wer=Arvid Brachfeld; wann=28.12.2026-31.12.2026
+krank_eintragen	zwei	Trag Dario bis Mittwoch krank ein und such für Montag einen Ersatz	wer=Dario Beispiel; wann=24.12.2026-30.12.2026
+krank_gesagt	mundart	De Alba hat's Fieba erwischt, die is heut nich da, wa	wer=Alba Testmann; wann=24.12.2026
+krank_gesagt	diktat	ähm cleo ne die ist krank seit heut früh	wer=Cleo Musterfeld; wann=24.12.2026
+urlaub_vorbereiten	diktat	bereite die ge nehmigung vom ur laub von ar vid vor	wer=Arvid Brachfeld
+urlaub_vorbereiten	diktat	elif ur laub genehmigung ent wurf machen	wer=Elif Übungsberg
+urlaub_vorbereiten	wenigdeutsch	Joris Urlaub Papier ja fertig machen, noch nicht schicken	wer=Joris Fernbach
+urlaub_vorbereiten	kurz	Pietgenehmigung Urlaub vorbereiten	wer=Piet Entwurf
+urlaub_kurz	ohnewort	Alba fliegt vom 8. bis 19. Februar weg, ich hab ihr das schon zugesagt, buch es	wer=Alba Testmann; wann=08.02.2027-19.02.2027
+urlaub_kurz	rede	Moin, die Cleo hat sich die Pause verdient nach dem Tunnel, gib ihr die komplette nächste Woche Urlaub	wer=Cleo Musterfeld; wann=28.12.2026-03.01.2027
+urlaub_eintragen	mundart	Hau dem Joris sein Urlaub in den Kalender, 18. bis 22. Januar, wa	wer=Joris Fernbach; wann=18.01.2027-22.01.2027
+urlaub_eintragen	diktat	urlaub ein tragen ar vid fünf und zwanzigster bis neun und zwanzigster januar	wer=Arvid Brachfeld; wann=25.01.2027-29.01.2027
+antrag_entscheiden	wenigdeutsch	Arvid Tausch Antrag, ich sage nein	wer=Arvid Brachfeld; text=Tausch ablehnen
+antrag_entscheiden	zwei	Genehmige Darios Tausch und sag dem anderen Kollegen Bescheid	wer=Dario Beispiel; text=Tausch genehmigen
+antrag_entscheiden	fehlt	Den Vorschuss kannst du genehmigen	fragt=wer; text=Vorschuss genehmigen
+antrag_wieder_pruefen	mundart	Nimm em Linus d Genehmigung vom Vorschuss wieder weg	wer=Linus Tannreich; text=Vorschuss
+antrag_wieder_pruefen	mundart	Dem Sverre singe Vorschuss es doch noch nit durch, maach dat widder offe	wer=Sverre Morgental; text=Vorschuss
+antrag_wieder_pruefen	ohnewort	Bei Bruno seinem Tausch hab ich Nein geklickt, bevor ich den Grund kannte, der gehört zurück auf den Tisch	wer=Bruno Probst-Probe; text=Tausch
+antrag_wieder_pruefen	wenigdeutsch	Joris Vorschuss ja war Fehler, noch mal offen	wer=Joris Fernbach; text=Vorschuss
+antrag_wieder_pruefen	rede	Grüß dich, weil Cleo mir die Lage erklärt hat, will ich mein Nein zu ihrem Tauschantrag nochmal überdenken, setz ihn zurück	wer=Cleo Musterfeld; text=Tausch
+urlaubskonto	mundart	Dem Sverre sing Urlaubskonto kritt 32 Dääch	wer=Sverre Morgental; menge=32
+urlaubskonto	mundart	Piet sien Anspruch sett op negenuntwintig Daag	wer=Piet Entwurf; menge=29
+urlaubskonto	wenigdeutsch	Joris Urlaub Tage falsch, muss 28 sein	wer=Joris Fernbach; menge=28
+urlaubskonto	rede	Hallo Wily, ich hab grad den Arbeitsvertrag von Cleo vor mir, da steht 27 Tage, korrigier bitte das Urlaubskonto	wer=Cleo Musterfeld; menge=27
+urlaubskonto	kurz	Piet Urlaubsanspruch 30	wer=Piet Entwurf; menge=30
+urlaubskonto	zwei	Setz Darios Anspruch auf 28 Tage und zeig mir dann seinen Rest	wer=Dario Beispiel; menge=28
+team	mundart	Sach den Jungs in Probeheim ma, die solln Warnwesten mitbringen, wa	ort=Probeheim Strecke; text=Warnwesten mitbringen
+team	mundart	Verzäll de Lück en Modellingen, dat et morje fröher losjeiht	ort=Modellingen Hbf; wann=25.12.2026; text=morgen früher los
+team	ohnewort	Für Musterstadt am Mittwoch: die sollen alle ihren Ausweis dabeihaben, sonst lässt der Kunde sie nicht rein	ort=Musterstadt Gbf; wann=30.12.2026; text=Ausweis mitbringen
+pl_raus_woche	mundart	Piet de hele Week, de tokamen, ut'n Plan	wer=Piet Entwurf; wann=28.12.2026-03.01.2027
+pl_raus_woche	diktat	nimm ar vid in ka we drei und fünfzig aus dem plan	wer=Arvid Brachfeld; wann=28.12.2026-03.01.2027
+pl_raus_woche	wenigdeutsch	Arvid ganze Woche 53 nicht arbeiten, löschen alle Tage	wer=Arvid Brachfeld; wann=28.12.2026-03.01.2027
+pl_versetze	mundart	Verfrachte ma den Joris Mittwoch nach Probeheim, wa	wer=Joris Fernbach; wann=30.12.2026; ort=Probeheim Strecke
+pl_versetze	diktat	elif am ein und dreißigsten rüber nach probe heim	wer=Elif Übungsberg; wann=31.12.2026; ort=Probeheim Strecke
+pl_versetze	ohnewort	Bruno wohnt ums Eck von Beispielhausen, da wär er Dienstag besser aufgehoben als wo er jetzt steht	wer=Bruno Probst-Probe; wann=29.12.2026; ort=Beispielhausen Bf
+pl_versetze	rede	Moin, weil die Cleo am Donnerstag kein Auto hat, setz sie lieber nach Beispielhausen, das erreicht sie mit dem Zug	wer=Cleo Musterfeld; wann=31.12.2026; ort=Beispielhausen Bf
+pl_raus	mundart	Streich d Alba am Dienstag, die brauch ma ned	wer=Alba Testmann; wann=29.12.2026
+pl_raus	mundart	Kick ma den Joris Mittwoch ausm Plan raus, wa	wer=Joris Fernbach; wann=30.12.2026
+pl_raus	rede	Du, Sverre hat für Montag einen Behördentermin angemeldet, entfern ihn bitte für den Tag aus der Planung, Ersatz regel ich selber	wer=Sverre Morgental; wann=28.12.2026
+pl_schicht	diktat	beispiel hausen diens tag ähm nacht dienst zwei si null bis acht uhr	ort=Beispielhausen Bf; wann=29.12.2026; menge=2; text=Nachtschicht SI 00:00-08:00
+pl_schicht	ohnewort	Die Gleise in Übungstal sind am Montag nur nachts frei, da muss zwischen 23 und 4 Uhr ein SI ran	ort=Übungstal Tunnel; wann=28.12.2026; menge=1; text=SI 23:00-04:00
+pl_schicht	ohnewort	Zusätzlich zum Tagdienst soll in Musterstadt Mittwochabend ab 20 Uhr bis früh um vier jemand mit SA stehen	ort=Musterstadt Gbf; wann=30.12.2026; menge=1; text=SA 20:00-04:00
+pl_schicht	wenigdeutsch	Probeheim Montag Nacht Arbeit neu, ein SI, 22 bis 6	ort=Probeheim Strecke; wann=28.12.2026; menge=1; text=Nachtschicht SI 22:00-06:00
+pl_letztes	mundart	Det letzte im Plan wieder wech, wa	-
+pl_letztes	ohnewort	Halt, falsche Baustelle erwischt beim letzten Mal, weg damit aus dem Plan	-
+pl_letztes	ohnewort	Was du gerade reingeschrieben hast, wollte ich gar nicht	-
+pl_letztes	wenigdeutsch	Letzte Plan falsch, zurück bitte	-
+planungsfall	mundart	Mach den Planungsfall Teschtdorf zua, der isch erledigt	ort=Testdorf BÜ
+planungsfall	mundart	Des Problem in Probeheim is glöst, hak den Fall ab	ort=Probeheim Strecke
+planungsfall	mundart	Den Fall Beispielhausen kannst afsluten, is allens kloor	ort=Beispielhausen Bf
+planungsfall	diktat	übungs tal planung fall ab haken	ort=Übungstal Tunnel
+planungsfall	ohnewort	Um Beispielhausen muss sich keiner mehr kümmern, die Lücke in der Disposition hat sich geklärt, runter von der offenen Liste	ort=Beispielhausen Bf
+planungsfall	ohnewort	Mit dem Kunden ist alles besprochen wegen Testdorf, der Eintrag bei den ungelösten Fällen kann weg	ort=Testdorf BÜ
+plan-senden	wenigdeutsch	Plan nächste Woche schicken alle Leute	wann=28.12.2026-03.01.2027
+plan-senden	wenigdeutsch	Montag Plan an Handy senden bitte	wann=28.12.2026
+erinnern	ohnewort	Von Enno fehlt für Montag immer noch der grüne Haken, schubs ihn mal	wer=Enno Sandmark; wann=28.12.2026; text=Bestätigung
+erinnern	rede	Du, der Kunde will bis heute Mittag die Namen haben und Sverre hat noch nicht bestätigt, erinner ihn bitte daran	wer=Sverre Morgental; text=Bestätigung
+erinnern	rede	Hallo, die Cleo vergisst das gerne mal, schick ihr doch eine freundliche Erinnerung, dass sie den Einsatz am Montag bestätigt	wer=Cleo Musterfeld; wann=28.12.2026; text=Bestätigung
+erinnern	fehlt	Erinner mal daran, die Schicht zu bestätigen	fragt=wer; text=Bestätigung
+plan-a4	mundart	Stopf d Löcher im Plan für Mändig	wann=28.12.2026
+plan-a4	mundart	Besetz de leddije Poste vun de eschte Januarwoch ab dem veerte	wann=04.01.2027-10.01.2027
+plan-a4	diktat	fülle die offenen posten der ka we drei und fünfzig	wann=28.12.2026-03.01.2027
+plan-a4	diktat	offene posten donners tag automatisch zu teilen	wann=31.12.2026
+plan-a4	ohnewort	Am Samstag sind noch Plätze leer, pack da wen rein, egal wen, der kann	wann=26.12.2026
+plan-a4	ohnewort	Ich hab keine Lust jeden Posten in der 53. Woche einzeln zu klicken, mach du die Zuteilung	wann=28.12.2026-03.01.2027
+ohne:Ersatz suchen	mundart	Da Linus fällt am Mändig aus, i brauch an Ersatz, such oin	wer=Linus Tannreich; wann=28.12.2026
+ohne:Ersatz suchen	ohnewort	Brunos Posten am Samstag wackelt komplett, finde mir jemanden, der an seiner Stelle hingeht	wer=Bruno Probst-Probe; wann=26.12.2026
+ohne:Nach der Verfügbarkeit fragen	wenigdeutsch	Arvid Sonntag Zeit haben, du ihn fragen	wer=Arvid Brachfeld; wann=27.12.2026
+leute-anfragen	mundart	Uns fehla am Mändig Leit, frog no welche a	wann=28.12.2026
+leute-anfragen	ohnewort	Bisher haben für Sonntag nur zwei zugesagt, ich brauch fünf	wann=27.12.2026; menge=3
+leute-anfragen	wenigdeutsch	Dienstag wir brauchen noch Männer, du rufen	wann=29.12.2026
+team-melden	ohnewort	Der letzte ist gerade aus dem Auto gestiegen, jetzt sind wir alle beisammen	text=Team vollzählig
+team-melden	ohnewort	Entwarnung, die zwei Nachzügler sind da, nun passt die Zahl	text=Team vollzählig
+plan-a2	mundart	Kopier da Mändig auf da Dienschdig	wann=28.12.2026->29.12.2026
+plan-a2	mundart	Dä Plan vum Mondaach deihs de noch ens op dä Meddwoch	wann=28.12.2026->30.12.2026
+plan-a2	ohnewort	Ich will den Samstag nicht von Hand bauen, nimm einfach, was Donnerstag drinsteht	wann=31.12.2026->02.01.2027
+plan-a10	rede	Du, der Kunde hat bestätigt, dass nächste Woche alles bleibt wie gehabt, also übernimm bitte den gesamten Wochenplan eins nach vorne	wann=21.12.2026->28.12.2026
+wetter	mundart	Sach ma, pisst et Dienstach in Probeheim?	wann=29.12.2026; ort=Probeheim Strecke
+wetter	diktat	wie viel grad hats diens tag im übungs tal	wann=29.12.2026; ort=Übungstal Tunnel
+wetter	ohnewort	Kann man Mittwoch in Testdorf draußen stehen, ohne zu erfrieren	wann=30.12.2026; ort=Testdorf BÜ

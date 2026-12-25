@@ -1,0 +1,78 @@
+fz-f6	anders	Hinter welchem Steuer sitzt Enno gerade?	ding=Kastenwagen 1
+fz-f6	mundart	Sach ma, hat de Linus diese Woch nen Wagen oder nich?	ja=ja; ding=Kombi 3
+fz-f6	diktat	welches auto fährt die alba ab freitag	ding=Kastenwagen 1; tag=18.12.2026
+fz-f1	mundart	Is Bus 5 denn nu frei oder nich, wat meinste?	ja=nein
+fz-f1	diktat	welche fahrzeuge sind nächste woche dienstag noch frei	ding=Kleinwagen 7; nicht=Bus 5, Kastenwagen 1
+fz-f1	diktat	ist der kleinwagen sieben heute frei	ja=ja
+fz-f1	wenigdeutsch	Heute welches Auto frei?	ding=Kleinwagen 7
+fz-f8	kurz	was steht Werkstatt	ding=Bus 5
+fz-f8	rede	Bevor ich den Plan mache, gib mir bitte durch, wie viele unserer Wagen momentan in Reparatur stehen	zahl=1; ding=Bus 5
+fz-f8	mundart	Isch der Bus 5 immer no beim Schrauber?	ja=ja
+fz-f3	diktat	wann läuft der tüff vom kombi drei ab	fehlt=ja
+fuel-f1	rede	Linus hat vorhin nachgehakt: wartet von ihm noch ein Tankantrag auf Freigabe?	ja=nein
+fuel-f2	wenigdeutsch	Quittung Tanken wer nicht gegeben?	wer=Linus Tannreich
+fuel-f7	rede	Sag mal, ich sitz grad am Schreibtisch, welche Quittung wartet noch darauf, dass ich sie mir anschaue?	wer=Alba Testmann; betrag=25
+fuel-f7	mundart	Muaß i no an Tankbeleg oschaung?	ja=ja; wer=Alba Testmann
+fuel-f7	diktat	von welchem tag ist der tankbeleg den ich prüfen muss	tag=15.12.2026
+fz-f20	rede	Für die Versicherungsmappe brauch ich das Nummernschild vom Kombi 3, kannst du mir das nennen?	ding=XX-UE 102
+fz-f4	kurz	Führerschein läuft ab	wer=Linus Tannreich, Enno Sandmark
+fz-f4	rede	Ich darf niemanden ohne gültige Fahrerlaubnis losschicken, bei wem ist sie denn schon abgelaufen?	wer=Linus Tannreich; tag=01.12.2026; nicht=Alba Testmann
+fz-f4	diktat	bis wann gilt der führerschein von alba	fehlt=ja
+fz-f23	diktat	hatte jemand vorgestern den kleinwagen sieben	leer=ja
+fz-f7	anders	Wo hängt am Fuhrpark noch eine Sache, die keiner erledigt hat?	ding=Bus 5
+fz-f7	mundart	Gibbet beim Kombi 3 noch wat, wat nich erledigt is?	leer=ja
+fz-f7	diktat	welche ereignisse sind noch offen	ding=Bus 5
+fz-f7	wenigdeutsch	Auto Problem noch nicht fertig welches?	ding=Bus 5
+fuel-f3	rede	Vor dem Monatsabschluss will ich alle anschreiben, die uns beim Sprit noch Geld oder eine Quittung schulden	wer=Linus Tannreich, Enno Sandmark
+fuel-f3	rede	Enno steht grad neben mir, hat er bei uns noch was vom Tanken offen?	ja=ja; betrag=30
+fuel-f3	mundart	Muss de Linus uns noch wat bringen, oder wie?	ja=ja; wer=Linus Tannreich
+fuel-f3	wenigdeutsch	Wer noch Geld zurück geben?	wer=Enno Sandmark; betrag=30
+fz-f5	rede	Für die Kalkulation brauch ich Leasing und Wartung vom Kastenwagen 1 im Dezember zusammengezählt	betrag=420
+fz-f5	mundart	Wat hat uns der Kleinwagen 7 im Dezember jekost?	betrag=50
+fz-f5	diktat	was hat die wartung vom kastenwagen 1 gekostet	betrag=120; tag=02.12.2026
+fz-f10	anders	Wann können wir den Bus 5 wieder abholen?	fehlt=ja
+fz-f10	diktat	um wie viel uhr ist der werkstatt termin für bus fünf	fehlt=ja
+fz-f11	anders	Seit wann hat Linus den Kombi 3 in den Händen?	tag=14.12.2026
+fz-f11	wenigdeutsch	Auto Enno bekommen welcher Tag?	tag=01.12.2026
+fz-f25	rede	Wir haben Zuwachs im Team und ich suche, welchem Fahrzeug noch gar keiner zugeordnet ist	ding=Kleinwagen 7, Bus 5
+fz-f25	anders	Welche Karossen haben momentan keinen Stammpiloten?	ding=Kleinwagen 7, Bus 5
+fz-f25	anders	Wie viele unserer Autos gehören gerade niemandem?	zahl=2
+fz-f25	mundart	Weli Auto hän no kein Fahrer?	ding=Kleinwagen 7, Bus 5
+fz-f25	mundart	Hod da Kloawogn 7 neamdn, der wo'n fahrt?	ja=ja; ding=Kleinwagen 7
+fz-f25	diktat	hat bus fünf einen fahrer	ja=nein
+fz-f2	mundart	Wo fehld denn no da Zeddl vo da Übagab?	ding=Kombi 3; wer=Linus Tannreich
+fuel-f20	anders	Wie steht es bei Linus um Auszahlung und Quittung in diesem Monat?	wer=Linus Tannreich; betrag=30
+fuel-f20	diktat	zeig mir alle tankungen und belege vom dezember	wer=Enno Sandmark, Linus Tannreich, Alba Testmann; zahl=4
+fuel-f10	kurz	eingegangene Tankbelege	zahl=2; wer=Enno Sandmark, Alba Testmann
+fuel-f10	diktat	ist der beleg von enno angekommen	ja=ja
+fuel-f4	diktat	wie viel wurde insgesamt für musterstadt ausgezahlt	betrag=75
+nb-f6	kurz	genehmigte Tankanfragen	zahl=3; wer=Linus Tannreich, Enno Sandmark, Alba Testmann
+nb-f6	anders	Hat Ennos Antrag von heute schon grünes Licht?	ja=nein
+nb-f6	diktat	wann habe ich den antrag von linus genehmigt	fehlt=ja
+nb-f6	diktat	was wurde bei enno für letzte woche frei gegeben	betrag=50
+nb-f8	anders	Wie häufig hat Enno bisher um Benzingeld gebeten?	zahl=2
+nb-f8	diktat	gab es heute schon eine tankanfrage	ja=ja; wer=Enno Sandmark
+fz-f21	wenigdeutsch	Unfall Auto wer gemacht?	fehlt=ja
+fz-f24	rede	Wir müssen die Halterpflicht sauber nachweisen, wann wurde Ennos Fahrerlaubnis zuletzt angeschaut?	fehlt=ja
+fz-f24	diktat	wann ist die nächste führerschein kontrolle	fehlt=ja
+fz-f9	mundart	Wat zeigt der Tacho vom Kleinwagen 7 an?	fehlt=ja
+fuel-f5	rede	Bevor die Chefin draufschaut, gibt es irgendwo beim Tankgeld eine Unstimmigkeit zwischen Auszahlung und Quittung?	wer=Enno Sandmark; betrag=30
+fuel-f5	mundart	Wie groß is die Differenz beim Enno, wa?	betrag=30
+fuel-f5	diktat	gibt es eine beleg differenz die noch offen ist	ja=ja; wer=Enno Sandmark
+fz-f14	rede	Da lag heute ein amtlicher Brief im Fach, haben wir schon irgendwelche Strafzettel erfasst?	leer=ja
+fz-f14	anders	Wurde jemand von uns mit dem Dienstwagen beim Rasen erwischt?	leer=ja
+fz-f14	diktat	was kosten die buss gelder im dezember	leer=ja
+fz-f14	wenigdeutsch	Polizei Strafe Auto Bus 5 gibt?	leer=ja
+fuel-f9	rede	Falls Linus sich beschwert, wurde da je ein Antrag von Linus nicht durchgelassen?	leer=ja
+fuel-f9	anders	Bei wem haben wir Nein zum Benzingeld gesagt?	leer=ja
+fuel-f9	anders	Ist Ennos Antrag von heute etwa schon abgeschmettert worden?	ja=nein
+fuel-f9	mundart	Hamma an Tankantrag zruckgwiesn?	leer=ja
+fuel-f9	diktat	welche tankanfragen wurden im dezember abgelehnt	leer=ja
+nb-f9	wenigdeutsch	Quittung zwei mal gleich gibt?	leer=ja
+nb-f7	kurz	Tankungen ohne Schicht	leer=ja
+nb-f7	mundart	Zu wat für ne Schicht jehört dem Enno sein Tanken von heute?	ort=Musterstadt Gbf; tag=16.12.2026
+fz-f15	anders	Kriege ich im Kleinwagen 7 fünf Personen unter?	fehlt=ja
+fz-f15	diktat	wie viele sitze hat der kasten wagen	fehlt=ja
+fz-f22	mundart	Welche Karre steht sich denn die Reifen platt, wa?	ding=Kleinwagen 7
+fuel-f8	anders	Wie viel Benzin ist mengenmäßig bei Linus in den Tank gewandert?	fehlt=ja
+fuel-f8	diktat	getankte liter pro baustelle	fehlt=ja

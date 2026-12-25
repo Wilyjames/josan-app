@@ -1,0 +1,64 @@
+pers-f33	rede	Linus hat mich im Flur angesprochen, ist der Urlaub vor Weihnachten eigentlich schon bewilligt?	ja=ja; tag=21.12.2026
+pers-f34	rede	Für die Abrechnung bräuchte ich kurz, wie viel Urlaub Linus dieses Jahr schon verbraten hat	zahl=24
+pers-f34	anders	Wer von Enno und Linus war länger in den Ferien?	wer=Linus Tannreich
+pers-f19	diktat	wie viele kranken tage hatten wir im dezember	zahl=10; wer=Linus Tannreich
+pers-f32	mundart	Wie lang war dr Linus im Dezember krank gwä?	zahl=10
+pers-f31	mundart	Hod de Alba wos, wos boid ausläuft?	ding=Kettensägen-Schein; tag=28.12.2026
+pers-f31	diktat	welche nachweise von linus sind schon abgelaufen	ding=Sipo-Schein; tag=01.12.2026
+pers-f2	anders	Darf Linus so, wie es aussieht, als Sipo raus?	ja=nein; ding=Sipo-Schein
+pers-f2	wenigdeutsch	Wer nicht arbeiten darf? Warum?	wer=Linus Tannreich; ding=Sipo-Schein
+pers-f3	rede	Ich würde Linus gern wieder sauber im Plan haben, was muss er dafür noch nachreichen?	ding=Sipo-Schein
+pers-f3	rede	Dario soll künftig öfter mit, liegt von dem überhaupt der Pflichtschein vor oder fehlt der noch?	ding=Sipo-Schein
+pers-f3	diktat	was muss bruno noch bringen damit er planbar ist	ding=Sipo-Schein
+pers-f9	anders	Wie groß ist unsere Truppe?	zahl=11
+pers-f9	mundart	Wie vill Lück simmer eijentlich?	zahl=11
+pers-f9	diktat	wie viele minijobber haben wir	zahl=2
+pers-f14	rede	Nur damit ich nicht wieder falsch zähle, wer kann bei uns eigentlich BÜP?	wer=Cleo Musterfeld; zahl=1
+pers-f14	diktat	ist dario auch sakra oder nur sipo	ja=nein
+pers-f15	mundart	Seit wann isch dr Arvid eigentlich bei eis?	fehlt=ja
+pers-f15	diktat	seit wann ist sverre in der firma	fehlt=ja
+pers-f36	kurz	anstehende Schulungen	ding=Erste Hilfe
+pers-f36	anders	Hat Enno demnächst einen Lehrgang?	leer=ja
+pers-f36	mundart	Muaß da Linus boid auf a Schulung, is wos eitrogn?	leer=ja
+pers-f36	diktat	welche schulungen sind diese woche	ding=Erste Hilfe; wer=Alba Testmann
+pers-f36	diktat	steht im januar eine schulung an	leer=ja
+pers-f8	mundart	Wann isch dr Alba ihr Kurs fertig?	tag=18.12.2026
+pers-f37	kurz	wer ohne Unterweisung	wer=Linus Tannreich
+pers-f37	mundart	Wer hod sei Unterweisung no ned gmacht?	wer=Linus Tannreich
+pers-f4	anders	Gibt es für den Übungstal Tunnel eine eigene Einweisung, die verlangt wird?	fehlt=ja
+pers-f4	mundart	Fehlt denne in Testdorf no e Unterweisung?	wer=Linus Tannreich
+pers-f4	diktat	braucht man in modellingen eine spezielle unterweisung	fehlt=ja
+pers-f7	rede	Die Buchhaltung hat nachgehakt, was haben uns eigentlich die Helme in diesem Jahr gekostet?	betrag=100
+pers-f7	anders	Wie viel Geld ging 2026 für Westen und Helme drauf?	betrag=440
+pers-f17	rede	Ich räum gerade das Lager auf, sag mir mal, was Enno alles von uns bekommen hat	ding=Warnweste, Helm
+pers-f38	diktat	welche helme sind noch im bestand	fehlt=ja
+pers-f35	anders	Ist bei Alba der Pflichtnachweis vorhanden?	ja=ja
+pers-f35	diktat	fehlt in der akte von cleo ein pflicht nachweis	ja=ja; ding=Sipo-Schein
+pers-f23	rede	Ich meine, Alba hätte nie eins hochgeladen, stimmt es, dass da noch kein Bild ist?	ja=ja
+pers-f23	diktat	wie viele haben schon ein profilbild	zahl=1; wer=Enno Sandmark
+pers-f13	rede	Ich hab eine Frage zu meiner Abrechnung weitergereicht bekommen, an wen im Büro schicke ich die?	wer=Beispiel Lohn
+pers-f13	anders	Welche Aufgabe hat Beispiel Lohn bei uns?	ding=Lohn
+pers-f13	wenigdeutsch	Chef Plan wer ist?	wer=Muster Planerin
+pers-f20	anders	Hat sich jemand freistellen lassen, ohne Geld zu bekommen?	leer=ja
+pers-f20	diktat	wie viele unbezahlte tage gab es dieses jahr	zahl=0
+pers-f22	mundart	Hätt dr Linus sing Attest jescheck?	fehlt=ja
+pers-f11	rede	Der Kunde steht schon am Tor und wartet, gib mir schnell die Nummer von Enno	fehlt=ja
+pers-f11	diktat	wie ist die handy nummer von elif	fehlt=ja
+pers-f11	wenigdeutsch	Piet Telefon Nummer bitte?	fehlt=ja
+pers-f30	rede	Ich will Linus eine Genesungskarte schicken, wohin muss die denn?	fehlt=ja
+pers-f30	anders	Welche Kontaktperson für den Ernstfall steht bei Alba drin?	fehlt=ja
+pers-f30	mundart	Wo wohnt denn dr Sverre?	fehlt=ja
+frei-f7	anders	Sind alle Leute mit einer Handynummer erfasst?	fehlt=ja
+frei-f7	diktat	fehlt bei piet die handynummer	fehlt=ja
+pers-f16	anders	Wie alt wird Enno demnächst?	fehlt=ja
+pers-f16	mundart	Hätt eine diese Woch Jebootsdaach?	fehlt=ja
+pers-f16	diktat	hat diesen monat jemand geburtstag	fehlt=ja
+pers-f16	wenigdeutsch	Geburtstag wer kommt?	fehlt=ja
+pers-f10	anders	Wer hat zuletzt bei uns angefangen?	fehlt=ja
+pers-f10	diktat	wer ist seit diesem monat neu dabei	fehlt=ja
+pers-f21	kurz	wer ist ausgeschieden	fehlt=ja
+pers-f21	mundart	Hätt eine bei uns opjehürt?	fehlt=ja
+nb-f13	wenigdeutsch	Plan ändern wer darf?	-
+nb-f14	anders	Ist für Testdorf BÜ hinterlegt, wo man sich trifft?	ja=ja; ort=Tor Nord
+nb-f14	mundart	Wo fehlt denn no dr Treffpunkt?	ding=Übungstal Tunnel
+nb-f14	mundart	Wat is am Freitag in Beispielhausen noch nich besetzt?	ding=SAKRA

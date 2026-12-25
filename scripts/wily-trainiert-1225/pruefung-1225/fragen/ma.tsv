@@ -1,0 +1,81 @@
+ma-f1	diktat	hab ich nechste woche eine schicht	leer=ja
+ma-f2	rede	ich bin neu am Bahnhof und lauf hier rum, an welchem Tor soll ich mich denn melden	ort=Tor Nord
+ma-f2	mundart	wo isch denn heit dr Treffpunkt für mi	ort=Tor Nord
+ma-f2	wenigdeutsch	Treffen wo morgen Arbeit	ort=Tor Nord
+ma-f8	rede	Alba hatte irgendwas gesagt, ist Alba morgen noch dabei bei mir im Auto	ja=nein
+ma-f6	rede	bevor ich mit der Familie was buche, wie viele Tage kann ich dieses Jahr noch nehmen	zahl=4
+ma-f6	rede	ich streit mich gerade mit nem Kollegen, wie viele Urlaubstage stehen mir im Jahr überhaupt zu	zahl=24
+ma-f6	mundart	hann ick fürn 28. Dezember schon wat einjereicht	ja=ja
+ma-f7	rede	ich komm spät an, bei wem melde ich mich denn in der Unterkunft	ding=Empfang
+ma-f7	mundart	wo schlof i denn heit Nacht	ding=Pension Probe
+ma-f7	diktat	ab wann ist die pangsion muster für mich gebucht	tag=04.01.2027
+ma-f3	rede	ich will heute Abend nichts vergessen haben, was muss ich vor morgen noch erledigen	ding=PSA & Kleidung
+ma-f3	anders	hab ich für morgen noch Hausaufgaben offen	ding=PSA & Kleidung
+ma-f3	diktat	hab ich für morgen schon ein auto	ja=ja; ding=XX-UE 100
+ma-f24	anders	bis wie spät hab ich Zeit für die Sache mit der Kleidung	zeit=22:00
+ma-f24	mundart	was steht bei mir no aus	ding=PSA & Kleidung, Fahrgemeinschaft
+ma-f24	diktat	wie viele punkte muss ich bei der psa noch ab haken	zahl=8
+ma-f24	wenigdeutsch	was noch offen für ich	ding=PSA & Kleidung, Fahrgemeinschaft
+ma-f13	rede	mein Vermieter will was sehen, gibt es für Oktober eigentlich eine Datei zum Runterladen	ja=nein
+ma-f13	mundart	is mei Lohnabrechnung scho do	ja=ja
+ma-f15	mundart	i hob Fieber, wia meld i mi ab	-
+ma-f15	diktat	kann ich mich auch für morgen schon krank melden	-
+ma-f17	kurz	Kollegen heute Baustelle	leer=ja
+ma-f17	anders	bin ich am Freitag ganz alleine am Gbf	ja=ja
+ma-f20	kurz	meine Baustelle heute	ort=Musterstadt Gbf
+ma-f20	anders	unter welcher Auftragsnummer läuft mein Einsatz diese Woche	ding=A-9001
+ma-f20	mundart	wer isch bei mir auf dr Baustell dr Aschprechpartner	fehlt=ja
+ma-f20	diktat	wo ist meine bau stelle und wer ist da der chef	ort=Musterstadt Gbf
+ma-f19	rede	meine Mutter hat Geburtstag und ich will planen, wann ist mein nächster Tag ohne Dienst	tag=19.12.2026
+ma-f19	anders	kann ich Heiligabend ausschlafen, oder steht da was für mich drin	ja=ja
+ma-f19	diktat	habe ich nächsten montag frei	ja=ja
+ma-f30	mundart	hot sich an meim Plan was gändert	fehlt=ja
+ma-f16	kurz	Stand Vorschuss	betrag=300; betrag=50
+ma-f16	rede	wegen der Miete muss ich rechnen, wie viel vom alten Vorschuss zahl ich noch zurück	betrag=200
+ma-f16	diktat	bis wann war der abzug vom vor schuss fällig	tag=15.12.2026
+ma-f27	kurz	Tankgeld heute genehmigt	ja=nein
+ma-f27	rede	damit ich weiß was kommt, wie viel wurde mir für die Fahrt am 7. Dezember bewilligt	betrag=50
+ma-f27	anders	welchen Betrag hab ich für die Spritkosten von heute in Aussicht	betrag=20
+ma-f11	rede	da blinkt so eine Zahl in der App, wo soll ich denn noch auf OK drücken	ding=PSA & Kleidung, Fahrgemeinschaft
+ma-f11	anders	wofür wartet die Firma noch auf mein Häkchen	ding=PSA & Kleidung, Fahrgemeinschaft
+ma-f11	anders	bis zu welcher Uhrzeit muss ich die Ausrüstung abnicken	zeit=22:00
+ma-f11	wenigdeutsch	ich drücken OK was noch	ding=PSA & Kleidung, Fahrgemeinschaft
+ma-f12	kurz	fehlende Belege	tag=14.12.2026
+ma-f12	anders	um wie viel weicht mein Tankzettel von dem ab, was ich bekommen habe	betrag=30
+ma-f12	mundart	is mein Tankbong vom siebten Dezember anjekommen	ja=ja; betrag=20
+ma-f14	mundart	is bei mir wat abjelaufen	ding=Ersthelfer; tag=10.12.2026
+ma-f21	kurz	Material bei mir	ding=Funkgerät, Absperrbake
+ma-f21	rede	ich mach gerade Inventur in meinem Kofferraum, was ist denn alles auf mich gebucht	ding=Funkgerät, Absperrbake
+ma-f21	anders	hängt auch eine Rolle Absperrband an mir	ja=nein
+ma-f23	rede	beim Spind weiß ich nicht mehr was davon von der Firma ist, was haben die mir ausgegeben	ding=Helm, Warnweste
+ma-f23	mundart	hob i scho an Helm griagt	ja=ja; tag=10.12.2026
+ma-f23	diktat	welches teil ist bei meiner aus rüstung noch offen	ding=Helm
+ma-f29	rede	ich pack gerade die Tasche, was genau muss ich morgen am Körper tragen	fehlt=ja
+ma-f29	rede	damit mich der SiGeKo nicht heimschickt, brauch ich heute Gehörschutz	fehlt=ja
+ma-f26	rede	ich warte seit Montag, ist meine Krankmeldung vom 14. inzwischen abgesegnet	ja=nein
+ma-f26	anders	ist das Gesuch über 50 Euro schon entschieden	ja=nein
+ma-f4	rede	bevor ich Feierabend mache, liegt noch irgendein Wisch für meine Unterschrift da	leer=ja
+ma-f4	anders	gibt es Dokumente die ich noch signieren soll	leer=ja
+ma-f22	rede	falls ich verschlafe, welche Telefonnummer sollte ich mir speichern	fehlt=ja
+ma-f22	anders	hat meine Pension eine Durchwahl, die du mir nennen kannst	fehlt=ja
+ma-f22	diktat	welche not ruf nummer gilt auf meiner bau stelle	fehlt=ja
+ma-f25	kurz	meine Leistungsnachweise	-
+ma-f25	anders	wurde das Blatt von diesem Montag bereits durchgesehen	ja=nein
+ma-f25	diktat	habe ich den leistungs nachweis von montag hoch geladen	ja=ja; tag=14.12.2026
+ma-f25	wenigdeutsch	Zettel Arbeit fertig wo sehen	-
+ma-f28	mundart	wann muaß i wieder in d'Schul	tag=11.01.2027
+ma-f28	wenigdeutsch	Kurs lernen wann ich	tag=11.01.2027
+ma-f42	anders	bis einschließlich wann lief meine letzte Krankschreibung	tag=15.12.2026
+ma-f42	wenigdeutsch	krank ich wie viel Tag	zahl=2
+ma-f43	kurz	mein Feiertagszuschlag	fehlt=ja
+ma-f9	mundart	wos bedeit denn Gleissperrung genau	-
+ma-f10	anders	wo stelle ich die Sprache der Anwendung um	-
+ma-f10	diktat	wie kann ich meine psa bestätigen	-
+ma-f90	kurz	Nachtzuschlag wie hoch	fehlt=ja
+ma-f90	mundart	wann kimmt bei uns s'Weihnachtsgeld	fehlt=ja
+ma-f90	diktat	bekomme ich fahr zeit bezahlt	fehlt=ja
+ma-f90	wenigdeutsch	Arzt Zettel wann geben	fehlt=ja
+ma-f91	mundart	wos für Daueraufträg hob i laffa	fehlt=ja
+ma-f91	wenigdeutsch	immer wieder Auftrag was läuft	fehlt=ja
+ma-f92	rede	du hattest mir doch was erklärt, was genau wollte ich da von dir wissen	-
+ma-f93	anders	bist du im Moment im schlauen Modus oder nur mit festen Antworten	-

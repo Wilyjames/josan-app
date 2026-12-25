@@ -1,0 +1,172 @@
+funktion_aendern	mundart	Der Cleo is jetz ooch SA, mach ma die Funktion rin	wer=Cleo Musterfeld; text=SA
+funktion_aendern	diktat	funk zion für elif übungs berg es a es ergänzen	wer=Elif Übungsberg; text=SAS
+funktion_aendern	ohnewort	Beim Linus steht noch SA drin, das darf er seit dem Gesundheitscheck nicht mehr	wer=Linus Tannreich; text=SA
+funktion_aendern	rede	Du pass auf, weil wir in Testdorf zu wenig BÜPs haben, nimm den Arvid bitte mit in die Funktion auf	wer=Arvid Brachfeld; text=BÜP
+person_pnr	diktat	bruno bekommt die nächste freie personal nummer	wer=Bruno Probst-Probe
+person_pnr	ohnewort	Die Lohnbuchhaltung hat dem Dario die 6620 zugeteilt	wer=Dario Beispiel; text=6620
+person_pnr	wenigdeutsch	Linus Nummer Arbeiter fehlt, schreib 4420	wer=Linus Tannreich; text=4420
+person_pnr	zwei	Cleo kriegt die Personalnummer 5150 und lad sie danach zur App ein	wer=Cleo Musterfeld; text=5150
+person_name	mundart	Bim Elif isch dr Name falsch, die hoißt Elif Übungsberger	wer=Elif Übungsberg; text=Elif Übungsberger
+person_name	mundart	Dä Linus heißt jetz Tannreich-Musterfeld, der hät jehierot	wer=Linus Tannreich; text=Linus Tannreich-Musterfeld
+person_name	ohnewort	Der Enno hat geheiratet und heißt seit Montag Sandmark-Probe	wer=Enno Sandmark; text=Enno Sandmark-Probe
+person_name	wenigdeutsch	Mein Kollege Joris Name falsch, richtig ist Yoris mit Ypsilon	wer=Joris Fernbach; text=Yoris Fernbach
+person_name	rede	Du, mir ist beim Unterschreiben aufgefallen, dass der Linus überall Tanreich mit einem n drinsteht, mach das bitte richtig, nämlich Tannreich	wer=Linus Tannreich; text=Linus Tannreich
+datei_stand_weg	ohnewort	Der Arvid ist längst im Urlaub, aber am Lageplan Modellingen hängt noch sein ich arbeite dran	wer=Arvid Brachfeld; text=Lageplan Modellingen
+datei_stand_weg	rede	Moin, die Kollegin wartet seit heute früh auf den Dienstplan Januar, nimm da bitte mal die Bearbeitungsmarke raus, da arbeitet niemand	text=Dienstplan Januar
+datei_stand	mundart	Dat Aufmaß A-9001 kannste op erledischt setze	text=Aufmaß A-9001; menge=erledigt
+datei_stand	diktat	angebot kunde drei status erle digt	kunde=Kunde Drei; text=Angebot; menge=erledigt
+datei_stand	diktat	die datei sperr plan muster stadt ist jetzt auf offen	text=Sperrplan Musterstadt; menge=offen
+datei_stand	ohnewort	Die Unterweisung Testdorf ist komplett unterschrieben, das Blatt kann als fertig gelten	text=Unterweisung Testdorf; menge=fertig
+datei_stand	wenigdeutsch	Papier Lageplan jetzt fertig, Status fertig machen	text=Lageplan; menge=fertig
+datei_stand	wenigdeutsch	Dokument Liste Wagen, du schreiben in Arbeit	text=Wagenliste; menge=in Bearbeitung
+datei_stand	rede	Servus, weil am Montag der Kunde nachfragt, markier das Konzept Projekt Übung Zwei schon mal als in Bearbeitung	text=Konzept Projekt Übung Zwei; menge=in Bearbeitung
+datei_stand	kurz	Aufmaß auf erledigt	text=Aufmaß; menge=erledigt
+datei_neu	mundart	Der Erste-Hilfe-Schein vom Enno isch total verschwomme, der soll den nomol schicke	wer=Enno Sandmark; text=Erste Hilfe
+datei_neu	rede	Hallo du, ich sitz grad vor Darios Ausweiskopie und erkenne keine einzige Zahl, bitte Dario soll den Ausweis neu einreichen	wer=Dario Beispiel; text=Ausweis
+gr_nachweis	mundart	Sag dene Leit mit ablaufade Scheine Bscheid, de solln se kümmern	text=Nachweis läuft bald ab
+gr_nachweis	mundart	Jeb allen ne Erinnerung die wo ihr Erste Hilfe bald affläuft	text=Erste Hilfe läuft bald ab
+gr_nachweis	wenigdeutsch	Alle Leute Schein bald kaputt, du sagen ihnen	-
+gr_fahrer	mundart	Saag alle Fahrer, se solle heit Obend no tanke	text=heute Abend noch tanken
+gr_fahrer	mundart	Schreib ma alle Fahrer an, die solln ihre Fahrtenbücher abjeben	text=Fahrtenbücher abgeben
+gr_fahrer	ohnewort	Die Fahrer müssen wissen, dass an der Tankstelle gerade kein Diesel zu kriegen ist	text=kein Diesel an der Tankstelle
+gr_fahrer	ohnewort	Alle am Steuer sollen erfahren dass ab Montag die Zufahrt Musterstadt nur über hinten geht	wann=28.12.2026; ort=Musterstadt Gbf; text=Zufahrt nur hinten
+gr_fahrer	wenigdeutsch	Alle Fahrer Nachricht: Auto zu machen Nacht	text=Autos nachts abschließen
+gr_fahrer	fehlt	Schick den Fahrern mal ne Nachricht	fragt=text
+gr_vorarbeiter	mundart	An alle Vorarbeiter: am Montach um sieben Besprechung, woll	wann=28.12.2026; text=Besprechung 7 Uhr
+gr_vorarbeiter	mundart	Saach all dä Vorarbeiter, de Berichte fehlen noch	text=Berichte fehlen
+gr_vorarbeiter	diktat	an alle vor arbeiter bitte fotos von der bau stelle schicken	text=Fotos der Baustelle schicken
+gr_vorarbeiter	ohnewort	Unsere Vorarbeiter haben das neue Formular noch nicht mitbekommen	text=neues Formular
+gr_vorarbeiter	kurz	Vorarbeitern: Material melden	text=Material melden
+gr_vorarbeiter	fehlt	Ich will was an die Vorarbeiter rausschicken	fragt=text
+verwaltung_zurueckholen	mundart	Dem Enno singe Führerschein-Nachweis muss widder her, dä wor net doppelt	wer=Enno Sandmark; text=Führerschein
+verwaltung_zurueckholen	mundart	Den SAS-Schein vom Arvid tust wieder rei, der hätt ned weg ghört	wer=Arvid Brachfeld; text=SAS-Schein
+verwaltung_zurueckholen	wenigdeutsch	Schein Erste Hilfe Sverre falsch weg, bitte wieder da	wer=Sverre Morgental; text=Erste Hilfe
+verwaltung_zurueckholen	rede	Du, die Kollegin sagt gerade, der Führerschein von Arvid sei gar nicht doppelt gewesen, fisch den bitte wieder aus dem Papierkorb	wer=Arvid Brachfeld; text=Führerschein
+verwaltung_loeschen	rede	Hallo, ich räum gerade Akten auf und sehe, dass bei Linus der SA-Nachweis versehentlich angelegt wurde, pack den bitte in den Papierkorb	wer=Linus Tannreich; text=SA-Nachweis
+verwaltung_loeschen	zwei	Lösch Arvids doppelten SiPo-Schein und fordere dafür seinen Führerschein neu an	wer=Arvid Brachfeld; text=SiPo-Schein
+psa_artikel_neu	mundart	Leg amoi Gehörschutz o, den gibts no gar ned	text=Gehörschutz
+psa_artikel_neu	diktat	ähm winter mütze als neu en artikel anle gen	text=Wintermütze
+psa_artikel_neu	fehlt	Ich muss nen neuen Artikel anlegen für die Ausrüstung	fragt=text
+dokumenttyp_neu	mundart	Mir brauchet en neue Dokumenttyp, Staplerschein	text=Staplerschein
+dokumenttyp_neu	mundart	Schwoißerschoi als neie Dokumenttyp, gell	text=Schweißerschein
+dokumenttyp_neu	ohnewort	Für die Ortskunde Tunnel gibt es noch keine Kategorie, in die man den Zettel stecken kann	text=Ortskunde Tunnel
+dokumenttyp_neu	rede	Du, wegen dem neuen Kunden müssen wir Sicherheitspässe verwalten, kannst du das als Dokumentart neu einrichten?	text=Sicherheitspass
+dokumenttyp_neu	zwei	Leg den Dokumenttyp Höhentauglichkeit an und mach ihn zur Pflicht	text=Höhentauglichkeit
+psa_bestand	diktat	bestand warn leuchte auf fünf und zwanzig	text=Warnleuchte; menge=25
+psa_bestand	ohnewort	Hab grad durchgezählt, im Regal liegen genau 22 Warnwesten	text=Warnweste; menge=22
+psa_bestand	rede	Hallo Wily, weil die Liste seit Wochen falsch ist, korrigier doch den Lagerbestand der Absperrgitter auf achtundvierzig	text=Absperrgitter; menge=48
+psa_geliefert	diktat	bestellung absperr gitter ist ge liefert	text=Absperrgitter
+psa_geliefert	diktat	die rotten warn geräte sind ein getroffen bestellung ab haken	text=Rottenwarngerät
+psa_geliefert	ohnewort	Spedition war da, die Absperrbaken sind vollzählig abgeladen	text=Absperrbake
+psa_geliefert	rede	Du, ich steh hier mit dem Lieferschein in der Hand, die Gehörschützer sind da, trag das bei der Bestellung so ein	text=Gehörschutz
+psa_geliefert	kurz	Helmlieferung ist da	text=Helm
+nachweis_pruefen	mundart	Die Tauglichkeit vom Sverre kannste als jeprüft abhaken, allet jut	wer=Sverre Morgental; text=Tauglichkeit, geprüft
+nachweis_pruefen	rede	Du, die Tauglichkeit von Joris liegt seit Tagen ungeprüft da, ich habs jetzt gemacht und es stimmt alles, bestätig das	wer=Joris Fernbach; text=Tauglichkeit, in Ordnung
+dokument_pflicht	ohnewort	Ohne Ortskunde Tunnel darf bei uns keiner mehr anfangen, das soll die App auch verlangen	text=Ortskunde Tunnel
+dokument_pflicht	ohnewort	Die Datenschutzerklärung soll bei jedem als fehlend auftauchen, solange sie nicht da ist	text=Datenschutzerklärung
+dokument_pflicht	ohnewort	Ohne Sicherheitspass lässt uns Kunde Zwei keinen mehr rein, das Ding braucht also jeder	text=Sicherheitspass
+dokument_pflicht	wenigdeutsch	Schein Funk jetzt Pflicht machen bitte	text=Funkschein
+nachweis_eintragen	mundart	De Dario hett sien Führerschien wiest, sett den in sien Akte	wer=Dario Beispiel; text=Führerschein
+psa_ausgabe	mundart	Dem Sverre han ich en Regenhos in de Hand jedröck	wer=Sverre Morgental; text=Regenhose; menge=1
+psa_ausgabe	ohnewort	Der Helm der im Regal fehlt sitzt seit eben auf Sverres Kopf	wer=Sverre Morgental; text=Helm; menge=1
+psa_ausgabe	fehlt	Ich hab gerade einen Helm ausgegeben, bitte eintragen	text=Helm; menge=1; fragt=wer
+psa_rueckgabe	mundart	Dr Bruno hot sein Helm wieder abgäbe	wer=Bruno Probst-Probe; text=Helm
+psa_rueckgabe	diktat	ähm enno drei baken wieder da	wer=Enno Sandmark; text=Absperrbake; menge=3
+psa_rueckgabe	kurz	Cleo Weste zurück	wer=Cleo Musterfeld; text=Warnweste
+psa_bestellen	mundart	Mir brauchet zeh neie Helm, bstell die	text=Helm; menge=10
+psa_bestellen	diktat	für joris eine regen jacke be stellen	wer=Joris Fernbach; text=Regenjacke; menge=1
+psa_bestellen	fehlt	Wir brauchen neue Regenhosen, bestell mal welche	text=Regenhose; fragt=menge
+motiv_eintragen	mundart	Trog fürn Linus am Montag Kurzarbeit ei	wer=Linus Tannreich; wann=28.12.2026; text=Kurzarbeit
+motiv_eintragen	mundart	Dä Sverre hät morje Kurzarbeit, donn dat endrare	wer=Sverre Morgental; wann=25.12.2026; text=Kurzarbeit
+motiv_eintragen	diktat	schlecht wetter für joris am acht und zwanzigsten zwölften	wer=Joris Fernbach; wann=28.12.2026; text=Schlechtwetter
+motiv_eintragen	ohnewort	Für Piet haben wir am Dienstag keine Aufträge, das läuft über Kurzarbeit	wer=Piet Entwurf; wann=29.12.2026; text=Kurzarbeit
+motiv_eintragen	wenigdeutsch	Gestern viel Regen, Sverre nicht arbeiten, schreib Wetter schlecht	wer=Sverre Morgental; wann=23.12.2026; text=Schlechtwetter
+vertragsart	mundart	Dä Linus macht jetz op Minijob, änder dat em Vertrag	wer=Linus Tannreich; text=Minijob
+vertragsart	ohnewort	Elif kann wegen dem Kind nur noch halbtags	wer=Elif Übungsberg; text=Teilzeit
+vertragsart	ohnewort	Enno hilft ab Januar nur noch als Aushilfe auf Minijobbasis	wer=Enno Sandmark; text=Minijob; wann=01.01.2027
+vertragsart	rede	Hallo, ich habe gestern lange mit Alba gesprochen, wir haben uns auf Teilzeit mit 100 Stunden im Monat geeinigt, pass den Vertrag an	wer=Alba Testmann; text=Teilzeit; menge=100
+vertragsart	zwei	Setz Cleos Vertrag auf 32 Stunden und trag ihre Telefonnummer 0151 2223334 ein	wer=Cleo Musterfeld; text=Teilzeit; menge=32
+vertragsart	fehlt	Beim Dario muss der Vertrag geändert werden	wer=Dario Beispiel; fragt=text
+person_entfernen	mundart	D Elif is nimma bei uns, lösch de Mitarbeiterin	wer=Elif Übungsberg
+person_entfernen	mundart	Nu nimm den Linus ausm System, der hat uffgehört	wer=Linus Tannreich; text=aufgehört
+person_entfernen	ohnewort	Elif ist nach Hause zurückgezogen und hat bei uns Schluss gemacht	wer=Elif Übungsberg
+person_entfernen	zwei	Entfern Joris aus den Mitarbeitern und bestell für den Nachfolger einen Helm	wer=Joris Fernbach
+person_feld	diktat	ähm kleider größe von alba ist jetzt äh x l	wer=Alba Testmann; text=Kleidergröße XL
+nk-mangel	diktat	über gang modellingen rutschig nicht ge streut als mangel	ort=Modellingen Hbf; text=Übergang nicht gestreut
+nk-mangel	ohnewort	Am Bahnsteig in Beispielhausen haben zwei Leute ohne Warnweste gearbeitet	ort=Beispielhausen Bf; text=ohne Warnweste gearbeitet
+nk-mangel	ohnewort	Musterstadt Gbf: die Absperrung endet fünf Meter zu früh, da kann jeder ins Gleis laufen	ort=Musterstadt Gbf; text=Absperrung zu kurz
+nk-mangel	zwei	Leg in Probeheim den Mangel an dass die Baken fehlen und bestell zehn neue	ort=Probeheim Strecke; text=Absperrbaken fehlen
+nk-bewerten	mundart	Des Ding in Übungstal stufst ois gering ei	ort=Übungstal Tunnel; text=gering
+nk-bewerten	ohnewort	Die Geschichte in Probeheim hätte tödlich ausgehen können, das ist höchste Stufe	ort=Probeheim Strecke; text=hoch
+nk-bewerten	rede	Hallo, ich habe mir die Fotos aus Probeheim angesehen und mit der Chefin gesprochen, stuf die Abweichung bitte als hoch ein	ort=Probeheim Strecke; text=hoch
+nk-bewerten	kurz	Musterstadt-Abweichung: mittel	ort=Musterstadt Gbf; text=mittel
+nk-bewerten	fehlt	Die Abweichung in Modellingen muss noch bewertet werden	ort=Modellingen Hbf; fragt=text
+nk-sofort	mundart	Beispielhausen, wir ham direkt abjesperrt, trag dat bei de Abweichung als Sofortmaßnahme ein	ort=Beispielhausen Bf; text=abgesperrt
+nk-sofort	diktat	sofort maß nahme muster stadt kabel ab gedeckt	ort=Musterstadt Gbf; text=Kabel abgedeckt
+nk-sofort	diktat	modellingen sofortig ge streut zur abweichung ein tragen	ort=Modellingen Hbf; text=gestreut
+nk-sofort	rede	Du, in Probeheim haben die Jungs noch am selben Abend drei Warnleuchten nachgestellt, trag das bitte als sofort erledigte Maßnahme ein	ort=Probeheim Strecke; text=drei Warnleuchten nachgestellt
+nk-ursache	mundart	Dat in Modellinge kom, weil keiner Bescheid wooß, schriev dat als Ursach	ort=Modellingen Hbf; text=fehlende Information
+nk-ursache	mundart	Ursache in Beispielhausen: der Plan war völlich veraltet, woll	ort=Beispielhausen Bf; text=Plan veraltet
+nk-ursache	diktat	abweichung test dorf grund ein bagger hat das gitter weg ge schoben	ort=Testdorf BÜ; text=Bagger hat Gitter weggeschoben
+nk-ursache	wenigdeutsch	Modellingen Ursache Sturm Nacht	ort=Modellingen Hbf; text=Sturm in der Nacht
+nk-ursache	rede	Du, ich habs rausgefunden, der Mangel in Probeheim kommt daher, dass die Checkliste morgens nicht abgearbeitet wurde, notier das	ort=Probeheim Strecke; text=Checkliste nicht abgearbeitet
+nk-ergebnis	mundart	Nu, Ergebnis von dr Maßnahme Probeheim is, dass zwee Posten mehr eingeteilt sin	ort=Probeheim Strecke; text=zwei Posten mehr eingeteilt
+nk-ergebnis	diktat	ergeb nis der maß nahme muster stadt unter weisung durch geführt alle unter schrieben	ort=Musterstadt Gbf; text=Unterweisung durchgeführt, alle unterschrieben
+nk-ergebnis	ohnewort	Die Prüfung der Akkus in Probeheim hat gezeigt, dass zwei kaputt waren und ersetzt sind	ort=Probeheim Strecke; text=zwei defekte Akkus ersetzt
+nk-ergebnis	ohnewort	Arvid sagt, seine Kontrolle in Testdorf ergab keine weiteren Schäden	wer=Arvid Brachfeld; ort=Testdorf BÜ; text=keine weiteren Schäden
+nk-m-zurueck	mundart	Die Maßnahm in Probeheim kimmt fei wieder weg, hat sich erledigt ohne dass ma was macha muss	ort=Probeheim Strecke
+nk-m-zurueck	diktat	maß nahme muster stadt zurück ziehen doppelt	ort=Musterstadt Gbf; text=doppelt
+nk-m-zurueck	diktat	die maßnahme für arvid in test dorf wieder weg nehmen	wer=Arvid Brachfeld; ort=Testdorf BÜ
+nk-m-zurueck	diktat	modellingen maß nahme war falsch an gelegt zurück nehmen	ort=Modellingen Hbf; text=falsch angelegt
+nk-m-zurueck	ohnewort	Der Kunde will das in Testdorf selbst richten, unsere Maßnahme ist damit gegenstandslos	ort=Testdorf BÜ; text=Kunde übernimmt
+nk-m-zurueck	rede	Hallo, wir haben eben besprochen dass die Maßnahme für die Baustelle Probeheim so keinen Sinn ergibt, nimm sie bitte wieder zurück	ort=Probeheim Strecke
+nk-f-zurueck	mundart	Die Frag an dr Arvid wege Testdorf kannsch zrückzieha	wer=Arvid Brachfeld; ort=Testdorf BÜ
+nk-f-zurueck	diktat	die offene frage zu probe heim an cleo wieder weg	wer=Cleo Musterfeld; ort=Probeheim Strecke
+nk-f-zurueck	diktat	ähm rück frage an dario äh stor nieren beispiel hausen	wer=Dario Beispiel; ort=Beispielhausen Bf
+nk-f-zurueck	ohnewort	Die Nachfrage bei Elif wegen dem Tunnel hat sich durch den Bericht vom Vorarbeiter erübrigt	wer=Elif Übungsberg; ort=Übungstal Tunnel
+nk-f-zurueck	wenigdeutsch	Frage für Linus nicht mehr, bitte zurück	wer=Linus Tannreich
+nk-f-zurueck	rede	Hallo, ich glaube ich war da vorschnell, die Frage an den Sverre zu Probeheim nimmst du bitte wieder raus, wir reden persönlich	wer=Sverre Morgental; ort=Probeheim Strecke
+nk-frist	diktat	test dorf maßnahme termin neu dreißigster zwölfter	ort=Testdorf BÜ; wann=30.12.2026
+nk-frist	wenigdeutsch	Tunnel Maßnahme mehr Zeit, bis 10 Januar bitte	ort=Übungstal Tunnel; wann=10.01.2027
+nk-fragen	mundart	De Sverre soll sik to Probeheim äußern, föddert dat mol an	wer=Sverre Morgental; ort=Probeheim Strecke
+nk-fragen	ohnewort	Ich will von Elif selber hören, wie es zu dem Mangel in Beispielhausen kam	wer=Elif Übungsberg; ort=Beispielhausen Bf
+nk-fragen	zwei	Verlang von Dario eine Erklärung zu Testdorf und bewerte die Abweichung schon mal als mittel	wer=Dario Beispiel; ort=Testdorf BÜ
+nk-wirksam	mundart	In Übungstal hod de Maßnahm nix gnutzt, schreib ned wirksam	ort=Übungstal Tunnel; text=nicht wirksam
+nk-wirksam	mundart	Han die Maßnahm Modellinge nohjeloot, die wirk, Beweis is e Foto	ort=Modellingen Hbf; text=wirksam, Nachweis Foto
+nk-wirksam	diktat	test dorf maßnahme nicht wirk sam gitter schon wieder offen	ort=Testdorf BÜ; text=nicht wirksam, Gitter wieder offen
+nk-wirksam	ohnewort	In Probeheim liegen die Kabel trotz unserer Aktion wieder rum, gebracht hat die gar nichts	ort=Probeheim Strecke; text=nicht wirksam
+nk-wirksam	kurz	Musterstadt: Maßnahme wirksam	ort=Musterstadt Gbf; text=wirksam
+nk-wirksam	zwei	Bestätige dass die Maßnahme in Testdorf wirkt und schließ die Abweichung	ort=Testdorf BÜ; text=wirksam
+nk-wirksam	fehlt	Ich hab die Wirksamkeit im Tunnel Übungstal geprüft, trag es ein	ort=Übungstal Tunnel; fragt=text
+nk-erledigt	mundart	D Maßnahm in Testdorf isch gschafft, meld se fertig	ort=Testdorf BÜ
+nk-erledigt	mundart	Dä Uffgab us dä Maßnahm Modellinge is jedonn, meld dat	ort=Modellingen Hbf
+nk-oeffnen	mundart	Die Abweichung Beispielhausen hol ma wieder auf, die war zu früh zu	ort=Beispielhausen Bf; text=zu früh geschlossen
+nk-oeffnen	diktat	test dorf wieder auf machen kabel liegt schon wieder offen	ort=Testdorf BÜ; text=Kabel wieder offen
+nk-oeffnen	diktat	ähm den ge schlossenen mangel tunnel äh reak tivieren	ort=Übungstal Tunnel
+nk-oeffnen	wenigdeutsch	Tunnel zu war, jetzt wieder kaputt, Fehler auf machen	ort=Übungstal Tunnel
+nk-oeffnen	wenigdeutsch	Modellingen Problem zurück, wieder offen bitte	ort=Modellingen Hbf
+nk-oeffnen	rede	Hallo, der Kunde Zwei hat angerufen, in Beispielhausen wackelt der Zaun schon wieder, öffne die alte Abweichung bitte noch einmal	kunde=Kunde Zwei; ort=Beispielhausen Bf; text=Zaun wackelt
+nk-oeffnen	zwei	Mach die Abweichung in Testdorf wieder auf und leg eine Maßnahme zum Gitter an	ort=Testdorf BÜ
+nk-schliessen	mundart	Die Kiste Beispielhausen kann zu, ham wa abjefrühstückt	ort=Beispielhausen Bf
+nk-schliessen	diktat	modellingen vor gang be enden und schließen	ort=Modellingen Hbf
+nk-schliessen	ohnewort	In Beispielhausen ist alles repariert und geprüft, da muss nichts mehr offen rumstehen	ort=Beispielhausen Bf
+nk-schliessen	kurz	Musterstadt zumachen	ort=Musterstadt Gbf
+nk-schliessen	zwei	Schließ die Abweichung Testdorf und erstell dafür das Nachweis-Paket	ort=Testdorf BÜ
+nk-schliessen	fehlt	Die Abweichung ist erledigt, mach sie zu	fragt=ort
+sch-hol	mundart	De Alba ehr SiPo-Schulung is wech, haal de wedder trüch	wer=Alba Testmann; text=SiPo
+sch-hol	diktat	schulung brand schutz cleo muster feld zurück holen	wer=Cleo Musterfeld; text=Brandschutz
+sch-hol	diktat	die ladungs sicherung von bruno aus papier korb	wer=Bruno Probst-Probe; text=Ladungssicherung
+sch-hol	rede	Hallo, mir ist da ein Malheur passiert, ich habe die Gleisschulung von Arvid entfernt obwohl sie stimmt, kannst du sie zurückholen?	wer=Arvid Brachfeld; text=Gleisschulung
+sch-weg	ohnewort	Den Gleiskurs von Bruno haben wir nur zum Ausprobieren angelegt, der soll verschwinden	wer=Bruno Probst-Probe; text=Gleiskurs
+sch-weg	rede	Hallo, ich habe aus Versehen dem Linus die Ladungssicherung angelegt, die eigentlich für Arvid war, nimm sie beim Linus bitte raus	wer=Linus Tannreich; text=Ladungssicherung
+sch-weg	rede	Du, der Anbieter hat den Lehrgang komplett gecancelt, deshalb entfern bei Sverre bitte den Schulungseintrag zur Höhenrettung	wer=Sverre Morgental; text=Höhenrettung
+sch-weg	fehlt	Lösch beim Arvid mal die Schulung	wer=Arvid Brachfeld; fragt=text
+sch-pflicht	mundart	Die Erschte Hilfe vom Alba muss als Pflicht drinstande	wer=Alba Testmann; text=Erste Hilfe
+sch-pflicht	mundart	Dä Bruno singe Gleiskurs es Pflich, donn dat su enndrage	wer=Bruno Probst-Probe; text=Gleiskurs
+sch-gilt	diktat	schulung erste hilfe bruno gültig bis zwölften zwölften acht und zwanzig	wer=Bruno Probst-Probe; text=Erste Hilfe; wann=12.12.2028
+sch-gilt	diktat	elif funk schulung läuft ab am ersten fünften sieben und zwanzig	wer=Elif Übungsberg; text=Funk; wann=01.05.2027
+sch-gilt	ohnewort	Linus muss die Ladungssicherung erst wieder am 20.02.2029 auffrischen	wer=Linus Tannreich; text=Ladungssicherung; wann=20.02.2029
+sch-gilt	ohnewort	Auf Sverres Kurszettel zur Höhenrettung steht als Ablauf der 10.10.2027	wer=Sverre Morgental; text=Höhenrettung; wann=10.10.2027
+sch-gilt	ohnewort	Beim Motorsägenkurs von Joris ist am 05.05.2030 Schluss, dann braucht Joris einen neuen	wer=Joris Fernbach; text=Motorsäge; wann=05.05.2030
+sch-gilt	wenigdeutsch	Arvid Kurs Erste Hilfe gut bis 2028 März 31	wer=Arvid Brachfeld; text=Erste Hilfe; wann=31.03.2028
+sch-gilt	kurz	Elif Erste Hilfe: 2029	wer=Elif Übungsberg; text=Erste Hilfe; wann=2029

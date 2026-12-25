@@ -1,0 +1,105 @@
+ma_team	diktat	mann schaft voll zählig punkt	-
+ma_team	diktat	ähm mein team ist kom plett in probe heim	ort=Probeheim Strecke
+ma_team	diktat	alle vier leute an wesend melden	menge=4
+ma_team	zwei	meld mein Team als komplett und schreib ins Bautagebuch dass wir um sieben angefangen haben	-
+ma_team	fehlt	trag ein wer von meinem Team da ist	fragt=wer
+ma_buch	mundart	ins Bautagebuch: dor Bauleider hat de Arbeid um zwee abgebrochn	text=Bauleiter brach um 14:00 ab
+ma_buch	diktat	bau tage buch die sperr pause be gann erst um neun	text=Sperrpause begann erst 09:00
+ma_buch	diktat	ähm tagebuch eintrag kunde eins war vor ort und hat ab genommen	kunde=Kunde Eins; text=Vor Ort abgenommen
+ma_buch	ohnewort	halt fest dass heute in Testdorf niemand vom Kunden erschienen ist	wann=24.12.2026; ort=Testdorf BÜ; text=Kunde nicht erschienen
+ma_buch	ohnewort	das muss in den Tagesbericht, wir haben zusätzlich zwanzig Meter abgesperrt	menge=20; text=20 Meter zusätzlich abgesperrt
+ma_buch	ohnewort	notier für den Tag, dass ein Anwohner sich über den Lärm der Rottenwarnanlage beschwert hat	text=Anwohnerbeschwerde wegen Lärm
+ma_buch	zwei	schreib ins Bautagebuch dass die Sperrung ausfiel und melde mein Team als vollzählig	text=Sperrung ausgefallen
+ma_ist	mundart	i han geschtern von sechse bis viere gschafft	wann=23.12.2026; text=06:00-16:00
+ma_ist	mundart	isch hab am Dienschdag vun acht bis fünf gschafft, mit halbe Stunn Paus	wann=22.12.2026; text=08:00-17:00, 30 Min Pause
+ma_ist	ohnewort	um vier in der Früh angefangen, um eins war Schluss, Pause eine halbe Stunde	text=04:00-13:00, 30 Min Pause
+ma_ist	ohnewort	bei mir war gestern Beginn sieben, Ende halb sechs	wann=23.12.2026; text=07:00-17:30
+ma_krank	mundart	mir isch s kotzübel, i bleib morga dahoim	wann=25.12.2026
+ma_krank	rede	Hallo, tut mir leid dass ich so früh störe, aber ich habe die ganze Nacht gehustet und Schüttelfrost, ich falle heute aus	wann=24.12.2026
+ma_krank	fehlt	ich bin krankgeschrieben, trag das bis zum Ende ein, wie der Arzt gesagt hat	fragt=wann
+ma_abend_aus	diktat	täg liche nach richt be enden	-
+ma_abend_aus	rede	Du, weil ich jetzt Urlaub habe und abends meine Ruhe möchte, kündige mal diese tägliche Meldung für mich	-
+ma_abend_aus	fehlt	stell die eine Nachricht ab, die immer kommt	fragt=was
+ma_abend	mundart	schreib ma auf d Nacht allweil wo i am nächstn Tog bin	-
+ma_abend	mundart	ick will abends immer wissen wo ick morjen ran muss	-
+ma_abend	diktat	jeden tag am abend info für morgen punkt	-
+ma_abend	ohnewort	nie weiß ich beim Schlafengehen wohin es früh geht, das soll von selbst kommen	-
+ma_abend	ohnewort	ab jetzt will ich vor dem Zubettgehen jeden Tag Ort und Uhrzeit für morgen aufs Handy	-
+ma_abend	wenigdeutsch	Abend immer sagen, morgen wo Arbeit	-
+ma_abend	rede	Hallo, seit dem Verschlafen letzte Woche dachte ich mir, es wäre gut, wenn du mir jeden Abend kurz schreibst, wo ich morgen arbeite	-
+ma_abend	rede	Du, kannst du das für mich einrichten, dass immer abends eine kurze Meldung kommt, damit ich die Brote passend schmiere	-
+ma_frage	diktat	ähm büro frage gibt es nächste woche eine schulung	text=Gibt es nächste Woche eine Schulung?
+ma_frage	wenigdeutsch	Büro fragen: wann neue Schuhe?	text=Wann neue Schuhe?
+ma_frage	zwei	frag das Büro ob ich den Kombi privat nutzen darf und zeig meine Stunden	text=Darf ich den Kombi privat nutzen?
+ma_frage	fehlt	ich hab eine Frage ans Büro, schick die mal los	fragt=text
+ma_vorschuss	wenigdeutsch	Lohn jetzt bisschen bitte, 150 Euro, Familie	betrag=150; text=Familie
+ma_vorschuss	zwei	beantrag 250 Euro Vorschuss für mich und schau ob mein Krankenschein da ist	betrag=250
+ma_vorschuss	fehlt	ich brauch Geld vorab, so wie im Sommer	fragt=betrag
+ma_nachricht	diktat	nachricht an die dis position der kunde will früher an fangen	text=Kunde will früher anfangen
+ma_nachricht	diktat	an die disposi tion bitte rück ruf ich hab kein netz	text=Bitte Rückruf, kein Netz
+ma_nachricht	ohnewort	die Einsatzplaner sollten wissen dass die Zufahrt in Probeheim ab Montag gesperrt ist	ort=Probeheim Strecke; wann=28.12.2026; text=Zufahrt gesperrt
+ma_nachricht	wenigdeutsch	Dispo sagen: Tor zu, wir nicht rein	text=Tor zu, kein Zutritt
+ma_nachricht	kurz	Dispo: Akku leer	text=Akku leer
+ma_spaeter	mundart	i komm a halbe Stund später	menge=30
+ma_spaeter	diktat	ver spätung melden vierzig minuten	menge=40
+ma_spaeter	diktat	ich komme heute spä ter	wann=24.12.2026
+ma_spaeter	ohnewort	ich steh vor der gesperrten Brücke und muss den ganzen Umweg fahren, vor acht wird das nichts	text=Ankunft nicht vor 08:00, Brücke gesperrt
+ma_spaeter	wenigdeutsch	heute 1 Stunde mehr spät ich	menge=60
+ma_leute	mundart	ick brauch hier noch nen Posten, aber dalli	menge=1
+ma_leute	mundart	mir brauchn noch zwee Gerle am Dienstach	menge=2; wann=29.12.2026
+ma_leute	wenigdeutsch	Arbeit viel, noch ein Kollege bitte schicken	menge=1
+ma_tausch	mundart	ich well met em Joris de Schicht am Samsdaach tuusche	wer2=Joris Fernbach; wann=26.12.2026
+ma_tausch	mundart	isch dät gern mit dor Cleo tausche, am Sunndach	wer2=Cleo Musterfeld; wann=27.12.2026
+ma_tausch	diktat	schicht tauschen mit da rio	wer2=Dario Beispiel
+ma_tausch	wenigdeutsch	Joris mein Tag, ich sein Tag, bitte machen	wer2=Joris Fernbach
+ma_anliegen	mundart	i hätt a Anliegn, i mecht den BÜP Schein macha	text=Möchte BÜP-Schein machen
+ma_urlaub	mundart	kann i am Montog Urlaub ham	wann=28.12.2026
+ma_urlaub	diktat	ur laub be antragen vom elften bis fünf zehnten januar	wann=11.01.2027-15.01.2027
+ma_urlaub	fehlt	ich möchte ein paar Tage frei nehmen	fragt=wann
+ma_material	mundart	die Absperrgiddor sin ni gegomm, nu	text=Absperrgitter
+ma_material	ohnewort	die Lieferung die heute früh kommen sollte, da ist nichts aufgetaucht	wann=24.12.2026
+ma_abweichung	mundart	i muass a Abweichung melda, mir hän ohne Pause durchgschafft	text=Ohne Pause durchgearbeitet
+ma_abweichung	mundart	mir ham erschd um neune anfangn gönn, ni um siebm wie geplant	text=Beginn 09:00 statt 07:00
+ma_abweichung	ohnewort	im Plan steht sechs bis zwei, tatsächlich hat uns die Sperrung bis vier festgehalten	text=Ende 16:00 statt 14:00
+ma_abweichung	wenigdeutsch	Arbeit anders wie Plan, andere Ort	text=Anderer Ort
+ma_beleg	mundart	isch hab do de Dankquiddung zum Hochlade	-
+ma_beleg	diktat	lade meinen tank be leg hoch	-
+ma_beleg	diktat	ähm die quittung vom tanken neun und dreißig euro neunzig	betrag=39,90
+ma_beleg	ohnewort	hier der Bon von der Zapfsäule, Bus 6	wagen=Bus 6
+ma_beleg	kurz	Tankquittung 41,30	betrag=41,30
+ma_ja	diktat	schicht be stätigen acht und zwanzigster zwölfter	wann=28.12.2026
+ma_ja	diktat	ich be stätige meine schicht	-
+ma_ja	ohnewort	hab die Einteilung für Modellingen am Montag gesehen, ich bin dabei	wann=28.12.2026; ort=Modellingen Hbf
+ma_ja	rede	Hallo, ich habe gerade die neue Schicht am Mittwoch in Übungstal bekommen und wollte sagen, dass ich sie übernehme	wann=30.12.2026; ort=Übungstal Tunnel
+ma_verf_nein	mundart	am zweeten Januar bin ick nich zu haben	wann=02.01.2027
+ma_verf_nein	mundart	samsdaachs kann ich nit schaffe	text=Samstags
+ma_verf_nein	mundart	am Sunndaag bin isch net do, plant ohne misch	wann=27.12.2026
+ma_verf_nein	diktat	ähm vom elften bis dreizehnten januar nicht ein planen nicht verfügbar	wann=11.01.2027-13.01.2027
+ma_verf_nein	ohnewort	montagabends und dienstags hab ich ab Januar Sprachkurs, da brauchst du mich gar nicht einzuteilen	text=Montagabends und dienstags
+ma_verf_nein	wenigdeutsch	Januar neun nicht können	wann=09.01.2027
+ma_verf_ja	mundart	ich kann mondaachs immer	text=Montags
+ma_auto	mundart	ick brauch am Dienstag ne Karre	wann=29.12.2026
+ma_auto	diktat	fahr zeug an fragen am acht und zwanzigsten	wann=28.12.2026
+ma_auto	diktat	ich brauche ein au to	-
+ma_auto	zwei	frag für Montag ein Auto an und dazu Tankgeld	wann=28.12.2026
+ma_team_schreiben	mundart	sag meine Leit, sie solln d Handschuh mitbringa	text=Handschuhe mitbringen
+ma_team_schreiben	ohnewort	gib an die Kolonne durch, Treffen vor Ort erst um halb acht	text=Treffen erst 07:30
+ma_team_schreiben	ohnewort	alle aus meiner Gruppe sollen die Warnwesten heute Abend wieder ins Lager legen	wann=24.12.2026; text=Warnwesten abends ins Lager
+ma_team_schreiben	kurz	Ans Team: Abfahrt!	text=Abfahrt
+ma_ruhe_aus	mundart	mach die Bimmlei wiedor an, ich will das widdor griegn	-
+ma_ruhe_aus	diktat	be nach richtigungen ein schalten	-
+ma_ruhe_aus	diktat	ähm mit teilungen bitte re aktivieren	-
+ma_ruhe	mundart	nerv mir nich bis Sonntag, keene Nachrichten	wann=27.12.2026
+ma_ruhe	diktat	handy ruhe bis sieben und zwanzigster zwölfter	wann=27.12.2026
+ma_ruhe	ohnewort	über die Weihnachtstage will ich bis zum siebenundzwanzigsten nichts von der Firma aufs Handy	wann=27.12.2026
+ma_ruhe	ohnewort	das ständige Piepen mitten im Familienessen, stell das bis morgen früh ab	wann=25.12.2026
+ma_ruhe	rede	Du, ich liege mit Migräne im Dunkeln, sorg doch dafür, dass mich bis morgen Mittag nichts anklingelt	wann=25.12.2026
+ma_gelesen	diktat	alle mel dungen ge lesen	-
+ma_gelesen	rede	Hallo, ich habe mir vorhin in Ruhe alles durchgesehen, die App zeigt aber immer noch vierzehn neue an, setz die bitte auf gelesen	-
+ma_gelesen	rede	Du, damit ich die nächste wichtige Meldung nicht übersehe, räum mir einmal die komplette Glocke leer	-
+ma_problem	ohnewort	in Übungstal liegt ein Ast quer überm Zugang, keiner kommt durch	ort=Übungstal Tunnel; text=Ast versperrt Zugang
+ma_problem	ohnewort	Passanten laufen ständig durch unseren Bereich, die Bretter sind durchgetreten	text=Passanten im Bereich, Bretter defekt
+ma_problem	rede	Hallo, ich wollte Bescheid geben, hier in Beispielhausen parkt ein fremder Lieferwagen genau in unserer Absperrfläche und der Fahrer ist nirgends	ort=Beispielhausen Bf; text=Fremder Wagen in Absperrfläche
+ma_kollege	mundart	schreib am Linus, er soll mei Jacka mitbringa	wer=Linus Tannreich; text=Bring meine Jacke mit
+ma_kollege	ohnewort	Elif soll unterwegs noch Batterien für die Lampen besorgen, gib das weiter	wer=Elif Übungsberg; text=Bitte Batterien für die Lampen besorgen
+ma_kollege	wenigdeutsch	Enno sagen: ich warten unten	wer=Enno Sandmark; text=Ich warte unten

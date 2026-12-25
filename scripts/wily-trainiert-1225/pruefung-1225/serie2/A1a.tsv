@@ -1,0 +1,115 @@
+einsatz_freigeben	mundart	Dä Arvid kann vum Deens weg für singe Urlaub, maach dä frei	wer=Arvid Brachfeld
+einsatz_freigeben	ohnewort	Von unserer Seite steht Bruno seinem Urlaub nix im Weg, den brauchen wir nicht draußen	wer=Bruno Probst-Probe
+einsatz_freigeben	wenigdeutsch	Joris Urlaub, du frei machen von Baustelle	wer=Joris Fernbach
+einsatz_freigeben	rede	Hallo Wily, die Alba fragt schon dreimal wegen ihrem Urlaub, wir haben genug Leute, also stell sie dafür frei	wer=Alba Testmann
+po_wer_frei	mundart	Wen ham mer denn morchn noch übrig, nu?	wann=25.12.2026
+po_wer_frei	diktat	wer ist am acht und zwanzigsten zwölften frei	wann=28.12.2026
+po_wer_frei	ohnewort	Sonntag Sperrpause spontan, gibts überhaupt noch wen ohne Schicht	wann=27.12.2026
+po_wer_frei	wenigdeutsch	Montag welche Leute frei sein	wann=28.12.2026
+po_wer_frei	kurz	Freie Leute Mittwoch	wann=30.12.2026
+po_wer_frei	zwei	Wer ist am Dienstag frei und wie sieht es mit Kombi 3 aus	wann=29.12.2026
+po_person_tag	mundart	Tu die Elif ihr Schicht vom Mittwoch aufn Donnerstag num, host mi	wer=Elif Übungsberg; wann=30.12.2026->31.12.2026
+po_person_tag	diktat	die schicht von alba test mann vom neun und zwanzigsten auf den dreißigsten	wer=Alba Testmann; wann=29.12.2026->30.12.2026
+po_person_tag	ohnewort	Bruno wollte lieber Donnerstag statt Mittwoch ran, geht klar von mir	wer=Bruno Probst-Probe; wann=30.12.2026->31.12.2026
+po_dazu	ohnewort	Der Kunde will jetzt auch am Samstag Sicherung in Musterstadt, da steht noch gar nichts im Plan	wann=26.12.2026; ort=Musterstadt Gbf
+po_dazu	fehlt	Leg noch eine Schicht in Testdorf an	ort=Testdorf BÜ; fragt=wann
+po_kann_nicht	mundart	Da Linus ko am Mändig ned, find oan anderen	wer=Linus Tannreich; wann=28.12.2026
+po_kann_nicht	mundart	Arvid kann Donnerstach nich, kiek ma wer für den ran kann	wer=Arvid Brachfeld; wann=31.12.2026
+po_kann_nicht	diktat	ähm die elif die kann mittwoch doch nicht wen anders ein planen	wer=Elif Übungsberg; wann=30.12.2026
+po_kann_nicht	wenigdeutsch	Piet Montag nicht kommen können, andere Mann bitte	wer=Piet Entwurf; wann=28.12.2026
+po_ersatz	mundart	Setz am Mittwoch an Arvid ei für'n Sverre, gell	wer=Sverre Morgental; wer2=Arvid Brachfeld; wann=30.12.2026
+po_ersatz	mundart	Pack Dienstach die Cleo hin, wo der Joris steht, der fliegt dafür raus, wa	wer=Joris Fernbach; wer2=Cleo Musterfeld; wann=29.12.2026
+po_ersatz	mundart	Morgen geiht Elif för Enno, sett dat so in'n Plan	wer=Enno Sandmark; wer2=Elif Übungsberg; wann=25.12.2026
+po_ersatz	diktat	er setze bruno montag durch linus	wer=Bruno Probst-Probe; wer2=Linus Tannreich; wann=28.12.2026
+po_ersatz	diktat	dienstag sver re anstelle von al ba	wer=Alba Testmann; wer2=Sverre Morgental; wann=29.12.2026
+po_ersatz	ohnewort	Der Name am Mittwoch stimmt nicht mehr, wo Sverre steht muss Dario hin	wer=Sverre Morgental; wer2=Dario Beispiel; wann=30.12.2026
+po_ersatz	rede	Du, ich hab den Linus erreicht, der übernimmt den Dienstag von der Elif, trag das bitte so im Plan um	wer=Elif Übungsberg; wer2=Linus Tannreich; wann=29.12.2026
+po_ersatz	fehlt	Setz für den Dario am Montag jemand Bestimmtes ein, nämlich den Kollegen	wer=Dario Beispiel; wann=28.12.2026; fragt=wer2
+po_zurueck	mundart	Hol em Piet sei Schicht vom Mändig wieder her	wer=Piet Entwurf; wann=28.12.2026
+po_zurueck	mundart	Tu dem Linus die Schicht am Mittwoch wieder nei, die ham mer zu früh rausg'haut	wer=Linus Tannreich; wann=30.12.2026
+po_zurueck	diktat	hol die schicht von elif am montag wie der zurück	wer=Elif Übungsberg; wann=28.12.2026
+po_zurueck	diktat	sverres ent fernte schicht vom dreißigsten wieder her stellen	wer=Sverre Morgental; wann=30.12.2026
+po_zurueck	diktat	enno sein ge strichene schicht am ein und dreißigsten zurück holen	wer=Enno Sandmark; wann=31.12.2026
+po_zurueck	wenigdeutsch	Arvid Schicht Donnerstag weg gemacht, wieder zurück bitte	wer=Arvid Brachfeld; wann=31.12.2026
+po_zurueck	zwei	Hol Darios gelöschte Schicht vom Mittwoch zurück und gib ihm Kombi 4	wer=Dario Beispiel; wann=30.12.2026; wagen=Kombi 4
+po_funktion	mundart	Morgen is de Arvid bloß SI, stell dat um, woll	wer=Arvid Brachfeld; wann=25.12.2026; text=SI
+po_funktion	diktat	ähm der dario mittwoch der ist essah nicht essih	wer=Dario Beispiel; wann=30.12.2026; text=SA
+po_funktion	rede	Du, weil unser Aufsichtsmann ausfällt, soll Arvid am Dienstag die SA übernehmen, ändere ihm das bitte in der Schicht	wer=Arvid Brachfeld; wann=29.12.2026; text=SA
+po_frei	mundart	Nimm Cleo morgen rut ut'n Plan	wer=Cleo Musterfeld; wann=25.12.2026
+po_frei	diktat	arvid diens tag aus planen bitte	wer=Arvid Brachfeld; wann=29.12.2026
+po_frei	wenigdeutsch	Dario Mittwoch Plan weg	wer=Dario Beispiel; wann=30.12.2026
+po_frei	zwei	Nimm Bruno am Mittwoch aus dem Plan und zeig mir dann die Woche	wer=Bruno Probst-Probe; wann=30.12.2026
+po_frei	fehlt	Nimm den Joris aus dem Plan	wer=Joris Fernbach; fragt=wann
+po_ein	mundart	Da Arvid geht am Dienstag mit auf Probeheim, schreib an ei	wer=Arvid Brachfeld; wann=29.12.2026; ort=Probeheim Strecke
+po_ein	mundart	Sett Alba morgen för Beispielhausen in	wer=Alba Testmann; wann=25.12.2026; ort=Beispielhausen Bf
+po_ein	diktat	ähm die elif mittwoch also nach probe heim rein schreiben	wer=Elif Übungsberg; wann=30.12.2026; ort=Probeheim Strecke
+po_versatz	mundart	Schieb in Teschtdorf am Mändig älles a Stond nach hinta	ort=Testdorf BÜ; wann=28.12.2026; menge=+60 min
+po_versatz	ohnewort	Der Kunde kommt Dienstag in Modellingen erst eine halbe Stunde später ans Gleis, unsere Schicht genauso	ort=Modellingen Hbf; wann=29.12.2026; menge=+30 min
+po_versatz	ohnewort	Am Samstag in Musterstadt sind die Bagger eine Stunde eher da, da müssen wir mitziehen mit der ganzen Truppe	ort=Musterstadt Gbf; wann=26.12.2026; menge=-60 min
+po_versatz	ohnewort	Mittwoch Testdorf, alle kommen zwanzig Minuten später, Feierabend entsprechend auch	ort=Testdorf BÜ; wann=30.12.2026; menge=+20 min
+po_person_zeit	mundart	Joris muss Mittwoch schon um eens weg, trag det bei ihm ein	wer=Joris Fernbach; wann=30.12.2026; text=bis 13:00
+po_person_zeit	rede	Du, der Arvid hat mir grad gesagt, sein Zug fährt Mittwoch so früh, dass er nur bis 13 Uhr bleiben kann	wer=Arvid Brachfeld; wann=30.12.2026; text=bis 13:00
+po_person_zeit	rede	Grüß dich, die Cleo hat Donnerstag vormittags noch Erste-Hilfe-Kurs, setz ihren Beginn bitte auf elf Uhr	wer=Cleo Musterfeld; wann=31.12.2026; text=ab 11:00
+po_tag	mundart	Probeheim vom Dienstag kimmt aufn Donnerstag, verleg des	ort=Probeheim Strecke; wann=29.12.2026->31.12.2026
+po_tag	mundart	Mach Übungstal statt Mittwoch erst Donnerstach, die komplette Schicht, wa	ort=Übungstal Tunnel; wann=30.12.2026->31.12.2026
+po_tag	ohnewort	Der Oberleitungsbauer in Modellingen schafft es Mittwoch nicht, das Ganze passiert Donnerstag, unsere Schicht mit	ort=Modellingen Hbf; wann=30.12.2026->31.12.2026
+po_tag	fehlt	Die Schicht in Probeheim vom Dienstag muss verlegt werden	ort=Probeheim Strecke; wann=29.12.2026; fragt=wann
+po_zusage	mundart	D Alba hot Ja gsagt für de Dienschdig, schreib's uff	wer=Alba Testmann; wann=29.12.2026
+po_zusage	diktat	ähm der arvid hat eben also zugesagt mittwoch	wer=Arvid Brachfeld; wann=30.12.2026
+po_zusage	ohnewort	Linus kommt am Mittwoch, hat er mir eben in die Hand versprochen	wer=Linus Tannreich; wann=30.12.2026
+po_posten_weg	mundart	Streich z Probeheim am Dienstag den offena Platz, den brauch ma nimmer	ort=Probeheim Strecke; wann=29.12.2026
+po_posten_weg	ohnewort	Musterstadt Mittwoch zeigt noch einen Mann zu wenig, stimmt aber nicht, so viele waren nie bestellt, der leere Platz kann verschwinden	ort=Musterstadt Gbf; wann=30.12.2026
+po_posten_weg	ohnewort	Der vierte Posten am Samstag in Testdorf, wo keiner drinsteht, hat sich erledigt	ort=Testdorf BÜ; wann=26.12.2026
+po_posten_weg	rede	Du, der Kunde hat die Bestellung runtergesetzt, den noch offenen BÜP-Posten am Montag in Testdorf kannst du also ersatzlos wegnehmen	ort=Testdorf BÜ; wann=28.12.2026; text=BÜP
+po_posten_weg	kurz	Leerposten Modellingen Mittwoch weg	ort=Modellingen Hbf; wann=30.12.2026
+po_wieder	ohnewort	Der Kunde hat sich das mit der Absage für Musterstadt am Mittwoch anders überlegt	ort=Musterstadt Gbf; wann=30.12.2026
+po_wieder	wenigdeutsch	Übungstal Donnerstag Absage falsch, wir gehen	ort=Übungstal Tunnel; wann=31.12.2026
+po_wieder	rede	Du, Kunde Zwei hat eben angerufen, der Bagger ist repariert, also reaktivier bitte die abgesagte Mittwochschicht in Beispielhausen	ort=Beispielhausen Bf; wann=30.12.2026; kunde=Kunde Zwei
+po_storno	mundart	Teschtdorf am Mändig fällt aus, sag die Schicht ab	ort=Testdorf BÜ; wann=28.12.2026
+po_storno	mundart	Probeheim am Dienstag konnst absagn, da werd nix baut	ort=Probeheim Strecke; wann=29.12.2026
+po_storno	ohnewort	Die Sperrung in Übungstal am Montag kommt nicht, da fährt keiner hin	ort=Übungstal Tunnel; wann=28.12.2026
+po_storno	rede	Hallo, leider hat der Auftraggeber die Genehmigung nicht bekommen, deshalb bitte Modellingen am Montag vollständig stornieren	ort=Modellingen Hbf; wann=28.12.2026
+po_storno	kurz	Storno Musterstadt Dienstag	ort=Musterstadt Gbf; wann=29.12.2026
+po_zeit	fehlt	Ändere die Uhrzeit in Probeheim am Montag	ort=Probeheim Strecke; wann=28.12.2026; fragt=text
+po_posten	mundart	Mach in Teschtdorf am Mändig no oin SI-Poschte dazu	ort=Testdorf BÜ; wann=28.12.2026; menge=1; text=SI
+po_posten	ohnewort	Modellingen Dienstag bekommt ein drittes Gleis dazu, da muss ein weiterer Platz in die Schicht	ort=Modellingen Hbf; wann=29.12.2026; menge=1
+po_runde	mundart	Fraach ens die janze freie Lück, wä Donnersdaach kann	wann=31.12.2026
+po_runde	mundart	Frag de Lüüd, wokeen morgen arbeiden kann	wann=25.12.2026
+po_runde	diktat	ähm schick an alle ob wer sonntag also ob jemand sonntag kann	wann=27.12.2026
+po_runde	ohnewort	Wer von den Daheimgebliebenen hätte Lust auf Donnerstag, lass sie abstimmen	wann=31.12.2026
+po_runde	wenigdeutsch	Alle Leute fragen, Samstag arbeiten ja nein	wann=26.12.2026
+po_runde	rede	Du, wir haben kurzfristig drei Schichten am Dienstag reinbekommen, frag bitte sämtliche Kollegen, die frei sind, ob sie können	wann=29.12.2026
+po_laufzeit	ohnewort	Das Enddatum von Musterstadt stimmt nicht mehr, neu ist der 15. Februar	ort=Musterstadt Gbf; wann=15.02.2027
+po_laufzeit	kurz	Musterstadt verlängern bis 31.3.	ort=Musterstadt Gbf; wann=31.03.2027
+krank_ende	mundart	D Alba isch wieder fit ab Mändig	wer=Alba Testmann; wann=28.12.2026
+krank_ende	diktat	beende die krank meldung von ar vid	wer=Arvid Brachfeld
+krank_ende	ohnewort	Der Arzt hat Joris ab Mittwoch wieder arbeitsfähig geschrieben	wer=Joris Fernbach; wann=30.12.2026
+krank_ende	wenigdeutsch	Arvid jetzt gut, Krank fertig	wer=Arvid Brachfeld
+krank_ende	rede	Hallo, gute Nachricht vom Sverre, der Rücken macht wieder mit, du kannst seine Krankmeldung also abschließen	wer=Sverre Morgental
+krank_ende	zwei	Dario ist wieder gesund, beende die Krankmeldung und plan ihn Montag ein	wer=Dario Beispiel
+krank_lang	mundart	Da Alba ihr Krankschreibung goht bis Silvester weiter	wer=Alba Testmann; wann=31.12.2026
+krank_lang	diktat	elif krankheit ver längern bis zwei ter januar	wer=Elif Übungsberg; wann=02.01.2027
+krank_lang	wenigdeutsch	Sverre Doktor sagt mehr krank, Mittwoch bis	wer=Sverre Morgental; wann=30.12.2026
+krank_lang	rede	Du, ich hab grad mit der Frau vom Arvid gesprochen, er liegt noch flach, setz seine Krankmeldung bis zum 3. Januar rauf	wer=Arvid Brachfeld; wann=03.01.2027
+krank_lang	zwei	Verlängere Darios Krankmeldung bis Dienstag und such jemand für seine Schicht	wer=Dario Beispiel; wann=29.12.2026
+krank_lang	fehlt	Elif ist noch länger krank, verlänger das	wer=Elif Übungsberg; fragt=wann
+antrag_nachfragen	mundart	Frog da Linus zu seim Antrag, wer 'n vertritt	wer=Linus Tannreich; text=Wer vertritt dich?
+antrag_nachfragen	ohnewort	Arvid sein Urlaubswunsch ist mir unklar, er soll mir sagen, ob das mit oder ohne den Montag gemeint ist	wer=Arvid Brachfeld; text=mit oder ohne Montag?
+antrag_nachfragen	ohnewort	Beim Antrag von Linus steht kein Grund für den Sonderurlaub, den soll er nachliefern	wer=Linus Tannreich; text=Grund für den Sonderurlaub?
+antrag_nachfragen	rede	Servus, beim Sverre seinem Antrag fehlt mir was, schick ihm die Frage, ob der Flug schon gebucht ist	wer=Sverre Morgental; text=Ist der Flug schon gebucht?
+urlaub_aenderung	mundart	Em Linus sei Urlaubsänderung isch okay, genehmig die	wer=Linus Tannreich; text=genehmigen
+urlaub_aenderung	mundart	D Alba ihr geänderten Urlaub lehn i ab, sog ihr des ab	wer=Alba Testmann; text=ablehnen
+urlaub_aenderung	mundart	Dem Joris seine Verschiebung vom Urlaub kannste durchwinken, wa	wer=Joris Fernbach; text=genehmigen
+urlaub_aenderung	diktat	elif geänderter ur laub zu stimmen	wer=Elif Übungsberg; text=genehmigen
+urlaub_aenderung	ohnewort	Bruno möchte nachträglich den Urlaub verkürzen, das passt mir, so soll es sein	wer=Bruno Probst-Probe; text=genehmigen
+urlaub_aenderung	rede	Hallo, der Arvid wollte ja seinen Urlaub umlegen, leider sind wir da zu knapp, lehn das bitte ab	wer=Arvid Brachfeld; text=ablehnen
+urlaub_verfall	diktat	heb den urlaubs verfall zwei tausend sechs und zwanzig auf	wann=2026
+urlaub_verfall	diktat	ähm cleo der rest urlaub sechsundzwanzig soll nicht verfallen	wer=Cleo Musterfeld; wann=2026
+urlaub_verfall	ohnewort	Bei Enno sind Urlaubstage als verfallen gestrichen, das ist falsch, die stehen ihm noch zu	wer=Enno Sandmark
+urlaub_verfall	wenigdeutsch	Urlaub 2026 nicht kaputt gehen, Joris behalten	wer=Joris Fernbach; wann=2026
+urlaub_verfall	kurz	Verfall 2026 aufheben	wann=2026
+au_erinnern	mundart	Sag em Linus, sei Attescht fehlt no, stups en a	wer=Linus Tannreich
+au_erinnern	mundart	Donn die Alba draan erinnere, dat mer noch de Krankesching bruche	wer=Alba Testmann
+au_erinnern	diktat	erinnere ar vid an die krank meldung vom arzt	wer=Arvid Brachfeld
+au_erinnern	wenigdeutsch	Alba Arztzettel bringen, erinnern bitte	wer=Alba Testmann
+au_erinnern	rede	Hallo, ich will die Cleo nicht anrufen während sie im Bett liegt, erinner sie einfach an den fehlenden Krankenschein	wer=Cleo Musterfeld

@@ -1,0 +1,67 @@
+mat-f11	diktat	wie viele absperrbaken sind gerade ausgegeben	zahl=6
+mat-f4	kurz	wer hat GSM-R	wer=Linus Tannreich
+mat-f4	wenigdeutsch	Funkgerät wer jetzt?	wer=Linus Tannreich
+mat-f9	rede	Ich will nicht extra runterlaufen, sag mir einfach, was an Absperrbaken auf Lager steht.	zahl=20
+mat-f3	kurz	was fehlt Testdorf	ding=Absperrband
+mat-f3	rede	Gestern Abend kam doch eine Meldung rein, wie viele Rollen haben Linus da in Testdorf gefehlt?	zahl=2; ding=Absperrband
+mat-f3	mundart	Hamm se in Musterstadt heute allet, oder mangelt's an Baken?	ja=ja
+mat-f3	diktat	reicht das absperrband für testdorf morgen	ja=nein; ding=Absperrband
+mat-f7	diktat	wie viele funkgeräte fehlen bis zum mindestbestand	zahl=1; ding=GSM-R 7
+qm-f1	anders	Welche Beanstandungen aus den Kontrollen hängen noch in der Luft?	ding=Absperrung fehlt, Protokoll unvollständig; zahl=3
+qm-f1	mundart	Wos is no ois offn bei de Mängel?	zahl=3
+qm-f2	kurz	Maßnahmen zu spät?	zahl=1; wer=Linus Tannreich
+qm-f2	rede	Ich will keinen Ärger beim nächsten Gespräch, sag mir, wer bei einer Maßnahme die Frist gerissen hat.	wer=Linus Tannreich
+mat-f12	wenigdeutsch	GSM-R wo ist?	ort=Testdorf BÜ
+mat-f5	mundart	Was hot denn in Testdorf gfehlt, wo's gmeldt ham?	ding=Absperrband
+mat-f24	mundart	Ham mir drunt im Übungstal Tunnel überhaupt a Zeig liegn?	leer=ja
+qm-f3	kurz	Mängel in Testdorf	ding=Absperrung fehlt, Protokoll unvollständig; zahl=2
+qm-f3	anders	Was wurde bei den Kontrollen in Modellingen festgestellt?	leer=ja
+qm-f10	anders	Ist die Sache vom dritten November, wo es jemanden erwischt hat, erledigt?	ja=ja
+frei-f4	kurz	schlimmste Abweichung?	ort=Testdorf BÜ; ding=Absperrung fehlt
+frei-f4	rede	Wenn ich heute nur Zeit für eine Sache habe, welche Abweichung wiegt am schwersten?	ding=Absperrung fehlt; ort=Testdorf BÜ
+mat-f20	rede	Da stand doch mal ein Mietzaun rum, haben wir den inzwischen wieder abgegeben?	ja=ja; tag=30.11.2026
+mat-f20	mundart	Wat hat denn die Anlieferung vom Bagger jekostet?	betrag=50
+mat-f20	diktat	was kostet die gemietete lampe am tag	fehlt=ja
+mat-f23	rede	Nur zur Kontrolle, weil die Zahlen komisch sind: wann haben wir Enno die Baken ausgebucht?	tag=14.12.2026
+mat-f10	anders	Was haben wir überhaupt alles im Sortiment da unten?	ding=Absperrbake, GSM-R 7, Absperrband
+mat-f10	mundart	Wat für Krams liegt bi uns in't Lager?	ding=Absperrbake, GSM-R 7, Absperrband
+mat-f13	kurz	Rückgaben heute?	fehlt=ja
+mat-f13	kurz	schon was zurück	leer=ja
+mat-f13	rede	Enno wollte ja bald Feierabend machen, bringt Enno heute die Baken wieder mit?	fehlt=ja
+mat-f13	mundart	Kimmt heit no wos retour ins Lager?	fehlt=ja
+mat-f14	kurz	am längsten weg?	ding=Absperrbake; tag=02.11.2026
+mat-f14	rede	Damit ich die richtige Person anhaue: wer sitzt am längsten auf Material von uns?	wer=Alba Testmann
+mat-f15	rede	Für die Verteilung nächste Woche wär gut zu wissen, welche Baustelle gerade das meiste ausgegebene Material hat.	ort=Musterstadt Gbf; zahl=4
+mat-f15	mundart	Wo hamma am meisten Zeig draußn?	ort=Musterstadt Gbf
+mat-f25	rede	Die Kollegen fragen dauernd nach Ausrüstung, was haben wir bestellt und noch nicht bekommen?	ding=Helm; betrag=100
+mat-f25	rede	Ich will die Rechnung abhaken, ist der Helm vom November mittlerweile eingetroffen?	ja=nein
+mat-f25	wenigdeutsch	Bestellt und nicht da, was?	ding=Helm
+qm-f12	diktat	welche maßnahmen hat linus tannreich	zahl=2; ort=Testdorf BÜ, Musterstadt Gbf
+qm-f14	mundart	Wos is des Neiste bei de Mängel?	tag=10.12.2026; ort=Testdorf BÜ
+qm-f14	mundart	Wat is denn dat öllste, wat noch open is?	ort=Musterstadt Gbf
+qm-f14	wenigdeutsch	Neu Fehler wann und wo?	tag=10.12.2026; ort=Testdorf BÜ
+qm-f16	kurz	Testdorf schließen, Hindernis?	ding=Absperrung fehlt
+qm-f20	rede	Nur so aus Neugier, wie viele offene Punkte hat Testdorf eigentlich?	zahl=2
+qm-f6	mundart	Wo ham die de Absperrung denn noch verjessen außer in Testdorf?	ort=Musterstadt Gbf
+qm-f5	kurz	Audit-Risiko Musterstadt?	ding=Absperrung fehlt
+qm-f5	wenigdeutsch	Kontrolle kommt Testdorf, was schlecht?	ding=Absperrung fehlt
+nb-f16	wenigdeutsch	Gelernt für Kunde Eins, was?	ding=Leistungsnachweis
+qm-f8	anders	Gibt es von Kunde Zwei eine unerledigte Mängelrüge?	leer=ja
+qm-f8	diktat	wie viele reklamationen sind offen	zahl=0
+mat-f2	anders	Welche Ausleihe ist inzwischen viel zu lange nicht wiedergekommen?	ding=Absperrbake; tag=02.11.2026
+mat-f6	rede	Nur als Anhaltspunkt: wie viele Baken waren am Montag der Vorwoche dort eingeplant?	zahl=4
+mat-f8	kurz	etwas verloren gemeldet?	leer=ja
+mat-f8	diktat	wie viele teile sind defekt	zahl=0
+mat-f8	wenigdeutsch	Material kaputt, welches?	leer=ja
+mat-f16	kurz	Bedarf ohne Plan?	fehlt=ja
+mat-f21	kurz	Regalplatz Absperrbake?	fehlt=ja
+mat-f21	rede	Damit der Azubi nicht alles durchwühlt: welches Fach haben die Funkgeräte?	fehlt=ja
+mat-f21	wenigdeutsch	Band wo im Regal?	fehlt=ja
+qm-f9	kurz	nächstes Audit wann	fehlt=ja
+qm-f11	kurz	wirkungslose Maßnahmen?	leer=ja
+qm-f11	rede	Linus hat doch zwei Sachen abzuarbeiten, wurde eine davon schon als unwirksam bewertet?	ja=nein
+qm-f11	mundart	Wos hod ned gholfa von de Maßnahmen?	leer=ja
+qm-f13	rede	Weil Testdorf so oft auftaucht, stammt irgendeine der Sachen dort aus einem Audit?	ja=nein
+qm-f13	anders	Wie viele unserer Beanstandungen gehen auf eine Zertifizierungsprüfung zurück?	zahl=0
+qm-f13	wenigdeutsch	Audit Fehler gefunden, welche?	leer=ja
+qm-f15	kurz	fehlende Kontrollen?	fehlt=ja

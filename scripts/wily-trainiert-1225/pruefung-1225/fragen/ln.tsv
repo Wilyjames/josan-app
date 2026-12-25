@@ -1,0 +1,78 @@
+ln-f1	rede	Sag mal, für Modellingen ist doch letzte Woche nichts reingekommen, wie viele Nachweise fehlen da?	zahl=5
+ln-f1	diktat	welche leistungs nachweise fehlen letzte woche in muster stadt	tag=10.12.2026, 11.12.2026
+ln-f4	kurz	Stand LN Testdorf?	ort=Testdorf BÜ; tag=14.12.2026
+ln-f4	mundart	Is da LN vo Musterstadt vom Donnerstag scho do?	ja=nein
+ln-f4	diktat	ist der nachweis vom montag aus muster stadt letzte woche geprüft	ja=ja
+ln-f7	mundart	Wos liegt no zum Prüfn do für Musterstadt?	tag=09.12.2026; wer=Enno Sandmark
+ln-f2	rede	Sag mir mal, wie oft der Zettel von Enno vom Dienstag schon durchgefallen ist	zahl=2
+ln-f2	anders	Warum hat Ennos Nachweis die Kontrolle nicht bestanden?	ding=Unterschrift vom Kunden
+ln-f2	diktat	ist in test dorf ein nachweis abgelehnt worden	leer=ja
+ln-f2	wenigdeutsch	Abgelehnt LN wer?	wer=Enno Sandmark
+ln-f10	mundart	Wer is ma no an LN vo Modellingen schuldig?	wer=Arvid Brachfeld, Sverre Morgental
+ln-f10	diktat	schuldet mir piet noch einen leistungs nachweis	leer=ja
+ln-f8	rede	Sag mir bitte, ob LN-90003 heute früh wirklich rausgegangen ist	ja=nein
+ln-f8	mundart	Wie vui LN san fia de Woch vom 7. Dezember nausganga?	zahl=2
+ln-f8	diktat	wie viele nachweise gingen am zwanzigsten november raus	zahl=3
+ln-f9	mundart	Fehlt beim Linus seim Zettel au d Unterschrift?	leer=ja
+ln-f9	diktat	wo fehlt noch die unter schrift vom kunden	ort=Musterstadt Gbf; tag=08.12.2026
+ln-f9	wenigdeutsch	Kunde nicht unterschreiben welcher Tag?	tag=08.12.2026
+ln-f12	anders	Ist aus Testdorf schon etwas abrechenbar, also geprüft?	ja=nein
+ln-f12	mundart	Wos kon i scho verrechna?	ort=Musterstadt Gbf; tag=07.12.2026
+ln-f12	wenigdeutsch	Rechnung machen, welcher LN fertig?	tag=07.12.2026
+ln-f11	rede	Für die Statistik, wie viele Leistungsnachweise sind in der KW 50 überhaupt bei uns eingegangen?	zahl=3
+ln-f11	diktat	wie viele leistungs nachweise gibt es im dezember	zahl=4
+ln-f3	rede	Ich räum gerade den Eingang auf, hängt da ein Scan rum, der zu keiner Baustelle gehört?	ja=ja; ding=scan1
+ln-f3	diktat	welche scans sind keiner bau stelle zu geordnet	ding=scan1
+ln-f3	diktat	zu welcher baustelle gehört scan eins	leer=ja
+ln-f5	kurz	Offene LN-Entwürfe?	ding=scan1
+ln-f5	rede	Bevor ich Feierabend mache, liegt noch irgendein Entwurf rum, der nicht raus ist?	ja=ja; ding=scan1
+ln-f5	diktat	gibt es einen entwurf vom november	leer=ja
+ln-f6	kurz	Wer lehnt ab?	ding=Kunde Eins
+ln-f6	rede	Sag mir mal, wie viele Ablehnungen bei Kunde Eins zusammengekommen sind	zahl=2
+ln-f6	anders	Welcher Auftraggeber schickt uns die Nachweise am häufigsten zurück?	ding=Kunde Eins
+ln-f13	rede	Die Buchhaltung meckert, gibt es eine Baustelle im Plan, bei der die A-Nummer fehlt?	leer=ja
+ln-f13	rede	Sag mal schnell, welche A-Nummer muss ich für Testdorf eintragen?	ding=A-9001
+frei-f3	rede	Ich hab Sorge, dass was verjährt ist, fehlen uns Nachweise, die älter als zwei Wochen sind?	leer=ja
+frei-f3	anders	Welche verschickten Zettel stammen noch aus dem November?	zahl=3; tag=20.11.2026
+frei-f3	mundart	Von wem müsst de Nachweis von Modellingen letzte Woch komme?	wer=Arvid Brachfeld, Sverre Morgental
+nb-f17	mundart	Ham wa Übung Zwei schon abjeschlossen?	ja=nein
+nb-f10	kurz	Meiste offene LN?	ort=Modellingen Hbf
+nb-f10	rede	Ich will wissen, wo es am meisten hakt, welche Baustelle hat in der KW 50 die meisten Nachweise offen?	ort=Modellingen Hbf; zahl=5
+nb-f10	anders	Wo liegt seit letzter Woche der größte Papierrückstand?	ort=Modellingen Hbf
+nb-f10	mundart	Auf welcha Baustell fehln de meisten LN?	ort=Modellingen Hbf
+nb-f10	diktat	wie viele ln sind in modellingen letzte woche offen	zahl=5
+nb-f11	rede	Ich weiß nicht mehr, ob ich heute früh schon was abgehakt habe, was habe ich heute geprüft?	leer=ja
+nb-f11	mundart	Is vom Linus schon een Nachweis jeprüft?	leer=ja
+nb-f11	diktat	ist vom enno schon was geprüft	ja=ja; tag=07.12.2026
+pro-f11	mundart	Wos is mit de Projekte, wos laft grod?	ding=Projekt Übung Eins
+pro-f6	mundart	Wann fangt Übung Drei o?	tag=11.01.2027
+pro-f6	diktat	endet ein projekt im februar	leer=ja
+frei-f5	kurz	Projektende im Dezember?	ding=Projekt Übung Eins; tag=31.12.2026
+frei-f5	mundart	Für wen mache mer denn des Projekt Übung Zwei?	ding=Kunde Zwei
+pro-f4	rede	Sag mir mal, welcher genehmigte Nachtrag noch abgerechnet werden muss	ding=NT-2; betrag=200
+pro-f4	mundart	Seit wann liegt de NT-1 schon bei uns rum?	tag=20.11.2026
+pro-f4	diktat	welche nach träge sind fällig	ding=NT-1
+pro-f4	wenigdeutsch	Nachtrag NT-3 wie viel Geld?	betrag=100
+pro-f16	rede	Sag mal, hat Kunde Zwei auf den NT-3 schon geantwortet?	ja=nein
+pro-f16	mundart	Wat hat de Kunde Zwei denn noch nich beantwortet?	ding=NT-3
+pro-f5	diktat	wann wurde die kette neuer auftrag eröffnet	tag=15.12.2026
+pro-f9	rede	War ein paar Tage weg, ist eine neue Projektanfrage reingekommen?	ja=ja; ort=Probeheim Strecke
+pro-f9	diktat	welche projekt anfragen sind neu	ort=Probeheim Strecke; ding=Kunde Drei
+pro-f9	wenigdeutsch	Kunde Eins neue Anfrage?	leer=ja
+pro-f1	anders	Reicht unser Bestand an Muster-Signal, wenn jemand zwei davon verlangt?	ja=nein; zahl=1
+pro-f2	rede	Bevor wir zusagen, welches Material reicht für das Projekt Übung Eins nicht aus?	ding=Muster-Signal; zahl=1
+pro-f2	anders	Wie viele Signale müssen wir für P-1 noch besorgen?	zahl=1
+pro-f3	mundart	Wia vui Stund san bei P-1 insgsamt eiplant?	zahl=160
+pro-f3	diktat	soll gegen ist material bei projekt übung eins	zahl=2, 1
+pro-f10	anders	Wo wird für P-2 gearbeitet?	ort=Beispielhausen Bf
+pro-f10	mundart	Zu wos für am Projekt ghert Musterstadt?	ding=Projekt Übung Eins
+pro-f7	anders	Wie oft hat uns Kunde Zwei beauftragt?	zahl=1
+pro-f7	wenigdeutsch	Kunde Zwei wie viel Auftrag?	zahl=1
+pro-f13	diktat	sipla probe heim nächste woche	fehlt=ja
+pro-f14	anders	Wie viel Geld dürfen wir für P-2 höchstens verbrauchen?	fehlt=ja
+pro-f20	mundart	Wos für Nochträg san bei Übung Eins drin?	ding=NT-1, NT-2
+pro-f20	diktat	wer ist der kunde von projekt übung eins	ding=Kunde Eins
+pro-f21	anders	Welche Projekte haben ein hinterlegtes Budget über null?	leer=ja
+pro-f21	diktat	liegt übung zwei über den soll stunden	fehlt=ja
+pro-f22	rede	Sag mal, hast du eine Telefonnummer von Kunde Drei für mich?	fehlt=ja
+pro-f22	diktat	gibt es einen kunde vier	leer=ja

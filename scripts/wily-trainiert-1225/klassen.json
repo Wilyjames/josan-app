@@ -1012,5 +1012,10 @@
 "ma_problem": "Problem melden",
 "ma_kollege_fehlt": "Kollege fehlt",
 "ma_selbst": "Das machst du selbst",
-"ma_kollege": "Nachricht an einen Kollegen"
+"ma_kollege": "Nachricht an einen Kollegen",
+"koo-f22": "Wer hat den Tagesbericht noch nicht geschrieben?",
+"koo-f23": "Welche Funktion ist nicht gedeckt?",
+"koo-f24": "Welche Abläufe laufen gerade?",
+"lohn-f32": "Welche Steuerklasse hat Max Muster?",
+"plan-f48": "Wie viele Stunden darf ich jemanden höchstens planen?"
 }

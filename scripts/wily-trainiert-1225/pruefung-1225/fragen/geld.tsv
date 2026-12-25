@@ -1,0 +1,59 @@
+wi-f8	anders	Wie viel haben wir im Oktober eingenommen?	betrag=7000
+wi-f8	mundart	Wat ham wir denn im November in Musterstadt umjesetzt?	betrag=6000; ort=Musterstadt Gbf
+wi-f8	diktat	wie hoch war der um satz in musterstadt im dezember	betrag=5000
+wi-f8	wenigdeutsch	Wie viel Geld Umsatz November Testdorf?	betrag=4000
+wi-f10	kurz	Was ist unbezahlt?	ding=Rechnung R-1, Rechnung R-2; nicht=Rechnung R-3
+wi-f10	rede	Sag mal, ist die Rechnung für Musterstadt inzwischen bezahlt worden?	ja=nein; ding=Rechnung R-1
+wi-f10	anders	Hat der Kunde R-3 schon überwiesen?	ja=ja
+wi-f10	mundart	Welche Rechnunge sin denn bei uns no net zahlt?	ding=Rechnung R-1, Rechnung R-2; nicht=Rechnung R-3
+wi-f10	diktat	ist er drei schon bezahlt	ja=ja
+wi-f34	anders	Wie viel blieb letzte Woche hängen?	betrag=900
+wi-f34	wenigdeutsch	Diese Monat wie viel Kosten, wie viel Gewinn?	betrag=6500, 500
+wi-f9	diktat	kraft stoff kosten im dezember	betrag=1500
+wi-f32	kurz	Wo draufgelegt?	ort=Testdorf BÜ
+wi-f32	diktat	legen wir in test dorf drauf	ja=ja; betrag=1000
+wi-f15	mundart	Wos hod uns Testdorf de letzte Woch kost?	betrag=300
+wi-f15	mundart	Wat hat Musterstadt im Dezember jekostet?	betrag=3000
+wi-f15	wenigdeutsch	Modellingen wie viel Kosten Dezember?	fehlt=ja
+wi-f31	rede	Für den Rückblick bräuchte ich den Umsatz aus dem ganzen Jahr 2025, hast du den?	betrag=42000
+wi-f30	rede	Weißt du, ob bei Kunde Zwei irgendeine Rechnung noch aussteht?	leer=ja
+wi-f30	anders	Wie viele Posten hat Kunde Eins noch zu überweisen?	zahl=2
+wi-f30	wenigdeutsch	Kunde Eins nicht bezahlt wie viel Rechnung?	zahl=2
+wi-f14	anders	Seit wann ist die R-1 eigentlich fällig?	tag=06.12.2026
+wi-f11	anders	Wo müssen wir die Abrechnung noch schreiben?	ort=Beispielhausen Bf
+wi-f11	mundart	Ham wa für Musterstadt schon ne Rechnung jeschrieben?	ja=ja; ding=Rechnung R-1
+wi-f1	rede	Wie viel Prozent bleiben uns denn im November beim Musterstadt-Auftrag hängen?	zahl=50
+wi-f1	anders	Welcher Auftrag wirft dieses Jahr prozentual am meisten ab, Testdorf oder Musterstadt?	ort=Musterstadt Gbf; zahl=40
+wi-f1	mundart	Wie isn die Marge von Testdorf im Dezember?	zahl=-75
+wi-f1	diktat	wie ist die marsche vom auftrag beispielhausen	fehlt=ja
+wi-f2	wenigdeutsch	Musterstadt Marge schlecht, warum?	ja=nein; zahl=40
+wi-f17	anders	Welchen Tagessatz verlangt der Vermieter für den Bagger?	betrag=10
+wi-f17	diktat	wie viele bagger haben wir gemietet	zahl=2
+wi-f17	wenigdeutsch	Miete Lampe Preis wie viel?	fehlt=ja
+wi-f12	rede	Ich will sehen, ob uns die Ausgaben davonlaufen, wie ging es von Oktober bis Dezember?	betrag=5000, 5500, 6500
+wi-f12	anders	In welchem Monat haben wir seit Oktober am meisten ausgegeben?	betrag=6500
+wi-f16	rede	Bevor ich den Jahresabschluss anfange, wo sind bei uns noch Beträge gar nicht eingetragen?	ort=Beispielhausen Bf
+wi-f33	anders	Was kommt im Dezember nach den Löhnen an zweiter Stelle?	ding=Kraftstoff; betrag=1500
+wi-f33	mundart	Wos war die teierste Tankrechnung heier?	betrag=900; tag=10.11.2026
+wi-f33	mundart	Wat war im Oktober det Teuerste bei de Kosten?	ding=Arbeitskosten; betrag=4000
+wi-f4	anders	Welche Buchungen schweben noch frei herum?	ding=Muster-Kabel
+wi-f4	anders	Auf welche Baustelle ist das Porto gebucht?	leer=ja
+wi-f4	mundart	Wos hod des Kabel kost, des wo nirgends zuaghört?	betrag=300
+wi-f4	mundart	Hängt der Sprit vom Dezember an keener Baustelle?	ja=nein; ort=Testdorf BÜ
+wi-f4	diktat	wann war das muster porto	tag=05.10.2026; betrag=120
+wi-f4	wenigdeutsch	Kabel Geld welche Baustelle?	leer=ja
+wi-f5	kurz	Irgendwas Auffälliges?	betrag=900; ort=Testdorf BÜ
+wi-f5	mundart	Is beim Tankn in Testdorf wos komisch?	betrag=900; tag=10.11.2026
+wi-f5	diktat	welche kosten sind auf fällig	betrag=900
+wi-f35	rede	Für die Folie nachher, zeig mir aus der Statistik, wie der Umsatz von Oktober bis Dezember lief	betrag=10500, 11500, 12500
+wi-f35	anders	Was weist die Statistik im dritten Quartal für Unterkunft aus?	betrag=1275
+wi-f35	anders	Wie viele Nachtschichten zählt die Statistik für 2025?	zahl=50
+wi-f36	mundart	Hats heier en Unfall mit eme Wage gä?	ja=ja; ding=Kastenwagen 1; tag=05.05.2026
+wi-f36	diktat	krankenstand im jahr zwei tausend sechs und zwanzig	zahl=1.2
+wi-f36	wenigdeutsch	2025 krank wie viele Tage?	zahl=0
+wi-f19	anders	Welche Belege an den Kunden gehören zum Ergebnis von Testdorf?	ding=Rechnung R-2, Rechnung R-3
+wi-f19	diktat	welche rechnung bei test dorf ist davon schon bezahlt	ding=Rechnung R-3; nicht=Rechnung R-2
+wi-f21	mundart	Wie setze sich die 7000 Euro Umsatz im Dezembr uff die Baustelle zamme?	betrag=5000, 2000
+wi-f7	rede	Mal neugierig gefragt, was hast du uns diese Woche eigentlich an Ärger erspart?	fehlt=ja
+wi-f7	diktat	was hat willi diese woche verhindert	fehlt=ja
+wi-f7	diktat	zeig mir die bilanz von weili	fehlt=ja
