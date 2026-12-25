@@ -376,3 +376,36 @@ Pas mesuré : l'IA allumée, le vrai micro, la vraie base, les cinq autres langu
 **Les phrases du passage 2 ne sont plus secrètes** (25.12., 01:08). Toutes les phrases ratées, avec dit, attendu, reçu et pourquoi, rangées par genre, le plus fréquent en tête : `wily-fehler/passage2-train43/S1.md` (242), `S2.md` (318), `MA-1.md` (97), `MA-3.md` (32). La prochaine mesure se fait avec 960 phrases neuves (passage 3, déjà écrites, secrètes).
 
 **L'essai avec l'IA est annulé** par COORD (01:07) : le quota du jour est pour le Chef et l'équipe. Aucune question n'est partie à l'IA le 25.12.
+
+## Phrases parlées avec accent français (204), train 43, sans IA, 25.12. à 01:13
+
+Écrites comme le micro les rend (« wer ist eute kran », « uhr laub von alba genehmigen »), dont les quatre vraies phrases du Chef. Notées par Z0 seul.
+
+| Profil | Phrases | juste | redemande | faux | pas compris | dit « rien fait » |
+|---|---|---|---|---|---|---|
+| Geschäftsführung | 104 | 29 | 7 | 41 | 24 | 3 |
+| Administrator | 40 | 12 | 5 | 11 | 10 | 2 |
+| Einsatzleitung | 30 | 7 | 1 | 9 | 13 | 0 |
+| Mitarbeiter | 30 | 15 | 2 | 6 | 7 | 0 |
+| **Total** | **204** | **63 (31 %)** | **15** | **67** | **54** | **5** |
+
+**Les quatre phrases du Chef** : « wer morgen arbeit » et « wer krank heute » sont justes. « Am morgen arbeite » redemande. « wie viel tank belege fehle » est faux (« Heute ist keine Schicht für dich geplant »).
+
+Pourquoi ça rate, du plus fréquent au moins fréquent :
+1. **Le mot est coupé ou déformé** et plus rien ne le reconnaît : eute, kran, uhr laub, schickt (Schicht), hoffen (offen), tuf (TÜV), werk statt, fehle.
+2. **Le mot de question est entendu de travers** : am, wär, er → wer ; wohl → wo ; wie fiel → wie viel.
+3. **Le nom est entendu de travers** : Linux, Pit, George, Elfe. Wily dit « finde ich nicht » au lieu de proposer la personne la plus proche.
+4. « fehle » donne toujours « Heute ist keine Schicht für dich geplant ».
+5. Même le mot compris, la réponse est à côté : « um satz diese monat » → la liste des **Stundensätze** ; « Uhr laub antrag » → la vue des absences.
+
+Carte dangereuse : « am eute krank » (qui est malade ?) → carte pour envoyer une Krankmeldung.
+
+Listes : `wily-fehler/parle-accent-train43/` (6 paquets).
+
+## Mitarbeiter au téléphone, 60 phrases neuves, train 43, sans IA
+
+27 justes (45 %), 4 redemandées, 5 « rien fait », 20 fausses, 4 pas comprises. Notées par Z0 seul. Liste : `wily-fehler/telephone-60-train43/MA-3.md`.
+
+Deux cartes dangereuses : « mon Krankenschein est arrivé ? » et « voici la photo du médecin » → une **nouvelle Krankmeldung pour aujourd'hui**.
+Nombres et dates en lettres pas lus : « acht februar bis neunzehn februar », « bis achtzehn uhr », « vierte und fünfte januar ».
+Toujours aujourd'hui au lieu du jour demandé : « mit wem arbeite ich Dienstag », « Bett nächste Woche ».
