@@ -18,7 +18,7 @@ export const DOMAENE_LABEL = Object.freeze({
   notation: "Bewertung", bestaetigung: "Bestätigung", durchfuehrung: "Durchführung",
   dateien: "Dateien", anschlaege: "Schwarzes Brett", app: "App",
   stammdaten: "Stammdaten", zeitbefund: "Zeiterfassung", projekte: "Projekte",
-  einsatzsteuerung: "Einsatzsteuerung", audit: "Audit", assistent: "Assistent",
+  einsatzsteuerung: "Einsatzsteuerung", audit: "Audit", nachfassen: "Nachfassen", assistent: "Assistent",
   notifications: "Mitteilungen", kette: "Ketten", ketten: "Ketten", erfahrung: "Erfahrung",
   dispoteam: "Dispo-Team", datencenter: "Datencenter", smart: "Aufgaben (Smart)",
   dossier: "Dossiers", dossiers: "Dossiers", woerterbuch: "Wörterbuch", kaskade_journal: "Kaskaden-Journal",   // F-080-2 (parcours 080)
@@ -32,7 +32,7 @@ export const DOMAENE_IC = Object.freeze({
   bestaetigung: "🟢", durchfuehrung: "✓", dateien: "📎", anschlaege: "📌", app: "•",
   stammdaten: "🗃", zeitbefund: "⏱", projekte: "📁", einsatzsteuerung: "🧭",
   notifications: "🔔", kette: "🔗", ketten: "🔗", dispoteam: "👥", smart: "🧠",
-  audit: "🔍", assistent: "🤖", erfahrung: "🎓", datencenter: "🗄",   // P100-05 : chaque domaine écrit a son icône
+  audit: "🔍", nachfassen: "🔍", assistent: "🤖", erfahrung: "🎓", datencenter: "🗄",   // P100-05 : chaque domaine écrit a son icône
 });
 
 /** Le nom lisible d'un domaine. Un code inconnu (journal append-only : de
