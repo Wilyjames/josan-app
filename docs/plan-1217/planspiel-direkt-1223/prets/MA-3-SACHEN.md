@@ -469,3 +469,4 @@ Restent sans réponse sûre : Weihnachtsgeld, Betriebsferien, première Baustell
 - Reste chez le Teamleiter : « wer hat morgen führerschein » non connu ; « funkgerät kaputt » propose Einsatzleitung ou Materialwirtschaft (il n'a pas le droit de l'écrire lui-même).
 - Sans réponse dans l'app : Weihnachtsgeld, Betriebsferien, heure du retour.
 - Accidents (oui de COORD) : fe06c35dd84, règle large notfall1225.js. Reste : « ich gehe blut spenden morgen » donne 112 de trop chez l'ouvrier.
+- Accidents en fr, en, tr, pl, ro et sans réseau : 51bb32f6293 (À poser). Pas joué : application ouverte à froid sans réseau ; voix étrangère sur un vrai téléphone.
