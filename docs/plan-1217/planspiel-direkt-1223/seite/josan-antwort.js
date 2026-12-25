@@ -17,8 +17,8 @@ const JOSANHIER = (() => {
   /* „Was brennt?“ ist die Liste der Tafel: dieselbe Reihenfolge, dieselben Worte, dieselben Stunden */
   /* Beim Öffnen ist der zweite Teil noch unterwegs (BALD): Das Fenster sagt es, und die Antwort kommt von selbst, sobald er da ist (teile/e1-direkt.js: frei, sicht, zeig). */
   const wartet = was => ({ wartet: true, titel: `${was} werden gerade gelesen.`, html: '<p>Die Antwort kommt gleich von selbst. Du musst nichts tun.</p>', quelle: 'diese Stadt, wird gelesen' });
-  /* Lohn und QM haben ihre eigene Tafel: Wily sagt, was dort zuerst steht, nie den Fall eines anderen (FONCTIONS-2, 25.12.2026) */
-  const eigenZ = () => { const p = S.profil, h = p === 'lo' && typeof LOHNHAUS !== 'undefined' ? LOHNHAUS : p === 'qm' && typeof QMLEIT !== 'undefined' ? QMLEIT : null; try { return (h && h.zuerst()) || null; } catch (e) { return null; } };
+  /* Steht Smart offen, sagt Wily dessen ersten Fall ; Lohn und QM haben sonst ihre eigene Tafel: Wily sagt, was dort zuerst steht, nie den Fall eines anderen (FONCTIONS-2, 25.12.2026) */
+  const eigenZ = () => { const p = S.profil, h = p === 'lo' && typeof LOHNHAUS !== 'undefined' ? LOHNHAUS : p === 'qm' && typeof QMLEIT !== 'undefined' ? QMLEIT : null; try { return (p === 'lo' && h && h.zuerst()) || (typeof SMARTTAFEL !== 'undefined' && SMARTTAFEL.erste && SMARTTAFEL.erste()) || (h && h.zuerst()) || null; } catch (e) { return null; } };
   /* Der erste Fall trägt seinen Knopf gleich hier (loesen.js): dieselbe Lösung wie am offenen Fall */
   const zoneF = f => { try { return typeof ZAHLEN !== 'undefined' && ZAHLEN.loesFall ? ZAHLEN.loesFall(f) || '' : ''; } catch (e) { return ''; } };
   const brennt = () => {
