@@ -94,7 +94,7 @@ Deno.serve(async (req: Request) => {
     const wunsch = (await koerperLesen(req, 1000)).wert;   // après la porte : clé service ou signature de la base
     if (wunsch?.messen === true) {
       const heute = berlin(Date.now()), ab = Number.isInteger(wunsch.ab) && wunsch.ab >= 0 ? wunsch.ab : 0;
-      return Response.json({ version: FUNKTION_VERSION, ...(await nachtMessen({ karteLesen, standHolen, heute, tag: plus(heute, 1), ab })) });
+      return Response.json({ version: FUNKTION_VERSION, ...(await nachtMessen({ karteLesen, standHolen, heute, tag: plus(heute, 1), ab, vergleich: wunsch.vergleich === true })) });
     }
     const r = await nachtLauf({ karteLesen, standHolen, nehmen: () => rpc("zwilling_nacht_nehmen", {}), speichern: (m: string, p: unknown) => rpc("zwilling_nacht_speichern", { p_marke: m, p }),
       scheitern: (m: string, g: string) => rpc("zwilling_nacht_scheitern", { p_marke: m, p_grund: g }) });

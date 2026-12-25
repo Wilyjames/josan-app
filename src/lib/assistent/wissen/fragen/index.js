@@ -97,8 +97,8 @@ const FUERWORT = /\b(?:hat|ist|verdient|bekommt|arbeitet|wohnt|schläft|fährt|k
 const WENIG = /\b(?:am|die|den|das|der) (?:wenigsten?|niedrigsten?|geringsten?|kleinsten?|gunstigsten?|billigsten?|seltensten?)\b/;
 const VIEL = /\b(?:am|die|den|das|der) (?:meisten?|hochsten?|grossten?|teuersten?|haufigsten?|besten?)\b/;
 /** Qui sait ranger dans l'autre sens, ou par date ; les autres le disent, au lieu de rendre l'inverse de ce qui est demandé. */
-const KANN_ZEIT = { zuletzt: new Set(["wi-f34", "sys-f4", "lohn-f10", "qm-f14", "qm-f13", "koo-f7", "mat-f12", "fz-f11", "fz-f10", "ln-f8", "fuel-f6", "plan-f11", "pers-f15", "unt-f6", "unt-f18", "unt-f19", "kom-f1", "kom-f2", "kom-f3"]), zuerst: new Set(["fg-f10", "wi-f34", "qm-f14", "koo-f7", "fuel-f6", "plan-f11", "pers-f15", "pers-f1", "fz-f3", "fz-f4", "unt-f7", "unt-f9", "koo-f1", "koo-f3"]) };
-const KANN_WENIG = new Set(["wi-f34", "wi-f12", "wi-f13", "fg-f8", "plan-f25", "mat-f15", "fz-f15", "fz-f9", "lohn-f19", "wi-f1", "lohn-f14", "plan-f18", "pro-f7", "fuel-f4", "fuel-f6", "koo-f5", "fz-f5", "unt-f10"]);
+const KANN_ZEIT = { zuletzt: new Set(["wi-f18", "sys-f4", "lohn-f10", "qm-f14", "qm-f13", "koo-f7", "mat-f12", "fz-f11", "fz-f10", "ln-f8", "fuel-f6", "plan-f11", "pers-f15", "unt-f6", "unt-f18", "unt-f19", "kom-f1", "kom-f2", "kom-f3"]), zuerst: new Set(["fg-f10", "wi-f18", "qm-f14", "koo-f7", "fuel-f6", "plan-f11", "pers-f15", "pers-f1", "fz-f3", "fz-f4", "unt-f7", "unt-f9", "koo-f1", "koo-f3"]) };
+const KANN_WENIG = new Set(["wi-f18", "wi-f12", "wi-f13", "fg-f8", "plan-f25", "mat-f15", "fz-f15", "fz-f9", "lohn-f19", "wi-f1", "lohn-f14", "plan-f18", "pro-f7", "fuel-f4", "fuel-f6", "koo-f5", "fz-f5", "unt-f10"]);
 /** Les noms possibles, à toucher : la même question avec le nom entier. */
 const vorschlagNamen = (name, personen, roh) => (name ? aehnliche(name, personen).map((p) => ({ text: p, ersetzen: mitName(roh, teile(name), p) })) : []);
 /** « Wer wohnt im Haus Muster? », ein Haus, das es nicht gibt : es wird ein Haus gesucht, keine Person ; die eingetragenen Häuser stehen zum Antippen da, sobald sie gelesen sind. */
@@ -107,7 +107,7 @@ const hausAntwort = (name, haeuser, roh) => ({ kopf: `„${name}“: Diese Unter
 const personAntwort = (kopf, zeilen = []) => ({ erkannt: true, spracheDerFrage: "de", frage: "wissen:frage_person", parameter: {}, fehlend: [], praezisierung: null, refus: null, verstanden: [], antwort: { art: "wissen", domain: "frage_person", titel: "Person", quelle: "Stammdaten", gemessen: true, rueckfrage: true, kopf, zeilen } });
 
 /** Was die Statistik besser weiß als der Leser, den ein einzelnes Wort gefunden hat ; ohne Recht oder ohne Leser : immer sie, wenn das Profil ihren Schirm hat. */
-const STAT_STATT = /^(?:wi-f(?:1|2|3|5|6|7|8|9|12|13|15|31|32|33|34|35)|plan-f(?:1|3|9|11|12|13|18|21|23|25|26|40)|frei-f\d+|pro-f(?:3|7|11)|lohn-f(?:4|8|9|14)|fuel-f(?:4|6)|fz-f5|unt-f(?:4|10)|mat-f15|sm-f\d+|dok-f\d+|koo-f7)$/;
+const STAT_STATT = /^(?:wi-f(?:1|2|3|5|6|7|8|9|12|13|15|18|31|32|33|35)|plan-f(?:1|3|9|11|12|13|18|21|23|25|26|40)|frei-f\d+|pro-f(?:3|7|11)|lohn-f(?:4|8|9|14)|fuel-f(?:4|6)|fz-f5|unt-f(?:4|10)|mat-f15|sm-f\d+|dok-f\d+|koo-f7)$/;
 /** Die Themen von S1 über dieselben Zahlen : sie lesen Rechnungen und Plan, nicht den Schirm der Statistik ; ist jedes Wort verstanden, gilt der Schirm. */
 const THEMA_ZAHL = /^wi-f3[123]$/;   // plan-f40 (Stunden und Schichten) bleibt bei S1, außer die Frage braucht den Schirm (stark)
 function statistikStatt(f, text, roh, { namen, woerter, jetzt, alt = null }, kontext) {
@@ -135,7 +135,7 @@ export function fragenStellen(text, kontext = null, welt0 = null, { vorher = nul
   }
   if (!f || !LESER[f.id]) return null;
   if (f.id === "pro-f1" && f.zeit.genannt && !["auftrag", "baustelle", "kunde", "projekt", "unbekannt"].some((k) => f[k]) && darfFrage("plan-f29", kontext)) f.id = "plan-f29";   // « noch einen Auftrag annehmen » ohne Namen : sind Leute frei ? « Welchen Auftrag meinst du? » half niemandem
-  if (!ma && geldUmleiten(f) && darfFrage("wi-f34", kontext)) f.id = "wi-f34";   // Z2 24.12 : die Woche, der Monat oder der Vergleich, den der Satz nennt, statt der Zahl über Jahre
+  if (!ma && geldUmleiten(f) && darfFrage("wi-f18", kontext)) f.id = "wi-f18";   // Z2 24.12 : die Woche, der Monat oder der Vergleich, den der Satz nennt, statt der Zahl über Jahre
   if (!ma && !darfFrage(f.id, kontext) && !/^(?:lohn-|pers-(?!f7\b))/.test(f.id)) {   // S1 24.12 : vor dem Nein ein erlaubtes Thema, das dieselbe Frage beantwortet
     const t = anders ? null : themaWaehlen(roh, { woerter, drole: kontext.drole }), neu = ausweg(f, flach(roh), (id) => darfFrage(id, kontext)) || (t && t.darf && t.id !== f.id && t.alle[0].id !== f.id && (sicher(t) || lose(t)) && !f.person ? t.id : null);
     if (neu && !anders) return fragenStellen(`⇢${neu} ${t && t.id === neu && t.text ? `${t.text} ` : ""}${roh}`, kontext, welt0, { vorher, tages, roh, anders: true });
@@ -198,7 +198,7 @@ export function frageAntworten(f0, kontext, welt, jetzt = new Date()) {
   if (wer) x.f = new Proxy(f, { get: (o, k) => { if (k === "person") nachPerson = true; return o[k]; } });
   try { a = L.leser(x); if (wer && f.id !== "koo-f7" && a && a.gemessen !== false && !a.rueckfrage) a = zurPerson(a, wer, nachPerson || MIT_PERSON.has(f.id));
     if (f.wenig && !L.mehrere && !/^(frei|sm|nb)-|^ma-f9[1-3]$/.test(f.id) && !KANN_WENIG.has(f.id) && a && a.gemessen !== false && !a.rueckfrage) a = { ...a, kopf: `Nach „am wenigsten“ kann ich hier nicht ordnen. ${a.kopf}` };
-    for (const w of ["zuletzt", "zuerst"]) if (f[w] && !/\bvorsorge\b/.test(f.text || "") && !L.mehrere && !/^(frei|sm|nb)-|^ma-f9[1-3]$/.test(f.id) && !KANN_ZEIT[w].has(f.id) && !(w === "zuerst" && a && /^Als Nächstes /u.test(a.kopf || "")) && a && a.gemessen !== false && !a.rueckfrage) a = { ...a, kopf: `Nach „${w}“ kann ich hier nicht ordnen. ${a.kopf}` }; } catch (e) { if (typeof console !== "undefined") console.warn("[josan] Frage", f.id, e); a = { gemessen: false, kopf: `${L.titel}: nicht gelesen.`, zeilen: [], grenze: "Diese Antwort ist gerade nicht verfügbar. Das Modul selbst zeigt den Stand." }; }
+    for (const w of ["zuletzt", "zuerst"]) if (f[w] && !/\bvorsorge\b|^satz erhoehung\b/.test(f.text || "") && !L.mehrere && !/^(frei|sm|nb)-|^ma-f9[1-3]$/.test(f.id) && !KANN_ZEIT[w].has(f.id) && !(w === "zuerst" && a && /^Als Nächstes /u.test(a.kopf || "")) && a && a.gemessen !== false && !a.rueckfrage) a = { ...a, kopf: `Nach „${w}“ kann ich hier nicht ordnen. ${a.kopf}` }; } catch (e) { if (typeof console !== "undefined") console.warn("[josan] Frage", f.id, e); a = { gemessen: false, kopf: `${L.titel}: nicht gelesen.`, zeilen: [], grenze: "Diese Antwort ist gerade nicht verfügbar. Das Modul selbst zeigt den Stand." }; }
   if (a && a.recht && Array.isArray(a.nur) && a.nur.length) return { ...kopf, refus: { code: "kein_recht", nur: a.nur, text: `${txt(a.kopf)} ${sehenKann(a.nur, x.drole, f.id)}` } };   // Z0 24.12 (Prüfung) : der Leser weiß erst hier, dass Beträge verborgen sind ; auch dann sagt Wily, wer es weiß, und bietet das Weitergeben an
   if (NG && a && a.gemessen === false && !a.recht && !a.rueckfrage) { const marke = `leser:${f.id}`; if (!NG.has(marke)) return nochEinmal([...new Set([...liste(L.braucht), ...liste(L.gern), ...(ABW_LESER.test(f.id) ? ["abweichungen"] : [])])], marke); a = panne(a, f.roh || f.text); }
   const teile = U && a ? [...new Set([...liste(L.braucht), ...liste(L.gern)].map((n) => U.teil(n)).filter(Boolean))] : [];

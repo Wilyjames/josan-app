@@ -126,7 +126,7 @@ export function statFrage(f, woerter = null) {
   if (spec.pro) { spec.je = null; spec.schnitt = null; } if (spec.keinUmsatz) spec.je = "baustelle"; if (je === "monat" && spec.auf && massen[0] === "gewinn") spec.auf = /\bschlechtest|\bschwachst|\bwenigst|\bkleinst/.test(t);
   const lang = warZeit && zeiten.some((p) => ["quartal", "jahr", "monate"].includes(p.art) || (p.art === "tag" && geld));
   // stark : was der Leser eines einzelnen Wortes nicht kann (lange Zeiten, mehrere Größen oder Namen, Anteil, Schnitt, Datei) ; sonst nur, wenn es keinen solchen Leser gibt
-  if (/\b(?:warum|wieso|weshalb)\b/.test(t) && !lang) return null;   // den Grund nennt wi-f34
+  if (/\b(?:warum|wieso|weshalb)\b/.test(t) && !lang) return null;   // den Grund nennt wi-f18
   if (uebrigeWorte(t, namen, funktionen).length) return null; if (massen.includes("gewinn") && spec.artDa) return null; if (massen.includes("stunden") && /\bverlier/.test(t)) return null;
   spec.stark = (massen.length > 1 && !verdient) || !!spec.pro || spec.keinUmsatz || (vergleich && zeiten.length > 1 && !geld) || (je === "monat" && !/\bkosten je monat\b|\bje monat\b/.test(t)) || namen.filter((n) => n.art !== "person").length > 1 || !!spec.anteil || !!spec.schnitt || teilung || spec.datei || lang || (!!je && warZeit && je !== "baustelle" && zeiten.some((p) => !["tag", "woche"].includes(p.art))) || (!!top && (massen[0] !== "stunden" || warZeit)) || (je === "art" && am) || ohne.length > 0 || funktionen.length > 1 || (massen[0] === "schichten" && spec.nacht && spec.bisHeute);
   return spec.stark || warZeit || FRAGT.test(t) ? spec : null;

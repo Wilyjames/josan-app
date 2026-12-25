@@ -171,13 +171,14 @@ async function projektZurueck({ dinge, davor }, wer, H) {
   return grund ? nichts(dinge, grund) : { getan: L(dinge), nicht: [], text: `Zurückgenommen, ${uhr()}`, zurueck: null };
 }
 async function nachtrag({ dinge }, wer, H) {
-  if (!darf(["nachtrag"], wer)) return nichts(dinge, KEIN_RECHT); const [P, repo] = await Promise.all([H.plan(), H.projekte()]); if (!P) return nichts(dinge, UNGELESEN); const [{ projektIst, nachtragKandidaten }, alle, kataloge] = await Promise.all([import("../../../modules/projekte/logic.js"), repo.nachtraege(), repo.kataloge()]), neu = [];
+  if (!darf(["nachtrag"], wer)) return nichts(dinge, KEIN_RECHT); const [P, repo] = await Promise.all([H.plan(), H.projekte()]); if (!P) return nichts(dinge, UNGELESEN); const [{ projektIst, nachtragKandidaten }, alle, kataloge] = await Promise.all([import("../../../modules/projekte/logic.js"), repo.nachtraege(), repo.kataloge()]), neu = [], orte = new Set();   // die Nummern zählen je Projekt
+ 
   const r = await einzeln(dinge, async (id) => {
     const p = L(await repo.liste()).find((x) => txt(x.id) === dingLesen(id).schluessel); if (!p) return "Dieses Projekt gibt es nicht mehr."; const katalogKunde = (kataloge || {})[p.kunde] || {}, ist = projektIst({ weeks: P.weeks, projekt: p, katalogKunde, heute: berlinTag(H.jetzt()) });
     const l = nachtragKandidaten({ projekt: p, ist, katalogKunde, vorhandene: L(alle) }).filter((k) => ["stunden", "funktion_fremd", "material"].includes(k.typ)); if (!l.length) return "Hier liegt nichts über dem Vertrag. Es fehlt eher eine Angabe im Projekt.";
-    for (const k of l) { const n = await repo.nachtragErfassen({ projektId: p.id, ref: k.ref, typ: k.typ, betreff: k.betreff, menge: k.menge, einheit: k.einheit, betrag: k.betrag, begruendung: k.detail || "" }, wer.name); if (!n.schonVorhanden) neu.push({ id: n.id, nr: n.nr }); } return "";
+    for (const k of l) { const n = await repo.nachtragErfassen({ projektId: p.id, ref: k.ref, typ: k.typ, betreff: k.betreff, menge: k.menge, einheit: k.einheit, betrag: k.betrag, begruendung: k.detail || "" }, wer.name); if (!n.schonVorhanden) { neu.push({ id: n.id, nr: n.nr }); orte.add(p.id); } } return "";
   });
-  return fertig(r, `${viele(neu.length, "Nachtrag", "Nachträge")} erfasst${neu.length ? `: ${neu.map((n) => n.nr).filter(Boolean).join(", ")}` : ""}`, neu.length ? { porte: "nwNachtragWeg", args: { dinge: r.getan, neu } } : null);
+  return fertig(r, `${viele(neu.length, "Nachtrag", "Nachträge")} erfasst${!neu.length ? "" : orte.size > 1 ? ` bei ${orte.size} Projekten` : `: ${neu.map((n) => n.nr).filter(Boolean).join(", ")}`}`, neu.length ? { porte: "nwNachtragWeg", args: { dinge: r.getan, neu } } : null);
 }
 /** Zurück : nur, was seither niemand weitergeführt hat. */
 async function nachtragWeg({ dinge, neu }, wer, H) {

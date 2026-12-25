@@ -24,7 +24,7 @@ const EINE = /^warum\s+steht\s+„([^“]+)“\s+auf\s+heute\??$/iu;
 /** → die Antwort (Form von F), oder null : ein anderer Satz. */
 export function warumDa(q, { maId, F, heute }) {
   const eine = EINE.exec(q); if (!eine && !WARUM_DA.test(q)) return null; const l = offenLesen(maId);
-  if (!l) return F("Deine Liste auf Heute ist gerade nicht gelesen.", { mehr: ["Frag mich gleich noch einmal."], gesten: [heute] });
+  if (!l) return F("Deine Liste auf Heute lädt gerade nicht.", { mehr: ["Frag mich gleich noch einmal."], gesten: [heute] });
   if (!l.length) return F("Auf Heute ist gerade nichts offen.", { mehr: ["Meinst du etwas anderes? Sag mir, was dort steht."] });
   const z = eine ? l.find((x) => name(x) === eine[1]) : l.length === 1 ? l[0] : null; if (eine && !z) return F("Das steht nicht mehr auf Heute.", { gesten: [heute] });
   if (z) return F(`${name(z)}${z.sub ? `: ${sauber(z.sub)}` : ""}.`, { mehr: [(GRUND.find(([re]) => re.test(z.id)) || GRUND.at(-1))[1]], gesten: [heute] });

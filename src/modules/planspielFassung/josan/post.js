@@ -21,6 +21,7 @@ export function zielRein(z) {
   const f = fallAus({ fall: { id: z.fall } }); if (f) return { fall: f.id, ...(z.zeig === true ? { zeig: true } : {}) }   // zeig (stadtSprechen, T1) : la ville montre aussi la chaîne de ce qui en dépend
   if (z.ausfall && ['person', 'fahrzeug'].includes(z.ausfall.wie) && T(z.ausfall.name, 200)) return { ausfall: { wie: z.ausfall.wie, name: T(z.ausfall.name, 200) } }
   if (z.modus === 'simulation') return { modus: 'simulation' }
+  if (Number.isInteger(z.motor) && z.motor >= 0 && z.motor <= 8) return { motor: z.motor }   // un des neuf moteurs (motorNamen1225.js)
   return typeof z.haus === 'string' && /^[a-z0-9._]{1,40}$/i.test(z.haus) ? { haus: z.haus, ...(T(z.raum, 80) ? { raum: T(z.raum, 80) } : {}) } : null
 }
 export function zielLegen(z, jetzt = Date.now()) { const r = zielRein(z); ziel = r ? { z: r, seit: jetzt } : null; return !!r }

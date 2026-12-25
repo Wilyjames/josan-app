@@ -19,11 +19,11 @@
 // ne valent qu'au bureau (≥ 1021 px).
 export const REFONTE_SIDE_CSS = `
 .side.no-print{--rf-nacht:#1B2537;--rf-nacht-hoch:#243049;--rf-nacht-linie:#2F3C57;--rf-nacht-tief:#15202F;--rf-nacht-text:#C9D1DC;--rf-nacht-leise:#8A97AB;--rf-nacht-etikett:color-mix(in srgb,var(--rf-nacht-text) 35%,var(--rf-nacht-leise));--rf-nacht-zahl:#DCE3EC;
- color:var(--rf-nacht-text);padding:18px 16px 16px;gap:18px}
+ color:var(--rf-nacht-text);padding:1.125rem 1rem 1rem;gap:1.125rem}
 /* 24.12.2026, 22:48 · Hotfix, Bild des Proprietaire : genau der Verlauf der Regel .side in styles.js (160°, aus dem Bild gemessen : Silbergrau oben links,
    Nachtblau ab 34 %, nach unten heller), am Schreibtisch, in der Schublade und in beiden Themen derselbe. */
 .side.no-print,.side.no-print.open{border-radius:0}.side.no-print .side-brand{border-radius:0}   /* 06.11.2026, Proprietaire : la nav sans courbure en haut */
-.side.no-print::after{content:"";position:absolute;inset:auto 0 0 0;height:320px;z-index:-1;pointer-events:none;border-radius:0;background:transparent;box-shadow:none}   /* 24.12.2026 : kein Goldschein am Fuß, das Bild zeigt den reinen Verlauf */
+.side.no-print::after{content:"";position:absolute;inset:auto 0 0 0;height:20rem;z-index:-1;pointer-events:none;border-radius:0;background:transparent;box-shadow:none}   /* 24.12.2026 : kein Goldschein am Fuß, das Bild zeigt den reinen Verlauf */
 
 /* -- le logo : une tuile blanche, rayon 12, sans liseré d'or -- */
 .side .side-brand.side-brand{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0;padding:0 4px;border:0}

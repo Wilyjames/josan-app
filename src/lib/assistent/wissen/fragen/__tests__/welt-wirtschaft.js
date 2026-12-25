@@ -8,7 +8,7 @@ export const jahre = () => [{ jahr: "2026", zeilen: [
   zeile("Gleis Beispiel", "A-9001", 9000, 8000, { kraftstoff: 250000, material: 30000 }),
   zeile("Halle Probe", "A-9002", 1500, 0, { kraftstoff: 60000 }, { arbeitFehlt: true, kunde: "Probe GmbH" }),
 ] }];
-/** wi-f34 (24.12) : Umsatz, Kosten und Gewinn je Woche und Monat, wie statistik/zeitraumLesen1224.js sie rechnet. */
+/** wi-f18 (24.12) : Umsatz, Kosten und Gewinn je Woche und Monat, wie statistik/zeitraumLesen1224.js sie rechnet. */
 const zeit = (nord, sued, posten, mehr = {}) => { const zeilen = [["Bahnhof Muster", ...nord], ["Gleis Beispiel", ...sued]].map(([baustelle, erloes, k]) => ({ baustelle, erloes, kosten: k, gewinn: erloes - k, marge: erloes ? Math.round((erloes - k) / erloes * 1000) / 10 : null })), S = (f) => zeilen.reduce((a, z) => a + z[f], 0), erloes = S("erloes"), k = S("kosten");
   return { erloes, kosten: k, gewinn: erloes - k, marge: erloes ? Math.round((erloes - k) / erloes * 1000) / 10 : null, ohneLohn: false, anteilig: false, fehlt: [], posten: posten.map(([label, betrag]) => ({ label, betrag })), zeilen, ...mehr }; };
 export const zeiten = () => ({
