@@ -55623,7 +55623,7 @@
     "liste": [
      {
       "mitarbeiterId": "m01",
-      "ts": "<freigabeTs lu dans state:lohnfreigabe>"
+      "ts": "{freigabeTs:2026-11|m01}"
      }
     ],
     "grund": "",
@@ -55647,8 +55647,8 @@
     {
      "profil": "lohn",
      "schirm": "lohnauto",
-     "anker": "lohnauto",
-     "ort": "Wily › « Gib die Löhne frei » › Zurücknehmen (src/modules/assistent/voll1224/geldLohnA5.js:216)"
+     "anker": "lohn-freigabe-zurueck",
+     "ort": "Lohn (automatisch) › Lohn-Monat"
     }
    ],
    "kontrollen": [
@@ -55676,10 +55676,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Lohnbuchhaltung tente lohnRepository.freigabenZuruecknehmen sans motif : refus (la reprise de PLUSIEURS Freigaben du Lohn en une seule écriture (state:lohnfreigabe) : pour chaque homme de la liste encore freigegeben avec le même horodatage, le verrou tombe et la ligne passe à « zurückgenommen » ; les autres restent et sont nommés dans `nicht`)",
+   "text": "Lohnbuchhaltung tente lohnRepository.freigabenZuruecknehmen sans motif : refus (la reprise de plusieurs Freigaben d'un mois en UNE écriture (le « Rückgängig » d'une libération groupée) : chaque ligne passe à « zurückgenommen », avec sa trace et sa cloche)",
    "rezept": {
     "schirm": "lohnauto",
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabenZuruecknehmen : ansicht « lohnauto », chemin « Wily › « Gib die Löhne frei » › Zurücknehmen (src/modules/assistent/voll1224/geldLohnA5.js:216) »"
+    "anker": [
+     "lohn-freigabe-zurueck"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1427 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabenZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
    }
   },
   {
@@ -55699,10 +55702,10 @@
     "liste": [
      {
       "mitarbeiterId": "m01",
-      "ts": "<freigabeTs lu dans state:lohnfreigabe>"
+      "ts": "{freigabeTs:2026-11|m01}"
      }
     ],
-    "grund": "LAUF 4, essai : Freigaben zurückgenommen, Stunden werden korrigiert",
+    "grund": "LAUF 4, essai : libération groupée reprise",
     "akteur": "Lohnbuchhaltung",
     "drole": "lohn",
     "basis": {
@@ -55721,8 +55724,8 @@
     {
      "profil": "lohn",
      "schirm": "lohnauto",
-     "anker": "lohnauto",
-     "ort": "Wily › « Gib die Löhne frei » › Zurücknehmen (src/modules/assistent/voll1224/geldLohnA5.js:216)"
+     "anker": "lohn-freigabe-zurueck",
+     "ort": "Lohn (automatisch) › Lohn-Monat"
     },
     {
      "profil": "master",
@@ -55786,7 +55789,7 @@
      "grund": "R0",
      "bedeutung": "Dieses Tor IST ein Rückweg",
      "ergebnis": "ok",
-     "erwartung": "R0 : la porte défait les Freigaben posées par freigeben ; Lohn-Monat relit chaque ligne sans cadenas, la reprise nommée au dossier (freigabeZurueckVon, freigabeZurueckGrund)"
+     "erwartung": "R0 : la porte défait des Freigaben ; l'écran Lohn-Monat relit chaque ligne sans cadenas, la reprise nommée au dossier (freigabeZurueckVon, freigabeZurueckGrund)"
     },
     {
      "porte": "lohnRepository.freigabenZuruecknehmen",
@@ -55822,10 +55825,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Lohnbuchhaltung : la reprise de PLUSIEURS Freigaben du Lohn en une seule écriture (state:lohnfreigabe) : pour chaque homme de la liste encore freigegeben avec le même horodatage, le verrou tombe et la ligne passe à « zurückgenommen » ; les autres restent et sont nommés dans `nicht` (lohnRepository.freigabenZuruecknehmen), passage du geste",
+   "text": "Lohnbuchhaltung : la reprise de plusieurs Freigaben d'un mois en UNE écriture (le « Rückgängig » d'une libération groupée) : chaque ligne passe à « zurückgenommen », avec sa trace et sa cloche (lohnRepository.freigabenZuruecknehmen), passage du geste",
    "rezept": {
     "schirm": "lohnauto",
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabenZuruecknehmen : ansicht « lohnauto », chemin « Wily › « Gib die Löhne frei » › Zurücknehmen (src/modules/assistent/voll1224/geldLohnA5.js:216) »"
+    "anker": [
+     "lohn-freigabe-zurueck"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1427 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabenZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
    },
    "nach": [
     "2026-11-26|lohn|ohne-grund|lohnRepository.freigabenZuruecknehmen#kontrolle"
@@ -55853,10 +55859,10 @@
     "liste": [
      {
       "mitarbeiterId": "m01",
-      "ts": "<freigabeTs lu dans state:lohnfreigabe>"
+      "ts": "{freigabeTs:2026-11|m01}"
      }
     ],
-    "grund": "LAUF 4, essai : Freigaben zurückgenommen, Stunden werden korrigiert",
+    "grund": "LAUF 4, essai : libération groupée reprise",
     "akteur": "Qualitätsmanagement",
     "drole": "qm",
     "basis": {
@@ -55877,8 +55883,8 @@
     {
      "profil": "qm",
      "schirm": "lohnauto",
-     "anker": "lohnauto",
-     "ort": "Wily › « Gib die Löhne frei » › Zurücknehmen (src/modules/assistent/voll1224/geldLohnA5.js:216)"
+     "anker": "lohn-freigabe-zurueck",
+     "ort": "Lohn (automatisch) › Lohn-Monat"
     }
    ],
    "kontrollen": [
@@ -55911,7 +55917,10 @@
    "text": "Qualitätsmanagement (sans le droit) tente lohnRepository.freigabenZuruecknehmen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "lohnauto",
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabenZuruecknehmen : ansicht « lohnauto », chemin « Wily › « Gib die Löhne frei » › Zurücknehmen (src/modules/assistent/voll1224/geldLohnA5.js:216) »"
+    "anker": [
+     "lohn-freigabe-zurueck"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1427 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabenZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
    },
    "nach": [
     "2026-11-26|lohn|passage|lohnRepository.freigabenZuruecknehmen#kontrolle"
@@ -55941,7 +55950,7 @@
     "liste": [
      {
       "mitarbeiterId": "m01",
-      "ts": "<freigabeTs lu dans state:lohnfreigabe>"
+      "ts": "{freigabeTs:2026-11|m01}"
      }
     ],
     "grund": "LAUF 4, essai : second onglet, même homme",
@@ -55962,7 +55971,7 @@
      },
      {
       "was": "état final",
-      "wert": "la Freigabe est reprise une seule fois, avec le motif du premier onglet ; le second onglet n'écrit rien et nomme m01 dans `nicht`. Une Freigabe redonnée entre-temps (autre freigabeTs) reste"
+      "wert": "la Freigabe est reprise une seule fois, avec le motif du premier onglet ; la seconde, rejouée sur l'état frais, rend m01 dans `nicht` et n'écrit rien"
      }
     ]
    },
@@ -55970,14 +55979,14 @@
     {
      "profil": "lohn",
      "schirm": "lohnauto",
-     "anker": "lohnauto",
-     "ort": "Wily › « Gib die Löhne frei » › Zurücknehmen (src/modules/assistent/voll1224/geldLohnA5.js:216)"
+     "anker": "lohn-freigabe-zurueck",
+     "ort": "Lohn (automatisch) › Lohn-Monat"
     },
     {
      "profil": "gf",
      "schirm": "lohnauto",
-     "anker": "lohnauto",
-     "ort": "Wily › « Gib die Löhne frei » › Zurücknehmen (src/modules/assistent/voll1224/geldLohnA5.js:216)"
+     "anker": "lohn-freigabe-zurueck",
+     "ort": "Lohn (automatisch) › Lohn-Monat"
     }
    ],
    "kontrollen": [
@@ -55997,7 +56006,7 @@
       "motif": "Kollision: state:lohnfreigabe",
       "clefQuelle": "src/modules/lohn/repository.js:684"
      },
-     "endzustand": "la Freigabe est reprise une seule fois, avec le motif du premier onglet ; le second onglet n'écrit rien et nomme m01 dans `nicht`. Une Freigabe redonnée entre-temps (autre freigabeTs) reste"
+     "endzustand": "la Freigabe est reprise une seule fois, avec le motif du premier onglet ; la seconde, rejouée sur l'état frais, rend m01 dans `nicht` et n'écrit rien"
     }
    ],
    "deckt": [
@@ -56013,7 +56022,10 @@
    "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit lohnRepository.freigabenZuruecknehmen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "lohnauto",
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabenZuruecknehmen : ansicht « lohnauto », chemin « Wily › « Gib die Löhne frei » › Zurücknehmen (src/modules/assistent/voll1224/geldLohnA5.js:216) »"
+    "anker": [
+     "lohn-freigabe-zurueck"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1427 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabenZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
    },
    "nach": [
     "2026-11-26|lohn|passage|lohnRepository.freigabenZuruecknehmen#kontrolle"

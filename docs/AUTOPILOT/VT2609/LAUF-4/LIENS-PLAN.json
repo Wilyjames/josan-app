@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-12-25T06:41:05.819Z",
+ "erzeugtAm": "2026-12-25T06:40:18.486Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -10,7 +10,7 @@
    "dossier": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
    "fichiers": 86,
    "jours": 28,
-   "gestes": 8246
+   "gestes": 8247
   },
   "horsReleve": {
    "motif": "portes de paie citées par des gestes : non relevées (garde de paie, COORD 07:06Z), ni ouvertes ni inconnues",
@@ -31,8 +31,8 @@
   "liens": 10436,
   "joursEcrits": 28,
   "joursAttendus": 21,
-  "gestes": 8246,
-  "gestesPorteurs": 6210,
+  "gestes": 8247,
+  "gestesPorteurs": 6211,
   "liensOuverts": 10436,
   "liensFermes": 1048,
   "liensSansGeste": 0,
@@ -40,7 +40,7 @@
   "portesEcriture": 641,
   "chaines": 17,
   "portesCiteesInconnues": 55,
-  "lectures": 14354,
+  "lectures": 14355,
   "ancresIntrouvables": 212
  },
  "parJour": {
@@ -88526,6 +88526,17 @@
     },
     {
      "id": "2026-11-30|mitarbeiter|ohne-r2|abwesenheitAenderungTor.datumAntworten#kontrolle",
+     "tor": "abwesenheitAenderungTor.datumAntworten",
+     "akteur": "mitarbeiter",
+     "deckt": [
+      "lien:abwesenheitAenderungTor.datumAntworten>kv:state:notifv2",
+      "lien:abwesenheitAenderungTor.datumAntworten>lokal:josan.glocke.rueckzug",
+      "lien:abwesenheitAenderungTor.datumAntworten>lokal:josan.glocke.warteschlange",
+      "lien:abwesenheitAenderungTor.datumAntworten>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-11-30|mitarbeiter|ohne-s3|abwesenheitAenderungTor.datumAntworten#kontrolle",
      "tor": "abwesenheitAenderungTor.datumAntworten",
      "akteur": "mitarbeiter",
      "deckt": [

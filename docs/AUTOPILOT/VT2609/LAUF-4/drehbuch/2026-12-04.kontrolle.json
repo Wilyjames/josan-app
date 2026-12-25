@@ -33396,9 +33396,78 @@
    }
   },
   {
-   "id": "2026-12-04|gf|ohne-m2|sonstigeAntraegeRepository.antragWiederherstellen#kontrolle",
+   "id": "2026-12-04|mitarbeiter|ohne-m2|abwesenheitAenderungTor.datumAntworten#kontrolle",
    "tag": "2026-12-04",
    "uhr": "2026-12-04T21:45",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m15"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#abwesenheitAenderungTor.datumAntworten (src/modules/abwesenheit/repository.js:487)",
+   "tor": "abwesenheitAenderungTor.datumAntworten",
+   "torOrt": "src/modules/abwesenheit/repository.js:487",
+   "eingabe": {
+    "id": "{antrag:Urlaub m15 du 2026-11-30}",
+    "wer": "Mitarbeiter 15",
+    "ja": true,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:antraege"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:antr",
+     "anker": "ma-datum-ja",
+     "ort": "Anträge › Meine Anträge › Urlaub mit neuen Tagen vorgeschlagen"
+    }
+   ],
+   "kontrollen": [
+    "CLOSED MONTH"
+   ],
+   "pruefungen": [
+    {
+     "porte": "abwesenheitAenderungTor.datumAntworten",
+     "kontrolle": "CLOSED MONTH",
+     "stand": "ohne",
+     "grund": "M2",
+     "bedeutung": "Das Tor schreibt weder Datum noch Monat noch Betrag: ein geschlossener Monat friert hier nichts ein",
+     "ergebnis": "ok",
+     "erwartung": "M2 : la porte n'accorde aucun jour, elle rend seulement la ligne au bureau ; le mois clos se juge quand le bureau décide"
+    }
+   ],
+   "deckt": [
+    "kontrolle:abwesenheitAenderungTor.datumAntworten|CLOSED MONTH",
+    "tor:abwesenheitAenderungTor.datumAntworten"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "CLOSED MONTH (M2) de abwesenheitAenderungTor.datumAntworten : M2 : la porte n'accorde aucun jour, elle rend seulement la ligne au bureau ; le mois clos se juge quand le bureau décide",
+   "rezept": {
+    "schirm": "ma:antr",
+    "anker": [
+     "ma-datum-ja"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/abwesenheit/components/MaDatumVorschlag.jsx:22 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abwesenheitAenderungTor.datumAntworten : ansicht « ma », chemin « Anträge › Meine Anträge › Urlaub mit neuen Tagen vorgeschlagen »"
+   }
+  },
+  {
+   "id": "2026-12-04|gf|ohne-m2|sonstigeAntraegeRepository.antragWiederherstellen#kontrolle",
+   "tag": "2026-12-04",
+   "uhr": "2026-12-04T21:46",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -33518,7 +33587,7 @@
   {
    "id": "2026-12-04|verwaltung|ohne-m2|dateienRepository.wiederherstellen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:46",
+   "uhr": "2026-12-04T21:47",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -33659,7 +33728,7 @@
   {
    "id": "2026-12-04|einsatzleiter|ohne-m2|kettenRepository.freigeben#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:47",
+   "uhr": "2026-12-04T21:48",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -33811,7 +33880,7 @@
   {
    "id": "2026-12-04|lnb|ohne-m2|lnManagementRepository.tankbelegDateiWiederherstellen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:48",
+   "uhr": "2026-12-04T21:49",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -33957,7 +34026,7 @@
   {
    "id": "2026-12-04|projektmanager|ohne-m2|nachtragTerrainRepository.mehrleistungWiederOeffnen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:49",
+   "uhr": "2026-12-04T21:50",
    "akteur": {
     "profil": "projektmanager",
     "konto": "p-rolle-projektmanager"
@@ -34087,7 +34156,7 @@
   {
    "id": "2026-12-04|verwaltung|ohne-m2|verwaltungRepository.dokumentTypWiederherstellen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:50",
+   "uhr": "2026-12-04T21:51",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -34234,7 +34303,7 @@
   {
    "id": "2026-12-04|mitarbeiter|ohne-m2|abwesenheitAenderungTor.datumAntworten#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:51",
+   "uhr": "2026-12-04T21:52",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m15"

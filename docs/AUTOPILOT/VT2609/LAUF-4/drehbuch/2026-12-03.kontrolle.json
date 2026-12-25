@@ -9192,10 +9192,10 @@
     "liste": [
      {
       "mitarbeiterId": "m01",
-      "ts": "<freigabeTs lu dans state:lohnfreigabe>"
+      "ts": "{freigabeTs:2026-11|m01}"
      }
     ],
-    "grund": "LAUF 4, essai : Freigaben zurückgenommen, Stunden werden korrigiert",
+    "grund": "LAUF 4, essai : libération groupée reprise",
     "akteur": "Lohnbuchhaltung",
     "drole": "lohn",
     "basis": {
@@ -9216,8 +9216,8 @@
     {
      "profil": "lohn",
      "schirm": "lohnauto",
-     "anker": "lohnauto",
-     "ort": "Wily › « Gib die Löhne frei » › Zurücknehmen (src/modules/assistent/voll1224/geldLohnA5.js:216)"
+     "anker": "lohn-freigabe-zurueck",
+     "ort": "Lohn (automatisch) › Lohn-Monat"
     }
    ],
    "kontrollen": [
@@ -9250,7 +9250,10 @@
    "text": "Lohnbuchhaltung, droit retiré dans la même session, tente lohnRepository.freigabenZuruecknehmen : refus",
    "rezept": {
     "schirm": "lohnauto",
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabenZuruecknehmen : ansicht « lohnauto », chemin « Wily › « Gib die Löhne frei » › Zurücknehmen (src/modules/assistent/voll1224/geldLohnA5.js:216) »"
+    "anker": [
+     "lohn-freigabe-zurueck"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1427 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabenZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
    },
    "nach": [
     "2026-12-03|master|rechte-entzug|lohn|lohn#kontrolle"
@@ -22875,24 +22878,24 @@
     "liste": [
      {
       "mitarbeiterId": "m02",
-      "ts": "<freigabeTs lu dans state:lohnfreigabe>"
+      "ts": "{freigabeTs:2026-11|m02}"
      }
     ],
-    "grund": "LAUF 4, essai : reprise tentée après la clôture de novembre",
+    "grund": "LAUF 4, essai : reprise groupée tentée après la clôture de novembre",
     "akteur": "Lohnbuchhaltung",
     "drole": "lohn"
    },
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Der Monat {monat} ist geschlossen.{} Monat wieder öffnen",
-    "quelle": "src/modules/lohn/repository.js:480"
+    "quelle": "src/modules/lohn/repository.js:479"
    },
    "lesen": [
     {
      "profil": "lohn",
      "schirm": "lohnauto",
-     "anker": "lohnauto",
-     "ort": "Wily › « Gib die Löhne frei » › Zurücknehmen (src/modules/assistent/voll1224/geldLohnA5.js:216)"
+     "anker": "lohn-freigabe-zurueck",
+     "ort": "Lohn (automatisch) › Lohn-Monat"
     }
    ],
    "kontrollen": [
@@ -22907,7 +22910,7 @@
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Der Monat {monat} ist geschlossen.{} Monat wieder öffnen",
-     "quelle": "src/modules/lohn/repository.js:480"
+     "quelle": "src/modules/lohn/repository.js:479"
     }
    ],
    "deckt": [
@@ -22923,7 +22926,10 @@
    "text": "Lohnbuchhaltung écrit lohnRepository.freigabenZuruecknehmen daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "lohnauto",
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabenZuruecknehmen : ansicht « lohnauto », chemin « Wily › « Gib die Löhne frei » › Zurücknehmen (src/modules/assistent/voll1224/geldLohnA5.js:216) »"
+    "anker": [
+     "lohn-freigabe-zurueck"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1427 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabenZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
    }
   },
   {
