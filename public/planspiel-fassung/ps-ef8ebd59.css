@@ -3476,6 +3476,19 @@ html.dos #motoren .mvgk[aria-expanded=false] em{display:inline}
 html.dos #rahmen>#motoren .mvgr.zu>button:not(.mvgk){display:none}
 @media(min-width:951px){html.dos.ruhe #motoren .mvgr>button:not(.mvgk){padding:0 6px;gap:6px}}
 @media(min-width:951px) and (max-width:1560px){html.dos.ruhe #rahmen:not(.voll)>#motoren{padding-left:var(--a2);padding-right:calc(36px + 10px)}}
+/* Ohne die ruhige Stadt (zwilling:ruhe_1224 aus) sind die Motoren Kacheln: Der Name der Gruppe hat dann seine eigene Zeile über ihnen, in derselben Höhe des Bandes (COORD, 25.12.2026: „Verstehen“ und „Entscheiden“ lagen auf den Kacheln) */
+@media(min-width:951px){
+  html.dos:not(.ruhe) #rahmen:not(.voll)>#motoren{display:flex;overflow:auto hidden;scrollbar-width:none}
+  html.dos:not(.ruhe) #rahmen:not(.voll)>#motoren .mvgr{position:relative;height:96px;padding-top:18px}
+  html.dos:not(.ruhe) #rahmen:not(.voll)>#motoren .mvgr>button:not(.mvgk){flex:0 0 auto;width:132px;min-width:min-content;height:78px;padding:2px 10px 0}
+  html.dos:not(.ruhe) #rahmen:not(.voll)>#motoren .mvgr>button:not(.mvgk):after{top:auto;bottom:0}
+  html.dos:not(.ruhe) #rahmen:not(.voll)>#motoren .mvgr>button:before{top:var(--a2);bottom:var(--a2)}
+  html.dos:not(.ruhe) #rahmen:not(.voll)>#motoren .mvt{-webkit-line-clamp:1}
+  html.dos:not(.ruhe) #rahmen:not(.voll)>#motoren .mvgr:not(.zu)>.mvgk{position:absolute;top:2px;left:4px;height:20px;min-height:0;flex-direction:row;align-items:center}
+  html.dos:not(.ruhe) #rahmen:not(.voll)>#motoren .mvgr.zu{padding-top:0}
+  html.dos:not(.ruhe) #rahmen:not(.voll)>#motoren .mvgr.zu>.mvgk{height:96px;flex-direction:row;align-items:center;justify-content:center}
+}
+@media(min-width:1600px){html.dos:not(.ruhe) #rahmen:not(.voll)>#motoren .mvgr>button:not(.mvgk){width:156px}}
 /* 2 · In der Ansicht: was der Motor zu diesem Fall sagt */
 .mvfall{margin:var(--a3) 0 0;padding:var(--a3);border-radius:var(--r2);background:var(--p3);font-size:14px;line-height:20px;color:var(--txt)}
 .mvfall small{display:block;margin-bottom:2px;font-size:12.5px;line-height:18px;color:var(--txt2)}
