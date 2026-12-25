@@ -2,7 +2,7 @@
 // Diese Karte schreibt nichts : jeder Knopf sagt den ganzen Satz, den « Verspätung melden » (haus-a5c.js) liest.
 import { txt, orteImSatz } from "../handelnBueroHilfe.js"; import { anzeigeTag, berlinTag } from "../../../lib/dates.js"; import { antwortBauen } from "./rechnen.js"; import { projektFinden, projektName } from "./projektHilfe.js"; import { dauerNach } from "./bisDatum1225.js";
 const RE = /^verspätung\s+melden\s+für\s+(die\s+fahrt\b.*?)[\s.!]*$/iu;
-export function minutenFrage(satz) { const m = RE.exec(String(satz || "").trim()); if (!m) return null; const f = `D${m[1].slice(1)}`; return { zeilen: [], antwort: antwortBauen("Um wie viele Minuten?", { mehr: [], chips: [10, 15, 30, 60].map((n) => ({ text: n === 60 ? "Eine Stunde" : `${n} Minuten`, frage: `${f} kommt heute ${n} Minuten später` })) }) }; }
+export function minutenFrage(satz) { const m = RE.exec(String(satz || "").trim()); if (!m) return null; const f = `D${m[1].slice(1)}`, was = m[1].slice(4).trim(); return { zeilen: [], antwort: antwortBauen(`Um wie viele Minuten verspätet sich ${was === "Fahrt" ? "die Fahrt" : `die ${was}`}?`, { mehr: ["Es ist noch nichts gemeldet."], chips: [10, 15, 30, 60].map((n) => ({ text: n === 60 ? "Eine Stunde" : `${n} Minuten`, frage: `${f} kommt heute ${n} Minuten später` })) }) }; }
 /** Eine Baustelle verlängern, ohne Tag : Wily liest das Ende im Projekt und bietet vier Tage an. Jeder Knopf sagt den Satz von « Baustelle verlängern » (planOrdres.js). */
 const RE_BAU = /^verlänger\S*\s+die\s+baustelle(?!.*\bbis\b)/iu;
 async function laufzeitFrage(o) {

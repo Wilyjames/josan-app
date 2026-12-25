@@ -1426,3 +1426,125 @@ variante	projektmanager	entwurf testdorf abspeicher
 variante	projektmanager	halt den Alternativplan für Testdorf fest, noch nicht umsetzen
 variante	projektmanager	moment, nicht annehmen, erst nur als Variante behalten
 variante	projektmanager	speicher det ma als Variante für Testdorf
+uk_adresse	unterkunft	sag am cleo wo er schloft ond wann er komme ko
+uk_adresse	unterkunft	der sverre steht am bahnhof und weiß nicht wohin zum schlafen, schick ihm die pension
+uk_adresse	unterkunft	weil cleo erst spät ankommt, schreib cleo wo die wohnung ist und wo der schlüssel liegt
+fg_neu	fahrgemeinschaft	morgen neue Fahrt Hanau, Dario fahren, Piet mit
+fg_dazu	fahrgemeinschaft	nicht neue fahrt, nur den linus in die bestehende rein
+fg_stopp	fahrgemeinschaft	erst Arvid abholen dann fahren, schreiben Mitfahrer
+fg_stopp	fahrgemeinschaft	weil elif ihr werkzeug vergessen hat machen wir einen halt bei wohnung modell, informier die mitfahrer
+uk_klaerung	unterkunft	die wirtin wollte elif rauswerfen, ich war da, die überweisung wird nachgeholt und elif bleibt
+fg_wagen	fahrgemeinschaft	das eingeplante auto fällt aus nehmt den kleinwagen für die fahrt
+fg_dazu	fahrgemeinschaft	bei Joris ist noch Platz, der Linus steigt mit ein
+fg_fahrer	fahrgemeinschaft	Arvid hat getrunken, jemand anders muss ran, nimm Enno
+fg_gefahren	fahrgemeinschaft	ich bin die Tour jefahren, mach nen Haken
+fg_pruefen	fahrgemeinschaft	nicht neu einteilen, nein, erst nur prüfen, ob die Fahrten zum Plan passen
+fg_stopp	fahrgemeinschaft	auf dem Weg wird Ida am Haus Muster aufgesammelt, gib allen im Wagen Bescheid
+fg_stopp	fahrgemeinschaft	ich seh grad, auf der Strecke liegt Ennos Bude, wir sammeln ihn ein, informier den Wagen
+fg_stopp	fahrgemeinschaft	wir halten noch, äh, am Baumarkt, sag's den Leuten im Auto
+fg_treffpunkt_alle	fahrgemeinschaft	der alte Parkplatz ist ab dem 7. dicht, ersetz ihn in sämtlichen Touren durch den Baumarkt
+fg_wagen	fahrgemeinschaft	weil sechs Leute mitwollen, reicht Albas Pkw nicht, nimm für die Fahrt den großen Bus
+fg_wagen	fahrgemeinschaft	nicht den Fahrer tauschen, nein, das Auto: Cleo nimmt den Kasten
+gr_fahrer	fahrgemeinschaft	Informier die Leute mit Dienstwagen, dass der Hof Montag gesperrt ist
+uk_adresse	unterkunft	Oda reist erst abends an, schick rechtzeitig die Anschrift der Wohnung Modell
+uk_buchen	unterkunft	nein nicht verlängern, eine neue Buchung für Max in Wohnung Modell
+uk_miete_neu	unterkunft	Miete Haus Muster 1550
+uk_noch_da	unterkunft	moment, kein Auszug, Sverre wohnt weiterhin in der Pension Probe
+uk_problem_ok	unterkunft	Das Warmwasser kommt wieder, streich die Meldung
+uk_schluessel	unterkunft	moment, nicht den Einzug, nur dass Max den Schlüssel bekommen hat
+uk_storno	unterkunft	Oda fährt nun doch jeden Abend heim und war noch nie dort, sag die Buchung ab
+uk_vertrag_bis	unterkunft	wir behalten Haus Muster ein weiteres Jahr, mach das fest
+uk_vertrag_bis	unterkunft	nein nicht Darios Aufenthalt, den Mietvertrag vom Haus Muster verlängern
+uk_buchen	unterkunft	Die Pension hat gerade angerufen, Arvid ist angereist und hat das Zimmer genommen
+uk_notiz	unterkunft	Schreib zur Wohnung dazua, dass d Klingl kaputt is
+uk_notiz	unterkunft	Schreib bei dr Wohnung dazu: Briefgasten glemmt
+fg_neu	fahrgemeinschaft	Enno, Oda und Max müssen alle nach Übungstal, pack die in ein Auto und leg die Fahrt an
+fg_pruefen	fahrgemeinschaft	Bitte die Fahrten nach einem Ersatz prüfen
+fg_woche	fahrgemeinschaft	Fahrten der Woche vorbereiten
+fg_pruefen	fahrgemeinschaft	Bitte die Fahrten nach einem Ersatz prüfen
+fg_pruefen	fahrgemeinschaft	Prüfe die Fahrten von Beispiel Ben nach einem Ersatz
+fg_aufloesen	fahrgemeinschaft	fahrt nach Testdorf morgn fällt aus, sag's alle ab
+fg_woche	fahrgemeinschaft	bereite die fahrten für nächste woche vor
+fg_dazu	fahrgemeinschaft	Nimm den Sverre in meine Fahrgemeinschaft auf
+uk_vertrag_bis	unterkunft	Verlängere den Vertrag vom Haus Muster bis Juni
+uk_adresse	unterkunft	schreib dr Alba wo se schloft ond wie se neikommt
+fg_autos	fahrgemeinschaft	oda, piet und enno wohnen beinand, pack die montag zamm in ein auto
+fg_wagen	fahrgemeinschaft	Fahrt morgen andere Wagen, nicht sechs, nimm fünf
+uk_noch_da	unterkunft	Oda hockt immer noch in der Wohnung Modell, trag das so ein
+fg_stopp	fahrgemeinschaft	Alle in Auto Nachricht wir stoppen bei Pension, Adresse dazu
+uk_adresse	unterkunft	Oda reist spät an, sie braucht die Hausnummer und wie sie reinkommt
+uk_buchen	unterkunft	Trag ein: Cleo ist in die Wohnung Modell eingezogen
+uk_umzug	unterkunft	Ida will weg aus dem Haus Muster, buch sie in die Pension Probe
+fg_dazu	fahrgemeinschaft	Da bei Linus noch ein Platz ist, setz Arvid morgen mit rein
+uk_auszug	unterkunft	Linus packt morgen seine Sachen in der Wohnung Modell, Ende der Belegung
+uk_problem	unterkunft	Die Heizung in der Wohnung ist ausgefallen, trag das bitte als Störung ein
+fg_versatz	fahrgemeinschaft	Weil auf der Autobahn gesperrt ist, müssen wir eine Stunde früher los, ändere die Abfahrt
+uk_vertrag_bis	unterkunft	Haus Muster brauchen wir bis Ende März, häng hinten was dran
+fg_gefahren	fahrgemeinschaft	Bus 5 war am Montag unterwegs wie geplant, mach's dicht.
+uk_betten	unterkunft	Haus Muster hat jetzt eine zusätzliche Matratze, mach aus vier fünf.
+uk_betten	unterkunft	In dr Pension stoht jetz a Bett meh, trag's nei.
+uk_vertrag_ende	unterkunft	Die Wohnung kündige mer zum erschte Mai, mach des.
+fg_angaben	fahrgemeinschaft	Können wir uns statt am Bahnhof bei Haus Muster treffen? Trag's um.
+fg_angaben	fahrgemeinschaft	Treffpunkt isch jetzt beim Bäcker, net am Lager, mach des nom.
+nt_schritt	projektmanager	FWD hat N-006 abgelehnt, trag den Stand ein
+pj_feld	projektmanager	Moment, nicht die einzelne Schicht, die ganze Baustelle geht länger, bis 1. Juni
+projektab	projektmanager	D Baustell in Hanau isch fertig, mach se zua
+kundentermin	projektmanager	Bereite den Kundentermin für Hanau vor
+lektion	projektmanager	Bitte eine Lektion für die Baustelle schreiben
+fahrtunterkunft	einsatzleiter	Vergleich Fahrt gegen Unterkunft für den Auftrag
+lektion	projektmanager	Bitte eine Lektion für die Baustelle schreiben
+projektneu	projektmanager	Lege die Baustelle Gleis Beispiel aus dem Auftrag an
+machbar	projektmanager	Prüfe die Machbarkeit des Auftrags
+projektab	projektmanager	Schließ die Baustelle Hanau ab
+projektneu	projektmanager	Lege die Baustelle aus dem Auftrag an.
+kundentermin	projektmanager	Bereite den Kundentermin für Hanau vor
+projektneu	projektmanager	neues projekt gleisbau muster start montag
+nachtrag	projektmanager	In Probeheim kam eine Nachtschicht dazu, die nicht bestellt war, halt das als Mehrleistung fest
+kundentermin	projektmanager	Für die Besprechung in Probeheim brauch ich eine Vorbereitung, mach mal!
+machbar	projektmanager	Kannst du die Machbarkeit für den Auftrag prüfen?
+uk_daten	unterkunft	Haus Muster hat jetzt eine neue Adresse: Gleisweg 7, 12345 Testdorf
+uk_daten	unterkunft	ändere die Adresse von Haus Muster auf Gleisweg 7, 12345 Testdorf
+uk_daten	unterkunft	Adresse Pension Probe falsch, richtig ist Bahnhofstraße 4, 12345 Testdorf
+uk_daten	unterkunft	haus muster neue adresse gleisweg 7, 12345 testdorf
+uk_daten	unterkunft	neue telefonnummer pension probe 0170 0000004
+uk_daten	unterkunft	Pension Probe, Telefon ist jetzt 0170 0000004
+uk_daten	unterkunft	Kontakt vom Haus Muster ändern auf 0170 0000004
+uk_daten	unterkunft	E-Mail von der Pension Probe ist jetzt haus@beispiel.test
+uk_daten	unterkunft	trag bei haus muster die telefonnummer 0170 0000004 ein
+uk_daten	unterkunft	Der neue Eigentümer vom Haus Muster heißt Rolf Beispielmann
+uk_daten	unterkunft	eigentümer pension probe ist jetzt Rolf Beispielmann
+uk_daten	unterkunft	Die Wohnung Modell gehört jetzt zur Baustelle Hanau
+uk_daten	unterkunft	Haus Muster Baustelle auf Testdorf ändern
+uk_daten	unterkunft	Haus Muster heißt jetzt Haus Sonnenhang
+uk_daten	unterkunft	benenn Haus Muster um in Haus Sonnenhang
+uk_daten	unterkunft	d Adress vom Haus Muster isch jetzt Gleisweg 7, 12345 Testdorf
+uk_daten	unterkunft	haus muster anschrift ändern: Gleisweg 7, 12345 Testdorf
+uk_daten	unterkunft	Kannst du beim Haus Muster die Adresse auf Gleisweg 7, 12345 Testdorf ändern?
+uk_daten	unterkunft	Ansprechpartner Pension Probe jetzt 0170 0000004
+pj_daten	projektmanager	Projekt P-9001 heißt jetzt Hanau Nord
+pj_daten	projektmanager	benenn das Projekt P-9001 um in Hanau Nord
+pj_daten	projektmanager	Projektname von P-9001 auf Hanau Nord ändern
+pj_daten	projektmanager	P-9001 Name jetzt Hanau Nord
+pj_daten	projektmanager	der Name vom Projekt P-9001 ist falsch, richtig ist Hanau Nord
+pj_daten	projektmanager	änder den Titel von Projekt P-9002 auf Hanau Süd
+pj_daten	projektmanager	Auftragssumme P-9001 auf 120.000 Euro
+pj_daten	projektmanager	auftragssumme von projekt P-9001 ist jetzt 98000 euro
+pj_daten	projektmanager	Setz die Auftragssumme beim Projekt Übung Eins auf 85.000 Euro
+pj_daten	projektmanager	SAP-Nummer von P-9001 ist 4711008
+pj_daten	projektmanager	trag bei P-9001 die SAP-Nummer 4711008 ein
+pj_daten	projektmanager	sap nr P-9002 4711009
+pj_daten	projektmanager	Share-ID P-9001 auf 55012 setzen
+pj_daten	projektmanager	die Projektnummer von Projekt Übung Drei ist jetzt P-9100
+pj_daten	projektmanager	änder die Projektnummer P-9003 auf P-9100
+pj_daten	projektmanager	Projekt-Nr. P-9003 stimmt nicht, sondern P-9100
+pj_daten	projektmanager	s Projekt P-9001 heißt ab jetzt Hanau Nord
+pj_daten	projektmanager	Kannst du das Projekt P-9001 in Hanau Nord umbenennen?
+pj_daten	projektmanager	projekt umbenennen P-9002 neuer name Hanau Süd
+pj_daten	projektmanager	Auftragswert P-9003 jetzt 45.500 Euro
+fg_problem	fahrgemeinschaft	melde ein Problem mit der Fahrt nach Testdorf: keiner hat den Schlüssel
+fg_problem	fahrgemeinschaft	Problem Fahrt Hanau, Fahrer hat keinen Führerschein dabei
+fg_problem	fahrgemeinschaft	es gibt Stress mit der Tour nach Testdorf, die Leute streiten sich
+fg_problem	fahrgemeinschaft	Fahrt Musterstadt Problem melden: Treffpunkt ist gesperrt
+fg_problem	fahrgemeinschaft	Ärger mit der Fahrt von Enno: er hält nicht am Treffpunkt
+fg_problem	fahrgemeinschaft	notier ein Problem bei der Tour Testdorf: Anhänger fehlt
+fg_problem	fahrgemeinschaft	Kannst du ein Problem melden für die Fahrt nach Testdorf: Kindersitz fehlt?
