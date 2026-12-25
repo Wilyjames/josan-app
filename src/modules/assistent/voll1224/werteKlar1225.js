@@ -56,7 +56,7 @@ export function ortKlar(s, welt) {
   }
   return s;
 }
-const BRIEF = /^(?:bitte\s+)?(?:sag|schreib|schick|teil|informier|richte)\p{L}*(?!\p{L})/iu;
+const BRIEF = /^(?:bitte\s+)?(?:sag|schreib|schick|teil|informier|richte)\p{L}*(?!\p{L})(?!\s+(?:bei|beim|zum|an\s+den)\s.*\bnotiz\b)/iu;
 /** Der Satz mit klarem Tag und klarem Wagen ; derselbe Satz, wenn nichts zu klären ist. */
 export function werteKlar(roh, { jetzt = new Date(), welt = null, datum = true } = {}) {   // datum: false in der App des Mitarbeiters : seine Leser kennen « am 30. », nicht « am 30.12.2026 » (Z0 25.12)
   const q = txt(roh); if (!q || q.length > 400 || q.startsWith("⇢") || /^(?:https?:|\+?\d[\d\s/]+$)/iu.test(q)) return q; const heute = berlinTag(jetzt); let [s, rest] = kopfRest(q);

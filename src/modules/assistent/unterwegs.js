@@ -282,7 +282,7 @@ export function unterwegs(roh, o = {}, folge = false) {   // MA-3 25.12 : « Pro
 }
 /** S1 25.12 : « Setz den Leistungsnachweis von … auf in Korrektur: Pause fehlt » ist schon der ganze Satz einer Karte, mit Tätigkeit, Sache und Grund. Die Wörter hinter dem Doppelpunkt sind der Grund : keine Tafel macht daraus einen anderen Auftrag. */
 const GANZ = /^(?:Bitte\s+)?(?:Setz|Stell|Trag|Leg|Lösch|Entfern|Schließ|Halte?|Verschieb|Nimm|Korrigier|Erstell|Änder|Buch|Erfass|Genehmig|Lehn|Gib|Sperr|Verläng|Storn|Bestätig|Schreib|Mach|Ordne|Kürz|Verlang|Weis)\p{L}*\s[^:?]{12,}:\s\S/u;
-const ganzGesagt = (q, o) => { const s = txt(q); try { return GANZ.test(s) && !!o.ordre && o.ordre(s) && imDialekt(s, o.welt) === s; } catch { return false; } };
+const ganzGesagt = (q, o) => { const s = txt(q); try { return GANZ.test(s) && !!o.ordre && o.ordre(s) && imDialekt(s, o.welt) === s && werteKlar(s, { jetzt: o.jetzt || new Date(), welt: o.welt }) === s; } catch { return false; } };
 /** Der Satz der Tafel, durch die übrigen Leser geführt, damit er in der Form seiner Karte ankommt ; « ⇢… » und zwei Aufträge (« … Dann … ») gehen unverändert weiter. */
 function ausMundAmt(q, z, o) {
   if (ganzGesagt(q, o)) return null; const am = mundAmt(q, z); if (!am) return null; if (typeof am === "object") return { klar: true, f: { ...F(am.kopf, { mehr: am.mehr, frage: am.frage, chips: am.chips }), passt: true } };
