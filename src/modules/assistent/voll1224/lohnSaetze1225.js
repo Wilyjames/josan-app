@@ -168,6 +168,9 @@ export function lohnSatz(q, { welt = null, kontext = null, jetzt = new Date() } 
   if (drole === "kraftstoff") { const x = REGELN[2](d); return x && klein(x) !== klein(roh) ? x : null; }
   for (const r of [...LOHN_MEHR, ...REGELN]) { const x = r(d); if (x) return typeof x === "object" ? x : klein(x) === klein(roh) ? null : x; } return null;
 }
+const BEFEHL = /(?:^|\s)(?:trag|buch|gib|nimm|mach|schreib|rechne?|zieh|lösch|markier|änder|stell|zahl|schmeiß|hol|schick|heb|lehn|korrigier|notier|bereit|genehmig|kürz|verwirf|öffne|schließ)e?(?!\p{L})/iu;
+/** Ein ganzer Auftrag aus Lohn und Zeiten, während eine Karte noch etwas fragt : er wird nie die Antwort darauf. */
+export const ganzerLohnSatz = (q, { welt = null } = {}) => { const s = txt(q); return s.split(/\s+/u).length > 5 && BEFEHL.test(s) && !!lohnSatz(s, { welt, kontext: { drole: "lohn" } }); };
 /** « Testdorf », « Modellingen » : das erste Wort einer Baustelle, wenn nur eine so heißt. */
 function ortKurz(s, welt) { const l = [...new Set(((welt && welt.data && welt.data.weeks) || []).flatMap((w) => (w.blocks || []).flatMap((b) => b.titles || [])).map(txt).filter(Boolean))], x = klein(s), t = l.filter((o) => { const e = klein(o).split(" ")[0]; return e.length > 5 && x.includes(e); }); return t.length === 1 ? t[0] : null; }
 /** « … am 21. löschen, und die vom 22. auch » : zwei Tage, zweimal derselbe Auftrag. */
