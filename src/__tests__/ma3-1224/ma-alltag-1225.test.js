@@ -55,6 +55,8 @@ it.each([
   ["mir geht es nicht gut gehe heim", "unterwegs"],
   ["vertrag kopie bitte", "g:ma_anliegen"],
   ["kündigung", "unterwegs"],
+  ["Angefangen hab ich um sechs, trag meine Zeiten ein", "g:ma_ist"],
+  ["möchte am 29 tasuchen", "g:ma_tausch"],
 ])("%s", (satz, ziel) => { expect(lies(pfaelzisch(satz, []), "mitarbeiter").ziel).toBe(ziel); });
 it("der Grund steht auf dem Antrag, der Tag bleibt", () => { expect(maBitten("brauch frei am montag wegen umzug")).toBe("Ich möchte Urlaub am montag: Umzug"); expect(maBitten("ich schaffs morgen erst auf acht")).toBe("Ich komme morgen später, um 8 Uhr"); });
 it("getankt ist kein Anliegen", () => { expect(maBitten("hab getankt 60 liter 98 euro")).toBe(null); });

@@ -7,7 +7,7 @@
 const TIPP = { kanst: "kannst", kanste: "kannst du", erinern: "erinnern", erinere: "erinnere", erinnerug: "Erinnerung", abhohlen: "abholen", hohlen: "holen", mitwoch: "Mittwoch", mittwoh: "Mittwoch", donerstag: "Donnerstag", dientag: "Dienstag", freitg: "Freitag", samsatg: "Samstag", bescheit: "Bescheid", bescheidt: "Bescheid", gmeldt: "gemeldet", gemeldt: "gemeldet", verschloofe: "verschlafen", verschloffe: "verschlafen", ofange: "anfangen", ofanga: "anfangen", nachich: "Nachricht", nachrich: "Nachricht", nachrict: "Nachricht", aufgbe: "Aufgabe", augabe: "Aufgabe", baustele: "Baustelle", bausstelle: "Baustelle", leistungnachweis: "Leistungsnachweis", leistungsnachwies: "Leistungsnachweis", massname: "Maßnahme", "maßname": "Maßnahme", abweichnug: "Abweichung", urlab: "Urlaub", spedder: "später" };
 export const getippt = (s) => String(s).replace(/\p{L}+/gu, (w) => TIPP[w.toLowerCase()] || w);
 export function tlVier(z) {
-  const { s, hat, R, ort, ortRe, wer, WER, tag, vor, nach, heute, D, text, gross, abt, ABT_ALLE, TAG } = z; let m; const nimm = (x) => (m = R(x).exec(s));
+  const { s, hat, R, ort, ortRe, orte, wer, WER, tag, vor, nach, heute, D, text, gross, abt, ABT_ALLE, TAG } = z; let m; const nimm = (x) => (m = R(x).exec(s));
   const amTag = vor && vor <= heute ? vor : heute, ohneTag = (t) => t.replace(R(`[\\s,]*\\bbis\\s+(?:zum\\s+)?${TAG}(?![\\p{L}\\d])`), " ").replace(/\s+/gu, " ").trim();
   const frage = hat("^(?:wer|wann|wo|wie|warum|was|welche\\p{L}*|ist|sind|hat|kann)\\s"); if (frage) return null;
 
@@ -69,7 +69,7 @@ export function tlVier(z) {
   if (wer && nimm(`^(?:${WER}\\s+)+(?:bitte\\s+|mal\\s+)?(?:anschreiben|schreiben|informieren)\\s*[:,]\\s*(.{4,})$`)) return `Schick ${wer} eine Nachricht: ${text(m[1])}`;
   if (!wer && !ort && nimm("^(?:die\\s+)?aufgabe\\s+(?!(?:ist|von|für|an|in|auf|bis|nicht|noch|schon|erledigt)\\s)([\\p{L}\\d][\\p{L}\\d\\s-]{2,30}?)\\s+(?:ist\\s+)?(?:erledigt|fertig|gemacht)$")) return `Markier die Aufgabe „${gross(m[1])}“ als erledigt`;
   if (!wer && !ort && nach && nach > heute && nimm(`^(?:die\\s+)?aufgabe\\s+(?!(?:ist|von|für|an|in|auf|bis)\\s)([\\p{L}\\d][\\p{L}\\d\\s-]{2,30}?)\\s+(?:auf|bis)\\s+${TAG}\\s+(?:verschieben|verlegen|verlängern)$`)) return `Verschieb die Aufgabe „${gross(m[1])}“ auf ${D(nach)}`;
-  if (nimm("^lektion\\s*[:,]\\s*(.{4,})$")) return `Schreib eine Lektion für ${ort || "eine Baustelle"}: ${text(m[1])}`;
+  if (nimm("^lektion\\s*[:,]\\s*(.{4,})$")) { const x = text(m[1]), l = (orte || []).slice(0, 4); return ort || !l.length ? `Schreib eine Lektion für ${ort || "eine Baustelle"}: ${x}` : { kopf: `Lektion: ${x}.`, mehr: ["Gespeichert ist noch nichts."], frage: "Für welche Baustelle?", chips: l.map((o) => ({ text: o, frage: `Schreib eine Lektion für ${o}: ${x}` })) }; }
   if (ort && !wer && nimm(`^(?:die\\s+)?wirksamkeit\\s+(?:der\\s+|von\\s+)?(?:ma(?:ß|ss)nahme\\s+)?(?:in\\s+|von\\s+)?${ortRe}\\s+(?:ist\\s+)?(ok|okay|gut|gegeben|geprüft|nicht\\s+(?:ok|gut|gegeben))$`)) return `Trag die Wirksamkeit der Maßnahme in ${ort} ein: ${/^nicht/iu.test(m[1]) ? "nicht wirksam" : "wirksam"}`;
   if (ort && !wer && (nimm(`^material\\s+(?:für|nach|in)\\s+${ortRe}\\s*[:,]\\s*(.{4,})$`))) return EL(`Material für ${ort}: ${gross(m[1])}`, "der Materialwirtschaft");
   if (ort && !wer && nimm(`^(?:die\\s+|alle\\s+)?((?:\\d+\\s+)?\\p{L}{4,})\\s+(?:von|aus)\\s+${ortRe}\\s+(?:wieder\\s+)?zurück\\s+(?:ins|zum)\\s+lager$`)) return EL(`${gross(m[1])} von ${ort} zurück ins Lager bringen`, "der Materialwirtschaft");
