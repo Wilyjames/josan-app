@@ -33,11 +33,13 @@ function schichtDing(art) {
     return { id: `${art}:${isoMontag(w, mem)}:${m[2]}-${m[3]}`, name: ort };
   };
 }
+/** « ereignis:ausfall:schicht:<Kennwert> » : der Fakt trägt nur den Kennwert seiner Schicht (`mem.mitKennwert` sucht ihn im Plan). Ein vergangener Tag lässt sich nicht mehr besetzen. */
+function leereSchicht(rest, e, mem) { const m = /^schicht:([0-9a-f]+)$/.exec(rest), x = m && mem && typeof mem.mitKennwert === "function" ? mem.mitKennwert(m[1]) : null; return x && mem.heute && x.tag >= mem.heute ? { id: `schicht:${isoMontag(x.w, mem)}:${x.bi}-${x.d}`, name: titel(x.b, x.d), tag: x.tag } : null; }
 const nurArt = (...arten) => (id) => (arten.includes(s(id).split(":")[0]) ? { id: s(id) } : null);
 
 /** Regel der Liste → { ursache, ding: Nummer des Fakts → Ding }. `buendel` : eine Nummer, die von Haus aus mehrere Sachen meint und die ihre Tür genau so auflöst. */
 export const REGEL = Object.freeze({
-  ln_fehlt: { ursache: "ln", ding: lnDing },
+  ln_fehlt: { ursache: "ln", ding: lnDing }, ausfall: { ursache: "person", ding: leereSchicht },
   ln_ruecklauf_zu_pruefen: { ursache: "pruefen", ding: alsId("ln") }, ln_zuordnung_abweichung: { ursache: "pruefen", ding: alsId("ln") }, ln_scan_ohne_zuordnung: { ursache: "pruefen", ding: alsId("ln") },
   ln_unterschrift_fehlt: { ursache: "pruefen", ding: alsId("ln") }, ln_korrektur_angefordert: { ursache: "pruefen", ding: alsId("ln") }, ln_freigabe_ohne_empfaenger: { ursache: "pruefen", ding: alsId("ln") },
   schicht_unbestaetigt: { ursache: "zusage" }, kraftstoff_offen: { ursache: "pruefen" }, beleg_fehlt: { ursache: "beleg" },
@@ -82,7 +84,7 @@ export function dingLage(e, mem = null) {
   // ein Vorlauf (« Frist morgen: … ») spricht für die Sache, deren Frist kommt
   const vor = s(e.vor), regel = vor ? vor.split(":")[0] : s(e.regel), T = REGEL[regel] || null, F = FALL[regel] || null; if (!T && !F) return NEIN(`Regel ${regel || "?"}: keine Lösung im Vertrag`);
   const satz = zahlImSatz(e.was), soll = satz ?? gezaehlt(e), teil = new Map(L(e.teile).filter((t) => t && L(t.ids).length).flatMap((t) => t.ids.map((i) => [klein(i), t])));
-  const nummern = einmalig((vor ? [vor] : L(e.ids)).map((i) => s(i).replace(/^kompass:/, "")).filter((i) => i.startsWith(`${regel}:`)).map((id) => ({ id })));
+  const nummern = einmalig((vor ? [vor] : L(e.ids)).map((i) => s(i).replace(/^(?:kompass|ereignis):/, "")).filter((i) => i.startsWith(`${regel}:`)).map((id) => ({ id })));
   const genannt = nummern.filter((x) => x.id !== `${regel}:${GESAMT}`);
   const wer = (d, t) => { const name = d.name || s(t && (t.person || t.wo)) || s(t && t.was), namen = s(t && t.person) ? [s(t.person)] : null; return { ...d, ...(name ? { name } : {}), ...(namen ? { namen } : {}), ...(s(t && t.tag) ? { tag: s(t.tag) } : {}) }; };
   if (T && T.ding && genannt.length) {
