@@ -17,10 +17,10 @@ const NUR_AUFGABE = /(?:^|-)aufgabe(?:-|$)/;
 let mem = null, bis = 0;
 /** Une seule vue de la mémoire pour toutes les lignes d'un même dessin. */
 const memKurz = () => { const t = Date.now(); if (!mem || t > bis) { mem = memJetzt(); bis = t + 1000; } return mem; };
-/** Une ou plusieurs lignes de la même cause → null | { ursache, dinge, eigen, erste } ; `eigen` : un vrai geste, pas seulement une tâche ; `erste` : la solution du bouton principal. Une seule ligne introuvable : null, le bouton n'agirait pas sur tout ce qui est écrit. */
+/** `e.sache` ({ ursache, dinge }) : la ligne dit elle-même sa chose (le mois de paie). Une ou plusieurs lignes de la même cause → null | { ursache, dinge, eigen, erste } ; `eigen` : un vrai geste, pas seulement une tâche ; `erste` : la solution du bouton principal. Une seule ligne introuvable : null, le bouton n'agirait pas sur tout ce qui est écrit. */
 export function loesenVon(eintraege, wer = werJetzt()) {
   if (!loestAn() || !wer.drole || wer.drole === "mitarbeiter") return null;
-  const l = eintraege.map((e) => (e.entscheidet ? null : dingVon(e, memKurz()))); if (!l.length || l.some((x) => !x || x.ursache !== l[0].ursache)) return null;
+  const l = eintraege.map((e) => (e.entscheidet ? null : e.sache || dingVon(e, memKurz()))); if (!l.length || l.some((x) => !x || x.ursache !== l[0].ursache)) return null;
   const dinge = [...new Map(l.flatMap((x) => x.dinge).map((d) => [d.id, d])).values()], da = loesungenFuer(l[0].ursache, dinge, wer); if (!da.length) return null;
   dossierGelistet(l[0].ursache, dinge, wer);   // was in ihrer Liste steht, geht auch als Dossier auf
   return { ursache: l[0].ursache, dinge, eigen: !NUR_AUFGABE.test(da[0].loesung.id), erste: da[0].loesung.id };
