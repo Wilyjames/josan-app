@@ -57,6 +57,7 @@ describe("V5 : ce que coûte l'attente", () => {
 });
 describe("la Machbarkeit sur le plan de l'app", () => {
   const o = (st, m = {}) => ({ standVon: () => st, jetzt: JETZT, absagen: ohne, ...m }), d = (...dinge) => dossierOeffnen({ art: "person", dinge });
+  it("un contrat de logement, une maison vide : pas de réponse sur les Schichten de ce jour", async () => { for (const id of ["vertrag:h1", "haus-leer:ab12", "problem:p1"]) expect(await dossierMachbar(dossierOeffnen({ art: "bett", dinge: [{ id, tag: "2026-12-23" }] }), o(voll()))).toBe(null); });
   it("Bereit et la place vide ; la réponse va à chaque chose", async () => { const r = await dossierMachbar(d(D, E), o(leer(voll(), 1, "Person p3"))); expect(r.dinge[D.id]).toMatchObject({ antwort: "bereit", wort: "Bereit", schichten: [SUED] }); expect(r.je[SUED].offen).toBe(1); expect(r.je[WEST].satz).toBe("Alle Plätze sind besetzt."); });
   it("une seule porte : les boutons, la solution, puis SA Machbarkeit ; elle nomme la personne du bouton plein", async () => {
     const st = leer(voll(), 1, "Person p3"), g = [], r = await dossierRechnen(d(D), { ...uhr, wissen: wissenAus(st), zeigen: (x) => g.push(x), ...o(st), jetzt: () => new Date(JETZT) }); expect(g).toHaveLength(3); expect(g.map((x) => !!x.machbar)).toEqual([false, false, true]); expect(r.dossier.gelesenAm).toBe(new Date(JETZT).toISOString()); expect(r.dossier.loesungen[0].knopf).toBe(`${r.machbar.je[SUED].namen[0]} einsetzen`);
