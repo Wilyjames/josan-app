@@ -16,3 +16,8 @@ it("wer nicht fahren kann, wird nicht zum Fahrer : Wily fragt, wer statt ihm fä
   expect(klartext("Max kann morgen net ans steuer", z)).toBe("Setz einen anderen als Fahrer ein am 17.12.2026 statt Max Muster");
   expect(klartext("prüf ma nen anderen fahrer statt anna", z)).toBe("Setz einen anderen als Fahrer ein statt Anna Musterfrau");
 });
+it("nach einer offenen Karte ist eine kurze Frage eine neue Frage, kein fehlender Wert", async () => {
+  const { neuerAuftragHaus } = await import("../../modules/assistent/voll1224/neuerAuftragHaus1225.js"), o = { welt: welt(), kontext: { drole: U }, jetzt: new Date("2026-12-16T09:00:00Z"), ordre: () => false };
+  expect(["freie betten", "in welchem haus wohnt anna"].map((s) => neuerAuftragHaus(s, o))).toEqual([true, true]);
+  expect(["bis Freitag", "Haus Muster", "1.800 Euro"].map((s) => neuerAuftragHaus(s, o))).toEqual([false, false, false]);
+});
