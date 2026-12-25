@@ -20,7 +20,7 @@ export function aufgabeFuer(ursache, dinge, wer) {
   return Object.freeze({
     id: `aufgabe-${ursache}`, ursache, aufgabe: true, kurz: selbst ? "In meine Aufgaben" : hinweis ? "Hinweis" : "Aufgabe geben", haupt: false, einzeln: true, recht: null, porte: hinweis ? "hinweisGeben" : "aufgabeGeben",
     knopf: () => (selbst ? "In meine Aufgaben" : hinweis ? `Hinweis an ${DIENST[an]}` : `Aufgabe an ${DIENST[an]}`),
-    wirkung: (n) => (selbst ? `Legt ${n === 1 ? "das" : `diese ${viele(n, "Sache", "Sachen")}`} mit Frist morgen in deine Aufgaben: ${wort}.` : `${DIENST[an][0].toUpperCase()}${DIENST[an].slice(1)} bekommt ${hinweis ? "einen Hinweis" : "eine Aufgabe bis morgen"}: ${wort}${n === 1 ? "" : `, ${viele(n, "Sache", "Sachen")}`}.`),
+    wirkung: (n) => (selbst ? `Legt ${n === 1 ? "das" : `diese ${viele(n, "Sache", "Sachen")}`} mit Frist morgen in deine Aufgaben: ${wort}.` : `${DIENST[an].replace(/^den /, "der ").replace(/^./, (c) => c.toUpperCase())} bekommt ${hinweis ? "einen Hinweis" : "eine Aufgabe bis morgen"}: ${wort}${n === 1 ? "" : `, ${viele(n, "Sache", "Sachen")}`}.`),
     args: (l) => ({ dinge: ids(l), an, ursache, namen: l.map((d) => d.name || "").filter(Boolean) }),
   });
 }
