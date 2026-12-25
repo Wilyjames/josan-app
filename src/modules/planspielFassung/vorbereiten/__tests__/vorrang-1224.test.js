@@ -24,6 +24,7 @@ describe('die Dateien der Stadt', () => {
   const hole = () => vi.fn(async (u) => ({ ok: true, text: async () => seiten[u], arrayBuffer: async () => new ArrayBuffer(1) }))
   it('nennt genau die Dateien mit Fingerabdruck ; die echten Seiten im Build haben welche', () => {
     expect(dateienAus(seiten['/planspiel-fassung/stadt.html'])).toEqual(['/planspiel-fassung/ps-15b77403.css', '/planspiel-fassung/stadt-69c4ca35.webp']); expect(dateienAus('<div id="root"></div>')).toEqual([])
+    const zwei = '<img src="/planspiel-fassung/stadt-69c4ca35.webp" srcset="/planspiel-fassung/stadtklein-0a1b2c3d.webp 1300w, /planspiel-fassung/stadt-69c4ca35.webp 2600w" sizes="(max-width:620px) 1px, 2600px">'; expect(dateienAus(zwei, true)).toEqual(['/planspiel-fassung/stadtklein-0a1b2c3d.webp']); expect(dateienAus(zwei, false)).toEqual(['/planspiel-fassung/stadt-69c4ca35.webp'])
     const l = dateienAus(readFileSync('public/planspiel-fassung/stadt.html', 'utf8')); expect(l.length).toBeGreaterThanOrEqual(5); expect(l.some((x) => /\.webp$/.test(x))).toBe(true); expect(l.some((x) => /\.css$/.test(x))).toBe(true); expect(l.some((x) => /\.js$/.test(x))).toBe(true)
   })
   it('einmal je Sitzung ; ein Fehlschlag gilt nicht als geholt', async () => {
