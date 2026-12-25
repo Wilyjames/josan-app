@@ -17,7 +17,7 @@ Huit Abläufe agissent seuls si personne ne dit « Einspruch » pendant 24 heure
 
 **Combien le premier jour ?** Zéro vieux cas. L'app note d'abord ce qui est déjà ouvert et n'y touche pas : ces cas restent à leur écran, comme avant. Seul ce qui naît après l'allumage est annoncé, et rien n'est écrit avant 24 heures. Dans la maison inventée : 125 cas étaient déjà ouverts, 0 pris ; deux cas nouveaux ensuite, tous les deux annoncés, écrits après le délai, puis repris par « Rückgängig ».
 
-**Où appuyer sur « Einspruch » ?** Mein digitaler Zwilling → la ligne « … warten auf dein Ja » → « Öffnen » → « Mein Überblick », groupe « Ansehen » : le bouton « Einspruch » est sur chaque ligne. Ce qui est déjà fait : « Heute passiert », bouton « Rückgängig ».
+**Où appuyer sur « Einspruch » ?** Un seul appui, sur la ligne « Angekündigt » : dans la Lage (sous « Bei dir »), en tête de « Zwilling-Steuerung », dans la cloche ouverte (clé `zwilling:angekuendigt_1225`, train 52). Ce qui est déjà fait : « Heute passiert », bouton « Rückgängig ».
 
 **Attendent toujours un oui, jamais seuls** : Projekt anlegen, Projekt-Dokumentation, Schicht abgelehnt, Arbeitszeiten gesammelt feststellen, Erinnerung an einen Aushang.
 
