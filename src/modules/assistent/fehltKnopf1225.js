@@ -109,9 +109,11 @@ export async function fehltKnoepfe(befehl, satz, { lies, welt = null, jetzt = ne
 /** « Welcher Text? » : « treffpunkt ist um sechs » gehört auf die Karte und ist keine neue Frage. Eine Frage, ein neuer Auftrag, ein Notfall, ein Ja, ein Nein oder ein Gruß ist nie die fehlende Angabe. */
 const KLEINES = /^(?:ja|nein|nee|nö|ok(?:ay)?|gut|danke\S*|vielen\s+dank|hallo|hey|hi|moin|tschüss|stopp?|halt|abbrechen|zurück|weiter|hilfe|egal|weiß\s+(?:ich\s+)?nicht|keine\s+ahnung|vergiss\s+(?:es|das)|lass(?:\s+(?:es|das))?|mach(?:\s+(?:das|es))?|.*\brückgängig\b.*|lies\b.*|(?:das\s+)?noch\s*mal(?:\s+.*)?|wiederhol\S*(?:\s+.*)?|lauter|leiser|feierabend)(?:\s+bitte)?[\s.!]*$/iu;
 export function wartetAufAngabe(x) { const b = x && x.befehl; return !!b && x.stand === "offen" && !b.zusammen && !b.antwort && !(b.buero && b.buero.fremd) && (!!b.blockiert || ohneAuftrag(b)) && !(b.pruefungen || []).some((p) => p && (p.fertig || p.laeuft)) && /\?|\bWily braucht\b|\bZum Beispiel\b|\b[Ee]s fehlt\b|\bNenn\b|\bEmpfänger unbekannt\b/u.test(haltText(b)); }
+/** « Wie heißt die neue Adresse? » : « falk und lasse tauschen die betten » ist keine. */
+const keineAdresse = (b, s) => /neue Adresse/u.test(haltText(b)) && !/\d|stra(?:ß|ss)e|str\.|weg\b|platz|allee|gasse|ufer|bahnhof|hof\b|ring\b|damm\b/iu.test(s);
 export function istAngabe(q, x, { welt = null, ordre = null } = {}) {
   const s = txt(q); if (!wartetAufAngabe(x) || !s || s.length > 400 || KLEINES.test(s) || FRAGT.test(s) || EIGEN.test(s) || (BEGINN.exec(s) || [""])[0] || notfallStufe(s) || /^schreib\S*\s/iu.test(s)) return false;
-  if (korrigiert(s, x, { welt })) return false;   // diesen Weg kennt korrektur1224.js schon
+  if (keineAdresse(x.befehl, s) || korrigiert(s, x, { welt })) return false;   // diesen Weg kennt korrektur1224.js schon
   return !(ordre && ordre(s));
 }
 const worteVon = (s) => klein(s).split(/[^\p{L}\d]+/u).map((w) => w.replace(/^0+(?=\d)/u, "")).filter((w) => /^\d+$/u.test(w) || w.length > 3);
@@ -135,7 +137,7 @@ const FORM = { woche: ["", "in ", "für "], tag: ["", "am ", "ab "], tagVorbei: 
 /** Die Karte hat gefragt, die Person tippt nur den Wert : → der ganze Satz mit dem Wert, wenn die Karte damit weiterkommt ; sonst null (dann wird der Text wie immer gelesen). */
 export async function wertAufKarte(befehl, satz, wert, { lies, welt = null } = {}) {
   if (befehl && !befehl.blockiert) return wertAufFertige(befehl, satz, wert, { lies, welt });
-  if (!befehl || !befehl.blockiert || befehl.antwort || (befehl.buero && befehl.buero.fremd) || typeof lies !== "function" || !istWert(wert)) return null;
+  if (!befehl || !befehl.blockiert || befehl.antwort || (befehl.buero && befehl.buero.fremd) || typeof lies !== "function" || !istWert(wert) || keineAdresse(befehl, wert)) return null;
   const w = txt(wert).replace(/[.!\s]+$/u, ""), k = klein(w), knopf = (befehl.wahl || []).filter((x) => klein(x.text) === k || (k.length > 3 && klein(x.text).startsWith(k))); if (knopf.length === 1) return knopf[0].frage;
   const h = haltText(befehl), art = fehlArt(h) || "liste", ort = ((woerterDerWelt(welt) || {}).baustellen || []).map((x) => txt(x && x.name !== undefined ? x.name : x)).filter((x) => k.length > 3 && klein(x).startsWith(k)), voll = ort.length === 1 ? ort[0] : w;
   const vor = /^(?:am|ab|vom|von|in|im|nach|für|auf|mit|bis|heute|morgen|gestern|übermorgen)(?![\p{L}])/iu.test(voll) ? ["", ": "] : [...new Set([...FORM[art], ...FORM.liste])]; let halb = null;

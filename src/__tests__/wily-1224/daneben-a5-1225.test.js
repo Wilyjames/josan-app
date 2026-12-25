@@ -1,0 +1,87 @@
+// A5, 25.12.2026 : die Sätze « daneben » von Z0 (A-COTE-161 und A-COTE-282, Teil A5) und ihre Nachbarn. Aufträge bekamen die Antwort auf eine Frage, Fragen das falsche Thema. Erfundene Namen.
+import { describe, expect, it } from "vitest";
+import { kurzAuftrag, zusammenGesagt } from "../../modules/assistent/kurzAuftrag1225.js"; import { uhrzeitIm } from "../../modules/assistent/kurzHausZwei1225.js"; import { zweiBitten } from "../../modules/assistent/voll1224/zweiAuftraege1225.js";
+import { eigeneFrage, geglaettet } from "../../lib/assistent/freieSaetze1225.js"; import { woerterDerWelt } from "../../lib/assistent/faktenraum.js"; import { A5E_HAUS_GESTEN } from "../../modules/assistent/voll1224/haus-a5e.js"; import { mitDaneben } from "../../lib/assistent/wissen/fragen/leser/daneben1225.js"; import { istAngabe } from "../../modules/assistent/fehltKnopf1225.js"; import { zeitIm } from "../../modules/assistent/voll1224/geldStundenA5.js";
+const NAMEN = ["Sverre Morgental", "Joris Fernbach", "Bruno Probst-Probe", "Dario Beispiel", "Alba Testmann", "Arvid Brachfeld", "Cleo Musterfeld", "Linus Tannreich", "Lasse Attrappe", "Gesa Platzhalter", "Kira Vorlage"], MA = NAMEN.map((name, i) => ({ id: `m${i}`, name })), t7 = (f) => Array.from({ length: 7 }, (_, d) => f(d));
+const ORTE = ["Testdorf BÜ", "Musterstadt Gbf", "Probeheim Strecke", "Modellingen Hbf", "Übungstal Tunnel"], U = ["Haus Übungsblick", "Pension Probe", "Wohnung Modell"].map((name, i) => ({ id: `u${i}`, name }));
+const WELT = { wissen: { r_unterkuenfte: U }, file: { unterkuenfte: U }, unterkuenfte: U, data: { stammdaten: { mitarbeiter: MA, kunden: [] }, weeks: [{ tag: "28.12-03.01.27", monday: "2026-12-28", blocks: ORTE.map((o) => ({ titles: t7(() => o), days: t7(() => ({ uhrzeit: "06:00-14:00" })), pers: [] })) }], unterkuenfte: U } }, JETZT = new Date("2026-12-25T09:00:00Z");
+const z = (drole) => ({ welt: WELT, kontext: { drole, person: { name: "Vera Büro" } }, jetzt: JETZT }), W = { ...woerterDerWelt(WELT), haeuser: U.map((u) => u.name) };
+
+describe("eine Mitteilung ist ein Auftrag", () => {
+  it.each([
+    ["unterkunft", "pension probe brauchen wir ab februar nimmer", "Kündige den Vertrag von Pension Probe zum 31.01.2027: Ab Februar nicht mehr gebraucht"],
+    ["unterkunft", "die pension probe brauchen wir nicht mehr", "Kündige den Vertrag von Pension Probe: Nicht mehr gebraucht"],
+    ["unterkunft", "haus übungsblick hat jetzt fünf betten", "Setz die Betten in der Unterkunft Haus Übungsblick auf 5"],
+    ["unterkunft", "wohnung modell hat ab sofort nur noch zwei betten", "Setz die Betten in der Unterkunft Wohnung Modell auf 2"],
+    ["unterkunft", "alba und bruno tauschen die betten", "Tausch die Betten von Alba Testmann und Bruno Probst-Probe"],
+    ["unterkunft", "sag bitte dario er muss bis 9 uhr raus", "Schick Dario Beispiel eine Nachricht: Bitte räum dein Zimmer heute bis 9 Uhr"],
+    ["unterkunft", "kosten von gestern auf baustelle testdorf schreiben, nicht modellingen", "Weise der Unterkunftsabteilung eine Aufgabe zu: Unterkunftskosten von gestern auf Testdorf umbuchen, nicht auf Modellingen"],
+    ["fahrgemeinschaft", "ab montag treffen sich alle am lager", "Setz den Treffpunkt für alle ab Montag auf Lager"],
+    ["fahrgemeinschaft", "das mit gesa und der fahrt ist geklärt", "Das Problem mit der Fahrt von Gesa Platzhalter ist geklärt"],
+    ["fahrgemeinschaft", "erinner alle die die fahrt für morgen noch nicht bestätigt haben", "Erinnere alle, die ihre Fahrt morgen noch nicht bestätigt haben"],
+    ["fahrgemeinschaft", "sag allen im auto von lasse dass es um 4 uhr 45 losgeht", "Informiere die Besatzung von Lasse Attrappe: Es geht um 4:45 Uhr los"],
+    ["fahrgemeinschaft", "dr Arvid soll d Alba onderwegs no auflesa om dreiviertl sechse", "Arvid Brachfeld holt Alba Testmann um 05:45 Uhr unterwegs ab"],
+    ["fahrgemeinschaft", "kira hat heute eine delle in den kombi gefahren", "Frag den Fuhrpark: Schaden am Kombi. Kira Vorlage hat heute eine delle in den kombi gefahren. Bitte eintragen und ansehen."],
+    ["lohn", "cleo war gestern schon um 6 uhr 30 da, trag das bitte ein", "Korrigiere die Arbeitszeit von Cleo Musterfeld gestern: Beginn 06:30 Uhr"],
+    ["lohn", "rechne die stunden von gesa im dezember ab", "Gib den Lohn von Gesa Platzhalter im Dezember frei"],
+    ["lohn", "was wär wenn ich den dezember ohne die offenen punkte abschließe", "Simuliere den Abschluss im Dezember ohne offene Punkte"],
+    ["projektmanager", "monatsbericht november abschicken", "Bereite den Monatsbericht November vor"],
+    ["projektmanager", "für probeheim brauchen wir die betra als pflichtdokument", "Frag die Verwaltung: Bitte Betra für Probeheim Strecke als Pflichtdokument festlegen."],
+  ])("%s : %s", (d, q, soll) => expect(kurzAuftrag(q, z(d))).toBe(soll));
+  it("eine Frage bleibt eine Frage", () => { for (const [d, q] of [["unterkunft", "wer braucht ab februar kein bett mehr"], ["fahrgemeinschaft", "wann treffen sich alle am lager"], ["lohn", "wann war kira gestern da"], ["unterkunft", "haben alba und bruno die betten getauscht"], ["unterkunft", "hat haus übungsblick jetzt fünf betten"]]) expect(kurzAuftrag(q, z(d)), q).toBe(null); });
+  it("zwei Bitten, die zusammengehören, bleiben zusammen", () => {
+    expect(zusammenGesagt("Schließ den Mangel in Modellingen und setz für Montag eine Nachkontrolle an.", z("qm")).map((x) => x.satz)).toEqual(["Schließ die Abweichung in Modellingen Hbf", "Bereite den Kontrollbogen für Modellingen Hbf am Montag vor"]);
+    expect(zweiBitten("ist morgen der kombi frei dann nimm den für musterstadt", z("fahrgemeinschaft")).map((x) => x.satz)).toEqual(["Ist morgen ein Kombi frei?", "Musterstadt Gbf fährt morgen den Kombi statt des bisherigen Autos"]);
+    expect(zweiBitten("sagen bitte zu linus und arvid sie müssen raus bis zehn uhr, und zimmer auf frei machen danach", z("unterkunft")).map((x) => x.satz)).toEqual(["Schick Linus Tannreich und Arvid Brachfeld eine Nachricht: Bitte räumt euer Zimmer heute bis 10 Uhr", "Trag den Auszug von Linus Tannreich heute ein", "Trag den Auszug von Arvid Brachfeld heute ein"]);
+    expect(zweiBitten("wer hat 'n sa schein und is sonnabend nich verplant", { ...z("projektmanager"), kennt: () => true })).toBe(null);
+  });
+  it("die Uhrzeit, wie sie gesagt wird", () => { for (const [s, u] of [["um 7 uhr 30", "07:30"], ["bis zehn uhr", "10:00"], ["erst um elfe los", "11:00"], ["um dreiviertl sechse", "05:45"], ["um halb acht", "07:30"], ["am montag", null]]) expect(uhrzeitIm(s), s).toBe(u); });
+  it("« Beginn 7:30 Uhr » : das Ende der Schicht bleibt", () => expect(zeitIm("Korrigiere die Arbeitszeit von Cleo gestern: Beginn 7:30 Uhr")).toEqual({ beginn: "07:30" }));
+});
+
+describe("eine Frage geht zum richtigen Thema", () => {
+  const frage = (q, d) => { const e = eigeneFrage(geglaettet(q, W), W, d) || ""; return (/^⇢(\S+)/u.exec(e) || [])[1] || null; };
+  it.each([
+    ["fahrgemeinschaft", "wann fährt das auto morgen nach modellingen los", "fg-f1"], ["fahrgemeinschaft", "fahret zwoi Autos nach Probeheim am Dienstag oder bloß ois", "fg-f23"], ["fahrgemeinschaft", "jetz isch dr Bus 5 en dr Werkstatt, wer war do am Mondag drin eiteilt", "fg-f1"], ["fahrgemeinschaft", "wer hot gestern gfahra nach Modellingen, da Tankbeleg fehlt", "fg-f1"],
+    ["unterkunft", "arbeiten wir an erste januar oder frei", "plan-f44"], ["unterkunft", "rechnung von pension ist gekommen für november?", "unt-f9"], ["unterkunft", "bitte liste drucken wer wo schläft, ganze nächste woche", "unt-f12"], ["unterkunft", "kommt morgen jemand neu in pension probe", "unt-f8"], ["unterkunft", "hat mir jemand geschrieben", "kom-f2"], ["unterkunft", "adresse der baustelle musterstadt", "plan-f14"], ["unterkunft", "habe ich platz für sechs mann ab vierte januar egal wo", "unt-f2"], ["unterkunft", "wer fährt morgen von übungsblick zu baustelle, mit welche auto", "fg-f1"],
+    ["lohn", "wer hat an heiligabend gearbeitet", "plan-f1"], ["lohn", "was muss ich gesa noch vom tanken abziehen", "fuel-f3"], ["lohn", "isch d abrechnung november für alle naus oder hängt no oine", "lohn-f16"], ["lohn", "minusstunden dezember", "lohn-f6"], ["lohn", "was kosten uns die mietgeräte im dezember", "wi-f17"],
+    ["projektmanager", "stunden soll ist probeheim, wo steh ick", "pro-f3"], ["projektmanager", "haben wir in modellingen mehr stunden gemacht als geplant", "pro-f3"], ["projektmanager", "wer ist unser mann vor ort in testdorf", "plan-f15"], ["projektmanager", "wer hat 'n sa schein und is sonnabend nich verplant", "plan-f29"], ["projektmanager", "kriegen wir sechs leute für übungstal zusammen", "plan-f29"], ["qm", "is die Warnleuchte die da ausgefallen is eischentlich ersetzt worn in Probeheim", "qm-f3"],
+  ])("%s : %s → %s", (d, q, id) => expect(frage(q, d)).toBe(id));
+  it("ein Befehl mit denselben Wörtern bleibt ein Befehl", () => { for (const q of ["Tausch das Auto der Fahrt nach Übungstal Tunnel morgen gegen den Kombi 4", "Ändere die Adresse der Baustelle Musterstadt auf Bahnhofstraße 21"]) expect(frage(q, "fahrgemeinschaft"), q).toBe(null); });
+  it("« ab vierte januar » ist ein Tag, kein Monat", () => { expect(geglaettet("platz ab vierte januar")).toBe("platz ab 4. januar"); expect(geglaettet("arbeiten wir an erste januar")).toBe("arbeiten wir am 1. januar"); expect(geglaettet("im vierten quartal")).toBe("im vierten quartal"); });
+});
+
+describe("die neuen Karten", () => {
+  const g = (id) => A5E_HAUS_GESTEN.find((x) => x.id === id), o = (satz, lesen) => ({ satz, jetzt: JETZT, welt: WELT, kontext: { drole: "unterkunft", person: { name: "Vera Büro" } }, lesen });
+  const HAEUSER = [{ id: "u0", name: "Haus Übungsblick", belegungen: [{ id: "b1", maId: "m4", name: "Alba Testmann", von: "2026-12-16", bis: "", bett: "Bett 1" }, { id: "b2", maId: "m2", name: "Bruno Probst-Probe", von: "2026-12-16", bis: "2026-12-28", bett: "Bett 2" }] }, { id: "u2", name: "Wohnung Modell", belegungen: [{ id: "b3", maId: "m6", name: "Cleo Musterfeld", von: "2026-12-21", bis: "", bett: "Bett 1" }] }];
+  it("zwei tauschen das Bett : jeder bekommt das des anderen ; zwei Häuser sind zwei Umzüge", async () => {
+    const r = await g("uk_bett_tausch").lesen(o("Tausch die Betten von Alba Testmann und Bruno Probst-Probe", { unterkuenfte: async () => HAEUSER })); expect(r.schritte.map((s) => [s.args.belegungId, s.args.bett, s.args.vorher.bett]).sort()).toEqual([["b1", "Bett 2", "Bett 1"], ["b2", "Bett 1", "Bett 2"]]);
+    const zwei = await g("uk_bett_tausch").lesen(o("Tausch die Betten von Alba Testmann und Cleo Musterfeld", { unterkuenfte: async () => HAEUSER })); expect(zwei.halt).toContain("zwei Häusern"); expect(zwei.schritte).toBeUndefined();
+    expect((await g("uk_bett_tausch").lesen(o("Tausch die Betten von Alba Testmann und Bruno Probst-Probe", { unterkuenfte: async () => null }))).halt).toBeTruthy();
+  });
+  const FAHRT = { id: "f1", datum: "2026-12-26", status: "Bestätigt", baustelle: "Übungstal Tunnel", abfahrtZeit: "06:00", fahrer: { maId: "m0", name: "Sverre Morgental" }, mitfahrer: [{ maId: "m1", name: "Joris Fernbach" }], empfangen: { m0: "2026-12-25T08:00:00Z" } }, fg = (f) => ({ fahrtWelt: async () => ({ fgs: f, fuhr: { fahrzeuge: [], zuordnungen: [] } }) });
+  it("erinnert nur, wer die Fahrt noch nicht bestätigt hat", async () => {
+    const r = await g("fg_erinnern").lesen(o("Erinnere alle, die ihre Fahrt morgen noch nicht bestätigt haben", fg([FAHRT]))); expect(r.schritte.map((s) => s.args.anName)).toEqual(["Joris Fernbach"]); expect(r.schritte[0].args.text).toContain("26.12.2026");
+    expect((await g("fg_erinnern").lesen(o("Erinnere alle, die ihre Fahrt morgen noch nicht bestätigt haben", fg([{ ...FAHRT, empfangen: { m0: "x", m1: "x" } }])))).halt).toBe("Alle haben ihre Fahrt schon bestätigt."); expect((await g("fg_erinnern").lesen(o("Erinnere alle, die ihre Fahrt am 28.12.2026 noch nicht bestätigt haben", fg([FAHRT])))).halt).toContain("keine Fahrgemeinschaft");
+  });
+  it("unterwegs abholen : das Auto und die Person bekommen es, und Wily sagt, dass sie noch nicht im Auto steht", async () => {
+    const r = await g("fg_abholen").lesen(o("Sverre Morgental holt Alba Testmann morgen um 5:45 Uhr unterwegs ab", fg([FAHRT]))); expect(r.schritte.map((s) => s.args.anName).sort()).toEqual(["Alba Testmann", "Joris Fernbach", "Sverre Morgental"]); expect(r.offen.join(" ")).toContain("noch nicht in diesem Auto"); expect(r.schritte[0].args.text).toContain("um 05:45 Uhr");
+    expect((await g("fg_abholen").lesen(o("Arvid Brachfeld holt Alba Testmann um 5:45 Uhr unterwegs ab", fg([FAHRT])))).halt).toContain("Ohne Fahrt gibt es keinen Halt");
+  });
+  it("« Wie heißt die neue Adresse? » nimmt keinen Bettentausch als Adresse", () => {
+    const x = { stand: "offen", befehl: { titel: "Adresse der Baustelle", blockiert: true, auftrag: { schritte: [] }, entwurf: { zeilen: [] }, pruefungen: [{ art: "halt", stand: "verweigert", text: "Wie heißt die neue Adresse? Zum Beispiel: Ändere die Adresse der Baustelle Hanau Nord auf Bahnhofstraße 21, 63450 Hanau" }] } };
+    expect(istAngabe("falk und lasse tauschen die betten", x)).toBe(false); expect(istAngabe("Bahnhofstraße 21, 63450 Hanau", x)).toBe(true);
+  });
+});
+
+describe("die Antwort sagt, was der Satz wollte", () => {
+  const leser = (id, kopf, x) => mitDaneben({ [id]: { leser: () => ({ kopf, zeilen: [] }) } })[id].leser({ q: {}, heute: "2026-12-25", drole: "unterkunft", menu: [], ...x, f: { text: "", zeit: {}, ...x.f } });
+  it("reicht es für sechs Leute?", () => { expect(leser("unt-f2", "Heute: 7 Betten sind frei, in 3 Häusern.", { f: { roh: "platz für sechs mann #fuerleute" } }).kopf).toBe("Ja, für 6 Personen reicht es. Heute: 7 Betten sind frei, in 3 Häusern."); expect(leser("unt-f2", "Heute: 2 Betten sind frei, in 1 Haus.", { f: { roh: "platz für zehn leute #fuerleute" } }).kopf).toContain("es fehlen 8 Betten"); });
+  it("sind alle Abrechnungen fertig? : ja oder nein zuerst", () => expect(leser("lohn-f16", "November 2026: Bei 15 von 15 Personen ist der Lohn noch nicht freigegeben.", { f: { text: "#verschickt" } }).kopf).toMatch(/^Nein, noch nicht alle\./u));
+  it("G25 : keine anderen Nachweise an ihrer Stelle", () => { const a = leser("pers-f1", "2 Nachweise sind schon abgelaufen.", { drole: "qm", f: { roh: "bei wem läuft die G25 ab" } }); expect(a.kopf).toBe("Untersuchungen nenne ich hier nicht."); expect(leser("pers-f1", "2 Nachweise sind schon abgelaufen.", { f: { roh: "welche nachweise laufen ab" } }).kopf).toBe("2 Nachweise sind schon abgelaufen."); });
+  it("Unterkunft je Projekt : nur der Anteil seiner Baustellen", () => {
+    const u = { id: "u1", name: "Pension Probe", plaetze: 2, kostenMonat: 300, von: "2026-12-01", belegungen: [] }, zu = [{ id: "z1", unterkunftId: "u1", baustelle: "Modellingen Hbf", von: "2026-12-01", bis: "2026-12-31", geplant: 2, tatsaechlich: 2, status: "Aktiv" }], P = [{ id: "p1", titel: "Projekt Übung Drei", pnr: "P-9003", baustellen: ["Modellingen Hbf"] }, { id: "p2", titel: "Projekt Übung Eins", pnr: "P-9001", baustellen: ["Testdorf BÜ"] }], q = { unterkunft: { liste: [u], vertraege: [], zuordnungen: zu }, projekteListe: { projekte: P } };
+    const drei = leser("unt-f10", "alle", { q, f: { roh: "was kostet das projekt übung drei an zimmer bis heute #jeprojekt" } }); expect(drei.kopf).toMatch(/^Projekt Übung Drei, Dezember 2026: \d/u); expect(leser("unt-f10", "alle", { q, f: { roh: "was kostet das projekt übung eins an zimmer #jeprojekt" } }).kopf).toContain("keine Unterkunft");
+    expect(leser("unt-f10", "alle", { q: { ...q, projekteListe: null }, f: { roh: "was kostet das projekt übung drei an zimmer #jeprojekt" } }).kopf).toContain("siehst du mit deinem Profil nicht"); expect(leser("unt-f10", "alle", { q, f: { roh: "was kosten die unterkünfte" } }).kopf).toBe("alle");
+  });
+});

@@ -249,13 +249,15 @@ const jahrDazu = (text) => String(text == null ? "" : text).replace(/(\b\d{1,2})
 export const geglaettet = (text, woerter = null) => ortKlar(TAUSCH.reduce((t, [a, b]) => t.replace(a, b), denglisch(verbessert(HOEFLICH.reduce((t, r) => t.replace(r, ""), mundart(jahrDazu(text), woerter))))), woerter);
 
 const teile = (l) => new Set((l || []).flatMap((n) => flach(n).trim().split(" ")).filter((w) => w.length > 2 && !/^\d+$/.test(w)));
+/** « von übungsblick zur baustelle » : das eigene Wort eines Hauses reicht ; ein Wort, das auch Person, Baustelle oder Kunde ist, nicht. */
+const HAUS_ART = /^(?:haus|pension|hotel|wohnung|gasthof|ferienwohnung|unterkunft|zimmer|apartment|appartement|probe|modell|bahnhof)$/, hausTeil = (w, f) => { const sonst = new Set([...teile(w.personen), ...teile(w.baustellen), ...teile(w.kunden)]); return [...teile(w.haeuser)].some((x) => x.length > 5 && !HAUS_ART.test(x) && !sonst.has(x) && f.includes(` ${x} `)); };
 /** Der flache Satz ; wer, welcher Kunde und welches Haus darin stehen, steht als Zeichen am Ende. Ein Wort aus dem Namen eines Hauses (« Pension Probe ») ist keine Person. */
 function zeichen(text, woerter) {
   let f = flach(text); const w = woerter || {}, ganz = (l) => (l || []).some((n) => { const k = flach(n); return k.trim().length > 3 && f.includes(k); });
   const haus = ganz(w.haeuser), kunde = ganz(w.kunden) || (w.kunden || []).some((n) => /^kunde /i.test(n) && f.includes(flach(n).replace(" kunde ", " kunden "))), weg = new Set([...(haus ? teile(w.haeuser) : []), ...teile(w.baustellen), ...(kunde ? teile(w.kunden) : [])]);
   const leute = teile(w.personen), da = new Set(f.trim().split(" ").map((x) => (leute.has(x) ? x : x.endsWith("s") && leute.has(x.slice(0, -1)) ? x.slice(0, -1) : "")).filter((x) => x && !weg.has(x)));
   const wen = (w.personen || []).filter((n) => flach(n).trim().split(" ").some((x) => da.has(x)));
-  if (/\?/.test(String(text))) f += "? "; if (wen.length) f += `${PERSON} `; if (da.size > 1 && wen.length > 1) f += "PERSON2 "; if (kunde) f += `${KUNDE} `; if (haus) f += `${HAUS} `; if ([...teile(w.baustellen)].some((x) => x.length > 4 && !/^(?:bahnhof|strecke|tunnel|gleis|brucke|baustelle)$/.test(x) && f.includes(` ${x} `))) f += `${ORT} `;
+  if (/\?/.test(String(text))) f += "? "; if (wen.length) f += `${PERSON} `; if (da.size > 1 && wen.length > 1) f += "PERSON2 "; if (kunde) f += `${KUNDE} `; if (haus || hausTeil(w, f)) f += `${HAUS} `; if ([...teile(w.baustellen)].some((x) => x.length > 4 && !/^(?:bahnhof|strecke|tunnel|gleis|brucke|baustelle)$/.test(x) && f.includes(` ${x} `))) f += `${ORT} `;
   return f;
 }
 const passt = (z, f) => z.muss.every((r) => r.test(f)) && !(z.nie && z.nie.test(f));
@@ -272,12 +274,13 @@ export const rohVon = (t) => ROH.get(t) || t;
 /** A5 25.12 : die Zeilen eines Profils (freieSaetzeHaus1225.js) gehen dort vor allen anderen. → « ⇢Frage Satz » oder null. */
 export function eigeneFrage(text, woerter = null, drole = null) {
   const t = String(text == null ? "" : text).trim(); if (!drole || t.length < 6 || t.length > 260 || t.startsWith("⇢")) return null;
+  if (BEFIEHLT.test(t) && !DOCH_FRAGE.test(t)) return null;   // « Tausch das Auto der Fahrt … gegen den Kombi 4 » ist ein Auftrag, auch mit allen Wörtern einer Frage
   const l = EIGENE.filter((x) => !x.nur || x.nur.includes(drole)), f = l.length ? zeichen(t, woerter) : "", z = l.find((x) => passt(x, f)); if (!z) return null;
   const kern = z.statt ? t.replace(z.statt[0], z.statt[1]) : t, e = `⇢${z.id} ${z.vorn ? `${z.vorn} ` : ""}${kern.replace(/[?!.\s]*$/u, "").replace(/\s+/g, " ")}${z.rest ? ` ${z.rest}` : ""}`; if (ROH.size > 60) ROH.clear(); ROH.set(e, kern); return e;
 }
 /** Diese Sätze klingen für den Leser der Aufträge wie einer (« bestellung … gekommen oder nicht » bestellte nach) : sie fragen nur. Ohne die Namen gelesen : jedes Wort darf der Name sein. */
 /** « Ändere die Telefonnummer von … auf … » trug alle Wörter einer Frage und verlor seine Karte : ein Befehl am Anfang bleibt ein Befehl. */
-const BEFIEHLT = /^\s*(?:bitte\s+)?(?:änder|trag|setz|lösch|streich|stornier|korrigier|berichtig|erfass|buch|weise?\s|verschieb|verleg|verlänger|kündig|melde?\s|notier|genehmig|lehn|bestell|sperr|plane?\s|nimm|entfern|gib\s(?!mir|uns|es)|mach\s(?!mir|uns)|leg\s|schick\s(?!mir|uns)|schreib\s|erinner)[^?]*$/iu, DOCH_FRAGE = /(?:^|[^\p{L}])(?:ob|oder|wer|wie|wann|wo|warum|welche[rnms]?|wieso|liste|übersicht)(?![\p{L}])/iu;
+const BEFIEHLT = /^\s*(?:bitte\s+)?(?:änder|trag|setz|lösch|streich|stornier|korrigier|berichtig|erfass|buch|weise?\s|verschieb|verleg|verlänger|kündig|melde?\s|notier|genehmig|lehn|bestell|sperr|plane?\s|nimm|entfern|gib\s(?!mir|uns|es)|mach\s(?!mir|uns)|leg\s|schick\s(?!mir|uns)|schreib\s|erinner|tausch|wechsel)[^?]*$/iu, DOCH_FRAGE = /(?:^|[^\p{L}])(?:ob|oder|wer|wie|wann|wo|warum|welche[rnms]?|wieso|liste|übersicht)(?![\p{L}])/iu;
 export const istFreieFrage = (text) => { if (BEFIEHLT.test(String(text || "")) && !DOCH_FRAGE.test(String(text))) return false; const f = `${zeichen(geglaettet(text), null)}${PERSON} `; return [...ZEILEN, ...EIGENE].some((z) => z.frage && z.muss.every((r) => r.test(f)) && !(z.nie && z.nie.test(f.replace(PERSON, "")))); };
 
 const TAGNAME = "montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonnabend|sonntag|heute|morgen|übermorgen|gestern", MONATE = "januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember", NEIN = "(?:ne+|nein|nö|nee|äh+|ah na|na|quatsch|falsch|sorry|halt|moment|stopp|warte|wart|besser|lieber|sagen wir|ich mein(?:e|te)?|ich korrigiere|das heißt nein|oder lass es|oder ne(?:in)?)";
@@ -286,5 +289,7 @@ const BESSER = [TAGNAME, MONATE, WAGENNR, TAGNR, "\\d{1,2}\\.\\d{1,2}\\.(?:20\\d
 /** Wer sich verbessert, meint das Letzte : « am Montag draußen, ne, Dienstag mein ich » → « am Dienstag draußen » ; auch Fahrzeuge und Tage (« am 12. Januar, ne wart, am 13. »). */
 const ORDNUNG = "ersten zweiten dritten vierten fünften sechsten siebten achten neunten zehnten elften zwölften dreizehnten vierzehnten fünfzehnten sechzehnten siebzehnten achtzehnten neunzehnten zwanzigsten einundzwanzigsten zweiundzwanzigsten dreiundzwanzigsten vierundzwanzigsten fünfundzwanzigsten sechsundzwanzigsten siebenundzwanzigsten achtundzwanzigsten neunundzwanzigsten dreißigsten einunddreißigsten".split(" ");
 /** « am zweiten Januar Urlaub, nee am vierten » : als Zahl ist es derselbe Tag. Ohne einen Monat im Satz (« am ersten Feiertag ») bleibt das Wort. */
-const tagWorte = (t) => (new RegExp(`\\b(?:am|vom|zum|den)\\s+(?:${ORDNUNG.join("|")})\\s+(?:${MONATE})(?![\\p{L}])`, "iu").test(t) ? t.replace(new RegExp(`\\b(am|vom|zum|den)\\s+(${ORDNUNG.join("|")})(?![\\p{L}])(?!\\s+(?!(?:${MONATE})(?![\\p{L}]))\\p{Lu})`, "giu"), (g, v, w) => `${v} ${ORDNUNG.indexOf(w.toLowerCase()) + 1}.`) : t);
+const ORD_KURZ = ORDNUNG.map((w) => w.slice(0, -1)), ORD_LOSE = new RegExp(`(^|\\s)(an|am|ab|bis|seit|zum|vom|den)\\s+(${ORD_KURZ.join("|")})[nr]?\\s+(?=(?:${MONATE})(?![\\p{L}]))`, "giu");
+const tagWorte = (t0) => { const t = String(t0).replace(ORD_LOSE, (g, v, w, o) => `${v}${/^an$/iu.test(w) ? "am" : w} ${ORD_KURZ.indexOf(o.toLowerCase()) + 1}. `); return tagWorteStreng(t); };   // A5 25.12 : « ab vierte januar », « an erste januar »
+const tagWorteStreng = (t) => (new RegExp(`\\b(?:am|vom|zum|den)\\s+(?:${ORDNUNG.join("|")})\\s+(?:${MONATE})(?![\\p{L}])`, "iu").test(t) ? t.replace(new RegExp(`\\b(am|vom|zum|den)\\s+(${ORDNUNG.join("|")})(?![\\p{L}])(?!\\s+(?!(?:${MONATE})(?![\\p{L}]))\\p{Lu})`, "giu"), (g, v, w) => `${v} ${ORDNUNG.indexOf(w.toLowerCase()) + 1}.`) : t);
 export const verbessert = (text) => BESSER.reduce((t, r) => t.replace(r, (g, a, mitte, b) => `${/^\d{1,2}\.$/u.test(b) && /\p{L}/u.test(a) ? `${b} ${a.replace(/^\d{1,2}\.\s?/u, "")}` : b}${mitte}`), tagWorte(String(text == null ? "" : text))).replace(/,?\s*\bnicht\s+(?:der|die|das|den)\s+(?:von|vom|am)\s+[^,]{2,20},\s*sondern\s+(?:der|die|das|den)\s+(?=von|vom|am)/giu, " ");

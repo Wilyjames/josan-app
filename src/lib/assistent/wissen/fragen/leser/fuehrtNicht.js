@@ -37,6 +37,7 @@ export const FUEHRT_NICHT = Object.freeze({
   geraetepruefung: ["Termine für die Prüfung von Geräten führt die App nicht.", "Was als defekt gebucht ist, sage ich dir. Frag mich: „Was ist kaputt?“"],
   lieferung: ["Einen Liefertermin für Material führt die App nicht.", "Was unter dem Mindestbestand liegt, sage ich dir. Frag mich: „Was muss ich nachbestellen?“"],
   ohneanfrage: ["Wer ohne Anfrage tankt, sieht die App nicht.", "Sie kennt nur Tankanfragen und die Belege dazu."],
+  qualitaetsbericht: ["Einen Qualitätsbericht für einen einzelnen Kunden als PDF macht die App nicht.", "Den Wochenbericht für die Geschäftsführung erstellst du im Qualitätsmanagement mit „Wochenbericht erstellen“. Welche Abweichungen auf den Baustellen des Kunden offen sind, sage ich dir."],
   tankkarte: ["Eine Liste der Tankkarten führt die App nicht.", "Ob eine Tankkarte im Auto lag, steht im Übergabe-Protokoll des Fahrzeugs."],
   kontrollnote: ["Kontrollen auf der Baustelle bekommen in der App keine Note.", "Ob eine Kontrolle gemacht ist und welche fehlt, sage ich dir. Frag mich: „Welche Kontrollen fehlen?“"],
   checkliste: ["Die Checkliste einer Baustelle liegt im Postfach der Baustelle, hinter dem Knopf „Checkliste“.", "Ein Datum der letzten Änderung führt die App für die Vorlage nicht."],
