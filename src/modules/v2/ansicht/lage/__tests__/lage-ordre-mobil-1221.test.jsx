@@ -57,7 +57,9 @@ describe("③ la feuille", () => {
     const desk = ORDRE_CSS.replace(/^\s*@media[^{]*\{|\}\s*$/g, "").trim().split("\n");
     const frei = ohneMedia(ORDRE_MOBIL_CSS).split("\n");
     expect(frei).toEqual(desk);
-    expect(desk.length).toBe(7);
+    expect(desk.length).toBe(9);   // 25.12. : la tête du Leitstand (choix de la semaine) juste après la Kette, plus jamais en fin de bloc
+    const rang = (x) => Number(/order:(-?\d)/.exec(desk.find((z) => z.includes(x) && !z.includes('"lage.rest"] [')))[1]);
+    expect(rang("leitstand.kette")).toBeLessThan(rang("leitstand.held")); expect(rang("leitstand.held")).toBeLessThan(rang("woche-nachspielen")); expect(rang("woche-nachspielen")).toBeLessThan(rang("zls-kacheln"));
     for (const z of frei) expect(z).toMatch(/\{order:-?\d\}$/);
   });
   it("sous 64rem : page et bloc premium en colonne flex ; rien d'autre", () => {

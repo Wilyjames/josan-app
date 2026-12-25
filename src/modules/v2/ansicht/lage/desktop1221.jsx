@@ -9,7 +9,8 @@
 //     Fristen, Radar) se rangent deux par deux, même hauteur ;
 //   · [clé à part : css:v2_lage_desktop_ordre_1221, ORDRE_CSS] Chef (21.12, dans la session C2-LAGE-DESKTOP, capture annotée) : « c'est là que doit commencer la page, comme avant ; ce qui est en haut doit être
 //     intégré plus bas ou en bas de page » → au bureau, la page commence (après le Gruß) par la Kette der Stunde du
-//     Leitstand, ses tuiles, Bilanz et Regelkreis ; la tête du Leitstand (« … Std. zu prüfen », semaine) ferme le bloc ;
+//     Leitstand, puis tout de suite la tête du Leitstand (« … Std. zu prüfen », choix de la semaine ; 25.12., Chef : « changer les
+//     dates … comme avant » — elle était tombée 4000 px plus bas), ses tuiles, Bilanz et Regelkreis ;
 //     la ligne Josan, la Lage V2, les Kennzahlen (Zähler und Nenner) et les Stammdaten passent en bas de page (avant « Mehr »).
 //     Ordre par `order` seulement : le DOM, la lecture et le clavier ne changent pas d'ordre dans chaque bloc ;
 //   · une seule hiérarchie de titres : titre de carte = var(--fs-xl), titre de section dans une carte = var(--fs-md)
@@ -81,16 +82,18 @@ ${S}>${PAAR}.sx-karte{height:auto}
 `;
 
 /** css:v2_lage_desktop_ordre_1221 : au bureau (≥ 64rem), la page commence par la Kette der Stunde du Leitstand ; la tête du
- *  Leitstand ferme son bloc ; Josan, Lage V2, Zähler und Nenner, Stammdaten en bas (avant « Mehr »). `order` seulement. */
+ *  Leitstand (choix de la semaine) suit la Kette — dans lage.rest (la Kette du jour est déjà en haut), elle ouvre le bloc et la Kette de la semaine choisie suit ; Josan, Lage V2, Zähler und Nenner, Stammdaten en bas (avant « Mehr »). `order` seulement. */
 export const ORDRE_CSS = `
 @media (min-width:64rem){
 ${S}>[data-anker="entlasten.gruss"],${S}>[data-anker="lage.kopf"]{order:-2}
 ${S}>[data-anker="zwilling.leitstand"]{order:-1}
 ${S}>:is([data-anker="lage.heute.buero"],[data-anker="v2.lage.voll"],[data-anker="v2.lage.tafel"],[data-anker="v2.stammqualitaet"]){order:1}
 ${S}>[data-anker="start.mehr"]{order:2}
-${S} [data-anker="zwilling.leitstand.premium"]>[data-anker="zwilling.leitstand.kette"]{order:-2}
+${S} [data-anker="zwilling.leitstand.premium"]>[data-anker="zwilling.leitstand.kette"]{order:-4}
 ${S} [data-anker="zwilling.leitstand.premium"]>.zls-kacheln{order:-1}
-${S} [data-anker="zwilling.leitstand.premium"]>:is([data-anker="zwilling.leitstand.held"],[data-anker="zwilling.leitstand.woche-nachspielen"]){order:1}
+${S} [data-anker="zwilling.leitstand.premium"]>[data-anker="zwilling.leitstand.held"]{order:-3}
+${S} [data-anker="zwilling.leitstand.premium"]>[data-anker="zwilling.leitstand.woche-nachspielen"]{order:-2}
+${S}[data-anker="lage.rest"] [data-anker="zwilling.leitstand.premium"]>[data-anker="zwilling.leitstand.kette"]{order:-1}
 }
 `;
 
