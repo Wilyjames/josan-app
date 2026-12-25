@@ -135,7 +135,7 @@ Le scan voit 458 gestes. **375** sont repris par une dissection (une ligne de le
 | app.assistentMeldungSenden | `src/legacy/App.jsx:5977` | D1 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
 | app.woerterbuchAnnehmen | `src/legacy/App.jsx:6009` | D1 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
 | app.woerterbuchAblehnen | `src/legacy/App.jsx:6010` | D1 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
-| app.josanTuerHandeln | `src/legacy/App.jsx:6161` | D1 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
+| app.josanTuerHandeln | `src/legacy/App.jsx:6171` | D1 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
 | app.josanFragePlanTuer | `src/legacy/App.jsx:11217` | D1 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
 | app.wocheAbrechnen | `src/legacy/App.jsx:6418` | D1 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
 | app.istZeitBestaetigen | `src/legacy/App.jsx:6441` | D1 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |

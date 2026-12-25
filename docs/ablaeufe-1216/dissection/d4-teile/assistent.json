@@ -753,7 +753,7 @@
      "cible": "livre des ordres (auftraege) de l'appareil, ou du compte sous smart.auftragsbuch_server (src/modules/smart/speicher.js) : ligne « Entwurf: … » STUFE vorbereiten, stand offen"
     }
    ],
-   "ecran": "Wily › Unterhaltung (AssistentFrage gross, src/legacy/App.jsx:5969) ; tiroir Wily de chaque écran (src/legacy/App.jsx:6155)",
+   "ecran": "Wily › Unterhaltung (AssistentFrage gross, src/legacy/App.jsx:5969) ; tiroir Wily de chaque écran (src/legacy/App.jsx:6165)",
    "declencheur": "événement:phrase tapée/dictée reconnue comme ordre (stellen, AssistentFrage.jsx:446)",
    "profil": "einsatzleiter",
    "droit": "src/lib/roles.js:197 (« assistent » au socle STATS_BASE : écran Wily ouvert à tout profil de bureau, aucune garde à l'écran AssistentFrage.jsx:349) ; chaque porte juge : planSchreiben → DISPO_PLAN_SCHREIBT src/lib/roles.js:922, sende → torWache(meldungen) (src/lib/assistent/geste.js:9)",

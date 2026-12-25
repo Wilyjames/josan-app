@@ -1,0 +1,8 @@
+// ZWILLING-SMART-2 (25.12.2026) · « Nur bis 01:00 » für eine Schicht um 06:00 : ein bloßer Tag bekommt nie eine erfundene Uhrzeit. Erfundene Welt.
+import { expect, it } from "vitest";
+import { fristGenau, fristText } from "../dossierLoesungen1225.js";
+const F = { am: "2026-12-26", warum: "An dem Tag beginnt die Arbeit" }, je = { a: { iso: "2026-12-26", uhrzeit: "07:00-15:00", ort: "Nord" }, b: { iso: "2026-12-26", uhrzeit: "06:00-14:00", ort: "Süd" }, c: { iso: "2026-12-27", uhrzeit: "05:00-13:00", ort: "West" } };
+it("die früheste Schicht dieses Tages gibt die Uhrzeit, in Berlin", () => { expect(fristGenau(F, { je })).toEqual({ am: "2026-12-26T05:00:00.000Z", warum: "danach hat die Schicht Süd schon begonnen" }); });
+it("nicht gelesen : der Anfang des Tages ; kommt die Prüfung danach, wird er genau", () => { const x = fristGenau(F); expect(x).toEqual({ am: "2026-12-25T23:00:00.000Z", warum: F.warum }); expect(fristGenau(x, { je }).am).toBe("2026-12-26T05:00:00.000Z"); expect(fristGenau(F, { je: { a: { iso: "2026-12-26", uhrzeit: "" } } }).am).toBe("2026-12-25T23:00:00.000Z"); });
+it("« bis dahin gilt der TÜV » : der ganze Tag zählt noch ; ein genauer Zeitpunkt bleibt", () => { expect(fristGenau({ am: "2026-12-30", warum: "Bis dahin gilt der TÜV" }).am).toBe("2026-12-30T23:00:00.000Z"); const g = { am: "2026-12-26T17:00:00Z", warum: "danach reicht die Ruhezeit nicht" }; expect(fristGenau(g, { je })).toBe(g); expect(fristGenau(null)).toBe(null); });
+it("im Satz der App steht nur der Tag, ohne Uhrzeit", () => { const j = new Date("2026-12-25T09:00:00Z"); expect(fristText(F, j)).toBe("Nur bis morgen: An dem Tag beginnt die Arbeit."); expect(fristText({ ...F, am: "2026-12-24" }, j)).toBe(""); });
