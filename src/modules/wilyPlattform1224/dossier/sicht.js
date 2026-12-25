@@ -3,7 +3,7 @@ import { anzeigeTag } from "../../../lib/dates.js";
 import { dossierGewaehlt, dossierStand } from "../../../lib/zwilling/dossier1225.js";
 import { DIENST } from "../../../lib/zwilling/loesen/vertrag.js";
 
-const uhr = (iso) => { const d = new Date(iso); return Number.isNaN(d.getTime()) ? "" : new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit" }).format(d); };
+export const uhr = (iso) => { const d = new Date(iso); return Number.isNaN(d.getTime()) ? "" : new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit" }).format(d); };
 const gross = (t) => (t ? t[0].toUpperCase() + t.slice(1) : "");
 /** « p-rolle-teamleiter » : ein Schlüssel der Datenbank ist kein Name. */
 const nameRein = (t) => (/^[a-z0-9]+(?:[-_:][a-z0-9]+)+$/u.test(t || "") ? "" : t || "");
