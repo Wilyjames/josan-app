@@ -24,5 +24,5 @@ export function loesenForm(D1, DINGE) {
 }
 export const teil = {
   name: 'loesen', braucht: ['D1', 'DINGE'], liefert: ['Z_loesen'], tabellen: [],
-  async rechne(K) { return schalterAn(LOEST_SCHALTER) ? { Z_loesen: loesenForm(K.D1, K.DINGE) } : {} },
+  async rechne(K) { return schalterAn(LOEST_SCHALTER) ? { Z_loesen: loesenForm(K.D1, K.DINGE) } : { Z_loesen: null } },   // Schalter aus : leer, nicht ungelesen. Ein fehlendes Z_loesen gilt als Panne (lauf.js) : Die Stadt sagte « nicht gelesen: Knöpfe zum Lösen » und legte ihre Lesung nicht mehr ab
 }
