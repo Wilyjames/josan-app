@@ -6,7 +6,7 @@ vi.mock("../../../../data/backendFlag.js", async (o) => ({ ...(await o()), readF
 vi.mock("../../../../supabase.js", () => ({ supabase: { rpc: async () => ({ data: null, error: null }), auth: { getSession: async () => ({ data: { session: null } }) } } }));
 schalterLeserSetzen(() => KARTE);
 const { MEM, setDemo, sSet } = await import("../../../storage.js"), { packWeek } = await import("../../../woche.js"), { setVerlaufAkteur } = await import("../../../verlauf.js");
-const { ausfuehren, zuruecknehmen, wahlLesen } = await import("../ausfuehren.js"), { knoepfeFuer } = await import("../register.js"), { loesungFehler } = await import("../vertrag.js"), { LOESUNGEN, verwDing } = await import("../u-verwaltung.js"), { TUEREN, VERW_HAUS, verwLoesenTueren, personVon } = await import("../u-verwaltung-tueren.js");
+const { ausfuehren, zuruecknehmen, wahlLesen, wissenLesen } = await import("../ausfuehren.js"), { knoepfeFuer } = await import("../register.js"), { loesungFehler } = await import("../vertrag.js"), { LOESUNGEN, verwDing, verwWissenSetzen } = await import("../u-verwaltung.js"), { TUEREN, VERW_HAUS, verwLoesenTueren, personVon } = await import("../u-verwaltung-tueren.js");
 const { notificationsRepository } = await import("../../../../modules/notifications/repository.js");
 
 const NAMEN = ["Falk Demowski", "Bruno Probst-Probe", "Alba Testmann", "Piet Entwurf", "Joris Fernbach"], MA = NAMEN.map((name, i) => ({ id: `pa-ma-0${i + 1}`, name, vertrag: "vollzeit_168" })), id = (n) => MA.find((m) => m.name.startsWith(n)).id;
@@ -18,7 +18,7 @@ const DOK = (i, n, typId, ablaufAm, mehr = {}) => ({ id: i, mitarbeiterId: id(n)
 let glocken; const wer = (drole) => ({ drole, name: "Vera Büro", schreibRechte: null, jetzt: JETZT }), V = wer("verwaltung"), C = wer("chefin");
 const druck = (ursache, loesung, dinge, w = V, eingabe = "") => { setVerlaufAkteur({ name: w.name, drole: w.drole }); return ausfuehren({ ursache, loesung, dinge, eingabe, wer: w }); };
 const antrag = (i) => MEM["state:antraege"].find((a) => a.id === i), doks = () => MEM["state:verwaltung"].maDokumente.filter((d) => !d.deletedAt);
-beforeEach(async () => {
+beforeEach(async () => { verwWissenSetzen(null);
   for (const k of Object.keys(MEM)) delete MEM[k]; setDemo(true); schalterLeserSetzen(() => KARTE); glocken = []; for (const k of Object.keys(KARTE)) delete KARTE[k]; Object.assign(KARTE, { "josan:zwilling_eins_1223": "an" });
   await sSet("app:stammdaten", { mitarbeiter: MA, kunden: [] }); await sSet("state:msgs", []); await sSet("plan:index", [WOCHE.tag]); await sSet(`plan:week:${WOCHE.tag}`, packWeek(WOCHE));
   await sSet("state:antraege", [A("u1", "urlaub", "Alba", "2026-12-28", "2026-12-29"), A("u2", "urlaub", "Bruno", "2027-01-11", "2027-01-12"), A("u3", "urlaub", "Piet", "2027-01-11", "2027-01-12", { fileId: "f1" }), A("k1", "krank", "Joris", "2026-12-24", "2026-12-26")]);
@@ -33,6 +33,8 @@ describe("die Knöpfe", () => {
     for (const [u, d] of [["nachweis", "dokument:d1"], ["nachweis", "schicht:2026-12-28:0-1"], ["nachweis", "kompass:ma_nicht_planbar:gesamt"], ["termin", "dokument:d3"], ["termin", { id: "vorwarnung:a1", name: "Nachweis fehlt vor einer geplanten Schicht" }], ["ja", "abwesenheit:u1"], ["antwort", "antrag:t1"], ["abwesend", "kompass:abwesenheit_offen:gesamt"]]) for (const p of [V, C]) { const k = knoepfeFuer(u, [d], p).knoepfe; expect(k.filter((x) => x.haupt), JSON.stringify(d)).toHaveLength(1); expect(k.length, d).toBeGreaterThan(1); }
   });
   it("die Worte sagen, was geschieht ; ohne Recht bleibt die Aufgabe an die Verwaltung", () => {
+    const M = { leute: ["pa-ma-01", "pa-ma-02", "pa-ma-03"], namen: ["Falk Demowski", "Bruno Probst-Probe", "Alba Testmann"] }, erster = (D) => knoepfeFuer("nachweis", D, V).knoepfe[0].knopf;   // eine Schicht trägt die ganze Mannschaft
+    expect(erster([{ id: "schicht:2026-12-28:0-0", ...M, grund: "Nachweis von Falk Demowski gilt nicht" }])).toBe("Falk Demowski den Nachweis anfordern"); expect(erster([{ id: "schicht:2026-12-28:0-0", ...M }])).toBe("Nachweis anfordern");
     const D = [{ id: "dokument:d1", leute: ["pa-ma-01"], namen: ["Falk Demowski"] }, { id: "dokument:d3", leute: ["pa-ma-02"], namen: ["Bruno Probst-Probe"] }]; expect(knoepfeFuer("nachweis", D, V).knoepfe[0].knopf).toBe("2 Personen den neuen Nachweis anfordern"); expect(knoepfeFuer("nachweis", [D[0]], V).knoepfe[0].knopf).toBe("Falk Demowski den Nachweis anfordern");
     expect(knoepfeFuer("ja", ["abwesenheit:u1", "abwesenheit:u2", "antrag:t1", "abwesenheit:u3"], C).knoepfe[0].knopf).toBe("Alle 4 genehmigen"); expect(knoepfeFuer("nachweis", D, wer("material")).knoepfe.map((k) => k.knopf)).toEqual(["Aufgabe an die Verwaltung"]);
     expect(knoepfeFuer("ja", [{ id: "signal:tank", name: "Neue Tankanfrage: 2 Fälle" }], C).knoepfe.some((k) => /genehmigen/i.test(k.knopf))).toBe(false);
@@ -51,6 +53,10 @@ describe("Nachweise", () => {
   it("die Schicht und die Person : was DORT fehlt ; ein Gesundheits-Nachweis steht nie beim Namen in der Nachricht", async () => {
     const r = await druck("nachweis", "nachweis-anfordern", ["schicht:2026-12-28:0-0"]); expect(r.namen).toEqual(["Falk Demowski"]); expect(glocken).toHaveLength(1); expect(glocken[0].text).toContain("SiPo-Schein"); expect(JSON.stringify([glocken, r])).not.toContain("G25");
     expect((await druck("nachweis", "nachweis-anfordern", ["mitarbeiter:pa-ma-03"])).text).toBe("Hier fehlt kein Nachweis mehr."); expect((await druck("nachweis", "nachweis-anfordern", ["dokument:weg"])).text).toContain("nicht mehr in der Personalakte");
+  });
+  it("der Knopf liest vorher : nur wer wirklich eine Nachricht bekommt, zählt ; fehlt eine Person, steht keine Personenzahl da", async () => {
+    const D = [{ id: "dokument:d1" }, { id: "dokument:d3" }, { id: "mitarbeiter:pa-ma-03" }]; expect(knoepfeFuer("nachweis", D, V).knoepfe[0].knopf).toBe("3 Nachweise anfordern");
+    expect(await wissenLesen({ ursache: "nachweis", dinge: D, wer: V })).toBe(true); expect(knoepfeFuer("nachweis", D, V).knoepfe[0]).toMatchObject({ knopf: "2 Personen den neuen Nachweis anfordern", n: 2 }); expect(glocken).toHaveLength(0); verwWissenSetzen(null);
   });
   it("Frist kommt erst : der Vorbote führt zur Meldung dahinter ; ein Vorbote ohne Papier bekommt diesen Knopf nicht", async () => {
     const Z = { id: "vorwarnung:a1", name: "Nachweis fehlt vor einer geplanten Schicht — Erinnerung" }, T = verwLoesenTueren({ ...VERW_HAUS, quellen: async () => new Map([["vorwarnung:a1", "kompass:nachweis_laeuft_ab:dokument:person-pa-ma-03:dt-eh"]]) });
@@ -88,5 +94,17 @@ describe("Anträge", () => {
   });
   it("Ersatz : die Aufgabe nennt die Schichten, nie den Grund ; ohne Schicht keine Aufgabe", async () => {
     const r = await druck("abwesend", "abwesend-ersatz", ["abwesenheit:u1", "abwesenheit:u2"], V); expect(r.getan).toEqual(["abwesenheit:u1"]); expect(r.text).toContain("Ersatz für 2 Schichten bei der Einsatzleitung"); expect(r.nicht[0][1]).toContain("nicht eingeteilt"); expect(JSON.stringify(MEM)).toContain("28.12.2026, Testdorf BÜ: für Alba Testmann"); expect(r.zurueck.porte).toBe("aufgabeZurueck");
+  });
+});
+
+describe("vorher gelesen : kein Knopf, der sicher nein sagt", () => {
+  const nach = async (ursache, dinge, w) => { expect(await wissenLesen({ ursache, dinge, wer: w })).toBe(true); return knoepfeFuer(ursache, dinge, w).knoepfe.map((k) => [k.id, k.knopf]); };
+  it("schon geprüft : kein « Ist geprüft » ; ungeprüft : da, und die Tür schreibt nichts", async () => {
+    const vor = JSON.stringify(MEM); expect((await nach("nachweis", ["dokument:d1"], V)).map(([i]) => i)).toEqual(["nachweis-anfordern", "nachweis-datum", "aufgabe-nachweis"]); expect((await nach("termin", ["dokument:d3"], V)).map(([i]) => i)).toContain("termin-geprueft"); expect(JSON.stringify(MEM)).toBe(vor); expect(glocken).toEqual([]);
+  });
+  it("die Schicht nennt genau, wem der Nachweis fehlt", async () => { expect((await nach("nachweis", [{ id: "schicht:2026-12-28:0-0", leute: [id("Falk"), id("Alba")], namen: ["Falk Demowski", "Alba Testmann"] }], V))[0]).toEqual(["nachweis-anfordern", "Falk Demowski den Nachweis anfordern"]); });
+  it("eine Art, die eine andere Abteilung entscheidet : nur die Aufgabe ; wer entscheiden darf, behält alles", async () => {
+    expect((await nach("ja", ["abwesenheit:k1"], V)).map(([i]) => i)).toEqual(["ja-ersatz", "aufgabe-ja"]); verwWissenSetzen(null); expect((await nach("ja", ["antrag:t1"], C)).map(([i]) => i)).toEqual(["ja-genehmigen", "ja-ablehnen", "ja-nachfragen", "aufgabe-ja"]);
+    expect((await nach("ja", ["abwesenheit:k1", "abwesenheit:u1"], V))[0]).toEqual(["ja-genehmigen", "Genehmigen"]);
   });
 });

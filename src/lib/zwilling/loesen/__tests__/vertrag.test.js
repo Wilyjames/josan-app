@@ -36,6 +36,7 @@ describe("Der Zwilling löst · der Vertrag", () => {
     expect((await ausfuehren({ ursache: "beleg", loesung: "beleg-test", dinge: D, wer: LOHN })).text).toContain("Dein Profil darf"); expect(n).toBe(0);
     expect((await ausfuehren({ ursache: "beleg", loesung: "beleg-wert", dinge: [D[0]], wer: K })).text).toBe("Es fehlt: Fahrzeug."); expect(n).toBe(0);
     const r = await ausfuehren({ ursache: "beleg", loesung: "beleg-test", dinge: D, wer: K }); expect(r).toMatchObject({ ok: false, getan: [], text: "Bitte erst prüfen", zurueck: null }); expect(r.nicht).toHaveLength(3);
+    for (const roh of ["Kollision: state:notifv2", "Kollision (veraltet): state:fuhrpark"]) { tuerenSetzen({ t: async () => { throw new Error(roh); } }); const k = await ausfuehren({ ursache: "beleg", loesung: "beleg-test", dinge: D, wer: K }); expect(JSON.stringify(k)).not.toMatch(/state:|Kollision/); expect(k.text).toContain("noch einmal versuchen"); }
   });
   it("Dinge von außen : ohne Kennung nichts, doppelte einmal", () => { expect(dingeRein([null, {}, "a:1", { id: "a:1" }, { id: "b:2", leute: ["x", null], html: "<b>" }])).toEqual([{ id: "a:1" }, { id: "b:2", leute: ["x"] }]); });
   it("ein eigenes Recht (darf), Wissen vorab und der gezeigte Name an der Quelle", async () => {
@@ -43,5 +44,10 @@ describe("Der Zwilling löst · der Vertrag", () => {
     loesungenSetzen([{ ...L1, darf: (w) => w.drole === "qm", recht: null, wissen: "liest" }, L2]); expect(loesungenFuer("beleg", D, K).map((x) => x.loesung.id)).toEqual(["aufgabe-beleg"]); expect(loesungenFuer("beleg", D, QM)[0].loesung.id).toBe("beleg-test");
     expect(await wissenLesen({ ursache: "beleg", dinge: D, wer: K })).toBe(false); expect(await wissenLesen({ ursache: "beleg", dinge: D, wer: QM })).toBe(true); await wahlLesen({ ursache: "beleg", loesung: "beleg-wert", dinge: [D[0]], wer: K }); expect(rief).toEqual(["beleg", { dinge: ["anfrage:1"], namen: { "anfrage:1": "A" } }]);
     expect(dingeRein([{ id: "a:1", auch: ["signal:1", null], dran: "Fuhrpark", grund: "TÜV abgelaufen", tag: "2026-12-28" }])[0]).toEqual({ id: "a:1", auch: ["signal:1"], dran: "Fuhrpark", grund: "TÜV abgelaufen", tag: "2026-12-28" });
+  });
+  it("zurück : zählt die Tür ihre eigenen Stücke und ist alles zurück, ist auch die Zeile zurück ; blieb etwas, nicht", async () => {
+    tuerenSetzen({ z: async (a) => ({ getan: ["kosten:1", "kosten:2"], nicht: a.rest ? [["kosten:3", "gesperrt"]] : [], text: "Zurückgenommen, 00:12" }) });
+    expect(await zuruecknehmen({ porte: "z", args: {} }, ["kosten-gruppe:x"], K)).toMatchObject({ ok: true, getan: ["kosten-gruppe:x"], nicht: [], text: "Zurückgenommen, 00:12" });
+    expect((await zuruecknehmen({ porte: "z", args: { rest: 1 } }, ["kosten-gruppe:x"], K)).ok).toBe(false);
   });
 });

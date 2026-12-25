@@ -48,12 +48,24 @@ describe("Büro · recht", () => {
     const Z = haus(); Z.R["ansicht.fzprotokoll"].push("kraftstoff"); expect((await Z.T.bueroRechtGeben({ dinge: [TOR] }, GF)).nicht[0][1]).toContain("schon"); expect(Z.todos).toEqual([]); Z.R["ansicht.fzprotokoll"].pop(); const g = await Z.T.bueroRechtGeben({ dinge: [TOR] }, GF); expect(Z.todos[0].besitzerRolle).toBe("master"); expect(Z.R["ansicht.fzprotokoll"]).not.toContain("kraftstoff"); await zurueck(Z, g, GF); expect(Z.todos).toEqual([]);
     const a = await Z.T.bueroRechtGeben({ dinge: [TOR] }, ADMIN); expect(Z.R["ansicht.fzprotokoll"]).toContain("kraftstoff"); await zurueck(Z, a, ADMIN); expect(Z.R["ansicht.fzprotokoll"]).not.toContain("kraftstoff");
   });
+  it("ein Konto ohne Namen: nie seine E-Mail", () => { const K = [{ id: U(5), name: "x@bank.test", drole: "fuhrpark", profile: ["fuhrpark"] }]; expect(mitRecht({ ding: rechtDing(TOR), stamm: { zuordnungen: [] }, konten: K, rollen: ["fuhrpark"], tag: "2026-12-24" })[0].name).toBe("Fuhrpark (ohne Namen)"); });
+  it("die Stadt nennt das Signal mit « stoerungen: » davor: dieselben Knöpfe, dieselbe Aufgabe", async () => {
+    loesungenSetzen(LOESUNGEN); expect(knoepfeFuer("recht", [{ id: `stoerungen:${TOR}` }], GF).knoepfe.map((k) => k.id)).toEqual(expect.arrayContaining(["recht-person", "recht-wahl", "recht-bitten"])); const Z = haus(); expect((await Z.T.bueroAufgabeUebergeben({ dinge: [`stoerungen:${TOR}`] }, GF)).namen).toEqual(["Ben Übung"]);
+    const wort = (w) => knoepfeFuer("recht", [{ id: TOR }], w).knoepfe.map((k) => k.knopf); expect(wort(GF)).toContain("Administrator um das Recht bitten"); expect(wort(GF)).not.toContain("Recht geben"); expect(wort(ADMIN)).toContain("Recht geben"); expect(wort(ADMIN)).not.toContain("Administrator um das Recht bitten");
+  });
   it("ein fremdes Ding wird nicht verstanden", () => { expect(rechtDing("signal:1")).toBe(null); expect(mitRecht({ ding: rechtDing(TOR), stamm: { zuordnungen: [] }, konten: [], rollen: ["fuhrpark"], tag: "2026-12-24" })).toEqual([]); });
 });
 describe("Büro · konto", () => {
   it("lädt genau die gezeigten Personen ein ; ohne E-Mail steht der Grund da, mit einer anderen E-Mail geht es", async () => {
     const Z = haus(), r = await Z.T.bueroEinladen({ dinge: ["zugang:m3", "zugang:m2", "zugang:m1"] }, VERW); expect(Z.ein).toEqual([["m3", "ute@x.de"]]); expect(r.nicht.map(([d, g]) => [d, /E-Mail|Zugang/.test(g)])).toEqual([["zugang:m2", true], ["zugang:m1", true]]);
     expect((await Z.T.bueroEinladen({ dinge: ["zugang:m2"], mail: "n@x.de" }, VERW)).getan).toEqual(["zugang:m2"]); expect((await Z.T.bueroEinladen({ dinge: ["zugang:m2"] }, TL)).getan).toEqual([]);
+  });
+  it("der Knopf zählt nur, wer eine E-Mail hat ; die anderen gehen als Aufgabe an die Verwaltung, mit Weg zurück", async () => {
+    loesungenSetzen(LOESUNGEN); const Z = haus(), D = [{ id: "zugang:m3" }, { id: "zugang:m2" }], kn = () => knoepfeFuer("konto", D, GF); expect(kn().knoepfe[0].n).toBe(2);
+    await Z.T.bueroKontoWissen({ ursache: "konto", dinge: D }, GF); expect(kn().knoepfe.map((k) => [k.knopf, k.n])).toEqual(expect.arrayContaining([["Zur App einladen", 1], ["E-Mail eintragen lassen", 1]])); expect(kn().zeilen["zugang:m2"].map((k) => k.kurz)).toEqual(expect.arrayContaining(["E-Mail eingeben", "E-Mail eintragen lassen"]));
+    const r = await Z.T.bueroMailNachtragen({ dinge: ["zugang:m2", "zugang:m3"] }, GF); expect(r.getan).toEqual(["zugang:m2"]); expect(Z.todos.map((t) => [t.besitzerRolle, t.titel])).toEqual([["verwaltung", "E-Mail eintragen: Nora Beispiel"]]); await zurueck(Z, r, GF); expect(Z.todos).toEqual([]);
+    Z.H.akten = async () => [{ id: "m2", name: "Nora Beispiel", email: "n@x.de" }, { id: "m3", name: "Ute Probe", email: "ute@x.de" }]; await Z.T.bueroKontoWissen({ dinge: D }, GF); expect(kn().knoepfe[0].n).toBe(2);
+    await Z.T.bueroKontoWissen({ dinge: [...D, { id: "zugang:m1" }] }, GF); expect(knoepfeFuer("konto", [...D, { id: "zugang:m1" }], GF).knoepfe[0].dinge).not.toContain("zugang:m1");
   });
   it("Versand-Grenze: der Rest wartet mit demselben Grund, ohne neuen Versuch", async () => { const Z = haus(); let n = 0; Z.H.akten = async () => ["m5", "m6"].map((id) => ({ id, name: id, email: `${id}@x.de` })); Z.H.einladen = async () => { n++; throw Object.assign(new Error("Grenze"), { status: 429 }); }; expect((await Z.T.bueroEinladen({ dinge: ["zugang:m5", "zugang:m6"] }, GF)).nicht).toEqual([["zugang:m5", "Grenze"], ["zugang:m6", "Grenze"]]); expect(n).toBe(1); });
   it("doppelt: der zuletzt benutzte bleibt ; unklar: die Person wählt ; kein Weg zurück, weil der Server ihn ablehnt", async () => {

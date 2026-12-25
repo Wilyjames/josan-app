@@ -81,7 +81,7 @@ async function entfernenLesen(o) {
 // ---- les portes ---------------------------------------------------------------
 const zahl = (v) => (v === "" || v == null ? "" : Number(v)), gleich = (a, b) => JSON.stringify(a ?? "") === JSON.stringify(b ?? "");
 /** La fiche fraîche, un seul changement, la porte de l'écran (`stammdatenSchreiben`) ; `aendern` rend la nouvelle fiche ou un refus. */
-async function stammAendern(profil, darf, aendern) {
+export async function stammAendern(profil, darf, aendern) {
   const [{ sSet, sSeriell }, { normSd }, { nachSchreibenNeuLesen }] = await Promise.all([import("../../../lib/storage.js"), import("../../../lib/lohn.js"), import("../../../lib/leseFehler.js")]);
   const r = await sSeriell("app:stammdaten", async () => {
     const { wert: s } = await selbstLesen(() => stand("app:stammdaten")); if (!s || !Array.isArray(s.mitarbeiter)) return nein("nicht_gelesen", PANNE); const frisch = normSd(await stammdatenLesen()); if (!darf(frisch.schreibrechte || null)) return nein("recht", "Das gehört nicht zu deinem Bereich.");
@@ -96,6 +96,12 @@ async function feldSetzen({ maId, name, feld, vorher, neu, profil, grund }) {
   if (!r.ok) return r; let hinweis = null; await spur({ domaene: "stammdaten", aktion: "mitarbeiter_geaendert", ref: maId, vorher: wort(vorher), nachher: wort(neu), ...(grund ? { grund } : {}), details: { feld, name } });
   if (feld === "start") { try { const { distanzRepository } = await import("../../einsatzsteuerung/repository.js"); const n = await distanzRepository.adresseGeaendert({ alt: vorher, neu }, null); if (n) hinweis = `${n} Strecken verworfen, weil die Adresse neu ist`; } catch (e) { console.warn("[distanz] invalidierung", e); } }
   return { ok: true, hinweis };
+}
+/** Die DATEV-Personalnummer einer Person : dieselbe Prüfung, dasselbe Recht und dieselbe Spur wie die Spalte « DATEV-PNr. » der Stundenlöhne (Z4, 25.12.2026). */
+export async function datevPnrSetzen({ maId, name, vorher = "", neu, profil, grund = "" }) {
+  const { datevPnrSpeichern, datevPnrSperre } = await import("../../../lib/datevPersonalnr.js"), sperre = datevPnrSperre(profil); if (sperre) return nein("recht", sperre);
+  const r = await stammAendern(profil, lohnDarf(profil), (sd) => { const m = sd.mitarbeiter.find((x) => x && x.id === maId); if (!m) return nein("weg", "Diese Person ist nicht mehr da."); if (String(m.datevPersonalnr ?? "").trim() !== String(vorher ?? "").trim()) return GEAENDERT; const y = datevPnrSpeichern(sd, maId, neu); return y.ok ? { ...sd, mitarbeiter: sd.mitarbeiter.map((x) => (x === m ? { ...m, datevPersonalnr: y.wert || undefined } : x)) } : nein("ungueltig", y.hinweis); });
+  if (r.ok) await spur({ domaene: "lohn", aktion: "datev_personalnr_geaendert", ref: { mitarbeiter: name }, vorher: vorher || null, nachher: neu || null, ...(grund ? { grund } : {}), details: { mitarbeiter: name } }); return r;
 }
 async function vertragSetzen({ faelle, neu, ab, profil }) {
   const { vertragMonatZu } = await import("../../lohn/vertragAbFrage.js"), zu = await vertragMonatZu(ab.slice(0, 7)); if (zu) return nein("monat_zu", zu); let getan = [];

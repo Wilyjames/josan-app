@@ -1,5 +1,7 @@
 // ZWILLING NEU — les pièces communes, au style du nouveau Planspiel : cadre, section, carte d'une chose à faire, groupe, état, bouton, « nicht gelesen ».
 // `oeffnen(ziel, eintrag)` est donné par l'écran : ces pièces n'ouvrent, ne lisent et n'écrivent rien. L'écran ouvert commence en haut, puis vient la ligne de la carte (./zeigen.js).
+import Loesungen from "../../../components/loesen/Loesungen.jsx";
+import { loesenGruppe, loesenVon } from "./loesen1225.js";
 import { tt } from "../../../i18n.js";
 import { useEffect, useId, useRef, useState } from "react";
 import { InfoAntworten } from "../../gemeinsam/info/InfoZeile.jsx";
@@ -31,6 +33,7 @@ export const ZnKnopf = ({ haupt = false, children, onClick, ...p }) => <button t
 export function ZnGrosseKarte({ eintrag: e, tun, tunTeil = null }) {
   // le titre d'un cas du Planspiel dit déjà le lieu et le nombre : ils ne s'écrivent pas deux fois
   const [mehr, setMehr] = useState(false), id = useId();   // « Mehr dazu » : wen, seit wann, warum, wer dran ist, woher
+  const loesen = loesenVon([e]);
   const nur = e.nurBekannt ? mehrBekannt(e) : mehrDa(e);   // que du connu ; rien de plus, pas de bouton
   const ort = [e.wer, e.wo === e.wer ? null : ortVon(e), e.wann].filter(Boolean).join(" · ");
   return (
@@ -45,7 +48,7 @@ export function ZnGrosseKarte({ eintrag: e, tun, tunTeil = null }) {
         {!nur.length ? null : <button type="button" className="zn-mehrdazu" aria-expanded={mehr} aria-controls={mehr ? id : undefined} aria-label={`${tt(mehr ? "Weniger zeigen" : "Mehr dazu")}: ${tt(e.was)}`} onClick={() => setMehr((x) => !x)}>{tt(mehr ? "Weniger zeigen" : "Mehr dazu")}</button>}
       </div>
       {e.teile ? <ul className="zn-teile" aria-label={tt("Wen es trifft")}>{e.teile.map((x) => <li key={x.id}><span><strong>{x.dokument}</strong>{x.person ? <small>{x.person}</small> : null}</span>{tunTeil ? <ZnKnopf aria-label={[tt(x.geste), x.dokument, x.person].filter(Boolean).join(": ")} onClick={() => tunTeil(x)}>{kurzGeste(tt(x.geste))}</ZnKnopf> : null}</li>)}</ul> : null}
-      {e.entscheidet ? <ZnEntscheidet wer={e.entscheidet} /> : <ZnKnopf haupt onClick={tun}>{tt(e.geste)}</ZnKnopf>}
+      {e.entscheidet ? <ZnEntscheidet wer={e.entscheidet} /> : loesen && loesen.eigen ? <Loesungen ursache={loesen.ursache} dinge={loesen.dinge} neben={<ZnKnopf onClick={tun}>{tt(e.geste)}</ZnKnopf>} sonst={<ZnKnopf haupt onClick={tun}>{tt(e.geste)}</ZnKnopf>} /> : <><ZnKnopf haupt onClick={tun}>{tt(e.geste)}</ZnKnopf>{loesen ? <Loesungen klein kleid="zn-knopf" ursache={loesen.ursache} dinge={loesen.dinge} /> : null}</>}
       {e.tun ? null : <JosanTat e={e} klasse="zn-knopf" />}{/* `tun` : le bouton d'au-dessus est déjà un ordre à Josan (assistent/HeuteListe.jsx), pas deux fois */}
       {e.auch && tunTeil ? e.auch.map((x) => <ZnKnopf key={x.geste} onClick={() => tunTeil(x)}>{tt(x.geste)}</ZnKnopf>) : null}
       {mehr && nur.length ? <InfoAntworten id={id} nur={nur} punkt={punktVon(e)} ohne={["folge"]} /> : null}
@@ -67,14 +70,15 @@ export function ZnBlatt({ eintrag: e, tun, tunTeil = null, onZu }) {
 }
 
 /** Une chose à faire, en UNE ligne (Chef, 23.12., 19:40 : rien n'encombre la page) : le titre court, dessous le jour (toujours entier) et le lieu ; trait rouge = urgent ; un bouton court.
- *  Toucher la ligne ouvre la feuille avec la grande carte. `erste` : son bouton est le bouton principal de l'écran. */
-export function ZnEintrag({ eintrag: e, erste = false, oeffnen }) {
+ *  Toucher la ligne ouvre la feuille avec la grande carte. `erste` : son bouton est le bouton principal de l'écran. `wieGestern` : la ligne garde son bouton et sa taille (Start) ; les solutions sont dans la feuille. */
+export function ZnEintrag({ eintrag: e, erste = false, oeffnen, wieGestern = false }) {
+  const loesen = wieGestern ? null : loesenVon([e]);
   const [auf, setAuf] = useState(false), tunTeil = (x) => (x.tun ? x.tun() : hin(oeffnen, x, sucheVon(x))), tun = () => tunTeil(e), tag = tt(kurzTag(e)), wo = [e.wer, e.wo !== e.wer && e.wo && !kurzTitel(e).includes(e.wo) ? e.wo : ""].filter(Boolean).join(" · "), titel = tt(kurzTitel(e));
   return (
     <li className="zn-zeile" data-ton={tonVon(e)} data-eintrag={e.id}>
       <i className="zn-symbol" aria-hidden="true"><LinienIcon name={bildVon(e)} size={18} /></i>
       <button type="button" className="zn-zeile-text" aria-haspopup="dialog" onClick={() => setAuf(true)}><strong>{titel}</strong>{tag || wo ? <small>{tag ? <b>{tag}</b> : null}{wo ? <span>{tag ? "· " : ""}{wo}</span> : null}</small> : null}</button>
-      {e.entscheidet ? <ZnEntscheidet wer={e.entscheidet} /> : <ZnKnopf haupt={erste} aria-label={[`${tt(e.geste)}: ${titel}`, tag, wo].filter(Boolean).join(" · ")} onClick={tun}>{kurzGeste(tt(e.geste))}</ZnKnopf>}
+      {e.entscheidet ? <ZnEntscheidet wer={e.entscheidet} /> : loesen && loesen.eigen ? <Loesungen klein kleid="zn-knopf" ursache={loesen.ursache} dinge={loesen.dinge} /> : <ZnKnopf haupt={erste} aria-label={[`${tt(e.geste)}: ${titel}`, tag, wo].filter(Boolean).join(" · ")} onClick={tun}>{kurzGeste(tt(e.geste))}</ZnKnopf>}
       {auf ? <ZnBlatt eintrag={e} tun={tun} tunTeil={tunTeil} onZu={() => setAuf(false)} /> : null}
     </li>
   );
@@ -89,11 +93,13 @@ export function ZnListe({ eintraege, oeffnen, vorn = 5, gesamt = null, onAlle = 
   </>;
 }
 /** Un sujet. Son écran fermé à ce profil, il n'y a pas de liste à ouvrir : « Fall öffnen » ne montrait que le dernier cas. Plusieurs cas : ils se déplient ici, chacun avec sa ligne. */
-export function ZnGruppe({ gruppe: g, oeffnen, eintraege = [] }) {
+export function ZnGruppe({ gruppe: g, oeffnen, eintraege = [], wieGestern = false }) {
+  const loesen = wieGestern || g.entscheidet ? null : loesenGruppe(g, eintraege);
   const [auf, setAuf] = useState(false), id = useId(), ids = new Set(g.ids || []), faelle = g.ziel && g.ziel.view === "lage" ? eintraege.filter((e) => (e.ids || []).some((x) => ids.has(x))) : [], liste = faelle.length > 1;
   return (
     <li className="zn-gruppe" data-thema={g.regel}><b>{g.anzahl ?? "–"}</b><span>{tt(g.thema)}<small>{tt(g.einheit)}{g.staende ? `: ${tt(g.staende)}` : ""}</small></span>
       {liste ? <ZnKnopf aria-expanded={auf} aria-controls={auf ? id : undefined} onClick={() => setAuf((x) => !x)}>{tt(auf ? "Weniger zeigen" : "Alle zeigen")}</ZnKnopf> : g.entscheidet ? <ZnEntscheidet wer={g.entscheidet} /> : <ZnKnopf onClick={() => hin(oeffnen, g, [])}>{tt(g.geste)}</ZnKnopf>}
+      {loesen && loesen.eigen ? <Loesungen klein ganz kleid="zn-knopf" ursache={loesen.ursache} dinge={loesen.dinge} /> : null}
       {liste && auf ? <ul className="zn-faelle" id={id}>{faelle.map((e) => <li key={e.id}><button type="button" data-eintrag={e.id} onClick={() => hin(oeffnen, e, sucheVon(e))}><span><b>{e.wo || e.person || tt(e.was)}</b><small>{[e.wo && e.person !== e.wo ? e.person : null, e.wann, e.bis ? `${tt(e.vorbei ? "seit" : "bis")} ${e.bis}` : null, tt(e.geste)].filter(Boolean).join(" · ")}</small></span><i aria-hidden="true">›</i></button></li>)}</ul> : null}
     </li>
   );

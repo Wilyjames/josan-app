@@ -65,10 +65,10 @@ export async function eiltLesen(schon, { jetzt = Date.now(), teile = teileEcht }
   const T = await teile(); await T.laden(); const g = T.gesteVon(ERSATZ_GESTE_ID); if (!g || !g.ausfuehren) return [];
   const r = T.stufeFuer({ ablauf: g.ablauf, schritt: g.schritt }, T.quellen()); if (Math.min(Number(r && r.wirksam) || 0, T.gesteDeckel(g)) < 4) return [];
   const o = await T.offene(), { namenAus } = await import("../einsatzsteuerung/besterPlan/sicht.js"), name = namenAus(schon.stand);
-  return E.eiltAus(schon, { jetzt, offen: L(o).map((a) => a && a.schluessel) }).map((x) => ({ ...x, wer: name(x.panne.id) || "Eine Person", satz: eiltSatz(x.eilt, jetzt), ersatz: ersatzZeilen(x.eilt, schon.stand && schon.stand.weeks, name), ersatzName: einName(x.eilt, name) }));
+  return E.eiltAus(schon, { jetzt, offen: L(o).map((a) => a && a.schluessel) }).map((x) => ({ ...x, wer: name(x.panne.id) || "Eine Person", satz: eiltSatz(x.eilt, jetzt), ersatz: ersatzZeilen(x.eilt, schon.stand && schon.stand.weeks, name), ersatzName: einName(x.eilt, name), andere: L(x.andere).map((o) => ({ eilt: o.eilt, ersatzName: einName(o.eilt, name), ersatz: ersatzZeilen(o.eilt, schon.stand && schon.stand.weeks, name) })).filter((o) => o.ersatzName) }));
 }
 /** Le remplaçant, s'il n'y en a qu'un : le bouton le nomme. */
-const einName = (eilt, name) => { const n = [...new Set(L(eilt).map((x) => txt(name(x.ctx.ersatzMaId))))]; return n.length === 1 ? n[0] : ""; };
+export const einName = (eilt, name) => { const n = [...new Set(L(eilt).map((x) => txt(name(x.ctx.ersatzMaId))))]; return n.length === 1 ? n[0] : ""; };
 /** Qui vient à la place, où et quand : « Hanno Scheinbar springt ein · Musterstadt Gbf, 07–15 Uhr » ; à plusieurs jours, le jour est dit aussi. Personne inconnue : pas de ligne. */
 export function ersatzZeilen(eilt, weeks, name) {
   const l = L(eilt), tage = new Set(l.map((x) => `${x.ctx.weekTag}|${x.ctx.tag}`)).size;

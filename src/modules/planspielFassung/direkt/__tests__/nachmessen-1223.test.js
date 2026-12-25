@@ -14,7 +14,6 @@ const woche = (d) => ({ tag: '21.12-27.12.26', monday: '2026-12-21', blocks: [{ 
 const n = (x) => Object.fromEntries(Object.entries(x).map(([k, v]) => [k, v.length]))
 
 describe('nachmessen', () => {
-  beforeAll(() => { vi.useFakeTimers({ now: jetzt, toFake: ['Date'] }) }); afterAll(() => { vi.useRealTimers() })   // die Fahrgemeinschaft misst am heutigen Tag, nicht an `jetzt` : ohne feste Uhr rot ab dem 25.12.
   it('eine fällige Einweisung ist ein Fall mit Baustelle und Tag; eine erledigte ist eine echte Null', async () => {
     const a = await messen({ week: woche(tag(true)), jetzt }); expect(n(a)).toEqual({ einweisung_fehlt: 1 }); expect(a.einweisung_fehlt[0]).toMatchObject({ regel: 'einweisung_fehlt', baustelle: 'Testbau Nord', tag: '2026-12-24' })
     expect(n(await messen({ week: woche(tag(false)), jetzt }))).toEqual({ einweisung_fehlt: 0 })

@@ -954,7 +954,7 @@ describe("UNIT · ce que le bloc P2 n écrit pas, et les trois plafonds", () => 
     // 03.11.2026 · DE 180 A 178 : les deux degrades des boutons ronds de la barre du haut (clair, sombre) sont partis.
     // 08.11.2026 · DE 178 (180 mesurés sur la coque) A 175 (HEX-DIGUE) : le dégradé doré du bouton, écrit huit fois,
     // devient --hd-verlauf-prim, déclaré une fois ; .btn-prim et .btn-ics gardent leur littéral.
-    expect((nu.match(/(linear|radial|conic)-gradient/g) || []).length, "dégradés").toBe(175);
+    expect((nu.match(/(linear|radial|conic)-gradient/g) || []).length, "dégradés").toBe(174);
   });
 
   it("le bloc ne porte aucun accent grave — styles.js est un gabarit", () => {

@@ -20,6 +20,7 @@ beforeAll(async () => {
   tabellen = (await q("select relname::text n from pg_class where relnamespace = 'public'::regnamespace and relkind in ('r', 'p') and relname not like 'zz%' order by 1")).map((x) => x.n);
   // toutes les clés du magasin, des clés absentes, une vide, une en double et une nulle
   schluessel = [...(await q("select key from public.app_state order by key")).map((x) => x.key), "state:gibt-es-nicht", "state:finanzen", "state:lohnsaetze", "state:lohnkosten", "state:personalakte", "plan", "", "app:ui", "app:ui", null];
+  await db.exec(lies("supabase/rollback/20261224016500_ablauf_faecher_1225_inverse.sql")); await db.exec(lies("supabase/rollback/20261224016400_einmal_rechnen_1225_inverse.sql"));   // de même
   await db.exec(lies("supabase/rollback/20261224013400_lese_sicht_teil_1224_inverse.sql"));   // posée plus tard, elle a son propre essai
 }, 900000);
 afterAll(async () => { await db?.close(); });

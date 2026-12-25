@@ -1,0 +1,12 @@
+/* « Ein Ziel, drei Pläne » au-dessus de la ville (ZWILLING-SMART-4, 25.12.2026) : une feuille, l'en-tête reste, le contenu défile. */
+.zps-dialog { width: min(72rem, calc(100vw - 2rem)); max-width: none; max-height: calc(100dvh - 2rem); margin: auto; padding: 0; border: 0; border-radius: 16px; background: var(--grund, #141922); color: var(--tinte, #e4eaf2); color-scheme: dark; overflow: hidden; }
+.zps-dialog[open] { display: flex; flex-direction: column; }
+.zps-dialog::backdrop { background: rgb(4 12 20 / .72); }
+.zps-kopf { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.5rem; flex: none; }
+.zps-kopf p { margin: 0; font-size: 15px; line-height: 20px; font-weight: 600; }
+.zps-inhalt { flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 0 1.5rem 1.5rem; }
+@media (max-width: 620px) {
+  .zps-dialog { width: 100vw; max-height: 100dvh; height: 100dvh; border-radius: 0; margin: 0; }
+  .zps-kopf { padding: calc(.75rem + env(safe-area-inset-top, 0px)) 1rem .75rem; }
+  .zps-inhalt { padding: 0 1rem calc(1rem + env(safe-area-inset-bottom, 0px)); }
+}

@@ -1,0 +1,12 @@
+// ZIEL → PLAN DANS LA VILLE · L'OREILLE (ZWILLING-SMART-4, 25.12.2026, clé zwilling:drei_plaene_stadt_1225).
+import { vonDerSeite } from "../../planspielFassung/geste/vertrag.js";
+import { darfPlanspiel } from "../../planspielFassung/rechte/planspielRechte.js";
+import { ART, KANAL, MARKE, dreiStadtAn } from "./schalter.js";
+
+/** L'oreille : pose la marque (sans elle la page n'a pas de bouton), n'écoute que la page de la ville. Rend la fonction qui arrête. */
+export function dreiPlaeneAnschliessen(auf, { fenster = window, darf = () => darfPlanspiel("lesen"), an = dreiStadtAn } = {}) {
+  let sp = null; try { sp = fenster.sessionStorage; } catch { /* sans mémoire : pas de bouton */ }
+  const hoeren = (e) => { const d = e.data; if (d && d.kanal === KANAL && d.art === ART && vonDerSeite(e, fenster) && an() && darf() === true) auf(); };
+  fenster.addEventListener("message", hoeren); try { if (sp) { if (an() && darf() === true) sp.setItem(MARKE, "1"); else sp.removeItem(MARKE); } } catch { /* rien */ }
+  return () => { fenster.removeEventListener("message", hoeren); try { if (sp) sp.removeItem(MARKE); } catch { /* rien */ } };
+}

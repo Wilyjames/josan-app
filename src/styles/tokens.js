@@ -82,3 +82,5 @@ export const SEITE_SKALA = {
   "--side-w-eng": 236,  // la meme sous 1020 px, ou l'ecran est compte
   "--side-w-max": 320,  // le plafond du tiroir, sous 86vw
 };
+/** Der Verlauf der Seitenleiste, aus dem Bild des Inhabers gemessen (24.12.2026), in beiden Themen derselbe. */
+export const SEITE_VERLAUF="linear-gradient(180deg,#787C85 0%,#162035 34%,#1C2842 70%,#2D374E 100%)";

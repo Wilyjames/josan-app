@@ -15,8 +15,9 @@
 //   · sous /assets/, une réponse HTML (le repli SPA) devient un 404 propre,
 //     en text/plain, jamais gardé en cache.
 //  Clé sur « aus » : le repli HTML passe tel quel, comme avant.
-//  Ce Worker ne tourne QUE pour /assets/* (run_worker_first) : les pages, le
-//  repli SPA des routes de l'app et tout le reste ne passent pas par lui.
+//  Depuis le 25.12.2026 ce Worker ne tourne QUE pour un fichier absent (plus de
+//  run_worker_first : 100 000 appels par jour, puis 429). Les fichiers, les
+//  différences de /delta/ (START-DIFFERENZ) et les pages ne passent pas par lui.
 // ============================================================
 
 export const SCHALTER = "ASSETS_OHNE_LUECKE";
@@ -106,35 +107,8 @@ export async function brotliAntwort(request, env, brUrl) {
   return new Response(br.status === 304 || request.method === "HEAD" ? null : br.body, { status: br.status, headers: k, encodeBody: "manual" });
 }
 
-// ------------------------------------------------------------
-//  START-DIFFERENZ (24.12.2026) — SEULEMENT LA DIFFÉRENCE (docs/schalter/start-differenz-1224.md).
-//  Le Service Worker demande un gros fichier avec « ?von=<empreintes qu'il a déjà> ». Si la publication a préparé
-//  `<fichier>.von-<empreinte>.br`, il part à la place du fichier, avec l'en-tête `x-josan-delta: <empreinte>`.
-//  Sinon (trop ancien, clé `ASSETS_DELTA_1224` autre que « an », pas de br) : le fichier entier, dans cette réponse.
-// ------------------------------------------------------------
-export const DELTA_SCHALTER = "ASSETS_DELTA_1224";
-/** Pur : les empreintes annoncées par la demande (3 au plus), ou []. */
-export function deltaVon(request, an) {
-  if (!an || String(request.method || "GET").toUpperCase() !== "GET" || request.headers.get("range") || !nimmtBr(request.headers.get("accept-encoding"))) return [];
-  let u; try { u = new URL(request.url); } catch { return []; }
-  const von = u.searchParams.get("von") || "";
-  return /\.(js|css)$/i.test(u.pathname) && /^[A-Za-z0-9_-]{8}(\.[A-Za-z0-9_-]{8}){0,2}$/.test(von) ? von.split(".") : [];
-}
-export async function deltaAntwort(request, env, marken) {
-  for (const m of marken) {
-    const u = new URL(request.url); u.pathname += ".von-" + m + ".br"; u.search = "";
-    let d; try { d = await env.ASSETS.fetch(new Request(u.href)); } catch { return null; }
-    if (!d || d.status !== 200 || /text\/html/i.test(d.headers.get("content-type") || "")) continue;
-    return new Response(d.body, { status: 200, encodeBody: "manual", headers: { "content-type": brotliTyp(new URL(request.url).pathname), "content-encoding": "br", "x-josan-delta": m,
-      "cache-control": "no-store", "x-content-type-options": "nosniff" } });   // no-store : ce n'est pas le fichier ; le worker garde le fichier refait
-  }
-  return null;
-}
-
 export default {
   async fetch(request, env) {
-    const marken = deltaVon(request, !!env && env[DELTA_SCHALTER] === "an");
-    if (marken.length) { const r = await deltaAntwort(request, env, marken); if (r) return r; }
     const brUrl = brotliWahl(request, !!env && env[BROTLI_SCHALTER] === "an");
     if (brUrl) { const r = await brotliAntwort(request, env, brUrl); if (r) return r; }
     const res = await env.ASSETS.fetch(request);

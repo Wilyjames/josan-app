@@ -311,9 +311,11 @@ export const AKTION_LABEL = {
   datei_status_entfernt: "Dateistatus entfernt", // 03.09 (19 h), K-1727 : cascade du statut de suivi
   baustellen_adresse_verschoben: "Baustellen-Adresse verschoben",
   baustellen_adresse_kopiert: "Baustellen-Adresse übernommen", // 30.10.2026 W1-h 06-H1 : l ancien nom vit encore ailleurs, l adresse est copiée
+  baustellen_adresse_geaendert: "Baustellen-Adresse geändert", // 25.12.2026 JUMEAU-3 : eingetragen aus dem Digitalen Zwilling (loesen/u-stamm-tueren.js)
   beleg_ergaenzt: "Beleg ergänzt",
   belegt: "Belegt",
   belegung_geaendert: "Belegung geändert",
+  mitgeteilt: "Mitgeteilt",
   belegverlust: "Beleg verloren gemeldet",
   belegverlust_gemeldet: "Belegverlust vom Mitarbeiter gemeldet", // 13.11.2026 · T04, maNachtraeglich.belegVerlustMelden
   // 30.09.2026 · §E1 (update 9 du concept, Wortlaut 219) — LES SIX CODES DU
@@ -331,6 +333,7 @@ export const AKTION_LABEL = {
   bericht_geloescht: "Bericht gelöscht",
   bestaetigt: "Bestätigt",
   bestaetigung_erinnert: "An die Bestätigung erinnert",
+  bestaetigung_erinnert_zurueck: "Erinnerung an die Bestätigung zurückgezogen",
   bestaetigung_zurueckgenommen: "Bestätigung zurückgenommen",
   bestaetigungen_verschoben: "Bestätigungen verschoben", bestaetigungen_umbenannt: "Bestätigungen auf den neuen Namen umgehängt", zeitbefunde_umbenannt: "Zeitbefunde auf den neuen Namen umgehängt", lohn_sonderfaelle_umbenannt: "Lohn-Sonderfälle auf den neuen Namen umgehängt", lohn_freigaben_umbenannt: "Lohnfreigaben auf den neuen Namen umgehängt", // 03.09 (R08, Kasten dupliziert) ; bestaetigungen_umbenannt : 27.10.2026 (Smoke R3, Umbenennung in den Stammdaten) ; R3.3 (27.10.2026) : zeitbefunde/lohn_sonderfaelle/lohn_freigaben (client et mitarbeiter_umbenennen)
   bewegung_geloescht: "Bewegung gelöscht",
@@ -439,6 +442,7 @@ export const AKTION_LABEL = {
   // 27.10.2026 R3.3 : zweite gleiche MA-Meldung ergaenzt den offenen Fall (Inhaber-Entscheid).
   nichtkonformitaet_ergaenzt: "Nichtkonformität ergänzt",
   nichtkonformitaet_korrektur_gemeldet: "Korrektur gemeldet",
+  nichtkonformitaet_massnahme_frist: "Frist der Maßnahme geändert",
   nichtkonformitaet_massnahme_ergebnis: "Ergebnis der Maßnahme eingetragen",
   nichtkonformitaet_wirksam: "Wirksamkeit geprüft und bestätigt",
   nichtkonformitaet_nicht_wirksam: "Wirksamkeit geprüft: nicht wirksam",
@@ -824,6 +828,7 @@ export const AKTION_LABEL = {
   regeln_geaendert: "Regeln geändert",
   rollen_geaendert: "Rollen geändert",
   rueckgabe_abgelehnt: "Rückgabe abgelehnt",
+  rueckgabe_ablehnung_zurueck: "Ablehnung der Rückgabe zurückgenommen",
   rueckgabe_freigegeben: "Rückgabe freigegeben",
   rueckzahlung_angefordert: "Rückzahlung angefordert",
   rueckzahlung_erledigt: "Rückzahlung erledigt", rueckzahlung_ausnahme_gewaehrt: "Rückzahlung: Ausnahme genehmigt", rueckzahlung_ausnahme_zurueckgenommen: "Rückzahlung: Ausnahme zurückgenommen",   // 15.11.2026 · k1676 ② — KS-04 : la TROISIEME sortie de la creance carburant, émetteur kraftstoff/repository.js:3806 (rueckzahlungAusnahmeGewaehren), interrupteur kraftstoff:rueckzahlung_ausnahme (AUS). Wortlaut REPRIS, rien d'inventé : "Rückzahlung" de ses deux soeurs juste au-dessus (angefordert, erledigt) et "Ausnahme genehmigt" de la cloche que la porte elle-même envoie ("Tank-Rückzahlung: Ausnahme genehmigt", repository.js:3802 ; "Der Kraftstoff-Manager hat eine Ausnahme genehmigt.", l.3805). Le "Tank-" de la cloche n'est pas repris ici parce que la ligne du Verlauf nomme déjà son domaine à côté (VerlaufView.jsx:547). REMPLACER JAMAIS INSERER (l.1368)
@@ -897,7 +902,7 @@ export const AKTION_LABEL = {
   tankbeleg_zuordnung_freigegeben: "Zuordnung des Tankbelegs freigegeben",
   tankbeleg_zuordnung_verworfen: "Zuordnung des Tankbelegs verworfen",
   tankbeleg_abgelehnt: "Tankbeleg abgelehnt", tankbeleg_teilannahme: "Tankbeleg teilweise angenommen", tankbeleg_teil_eingereicht: "Teilbeleg eingereicht", tankbeleg_teil_geprueft: "Teilbeleg geprüft", tankbeleg_teil_abgelehnt: "Teilbeleg abgelehnt",   // M9 (01.12) : kraftstoff/repository.js belegAblehnen / belegTeilAnnehmen (hier : repli brut, k1676 ②)
-  tausch_umgesetzt: "Tausch umgesetzt",
+  tausch_umgesetzt: "Tausch umgesetzt", tausch_zurueckgenommen: "Tausch zurückgenommen",
   transfer: "Material umgelagert",
   urlaub_jahreswechsel: "Urlaub — Jahreswechsel gebucht",
   // 16.10.2026 · BUGS-947 / L12 (défaut 9 de L16, routé) — LE CODE QUI DIT
@@ -1375,7 +1380,7 @@ export const AKTION_LABEL = {
   // « tag_duplizieren_zurueck » : la trace nommait un autre acte.
   aenderung_uebertragen: "Änderung übertragen",
   aenderung_uebertragen_zurueck: "Übertragung zurückgenommen",
-  schichten_angelegt: "Schichten der Baustelle angelegt",
+  schichten_angelegt: "Schichten der Baustelle angelegt", posten_besetzt: "Offene Posten besetzt", posten_wieder_frei: "Besetzte Posten wieder freigegeben",
   sollbesetzung_gesetzt: "Sollbesetzung festgelegt",
   sollbesetzung_entfernt_zurueck: "Entfernen der Sollbesetzung rückgängig gemacht",   // T29 (12.11)
   woche_archiviert: "Woche archiviert",   // kraftstoff/repository.js

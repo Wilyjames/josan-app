@@ -36,21 +36,27 @@ export { euro } from "../../../format.js";
 export const stunden = (min) => `${zahl(min / 60, Number.isInteger(min / 60) ? 0 : 1)} h`;
 export const satz = antwort;
 /** Une personne dite deux fois se compte une fois. */
+/** Wer an der Spitze einer sortierten Liste steht, auch zu mehreren : bei Gleichstand nur einen zu nennen wäre falsch (Z0, 25.12.). */
+export const spitze = (l, wert, name) => { const v = l.filter((e) => wert(e) === wert(l[0])).map(name); return { n: v.length, wort: v.length > 3 ? `${v.length} zugleich (${v.slice(0, 3).join(", ")} und ${v.length - 3} weitere)` : v.length > 1 ? `${v.slice(0, -1).join(", ")} und ${v[v.length - 1]}` : v[0] || "" }; };
 export const einmal = (l) => [...new Set(l.map(txt).filter(Boolean))];
 export const zaehlen = (l, von) => { const m = new Map(); for (const x of l) { const k = von(x); if (k) m.set(k, (m.get(k) || 0) + 1); } return [...m].sort((a, b) => b[1] - a[1] || String(a[0]).localeCompare(String(b[0]))); };
 
 /** La période de la question : le jour dit, sinon la semaine ou le mois dit, sinon `sonst` (« tag », « woche », « monat »). */
 export function zeitraum(f, sonst = "woche") {
-  const z = f.zeit, art = z.genannt || sonst; if (art === "spanne") return { art, ...z.spanne };
+  const z = f.zeit, art = z.genannt || sonst; if (!z.genannt && z.jahrSpanne) return { art: "jahr", ...z.jahrSpanne }; if (art === "spanne") return { art, ...z.spanne };
   if (art === "tag") { const t = z.tag || z.heute; return { art, von: t, bis: t, wort: tagWort(t) }; }
   if (art === "monat") { const [j, m] = z.monat.split("-").map(Number), n = new Date(j, m, 0, 12).getDate(); return { art, von: `${z.monat}-01`, bis: `${z.monat}-${n}`, wort: monatWort(z.monat) }; }
   return { art: "woche", von: z.woche.montag, bis: z.woche.sonntag, wort: wocheWort(z.woche) };
 }
-export const inZeit = (iso, z) => { const t = txt(iso).slice(0, 10); return !!t && t >= z.von && t <= z.bis; };
+/** Eine Frage nach EINEM Tag : der genannte, bei einer Spanne ihr erster Tag (heute, wenn sie schon läuft) ; null = kein Tag genannt. */
+export const einTag = (x) => { const z = x.f.zeit; return z.genannt === "tag" ? z.tag : z.genannt === "spanne" ? (z.spanne.von <= x.heute && z.spanne.bis >= x.heute ? x.heute : z.spanne.von) : null; };
+export const inZeit = (iso, z) => { const t = txt(iso).slice(0, 10); return !!t && t >= z.von && t <= z.bis && (!z.nur || z.nur.includes(t)); };
 /** Deux intervalles se touchent (dates AAAA-MM-JJ). */
 export const beruehrt = (von, bis, z) => { const a = txt(von).slice(0, 10), b = txt(bis || von).slice(0, 10); return !!a && a <= z.bis && b >= z.von; };
 
 /** Les semaines du plan touchées par la période, et celles qui manquent au chargement. */
+/** Der Montag einer Woche als Tag : in der App ist er ein Datum, kein Text (« Mindestens 58 Schichten, 1 Woche fehlt » bei ganzer Woche, 24.12.). */
+export const montagVon = (w) => isoDay(dayDate(w.monday, 0));
 export function wochenIn(x, z) {
   return x.weeks.filter((w) => w && w.monday && isoDay(dayDate(w.monday, 0)) <= z.bis && isoDay(dayDate(w.monday, 6)) >= z.von);
 }
@@ -126,8 +132,8 @@ export function sehenKann(profile, eigenes = null, id = "") {
  *  « Alle geplanten Posten sind besetzt » et « 100 Prozent besetzt » à côté de Schichten vides. Une telle Schicht compte un poste.
  */
 export const offenePostenMit = (w) => [...(offenePostenPlan(w) || []), ...schichtenOhneFunktion(w).map((p) => ({ block: p.bi, baustelle: p.baustelle, iso: p.datum, tag: p.d, uhrzeit: p.uhrzeit, funktionen: [], offen: [{ code: "", anzahl: 1 }], ohneFunktion: true }))];
-/** « Der Zwilling löst » (lib/zwilling/loesen/vertrag.js, DING) : la chose du moteur derrière une ligne, jamais montrée. Sans identifiant : rien, la ligne n'a pas de geste du registre. */
-export const ding = (id, name = "", wer = null) => (id ? { ding: { id, ...(name ? { name } : {}), ...(wer && wer.id ? { leute: [txt(wer.id)] } : {}), ...(wer && wer.name ? { namen: [txt(wer.name)] } : {}) } } : {});
+/** « Der Zwilling löst » (lib/zwilling/loesen/vertrag.js, DING) : la chose du moteur derrière une ligne, jamais montrée. Sans identifiant : rien, la ligne n'a pas de geste du registre. `grund` : pourquoi la ligne est là, le registre n'offre alors que ce qui y répond. */
+export const ding = (id, name = "", wer = null, grund = "") => (id ? { ding: { id, ...(name ? { name } : {}), ...(wer && wer.id ? { leute: [txt(wer.id)] } : {}), ...(wer && wer.name ? { namen: [txt(wer.name)] } : {}), ...(grund ? { grund } : {}) } } : {});
 /** Un jour d'une case du Wochenplan : « schicht:<Montag>:<Kasten>-<Tag> » (ou « ln: »). */
 export const tagDing = (art, iso, bi) => { if (!/^\d{4}-\d\d-\d\d$/.test(iso || "") || !Number.isInteger(bi)) return ""; const d = (new Date(`${iso}T12:00:00Z`).getUTCDay() + 6) % 7; return `${art}:${plusTage(iso, -d)}:${bi}-${d}`; };
 /** « 2 × Sicherungsposten ohne Person » ou « niemand eingeteilt, Funktion fehlt ». */

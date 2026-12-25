@@ -24,7 +24,12 @@ describe("la bande d'un écran", () => {
     expect(hier.length).toBeGreaterThan(0);
     expect(b.saetze.map((x) => x.id)).toEqual(hier.slice(0, 3).map((e) => e.id));
     expect(b.saetze.length + b.weitere).toBe(hier.length);
-    expect(b.anderswo).toBe(liste.eintraege.length - hier.length);
+    const nr = (e) => [e.id, ...(e.ids || [])].map((i) => String(i).toLowerCase()), da = new Set(hier.flatMap(nr));
+    expect(b.anderswo).toBe(liste.zeilen.filter((z) => !z.some((i) => da.has(i))).length);
+  });
+  it("« auf anderen Schirmen » compte les lignes de la Lage, pas les cas qu'elles réunissent (MAQUETTE, 24.12.)", () => {
+    const e = (id, view) => ({ id, ids: [id], was: id, ziel: { view } }), l = { gelesen: true, eintraege: [e("h1", "plan"), e("a1", "ln"), e("a2", "ln"), e("a3", "ln"), e("b1", "kosten")], zeilen: [["h1"], ["a1", "a2", "a3"], ["b1"]] };
+    expect(bandVon(l, "plan").anderswo).toBe(2); expect(bandVon({ ...l, zeilen: null }, "plan").anderswo).toBe(4);
   });
   it("rien ici : la chose la plus urgente d'ailleurs est nommée, avec son bouton ; le bouton J porte le même nombre que la Lage", () => {
     const b = bandVon(liste, "kosten"), html = renderToStaticMarkup(<JosanBand beifahrer={b} kompakt onGehZu={() => {}} />);

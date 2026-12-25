@@ -6,7 +6,7 @@ import { offeneMeldungen } from "../../../../../modules/material/nichterhalten.j
 import { MEHR_MATERIAL } from "./mehrMaterial.js";
 import { materialRueckgabeQuelle } from "../../../../vorschau/material.js";
 import { gleicherName } from "../../../../format.js";
-import { satz, zahlWort, zeitraum, wochenIn, inZeit, istOrt, istPerson, datum, tagWort, tagVon, txt, liste, lebt, einmal, rueckfrage, nichtGelesen, aktive } from "../werkzeug.js";
+import { satz, zahlWort, zeitraum, wochenIn, inZeit, istOrt, istPerson, datum, tagWort, tagVon, txt, liste, lebt, einmal, rueckfrage, nichtGelesen, aktive, ding, spitze } from "../werkzeug.js";
 
 const MAT = { view: "material" }, VER = { view: "matverfolgung" };
 const gleich = (a, b) => !!txt(a) && txt(a).toLowerCase() === txt(b).toLowerCase();
@@ -14,6 +14,8 @@ const artName = (a) => txt(a.name || a.bezeichnung) || "Artikel ohne Namen";
 const inventar = (x) => x.q.material.inventar.filter(lebt);
 const ORT = (x) => (x.f.baustelle ? ` für ${x.f.baustelle}` : "");
 const stueck = (menge, einheit) => (Number(String(menge).replace(",", ".")) > 0 ? mengeMitEinheit(menge, einheit || "Stück") : "Menge offen");
+/** « <Artikel>|<Ort> » der Rückgabe → « draussen:<Artikel>:<Ort> », wie auf der Lage (components/loesen/dingVon.js). */
+const draussenDing = (r) => { const a = txt(r.id).split("|")[0]; return ding(a && `draussen:${a}:${r.baustelle || "Ohne Baustelle"}`, r.name); };
 const istArtikel = (x, name) => !x.f.artikel || gleich(name, x.f.artikel);
 /** Les lignes de matériel du plan, sans les jours où personne n'est sur place. */
 const planZeilen = (x, weeks) => materialVerlauf(weeks, x.q.material).filter((r) => r.dateIso && !keinMaterialAusgang(r.dayStatus));
@@ -36,7 +38,7 @@ export const MATERIAL = {
       if (!mit) return satz("Im Lager ist für keinen Artikel ein Mindestbestand eingetragen. Ob etwas knapp ist, lässt sich so nicht sagen.", [], { ziel: MAT });
       const je = new Map(inv.map((a) => [a.name, +a.mindest > 0 ? a.verfuegbar / a.mindest : 1])), anteil = (z) => je.get(z.wer) ?? 1;   // le plus vide d'abord
       const l = materialBefund({ inventar: inv, bewegungen: B, heute: x.heute }).zeilen.filter((z) => z.tag === "jetzt").sort((a, b) => anteil(a) - anteil(b)), wo = `Heute im ganzen Lager: ${l.length ? zahlWort(l.length, "Artikel liegt", "Artikel liegen") : "Kein Artikel liegt"} unter dem Mindestbestand`;
-      return satz(`${wo}.`, l.map((z) => ({ text: `${z.wer}: ${z.was}, ${z.grund}`, ziel: MAT })), { ziel: MAT, grenze: `Geprüft: ${zahlWort(mit, "Artikel", "Artikel")} mit eingetragenem Mindestbestand.` });
+      return satz(`${wo}.`, l.map((z) => ({ text: `${z.wer}: ${z.was}, ${z.grund}`, ziel: MAT, ...ding(txt(z.key) && `artikel:${txt(z.key)}`, z.wer) })), { ziel: MAT, grenze: `Geprüft: ${zahlWort(mit, "Artikel", "Artikel")} mit eingetragenem Mindestbestand.` });
     },
   },
   "mat-f1": {
@@ -59,7 +61,7 @@ export const MATERIAL = {
     leser(x) {
       const m = x.q.material, l = materialRueckgabeQuelle({ inventar: m.inventar, bewegungen: m.bewegungen, weeks: x.weeks, rueckgaben: m.rueckgaben, jetzt: x.jetzt }).filter((r) => (x.f.baustelle ? istOrt(x, r.baustelle) : true) && istArtikel(x, r.name));
       return satz(l.length ? `${zahlWort(l.length, "Rückgabe ist", "Rückgaben sind")}${ORT(x)} überfällig.` : `Keine Rückgabe ist${ORT(x)} überfällig.`,
-        l.map((r) => ({ text: `${r.name}${r.baustelle ? `, ${r.baustelle}` : ""}${r.frist ? `: fällig seit ${datum(r.frist)}` : ": überfällig"}`, ziel: VER })), { ziel: VER });
+        l.map((r) => ({ text: `${r.name}${r.baustelle ? `, ${r.baustelle}` : ""}${r.frist ? `: fällig seit ${datum(r.frist)}` : ": überfällig"}`, ziel: VER, ...draussenDing(r) })), { ziel: VER });
     },
   },
   "mat-f3": {
@@ -71,7 +73,7 @@ export const MATERIAL = {
       const im = (p) => plan.some((r) => gleich(r.baustelle, p.baustelle) && ((p.artikelId && r.artikelId === p.artikelId) || gleich(r.name, p.name) || liste(p.planNamen).some((n) => gleich(n, r.name))));
       const l = materialEngpass(x.q.material.inventar, x.q.material.bewegungen, x.weeks, { now: x.jetzt }).filter(im);
       return satz(l.length ? `${wo}: ${zahlWort(l.length, "Artikel fehlt", "Artikel fehlen")}.` : `${wo}: Das geplante Material ist da (${zahlWort(plan.length, "Position", "Positionen")}).`,
-        l.map((p) => ({ text: `${p.name}, ${p.baustelle}: ${!p.imBestand ? `gebraucht ${stueck(p.benoetigt, p.einheit)}, steht nicht im Bestand` : p.einheitKonflikt ? "die Einheit im Plan passt nicht zum Lager, bitte prüfen" : `es fehlen ${stueck(p.fehlt, p.einheit)} (gebraucht ${stueck(p.benoetigt, p.einheit)}, im Lager ${String(p.imLager).replace(".", ",")})`}`, ziel: MAT })), { ziel: MAT, ...(z && l.length ? { grenze: "Die Mengen gelten für den ganzen offenen Bedarf der Baustelle." } : {}) });
+        l.map((p) => ({ text: `${p.name}, ${p.baustelle}: ${!p.imBestand ? `gebraucht ${stueck(p.benoetigt, p.einheit)}, steht nicht im Bestand` : p.einheitKonflikt ? "die Einheit im Plan passt nicht zum Lager, bitte prüfen" : `es fehlen ${stueck(p.fehlt, p.einheit)} (gebraucht ${stueck(p.benoetigt, p.einheit)}, im Lager ${String(p.imLager).replace(".", ",")})`}`, ziel: MAT, ...(p.imBestand && !p.einheitKonflikt && txt(p.artikelId) && txt(p.baustelle) ? ding(`bedarf:${txt(p.baustelle)}|${txt(p.artikelId)}`, `${p.name} für ${txt(p.baustelle)}`) : {}) })), { ziel: MAT, ...(z && l.length ? { grenze: "Die Mengen gelten für den ganzen offenen Bedarf der Baustelle." } : {}) });
     },
   },
   "mat-f4": {
@@ -79,7 +81,7 @@ export const MATERIAL = {
     leser(x) {
       const wahl = (/^(ehemalige|meiste|pruefung)\b/.exec(x.f.text) || [])[1];
       if (wahl === "pruefung") { const r = liste(x.q.material.rueckgaben).filter((e) => e.status === "pruefung"), je = new Map(inventar(x).map((a) => [a.id, a])); return satz(r.length ? `${zahlWort(r.length, "Rückgabe wartet", "Rückgaben warten")} auf die Prüfung.` : "Keine Rückgabe wartet auf die Prüfung.", r.map((e) => ({ text: `${txt(e.name || e.maName || e.von) || "Ohne Namen"}: ${stueck(e.menge, je.has(e.artikelId) ? je.get(e.artikelId).einheit : "")} ${je.has(e.artikelId) ? artName(je.get(e.artikelId)) : txt(e.artikelName) || "Artikel"}${txt(e.baustelle) ? `, ${txt(e.baustelle)}` : ""}`, ziel: VER })), { ziel: VER }); }
-      if (wahl === "meiste") { const je = new Map(); for (const h of halter(x, inventar(x))) if (h.name) je.set(h.name, [...(je.get(h.name) || []), h]); const l = [...je].map(([name, k]) => ({ name, k, n: k.reduce((s, h) => s + (+h.menge || 0), 0) })).sort((a, b) => b.n - a.n); return satz(l.length ? `Am meisten hat ${l[0].name}: ${zahlWort(l[0].n, "Stück", "Stück")}.` : "Es ist gerade kein Material mit Namen ausgegeben.", l.map((e) => ({ text: `${e.name}: ${e.k.map((h) => `${stueck(h.menge, h.a.einheit)} ${artName(h.a)}`).join(", ")}`, ziel: VER })), { ziel: VER, max: 10 }); }
+      if (wahl === "meiste") { const je = new Map(); for (const h of halter(x, inventar(x))) if (h.name) je.set(h.name, [...(je.get(h.name) || []), h]); const l = [...je].map(([name, k]) => ({ name, k, n: k.reduce((s, h) => s + (+h.menge || 0), 0) })).sort((a, b) => b.n - a.n); return satz(l.length ? `Am meisten ${spitze(l, (e) => e.n, (e) => e.name).n > 1 ? "haben" : "hat"} ${spitze(l, (e) => e.n, (e) => e.name).wort}: ${zahlWort(l[0].n, "Stück", "Stück")}.` : "Es ist gerade kein Material mit Namen ausgegeben.", l.map((e) => ({ text: `${e.name}: ${e.k.map((h) => `${stueck(h.menge, h.a.einheit)} ${artName(h.a)}`).join(", ")}`, ziel: VER })), { ziel: VER, max: 10 }); }
       if (wahl === "ehemalige") { const da = aktive(x); if (!x.leute.length) return satz("Die Personen sind nicht gelesen. Ich kann nicht sagen, wer noch da ist.", [], { ziel: VER }); const l = halter(x, inventar(x)).filter((h) => h.name && !da.some((m) => gleicherName(m.name, h.name))), n = einmal(l.map((h) => h.name)).length; return satz(n ? `${zahlWort(n, "Person ist", "Personen sind")} nicht mehr aktiv und ${n === 1 ? "hat" : "haben"} noch Material.` : "Niemand, der nicht mehr da ist, hat noch Material.", l.map((h) => ({ text: `${h.name}: ${stueck(h.menge, h.a.einheit)} ${artName(h.a)}${h.wo ? `, ${h.wo}` : ""}`, ziel: VER })), { ziel: VER }); }
       const inv = inventar(x), einzel = x.f.artikel ? inv.filter((a) => gleich(artName(a), x.f.artikel)) : [];
       if (!x.f.artikel && !x.f.person && !x.f.baustelle) {
@@ -102,7 +104,7 @@ export const MATERIAL = {
       if (!alle) return nichtGelesen("Nicht erhalten", "Die Meldungen konnten gerade nicht gelesen werden. Das ist keine Null.", MAT);
       const l = alle.filter((e) => (!z || inZeit(e.datum || tagVon(e.gemeldetAm), z)) && istOrt(x, e.baustelle) && istPerson(x, e.person) && istArtikel(x, e.artikel)), wo = `${z ? `${z.wort}: ` : ""}`;
       return satz(l.length ? `${wo}${zahlWort(l.length, "Meldung", "Meldungen")} „nicht erhalten“${l.length === 1 ? " ist" : " sind"}${ORT(x)} noch offen.` : `${wo}Es ist${ORT(x)} keine Meldung „nicht erhalten“ offen.`,
-        l.map((e) => ({ text: `${e.artikel || "Artikel ohne Namen"}${e.menge ? `, ${stueck(e.menge, einheitVon(x, e))}` : ""}: ${[e.baustelle, e.person, datum(e.datum) && `Schicht vom ${datum(e.datum)}`, e.gemeldetVon && `gemeldet von ${e.gemeldetVon}`].filter(Boolean).join(", ")}`, ziel: MAT })), { ziel: MAT });
+        l.map((e) => ({ text: `${e.artikel || "Artikel ohne Namen"}${e.menge ? `, ${stueck(e.menge, einheitVon(x, e))}` : ""}: ${[e.baustelle, e.person, datum(e.datum) && `Schicht vom ${datum(e.datum)}`, e.gemeldetVon && `gemeldet von ${e.gemeldetVon}`].filter(Boolean).join(", ")}`, ziel: MAT, ...ding(txt(e.id || e.schluessel) && `nichterhalten:${txt(e.id || e.schluessel)}`, txt(e.artikel)) })), { ziel: MAT });
     },
   },
   "mat-f6": {

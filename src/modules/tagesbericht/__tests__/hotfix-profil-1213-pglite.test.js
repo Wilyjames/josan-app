@@ -99,7 +99,7 @@ async function aufnahme() {
     out[`${k}:meine`] = await als(k, "select public.zwilling_meine_ablaeufe() r");
     out[`${k}:stand`] = await als(k, "select public.zwilling_katalog_stand() - 'gelesen_am' r");
     const f = await als(k, "select public.zwilling_fakten_lesen() - 'gelesen_am' r");
-    if (f && typeof f === "object") f.fakten = f.fakten.map(({ neu, ...x }) => x);
+    if (f && typeof f === "object") f.fakten = f.fakten.map((x) => { const y = { ...x }; delete y.neu; return y; });
     out[`${k}:fakten`] = f;
     for (const a of ABL) for (const s of a.schritte) out[`${k}:darf:${a.modell}:${s.nr}`] = await als(k, "select public.zwilling_darf_schliessen($1, $2) r", [`funktion_folge:${a.modell}:hf2`, s.nr]);
   }
@@ -118,7 +118,8 @@ beforeAll(async () => {
   // (hotfix-profil-1213-ueberall-pglite.test.js, arbre entier)
   // N1 (13.12, ordre Z1 « plus aucun rouge ») : + la suite posée depuis qui dépend aussi de 121300 et refuse sans elle (42883) —
   // la Messung de Z1 (630000…630950 : zwilling_verteil_profile) et 696300 (suite de 670100) ; même raison que 610000 / 670000 / 670100 ; AUTO-GELD 14.12 : + le Geld-Autopilot 160000 (geld_autopilot_empfaenger lit zwilling_hp_konten, rouge C de la POSE 3) et ses suites 160100 / 160200
-  W = await weltAufbauen({ ohne: [MIGRATION, "20261222130100_vier_daten_basis_1220.sql", "20261216400200_jumeau_meine_ablaeufe.sql", "20261217200200_fix_traeger_profil.sql", "20261219540000_zwilling_fakt_fuer_mich.sql", "20261213610000_zwilling_nur_hauptprofil_ueberall.sql", "20261213670000_zwilling_nur_hauptprofil_glocke.sql", "20261213670100_zwilling_nur_hauptprofil_kanaele.sql",
+  // Z1 (25.12.2026) : + 141000 und 672000, und was zwilling_netz_spiegeln neu setzt : alle bauen auf 121300 (sonst 42883 vor der Migration)
+  W = await weltAufbauen({ ohne: [MIGRATION, "20261224016500_ablauf_faecher_1225.sql", "20261222130100_vier_daten_basis_1220.sql", "20261216400200_jumeau_meine_ablaeufe.sql", "20261217200200_fix_traeger_profil.sql", "20261219540000_zwilling_fakt_fuer_mich.sql", "20261216100000_zwilling_echo_still.sql", "20261224005800_fehlalarme_ablaeufe_1224.sql", "20261224004300_ablauf_schritt_an_traeger_1224.sql", "20261224004400_ablauf_schritt_teile_1224.sql", "20261224004900_netz_spiegeln_ein_gang_1224.sql", "20261224008300_schritt_traeger_im_fakt_1224.sql", "20261223672000_zwilling_medizin_filter_1223.sql", "20261223141000_zwilling_niemand_ohne_person_1223.sql", "20261213610000_zwilling_nur_hauptprofil_ueberall.sql", "20261213670000_zwilling_nur_hauptprofil_glocke.sql", "20261213670100_zwilling_nur_hauptprofil_kanaele.sql",
     ...fs.readdirSync(path.join(process.cwd(), "supabase/migrations")).filter((f) => f.startsWith("20261213630") || f.startsWith("20261213696300_") || /^2026121416(00|01|02)00_geld_/.test(f))] });
   // les comptes de banc à un seul profil sortent du bureau actif ; les comptes de prod entrent
   await q("update public.profiles set aktiv = false where id = any ($1::uuid[])", [DROLES.map((d) => KONTEN[d].sub)]);

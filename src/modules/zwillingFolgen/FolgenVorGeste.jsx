@@ -22,8 +22,9 @@ import { besterPlanSicht, gesteAus, namenAus, fahrzeugeAus } from "../einsatzste
 import { ereignisseAus, gesteSchluessel } from "./ereignis.js";
 import { folgenSicht } from "./sicht.js";
 import { mitAusfall, nachGeste, gesteStelle, alleAbgelehnt, ersetzteEinsaetze, antragGenehmigt, ohneAbwesenheitSchritt, aufgabeAus, anEinsatzleitung, fristNoetig } from "./kette.js";
+import { merken } from "./getan.js"; import { useWeg, useGetan, direktTun, direktZurueck, namenWort } from "./direkt.js";
 
-const CSS = `.zfg{flex:1 1 100%;width:100%;box-sizing:border-box;margin:8px 0;padding:10px 16px;border:1px solid var(--linie-weich);border-radius:14px;background:var(--flaeche);color:var(--tinte);min-width:0;text-align:left}
+const CSS = `.zfg{flex:1 1 100%;grid-column:1 / -1;width:100%;box-sizing:border-box;margin:8px 0;padding:10px 16px;border:1px solid var(--linie-weich);border-radius:14px;background:var(--flaeche);color:var(--tinte);min-width:0;text-align:left}
 .zfg[data-art=ruhig],.zfg[data-art=rechnet]{display:flex;align-items:center;gap:8px;font-size:var(--fs-sm);color:var(--tx-body)}
 .zfg[data-art=ruhig]{align-items:flex-start}
 .zfg[data-art=ruhig] svg{flex:none;margin-top:1.5px;color:var(--akzent-tx)}
@@ -82,8 +83,12 @@ export function rechteJetzt(profil = profilJetzt()) {
   return { profil, lesen, nehmen };
 }
 
+/** Le bouton dit qui vient ; ce que l'appui réserve en plus se lit dans la phrase (`dazu`). */
+export const wegWort = (weg, { ohneFolgen = false } = {}) => (weg ? { ...(weg.namen.length ? { nehmenText: `${weg.namen.length < 3 ? namenWort(weg.namen) : `${weg.namen.length} ${tt("Personen")}`} ${tt("einsetzen")}` } : {}), ...(ohneFolgen || !weg.folgen.length ? {} : { dazu: `${weg.folgen.join(". ")}.` }) } : {});
+/** Après l'appui, à la place de la ligne : ce qui est fait, et son retour. */
+export const Getan = ({ id, x, geste, mehr = null }) => <FolgenZeile sicht={{ art: "ruhig", satz: x.text }} geste={geste} mehr={mehr} onNehmen={x.erg ? () => direktZurueck(id, x) : x.weg ? () => merken(id, null) : null} nehmenText={x.weg ? "Lösung wieder zeigen" : x.knopf || "Rückgängig"} leise />;
 /** Ce qui se voit, sans état. `sicht` : sicht.js#folgenSicht ; `plan` : les pas de la solution (besterPlan/sicht.js) ou null ; `mehr` : l'aperçu d'hier. */
-export function FolgenZeile({ sicht, plan = null, geste = "", fall = "", auf = false, onAuf, onNehmen = null, onStadt = null, mehr = null, nehmenText = "Übernehmen", hinweis = "", onZurueck = null, onWeiter = null, weiter = "", frist = null, zwei = null }) {
+export function FolgenZeile({ sicht, plan = null, geste = "", fall = "", auf = false, onAuf, onNehmen = null, onStadt = null, mehr = null, nehmenText = "Übernehmen", hinweis = "", onZurueck = null, onWeiter = null, weiter = "", frist = null, zwei = null, leise = false, dazu = "" }) {
   if (!sicht) return null;
   if (sicht.art === "rechnet") return (<>
     <style>{CSS}</style>
@@ -94,7 +99,7 @@ export function FolgenZeile({ sicht, plan = null, geste = "", fall = "", auf = f
     <style>{CSS}</style>
     <div className="zfg no-print" data-anker="zwilling.folgen" data-art="ruhig" data-geste={geste} data-ton={sicht.ton || undefined} role="status">
       <LinienIcon name={sicht.ton === "nein" ? "alert" : "check"} size={18} /><span>{tt(sicht.satz)}</span>
-      {onNehmen ? <div className="zfg-tun"><button type="button" className="btn-prim" data-lang="" data-geste="folgen-uebernehmen" onClick={onNehmen}>{tt(nehmenText)}</button>{hinweis ? <p className="zfg-hinweis" role="alert">{tt(hinweis)}</p> : null}</div> : null}
+      {onNehmen ? <div className="zfg-tun"><button type="button" className={leise ? "btn-ghost" : "btn-prim"} data-lang="" data-geste="folgen-uebernehmen" onClick={onNehmen}>{tt(nehmenText)}</button>{hinweis ? <p className="zfg-hinweis" role="alert">{tt(hinweis)}</p> : null}</div> : null}
     </div>
     {mehr ? <div className="zfg-mehr">{mehr}</div> : null}
   </>);
@@ -104,14 +109,14 @@ export function FolgenZeile({ sicht, plan = null, geste = "", fall = "", auf = f
     {hinweis ? <p className="zfg-hinweis" role="alert">{tt(hinweis)}</p> : null}
     {!onNehmen && onWeiter && weiter === "frist" && frist ? <label className="zfg-frist" data-anker="zwilling.folgen.frist">{tt("Bis wann?")} <DatumFeld className="inp w-datum" value={frist.wert} onChange={(e) => frist.onWert(e.target.value)} /></label> : null}
     {!onNehmen && onWeiter && sicht.loesung.da ? <button type="button" className="btn-prim" data-geste="folgen-weitergeben" disabled={weiter !== "" && weiter !== "frist"} title={weiter === "gegeben" ? tt("Liegt schon bei der Einsatzleitung.") : weiter !== "" && weiter !== "frist" ? tt("Wird gerade weitergegeben.") : undefined} onClick={onWeiter}>{tt(weiter === "gegeben" ? "Bei der Einsatzleitung" : weiter === "frist" ? "An Einsatzleitung geben" : "An die Einsatzleitung geben")}</button> : null}
-    <button type="button" className="btn-ghost" aria-expanded={auf} data-geste="folgen-ansehen" onClick={onAuf}>{auf ? tt("Schließen") : tt("Ansehen")}</button>
+    {onAuf ? <button type="button" className="btn-ghost" aria-expanded={auf} data-geste="folgen-ansehen" onClick={onAuf}>{auf ? tt("Schließen") : tt("Ansehen")}</button> : null}
     {onStadt ? <button type="button" className="btn-ghost" data-geste="folgen-stadt" onClick={onStadt}>{tt("Im Zwilling öffnen")}</button> : null}
     {onZurueck ? <button type="button" className="btn-ghost" data-geste="folgen-zurueck" onClick={onZurueck}>{tt("Rückgängig")}</button> : null}
   </div>;
   const blatt = auf && amTelefon();
   const satz = <div className="zfg-satz" role="status">
     {fall ? <span className="zfg-fall">{tt(fall)}</span> : null}<span className="zfg-zahl">{sicht.zahl}</span>
-    <span className="zfg-was">{tt(sicht.was)}. {sicht.loesung.da ? <b>{tt(sicht.loesung.satz)}</b> : tt(sicht.loesung.satz)}</span>
+    <span className="zfg-was">{tt(sicht.was)}. {sicht.loesung.da ? <b>{tt(sicht.loesung.satz)}{dazu ? ` ${tt(dazu)}` : ""}</b> : tt(sicht.loesung.satz)}</span>
     {zwei ? <ol className="zfg-zwei" data-anker="zwilling.folgen.zwei">{zwei.map((x) => <li key={x}>{tt(x)}</li>)}</ol> : null}
   </div>;
   const detail = auf ? <div className="zfg-auf" data-anker="zwilling.folgen.auf">
@@ -182,7 +187,17 @@ export default function FolgenVorGeste({ geste, daten, mehr = null, still = fals
   // « Übernehmen » seulement quand l'app sait inscrire la solution elle-même (un remplaçant, un véhicule) ; « Bett suchen » reste un pas à faire, dit sous « Ansehen »
   const kann = useMemo(() => { try { return !ohnePlatz && !(geste === "schicht_absagen" && !(daten && daten.vorher)) /* pas encore annulée : l'équipe est encore prise */ && !!(plan && plan.art === "besser" && gesteAus(e.r, plan, { ruf: "probe" })); } catch { return false; } }, [e, plan, ohnePlatz, geste, daten]);
   const mitKette = kette && (geste === "bestaetigung" ? !!(daten && Array.isArray(daten.einsaetze) && daten.einsaetze.length) : (geste === "urlaub" || geste === "krank") && !!(daten && daten.antrag && daten.antrag.id != null));
+  const bauen = () => {
+    let g = plan && plan.art === "besser" ? gesteAus(e.r, plan, { ruf: `folgen-${Date.now()}` }) : null;
+    g = mitAusfall(g, e.r, namenAus(e.stand), (e.stand && e.stand.weeks) || []);
+    if (g && zeileWeg) g.schichten = (g.schichten || []).map((x) => { const d = daten.tage.find((t) => x.id === `${daten.woche}|${daten.block}|${t}`); return d === undefined ? x : { ...x, platzWeg: [daten.plaetze[d]] }; });
+    return g;
+  };
+  // « Der Zwilling löst » : le chemin est prêt avant l'appui (direkt.js) ; pas prêt, ou clé éteinte : la feuille
+  const gDirekt = useMemo(() => { try { const g = kann && R.nehmen && !uebergeben ? bauen() : null; return g && (mitKette || ohneAbwesenheit) ? ohneAbwesenheitSchritt(g) : g; } catch { return null; } }, [e, plan, kann, R.nehmen, geste, daten]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const weg = useWeg(e, gDirekt, true), getan = useGetan(schluessel);
   if (!q) return mehr;                                             // geste inconnu, ou pas le droit de lire le plan : l'écran d'hier
+  if (getan) return <Getan id={schluessel} x={getan} geste={geste} mehr={mehr} />;
   if (e === undefined) return still ? mehr : <FolgenZeile sicht={{ art: "rechnet" }} geste={geste} mehr={mehr} />;
   if (!sicht && sonst && !still) return <FolgenZeile sicht={{ art: "ruhig", satz: sonst }} geste={geste} mehr={mehr} />;   // demandé par un clic : une réponse, même « pas lu »
   if (!sicht || (still && sicht.art === "ruhig")) return mehr;                                         // pas lu, ou refusé par le moteur : l'écran d'hier, rien d'inventé
@@ -190,10 +205,7 @@ export default function FolgenVorGeste({ geste, daten, mehr = null, still = fals
     const stelle = mitKette ? gesteStelle(ev && ev.currentTarget, geste) : null, knopf = stelle ? stelle.knopf : null;
     if (stelle && stelle.gesperrt) { setAuf(false); setHinweis(stelle.gesperrt); return; }
     setHinweis("");
-    let g = plan && plan.art === "besser" ? gesteAus(e.r, plan, { ruf: `folgen-${Date.now()}` }) : null;
-    g = mitAusfall(g, e.r, namenAus(e.stand), (e.stand && e.stand.weeks) || []);
-    if (g && zeileWeg) g.schichten = (g.schichten || []).map((x) => { const d = daten.tage.find((t) => x.id === `${daten.woche}|${daten.block}|${t}`); return d === undefined ? x : { ...x, platzWeg: [daten.plaetze[d]] }; });
-    if (!g) { setAuf(true); toast(tt("Diese Lösung kann die App nicht selbst eintragen. Die Schritte stehen unter „Ansehen“."), "err"); return; }
+    const g = bauen(); if (!g) { setAuf(true); toast(tt("Diese Lösung kann die App nicht selbst eintragen. Die Schritte stehen unter „Ansehen“."), "err"); return; }
     try {
       const f = uebergeben || (await import("./rechnen.js")).folgenUebergeben;
       if (knopf) {   // la chaîne : le geste d'abord (son bouton, ses questions), la feuille de la solution dès qu'il est dans l'app
@@ -201,10 +213,11 @@ export default function FolgenVorGeste({ geste, daten, mehr = null, still = fals
         const istDa = await gesteIstDa(geste, fest, (g.schichten || []).map((x) => x.id));
         knopf.click();
         const k = await nachGeste({ takt: 1500, istDa, bleibt: () => !globalThis.location || globalThis.location.pathname === ort,
-          dann: () => f({ ...ohneAbwesenheitSchritt(g), titel: `${tt("Ersatz")}: ${plan.titel}`.slice(0, 120) }) });
+          dann: () => weg ? direktTun({ id: schluessel, weg, vorab: geste === "bestaetigung" ? "Absage eingetragen" : geste === "krank" ? "Krankmeldung bestätigt" : "Urlaub genehmigt" }) : f({ ...ohneAbwesenheitSchritt(g), titel: `${tt("Ersatz")}: ${plan.titel}`.slice(0, 120) }) });
         if (k.art === "offen" && !k.wert) toast(tt(geste === "bestaetigung" ? "Eingetragen. Der Ersatz lässt sich hier gerade nicht übernehmen: er steht in der Einsatzsteuerung." : "Genehmigt. Der Ersatz lässt sich hier gerade nicht übernehmen: er steht in der Einsatzsteuerung."), "err");
         return;
       }
+      if (weg) { await direktTun({ id: schluessel, weg }); return; }
       if (!(await f({ ...(ohneAbwesenheit ? ohneAbwesenheitSchritt(g) : g), titel: `${tt("Ersatz")}: ${plan.titel}`.slice(0, 120) }))) toast(tt("Übernehmen ist hier gerade nicht möglich. Der Plan bleibt, wie er ist."), "err");
     } catch (x) { toast(x && x.message ? x.message : String(x), "err"); }
   };
@@ -226,7 +239,7 @@ export default function FolgenVorGeste({ geste, daten, mehr = null, still = fals
   };
   // une seule voix par Antrag : quand cette ligne dit les suites, l'ancien panneau « Auswirkungen » de la même demande se retire (il reste dans le code, clé éteinte : intact)
   const altWeg = sicht.art === "folgen" && daten && daten.antrag && daten.antrag.id != null ? <style>{`[data-anker="einsatzleiter-antr-krank-decider"][data-id=${JSON.stringify(String(daten.antrag.id))}]{display:none}`}</style> : null;
-  return <>{altWeg}<FolgenZeile onWeiter={!R.nehmen && plan && plan.art === "besser" ? geben : null} weiter={weiter} frist={{ wert: fristWert, onWert: setFristWert }} onZurueck={onZurueck} hinweis={hinweis} nehmenText={mitKette ? (geste === "bestaetigung" ? "Ablehnen und Ersatz übernehmen" : "Genehmigen und Ersatz übernehmen") : "Übernehmen"} sicht={sicht} plan={plan} geste={geste} fall={q.fall || ""} auf={auf} onAuf={() => setAuf(!auf)} mehr={sicht.art === "ruhig" ? null : mehr /* rien de touché : l'aperçu d'hier dirait la même chose une deuxième fois */}
+  return <>{altWeg}<FolgenZeile onWeiter={!R.nehmen && plan && plan.art === "besser" ? geben : null} weiter={weiter} frist={{ wert: fristWert, onWert: setFristWert }} onZurueck={onZurueck} hinweis={hinweis} nehmenText={mitKette ? (geste === "bestaetigung" ? "Ablehnen und Ersatz übernehmen" : "Genehmigen und Ersatz übernehmen") : wegWort(weg).nehmenText || "Übernehmen"} dazu={wegWort(weg).dazu || ""} sicht={sicht} plan={plan} geste={geste} fall={q.fall || ""} auf={auf} onAuf={() => setAuf(!auf)} mehr={sicht.art === "ruhig" ? null : mehr /* rien de touché : l'aperçu d'hier dirait la même chose une deuxième fois */}
     onNehmen={R.nehmen && kann ? nehmen : null} onStadt={e.stadt ? stadt : null} /></>;
 }
 

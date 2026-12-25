@@ -101,11 +101,17 @@ function grenzeVon(laeufe) {
 }
 
 // ---------- Soll gegen Ist ----------
-export function sollIst(x, p) { return pjpZahlen({ p, ist: projektIstGemerkt({ weeks: x.weeks, projekt: p, katalogKunde: {}, heute: x.heute }), heute: x.heute }).h; }
+export function sollIst(x, p) {
+  const ist = projektIstGemerkt({ weeks: x.weeks, projekt: p, katalogKunde: {}, heute: x.heute }), von = txt((p.zeitraum || {}).von);
+  // Die Seite des Projekts zählt auch Schichten vor dem Beginn (`ausserhalb`) : dieselbe Zahl, aber der Teil davor wird genannt (Z0, 25.12.).
+  const vorher = von ? liste(ist && ist.ausserhalb).filter((e) => e.datum && e.datum < von).reduce((s, e) => s + (+e.stunden || 0), 0) : 0;
+  return { ...pjpZahlen({ p, ist, heute: x.heute }).h, vorher: Math.round(vorher * 100) / 100 };
+}
 export function sollSatz(p, h) {
+  const k1 = (v) => zahl(v, Number.isInteger(v) ? 0 : 1), davor = h.vorher > 0 ? ` Davon sind ${k1(h.vorher)} h vor dem Beginn am ${datum(p.zeitraum.von)} geleistet, seit dem Beginn sind es ${k1(Math.round((h.ist - h.vorher) * 100) / 100)} h.` : "";
   const n = projektName(p), i = zahl(h.ist, Number.isInteger(h.ist) ? 0 : 1), s = h.soll == null ? "" : zahl(h.soll, Number.isInteger(h.soll) ? 0 : 1);
-  if (h.soll == null) return `${n}: ${i} h geleistet, ein Soll ist nicht eingetragen.`;
-  return h.ueber ? `${n} liegt über dem Soll: ${i} von ${s} h, ${zahl(h.mehr, Number.isInteger(h.mehr) ? 0 : 1)} h zu viel.` : `${n} liegt im Soll: ${i} von ${s} h, ${zahl(h.rest, Number.isInteger(h.rest) ? 0 : 1)} h sind noch frei.`;
+  if (h.soll == null) return `${n}: ${i} h geleistet, ein Soll ist nicht eingetragen.${davor}`;
+  return h.ueber ? `${n} liegt über dem Soll: ${i} von ${s} h, ${zahl(h.mehr, Number.isInteger(h.mehr) ? 0 : 1)} h zu viel.${davor}` : `${n} liegt im Soll: ${i} von ${s} h, ${zahl(h.rest, Number.isInteger(h.rest) ? 0 : 1)} h sind noch frei.${davor}`;
 }
 
 /** Die Namen der Ketten (die Definition trägt nur ihren Schlüssel). */
@@ -143,7 +149,7 @@ export const PROJEKTE = {
       const alle = lebend(x.q.projekteListe.projekte), P = wasGefragt(x) ? alle.filter((p) => projektPasst(x, p)) : alle, grenze = "Gezählt sind die Stunden im Wochenplan bis heute. Geplante Stunden zählen nicht mit.";
       if (!P.length) return satz(wasGefragt(x) ? `${wasGefragt(x)} gehört zu keinem Projekt. Ohne Projekt gibt es kein Soll.` : "Es ist kein Projekt angelegt.", [], { ziel: PROJEKTE_ZIEL });
       const l = P.map((p) => ({ p, h: sollIst(x, p) })).sort((a, b) => (b.h.mehr || 0) - (a.h.mehr || 0) || (b.h.quote || 0) - (a.h.quote || 0));
-      if (l.length === 1) { const { p, h } = l[0]; return satz(sollSatz(p, h), [...(h.prognose != null ? [{ text: `Wenn es so weitergeht: ${zahl(h.prognose, 0)} h am Ende${h.prognoseUeber ? ", mehr als das Soll" : ""}`, ziel: PROJEKTE_ZIEL }] : []), ...(p.zeitraum && txt(p.zeitraum.von) ? [{ text: `Zeitraum: ${spanne(p.zeitraum.von, p.zeitraum.bis)}`, ziel: PROJEKTE_ZIEL }] : [])], { ziel: PROJEKTE_ZIEL, grenze }); }
+      if (l.length === 1) { const { p, h } = l[0]; return satz(sollSatz(p, h), [...(h.prognose != null && !(h.vorher > 0) ? [{ text: `Wenn es so weitergeht: ${zahl(h.prognose, 0)} h am Ende${h.prognoseUeber ? ", mehr als das Soll" : ""}`, ziel: PROJEKTE_ZIEL }] : []), ...(p.zeitraum && txt(p.zeitraum.von) ? [{ text: `Zeitraum: ${spanne(p.zeitraum.von, p.zeitraum.bis)}`, ziel: PROJEKTE_ZIEL }] : [])], { ziel: PROJEKTE_ZIEL, grenze }); }
       const ueber = l.filter((k) => k.h.ueber).length;
       return satz(`${wasGefragt(x) ? `${wasGefragt(x)}: ` : ""}${ueber ? `${ueber} von ${l.length} Projekten ${ueber === 1 ? "liegt" : "liegen"} über dem Soll.` : `Keines von ${l.length} Projekten liegt über dem Soll.`}`, l.map(({ p, h }) => ({ text: sollSatz(p, h), ziel: PROJEKTE_ZIEL })), { ziel: PROJEKTE_ZIEL, grenze });
     },
