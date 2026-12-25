@@ -44,7 +44,8 @@ export async function ausfuehren({ ursache, loesung, dinge: roh, eingabe = "", w
   await meldungLesen(ursache, dinge, { jetzt: wer.jetzt || new Date() }); const q = loesungMit(loesung, ursache, dinge, wer); if (!q || !darf(q.loesung, wer)) return ergebnisRein(nichts(dinge, "Dein Profil darf das nicht schreiben. Gib es als Aufgabe weiter."), dinge);
   const l = q.loesung, F = felder(l), leer = F.find((f, i) => !f.frei && !txt(Array.isArray(l.eingabe) ? (eingabe || {})[f.id || `f${i}`] : eingabe)); if (leer) return ergebnisRein(nichts(dinge, `Es fehlt: ${leer.wort}.`), dinge);
   const k = `${l.id}|${ids(q.dinge).sort().join("|")}`; if (LAEUFT.has(k)) return ergebnisRein(nichts(dinge, "Das läuft schon."), dinge);
-  LAEUFT.add(k); let worte = null; try { return mitWorten(await rufen(l.porte, l.args ? l.args(q.dinge, { eingabe }) : { dinge: ids(q.dinge), eingabe }, wer, q.dinge, (r) => { worte = r && r.worte; return r; }), dinge, l, eingabe, wer, worte).then((r) => (q.dinge.some((d) => d.von) ? ergebnisRein(zurMeldung(r, q.dinge), dinge) : ergebnisRein(r, dinge))); } finally { LAEUFT.delete(k); }
+  LAEUFT.add(k); let worte = null; try { const r = await rufen(l.porte, l.args ? l.args(q.dinge, { eingabe }) : { dinge: ids(q.dinge), eingabe }, wer, q.dinge, (x) => { worte = x && x.worte; return x; });
+    return mitWorten(ergebnisRein(q.dinge.some((d) => d.von) ? zurMeldung(r, q.dinge) : r, dinge), dinge, l, eingabe, wer, worte); } finally { LAEUFT.delete(k); }
 }
 /** Le retour d'un appui : `zurueck` tel que ausfuehren l'a rendu, `getan` ses choses. */
 export async function zuruecknehmen(zurueck, getan, wer = werJetzt()) {
