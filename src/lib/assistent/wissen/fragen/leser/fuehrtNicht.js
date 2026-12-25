@@ -79,7 +79,7 @@ export const FUEHRT_NICHT = Object.freeze({
   kontrolle: ["Eine Liste der Kontrollen führt die App nicht.", "Was aufgefallen ist, steht als Abweichung im Register. Frag mich: „Was hat der Prüfer bemängelt?“"],
   prozessstand: ["Wann ein Prozess veraltet ist, führt die App nicht.", "Die Unterlagen findest du im Bereich Qualität."],
   meilenstein: ["Baufortschritt und Meilensteine führt die App nicht als Zahl.", "Beginn, Ende, Stunden im Soll und im Plan sage ich dir. Frag mich: „Welche Projekte laufen gerade?“"],
-  automatik: ["Eine Liste dafür lese ich nicht.", "Jede Änderung steht im Verlauf. Frag mich: „Was wurde heute geändert?“"],
+  automatik: ["Planung und Lohn macht Wily nie von allein: Wily schlägt vor, ein Mensch entscheidet.", "Eine Liste der übrigen Abläufe steht im Leitwerk. Jede Änderung steht im Verlauf. Frag mich: „Was wurde heute geändert?“"],
   glocke: ["Eine Liste der verschickten Benachrichtigungen lese ich nicht.", "Wer eine Schicht noch nicht bestätigt hat, sage ich dir."],
   maillauf: ["Eine Liste der verschickten E-Mails führt die App nicht.", "Verschickte Leistungsnachweise sage ich dir."],
   vertragma: ["Deinen Vertrag kann ich dir hier nicht zeigen.", "Frag im Büro danach. Deine Lohnabrechnungen findest du in deinem Bereich."],
