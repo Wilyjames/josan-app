@@ -152,7 +152,7 @@ function ruhe(x) {
 }
 
 export const LEUTE = {
-  "pers-f30": { titel: "Angaben zu einer Person", quelle: "Stammdaten", ansicht: "stamm", mehrere: true, braucht: ["stammdaten"], gern: ["unterkunft"], leser: angabe },
+  "pers-f30": { titel: "Angaben zu einer Person", quelle: "Stammdaten", ansicht: "stamm", mehrere: true, braucht: ["stammdaten"], gern: ["unterkunft"], gernNicht: (n, f) => n === "unterkunft" && !/wohnt|wohnen/i.test(txt(f.roh || f.text)), leser: angabe },
   "lohn-f32": { titel: "Steuerklasse", quelle: "Stammdaten", ansicht: "loehne", mehrere: true, braucht: ["stammdaten"], leser: angabe },   // die Lohnbuchhaltung sieht sie auf ihrem Schirm « Löhne », ohne die Stammdaten
   "pers-f31": { titel: "Nachweise", quelle: "Verwaltung (Nachweise), dazu die selbst eingetragenen", ansicht: "dokumente", mehrere: true, braucht: ["verwaltung", "stammdaten"], gern: ["qualis", "plan"], leser: nachweise },
   "pers-f32": { titel: "Krankheitstage", quelle: "Abwesenheiten (Krankmeldungen)", ansicht: "abwesenheiten", darf: darfKrankZahl, mehrere: true, braucht: ["antraege", "stammdaten"], leser: krank },

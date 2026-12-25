@@ -486,6 +486,7 @@
 ],
 "nichtInDerApp": [
 {"schluessel":"pfaendung","satz":null,"kopf":"Pfändungen einer Person führt die App nicht.","statt":"In den Lohn-Einstellungen steht nur die Pfändungsfreigrenze."},
+{"schluessel":"eingangsrechnung","satz":null,"kopf":"Rechnungen, die wir selbst bezahlen müssen, führt die App nicht.","statt":"Sie stehen in Lexoffice. Hier siehst du nur die Rechnungen an unsere Kunden."},
 {"schluessel":"bank","satz":null,"kopf":"Bankverbindungen führt die App nicht.","statt":"Sie stehen beim Steuerbüro oder bei der Bank."},
 {"schluessel":"abgabe","satz":null,"kopf":"Einen Abgabetermin für den Lohn führt die App nicht.","statt":"Was noch fehlt, sage ich dir. Frag mich: „Was blockiert den Abschluss des Monats?“"},
 {"schluessel":"lohnlauf","satz":"Bis wann muss die Lohnabrechnung fertig sein?","kopf":"Einen festen Termin für den Lohnlauf oder für den Abschluss führt die App nicht.","statt":"Ab wann ein Monat geschlossen werden kann und was noch fehlt, sage ich dir. Frag mich: „Was blockiert den Abschluss des Monats?“"},

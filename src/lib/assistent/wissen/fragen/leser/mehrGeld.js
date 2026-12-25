@@ -41,7 +41,7 @@ const offen = (r) => r.stufe === "offen" || r.stufe === "ueberfaellig";
 const nachTag = (feld) => (a, b) => txt(b[feld]).localeCompare(txt(a[feld]));
 /** Kunde oder Baustelle der Frage : { name, l } ; { fehlt } wenn der Name in keiner Rechnung steht. */
 function rechnungenVon(x, R) {
-  const name = gesagt(x); if (!name && !x.f.baustelle) return { name: "", l: R };
+  const name = gesagt(x) || txt(x.f.kunde); if (!name && !x.f.baustelle) return { name: "", l: R };
   const k = finden(name, R.map((r) => r.kunde)); if (k) return { name: k, l: R.filter((r) => r.kunde === k) };
   const ort = x.f.baustelle || finden(name, R.map((r) => r.baustelle)); const l = ort ? R.filter((r) => klein(r.baustelle) === klein(ort)) : [];
   return l.length ? { name: ort, l } : { name: ort || name, l: [], fehlt: true };
