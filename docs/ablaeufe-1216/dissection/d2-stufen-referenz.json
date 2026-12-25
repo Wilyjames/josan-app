@@ -11,7 +11,7 @@
   "selbststaendigkeit_bereich": {
    "wo": "zwilling_selbststaendigkeit_setzen(p_stufe, p_domaene, p_grund) — supabase/migrations/20261214120200_autopilot_autonomie.sql:32 (table versionnée zwilling_selbststaendigkeit :40)",
    "granularitaet": "domaine (bereich : global, ablaeufe, geld, kommunikation, konformitaet, leistung, planung, ressourcen, terrain, zentral, projekte)",
-   "lu_par": "autopilot_stufe(domaine) supabase/migrations/20261214120200_autopilot_autonomie.sql:182 ; client autopilot_stufen_lesen supabase/migrations/20261214120400_autopilot_lecteur.sql:28 → src/lib/autopilot/autopilot.js:46-65 (autopilotStufe / autopilotDarf)",
+   "lu_par": "autopilot_stufe(domaine) supabase/migrations/20261214120200_autopilot_autonomie.sql:182 ; client autopilot_stufen_lesen supabase/migrations/20261214120400_autopilot_lecteur.sql:28 → src/lib/autopilot/autopilot.js:46-67 (autopilotStufe / autopilotDarf)",
    "regel": "≤ 2 propose · 3 prépare et attend un Ja · ≥ 4 agit seul (autopilot.js:33, AUTOPILOT_REGEL :37)"
   },
   "zeile": {

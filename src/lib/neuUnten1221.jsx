@@ -50,6 +50,7 @@ export const INNEN = [
   [A("zwilling.gfcockpit-kette"), `.v2e,.v2hz,${AP("v2.")}`, true],    // Zahlen-Cockpit : le Leitstand et sa semaine d'abord, les blocs ajoutés après
   [A("finanzen"), AP("zwilling."), true],                              // Kosten & Erlöse (25.12, Chef : l'écran d'origine reste en haut)
   [A("statistik.wirtschaft"), AP("zwilling."), true],                  // Wirtschaft, comme Rentabilität et Kosten-Zuordnung
+  [".zrg-koerper", `.v2e,.v2hz,${AP("v2.")}`, false],   // Zwilling-Steuerung (25.12, relevé avant / après) : « Wer fehlt — und wer übernimmt? » était à 17 000 px, 45 000 au téléphone ; l'onglet d'origine d'abord
   [A("planspiel-1215.tor"), `.v2e,.v2hz,${AP("v2.")},${A("zwilling.gemeinsame-liste")}`, true],   // Mein Zwilling
 ];
 /** La bande « Josan denkt mit » de fin de page : toujours la dernière (« Josan: … » est un apport de clé). */

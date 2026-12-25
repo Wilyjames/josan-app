@@ -19,7 +19,7 @@ function Zeile({ e, offen, onOffen, onJa, onStimmt, laeuft, fehler }) {
     <div className="gl-zeile" data-eintrag={e.id} data-quelle={e.quelle} data-zaehlt={e.zaehlt ? "ja" : "nein"}>
       <span className="gl-text"><b>{tt(e.text)}</b>{unter ? <small>{tt(unter)}</small> : null}</span>
       {k && !offen ? (e.pruefen
-        ? <div className="gl-knoepfe gl-frage"><span data-pruefen="">{tt("Stimmt das noch?")}</span><button type="button" className="v2e-knopf" data-haupt="" data-stimmt="" disabled={laeuft} onClick={() => onStimmt(e)}>{tt("Stimmt noch")}</button><button type="button" className="v2e-knopf" data-korr={k.art} disabled={laeuft} onClick={() => onOffen(e.id)}>{tt(KORR_WORT[k.art])}</button></div>
+        ? <div className="gl-knoepfe gl-frage"><span data-pruefen="">{tt("Stimmt das noch?")}</span><button type="button" className="v2e-knopf" data-haupt="" data-stimmt="" data-anker="gedaechtnis-lehre-stimmt" disabled={laeuft} onClick={() => onStimmt(e)}>{tt("Stimmt noch")}</button><button type="button" className="v2e-knopf" data-korr={k.art} disabled={laeuft} onClick={() => onOffen(e.id)}>{tt(KORR_WORT[k.art])}</button></div>
         : <button type="button" className="v2e-knopf" data-korr={k.art} onClick={() => onOffen(e.id)}>{tt(KORR_WORT[k.art])}</button>) : <span />}
       {k && offen ? (
         <div className="gl-korr" data-korr-offen="">
@@ -66,7 +66,7 @@ export function Gelernt({ profil, drole, leser = null, an = einGedaechtnisAn }) 
           <div><h3>{tt("Das habe ich gelernt")}</h3><p data-satz="">{g === undefined ? tt("Ich lese …") : g ? tt(g.satz) : tt("Das Gedächtnis ist gerade nicht gelesen.")}</p></div>
           {g !== undefined ? <button type="button" className="v2e-knopf" data-nochmal="" disabled={laeuft} onClick={nochmal}>{tt("Noch einmal lesen")}</button> : null}
         </div>
-        {ok ? <p className="gl-ok" role="status" data-ok="">{tt(ok)}{zurueck ? <> <button type="button" className="v2e-knopf" data-zurueck="" disabled={laeuft} onClick={() => stimmt(zurueck.eintrag, zurueck.zu)}>{tt("Rückgängig")}</button></> : null}</p> : null}
+        {ok ? <p className="gl-ok" role="status" data-ok="">{tt(ok)}{zurueck ? <> <button type="button" className="v2e-knopf" data-zurueck="" data-anker="gedaechtnis-lehre-zurueck" disabled={laeuft} onClick={() => stimmt(zurueck.eintrag, zurueck.zu)}>{tt("Rückgängig")}</button></> : null}</p> : null}
         {g ? gruppenAus(g, QUELLEN).map((gr) => (
           <div key={gr.quelle} className="gl-gruppe" data-gruppe={gr.quelle}>
             <h4>{tt(gr.titel)}<span>{gr.zahl}</span></h4>

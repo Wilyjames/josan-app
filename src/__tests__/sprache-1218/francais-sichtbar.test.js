@@ -11,7 +11,7 @@
 import { describe, it, expect, beforeAll } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
-import { balayer, franzoesisch, quelleTexte, erreichbar, signatur, istKatalog, BESTAND_REL } from "../../../scripts/sprache-1218/francais-sichtbar.mjs";
+import { balayer, franzoesisch, quelleTexte, erreichbar, NOTFALL_TABELLE, signatur, istKatalog, BESTAND_REL } from "../../../scripts/sprache-1218/francais-sichtbar.mjs";
 import { POSE_120600 } from "../../../scripts/vernetzung/ereignisse-bauen.mjs";
 
 let funde;
@@ -34,6 +34,13 @@ describe("Sprache 1218 · ① le détecteur", () => {
     const code = `// la ligne est un commentaire avec des mots français\nexport const X = () => <div title="avec une ligne pour toi">{tt("puis encore une fois")}<p>Rien n'est fait ici pour vous</p></div>;\nif (a === "avec une ligne pour toi") {}\nconst o = { label: "sans aucune valeur pour le moment" };\n`;
     const t = quelleTexte(code).filter((x) => franzoesisch(x.text)).map((x) => x.kontext).sort();
     expect(t).toEqual(["attr:title", "jsx", "prop:label", "tt()"]);
+  });
+  it("la réponse à un blessé reste dans la langue de la personne : cette table-là seulement, rien d'autre dans son fichier ni ailleurs", () => {
+    const satz = "Quelqu'un est blessé avec une machine ?";
+    const code = `const T = { fr: { frage: "${satz}" } };\nconst U = { frage: "${satz}" };\nexport function f() { const T = { frage: "${satz}" }; return T; }`;
+    const zeilen = (rel) => quelleTexte(code, rel).filter((x) => franzoesisch(x.text)).map((x) => x.zeile);
+    expect(zeilen(NOTFALL_TABELLE.datei)).toEqual([2, 3]);
+    expect(zeilen("src/modules/assistent/notfall1225.js")).toEqual([1, 2, 3]);
   });
 });
 

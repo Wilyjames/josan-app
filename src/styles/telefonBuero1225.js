@@ -3,13 +3,13 @@
 //  jusqu'à 40rem : UN habit pour les pièces que tous les écrans partagent (.sec, .lnp-, .zvh, .zp-, .hint, .empty …).
 //  Avant, dans une seule page : cartes à 18, 16, 14, 12 et 10 px, bords de couleur, cadres en pointillés, un nombre seul sur sa ligne.
 //  Style seulement : aucun mot, aucun bouton, aucune ligne ne change ni ne disparaît. Le bureau garde ses feuilles (CSS-BUERO).
-//  Mesures : public/fonts/josan-1.css (--jo-). `:not(#_)` : passe devant sans !important.
+//  Mesures : public/fonts/josan-1.css (--jo-). `:not(#_)` : passe devant sans forcer la règle.
 // ============================================================
 const W = ".shell .content:not(#_):not(#_):not(#_)";
 export const TELEFON_BUERO_CSS = `
 @media screen and (max-width:40rem){
 /* la carte : blanche, sans trait, une rondeur, une ombre légère ; aucun bord de couleur (le rouge est dans le nombre) */
-${W} :is(.sec,.lnp-gruppe:not(.lnp-gruppe .lnp-gruppe),.zvh,.mat-engpass,.warn-gross,.kpis,.kf-lt-betraege,.gu,.ln-card,.wily-karte,.v2e-karte,.kf-einst:not(.kf-einst *),.rf-kraft .card:not(.sec *),.wm-linie,.dispo-falten):not(.lgn *){border-width:0;border-radius:var(--jo-r-karte);background:var(--jo-flaeche);box-shadow:var(--jo-schatten)}
+${W} :is(.sec,.lnp-gruppe:not(.lnp-gruppe .lnp-gruppe),.zvh,.mat-engpass,.warn-gross,.kpis,.kf-lt-betraege,.gu,.ln-card,.wily-karte,.v2e-karte,.kf-einst:not(.kf-einst *),.dt-leiste,.lka,.tb-auftrag:not(.sec *),.ln-panel:not(.sec *),.ohne-satz,.rf-kraft .card:not(.sec *),.wm-linie,.dispo-falten):not(.lgn *){border-width:0;border-radius:var(--jo-r-karte);background:var(--jo-flaeche);box-shadow:var(--jo-schatten)}
 ${W} :is(.zvh,.zv,.zp-karte,.lnp-gruppe,.v2e-karte):not(.lgn *)::before{content:none}
 /* la carte dans la carte : pas de deuxième cadre, un fond très clair */
 ${W} .lnp-gruppe .lnp-gruppe{padding-inline:0;border:0;background:none;box-shadow:none}
@@ -36,10 +36,11 @@ ${W} :is(.empty,.p12-leer){min-height:0;padding:var(--jo-2);border:0;border-radi
 /* les boutons : une rondeur, une force ; ceux d'une même rangée se tiennent */
 ${W} :is(.btn-ghost,.btn-prim,.btn-gold,.btn-add,.btn-addp,.zvh-k,.lnp-knopf){border-style:solid;border-radius:var(--jo-r);font-weight:var(--jo-fest);letter-spacing:0}
 ${W} :is(.inp,.jw-knopf):not(.such-feld *){border-radius:var(--jo-r)}
-/* deux feuilles plus anciennes posent leur trait et leur marge en !important, ou dans la balise : il faut la même force ici */
-${W} :is(.lnp-gruppe:not(.lnp-gruppe .lnp-gruppe),.mat-engpass){border-width:0!important;padding:var(--jo-2)!important}
+/* le trait doré des arrivées est posé dans la balise, par une variable : ici elle dit « aucun trait » */
+${W} .lnp-gruppe:not(.lnp-gruppe .lnp-gruppe){--ma-eingang-rand:0 solid}
+${W} .mat-engpass{padding:var(--jo-2)}
 /* un avertissement : son signe et sa phrase sur le même fond clair, sans la grosse barre noire */
-${W} .warnrow{margin:0 0 var(--jo-1);padding:var(--jo-2);border-width:0!important;border-radius:var(--jo-r);background:var(--jo-hauch);font-size:var(--jo-14);font-weight:var(--jo-ruhig);line-height:var(--jo-zeile)}
+${W} .warnrow{margin:0 0 var(--jo-1);padding:var(--jo-2);border-width:0;border-radius:var(--jo-r);background:var(--jo-hauch);font-size:var(--jo-14);font-weight:var(--jo-ruhig);line-height:var(--jo-zeile)}
 /* le suivi QR : chaque bien une carte calme, sans bord doré */
 ${W} :is(.tbl.tbl-karten,.tbl-karten .tbl) tbody tr{border-width:0;border-radius:var(--jo-r);background:var(--jo-hauch);box-shadow:none}
 /* les tuiles de nombres : le nombre porte la couleur, pas la boîte */
@@ -60,12 +61,11 @@ ${W} .kflx-leer{border:0;border-radius:var(--jo-r-karte);background:var(--jo-fla
 ${W} .kf-zahlen:has(>.kf-zahl){display:grid;gap:var(--jo-1);border:0;border-radius:0;background:none;overflow:visible}
 ${W} .sec .kpis.kpis.kpis{gap:var(--jo-1);border-radius:0;background:none;box-shadow:none}
 ${W} .sec .kpis>.kpi{border-width:0;border-radius:var(--jo-r);background:var(--jo-hauch);box-shadow:none}
-${W} .kf-reiter{gap:0}
 ${W} .kf-reiter>button+button{margin-inline-start:var(--jo-2)}
-${W} .kf-reiter>button{flex:none;white-space:nowrap}
+${W} :is(.seg2,.dz-leiste)>button{min-width:max-content;white-space:nowrap}
 /* tout va bien : une phrase verte sur le fond clair, sans barre ; un bouton d'accord : une couleur pleine, pas un dégradé */
 ${W} .okrow{border-width:0;border-radius:var(--jo-r);background:var(--jo-hauch);box-shadow:none;font-weight:var(--jo-ruhig)}
-${W} :is(.bst-ok,.btn-green,.kf-ok){background-image:none;background-color:#2A6B45;box-shadow:none;font-weight:var(--jo-fest)}
+${W} .rf-kraft :is(.bst-ok,.btn-green,.kf-ok){background-image:none;background-color:#2A6B45;box-shadow:none;font-weight:var(--jo-fest)}
 ${W} .sec .hint+:is(.seg2,.jd-chips,.kf-chips,div,section,button){margin-top:var(--jo-1)}
 /* Wochenplan : la barre rouge d'une schicht reste (elle dit « incomplet ») ; autour, une seule carte */
 ${W} .wm-band>:is(.wm-span,.wm-zl-luecken){margin-block:0 var(--jo-1);align-self:center}
@@ -78,5 +78,30 @@ ${W} .dispo-falten .v2e{padding:0 var(--jo-2) var(--jo-2)}
 ${W} .v2e-karte:not(.lgn *) .v2e-satz{font-size:var(--jo-17);line-height:1.35;font-weight:var(--jo-fest);letter-spacing:0}
 ${W} .v2e-karte:not(.lgn *)>ul:empty{display:none}
 ${W} :is(.dispo-falte-titel,.dispo-falte-zahl){font-weight:var(--jo-fest)}
+/* Lohn : les nombres et les points du Prüfassistent ne touchent plus le bord de leur fond ; dans une fiche, une seule teinte */
+${W} .sec .kf-zahl{padding:var(--jo-2)}
+${W} .sec .kf-item:is(.pa-gruppe,:has(>.kf-item-h>.kf-item-z-klick)){margin-block:0 var(--jo-1);padding:var(--jo-2)}
+${W} :is(.tbl.tbl-karten,.tbl-karten .tbl) tbody tr>td{background:none}
+${W} .sec .tb-auftrag{padding:0;border-width:0;background:none;box-shadow:none}
+${W} .tb-auftrag-uebersicht>li{border-width:0;border-radius:var(--jo-r);background:var(--jo-hauch)}
+${W} .mp{border-radius:var(--jo-r)}
+/* Anträge : l'examen d'un échange et son effet, sans barre bleue ni dégradé */
+${W} :is(.tpr,.eim){border-width:0;border-radius:var(--jo-r);background:var(--jo-flaeche);box-shadow:none}
+${W} :is(.tpr,.eim)::before{content:none}
+${W} :is(.tpr-kopf,.eim-kopf){background:none}
+/* Personal et Finanzen : dossiers, chantiers, sommes et listes de coûts sur le même fond clair ; le rouge est dans le nombre */
+${W} .sec :is(.ln-panel,.bst-card,.ki-tabelle,.st-pausch,.kf-lt-betraege:not(.kf-item *),.conf-pill:not(button)):not(#_){border-width:0;border-radius:var(--jo-r);background:var(--jo-hauch);box-shadow:none}
+${W} .sec table.st-rent :is(tbody,tfoot)>tr{border-width:0;border-radius:var(--jo-r);background:var(--jo-hauch);box-shadow:none}
+${W} .sec table.st-rent :is(tbody,tfoot)>tr>td{background:none}
+${W} .bst-card .bst-days{background:var(--jo-flaeche)}
+${W} .seg2:has(>button:first-child+button:last-child){border-radius:var(--jo-r)}
+${W} .bst-r{border-top:1px solid var(--jo-linie)}
+${W} .sec input.inp{text-overflow:ellipsis}
+${W} .sec .kf-liste:has(>.kf-item){gap:var(--jo-1);margin-inline:0}
+${W} .kf-liste:empty{border:0;box-shadow:none}
+/* un titre long garde ses mots entiers : son bouton passe dessous, à gauche */
+${W} .sec>.sec-h:has(>.sec-act>button,>button)>.sec-t{flex-basis:12rem}
+/* un lien dans une phrase : le doigt a ses 44 px, la phrase garde sa ligne */
+${W} button[data-ziel]:not([class]){padding-block:.8rem;margin-block:-.8rem}
 }
 `;

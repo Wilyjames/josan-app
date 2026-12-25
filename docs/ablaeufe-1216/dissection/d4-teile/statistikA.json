@@ -1381,7 +1381,7 @@
    "domaene": "geld",
    "regler": {
     "wo": [
-     "src/lib/autopilot/autopilot.js:62",
+     "src/lib/autopilot/autopilot.js:64",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:107"
     ],
@@ -1439,10 +1439,10 @@
       "5": "apprendre la Wirkung par catégorie des décisions passées (state:statistik.einstellungen.kostenmodell)"
      },
      "ausfuehrung": {
-      "1": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
+      "1": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:64) n'est appelé nulle part dans src/modules/statistik",
+      "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:64) n'est appelé nulle part dans src/modules/statistik",
+      "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:64) n'est appelé nulle part dans src/modules/statistik",
+      "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:64) n'est appelé nulle part dans src/modules/statistik",
       "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
@@ -1473,10 +1473,10 @@
       "5": "apprendre le taux d'acceptation par catégorie/Baustelle pour régler le seuil"
      },
      "ausfuehrung": {
-      "1": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
+      "1": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:64) n'est appelé nulle part dans src/modules/statistik",
+      "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:64) n'est appelé nulle part dans src/modules/statistik",
+      "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:64) n'est appelé nulle part dans src/modules/statistik",
+      "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:64) n'est appelé nulle part dans src/modules/statistik",
       "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
@@ -1500,10 +1500,10 @@
       "5": "aucun apprentissage utile hors des oppositions passées"
      },
      "ausfuehrung": {
-      "1": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
+      "1": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:64) n'est appelé nulle part dans src/modules/statistik",
+      "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:64) n'est appelé nulle part dans src/modules/statistik",
+      "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:64) n'est appelé nulle part dans src/modules/statistik",
+      "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:64) n'est appelé nulle part dans src/modules/statistik",
       "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     }
@@ -1539,7 +1539,7 @@
    "domaene": "geld",
    "regler": {
     "wo": [
-     "src/lib/autopilot/autopilot.js:62",
+     "src/lib/autopilot/autopilot.js:64",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:107"
     ],
@@ -1582,10 +1582,10 @@
       "5": "apprendre les montants récurrents réels"
      },
      "ausfuehrung": {
-      "1": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
+      "1": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:64) n'est appelé nulle part dans src/modules/statistik",
+      "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:64) n'est appelé nulle part dans src/modules/statistik",
+      "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:64) n'est appelé nulle part dans src/modules/statistik",
+      "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:64) n'est appelé nulle part dans src/modules/statistik",
       "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
@@ -1615,10 +1615,10 @@
       "5": "apprendre les faux doublons rejetés"
      },
      "ausfuehrung": {
-      "1": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
+      "1": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:64) n'est appelé nulle part dans src/modules/statistik",
+      "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:64) n'est appelé nulle part dans src/modules/statistik",
+      "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:64) n'est appelé nulle part dans src/modules/statistik",
+      "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:64) n'est appelé nulle part dans src/modules/statistik",
       "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     }
@@ -1660,7 +1660,7 @@
    "domaene": "geld",
    "regler": {
     "wo": [
-     "src/lib/autopilot/autopilot.js:62",
+     "src/lib/autopilot/autopilot.js:64",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:107"
     ],
@@ -1706,10 +1706,10 @@
       "5": "apprendre l'écart habituel entre Vorschlag et période corrigée par client"
      },
      "ausfuehrung": {
-      "1": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
+      "1": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:64) n'est appelé nulle part dans src/modules/statistik",
+      "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:64) n'est appelé nulle part dans src/modules/statistik",
+      "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:64) n'est appelé nulle part dans src/modules/statistik",
+      "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:64) n'est appelé nulle part dans src/modules/statistik",
       "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
@@ -1733,10 +1733,10 @@
       "5": "aucun"
      },
      "ausfuehrung": {
-      "1": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
+      "1": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:64) n'est appelé nulle part dans src/modules/statistik",
+      "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:64) n'est appelé nulle part dans src/modules/statistik",
+      "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:64) n'est appelé nulle part dans src/modules/statistik",
+      "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:64) n'est appelé nulle part dans src/modules/statistik",
       "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     }
@@ -1766,7 +1766,7 @@
    "domaene": "geld",
    "regler": {
     "wo": [
-     "src/lib/autopilot/autopilot.js:62",
+     "src/lib/autopilot/autopilot.js:64",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:107"
     ],
@@ -1810,10 +1810,10 @@
       "5": "aucun"
      },
      "ausfuehrung": {
-      "1": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
+      "1": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:64) n'est appelé nulle part dans src/modules/statistik",
+      "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:64) n'est appelé nulle part dans src/modules/statistik",
+      "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:64) n'est appelé nulle part dans src/modules/statistik",
+      "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:64) n'est appelé nulle part dans src/modules/statistik",
       "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     }
@@ -1855,7 +1855,7 @@
    "domaene": "geld",
    "regler": {
     "wo": [
-     "src/lib/autopilot/autopilot.js:62",
+     "src/lib/autopilot/autopilot.js:64",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:107",
      "src/modules/statistik/alarmGlocken.js:35 (statistik:alarm_glocken_raeumen_1121)"
@@ -1915,10 +1915,10 @@
       "5": "apprendre des seuils qui produisent des alarmes suivies d'effet"
      },
      "ausfuehrung": {
-      "1": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
+      "1": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:64) n'est appelé nulle part dans src/modules/statistik",
+      "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:64) n'est appelé nulle part dans src/modules/statistik",
+      "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:64) n'est appelé nulle part dans src/modules/statistik",
+      "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:64) n'est appelé nulle part dans src/modules/statistik",
       "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
@@ -1944,9 +1944,9 @@
      },
      "ausfuehrung": {
       "1": "src/modules/statistik/alarmGlocken.js:64 (sendeAlle — toujours, indépendamment du réglage : le niveau n'est pas lu)",
-      "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
+      "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:64) n'est appelé nulle part dans src/modules/statistik",
+      "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:64) n'est appelé nulle part dans src/modules/statistik",
+      "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:64) n'est appelé nulle part dans src/modules/statistik",
       "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     }
@@ -1982,7 +1982,7 @@
    "domaene": "geld",
    "regler": {
     "wo": [
-     "src/lib/autopilot/autopilot.js:62",
+     "src/lib/autopilot/autopilot.js:64",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:107",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:139 (ligne catalogue statistik_entscheidung 557ad598f7, src/modules/zwillingRegler/anker.js:269)"
@@ -2027,10 +2027,10 @@
       "5": "apprendre les mesures qui ont obtenu « Wirkung bestätigt »"
      },
      "ausfuehrung": {
-      "1": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
+      "1": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:64) n'est appelé nulle part dans src/modules/statistik",
+      "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:64) n'est appelé nulle part dans src/modules/statistik",
+      "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:64) n'est appelé nulle part dans src/modules/statistik",
+      "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:64) n'est appelé nulle part dans src/modules/statistik",
       "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
@@ -2054,10 +2054,10 @@
       "5": "aucun"
      },
      "ausfuehrung": {
-      "1": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
+      "1": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:64) n'est appelé nulle part dans src/modules/statistik",
+      "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:64) n'est appelé nulle part dans src/modules/statistik",
+      "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:64) n'est appelé nulle part dans src/modules/statistik",
+      "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:64) n'est appelé nulle part dans src/modules/statistik",
       "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     }
@@ -2105,7 +2105,7 @@
    "domaene": "geld",
    "regler": {
     "wo": [
-     "src/lib/autopilot/autopilot.js:62",
+     "src/lib/autopilot/autopilot.js:64",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:107",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:139 (ligne catalogue statistik_befund 3483b5a81b, src/modules/zwillingRegler/anker.js:268)",
@@ -2158,10 +2158,10 @@
       "5": "apprendre les porteurs/délais qui aboutissent"
      },
      "ausfuehrung": {
-      "1": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
+      "1": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:64) n'est appelé nulle part dans src/modules/statistik",
+      "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:64) n'est appelé nulle part dans src/modules/statistik",
+      "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:64) n'est appelé nulle part dans src/modules/statistik",
+      "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:64) n'est appelé nulle part dans src/modules/statistik",
       "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
@@ -2185,10 +2185,10 @@
       "5": "aucun"
      },
      "ausfuehrung": {
-      "1": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
+      "1": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:64) n'est appelé nulle part dans src/modules/statistik",
+      "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:64) n'est appelé nulle part dans src/modules/statistik",
+      "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:64) n'est appelé nulle part dans src/modules/statistik",
+      "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:64) n'est appelé nulle part dans src/modules/statistik",
       "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
@@ -2212,10 +2212,10 @@
       "5": "apprendre le délai réel entre tâche finie et effet mesurable"
      },
      "ausfuehrung": {
-      "1": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
+      "1": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:64) n'est appelé nulle part dans src/modules/statistik",
+      "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:64) n'est appelé nulle part dans src/modules/statistik",
+      "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:64) n'est appelé nulle part dans src/modules/statistik",
+      "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:64) n'est appelé nulle part dans src/modules/statistik",
       "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
@@ -2246,10 +2246,10 @@
       "5": "aucun"
      },
      "ausfuehrung": {
-      "1": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
+      "1": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:64) n'est appelé nulle part dans src/modules/statistik",
+      "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:64) n'est appelé nulle part dans src/modules/statistik",
+      "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:64) n'est appelé nulle part dans src/modules/statistik",
+      "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:64) n'est appelé nulle part dans src/modules/statistik",
       "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     }
@@ -2291,7 +2291,7 @@
    "domaene": "geld",
    "regler": {
     "wo": [
-     "src/lib/autopilot/autopilot.js:62",
+     "src/lib/autopilot/autopilot.js:64",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:107",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:139 (catalogue 954c411b44 et 557ad598f7)"
@@ -2342,9 +2342,9 @@
      },
      "ausfuehrung": {
       "1": "src/modules/zwillingZustand/assistenten.js:276 (statistikKonstate : constat au jumeau, seulement écran ouvert, niveau non lu)",
-      "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
+      "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:64) n'est appelé nulle part dans src/modules/statistik",
+      "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:64) n'est appelé nulle part dans src/modules/statistik",
+      "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:64) n'est appelé nulle part dans src/modules/statistik",
       "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     },
@@ -2368,10 +2368,10 @@
       "5": "apprendre l'écart prévu/obtenu par type de mesure"
      },
      "ausfuehrung": {
-      "1": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
-      "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:62) n'est appelé nulle part dans src/modules/statistik",
+      "1": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:64) n'est appelé nulle part dans src/modules/statistik",
+      "2": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:64) n'est appelé nulle part dans src/modules/statistik",
+      "3": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:64) n'est appelé nulle part dans src/modules/statistik",
+      "4": "Regler ohne Wirkung — aucun lecteur : autopilotDarf('geld') (src/lib/autopilot/autopilot.js:64) n'est appelé nulle part dans src/modules/statistik",
       "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (src/modules/zwillingRegler/etape7/stand.js:112)"
      }
     }
