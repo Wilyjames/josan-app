@@ -87,3 +87,14 @@ Méthode : une réparation = une petite branche sur la version en ligne, essais 
 - Mémoire du build : 6,59 Go au sommet avec le découpage, 6,56 sans (zug36), 134 et 132 s, machine de 16 Go. Le découpage n'y change rien.
 - En cours : `geteilt` sous 1 Mo, puis les 186 vues sur le dernier train.
 - Piège : un build de mesure sans l'étape du Service Worker (`vite build` seul) recharge la page une fois : mesurer avec `npm run build`.
+
+## 25.12., 02:15
+- **c9f52a0930b** (c4/start-kern-1224) et **30c789b9500** (c4/delta-ohne-worker-1225), dans « À poser ».
+- START-DIFFERENZ ne passe plus par le Worker : `/delta/liste.json` et `/delta/*.gz` sont de simples fichiers. Mesures : docs/schalter/start-differenz-1224.md.
+- En cours : c4/zp-daten-1224 (dates brutes, carte « Zwilling », rouges du train 41, planFrei « abgerechnet als » d'abord).
+- Piège, payé deux fois cette nuit : `c2-garde-hotes` construit l'app pendant ses essais. Jamais pendant un inventaire : Chromium meurt, et une vue manque sans qu'elle soit perdue.
+
+## 25.12., 02:55
+- **166c3cb5102** (c4/zp-daten-1224), dans « À poser ». **9fd5010e841** (c4/bisher-gelesen-1225) : pris pour le train 44.
+- Compte des écrans sur la tête du 43, avec et sans START-KERN : 46 vues, aucun élément perdu.
+- En cours : les rouges de la grande série sur c4/zug44-stand-0225 (styles.js, hf-lage 390, l4-sauvegarde-une-seule-lecture, k436).
