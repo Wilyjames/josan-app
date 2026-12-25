@@ -1086,9 +1086,9 @@ const ZUG25_APP = Object.freeze([
   // Zug 47 (25.12) : derselbe Wily in seiner Schublade und hinter der Stadt (fc620e482df, zwilling:wily_antwortet_1225, AUS) : <AssistentFrage> steht als `wily()` vor dem Rahmen, der Rahmen selbst ist Wort für Wort geblieben
   [" import { wilyStadtAn } from \"../modules/planspielFassung/josanStadt/wilyBruecke.js\";", ""],
   ["WilyStadt=faul(()=>import(\"../modules/planspielFassung/josanStadt/WilyStadt.jsx\")),", ""],
-  ["      const wily=(mehr=null)=>(<AssistentFrage {...mehr} ki=", TIROIR_RAHMEN + "          <AssistentFrage ki="],
-  [`}/>);   /* S2 25.12 : le même Wily dans son tiroir et derrière la ville (josanStadt/WilyStadt.jsx) */
-${TIROIR_RAHMEN}          {wily()}</JosanTiroir>{view==="mein_zwilling"&&wilyStadtAn()&&<WilyStadt wily={wily}/>}`, "}/>\n        </JosanTiroir>"],
+  [TIROIR_RAHMEN.replace("      return <div", "      const tor=(wily)=>(<div").slice(0, -1) + `{wily()}</JosanTiroir>{view==="mein_zwilling"&&wilyStadtAn()&&<WilyStadt wily={wily}/>}</div>);
+      const wily=(mehr=null)=>(<AssistentFrage {...mehr} ki=`, TIROIR_RAHMEN + "          <AssistentFrage ki="],
+  ["}/>);   /* S2 25.12 : le même Wily dans son tiroir et derrière la ville (josanStadt/WilyStadt.jsx) */\n      return tor(wily);\n    }}/>}", "}/>\n        </JosanTiroir>\n      </div>;}}/>}"],
   // Zug 47 (25.12) : vor jeder Geste im Material die Folge (2bc0e14b788, be52fc9fc42, zwilling:folgen_vor_geste_1224) ; Wily ändert einen Namen durch dieselbe Tür (74ba7fd6915)
   ["import { folgeFuer, folgeTun } from \"../modules/zwillingFolgen/folge.js\"; ", ""],
   ["import { umbenennenAnmelden } from \"../modules/stammdaten/umbenennenTuer.js\"; ", ""],
