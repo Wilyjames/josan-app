@@ -9,6 +9,7 @@ export const GELD_WIDERRUF = Object.freeze({
   azkMonatsentscheid: { porte: "azkMonatsentscheidZurueck", text: "Den Entscheid zum Arbeitszeitkonto zurücknehmen" },
   loehneFreigeben: { porte: "loehneFreigebenZurueck", text: "Die Freigabe zurücknehmen" },
   lohnFreigabeWeg: { porte: "lohnFreigabeWieder", text: "Den Lohn wieder freigeben" },
+  lohnFreigabenWeg: { porte: "lohnFreigabenWieder", text: "Diese Löhne wieder freigeben" },
   vorschussGenehmigen: { porte: "vorschussGenehmigenZurueck", text: "Die Genehmigung zurücknehmen" },
   vorschussAblehnen: { porte: "vorschussAblehnenZurueck", text: "Die Ablehnung zurücknehmen" },
   istZeitSetzen: { porte: "istZeitSetzenZurueck", text: "Die frühere Arbeitszeit wieder eintragen" },

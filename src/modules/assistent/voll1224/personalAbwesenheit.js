@@ -122,7 +122,7 @@ function ersatzTrennen(kopf, welt) {
 
 async function eintragenLesen(o) {
   const { kopf: ganz, grund } = eintragTrennen(o.satz, o.jetzt), { kopf, ersatz } = ersatzTrennen(ganz, o.welt), typ = /krank|\bau\b/iu.test(kopf) ? "krank" : "urlaub", k = await kern(), drole = o.kontext.drole;
-  if (!k.darfAbwesenheitErfassen(drole)) return weitergeben(o, typ, k, "macht"); const p = personenLesen(kopf, o.welt); if (p.halt) return p; const v = zeitImSatz(kopf, o.welt, o.jetzt) || (ersatz.length ? zeitImSatz(ganz, o.welt, o.jetzt) : null), leute = p.personen;
+  if (!k.darfAbwesenheitErfassen(drole)) return weitergeben(o, typ, k, "macht"); if (typ === "urlaub" && /\b(?:halbe[nrsm]?|ein\s+halber)\s+(?:urlaubs)?tag|\bhalbtags\b/iu.test(kopf)) return { halt: "Halbe Urlaubstage kennt die App nicht. Ein ganzer Tag geht, oder du kürzt die Schicht im Plan." }; const p = personenLesen(kopf, o.welt); if (p.halt) return p; const v = zeitImSatz(kopf, o.welt, o.jetzt) || (ersatz.length ? zeitImSatz(ganz, o.welt, o.jetzt) : null), leute = p.personen;
   const zeilen = [...(leute.length ? [[leute.length === 1 ? "Person" : "Personen", namen(leute.map((x) => x.name))]] : []), ...(v ? [["Zeitraum", spanne(v)]] : [])];
   if (!leute.length || !v || v.monat) return { halt: `Wily braucht ${[!leute.length && "die Person", (!v || v.monat) && "die Tage"].filter(Boolean).join(" und ")}. Zum Beispiel: ${typ === "krank" ? "Melde Max Muster von heute bis Freitag krank" : "Trag für Max Muster Urlaub ein, vom 04.01. bis 08.01."}`, zeilen };
   const roh = await antraegeLesen(o); if (!Array.isArray(roh)) return { ...UNGELESEN, zeilen }; const { abwesenheitUeberschneidung, ueberschneidungWort, ueberschneidungZeitraum } = await import("../../abwesenheit/logic.js");
