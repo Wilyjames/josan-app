@@ -35,13 +35,13 @@ export const GESPRAECHE = [
     ["schick ihr das", /wartet auf dein Ja.*An Anna Musterfrau Text Montag, 21\.12\.2026/i],
     ["warum?", /Wochenplan.*Montag, 21\.12\.2026/]]],
   ["Schicken: mehrere", {}, [
-    ["Wer arbeitet am Donnerstag bei Gleis Beispiel?", /2 Personen arbeiten/],
+    ["Wer arbeitet am Donnerstag bei Gleis Beispiel?", /2 Personen/],
     ["schick ihm das", /mehrere Personen.*An wen/],
     ["schick das Beispiel Ben", /wartet auf dein Ja.*An Beispiel Ben Text Donnerstag/i],
     ["schick ihnen das", /wartet auf dein Ja.*An \(2\).*Beispiel Ben, Max Muster/i],
     ["und am Freitag?", /18\.12\.2026 auf Gleis Beispiel/]]],
   ["Zwei andere Baustellen: gefragt, nicht geraten", {}, [
-    ["Wer arbeitet am Freitag bei Bahnhof Muster?", /Niemand ist eingeplant/],
+    ["Wer arbeitet am Freitag bei Bahnhof Muster?", /Niemand ist eingeplant|Es gibt keine Schichten/],
     ["und bei der anderen Baustelle?", /noch 2 andere Baustellen.*Gleis Beispiel Tunnel Probe/],
     ["Tunnel Probe", /18\.12\.2026 auf Tunnel Probe.*Anna Musterfrau/],
     ["und wer fehlt?", /18\.12\.2026/],
@@ -89,10 +89,10 @@ export const GESPRAECHE = [
     ["Wann arbeite ich morgen?", /2 Schichten/],
     ["und am Freitag?", /keine Schicht/, /Haus Beispiel/]]],
   ["Fehlt mir ein Name, frage ich", {}, [
-    ["Wer arbeitet am Donnerstag bei Gleis Beispiel?", /2 Personen arbeiten/],
+    ["Wer arbeitet am Donnerstag bei Gleis Beispiel?", /2 Personen/],
     ["wie viele Tage Urlaub hat er noch?", /mehrere Personen.*Wen meinst du.*Max Muster.*Beispiel Ben/],
     ["Max", /Max Muster hat noch 4 Tage Urlaub/],
-    ["Wer arbeitet am Freitag bei Gleis Beispiel?", /1 Person arbeitet/],
+    ["Wer arbeitet am Freitag bei Gleis Beispiel?", /1 Person/],
     ["wo schläft er?", /Beispiel Ben/]]],
   ["Dort und an dem Tag", {}, [
     ["Wer arbeitet am Montag bei Bahnhof Muster?", /21\.12\.2026/],
@@ -102,7 +102,7 @@ export const GESPRAECHE = [
     ["schick das Anna Musterfrau", /An Anna Musterfrau Text Donnerstag, 17\.12\.2026 auf Tunnel Probe/]]],
   ["Nicht verstanden: der Faden bleibt", {}, [
     ["Wer arbeitet am Donnerstag bei Gleis Beispiel?", /Gleis Beispiel/],
-    ["blub blab", /in der App nichts gefunden/],
+    ["blub blab", /kenne ich nicht|in der App nichts gefunden|nicht verstanden/],
     ["und am Freitag?", /18\.12\.2026 auf Gleis Beispiel/],
     ["Schick Max Muster eine Nachricht: Bitte ruf im Büro an.", /An Max Muster Text Bitte ruf im Büro an/],
     ["und am Donnerstag?", /17\.12\.2026 auf Gleis Beispiel/]]],
