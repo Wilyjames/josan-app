@@ -65,3 +65,7 @@ Plan et partage : WILY-ALLE-AUFTRAEGE-1225.md. Fenêtres relancées : A1 (disque
 
 ## 15:10 et 15:15 · « Il faut l'entraîner, à chaque fois, lui dire comment il doit répondre », « sans IA », « corriger ses erreurs, lui apprendre à faire ce qu'il doit faire »
 - MA-1 : entraînement en continu du lecteur sans IA, WILY-TRAINING-1225.md. SMART-4 : « Falsch verstanden? » sous chaque réponse, écran « Wily trainieren ». A5 : wily_lernt est vide en production, vérifier que les phrases arrivent. Z0 : examen après chaque passage, verdict pour la clé du lecteur.
+
+## 15:20 · « Optimiser les 9 moteurs, ultra performants, précis, justes ; animations en temps réel, jamais interrompues, un feeling réel »
+- Cause lue (teile/c3-bild.js) : étapes de 2,8 s avec carte refaite, arrêt à l'ouverture d'une fenêtre ou d'une maison, « Jetzt » qui se fige.
+- JUMEAU-1 : scène continue à l'heure réelle, mesure images par seconde et arrêts, vidéo avant/après. MAQUETTE : le mouvement. JUMEAU-3 : Fristen, Wirkung, Machbarkeit, Ziel, Empfehlung. SMART-3 : Absicherung, Mehrkosten, Autopilot, Erfahrung. MOTEURS-PREUVE-1225.md.
