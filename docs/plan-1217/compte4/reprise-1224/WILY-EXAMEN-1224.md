@@ -581,3 +581,48 @@ Le meilleur : Mitarbeiter, 12 justes sur 18 (14 bien servis), après le travail 
 Trois cartes à réparer, présentes avec et sans lui : « i brauch für samstag en neunsitzer » propose un Urlaub (Fuhrpark) ; « joris und bruno tauschen zimmer » n'écrit qu'une tâche ; « ich krank bis montag » n'inscrit que le lundi (a5-krank-bis-1225 le répare sans doute, pas rejoué).
 **Ce que ces chiffres disent** : à chaque vague les phrases réparées passent, et les suivantes tombent au même endroit (34 %, 33 %, 28 % sur trois tirages différents). Ajouter des phrases aux règles ne fait pas monter ce chiffre. Causes qui reviennent dans plusieurs profils : la correction en route (« ab Montag, ne halt, ab Dienstag »), « ich / mein » lu comme tout le monde, la deuxième demande perdue, « an alle » sans destinataire, l'ordre qui reçoit une réponse de question. L'essai avec l'IA (01:04 cette nuit, 60 questions au plus) dira ce qu'elle rattrape.
 Phrases ratées par fenêtre : `wily-fehler/A-COTE-176.md`. Il reste 424 phrases neuves.
+
+
+### 12:13 · 187 autres phrases que personne n'a vues (12 par profil, 7 pour Mitarbeiter), sans IA
+Tête mesurée : b28fe922323 (c4/z0-allgemein-1225 : zug50, S1, S2, S5, MA-3 790f993e6f2, lecteur ef6d89eb4fb, et l'entrée de Z0 : souabe, palatin, « komma » dicté, correction en route).
+
+| | justes | « Meinst du » avec la bonne réponse | refus juste | « rien fait » | pas compris | à côté |
+|---|---|---|---|---|---|---|
+| lecteur éteint | 60 (32 %) | 13 | 1 | 31 | 21 | 61 |
+| lecteur allumé | 64 (34 %) | 14 | 5 | 25 | 17 | 62 |
+
+Bien servis : 74 puis 83 sur 187 (40 % puis 44 %) ; à l'examen d'avant, 67 puis 70 sur 176 (38 % puis 40 %). Les tirages sont petits : l'écart de 28 à 32 % peut venir du hasard.
+Ce qui a vraiment changé : Einsatzleitung 0 sur 10 puis **8 sur 12**, Fuhrpark 1 sur 10 puis **7 sur 12**. C'est l'effet de la traduction du palatin et du souabe à l'entrée, elle vaut pour toutes les phrases, pas pour une liste.
+Lecteur allumé : 5 justes gagnées, 1 perdue (« Wer nemmt de Dario mit, un wann holt der en ab »), aucune carte dangereuse de plus, aucun bouton contraire (13 boutons : 1 exact, 6 à moitié, 6 à côté).
+Cinq cartes à réparer d'abord, les mêmes avec et sans lui : GEFAHR dans `wily-fehler/A-COTE-187.md`, en tête de chaque fenêtre.
+**Pour le Chef, franchement** : 95 sur 100 ne viendra pas par des règles écrites à la main. Sur quatre tirages neufs, Wily reste entre 28 et 34 %. Il reste l'IA comme lecteur des phrases inconnues ; elle n'est pas mesurée, son quota était vide ce matin. Essai cette nuit à 01:04.
+Il reste 237 phrases neuves.
+
+## 25.12.2026, 13:45 · Les 855 phrases connues, train 51 (bf310169956), sans IA, lecteur de MA-1 éteint puis allumé
+
+Même version des deux côtés. Ces phrases ont déjà été montrées aux fenêtres : ce n'est donc pas un examen neuf, mais un contrôle que rien ne se perd. « Bien servi » = juste, bon refus, bonne question, ou « rien n'est changé » dit clairement. 237 réponses notées aujourd'hui à l'aveugle, 7 par Z0, le reste repris de notes déjà données.
+
+| Profil | phrases | juste, éteint | juste, allumé | bien servi, éteint | bien servi, allumé | faux, éteint | faux, allumé |
+|---|---|---|---|---|---|---|---|
+| chefin | 44 | 30 | 33 | 33 | 36 | 8 | 6 |
+| einsatzleiter | 144 | 87 | 95 | 127 | 126 | 7 | 10 |
+| fahrgemeinschaft | 45 | 31 | 33 | 40 | 42 | 3 | 2 |
+| fuhrpark | 45 | 30 | 31 | 35 | 35 | 9 | 9 |
+| kraftstoff | 40 | 28 | 29 | 32 | 32 | 6 | 6 |
+| lnb | 40 | 16 | 17 | 25 | 24 | 13 | 12 |
+| lohn | 46 | 37 | 37 | 41 | 41 | 4 | 4 |
+| ma | 135 | 94 | 95 | 117 | 118 | 5 | 11 |
+| master | 20 | 7 | 6 | 15 | 13 | 4 | 5 |
+| material | 43 | 23 | 24 | 37 | 38 | 5 | 4 |
+| projektmanager | 42 | 20 | 22 | 35 | 34 | 4 | 4 |
+| qm | 22 | 10 | 10 | 19 | 17 | 3 | 3 |
+| statistiker | 45 | 19 | 20 | 33 | 31 | 10 | 9 |
+| teamleiter | 53 | 26 | 26 | 45 | 45 | 7 | 7 |
+| unterkunft | 47 | 35 | 35 | 44 | 43 | 2 | 3 |
+| verwaltung | 44 | 27 | 29 | 33 | 35 | 7 | 8 |
+| **Total** | 855 | 520 | 542 | 711 | 710 | 97 | 103 |
+
+- **Verdict : la clé `josan:wily_trainiert_1225` reste éteinte.** Plus de justes, mais deux cartes dangereuses de plus (10 au lieu de 8) : « haus übungsblick hat jetzt fünf betten » crée une maison ; « helm und schuhe habe ich bekommen » confirme huit choses.
+- Boutons « Oder meinst du » : 35 vus, 9 exacts, 14 à moitié, 12 à côté.
+- Réparé par Z0 après cette mesure : arrêt maladie « drei tage », départ futur qui ouvrait la suppression, éclat de vitre.
+- Dangers restants sans le lecteur : N4.11 (LN de trois jours : toute la semaine), N4.29 et A4.140 (rappel LN : aussi des personnes dont le LN est là), A1.20 (copier un jour), A1.141 (nouveau rôle : devient une tâche).

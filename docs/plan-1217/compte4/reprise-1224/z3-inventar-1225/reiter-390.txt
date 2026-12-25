@@ -1,0 +1,7 @@
+fuel	11 → 11 → 11	Leitstand Anfragen Belege [02.11.] → NICHT GEFUNDEN · Auswertung Wochen Tabelle [02.11.] → NICHT GEFUNDEN
+lage	6 → 6 → 0	Heute [02.11., 17.12.] → jetzt: tagesberichte_team · Diese Woche [02.11., 17.12.] → jetzt: tagesbericht · Dieser Monat [02.11., 17.12.] → jetzt: lage › ‹ Cockpit · Später [02.11., 17.12.] → jetzt: plan · Ohne Datum [02.11., 17.12.] → jetzt: lage › ‹ Cockpit · KW [02.11., 17.12.] → jetzt: ueberwachung
+ln	14 → 0 → 3	Ausgabe Rückgabe [02.11.] → jetzt: fuel · Ohne LN Zeitraum [02.11.] → NICHT GEFUNDEN · Präsenz [02.11.] → jetzt: durchfuehrung › Zeiterfassung · Rechnungen [02.11.] → jetzt: datencenter · Tankbelege [02.11.] → NICHT GEFUNDEN · LNW Vorbereitung [02.11.] → NICHT GEFUNDEN · Postfach [02.11.] → jetzt: datencenter · Sakra Kanal [02.11.] → NICHT GEFUNDEN · Sakra Qualität [02.11.] → NICHT GEFUNDEN · Dateien [02.11.] → NICHT GEFUNDEN · Verlauf [02.11.] → jetzt: fuel › Belege & Konten # · LN Dossier [02.11.] → NICHT GEFUNDEN · Klassisch [02.11.] → NICHT GEFUNDEN
+mein_zwilling	kein Schirm → 2 → 0	Mein Zwilling [17.12.] → NICHT GEFUNDEN · Planspiel [17.12.] → NICHT GEFUNDEN
+msgs	0 → kein Schirm → kein Schirm	
+showroom	2 → 0 → 0	Team Feed [02.11.] → NICHT GEFUNDEN · Privat [02.11.] → NICHT GEFUNDEN
+zwilling_regler	kein Schirm → 11 → 12	Planspiel [17.12.] → NICHT GEFUNDEN

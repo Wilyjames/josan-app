@@ -33,3 +33,14 @@ Clés récentes éteintes : 29 sur 2 109.
 | Coûts de paie août à décembre | **recalculés en production** | 11:00, cinq mois, 0 erreur |
 | Wily fait les ordres | Mitarbeiter 59/59, Teamleiter 60/60, bureau 350/409 | joué ou prouvé hors production ; part avec le 48 et le 49 |
 | Wily comprend sans IA | 28 à 30 % sur 176 phrases neuves | nouvelle méthode donnée à MA-1 |
+- 12:33 « Il n'y a plus le Vollbild modus dans le Zwilling » → cause trouvée, LOTS-VILLE le remet, 51.
+- 12:35 « Comment on utilise le moteur inversé ? » → expliqué : moteur « Woche » (Wochenziel) dans la ville.
+- 12:45 « le truc inversé est très mal fait… même pas un peu compréhensif. Comment tu peux appeler ça Woche ? » → JUMEAU-1 le refait maintenant : nom « Ziel », trois temps (question, étapes, un bouton) ; JUMEAU-3 passe les huit autres moteurs au même test.
+
+## 13:18 et 13:30 · Planification et salaire : des recommandations, jamais automatiquement ; seule l'Einsatzleitung planifie
+- **En ligne test et production 13:35** : clé `planung:nur_einsatzleitung_1225`, migrations 20261224019800 et 019900 (c4/zug52-stand-1318, 7e859dfed46), banc 5/5, inverses.
+- Mesuré en production : 198 Abläufe bornés à « proposition, attend un Ja » ; 432 réglages descendus à 3 (l'avant est dans zwilling_regler_verlauf) ; 0 peut encore partir seul ; personne ne peut les remonter. Rien de planifié n'était jamais parti seul.
+- `autopilot:plan_1214` et `autopilot:res_1214` éteintes test et production (13:20).
+- **Changement de droits** : Ja, Nein, Rückgängig d'une proposition de planification = Einsatzleitung et Administrator (7 comptes) ; les 14 autres comptes du bureau lisent « Das entscheidet: Einsatzleitung. » Paie : qui dit Ja ne change pas.
+- **Pas encore fait** : planifier à la main dans les écrans (A5, clé `planung:hand_nur_einsatzleitung_1225`, livrée éteinte, tableau des gestes par profil avant d'allumer).
+- Règle pour toutes les fenêtres : aucun texte « wird automatisch … » ni délai de 24 h pour un geste de planning ou de paie.

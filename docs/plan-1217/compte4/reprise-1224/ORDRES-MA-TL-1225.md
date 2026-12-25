@@ -9,19 +9,30 @@ Le bureau est chez S2, avec le même essai. Monde inventé, app construite, vrai
 
 - Joué à 390 et à 1440 pour les deux profils.
 - Première série : 2 restants chez le Teamleiter, réparés puis rejoués. `ln-a2` : « KW 52 » tapé après une carte partait vers une vieille phrase ; il va maintenant à la carte ouverte. `qm-a5` : Wily disait « noch keiner erfasst » alors que ce profil ne lit que ses propres entrées ; il le dit et propose de le donner au Qualitätsmanagement.
-- Code : `c4/wily-suite-1224` @ d7bad840abe607faf73762d5f7ffe1c43c055a91. La grande série a tourné sur c38da474e30 ; ce qui a changé depuis a été rejoué à part.
+- Code : `c4/wily-suite-1224` @ b7200c87b6fb8ba76e06e6f059fda37284f10516. La grande série a tourné sur c38da474e30 ; ce qui a changé depuis a été rejoué à part.
 - Rejouer : `node scripts/josan-handeln-1223/bis-zum-ende.mjs --drole mitarbeiter|teamleiter --breite 390|1440 --saetze …/bis-zum-ende-ma-1225.json|bis-zum-ende-tl-1225.json`.
 
 Pas joué : l'envoi réel d'un Leistungsnachweis par e-mail (le banc n'a pas d'envoi) ; la production ; un vrai téléphone.
 Réparé après coup (rejoué dans l'app) : la carte du Teamleiter ne promet plus une « Funktion » qu'il n'a pas le droit d'écrire, elle dit que la Verwaltung l'inscrit. Et après un « Rückgängig » du Mitarbeiter, Wily n'annonce plus « wartet auf Netz » à tort.
 
-Reste côté serveur (pour MA-3) : quand le Mitarbeiter reprend Absage, Kollege fehlt, Mitfahrt ja/nein ou Tankgeld, sa demande est bien reprise, mais le serveur refuse (403, `state:notifv2`) de retirer la cloche déjà partie au bureau. Elle y reste.
+Corrigé à 12:25 : la cloche qui « reste au bureau » (403) venait de mon banc, qui ne prenait pas deux réglages de la production (`notifications` = tables, `notifications:kv` = aus). Vu par MA-3, rejoué ici avec ces réglages : aucun refus, **pas de migration**. Le banc les a maintenant. Les 60 phrases du Mitarbeiter rejouées ainsi : 59 exécutées, 1 réponse.
+
+Trouvé avec ces réglages et réparé : un message à un collègue qui n'est sur aucun chantier avec moi partait dans un chat qu'il ne voit pas, et Wily disait « erledigt ». Maintenant Wily le dit et propose de passer par le bureau. « Ich nehme den Tausch mit Arvid an » garde le nom. « Ist mein Krankenschein angekommen? » est juste aussitôt après l'envoi.
 
 ## Les 11 phrases « à côté » de Z0 (A-COTE-161, partie S5) : 11 sur 11
 Rejouées dans l'app. Handlampen, Batterien, commandes en cours, 50 Warnleuchten, remplacement du Rottenwarngerät, deux pleins le même jour, Kombi 3 + Kombi 4 : la bonne réponse. Voiture + « sag allen Bescheid » : toute la voiture, pas les 24. Urlaub ja / nein, devis + rappel, machine à laver + rappel : les deux demandes ont leur suite. Pour Piet il n'y a pas de demande d'Urlaub dans le monde d'essai, et Elif n'a pas de liste de tâches : Wily le dit, et propose un message à Elif.
 
 ## Trouvé au bureau en rejouant les 86 ordres (master, 1440)
 La garde des cartes arrêtait à tort « Plane … vom … bis … », « Kopiere … auf … », Nachtrag, Audit-Probe et Meldung an den Auftraggeber (« finde ich … nicht wieder »). Réparé et rejoué : Kopieren, Nachtrag, Audit-Probe, Meldung et Kundentermin s'exécutent. La série des 86 : 55 exécutés avec retour, 6 exécutés sans retour, 3 qui ouvrent l'écran, 22 qui répondent ou disent ce qui manque. Les Nachtrag, Audit-Probe et Meldung ont été rejoués après cette série.
+
+## « Erledigt », mais personne ne le lit (demande de COORD, 25.12. 12:24) : 5 fautes, 5 réparées
+Méthode : une personne écrit par Wily, puis le DESTINATAIRE ouvre son propre appareil, et la base est relue (`scripts/josan-handeln-1223/wer-sieht-es-1225.mjs`).
+1. « Schreib meinem Team … » partait dans l'ancien chat par jour, qu'aucun écran n'ouvre. Maintenant : le chat du chantier et de la semaine. Vu sur le téléphone d'Alba.
+2. « Schreib der Disposition … » arrivait sans cloche ; à la main, la cloche sonne. Maintenant elle sonne chez l'Einsatzleitung.
+3. Le bureau écrit à une personne sans compte actif (jamais inscrite, ou sortie) : le serveur donnait la nouvelle à la Verwaltung et Wily disait « durchgeführt ». Maintenant la carte le dit avant le « Ja », rien ne part à cette personne, et le numéro est donné s'il est connu. Pareil pour l'équipe, « Plan senden », l'Absage et toute carte qui promet « bekommt eine Nachricht ».
+4. Un Mitarbeiter ne pouvait pas écrire à une Abteilung (« Schreib dem LN-Management … » : refusé ; « Frag die Lohnbuchhaltung … » : arrivait ailleurs). Maintenant : le chat de cette Abteilung. Vu chez LN-Management et Lohn.
+5. Au bureau, « Schreib der Lohnbuchhaltung: … » n'était pas compris, et « Informiere die Verwaltung: Enno zieht um » devenait « changer l'adresse ». Maintenant le texte part tel quel.
+La règle du compte est celle de l'envoi, lue au serveur sans rien écrire ; pas de migration. Pas joué en production ni sur un vrai téléphone.
 
 ## Mitarbeiter
 

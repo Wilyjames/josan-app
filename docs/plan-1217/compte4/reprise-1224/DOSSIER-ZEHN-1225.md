@@ -12,6 +12,8 @@ Banc : `scripts/dossier-1225/zehn.mjs`, branche `c4/dossier-zehn-1225` @ 82d029f
 | 9 | Bett oder Fahrt bricht ab | 10/10 | vert aussi à l'heure réelle, un vendredi à 11 h (réparation 721feaa2d67) |
 | 10 | Nachgelesen am Tag danach | 6/6 avec cfab7fdaae2 | « geprüft » le lendemain était déjà là, dans « Mein digitaler Zwilling » : le banc regardait dans Wily. « Wieder offen » manquait vraiment chez la Geschäftsführung : réparé |
 
+12:10, les têtes de SMART-2 (47be9a4922e), SMART-3 (7eb391649f5) et le lot cfab7fdaae2 réunis sur le train 49 (a87dadf112c) : 5 et 10 rejoués, 8/8 et 6/6, à 1440 et 390. « Danach fehlen noch 2 Personen. » et « Wieder offen: war gestern um 12:05 gelöst. » se lisent bien.
+
 Pas dans Wily : la page Smart ne montre ni « gestern gelöst » ni « wieder offen » pour cette Schicht. Le banc le note, sans le compter.
 
 Carte de clés : `compte4/passation-coord2/listes/cles.tsv` (24.12.). Avec CLES-AVANT-1222-CORRIGE ou CLES-PROD-1330, c'est l'ancienne page qui s'ouvre, et « Mein Überblick » ne nomme pas la Baustelle.
