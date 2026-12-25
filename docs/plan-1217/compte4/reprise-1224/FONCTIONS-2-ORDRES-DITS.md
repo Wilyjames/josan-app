@@ -214,3 +214,15 @@ Whisper en premier est donc écarté. Reste mal entendu : « Wer hat heute noch 
 | Phrase juste, mais Wily demande : sans accent | 5 / 337 |
 | avec accent français | 12 / 103 |
 | dans le bruit | 15 / 69 |
+
+## Dictée du Tagesbericht, suite (25.12., lot 0932d44bd06, clé `tagesbericht:diktat_geraet_1225`)
+
+| Essai (voix fabriquées, texte entier exact) | avant | maintenant |
+|---|---|---|
+| Dans l'app, 18 dictées | 8 | 16 |
+| Dans l'app, 15 phrases jamais vues | — | 11 |
+| Hors de l'app, 30 phrases neuves | 14 | 20 |
+| Les mêmes, bruit de chantier | 14 | 19 |
+| Fort accent français, 30 phrases | 0 | 0 |
+
+Mots peu sûrs soulignés, à toucher pour corriger. Ensuite : la dictée du Chat.

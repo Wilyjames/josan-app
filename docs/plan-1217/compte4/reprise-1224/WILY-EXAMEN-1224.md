@@ -484,3 +484,19 @@ Clé `josan:namen_1224` allumée. Notes : quatre lecteurs sans le code ; Z0 en a
 | 8 | Carte vide : « Öffnen und zeigen », « Nachricht » sans texte, « Krankmeldung » sans personne | S2 4, A5 1, MA-1 1, S1 1, S5 1 |
 
 D'abord : `wily-fehler/passage3-train43/CARTES-DANGEREUSES.md` (35). Ensuite les listes S1, S2, S5, A5, MA-1, MA-3 du même dossier. Ces phrases ne sont plus secrètes.
+
+## 25.12.2026, 05:25 · Mesure neuve sur la tête du train 45 (dd1cd2701d7), 160 phrases jamais montrées, sans IA
+
+| | justes | bonne question en retour | juste refus (droit) | honnête « rien fait » | pas compris | faux |
+|---|---|---|---|---|---|---|
+| 160 en tout | 37 (23 %) | 10 | 4 | 28 | 14 | 67 (42 %) |
+| 80 questions | 27 (34 %) | 4 | 2 | 0 | 9 | 38 |
+| 80 ordres | 10 (13 %) | 6 | 2 | 28 | 5 | 29 |
+
+Passage 3 (train 43) : 22 %, 31 % des questions, 9 % des ordres. Donc un point de mieux sur des phrases neuves, c'est dans la marge d'erreur. Cette fois les phrases étaient plus dures : une sur six contient deux demandes, et le dialecte est plus fort.
+Cartes ou boutons dont le « Ja » aurait fait autre chose : 2 sur 160 (passage 3 : 35 sur 960), et 2 sur les 40 de MA-1.
+Les 40 de MA-1 (questions et congés) : 11 justes, 2 « Meinst du … » avec la bonne question, 2 justes refus, 13 faux, 12 pas compris.
+
+Les causes les plus fréquentes : ① le bon sujet mais pas la donnée demandée (vue d'ensemble, autre mois, autre chantier) ; ② un ordre que Wily ne sait pas faire ou ne remplit pas (57 des 80 ordres) ; ③ des mots de dialecte ou de tous les jours pas compris (« kaschta zwoi », « lappa », « offene posten », « geschdern » pris pour un nom) ; ④ deux demandes dans une phrase, la deuxième se perd sans le dire (3 justes sur 33) ; ⑤ question et ordre confondus.
+Listes : wily-fehler/neu160-train45.md, wily-fehler/neu40-ma1-train45.md.
+Réglages : mêmes clés que le passage 3 ; `josan:motor_namen_1225` et `ma:klare_worte_1225`, allumées en production, étaient éteintes ici. Pas testé : IA allumée, vrai téléphone, vrai micro.
