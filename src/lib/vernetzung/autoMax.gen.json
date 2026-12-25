@@ -3267,7 +3267,7 @@
   },
   "DL.lohn.fuhrparkAbzugEntscheiden": {
    "domaene": "lohn",
-   "deckel": 3,
+   "deckel": 4,
    "gesten": 4,
    "paie": true,
    "lohnPas": [
@@ -3426,7 +3426,7 @@
   },
   "DL.lohn.monatAbschluss": {
    "domaene": "lohn",
-   "deckel": 2,
+   "deckel": 4,
    "gesten": 6,
    "paie": true,
    "lohnPas": [
@@ -3491,7 +3491,7 @@
   },
   "DL.lohn.sammelFreigabe": {
    "domaene": "lohn",
-   "deckel": 3,
+   "deckel": 4,
    "gesten": 3,
    "paie": true,
    "lohnPas": [

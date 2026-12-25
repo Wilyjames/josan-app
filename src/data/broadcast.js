@@ -12,6 +12,8 @@ import { queryClient } from "./queryClient.js"; import { frischEreignis } from "
 import { kanalStatusLeser, kanalAbsichtlichSchliessen } from "../lib/kanalstatus.js";
 
 export const DEBOUNCE_MS = 500;
+/** Live (25.12.2026) : « une ligne au journal » ne périme rien d'autre ; les données ont leurs propres sonnettes. */
+export const STILLES_THEMA = "verlauf";
 
 // ------------------------------------------------------------
 //  M10-B5 (04.12.2026) — UN TOPIC, UN CANAL, PLUSIEURS ÉCRANS.
@@ -38,7 +40,7 @@ function themaOeffnen(topic) {
         config: { private: true, broadcast: { self: false } },
       });
       channel.on("broadcast", { event: "*" }, () => {
-        try { frischEreignis("rpc:"); } catch { /* LOT FRAÎCHEUR : un message temps réel → les portes Team gardées sont oubliées */ }
+        if (topic !== STILLES_THEMA) try { frischEreignis("rpc:"); } catch { /* LOT FRAÎCHEUR : un message temps réel → les portes Team gardées sont oubliées */ }
         for (const a of [...t.abonnes]) { try { a(); } catch { /* un abonné n'en bloque pas un autre */ } }
       });
       // n°342 : le `.catch` ci-dessous n'attrape que l'échec de l'IMPORT. Le

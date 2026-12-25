@@ -35,7 +35,9 @@ function verlaufTeil(V, D1, KENN, { bsI, maI }, kw, jetzt) {
   /* Stelle 10 einer Zeile, wenn Personen im Plan bewegt wurden: [tausch | raus | rein …, Tage der Schichten, die Person davor, was das noch ändert] */
   /* vs: bis hierher zurück (ms) ist der Verlauf gelesen ; fehlt es, ist er ganz da. Mehr holt die Seite mit { art:'lesen', verlaufAb } */
   /* kor: 1 = diese App liefert zu einer Korrektur beide Werte ; ohne sie sagt die Seite „noch nicht“ statt 0 */
-  return { kor: 1, e, t: T.l, w: W.l, hl: HL.l, ar: AR.l, t0, vs: V.seit || null, zs: ja.filter((k) => k >= 0).sort((a, b) => a - b), za: ja.length }
+  /* fi: [Platz, Kennungen …] : ab diesem Platz (acht Tage zurück) die Kennung jeder Zeile im Verlauf der App, damit der Film zu jeder Geste sagen kann, woher er sie hat */
+  const f0 = EV.findIndex((x) => Date.parse(x.t) >= jetzt - 8 * 864e5), fi = f0 < 0 ? [0] : [f0, ...EV.slice(f0).map((x) => String(x.id || '').slice(0, 13))]
+  return { kor: 1, e, fi, t: T.l, w: W.l, hl: HL.l, ar: AR.l, t0, vs: V.seit || null, zs: ja.filter((k) => k >= 0).sort((a, b) => a - b), za: ja.length }
 }
 
 /* ---------- Fälle ---------- */
@@ -147,7 +149,7 @@ export function restForm({ D1, KENN, mitarbeiter, heute, kw, jetzt, BAU: BAU0 = 
   /* K1 rechnet die drei Horizonte (KOMMTBAU: h1, heute, h7, hUhr) und die Szenarien (SZENBAU: s, sUhr) von jetzt an neu: beide legen sich über das, was in den Häusern steht */
   if (kommtH && m.kommt && m.kommt.k) { const von = { '1h': kommtH.h1, heute: kommtH.heute, 7: kommtH.h7 }; for (const h of m.kommt.k.h) Object.assign(h, von[h.k]); if (kommtH.hUhr) m.kommt.k.hUhr = kommtH.hUhr }
   if (haltS && m.halt && m.halt.h) { m.halt.h.s = haltS.s; if (haltS.sUhr) m.halt.h.sUhr = haltS.sUhr }
-  const D2 = { f, ...(v.kor ? { kor: 1 } : {}), e: v.e, t: v.t, w: v.w, hl: v.hl, ar: v.ar, t0: v.t0, ...(v.vs ? { vs: v.vs } : {}), zs: v.zs, za: v.za, m, um: s(MOTOREN && MOTOREN.quelle), sh: teil('stunde', STUNDE, () => stunde(STUNDE, KENN)), pr: teil('profile', PROFILE, () => profile(PROFILE)), si: teil('signale', SIGNALE, () => signale(SIGNALE)), ab: teil('ablaeufe', ABLAEUFE, () => ablaeufe(ABLAEUFE)), ei: teil('einstellen', EINSTELLEN, () => einstellen(EINSTELLEN)) }
+  const D2 = { f, ...(v.kor ? { kor: 1 } : {}), e: v.e, ...(v.fi && v.fi.length > 1 ? { fi: v.fi } : {}), t: v.t, w: v.w, hl: v.hl, ar: v.ar, t0: v.t0, ...(v.vs ? { vs: v.vs } : {}), zs: v.zs, za: v.za, m, um: s(MOTOREN && MOTOREN.quelle), sh: teil('stunde', STUNDE, () => stunde(STUNDE, KENN)), pr: teil('profile', PROFILE, () => profile(PROFILE)), si: teil('signale', SIGNALE, () => signale(SIGNALE)), ab: teil('ablaeufe', ABLAEUFE, () => ablaeufe(ABLAEUFE)), ei: teil('einstellen', EINSTELLEN, () => einstellen(EINSTELLEN)) }
   /* G11: die Zahlen im Kopf der Stadt, eine Rechnung für alle, die sie zeigen */
   D2.kz = STUNDE && STUNDE.schichten ? teil('kopfzahlen', 1, () => kopfForm({ schichten: STUNDE.schichten, faelle: faelle || null, heute, uhr: berlin(jetzt).uhr, KENN }, { s, bsI: F.bsI, ROLLE })) : null   // ohne die Woche sagt es schon „stunde“
   if (VERLAUF && VERLAUF.abgeschnitten) ng.push(['verlauf', 'nur die letzten Einträge gelesen'])

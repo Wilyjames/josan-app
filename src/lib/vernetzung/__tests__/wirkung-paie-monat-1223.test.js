@@ -3,12 +3,15 @@
 import { describe, it, expect, vi, beforeEach, afterAll } from "vitest";
 const { R } = vi.hoisted(() => ({ R: { rufe: [], ich: null } }));
 vi.mock("../ich.js", async (echt) => ({ ...(await echt()), ich: () => R.ich }));
-vi.mock("../../../modules/lohn/sammelfreigabe.js", () => ({ lohnSammelRepository: { sammelFreigeben: async (a) => { R.rufe.push(["sammel", a]); return { freigegeben: a.nur.map((id) => ({ id })), draussen: [] }; } } }));
+vi.mock("../../../modules/lohn/sammelfreigabe.js", () => ({ lohnSammelRepository: { sammelFreigeben: async (a) => { R.rufe.push(["sammel", a]); return { freigegeben: a.nur.map((id) => ({ id, freigabeTs: "2026-12-01T08:00:00.000Z" })), draussen: [] }; } } }));
+vi.mock("../../../modules/lohn/repository.js", () => ({ lohnRepository: { freigaben: async () => R.frei || {}, freigabenZuruecknehmen: async (a) => { R.rufe.push(["frei-zurueck", a]); return { recs: a.liste, nicht: [] }; } } }));
+vi.mock("../../zwilling/loesen/u-lohn-schritte-tueren.js", () => ({ lohnSchrittTueren: () => ({ lohnMonatSchliessen: async (a, w) => { R.rufe.push(["schliessen", a, w]); return R.offen ? { getan: [], nicht: ["x"], text: "Der Monat ist noch nicht fertig." } : { getan: a.dinge, nicht: [], zurueck: { args: { ergebnis: { ok: true, neu: true, am: "2026-12-02T09:00:00.000Z" } } } }; } }) }));
+vi.mock("../../../modules/assistent/voll1224/geldMonat.js", () => ({ monatTueren: () => ({ monatWiederOeffnen: async (a) => { R.rufe.push(["auf", a]); return { ok: true }; } }) }));
 vi.mock("../../../modules/kraftstoff/repository.js", () => ({ kraftstoffRepository: { lohnabzugBestaetigen: async (a) => { R.rufe.push(["kraftstoff", a]); } } }));
 import { gesteVon, gesteDeckel, _bancGestenLeeren } from "../gesten.js";
 import { ausloeserAlle, vernetzungLauf, wirkungKarteSetzen, _bancLaufLeeren } from "../lauf.js";
 import { vernetzungLeserKarteSetzen } from "../leser.js";
-import { auftragAusfuehren, jaSagen } from "../ausfuehren.js";
+import { auftragAusfuehren, jaSagen, rueckgaengigMachen } from "../ausfuehren.js";
 import { registrieren } from "../wirkung/paie.js";
 import { LOHN_FAELLE, LOHN_TEXT, _bancLohnMonat, lohnMonatVergessen } from "../wirkung/paieMonat1223.js";
 import { lohnAuftraegeLesen } from "../../../modules/zwillingNeu/ablaeufe/lohnAuftraege.js";
@@ -27,7 +30,7 @@ const welt = () => {
   K = { monat: "2026-11", geschlossen: false, schritte: [{ id: "freigabe", stand: "offen", bereite: [{ mitarbeiterId: "m1", name: "Hans Probe", auszahlung: 1000, brutto: 1500 }, { mitarbeiterId: "m2", name: "Ina Probe", auszahlung: 900, brutto: 1400 }] }, { id: "abschluss", stand: "wartet" }, { id: "datev", stand: "offen" }] };
 };
 beforeEach(() => {
-  R.rufe = []; R.ich = LOHN; welt(); gelesen = 0; _bancGestenLeeren(); _bancLaufLeeren(); karte(AN);
+  R.rufe = []; R.frei = null; R.offen = false; R.ich = LOHN; welt(); gelesen = 0; _bancGestenLeeren(); _bancLaufLeeren(); karte(AN);
   _bancLohnMonat(async () => ({ ...V, lesen: async () => { gelesen += 1; return D; }, kette: () => K })); registrieren();
 });
 afterAll(() => { wirkungKarteSetzen(null); vernetzungLeserKarteSetzen(null); _bancGestenLeeren(); _bancLaufLeeren(); _bancLohnMonat(); });
@@ -47,13 +50,13 @@ describe("was der Lauf vorbereitet", () => {
   });
   it("ein geschlossener Monat : nur noch die Datei für DATEV", () => { K.geschlossen = true; expect(V.lohnVorbereiten(D, K).map((x) => x.was)).toEqual(["datev"]); });
   it("ändert sich ein Betrag, ist es ein anderer Auftrag", () => { const a = V.freigabeStand(K); K.schritte[0].bereite[0].auszahlung = 1000.01; expect(V.freigabeStand(K)).not.toBe(a); });
-  it("der gemeinsame Lauf legt sie hin, höchstens Stufe 3 ; ohne Lohn-Bereich wird nichts gelesen", async () => {
+  it("der gemeinsame Lauf legt sie hin, ohne eigene Stufe höchstens 3 ; ohne Lohn-Bereich wird nichts gelesen", async () => {
     expect(ausloeserAlle()).toHaveLength(7);
     const angelegt = [], p = { anlegen: async (x) => { angelegt.push(x); return { id: "x", status: "wartet_ja" }; } };
     await vernetzungLauf(p);
     expect(gelesen).toBe(1);
     for (const x of angelegt) expect(x.p_stufe).toBeLessThanOrEqual(3);
-    for (const g of Object.values(LOHN_FAELLE)) expect(gesteDeckel(gesteVon(g)), g).toBeLessThanOrEqual(gesteVon(g).rueckgaengig ? 4 : 3);   // Chef, 25.12. 14:55 : 3 ist der Standard, 4 nur mit Rückgängig
+    for (const g of Object.values(LOHN_FAELLE)) expect(gesteDeckel(gesteVon(g))).toBe(g.includes("datev") ? 2 : 4);   // 25.12. : 4 nur, wenn es jemand ausdrücklich stellt ; die Datei für DATEV nie
     for (const drole of ["einsatzleiter", "qm", "teamleiter", "fuhrpark"]) { lohnMonatVergessen(); gelesen = 0; angelegt.length = 0; R.ich = { ...LOHN, drole }; await vernetzungLauf(p); expect([gelesen, angelegt.length], drole).toEqual([0, 0]); }
   });
 });
@@ -101,7 +104,39 @@ describe("das Ja", () => {
     expect(R.rufe.find((x) => x[0] === "sammel")[1]).toMatchObject({ monat: "2026-11", nur: ["m1", "m2"], akteur: "Lohn Test", drole: "lohn", lohnRes: { rows: [] } });
   });
   it("kommt eine Person dazu, gilt das alte Ja nicht", async () => { const a = auftrag("freigabe"); await gesteVon(a.geste).worauf(a.entwurf); K.schritte[0].bereite.push({ mitarbeiterId: "m3", name: "Jo Probe", auszahlung: 1, brutto: 1 }); expect(await ja(a)).toMatchObject({ lief: false, text: LOHN_TEXT.weg }); expect(R.rufe).toEqual([]); });
-  it("Abschluss und DATEV bleiben ein Vorschlag", () => { for (const w of ["abschluss", "datev"]) { const g = gesteVon(LOHN_FAELLE[w]); expect([g.ausfuehren, gesteDeckel(g)]).toEqual([null, 2]); } });
+  it("DATEV bleibt ein Vorschlag : die Datei landet auf dem Gerät der Person, die sie erstellt", () => { const g = gesteVon(LOHN_FAELLE.datev); expect([g.ausfuehren, gesteDeckel(g)]).toEqual([null, 2]); });
+  it("der Abschluss sagt, was er sperrt, und nimmt dieselbe Tür wie der Knopf ; ist noch etwas offen, bleibt der Monat offen", async () => {
+    K.schritte[1].stand = "offen"; const a = auftrag("abschluss"); expect(await gesteVon(a.geste).worauf(a.entwurf)).toMatch(/^Lohn 11\.2026: 0 Personen · danach sind Stunden/);
+    expect(await ja(a)).toMatchObject({ lief: true }); expect(R.rufe.find((x) => x[0] === "schliessen")[2]).toMatchObject({ name: "Lohn Test", drole: "lohn" });
+    R.offen = true; R.rufe = []; await gesteVon(a.geste).worauf(a.entwurf); expect(await ja(a)).toMatchObject({ lief: false, grund: "fehler" }); expect(R.rufe.at(-1)).toEqual(["erledigt", false]);
+  });
+});
+
+describe("ausdrücklich auf 4 gestellt : nach der Frist macht es der Zwilling selbst", () => {
+  const faellig = (was) => ({ ...auftrag(was), stufe: 4, status: "faellig" });
+  it("mit dem Recht der offenen Sitzung ; die Spur sagt « Zwilling », nicht den Namen, der gerade offen ist", async () => {
+    expect(await auftragAusfuehren(faellig("freigabe"), {}, porten)).toMatchObject({ lief: true }); expect(R.rufe[0][1]).toMatchObject({ akteur: "Zwilling", drole: "lohn", nur: ["m1", "m2"] });
+  });
+  it("steht es nicht mehr genau so an, wird nichts geschrieben ; ohne Lohn-Recht wartet es", async () => {
+    const f = faellig("freigabe"), k = faellig("kraftstoff"); K.schritte[0].bereite[0].auszahlung = 1; D = { ...D, kraftstoffOffen: [] }; lohnMonatVergessen();
+    for (const a of [f, k]) { R.rufe = []; expect(await auftragAusfuehren(a, {}, porten)).toMatchObject({ lief: false, grund: "fehler", text: LOHN_TEXT.weg }); expect(R.rufe).toEqual([["erledigt", false]]); }
+    R.rufe = []; R.ich = { ...LOHN, drole: "qm" }; expect(await auftragAusfuehren(k, {}, porten)).toMatchObject({ grund: "kein_recht" }); expect(R.rufe).toEqual([]);
+  });
+  it("Rückgängig : genau diese Freigaben, nicht eine von danach ; ein alter Auftrag ohne Zeit hat keinen Knopf", async () => {
+    const T = "2026-12-01T08:00:00.000Z", p = { ...porten, rueckgaengig: async () => ({ status: "rueckgaengig" }) }, a = { ...faellig("freigabe"), status: "ausgefuehrt", ergebnis: { monat: "2026-11", am: T } };
+    R.frei = { a: { monat: "2026-11", mitarbeiterId: "m1", freigabeTs: T }, b: { monat: "2026-11", mitarbeiterId: "m2", freigabeTs: "2026-12-03T08:00:00.000Z" } };
+    expect(await rueckgaengigMachen(a, {}, p)).toMatchObject({ lief: true }); expect(R.rufe.find((x) => x[0] === "frei-zurueck")[1]).toMatchObject({ liste: [{ mitarbeiterId: "m1", ts: T }], akteur: "Lohn Test" });
+    expect(await rueckgaengigMachen({ ...a, ergebnis: {} }, {}, p)).toMatchObject({ lief: false, grund: "ohne_rueckweg" });
+  });
+  it("den Monat schließt er und öffnet ihn wieder", async () => {
+    K.schritte[1].stand = "offen"; const a = faellig("abschluss"); expect(await auftragAusfuehren(a, {}, porten)).toMatchObject({ lief: true });
+    expect(await rueckgaengigMachen({ ...a, status: "ausgefuehrt", ergebnis: { monat: "2026-11", am: "2026-12-02T09:00:00.000Z" } }, {}, { ...porten, rueckgaengig: async () => ({ status: "rueckgaengig" }) })).toMatchObject({ lief: true });
+    expect(R.rufe.find((x) => x[0] === "auf")[1]).toMatchObject({ monat: "2026-11", ergebnis: { neu: true, am: "2026-12-02T09:00:00.000Z" }, von: "Lohn Test" });
+  });
+  it("vorher steht er mit seiner Zeit da, danach mit « Rückgängig »", async () => {
+    vernetzungLeserKarteSetzen(null); karte(AN); const l = [{ ...auftrag("kraftstoff"), stufe: 4, status: "einspruch_frist", einspruch_bis: "2026-12-02T09:00:00Z" }, { ...faellig("vorschuss"), status: "ausgefuehrt", ausgefuehrt_am: "2026-12-01T09:00:00Z", ergebnis: {} }, { ...auftrag("fuhrpark"), status: "ausgefuehrt" }];
+    const r = await lohnAuftraegeLesen("2026-11", { lesen: async () => l }); expect(r).toHaveLength(2); expect(r[0]).toMatchObject({ schritt: "abzuege", angekuendigt: Date.parse("2026-12-02T09:00:00Z"), worauf: expect.stringContaining("Anna Probe") }); expect(r[1]).toMatchObject({ schritt: "vorschuss", getan: Date.parse("2026-12-01T09:00:00Z"), zurueck: true, worauf: "" });
+  });
 });
 
 describe("nach dem Ja ging die Seite zu : eine andere Sitzung führt aus", () => {

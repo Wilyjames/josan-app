@@ -24140,7 +24140,7 @@
    "tor": "bestaetigungRueckweg.abwesenheitZurueckstellen",
    "torOrt": "src/modules/bestaetigung/rueckweg1224.js:70",
    "eingabe": {
-    "fallId": "{id du cas rendu par abwesenheitAufheben}",
+    "fallId": "{id du cas de M05 rendu par abwesenheitAufheben}",
     "tag": "{semaine}",
     "schichtKey": "{Schicht levée}",
     "alt": "{réponse d'avant}",

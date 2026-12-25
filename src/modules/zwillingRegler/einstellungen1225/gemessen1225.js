@@ -55,6 +55,7 @@ export function spurKarte(spuren, katalog, nach) {
       const t = (x) => (x == null ? (r.standard ? r.standard.text : "Standard") : wertText({ ...r, heute: null, empfohlen: null }, Number(x)));
       aus.set(id, { ...z, vorher: t(e.vorher), nachher: t(e.nachher) }); continue;
     }
+    if (e.art === "traeger") { const t = (x) => { const n = Number(x && x.n) || 0; return n === 0 ? "niemand" : n === 1 ? "1 Konto" : `${n} Konten`; }; aus.set(`traeger.${e.ziel}`, { ...z, vorher: t(e.vorher), nachher: t(e.nachher) }); continue; }
     const x = spurLesen(e, katalog); if (x) aus.set(x.id, { ...z, vorher: x.vorherText, nachher: x.nachherText });
   }
   return aus;

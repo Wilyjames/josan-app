@@ -70,7 +70,7 @@ const roh = {
   async abwesenheitZurueckstellen({ fallId, tag, schichtKey, alt, ts, wer = null, grund } = {}) {
     if (!clean(grund)) throw new Error("Grund ist Pflicht");
     const [conf2, faelle] = await Promise.all([sGet(CONF2_KEY, {}), sGet(FAELLE_KEY, [])]), k = Object.keys(conf2).find((x) => { const e = x.startsWith(`${tag}_`) && conf2[x] && conf2[x].schichten && conf2[x].schichten[schichtKey]; return e && e.ts === ts; }), w = k && conf2[k], jetzt = w && w.schichten && w.schichten[schichtKey], fall = arr(faelle).find((x) => x && x.id === fallId) || null;
-    if (!jetzt || !alt || jetzt.ts !== ts) throw sagbar(RUECK_TEXT.geaendert);   // eine Antwort, die inzwischen kam, wird nie überschrieben
+    if (!jetzt || !alt || jetzt.ts !== ts) throw sagbar(RUECK_TEXT.geaendert);   // eine inzwischen gekommene Antwort wird nie überschrieben
     await sSet(CONF2_KEY, { ...conf2, [k]: { ...w, ts: new Date().toISOString(), schichten: { ...w.schichten, [schichtKey]: alt } } });
     if (fall && fall.status !== "entschieden") await bestaetigungTueren1224.rueck.fallErledigt(fallId, wer);
     if (fall) glockenErledigt([`abwesenheit-konflikt:${fall.tag}:${fall.schichtKey}`, `abwesenheit-konflikt-ma:${fall.tag}:${fall.schichtKey}`]);
