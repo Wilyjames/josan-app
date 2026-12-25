@@ -5,7 +5,7 @@
 // ============================================================
 import { dossierAn } from "../../components/loesen/schalter.js";
 
-const L = (x) => (Array.isArray(x) ? x : []), GRUND = "Ersatz ist eingesetzt", ZURUECK = "Ersatz zurückgenommen";
+const L = (x) => (Array.isArray(x) ? x : []), GRUND = "Ersatz steht", ZURUECK = "Ersatz zurückgenommen";
 const pause = (ms) => new Promise((ok) => setTimeout(ok, ms));
 const haus = async () => { const [R, Q] = await Promise.all([import("../verwaltung/repository.js"), import("../../data/queryClient.js")]); return { repo: R.verwaltungRepository, darf: R.darfEinsatzFreigabe, neu: () => Q.queryClient.invalidateQueries({ queryKey: ["verwaltung"] }) }; };
 const platz = (woche, tag, bau) => `${woche}|${tag}|${String(bau || "").replace(/\s+/g, " ").trim().toLowerCase()}`;
