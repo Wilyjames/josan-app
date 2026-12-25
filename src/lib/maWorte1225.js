@@ -1,6 +1,6 @@
 // MA-TELEFON · 25.12.2026 — DIE KLAREN WORTE DER MITARBEITER-APP (ordre du Chef, 25.12., 00:34 : des mots professionnels, et chaque bouton dit ce qu'il fait). Clé ma:klare_worte_1225, AUS = hier.
 //  MA_WORTE : texte exact → mot clair, appliqué dans tt() (lib/klartext1223.js) ; seulement des textes que cette app est seule à montrer. maWort(alt, neu) : là où le même mot dit autre chose ailleurs.
-import { schalterAn } from "./schalterKarte.js";
+import { schalterWertGemerkt } from "./schalterKarte.js";
 
 export const MA_WORTE_SCHALTER = "ma:klare_worte_1225";
 export const MA_WORTE = new Map(Object.entries({
@@ -18,6 +18,6 @@ export const MA_WORTE = new Map(Object.entries({
   "dazu 8-h-Minimum": "dazu auf 8 Std. aufgefüllt",
 }));
 let bis = 0, wert = false;
-export function maWorteAn(jetzt = Date.now()) { if (jetzt >= bis) { bis = jetzt + 1000; try { wert = schalterAn(MA_WORTE_SCHALTER) === true; } catch { wert = false; } } return wert; }
+export function maWorteAn(jetzt = Date.now()) { if (jetzt >= bis) { bis = jetzt + 1000; try { wert = schalterWertGemerkt(MA_WORTE_SCHALTER) === "an"; } catch { wert = false; } } return wert; }
 export const _maWorteZuruecksetzen = () => { bis = 0; };
 export const maWort = (alt, neu) => (maWorteAn() ? neu : alt);

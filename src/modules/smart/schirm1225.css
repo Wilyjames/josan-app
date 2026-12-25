@@ -105,3 +105,71 @@
   .shell .content .st-rent :is(th, td):first-child:not(#_):not([colspan]) { position: sticky; left: 0; z-index: 1; width: 22rem; min-width: 22rem; max-width: 22rem; background: var(--flaeche); box-shadow: 1px 0 0 var(--linie-weich); }
   .shell .content .st-rent thead th:first-child:not(#_) { z-index: 3; background: var(--tbl-kopf, var(--flaeche)); }
 }
+@media screen and (min-width: 1021px) {
+  /* Fuhrpark : la liste va jusqu'au bord de la carte, donc chaque ligne reprend la marge du titre. */
+  .shell .content .rf-fuhrpark .sec > .sec-b > .kf-liste.kf-liste > .kf-item:not(.rf-fuhrpark-liste *) { padding: 12px 18px; }
+  .shell .content [data-anker="fzbedarf-woche"] .tbl td:last-child:not([colspan]) { min-width: 13rem; }
+  /* Erlös je Schicht : le jour et la A-Nr. sur une ligne. */
+  .shell .content [data-anker^="erloes-"] td:is([data-lbl="Tag"], [data-lbl="A-Nr."]) { white-space: nowrap; }
+  /* Monat & Statistik : le nom porte la ligne. */
+  .shell .content .tbl.monat-ist tbody td:first-child { color: var(--tinte); }
+  /* Material-Verfolgung : le bouton a la largeur de son mot. */
+  .shell .content .mat-verf > .btn-ghost.sm { align-self: flex-start; }
+}
+@media screen and (min-width: 1021px) and (max-width: 1599px) {
+  .shell .content [data-anker="fzbedarf-woche"] .tbl :is(th, td):not(#_):not([colspan]) { padding-inline: 8px; }
+  .shell .content [data-anker="fzbedarf-woche"] .tbl :is(th, td):first-child:not(#_):not([colspan]) { padding-left: 18px; }
+  .shell .content [data-anker="fzbedarf-woche"] .tbl td:nth-child(2):not(#_):not([colspan]) { min-width: 13rem; }
+  .shell .content [data-anker="fzbedarf-woche"] .tbl td:nth-child(4) { white-space: nowrap; }
+}
+@media screen and (min-width: 1021px) {
+  /* Aufgaben, Abweichungen : la fiche a le même filet des quatre côtés ; l'état se lit en toutes lettres. */
+  .shell .content .aufg-z.aufg-z { border-left: 1px solid var(--linie); }
+  .shell .content .aufg-z.aufg-z.an { border-color: var(--akzent); }
+  .shell .content .nk-d.nk-d:not(#_) { border-left: 1px solid var(--linie); }
+}
+/* En sombre, le geste principal d'une carte Zwilling est doré comme partout, pas blanc. */
+[data-theme=dark] .shell .content .zvh-k[data-haupt] { background: var(--nacht-gold, var(--akzent)); color: var(--akzent-tinte); }
+[data-theme=dark] .shell .content .zvh-k[data-haupt]:hover:not(:disabled) { background: color-mix(in srgb, var(--nacht-gold, var(--akzent)) 88%, var(--akzent-tinte)); }
+
+/* 25.12.2026 · CSS-BUERO — LE DOSSIER, SMART ET WILY (clé zwilling:dossier_1225), relu à 1500, 1280 et 390, clair et sombre. */
+/* « Das hat Wily nicht verstanden » collait à la feuille du catalogue et au champ de Wily. */
+[data-wpl-auf] > [data-anker="wily-lernt.tor"]:not(#_) { margin-top: 1.25rem; }
+/* En sombre, un geste plein est doré partout : dans Smart, « Jetzt lösen » et les cartes étaient blancs à côté de boutons dorés. */
+[data-theme=dark] .loes button.loes-ja.loes-ja:not(#_),
+[data-theme=dark] .wpl[data-wpl] .wpl-knopf-voll:not(#_):not(.wpl-f2 *) { border-color: transparent; background: var(--nacht-gold, var(--akzent)); color: var(--akzent-tinte); }
+[data-theme=dark] .loes button.loes-ja.loes-ja:not(#_):hover:not(:disabled),
+[data-theme=dark] .wpl[data-wpl] .wpl-knopf-voll:not(#_):not(.wpl-f2 *):hover:not(:disabled) { background: color-mix(in srgb, var(--nacht-gold, var(--akzent)) 88%, var(--akzent-tinte)); }
+/* Drei Pläne côte à côte : chaque ligne d'une carte est à la même hauteur que chez ses voisines. */
+@media screen and (min-width: 1021px) {
+  .zp.zp.zp .zp-drei:not(:has(> .zp-plan > :nth-child(7))):not(:has(> .zp-plan > :last-child:nth-child(-n + 5))) > .zp-plan { display: grid; grid-row: span 6; grid-template-rows: subgrid; align-content: start; }
+}
+@media screen and (max-width: 640px) {
+  /* Au téléphone, les autres chemins ont la largeur du bouton principal, pas trois largeurs. */
+  .loes .loes-haupt > button.loes-weg:not(#_) { flex: 1 1 100%; justify-content: center; text-align: center; }
+}
+@media screen and (max-width: 640px) {
+  /* « Wily denkt mit » : un filet égal, pas de barre de couleur à gauche. */
+  .shell .content .jd-zeile-knopf:not(#_) { border-left: 1px solid var(--linie); }
+}
+@media screen and (min-width: 1021px) and (max-width: 1599px) {
+  /* Datencenter : toute la table tient dans la carte, les gestes aussi. */
+  .shell .content .dz-tabelle .tbl.tbl :is(th, td):not(#_) { padding-inline: 6px; }
+  .shell .content .dz-tabelle .tbl.tbl > tbody > tr > td.b:not(#_) { min-width: 8rem; max-width: 8.5rem; }
+  .shell .content .dz-tabelle .tbl.tbl td:first-child > .wchip:not(#_) { padding-inline: 0; border: 0; background: none; }
+  .shell .content .dz-tabelle .tbl.tbl td[data-l="Stand"] > .jw:not(#_) { width: 8.25rem; }
+}
+@media screen and (min-width: 1021px) {
+  /* Mein digitaler Zwilling : tous les petits gestes ont la même largeur, donc les dates commencent au même endroit, aussi après l'appui. */
+  .zn-zeile > .loes:not(.fertig):not(#_) { min-width: 7.5rem; }
+  .zn-zeile > .loes:not(.fertig) > .loes-haupt > .zn-knopf:not(#_) { width: 100%; min-height: 36px; }
+  .zn-zeile > .loes:not(.fertig) > .loes-haupt:not(#_) { width: 100%; }
+  .zn-zeile:has(> .loes) > .zn-zeile-text:not(#_):not(#_) { padding-inline-end: 0; }
+  .zn-zeile:has(> .loes-ganz) > .zn-zeile-text:not(#_):not(#_) { padding-inline-end: 7.5rem; }
+  /* « Wieder offen: … » se lit sous le titre ; le bouton reste seul à droite. */
+  .zn-zeile > .loes[data-beweis="offen"]:not(#_) { display: contents; }
+  .zn-zeile > .loes[data-beweis="offen"] > .loes-w:not(#_) { grid-column: 2; grid-row: 2; margin: 0 0 8px; }
+  .zn-zeile > .loes[data-beweis="offen"] > .loes-haupt:not(#_) { grid-column: 3; grid-row: 1 / span 2; align-self: center; min-width: 7.5rem; }
+}
+/* Dans une carte du bureau en sombre : « Neue Scheine anfordern » aussi en doré. */
+[data-theme=dark] .shell .content .sch-ende-akt > .btn-prim:not(#_):not(:disabled) { border-color: transparent; background: var(--nacht-gold, var(--akzent)); color: var(--akzent-tinte); }
