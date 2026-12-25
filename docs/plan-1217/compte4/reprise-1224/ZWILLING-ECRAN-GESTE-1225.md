@@ -20,7 +20,7 @@ Pièces : `FolgenTor` (avant un geste que le moteur calcule), `ZwillingHier` (un
 | Wochenplan | Person kopieren, zwei Orte | oui | oui | oui | EXISTE |
 | Wochenplan | + Mitarbeiter | l'aperçu d'avant (ImpaktVorschau) seulement | non | non | MANQUE |
 | Wochenplan | Plan senden | l'aperçu d'avant seulement | non | non | MANQUE |
-| Planungsassistent | Zu tun : offener Posten, Konflikt | la phrase de l'assistant | Ersatz vorschlagen, puis Ersetzen (deux appuis) | non | MANQUE : la solution prête, un appui |
+| Planungsassistent | Zu tun : un jour ouvert (offene Posten, Konflikte) | oui | tout le jour en un appui, noms, délai, retour | oui | FINI (cba12cf51a4, einsatzleiter, 390 clair avec 2 Schichten, 1440 sombre avec 1, base relue) |
 | Bestätigungen | Ganze Woche abgelehnt | oui | Ablehnen und Ersatz übernehmen | oui | EXISTE |
 | Bestätigungen | eine Schicht abgelehnt | oui | la personne nommée « einsetzen », retour | oui | FINI (8e2d706dd38, einsatzleiter, 390 clair, 1440 sombre, base relue) |
 | Bestätigungen | Zusage fehlt, dans « Rückmeldung erfassen » | oui | Jetzt erinnern, retour ; Zusage eintragen et Ersatz derrière « Andere Lösung » | oui | FINI pour la relance (8e2d706dd38, 390 clair, 1440 sombre) ; les deux autres EXISTENT |
