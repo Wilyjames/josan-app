@@ -2,6 +2,7 @@
 //  PLANSPIEL-FASSUNG, DIRECT · Z_kern.film — CE QUE L'APP A CONSTATÉ OU CONVENU, POUR LE FILM (ZEITFILM-1225, JUMEAU-2, 25.12.2026). PUR : rien n'est lu ici.
 //   · fahrten : les Fahrgemeinschaften confirmées et les Fahrten inscrites à la main, avec leur heure de départ ;
 //   · ist     : les heures réelles VALIDÉES (« ok », avec début et fin), jamais une heure seulement annoncée.
+//   · vorgaenge : Leistungsnachweise, messages, tâches, ordres du Zwilling, chacun avec ses étapes et l'heure que l'app a gardée. Jamais le texte d'un message.
 //  La page (seite/film-pisten.js) en fait les pistes. Ce que le compte n'a pas le droit de lire arrive null : `nichtGelesen` le dit, rien n'est inventé.
 // ============================================================
 const L = (x) => (Array.isArray(x) ? x : []), txt = (x) => String(x ?? '').trim(), klein = (x) => txt(x).replace(/\s+/g, ' ').toLowerCase(), UHR = /^([01]?\d|2[0-3]):([0-5]\d)$/
@@ -36,5 +37,58 @@ export function filmFakten(q, o) {
   }
   const nach = (a, b) => (a.tag || '').localeCompare(b.tag || '') || a.b - b.b || a.fahrer - b.fahrer
   return { fahrten: fahrten.sort(nach), ist: ist.sort((a, b) => a.von - b.von || a.p - b.p), nichtGelesen }
+}
+
+const kurz = (x) => { const t = txt(x).replace(/\s+/g, ' '); return t.length > 80 ? t.slice(0, 79) + '…' : t }, HAUS = /^[a-z]{3,20}$/
+const AUFGABE = { offen: ['offen', 'offen'], zugewiesen: ['offen', 'offen'], unzureichend: ['offen', 'zurückgegeben'], in_arbeit: ['laeuft', 'in Arbeit'], blockiert: ['wartet', 'geht gerade nicht weiter'], erledigt: ['erledigt', 'erledigt'], geprueft: ['erledigt', 'geprüft'], storniert: ['weg', 'abgesagt'], verworfen: ['weg', 'abgesagt'] }
+const LN_WORT = { eingereicht: 'eingereicht, wird geprüft', angenommen: 'angenommen', abgelehnt: 'abgelehnt' }
+const ORDER = { ausgefuehrt: ['erledigt', 'ausgeführt'], fehler: ['fehler', 'nicht gelungen'], abgelehnt: ['weg', 'abgelehnt'], einspruch: ['weg', 'gestoppt'], verworfen: ['weg', 'nicht mehr nötig'], rueckgaengig: ['weg', 'zurückgenommen'] }
+/**
+ * Ce qui n'a pas de corps mais avance : [{ id, art: 'ln'|'nachricht'|'aufgabe'|'auftrag', name, schritte: [{ ab, zustand, ort | weg, text }] }]. `ab` en minutes ; une étape sans heure n'est pas inventée : elle manque.
+ * @param q { msgs, todos, auftraege } ; null : pas lu
+ * @param o { person(id, name), minutenVon(ts) → minutes | null, von, bis (fenêtre), jetzt, schichten: [{ key, b, bis, n, st: 'fehlt'|'eingereicht'|'angenommen'|'abgelehnt', ts, pr }] ou null : pas lu, haus(ablauf) → drole | '', hausDer(rolle) → drole | '', nameVon(ablauf, schritt) }
+ */
+export function filmVorgaenge(q, o) {
+  const aus = [], nichtGelesen = [], zeit = (x) => { const m = o.minutenVon(x); return Number.isFinite(m) ? m : null }
+  const dazu = (id, art, name, l) => {
+    const s = l.filter((x) => x && x.ab != null && x.ab <= o.jetzt).sort((a, b) => a.ab - b.ab).filter((x, i, a) => !i || x.ab > a[i - 1].ab || x.zustand !== a[i - 1].zustand); if (!s.length || s[0].ab >= o.bis) return
+    const letzte = s[s.length - 1]; if (letzte.ab < o.von && ['erledigt', 'weg', 'angenommen', 'gelesen'].includes(letzte.zustand)) return   // fini avant la fenêtre : rien à montrer
+    aus.push({ id, art, name, schritte: s })
+  }
+  // Leistungsnachweise : une piste par Schicht finie ; o.schichten porte déjà l'état selon les règles de l'app (jour, période, box, croix du plan)
+  if (!Array.isArray(o.schichten)) nichtGelesen.push('Leistungsnachweise')
+  else for (const z of o.schichten) {
+    if (z.b < 0 || !(z.bis <= o.jetzt)) continue; const da = LN_WORT[z.st] ? z.st : '', ort = 'bs.' + z.b, ts = zeit(z.ts), am = zeit(z.pr), kam = ts != null && ts >= z.bis ? ts : null, frueh = ts != null && ts < z.bis
+    const l = [{ ab: z.bis, zustand: 'fehlt', ort, text: 'noch kein Leistungsnachweis abgelegt' }], hier = (ab, zustand, text) => l.push({ ab, zustand, ort: 'prof.lnb', text })
+    if (da) {
+      if (kam != null) { l.push({ ab: kam, zustand: 'unterwegs', weg: { von: ort, nach: 'prof.lnb' }, text: 'wird eingereicht' }); hier(kam + 1, 'eingereicht', LN_WORT.eingereicht) } else if (frueh) l[0] = { ab: z.bis, zustand: 'eingereicht', ort: 'prof.lnb', text: LN_WORT.eingereicht }
+      if (da !== 'eingereicht' && am != null) hier(Math.max(am, (kam == null ? z.bis : kam + 1) + 0.01), da, LN_WORT[da])
+      if ((da === 'eingereicht' && ts == null) || (da !== 'eingereicht' && am == null)) l.splice(kam == null ? 0 : l.length, kam == null ? l.length : 0, { ab: kam == null ? z.bis : kam + 1.01, zustand: 'unbekannt', ort: 'prof.lnb', text: `${LN_WORT[da]}, die Uhrzeit fehlt` })
+    }
+    dazu('ln:' + z.key, 'ln', kurz('Leistungsnachweis ' + z.n), l)
+  }
+  // messages entre une personne et le bureau : qui, quand, lu ou non ; jamais le texte
+  if (!Array.isArray(q.msgs)) nichtGelesen.push('Nachrichten')
+  else for (const m of q.msgs) {
+    const ab = m && m.id != null ? zeit(m.ts) : null, p = m ? o.person(m.maId, m.name) : -1; if (ab == null || p < 0 || ab < o.von || ab >= o.bis) continue
+    const vomMa = m.from === 'ma', von = vomMa ? 'ma.' + p : 'prof.einsatzleiter', nach = vomMa ? 'prof.einsatzleiter' : 'ma.' + p, gelesen = vomMa ? !!m.rd : !!m.rm
+    dazu('nachricht:' + m.id, 'nachricht', vomMa ? 'Nachricht an das Büro' : 'Nachricht vom Büro', [{ ab, zustand: 'unterwegs', weg: { von, nach }, text: 'wird gesendet' }, { ab: ab + 1, zustand: gelesen ? 'gelesen' : 'ungelesen', ort: nach, text: gelesen ? 'gelesen' : 'noch nicht gelesen' }])
+  }
+  if (!Array.isArray(q.todos)) nichtGelesen.push('Aufgaben')
+  else for (const t of q.todos) {
+    if (!t || !t.id || t.deletedAt) continue; const h = o.hausDer(t.besitzerRolle); if (!HAUS.test(h)) continue; const ort = 'prof.' + h, st = (x, ab) => { const w = AUFGABE[txt(x)] || AUFGABE.offen; return { ab, zustand: w[0], ort, text: w[1] } }
+    const l = [st(L(t.statusVerlauf).length ? t.statusVerlauf[0].von : 'offen', zeit(t.createdAt))]; for (const v of L(t.statusVerlauf)) if (v) l.push(st(v.nach, zeit(v.ts)))
+    const soll = (AUFGABE[txt(t.status)] || AUFGABE.offen)[0], letzte = l.filter((x) => x.ab != null).pop(); if (letzte && letzte.zustand !== soll) l.push(st(t.status, zeit(t.geprueftAm || t.erledigtAm || t.blockiertAm || t.updatedAt)))
+    dazu('aufgabe:' + t.id, 'aufgabe', h === 'lohn' ? 'Lohn, bleibt außen' : kurz(t.titel) || 'Aufgabe', l)
+  }
+  if (!Array.isArray(q.auftraege)) nichtGelesen.push('Aufträge des Zwillings')
+  else for (const a of q.auftraege) {
+    const h = a && a.id ? o.haus(a.ablauf) : ''; if (!HAUS.test(h)) continue; const ort = 'prof.' + h, ab = zeit(a.erstellt_am), frist = zeit(a.einspruch_bis), am = zeit(a.ausgefuehrt_am) ?? zeit(a.rueckgaengig_am) ?? zeit(a.entschieden_am), w = ORDER[a.status]
+    const l = [frist != null || a.stufe === 4 ? { ab, zustand: 'laeuft', ort, text: 'angekündigt, läuft von allein' } : { ab, zustand: 'wartet', ort, text: 'wartet auf ein Ja' }]
+    if (a.status === 'faellig') l.push({ ab: frist ?? zeit(a.entschieden_am), zustand: 'laeuft', ort, text: 'ist dran' }); else if (w) l.push({ ab: am, zustand: w[0], ort, text: w[1] })
+    if (w && am == null) continue   // fini sans heure : l'app ne dit pas quand, rien n'est montré
+    dazu('auftrag:' + a.id, 'auftrag', kurz(o.nameVon(a.ablauf, a.schritt)) || 'Auftrag des Zwillings', l)
+  }
+  return { vorgaenge: aus.sort((a, b) => (a.id < b.id ? -1 : 1)), nichtGelesen }
 }
 export const kleinName = klein

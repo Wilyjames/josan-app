@@ -7,7 +7,7 @@
 import { kernWelt, scheinZeiten } from '../kern/welt.js'
 import { kernSchalter } from '../kern/schalter.js'
 import { kernFaelle, faelleKurz, faelleDanach, ohneSchichten } from '../kern/faelle.js'
-import { filmFakten, kleinName } from '../kern/film.js'
+import { filmFakten, filmVorgaenge, kleinName } from '../kern/film.js'
 import { magasin } from '../schluessel.js'
 
 /** Une clé du magasin : { wert, gefallen }. Tombée = dit dans « nicht gelesen », jamais une liste vide qui passerait pour « rien ». */
@@ -36,25 +36,48 @@ export async function naechsteWoche(K, bauen) {
 const L = (x) => (Array.isArray(x) ? x : [])
 /** Le film (ZEITFILM-1225) : départs convenus et heures réelles validées, de cette semaine et de la suivante. Une lecture tombée ou interdite reste null : la page dit ce qui manque. */
 export const FILM_SCHLUESSEL = ['state:fahrgemeinschaften', 'state:fahrgemeinschaft', 'state:ist']
+/** Ce qui avance sans corps (ln, messages, tâches, ordres du Zwilling) : chaque lecture tombée ou interdite reste null, le reste est montré. Le Lohn reste dehors. */
+export const VORGANG_SCHLUESSEL = ['state:ln', 'state:msgs', 'state:koordination']
+const LN_ZU = { akzeptiert: 'angenommen', archiviert: 'angenommen', abgelehnt: 'abgelehnt', in_korrektur: 'abgelehnt', angefordert: 'fehlt' }
+async function vorgaengeBauen(K, st, zeit, stand, o, einsaetze) {
+  try {
+    const [[N, M, T], AU, FO, LG, DO, D, Z] = await Promise.all([Promise.all(VORGANG_SCHLUESSEL.map((k) => lies(st, k))), K.sb.rpc('zwilling_auftraege_lesen', {}).then((r) => (r.error || !Array.isArray(r.data) ? null : r.data), () => null),
+      import('../../../planspiel1215/host/plan1222/motor/_form.js'), import('../../../ln/logic.js'), import('../../../ln/dossier.js'), import('../../../../lib/dates.js'), import('../../../zwillingNeu/mein/zustaendig.gen.json')])
+    const von = zeit.berlinMinuten(o.tage[0], '00:00'), bis = zeit.berlinMinuten(zeit.plusTage(o.tage[1], 1), '00:00'), haus = new Map(); for (const nurChef of [false, true]) for (const [p, l] of Object.entries(Z.default || Z)) if ((p === 'master' || p === 'chefin') === nurChef) for (const id of L(l)) if (!haus.has(id)) haus.set(id, p)
+    const ln = N.gefallen ? null : N.wert || {}, jetzt = new Date(K.jetzt), je = new Map()
+    if (ln) for (const w of L(stand.weeks)) for (const { e } of einsaetze(w)) {
+      const key = LG.lnKey(w.tag, e.block, e.tag), dd = D.dayDate(w.monday, e.tag); if (je.has(key) || !dd) continue
+      const box = ln[`${w.tag}|${e.block}|box`] || null, eigen = LG.lnRecMitInhalt(ln[key]); if (!eigen && LG.lnGrund(e, { datum: dd, jetzt })) continue   // non due (annulée, Ausfall, pas confirmée, pas finie) : l'app ne la demande pas, le film non plus
+      const ende = LG.lnSchichtEnde(e, dd), tag = D.berlinTag(dd), uhr = `${String(ende.getHours()).padStart(2, '0')}:${String(ende.getMinutes()).padStart(2, '0')}`, s0 = DO.dossierStatusMitBox(eigen, box, e.tag), durchBox = s0 === 'akzeptiert' && !LG.lnRecAkzeptiert(eigen)
+      const fremd = !eigen && !durchBox ? (LG.deckenderLn(ln, { tag: w.tag, bi: e.block, dd, key }) || {}).rec : null, rec = eigen || fremd || {}, stLn = LN_ZU[fremd ? DO.dossierStatusVonRec(fremd) : s0] || 'eingereicht'
+      je.set(key, { key, b: o.ort(e.baustelle), n: e.baustelle, bis: zeit.berlinMinuten(ende.getDate() === dd.getDate() ? tag : zeit.plusTage(tag, 1), uhr), st: stLn === 'fehlt' && e.ln ? 'angenommen' : stLn, ts: rec.ts ?? null, pr: durchBox ? box.ts ?? null : rec.pruefTs ?? null })
+    }
+    return filmVorgaenge({ msgs: M.gefallen ? null : L(M.wert), todos: T.gefallen ? null : L((T.wert || {}).todos), auftraege: AU && AU.filter((a) => a && !FO.istLohnAblauf(a.ablauf)) }, {
+      person: o.person, von, bis, jetzt: K.jetzt / 60000, schichten: ln && [...je.values()].filter((x) => x.bis >= von && x.bis < bis), haus: (a) => haus.get(a) || '', hausDer: (r) => String(r ?? '').trim(),
+      minutenVon: (t) => (t == null || t === '' ? null : (typeof t === 'number' ? t : Date.parse(t)) / 60000), nameVon: (a, s) => FO.schrittName(a, s) || FO.ablaufName(a) })
+  } catch (e) { console.error('[planspiel-fassung] Film, Vorgänge', e); return { vorgaenge: [], nichtGelesen: ['Leistungsnachweise', 'Nachrichten', 'Aufgaben', 'Aufträge des Zwillings'] } }
+}
 async function filmBauen(K, st, zeit, stand) {
   try {
     const [[F, H, I], W, A, D] = await Promise.all([Promise.all(FILM_SCHLUESSEL.map((k) => lies(st, k))), import('../../../../lib/woche.js'), import('../../../zeitbefund/adapter.js'), import('../../../../lib/dates.js')])
     const maId = new Map(L(K.IQ.mitarbeiter).map((m, i) => [String(m.id), i])), maN = new Map(), bs = new Map(L(K.D1.bs).map((b, i) => [kleinName(b.n), i])); L(K.D1.ma).forEach((m, i) => { const k = kleinName(m.n); if (k && !maN.has(k)) maN.set(k, i) })
     const liste = (x, k) => (x.gefallen || !x.wert ? (x.gefallen ? null : []) : L(x.wert[k]))
-    return filmFakten({ fgs: liste(F, 'fahrgemeinschaften'), hand: liste(H, 'fahrten'), ist: I.gefallen ? null : I.wert || {}, weeks: stand.weeks }, {
+    const o = {
       person: (id, name) => maId.get(String(id ?? '')) ?? maN.get(kleinName(name)) ?? -1, ort: (n) => bs.get(kleinName(n)) ?? -1,
       fahrzeug: (id) => { const e = L((K.KENN || {})['fahrzeug:' + id]).filter((x) => x[0] === 'fuhrpark'); return e.length ? e[e.length - 1][2] : -1 },
       minuten: zeit.berlinMinuten, plusTage: zeit.plusTage, tage: [zeit.plusTage(K.montag, -1), zeit.plusTage(K.montag, 13)],
       einsaetze: (w) => L(W.weekEinsaetze(w)).map((e) => ({ e, datum: D.berlinTag(D.dayDate(w.monday, e.tag)) })),
-      gehoert: (z, e) => A.istGehoertZu(z, e) })
-  } catch (e) { console.error('[planspiel-fassung] Film', e); return { fahrten: [], ist: [], nichtGelesen: ['Fahrgemeinschaften', 'Fahrten', 'Ist-Zeiten'] } }
+      gehoert: (z, e) => A.istGehoertZu(z, e) }
+    const F1 = filmFakten({ fgs: liste(F, 'fahrgemeinschaften'), hand: liste(H, 'fahrten'), ist: I.gefallen ? null : I.wert || {}, weeks: stand.weeks }, o), V1 = await vorgaengeBauen(K, st, zeit, stand, o, o.einsaetze)
+    return { ...F1, vorgaenge: V1.vorgaenge, nichtGelesen: [...F1.nichtGelesen, ...V1.nichtGelesen] }
+  } catch (e) { console.error('[planspiel-fassung] Film', e); return { fahrten: [], ist: [], vorgaenge: [], nichtGelesen: ['Fahrgemeinschaften', 'Fahrten', 'Ist-Zeiten', 'Leistungsnachweise', 'Nachrichten', 'Aufgaben', 'Aufträge des Zwillings'] } }
 }
 
 export const teil = {
   name: 'kern', braucht: ['IQ', 'APPSTAND', 'D1', 'KENN'], gern: ['FAELLE', 'KOSTENWELT', 'WIRT'], liefert: ['Z_kern'],
   // la semaine, les personnes et les coûts arrivent par ce qu'il lui faut ; ici ce qu'il lit lui-même : les clés, les Tankanfragen, les contrats, et l'heure
-  tabellen: ['app_config', 'plan_wochen', 'app_state#state:fuelreq', 'app_state#state:projekte', 'kraftstoff_kv_eintraege', 'statistik_kv_eintraege', 'uhr', 'ist_zeiten', ...magasin(FILM_SCHLUESSEL)],
-  kopieSelbst: ['state:fuelreq', 'state:projekte', ...FILM_SCHLUESSEL],   // lies() le dit déjà : « Entfernungen », « Verträge » nicht gelesen
+  tabellen: ['app_config', 'plan_wochen', 'app_state#state:fuelreq', 'app_state#state:projekte', 'kraftstoff_kv_eintraege', 'statistik_kv_eintraege', 'uhr', 'ist_zeiten', 'zwilling_auftraege', ...magasin([...FILM_SCHLUESSEL, ...VORGANG_SCHLUESSEL])],
+  kopieSelbst: ['state:fuelreq', 'state:projekte', ...FILM_SCHLUESSEL, ...VORGANG_SCHLUESSEL],   // lies() le dit déjà : « Entfernungen », « Verträge » nicht gelesen
   async rechne(K) {
     const [roh, st, geld, tol, zeit, karte] = await Promise.all([weltRoh(K), import('../../../../lib/storage.js'), import('../../../planspiel1215/host/wirtschaftGeld1222.js'), import('../../../kraftstoff/wegToleranz.js'), import('../../../v2/kern/zeit.js'), import('../../../../lib/schalterKarte.js')])
     const darf = geld.betraegeSicht(K.profil).darf   // les prix du contrat et les coûts : seulement avec le droit aux montants, comme dans l'app
