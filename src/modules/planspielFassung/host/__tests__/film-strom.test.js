@@ -33,4 +33,9 @@ describe("filmStrom", () => {
     expect(gesteVon(zeile("a", 0, { details: { person: true } })).person).toBe("Person A");
     expect(gesteVon(zeile("s", 0, { domaene: "einsatzsteuerung", aktion: "ma_status_gemeldet", ref: "21.12-27.12.26:0:2:x", nachher: "Feierabend" }))).toMatchObject({ was: "Feierabend gemeldet", nach: "baustelle", nachher: "" });
   });
+  it("ce que le serveur fait seul (20261224021100) : part du Zwilling, avec le nombre, sans personne", () => {
+    const z = (aktion, akteur = "System") => gesteVon(zeile("v", 0, { domaene: "system", aktion, akteur, rolle: "system", nachher: "3", details: { anzahl: 3, arten: { x: 3 } } }));
+    expect(z("server_hinweise")).toMatchObject({ von: "zwilling", nach: "signale", wer: "System", rolle: "", person: "", nachher: "" }); expect(z("server_hinweise").was).toMatch(/: 3$/);
+    expect(z("server_auftraege", "Zwilling")).toMatchObject({ von: "zwilling", nach: "zwilling", wer: "Zwilling" }); expect(z("server_sicherung").nach).toBe("administrator");
+  });
 });
