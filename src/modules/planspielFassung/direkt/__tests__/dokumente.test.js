@@ -75,6 +75,10 @@ describe('Dokumente: Ehrlichkeit', () => {
     const w = welt({ v: [dok('a', 'abgelaufen', 'ok', 'blockiert', 'blockiert')] }); w.wochenplan = { art: 'verweigert', m: null }; const [d] = dokumenteAus({ BAU: w, schichten: SCH, sperren: KEINE, ...Z }).liste
     expect(d.haelt).toHaveLength(1); expect(wartetSatz(d.haelt[0])).toBe('2 weitere: für dein Profil nicht sichtbar')
   })
+  it('ein zurückgegebener Leistungsnachweis: Baustelle und Tag, dazu, was noch fehlt', () => {
+    expect(dokumentSatz({ sorte: 'leistungsnachweis', lage: 'abgelehnt', name: 'x', wer: 'Musterdorf am 21.12.2026' })).toBe('Zurückgegeben: Musterdorf am 21.12.2026. Der neue Nachweis fehlt noch.')
+    expect(dokumentSatz({ sorte: 'leistungsnachweis', lage: 'gut', name: 'x', wer: 'Musterdorf am 21.12.2026' })).toBe('Der Leistungsnachweis für Musterdorf am 21.12.2026 ist angenommen.')
+  })
   it('ein abgelehnter Tankbeleg heißt abgelehnt, nicht nur „fehlt“; der Satz kommt aus dem Haus Kraftstoff', async () => {
     const haus = (await import('node:fs')).readFileSync('src/modules/planspiel1215/lesen/innen/modell1222/domaenen/kraftstoff.js', 'utf8'), satz = (haus.match(/"([^"]*abgelehnt, ein neuer fehlt)"/) || [])[1]; expect(satz).toMatch(ABGELEHNT)
     const da = aus({ k: [anfrage('pruefung', [b('beleg', 'ok'), b('geprueft', 'offen')])] }), nein = aus({ k: [{ ...anfrage('beleg', [b('beleg', 'offen')]), grund: satz + ' seit 6 Tagen.' }] }), n = folge(da, nein)

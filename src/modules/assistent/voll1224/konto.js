@@ -41,7 +41,7 @@ async function loeschLesen(o) {
   return { zeilen: r.zeilen, offen: ["Das Konto lässt sich danach nicht zurückholen. Soll die Person nur vorübergehend draußen bleiben, sag: Sperr den Zugang.", "Die Personalakte bleibt."], schritt: { porte: KONTO_TUER.LOESCHEN, args: { userId: k.id, email: txt(k.email), name, profil: o.kontext.drole }, text: `Das Konto von ${name} löschen` } };
 }
 
-const ZUGANG = "(?:zugang|zugänge|konto|account|login|zugriff\\s+auf\\s+die\\s+app)", KEIN = /\b(?:bank|urlaubs|stunden|arbeitszeit|zeit)konto\b|\biban\b|\?\s*$|^(?:wer|wie|was|welche|wann|zeig|sag|frag|schreib|weis)\b/iu;
+const ZUGANG = "(?:zugang|zugänge|konto|account|login|zugriff\\s+auf\\s+die\\s+app)", KEIN = /\b(?:bank|urlaubs|stunden|arbeitszeit|zeit)konto\b|\biban\b|\?\s*$|^(?:wer|wie|was|welche[rsnm]?|wann|zeig|sag|frag|schreib|weis)\b/iu;
 const g = (id, titel, re, lesen, passt) => ({ id, titel, auftrag: "aufgabe-zuweisen", ansichten: ["konto", "stamm"], wer: istAdmin, re, lesen, passt: (s, welt) => !KEIN.test(s) && (!passt || passt(s, welt)) });
 const ROLLE_SATZ = /^(?:bitte\s+)?(?:gib|gebe|mach|setz|stell|nimm|entzieh|entfern|änder)\S*\b.*\brollen?\b(?!\s+(?:\p{L}+\s+)?das\s+(?:schreib)?recht)|\b(?:ist|is|wird)\s+(?:jetzt|jetz|ab\s+(?:jetzt|sofort|heute)|nun)\s+(?:der\s+|die\s+|unser\s+|unsere\s+)?(?:neue[rn]?\s+)?\p{L}*(?:leit|manag|verwalt|disposition|buchhalt|administrator|geschäftsf|fuhrpark|material|statistik|qualität)\p{L}*/iu;
 export const KONTO_GESTEN = Object.freeze([

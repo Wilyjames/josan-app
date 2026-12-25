@@ -922,23 +922,23 @@ Le scan voit 458 gestes. **375** sont repris par une dissection (une ligne de le
 | smart.relaisBeantworten | `src/modules/smart/relaisRepository.js:50` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | smart.radarAblegen | `src/modules/projekte/components/AkteAnsicht.jsx:263` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | smart.dossierWiederOeffnen | `src/legacy/App.jsx:4936` | D4 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
-| assistent.entwurfVorbereiten | `src/modules/assistent/components/AssistentFrage.jsx:562` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
-| assistent.befehlAblehnen | `src/modules/assistent/components/AssistentFrage.jsx:630` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
-| assistent.auftragAusfuehren | `src/modules/assistent/components/AssistentFrage.jsx:623` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| assistent.entwurfVorbereiten | `src/modules/assistent/components/AssistentFrage.jsx:567` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| assistent.befehlAblehnen | `src/modules/assistent/components/AssistentFrage.jsx:636` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| assistent.auftragAusfuehren | `src/modules/assistent/components/AssistentFrage.jsx:629` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | assistent.jaMessen | `src/modules/assistent/vollHandelnTueren.js:41` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
-| assistent.auftragZuruecknehmen | `src/modules/assistent/components/AssistentFrage.jsx:635` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| assistent.auftragZuruecknehmen | `src/modules/assistent/components/AssistentFrage.jsx:641` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | assistent.szenarioSpeichern | `src/modules/assistent/vollHandelnTueren.js:77` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
-| assistent.relaisSenden | `src/modules/assistent/components/AssistentFrage.jsx:766` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
-| assistent.gesteAusfuehren | `src/modules/assistent/components/AssistentFrage.jsx:783` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
-| assistent.auftragAnnehmen | `src/modules/assistent/components/AssistentFrage.jsx:798` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
-| assistent.auftragVerwerfen | `src/modules/assistent/components/AssistentFrage.jsx:812` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
-| assistent.dauerauftragAnlegen | `src/modules/assistent/components/AssistentFrage.jsx:667` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
-| assistent.dauerauftragStand | `src/modules/assistent/components/AssistentFrage.jsx:677` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
-| assistent.dauerauftragGetan | `src/modules/assistent/components/AssistentFrage.jsx:615` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| assistent.relaisSenden | `src/modules/assistent/components/AssistentFrage.jsx:772` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| assistent.gesteAusfuehren | `src/modules/assistent/components/AssistentFrage.jsx:789` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| assistent.auftragAnnehmen | `src/modules/assistent/components/AssistentFrage.jsx:804` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| assistent.auftragVerwerfen | `src/modules/assistent/components/AssistentFrage.jsx:818` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| assistent.dauerauftragAnlegen | `src/modules/assistent/components/AssistentFrage.jsx:673` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| assistent.dauerauftragStand | `src/modules/assistent/components/AssistentFrage.jsx:683` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| assistent.dauerauftragGetan | `src/modules/assistent/components/AssistentFrage.jsx:621` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | assistent.dauerauftraegeSichern | `src/modules/assistent/dauerauftragServer.js:33` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | assistent.vorbereitungAntworten | `src/modules/assistent/dauerauftragServer.js:74` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
-| assistent.rueckmeldungGeben | `src/modules/assistent/components/AssistentFrage.jsx:826` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
-| assistent.lernenZuruecksetzen | `src/modules/assistent/components/AssistentFrage.jsx:829` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| assistent.rueckmeldungGeben | `src/modules/assistent/components/AssistentFrage.jsx:832` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| assistent.lernenZuruecksetzen | `src/modules/assistent/components/AssistentFrage.jsx:835` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | mitteilungen.nachrichtAnMaSenden | `src/modules/mitteilungen/MsgsView.jsx:81` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | mitteilungen.pultAntwortSenden | `src/modules/mitteilungen/MsgsView.jsx:78` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | mitteilungen.nachrichtBearbeiten | `src/modules/mitteilungen/MsgsView.jsx:201` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
@@ -1048,7 +1048,7 @@ Le scan voit 458 gestes. **375** sont repris par une dissection (une ligne de le
 | zwillingRegler.autonomie_melden | `src/modules/zwillingRegler/leitstand/Leitstand.jsx:178` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | zwillingRegler.messung_geste_setzen | `src/modules/zwillingRegler/messung/MessungGesten.jsx:35` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | zwillingRegler.messung_stunden_setzen | `src/modules/zwillingRegler/messung/laden.js:35` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
-| zwillingRegler.prognose_ist_merken | `src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:45` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| zwillingRegler.prognose_ist_merken | `src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:54` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | zwillingRegler.plan_lv_melden | `src/modules/zwillingRegler/q5t7/planLv.js:112` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | zwillingRegler.notation_fakt_vorschlagen | `src/modules/zwillingRegler/q2/NotationFakten.jsx:43` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | zwillingRegler.datencenter_anfrage_schliessen | `src/modules/zwillingRegler/verhalten/AlarmZwilling.jsx:58` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
@@ -1153,7 +1153,7 @@ Le scan voit 458 gestes. **375** sont repris par une dissection (une ligne de le
 | server.edge.notify | — | D5 | aucune ligne citée valide | liste à part |
 | server.edge.push-dispatch | — | D5 | aucune ligne citée valide | liste à part |
 | server.edge.tagesbericht-anhang-loeschen | — | D5 | aucune ligne citée valide | liste à part |
-| plan1222.regler_schreiben | `src/modules/planspiel1215/host/plan1222/regler/schreiben.js:83` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| plan1222.regler_schreiben | `src/modules/planspiel1215/host/plan1222/regler/schreiben.js:85` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | plan1222.einfach_uebernehmen | `src/modules/planspiel1215/host/einstellen/einfach1222/lage.js:90` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | plan1222.hand_einplanen | `src/modules/planspiel1215/host/plan1222/hand/planPorten.js:18` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | plan1222.auftrag_an_disposition | `src/modules/planspiel1215/host/plan1222/projekt/auftragNachweis1222.js:63` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
@@ -1235,7 +1235,7 @@ Le scan voit 458 gestes. **375** sont repris par une dissection (une ligne de le
 | regler.szenarioAngewendet | `src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:105` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | q6.aktionenAnwenden | `src/modules/zwillingRegler/q6/planUebernehmen.js:35` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | fahrgemeinschaft.vorschlaegeSpeichern | `src/modules/zwillingRegler/q6/fgUebernehmen.js:70` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
-| n3.prognoseIstMerken | `src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:45` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| n3.prognoseIstMerken | `src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:54` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | q5t7.planLvMelden | `src/modules/zwillingRegler/q5t7/planLv.js:119` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | ln.unterschriftZurueck | `src/modules/zwillingRegler/verhalten/bandHandlungLn.js:71` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | ln.lnAnfordernZurueck | `src/modules/zwillingRegler/verhalten/bandHandlungLn.js:126` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
@@ -1582,7 +1582,7 @@ Le scan voit 458 gestes. **375** sont repris par une dissection (une ligne de le
 | zwillingRegler.vertretungSetzen | `src/modules/zwillingRegler/components/VerteilungRegler.jsx:381` | D5 |  |
 | q5t7.planLvMelden | `src/modules/zwillingRegler/q5t7/planLv.js:119` | D5 |  |
 | zustand.planAenderungMelden | `src/modules/zwillingZustand/planAenderung.js:28` | D5 |  |
-| n3.prognoseIstMerken | `src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:45` | D5 |  |
+| n3.prognoseIstMerken | `src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:54` | D5 |  |
 | regler.schwelleUebernehmen | `src/modules/zwillingRegler/q2rest/schwellenVorschlag.js:132` | D5 |  |
 | zwillingRegler.stoerungMelden | `src/modules/zwillingRegler/conceptReste/reglerReste.js:84` | D5 |  |
 | regler.szenarioUebernehmen | `src/modules/zwillingRegler/etape7/stand.js:97` | D5 |  |
@@ -1615,7 +1615,7 @@ Le scan voit 458 gestes. **375** sont repris par une dissection (une ligne de le
 | zwillingRegler.autonomie_melden | `src/modules/zwillingRegler/leitstand/Leitstand.jsx:178` | D5 | Leitstand / Profilziele (Leitstand.jsx, ProfilZieleVoll.jsx, LeitstandPremium ×2 : première action de la liste exécutée) |
 | zwillingRegler.messung_geste_setzen | `src/modules/zwillingRegler/messung/MessungGesten.jsx:35` | D5 | Messung (messung/MessungGesten.jsx) |
 | zwillingRegler.messung_stunden_setzen | `src/modules/zwillingRegler/messung/laden.js:35` | D5 | Bande du Zwilling (conceptReste/bandReste.js → useStundenAbgleich) |
-| zwillingRegler.prognose_ist_merken | `src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:45` | D5 | Vorausblick (q2rest/prognoseIstLaden.js, une fois par jour) |
+| zwillingRegler.prognose_ist_merken | `src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:54` | D5 | Vorausblick (q2rest/prognoseIstLaden.js, une fois par jour) |
 | zwillingRegler.plan_lv_melden | `src/modules/zwillingRegler/q5t7/planLv.js:112` | D5 | Wochenplan (PlanSendenKnopf → planGesendetMelden) |
 | zwillingRegler.notation_fakt_vorschlagen | `src/modules/zwillingRegler/q2/NotationFakten.jsx:43` | D5 | Notation › Fakten (q2/NotationFakten.jsx « Vorschlagen ») |
 | zwillingRegler.datencenter_anfrage_schliessen | `src/modules/zwillingRegler/verhalten/AlarmZwilling.jsx:58` | D5 | Zwilling · Datencenter (verhalten/AlarmZwilling.jsx) |
@@ -1657,7 +1657,7 @@ Le scan voit 458 gestes. **375** sont repris par une dissection (une ligne de le
 | server.edge.lexoffice-tankbeleg | — | D5 | kraftstoff/lexofficeStatus.js + migration 20261201005100 (net.http_post) |
 | server.edge.ln-mail | — | D5 | projekte/lnVersand/lnVersandDaten.js + cron ln-mail |
 | server.edge.notify | — | D5 | notifications/repository.js, notifyForm.js |
-| plan1222.regler_schreiben | `src/modules/planspiel1215/host/plan1222/regler/schreiben.js:83` | D5 | Planspiel › Einstellen |
+| plan1222.regler_schreiben | `src/modules/planspiel1215/host/plan1222/regler/schreiben.js:85` | D5 | Planspiel › Einstellen |
 | plan1222.einfach_uebernehmen | `src/modules/planspiel1215/host/einstellen/einfach1222/lage.js:90` | D5 | Planspiel › Einstellen (einfach) |
 | plan1222.hand_einplanen | `src/modules/planspiel1215/host/plan1222/hand/planPorten.js:18` | D5 | Planspiel › Plan (Hand) |
 | plan1222.auftrag_an_disposition | `src/modules/planspiel1215/host/plan1222/projekt/auftragNachweis1222.js:63` | D5 | Planspiel › Neuer Auftrag |

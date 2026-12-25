@@ -45,6 +45,8 @@ const V2_LESER = ["src/modules/assistent/voll1224/rest1225.js" /* S2, Zug 45 : n
   // + 23.12 (h96, le direct) : la page lit les niveaux réglés par la porte de lecture (leserRpc.js) et trois tables générées ; ged.js ne fait que nommer un fichier ; aucun
   //   ordre, aucun exécuteur — gardé ci-dessous
   "src/modules/planspielFassung/direkt/bauer/ged.js", "src/modules/planspielFassung/direkt/teile/ablaufBild.js",
+  // + 25.12 (Zug 49) : avant une relecture, la ville oublie les niveaux gardés et les relit ; lecture seule, gardée ci-dessous
+  "src/modules/planspielFassung/direkt/vergessen.js",
   // + 23.12 (C2-ANTWORTEN, clé planspiel:fassung_antwort_1223 AUS : non chargé) : l'oreille des réponses agit par l'exécuteur UNIQUE (jaSagen,
   //   neinSagen, rueckgaengigMachen), après le Ja d'une personne dans la feuille ; vertrag.js ne prend que le texte d'une limite — gardé ci-dessous
   "src/modules/planspielFassung/antwort/AntwortEmpfang.jsx", "src/modules/planspielFassung/antwort/vertrag.js",
@@ -134,11 +136,12 @@ describe("VERNETZUNG V1 · fichier pur et clé AUS", () => {
   it("le direct (planspielFassung) ne prend de la Vernetzung que la lecture et des tables : ni oui, ni non, ni ordre", () => {
     const D = "src/modules/planspielFassung/direkt/", liest = (f) => fs.readFileSync(path.join(RACINE, D + f), "utf8");
     const aus = (t) => [...new Set([...t.matchAll(/lib\/vernetzung\/([\w./]+)/g)].map((m) => m[1]))].sort();
-    const ged = liest("bauer/ged.js"), bild = liest("teile/ablaufBild.js");
+    const ged = liest("bauer/ged.js"), bild = liest("teile/ablaufBild.js"), weg = liest("vergessen.js");
     expect(aus(ged)).toEqual(["jaVeraltet1220.js"]);
+    expect(aus(weg)).toEqual(["leser.js", "leserRpc.js"]);
     expect(aus(bild)).toEqual(["autoMax.gen.json", "ereignisse.gen.js", "leserRpc.js", "luecken.gen.js"]);
     expect([...bild.matchAll(/leserAufruf\('(\w+)'/g)].map((m) => m[1])).toEqual(["zwilling_ablauf_stufen_lesen"]);
-    for (const t of [ged, bild]) expect(t).not.toMatch(/stufeHandeln|auftragAusfuehren|neinSagen|AUFTRAG_PORTEN|\.(insert|update|upsert|delete)\(/);
+    for (const t of [ged, bild, weg]) expect(t).not.toMatch(/stufeHandeln|auftragAusfuehren|neinSagen|AUFTRAG_PORTEN|\.(insert|update|upsert|delete)\(/);
   });
   it("l'oreille des réponses : l'exécuteur commun seulement, par des portes données, aucune écriture à elle", () => {
     const A = "src/modules/planspielFassung/antwort/", liest = (f) => fs.readFileSync(path.join(RACINE, A + f), "utf8");

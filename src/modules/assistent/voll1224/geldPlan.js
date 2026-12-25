@@ -1,6 +1,6 @@
 // JOSAN HANDELN 12 (24.12.2026) — « Bereite die Nachricht mit dem Plan vor. » : après le « Ja », le plan part par l'envoi de la maison (planAnAlleSenden :
 // ses contrôles, sa Mitteilung, sa cloche), à ceux qui ne l'ont pas encore. Jamais par WhatsApp. Un envoi ne se reprend pas : la carte le dit avant.
-import { txt, kwIm, kwVon, nein, stand } from "../handelnBueroHilfe.js";
+import { ohneKontoSatz } from "./kontoDa1225.js"; import { txt, kwIm, kwVon, nein, stand } from "../handelnBueroHilfe.js";
 import { wocheFinden } from "../handelnEmpfaenger.js";
 import { eine, kurz } from "./geldHilfe.js";
 import { berlinTag, dayDate } from "../../../lib/dates.js";
@@ -34,7 +34,7 @@ async function planLesen(o) {
   const zeilen = [["Woche", spanne(w)], [namen.length === 1 ? "An" : `An (${namen.length})`, namen.length ? kurz(namen, 15) : "niemand"], ...(neu.length ? [["Davon geändert seit dem letzten Senden", kurz(neu, 15)]] : [])];
   const offen = [...(ohne.length ? [`Bekommt nichts, weil keine Person in der App dazu gehört: ${ohne.join(", ")}`] : []), ...(l.abwesend.length ? [`Bekommt nichts, weil abwesend oder abgelehnt: ${l.abwesend.join(", ")}`] : [])];
   if (!namen.length) return { halt: p.person && !l.lage.alle.length && !l.abwesend.length ? `${p.person.name} ist in dieser Woche nicht eingeplant.` : l.lage.mitFiche.length ? "Alle haben ihren Plan schon. Es wird nichts gesendet." : "In dieser Woche bekommt niemand einen Plan.", zeilen, offen };
-  return { zeilen, offen: [...offen, "Der Plan geht als Mitteilung in die App, nicht über WhatsApp. Eine gesendete Nachricht lässt sich nicht zurücknehmen."],
+  return { zeilen, offen: [...offen, ...[await ohneKontoSatz(namen, o.welt, o.lesen && o.lesen.konto)].filter(Boolean), "Der Plan geht als Mitteilung in die App, nicht über WhatsApp. Eine gesendete Nachricht lässt sich nicht zurücknehmen."],
     schritt: { porte: PLAN_TUER.SENDEN, args: { weekTag: w.tag, wi: weeks.indexOf(w), nur: p.person, namen, stempel: l.stempel }, text: `Den Plan an ${namen.length === 1 ? namen[0] : `${namen.length} Personen`} senden` } };
 }
 export const PLAN_GESTEN = Object.freeze([{ id: "plan-senden", titel: "Plan senden", auftrag: "nachricht-senden", ansichten: ["plan", "wa"], recht: ["plan"], re: RE, passt: (s) => !/\b(?:frage?|urlaubsplan|pdf|excel)\b/iu.test(s), lesen: planLesen }]);

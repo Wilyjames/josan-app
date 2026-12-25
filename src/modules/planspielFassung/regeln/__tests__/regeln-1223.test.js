@@ -12,7 +12,7 @@ const FRIST = "frist.objektiv.ln_3t", M = (werte, mehr = {}) => ({ kanal: "josan
 const lies = (m) => { const r = werteLesen(m); expect(r.ok, r.grund).toBe(true); return r.wahl; };
 /** Un petit serveur : les lectures rendent `q`, les portes le changent et notent l'appel. */
 function welt() {
-  const q = probeQuellen(), rufe = [], leser = Object.fromEntries(Object.keys(q).filter((n) => !["bekannt", "stufe5An", "bedingungSollAn"].includes(n)).map((n) => [n, async () => structuredClone(q[n])]));
+  const q = { ...probeQuellen(), betriebswerte: { darf_regeln: true, werte: [{ schluessel: "deadline_bestaetigung_h", wert: 24 }] } }, rufe = [], leser = Object.fromEntries(Object.keys(q).filter((n) => !["bekannt", "stufe5An", "bedingungSollAn"].includes(n)).map((n) => [n, async () => structuredClone(q[n])]));
   const w = { q, rufe, leser, weist: null };
   const porten = { leser,
     soll: { sollSetzen: async (a) => { rufe.push(["soll", a]); if (w.weist) throw new Error(w.weist); q.soll.soll = q.soll.soll.filter((z) => z.ziel !== a.ziel); if (a.geste !== "zuruecksetzen") q.soll.soll.push({ ziel: a.ziel, wert: a.wert, einheit: "anteil", art: "ersetzt" }); return { ok: true }; } },
