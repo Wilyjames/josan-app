@@ -1,7 +1,7 @@
 {
  "regel": "n°46 / n°48 — NON PROUVÉ (PGlite) : hors suite par défaut, la garde les refuse si on les lance",
  "quelle": "docs/c3/garde-pglite-1219-bancs.txt",
- "anzahl": 1944,
+ "anzahl": 1946,
  "pfade": [
   "scripts/c2-403/__tests__/c2-403-c2.test.mjs",
   "scripts/c2-403/__tests__/c2-403-erschoepft.test.mjs",
@@ -1397,6 +1397,7 @@
   "src/__tests__/w2/rls-backup-reset-lesen-pglite.test.js",
   "src/__tests__/w2/s0x-korrektur-pglite.test.js",
   "src/__tests__/w4/antraege-kraftstoff-ma-pglite.test.js",
+  "src/__tests__/w4/dateien-auslagern-1225-pglite.test.js",
   "src/__tests__/w4/dateien-register-pglite.test.js",
   "src/__tests__/w4/dateien-stand-pglite.test.js",
   "src/__tests__/w4/dispo-praesenz-kanal-pglite.test.js",
@@ -1411,6 +1412,7 @@
   "src/__tests__/w4/ext18-dokumentverlust-pglite.test.js",
   "src/__tests__/w4/g41-planwoche-journale-pglite.test.js",
   "src/__tests__/w4/gesundheit-dateien-pglite.test.js",
+  "src/__tests__/w4/journal-vorher-1225-pglite.test.js",
   "src/__tests__/w4/k1-eigen-viele-timeout-pglite.test.js",
   "src/__tests__/w4/k3-dokument-kette-archiv-pglite.test.js",
   "src/__tests__/w4/k3-dokumente-vorversionen-pglite.test.js",
