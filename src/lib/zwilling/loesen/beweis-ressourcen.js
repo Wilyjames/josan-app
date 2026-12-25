@@ -21,6 +21,7 @@ export const ARTEN = Object.freeze({
   ohnebett: { ...UNTERKUNFT, aus: ["unterkuenfte", "zuordnungen", "schichten"], kennt: person }, vertrag: { ...UNTERKUNFT, speicher: ["state:unterkunft", "state:unterkunft_vertraege"], aus: ["unterkuenfte", "vertraege"], kennt: (g, id) => mitId(g.vertraege, id) },
   problem: { ...UNTERKUNFT, speicher: ["state:unterkunft_probleme"], aus: ["probleme"], kennt: (g, id) => mitId(g.probleme, id) },
   wohnbedarf: { ort: null, speicher: ["state:unterkunft", "app:stammdaten"] },   // « bedarf:<Person>:<Baustelle> » : gerechnet wie der Bildschirm Bedarf (u-wohnen-fahrt-tueren.js)
+  planbedarf: { ort: null, speicher: ["state:material"] },   // « planbedarf:<Dossier> » : was der Sicherungsplan verlangt und noch in keiner Schicht steht (projektierung/planBedarf1225.js)
   bedarf: { ...MATERIAL, aus: ["uebersicht", "bedarf"], kennt: () => false }, artikel: { ...MATERIAL, aus: ["uebersicht"], kennt: artikel }, defekt: { ...MATERIAL, aus: ["uebersicht"], kennt: artikel }, draussen: { ...MATERIAL, aus: ["uebersicht"], kennt: artikel }, stueckdoppelt: { ...MATERIAL, aus: ["uebersicht"], kennt: artikel },
   uebergabe: { ...MATERIAL, aus: ["uebersicht"], kennt: (g, id) => mitId(lager(g).bewegungen, id) }, rueckgabe: { ...MATERIAL, aus: ["uebersicht"], kennt: (g, id) => mitId(lager(g).rueckgaben, id), ohne: true }, verlust: { ...MATERIAL, aus: ["uebersicht"], kennt: (g, id) => mitId(lager(g).verlustMeldungenMa, id) },
   nichterhalten: { ...MATERIAL, aus: ["uebersicht"], kennt: (g, id) => mitId(lager(g).nichtErhalten, id) }, miete: { ...MATERIAL, aus: ["uebersicht"], kennt: (g, id) => mitId(lager(g).miete, id) },
@@ -54,10 +55,17 @@ async function wohnen(l, Q) {
   return new Map(l.map(({ d }) => { const p = L(je.get(d.id)), fehlt = [...new Set(p.flatMap((x) => L(x.fehlt)))]; return [d.id, p.length ? { offen: true, grund: fehlt.length ? `Es fehlt noch: ${fehlt.join(", ")}.` : "Hier ist noch kein Bett eingetragen." } : { offen: false, eingetragen: true }]; }));
 }
 
+/** Was verlangt der Sicherungsplan noch ? Dieselbe Rechnung wie in der Stadt, auf dem frisch gelesenen Plan. → Map(id → LAGE) */
+async function plaene(l, Q) {
+  const [roh, lager, weeks, { planBedarf }, T] = await Promise.all([Q.lies("state:projektierung_index", []), Q.lies("state:material", null), Q.wochen(null), import("../../../modules/projektierung/planBedarf1225.js"), import("../../dates.js")]); if (!lager || !Array.isArray(lager.inventar)) throw FEHLT("Lager");
+  const heute = T.berlinTag(Q.jetzt()), alle = Array.isArray(roh) ? roh : L(roh && roh.eintraege), m = new Set(l.map(({ a }) => a.id)), je = L(await (Q.nachlesen || (async (x, y) => (await import("../../../modules/projektierung/repository.js")).bedarfNachlesen(x, y)))(alle.filter((x) => x && m.has(txt(x.id))), { weeks, heute }));
+  return new Map(l.map(({ d, a }) => { const e = je.find((x) => txt(x.id) === a.id); if (!e || !("bedarf" in e)) return [d.id, null]; const b = planBedarf({ eintrag: e, weeks, lager, heute }), o = b ? b.offen : []; return [d.id, o.length ? { offen: true, weiter: true, grund: `Im Wochenplan ${o.length === 1 ? "fehlt" : "fehlen"} noch: ${o.slice(0, 3).join(", ")}${o.length > 3 ? ` und ${o.length - 3} weitere` : ""}.` } : { offen: false, eingetragen: true }]; }));
+}
+
 export async function ressourcen(ursache, dinge, Q) {
   const l = dinge.map((d) => ({ d, a: artVon(ursache, d.id) })).filter((x) => x.a), speicher = [...new Set(l.flatMap(({ a }) => ARTEN[a.art].speicher))]; await Promise.all(speicher.map((k) => Q.lies(k, {})));   // eine Kopie des Geräts ist kein Beweis : fällt eine Quelle, wirft es hier
-  const orte = new Map(await Promise.all([...new Set(l.map(({ a }) => ARTEN[a.art].ort).filter(Boolean))].map(async (o) => [o, await (Q.haus || hausLesen)(o, Q)]))), w = l.filter(({ a }) => a.art === "wohnbedarf"), aus = w.length ? await wohnen(w, Q) : new Map(), mehrere = l.length > 1;
-  for (const { d, a } of l) { if (a.art === "wohnbedarf") continue;
+  const orte = new Map(await Promise.all([...new Set(l.map(({ a }) => ARTEN[a.art].ort).filter(Boolean))].map(async (o) => [o, await (Q.haus || hausLesen)(o, Q)]))), w = l.filter(({ a }) => a.art === "wohnbedarf"), p = l.filter(({ a }) => a.art === "planbedarf"), aus = new Map([...(w.length ? await wohnen(w, Q) : []), ...(p.length ? await plaene(p, Q) : [])]), mehrere = l.length > 1;
+  for (const { d, a } of l) { if (!ARTEN[a.art].ort) continue;
     const A = ARTEN[a.art], H = orte.get(A.ort), g = H.gelesen; if (A.aus.some((k) => !g[k] || typeof g[k] !== "object")) throw FEHLT(A.ort);
     const o = H.objekte.find((x) => x.id === d.id), W = (t) => !!H.woche && tag(t) >= H.woche.von && tag(t) <= H.woche.bis, folge = FOLGE[a.art] ? FOLGE[a.art](g, a.id, H.heute) : "";
     aus.set(d.id, folge ? { offen: true, grund: folge } : folge === false ? { offen: false, eingetragen: true } : o && OFFEN.has(o.zustand) ? { offen: true, grund: mehrere && txt(o.name) && !txt(o.grund).startsWith(txt(o.name).split(" · ")[0]) ? `${txt(o.name)}: ${txt(o.grund)}` : txt(o.grund), ...(/Zusage fehlt/.test(txt(o.grund)) ? { eingetragen: true, zugesagt: false } : {}) } : (o && (o.zustand === "ok" || (A.ohne && o.zustand === "ohne"))) || (!o && A.kennt(g, a.id, W)) ? { offen: false, eingetragen: true } : null);   // « ohne » (nicht beurteilt) und Unbekanntes : kein Urteil
