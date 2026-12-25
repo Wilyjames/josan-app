@@ -65,9 +65,10 @@ import {
   urteilFuer,
 } from "../../../lib/assistent/rueckmeldung.js";
 import AuftraegeListe from "./AuftraegeListe.jsx";
-import RueckmeldungLeiste from "./RueckmeldungLeiste.jsx"; import JosanHoert, { ladeWort } from "./JosanHoert.jsx";
+import RueckmeldungLeiste from "./RueckmeldungLeiste.jsx"; import AntwortRuhig from "../antwortRuhig/AntwortRuhig.jsx"; import { ruhigFuer } from "../antwortRuhig/schalter.js"; import { useFeldUnten } from "../antwortRuhig/feldUnten.js";   /* 25.12 (josan:antwort_ruhig_1225, AUS : la réponse d hier) */ import JosanHoert, { ladeWort } from "./JosanHoert.jsx";
 import { geraeteSpeicher } from "../../smart/speicher.js";   // SMART CH3 (12.11) : un seul stockage pour la coque et l'assistant
-import { aufGezeigte, nurGezeigt } from "../sofort1224.js"; import { genauOeffnen } from "../genauOeffnen1224.js"; import { teileOrdre, teileOrdnen } from "../korrektur1224.js"; import { zusammenBefehl, zusammenLesen } from "../zusammen1224.js"; import { gewacht } from "../voll1224/kartenWache.js"; import { planFrei } from "../voll1224/planFrei.js"; import { mitTelefon } from "../telefonLink.jsx"; import { mitDatei } from "../antwortDatei1224.js"; import { offeneAntwort, vorFolge } from "../alltag1224.js"; import { anzeigeSetzen } from "../anzeige1224.js"; import { fuersOhr, gliedern, sprechtext, berufFuer, grussFuer, vorname, BLOCK_SICHTBAR } from "../../../lib/assistent/lesart.js"; import AntwortPremium from "../antwortPremium/AntwortPremium.jsx"; import { mitwachsen, unterwegs, nichtsBereit, orteAnTagen, kurzGesagt, fragtZurueck, ergebnisGesagt, fertigGelesen } from "../unterwegs.js"; import { weltMitPlan, zwillingFragt, warumSache, zwillingWaermen, zwillingAntwort, zwillingOeffnen, WARTET } from "../../planspielFassung/josan/kopf.js"; /* EIN KOPF (S7-EINS, josan:zwilling_eins_1223 ; AUS : null, rien) */ import { reiterUmbruch } from "../antwortPremium/AntwortBreit.jsx";   // D16 (Z1, 13.12.2026) : la réponse en carte à chiffres, josan:antwort_premium_1213 (AUS = Antwort tel quel)
+import Loesungen from "../../../components/loesen/Loesungen.jsx"; import { loestAn } from "../../../components/loesen/schalter.js";
+import { aufGezeigte, nurGezeigt } from "../sofort1224.js"; import { genauOeffnen } from "../genauOeffnen1224.js"; import { teileOrdre, teileOrdnen } from "../korrektur1224.js"; import { zusammenBefehl, zusammenLesen } from "../zusammen1224.js"; import { gewacht } from "../voll1224/kartenWache.js"; import { planFrei } from "../voll1224/planFrei.js"; import { mitTelefon } from "../telefonLink.jsx"; import { mitDatei } from "../antwortDatei1224.js"; import { offeneAntwort, vorFolge } from "../alltag1224.js"; import { anzeigeSetzen } from "../anzeige1224.js"; import { fuersOhr, gliedern, sprechtext, berufFuer, grussFuer, vorname, BLOCK_SICHTBAR } from "../../../lib/assistent/lesart.js"; import AntwortPremium from "../antwortPremium/AntwortPremium.jsx"; import { mitwachsen, unterwegs, nichtsBereit, orteAnTagen, kurzGesagt, fragtZurueck, ergebnisGesagt, fertigGelesen } from "../unterwegs.js"; import { weltMitPlan, zwillingFragt, warumSache, motorSagt, zwillingWaermen, zwillingAntwort, zwillingOeffnen, WARTET } from "../../planspielFassung/josan/kopf.js"; /* EIN KOPF (S7-EINS, josan:zwilling_eins_1223 ; AUS : null, rien) */ import { reiterUmbruch } from "../antwortPremium/AntwortBreit.jsx";   // D16 (Z1, 13.12.2026) : la réponse en carte à chiffres, josan:antwort_premium_1213 (AUS = Antwort tel quel)
 import { verlaufLesen, verlaufMerken, verlaufLeeren, verlaufEintrag,
   favoritenLesen, favoritUmschalten, istFavorit } from "../../../lib/assistent/gedaechtnis.js";
 import { dikatErlaubt, dikatErlauben,
@@ -249,6 +250,7 @@ function Antwort({ eintrag, laeuft, spricht, kannLesen, onLesen, onVorschlag, on
   relais = null, onRelais = null, gehZu = null }) {
   const { f } = eintrag;
   const g = gliedern(f);
+  const gesten = (f.gesten || []).filter((x) => !(f.loesen && loestAn() && x.art === "auftrag"));   // le registre a déjà ce rappel : pas un deuxième bouton pour le même geste
   const anker = f.art === "refus" ? "assistent.refus" : f.art === "praezisierung" ? "assistent.praezisierung" : "assistent.antwort";
   return (
     <article className={"ja-antwort ja-art-" + f.art + (f.vorschlaege && f.vorschlaege.length && g.bloecke.some((b) => b.id === "loesung") ? " ja-hat-loesung" : "")} data-anker={anker}>
@@ -300,7 +302,7 @@ function Antwort({ eintrag, laeuft, spricht, kannLesen, onLesen, onVorschlag, on
           ) : null}
         </div>
       ) : null}
-      {!g.rueckfrage && f.vorschlaege && f.vorschlaege.length ? (
+      {!g.rueckfrage && f.loesen && loestAn() ? <div className="ja-rueck" data-anker="assistent.loesen"><Loesungen ursache={f.loesen.ursache} dinge={f.loesen.dinge} druecken={eintrag.loesenJa || undefined} /></div> : !g.rueckfrage && f.vorschlaege && f.vorschlaege.length ? (
         <div className="ja-rueck" data-anker="assistent.verfeinern">
           {f.nachfrage || f.ohneWort ? null : <p className="ja-quelle">{tt(f.vorschlagTitel || "Verfeinern")}</p>}
           <div className="ja-chips">
@@ -338,9 +340,9 @@ function Antwort({ eintrag, laeuft, spricht, kannLesen, onLesen, onVorschlag, on
           ) : null}
         </div>
       ) : null}
-      {f.gesten && f.gesten.length ? (
+      {gesten.length ? (
         <div className="ja-gesten" data-anker="assistent.gesten">
-          {f.gesten.map((x, i) => x.art === "link" ? <a key={`${x.id}-${i}`} className="ja-btn" data-anker={"assistent.geste-" + x.id} href={x.href} {...(/^https:/.test(x.href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{x.text}</a> : (
+          {gesten.map((x, i) => x.art === "link" ? <a key={`${x.id}-${i}`} className="ja-btn" data-anker={"assistent.geste-" + x.id} href={x.href} {...(/^https:/.test(x.href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{x.text}</a> : (
             <button key={`${x.id}-${i}`} type="button" className="ja-btn"
               data-anker={"assistent.geste-" + x.id}
               disabled={laeuft || !!x.refus}
@@ -381,7 +383,7 @@ export default function AssistentFrage({
 }) {
   useInsertionEffect(() => { zieleStilEinsetzen(); }, []); useInsertionEffect(() => { frageLesbarEinsetzen(); });   // 12.11 : posée une fois, avant la mise en page (smart.ziele_44)
   const sp = speicher === undefined ? geraeteSpeicher() : speicher;
-  const zeigen = (x) => leichterEintrag(x, !(kontext && kontext.drole)), viel = gross || ganzerFaden, klasse = (k) => (klassen && klassen[k] ? ` ${klassen[k]}` : ""), maModus = maHeuteAn() && istMaHeute({ gross, kontext });   // SMART-JA09 : AUS → false, l'écran d'hier
+  const zeigen = (x) => leichterEintrag(x, !(kontext && kontext.drole)), viel = gross || ganzerFaden, klasse = (k) => (klassen && klassen[k] ? ` ${klassen[k]}` : ""), maModus = maHeuteAn() && istMaHeute({ gross, kontext }), ruhig = ruhigFuer(kontext, maModus);   // SMART-JA09 : AUS → false, l'écran d'hier
   const [text, setText] = useState(startText);
   // Les sources de l'hôte, lues AU MOMENT où la question part. Une heure
   // injectée (`jetzt`, pour le banc) y entre : « heute » et « morgen » se
@@ -442,7 +444,7 @@ export default function AssistentFrage({
   // Wortlaut 455 lot C — les ordres permanents de l'appareil (`null` = non lus).
   const [dauer, setDauer] = useState(() => (gross ? dauerauftraegeLesen(sp) : null));
   const diktat = useRef(null);
-  const ende = useRef(null);
+  const ende = useRef(null); useFeldUnten(ende, ruhig && gross, faden.length);
   const zaehler = useRef(0); const jaRef = useRef(false); const sprichDann = useRef(null);
   // JOSAN HANDELN 3 : le livre des ordres change aussi quand un AUTRE appareil écrit ; les ordres qu une app fermée a laissés « offen » se soldent.
   useEffect(() => {
@@ -477,6 +479,12 @@ export default function AssistentFrage({
       const eintragM = { id: `a${zaehler.current}`, text: q, e: { erkannt: true, frage: null, verstanden: [] }, f: fM, zeit: (jetzt || new Date()).toISOString() };
       setErgebnis(null); setFaden((l) => (viel ? [...l, eintragM] : [eintragM])); setText(""); setReiter("gespraech"); merken(q, fM, eintragM.zeit);
       return;
+    }
+    // josan:motor_namen_1225 : les neuf moteurs du Zwilling par leur nom, avant les ordres et le catalogue
+    const fMo = !maArt && !ersetzt && !befehlStatt && !kiSatz && !vorbereitung && !entwurfId && !wortlaut ? motorSagt(q, kontext) : null;
+    if (fMo) {
+      zaehler.current += 1; const eintragMo = { id: `a${zaehler.current}`, text: q, e: { erkannt: true, frage: null, verstanden: [] }, f: fMo, zeit: (jetzt || new Date()).toISOString() };
+      setErgebnis(null); setFaden((l) => (viel ? [...l, eintragMo] : [eintragMo])); setText(""); setReiter("gespraech"); merken(q, fMo, eintragMo.zeit); return;
     }
     // G5 (12.11) — « Was kommt diese Woche? » pour un profil de bureau : les Fristen de SA file (Kompass), sous josan.dimensionen.
     if (!maArt && !ersetzt && !befehlStatt && kontext && kontext.drole && dimensionenAn() && wasKommtFrage(q) && !(fragen.an() && schriftlich(q, woerterDerWelt(w0), kontext.drole).startsWith("⇢"))) {
@@ -550,7 +558,7 @@ export default function AssistentFrage({
     fadenSetzen(ersetzt, { denkt: false, text: kiSatz.frage, kiSatz: kiSatz.satz, e: { erkannt: true, frage: null, verstanden: [] }, f, zeit }); merken(kiSatz.frage, f, zeit); return true;
   };
   const unterwegsTun = (u, q, dauerId, gesprochen, tiefe) => {
-    const y = u.ja || u.nein || u.relais; if (y) sprichDann.current = gesprochen ? { id: y.id } : null; if (u.genau) { if (!genauOeffnen(u.genau, tueren && tueren.gehZu)) return false; setText(""); return true; } if (u.oeffne) { if (!tueren || typeof tueren.gehZu !== "function" || tueren.gehZu(u.oeffne) === false) return false; setText(""); return true; }   // « Öffne den 22.12. im Plan » : la semaine de ce jour s'ouvre tout de suite
+    const y = u.ja || u.nein || u.relais; if (y) sprichDann.current = gesprochen ? { id: y.id } : null; if (u.loesen) { setText(""); fadenSetzen(u.loesen.id, { loesenJa: u.loesen.f.loesen.haupt.id }); return true; } if (u.genau) { if (!genauOeffnen(u.genau, tueren && tueren.gehZu)) return false; setText(""); return true; } if (u.oeffne) { if (!tueren || typeof tueren.gehZu !== "function" || tueren.gehZu(u.oeffne) === false) return false; setText(""); return true; }   // « Öffne den 22.12. im Plan » : la semaine de ce jour s'ouvre tout de suite
     if (u.zurueck) { setText(""); mitwachsen(ende.current, 8000); befehlZurueck(u.zurueck); return true; }   // « Mach das rückgängig » puis « Ja » : le retour part
     if (u.ja) { setText(""); mitwachsen(ende.current, 8000); if (u.alle) (async () => { for (const z of u.alle) await befehlJa(z); })(); else befehlJa(u.ja); return true; } if (u.nein) { setText(""); mitwachsen(ende.current); (u.alle && u.alle.length ? u.alle : [u.nein]).forEach(befehlNein); return true; }
     if (u.geste) { setText(""); ausfuehren(u.von, u.geste); return true; }   // « Mach das » après une réponse qui propose UN ordre : comme un toucher sur son bouton (unterwegs.js#antwortDarauf)
@@ -802,9 +810,11 @@ export default function AssistentFrage({
   const wenigerHier = lernenWeniger(lernStand).filter((id) => liste.includes(id) && FRAGEN[id]);
   const phId = platzhalterFrageId(liste, kontext && kontext.drole); const platzhalter = phId ? tt(beispielSatz(phId, weltBasis)) : tt("Frag mich etwas …"); const [eingabeFeld, eingabePh, eingabeTitel] = usePasstPlatzhalter(platzhalter, tt("Frag mich etwas …")); // r363.6 (O1) : im schmalen Feld die Kurzform
   const name = vorname(kontext && kontext.person && kontext.person.name);
+  const planKnopf = (x) => (!x.briefing && tueren && typeof tueren.gehZu === "function" && planSatz(x.text).erkannt ? <button type="button" className={ruhig && !(x.befehl && !x.f) ? "jr-knopf ja" : "ja-btn ja-btn-stark"} data-anker="assistent.plan-satz-oeffnen"
+    onClick={() => { if (satzAblegen(x.text)) tueren.gehZu({ view: "plan" }); }}>{tt("Im Planungsassistenten als Entwurf öffnen")}</button> : null);
 
   return (
-    <section className={"card ja" + (gross ? " ja-gross" : "")} data-anker="assistent.feld">
+    <section className={"card ja" + (gross ? " ja-gross" : "") + (ruhig ? " ja-ruhig" : "")} data-anker="assistent.feld">
       {gross ? ohneKopf ? null : (
         <header className="ja-buehne" data-anker="assistent.buehne">
           <span className="ja-marke ja-marke-gross" aria-hidden="true">{tt("W")}</span>
@@ -924,7 +934,10 @@ export default function AssistentFrage({
               {/* FEHLER 26 — sous la carte d'un ordre « Öffnen und zeigen », la
                   citation des manuels quand il y en a une (`x.f`). Un ordre
                   sans citation reste exactement ce qu'il était. */}
-              {x.befehl && !x.f ? null : <AntwortPremium Standard={Antwort} eintrag={zeigen(x)} sprache={sprache} laeuft={laeuft} kannLesen={kannLesen}
+              {x.befehl && !x.f ? null : ruhig ? <AntwortRuhig eintrag={zeigen(x)} zeit={zeitText(x.zeit)} laeuft={laeuft} kannLesen={kannLesen} spricht={spricht === x.id} onLesen={() => lesen(zeigen(x))} onVorschlag={(_e, v) => vorschlag(x, v)} onGeste={(_e, g) => ausfuehren(x, g)}
+                relais={relaisFuer(x)} onRelais={(_e, r) => relaisSenden(x, r)} gehZu={tueren && typeof tueren.gehZu === "function" ? tueren.gehZu : null} verstanden={<VerstandenLeiste eintrag={x} onKorrektur={(neu) => stellen(neu)} />} extra={planKnopf(x)}
+                onAendern={(satz) => { setText(satz); if (eingabeFeld.current) eingabeFeld.current.focus(); }} kennzahl={i === faden.length - 1 ? rueckmeldungKennzahl(rueckmeldungen, { profil: kontext && kontext.drole }) : null}
+                urteil={zeigtRueckmeldung(x) && !zeigen(x).leicht ? { wert: urteilFuer(rueckmeldungen, x.text, kontext && kontext.drole), geben: (u) => beurteilen(x.text, u, x) } : null} /> : <AntwortPremium Standard={Antwort} eintrag={zeigen(x)} sprache={sprache} laeuft={laeuft} kannLesen={kannLesen}
                 spricht={spricht === x.id} onLesen={() => lesen(zeigen(x))} onVorschlag={(_e, v) => vorschlag(x, v)} onGeste={(_e, g) => ausfuehren(x, g)}
                 onKorrektur={(neu) => stellen(neu)}
                 relais={relaisFuer(x)} onRelais={(_e, r) => relaisSenden(x, r)}
@@ -935,19 +948,13 @@ export default function AssistentFrage({
               {/* Wortlaut 455, lot F (§9) : une phrase « Plane … » se reconnaît ici
                   et s'ouvre dans le Planungsassistent, en brouillon. Le geste
                   ne paraît que si l'hôte donne la porte de navigation. */}
-              {!x.briefing && tueren && typeof tueren.gehZu === "function" && planSatz(x.text).erkannt ? (
-                <div className="ja-gesten" data-anker="assistent.plan-satz">
-                  <button type="button" className="ja-btn ja-btn-stark" data-anker="assistent.plan-satz-oeffnen"
-                    onClick={() => { if (satzAblegen(x.text)) tueren.gehZu({ view: "plan" }); }}>
-                    {tt("Im Planungsassistenten als Entwurf öffnen")}</button>
-                </div>
-              ) : null}
+              {(!ruhig || (x.befehl && !x.f)) && planKnopf(x) ? <div className="ja-gesten" data-anker="assistent.plan-satz">{planKnopf(x)}</div> : null}
               {/* LOT M — le retour se pose sous une REPONSE, jamais sous un
                   refus ni sous une question de precision : on ne demande pas
                   si une porte fermee a ete utile. L indicateur ne parait que
                   sous la derniere, pour ne pas repeter un chiffre a chaque
                   tour du fil. */}
-              {zeigtRueckmeldung(x) && !zeigen(x).leicht ? (
+              {!ruhig && zeigtRueckmeldung(x) && !zeigen(x).leicht ? (
                 <RueckmeldungLeiste
                   urteil={/* S038-6 : le jugement de CE profil, pas celui du
                              collegue qui a tenu l appareil avant */
@@ -986,10 +993,10 @@ export default function AssistentFrage({
         </div>
       ) : null}
 
-      {reiter === "gespraech" && liste.length && (!gross || !faden.length || !text) ? (
+      {reiter === "gespraech" && liste.length && (ruhig ? !text && !faden.some((x) => !x.briefing) : !gross || !faden.length || !text) ? (
         gross ? (
           <div className="ja-chips ja-beispiele" data-anker="assistent.beispiele">
-            {liste.filter((id) => FRAGEN[id]).map((id) => (
+            {liste.filter((id) => FRAGEN[id]).slice(0, ruhig ? 3 : undefined).map((id) => (
               <button key={id} type="button" className="ja-chip" data-anker="assistent.beispiel" onClick={() => stellen(tt(beispielSatz(id, weltBasis)))}>
                 {tt(beispielSatz(id, weltBasis))}
               </button>

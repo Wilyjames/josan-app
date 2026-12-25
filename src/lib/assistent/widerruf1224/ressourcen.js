@@ -12,6 +12,7 @@ export const RESSOURCEN_WIDERRUF = Object.freeze({
   versicherungEintragen: { porte: "versicherungEintragenZurueck", text: "Den Vertrag wieder wie vorher setzen" },
   papierkorbHolen: { porte: "papierkorbHolenZurueck", text: "Wieder in den Papierkorb legen" },
   schadenBuchen: { porte: "schadenBuchenZurueck", text: "Den gebuchten Schaden oder Verlust wieder entfernen" },
+  tankbelegTeileFreigeben: { porte: "tankbelegTeileFreigebenZurueck", text: "Den Beleg wieder zur Prüfung öffnen" },
   tankbelegFreigeben: { porte: "tankbelegFreigebenZurueck", text: "Den Beleg wieder zur Prüfung öffnen" },
   tankbelegWiederOeffnen: { porte: "tankbelegWiederOeffnenZurueck", text: "Den Beleg wieder als geprüft setzen" },
   belegverlustEintragen: { porte: "belegverlustEintragenZurueck", text: "Den Belegverlust zurücknehmen" },

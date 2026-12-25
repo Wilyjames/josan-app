@@ -85,4 +85,8 @@ if (process.env.MESURE) (await import("node:fs")).writeFileSync(process.env.MESU
     expect(a("2 Zusagen fehlen.", "Alba Testmann", "Joris Probe")).toMatchObject({ text: "Ja, 2 Personen erinnern", sofort: { nur: [z("Alba Testmann").text, z("Joris Probe").text], wer: ["Alba Testmann", "Joris Probe"] } });
     expect(a("1 Zusage fehlt.", "Alba Testmann").text).toBe("Ja, Alba Testmann erinnern"); expect(a("12 Zusagen fehlen.", "Alba Testmann", "Joris Probe").frage).toBe("Soll ich diese 2 Personen jetzt erinnern?");
   });
+  it("eine Bitte ist richtiges Deutsch : Verb klein, Nomen groß, das Thema in Klammern", () => {
+    const l = [...Object.keys(FOLGEN)].flatMap((id) => DROLE_ORDER.map((p) => (darfFrage(id, { drole: p }) ? null : frag(id, p)))).filter((r) => r && /: Bitte /.test(r.satz || "")).map((r) => r.satz.split(": Bitte ")[1]);
+    expect(l.length).toBeGreaterThan(20); for (const t of new Set(l)) { expect(t).not.toMatch(/ – /); expect(t).toMatch(/^(?:\p{Ll}|Ersatz|Beginn|Termin|Material|Rückgabe|Rechnung|Bedarf|Zahlung|Ursache|Dokument|TÜV)/u); expect(t).not.toMatch(/^(?:ersatz|beginn|termin|material|rückgabe|rechnung|bedarf|zahlung|ursache|dokument|tüv|schicht)/); }
+  });
 });

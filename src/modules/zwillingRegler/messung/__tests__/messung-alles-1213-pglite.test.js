@@ -459,8 +459,11 @@ describe("⑩ ligne 50 — la condition System dans sa propre unité (Planzeilen
     await zeile(C, 0, { gm: "Hans Hut" });                           // hors 28 jours → rien
     const lx = (nr, status, extra = "") => q(`insert into public.kraftstoff_lexoffice_belege (beleg_id, voucher_nummer, status, beleg_datum, betrag_gesendet, versuche, eingereiht_am)
       values ($1, $2, $3, $4, 1234, $5, now() - ($6 || ' hours')::interval)`, [`b${nr}`, `TB-${String(nr).padStart(10, "0")}`, status, tag(-3), extra.v || 0, String(extra.h || 1)]);
+    // Z1 (25.12.2026) : seit 20261224009000 gibt nur ein Mensch frei (Wächter auf der Tabelle) ; hier stehen erfundene Zeilen, die schon da wären, also ohne den Wächter geschrieben
+    await q("set session_replication_role = replica");
     await lx(1, "fehler", { v: 3, h: 50 }); await lx(2, "aufgegeben", { v: 9, h: 80 }); await lx(3, "wartet", { h: 30 });
     await lx(4, "wartet", { h: 2 }); await lx(5, "wartet_freigabe", { h: 90 }); await lx(6, "gesendet", { h: 90 });
+    await q("set session_replication_role = origin");
     const r = (await lesen("master")).quellen;
     const dq = r.datenqualitaet;
     expect(dq.basis).toBe(5);

@@ -18,7 +18,7 @@ const ERWARTET = {
   "lohn-f2": ["Was blockiert den Abschluss?", "Warum können wir nicht abschließen?", "Können wir den Monat abschließen?", "Ist der Monat fertig?", "Wann kann ich den Monat abschließen?", "Ist der November geschlossen?"],
   "lohn-f3": ["Was fehlt noch bei Max Muster für den Lohn?", "Was blockiert die Abrechnung von Max Muster?"],
   "lohn-f13": ["Warum hat Max Muster weniger bekommen?", "Warum hat Max Muster im November weniger bekommen?", "Warum hat sich der Lohn von Max Muster geändert?", "Warum ist die Abrechnung von Max Muster niedriger?", "Warum hat Beispiel Ben mehr bekommen als letzten Monat?"],
-  "lohn-f14": ["Welche Abzüge gibt es?", "Was verdient Max Muster?", "Was hat Beispiel Ben im November verdient?", "Wie hoch ist der Lohn von Beispiel Ben?", "Wie hoch ist die Lohnsumme?", "Wie hoch ist die Lohnsumme im November?"],
+  "lohn-f14": ["Welche Abzüge gibt es?", "Was verdient Max Muster?", "Was hat Beispiel Ben im November verdient?", "Wie hoch ist die Lohnsumme?", "Wie hoch ist die Lohnsumme im November?"],
   "lohn-f15": ["Welcher Vorschuss ist offen?", "Wer hat einen Vorschuss bekommen?", "Hat Beispiel Ben einen Vorschuss?"],
   "lohn-f16": ["Wessen Lohn ist noch nicht freigegeben?", "Bei wem fehlt die Freigabe?", "Ist der Lohn von Max Muster freigegeben?"],
   "lohn-f17": ["Wer hat keinen Stundensatz?", "Wem fehlt der Stundensatz?"],
@@ -65,7 +65,7 @@ describe("Beträge", () => {
     expect(frag(F, mit("lohnGeld", (g) => ({ ...g, jetzt: { ...g.jetzt, zeilen: [g.jetzt.zeilen[0], g.jetzt.zeilen[0]] } }))).antwort.kopf).toContain("steht mehrmals");
   });
   it("lohn-f14: der Betrag, und ein fehlender Satz macht ihn zu niedrig ; Abzüge nicht gelesen: gesagt", () => {
-    expect(frag("Was verdient Max Muster?").antwort.kopf).toBe("Max Muster, November 2026: 1.750,00 €."); expect(text(frag("Wie hoch ist der Lohn von Beispiel Ben?"))).toContain("Beispiel Ben, November 2026: mindestens 1.200,00 €."); expect(frag("Wie hoch ist die Lohnsumme?").antwort.kopf).toBe("2 Personen der Baustellen, November 2026: mindestens 2.950,00 €.");
+    expect(frag("Was verdient Max Muster?").antwort.kopf).toBe("Max Muster, November 2026: 1.750,00 €."); expect(text(frag("Wie hoch ist der Lohn von Beispiel Ben?"))).toContain("Beispiel Ben, November 2026: mindestens Brutto 1.200,00 €"); expect(frag("Wie hoch ist die Lohnsumme?").antwort.kopf).toBe("2 Personen der Baustellen, November 2026: mindestens 2.950,00 €.");
     const nie = mit("lohnGeld", (g) => ({ ...g, davor: { ...g.davor, zeilen: g.jetzt.zeilen }, jetzt: { ...g.jetzt, zeilen: g.jetzt.zeilen.map((z) => ({ ...z, auszahlung: 0, ohneSatz: z.count })) } }));
     for (const f of ["Was verdient Max Muster?", "Warum hat Max Muster weniger bekommen?"]) { const e = frag(f, nie); expect(e.antwort.gemessen, f).toBe(true); expect(e.antwort.kopf, f).not.toContain("€"); expect(e.antwort.kopf).toMatch(/Stundens(atz|ätze)/); }
     expect(frag("Was verdient Max Muster?", mit("lohnGeld", (g) => ({ ...g, jetzt: { ...g.jetzt, nichtGelesen: ["Kraftstoff"] } }))).antwort.grenze).toContain("Nicht gelesen: Abzüge aus Kraftstoff");

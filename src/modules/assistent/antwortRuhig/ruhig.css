@@ -1,0 +1,119 @@
+/* 25.12.2026 · DIE RUHIGE ANTWORT VON WILY (josan:antwort_ruhig_1225 ; `.ja-ruhig` n'existe que clé allumée).
+   Une colonne de 720 px, au milieu ; la question à droite, la réponse 12 px dessous ; 28 px entre deux échanges ; une seule rangée de gestes.
+   `:not(#_)` : la priorité d'un identifiant, sans !important. Pas de :has(). Couleurs et tailles : les jetons de l'app. */
+.ja.ja-ruhig{--jr-spalte:45rem;--wpl-spalte:45rem;--jr-form:color-mix(in srgb,var(--tinte) 6.5%,transparent)}
+
+/* ---------- la réponse : un bloc ---------- */
+.jr{container-type:inline-size;display:grid;grid-template-columns:1.75rem minmax(0,1fr);gap:0 .75rem;min-width:0;margin:.75rem 0 0;color:var(--tinte);text-align:start}
+.jr p,.jr ul,.jr h4{margin:0;padding:0}
+.jr-w{display:grid;place-items:center;width:1.75rem;height:1.75rem;border-radius:.5rem;background:var(--tinte);color:var(--flaeche);font-size:var(--fs-md);font-weight:700;line-height:1}
+.jr-in{min-width:0}
+.jr-kopf{padding-top:.0625rem;color:var(--tinte);font-size:calc(var(--fs-lg)*1.1667);font-weight:600;line-height:1.45;letter-spacing:-.012em;text-wrap:pretty;overflow-wrap:break-word}
+.jr .jr-annahme{margin:0 0 .25rem;color:var(--tx-muted);font-size:var(--fs-md);line-height:1.45}
+.jr-annahme>button{margin:0;padding:.125rem .125rem;border:0;background:none;color:var(--tx-body);font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:.1875rem;cursor:pointer}
+.jr .jr-frage{margin-top:.75rem;font-size:var(--fs-lg);font-weight:500;line-height:1.5}
+
+/* ---------- les lignes : une par chose, les mêmes colonnes pour tout le bloc ---------- */
+.jr-block{margin-top:.75rem}
+.jr .jr-titel{display:flex;align-items:baseline;gap:.5rem;margin:0 0 .125rem;color:var(--tx-muted);font-size:var(--fs-md);font-weight:600;line-height:1.45;letter-spacing:0;text-transform:none}
+.jr-titel>span{font-weight:500;font-variant-numeric:tabular-nums}
+.jr-liste{display:grid;grid-template-columns:fit-content(14rem) minmax(0,1fr) auto;column-gap:1.25rem;list-style:none;border-top:1px solid var(--linie)}
+.jr-liste[data-spalten="2"]{grid-template-columns:fit-content(14rem) minmax(0,1.4fr) minmax(0,1fr) auto}
+.jr-liste[data-spalten="3"]{grid-template-columns:fit-content(12rem) minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr) auto}
+.jr-zeile{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:baseline;min-width:0;padding:.5625rem 0;border-bottom:1px solid var(--linie);font-size:var(--fs-lg);line-height:1.45}
+.jr-zeile.satz{display:flex;justify-content:space-between;gap:1rem}
+.jr-name{min-width:0;color:var(--tinte);font-weight:600;overflow-wrap:break-word}
+.jr-teile{display:contents}
+.jr-teil{min-width:0;color:var(--tx-body);font-variant-numeric:tabular-nums;white-space:pre-line;overflow-wrap:break-word}
+.jr-ende{grid-column:-2/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:.5rem;min-width:0}
+.jr-pille{color:var(--tx-body);font-size:var(--fs-md);font-weight:600;line-height:1.45;text-align:end}
+.jr-liste.namen{display:flex;flex-wrap:wrap;gap:.25rem 0;padding:.5rem 0;border-bottom:1px solid var(--linie)}
+.jr-liste.namen>.jr-zeile{display:block;padding:0;border:0}
+.jr-liste.namen .jr-name{font-weight:500}
+.jr-liste.namen>.jr-zeile:not(:last-child)::after{content:",\00a0";color:var(--tx-muted)}
+.jr-mehr{margin:0;padding:.5rem 0;border:0;background:none;color:var(--tx-body);font:inherit;font-size:var(--fs-md);font-weight:600;cursor:pointer}
+.jr-hinweise{margin-top:.75rem;color:var(--tx-body);font-size:var(--fs-md);line-height:1.5}
+.jr .jr-hinweise>p+p{margin-top:.25rem}
+.jr-relais{margin-top:.5rem;color:var(--tx-body);font-size:var(--fs-lg);line-height:1.5}
+
+/* ---------- une seule rangée : ce qu'on fait, puis les petites icônes ---------- */
+.jr-tun{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-top:.75rem}
+.jr-loest{flex:0 1 auto;min-width:0;max-width:100%}
+.jr-loest .loes{margin:0}
+.jr-knopf{display:inline-flex;align-items:center;justify-content:center;min-height:2.25rem;max-width:100%;margin:0;padding:.375rem .9375rem;border:1px solid var(--linie-stark,var(--linie));border-radius:.625rem;background:var(--flaeche);box-shadow:none;color:var(--tinte);font:inherit;font-size:var(--fs-md);font-weight:600;line-height:1.35;text-align:center;text-decoration:none;cursor:pointer;transition:background-color .15s,border-color .15s}
+.jr-knopf:hover:not(:disabled){border-color:var(--tx-muted);background:var(--jr-form,transparent)}
+.jr-knopf.ja{border-color:var(--akzent);background:var(--akzent);color:var(--akzent-tinte)}
+.jr-knopf.ja:hover:not(:disabled){background:var(--akzent);filter:brightness(1.05)}
+.jr-knopf:disabled{opacity:.55;cursor:default}
+.jr-klein{flex:none;margin:0;padding:.25rem .625rem;border:1px solid var(--linie-stark,var(--linie));border-radius:.5rem;background:none;color:var(--tinte);font:inherit;font-size:var(--fs-md);font-weight:600;line-height:1.4;cursor:pointer}
+.jr-icons{position:relative;display:inline-flex;align-items:center;gap:.125rem;margin-inline-start:-.4375rem}
+.jr-ic{display:grid;place-items:center;width:2.125rem;height:2.125rem;min-width:0;min-height:0;margin:0;padding:0;border:0;border-radius:.5rem;background:none;color:var(--tx-muted);cursor:pointer;transition:background-color .15s,color .15s}
+.jr-ic:hover:not(:disabled){background:var(--jr-form,transparent);color:var(--tinte)}
+.jr-ic.an{color:var(--akzent-tx)}
+.jr-ic:disabled{cursor:default}
+.jr-zeit{padding-inline-start:.375rem;color:var(--tx-muted);font-size:var(--fs-xs);font-variant-numeric:tabular-nums;line-height:1}
+.jr-leise{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.jr :is(button,a):focus-visible{outline:.125rem solid var(--fokus);outline-offset:.125rem}
+
+/* ---------- « Quelle » : ce qui était étalé sous chaque réponse, sur demande ---------- */
+.jr-warum{display:flex;flex-direction:column;align-items:flex-start;gap:.625rem;margin-top:.625rem;padding:.875rem 1rem;border-radius:.75rem;background:var(--jr-form,transparent);color:var(--tx-body);font-size:var(--fs-md);line-height:1.5}
+.ja-ruhig:not(#_):not(#_) .jr-warum>:is(.hk-wrap,.ja-verstanden){display:block;width:100%;margin:0;padding:0;border:0;background:none}
+.ja-ruhig:not(#_):not(#_) .jr-warum .hk-knopf{display:none}
+.ja-ruhig:not(#_):not(#_) .jr-warum .hk-blatt{position:static;width:auto;max-width:none;margin:0;padding:0;border:0;background:none;box-shadow:none}
+.ja-ruhig:not(#_):not(#_) .jr-warum .ja-verstanden>.ja-quelle{display:block;margin:0 0 .25rem;font-size:var(--fs-md)}
+
+/* ---------- le fil : 720 px, 12 px sous la question, 28 px entre deux échanges ---------- */
+.ja.ja-ruhig:not(#_):not(#_)>.ja-faden{gap:0}
+.ja.ja-ruhig:not(#_):not(#_) .ja-faden>.ja-wechsel{display:flex;flex-direction:column;gap:0;margin:0 0 1.75rem;padding:0;border:0;background:none;box-shadow:none}
+.ja.ja-ruhig:not(#_):not(#_) .ja-faden>.ja-wechsel .ja-frage{margin:0}
+.ja.ja-ruhig:not(#_):not(#_) .ja-frage>.ja-ic{color:var(--tx-muted);opacity:0;transition:opacity .15s}
+.ja.ja-ruhig:not(#_):not(#_) .ja-frage>.ja-ic:is(.ja-ic-an,:focus-visible),.ja.ja-ruhig:not(#_):not(#_) .ja-frage:hover>.ja-ic{opacity:1}
+@media (hover:none){.ja.ja-ruhig:not(#_):not(#_) .ja-frage>.ja-ic{opacity:.7}}
+.ja.ja-ruhig:not(#_):not(#_) .ja-wechsel>:is(.ja-ergebnis,.ja-gesten){margin:.5rem 0 0 2.5rem}
+.ja.ja-ruhig:not(#_):not(#_) .ja-briefing{margin:0;padding:0;border:0;background:none;color:var(--akzent-tx);font-size:var(--fs-md);font-weight:600;line-height:1.4;letter-spacing:0;text-transform:none}
+.ja.ja-ruhig:not(#_):not(#_) .ja-briefing::before{content:none}
+
+/* ---------- les exemples : trois au plus, au pied, juste au-dessus du champ ---------- */
+.ja.ja-ruhig:not(#_):not(#_)>.ja-beispiele{display:flex;flex-flow:row wrap;justify-content:center;gap:.5rem;width:min(var(--jr-spalte),100%);margin:auto auto .75rem;padding:0;border:0;background:none}
+.ja.ja-ruhig:not(#_):not(#_)>.ja-beispiele>.ja-chip{display:inline-flex;align-items:center;width:auto;min-height:2.25rem;margin:0;padding:.375rem .9375rem;border:1px solid var(--linie-stark,var(--linie));border-radius:1.25rem;background:var(--flaeche);box-shadow:none;color:var(--tx-body);font-size:var(--fs-md);font-weight:500;line-height:1.35;text-align:start}
+.ja.ja-ruhig:not(#_):not(#_)>.ja-beispiele>.ja-chip::before,.ja.ja-ruhig:not(#_):not(#_)>.ja-beispiele>.ja-chip::after{content:none}
+
+.ja.ja-gross.ja-ruhig:not(#_):not(#_)>.gl-tuer{box-sizing:border-box;width:min(var(--jr-spalte),100%);margin-inline:auto;margin-bottom:1rem}
+
+/* ---------- la page de Wily sans la plateforme : la même colonne, le champ au pied ---------- */
+.ja.ja-gross.ja-ruhig:not(#_):not(.wpl *){display:flex;flex-direction:column;min-height:calc(100dvh - 9rem)}
+.ja.ja-gross.ja-ruhig:not(#_):not(.wpl *)>:not(.ja-buehne,.ja-reiter,.ja-beispiele,[data-anker="assistent.ki-schalter"]){box-sizing:border-box;width:min(var(--jr-spalte),100%);max-width:none;margin-inline:auto}
+.ja.ja-gross.ja-ruhig:not(#_):not(.wpl *)>.ja-faden{flex:1 0 auto;max-height:none;overflow:visible;border:0;background:none;box-shadow:none;padding:0}
+.ja.ja-gross.ja-ruhig:not(#_):not(.wpl *) .ja-frage{display:flex;flex-direction:row-reverse;align-items:center;justify-content:flex-start;gap:.25rem;width:100%;max-width:none;padding:0;border:0;background:none;box-shadow:none}
+.ja.ja-gross.ja-ruhig:not(#_):not(.wpl *) .ja-frage>.ja-frage-t{max-width:min(32.5rem,84%);padding:.625rem 1.125rem;border-radius:1.25rem;background:var(--jr-form);color:var(--tinte);font-size:var(--fs-lg);font-weight:400;line-height:1.45}
+.ja.ja-gross.ja-ruhig:not(#_):not(.wpl *)>.ja-eingabe{position:sticky;bottom:calc(var(--ja-unten,0px) + .75rem);z-index:5;isolation:isolate;display:flex;flex-wrap:wrap;align-items:center;gap:0 .375rem;min-height:3.5rem;margin-block:0;padding:.375rem .5rem .375rem 1.125rem;border:1px solid var(--linie-stark,var(--linie));border-radius:1.25rem;background:var(--flaeche);box-shadow:none}
+.ja.ja-gross.ja-ruhig:not(#_):not(.wpl *)>.ja-eingabe:focus-within{border-color:var(--akzent);box-shadow:0 0 0 .1875rem color-mix(in srgb,var(--akzent) 22%,transparent)}
+.ja.ja-gross.ja-ruhig:not(#_):not(.wpl *)>.ja-eingabe::before{content:"";position:absolute;z-index:-1;inset:-.75rem -.75rem -1rem;border-radius:0;background:linear-gradient(180deg,transparent,var(--grund) .625rem);pointer-events:none}   /* ce qui défile passe derrière, dessus et dessous */
+.ja.ja-gross.ja-ruhig:not(#_):not(.wpl *)>.ja-eingabe::after{content:"";position:absolute;z-index:-1;inset:0;border-radius:1.1875rem;background:var(--flaeche);pointer-events:none}
+.ja.ja-gross.ja-ruhig:not(#_):not(.wpl *)>.ja-eingabe>.ja-hoert{flex:0 0 100%}
+.ja.ja-gross.ja-ruhig:not(#_):not(.wpl *)>.ja-eingabe>.ja-inp{flex:1 1 8rem;width:auto;min-width:0;height:2.625rem;min-height:0;margin:0;padding:0;border:0;outline:0;background:none;box-shadow:none;color:var(--tinte);font-size:max(1rem,var(--fs-lg))}
+.ja.ja-gross.ja-ruhig:not(#_):not(.wpl *)>.ja-eingabe>.ja-ic{flex:none;display:grid;place-items:center;width:2.625rem;height:2.625rem;min-width:0;min-height:0;margin:0;padding:0;border:0;border-radius:.75rem;background:none;box-shadow:none;color:var(--tx-body)}
+.ja.ja-gross.ja-ruhig:not(#_):not(.wpl *)>.ja-eingabe>.ja-ic.ja-ic-an{background:var(--st-gefahr-fl);color:var(--st-gefahr)}
+.ja.ja-gross.ja-ruhig:not(#_):not(.wpl *)>.ja-eingabe>.ja-btn{flex:none;width:auto;min-height:2.625rem;margin:0;padding:0 1.125rem;border:0;border-radius:.875rem;background:var(--akzent);box-shadow:none;color:var(--akzent-tinte);font-size:var(--fs-md);font-weight:600}
+.ja.ja-gross.ja-ruhig:not(#_):not(.wpl *)>.ja-eingabe>.ja-btn:disabled{opacity:.55}
+.ja.ja-gross.ja-ruhig:not(#_):not(.wpl *)>.ja-fuss{margin-block:.875rem 0;text-align:center}
+
+@container (max-width:32rem){
+.jr-tun{gap:.375rem}
+.jr-knopf{padding-inline:.75rem}
+.jr-liste,.jr-liste[data-spalten]{display:block}
+.jr-zeile{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 .75rem}
+.jr-zeile>.jr-name{flex:1 1 60%}
+.jr-zeile>.jr-ende{order:1;flex:0 1 auto}
+.jr-zeile>.jr-teile{order:2;display:block;flex:1 1 100%;min-width:0}
+.jr-teile>.jr-teil+.jr-teil::before{content:" · ";color:var(--tx-muted)}
+.jr-zeile.wort:not(.mit)>.jr-name{flex:1 1 100%}
+}
+@media (pointer:coarse),(max-width:40rem){
+.jr{gap:0 .625rem}
+.jr-ic{width:var(--tap,2.75rem);height:var(--tap,2.75rem)}
+.jr :is(.jr-knopf,.jr-klein),.ja.ja-ruhig:not(#_):not(#_)>.ja-beispiele>.ja-chip{min-height:var(--tap,2.75rem)}
+.jr-mehr,.jr-annahme>button{min-height:var(--tap,2.75rem)}
+.jr-icons{gap:0}
+}
+@media (prefers-reduced-motion:reduce){.jr :is(button,a),.ja.ja-ruhig .ja-frage>.ja-ic{transition:none}}

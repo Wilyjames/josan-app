@@ -26,7 +26,7 @@ export function register(x) {
   return a.gemessen ? a : null;
 }
 /** Dieses Profil sieht nur, was es selbst betrifft (nkSichtbarFuer) : dann heißt „keine“ nicht, dass es keine gibt. */
-const nurEigene = (x) => !nkSichtbarFuer([{ id: "fremd", status: "erfasst" }], { drole: x.drole, person: x.person, schreibRechte: (x.kontext && x.kontext.schreibRechte) || null }).length;
+export const nurEigene = (x) => !nkSichtbarFuer([{ id: "fremd", status: "erfasst" }], { drole: x.drole, person: x.person, schreibRechte: (x.kontext && x.kontext.schreibRechte) || null }).length;
 /** Was die Lage dieses Profils zählt (dieselbe Regel, dieselbe Welt) : die Zahl im ganzen Haus, ohne Inhalt. null : nicht gemessen oder nicht erlaubt. */
 const HAUS = { "qm-f1": ["nk_bewertung_offen", "Abweichung ist", "Abweichungen sind", "noch nicht bewertet"], "qm-f2": ["nk_frist_ueberschritten", "Abweichung ist", "Abweichungen sind", "über der Frist"], "qm-f4": ["nk_wirksamkeit_offen", "Abweichung wartet", "Abweichungen warten", "auf die Prüfung der Wirksamkeit"] };
 function imHaus(x, id) {
