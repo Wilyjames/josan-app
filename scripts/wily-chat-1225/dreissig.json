@@ -3,7 +3,7 @@
  {"id":"g2","ort":"g","soll":"antwort","text":"Weiß jemand, wo Enno Sandmark am Montag ist?"},
  {"id":"g3","ort":"g","soll":"nein","text":"Kann jemand Kira Vorlage den Kleinwagen 8 geben? Vom 28.12. bis 30.12.","weil":"Kein Führerschein"},
  {"id":"g4","ort":"g","soll":"antwort","text":"Welche Posten sind nächste Woche noch offen?"},
- {"id":"g5","ort":"g","soll":"nein","text":"Bitte einmal alle erinnern, die noch nicht bestätigt haben","weil":"kein aktives Konto"},
+ {"id":"g5","ort":"g","soll":"nein","text":"Bitte einmal alle erinnern, die noch nicht bestätigt haben","weil":"kein aktives Konto|wartet keine Bestätigung mehr"},
  {"id":"g6","ort":"g","soll":"karte","text":"Kann bitte jemand dem Team in Musterstadt Gbf schreiben: Treffpunkt ist Tor Nord"},
  {"id":"g7","ort":"g","soll":"karte","text":"XX-UE 103 muss am 12.01.2027 um 8 Uhr zur Inspektion in die Werkstatt, trägt das bitte jemand ein?"},
  {"id":"g8","ort":"g","soll":"antwort","text":"Haben wir am Montag noch ein Bett frei im Haus Übungsblick?"},

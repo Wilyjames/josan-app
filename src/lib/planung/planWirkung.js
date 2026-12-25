@@ -99,6 +99,7 @@ function melden() {
   if (typeof queueMicrotask === "function") queueMicrotask(los); else Promise.resolve().then(los);
 }
 export const planWirkungJetzt = () => stand;
+let zurueckUm = 0; /** Wann zuletzt « ↶ Rückgängig » gedrückt wurde (ms, 0 : noch nie) : wer danach « Erledigt » sagen will, sieht nach. */ export const planZurueckUm = () => zurueckUm;
 export function planWirkungAbonnieren(f) { hoerer.add(f); return () => { hoerer.delete(f); }; }
 export function planWirkungSchliessen() { if (stand) { stand = null; melden(); } }
 /** L'écran d'une adresse : « /plan/kw52-2026 » → « plan ». */
@@ -162,7 +163,7 @@ export function nochAktuell(s, wocheJetzt) {
 export function planWirkungRueckgaengig(s = stand) {
   if (!s || s.rueckgaengig || typeof s.zurueck !== "function") return false;
   const werte = s.aenderungen.map((a) => ({ pfad: a.pfad, alt: a.alt, neu: a.neu }));
-  rueckErwartet = { tag: s.tag };
+  rueckErwartet = { tag: s.tag }; zurueckUm = Date.now();
   s.zurueck(s.tag, (m) => {
     const entfernen = [];
     for (const a of werte) {
@@ -195,5 +196,5 @@ function bandMontieren() {
 }
 
 /** Pour les bancs : remet le module à zéro. */
-export function _planWirkungZuruecksetzen() { stand = null; zaehler = 0; rueckErwartet = null; hoerer.clear(); montiert = null; }
+export function _planWirkungZuruecksetzen() { stand = null; zurueckUm = 0; zaehler = 0; rueckErwartet = null; hoerer.clear(); montiert = null; }
 export const _planWirkungMontiert = () => montiert;

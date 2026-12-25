@@ -103,8 +103,8 @@ function Tiroir({ offen = false, onZu = null, beruf = "", kontext = [],
    (hors ligne) : le tiroir d'au-dessus s'ouvre à sa place, le bouton ne reste jamais sans effet. Clé éteinte : le tiroir, tel quel. */
 const Lade = faul(() => import("../../wilyPlattform1224/Lade.jsx"), { still: true });
 function Neu({ offen: auf = false, onZu, ...rest }) {
-  const stadt = useSyncExternalStore(stadtFrageAbo, stadtFrage, () => null), chat = useSyncExternalStore(chatFrageAbo, chatFrage, () => null), offen = auf || !!stadt || !!chat, [stand, setStand] = useState("");   // 25.12 (FONCTIONS-2) : une question de la ville ouvre la fenêtre par-dessus elle
-  const zu = useCallback(() => { stadtFrageWeg(); chatFrageWeg(); onZu(); }, [onZu]), p = { ...rest, offen, onZu: zu, stadtFrage: stadt, chatFrage: chat }, feldDa = !!rest.children;
+  const stadt = useSyncExternalStore(stadtFrageAbo, stadtFrage, () => null), chat = useSyncExternalStore(chatFrageAbo, chatFrage, () => null), [ruht, setRuht] = useState(0), offen = auf || !!stadt || (!!chat && chat.t !== ruht), [stand, setStand] = useState("");   // 25.12 (FONCTIONS-2) : une question de la ville ouvre la fenêtre par-dessus elle
+  const zu = useCallback(() => { stadtFrageWeg(); chatFrageWeg(); onZu(); }, [onZu]), weicht = useCallback(() => { stadtFrageWeg(); const c = chatFrage(); setRuht(c ? c.t : 0); onZu(); }, [onZu]) /* au téléphone la fenêtre s'écarte devant le plan qu'elle vient d'ouvrir : rouverte, « In den Chat schreiben? » est encore là */, p = { ...rest, offen, onZu: zu, onWeicht: weicht, stadtFrage: stadt, chatFrage: chat }, feldDa = !!rest.children;
   useEffect(() => (feldDa ? chatFensterMelden() : undefined), [feldDa]);   // 25.12 (ZWILLING-SMART-4) : « Wily damit beauftragen » aus einem Chat
   useEffect(() => (stand === "da" ? stadtFensterMelden() : undefined), [stand]);
   useEffect(() => leerlaufNach(() => { Lade.vorladen().then(() => { if (stadtStimmeAn() || teamStadtAn()) setStand((x) => x || "da"); }, () => {}); }, { verzoegerung: 6000 }), []);

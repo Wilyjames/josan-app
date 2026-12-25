@@ -24,6 +24,7 @@ Même clé, avec `team:wily_faden_1224` = « an » (le chat « Frag Wily »). Un
 Un message est un souhait, pas un ordre : « Kann jemand den Urlaub von … genehmigen? », « Wir müssen für … planen », « Bei Auto … ist der Reifen kaputt » deviennent l'ordre que Wily connaît déjà ; la carte montre ce qu'il a compris. Ce qui n'est pas sûr reste tel quel.
 Une carte dont le « Ja » n'a fait qu'ouvrir un écran ne propose pas « Erledigt » pour le chat.
 Un Ersatz demandé à Wily attend que les confirmations de la semaine soient lues : sinon le plan ne posait pas la question « Bestätigte Schicht ändern? » et ne prévenait personne. Confirmations illisibles : rien n'est inscrit, et la carte le dit. Tant que la question du plan est ouverte, la carte attend la réponse. Cette attente vaut pour tout Ersatz donné à Wily, sans dépendre de cette clé.
+Au téléphone, la fenêtre s'écarte devant le plan ; rouverte, « In den Chat schreiben? » est encore là. Un geste repris dans le plan par « ↶ Rückgängig » n'est plus proposé comme « Erledigt ».
 
 ## Ce qui ne part jamais tout seul
 
