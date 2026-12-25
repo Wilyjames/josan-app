@@ -72,7 +72,7 @@ const STAU = (() => {
   const REGEL = [
     ['lohn', o => !!o.lohn],   // ein Schritt des Lohn-Monats (echt.js, LOHNRAUM): auch ein Blatt, aber kein Leistungsnachweis
     // Unterkunft und Material nennen ihre Sache selbst : vor „ln“, „doppelt“ und „ja“, sonst stand ein doppelt belegtes Bett unter „Leistungsnachweis fehlt“ (A4, 25.12.)
-    ['haus', o => /doppelt belegt[ .:]|in welchem Bett, steht nirgends|Welches Bett gilt|^\d+ Personen auf \d+ Pl(atz|ätze) ab|nicht mehr nutzbar, aber|^Der Vertrag ende(t|te) am/.test(o.g || '') || /^Problem gemeldet · /.test(o.n || '')],
+    ['haus', o => /doppelt belegt[ .:]|in welchem Bett, steht nirgends|Welches Bett gilt|^\d+ Personen auf \d+ Pl(atz|ätze) ab|nicht mehr nutzbar, aber|^Der Vertrag ende(t|te) am/.test(o.g || '') || /^Problem gemeldet · | · \d+ Betten für eine Person$/.test(o.n || '')],
     ['uebergabe', o => /Übergabe noch nicht bestätigt|^Das Material ist nicht angekommen|^Die Übergabe wurde abgelehnt|^Nur ein Teil wurde angenommen|^Das Stück gibt es einmal/.test(o.g || '')],
     ['defekt', o => /defekt, nicht ausgebbar/.test(o.g || '') || /^Verlust gemeldet · /.test(o.n || '')],
     ['antwort', (o, t) => o.a === 'brief' && o.z === 'x'],
