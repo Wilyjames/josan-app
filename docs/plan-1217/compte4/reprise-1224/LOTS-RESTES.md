@@ -126,3 +126,13 @@ Méthode : une réparation = une petite branche sur la version en ligne, essais 
 - Outil neuf : `node scripts/lecture/nachtragen.mjs` montre ce qui n'est pas encore lu ; avec un fichier de constats, il l'inscrit. `scripts/register-vor-zug.mjs` avant chaque train, fichiers commis d'abord.
 - Semaine jouée dans les 17 onglets, 1440 et 390. Postfach, Tankbelege, Sakra-Kanal, Sakra-Qualität et Verlauf montrent toutes les semaines, comme le 17.12.
 - En cours : envoi et autres profils contre le 17.12.
+
+## 25.12., 13:50, train 52
+- **5f5d6574207** (c4/zug44-rouges-2-1225), sur la tête du 51 (cadb8aff701) et FONCTIONS-1 d37b1fb5945.
+- Leistungsnachweise contre le 17.12., cinq profils, tous les onglets, 1440 et 390 : rien ne manque. Les filtres « Alle · Sakra · Funktionscode · Sonstige » ne sont pas perdus : ils se montrent dès que « Pflichtangaben » a une ligne ; les LN des projets sont dans leur propre liste depuis le 24.12.
+- Réparé chez moi : chaque onglet commence par son contenu, les hinweise dessous ; LNW-Vorbereitung, Nach Tag, Ohne LN et Dateien sont entiers au bureau (ECRANS-REVENIR-1225.md).
+- `zeilen-nachziehen.mjs` suit aussi docs/c3/RECETTE-60.md. En réunissant, ne pas garder « la liste du train » pour les relevés D2/D5 : les lignes corrigées à la main s'y perdent (deux fois aujourd'hui). Prendre les deux côtés, puis register-vor-zug.
+- 1 096 fichiers d'essais de listes joués sur la tête intermédiaire : six rouges, réparés et rejoués.
+- 14:50 : **1dbf248c2d6** remplace 5f5d6574207 pour le 52 : huit rouges de plus, `zeilen-nachziehen` pose un repère (zeilen-stand.txt) et ne décale plus deux fois, CSS critique dans la chaîne. Résultat de register-vor-zug : toujours un commit à part.
+- Correction de la ligne au-dessus : trois profils ouvrent le module (chefin, lnb, teamleiter) ; Verwaltung et Einsatzleitung non, ni le 17.12. ni aujourd'hui.
+- Liste vide. Attend une main humaine : Funktionscode 275 de Mühlberg.
