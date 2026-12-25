@@ -36,11 +36,13 @@ const FELD = [
   [/^qm-/, /\b(abweichung\w*|massnahme\w*|unfa\w*|audit\w*|maengel|mangel|pruefung\w*|kontrolle\w*|reklamation\w*)\b/],
 ];
 export const feldGenannt = (satz, id) => { const w = flach(satz), f = FELD.filter(([re]) => re.test(id || "")); return f.some(([, wort]) => wort.test(w)); };
+/** Eine Frage ohne Nummer (« wissen:material_… ») : ihr Gebiet, für die Wörter oben. */
+const THEMA = [[/material|lager/, "mat-f1"], [/fahrzeug|fuhrpark/, "fz-f1"], [/kraftstoff|tank/, "fuel-f1"], [/unterkunft|haus/, "unt-f1"], [/lohn/, "lohn-f1"], [/ln\b|_ln/, "ln-f1"], [/rechnung|finanz|umsatz/, "wi-f1"], [/projekt/, "pro-f1"], [/abweichung|qualit/, "qm-f1"], [/antra|abwesen|urlaub/, "pers-f5"]];
 const TITEL = /^„(.+?)“ gehört nicht zu deinem Bereich/u;
 /** @param nah () => die nächsten erlaubten Fragen ([{ text, ersetzen }]) oder null */
 export function refusEhrlich(satz, e, kontext, nah = () => null) {
   if (!e || !e.refus || e.refus.code !== "kein_recht" || !(kontext && kontext.drole)) return e; const m = TITEL.exec(String(e.refus.text || "")); if (!m) return e;
-  const id = (e.parameter && e.parameter.katalog) || "", sicher = themaGenannt(satz, m[1]) || feldGenannt(satz, id);
+  const id = (e.parameter && e.parameter.katalog) || (THEMA.find(([re]) => re.test(e.frage || "")) || [])[1] || "", sicher = themaGenannt(satz, m[1]) || feldGenannt(satz, id);
   if (istAenderungsauftrag(satz) && sicher) return { ...e, refus: { ...e.refus, text: `Das habe ich nicht gemacht, es ist nichts geändert. ${e.refus.text}` }, auftragOffen: true };   // wer es darf, steht dabei, und der Knopf « fragen »
   if (istAenderungsauftrag(satz)) return { ...e, frage: "wissen:auftrag_offen", refus: { code: "nicht_erkannt", text: NICHTS_GETAN }, auftragOffen: true };
   if (sicher) return e;

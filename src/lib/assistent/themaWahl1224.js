@@ -91,7 +91,7 @@ export function themaWaehlen(text, { woerter = null, ma = false, drole = null } 
 export const sicher = (t) => !!t && t.punkte >= 10 && (t.offen.length === 0 || (t.offen.length === 1 && t.n >= 2) || (t.offen.length <= 3 && t.n >= 3 && t.punkte >= 26));
 /** Le dernier essai, quand rien d'autre n'a compris : une idée longue et claire suffit, un seul mot peut rester. */
 export const lose = (t) => !!t && t.darf && !sicher(t) && (t.offen.length <= 1 ? t.punkte >= 9 : t.offen.length <= 2 && t.n >= 2 && t.punkte >= 20);
-const NUR_NAME = { F: ["fz-f20/angaben", "fz-f20/werkstatt", "fz-f20/schaden"], H: ["unt-f20/bewohner", "unt-f20/betten", "unt-f20/vertrag"], P: ["plan-f40", "pers-f30/telefon", "pers-f31"], B: ["plan-f45", "mat-f24"], K: ["wi-f30", "pro-f22"], J: ["pro-f20"], M: ["mat-f23"] };
+const NUR_NAME = { F: ["fz-f20/angaben", "fz-f20/werkstatt", "fz-f20/schaden"], H: ["unt-f20/bewohner", "unt-f20/betten", "unt-f20/vertrag"], P: ["plan-f17", "plan-f40", "pers-f30/telefon"], B: ["plan-f47", "plan-f45", "mat-f24"], K: ["wi-f30", "pro-f22"], J: ["pro-f20"], M: ["mat-f23"] };
 /** Deux sujets à proposer (« Meinst du … oder …? ») : les meilleurs permis, avec leur clé et les choses nommées. */
 export function themenNah(text, opt) {
   const t = themaWaehlen(text, opt), { worte, dinge } = t ? t.p : phraseLesen(text, opt && opt.woerter), namen = {}; for (const [i, d] of dinge) namen[d] = namen[d] ? `${namen[d]} ${worte[i]}` : worte[i];

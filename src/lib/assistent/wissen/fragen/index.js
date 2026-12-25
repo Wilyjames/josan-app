@@ -16,7 +16,7 @@ import { SMART_KATALOG } from "../../../smart/katalog.js";
 import { FRAGEN_NEU } from "../../../smart/katalogNeu1223.js";
 import { erkennen, istAuftrag, naechste, nameFinden, teile, flach, FIRMA } from "./erkennen.js";
 import { panne } from "../../selbstLesen1224.js"; import { LESER } from "./leser/index.js"; import { auftragAmEnde, rechtSetzen, themaWaehlen, themenNah, lose, sicher } from "../../themaWahl1224.js"; import { themaSatz } from "../../themenSatz1224.js"; import { freiFinden } from "./leser/frei.js";
-import { txt, liste, zeitpunkt, sehenKann, zeitraum, plusTage, datum } from "./werkzeug.js";
+import { schreibRollen } from "../../../roles.js"; import { chipFuellen } from "../../chipSatz1225.js"; import { txt, liste, zeitpunkt, sehenKann, zeitraum, plusTage, datum } from "./werkzeug.js";
 import { bueroZiel } from "../../bueroVerstehen1224.js"; import { nachfrageFuer } from "./nachfrage1224.js"; import { geldSchluessel, geldUmleiten } from "./geldZeit1224.js"; import { ausweg } from "./ausweg1224.js"; import { wasJetzt } from "./folgen.js"; import { loesungFuer } from "./loesung1224.js"; import { nurOffene } from "./leser/zahl1224.js"; export { folgeLesen, gemerkt } from "./faden1224.js";
 import { fremdeFrage, unbekannteFrage, nichtGefunden, LISTE_FEHLT, namenImSatz, aehnliche, mitName, namensForm } from "./personFrage.js";
 import { zwillingDazu } from "../../gesprochenZwilling1224.js"; import { zwillingZeile, ZWILLING_QUELLE } from "./leser/zwilling.js";
@@ -154,6 +154,8 @@ function zurPerson(a, wer, nachPerson) {
 
 /** La réponse d'une question déjà comprise (le catalogue et le jumeau l'appellent aussi avec leurs propres cases). */
 const EIGENE_LISTE = new Set(["fuel-f1", "pro-f5"]);
+/** Darf dieses Profil die Frage stellen, und sonst : wer (gebiet1225.js). */
+export const werDarf = (id, kontext) => { const plan = id === "plan", kann = (p) => (plan ? schreibRollen("plan", null).includes(p) : darfFrage(id, { drole: p })), nur = BUERO_PROFILE.filter(kann); return { darf: plan ? kann(kontext && kontext.drole) : darfFrage(id, kontext), nur, text: sehenKann(nur, kontext && kontext.drole, id) }; };
 export function frageAntworten(f0, kontext, welt, jetzt = new Date()) {
   const f = f0.id === "dok-f3" && kontext && (kontext.drole === "verwaltung" || /^verlauf\b/.test(f0.text || "")) && f0.zeit && !f0.zeit.genannt && f0.zeit.heute ? { ...f0, verlaufSeit: plusTage(f0.zeit.heute, -30) } : f0;   // Recht 6 : ohne genannte Zeit die letzten 30 Tage, nicht nur gestern (A6)
   const L = LESER[f.id], k = KATALOG.get(f.id);
@@ -212,7 +214,9 @@ export function freiStellen(text, kontext = null, welt = null, { roh = text } = 
 export function fragenVorschlaege(text, kontext, welt = null) {
   const drole = (kontext && kontext.drole) || null, w = welt ? woerterVon(welt) : null, nah = istAuftrag(text) || auftragAmEnde(text) ? [] : themenNah(text, { woerter: w, ma: !drole, drole }), ganz = (d, l) => { const k = teile(d); return liste(l).find((n) => k.every((x) => teile(n).some((y) => y === x || y === x.replace(/s$/, "")))) || null; };
   const vor = [...new Set(nah.map((n) => { const N = { ...n.namen }; if (w) for (const [k, l] of [["P", w.personen], ["B", w.baustellen], ["K", w.kunden], ["H", w.haeuser]]) if (N[k]) N[k] = ganz(N[k], l) || N[k]; if (N.F) N.F = N.F.replace(/^./, (c) => c.toUpperCase()); if (N.J) N.J = N.J.replace(/(^|\s)(\p{L})/gu, (a, b, c) => b + c.toUpperCase()); return themaSatz(n.schluessel, N) || (KATALOG.get(n.id) || {}).satz || null; }).filter(Boolean))].slice(0, 2);
-  if (vor.length === 2) return vor.map((t) => ({ art: "frage", text: t, ersetzen: t }));
+  const N = {}; if (w) { const W = teile(text); for (const [k, l] of [["P", w.personen], ["B", w.baustellen], ["K", w.kunden], ["H", w.haeuser], ["F", w.fahrzeuge], ["J", w.projekte], ["M", w.artikel]]) { const x = liste(l).length ? nameFinden(W, l) : null; if (x && x.wert) N[k] = x.wert; } }   // COORD, Punkt 3 : der Tag, die Person und der Ort, die schon gesagt sind, stehen im Vorschlag
+  const mach = (l) => [...new Set(l.map((t) => chipFuellen(t, text, N)))].map((t) => ({ art: "frage", text: t, ersetzen: t }));
+  if (vor.length === 2) return mach(vor);
   const ids = naechste(text, { ma: !(kontext && kontext.drole), max: 6 }).filter((id) => darfFrage(id, kontext)).slice(0, 3);
-  const alle = [...new Set([...vor, ...ids.map((id) => KATALOG.get(id).satz)])].slice(0, 3); return alle.length ? alle.map((t) => ({ art: "frage", text: t, ersetzen: t })) : null;
+  const alle = [...new Set([...vor, ...ids.map((id) => KATALOG.get(id).satz)])].slice(0, 3); return alle.length ? mach(alle) : null;
 }

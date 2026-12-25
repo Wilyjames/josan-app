@@ -31,7 +31,7 @@
 //   · `x || {}` sur un fait : « pas lu », « lu et vide » et « lu » sont trois
 //     états, et une source absente se dit absente (`gemessen: false`).
 // ============================================================
-import { auftragEhrlich } from "./auftragOffen1224.js"; import { refusEhrlich } from "./refusRecht1224.js"; import { ohneDatei } from "./listeDatei1224.js"; import { antwortStattFrage, ohneVerb } from "./antwortStattFrage1225.js";
+import { auftragEhrlich } from "./auftragOffen1224.js"; import { refusEhrlich } from "./refusRecht1224.js"; import { auftragGebiet } from "./gebiet1225.js"; import { ohneDatei } from "./listeDatei1224.js"; import { antwortStattFrage, ohneVerb } from "./antwortStattFrage1225.js";
 import { clean, slug } from "../format.js"; import { nichtAllesGeladen } from "../planUngelesen.js";
 import {
   normalisieren, relativesDatum, RELATIV, datumAus, uhrzeitAus, kwAus, jahrAus, monatVon,
@@ -1266,7 +1266,7 @@ export function grammatikErkennen(text, welt = null) {
 /** « Wie viele … », « die schlimmste », « geschlossen » : la liste des écarts ouverts n'y répond pas (leser/frei.js). */
 const ABW_FREI = /\b(wie ?viele?|anzahl|meisten|wenigsten|schlimmste\w*|schwerste\w*|geschlossen\w*|abgeschlossen\w*|behoben|ursachen?|wartet|wie lange|dauert)\b/i;
 /** Z0 24.12 : ein Auftrag, den keine Karte genommen hat, bekommt nie eine Auskunft, als wäre er getan (auftragOffen1224.js). */
-export function frageStellen(text, kontext = null, welt = null) { const liste = einsAn() && kontext && kontext.drole ? ohneVerb(text) || ohneDatei(text) : null, e = frageLesen(liste || text, kontext, welt); if (!einsAn()) return e; const r = refusEhrlich(text, e, kontext, () => (fragenTuer() && !(welt && welt.ohneFragen) ? fragenTuer().fragenVorschlaege(text, kontext, welt) : null)); return auftragEhrlich(text, antwortStattFrage(liste || text, r, (q) => frageLesen(q, kontext, welt), woerterDerWelt(welt)), kontext); }
+export function frageStellen(text, kontext = null, welt = null) { const liste = einsAn() && kontext && kontext.drole ? ohneVerb(text) || ohneDatei(text) : null, e = frageLesen(liste || text, kontext, welt); if (!einsAn()) return e; const r = refusEhrlich(text, e, kontext, () => (fragenTuer() && !(welt && welt.ohneFragen) ? fragenTuer().fragenVorschlaege(text, kontext, welt) : null)); return auftragGebiet(text, auftragEhrlich(text, antwortStattFrage(liste || text, r, (q) => frageLesen(q, kontext, welt), woerterDerWelt(welt)), kontext), kontext, fragenTuer() ? (id) => fragenTuer().werDarf(id, kontext) : null); }
 function frageLesen(text, kontext = null, welt = null) {
   const leer = { erkannt: false, frage: null, spracheDerFrage: null, parameter: null,
     fehlend: [], praezisierung: null, refus: null, antwort: null };

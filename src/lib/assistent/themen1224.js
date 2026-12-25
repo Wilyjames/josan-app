@@ -32,7 +32,7 @@ export const IDEEN = {
   miete: "miete*|mietgerat*|mietmaterial*|gemietet*|leihgerat*|bagger*|bauzaun*|lichtmast*|mietvertrag_gerat",
   kosten: "kosten|kostet|kost|gekostet|koste|preis*|teuer|bezahlen|zahlen|ausgaben|ausgegeben|aufgelaufen",
   umsatz: "umsatz*|umgesetzt|erlos*|einnahmen|eingenommen|reingekommen|rein|verdient_haben|geld_gebracht",
-  lohn: "lohn|lohne*|lohnkosten|gehalt*|gehalter*|bruttolohn*|lohnsumme*|personalkosten",
+  lohn: "lohn|lohne*|monatsverdienst*|verdienst|lohnkosten|gehalt*|gehalter*|bruttolohn*|lohnsumme*|personalkosten",
   satz: "stundensatz*|stundenlohn*|satz|satze*|lohnsatz*|verdient|verdienen|verdienst|stundenlohne*",
   minus: "minus|plus|plusstunden|minusstunden|azk|arbeitszeitkont*|stundenkonto*|uberstundenkonto*|zeitkonto*|uberstunden",
 };
@@ -516,4 +516,7 @@ export const THEMEN = [
   ["pro-f20", "J!", "wann|bis_wann ende|fertig|zu_ende|endet|vorbei|abgeschlossen|lauft +ist"],
   ["plan-f16", "P!", "zusammen|gemeinsam|team war|arbeitet|gearbeitet|ist|wer|arbeiten +gestern +heute +morgen +mit !wohnt !zimmer !haus !schlaft !@auto !fahrt"],
   ["plan-f1", "B!", "wann|uhr|wieviel_uhr fang|fangt|anfang|beginn|beginnt|los|startet schicht|arbeit|nacht +an +in !urlaub !projekt"],
+  ["koo-f7", "P!", "steuernummer*|steuer_id|steuer_identifikationsnummer|sozialversicherungsnummer*|rentenversicherungsnummer*|steuernr !kunde* !@rechnung", "steuernrma"],
+  ["mat-f9", "", "absperrbake*|baken|bake|handlampe*|warnleuchte*|absperrgitter*|funkgerat*|gitter|warnweste*|absperrband verfugbar|genug|reicht|reichen|vorhanden|parat +stuck +fur !@haus"],
+  ["lohn-f14", "P!", "monatsverdienst*|monatslohn*|monatsgehalt*|verdienst +euro +monat"],
 ];

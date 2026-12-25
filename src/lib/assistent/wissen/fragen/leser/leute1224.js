@@ -17,7 +17,7 @@ const FELD = {
   eintritt: { wort: "Eintritt", wert: (m) => datum(m.eintritt), kein: "kein Eintritt" },
   sprache: { wort: "Sprache der App", wert: (m) => SPRACHE[txt(m.sprache)] || txt(m.sprache), kein: "keine Sprache" },
   personalnummer: { wort: "Personalnummer", wert: (m) => txt(m.personalnr || m.pnr), kein: "keine Personalnummer" },
-  steuerklasse: { wort: "Steuerklasse", wert: (m) => txt(m.steuerklasse), kein: "keine Steuerklasse", privat: true },
+  steuerklasse: { wort: "Steuerklasse", wert: (m) => txt(m.steuerklasse), kein: "keine Steuerklasse", privat: true, nur: ["lohn", "chefin", "master"] },
   vertrag: { wort: "Vertrag", wert: (m) => [txt(m.vertrag && typeof m.vertrag === "object" ? m.vertrag.label || m.vertrag.art : m.vertrag || m.vertragsart), m.vertragStunden ? `${zahl(+m.vertragStunden, 0)} Stunden je Woche` : ""].filter(Boolean).join(", "), kein: "kein Vertrag" },
 };
 const naechsterGeburtstag = (iso, heute) => { const md = txt(iso).slice(5, 10); if (!/^\d\d-\d\d$/.test(md)) return ""; const j = +heute.slice(0, 4); return `${j}-${md}` >= heute ? `${j}-${md}` : `${j + 1}-${md}`; };
@@ -26,6 +26,7 @@ function angabe(x) {
   const k = (/^(?:⇢\S+\s+)?([a-z]+)/.exec(txt(x.f.text)) || [])[1], F = FELD[k], wer = leuteDer(x), da = aktive(x), t = ` ${wortlaut(x)} `;
   if (k === "schuhgroesse") return satz(`${wer.length ? `${wer.map((m) => txt(m.name)).join(", ")}: ` : ""}Eine Schuhgröße oder Kleidergröße je Person hat die App nicht.`, [], { ziel: { view: "psakleidung" }, grenze: "Größen stehen nur bei den Artikeln der Schutzkleidung und bei jeder Ausgabe. Frag mich: „Welche Schutzausrüstung ist ausgegeben?“" });
   if (!F) return satz("Diese Angabe kenne ich nicht.", [], { ziel: STAMM });
+  if (F.nur && !F.nur.includes(x.drole)) return { gemessen: false, recht: true, nur: F.nur, kopf: `Die ${F.wort} siehst du mit deinem Profil nicht.`, zeilen: [] };   // der Server gibt das Feld nur dem Lohn ; « nicht eingetragen » wäre hier falsch
   if (wer.length) {
     const zeilen = wer.map((m) => ({ m, w: F.wert(m) })), eine = zeilen[0];
     if (k === "sprache" && /deutsch|sprich|sprech/.test(t) && !/app|nachricht|schreib/.test(t)) return satz(`${txt(eine.m.name)}: Die App ist auf ${eine.w || "Deutsch"} eingestellt.`, [], { ziel: STAMM, grenze: "Wie gut jemand eine Sprache spricht, steht nicht in der App. Das hier ist nur die gewählte Sprache der App." });
