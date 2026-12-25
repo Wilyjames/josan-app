@@ -239,3 +239,10 @@ src/modules/zwillingRegler/verhalten/faehigkeiten.js
 src/styles/kopfPremium.js
 src/styles/wochenplanPremium.js
 ```
+
+## Z2, 25.12. : les onze fichiers de lohn, statistik et zwillingRegler
+- **Rebranché** : `zwillingRegler/leitstand/vorab1224.js` (c4/z2-ecrans-1225 f68681a2646). La Kette der Stunde se lisait pendant que l'app s'ouvre ; le lien est tombé à 06:26 avec l'ancienne image de démarrage (c1aa60c1260).
+- Utilisé par le serveur, pas par un écran : `statistik/lohnServer1224.js` (fonction `lohnkosten-rechnen`).
+- Portes de module, sans contenu à eux : `lohn/index.js`, `statistik/index.js`. Les écrans prennent les fichiers directement.
+- Mesures et preuves, sans rien à montrer : `zwillingRegler/abdeckungSignaleGlocke.js`, `ankerEntscheid.js`, `verhalten/faehigkeiten.js` (scripts/zwilling).
+- Lohn, étalon des essais : `stundenzettelRegel.js` (la règle des feuilles, contre laquelle la paie est vérifiée), `nachweisGrundzeile.js`. Outils d'une seule fois : `lnAbgleichVergleich.js` (avant / après septembre et octobre), `vertragVerlaufNachtrag.js`. Pas de changement de paie sans le Chef.
