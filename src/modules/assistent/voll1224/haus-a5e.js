@@ -1,7 +1,7 @@
 // WILY HANDELN 19 (A5, 25.12.2026, nach den Sätzen von Z0) — Unterkunft und Fahrgemeinschaft, fünfte Reihe : zwei Personen tauschen das Bett, alle erinnern, die ihre Fahrt noch nicht bestätigt haben,
 // und unterwegs jemanden abholen. Keine neue Tür : das Bett geht über die Tür « Bett wechseln », die Nachrichten über den normalen Versand ; nichts ohne « Ja ».
 import { anzeigeTag, berlinTag, berlinTagPlus } from "../../../lib/dates.js";
-import { txt, klein, nachrichten, orteImSatz } from "../handelnBueroHilfe.js"; import { kurz, profil, leuteIm, tagAuchVorbei } from "./haus-hilfe.js"; import { A5_INNEN } from "./haus-a5.js"; import { A5B_TUER, uhrIm } from "./haus-a5b.js";
+import { txt, klein, nein, nachrichten, orteImSatz } from "../handelnBueroHilfe.js"; import { ohneRecht, schreiben, GEAENDERT } from "./rsLesen.js"; import { kurz, profil, leuteIm, tagAuchVorbei } from "./haus-hilfe.js"; import { A5_INNEN } from "./haus-a5.js"; import { uhrIm } from "./haus-a5b.js";
 
 const { lebend, gleich, leute, autoWort, UK_NICHT, FG_NICHT, UK, FG, KEINE_FRAGE } = A5_INNEN, tagVon = (f) => txt(f && f.datum).slice(0, 10), fahrer = (f) => txt((f.fahrer || {}).name) || "Fahrer offen", und = (l) => (l.length < 2 ? l.join("") : `${l.slice(0, -1).join(", ")} und ${l.at(-1)}`);
 const bettWort = (b) => (!txt(b) ? "ohne Bett" : /^(?:bett|zimmer)/iu.test(txt(b)) ? txt(b) : `Bett ${txt(b)}`);
@@ -12,8 +12,8 @@ async function bettTauschLesen(o) {
   if (da.some((x) => !x)) return { zeilen, halt: `${und(personen.filter((_, i) => !da[i]).map((p) => p.name))} ${da.every((x) => !x) ? "sind" : "ist"} heute in keiner Unterkunft eingetragen. Es gibt kein Bett zu tauschen.` }; const [a, b] = da;
   if (a.u.id !== b.u.id) return { zeilen, halt: `Die beiden wohnen in zwei Häusern. Das sind zwei Umzüge. Zum Beispiel: Zieh ${a.p.name} in ${txt(b.u.name)} um` };
   if (!txt(a.b.bett) || !txt(b.b.bett)) return { zeilen, halt: `Bei ${und([a, b].filter((x) => !txt(x.b.bett)).map((x) => x.p.name))} ist kein Bett eingetragen. Zum Beispiel: Leg ${(txt(a.b.bett) ? b : a).p.name} in Bett 2` }; if (klein(bettWort(a.b.bett)) === klein(bettWort(b.b.bett))) return { zeilen, halt: "Beide haben schon dasselbe Bett eingetragen." };
-  const bett = (x, neu) => ({ porte: A5B_TUER.BETT, args: { unterkunftId: x.u.id, belegungId: x.b.id, bett: neu, vorher: { von: x.b.von, bis: x.b.bis || "", bett: txt(x.b.bett) }, ...profil(o) }, text: `${x.p.name} in ${bettWort(neu)} eintragen` });
-  return { zeilen: [["Unterkunft", txt(a.u.name)], [a.p.name, `${bettWort(a.b.bett)}, neu ${bettWort(b.b.bett)}`], [b.p.name, `${bettWort(b.b.bett)}, neu ${bettWort(a.b.bett)}`]], offen: ["Haus, Tage und Miete ändern sich nicht."], schritte: [bett(a, txt(b.b.bett)), bett(b, txt(a.b.bett))] };
+  const x = (y) => ({ belegungId: y.b.id, name: y.p.name, bett: txt(y.b.bett) });   // ZWILLING-SMART-4 25.12 : zweimal « Bett wechseln » ging nicht, das erste Bett ist ja noch belegt (im Schirm nachgespielt). Ein Schritt, dazwischen ist ein Bett frei.
+  return { zeilen: [["Unterkunft", txt(a.u.name)], [a.p.name, `${bettWort(a.b.bett)}, neu ${bettWort(b.b.bett)}`], [b.p.name, `${bettWort(b.b.bett)}, neu ${bettWort(a.b.bett)}`]], offen: ["Haus, Tage und Miete ändern sich nicht."], schritt: { porte: "bettTausch1225", args: { unterkunftId: a.u.id, a: x(a), b: x(b), ...profil(o) }, text: "Die beiden Betten tauschen" } };
 }
 /** Bestätigt hat, wer in der Mitarbeiter-App auf « Ich komme » getippt hat (`empfangen`, fahrgemeinschaft/repository.js). */
 const hatBestaetigt = (f, x) => { const e = f.empfangen || {}; return !!(e[txt(x.maId)] || e[klein(x.name)]); };
@@ -38,3 +38,8 @@ export const A5E_HAUS_GESTEN = Object.freeze([
   { id: "fg_erinnern", titel: "An die Fahrt erinnern", auftrag: "nachricht-senden", ansichten: ["fahrgemeinschaft"], recht: ["fahrgemeinschaft"], re: /^(?:bitte\s+)?erinner\S*\s+(?:mal\s+|bitte\s+)?alle\b.*\b(?:fahrt|mitfahrt|fahrten|abfahrt)\b.*\bbestätigt\b/iu, passt: KEINE_FRAGE, lesen: fahrtErinnernLesen },
   { id: "fg_abholen", titel: "Unterwegs abholen", auftrag: "nachricht-senden", ansichten: ["fahrgemeinschaft"], recht: ["fahrgemeinschaft"], re: /^(?!wer|wann|wen)\p{Lu}[\p{L}'’-]+(?:\s+\p{Lu}[\p{L}'’-]+)?\s+holt\s+.+\bab\b/iu, passt: (s) => KEINE_FRAGE(s) && !/\b(?:material|werkzeug|paket|schlüssel|kombi|bus|auto|wagen|beleg|unterlagen)\b/iu.test(s), lesen: abholenLesen },
 ]);
+const tauschen = async ({ unterkunftId, a, b, von: wer, ...p } = {}) => {
+  const zu = ohneRecht("unterkunft", p); if (zu) return zu; const R = (await import("../../unterkunft/repository.js")).unterkunftRepository, l = ((await R.liste()).find((u) => u && u.id === unterkunftId) || {}).belegungen || [], jetzt = [a, b].map((x) => l.find((y) => y && y.id === x.belegungId)); if (jetzt.some((y, i) => !y || txt(y.bett) !== txt([a, b][i].bett))) return nein("geaendert", GEAENDERT);
+  return schreiben(async () => { await R.belegungAendern(unterkunftId, a.belegungId, { bett: "" }, wer); await R.belegungAendern(unterkunftId, b.belegungId, { bett: a.bett }, wer); await R.belegungAendern(unterkunftId, a.belegungId, { bett: b.bett }, wer); return { ok: true }; });
+};
+export const a5eHausTueren = () => ({ bettTausch1225: tauschen, bettTausch1225Zurueck: ({ a, b, ergebnis: _e, ...r } = {}) => tauschen({ ...r, a: { ...a, bett: b.bett }, b: { ...b, bett: a.bett } }) });
