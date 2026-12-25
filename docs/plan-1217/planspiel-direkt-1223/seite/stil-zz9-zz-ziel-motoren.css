@@ -5,3 +5,6 @@
 #tafelR .zp.mk .mk-n{margin:0 0 14px;display:grid;gap:3px;font-size:15.5px;line-height:21px;color:var(--txt)}.mk-n b{font-weight:600}.mk-n small{font-size:13px;line-height:18px;color:var(--txt3)}
 #tafelR .zp.mk .mk-s .loes{margin:0;padding:0;background:none;border:0}.mk-k{display:grid}
 @media(max-width:950px){#tafelR .zp.mk .mk-a{font-size:16px;line-height:23px}.mk-s{margin-top:14px;padding:12px 14px 14px}}
+/* Telefon: unten steht zuerst der volle Knopf, „Zurück“ ganz darunter (MA-TELEFON, 25.12.2026) */
+@media(max-width:950px){#rahmen #seite #tafelR#tafelR .tun.zp-fuss:has(>.haupt){display:grid;grid-template-columns:minmax(0,1fr);gap:8px;position:sticky;bottom:0;z-index:7;order:99;flex:none;margin:14px 0 0;padding:10px var(--rand) 10px;background:var(--p1)}
+#rahmen #seite #tafelR#tafelR .tun.zp-fuss:has(>.haupt)>*{position:static;order:0;width:100%;margin:0;box-shadow:none}}

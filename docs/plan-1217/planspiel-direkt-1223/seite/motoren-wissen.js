@@ -34,8 +34,10 @@ const WISSEN = (() => {
   /* der erste Punkt der Vorhersage */
   const kommtT = () => { for (const i of [0, 1, 2, 3, 4]) for (const r of VORAUSK.liste(i)) { const s = r.l && r.l[0] && r.l[0].weg; if (s) return schritt(s); return `${r.t}.${r.hilfe ? ` Das hilft: ${r.hilfe}.` : ''}${haus(r.haus) ? dran(haus(r.haus)) : ''}`; } return 'Nichts'; };
   /* Wem im besten Plan fehlt die Erfahrung, oder wer sagt oft ab? */
+  /* Bis wann anrufen: Fällt die Frist in die Nacht, dann am Abend davor. Niemand ruft um 03:54 Uhr an (MA-TELEFON, 25.12.2026) */
+  const anruf = m => { if (+KERN.berlinTeile(m).uhr.slice(0, 2) >= 8) return fr(m); const t = KERN.plusTage(KERN.tagVon(m), -1), h = KERN.tagVon(J()); return t < h ? 'am besten jetzt' : t === h ? 'heute bis zum Abend' : `bis ${VORAUSK.tagD(t)} am Abend`; };
   function verlass(a) {
-    const NA = p => (KLAR.leitung(S.profil) ? NM(p) : 'eine Person im Plan'), k = KOMB()[0], P = k ? k.x.p : [], bis = p => fr(ANFAHRT.bis(erst(k.x.wahl.filter(s => pers(s) === p)) || k.x.wahl[0])), oft = P.find(p => (GED.erfahrung(p) || {}).abzug > 0), neu = P.find(p => !((GED.erfahrung(p) || {}).n > 0));
+    const NA = p => (KLAR.leitung(S.profil) ? NM(p) : 'eine Person im Plan'), k = KOMB()[0], P = k ? k.x.p : [], bis = p => anruf(ANFAHRT.bis(erst(k.x.wahl.filter(s => pers(s) === p)) || k.x.wahl[0])), oft = P.find(p => (GED.erfahrung(p) || {}).abzug > 0), neu = P.find(p => !((GED.erfahrung(p) || {}).n > 0));
     if (oft != null) return `Halte einen zweiten Namen für ${NA(oft)} bereit, ${bis(oft)}: Diese Person sagt oft ab oder antwortet spät.${dran('Einsatzleitung')}`;
     if (neu != null) return `Ruf ${NA(neu)} selbst an, ${bis(neu)}: Im Plan eingesetzt, aber es gibt noch keine Antwort aus früheren Schichten.${dran('Einsatzleitung')}`;
     return P.length ? `Nichts zu ändern: In der Planempfehlung sagt niemand oft ab` : a ? `${zahl(a, 'Vorschlag ist', 'Vorschläge sind')} deshalb anders` : 'Kein Vorschlag ändert sich dadurch';
