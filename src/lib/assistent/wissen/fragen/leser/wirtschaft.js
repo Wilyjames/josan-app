@@ -54,6 +54,10 @@ function geldZeilen(k) {
 }
 /** Welche Baustelle, wenn keine genannt ist: die Liste, die schlechteste zuerst. */
 function margeListe(x, alle) {
+  if (/^(?:⇢\S+\s+)?nebeneinander\b/i.test(txt(x.f.text)) && alle.length) {   // A5 25.12 : Umsatz, Kosten und Ergebnis je Baustelle in einer Zeile, die größte zuerst
+    const geld = (k) => (k.erloes && !k.erloesFehlt ? euro(k.erloes.betrag) : "noch keiner"), kost = (k) => (!k.kosten ? "noch keine" : k.kosten.betrag == null ? `${euro(k.kosten.bekannt)} ohne die Arbeitskosten` : euro(k.kosten.betrag)), l = [...alle].sort((a, b) => ((b.erloes || {}).betrag || 0) - ((a.erloes || {}).betrag || 0)), offen = l.filter((k) => k.ergebnis == null || k.erloesFehlt).length;
+    return satz(`Umsatz und Kosten von ${zahlWort(l.length, "Baustelle", "Baustellen")}, die mit dem meisten Umsatz zuerst.`, l.map((k) => ({ text: `${k.titel}: Umsatz ${geld(k)}, Kosten ${kost(k)}${k.ergebnis == null || k.erloesFehlt ? "" : k.ergebnis < 0 ? `, ${euro(-k.ergebnis)} Minus` : `, ${euro(k.ergebnis)} Plus`}`, ziel: RENTAB })), { ziel: RENTAB, max: 20, grenze: `${jahreWort(x)}${offen ? ` Bei ${offen} fehlen Angaben für das Ergebnis.` : ""}`.trim() });
+  }
   const da = alle.filter((k) => k.ergebnis != null && !k.erloesFehlt).sort((a, b) => a.ergebnis - b.ergebnis), offen = alle.length - da.length;
   const minus = da.filter((k) => k.ergebnis < 0).length;
   if (!da.length) return satz(alle.length ? "Für keine Baustelle lässt sich die Marge schon sagen." : "Es gibt noch keine Baustelle mit Kosten oder Erlös.", alle.map((k) => ({ text: margeKopf(k), ziel: RENTAB })), { ziel: RENTAB, grenze: "Oft fehlt die hinterlegte Summe der Arbeitskosten." });

@@ -27,7 +27,8 @@ export const WIRKEN = ["../hooks/einmalTor1224.js", "../modules/smart/zeilenTuer
   "../lib/reiterOben.js", "../components/sichtbarDruck.js", "../modules/arbeitsunfall/repository.js",
   "../lib/homonymRestMaId.js", "../modules/antraege/checkinStatus.js", "../modules/chat/eingangWarten.js", "../modules/einsatzsteuerung/repository.js"];
 /** Les écrans sortis d'App.jsx dans leur propre fichier, qui y lisent encore des noms → le morceau avec lequel ils arrivent. */
-export const LESER = { "/src/modules/stammdaten/StammdatenSchirm.jsx": "spaet", "/src/modules/dateien/SpeicherView.jsx": "spaet", "/src/modules/mitteilungen/MsgsView.jsx": "spaet", "/src/modules/ma/MaPlan.jsx": "ma" };
+export const LESER = { "/src/modules/stammdaten/StammdatenSchirm.jsx": "spaet", "/src/modules/dateien/SpeicherView.jsx": "spaet", "/src/modules/mitteilungen/MsgsView.jsx": "spaet", "/src/modules/ma/MaPlan.jsx": "ma",
+  "/src/modules/assistent/alltag1224.js": "spaet" };   // 25.12 : « Plan als PDF » de Wily prend printEinsatzplan par import(), au clic
 export const APP_DISPO = "/src/legacy/appDispo.gebaut.jsx", APP_MA = "/src/legacy/appMa.gebaut.jsx", APP_SPAET = "/src/legacy/appSpaet.gebaut.jsx";
 
 const namenVon = (p, f) => {
@@ -171,8 +172,26 @@ export function umwegeSparen(code, istAsync) {
 export function leserNamen(code) {
   return parseAst(code, { lang: "jsx" }).body.filter((n) => n.type === "ImportDeclaration" && /\/legacy\/App\.jsx$/.test(n.source.value)).flatMap((n) => n.specifiers.map((s) => { if (s.type !== "ImportSpecifier") throw new Error("app-teile : App.jsx importé en bloc"); return { n, name: s.imported.name, lokal: s.local.name, quelle: n.source.value }; }));
 }
+/** 25.12.2026 · Les noms pris AU CLIC : `const { X } = await import("…/legacy/App.jsx")`. Le découpage ne les voyait pas, le nom n'était plus exporté et le geste ne faisait
+ *  rien (« Plan als PDF » de Wily). Toute autre forme arrête le build : personne ne saurait quel nom elle attend. */
+export function leserSpaeter(code) {
+  const aus = [], APPQ = /\/legacy\/App\.jsx$/;
+  const geh = (n, eltern, gross) => {
+    if (!n || typeof n !== "object") return; if (Array.isArray(n)) { for (const x of n) geh(x, eltern, gross); return; }
+    if (n.type === "ImportExpression" && n.source && APPQ.test(String(n.source.value || ""))) {
+      const id = eltern && eltern.type === "AwaitExpression" && gross && gross.type === "VariableDeclarator" && gross.id.type === "ObjectPattern" ? gross.id : null;
+      if (!id || !id.properties.length || id.properties.some((p) => p.type !== "Property" || p.computed || p.key.type !== "Identifier")) throw new Error("app-teile : import() d'App.jsx sans les noms attendus ; écrire « const { Nom } = await import(…) »");
+      aus.push({ n: n.source, namen: id.properties.map((p) => p.key.name), quelle: n.source.value }); }
+    for (const k of Object.keys(n)) if (k !== "type" && k !== "start" && k !== "end") geh(n[k], n, eltern);
+  };
+  geh(parseAst(code, { lang: "jsx" }).body, null, null); return aus;
+}
 export function leserUmschreiben(code, wo) {
   const l = leserNamen(code), datei = { dispo: APP_DISPO, ma: APP_MA, spaet: APP_SPAET }; let aus = code;
+  for (const x of /import\(\s*"[^"]*\/legacy\/App\.jsx"/.test(code) ? leserSpaeter(code).reverse() : []) {   // derrière les imports du haut du fichier : d'abord ceux-ci, les places d'avant ne bougent pas
+    const orte = [...new Set(x.namen.map((m) => wo.get(m) || "kern"))]; if (orte.length > 1) throw new Error(`app-teile : ${x.namen.join(", ")} vivent dans plusieurs morceaux, un import() pour chacun`);
+    if (datei[orte[0]]) aus = aus.slice(0, x.n.start) + JSON.stringify(x.quelle.replace("App.jsx", datei[orte[0]].split("/").pop())) + aus.slice(x.n.end);
+  }
   for (const n of [...new Set(l.map((x) => x.n))].reverse()) {
     const nach = new Map(); for (const x of l.filter((y) => y.n === n)) { const t = wo.get(x.name) || "kern", q = datei[t] ? x.quelle.replace("App.jsx", datei[t].split("/").pop()) : x.quelle; nach.set(q, [...(nach.get(q) || []), x.name === x.lokal ? x.name : `${x.name} as ${x.lokal}`]); }
     aus = aus.slice(0, n.start) + [...nach].map(([q, t]) => `import { ${t.join(", ")} } from ${JSON.stringify(q)};`).join(" ") + aus.slice(n.end);
