@@ -394,11 +394,11 @@ Le scan voit 457 gestes. **374** sont repris par une dissection (une ligne de le
 | durchfuehrung.istZeitKorrigieren | `src/modules/durchfuehrung/components/PraesenzKontrolle.jsx:533` | D1 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | abwesenheit.antragErfassenTor | `src/modules/abwesenheit/repository.js:145` | D1 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | liste à part |
 | abwesenheit.entscheidTor | `src/modules/abwesenheit/repository.js:187` | D1 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | liste à part |
-| abwesenheit.urlaubVerbuchen | `src/modules/abwesenheit/wirkung.js:91` | D1 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
-| abwesenheit.krankGenehmigtMelden | `src/modules/abwesenheit/wirkung.js:311` | D1 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
-| abwesenheit.krankZurueckMelden | `src/modules/abwesenheit/wirkung.js:315` | D1 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
-| abwesenheit.urlaubZurueckbuchen | `src/modules/abwesenheit/wirkung.js:192` | D1 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
-| abwesenheit.entscheidMaBenachrichtigen | `src/modules/abwesenheit/wirkung.js:278` | D1 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| abwesenheit.urlaubVerbuchen | `src/modules/abwesenheit/wirkung.js:92` | D1 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| abwesenheit.krankGenehmigtMelden | `src/modules/abwesenheit/wirkung.js:313` | D1 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| abwesenheit.krankZurueckMelden | `src/modules/abwesenheit/wirkung.js:317` | D1 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| abwesenheit.urlaubZurueckbuchen | `src/modules/abwesenheit/wirkung.js:194` | D1 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| abwesenheit.entscheidMaBenachrichtigen | `src/modules/abwesenheit/wirkung.js:280` | D1 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | abwesenheit.zeitMeldungFolgeErledigen | `src/modules/abwesenheit/zeitMeldungFolgeTor.js:26` | D1 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | abwesenheit.krankAusDurchfuehrungAnlegen | `src/modules/abwesenheit/ausDurchfuehrung.js:35` | D1 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | abwesenheit.urlaubAenderungBeantragen | `src/modules/abwesenheit/components/MaUrlaubAenderung.jsx:45` | D1 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
@@ -767,10 +767,10 @@ Le scan voit 457 gestes. **374** sont repris par une dissection (une ligne de le
 | verwaltung.psaAusgabeUnterschreiben | `src/modules/ma/PsaAusgabeUnterschreiben.jsx:58` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | verwaltung.urlaubEinheitUmstellen | `src/modules/verwaltung/urlaubEinheitSchreiben.js:98` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | verwaltung.urlaubAnspruchAusFiche | `src/modules/stammdaten/StammdatenSchirm.jsx:1173` | D4 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
-| verwaltung.urlaubVerbuchen | `src/modules/abwesenheit/wirkung.js:91` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
-| verwaltung.einsatzFreigabeAnfordern | `src/modules/abwesenheit/wirkung.js:105` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| verwaltung.urlaubVerbuchen | `src/modules/abwesenheit/wirkung.js:92` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| verwaltung.einsatzFreigabeAnfordern | `src/modules/abwesenheit/wirkung.js:107` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | verwaltung.einsatzFreigabeEntscheiden | `src/modules/verwaltung/repository.js:2345` | D4 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | liste à part |
-| verwaltung.urlaubStornieren | `src/modules/abwesenheit/wirkung.js:192` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| verwaltung.urlaubStornieren | `src/modules/abwesenheit/wirkung.js:194` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | verwaltung.dokumentRegelSetzen | `src/modules/stammdaten/StammdatenSchirm.jsx:1042` | D4 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
 | statistik.alleVorschlaegeAnnehmen | `src/modules/statistik/components/StatistikBereich.jsx:469` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | statistik.zuordnungenEntscheiden | `src/modules/statistik/components/StatistikBereich.jsx:579` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
@@ -1484,12 +1484,12 @@ Le scan voit 457 gestes. **374** sont repris par une dissection (une ligne de le
 | durchfuehrung.fahrerZurueckKaskade | `src/modules/durchfuehrung/repository.js:108` | D1 | DurchfuehrungBoard « Beendete Schichten » |
 | abwesenheit.antragErfassenTor | `src/modules/abwesenheit/repository.js:145` | D1 | Tür ohne eigenen Schirm — gerufen von App.jsx submit (MA, App.jsx:19721) und Telefon-Erfassung (App.jsx:13314); src/modules/abwesenheit/repository.js:121 |
 | abwesenheit.entscheidTor | `src/modules/abwesenheit/repository.js:187` | D1 | Anträge-Liste der Dispo (App.jsx:13409 ruft die Tür); src/modules/abwesenheit/repository.js:161 |
-| abwesenheit.urlaubVerbuchen | `src/modules/abwesenheit/wirkung.js:91` | D1 | keine (Folge von abwesenheitWirkung, src/modules/abwesenheit/wirkung.js:81) |
-| abwesenheit.urlaubZurueckbuchen | `src/modules/abwesenheit/wirkung.js:192` | D1 | keine (Folge, src/modules/abwesenheit/wirkung.js:187) |
-| abwesenheit.krankGenehmigtMelden | `src/modules/abwesenheit/wirkung.js:311` | D1 | keine (Folge von abwesenheitWirkung, src/modules/abwesenheit/wirkung.js:129 und :153) |
-| abwesenheit.krankZurueckMelden | `src/modules/abwesenheit/wirkung.js:315` | D1 | keine (Folge, src/modules/abwesenheit/wirkung.js:170) |
+| abwesenheit.urlaubVerbuchen | `src/modules/abwesenheit/wirkung.js:92` | D1 | keine (Folge von abwesenheitWirkung, src/modules/abwesenheit/wirkung.js:82) |
+| abwesenheit.urlaubZurueckbuchen | `src/modules/abwesenheit/wirkung.js:194` | D1 | keine (Folge, src/modules/abwesenheit/wirkung.js:189) |
+| abwesenheit.krankGenehmigtMelden | `src/modules/abwesenheit/wirkung.js:313` | D1 | keine (Folge von abwesenheitWirkung, src/modules/abwesenheit/wirkung.js:131 und :153) |
+| abwesenheit.krankZurueckMelden | `src/modules/abwesenheit/wirkung.js:317` | D1 | keine (Folge, src/modules/abwesenheit/wirkung.js:172) |
 | abwesenheit.zeitMeldungFolgeErledigen | `src/modules/abwesenheit/zeitMeldungFolgeTor.js:26` | D1 | keine — Wächter zeitMeldung/components/FolgeWaechter.jsx (gemountet von AbwesenheitWaechter.jsx:79) |
-| abwesenheit.entscheidMaBenachrichtigen | `src/modules/abwesenheit/wirkung.js:278` | D1 | keine (Folge, src/modules/abwesenheit/wirkung.js:325) |
+| abwesenheit.entscheidMaBenachrichtigen | `src/modules/abwesenheit/wirkung.js:280` | D1 | keine (Folge, src/modules/abwesenheit/wirkung.js:327) |
 | abwesenheit.krankAusDurchfuehrungAnlegen | `src/modules/abwesenheit/ausDurchfuehrung.js:35` | D1 | Durchführung (Konstat) — src/modules/abwesenheit/ausDurchfuehrung.js:22 |
 | maHeute.terrainEskalationGfSetzen | `src/modules/maHeute/autopilotTerrain.js:65` | D1 | AUTO · Selbstständigkeit (selbstSchalterRegistrieren) — src/modules/maHeute/autopilotTerrain/selbst.js:7 |
 | durchfuehrung.fahrerAusfallKaskade | `src/modules/durchfuehrung/repository.js:102` | D1 | DurchfuehrungBoard / PraesenzKontrolle (cascade du constat négatif, via setzen l.438) |
@@ -1516,9 +1516,9 @@ Le scan voit 457 gestes. **374** sont repris par une dissection (une ligne de le
 | fahrgemeinschaft.fahrgemeinschaften.fahrerZurueck | `src/modules/fahrgemeinschaft/repository.js:1159` | D3 | src/modules/durchfuehrung/repository.js:499 durchfuehrungRepository.setzen → fahrerWiederDa → src/modules/fahrgemeinschaft/repository.js:1517 |
 | verwaltung.urlaubEinheitUmstellen | `src/modules/verwaltung/urlaubEinheitSchreiben.js:98` | D4 | aucun écran : porte exportée einheitUmstellen (src/modules/verwaltung/urlaubEinheitSchreiben.js:72) |
 | verwaltung.mitarbeiterAnlegen | `src/modules/verwaltung/mitarbeiterAnlegen.js:91` | D4 | aucun écran : porte exportée stammdaten.neuerMitarbeiterMitSpur (src/modules/verwaltung/mitarbeiterAnlegen.js:124) |
-| verwaltung.urlaubVerbuchen | `src/modules/abwesenheit/wirkung.js:91` | D4 | aucun écran propre : effet de l'approbation d'un Antrag (urlaubGenehmigtWirkung, src/modules/abwesenheit/wirkung.js:81) |
-| verwaltung.einsatzFreigabeAnfordern | `src/modules/abwesenheit/wirkung.js:105` | D4 | aucun écran propre : effet de l'approbation (src/modules/abwesenheit/wirkung.js:105) |
-| verwaltung.urlaubStornieren | `src/modules/abwesenheit/wirkung.js:192` | D4 | aucun écran propre : effet du storno d'un Antrag (urlaubStornoWirkung, src/modules/abwesenheit/wirkung.js:187) |
+| verwaltung.urlaubVerbuchen | `src/modules/abwesenheit/wirkung.js:92` | D4 | aucun écran propre : effet de l'approbation d'un Antrag (urlaubGenehmigtWirkung, src/modules/abwesenheit/wirkung.js:82) |
+| verwaltung.einsatzFreigabeAnfordern | `src/modules/abwesenheit/wirkung.js:107` | D4 | aucun écran propre : effet de l'approbation (src/modules/abwesenheit/wirkung.js:107) |
+| verwaltung.urlaubStornieren | `src/modules/abwesenheit/wirkung.js:194` | D4 | aucun écran propre : effet du storno d'un Antrag (urlaubStornoWirkung, src/modules/abwesenheit/wirkung.js:189) |
 | verwaltung.einsatzFreigabeEntscheiden | `src/modules/verwaltung/repository.js:2345` | D4 | AbwesenheitenView › Einsatz-Freigaben (src/modules/abwesenheit/components/AbwesenheitenView.jsx:140 — écran non lu, exclu) |
 | notifications.schichtGlockenErledigen | `src/modules/bestaetigung/repository.js:412` | D4 | aucun (arrière-plan après confirmation) |
 | dateien.baustelleArchivieren | `src/modules/dateien/repository.js:349` | D4 | Suppression d'une Baustelle (cascade src/lib/baustelleCascade.js:2473) |

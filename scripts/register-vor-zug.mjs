@@ -10,6 +10,7 @@ const SCHRITTE = [
   ["docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs"],               // où les anciens ids vivent encore
   ["docs/ablaeufe-1217/katalog-bauen.mjs"],                          // les 705 Abläufe
   ["docs/ablaeufe-1217/vernetzung-bauen.mjs"],                       // leurs liens
+  ["scripts/vernetzung/luecken-bauen.mjs"],                          // les trous du catalogue (V8)
   ["scripts/ablaeufe-1216/rassembler.mjs"],                          // le catalogue
   ["scripts/adapt-jumeau-1216/entsprechung.mjs"],                    // fonctions du jumeau ↔ pas
   ["scripts/c2-maxalter/maxalter.mjs"],                              // âge maximal par source
