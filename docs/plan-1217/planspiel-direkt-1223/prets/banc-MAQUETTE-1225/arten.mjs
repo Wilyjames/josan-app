@@ -7,7 +7,7 @@ const NEU = {
   fahrzeug: { art: "fahrzeug", titel: "Der TÜV ist abgelaufen", ort: "Fuhrpark", dinge: [{ id: "fahrzeug:pa-fz-2", name: "XX-UE 101", grund: "TÜV abgelaufen" }] },
   werkstatt: { art: "fahrzeug", titel: "Ein Fahrzeug steht in der Werkstatt", ort: "Fuhrpark", dinge: [{ id: "fahrzeug:pa-fz-5", name: "XX-UE 104", grund: "In der Werkstatt" }] },
   lohn: { art: "lohn", titel: "Der Lohn-Monat ist noch offen", ort: "", dinge: [{ id: "lohn:2026-12:monat", name: "Dezember 2026" }] },
-  zusage: { art: "zusage", titel: "Zusagen fehlen", ort: "", dinge: [{ id: "schicht:2026-12-21:3-4", tag: "2026-12-25", name: "Schicht" }] },
+  zusage: { art: "zusage", titel: "Zusagen fehlen", ort: "", dinge: [{ id: "schicht:2026-12-21:3-4", tag: "2026-12-25", name: "Musterstadt Gbf", namen: ["Gesa Platzhalter"] }, { id: "schicht:2026-12-21:1-4", tag: "2026-12-25", name: "Beispielhausen Bf", namen: ["Linus Tannreich", "Cleo Musterfeld", "Dario Beispiel"] }] },
 };
 const lager = async (db, key, tun) => { const roh = (await db.query("select value from public.app_state where key=$1", [key])).rows[0]?.value; let w = roh; while (typeof w === "string") w = JSON.parse(w); tun(w); await db.query("update public.app_state set value=$1 where key=$2", [typeof roh === "string" ? JSON.stringify(w) : w, key]); };
 export default async ({ bank, neu, aus, log, maengel, breiten, themen }) => { const da = fs.existsSync(DATEI) ? JSON.parse(fs.readFileSync(DATEI, "utf8")) : {};
