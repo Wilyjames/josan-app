@@ -281,9 +281,9 @@ Aucun de ces fichiers n'est un écran.
 | Fichier | Verdict |
 |---|---|
 | plan1222/stunde/organisation | **branché et joué** : la ville dit où les heures se perdent, par Abteilung, avec un bouton vers les cas ouverts. App f811519dc51, page c6822f1a630. Images `prets/bilder-JUMEAU-2/wo-chefin-*` (1440 et 390) |
-| plan1222/simkern/regler | remplacé par `direkt/teile/einst_wirkung` (l'effet d'un réglage, dans « Einstellen » de la ville) ; image à faire avec REGLER n° 2 |
-| host/pupitre/lesenPur | remplacé par `host/pupitre/stopp`, ouvert par la Steuerung et par le Stopp de la ville ; image à faire |
-| lesen/quellenStand | remplacé par `direkt/teile/quellen` et `direkt/nichtGelesen` (ce qui n'est pas lu, avec son motif) ; image à faire |
+| plan1222/simkern/regler | remplacé par `direkt/teile/einst_wirkung` (l'effet d'un réglage, dans « Einstellen » de la ville : « betrifft 29 Schichten diese Woche »). Image ersetzt-einst-1440.jpg |
+| host/pupitre/lesenPur | remplacé par `host/pupitre/stopp`, ouvert par la Steuerung et par Autopilot › Rechte › « Echter Stopp je Bereich » : dix domaines, leur état, « Stopp » (lu à l'écran, pas pressé). Image ersetzt-stopp-1440.jpg |
+| lesen/quellenStand | remplacé par `direkt/teile/quellen` et `direkt/nichtGelesen` (« Woher kommen die Daten? » : onze sources, leur heure, leur nombre). Image ersetzt-quellen-1440.jpg |
 | einstellen/einfach1222/index | une porte de renvoi : les écrans ouvrent directement `OrtHier` et `montage` |
 | dinge/index, heute/index, regler/teil, ville-passation/tor | portes de renvoi vides ou d'une ligne : l'app ouvre directement les fichiers derrière |
 | inventar/bauen, heute/pruefen, les trois ville-module-*/inventar | outils : lancés par des scripts, pas un écran |
