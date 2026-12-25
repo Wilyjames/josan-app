@@ -59,6 +59,11 @@
 .wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-textlink{padding:0;color:var(--jo-leise);font-size:var(--jo-14);font-weight:var(--jo-fest);background:none}
 .wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-textlink:hover{background:none;color:var(--jo-tinte)}
 
+/* sans la carte d'encre, cette partie ouvre la page : son titre est celui de la page, sans vide au-dessus */
+.wpl[data-wpl="smart"]:not(#_):not(#_) [data-anker="wily.smart"]>.wpl-abschnitt:first-child{margin-top:var(--jo-3)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) [data-anker="wily.smart"]>.wpl-abschnitt:first-child>.wpl-abschnitt-kopf{margin-inline:0}
+.wpl[data-wpl="smart"]:not(#_):not(#_) [data-anker="wily.smart"]>.wpl-abschnitt:first-child .wpl-abschnitt-titel{font-size:var(--jo-28);line-height:var(--jo-zeile-titel);letter-spacing:var(--jo-eng);text-wrap:balance}
+
 /* ---------- « Noch 3, dann … » : une feuille, l'espace sépare ---------- */
 .wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-weg{padding:var(--jo-1) var(--jo-4);border:0;border-radius:var(--jo-r-karte);box-shadow:var(--jo-schatten)}
 .wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-weg-schritt{grid-template-columns:var(--jo-2) minmax(0,1fr);gap:0 var(--jo-2);padding:var(--jo-2) 0}
@@ -142,4 +147,5 @@
 .wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-weg .loes .loes-haupt>button.loes-ja{min-height:48px;padding-inline:.75rem;white-space:nowrap}
 .wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-weg .loes .loes-haupt>.loes-leise{justify-content:flex-start;gap:0 var(--jo-3);margin:0}
 .wpl[data-wpl="smart"]:not(#_):not(#_) .wpl-weg .loes .loes-haupt>button.loes-weg:first-child{flex:1 1 100%;min-height:48px;border:1px solid var(--jo-kontur);color:var(--jo-tinte);font-weight:var(--jo-fest)}
+.wpl[data-wpl="smart"]:not(#_):not(#_) [data-anker="wily.smart"]>.wpl-abschnitt:first-child{margin-top:0}
 }
