@@ -175,4 +175,5 @@ wahlknopf.js
 datumfeld.js
 bild-fein.js
 tafel-finger.js
+haus-deckt.js
 ende.js
