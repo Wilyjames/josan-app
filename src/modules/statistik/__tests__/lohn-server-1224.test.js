@@ -8,11 +8,11 @@ import { demoData } from "../../../lib/demoData.js";
 import { packWeek, unpackWeek } from "../../../lib/woche.js";
 import { normSd } from "../../../lib/lohn.js";
 import { normFin, buildGeld } from "../../../lib/geld.js";
-import { rentabilitaetGesamt, mitFirmenSeaue } from "../firmenkosten.js";
+import { rentabilitaetGesamt, mitFirmenSeaue, lohnOhneSatz } from "../firmenkosten.js";
 import { firmenQuellenLesen } from "../firmenQuellen.js";
 import { lohnQuellenLesen } from "../lohnPforte.js";
 import { agregatVon } from "../lohnkosten.js";
-import { LOHN_SERVER_QUELLEN, planFenster, wochenDesMonats } from "../lohnServer1224.js";
+import { LOHN_SERVER_QUELLEN, planFenster, wochenDesMonats, ohneSatzGrund } from "../lohnServer1224.js";
 import * as PAKET from "../../../../supabase/functions/lohnkosten-rechnen/rechner.gen.js";
 import { buendel } from "../../../../scripts/lohn-server-buendel-1224.mjs";
 
@@ -73,5 +73,15 @@ describe("die Summe der Lohnkosten, vom Server gerechnet", () => {
     await expect(PAKET.rechnen({ monat: "2026-10", werte: { ...werte, "state:lohnsaetze": null }, wochen, karte: {}, heute: HEUTE })).rejects.toThrow("Lohnsätze");
     const ohne = { ...werte }; delete ohne["state:ist"];
     await expect(PAKET.rechnen({ monat: "2026-10", werte: ohne, wochen, karte: {}, heute: HEUTE })).rejects.toThrow("Quelle nicht übergeben");
+  });
+  it("ohne Stundensatz : je Grund gezählt, zusammen dieselbe Zahl, kein Name", () => {
+    const P = (id, name, x = {}) => ({ id, name, vertrag: "vollzeit_168", ...x });
+    const sd = normSd({ mitarbeiter: [P("a", "Probe Eins"), P("b", "Probe Zwei", { einsatzbereich: "buero" }), P("c", "Probe Drei")], loehne: { c: { std: 15 } } });
+    const e = (id, name) => ({ id, name, date: "2026-10-06" });
+    const geld = { all: [e(1, "Probe Eins"), e(2, "probe  eins"), e(3, "Probe Zwei"), e(4, "Probe Drei"), e(5, "Probe Fremd"), { ...e(6, "Probe Vier"), date: "2026-09-06" }, e(7, "Probe Null")],
+      netBy: { 1: 480, 2: 480, 3: 480, 4: 480, 5: 480, 6: 480, 7: 0 }, rateBy: {} };
+    const f = { periode: "monat", anker: "2026-10-15" }, g = ohneSatzGrund(geld, sd, { ...f, heute: "2026-12-25" });
+    expect(g).toEqual({ unbekannt: 1, spaeter: 1, buero: 1, leer: 1 });
+    expect(Object.values(g).reduce((x, y) => x + y, 0)).toBe(lohnOhneSatz(geld, f));
   });
 });

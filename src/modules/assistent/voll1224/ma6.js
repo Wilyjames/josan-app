@@ -91,7 +91,7 @@ async function autoLesen(o) {
   const M = o.welt && o.welt.ma; if (!M || !txt(M.maId)) return PROFIL_FEHLT; const grund = gross(kahl(o.satz)); return { zeilen: [["Anfrage", "Fahrzeug"], ["Grund", grund]], offen: ["Der Fuhrpark meldet sich bei dir."], schritt: { porte: MA6_TUER.AUTO, args: { grund, ruf: rufNeu() }, text: "Das Fahrzeug anfragen" } };
 }
 async function unterkunftLesen(o) {
-  const M = o.welt && o.welt.ma; if (!M || !txt(M.maId)) return PROFIL_FEHLT; const h = await o.lesen.maHaus({ id: M.maId, name: M.name, heute: berlinTag(o.jetzt) });  const text = gross(kahl(o.satz)); return { zeilen: [["Unterkunft", h ? h.name : h === null ? "wird beim Senden gelesen" : "keine eingetragen"], ["Problem", text]], schritt: { porte: MA6_TUER.UNTERKUNFT, args: { unterkunftId: h ? h.id : null, ...(h === null ? { suchen: true } : {}), text }, text: "Das Problem der Unterkunft melden" } };
+  const M = o.welt && o.welt.ma; if (!M || !txt(M.maId)) return PROFIL_FEHLT; const h = await o.lesen.maHaus({ id: M.maId, name: M.name, heute: berlinTag(o.jetzt) });  const text = gross(kahl(o.satz).replace(/^in\s+der\s+unterkunft\s+gibt\s+es\s+ein\s+problem:\s+(?=\S)/iu, "")); return { zeilen: [["Unterkunft", h ? h.name : h === null ? "wird beim Senden gelesen" : "keine eingetragen"], ["Problem", text]], schritt: { porte: MA6_TUER.UNTERKUNFT, args: { unterkunftId: h ? h.id : null, ...(h === null ? { suchen: true } : {}), text }, text: "Das Problem der Unterkunft melden" } };
 }
 
 // ---- 6. un accident --------------------------------------------------------------------------------------------

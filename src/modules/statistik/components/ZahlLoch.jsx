@@ -18,7 +18,7 @@ function Loch({ loch, onErledigt }) {
 }
 
 /** `loecher` : loecherVon(…). Ein Loch, an dem hier gedrückt wurde, bleibt stehen, auch wenn die Zahl inzwischen neu gelesen ist : dort steht « Rückgängig ». */
-export default function ZahlLoch({ loecher = [] }) {
+export default function ZahlLoch({ loecher = [], nachher = null }) {
   const [fest, setFest] = useState({}), da = [...loecher.map((l) => fest[l.ursache] || l), ...Object.values(fest).filter((l) => !loecher.some((x) => x.ursache === l.ursache))];
-  return da.map((l) => <Loch key={l.ursache} loch={l} onErledigt={(r) => { if (!r.getan.length) return; setFest((f) => ({ ...f, [l.ursache]: l })); dreiQuellenNeuLesen(); }} />);
+  return da.map((l) => <Loch key={l.ursache} loch={l} onErledigt={(r) => { if (!r.getan.length) return; setFest((f) => ({ ...f, [l.ursache]: l })); dreiQuellenNeuLesen(); if (nachher) nachher(); }} />);
 }

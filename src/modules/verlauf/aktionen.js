@@ -568,7 +568,7 @@ export const AKTION_LABEL = {
   fahrt_geloescht: "Fahrt gelöscht",
   // 05.09.2026, K-1676 ②
   fahrer_zurueck: "Fahrer wieder eingetragen",
-  fahrzeug_anfrage_erledigt: "Fahrzeuganfrage erledigt",
+  fahrzeug_anfrage_erledigt: "Fahrzeuganfrage erledigt", fahrzeug_anfrage_wieder_offen: "Fahrzeuganfrage wieder offen",
   fahrzeug_anfrage_gestellt: "Fahrzeug angefragt",
   fahrzeug_angelegt: "Fahrzeug angelegt",
   fahrzeug_dokument_angelegt: "Fahrzeugdokument angelegt",
@@ -797,7 +797,7 @@ export const AKTION_LABEL = {
   plan_vorschlag_uebernommen: "Vorschlag der Planung übernommen",
   planungs_fall_entschieden: "Planungsfall entschieden",
   problem_geklaert: "Problem geklärt",
-  problem_gemeldet: "Problem gemeldet", problem_in_bearbeitung: "Problem in Bearbeitung", problem_erledigt: "Problem erledigt",   // VERLAUF (14.11.2026) — TROUVÉ AU BALAYAGE, personne ne l'avait demandé : les deux pas du milieu du problème d'Unterkunft étaient émis sans libellé (unterkunft/repository.js:2594 `unterkunftProblemInBearbeitung` et :2613 `unterkunftProblemErledigen`, domaene "unterkunft"), alors que les deux bouts l'avaient depuis longtemps — « Problem gemeldet » ici et « Problem wieder geöffnet » l.1019. Le statut du magasin donne les mots : gemeldet → in_bearbeitung → erledigt.
+  problem_gemeldet: "Problem gemeldet", problem_in_bearbeitung: "Problem in Bearbeitung", problem_erledigt: "Problem erledigt", problem_wieder_offen: "Problem wieder offen",   // VERLAUF (14.11.2026) — TROUVÉ AU BALAYAGE, personne ne l'avait demandé : les deux pas du milieu du problème d'Unterkunft étaient émis sans libellé (unterkunft/repository.js:2594 `unterkunftProblemInBearbeitung` et :2613 `unterkunftProblemErledigen`, domaene "unterkunft"), alors que les deux bouts l'avaient depuis longtemps — « Problem gemeldet » ici et « Problem wieder geöffnet » l.1019. Le statut du magasin donne les mots : gemeldet → in_bearbeitung → erledigt.
   // 24.09.2026 — chaine push : les deux gestes voulus sur la carte du profil.
   push_geraet_ausgetragen: "Push auf diesem Gerät ausgeschaltet",
   push_geraet_eingetragen: "Push auf diesem Gerät eingeschaltet",
@@ -1273,7 +1273,7 @@ export const AKTION_LABEL = {
   // 11.09.2026 · VT2609 : le refus d'un passager (« Kann nicht mitfahren ») a sa porte et son mot.
   mitfahrt_abgesagt: "Mitfahrt abgesagt — Fahrgemeinschaft zu überarbeiten",
   fahrt_wiederhergestellt: "Fahrt wiederhergestellt", vorschlag_wiederhergestellt: "Vorschlag wiederhergestellt",
-  fahrzeug_protokoll_widerrufen: "Fahrzeug-Protokoll widerrufen",
+  fahrzeug_protokoll_widerrufen: "Fahrzeug-Protokoll widerrufen", fahrzeug_protokoll_wieder_gueltig: "Fahrzeug-Protokoll wieder gültig",
   kosten_zuordnungen_entschieden: "Kosten-Zuordnungen entschieden",
   ln_entkoppelt: "Leistungsnachweis entkoppelt",
   material_schaden: "Material beschädigt gemeldet",
@@ -1283,20 +1283,20 @@ export const AKTION_LABEL = {
   // l'écran qui prouve « qui a fait quoi » redirait le QUOI en allemand
   // bricolé (K-1676).
   material_nicht_erhalten_gemeldet: "Material nicht erhalten gemeldet",
-  material_nicht_erhalten_zurueckgezogen: "Meldung „Material nicht erhalten“ zurückgezogen",
+  material_nicht_erhalten_zurueckgezogen: "Meldung „Material nicht erhalten“ zurückgezogen", material_nicht_erhalten_wieder_offen: "Meldung „Material nicht erhalten“ wieder offen",
   // 30.09.2026 · F1 (update 12, Wortlaut 219) — LE FAIT CONFIRMÉ, ET SON
   // RETRAIT. Ces deux codes-là ne sont pas des détails de journal : ce sont
   // les seuls qui disent qu'un matériel a SERVI. L'IST de la Checkliste et la
   // remarque du Leistungsnachweis les lisent ; sans libellé, l'écran qui
   // prouve « qui a fait quoi » redirait le QUOI en allemand bricolé (K-1676).
   material_verbrauch_erfasst: "Verbrauch bestätigt",
-  material_verbrauch_zurueckgenommen: "Bestätigter Verbrauch zurückgenommen",
+  material_verbrauch_zurueckgenommen: "Bestätigter Verbrauch zurückgenommen", material_verbrauch_wieder_gueltig: "Bestätigter Verbrauch wieder gültig",
   // 01.10.2026 · DÉCISION 38 — la colonne du catalogue qui décide si un
   // Verbrauch solde ce qui est dehors. Elle déplace le compte « draußen » de
   // chantiers réels : le Verlauf doit dire QUOI en clair (K-1676).
   material_verbrauchsart_gesetzt: "Verbrauchsart eines Artikels festgelegt", material_name_zugeordnet: "Name aus der Planung einem Artikel zugeordnet", material_zuordnung_geloest: "Zuordnung eines Namens aus der Planung gelöst",   // hotfix:lager_zuordnen_1215
   material_miete_angelegt: "Mietmaterial erfasst", material_miete_geaendert: "Mietvorgang geändert", material_miete_rueckgabe_bestaetigt: "Rückgabe des Mietmaterials bestätigt", material_miete_rueckgabe_zurueckgenommen: "Rückgabe des Mietmaterials zurückgenommen", material_miete_storniert: "Mietvorgang storniert", material_miete_archiviert: "Mietvorgang archiviert", material_miete_wiederhergestellt: "Mietvorgang wiederhergestellt", wochen_begruendung_gespeichert: "Wochenbegründung gespeichert", ausgabe_klassiert: "Ausgabe eingeordnet",   // 10.11.2026 · Mietmaterial ; 32b : kraftstoff (HOTFIX-FLOTTE K-PROGNOSE)
-  material_verlust: "Material als verloren gemeldet", material_verlust_nachtraeglich: "Material nachträglich als verloren gemeldet", material_verlust_storniert: "Nachträglichen Materialverlust storniert", material_defekt_erledigt: "Defektes Material erledigt (repariert oder verschrottet)", doppelbeleg_abgelehnt: "Doppelter Tankbeleg abgewiesen", doppelbeleg_freigegeben: "Zweiten Tankbeleg freigegeben", doppelbeleg_verworfen: "Doppelten Tankbeleg bestätigt abgewiesen",   // 27.10.2026 : audit Material n°12
+  material_verlust: "Material als verloren gemeldet", material_verlust_nachtraeglich: "Material nachträglich als verloren gemeldet", material_verlust_storniert: "Nachträglichen Materialverlust storniert", material_verlust_wieder_gueltig: "Nachträglicher Materialverlust wieder gültig", material_verlust_ma_wieder_offen: "Verlustmeldung wieder offen", material_baustellen_qr_wieder_gueltig: "Ausgabe-QR der Baustelle wieder gültig", material_defekt_erledigt: "Defektes Material erledigt (repariert oder verschrottet)", doppelbeleg_abgelehnt: "Doppelter Tankbeleg abgewiesen", doppelbeleg_freigegeben: "Zweiten Tankbeleg freigegeben", doppelbeleg_verworfen: "Doppelten Tankbeleg bestätigt abgewiesen",   // 27.10.2026 : audit Material n°12
   // 01.10.2026 · S7 — « Machbarkeit prüfen » : la variante tracée au projet.
   machbarkeit_variante_gespeichert: "Machbarkeit: Variante gespeichert",
   machbarkeit_variante_angenommen: "Machbarkeit: Auftrag unter Bedingungen angenommen",

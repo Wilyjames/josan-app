@@ -30142,39 +30142,6 @@
       }
      ],
      "quelle": "D3"
-    },
-    {
-     "nr": 3,
-     "titel": "Reparatur buchen / Verschrotten",
-     "kennung": [
-      {
-       "funktion_id": null,
-       "titel": "Reparatur buchen / Verschrotten"
-      }
-     ],
-     "profil": "material",
-     "auch": [
-      "master",
-      "chefin",
-      "einsatzleiter"
-     ],
-     "gesteId": "material.defektErledigen",
-     "geste": "src/modules/material/repository.js:3161",
-     "schirm": "src/legacy/App.jsx:1509",
-     "rechtZeile": "src/lib/roles.js:1097",
-     "ausloeser": {
-      "art": "klick"
-     },
-     "meldet": [
-      {
-       "art": "verlauf",
-       "typ": "material_defekt_erledigt",
-       "an": [],
-       "beleg": "src/modules/material/repository.js:3203"
-      }
-     ],
-     "quelle": "D3",
-     "schirmQuelle": "scanner"
     }
    ]
   },
@@ -30483,76 +30450,10 @@
    "id": "material_ablauf_miete",
    "name": "Mietmaterial: erfassen, zurückgeben, Kaution",
    "profil": "material",
-   "ausloeser": "Klick auf „Speichern“ im Schirm MaterialMiete",
+   "ausloeser": "Klick auf „Kaution erstattet“ im Schirm MaterialMiete",
    "schritte": [
     {
      "nr": 1,
-     "titel": "Mietmaterial erfassen / Mietvorgang speichern",
-     "kennung": [
-      {
-       "funktion_id": null,
-       "titel": "Mietmaterial erfassen / Mietvorgang speichern"
-      }
-     ],
-     "profil": "material",
-     "auch": [
-      "master",
-      "chefin",
-      "einsatzleiter"
-     ],
-     "gesteId": "material.mieteSpeichern",
-     "geste": "src/modules/material/repository.js:3371",
-     "schirm": "src/legacy/App.jsx:1509",
-     "rechtZeile": "src/lib/roles.js:1097",
-     "ausloeser": {
-      "art": "klick"
-     },
-     "meldet": [
-      {
-       "art": "verlauf",
-       "typ": "material_miete_angelegt | material_miete_geaendert",
-       "an": [],
-       "beleg": "src/modules/material/repository.js:3425"
-      }
-     ],
-     "quelle": "D3",
-     "schirmQuelle": "scanner"
-    },
-    {
-     "nr": 2,
-     "titel": "Rückgabe bestätigen (Miete)",
-     "kennung": [
-      {
-       "funktion_id": null,
-       "titel": "Rückgabe bestätigen (Miete)"
-      }
-     ],
-     "profil": "material",
-     "auch": [
-      "master",
-      "chefin",
-      "einsatzleiter"
-     ],
-     "gesteId": "material.mieteRueckgabeBestaetigen",
-     "geste": "src/modules/material/repository.js:3433",
-     "schirm": "src/legacy/App.jsx:1509",
-     "rechtZeile": "src/lib/roles.js:1097",
-     "ausloeser": {
-      "art": "klick"
-     },
-     "meldet": [
-      {
-       "art": "verlauf",
-       "typ": "material_miete_rueckgabe_bestaetigt",
-       "an": [],
-       "beleg": "src/modules/material/repository.js:3461"
-      }
-     ],
-     "quelle": "D3",
-     "schirmQuelle": "scanner"
-    },
-    {
-     "nr": 3,
      "titel": "Kaution erstattet / Kaution wieder offen",
      "kennung": [
       {
@@ -30584,7 +30485,7 @@
      "quelle": "D3"
     },
     {
-     "nr": 4,
+     "nr": 2,
      "titel": "Rückgabe zurücknehmen (Miete)",
      "kennung": [
       {
@@ -30616,7 +30517,7 @@
      "quelle": "D3"
     },
     {
-     "nr": 5,
+     "nr": 3,
      "titel": "Mietvorgang stornieren / archivieren",
      "kennung": [
       {
@@ -30648,7 +30549,7 @@
      "quelle": "D3"
     },
     {
-     "nr": 6,
+     "nr": 4,
      "titel": "Mietvorgang wiederherstellen",
      "kennung": [
       {
@@ -30682,61 +30583,9 @@
    ],
    "teile": [
     [
-     "material_ablauf_miete#2",
-     "material_ablauf_miete#3",
-     "material_ablauf_miete#4"
+     "material_ablauf_miete#1",
+     "material_ablauf_miete#2"
     ]
-   ]
-  },
-  {
-   "id": "material_ablauf_austritt",
-   "name": "Austritt: offene Ausgaben markieren",
-   "profil": "verwaltung",
-   "ausloeser": "Folgt auf „Austritt: Mitarbeiter entfernen und alles Zugehörige archivieren (Kaskade)“",
-   "schritte": [
-    {
-     "nr": 1,
-     "titel": "Material noch draußen — Mitarbeiter entfernt",
-     "kennung": [
-      {
-       "funktion_id": null,
-       "titel": "Material noch draußen — Mitarbeiter entfernt"
-      }
-     ],
-     "profil": "verwaltung",
-     "auch": [
-      "master",
-      "chefin"
-     ],
-     "gesteId": "material.mitarbeiterEntfernt",
-     "geste": "src/modules/material/repository.js:2969",
-     "schirm": "src/legacy/App.jsx:1509",
-     "rechtZeile": "src/modules/material/repository.js:2980",
-     "ausloeser": {
-      "art": "folge",
-      "von": "verwaltung.mitarbeiterEntfernt"
-     },
-     "meldet": [
-      {
-       "art": "glocke",
-       "typ": "material_offen_nach_austritt",
-       "an": [],
-       "beleg": "src/modules/material/repository.js:2866"
-      },
-      {
-       "art": "verlauf",
-       "typ": "ausgabe_offen_nach_austritt",
-       "an": [],
-       "beleg": "src/modules/material/repository.js:2861"
-      }
-     ],
-     "quelle": "D3",
-     "schirmQuelle": "scanner"
-    }
-   ],
-   "weiter": [
-    "material_ablauf_rueckgabe_pruefung",
-    "material_ablauf_verlust"
    ]
   },
   {
@@ -37785,6 +37634,61 @@
      "nach_nr": 0,
      "schritt": "d4_verwaltung_dokument_register#8"
     }
+   ]
+  },
+  {
+   "id": "d4_verwaltung_einsatz_freigabe",
+   "name": "Einsatz-Freigabe für Urlaub entscheiden",
+   "profil": "einsatzleiter",
+   "ausloeser": "Klick auf „Zurücknehmen (motif)“ im Schirm AbwesenheitenView",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Einsatz-Freigabe-Entscheidung zurücknehmen",
+     "kennung": [
+      {
+       "funktion_id": null,
+       "titel": "Einsatz-Freigabe-Entscheidung zurücknehmen"
+      }
+     ],
+     "profil": "einsatzleiter",
+     "auch": [
+      "chefin",
+      "master"
+     ],
+     "gesteId": "verwaltung.einsatzFreigabeZurueckziehen",
+     "geste": "src/modules/verwaltung/repository.js:2421",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:596",
+     "rechtZeile": "src/modules/verwaltung/repository.js:2400",
+     "ausloeser": {
+      "art": "klick"
+     },
+     "meldet": [
+      {
+       "art": "glocke",
+       "typ": "einsatzfreigabe-zurueck → ma:<id>",
+       "an": [],
+       "beleg": "src/modules/verwaltung/repository.js:2432"
+      },
+      {
+       "art": "glocke",
+       "typ": "einsatzfreigabe-zurueck-vw → dispo:verwaltung",
+       "an": [],
+       "beleg": "src/modules/verwaltung/repository.js:2438"
+      },
+      {
+       "art": "glocke",
+       "typ": "nouvelle saisine einsatz-freigabe → dispo:einsatzleiter",
+       "an": [],
+       "beleg": "src/modules/verwaltung/repository.js:2443"
+      }
+     ],
+     "quelle": "D4",
+     "schirmQuelle": "scanner"
+    }
+   ],
+   "weiterOffen": [
+    "Verwaltung et MA avertis (repository.js:2355, 2361)"
    ]
   },
   {
@@ -51791,6 +51695,40 @@
    ]
   },
   {
+   "id": "antraege_repository",
+   "name": "Antraege",
+   "profil": "verwaltung",
+   "ausloeser": "Ein Geste im Schirm App.jsx",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Antraege: Seede Demo Sonstige Antraege",
+     "kennung": [
+      {
+       "funktion_id": null,
+       "titel": "Antraege: Seede Demo Sonstige Antraege"
+      }
+     ],
+     "profil": "verwaltung",
+     "auch": [
+      "teamleiter",
+      "einsatzleiter",
+      "lohn"
+     ],
+     "gesteId": "scan.src/modules/antraege/repository.js:1855",
+     "geste": "src/modules/antraege/repository.js:1855",
+     "schirm": "src/legacy/App.jsx:1475",
+     "bereich": "antraege",
+     "recht": "module",
+     "rechtZeile": "src/lib/roles.js:1540",
+     "ausloeser": {
+      "art": "klick"
+     },
+     "quelle": "scanner"
+    }
+   ]
+  },
+  {
    "id": "data_planungrepositoryroh",
    "name": "planung Repository Roh",
    "profil": "einsatzleiter",
@@ -51806,8 +51744,8 @@
       }
      ],
      "profil": "einsatzleiter",
-     "gesteId": "scan.src/data/repositories/planung.js:1059",
-     "geste": "src/data/repositories/planung.js:1059",
+     "gesteId": "scan.src/data/repositories/planung.js:1061",
+     "geste": "src/data/repositories/planung.js:1061",
      "schirm": "src/legacy/App.jsx:7063",
      "bereich": "plan",
      "recht": "fichier",
@@ -51827,8 +51765,8 @@
       }
      ],
      "profil": "einsatzleiter",
-     "gesteId": "scan.src/data/repositories/planung.js:1100",
-     "geste": "src/data/repositories/planung.js:1100",
+     "gesteId": "scan.src/data/repositories/planung.js:1102",
+     "geste": "src/data/repositories/planung.js:1102",
      "schirm": "src/legacy/App.jsx:7065",
      "bereich": "plan",
      "recht": "fichier",
@@ -51885,12 +51823,62 @@
       }
      ],
      "profil": "einsatzleiter",
-     "gesteId": "scan.src/data/repositories/planung.js:1685",
-     "geste": "src/data/repositories/planung.js:1685",
+     "gesteId": "scan.src/data/repositories/planung.js:1687",
+     "geste": "src/data/repositories/planung.js:1687",
      "schirm": "src/legacy/App.jsx:717",
      "bereich": "plan",
      "recht": "fichier",
      "rechtZeile": "src/data/repositories/planung.js:708",
+     "ausloeser": {
+      "art": "klick"
+     },
+     "quelle": "scanner"
+    }
+   ]
+  },
+  {
+   "id": "kraftstoff_lexofficestatus",
+   "name": "Lexoffice Status",
+   "profil": "kraftstoff",
+   "ausloeser": "Ein Geste im Schirm LexofficeStatus.jsx",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Lexoffice Status: Lexoffice Wieder Bereit",
+     "kennung": [
+      {
+       "funktion_id": null,
+       "titel": "Lexoffice Status: Lexoffice Wieder Bereit"
+      }
+     ],
+     "profil": "kraftstoff",
+     "gesteId": "scan.src/modules/kraftstoff/lexofficeStatus.js:225",
+     "geste": "src/modules/kraftstoff/lexofficeStatus.js:225",
+     "schirm": "src/modules/kraftstoff/components/LexofficeStatus.jsx:185",
+     "bereich": "kraftstoff",
+     "recht": "module",
+     "rechtZeile": "src/lib/roles.js:1255",
+     "ausloeser": {
+      "art": "klick"
+     },
+     "quelle": "scanner"
+    },
+    {
+     "nr": 2,
+     "titel": "Lexoffice Status: Lexoffice Bearbeiten",
+     "kennung": [
+      {
+       "funktion_id": null,
+       "titel": "Lexoffice Status: Lexoffice Bearbeiten"
+      }
+     ],
+     "profil": "kraftstoff",
+     "gesteId": "scan.src/modules/kraftstoff/lexofficeStatus.js:241",
+     "geste": "src/modules/kraftstoff/lexofficeStatus.js:241",
+     "schirm": "src/modules/kraftstoff/components/LexofficeStatus.jsx:155",
+     "bereich": "kraftstoff",
+     "recht": "module",
+     "rechtZeile": "src/lib/roles.js:1255",
      "ausloeser": {
       "art": "klick"
      },
@@ -52588,12 +52576,12 @@
       }
      ],
      "profil": "master",
-     "gesteId": "scan.src/lib/backup.js:966",
-     "geste": "src/lib/backup.js:966",
+     "gesteId": "scan.src/lib/backup.js:967",
+     "geste": "src/lib/backup.js:967",
      "schirm": "src/modules/diagnose/components/DiagnoseView.jsx:1091",
      "bereich": "sonder.werksreset",
      "recht": "fichier",
-     "rechtZeile": "src/lib/backup.js:1045",
+     "rechtZeile": "src/lib/backup.js:1046",
      "rechtListe": true,
      "ausloeser": {
       "art": "klick"
@@ -52610,12 +52598,12 @@
       }
      ],
      "profil": "master",
-     "gesteId": "scan.src/lib/backup.js:1020",
-     "geste": "src/lib/backup.js:1020",
+     "gesteId": "scan.src/lib/backup.js:1021",
+     "geste": "src/lib/backup.js:1021",
      "schirm": "src/modules/diagnose/components/DiagnoseView.jsx:1091",
      "bereich": "sonder.werksreset",
      "recht": "fichier",
-     "rechtZeile": "src/lib/backup.js:1045",
+     "rechtZeile": "src/lib/backup.js:1046",
      "rechtListe": true,
      "ausloeser": {
       "art": "klick"
@@ -52632,12 +52620,12 @@
       }
      ],
      "profil": "master",
-     "gesteId": "scan.src/lib/backup.js:1048",
-     "geste": "src/lib/backup.js:1048",
+     "gesteId": "scan.src/lib/backup.js:1049",
+     "geste": "src/lib/backup.js:1049",
      "schirm": "src/modules/diagnose/components/DiagnoseView.jsx:825",
      "bereich": "sonder.werksreset",
      "recht": "fichier",
-     "rechtZeile": "src/lib/backup.js:1045",
+     "rechtZeile": "src/lib/backup.js:1046",
      "rechtListe": true,
      "ausloeser": {
       "art": "klick"
@@ -52654,12 +52642,12 @@
       }
      ],
      "profil": "master",
-     "gesteId": "scan.src/lib/backup.js:1656",
-     "geste": "src/lib/backup.js:1656",
+     "gesteId": "scan.src/lib/backup.js:1657",
+     "geste": "src/lib/backup.js:1657",
      "schirm": "src/modules/diagnose/components/DiagnoseView.jsx:780",
      "bereich": "sonder.werksreset",
      "recht": "fichier",
-     "rechtZeile": "src/lib/backup.js:1045",
+     "rechtZeile": "src/lib/backup.js:1046",
      "rechtListe": true,
      "ausloeser": {
       "art": "klick"
@@ -53049,6 +53037,67 @@
    ]
   },
   {
+   "id": "material_repository",
+   "name": "Material",
+   "profil": "material",
+   "ausloeser": "Ein Geste im Schirm App.jsx",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Material: Lesen",
+     "kennung": [
+      {
+       "funktion_id": null,
+       "titel": "Material: Lesen"
+      }
+     ],
+     "profil": "material",
+     "auch": [
+      "einsatzleiter"
+     ],
+     "gesteId": "scan.src/modules/material/repository.js:3782",
+     "geste": "src/modules/material/repository.js:3782",
+     "schirm": "src/legacy/App.jsx:4434",
+     "bereich": "material",
+     "recht": "module",
+     "rechtZeile": "src/lib/roles.js:1097",
+     "ausloeser": {
+      "art": "klick"
+     },
+     "quelle": "scanner"
+    }
+   ]
+  },
+  {
+   "id": "notifications_repository",
+   "name": "Notifications",
+   "profil": "mitarbeiter",
+   "ausloeser": "Ein Geste im Schirm MaFaden.jsx",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Notifications: Senden",
+     "kennung": [
+      {
+       "funktion_id": null,
+       "titel": "Notifications: Senden"
+      }
+     ],
+     "profil": "mitarbeiter",
+     "gesteId": "scan.src/modules/notifications/repository.js:2583",
+     "geste": "src/modules/notifications/repository.js:2583",
+     "schirm": "src/modules/dispoteam/komm/MaFaden.jsx:78",
+     "bereich": "meldungen",
+     "recht": "module",
+     "rechtZeile": "src/lib/roles.js:1748",
+     "ausloeser": {
+      "art": "klick"
+     },
+     "quelle": "scanner"
+    }
+   ]
+  },
+  {
    "id": "tagesbericht_steuerungrepository",
    "name": "Steuerung",
    "profil": "jedes",
@@ -53070,6 +53119,39 @@
      "bereich": "koordination",
      "recht": "module",
      "rechtZeile": "src/lib/roles.js:1567",
+     "ausloeser": {
+      "art": "klick"
+     },
+     "quelle": "scanner"
+    }
+   ]
+  },
+  {
+   "id": "unterkunft_papierkorb1224",
+   "name": "Papierkorb1224",
+   "profil": "unterkunft",
+   "ausloeser": "Ein Geste im Schirm SaatPanel.jsx",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Papierkorb1224: Haus In Den Korb",
+     "kennung": [
+      {
+       "funktion_id": null,
+       "titel": "Papierkorb1224: Haus In Den Korb"
+      }
+     ],
+     "profil": "unterkunft",
+     "auch": [
+      "einsatzleiter",
+      "verwaltung"
+     ],
+     "gesteId": "scan.src/modules/unterkunft/papierkorb1224.js:44",
+     "geste": "src/modules/unterkunft/papierkorb1224.js:44",
+     "schirm": "src/modules/einsatzsteuerung/components/SaatPanel.jsx:247",
+     "bereich": "unterkunft",
+     "recht": "geste",
+     "rechtZeile": "src/modules/unterkunft/papierkorb1224.js:67",
      "ausloeser": {
       "art": "klick"
      },

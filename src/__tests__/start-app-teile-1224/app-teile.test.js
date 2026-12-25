@@ -5,7 +5,7 @@ import { describe, expect, it, vi } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import { parseAst } from "vite";
-import { appSchneiden, appGraph, indexAufloesen, umwegeSparen, leserNamen, leserUmschreiben, DISPO, MA, SPAET, LESER, WIRKEN } from "../../../scripts/lib/app-teile.mjs";
+import { appSchneiden, appGraph, indexAufloesen, umwegeSparen, leserNamen, leserSpaeter, leserUmschreiben, DISPO, MA, SPAET, LESER, WIRKEN } from "../../../scripts/lib/app-teile.mjs";
 import { umschreiben, appQuelle, blaetterPruefen, BUERO, BLAETTER } from "../../../scripts/lib/ma-leicht.mjs";
 
 const RACINE = path.resolve(import.meta.dirname, "../../.."), lies = (p) => fs.readFileSync(path.join(RACINE, p), "utf8");
@@ -41,6 +41,14 @@ describe("① le découpage", () => {
     const k = klein(BASIS, { gelesen: { kern: ["Rest", "Handy"], spaet: ["Zeile"] } }); expect(k.kern).toContain("export function Rest()"); expect(k.kern).toMatch(/export \{[^}]*\bHandy\b[^}]*\};/); expect(k.wo.get("Zeile")).toBe("kern"); expect(k.kern).toMatch(/export \{[^}]*\bZeile\b[^}]*\};/);
     expect(() => klein(BASIS, { gelesen: { ma: ["Fort"] } })).toThrow(/n'exporte plus Fort/);
   });
+  it("un nom pris au clic (import()) reste exporté, et le lecteur le prend là où il vit ; une autre forme arrête le build (25.12 : « Plan als PDF » de Wily)", () => {
+    const klick = 'const f = async () => { const { Rest } = await import("../../legacy/App.jsx"); Rest(); };';
+    expect(leserSpaeter(klick).map((x) => x.namen)).toEqual([["Rest"]]); expect(leserUmschreiben(klick, new Map([["Rest", "spaet"]]))).toBe(klick.replace("App.jsx", "appSpaet.gebaut.jsx")); expect(leserUmschreiben(klick, new Map([["Rest", "kern"]]))).toBe(klick);
+    expect(() => leserSpaeter('import("../../legacy/App.jsx").then((m) => m.Rest());')).toThrow(/sans les noms/); expect(() => leserSpaeter('const m = await import("../../legacy/App.jsx");')).toThrow(/sans les noms/);
+    expect(() => leserUmschreiben('const { A, B } = await import("../legacy/App.jsx");', new Map([["A", "ma"], ["B", "spaet"]]))).toThrow(/plusieurs morceaux/);
+    const wily = lies("src/modules/assistent/alltag1224.js"); expect(leserSpaeter(wily).flatMap((x) => x.namen)).toEqual(["printEinsatzplan"]);
+    const wo = echt.wo.get("printEinsatzplan"); expect(wo).not.toBe("ma"); expect(echt[wo]).toMatch(/export \{[^}]*\bprintEinsatzplan\b[^}]*\};/); expect(leserSpaeter(leserUmschreiben(wily, echt.wo))).toEqual([]);
+  });
   it("les modules à charger pour leur effet sont écrits dans le noyau", () => expect(klein(BASIS, { wirken: ["./w.js"] }).kern).toContain('import "./w.js";'));
 });
 
@@ -56,7 +64,7 @@ describe("② les gardes : le build s'arrête", () => {
 });
 
 const APP = "/src/legacy/App.jsx", quelle = umschreiben(appQuelle(lies("src/legacy/App.jsx"), (q) => lies(path.posix.join("src/legacy", q))), APP, BUERO.filter((b) => b.von === APP), "./bueroTor.jsx").code;
-const gelesen = { spaet: [], ma: [] }; for (const [f, t] of Object.entries(LESER)) gelesen[t].push(...leserNamen(lies(f.slice(1))).map((x) => x.name));
+const gelesen = { spaet: [], ma: [] }; for (const [f, t] of Object.entries(LESER)) gelesen[t].push(...leserNamen(lies(f.slice(1))).map((x) => x.name), ...leserSpaeter(lies(f.slice(1))).flatMap((x) => x.namen));
 const echt = appSchneiden(quelle, { wirken: WIRKEN, gelesen });
 const importe = (code) => parseAst(code, { lang: "jsx" }).body.filter((n) => n.type === "ImportDeclaration" || (/^Export/.test(n.type) && n.source));
 

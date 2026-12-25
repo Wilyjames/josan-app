@@ -3,7 +3,7 @@
 //  compris), une demande libre au Teamleiter (Handschuhe, Arbeitskleidung). Toujours pour SOI. `lesen` n'écrit rien ; portes : ma2Tueren.js.
 //  Un Vorschuss et un message envoyés ne se reprennent pas : la carte le dit avant le « Ja ».
 // ============================================================
-import { euro } from "../../../lib/format.js"; import { txt, klein, rufNeu, periodeLesen } from "../handelnBueroHilfe.js"; import { ausNebensatz } from "../unterwegs.js"; import { personenImSatz } from "../handelnEmpfaenger.js"; import { baustellenPersonal } from "../../../lib/einsatzbereich.js"; import { berlinTag } from "../../../lib/dates.js";
+import { euro } from "../../../lib/format.js"; import { txt, klein, rufNeu, periodeLesen } from "../handelnBueroHilfe.js"; import { ausNebensatz } from "../ausNebensatz1225.js"; import { personenImSatz } from "../handelnEmpfaenger.js"; import { baustellenPersonal } from "../../../lib/einsatzbereich.js"; import { berlinTag } from "../../../lib/dates.js";
 
 export const MA2_TUER = Object.freeze({ VORSCHUSS: "maVorschuss", TAUSCH: "maTausch", NACHRICHT: "maNachricht", ANLIEGEN: "maAnliegen" });
 const ohneProfil = { halt: "Dein Profil lädt gerade nicht. Es wird nichts gesendet." };
@@ -38,7 +38,7 @@ const SPAETER = /^(?:(?:ich|wir|bin|sind|komme?n?|steh\S*|hab\S*)\b.*\b(?:späte
 /** « Ich brauche noch zwei Leute morgen », « Uns fehlt ein Kollege » : le mot part à la Disposition, qui planifie. */
 const LEUTE = /^(?:(?:ich|wir)\s+(?:brauche?n?|benötigen?)\b.*\b(?:leute|mann|kollegen?|verstärkung|helfer|sipos?|sicherungsposten|sakra)|(?:mir|uns|hier)\s+fehl(?:t|en)\b.*\b(?:leute|mann|kollegen?|helfer|sipos?|sicherungsposten|sakra)|wir\s+sind\s+zu\s+wenig\S*(?:\s+leute)?)(?![\p{L}])/iu;
 export async function nachrichtLesen(o) {
-  const M = o.welt && o.welt.ma; if (!M || !txt(M.maId)) return ohneProfil; const s = kahl(o.satz); const text = satz1(AN_DISPO.test(s) ? ausNebensatz(txt(s.replace(AN_DISPO, ""))) : s); const zeilen = [["An", "Disposition"], ["Text", text || "fehlt"]];
+  const M = o.welt && o.welt.ma; if (!M || !txt(M.maId)) return ohneProfil; const s = kahl(o.satz); const text = satz1(AN_DISPO.test(s) ? ausNebensatz(txt(s.replace(AN_DISPO, ""))) : s).replace(/^(?:schreib\s+der\s+disposition:\s+)+/iu, ""); const zeilen = [["An", "Disposition"], ["Text", text || "fehlt"]];
   if (text.split(/\s+/).filter(Boolean).length < 2) return { halt: "Was soll in der Nachricht stehen? Zum Beispiel: Schreib der Disposition: Ich komme heute 30 Minuten später", zeilen };
   return { zeilen, offen: ["Eine gesendete Nachricht lässt sich nicht zurückholen."], schritt: { porte: MA2_TUER.NACHRICHT, args: { text, thema: SPAETER.test(text) || /\bnicht\b/iu.test(text) ? "problem" : "allgemein", ruf: rufNeu() }, text: "Die Nachricht im Chat an die Disposition senden" } };
 }
@@ -46,7 +46,7 @@ export async function nachrichtLesen(o) {
 // ---- 4. une demande libre : au Teamleiter --------------------------------------------------------
 const DING = "handschuh\\S*|arbeitshose\\S*|hose\\S*|jacke\\S*|warnweste\\S*|weste\\S*|schuhe?|sicherheitsschuh\\S*|arbeitsschuh\\S*|stiefel|helm\\S*|brille|schutzbrille|gehörschutz|arbeitskleidung|schutzkleidung|schutzausrüstung|lampe\\S*|helmlampe|gurt\\S*|auffanggurt|kleidung|regenjacke|shirts?|t-shirts?|mütze|ausweis";
 async function anliegenLesen(o) {
-  const M = o.welt && o.welt.ma; if (!M || !txt(M.maId)) return ohneProfil; const text = satz1(kahl(o.satz).replace(/^mein\s+anliegen:\s+/iu, "")), { einreichenAbteilungLabel } = await import("../../chat/einreichenZiel.js");   // les mêmes destinataires que le formulaire
+  const M = o.welt && o.welt.ma; if (!M || !txt(M.maId)) return ohneProfil; const text = satz1(kahl(o.satz).replace(/^(?:mein\s+anliegen:\s+)+/iu, "")), { einreichenAbteilungLabel } = await import("../../chat/einreichenZiel.js");   // les mêmes destinataires que le formulaire
   return { zeilen: [["Antrag", "Sonstiges"], ["Dein Anliegen", text], ["Kommt an", einreichenAbteilungLabel("sonstiges")]], schritt: { porte: MA2_TUER.ANLIEGEN, args: { text: text.replace(/\.$/u, ""), ruf: rufNeu() }, text: "Dein Anliegen senden; die Antwort steht unter Anträge" } };
 }
 
