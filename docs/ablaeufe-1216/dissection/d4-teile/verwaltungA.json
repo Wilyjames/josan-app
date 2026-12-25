@@ -2508,7 +2508,7 @@
    "regler": {
     "wo": [
      "src/modules/verwaltung/autopilot/schalter.js:10 (autopilotVerwAn)",
-     "src/lib/autopilot/autopilot.js:62 (autopilotDarf)",
+     "src/lib/autopilot/autopilot.js:64 (autopilotDarf)",
      "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen)",
      "supabase/migrations/20261214120400_autopilot_lecteur.sql:28 (autopilot_stufen_lesen)",
      "src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27 (seul lecteur du domaine verw)"

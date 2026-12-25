@@ -61,7 +61,7 @@ export async function vorabZeigen({ ursache, dinge: roh, wer = werJetzt() }) {
 }
 /** L'appui. → { ok, getan, nicht, text, namen, worte: { [ding.id]: mot }, zurueck: { porte, args } | null } ; `zurueck` reste dans l'app. */
 export async function ausfuehren({ ursache, loesung, dinge: roh, eingabe = "", wer = werJetzt() }) {
-  if (wer.liest) wer = { ...wer, liest: false }; const dinge = dingeRein(roh); if (!dinge.length) return ergebnisRein({ text: "Es ist keine Sache gewählt." }, []);
+  const dinge = dingeRein(roh); if (!dinge.length) return ergebnisRein({ text: "Es ist keine Sache gewählt." }, []);
   if (!wer.drole) return ergebnisRein(nichts(dinge, "Du bist nicht angemeldet. Es wurde nichts geändert."), dinge);
   await meldungLesen(ursache, dinge, { jetzt: wer.jetzt || new Date(), wer }); const q = loesungMit(loesung, ursache, dinge, wer); if (!q || !darf(q.loesung, wer)) return ergebnisRein(nichts(dinge, keinWeg(loesung, wer)), dinge);
   const l = q.loesung, F = felder(l), leer = F.find((f, i) => !f.frei && !txt(Array.isArray(l.eingabe) ? (eingabe || {})[f.id || `f${i}`] : eingabe)); if (leer) return ergebnisRein(nichts(dinge, `Es fehlt: ${leer.wort}.`), dinge);
@@ -90,7 +90,7 @@ export async function wahlLesen({ ursache, loesung, feld = 0, dinge: roh, wer = 
 /** Was eine Lösung vorher rechnen lässt, damit ihr Knopf Namen nennt (LOESUNG.wissen = eine Tür, die nur liest ; SMART-2). Zuerst die Knöpfe zeigen, dann dies, dann die Knöpfe neu bauen. → true : es gibt Neues. */
 export async function wissenLesen({ ursache, dinge: roh, wer = werJetzt() }) {
   const dinge = dingeRein(roh); if (!wer.drole || !dinge.length) return false; let neu = await meldungLesen(ursache, dinge, { jetzt: wer.jetzt || new Date(), wer });   // zuerst: welche Sache eine Meldung meint
-  const je = new Map(); for (const { loesung: l, dinge: d } of loesungenFuer(ursache, dinge, { ...wer, liest: true })) if (l.wissen) { const k = `${l.wissen}|${l.ursache}`; je.set(k, [l.wissen, l.ursache, jedeEinmal([...((je.get(k) || [])[2] || dinge), ...d])]); } if (!je.size) return neu;
+  const je = new Map(); for (const { loesung: l, dinge: d } of loesungenFuer(ursache, dinge, wer)) if (l.wissen) { const k = `${l.wissen}|${l.ursache}`; je.set(k, [l.wissen, l.ursache, jedeEinmal([...((je.get(k) || [])[2] || dinge), ...d])]); } if (!je.size) return neu;
   const t = await tueren(); for (const [n, u, l] of je.values()) if (typeof t[n] === "function") try { await t[n]({ ursache: u, dinge: l }, wer); neu = true; } catch (e) { console.warn("[zwilling-loesen]", n, e && e.message); }
   return neu;
 }

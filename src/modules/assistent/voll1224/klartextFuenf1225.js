@@ -3,10 +3,14 @@ import { euro, zahlAusDe } from "../../../lib/format.js";
 const autos = (s) => [...s.matchAll(/\b((?:bus|kombi|kleinwagen|kastenwagen|transporter|sprinter|pritsche)\s+\d{1,2})(?!\d)/giu)].map((m) => m[1][0].toUpperCase() + m[1].slice(1)), gross = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s), NEIN = /\b(?:nicht|kein\p{L}*|ob|wann|wer)\b/iu, STELLE = new Set(["kraftstoff", "chefin", "master"]);
 const putz = (s) => s.replace(/\s+/gu, " ").replace(/^[\s,.:;–-]+|[\s,.:;–-]+$/gu, "").trim();
 export const FUENF = [
+  // S1 25.12. : « schick der Mila eine Einladung für die App », « Enno in die App einladen »
+  [/\beinladung\b.*\bapp\b|\bapp\b.*\beinlad\p{L}*|\blade?\b.*\bapp\b.*\bein$/iu, (x) => (x.P.length === 1 && !NEIN.test(x.s) && !/:|\b(?:hat|bekommen|wann|schon)\b/iu.test(x.s) ? `Lade ${x.P[0]} in die App ein` : null)],
+  // « Mach mir den Übungstal Tunnel am Mittwoch zu » : die Schicht dort fällt aus ; die Karte fragt
+  [/^(?:bitte\s+)?mach\p{L}*\b.*\b(?:zu|dicht)$/iu, (x) => (x.O.length === 1 && x.tag && !x.P.length && !NEIN.test(x.s) && /^(?:einsatzleiter|chefin|master|teamleiter|projektmanager)$/u.test(x.drole) ? `Sag die Schicht am ${x.tag} auf ${x.O[0]} ab` : null)],
+  // « Auf Beispielhausen lag Müll im Gleis, nimm das auf » : eine Abweichung
+  [/\b(?:nimm|nehmt|nehmen\s+sie)\b.*\bauf$|\b(?:bitte\s+)?aufnehmen$/iu, (x) => { if (x.O.length !== 1 || x.P.length || NEIN.test(x.s) || !/^(?:qm|einsatzleiter|chefin|master|projektmanager)$/u.test(x.drole)) return null; const was = putz(x.s.replace(x.Oroh || "\u0000", " ").replace(/[,;.]?\s*(?:bitte\s+)?(?:nimm|nehmt)\s+(?:das|es|dies)?\s*(?:bitte\s+|mal\s+)*auf$|\s*(?:bitte\s+)?aufnehmen$/iu, "")).replace(/^(?:lag|liegt|ist|war|gab\s+es|gibt\s+es)\s+/iu, ""); return was.length > 5 ? `Erfasse eine Abweichung zu ${x.O[0]}: ${gross(was)}` : null; }],
   // S1 25.12. : « der Enno braucht Tankgeld » (Kraftstoff) : die Anfrage steht bereit
   [/\b(?:braucht?|will|möchte|benötigt)\b.*\b(?:tankgeld|spritgeld|geld\s+(?:zum|für(?:s|\s+das)?)\s+(?:tanken|sprit|diesel))\b/iu, (x) => (x.P.length === 1 && x.drole === "kraftstoff" && !NEIN.test(x.s) && !/\d/u.test(x.s) ? `Bereite eine Tankanfrage für ${x.P[0]} vor` : null)],
-  // « bin mit meinen leuten fertig in testdorf, wir fahren heim » : das soll die Einsatzleitung wissen
-  [/\bfertig\b.*\b(?:heim|nach\s+hause|zurück|feierabend|abfahrt)\b|\b(?:wir|bin|sind)\b.*\bfertig\s+(?:in|auf|bei|mit)\b/iu, (x) => (x.drole === "teamleiter" && x.O.length === 1 && !x.P.length && !NEIN.test(x.s) && !/\b(?:lager|material|ln|nachweis\p{L}*|wann)\b/iu.test(x.s) ? `Schick der Einsatzleitung eine Nachricht: Wir sind in ${x.O[0]} fertig${/\b(?:heim|hause|feierabend)\b/iu.test(x.s) ? " und fahren nach Hause" : ""}` : null)],
   // « musterstadt is fertig, hol allet zurück ins lager »
   [/\b(?:hol|bring|räum|schaff|pack)\p{L}*\s+(?:da\s+|dort\s+)?(?:bitte\s+|mal\s+)*(?:alles|das\s+ganze\s+(?:zeug|material)|das\s+material)\b.*\blager\b|\balles\b.*\bzurück\s+ins\s+lager\b/iu, (x) => (x.O.length === 1 && !x.P.length && !NEIN.test(x.s) ? `Hol das ganze Material von ${x.O[0]} zurück ins Lager` : null)],
   // « dr spiegel am bus sechs isch gmacht, hot 240 euro koscht »

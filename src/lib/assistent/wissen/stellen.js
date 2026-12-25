@@ -41,6 +41,9 @@ export function darfDomain(domain, kontext) {
   return ans.some((a) => menu.includes(a));
 }
 
+/** S5 25.12 : ein Beispiel, das Wily diesem Profil danach verweigert, wird gar nicht erst gezeigt. Der Faktenraum gibt den Prüfer (`geht(satz, kontext)`) . */
+let geht = null; export const beispielPruefer = (f) => { geht = f; };
+export const angebotFuer = (kontext) => domaenenFuer(kontext).filter((d) => !geht || !d.beispiel || !(kontext && kontext.drole) || geht(d.beispiel, kontext));
 /** Les domaines que ce profil peut interroger. */
 export const domaenenFuer = (kontext) => aktiveDomaenen().filter((d) => darfDomain(d, kontext));
 
@@ -91,7 +94,7 @@ export function wissenStellen(text, kontext = null, welt = null) {
   const erlaubt = domaenenFuer(kontext);
   if (HILFE.test(n.normalize("NFD").replace(/[̀-ͯ]/g, ""))) {
     return { ...kopf, frage: "wissen:hilfe", parameter: {},
-      antwort: { art: "wissen", domain: "hilfe", gemessen: true, ...hilfeAntwort(text, kontext && kontext.drole, erlaubt) } };
+      antwort: { art: "wissen", domain: "hilfe", gemessen: true, ...hilfeAntwort(text, kontext && kontext.drole, angebotFuer(kontext)) } };
   }
   const kette = ketteWissenAn();
   // J2 : « Warum ist X rot? » va à son lecteur, quel que soit X (maillon, condition, objectif) ; sinon le domaine nommé ;

@@ -15,6 +15,8 @@ const FIX = new URL("./fixtures/msgs-e1.json", import.meta.url);
 //   · G4.8 (komm:quittung_einmal_1130) : la quittance automatique passe par quittungAuto, qui, AUS, appelle setMsgs tel quel.
 //   · A3-app-T5-03 (komm:nur_eigene_nachrichten) : `frisch` exige en plus eigeneNachricht({from:m.from,von:m.von},drole) — AUS : toujours vrai.
 const RUECKBAU = [
+  // 25.12 (planung:plan_ersetzt_ungelesen_1225) : sous un plan, ceux qu'il a remplacés sans être lus — AUS ou message d'avant : rien au DOM.
+  ['<PlanVorher m={m}/>', '', "PlanVorher"],
   // A5 lot 9 (23.12, clé glocke:ma_nachricht_buero_1223) : lire le fil au bureau ferme la cloche de ces messages — AUS : ne fait rien.
   ['maNachrichtWeg(msgs.filter(m=>m.maId===sel&&m.from==="ma"&&!m.rd&&vis(m)));', '', "maNachrichtWeg"],
   ['const frisch=mine&&eigeneNachricht({from:m.from,von:m.von},drole)&&(new Date()-new Date(m.ts))<30*60000;   /* A3-app-T5-03 : sous komm:nur_eigene_nachrichten="an", seul l\'auteur ; AUS = comme avant */',

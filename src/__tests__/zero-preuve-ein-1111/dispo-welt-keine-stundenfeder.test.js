@@ -133,7 +133,8 @@ describe("③ l'inventaire des plumes directes des six clés est celui qui a ét
       // 25.12.2026 · AUDITÉES (LOTS-RESTES) : le retour d'une semaine (rueckweg1224.js) passe par seriellesRepository + torWache("bestaetigung") ; le
       // Haken de la semaine posé par « Zusage eintragen » du Zwilling (u-plan-tueren.js) vient APRÈS darf("bestaetigung") et la commande rueckmeldungErfassen
       // (rechte.fehler) — les trois profils n'ont pas ce domaine : cas ci-dessous.
-      "src/modules/bestaetigung/rueckweg1224.js": 3,
+      // 25.12.2026 · AUDITÉE (Z4) : la quatrième, « Rückgängig » d’une Zusage levée après un Ja (abwesenheitZurueckstellen), même porte et même file.
+      "src/modules/bestaetigung/rueckweg1224.js": 4,
       "src/lib/zwilling/loesen/u-plan-tueren.js": 2,
       "src/modules/durchfuehrung/repository.js": 3,      // durchfuehrungRepository (Zeiterfassung, Sakra MA)
       "src/modules/zeitbefund/repository.js": 6,         // Zeiterfassung (vue durchfuehrung), setIst/setAnwesen
