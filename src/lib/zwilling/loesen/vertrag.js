@@ -18,7 +18,8 @@
 //    recht         ['kraftstoff', …] un de ces droits d'écriture suffit (lib/roles.js#darfSchreiben) ; null : tout profil du bureau
 //    darf(wer)     facultatif : un droit qui n'est pas un domaine d'écriture (le Stand des Tagesberichte), en plus de `recht`
 //    passt(ding, wer)   facultatif : cette solution vaut-elle pour cette chose (et pour ce profil) ? (« pruefen » : anfrage:… ou ln:…)
-//    wissen        facultatif : le nom d'une porte qui LIT seulement et calcule d'avance ; les boutons sont montrés tout de suite, puis refaits avec les noms (« … einsetzen »)
+//    kann          facultatif : le nom d'une porte qui LIT seulement : ({ dinge: [id], namen }) → [id] où l'appui peut aboutir ; null : on ne sait pas, le bouton reste (JUMEAU-2, 25.12). Un bouton qui ne peut rien faire
+//                  quitte l'écran dès que la réponse est là ; pareil quand le choix d'un FELD « wahl » est vide
 //    porte         le nom d'une porte de TUEREN
 //    args(dinge, { eingabe })   ce que la porte reçoit. Absent : { dinge: [id] , eingabe }
 //    eingabe       facultatif : une valeur donnée sur place. Un FELD, ou une liste de FELD (alors eingabe = { [id]: valeur })

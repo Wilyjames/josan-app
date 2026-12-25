@@ -1166,15 +1166,15 @@ export default function AuthGate() {
           </div>
           {/* 04.09.2026, règle (3) : les deux champs de l'écran d'accueil n'avaient
               QUE leur placeholder pour se nommer. Aucune reprise visuelle. */}
-          <input className="jg-inp" aria-label={tt("E-Mail")} type="email" placeholder={tt("E-Mail")} value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="username" style={inp} />
+          <input className="jg-inp" aria-label={tt("E-Mail")} type="email" placeholder={tt("E-Mail")} value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="username" aria-invalid={err ? true : undefined} style={err ? { ...inp, ...nochmalRand } : inp} />
           <div style={{ position: "relative" }}>
-            <input className="jg-inp" aria-label={tt("Passwort")} type={showPw ? "text" : "password"} placeholder={tt("Passwort")} value={pw} onChange={(e) => setPw(e.target.value)} required autoComplete="current-password" style={{ ...inp, paddingRight: 46 }} />
+            <input className="jg-inp" aria-label={tt("Passwort")} type={showPw ? "text" : "password"} placeholder={tt("Passwort")} value={pw} onChange={(e) => setPw(e.target.value)} required autoComplete="current-password" aria-invalid={err ? true : undefined} style={{ ...inp, ...(err ? nochmalRand : null), paddingRight: 46 }} />
             <button type="button" className="jg-eye" onClick={() => setShowPw((s) => !s)} title={showPw ? tt("Passwort verbergen") : tt("Passwort anzeigen")} style={eyeBtn}>{showPw ? "🙈" : "👁"}</button>
           </div>
-          {err && <div style={errStyle}>{err}</div>}
-          {info && <div style={infoStyle}>{info}</div>}{wartetVorAnmeldung() && <div style={{ ...infoStyle, color: "#F0DFB8", background: "rgba(185,154,86,.20)" }} data-anker="anmeldung-wartet">{tt(ANMELDUNG_TEXT)}</div>}{/* MA-3 24.12 (F2) */}
+          {err && <div role="status" style={nurVorlesen} data-anker="anmeldung.nochmal">{err}</div>}{/* 25.12.2026 (Chef) : kein Fehlertext bei der Anmeldung ; die Felder leuchten, der Knopf sagt « Erneut anmelden » */}
+          {info && <div style={info === tt("Deine Sitzung ist abgelaufen. Bitte melde dich erneut an.") || info === tt(START_WACHE_TEXT) ? nurVorlesen : infoStyle} role="status">{info}</div>}{wartetVorAnmeldung() && <div style={{ ...infoStyle, color: "#F0DFB8", background: "rgba(185,154,86,.20)" }} data-anker="anmeldung-wartet">{tt(ANMELDUNG_TEXT)}</div>}{/* MA-3 24.12 (F2) */}
           <button className="jg-btn" type="submit" disabled={busy} style={btnStyle(busy)}>
-            {busy ? "…" : tt("Anmelden")}
+            {busy ? "…" : err ? tt("Erneut anmelden") : tt("Anmelden")}
           </button>
           <button type="button" className="jg-link" disabled={busy} onClick={forgot}>{tt("Passwort vergessen?")}</button>
           {/* 03.09.2026 — K-1828 : cette ligne etait #7E8B9C, soit 3.27 contre le fond
@@ -1213,7 +1213,7 @@ const formStyle = {
   boxShadow: "0 30px 80px rgba(0,0,0,.5)",
 };
 const errStyle = { color: "#F1B0AB", background: "rgba(139,30,30,.35)", fontSize: "var(--fs-sm)", fontWeight: 600, padding: "9px 12px", borderRadius: 10, margin: "4px 0 10px" };
-const infoStyle = { color: "#B9E6C8", background: "rgba(30,110,60,.30)", fontSize: "var(--fs-sm)", fontWeight: 600, padding: "9px 12px", borderRadius: 10, margin: "4px 0 10px" };
+const nurVorlesen = { position: "absolute", width: 1, height: 1, margin: -1, padding: 0, border: 0, overflow: "hidden", clipPath: "inset(50%)", whiteSpace: "nowrap" }, nochmalRand = { border: "1.5px solid #E8BE5C", boxShadow: "0 0 0 3px rgba(232,190,92,.22)" }; const infoStyle = { color: "#B9E6C8", background: "rgba(30,110,60,.30)", fontSize: "var(--fs-sm)", fontWeight: 600, padding: "9px 12px", borderRadius: 10, margin: "4px 0 10px" };
 const btnStyle = (busy) => ({ width: "100%", padding: 14, marginTop: 8, border: "none", borderRadius: 12, background: "linear-gradient(135deg,#D4BC85,#B99A56)", color: "#12253D", fontSize: "var(--fs-lg)", fontWeight: 900, cursor: "pointer", opacity: busy ? .6 : 1, boxShadow: "0 8px 24px rgba(185,154,86,.35)" });
 
 // 06.11.2026 · design : en fin de fichier pour ne décaler aucune ligne des registres (liens.mjs)

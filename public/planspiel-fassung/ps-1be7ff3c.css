@@ -3426,8 +3426,8 @@ html.ruhe #ueb-b>.split>small,html.ruhe #tafelR .uebwa.ruhe-stumm{display:none!i
 #seite .loes-haus .loes{margin:0}
 #seite .loes-haus .loes:not(.fertig) .loes-ja{flex:1 1 100%}
 #seite .loes-haus .loes:not(.fertig) .loes-weg{flex:1 1 auto}
-/* Ein voller Knopf je Tafel: Was hier löst, ist voll. Der feste Knopf unten wird ruhig, bleibt aber deckend: Am Telefon läuft der Text unter ihm durch */
-#seite #tafelR:has(.loes:not([hidden]) .loes-ja) .tun>.haupt{background:var(--p2,#122231);color:var(--txt);border:0;box-shadow:inset 0 0 0 1px #ffffff24}
+/* Ein voller Knopf je Tafel: Was hier löst, ist voll. Der feste Knopf unten wird ruhig, bleibt aber deckend: Am Telefon läuft der Text unter ihm durch. Auch nach dem Druck: Was getan ist, ruft nicht noch einmal */
+#seite #tafelR:has(.loes:not([hidden])) .tun>.haupt{background:var(--p2,#122231);color:var(--txt);border:0;box-shadow:inset 0 0 0 1px #ffffff24}
 /* CSS-BUERO · 24.12.2026 · Die Zone « Jetzt lösen » (Auftrag des Chefs, 23:08 ; ZWILLING-LOEST-1224.md).
    Ein Bild für jedes Fenster, das ein Problem zeigt: unter « Dran: … » ein voller Knopf, daneben ruhige Wege, je Zeile ein kleiner Knopf.
    Danach steht am selben Platz, was getan ist, mit « Rückgängig ». Das Verhalten schreibt LOTS-VILLE, 390 px gehört MA-TELEFON.
@@ -3470,7 +3470,7 @@ html.ruhe #ueb-b>.split>small,html.ruhe #tafelR .uebwa.ruhe-stumm{display:none!i
 #seite .dk .loes{margin:0}
 #seite .dk .loes:not(.fertig) .loes-ja,#tafelR .t-kopf .loes:not(.fertig) .loes-ja{flex:1 1 100%}
 #seite .dk .loes:not(.fertig) .loes-weg,#tafelR .t-kopf .loes:not(.fertig) .loes-weg{flex:1 1 auto}
-#seite .dk .loes:has(.loes-ja)~.dkeins{background:none;color:var(--txt);border:0;box-shadow:inset 0 0 0 1px #ffffff24}
+#seite .dk .loes:not([hidden])~.dkeins{background:none;color:var(--txt);border:0;box-shadow:inset 0 0 0 1px #ffffff24}
 /* Ein offener Fall mit „Jetzt lösen“ (ZWILLING-SMART-4, 25.12.2026): ein voller Knopf je Tafel. Der Weg zum Bildschirm unten bleibt, aber ruhig und nicht über dem Text. */
 #rahmen #tafelR:has(.t-kopf .loes[data-loes]:not([hidden])) .tun>.haupt{position:static;background:none;color:var(--txt,#eef4f9);border:0;box-shadow:inset 0 0 0 1px #ffffff24}
 #rahmen #tafelR .t-kopf>.loes{margin:var(--a4,16px) 0}
