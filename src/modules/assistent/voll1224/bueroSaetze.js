@@ -1,7 +1,7 @@
 // S2, 24.12.2026 (examen de Z0) — DAS BÜRO SPRICHT KURZ. « Gib den Urlaub von Alba frei », « cleo kriegt ab januar 19,50 », « neue handynr alba 0170 … », « ich brauch Montag um 7 ne Erinnerung … » : la phrase devient celle que le geste
 // de la maison sait lire ; sa carte, son droit et son « Ja » restent les siens. Et ce que l'app ne fait pas (Rechnung, Mahnung, Zahlungsziel) se dit en une ligne, avec l'Aufgabe toute prête pour qui le fait.
-import { istFreieFrage } from "../../../lib/assistent/freieSaetze1225.js";
 import { euroGesagt } from "../../../lib/format.js";
+import { istFreieFrage } from "../../../lib/assistent/freieSaetze1225.js";
 import { istAdmin } from "../../../lib/roles.js"; import { txt, klein, datumZahlen, tagLesen, maVon, darf, TAGWORT, ohneEndpunkt, abteilungIm } from "../handelnBueroHilfe.js"; import { genannte } from "./kartenWache.js"; import { kontoSatz } from "./konto.js"; import { WORT as ABT } from "./schickDas.js"; import { tageIm } from "./planFrei.js"; import { anzeigeTag, berlinTag, berlinTagPlus } from "../../../lib/dates.js";
 
 const MONAT = "januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember", SELBST = { lohn: "der Lohnbuchhaltung", verwaltung: "der Verwaltung", einsatzleiter: "der Einsatzleitung", fuhrpark: "dem Fuhrpark", kraftstoff: "der Kraftstoffabteilung", material: "der Materialwirtschaft", lnb: "dem LN-Management", projektmanager: "dem Projektmanagement", unterkunft: "der Unterkunftsabteilung", fahrgemeinschaft: "der Fahrgemeinschaft", qm: "dem Qualitätsmanagement", statistiker: "der Statistik", teamleiter: "der Teamleitung", chefin: "der Geschäftsführung", master: "dem Administrator" };
