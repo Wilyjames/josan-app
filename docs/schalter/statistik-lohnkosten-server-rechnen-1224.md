@@ -52,7 +52,7 @@ update public.lohnkosten_server_monate set stand_plan = null, aufgerufen_am = nu
 
 ## Warum jemand keinen Stundensatz hat (25.12.2026, nur Zahlen)
 
-Die Antwort der Funktion nennt je Monat, wie viele Personen Stunden ohne Stundensatz haben : `unbekannt` (Name im Plan, nicht im Personal), `spaeter` (Satz gilt erst ab einem späteren Tag), `buero` (Büro-Personal auf einer Baustelle), `leer` (kein Satz eingetragen).
+Die Antwort der Funktion nennt je Monat, wie viele Personen Stunden ohne Stundensatz haben : `schreibweise` (im Plan fast wie genau eine bekannte Person geschrieben), `geloescht` (ohne Austritt aus dem Personal entfernt), `firma`, `platzhalter`, `unbekannt` (nie im Personal angelegt), `spaeter` (Satz gilt erst ab einem späteren Tag), `buero` (Büro-Personal auf einer Baustelle), `leer` (kein Satz eingetragen).
 
 ```sql
 select created, content::jsonb ->> 'monat' as monat, content::jsonb -> 'ohneSatz' as grund from net._http_response

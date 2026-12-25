@@ -8,7 +8,8 @@
 //   KV 14,6 % (§ 241 SGB V) et Zusatzbeitrag moyen 2,9 % : bundesgesundheitsministerium.de/beitraege, moitié ; RV 18,6 %, AV 2,6 %, PV 3,6 % : la page du
 //   même ministère « Finanzierung der Pflegeversicherung », moitié (PV en Saxe : 1,3 %). Lu le 24.12.2026. 2027 : RV 18,6 % (BGBl. 2026 I Nr. 375), AV et PV
 //   inchangées (Werte der Rentenversicherung, DRV), Zusatzbeitrag 2,9 % (BMG, 30.10.2026).
-//  Le VMA n'est pas un salaire soumis aux cotisations : il ne porte pas de part (`lohnVma` de la ligne).
+//  25.12.2026 : ni le VMA ni la part exonérée des Zuschläge de nuit, dimanche et fériés ne la portent (`lohnFrei` de la ligne, lib/beitragsfrei1225.js). Et la paie sans
+//  Baustelle lue dans la somme déposée (Büro, absences, Mindestlohn, AZK) la porte aussi : un profil sans les taux lisait un coût plus bas que celui qui les a.
 // ============================================================
 import { kostenVollAn } from "./kostenVoll1224.js";
 export const ARBEITGEBER_MAX = 60;
@@ -39,20 +40,22 @@ export function arbeitgeberProzentSetzen(sd, wert) {
   neu.arbeitgeberProzent = Math.round(n * 100) / 100; return neu;
 }
 const ct = (x) => Math.round((+x || 0) * 100);
+const LOHN_OHNE_BAUSTELLE = new Set(["mindest", "kategorien", "buero", "azk"]);
 /** Le résultat d'une période, chaque Lohn avec sa part du patron ; coût, Gewinn, Marge et verdict suivent. Sans taux : le même objet. */
 export function mitArbeitgeber(res, prozent) {
   if (!res || !res.summe || !(+prozent > 0) || res.arbeitgeberProzent != null) return res;
   const teil = (c) => Math.round((c * prozent) / 100); let plus = 0;
   const zeilen = (res.zeilen || []).map((z) => {
-    const t = teil(Math.max(0, ct(z.lohn) - ct(z.lohnVma))); if (!t) return z; plus += t;
+    const t = teil(Math.max(0, ct(z.lohn) - ct(z.lohnFrei != null ? z.lohnFrei : z.lohnVma))); if (!t) return z; plus += t;
     const kosten = ct(z.kosten) + t, erloes = ct(z.erloes), gewinn = erloes - kosten;
     return { ...z, lohn: (ct(z.lohn) + t) / 100, arbeitgeber: t / 100, kosten: kosten / 100, gewinn: gewinn / 100, marge: erloes > 0 ? Math.round((gewinn / erloes) * 1000) / 10 : null,
       defizit: erloes > 0 && gewinn < 0, erloesFehlt: erloes === 0 && kosten > 0, ...(z._ct ? { _ct: { ...z._ct, lohn: (z._ct.lohn || 0) + t, kosten, gewinn } } : {}) };
   });
-  const s = res.summe, kosten = ct(s.kosten) + plus, erloes = ct(s.erloes), gewinn = ct(s.gewinn) - plus;
-  return { ...res, zeilen, arbeitgeberProzent: +prozent, summe: { ...s, lohn: (ct(s.lohn) + plus) / 100, arbeitgeber: plus / 100, kosten: kosten / 100, gewinn: gewinn / 100,
+  let extra = 0; const seaue = (res.summe.seaue || []).map((x) => { if (!x || !LOHN_OHNE_BAUSTELLE.has(x.art)) return x; const t = teil(ct(x.betrag)); extra += t; return { ...x, betrag: (ct(x.betrag) + t) / 100 }; });
+  const s = res.summe, je = plus; plus += extra; const kosten = ct(s.kosten) + plus, erloes = ct(s.erloes), gewinn = ct(s.gewinn) - plus;
+  return { ...res, zeilen, arbeitgeberProzent: +prozent, summe: { ...s, lohn: (ct(s.lohn) + plus) / 100, arbeitgeber: je / 100, ...(extra ? { seaue, seaueSumme: (ct(s.seaueSumme) + extra) / 100 } : {}), kosten: kosten / 100, gewinn: gewinn / 100,
     marge: erloes > 0 ? Math.round((gewinn / erloes) * 1000) / 10 : null, defizitaer: zeilen.filter((z) => z.defizit).length, erloesFehlt: zeilen.filter((z) => z.erloesFehlt).length,
-    ...(s.kostenJeBaustelle != null ? { kostenJeBaustelle: (ct(s.kostenJeBaustelle) + plus) / 100 } : {}) } };
+    ...(s.kostenJeBaustelle != null ? { kostenJeBaustelle: (ct(s.kostenJeBaustelle) + je) / 100 } : {}) } };
 }
 /** Un montant de paie sans Baustelle (Büro, Abwesenheiten, Mindestlohn), avec sa part. */
 export const seauMitArbeitgeber = (betrag, prozent) => (+prozent > 0 ? (ct(betrag) + Math.round((ct(betrag) * prozent) / 100)) / 100 : betrag);

@@ -57,7 +57,7 @@ async function lnVorbereiten({ dinge }, wer, H) {
     const e = await G.lesen({ satz: `Bereite die Leistungsnachweise der KW ${kw(montagVon(x.w))} für ${ort} vor`, welt: { data: { weeks: K.P.weeks, stammdaten: K.P.sd } }, kontext: { drole: wer.drole, person: { name: wer.name }, schreibRechte: wer.schreibRechte }, jetzt: new Date(`${montagVon(x.w)}T12:00:00Z`), lesen: G.quellen });
     if (e.halt) { je.set(k, e.halt); return e.halt; } const a = await G.tueren[e.schritt.porte]({ ...e.schritt.args, von: wer.name }); neu.push(...L(a.neu)); if (!a.ok) { je.set(k, a.refus.text); return a.refus.text; } n += L(a.neu).length; je.set(k, ""); return "";
   });
-  return fertig(r, `${viele(n, "Leistungsnachweis", "Leistungsnachweise")} aus dem Plan ausgefüllt, die Unterschrift fehlt noch`, neu.length ? { porte: "nwLnVorbereitenZurueck", args: { dinge: r.getan, neu } } : null);
+  return fertig(r, `${viele(n, "Leistungsnachweis", "Leistungsnachweise")} aus dem Plan ausgefüllt, die Unterschrift fehlt noch`, neu.length && darf(["dokument_archivieren"], wer) /* archivieren darf nicht jedes Profil : kein Knopf, der abweist (A4) */ ? { porte: "nwLnVorbereitenZurueck", args: { dinge: r.getan, neu } } : null);
 }
 async function lnVorbereitenZurueck({ dinge, neu }, wer, H) { const a = await (await H.lnVorbereiten()).tueren.lnVorbereitetWeg({ ergebnis: { neu }, von: wer.name }); return a.ok ? { getan: L(dinge), nicht: [], text: `Zurückgenommen, ${uhr()}`, zurueck: null } : nichts(dinge, a.refus.text); }
 
