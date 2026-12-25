@@ -10,7 +10,7 @@
 //  le départ d'une Schicht : sorte « vorwarnung », élément « abfahrt », heures). Les objectifs du ch. 11 lisent les
 //  Fristen « objektiv » (leitstand/ziele.js).
 // ============================================================
-import { vorabRpc, REGEL } from "../../../lib/refusVorab1218.js"; import { fristenWirkenAn } from "./schalter.js"; import { schalterAn } from "../../../data/backendFlag.js"; import { fristDesKunden } from "../../../lib/fristKunde1222.js";   // Z1-HF4 (13.12) : clé zwilling:fristen_portee_1213
+import { vorabRpc, REGEL } from "../../../lib/refusVorab1218.js"; import { fristenWirkenAn } from "./schalter.js"; import { schalterAn } from "../../../data/backendFlag.js"; import { fristDesKunden } from "../../../lib/fristKunde1222.js"; import { fristLeserSetzen } from "../../../lib/warnFristen1225.js";   // Z1-HF4 (13.12) : clé zwilling:fristen_portee_1213
 
 export const FRISTEN_HALTEN_MS = 10 * 60 * 1000;
 let FRISTEN = null;
@@ -77,6 +77,8 @@ export function fristWirkt(art, element, hier, { einheit = "werktage", projekt =
   const w = Number(f.wert);
   return Number.isFinite(w) && w > 0 ? w : hier;
 }
+
+fristLeserSetzen(fristWirkt);   // REGLER-100 n° 1 : TÜV, Führerschein et Nachweis, partout la même valeur
 
 // ============================================================
 //  VERNETZUNG V6.netz.3 (17.12.2026, LOT 31) — « frist.einheit » : une Frist réglée dans une autre unité que celle du
@@ -184,6 +186,8 @@ export const Q1_FRISTEN = Object.freeze([
   { art: "vorwarnung", element: "nachweis", einheit: "tage", hier: 30, wo: "Vorschau: Nachweise vor Ablauf melden (ohne Einstellung: Stammdaten, sonst 30 Tage)" },
   { art: "relance", element: "nachtrag", einheit: "tage", hier: 14, wo: "Projekte: Nachtrag ohne Entscheidung nachfassen (ohne Einstellung im Projekt)" },
   { art: "veraltet", element: "messung", einheit: "stunden", hier: 24, wo: "Zwilling: Messung gilt als veraltet" },
+  // REGLER-100 n° 1 (25.12.) : un délai qui n'était que dans le code (lecteur : lib/warnFristen1225.js)
+  { art: "relance", element: "ohne_antwort", einheit: "tage", hier: 7, wo: "Kommunikation: Nachrichten ohne Antwort" },
 ]);
 
 /** C2-NICHT-GELESEN P9 (22.12.2026) — l'échéance d'un Leistungsnachweis après la Schicht (Tafel der Lage, « Nachweis im Zeitraum »),

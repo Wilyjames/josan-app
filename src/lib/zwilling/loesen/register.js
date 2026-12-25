@@ -3,7 +3,7 @@
 //  Les fichiers u-<domaine>.js se trouvent tout seuls : une fenêtre ajoute son fichier et n'écrit rien ici.
 //  Jamais une fenêtre sans bouton : chaque cause a au moins « Aufgabe an … » (u-aufgabe.js), et ce bouton devient le principal quand le profil ne peut pas écrire lui-même.
 // ============================================================
-import { darfSchreiben, schreibRechteAktuell } from "../../roles.js";
+import { darfSchreiben, schreibRechteAktuell } from "../../roles.js"; import { darfPlanen } from "../planungNur1225.js"; import { tuerOffen } from "../../planungNurEl1225.js";
 import { aufgabeFuer, weitereFuer } from "./u-aufgabe.js"; import { dossierAn } from "./beweis-lauf.js";
 import { folgeNach } from "./gelernt.js";
 import { gemeintVon, jedeEinmal, seitenIds } from "./meldung.js";
@@ -20,7 +20,8 @@ export function alleLoesungen() {
 /** Pour les bancs. */
 export const loesungenSetzen = (l) => { ALLE = l; };
 
-export const darf = (l, wer) => { try { return (!l.darf || !!l.darf(wer)) && (l.recht === null || l.recht.some((r) => darfSchreiben(r, wer.drole, wer.schreibRechte || schreibRechteAktuell() || undefined))); } catch { return false; } };
+/** `wer.liest` : nur rechnen lassen, was ein Vorschlag wäre (ausfuehren.js#wissenLesen) ; ein Druck trägt das nie. */
+export const darf = (l, wer) => { try { return (wer.liest === true || tuerOffen(l.porte, wer.drole)) && (!l.darf || !!l.darf(wer)) && (l.recht === null || l.recht.some((r) => (r !== "plan" || wer.liest === true || darfPlanen(wer.drole)) && darfSchreiben(r, wer.drole, wer.schreibRechte || schreibRechteAktuell() || undefined))); } catch { return false; } };
 const HART = /-(?:ablehnen|verloren|nein|auszug|weg)$/u;   // JUMEAU-1, 25.12. : fällt der erste Weg weg, rückt nie ein Nein oder ein Verlust an die erste Stelle, eher die Aufgabe
 const passend = (l, dinge, wer) => (l.passt ? dinge.filter((d) => { try { return !!l.passt(d, wer, dinge); } catch { return false; } }) : dinge);
 

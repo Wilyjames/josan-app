@@ -6,16 +6,16 @@ import { handZurueck, kannZurueck } from "../../planspiel1215/host/plan1222/hand
 import { ART } from "../../planspiel1215/host/plan1222/hand/_vertrag.js";
 import { tagebuchNeu } from "../../planspiel1215/host/plan1222/hand/tagebuchNeu.js";
 import { antwort } from "./vertrag.js";
-import { darfPlanspiel, rechtJetzt, NUR_ANSEHEN } from "../rechte/planspielRechte.js";
+import { darfPlanen, darfPlanspiel, rechtJetzt, NUR_ANSEHEN, PLANT_NUR } from "../rechte/planspielRechte.js";
 
 /** Le résultat, pas après pas, comme l'app l'a relu : la page « Vom Ziel zum Plan » le montre avec le même « Rückgängig ». */
 export const schritteFuer = (erg, selbst = []) => (erg && Array.isArray(erg.schritte) ? [...erg.schritte.map((s) => ({ id: s.id, text: s.satz || s.titel || "", stand: s.stand, grund: ["erledigt", "zurueckgenommen"].includes(s.stand) ? "" : s.grund || "", zurueck: kannZurueck(s), ...(s.art === ART.planSenden ? { woche: ((s.aktion || {}).werte || {}).weekTag || "" } : null) })), ...selbst.map((s, i) => ({ id: `hand${i}`, text: s.text, stand: "von_hand", grund: s.grund, zurueck: false }))] : []);
 /** Les derniers résultats, pour un retour demandé depuis la page après la fermeture de la feuille. */
 const LETZTE = new Map();
 export const merkeErgebnis = (ruf, x) => { LETZTE.delete(ruf); LETZTE.set(ruf, x); if (LETZTE.size > 20) LETZTE.delete(LETZTE.keys().next().value); };
-export async function zurueckVonDerSeite(d, sag, { recht = rechtJetzt, darf = darfPlanspiel, letzte = LETZTE } = {}) {
+export async function zurueckVonDerSeite(d, sag, { recht = rechtJetzt, darf = darfPlanspiel, plant = darfPlanen, letzte = LETZTE } = {}) {
   const ruf = typeof d.ruf === "string" ? d.ruf : "", x = letzte.get(ruf), nein = (satz) => sag(antwort(ruf, "zurueckfehlt", satz));
-  if (!x) return nein("Das lässt sich von hier nicht mehr zurücknehmen."); if (!darf("simulieren")) return nein(NUR_ANSEHEN); if (x.laeuft) return undefined;
+  if (!x) return nein("Das lässt sich von hier nicht mehr zurücknehmen."); if (!darf("simulieren")) return nein(NUR_ANSEHEN); if (!plant() && x.erg.schritte.some((s) => s.art !== ART.aufgabe)) return nein(PLANT_NUR); if (x.laeuft) return undefined;
   x.laeuft = true;
   try {
     const n = await recht("simulieren"); if (n) return nein(n);

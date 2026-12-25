@@ -44,7 +44,7 @@
 .shell .content .lgn:not(#_):not(#_) .zn-zeile-text > strong { font-size: var(--jo-17); font-weight: var(--jo-fest); line-height: 1.35; }
 .shell .content .lgn:not(#_):not(#_) .zn-zeile-text > small { font-size: var(--jo-14); font-weight: var(--jo-ruhig); line-height: var(--jo-zeile); }
 .shell .content .lgn:not(#_):not(#_) .zn-zeile-text > small > b { font-weight: var(--jo-ruhig); }
-.shell .content .lgn:not(#_):not(#_):not(#_) .zn-zeile :is(.zn-knopf, .loes-haupt) { min-width: 9.5rem; justify-content: center; }
+.shell .content .lgn:not(#_):not(#_):not(#_) .zn-zeile :is(.zn-knopf, .loes-haupt):not(:where(.zn-blatt *)) { min-width: 9.5rem; justify-content: center; }
 .shell .content .lgn:not(#_):not(#_) .lgn-reihe b, .shell .content .lgn:not(#_):not(#_) .lgn-auftrag b { font-size: var(--jo-14); font-weight: var(--jo-fest); }
 .shell .content .lgn:not(#_):not(#_) :is(.lgn-reihen, .lgn-dims) > li + li { border-top: 1px solid var(--jo-linie); }
 .shell .content .lgn:not(#_):not(#_) .lgn-dims summary :is(b, span) { font-weight: var(--jo-fest); }
@@ -65,5 +65,5 @@
 @media (max-width: 40rem) {
   .shell .content .lgn:not(#_):not(#_) .lgn-block-kopf { height: auto; min-height: 3.5rem; padding: var(--jo-1) var(--jo-2); }
   .shell .content .lgn:not(#_):not(#_) .lgn-block-inhalt > .zn-liste { padding: 0 var(--jo-2); }
-  .shell .content .lgn:not(#_):not(#_):not(#_) .zn-zeile :is(.zn-knopf, .loes-haupt) { min-width: 7rem; }
+  .shell .content .lgn:not(#_):not(#_):not(#_) .zn-zeile :is(.zn-knopf, .loes-haupt):not(:where(.zn-blatt *)) { min-width: 7rem; }
 }

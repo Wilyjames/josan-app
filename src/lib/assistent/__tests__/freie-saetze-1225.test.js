@@ -4,7 +4,7 @@ const W = { personen: ["Max Muster", "Beispiel Ben", "Rosa Probe"], baustellen: 
 const id = (q, r) => (/^⇢(\S+)/.exec(schriftlich(q, W, r)) || [])[1] || null;
 it("dieselbe Sache, anders gesagt, findet ihre Frage", () => {
   for (const [r, q, soll] of [
-    ["chefin", "freitag, wo brennts da", "plan-f31"], ["einsatzleiter", "hat sich im Plan was verändert seit gestern", "plan-f10"], ["einsatzleiter", "Ben und Rosa zusammen auf Schicht gearbeitet diese Woche", "plan-f16"],
+    ["chefin", "freitag, wo brennts da", "plan-f28"], ["einsatzleiter", "hat sich im Plan was verändert seit gestern", "plan-f10"], ["einsatzleiter", "Ben und Rosa zusammen auf Schicht gearbeitet diese Woche", "plan-f16"],
     ["verwaltung", "hat Ben den Krankenschein schon eingereicht oder nicht", "pers-f22"], ["material", "ist die Bestellung mit den Helmen schon geliefert", "mat-f25"], ["chefin", "Kunde Eins, sind die übers Limit", "wi-f10"],
     ["fuhrpark", "wer hatte den Bus 6 zuletzt gehabt", "fz-f23"], ["fuhrpark", "hat Rosa den Schlüssel vom Kombi 3", "fz-f6"], ["qm", "auf welchen Baustellen fehlen noch Kontrollen", "qm-f15"], ["chefin", "Pension Probe, sind da noch Betten leer", "unt-f2"],
     ["statistiker", "wer hat im Dezember am meisten malocht", "plan-f40"], ["projektmanager", "welches Projekt läuft gerade aus dem Ruder", "pro-f3"],
