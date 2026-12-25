@@ -7,7 +7,7 @@ export const quellen = () => ({
       KW50_0_2_0: { von: "06:00", bis: "12:00", st: "offen", ts: "2026-12-09T15:00:00Z" },
     },
     anwesen: {},
-    klaerungen: [{ id: "k1", nummer: "K-2026-12-001", name: "Max Muster", monat: "2026-12", status: "offen", verworfen: false }, { id: "k2", nummer: "K-2026-11-001", name: "Beispiel Ben", monat: "2026-11", status: "offen", verworfen: false }],
+    klaerungen: [{ id: "k1", nummer: "K-2026-12-001", name: "Max Muster", monat: "2026-12", status: "Klärung erforderlich", verworfen: false }, { id: "k2", nummer: "K-2026-11-001", name: "Beispiel Ben", monat: "2026-11", status: "offen", verworfen: false }],
     abschluss: { "2026-11": { status: "geschlossen", geschlossenAm: "2026-12-05T10:00:00Z", erzwungen: false } }, konstatPflicht: false, lnNachBox: false,
   },
   lohnExporte: [

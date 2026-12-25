@@ -128,8 +128,8 @@ export function sehenKann(profile, eigenes = null, id = "") {
  *  « Alle geplanten Posten sind besetzt » et « 100 Prozent besetzt » à côté de Schichten vides. Une telle Schicht compte un poste.
  */
 export const offenePostenMit = (w) => [...(offenePostenPlan(w) || []), ...schichtenOhneFunktion(w).map((p) => ({ block: p.bi, baustelle: p.baustelle, iso: p.datum, tag: p.d, uhrzeit: p.uhrzeit, funktionen: [], offen: [{ code: "", anzahl: 1 }], ohneFunktion: true }))];
-/** « Der Zwilling löst » (lib/zwilling/loesen/vertrag.js, DING) : la chose du moteur derrière une ligne, jamais montrée. Sans identifiant : rien, la ligne n'a pas de geste du registre. */
-export const ding = (id, name = "", wer = null) => (id ? { ding: { id, ...(name ? { name } : {}), ...(wer && wer.id ? { leute: [txt(wer.id)] } : {}), ...(wer && wer.name ? { namen: [txt(wer.name)] } : {}) } } : {});
+/** « Der Zwilling löst » (lib/zwilling/loesen/vertrag.js, DING) : la chose du moteur derrière une ligne, jamais montrée. Sans identifiant : rien, la ligne n'a pas de geste du registre. `grund` : pourquoi la ligne est là, le registre n'offre alors que ce qui y répond. */
+export const ding = (id, name = "", wer = null, grund = "") => (id ? { ding: { id, ...(name ? { name } : {}), ...(wer && wer.id ? { leute: [txt(wer.id)] } : {}), ...(wer && wer.name ? { namen: [txt(wer.name)] } : {}), ...(grund ? { grund } : {}) } } : {});
 /** Un jour d'une case du Wochenplan : « schicht:<Montag>:<Kasten>-<Tag> » (ou « ln: »). */
 export const tagDing = (art, iso, bi) => { if (!/^\d{4}-\d\d-\d\d$/.test(iso || "") || !Number.isInteger(bi)) return ""; const d = (new Date(`${iso}T12:00:00Z`).getUTCDay() + 6) % 7; return `${art}:${plusTage(iso, -d)}:${bi}-${d}`; };
 /** « 2 × Sicherungsposten ohne Person » ou « niemand eingeteilt, Funktion fehlt ». */

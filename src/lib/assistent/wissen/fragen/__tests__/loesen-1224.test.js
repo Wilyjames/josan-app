@@ -9,6 +9,7 @@ import { ding, tagDing } from "../werkzeug.js";
 import { LESER } from "../leser/index.js";
 import { fragenStellen } from "../index.js";
 import { welt } from "./welt.js";
+import { mitMaterial } from "./welt-material.js";
 import { unterwegs } from "../../../../../modules/assistent/unterwegs.js";
 import { loesungenFuer, knoepfeFuer } from "../../../../zwilling/loesen/register.js";
 import { LOEST_SCHALTER, URSACHEN } from "../../../../zwilling/loesen/vertrag.js";
@@ -34,15 +35,20 @@ describe("Wily et le registre", () => {
   });
   it("un jour du Wochenplan : le lundi, la case, le jour", () => { expect(tagDing("schicht", "2026-12-27", 3)).toBe("schicht:2026-12-21:3-6"); expect(tagDing("ln", "2026-12-21", 0)).toBe("ln:2026-12-21:0-0"); expect(tagDing("ln", "", 0)).toBe(""); expect(tagDing("ln", "2026-12-21", undefined)).toBe(""); });
   it("les vrais lecteurs posent l'identifiant du moteur sur leurs lignes, à la forme que le registre lit", () => {
-    const FORM = { "plan-f4": /^mitarbeiter:.+/, "plan-f6": /^schicht:\d{4}-\d\d-\d\d:\d+-\d$/, "ln-f1": /^ln:\d{4}-\d\d-\d\d:\d+-\d$/, "fuel-f1": /^anfrage:.+/, "fuel-f2": /^anfrage:.+/, "wi-f4": /^kosten:.+/, "wi-f10": /^rechnung:.+/, "wi-f11": /^baustelle:.+/, "pers-f1": /^dokument:.+/, "pers-f6": /^(?:abwesenheit|antrag):.+/ };
-    const aus = {}; for (const id of Object.keys(FRAGE_URSACHE)) { const a = fragenStellen(`⇢${id}`, { drole: "chefin", person: { name: "Muster Chefin" } }, welt()), l = ((a && a.antwort && a.antwort.zeilen) || []); aus[id] = [l.length, l.filter((r) => r.ding && FORM[id].test(r.ding.id)).length, l.filter((r) => r.ding && !FORM[id].test(r.ding.id)).length]; }
+    const FORM = { "plan-f4": /^mitarbeiter:.+/, "plan-f6": /^schicht:\d{4}-\d\d-\d\d:\d+-\d$/, "ln-f1": /^ln:\d{4}-\d\d-\d\d:\d+-\d$/, "fuel-f1": /^anfrage:.+/, "fuel-f2": /^anfrage:.+/, "wi-f4": /^kosten:.+/, "wi-f10": /^rechnung:.+/, "wi-f11": /^baustelle:.+/, "pers-f1": /^dokument:.+/, "pers-f6": /^(?:abwesenheit|antrag):.+/,
+      "fz-f2": /^fahrzeug:.+/, "fz-f3": /^fahrzeug:.+/, "fz-f4": /^schein:.+/, "fz-f7": /^panne:.+/, "mat-f2": /^draussen:[^:]+:.+/, "mat-f3": /^bedarf:[^|]+\|.+/, "mat-f5": /^nichterhalten:.+/, "mat-f7": /^artikel:.+/, "lohn-f4": /^schicht:\d{4}-\d\d-\d\d:\d+-\d$/, "lohn-f12": /^klaerung:.+/ };
+    const aus = {}; for (const id of Object.keys(FRAGE_URSACHE)) { const a = fragenStellen(`⇢${id}`, { drole: "chefin", person: { name: "Muster Chefin" } }, mitMaterial(welt())), l = ((a && a.antwort && a.antwort.zeilen) || []); aus[id] = [l.length, l.filter((r) => r.ding && FORM[id].test(r.ding.id)).length, l.filter((r) => r.ding && !FORM[id].test(r.ding.id)).length]; }
     for (const [id, [n, gut, schlecht]] of Object.entries(aus)) expect([id, schlecht, n === 0 || gut > 0]).toEqual([id, 0, true]);
+  });
+  it("Fahrzeuge, Material, Tankgeld, Lohn : le bouton principal répond à ce que la ligne dit, « Ja » ne dit jamais à l'aveugle « Ist wieder fahrbereit »", () => {
+    KARTE["josan:loesung_knopf_1224"] = "an"; const aus = {}; for (const id of ["fz-f2", "fz-f3", "fz-f4", "fz-f7", "mat-f2", "mat-f3", "mat-f5", "mat-f7", "fuel-f1", "lohn-f4", "lohn-f12"]) { const a = fragenStellen(`⇢${id}`, { drole: "chefin", person: { name: "Muster Chefin" } }, mitMaterial(welt())).antwort, l = loesenFuer(id, a, { drole: "chefin" }); aus[id] = l && [knoepfeFuer(l.ursache, l.dinge, { drole: "chefin" }).knoepfe[0].knopf, !!l.haupt]; }
+    expect(aus).toEqual({ "fuel-f1": ["Tankgeld freigeben", true], "fz-f2": ["Jetzt erinnern", true], "fz-f3": ["2 TÜV-Termine machen lassen", true], "fz-f4": ["2 Personen nach dem Führerschein fragen", true], "fz-f7": ["Ist wieder fahrbereit", false], "mat-f2": ["Zurückfordern", true], "mat-f3": ["Fehlende Menge bestellen", true], "mat-f5": ["Jetzt ausgeben", true], "mat-f7": ["Nachbestellen", true], "lohn-f4": ["Ist-Zeiten für 6 Schichten anfordern", true], "lohn-f12": ["Einsatzleitung fragen", true] });
   });
   it("une liste coupée le dit : l'appui ne vaut que pour les lignes montrées", () => {
     const r = [z("mitarbeiter:m1", "Alba Testmann")]; expect(loesenFuer("plan-f4", { gemessen: true, zeilen: r }, EL).nurGezeigt).toBe(undefined); expect(loesenFuer("plan-f4", { gemessen: true, zeilen: [...r, { text: "… und 10 weitere" }] }, EL)).toMatchObject({ nurGezeigt: true, dinge: [{ id: "mitarbeiter:m1" }] });
   });
   it("« Ja » appuie sur le bouton principal du registre, « Nein » ne fait rien ; une valeur à donner : Wily le dit", () => {
     const f = { art: "antwort", nachfrage: true, vorschlaege: [{ text: "Ja, erinnern", frage: "Erinnere alle" }], loesen: { ursache: "zusage", dinge: [{ id: "mitarbeiter:m1" }], haupt: { id: "zusage-erinnern", knopf: "x", wirkung: "y" } } }, sag = (t, g = f) => unterwegs(t, { kontext: EL, welt: null, faden: [{ id: "a", f: g }] });
-    for (const t of ["Ja", "Mach das"]) expect([t, sag(t).loesen.f.loesen.haupt.id]).toEqual([t, "zusage-erinnern"]); expect(sag("Nein").f.saetze[0].text).toBe("Gut, ich mache nichts."); expect(sag("Ja", { ...f, loesen: { ...f.loesen, haupt: null } }).f.saetze[0].text).toMatch(/noch eine Angabe/); KARTE[LOEST_SCHALTER] = "aus"; expect(sag("Ja").satz).toBe("Erinnere alle");
+    for (const t of ["Ja", "Mach das"]) expect([t, sag(t).loesen.f.loesen.haupt.id]).toEqual([t, "zusage-erinnern"]); expect(sag("Nein").f.saetze[0].text).toBe("Gut, ich mache nichts."); expect(sag("Ja", { ...f, loesen: { ...f.loesen, haupt: null } }).f.saetze[0].text).toMatch(/noch eine Angabe/); expect(sag("Ja", { ...f, loesen: { ...f.loesen, haupt: null, tippen: true } }).f.saetze[0].text).toMatch(/bestätigst du bitte selbst/); KARTE[LOEST_SCHALTER] = "aus"; expect(sag("Ja").satz).toBe("Erinnere alle");
   });
 });
