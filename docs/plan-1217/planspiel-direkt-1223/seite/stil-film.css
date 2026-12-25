@@ -4,6 +4,10 @@
 .ff2{position:absolute;left:-50px;top:-64px;width:100px;height:90px;transform-origin:50px 64px;transform:scale(var(--fs,1)) scaleX(var(--bl,1))}
 .ff2 svg{display:block;overflow:visible}
 .ff-fahrzeug .ff2{transform:scale(calc(var(--fs,1)*.8)) scaleX(var(--bl,1))}
+/* Blätter, Nachrichten, Aufgaben, Betten, Material: kleine Zeichen */
+.ff2.ffk{left:-10px;top:-20px;width:20px;height:20px;transform-origin:10px 20px;transform:scale(calc(var(--fs,1)*1.5))}
+/* Wer unterwegs ist, leuchtet kurz größer: Eine Nachricht braucht nur eine Minute */
+.ffk[data-z=unterwegs] svg{filter:drop-shadow(0 0 4px #fff)}
 /* Wer arbeitet, bewegt sich am Platz ; nur Verschiebung, das macht der Browser ohne die Seite */
 .ff-person .ff2[data-z=arbeitet] svg{animation:ffwerk 1.6s ease-in-out infinite alternate}
 .ff-person:nth-child(3n) .ff2[data-z=arbeitet] svg{animation-duration:1.9s;animation-delay:-.7s}.ff-person:nth-child(3n+1) .ff2[data-z=arbeitet] svg{animation-duration:2.3s;animation-delay:-1.2s}
