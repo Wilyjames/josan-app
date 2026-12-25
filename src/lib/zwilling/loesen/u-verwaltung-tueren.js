@@ -3,7 +3,7 @@
 //  und die Entscheidung über Anträge, dieselbe wie im Schirm und bei Wily (abwesenheitTueren, antragTueren). Eine Tür handelt auf GENAU die gezeigten Dinge und liest vorher frisch.
 //  Gesundheit : ein Gesundheits-Nachweis wird nie beim Namen genannt, und nur bearbeitet, wer ihn im Schirm liest.
 // ============================================================
-import { darfSchreiben, schreibRechteAktuell } from "../../roles.js"; import { berlinTag, berlinTagPlus, anzeigeTag, dayDate, isoDay } from "../../dates.js"; import { VERW_TUER, verwDing } from "./u-verwaltung.js"; import { nichts, uhr, viele } from "./vertrag.js";
+import { darfSchreiben, schreibRechteAktuell } from "../../roles.js"; import { berlinTag, berlinTagPlus, anzeigeTag, dayDate, isoDay } from "../../dates.js"; import { VERW_TUER, verwDing, verwWissenSetzen } from "./u-verwaltung.js"; import { nichts, uhr, viele } from "./vertrag.js";
 
 const L = (l) => (Array.isArray(l) ? l.filter(Boolean) : []), txt = (v) => String(v == null ? "" : v).trim(), kurz = (v) => txt(v).toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 const wort = (e) => txt((e && e.message) || e) || "Unbekannter Fehler", RUECK = "Im Zwilling zurückgenommen", UNGELESEN = "Gerade nicht gelesen. Es wurde nichts geändert.", KEIN_RECHT = "Dein Profil darf das nicht schreiben. Gib es als Aufgabe weiter.";
@@ -98,13 +98,14 @@ async function pruefen({ dinge }, wer, H, status = "geprueft", vorher = null) {
 
 // ---------- Anträge ----------
 const tage = (a) => { const v = txt(a.von).slice(0, 10), b = txt(a.bis).slice(0, 10) || v; return v ? (b === v ? anzeigeTag(v) : `${anzeigeTag(v)} bis ${anzeigeTag(b)}`) : ""; };
+const ANDERE = "Diese Art entscheidet eine andere Abteilung. Gib es als Aufgabe weiter.";
 const ARTWORT = { urlaub: "Urlaub", krank: "Krankmeldung", gespraech: "Gespräch", sonstige: "Sonstiges", tausch: "Schichttausch", vorschuss: "Vorschuss" };
 /** Ding → { a, eigen } oder { grund } ; frisch gelesen, mit dem Recht je Art. */
 async function antraegeVon(dinge, wer, H, { alle = false } = {}) {
   const arten = new Set(dinge.map((d) => (verwDing(d) || {}).art)), [A, B, Q, K] = await Promise.all([alle || arten.has("abwesenheit") ? H.abwesenheiten().catch(() => null) : [], alle || arten.has("antrag") ? H.sonstige().catch(() => null) : [], import("../../../modules/antraege/logic.js"), import("../../../modules/abwesenheit/ohneSchirm1224.js")]);
   const eigen = (t) => t === "tausch" || t === "vorschuss", darfArt = (t) => (eigen(t) ? Q.antragEntscheidetWirklich(wer.drole, t) : K.darfAbwesenheitEntscheiden(wer.drole, t));
   return { A, B, Q, darfArt, finde: (id) => { const x = verwDing(id), l = x && x.art === "abwesenheit" ? A : x && x.art === "antrag" ? B : null; if (!x || !x.antrag) return { grund: "Bitte den Antrag wählen." }; if (!Array.isArray(l)) return { grund: UNGELESEN }; const a = l.find((y) => y && txt(y.id) === x.antrag && !y.deletedAt); if (!a) return { grund: "Diesen Antrag gibt es nicht mehr." };
-    if (!darfArt(a.typ)) return { grund: "Diese Art entscheidet eine andere Abteilung. Gib es als Aufgabe weiter." }; return { a, eigen: eigen(a.typ) }; } };
+    if (!darfArt(a.typ)) return { grund: ANDERE }; return { a, eigen: eigen(a.typ) }; } };
 }
 /** Was gegen ein Ja spricht, das die Person zuerst ansehen muss ; "" : nichts. */
 async function einwand(x, status) {
@@ -112,6 +113,8 @@ async function einwand(x, status) {
   const [{ tauschKollegeFehler }, { vorschussSelbstGesperrt, EIGENER_VORSCHUSS_TEXT }, { tauschGenehmigenSperre }] = await Promise.all([import("../../../modules/antraege/timeline.js"), import("../../../modules/antraege/vorschussNichtSelbst.js"), import("../../../modules/antraege/tauschPruefungLesen1213.js")]);
   if (a.typ === "vorschuss") return vorschussSelbstGesperrt(a) ? EIGENER_VORSCHUSS_TEXT : ""; const k = tauschKollegeFehler(a, "genehmigt"); return k || (await tauschGenehmigenSperre(a, { bestaetigt: a.einweisungBestaetigt || null })) || "";
 }
+/** « 1 geplante Schicht(en) », « 2 Urlaubstag(e) » : in der Stadt steht Einzahl oder Mehrzahl. */
+const klarZahl = (s) => s.replace(/\b(\d+) (geplante )?(\p{L}+)\((en|e)\)/gu, (_, z, g, w, e) => `${z} ${g || ""}${w}${z === "1" ? "" : e}`);
 const WORT = { genehmigt: ["Antrag genehmigt", "Anträge genehmigt"], abgelehnt: ["Antrag abgelehnt", "Anträge abgelehnt"], rueckfrage: ["Frage gesendet", "Fragen gesendet"] };
 async function entscheiden({ dinge, wahl = null, eingabe = "" }, wer, H, status) {
   if (!["abwesenheit", "antraege"].some((b) => darf(b, wer))) return nichts(dinge, KEIN_RECHT); const grund = txt(eingabe); if (status !== "genehmigt" && !grund) return nichts(dinge, status === "abgelehnt" ? "Bitte den Grund schreiben. Er geht an die Person." : "Bitte die Frage schreiben."); if (wahl != null && !txt(wahl)) return nichts(dinge, "Bitte den Antrag wählen.");
@@ -121,7 +124,7 @@ async function entscheiden({ dinge, wahl = null, eingabe = "" }, wer, H, status)
     try {
       const nein = await einwand(x, status); if (nein) { nicht.push([id, nein]); continue; } const v = txt(a.von).slice(0, 10) || berlinTag(wer.jetzt);
       const ruf = x.eigen ? { porte: "sonstigenAntragEntscheiden", zurueck: "sonstigenAntragZurueck", args: { id: a.id, status, grund, erwartet: a.status, profil: wer.drole, name } } : { porte: "abwesenheitEntscheiden", zurueck: "abwesenheitEntscheidenZurueck", args: { status, grund, profil: wer.drole, faelle: [{ id: a.id, erwartet: a.status, name, ab: v, bis: txt(a.bis).slice(0, 10) || v }] } };
-      const r = await T[ruf.porte](ruf.args); if (!r || !r.ok) { nicht.push([id, txt(r && r.text) || "Nicht geändert."]); continue; } getan.push(id); namen.push(name); if (status === "genehmigt" && !x.eigen && r.hinweis) worte.push(txt(r.hinweis)); rueck.push({ ding: id, porte: ruf.zurueck, args: { ...ruf.args, ergebnis: r } });
+      const r = await T[ruf.porte](ruf.args); if (!r || !r.ok) { nicht.push([id, txt(r && r.text) || "Nicht geändert."]); continue; } getan.push(id); namen.push(name); if (status === "genehmigt" && !x.eigen && r.hinweis) worte.push(klarZahl(txt(r.hinweis))); rueck.push({ ding: id, porte: ruf.zurueck, args: { ...ruf.args, ergebnis: r } });
     } catch (e) { nicht.push([id, wort(e)]); }
   }
   return fertig(getan, nicht, `${viele(getan.length, ...WORT[status])}, ${uhr(wer.jetzt)}${worte.length ? `. ${worte.slice(0, 2).join(" · ")}` : ""}`, { namen, zurueck: rueck.length ? { porte: "vwAntragZurueck", args: { rueck } } : null });
@@ -144,10 +147,18 @@ async function ersatzAufgabe({ dinge }, wer, H) {
   return fertig(getan, nicht, `Ersatz für ${viele(zeilen.length, "Schicht", "Schichten")} ${selbst ? "in deinen Aufgaben" : "bei der Einsatzleitung"}, ${uhr(wer.jetzt)}`, { namen: [...new Set(namen)], zurueck: t && t.id ? { porte: "aufgabeZurueck", args: { id: t.id, dinge: getan } } : null });
 }
 
+/** Liest nur, bevor gedrückt wird : Namen für den Knopf, und welche Schritte sicher nein sagen (u-verwaltung.js#verwWissenSetzen). Ungelesen : alles bleibt, wie es ist. */
+async function wissen({ dinge }, wer, H) {
+  const alle = L(dinge).map((d) => (typeof d === "object" && d ? txt(d.id) : txt(d))), an = alle.filter((i) => /^(?:abwesenheit|antrag)$/u.test((verwDing(i) || {}).art)), nw = alle.filter((i) => !an.includes(i) && (verwDing(i) || /^vorwarnung:/u.test(i))), je = {};
+  if (an.length) { const S = await antraegeVon(an, wer, H); for (const i of an) { const x = S.finde(i); if (x.grund === UNGELESEN) continue; je[i] = { zu: x.grund === ANDERE ? ["genehmigen", "ablehnen", "fragen"] : x.a && x.a.status === "rueckfrage" ? ["fragen"] : [] }; } }
+  if (nw.length && darf("verwaltung", wer)) { const S = await stueckeVon(nw, wer, H); if (S) for (const i of nw) { const x = S.aus.get(i); if (!x || x.grund) continue; const m = x.d ? await H.medizin(S.typen.get(x.d.typId), wer.drole) : { darf: true }; je[i] = { namen: [...new Set(x.l.map((s) => txt(s.ma.name)))], zu: x.d ? [...(txt(x.d.pruefung && x.d.pruefung.status) === "geprueft" || !m.darf ? ["pruefen"] : []), ...(m.darf ? [] : ["datum"])] : [] }; } }
+  verwWissenSetzen(je); return { gelesen: Object.keys(je).length };
+}
+
 export const verwLoesenTueren = (H = VERW_HAUS) => ({
   [VERW_TUER.ANFORDERN]: (a, w) => anfordern(a, w, H), vwAnforderungZurueck: (a, w) => anfordernZurueck(a, w, H), [VERW_TUER.STUECKE]: (a, w) => stuecke(a, w, H), [VERW_TUER.DATUM]: (a, w) => datum(a, w, H), vwDatumZurueck: (a, w) => datumZurueck(a, w, H),
-  [VERW_TUER.GEPRUEFT]: (a, w) => pruefen(a, w, H), vwGeprueftZurueck: ({ dinge, vorher }, w) => pruefen({ dinge }, w, H, "", vorher),
+  [VERW_TUER.GEPRUEFT]: (a, w) => pruefen(a, w, H), vwGeprueftKann: async ({ dinge }, w) => { const S = await stueckeVon(dinge, w, H); return S && dinge.filter((id) => { const x = S.aus.get(id); return !x.grund && txt(x.d && x.d.pruefung && x.d.pruefung.status) !== "geprueft"; }); }, vwGeprueftZurueck: ({ dinge, vorher }, w) => pruefen({ dinge }, w, H, "", vorher),
   [VERW_TUER.GENEHMIGEN]: (a, w) => entscheiden(a, w, H, "genehmigt"), [VERW_TUER.ABLEHNEN]: (a, w) => entscheiden(a, w, H, "abgelehnt"), [VERW_TUER.FRAGEN]: (a, w) => entscheiden(a, w, H, "rueckfrage"), vwAntragZurueck: (a, w) => antragZurueck(a, w, H),
-  [VERW_TUER.ANTRAEGE]: (a, w) => offene(a, w, H), [VERW_TUER.ERSATZ]: (a, w) => ersatzAufgabe(a, w, H),
+  [VERW_TUER.ANTRAEGE]: (a, w) => offene(a, w, H), [VERW_TUER.ERSATZ]: (a, w) => ersatzAufgabe(a, w, H), [VERW_TUER.WISSEN]: (a, w) => wissen(a, w, H),
 });
 export const TUEREN = verwLoesenTueren();

@@ -37,7 +37,7 @@ export const LOESUNGEN = Object.freeze([
   { ...PLAN, id: "plan-senden", haupt: true, einzeln: true, porte: PLAN_LOESEN.SENDEN, args,
     knopf: (n, dinge) => n1(n, "Plan senden", (z) => (leute(dinge) ? `Plan an ${viele(leute(dinge), "Person", "Personen")} senden` : `Plan für ${z} Schichten senden`)), wirkung: () => "Die eingeteilten Personen bekommen ihren Wochenplan als Mitteilung in die App. Wer ihn schon so hat, bekommt nichts." },
   // --- Uhrzeit fehlt
-  { ...ZEIT, id: "uhrzeit-letzte", haupt: true, einzeln: true, porte: PLAN_LOESEN.ZEIT, args,
+  { ...ZEIT, id: "uhrzeit-letzte", haupt: true, einzeln: true, kann: "planUhrzeitKann", porte: PLAN_LOESEN.ZEIT, args,
     knopf: (n) => n1(n, "Uhrzeit wie bei der letzten Schicht", (z) => `${z} Uhrzeiten wie bei der letzten Schicht`), wirkung: () => "Trägt Beginn und Ende so ein, wie sie zuletzt an dieser Baustelle waren. Ohne eine frühere Schicht bleibt die Uhrzeit offen." },
   { ...ZEIT, id: "uhrzeit-eintragen", haupt: false, einzeln: true, porte: PLAN_LOESEN.ZEIT, args, eingabe: [{ id: "beginn", art: "uhrzeit", wort: "Beginn" }, { id: "ende", art: "uhrzeit", wort: "Ende" }],
     knopf: (n) => n1(n, "Beginn und Ende eintragen", (z) => `Eine Uhrzeit für alle ${z}`), wirkung: () => "Trägt diese Uhrzeit im Wochenplan ein. Wer schon zugesagt hat, bekommt Bescheid." },
