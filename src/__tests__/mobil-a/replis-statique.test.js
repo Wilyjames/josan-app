@@ -31,13 +31,17 @@ function dateien(dir, out = []) {
 }
 
 describe("MOBIL-A · ① le repli des feuilles est posé au démarrage", () => {
-  it("src/lib/altSafariStil.js existe et main.jsx l'importe juste après kompat.js", () => {
+  it("src/lib/altSafariStil.js existe et main.jsx l'importe juste après kompat.js et la garde de la place", () => {
     expect(fs.existsSync(MODUL), "src/lib/altSafariStil.js").toBe(true);
     const imports = [...lies("src/main.jsx").matchAll(/^\s*import\s+[^;]*?["']([^"']+)["']|import\s+["']([^"']+)["']/gm)].map((m) => m[1] || m[2]);
     expect(imports[0]).toBe("./lib/kompat.js");
-    expect(imports[1]).toBe("./lib/altSafariStil.js");
+    // 25.12 : la garde de la place sur l'appareil vient entre les deux, avant tout module qui range quelque chose. Elle ne pose aucune feuille, son fichier non plus.
+    expect(imports[1]).toBe("./lib/platzStart1225.js");
+    expect([...lies("src/lib/platzStart1225.js").matchAll(/^\s*import\s+[^;]*?["']([^"']+)["']/gm)].map((m) => m[1])).toEqual(["./platzAufGeraet1225.js"]);
+    for (const f of ["src/lib/platzStart1225.js", "src/lib/platzAufGeraet1225.js"]) expect(lies(f), f).not.toMatch(/createElement|insertRule|styleSheets/);
+    expect(imports[2]).toBe("./lib/altSafariStil.js");
     // 23.12 : appRuht.js vient juste après, il doit être là avant react-dom. Il ne prend que « scheduler » et ne pose aucune feuille.
-    expect(imports[2]).toBe("./lib/appRuht.js");
+    expect(imports[3]).toBe("./lib/appRuht.js");
     expect([...lies("src/lib/appRuht.js").matchAll(/^\s*import\s+[^;]*?["']([^"']+)["']/gm)].map((m) => m[1])).toEqual(["scheduler"]);
     expect(lies("src/lib/appRuht.js")).not.toMatch(/createElement|insertRule|styleSheets/);
   });
