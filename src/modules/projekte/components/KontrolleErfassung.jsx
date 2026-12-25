@@ -15,7 +15,8 @@
 //  CHARTE 4B : nur bestehende Klassen (`kvb-`, `chip-pick`, `inp`, Knöpfe),
 //  jedes Wort durch `tt()`.
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react"; import { lnAuditFixAn } from "../../ln/auditFix1208.js";   // M3 AUDIT C22
+import "./kontrolle-erfassung.css";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { tt } from "../../../i18n.js"; import { entwurfAbmelden } from "../../../lib/entwurfWache.js"; import { entwurfStart, istGeaendert, entwurfSichern, nachGespeichert, nachNeuemStand, entwurfVerwerfen, fotoAnMangel } from "../kontrolleEntwurf.js"; // AUDIT 14-H2 : en fin de ligne, la l.35 (getFile) est citée par LAUF-4/liens
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx";
@@ -28,7 +29,7 @@ import {
 const LEERE_KRAFT = () => Object.fromEntries(KRAEFTE_SPALTEN.map((s) => [s.feld, ""]));
 const naechsteId = (maengel) => `M${maengel.reduce((m, x) => Math.max(m, Number(String(x.id || "").replace(/\D/g, "")) || 0), 0) + 1}`;
 
-function FotoVorschau({ id }) {
+export function FotoVorschau({ id }) {
   const [url, setUrl] = useState(null); const [kaputt, setKaputt] = useState(false);   // M3 AUDIT C22 (clé ln:audit_fix_1208) : AN, une photo illisible (introuvable, réseau) le DIT au lieu d'un libellé muet
   useEffect(() => {
     let lebt = true;
@@ -37,7 +38,7 @@ function FotoVorschau({ id }) {
   }, [id]);
   return url
     ? <img src={url} alt={tt("Foto zum Mangel")} width={72} height={72} />
-    : <span className="kvb-e-grund">{tt("Foto")} {id}{kaputt && lnAuditFixAn() ? ` — ${tt("nicht ladbar")}` : ""}</span>;
+    : <span className="kvb-e-grund">{tt(kaputt ? "Foto ist nicht ladbar" : "Foto wird geladen …")}</span>;
 }
 
 export default function KontrolleErfassung({ dokument, darfSchreiben = false, onSpeichern, onFoto, toast, gleichApp = false }) {
@@ -115,7 +116,7 @@ export default function KontrolleErfassung({ dokument, darfSchreiben = false, on
 
   const app = e.modus === ERFASSUNG.APP;
   return (
-    <section className="kvb-block" data-testid="kvb-erfassung" data-anker="kontrolle.erfassung">
+    <section className="kvb-block kvb-erf" data-testid="kvb-erfassung" data-anker="kontrolle.erfassung">
       <h4>{tt("Kontrollbogen ausfüllen")}</h4>
       <div className="kvb-wahl" role="group" aria-label={tt("Art der Erfassung")}>
         {[[ERFASSUNG.PAPIER, "Auf Papier ausfüllen"], [ERFASSUNG.APP, "In der App ausfüllen"]].map(([m, label]) => (

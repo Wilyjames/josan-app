@@ -15,12 +15,12 @@ import { wocheRechnen } from './woche.js'
 
 const WERKZEUGE = { fahrzeugNutzungssperre, fuehrerscheinStatus, sitzplaetze, artikelStand, materialVerlauf, suchLinks, suchFiche }
 self.onmessage = (e) => {
-  const { nr, EIN, karte, werkzeuge, tag, plan, woche } = e.data || {}
+  const { nr, EIN, karte, werkzeuge, tag, plan, woche, anzahl } = e.data || {}
   try {
     schalterLeserSetzen(() => karte || {})
     v2WerkzeugeSetzen(Object.fromEntries(Object.entries(WERKZEUGE).filter(([n]) => (werkzeuge || []).includes(n))))
     const t0 = Date.now(), merk = merkNeu()
-    const wert = plan ? planPruefenMitErgebnis(EIN, plan, { merk }) : woche ? wocheRechnen(EIN, { merk }) : probeRechnen(EIN, { tag, merk })
+    const wert = plan ? planPruefenMitErgebnis(EIN, plan, { merk, anzahl }) : woche ? wocheRechnen(EIN, { merk }) : probeRechnen(EIN, { tag, merk })
     self.postMessage({ nr, wert, ms: Date.now() - t0 })
   } catch (f) { self.postMessage({ nr, fehler: String((f && f.message) || f).slice(0, 200) }) }
 }
