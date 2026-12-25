@@ -15,7 +15,7 @@ const monat = (mk) => ({ art: "monat", anker: `${mk}-15`, key: `monat:${mk}` }),
 /** → { was: « gewinn », « kosten » oder « umsatz », je: nach Baustellen gefragt, neu, alt } ; `alt` nur, wenn verglichen wird. */
 export function geldZeit(f) {
   const t = text(f), z = f.zeit, warum = WARUM.test(t), vergleich = (WENIGER.test(t) || MEHR.test(t)) && GEGEN.test(t) || /\bvergleich/.test(t);
-  const was = /\b(gewinn\w*|marge|ergebnis|verlust\w*|verlier\w*|miese\w*|minus|plus|benefice|profit|bleibt|kar|zysk\w*|castig\w*)\b/.test(t) || (/\bverdien/.test(t) && warum) ? "gewinn" : /\b(umsatz\w*|erlos\w*|verdien\w*|eingenommen|einnahmen|chiffre|revenue|turnover|ciro|obrot\w*|cifra)\b|\bgeld\b.*\brein/.test(t) ? "umsatz" : /kost|ausgab|ausgegeben|teurer|cout|cost|maliyet|mal ol|koszt/.test(t) ? "kosten" : "gewinn";
+  const was = /\b(gewinn\w*|marge|ergebnis|verlust\w*|verlier\w*|miese\w*|minus|plus|benefice|profit|bleibt|kar|zysk\w*|castig\w*)\b/.test(t) || (/\bverdien/.test(t) && warum) ? "gewinn" : /\b(umsatz\w*|erlos\w*|verdien\w*|eingenommen|einnahmen|umgesetzt|reingeholt|eingebracht|chiffre|revenue|turnover|ciro|obrot\w*|cifra)\b|\bgeld\b.*\brein|\bk(?:am|amen|ommt)\b.*\brein\b/.test(t) ? "umsatz" : /kost|ausgab|ausgegeben|teurer|cout|cost|maliyet|mal ol|koszt/.test(t) ? "kosten" : "gewinn";
   const verlust = /\b(verlust\w*|miese\w*)\b/.test(t) && !/\bgewinn/.test(t);
   const je = /\b(welche[rsnm]? baustellen?|wo|quels? chantiers?|which sites?|hangi santiye|ktora budowa|care santier)\b/.test(t) && !warum;
   const wochen = z.genannt === "woche" || (!z.genannt && WOCHE.test(t) && !z.monate.length), eins = wochen ? woche : monat, zurueck = wochen ? (x) => berlinTagPlus(x, -7) : davor;
