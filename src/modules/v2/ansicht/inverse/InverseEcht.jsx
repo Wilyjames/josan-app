@@ -8,8 +8,8 @@
 //  · Plan non chargé : « nicht gelesen » ; la Strategie GF retombe alors sur l'Übung existante (StrategieGF).
 //  Aucune liste déroulante, aucun nom, aucune ville, aucun montant de paie.
 // ============================================================
-import { useContext, useMemo, useState } from "react"; import { dreiPlaeneAn } from "../../../zielPlan1224/dreiPlaene.js"; import { ZielOben } from "./zielOben1225.js";
-import { tt } from "../../../../i18n.js"; import { NeueBaustelleTermin } from "./NeueBaustelleTermin1224.jsx"; import { ZielPlanHost } from "../../../zielPlan1224/ZielPlanHost.jsx";
+import { useMemo, useState } from "react"; import { dreiPlaeneAn } from "../../../zielPlan1224/dreiPlaene.js";
+import { tt } from "../../../../i18n.js"; import { NeueBaustelleTermin } from "./NeueBaustelleTermin1224.jsx"; import { ZielSuchen } from "../../../zielPlan1224/ZielSuchen1225.jsx";
 import { V2Stil, NeuMarke } from "../Teile.jsx"; import { ohneKopieAn } from "../ohnekopie/schalter.js"; import { NichtGelesen } from "../ohnekopie/NichtGelesen.jsx";   /* C2-SANS-KOPIE (I159) : fix:v2_sans_kopie_1219 + echte_daten AN → l'Übung GF devient « nicht gelesen » ; AUS : à l'octet */
 import { useAppStand } from "../../anschluss/QuellenBand.jsx"; import { echtOptionen } from "./reelWelt.js";
 import { v2InverseReelAn, betragRolle, v2InverseSichtAn } from "./reelSchalter.js"; import { aktuellerLeser } from "../../anschluss/sicht.js";   /* I150k : fix:v2_inverse_sicht_1219 (AUS : à l'octet) */
@@ -19,8 +19,6 @@ import { zielEcht, strategieReal, ECHT_OPTIONEN, GRUNDLAGE, datumText } from "./
 const heuteBerlin = () => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
 const ZUSTAND = { bereit: "bereit", zu_bestaetigen: "zu bestätigen", nicht_moeglich: "nicht möglich" };
 const HORIZONTE = [30, 90];
-/** zwilling:ziel_drei_plaene_1224 : la page des trois plans tient la place des variantes. L'onglet calme (VergleichRuhe1224.jsx) la montre déjà en haut : ici, pas une seconde fois. */
-function ZielSuchen() { return useContext(ZielOben) ? null : <ZielPlanHost offene />; }
 
 function Strategie({ stand, heute, rolle, funktion }) {
   const [horizont, setHorizont] = useState(HORIZONTE[0]);

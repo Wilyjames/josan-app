@@ -51,11 +51,9 @@ const KOMPLEMENTE = Object.freeze({
     [' import { NeueBaustelleTermin } from "./NeueBaustelleTermin1224.jsx";', ""],
     ["<NeueBaustelleTermin stand={stand} heute={heute} />", ""],
     // ZWILLING-SMART-4 24.12 (zwilling:ziel_drei_plaene_1224, AUS : la carte rend null) : « Ein Ziel, drei Pläne » sous « Ziel suchen », sur deux lignes existantes
-    [' import { ZielPlanHost } from "../../../zielPlan1224/ZielPlanHost.jsx";', ""],
+    [' import { ZielSuchen } from "../../../zielPlan1224/ZielSuchen1225.jsx";', ""],
     // ZWILLING-SMART-4 25.12 (même clé, AUS : les variantes d'hier, à l'octet) : allumée, la page des trois plans tient leur place ; chaque changement nommé
-    ["import { useContext, useMemo, useState } from \"react\"; import { dreiPlaeneAn } from \"../../../zielPlan1224/dreiPlaene.js\"; import { ZielOben } from \"./zielOben1225.js\";", "import { useMemo, useState } from \"react\";"],
-    ["/** zwilling:ziel_drei_plaene_1224 : la page des trois plans tient la place des variantes. L'onglet calme (VergleichRuhe1224.jsx) la montre déjà en haut : ici, pas une seconde fois. */\n", ""],
-    ["function ZielSuchen() { return useContext(ZielOben) ? null : <ZielPlanHost offene />; }\n", ""],
+    ["import { useMemo, useState } from \"react\"; import { dreiPlaeneAn } from \"../../../zielPlan1224/dreiPlaene.js\";", "import { useMemo, useState } from \"react\";"],
     ["const n = z.nacht, plaeneDa = dreiPlaeneAn();   // allumée : on prend un plan, au lieu de lire trois variantes ; la « Störung » ne servait qu'à elles", "const n = z.nacht;"],
     ["{n.stoerung && !plaeneDa ? (", "{n.stoerung ? ("],
     ["{n.stoerung && !plaeneDa ? <p", "{n.stoerung ? <p"],
