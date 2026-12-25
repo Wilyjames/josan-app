@@ -58,6 +58,7 @@ export function spanneLesen(satz, heute, vorbei = false) {
     const B = b && punkt(b, heute, vorbei, { montag }), A = B && punkt(a, heute, vorbei, { montag, ...(B.art === "tag" ? { monat: B.monat, jahr: B.jahr } : {}) });
     if (A && B && !(und && VERGLEICH.test(n) && (A.art !== "tag" || B.art !== "tag"))) {
       let { von } = A, { bis } = B;
+      if (A.wt != null && B.wt != null && !montag && !vorbei && B.von === heute && A.wt < B.wt) von = berlinTagPlus(heute, A.wt - B.wt); else   // S5 25.12 : « von Montag bis Mittwoch », gesagt an einem Mittwoch : diese Tage, nicht die der nächsten Woche
       if (A.wt != null && B.wt != null && von > B.von) { if (montag) return null; if (vorbei) von = berlinTagPlus(von, -7); else bis = berlinTagPlus(bis, 7); }
       else if (A.wt != null && von > bis) von = berlinTagPlus(von, -7); else if (B.wt != null && von > bis) bis = berlinTagPlus(bis, 7); else if (von > bis && A.name) { bis = `${+bis.slice(0, 4) + 1}${bis.slice(4)}`; B.name = `${B.name.slice(0, -4)}${bis.slice(0, 4)}`; } else if (von > bis && !(A.jahr || B.jahr)) { if (vorbei) von = `${+von.slice(0, 4) - 1}${von.slice(4)}`; else bis = `${+bis.slice(0, 4) + 1}${bis.slice(4)}`; }
       if (von > bis) return null;
