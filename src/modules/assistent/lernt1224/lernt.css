@@ -1,0 +1,12 @@
+/* Wily lernt (A5, 24.12.2026) : la liste de l'Administration et la question sous la réponse. Les couleurs et les espaces de la maison. */
+.wlt .wlt-liste { list-style: none; margin: var(--sp-2) 0 0; padding: 0; border-top: var(--bd); }
+.wlt .wlt-zeile { display: flex; flex-direction: column; gap: var(--sp-2); padding: var(--sp-3) 0; border-bottom: var(--bd); min-width: 0; overflow-wrap: anywhere; }
+.wlt .wlt-kopf { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-1) var(--sp-3); }
+.wlt .wlt-vor, .wlt .wlt-meldung { margin: 0; color: var(--tx-body); }
+.wlt .wlt-akt, .wlt .wlt-form { display: flex; flex-wrap: wrap; align-items: end; gap: var(--sp-2); }
+.wlt .wlt-feld { display: flex; flex-direction: column; gap: var(--sp-1); flex: 1 1 18rem; min-width: 0; font-size: var(--fs-sm); color: var(--tx-muted); }
+.wlt .wlt-feld .inp { width: 100%; }
+.wlt .wlt-akt button, .wlt .wlt-form button { flex: 0 0 auto; width: auto; min-height: 44px; }
+.wlt .wlt-da summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: var(--tx-body); }
+.ja .ja-lernt { margin-top: var(--sp-3); scroll-margin-block: 5rem 7rem; display: flex; flex-direction: column; gap: var(--sp-2); }
+.ja .ja-lernt p { margin: 0; color: var(--tx-body); }

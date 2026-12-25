@@ -3,7 +3,7 @@
 //  Ici : le droit relu, la porte trouvée, le résultat mis en forme, le retour gardé dans l'app (la page ne reçoit que « il y a un retour »).
 //  La porte écrit par le repository de l'écran : mêmes contrôles, même trace au Verlauf. Un appui en cours n'est pas rejoué.
 // ============================================================
-import { darf, loesungMit } from "./register.js";
+import { darf, loesungMit, loesungenFuer } from "./register.js";
 import { dingeRein, felder, ids, nichts, uhr } from "./vertrag.js";
 import { schreibRechteAktuell } from "../../roles.js";
 import { verlaufAkteur } from "../../akteurKarte.js";
@@ -27,7 +27,7 @@ const paare = (l) => (Array.isArray(l) ? l : []).filter((x) => Array.isArray(x) 
 function ergebnisRein(r, dinge) {
   const da = new Set(ids(dinge)), getan = [...new Set((Array.isArray(r && r.getan) ? r.getan : []).map(String))].filter((x) => da.has(x)), nicht = paare(r && r.nicht).filter(([d]) => da.has(d) && !getan.includes(d));
   for (const d of da) if (!getan.includes(d) && !nicht.some(([x]) => x === d)) nicht.push([d, "Nicht geändert."]);   // une chose dont la porte ne dit rien n'est jamais comptée comme faite
-  return { ok: getan.length > 0, getan, nicht, text: txt(r && r.text) || (getan.length ? `Erledigt, ${uhr()}` : (nicht[0] || [])[1] || "Nichts geändert."), namen: (Array.isArray(r && r.namen) ? r.namen : []).map(txt).filter(Boolean), hinweis: txt(r && r.hinweis), zurueck: (getan.length && r && r.zurueck && r.zurueck.porte && r.zurueck) || null };
+  return { ok: getan.length > 0, getan, nicht, text: txt(r && r.text) || (getan.length ? `Erledigt, ${uhr()}` : (nicht[0] || [])[1] || "Nichts geändert."), namen: (Array.isArray(r && r.namen) ? r.namen : []).map(txt).filter(Boolean), hinweis: txt(r && r.hinweis), zurueck: (getan.length && r && r.zurueck && r.zurueck.porte && r.zurueck) || null, ...(r && r.oeffnen && txt(r.oeffnen.view) && txt(r.oeffnen.text) ? { oeffnen: r.oeffnen } : {}) };
 }
 const wort = (e) => { const t = txt(e && e.message); return !t || /fetch|network|timeout/iu.test(t) ? "Keine Verbindung. Ob es geschrieben ist, steht nach dem Neuladen hier." : t; };
 async function rufen(name, args, wer, dinge) {
@@ -51,5 +51,11 @@ export const zuruecknehmen = async (zurueck, getan, wer = werJetzt()) => ({ ...(
 export async function wahlLesen({ ursache, loesung, feld = 0, dinge: roh, wer = werJetzt() }) {
   const dinge = dingeRein(roh), q = loesungMit(loesung, ursache, dinge, wer), l = q && felder(q.loesung), f = l && (l.find((x, i) => (x.id || `f${i}`) === feld) || l[0]); if (!f) return [];
   if (f.wahl) return f.wahl(q.dinge); const t = (await tueren())[f.quelle]; if (typeof t !== "function") return [];
-  try { const r = await t({ dinge: ids(q.dinge) }, wer); return Array.isArray(r) ? r : (r && r.wahl) || []; } catch (e) { console.warn("[zwilling-loesen]", f.quelle, e && e.message); return []; }
+  try { const r = await t({ dinge: ids(q.dinge), namen: Object.fromEntries(q.dinge.filter((d) => d.name).map((d) => [d.id, d.name])) }, wer); return Array.isArray(r) ? r : (r && r.wahl) || []; } catch (e) { console.warn("[zwilling-loesen]", f.quelle, e && e.message); return []; }
+}
+/** Was eine Lösung vorher rechnen lässt, damit ihr Knopf Namen nennt (LOESUNG.wissen = eine Tür, die nur liest ; SMART-2). Zuerst die Knöpfe zeigen, dann dies, dann die Knöpfe neu bauen. → true : es gibt Neues. */
+export async function wissenLesen({ ursache, dinge: roh, wer = werJetzt() }) {
+  const dinge = dingeRein(roh), namen = [...new Set(loesungenFuer(ursache, dinge, wer).map((x) => x.loesung.wissen).filter(Boolean))]; if (!namen.length || !wer.drole) return false;
+  const t = await tueren(); let neu = false; for (const n of namen) if (typeof t[n] === "function") try { await t[n]({ ursache, dinge }, wer); neu = true; } catch (e) { console.warn("[zwilling-loesen]", n, e && e.message); }
+  return neu;
 }

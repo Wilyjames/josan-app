@@ -35,6 +35,7 @@ export function geldUmleiten(f) {
   if (!f || f.kunde || f.auftrag || f.person || f.fahrzeug || f.artikel || f.haus || f.offen || f.unbekannt) return false;
   const t = text(f), z = f.zeit, zeit = z.genannt === "woche" || z.genannt === "monat" || (!z.genannt && WOCHE.test(t)), vergleich = WENIGER.test(t) || MEHR.test(t);
   if (/\b(am|die|der|den) (hochst\w*|niedrigst\w*|meist\w*|wenigst\w*)\b/.test(t)) return false;
+  if (f.id === "wi-f31") return zeit && !f.baustelle && /\b(umsatz\w*|erlos\w*|gewinn\w*|verdien\w*|umgesetzt|kam|kommt|rein)\b/.test(t) && !/\b(jahr\w*|vorjahr\w*|quartal\w*)\b/.test(t);   // S1 24.12 : der Umsatz eines Monats steht in der Statistik
   if (JAHR.has(f.id)) return zeit || (!f.baustelle && ((vergleich && (GEGEN.test(t) || WARUM.test(t))) || MACHEN.test(t)));
   return f.id === "wi-f9" && zeit && !f.baustelle && (z.genannt === "woche" || !z.genannt || /\b(uns|firma|alles|insgesamt)\b/.test(t)) && !/\b(ohne lohn\w*|fahrt|reise|grosst\w*|am meisten)\b/.test(t);
 }

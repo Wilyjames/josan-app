@@ -314,6 +314,7 @@ export const AKTION_LABEL = {
   beleg_ergaenzt: "Beleg ergänzt",
   belegt: "Belegt",
   belegung_geaendert: "Belegung geändert",
+  mitgeteilt: "Mitgeteilt",
   belegverlust: "Beleg verloren gemeldet",
   belegverlust_gemeldet: "Belegverlust vom Mitarbeiter gemeldet", // 13.11.2026 · T04, maNachtraeglich.belegVerlustMelden
   // 30.09.2026 · §E1 (update 9 du concept, Wortlaut 219) — LES SIX CODES DU

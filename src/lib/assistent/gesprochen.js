@@ -5,9 +5,10 @@
 //   · un lieu ou un nom abrégé devient le mot entier seulement si un seul mot de la maison commence ainsi : jamais deviné ;
 //   · la bulle montre toujours la phrase de la personne, jamais celle-ci.
 // ============================================================
+import { hausFahrtFrage } from "./gesprochenHausFahrt1224.js";
 import { bueroZiel, ohneArtikel } from "./bueroVerstehen1224.js";
 import { normalisieren } from "./lesehilfe.js";
-import { zwillingDazu } from "./gesprochenZwilling1224.js"; import { verwaltungFrage } from "./gesprochenVerwaltung1224.js"; import { mehrFragen, fremdeFragen } from "./gesprochenMehr.js"; import { maMehr } from "./gesprochenMa1224.js"; import { geldFragen } from "./gesprochenGeld.js"; import { ressourcenFragen } from "./gesprochenRessourcen.js"; import { zahlFragen } from "./gesprochenZahl1224.js"; import { personalFragen } from "./gesprochenPersonal.js"; import { istSieben, siebenFrage, siebenWorte } from "./gesprochenSieben1224.js"; import { nebenFrage } from "./gesprochenNeben1224.js"; import { lohnSaetze } from "./gesprochenLohn.js"; import { hausSaetze } from "./gesprochenHaus.js";
+import { phraseLesen, themaZiel, wortBekannt, auftragAmEnde } from "./themaWahl1224.js"; import { fastGleich } from "./grammatik.js"; import { unbekannteFrage } from "./wissen/fragen/personFrage.js"; import { SMART_KATALOG } from "../smart/katalog.js"; import { FRAGEN_NEU } from "../smart/katalogNeu1223.js"; import { zwillingDazu } from "./gesprochenZwilling1224.js"; import { verwaltungFrage } from "./gesprochenVerwaltung1224.js"; import { mehrFragen, fremdeFragen } from "./gesprochenMehr.js"; import { maMehr } from "./gesprochenMa1224.js"; import { geldFragen } from "./gesprochenGeld.js"; import { ressourcenFragen } from "./gesprochenRessourcen.js"; import { zahlFragen } from "./gesprochenZahl1224.js"; import { personalFragen } from "./gesprochenPersonal.js"; import { istSieben, siebenFrage, siebenWorte } from "./gesprochenSieben1224.js"; import { nebenFrage } from "./gesprochenNeben1224.js"; import { lohnSaetze } from "./gesprochenLohn.js"; import { hausSaetze } from "./gesprochenHaus.js";
 
 const flach = (t) => normalisieren(String(t == null ? "" : t).replace(/ß/g, "ss"));
 const WORTE = Object.freeze({
@@ -116,7 +117,7 @@ const ALLTAG = [
   B("wie viele (sis?|sipos?|sicherungsposten|sakras?|sicherungsaufsichten|aufsichten|sas|büps?|helfer|flapos?) (?:haben wir|gibt es|sind bei uns)(?: insgesamt| bei uns)?", Z("pers-f14", "$1")),
   B(`(?:wie viele büro-?${LEUTE} (?:haben wir|gibt es)|wie viele ${LEUTE} (?:sind|arbeiten|haben wir) im büro|wer arbeitet im büro)`, Z("pers-f13", "Büro")),
   B(`(?=.* (?:heute|morgen|übermorgen|gestern|woche|kw|am|baustellen|arbeiten)\\b)wie viele ${LEUTE}(?: sind| haben wir| arbeiten)${ZEITEN}(?: auf (?:den |unseren )?(?:baustellen|allen baustellen))?${ZEITEN}`, "Wer arbeitet$1$2"),
-  B(`wie viele ${LEUTE}(?: sind| haben wir| arbeiten)${ZEITEN} (?:auf|in|bei) (?:der baustelle )?(?!der |dem |den |${HAUS}|urlaub|deutschland)(.+?)${ZEITEN}`, "Wer arbeitet$1$3 auf $2"),
+  B(`wie viele ${LEUTE}(?: sind| haben wir| habe ich| arbeiten)${ZEITEN} (?:auf|in|bei) (?:der baustelle )?(?!der |dem |den |uns\\b|${HAUS}|urlaub|deutschland)(.+?)${ZEITEN}`, "Wer arbeitet$1$3 auf $2"),
   B(`(?=.* (?:heute|morgen|übermorgen|gestern|woche|kw|monat|am|im)\\b)(?:welche|wie viele) baustellen (?:haben wir|sind|gibt es|laufen)(?: offen| aktiv| geplant)?${ZEITEN}(?: offen| aktiv| geplant)?`, Z("plan-f11", "$1")),
   B(`wer (?:arbeitet|hat|ist|macht)${ZEITEN} (?:nachts|in der nacht|nachtschicht|nachtschichten|in der nachtschicht)${ZEITEN}`, Z("plan-f9", "$1$2")),
   B(`wie viele (?:schichten|einsätze) (?:hat|macht|arbeitet)${ZEITEN} (?!jede|der |die |das |ein )(.+?)${ZEITEN}`, Z("plan-f13", "〔$2〕$1$3")),
@@ -186,7 +187,8 @@ const ALLTAG = [
   B("was hat(?: uns)? (?:josan|w[iy]l+(?:[iy]e?|ey))(?: bisher| schon| uns)* (?:eingespart|gespart|gebracht|geholfen|gerettet|verhindert)", Z("wi-f7")),
   B(`(?:wie hoch (?:sind|waren)|was sind|was kosten uns|wie viel (?:sind|waren|kosten)) (?:die |unsere )?(fahrt|reise)(?:kosten)?${ZEITEN}(?: insgesamt)?`, Z("wi-f9", "$1 $2")),
   B(`(?:was sind |wie sind |zeig(?: mir)? )?(?:die |unsere |alle )?(fahrt|reise)kosten${ZEITEN}(?: insgesamt| zusammen)?`, Z("wi-f9", "$1 $2")),   // « Fahrtkosten im November »
-  B(`(?:die |unsere |alle )?(?:gesamt)?(?:kosten|ausgaben)${ZEITEN}(?: insgesamt| zusammen)?`, Z("wi-f9", "$1")),   // « Kosten im November » : seule, elle ne continue pas la question d'avant
+  B(`wer ist${ZEITEN} (?:im|in meinem|in unserem) team${ZEITEN}`, "Wer arbeitet$1$2"),   // A5 24.12 : im Büro steht niemand selbst auf der Baustelle
+  B(`(?:(?:zeig(?:e|t)?|nenn(?:e|t)?|sag)(?: mir| uns)?(?: bitte)? |wie sind |was sind )?(?:die |unsere |alle )?(?:gesamt)?(?:kosten|ausgaben)${ZEITEN}(?: insgesamt| zusammen)?`, Z("wi-f9", "$1")),   // « Kosten im November » : seule, elle ne continue pas la question d'avant
   B(`(?:was|wie viel) haben wir${ZEITEN}(?: insgesamt| alles| zusammen)? ausgegeben${ZEITEN}`, Z("wi-f9", "$1$2"), OHNE_LAGER),   // l'argent ; au Material, « ausgegeben » est son mot pour le matériel
   B(`wie viel geld (?:haben wir|ist|wurde)${ZEITEN}(?: insgesamt| schon)? (?:ausgegeben|weggegangen|raus)(?: worden)?${ZEITEN}`, Z("wi-f9", "$1$2")),
   B(`wie hoch (?:sind|waren) (?:die |unsere |alle )?(?:gesamt)?(?:kosten|ausgaben)${ZEITEN}(?: insgesamt| zusammen)?`, Z("wi-f9", "$1")),
@@ -341,6 +343,7 @@ const BUERO = [
   B(`(?:was|welche ln|welche leistungsnachweise) (?:ist|sind)${WANN} (?:reingekommen|hereingekommen|eingegangen|angekommen|gekommen|neu)`, "Welche Leistungsnachweise sind eingegangen$1", ["lnb"]),
   B("(?:wen|wem) (?:muss|soll) ich(?: heute| noch)* (?:erinnern|anmahnen|nachfragen)", "Welche Leistungsnachweise fehlen", ["lnb"]),
   B(`auf (?:welche|wessen) (?:unterschrift|unterschriften) (?:warten|wartet)(?: wir| man)?${NOCH}`, "Welche Unterschrift vom Kunden fehlt"),
+  B(`(?:wer|welcher kunde) (?:muss|müssen|soll|sollen)${NOCH}(?: heute| diese woche)?(?: den| die)?(?: ln| leistungsnachweise?)? unterschreiben`, "Welche Unterschrift vom Kunden fehlt", ["lnb", "chefin", "master", "projektmanager", "einsatzleiter"]),
   B(`(?:von wem|bei wem|wem) (?:fehlt|fehlen)${WANN}${NOCH} (?:der|die|ein|noch)? ?(?:ln|leistungsnachweise?)${WANN}`, "Welche Leistungsnachweise fehlen$1$2"),
   B("welche (?:ln|leistungsnachweise) (?:kann|können|darf|dürfen) (?:ich|wir) (?:an den |zum |dem )?kunden? (?:schicken|senden|geben)", "Was fehlt den Entwürfen der Leistungsnachweise"),
   B(`(?:welcher kunde|wer) wartet${NOCH} auf (?:den|einen|seinen|die) (?:ln|leistungsnachweise?)`, "Was fehlt den Entwürfen der Leistungsnachweise"),
@@ -351,15 +354,35 @@ const KURZ = /^ (?:die |unsere |alle )?(?:fahrt|reise|gesamt)?(?:kosten|ausgaben
 /** Kraftstoff (Belege) und Projektmanager (Prozessketten) haben zu diesen Sätzen ihre eigene Liste ; die Zeile vom Zwilling kommt darunter. */
 const EIGENE_LISTE = /^⇢(?:fuel-f1|pro-f5)\b/;
 /** La phrase parlée → la phrase écrite. `woerter` : { baustellen, personen } de la maison (woerterDerWelt), ou null ; `drole` : le profil du bureau (null : un Mitarbeiter, ses phrases restent). */
-/** MA-1 24.12 : was die Regeln Satz für Satz nicht kennen, liest das Büro nach Ideen (woerterbuch1224.js#BUERO_WORTE). */
+const BEFEHL = /^ (?:bitte |wily |josan |hey |hallo )*(?:trag|trage|meld|melde|schick|schicke|sende|send|erstell|erstelle|schreib|schreibe|leg|lege|losch|losche|losch|setz|setze|ander|andere|buch|buche|plan|plane|storniere|genehmige|genehmig|lehn|lehne|offne|mach|mache|stell|stelle|verschieb|verschiebe|nimm|teil|teile|weise|bestell|bestelle|erinner|erinnere|bestatige|sperr|sperre|gib frei|druck|drucke|ruf|(?:allen|alle|jedem|jeder|uns|ihm|ihr|ihnen) (?:sagen|bescheid|schreiben|schicken|melden)|informier|informiere|sag allen|kannst du|konntest du|ich mochte|ich will|ich brauche urlaub|ich bin krank|ich habe|entfern|entferne|reservier|reserviere|korrigier|korrigiere|starte|start|beende|prufe|mahne|zahl|zahle|ubernimm|tausch|tausche) /;
+/** Les règles d'abord ; puis le sujet lu par idées (themaWahl1224.js) quand il est sûr : aucune règle n'a parlé, ou elle n'a fait que recopier la phrase. Un ordre n'est jamais lu ici. */
 export function schriftlich(text, woerter = null, drole = null) {
-  if (!drole) return nachSatz(text, woerter, drole); const roh = ohneArtikel(text, woerter), s = nachSatz(roh, woerter, drole);
-  if (/^⇢lohn-f14\b/.test(s) && /\b(?:(?:die|je|pro|in der)\s+stunde|stundenlohn)\b/iu.test(roh)) return s.replace("⇢lohn-f14", "⇢lohn-f17 satz");   // « was verdient Max die Stunde » : der Satz, nicht der Monat
-  return s.startsWith("⇢") ? s : bueroZiel(roh, woerter, drole, true) || s;   // die genauen Sätze von gestern zuerst : 17 Antworten waren sonst gröber
+  text = zeitWorte(drole ? ohneArtikel(text, woerter) : text, woerter); const roh = text, f = ` ${flach(roh).replace(/[^a-z0-9]+/g, " ").trim()} `, opt = { woerter, ma: !drole, drole }, frei = !(BEFEHL.test(f) && !/\?\s*$/.test(roh)) && !auftragAmEnde(roh) && !KATALOGSATZ().has(f.trim());
+  if (drole && /^ wie viele stunden (?:sind|haben|stehen)(?: wir)?(?: in)? dieser? woche (?:geplant|im plan) $/.test(f)) return `⇢plan-f11 ${roh}`;   // COORD2 : die Stunden der Woche kommen aus dem Wochenplan, nicht vom Zwilling
+  const r = nachRegeln(text, woerter, drole); const fremd = !!drole && !!(woerter && (woerter.personen || []).length) && (fremderName(r, woerter) || fremderMensch(r, woerter)) && !phraseLesen(roh, woerter).arten.has("J"), vor = frei && !fremd && themaZiel(roh, opt, VORRANG); if (/^⇢plan-f15 〔[^〕]* (?:AG|GmbH|KG|SE|OHG)〕/i.test(r)) return r;
+  if (drole && /^⇢lohn-f14\b/.test(r) && /\b(?:(?:die|je|pro|in der)\s+stunde|stundenlohn)\b/iu.test(roh)) return r.replace("⇢lohn-f14", "⇢lohn-f17 satz");   // MA-1 24.12 : « was verdient Max die Stunde » : der Satz, nicht der Monat
+  if (FEST && !(vor && DING_VOR.test(vor) && !DING_GUT.test(r))) return r; if (vor) return vor;
+  return r.startsWith("⇢") ? r : (frei && !fremd && themaZiel(roh, opt)) || (drole && bueroZiel(roh, woerter, drole, true)) || r;   // zuletzt die Ideen von MA-1 (bueroVerstehen1224.js)
 }
-function nachSatz(text, woerter = null, drole = null) {
-  { const v = verwaltungFrage(text, woerter, drole); if (v) return v; }   // A6 24.12 : die kurzen Fragen der Verwaltung
-  { const n = nebenFrage(text, woerter, drole); if (n) return n.startsWith("⇢") || n === text ? n : nachSatz(n, woerter, drole); }   // S1 24.12 : die Sätze, die eine Antwort neben der Frage bekamen
+/** Ab diesem Wert geht das Thema vor den alten Regeln : zwei Ideen und jedes Wort erklärt. */
+const VORRANG = 20; let FEST = false;   // eine Regel für den ganzen Satz ist genauer als das Thema ; das Thema geht vor der losen Suche
+/** Ein genanntes Ding (Haus, Projekt, Kunde, Konto, Person) mit eigener Karte schlägt auch die ganze Regel, die seinen Namen nicht kennt. */
+/** Ein Name, den niemand kennt, irgendwo im Satz : groß geschrieben, oder in einem kurzen Satz ; ein Fachwort oder ein bekannter Kunde ist keiner. */
+const fremderMensch = (r, w) => { const satz = r.replace(/^⇢\S+\s*/, ""), n = unbekannteFrage(satz, w); if (!n) return false; const p = phraseLesen(satz, w), k = flach(n).split(/[^a-z0-9]+/).filter((x) => x.length > 2 && !p.worte.some((y, i) => y === x && /[FJHK]/.test(p.dinge.get(i) || ""))); return k.length > 0 && k.every((x) => !wortBekannt(x) && !/^(?:infrago|fwd|fsg|uns|kam|dies\w*|alle\w*)$/.test(x)) && (/^[A-ZÄÖÜ]/u.test(n) || satz.trim().split(/\s+/).length <= 4 || ` ${flach(satz)} `.search(new RegExp(` (?:hat|ist|war|arbeitet|kommt|verdient) ${k[0]}[ ?]`)) >= 0); };
+/** Eine Regel fand einen Namen (〔Krause〕), den niemand kennt : das muss die Antwort sagen, kein Thema darf ihn schlucken. */
+const fremderName = (r, w) => { const m = /〔([A-ZÄÖÜ][^〕]*)〕/u.exec(r) || /^(?:⇢\S+ )?(?:wo ist|wo arbeitet|wann kommt|wie lange ist|mit wem arbeitet|was macht|ist|hat|war|kommt|arbeitet|kann) ([A-ZÄÖÜ]\p{L}+)(?= )/iu.exec(r); if (!m || !/^[A-ZÄÖÜ]/u.test(m[1])) return false; { const p = phraseLesen(r, w), k = flach(m[1]).split(/[^a-z0-9]+/)[0]; if (p.worte.some((y, i) => y === k && /[FJHK]/.test(p.dinge.get(i) || ""))) return false; } const da = new Set([...((w && w.personen) || []), ...((w && w.baustellen) || []), ...((w && w.kunden) || []), ...((w && w.haeuser) || [])].flatMap((n) => flach(n).split(/[^a-z0-9]+/))); return flach(m[1]).split(/[^a-z0-9]+/).filter((k) => k.length > 2).every((k) => !da.has(k) && !wortBekannt(k)); };
+const DING_VOR = /^⇢(?:fz-f21|mat-f20|sys-f20|pro-f2[02]|pers-f3[024]|unt-f2[03])\b|^⇢plan-f40 .*(?:schnitt|schichten hat)|^⇢wi-f13 .*bringt/i, DING_GUT = /^⇢(?:wi-f17|unt-f3|unt-f11|pers-f15|pro-f3)\b/;
+const ZEITWORT = ["morgen", "gestern", "heute", "übermorgen", "vorgestern", "montag", "dienstag", "mittwoch", "donnerstag", "freitag", "samstag", "sonntag", "woche", "nächste", "letzte"], KURZZEIT = { heut: "heute", morgn: "morgen", mrogen: "morgen", mogen: "morgen", morgem: "morgen", gester: "gestern", nächst: "nächste", wochenede: "Wochenende" };
+/** Ein vertippter Tag bleibt ein Tag (COORD2 : « morgn » wurde heute, ohne ein Wort). Ein bekanntes Wort und ein Name bleiben, wie sie sind. */
+function zeitWorte(text, woerter) {
+  const t = String(text == null ? "" : text); if (t.length > 400) return t; const namen = new Set([...((woerter && woerter.personen) || []), ...((woerter && woerter.baustellen) || [])].flatMap((n) => flach(n).split(/[^a-z0-9]+/)));
+  return t.replace(/[\p{L}]{4,11}/gu, (w) => { const k = w.toLowerCase(), n = flach(w); if (KURZZEIT[k]) return KURZZEIT[k]; if (namen.has(n) || wortBekannt(n) || ZEITWORT.some((z) => flach(z) === n)) return w; const z = ZEITWORT.find((s) => Math.abs(s.length - k.length) <= 1 && flach(s)[0] === n[0] && fastGleich(n, flach(s))); return z || w; });
+}
+let KS = null; const KATALOGSATZ = () => (KS ||= new Set([...SMART_KATALOG, ...FRAGEN_NEU].filter((e) => e.art === "frage").map((e) => flach(e.satz).replace(/[^a-z0-9]+/g, " ").trim())));
+export function nachRegeln(text, woerter = null, drole = null) {
+  FEST = false; if (drole) { const hf = hausFahrtFrage(text, woerter, drole); if (hf.startsWith("⇢")) { FEST = true; return hf; } if (hf) text = hf; }   // A5 24.12 : Unterkunft und Fahrgemeinschaft, nach dem Thema des Satzes
+  { const v = verwaltungFrage(text, woerter, drole); if (v) { FEST = true; return v; } }   // A6 24.12 : die kurzen Fragen der Verwaltung
+  { const n = nebenFrage(text, woerter, drole); if (n && n.startsWith("⇢")) FEST = true; if (n) return n.startsWith("⇢") || n === text ? n : nachRegeln(n, woerter, drole); }   // S1 24.12 : die Sätze, die eine Antwort neben der Frage bekamen
   if (istSieben(drole)) { text = siebenWorte(text, woerter); const s7 = siebenFrage(text, woerter, drole, true); if (s7.startsWith("⇢")) return s7; }   // MA-2 : die kurzen und die vertippten Wörter der sieben Profile zuerst
   const roh = String(text == null ? "" : text), f = ` ${flach(roh).replace(/[^a-z0-9]+/g, " ").trim()} `;
   if (drole) { const k = roh.replace(/[?!.\s]*$/, "").trim(), r = FREMDE.find(([re, , nur]) => (!nur || nur.includes(drole)) && re.test(k)); if (r) return k.replace(r[0], r[1]).replace(/\s+/g, " ").trim(); }
@@ -378,6 +401,6 @@ function nachSatz(text, woerter = null, drole = null) {
   if (drole) satz = satz.replace(/^\s*ich bin [^.!?]{2,60}[.!]\s+(?=\S)/i, "").replace(/^\s*und (?=(?:was|wie viel|wie hoch|wann|wo|warum|welche[rsn]?) \S+ \S)/i, "");   // qui le dit ne change aucun droit : le profil vient de la connexion
   satz = satz.replace(/\b(der|den|dem|das) (\d{2,4})er(?=\s|$|[?!.,])/giu, "$1 $2");   // « der 103er » : das Auto mit der 103 im Kennzeichen
   const ende = /[?!.\s]*$/.exec(satz)[0], kern = satz.slice(0, satz.length - ende.length);
-  for (const [re, neu, nur, stelle] of drole ? [...MEHR, ...TELEFON, ...ALLTAG, ...WENDUNGEN, ...BUERO] : [...ALLTAG_MA, ...WENDUNGEN]) if ((!nur || nur.includes(drole)) && re.test(kern) && (!stelle || (typeof stelle === "function" ? stelle(re.exec(kern).slice(1).find((g) => g) || "", { orte, leute, ist: istLeute }) : istLeute(re.exec(kern).slice(1).find((g, i) => i >= stelle - 1 && g) || "", leute)))) { const f = kern.replace(re, neu).replace(/\s+/g, " ").trim(); if (/^⇢zw-f[14]\b/.test(f) && istSieben(drole) && zwillingDazu(kern)) { const s = siebenFrage(satz, woerter, drole); if (EIGENE_LISTE.test(s)) return s; } return f.startsWith("⇢") ? (GESTERN.test(kern) && WOCHENTAG.test(f) ? `${f} war` : f) : `${f}?`; }
+  for (const [re, neu, nur, stelle] of drole ? [...MEHR, ...TELEFON, ...ALLTAG, ...WENDUNGEN, ...BUERO] : [...ALLTAG_MA, ...WENDUNGEN]) if ((!nur || nur.includes(drole)) && re.test(kern) && (!stelle || (typeof stelle === "function" ? stelle(re.exec(kern).slice(1).find((g) => g) || "", { orte, leute, ist: istLeute }) : istLeute(re.exec(kern).slice(1).find((g, i) => i >= stelle - 1 && g) || "", leute)))) { FEST = true; const f = kern.replace(re, neu).replace(/\s+/g, " ").trim(); if (/^⇢zw-f[14]\b/.test(f) && istSieben(drole) && zwillingDazu(kern)) { const s = siebenFrage(satz, woerter, drole); if (EIGENE_LISTE.test(s)) return s; } return f.startsWith("⇢") ? (GESTERN.test(kern) && WOCHENTAG.test(f) ? `${f} war` : f) : `${f}?`; }
   return siebenFrage(satz, woerter, drole);   // was keine Regel davor kennt
 }
