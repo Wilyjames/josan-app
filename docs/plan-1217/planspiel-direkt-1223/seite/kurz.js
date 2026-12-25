@@ -33,7 +33,7 @@ const KURZ = (() => {
     for (const s of T().querySelectorAll('.stau section')) { const l = [...s.querySelectorAll(':scope>.stauu:not(.ohne)')]; if (l.length < 2 || (s.previousElementSibling === null && s.querySelector(`[data-do$=":steht"]`))) continue; falte(l, 'Warum und bei wem', { wert: String(l.length), punkt: false, k: 'kz-warum-' + (s.querySelector('.stauk').dataset.do || '').split(':').pop() }); }
     /* Im Raum: Die erste Ursache steht da, mit dem Handgriff ; die anderen eine Zeile tiefer */
     const rl = T().querySelector('.rlage'), u = rl ? [...rl.querySelectorAll(':scope>.rlz')] : []; if (u.length > 2) falte(u.slice(1), `${u.length - 1} weitere Ursachen`, { k: 'kz-ursachen' });
-    const st = T().querySelector('.stuecke'); if (st) rest(st, 'button', 6);
+    const st = T().querySelector('.stuecke'); if (st) rest(st, 'button,.loes-r', 6);
     for (const t of teile) { const h = t.querySelector(':scope>h3'); if (!h) { if (!t.querySelector('h2,button.haupt,.dk') && t.offsetHeight > 130) falte([...t.children], 'Weitere Angaben zum Gebäude', { k: 'kz-angaben' }); continue; } if (/^Der Weg durch/.test(h.textContent)) continue; einzeln(t); }
   }
   const tsd1 = n => n.toLocaleString('de-DE');

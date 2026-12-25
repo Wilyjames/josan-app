@@ -183,7 +183,9 @@ const DK = (() => {
   /* „Jetzt lösen“ auf der Karte jeder Sache: dieselben Knöpfe wie im Fenster der Ursache (loesen.js). Ohne Problem oder ohne die App steht hier nichts */
   function html(ref, k = von(ref)) {
     if (!k) return ''; const d = mitD(ref, k), haus = typeof ref === 'string', z = haus ? (k.sorge ? k.sorge.z : 'ok') : '', A = k.zu ? null : SIEBEN.teile(ref, d, k), O = ordnung(k);
-    return `<div class="dk" data-dk="${ref}">${haus ? `<p class="dkst" style="--t:${TC[z] || TC.s}"><i class="pkt"></i>${wort(d, z)}</p>` : ''}<p class="dkj"><b>${k.jetzt}</b>${klein(k.dazu)}</p>${A ? A.was : ''}${A ? A.knopf : ''}${O.oben}<div class="dkgr">${A ? gruppe('warum', A.titel, A.wert, A.alle) : ''}${O.unten}${tunT(ref, k, d)}</div></div><div class="dkfuss">${fehlT(ref, k)}${k.zu ? `<p class="dkq">Aus: ${k.q}. Stand ${UM} Uhr</p>` : ''}</div>`;
+    /* « Es fehlen 8 Stück » fett, die Rechnung dahinter klein darunter (CSS-BUERO, 25.12.2026) */
+    const jetztT = q => { const m = /^(Es fehl(?:en|t) [^:<]{1,60}): ([\s\S]+)$/.exec(q.jetzt || ''); return m ? `<b>${m[1]}</b>${klein(gross(m[2]))}${klein(q.dazu)}` : `<b>${q.jetzt}</b>${klein(q.dazu)}`; };
+    return `<div class="dk" data-dk="${ref}">${haus ? `<p class="dkst" style="--t:${TC[z] || TC.s}"><i class="pkt"></i>${wort(d, z)}</p>` : ''}<p class="dkj">${jetztT(k)}</p>${A ? A.was : ''}${A ? A.knopf : ''}${O.oben}<div class="dkgr">${A ? gruppe('warum', A.titel, A.wert, A.alle) : ''}${O.unten}${tunT(ref, k, d)}</div></div><div class="dkfuss">${fehlT(ref, k)}${k.zu ? `<p class="dkq">Aus: ${k.q}. Stand ${UM} Uhr</p>` : ''}</div>`;
   }
   /* ---------- Hin und zurück ---------- */
   const WEG = [], jetztS = () => ({ haus: S.haus, raum: S.raum, ding: S.ding, karte: S.karte, seite: S.seite, nah: S.nah, inh: S.inh, y: $('seite').scrollTop, n: titel() }), titel = () => { if (S.karte >= 0) return OBJ[S.karte].n; if (S.ding) { const [i, k] = S.ding.split(':').map(Number), d = HAUS[S.haus].r[i][3][k]; if (d != null) return OBJ[d].n; } return S.haus ? HAUS[S.haus].n : 'Stadt'; };

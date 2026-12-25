@@ -55,7 +55,7 @@ prog = setzen(prog)
 code = k8((stil + '\0' + kern + '\0' + prog + '\0' + rumpf).encode())
 prog = prog.replace('@@CODE@@', code)
 nStil, nKern, nProg = f'ps-{code}.css', f'kern-{k8(kern.encode())}.js', f'ps-{code}.js'
-seite = ('<!DOCTYPE html>\n<html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
+seite = ('<!DOCTYPE html>\n<html lang="de" data-jo="stadt"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
   '<meta name="robots" content="noindex, nofollow"><title>JOSAN Planspiel</title><link rel="icon" href="/favicon.svg" type="image/svg+xml">'
   f'<link rel="stylesheet" href="{PFAD}{nStil}"></head><body>{rumpf}'
   f'<script id="kq" src="{PFAD}{nKern}"></script>\n<script src="{PFAD}{nProg}"></script></body></html>\n')

@@ -35,7 +35,16 @@ const SMARTSTADT = (() => {
   /* Die Karte: Die drei Orte stehen mit Namen da ; der berührte Fall leuchtet, die anderen treten zurück. Nichts blinkt von selbst. */
   { const alt = szene; szene = () => { const z = alt(); if (!an() || z.wandel) return z; const l = [...orte()]; return { ...z, w: hell() ? [] : z.w, wandel: 'smart', wc: C.gelb, hell: [...(z.hell || []), ...l.map(x => x[0])], ringe: [...(z.ringe || []), ...l.map(([k, q]) => [k, dabei(q) ? C.rot : C.gelb, dabei(q) ? 74 : 40])] }; }; }
   const nummern = () => { const da = an(); $('schilder').classList.toggle('smartda', da && !!hell()); if (!da) return; const m = orte(); document.querySelectorAll('#schilder button.s[data-ort]').forEach(b => { const q = m.get(b.dataset.ort); if (!q) return; b.classList.add('smartn'); b.classList.toggle('smarth', dabei(q)); const t = q.n.join(' · '), e = document.createElement('b'); e.className = 'snr'; e.textContent = t; b.prepend(e); const w = `Smart: Fall ${q.n.join(' und ')}`; b.title += ' · ' + w; b.setAttribute('aria-label', b.getAttribute('aria-label') + ', ' + w); }); };
-  { const alt = schilder; schilder = (...a) => { const r = alt(...a); nummern(); return r; }; }
+  /* Ist das Feld offen, spricht die Karte leiser (COORD, 25.12.2026): Mit Namen stehen die drei Orte da, die Gebäude, in denen etwas zu tun ist, und das eigene. Alle anderen behalten Platz, Zeichen und Farbe ; ihr Name kommt beim Zeigen, mit der Tastatur und beim Näherkommen. */
+  const NAH = 1.5, leise = () => innerWidth > 950 && S.zoom < NAH && S.modus === 0 && !S.haus && !S.live && !S.tour && !S.einst && !S.folgen && !DOS.dossier() && (!!quelle || !!(tafel() && tafel().offen && tafel().offen()));
+  const still = () => {
+    const l = leise(), alle = [...document.querySelectorAll('#schilder button.s[data-ort]')]; alle.forEach(b => b.classList.toggle('still', l && !b.matches('.smartn,.ich,.h,.kl') && !b.querySelector('.oz') && !!b.querySelector('.n') && b.children.length > 1)); if (!l) return;
+    /* Ein langer Name musste weit weg von seinem Haus ausweichen. Sein Zeichen allein hat daneben Platz: Es rückt zurück, die Linie dorthin fällt weg. */
+    const belegt = alle.filter(b => !b.matches('.still.fern')).concat([...document.querySelectorAll('#schilder .wl')]).map(b => b.getBoundingClientRect()), R0 = $('schilder').getBoundingClientRect();
+    alle.filter(b => b.matches('.still.fern')).forEach(b => { const o = b.previousElementSibling; if (!o || !o.matches('.ost')) return; const x = parseFloat(o.style.left), y = parseFloat(o.style.top);
+      for (const [dx, dy] of [[0, 0], [30, 8], [-30, 8], [56, 14], [-56, 14], [82, 20], [-82, 20], [0, 34], [0, -34]]) { b.style.left = x + dx + 'px'; b.style.top = y + dy + 'px'; const q = b.getBoundingClientRect(); if (!belegt.some(r => r.left < q.right + 3 && r.right > q.left - 3 && r.top < q.bottom + 3 && r.bottom > q.top - 3) && q.top > R0.top) { belegt.push(q); o.hidden = true; o.style.display = 'none'; b.classList.remove('fern'); return; } } });
+  };
+  { const alt = schilder; schilder = (...a) => { const r = alt(...a); nummern(); still(); return r; }; }
   const zeichne = () => { boden(); akteure(); lage(); wecken(); };
   const beruehre = id => { if (id === beruehrt) return; beruehrt = id; if (an()) zeichne(); };
   const zeile = e => { const z = e.target && e.target.closest && e.target.closest('[data-smart]'); return z ? z.dataset.smart : ''; };
@@ -49,7 +58,7 @@ const SMARTSTADT = (() => {
   /* Das Ende des Feldes: nur neu schreiben, was sich geändert hat, sonst verliert die Tastatur ihren Platz */
   let war = '', voll = ''; const fuelle = () => { const e = document.getElementById('smartMotoren'); if (!e) return; const h = motoren(); if (h === voll && e.innerHTML) return; voll = h; e.innerHTML = h; };
   const neu = () => { fuelle(); const k = gew() + '|' + (S.modus === 0 ? [...orte()].map(([o, q]) => o + ':' + q.n).join(' ') : ''); if (k === war) return; war = k; if (S.modus === 0) zeichne(); };
-  addEventListener('smart-tafel', neu); { const alt = lage; lage = (...a) => { const r = alt(...a); fuelle(); return r; }; }
+  addEventListener('smart-tafel', () => { neu(); still(); }); { const alt = lage; lage = (...a) => { const r = alt(...a); fuelle(); return r; }; }
   return { an: true, nimm: q => { quelle = typeof q === 'function' ? q : null; M = null; }, orte, wahl, motoren, zeichne, waehle: id => { gewaehlt = String(id || ''); if (an()) zeichne(); } };
 })();
 window.SMARTSTADT = SMARTSTADT;
