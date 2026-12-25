@@ -11626,7 +11626,7 @@
    "ereignis": {
     "art": "frist",
     "was": "échéance d'un ordre permanent de l'appareil (rythme jour/heure)",
-    "beleg": "src/modules/assistent/components/HeuteReiter.jsx:99"
+    "beleg": "src/modules/assistent/components/HeuteReiter.jsx:97"
    },
    "schritte": [
     {
@@ -32703,6 +32703,7 @@
     "src/lib/zwilling/katalogModelle-1204.gen.json",
     "src/lib/zwilling/katalogModelle.gen.json",
     "src/modules/assistent/siebenOrdre1224.js",
+    "src/modules/assistent/voll1224/antwortTraegt1225.js",
     "src/modules/assistent/voll1224/auftragTafelMa1225.js",
     "src/modules/assistent/voll1224/bussgeld1225.js",
     "src/modules/assistent/voll1224/klartext1225.js",
@@ -33660,6 +33661,7 @@
     "src/lib/zwilling/katalogModelle-1204.gen.json",
     "src/lib/zwilling/katalogModelle.gen.json",
     "src/modules/assistent/siebenOrdre1224.js",
+    "src/modules/assistent/voll1224/antwortTraegt1225.js",
     "src/modules/assistent/voll1224/auftragTafelMa1225.js",
     "src/modules/assistent/voll1224/bussgeld1225.js",
     "src/modules/assistent/voll1224/klartext1225.js",
