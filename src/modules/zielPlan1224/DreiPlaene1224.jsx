@@ -219,12 +219,13 @@ function Karte({ dossierHand = null, offene = false, stand, heute, rolle, zielVo
   const k = r && r.ziel, plaene = (r && r.plaene) || [], gewaehlt = plaene.find((p) => p.buchstabe === wahl) || null;
   const unterschiede = unterschiedZeilen(plaene, namen);
   const titel = k ? `${k.baustelle} · KW ${k.woche.kw} · ${k.personenJeSchicht} ${tt(k.personenJeSchicht === 1 ? "Person je Schicht" : "Personen je Schicht")}` : txt(ziel.baustelle);
+  const offenWahlTeil = offenListe ? <OffeneWahl liste={getan && getan.status === "eingetragen" ? offenListe.filter((o) => o.schluessel !== ziel.schluessel) : offenListe} fehlen={fehlen} aktiv={ziel.kaesten ? ziel.schluessel : ""} aus={laeuft} danach={!!getan && getan.status === "eingetragen"} onWahl={offenWahl} /> : null;
   return (
     <section className="v2e zp" data-anker="v2.ziel.drei_plaene" data-drei-plaene="" aria-label={tt("Ein Ziel, drei Pläne")}>
       <V2Stil /><style>{ZP_CSS}</style>
       <div className="v2e-karte" aria-busy={!r || !r.fertig}>
         <p className="v2e-ueber">{tt("Ein Ziel · drei Pläne · echter Plan")}</p>
-        {offenListe ? <OffeneWahl liste={getan && getan.status === "eingetragen" ? offenListe.filter((o) => o.schluessel !== ziel.schluessel) : offenListe} fehlen={fehlen} aktiv={ziel.kaesten ? ziel.schluessel : ""} aus={laeuft} danach={!!getan && getan.status === "eingetragen"} onWahl={offenWahl} /> : null}
+        {getan && getan.status === "eingetragen" ? null : offenWahlTeil}
         <div className="zp-kopf"><h3 data-ziel-titel="">{titel}</h3>{k ? <span className="v2e-leise">{k.woche.text.split(" (")[1].replace(")", "")} · {k.tage.map((t) => tt(TAG_KURZ[t.index])).join(", ")} · {k.schicht.text}</span> : null}</div>
         <div className="zp-mitte" ref={mitte} style={hoch && !getan && (!r || (r.gelesen && !r.fertig)) ? { minHeight: hoch } : undefined}>
         {getan ? (
@@ -280,6 +281,7 @@ function Karte({ dossierHand = null, offene = false, stand, heute, rolle, zielVo
             </>
           )}
         </div>
+        {getan && getan.status === "eingetragen" ? offenWahlTeil : null}
         {erg.k && !getan ? <details data-ziel-aendern=""><summary>{tt("Ziel ändern")}</summary><ZielWahl k={erg.k} hand={ziel.hand} setZiel={zielSetzen} heute={heute} adresse={anfahrtVon ? txt(ziel.adresse) : null} /></details> : null}
         {r && r.gelesen && !getan && (r.nacht || (r.hinweise && r.hinweise.length) || r.grenzen) ? (
           <details data-ziel-mehr=""><summary>{tt("Wie gerechnet wurde")}</summary>

@@ -52,7 +52,17 @@ const KOMPLEMENTE = Object.freeze({
     ["<NeueBaustelleTermin stand={stand} heute={heute} />", ""],
     // ZWILLING-SMART-4 24.12 (zwilling:ziel_drei_plaene_1224, AUS : la carte rend null) : « Ein Ziel, drei Pläne » sous « Ziel suchen », sur deux lignes existantes
     [' import { ZielPlanHost } from "../../../zielPlan1224/ZielPlanHost.jsx";', ""],
-    ["<ZielPlanHost />", ""],
+    // ZWILLING-SMART-4 25.12 (même clé, AUS : les variantes d'hier, à l'octet) : allumée, la page des trois plans tient leur place ; chaque changement nommé
+    ["import { useContext, useMemo, useState } from \"react\"; import { dreiPlaeneAn } from \"../../../zielPlan1224/dreiPlaene.js\"; import { ZielOben } from \"./zielOben1225.js\";", "import { useMemo, useState } from \"react\";"],
+    ["/** zwilling:ziel_drei_plaene_1224 : la page des trois plans tient la place des variantes. L'onglet calme (VergleichRuhe1224.jsx) la montre déjà en haut : ici, pas une seconde fois. */\n", ""],
+    ["function ZielSuchen() { return useContext(ZielOben) ? null : <ZielPlanHost offene />; }\n", ""],
+    ["const n = z.nacht, plaeneDa = dreiPlaeneAn();   // allumée : on prend un plan, au lieu de lire trois variantes ; la « Störung » ne servait qu'à elles", "const n = z.nacht;"],
+    ["{n.stoerung && !plaeneDa ? (", "{n.stoerung ? ("],
+    ["{n.stoerung && !plaeneDa ? <p", "{n.stoerung ? <p"],
+    ["tt(plaeneDa ? \"Engste Nacht · echter Plan · nur lesen\" : \"Ziel suchen · echter Plan · nur lesen\")", "tt(\"Ziel suchen · echter Plan · nur lesen\")"],
+    ["{plaeneDa ? null : <div className=\"v2e-karte\" data-varianten=\"\">", "<div className=\"v2e-karte\" data-varianten=\"\">"],
+    ["      </div>}\n", "      </div>\n"],
+    ["<ZielSuchen />", ""],
     // fix:knopf_grund_rest_1220 (c3/rouges-tout1a-1220, clé fix AUS) : son import et les title des deux boutons bloqués, nommés
     ["   import { knopfGrundRest } from \"../../../../lib/fixKnopfGrundRest1220.js\";   // fix:knopf_grund_rest_1220 (AUS : \u00e0 l'octet)", ""],
     [" title={knopfGrundRest(!r.ab, \"Schon der fr\u00fcheste Termin\")}", ""],
