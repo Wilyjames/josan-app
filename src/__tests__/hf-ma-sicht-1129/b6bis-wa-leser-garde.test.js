@@ -198,6 +198,7 @@ export const LESER = {
   "scripts/ma-telefon-1223/welt-ma-gross.mjs": [1, "nom", "24.12. (MA-TELEFON) : banc, monde inventé : la clé dans une liste de noms, un an de données inventées dans la banque locale"],
   "scripts/planspiel-direkt-1223/gleich-zeit.mjs": [1, "filtre", "23.12. (h96c) : banc, monde inventé : recule des dates, parcourt toutes les clés et écarte ^[^_#]+#"],
   "scripts/srv2-schnell/messen17.mjs": [1, "nom", "23.12. (h96f) : banc de vitesse du serveur : la clé dans une liste de noms, seules les durées et l'égalité des réponses sont comparées"],
+  "supabase/migrations/20261224018200_zwilling_zeiten_lesen_1225.sql": [3, "filtre", "Z1 25.12 : combien de temps jusqu'à la première réponse ; ne prend que les clés « <tag>_ » dont la valeur est une heure, une clé « # » (objet) n'y entre jamais ; rend des comptes, aucune clé"],
   "supabase/rollback/20261130180000_hf_b6bis_kv_tabellen_lesen_maid_inverse.sql": [1, "nennt", "inverse : la porte de 20261030130400, sans fusion — rendrait « casse » la lecture par tables (JAMAIS JOUÉ D'OFFICE)"],
   "supabase/rollback/20261130198600_g4fix_glocke_neues_senden_inverse.sql": [5, "nom", "inverse G4-fix : les corps de 150200 / 180100 (JAMAIS JOUÉ D'OFFICE)"],
   "supabase/rollback/20261219506301_v2_erinnerung_version_server_inverse.sql": [1, "nom", "inverse de 20261219506301 (053564a1ea) : remet v2_erinnerung_sofort de 20261218520000 — l.18 même lecture de state:wa entière (JAMAIS JOUÉ D'OFFICE)"],
