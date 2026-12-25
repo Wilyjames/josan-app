@@ -11,5 +11,5 @@ it("un ordre du bureau : refus dit avant le Ja, avec ce que la personne peut fai
 });
 it("ses propres gestes et ses questions restent à lui", () => {
   expect(lies("Melde mich für morgen krank").buero.zu).toBeNull(); expect(lies("Beantrage Urlaub vom 11.01.2027 bis 15.01.2027").buero.zu).toBeNull();
-  for (const s of ["Wann arbeite ich morgen?", "Erinnere mich an den Ausweis"]) expect(lies(s), s).toBeNull(); expect(lies("Frag die Lohnbuchhaltung: Wann kommt mein Lohn?").buero.id).toBe("ma_frage");   // S5 25.12 : « Frag … » ist ein Auftrag, die Frage geht wirklich hin
+  for (const s of ["Wann arbeite ich morgen?", "Erinnere mich an den Ausweis"]) expect(lies(s), s).toBeNull(); expect(lies("Frag die Lohnbuchhaltung: Wann kommt mein Lohn?").buero.id).toBe("ma_abteilung");   // S5 25.12 : « Frag … » ist ein Auftrag, die Frage geht wirklich hin
 });

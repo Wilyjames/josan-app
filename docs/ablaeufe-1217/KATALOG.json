@@ -656,7 +656,7 @@
    "titel_de": "Einplanung über Wily",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « Ja, ausführen » — AssistentFrage (vue assistent) src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:109",
+    "was": "clic · « Ja, ausführen » — AssistentFrage (vue assistent) src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:116",
     "beleg": "src/legacy/App.jsx:5989",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -3633,7 +3633,7 @@
    ],
    "endSignal": {
     "was": "cloche nachtrag_eingereicht à la GF",
-    "beleg": "src/modules/projekte/repository.js:733",
+    "beleg": "src/modules/projekte/repository.js:735",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -3669,7 +3669,7 @@
    ],
    "endSignal": {
     "was": "cloche nachtrag_entschieden au Projektmanager (motif obligatoire si abgelehnt/storniert, befehle.metier.js:244)",
-    "beleg": "src/modules/projekte/repository.js:737",
+    "beleg": "src/modules/projekte/repository.js:739",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -8148,7 +8148,7 @@
    ],
    "endSignal": {
     "was": "Nachtrag abgerechnet + cloche",
-    "beleg": "src/modules/projekte/repository.js:748"
+    "beleg": "src/modules/projekte/repository.js:750"
    },
    "weiter": [],
    "suite_hors": [],
@@ -11536,7 +11536,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "phrase tapée ou dictée dans le champ Wily, lue comme ordre (auftragAusSatz)",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:534"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:537"
    },
    "schritte": [
     {
@@ -11575,7 +11575,7 @@
     "Aucun départ sans phrase humaine (voir erkennung)"
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/assistent/wissen/vollHandeln.js:143 (autonomieAnwenden : niveau de la ligne vs STUFE_NOETIG l.64)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:139 (zwilling_autonomie_…",
+    "regler": "{\"wo\":[\"src/lib/assistent/wissen/vollHandeln.js:144 (autonomieAnwenden : niveau de la ligne vs STUFE_NOETIG l.64)\",\"supabase/migrations/20261214120200_autopilot_autonomie.sql:139 (zwilling_autonomie_…",
     "kette": "propre (ligne du catalogue de chaque Auftrag, pas le domaine autopilot « plan » : autopilotDarf n'est lu nulle part dans le module) ; la suite (Wochenplan, cloche) démarre par l'écriture de la porte,…"
    },
    "paie": false,
@@ -11703,7 +11703,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "réponse affichée sous une question",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:990"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:996"
    },
    "schritte": [
     {
@@ -11742,7 +11742,7 @@
    "ereignis": {
     "art": "signal",
     "was": "refus de droit dans une réponse de Wily",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:745"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:751"
    },
    "schritte": [
     {
@@ -11800,7 +11800,7 @@
     "Aucune suite automatique : l'Entwurf attend dans le Regler sans cloche — brancher une cloche à la Chefin à la création d'un Entwurf"
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/assistent/wissen/vollHandeln.js:143\",\"src/modules/assistent/vollHandelnTueren.js:72 (josan:voll_handeln_1213)\"],\"granularite\":\"ablauf\"}",
+    "regler": "{\"wo\":[\"src/lib/assistent/wissen/vollHandeln.js:144\",\"src/modules/assistent/vollHandelnTueren.js:72 (josan:voll_handeln_1213)\"],\"granularite\":\"ablauf\"}",
     "kette": "rien ne le démarre seul ; l'application dans le Regler a son propre Ja (vollHandelnTueren.js:98)"
    },
    "paie": false,
@@ -15301,7 +15301,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "question relayée depuis l'assistant ou le PlanungsPanel",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:766"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:772"
    },
    "schritte": [
     {
@@ -16522,7 +16522,7 @@
     "Le niveau n'est lu que par Wily, pas par le panneau AufgabePanel"
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/assistent/wissen/vollHandeln.js:92\",\"src/lib/assistent/wissen/vollHandeln.js:143\"],\"granularite\":\"ablauf\"}",
+    "regler": "{\"wo\":[\"src/lib/assistent/wissen/vollHandeln.js:92\",\"src/lib/assistent/wissen/vollHandeln.js:144\"],\"granularite\":\"ablauf\"}",
     "kette": "propre (ligne catalogue 9963932999) ; la suite chez le porteur n'hérite pas du niveau"
    },
    "paie": false,
@@ -23494,19 +23494,19 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Erstes Öffnen des Vorausblicks am Berliner Tag (Merker im Modul und localStorage).",
-    "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:46"
+    "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:38"
    },
    "schritte": [
     {
      "geste": "n3.prognoseIstMerken",
      "profil": "chefin",
      "ecran": "src/modules/zwillingRegler/q2rest/PrognoseIstKarte.jsx:90",
-     "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:54"
+     "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:45"
     }
    ],
    "endSignal": {
     "was": "Tabelle Prognose gegen Ist",
-    "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:63"
+    "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:65"
    },
    "weiter": [],
    "suite_hors": [],
@@ -26705,7 +26705,7 @@
    ],
    "endSignal": {
     "was": "glocke fahrgemeinschaft_kraftstoff_konflikt",
-    "beleg": "src/modules/fahrgemeinschaft/components/FgNichtOptimiert.jsx:20",
+    "beleg": "src/modules/fahrgemeinschaft/components/FgNichtOptimiert.jsx:21",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -27625,7 +27625,7 @@
    "ereignis": {
     "art": "system",
     "was": "start — src/modules/kraftstoff/repository.js:3223",
-    "beleg": "src/modules/fuhrpark/repository.js:1943",
+    "beleg": "src/modules/fuhrpark/repository.js:1944",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -27633,12 +27633,12 @@
      "geste": "fuhrpark.demoSaeen",
      "profil": "system",
      "ecran": "Demo (kraftstoff/repository.js:3223)",
-     "beleg": "src/modules/fuhrpark/repository.js:1943"
+     "beleg": "src/modules/fuhrpark/repository.js:1944"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier geste : kv:state:fuhrpark (aucun signal hors écran)",
-    "beleg": "src/modules/fuhrpark/repository.js:2016",
+    "beleg": "src/modules/fuhrpark/repository.js:2017",
     "abgeleitet": "écriture du dernier geste"
    },
    "weiter": [],
@@ -28412,8 +28412,8 @@
    "titel_de": "Unbeantwortete Übergabe nach 14 Tagen",
    "ereignis": {
     "art": "frist",
-    "was": "zeitplan:src/modules/material/components/MaterialVerfolgung.jsx:171 (fehlgeschlageneKandidaten, 14 jours sans réponse) — src/modules/material/components/MaterialVerfolgung.jsx:180",
-    "beleg": "src/modules/material/components/MaterialVerfolgung.jsx:166",
+    "was": "zeitplan:src/modules/material/components/MaterialVerfolgung.jsx:172 (fehlgeschlageneKandidaten, 14 jours sans réponse) — src/modules/material/components/MaterialVerfolgung.jsx:181",
+    "beleg": "src/modules/material/components/MaterialVerfolgung.jsx:167",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -28421,7 +28421,7 @@
      "geste": "material.fehlschlagAutomatisch",
      "profil": "system",
      "ecran": "MaterialVerfolgung",
-     "beleg": "src/modules/material/components/MaterialVerfolgung.jsx:166"
+     "beleg": "src/modules/material/components/MaterialVerfolgung.jsx:167"
     }
    ],
    "endSignal": {
@@ -28696,7 +28696,7 @@
    "titel_de": "Rückgabe prüfen (Lager)",
    "ereignis": {
     "art": "eingabe",
-    "was": "klick · « Freigeben » — src/modules/material/components/MaterialVerfolgung.jsx:671",
+    "was": "klick · « Freigeben » — src/modules/material/components/MaterialVerfolgung.jsx:672",
     "beleg": "src/modules/material/repository.js:2989",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -28793,7 +28793,7 @@
    "titel_de": "Übergabe nachbearbeiten (Lager)",
    "ereignis": {
     "art": "eingabe",
-    "was": "klick · « Doch voll erhalten | Doch abgelehnt | Teilannahme » — src/modules/material/components/MaterialVerfolgung.jsx:766",
+    "was": "klick · « Doch voll erhalten | Doch abgelehnt | Teilannahme » — src/modules/material/components/MaterialVerfolgung.jsx:767",
     "beleg": "src/modules/material/repository.js:2978",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -28831,7 +28831,7 @@
    "titel_de": "Übergabe nachbearbeiten (Lager) (chefin)",
    "ereignis": {
     "art": "eingabe",
-    "was": "klick · « Material-Dashboard zurücksetzen » — src/modules/material/components/MaterialVerfolgung.jsx:571",
+    "was": "klick · « Material-Dashboard zurücksetzen » — src/modules/material/components/MaterialVerfolgung.jsx:572",
     "beleg": "src/modules/material/repository.js:2940",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -29420,7 +29420,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "variante gespeichert en attente",
-    "beleg": "src/modules/projekte/repository.js:533"
+    "beleg": "src/modules/projekte/repository.js:535"
    },
    "schritte": [
     {
@@ -29432,7 +29432,7 @@
    ],
    "endSignal": {
     "was": "Verlauf angenommen + cloche mb-ann au teamleiter (dispo:teamleiter)",
-    "beleg": "src/modules/projekte/repository.js:567"
+    "beleg": "src/modules/projekte/repository.js:569"
    },
    "weiter": [],
    "suite_hors": [],
@@ -29585,7 +29585,7 @@
    "ereignis": {
     "art": "signal",
     "was": "cloche abrechenbar / Rechnung bezahlt (rechnreg)",
-    "beleg": "src/modules/projekte/repository.js:750"
+    "beleg": "src/modules/projekte/repository.js:752"
    },
    "schritte": [
     {
@@ -29597,7 +29597,7 @@
    ],
    "endSignal": {
     "was": "Verlauf nachtrag_geaendert (zahlung)",
-    "beleg": "src/modules/projekte/repository.js:822"
+    "beleg": "src/modules/projekte/repository.js:824"
    },
    "weiter": [],
    "suite_hors": [],
@@ -29716,7 +29716,7 @@
    ],
    "endSignal": {
     "was": "statut eingereicht : Verlauf nachtrag_eingereicht + cloche NACHTRAG_EINGEREICHT_EMPFAENGER [chefin, statistiker]",
-    "beleg": "src/modules/projekte/repository.js:736"
+    "beleg": "src/modules/projekte/repository.js:738"
    },
    "weiter": [
     "projekte.ablauf.nachtragEntscheiden"
@@ -29765,7 +29765,7 @@
    ],
    "endSignal": {
     "was": "Verlauf nachtrag_genehmigt/abgelehnt ; cloche dispo:projektmanager ; genehmigt → NACHTRAG_ABRECHENBAR_EMPFAENGER [lnb, projektmanager]",
-    "beleg": "src/modules/projekte/repository.js:742"
+    "beleg": "src/modules/projekte/repository.js:744"
    },
    "weiter": [
     "projekte.ablauf.nachtragAbrechnen",
@@ -29791,7 +29791,7 @@
    "ereignis": {
     "art": "signal",
     "was": "cloche nachtrag_eingereicht (chefin)",
-    "beleg": "src/modules/projekte/repository.js:733"
+    "beleg": "src/modules/projekte/repository.js:735"
    },
    "schritte": [
     {
@@ -29803,7 +29803,7 @@
    ],
    "endSignal": {
     "was": "statut genehmigt/abgelehnt + cloches nachtrag_entschieden (projektmanager, auteur) et nachtrag_abrechenbar (lnb, projektmanager)",
-    "beleg": "src/modules/projekte/repository.js:752"
+    "beleg": "src/modules/projekte/repository.js:754"
    },
    "weiter": [
     "D2.ln.nachtragAbrechnen",
@@ -29866,7 +29866,7 @@
    ],
    "endSignal": {
     "was": "Nachtrag eingereicht + cloche nachtrag_eingereicht à dispo:chefin et dispo:statistiker",
-    "beleg": "src/modules/projekte/repository.js:733"
+    "beleg": "src/modules/projekte/repository.js:735"
    },
    "weiter": [
     "projekte.ablauf.nachtragEntscheidungGF"
@@ -29906,7 +29906,7 @@
    ],
    "endSignal": {
     "was": "Verlauf nachtrag_geaendert",
-    "beleg": "src/modules/projekte/repository.js:822"
+    "beleg": "src/modules/projekte/repository.js:824"
    },
    "weiter": [
     "projekte.ablauf.mehrleistungBestaetigen"
@@ -29968,7 +29968,7 @@
    ],
    "endSignal": {
     "was": "Verlauf projekt_geloescht / archiviert",
-    "beleg": "src/modules/projekte/repository.js:479"
+    "beleg": "src/modules/projekte/repository.js:481"
    },
    "weiter": [],
    "suite_hors": [],
@@ -30019,7 +30019,7 @@
    ],
    "endSignal": {
     "was": "Verlauf projekt_angelegt + événement jumeau neuer_auftrag ; variante erfasst",
-    "beleg": "src/modules/projekte/repository.js:365"
+    "beleg": "src/modules/projekte/repository.js:367"
    },
    "weiter": [
     "projekte.ablauf.machbarkeitAnnehmen",
@@ -30091,7 +30091,7 @@
    ],
    "endSignal": {
     "was": "Verlauf projekt_angelegt / projekt_geaendert / variante gespeichert",
-    "beleg": "src/modules/projekte/repository.js:363"
+    "beleg": "src/modules/projekte/repository.js:365"
    },
    "weiter": [
     "projekte.ablauf.machbarkeitAnnehmen",
@@ -30200,7 +30200,7 @@
    ],
    "endSignal": {
     "was": "Verlauf projekt_geloescht + Papierkorb + retrait des cloches des Nachträge",
-    "beleg": "src/modules/projekte/repository.js:479"
+    "beleg": "src/modules/projekte/repository.js:481"
    },
    "weiter": [],
    "suite_hors": [],
@@ -30239,7 +30239,7 @@
    ],
    "endSignal": {
     "was": "Verlauf projekt_geaendert",
-    "beleg": "src/modules/projekte/repository.js:400"
+    "beleg": "src/modules/projekte/repository.js:402"
    },
    "weiter": [
     "projekte.ablauf.lvLoseFuehren",

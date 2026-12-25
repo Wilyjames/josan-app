@@ -8994,7 +8994,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:projekte",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/projekte/repository.js:397"
+      "clefQuelle": "src/modules/projekte/repository.js:399"
      },
      {
       "was": "état final",
@@ -9031,7 +9031,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:projekte",
-      "clefQuelle": "src/modules/projekte/repository.js:397"
+      "clefQuelle": "src/modules/projekte/repository.js:399"
      },
      "endzustand": "le patch du second onglet est appliqué sur le projet frais relu dans la file après la collision : le budget du premier et le Soll-Personal du second sont tous deux présents"
     }
@@ -9368,7 +9368,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:projekte",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/projekte/repository.js:358"
+      "clefQuelle": "src/modules/projekte/repository.js:360"
      },
      {
       "was": "état final",
@@ -9405,7 +9405,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:projekte",
-      "clefQuelle": "src/modules/projekte/repository.js:358"
+      "clefQuelle": "src/modules/projekte/repository.js:360"
      },
      "endzustand": "la lecture est rejouée dans la file de state:projekte après la collision : les deux projets sont présents, rien de perdu"
     }
@@ -9703,7 +9703,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:kundenkataloge",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/projekte/repository.js:624"
+      "clefQuelle": "src/modules/projekte/repository.js:626"
      },
      {
       "was": "état final",
@@ -9740,7 +9740,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:kundenkataloge",
-      "clefQuelle": "src/modules/projekte/repository.js:624"
+      "clefQuelle": "src/modules/projekte/repository.js:626"
      },
      "endzustand": "le catalogue est relu dans la file après la collision et le second prix y est ajouté : les codes 250 et 275 sont présents pour le Kunde"
     }
@@ -19187,7 +19187,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund angeben — die Löschung wird protokolliert",
-    "quelle": "src/modules/projekte/repository.js:431"
+    "quelle": "src/modules/projekte/repository.js:433"
    },
    "lesen": [
     {
@@ -19209,7 +19209,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund angeben — die Löschung wird protokolliert",
-     "quelle": "src/modules/projekte/repository.js:431"
+     "quelle": "src/modules/projekte/repository.js:433"
     }
    ],
    "deckt": [

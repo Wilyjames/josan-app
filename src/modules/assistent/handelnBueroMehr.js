@@ -76,7 +76,7 @@ function fahrzeugIm(o, fahrzeuge) { const l = fahrzeugeImSatz(o.satz.replace(/:\
 async function terminLesen(o) {
   const q = wissen(o, "r_fuhrpark"); if (!q || !Array.isArray(q.fahrzeuge)) return { halt: "Die Fahrzeuge sind nicht gelesen. Es wird nichts geändert." };
   const i = o.satz.search(/:\s/u); const kopf = i > 0 ? o.satz.slice(0, i) : o.satz; const f = fahrzeugIm(o, q.fahrzeuge); const wann = periodeLesen(kopf, o.jetzt); const u = UHR.exec(kopf);
-  if (!f || !wann || wann.von !== wann.bis) return { halt: `Wily braucht ${f ? "einen Tag" : wann && wann.von === wann.bis ? "ein Kennzeichen" : "ein Kennzeichen und einen Tag"}. Zum Beispiel: Lege einen Werkstatt-Termin für ${f ? f.kennzeichen : "B-AB 123"} am 12.01.2027 um 8 Uhr an: Inspektion`, zeilen: [...(f ? [["Fahrzeug", f.kennzeichen]] : []), ...(wann ? [["Tag", spanne(wann)]] : [])] };
+  if (!f || !wann || wann.von !== wann.bis) return { halt: `Wily braucht ${f ? "einen Tag" : wann && wann.von === wann.bis ? "ein Kennzeichen" : "ein Kennzeichen und einen Tag"}. Zum Beispiel: Lege einen Werkstatt-Termin für ${f ? f.kennzeichen : "B-AB 123"} am 12.01.2027 um 8 Uhr an: Inspektion`, zeilen: [...(f ? [["Fahrzeug", f.kennzeichen]] : [["Fahrzeuge", kurz(q.fahrzeuge.filter((x) => x && !x.deletedAt && txt(x.kennzeichen)).map((x) => txt(x.kennzeichen)), 8)]].filter((z) => z[1])), ...(wann ? [["Tag", spanne(wann)]] : [])] };
   const was = [i > 0 ? txt(o.satz.slice(i + 1)) : /\btüv\b/iu.test(kopf) ? "TÜV-Termin" : "Werkstatt-Termin", u ? `${u[1].padStart(2, "0")}:${u[2] || "00"} Uhr` : ""].filter(Boolean).join(", ");
   const { ereignisFehler } = await import("../fuhrpark/logic.js"); const zeilen = [["Fahrzeug", f.kennzeichen], ["Tag", anzeigeTag(wann.von)], ["Was", was]]; const e = { fahrzeugId: f.id, typ: "wartung", datum: wann.von, beschreibung: was };
   const fehler = ereignisFehler(e); if (fehler) return { halt: fehler, zeilen };
@@ -96,7 +96,7 @@ async function protokollLesen(o) {
 
 // ---- 5. un écart sur un chantier -----------------------------------------------------
 async function abweichungLesen(o) {
-  const i = o.satz.search(/:\s/u); const kopf = i > 0 ? o.satz.slice(0, i) : o.satz; const text = i > 0 ? txt(o.satz.slice(i + 1)) : ""; const orte = orteImSatz(kopf, o.welt); const ort = orte[0] || null;
+  const i = o.satz.search(/:\s/u); const kopf = i > 0 ? o.satz.slice(0, i) : o.satz; const text = i > 0 ? txt(o.satz.slice(i + 1)).replace(/^(?:an|ein|auf):\s+(?=\S)/iu, "") : ""; const orte = orteImSatz(kopf, o.welt); const ort = orte[0] || null;
   if (!ort || !text) return { halt: "Wily braucht die Baustelle und was passiert ist. Zum Beispiel: Erfass eine Abweichung zu Hanau: Absperrung fehlte am Zugang", zeilen: ort ? [["Baustelle", ort]] : [] };
   const titel = text.length > 90 ? `${text.slice(0, 87).replace(/\s+\S*$/u, "")} …` : text;
   return { zeilen: [["Baustelle", ort], ["Abweichung", text]], offen: ["Einmal erfasst, bleibt sie im Register und wird dort geschlossen: das lässt sich nicht zurücknehmen."],

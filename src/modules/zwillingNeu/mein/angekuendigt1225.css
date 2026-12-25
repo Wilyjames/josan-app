@@ -16,3 +16,8 @@
 .zan :is(button):focus-visible,.zan-mehr:focus-visible{outline:.125rem solid var(--fokus);outline-offset:.125rem}
 .zan-leer{margin:0;padding:.625rem 0;font-size:var(--fs-sm);color:var(--tx-muted)}
 @container (max-width:30rem){.zan-zeile{grid-template-columns:minmax(0,1fr)}.zan-knopf{width:100%}}
+/* FONCTIONS-1 · 25.12. : dans la cloche ; la liste entière défile dans son bloc, les Meldungen dessous restent là */
+.zan-glocke{min-width:0;max-height:50vh;overflow-y:auto;padding:.625rem .75rem .75rem;border-bottom:1px solid var(--linie)}
+.zan-glocke h3{margin:0 0 .5rem;font-size:var(--fs-sm);font-weight:700;color:var(--tx-muted)}
+.zan-glocke .zan-zeile{grid-template-columns:minmax(0,1fr) auto}
+.zan-glocke .zan-knopf{width:auto}

@@ -8,7 +8,7 @@
 //  Un nom qui désigne deux personnes n'est pas choisi : il est dit. Une source pas lue n'est pas « personne » : elle est dite, et rien ne
 //  part. Un groupe ne se lit que par qui a l'écran correspondant dans son menu (droits d'aujourd'hui, `ansichtenVon`).
 // ============================================================
-import { kontoHandelnAn, laufIdNeu } from "./handelnKonto.js";
+import { nurMitKonto } from "./voll1224/kontoDa1225.js"; import { kontoHandelnAn, laufIdNeu } from "./handelnKonto.js";
 import { STUFE } from "../../lib/assistent/auftraege.js";
 import { ansichtenVon, darfSchreiben } from "../../lib/roles.js";
 import { isoWeek, isoDay, dayDate, berlinTag, anzeigeTag } from "../../lib/dates.js";
@@ -27,7 +27,13 @@ export const ERINNERT_TUER = "bestaetigungErinnert";
 const ZU_VIELE = 200;
 
 /** « Remind everyone who has not confirmed » : la phrase en allemand, pour le catalogue des ordres. AUS, ou allemand : la phrase elle-même. */
-export const satzDeutsch = (satz, welt = null) => (kontoHandelnAn() && (satzAufDeutsch(satz, { namen: leuteVon(welt).map((m) => m && m.name) }) || {}).satz) || satz;
+const LEUTE_WORT = "(?:alle[nr]?|(?:meine[mnr]|unsere[mnr]|unserm|de[mn])\\s+(?:leuten?|team|teams|mannschaft|mitarbeitern|kollegen|teamleitern|kolonne))(?![\\p{L}])", AN_SIE = new RegExp(`^${LEUTE_WORT}`, "iu"), SACHE = /(?:^|\s)(?:nachricht|mail|e-mail|notiz|aufgabe|brief|kommentar|bericht|auf|ein|rein|dazu)$/iu;
+/** A5 25.12 : « Schreib allen: … » und « Teil Alba mit: … » sind dasselbe wie « Sag allen: … » ; sie wurden nur eine Aufgabe. */
+export function schreibAlsSag(satz, welt = null) {
+  const s = txt(satz), m = /^((?:bitte\s+)?)(?:schreibe?|teile?)\s+((?:mal\s+|bitte\s+|kurz\s+)*)(?:an\s+)?([^:]{2,80}?)(\s+mit)?\s*:\s*(\S.*)$/isu.exec(s); if (!m || (/^(?:bitte\s+)?teil/iu.test(s) !== !!m[4])) return satz; const wem = m[3], erstes = wem.split(/[\s,]+/u)[0].toLowerCase();
+  if (SACHE.test(wem)) return satz; const name = erstes.length > 2 && leuteVon(welt).some((x) => txt(x && x.name).toLowerCase().split(/\s+/u).includes(erstes)); return name || AN_SIE.test(wem) ? `${m[1]}Sag ${wem}: ${m[5].charAt(0).toUpperCase()}${m[5].slice(1)}` : satz;
+}
+export const satzDeutsch = (satz, welt = null) => { if (!kontoHandelnAn()) return satz; const s = (satzAufDeutsch(satz, { namen: leuteVon(welt).map((m) => m && m.name) }) || {}).satz || satz; return schreibAlsSag(s, welt); };
 
 // ---- le texte ---------------------------------------------------------------
 /** Le texte de la nouvelle, sans les mots de l'ordre ; `null` si la phrase n'en porte pas. */
@@ -36,7 +42,8 @@ export function nachrichtText(satz) {
   const nachDoppelpunkt = /:\s+(\S.*)$/u.exec(s) || /:\s*(["„»«].*)$/u.exec(s);
   if (nachDoppelpunkt) return txt(nachDoppelpunkt[1].replace(/^["„“»«]+|["“”»«]+$/gu, "")) || null;
   const an = /^erinner\S*\s+.+?\s+an\s+(?!alle\b)(.+?)[.!]*$/iu.exec(s);
-  if (an) return `Erinnerung an ${an[1]}`;
+  if (an && /^(?:ihre|seine|deine|die)\s+bestätigung(?:en)?$/iu.test(txt(an[1]))) return "Bitte bestätige deine Schichten.";
+  if (an) return `Erinnerung an ${an[1].replace(/^(?:ihr|sein)(e[nmrs]?)?(?=\s)/iu, "dein$1")}`;   // A5 25.12 : « Erinnere Alba an ihren Ausweis » wird an Alba geschrieben
   const fordere = /^fordere\s+(.+?)\s+(?:von|bei)\s+.+?\s+an[.!]*$/iu.exec(s);
   if (fordere) return `Bitte einreichen: ${fordere[1].replace(/^(das|die|den)\s+/iu, "")}`;
   const mahne = /^mahne\s+(.+?)\s+(?:von|bei)\s+.+$/iu.exec(s);
@@ -192,7 +199,7 @@ export function empfaengerBefehl(befehl, satz, { welt = null, jetzt = new Date()
  */
 export async function empfaengerLesen(befehl, opt = {}) {
   let r;
-  try { r = await lesenUndBauen(befehl, opt); } catch { r = { ...befehl, blockiert: true, pruefungen: [...(befehl.pruefungen || []).filter((p) => p && p.art === "autonomie"), nein(befehl.gruppe && befehl.gruppe.art === GRUPPE.TAUSCH ? "Der Tausch ist nicht geprüft. Es wird nichts getauscht." : "Die Empfänger sind nicht gelesen. Es wird nichts gesendet.")] }; }
+  try { r = await nurMitKonto(await lesenUndBauen(befehl, opt), { welt: opt.welt, ...(opt.konto ? { konto: opt.konto } : {}) }); } catch { r = { ...befehl, blockiert: true, pruefungen: [...(befehl.pruefungen || []).filter((p) => p && p.art === "autonomie"), nein(befehl.gruppe && befehl.gruppe.art === GRUPPE.TAUSCH ? "Der Tausch ist nicht geprüft. Es wird nichts getauscht." : "Die Empfänger sind nicht gelesen. Es wird nichts gesendet.")] }; }
   if (!r || !r.gruppe || !/:vorbereitet$/.test(txt(befehl.auftrag && befehl.auftrag.id))) return r;
   // La Stufe ne permet que de préparer : les personnes et le texte se lisent, l'ordre reste « ouvrir l'écran ».
   return { ...r, auftrag: befehl.auftrag, blockiert: false, pruefungen: r.pruefungen.map((p) => (p.stand === "verweigert" ? { ...p, stand: "offen" } : p)) };

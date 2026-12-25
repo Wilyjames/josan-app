@@ -22,8 +22,8 @@ async function zeileVon(o, bsp) {
   if (D.planFehlt || D.planFrueher) return { zeilen, halt: `Nicht gelesen: ${D.planFehlt || D.planFrueher}. Es wird nichts geändert.` }; if (!D.jePerson) return { zeilen, halt: "Das kann nur, wer die Beträge je Person sieht." };
   if (!Array.isArray(D.azk)) return { zeilen, halt: NICHT };
   const ab = D.abschluss && D.abschluss[D.monat]; if (ab && ab.status === "geschlossen") return { zeilen, halt: `${monatText(D.monat)} ist abgeschlossen, der Entscheid ist eingefroren. Das geht: Öffne den Monat ${monatText(D.monat)} wieder` };
-  const z = D.azk.find((x) => x && String(x.maId) === String(p.person.maId)); zeilen.push(["Konto vorher", std(z ? z.saldoVor : 0)]);
-  if (!z) return { zeilen, halt: `${p.person.name} hat im ${monatText(D.monat)} keine Bewegung auf dem Arbeitszeitkonto.` };
+  const z = D.azk.find((x) => x && String(x.maId) === String(p.person.maId)); if (z) zeilen.push(["Konto vorher", std(z.saldoVor)]);
+  if (!z) return { zeilen, halt: `${p.person.name} hat im ${monatText(D.monat)} keine Mehr- oder Minusstunden aus Schichten, über die zu entscheiden ist. Von Hand gebuchte Stunden bleiben auf dem Konto stehen.` };
   return { z, D, p: p.person, zeilen };
 }
 const schritt = (o, A, monat, feld, wert, vorher, text) => ({ porte: AZK_TUER.ENTSCHEID, args: { maId: String(A.z.maId), name: A.p.name, monat, feld, wert, vorher, ...wer(o) }, text });

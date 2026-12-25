@@ -123,7 +123,7 @@ const SAETZE = [
   ["auf dem konto ist nichts angekommen", "ma_nachricht"], ["habe zu viel lohn bekommen", "ma_nachricht"], ["krankenkasse gewechselt zur aok", "ma_anliegen"],
   ["neue handynr 0151 0000005", "ma_daten"], ["heiße jetzt müller", "ma_anliegen"], ["schreib eva dass ich 10 minuten brauche", "ma_kollege"],
   ["sag allen treffpunkt ist verschoben auf 6", "ma_team_schreiben"], ["frag das büro ob ich den 2. januar frei kriege", "ma_frage"], ["unfall mit dem bus blechschaden", "ma_panne"],
-  ["bin ausgerutscht nichts passiert", "ma_unfall"], ["zug hat nicht gepfiffen", "ma_nachricht"], ["person im gleis", "ma_problem"],
+  ["bin ausgerutscht nichts passiert", "ma_unfall"], ["zug hat nicht gepfiffen", "ma_nachricht"], ["person im gleis", "112"],
   ["bauzaun vom wind umgeweht", "ma_problem"], ["kunde möchte morgen früher anfangen", "ma_problem"], ["haben 80 meter geschafft", "ma_buch"],
   ["beton kommt nicht", "ma_problem"], ["ln foto ist unscharf neu machen", "ma_nachricht"], ["passt alles für nächste woche", "ma_ja"],
   ["geht montag nicht aber dienstag", "ma_nachricht"], ["nee mach ich nicht den tausch", "ma_nachricht"], ["bin dabei am samstag", "ma_ja"],

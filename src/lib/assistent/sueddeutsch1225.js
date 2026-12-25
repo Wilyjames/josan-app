@@ -40,7 +40,13 @@ function laut(k) {
 /** « acht Uhr Komma nein neun » : das Komma wurde diktiert. Zwischen zwei Zahlen bleibt es ein Komma der Zahl (« acht komma fünf »). */
 const ZAHLWORT = /^(?:\d+|null|ein|eins|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf|\p{L}*(?:zehn|zig|hundert|tausend))$/iu;
 const EINS = "ein|zwei|drei|vier|fünf|sechs|sieben|acht|neun", WERT = { ein: 1, eins: 1, zwei: 2, drei: 3, vier: 4, fünf: 5, sechs: 6, sieben: 7, acht: 8, neun: 9 }, ZIG = "zwanzig|dreißig|vierzig|fünfzig|sechzig|siebzig|achtzig|neunzig";
+const ORD = ["", "ersten", "zweiten", "dritten", "vierten", "fünften", "sechsten", "siebten", "achten", "neunten", "zehnten", "elften", "zwölften", "dreizehnten", "vierzehnten", "fünfzehnten", "sechzehnten", "siebzehnten", "achtzehnten", "neunzehnten", "zwanzigsten", ...["ein", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun"].map((e) => `${e}undzwanzigsten`), "dreißigsten", "einunddreißigsten"];
+/** « am einundzwanzigsten zwölften » → « am 21.12. » : Tag und Monat, beide als Zahlwort. */
+const tagMonat = (s) => s.replace(new RegExp(`(^|\\s)(${[...ORD.slice(1)].sort((a, b) => b.length - a.length).join("|")})\\s+(${ORD.slice(1, 13).join("|")})(?!\\p{L})`, "giu"), (g, v, t, m) => `${v}${String(ORD.indexOf(t.toLowerCase())).padStart(2, "0")}.${String(ORD.indexOf(m.toLowerCase())).padStart(2, "0")}.`);
 export function diktiert(satz) {
+  return tagMonat(inEinWort(satz));
+}
+function inEinWort(satz) {
   return String(satz || "").replace(new RegExp(`(^|\\s)(${EINS})\\s+und\\s+(${ZIG})(ste[nrs]?)?(?!\\p{L})`, "giu"), "$1$2und$3$4")   // « zwei und zwanzigsten »
     .replace(new RegExp(`(^|\\s)a\\s+(${EINS})\\s*tausend(?:\\s*und)?\\s*(${EINS}s?)(?:\\s*,?\\s*nein,?\\s+(${EINS}s?))?(?!\\p{L})`, "giu"), (g, v, t, e, n) => `${v}A-${WERT[t.toLowerCase()]}00${WERT[(n || e).toLowerCase()]}`)   // « a neun tausend zwei nein drei » : die A-Nummer
     .replace(new RegExp(`(^|\\s)(?:(${EINS})und)?(${ZIG})st(?:e|en|er)?\\s+(?:kalender)?woche(?!\\p{L})`, "giu"), (g, v, e, z) => `${v}KW ${ZIG.split("|").indexOf(z.toLowerCase()) * 10 + 20 + (e ? WERT[e.toLowerCase()] : 0)}`)   // « zweiundfünfzigste Woche »
