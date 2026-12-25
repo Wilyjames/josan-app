@@ -43,5 +43,5 @@ Chacun remplit ici sa ligne : FINI + preuve (sha, essai, image), ou MANQUE + quo
 - **Concept 2 n° 10 : MANQUE** la pose de 017800 et la preuve en production et dans la ville. Dans l'app montée, 1440 et 390 : réglé, le lendemain « Zuletzt gelöst », aussi chez une collègue, puis « Wieder offen » en tête avec son bouton. « Person eingeteilt · geprüft. Fahrt fehlt noch. » y est. La carte du dossier dans Wily ne le dit pas encore (SMART-1).
 
 ### Concept 1 n° 1 · Fuhrpark, Kraftstoff, Material (A4, 08:20)
-MANQUE, table geste par geste dans ZWILLING-ECRAN-GESTE-1225.md. Fait : 12 gestes joués base relue (574df339cc4), les autres gestes qui touchent plan, stock ou véhicule ont la phrase dans l'app. Il manque : la pose et la relecture en production ; presser les gestes notés EXISTE ; la phrase avant le geste dans la ville ; l'app du Mitarbeiter.
+MANQUE, table geste par geste dans ZWILLING-ECRAN-GESTE-1225.md. Fait : 11 gestes joués base relue (574df339cc4), les autres gestes qui touchent plan, stock ou véhicule ont la phrase dans l'app. Il manque : la pose et la relecture en production ; presser les gestes notés EXISTE ; la phrase avant le geste dans la ville ; l'app du Mitarbeiter.
 

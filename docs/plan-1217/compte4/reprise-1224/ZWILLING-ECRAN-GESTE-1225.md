@@ -38,7 +38,7 @@ Ordre de travail : 1. la phrase fausse du jour même ; 2. LN ; 3. une Schicht ab
 ## Fuhrpark, Kraftstoff, Material · A4, 25.12.2026, 08:15
 
 Lot : c4/a4-loesen-ressourcen-1224 @ 574df339cc4. Clés existantes, pas de migration. Pas encore en production : aucune ligne n'est FINIE au sens du Chef avant la pose et la relecture avec la clé allumée.
-« JOUÉ » = bouton pressé dans l'app sur le banc, base relue, à 1440 et 390, clair et sombre. « EXISTE » = dans le code, bouton pas pressé au banc. « RIEN À RÉGLER » = le geste ne change ni plan, ni stock, ni véhicule ; la question de l'app dit déjà ce qui se passe.
+« JOUÉ » = bouton pressé dans l'app sur le banc, base relue. Reparatur erledigt, Schaden, Vorschlag ablehnen et Tankgeld freigeben : 1440 clair et 390 sombre ; Rückgabe je Baustelle : 1440 clair, 390 clair et sombre ; les autres : 1440 et 390, clair et sombre. « EXISTE » = dans le code, bouton pas pressé au banc. « RIEN À RÉGLER » = le geste ne change ni plan, ni stock, ni véhicule ; la question de l'app dit déjà ce qui se passe.
 Images : planspiel-direkt-1223/prets/images-a4-vor-geste. Banc : scripts/josan-handeln-1223/folgen-haus-app.mjs.
 « Im Zwilling » : seulement où le cas existe déjà avant le geste (« Stattdessen … »). Ailleurs la ville réglerait un manque qui n'existe pas encore ; après le geste, le cas y est.
 
@@ -47,7 +47,8 @@ Images : planspiel-direkt-1223/prets/images-a4-vor-geste. Banc : scripts/josan-h
 | Fuhrpark | Fahrer wechseln | qui n'a plus de véhicule, combien de jours, dès quand | Wechseln und <Kennzeichen> an <Name> geben, retour | JOUÉ (Fuhrpark, Chefin) |
 | Fuhrpark | Fahrzeug löschen | le conducteur et les Fahrten inscrites | Löschen und Ersatzauto geben, retour de la solution | JOUÉ |
 | Fuhrpark | Panne eintragen | le conducteur et les Fahrten du jour | Speichern und tauschen, retour | JOUÉ |
-| Fuhrpark | Neue Periode ; Reparatur erledigt | oui | phrase seule dans le cas joué ; un bouton si quelqu'un manque de véhicule | JOUÉ |
+| Fuhrpark | Reparatur erledigt | oui | phrase seule dans le cas joué ; un bouton si quelqu'un manque de véhicule | JOUÉ |
+| Fuhrpark | Neue Periode | oui | phrase seule dans le cas joué | EXISTE : phrase vue, geste pas pressé |
 | Fuhrpark | Zuordnung ändern, löschen ; Protokoll unterschreiben, widerrufen ; ist zurück ; Reparatur ablehnen | oui | oui, si quelqu'un perd son véhicule | EXISTE |
 | Fuhrpark | Anfrage bewilligen, ablehnen ; TÜV neu ; Führerschein ; Versicherung löschen | oui | phrase seule | EXISTE |
 | Fuhrpark | Dokument, Ereignis ou Kosten löschen ; Bußgeld ; Reparatur freigeben | dans la question de l'app | — | RIEN À RÉGLER |
