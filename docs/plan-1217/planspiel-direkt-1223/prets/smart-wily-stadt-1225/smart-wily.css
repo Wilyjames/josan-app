@@ -1,0 +1,99 @@
+/* Smart + Wily in der Stadt (MAQUETTE, 25.12.2026). Alles unter .sw ; Farben und Maße sind die Variablen der Stadt (--p1, --p2, --p3, --mint, --gold, --rot, --gelb, --txt, --txt2, --txt3, --haar, --r2). */
+.sw{display:flex;flex-direction:column;height:100%;min-height:0;background:var(--p1);color:var(--txt);font:400 14px/1.45 Inter,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+.sw *{box-sizing:border-box}
+.sw h2,.sw h3,.sw p,.sw ul{margin:0;padding:0;list-style:none}
+.sw button,.sw input{font:inherit;color:inherit;background:none;border:0;margin:0;padding:0}
+.sw button{cursor:pointer;text-align:start}
+.sw :focus-visible{outline:2px solid var(--mint);outline-offset:2px;border-radius:var(--r1)}
+.sw-mitte{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 20px;scrollbar-width:none}
+/* Kopf */
+.sw-kopf{padding:16px 0 14px}
+.sw-kopf h2{display:flex;align-items:baseline;gap:10px;font-size:23px;font-weight:600;line-height:1.2;letter-spacing:-.02em}
+.sw-kopf h2 span{color:var(--gold)}
+.sw-kopf p{margin-top:5px;color:var(--txt2)}
+.sw-balken{display:flex;gap:3px;height:4px;margin-top:12px}
+.sw-balken i{border-radius:2px}
+/* Fälle : der erste offen, mit vollem Knopf ; die zwei danach je eine Zeile mit ihrem Knopf */
+.sw-fall{padding:11px 0;border-top:1px solid var(--haar)}
+.sw-fall h3{font-size:14.5px;font-weight:600;line-height:1.35}
+.sw-ort{color:var(--txt2);font-size:13px}
+.sw-loes{color:var(--txt)}
+.sw-effekt{color:var(--mint);font-size:13px}
+.sw-fall[data-vorn]{margin:0 -8px;padding:14px 16px 8px;border:1px solid color-mix(in srgb,var(--gold) 34%,transparent);border-radius:16px;background:linear-gradient(180deg,color-mix(in srgb,var(--gold) 6%,var(--p2)),var(--p2) 62%)}
+.sw-fall[data-vorn] h3{font-size:17px;letter-spacing:-.01em}
+.sw-fall[data-vorn] .sw-loes{margin-top:12px;font-weight:500}
+.sw-fall[data-vorn]+.sw-fall{border-top-color:transparent}
+.sw .sw-ja{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;margin-top:14px;padding:0 16px;border-radius:12px;background:var(--mint);color:#06231b;font-weight:600;text-align:center}
+.sw .sw-ja:hover{background:color-mix(in srgb,var(--mint) 88%,#fff)}
+.sw-neben{display:flex;justify-content:center;gap:22px;margin-top:4px}
+.sw .sw-still{min-height:36px;color:var(--txt2);font-size:13px;font-weight:500}
+.sw .sw-still:hover{color:var(--txt)}
+.sw-zeile{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 14px}
+.sw-zeile .sw-loes{font-size:13px;color:var(--txt2)}
+.sw .sw-tun{min-height:38px;padding:0 14px;border-radius:10px;background:var(--p3);font-weight:600;font-size:13px;text-align:center;white-space:nowrap}
+.sw .sw-tun:hover{background:color-mix(in srgb,var(--p3) 80%,#fff 20%)}
+.sw-taten{display:grid;justify-items:stretch}
+.sw .sw-taten .sw-still{min-height:28px;color:var(--txt3);font-size:12.5px;text-align:center}
+.sw-andere{margin-top:8px;border-top:1px solid var(--haar)}
+.sw-andere button{display:block;width:100%;min-height:44px;padding:9px 0;border-bottom:1px solid var(--haar);font-weight:500}
+.sw-andere button:last-child{border-bottom:0;padding-bottom:0}
+.sw-andere small{display:block;color:var(--txt2);font-size:12.5px;font-weight:400}
+/* Beweis */
+.sw-getan{display:grid;grid-template-columns:18px minmax(0,1fr);gap:0 10px;padding:12px 0 14px;border-top:1px solid var(--haar)}
+.sw-getan>svg{width:18px;height:18px;margin-top:1px;color:var(--mint)}
+.sw-getan b{font-weight:600}
+.sw-getan em{color:var(--mint);font-style:normal;font-weight:600}
+.sw-getan p+p{display:flex;gap:18px}
+.sw-getan .sw-still{min-height:30px}
+/* nicht gelesen */
+.sw-fehlt{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 14px;margin:0 0 14px;padding:12px 0;border-top:1px solid var(--haar)}
+.sw-fehlt b{color:var(--gelb);font-weight:600}
+.sw-fehlt p{color:var(--txt2);font-size:13px}
+/* nichts offen */
+.sw-leer{padding:18px 0 20px;border-top:1px solid var(--haar)}
+.sw-leer p+p{margin-top:4px;color:var(--txt2)}
+/* der Rest : ruhig, nichts verschwindet */
+.sw-mehr{display:flex;align-items:center;gap:20px;border-top:1px solid var(--haar)}
+.sw-mehr button{min-height:46px;color:var(--txt2);font-weight:500;font-size:13px}
+.sw-mehr button:first-child{margin-right:auto;color:var(--txt)}
+.sw-mehr button:hover{color:var(--txt)}
+.sw-motoren{border-top:1px solid var(--haar)}
+.sw-motoren summary{display:flex;align-items:center;gap:8px;min-height:46px;cursor:pointer;list-style:none;font-size:13px;font-weight:500}
+.sw-motoren summary::-webkit-details-marker{display:none}
+.sw-motoren summary span{color:var(--txt2);font-weight:400}
+.sw-motoren summary svg{width:14px;height:14px;margin-left:auto;color:var(--txt3);transition:transform var(--ruhig)}
+.sw-motoren[open] summary svg{transform:rotate(90deg)}
+.sw-motoren h4{margin:4px 0 0;color:var(--txt3);font-size:12.5px;font-weight:500}
+.sw-motoren ul{margin:0 0 8px}
+.sw-motoren li button{display:flex;align-items:center;gap:10px;width:100%;min-height:36px;font-size:13.5px}
+.sw-motoren li small{margin-left:auto;color:var(--txt2);font-size:12.5px}
+.sw-pkt{flex:none;width:7px;height:7px;border-radius:50%;background:var(--t)}
+/* Wily : immer unten, immer da */
+.sw-wily{flex:none;padding:12px 20px 16px;border-top:1px solid var(--haar);background:var(--p1)}
+.sw-fragen{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.sw-fragen button{min-height:32px;padding:0 11px;border-radius:16px;background:var(--p2);color:var(--txt2);font-size:12.5px;font-weight:500}
+.sw-fragen button:hover{color:var(--txt);background:var(--p3)}
+.sw-feld{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 6px 0 12px;border:1px solid color-mix(in srgb,var(--gold) 40%,transparent);border-radius:24px;background:var(--p2)}
+.sw-feld:focus-within{border-color:var(--gold)}
+.sw-kugel{flex:none;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff 0 6%,#f6dfa8 14%,#c49a45 38%,#3a2d14 62%,#0d1622 84%);box-shadow:0 0 0 1px #f1ca7e55,0 0 12px #f1ca7e33}
+.sw .sw-feld input[aria-label]{flex:1;width:auto;min-width:0;height:44px;min-height:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;outline:0;font-size:14px}
+.sw-feld input::placeholder{color:var(--txt2);opacity:1}
+.sw .sw-rund{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;color:var(--txt2)}
+.sw .sw-rund svg{width:18px;height:18px}
+.sw .sw-senden{background:var(--gold);color:#2a1e05}
+.sw-antwort{max-height:min(46vh,340px);margin-bottom:12px;overflow-y:auto;scrollbar-width:none}
+.sw-frage{display:flex;align-items:center;gap:10px;margin-bottom:8px;color:var(--txt2);font-size:13px}
+.sw-frage button{margin-left:auto}
+.sw-antwort h3{font-size:15px;font-weight:600;line-height:1.35}
+.sw-antwort li{padding:8px 0;border-bottom:1px solid var(--haar)}
+.sw-antwort li:last-child{border-bottom:0}
+.sw-antwort li span{display:block;color:var(--txt2);font-size:13px}
+/* Telefon : das Blatt über der Stadt ; halb = der erste Fall mit seinem Knopf und Wily, ganz = alles */
+@media (max-width:600px){
+  .sw-mitte{padding:0 16px}.sw-wily{padding:10px 16px 12px}
+  .sw-kopf{padding:4px 0 12px}.sw-kopf h2{font-size:21px}
+  .sw .sw-ja{min-height:48px;font-size:15px}.sw .sw-tun,.sw .sw-still,.sw .sw-taten .sw-still,.sw-mehr button,.sw-motoren li button{min-height:44px}
+  .sw-fragen button{min-height:40px;padding:0 13px;border-radius:20px;font-size:13px}.sw .sw-feld input[aria-label]{font-size:16px}.sw .sw-rund{width:44px;height:44px}
+  .sw[data-blatt="halb"] :is(.sw-fragen,.sw-balken){display:none}
+}
+@media (prefers-reduced-motion:reduce){.sw *{transition:none!important}}
