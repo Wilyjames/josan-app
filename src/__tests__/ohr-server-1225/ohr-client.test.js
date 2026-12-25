@@ -21,7 +21,7 @@ describe("ohrHoeren", () => {
   it("« kein Modell » : der Ton geht nicht hinaus", async () => { setSmartSchalterLeser(() => ({ "smart.kein_modell": "ein" })); try { let n = 0; expect(ohrBereit(JA(), null)).toBe(false); expect(await ohrHoeren({ ton: ton(), aufruf: async () => { n++; return { data: { text: "x" } }; } })).toBe(null); expect(n).toBe(0); } finally { setSmartSchalterLeser(null); } });
   it("WAV 16 kHz, Baustellen zuerst ; Text kommt zurück", async () => {
     let b; const t = await ohrHoeren({ ton: ton(20000), namen: { personen: ["Enno Sandmark"], baustellen: ["Testdorf BÜ"] }, aufruf: async (x) => { b = x; return { data: { text: " Wer arbeitet morgen? " } }; } });
-    expect(t).toBe("Wer arbeitet morgen?"); expect(b.namen).toEqual(["Testdorf BÜ", "Enno Sandmark"]); const w = Buffer.from(b.ton, "base64"); expect([w.length, w.toString("latin1", 0, 4), w.readUInt32LE(24), w.readInt16LE(44)]).toEqual([40044, "RIFF", 16000, 0]); expect(wavBase64(ton(20000))).toBe(w.toString("base64"));
+    expect(t).toBe("Wer arbeitet morgen?"); expect(b.namen).toEqual(["Testdorf BÜ", "Enno Sandmark"]); expect(b.sprache).toBe("de"); const w = Buffer.from(b.ton, "base64"); expect([w.length, w.toString("latin1", 0, 4), w.readUInt32LE(24), w.readInt16LE(44)]).toEqual([40044, "RIFF", 16000, 0]); expect(wavBase64(ton(20000))).toBe(w.toString("base64"));
   });
   it("zu langsam, Panne, zu lang : null, das Gerät hört selbst ; ohne Recht oder Kontingent wird nicht weiter gefragt", async () => {
     let ab = false; expect(await ohrHoeren({ ton: ton(), frist: 10, aufruf: (_b, s) => new Promise(() => { s.addEventListener("abort", () => { ab = true; }); }) })).toBe(null); expect(ab).toBe(true); expect(ohrBereit(JA(), null)).toBe(true);
