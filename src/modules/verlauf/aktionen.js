@@ -1455,6 +1455,7 @@ const AKTION_ANDERSWO = {
 export const AKTION_HISTORISCH = [
   // A5 (23.12.2026) : écrits par des fonctions du serveur seulement ; aucun code de l'app ne les émet, le journal en porte.
   "abwesenheit_erfasst", "konto_verknuepft", "ln_mail_versendet", "profile_ausgetreten", "sicherheitsrisiko_gemeldet",
+  "unterwegs_gemeldet", "feierabend_gemeldet", "psa_bestaetigt", "psa_bestaetigung_zurueckgenommen",   // JUMEAU-1 (25.12) : 20261224022800
   "aufbewahrung_purge", "notifications_gelesen_purge", "v2_lesejournal_purge", "antraege_umbenannt", "sonstige_antraege_umbenannt",
   // 03.09.2026 (15 h 30) — les six de l'onglet Konditionen (LohnBereich.jsx).
   // Plus émises depuis le passage au souligné ; le journal du 17.08 en porte.
