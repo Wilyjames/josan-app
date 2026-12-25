@@ -18,7 +18,7 @@ import { mitGemeint } from "../../lib/zwilling/loesen/meldung.js";
 import { bilanz } from "../../lib/zwilling/bilanz1225.js";
 import DatumFeld from "../DatumFeld.jsx"; import JosanWahl from "../../modules/gemeinsam/JosanWahl.jsx";
 import DossierStand from "./DossierStand.jsx"; import { dossierAn } from "./schalter.js";
-import { beweisLegen, beweisNeu, beweisWeg, einmalDruecken, erledigtAbonnieren, erledigtLegen, erledigtLesen, laeuftHier, laeuftSetzen, schluessel } from "./erledigt.js";
+import { beweisLegen, beweisNeu, beweisWeg, einmalDruecken, erledigtAbonnieren, erledigtLegen, erledigtLesen, laeuftHier, laeuftSetzen, schluessel, wiederSatz } from "./erledigt.js";
 import Beweis, { Schritte } from "./Beweis.jsx";
 import "../../modules/smart/loesen1224.css"; import "./loesungen.css";
 
@@ -97,7 +97,7 @@ function Stelle({ wer, ursache, alle: roh, onErledigt, klein = false, kleid = "l
   const [dinge] = useState(roh), ort = schluessel(ursache, dinge, wer);
   const [alle, setAlle] = useState(false), [auf, setAuf] = useState(null), [laeuft, setLaeuft] = useState(""), [satz, setSatz] = useState(null), [werAuf, setWerAuf] = useState(false), amWerk = useRef(false), lebt = useRef(true), [lage, setLage] = useState({ nr: 0, geht: null }), [gerechnet, setGerechnet] = useState(0), [runde, setRunde] = useState(0), [wo, setWo] = useState("");
   useEffect(() => { lebt.current = true; return () => { lebt.current = false; }; }, []);
-  const lesen = () => erledigtLesen(ort), fertig = useSyncExternalStore(erledigtAbonnieren, lesen, lesen), [merk, setMerk] = useState(() => merkzettel(wer)) /* der Zettel dieser Zeichnung : kein Knopf springt */, vonHand = useRef(false), knoepfe = useMemo(() => (dinge.length && wer.drole ? knoepfeFuer(ursache, dinge, wer, { zeilen: false, geht: lage.geht, gelernt: merk }).knoepfe : []), [ursache, dinge, wer.drole, wer.schreibRechte, lage, merk]);   // eslint-disable-line react-hooks/exhaustive-deps -- `wer` trägt die Uhr, sie ändert keinen Knopf
+  const lesen = () => erledigtLesen(ort), fertig = useSyncExternalStore(erledigtAbonnieren, lesen, lesen), lesenWieder = () => wiederSatz(ursache, dinge), fremd = useSyncExternalStore(erledigtAbonnieren, lesenWieder, lesenWieder), [merk, setMerk] = useState(() => merkzettel(wer)) /* der Zettel dieser Zeichnung : kein Knopf springt */, vonHand = useRef(false), knoepfe = useMemo(() => (dinge.length && wer.drole ? knoepfeFuer(ursache, dinge, wer, { zeilen: false, geht: lage.geht, gelernt: merk }).knoepfe : []), [ursache, dinge, wer.drole, wer.schreibRechte, lage, merk]);   // eslint-disable-line react-hooks/exhaustive-deps -- `wer` trägt die Uhr, sie ändert keinen Knopf
 
   // Wie in der Stadt (planspielFassung/loesen/empfang.js) : erst die Knöpfe, dann lesen, was hier wirklich geht ; ein Knopf, der gleich nein sagt, fällt weg. Eine Zeile einer Liste (`klein`) liest nichts : dort sagt der Druck, was fehlt.
   useEffect(() => {
@@ -121,7 +121,7 @@ function Stelle({ wer, ursache, alle: roh, onErledigt, klein = false, kleid = "l
   }); };
   const zurueck = () => lauf("zurueck", () => tueren.zuruecknehmen(fertig.zurueck, fertig.getan, tueren.werJetzt()), (r) => { if (r.getan.length) { beweisWeg(ort); druckZurueck(fertig.gewaehlt, wer); erledigtLegen(ort, null); setSatz({ text: r.text, nein: false, nicht: r.nicht }); } else setSatz({ text: r.text, nein: true, nicht: [] }); });
   const druck = (k) => { setSatz(null); if ((k.eingabe && k.eingabe.length) || k.bestaetigen) setAuf((x) => (x && x.id === k.id ? null : k)); else { setAuf(null); los(k); } };
-  const beweis = fertig && fertig.beweis, wieder = !!beweis && beweis.stand === "offen", zeigtFertig = !!fertig && !wieder;   // die Quelle sagt : das Problem steht noch da. Dann stehen auch seine Knöpfe wieder da
+  const beweis = fertig && fertig.beweis, eigen = !!beweis && beweis.stand === "offen", satzWieder = eigen ? beweis.satz : fertig ? "" : fremd, wieder = !!satzWieder, zeigtFertig = !!fertig && !wieder;   // die Quelle sagt : das Problem steht noch da. Dann stehen auch seine Knöpfe wieder da
   // « Ja » zu Wily : derselbe Druck wie der Finger, also auch dieselbe Rückfrage und dasselbe Feld. Der Merker steht außerhalb der Zeichnung (erledigt.js) : neu gezeichnet oder neu eingehängt drückt nicht noch einmal.
   const ja = druecken && typeof druecken === "object" ? { id: String(druecken.id || ""), nr: String(druecken.nr ?? "") } : { id: druecken || "", nr: "" };
   useEffect(() => { const k = ja.id ? knoepfe.find((x) => x.id === ja.id) : null; if (k && einmalDruecken(ort, k.id, ja.nr) && !zeigtFertig && !laeuftHier(ort)) queueMicrotask(() => { vonHand.current = false; druck(k); }); else if (ja.id && !k && !zeigtFertig && knoepfe.length) queueMicrotask(() => setSatz((s) => s || { text: tt("Das geht hier gerade nicht. Wähl bitte, was jetzt passt."), nein: false, nicht: [] })); }, [ja.id, ja.nr, ort, knoepfe.length]);   // eslint-disable-line react-hooks/exhaustive-deps -- nur ein neues « Ja » oder andere Sachen
@@ -146,7 +146,7 @@ function Stelle({ wer, ursache, alle: roh, onErledigt, klein = false, kleid = "l
     <button key={k.id} type="button" className={klasse} data-loesung={k.id} title={k === haupt && (k.gelernt || !klein) ? k.gelernt : k.wirkung} disabled={!!laeuft} aria-busy={laeuft === k.id || undefined} aria-expanded={(k.eingabe && k.eingabe.length) || k.bestaetigen ? !!auf && auf.id === k.id : undefined} onClick={(e) => { e.stopPropagation(); vonHand.current = true; druck(k); }}>{klein && !ganz ? k.kurz || k.knopf : k.knopf}</button>);
   return (
     <div className="loes" data-anker="loesen" data-ursache={ursache} data-einzeln={einzeln ? "" : undefined} data-beweis={wieder ? "offen" : undefined}>
-      {wieder ? <p className="loes-w nein" role="status"><b>{beweis.satz}</b></p> : null}
+      {wieder ? <p className="loes-w nein" role="status"><b>{satzWieder}</b></p> : null}
       {wo && !wieder ? <p className="loes-w loes-wo" role="status" data-loesen="wo">{wo}</p> : null}
       {einzeln && !vorn ? <p className="loes-wirkung">{(wirkungen && wirkungen[haupt.id]) || haupt.wirkung}</p> : null}
       <div className="loes-haupt">{vorn ? neben : null}{taste(haupt, klein ? kleid : vorn ? "loes-weg" : "loes-ja")}{sicht.map((k) => taste(k, "loes-weg"))}{sicht.length < andere.length ? <button type="button" className="loes-weg" data-loesen="mehr" aria-expanded="false" onClick={() => setAlle(true)}>{tt(einzeln ? "Andere Lösung" : "Mehr")}</button> : null}{vorn ? null : neben}</div>

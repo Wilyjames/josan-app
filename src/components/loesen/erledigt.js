@@ -22,5 +22,10 @@ export async function beweisLegen(k, r, melden = () => {}) {
 }
 export function beweisWeg(k) { const x = LAUF.get(k); LAUF.delete(k); if (x && x.l) x.l.aus(); }
 export const beweisNeu = (k) => { const x = LAUF.get(k); return x && x.l ? x.l.neu() : undefined; };
-/** Was gerade wieder offen ist : { [ding.id]: Satz } — die Liste stellt es nach oben. */
-export function wiederOffen() { const aus = {}; for (const x of DA.values()) if (x && x.beweis && x.beweis.stand === "offen") for (const [id] of x.beweis.offen) aus[id] = x.beweis.satz; return aus; }
+/** « person », « absage » und « niemand » sind dasselbe Problem (hier fehlt jemand) ; sonst gilt eine Rückkehr nur für ihre eigene Ursache : dieselbe Schicht ohne Zusage ist eine andere Sache. */
+const FEHLT = new Set(["person", "absage", "niemand"]);
+export const wiederId = (ursache, id) => `${FEHLT.has(ursache) ? "person" : ursache}¦${id}`;
+/** Was gerade wieder offen ist : { [wiederId]: Satz } — die Liste stellt es nach oben. */
+export function wiederOffen() { const aus = {}; for (const [k, x] of DA) if (x && x.beweis && x.beweis.stand === "offen") for (const [id] of x.beweis.offen) aus[wiederId(k.split("¦")[3], id)] = x.beweis.satz; return aus; }
+/** Derselbe Satz für eine Zeile, die diese Sachen zusammen mit anderen trägt (« Zwei Stellen fallen heute aus ») ; "" : nichts davon ist wieder offen. */
+export function wiederSatz(ursache, dinge) { const w = wiederOffen(), d = dinge.find((x) => w[wiederId(ursache, x.id)]); return d ? w[wiederId(ursache, d.id)] : ""; }
