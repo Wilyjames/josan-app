@@ -70,6 +70,11 @@ const EHRLICH = /^(?:(?:ma_)?[wx]|st):/u, EHRLICH_HEUTE = /^(?:koo-f7|unterwegs|
 /** Die Regeln suchten einen Namen, der keiner ist (« „Doktor“ finde ich nicht »), oder sagen selbst, dass sie nichts taten : das ist keine Lesart. */
 const KEIN_NAME = /^„(?:[^“]*[^\p{L}“])?(?:doktor|arzt|ärztin|zettel|papier|plan|woche?|schicht|chef|büro|wetter|kunde|auto|\p{L}*(?:leuchten?|lampen?|gitter|baken?|helme?|westen?|nummer|beleg|schein|weg|straße))(?![\p{L}])[^“]*“[^“]*finde\s+ich\s+nicht/iu;
 export const namenlos = (y) => { const k = String((y && y.antwort && y.antwort.kopf) || ""); return /^(?:Das habe ich nicht gemacht|Diese Angabe kenne ich nicht)/u.test(k) || KEIN_NAME.test(k); };
+/** « Wer nimmt den Dario mit, und wann holt der ihn ab » : als Ganzes sicher eine Frage, die Hälften nicht : der Satz bleibt ganz. */
+export function bleibtGanz(q, teile, { drole = null, woerter = null } = {}) {
+  if (!drole || !trainiertAn() || !leser || typeof leser.klassen !== "function") return false; const k = (s) => leser.klassen(s, { drole, woerter })[0] || { id: "nix", sicher: 0 };
+  try { const g = k(q); return g.sicher >= 0.75 && /-f\d+$/u.test(g.id) && !teile.every((s) => { const t = k(s); return t.sicher >= Math.min(0.8, g.sicher) && t.id !== "nix"; }); } catch { return false; }
+}
 /** Wily hat den Satz schon geputzt (Mundart, « nein, Mittwoch ») : gelesen wird der geputzte, solange es derselbe Satz ist ; hat eine Regel ihn umgeschrieben, der gesagte. */
 export function geputztLesen(neu, roh) { const a = inhalt(schriftdeutsch(roh, new Date())), b = new Set(inhalt(neu)); return !roh || (a.length && a.filter((w) => b.has(w)).length / a.length >= 0.6) ? neu : roh; }
 /** `heute()` → die Klasse, die Wily ohne das Modell läse (« g:po_ein », « plan-f1 », …), oder null, wenn er nichts versteht. */

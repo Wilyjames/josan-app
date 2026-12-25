@@ -17,11 +17,11 @@ import { gesteVon, gesteDeckel, gestenAlle, _bancGestenLeeren } from "../gesten.
 import { ausloeserAlle, wirkungKarteSetzen, _bancLaufLeeren } from "../lauf.js";
 import { notificationsRepository } from "../../../modules/notifications/repository.js";
 import { DOMAENE } from "../wirkung/index.js";
-import { ALLE_TUEREN_GESTEN, ALLE_TUEREN_SCHALTER, _alleTuerenVergessen } from "../wirkung/alleTueren1225.js";
+import { ALLE_TUEREN_GESTEN, ALLE_TUEREN_SCHALTER, _alleTuerenVergessen, _anfangSetzen } from "../wirkung/alleTueren1225.js";
 import { kurzHash } from "../../../modules/zwillingZustand/kurzHash.js";
 import { ALLE_TUEREN_WARUM } from "../wirkung/alleTuerenWarum1225.js";
 import { ABLAUF_DOMAENE } from "../domaenen.gen.js";
-import { fristKettenMerken } from "../../ketten/fristKettenJetzt.js";
+import { fristKettenMerken as merken } from "../../ketten/fristKettenJetzt.js";
 import { erneuerungVorschlaege } from "../../ketten/erneuerung.js";
 import { messungLeihen } from "../../../modules/zwillingZustand/zustand.js";
 import { emptyBlock } from "../../woche.js";
@@ -30,6 +30,8 @@ import { _bancDokuClientSetzen } from "../../../modules/projekte/projektDokuRepo
 import { klartext, klartextLaden } from "../../../modules/zwillingRegler/vernetzung/auftragKlartext.js";
 import { _readFromFuerBank } from "../../../data/backendFlag.js";
 
+/** Die Lage ist seit fünf Minuten gerechnet : alle Quellen sind da. */
+const fristKettenMerken = (l) => { merken(l); if (l && l.length) vi.setSystemTime(Date.now() + 301000); };
 const NAME = "Anna Probe", woche = () => { const b = emptyBlock(), row = { perDay: Array.from({ length: 7 }, () => ({ funktion: "", gemeldet: "", abgerechnet: "", auto: "" })) }; b.titles = Array(7).fill(""); for (const d of [0, 4]) { b.titles[d] = "Bahnhof Muster"; b.days[d] = { ...b.days[d], uhrzeit: "07:00-15:00", kunde: "Kunde Muster", anr: "A-77" }; row.perDay[d] = { funktion: "100 SI", gemeldet: NAME, abgerechnet: "", auto: "" }; } b.pers.push(row); return { tag: "KW 2", monday: new Date(2027, 0, 11).toISOString(), blocks: [b] }; };
 const fund = async (id) => ausloeserAlle().find((a) => a.id === id).finden(new Map());
 /** Der Weg eines Auftrags : Fund → Entwurf (nur einfache Werte) → Schritt → Ergebnis (nur einfache Werte). */
@@ -37,7 +39,7 @@ const ctx = { mensch: true }, NICHTSAGEND = /Nicht mehr offen|nicht gelesen|Nur 
 async function tun(id) { const f = await fund(id), g = gesteVon(id), e = JSON.parse(JSON.stringify(g.entwurf(f[0].ctx))); expect(gesteDeckel(g, f[0].ctx)).toBe(gesteDeckel(g)); const satz = await g.worauf(e); expect(satz).toMatch(/[A-Za-z]{3}/u); expect(satz).not.toMatch(NICHTSAGEND); for (const v of Object.values(e)) if (/^[0-9a-z]{6,8}$/u.test(v)) expect(satz).not.toContain(v); const r = await g.ausfuehren(e, ctx); expect(Object.values({ ...e, ...r }).every((v) => v === null || ["string", "number", "boolean"].includes(typeof v))).toBe(true); expect(JSON.stringify([f, e])).not.toContain(NAME); return { f, g, e, r, satz }; }
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ["Date"], now: new Date("2027-01-13T11:00:00Z") }); M.kv = { "app:stammdaten": { mitarbeiter: [{ id: "ma-1", name: NAME, funktion: "SI", status: "aktiv" }] } }; M.wochen = [woche()]; M.T = {}; M.gefallen = "";
-  setVerlaufAkteur({ name: "Chef Test", drole: "master", droles: ["master"] }); wirkungKarteSetzen(() => true); _bancGestenLeeren(); _bancLaufLeeren(); _alleTuerenVergessen(); fristKettenMerken(null); messungLeihen(null); for (const d of Object.values(DOMAENE)) d.registrieren();
+  setVerlaufAkteur({ name: "Chef Test", drole: "master", droles: ["master"] }); wirkungKarteSetzen(() => true); _bancGestenLeeren(); _bancLaufLeeren(); _alleTuerenVergessen(); _anfangSetzen(async () => []); fristKettenMerken(null); messungLeihen(null); for (const d of Object.values(DOMAENE)) d.registrieren();
 });
 afterEach(() => { vi.useRealTimers(); wirkungKarteSetzen(null); });
 
@@ -108,7 +110,7 @@ describe("die Türen, die im Register fehlten", () => {
   });
   it("ein Nachtrag ohne Nachweis wird eine Aufgabe des LN-Managements, einmal, und geht zurück ; ist der Nachweis da : nichts", async () => {
     const id = gestenAlle().find((g) => g.id.endsWith("nachweisFehlt")).id, L = (l) => l || []; M.kv["state:nachtraege"] = [{ id: "n1", nr: "NT-1", status: "eingereicht", betrag: 900 }];
-    const { g, e, r } = await tun(id), todos = () => L(M.kv["state:koordination"].todos); expect(todos().map((t) => [t.besitzerRolle, t.titel])).toEqual([["lnb", "Nachweis zum Nachtrag NT-1 beifügen"]]); await expect(g.ausfuehren(e, ctx)).rejects.toThrow(/steht schon/u); await g.rueckgaengig(e, ctx, r); expect(todos()).toHaveLength(0);
+    const { g, e, r } = await tun(id), todos = () => L(M.kv["state:koordination"].todos); expect(todos().map((t) => [t.besitzerRolle, t.titel])).toEqual([["lnb", "Nachweis zum Nachtrag NT-1 beifügen"]]); expect(todos()[0].deadline).toBe("2027-01-20");   /* K23.9 : ohne Termin nimmt die echte Tür nichts an */ await expect(g.ausfuehren(e, ctx)).rejects.toThrow(/steht schon/u); await g.rueckgaengig(e, ctx, r); expect(todos()).toHaveLength(0);
     M.kv["state:nachtraege"][0].lnIds = ["l1"]; await expect(g.ausfuehren(e, ctx)).rejects.toThrow(/Nachweis ist da/u); expect(todos()).toHaveLength(0);
   });
   it("ein Aushang ohne Bestätigung : höchstens nach Ja, erinnert nur, wer fehlt ; haben alle bestätigt, geht nichts hinaus", async () => {
@@ -128,6 +130,21 @@ describe("die Türen, die im Register fehlten", () => {
     const wert = { schicht: "KW 2|0|4", wer: "x" }, karten = await klartextLaden([{ geste: k.id, entwurf: wert }]); expect(klartext(wert, karten)).toBe("Bahnhof Muster · 15.01.2027 · Nicht mehr offen");
     const vier = { Personen: 4, maId: "a|b|c|d" }; expect(klartext(vier, { personen: new Map(["a", "b", "c", "d"].map((x) => [x, { name: `P ${x}` }])) })).toBe("Personen: 4 · Namen: P a, P b, P c und 1 weitere");
     setVerlaufAkteur({ name: "Tank Test", drole: "kraftstoff", droles: ["kraftstoff"] }); for (const g of ALLE_TUEREN_GESTEN) if (!/anfrageAlsAufgabe/u.test(g.id)) expect(await gesteVon(g.id).worauf({}), g.id).toBe("Nur für Zuständige lesbar");
+  });
+  it("was beim Einschalten schon da war, bleibt beim Menschen ; genommen wird, was danach entsteht ; ohne Antwort des Servers nichts", async () => {
+    const id = "pl.koordination.anfrageAlsAufgabe", alt = new Map(), da = new Set(), ruf = []; _anfangSetzen(async (g, l) => { ruf.push(g); if (!da.has(g)) { da.add(g); alt.set(g, new Set(l)); } return l.filter((x) => alt.get(g).has(x)); });
+    const m = (maId, ts) => ({ id: maId + ts, maId, from: "ma", ts, text: "Geht Freitag später?", topic: "allgemein" }); M.kv["state:msgs"] = [m("ma-1", "2027-01-13T08:00:00.000Z")]; expect(await fund(id)).toEqual([]); expect(await fund(id)).toEqual([]); expect(ruf).toHaveLength(1);
+    M.kv["app:stammdaten"].mitarbeiter.push({ id: "ma-2", name: "Bert Probe", status: "aktiv" }); const b = structuredClone(M.wochen[0].blocks[0].pers[0]); for (const d of [0, 4]) b.perDay[d].gemeldet = "Bert Probe"; M.wochen[0].blocks[0].pers.push(b); M.kv["state:msgs"].push(m("ma-2", "2027-01-13T10:59:00.000Z")); vi.setSystemTime(new Date("2027-01-13T12:01:00Z"));
+    expect(await fund(id)).toHaveLength(1);
+    _alleTuerenVergessen(); _anfangSetzen(async () => { throw new Error("weg"); }); for (const g of [id, "rs.fahrgemeinschaft.neuZusammensetzen", "nt.notation.faktVorschlag"]) await expect(fund(g), g).rejects.toThrow();
+    for (const g of ALLE_TUEREN_GESTEN) if (gesteDeckel(gesteVon(g.id)) === 4) expect(g.finden.toString(), g.id).toContain("nurNeue(");
+  });
+  it("die Frist von zwei Nachweisen : beide waren schon da, keiner rückt nach ; ein neuer kommt ; ein vergangener Fahrzeug-Bedarf wird nicht mehr zugeteilt", async () => {
+    const n = (i, frist) => ({ id: i, name: "Schein", person: NAME, frist, betroffen: [{ sid: i, tag: "2027-01-22" }] }), lage = (l) => erneuerungVorschlaege({ jetzt: "2027-01-13", nachweisLaeuftAb: l }, { jetzt: "2027-01-13" }), id = "ne.ketten.erneuerungNachweis", alt = []; let erst = true; _anfangSetzen(async (_g, l) => { if (erst) { alt.push(...l); erst = false; } return l.filter((x) => alt.includes(x)); });
+    merken(lage([n("a1", "2027-01-15")])); expect(await fund(id)).toEqual([]); expect(erst).toBe(true);   // noch nicht vollständig : kein erster Blick
+    fristKettenMerken(lage([n("a1", "2027-01-15"), n("a2", "2027-01-20")])); expect(await fund(id)).toEqual([]); expect(alt).toHaveLength(2); merken(lage([n("a2", "2027-01-20")])); expect(await fund(id)).toEqual([]);
+    merken(lage([n("a2", "2027-01-20"), n("a3", "2027-01-21")])); expect((await fund(id)).map((x) => x.ctx.objekt)).toEqual([kurzHash("nachweisLaeuftAb:a3")]);
+    _anfangSetzen(async () => []); M.T = { rsBedarfKann: async ({ dinge }) => dinge }; const ding = (v, b) => `fahrzeug_bedarf:fz-bedarf:2027-01-11:ma-1:${v}_${b}`; messungLeihen({ gemessen: ["fahrzeug_bedarf"], fakten: [ding("2027-01-11", "2027-01-13"), ding("2027-01-14", "2027-01-15")].map((x) => ({ regel: "fahrzeug_bedarf", id: x })) }); expect(await fund("rs.fuhrpark.fahrzeugVorschlagUebernehmen")).toHaveLength(1);
   });
   // Aufgaben darf jedes Profil des Büros schreiben
   it("wer das Recht nicht hat, findet nichts", async () => { setVerlaufAkteur({ name: "Tank Test", drole: "kraftstoff", droles: ["kraftstoff"] }); for (const g of ALLE_TUEREN_GESTEN) { expect(await fund(g.id), g.id).toEqual([]); if (!/anfrageAlsAufgabe/u.test(g.id)) expect(g.darf(), g.id).toBe(false); } });

@@ -56,6 +56,7 @@ export const istNachtEinsatz = (e) => {
   const a = parseHM(e.von || ""), b = parseHM(e.bis || ""); if (a == null || b == null) return false;
   const s = e.tag * 1440 + a, en = e.tag * 1440 + b + (b <= a ? 1440 : 0); return nachtMinutenImDienst((e.week && e.week.monday) || e.monday, e.tag, s, en) > ARBZG_NACHT_MINUTEN.nachtarbeit;
 };
+const nachtPosten = (p) => { const u = /(\d{1,2}[:.]\d{2})\D+(\d{1,2}[:.]\d{2})/.exec(txt(p.uhrzeit)); return !!u && istNachtEinsatz({ von: u[1].replace(".", ":"), bis: u[2].replace(".", ":"), monday: montagDer(p.iso), tag: (new Date(`${p.iso}T12:00:00Z`).getUTCDay() + 6) % 7 }); };
 const montagDer = (iso) => plusTage(iso, -((new Date(`${iso}T12:00:00Z`).getUTCDay() + 6) % 7));
 export const PLANUNG = {
   "plan-f1": {
@@ -120,10 +121,14 @@ export const PLANUNG = {
     titel: "Offene Posten", quelle: "Wochenplan (offene Posten, Sollbesetzung)", braucht: ["plan"],
     leser(x) {
       const z = abHeute(x, zeitraum(x.f)), leer = ohneWoche(x, z); if (leer) return leer;
-      const W = wochenIn(x, z);
-      const posten = W.flatMap((w) => offenePostenMit(w)).filter((p) => inZeit(p.iso, z) && istOrt(x, p.baustelle));   // 24.12 : aussi les Schichten sans personne et sans fonction
-      const soll = W.flatMap((w) => sollLueckenDerWoche(w) || []).filter((p) => inZeit(p.datum, z) && istOrt(x, p.baustelle));
+      const W = wochenIn(x, z), nurNacht = /\bnacht(?:s|schicht\w*)?\b/iu.test(txt(x.f.text));   // « Ist die Nachtschicht am Freitag voll besetzt? » : nur die Nacht, nie der offene Posten am Tag
+      const posten = W.flatMap((w) => offenePostenMit(w)).filter((p) => inZeit(p.iso, z) && istOrt(x, p.baustelle) && (!nurNacht || nachtPosten(p)));   // 24.12 : aussi les Schichten sans personne et sans fonction
+      const soll = nurNacht ? [] : W.flatMap((w) => sollLueckenDerWoche(w) || []).filter((p) => inZeit(p.datum, z) && istOrt(x, p.baustelle));
       const n = posten.reduce((s, p) => s + p.offen.reduce((t, o) => t + o.anzahl, 0), 0), m = soll.reduce((s, p) => s + (Number(p.fehlt) || 0), 0);
+      if (nurNacht) {
+        const da = schichtenIn(x, z).filter(istNachtEinsatz).filter((e) => istOrt(x, e.baustelle)), orte = einmal(da.map((e) => txt(e.baustelle)).filter(Boolean)), grenze = "Die Sollbesetzung kennt keine Uhrzeit, sie ist hier nicht mitgezählt.";
+        if (!n) return satz(da.length ? `${z.wort}${ortWort(x)}: Die Nachtschichten sind besetzt, ${zahlWort(einmal(da.map((e) => txt(e.name))).length, "Person", "Personen")} auf ${zahlWort(orte.length, "Baustelle", "Baustellen")}.` : `${z.wort}${ortWort(x)}: Es ist keine Nachtschicht geplant.`, orte.map((o) => ({ text: `${o}: ${einmal(da.filter((e) => txt(e.baustelle) === o).map((e) => txt(e.name))).join(", ")}`, ziel: PLAN })), { ziel: PLAN, ...(da.length ? { grenze } : {}) });
+      }
       if (!n && !m) return satz(`${z.wort}${ortWort(x)}: Alle geplanten Posten sind besetzt.`, [], { ziel: PLAN });
       const zeilen = [
         ...posten.map((p) => ({ iso: p.iso, text: `${tagWort(p.iso)}, ${p.baustelle || "ohne Baustelle"}${p.uhrzeit ? `, ${p.uhrzeit}` : ""}: ${offenWort(p)}`, ziel: PLAN, ...ding(tagDing("schicht", p.iso, p.block), p.baustelle) })),
