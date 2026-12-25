@@ -19,3 +19,8 @@ it("Steuerklasse : genau das Recht des Schirms « Löhne », keine eigene Liste"
   expect(q.readFileSync("src/lib/assistent/wissen/fragen/leser/leute1224.js", "utf8")).not.toMatch(/nur: \["lohn", "chefin", "master"\]/); expect(LESER["pers-f30"]).toBeTruthy();
   for (const p of BUERO_PROFILE) { const r = LESER["pers-f30"].leser({ f: { text: "steuerklasse", personen: [], zeit: {} }, drole: p, heute: "2026-12-16", leute: [{ id: "m1", name: "Alba Testmann", steuerklasse: "1" }], q: {} }); expect([p, r.recht !== true]).toEqual([p, ansichtenVon(p).includes("loehne")]); }
 });
+it("wer etwas wissen will, hört nie « nicht gemacht » ; ein Auftrag bleibt einer", async () => {
+  const { istAenderungsauftrag: a } = await import("../../../auftragOffen1224.js");
+  for (const s of ["Unterkunft von Alba Testmann in der Nacht vom 24.12. auf den 25.12.2026 (Bereich Unterkünfte)", "Wurde der Vorschuss von Alba Testmann schon genehmigt und ausgezahlt? (Bereich Lohn)", "Wird die Schicht bezahlt", "Summe der Ausfalltage vom 01.01.2026 bis heute.", "Verlauf der Änderungen am Stundensatz von Alba Testmann: Person, neuer Wert.", "Durchschnittliche monatliche Kosten von Bus 6: Rate, Versicherung", "Empfänger, die die Unterweisung noch nicht gelesen haben.", "Leute, bei denen eine Zulage hinterlegt ist, mit Betrag."]) expect([s, a(s)]).toEqual([s, false]);
+  for (const s of ["skonto weg", "kunde zwei mahnen", "vorschuss 300 alba", "Lösch den Vorschuss (Bereich Lohn)", "die lampen, die kaputt sind, nachbestellen", "Bus 6, der ist kaputt, schreib das auf"]) expect([s, a(s)]).toEqual([s, true]);
+});

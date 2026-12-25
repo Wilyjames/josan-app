@@ -5,6 +5,8 @@
 //  Hat die Meldung schon eigene Knöpfe, bleibt es bei ihnen. PUR bis auf `meldungLesen` (liest nur, nie bei jedem Bild).
 // ============================================================
 import { berlinTag, dayDate, isoDay, montagVonWeekTag } from "../../dates.js";
+import { dossierAn } from "./beweis-lauf.js";
+import { RELAIS_HAUS, OFFEN, sachenVon } from "./relais.js";
 
 const L = (l) => (Array.isArray(l) ? l.filter(Boolean) : []), txt = (v) => String(v == null ? "" : v).trim(), klein = (v) => txt(v).toLowerCase();
 const LIEGT = /nicht geprüft|wartet auf (?:die |eine )?Prüfung|zu prüfen|Prüfung durch|eingereicht/iu;
@@ -49,11 +51,14 @@ export function jedeEinmal(l) {
   const m = new Map(); for (const d of l) { const k = `${d.u || ""}|${d.id}`, x = m.get(k); if (x) m.set(k, { ...x, von: [...new Set([...(x.von || [x.id]), ...(d.von || [d.id])])] }); else m.set(k, d); }
   return [...m.values()];
 }
+/** Für das Relais : jede Zeile mit den Sachen, die sie meint ; so steht « Liegt beim Fuhrpark » auch auf der Meldung zu demselben Fahrzeug. */
+export const mitGemeint = (ursache, dinge) => L(dinge).map((d) => ({ id: d.id, auch: /^aufgabe:/u.test(d.id) ? [] : gemeintVon(ursache, d).map((x) => ({ u: x.u, id: x.id })) }));
 /** Die Kennungen, die die Seite kennt. */
 export const seitenIds = (dinge) => [...new Set(L(dinge).flatMap((d) => d.von || [d.id]))];
 
 /** Was die Lesung braucht (Bänke : eigenes). */
 export const MELDUNG_HAUS = Object.freeze({
+  aufgaben: (wer) => RELAIS_HAUS.todos(wer),
   async wochen() { const { planungRepository, wochenLesen } = await import("../../../data/repositories/planung.js"), w = await wochenLesen(L(await planungRepository.listWeeks()), { basis: false }); return w ? w.filter(Boolean) : null; },
   async ln() { return (await import("../../../modules/ln/repository.js")).lnRepository.list(); },
   async tanken() { const s = await (await import("../../../modules/kraftstoff/repository.js")).kraftstoffRepository.leitstand(), l = Array.isArray(s) ? s : s && s.anfragen; return Array.isArray(l) ? l : null; },
@@ -71,13 +76,14 @@ const montag = (w) => { const d = dayDate(w && w.monday, 0); return d ? berlinTa
 const LN_U = new Set(["ln", "pruefen"]);
 /** Welche Lesung ein Ding braucht ; null : keine. */
 function lesungFuer(u, d) {
-  const id = txt(d.id), m = meldungLesenId(id);
+  const id = txt(d.id), m = meldungLesenId(id); if (/^aufgabe:./u.test(id)) return dossierAn() ? "relais" : null;
   const h = m && /^assistent:/u.test(m.regel) && ABDRUCK.exec(m.rest); if (h) return `abdruck-${h[1]}`;
   if (m) return m.regel === "ln_fehlt" ? "sid" : m.regel === "ln_ruecklauf_zu_pruefen" ? "ruecklauf" : m.regel === "beleg_fehlt" ? "beleg" : m.regel === "kraftstoff_offen" ? "tanken" : m.regel === "schirm:ereignis" ? "panne" : m.regel === "schicht_unbestaetigt" && m.rest === "gesamt" ? "zusage" : null;
   if (/^panne:/u.test(id)) return "panne"; if (/^tank:\d{4}-/u.test(id) && u === "ja") return "tanktag";
   return LN_U.has(u) && /^(?:mitarbeiter|baustelle):/u.test(id) && /Leistungsnachweis/u.test(txt(d.grund)) && tage(d.grund).length ? "lntag" : null;
 }
 async function loese(art, u, d, Q, jetzt) {
+  if (art === "relais") { const l = await Q.aufgaben(), t = l && l.find((x) => x && `aufgabe:${txt(x.id)}` === txt(d.id)); return l && (t && OFFEN.includes(t.status || "offen") ? sachenVon(t).map((x) => ({ u: x.u, id: x.id, name: x.name || txt(d.name), grund: x.grund, leute: [], fuer: txt(t.besitzerRolle) })) : []); }   // V7 : die Sachen, um die diese Aufgabe bittet
   const m = meldungLesenId(d.id), r = m ? m.rest : txt(d.id).replace(/^[a-z]+:/u, "");
   if (art === "abdruck-unterkunft") return eins("bett", `haus-leer:${ABDRUCK.exec(r)[2]}`);
   if (art === "abdruck-los") {   // « los:<Projekt und Los> » : der Vertrag geht zu Ende, dieselben Knöpfe wie bei der Meldung des Kompass
@@ -113,9 +119,9 @@ async function loese(art, u, d, Q, jetzt) {
   return [...new Map(aus.map((x) => [x.id, x])).values()];
 }
 /** Liest, was die Kennung allein nicht sagt. → true : es gibt Neues, die Knöpfe neu bauen. Nicht gelesen : nichts wird behauptet. */
-export async function meldungLesen(ursache, dinge, { H = MELDUNG_HAUS, jetzt = new Date() } = {}) {
+export async function meldungLesen(ursache, dinge, { H = MELDUNG_HAUS, jetzt = new Date(), wer = {} } = {}) {
   const offen = L(dinge).map((d) => [d, lesungFuer(ursache, d)]).filter(([d, a]) => a && !((GELESEN.get(schluessel(ursache, d)) || {}).um > Date.now() - HALTBAR)); if (!offen.length) return false;
-  const je = {}, Q = Object.fromEntries(Object.entries(H).map(([k, f]) => [k, () => (je[k] = je[k] || f())])); let neu = false;   // jede Quelle einmal
+  const je = {}, Q = Object.fromEntries(Object.entries(H).map(([k, f]) => [k, () => (je[k] = je[k] || f(wer))])); let neu = false;   // jede Quelle einmal
   for (const [d, a] of offen) { try { const l = await loese(a, ursache, d, Q, jetzt); if (l) { GELESEN.set(schluessel(ursache, d), { um: Date.now(), l }); neu = true; } } catch (e) { console.warn("[zwilling-loesen] Meldung", a, e && e.message); } }
   if (GELESEN.size > 600) GELESEN.delete(GELESEN.keys().next().value); return neu;
 }
