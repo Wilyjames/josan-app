@@ -60,7 +60,7 @@ it("nur die Pause ; ein geschlossener Monat bleibt zu ; genau so schon da", asyn
 });
 it("die Woche freigeben : nur vollständige Ist-Zeiten ; wer es nicht darf, hört das ; zurück", async () => {
   const tag = dienstag(); let b = await ist(`Ändere die Pause von Max Muster am ${de(tag)}: 30 Minuten`, "ist-aendern", { welt: welt() }); expect((await ja(b)).ok).toBe(true); const k = Object.keys(MEM["state:ist"])[0]; MEM["state:ist"][k] = { ...MEM["state:ist"][k], st: "offen", abgleich: "offen" }; queryClient.clear();
-  b = await ist(`Gib die Stunden vom ${de(tag)} frei`, "zeiten-freigeben", { welt: welt() }); expect(b.auftrag, grund(b)).toBeTruthy(); expect(wort(b)).toMatch(/Ohne Ist-Zeit und darum nicht dabei: 1 Schicht/); const lauf = await ja(b); expect(lauf.ok, rot(lauf)).toBe(true); expect(istVon()[0]).toContain("ok"); const z = await zurueck(lauf); expect(z.ok, JSON.stringify(z)).toBe(true); expect(istVon()[0]).toContain("offen");
+  b = await ist(`Gib die Stunden vom ${de(tag)} frei`, "ist-frei", { welt: welt() }); expect(b.auftrag, grund(b)).toBeTruthy(); expect(wort(b)).toMatch(/Bei 1 Schicht fehlt die Ist-Zeit/); const lauf = await ja(b); expect(lauf.ok, rot(lauf)).toBe(true); expect(istVon()[0]).toContain("ok"); const z = await zurueck(lauf); expect(z.ok, JSON.stringify(z)).toBe(true); expect(istVon()[0]).toContain("offen");
 });
 it("Vorschuss eintragen, doppelt warnen, löschen mit Grund, zurück", async () => {
   hin(); const da = () => Object.values((MEM["state:sonstige_antraege"] || {}).antraege || {}).filter((a) => a && !a.geloescht && !a.deletedAt);

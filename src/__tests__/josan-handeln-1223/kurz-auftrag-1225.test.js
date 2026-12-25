@@ -33,10 +33,10 @@ const antraege = async () => ((await sGet("state:antraege", [])) || []).filter((
 
 describe("der kurze Satz wird der ganze", () => {
   for (const [q, soll, drole] of [
-    ["Erinnere alle, dass sie bis Sonntag ihre Stunden eintragen.", "Schick allen eine Nachricht: Bitte bis Sonntag deine Stunden eintragen"],
+    ["Erinnere alle, dass sie bis Sonntag ihre Stunden eintragen.", "Schick allen eine Nachricht: Bitte bis Sonntag deine Stunden eintragen", "chefin"],
     ["allen frohe weihnachten schicken von mir", "Schick allen eine Nachricht: Frohe Weihnachten", "chefin"],
     ["bitte allen sagen heut nacht ab 23 uhr is die app kurz weg", "Schick allen eine Nachricht: Heute Nacht ab 23 Uhr ist die App kurz weg", "master"],
-    ["sag allen dass morgen das büro zu ist", "Schick allen eine Nachricht: Morgen ist das Büro zu"],
+    ["sag allen dass morgen das büro zu ist", "Schick allen eine Nachricht: Morgen ist das Büro zu", "chefin"],
     ["plan raus an alle für kw 53", "Schick den Plan für KW 53 an alle", "einsatzleiter"],
     ["joris is wieder gesund ab morgen", "Beende die Krankmeldung von Joris Fernbach, gesund ab morgen"],
     ["Leg das Attest von Dario in seine Akte und verlänger ihn bis Silvester.", "Verlängere die Krankmeldung von Dario Beispiel bis 31.12."],
