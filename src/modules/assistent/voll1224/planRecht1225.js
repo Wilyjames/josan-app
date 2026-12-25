@@ -1,11 +1,11 @@
 // Z0, 25.12.2026 — Ordre du Chef 13:18/13:30 : la planification est une proposition, seule l'Einsatzleitung (et l'Administrator) décide.
 //  1. Ein Plan-Auftrag, wie man ihn spricht (« leg am 31. zwei leute nach … », « tausch montag … gegen … »), bekommt bei allen anderen « Das macht die Einsatzleitung. Soll ich es weitergeben? », nie eine Plan-Karte und nie « als eigene Aufgabe ».
 //  2. « am 28. » ohne Monat ist der nächste solche Tag : ein Plan-Auftrag gilt immer nach vorn.
-import { txt, maVon, darf } from "../handelnBueroHilfe.js"; import { genannte } from "./kartenWache.js"; import { planFrei, tageIm } from "./planFrei.js"; import { ansichtenVon } from "../../../lib/roles.js"; import { berlinTag } from "../../../lib/dates.js";
+import { txt, maVon, darf } from "../handelnBueroHilfe.js"; import { genannte } from "./kartenWache.js"; import { planFrei, tageIm } from "./planFrei.js"; import { ansichtenVon } from "../../../lib/roles.js"; import { berlinTag } from "../../../lib/dates.js"; import { darfPlanen, nurVorschlagAn } from "../../../lib/planungNurEl1225.js";
 
 const personenDa = (satz, welt) => { try { return genannte(satz, maVon(welt)).length; } catch { return 0; } };
 /** Wer den Plan sieht und schreibt. */
-export const planDarf = (kontext) => { try { return !!(kontext && kontext.drole) && (ansichtenVon(kontext.drole) || []).includes("plan") && darf(["plan"], kontext); } catch { return false; } };
+export const planDarf = (kontext) => { try { return !!(kontext && kontext.drole) && (ansichtenVon(kontext.drole) || []).includes("plan") && darf(["plan"], kontext) && !(nurVorschlagAn() && !darfPlanen(kontext.drole)); } catch { return false; } };
 
 const MONAT = "jan|feb|mär|maer|apr|mai|jun|jul|aug|sep|okt|nov|dez";
 const TAG_ZAHL = new RegExp(`(^|\\s)(am|vom|zum|für\\s+den|ab|den|ab\\s+dem|bis\\s+zum)\\s+([0-3]?\\d)\\.(?!\\s*\\d)(?!\\s*(?:${MONAT}))(?!\\s*(?:bis|und|-|–)\\s*\\d)`, "giu");
