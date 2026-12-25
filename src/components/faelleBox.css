@@ -5,5 +5,5 @@
 .fb[open]>summary::before{transform:rotate(90deg)}
 .fb>summary::-webkit-details-marker{display:none}
 /* au téléphone seulement : une boîte dans la boîte de la liste, plus basse, pour que la suite se voie ; au bureau, tous les cas ouverts sont dans la page (ordre du Chef, 24.12.) */
-@media screen and (max-width:620px){.fb.fb.fb.fb :is(.zp-liste,.kf-liste,.kp-liste):has(>:nth-child(5)){max-height:45vh;overflow-y:auto;overscroll-behavior:auto}}
+@media screen and (max-width:620px){.fb.fb.fb.fb :is(.zp-liste,.kf-liste,.kp-liste):has(>:nth-child(31)){max-height:45vh;overflow-y:auto;overscroll-behavior:auto}}
 @media (prefers-reduced-motion:reduce){.fb>summary::before{transition:none}}
