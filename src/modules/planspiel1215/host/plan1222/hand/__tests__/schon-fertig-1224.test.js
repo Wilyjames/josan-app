@@ -55,6 +55,11 @@ describe("« wartet auf Netz » schließt sich auf Beweis", () => {
     expect(f).toMatchObject({ stand: "ganz", satz: "Alles erledigt: 2 Schritte." }); expect(kannZurueck(f.schritte[0])).toBe(true); expect(x.ruf.filter(([n]) => n === "verlauf").length).toBe(vor + 1);
     expect(x.namen()).toEqual(["zuordnen", "senden"]);
   });
+  it("der Platz im Auto (25.12.) : nach der Panne auf dem Server gelesen → erledigt und mit Rückgängig ; nicht da → « nicht angekommen »", async () => {
+    const M = { id: "4", art: "fahrt.mitfahren", werte: { fahrtId: "x1", maId: "m2", name: "Berta Muster" } }, x = falscheWelt({ wartet: true }), e = await los(x, [M]); expect(e.schritte[0].stand).toBe("wartet"); x.welt.wartet = false;
+    const f = await handNachziehen(e, { porten: x.p }); expect(f.schritte[0].stand).toBe("erledigt"); expect((await handZurueck(f, { porten: x.p })).stand).toBe("zurueck"); expect(x.welt.fahrt.mitfahrer).toEqual([]);
+    expect((await handNachziehen(e, { porten: x.p })).schritte[0]).toMatchObject({ stand: "nicht_bestaetigt", grund: "Nicht auf dem Server angekommen. Bitte prüfen." });
+  });
   it("die Warteschlange ist leer, aber der Server hat es nicht: nie « erledigt »", async () => {
     const x = falscheWelt({ wartet: true }), F = { ...FZ, werte: { ...FZ.werte, mitarbeiterId: "m2", mitarbeiterName: "Berta Muster" } }, e = await los(x, [F]);
     x.welt.wartet = false; x.welt.fz[0].mitarbeiterId = "m1"; const f = await handNachziehen(e, { porten: x.p });

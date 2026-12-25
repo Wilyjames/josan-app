@@ -90,7 +90,7 @@ describe("§F · les étapes du MILIEU restent sans boîte — délibérément",
 
   it("les verrous existants ne sont pas désarmés : refus sans motif, document non ouvert", () => {
     expect(SRC).toContain('if (a.dateiId && !dateiGeprueft) return toast');
-    expect(SRC, "n°221 : un refus exige son motif").toContain("disabled={!dateiGeprueft || !clean(notiz)}");
+    expect(SRC, "n°221 : un refus exige son motif").toContain("disabled={!dateiGeprueft || !(clean(notiz) || ohneGrundOk(a.typ))}");   // A1 25.12 (COORD) : Vorschuss sans motif, Tausch jamais
   });
 
   it("la garde du document ouvert passe AVANT la boîte — on ne décide pas sans avoir lu", () => {

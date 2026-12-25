@@ -29,6 +29,7 @@ const rein = (t) => { const s = ohneKlammer(t); return /^\s*kollision(?:\s*\([^)
 const paare = (l) => (Array.isArray(l) ? l : []).filter((x) => Array.isArray(x) && x[0]).map(([d, g]) => [String(d), rein(g) || "Nicht geändert."]);
 export function ergebnisRein(r, dinge) {
   const da = new Set(ids(dinge)), getan = [...new Set((Array.isArray(r && r.getan) ? r.getan : []).map(String))].filter((x) => da.has(x)), nicht = paare(r && r.nicht).filter(([d]) => da.has(d) && !getan.includes(d));
+  if (r && r.angesehen === true && !getan.length && !nicht.length) return { ok: false, angesehen: true, getan, nicht, text: "", namen: [], hinweis: "", zurueck: null };   // nur angesehen : nichts ist getan, nichts ist schiefgegangen, die Knöpfe bleiben stehen (JUMEAU-3, 25.12.)
   for (const d of da) if (!getan.includes(d) && !nicht.some(([x]) => x === d)) nicht.push([d, "Nicht geändert."]);   // une chose dont la porte ne dit rien n'est jamais comptée comme faite
   return { ok: getan.length > 0, getan, nicht, text: rein(r && r.text) || (getan.length ? `Geschrieben, ${uhr()}` : (nicht[0] || [])[1] || "Nichts geändert."), namen: (Array.isArray(r && r.namen) ? r.namen : []).map(txt).filter(Boolean), hinweis: ohneKlammer(r && r.hinweis), ...(r && r.neu === true ? { neu: true } : {}), ...(r && r.rest === true ? { rest: true } : {}), zurueck: (getan.length && r && r.zurueck && r.zurueck.porte && r.zurueck) || null, ...(r && r.oeffnen && txt(r.oeffnen.view) && txt(r.oeffnen.text) ? { oeffnen: r.oeffnen } : {}), ...(r && r.weiter && txt(r.weiter.ursache) && dingeRein(r.weiter.dinge).length ? { weiter: { ursache: txt(r.weiter.ursache), dinge: dingeRein(r.weiter.dinge) } } : {}) };
 }
@@ -67,7 +68,7 @@ export async function ausfuehren({ ursache, loesung, dinge: roh, eingabe = "", w
   const k = `${l.id}|${ids(q.dinge).sort().join("|")}`; if (LAEUFT.has(k)) return ergebnisRein(nichts(dinge, "Das läuft schon."), dinge);
   LAEUFT.add(k); let worte = null; try { const r = await rufen(l.porte, l.args ? l.args(q.dinge, { eingabe }) : { dinge: ids(q.dinge), eingabe }, dossierAn() ? { ...wer, relais: relaisVon(ursache, q.dinge) } : wer, q.dinge, (x) => { worte = x && x.worte; return x; }).then((x) => mitAufgabe(x, l, ursache, q.dinge, wer));
     const f = mitWorten(ergebnisRein(q.dinge.some((d) => d.von) ? zurMeldung(r, q.dinge) : r, dinge), dinge, l, eingabe, wer, worte), da = new Set(r.getan);
-    return dossierAn() && da.size ? { ...f, nachlesen: { ursache: l.ursache, porte: l.porte, dinge: q.dinge.filter((d) => da.has(d.id)).map((d) => (f.namen && f.namen.length && ["person", "absage", "niemand"].includes(l.ursache) ? { ...d, leute: f.namen } : d)) } } : f; } finally { LAEUFT.delete(k); }
+    return dossierAn() && da.size ? { ...f, nachlesen: { ursache: l.ursache, porte: l.porte, dinge: q.dinge.filter((d) => da.has(d.id)).map((d) => (f.namen && f.namen.length && ["person", "absage", "niemand"].includes(l.ursache) ? { ...d, leute: f.namen } : d.id.startsWith("planungsfall:") ? { ...d, porte: l.porte } : d)) } } : f; } finally { LAEUFT.delete(k); }
 }
 /** Le retour d'un appui : `zurueck` tel que ausfuehren l'a rendu, `getan` ses choses. */
 export async function zuruecknehmen(zurueck, getan, wer = werJetzt()) {

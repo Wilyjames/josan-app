@@ -1,6 +1,6 @@
 // DER ZWILLING LÖST · STAMMDATEN, DIE TÜREN (JUMEAU-3, 25.12.2026) — dieselbe Schreibstelle wie der Schirm « Baustellen-Adressen » (mitBaustellenAdresse) und wie Wily an der Personalakte (akteTueren).
 //  Vor dem Schreiben frisch gelesen, danach noch einmal : der Server darf eine Adresse still weglassen (20261111428800), dann heißt es hier nicht « eingetragen ».
-import { adresseZerlegen, adresseZusammensetzen, baustellenAdresse, baustellenAdresseFelder, mitBaustellenAdresse } from "../../baustellen-adresse.js";
+import { adresseZerlegen, adresseZusammensetzen, baustellenAdresse, baustellenAdresseFelder, mitBaustellenAdresse } from "../../baustellen-adresse.js"; import { plzVon } from "../../geoNaehe.js";
 import { nichts, uhr } from "./vertrag.js";
 import { adressDing, orte, planAdressenSetzen } from "./u-stamm.js";
 
@@ -54,7 +54,7 @@ export const stammTueren = (H = STAMM_HAUS) => ({
   },
   async stammStartadresse({ dinge, person, zurueck = null, ...f }, wer) {
     const sd = await H.stamm().catch(() => null), m = L(sd && sd.mitarbeiter).find((x) => x.id === person); if (!m) return nichts(dinge, "Diese Person steht gerade nicht in den Stammdaten. Es wurde nichts geändert.");
-    const fehler = zurueck ? "" : plzOk(f); if (fehler) return nichts(dinge, fehler); const neu = zurueck ? zurueck.vorher : adresseZusammensetzen(f), vorher = zurueck ? zurueck.neu : txt(m.start); if (!zurueck && vorher) return nichts(dinge, "Hier steht inzwischen eine Startadresse.");
+    const fehler = zurueck ? "" : plzOk(f); if (fehler) return nichts(dinge, fehler); const neu = zurueck ? zurueck.vorher : adresseZusammensetzen(f), vorher = zurueck ? zurueck.neu : txt(m.start); if (!zurueck && vorher && plzVon(vorher)) return nichts(dinge, "Hier steht inzwischen eine Startadresse.");   // ein Ort ohne Postleitzahl ist noch keine : er wird ergänzt, « Rückgängig » bringt ihn zurück
     const r = await H.feld({ maId: person, name: txt(m.name), feld: "start", vorher, neu, profil: wer.drole, ...(zurueck ? { grund: "Im Zwilling zurückgenommen" } : {}) }); if (!r || !r.ok) return nichts(dinge, warum(r, "Die Adresse ist nicht gespeichert."));
     return { getan: L(dinge), nicht: [], namen: [txt(m.name)], text: `${zurueck ? "Zurückgenommen" : "Startadresse eingetragen"}, ${uhr(wer.jetzt)}`, zurueck: zurueck ? null : { porte: "stammStartadresse", args: { dinge, person, zurueck: { vorher, neu } } } };
   },

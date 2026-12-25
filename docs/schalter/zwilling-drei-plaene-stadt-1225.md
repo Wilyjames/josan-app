@@ -14,3 +14,5 @@ Module : `src/modules/zielPlan1224/stadt/`. Demande `zwilling:ziel_drei_plaene_1
 
 Les droits (voir : le droit de la ville ; écrire : le droit du plan, relu par le serveur), le calcul, les portes d'écriture.
 Essai : `src/modules/zielPlan1224/__tests__/stadt-1225.test.js`.
+
+La phrase dans la ville (25.12., `src/modules/zielPlan1224/stadt/satz.js`) : « Mach mir einen Plan für 4 Mann in …, KW 53, von 8 bis 16 Uhr » dans le champ de Wily de la ville ouvre les trois plans au-dessus d'elle, avec ce but ; la ville répond « Drei Pläne für … sind offen. Es ist noch nichts eingetragen. » Un mot manque : elle le dit. Un plan juste écrit garde sa feuille avec « Rückgängig ». Clé éteinte : la ville répond comme avant.

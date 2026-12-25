@@ -1,7 +1,7 @@
 // ZWILLING-SMART-4, T4 · 24.12.2026 — LE PARCOURS DU « JA » DANS L'APP MONTÉE (monde inventé, vrais écrans, vraies portes, vraie base du banc) :
 // un but → Plan B → Ja → lits réservés en silence et trajets proposés → « Plan senden » → la personne l'apprend → « Rückgängig », avant et après l'envoi.
 //   BANK_TMP=<d> node scripts/planspiel-direkt-1223/ziel-ja-1224.mjs --karte <CLES.tsv> [--dist d | --quelle http://127.0.0.1:5199] [--bilder d] [--breite 1440]
-import fs from "node:fs"; import path from "node:path"; import { unpackWeek, weekEinsaetze } from "../../src/lib/woche.js"; import { schnappschuss, fingerprint, sKey } from "../../src/lib/schichtKern.js"; import { wKey } from "../../src/modules/bestaetigung/logic.js"; import { bankStarten } from "../planspiel-abnahme-1222/bank.mjs";
+import { MATRIX_ART, matrixSchreiben } from "../../src/modules/einsatzsteuerung/logic.js"; import fs from "node:fs"; import path from "node:path"; import { unpackWeek, weekEinsaetze } from "../../src/lib/woche.js"; import { schnappschuss, fingerprint, sKey } from "../../src/lib/schichtKern.js"; import { wKey } from "../../src/modules/bestaetigung/logic.js"; import { bankStarten } from "../planspiel-abnahme-1222/bank.mjs";
 const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : process.argv[i + 1]; }, breite = Number(arg("breite", "1440")), ORT = "Neudorf Testfeld", HAUS = "Haus Nah (Übung)";
 let rot = 0; const ok = (n, w, d = "") => { console.log(`${w ? "OK  " : "ROT "} ${n}${d ? ` · ${d}` : ""}`); if (!w) rot++; return w; }, warte = (ms) => new Promise((r) => setTimeout(r, ms));
 const bis = async (f, max = 30000) => { const t = Date.now(); let x; while (Date.now() - t < max) { x = await f(); if (x) return x; await warte(200); } return x; };
@@ -10,7 +10,10 @@ async function welt(db) {
   await db.query("select set_config('request.jwt.claims', '', false)");
   const hol = async (k) => { const r = (await db.query("select value from public.app_state where key = $1", [k])).rows[0]; return typeof r.value === "string" ? JSON.parse(r.value) : r.value; };
   const setz = (k, v) => db.query("update public.app_state set value = $2, version = version + 1 where key = $1", [k, JSON.stringify(v)]);
-  const sd = await hol("app:stammdaten"); sd.mitarbeiter = sd.mitarbeiter.map((m, i) => ({ ...m, start: `Erfundene Straße ${i + 1}, 90001 Musterstadt` })); await setz("app:stammdaten", sd);
+  const sd = await hol("app:stammdaten"); sd.mitarbeiter = sd.mitarbeiter.map((m, i) => ({ ...m, start: `Erfundene Straße ${i + 1}, 90001 Musterstadt` })); sd.verbrauch = 8; sd.preis = 1.75; await setz("app:stammdaten", sd);
+  //  des distances inventées, pour voir l'Anfahrt et le Sprit dans les trois plans ; une personne reste sans route
+  let mx = {}; sd.mitarbeiter.slice(1).forEach((m, i) => { mx = matrixSchreiben(mx, { art: MATRIX_ART.MA_BAU, von: m.start, nach: "Teststraße 1, 12345 Neudorf" }, { km: 60 + 7 * i, lage: "gemessen", quelle: "Übung" }); });
+  await db.query("insert into public.app_state (key, value, version) values ('state:distanzmatrix', $1, 900001) on conflict (key) do update set value = excluded.value, version = public.app_state.version + 1", [JSON.stringify({ eintraege: mx })]);
   const u = await hol("state:unterkunft"); u.unterkuenfte.push({ ...u.unterkuenfte[0], id: "zj-uk", name: HAUS, adresse: "Erfundene Allee 9, 12345 Neudorf", baustelle: "", plaetze: 12, betten: Array.from({ length: 12 }, (_, i) => `Bett ${i + 1}`), vertragsEnde: "2027-12-31", belegungen: [] }); await setz("state:unterkunft", u);
   const sp = (await db.query("select value from public.app_config where key = 'kv_spiegel'")).rows[0]; for (const k of Object.keys((sp && sp.value) || {})) await db.query("select public.kv_spiegel_angleichen($1, true)", [k]).catch(() => {});
 }
@@ -34,8 +37,8 @@ async function ja(s, name, spaeter = false) {
   if (!(await p.$("[data-ziel-wahl]:visible"))) await p.click("[data-ziel-aendern] summary");
   await p.fill("[data-ziel-baustelle]", ORT); await p.press("[data-ziel-baustelle]", "Tab"); await p.fill("[data-ziel-adresse]", "Teststraße 1, 12345 Neudorf"); await p.press("[data-ziel-adresse]", "Tab");
   await p.waitForFunction((o) => { const t = document.querySelector("[data-ziel-titel]"); return t && t.textContent.includes(o) && document.querySelector('[data-plan="B"]') && !document.querySelector(".zp [aria-busy=true]"); }, ORT, { timeout: 90000 });
-  if (spaeter) { const vor = await p.textContent("[data-ziel-titel]"); await p.click('[data-ziel-woche="+"]'); await p.waitForFunction((v) => { const t = document.querySelector("[data-ziel-titel]").textContent; return t !== v && /KW/.test(t) && document.querySelector('[data-plan="B"]') && !document.querySelector(".zp [aria-busy=true]"); }, vor, { timeout: 90000 }); }
-  await p.click('[data-plan-wahl="B"]'); await p.click("[data-plan-uebernehmen]"); await p.waitForSelector("[data-ja]", { timeout: 60000 });
+  if (spaeter && await p.$eval('[data-ziel-woche="-"]', (b) => b.disabled)) { const vor = await p.textContent("[data-ziel-titel]"); await p.click('[data-ziel-woche="+"]'); await p.waitForFunction((v) => { const t = document.querySelector("[data-ziel-titel]").textContent; return t !== v && /KW/.test(t) && document.querySelector('[data-plan="B"]') && !document.querySelector(".zp [aria-busy=true]"); }, vor, { timeout: 90000 }); }
+  console.log("     Anfahrt:", (await p.$$eval("[data-anfahrt]", (l) => l.map((x) => x.innerText.replace(/\s+/g, " ")))).join(" | ")); await (await p.$("[data-plan=\"A\"]")).screenshot({ path: path.join(arg("bilder") || "/tmp", `anfahrt-${breite}.png`) }).catch(() => {}); await p.click('[data-plan-wahl="B"]'); await p.click("[data-plan-uebernehmen]"); await p.waitForSelector("[data-ja]", { timeout: 60000 });
   const karte = (await p.textContent("[data-vor]")).replace(/\s+/g, " "); console.log(`     carte : ${karte}`); await bild(s, name + "-1-vor-dem-ja");
   await p.click("[data-ja]"); await p.waitForSelector('[data-getan="eingetragen"], [data-fehler]', { timeout: 90000 }); await s.ruhig(8000);
   const f = await p.$("[data-fehler]"); ok("Ja : eingetragen", !f, f ? await f.textContent() : ""); await bild(s, name + "-2-eingetragen"); return karte;

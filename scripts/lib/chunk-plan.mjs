@@ -141,6 +141,7 @@ export const LAUF_WURZELN = ["/src/lib/vernetzung/lauf.js", "/src/lib/vernetzung
 /** 25.12.2026 (K7, START-MA-LEICHT) : les tables du Pont (`pont.gen.js`, `pontDomaenen/`) demandent TOUS leurs Repositories peu après l'ouverture. Ceux que le démarrage n'a pas suivent le moteur des Abläufe :
  *  `funktionenRepository.js` seul, rangé avec les écrans du bureau, faisait charger geteilt-app-spaet et geteilt-beginn (4,5 Mo) à chaque Mitarbeiter. */
 export const PONT_TABELLEN = /\/src\/lib\/vernetzung\/(pont\.gen|pontDomaenen\/[\w-]+)\.js$/;
+/** 25.12 : le fichier est parti avec la coque (Ordre du Chef, démarrage) ; sans lui, ce morceau est vide. */
 /** Même interrupteur : la carte « Heute » de la coque du Mitarbeiter et son calcul (lib/woche.js, ≈ 420 Ko de source, fondu jusqu'ici dans `geteilt`) — un seul morceau, chargé avant l'app. */
 export const HEUTE_WURZEL = "/src/ma/heuteSofort.js";
 /** START-ERSTES-LADEN (24.12.2026) : demandé par la Lage dans ses premières secondes (relevé au navigateur, Chefin 360 et 1440). */
