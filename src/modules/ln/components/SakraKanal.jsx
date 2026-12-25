@@ -9,7 +9,7 @@
 // ============================================================
 import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import TeamAnhang from "../../chat/components/TeamAnhang.jsx"; import { FADEN_SAKRA, fadenAnhangVon, ohneDateiname } from "../../chat/teamAnhang1225.js";   // Z3 25.12. : photo et document du canal
 import { berlinZeit } from "../../../lib/dates.js"; import { lnAuditFixAn } from "../auditFix1208.js"; import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";   // M3 GROS-3 n°27 (clé ln:audit_fix_1208) : la personne, pas le libellé du profil
 import { aktiveBaustellenNamen } from "../../../lib/woche.js";
 import { nachrichtZiele } from "../kanal.js"; import { frage } from "../../../lib/frage.js";   // T49 : retirer demande confirmation
@@ -32,6 +32,9 @@ const neuerRuf = () => "r-kanal-" + Math.random().toString(36).slice(2, 12)
 const ROLLE_LABEL = { lnb: "LN-Management", chefin: "Geschäftsführung", master: "Administrator",
   teamleiter: "Teamleitung", sakra: "Sakra", einsatzleiter: DROLE_LABEL.einsatzleiter };   // REV-LN 1111 · D7 : « einsatzleiter » ne s'affiche plus brut
 const ROLLE_IC = { lnb: "✅", chefin: "💼", master: "👑", teamleiter: "🧭", sakra: "⭐", einsatzleiter: DROLE_IC.einsatzleiter };
+
+/** Der Text einer Nachricht und ihre Dateien aus Team (`dateien` : { id, name, mime, groesse }). */
+function KanalInhalt({ m }) { const l = (Array.isArray(m.dateien) ? m.dateien : []).map(fadenAnhangVon).filter(Boolean); return <>{l.map((x) => <TeamAnhang key={x.id} ort={FADEN_SAKRA} id={x.id} a={x} />)}{ohneDateiname(m.text, l[0])}</>; }
 
 export default function SakraKanal({ data, mich, toast }) {
   const kanal = useSakraKanal(data, lnAuditFixAn() && mich ? { ...mich, name: akteurPerson(mich.name) || akteurPerson(verlaufAkteur()) || "" } : mich); const zuruecknehmen = async (m) => { const a = await frage({ titel: tt("Nachricht zurücknehmen?"), text: String(m.text || "").slice(0, 120), details: tt("Alle sehen danach „Nachricht zurückgenommen“. Im Verlauf bleibt sie vermerkt."), eingabe: { label: tt("Grund (Pflicht)"), pflicht: true }, okLabel: tt("Zurücknehmen") }); if (!a || !a.ok) return; await kanal.zuruecknehmen(m.id, String(a.text || "").trim()).then(() => { toast && toast(tt("Nachricht zurückgenommen")); }, (e) => { toast && toast(tt((e && e.message) || "Nicht gespeichert"), "err"); }); };   // T49 (promesse à deux issues : le banc l09 lit le bloc d’erreur de l’envoi, qui doit rester le premier du fichier)
@@ -143,7 +146,7 @@ export default function SakraKanal({ data, mich, toast }) {
                       <b>{ROLLE_IC[m.vonRolle] || "⭐"} {m.vonName}</b>
                       <span className="kanal-b-ts">{zeit(m.ts)}</span>
                     </div>
-                    <div>{m.text}</div>
+                    <div><KanalInhalt m={m} /></div>
                   </div>
                   {kanal.darfPinnen && (
                     <button aria-label={tt("Anpinnung entfernen")} className="linkbtn" title={tt("Anpinnung entfernen")} onClick={() => pinToggle(m)}>✕</button>
@@ -181,7 +184,7 @@ export default function SakraKanal({ data, mich, toast }) {
                               {m.baustelleRef && <span className="wchip"> 🚧 {m.baustelleRef.baustelle}</span>}
                               {m.schichtRef && m.schichtRef.baustelle && <span className="wchip"> 🚧 {m.schichtRef.baustelle}</span>}
                             </div>) : null; })()}
-                        <div>{m.zurueckgenommen ? <i className="fns">{tt(m.text)}</i> : m.text}</div>
+                        <div>{m.zurueckgenommen ? <i className="fns">{tt(m.text)}</i> : <KanalInhalt m={m} />}</div>
                       </div>);
                   })
                 : kanal.gepinnt.length ? null : <LeerOderFehlerSchalter quelle={SAKRA_KANAL_KEY}><div className="empty">{tt("Noch keine Nachrichten — starte die Unterhaltung mit den Sakras und BÜPs.")}</div></LeerOderFehlerSchalter>}

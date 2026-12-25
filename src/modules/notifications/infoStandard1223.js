@@ -121,6 +121,6 @@ export function lageSatz(stufen) {
 }
 /** Un paquet nomme ses objets au lieu de répéter la dernière cloche : « Musterstadt Gbf, Tunnel und 3 weitere ». */
 export function buendelText(mitglieder) {
-  const teile = [...new Set((mitglieder || []).map((n) => t(n.text).split(/\s+[·—]\s+|: /).filter((x) => !/^[✋⚠🚨]|^ABSAGE$|^PROBLEM$/u.test(x))[0]).filter(Boolean))];
+  const teile = [...new Set((mitglieder || []).map((n) => t(n.text).split(/\s+[·—]\s+|: /).filter((x) => !/^[✋⚠🚨]|^ABSAGE$|^PROBLEM$|^undefined$|^null$/u.test(x))[0]).filter(Boolean))];
   return teile.length > 1 ? `${teile.slice(0, 3).join(", ")}${teile.length > 3 ? ` und ${teile.length - 3} weitere` : ""}` : "";
 }

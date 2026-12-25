@@ -8,6 +8,7 @@ const P = {
   haken: <path d="m5 12.5 4.5 4.5L19 7.5" />,
   karte: <><rect x="4" y="4" width="16" height="16" rx="3" /><path d="m8.5 12 2.5 2.5 4.5-5" /></>,
   pin: <path d="M9 4h6l-1 5 3 3H7l3-3zM12 12v8" />,
+  klammer: <path d="M17 7.5 9.8 14.7a2 2 0 0 0 2.8 2.8l7-7a4 4 0 0 0-5.7-5.7l-7.3 7.3a6 6 0 0 0 8.5 8.5l5.4-5.4" />,
   senden: <path d="M4 12 20 4l-6 16-3-7z" />,
   zu: <path d="M6 6l12 12M18 6 6 18" />,
   brett: <><path d="M4 10v4h3l6 4V6L7 10z" /><path d="M16.5 9.5a3.5 3.5 0 0 1 0 5" /></>,

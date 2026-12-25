@@ -487,7 +487,7 @@ export function lesenGeschichten(quellen, { profil = null, heute = null } = {}) 
       out.push({ titel: `Schritt ${sNr} wird gemeldet`, text: `Es startet kein neuer Ablauf. Der Zwilling meldet Schritt ${sNr} von „${ablaufName(z.ablauf)}“: ${s ? s.titel : NICHT_GELESEN}.`, wer: s ? werVon(s) : { art: "nicht_gelesen", profile: [] }, du: s ? istIch(werVon(s)) : false, grau: !!(s && s.grau) });
     } else {
       const s1 = schrittKat(z.ablauf, z.nr), idx = out.length, lohn = !!(s1 && s1.grau);
-      out.push({ titel: `Ablauf starten: ${ablaufName(z.ablauf)}`, text: lohn ? `Der erste Schritt gehört zum Lohn: der Zwilling startet hier nie von selbst, nur mit einem Ja.` : `Der Zwilling startet „${ablaufName(z.ablauf)}“ ab Schritt ${s1 ? s1.nr : z.nr}.`,
+      out.push({ titel: `Ablauf starten: ${ablaufName(z.ablauf)}`, text: lohn ? `Der erste Schritt gehört zum Lohn: der Zwilling startet hier nur mit einem Ja, solange nichts anderes eingestellt ist.` : `Der Zwilling startet „${ablaufName(z.ablauf)}“ ab Schritt ${s1 ? s1.nr : z.nr}.`,
         wer: { art: lohn ? "mensch" : "zwilling", profile: [] }, du: false, grau: false, entscheidung: { art: lohn ? "schutz" : "ja", ja: "Ja, starten", nein: "Nicht starten" } });
       out.push(...ablaufTeil(z.ablauf, idx));
       out.push({ titel: "Ohne Start", text: "Der Ablauf startet nicht. Das Ereignis bleibt in der Liste, bis jemand es aufnimmt.", wer: { art: "niemand", profile: [] }, du: false, grau: false, wennNein: idx });

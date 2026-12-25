@@ -63,8 +63,9 @@ export function msgsZielInChats(maFaeden) {
 }
 
 /** Le message Dispo → Mitarbeiter, à la forme exacte de MsgsView. */
-export function maNachricht({ ma, text, topic, von, id, jetzt = new Date(), zitat = null }) {
-  const m = { id, maId: ma.id, name: ma.name || "", from: "dispo", von: von || "Disposition", topic: topic || "allgemein", text, ts: jetzt.toISOString(), rd: true, rm: false };
+export function maNachricht({ ma, text, topic, von, id, jetzt = new Date(), zitat = null, anhang = null }) {
+  const m = { ...(anhang ? { anhang } : {}),   // Z3 25.12. : { id, name, mime, groesse } ; les octets vivent dans team_gruppen_anhaenge (« ma:<id> »)
+    id, maId: ma.id, name: ma.name || "", from: "dispo", von: von || "Disposition", topic: topic || "allgemein", text, ts: jetzt.toISOString(), rd: true, rm: false };
   return zitat && zitat.id ? { ...m, zitat: { id: zitat.id, name: zitat.name || "", text: zitat.text || "" } } : m;   // 09.11 : la réponse à un message précis
 }
 

@@ -112,7 +112,7 @@ export const AKTION_LABEL = {
   // 04.09.2026 (13 h), session — quatre codes de la ronde ABC sans libelle (superviseur) : la paie d un homme
   // et les refus de cascade ne sortent pas en snake_case brut au Verlauf.
   lohn_freigegeben: "Lohn freigegeben", lohn_freigabe_nicht_angenommen: "Lohn-Freigabe vom Server nicht angenommen", lohn_freigabe_angenommen: "Lohn-Freigabe jetzt beim Server",
-  fuhrpark_lohnabzug_zurueckgenommen: "Lohnabzug zurückgenommen", material_lohnabzug_zurueckgenommen: "Lohnabzug (Material) zurückgenommen", lohn_freigabe_zurueckgenommen: "Lohn-Freigabe zurückgenommen", lohn_auszahlung_bestaetigt: "Lohn als bezahlt bestätigt", lohn_auszahlung_zurueck: "Bestätigung « Lohn bezahlt » zurückgenommen",
+  lohn_freigabe_zurueckgenommen: "Lohn-Freigabe zurückgenommen", lohn_auszahlung_bestaetigt: "Lohn als bezahlt bestätigt", lohn_auszahlung_zurueck: "Bestätigung « Lohn bezahlt » zurückgenommen",
   baustelle_loeschen_verweigert: "Löschen der Baustelle verweigert",
   verwaiste_baustellen_bereinigen_verweigert: "Bereinigung verwaister Baustellen verweigert", kaskade_foto_unlesbar: "Sicherung vor der Kaskade nicht lesbar",   // F8 (14.11.2026, TRAIN-42 Z.44) · AUS planung:kaskade_foto_h3 — emetteur pose dans le MEME lot : src/lib/kaskadeFotoH3.js#fotoMitNotiz, appele par baustelleCascade.js:3077. REMPLACER JAMAIS INSERER
   // 05.09.2026 · S07 — le Stundenzettel remis a enfin sa ligne (lohn/repository.js#nachweisErzeugt).
@@ -1158,6 +1158,14 @@ export const AKTION_LABEL = {
   zielgespraech_eingetragen: "Zielgespräch eingetragen",
   schritt_erledigt_gemeldet: "Schritt als erledigt gemeldet",
   zwilling_hinweis_geschlossen: "Hinweis des Zwillings geschlossen",
+  bericht_anhang_angefuegt: "Anhang zum Tagesbericht hinzugefügt",
+  erinnerung_zurueckgenommen: "Erinnerung zurückgenommen",
+  reaktion_gesetzt: "Auf eine Nachricht reagiert",
+  passwort_geaendert: "Eigenes Passwort geändert",
+  profilfoto_gespeichert: "Profilfoto gespeichert",
+  profilfoto_entfernt: "Profilfoto entfernt",
+  fuhrpark_lohnabzug_zurueckgenommen: "Fuhrpark-Lohnabzug zurückgenommen",
+  material_lohnabzug_zurueckgenommen: "Material-Lohnabzug zurückgenommen",
   abwesenheit_abgleich_zurueckgenommen: "Abgleich einer Abwesenheit zurückgenommen",
   ausgangsdokument_vorbereitung_zurueckgenommen: "Vorbereitung eines Ausgangsdokuments zurückgenommen", ausgangsdokument_zuordnung_zurueckgenommen: "Zuordnung eines Ausgangsdokuments zurückgenommen",
   lehre_bestaetigt: "Erfahrung bestätigt", lehre_bestaetigung_zurueck: "Bestätigung einer Erfahrung zurückgenommen",
@@ -1565,6 +1573,9 @@ export const AKTION_LABEL = {
 /** S2 · Texte (23.12.2026) : codes écrits par le SERVEUR (migrations) ou par une constante, que le balayage des littéraux (K-1676) ne voit pas.
  *  Ils se lisaient bruts au journal. */
 const AKTION_ANDERSWO = {
+  // Z1 (25.12.2026, 20261224021100) : was der Server von selbst tut, mit der Anzahl
+  server_hinweise: "Hinweise vom Server verschickt", server_auftraege: "Aufträge des Zwillings vom Server bewegt", server_papierkorb: "Papierkorb nach der Frist geleert", server_sicherung: "Sicherung erstellt",
+  baustelle_archiviert: "Baustelle ins Archiv gelegt", baustelle_zurueckgeholt: "Baustelle aus dem Archiv geholt",
   zwilling_band_gehandelt: "Im Zwilling gehandelt",
   zwilling_band_rueckgaengig: "Handlung im Zwilling rückgängig gemacht",
   arbzg_ausnahme: "Arbeitszeit: Ausnahme eingetragen",

@@ -96,7 +96,7 @@ describe("n°338 — KETTE (sens 1) : l'écran appelle la règle, il ne la refai
   it("⑨ le drapeau « une session a vécu ici » est posé aux DEUX entrées", () => {
     // Sans lui, le cas ③ retombe : la première visite s'entendrait annoncer
     // une expiration. Les deux entrées sont le boot et l'événement.
-    expect(GATE).toMatch(/getSession\(\)\.then\([\s\S]{0,200}sitzungWarDa\.current = true/);
+    expect(GATE).toMatch(/(?:getSession\(\)|sitzungLesen\(supabase\.auth\))\.then\([\s\S]{0,200}sitzungWarDa\.current = true/);
     const bloc = (GATE.match(/onAuthStateChange\([\s\S]*?\n\s{2,}\}\);/) || [""])[0];
     expect(bloc).toMatch(/if \(s\) sitzungWarDa\.current = true/);
   });

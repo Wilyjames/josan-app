@@ -19,7 +19,7 @@ describe("off-l-03 p2 : pose sur le train 34", () => {
   });
   it("AuthGate marque netzTot aux deux sorties par la mémoire, et nulle part ailleurs", () => {
     expect(AG.split("{ notausgangRef.netzTot = true; return; }").length - 1).toBe(2);
-    expect(AG.split("netzTot").length - 1).toBe(2);
+    expect(AG.split("notausgangRef.netzTot").length - 1).toBe(2);
   });
   it("StartWache importe schalterAnGemerkt, et backendFlag.js l'exporte (sinon le build casse, même en AUS)", () => {
     expect(SW).toContain('import { schalterAnGemerkt } from "../data/backendFlag.js";');

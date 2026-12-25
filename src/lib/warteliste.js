@@ -7,14 +7,18 @@
 //   · un refus du serveur reste visible (`fehler`) jusqu'à ce que la personne retire la ligne.
 //  À n'employer qu'avec une porte qui reconnaît un id déjà reçu.
 // ============================================================
-import { istNetzAusfall, istPanne } from "./netzAusfall.js";
+import { istNetzAusfall, istPanne } from "./netzAusfall.js"; import { kontoHier } from "./letzterStand1225.js";
 
 /** MA-3 24.12 : pas de réseau, ou un serveur en panne : rien n'est jugé, le geste attend. */
 const nichtsGehoert = (e) => istNetzAusfall(e) || istPanne(e);
 
 const browserLager = () => { try { return typeof localStorage === "undefined" ? null : localStorage; } catch { return null; } };
+// 25.12 : bei schwachem Netz hängt oder scheitert die Erneuerung der Sitzung ; dann gilt das Konto, mit dem die App gerade offen ist.
 async function sitzungUid() {
-  try { const { supabase } = await import("../supabase.js"); const { data } = await supabase.auth.getSession(); return (data && data.session && data.session.user && data.session.user.id) || null; } catch { return null; }
+  try { const { supabase } = await import("../supabase.js"); let uhr; const still = Symbol("still");
+    const r = await Promise.race([supabase.auth.getSession(), new Promise((ok) => { uhr = setTimeout(() => ok(still), 3000); })]).finally(() => clearTimeout(uhr));
+    if (r === still || (r.error && !(r.data && r.data.session))) return kontoHier();
+    const { data } = r; return (data && data.session && data.session.user && data.session.user.id) || null; } catch { return null; }
 }
 
 // MA-2 · 23.12.2026 — L'app rouverte sans réseau n'a pas encore lu la carte des interrupteurs (app_config) : chacun y vaut « éteint ».
@@ -29,8 +33,8 @@ async function karteAbwarten(frist) {
   }
 }
 
-/** `vor` : le préfixe de rangement ; `id` : le champ qui porte l'id du geste ; `senden(eintrag)` : la porte ; `karte` : la porte dépend d'un interrupteur. */
-export function warteliste({ vor, id = "id", senden, verzug = 2000, karte = false }) {
+/** `takt` : tant qu'une ligne attend, un essai de temps en temps, même sans l'événement `online` (25.12 : réseau faible, jamais « coupé »). `vor` : le préfixe de rangement ; `id` : le champ qui porte l'id du geste ; `senden(eintrag)` : la porte ; `karte` : la porte dépend d'un interrupteur. */
+export function warteliste({ vor, id = "id", senden, verzug = 2000, karte = false, takt = false }) {
   let banc = {}; const hoerer = new Set(); let lauf = null;
   const lager = () => banc.lager || browserLager();
   const uidJetzt = async () => (banc.uid !== undefined ? banc.uid : sitzungUid());
@@ -58,13 +62,16 @@ export function warteliste({ vor, id = "id", senden, verzug = 2000, karte = fals
   }
   const w = {
     /** Envoyer ; sans réseau, garder sur l'appareil → { wartet: true }. Si l'appareil ne peut rien garder, l'erreur remonte. */
-    async sendenOderWarten(eintrag) {
-      try { const r = await porte(eintrag); const uid = eintrag[id] ? await uidJetzt() : null; if (lesen(uid).some((e) => e[id] === eintrag[id])) schreiben(uid, ohne(uid, eintrag[id])); return r; }   // arrivé : une réponse plus ancienne au même geste ne part plus
+    async sendenOderWarten(eintrag, { frist = 0 } = {}) {   // `frist` (ms) : sans réponse d'ici là, la ligne est gardée et l'envoi continue derrière (même id)
+      const lauf = porte(eintrag); if (frist) { let u; const spaet = await Promise.race([lauf.then(() => false, () => false), new Promise((ok) => { u = setTimeout(() => ok(true), frist); })]).finally(() => clearTimeout(u));
+        if (spaet) { const uid = await uidJetzt(), sauber = Object.fromEntries(Object.entries(eintrag).filter(([, v]) => v != null));
+          if (uid && schreiben(uid, [...ohne(uid, eintrag[id]), sauber])) { lauf.then(() => schreiben(uid, ohne(uid, eintrag[id])), () => {}); wiederholen(); return { wartet: true }; } } }
+      try { const r = await lauf; const uid = eintrag[id] ? await uidJetzt() : null; if (lesen(uid).some((e) => e[id] === eintrag[id])) schreiben(uid, ohne(uid, eintrag[id])); return r; }   // arrivé : une réponse plus ancienne au même geste ne part plus
       catch (e) {
         if (!nichtsGehoert(e) || !eintrag[id]) throw e;
         const uid = await uidJetzt(); const sauber = Object.fromEntries(Object.entries(eintrag).filter(([, v]) => v != null));
         if (!schreiben(uid, [...ohne(uid, eintrag[id]), sauber])) throw e;
-        return { wartet: true };
+        wiederholen(); return { wartet: true };
       }
     },
     /** Ce qui attend pour le compte connecté. */
@@ -77,8 +84,16 @@ export function warteliste({ vor, id = "id", senden, verzug = 2000, karte = fals
     /** Pour les bancs : { lager, uid, senden, karte }. `null` = la production. */
     _banc(b) { banc = b || {}; },
   };
+  let uhrTakt = null, runde = 0;
+  function wiederholen() {
+    if (!takt || uhrTakt) return;
+    uhrTakt = setTimeout(async () => { uhrTakt = null; let offen;
+      try { if (typeof navigator === "undefined" || navigator.onLine !== false) await w.nachholen(); offen = (await w.wartende()).some((e) => !e.fehler); } catch { offen = true; }
+      if (offen) { runde += 1; wiederholen(); } else runde = 0; }, Math.min(5000 * 2 ** runde, 60000));
+    if (uhrTakt && typeof uhrTakt.unref === "function") uhrTakt.unref();
+  }
   const etwasDa = () => { const l = lager(); try { return !!l && Array.from({ length: l.length }, (_, i) => l.key(i)).some((k) => String(k).startsWith(vor)); } catch { return false; } };
   const bald = (ms) => setTimeout(() => { if (etwasDa() && (typeof navigator === "undefined" || navigator.onLine !== false)) w.nachholen().catch((e) => console.warn("[warteliste]", vor, e)); }, ms);
-  if (typeof window !== "undefined" && typeof window.addEventListener === "function" && !(import.meta.env && import.meta.env.MODE === "test")) { window.addEventListener("online", () => bald(verzug)); bald(5000); }
+  if (typeof window !== "undefined" && typeof window.addEventListener === "function" && !(import.meta.env && import.meta.env.MODE === "test")) { window.addEventListener("online", () => bald(verzug)); bald(5000); if (takt && etwasDa()) wiederholen(); }
   return w;
 }
