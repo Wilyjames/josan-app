@@ -1,5 +1,5 @@
 // JOSAN HANDELN 14 (24.12.2026, COORD d'après le Chef) — « Das gehört nicht zu deinem Bereich » ne suffit pas : Josan dit QUI le fait, et propose de lui donner la tâche.
-import { DROLE_LABEL, ansichtenVon } from "../../../lib/roles.js"; import { darf } from "../handelnBueroHilfe.js"; import { antwortBauen } from "./rechnen.js"; import { anzeigeTag, berlinTag, berlinTagPlus } from "../../../lib/dates.js";
+import { DROLE_LABEL, ansichtenVon } from "../../../lib/roles.js"; import { darf, ohneEndpunkt } from "../handelnBueroHilfe.js"; import { antwortBauen } from "./rechnen.js"; import { anzeigeTag, berlinTag, berlinTagPlus } from "../../../lib/dates.js";
 
 /** Le nom du service au datif, tel que la porte « Weise … eine Aufgabe zu » le lit. */
 const AN = Object.freeze({ lohn: "der Lohnbuchhaltung", verwaltung: "der Verwaltung", einsatzleiter: "der Einsatzleitung", fuhrpark: "dem Fuhrpark", kraftstoff: "der Kraftstoffabteilung", material: "der Materialwirtschaft", lnb: "dem LN-Management", projektmanager: "dem Projektmanagement", unterkunft: "der Unterkunftsabteilung", fahrgemeinschaft: "der Fahrgemeinschaft", qm: "dem Qualitätsmanagement", statistiker: "der Statistik", teamleiter: "der Teamleitung", chefin: "der Geschäftsführung", master: "dem Administrator" });
@@ -16,10 +16,10 @@ const fragSatz = (d, auftrag) => `Frag ${NENNT[d].replace(/^der /u, "den ")}: K�
 /** « Dein Profil weist keine Aufgaben zu » : la question toute prête, au lieu d'une impasse. */
 export function fragenStatt(an, auftrag, bis = null) {
   if (!NENNT[an] || !auftrag) return null; const wen = NENNT[an].replace(/^der /u, "den ");
-  return antwortBauen("Dein Profil weist keine Aufgaben zu", { mehr: [`Soll ich ${wen} fragen?`], chips: [{ text: `Ja, ${wen} fragen`, frage: fragSatz(an, String(auftrag).replace(/[\s.!]+$/u, "").replace(/:\s/gu, ", ") + (bis ? `, bis ${anzeigeTag(bis)}` : "")) }] });
+  return antwortBauen("Dein Profil weist keine Aufgaben zu", { mehr: [`Soll ich ${wen} fragen?`], chips: [{ text: `Ja, ${wen} fragen`, frage: fragSatz(an, ohneEndpunkt(auftrag).replace(/:\s/gu, ", ") + (bis ? `, bis ${anzeigeTag(bis)}` : "")) }] });
 }
 export function weitergeben(g, { satz, kontext, jetzt }) {
-  const l = werMacht(g, kontext && kontext.drole); if (!l.length) return null; const nennt = l.map((d) => NENNT[d]), wer = nennt.length > 1 ? `${nennt.slice(0, -1).join(", ")} oder ${nennt.at(-1)}` : nennt[0]; const bis = anzeigeTag(berlinTagPlus(berlinTag(jetzt), 2)), auftrag = String(satz).replace(/[\s.!]+$/u, "").replace(/:\s/gu, ", ");
+  const l = werMacht(g, kontext && kontext.drole); if (!l.length) return null; const nennt = l.map((d) => NENNT[d]), wer = nennt.length > 1 ? `${nennt.slice(0, -1).join(", ")} oder ${nennt.at(-1)}` : nennt[0]; const bis = anzeigeTag(berlinTagPlus(berlinTag(jetzt), 2)), auftrag = ohneEndpunkt(satz).replace(/:\s/gu, ", ");
   return antwortBauen("Das gehört nicht zu deinem Bereich", { mehr: [`Das macht ${wer}. Soll ich es weitergeben?`], chips: l.map((d) => ({ text: `An ${NENNT[d].replace(/^der /u, "den ")}`, frage: NUR_FRAGEN.includes(kontext && kontext.drole) ? fragSatz(d, auftrag) : `Weise ${AN[d]} eine Aufgabe zu: ${auftrag}, bis ${bis}` })) });
 }
 /** Un ordre du plan dit par un profil qui n'écrit pas le plan : le même « Das macht … ». */
