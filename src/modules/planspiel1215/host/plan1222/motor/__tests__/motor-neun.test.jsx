@@ -16,7 +16,7 @@ describe("M.9 — l'Autopilot", () => {
   it("fait, pourquoi, résultat : seulement ce que le moteur a exécuté, 28 jours, sans paie ni nom", () => {
     const a = M().autopilot; expect(a.taten.map((t) => t.id)).toEqual(["netz:pt_000000000001", "auftrag:a4", "auftrag:a3", "netz:pt_2", "netz:pt_3"]);
     expect(a.taten[0]).toMatchObject({ warum: "Der Schritt war noch offen. Jemand hat vorher Ja gesagt.", ergebnisText: "Ausgeführt." }); expect(a.taten[1]).toMatchObject({ ergebnis: "fehler", warum: "Er durfte es selbst machen." });
-    expect(a.satz).toBe("In 28 Tagen hat der Zwilling 5 Schritte selbst gemacht, 1 davon nicht gelungen."); expect(a.wochen.reduce((n, w) => n + w.anzahl, 0)).toBe(5); expect(JSON.stringify(a)).not.toMatch(/GEHEIM|azkKorrektur/);
+    expect(a.satz).toBe("In 28 Tagen hat der Zwilling 2 Schritte selbst gemacht, 3 nach einem Ja, 1 davon nicht gelungen."); expect(a.wochen.reduce((n, w) => n + w.anzahl, 0)).toBe(5); expect(JSON.stringify(a)).not.toMatch(/GEHEIM|azkKorrektur/);
   });
   it("au-delà de 28 jours : rien ; rien lu : null, jamais zéro", () => {
     expect(M({ auftraege: [], netzVerlauf: { aktionen: [{ ...probe().netzVerlauf.aktionen[0], erledigt_am: vor(60 * 24 * 29) }] } }).autopilot.satz).toMatch(/nichts selbst gemacht/);

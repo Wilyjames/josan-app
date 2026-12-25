@@ -3201,7 +3201,7 @@ const kv = {
     if (alt) await monatsWache(alt.datum);
     // Une Bestellung déjà « geliefert » ne se ré-édite pas ici (le stock et la
     // Kostenposition ont déjà été bookés par psaBestellungLiefern).
-    if (alt && alt.status === "geliefert") { if (b.betragNachtrag === true) { const n = psaBetragNachtrag(S, alt, felder.betrag); if (n.tag) await monatsWache(n.tag); await sSet(VERWALTUNG_KEY, n.stand); await spure(n.spur); return n.neu; } throw new Error("Gelieferte Bestellung kann nicht geändert werden"); }
+    if (alt && alt.status === "geliefert") { if (b.betragNachtrag === true) { const n = psaBetragNachtrag(S, alt, felder.betrag); if (n.tag) await monatsWache(n.tag); await sSet(VERWALTUNG_KEY, { ...S, psaBestellungen: n.psaBestellungen, kostenPositionen: n.kostenPositionen }); await spure(n.spur); return n.neu; } throw new Error("Gelieferte Bestellung kann nicht geändert werden"); }
     const neu = alt
       ? { ...alt, ...felder, status: alt.status }
       : { id: b.id || uid(), ...felder, geliefertAm: null, kostenId: null, clientRequestId: bestRuf, createdAt: new Date().toISOString() };
