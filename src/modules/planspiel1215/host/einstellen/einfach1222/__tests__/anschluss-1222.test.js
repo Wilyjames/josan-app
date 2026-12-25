@@ -54,10 +54,11 @@ expect(lage.porten.verlauf().slice(0, 2).map((x) => [x.name, x.nachherText, !!x.
     }
     expect(wertText({ grenzen: { einheitText: "Tage" } }, { min: 20, max: 40 })).toBe("von 20 bis 40 Tage");
   });
-  it("chaque lieu de la carte : trois au plus, le Lohn visible mais fermé", async () => {
+  it("chaque lieu de la carte : trois au plus ; au Lohn, seul « qui voit la paie » reste fermé (Chef, 25.12.)", async () => {
     const { porten } = await bauen();
     for (const o of ["g2", "g3", "g5", "prof.lnb", "bed.person_regel", "abl.ersatz", "kat.z1", "proj.Baustelle B"]) { const x = ortWahl(porten, o); expect(x.zuerst.length, o).toBeGreaterThan(0); expect(x.zuerst.length).toBeLessThanOrEqual(3); }
-    for (const r of ortWahl(porten, "prof.lohn").zuerst) expect(r.darf.ja).toBe(false);
+    const lohn = ortWahl(porten, "prof.lohn"), l = [...lohn.zuerst, ...(lohn.mehr || [])]; expect(l.length).toBeGreaterThan(0);
+    for (const r of l) if (/^(vertretung|traeger|verteilung)\./.test(r.id)) expect(r.darf.ja, r.id).toBe(false);
   });
   it("nos attributs portent notre préfixe : la ville écoute data-zurueck, data-auf… sur tout son tiroir", () => {
     const dir = new URL("../", import.meta.url);
