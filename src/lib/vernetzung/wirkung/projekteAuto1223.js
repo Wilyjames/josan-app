@@ -2,7 +2,7 @@
 //  P3-PROJEKT-AUTO (23.12.2026, ordre du Chef « l'automatisation des projets ») — CE QUI MANQUAIT AU DOMAINE projekte.
 //  Chargé seulement par projekte.js (clé vernetzung:wirkung_projekte_1217) : clé AUS → rien.
 //  ① projekteSichern(geste) : par-dessus le plafond réglé, quel que soit fix:autonomie_ohne_deckel_1221 :
-//     · paie → 1 (signal) ; ce que l'Auftraggeber verra → 2 (Vorschlag) ; la Prüfung à quatre yeux → au plus 3 (un Ja humain) ;
+//     · paie → 1 (signal) ; ce que l'Auftraggeber verra → 3 (25.12., ordre du Chef : une personne dit Ja ; avant 2) ; la Prüfung à quatre yeux → au plus 3 (un Ja humain) ;
 //     · une SUITE (ctx.ereignis : un Ablauf vient de finir) → 1 : elle ne porte pas l'objet du pas suivant. Sans ce plafond :
 //       ordres vides qui échouent après 24 h, et un second Nachtrag ou une seconde Dokumentation pour la même chose.
 //       Seule exception (SUITE_VORSCHLAG) : proposer la Freigabe quand la fin nomme elle-même l'élément ;
@@ -35,8 +35,8 @@ export function darfNachtrag() {
 
 /** Ces plafonds tiennent même sans plafond réglé. */
 const FEST = Object.freeze({
-  "pj.bautagebuch.freigabe.freigeben": [2, "Was an den Auftraggeber geht, gibt nur ein Mensch frei"],
-  "pj.bautagebuch.freigabe.fuerAuftraggeber": [2, "Was an den Auftraggeber geht, gibt nur ein Mensch frei"],
+  "pj.bautagebuch.freigabe.freigeben": [3, "Was an den Auftraggeber geht, gibt nur ein Mensch frei"],
+  "pj.bautagebuch.freigabe.fuerAuftraggeber": [3, "Was an den Auftraggeber geht, gibt nur ein Mensch frei"],
   "pj.projektierung.pruefung.dossierSpeichern": [3, "Die Projektierung nach dem Sicherungsplan macht und prüft nur ein Mensch"],
 });
 const LOHN = [1, "Gehört zur Lohnabrechnung (Wunsch des Chefs): der Zwilling meldet nur"];

@@ -1,5 +1,5 @@
 // Z2-STEUERUNG — l'entrée du menu « Zwilling-Steuerung », clé zwilling:nach_planspiel_1223 AN (AUS : App.jsx charge la page d'hier, telle quelle).
-// Les pages d'hier (Ziele, Szenarien, Fristen, Vertretung, Verlauf …) restent entières, sous la nouvelle : Host.jsx les monte une fois la page lue.
+// Les pages d'hier (Ziele, Szenarien, Fristen, Vertretung, Verlauf …) restent entières, EN HAUT et ouvertes (Chef, 25.12.2026) ; la nouvelle est dessous (Host.jsx).
 import { faul } from "../../../components/FaulerBildschirm.jsx";
 import { reglerAn } from "../../zwillingRegler/etape7/stand.js";
 import { einstellenDarf } from "../../../lib/planspielRecht1223.js";

@@ -45,19 +45,27 @@ const WEG_RE = /^(.+?) ist nicht mehr eingeplant/u;
 /** Das offene Problem mit seiner Fahrt, heute oder später ; undefined : nichts zu tun, null : nicht gelesen. */
 async function fallVon(id, wer) { const [W, P] = await Promise.all([FA_HAUS.welt(), FA_HAUS.probleme()]); if (!W || !P) return null; const p = P.find((x) => x.id === problemNr(id) && x.status === "offen"), f = p && p.fgId && fahrtVon(W, p.fgId); return f && !f.durchgefuehrt && txt(f.datum) >= berlinTag(wer.jetzt) ? { W, p, f } : undefined; }
 const raus = ({ p, f }) => { const n = p.typ === "passagier_offen" && (WEG_RE.exec(txt(p.text)) || [])[1]; return n ? L(f.mitfahrer).find((m) => txt(m.name) === txt(n) || txt(m.maId) === txt(n)) || null : null; };
-async function fahrerFuer({ W, p, f }) { if (p.typ !== "fahrer_ausgefallen") return []; const { fahrbereitAm } = await import("../../../modules/fahrgemeinschaft/logic.js"); return L(f.mitfahrer).filter((m) => txt(m.maId) && fahrbereitAm((W.fuhr.fuehrerscheine || {})[txt(m.maId)] || null, f.datum).fahrbereit); }
+async function fahrerFuer({ W, p, f }) {   // zuerst wer schon mitfährt, dann wer an dem Tag dort arbeitet und in keinem anderen Auto sitzt ; nur mit gültigem Führerschein
+  if (p.typ !== "fahrer_ausgefallen") return []; const [{ fahrbereitAm }, { weekEinsaetze }, { dayDate }, P] = await Promise.all([import("../../../modules/fahrgemeinschaft/logic.js"), import("../../woche.js"), import("../../dates.js"), FA_HAUS.plan()]);
+  const tag = txt(f.datum).slice(0, 10), klein = (x) => txt(x).toLowerCase(), wer = (x) => [klein(x && x.maId), klein(x && x.name)].filter(Boolean), raus1 = new Set(wer(f.fahrer)), sitzt = new Set(L(W.fgs).filter((x) => x.id !== f.id && !x.deletedAt && txt(x.datum).slice(0, 10) === tag && !["Abgelehnt", "Beendet"].includes(x.status)).flatMap((x) => [x.fahrer, ...L(x.mitfahrer)].flatMap(wer)));
+  const dort = L(P && P.weeks).flatMap((w) => weekEinsaetze(w).filter((e) => { const d = dayDate(w.monday, e.tag); return d && berlinTag(d) === tag && klein(e.baustelle) === klein(f.baustelle) && txt(e.name); }).map((e) => ({ maId: txt(e.maId) || txt((L(P.stammdaten.mitarbeiter).find((m) => klein(m.name) === klein(e.name)) || {}).id), name: txt(e.name), neu: true })));
+  // eine Fahrt von Hand am selben Tag : dieselbe Regel wie die Tür (repository.js#fahrtenKollisionPruefen), sonst sagte der Druck nein
+  const hand = L(W.hand).filter((x) => !x.deletedAt && txt(x.datum).slice(0, 10) === tag), frei = (m) => { const mannschaft = [m, ...L(f.mitfahrer).filter((x) => !wer(x).some((k) => wer(m).includes(k)))].flatMap(wer); return !hand.some((x) => !wer({ maId: x.fahrerId, name: x.fahrerName }).some((k) => wer(m).includes(k)) && [{ maId: x.fahrerId, name: x.fahrerName }, ...L(x.mitfahrer)].flatMap(wer).some((k) => mannschaft.includes(k))); };
+  const da = new Set(); return [...L(f.mitfahrer), ...dort.filter((x) => !wer(x).some((k) => sitzt.has(k)))].filter((m) => { const id = txt(m.maId); if (!id || da.has(id) || wer(m).some((k) => raus1.has(k)) || !fahrbereitAm((W.fuhr.fuehrerscheine || {})[id] || null, f.datum).fahrbereit || !frei(m)) return false; da.add(id); return true; });
+}
 const fallKann = (f) => async ({ dinge }, wer) => { const gut = []; for (const id of L(dinge)) { const x = await fallVon(id, wer); if (x === null) return null; if (x && (await f(x, wer))) gut.push(id); } return gut; };
 /** `tun(Fall, Türen)` → { porte, args, zurueck } ; danach ist das Problem geklärt. Zurück : erst die Fahrt, dann das Problem. */
-const fallLauf = async (dinge, wer, tun, text) => { const T = await FA_HAUS.tueren(); return lauf(dinge, wer, async (id) => { const x = await fallVon(id, wer); if (x === null) throw new Error(UNGELESEN); if (!x) throw new Error("Dieses Problem ist schon geklärt, oder die Fahrt ist vorbei."); const s = await tun(x), r = beide(await T[s.porte]({ ...s.args, ...wer3(wer) })), args = { id: x.p.id };
+const fallLauf = async (dinge, wer, tun, text) => { const T = await FA_HAUS.tueren(); return lauf(dinge, wer, async (id) => { const x = await fallVon(id, wer); if (x === null) throw new Error(UNGELESEN); if (!x) throw new Error("Dieses Problem ist schon geklärt, oder die Fahrt ist vorbei."); const s = await tun(x), r = { ...beide(await T[s.porte]({ ...s.args, ...wer3(wer) })), ...(s.dazu || {}) }, args = { id: x.p.id };
   let k; try { k = beide(await T.fahrtProblemGeklaert({ ...args, ...wer3(wer) })); } catch (e) { await T[`${s.porte}Zurueck`]({ ...s.args, ergebnis: r, ...wer3(wer) }); throw e; }
   return [{ art: "tuer", porte: `${s.porte}Zurueck`, args: { ...s.args, ergebnis: r } }, { art: "tuer", porte: "fahrtProblemWiederOffen", args: { ...args, ergebnis: k } }]; }, text); };
 const bild = async (f) => (await import("../../../modules/assistent/voll1224/haus-a5.js")).A5_INNEN.bildFg(f), nurP = (p) => ({ maId: txt(p.maId) || null, name: txt(p.name) });
 
 export const TUEREN = {
   faPlatzKann: fallKann(raus), faNeuerFahrerKann: fallKann(async (x) => (await fahrerFuer(x)).length),
-  faNeuerFahrerWahl: async ({ dinge }, wer) => { const x = await fallVon(L(dinge)[0], wer); return x ? (await fahrerFuer(x)).map((m) => [txt(m.maId), txt(m.name) || "ohne Namen", "Fährt schon mit"]) : []; },
+  faNeuerFahrerWahl: async ({ dinge }, wer) => { const x = await fallVon(L(dinge)[0], wer); return x ? (await fahrerFuer(x)).map((m) => [txt(m.maId), txt(m.name) || "ohne Namen", m.neu ? "Arbeitet an dem Tag dort" : "Fährt schon mit"]) : []; },
   faPlatzFrei: async ({ dinge }, wer) => { const namen = []; return { ...(await fallLauf(dinge, wer, async (x) => { const m = raus(x); if (!m) throw new Error("Diese Person fährt schon nicht mehr mit."); namen.push(txt(m.name)); return { porte: "fahrtMitfahrerSetzen", args: { id: x.f.id, vorher: await bild(x.f), mitfahrer: L(x.f.mitfahrer).filter((y) => y !== m).map(nurP) } }; }, (n) => (n === 1 ? `Platz von ${namen[0]} ist frei` : `${n} Plätze sind frei`))), namen }; },
-  faNeuerFahrer: async ({ dinge, eingabe }, wer) => { let neu = ""; return fallLauf(dinge, wer, async (x) => { const m = (await fahrerFuer(x)).find((y) => txt(y.maId) === txt(eingabe)); if (!m) throw new Error("Bitte wählen, wer fährt."); neu = txt(m.name); return { porte: "fahrtFahrerSetzen", args: { id: x.f.id, vorher: await bild(x.f), fahrer: nurP(m), alt: null } }; }, () => `${neu} fährt`); },
+  // `dazu.alt` : der bisherige Fahrer fährt nicht mit, aber der Rückweg braucht ihn
+  faNeuerFahrer: async ({ dinge, eingabe }, wer) => { let neu = ""; return fallLauf(dinge, wer, async (x) => { const m = (await fahrerFuer(x)).find((y) => txt(y.maId) === txt(eingabe)); if (!m) throw new Error("Bitte wählen, wer fährt."); neu = txt(m.name); return { porte: "fahrtFahrerSetzen", args: { id: x.f.id, vorher: await bild(x.f), fahrer: nurP(m), alt: null }, dazu: { alt: nurP(x.f.fahrer || {}) } }; }, () => `${neu} fährt`); },
 
   faZusageKann: geht((id, W, wer) => { const f = fahrtVon(W, id); return !!f && txt(f.datum) >= berlinTag(wer.jetzt) && wartend(f).length > 0; }), faAutoKann: autoDa, faBedarfKann: autoDa,
   faVorschlagKann: geht((id, W) => L(W.vorschlaege).some((v) => v.id === nr(id))), faProblemKann: async ({ dinge }) => { const P = await FA_HAUS.probleme(); return P && L(dinge).filter((id) => P.some((p) => p.id === problemNr(id) && p.status === "offen")); },
@@ -94,6 +102,7 @@ export const TUEREN = {
   async faZurueck({ schritte }, wer) {
     const T = await FA_HAUS.tueren(), getan = new Set(), nicht = [];
     for (const s of L(schritte)) try {
+      if (s.ding && nicht.some(([d]) => d === s.ding)) continue;   // der erste Schritt ging nicht zurück : der zweite bleibt auch stehen
       if (s.art === "glocke") { for (const id of s.ids) await FA_HAUS.zieh(id); s.dinge.forEach((d) => getan.add(d)); continue; }
       if (s.art === "tuer") beide(await T[s.porte]({ ...s.args, ...wer3(wer) }));
       else if (s.art === "zusage") await FA_HAUS.zusageWeg(s.id, s.wen, wer.name);

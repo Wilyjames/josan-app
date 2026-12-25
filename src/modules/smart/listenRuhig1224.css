@@ -82,13 +82,6 @@
   .shell .content [data-anker^="vorschau.verwaltung.schichten"] > .kf-chip { display: block; flex: 1 1 100%; padding: 0; border: 0; border-radius: 0; background: none; font-size: 12.5px; line-height: 20px; font-weight: 450; text-align: start; color: var(--tx-body); }
 
   /* Entscheidungen : un cadre fin, les faits en colonnes sans boîtes, la couleur en point */
-  .shell .content .ef .ef-e.ef-e { border: 1px solid var(--linie-weich); border-radius: 12px; box-shadow: none; }
-  .shell .content .ef .ef-e.ef-e > .ef-e-kopf { background: none; border-bottom: 0; padding-bottom: 0; }
-  .shell .content .ef .ef-e .ef-e-t { font-size: 15px; line-height: 20px; font-weight: 600; }
-  .shell .content .ef .ef-gitter .ef-paar { padding: 0; border: 0; border-radius: 0; background: none; }
-  .shell .content .ef .ef-gitter .ef-paar dt { font-size: 12.5px; line-height: 18px; font-weight: 450; letter-spacing: 0; text-transform: none; color: var(--tx-muted); }
-  .shell .content .ef .ef-gitter .ef-paar dd { font-size: 14px; line-height: 21px; }
-  .shell .content .ef .ef-akt .ef-btn { min-height: 36px; border-radius: 8px; font-size: 14px; }
   .shell .content .zne.zne { max-width: none; }
   .shell .content .zne-fall.zne-fall::before { inset: 0 auto 0 14px; width: 8px; height: 8px; margin-block: auto; border-radius: 50%; }
   .shell .content .zne-fall .zne-zeile { padding-inline-start: 34px; }

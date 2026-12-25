@@ -10,6 +10,9 @@ export const GEHT_RAUS = "noch nicht gesendet, geht von selbst raus, sobald wied
 export const FEHLT_WORT = "nicht auf dem Server angekommen, bitte dort nachsehen";
 export const hausSchlange = async (keys) => (await import("../../lib/ehrlicheRueckmeldung.js")).wartetInSchlange(keys);
 
+/** Le serveur a dit non (droit, contenu) : l'écriture reste sur l'appareil avec son motif et ne part plus seule. Ce n'est plus « geht von selbst raus ». */
+export const hausAbgelehnt = async (keys) => { try { return (await import("../../lib/storage.js")).ausstehendeSchreibungen().some((x) => keys.includes(x.key) && /verweigert$/.test(x.grund)); } catch { return false; } };
+
 /** Ce que ce « Ja » (ou ce « Rückgängig ») a écrit et qui n'est pas encore parti. → { unterkunft?: "wartet", fahrten?: "wartet" } ou null */
 export async function wartetNoch({ betten, fahrten, mitfahrt }, schlange = hausSchlange) {
   const aus = {};
@@ -28,9 +31,10 @@ const hausLesen = {
   vorschlaege: async () => { const l = await (await import("../fahrgemeinschaft/repository.js")).fgVorschlagRepository.liste(); return l && new Set(l.map((v) => v && v.id)); },
 };
 /** La file est-elle vide ? Alors le serveur est relu. → le nouvel état des services, ou null : ça attend encore, ou pas lisible. */
-export async function nachsehen(ergebnis, { schlange = hausSchlange, lesen = hausLesen, nachziehen = async (e) => (await import("../planspiel1215/host/plan1222/hand/index.js")).handNachziehen(e) } = {}) {
+export async function nachsehen(ergebnis, { schlange = hausSchlange, abgelehnt = hausAbgelehnt, lesen = hausLesen, nachziehen = async (e) => (await import("../planspiel1215/host/plan1222/hand/index.js")).handNachziehen(e) } = {}) {
   const w = (ergebnis && ergebnis.wartet) || {}, neu = { ...w }; let anders = false, mitfahrt = ergebnis && ergebnis.mitfahrt;
   for (const d of Object.keys(w)) {
+    if (w[d] === "wartet" && (await abgelehnt(DIENSTE[d].keys))) { neu[d] = "fehlt"; anders = true; continue; }
     if (w[d] !== "wartet" || (await schlange(DIENSTE[d].keys))) continue;
     try {
       await lesen.frisch(DIENSTE[d].keys); let da;

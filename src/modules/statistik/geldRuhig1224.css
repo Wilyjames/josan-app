@@ -13,7 +13,11 @@
   /* Rentabilität : lignes calmes */
   .shell .content .stk table.tbl tbody tr.st-neg td, .shell .content .stk table.st-rent tbody tr.st-neg td, .shell .content .stk .tbl-wrap.ts-karten table.st-rent tbody tr.st-neg td:first-child { background: var(--flaeche); }
   .shell .content .stk table.st-rent tbody td, .shell .content .stk table.wis-pilot tbody td { border-bottom: 1px solid var(--linie-weich); background: var(--flaeche) !important; }
-  .shell .content .stk table.st-rent tbody td:first-child { min-width: 240px; }
+  .shell .content .stk table.st-rent tbody td:first-child { min-width: 0; }
+  /* 25.12. (Chef : « remis comme avant ») : 240 px poussaient Kosten, Gewinn et Marge hors du cadre à 1440 ; toute la ligne tient de nouveau */
+  .shell .content .stk table.st-rent :is(th, td) { padding-left: 4px; padding-right: 4px; }
+  .shell .content .stk table.st-rent thead th { white-space: normal; letter-spacing: .02em; vertical-align: bottom; }
+  .shell .content .stk table.st-rent tbody td :is(.btn.btn, .btn-ghost.sm) { padding: 0 6px; font-weight: 500; }
   .shell .content .stk table.st-rent tbody td b, .shell .content .stk table.wis-pilot tbody td.b { font-weight: 600; }
   .shell .content .stk table:is(.st-rent, .wis-pilot) thead th { background: var(--flaeche) !important; border-bottom: 1px solid var(--linie-weich); }
   .shell .content .stk .st-pausch { padding: 12px 0; border: 0; border-top: 1px solid var(--linie-weich); border-bottom: 1px solid var(--linie-weich); border-radius: 0; background: none; box-shadow: none; color: var(--tinte); font-size: 14px; line-height: 21px; }

@@ -174,3 +174,8 @@
 [data-wpl-lade] .wpl-dos>.wpl-lade-fakten+:is(.loes.loes,.loes-ganz){margin-top:.375rem}
 [data-wpl-lade] .wpl-dos.wpl-dos>.wpl-dos-taten.wpl-dos-taten{gap:0 .25rem;margin:.25rem 0 -.5rem -.625rem}
 [data-wpl-lade] .wpl-dos.wpl-dos>.wpl-dos-taten.wpl-dos-taten>*{flex:0 1 auto;min-height:2.75rem}
+
+/* ---------- über der Stadt (25.12.2026, FONCTIONS-2, zwilling:stadt_stimme_1225) : die Stadt deckt den Schirm ab (9000), das Fenster steht vor ihr und lässt sie daneben lebendig ---------- */
+[data-wpl-lade][data-ueber-stadt] .wpl-lade-schleier{z-index:9001}
+[data-wpl-lade][data-ueber-stadt] .wpl-lade-tafel{z-index:9002}
+@media (min-width:80rem){[data-wpl-lade][data-ueber-stadt] .wpl-lade-tafel{top:4.875rem}}

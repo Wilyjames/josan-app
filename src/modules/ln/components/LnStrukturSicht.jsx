@@ -7,10 +7,10 @@
 //  LnPostfach, LnPlanLuecken, LnMenagePanel), passés par la vue. Ce fichier ne fait que les RANGER :
 //   · pruefen : la file « Zu prüfen » (zuPruefenFile) — Baustelle → jour, une ligne par jour qui ouvre la carte entière ;
 //     puis les envois des MA (dédoublonnés), les retours signés, l'Eingang du Postfach (replié ; lu seulement à
-//     l'ouverture ; sans les fichiers déjà dans la file), les Klärungen restées ouvertes, « Womit anfangen » (replié) ;
+//     l'ouverture ; sans les fichiers déjà dans la file), les Klärungen restées ouvertes ;
 //   · fehlend : chaque Baustellenbox sans LN (BoxCard, encart Vorschlag rangé — C-2), ses jours manquants en puces qui
 //     ouvrent leur carte ; repliées dessous, les boxes qui ont leur LN mais pas leur RE ; en pied,
-//     repliés : les boxes déjà faites, les autres semaines, les trous du plan, le ménage ;
+//     repliés : les boxes déjà faites, les trous du plan, le ménage ;
 //   · re : les jours qui ont leur LN mais pas leur RE ;
 //   · entscheidungen : les jours décidés (angenommen / abgelehnt), repliés.
 //  PAIE : aucun taux, aucun montant, aucune Zeiterfassung ne passe ici.
@@ -80,8 +80,8 @@ function FehlZeile({ tage, karte, titel, stand }) {
 export default function LnStrukturSicht({
   seg, wocheTag = "", file, liste = [], arbeit = [], boxArbeit = [], boxen = [], boxBilanz = {}, karte, boxKarte, fokusKey = "",
   anfragen = null, zurueck = null, zurueckDossiers = null, postfachGelesen = true, postfachFehler = "", onSeg = null,
-  klaerungen = null /* { n, knoten } */, pruefHilfe = null, postfach = null, projekte = null,
-  andereWochen = null, planUnvolln = null, menage = null, onAnmahnen = null, anmahnenGesperrt = false,
+  klaerungen = null /* { n, knoten } */, postfach = null, projekte = null,
+  planUnvolln = null, menage = null, onAnmahnen = null, anmahnenGesperrt = false,
 }) {
   const lnGefallen = !!useLeseFehler("state:ln");   // 23.12. : « Nichts zu prüfen » nur, wenn die LN gelesen sind
   const f = file || LEER;
@@ -132,7 +132,6 @@ export default function LnStrukturSicht({
       {typeof postfach === "function" &&
         <Aufklapp titel="Postfach · Eingang (noch nicht in der Liste oben)" anker="ln.struktur.postfach-eingang" n={vollstaendig ? eingangInFile.length : 0}>{() => postfach(aus)}</Aufklapp>}
       {klaerungen && <Aufklapp titel="Offene Klärungen — Schicht bereits vollständig" anker="ln.struktur.klaerungen" n={klaerungen.n || 0}>{() => klaerungen.knoten}</Aufklapp>}
-      {pruefHilfe && <Aufklapp titel="Womit anfangen? Hinweise zur Prüfung" anker="ln.struktur.pruefhilfe">{() => pruefHilfe}</Aufklapp>}
       {entschieden.length > 0 &&
         <ErledigtHuelle n={entschieden.length} anker="ln.struktur.erledigt-pruefen">
           {entschieden.map((e) => <TagZeile key={e.key} e={e} karte={karte} start={e.key === fokusKey}
@@ -180,7 +179,6 @@ export default function LnStrukturSicht({
       {spaeter.length + spaeterRest.length > 0 && <Aufklapp titel="Kommen noch: die Schicht ist nicht beendet" anker="ln.struktur.kommt" start n={spaeter.reduce((s, b) => s + fehlTage(b.bi).length, spaeterRest.length)}>{() => <>
         {spaeter.map((box) => <div key={box.key} className="ln-struktur-box" data-bi={box.bi} data-key={box.key}>{boxKarte(box)}<FehlTage tage={fehlTage(box.bi)} karte={karte} /></div>)}
         {spaeterRest.length > 0 && <FehlTage tage={spaeterRest} karte={karte} />}</>}</Aufklapp>}
-      {andereWochen}
       {planUnvolln}
       {menage && <Aufklapp titel="Aufräumen" anker="ln.struktur.menage">{() => menage}</Aufklapp>}
       {erledigt.length > 0 &&

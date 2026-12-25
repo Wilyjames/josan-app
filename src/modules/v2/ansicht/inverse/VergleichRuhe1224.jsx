@@ -2,7 +2,7 @@
 //  JUMEAU-3 · 24.12.2026 — « RUHE » de l'onglet « Vergleich » : Strategie et Zielsuche (ordre du Chef, 14:32 : « trop d'informations en
 //  einmal »). Clé commune `zwilling:ruhe_1224`, exactement « an » ; AUS (défaut) : l'onglet d'hier, à l'octet (toutes les cartes l'une sous l'autre).
 //  AN : une seule carte en haut dit l'objectif, l'écart et le meilleur pas (les mêmes calculs que les cartes : zielEcht, strategieReal) ;
-//  toutes les cartes d'hier sont dessous, entières, derrière « Alle Modelle und Rechnungen » (un clic). Rien n'est supprimé, rien n'est recalculé
+//  toutes les cartes d'hier sont dessous, entières et OUVERTES (Chef, 25.12.) ; « Alle Modelle und Rechnungen » les replie. Rien n'est supprimé, rien n'est recalculé
 //  autrement. Plan non chargé, clé de la Zielsuche éteinte ou profil sans droit : pas de carte calme, l'onglet d'hier (on ne cache pas ce qu'on
 //  ne sait pas résumer).
 // ============================================================
@@ -76,7 +76,7 @@ const RUHE_CSS = ".v2e .v2r-drei{display:grid;gap:.625rem;margin:0}.v2e .v2r-dre
 
 function Ruhe({ kinder }) {
   const stand = useAppStand(), heute = heuteBerlin(), rolle = betragRolle(), gf = v2InverseAn() && istGeschaeftsfuehrung();
-  const [auf, setAuf] = useState(false), [war, setWar] = useState(false);
+  const [auf, setAuf] = useState(true), [war, setWar] = useState(true);   // ordre du Chef, 25.12.2026 (ECRANS-REVENIR-1225.md, cause 4) : les deux Szenarien côte à côte se voient à l'ouverture, sans un clic de plus qu'avant
   const lesbar = !!stand && Array.isArray(stand.weeks) && stand.weeks.length > 0;
   if (!lesbar) return <>{kinder}</>;   // plan non chargé : rien à résumer, l'onglet d'hier
   return (

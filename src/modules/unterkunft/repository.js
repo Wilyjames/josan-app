@@ -32,7 +32,7 @@ import { unterkunftFehler, deckt, tagVorher, kapazitaetsBilanz,
   platzBelegung, platzWarnungText, selbeKopf, zeitraumUeberlappt,
   // 05.09.2026 · S98 — la relance 168 h : la règle vit dans logic.js, cette
   // porte ne fait que l'appliquer et sonner.
-  nachfassLage, nachfassFaelligAm, NACHFASS_STUNDEN, vertragStornoFehler, vertragStorniert, VERTRAG_STORNIERT, zuordnungDoppel, vertraegeImZeitraum, monatsEnde, planSollImMonat, datumDe } from "./logic.js";   // UK-05 : planSollImMonat
+  nachfassLage, nachfassFaelligAm, NACHFASS_STUNDEN, vertragStornoFehler, vertragStorniert, VERTRAG_STORNIERT, zuordnungDoppel, vertraegeImZeitraum, monatsEnde, planSollImMonat, datumDe, ukName } from "./logic.js";   // UK-05 : planSollImMonat
 import { notificationsRepository } from "../notifications/repository.js"; import { raeumeBettDoppelt, bettGlockeTraeger } from "./bettGlocke.js"; import { glockeErledigtRaeumtAn, glockeIdWennAn } from "../notifications/erledigtRaeumt.js";   /* n°1061-a */
 import { zahlungKlaerungMelden } from "./zahlungKlaerung.js";   // F4 (vague 3, C17) : Klärung → décideur (AUS)
 import { schalterAn } from "../../data/backendFlag.js"; import { meldenOhneHausPruefen } from "./meldenNurMitHaus.js"; import { belegungZwilling, zahlungZwilling } from "./zweiKlicks.js";   // UK-11 : unterkunft:austritt_monat_zu
@@ -442,7 +442,7 @@ const _roh = {
       // Id déterministe (règle 19) : rejouer le geste remplace l'avis.
       await melde({ id: `uk-bett-doppelt:${id}:${b.id}`, an: "dispo:unterkunft",
         typ: "unterkunft_bett_doppelt", prioritaet: "wichtig",
-        titel: `Bett doppelt belegt: ${u.name}`,
+        titel: `Bett doppelt belegt: ${ukName(u)}`,
         text: `${warnung} — ${name || maId || "—"} ist trotzdem eingetragen (Regel 15: melden, nicht sperren).`,
         ziel: { view: "unterkunft" } });
     }
@@ -565,7 +565,7 @@ const _roh = {
           von: nb.von, bis: nb.bis || "offen", konflikte } });
       await melde({ id: `uk-bett-doppelt:${id}:${bettGlockeTraeger(neu, nb, konflikte)}`, an: "dispo:unterkunft",
         typ: "unterkunft_bett_doppelt", prioritaet: "wichtig",
-        titel: `Bett doppelt belegt: ${u.name}`,
+        titel: `Bett doppelt belegt: ${ukName(u)}`,
         text: `${warnung} — ${nb.name || nb.maId || "—"} bleibt eingetragen (Regel 15: melden, nicht sperren).`,
         ziel: { view: "unterkunft" } });
     }
@@ -1234,7 +1234,7 @@ export function nachfassGlocken(unterkuenfte = [], datum = new Date()) {
         sollIds.push(id);
         lot.push({ id, an: "dispo:" + drole, typ: UK_NACHFASS_TYP, prioritaet: "info",
           // Titre en allemand, traduit chez le lecteur par `tt()` (n°23).
-          titel: `Noch aktuell? ${z.bett || "ohne Bett"} · ${u.name}`,
+          titel: `Noch aktuell? ${z.bett || "ohne Bett"} · ${ukName(u)}`,
           text: `${z.wer} · ${datumDe(z.von)} → ${z.bis ? datumDe(z.bis) : "offen"} — ${wo}. `
             + `Seit ${NACHFASS_STUNDEN / 24} Tagen nicht mehr nachgefragt (fällig seit ${datumDe(z.faelligAm)}).`,
           ziel: { view: "unterkunft" } });
@@ -1282,8 +1282,8 @@ async function pruefeKapazitaet(unterkunftId, zuordnungen) {
   for (const drole of UNTERKUNFT_KAPAZITAET_EMPFAENGER)
     await melde({ id: `uk-kap:${drole}:${unterkunftId}`, an: "dispo:" + drole,
       typ: "unterkunft_kapazitaet_unzureichend", prioritaet: "warnung",
-      titel: `Kapazität überschritten: ${u.name}`,
-      text: `${u.name}: ${b.geplant} geplant, ${b.tatsaechlich} untergebracht — ${b.kapazitaet} Plätze.`,
+      titel: `Kapazität überschritten: ${ukName(u)}`,
+      text: `${ukName(u)}: ${b.geplant} geplant, ${b.tatsaechlich} untergebracht — ${b.kapazitaet} Plätze.`,
       ziel: { view: "unterkunft" } });
 }
 
