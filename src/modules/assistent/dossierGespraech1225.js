@@ -9,6 +9,7 @@ import { schalterAn } from "../../lib/schalterKarte.js"; import { anzeigeTag, be
 import { knopfVon, loesungenFuer } from "../../lib/zwilling/loesen/register.js"; import { dingeRein } from "../../lib/zwilling/loesen/vertrag.js";
 import { dossierGewaehlt, dossierOeffnen, dossierRein, dossierStand } from "../../lib/zwilling/dossier1225.js";
 import { dossierLesen } from "../../lib/zwilling/dossierSpeicher1225.js"; import { werJetzt } from "../../lib/zwilling/loesen/ausfuehren.js";
+import { FRAGE_URSACHE } from "../../lib/assistent/wissen/fragen/loesen1224.js"; import { FOLGEN } from "../../lib/assistent/wissen/fragen/folgen.js";
 import { txt, tagLesen } from "./handelnBueroHilfe.js";
 
 export const DOSSIER_SCHALTER = "zwilling:dossier_1225";
@@ -66,6 +67,9 @@ const FRAGEN = [
   ["stand", r("(?:ist\\s+(?:das|es)\\s+(?:jetzt\\s+|schon\\s+|wirklich\\s+)*(?:erledigt|gelöst|fertig|geprüft|durch|geregelt|eingetragen)|hat\\s+(?:das|es)\\s+geklappt|wie\\s+(?:ist\\s+der\\s+stand|steht\\s+es)(?:\\s+(?:da|damit|hier))?)")],
   ["wege", r("(?:was\\s+(?:schlägst\\s+du\\s+vor|kann\\s+ich\\s+(?:da\\s+|hier\\s+)?(?:tun|machen)|geht\\s+(?:da|hier))|(?:welche|was\\s+für)\\s+(?:lösung(?:en)?|möglichkeit(?:en)?|weg(?:e)?)(?:\\s+(?:gibt\\s+es|habe?\\s+ich|hast\\s+du))?(?:\\s+(?:da|hier|noch))?|was\\s+sind\\s+(?:a|b)(?:\\s+und\\s+(?:b|c))?)")],
   ["dann", r("was\\s+(?:passiert|machst\\s+du|geschieht)\\s+(?:nach\\s+dem\\s+ja|dann|danach|wenn\\s+ich\\s+ja\\s+sage)")],
+  ["beste", r("(?:warum|wieso)\\s+(?:(?:ist|das|die|der|gerade|denn)\\s+)*(?:beste|erste|diese(?:r)?)(?:\\s+(?:lösung|weg|person|vorschlag))?|(?:warum|wieso)\\s+(?:schlägst\\s+du\\s+)?(?:das|den|die|ihn|sie)(?:\\s+vor)?")],
+  ["nichts", r("(?:was\\s+(?:passiert|ist|geschieht)[,\\s]+)?(?:und\\s+)?wenn\\s+(?:ich|wir|niemand|keiner)\\s+(?:da\\s+|jetzt\\s+|gar\\s+)*(?:nichts|nix)\\s+(?:mach|tu)\\p{L}*|was\\s+(?:passiert|ist)\\s*,?\\s+wenn\\s+(?:ich|wir)\\s+(?:warte|warten|das\\s+lasse|es\\s+lasse)")],
+  ["werOffen", r(`wer\\s+(?:ist|sind)\\s+${W}offen${AM}`)], ["werOffen", r("(?:wer|welche)\\s+(?:hat|haben)\\s+(?:noch\\s+)?(?:nicht|nichts)(?:\\s+(?:geantwortet|gemacht|geschickt|bestätigt))?")],
   ["was", r("(?:worum\\s+geht\\s+(?:es|s)(?:\\s+(?:da|hier))?|(?:was|welches)\\s+(?:ist\\s+das\\s+(?:für\\s+ein\\s+)?|für\\s+ein\\s+)?dossier(?:\\s+(?:ist\\s+)?(?:gerade\\s+)?offen)?)")],
 ];
 export const fragtDossier = (q) => { const k = nackt(q); for (const [art, re] of FRAGEN) { const m = re.exec(k); if (m) return { art, tag: (m.groups && m.groups.t) || "" }; } return null; };
@@ -89,9 +93,14 @@ export function dossierFrage(q, d, { jetzt = new Date(), dienst = null } = {}) {
   if (m.art === "bei") { const wer = d.liegtBei && dienst ? dienst(d.liegtBei.dienst) : ""; return { f: d.liegtBei ? F(`Es liegt bei: ${wer || d.liegtBei.dienst}, seit ${uhrzeit(d.liegtBei.seit, jetzt)}.`, dazu) : F("Es liegt bei dir. Es ist an niemanden weitergegeben.", dazu) }; }
   if (m.art === "stand") return { f: F(STAND[dossierStand(d)], dazu) };
   if (m.art === "wege") return d.loesungen.length ? { f: F(d.loesungen.length === 1 ? "Es gibt einen Weg." : `Es gibt ${d.loesungen.length} Wege.`, { mehr: d.loesungen.map((x, i) => `${"ABCDEF"[i]}: ${x.knopf}. ${x.wirkung}`.trim()), ...loesenDazu(d, l), ...dazu }) } : null;
+  if (m.art === "beste") { if (!beste) return null; const rest = d.loesungen.filter((x) => x !== beste); return { f: F(`${beste.knopf} steht vorn.`, { mehr: [beste.wirkung, ...(rest.length ? [`Die anderen Wege: ${rest.map((x) => x.knopf).join(" · ")}.`] : ["Einen anderen Weg gibt es hier nicht."]), d.frist ? d.frist.warum : ""], ...loesenDazu(d, l), ...dazu }) }; }
+  if (m.art === "nichts") { const folge = folgeVon(d.art); return folge || d.frist ? { f: F(folge || d.frist.warum, { mehr: [d.frist ? `Zeit hast du bis ${uhrzeit(d.frist.am, jetzt)}.` : "", folge && d.frist ? d.frist.warum : ""], ...loesenDazu(d, l), ...dazu }) } : { f: F("Was dann passiert, steht nicht in diesem Dossier.", { mehr: ["Es bleibt offen, bis jemand es löst."], ...loesenDazu(d, l), ...dazu }) }; }
+  if (m.art === "werOffen") { const fertig = new Set(L(d.beweis).filter((b) => b.stand === "geprueft").map((b) => b.ding)), wer = [...new Set(l.filter((x) => !fertig.has(x.id)).flatMap((x) => L(x.namen)))]; return wer.length ? { f: F(wer.length === 1 ? `${wer[0]} ist noch offen.` : `${wer.length} Personen sind noch offen.`, { mehr: wer.length > 1 ? wer.slice(0, 12).map((n) => `${n}.`) : [], ...loesenDazu(d, l), ...dazu }) } : null; }
   if (m.art === "dann") return beste && beste.wirkung ? { f: F(beste.wirkung, { ...loesenDazu(d, l), ...dazu }) } : null;
   return { f: F(d.titel || "Dieses Dossier", { mehr: l.slice(0, 4).map((x) => `${wort(x)}.`), ...loesenDazu(d, l), ...dazu }) };
 }
+/** « Wenn niemand etwas tut » : derselbe Satz wie unter einer Antwort (folgen.js), gefunden über die Ursache des Registers. */
+const folgeVon = (ursache) => { const id = Object.keys(FRAGE_URSACHE).find((k) => FRAGE_URSACHE[k] === ursache && FOLGEN[k]); return id ? FOLGEN[id].folge : ""; };
 const werSatz = (x, d) => `Wer kann am ${anzeigeTag(x.tag)}${x.name || d.ort ? ` in ${x.name || d.ort}` : ""}${x.funktion ? ` als ${x.funktion}` : ""} einspringen?`;
 /** Die Knöpfe zu genau diesen Sachen ; in Probe und Vorschau keine. */
 const loesenDazu = (d, l) => { if (d.modus !== "jetzt") return {}; const dinge = dingeRein(l), b = d.loesungen.find((x) => x.beste); return dinge.length ? { loesen: { ursache: d.art, dinge, haupt: b && dinge.length === d.dinge.length ? { id: b.id, knopf: b.knopf, wirkung: b.wirkung } : null } } : {}; };

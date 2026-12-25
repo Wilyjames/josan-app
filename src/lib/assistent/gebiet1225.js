@@ -8,7 +8,8 @@ import { flachWorte } from "./themaWahl1224.js";
 
 /** Wort im Auftrag → die Frage, deren Recht zählt. Die erste Zeile, die passt, gilt. */
 const GEBIET = [
-  [/\b(?:stundenlohn|stundensatz|lohn|lohnerhohung|gehalt|mehr geld|mehr lohn|vorschuss\w*|abrechnung\w*|zuschlag\w*)\b/, "lohn-f14"],
+  [/\b(?:stundenlohn|stundensatz|lohn|lohnerhohung|gehalt|mehr geld|mehr lohn|raise|euro mehr|vorschuss\w*|abrechnung\w*|zuschlag\w*)\b/, "lohn-f14"],
+  [/\bstunden? (?:drauf|dazu|mehr|nachtragen|eintragen|abziehen)\b/, "lohn-f4"], [/\b(?:\w*schuhe?|\w*jacken?|helme?|\w*westen?|handschuhe?|psa|schutzkleidung|stiefel)\b/, "pers-f38"],
   [/\b(?:rechnung\w*|mahnung\w*|gutschrift\w*)\b/, "wi-f30"],
   [/\b(?:urlaub\w*|antrag\w*|antrage)\b/, "pers-f6"], [/\b(?:krank|krankmeldung\w*|abwesend)\b/, "plan-f8"],
   [/\b(?:bett|betten|zimmer|unterkunft|unterkunfte|pension|hotel)\b/, "unt-f2"],

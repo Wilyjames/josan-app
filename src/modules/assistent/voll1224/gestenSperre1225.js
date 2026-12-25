@@ -1,0 +1,28 @@
+// S2, 25.12.2026 (Prüfung von Z0 : 22 Aufträge bekamen eine Karte von einer anderen Art, einmal das Gegenteil) — WAS EIN GESTE NICHT NEHMEN DARF.
+// Ein Geste greift nach EINEM Wort (« Urlaub », « Adresse », « Reservierung ») ; nennt der Satz daneben eine Sache, die ihm nicht gehört, lässt er ihn liegen. Lieber « nicht gemacht » als eine falsche Karte. PUR.
+const SPERRE = {
+  lnbereit: /\bbemerkung\b/iu,
+  einsatz_freigeben: /\b(?:sicherungsplan|leistungsnachweis|ln|rechnung|bestellung|dokument)\p{L}*/iu,
+  verwaltung_zurueckholen: /\bfreigabe\b/iu,
+  urlaub_eintragen: /\b(?:maßnahme|aufgabe|beleg|projekt|audit)\b.*\b(?:weiter|an|übergib|übernimmt)\b/iu,
+  person_feld: /\b(?:mahnung|kunden?|rechnung|artikel|fahrzeug|baustelle|unterkunft|vermieter)\b|\bbei\s+(?:fwd|infrago|fsg|db)\b/iu,
+  termin: /\b(?:liste|übersicht|pdf|excel|ausdrucken|sag\S*\s.*\bab|absagen|storn\S*|streich\S*|lösch\S*)\b|\btüv\b.*\b(?:gültig|bis)\b/iu,
+  fg_autos: /\b(?:liste|kennzeichen|tüv)\b/iu,
+  fm_termin: /\btüv\b(?!-?\s?termin)|\b(?:liste|pdf|absagen)\b/iu,
+  wochenstunden: /\b(?:bericht|auswertung|liste)\b/iu,
+  fg_aufloesen: /\bschaden\S*|\bpanne\S*|\bunfall\S*|\bmeldung\b/iu,
+  fg_neu: /\b(?:km|kilometer)\b/iu,
+  pl_raus: /\b(?:vorschuss|beleg|abzug|antrag|buchung|zulage)\b/iu, po_frei: /\b(?:vorschuss|beleg|abzug|antrag|buchung|zulage)\b/iu,
+  uk_storno: /\b(?:absperr\S*|\S*bake\S*|\S*gitter\S*|\S*leuchte\S*|\S*lampe\S*|material|bagger|\S*wagen|bus|kombi|helme?)\b/iu,
+  uk_buchen: /\b(?:\S*wagen|bus|kombi|fahrzeug|auto|bagger|material|absperr\S*)\b/iu,
+  uk_vertrag_bis: /\b(?:\S*bagger|gerät|kran|fahrzeug|\S*wagen|bus|kombi|maschine|leasing)\b/iu, uk_vertrag_ende: /\b(?:\S*bagger|gerät|kran|fahrzeug|\S*wagen|bus|kombi|maschine|leasing)\b/iu,
+  fz_kosten: /^(?!.*(?:€|\beuro\b)).*\btüv\b/iu,
+  fahrzeug: /\b(?:kaputt|spiegel|kratzer|beule|delle|schaden|unfall|versicherung)\b/iu,
+  "lohnabrechnung-da": /\b(?:erstattung\S*|tank\S*|beleg\S*)\b/iu,
+  pj_feld: /\b(?:neue[nrs]?|einen)\s+(?:auftrag|projekt)\b/iu,
+  kundentermin: /\berinner\S*\b/iu,
+  "nk-schliessen": /\bdoppelt\S*\b/iu,
+  fz_ganz: /\b(?:schaden|spiegel|kratzer)\b.*\b(?:kann|noch|offen)\b/iu,
+};
+/** Darf dieser Geste den Satz nehmen ? */
+export const gehoertIhm = (id, satz) => !(SPERRE[id] && SPERRE[id].test(satz));

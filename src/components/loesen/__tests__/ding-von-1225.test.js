@@ -31,7 +31,7 @@ describe("die Nummern der Zeile", () => {
     ["rechnung_ueberfaellig:ue-1", "zahlung", "rechnung:ue-1"], ["fahrzeug_tuev_laeuft_ab:pa-fz-2", "fahrzeug", "fahrzeug:pa-fz-2"], ["bestand_niedrig:pa-m3", "bestand", "artikel:pa-m3"], ["tausch_offen:sa-tausch-demo", "ja", "antrag:sa-tausch-demo"],
     ["fuehrerschein_laeuft_ab:fs|joris-fernbach", "fahrzeug", "schein:joris-fernbach"], ["nachweis_laeuft_ab:pa-ma-06|madokument|pa-md-si-10", "nachweis", "kompass:nachweis_laeuft_ab:pa-ma-06|madokument|pa-md-si-10"],
     ["pflicht_vor_einsatz:dokument:person-pa-ma-06:dt-si", "nachweis", "kompass:pflicht_vor_einsatz:dokument:person-pa-ma-06:dt-si"], ["fahrzeug_bedarf:fz-bedarf:2026-12-21:linus-tannreich:2026-12-21_2026-12-25", "fahrzeug", "kompass:fahrzeug_bedarf:fz-bedarf:2026-12-21:linus-tannreich:2026-12-21_2026-12-25"],
-    ["ln_ruecklauf_zu_pruefen:kl:21.12-27.12.26|1#pa-ln-2026-12-23-b", "pruefen", "ln:kl:21.12-27.12.26|1#pa-ln-2026-12-23-b"], ["material_rueckgabe_ueberfaellig:pa-m1|musterstadt gbf", "rueckgabe", "draussen:pa-m1:musterstadt gbf"],
+    ["lv_alarm:lv-ursache:pa-pj-2:pa-los-2", "projekt", "kompass:lv_alarm:lv-ursache:pa-pj-2:pa-los-2"], ["ln_ruecklauf_zu_pruefen:kl:21.12-27.12.26|1#pa-ln-2026-12-23-b", "pruefen", "ln:kl:21.12-27.12.26|1#pa-ln-2026-12-23-b"], ["material_rueckgabe_ueberfaellig:pa-m1|musterstadt gbf", "rueckgabe", "draussen:pa-m1:musterstadt gbf"],
   ])("%s", (id, ursache, ding) => { const l = dingVon(zeile(id), MEM); expect(l.ursache).toBe(ursache); expect(l.dinge.map((d) => d.id)).toEqual([ding]); });
   it("« Fehlende Rechnungen: 6 » in EINER Nummer : eine Baustelle, die Tür kennt ihre Wochen", () => {
     expect(dingVon(zeile("rechnung_fehlt:aelter|vor|modellingen-hbf", { was: "Fehlende Rechnungen: 6", anzahl: 6 }), MEM).dinge).toHaveLength(1);
@@ -40,6 +40,7 @@ describe("die Nummern der Zeile", () => {
     const a = "nachweis_laeuft_ab:dokument:person-a:1", b = "nachweis_laeuft_ab:dokument:person-b:2", e = { ...zeile(a), ids: [a, b], anzahl: 2, was: "2 Nachweise sind abgelaufen", teile: [{ ids: [a], person: "Alba Testmann" }, { ids: [b], person: "Bruno Probst-Probe" }] };
     expect(dingVon(e, MEM).dinge.map((d) => d.namen)).toEqual([["Alba Testmann"], ["Bruno Probst-Probe"]]); expect(dingVon({ ...e, ids: [a] }, MEM)).toBe(null);
   });
+  it("« Fast alles ist abgerufen » trägt nur einen Abdruck : die Meldung, die loesen/meldung.js auflöst", () => { expect(dingVon({ id: "x", art: "meldung", regel: "lv_waechter", ids: ["assistent:lv_waechter:los:3d26d5e1b850254d:ursache"], anzahl: 1, was: "Fast alles ist abgerufen" }, MEM).dinge).toMatchObject([{ id: "assistent:lv_waechter:los:3d26d5e1b850254d:ursache" }]); });
   it("ein Vorlauf spricht für seine Sache", () => { expect(dingVon(zeile("frist_vorwarnung:1", { vor: "rechnung_ueberfaellig:ue-1" }), MEM)).toMatchObject({ ursache: "zahlung", dinge: [{ id: "rechnung:ue-1" }] }); });
   it("ein Schritt eines Ablaufs : Dossier und Nummer, « Du », wenn er bei mir liegt", () => {
     const e = { id: "netz:funktion_folge:materialbestellung:absperrbaken_fehlen#2", art: "ablauf", regel: "kette_schritt_wartet", was: "Material bestellen", ids: [], meins: true };
@@ -48,7 +49,7 @@ describe("die Nummern der Zeile", () => {
     expect(dingVon({ ...e, meins: null, dran: "material", was: "Frist heute: Material bestellen" }).dinge[0]).toMatchObject({ name: "Material bestellen", dran: "Materialwirtschaft" });
   });
   it("eine überfällige oder blockierte Aufgabe ist genau diese Aufgabe", () => { for (const r of ["aufgabe_ueberfaellig", "aufgabe_blockiert"]) expect(dingVon(zeile(`${r}:pa-td-1`), MEM)).toMatchObject({ ursache: "ablauf", dinge: [{ id: "aufgabe:pa-td-1" }] }); });
-  it("eine Regel ohne Lösung im Vertrag sagt es", () => { expect(dingLage(zeile("lv_alarm:lv-ursache:pa-pj-2:pa-los-2"), MEM).grund).toMatch(/keine Lösung/); expect(dingVon({ id: "pa-td-1", art: "aufgabe", regel: "aufgabe", ids: ["pa-td-1"] })).toBe(null); expect(dingVon(null)).toBe(null); });
+  it("eine Regel ohne Lösung im Vertrag sagt es", () => { expect(dingLage(zeile("gibt_es_nicht:x"), MEM).grund).toMatch(/keine Lösung/); expect(dingVon({ id: "pa-td-1", art: "aufgabe", regel: "aufgabe", ids: ["pa-td-1"], was: "Einweisung" })).toEqual({ ursache: "todo", dinge: [{ id: "aufgabe:pa-td-1", name: "Einweisung" }] }); expect(dingVon(null)).toBe(null); });
 });
 
 describe("die Sachen des berechneten Falls", () => {
@@ -59,14 +60,23 @@ describe("die Sachen des berechneten Falls", () => {
     expect(dingVon(e(6), MEM)).toBe(null); expect(dingVon(e(2), MEM).dinge.map((d) => d.id)).toEqual(["ln:2026-12-21:0-0", "ln:2026-12-21:1-1"]);
   });
   it("fehlendes Material : Baustelle und Artikel", () => { expect(dingVon(fall("material-x", "material_nicht_bereit", ["bedarf:Testdorf BÜ|pa-m5"], { was: "Testdorf BÜ: Absperrbake (Übung) ist nicht bereit" }), MEM)).toMatchObject({ ursache: "material", dinge: [{ id: "bedarf:Testdorf BÜ|pa-m5" }] }); });
-  it("73 Baustellen-Wochen in 14 Nummern : der Knopf von heute", () => { expect(dingLage(fall("rechnung-fehlt", "rechnung_fehlt", ["ergebnis:A"], { was: "Für 73 Baustellen-Wochen fehlt die Rechnung", ids: ["rechnung_fehlt:aelter|a", "rechnung_fehlt:aelter|b"], anzahl: 73 }), MEM).grund).toMatch(/73 gezeigt/); });
+  it("73 Baustellen-Wochen in zwei Bündeln : jede Baustelle, und der Knopf zählt Baustellen, nie Wochen als Rechnungen", () => {
+    const l = dingVon(fall("rechnung-fehlt", "rechnung_fehlt", ["ergebnis:A"], { was: "Für 73 Baustellen-Wochen fehlt die Rechnung", ids: ["rechnung-fehlt", "rechnung_fehlt:aelter|vor|a", "rechnung_fehlt:aelter|vor|b"], anzahl: 73 }), MEM);
+    expect(l.dinge.map((d) => d.id)).toEqual(["kompass:rechnung_fehlt:aelter|vor|a", "kompass:rechnung_fehlt:aelter|vor|b"]); expect(wort(l, { drole: "chefin" })[0]).toBe("Rechnungen von 2 Baustellen zuordnen oder schreiben lassen");
+  });
+  it("Rückläufe je Baustelle und Woche, das Fahrzeug mit seiner eigenen Nummer, die Baustelle ohne Haus", () => {
+    const w = ["ln-woche:2026-12-14:2:Probeheim Strecke", "ln-woche:2026-12-14:1:Beispielhausen Bf"]; expect(dingVon(fall("ln-pruefen", "ln_ruecklauf_zu_pruefen", w, { was: "2 Rückläufe warten auf die Prüfung" }), MEM)).toMatchObject({ ursache: "pruefen", dinge: [{ id: w[0], name: "Probeheim Strecke" }, { id: w[1] }] });
+    expect(dingVon(fall("ln-pruefen", "ln_ruecklauf_zu_pruefen", ["ln:2026-12-21:0-0", ...w], { was: "2 Rückläufe warten auf die Prüfung" }), MEM).dinge.map((d) => d.id)).toEqual(w); expect(dingVon(fall("ln-pruefen", "ln_ruecklauf_zu_pruefen", w, { was: "5 Rückläufe warten auf die Prüfung" }), MEM)).toBe(null);
+    expect(dingVon({ id: "x", art: "meldung", regel: "fahrzeug_bedarf", ids: ["fz-bedarf:2026-12-21:pa-ma-07:2026-12-26_2026-12-27"], anzahl: 1, was: "Für einen Einsatz fehlt ein passendes Fahrzeug" }, MEM)).toMatchObject({ ursache: "fahrzeug", dinge: [{ id: "kompass:fahrzeug_bedarf:fz-bedarf:2026-12-21:pa-ma-07:2026-12-26_2026-12-27" }] });
+    expect(dingVon(fall("unterkunft-x", "unterkunft_fehlt", ["haus:h1"], { was: "Probeheim Strecke: Bedarf bestätigt, kein Haus gebucht" }), MEM)).toEqual({ ursache: "bett", dinge: [{ id: "bedarf-ort:Probeheim Strecke", name: "Probeheim Strecke" }] });
+  });
   it("die Zahl im Satz", () => { expect(["Fehlende Tankbelege: 2", "6 Rückläufe warten", "Für 73 Baustellen-Wochen fehlt", "Abgelaufen: SiPo-Schein", "Testdorf BÜ: ein Posten fehlt", "24.12. fehlt"].map(zahlImSatz)).toEqual([2, 6, 73, null, null, null]); });
 });
 
 describe("ein reiner Zähler", () => {
   const JETZT = new Date("2026-12-24T10:00:00Z"), nurZahl = (regel, n) => zeile(`${regel}:gesamt`, { anzahl: n, was: `Offene Sachen: ${n}` }), mem = () => memJetzt(JETZT);
   const anfrage = (id, status) => ({ id, status, maId: `ma-${id}`, maName: `Person ${id}`, schichtInfo: { baustelle: "Testdorf BÜ" } });
-  it("nicht gelesen : nichts", () => { expect(dingLage(nurZahl("kraftstoff_offen", 2), mem()).grund).toMatch(/nicht gelesen/); });
+  it("nicht gelesen : die Meldung selbst, ihre Sachen liest loesen/meldung.js nach ; nie eine geratene Zahl", () => { expect(dingVon(nurZahl("kraftstoff_offen", 2), mem())).toEqual({ ursache: "pruefen", dinge: [{ id: "kompass:kraftstoff_offen:gesamt", name: "Offene Sachen: 2" }] }); expect(dingLage(nurZahl("abwesenheit_offen", 2), mem()).grund).toMatch(/nicht gelesen/); });
   it("Tankanfragen : genau die eingereichten, wenn es so viele sind wie gezeigt", () => {
     queryClient.setQueryData(["kraftstoff", "leitstand"], { anfragen: [anfrage("a", "eingereicht"), anfrage("b", "genehmigt"), anfrage("c", "eingereicht")] });
     expect(dingVon(nurZahl("kraftstoff_offen", 2), mem())).toEqual({ ursache: "pruefen", dinge: [{ id: "anfrage:a", name: "Testdorf BÜ", leute: ["ma-a"], namen: ["Person a"] }, { id: "anfrage:c", name: "Testdorf BÜ", leute: ["ma-c"], namen: ["Person c"] }] });
@@ -77,7 +87,7 @@ describe("ein reiner Zähler", () => {
     const zeilen = [{ name: "Alba Testmann", offen: [e("Alba Testmann", "m1")], pendeln: [], geaendert: [], abgelehnt: [] }, { name: "Gesa Platzhalter", offen: [], pendeln: [e("Gesa Platzhalter", "m2")], geaendert: [], abgelehnt: [] }];
     zusagenMelden(WOCHE.tag, { zeilen, badge: 2 }); const l = dingVon(nurZahl("schicht_unbestaetigt", 2), mem());
     expect(l).toEqual({ ursache: "zusage", dinge: [{ id: "schicht:2026-12-21:1-3", name: "Beispielhausen Bf", leute: ["m1", "m2"], namen: ["Alba Testmann", "Gesa Platzhalter"] }] });
-    zusagenMelden(WOCHE.tag, { zeilen, badge: 3 }); expect(dingVon(nurZahl("schicht_unbestaetigt", 3), mem())).toBe(null);   // das Abzeichen zählt auch eine Rückmeldung : nicht nur diese Personen
+    zusagenMelden(WOCHE.tag, { zeilen, badge: 3 }); expect(dingVon(nurZahl("schicht_unbestaetigt", 3), mem()).dinge).toEqual([{ id: "kompass:schicht_unbestaetigt:gesamt", name: "Offene Sachen: 3" }]);   // das Abzeichen zählt auch eine Rückmeldung : nicht nur diese Personen, also die Meldung selbst ; der Knopf nennt, wen er wirklich erinnert
   });
   it("eine Schicht ohne Besetzung : der Fakt nennt nur ihren Kennwert, der Plan sagt welche ; ein vergangener Tag hat keinen Knopf mehr", () => {
     hausSetzen({ welt: () => ({ data: { weeks: [WOCHE] } }), tueren: {} }); const m = mem(), d = [0, 1, 2, 3, 4, 5, 6].filter((x) => m.mitKennwert(kurzHash(schichtKette(WOCHE.tag, 1, x)))); expect(d).toHaveLength(7);

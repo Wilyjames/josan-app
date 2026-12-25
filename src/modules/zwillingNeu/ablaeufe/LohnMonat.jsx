@@ -12,6 +12,7 @@ import { lohnSegmentMerken } from "../../lohn/lohnSegmentMerken.js";
 import { lohnMonatWuenschen, lohnZeitWuenschen } from "../../lohn/monatWunsch1223.js";
 import { useLohnAuftraege } from "./lohnAuftraege.js";
 import { stufenDarf, stufenWer, useLohnStufen } from "./lohnStufen.js";
+import LohnLoesen, { lohnLoesen } from "./LohnLoesen.jsx";
 import LohnTeil from "../entscheidung/lohn/LohnTeil.jsx";
 import "./ablaeufe.css";
 import "./lohnMonat.css";
@@ -79,7 +80,7 @@ export function LohnKarte({ z, onOeffnen }) {
     <div className="zn-rolle"><ul className="zn-liste"><li className="zn-zeile" data-ton={!k ? undefined : a ? (a.stand === "haengt" ? "rot" : "gelb") : k.nichtGelesen.length || pruefen(k) ? "gelb" : undefined}>
       <i className="zn-symbol" aria-hidden="true"><LinienIcon name="liste" size={18} /></i>
       <button type="button" className="zn-zeile-text" disabled={!k} title={k ? "" : tt(z.fehler ? "Der Lohn-Monat ist nicht gelesen." : "Der Lohn-Monat wird geladen.")} onClick={onOeffnen}><strong role={k ? undefined : z.fehler ? "alert" : "status"}>{was}</strong>{k ? <small><span>{[a ? `${tt("Schritt")} ${nr}` : "", k.geschlossen ? tt("Der Monat ist abgeschlossen") : `${tt("Gehalt am")} ${k.bis.split("-").reverse().join(".")}`].filter(Boolean).join(" · ")}</span></small> : null}</button>
-      {k ? <ZnKnopf data-geste="lohnkette-oeffnen" onClick={onOeffnen}>{tt("Öffnen")}</ZnKnopf> : z.fehler ? <ZnKnopf onClick={z.neu}>{tt("Erneut laden")}</ZnKnopf> : null}
+      {k ? <LohnLoesen k={k} s={a} stadt neben={<ZnKnopf data-geste="lohnkette-oeffnen" onClick={onOeffnen}>{tt("Öffnen")}</ZnKnopf>} /> : z.fehler ? <ZnKnopf onClick={z.neu}>{tt("Erneut laden")}</ZnKnopf> : null}
     </li></ul></div>
   </div>;
 }
@@ -121,7 +122,7 @@ export function LohnDetail({ profil = null, z, zurueck, onZurueck, oeffneSchirm,
           {s.stand === "offen" || s.stand === "haengt" ? <p className="abn-klein">{tt("Dran")}: {s.beiMir ? tt("du") : wer(s.dran)}</p> : null}
           <Personen s={s} />
           <Vorbereitet A={A} schritt={s.id} oeffnen={darfSehen("lohnauto") ? () => hin(s.geste && s.geste.view === "lohnauto" ? s.geste : { view: "lohnauto", lohnSeg: ORT[s.id] || "monat" }) : null} />
-          {s.id === "auszahlung" ? (s.stand === "nicht_gelesen" ? null : <LohnAuszahlung s={s} monat={k.monat} profil={profil} neu={z.neu} />) : s.geste && darfSehen(s.geste.view) ? <ZnKnopf haupt={s.id === erster} data-geste={`lohn-${s.id}`} data-schirm={s.geste.view} onClick={() => hin(s.geste)}>{tt(s.geste.text)}</ZnKnopf> : null}
+          {s.id === "auszahlung" ? (s.stand === "nicht_gelesen" ? null : <LohnAuszahlung s={s} monat={k.monat} profil={profil} neu={z.neu} />) : <LohnLoesen k={k} s={s} neben={s.geste && darfSehen(s.geste.view) ? <ZnKnopf haupt={s.id === erster && !lohnLoesen(k, s)} data-geste={`lohn-${s.id}`} data-schirm={s.geste.view} onClick={() => hin(s.geste)}>{tt(s.geste.text)}</ZnKnopf> : null} />}
         </div>
       </li>)}
     </ol>

@@ -2030,7 +2030,7 @@
      "cible": "smart_ki_setzen → app_config.read_from[smart.kein_modell]"
     }
    ],
-   "ecran": "AssistentFrage › grand écran (src/modules/assistent/components/AssistentFrage.jsx:834)",
+   "ecran": "AssistentFrage › grand écran (src/modules/assistent/components/AssistentFrage.jsx:837)",
    "bouton": "Assistent KI: an / aus",
    "declencheur": "clic",
    "suivants": [],
@@ -2097,7 +2097,7 @@
      "cible": "smart_relais_stellen → table smart_relais (insert)"
     }
    ],
-   "ecran": "AssistentFrage › Relais (src/modules/assistent/components/AssistentFrage.jsx:741) ; PlanungsPanel (src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:332)",
+   "ecran": "AssistentFrage › Relais (src/modules/assistent/components/AssistentFrage.jsx:744) ; PlanungsPanel (src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:332)",
    "bouton": null,
    "declencheur": "événement:relais envoyé (notification partie)",
    "suivants": [
@@ -3017,7 +3017,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "mesures déclarées faites (nkAlleMassnahmenGemeldet, src/lib/audit/nichtkonformitaeten.js:247) + absence de récidive (NkWirksamkeitPanel, src/modules/zwillingRegler/verhalten/QmZwilling.jsx:19)",
+      "daten": "mesures déclarées faites (nkAlleMassnahmenGemeldet, src/lib/audit/nichtkonformitaeten.js:247) + absence de récidive (NkWirksamkeitPanel, src/modules/zwillingRegler/verhalten/QmZwilling.jsx:24)",
       "schwelle": "toutes les mesures déclarées et aucune récidive sur le chantier pendant N jours",
       "sichtbar": "règle nk_wirksamkeit_offen + cloche nk-wirksam",
       "zurueck": "une nouvelle vérification réécrit ; « Nein » rouvre le cycle (NkRegister.jsx:496)"
@@ -3990,10 +3990,10 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "question relayée depuis l'assistant ou le PlanungsPanel",
-    "ou": "src/modules/assistent/components/AssistentFrage.jsx:741"
+    "ou": "src/modules/assistent/components/AssistentFrage.jsx:744"
    },
    "erkennung": {
-    "heute": "src/modules/assistent/components/AssistentFrage.jsx:741 (écrit avec l'envoi de la cloche)",
+    "heute": "src/modules/assistent/components/AssistentFrage.jsx:744 (écrit avec l'envoi de la cloche)",
     "brancher": "relayer seul une question que l'assistant ne peut pas lire pour ce profil (katalogFuer gesperrt)"
    },
    "signal_aus": [
@@ -4029,7 +4029,7 @@
      "profil": "einsatzleiter",
      "ecran": "AssistentFrage › Relais",
      "auto": "automatisch",
-     "auto_beleg": "src/modules/assistent/components/AssistentFrage.jsx:741",
+     "auto_beleg": "src/modules/assistent/components/AssistentFrage.jsx:744",
      "stufen": {
       "1": "écrire le relais avec la cloche (fait)",
       "2": "proposer le profil cible",
@@ -4038,7 +4038,7 @@
       "5": "apprendre qui répond à quoi"
      },
      "ausfuehrung": {
-      "1": "src/modules/assistent/components/AssistentFrage.jsx:741 (automatique avec l'envoi)",
+      "1": "src/modules/assistent/components/AssistentFrage.jsx:744 (automatique avec l'envoi)",
       "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
       "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
       "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",

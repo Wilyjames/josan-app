@@ -38,7 +38,7 @@ const WORT = new Map(Object.entries({
   "Wirksamkeit zu prüfen": ["Wirksamkeit", "zu prüfen"],
   "Kontrollen zu vervollständigen": ["Kontrollen", "zu vervollständigen"],
   // Leistungsnachweise, Projekte, Kosten
-  "Offene Leistungsnachweise der Woche": ["Leistungsnachweise der Woche", "offen"],
+  "Offene Leistungsnachweise der Woche": ["Leistungsnachweise", "offen diese Woche"],
   "Vom Kunden abgelehnt oder zu korrigieren": ["Leistungsnachweise", "abgelehnt oder zu korrigieren"],
   "Unterschrift oder Empfänger fehlt": ["Leistungsnachweise", "ohne Unterschrift oder Empfänger"],
   "Rücklauf zu prüfen": ["Rücklauf", "zu prüfen"],

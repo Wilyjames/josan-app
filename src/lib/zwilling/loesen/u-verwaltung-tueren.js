@@ -3,6 +3,7 @@
 //  und die Entscheidung über Anträge, dieselbe wie im Schirm und bei Wily (abwesenheitTueren, antragTueren). Eine Tür handelt auf GENAU die gezeigten Dinge und liest vorher frisch.
 //  Gesundheit : ein Gesundheits-Nachweis wird nie beim Namen genannt, und nur bearbeitet, wer ihn im Schirm liest.
 // ============================================================
+import { relaisFeld } from "./relais.js";
 import { darfSchreiben, schreibRechteAktuell } from "../../roles.js"; import { berlinTag, berlinTagPlus, anzeigeTag, dayDate, isoDay } from "../../dates.js"; import { VERW_TUER, verwDing, verwWissenSetzen } from "./u-verwaltung.js"; import { nichts, uhr, viele } from "./vertrag.js";
 
 const L = (l) => (Array.isArray(l) ? l.filter(Boolean) : []), txt = (v) => String(v == null ? "" : v).trim(), kurz = (v) => txt(v).toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
@@ -70,6 +71,8 @@ async function anfordern({ dinge }, wer, H) {
     } catch (e) { weil.set(k, wort(e)); }
   }
   for (const [id, x] of S.aus) if (x.l) { const g = x.l.map((s) => weil.get(txt(s.ma.id)) ?? raus.get(`${txt(s.ma.id)}|${s.typId}`) ?? "Nicht gesendet."); if (g.some((y) => !y)) getan.push(id); else nicht.push([id, g[0]]); }
+  // alles schon angefordert : der Wunsch ist erfüllt, die Zeile ist getan (sie blieb sonst für immer offen) ; nichts Neues, also auch kein « Rückgängig »
+  const DA = "Schon angefordert", schon = !getan.length && nicht.length > 0 && nicht.every(([, g]) => g.startsWith(DA)); if (schon) return { ...fertig(nicht.map(([id]) => id), [], je.size > 1 ? `${DA}. Alle ${je.size} Personen haben die Nachricht.` : nicht[0][1]), nicht: [] };
   const nach = getan.length ? await glockenIds(G) : new Map(), neu = [...nach.keys()].filter((i) => !vorher.has(i) && [...je.keys()].some((k) => i.startsWith(`dokument-angefordert:${k}:`)));
   return fertig(getan, nicht, `${viele(n, "Nachweis", "Nachweise")} von ${viele(namen.length, "Person", "Personen")} angefordert, ${uhr(wer.jetzt)}`, { namen, zurueck: neu.length ? { porte: "vwAnforderungZurueck", args: { dinge: getan, glocken: neu } } : null });
 }
@@ -145,7 +148,7 @@ async function ersatzAufgabe({ dinge }, wer, H) {
   const l = await H.abwesenheiten().catch(() => null); if (!Array.isArray(l)) return nichts(dinge, UNGELESEN); const heute = berlinTag(wer.jetzt), getan = [], nicht = [], zeilen = [], namen = [];
   for (const id of dinge) { const x = verwDing(id), a = x && l.find((y) => y && txt(y.id) === x.antrag); if (!a) { nicht.push([id, "Diesen Antrag gibt es nicht mehr."]); continue; } const s = await H.schichtenVon({ ...a, von: txt(a.von) > heute ? txt(a.von).slice(0, 10) : heute }); if (!s) { nicht.push([id, UNGELESEN]); continue; } if (!s.length) { nicht.push([id, `${txt(a.name)} ist an diesen Tagen nicht eingeteilt. Es braucht keinen Ersatz.`]); continue; } getan.push(id); namen.push(txt(a.name)); for (const e of s) zeilen.push([e.iso, `${anzeigeTag(e.iso)}, ${e.ort}: für ${txt(a.name)}`]); }
   if (!getan.length) return fertig(getan, nicht, ""); zeilen.sort((a, b) => a[0].localeCompare(b[0])); const selbst = wer.drole === "einsatzleiter", bis = zeilen[0][0] > berlinTagPlus(heute, 1) ? berlinTagPlus(heute, 1) : heute;
-  const t = await (await H.koordination()).todoSpeichern({ titel: `Ersatz einteilen: ${viele(zeilen.length, "Schicht", "Schichten")}, ${[...new Set(namen)].slice(0, 2).join(", ")}${new Set(namen).size > 2 ? " und weitere" : ""}`, beschreibung: zeilen.map(([, z]) => z).join("\n"), besitzerRolle: "einsatzleiter", deadline: bis, prioritaet: "wichtig", quelle: selbst ? "selbst" : "zugewiesen", ...(selbst ? {} : { zugewiesenVon: wer.drole }), gesetztVon: wer.drole });
+  const t = await (await H.koordination()).todoSpeichern({ titel: `Ersatz einteilen: ${viele(zeilen.length, "Schicht", "Schichten")}, ${[...new Set(namen)].slice(0, 2).join(", ")}${new Set(namen).size > 2 ? " und weitere" : ""}`, beschreibung: zeilen.map(([, z]) => z).join("\n"), besitzerRolle: "einsatzleiter", deadline: bis, prioritaet: "wichtig", quelle: selbst ? "selbst" : "zugewiesen", ...(selbst ? {} : { zugewiesenVon: wer.drole }), gesetztVon: wer.drole, ...relaisFeld(wer) });
   return fertig(getan, nicht, `Ersatz für ${viele(zeilen.length, "Schicht", "Schichten")} ${selbst ? "in deinen Aufgaben" : "bei der Einsatzleitung"}, ${uhr(wer.jetzt)}`, { namen: [...new Set(namen)], zurueck: t && t.id ? { porte: "aufgabeZurueck", args: { id: t.id, dinge: getan } } : null });
 }
 

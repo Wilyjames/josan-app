@@ -106,7 +106,7 @@ function geld() {
   const D = demoData(); D.stammdaten = normSd(D.stammdaten);
   const G = buildGeld(D, normFin({}), {});
   const ids = Object.keys(G.lohnBy || {}).sort();
-  return { lohn: ids.map((i) => [i, G.lohnBy[i], G.zuBy[i], G.netBy[i]]), teile: ids.map((i) => (G.lohnTeileBy || {})[i]) };
+  return { lohn: ids.map((i) => [i, G.lohnBy[i], G.zuBy[i], G.netBy[i]]), teile: ids.map((i) => { const { frei: _nurKosten, vma: _jeTag, ...lohn } = (G.lohnTeileBy || {})[i] || {}; return lohn; }) };   // 25.12.2026 : `frei` (lib/beitragsfrei1225.js) sagt nur der Statistik, was keinen Arbeitgeberanteil trägt ; kein Lohn. `vma` zählt seither je Person und Tag wie der Lohn-Monat (lib/vmaJeTag1225.js), geprüft in statistik/__tests__/kosten-einmal-1225. Der Abdruck ohne diese zwei ist auf der Basis (658b2bfa716) genommen.
 }
 
 /** Rend { teile: { nom → sha256 }, gesamt: sha256 } — `teile` dit où l'écart est, s'il y en a un. */

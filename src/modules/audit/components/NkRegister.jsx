@@ -42,7 +42,7 @@ import {
   nichtkonformitaetenRepository as REGISTER, NK_QK, NK_HERKUNFT, NK_SCHWERE,
   NK_MASSNAHME_ART, nkStatus, nkSichtbarFuer, nkAlleMassnahmenGemeldet, nkSchritteVorAbschluss, nkFehlendeSchritte, NK_STATUS_WORT, NK_FEHLT_WORT, NK_SCHWERE_WORT, NK_ART_WORT, nkSichtbareMassnahmen, nkWirksamkeitWort,
 } from "../../../lib/audit/nichtkonformitaeten.js";
-import { NK_BEREICH } from "../rechte.js";
+import { NK_BEREICH } from "../rechte.js"; import { nkHinzeigen } from "../nkHinzeigen1225.js";
 import { stilEinsetzen as nkInfoZielStil } from "./nkInfoZielStil.js";   // M3.css-cibles-2 (12.11.2026, wagon W5c) : la zone de 44 px du « ⓘ », posée dans <head> (aucun fichier de plus dans dist/assets)
 import { nkVerantwortlichArg } from "../../../lib/audit/nkMassnahmeMa.js"; import { fixGros3An, verantwortlichNachId } from "../../../lib/fixGros31208.js";   // L7 v2 (C38) : la cloche au Mitarbeiter responsable (clé AUS) · M3 08.12 gros-3 n°6/n°44 (projekte:fix_gros3_1208, AUS = comme avant)
 
@@ -217,7 +217,7 @@ export default function NkRegister({
   const schliessenPanel = useCallback(() => {
     rufeRef.current = {}; // panneau referme : le prochain geste est un envoi neuf
     setPanel(null); setRefus(null);
-  }, []);
+  }, []); const massnahmeFuer = useCallback((id) => { rufeRef.current = {}; setRefus(null); setFilter("offen"); setPanel({ geste: "massnahme", id }); nkHinzeigen(id); }, []);   // Z3 25.12 : « Maßnahme festlegen » oben, derselbe Vorgang wie im Fall
 
   return (
     <div className="nk" data-anker="nk.schirm">
@@ -254,7 +254,7 @@ export default function NkRegister({
             onClick={() => { setRefus(null); setPanel({ geste: "erfassen" }); }}
           />
         </div>
-      </header><NkWirksamkeitPanel nks={gelesen ? alle : null} />{/* Z1 F5b (13.12) : Wirksamkeit gemessen — ist die Abweichung wiedergekommen? (AUS : rien) */}
+      </header><NkWirksamkeitPanel nks={gelesen ? alle : null} massnahme={darfSchreiben(NK_BEREICH.massnahme, drole, schreibRechte) ? massnahmeFuer : null} />{/* Z1 F5b (13.12) : Wirksamkeit gemessen — ist die Abweichung wiedergekommen? (AUS : rien) */}
 
       {/* LE REFUS, AVEC SON MOTIF. Il vit en tête, sous les filtres, parce
           qu'un refus qu'il faut chercher est un refus qu'on ne lit pas. */}

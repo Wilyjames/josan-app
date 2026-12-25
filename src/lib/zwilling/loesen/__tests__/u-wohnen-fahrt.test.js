@@ -28,11 +28,19 @@ describe("Der Zwilling löst · Unterkunft, Fahrt, Adresse", () => {
     expect(k("adresse", { id: "bedarf:a1:Testort Gleis", grund: "Es fehlt: Startadresse." })[0]).toBe("adresse-person"); expect(k("adresse", { id: "bedarf:a1:Testort Gleis", grund: "Es fehlt: PLZ/Ort der Baustelle." })[0]).toBe("adresse-eintragen"); expect(k("adresse", { id: ZEILE, grund: "Es fehlt: PLZ/Ort der Baustelle." })[0]).toBe("adresse-zeile");
     for (const l of LOESUNGEN) for (const t of [l.porte, l.kann, l.eingabe && l.eingabe.quelle]) if (t) expect(typeof TUEREN[t], t).toBe("function");
   });
-  it("buchen : nur Häuser mit genug Platz ; alle ohne Bett, an ihren Schichttagen ; und zurück", async () => {
-    expect((await TUEREN.wfHaeuser({ dinge: [ZEILE] }, wer)).map((x) => x[0])).toEqual(["h1"]); const r = await TUEREN.wfBettBuchen({ dinge: [ZEILE], eingabe: "h1" }, wer);
+  it("buchen : zuerst das Haus mit Platz für alle ; alle ohne Bett, an ihren Schichttagen ; und zurück", async () => {
+    expect((await TUEREN.wfHaeuser({ dinge: [ZEILE] }, wer)).map((x) => x.slice(0, 2))).toEqual([["h1", "Haus Beispiel, 3 frei"], ["h2", "Haus Eng, 1 frei für 2 Personen"]]); const r = await TUEREN.wfBettBuchen({ dinge: [ZEILE], eingabe: "h1" }, wer);
     expect(r.nicht).toEqual([]); expect(r.text).toMatch(/^2 Personen wohnen in Haus Beispiel, \d\d:\d\d$/); expect(rufe[0][1]).toMatchObject({ unterkunftId: "h1", zeit: { von: di, bis: di } }); expect(r.zurueck.porte).toBe("wfZurueck"); expect((await TUEREN.wfZurueck(r.zurueck.args, wer)).getan).toEqual([ZEILE]);
   });
   it("fährt täglich : eine Entscheidung je Person", async () => { const r = await TUEREN.wfKeinBett({ dinge: [ZEILE] }, wer); expect(r.text).toMatch(/^2 Personen fahren täglich/); expect(rufe.map(([, a]) => a.daten.wahl)).toEqual(["fahrt", "fahrt"]); });
+  it("reicht das Haus nicht für alle : so viele wie Platz haben, die anderen stehen dabei ; volles Haus : ein klares Nein", async () => {
+    const r = await TUEREN.wfBettBuchen({ dinge: [ZEILE], eingabe: "h2" }, wer); expect(rufe.filter((x) => x[0] === "unterkunftBelegen").flatMap((x) => x[1].leute.map((p) => p.name))).toEqual(["Ada Muster"]); expect(r.getan).toEqual([ZEILE]); expect(r.text).toMatch(/^1 Person wohnt in Haus Eng/u); expect(r.hinweis).toBe("Noch ohne Bett: Bo Muster.");
+    rufe = []; W.haeuser[1].belegungen = [{ id: "y", maId: "d1", name: "Di Muster", bett: "Bett 1", von: heute, bis: "" }]; expect((await TUEREN.wfHaeuser({ dinge: [ZEILE] }, wer)).map((x) => x[0])).toEqual(["h1"]); const n = await TUEREN.wfBettBuchen({ dinge: [ZEILE], eingabe: "h2" }, wer); expect(n.getan).toEqual([]); expect(n.text).toBe("In Haus Eng ist kein Bett mehr frei."); expect(rufe).toEqual([]);
+  });
+  it("nach dem Druck liest der Beweis nach : wer noch kein Bett hat, steht mit Namen da ; nicht gelesen ist nie gelöst", async () => {
+    const { lageLesen, leserFuer } = await import("../beweis-leser.js"), D = [{ id: "bedarf-ort:Testort Gleis" }]; expect(leserFuer("bett", D)).toBeTruthy(); expect((await lageLesen("bett", D)).get(D[0].id)).toEqual({ offen: true, grund: "Ada Muster, Bo Muster haben noch kein Bett." });
+    W.weeks = [woche("Testort Gleis", [["Bo Muster", "b1"]])]; expect((await lageLesen("bett", D)).get(D[0].id).grund).toBe("Bo Muster hat noch kein Bett."); W.weeks = [woche("Anderswo", [["Bo Muster", "b1"]])]; expect((await lageLesen("bett", D)).get(D[0].id)).toEqual({ offen: false, eingetragen: true }); W = null; await expect(lageLesen("bett", D)).rejects.toThrow("nicht gelesen");
+  });
   it("ist der Bedarf weg, geht der Knopf weg ; nicht gelesen : er bleibt", async () => { expect(await TUEREN.wfBettKann({ dinge: ["bedarf:z9:Testort Gleis"] }, wer)).toEqual([]); W = null; expect(await TUEREN.wfBettKann({ dinge: [ZEILE] }, wer)).toBeNull(); expect((await TUEREN.wfBettBuchen({ dinge: [ZEILE], eingabe: "h1" }, wer)).getan).toEqual([]); });
   it("Aufenthalt : bestätigen, ausziehen, nie vor dem Einzug", async () => {
     expect((await TUEREN.wfWohntNoch({ dinge: ["bett:h1:Bett 1"] }, wer)).text).toMatch(/^1 Person wohnt noch dort/); expect((await TUEREN.wfAuszug({ dinge: ["bett:h1:Bett 1"], eingabe: "2020-01-01" }, wer)).text).toBe("Der Tag liegt vor dem Einzug.");
