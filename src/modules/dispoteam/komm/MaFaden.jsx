@@ -14,7 +14,7 @@ import { anrufHref } from "../../../lib/kontakt.js";
 import { mitteilungNotif } from "../../notifications/ereignisse.js";
 import { notificationsRepository } from "../../notifications/repository.js";
 import { Ic } from "./kommTeile.jsx";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import PlanVorher from "../../mitteilungen/components/PlanVorher.jsx";
 import { avatarFarbe, initialen, uhr } from "./kommAnsicht.js";
 import { erlaubteThemen, maAnhaengen, maFaden, maGelesen, maGelesenAuf, maNachricht } from "./maFaeden.js";
 import { useChatDiktat } from "../../chat/diktat/useChatDiktat.js"; import { ChatDiktatKnopf, ChatDiktatZeile } from "../../chat/diktat/ChatDiktat.jsx"; import { msgZitat, zitatLesen, zuZitat } from "../../chat/msgZitat.js"; import { quittungAuto } from "../../../lib/quittungAuto.js";   // 09.11 : répondre à un message précis · G4.8 : quittance refusée hors ligne sans boucle (komm:quittung_einmal_1130)
@@ -66,7 +66,7 @@ export default function MaFaden({ ma, msgs = [], setMsgs = null, themen, von = "
               <div className="bub" onClick={kann ? () => setGewaehlt((x) => (x === m.id ? null : m.id)) : undefined}>
                 {z && <button type="button" className="km-zitat" onClick={(e) => { e.stopPropagation(); zuZitat(box.current, z.id); }} data-anker="team.ma.zitat"><b>{z.name}</b><span>{z.text}</span></button>}
                 {(first || msgTopic(m) !== msgTopic(faden[i - 1])) && <div className="label km-ma-thema">{tt(TOPICS[msgTopic(m)] || "Allgemein")}{mein && m.von ? " · " + m.von : ""}</div>}
-                <span className="txt">{m.text}</span>
+                <span className="txt">{m.text}</span><PlanVorher m={m} />
                 <span className="meta">{uhr(m.ts)}</span>
                 {kann && msgZitat(m, ma.name) && <button type="button" className="km-antw" aria-label={tt("Antworten")} title={tt("Antworten")} data-zeigen={gewaehlt === m.id ? "ja" : undefined}
                   onClick={(e) => { e.stopPropagation(); antworten(m); }} data-anker="team.ma.antworten"><Ic n="reply" /><span>{tt("Antworten")}</span></button>}

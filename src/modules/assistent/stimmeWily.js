@@ -21,6 +21,10 @@
 import { sprecherBauen, LAUTE, TAKT, REGLAGES } from "../../lib/stimme/sprecher.js";
 import { beenden as hoerenBeenden } from "../../lib/stimme/geraet.js";
 import { stueckeVon, satzLaute, lautNummern } from "../../lib/stimme/laute.js";
+import { lauteLagerBauen } from "../../lib/stimme/lauteLager.js"; import { schalterAn } from "../../lib/schalterKarte.js";
+
+/** 25.12. · josan:wily_ohne_netz_1225 (AUS : nichts gefragt, nichts geladen) : auch espeak-ng liegt auf dem Gerät, Wily spricht ohne Netz mit seiner Stimme. */
+export const WILY_OHNE_NETZ = "josan:wily_ohne_netz_1225";
 
 export const ESPEAK_WORKER = "/stimme/espeak-ng-1.0.2/espeak-worker.js";
 export const RUHE_MS = 180000;   // danach geht der Laut-Worker zu
@@ -35,13 +39,24 @@ export function wilyBauen(w = fenster(), teile = {}) {
   let stand = null;        // null = nicht gefragt ; { kann, da }
   let fragt = null, laedt = null, motor = null, kaputt = false, ruhe = null, laufend = null, nr = 0;
 
+  //  Das Lager der Laute (nur mit WILY_OHNE_NETZ). `lauteDa` : null = nicht gefragt. Fehlt es, spricht Wily wie bisher über den Worker aus dem Netz.
+  let lauteLager = null, lauteDa = null, lauteMb = 0, lauteLaedt = null;
+  const lauteAn = () => { try { if (!schalterAn(WILY_OHNE_NETZ) || !w) return null; } catch { return null; } return (lauteLager = lauteLager || teile.laute || lauteLagerBauen(w)); };
+  const lauteFragen = () => { const l = lauteAn(); return l ? l.stand().then((s) => { lauteDa = !!(s.kann && s.da); lauteMb = s.kann && !s.da ? s.fehltMb : 0; }, () => { lauteDa = false; }) : Promise.resolve(); };
+  /** Holt die Laute dazu ; `sparsam` : nur, was der Browser schon hat, nichts aus dem Netz. Misslingt es, bleibt alles wie bisher. */
+  function lauteHolenLager(o = {}) {
+    const l = lauteAn(); if (!l || lauteDa || kaputt) return Promise.resolve(false);
+    if (!lauteLaedt) { lauteLaedt = l.laden(o).then(() => { lauteDa = true; lauteMb = 0; if (!laufend) lauteZu(); return true; }, () => false); lauteLaedt.then(() => { lauteLaedt = null; }); }
+    return lauteLaedt;
+  }
+
   const kannHier = () => !!(w && typeof w.Worker === "function" && typeof w.WebAssembly === "object" && (w.AudioContext || w.webkitAudioContext) && w.caches);
 
   /** Ist die Stimme auf dem Gerät ? Fragt beim ersten Mal nach (und merkt es sich) ; `null`, solange die Antwort fehlt. */
   function da() {
     if (kaputt || !kannHier() || !lager) return false;
     if (stand) return !!(stand.kann && stand.da);
-    if (!fragt) fragt = Promise.resolve().then(() => lager.stand()).then((s) => { stand = s || { kann: false, da: false }; }, () => { stand = { kann: false, da: false }; });
+    if (!fragt) fragt = Promise.resolve().then(lauteFragen).then(() => lager.stand()).then((s) => { stand = s || { kann: false, da: false }; }, () => { stand = { kann: false, da: false }; });
     return null;
   }
 
@@ -51,7 +66,8 @@ export function wilyBauen(w = fenster(), teile = {}) {
     if (!laedt) {
       laedt = Promise.resolve(fragt).then(() => lager.stand()).then((s) => {
         stand = s; if (!s || !s.kann) return false;
-        return s.da ? true : lager.laden({ onFortschritt }).then(() => { stand = { ...s, da: true }; return true; });
+        const a = lauteAn() && !lauteDa ? 0.64 : 1, teil = (von, mal) => (onFortschritt ? (x) => onFortschritt(von + x * mal) : undefined);   // die Stimme 34 MB, die Laute 19
+        return (s.da ? Promise.resolve() : lager.laden({ onFortschritt: a === 1 ? onFortschritt : teil(0, a) })).then(() => (a === 1 ? true : lauteHolenLager({ onFortschritt: teil(a, 1 - a) }))).then(() => { stand = { ...s, da: true }; return true; });
       }).catch(() => false);
       laedt.then((ok) => { if (!ok) laedt = null; });
     }
@@ -68,7 +84,7 @@ export function wilyBauen(w = fenster(), teile = {}) {
   const lauteZu = () => { if (ruhe != null) w.clearTimeout(ruhe); ruhe = null; const m = motor; motor = null; if (m) m.zu(); };
   const beenden = () => { lauteZu(); try { lager.beenden(); } catch { /* schon zu */ } };
   const ausruhen = () => { if (ruhe != null) w.clearTimeout(ruhe); ruhe = w.setTimeout(lauteZu, RUHE_MS); };
-  const lauteHolen = () => { if (ruhe != null) { w.clearTimeout(ruhe); ruhe = null; } if (!motor) motor = bote(arbeiter(ESPEAK_WORKER)); return motor; };
+  const lauteHolen = () => { if (ruhe != null) { w.clearTimeout(ruhe); ruhe = null; } if (!motor) motor = bote(lauteDa && lauteAn() ? lauteLager.arbeiter() : arbeiter(ESPEAK_WORKER)); return motor; };
   //  Wenig Speicher : Hören (Vosk) und Sprechen zusammen sind für ein Telefon zu schwer — das Hören geht zu, bevor Wily spricht.
   const platzMachen = () => { const gb = w.navigator && w.navigator.deviceMemory; if (gb && gb < 6) { try { hoerenZu(); } catch { /* es hörte nicht */ } } };
 
@@ -116,8 +132,10 @@ export function wilyBauen(w = fenster(), teile = {}) {
 
   /** Kann dieses Gerät die Stimme tragen (erst nach `da()` bekannt) ? Und wie viele MB noch zu laden sind. */
   const kann = () => !kaputt && kannHier() && !!(stand && stand.kann);
-  const mb = () => (stand && (stand.fehltMb || stand.mb)) || 34;
-  return { da, kann, mb, holen, bereit, sprich, stoppen, beenden, spricht: () => !!laufend };
+  const mb = () => ((stand && (stand.fehltMb || stand.mb)) || 34) + (lauteAn() ? lauteMb : 0);
+  /** Die Stimme liegt da, die Laute noch nicht : `frei` (WLAN, Rechner) holt sie ; sonst nur aus dem, was der Browser vom Sprechen noch hat. */
+  const nachholen = (frei) => (da() === true && !laufend ? lauteHolenLager({ sparsam: !frei }) : Promise.resolve(false));
+  return { da, kann, mb, holen, nachholen, bereit, sprich, stoppen, beenden, spricht: () => !!laufend };
 }
 
 let eine = null;
