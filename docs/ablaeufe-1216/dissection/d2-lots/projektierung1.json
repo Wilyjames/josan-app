@@ -885,7 +885,7 @@
      "cible": "logEreignis domaine plan, aktion schicht_geaendert, quelle projektierung, positionen"
     }
    ],
-   "ecran": "BesetzungAbgleich (src/modules/projektierung/components/BesetzungAbgleich.jsx:115) monté par ProjektierungBereich (src/modules/projektierung/components/ProjektierungBereich.jsx:804), onglet Abgleich",
+   "ecran": "BesetzungAbgleich (src/modules/projektierung/components/BesetzungAbgleich.jsx:115) monté par ProjektierungBereich (src/modules/projektierung/components/ProjektierungBereich.jsx:814), onglet Abgleich",
    "bouton": "« N offene Positionen im Wochenplan anlegen »",
    "declencheur": "clic",
    "suivants": [],
@@ -1148,7 +1148,7 @@
      "cible": "registerRepository.ablegen fiche ausgangsdokument + zeigerSetzenViele vers les Kästen du plan"
     }
    ],
-   "ecran": "DossierPdfKnopf (src/modules/projektierung/components/DossierPdfKnopf.jsx:40) et ErgebnisSeite (src/modules/projektierung/components/ErgebnisSeite.jsx:63) via onPdf = ProjektierungBereich.pdfAblegen (src/modules/projektierung/components/ProjektierungBereich.jsx:571-571)",
+   "ecran": "DossierPdfKnopf (src/modules/projektierung/components/DossierPdfKnopf.jsx:40) et ErgebnisSeite (src/modules/projektierung/components/ErgebnisSeite.jsx:63) via onPdf = ProjektierungBereich.pdfAblegen (src/modules/projektierung/components/ProjektierungBereich.jsx:581-581)",
    "declencheur": "clic",
    "profil": "einsatzleiter",
    "peutAussi": [

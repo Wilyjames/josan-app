@@ -827,7 +827,7 @@ export const AKTION_LABEL = {
   regeln_geaendert: "Regeln geändert",
   rollen_geaendert: "Rollen geändert",
   rueckgabe_abgelehnt: "Rückgabe abgelehnt",
-  rueckgabe_ablehnung_zurueck: "Ablehnung der Rückgabe zurückgenommen",
+  rueckgabe_ablehnung_zurueck: "Ablehnung der Rückgabe zurückgenommen", rueckgabe_annahme_zurueck: "Annahme der Rückgabe zurückgenommen",
   rueckgabe_freigegeben: "Rückgabe freigegeben",
   rueckzahlung_angefordert: "Rückzahlung angefordert",
   rueckzahlung_erledigt: "Rückzahlung erledigt", rueckzahlung_ausnahme_gewaehrt: "Rückzahlung: Ausnahme genehmigt", rueckzahlung_ausnahme_zurueckgenommen: "Rückzahlung: Ausnahme zurückgenommen",   // 15.11.2026 · k1676 ② — KS-04 : la TROISIEME sortie de la creance carburant, émetteur kraftstoff/repository.js:3806 (rueckzahlungAusnahmeGewaehren), interrupteur kraftstoff:rueckzahlung_ausnahme (AUS). Wortlaut REPRIS, rien d'inventé : "Rückzahlung" de ses deux soeurs juste au-dessus (angefordert, erledigt) et "Ausnahme genehmigt" de la cloche que la porte elle-même envoie ("Tank-Rückzahlung: Ausnahme genehmigt", repository.js:3802 ; "Der Kraftstoff-Manager hat eine Ausnahme genehmigt.", l.3805). Le "Tank-" de la cloche n'est pas repris ici parce que la ligne du Verlauf nomme déjà son domaine à côté (VerlaufView.jsx:547). REMPLACER JAMAIS INSERER (l.1368)

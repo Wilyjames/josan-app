@@ -1,5 +1,6 @@
 // S5, 25.12.2026 (dritte Prüfung von Z0 : 47 Aufträge, halb gesagt oder in Mundart) — WEITERE REGELN FÜR klartext1225.js, dieselbe Form : [trifft?, Satz].
 // « d baka send do, vierzg stück » → « Die Lieferung mit den Absperrbaken ist da, 40 Stück ». Eine Regel greift nur, wenn sie alles hat, was die Karte braucht ; das letzte Wort hat immer die Karte mit ihrem « Ja ». PUR.
+import { euroGesagt } from "../../../lib/format.js";
 import { berlinTagPlus } from "../../../lib/dates.js";
 
 const DING = "\\p{L}*(?:leuchten?|lampen?|baken?|gittern?|kellen?|hörner|horn|geräte?|magnete?|schilder|schild|kabel|helme?|westen?|bagger|zelte?|kegel|tafeln?|funkgeräte?)";
@@ -41,7 +42,6 @@ export const MEHR = [
   [/\bbestand\b|\bgezählt\b/iu, (x) => { const d = ding(x.s), n = /\b(?:ist|sind|auf)\s+(\d{1,4})\b/iu.exec(x.s); return d && n && !x.P.length && /\bgezählt\b|\bsetz|\bbestand\s+\p{L}+\s+ist\b/iu.test(x.s) ? `Setz den Bestand von ${d.a} auf ${n[1]}` : null; }],
   [/\bverlustmeldung\b|\b(?:fehlen|fehlt|weg|verschwunden|geklaut)\b/iu, (x) => { const d = ding(x.s); return d && d.n && x.O.length === 1 && !x.P.length && (/verlustmeldung/iu.test(x.s) || /\b(?:weg|verschwunden|geklaut)\b/iu.test(x.s)) && !/\b(?:lehn|übernimm|bearbeit)/iu.test(x.s) ? `${d.n} ${d.a} sind in ${x.O[0]} verloren gegangen` : null; }],
   [/\b(?:war|waren)\b.*\b(?:falsch|nur)\b/iu, (x) => { const d = ding(x.s), n = /\bnur\s+(\d{1,4})\b/iu.exec(x.s); return d && d.n && n && +n[1] !== d.n && !x.w && lager(x) ? `Korrigiere die Ausgabe der ${d.a}: ${n[1]} statt ${d.n}` : null; }],
-  [/\bvon\b.*\bnach\b/iu, (x) => { const d = ding(x.s); if (!d || !d.n || x.P.length || x.orte.length !== 2) return null; const wo = (o) => x.s.toLowerCase().indexOf(o.split(/[\s-]+/u)[0].toLowerCase()), [a, b] = [...x.orte].sort((p, q) => wo(p) - wo(q)); return `Lager ${d.n} ${d.a} von ${a} nach ${b} um`; }],
   [/^(?!.*\b(?:wer|was|wo|nicht|repariert)\b).*\bkaputt\b/iu, (x) => { const d = ding(x.s), n = /(?:^|\s)(\d+|eine?)\s/iu.exec(x.s); return d && !x.w && !x.P.length && lager(x) && !/bagger|nachbestell|bestell|schmeiß|schmeiss|werf|wirf|repar|entsorg/iu.test(x.s) ? `${d.n || (n && /^\d/u.test(n[1]) ? n[1] : "Eine")} ${d.a} ${d.n > 1 ? "sind" : "ist"} kaputt` : null; }],
   // ---- Personal --------------------------------------------------------------------------------------------------------------------
   [/\b(?:gekündigt|kündigt|kündigung|hört\s+auf)\b/iu, (x) => (x.P.length === 1 && x.d.length === 1 && !/\b(?:nicht|vertrag|unterkunft|miete|wohnung)\b/iu.test(x.s) ? `Kündige ${x.P[0]} zum ${x.d[0]}` : null)],
@@ -49,20 +49,39 @@ export const MEHR = [
   [/^(?:ruf|hol|mach|zeig)\p{L}*\b.*\bakte\b.*\b(?:auf|her|an)\b/iu, (x) => (x.P.length === 1 ? `Zeig mir die Personalakte von ${x.P[0]}` : null)],
   [/\burlaub\b.*\bgenehmigen\b/iu, (x) => (x.P.length === 1 && /^(?:tu|mach|bitte|den|der|die)\b/iu.test(x.s) && !/\b(?:nicht|wer|kann|darf)\b/iu.test(x.s) ? `Genehmige den Urlaub von ${x.P[0]}` : null)],
   [/\bstunden\b.*\bdrauf\b/iu, (x) => { const n = /(\d+(?:[.,]\d+)?)\s+stunden/iu.exec(x.s); return x.P.length === 1 && n && x.vergangen ? `Trag bei ${x.P[0]} am ${x.vergangen} ${n[1]} Stunden mehr ein` : null; }],
-  [/^(?:raise|erhöh\p{L}*|lohnerhöhung|gehaltserhöhung)\b|\beuro\s+mehr\b/iu, (x) => { const n = /(\d+(?:[.,]\d+)?)\s*(?:€|euro)/iu.exec(x.s), m = /\bab\s+(januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember)\b/iu.exec(x.s); if (x.P.length !== 1 || !n) return null; const i = m ? "januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember".split("|").indexOf(m[1].toLowerCase()) + 1 : 0, j = +x.heute.slice(0, 4), ab = x.d[0] || (i ? `01.${String(i).padStart(2, "0")}.${i <= +x.heute.slice(5, 7) ? j + 1 : j}` : ""); return `Erhöhe den Stundenlohn von ${x.P[0]}${ab ? ` ab ${ab}` : ""} um ${n[1]} Euro`; }],
+  [/^(?:raise|erhöh\p{L}*|lohnerhöhung|gehaltserhöhung)\b|\beuro\s+mehr\b/iu, (x) => { const n = /(\d+(?:[.,]\d+)?)\s*(?:€|euro)/iu.exec(x.s), m = /\bab\s+(januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember)\b/iu.exec(x.s); if (x.P.length !== 1 || !n) return null; const i = m ? "januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember".split("|").indexOf(m[1].toLowerCase()) + 1 : 0, j = +x.heute.slice(0, 4), ab = x.d[0] || (i ? `01.${String(i).padStart(2, "0")}.${i <= +x.heute.slice(5, 7) ? j + 1 : j}` : ""); return `Erhöhe den Stundenlohn von ${x.P[0]}${ab ? ` ab ${ab}` : ""} um ${euroGesagt(n[1])}`; }],
   // ---- Leistungsnachweis, Projekt --------------------------------------------------------------------------------------------------
   [/^(?:bitte\s+)?schließ\p{L}*\s.*\bab\b/iu, (x) => { const n = /\b([AP]-\d{3,5})\b/iu.exec(x.s); return n ? `Setz das Projekt ${n[1].toUpperCase()} auf abgeschlossen` : null; }],
   [/\binvoice\b|\brechnung\b.*\braus\b/iu, (x) => { const n = /\b([AP]-\d{3,5})\b/iu.exec(x.s); return n && !/\?/u.test(x.s) ? `Schreib die Rechnung für ${n[1].toUpperCase()}` : null; }],
-  [/\breminder\b|^(?:(?:zweite|second|dritte|letzte|noch\s+eine|[23]\.)\s+)?erinnerung\s+(?:an\s+)?(?:den\s+)?kunde|^(?:sei\s+so\s+nett\s+und\s+)?mahn\p{L}*\b/iu, (x) => { const k = /\bkunden?\s+(\p{L}+|\d+)/iu.exec(x.s); return k && !x.P.length ? `Schreib eine Mahnung an Kunde ${gross(({ 1: "eins", 2: "zwei", 3: "drei" })[k[1]] || k[1])}` : null; }],
+  [/\breminder\b|^(?:(?:zweite|second|dritte|letzte|noch\s+eine|[23]\.)\s+)?erinnerung\s+(?:an\s+)?(?:den\s+)?kunde|^(?:second|zweite)\s+erinnerung\b.*\bkunde|^(?:sei\s+so\s+nett\s+und\s+)?mahn\p{L}*\b/iu, (x) => { const k = /\bkunden?\s+(\p{L}+|\d+)/iu.exec(x.s); return k && !x.P.length ? `Schreib eine Mahnung an Kunde ${gross(({ 1: "eins", 2: "zwei", 3: "drei" })[k[1]] || k[1])}` : null; }],
 ];
 /** Diese gehen vor den Regeln von S2 : sie wissen mehr (der Artikel, wie er im Lager heißt ; der LN beim LN-Management). */
 export const VORNE = [
+  [/\bvon\b.*\bnach\b/iu, (x) => { const d = ding(x.s); if (!d || !d.n || x.P.length || x.orte.length !== 2 || !/(?:^|\s)(?:gittern?|baken?)(?!\p{L})/iu.test(x.s)) return null; const wo = (o) => x.s.toLowerCase().indexOf(o.split(/[\s-]+/u)[0].toLowerCase()), [a, b] = [...x.orte].sort((p, q) => wo(p) - wo(q)); return `Lager ${d.n} ${d.a} von ${a} nach ${b} um`; }],
   [/\bmindestbestand\b/iu, (x) => { const d = ding(x.s), n = /\bauf\s+(\d{1,4})\b/iu.exec(x.s); return d && n ? `Setz den Mindestbestand von ${d.a} auf ${n[1]}` : null; }],
   [/^(?:bitte\s+)?gib\s+den\s+von\b.*\bfrei\b/iu, (x) => (x.drole === "lnb" && x.P.length === 1 ? `Gib den Leistungsnachweis von ${x.P[0]} frei` : null)],
 ];
 
 const WOTAG = "montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|heute|morgen|übermorgen", MON = "januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember";
 /** Fragen, die um die Sache herum gesagt sind → die Frage, die Wily beantwortet. */
+/** Die Zeit, wie sie im Satz steht, für eine Frage mit Ziel (« ⇢ln-f10 zuspaet Dezember ») ; genau1225.js rechnet. */
+const zeitIm = (s) => { const m = new RegExp(`(?:^|[^\\p{L}])((?:im\\s+|in\\s+)?(?:diese[sn]?|letzte[sn]?|vorletzte[sn]?)\\s+(?:woche|monat|jahr)|kw\\s*\\d{1,2}|${MON}|heute|gestern|dies\\s+jahr)(?![\\p{L}])`, "iu").exec(s); return m ? ` ${m[1].replace(/^dies\s+jahr$/iu, "dieses Jahr")}` : ""; };
+const LNS = /(?:^|[^\p{L}])(?:lns?|leistungsnachweis\p{L}*)(?![\p{L}])/iu, MANGEL = /\b(?:mangel|mängel|abweichung(?:en)?)(?![\p{L}])/iu, ort = (x) => (x.O.length === 1 ? ` ${x.O[0]}` : ""), wer = (x) => (x.P.length === 1 ? ` ${x.P[0]}` : "");
+const ZIEL = [
+  (s) => (/\bchec?kliste\p{L}*/iu.test(s) && /\b(?:wo|find\p{L}*|aktuell\p{L}*)\b/iu.test(s) ? "⇢koo-f7 checkliste" : null),
+  (s) => (/\bnoten?\b/iu.test(s) && /\bkontroll\p{L}*/iu.test(s) ? "⇢koo-f7 kontrollnote" : null),
+  (s, x) => { const n = /\b(A-\d{3,5})\b/iu.exec(s), o = n && /\brechnung/iu.test(s) && /\b(?:fällig\p{L}*|betrag|bezahlt|offen)\b/iu.test(s) && x.ortZu && x.ortZu(n[1].toUpperCase()); return o ? `⇢wi-f14 rechnung ${o}` : null; },
+  (s) => (LNS.test(s) && /\b(?:am\s+längsten|älteste[rn]?)\b/iu.test(s) ? "⇢ln-f1 laengste" : null),
+  (s) => (LNS.test(s) && /\b(?:prozent|anteil|quote)\b|%/iu.test(s) && /\b(?:zu\s+spät|verspätet)/iu.test(s) ? `⇢ln-f10 zuspaet${zeitIm(s)}` : null),
+  (s, x) => (LNS.test(s) && /\bwie\s?(?:oft|viele?\s+mal)\b/iu.test(s) && /\b(?:zurück\p{L}*|abgelehnt|ablehnen)(?![\p{L}])/iu.test(s) && x.P.length < 2 ? `⇢ln-f10 wieoft${wer(x)}${zeitIm(s)}` : null),
+  (s, x) => (/\bmonatsabschluss\b|\bleistungsnachweise\b/iu.test(s) && /\bwelche\s+baustellen?\b/iu.test(s) && /\b(?:komplett|vollständig|fertig)\b/iu.test(s) ? `⇢ln-f11 komplett${zeitIm(s)}` : null),
+  (s, x) => (LNS.test(s) && /\b(?:bemerkung|notiz|anmerkung)\b/iu.test(s) && x.O.length === 1 ? `⇢ln-f4 bemerkung${ort(x)}${zeitIm(s)}` : null),
+  (s, x) => (LNS.test(s) && /\bstunden\b/iu.test(s) && x.O.length === 1 && !/\bwer\b/iu.test(s) && /\b(?:anwesenheit|ist-?zeit\p{L}*|passt|stimm\p{L}*|vergleich\p{L}*)\b/iu.test(s) ? "⇢koo-f7 lnstunden" : null),
+  (s, x) => (MANGEL.test(s) && /\b(?:wie\s+lang\p{L}*|dauer\p{L}*)\b/iu.test(s) && /\b(?:schnitt|durchschnitt\p{L}*|normalerweise)\b/iu.test(s) ? `⇢qm-f14 dauer${ort(x)}${zeitIm(s)}` : null),
+  (s) => (MANGEL.test(s) && /\b(?:immer\s+wieder|kommen\b.*\bwieder|am\s+häufigsten|häufigste\p{L}*|top\s+(?:\p{L}+|\d+))/iu.test(s) ? "⇢qm-f6 wiederholt" : null),
+  (s, x) => (/\bwer\b.*\b(?:maßnahme|mangel|abweichung)\b.*\b(?:geschlossen|zugemacht|abgeschlossen)\b/iu.test(s) ? `⇢qm-f12 geschlossen${ort(x) || (x.ortWort ? ` ${x.ortWort}` : "")}` : null),
+  (s) => (/\b(?:unterkunft|unterkünfte|haus|pension|hotel|zimmer)\b/iu.test(s) && /\bpro\s+nacht\b|\bje\s+nacht\b|\beine\s+nacht\b/iu.test(s) ? "⇢unt-f17 nacht" : null),
+];
 const FRAGEN = [
   [new RegExp(`\\bwie\\s?viele?\\s+(?:leute|personen|mann|posten)\\s+fehlen\\b.*?(?:^|\\s)(${WOTAG})(?![\\p{L}])`, "iu"), (x, m) => (x.O.length === 1 ? `Welche Posten sind ${/^(?:heute|morgen|übermorgen)$/iu.test(m[1]) ? m[1].toLowerCase() : `am ${gross(m[1].toLowerCase())}`} in ${x.O[0]} offen?` : null)],
   [/(?:^|[^\p{L}])(?:lns?|leistungsnachweise?)(?![\p{L}])/iu, (x) => (x.P.length === 1 && x.vorbei && /\b(?:hochgeladen|eingereicht|geschickt|abgegeben)\b/iu.test(x.s) ? `Welche Leistungsnachweise sind von ${x.P[0]} vom ${x.vorbei}?` : null)],
@@ -81,4 +100,4 @@ const FRAGEN = [
   [/\bauf\s+(?:meine|die)\s+nachricht\b.*\b(?:geantwortet|gelesen|reagiert)\b/iu, (x) => (x.P.length === 1 ? `Hat ${x.P[0]} meine Nachricht gelesen?` : null)],
 ];
 /** `x` wie in klartext1225.js ; `null` : die Frage bleibt, wie sie ist. */
-export function frageKlar(x) { for (const [re, tun] of FRAGEN) { const m = re.exec(x.s); const r = m && tun(x, m); if (r) return r; } return null; }
+export function frageKlar(x) { for (const z of ZIEL) { const r = z(x.s, x); if (r) return r; } for (const [re, tun] of FRAGEN) { const m = re.exec(x.s); const r = m && tun(x, m); if (r) return r; } return null; }

@@ -19,6 +19,7 @@ import { plusTage, isoWoche } from "../v2/kern/index.js";
 const TAG_KURZ = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
 import { ZP_CSS, namenAus, nachweisText, unterschiedZeilen } from "./dreiPlaeneSicht.js";
 import "./dreiPlaene1224.css";
+import { offeneZiele, wochenFehlen, zielAusOffen, TAGE_VORAUS } from "./offeneZiele.js"; import { uhrVon } from "./uhr.js";
 import { auftragAus, wocheBild, ZP_TUER } from "./uebernehmen.js"; import { useLehrenVorschlag } from "../erfahrung/lehrenVorschlag1224.js";
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
@@ -97,10 +98,33 @@ function NachJa({ schritte, titel }) {
   return <div className="zp-nachja" data-nach-ja=""><p className="zp-nachja-titel">{tt(titel)}</p>
     <ol>{schritte.map((s) => <li key={s.id} data-schritt={s.id} data-stand={s.stand}><span aria-hidden="true" /><b>{tt(s.name)}</b><small>{tt(STAND_WORT[s.stand])}</small><p>{tt(s.text)}</p></li>)}</ol></div>;
 }
+/** « Was fehlt in den nächsten 7 Tagen » : un bouton par chantier ; un appui, et les trois plans se calculent pour ces places-là. */
+const OFFEN_OBEN = 6;
+function OffeneWahl({ liste, fehlen, aktiv, onWahl, aus, danach }) {
+  const [alle, setAlle] = useState(false), i = liste.findIndex((o) => o.schluessel === aktiv), sicht = alle || liste.length <= OFFEN_OBEN ? liste : liste.filter((_, n) => n < OFFEN_OBEN || n === i);
+  return (
+    <div className="zp-offen" data-offene-ziele={liste.length}>
+      <p className="zp-nachja-titel">{liste.length ? tt(danach ? "Weiter mit einem anderen Ziel" : `Was fehlt in den nächsten ${TAGE_VORAUS} Tagen`) : tt(fehlen.length ? "Im gelesenen Plan fehlt niemand." : `In den nächsten ${TAGE_VORAUS} Tagen fehlt niemand.`)}</p>
+      {fehlen.length ? <p className="v2e-leise" data-offen-fehlt="">{`${tt("Nicht im Plan gelesen")}: ${fehlen.map((m) => `KW ${isoWoche(m).kw}`).join(", ")}`}</p> : null}
+      {danach ? <p className="v2e-leise">{tt("Danach geht „Rückgängig“ hier nicht mehr.")}</p> : null}
+      <div className="zp-offen-liste" role="group" aria-label={tt("Ziel wählen")}>
+        {sicht.map((o) => <button key={o.schluessel} type="button" data-offen-ziel={o.schluessel} aria-pressed={o.schluessel === aktiv} disabled={aus} title={aus ? tt("Einen Moment: Es wird gerade eingetragen.") : undefined} onClick={() => onWahl(o)}><b>{o.baustelle}</b><small>{`${o.tage.map((t) => tt(t)).join(", ")} · ${o.uhrzeit.replace("-", "–") || tt("ohne Uhrzeit")} · ${o.posten} ${tt(o.posten === 1 ? "offener Posten" : "offene Posten")}`}</small></button>)}
+        <button type="button" data-offen-ziel="neu" aria-pressed={!aktiv} disabled={aus} title={aus ? tt("Einen Moment: Es wird gerade eingetragen.") : undefined} onClick={() => onWahl(null)}><b>{tt("Neue Baustelle")}</b><small>{tt("Name, Woche und Team selbst wählen")}</small></button>
+      </div>
+      {liste.length > OFFEN_OBEN ? <button type="button" className="v2e-link" data-offen-alle="" onClick={() => setAlle((x) => !x)}>{alle ? tt("Weniger zeigen") : `${tt("Alle")} ${liste.length} ${tt("zeigen")}`}</button> : null}
+    </div>
+  );
+}
 const NACHJA_ZEILEN = new Set(["Im Plan", "Material", "Unterkunft", "Fahrten", "Team informieren"]);
 
-function Karte({ dossierHand = null, stand, heute, rolle, zielVon, onUebernehmen, onWocheLaden, onNeuLesen = null, tueren, wer, anfahrtVon, bettenVon }) {
+function Karte({ dossierHand = null, offene = false, stand, heute, rolle, zielVon, onUebernehmen, onWocheLaden, onNeuLesen = null, tueren, wer, anfahrtVon, bettenVon }) {
   const lehren = useLehrenVorschlag(), [dossier, setDossier] = useState(() => (dossierHand && !zielVon ? dossierHand.lesen() : null)), [ziel, setZiel] = useState(() => ({ baustelle: "Neue Baustelle", ...(zielVon || zielAusDossier(dossier) || {}) }));
+  //  « Ziel suchen » : sans dossier en main, le but de départ est la première Schicht où il manque quelqu'un ; dès que la personne choisit ou change, la page ne choisit plus
+  const offenListe = useMemo(() => (offene && !dossier && !zielVon ? offeneZiele(stand, { heute, uhrJetzt: uhrVon(heute) }) : null), [offene, dossier, zielVon, stand, heute]), selbst = useRef(false);
+  useEffect(() => { if (!offenListe || !offenListe.length || selbst.current) return; selbst.current = true; setZiel({ baustelle: "Neue Baustelle", ...zielAusOffen(offenListe[0]) }); }, [offenListe]);
+  //  7 jours touchent souvent deux semaines : celle qui n'est pas en mémoire se relit une fois ; elle reste nommée si elle ne se lit pas
+  const fehlen = useMemo(() => (offenListe ? wochenFehlen(stand, { heute }) : []), [offenListe, stand, heute]), geholt = useRef(new Set());
+  useEffect(() => { if (onWocheLaden) for (const m of fehlen) if (!geholt.current.has(m)) { geholt.current.add(m); Promise.resolve().then(() => onWocheLaden(m)).catch(() => {}); } }, [fehlen, onWocheLaden]);
   //  le résultat et le choix ne valent que pour le but qui les a produits : un but changé les efface sans attendre
   const marke = useMemo(() => ({}), [stand, heute, ziel, rolle, anfahrtVon, lehren]);   // eslint-disable-line react-hooks/exhaustive-deps
   //  L'app relit son plan pendant que la page est ouverte (surtout devant la ville) : tant que le but, le jour et le droit sur les montants sont les mêmes, le dernier résultat
@@ -112,7 +136,8 @@ function Karte({ dossierHand = null, stand, heute, rolle, zielVon, onUebernehmen
   const wahl = gew.frage === frage && gew.b && planBild(planVon(gew.b)) === gew.bild ? gew.b : null;
   //  un but changé garde la hauteur de la carte pendant le calcul : le volet ne saute pas sous le doigt
   const mitte = useRef(null), [hoch, setHoch] = useState(0);
-  const zielSetzen = (f) => { setHoch(mitte.current ? mitte.current.offsetHeight : 0); setZiel((z) => f(vomDossierGeloest(z, erg.k))); };
+  const zielSetzen = (f) => { selbst.current = true; setHoch(mitte.current ? mitte.current.offsetHeight : 0); setZiel((z) => f(vomDossierGeloest(z, erg.k))); };
+  const offenWahl = (o) => { selbst.current = true; setHoch(mitte.current ? mitte.current.offsetHeight : 0); setGetan(null); setFehler(""); setNeuGerechnet(false); setVor({ frage: null, b: null, bild: "", a: null }); setGew({ frage: null, b: null, bild: "" }); setErg((e) => ({ ...e, k: null })); setZiel({ baustelle: "Neue Baustelle", ...(o ? zielAusOffen(o) : {}) }); };
   const vorgemerkt = useRef("");
   const setWahl = (f) => { const b = f(wahl); if (dossier) vorgemerkt.current = dossier.id; setGew({ frage, b, bild: planBild(planVon(b)) }); if (dossier && ziel.kaesten) dossierHand.aendern(dossier.id, (d) => dossierWahl(d, { variante: b })); };
   //  la variante choisie avant (ici, dans la ville, chez Wily) est déjà marquée au retour ; seulement marquée : rien n'est préparé ni écrit
@@ -194,11 +219,13 @@ function Karte({ dossierHand = null, stand, heute, rolle, zielVon, onUebernehmen
   const k = r && r.ziel, plaene = (r && r.plaene) || [], gewaehlt = plaene.find((p) => p.buchstabe === wahl) || null;
   const unterschiede = unterschiedZeilen(plaene, namen);
   const titel = k ? `${k.baustelle} · KW ${k.woche.kw} · ${k.personenJeSchicht} ${tt(k.personenJeSchicht === 1 ? "Person je Schicht" : "Personen je Schicht")}` : txt(ziel.baustelle);
+  const offenWahlTeil = offenListe ? <OffeneWahl liste={getan && getan.status === "eingetragen" ? offenListe.filter((o) => o.schluessel !== ziel.schluessel) : offenListe} fehlen={fehlen} aktiv={ziel.kaesten ? ziel.schluessel : ""} aus={laeuft} danach={!!getan && getan.status === "eingetragen"} onWahl={offenWahl} /> : null;
   return (
     <section className="v2e zp" data-anker="v2.ziel.drei_plaene" data-drei-plaene="" aria-label={tt("Ein Ziel, drei Pläne")}>
       <V2Stil /><style>{ZP_CSS}</style>
       <div className="v2e-karte" aria-busy={!r || !r.fertig}>
         <p className="v2e-ueber">{tt("Ein Ziel · drei Pläne · echter Plan")}</p>
+        {getan && getan.status === "eingetragen" ? null : offenWahlTeil}
         <div className="zp-kopf"><h3 data-ziel-titel="">{titel}</h3>{k ? <span className="v2e-leise">{k.woche.text.split(" (")[1].replace(")", "")} · {k.tage.map((t) => tt(TAG_KURZ[t.index])).join(", ")} · {k.schicht.text}</span> : null}</div>
         <div className="zp-mitte" ref={mitte} style={hoch && !getan && (!r || (r.gelesen && !r.fertig)) ? { minHeight: hoch } : undefined}>
         {getan ? (
@@ -254,6 +281,7 @@ function Karte({ dossierHand = null, stand, heute, rolle, zielVon, onUebernehmen
             </>
           )}
         </div>
+        {getan && getan.status === "eingetragen" ? offenWahlTeil : null}
         {erg.k && !getan ? <details data-ziel-aendern=""><summary>{tt("Ziel ändern")}</summary><ZielWahl k={erg.k} hand={ziel.hand} setZiel={zielSetzen} heute={heute} adresse={anfahrtVon ? txt(ziel.adresse) : null} /></details> : null}
         {r && r.gelesen && !getan && (r.nacht || (r.hinweise && r.hinweise.length) || r.grenzen) ? (
           <details data-ziel-mehr=""><summary>{tt("Wie gerechnet wurde")}</summary>
@@ -279,7 +307,7 @@ function Karte({ dossierHand = null, stand, heute, rolle, zielVon, onUebernehmen
  * @param onWocheLaden   (montag) → faire charger la semaine du but ; absent : pas de bouton
  * @param onNeuLesen     (montag) → relire la semaine quand le plan a changé entre le calcul et le oui ; absent : la phrase seule
  */
-export function DreiPlaene({ dossierHand = null, stand, heute, rolle = null, ziel = null, onUebernehmen = null, onWocheLaden = null, onNeuLesen = null, tueren = null, wer = "", an = dreiPlaeneAn, anfahrtVon = null, bettenVon = null }) {
+export function DreiPlaene({ dossierHand = null, offene = false, stand, heute, rolle = null, ziel = null, onUebernehmen = null, onWocheLaden = null, onNeuLesen = null, tueren = null, wer = "", an = dreiPlaeneAn, anfahrtVon = null, bettenVon = null }) {
   if (!an()) return null;
-  return <Karte dossierHand={dossierHand} stand={stand} heute={heute} rolle={rolle} zielVon={ziel} onUebernehmen={onUebernehmen} onWocheLaden={onWocheLaden} onNeuLesen={onNeuLesen} tueren={tueren} wer={wer} anfahrtVon={anfahrtVon} bettenVon={bettenVon} />;
+  return <Karte dossierHand={dossierHand} offene={offene} stand={stand} heute={heute} rolle={rolle} zielVon={ziel} onUebernehmen={onUebernehmen} onWocheLaden={onWocheLaden} onNeuLesen={onNeuLesen} tueren={tueren} wer={wer} anfahrtVon={anfahrtVon} bettenVon={bettenVon} />;
 }

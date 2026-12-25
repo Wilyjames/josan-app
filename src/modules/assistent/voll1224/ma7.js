@@ -3,6 +3,7 @@
 //  sans sujet ni verbe devient la phrase entière que les gestes lisent déjà ; les mots de la personne restent. Pur : rien n'est lu, rien ne s'écrit.
 //  Une phrase pas reconnue rend `null` : le chemin d'hier. Phrases tirées de l'examen (WILY-EXAMEN-1224.md).
 // ============================================================
+import { euroGesagt } from "../../../lib/format.js";
 import { txt, datumZahlen, EIN_TAG, TAGWORT, tagLesen } from "../handelnBueroHilfe.js"; import { anzeigeTag, berlinTagPlus } from "../../../lib/dates.js"; import { kahl } from "./ma4.js"; import { ausNebensatz } from "../ausNebensatz1225.js"; import { uhrWorte } from "../../../lib/assistent/uhrWorte1224.js"; import { REGELN8, frageKurz } from "./ma8.js";
 
 const FRAGE = /\?\s*$|^(?:wann|wo|wer|wen|wem|wie|was|warum|wieso|welche\S*|wie\s*viel\S*|ob|ist|sind|darf|kann)\b/iu;
@@ -74,10 +75,10 @@ const REGELN = [
   (s) => { const m = /^ich\s+habe\s+((?:den|die|das|mein\S*)\s+\S+(?:\s+\S+)?)\s+nicht\s+mehr$/iu.exec(s); return m && !POST.test(m[1]) ? `Ich habe ${m[1]} verloren` : null; },
   (s) => { const m = /^(?:gib|bring|geb)\S*\s+((?:den|die|das|mein\S*)\s+\S+(?:\s+\S+)?)\s+zurück\b/iu.exec(s); return m && !POST.test(m[1]) ? `Ich gebe ${m[1]} zurück` : null; },
   (s) => { const m = /^(?:(?:das|die|der)\s+)?(material|werkzeug|\S+)\s+(?:ist|sind)\s+(?:noch\s+)?nicht\s+(?:angekommen|gekommen|geliefert\S*)$/iu.exec(s) || /^(?:es|uns|hier|mir)\s+(?:fehlt|fehlen)\s+(?:noch\s+)?(\d+\s+\p{L}{4,}|(?:der|die|das)\s+\p{L}{4,})$/iu.exec(s); return m && !POST.test(m[1]) && !/\b(?:leute|mann|helfer|kolleg\S*|stunden?|tage?|euro|sipos?|sakra|geld|bus|zug|bahn|fahrer|kunde)\b/iu.test(m[1]) ? `Melde Material als nicht erhalten: ${gross(m[1])}` : null; },
-  (s) => { const m = /^ich\s+habe\b.*\bgetankt\b\D*(\d{1,4}(?:[.,]\d{1,2})?)\s*(?:€|euro)?$/iu.exec(s); return m && !/\b(?:nicht|liter|notfall|km)\b/iu.test(s) ? `Lade meinen Tankbeleg hoch: ${m[1]} Euro` : null; },
-  (s) => { if (!/\bgetankt\b/iu.test(s) || !/\bohne\s+(?:antrag|anfrage|geld)\b/iu.test(s)) return null; const m = /(\d{1,4}(?:[.,]\d{1,2})?)\s*(?:€|euro)/iu.exec(s); return `Notfall-Tankung${m ? ` ${m[1]} Euro` : ""}: ${gross(s)}`; },
+  (s) => { const m = /^ich\s+habe\b.*\bgetankt\b\D*(\d{1,4}(?:[.,]\d{1,2})?)\s*(?:€|euro)?$/iu.exec(s); return m && !/\b(?:nicht|liter|notfall|km)\b/iu.test(s) ? `Lade meinen Tankbeleg hoch: ${euroGesagt(m[1])}` : null; },
+  (s) => { if (!/\bgetankt\b/iu.test(s) || !/\bohne\s+(?:antrag|anfrage|geld)\b/iu.test(s)) return null; const m = /(\d{1,4}(?:[.,]\d{1,2})?)\s*(?:€|euro)/iu.exec(s); return `Notfall-Tankung${m ? ` ${euroGesagt(m[1])}` : ""}: ${gross(s)}`; },
   (s) => (/^(?:ich\s+habe\s+)?(?:heute\s+|gestern\s+)?(?:getankt\s+)?\d+\s*liter\b(?:\s+getankt)?$/iu.test(s) && /getankt/iu.test(s) ? "Lade meinen Tankbeleg hoch" : null),
-  (s) => { const m = /^ich\s+brauche\s+(?:geld|kohle|bares|bargeld|asche)[\s,]+(\d{2,5})\s*(?:€|euro)?$/iu.exec(s); return m ? `Ich brauche einen Vorschuss von ${m[1]} Euro` : null; },
+  (s) => { const m = /^ich\s+brauche\s+(?:geld|kohle|bares|bargeld|asche)[\s,]+(\d{2,5})\s*(?:€|euro)?$/iu.exec(s); return m ? `Ich brauche einen Vorschuss von ${euroGesagt(m[1])}` : null; },
   (s) => (new RegExp(`^(?:${SACHE})(?:\\s+(?:größe\\s+)?(?!alle|leer|weg|hin|da)[\\p{L}\\d]{1,4})?$`, "iu").test(s) ? `Mein Anliegen: Ich brauche ${gross(s)}` : null),
   (s) => (/^(?:meine\s+)?neue\s+(?:e-?\s?)?mail\S*\b/iu.test(s) || /^ich\s+heiße\s+jetzt\b|\b(?:geheiratet|geschieden|kind\s+bekommen|nachname\S*)\b/iu.test(s) || /^ich\s+(?:will|möchte|werde)\s+kündigen\b/iu.test(s) ? `Mein Anliegen: ${gross(s)}` : null),
   (s) => (/^(?:(?:das|unser|die|der)\s+)?(?:absperrband|\S*material|werkzeug\S*|batterien|sprit|diesel|wasser)\s+(?:ist\s+|sind\s+|wurde\s+)?(?:alle|leer|geklaut|gestohlen|knapp|reicht\s+nicht)(?![\p{L}])/iu.test(s) ? `Problem auf der Baustelle: ${gross(s)}` : null),
@@ -88,7 +89,7 @@ const REGELN = [
   (s) => (/^(?:(?:der|mein\S*)\s+)?(?:tank)?(?:beleg|quittung)\s+(?:ist\s+)?(?:weg|verloren|futsch)$/iu.test(s) ? "Ich habe den Tankbeleg verloren" : null),
   (s) => (/^(?:ich|wir)\s+brauchen?\s+(?:(?:noch|bitte|dringend)\s+)*(?:sprit|diesel|benzin)$/iu.test(s) ? "Ich brauche Tankgeld" : null),
   (s) => (/^ich\s+brauche\s+(?:geld|kohle|bargeld)\s+(?:zum\s+tanken|für(?:s|\s+das)?\s+(?:tanken|benzin|diesel|sprit))/iu.test(s) ? `Ich brauche Tankgeld${(EIN_TAG.exec(s) || [""])[0] ? ` ${EIN_TAG.exec(s)[0]}` : ""}` : null),
-  (s) => { const m = /^(?:ich\s+brauche\s+)?(?:eine?n?\s+)?vorschuss\s+(?:von\s+)?(\d{2,5}(?:,\d{1,2})?)\s*(?:€|euro)?(.*)$/iu.exec(s); return m ? `Ich brauche einen Vorschuss von ${m[1]} Euro${m[2] ? ` ${m[2].trim()}` : ""}` : null; },
+  (s) => { const m = /^(?:ich\s+brauche\s+)?(?:eine?n?\s+)?vorschuss\s+(?:von\s+)?(\d{2,5}(?:,\d{1,2})?)\s*(?:€|euro)?(.*)$/iu.exec(s); return m ? `Ich brauche einen Vorschuss von ${euroGesagt(m[1])}${m[2] ? ` ${m[2].trim()}` : ""}` : null; },
   (s) => (/\b(?:neue\S*|andere\S*|geänderte\S*)\s+(?:iban|bankverbindung|konto\S*|bank)\b/iu.test(s) && !/\b(?:sag|schreib)\S*\b/iu.test(s) ? "Mein Anliegen: Ich habe eine neue Bankverbindung. Bitte meldet euch bei mir" : null),   // jamais le numéro dans une demande
   // le chantier : une chose et son état
   (s) => (new RegExp(`^(?:(?:der|die|das|hier|ein|kein)\\s+)*(?:${ORT_DING})(?![\\p{L}])`, "iu").test(s) && (PRO.test(s) || /^kein\b/iu.test(s)) && !/\b(?:wohnung|zimmer|unterkunft|haus|küche)\b/iu.test(s) || /^(?:der\s+)?(?:kunde|bauleiter|nachbar|anwohner)\S*\s+(?:ist\s+)?(?:meckert|beschwert|schimpft|sauer|will|sagt)(?!\s+(?:(?:jetzt|gleich|heute|gerne?|nur)\s+)*unterschreiben$)/iu.test(s) || /^ich\s+stehe\b.*\b(?:tor|tür|eingang|baustelle)\b.*\b(?:zu|keiner|niemand|auf)\b/iu.test(s) ? `Problem auf der Baustelle: ${gross(s)}` : null),

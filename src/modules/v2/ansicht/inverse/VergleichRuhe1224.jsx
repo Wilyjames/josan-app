@@ -15,6 +15,7 @@ import { aktuellerLeser } from "../../anschluss/sicht.js";
 import { v2InverseReelAn, betragRolle, v2InverseSichtAn } from "./reelSchalter.js";
 import { v2InverseAn, istGeschaeftsfuehrung } from "./schalter.js";
 import { v2AbwaegungRangAn } from "../rang/schalter.js";
+import { ZielOben } from "./zielOben1225.js"; import { ZielPlanHost } from "../../../zielPlan1224/ZielPlanHost.jsx"; import { dreiPlaeneAn } from "../../../zielPlan1224/dreiPlaene.js";
 import { zielEcht, strategieReal, echtOptionen, datumText } from "./reelWelt.js";
 
 export const RUHE_SCHALTER = "zwilling:ruhe_1224";
@@ -57,7 +58,7 @@ function Blick({ stand, heute, rolle, gf }) {
       <dl className="v2r-drei">
         <div data-zeile="ziel"><dt>{tt("Ziel")}</dt><dd>{d.ziel}</dd></div>
         {d.abstand ? <div data-zeile="abstand"><dt>{tt("Abstand")}</dt><dd>{d.abstand}</dd></div> : null}
-        <div data-zeile="schritt"><dt>{tt("Bester Schritt")}</dt><dd><b>{d.schritt}</b></dd></div>
+        {dreiPlaeneAn() && z.stand && z.stand.offen ? null : <div data-zeile="schritt"><dt>{tt("Bester Schritt")}</dt><dd><b>{d.schritt}</b></dd></div>}
         {d.strategie ? <div data-zeile="strategie"><dt>{d.strategie.titel}</dt><dd>{d.strategie.text}</dd></div> : null}
       </dl>
       {d.nacht ? <p className="v2e-leise">{d.nacht}</p> : null}
@@ -81,9 +82,10 @@ function Ruhe({ kinder }) {
   return (
     <>
       <section className="v2e" aria-label={tt("Ziel, Abstand, bester Schritt")}><V2Stil /><style>{RUHE_CSS}</style><Blick stand={stand} heute={heute} rolle={rolle} gf={gf} /></section>
+      <ZielPlanHost offene />
       <details className="v2r-alle" data-anker="v2.vergleich.alle" open={auf} onToggle={(e) => { setAuf(e.currentTarget.open); if (e.currentTarget.open) setWar(true); }}>
         <summary>{tt("Alle Modelle und Rechnungen")}<small>{tt("Vergleich der echten Woche, engste Nacht, Varianten, Strategie, Gewissheit und Abwägung, Szenarien A und B")}</small></summary>
-        {auf || war ? kinder : null}
+        {auf || war ? <ZielOben.Provider value={true}>{kinder}</ZielOben.Provider> : null}
       </details>
     </>
   );
