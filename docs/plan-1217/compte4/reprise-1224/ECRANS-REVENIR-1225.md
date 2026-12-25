@@ -7,6 +7,13 @@ Ses mots : « bcp decran ont ete mssquer ou casser par le css ds plusieursmodule
 **Référence : `de7348af1b2d` (en production le 17.12., avant tous les habillages).** À regarder d'abord dans chaque module : le changement de semaine et de date (WeekPicker de l'entête de page, KwSchalter, Ordnungsleiste), « Ausgabe und Rückgabe », les demandes, les listes et leurs filtres. Il ne suffit pas que le composant soit dans le code : il doit se VOIR et MARCHER à l'ouverture, sans clic de plus qu'avant.
 **À chercher en premier comme coupables** : les enveloppes ajoutées dans le JSX (`<Kurz>`, `Platz1223`, `SecFalte`, `GanzUnten`, `EinBlock`, `ImBlock`, `LageZuerst`, `ReicheTafel`), qui replient ou déplacent ce qui était ouvert, puis les `css:…_1219` à `_1223` et les feuilles `*Ruhig1224.css`, `*Ruhig1225.css`.
 
+## Précision de COORD, 09:40, après avoir monté les deux versions
+1. **Les cartes du Zwilling en bas de page (`css:neu_unten_1221`) sont un ordre du Chef** (21.12. : « doivent être en bas de page, pour que ça n'encombre pas ce qui était déjà là »). Elles restent en bas. Ce qui doit être en haut, entier et ouvert : **l'écran d'origine**.
+2. **La perte est plus vieille que le CSS** : les onglets ont été regroupés par paliers (`ui:entete_alle_1123`, `ui:zentrale_kopf_kompakt`, `ln:ordre_*` du 12.11., `ln:struktur_1203` du 03.12., les « Bereiche » du 03.11.). Un écran qui avait son onglet est devenu un sous-onglet, une puce ou un lien. **Deuxième référence : `b75e55d61fa` (02.11.2026), quand chaque écran avait son onglet.**
+3. À rendre pour chaque module : la liste des onglets du 02.11., du 17.12. et d'aujourd'hui ; chaque écran du 02.11. redevient visible comme onglet sous la bande (la bande du haut ne change pas), avec son nom et son nombre. Rien de neuf ne part.
+4. Material : « Ausgabe · Rückgabe » est devenu la puce « Material ausgeben & zurücknehmen » ; elle redevient un onglet, avec le choix de la semaine, de la Baustelle et de l'état. « Verlauf », « Bestand & Radar », « Lager-Abgleich », « QR-Verfolgung », « Lage & Analyse », « Material-Lage mit Verbrauch » : visibles sans chercher.
+5. Changer la semaine en haut doit changer le contenu de CHAQUE onglet. Le jouer : semaine d'avant, d'après, retour.
+
 ## Pourquoi les relevés d'avant n'ont rien vu
 Ils comparent avec le 22.12. Or les habillages `css:v2_…_1219` à `_1222`, `css:neu_unten_1221`, `css:v2_quellen_unten_1221`, `css:v2_lage_…_1221` étaient DÉJÀ allumés ce jour-là. La référence était donc peut-être déjà abîmée. Et les relevés comptent des textes et des boutons, pas ce que l'œil voit.
 
@@ -28,6 +35,8 @@ Ils comparent avec le 22.12. Or les habillages `css:v2_…_1219` à `_1222`, `cs
 | Z1 | Stammdaten · QM · Audit · Tagesberichte · Arbeitsunfall |
 | ZWILLING-SMART-2 | Bestätigungen (n'était chez personne) |
 | MA-TELEFON | toute l'app du Mitarbeiter et du Sakra |
+| SMART-2 | Bestätigungen |
+| JUMEAU-2 | Kommunikation : Postfach, Showroom, Aufgaben, Chat |
 | Z3 | l'outil du point 3 dans `alle-schirme.mjs`, pour qu'aucune pose ne puisse plus cacher un écran sans que l'essai soit rouge |
 
 ## Rendus
