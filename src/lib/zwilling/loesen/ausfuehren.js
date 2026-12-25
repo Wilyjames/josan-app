@@ -54,6 +54,10 @@ async function mitAufgabe(r, l, ursache, dinge, wer) {
 export async function vorab({ ursache, loesung, dinge: roh, wer = werJetzt() }) {
   try { const dinge = dingeRein(roh), q = wer.drole && dinge.length ? loesungMit(loesung, ursache, dinge, wer) : null; if (!q || !darf(q.loesung, wer)) return; const f = (await tueren())[`${q.loesung.porte}Vorab`]; if (typeof f === "function") await f({ dinge: ids(q.dinge) }, wer); } catch (e) { console.warn("[zwilling-loesen] vorab", e && e.message); }
 }
+/** Die Knöpfe stehen da : was ihre Türen « <porte>Vorab » lesen können, wird schon geholt. Schreibt nichts, wirft nie. */
+export async function vorabZeigen({ ursache, dinge: roh, wer = werJetzt() }) {
+  try { const dinge = dingeRein(roh); if (!wer.drole || !dinge.length) return; const t = await tueren(); await Promise.all(loesungenFuer(ursache, dinge, wer).filter(({ loesung: l }) => typeof t[`${l.porte}Vorab`] === "function").map(({ loesung: l, dinge: d }) => t[`${l.porte}Vorab`]({ dinge: ids(d) }, wer))); } catch (e) { console.warn("[zwilling-loesen] vorab", e && e.message); }
+}
 /** L'appui. → { ok, getan, nicht, text, namen, worte: { [ding.id]: mot }, zurueck: { porte, args } | null } ; `zurueck` reste dans l'app. */
 export async function ausfuehren({ ursache, loesung, dinge: roh, eingabe = "", wer = werJetzt() }) {
   const dinge = dingeRein(roh); if (!dinge.length) return ergebnisRein({ text: "Es ist keine Sache gewählt." }, []);
