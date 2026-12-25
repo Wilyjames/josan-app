@@ -23,6 +23,19 @@ La ville joue une LISTE D'ÉVÉNEMENTS (FAKT, S.live.i, étapes de 2,8 s) : un �
 - 30 instants tirés au hasard dans une semaine inventée : chaque personne et chaque véhicule là où un calcul à part le met.
 - Une vidéo d'une minute, 1440 et 390, à montrer au Chef avant la pose.
 
+### Point de départ, mesuré le 25.12. de 15:55 à 16:16 (LOTS-VILLE, page 382b836c4b24, base inventée, 5 minutes chaque)
+| Écran | Vue | Images par seconde | 5 % des secondes sous | Images > 50 ms | Plus longue image | Arrêts | Ville immobile |
+|---|---|---|---|---|---|---|---|
+| 1440 | Jetzt | 58,0 | 41 | 75 | 220 ms | 14 | 281 s sur 300 (94 %) |
+| 1440 | Wiedergabe | 55,2 | 31 | 107 | 304 ms | 26 | 172 s (57 %) |
+| 390, CPU ×4 | Jetzt | 55,4 | 26 | 200 | 397 ms | 17 | 282 s (94 %) |
+| 390, CPU ×4 | Wiedergabe | 54,5 | 26 | 257 | 415 ms | 26 | 102 s (34 %) |
+
+- Un arrêt = aucune figure visible n'a changé de place pendant 500 ms ou plus, sans que personne ait mis en pause. Pendant les 5 minutes : 5 fenêtres, 3 maisons, 1 moteur, 2 nouvelles données.
+- Le nombre d'images est presque bon ; le vrai défaut est l'immobilité. En « Jetzt » la ville ne bouge presque pas, sans film cela suit l'heure réelle ; en « Wiedergabe » chaque fenêtre et chaque maison ouverte l'arrête 8 à 10 s, et au bureau elle ne repart pas après de nouvelles données (25 s).
+- Les images les plus longues viennent de : nouvelles données, ouverture et fermeture d'une maison, fermeture d'une fenêtre, moteur.
+- Rejouer : `scripts/zwilling-loest-1224/film.mjs --min 5` (avec `--an zwilling:zeitfilm_1225` pour la neuve, `--streng ja` pour échouer si une cible manque). Une scène qui ne dessine pas dans `#akteure`, `#leute` ou `#kraene` donne `window.FILMBILD()` → un texte qui change quand l'image change ; sinon l'essai la croit arrêtée.
+
 ## Qui fait quoi
 - **JUMEAU-1** : l'horloge, le curseur, la scène (remplace la boucle par étapes de teile/c3-bild.js), les fenêtres par-dessus.
 - **JUMEAU-2** : les pistes (fichier à part, pur : données de l'app → pistes sans trou), pour toutes les choses, et leur preuve à 30 instants.
