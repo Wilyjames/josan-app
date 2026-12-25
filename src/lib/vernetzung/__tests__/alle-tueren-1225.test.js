@@ -41,8 +41,8 @@ beforeEach(() => {
 afterEach(() => { vi.useRealTimers(); wirkungKarteSetzen(null); });
 
 describe("die Türen, die im Register fehlten", () => {
-  it("147 Abläufe : dreizehn mit Tür, 134 mit einem Satz ; jeder einmal, jeder in seinem Bereich ; Schlüssel aus : keiner", () => {
-    const ids = [...ALLE_TUEREN_GESTEN.map((g) => g.ablauf), ...ALLE_TUEREN_WARUM.map((z) => z[0])]; expect(ALLE_TUEREN_GESTEN).toHaveLength(13); expect(ids).toHaveLength(147); expect(new Set(ids).size).toBe(147);
+  it("147 Abläufe : vierzehn mit Tür, 133 mit einem Satz ; jeder einmal, jeder in seinem Bereich ; Schlüssel aus : keiner", () => {
+    const ids = [...ALLE_TUEREN_GESTEN.map((g) => g.ablauf), ...ALLE_TUEREN_WARUM.map((z) => z[0])]; expect(ALLE_TUEREN_GESTEN).toHaveLength(14); expect(ids).toHaveLength(147); expect(new Set(ids).size).toBe(147);
     for (const a of ids) { expect(ABLAUF_DOMAENE[a], a).toBeTruthy(); expect(gestenAlle().filter((g) => g.ablauf === a), a).toHaveLength(1); } for (const z of ALLE_TUEREN_WARUM) expect(z[3].length, z[0]).toBeGreaterThan(15);
     const an = gestenAlle().length; _bancGestenLeeren(); _bancLaufLeeren(); wirkungKarteSetzen((k) => k !== ALLE_TUEREN_SCHALTER); for (const d of Object.values(DOMAENE)) d.registrieren(); expect(an - gestenAlle().length).toBe(147); expect(gestenAlle().some((g) => ids.includes(g.ablauf))).toBe(false);
   });
@@ -78,6 +78,12 @@ describe("die Türen, die im Register fehlten", () => {
       await expect(g.ausfuehren(e, ctx)).rejects.toThrow(/nichts geschrieben/u); _dokuVergessen(); _alleTuerenVergessen(); expect(await fund(id)).toEqual([]); expect(ruf.filter((x) => x === "projekt_doku_speichern")).toHaveLength(1);
       blatt.length = 0; _dokuVergessen(); M.gefallen = "state:ln"; await expect(g.ausfuehren(e, ctx)).rejects.toThrow(/nicht gelesen/u); expect(blatt).toHaveLength(0);
     } finally { _bancDokuClientSetzen(null); _readFromFuerBank(null); }
+  });
+  it("eine abgelehnte Schicht : die nächste Person kommt nach Ja, durch die Tür des Zwillings ; ohne Namen ; Absage zurückgenommen : nichts", async () => {
+    const id = "ne.ketten.ersatzAbgelehnt.ersatzAbgelehntWeiter", ruf = []; let frei = true; M.T.ersatzEinsetzen = async (a) => { ruf.push(a); return frei ? { getan: ["x"], namen: ["Ida Erfunden"], zurueck: { porte: "ersatzZurueck", args: {} } } : { getan: [], nicht: [["x", "Ida Erfunden ist krank"]] }; };
+    const sag = (st) => { M.kv["state:conf2"] = { [`KW 2_${NAME.toLowerCase()}`]: { ts: "2027-01-13T11:00:00.000Z", schichten: { "b0:t4:p0": { st, ts: "2027-01-13T11:00:00.000Z" } } } }; }; sag("abgelehnt");
+    const { f, g, e, r } = await tun(id); expect(f).toHaveLength(1); expect(e.schicht).toBe("KW 2|0|4"); expect(gesteDeckel(g)).toBe(3); expect(r).toEqual({ anzahl: 1 }); expect(ruf).toEqual([{ ursache: "absage", dinge: [{ id: "KW 2|0|4" }] }]); expect(JSON.stringify([f, e, r])).not.toMatch(/Anna|Ida/u);
+    frei = false; await expect(g.ausfuehren(e, ctx)).rejects.toThrow(/niemand frei/u); sag("bestaetigt"); await expect(g.ausfuehren(e, ctx)).rejects.toThrow(/inzwischen besetzt/u); expect(ruf).toHaveLength(2); _alleTuerenVergessen(); expect(await fund(id)).toEqual([]);
   });
   it("eine Baustelle ohne Projekt wird ein Projekt, höchstens nach Ja, und geht zurück", async () => {
     const id = "pj.projekte.ablauf.projektAufsetzen.projektAnlegen", { f, g, e, r } = await tun(id), l = () => M.kv["state:projekte"]; expect(f.map((x) => x.ctx.ding)).toEqual(["ohne-projekt:Bahnhof Muster"]); expect(gesteDeckel(g)).toBe(3); expect(l()).toHaveLength(1); expect(l()[0]).toMatchObject({ kunde: "Kunde Muster" }); await g.rueckgaengig(e, ctx, r); expect(l()).toHaveLength(0);

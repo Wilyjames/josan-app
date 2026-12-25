@@ -120,6 +120,13 @@ const unpassend = async () => { const { anpassenFuer } = await fahrten(), P = aw
 const fahrtStand = (t) => abdruck([t.id, t.vorher, t.nachher].join("|"));   // ändert sich der Plan noch einmal, ist es ein anderer Fund
 const fahrtTun = async (name, args, ctx) => { const { fgTueren } = await fahrten(), i = ich() || {}; return fgTueren()[name]({ ...args, profil: i.drole, schreibRechte: schreibRechteAktuell(), von: wer(ctx) }); };
 
+// ---------- eine abgelehnte Schicht ----------
+/** Kommende Schichten, die eine eingeteilte Person abgelehnt hat (Bestätigung oder « Kann nicht » im Chat), dieselbe Lesung wie der Knopf « Ersatz holen » ; eine je Schicht, ohne Namen. */
+async function abgelehnt() {
+  const [{ kommendeSchichten, absagenLesen }, P] = await Promise.all([import("../../../modules/zwillingFolgen/ersatzLoesen.js"), plan()]), msgs = await stand("state:msgs", []), nein = await absagenLesen(kommendeSchichten(P.weeks), P.weeks, { msgs });
+  return Object.entries(nein).map(([schicht, l]) => ({ schicht, wer: abdruck(L(l).map((p) => txt(p.maId) || klein(p.name)).sort().join("|")) }));
+}
+
 // ---------- die Türen ----------
 export const ALLE_TUEREN_GESTEN = Object.freeze([
   { id: "rs.fuhrpark.fahrzeugVorschlagUebernehmen", ablauf: "D5.fuhrpark.fahrzeugVorschlagUebernehmen", schritt: "fuhrpark.zuordnenPeriode", text: "Freies Fahrzeug für die geplanten Tage zuteilen", darf: () => recht("fuhrpark"), braucht: ["ding"], ...perTuer("rsBedarfGeben"),
@@ -162,6 +169,12 @@ export const ALLE_TUEREN_GESTEN = Object.freeze([
       const [{ projekteRepository }, P, hinweise, ln, nachtraege] = await Promise.all([import("../../../modules/projekte/repository.js"), plan(), stand("state:hinweise", {}), stand("state:ln", {}), stand(NACHTRAEGE, [])]), projekt = L(await projekteRepository.liste()).find((p) => txt(p.id) === e.id);
       const anzahl = await M.dokuAnlegen({ projekt, kw: e.kw, weeks: P.weeks, quellen: { hinweise, ln, nachtraege, bautagebuch: async (von, bis) => (await import("../../../modules/bautagebuch/repository.js")).eintraegeFuerDoku({ von, bis }) } }); if (!anzahl) throw sagbar(WEG); return { anzahl }; },
     finden: async () => { if (!recht("projekte")) return []; const M = await import("./projektDoku1225.js"); if (!(await M.dokuDarf((ich() || {}).drole))) return []; const heute = berlinTag(new Date()); return (await jeStunde(`doku:${heute}`, async () => { const [{ projekteRepository }, P] = await Promise.all([import("../../../modules/projekte/repository.js"), plan()]); return M.dokuFehlt({ projekte: await projekteRepository.liste(), weeks: P.weeks, heute }); })).map((x) => ({ schluessel: `pj.doku:${x.id}:${x.kw}`, ctx: x })); } },
+  { id: "ne.ketten.ersatzAbgelehnt.ersatzAbgelehntWeiter", ablauf: "D5.ketten.ersatzAbgelehnt", schritt: "ketten.ersatzAbgelehntWeiter", text: "Schicht abgelehnt: die nächste freie Person einsetzen", darf: () => recht("plan"), braucht: ["schicht", "wer"], deckel: 3, deckelGrund: "Die nächste Person bekommt sofort den Plan: nur nach Ja",
+    entwurf: (c) => ({ schicht: txt(c.schicht), wer: txt(c.wer) }), bereit: async (e) => (await import("../../../modules/zwillingNacht/ersatzTun.js")).ersatzBereit({ weekTag: txt(e && e.schicht).split("|")[0] }),
+    ausfuehren: async (e, ctx) => {
+      if (!(await abgelehnt()).some((x) => x.schicht === e.schicht && x.wer === e.wer)) throw sagbar("Diese Schicht ist inzwischen besetzt, oder die Absage ist zurückgenommen. Es wurde nichts geschrieben."); const { T, wer: w } = await loesen(), r = await T.ersatzEinsetzen({ ursache: "absage", dinge: [{ id: e.schicht }] }, { ...w, name: wer(ctx) });
+      if (!L(r && r.getan).length) throw sagbar("Dafür ist gerade niemand frei, oder der Plan ist nicht gelesen. Es wurde nichts geschrieben."); return { anzahl: L(r.namen).length }; },
+    finden: async () => (recht("plan") ? (await jeStunde("abgelehnt", abgelehnt)).map((x) => ({ schluessel: `pl.absage:${x.schicht}:${x.wer}`, ctx: x })) : []) },
   ...Object.entries(KETTE).map(ketteGeste),
 ].map(({ finden, braucht, ...g }) => Object.freeze({ ...g, finden, braucht, deckelFuer: (c = {}) => (!c.ereignis && braucht.every((k) => txt(c[k])) ? 4 : 1) })));   // das Ende eines anderen Ablaufs bringt diese Angaben nicht mit : dann nur ein Hinweis
 
