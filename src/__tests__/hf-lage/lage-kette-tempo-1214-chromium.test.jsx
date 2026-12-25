@@ -7,7 +7,7 @@
 //  Le banc, dans Chromium : les VRAIS composants rendus côté serveur (LeitstandPremiumAnsicht, KetteResteKarte avec la
 //  lecture de la StundenKette donnée, TotzeitKlar), leurs propres feuilles, la feuille de la maison ; clé AN,
 //  390 / 1440 / 1920, clair et sombre :
-//   ① aucun libellé de fonction ni de projet tronqué (ni « … », ni débord), la valeur collée au bord droit de sa ligne ;
+//   ① aucun libellé de fonction ni de projet tronqué (ni « … », ni débord), la valeur collée au bord droit de sa ligne (au téléphone : sous son nom, même bord gauche) ;
 //   ② titre de section (« Soll je Projekt und Funktion », « LN-Schritte ») plus grand que le nom du projet ;
 //   ③ aucun bloc de la carte étiré au-delà de son contenu ;
 //   ④ une seule unité par ligne d'attente (« 74 Tage », jamais « 1784,7 Std. » à côté de « Tage ») ;
@@ -112,7 +112,8 @@ const MESSEN = () => {
     const li = s.parentElement, b = li.querySelector(":scope>b");
     const st = getComputedStyle(s);
     return { text: s.textContent, ellipse: st.textOverflow === "ellipsis" && st.whiteSpace === "nowrap", ueber: s.scrollWidth - s.clientWidth,
-      bRechts: b ? li.getBoundingClientRect().right - b.getBoundingClientRect().right : null };
+      bRechts: b ? li.getBoundingClientRect().right - b.getBoundingClientRect().right : null,
+      bLinks: b ? b.getBoundingClientRect().left - s.getBoundingClientRect().left : null, bUnter: b ? b.getBoundingClientRect().top - s.getBoundingClientRect().bottom : null };
   });
   const bloecke = [...K.querySelectorAll(".zkr4-block")].map((b) => {
     const st = getComputedStyle(b), last = b.lastElementChild;
@@ -176,7 +177,11 @@ describe("Leitstand › Lage · Kette der Stunde et Tempo des Regelkreises (hotf
       for (const l of m.labels) {
         expect(l.ellipse, `${wo} : ① « ${l.text} » jamais en « … »`).toBe(false);
         expect(l.ueber, `${wo} : ① « ${l.text} » ne déborde pas`).toBeLessThanOrEqual(1);
-        if (l.bRechts != null) expect(Math.abs(l.bRechts), `${wo} : ① la valeur de « ${l.text} » au bord droit`).toBeLessThan(1);
+        // Téléphone : depuis le 24.12 (langeTexte1223.js ⑰) la valeur est SOUS son nom, au même bord gauche ; ailleurs elle reste au bord droit.
+        if (l.bRechts != null && breite < 640) {
+          expect(Math.abs(l.bLinks), `${wo} : ① la valeur de « ${l.text} » sous son nom, même bord gauche`).toBeLessThan(1);
+          expect(l.bUnter, `${wo} : ① la valeur de « ${l.text} » sous son nom`).toBeGreaterThanOrEqual(0);
+        } else if (l.bRechts != null) expect(Math.abs(l.bRechts), `${wo} : ① la valeur de « ${l.text} » au bord droit`).toBeLessThan(1);
       }
       expect(m.fsSektion, `${wo} : ② section > projet`).toBeGreaterThan(m.fsProjekt);
       expect(m.fsLn, `${wo} : ② LN-Schritte au même rang que le Soll`).toBe(m.fsSektion);

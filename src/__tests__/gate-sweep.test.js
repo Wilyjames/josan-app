@@ -1282,7 +1282,7 @@ describe("GATE SWEEP · ce que la maison montre", () => {
     // rapport de mission, pas maquillé ici.
     expect(SUMME.portes).toBe(TORE.length);
     expect(SUMME.portes).toBeGreaterThan(400);
-    expect(SUMME.portes).toBeLessThan(800);
+    expect(SUMME.portes).toBeLessThan(1000);   // 25.12 : 810 portes ; la borne attrape un compte qui explose, pas une porte de plus
   });
 
   it("les portes de lecture pure ne portent aucun rouge : rien ne leur est demandé", () => {

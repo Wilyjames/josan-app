@@ -10090,7 +10090,7 @@
      "filter": {
       "key": "eq.state:fahrgemeinschaften"
      },
-     "quelle": "src/modules/fahrgemeinschaft/repository.js:1454"
+     "quelle": "src/modules/fahrgemeinschaft/repository.js:1457"
     }
    },
    "erwartet": {
@@ -10196,7 +10196,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fahrgemeinschaften",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1454"
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1457"
      },
      {
       "was": "état final",
@@ -10233,7 +10233,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fahrgemeinschaften",
-      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1454"
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1457"
      },
      "endzustand": "la Fahrgemeinschaft B02 est en Problem une seule fois : le second onglet, rejoué sur l'état frais, trouve la pièce déjà en Problem et n'écrit rien"
     }
@@ -10524,7 +10524,7 @@
      "filter": {
       "key": "eq.state:fahrgemeinschaften"
      },
-     "quelle": "src/modules/fahrgemeinschaft/repository.js:828"
+     "quelle": "src/modules/fahrgemeinschaft/repository.js:831"
     }
    },
    "erwartet": {
@@ -10644,7 +10644,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fahrgemeinschaften",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:828"
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:831"
      },
      {
       "was": "état final",
@@ -10681,7 +10681,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fahrgemeinschaften",
-      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:828"
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:831"
      },
      "endzustand": "les deux Fahrgemeinschaften Bestätigt (B01 et B03) sont dans state:fahrgemeinschaften : la seconde écriture, rejouée sur la liste fraîche, ajoute sa pièce, personne n'est dans deux équipages"
     }
@@ -10991,7 +10991,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fahrgemeinschaft_probleme",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1594"
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1597"
      },
      {
       "was": "état final",
@@ -11028,7 +11028,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fahrgemeinschaft_probleme",
-      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1594"
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1597"
      },
      "endzustand": "les deux cas sont offen dans state:fahrgemeinschaft_probleme : la seconde écriture relit la liste fraîche avant d'ajouter son cas, rien n'est perdu"
     }
@@ -11417,7 +11417,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fahrgemeinschaft_vorschlaege",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:725"
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:727"
      },
      {
       "was": "état final",
@@ -11454,7 +11454,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fahrgemeinschaft_vorschlaege",
-      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:725"
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:727"
      },
      "endzustand": "les Vorschläge de B01 et de B02 sont dans la file : la seconde écriture relit la liste fraîche, garde ceux des autres chantiers (fremd) et ajoute les siens, rien n'est perdu"
     }
@@ -12885,7 +12885,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/koordination/repository.js:1604"
+      "clefQuelle": "src/modules/koordination/repository.js:1607"
      },
      {
       "was": "état final",
@@ -12922,7 +12922,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:1604"
+      "clefQuelle": "src/modules/koordination/repository.js:1607"
      },
      "endzustand": "leseHistorie porte les deux lecteurs (Teamleitung puis Geschäftsführung) ; gelesenAm/gelesenVon du premier conservés ; statut gelesen ; une seule cloche bericht_gelesen (la seconde, rejouée sur l'état frais, n'est plus un premier regard) ; deux lignes de Verlauf"
     }
@@ -13135,7 +13135,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Keine Berechtigung",
-    "quelle": "src/modules/koordination/repository.js:1580"
+    "quelle": "src/modules/koordination/repository.js:1586"
    },
    "lesen": [
     {
@@ -13157,7 +13157,7 @@
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung",
-     "quelle": "src/modules/koordination/repository.js:1580",
+     "quelle": "src/modules/koordination/repository.js:1586",
      "sieht": false,
      "garde": "eigen"
     }
@@ -13596,7 +13596,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/koordination/repository.js:1388"
+      "clefQuelle": "src/modules/koordination/repository.js:1391"
      },
      {
       "was": "état final",
@@ -13633,7 +13633,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:1388"
+      "clefQuelle": "src/modules/koordination/repository.js:1391"
      },
      "endzustand": "les deux rapports (Einsatzleitung et Lohn) sont dans state:koordination ; la seconde écriture, rejouée sur l'état frais, s'ajoute après la première ; deux lignes bericht_erstellt, six cloches bericht_gemeldet, rien de perdu"
     }
@@ -14977,7 +14977,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/koordination/repository.js:1017"
+      "clefQuelle": "src/modules/koordination/repository.js:1020"
      },
      {
       "was": "état final",
@@ -15014,7 +15014,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:1017"
+      "clefQuelle": "src/modules/koordination/repository.js:1020"
      },
      "endzustand": "les deux Ziele sont dans state:koordination (la seconde écriture, rejouée sur l'état frais, s'ajoute) ; deux lignes ziel_angelegt, une cloche ziel_zugewiesen chez le LN-Management et une chez l'Einsatzleitung, rien de perdu"
     }
@@ -27369,7 +27369,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:material",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/material/repository.js:2621"
+      "clefQuelle": "src/modules/material/repository.js:2638"
      },
      {
       "was": "état final",
@@ -27406,7 +27406,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:material",
-      "clefQuelle": "src/modules/material/repository.js:2621"
+      "clefQuelle": "src/modules/material/repository.js:2638"
      },
      "endzustand": "le Verlust et le Schaden sont tous deux au registre ; la seconde écriture, rejouée sur l'état frais, relit l'inventaire et les mouvements du premier appel et y ajoute le sien"
     }
@@ -32507,7 +32507,7 @@
     "anker": [
      "statistiker-entscheidung-vorschlagen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:747 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.vorschlagen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidung vorschlagen »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:748 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.vorschlagen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidung vorschlagen »"
    },
    "funktion": [
     "BE|statistiker|statistiker-entscheidung-vorschlagen"
@@ -32594,7 +32594,7 @@
     "anker": [
      "statistiker-entscheidung-vorschlagen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:747 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.vorschlagen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidung vorschlagen »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:748 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.vorschlagen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidung vorschlagen »"
    },
    "funktion": [
     "BE|statistiker|statistiker-entscheidung-vorschlagen"
@@ -32705,7 +32705,7 @@
     "anker": [
      "statistiker-entscheidung-vorschlagen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:747 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.vorschlagen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidung vorschlagen »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:748 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.vorschlagen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidung vorschlagen »"
    },
    "funktion": [
     "BE|statistiker|statistiker-entscheidung-vorschlagen"
@@ -42591,7 +42591,7 @@
     "anker": [
      "statistiker-entscheidung-korrigieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:807 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.korrigieren : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Vorschlag korrigieren »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:808 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.korrigieren : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Vorschlag korrigieren »"
    },
    "funktion": [
     "BE|statistiker|statistiker-entscheidung-korrigieren"
@@ -42687,7 +42687,7 @@
     "anker": [
      "statistiker-entscheidung-vorschlagen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:747 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.vorschlagen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidung vorschlagen »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:748 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.vorschlagen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidung vorschlagen »"
    },
    "funktion": [
     "BE|statistiker|statistiker-entscheidung-vorschlagen"
@@ -47950,7 +47950,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fahrgemeinschaft_vorschlaege",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:751"
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:754"
      },
      {
       "was": "état final",
@@ -47974,7 +47974,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fahrgemeinschaft_vorschlaege",
-      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:751"
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:754"
      },
      "endzustand": "les deux Vorschläge (B02 et B03) sont retirés de la file : la seconde écriture relit la liste fraîche avant de filtrer son id, rien n'est perdu"
     }
@@ -58122,7 +58122,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:material",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/material/repository.js:2276"
+      "clefQuelle": "src/modules/material/repository.js:2293"
      },
      {
       "was": "état final",
@@ -58159,7 +58159,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:material",
-      "clefQuelle": "src/modules/material/repository.js:2276"
+      "clefQuelle": "src/modules/material/repository.js:2293"
      },
      "endzustand": "la Menge finale est 5, mengeVorher garde la première valeur (3), deux lignes bewegung_menge_korrigiert (3 vers 4, 4 vers 5) ; la seconde écriture, rejouée sur l'état frais, relit la Menge du premier onglet"
     }
@@ -59468,7 +59468,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:material",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/material/repository.js:2722"
+      "clefQuelle": "src/modules/material/repository.js:2739"
      },
      {
       "was": "état final",
@@ -59505,7 +59505,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:material",
-      "clefQuelle": "src/modules/material/repository.js:2722"
+      "clefQuelle": "src/modules/material/repository.js:2739"
      },
      "endzustand": "la perte est stornée une seule fois, avec le grund du premier onglet ; la seconde écriture, rejouée sur l'état frais, voit la marque storniert et la rend sans rien écrire"
     }
@@ -62107,7 +62107,7 @@
     "anker": [
      "statistiker-entscheidung-korrigieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:807 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.korrigieren : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Vorschlag korrigieren »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:808 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.korrigieren : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Vorschlag korrigieren »"
    },
    "funktion": [
     "BE|statistiker|statistiker-entscheidung-korrigieren"
@@ -62276,7 +62276,7 @@
     "anker": [
      "statistiker-entscheidung-korrigieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:807 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.korrigieren : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Vorschlag korrigieren »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:808 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.korrigieren : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Vorschlag korrigieren »"
    },
    "funktion": [
     "BE|statistiker|statistiker-entscheidung-korrigieren"
@@ -62365,7 +62365,7 @@
     "anker": [
      "statistiker-entscheidung-korrigieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:807 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.korrigieren : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Vorschlag korrigieren »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:808 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.korrigieren : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Vorschlag korrigieren »"
    },
    "funktion": [
     "BE|statistiker|statistiker-entscheidung-korrigieren"
@@ -62470,7 +62470,7 @@
     "anker": [
      "statistiker-entscheidung-korrigieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:807 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.korrigieren : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Vorschlag korrigieren »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:808 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.korrigieren : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Vorschlag korrigieren »"
    },
    "funktion": [
     "BE|statistiker|statistiker-entscheidung-korrigieren"

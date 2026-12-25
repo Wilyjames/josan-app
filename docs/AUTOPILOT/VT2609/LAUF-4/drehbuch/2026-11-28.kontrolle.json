@@ -7205,7 +7205,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fahrgemeinschaften",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1238"
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1241"
      },
      {
       "was": "état final",
@@ -7242,7 +7242,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fahrgemeinschaften",
-      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1238"
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1241"
      },
      "endzustand": "durchgefuehrt est faux : le dernier écrivain gagne, la porte ne compare pas à l'état lu ; deux lignes au Verlauf (durchgefuehrt puis durchfuehrung_zurueckgenommen), la Fahrgemeinschaft reste unique"
     }
@@ -7591,7 +7591,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fahrgemeinschaft_probleme",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1619"
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1622"
      },
      {
       "was": "état final",
@@ -7628,7 +7628,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fahrgemeinschaft_probleme",
-      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1619"
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1622"
      },
      "endzustand": "les deux cas sont geklaert : la seconde écriture relit la liste fraîche avant de changer son cas, rien n'est perdu"
     }
@@ -10087,7 +10087,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/koordination/repository.js:1446"
+      "clefQuelle": "src/modules/koordination/repository.js:1449"
      },
      {
       "was": "état final",
@@ -10124,7 +10124,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:1446"
+      "clefQuelle": "src/modules/koordination/repository.js:1449"
      },
      "endzustand": "le rapport est archivé une seule fois, avec la main et la date de la première écriture (chefin) ; la seconde, rejouée sur l'état frais, voit le rapport déjà archivé et le rend sans écrire : une ligne de Verlauf"
     }
@@ -10513,7 +10513,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/koordination/repository.js:1786"
+      "clefQuelle": "src/modules/koordination/repository.js:1789"
      },
      {
       "was": "état final",
@@ -10552,7 +10552,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:1786"
+      "clefQuelle": "src/modules/koordination/repository.js:1789"
      },
      "endzustand": "le fait est clos une seule fois, avec la main et le motif du premier (Inhaber) ; la seconde écriture, rejouée sur l'état frais, voit l'id déjà au registre et est refusée"
     }
@@ -10934,7 +10934,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/koordination/repository.js:1852"
+      "clefQuelle": "src/modules/koordination/repository.js:1855"
      },
      {
       "was": "état final",
@@ -10971,7 +10971,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:1852"
+      "clefQuelle": "src/modules/koordination/repository.js:1855"
      },
      "endzustand": "les deux reports (bis 01.12 et bis 02.12) sont au registre sous deux lfd distincts : la seconde écriture, rejouée sur l'état frais, s'ajoute après la première ; deux lignes de Verlauf, deux cloches ; rien de perdu"
     }
@@ -40101,7 +40101,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fahrgemeinschaft_probleme",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1647"
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1650"
      },
      {
       "was": "état final",
@@ -40138,7 +40138,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fahrgemeinschaft_probleme",
-      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1647"
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1650"
      },
      "endzustand": "le cas est offen une seule fois, avec le grund du premier onglet ; la seconde écriture, rejouée sur l'état frais, trouve le cas déjà offen et le rend sans rien écrire"
     }
@@ -41870,7 +41870,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/koordination/repository.js:1732"
+      "clefQuelle": "src/modules/koordination/repository.js:1735"
      },
      {
       "was": "état final",
@@ -41906,7 +41906,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:1732"
+      "clefQuelle": "src/modules/koordination/repository.js:1735"
      },
      "endzustand": "le rapport est supprimé une seule fois (motif du premier clic, titre et Abteilung au Verlauf) ; la seconde écriture, rejouée sur l'état frais, ne trouve plus le rapport et ne laisse que la ligne {unbekannt: true}"
     }
@@ -42288,7 +42288,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/koordination/repository.js:1474"
+      "clefQuelle": "src/modules/koordination/repository.js:1477"
      },
      {
       "was": "état final",
@@ -42325,7 +42325,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:1474"
+      "clefQuelle": "src/modules/koordination/repository.js:1477"
      },
      "endzustand": "le rapport est dans les listes courantes ; la seconde écriture, rejouée sur l'état frais (déjà restauré), repasse et remplace wiederhergestelltAm et wiederhergestelltGrund par les siens ; deux lignes de Verlauf, rien de perdu"
     }
@@ -42694,7 +42694,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/koordination/repository.js:1904"
+      "clefQuelle": "src/modules/koordination/repository.js:1907"
      },
      {
       "was": "état final",
@@ -42731,7 +42731,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:1904"
+      "clefQuelle": "src/modules/koordination/repository.js:1907"
      },
      "endzustand": "les deux refus sont au registre sous deux lfd distincts (la seconde écriture, rejouée sur l'état frais, s'ajoute après la première) ; le fait reste ouvert dans la file ; deux lignes de Verlauf avec bleibtOffen, deux cloches"
     }
@@ -43108,7 +43108,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/koordination/repository.js:1935"
+      "clefQuelle": "src/modules/koordination/repository.js:1938"
      },
      {
       "was": "état final",
@@ -43145,7 +43145,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:1935"
+      "clefQuelle": "src/modules/koordination/repository.js:1938"
      },
      "endzustand": "le report est retiré une seule fois, avec le motif et la main du premier (Inhaber) ; la seconde écriture, rejouée sur l'état frais, retrouve la ligne déjà zurueckgezogen et la rend sans écrire : une ligne de Verlauf, une cloche"
     }
@@ -43533,7 +43533,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/koordination/repository.js:1961"
+      "clefQuelle": "src/modules/koordination/repository.js:1964"
      },
      {
       "was": "état final",
@@ -43572,7 +43572,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:1961"
+      "clefQuelle": "src/modules/koordination/repository.js:1964"
      },
      "endzustand": "le fait est rouvert une seule fois (motif et main du premier au Verlauf, avec le motif de la clôture d'hier) ; la seconde écriture, rejouée sur l'état frais, ne trouve plus la décision et est refusée"
     }

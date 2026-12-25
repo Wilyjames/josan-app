@@ -18,7 +18,7 @@ import { PFADE, cssKritischAn } from "./css-kritisch-1221.mjs"; import { cssEntf
 export const VIRTUELL = "\0josan-css-datei-1223", TEXT = "\0josan-css-text-1223", NAME = "app-stil";
 const HOOK_NEU = PFADE.racine + "/src/hooks/useAppStilDatei1223.js", LADEN = PFADE.racine + "/src/lib/appStilLaden1223.js";
 /** Les fichiers qui chargent l'app à la demande. */
-export const LADER = Object.freeze(["/src/AuthGate.jsx", "/src/main.jsx", "/src/ma/MaSchlank.jsx"]);
+export const LADER = Object.freeze(["/src/AuthGate.jsx", "/src/main.jsx", "/src/ma/MaSchlank.jsx", "/src/modules/assistent/alltag1224.js"]);
 const norm = (id) => String(id).split("?")[0].split("\\").join("/");
 /** Seul « an » allume ; la feuille en deux temps (css_kritisch_1221) et celle-ci s'excluent : la première garde la main. */
 export const cssDateiAn = (env = process.env) => !!env && env.VITE_PERF_CSS_DATEI_1223 === "an" && !cssKritischAn(env);
@@ -31,7 +31,7 @@ export function virtuellCode(namen) {
 }
 /** Rein : chaque chargement de l'app attend aussi la feuille. */
 export function laderUmschreiben(code, von) {
-  const re = /import\(\s*"\.{1,2}\/legacy\/App\.jsx"\s*\)/g, n = (code.match(re) || []).length;
+  const re = /import\(\s*"(?:\.{1,2}\/)+legacy\/App\.jsx"\s*\)/g, n = (code.match(re) || []).length;
   if (!n) throw new Error("css-datei-1223 : le chargement d'App.jsx est introuvable dans " + von);
   const r = path.posix.relative(path.posix.dirname(PFADE.racine + von), LADEN);
   return `import { mitAppStil as __mitAppStil } from ${JSON.stringify(r.startsWith(".") ? r : "./" + r)}; ` + code.replace(re, (t) => `__mitAppStil(${t})`);

@@ -1813,7 +1813,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:planungsfaelle",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/bestaetigung/repository.js:963"
+      "clefQuelle": "src/modules/bestaetigung/repository.js:971"
      },
      {
       "was": "état final",
@@ -1850,7 +1850,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:planungsfaelle",
-      "clefQuelle": "src/modules/bestaetigung/repository.js:963"
+      "clefQuelle": "src/modules/bestaetigung/repository.js:971"
      },
      "endzustand": "le cas est entschieden une seule fois (auteur et heure du premier) ; la seconde écriture, rejouée sur l'état frais, trouve le cas déjà tranché et le rend"
     }
@@ -7198,7 +7198,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fahrgemeinschaft_regeln",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1539"
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1542"
      },
      {
       "was": "état final",
@@ -7235,7 +7235,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fahrgemeinschaft_regeln",
-      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1539"
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1542"
      },
      "endzustand": "le formulaire renvoie tous ses champs : la seconde écriture, rejouée sur l'état frais, pose ses valeurs lues avant (zeitToleranzMin 60, umwegMaxKm 15, kraftstoffPreis 1,8) par-dessus celles du premier onglet ; seul umwegMaxMin 25 est neuf, le dernier onglet l'emporte sur tous les champs"
     }
@@ -8605,7 +8605,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/koordination/repository.js:1667"
+      "clefQuelle": "src/modules/koordination/repository.js:1670"
      },
      {
       "was": "état final",
@@ -8642,7 +8642,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:1667"
+      "clefQuelle": "src/modules/koordination/repository.js:1670"
      },
      "endzustand": "les deux pièces sont sur le rapport, datées et signées chacune par sa main (le second ajout, rejoué sur l'état frais, s'ajoute après le premier) ; deux lignes de Verlauf, huit cloches, rien de perdu"
     }
@@ -8944,7 +8944,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/koordination/repository.js:1546"
+      "clefQuelle": "src/modules/koordination/repository.js:1549"
      },
      {
       "was": "état final",
@@ -8981,7 +8981,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:1546"
+      "clefQuelle": "src/modules/koordination/repository.js:1549"
      },
      "endzustand": "bearbeitungsHistorie porte neu→in_bearbeitung puis in_bearbeitung→erledigt (la seconde est rejouée sur l'état frais, son « von » est in_bearbeitung) ; statut final erledigt ; leseHistorie porte les deux lecteurs ; gelesenAm/gelesenVon du premier conservés ; une seule cloche bericht_gelesen"
     }
@@ -26303,7 +26303,7 @@
      "filter": {
       "key": "eq.state:fahrgemeinschaften"
      },
-     "quelle": "src/modules/fahrgemeinschaft/repository.js:1405"
+     "quelle": "src/modules/fahrgemeinschaft/repository.js:1408"
     }
    },
    "erwartet": {
@@ -27460,7 +27460,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:warueck",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/bestaetigung/repository.js:934"
+      "clefQuelle": "src/modules/bestaetigung/repository.js:942"
      },
      {
       "was": "état final",
@@ -27497,7 +27497,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:warueck",
-      "clefQuelle": "src/modules/bestaetigung/repository.js:934"
+      "clefQuelle": "src/modules/bestaetigung/repository.js:942"
      },
      "endzustand": "le retour est verworfen une seule fois, avec le motif du premier ; la seconde écriture, rejouée sur l'état frais, ne trouve plus de retour offen et rend null"
     }
@@ -29079,7 +29079,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fahrgemeinschaften",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1405"
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1408"
      },
      {
       "was": "état final",
@@ -29103,7 +29103,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fahrgemeinschaften",
-      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1405"
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1408"
      },
      "endzustand": "B06 et B02 sont en Problem : la seconde écriture relit la liste fraîche avant de changer ses statuts, rien n'est perdu"
     }
@@ -29146,7 +29146,7 @@
      "filter": {
       "key": "eq.state:fahrgemeinschaften"
      },
-     "quelle": "src/modules/fahrgemeinschaft/repository.js:1405"
+     "quelle": "src/modules/fahrgemeinschaft/repository.js:1408"
     }
    },
    "erwartet": {
@@ -31760,7 +31760,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/koordination/repository.js:1703"
+      "clefQuelle": "src/modules/koordination/repository.js:1706"
      },
      {
       "was": "état final",
@@ -31797,7 +31797,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:1703"
+      "clefQuelle": "src/modules/koordination/repository.js:1706"
      },
      "endzustand": "la pièce est archivée une seule fois, avec la date de la première écriture ; la seconde, rejouée sur l'état frais, retrouve la pièce déjà archivée et rend le rapport sans écrire : une ligne de Verlauf ; le binaire reste au Datencenter"
     }

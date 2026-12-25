@@ -58,7 +58,7 @@ function vorherText(node) {
 }
 
 // 25.12 (Chef : des mots clairs) : seulement un bouton, un onglet, un titre ou une étiquette du CONTENU ; jamais une liste de choix, une case, une ligne de données.
-const WORT_ORT = "button,[role=tab],[role=button],summary,h1,h2,h3,h4,h5,.sec-t,.lbl,label", WORT_NIE = ".jw,.zentrale,.mainbar,.side,.side-nav,.nav-faden,.mobbar,[role=listbox],[role=menu],.wochenblatt,[data-hf-roh]";
+const WORT_ORT = "button,[role=tab],[role=button],summary,h1,h2,h3,h4,h5,.sec-t,.lbl,label", WORT_NIE = ".aufg-filter,.taa-filter,.jw,.zentrale,.mainbar,.side,.side-nav,.nav-faden,.mobbar,[role=listbox],[role=menu],.wochenblatt,[data-hf-roh]";
 function wortKlar(node, text) {
   const el = node.parentElement, ort = el && el.closest(WORT_ORT);
   if (!ort || !el.closest(".shell .content") || el.closest(NIE) || el.closest(WORT_NIE)) return text;
