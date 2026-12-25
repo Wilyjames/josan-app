@@ -61,9 +61,13 @@ export function ohneVerb(satz) {
 /** Trägt der Satz ein Wort des Vorschlags (gleicher Stamm) oder dasselbe Stichwort ? Sonst wäre es eine Antwort auf etwas anderes : « Wer verdient am meisten? » ist nie die Marge. */
 const FUELL = new Set("wer was wie wo wann welche welcher welches sind ist hat haben eine einen einer einem bestimmten nicht noch alle viel viele heute morgen gestern uebermorgen woche naechste letzte diese monat dass oder und der die das den dem mein meine unser unsere".split(" "));
 const stamm = (t) => flach(t).split(" ").filter((w) => w.length > 3 && !FUELL.has(w)).map((w) => w.slice(0, 5));
-function gleichesThema(satz, frage) {
-  const b = stamm(frage); if (stamm(satz).some((x) => b.some((y) => x.startsWith(y) || y.startsWith(x)))) return true;
-  const z = STICHWORT.find(([re]) => re.test(flach(satz))); return !!z && z[0].test(flach(frage));
+/** Z0, 25.12. : ein Wort, das niemand gelesen hat, macht die Antwort zur falschen (« wie viel tag uhr laub hat alba noch » bekam Albas Stunden). Dann bleibt es bei der Rückfrage. */
+const KALENDER = new RegExp(`^(?:${MONAT}|montags?|dienstags?|mittwochs?|donnerstags?|freitags?|samstags?|sonntags?|monats?|jahre?s?|tage?s?)$`);
+function gleichesThema(satz, frage, woerter) {
+  const b = stamm(frage), t = flach(satz), z = STICHWORT.find(([re]) => re.test(t)), auch = z && z[0].test(flach(frage)) ? z[0] : null, namen = new Set();
+  for (const l of woerter ? [woerter.personen, woerter.baustellen, woerter.haeuser, woerter.kunden] : []) for (const n of l || []) for (const w of flach(n).split(" ")) namen.add(w);
+  const rest = t.split(" ").filter((w) => w.length > 3 && !FUELL.has(w) && !KALENDER.test(w) && !namen.has(w));
+  return rest.length > 0 && rest.every((w) => (auch && auch.test(w)) || b.some((y) => w.startsWith(y.slice(0, 4)) || y.startsWith(w.slice(0, 5))));
 }
 
 /** @param e das Ergebnis mit « frage_nah » ; @param lesen (frage) => Ergebnis derselben Welt. Gibt e zurück, wenn keine Antwort sicher genug ist. */
@@ -75,7 +79,7 @@ export function antwortStattFrage(satz, e, lesen, woerter = null) {
   if (!e || e.frage !== "wissen:frage_nah" || e.auftragOffen || !(e.vorschlaege || []).length || istAenderungsauftrag(satz) || auftragAmEnde(satz)) return e;
   const l = [...new Set(e.vorschlaege.map((v) => frageMitZeit(v.ersetzen || v.text, satz)).filter(Boolean))];
   for (const q of l) {
-    if (!gleichesThema(satz, q) || nameVerloren(satz, q, woerter)) continue;
+    if (!gleichesThema(satz, q, woerter) || nameVerloren(satz, q, woerter)) continue;
     const r = lesen(q); if (!r || r.refus || r.praezisierung) continue;
     if (r.laedt) return { ...r, verstandenAls: q };
     const a = r.antwort; if (!a || a.rueckfrage || a.recht) continue;

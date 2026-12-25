@@ -1176,6 +1176,9 @@ export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste
   if (voraus.length > 2) throw new Error(`NON PROUVÉ : ${pfad} : useVorausNachholen trouvé ${voraus.length - 1} fois`);
   let s = vorAutomatik(pfad, voraus.join(vorausAlt));
   if (pfad === "src/styles.js") {   // CSS-SOCLE (23.12) : lignes entières de CSS_STYLES, une fois chacune ou absentes (fichier d'avant)
+    const nC = s.split(CSS_COCKPIT_1225[0]).length - 1;
+    if (nC > 1) throw new Error(`NON PROUVÉ : styles.js : ligne « cockpit » trouvée ${nC} fois`);
+    if (nC === 1) s = s.replace(CSS_COCKPIT_1225[0], () => CSS_COCKPIT_1225[1]);
     const z = s.split("\n");
     for (const [neu, alt] of CSS_STYLES) { const n = z.filter((x) => x === neu).length; if (n > 1) throw new Error(`NON PROUVÉ : styles.js : ligne trouvée ${n} fois`); if (n) z[z.indexOf(neu)] = alt; }
     s = z.join("\n");
@@ -1205,6 +1208,25 @@ export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste
   return s;
 }
 
+/** 25.12, Chef : « enleve l effet cockpit » (af13244c586). [la ligne d'aujourd'hui, le bloc d'avant ENTIER], mot pour mot ; une seule fois, ou absente (fichier d'avant). */
+export const CSS_COCKPIT_1225 = Object.freeze([
+  "/* 25.12.2026, Chef : « enleve l effet cockpit ». Le voile de bord, les coins de dalle et les montants du menu sont retires. */",
+  [
+    "@media screen and (min-width:1021px){",
+    " .app-bg::after{content:\"\";position:fixed;inset:0;pointer-events:none;z-index:40;",
+    "  border-radius:var(--kurve-rund);",
+    "  box-shadow:",
+    "   inset 0 1px 0 var(--kurve-licht),",
+    "   inset 0 0 var(--kurve-tiefe) calc(var(--kurve-tiefe) / -5) var(--kurve-rand),",
+    "   inset var(--kurve-seite) 0 var(--kurve-tiefe) calc(var(--kurve-seite) - var(--kurve-tiefe)) var(--kurve-rand),",
+    "   inset calc(var(--kurve-seite) * -1) 0 var(--kurve-tiefe) calc(var(--kurve-seite) - var(--kurve-tiefe)) var(--kurve-rand)}",
+    " .side::after{content:\"\";position:absolute;inset:0;pointer-events:none;",
+    "  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),inset 0 70px 90px -80px rgba(255,255,255,.09),inset 0 -90px 120px -110px rgba(0,0,0,.6)}",
+    "}",
+    "@media screen and (min-width:1900px){:root{--kurve-tiefe:180px;--kurve-seite:120px}}",
+    "@media screen and (min-width:2400px){:root{--kurve-tiefe:220px;--kurve-seite:200px}}",
+  ].join("\n"),
+]);
 // CSS-SOCLE (23.12, c4/app-css-socle-1223, lots 1 à 5, sans clé, mesurés : prets/CSS-SOCLE.md) : LISTE FERMÉE des lignes entières changées de src/styles.js,
 // [ligne neuve, ligne d'avant] ; aucune ajoutée, aucune retirée. Tout autre écart reste rouge.
 export const CSS_STYLES = Object.freeze([

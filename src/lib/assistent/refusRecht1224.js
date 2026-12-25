@@ -18,7 +18,7 @@ export function themaGenannt(satz, titel) {
 }
 /** Der Titel ist ein Wort des Hauses (« Abrechnung in Zahlen »), niemand sagt ihn. Diese Wörter nennen das Thema wirklich (Z0, 25.12. : « was verdient Linus » hieß « nicht verstanden », statt zu sagen, wer es weiß). */
 const FELD = [
-  [/^lohn-/, /\b(verdien\w*|lohn\w*|gehalt\w*|vorschuss\w*|vorschuess\w*|abrechnung\w*|stundensatz\w*|stundenlohn\w*|zuschlag\w*|azk|(?:euro|mehr) (?:pro|je|die) stunde|die stunde|(?:en|in) d[re]r? ston?d|auszahl\w*|brutto|netto|bekommt|kriegt|kricht)\b/],
+  [/^lohn-/, /\b(\w*verdien\w*|lohn\w*|gehalt\w*|vorschuss\w*|vorschuess\w*|abrechnung\w*|stundensatz\w*|stundenlohn\w*|zuschlag\w*|azk|(?:euro|mehr) (?:pro|je|die) stunde|die stunde|(?:en|in) d[re]r? ston?d|auszahl\w*|brutto|netto|bekommt|kriegt|kricht)\b/],
   [/^(?:fz|fg)-/, /\b(tuev|tuv|hu|bus|busse|kombi|wagen|auto|autos|kastenwagen|kleinwagen|fahrzeug\w*|werkstatt|reifen|kennzeichen|fuehrerschein\w*|adac|versicher\w*|fahrer|faehrt|mitfahr\w*|xx ue)\b/],
   [/^fuel-/, /\b(tank\w*|getankt|vertankt|sprit\w*|diesel|benzin|liter|kraftstoff\w*|quittung\w*)\b/],
   [/^(?:pers-f(?:5|7|19|32)|plan-f8|koo-f4)$/, /\b(url[au]+b\w*|resturlaub|krank\w*|frei|abwesen\w*|fehlt|fehlen|ferien|antra?e?g\w*)\b/],

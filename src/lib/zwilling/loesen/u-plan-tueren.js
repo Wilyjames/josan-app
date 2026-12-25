@@ -134,8 +134,8 @@ async function ersatzListe(a, wer, H) {
 }
 /** Vor den Knöpfen gelesen : welcher Weg bei welcher Zeile etwas tun kann. So steht kein Knopf da, der danach nichts tut. Ersatz wird nur für wenige Zeilen gerechnet, sonst beim Öffnen. */
 async function zusageWissen({ dinge: roh }, wer, H) {
-  const alle = L(roh), dinge = alle.map((d) => txt(d && typeof d === "object" ? d.id : d)), namen = Object.fromEntries(alle.filter((d) => typeof d === "object" && txt(d.name || d.n)).map((d) => [txt(d.id), txt(d.name || d.n)])); zusageWissenSetzen(null);
-  const r = await ohneZusage({ dinge, namen }, wer, H); if (!r) return null; const da = (id) => r.je.has(id), offen = (id) => da(id) || r.vorbei.has(id) || r.ungesendet.has(id);
+  const alle = L(roh), dinge = alle.map((d) => txt(d && typeof d === "object" ? d.id : d)), namen = Object.fromEntries(alle.filter((d) => typeof d === "object" && txt(d.name || d.n)).map((d) => [txt(d.id), txt(d.name || d.n)]));
+  const r = await ohneZusage({ dinge, namen }, wer, H); /* nur diese Zeilen vergessen, und erst jetzt : wer während einer anderen Lesung drückt, bekam sonst « Dein Profil darf das nicht » */ if (!r) zusageWissenSetzen(Object.fromEntries(dinge.map((id) => [id, null]))); if (!r) return null; const da = (id) => r.je.has(id), offen = (id) => da(id) || r.vorbei.has(id) || r.ungesendet.has(id);
   zusageWissenSetzen(Object.fromEntries(dinge.map((id) => [id, { leute: [...new Set((r.je.get(id) || []).map((x) => personKey(x.e)))], erinnern: da(id), eintragen: offen(id), senden: !da(id) && r.ungesendet.has(id), ersatz: da(id) || r.ungesendet.has(id) }])));
   const l = dinge.filter((id) => da(id) || r.ungesendet.has(id)); if (l.length <= 6 && darf("plan", wer)) await Promise.all(l.map((id) => ersatzListe({ dinge: [id], namen }, wer, H).catch(() => null))); return null;
 }
@@ -173,18 +173,26 @@ export function letzteUhrzeit(weeks, x) {
   const da = zeitraum(x.uhr), l = []; weeks.forEach((w) => { if (w && w.monday) L(w.blocks).forEach((b) => L(b.titles).length && b.titles.forEach((t, d) => { if (klein(t) !== klein(x.ort)) return; const D = (b.days || [])[d] || {}, z = zeitraum(D.uhrzeit); if (z.von && z.bis && z.von !== z.bis && !niemandVorOrt(D.status) && (!da.von || z.von === da.von)) l.push({ iso: isoDay(dayDate(w.monday, d)), ...z }); })); });
   const vor = l.filter((y) => y.iso <= x.iso).sort((p, q) => q.iso.localeCompare(p.iso)), nach = l.filter((y) => y.iso > x.iso).sort((p, q) => p.iso.localeCompare(q.iso)); return vor[0] || nach[0] || null;
 }
+/** Eine Schicht, oder « baustelle:<Name> » : ihre Schichten ab heute, denen Beginn oder Ende fehlt (JUMEAU-2, 25.12.). */
+function zeitSchichten(id, weeks, heute, name) {
+  const ort = (/^baustelle:(.+)$/u.exec(txt(id)) || [])[1]; if (!ort) { const x = schichtVon(id, weeks, heute, name); return x.grund ? x : { l: [x] }; }
+  const l = []; weeks.forEach((w) => { if (w && w.monday) L(w.blocks).forEach((b, bi) => L(b && b.titles).forEach((t, d) => { if (klein(t) !== klein(ort)) return; const x = schichtVon(`schicht:${isoDay(dayDate(w.monday, 0))}:${bi}-${d}`, weeks, heute); if (x.grund || x.iso < heute) return; const z = zeitraum(x.uhr); if (!z.von || !z.bis) l.push(x); })); });
+  return l.length ? { l } : { grund: "Dort fehlt ab heute keine Uhrzeit mehr." };
+}
 async function uhrzeit(a, wer, H) {
   if (!darf("plan", wer)) return nichts(a.dinge, KEIN_RECHT); if (!wochenVon(wer)) return nichts(a.dinge, UNGELESEN); const fest = txt(a.eingabe) ? zeitraum(a.eingabe) : null, erg = [], text = []; if (fest && (!fest.von || !fest.bis || fest.von === fest.bis)) return nichts(a.dinge, "Bitte Beginn und Ende angeben, zum Beispiel 07:00 bis 15:00.");
   const heute = berlinTag(H.jetzt()), r = await einzeln(a.dinge, async (id) => {
-    const weeks = wochenVon(wer), x = schichtVon(id, weeks, heute, (a.namen || {})[id]); if (x.grund) return x.grund; const da = zeitraum(x.uhr); if (!fest && da.von && da.bis) return `Dort steht schon eine Uhrzeit: ${da.von} bis ${da.bis}.`;
-    const z = fest || letzteUhrzeit(weeks, x); if (!z) return `${x.ort} hatte noch keine Schicht mit Uhrzeit. Trag Beginn und Ende ein.`;
-    erg.push(await schreiben(wer, { was: "ordre", art: "zeit", ort: x.ort, bi: x.bi, iso: [x.iso], beginn: z.von, ende: z.bis })); text.push(`${x.ort}, ${tagKurz(x.iso)}: ${z.von} bis ${z.bis}`); return "";
+    const weeks = wochenVon(wer), S = zeitSchichten(id, weeks, heute, (a.namen || {})[id]); if (S.grund) return S.grund; let gut = 0;
+    for (const x of S.l) { const da = zeitraum(x.uhr); if (!fest && da.von && da.bis) return `Dort steht schon eine Uhrzeit: ${da.von} bis ${da.bis}.`;
+      const z = fest || letzteUhrzeit(weeks, x); if (!z) continue;
+      erg.push(await schreiben(wer, { was: "ordre", art: "zeit", ort: x.ort, bi: x.bi, iso: [x.iso], beginn: z.von, ende: z.bis })); text.push(`${x.ort}, ${tagKurz(x.iso)}: ${z.von} bis ${z.bis}`); gut += 1; }
+    if (!gut) return `${S.l[0].ort} hatte noch keine Schicht mit Uhrzeit. Trag Beginn und Ende ein.`; return "";
   });
   return fertig(r.getan, r.nicht, `${text.length === 1 ? `Eingetragen: ${text[0]}` : `${text.length} Uhrzeiten eingetragen`}, ${uhrVon(H.jetzt())}.`, { zeilen: text, zurueck: planZurueck(erg, r.getan) });
 }
 
 /** Wo es eine frühere (oder nächste) Schicht mit Uhrzeit gibt. */
-async function uhrzeitKann(a, wer, H) { const weeks = wochenVon(wer); return !weeks ? null : a.dinge.filter((id) => { const x = schichtVon(id, weeks, berlinTag(H.jetzt()), (a.namen || {})[id]); return !x.grund && !!letzteUhrzeit(weeks, x); }); }
+async function uhrzeitKann(a, wer, H) { const weeks = wochenVon(wer); return !weeks ? null : a.dinge.filter((id) => { const S = zeitSchichten(id, weeks, berlinTag(H.jetzt()), (a.namen || {})[id]); return !S.grund && S.l.some((x) => letzteUhrzeit(weeks, x)); }); }
 
 // ---------- Sakra ----------
 const SAKRA = new Set(["150", "175"]), istSakra = (f) => SAKRA.has(String(funktionsCode(f) || "")), leer = (z) => !txt(z && z.gemeldet) && !txt(z && z.abgerechnet);

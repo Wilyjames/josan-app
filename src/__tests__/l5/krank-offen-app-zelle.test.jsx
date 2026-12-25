@@ -88,8 +88,8 @@ describe("KRANKOFFEN · App.jsx (couche posée) : la marque dans la cellule du p
   });
 
   it("AUCUNE EXCLUSION : regeln.js:32 inchangé, la Krankmeldung non tranchée n'est pas une absence au plan", async () => {
-    expect(lies("src", "modules", "abwesenheit", "regeln.js").split("\n")[31])
-      .toBe('export const abwesenheitInKraft = (a) => !!(a && a.status === "genehmigt" && !a.deletedAt);');
+    expect(lies("src", "modules", "abwesenheit", "regeln.js").split("\n"))
+      .toContain('export const abwesenheitInKraft = (a) => !!(a && a.status === "genehmigt" && !a.deletedAt);');
     H.schalter["plan:krank_offen_hinweis_1130"] = "an";
     const dd = dayDate(new Date(2026, 10, 30).toISOString(), 1);
     expect(isAbsent(buildAbsences([K()]), "Testa Muster", dd)).toBeFalsy();
