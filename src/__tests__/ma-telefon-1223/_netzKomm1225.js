@@ -6,16 +6,16 @@ const LISTE = [
   "return mit(async () => { await gruppenServer.senden(gId, stabileId("
  ],
  [
-  "else alleId.current.id = null; if (!(r.antwort && r.antwort.wartet)) await alleLaden(); }",
-  "else alleId.current.id = null; await alleLaden(); }"
+  "if (r.gesendet) { if (geb) setGebEntw(null); else alleId.current.id = null; if (!(r.antwort && r.antwort.wartet)) await alleLaden(); }",
+  "if (r.gesendet) { if (geb) setGebEntw(null); else alleId.current.id = null; await alleLaden(); }"
  ],
  [
-  "const alleTuer = (id, inhalt, o) => (wartenKann() && !nurLesen ? kanalWarten.sendenOderWarten({ id, art: \"alle\", inhalt, text: inhalt.text, am: new Date().toISOString() }, { frist: wartenMs }) : kommServer.alleSenden(id, inhalt, o)), server = { alleSenden: (id, tx) => alleTuer(id, { ...alleInhalt(tx, wie)",
+  "const alleTuer = (id, inhalt, o) => (wartenKann() && !nurLesen && !datei ? kanalWarten.sendenOderWarten({ id, art: \"alle\", inhalt, text: inhalt.text, am: new Date().toISOString() }, { frist: wartenMs }) : kommServer.alleSenden(id, inhalt, o)), server = { alleSenden: (id, tx) => alleTuer(id, { ...alleInhalt(tx, wie)",
   "const server = { alleSenden: (id, tx) => kommServer.alleSenden(id, { ...alleInhalt(tx, wie)"
  ],
  [
-  "        if (wartenKann()) { const inhalt = dispoGruppeRepository.inhalt(meinIch, eingabe), w = await kanalWarten.sendenOderWarten({ id: stabileId(gruppeId.current, eingabe, neueId), art: \"team\", inhalt, text: inhalt.text || inhalt.titel || \"\", am: new Date().toISOString() }, { frist: wartenMs }); if (w && w.wartet) { gruppeId.current.id = null; return; } } else await dispoGruppeRepository.senden(meinIch, stabileId(gruppeId.current, eingabe, neueId), eingabe);",
-  "        await dispoGruppeRepository.senden(meinIch, stabileId(gruppeId.current, eingabe, neueId), eingabe);"
+  "else if (wartenKann()) { const inhalt = dispoGruppeRepository.inhalt(meinIch, eingabe), w = await kanalWarten.sendenOderWarten({ id: stabileId(gruppeId.current, eingabe, neueId), art: \"team\", inhalt, text: inhalt.text || inhalt.titel || \"\", am: new Date().toISOString() }, { frist: wartenMs }); if (w && w.wartet) { gruppeId.current.id = null; return; } } else await dispoGruppeRepository.senden(meinIch, stabileId(gruppeId.current, eingabe, neueId), eingabe);",
+  "else await dispoGruppeRepository.senden(meinIch, stabileId(gruppeId.current, eingabe, neueId), eingabe);"
  ],
  [
   "  /* 25.12 (netz:letzter_stand_1225) : was auf dem Gerät wartet, unten im Faden ; unter dem Namen steht, von wann er ist */ const standArt = cur === FIX.team ? FADEN.team : cur === FIX.alle ? FADEN.alle : gId ? FADEN.gruppe(gId) : \"\"; if (standArt && letzterStandAn() && !nurLesen) { const w = wartendeEintraege(wartend, { art: standArt, da: eintraege, ich, jetzt }); if (w.length) eintraege = [...eintraege, ...w]; const vom = standVom(standArt), fehltNoch = cur === FIX.team ? teamUnklar : cur === FIX.alle ? alleUnklar : !gOffen; if (vom) untertitel = tt(\"Stand\") + \" \" + standZeit(vom, jetzt).replace(/^heute, /, \"\") + \" · \" + tt(\"kein Netz\"); else if (fehltNoch) untertitel = tt(\"Nachrichten werden geladen …\"); } if (nurLesen && !sperre) sperre = tt(\"Nur-Ansicht: hier wird nichts geschrieben.\");",
@@ -46,7 +46,7 @@ const LISTE = [
   "gruppenServer.meine().then((r) => setGStand(r || null), () => setGStand(null))"
  ],
  [
-  "{m.wartet ? <span role=\"status\" data-anker=\"team.wartet\">{m.wartetFehler ? tt(\"Nicht gesendet\") + \": \" + tt(m.wartetFehler) + \" \" : tt(\"wartet auf Netz\") + \" · \"}</span> : null}{m.wartetFehler ? <button type=\"button\" style={{ border: 0, background: \"none\", color: \"inherit\", font: \"inherit\", textDecoration: \"underline\", minHeight: 44 }} onClick={() => kanalWarten.verwerfen(m.id)}>{tt(\"Entfernen\")}</button> : uhr(m.ts)}{mein && m.stand && <Tick stand={m.stand} />}</span>",
+  "{m.wartet ? <span role=\"status\" data-anker=\"team.wartet\">{m.wartetFehler ? tt(\"Nicht gesendet\") + \": \" + tt(m.wartetFehler) + \" \" : tt(\"wartet auf Netz\") + \" · \"}</span> : null}{m.wartetFehler ? <button type=\"button\" style={{ border: 0, background: \"none\", color: \"inherit\", fontFamily: \"inherit\", fontSize: \"inherit\", textDecoration: \"underline\", minHeight: 44 }} onClick={() => kanalWarten.verwerfen(m.id)}>{tt(\"Entfernen\")}</button> : uhr(m.ts)}{mein && m.stand && <Tick stand={m.stand} />}</span>",
   "{uhr(m.ts)}{mein && m.stand && <Tick stand={m.stand} />}</span>"
  ],
  [
