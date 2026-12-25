@@ -5,6 +5,7 @@
 import { darfMitarbeiterEinladen, darfRechteAendern, istAdmin, DROLE_LABEL } from "../../roles.js";
 import { berlinTag, berlinTagPlus } from "../../dates.js";
 import { DIENST, nichts, uhr, viele } from "./vertrag.js";
+import { kontoWissenSetzen } from "./u-buero.js";
 
 const L = (l) => (Array.isArray(l) ? l.filter(Boolean) : []), txt = (v) => String(v ?? "").trim(), klein = (v) => txt(v).toLowerCase().replace(/\s+/gu, " ");
 const UNGELESEN = "Gerade nicht gelesen. Es wurde nichts geändert.", KEIN_RECHT = "Dein Profil darf das nicht schreiben. Gib es als Aufgabe weiter.", GEAENDERT = "Das wurde inzwischen geändert. Es wird nichts überschrieben.", RUECK = "Im Zwilling zurückgenommen";
@@ -44,8 +45,8 @@ async function aufgabenZurueck({ aufgaben }, wer, H) {
 }
 
 // ---------- recht ----------
-/** « kompass:traeger_ohne_recht:tor:<Konto>:<Funktion>:<art>:<Recht> » */
-export const rechtDing = (id) => { const m = /^kompass:traeger_ohne_recht:tor:([0-9a-f-]{36}):([a-z0-9_]+):(haupt|vertretung):(.+)$/u.exec(txt(id)); return m ? { konto: m[1], funktion: m[2], art: m[3], recht: m[4] } : null; };
+/** « [stoerungen:]kompass:traeger_ohne_recht:tor:<Konto>:<Funktion>:<art>:<Recht> » */
+export const rechtDing = (id) => { const m = /^(?:stoerungen:)?kompass:traeger_ohne_recht:tor:([0-9a-f-]{36}):([a-z0-9_]+):(haupt|vertretung):(.+)$/u.exec(txt(id)); return m ? { konto: m[1], funktion: m[2], art: m[3], recht: m[4] } : null; };
 const gilt = (z, tag) => !z.archiviert && z.gueltig_ab <= tag && (!z.gueltig_bis || z.gueltig_bis >= tag), profileVon = (k) => (L(k.profile).length ? L(k.profile) : [k.drole]);
 const HAT = "Das Profil hat dieses Recht schon.", SCHON = "Diese Aufgabe liegt nicht mehr bei der Person.";
 /** Wer darf den Bildschirm schon öffnen, der Beste zuerst: wer die Funktion schon vertritt, dann wessen eigenes Profil es ist, dann wer weniger trägt. Die Geschäftsführung schreibt keinen Tagesbericht. */
@@ -113,6 +114,17 @@ async function einladen({ dinge, mail }, wer, H) {
   });
   return fertig(r, `${viele(r.getan.length, "Person", "Personen")} eingeladen`, wer, { namen });
 }
+/** Liest nur: wer hat keine E-Mail in der Akte? */
+async function kontoWissen({ dinge }, wer, H) {
+  const l = L(dinge).map((d) => txt(d && d.id ? d.id : d)).filter((id) => id.startsWith("zugang:")); if (!l.length || !darfMitarbeiterEinladen(wer.drole)) return { gelesen: false }; const K = await kontenLage(H, wer); if (!K) return { gelesen: false };
+  const je = new Map(K.ohneZugang.map((m) => [txt(m.id), m])); kontoWissenSetzen(Object.fromEntries(l.map((id) => [id, { weg: !je.has(rest(id)), ohneMail: je.has(rest(id)) && !txt(je.get(rest(id)).email) }]))); return { gelesen: true };
+}
+async function mailNachtragen({ dinge }, wer, H) {
+  if (!darfMitarbeiterEinladen(wer.drole)) return nichts(dinge, KEIN_RECHT); const K = await kontenLage(H, wer); if (!K) return nichts(dinge, UNGELESEN); const da = (id) => K.ohneZugang.find((x) => txt(x.id) === rest(id));
+  const warum = (id) => (!da(id) ? "Diese Person hat inzwischen einen Zugang oder ist ausgetreten." : txt(da(id).email) ? "Die E-Mail steht inzwischen in der Akte." : ""), nicht = L(dinge).map((id) => [id, warum(id)]).filter(([, g]) => g), gut = L(dinge).filter((id) => !warum(id)); if (!gut.length) return { getan: [], nicht, text: (nicht[0] || [])[1] || "Nichts geändert.", zurueck: null };
+  const n = gut.map((id) => txt(da(id).name)), a = await aufgabeGeben(H, { an: "verwaltung", titel: `E-Mail eintragen: ${kurzL(n, 3)}`, beschreibung: n.join("\n") }, wer);
+  return fertig({ getan: gut, nicht }, wer.drole === "verwaltung" ? "In deinen Aufgaben" : "Aufgabe an die Verwaltung", wer, { namen: n, zurueck: a && (a.id || a.glocke) ? { porte: "bueroAufgabenZurueck", args: { aufgaben: [{ ...(a.id ? { id: a.id } : { glocke: a.glocke }), dinge: gut }] } } : null });
+}
 /** Welcher Zugang bleibt: der zuletzt benutzte, sonst der einzige je benutzte ; null: nicht eindeutig. */
 export function werBleibt(konten) {
   const l = L(konten), mit = l.filter((k) => k.last_sign_in_at).sort((a, b) => String(b.last_sign_in_at).localeCompare(String(a.last_sign_in_at))); if (mit.length) return mit[0];
@@ -155,7 +167,7 @@ async function zustaendig({ dinge, wer: an, namen: worte = {} }, wer, H) {
 }
 const traegerNamen = (t, p) => { const x = L(t.profile).find((y) => y.profil === p); return L(x && x.konten).map((id) => txt((L(t.konten).find((k) => k.id === id) || {}).name)).filter((n) => n && !n.includes("@")); };   // ein Konto ohne Namen trägt am Server seine E-Mail: die zeigen wir hier nicht
 
-const alle = { bueroAufgabeUebergeben: uebergeben, bueroUebergabeZurueck: uebergabeZurueck, bueroRechtGeben: rechtGeben, bueroRechtZurueck: rechtZurueck, bueroEinladen: einladen, async bueroEinladenKann({ dinge }, wer, H) { const K = await kontenLage(H, wer), da = K && new Set(K.ohneZugang.filter((m) => MAIL.test(txt(m.email))).map((m) => txt(m.id))); return da && L(dinge).filter((id) => da.has(rest(id))); }, bueroDoppeltSchliessen: doppeltSchliessen, bueroAkteVerbinden: akteVerbinden, bueroZugangSperren: sperren, bueroZugangOeffnen: oeffnen, bueroZustaendig: zustaendig, bueroAufgabenZurueck: aufgabenZurueck,
+const alle = { bueroAufgabeUebergeben: uebergeben, bueroUebergabeZurueck: uebergabeZurueck, bueroRechtGeben: rechtGeben, bueroRechtZurueck: rechtZurueck, bueroEinladen: einladen, async bueroEinladenKann({ dinge }, wer, H) { const K = await kontenLage(H, wer), da = K && new Set(K.ohneZugang.filter((m) => MAIL.test(txt(m.email))).map((m) => txt(m.id))); return da && L(dinge).filter((id) => da.has(rest(id))); }, bueroKontoWissen: kontoWissen, bueroMailNachtragen: mailNachtragen, bueroDoppeltSchliessen: doppeltSchliessen, bueroAkteVerbinden: akteVerbinden, bueroZugangSperren: sperren, bueroZugangOeffnen: oeffnen, bueroZustaendig: zustaendig, bueroAufgabenZurueck: aufgabenZurueck,
   /** Die Wahlen: [[Wert, Wort, Grund?]] */
   async bueroMitRecht({ dinge }, wer, H) { const d = rechtDing(L(dinge)[0]), X = d && istAdmin(wer.drole) ? await rechtLage(H, wer) : null; return X ? mitRecht({ ding: d, stamm: X.stamm, konten: X.konten, rollen: X.R.rollenMitRecht(d.recht), tag: X.tag }).map((k) => [k.id, k.name, k.grund]) : []; },
   async bueroZugaenge({ dinge }, wer, H) { const K = darfMitarbeiterEinladen(wer.drole) ? await kontenLage(H, wer) : null, g = K && K.doppelt.find((x) => txt(x.akte.id) === rest(L(dinge)[0])); return g ? g.konten.map((k) => [k.id, txt(k.email) || K.anzeige(k), k.last_sign_in_at ? `zuletzt am ${new Date(k.last_sign_in_at).toLocaleDateString("de-DE", { timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit", year: "numeric" })}` : k.confirmed ? "schon angemeldet" : "nie angemeldet"]) : []; },

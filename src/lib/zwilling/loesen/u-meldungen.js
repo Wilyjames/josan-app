@@ -18,6 +18,8 @@ export function nachrichtVon(d) {
   if (i === "gruppe:neu") return { art: "neu", id: "" };
   if (/^gruppe:.+/.test(i)) return { art: "mein", id: i.slice(7) };
   if (/^dringend:.+/.test(i)) return { art: /^Deine /.test(txt(d.name)) ? "mein_alle" : "alle", id: i.slice(9) };
+  if (/^mitteilung:(?!rest$)./.test(i)) return { art: "ma", id: i.slice(11) };
+  if (/^postfach:./.test(i)) return { art: "post", id: i.slice(9) };
   return null;
 }
 /** Le nom que la page donne au responsable → le profil. Les mots de la maison (DROLE_LABEL) et ceux de la page (domaenen/signale.js, PROFIL_WORT). */
@@ -36,7 +38,9 @@ const mitGlocke = (d) => glockenIds(d).length > 0;
 const beiAnderen = (d, wer) => profileVon(d).some((p) => p !== (wer && wer.drole));
 const meins = (d, wer) => { const l = txt(d && d.dran); return !!schrittVon(d) && (/(^|, | und )Du($|, | und )/.test(l) || profileVon(d).includes(wer && wer.drole)); };
 const istArt = (...a) => (d) => { const n = nachrichtVon(d); return !!n && a.includes(n.art); };
-const AN_MICH = istArt("neu", "erinnerung", "alle");
+const AN_MICH = (d) => istArt("neu", "erinnerung", "alle", "ma")(d) || (istArt("post")(d) && /noch nicht gelesen/.test(txt(d.grund)));   // un fil déjà lu attend une réponse, pas une lecture
+/** Un message d'un Mitarbeiter ou un fil d'Abteilung peut redevenir « non lu » ; la Gruppe et « Alle » non. */
+const WIEDER_NEU = istArt("ma", "post");
 const zeilen = (dinge) => dinge.map(({ id, auch, name, dran }) => ({ id, ...(auch ? { auch } : {}), ...(name ? { name } : {}), ...(dran ? { dran } : {}) }));
 const wohin = (dinge) => { const p = [...jeProfil(dinge).keys()]; return p.length === 1 ? PROFIL_NAME[p[0]] : `${p.length} Abteilungen`; };
 const liste = (dinge) => [...jeProfil(dinge)].map(([p, l]) => `${PROFIL_NAME[p]}: ${namen(l)}`).join(". ");
@@ -55,11 +59,12 @@ export const LOESUNGEN = Object.freeze([
   bestaetigen("spaet", true, "Erledigt, bestätigen", "Alle # erledigt, bestätigen"), erinnern("spaet"), aufgabe("spaet"),
   bestaetigen("offen", true), erinnern("offen"), aufgabe("offen"),
   bestaetigen("alt", true), erinnern("alt"), aufgabe("alt"),
-  basis("nachricht", "lesen", "nachrichtLesen", { kurz: "Gelesen", haupt: true, passt: AN_MICH, knopf: (n, dinge) => (n > 1 ? `Alle ${n} gelesen, erledigt` : istArt("erinnerung")(dinge[0]) ? "Erledigt" : "Gelesen"),
-    wirkung: () => "Die anderen sehen danach, dass du es gelesen hast. Eine Erinnerung gilt als erledigt. Das lässt sich nicht zurücknehmen." }),
+  basis("nachricht", "lesen", "nachrichtLesen", { kurz: "Gelesen", haupt: true, passt: AN_MICH, knopf: (n, dinge) => (n > 1 ? `Alle ${n} gelesen` : istArt("erinnerung")(dinge[0]) ? "Erledigt" : "Gelesen"),
+    wirkung: (n, dinge) => (dinge.every(WIEDER_NEU) ? `${n === 1 ? "Die Nachricht gilt" : `${n} Nachrichten gelten`} danach als gelesen.` : "Die anderen sehen danach, dass du es gelesen hast. Eine Erinnerung gilt als erledigt. Das lässt sich nicht zurücknehmen.") }),
   bestaetigen("nachricht", true),
   basis("nachricht", "nochmal", "nachrichtNochmal", { kurz: "Erinnern", haupt: true, passt: istArt("mein"), knopf: () => "Wer nicht gelesen hat, jetzt erinnern", wirkung: () => "Jede Abteilung, in der jemand deine Nachricht noch nicht gelesen hat, bekommt eine Erinnerung." }),
-  basis("nachricht", "antworten", "nachrichtAntworten", { kurz: "Antworten", passt: istArt("neu"), knopf: () => "Antwort senden", wirkung: () => "Die Antwort steht danach in der Gruppe der Disposition, und die Nachrichten gelten als gelesen.",
+  basis("nachricht", "antworten", "nachrichtAntworten", { kurz: "Antworten", haupt: true, passt: istArt("neu", "ma", "post"), knopf: (n) => (n === 1 ? "Antwort senden" : `Allen ${n} antworten`),
+    wirkung: (n, dinge) => (dinge.every(istArt("neu")) ? "Die Antwort steht danach in der Gruppe der Disposition, und die Nachrichten gelten als gelesen." : `Die Antwort geht an ${n === 1 ? "die Person" : "jede dieser Personen"}, und ${n === 1 ? "die Nachricht gilt" : "die Nachrichten gelten"} als gelesen.`),
     eingabe: { art: "text", wort: "Antwort", vor: () => ANTWORT_TEXT }, args: (dinge, { eingabe } = {}) => ({ ursache: "nachricht", zeilen: zeilen(dinge), text: txt(eingabe) }) }),
   erinnern("nachricht"), aufgabe("nachricht"),
   aufgabe("anders", true), erinnern("anders"), bestaetigen("anders", false),

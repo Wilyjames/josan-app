@@ -9,6 +9,7 @@ import { FRAGEN } from "../josan/zahlen.js";
 import { formen } from "./vertrag.js";
 import { stadtSprechenAn } from "../stadtSprechen/schalter.js";
 import { lesenMit } from "../stadtSprechen/frage.js";
+import { motorNamenAn, motorFrage, motorAntwort } from "../josan/motorNamen1225.js";
 
 const L = (x) => (Array.isArray(x) ? x : []), berlin = (ms) => new Date(ms).toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" });
 const auf = async (t, entpacken) => { if (typeof t !== "string") return t || null; try { return JSON.parse(/^\s*\{/.test(t) ? t : await entpacken(t)); } catch { return null; } };
@@ -35,6 +36,7 @@ function reserve(q, b) {
  * @returns ANTWORT (vertrag.js), ou null : l'assistant répond.
  */
 export async function stadtAntwort({ text, fall = null }, b, rechne, { jetzt = Date.now } = {}) {
+  const mo = motorNamenAn() ? motorFrage(text) : null; if (mo) { const z = formen(motorAntwort(mo), { quelle: { art: "motor" }, gelesen: (b && b.gelesen) || null }); if (z && mo.art === "auf") z.zeig = { motor: mo.nr }; return z; }   // « Öffne die Fristenvorschau » : la ville y va elle-même
   const echt0 = berlin(jetzt()), q = lesenMit(frageLesen, stadtSprechenAn, () => (b && b.kern && b.kern.heute) || echt0)(text); if (!q || q.art === "liegt" || q.art === "genehmigen" || q.nurOffen || !b || !b.D1) return null;
   const echt = berlin(jetzt()), f = await (q.art === 'gefahr' ? (await import('../stadtSprechen/antwort.js')).gefahrAntwort : antwortAus)(q, b, rechne, { heute: (b.kern && b.kern.heute) || echt, echt, fallOffen: fall }); if (!f) return null;
   const g = L(f.gesten).map((x) => x && x.ziel).find((z) => z && z.haus), haus = g ? g.haus : (q.id && FRAGEN[q.id] && FRAGEN[q.id].haus) || null;

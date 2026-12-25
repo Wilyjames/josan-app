@@ -1,6 +1,6 @@
 // EINE ZEILE OBEN : « 68 Scheine von 46 Personen enden am 31.12. » (Z3, 24.12.2026) — Lage, Tagesübersicht und Mein Überblick, für Verwaltung, Einsatzleitung und Leitung.
 // Le calcul est dans scheineEnde1224.js. « Neue Scheine anfordern » : une cloche par personne avec tous ses Scheine (dokumenteAnfordern), et Rückgängig. Le droit est celui du bouton « Dokument anfordern ».
-import { useMemo, useState, useSyncExternalStore } from "react"; import { createPortal } from "react-dom";
+import { useLayoutEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { heuteIso, anzeigeTag, berlinTagPlus } from "../../../lib/dates.js";
@@ -10,7 +10,7 @@ import { planEinsaetze } from "../../zwillingRegler/verhalten/PersonalZwilling.j
 import { useVerwaltung } from "../hooks.js";
 import { typenDerAnforderung, ANFORDERUNG_TYP } from "../anforderungSammeln.js";
 import { jePerson, scheineEnde } from "../scheineEnde1224.js";
-import { schreibWacheFehler } from "./schreibWache.js"; import { grussOrt, grussOrtHoeren } from "../../../lib/smart/grussOrt1224.js"; import "./scheine-ende.css";
+import { schreibWacheFehler } from "./schreibWache.js"; import { grussInhaltSetzen, grussOrt, grussOrtHoeren } from "../../../lib/smart/grussOrt1224.js"; import "./scheine-ende.css";
 
 const EIN = { padding: "var(--sp-2) 0 0 var(--sp-3)" }, LISTE = { listStyle: "none", margin: "var(--sp-2) 0 0", padding: 0, display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 260px), 1fr))", columnGap: "var(--sp-5)" }, ZEILE = { display: "flex", justifyContent: "space-between", gap: "var(--sp-3)", padding: "var(--sp-1) 0", borderBottom: "var(--bd-soft)" };
 const KEY = ["notifications", "scheine-ende"], personen = (n) => `${n} ${n === 1 ? "Person" : "Personen"}`;
@@ -48,5 +48,11 @@ export default function ScheineEnde({ weeks = [], mitarbeiter = [], drole = "", 
       <details className="sch-ende-liste" data-anker="scheine.liste"><summary>{tt("Wer und welcher Schein")} ({s.liste.length})</summary>
         {s.sorten.map((x) => <details key={x.name} style={EIN}><summary>{x.name} ({x.leute.length})</summary><ul style={LISTE}>{x.leute.map((p) => <li key={p.dokumentId || p.maId} style={ZEILE}><span>{p.name}</span><span>{tt("bis")} {anzeigeTag(p.bis)}</span></li>)}</ul></details>)}</details>
     </section>);
-  return ort ? createPortal(karte, ort) : karte;
+  return ort ? <ImPlatz karte={karte} /> : karte;
+}
+/** Die Karte geht in den Platz unter der Begrüßung ; er zeichnet sie (GrussPlatz.jsx). Verschwindet sie hier, verschwindet sie dort. */
+function ImPlatz({ karte }) {
+  useLayoutEffect(() => { grussInhaltSetzen(karte); });
+  useLayoutEffect(() => () => grussInhaltSetzen(null), []);
+  return null;
 }
