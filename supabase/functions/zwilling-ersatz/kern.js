@@ -9,7 +9,7 @@
 import { ersatz } from "../../../src/modules/planspiel1215/host/plan1222/hand/handgriffe/plan.js";
 import { ART } from "../../../src/modules/planspiel1215/host/plan1222/hand/_vertrag.js";
 import { tagIso } from "../../../src/modules/planspiel1215/host/plan1222/hand/form.js";
-import { aktionAus } from "../../../src/modules/zwillingNacht/ersatzTun.js";
+import { aktionAus, genauWarum } from "../../../src/modules/zwillingNacht/ersatzTun.js";
 import { schichtBeginn } from "../../../src/modules/zwillingNacht/frist.js";
 import { darfEingeplantWerden, personDerZelle, planungsKontext } from "../../../src/modules/einsatzsteuerung/logic.js";
 import { arbzgMapGeregelt } from "../../../src/modules/assistent/arbzgRegelung.js";
@@ -18,7 +18,7 @@ import { ersatzKontext } from "../../../src/lib/ketten/kontext.js";
 import { schalterLeserSetzen } from "../../../src/lib/schalterKarte.js";
 
 export const ERSATZ_SERVER_SCHALTER = "zwilling:ersatz_server_1224";
-export const FUNKTION_VERSION = "zwilling-ersatz 2026-12-24.1";
+export const FUNKTION_VERSION = "zwilling-ersatz 2026-12-25.1";
 const karteNorm = (k) => (k && typeof k === "object" && !Array.isArray(k) ? k : {}), objekt = (x) => !!x && typeof x === "object" && !Array.isArray(x);
 
 /** La fenêtre que la coque prête à la main (App.jsx, planTuerDarf et handFensterLeihen), bâtie sur ce que le serveur a lu. null : une source manque. */
@@ -41,7 +41,7 @@ export function ersatzUrteil(auftrag, stand, jetzt) {
   const a = aktionAus(e, stand, ART); if (a.fehlt) return nein(a.fehlt);
   const w = a.aktion.werte, b = schichtBeginn(woche, e); if (b && b.mitUhr && b.ms <= jetzt) return nein("begonnen");
   const l = planLage(woche, w), lage = l ? { ...l, datum: tagIso(woche.monday, w.tag) } : { abwesender: "", funktion: "", datum: "" }, u = ersatz.pruefen(w, lage, { fenster: () => f });
-  if (u) return nein(typeof u === "string" ? "gesperrt" : u.veraltet ? "veraltet" : "nicht_gelesen");
+  if (u) return nein(typeof u === "string" ? genauWarum("gesperrt", u) : u.veraltet ? "veraltet" : "nicht_gelesen");
   if (auftrag.monat_zu === true) return nein("monat_zu");
   const ort = { block: w.block, tag: w.tag, pi: w.pi };
   if (ersatzKontext({ week: woche, ...ort, ersatz: w.ersatz, ersatzMaId: w.ersatzMaId, datum: lage.datum }).refus) return nein("sonst");
