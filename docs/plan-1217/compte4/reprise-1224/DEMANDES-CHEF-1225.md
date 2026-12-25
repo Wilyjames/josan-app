@@ -76,3 +76,10 @@ Plan et partage : WILY-ALLE-AUFTRAEGE-1225.md. Fenêtres relancées : A1 (disque
 
 ## 15:30 · « Voir tout ce qui se passe en temps réel dans l'application, tous les profils, même au niveau des métadonnées, dans le jumeau »
 - Concept et partage dans ZEITFILM-1225.md, « Le direct » : Z1 (courant au serveur), SMART-2 (bande Live), JUMEAU-1 (dans le film).
+
+## 16:01 · « Continue de l'entraîner. […] ultra performant. […] Il doit pouvoir faire même des choses qu'on ne lui demande pas. »
+- Entraînement : COORD continue (WILY-TRAINING-1225.md), 20,5 → 74,4 % au passage 3.
+- « Même ce qu'on ne lui demande pas » : ① les Aufträge qui n'existent pas encore se construisent (FEHLT-1225.md) ; ② Wily pense plus loin : il dit de lui-même ce qui manque, ce qui vient, le pas suivant déjà préparé, et fait seul ce qui est réglé à 4. Planning et salaire : sur demande par standard, seul seulement si réglé exprès (Chef, 14:55).
+
+## 16:17 · « L'animation doit représenter un événement réel qui se passe en temps réel sur l'application. Ça ne doit pas être des animations inventées. L'animation doit correspondre à ce qui se passe en temps réel dans toute l'application. »
+- Règle du film, ajoutée à ZEITFILM-1225.md : aucun mouvement sans donnée réelle derrière.

@@ -23,6 +23,19 @@ La ville joue une LISTE D'ÉVÉNEMENTS (FAKT, S.live.i, étapes de 2,8 s) : un �
 - 30 instants tirés au hasard dans une semaine inventée : chaque personne et chaque véhicule là où un calcul à part le met.
 - Une vidéo d'une minute, 1440 et 390, à montrer au Chef avant la pose.
 
+### Point de départ, mesuré le 25.12. de 15:55 à 16:16 (LOTS-VILLE, page 382b836c4b24, base inventée, 5 minutes chaque)
+| Écran | Vue | Images par seconde | 5 % des secondes sous | Images > 50 ms | Plus longue image | Arrêts | Ville immobile |
+|---|---|---|---|---|---|---|---|
+| 1440 | Jetzt | 58,0 | 41 | 75 | 220 ms | 14 | 281 s sur 300 (94 %) |
+| 1440 | Wiedergabe | 55,2 | 31 | 107 | 304 ms | 26 | 172 s (57 %) |
+| 390, CPU ×4 | Jetzt | 55,4 | 26 | 200 | 397 ms | 17 | 282 s (94 %) |
+| 390, CPU ×4 | Wiedergabe | 54,5 | 26 | 257 | 415 ms | 26 | 102 s (34 %) |
+
+- Un arrêt = aucune figure visible n'a changé de place pendant 500 ms ou plus, sans que personne ait mis en pause. Pendant les 5 minutes : 5 fenêtres, 3 maisons, 1 moteur, 2 nouvelles données.
+- Le nombre d'images est presque bon ; le vrai défaut est l'immobilité. En « Jetzt » la ville ne bouge presque pas, sans film cela suit l'heure réelle ; en « Wiedergabe » chaque fenêtre et chaque maison ouverte l'arrête 8 à 10 s, et au bureau elle ne repart pas après de nouvelles données (25 s).
+- Les images les plus longues viennent de : nouvelles données, ouverture et fermeture d'une maison, fermeture d'une fenêtre, moteur.
+- Rejouer : `scripts/zwilling-loest-1224/film.mjs --min 5` (avec `--an zwilling:zeitfilm_1225` pour la neuve, `--streng ja` pour échouer si une cible manque). Une scène qui ne dessine pas dans `#akteure`, `#leute` ou `#kraene` donne `window.FILMBILD()` → un texte qui change quand l'image change ; sinon l'essai la croit arrêtée.
+
 ## Qui fait quoi
 - **JUMEAU-1** : l'horloge, le curseur, la scène (remplace la boucle par étapes de teile/c3-bild.js), les fenêtres par-dessus.
 - **JUMEAU-2** : les pistes (fichier à part, pur : données de l'app → pistes sans trou), pour toutes les choses, et leur preuve à 30 instants.
@@ -73,3 +86,13 @@ Nouvelles données : la scène garde ses nœuds, chaque chose glisse en 0,6 s ve
 - `zustand.tempo` reste la vitesse de la figure ; en plus `zustand.raffer` = vitesse du film (1 = réel). Au-delà de 8, plus de pas ni de roues qui tournent en scintillant : la figure glisse.
 - `haltung` s'obtient de l'état : geht → 'geht' · faehrt → 'sitzt' (la personne est dans le véhicule, pas dessinée) · arbeitet → 'arbeitet' · schlaeft → 'liegt' (à ajouter) · sinon 'steht'. `strecke` est continue à l'intérieur d'un trajet et repart à 0 au trajet suivant, seulement à l'arrêt.
 Les nœuds `<g>` d'une figure sont posés une fois et restent.
+
+## RIEN D'INVENTÉ (Chef, 25.12., 16:17)
+« L'animation doit représenter un événement réel qui se passe en temps réel sur l'application. Ça ne doit pas être des animations inventées. »
+
+1. **Chaque mouvement a sa source.** Une figure, un véhicule, un lit, un papier bouge seulement parce qu'une donnée de l'app le dit : Check-in, Check-out, Ist-Zeit, Schicht, Fahrt, Buchung, Ausgabe, LN, Nachricht, Aufgabe, Auftrag des Zwillings, ligne du journal (event_log). Chaque chose porte `quelle: { tabelle/art, id, zeit }`. Pas de source : pas de mouvement, pas de figure.
+2. **Rien de décor qui ressemble à du travail** : pas de passants, pas de pelleteuse qui creuse, pas de bus en plus. L'eau et la lumière du jour restent, elles ne racontent rien de faux.
+3. **Vrai ou prévu se voit.** Gemeldet (Check-in, geste écrit) = plein. Geplant (Schicht ou Fahrt du plan, rien de gemeldet) = plus clair, avec « laut Plan ». Nicht gemeldet = la personne n'est pas dessinée au travail ; la Baustelle montre « noch nicht gemeldet ». L'app n'a pas de GPS : une position en route est calculée d'après l'heure de départ et la distance, donc « laut Plan ».
+4. **En « Jetzt », le geste joue quand il arrive** : une écriture dans n'importe quel module, sur n'importe quel appareil, devient dans la ville l'animation de CE geste, au bon endroit, en moins de 2 s, et reste dans le film quand on recule.
+5. **Toucher une figure dit la vérité** : quoi, qui, quand, avant → après, d'où vient l'information, « Öffnen ».
+6. **Preuve** : un essai compte les mouvements à l'écran et les données : chaque mouvement a sa source, chaque écriture jouable a son mouvement. Un mouvement sans source rend l'essai rouge. Tableau : geste de l'app × animation × source, avec ceux qui manquent.

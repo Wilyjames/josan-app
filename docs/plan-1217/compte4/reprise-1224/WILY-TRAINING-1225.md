@@ -9,8 +9,12 @@ Elles viennent des mêmes rédacteurs que les phrases apprises : le chiffre de Z
 | Départ, lecteur d'avant | – | 668 (32,9 %) | 162 |
 | 1. 8 030 phrases apprises + chemin direct vers la carte | – | 991 (48,8 %) | 145 |
 | 2. seuils réglés | 1 118 (55,1 %) | 1 422 (70,0 %) | 154 |
+| 3. le lecteur parle aussi quand une règle a récrit la phrase | 1 147 (56,5 %) | 1 510 (74,4 %) | 127 |
+| 4. porte de MA-1 : la carte nommée n'est plus jetée par la porte des questions | 1186 (58.4 %) | 1 565 (77,1 %) | 119 |
 
 Le lecteur seul : 61,6 → 74,8 % en premier, 74,7 → 89,7 % dans les trois premiers.
 
 Pas encore vérifié : que les questions (pas les ordres) n'ont rien perdu ; les valeurs lues sur la carte (qui, quand, combien) ; l'app montée.
 La clé `josan:wily_trainiert_1225` reste éteinte jusqu'au verdict de Z0. Branche : `c4/wily95-1225`.
+
+Essais sans gain (16:18) : phrases libres pesées 1,8 fois, et modèle deux fois plus grand : 74,9 % en premier, comme avant. La taille n'est donc pas la limite ; il faut le grand lecteur (MA-1) et des phrases d'autres mains (S5, série 2).
