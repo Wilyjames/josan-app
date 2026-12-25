@@ -19,6 +19,7 @@
 - **Lot 6g (même ordre ; clé commune `zwilling:loest_alles_1224`)** : deux autres noms au plus, sur la carte et dans la feuille (« Oder jemand anderes einsetzen »), seulement s'ils couvrent la Schicht aussi bien. Un clic inscrit cette personne ; ce que Wily avait annoncé est retiré d'abord. Pour un véhicule tombé : un autre véhicule, par la feuille « Übernehmen » de l'app. Clé éteinte : un seul nom, comme avant.
 - **Retouches de CSS-BUERO et MA-TELEFON (25.12.)** : dans la feuille, quand le plan n'inscrit qu'une personne, le bouton doré dit qui (« … einsetzen ») et l'inscrit lui-même, avec « Rückgängig ». Un véhicule ou plusieurs personnes : « Übernehmen » et sa liste, comme avant. « Ansehen » devient « Ersatzplan ansehen ».
 - Semaine changée entre-temps, semaine ou mois fermés, droit absent, plan pas lu : rien n'est écrit, et le compte rendu le dit par une phrase fixe (« Nichts geschrieben: … »).
+- **25.12.** : la phrase dit la vraie raison. Avant, un Ersatz en congé ou sans Nachweis valable donnait « Die Woche oder der Monat ist geschlossen » ; maintenant « Der Ersatz darf für diese Schicht nicht eingeplant werden », et « keine Abwesenheit eingetragen » quand l'absence manque.
 - Le reste du plan (lit, trajet, « Plan senden ») reste à la personne.
 
 ## Ce qu'elle ne fait pas
@@ -28,5 +29,5 @@
 
 **Empfehlung: an**, après la pose de la migration 20261224011100 et le contrôle du niveau enregistré.
 
-Banc : `src/__tests__/zwilling-nacht-1224/ersatz-deckel-pglite.test.js` (clé, niveau déjà enregistré, 1 → 4 pour cet Ablauf seul, inverse), `src/modules/zwillingNacht/__tests__/ersatz-stufe-1224.test.jsx` (52 essais), `src/modules/zwillingBericht/__tests__/bericht-1224.test.jsx`.
+Banc : `src/__tests__/zwilling-nacht-1224/ersatz-deckel-pglite.test.js` (clé, niveau déjà enregistré, 1 → 4 pour cet Ablauf seul, inverse), `src/modules/zwillingNacht/__tests__/ersatz-stufe-1224.test.jsx` (53 essais), `src/modules/zwillingBericht/__tests__/bericht-1224.test.jsx`.
 De bout en bout dans l'app montée, monde inventé : `scripts/zwilling-nacht-1224/stufe.mjs` (annonce, délai, exécution, Rückgängig ; `NEIN=1` : « Nicht einsetzen » ; `EILT=1` : trop tard pour un délai ; trois postes ouverts, un seul écrit).

@@ -56,13 +56,21 @@ describe("② l'exécuteur : la main du « Ja », ou rien", () => {
     expect(a.art).toBe("plan.ersatz"); expect(a.werte).toEqual({ weekTag: E.weekTag, block: 0, tag: 1, pi: 2, abwesender: "Person eins", ersatz: "Person zwei", ersatzMaId: "p2" });
     expect(H.handAusfuehren).toHaveBeenCalledTimes(1); expect(H.handAusfuehren.mock.calls[0][1]).toEqual({ ja: true });
   });
-  for (const [stand, satz] of [[STAND.veraltet, NICHT_GESCHRIEBEN.veraltet], [STAND.ohneRecht, NICHT_GESCHRIEBEN.ohne_recht], [STAND.gesperrt, NICHT_GESCHRIEBEN.gesperrt], [STAND.nichtGelesen, NICHT_GESCHRIEBEN.nicht_gelesen], [STAND.fehlt, NICHT_GESCHRIEBEN.angabe_fehlt], [STAND.unbekannt, NICHT_GESCHRIEBEN.sonst]]) {
+  for (const [stand, satz] of [[STAND.veraltet, NICHT_GESCHRIEBEN.veraltet], [STAND.ohneRecht, NICHT_GESCHRIEBEN.ohne_recht], [STAND.gesperrt, NICHT_GESCHRIEBEN.sonst], [STAND.nichtGelesen, NICHT_GESCHRIEBEN.nicht_gelesen], [STAND.fehlt, NICHT_GESCHRIEBEN.angabe_fehlt], [STAND.unbekannt, NICHT_GESCHRIEBEN.sonst]]) {
     it(`« ${stand} » : rien n'est écrit, la phrase fixe le dit`, async () => {
       const H = hand({ plan: stand });
       const f = await ersatzTun(E, { hand: H, stand: STANDW }).catch((x) => x);
       expect(f.sagbar).toBe(true); expect(f.message).toBe(satz); expect(H.handAusfuehren).not.toHaveBeenCalled();
     });
   }
+  it("« gesperrt » dit laquelle de ses raisons, sans nom ; les mots sont ceux de la main de l'app, un mois clos vient du serveur", async () => {
+    const { genauWarum } = await import("../ersatzTun.js"), { ersatz } = await import("../../planspiel1215/host/plan1222/hand/handgriffe/plan.js");
+    const w = { weekTag: "KW", abwesender: "Person eins", ersatz: "Person zwei", ersatzMaId: "p2" }, l = { abwesender: "Person eins", datum: "2026-12-22", funktion: "" }, krank = [{ typ: "krank", status: "genehmigt", name: "Person eins", maId: "p1", von: "2026-12-22", bis: "2026-12-22" }];
+    const f = (o) => ({ fenster: () => ({ updateWeek: () => {}, week: { tag: "KW", monday: "2026-12-21" }, stammdaten: { mitarbeiter: [{ id: "p1", name: "Person eins" }, { id: "p2", name: "Person zwei" }] }, antraege: krank, darf: () => ({ erlaubt: false, gruende: [{ text: "Urlaub genehmigt" }] }), ...o }) });
+    expect(genauWarum("gesperrt", ersatz.pruefen(w, l, f({})))).toBe("nicht_planbar"); expect(genauWarum("gesperrt", ersatz.pruefen(w, l, f({ antraege: [] })))).toBe("ohne_abwesenheit"); expect(genauWarum("gesperrt", ersatz.pruefen(w, { abwesender: "" }, f({})))).toBe("angabe_fehlt");
+    expect(genauWarum("gesperrt", ersatz.pruefen(w, { ...l, abwesender: "Person drei" }, f({})).veraltet)).toBe("veraltet"); expect(genauWarum("fehler", "Monat 2026-12 ist abgeschlossen — keine Änderung mehr möglich.")).toBe("monat_zu");
+    expect(genauWarum("gesperrt", "Etwas Neues")).toBe("sonst"); expect(genauWarum("ohne_recht", "ist abgeschlossen")).toBe("ohne_recht");
+  });
   it("une personne n'est plus dans les Stammdaten, ou la case manque : la main n'est même pas appelée", async () => {
     const H = hand();
     expect((await ersatzTun({ ...E, ersatzMaId: "weg" }, { hand: H, stand: STANDW }).catch((x) => x)).message).toBe(NICHT_GESCHRIEBEN.person);
