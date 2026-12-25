@@ -548,6 +548,7 @@
 {"schluessel":"maillauf","satz":null,"kopf":"Eine Liste der verschickten E-Mails führt die App nicht.","statt":"Verschickte Leistungsnachweise sage ich dir."},
 {"schluessel":"vertragma","satz":null,"kopf":"Deinen Vertrag kann ich dir hier nicht zeigen.","statt":"Frag im Büro danach. Deine Lohnabrechnungen findest du in deinem Bereich."},
 {"schluessel":"pausenabzug","satz":null,"kopf":"Ja, bei einer langen Schicht geht die Pause von deiner Arbeitszeit ab.","statt":"Wie viel an einem Tag abgeht, steht auf deinem Blatt „Stunden“. Stimmt etwas nicht, sag es dem Büro."},
+{"schluessel":"steuernr","satz":null,"kopf":"Die Steuernummer und die Sozialversicherungsnummer führt die App nicht.","statt":"Beide stehen beim Steuerbüro."},
 {"schluessel":"steuernrma","satz":null,"kopf":"Die Steuernummer und die Sozialversicherungsnummer einer Person führt die App nicht.","statt":"Frag die Lohnbuchhaltung."},
 {"schluessel":"attestfrist","satz":null,"kopf":"Schick die Bescheinigung vom Arzt, sobald du sie hast.","statt":"Ein Foto reicht: im Bereich Team unter „Anträge & Belege“, dann „Krankmeldung“. Bis wann sie da sein muss, sagt dir das Büro."},
 {"schluessel":"pause","satz":null,"kopf":"Eine feste Uhrzeit für die Pause steht nicht im Plan.","statt":"Beginn und Ende deiner Schicht sage ich dir. Die Pause regelt der Sakra auf der Baustelle."},
