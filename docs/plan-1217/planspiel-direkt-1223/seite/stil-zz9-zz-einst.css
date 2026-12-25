@@ -24,7 +24,7 @@ html.dos #tafelR h3+.etz,html.dos #tafelR .etg+.etz{margin-top:4px}
 html.dos #tafelR .etk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:baseline;width:100%;min-height:56px;padding:10px 12px;border:0;border-radius:var(--jo-r);background:none;text-align:left}
 html.dos #tafelR .etk:hover{background:var(--jo-hauch)}
 html.dos #tafelR .etk strong{font-size:var(--jo-14);line-height:20px;font-weight:var(--jo-ruhig);color:var(--jo-tinte);text-wrap:pretty}
-html.dos #tafelR .etk b{max-width:150px;font-size:var(--jo-14);line-height:20px;font-weight:var(--jo-fest);color:var(--jo-tinte);text-align:right;text-wrap:balance;font-variant-numeric:tabular-nums}
+html.dos #tafelR .etk b{max-width:150px;white-space:normal;overflow-wrap:anywhere;font-size:var(--jo-14);line-height:20px;font-weight:var(--jo-fest);color:var(--jo-tinte);text-align:right;text-wrap:balance;font-variant-numeric:tabular-nums}
 html.dos #tafelR .etk small{grid-column:1/-1;font-size:var(--jo-12);line-height:16px;color:var(--jo-leise)}
 html.dos #tafelR .etz.auf{margin-block:8px;background:var(--jo-hauch)}html.dos #tafelR .etz.auf .etk:hover{background:none}
 html.dos #tafelR .etz.neu .etk b{color:var(--mode)}
