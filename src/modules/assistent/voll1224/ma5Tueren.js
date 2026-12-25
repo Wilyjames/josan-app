@@ -5,7 +5,7 @@ import { nein, txt } from "../handelnBueroHilfe.js";
 export async function fotoHolen(K, dateiWaehlen, { titel, ruf, art = "Foto oder die PDF", fotos = null }) {
   if (fotos) return { ok: true, ids: fotos.ids, namen: fotos.namen };   // choisies au « Ja » donné sans réseau (jaWarten1224.js)
   const [{ frage }, { dateienVorbereiten }, { saveFile }] = await Promise.all([import("../../../lib/frage.js"), import("../../kraftstoff/belegAuswahl.js"), import("../../../lib/files.js")]);
-  const j = await frage({ titel, text: `Wähle jetzt das ${art} aus.`, okLabel: "Foto auswählen", gefahr: false }); const l = j && j.ok !== false ? await (K.dateiWaehlen || dateiWaehlen)() : []; if (!l.length) return nein("abgebrochen", "Kein Foto ausgewählt. Es ist nichts gesendet.");
+  const j = K.dateiDa || await frage({ titel, text: `Wähle jetzt das ${art} aus.`, okLabel: "Foto auswählen", gefahr: false }); const l = j && j.ok !== false ? await (K.dateiWaehlen || dateiWaehlen)() : []; if (!l.length) return nein("abgebrochen", "Kein Foto ausgewählt. Es ist nichts gesendet.");
   const { neue, abgelehnt } = await dateienVorbereiten(l); if (abgelehnt.length || !neue.length) return nein("datei", "Diese Datei lässt sich nicht lesen. Es ist nichts gesendet."); const ids = neue.map((_, i) => `file-${ruf}-${i}`); for (let i = 0; i < ids.length; i += 1) await saveFile(ids[i], neue[i]); return { ok: true, ids, namen: neue.map((d) => d.name) };
 }
 const satz = (e, sonst) => nein("nicht_gesendet", `${txt(e && e.message).replace(/[\s.]+$/u, "") || sonst}. Es ist nichts gesendet.`);
