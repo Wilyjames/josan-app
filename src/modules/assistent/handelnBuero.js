@@ -75,20 +75,21 @@ async function belegLesen(o) {
 
 async function lnLesen(o) {
   const wochen = wochenLesen(o.satz, o.welt, o.jetzt); if (!wochen) return { halt: "Diese Woche ist im Plan nicht geladen." };
-  const [ln, { lnBaustellenboxen, verantwortlicheDerBox }] = await Promise.all([o.lesen.ln(), import("../ln/management.js")]);
+  const [ln, { lnBaustellenboxen, verantwortlicheDerBox }, { lnStandVon }, { lnVorhanden }] = await Promise.all([o.lesen.ln(), import("../ln/management.js"), import("../ln/lnZahlen1223.js"), import("../ln/logic.js")]); let liegt = 0;
   if (!ln) return { halt: "Die Leistungsnachweise sind nicht gelesen. Es wird nichts gesendet." };
   const heute = berlinTag(o.jetzt); const boxen = []; const ohne = []; const k = klein(o.satz);
   for (const w of wochen) for (const b of lnBaustellenboxen(w, ln, sdVon(o.welt), null)) {
     const bis = b.bis ? isoDay(b.bis) : ""; if (!b.needsLn || !bis || bis >= heute) continue;            // le chantier court encore : rien à réclamer
+    const fehlt = (b.tage || []).filter((x) => b.zaehlendTage.includes(x.d) && lnStandVon({ ...x, needsLn: !lnVorhanden(x.lnStatus) }, o.jetzt) === "fehlt").map((x) => isoDay(x.dd)); if ((b.tage || []).length && !fehlt.length) { liegt += 1; continue; }   // Z0 25.12 : alles schon abgegeben, es wartet nur auf die Prüfung ; niemand wird gemahnt
     const v = verantwortlicheDerBox(w, b.bi, sdVon(o.welt)); const empfaenger = v.personen.filter((p) => p.id);
-    (empfaenger.length ? boxen : ohne).push({ key: b.key, tag: w.tag, bi: b.bi, titel: b.title, anr: b.anr, von: b.von ? isoDay(b.von) : null, bis, empfaenger: empfaenger.map(({ id, name }) => ({ id, name })), ganzesTeam: v.ganzesTeam });
+    (empfaenger.length ? boxen : ohne).push({ key: b.key, tag: w.tag, bi: b.bi, titel: b.title, anr: b.anr, von: b.von ? isoDay(b.von) : null, bis, empfaenger: empfaenger.map(({ id, name }) => ({ id, name })), ganzesTeam: v.ganzesTeam, fehlt });
   }
   const { personen, mehrdeutig } = personenImSatz(o.satz, maVon(o.welt)); if (mehrdeutig.length) return { halt: homonym(mehrdeutig) };
   const kurzOrt = orteImSatz(o.satz, o.welt).map(klein); const genannt = boxen.filter((b) => k.includes(klein(b.titel)) || kurzOrt.includes(klein(b.titel))); const nur = (genannt.length ? genannt : boxen).filter((b) => !personen.length || b.empfaenger.some((e) => personen.some((p) => p.maId === txt(e.id))));
-  const zeilen = [["Woche", wochenWort(wochen)]]; const offen = ohne.length ? [`Bekommt nichts, weil keine eindeutige Person gefunden ist: ${ohne.map((b) => b.titel).join(", ")}`] : [];
-  if (!nur.length) return { halt: ohne.length ? offen[0] : "In diesen Wochen fehlt kein Leistungsnachweis.", zeilen };
-  return { offen, zeilen: [...zeilen, ...nur.map((b) => [`${b.titel}, ${anzeigeTag(b.von)} bis ${anzeigeTag(b.bis)}`, `${b.empfaenger.map((p) => p.name).join(", ")}${b.ganzesTeam ? " (ganzes Team)" : ""}`])],
-    schritt: { porte: BUERO_TUER.LN, args: { boxen: nur }, text: nur.length === 1 ? `Den Leistungsnachweis für ${nur[0].titel} anfordern` : `${nur.length} Leistungsnachweise anfordern` } };
+  const zeilen = [["Woche", wochenWort(wochen)]]; const offen = ohne.length ? [`Bekommt nichts, weil keine eindeutige Person gefunden ist: ${ohne.map((b) => b.titel).join(", ")}`] : []; if (liegt) offen.push(liegt === 1 ? "Eine Baustelle ist nicht dabei: Dort ist alles abgegeben und wartet auf die Prüfung." : `${liegt} Baustellen sind nicht dabei: Dort ist alles abgegeben und wartet auf die Prüfung.`);
+  if (!nur.length) return { halt: offen.length ? offen[0] : "In diesen Wochen fehlt kein Leistungsnachweis.", zeilen };
+  return { offen, zeilen: [...zeilen, ...nur.map((b) => [`${b.titel}, ${anzeigeTag(b.von)} bis ${anzeigeTag(b.bis)}`, `${b.empfaenger.map((p) => p.name).join(", ")}${b.ganzesTeam ? " (ganzes Team)" : ""}${(b.fehlt || []).length ? `; fehlt: ${b.fehlt.map((x) => `${x.slice(8, 10)}.${x.slice(5, 7)}.`).join(", ")}` : ""}`])],
+    schritt: { porte: BUERO_TUER.LN, args: { boxen: nur.map(({ fehlt: _f, ...b }) => b) }, text: nur.length === 1 ? `Den Leistungsnachweis für ${nur[0].titel} anfordern` : `${nur.length} Leistungsnachweise anfordern` } };
 }
 
 /** « Erinnere die Verwaltung an die offene Miete » : une Abteilung, pas une personne → une Aufgabe pour elle (A5, 24.12.). */
