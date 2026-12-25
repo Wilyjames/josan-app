@@ -69,6 +69,9 @@ const STAU = (() => {
     stunden: ['Mehr oder weniger Stunden als geplant', 'weichen die Stunden vom Plan ab', 'Ein Vergleich von Plan und Arbeit. Der Lohn prüft ihn.', 'hinweis'],
     kenntnis: ['Zur Kenntnis', 'gibt es etwas zur Kenntnis', 'Hier ist nichts zu tun.', 'hinweis'],
   }, UR = Object.keys(U);
+  /* Ein Fenster je Ursache, ein Titel in einer Zeile (Chef, 25.12.2026, ULTRA-PREMIUM-1225.md ④). Was hier fehlt, ist schon kurz ; der ganze Name bleibt im Titel zum Zeigen und im Verlauf. Ohne Schalter gilt überall der ganze Name. */
+  const KURZ = { lohn: 'Lohnschritt offen', ln: 'LN fehlt', absage: 'Ersatz fehlt', nachweis: 'Nachweis nicht gültig', fahrzeug: 'Fahrzeug nicht bereit', uebernahme: 'Unterschrift fehlt', ablauf: 'Ablauf steht', antwort: 'Antwort überfällig', abwesend: 'Abwesenheit offen', aufenthalt: 'Aufenthalt offen', haus: 'Unterkunft klären', fahrt: 'Fahrt fehlt', durch: 'Durchführung offen', pruefen: 'Prüfung offen', projekt: 'Auftrag fehlt', konto: 'Zugang klären', lager: 'Ausgabe fehlt', material: 'Material fehlt', rueckgabe: 'Rückgabe offen', uebergabe: 'Übergabe klären', spaet: 'Frist vorbei', alt: 'Über 30 Tage offen', stunden: 'Stunden weichen ab', plan: 'Plan nicht gesendet' };
+  const titel = u => (DOS.an && KURZ[u]) || U[u][0];
   const TAGE_ALT = 30, tageVon = o => +((/(\d+) Tag/.exec(o.g || '') || [])[1] || 0), istMeldung = o => o.a === 'signal' && (L(o.b).some(b => /^(Erledigt|Gelesen)$/.test(b[0])) || /^(Offen seit|Seit \d+ Tagen? überfällig|Heute eingegangen|\d+ Meldungen? wart)/.test(o.g || ''));
   /* Die erste Regel, die passt, gilt. t: Grund, kurzer Stand und Name ; o.z: x rot, w gelb */
   const REGEL = [
@@ -190,6 +193,6 @@ const STAU = (() => {
   /** Der Text neben der großen Zahl: „Schichten stehen still“ ; eine Meldung und ein Hinweis nennen sich selbst */
   const klT = (k, l) => { const t = KL[k][l.length === 1 ? 0 : 1]; if (/^(meldung|hinweis)$/.test(k)) return t; const v = wovon(l); return v.ein ? `${v.ein} ${t}` : `${t}<small>${v.teile}</small>`; };
   const wort = d => { const q = von(d), o = OBJ[d]; return !q ? '' : q.kl === 'meldung' ? (o.z === 'x' ? 'Frist vorbei' : 'nicht bestätigt') : q.kl === 'hinweis' ? 'Hinweis' : q.kl === 'termin' ? 'kommt noch' : ''; };
-  return { KL, KLR, U, von, haus, alle, einmal, raumMal, mal, malT, wer, namen, dran, satz, sache, nurZahl, wovon, klT, wort, gross, tsd, name: d => (von(d) ? U[von(d).u][0] : ''), hilft: d => (von(d) ? U[von(d).u][2] : '') };
+  return { KL, KLR, U, titel, von, haus, alle, einmal, raumMal, mal, malT, wer, namen, dran, satz, sache, nurZahl, wovon, klT, wort, gross, tsd, name: d => (von(d) ? U[von(d).u][0] : ''), hilft: d => (von(d) ? U[von(d).u][2] : '') };
 })();
 window.STAU = STAU;   // für die Proben (abnahme/test-25)
