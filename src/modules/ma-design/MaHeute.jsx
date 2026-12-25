@@ -28,7 +28,7 @@ import { heuteSchichten, heuteHauptSchicht, schichtPhase, wocheMoSo, alleszurSch
   aufgabenRing, fristHeuteZahl, fgDerSchicht, ohneHomonymSchichten } from "../maHeute/logic.js";
 import { fahrgemeinschaftenRepository } from "../fahrgemeinschaft/repository.js"; import { useMitHandfahrten } from "../fahrgemeinschaft/handfahrtenHeute1223.js";
 import { isoDay } from "../../lib/dates.js"; import { heuteAntraegeLesen } from "./heuteAntraege.js"; import { buildAbsences, isAbsent } from "../../lib/woche.js"; import { krankTeile, mitEigenerKrankmeldung } from "./krankHeute1223.jsx"; import { mappeOhneAbwesenheit } from "../maHeute/ohneAbwesenheit.js"; import { naechsteDa } from "./naechsteDa1224.js";   // A2-ma-15 · Z5 23.12
-import { useHeuteAufgaben } from "../maHeute/aufgabenQuellen.js"; import { knopfFuer, maKnoepfeAn } from "../maHeute/knoepfe1224.js"; import { LoesZeile } from "../maHeute/components/LoesKnopf.jsx"; import { zeitBerlinMaAn, uhrBerlin, kurzTagBerlin, sonntagBerlin, morgenBerlin } from "../../lib/zeitBerlinMa1218.js";   // V2-MZ LOT 2 (18.12) : fix:zeit_berlin_ma_1218, AUS = rien
+import { useHeuteAufgaben } from "../maHeute/aufgabenQuellen.js"; import { knopfFuer, maKnoepfeAn } from "../maHeute/knoepfe1224.js"; import { LoesZeile, RueckKnopf } from "../maHeute/components/LoesKnopf.jsx"; import { zeitBerlinMaAn, uhrBerlin, kurzTagBerlin, sonntagBerlin, morgenBerlin } from "../../lib/zeitBerlinMa1218.js";   // V2-MZ LOT 2 (18.12) : fix:zeit_berlin_ma_1218, AUS = rien
 import { useMaBaustellen, useSchichtUnread } from "../chat/hooks.js";
 import { useSonstigeAntraege } from "../antraege/hooks.js";
 import { puenktlichkeitInfo, checkinTagFehler } from "../antraege/logic.js";
@@ -209,14 +209,14 @@ export function AufgabenKarte({ liste = [], erledigt = 0, titel = "Noch offen", 
             const inhalt = (<>
                 <span className="mx-tic" style={COL[col]}><Ic n={ic} /></span>
                 <span className="mx-tx"><b>{z.zahl ? `${z.zahl} ` : ""}{tt(z.verb)}</b>{z.sub ? <small>{z.sub}</small> : null}</span>
-                {z.due ? <span className={fristKlasse(z)}>{tt(z.due)}</span> : null}</>); const k = knopf ? knopf(z) : null; if (k) return <LoesZeile key={z.id} z={z} k={k} fristKlasse={fristKlasse(z)} bild={<span className="mx-tic" style={COL[col]}><Ic n={ic} /></span>} onGetan={(text) => setGetan((l) => [...l.filter((x) => x.id !== z.id), { id: z.id, verb: z.verb, text }])} />;
+                {z.due ? <span className={fristKlasse(z)}>{tt(z.due)}</span> : null}</>); const k = knopf ? knopf(z) : null; if (k) return <LoesZeile key={z.id} z={z} k={k} fristKlasse={fristKlasse(z)} bild={<span className="mx-tic" style={COL[col]}><Ic n={ic} /></span>} onGetan={(text, zurueck = null) => setGetan((l) => [...l.filter((x) => x.id !== z.id), { id: z.id, verb: z.verb, text, zurueck }])} />;
             // Sans porte (viewAs) : la ligne se lit, elle n'est pas un bouton grisé (A 16:11Z).
             return z.tuer
               ? <button type="button" key={z.id} className="mx-task" data-anker="start.ma.tun" data-id={z.id} onClick={z.tuer}>{inhalt}</button>
               : <div key={z.id} className="mx-task" data-anker="start.ma.tun" data-id={z.id}>{inhalt}</div>;
           })}
         </div>)) : <LeerOderFehlerSchalter quelle={quelle} className="mx-lead"><p className="mx-lead" data-anker="start.ma.alles">✓ {tt(leerText)}</p></LeerOderFehlerSchalter>}
-      {getan.filter((x) => !liste.some((z) => z.id === x.id)).map((x) => <div key={x.id} className="mx-done-l" role="status" data-anker="loesen.getan"><Ic n="check" />{tt(x.verb)}: {tt(x.text)}</div>)}{erledigt > 0 ? <div className="mx-done-l" data-anker="heute.erledigt"><Ic n="check" />{erledigt} {tt("heute erledigt")}</div> : null}
+      {getan.filter((x) => !liste.some((z) => z.id === x.id)).map((x) => <div key={x.id} className="mx-done-l" role="status" data-anker="loesen.getan"><Ic n="check" />{x.zurueck ? <span className="mx-loes-g">{tt(x.verb)}{/\?$/.test(x.verb) ? " " : ": "}{tt(x.text)}</span> : <>{tt(x.verb)}{/\?$/.test(x.verb) ? " " : ": "}{tt(x.text)}</>}{x.zurueck ? <RueckKnopf zurueck={x.zurueck} onZurueck={() => setGetan((l) => l.filter((y) => y.id !== x.id))} /> : null}</div>)}{erledigt > 0 ? <div className="mx-done-l" data-anker="heute.erledigt"><Ic n="check" />{erledigt} {tt("heute erledigt")}</div> : null}
     </section>);
 }
 
