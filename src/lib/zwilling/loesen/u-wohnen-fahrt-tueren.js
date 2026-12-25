@@ -48,6 +48,11 @@ async function bedarfe(ids, W, namen = {}) {
     je.set(id, l.filter((p) => p.kw === kw).filter((p) => { const k = `${p.id}|${p.kw}`; if (vergeben.has(k)) return false; vergeben.add(k); return true; }));
   } return je;
 }
+/** Nur lesen, für den Beweis nach dem Druck (beweis-ressourcen.js) : → Map(id → [Bedarf]) | null */
+export async function wohnBedarf(ids, namen) {
+  const W = await WF_HAUS.welt(); if (!W) return null; const R = await WF_HAUS.entscheidung(), E = R && R.liste ? L(await R.liste()).filter((e) => e && !e.zurueckgenommen && !e.ruecknahmeAm && txt(e.wahl) === "fahrt") : [];   // « fährt täglich » ist entschieden, auch ohne Bett
+  const je = await bedarfe(ids, W, namen); for (const [id, l] of je) je.set(id, l.filter((p) => !E.some((e) => txt(e.mitarbeiterId) === txt(p.maId) && gleich(e.baustelle, p.baustelle) && txt(e.von) <= (txt(p.bis) || "9999") && txt(p.von) <= (txt(e.bis) || "9999")))); return je;
+}
 const offeneIds = async (ids, namen) => { const W = await WF_HAUS.welt(); if (!W) return null; const je = await bedarfe(ids, W, namen); return ids.filter((id) => je.get(id).length); };
 async function haeuserWahl({ dinge, namen }) {
   const W = await WF_HAUS.welt(); if (!W) return []; const { haeuserInDerNaehe } = await import("../../../modules/unterkunft/ukBedarf.js"), l = [...(await bedarfe(L(dinge), W, namen)).values()].flat(); if (!l.length) return [];

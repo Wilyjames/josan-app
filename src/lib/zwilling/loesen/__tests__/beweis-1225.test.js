@@ -33,6 +33,9 @@ describe("der Lauf", () => {
     let offen = false; const lagen = vi.fn(async () => M1({ [nl.dinge[0].id]: offen ? { offen: true, grund: "Hier fehlt noch jemand." } : { offen: false } })), u = uhrwerk(), s = []; await beweisStarten(nl, (b) => s.push(b), { lesen: lagen, ...u, jetzt: () => am });
     expect(s[0].stand).toBe("liest"); await u.weiter(); expect(s.at(-1).satz).toBe("Gelöst um 14:05 · geprüft"); expect(u.l[0][1]).toBe(300000); offen = true; await u.weiter(); expect(s).toHaveLength(2); await u.weiter(); expect(lagen).toHaveBeenCalledTimes(3); expect(s.at(-1)).toMatchObject({ stand: "offen", satz: "Wieder offen: Hier fehlt noch jemand.", offen: [["meldung:1", "Hier fehlt noch jemand."]] });
   });
+  it("nur erinnert, und beim ersten Blick schon gelöst : erst ein zweiter Blick darf es sagen", async () => {
+    let n = 0; const u = uhrwerk(), s = []; await beweisStarten({ ...nl, porte: "rsScheinFragen" }, (b) => s.push(b), { lesen: async () => { n += 1; return M1({ [nl.dinge[0].id]: n < 2 ? { offen: false } : { offen: true, grund: "Der Führerschein läuft bald ab." } }); }, ...u, jetzt: () => am }); await u.weiter(); expect(s).toHaveLength(1); await u.weiter(); expect(s.at(-1)).toMatchObject({ stand: "wartet", satz: "Der Führerschein läuft bald ab." });
+  });
   it("die Lesung fällt : ungelesen, nie gelöst ; « Neu lesen » liest sofort ; aus : Schluss", async () => {
     let n = 0; const u = uhrwerk(), s = [], x = await beweisStarten(nl, (b) => s.push(b), { lesen: async () => { n += 1; if (n < 2) throw new Error("weg"); return M1({ [nl.dinge[0].id]: { offen: false } }); }, ...u, jetzt: () => am }); await u.weiter(); expect(s.at(-1).stand).toBe("ungelesen"); await x.neu(); expect(s.at(-1).stand).toBe("geprueft"); const m = s.length; x.aus(); while (u.l.length) await u.weiter(); expect(s).toHaveLength(m);
   });

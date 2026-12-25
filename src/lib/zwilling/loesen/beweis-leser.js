@@ -3,6 +3,8 @@
 //  Jeder Leser fragt die QUELLE noch einmal und urteilt mit derselben Regel, die das Problem gezeigt hat. Eine gefallene Lesung wirft : daraus wird « nicht gelesen », nie « gelöst ».
 //  Für eine Ursache ohne Leser gibt es keinen Beweis, und die Seite behauptet keinen (leserFuer → null).
 // ============================================================
+import { kennt, ressourcen } from "./beweis-ressourcen.js";
+
 const L = (x) => (Array.isArray(x) ? x.filter(Boolean) : []), txt = (x) => String(x ?? "").trim();
 const FEHLT = (was) => new Error(`${was} nicht gelesen`);
 
@@ -78,7 +80,8 @@ const LESER = [
   [["person", "absage", "niemand", "doppelt"], nur(PLATZ), posten], [["zusage"], nur(SCHICHT), zusage],
   [["pruefen", "beleg"], nur(/^anfrage:/), anfrage], [["ja", "abwesend"], nur(/^(?:antrag|abwesenheit):/), antrag],
 ];
+/** Fuhrpark, Material, Unterkunft, Fahrgemeinschaft : die Art des Dings entscheidet, nicht die Ursache (beweis-ressourcen.js, A4). */
 /** Der Leser für diese Sachen ; null : hierfür gibt es noch keinen. */
-export function leserFuer(ursache, dinge) { const x = LESER.find(([u, passt]) => u.includes(ursache) && passt(dinge)); return x ? x[2] : null; }
+export function leserFuer(ursache, dinge) { const x = LESER.find(([u, passt]) => u.includes(ursache) && passt(dinge)); return x ? x[2] : kennt(ursache, dinge) ? ressourcen : null; }
 /** → Map(id → LAGE | null) ; wirft, wenn eine Quelle nicht gelesen ist. */
 export const lageLesen = (ursache, dinge, Q = QUELLE) => leserFuer(ursache, dinge)(ursache, dinge, Q);

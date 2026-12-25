@@ -31,4 +31,6 @@
 4. Le problème est encore là, ou revient dans la demi-heure : « Wieder offen: … », et les boutons de solution reviennent.
 5. La lecture tombe : « Noch nicht nachgelesen » avec « Neu lesen ». Jamais un succès.
 
-Pour une cause sans lecteur (véhicule, Leistungsnachweis, Rechnung, Lohn, Unterkunft …), rien n'est affirmé : la ligne reste comme hier. La liste est dans `beweis-leser.js`.
+Fuhrpark, Material, Unterkunft et Fahrgemeinschaft (`beweis-ressourcen.js`) : jugés par le modèle qui a montré le problème, sur des sources relues. Une chose disparue ne compte comme réglée que si la source la connaît.
+
+Pour une cause sans lecteur (Leistungsnachweis, Rechnung, Lohn …), rien n'est affirmé : la ligne reste comme hier. La liste est dans `beweis-leser.js`.
