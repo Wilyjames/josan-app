@@ -15,7 +15,7 @@
        fahrten   [{ tag, b, beginn, ab, fzi | fz, fahrer, mit: [N], durch?, quelle }]   ab = Abfahrt laut Fahrgemeinschaft ; durch = als durchgeführt gemeldet ; fzi = Platz des Fahrzeugs im Fuhrpark (OBJ), fz = K
        ist       [{ p, b, von, bis, pausen?: [[von, bis]], quelle }]           geprüfte Arbeitszeit
        meldungen [{ p, b, id: Schicht, ab, da, ende, anwesend?, quelle }] | null    unterwegs, vor Ort, Feierabend ; null = nicht zu lesen
-       vorgaenge [{ id, art, name, quelle, schritte: [{ ab, zustand, ort | weg, text }] }]   Leistungsnachweis (ln), Nachricht, Aufgabe, Auftrag des Zwillings. Vor dem ersten Schritt: 'nicht_da', die Figur ist nicht zu sehen
+       vorgaenge [{ id, art, name, quelle, schritte: [{ ab, zustand, ort | weg, text }] }]   Leistungsnachweis (ln), Nachricht, Aufgabe, Anforderung, Auftrag des Zwillings ; faden? = der Chat, den dieses Profil öffnen darf (team-oeffnen), steht dann auch an der Spur. Vor dem ersten Schritt: 'nicht_da', die Figur ist nicht zu sehen
    Regeln: Abwesenheit geht vor Plan. Gemeldet geht vor Plan. Wer nicht eingeteilt ist, heißt 'frei' an seinem Platz (im gebuchten Bett oder am eigenen Platz) ; ob er schläft, weiß die App nicht, also sagt es niemand.
      Fahrzeit = Abfahrt der Fahrgemeinschaft ; sonst Entfernung der App durch ihr Tempo ; sonst fehlt sie. Der Rückweg dauert so lange wie der Hinweg. */
 const PISTEN = (() => {
@@ -193,7 +193,7 @@ const PISTEN = (() => {
     for (const v of L(D.fk.vorgaenge)) {
       const l = L(v && v.schritte).filter(x => x && Number.isFinite(x.ab) && !x.ort !== !x.weg).sort((x, y) => x.ab - y.ab); if (!l.length || l[0].ab >= BIS) continue; const q = band(VON), wo = x => (x.weg ? { weg: x.weg } : { ort: x.ort }), qv = t => Q((v.quelle || {}).art || v.art, (v.quelle || {}).id || v.id, t);
       l.forEach(x => merke(v.art, x.ab)); q.zu(Math.min(l[0].ab, BIS), { zustand: 'nicht_da', ort: l[0].ort || l[0].weg.von, stand: 'gemeldet', quelle: qv(l[0].ab), text: 'gibt es noch nicht' });
-      l.forEach((x, k) => q.zu(Math.min(k + 1 < l.length ? l[k + 1].ab : BIS, BIS), { zustand: x.zustand, ...wo(x), stand: x.zustand === 'unbekannt' ? 'fehlt' : 'gemeldet', quelle: qv(x.ab), text: x.text || (x.zustand === 'unbekannt' ? 'Die Uhrzeit fehlt' : '') })); aus.push({ id: v.id, art: v.art, name: v.name || '', s: q.s });
+      l.forEach((x, k) => q.zu(Math.min(k + 1 < l.length ? l[k + 1].ab : BIS, BIS), { zustand: x.zustand, ...wo(x), stand: x.zustand === 'unbekannt' ? 'fehlt' : 'gemeldet', quelle: qv(x.ab), text: x.text || (x.zustand === 'unbekannt' ? 'Die Uhrzeit fehlt' : '') })); aus.push({ id: v.id, art: v.art, name: v.name || '', ...(v.faden ? { faden: v.faden } : {}), s: q.s });
     }
     /* ---------- Jede Geste der App: ein Blatt geht zu ihrer Minute von dem, der sie gemacht hat, dorthin, wo sie gilt (event_log). Eine Spur je Weg ; zwei Gesten in derselben Minute auf demselben Weg liegen nebeneinander, dreißig gleiche sind ein Blatt mit ihrer Zahl ---------- */
     const wege = new Map(), schonK = new Set(); for (const e of L(ein.verlauf)) {
