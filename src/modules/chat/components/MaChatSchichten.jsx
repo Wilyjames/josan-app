@@ -39,7 +39,7 @@ import ReaktionenUnter from "./Reaktionen.jsx"; import { useReaktionen } from ".
 import MeinStatus, { StatusPuce } from "./ChatStatus.jsx"; import { useFadenStatus } from "../useFadenStatus.js";
 // 07.11.2026 · B.ma2 t-2 : les Umfragen (ma_chat_umfragen) — la carte dans la bulle, le formulaire sous le fil.
 // 07.11.2026 · B.ma2 t-3 : les Sprachnachrichten (ma_chat_sprachnachrichten) — 🎤 dans la rangée d'envoi, le lecteur dans la bulle.
-import SpracheAufnahme, { SpracheBlase } from "./ChatSprache.jsx"; import { spracheRepository } from "../sprache/repository.js";
+import { namenDesFadens, useChatDiktat } from "../diktat/useChatDiktat.js"; import { ChatDiktatKnopf, ChatDiktatZeile } from "../diktat/ChatDiktat.jsx"; import SpracheAufnahme, { SpracheBlase } from "./ChatSprache.jsx"; import { spracheRepository } from "../sprache/repository.js";
 import { spracheFehler, spracheText, welleNormieren, neueSpracheId, SPRACHE_MAX_MS, spracheAbgelaufen } from "../sprache/vertrag.js";
 // 07.11.2026 · B.ma2 t-4 : le Termin (RSVP, ma_chat_termine) — 📎 › 📅 Termin, la carte dans la bulle.
 import { TerminKarte, TerminErstellen } from "./ChatTermin.jsx"; import { useTermine } from "../useTermine.js"; import { neueTerminId, terminText } from "../termine.js";
@@ -402,7 +402,7 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
   const [terminNeu, setTerminNeu] = useState(false);
   const terminIdRef = useRef(null);   // une rédaction, un Termin : le rejeu après coupure retombe sur le même
   // 07.11.2026 · T2-a : un fil ouvert par « Einreichen » commence par son début de message.
-  const [txt, setTxt] = useState(() => aktiv.vorlage || "");
+  const [txt, setTxt] = useState(() => aktiv.vorlage || ""); const diktFeld = useRef(null); const dikt = useChatDiktat({ setText: setTxt, feld: () => diktFeld.current, faden: aktiv.konvId, mitarbeiter: true, namen: () => namenDesFadens(aktiv, name) });
   // 07.11.2026 · T2-a (v13-5) : le fil prend tout l'écran du téléphone, sans cadre.
   const [vollbild, setVollbild] = useState(false);
   // étape 3 (B 7z9i b) : depuis un fil d'Abteilung, la feuille « Anträge & Belege » commence par « Hier im Chat ».
@@ -802,7 +802,7 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
           {umfrageNeu && <UmfrageErstellen tt={tt} onErstellen={umfrageSenden} onAbbrechen={() => { setUmfrageNeu(false); umfrageIdRef.current = null; }} />}
           {terminNeu && <TerminErstellen tt={tt} onErstellen={terminSenden} onAbbrechen={() => { setTerminNeu(false); terminIdRef.current = null; }} />}
           {umfrageFehlerText && <div className="chat-note" role="alert">{umfrageFehlerText}</div>}
-          {!nimmtAuf && <textarea className="inp chat-ta" rows={3}
+          <ChatDiktatZeile d={dikt} text={txt} />{!nimmtAuf && <textarea ref={diktFeld} className="inp chat-ta" rows={3}
             placeholder={art === "direkt"
               ? tt("Privatnachricht schreiben …")
               : art === "abteilung"
@@ -820,7 +820,7 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
               onChange={(e) => { const f = e.target.files && e.target.files[0]; e.target.value = ""; if (f) { setAnhang(f); anhangRef.current = null; schluesselRef.current = null; } }} />
             {/* 07.11.2026 · T2-a (v13-4) : dans un chat, le ＋ est un trombone « Anhängen » — fichiers seulement, jamais d'Antrag. */}
             <SpracheAufnahme tt={tt} onSenden={spracheSenden} onPhase={setSprachPhase} />
-            {!nimmtAuf && <>
+            {!nimmtAuf && <><ChatDiktatKnopf d={dikt} klasse="btn-ghost sm" zu={busy} />
             <button className="btn-ghost sm" data-anker="ma-chat.anhaengen" title={tt("Foto / Datei anhängen")} aria-label={tt("Anhängen")} aria-expanded={anhMenu} onClick={() => setAnhMenu((o) => !o)}>📎 <span className="chat-anh-txt">{tt("Anhängen")}</span></button>
             {/* étape 3 (B 7z9i c) : 📷 ouvre directement l'appareil photo (capture="environment") ; la galerie reste dans 📎. */}
             <button type="button" className="btn-ghost sm" data-anker="ma-chat.anhaengen.kamera" aria-label={tt("Kamera")} title={tt("Kamera")} onClick={() => anhWaehlen("kamera")}>📷</button>
