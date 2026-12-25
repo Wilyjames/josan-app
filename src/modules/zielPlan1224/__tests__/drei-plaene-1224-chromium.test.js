@@ -52,7 +52,7 @@ window.__gelernt = (karte, rolle) => {
   for (const b of weeks[0].blocks) for (let d = 0; d < 7; d++) { if (b.titles[d] !== "Baustelle 01") continue; const r = b.pers.find((p) => p.perDay[d] && p.perDay[d].gemeldet); if (r) r.perDay[d].abgerechnet = r.perDay[d].gemeldet; }
   if (window.__root) window.__root.unmount();
   window.__root = createRoot(document.getElementById("wurzel"));
-  window.__root.render(h(DreiPlaene, { stand: { weeks, sd: W.stammdaten, verf: null }, heute: "2026-11-30", rolle, ziel: { baustelle: "Baustelle 01", montag: "2026-11-30" }, anfahrtVon: ANFAHRT }));
+  window.__root.render(h(DreiPlaene, { stand: { weeks, sd: W.stammdaten, verf: null }, heute: "2026-11-30", rolle, ziel: { baustelle: "Baustelle 01", montag: "2026-11-30", zusaetzlich: true }, anfahrtVon: ANFAHRT }));
 };
 window.__zeigen = (karte, rolle, ziel) => {
   _readFromFuerBank(karte); schalterLeserSetzen(() => karte);
@@ -206,6 +206,7 @@ describe("zwilling:ziel_drei_plaene_1224 · la page · Chromium", () => {
     if (!c.browser) return t.skip(c.grund);
     const { page, ctx, fehler } = await seite({ breite, dunkel, karte: {}, dsf: ZIEL ? 2 : 1 });
     await page.evaluate(([k, z]) => window.__mitTueren(k, "chefin", z, [["100 SI"], ["150 SA"], ["300 SAS", "Testperson 999"]]), [AN, { ...BUT, von: "06:00", bis: "14:00" }]);
+    await page.waitForSelector("[data-schon-da]", { timeout: 60000 }); expect(await page.textContent("[data-schon-da]")).toBe("1 ist schon da, 2 werden gesucht. Stattdessen 3 zusätzliche einplanen"); await bild(page, `da-${breite}-${dunkel ? "dunkel" : "hell"}`); await page.click("[data-zusaetzlich]"); await page.waitForFunction(() => /kommt dazu/.test((document.querySelector("[data-schon-da]") || {}).textContent || ""));
     await page.waitForSelector(".v2e-karte[aria-busy=false]", { timeout: 60000 }); const vorher = await page.evaluate(() => [JSON.stringify(window.__lager.weeks), window.__lager.weeks[1].blocks.length]);
     await page.click('[data-plan-wahl="A"]'); await page.click("[data-plan-uebernehmen]"); await page.waitForSelector("[data-vor]");
     expect(await page.textContent("[data-vor] dl")).toContain("Im Planfüllt 10 offene Posten in Baustelle X (Mo, Di, Mi, Do, Fr); neuer Eintrag für 5 weitere Posten (Mo, Di, Mi, Do, Fr)");

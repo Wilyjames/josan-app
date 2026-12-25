@@ -1,15 +1,13 @@
-# zwilling:dossier_1225 — Ein Dossier, vom Problem bis zum Beweis (25.12.2026, ordre du Chef)
+# `zwilling:dossier_1225` — un dossier, du problème à la preuve
 
-**Clé** : `read_from["zwilling:dossier_1225"] = "an"` — **livrée AUS** (absente). Seul « an » exact allume. COORD l'allume. Clé commune à plusieurs fenêtres (DOSSIER-SMART-1225.md).
+**État livré : AUS** (ordre du Chef du 25.12.2026, 01:48 et 01:56 ; concept : `docs/plan-1217/compte4/reprise-1224/DOSSIER-SMART-1225.md`). Lue par le client seul ; aucune migration, aucun droit changé.
 
-**Retour / Rückweg** : « aus » ou absente → l'écran d'hier. SQL : `update public.app_config set value = value - 'zwilling:dossier_1225' where key = 'read_from';`
+- **AUS** : tout reste comme avant, dans la ville comme dans l'app.
+- **AN, dans la ville** (`host/buehne.js` envoie `ZUSATZ.dossier1225` avec chaque lecture, la dernière gardée comprise ; `seite/ruhe-grund.js`, `DOS.an`) :
+  - la bande des neuf moteurs garde sa place et sa hauteur, en trois groupes repliables : Verstehen, Entscheiden, Kontrollieren (`seite/motoren-vorn.js`) ;
+  - chaque moteur dit d'abord ce qu'il pense du cas ouvert ; sans réponse, il ne dit rien ;
+  - « Jetzt | Danach » : la même carte, une touche, les lieux qui changent s'allument (`seite/dossier-stadt.js`) ; jaune tant qu'une Zusage manque, vert seulement quand rien ne manque ;
+  - rien ne bouge sans événement ; mouvement réduit = état final.
+- D'autres fenêtres lisent la même clé pour leur part (voir le concept).
 
-## Ce que la clé AN change
-
-- « Ein Ziel, drei Pläne » (`src/modules/zielPlan1224/nachJa.js`, ZWILLING-SMART-4) : la carte montre « Was passiert nach dem Ja? » en cinq lignes (Wochenplan, Material, Unterkunft, Fahrten, Team informieren). Le bouton « Einsetzen und alles mitregeln » fait les cinq en un appui, message au Team compris ; un seul « Rückgängig ».
-- Le plan a changé entre-temps : rien n'est écrit, la semaine se relit et les trois plans se refont.
-
-## Ce que la clé ne change pas
-
-Les droits, le calcul, les portes d'écriture, l'envoi (celui de « Plan senden »).
-Essai : `src/modules/zielPlan1224/__tests__/nach-ja-1225.test.js`.
+**Retour** : `aus`. **Bancs** : `src/modules/planspielFassung/direkt/__tests__/dossier-schalter-1225.test.js`, `src/modules/planspielFassung/host/__tests__/host.test.js`.

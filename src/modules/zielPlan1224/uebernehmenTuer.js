@@ -118,7 +118,7 @@ export function zielPlanTueren({ repo = hausRepo, verlauf = hausVerlauf, monatZu
       const n = neu == null ? null : r.woche.blocks[neu], steht = (g) => zelleBild(liste((liste(r.woche.blocks[g.block] && r.woche.blocks[g.block].pers)[g.pi] || {}).perDay)[g.tag]) === g.bild;
       if ((neu != null && (!n || !liste(n.titles).some((t) => txt(t) === txt(baustelle)))) || !gefuellt.every(steht)) return nein(FEHLT.code, FEHLT.text);
       const inhalt = n ? kastenBild(n) : null, weg = { weekTag, baustelle, neu, inhalt, gefuellt, wer }, was = n ? "Die Baustelle" : "Das Team";
-      const offen = zeilen.reduce((s, z) => s + tage.filter((d) => !txt(z.perDay[d] && (z.perDay[d].maId || z.perDay[d].name))).length, 0);
+      const offen = zeilen.reduce((s, z) => s + tage.filter((d) => z.perDay[d] && !txt(z.perDay[d].maId || z.perDay[d].name)).length, 0);
       await verlauf({ ...(n ? { aktion: "schichten_angelegt" } : { aktion: "posten_besetzt" }), ref: weekTag, nachher: baustelle, details: { woche: weekTag, block: n ? neu : gefuellt[0].block, neu: n ? [neu] : [], ...(gefuellt.length ? { gefuellt: gefuellt.length, kaesten: [...new Set([...(n ? [neu] : []), ...gefuellt.map((g) => g.block)])] } : {}), zielPlan: plan, tage, posten: zeilen.length, offen, geplant: geplantAus(tage, zeilen), material: n ? liste(material).length : 0, ueber: "zwilling", freigegebenVon: txt(wer) || null } });
       let reserviert = null;
       if (liste(betten).length) {

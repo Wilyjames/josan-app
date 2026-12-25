@@ -23,7 +23,7 @@ import { sucheFuer } from "../v2/ansicht/haus/hausSchalter.js";
 import { betraegeDarf, betragRolle } from "../v2/ansicht/inverse/reelSchalter.js";
 import { mittelImHorizont, echtMitAllem, fahrerVorzug } from "../v2/ansicht/inverse/alleQuellen1224.js";
 import { echteQuellen } from "../v2/ansicht/inverse/kriseReserve1222.js";
-import { gebrauchtAus, hypothesenLernen } from "./gebraucht.js"; import { montagVon } from "./montag.js"; import { wocheEntpacken } from "../v2/ziel/lesen/wocheEntpacken.js"; import { hypothesenMitLehre } from "../../lib/erfahrung/lehreWirkt1224.js"; import { lehreAmOrt } from "../erfahrung/lehreOrt1224.js";
+import { gebrauchtAus, hypothesenLernen } from "./gebraucht.js"; import { montagVon } from "./montag.js"; import { daSatz, nochGesucht, schonDaJeTag } from "./platz.js"; import { wocheEntpacken } from "../v2/ziel/lesen/wocheEntpacken.js"; import { hypothesenMitLehre } from "../../lib/erfahrung/lehreWirkt1224.js"; import { lehreAmOrt } from "../erfahrung/lehreOrt1224.js";
 import { anfahrtDesPlans } from "./anfahrt.js"; import { uhrVon } from "./uhr.js";
 import { haeufigsteSchicht } from "../v2/ansicht/inverse/neueBaustelleTermin1224.js";
 import { gesamtRechnen } from "../v2/anschluss/gesamtEcht.js";
@@ -152,6 +152,7 @@ export function mittelZeilen(je, quellen, schichten) {
  * @param stand          appStand() ou null
  * @param o.heute        « AAAA-MM-JJ » (Berlin)
  * @param o.ziel         { baustelle, anzahl?, posten?: [{ funktion, anzahl }], kw?, jahr?, montag?, tage?: [0..6], von?, bis? }
+ *                         zusaetzlich : vrai = ces personnes viennent EN PLUS de celles déjà eingeteilt ; sinon celles-ci comptent
  *                       — `tage` : jours de la semaine (0 = lundi) ; `von`/`bis` : heures « HH:MM » de la Schicht
  * @param o.rolle        profil qui regarde (montants)
  * @param o.suche        la recherche (défaut : celle de la maison) ; o.rechnen : le moteur véhicule/lit/matériel (essais)
@@ -210,14 +211,21 @@ export function* dreiPlaeneSchritte(stand, { heute, uhrJetzt = uhrVon(heute), zi
   if (!tageIdx.length) return yield ende1({ gelesen: true, schreibt: false, kopie: true, ziel: kopf, plaene: [], satz: "Die gewählten Tage dieser Woche sind schon vorbei: wähle eine spätere Woche." });
   if (!team.length) return yield ende1({ gelesen: true, schreibt: false, kopie: true, ziel: kopf, plaene: [], satz: "Kein Posten gewählt: sag, wie viele Personen gebraucht werden." });
 
+  // 2b. qui est déjà là compte (COORD, 25.12) : « 12 Leute » avec 10 déjà eingeteilt = chercher 2 ; « 12 zusätzliche » (ziel.zusaetzlich) garde le compte entier
+  const wocheDa = [...stand.weeks].map(wocheEntpacken).filter(Boolean).find((w) => montagVon(w) === wo.montag), da = schonDaJeTag(wocheDa, { baustelle, uhrzeit: `${sVon}-${sBis}`, tage: tageIdx });
+  const jeTag = new Map(tageIdx.map((d) => [d, z.zusaetzlich === true ? team : nochGesucht(team, da.get(d), gegeben.length ? null : kopf.personenJeSchicht)])), satzDa = daSatz(da, jeTag);
+  if (satzDa) { kopf.schonDa = { satz: z.zusaetzlich === true ? `${satzDa.split(",")[0].replace(/\. Noch.*$/, "")}. Das neue Team kommt dazu.` : satzDa, zusaetzlich: z.zusaetzlich === true }; }
+  if ([...jeTag.values()].every((l) => !l.length)) return yield ende1({ gelesen: true, schreibt: false, kopie: true, ziel: kopf, plaene: [], satz: `Hier fehlt niemand: an ${tageIdx.length === 1 ? "diesem Tag" : "allen gewählten Tagen"} sind schon genug Personen eingeteilt.` });
+  kopf.gesucht = Object.fromEntries([...jeTag].map(([d, l]) => [d, l]));
+
   // 3. le mandat : une Schicht par jour, équipe entière ; le plan tenu reste en place (le juge refuse qui est pris ou sans repos)
-  const neu = kopf.tage.map(({ tag }) => ({ engagementId: `neu:${tag}`, baustelle, segment: schichtSegment(tag, sVon, sBis), posten: team.map((p) => ({ ...p, pflicht: true })), fest: false }));
-  const gesucht = new Set(team.map((p) => p.funktion));
+  const neu = kopf.tage.filter(({ index }) => jeTag.get(index).length).map(({ tag, index }) => ({ engagementId: `neu:${tag}`, baustelle, segment: schichtSegment(tag, sVon, sBis), posten: jeTag.get(index).map((p) => ({ ...p, pflicht: true })), fest: false }));
+  const gesucht = new Set(neu.flatMap((e) => e.posten.map((p) => p.funktion)));
   const personen = rz.zustand.ressourcen.filter((r) => r && r.typ === "person" && !txt(r.id).startsWith("extern:") && r.eigenschaften && r.eigenschaften.funktionen
     && !Array.isArray(r.eigenschaften.funktionen) && Object.keys(r.eigenschaften.funktionen).some((f) => gesucht.has(f)));
   // le levier « externe Verstärkung », comme realZustand le pose pour un poste ouvert : jamais sûr, prix « nicht erfasst »
   const extern = [];
-  for (const e of neu) for (const p of team) for (let k = 0; k < p.anzahl; k += 1) extern.push({ typ: "person", id: `extern:${e.engagementId}:${p.funktion}:${k}`, verfuegbar: [{ ...e.segment }],
+  for (const e of neu) for (const p of e.posten) for (let k = 0; k < p.anzahl; k += 1) extern.push({ typ: "person", id: `extern:${e.engagementId}:${p.funktion}:${k}`, verfuegbar: [{ ...e.segment }],
     eigenschaften: { funktionen: [p.funktion], zulaessig: [e.engagementId], hebel: "verstaerkung", bestaetigt: false, fiktiv: true, kosten: { betrag: null, quelle: "auftrag.fremdPreise (nicht erfasst)" } } });
   const pruefer = rbPruefer({ engagements: neu, ressourcen: personen, zuteilungen: rz.zustand.bestehend, quellen: rz.zustand.quellen, regeln: rz.zustand.regeln });
   const zustand = { engagements: neu, ressourcen: [...personen, ...extern], bestehend: rz.zustand.bestehend, quellen: rz.zustand.quellen, regeln: rz.zustand.regeln, pruefer };
@@ -231,7 +239,7 @@ export function* dreiPlaeneSchritte(stand, { heute, uhrJetzt = uhrVon(heute), zi
   const gleich = (zt) => (txt(zt && zt.ressourceId).startsWith("extern:") ? 0 : -(std.get(zt.ressourceId) || 0) / 60);
   // « Festes Team » : d'abord qui peut tous les jours du but (le juge l'admet sur chaque Schicht) — la même équipe toute la semaine
   const kannTage = new Map();
-  for (const r of personen) { let n = 0; for (const e of neu) if (team.some((p) => r.eigenschaften.funktionen[p.funktion] && pruefer.person(r, e, { art: "person", funktion: p.funktion }).ok)) n += 1; kannTage.set(r.id, n); }
+  for (const r of personen) { let n = 0; for (const e of neu) if (e.posten.some((p) => r.eigenschaften.funktionen[p.funktion] && pruefer.person(r, e, { art: "person", funktion: p.funktion }).ok)) n += 1; kannTage.set(r.id, n); }
   //  le rang est fixe (jours possibles, puis moins d'heures au plan, puis identifiant) : la recherche reprend donc les mêmes personnes chaque jour
   const festRang = new Map([...personen].sort((a, b) => kannTage.get(b.id) - kannTage.get(a.id) || (std.get(a.id) || 0) - (std.get(b.id) || 0) || (a.id < b.id ? -1 : 1)).map((r, i) => [r.id, personen.length - i]));
   const fest = (zt) => festRang.get(zt && zt.ressourceId) || 0;
@@ -280,7 +288,7 @@ export function* dreiPlaeneSchritte(stand, { heute, uhrJetzt = uhrVon(heute), zi
   };
   const ergebnis = (plaene, fertig) => {
   const wortZahl = ["Kein Plan", "Ein Plan", "Zwei Pläne", "Drei Pläne"][plaene.length];
-  const satz = !plaene.length ? !fertig ? "" : `Für ${baustelle} in KW ${kw} geht kein ganzes Team: an keinem der ${neu.length} Tage sind ${kopf.personenJeSchicht} Personen frei, auch nicht mit Verstärkung.`
+  const satz = !plaene.length ? !fertig ? "" : `Für ${baustelle} in KW ${kw} geht kein ganzes Team: an keinem der ${neu.length} Tage sind ${Math.max(...[...jeTag.values()].map((l) => l.reduce((s, p) => s + p.anzahl, 0)))} Personen frei, auch nicht mit Verstärkung.`
     : `${wortZahl} für ${baustelle}, KW ${kw}: ${kopf.personenJeSchicht} ${kopf.personenJeSchicht === 1 ? "Person" : "Personen"} je Schicht, ${neu.length} ${neu.length === 1 ? "Schicht" : "Schichten"}.${fertig && plaene.length < 3 ? " Mehr verschiedene Pläne hat die Suche nicht gefunden." : ""}`;
   return Object.freeze({ fertig, gelesen: true, schreibt: false, kopie: true, planUnveraendert: true, ziel: kopf, plaene, satz, gefragtMinuten: gefragt,
     nacht: nacht.angespannt ? { text: nacht.text } : null,

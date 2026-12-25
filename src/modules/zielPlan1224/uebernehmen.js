@@ -78,6 +78,7 @@ export function auftragAus(plan, ergebnis, stand, { adresse = "" } = {}) {
       z.perDay[d] = { name, maId: txt(x.id) };
     }
   }
+  for (let i = zeilen.length - 1; i >= 0; i -= 1) if (!Object.keys(zeilen[i].perDay).length) zeilen.splice(i, 1);   // des personnes sont déjà là : ce poste n'est pas cherché
   if (ohneName.length) return { ok: false, halt: "Für einen Teil des Teams ist kein Name gelesen. Es wird nichts eingetragen." };
   const uhrzeit = `${k.schicht.von}-${k.schicht.bis}`, personen = new Set(zeilen.flatMap((z) => Object.values(z.perDay).map((x) => x.maId).filter(Boolean)));
   const tagText = tage.map((t) => `${TAGE[index.get(t.tag)]} ${t.datum.slice(0, 6)}`).join(", ");

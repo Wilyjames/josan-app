@@ -46,6 +46,37 @@ export function platzVerteilen(w, { baustelle, uhrzeit, tage, zeilen }) {
   return { fuellen, rest: { tage: L(tage).filter((d) => je.some((s) => s.has(d))), zeilen: rest }, offenBleibt, schonDa: da.size };
 }
 
+/**
+ * Qui est déjà là : par jour, les personnes nommées du même chantier à la même heure (une fois chacune), et leurs Funktionen. PUR.
+ * → Map tag → { personen, je: Map code → n }
+ */
+export function schonDaJeTag(w, { baustelle, uhrzeit, tage }) {
+  const aus = new Map();
+  for (const d of L(tage)) {
+    const wer = new Set(), je = new Map();
+    for (const b of L(w && w.blocks)) {
+      const D = L(b && b.days)[d] || {}; if (!b || !txt(baustelle) || normOrt(L(b.titles)[d]) !== normOrt(baustelle) || normZeit(D.uhrzeit) !== normZeit(uhrzeit) || txt(D.status) === "Storniert") continue;
+      for (const p of L(b.pers)) { const z = L(p && p.perDay)[d] || {}, k = txt(z.maId) || txt(z.gemeldet) || txt(z.abgerechnet); if (leer(z) || wer.has(k)) continue; wer.add(k); const c = code(z.funktion); if (c) je.set(c, (je.get(c) || 0) + 1); }
+    }
+    aus.set(d, { personen: wer.size, je });
+  }
+  return aus;
+}
+/** Ce qui manque encore ce jour-là. `gesamt` : un nombre dit sans Funktionen (« 12 Leute ») ne se dépasse pas, même si les Funktionen présentes ne sont pas celles du partage. */
+export function nochGesucht(team, da, gesamt = null) {
+  const l = L(team).map((p) => ({ funktion: p.funktion, anzahl: Math.max(0, p.anzahl - ((da && da.je.get(code(p.funktion))) || 0)) })).filter((p) => p.anzahl > 0);
+  let zuViel = gesamt == null ? 0 : l.reduce((s, p) => s + p.anzahl, 0) - Math.max(0, gesamt - (da ? da.personen : 0));
+  while (zuViel > 0) { const g = l.reduce((m, p) => (p.anzahl > m.anzahl ? p : m), l[0]), weg = l.length > 1 ? 1 : zuViel; g.anzahl -= weg; zuViel -= weg; }
+  return l.filter((p) => p.anzahl > 0);
+}
+const kurzTage = (m) => { const w = [...new Set(m.values())]; return w.length === 1 ? String(w[0]) : [...m].map(([d, n]) => `${TAGE[d]} ${n}`).join(", "); };
+/** « 10 sind schon da, 2 werden gesucht. » ; jours différents : chacun son nombre. Personne n'est là : "". */
+export function daSatz(da, gesucht) {
+  if (![...da.values()].some((x) => x.personen)) return "";
+  const p = new Map([...da].map(([d, x]) => [d, x.personen])), g = new Map([...gesucht].map(([d, l]) => [d, l.reduce((s, x) => s + x.anzahl, 0)])), a = kurzTage(p), b = kurzTage(g);
+  return a.length < 4 && b.length < 4 ? `${a} ${a === "1" ? "ist" : "sind"} schon da, ${b === "0" ? "niemand wird mehr" : `${b} ${b === "1" ? "wird" : "werden"}`} gesucht.` : `Schon da: ${a}. Noch gesucht: ${b}.`;
+}
+
 const TAGE = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"], wort = (n, a, b) => `${n} ${n === 1 ? a : b}`;
 const tageText = (l) => [...new Set(l)].sort((a, b) => a - b).map((d) => TAGE[d]).join(", ");
 /** La ligne de la carte avant le oui, et la phrase qui dit qu'il y a déjà du monde. */

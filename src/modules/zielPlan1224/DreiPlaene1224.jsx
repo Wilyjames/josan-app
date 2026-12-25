@@ -210,6 +210,7 @@ function Karte({ stand, heute, rolle, zielVon, onUebernehmen, onWocheLaden, onNe
             <>
               {neuGerechnet ? <p className="zp-neu" role="status" data-neu-gerechnet="">{tt("Der Plan hat sich inzwischen geändert. Es wurde nichts eingetragen. Diese Pläne sind neu gerechnet: Wähle bitte noch einmal.")}</p> : null}
               {r.satz ? <p className="v2e-satz" data-ziel-satz="">{tt(r.satz)}</p> : null}
+              {k && k.schonDa ? <p className="zp-da" data-schon-da="">{tt(k.schonDa.satz)} <button type="button" className="v2e-link" data-zusaetzlich="" onClick={() => zielSetzen((z) => ({ ...z, zusaetzlich: !k.schonDa.zusaetzlich }))}>{tt(k.schonDa.zusaetzlich ? "Personen, die schon da sind, mitzählen" : `Stattdessen ${k.personenJeSchicht} zusätzliche einplanen`)}</button></p> : null}
               {k && k.gelernt && k.gelernt.length ? <div className="zp-gelernt" data-gelernt-zeilen="">{k.gelernt.map((g) => <p key={g.feld} data-gelernt-zeile={g.feld}>{tt(g.text)}</p>)}</div> : null}
               {plaene.length || !r.fertig ? (
                 <div className="zp-drei" data-plaene={plaene.length}>
