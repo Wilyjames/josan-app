@@ -79,7 +79,9 @@ function schritteAus(liste, nur, loesen) {
   const themen = new Map(L(liste.gruppen).map((g) => [g.regel, s(g.thema)]));
   const schritte = [...je].sort((a, b) => rang.get(a[1][0]) - rang.get(b[1][0])).map(([k, l]) => {
     const e = l[0], q = loesen(l), n = l.length, wer = [...new Set(l.map((x) => s(x.wer || x.wo)).filter(Boolean))], titel = n > 1 ? `${themen.get(e.regel) || s(e.was)}: ${n}` : s(e.was);
-    const ort = n > 1 ? `${wer.slice(0, 3).join(", ")}${wer.length > 3 ? ` +${wer.length - 3}` : ""}` : [e.wer, e.wo !== e.wer ? e.wo : "", e.wann].map(s).filter(Boolean).join(" · ");
+    const selbst = n > 1 ? `${wer.slice(0, 3).join(", ")}${wer.length > 3 ? ` +${wer.length - 3}` : ""}` : [e.wer, e.wo !== e.wer ? e.wo : "", e.wann].map(s).filter(Boolean).join(" · ");
+    // die Zeile zählt nur (« Einer Person fehlt ein gültiger Nachweis ») und nennt niemanden, ihr Knopf aber kennt die Person : dann steht sie da ; nur wer wirklich mit Namen genannt ist (`namen`)
+    const leute = selbst || !q ? [] : [...new Set(q.dinge.flatMap((d) => L(d.namen)).map(s).filter(Boolean))], ort = selbst || `${leute.slice(0, 3).join(", ")}${leute.length > 3 ? ` +${leute.length - 3}` : ""}`;
     return { id: k, titel, ort, eintrag: e, eintraege: l, loesen: q };
   });
   return { sachen: [...je.values()].flat().length, schritte };
