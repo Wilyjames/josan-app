@@ -8,7 +8,7 @@
 //  remet le plan choisi à `onUebernehmen` (la carte « Ja » de Wily, lot 3) ; sans cette porte, le bouton n'existe pas.
 //  Tailles en rem (1px pour les traits seulement), aucune liste déroulante.
 // ============================================================
-import { dossierWahl } from "../../lib/zwilling/dossier1225.js"; import { beweisNach, beweisWeg, dossierMarke, vomDossierGeloest, zielAusDossier } from "./dossierZiel.js"; import { schritteVor, schritteNach, offenDazu } from "./nachJa.js";
+import { dossierWahl } from "../../lib/zwilling/dossier1225.js"; import { beweisNach, beweisWeg, dossierMarke, vomDossierGeloest, zielAusDossier } from "./dossierZiel.js"; import { schritteVor, schritteNach, offenDazu, wartetZeile } from "./nachJa.js"; import { nachsehen, wartetSatz } from "./wartet1225.js";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { tt } from "../../i18n.js";
 import { V2Stil } from "../v2/ansicht/Teile.jsx";
@@ -186,8 +186,15 @@ function Karte({ dossierHand = null, offene = false, stand, heute, rolle, zielVo
     if (!x || x.ok === false) { setFehler((x && x.refus && x.refus.text) || "Der Plan wurde nicht gespeichert."); return; }
     const am = new Date().toISOString(); let imDossier = null;
     if (dossier && dossierHand) { const w = stand.weeks.find((y) => y && txt(y.tag) === vor.args.weekTag); if (dossierHand.aendern(dossier.id, (d) => beweisNach(d, w, x, am))) imDossier = { id: dossier.id, am }; }
-    setGetan({ status: "eingetragen", args: vor.args, zeilen: vor.zeilen, ergebnis: x, schritte: schritteNach(schritteVor(vor), x), imDossier });
+    setGetan({ status: "eingetragen", args: vor.args, zeilen: vor.zeilen, ergebnis: x, hinweisDazu: txt(txt(x.hinweis).replace(wartetSatz(x.wartet), "")), schritteVorher: schritteVor(vor), schritte: schritteNach(schritteVor(vor), x), imDossier });
   };
+  //  un service n'a pas répondu : l'écriture attend sur l'appareil. On regarde jusqu'à ce qu'elle soit partie, puis la ligne dit ce que le serveur a.
+  const wartend = !!(getan && getan.status === "eingetragen" && !laeuft && Object.values(getan.ergebnis.wartet || {}).includes("wartet"));
+  useEffect(() => {
+    if (!wartend) return undefined; let lebt = true, uhr = null; const e0 = getan.ergebnis;
+    const schauen = async () => { const e = await nachsehen(e0).catch(() => null); if (!lebt) return; if (e) setGetan((g) => (g && g.ergebnis === e0 ? { ...g, ergebnis: e, schritte: schritteNach(g.schritteVorher, e) } : g)); else uhr = setTimeout(schauen, 3000); };
+    uhr = setTimeout(schauen, 3000); return () => { lebt = false; clearTimeout(uhr); };
+  }, [wartend, getan]);
   const zurueck = async () => {
     if (!getan || laeuft || schreibt.current) return; setLaeuft(true); setFehler("");
     let x; try { x = await tueren[ZP_TUER.ZURUECK]({ weekTag: getan.args.weekTag, baustelle: getan.args.baustelle, ergebnis: getan.ergebnis, von: wer }); } catch { x = { ok: false, refus: { text: "Es wurde nichts zurückgenommen." } }; }
@@ -232,9 +239,9 @@ function Karte({ dossierHand = null, offene = false, stand, heute, rolle, zielVo
         {getan ? (
           <div className="zp-getan" data-getan={getan.status} role="status">
             <p className="v2e-satz">{getan.status === "eingetragen" ? `${tt("Eingetragen")}: ${getan.args.baustelle}, ${tt("Plan")} ${getan.args.plan}.` : `${tt("Zurückgenommen")}: ${getan.args.baustelle} ${tt(getan.ergebnis.neu == null ? "hat die Posten wieder offen." : "steht nicht mehr im Wochenplan.")}`}</p>
-            {getan.status === "eingetragen" ? <dl className="zp-zeilen">{getan.zeilen.filter(([a]) => !getan.schritte || !NACHJA_ZEILEN.has(a)).map(([a, b]) => <div key={a}><dt>{tt(a)}</dt><dd>{b}</dd></div>)}</dl> : null}
+            {getan.status === "eingetragen" ? <dl className="zp-zeilen">{getan.zeilen.filter(([a]) => !getan.schritte || !NACHJA_ZEILEN.has(a)).map(([a, b]) => <div key={a} data-getan-zeile={a}><dt>{tt(a)}</dt><dd>{(wartetZeile(getan.ergebnis, { Unterkunft: "unterkunft", Fahrten: "fahrten" }[a], b) || { text: b }).text}</dd></div>)}</dl> : null}
             {getan.status === "eingetragen" && getan.schritte ? <NachJa schritte={getan.schritte} titel="Was gemacht ist" /> : null}
-            {getan.status === "eingetragen" && getan.ergebnis.hinweis && !(getan.schritte && /^Team informieren:/.test(getan.ergebnis.hinweis)) ? <p className="v2e-leise">{tt(getan.ergebnis.hinweis)}</p> : null}
+            {getan.status === "eingetragen" && getan.hinweisDazu && !(getan.schritte && /^Team informieren:/.test(getan.hinweisDazu)) ? <p className="v2e-leise">{tt(getan.hinweisDazu)}</p> : null}
             {getan.status === "zurueck" && getan.hinweis ? <p className="v2e-leise" data-zurueck-hinweis="">{tt(getan.hinweis)}</p> : null}
             {fehler ? <p className="zp-fehler" role="alert" data-fehler="">{tt(fehler)}</p> : null}
             <div className="zp-fuss">
