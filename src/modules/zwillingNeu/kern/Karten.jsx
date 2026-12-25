@@ -14,7 +14,7 @@ import { genauer } from "./zielOrt.js";
 import { faltenOeffnenFuer } from "../../../lib/hotfixEntlasten1215.js";
 import { kurzGeste, kurzTag, kurzTitel, ortVon } from "./zeile.js";
 import { ortWort } from "./gruppe.js"; import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
-import { bildVon } from "./bild.js";
+import { bildVon } from "./bild.js"; import LnStand from "../mein/LnStand1225.jsx";
 import "./stil.css"; import JosanTat from "../../smart/components/JosanTat.jsx";
 
 // une adresse avec un Kasten : l'app s'y pose elle-même ; avec un ancrage : la ligne se cherche à cet endroit. Un ancrage que l'écran ne porte pas (il y en a) : les mots de la carte. « Fall öffnen » pose le dossier sur la Lage : rien à chercher derrière. `such` : la carte connaît l'objet, c'est lui qui vient sous les yeux.
@@ -44,6 +44,7 @@ export function ZnGrosseKarte({ eintrag: e, tun, tunTeil = null, onZu = null }) 
         {ort ? <p className="zn-ort">{ort}</p> : null}
         {e.folge ? <p className="zn-satz"><b>{tt("Sonst:")}</b> {tt(e.folge)}</p> : null}
         {e.bis ? <p className="zn-satz"><b>{tt(bisKopf(e))}</b> {e.bis}</p> : null}
+        <LnStand loesen={loesen} klasse="zn-satz" />
         <p className="zn-satz">{tt(e.warumDu)}</p>
         {!nur.length ? null : <button type="button" className="zn-mehrdazu" aria-expanded={mehr} aria-controls={mehr ? id : undefined} aria-label={`${tt(mehr ? "Weniger zeigen" : "Mehr dazu")}: ${tt(e.was)}`} onClick={() => setMehr((x) => !x)}>{tt(mehr ? "Weniger zeigen" : "Mehr dazu")}</button>}
       </div>

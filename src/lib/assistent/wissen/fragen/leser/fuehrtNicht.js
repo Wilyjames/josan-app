@@ -79,12 +79,12 @@ export const FUEHRT_NICHT = Object.freeze({
   kontrolle: ["Eine Liste der Kontrollen führt die App nicht.", "Was aufgefallen ist, steht als Abweichung im Register. Frag mich: „Was hat der Prüfer bemängelt?“"],
   prozessstand: ["Wann ein Prozess veraltet ist, führt die App nicht.", "Die Unterlagen findest du im Bereich Qualität."],
   meilenstein: ["Baufortschritt und Meilensteine führt die App nicht als Zahl.", "Beginn, Ende, Stunden im Soll und im Plan sage ich dir. Frag mich: „Welche Projekte laufen gerade?“"],
-  automatik: ["Eine Liste dafür lese ich nicht.", "Jede Änderung steht im Verlauf. Frag mich: „Was wurde heute geändert?“"],
+  automatik: ["Planung und Lohn macht Wily nie von allein: Wily schlägt vor, ein Mensch entscheidet.", "Eine Liste der übrigen Abläufe steht im Leitwerk. Jede Änderung steht im Verlauf. Frag mich: „Was wurde heute geändert?“"],
   glocke: ["Eine Liste der verschickten Benachrichtigungen lese ich nicht.", "Wer eine Schicht noch nicht bestätigt hat, sage ich dir."],
   maillauf: ["Eine Liste der verschickten E-Mails führt die App nicht.", "Verschickte Leistungsnachweise sage ich dir."],
   vertragma: ["Deinen Vertrag kann ich dir hier nicht zeigen.", "Frag im Büro danach. Deine Lohnabrechnungen findest du in deinem Bereich."],
   pausenabzug: ["Ja, bei einer langen Schicht geht die Pause von deiner Arbeitszeit ab.", "Wie viel an einem Tag abgeht, steht auf deinem Blatt „Stunden“. Stimmt etwas nicht, sag es dem Büro."],
-  passwort: ["Tippe auf der Anmeldeseite auf „Passwort vergessen?“.", "Du bekommst einen Link per E-Mail und wählst dort ein neues Passwort. Für eine andere Person setzt es der Administrator zurück."],
+  passwortmein: ["Tippe auf der Anmeldeseite auf „Passwort vergessen?“.", "Du bekommst einen Link per E-Mail und wählst dort ein neues Passwort. Für eine andere Person setzt es der Administrator zurück."],
   steuernr: ["Die Steuernummer und die Sozialversicherungsnummer führt die App nicht.", "Beide stehen beim Steuerbüro."],
   steuernrma: ["Die Steuernummer und die Sozialversicherungsnummer einer Person führt die App nicht.", "Frag die Lohnbuchhaltung."],
   attestfrist: ["Schick die Bescheinigung vom Arzt, sobald du sie hast.", "Ein Foto reicht: im Bereich Team unter „Anträge & Belege“, dann „Krankmeldung“. Bis wann sie da sein muss, sagt dir das Büro."],
@@ -122,6 +122,8 @@ export const FUEHRT_NICHT = Object.freeze({
   bestellungwer: ["Bestellungen für Material führt die App nicht, also auch nicht, wer sie freigegeben hat.", "Letzte Buchungen im Lager sage ich dir."],
   ausbezahlteueber: ["Ob Überstunden ausbezahlt oder gutgeschrieben wurden, führt die App nicht getrennt.", "Der Stand steht im Stundennachweis der Person, in der Zeile „AZK“."],
   naehe: ["Wer in der Nähe einer Person wohnt, sage ich nicht.", "Private Adressen nenne ich nicht. Passende Mitfahrten schlägt die Seite Fahrgemeinschaft vor."],
+  berichtqm: ["Einen fertigen Prüfbericht je Monat führt die App nicht.", "Was bei Kontrollen aufgefallen ist, steht als Abweichung im Register. Frag mich: „Welche Abweichungen gab es im November?“"],
+  unterkunftfoto: ["Ein Foto legt Wily nicht in der Unterkunft ab.", "Fotos hängen dort an einem gemeldeten Problem: die Person fügt es in ihrer App bei der Meldung an, du siehst es in der Unterkunft unter „Probleme“."],
   baufotos: ["Fotos einer Baustelle zeige ich hier nicht.", "Sie stehen in der Dokumentation der Baustelle, mit Datum und Namen, auch die aus dem Bautagebuch."],
   wartezeitunterschrift: ["Wie lange ein Kunde bis zur Unterschrift braucht, misst die App nicht.", "Welche Leistungsnachweise auf die Unterschrift warten, sage ich dir."],
   kundezeiten: ["Ob der Kunde die Zeiten einer Schicht bestätigt hat, führt die App nicht.", "Ob unsere Leute zugesagt haben, sage ich dir. Was der Kunde unterschreibt, steht im Leistungsnachweis."],
@@ -148,6 +150,7 @@ const antwort = (x) => {
   if (k === "meinerolle") return satz(`Du bist als ${DROLE_LABEL[x.drole] || "Mitarbeiter"} angemeldet.`, [], { grenze: "Was dieses Profil sieht und ändert, steht in den Rechten. Ein anderes Profil gibt dir die Geschäftsführung oder der Administrator." });
   if (k === "pausenlaenge") { const m = (h) => pauseMinFor(h * 60, x.heute); return satz(`Die Pause richtet sich nach der Länge der Schicht: ${m(8)} Minuten bei 8 Stunden, ${m(10)} Minuten bei 10 Stunden, ${m(12)} Minuten bei 12 Stunden.`, [], { grenze: "Gemessen von Beginn bis Ende. Eine feste Uhrzeit dafür steht nicht im Plan." }); }
   const pf = k === "pfaendung" ? pfaendungSatz(x) : null; if (pf) return pf;
+  if (k === "unterkunftfoto" && txt(x.f.haus)) return satz(`${txt(x.f.haus)}: ${e[0]}`, [], { grenze: e[1] });
   return e ? satz(e[0], [], { grenze: e[1] }) : satz("Manches führt die App nicht, zum Beispiel Bankverbindungen oder Pfändungen.", [], { grenze: "Frag nach einer Sache, dann sage ich dir, ob es sie gibt." });
 };
 export const FUEHRT = {

@@ -4628,6 +4628,14 @@
    ]
   },
   {
+   "titel": "« Fährt täglich » an der Stelle einer Entscheidung, die schon da ist (loesen/u-wohnen-fahrt-tueren.js)",
+   "grund": "remplace : l'ancienne décision du Wohnen est reprise puis la neuve posée par la même porte de la Unterkunft ; la neuve refusée ou « Rückgängig » : l'ancienne revient",
+   "wo": [
+    "src/lib/zwilling/loesen/u-wohnen-fahrt-tueren.js:31",
+    "src/lib/zwilling/loesen/u-wohnen-fahrt-tueren.js:34"
+   ]
+  },
+  {
    "titel": "Glocken und Wochenhaken der Plan-Türen (loesen/u-plan-tueren.js)",
    "grund": "le rappel sonne et se retire ; le Haken de la semaine (state:conf) suit les réponses une à une, comme l'écran « Unbestätigt » ; encore sans Ablauf : le geste est celui de l'écran, la porte ne fait que l'appeler",
    "wo": [

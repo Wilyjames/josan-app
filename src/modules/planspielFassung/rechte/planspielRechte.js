@@ -17,6 +17,10 @@ export const NUR_ADMIN = "Das stellt nur der Administrator ein.";
 export const ENTZOGEN = "Dein Recht wurde gerade geändert. Nichts wurde geschrieben. Freigeben kann der Administrator.";
 export const UNGELESEN = "Dein Recht ist gerade nicht gelesen. Nichts wurde geschrieben. Bitte versuche es noch einmal.";
 
+/** Chef, 25.12. 14:56 : niemandem wird das Recht an seiner eigenen Arbeit genommen : die Schreibrechte des Profils entscheiden, wie vor dem 25.12. */
+export const PLANUNG_SCHALTER = "planung:nur_einsatzleitung_1225", PLANT_NUR = "Das entscheidet: Einsatzleitung.";
+export const darfPlanen = () => true;
+
 /** Le profil connecté, jamais celui que la page montre. */
 export const werJetzt = () => (verlaufAkteur() || {}).drole || null;
 
@@ -25,7 +29,7 @@ export function planspielRechte(profil = werJetzt(), recht = hatRecht) {
   const hat = (n) => { try { return !!profil && recht(`planspiel.${n}`, profil, STANDARD[n]) === true; } catch { return false; } };
   if (profil === "master") return { lesen: true, simulieren: true, einstellen: true, tief: true };   // l'Administrator a toujours les quatre, comme au serveur (planspiel_darf_fuer)
   const lesen = hat("lesen") && STANDARD.lesen.includes(profil);   // un Mitarbeiter garde sa version en texte
-  return { lesen, simulieren: lesen && hat("simulieren"), einstellen: lesen && hat("einstellen"), tief: false };
+  return { lesen, simulieren: lesen && hat("simulieren"), einstellen: lesen && hat("einstellen"), tief: false, ...(darfPlanen(profil) ? null : { planen: false }) };   // `planen: false` : la page met « Aufgabe an Einsatzleitung » à la place
 }
 export const darfPlanspiel = (was, profil) => planspielRechte(profil)[was] === true;
 

@@ -240,7 +240,24 @@ const _lehrenRoh = {
     invalidiere();
     return { art: "wiedergeoeffnet", lehre: gelesen(neu) };
   },
+
+  /**
+   * ④ « STIMMT NOCH » (JUMEAU-3, 25.12.2026) : la leçon reste active, sa prochaine prüfung repart d'aujourd'hui.
+   *  Le retour ajoute un événement, il n'efface pas la confirmation. @rueckweg lehreBestaetigungZurueck
+   */
+  async lehreBestaetigen({ id, von = null, drole = null, jetzt = null } = {}) { return pruefung(id, "bestaetigt", { von, drole, jetzt }); },
+  async lehreBestaetigungZurueck({ id, zu, von = null, drole = null, jetzt = null } = {}) { return pruefung(id, "bestaetigung_zurueck", { von, drole, jetzt, zu }); },
 };
+async function pruefung(id, art, { von, drole, jetzt, zu = null }) {
+  const rohAlt = await sGet(LEHREN_KEY, null); if (rohAlt == null && !frischGelesen(LEHREN_KEY)) return lehreRefus("speicher_stumm");
+  const alt = nurListe(rohAlt), l = findeL(alt, id); if (!l) return lehreRefus("unbekannte_lehre", { id: txt(id) || null });
+  if (fremde(l)) return lehreRefus("nicht_eigene"); if (lehreStand(l) === "geschlossen") return lehreRefus("schon_geschlossen");
+  const { person, rolle } = handelnde(von, drole), am = txt(jetzt) || new Date().toISOString();
+  const neu = { ...l, ereignisse: [...nurListe(l.ereignisse), { art, am, von: person || null, rolle: rolle || null, ...(zu ? { zu: txt(zu) } : {}) }] };
+  await sSet(LEHREN_KEY, alt.map((x) => (x.id === l.id ? neu : x)));
+  await spure({ aktion: art === "bestaetigt" ? "lehre_bestaetigt" : "lehre_bestaetigung_zurueck", akteur: person, rolle: DROLE_LABEL[rolle] || rolle, ref: l.id, details: { bereich: l.bereich } });
+  invalidiere(); return { art, am, lehre: gelesen(neu) };
+}
 
 export const _lehrenRepositoryRoh = _lehrenRoh;
 
@@ -250,7 +267,7 @@ export const _lehrenRepositoryRoh = _lehrenRoh;
 const nurEigeneLehren0 = () => nurEigeneLehren();
 export const lehrenRepository = seriellesRepository(LEHREN_KEY, _lehrenRoh, {
   nurLesen: ["liste", "holen"],
-  wache: torWache("erfahrung", { auch: { lehreSchreiben: nurEigeneLehren0, lehreSchliessen: nurEigeneLehren0, lehreWiederoeffnen: nurEigeneLehren0 } }),
+  wache: torWache("erfahrung", { auch: { lehreSchreiben: nurEigeneLehren0, lehreSchliessen: nurEigeneLehren0, lehreWiederoeffnen: nurEigeneLehren0, lehreBestaetigen: nurEigeneLehren0, lehreBestaetigungZurueck: nurEigeneLehren0 } }),
 });
 
 /** Le domaine, nommé pour les bancs et les écrans. */

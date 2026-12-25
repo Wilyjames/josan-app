@@ -18,7 +18,7 @@
 //  rendaient (même objet). Lecture tombée sous AN : les standards d'hier (une cloche du TÜV ne se perd jamais) — dit au rapport.
 // ============================================================
 import { schalterAn } from "../../lib/schalterKarte.js";
-import { DEMO } from "../../lib/storage.js";
+import { DEMO } from "../../lib/storage.js"; import { warnTage, warnBasisLeser } from "../../lib/warnFristen1225.js";
 
 export const REGLER_SEUILS_SCHALTER = "zwilling:signal_regler_1204";
 export const TUEV_SIGNAL = "fahrzeug_tuev_laeuft_ab";
@@ -33,6 +33,7 @@ export function reglerSeuilsAn() {
 
 let stand = null;          // { [signal]: { tage: [a, b, c], prio: [p1, p2, p3] } | null } — null : standards d'hier
 let bancClient = null;
+warnBasisLeser((signal) => (stand && reglerSeuilsAn() && stand[signal] ? stand[signal].tage : null));   // REGLER-100 n° 1 : la base des écrans et de la cloche
 /** Bancs : poser l'état lu (ou null) sans appel. */
 export function _bancSeuilsSetzen(s) { stand = s ? pruefen(s) : null; }
 /** Bancs : un client simulé pour la lecture. */
@@ -73,7 +74,8 @@ export function mitSeuils(lesen) {
 /** Les réglages en vigueur d'un signal, ou null (clé AUS, rien lu, ou la règle d'hier). */
 export function seuilsVon(signal) {
   if (!stand || !reglerSeuilsAn()) return null;
-  return stand[signal] || null;
+  const s = stand[signal];   // une Frist réglée (zwilling_frist) remplace son palier, comme au serveur (zwilling_frist_waechter_tage)
+  return s ? { tage: warnTage(signal), prio: s.prio } : null;
 }
 
 /** Le libellé du palier atteint selon les seuils réglés (60 / 30 / 7), ou null (aucun palier). `tage` ≥ 0. */

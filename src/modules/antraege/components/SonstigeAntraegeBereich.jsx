@@ -70,13 +70,13 @@ export function AntragKarte({ a, sa, drole, toast, mitarbeiter, tauschAnwenden }
         titel: status === "genehmigt"
           ? tt("Diesen Antrag genehmigen?") : tt("Diesen Antrag ablehnen?"),
         text: `${tt(ti.label)} — ${wer}${betrag}`,
-        details: <>{[
+        details: vorschussFolge([
           status === "genehmigt"
             ? tt("Der Mitarbeiter wird benachrichtigt. Die Entscheidung steht mit deinem Namen im Verlauf.")
             : !clean(notiz) ? tt("Der Mitarbeiter wird benachrichtigt. Die Entscheidung steht mit deinem Namen im Verlauf.") : tt("Der Mitarbeiter wird mit deinem Grund benachrichtigt. Die Entscheidung steht mit deinem Namen im Verlauf."),
           clean(notiz) ? `${tt("Notiz")}: „${clean(notiz)}“` : "",
           tt("Die Entscheidung kann später mit einem Grund zurückgenommen werden."),
-        ].filter(Boolean).join("\n")}{status === "genehmigt" && a.typ === "vorschuss" && +a.betrag > 0 && vorschussBetragSichtbar(drole) ? <FolgenLohnTor geste="auszahlung" drole={drole} daten={{ maId: a.mitarbeiterId || "", name: wer, betrag: +a.betrag, monat: abzugFaelligkeit(new Date().toISOString()) || "" }} /> : null}</>,
+        ].filter(Boolean).join("\n"), { status, a, wer, drole }),
         gefahr: status === "abgelehnt",   // P065-G3 (11.11.2026) : accorder n'efface rien — ni corbeille ni bouton rouge
         okLabel: status === "genehmigt" ? tt("Genehmigen") : tt("Ablehnen"),
       });
@@ -632,4 +632,9 @@ function AltTauschVorschuss({ drole }) {
     return () => { lebt = false; };
   }, [drole]);
   return <AltTauschVorschussListe liste={liste} drole={drole} />;
+}
+/** 25.12.2026 (A6) : unter der Rückfrage steht, was der Vorschuss mit der Auszahlung macht ; nur wer den Betrag sieht. */
+function vorschussFolge(text, { status, a, wer, drole }) {
+  if (status !== "genehmigt" || a.typ !== "vorschuss" || !(+a.betrag > 0) || !vorschussBetragSichtbar(drole)) return text;
+  return <>{text}<FolgenLohnTor geste="auszahlung" drole={drole} daten={{ maId: a.mitarbeiterId || "", name: wer, betrag: +a.betrag, monat: abzugFaelligkeit(new Date().toISOString()) || "" }} /></>;
 }
