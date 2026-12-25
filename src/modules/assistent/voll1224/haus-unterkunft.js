@@ -16,8 +16,15 @@ export function hausIm(satz, haeuser) {
   const ganz = l.filter((u) => s.includes(` ${w(u)} `)).sort((a, b) => w(b).length - w(a).length); const eng = ganz.filter((u) => w(u) === w(ganz[0]));
   if (ganz.length) return ganz.some((u) => !w(ganz[0]).includes(w(u))) ? { viele: ganz } : eng.length > 1 ? { viele: eng } : { haus: eng[0], wort: eng[0].name };
   const teil = l.filter((u) => w(u).split(" ").some((x) => x.length >= 4 && !ALLGEMEIN.test(x) && s.includes(` ${x} `)));
-  return teil.length > 1 ? { viele: teil } : teil.length ? { haus: teil[0], wort: w(teil[0]).split(" ").find((x) => x.length >= 4 && !ALLGEMEIN.test(x) && s.includes(` ${x} `)) } : {};
+  return teil.length > 1 ? { viele: teil } : teil.length ? { haus: teil[0], wort: w(teil[0]).split(" ").find((x) => x.length >= 4 && !ALLGEMEIN.test(x) && s.includes(` ${x} `)) } : fastHaus(s, l, w);
 }
+/** S5 25.12 : « wohnung model », « übungs blick » : ein Buchstabe daneben oder getrennt gesprochen, und nur ein Haus passt. */
+function fastHaus(s, l, w) {
+  const teile = s.trim().split(" "), worte = [...teile.map((x) => [x, x]), ...teile.slice(1).map((x, i) => [teile[i] + x, `${teile[i]} ${x}`])];
+  const treffer = l.flatMap((u) => { const eigen = w(u).split(" ").filter((x) => x.length >= 5 && !ALLGEMEIN.test(x)), t = worte.find(([x]) => eigen.some((y) => einDaneben(x, y))); return t ? [{ haus: u, wort: t[1] }] : []; });
+  return treffer.length === 1 ? treffer[0] : {};
+}
+function einDaneben(a, b) { if (a === b) return true; if (Math.abs(a.length - b.length) > 1 || Math.min(a.length, b.length) < 5) return false; let i = 0; while (i < a.length && a[i] === b[i]) i += 1; return a.slice(i + 1) === b.slice(i + 1) || a.slice(i) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i); }
 const mehrere = (l) => ({ halt: "Mehrere Unterkünfte passen. Nenn bitte den ganzen Namen.", zeilen: [["Passen", kurz(l.map((u) => txt(u.name)))]] });
 const gleiche = (b, p) => (txt(b.maId) && txt(p.maId) ? txt(b.maId) === txt(p.maId) : klein(b.name) === klein(p.name));
 

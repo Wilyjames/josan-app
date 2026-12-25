@@ -173,7 +173,7 @@ describe("lib/planung/planSatz.js · postenAus (lookbehind dans un motif constru
     }
     return treffer.sort((a, b) => a.ab - b.ab).map(({ funktion, anzahl, anzahlAngenommen }) => ({ funktion, anzahl, anzahlAngenommen }));
   }
-  it("plus de lookbehind dans la source", () => { expect(LB.test(lies("lib/planung/planSatz.js"))).toBe(false); });
+  it("plus de lookbehind dans la source", () => { expect(LB.test(lies("lib/planung/planSatz.js"))).toBe(false); expect(LB.test(lies("lib/planung/planSatzLesen.js"))).toBe(false); });
   it("mêmes postes, sur corpus et tirage", () => {
     const sig = [...new Set(FUNKTIONS_KATALOG.map((f) => txt(f.kuerzel)).filter(Boolean))];
     expect(sig.length).toBeGreaterThan(3);

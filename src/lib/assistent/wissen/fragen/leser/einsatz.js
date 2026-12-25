@@ -9,7 +9,7 @@ import { istBuero } from "../../../../einsatzbereich.js";
 import { darfSchreiben, schreibRechteAktuell } from "../../../../roles.js";
 import { checkinRef } from "../../../../../modules/antraege/logic.js";
 import { abwesenheitsListe } from "../../../../../modules/abwesenheit/logic.js";
-import { teile } from "../erkennen.js";
+import { teile } from "../erkennen.js"; import { leuteDer } from "./abfrage1224.js";
 import { satz, zahlWort, zeitraum, wochenIn, schichtenIn, beruehrt, istOrt, istPerson, tagWort, uhr, txt, liste, lebt, einmal, aktive, rueckfrage, nichtGelesen, einTag } from "../werkzeug.js";
 
 const PLAN = { view: "plan" };
@@ -47,11 +47,13 @@ export const EINSATZ = {
     },
   },
   "plan-f22": {   // « Vor Ort » vom Telefon der Person ; der Server gibt es nur, wer den Plan schreiben darf (ma_status_lesen)
-    titel: "Vor Ort gemeldet", quelle: "Wochenplan und die Meldung „Vor Ort“ aus der App der Mitarbeiter", ansicht: "plan", darf: (drole) => !!drole && darfSchreiben("plan", drole, schreibRechteAktuell()) === true, braucht: ["plan", "checkin"],
+    titel: "Vor Ort gemeldet", quelle: "Wochenplan und die Meldung „Vor Ort“ aus der App der Mitarbeiter", ansicht: "plan", zuZweit: /\bund\b/i, darf: (drole) => !!drole && darfSchreiben("plan", drole, schreibRechteAktuell()) === true, braucht: ["plan", "checkin"],
     leser(x) {
+      const zwei = /\bund\b/i.test(x.f.roh || x.f.text || "") ? leuteDer(x) : [], dabei = (e) => (zwei.length > 1 ? zwei.some((m) => istPerson({ ...x, f: { ...x.f, person: m.name } }, e.name, e.maId)) : istPerson(x, e.name, e.maId));   // « Enno und Elif schon angekommen? »
       const tag = einTag(x) || x.heute, z = { von: tag, bis: tag, wort: tagWort(tag) }, leer = ohneWoche(x, z); if (leer) return leer;
       if (tag > x.heute) return satz(`${z.wort}: Dieser Tag kommt erst noch. Vorher kann sich niemand vor Ort melden.`, [], { ziel: PLAN });
-      const jetzt = tag < x.heute ? 9999 : minuten(berlinUhr(x.jetzt)), karte = new Map(x.q.checkin.map((c) => [c.ref, c])), alle = schichtenIn(x, z).filter((e) => istOrt(x, e.baustelle) && istPerson(x, e.name, e.maId)).sort(nachTag);
+      const jetzt = tag < x.heute ? 9999 : minuten(berlinUhr(x.jetzt)), karte = new Map(x.q.checkin.map((c) => [c.ref, c])), alle = schichtenIn(x, z).filter((e) => istOrt(x, e.baustelle) && dabei(e)).sort(nachTag);
+      if (!alle.length && zwei.length > 1) return satz(`${z.wort}${ortWort(x)}: ${zwei.map((m) => m.name).join(" und ")} haben keine Schicht.`, [], { ziel: PLAN });
       if (!alle.length) return satz(`${z.wort}${ortWort(x)}: ${x.f.person ? `${x.f.person} hat` : "Es ist"} keine Schicht${x.f.person ? "" : " geplant"}.`, [], { ziel: PLAN });
       const g = alle.map((e) => { const c = txt(e.maId) ? karte.get(checkinRef(e.week, e, e.maId)) : null, da = c && (c.vorOrt || c.feierabend), soll = minuten(e.von), am = c && c.vorOrt && berlinTagVon(c.vorOrt) === e.iso ? minuten(berlinUhr(c.vorOrt)) : null; return { e, da: !!da, unterwegs: !!(c && c.unterwegs), um: c && c.vorOrt ? berlinUhr(c.vorOrt) : "", spaet: am != null && soll != null && am > soll ? am - soll : 0, dran: soll == null || soll <= jetzt }; });
       const zeile = (y, dazu) => ({ text: `${y.e.name}: ${[txt(y.e.baustelle), uhr(y.e)].filter(Boolean).join(", ")}${dazu}`, ziel: PLAN }), grenze = "Es zählt nur, was die Person in ihrer App gedrückt hat. Wer nicht gedrückt hat, kann trotzdem da sein.";

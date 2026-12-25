@@ -51,6 +51,8 @@ export function jedeEinmal(l) {
   const m = new Map(); for (const d of l) { const k = `${d.u || ""}|${d.id}`, x = m.get(k); if (x) m.set(k, { ...x, von: [...new Set([...(x.von || [x.id]), ...(d.von || [d.id])])] }); else m.set(k, d); }
   return [...m.values()];
 }
+/** Für das Relais : jede Zeile mit den Sachen, die sie meint ; so steht « Liegt beim Fuhrpark » auch auf der Meldung zu demselben Fahrzeug. */
+export const mitGemeint = (ursache, dinge) => L(dinge).map((d) => ({ id: d.id, auch: /^aufgabe:/u.test(d.id) ? [] : gemeintVon(ursache, d).map((x) => ({ u: x.u, id: x.id })) }));
 /** Die Kennungen, die die Seite kennt. */
 export const seitenIds = (dinge) => [...new Set(L(dinge).flatMap((d) => d.von || [d.id]))];
 

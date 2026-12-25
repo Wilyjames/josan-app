@@ -51,6 +51,8 @@
 //    app → page  { art: 'loesung-wahl-da', nr, wahl: [[valeur, mot, raison?]] }
 //    page → app  { art: 'loesung-tun', nr, ursache, loesung, dinge, eingabe? }            L'APPUI. Agit sur exactement ces Dinge
 //    app → page  { art: 'loesung-stand', nr, ok, getan, nicht, text, namen, hinweis, worte: { [ding.id]: mot }, zurueck: true | false, oeffnen?: { text, pfad, schirm, seg, anker, monat } }
+//    page → app  { art: 'dossier-lesen', nr, ursache, dinge: [DING], neu?: true }         le dossier (zwilling:dossier_1225) ; neu : « Neu lesen », repart vers le serveur
+//    app → page  { art: 'dossier-stand', nr, ursache, da, fertig, loesungen: [{ id, knopf, wirkung, beste }], frist: 'Nur bis …' | '', machbar: dossierMachbarkeit1225.js | null, fehler? }   deux ou trois fois ; `fertig` ferme la question
 //    app → page  { art: 'loesung-laeuft', nr }                                            toutes les 20 secondes tant que la porte travaille
 //    page → app  { art: 'loesung-zurueck', nr, von: <nr de l'appui> }                     → 'loesung-stand' avec zurueckgenommen: true
 //    app → page  { art: 'loesung-schon', nr, schon: { [ding.id]: { wort: 'erinnert, 23:12', am, von, relais?: 'liegt'|'zurueck'|'geprueft', offen? } }, satz? }      après « loesung-knoepfe », quand le serveur a répondu
@@ -67,13 +69,17 @@ export const FELD_ARTEN = Object.freeze(["text", "tag", "uhrzeit", "zahl", "wahl
 /** Les causes de la ville (stau.js, U) → le service qui les règle : à lui va la tâche quand le profil ne peut pas écrire. */
 export const URSACHEN = Object.freeze({
   lohn: "lohn", niemand: "chefin", person: "einsatzleiter", absage: "einsatzleiter", nachweis: "verwaltung", fahrzeug: "fuhrpark", uebernahme: "fuhrpark", ablauf: "chefin", antwort: "verwaltung", ja: "chefin", zusage: "einsatzleiter",
-  abwesend: "verwaltung", bett: "unterkunft", aufenthalt: "unterkunft", fahrt: "fahrgemeinschaft", doppelt: "einsatzleiter", sakra: "einsatzleiter", plan: "einsatzleiter", durch: "einsatzleiter", uhrzeit: "einsatzleiter", ln: "lnb", bericht: "teamleiter",
+  abwesend: "verwaltung", bett: "unterkunft", aufenthalt: "unterkunft", haus: "unterkunft", uebergabe: "material", fahrt: "fahrgemeinschaft", doppelt: "einsatzleiter", sakra: "einsatzleiter", plan: "einsatzleiter", durch: "einsatzleiter", uhrzeit: "einsatzleiter", ln: "lnb", bericht: "teamleiter",
   pruefen: "verwaltung", beleg: "kraftstoff", rechnung: "lnb", zahlung: "verwaltung", zuordnung: "statistiker", defizit: "statistiker", projekt: "projektmanager", adresse: "verwaltung", konto: "chefin", recht: "chefin", lager: "material", nachricht: "verwaltung", abweichung: "qm",
   unfall: "verwaltung", bestand: "material", material: "material", rueckgabe: "material", defekt: "material", bau: "chefin", anders: "chefin", termin: "chefin", spaet: "chefin", offen: "chefin", alt: "chefin", stunden: "lohn", kenntnis: "chefin", todo: "chefin",
 });
 /** Une chose dit mieux que sa cause à qui elle est : « pruefen » d'un Tankbeleg va au Kraftstoff, d'un Leistungsnachweis au LN-Management. */
 const NACH_DING = [[/^anfrage:/, "kraftstoff"], [/^ln(-woche)?:/, "lnb"], [/^rueckgabe:/, "material"], [/^(fahrzeug|panne|schein):/, "fuhrpark"]];
-export const dienstVon = (ursache, dinge = []) => { const l = new Set(dinge.map((d) => (/^anfrage:/.test(d.id) && /\sbraucht\s/u.test(d.name || "") ? "fuhrpark" : null) || (NACH_DING.find(([re]) => re.test(d.id)) || [])[1] || null)); return (["pruefen", "termin", "ja", "antwort"].includes(ursache) && l.size === 1 && [...l][0]) || URSACHEN[ursache] || "chefin"; };
+/** Der eine Dienst, dem alle diese Dinge gehören ; sonst null. */
+export const immerDienst = (dinge) => { const s = new Set(dinge.map(immerVon)); return s.size === 1 ? [...s][0] : null; };
+/** Diese Dinge gehören immer demselben Dienst, unter welcher Ursache sie auch stehen (A4, 25.12.). */
+const IMMER = [[/^(bett|belegung|ueberbelegt|zweibetten|vertrag):/, "unterkunft"], [/^(defekt|verlust|stueckdoppelt|uebergabe|rueckgabe):/, "material"]], immerVon = (d) => (IMMER.find(([re]) => re.test(d.id)) || [])[1] || (/^problem:/.test(d.id) && /^Problem gemeldet/.test(d.name || "") ? "unterkunft" : null);
+export const dienstVon = (ursache, dinge = []) => { const fest = immerDienst(dinge); if (fest) return fest; const l = new Set(dinge.map((d) => (/^anfrage:/.test(d.id) && /\sbraucht\s/u.test(d.name || "") ? "fuhrpark" : null) || (NACH_DING.find(([re]) => re.test(d.id)) || [])[1] || null)); return (["pruefen", "termin", "ja", "antwort"].includes(ursache) && l.size === 1 && [...l][0]) || URSACHEN[ursache] || "chefin"; };
 /** Les sortes de cas de la ville (« Das brennt », c7-zahlen.js SO) → leur cause. */
 export const SORTE_URSACHE = Object.freeze({
   niemand: "person", posten: "person", abwesend: "abwesend", "absage-gemeldet": "absage", abgesagt: "absage", "fahrzeug-bedarf": "fahrzeug", fahrzeug: "fahrzeug", tuev: "fahrzeug", schaden: "fahrzeug", pflicht: "nachweis", nachweis: "nachweis", zusage: "zusage",

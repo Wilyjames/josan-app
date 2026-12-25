@@ -44,10 +44,11 @@ function standVon(t, wer, jetzt) {
   if (s === "blockiert") return { ...kern, stand: "zurueck", am: t.blockiertAm || t.updatedAt, wort: `Zurück ${V}, ${w(t.blockiertAm || t.updatedAt)}`, antwort: txt(t.blockGrund).slice(0, 160) };
   return { ...kern, stand: "liegt", am: t.nachbesserungAm || t.uebergabeAm || t.createdAt, wort: mein ? `In deinen Aufgaben seit ${seit}` : `Liegt ${B} seit ${seit}` };
 }
-/** { [ding.id]: STAND } für die Dinge einer Stelle ; die jüngste Aufgabe gilt. */
+/** { [ding.id]: STAND } für die Dinge einer Stelle (Nummern, oder { id, auch: [{ u, id }] } aus meldung.js#mitGemeint) ; die jüngste Aufgabe gilt. */
 export function relaisStand(todos, ursache, dinge, { wer = null, jetzt = new Date() } = {}) {
   const je = new Map(); for (const t of L(todos)) for (const x of sachenVon(t)) { const k = `${x.u}|${x.id}`, a = je.get(k); if (!a || String(a.createdAt || "") < String(t.createdAt || "")) je.set(k, t); }
-  const aus = {}; if (!je.size) return aus; for (const id of L(dinge)) { const t = je.get(`${ursache}|${id}`), s = t && standVon(t, wer, jetzt); if (s) aus[id] = s; } return aus;
+  const aus = {}; if (!je.size) return aus; const S = (u, id) => { const t = je.get(`${u}|${id}`); return t ? standVon(t, wer, jetzt) : null; };
+  for (const d of L(dinge)) { const id = d.id || d, auch = L(d.auch).map((x) => S(x.u, x.id)), s = S(ursache, id) || (auch.length && auch.every(Boolean) ? auch.find((x) => x.stand === "liegt") || auch[0] : null); if (s) aus[id] = s; } return aus;
 }
 export const RELAIS_HAUS = Object.freeze({ async todos(wer) { const s = await (await import("../../../modules/koordination/repository.js")).koordinationRepository.uebersicht({ drole: wer.drole }); return s && !s.leseFehler && Array.isArray(s.todos) ? s.todos : null; } });
 /** Liest, wo jede Sache liegt. Aus, nicht gelesen oder nichts : {}. */
