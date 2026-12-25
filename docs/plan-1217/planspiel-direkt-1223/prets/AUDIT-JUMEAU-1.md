@@ -146,3 +146,14 @@ Banc : l'app h176 montée, base inventée, clés de production (`lots-ville/kart
 | ③ Nombre sur le bâtiment, le cas touché s'allume | FAIT de mon côté (3c47dc4ef4b). À revoir avec le vrai panneau |
 | Trouvé en route : le chiffre d'une Schicht n'est pas le numéro du chantier dans la ville | CORRIGÉ avant livraison : le lieu vient de la Schicht de la semaine lue |
 | Ce que chaque moteur dit sur le cas choisi | Wochenziel, Machbarkeit, Planempfehlung, Fristenvorschau, Mehrkosten, Erfahrungswerte ont une phrase sur le cas quand il y a une proposition. Auswirkungen et Autopilot-Freigaben restent sur toute la semaine. Ausfallsicherheit : pas de phrase dans le cas essayé |
+
+## 25.12., ordre « ultra premium »
+
+| Quoi | État |
+|---|---|
+| ⑤ Barre des moteurs, mots du Chef (Fristen · Wirkung · Machbarkeit, Woche · Empfehlung · Absicherung, Mehrkosten · Autopilot · Erfahrung) | FAIT (8477d8f7f4c), regardé à 960, 1440, 1920 et 390 |
+| ④ Fenêtres de cause : un titre, un nombre, une phrase, un bouton plein, « Mehr » | FAIT (86fe61dfcc9), 1440 et 390 ; appui, preuve et retour joués |
+| Police et mesures communes | FAIT (a9fc4f0aa52), sans clé |
+| Les autres fenêtres et volets de la ville (Rechnungen, Kalender, Wege, Einstellungen, vues des neuf moteurs) dans le même habit | OUVERT |
+| Bouton « Alle 2 genehmigen » quand il y a 3 demandes | OUVERT, le mot vient de l'app |
+| Panneau Smart avec la vraie liste de l'app | OUVERT, à regarder quand la page et l'app sont réunies |

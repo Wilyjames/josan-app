@@ -29,10 +29,10 @@ Les trois mots de groupe disparaissent, un petit espace les remplace. Point de c
 |---|---|
 | Fristenvorschau | **Fristen** |
 | Auswirkungen | **Wirkung** |
-| Machbarkeit | **Prüfung** |
+| Machbarkeit | **Machbarkeit** |
 | Wochenziel | **Woche** |
-| Planempfehlung | **Bestplan** |
-| Ausfallsicherheit | **Reserve** |
+| Planempfehlung | **Empfehlung** |
+| Ausfallsicherheit | **Absicherung** |
 | Mehrkosten | **Mehrkosten** |
 | Autopilot-Freigaben | **Autopilot** |
 | Erfahrungswerte | **Erfahrung** |
@@ -47,3 +47,5 @@ Les trois mots de groupe disparaissent, un petit espace les remplace. Point de c
 | Téléphone 390/360 de tout | MA-TELEFON |
 | Wily comprend les mots neufs ; ses phrases dites une seule fois | S1 |
 Le bandeau du haut de l'app et le menu de gauche ne bougent pas. Rien n'est fini sans image regardée à 1440 et 390.
+
+**07:46, mot du Chef : Machbarkeit reste ; Bestplan et Reserve changent. Liste définitive : Fristen · Wirkung · Machbarkeit | Woche · Empfehlung · Absicherung | Mehrkosten · Autopilot · Erfahrung.**
