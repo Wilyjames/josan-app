@@ -82,6 +82,6 @@ const LESER = [
 ];
 /** Fuhrpark, Material, Unterkunft, Fahrgemeinschaft : die Art des Dings entscheidet, nicht die Ursache (beweis-ressourcen.js, A4). */
 /** Der Leser für diese Sachen ; null : hierfür gibt es noch keinen. */
-export function leserFuer(ursache, dinge) { const x = LESER.find(([u, passt]) => u.includes(ursache) && passt(dinge)); return x ? x[2] : kennt(ursache, dinge) ? ressourcen : null; }
+export function leserFuer(ursache, dinge) { if (kennt(ursache, dinge)) return ressourcen; const x = LESER.find(([u, passt]) => u.includes(ursache) && passt(dinge)); return x ? x[2] : null; }
 /** → Map(id → LAGE | null) ; wirft, wenn eine Quelle nicht gelesen ist. */
 export const lageLesen = (ursache, dinge, Q = QUELLE) => leserFuer(ursache, dinge)(ursache, dinge, Q);
