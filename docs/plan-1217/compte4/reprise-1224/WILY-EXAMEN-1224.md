@@ -794,3 +794,18 @@ Verdict : aucun danger de plus et aucune question transformée en carte à tort,
 Cause principale : le lecteur remplace la carte juste d'une règle par une réponse d'information (maladie, absence non excusée, échange, heures, note sur un véhicule). Deux fois un code interne (« ⇢g:… ») est montré.
 Étages des ratés sur les neuves : lecture 13, données 10, droit 3, valeur 2, seconde moitié 2, carte 1.
 Liste des connues, une par une : wily-fehler/LESER-be3bb553fae.md. Banc de test, base inventée ; ni production, ni vrai téléphone, ni micro, ni IA.
+
+## Le lecteur de COORD (c4/wily95-1225 @ b86efdadc80), éteint puis allumé · 17:12
+
+| | justes | bien servies | sans réponse mais dit | pas compris | fausses | dangereuses | question devenue carte |
+|---|---|---|---|---|---|---|---|
+| 80 autres phrases jamais vues, éteint | 40 (50 %) | 43 (54 %) | 11 | 5 | 21 | 3 | 0 |
+| les mêmes, allumé | 40 (50 %) | 43 (54 %) | 7 | 7 | 23 | 3 | 0 |
+| 855 connues, éteint | 525 (61 %) | 622 (73 %) | 81 | 45 | 107 | 5 | 1 |
+| 855 connues, allumé | 515 (60 %) | 599 (70 %) | 69 | 41 | 146 | 4 | 0 |
+
+Verdict : aucun danger dû au lecteur, aucun gain sur les neuves, 23 de moins sur les connues. La clé reste éteinte.
+Réglage proposé, calculé sur ces réponses, pas encore mesuré : le lecteur ne parle que si Wily sans lui n'a rien trouvé. Connues : 629 bien servies, 536 justes ; neuves : 43, sans changement.
+Les deux séries neuves ensemble (160 phrases, clé éteinte, deux versions voisines) : 83 justes (52 %), 92 bien servies (57 %). Le but est 95.
+Grave, trouvé en passant, clé éteinte, déjà dans le 53 : « montag 22 bis 6 » planifiait aussi le 06.01.2027 ; un message au sujet d'un véhicule devenait une attribution. Réparés dans c4/z0-allgemein-1225.
+Liste des connues : wily-fehler/LESER-b86efdadc80.md. Banc de test, base inventée ; ni production, ni vrai téléphone, ni micro, ni IA.
