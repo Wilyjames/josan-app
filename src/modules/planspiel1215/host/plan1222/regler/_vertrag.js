@@ -100,6 +100,8 @@ export const TEXT = Object.freeze({
   grundFehlt: "Der Grund ist zu lang (höchstens 300 Zeichen).",
   geaendert: "Der Wert hat sich seitdem geändert. Bitte neu ansehen.",
   lohn: "Lohn stellst du im Lohnbereich ein, nicht hier.",
+  lohnRecht: "Wer den Lohn sieht, ist ein Recht. Das ändert der Administrator bei den Konten.",
+  lohnWirkt: "Die Abläufe im Lohn sind in der App noch nicht verbunden. Bis dahin macht sie ein Mensch.",
   lexoffice: "An Lexoffice sendet immer ein Mensch.",
 });
 

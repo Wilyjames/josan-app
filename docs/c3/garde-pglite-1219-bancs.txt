@@ -1,4 +1,4 @@
-# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 589, via une aide : 1345, via un processus ou un import calculé : 36
+# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 589, via une aide : 1349, via un processus ou un import calculé : 36
 # LIMITE : détection statique ; un chemin calculé à l'exécution (concaténation, boucle, lecture, argument) n'est pas vu — filet : la garde n°46 (refus résolution + lecture)
 ## direct
 src/__tests__/a-mig-1111/schicht-nach-versand-streng-pglite.test.js
@@ -778,6 +778,7 @@ src/__tests__/c2-sql-eing-1221/2-draehte-ja-pglite.test.js
 src/__tests__/c2-stufe4-1223/abgleich-pglite.test.js
 src/__tests__/c2-stufe4-1223/abwesenheit-nach-maid-1224-pglite.test.js
 src/__tests__/c2-stufe4-1223/lauf-pglite.test.js
+src/__tests__/c2-stufe4-1223/rappel-pglite.test.js
 src/__tests__/c2-vitesse-1221/autopilot-heute-1221-pglite.test.js
 src/__tests__/c2-vitesse-1221/netz-wort-memo-1221-pglite.test.js
 src/__tests__/c2-vitesse-1221/zwilling-satz-1221-pglite.test.js
@@ -849,7 +850,9 @@ src/__tests__/ext33-messung-nur-lesend.test.js
 src/__tests__/ext33/d01-fk-index-pglite.test.js
 src/__tests__/ext38/chat-ungelesen-tabellen-pglite.test.js
 src/__tests__/fehlalarme-1224/ereignis-ausgang-pglite.test.js
+src/__tests__/fehlalarme-1224/ereignis-ende-pglite.test.js
 src/__tests__/fehlalarme-1224/fehlalarme-ablaeufe-pglite.test.js
+src/__tests__/fehlalarme-1224/jede-art-geht-zu-pglite.test.js
 src/__tests__/fehler-zaehler-1130/fehler-zaehler-pglite.test.js
 src/__tests__/fix-chiffres-1216/automatik-alle-1216-pglite.test.js
 src/__tests__/fix-chiffres-1216/frist-eine-1216-pglite.test.js
@@ -1276,6 +1279,7 @@ src/__tests__/rechte/zurueck-auf-27-10-erwartung.test.js
 src/__tests__/rechte/zurueck-auf-27-10-main-pglite.test.js
 src/__tests__/rechte/zurueck-auf-27-10-neues-recht-pglite.test.js
 src/__tests__/rechte/zurueck-auf-27-10-pglite.test.js
+src/__tests__/regler-beweis-1225/sofort-spur-pglite.test.js
 src/__tests__/rel-paie/rel-ld45-vorschuss-ma-pglite.test.js
 src/__tests__/rel-paie/rel-ld6-mois-clos-retrait-pglite.test.js
 src/__tests__/rel-paie/rel-vertrag-verlauf-zweige-pglite.test.js

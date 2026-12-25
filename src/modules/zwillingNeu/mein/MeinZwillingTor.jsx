@@ -14,7 +14,7 @@ import { wirkungLaden } from "../../../lib/vernetzung/lauf.js";
 import { ABLAUF_DOMAENE } from "../../../lib/vernetzung/domaenen.gen.js";
 import { gesteOeffnen } from "../../planspielFassung/direkt/gesten/anschluss.js";
 import { BUERO_PROFILE } from "../../zwillingRegler/stand.js";
-import { tt } from "../../../i18n.js"; import { ZnAbschnitt } from "../kern/Karten.jsx"; import { angekuendigtAn } from "./angekuendigt1225.js"; import { zwillingEinsAn } from "../../planspielFassung/josan/schalter.js";
+import { tt } from "../../../i18n.js"; import { ZnAbschnitt } from "../kern/Karten.jsx"; import { angekuendigtAn } from "./angekuendigt1225.js"; import { liveAn } from "../live/strom.js"; import { zwillingEinsAn } from "../../planspielFassung/josan/schalter.js";
 import { zwillingNeuAn } from "../kern/schalter.js";
 import { fassungGesteAn } from "../../planspielFassung/geste/schalter.js";
 import { useListe } from "../kern/useListe.js";
@@ -35,6 +35,7 @@ import { stadtVerlangt } from "../../planspielFassung/vorbereiten/stadtDateien.j
 import MeinZwillingNeu, { MeinZwillingKarte } from "./MeinZwillingNeu.jsx";
 
 const Angekuendigt = faul(() => import("./Angekuendigt1225.jsx"), { still: true });   // clé zwilling:angekuendigt_1225 : ce qui part seul, avec « Einspruch » en un appui
+const Live = faul(() => import("../live/Live1225.jsx"), { still: true });   // clé zwilling:live_1225 : ce qui se passe dans l'app, à la seconde
 const inMein = (x) => <ZnAbschnitt data-anker="zn.angekuendigt" titel={tt("Angekündigt")}>{x}</ZnAbschnitt>, inLage = (x) => <section className="zn" data-schirm="mein-angekuendigt">{inMein(x)}</section>;
 const QmTafel = faul(() => import("../../audit/components/QmTafel.jsx"));   // A2 1223 : seulement chez le Quality Manager, sous sa clé
 
@@ -197,7 +198,7 @@ export function MeinZwillingLive({ profil, Alt, props = {}, porten = PORTEN }) {
   const dossier = useMemo(() => (porten.dossier && porten.dossier.an() ? { hat: (e) => porten.dossier.hat(e, profil), zeigen: (id, zu) => porten.dossier.zeigen(id, profil, zu) } : null), [porten, profil]);
   const zeigen = porten.entscheidung ? porten.entscheidung(profil) : null;   // droit vérifié là-bas ; null : rien
   const lohnAn = lohnBeiDir(profil), lohnZ = useLohnMonat(profil, { an: lohnAn, bereit: !!liste }), lohnMonat = lohnAn ? { z: lohnZ, profil, Karte: LohnKarte, Blatt: LohnBlatt } : null;   // sous sa clé, le mois entier remplace la ligne « Lohn » : jamais deux fois le Lohn
-  return <><MeinZwillingNeu {...A} angekuendigt={angekuendigtAn() ? <Angekuendigt key={profil} profil={profil} huelle={inMein} /> : null} liste={liste} heute={berlinJetzt(porten.jetzt()).tag} lohn={lohnMonat ? null : lohnZeile(profil, lohnS)} lohnMonat={lohnMonat} ablauf={porten.ablauf || null} dossier={dossier} entscheidungen={zeigen ? { zeigen: () => zeigen } : null} von={alt ? `${deTag(alt.tag)}, ${alt.uhr}` : null} weiteres={Alt ? () => <Alt {...props} /> : null} />{profil === "qm" && qmInfoAn() ? <QmTafel /> : null}</>;   // QM : ses cas tout en bas, fermés (GanzUnten)
+  return <><MeinZwillingNeu {...A} angekuendigt={angekuendigtAn() || liveAn() ? <>{angekuendigtAn() ? <Angekuendigt key={profil} profil={profil} huelle={inMein} /> : null}{liveAn() ? <Live profil={profil} /> : null}</> : null} liste={liste} heute={berlinJetzt(porten.jetzt()).tag} lohn={lohnMonat ? null : lohnZeile(profil, lohnS)} lohnMonat={lohnMonat} ablauf={porten.ablauf || null} dossier={dossier} entscheidungen={zeigen ? { zeigen: () => zeigen } : null} von={alt ? `${deTag(alt.tag)}, ${alt.uhr}` : null} weiteres={Alt ? () => <Alt {...props} /> : null} />{profil === "qm" && qmInfoAn() ? <QmTafel /> : null}</>;   // QM : ses cas tout en bas, fermés (GanzUnten)
 }
 /** Dans la Lage : la Lage montre déjà ce qui attend. La carte ne dit que ce que le Zwilling a fait, combien d'ordres attendent, et ouvre la page. */
 export function MeinZwillingKarteLive({ profil, porten = PORTEN }) {
