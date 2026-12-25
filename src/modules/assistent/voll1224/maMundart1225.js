@@ -76,6 +76,7 @@ export function spaeterSatz(q) {
 export function maTreu(m, q) {
   const s = String(q || "").trim(), viel = s.split(/\s+/u).length > 4, gross = `${s.slice(0, 1).toUpperCase()}${s.slice(1)}`.replace(/[\s.!]+$/u, "");
   if (m === "Das Auto ist kaputt" && viel) return `Am Auto ist ein Schaden: ${gross}`;
+  if (m === "Es gab einen Unfall" && /\bblut\s*(?:spend|abnahme|abnehm|test|probe)/iu.test(s)) return `Schreib der Disposition: ${gross}`;
   if (m === "Es gab einen Unfall" && /\b(?:app|handy|telefon|tablet|programm)\b/iu.test(s) && !/\b(?:verletzt|blutet|kopf|kollege)\b/iu.test(s)) return `Schreib der Disposition: ${gross}`;
   if (m === "Ich mache Feierabend" && (!FEIERABEND.test(s.normalize("NFD").replace(/[\u0300-\u036f]/g, "")) || ANDERES.test(s))) return null;
   if (/^(?:Das Gerät ist kaputt|Hier fehlt Material)$/u.test(m || "") && viel && /\b\d/u.test(s)) return `Schreib der Disposition: ${gross}`;

@@ -5,6 +5,7 @@
 //  Lieber einmal zu viel. Ein Ding als Subjekt (« der Reifen ist tot », « Strom ist weg ») ist kein Verletzter.
 //  Gelesen wird ohne Umlaute und klein (flach) : `\b` trennt dann überall richtig.
 // ============================================================
+import { notfallFremd } from "./notfallSprachen1225.js";
 export const flach = (s) => String(s == null ? "" : s).toLowerCase().replace(/ß/gu, "ss").normalize("NFD").replace(/[\u0300-\u036f]/gu, "").replace(/ł/gu, "l").replace(/ı/gu, "i").replace(/[’']/gu, "").replace(/\s+/gu, " ").trim();
 const R = (...t) => new RegExp(t.join(""), "u");
 
@@ -23,8 +24,8 @@ const BRUCH = `(?:${G}(?:brochen|brocha|brocken|broche)|ver(?:staucht|dreht|renk
 /** Allein genug : das sagt niemand von einem Ding. */
 const SICHER = R("\\b(?:bewusst?los|bewussts?los|ohnmacht\\w*|leblos|reglos|regungslos|verblutet?|blutet|blute|bluten|blutend|bluadt?|bluat|bluatet|blut|blud|blutige?[rns]?|platzwunde|schnittwunde|wunde|reanimier\\w*|wiederbeleb\\w*|herzmassage|herzinfarkt|herzstillstand|schlaganfall|krampfanfall|krampft|epilep\\w*|hitzschlag|sonnenstich|kreislaufkollaps|schwer\\s*verletzt\\w*|schwerverletzt\\w*|verungluckt|stromschlag|strom\\s+schlag|elektrisiert|",
   "stirbt|verbrannte?|ertrinkt|ertrunken|krankenwagen|krankawagn|rettungswagen|notarzt|sanitater|sani|sanka|rettungsdienst|rettungshubschrauber)\\b|\\bkrieg\\w*\\s+(?:koa|koan|kei|kein\\w*|kaum|schlecht|fast\\s+kein\\w*)\\s+luft\\b|\\b(?:bekomm\\w*|hat|hab\\w*)\\s+(?:koa|kei|kein\\w*|kaum)\\s+luft\\b|\\batmet?\\s+(?:er\\s+|sie\\s+|kaum|schwer|", NICHT, ")|\\b", NICHT, "\\s+(?:mehr\\s+)?ansprechbar\\b|\\bschmerz\\w*\\s+schrei\\w*|\\bschrei\\w*\\s+(?:vor|wegen)\\s+schmerz|\\bvom\\s+(?:zug|bagger|auto|lkw|bus)\\s+(?:erfasst|erwischt|getroffen)\\b|",
-  // andere Sprachen auf der Baustelle : nur Wörter, die dort nichts anderes heißen
-  "\\b(?:einen|zwei|drei|mehrere|viele|hier|a|n)\\s+(?:\\w+\\s+)?verletzte[nr]?\\b|\\b", NICHT, "\\s+(?:mehr\\s+)?atm(?:en|et)\\b|\\bstrom\\s+hat\\s+(?:mich|ihn|einen|den\\s+kollegen)\\b|\\b(?:krwawi\\w*|nieprzytomn\\w*|wypadek|krew|ranny|ranna|yarali|yaralandi|bayildi|kaniyor|ranit\\w*|raniti|sange|sangereaza|inconstient\\w*|bleeding|unconscious|injured|not\\s+breathing|nije\\s+pri\\s+svijesti|krvari|kanama)\\b");
+  // andere Sprachen : notfallSprachen1225.js
+  "\\b(?:einen|zwei|drei|mehrere|viele|hier|a|n)\\s+(?:\\w+\\s+)?verletzte[nr]?\\b|\\b", NICHT, "\\s+(?:mehr\\s+)?atm(?:en|et)\\b|\\bstrom\\s+hat\\s+(?:mich|ihn|einen|den\\s+kollegen)\\b");
 const KEIN_BLUT = /\bblut(?:spende\w*|druck\w*|gruppe\w*|probe\w*|test\w*|abnahme|wurst|abnehmen)\b|\bblut\s+(?:spenden|abnehmen|abgeben)\b/u;
 /** Dinge : fallen um, gehen kaputt, sind tot, und niemand ist verletzt. */
 const DING = "(?:absperrung|absperrgitter|gitter|zaun|bauzaun|schild\\w*|leiter|gerust|lichtmast|mast|bake|warnbake|signal\\w*|baum|ast|kabel|kiste|palette|handy|telefon|tablet|laptop|computer|rechner|drucker|app|programm|system|server|internet|netz|wlan|akku|akkus|batterie|reifen|motor|auto|wagen|bus|transporter|sprinter|kombi|bagger|lkw|fahrzeug|anhanger|kran|maschine|gerat|funkgerat\\w*|funkgeraete?|lampe\\w*|licht|leuchte|birne|horn|warnhorn|funk|messgerat|akkuschrauber|bohrmaschine|sage|werkzeug|hammer|material|kaffee|flasche|tur|tor|fenster|schranke|schloss|schlussel|karte|tankkarte|zettel|beleg|papier|plan|schicht\\w*|termin|zug|bahn|preis\\w*|kurs|zimmer|heizung|dusche|klo|toilette|wasser|dach|container|helm|brille|jacke|weste|schuh\\w*|handschuh\\w*|hose|uhr|geldbeutel|portemonnaie|rucksack|tasche|mull|schrott|schotter|schwelle\\w*|schiene\\w*|stein\\w*|rohr\\w*|brett\\w*|sicherung|anlage|warnanlage|strom|leitung|umsatz|projekt|auftrag|kunde|firma|regel|laptop|monitor|bildschirm|stuhl|tisch|schrank|regal|eis|schnee|lohn|gehalt|stimmung|verkehr|ladung|deckel|bremse\\w*|temperatur\\w*|zahl\\w*)";
@@ -88,8 +89,8 @@ function klausel(f, namen) {
   return 0;
 }
 
-/** → 2 : ein Verletzter · 1 : vielleicht · 0 : nein. `namen` : Vornamen und Namen der Kollegen. */
-export function notfallStufe(roh, { namen = [] } = {}) {
+/** 2 : ein Verletzter · 1 : vielleicht · 0 : nein. `namen` : Vornamen und Namen der Kollegen. */
+function stufeDeutsch(roh, { namen = [] } = {}) {
   const ganz = String(roh == null ? "" : roh); if (!ganz.trim() || ganz.length > 600) return 0;
   if (/^[^:]{2,90}:\s/u.test(ganz) && !/^\s*(?:hilfe|notfall|achtung|schnell|dringend)\s*:/iu.test(ganz)) return 0;   // « Schreib Max: … », « Problem auf der Baustelle: … » : ein fertiger Auftrag, die Leser danach
   const f = flach(ganz); if (MELDET.test(f)) return 0; const N = [...new Set(namen.flatMap((n) => flach(n).split(/\s+/u)).filter((n) => /^[a-z]{3,}$/u.test(n)))];
@@ -99,3 +100,9 @@ export function notfallStufe(roh, { namen = [] } = {}) {
   if (FRUEHER.test(f) && !JETZT.test(f)) st = KRANK.test(f) ? 0 : 1; else if (KRANK.test(f) && st < 2) st = 0;
   return st === 1 && SCHREIB.test(f) ? 0 : st;
 }
+/** → { stufe, sprache } : Deutsch und Mundart zuerst, dann die Sprachen der Baustelle ; das Schwerere gilt. */
+export function notfallLesen(roh, o = {}) {
+  const de = stufeDeutsch(roh, o), ganz = String(roh == null ? "" : roh); if (!ganz.trim() || ganz.length > 600 || /^[^:]{2,90}:\s/u.test(ganz)) return { stufe: de, sprache: "de" };
+  const x = notfallFremd(flach(ganz.replace(/[’']/gu, " "))); return x && x.stufe >= de ? x : { stufe: de, sprache: "de" };
+}
+export const notfallStufe = (roh, o = {}) => notfallLesen(roh, o).stufe;
