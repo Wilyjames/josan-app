@@ -15,7 +15,7 @@ const an = () => { try { return schalterAn(SCHALTER) === true; } catch { return 
 export const ZP_GEDAECHTNIS_MS = 10 * 60 * 1000;
 export const ZP_TUEREN_NAMEN = Object.freeze({ NEHMEN: "zielPlanUebernehmen", ZURUECK: "zielPlanUebernehmenZurueck" });
 /** porte de l'aller → { porte du retour, phrase } (même forme que widerruf1224/haus.js). */
-export const ZP_WIDERRUF = Object.freeze({ zielPlanUebernehmen: { porte: "zielPlanUebernehmenZurueck", text: "Die neue Baustelle mit ihrem Team wieder aus dem Plan nehmen" } });
+export const ZP_WIDERRUF = Object.freeze({ zielPlanUebernehmen: { porte: "zielPlanUebernehmenZurueck", text: "Das eingetragene Team wieder aus dem Plan nehmen" } });
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
 const klein = (v) => txt(v).toLocaleLowerCase("de");
