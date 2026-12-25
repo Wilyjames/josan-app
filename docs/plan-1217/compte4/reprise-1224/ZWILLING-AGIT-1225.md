@@ -6,7 +6,7 @@ Question du Chef : « Est-ce que le Zwilling fait vraiment ce qu'il doit faire ?
 |---|---|---|---|---|---|
 | 1 | 69 ordres « Dokument anfordern » restent « faellig » depuis le 21.12 | le rangement du serveur ne regardait que ce qui attend un Ja ; ceux-ci attendaient une app de bureau ouverte, deux fois à 24 h | migration 20261224020900 : fermés « Überholt », sans message ; un ordre déjà commencé par un appareil reste à une personne | `ueberholt-pglite` : 69 anciens paliers rejoués, 69 fermés, aucune cloche de plus | prêt, à compter en production après la pose |
 | 2 | 3 ordres « Organisation vorschlagen » en erreur | lancés à la suite d'une autre étape, sans tâche ni date : personne ne pouvait les exécuter | les trois sont retirés avec leur raison (020900) ; la clé `vernetzung:angaben_1225` de SMART-3 empêche d'en créer d'autres | même essai ; une erreur qui a sa date reste à une personne | prêt ; état de la clé en production à dire par COORD |
-| 3 | Hors de la Verwaltung, rien sans app de bureau ouverte | seuls cinq gestes avaient un passage au serveur | migration 20261224021500, clé `vernetzung:server_rappel_1225` (éteinte) : « Dokument anfordern » et « Überfällige Anforderung erinnern » | `ablage-pglite` 6 verts (022300 : stock d'une remise annulée, lien vers un objet disparu) ; `rappel-pglite` 7 verts : mêmes faits, mêmes ordres, mêmes mots que l'app ; une cloche par personne ; médical jamais nommé | prêt ; suite dans la liste ci-dessous |
+| 3 | Hors de la Verwaltung, rien sans app de bureau ouverte | seuls cinq gestes avaient un passage au serveur | migration 20261224021500, clé `vernetzung:server_rappel_1225` (éteinte) : « Dokument anfordern » et « Überfällige Anforderung erinnern » | `ablage-pglite` 6 verts (022500 : stock d'une remise annulée, lien vers un objet disparu) ; `rappel-pglite` 7 verts : mêmes faits, mêmes ordres, mêmes mots que l'app ; une cloche par personne ; médical jamais nommé | prêt ; suite dans la liste ci-dessous |
 | 4 | 336 constats ouverts en production | quatre sortes n'avaient pas de fin au serveur : Sperrpause, LN refusé, problème du chat, panne signalée à la main | migration 20261224021600 | `ereignis-ende-pglite` 5 verts ; `jede-art-geht-zu-pglite` 5 verts : chaque règle ouverte puis fermée une par une, chaque événement nomme ce qui le ferme ; 16 autres fichiers sur les fins, verts | prêt |
 
 « Sicherheitsrisiko » ne se ferme jamais seul : une personne dit que le danger est écarté.
@@ -31,9 +31,9 @@ Le niveau vraiment réglé en production se lit là-bas ; ici : ce que le code p
 | Kette für einen ablaufenden Nachweis öffnen | `ne.ketten.erneuerungNachweis` | non : la date de fin est calculée par l’app de bureau ouverte |
 | Kette für den TÜV öffnen | `ne.ketten.erneuerungTuev` | non : la date de fin est calculée par l’app de bureau ouverte |
 | Neues Dokument ohne Auffälligkeit als geprüft markieren | `vw.nachweisAblauf.dokumentPruefen` | non, exprès : « geprüft » débloque une personne pour le plan ; l’app ouverte le fait avec ses cloches |
-| Zeiger auf ein Objekt schließen, das es nicht mehr gibt | `dc.zeigerSchliessen` | **oui, nouveau (022300)** |
+| Zeiger auf ein Objekt schließen, das es nicht mehr gibt | `dc.zeigerSchliessen` | **oui, nouveau (022500)** |
 | Bei einer überfälligen Tankanfrage nachfassen | `qm.nachfassen` | oui, depuis le 23.12 (158400, clé `zwilling:fenster_server_1223`) ; la première version de cette liste disait le contraire, à tort |
-| Bestand einer stornierten PSA-Ausgabe zurückbuchen | `vw.psaAusgabe.psaBestandZurueckbuchen` | **oui, nouveau (022300)** |
+| Bestand einer stornierten PSA-Ausgabe zurückbuchen | `vw.psaAusgabe.psaBestandZurueckbuchen` | **oui, nouveau (022500)** |
 | Korrektur als erledigt melden (Nachweis in der Kette vorhanden) | `audit.korrekturErledigt` | non : dans l’app de bureau |
 | Ersetzte Fassung archivieren | `dok.archivieren` | non : dans l’app de bureau |
 | Neue Fassung eines abgelehnten Dokuments anlegen | `dok.neueVersion` | non : dans l’app de bureau |
