@@ -2852,7 +2852,7 @@ button.kf-item-z-klick:hover .kf-spring{opacity:.9}
 .linkbtn.warn{color:${C.red}}
 .kf-beleg{border:1.5px dashed ${C.amber};background:${C.amberSoft};border-radius:13px;padding:11px;display:flex;flex-direction:column;gap:8px}
 .kf-beleg-h{font-size:var(--fs-sm);color:#7C4713}
-.kf-beleg-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.kf-beleg-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}:is(.kf-beleg-row,.rowbtns,.kf-lt-akt)>.lbl.grow:has(>textarea){flex-basis:280px}
 .inp.kf-betrag{width:120px;flex:0 0 auto;text-align:right;font-variant-numeric:tabular-nums} /* R9 */
 .kf-ocr{font-size:var(--fs-sm);font-weight:800;color:${C.blue};background:#E7EEF6;border-radius:9px;padding:5px 9px}
 .kf-ocr.laeuft{color:${C.slate};background:${C.lineSoft};animation:pulse 1s infinite alternate}
