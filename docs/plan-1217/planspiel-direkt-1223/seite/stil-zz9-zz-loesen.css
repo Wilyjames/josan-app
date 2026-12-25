@@ -16,7 +16,7 @@
 :is(#fenster,.loes) .loes-w.nein{color:#ffb3a6}
 /* getan */
 .loes.fertig{grid-template-columns:8px minmax(0,1fr) auto;align-items:center;gap:0 var(--a3,12px)}
-.loes.fertig>i{width:8px;height:8px;border-radius:50%;background:var(--mint,#61ebc5)}
+.loes.fertig>i{width:8px;height:8px;border-radius:50%;background:var(--mint,#61ebc5)}.loes.fertig.wartet>i{background:var(--gelb,#ffce54)}
 :is(#fenster,.loes) .loes.fertig p,.loes.fertig p{margin:0;min-width:0}
 .loes.fertig b{display:block;font-size:15px;line-height:20px;font-weight:600;color:var(--txt,#eef4f9);font-variant-numeric:tabular-nums}
 .loes.fertig small{display:block;font-size:12.5px;line-height:18px;font-weight:400;color:var(--txt2,#a9bccb);overflow-wrap:anywhere}
@@ -86,3 +86,7 @@
 #fenster#fenster:has(.loes)>.paar>button{padding-inline:12px;white-space:nowrap}
 .loes.fertig:has(.loes-m){grid-template-columns:8px minmax(0,1fr);align-items:start}.loes.fertig:has(.loes-m)>i{margin-top:6px}.loes.fertig:has(.loes-m)>.loes-weg{grid-column:2;justify-self:start;margin-top:var(--a2,8px)}
 }
+/* „Zurück zu …“ und „Ganze Stadt“ stehen mit Abstand nebeneinander ; ohne Netz ist auch der Punkt am Stand im Haus gelb (JUMEAU-3, 25.12.2026) */
+.teil>.mini+.mini{margin-inline-start:16px}body:has(#zband.d-aus){--standf:#ffcf80}
+/* Am Telefon steht „Rückgängig“ rechts neben dem Satz wie „Abbrechen“: darunter verdeckte ihn „Nächster Raum“ */
+@media(max-width:740px){.loes.fertig:has(.loes-m){grid-template-columns:8px minmax(0,1fr) auto}.loes.fertig:has(.loes-m)>.loes-weg{grid-column:3;grid-row:1;align-self:center}}

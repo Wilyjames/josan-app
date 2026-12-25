@@ -22,7 +22,7 @@ const LOESEN = (() => {
   function zoneVon(u, l, fall) {
     const k = schluessel(u, l) + (fall ? '-' + String(fall.id).replace(/[^a-z0-9]/gi, '') : ''); let z = Z.get(k); if (z && z.q === quelle()) return z;
     const D = l.flatMap(dinge), alt = z; if (!D.length && fall) D.push({ id: 'fall:' + fall.id, name: klar(fall.f.ti, 200) }); if (!D.length) return null;
-    z = { k, u, l, q: quelle(), dinge: D, von: new Map(l.map(d => [d, dinge(d).map(x => x.id)])), knoepfe: null, zeilen: {}, schon: {}, fertig: alt && alt.fertig && Date.now() - alt.fertig.um < 120000 ? alt.fertig : mitgebracht(u, D),   /* neue Daten: Das Ergebnis bleibt noch zwei Minuten stehen */
+    z = { k, u, l, q: quelle(), dinge: D, von: new Map(l.map(d => [d, dinge(d).map(x => x.id)])), knoepfe: null, zeilen: {}, schon: {}, fertig: alt && alt.fertig && !alt.fertig.wartet && Date.now() - alt.fertig.um < 120000 ? alt.fertig : mitgebracht(u, D),   /* neue Daten: Das Ergebnis bleibt noch zwei Minuten stehen */
       laeuft: alt ? alt.laeuft : '' }; if (z.fertig && z.fertig.einzeln) { const w = new Set(z.fertig.getan); z.rest = D.filter(x => !w.has(x.id)); } Z.set(k, z); if (Z.size > 40) Z.delete(Z.keys().next().value);
     senden('loesung-lesen', { ursache: u, dinge: D }, { z, art: 'lesen' }); return z;
   }
@@ -44,7 +44,7 @@ const LOESEN = (() => {
     const id = `loes-${rein(e.id)}`, a = `id="${id}" name="${rein(e.id)}"${e.frei ? '' : ' required'}`; if (e.art === 'wahl') return `<label>${rein(e.wort)}<select ${a}>${e.wahl ? `<option value="">Bitte wählen</option>${e.wahl.map(w => `<option value="${rein(w[0])}"${w[3] ? ` data-knopf="${rein(w[3])}"` : ''}>${rein(w[1])}${w[2] ? ` · ${rein(w[2])}` : ''}</option>`).join('')}` : '<option value="">Wird gelesen …</option>'}</select></label>`;
     const vor = e.vor === 'heute' ? new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Berlin' }) : e.vor || ''; return `<label>${rein(e.wort)}<input ${a} type="${{ tag: 'date', uhrzeit: 'time', zahl: 'number' }[e.art] || 'text'}"${e.art === 'zahl' ? ' step="any" inputmode="decimal"' : ''} value="${rein(vor)}" autocomplete="off"></label>`;
   }
-  const leerT = q => { const e = L(q.b.eingabe).find(x => x.art === 'wahl' && x.wahl && !x.wahl.length); return e ? `<p class="loes-w">${rein(e.wort)}: Gerade gibt es dafür nichts zur Auswahl.</p><div class="loes-haupt"><button class="loes-weg" data-do="loesungNein">Andere Lösungen zeigen</button></div>` : ''; };
+  const leerT = q => { const e = L(q.b.eingabe).find(x => x.art === 'wahl' && x.wahl && !x.wahl.length); return e ? `<p class="loes-w">${rein(e.wort)}: ${e.ungelesen ? 'Ohne Netz nicht gelesen.' : 'Gerade gibt es dafür nichts zur Auswahl.'}</p><div class="loes-haupt"><button class="loes-weg" data-do="loesungNein">Andere Lösungen zeigen</button></div>` : ''; };
   const schrittT = q => leerT(q) || `${q.b.eingabe ? `<div class="loes-e">${q.b.eingabe.map(feld).join('')}</div>` : ''}<p class="loes-w">${rein(q.b.bestaetigen || q.b.wirkung)}</p><div class="loes-haupt"><button class="loes-ja" data-do="loesungJa">${rein(q.b.knopf)}</button><button class="loes-weg" data-do="loesungNein">Abbrechen</button></div>`;
   /* Höchstens drei Knöpfe auf einmal: der volle und seine Nachbarn. Sind es mehr, bleibt einer daneben, der Rest liegt unter „Weitere Möglichkeiten“ (CSS-BUERO, 25.12.2026) */
   const knopfT = (z, q) => `<button class="${q.haupt ? 'loes-ja' : 'loes-weg'}" data-do="loesung:${z.k}:${q.id}" title="${rein(q.wirkung)}"${z.laeuft === q.id ? ' aria-busy="true"' : ''}>${rein(q.knopf)}</button>`;
@@ -52,8 +52,10 @@ const LOESEN = (() => {
   /* Der Beweis: Die App liest nach dem Druck selbst nach (ZWILLING-SMART-3, vertrag.js: loesung-beweis). Eine misslungene Lesung ist nie ein Erfolg ; ohne Nachricht steht hier nichts */
   const beweisT = f => { const b = f.beweis; if (!b || !b.satz) return ''; const w = b.schritte.map(q => q && q.wort).filter(q => q && !String(b.satz).toLowerCase().includes(String(q).toLowerCase()));   /* was der Satz schon sagt, steht nicht noch einmal darunter */
      return `<small class="loes-bw" data-stand="${rein(b.stand)}"><b>${rein(b.satz)}</b>${w.length ? `<span>${w.slice(0, 6).map(rein).join(' · ')}</span>` : ''}${b.stand === 'ungelesen' ? `<button class="loes-mehr" data-do="loesungNach:${f.nr}">Neu lesen</button>` : ''}</small>`; };
+  /* Ohne Netz gedrückt (JUMEAU-3, 25.12.2026): Die App hebt den Druck auf und sendet ihn einmal, sobald das Netz da ist. Bis dahin steht hier, dass er wartet, und kein Knopf lädt zum zweiten Mal ein */
+  const wartetT = (z, f) => `<div class="loes fertig wartet" role="status"><i></i><p><b>${rein(f.text)}</b><small>Geht von selbst raus, sobald das Netz da ist.</small></p><button class="loes-weg" data-do="loesungWarte:${z.k}"${z.laeuft ? ' aria-busy="true"' : ''}>Abbrechen</button></div>`;
   function innen(z) {
-    if (SCHRITT && SCHRITT.z === z) return schrittT(SCHRITT); const f = z.fertig;
+    if (SCHRITT && SCHRITT.z === z) return schrittT(SCHRITT); const f = z.fertig; if (f && f.wartet) return wartetT(z, f);
     const hin = f && f.oeffnen ? `<div class="loes-haupt"><button class="loes-ja" data-do="loesungOeffnen:${f.nr}">${rein(f.oeffnen.text)}</button></div>` : '';
     if (hin && !f.ok) return `<p class="loes-w" role="status">${rein(f.text)}</p>${hin.replace('</div>', (z.knoepfe ? knoepfeT({ ...z, knoepfe: z.knoepfe.map(q => ({ ...q, haupt: false })) }) : '') + '</div>')}`;   /* hier entscheidet nur ein Mensch: der Satz und die Tür dorthin */
     const getan = !f || !f.ok ? '' : `<div class="loes fertig" role="status"><i></i><p><b>${rein(f.text)}</b>${namenT(f.namen)}${f.hinweis ? `<small>${rein(f.hinweis)}</small>` : ''}${beweisT(f)}</p>${f.zurueck ? `<button class="loes-weg" data-do="loesungZurueck:${f.nr}"${z.laeuft ? ' aria-busy="true"' : ''}>Rückgängig</button>` : ''}</div>${f.nicht.length ? (f.einzeln || f.zurueckNein ? nichtT(f.nicht) : restT(z, f)) : ''}${hin}`;
@@ -75,7 +77,7 @@ const LOESEN = (() => {
   /* ---------- Der Druck ---------- */
   function los(z, b, D, eingabe, an) {
     if (z.laeuft) return; z.laeuft = an; z.fertig = null; malen(z); const nr = senden('loesung-tun', { ursache: z.u, loesung: b.id, dinge: D, ...(eingabe == null ? {} : { eingabe }) }, { z, art: 'tun', loesung: b.id, einzeln: an !== b.id });
-    const warten = () => { const r = RUF.get(nr); if (r && Date.now() - (r.lebt || 0) < GEDULD) return setTimeout(warten, GEDULD); if (r) { z.laeuft = ''; z.fertig = { ok: false, nicht: [], text: 'Die App hat noch nicht geantwortet. Ob es geschrieben ist, siehst du nach dem Neuladen hier.', namen: [] }; malen(z); } }; setTimeout(warten, GEDULD);
+    const warten = () => { const r = RUF.get(nr); if (r && r.wartet) return; if (r && Date.now() - (r.lebt || 0) < GEDULD) return setTimeout(warten, GEDULD); if (r) { z.laeuft = ''; z.fertig = { ok: false, nicht: [], text: 'Die App hat noch nicht geantwortet. Ob es geschrieben ist, siehst du nach dem Neuladen hier.', namen: [] }; malen(z); } }; setTimeout(warten, GEDULD);
   }
   function drueck(z, b, D, an) {
     if (!b || z.laeuft) return; if (!b.eingabe && !b.bestaetigen) return los(z, b, D, null, an); SCHRITT = { z, b, D, an }; malen(z); const e = zeigt(z); if (e) { e.scrollIntoView({ block: 'nearest' }); const q = e.querySelector('input,select,button'); if (q) q.focus(); }
@@ -94,6 +96,7 @@ const LOESEN = (() => {
     SCHRITT = null; los(q.z, q.b, q.D, w, q.an);
   };
   ACT.loesungOeffnen = (n, v, w, s) => { const nr = s.split(':')[1], z = [...Z.values()].find(q => q.fertig && q.fertig.nr === nr), o = z && z.fertig.oeffnen; if (o) GESTEN.hin([o.pfad, o.schirm, 0, 0, 0, 0, { seg: o.seg, anker: o.anker, monat: o.monat }]); };
+  ACT.loesungWarte = (n, v, w, s) => { const z = Z.get(s.split(':')[1]); if (!z || z.laeuft || !z.fertig || !z.fertig.wartet) return; z.laeuft = 'warte'; malen(z); senden('loesung-wartet-weg', { von: z.fertig.nr }, { z, art: 'warte' }); };
   ACT.loesungZurueck = (n, v, w, s) => { const nr = s.split(':')[1], z = [...Z.values()].find(q => q.fertig && q.fertig.nr === nr); if (!z || z.laeuft) return; z.laeuft = 'zurueck'; malen(z); senden('loesung-zurueck', { von: nr }, { z, art: 'zurueck' }); };
   /* Ist inzwischen etwas darauf aufgebaut (ein Tankbeleg), geht „Rückgängig“ weg, bevor jemand drückt: Solange der Knopf zu sehen ist, liest die App still nach. */
   const FRAGT = new Set(); setInterval(() => { if (document.hidden || !da()) return; for (const z of Z.values()) { const f = z.fertig; if (f && f.ok && f.zurueck && !z.laeuft && !FRAGT.has(f.nr) && zeigt(z)) { FRAGT.add(f.nr); setTimeout(() => FRAGT.delete(f.nr), 30000); senden('loesung-zurueck-geht', { von: f.nr }, { z, art: 'geht', von: f.nr }); } } }, 4000);
@@ -105,7 +108,12 @@ const LOESEN = (() => {
     if (d.art === 'loesung-zurueck-geht') { RUF.delete(d.nr); FRAGT.delete(r.von); const v = z.fertig; if (d.geht !== false || !v || v.nr !== r.von || !v.zurueck || z.laeuft) return; z.fertig = { ...v, zurueck: false, nicht: [...L(v.nicht), ['', String(d.text || 'Das lässt sich nicht mehr zurücknehmen.')]] }; return malen(z); }
     if (d.art === 'loesung-laeuft') { r.lebt = Date.now(); return; }
     if (d.art === 'loesung-schon') { RUF.delete(d.nr); z.schon = { ...d.schon, ...z.schon }; return malen(z); }
-    RUF.delete(d.nr); if (d.art === 'loesung-wahl-da') { r.f.wahl = L(d.wahl); if (SCHRITT && SCHRITT.z === z) malen(z); return; }
+    if (d.art === 'loesung-wartet') {   /* beim Druck oder beim Lesen: Er wartet, oder die App hat inzwischen nein gesagt */
+      const q = r.art === 'lesen' ? { z, art: 'tun', einzeln: L(d.dinge).length < z.dinge.length } : r; if (r.art !== 'lesen') { RUF.delete(d.nr); z.laeuft = ''; } if (d.fehler) { z.fertig = { nr: d.von, ok: false, getan: [], nicht: [], namen: [], text: String(d.fehler), um: Date.now() }; } else { RUF.set(d.von, { ...q, wartet: 1 }); z.fertig = { nr: d.von, wartet: true, ok: false, getan: [], nicht: [], namen: [], text: String(d.text || 'Wartet auf das Netz'), um: Date.now() }; } return malen(z);
+    }
+    if (r.art === 'warte') { RUF.delete(d.nr); z.laeuft = ''; if (d.wartetWeg) { RUF.delete(d.wartetWeg); z.fertig = { nr: d.nr, ok: false, getan: [], nicht: [], namen: [], zurueckgenommen: true, text: String(d.text || ''), um: Date.now() }; } return malen(z); }
+    if (d.bleibt) { RUF.delete(d.nr); z.laeuft = ''; if (z.fertig) z.fertig = { ...z.fertig, um: Date.now(), nicht: [['', String(d.text || '')]] }; return malen(z); }   /* ohne Netz: Das Rückgängig bleibt stehen */
+    RUF.delete(d.nr); if (d.art === 'loesung-wahl-da') { r.f.wahl = L(d.wahl); r.f.ungelesen = !!d.ungelesen; if (SCHRITT && SCHRITT.z === z) malen(z); return; }
     if (d.art !== 'loesung-stand') return; z.laeuft = ''; const getan = L(d.getan), f = { nr: d.nr, loesung: r.loesung || '', ok: !!d.ok, getan, nicht: L(d.nicht), text: String(d.text || ''), namen: L(d.namen).map(String), hinweis: String(d.hinweis || ''), um: Date.now(), einzeln: !!r.einzeln, zurueck: !!d.zurueck, zurueckgenommen: !!d.zurueckgenommen, oeffnen: d.oeffnen && d.oeffnen.pfad ? d.oeffnen : null };
     if (f.zurueckgenommen) { getan.forEach(x => { delete z.schon[x]; }); z.fertig = { ...f, ok: false, nicht: [] }; } else if (r.art === 'zurueck') { const v = z.fertig; z.fertig = v && v.ok ? { ...v, zurueck: false, zurueckNein: true, um: Date.now(), nicht: f.nicht.length ? f.nicht : [['', f.text]] } : { ...f, ok: false }; }   /* geht nicht zurück: Was getan ist, bleibt stehen, der Grund darunter, und der Knopf davor wird nicht noch einmal angeboten */
       else { z.fertig = f; const um = new Date(), uz = um.toLocaleTimeString('de-DE', { timeZone: 'Europe/Berlin', hour: '2-digit', minute: '2-digit' }), W = d.worte || {}; getan.forEach(x => { z.schon[x] = { wort: `${W[x] || 'geschrieben'}, ${uz}`, am: um.toISOString(), von: 'dir' }; }); }
