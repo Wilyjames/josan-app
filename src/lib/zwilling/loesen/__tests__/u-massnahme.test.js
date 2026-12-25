@@ -28,6 +28,9 @@ describe("Der Zwilling löst · die fällige Maßnahme", () => {
     const U = haus("Umgesetzt"), V = mnTueren(U); expect((await druck(V, "massnahme-ergebnis", C, "")).getan).toEqual([]); expect((await druck(V, "massnahme-ergebnis", C, "1.250,50")).text).toMatch(/^Wirkung bestätigt, /u); expect(U.e.erreicht).toBe(1250.5); expect(S.drole).toBe("statistiker");
   });
 });
+it("der Knopf ist überholt : die Antwort nennt den Stand, nicht das Recht", async () => {
+  const { ausfuehren } = await import("../ausfuehren.js"), d = { id: `massnahme:${kurzHash("e-1")}`, name: "Maßnahme fällig · Ort · Umgesetzt" }, w = async (wer) => (await ausfuehren({ ursache: "defizit", loesung: "massnahme-annehmen", dinge: [d], wer })).text; expect(await w(C)).toMatch(/inzwischen geändert/u); expect(await w({ drole: "lohn", name: "Test" })).toMatch(/Dein Profil/u);
+});
 describe("Meldungen der Assistenten : der Fingerabdruck führt zur Sache", () => {
   const W = [{ tag: "21.-27.12.2026", monday: "2026-12-21", blocks: [{ titles: ["", "Testdorf BÜ"], days: [] }, { titles: ["Musterstadt Gbf"], days: [] }] }], H = { wochen: async () => W }, sache = async (u, d) => { await meldungLesen(u, [d], { H }); return gemeintVon(u, d).map((x) => [x.u, x.id]); };
   it("Nachweis, Baustelle ohne Nachweis, Besetzung, Unterkunft", async () => {
