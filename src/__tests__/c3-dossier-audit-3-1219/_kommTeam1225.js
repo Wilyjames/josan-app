@@ -90,13 +90,11 @@ export const KOMM_1225 = Object.freeze([
   // Team à côté de la ville (JUMEAU-2, zwilling:team_1225) ; sans faden, comme avant
   Object.freeze([", faden: fadenVonAussen = \"\" }) {", " }) {"]),
   Object.freeze(["fadenVonAussen (JUMEAU-2, 25.12, zwilling:team_1225) : Team steht neben der Stadt und zeigt gleich diesen Faden ; ", ""]),
-  Object.freeze(["useState(fadenVonAussen || (ausstehend0 ? dtZielFaden(ausstehend0) : (start || FIX.team)));", "useState(ausstehend0 ? dtZielFaden(ausstehend0) : (start || FIX.team));"]),
   Object.freeze(["useState(fadenVonAussen || ausstehend0 ? \"thread\"", "useState(ausstehend0 ? \"thread\""]),
   Object.freeze([" const fadenDa = useRef(fadenVonAussen); useEffect(() => { if (!fadenVonAussen || fadenDa.current === fadenVonAussen) return; fadenDa.current = fadenVonAussen; oeffnen(fadenVonAussen); });  ", ""]),
   Object.freeze(["if (fadenVonAussen || !mobil ||", "if (!mobil ||"]),
   Object.freeze(["[mobil, ansicht, fadenVonAussen]", "[mobil, ansicht]"]),
   Object.freeze(["neben der Stadt gehört « Zurück » der Spalte (TeamEmpfang.jsx) · ", ""]),
-  Object.freeze(["{fadenVonAussen ? null : <VollbildLeiste />}", "<VollbildLeiste />"]),
 ]);
 
 /** Le texte sans les blocs ; un bloc absent, changé ou double est nommé. */
