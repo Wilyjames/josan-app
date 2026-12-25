@@ -75,7 +75,8 @@ describe("V7 · beim Dienst", () => {
     const b = bank([todo()]); expect(await b.T.relaisSchliessen({ geloest: [{ u: "beleg", id: "anfrage:a1" }] }, { ...KRAFT, drole: "fuhrpark" })).toBe(null); expect(b.los).toEqual([]);
   });
   it("mehrere Sachen, die nur einzeln gehen : jede hat ihre Zeile ; ist die letzte gelöst, geht die Aufgabe zu", async () => {
-    const M = { drole: "material" }, l = ["a1", "a2"].map((id) => ({ u: "bestand", id: `artikel:${id}`, name: `Artikel ${id}` })); expect(einzelneVon(l, M).map((x) => x.id)).toEqual(["artikel:a1", "artikel:a2"]); expect(einzelneVon(l.slice(0, 1), M)).toEqual([]);
+    const M = { drole: "material" }, l = ["a1", "a2"].map((id) => ({ u: "bestand", id: `artikel:${id}`, name: `Artikel ${id}` })); expect(einzelneVon(l, M).map((x) => x.id)).toEqual(["artikel:a1", "artikel:a2"]); expect(einzelneVon(l.slice(0, 1), M)).toEqual([]); expect(einzelneVon(["1", "2"].map((n) => ({ u: "nachweis", id: `kompass:nachweis_laeuft_ab:dokument:person-m1:${n}`, name: "Ada Muster" })), { drole: "verwaltung" })).toEqual([]);
+    expect(knoepfeFuer("bestand", [{ ...l[0], fuer: "material" }], M).knoepfe.map((k) => k.id)).toEqual(["bestand-lieferung", "bestand-gezaehlt", "bestand-mindest"]);   // wer die Aufgabe schon hat, bekommt sie nicht noch einmal
     expect(einzelneVon([{ u: "beleg", id: "anfrage:a1", name: "Beleg A" }, { u: "beleg", id: "kompass:beleg_fehlt:1", meldung: true }], KRAFT)).toEqual([]);
     const t = todo({ ...feld(l), besitzerRolle: "material" });
     for (const [offen, zu] of [[true, []], [false, ["aufgabe:t1"]], [null, []]]) { const los = [], T = relaisTueren(async () => ({ [VORGANG_TUER.ERLEDIGT]: async ({ dinge }) => { los.push(...dinge); return { getan: dinge, nicht: [], zurueck: null }; } }), { todos: async () => [t] }, async (_u, d) => { if (offen === null) throw new Error("nicht gelesen"); return new Map(d.map((x) => [x.id, { offen }])); });

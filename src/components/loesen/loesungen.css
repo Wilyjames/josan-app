@@ -87,3 +87,4 @@
 .loes-sachen > li + li { border-top: 1px solid color-mix(in srgb, var(--tinte) 12%, transparent); }
 .loes-sachen > li > p { margin: 0; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--tinte); text-wrap: pretty; }
 .loes-sachen > li > .loes.loes { margin: 0; }
+.loes-sachen .loes-wirkung { display: none; }
