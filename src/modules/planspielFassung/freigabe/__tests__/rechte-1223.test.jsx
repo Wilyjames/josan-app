@@ -23,7 +23,7 @@ describe("tief oder einfach", () => {
   it("jede Sorte des Katalogs ist eingeteilt, jede Einstellung hat eine Antwort", () => {
     const k = reglerKatalog({ quellen: probeQuellen(), profil: "chefin", rechte: RECHTE_ALLE }), z = { tief: 0, einfach: 0 };
     const tief = new Set(["soll", "profilziel", "selbst", "autonomie", "ablauf", "schwelle", "netz"]);
-    expect(Object.keys(ARTEN).sort()).toEqual([...tief, "frist", "vertretung", "traeger", "verteilung"].sort());
+    expect(Object.keys(ARTEN).sort()).toEqual([...tief, "frist", "vertretung", "traeger", "verteilung", "betriebswert"].sort());
     for (const r of [...k.regler, reglerNach(k, "verteilung.z1"), reglerNach(k, "autonomie.z1")]) { const t = tiefeVon(r.id); z[t] += 1; expect(t, r.id).toBe(tief.has(r.art) ? "tief" : "einfach"); }
     expect(z.tief).toBeGreaterThan(10); expect(z.einfach).toBeGreaterThan(10);
     expect(tiefeVon("ganz_neu.x")).toBe("tief"); expect(tiefeVon(null)).toBe("tief"); expect(tiefeVon("constructor.x")).toBe("tief");
