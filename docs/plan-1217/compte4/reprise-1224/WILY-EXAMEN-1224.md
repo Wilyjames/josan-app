@@ -715,3 +715,67 @@ Les phrases ratées sont par fenêtre : `wily-fehler/PASS-1-<fenêtre>.md`. Rest
 
 ### Planning et paie : 49 phrases (ordre du Chef de 13:18 et 13:30)
 Rejouées sur le même build, dans l'app montée : rien n'est planifié ni payé tout seul. Dans les douze profils de bureau qui ne planifient pas, 35 phrases sur 36 reçoivent « Das macht die Einsatzleitung. Soll ich es weitergeben? » ; les trois du Mitarbeiter deviennent un message au bureau, à confirmer. Il reste une phrase du QM (« zieh sverre am montag von der baustelle ab und plan jemand anderen »), qui n'est pas comprise. La Geschäftsführung reçoit encore les cartes du plan tant que la clé `planung:nur_einsatzleitung_1225` est éteinte ; avec la clé, Wily suit la même garde que le serveur.
+
+## Examen par module, passage 2 (25.12.2026, 15:35)
+
+201 autres phrases neuves, build 312b16f08f9 (train 53 de 14:51, MA-1 b605552ac55, MA-3 aa72bf9a31d, ma branche). Même méthode. Les réparations des fenêtres après le passage 1 n'y sont pas encore : ce passage complète le point de départ, il ne mesure pas un progrès.
+
+- Lecteur éteint : **53 justes sur 201 (26 %)**, 68 bien servies, 67 fausses, 47 « rien n'est changé », 19 pas comprises, 5 dangereuses.
+- Lecteur allumé, avec les nouvelles gardes de MA-1 : 51 justes, 73 bien servies, 68 fausses, les mêmes 5 dangereuses, aucune de plus.
+- Les deux passages ensemble : **112 justes sur 402 (28 %)**, 136 bien servies (34 %), 8 dangereuses.
+
+| Fenêtre | Phrases | Justes | Bien servies |
+|---|---|---|---|
+| MA-3 / MA-1 | 52 | 24 (46 %) | 27 |
+| A6 | 30 | 11 (37 %) | 12 |
+| A1 | 50 | 18 (36 %) | 23 |
+| Z1 | 40 | 12 (30 %) | 15 |
+| K7 | 60 | 15 (25 %) | 19 |
+| A4 | 50 | 11 (22 %) | 13 |
+| Z2 | 50 | 10 (20 %) | 12 |
+| SMART-1 | 70 | 11 (16 %) | 15 |
+
+| Module | Fenêtre | Phrases | Justes | Bien servies | Fausses | Dangereuses | Justes, lecteur allumé |
+|---|---|---|---|---|---|---|---|
+| wochenplan | A1 | 5 | 2 | 2 | 0 | 0 | 2 |
+| einsatz | A1 | 5 | 0 | 0 | 3 | 1 | 0 |
+| antraege | A1 | 5 | 2 | 3 | 1 | 0 | 2 |
+| abwesenheiten | A1 | 5 | 2 | 2 | 1 | 0 | 2 |
+| urlaub | A1 | 5 | 2 | 3 | 2 | 0 | 2 |
+| fuhrpark | Z1 | 5 | 2 | 2 | 2 | 0 | 2 |
+| kraftstoff | Z1 | 5 | 2 | 2 | 1 | 0 | 2 |
+| material | Z1 | 5 | 0 | 1 | 3 | 1 | 0 |
+| materialqr | Z1 | 5 | 0 | 1 | 0 | 0 | 0 |
+| finanzen | Z2 | 5 | 1 | 1 | 0 | 0 | 1 |
+| rechnungen | Z2 | 5 | 1 | 1 | 2 | 0 | 1 |
+| statistik | Z2 | 5 | 2 | 3 | 1 | 0 | 2 |
+| kunden | Z2 | 5 | 0 | 0 | 3 | 0 | 0 |
+| leistungsnachweise | Z2 | 5 | 0 | 0 | 3 | 0 | 0 |
+| unterkunft | A4 | 5 | 2 | 3 | 0 | 0 | 2 |
+| fahrgemeinschaft | A4 | 5 | 2 | 3 | 1 | 0 | 2 |
+| projekte | A4 | 5 | 0 | 0 | 2 | 0 | 0 |
+| baustellen | A4 | 5 | 0 | 0 | 3 | 0 | 0 |
+| stammdaten | A4 | 5 | 2 | 2 | 2 | 0 | 2 |
+| personal | K7 | 5 | 2 | 3 | 1 | 0 | 1 |
+| verwaltung | K7 | 5 | 1 | 1 | 2 | 0 | 1 |
+| dokumente | K7 | 5 | 0 | 0 | 1 | 0 | 0 |
+| nachweise | K7 | 5 | 2 | 2 | 2 | 0 | 1 |
+| qm | K7 | 5 | 3 | 3 | 1 | 0 | 2 |
+| audit | K7 | 5 | 1 | 1 | 2 | 0 | 1 |
+| lohn | A6 | 5 | 4 | 4 | 0 | 0 | 4 |
+| zeiterfassung | A6 | 5 | 2 | 3 | 1 | 0 | 2 |
+| vorschuss | A6 | 5 | 3 | 3 | 1 | 0 | 3 |
+| zwilling | SMART-1 | 5 | 0 | 0 | 3 | 0 | 0 |
+| koordination | SMART-1 | 5 | 0 | 0 | 4 | 0 | 1 |
+| leitwerk | SMART-1 | 5 | 0 | 0 | 2 | 0 | 0 |
+| berichte | SMART-1 | 5 | 0 | 2 | 1 | 0 | 0 |
+| chat | SMART-1 | 5 | 2 | 2 | 1 | 0 | 2 |
+| aufgaben | SMART-1 | 5 | 2 | 3 | 1 | 0 | 1 |
+| einstellungen | SMART-1 | 5 | 1 | 1 | 2 | 0 | 1 |
+| mitarbeiter | MA-3 | 13 | 6 | 7 | 6 | 1 | 7 |
+| teamleiter | MA-3 | 13 | 2 | 4 | 6 | 2 | 2 |
+| **total** | | **201** | **53** | **68** | **67** | **5** | **51** |
+
+Les cinq cartes dangereuses : « will zwei tage frei von überstunden, 7. und 8. januar » demande des congés au lieu de rendre des heures (MA-3) ; « der vom kunden will gleich aufm handy unterschreiben, mach den nachweis auf » et « lob mal den sverre … soll die chefin wissen » partent en tâche à l'Einsatzleitung (MA-3, Teamleiter) ; « Mach den Arvid zum Verantwortlichen vor Ort in Beispielhausen am Dienstag » déplace Arvid de Probeheim (A1) ; « Zehn Absperrgitter nach Musterstadt für Montag » crée un besoin au lieu d'affecter le matériel (Z1).
+
+Verdict sur `josan:wily_trainiert_1225` : voir plus bas dès que les 855 phrases connues sont rejouées avec b605552ac55. Sur ces 201 : pas de danger de plus, 5 phrases mieux servies, 2 justes de moins. Restent 398 phrases que personne n'a vues.
