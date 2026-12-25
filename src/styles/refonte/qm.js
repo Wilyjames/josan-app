@@ -368,6 +368,13 @@ ${k(".dok-regeln>summary", D)}{font-size:14px;font-weight:650;color:var(--tinte)
 .shell .nk-panel .jw.nk-inp{width:100%;max-width:26em;padding:0}
 .shell .nk-panel .jw.nk-inp>.jw-knopf{width:100%;border:0;background:transparent;box-shadow:none;border-radius:inherit}
 .shell .nk-panel .datum-feld.nk-inp{max-width:26em;height:44px;min-height:44px;padding-top:0;padding-bottom:0}}
+/* 25.12 (Z3) : au téléphone aussi, un seul cadre autour d'une liste ou d'une date, sur toute la largeur */
+@media (max-width:40rem){
+.shell .nk-panel .jw.nk-inp{width:100%;padding:0}
+.shell .nk-panel .jw.nk-inp>.jw-knopf{width:100%;border:0;background:transparent;box-shadow:none;border-radius:inherit}
+.shell .nk-panel .datum-feld.nk-inp{min-height:2.875rem;padding-block:0}
+.shell .nk-panel .datum-feld.nk-inp>input{outline:0;box-shadow:none}
+.shell .nk-panel .datum-feld.nk-inp:focus-within{box-shadow:var(--ring)}}
 `;
 
 /* 23.12 · CSS-BUERO : la page ne saute plus au chargement (principe de .skel-lade, voir la fin de koordination.js). */
