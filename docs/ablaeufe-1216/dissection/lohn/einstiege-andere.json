@@ -17,7 +17,7 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "verwaltung.urlaubJahrUebernehmen",
-  "text": "id=verwaltung.urlaubJahrUebernehmen | titre_de=Jahreswechsel eines Urlaubskontos buchen | ecran=VerwaltungBereich › Urlaub-Verwaltung › Dossier / bandeau Jahreswechsel (src/modules/verwaltung/components/UrlaubJahreswechselKnopf.jsx:70) | bouton=↻ erneut übernehmen / ↻ Jahreswechsel für alle buchen | declencheur=ouverture de la fiche (effet VB:1869) ; clic | profil=verwaltung | droit=src/modules/ve"
+  "text": "id=verwaltung.urlaubJahrUebernehmen | titre_de=Jahreswechsel eines Urlaubskontos buchen | ecran=VerwaltungBereich › Urlaub-Verwaltung › Dossier / bandeau Jahreswechsel (src/modules/verwaltung/components/UrlaubJahreswechselKnopf.jsx:71) | bouton=↻ erneut übernehmen / ↻ Jahreswechsel für alle buchen | declencheur=ouverture de la fiche (effet VB:1869) ; clic | profil=verwaltung | droit=src/modules/ve"
  },
  {
   "quelle": "D4",
@@ -232,7 +232,7 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "antraege.antragStellen",
-  "text": "id=antraege.antragStellen | titre_de=Antrag stellen (Schichttausch oder Vorschuss) | ecran=MA-App › Anträge › Schicht-Tausch / Vorschuss beantragen (src/modules/antraege/components/MaSonstigeAntraege.jsx:468) | bouton=Antrag senden | declencheur=clic | profil=mitarbeiter | droit=src/modules/antraege/repository.js:1823 (torWache('antraege') se tait devant le rôle mitarbeiter, cf. src/lib/torwache.j"
+  "text": "id=antraege.antragStellen | titre_de=Antrag stellen (Schichttausch oder Vorschuss) | ecran=MA-App › Anträge › Schicht-Tausch / Vorschuss beantragen (src/modules/antraege/components/MaSonstigeAntraege.jsx:468) | bouton=Antrag senden | declencheur=clic | profil=mitarbeiter | droit=src/modules/antraege/repository.js:1845 (torWache('antraege') se tait devant le rôle mitarbeiter, cf. src/lib/torwache.j"
  },
  {
   "quelle": "D4",
@@ -262,7 +262,7 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "arbeitsunfall.verbandbuchBearbeiten",
-  "text": "id=arbeitsunfall.verbandbuchBearbeiten | titre_de=Verbandbuch-Eintrag bearbeiten (bearbeitet, BG-Unfallanzeige) | ecran=Verwaltung › medizinisch (src/modules/verwaltung/components/VerwaltungBereich.jsx:3104) ; Lohn › Büro (src/modules/lohn/components/LohnBereich.jsx:2841) | bouton=Als bearbeitet markieren / BG-Unfallanzeige erstattet / Keine BG-Anzeige nötig | declencheur=clic | profil=verwaltung "
+  "text": "id=arbeitsunfall.verbandbuchBearbeiten | titre_de=Verbandbuch-Eintrag bearbeiten (bearbeitet, BG-Unfallanzeige) | ecran=Verwaltung › medizinisch (src/modules/verwaltung/components/VerwaltungBereich.jsx:3104) ; Lohn › Büro (src/modules/lohn/components/LohnBereich.jsx:2842) | bouton=Als bearbeitet markieren / BG-Unfallanzeige erstattet / Keine BG-Anzeige nötig | declencheur=clic | profil=verwaltung "
  },
  {
   "quelle": "D4",
@@ -882,7 +882,7 @@
  {
   "quelle": "D2/projekte1.json",
   "ablauf_oder_id": "projekte.kontrolleErfassungSpeichern",
-  "text": "id=projekte.kontrolleErfassungSpeichern | titre_de=Kontrollbogen in der App ausfüllen und speichern (Mängel → Nichtkonformitäten) | fichier_ligne=src/modules/projekte/kontrolleErfassungSpeichern.js:35 | ecran=KontrolleErfassung src/modules/projekte/components/KontrolleErfassung.jsx:226 | bouton=« Erfassung speichern » / choix « In der App ausfüllen » | declencheur=clic | profil=qm | droit=src/modu"
+  "text": "id=projekte.kontrolleErfassungSpeichern | titre_de=Kontrollbogen in der App ausfüllen und speichern (Mängel → Nichtkonformitäten) | fichier_ligne=src/modules/projekte/kontrolleErfassungSpeichern.js:35 | ecran=KontrolleErfassung src/modules/projekte/components/KontrolleErfassung.jsx:234 | bouton=« Erfassung speichern » / choix « In der App ausfüllen » | declencheur=clic | profil=qm | droit=src/modu"
  },
  {
   "quelle": "D2/projekte2.json",
@@ -922,12 +922,12 @@
  {
   "quelle": "D5bis",
   "ablauf_oder_id": null,
-  "text": "src/lib/zwilling/machbarkeit.js:568 statusWirkung(dayStatus).zaehlt filtert Materialverlauf."
+  "text": "src/lib/zwilling/machbarkeit.js:586 statusWirkung(dayStatus).zaehlt filtert Materialverlauf."
  },
  {
   "quelle": "D5bis",
   "ablauf_oder_id": null,
-  "text": "src/lib/zwilling/machbarkeit.js:762 netMinutes fuer Erloesstunden."
+  "text": "src/lib/zwilling/machbarkeit.js:780 netMinutes fuer Erloesstunden."
  },
  {
   "quelle": "D5bis",
@@ -952,7 +952,7 @@
  {
   "quelle": "D5bis",
   "ablauf_oder_id": null,
-  "text": "src/lib/zwilling/katalog.js:153 SCHUTZ_ABLAUF/SCHUTZ_FUNKTION paie fuer monatsabschluss_lohn, urlaub_antrag, personal_lohn."
+  "text": "src/lib/zwilling/katalog.js:154 SCHUTZ_ABLAUF/SCHUTZ_FUNKTION paie fuer monatsabschluss_lohn, urlaub_antrag, personal_lohn."
  },
  {
   "quelle": "D5bis",
@@ -987,7 +987,7 @@
  {
   "quelle": "D5bis",
   "ablauf_oder_id": null,
-  "text": "src/lib/zwilling/reglerSimulation.js:965 lohnGezaehlt: Lohnzeilen des Verlaufs nur als Anzahl"
+  "text": "src/lib/zwilling/reglerSimulation.js:966 lohnGezaehlt: Lohnzeilen des Verlaufs nur als Anzahl"
  },
  {
   "quelle": "D5bis",
@@ -1062,12 +1062,12 @@
  {
   "quelle": "D5bis",
   "ablauf_oder_id": null,
-  "text": "src/modules/zwillingRegler/leitstand/laden.js:113 Lesen von state:ist und state:monatsabschluss (auf Status reduziert)"
+  "text": "src/modules/zwillingRegler/leitstand/laden.js:117 Lesen von state:ist und state:monatsabschluss (auf Status reduziert)"
  },
  {
   "quelle": "D5bis",
   "ablauf_oder_id": null,
-  "text": "src/modules/zwillingRegler/leitstand/laden.js:181 Vorschuss-Anträge für Profil lohn/chefin gelesen, Betrag entfernt (ohneBetrag)"
+  "text": "src/modules/zwillingRegler/leitstand/laden.js:185 Vorschuss-Anträge für Profil lohn/chefin gelesen, Betrag entfernt (ohneBetrag)"
  },
  {
   "quelle": "D5bis",
@@ -1152,7 +1152,7 @@
  {
   "quelle": "D5bis",
   "ablauf_oder_id": null,
-  "text": "src/modules/zwillingRegler/raccord7/stimme.js:88 Mitarbeiter-Band schließt Fäden vorschuss, kf-abzug, bussgeld, mat-verlust aus."
+  "text": "src/modules/zwillingRegler/raccord7/stimme.js:89 Mitarbeiter-Band schließt Fäden vorschuss, kf-abzug, bussgeld, mat-verlust aus."
  },
  {
   "quelle": "D5bis",
@@ -1287,12 +1287,12 @@
  {
   "quelle": "D5bis",
   "ablauf_oder_id": null,
-  "text": "supabase/functions/ks-schaetz-waechter/serverQuellen.js:22 Serverquelle des Kraftstoff-Schätzwächters importiert normSd aus src/lib/lohn.js (Stammdaten-Normalisierung)."
+  "text": "supabase/functions/ks-schaetz-waechter/serverQuellen.js:25 Serverquelle des Kraftstoff-Schätzwächters importiert normSd aus src/lib/lohn.js (Stammdaten-Normalisierung)."
  },
  {
   "quelle": "D5bis",
   "ablauf_oder_id": null,
-  "text": "supabase/functions/ks-schaetz-waechter/serverQuellen.js:21 Serverquelle importiert unpackWeek aus src/lib/woche.js (gesperrter Pfad laut Brief)."
+  "text": "supabase/functions/ks-schaetz-waechter/serverQuellen.js:24 Serverquelle importiert unpackWeek aus src/lib/woche.js (gesperrter Pfad laut Brief)."
  },
  {
   "quelle": "D5bis",

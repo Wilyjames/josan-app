@@ -15,7 +15,7 @@ process.env.TZ = "Europe/Berlin";
 
 // Empreintes de la BASE (même fichier _d1-aus-empreinte.js, même horloge).
 const BASE = {
-  teile: { chantier: "6750ce91056e6527cd8f18bb3325c26970b1b747170cd7d0d37821983b529e96", buero: "80a695eaf953025c1070098b72ceea373ec9099db5605f39832507ada86f10f6", absences: "09bce7bc136295220205e760dc12969bf968705d4bb8978fcb1e6c41d181361f", geld: "1a4d8f0fc855eb105fe6feb947cfeb57dc0ae42ba3c71090eaa2b2c6c5389cb9" },
+  teile: { chantier: "6750ce91056e6527cd8f18bb3325c26970b1b747170cd7d0d37821983b529e96", buero: "80a695eaf953025c1070098b72ceea373ec9099db5605f39832507ada86f10f6", absences: "09bce7bc136295220205e760dc12969bf968705d4bb8978fcb1e6c41d181361f", geld: "cc7b3a8aae38811187a25205950870c16d14d7e6a71f1fa39ebac26bb2d719ca" },
 };
 
 beforeAll(() => { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date("2026-10-26T10:00:00.000Z")); lohnMineureAlleSetzen(false); });

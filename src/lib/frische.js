@@ -23,7 +23,7 @@
 // ============================================================
 import { versetztFetch } from "./versetzt1223.js"; import { schalterAn } from "../data/backendFlag.js";
 import { LESE_RPCS, VOLATILE_LESER } from "./leseAufrufe.js";
-import { aufSchreiben } from "./storage.js";
+import { aufSchreiben } from "./storage.js"; import { STILL_SCHALTER, VERSTECKT_MS, stillLesen, stillNachZeugnis, schluesselDer, istReleve } from "./stillLesen1225.js"; import { NUR_NEUES_SCHALTER, nurNeues } from "./nurNeues1225.js";
 
 export const FRISCHE_SCHALTER = "lesen:frische_15s";
 export const FRISCHE_MS = 15_000;
@@ -32,6 +32,19 @@ const eintraege = new Map();   // clé → { p, am (null tant qu'en vol), wert, 
 let sitzung = 0;
 let horcht = false;
 let verstecktSeit = null;
+
+// Z1 25.12 (lesen:still_1225, AUS : rien) : ce que le canal temps réel atteste inchangé ne repart pas ; la preuve (window.storage.stillSeit) vient de src/supabase.js, dans un Worker de la page (stillZeugnis).
+const magazin = () => (typeof window !== "undefined" && window.storage) || null;
+let imWorker = false, stillSeit = (k, ab) => { const s = magazin(); return !!s && typeof s.stillSeit === "function" && s.stillSeit(k, ab) === true; };
+export function stillQuelleSetzen(fn) { stillSeit = typeof fn === "function" ? fn : null; }
+/** La page → le Worker : ce que le canal atteste à cet instant, ou null (éteint, canal fermé). */
+export function stillZeugnis() { try { const s = magazin(); if (!stillAn() || !s || typeof s.stillZeugnis !== "function") return null; const z = s.stillZeugnis(); return z ? { ...z, am: Date.now(), leer: STILL.leerAm() } : null; } catch { return null; } }
+/** Le Worker, avant chaque passage : null → plus rien n'est attesté, tout se relit. */
+export function stillZeugnisNehmen(z) { imWorker = true; stillSeit = stillNachZeugnis(z || null); }
+const stillAn = () => { try { return !!stillSeit && schalterAn(STILL_SCHALTER); } catch { return false; } };
+export const STILL = stillLesen({ an: stillAn, still: (k, ab) => { try { return !!stillSeit && stillSeit(k, ab) === true; } catch { return false; } } });
+
+export const NUR_NEUES = nurNeues({ an: () => { try { return schalterAn(NUR_NEUES_SCHALTER); } catch { return false; } } });   // Z1 25.12 (lesen:nur_neues_1225, AUS) : une réponse identique ne voyage plus
 
 export function frischeAn() {
   try { return schalterAn(FRISCHE_SCHALTER); } catch { return false; }
@@ -50,9 +63,10 @@ function horchen() {
     if (typeof document !== "undefined" && typeof document.addEventListener === "function") {
       document.addEventListener("visibilitychange", () => {
         if (document.visibilityState === "hidden") { verstecktSeit = Date.now(); return; }
-        if (verstecktSeit != null && Date.now() - verstecktSeit > FRISCHE_MS) eintraege.clear();
+        if (verstecktSeit != null && Date.now() - verstecktSeit > FRISCHE_MS) eintraege.clear(); if (verstecktSeit != null && Date.now() - verstecktSeit > VERSTECKT_MS) STILL.leeren();
         verstecktSeit = null;
       });
+      if (typeof window !== "undefined" && typeof window.addEventListener === "function") window.addEventListener("online", () => STILL.leeren());   // le réseau revient : le canal a pu manquer des signaux
     }
   } catch { /* hors navigateur */ }
 }
@@ -89,6 +103,7 @@ const ereignisHorcher = new Set();
 /** Être prévenu de CHAQUE événement temps réel (planspielFassung/direkt/leseFenster.js) ; rend le geste qui retire l'abonné. */
 export function aufFrischEreignis(fn) { ereignisHorcher.add(fn); return () => ereignisHorcher.delete(fn); }
 export function frischEreignis(was) {
+  if (was && typeof was === "object" && typeof was.key === "string" && was.key) STILL.schluesselWeg(was.key); else if (typeof was !== "string" && !imWorker) STILL.leeren();   // dans le Worker, l'attestation de la page décide
   for (const fn of ereignisHorcher) { try { fn(was); } catch { /* un abonné n'interrompt jamais le canal */ } }
   if (!eintraege.size) return;
   if (was && typeof was === "object" && typeof was.key === "string" && was.key) { frischVergessen("kv:kopf:" + was.key); return; }
@@ -97,7 +112,7 @@ export function frischEreignis(was) {
 }
 
 /** Changement de compte : rien d'une session ne sert à la suivante. */
-export function frischSitzungWechsel() { sitzung++; eintraege.clear(); }
+export function frischSitzungWechsel() { sitzung++; eintraege.clear(); STILL.leeren(); NUR_NEUES.leeren(); }
 
 // Les 18 portes relues à chaque ouverture de Kommunikation › Team (relevé M2.p-tl-l, build local
 // @145305cc5 : scripts/profils-1111/tl-l-rouges.rouge.mjs --nur 02), et leurs replis d'avant les portes « _schlank ».
@@ -160,9 +175,19 @@ function kopfVergessenFuer(t) {
 export function frischeFetch(f0) { const f = versetztFetch(f0);   // K11 23.12 (perf:geraete_versetzt_1223, AUS : le même appel, dans le même tour) : ce que la mémoire sert ici n'attend jamais
   return (u, o) => {
     const t = anfrageTeile(u, o);
+    // Z1 25.12 : ces deux règles connaissent leurs lectures par leur nom exact ; elles passent avant la question « lecture ou écriture », que « kv_tabellen_lesen_versioniert » trompait
+    if (stillAn()) {
+      if (istReleve(t)) return Promise.resolve(f(u, o)).then((res) => { if (res && res.ok) return res.clone().text().then((x) => { STILL.releve(x); return res; }, () => res); return res; });
+      const keys = schluesselDer(t);
+      if (keys) { horchen(); const name = [t.methode, t.url, t.body || "", kopfWert(t.headers, "accept"), kopfWert(t.headers, "prefer"), kopfWert(t.headers, "range"), kopfWert(t.headers, "accept-profile")].join("|");
+        const da = STILL.holen(name); if (da) return Promise.resolve(antwortAus(da));
+        const mit = STILL.mitfahren(name); if (mit) return mit.then((a) => (a ? antwortAus(a) : f(u, o)));
+        const marke = STILL.marke(), los = Promise.resolve(f(u, o)); STILL.unterwegs(name, keys, marke, los.then((res) => (res && res.status === 200 ? abbild(res) : null)).then((a) => { if (a) STILL.legen(name, keys, marke, a); return a; }, () => null)); return los; }
+    }
+    const neu = NUR_NEUES.lesen(t, f, u, o); if (neu) return neu;
     if (!istLesend(t)) {
-      if (!eintraege.size) return f(u, o);
-      const vergessen = () => { frischVergessen("rpc:"); kopfVergessenFuer(t); };
+      if (!eintraege.size && !stillAn()) return f(u, o);
+      const vergessen = () => { frischVergessen("rpc:"); kopfVergessenFuer(t); STILL.schreibt(t.url, t.body); };
       vergessen();
       const p = f(u, o);
       const nach = vergessen;

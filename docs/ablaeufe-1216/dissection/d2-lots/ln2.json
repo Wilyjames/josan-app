@@ -3595,7 +3595,7 @@
     "src/modules/ln/managementRepository.js:1413",
     "src/modules/ln/managementRepository.js:1437",
     "src/modules/ln/managementRepository.js:1446",
-    "src/modules/ln/managementRepository.js:1462",
+    "src/modules/ln/managementRepository.js:1476",
     "src/modules/ln/managementRepository.js:1476",
     "src/modules/ln/managementRepository.js:1489",
     "src/modules/ln/managementRepository.js:1525",
@@ -3881,12 +3881,12 @@
     "erbt": "chaîne entière sous un seul curseur de domaine, jamais appliqué : aucun autopilotDarf('ln') côté client, aucun autopilot_darf/tx('ln') côté serveur (git grep 16.12)"
    },
    "trous": [
-    "Le Vorschlag existe (lnBaustellenboxen, src/modules/ln/management.js:547) mais rien ne l'accepte seul quand le LN est déjà geprüft."
+    "Le Vorschlag existe (lnBaustellenboxen, src/modules/ln/management.js:555) mais rien ne l'accepte seul quand le LN est déjà geprüft."
    ],
    "ereignis": {
     "art": "db",
     "was": "box avec LN eingereicht et Vorschlag de période",
-    "erkannt": "src/modules/ln/management.js:451 (lnBaustellenboxen)",
+    "erkannt": "src/modules/ln/management.js:459 (lnBaustellenboxen)",
     "brancher": "—"
    },
    "endSignal": {
@@ -4211,7 +4211,7 @@
  "bugs": [
   "src/modules/ln/hooks.js:901 — anmahnen n'a aucune garde darfSchreiben('ln') (sakraAnschreiben l.879 en a une) : seul le bouton de LnManagementView.jsx:657 est désactivé.",
   "src/modules/ln/hooks.js:715 — lnHochladenMehrere rend uebersprungen (boxes sœurs refusées) mais le hook ne lit que r.ln : les refus restent muets.",
-  "src/modules/ln/managementRepository.js:1203-1202 — tankbelegZuordnen remplace sans Grund une proposition machine (la rend comptable sans trace tankbeleg_zuordnung_freigegeben ni cloche au Kraftstoff) ; question laissée au propriétaire.",
+  "src/modules/ln/managementRepository.js:1203-1203 — tankbelegZuordnen remplace sans Grund une proposition machine (la rend comptable sans trace tankbeleg_zuordnung_freigegeben ni cloche au Kraftstoff) ; question laissée au propriétaire.",
   "src/modules/ln/lnOrdre.js:73-75 — sous ln:ordre_entscheid_ln, l'écran exige le droit ln pour Annehmen/Korrektur/Archivieren mais la porte serveur du Postfach juge encore « dateien »."
  ],
  "regler_ohne_wirkung": [
@@ -4252,7 +4252,7 @@
     "D2.ln.mahnen",
     "D2.ln.rechnung"
    ],
-   "brancher": "un Wächter LN qui appelle autopilotDarf('ln', n) (src/lib/autopilot/autopilot.js:57) et exécute aux niveaux 3–4 les règles des gestes (akzeptieren, boxAkzeptieren, reSetzen…) par les portes existantes de lnManagementRepository"
+   "brancher": "un Wächter LN qui appelle autopilotDarf('ln', n) (src/lib/autopilot/autopilot.js:62) et exécute aux niveaux 3–4 les règles des gestes (akzeptieren, boxAkzeptieren, reSetzen…) par les portes existantes de lnManagementRepository"
   },
   {
    "wo": "supabase/migrations/20261214120200_autopilot_autonomie.sql:178",
@@ -4299,11 +4299,11 @@
   },
   {
    "was": "Gardes d'écriture du LN-Management : torWache('ln'), je dateien (lnHochladen, boxManuellZuordnen, dateiLoeschen, tankbelegAufheben/DateiLoeschen/MehrfachZuordnen), tankbeleg_zuordnung (tankbelegZuordnen)",
-   "beleg": "src/modules/ln/managementRepository.js:1310-1297"
+   "beleg": "src/modules/ln/managementRepository.js:1310-1310"
   },
   {
    "was": "Reprises (akzeptanzZuruecknehmen, entkoppeln, boxZuordnungAufheben) : rôle lnEntscheider exigé + motif obligatoire",
-   "beleg": "src/modules/ln/managementRepository.js:202-197"
+   "beleg": "src/modules/ln/managementRepository.js:202-202"
   },
   {
    "was": "Décision prise entre-temps dans un autre onglet ou pièce remplacée : le geste s'arrête sans écrire",
@@ -4311,7 +4311,7 @@
   },
   {
    "was": "Un LN geprüft ne se remplace qu'après confirmation explicite",
-   "beleg": "src/modules/ln/managementRepository.js:886"
+   "beleg": "src/modules/ln/managementRepository.js:902"
   },
   {
    "was": "Lohnmonat clos : toujours noté « keine Lohnwirkung », jamais refusé (le LN ne touche pas la paie)",
@@ -4323,7 +4323,7 @@
   },
   {
    "was": "Mois clos d'un Tankbeleg : tankbelegMonatsTor avant Freigabe/Zuordnung/Aufheben",
-   "beleg": "src/modules/ln/managementRepository.js:1122"
+   "beleg": "src/modules/ln/managementRepository.js:1138"
   },
   {
    "was": "Tourner un LN : clé ln:drehen + profil Disposition obligatoire (un Mitarbeiter ne tourne rien)",

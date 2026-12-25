@@ -1,5 +1,9 @@
 // JOSAN HANDELN 12 — porte de l'aller → { porte du retour, phrase } : Projekte, Leistungsnachweise, Qualität, Dokumente, Berichte. Pur, lu par auftragLauf.js.
 export const PROJEKT_WIDERRUF = Object.freeze({
+  baustellenAdresse1225: { porte: "baustellenAdresse1225Zurueck", text: "Die alte Adresse wieder eintragen" },
+  auftragProjekt1225: { porte: "auftragProjekt1225Zurueck", text: "Den Auftrag wieder zum alten Projekt legen" },
+  fahrzeugTausch1225: { porte: "fahrzeugTausch1225Zurueck", text: "Die Fahrzeuge wieder zurücktauschen" },
+  personalnummer1225: { porte: "personalnummer1225Zurueck", text: "Die Personalnummer wieder wie vorher setzen" },
   projektAnlegen: { porte: "projektAnlegenWeg", text: "Das neue Projekt wieder löschen" },
   projektAbschliessen: { porte: "projektWiederOeffnen", text: "Das Projekt wieder aus dem Archiv holen" },
   nachtragErfassen: { porte: "nachtragStornieren", text: "Den Nachtrag stornieren" },
@@ -33,6 +37,10 @@ export const PROJEKT_WIDERRUF = Object.freeze({
   befundAufgabe: { porte: "befundAufgabeWeg", text: "Die Aufgabe wieder vom Befund lösen" },
   befundAbschliessen: { porte: "befundWiederAuf", text: "Den Befund wieder öffnen" },
   befundAnlegen: { porte: "befundAnlegenWeg", text: "Den Befund wieder zurücknehmen" },
+  lehreOeffnen: { porte: "lehreOeffnenWeg", text: "Die Lektion wieder schließen" },
+  lehreSchliessen: { porte: "lehreSchliessenWeg", text: "Die Lektion wieder öffnen" },
+  notenRegelSetzen: { porte: "notenRegelSetzenWeg", text: "Die alte Notenregel wieder eintragen" },
+  notenRegelStandard: { porte: "notenRegelStandardWeg", text: "Die alten Notenregeln wieder eintragen" },
   aufgabeFuerMich: { porte: "aufgabeFuerMichWeg", text: "Die Aufgabe wieder aus deiner Liste nehmen" },
   ketteVorbereiten: { porte: "ketteVorbereitenWeg", text: "Den ersten Schritt wieder zurückziehen. Die Kette bleibt offen" },
   ketteSchrittMachen: { porte: "ketteSchrittWeg", text: "Den Schritt wieder zurückziehen" },

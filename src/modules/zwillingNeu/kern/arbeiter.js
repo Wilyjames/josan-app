@@ -1,6 +1,6 @@
 // ZWILLING NEU — le côté de l'écran : ouvrir le Worker, lui prêter la session (sans le jeton de renouvellement), les clés et ce que l'app sait déjà, recevoir FAELLE et DRAN.
 // Même visage que dauerlaufNeu : lauf({ fertig, stueck }) → { start, geaendert, halt }. `bereit` : ses tables, ou null s'il ne démarre pas (alors le moteur tourne ici).
-import { ohneErneuern } from "../../planspielFassung/direkt/arbeiter/zugang.js";
+import { ohneErneuern } from "../../planspielFassung/direkt/arbeiter/zugang.js"; import { stillZeugnis } from "../../../lib/frische.js";
 
 /** Au plus ce temps pour démarrer ; ensuite, le fil de l'écran. */
 export const ANLAUF_MS = 15000;
@@ -15,11 +15,11 @@ export function arbeiterNeu({ profil, sitzung, aufSitzung = () => () => {}, kart
   // und alles, was sie seit dem Öffnen kennt, mit seiner Version (supabase.js#gelesenLeihen) : er fragt nur noch, ob es sich geändert hat
   const schonGelesen = () => { try { return gelesen() || null; } catch (e) { console.error(e); return null; } };
   // SRV2 : die Rechte-Tabelle der Seite ; beim ersten « los » nur, wenn sie sich seit dem Start geändert hat. Danach hört der Worker selbst und liest neu : nie mehr verleihen, sie könnte älter sein als seine
-  let verliehen = null, hoertSelbst = false; const rechteNeu = () => { let r = null; try { r = rechte() || null; } catch (e) { console.error(e); } if (!r || r.zeilen === verliehen) return null; verliehen = r.zeilen; return r; };
+  let attestiert = false, verliehen = null, hoertSelbst = false; const rechteNeu = () => { let r = null; try { r = rechte() || null; } catch (e) { console.error(e); } if (!r || r.zeilen === verliehen) return null; verliehen = r.zeilen; return r; };
   const karteNeu = () => { const k = karte() || {}, t = JSON.stringify(k); if (t === karteText) return null; karteText = t; return k; };
   const weg = () => { clearTimeout(frist); if (ab) ab(); ab = null; hoerer = null; if (W) { W.onmessage = W.onerror = W.onmessageerror = null; W.terminate(); W = null; } sagen(null); };
   const nein = (grund) => { if (da) { console.error(`[zwilling-neu] Worker: ${grund}`); return; } console.warn(`[zwilling-neu] Worker geht nicht, gerechnet wird in der Seite: ${String(grund).slice(0, 300)}`); weg(); };
-  const auffrischen = () => { const k = karteNeu(); if (k) schick({ art: "karte", karte: k }); const l = geliehen(); if (l) schick({ art: "geliehen", geliehen: l }); };
+  const auffrischen = () => { const k = karteNeu(); if (k) schick({ art: "karte", karte: k }); const l = geliehen(); if (l) schick({ art: "geliehen", geliehen: l }); const z = stillZeugnis(); if (z || attestiert) schick({ art: "still", zeugnis: z }); attestiert = !!z; };
   const hoeren = (e) => {
     const d = e.data || {};
     if (d.art === "tabellen") { tabellen = d.t; return; }

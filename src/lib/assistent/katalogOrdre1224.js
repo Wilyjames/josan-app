@@ -9,7 +9,7 @@ import { fragenAn } from "./wissen/fragen/schalter.js";
 import { normalisieren } from "./lesehilfe.js";
 import { SMART_KATALOG, ART } from "../smart/katalog.js";
 import { KATALOG_AUFTRAG_1219 } from "./auftragKatalog1219.js";
-import { ansichtenVon } from "../roles.js"; import { kolonneSatz } from "./kolonneSatz1224.js";
+import { JE_SCHIRM } from "../klareWorte1225.js"; import { ansichtenVon } from "../roles.js"; import { kolonneSatz } from "./kolonneSatz1224.js";
 
 const txt = (v) => String(v == null ? "" : v).replace(/\s+/g, " ").trim();
 const FRAGE = /^(?:wer|wen|wem|wessen|was|welche[rsnm]?|wie|wo|wohin|woher|wann|warum|wieso|gibt|ist|sind|hat|haben|habe|kann|konnen|darf|muss)$/;
@@ -31,7 +31,7 @@ const index = () => (_index = _index || SMART_KATALOG.filter((e) => e.art === AR
 export function katalogOrdre(text) {
   if (!fragenAn()) return null; const t = txt(text); if (!t || t.length > 200 || /\?\s*$/u.test(t) || kolonneSatz(t)) return null;
   const erstes = normalisieren(t).split(/[^a-z0-9]+/).filter(Boolean)[0]; if (!erstes || FRAGE.test(erstes)) return null;
-  const auf = schirmWort(t); if (auf) return auf; const w = worte(t); if (w.length < 2) return null; const k = w.join(" ");
+  const auf = schirmWort(t) || knopfWort(t); if (auf) return auf; const w = worte(t); if (w.length < 2) return null; const k = w.join(" ");
   const neinSatz = NEIN.test(t); if (neinSatz && !index().some((x) => NEIN.test(x.e.satz) && x.w.every((y) => w.includes(y)))) return null;   // « … bitte nicht … » n'est jamais l'ordre
   const fertig = (x, genau) => ({ id: x.e.id, satz: x.e.satz, ansicht: x.e.ansicht, regel: KATALOG_AUFTRAG_1219[x.e.id] || null, genau });
   const da = index().find((x) => x.k === k); if (da) return fertig(da, true);
@@ -61,8 +61,22 @@ function schirmWort(t) {
   return v ? { id: null, satz: t, ansicht: v, regel: null, genau: true, schirm: true } : null;
 }
 
+/** « Öffne den Bettenbedarf » : un bouton ou un onglet, par son mot clair ou par celui d'avant (klareWorte1225.js, jamais recopié). Un seul écran le porte : il s'ouvre, et la réponse dit le mot
+ *  qu'on y lit. Plusieurs (« Postfach ») : rien n'est deviné. « Zeig mir … » veut souvent la liste, pas l'écran : seulement « öffne », « geh », « spring », « wechsle », « bring mich ». */
+const NUR_AUF = /^(?:bitte\s+)?(?:öffne?|oeffne|geh\w*|spring\w*|wechs\w+|bring\s+mich)\s/iu;
+let _knoepfe = null;
+function knopfWort(t) {
+  const m = NUR_AUF.test(t) ? OEFFNE.exec(t) : null; if (!m) return null;
+  if (!_knoepfe) { _knoepfe = new Map(); for (const [v, tafel] of Object.entries(JE_SCHIRM)) if (SCHIRM_NAME[v]) for (const [alt, neu] of Object.entries(tafel)) for (const w of [alt, neu]) { const k = eng(w); if (!k) continue; if (!_knoepfe.has(k)) _knoepfe.set(k, new Map()); _knoepfe.get(k).set(v, neu); } }
+  const da = _knoepfe.get(eng(m[1])); if (!da || da.size !== 1) return null; const [[ansicht, knopf]] = da;
+  return { id: null, satz: t, ansicht, regel: null, genau: true, schirm: true, knopf };
+}
+
 /** Un ordre du catalogue que rien d'autre ne prépare : son écran, plutôt qu'une réponse à côté. */
 export const katalogSchirm = (kat) => (kat ? { titel: "Öffnen und zeigen", fehlt: [], lesart: { roh: kat.satz }, auftrag: { id: "oeffnen", titel: "Öffnen und zeigen", stufe: "zeigen", schritte: [{ porte: "gehZu", args: { ziel: kat.ansicht, view: kat.ansicht }, text: "Den Bereich öffnen" }], vorschau: ["Den Bereich öffnen"] } } : null);
+
+/** L'écran ou le bouton nommé par son nom gagne sur ce que la phrase laisse deviner (essayé dans l'app, 25.12. : « Öffne den Lohn (automatisch) » ouvrait la Fahrzeugliste). Le même écran deviné : il garde ce qu'il sait (le mois …) ; un ordre du bureau : inchangé. */
+export const schirmRichtig = (kat, befehl) => { if (!kat || !kat.schirm || (befehl && befehl.buero)) return befehl; const a = ((((befehl && befehl.auftrag) || {}).schritte || [])[0] || {}).args || {}; return befehl && befehl.auftrag.id === "oeffnen" && txt(a.view || a.ziel) === kat.ansicht ? befehl : katalogSchirm(kat); };
 
 /**
  *  « Öffnen und zeigen » n'écrit rien : l'écran s'ouvre tout de suite, sans « Ja », et la réponse dit lequel.
@@ -77,5 +91,5 @@ export function schirmAuf(befehl, { kontext = null, kat = null, frei = true } = 
   if (!darf) return { ziel: null, f: { sprache: "de", art: "antwort", kurz: true, gesten: [], saetze: [satz(`Das geht im Bereich „${name}“. Er gehört nicht zu deinem Profil.`, { kopf: true })] } };
   const ziel = { ...s.args, view }; delete ziel.ziel;
   return { ziel: frei ? ziel : null, f: { sprache: "de", art: "antwort", kurz: true, gesten: [{ id: view, art: "navigation", ziel, text: `${name} öffnen` }],
-    saetze: [satz(frei ? `Ich öffne „${name}“.` : `Das geht im Bereich „${name}“.`, { kopf: true }), ...(kat && !kat.schirm ? [satz("Dort machst du es selbst. Wily hat nichts geändert.")] : [])] } };
+    saetze: [satz(frei ? `Ich öffne „${name}“.` : `Das geht im Bereich „${name}“.`, { kopf: true }), ...(kat && kat.knopf ? [satz(`Dort findest du „${kat.knopf}“.`)] : []), ...(kat && !kat.schirm ? [satz("Dort machst du es selbst. Wily hat nichts geändert.")] : [])] } };
 }

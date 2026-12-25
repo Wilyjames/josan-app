@@ -13,6 +13,8 @@ describe("die Antwort", () => {
     const a = auftragEhrlich("Setz Projekt Übung Eins auf abgeschlossen.", wissen("Projekt Übung Eins: läuft bis 22.02.2027.", { jetzt: [{ tun: "x" }] }), CH).antwort;
     expect(a.kopf).toBe(NICHTS_GETAN); expect(a.zeilen.map((z) => z.text)).toEqual(["Dazu steht in der App: Projekt Übung Eins: läuft bis 22.02.2027."]); expect(a.jetzt).toBeUndefined();
   });
+  it("auch eine Frage, die ein Blatt will, bekommt den Knopf ; « Wie speichere ich als PDF? » nicht", () => { const w = (q) => auftragEhrlich(q, { antwort: { kopf: "1 Abweichung.", gemessen: true } }, { drole: "qm" }).alsDatei;
+    for (const q of ["Welche Abweichungen gab es im 4. Quartal, als PDF?", "Wie viele Abweichungen gab es, für Excel?", "Wer ist im Januar abwesend, als PDF?"]) expect(w(q), q).toBe(true); for (const q of ["Wie speichere ich das als PDF?", "Welche Abweichungen gab es?"]) expect(w(q), q).toBeUndefined(); });
   it("eine Datei : die Antwort bleibt ganz, und der Knopf kommt dazu", () => { const e = auftragEhrlich("mach mir die stundenliste als pdf fertig und schick das", wissen("144 Std."), CH); expect(e.alsDatei).toBe(true); expect(e.antwort.kopf).toBe("144 Std."); expect(e.antwort.zeilen.map((z) => z.text)).toEqual(["eine Zeile"]); });
   it("Fragen, Rückfragen, Absagen, Laden, « führt die App nicht » und die App des Mitarbeiters bleiben, wie sie sind", () => {
     const e = wissen("Es sind 3."), bleibt = (s, x, k = CH) => expect(auftragEhrlich(s, x, k)).toBe(x), S = "Lösch den Vorschuss von Joris";

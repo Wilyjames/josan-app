@@ -79,7 +79,8 @@ const verfLesen = (ja) => async (o) => {
 };
 
 // ---- 5. la voiture, la chambre ------------------------------------------------------------------------------
-async function panneLesen(o) {
+async function panneLesen(oben) {
+  const o = { ...oben, satz: txt(oben.satz).replace(/^(?:mein\s+anliegen|problem\s+auf\s+der\s+baustelle):\s+(?=\S)/iu, "") };   // der Vorsatz gehört nicht in die Meldung
   const M = o.welt && o.welt.ma; if (!M || !txt(M.maId)) return PROFIL_FEHLT; const l = await o.lesen.maFahrzeuge({ id: M.maId, name: M.name }); if (!Array.isArray(l)) return alsNachricht(o, "Deine Fahrzeuge sind"); const s = klein(o.satz), art = /\bunfall\b/u.test(s) ? "unfall" : /\b(?:panne|springt\s+nicht|bleibt?\s+stehen|liegen\s*geblieben|motor|batterie|lampe|warnlampe|leuchtet)\b/u.test(s) ? "panne" : "schaden";
   const text = gross(kahl(o.satz)); if (!l.length) { const r = await (await import("./ma2.js")).nachrichtLesen(o); return { ...r, offen: ["Auf deinem Namen steht kein Fahrzeug. Darum geht es als Nachricht an die Disposition.", ...(r.offen || [])] }; } const n = l.filter((f) => [f.kennzeichen, f.name].some((x) => txt(x).length > 2 && s.includes(klein(x)))), anderes = n.length ? null : /\b((?:kleinwagen|kastenwagen|kombi|transporter|sprinter|bus|lkw)\s+(?:nr\.?\s*)?(?:\d{1,3}|eins|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn))(?![\p{L}\d])/iu.exec(o.satz);
   if (anderes) { const r = await (await import("./ma2.js")).nachrichtLesen(o); return { ...r, offen: [`„${gross(anderes[1])}“ steht nicht auf deinem Namen. Darum geht es als Nachricht an die Disposition.`, ...(r.offen || [])] }; }   // MA-3 25.12 : der Schaden am Kleinwagen 8 stand auf dem eigenen Kastenwagen
