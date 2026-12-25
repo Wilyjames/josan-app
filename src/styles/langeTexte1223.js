@@ -126,7 +126,6 @@ export const LANGE_TEXTE_1223_CSS = `
  .shell .content [data-anker="fzbedarf-zeile"] div[data-fahrzeug]{display:flex;flex-direction:column;gap:var(--sp-2);margin-top:var(--sp-1);line-height:1.45}
  .shell .content [data-anker="fzbedarf-zeile"] div[data-fahrzeug]>.btn-ghost{align-self:stretch;margin:0}
  .shell .content .ze>.ze-kopf{padding:var(--sp-4);margin-bottom:var(--sp-3);border:1px solid var(--linie-weich);border-radius:1rem;background:var(--flaeche)}
- .shell .content .ze>.ze-kopf .ze-akt>[data-woanders]:disabled,.shell .content .ze>.ze-unten>[data-anker="ze-ruecknahme"]:disabled{display:none}
  .shell .content .ze>.ze-kopf .ze-wo{margin:var(--sp-2) 0 0;padding:0;background:none;border:0;color:var(--tx-muted);font-size:var(--fs-sm);line-height:1.5}
 }
 /* ⑩ MA-TELEFON 24.12, téléphone, cartes d'une liste (Fuhrpark, Kraftstoff) : les boutons remplissent leur ligne au lieu de descendre en escalier ;
