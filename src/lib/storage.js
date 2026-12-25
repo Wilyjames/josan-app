@@ -3,7 +3,7 @@
 // vivent dans ce fichier, et tous les trois nommaient « hors ligne » ce qui
 // était une session morte. Le fait est désormais LU. La règle de
 // reconnaissance vit à côté, sans import, pour rester relisible.
-import { outboxIdbAn, outboxSchreiben, outboxDepot, outboxStarten, outboxBereit } from "./outboxIdb.js"; import { rohLeseBuendel } from "./rohLesung.js"; import { wachFrist } from "./wachUhr.js";   // AUD-X-003 (04.11.2026)
+import { outboxIdbAn, outboxSchreiben, outboxDepot, outboxStarten, outboxBereit } from "./outboxIdb.js"; import { rohLeseBuendel } from "./rohLesung.js"; import { platzAn, kopieAblegen, grossLesen, grossFehlt, grossHolen, grossVergessen, platzRaeumen } from "./platzAufGeraet1225.js"; import { wachFrist } from "./wachUhr.js";   // AUD-X-003 (04.11.2026)
 import { elementKennung, elementSchluessel, idsEntkollidieren } from "./elementSid.js"; import { istSitzungTot, sitzungTotMelden, sitzungWiederDa } from "./sitzung-tot.js"; import { istSchrumpfRefus, schrumpfRefusMelden, SCHRUMPF_SCHLUESSEL, listenFormen, entfernenNehmen } from "./schrumpfRefus.js";   // EXT-19 (3.5.2) : sans import retour
 
 // 02.09.2026, agents — UN REFUS QUE LE TEMPS NE GUÉRIRA PAS. Le serveur a
@@ -155,14 +155,14 @@ const spiegelAltlastenEntfernen=()=>{if(altlastenGeprueft)return;altlastenGeprue
     const weg=[];
     for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);
       if(k&&SPIEGEL_NUR_SERVER_PRAEFIXE.some((p)=>k.startsWith("spiegel:"+p)))weg.push(k);}
-    for(const k of weg)localStorage.removeItem(k);
+    for(const k of weg)localStorage.removeItem(k);platzRaeumen();
   }}
   catch{/* pas de disque : rien à nettoyer */}};
 const spiegel=(k,json)=>{if(SPIEGEL_AUS(k))return;
   if(NUR_SERVER(k)){try{localStorage.removeItem("spiegel:"+k);}catch{/* pas de miroir */}return;}
-  try{localStorage.setItem("spiegel:"+k,json);}catch{/* quota plein → tant pis */}};const spiegelGelesen=(k,json)=>{try{if(!SPIEGEL_AUS(k)&&!NUR_SERVER(k)&&localStorage.getItem("spiegel:"+k)===json)return;}catch{/* pas de disque */}spiegel(k,json);};   // W2 P05 (26.10.2026) : une LECTURE qui rapporte l'octet près ce que le miroir porte déjà ne le réécrit plus (state:dokumente : 6 Mo recopiés à chaque lecture). Jugé sur le CONTENU et non sur la version : une saisie hors ligne posée au miroir sous la même version n'est jamais prise pour la valeur du serveur.
+  try{if(platzAn()){kopieAblegen(k,json);return;}localStorage.setItem("spiegel:"+k,json);}catch{/* quota plein → tant pis */}};const spiegelGelesen=(k,json)=>{try{if(!SPIEGEL_AUS(k)&&!NUR_SERVER(k)&&(grossLesen(k)??localStorage.getItem("spiegel:"+k))===json)return;}catch{/* pas de disque */}spiegel(k,json);};   // W2 P05 (26.10.2026) : une LECTURE qui rapporte l'octet près ce que le miroir porte déjà ne le réécrit plus (state:dokumente : 6 Mo recopiés à chaque lecture). Jugé sur le CONTENU et non sur la version : une saisie hors ligne posée au miroir sous la même version n'est jamais prise pour la valeur du serveur.
 const spiegelLesen=(k,fb)=>{if(SPIEGEL_AUS(k)||NUR_SERVER(k))return repliKopie(fb);
-  try{const v=localStorage.getItem("spiegel:"+k);return v!=null?withFallback(JSON.parse(v),fb):repliKopie(fb);}catch{return repliKopie(fb);}};
+  try{const v=grossLesen(k)??localStorage.getItem("spiegel:"+k);return v!=null?withFallback(JSON.parse(v),fb):repliKopie(fb);}catch{return repliKopie(fb);}};
 // ============================================================
 //  05.09.2026 · S50 — LA SAISIE COMPOSÉE ENTIÈREMENT HORS LIGNE REPARTAIT
 //  SANS GARDE, ET EFFAÇAIT LE TRAVAIL DES AUTRES.
@@ -484,7 +484,7 @@ const ohneNetzJetzt=()=>(typeof navigator!=="undefined"&&navigator.onLine===fals
       if(wartend!=null)return zeileHerkunft(key,withFallback(JSON.parse(wartend),fb),null,null,true);
       if(r&&r.value!=null){abwesend.delete(key);leerWeg(key);spiegelGelesen(key,r.value);versionWertMerken(key,r,stand,losAm);if(frisch){zeileGelesen(key,r.value,losZ);zeileBeobachtet(key,r.value,false);}zeileTextV(key,r.value,r.version);return zeileHerkunft(key,withFallback(JSON.parse(r.value),fb),r.value,losZ);}
       geprueftWerte.delete(key);abwesendMerken(key,stand,frisch,losAm);return repliKopie(fb);   // 03.09 (14 h) : « clé absente » — un repli par appelant · LOT H : retenue absente (abwesendGilt)
-    }catch(e){ // hors ligne / réseau : dernier état connu
+    }catch(e){if(grossFehlt(key))await grossHolen(key); // hors ligne / réseau : dernier état connu (25.12 : une grande copie se cherche en IndexedDB)
       // n°339 — SAUF quand ce n'est pas le réseau. Un 401 arrivait ici et
       // repartait sans avoir été lu : l'app servait alors son MIROIR périmé
       // avec l'aplomb d'une donnée fraîche, et la personne décidait dessus.
@@ -1968,7 +1968,7 @@ export function spiegelVergessen(){
     const weg=[];
     for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);
       if(k&&praefixe.some((p)=>k.startsWith(p)))weg.push(k);}
-    for(const k of weg)localStorage.removeItem(k);
+    for(const k of weg)localStorage.removeItem(k);grossVergessen();
     return weg.length;
   }catch{return 0;}
 }

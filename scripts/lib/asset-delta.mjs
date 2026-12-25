@@ -10,7 +10,7 @@
 //  « ce qu'il faut prendre de l'ancien, ce qu'il faut ajouter ». Le Service Worker refait le fichier neuf à partir de
 //  celui qu'il a déjà, contrôle son empreinte SHA-256, et le range sous son nom. Au moindre doute : le fichier entier.
 //
-//  FORMAT (compressé ensuite en brotli 11) : « JD1\n », puis en nombres variables : longueur du neuf, longueurs des
+//  FORMAT (compressé ensuite en gzip 9, que le Service Worker ouvre lui-même : le fichier part tel quel, sans Worker) : « JD1\n », puis en nombres variables : longueur du neuf, longueurs des
 //  quatre bandes ; l'empreinte SHA-256 du neuf (32 octets) ; les bandes : texte neuf · combien de texte neuf ·
 //  combien recopier · de combien l'endroit de recopie se décale. Le lecteur est `deltaBauen` dans public/sw.js.
 // ============================================================
@@ -33,7 +33,9 @@ export function deltaStaemme(dateien) {
   return [...zahl].filter(([, n]) => n === 1).map(([s]) => s).sort();
 }
 /** Pur : l'adresse du petit fichier qui mène de l'empreinte `von` à `datei`. */
-export const deltaDatei = (datei, von) => `${datei}.von-${von}.br`;
+export const deltaDatei = (datei, von) => `/delta/${String(datei).replace(/^\/assets\//, "")}.von-${von}.gz`;
+/** La liste de ce qui existe : { "/assets/<neuf>": ["<empreinte ancienne>", …] } ; « {} » dans le dépôt, écrite à la publication. */
+export const DELTA_LISTE = "delta/liste.json";
 
 const GRAM = 16, KETTE = 8, KURZ = 4, FEST = 32;   // réglages mesurés sur zug15 → zug18 (0,31 Mo pour geteilt, 1 s)
 
