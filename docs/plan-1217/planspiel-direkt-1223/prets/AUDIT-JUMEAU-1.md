@@ -154,6 +154,8 @@ Banc : l'app h176 montée, base inventée, clés de production (`lots-ville/kart
 | ⑤ Barre des moteurs, mots du Chef (Fristen · Wirkung · Machbarkeit, Woche · Empfehlung · Absicherung, Mehrkosten · Autopilot · Erfahrung) | FAIT (8477d8f7f4c), regardé à 960, 1440, 1920 et 390 |
 | ④ Fenêtres de cause : un titre, un nombre, une phrase, un bouton plein, « Mehr » | FAIT (86fe61dfcc9), 1440 et 390 ; appui, preuve et retour joués |
 | Police et mesures communes | FAIT (a9fc4f0aa52), sans clé |
-| Les autres fenêtres et volets de la ville (Rechnungen, Kalender, Wege, Einstellungen, vues des neuf moteurs) dans le même habit | OUVERT |
+| Les autres fenêtres (danger, chemin de l'heure, moteurs, légende, Mitteilungen, chantiers, profils) dans le même habit | FAIT, six regardées à 1440 et 390 |
+| Carte allégée quand le panneau Smart est ouvert | FAIT, regardé à 1440 |
+| Les volets à droite (vues des neuf moteurs, bâtiments, Einstellungen, Kalender) dans le même habit | OUVERT |
 | Bouton « Alle 2 genehmigen » quand il y a 3 demandes | OUVERT, le mot vient de l'app |
-| Panneau Smart avec la vraie liste de l'app | OUVERT, à regarder quand la page et l'app sont réunies |
+| Panneau Smart avec ses trois cas, moteurs au bout, nombres sur la carte | REGARDÉ au banc par le vrai canal, avec des cas d'essai ; la vraie liste de l'app reste à voir |
