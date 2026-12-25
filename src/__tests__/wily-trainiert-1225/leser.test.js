@@ -39,6 +39,10 @@ describe("die Gegenprobe", () => {
     const l = [["g:krank_eintragen", 0.99]], knopf = { oder: ["⇢g:krank_eintragen"] }; for (const h of ["g:po_ein", "auftrag", "plan-f1", "wissen:etwas"]) expect(mach(h, l), h).toEqual(knopf);
     expect(mach(null, l)).toEqual({ satz: "⇢g:krank_eintragen" });
   });
+  it("auch eine BITTE nimmt die Karte nicht weg, die Wily schon hat (Z0 25.12 : beim Zusammenführen im Train 55 verloren)", () => {
+    leserSetzen({ ...leser, klassen: () => [{ id: "g:krank_eintragen", sicher: 0.99 }], trainiert: () => [{ id: "g:krank_eintragen", sicher: 0.99, satz: "Trag Piet krank ein", ruf: "⇢g:krank_eintragen", art: "auftrag" }] });
+    for (const h of ["g:po_ein", "auftrag", "plan-f1"]) { const r = gegenprobe("trag bitte den piet bis freitag krank ein", { drole: "chefin", jetzt, woerter: W, heute: () => h, lies: () => "ja" }); expect(r && r.satz, h).toBeFalsy(); }
+  });
   it("ohne diese Regel (NUR_LEER aus) : gleich gelesen : nichts ; sehr sicher anders : das Modell, die Regel als Knopf ; halb sicher : die Regel bleibt, das Modell als Knopf", () => {
     NUR_LEER.an = false; try {
     expect(mach("g:krank_eintragen", [["g:krank_eintragen", 0.95]])).toBeNull(); expect(mach("plan-f1", [["g:krank_eintragen", 0.95], ["plan-f8", 0.02]])).toEqual({ satz: "⇢g:krank_eintragen" });
