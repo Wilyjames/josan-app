@@ -67,7 +67,7 @@ describe("① der verlangte Grund wird erfragt und gespeichert", () => {
   it("das Formular reicht den Grund an zuordnenPeriode weiter (Quelle)", async () => {
     const { readFileSync } = await import("node:fs");
     const src = readFileSync(new URL("../components/FuhrparkBereich.jsx", import.meta.url), "utf8");
-    const i = src.indexOf("const periodeSpeichern = async () => {");
+    const i = src.indexOf("const periodeSpeichern = async (fo = null) => {");
     const block = src.slice(i, src.indexOf("const editStart", i));
     expect(block).toContain("await periodeGrundKlaeren({ fehler, frage })");
     expect(block).toMatch(/zuordnenPeriode\(\{[^}]*grund: k\.grund/);

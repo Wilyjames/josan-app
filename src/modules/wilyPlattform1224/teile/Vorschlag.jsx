@@ -11,6 +11,7 @@
 //   · neben    : { label, onClick, zeichen?, offen? } ou null — le bouton de verre ; `zeichen` : une icône (défaut « fokus », la ville) ;
 //                `offen` (vrai ou faux) quand il ouvre `children` ;
 //   · schritte : [{ id, wann, was, wo, gut }] ; `gut` : le nœud vert, ce qui est vérifié ; aucun pas → une seule colonne ;
+//   · klaeren  : ce qui reste à éclaircir (« Noch zu klären: 9 ») : à gauche, avant la réponse — on le voit avant de dire oui ; null → rien ;
 //   · laedt    : Smart calcule encore : pas de chiffre, une lueur à sa place ;
 //   · children : la pièce qui existe, ouverte sous la carte, d'un seul tenant ; rien → la carte est fermée.
 //  Un geste qui manque : pas de bouton (jamais un bouton éteint).
@@ -19,8 +20,9 @@ import { tt } from "../../../i18n.js";
 import Zeichen from "./Zeichen.jsx";
 import "../stil/grund.css";
 import "../stil/smart.css";
+import "../stil/smart-fein.css";
 
-export default function Vorschlag({ ueber, um = null, zahl = null, einheit = "", satz = "", ja = null, neben = null, schritte = [], laedt = false, children = null }) {
+export default function Vorschlag({ ueber, um = null, zahl = null, einheit = "", satz = "", ja = null, neben = null, schritte = [], klaeren = null, laedt = false, children = null }) {
   const mitZahl = !laedt && zahl != null && zahl !== "", kann = (k) => !!(k && k.label && typeof k.onClick === "function"), offen = neben && typeof neben.offen === "boolean" ? neben.offen : undefined;
   return (
     <section className="wpl-vorschlag" data-anker="wily.smart.vorschlag" data-offen={children ? "" : undefined} aria-label={ueber}>
@@ -31,6 +33,7 @@ export default function Vorschlag({ ueber, um = null, zahl = null, einheit = "",
           {laedt ? <i className="wpl-nacht-laedt" aria-hidden="true" /> : null}
           {mitZahl ? <h2 className="wpl-nacht-zahl"><b>{zahl}</b>{einheit ? <> <span>{einheit}</span></> : null}</h2> : satz ? <h2 className="wpl-nacht-wort">{satz}</h2> : null}
           {mitZahl && satz ? <p className="wpl-nacht-satz">{satz}</p> : null}
+          {klaeren ? <p className="wpl-nacht-klaeren">{klaeren}</p> : null}
           {kann(ja) || kann(neben) ? (
             <div className="wpl-nacht-taten">
               {kann(ja) ? <button type="button" className="wpl-nacht-ja" disabled={!!ja.laeuft} onClick={() => ja.onClick()}>{ja.label}</button> : null}

@@ -15,9 +15,10 @@ export const kontoVon = (wer) => { let id = null; try { id = window.storage.kont
  * @param art      der Name der Liste auf dem Server
  * @param anwenden (liste, änderung, am) => liste   PUR
  * @param an       der Schalter
+ * @param tausch   (rpc, offen) => liste   statt des Gedächtnisses des Kontos eine gemeinsame Liste (geprueft-speicher.js) ; `frisch` : so oft (ms) wird sie neu geholt
  */
-export function kontoListe({ art, ort: ORT, anwenden, an }) {
-  let rpc = tuer, kontoAn = schalterWert, reihe = Promise.resolve(), geholt = null;
+export function kontoListe({ art, ort: ORT, anwenden, an, tausch = null, frisch = Infinity }) {
+  const auf = tausch ? an : schalterWert; let rpc = tuer, kontoAn = auf, um = 0, reihe = Promise.resolve(), geholt = null;
   const LEER = { merk: [], offen: [] }, FLUECHTIG = new Map(), hoerer = new Set(), ort = (wer) => `${ORT}@konto:${kontoVon(wer)}`;
   function lesen(wer) {
     let t; try { t = globalThis.localStorage.getItem(ort(wer)); } catch { t = null; } if (t == null) return FLUECHTIG.get(ort(wer)) || LEER;
@@ -27,6 +28,7 @@ export function kontoListe({ art, ort: ORT, anwenden, an }) {
   function abgleichen(wer) {
     reihe = reihe.then(async () => {
       if (!kontoAn()) return;
+      if (tausch) { const offen = lesen(wer).offen, merk = await tausch(rpc, offen), seither = lesen(wer).offen.slice(offen.length); return legen(wer, { merk: seither.reduce((m, a) => anwenden(m, a, a.am), merk), offen: seither }); }
       for (let i = 0; i < 4; i += 1) {
         const da = await rpc("josan_gedaechtnis_lesen", { p_art: art }), offen = lesen(wer).offen, server = Array.isArray(da && da.wert) ? da.wert : [], merk = offen.reduce((m, a) => anwenden(m, a, a.am), server);
         try { if (offen.length) await rpc("josan_gedaechtnis_schreiben", { p_art: art, p_wert: merk, p_stand: Number(da && da.stand) || 0, p_leeren: false }); } catch (e) { if (e && ["PT409", "40001"].includes(e.code)) continue; throw e; }
@@ -38,10 +40,10 @@ export function kontoListe({ art, ort: ORT, anwenden, an }) {
   return {
     bereit, lesen: (wer) => lesen(wer).merk,
     /** Der Stand ; null : aus oder ohne Konto. Holt den Stand des Kontos einmal je Sitzung im Hintergrund. */
-    liste(wer) { if (!bereit(wer)) return null; const k = kontoVon(wer); if (geholt !== k) { geholt = k; abgleichen(wer); } return lesen(wer).merk; },
+    liste(wer) { if (!bereit(wer)) return null; const k = kontoVon(wer); if (geholt !== k || Date.now() - um > frisch) { geholt = k; um = Date.now(); abgleichen(wer); } return lesen(wer).merk; },
     aendern(wer, a) { if (!a) return false; const x = lesen(wer), mit = { ...a, am: a.am || new Date().toISOString() }; legen(wer, { merk: anwenden(x.merk, mit, mit.am), offen: [...x.offen, mit].slice(-WARTEND) }); abgleichen(wer); return true; },
     warten: () => reihe, abonnieren(f) { hoerer.add(f); return () => hoerer.delete(f); },
     /** Nur für Bänke. */
-    setzen(x = {}) { rpc = x.rpc || tuer; kontoAn = x.kontoAn || schalterWert; geholt = null; reihe = Promise.resolve(); FLUECHTIG.clear(); },
+    setzen(x = {}) { rpc = x.rpc || tuer; kontoAn = x.kontoAn || auf; geholt = null; reihe = Promise.resolve(); FLUECHTIG.clear(); },
   };
 }

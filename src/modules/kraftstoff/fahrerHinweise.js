@@ -35,8 +35,8 @@ export function fahrerHinweise(a, { fuehrerscheine = null, zuordnungen = null, f
     const z = tag ? mitarbeiterFuerFahrzeugAm(zuordnungen, a.fahrzeugId, tag) : null;
     if (!z || z.mitarbeiterId !== a.maId) {
       const f = (fahrzeuge || []).find((x) => x && x.id === a.fahrzeugId);
-      const k = clean(f && (f.kennzeichen || f.name)) || a.fahrzeugId;
-      out.push({ code: "fahrzeug_nicht_zugeordnet", text: `Fahrzeug ${k} ist ihm an diesem Tag nicht zugeordnet` });
+      const k = clean(f && (f.kennzeichen || f.name)) ;
+      out.push({ code: "fahrzeug_nicht_zugeordnet", text: k ? `Fahrzeug ${k} ist ihm an diesem Tag nicht zugeordnet` : "Das angefragte Fahrzeug steht nicht mehr im Fuhrpark" });
     }
   }
   return out;
