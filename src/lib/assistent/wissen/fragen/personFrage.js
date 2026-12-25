@@ -76,7 +76,7 @@ export function mitName(text, worte, name) {
 }
 /** « Wer kann <Name> ersetzen? », « wenn <Name> ausfällt », « für <Name> einspringen », « Ersatz für <Name> » : le nom dit, tel qu'écrit, sans jour ni « Herr » ; null si la place est à autre chose. */
 const ERSATZ_FUER = /\bwenn\s+(.+?)\s+(?:ausfällt|ausfaellt|ausfallt|fehlt|krank(?:\s+(?:ist|wird))?|nicht\s+kommt|absagt)\b|\bkann\s+(.+?)\s+(?:ersetzen|vertreten)\b|\bf(?:ü|u|ue)r\s+(.+?)\s+(?:einspringen|einspringt|springen|springt|aushelfen)\b|\bspringt\b.*?\bf(?:ü|u|ue)r\s+(.+?)\s+ein\b|\b(?:ersetzt|vertritt)\s+(.+?)[?!.\s]*$|\bersatz\s+f(?:ü|u|ue)r\s+(.+?)[?!.\s]*$/iu;
-const TAG_WORT = /\s*\b(?:heute|morgen|übermorgen|uebermorgen|plötzlich|jetzt|auch|noch|(?:am|ab)\s+(?:\d{1,2}\.\s?\d{1,2}\.?(?:\d{2,4})?|\p{L}+tag|sonnabend)|(?:diese|nächste|naechste)\s+woche)(?=\s|$)/giu;
+const TAG_WORT = /\s*(?:\b|\B(?=[äöüÄÖÜ]))(?:heute|morgen|übermorgen|uebermorgen|plötzlich|jetzt|auch|noch|(?:am|ab)\s+(?:\d{1,2}\.\s?\d{1,2}\.?(?:\d{2,4})?|\p{L}+tag|sonnabend)|(?:diese|nächste|naechste)\s+woche)(?=\s|$)/giu;
 export function ersatzName(text, { roh: auchFachwort = false } = {}) {
   const m = ERSATZ_FUER.exec(String(text || "")), roh = m && m.slice(1).find(Boolean); if (!roh) return null;
   const n = roh.replace(TAG_WORT, " ").trim().replace(/^(?:der|die|den)\s+/i, "").replace(/^(?:kollegen?|kollegin|mitarbeiter(?:in)?)\s+(?=\S)/i, "").replace(TITEL, "").trim();

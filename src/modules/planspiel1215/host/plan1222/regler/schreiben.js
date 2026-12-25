@@ -18,6 +18,7 @@ import { traegerSetzen } from "../../../../zwillingRegler/traeger.js";
 import { zeileSetzen, refusText as verteilungNein } from "../../../../zwillingRegler/laden.js";
 import { reglerPorten, refusText as reglerNein } from "../../../../zwillingRegler/etape7/stand.js";
 import { zahlenPorten, refusZahl } from "../../../../zwillingRegler/selbst/schwellenZahlen.js";
+import { FRIST_PORTEN, FRIST_NEIN } from "../../../../zwillingRegler/einstellungen1225/fristen1225.js"; import { betriebswerteMerken } from "../../../../../lib/betriebswerte1225.js";
 import { stufe5Porten, refus5Text } from "../../../../zwillingRegler/stufe5/stand.js";
 import { pultPorten } from "../../../../zwillingRegler/vernetzung/pultPorten.js";
 import { globalSetzen, leererEntwurf } from "../../../../tagesbericht/netzSteuerung.js";
@@ -44,6 +45,7 @@ export const PORTEN = Object.freeze({
   bedingungSetzen: (a) => sollZielePorten().bedingungSetzen(a),
   traegerSetzen, zeileSetzen, stufeLoesen,
   schwelleSetzen: (a) => stufe5Porten().setzen(a),
+  betriebswertSetzen: async ({ key, wert, erwartet }) => { try { const r = await FRIST_PORTEN.setzen(key, wert, erwartet); betriebswerteMerken([{ key, value: wert }]); return r || {}; } catch (e) { return { fehler: true, code: String((e && e.code) || ""), hint: e && e.hint }; } },
   schwelleZahl: (a) => zahlenPorten().setzen(a),
   schwelleAus: (a) => reglerPorten().autonomieSetzen(a),
   ablauf: async (a) => { const P = pultPorten(), r = await P.ablauf(a); await P.fertig(); return r; },
@@ -53,7 +55,7 @@ const nein = (text, code = "") => ({ ok: false, text, code });
 const gleich = (a, b) => JSON.stringify(norm(a)) === JSON.stringify(norm(b));
 const norm = (x) => (Array.isArray(x) ? [...x].map(String).sort() : x && typeof x === "object" ? { max: Number(x.max), min: Number(x.min) } : x == null ? null : String(x));
 const auf4 = (x) => Math.round(x * 10000) / 10000;
-const QUELLE = { soll: ["soll"], profilziel: ["profilziel"], frist: ["regler"], vertretung: ["regler"], traeger: ["traeger"], verteilung: ["katalog"], selbst: ["selbst"], autonomie: ["autonomie"], ablauf: ["pult"], schwelle: ["stufe5", "autonomie"], netz: ["netzVerlauf"] };
+const QUELLE = { soll: ["soll"], profilziel: ["profilziel"], frist: ["regler"], vertretung: ["regler"], traeger: ["traeger"], verteilung: ["katalog"], selbst: ["selbst"], autonomie: ["autonomie"], ablauf: ["pult"], schwelle: ["stufe5", "autonomie"], netz: ["netzVerlauf"], betriebswert: ["betriebswerte"] };
 /** Die drei Zahlen « Ab wie vielen Fällen? » : gleiche Art wie die Grenzen der Stufe 5, eigene Tabelle. */
 const istZahl = (r) => r.id.startsWith("schwelle.zahl."), quelleVon = (r) => (istZahl(r) ? ["schwellen"] : QUELLE[r.art]);
 const teil = (id, n) => id.split(".").slice(n).join(".");
@@ -65,7 +67,7 @@ export function wertPruefen(r, wert) {
     const n = wert == null || wert === "" ? NaN : Number(wert);
     if (!Number.isFinite(n)) return "Bitte eine Zahl eingeben.";
     if ((g.min != null && n < g.min) || (g.max != null && n > g.max)) return `Bitte einen Wert von ${g.min} bis ${g.max} ${g.einheitText} wählen.`;
-    if (g.einheit === "faelle" && !Number.isInteger(n)) return "Bitte eine ganze Zahl eingeben.";
+    if ((g.einheit === "faelle" || r.art === "betriebswert") && !Number.isInteger(n)) return "Bitte eine ganze Zahl eingeben.";
   } else if (r.form === "spanne") {
     const a = Number(wert && wert.min), b = Number(wert && wert.max);
     if (!(a >= g.min && b <= g.max && a < b)) return `Bitte zwei Werte von ${g.min} bis ${g.max} ${g.einheitText} wählen, der erste kleiner als der zweite.`;
@@ -96,13 +98,14 @@ const TUN = {
   autonomie: (r, w, o) => autonomie.ja({ id: teil(r.id, 1), stufe: w }, { profil: o.profil, rechte: o.rechte, porten: o.P.regler, lesen: o.quellen.autonomie }),
   ablauf: (r, w, o) => o.P.ablauf({ ablauf: teil(r.id, 1), stufe: w, grund: o.grund }),
   schwelle: (r, w, o) => (istZahl(r) ? o.P.schwelleZahl({ schluessel: teil(r.id, 2), wert: w, grund: o.grund }) : w === null ? o.P.schwelleAus({ id: teil(r.id, 1), stufe: Math.min(4, o.stufeVorher || 4), grund: o.grund }) : o.P.schwelleSetzen({ id: teil(r.id, 1), min: w.min, max: w.max, grund: o.grund })),
+  betriebswert: (r, w, o) => o.P.betriebswertSetzen({ key: teil(r.id, 1), wert: w, erwartet: r.heute.wert }),
   netz: async (r, w, o) => {
     const v = o.quellen.netzVerlauf, entwurf = globalSetzen(leererEntwurf(), werteVon(v && v.einstellungen && v.einstellungen.werte), teil(r.id, 1), w), e = { entwurf, grund: o.grund };
     const p = netz.probe(e, { verlauf: v });
     return p.ok ? netz.ja(e, { profil: o.profil, rechte: o.rechte, verlauf: v, probe: p, ...(o.P.netz ? { repo: o.P.netz } : {}) }) : { fehler: true, lokal: true, text: p.nein };
   },
 };
-const NEIN = { soll: soll.neinText, frist: fristen.neinText, vertretung: vertretung.neinText, selbst: selbst.neinText, autonomie: autonomie.neinText, netz: netz.neinText,
+const NEIN = { betriebswert: FRIST_NEIN, soll: soll.neinText, frist: fristen.neinText, vertretung: vertretung.neinText, selbst: selbst.neinText, autonomie: autonomie.neinText, netz: netz.neinText,
   traeger: verteilungNein, verteilung: verteilungNein, profilziel: reglerNein, schwelle: refus5Text, ablauf: (r) => (r && r.code === "42501" ? nurAnsehen(PULT_FEHLER["42501"]) : PULT_FEHLER[r && r.code]) || TEXT.nichtGespeichert };
 const BED_NEIN = "Für diese Bedingung gibt es noch keine Messung. Ohne Messung gibt es kein Ziel.";
 const neinText = (art, r) => { try { return (r && r.lokal && r.text) || NEIN[art](r) || TEXT.nichtGespeichert; } catch { return TEXT.nichtGespeichert; } };

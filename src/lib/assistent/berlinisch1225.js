@@ -28,5 +28,5 @@ function einWort(w) {
 export function hochdeutsch(satz, namen = []) {
   const s = String(satz || ""), fest = new Set((namen || []).flatMap((n) => String(n || "").toLowerCase().split(/[^\p{L}]+/u)).filter(Boolean));
   if (!(s.match(/\p{L}+/gu) || []).some((w) => !fest.has(w.toLowerCase()) && klar(w.toLowerCase()))) return s;
-  return s.replace(/\p{L}+/gu, (w) => (fest.has(w.toLowerCase()) ? w : einWort(w))).replace(/(^|\s)(schreib|sag|zeig|ruf|schieb|meld|kiek|schau|antworte?|ihm|ihr|mir) ma(?=\s)/giu, "$1$2 mal").replace(/(^|[\s,])eine (?=(?:wart(?:e|et)?|moment)(?!\p{L}))/giu, "$1ne ").replace(/\s+/gu, " ").trim();
+  return s.replace(/\p{L}+/gu, (w) => (fest.has(w.toLowerCase()) ? w : einWort(w))).replace(/(^|\s)(schreib|sag|zeig|ruf|schieb|meld|kiek|schau|antworte?|ihm|ihr|mir) ma(?=\s)/giu, "$1$2 mal").replace(/(^|[\s,])eine (?=(?:wart(?:e|et)?|moment|halt|quatsch|stopp|doch|lieber|besser|falsch)(?!\p{L}))/giu, "$1ne ").replace(/\s+/gu, " ").trim();
 }

@@ -190,7 +190,7 @@ export async function vorschlaegeFuer({ weekTag, baustelle, tage, weeks = null, 
 /** Die bestätigten Fahrten ab heute, die nicht mehr zum Plan passen und die sich ohne Frage anpassen lassen (neuer Fahrer, andere Mitfahrer, beenden) ; null : nicht gelesen. Für den Zwilling, der es allein tut (vernetzung/wirkung/alleTueren1225.js). */
 export async function anpassenFuer({ weeks, stamm, heute }) {
   const W = await fahrtWelt(); if (!W) return null; const geladen = tageDer(weeks); const tage = [...new Set(W.fgs.filter((f) => f && ["Bestätigt", "Problem"].includes(f.status)).map(tagVon))].filter((t) => t >= heute && geladen.has(t));
-  return (await abgleich({ weeks, stamm, W, tage })).filter((a) => a.ziel || a.ende).map((a) => ({ id: a.f.id, tag: a.tag, weekTag: geladen.get(a.tag), vorher: bildFg(a.f), nachher: bildZiel(a) }));
+  return (await abgleich({ weeks, stamm, W, tage })).filter((a) => a.ziel || a.ende).map((a) => ({ id: a.f.id, tag: a.tag, weekTag: geladen.get(a.tag), ort: txt(a.f.baustelle), vorher: bildFg(a.f), nachher: bildZiel(a) }));
 }
 
 export function fgTueren() {

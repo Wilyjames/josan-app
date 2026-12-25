@@ -56,6 +56,7 @@ const IMPORTE = [
 const koerper = (karte) => { const i = karte.indexOf("} = ctx;") + "} = ctx;".length; return karte.slice(i, karte.lastIndexOf("}\n")); };
 // 23.12.2026 (Baustelle ganz) — un LN « eingereicht » n'est plus dit « ohne LN » : les deux lignes d'hier, pour la reconstruction.
 const vorEingereicht = (karte, v) => karte
+  .replace('e.anzahlAblehnungen >= betriebswert("ln_eskalation_ablehnungen") &&', "e.anzahlAblehnungen >= 2 &&")   // REGLER-100 (25.12.2026) : le seuil est réglable ; la ligne d'hier
   .replace(`{${v}.needsLn && (${v}.lnStatus === "eingereicht" ? <span className="wchip amber">{tt("LN noch nicht angenommen")}</span> : <span className="wchip red">{tt("ohne LN")}</span>)}`, `{${v}.needsLn && <span className="wchip red">{tt("ohne LN")}</span>}`)
   .replace(`{${v}.needsLn && ${v}.lnStatus !== "eingereicht" && <span className="fns"> · {tt("Kontakt`, `{${v}.needsLn && <span className="fns"> · {tt("Kontakt`);
 /** La vue d'avant A, à l'octet. */

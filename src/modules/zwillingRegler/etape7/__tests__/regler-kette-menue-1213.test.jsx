@@ -99,6 +99,7 @@ describe("④ la page du menu", () => {
     await lade({ [REGLER]: "an" });
     ({ ReglerAnsicht } = await import("../ReglerSeite.jsx"));
     const html = r(h(ReglerAnsicht, { porten: {}, start: LESEN }));
+    expect(html).toMatch(/aria-selected="true" data-tab="ziele"/); expect(html).toContain('data-tab="einstellungen"');   // REGLER-100 n° 4 : l'onglet en plus ; la page ouvre sur « Ziele » comme avant (Chef, 25.12.)
     expect(html).toContain("data-seite");
     expect(html).not.toContain('aria-modal="true"');
     expect(html).not.toContain("regler-schliessen");

@@ -49,6 +49,7 @@ const SO_FRAGT_MAN = {
   "nb-f14": ["Welche Daten fehlen?"],
   "nb-f16": ["Welche Lehren haben wir gezogen?"],
   "nb-f17": ["Welche Projekte sind fertig?"],
+  "lohn-f32": ["Welche Steuerklasse hat Max Muster?"],
   "unt-f18": ["Hat die Wohnung eine Waschmaschine?", "Ab wann kann man in das Haus rein?", "Wann war zuletzt Reinigung im Haus?", "Hat Haus Muster WLAN?", "Bis wann kann ich Haus Muster stornieren?", "Wie viele Zimmer hat Haus Muster?"],
   "unt-f19": ["Wie war die Auslastung der Unterkünfte im letzten Quartal?", "Wie viele Nächte war Max Muster im November auswärts?", "Wie viele Nächte hatten wir im November in Haus Muster?", "Wie gut ist Haus Muster ausgelastet?"],
   "fg-f10": ["Wer fährt morgen als Erster los?", "Welche Fahrt hat keinen Treffpunkt?", "Welche Fahrt geht morgen als erste los?", "Haben alle Fahrer bestätigt?"],

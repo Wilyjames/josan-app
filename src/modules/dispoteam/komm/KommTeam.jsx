@@ -38,7 +38,7 @@ import { useDispoGruppe, gruppeAnkuendigen, gruppeLaden } from "../gruppeSpeiche
 import { teamServer } from "../../chat/teamRechte.js";
 import { alleKanalZustand, alleKanalText, alleSendenSchritt, neueAlleId } from "../../chat/alleKanal.js"; import { alleTestkontoAn, alleTestkontoSperre, alleSendeFehler } from "../../chat/alleTestkonto.js";   /* 18.11 HOTFIX Alle/Testkonto (team:alle_testkonto_hinweis, AUS) */ import GeburtstagKarte from "../../chat/components/GeburtstagKarte.jsx"; import { geburtstageHeute, ichSchluessel, glueckwunschId, glueckwunschText, berlinTag as berlinTagKurz, schonGratuliert, feierTexte } from "../../chat/geburtstagFeier.js"; import { glueckwunschSelbstAn, vorschlag as gebVorschlag, andereVorschlaege, fokusAmEnde, vorschlaegeZeigen } from "../../chat/geburtstagSelbst.js";   /* 19.11 HOTFIX (Proprietaire) : le vœu s'écrit soi-même (chat:glueckwunsch_selbst_1119, AUS) */
 import { gruppenServer, gruppenText, neueGruppenNachrichtId, bestaetigungZustand, darfBestaetigungVerlangen } from "../../chat/gruppen.js";
-import { getPushStatus, subscribeToPush, unsubscribeFromPush } from "../../notifications/push.js";
+import { getPushStatus, subscribeToPush, unsubscribeFromPush, pushProbeSenden } from "../../notifications/push.js";
 import { useNotifications } from "../../notifications/hooks.js";
 import { useAbteilungPosteingang, useSchichtUnread } from "../../chat/hooks.js"; import { postfachUngelesen as postfachZahl } from "./postfachZahl.js";
 import { useQueries } from "@tanstack/react-query";
@@ -469,7 +469,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
   const pushAktivieren = async () => {
     try {
       const r = await subscribeToPush();
-      if (r && r.ok) { setPushStatus("aktiv"); if (toast) toast(tt("Benachrichtigungen aktiviert ✓")); return; }
+      if (r && r.ok) { setPushStatus("aktiv"); if (toast) toast(tt("Benachrichtigungen aktiviert ✓ — eine Testnachricht kommt gleich.")); pushProbeSenden({ titel: "Wily", text: tt("Benachrichtigungen sind aktiv ✓") }).catch(() => {}); return; }   // Chef, 09.11. : la preuve tout de suite ; perdue au passage de TeamPushHinweis à ce bandeau (08.11., remise le 25.12.)
       if (r && r.grund === "verweigert") setPushStatus("verweigert");
       if (toast) toast(tt(r && r.grund === "verweigert" ? "Vom Browser blockiert — bitte Benachrichtigungen in den Browser-Einstellungen erlauben."
         : "Aktivierung fehlgeschlagen — im Profil unter « Benachrichtigungen » erneut versuchen."), "warn");

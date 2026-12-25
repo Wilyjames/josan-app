@@ -11,6 +11,7 @@ export const freiSaetze = ({ B: b, P: p, Z, ZEIT, LEUTE, HAUS, FU }, B = ganz(b)
   B(`wie viele ${LEUTE} habe ich${ZEIT}(?: eingeplant| im plan| im einsatz| draußen| auf der baustelle)?${ZEIT}`, Z("frei-f1", "wie viele mitarbeiter eingeplant$1$2")),
   B(`(?:wer|welche ${LEUTE}) (?:ist|sind|hat|haben)(?: sich)?${ZEIT}(?: noch| immer)* nicht (?:eingecheckt|vor ort|da|angekommen|auf der baustelle|gemeldet|vor ort gemeldet)${ZEIT}`, Z("plan-f22", "fehlt$1$2")),
   B(`(?:wer|welche ${LEUTE}) (?:ist|sind|hat|haben)(?: sich)?${ZEIT}(?: schon| bereits)* (?:eingecheckt|vor ort gemeldet)${ZEIT}`, Z("plan-f22", "$1$2")),
+  B("(?:ist|sind)(?: denn)?(?: die| alle)* (?:nachtschichtler|nachtschicht|nachtleute|leute (?:von|aus) der nachtschicht)(?: denn| jetzt| schon| alle| komplett| vollzählig| vollständig)* (?:da|vor ort|gekommen|angekommen|eingetroffen|erschienen|eingestempelt|auf der baustelle)(?:,? (?:ich|wir) (?:seh|sehe|sehen|hab|habe|haben) (?:hier )?nur .+)?", Z("plan-f22", "fehlt nacht")),   // A1 25.12 : die Meldungen dieser Nacht, nicht die Nachtstunden des Monats
   B(`wer ist(?: der| die)? (?:chef|sakra|verantwortliche|aufsicht|zuständige|sas|sicherungsaufsicht)${ZEIT}(?: auf (?:der|den) baustellen?)?`, Z("plan-f23", "Sakra$1")),
   B(`wer leitet(?: denn)?${ZEIT}(?: die| unsere)? (?:schicht|schichten|baustelle|baustellen|nachtschicht)${ZEIT}(?: (?:auf|in|bei) (.+))?`, Z("plan-f23", "Sakra$1$2 〔$3〕")),
   P(`(?:hat|hätte) (.+?)${ZEIT} (?:zeit|luft)${ZEIT}`, Z("plan-f17", "〔$1〕$2$3"), 1),

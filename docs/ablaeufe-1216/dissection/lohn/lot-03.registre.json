@@ -241,12 +241,17 @@
    ]
   },
   "src/modules/lohn/components/UrlaubKuerzungEntscheidung.jsx": {
-   "lignes": 57,
+   "lignes": 58,
    "tranches": [
     [
      1,
      57,
      "Entscheidungsschirm Urlaubskürzung (Schalter lohn:urlaub_kuerzung_entscheidung, Recht lohn.urlaubkuerzung_entscheiden): zeigt Vorschlag (Berechnung B5) und schreibt über urlaubKuerzungRepository.entscheiden anwenden/nicht (Z.53, Z.55) bzw. zuruecknehmen (Z.44), Grund Pflicht. Ablauf Vorschlag → Entscheidung durch Mensch (heute Stufe 2/3), kein Zwillings-Regler liest hier."
+    ],
+    [
+     58,
+     58,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : conséquence « kuerzung » (droit, jours saisis, nom) sous la saisie ; sous la clé la saisie se range en ligne souple, sinon le point médian d'hier"
     ]
    ]
   },
@@ -311,7 +316,7 @@
    ]
   },
   "src/modules/lohn/components/SammelRuecknahmeKnopf.jsx": {
-   "lignes": 81,
+   "lignes": 82,
    "tranches": [
     [
      1,
@@ -322,6 +327,11 @@
      38,
      81,
      "Zwei Rückfragen (Liste, dann Pflichtgrund Z.56-64), dann lohnSammelRepository.sammelZuruecknehmen (Z.65) je Mann mit Verlauf/Glocke; r.aus meldet Tür-AUS. Schreibgeste lohn.sammelZuruecknehmen, Profil lohn, nur Stufe 3 (doppelte Bestätigung), kein Zwillings-Regler. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     82,
+     82,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : conséquence « ruecknahme » dans la question groupée : noms des candidats et nombre sur toutes les lignes ; le retrait lui-même est inchangé"
     ]
    ]
   },
@@ -426,7 +436,7 @@
    ]
   },
   "src/modules/lohn/components/ZuschlagSaetze.jsx": {
-   "lignes": 116,
+   "lignes": 119,
    "tranches": [
     [
      1,
@@ -437,6 +447,11 @@
      58,
      116,
      "Formular (Art, Satz, Einheit %/€, Tagesreferenz ÜZ, Schwelle VMA, gültig ab) nur mit Recht; Tabelle Heute + Versionen mit aktiv/noch nicht in Kraft. Nur Anzeige; ohne Recht Hinweis ZS_NUR_LESEN. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     117,
+     119,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : aperçu : différence entre les taux d'aujourd'hui et satzAbDatum(saisie), calculé seulement avec droit, choix, sans blocage et sans faute de saisie ; « Übernehmen » écrit comme avant"
     ]
    ]
   },
@@ -606,7 +621,7 @@
    ]
   },
   "src/modules/lohn/components/LohnabzuegeTab.jsx": {
-   "lignes": 653,
+   "lignes": 654,
    "tranches": [
     [
      1,
@@ -637,11 +652,16 @@
      561,
      653,
      "Rücknahme je Abzugszeile mit Pflichtgrund (darfAbzug), Stornohistorie; Abschnitt Kraftstoff-Abzüge mit Summen offen/abgezogen, Skelett, Lesefehler, AbzugZeile je Vorschlag; FuhrparkAbzuegeTeil (Z.650, T07, nur unter fuhrpark:bussgeld_abzug). Nur Anzeige und Klick-Auslöser. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     654,
+     654,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : AbzugZeile reçoit drole ; conséquence « auszahlung » à la confirmation, à l'acceptation et au partiel ; une meilleure part proposée ne fait que remplir montant et formulaire partiel puis ferme la question, rien ne s'écrit seul"
     ]
    ]
   },
   "src/modules/lohn/components/LohnBereich.jsx": {
-   "lignes": 2856,
+   "lignes": 2877,
    "tranches": [
     [
      1,
@@ -787,6 +807,11 @@
      2856,
      2856,
      "Changement depuis le registre, relu le 25.12 (diff entier) : la Pfändung est lue, neutre pour qui n'est pas au Lohn, avec sa Lohnart ; colonnes et marques Kurzarbeit / Schlechtwetter ; « War vor Ort » dit le VMA avant et après ; le Verlauf la montre par mois."
+    ],
+    [
+     2857,
+     2877,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : sous la clé des conséquences, suppléments et pauses deviennent un brouillon (setEntwurf, rend ABGELEHNT) écrit par « Regel speichern » après relecture, journal champ par champ seulement si relu ; pauses perdues : setPausenregel remis à l'ancien ; AZK, VMA, Feiertag, Abwesenheit, UP et Konfig passent par une question (mitRegelFrage / regelFragen) ; clé éteinte : écriture directe d'hier ; freigabe, rücknahme, DATEV et clôture montrent leur conséquence"
     ]
    ]
   }
