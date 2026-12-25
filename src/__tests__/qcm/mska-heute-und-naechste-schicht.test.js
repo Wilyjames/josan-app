@@ -157,7 +157,7 @@ describe("MSK.A ③ die zwei Seiten laufen nicht auseinander", () => {
   it("und MaSchlank.jsx holt sich nichts Neues aus `src/`", () => {
     const erlaubt = [/^react$/, /^\.\.\/i18n\.js$/, /^\.\.\/components\/FaulerBildschirm\.jsx$/,
       /^\.\.\/styles\/tokens\.js$/, /^\.\/maSchale\.js$/, /^\.\.\/legacy\/App\.jsx$/];
-    erlaubt.push(/^\.\.\/components\/(StartBild|LadeWache)\.jsx$/);
+    erlaubt.push(/^\.\.\/components\/(StartBild|LadeWache)\.jsx$/, /^\.\/BildSchale\.jsx$/);   // BildSchale : MA-TELEFON 25.12, importiert selbst nur react, i18n, maSchale (r355 ①)
     const quellen = [...SCHLANK.matchAll(/from\s+"([^"]+)"/g)].map((m) => m[1])
       .concat([...SCHLANK.matchAll(/import\("([^"]+)"\)/g)].map((m) => m[1]));
     for (const q of quellen)
