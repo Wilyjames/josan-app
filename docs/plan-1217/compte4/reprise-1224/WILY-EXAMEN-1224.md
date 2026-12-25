@@ -812,4 +812,19 @@ Liste des connues : wily-fehler/LESER-b86efdadc80.md. Banc de test, base invent�
 
 ## 80 questions neuves de direction, tête du 53 (0aa22f1d889) · 17:41
 
-Répond juste 50 (62 %), question utile 3, à côté 25, ouvre un écran 0, rien 2. Tapées ou comme le micro : pareil (25 sur 40). Véhicules 10 sur 10, jours 7 sur 16. Causes et ratés : wily-fehler/FRAGEN-LEITUNG-1-0aa22f1d889.md.
+Répond juste 52 (65 %, les deux refus sur la G25 comptés justes), question utile 3, à côté 23, ouvre un écran 0, rien 2. Tapées ou comme le micro : pareil (26 sur 40). Véhicules 10 sur 10, jours 7 sur 16. Causes et ratés : wily-fehler/FRAGEN-LEITUNG-1-0aa22f1d889.md.
+
+## Le lecteur de MA-1 (c4/wily-trainiert-1225 @ fde4cea96e0), éteint puis allumé · 18:25
+
+| | justes | bien servies | sans réponse mais dit | pas compris | fausses | dangereuses | question devenue carte |
+|---|---|---|---|---|---|---|---|
+| 80 phrases jamais vues, éteint | 44 (55 %) | 49 (61 %) | 6 | 3 | 22 | 2 | 1 |
+| les mêmes, allumé | 42 (52 %) | 47 (59 %) | 5 | 3 | 25 | 2 | 1 |
+| 855 connues (en partie apprises), éteint | 520 | 618 | 83 | 45 | 109 | 5 | 1 |
+| 855 connues, allumé | 520 | 603 | 64 | 29 | 159 | 3 | 0 |
+
+Par genre, justes, éteint → allumé : questions bureau neuves 28 → 29 sur 45, connues 219 → 230 sur 314 ; ordres bureau neufs 12 → 9 sur 30, connus 208 → 193 sur 406 ; Mitarbeiter, questions connues 49 → 54 sur 67, ordres connus 44 → 43 sur 68 (5 phrases neuves seulement, 4 → 4).
+Verdict : la clé reste éteinte. Il aide un peu les questions, il abîme les ordres. « ⇢g:… » s'affiche encore 7 fois.
+Sur les trois séries jamais vues (240 phrases, trois versions) : 141 bien servies éteint, 139 allumé. Pour l'instant l'entraînement ne monte pas le chiffre des phrases neuves.
+Réglage calculé : il ne parle que si Wily n'a rien trouvé, sans carte, sans « als Auftrag verstanden », sans « ⇢ » : connues 618 → 629, justes 520 → 538, fausses 109 → 113 ; neuves 49, sans changement.
+Liste : wily-fehler/LESER-fde4cea96e0.md. Banc, base inventée, sans IA.

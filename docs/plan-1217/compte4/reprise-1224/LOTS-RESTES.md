@@ -136,3 +136,12 @@ Méthode : une réparation = une petite branche sur la version en ligne, essais 
 - 14:50 : **1dbf248c2d6** remplace 5f5d6574207 pour le 52 : huit rouges de plus, `zeilen-nachziehen` pose un repère (zeilen-stand.txt) et ne décale plus deux fois, CSS critique dans la chaîne. Résultat de register-vor-zug : toujours un commit à part.
 - Correction de la ligne au-dessus : trois profils ouvrent le module (chefin, lnb, teamleiter) ; Verwaltung et Einsatzleitung non, ni le 17.12. ni aujourd'hui.
 - Liste vide. Attend une main humaine : Funktionscode 275 de Mühlberg.
+
+## 25.12., soir, train 53
+- **fe7f964ba5c** (c4/zug44-rouges-2-1225), sur la tête du 53 (8c4fdad57cf). Construction bonne, 816 portes, registre et lecture à jour.
+- Série de listes, 877 fichiers, sur fa9c0cac819 : 13 536 verts, 8 rouges, réparés et rejoués fichier par fichier. Un ouvrier de vitest s'est arrêté : un fichier est sans résultat, non identifié. La série entière n'a pas été rejouée sur fe7f964ba5c.
+- Une porte d'écriture neuve demande quatre choses : le relevé (`ERZEUGEN=1` sur gate-sweep.test.js), sa fiche (scripts/v10/lauf4/kontrollen.mjs), sa ligne dans D1 ou D5, son nom dans verlauf/aktionen.js.
+- D1.json porte des ajouts faits à la main que d1-teile n'a pas : ne pas lancer d1-zusammenfuehren.mjs, inscrire dans les deux.
+- Un montant dit par la personne passe par `euroGesagt` (lib/format.js), jamais `${x} Euro`.
+- Non joué : profils-1111/verw-c-sondes.rouge (demande SONDES_DIST).
+- Attend une main humaine : Funktionscode 275 de Mühlberg.

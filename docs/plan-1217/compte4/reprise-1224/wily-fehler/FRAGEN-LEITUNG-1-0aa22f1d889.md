@@ -4,9 +4,9 @@ Z0, 25.12.2026, 17:41, c4/zug53-stand-1407 @ 0aa22f1d889, clé du lecteur étein
 
 | | répond juste | question utile en retour | répond à côté | ouvre un écran | rien |
 |---|---|---|---|---|---|
-| tapées (40) | 25 | 1 | 13 | 0 | 1 |
-| comme le micro (40) | 25 | 2 | 12 | 0 | 1 |
-| **ensemble (80)** | **50 (62 %)** | **3** | **25** | **0** | **2** |
+| tapées (40) | 26 | 1 | 12 | 0 | 1 |
+| comme le micro (40) | 26 | 2 | 11 | 0 | 1 |
+| **ensemble (80)** | **52 (65 %)** | **3** | **23** | **0** | **2** |
 
 | sujet | justes |
 |---|---|
@@ -15,9 +15,9 @@ Z0, 25.12.2026, 17:41, c4/zug53-stand-1407 @ 0aa22f1d889, clé du lecteur étein
 | Baustellen | 9 sur 14 |
 | argent | 8 sur 14 |
 | véhicules | 10 sur 10 |
-| divers | 5 sur 10 |
+| divers | 7 sur 10 |
 
-Sur les 50 justes, 39 disent la réponse dès la première phrase, 11 plus bas.
+Sur les 50 premières justes, 39 disent la réponse dès la première phrase, 11 plus bas.
 
 ## Les causes, de la plus utile à réparer
 
@@ -26,9 +26,9 @@ Sur les 50 justes, 39 disent la réponse dès la première phrase, 11 plus bas.
 3. **« Diese Antwort sagt nichts zu … » suivi d'autre chose** : quatre fois la carte montre quand même une liste sans rapport. Mieux vaut répondre pour le détail demandé.
 4. **Valeurs fausses** : « fehlen mir am 4.1. noch leute » → « fehlen Leute », alors que les 11 postes sont pris (la question est prise pour une affirmation). « Hat Linus eingestempelt » → aucune annonce, alors que sa présence du 24.12. est dans `state:anwesen` : Wily ne lit que `checkin`. Alba : « rien ne manque », alors que son certificat manque. Dario, malade, est cité parmi les congés.
 5. **La moitié oubliée** : Mängel ou Unfall → seulement les accidents ; malade et sans certificat → seulement les malades.
-6. **G25 : à trancher par le Chef.** Wily refuse à la Geschäftsführung les examens médicaux. Les deux juges l'ont compté à côté, parce que le catalogue des droits lui ouvre ces documents ; mais la consigne « santé reste fermée » est en vigueur. Si le refus est voulu, il y a 52 réponses bonnes sur 80.
+6. **G25 : tranché à 18:03.** Le refus reste, il ne compte plus comme faute.
 
-## Les 27 ratés
+## Les 25 ratés
 
 | n° | métier | question | étage | ce qui ne va pas, et la vraie valeur |
 |---|---|---|---|---|
@@ -42,7 +42,6 @@ Sur les 50 justes, 39 disent la réponse dès la première phrase, 11 plus bas.
 | a27 | chefin | bleibt bei projekt zwei noch was hängen | daten | Projekt Zwei nicht erkannt; Liste aller sechs Baustellen statt Probeheim und Testdorf zusammen |
 | a36 | chefin | wer hat zwischen den jahren urlaub | wert | Dario Beispiel ist krank, nicht im Urlaub; wahr: nur Nico Versuch genehmigt, Oda Skizze beantragt |
 | a37 | chefin | hat alba die krankmeldung vom arzt abgegeben | wert | Sagt, es fehle keine; wahr: bei Albas Krankmeldung vom 24.12. liegt keine Bescheinigung |
-| a39 | chefin | bei wem läuft die g25 demnächst ab | recht | Chefin darf medizinische Unterlagen sehen, zu Unrecht abgelehnt; wahr: kein Nachweis G25 eingetragen |
 | a3 | einsatzleiter | fehlen mir am 4.1. noch leute | wert | Sagt, es fehlen Leute; wahr: am 04.01. sind alle 11 Posten besetzt |
 | a8 | einsatzleiter | ist am neunundzwanzigsten einer doppelt drin | daten | Antwortet für KW 52 statt 29.12.; wahr: am 29.12. ist niemand doppelt eingeteilt |
 | a19 | einsatzleiter | was brauchts im übungstal für funktionen | lesen | Funktionen aller Mitarbeiter statt Übungstal; wahr laut Plan: ein 150 SA, ein 100 SI |
@@ -58,6 +57,5 @@ Sur les 50 justes, 39 disent la réponse dès la première phrase, 11 plus bas.
 | b29 | chefin | alors äh wie viel haben wir dieses jahr für die unterkünfte ausgegeben alles zusammen | daten | Nur Dezember 1.080 €; gefragt ganzes Jahr, Verträge laufen seit 25.09.2026 |
 | b30 | chefin | welche rechnungen sind mehr wie dreißig tage überfällig | wert | Dreißig Tage übergangen; UE-1 erst seit 20.12. fällig (4 Tage), wahr: keine Rechnung über 30 Tage |
 | b37 | chefin | wer ist zur zeit krank und hat noch keinen gelben schein gebracht | wert | Kranke stimmen, aber zum gelben Schein nichts gesagt, nur als Restfrage wiederholt |
-| b39 | chefin | bei wem läuft demnächst die g fünfundzwanzig ab | recht | Zu Unrecht abgelehnt, Chefin darf medizinische Unterlagen sehen; wahr: keine G25 eingetragen |
 
 Ces phrases sont maintenant vues : elles ne comptent plus dans un chiffre. Au prochain passage, j'en fais écrire 80 autres.
