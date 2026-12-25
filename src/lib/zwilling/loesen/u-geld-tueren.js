@@ -115,6 +115,13 @@ async function rechnungZurueck({ posten }, wer, H) {
 }
 
 /** « Fehlende Leistungsnachweise anfordern » : dieselbe Erinnerung wie bei « Leistungsnachweis fehlt », für alle Wochen dieser Zeilen. */
+/** Der Knopf « Fehlende Leistungsnachweise anfordern » bleibt nur, wo ein Druck jemanden fragt : ist alles eingereicht und wartet auf die Prüfung, fällt er weg. Nicht gelesen : er bleibt. */
+async function nachweiseKann({ dinge }, wer, H) {
+  const R = await H.rechnungen(); if (!R) return null; const wo = await orteVon(dinge, H), je = new Map();
+  for (const id of L(dinge)) { const z = wo.get(id); if (!z || z.grund) continue; const l = (await ohneNachweis(z, R, H.heute())).map((x) => `ln-woche:${x.mo}:${x.bi}`); if (l.length) je.set(id, l); }
+  const alle = [...new Set([...je.values()].flat())]; if (!alle.length) return [];
+  const T = await H.nachweisTueren(); if (typeof T.lnErinnernKann !== "function") return null; const ja = await T.lnErinnernKann({ dinge: alle }, { ...wer, jetzt: wer.jetzt || new Date() }); return ja ? [...je].filter(([, l]) => l.some((x) => ja.includes(x))).map(([id]) => id) : null;
+}
 async function nachweise({ dinge }, wer, H) {
   if (!darf("ln", wer) && !darf("ln_anforderung", wer)) return nichts(dinge, KEIN_RECHT); const R = await H.rechnungen(); if (!R) return nichts(dinge, UNGELESEN); const wo = await orteVon(dinge, H), je = new Map(), nicht = [];
   for (const id of L(dinge)) { const z = wo.get(id); if (z.grund) { nicht.push([id, z.grund]); continue; } const l = (await ohneNachweis(z, R, H.heute())).map((x) => `ln-woche:${x.mo}:${x.bi}`); if (l.length) je.set(id, l); else nicht.push([id, "Hier fehlt kein Leistungsnachweis."]); }
@@ -210,7 +217,7 @@ async function loesenZurueck({ posten, aufgabe: t, dinge }, wer, H) {
   const l = []; if (L(posten).length) l.push(await rechnungZurueck({ posten }, wer, H)); if (t) l.push(await aufgabeZurueck(t, wer, H)); const nicht = l.flatMap((x) => x.nicht), zu = new Set(nicht.map(([id]) => id));
   return { getan: L(dinge).filter((id) => !zu.has(id)), nicht, text: zu.size ? nicht[0][1] : `Zurückgenommen, ${uhr()}`, zurueck: null };
 }
-const alle = { geldRechnungPassend: rechnungPassend, [GELD_TUER.LOESEN]: rechnungLoesen, geldLoesenZurueck: loesenZurueck, [GELD_TUER.ORTE]: baustellenWahl, [GELD_TUER.WOCHEN]: wochenWahl, [GELD_TUER.NUMMER]: rechnungNummer, geldRechnungZurueck: rechnungZurueck, [GELD_TUER.BEZAHLT]: bezahlt, geldBezahltZurueck: bezahltZurueck, [GELD_TUER.KOSTEN]: kostenEntscheiden, [GELD_TUER.KOSTEN_ORT]: kostenBaustelle, geldKostenZurueck: kostenZurueck, [GELD_TUER.AUFGABE]: aufgabe, geldAufgabeZurueck: aufgabeZurueck, [GELD_TUER.NACHWEISE]: nachweise, geldNachweiseZurueck: nachweiseZurueck };
+const alle = { geldRechnungPassend: rechnungPassend, [GELD_TUER.LOESEN]: rechnungLoesen, geldLoesenZurueck: loesenZurueck, [GELD_TUER.ORTE]: baustellenWahl, [GELD_TUER.WOCHEN]: wochenWahl, [GELD_TUER.NUMMER]: rechnungNummer, geldRechnungZurueck: rechnungZurueck, [GELD_TUER.BEZAHLT]: bezahlt, geldBezahltZurueck: bezahltZurueck, [GELD_TUER.KOSTEN]: kostenEntscheiden, [GELD_TUER.KOSTEN_ORT]: kostenBaustelle, geldKostenZurueck: kostenZurueck, [GELD_TUER.AUFGABE]: aufgabe, geldAufgabeZurueck: aufgabeZurueck, [GELD_TUER.NACHWEISE]: nachweise, geldNachweiseKann: nachweiseKann, geldNachweiseZurueck: nachweiseZurueck };
 /** Die Türen, je Name eine ; `H` nur für die Bänke. */
 export const geldTueren = (H = GELD_HAUS) => Object.fromEntries(Object.entries(alle).map(([k, f]) => [k, async (args, wer) => { try { return await f(args || {}, wer || {}, H); } catch (e) { return nichts((args || {}).dinge, wort(e) === UNGELESEN ? UNGELESEN : `${UNGELESEN} (${wort(e)})`); } }]));
 export const TUEREN = geldTueren();

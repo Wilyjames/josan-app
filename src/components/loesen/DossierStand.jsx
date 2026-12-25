@@ -6,22 +6,24 @@
 import { useEffect, useState } from "react";
 import { tt } from "../../i18n.js";
 import { berlinZeit } from "../../lib/dates.js";
-import { dossierLaden } from "./dossierTor.js"; import { fristText, tagWort } from "../../lib/zwilling/dossierLoesungen1225.js";
+import { fristText, tagWort } from "../../lib/zwilling/dossierLoesungen1225.js";
+import { dossierLaden } from "./dossierTor.js";
 
 const FARBE = { bereit: "ok", bedingung: "warnung", gesperrt: "gefahr", ungeprueft: "ruhig" }, ZEILEN = 3;
 const uhr = (iso) => { const t = berlinZeit(iso); return t.slice(t.lastIndexOf(" ") + 1); };
 /** « Morgen, Musterstadt » ; bei einer einzigen Schicht reicht der Satz. */
 const wo = (x, jetzt) => [x.iso ? (() => { const t = tagWort(x.iso, jetzt); return t.charAt(0).toUpperCase() + t.slice(1); })() : "", x.ort].filter(Boolean).join(", ");
 
-/** @param nach  zählt hoch, wenn die Lösung gerechnet ist ; 0 : noch nicht  @param neu () lässt auch die Knöpfe neu rechnen  @param laden nur für Bänke  @param ohneWirkung  die Wirkung steht schon über dem Knopf (der offene Fall in Wilys Fenster) */
-export default function DossierStand({ ursache, dinge, wer, nach = 0, neu = null, wirkung = "", ohneWirkung = false, laden = dossierLaden }) {
+/** @param knopf  die Lösung, die als voller Knopf dasteht : der Satz ist IHRE Wirkung, nie die eines Knopfs, der hier fehlt
+ *  @param nach  zählt hoch, wenn die Lösung gerechnet ist ; 0 : noch nicht  @param neu () lässt auch die Knöpfe neu rechnen  @param laden nur für Bänke  @param ohneWirkung  die Wirkung steht schon über dem Knopf (der offene Fall in Wilys Fenster) */
+export default function DossierStand({ ursache, dinge, wer, nach = 0, neu = null, knopf = "", wirkung = "", ohneWirkung = false, laden = dossierLaden }) {
   const [s, setS] = useState(null), [liest, setLiest] = useState(false), [alle, setAlle] = useState(false);
   useEffect(() => {
     if (!nach) return undefined; let da = true;
     (async () => { const D = await laden(wer), d = D && D.dossierMitLoesungen({ art: ursache, dinge: dinge.map((x) => ({ ...x, gewaehlt: true })) }, { wer }); if (!d || !da) return; setS((x) => ({ m: x && x.m, d })); const m = await D.dossierMachbar(d); if (da) setS({ d, m }); })().catch((e) => { console.warn("[dossier]", e && e.message); }).finally(() => { if (da) setLiest(false); });
     return () => { da = false; };
   }, [nach]);   // eslint-disable-line react-hooks/exhaustive-deps -- die Dinge einer Stelle wechseln nie (Loesungen.jsx hängt sie neu ein)
-  const d = s && s.d, m = s && s.m, jetzt = new Date(), beste = d && d.loesungen[0], frist = d ? fristText(d.frist, jetzt) : "", l = m ? Object.values(m.je) : [], zeigen = l.filter((x) => x.antwort !== "bereit").sort((a, b) => (a.antwort === "gesperrt" ? 0 : 1) - (b.antwort === "gesperrt" ? 0 : 1) || a.iso.localeCompare(b.iso)), sicht = alle ? zeigen : zeigen.slice(0, ZEILEN);
+  const d = s && s.d, m = s && s.m, jetzt = new Date(), beste = d && (knopf ? d.loesungen.find((x) => x.id === knopf) : d.loesungen[0]), frist = d ? fristText(d.frist, jetzt) : "", l = m ? Object.values(m.je) : [], zeigen = l.filter((x) => x.antwort !== "bereit").sort((a, b) => (a.antwort === "gesperrt" ? 0 : 1) - (b.antwort === "gesperrt" ? 0 : 1) || a.iso.localeCompare(b.iso)), sicht = alle ? zeigen : zeigen.slice(0, ZEILEN);
   const lesen = async () => { setLiest(true); try { await (await laden(wer)).dossierNeuLesen(); } catch (e) { console.warn("[dossier]", e && e.message); } if (neu) neu(); else setLiest(false); };
   return (
     <>
