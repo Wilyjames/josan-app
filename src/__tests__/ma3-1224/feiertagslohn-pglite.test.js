@@ -1,8 +1,8 @@
-// MA-3 · 25.12.2026 · 20261224016800 : das Konto liest SEINEN Satz für den Feiertagszuschlag, nie den eines anderen. PGlite, erfundene Daten.
+// MA-3 · 25.12.2026 · 20261224017000 : das Konto liest SEINEN Satz für den Feiertagszuschlag, nie den eines anderen. PGlite, erfundene Daten.
 import fs from "node:fs";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltBauen, KONTEN } from "../../../scripts/r33/boot-bank/welt.mjs";
-const N = "20261224016800_mein_feiertagslohn_1225", MIG = fs.readFileSync(`supabase/migrations/${N}.sql`, "utf8"), INV = fs.readFileSync(`supabase/rollback/${N}_inverse.sql`, "utf8");
+const N = "20261224017000_mein_feiertagslohn_1225", MIG = fs.readFileSync(`supabase/migrations/${N}.sql`, "utf8"), INV = fs.readFileSync(`supabase/rollback/${N}_inverse.sql`, "utf8");
 let db, ma, ich; const q = async (s, p) => (await db.query(s, p)).rows;
 const als = async (id, rolle = "authenticated") => { await db.exec("begin"); try { await q("select set_config('request.jwt.claims', $1, true)", [JSON.stringify(id ? { sub: id, role: rolle } : { role: rolle })]); await db.exec(`set local role ${rolle}`); try { return (await q("select public.mein_feiertagslohn_1225() r"))[0].r; } catch (e) { return e.code; } } finally { await db.exec("rollback"); } };
 const setzen = async (k, v) => { await db.exec("set session_replication_role = replica"); await q("insert into public.app_state (key, value) values ($1, $2) on conflict (key) do update set value = excluded.value", [k, v]); await db.exec("set session_replication_role = origin"); };

@@ -1,5 +1,5 @@
 -- =============================================================================
--- 20261224016800 · MA-3 (25.12.2026, donné par COORD) : LE FEIERTAGSZUSCHLAG DU MITARBEITER, POUR LUI SEUL.
+-- 20261224017000 · MA-3 (25.12.2026, donné par COORD) : LE FEIERTAGSZUSCHLAG DU MITARBEITER, POUR LUI SEUL.
 -- ÉCRITE SEULEMENT : COORD la pose. Aucune clé : tant qu'elle n'est pas là, l'app dit « nicht gelesen ».
 --
 -- CONSTAT : l'app du Mitarbeiter ne lit pas state:lohnsaetze (lohn.saetze_lesen) ; Wily ne peut donc pas lui dire
@@ -11,7 +11,7 @@
 -- GARDES : aucun paramètre, on ne peut pas demander un autre ; départ de auth.uid() par app_state_eigene_ids() (profil
 --   actif, fiche liée, jamais celle d'un autre compte) ; sans fiche : null. L'app ne montre que le Zuschlag, jamais le taux.
 -- EXECUTE : authenticated seulement. Lecture seule. Rejouable (create or replace). Aucune donnée touchée.
--- ROLLBACK : supabase/rollback/20261224016800_mein_feiertagslohn_1225_inverse.sql
+-- ROLLBACK : supabase/rollback/20261224017000_mein_feiertagslohn_1225_inverse.sql
 -- BANC : src/__tests__/ma3-1224/feiertagslohn-pglite.test.js
 -- =============================================================================
 create or replace function public.mein_feiertagslohn_1225()
