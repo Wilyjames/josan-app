@@ -13,7 +13,7 @@ import { GelerntHost } from "../../gedaechtnisEins1224/GelerntHost.jsx";   // ZW
 import { HORIZONT } from "../../../lib/smart/lage.js";
 import { hin, Zn, ZnAbschnitt, ZnAndere, ZnGruppen, ZnKnopf, ZnListe, ZnUngelesen, ZnZeit } from "../../zwillingNeu/kern/Karten.jsx";
 import { tonVon } from "../../zwillingNeu/kern/ton.js"; import { useWiederOben } from "../../zwillingNeu/kern/wiederOben.js"; import Geloest from "../../../components/loesen/Geloest.jsx"; import { bestandVon, standSatz } from "../lageStand.js"; import { einfachSatz, mitlesenStand } from "../../../components/zeilenWorte.js"; import { zwillingEinsAn } from "../../planspielFassung/josan/schalter.js"; import { LageBestand, LageFremd } from "../lageBestand1224.js"; import { auftragFuer } from "../profil/auftrag.js"; import { tatVon } from "../josanTat.js"; import { auftragLegen } from "../../assistent/auftragPost.js"; import { sucheVon, zeigen } from "../../zwillingNeu/kern/zeigen.js"; import { falteAnmelden } from "../../../lib/hotfixEntlasten1215.js";
-import Loesungen from "../../../components/loesen/Loesungen.jsx"; import ImZwilling from "../../../components/loesen/ImZwilling.jsx"; import { loesenVon } from "../../zwillingNeu/kern/loesen1225.js";
+import Loesungen from "../../../components/loesen/Loesungen.jsx"; import ImZwilling from "../../../components/loesen/ImZwilling.jsx"; import { stelleHier } from "../../../lib/zwilling/rueckStelle1225.js"; import { loesenVon } from "../../zwillingNeu/kern/loesen1225.js";
 import { punktVon } from "../../zwillingNeu/kern/info.js"; import { gruppenSatz, reihenWort } from "../../zwillingNeu/kern/gruppe.js"; import { sachen } from "../../zwillingNeu/kern/liste.js"; import { InfoAntworten } from "../../gemeinsam/info/InfoZeile.jsx"; import { dispoHeute } from "../../../lib/smart/startTag.js";
 import { dimensionenVon, horizonteVon, lageSatz, lageStart, orteText, stellenVon } from "../lageListe.js";
 import { leerSatz, zahlOderStrich } from "../../../lib/planUngelesen.js"; import { usePlanUngelesen } from "../../../lib/planUngelesenHook.js";
@@ -31,7 +31,7 @@ const ueberfaellig = (e) => !!e.vorbei || (!!e.seit && (e.seit === e.tag || e.ar
 const ohneDossier = (e) => e.art === "fall" && e.ids.length === 1 && e.ziel.view === "lage";
 /** Une cause, la ligne riche : quoi, qui, jusqu'à quand, sinon quoi, un geste. Une seule chose : son bouton l'ouvre tout de suite. Plusieurs : chacune a sa ligne, deux d'abord, le reste d'un toucher. */
 function Ursache({ u, erste, oeffnen, jetzt }) {
-  const [mehr, setMehr] = useState(false), [alle, setAlle] = useState(false), id = useId();
+  const [mehr, setMehr] = useState(() => stelleHier() === u.eintraege[0].id), [alle, setAlle] = useState(false), id = useId();   // zurück aus der Stadt : « Mehr dazu » steht wieder offen
   const e = u.eintraege[0], n = u.eintraege.length, stellen = n > 1 ? stellenVon(u.eintraege) : [], sicht = alle ? stellen : stellen.slice(0, GLEICH), satz = n > 1 ? gruppenSatz(e.regel, e.zustand, u.eintraege.reduce((z, x) => z + sachen(x), 0)) : null, titel = satz ? tt(satz) : n > 1 ? `${n} × ${tt(e.was)}` : tt(e.was);
   const leute = n > 1 ? new Set(u.eintraege.map((x) => x.person).filter((x) => x && !u.eintraege.some((y) => y.wo === x))).size : 0, ort = [leute > 1 ? `${leute} ${tt("Personen")}` : null, n > 1 ? orteText(u.eintraege) : e.wo && e.was.includes(e.wo) ? null : e.wo, n > 1 ? null : e.wann].filter(Boolean).join(" · ");
   const erst = n > 1 ? [...u.eintraege].sort((a, b) => String(a.tag || "9").localeCompare(String(b.tag || "9")))[0] : e, jeTag = new Set(u.eintraege.map((x) => x.bis || "")).size;
@@ -57,7 +57,7 @@ function Ursache({ u, erste, oeffnen, jetzt }) {
 }
 /** Un degré d'urgence : son nombre ouvre sa liste entière, ici même. */
 function Dringend({ g, erste, oeffnen, jetzt }) {
-  const [alle, setAlle] = useState(false), sicht = g.ursachen.filter((u) => alle || u.vorn), zu = g.ursachen.length > g.ursachen.filter((u) => u.vorn).length;
+  const [alle, setAlle] = useState(() => { const s = stelleHier(); return !!s && g.ursachen.some((u) => !u.vorn && u.eintraege[0].id === s); }), sicht = g.ursachen.filter((u) => alle || u.vorn), zu = g.ursachen.length > g.ursachen.filter((u) => u.vorn).length;
   return (
     <section className="lgn-gruppe" data-gruppe={g.k}>
       <h4>{zu ? <button type="button" aria-expanded={alle} onClick={() => setAlle((x) => !x)}><span>{tt(TITEL[g.k] || g.titel)}</span><b>{g.anzahl}</b><small>{tt(alle ? "Weniger zeigen" : "Alle zeigen")}</small></button> : <span className="lgn-gkopf"><span>{tt(TITEL[g.k] || g.titel)}</span><b>{g.anzahl}</b></span>}</h4>
@@ -158,7 +158,7 @@ function Block({ anker, knopf = undefined, titel, rot = false, laedt = null, auf
  */
 export default function LageNeu({ liste: roh, jetzt, name = "", auftraege, lektionen, oeffnen, onAssistent = null, alt = null, tag = null, messung = null, plan = null, offen = false }) {
   const liste = useWiederOben(roh);   // V10 : ce qui est de nouveau ouvert passe en tête
-  const [auf, setAuf] = useState(offen), [mehr, setMehr] = useState(offen), [zahlen, setZahlen] = useState(false), [alle, setAlle] = useState(false), [themen, setThemen] = useState(false);
+  const [auf, setAuf] = useState(offen), [mehr, setMehr] = useState(() => offen || !!stelleHier()), [zahlen, setZahlen] = useState(false), [alle, setAlle] = useState(false), [themen, setThemen] = useState(false);
   const zuJosan = useRef(onAssistent), mitA = !!onAssistent; useEffect(() => { zuJosan.current = onAssistent; });
   // la porte est appelée au toucher, jamais pendant le dessin : la coque en refait une à chaque rendu, la liste ne se refait pas pour elle
   // eslint-disable-next-line react-hooks/refs

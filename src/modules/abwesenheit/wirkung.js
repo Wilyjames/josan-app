@@ -342,8 +342,8 @@ export async function abwesenheitWirkung({ vorher = null, nachher = null, data =
     // passage ne double rien). Best-effort : le message est déjà posé.
     if (msg && herkunft === "entscheidung" && msg.maId && msg.maId !== a.name) {
       const glocke = maNachricht(a, nachher ? nachher.status : "storniert", { sd: data && data.stammdaten, herkunft, grund, label, schluessel, mitGrund: true });
-      notificationsRepository.sende({ an: "ma:" + msg.maId, typ: "antrag_entschieden",
-        prioritaet: nachher && nachher.status === "abgelehnt" ? "wichtig" : "normal",
+      notificationsRepository.sende({ an: "ma:" + msg.maId, typ: nachher && nachher.status === "rueckfrage" ? "antrag_rueckfrage" : "antrag_entschieden",
+        prioritaet: nachher && ["abgelehnt", "rueckfrage"].includes(nachher.status) ? "wichtig" : "normal",
         id: msg.id, titel: glocke.text.split(" · ")[0], text: glocke.text,
         ziel: { tab: "antr" } }).catch(() => {});   // la cloche va au Mitarbeiter (ma:<id>) : son onglet « antr », pas une vue Dispo inexistante
     }

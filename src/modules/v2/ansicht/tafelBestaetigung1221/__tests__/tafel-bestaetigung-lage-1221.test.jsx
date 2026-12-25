@@ -129,6 +129,7 @@ describe("④ le relais Lage → Tafel", () => {
       for (let i = 0; i < neu.length; i++) { if (neu[i] === alt[i] || /return <TafelAnsicht bild=/.test(alt[i])) continue; if (neu[i].replace("useLaufRuhig(useAppStand(), heuteIso())", "useAppStand()") === alt[i]) continue;   // C2-VITESSE (perf:app_tempo_1223) : la ligne nommée de `stand` (AUS : le même objet)
         if (neu[i].replace('q.ungelesen === "Stammdaten" ? "Einsätze nicht beurteilt: Die Mitarbeiter sind gerade nicht geladen." : ', "") === alt[i]) continue;   // C4 (23.12) : ein Satz mehr, wenn die Stammdaten nicht gelesen sind
         if (neu[i].replace('e.rolleTitel || "Offene Rolle"', '"Offene Rolle"') === alt[i]) continue;   // A1 (24.12) : fehlt Material, steht « Material fehlt » statt « Offene Rolle »
+        if (/verdikteOhneAbwesende/.test(neu[i]) && neu[i].replace("lageWidersprueche, verdikteOhneAbwesende }", "lageWidersprueche }").replace("verdikteOhneAbwesende(l.verdikte, w)", "l.verdikte").startsWith(alt[i])) continue;   // 25.12 : une Schicht dont une personne est absente est « nicht möglich » (464c3d63a89)
         if (p7(i)) { n7 += 1; continue; } expect(neu[i].startsWith(alt[i]), `${p}:${i + 1}`).toBe(true); }
       expect(n7, p).toBe(p.endsWith("V2LageVoll.jsx") ? 2 : 0);
     }

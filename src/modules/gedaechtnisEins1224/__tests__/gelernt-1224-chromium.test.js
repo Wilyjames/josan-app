@@ -95,7 +95,7 @@ describe("zwilling:ein_gedaechtnis_1224 · « Das habe ich gelernt » · Chromiu
         await bild(page, `gelernt-${breite}-${dunkel ? "dunkel" : "hell"}-korrigieren`);
         await page.click("[data-ja]");
         await page.waitForSelector("[data-ok]", { timeout: 20000 });
-        expect(await page.evaluate(() => [document.querySelector("[data-zahl]").textContent, document.querySelector("[data-ok]").textContent, window.__z.zu, document.querySelectorAll("[data-zu] .gl-zeile").length]))
+        await expect.poll(() => page.evaluate(() => [document.querySelector("[data-zahl]").textContent, document.querySelector("[data-ok]").textContent, window.__z.zu, document.querySelectorAll("[data-zu] .gl-zeile").length]), { timeout: 20000 })
           .toEqual(["11", "Lehre geschlossen.", [{ id: "l1", grund: "Der Kunde hat einen festen Ansprechpartner" }], 2]);
         await bild(page, `gelernt-${breite}-${dunkel ? "dunkel" : "hell"}-korrigiert`);
       }

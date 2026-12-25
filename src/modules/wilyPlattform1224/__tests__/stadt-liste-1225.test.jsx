@@ -1,14 +1,15 @@
 // 25.12.2026 · LA LISTE DE SMART DANS LA VILLE (clé zwilling:dossier_1225) : même ordre, même nombre, mêmes phrases ; un appui dans la ville compte aussi chez Smart. Mondes INVENTÉS.
 import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { erledigtLeer, erledigtLegen, schluessel } from "../../../components/loesen/erledigt.js";
+import { erledigtLeer, erledigtLegen, erledigtLesen, schluessel } from "../../../components/loesen/erledigt.js";
 import { dossierRein } from "../../../lib/zwilling/dossier1225.js";
 import { werJetzt } from "../../../lib/zwilling/loesen/ausfuehren.js";
 import { alsProfil } from "../../v2/anschluss/__tests__/_rechte.js";
 import { wocheFertig } from "../daten/smartDossier.js";
 import { dingeVon, stadtListe, wegSicht } from "../daten/stadtListe1225.js";
 import { getanMerken, getanNachziehen, schonGetan } from "../dossierWeg.js";
-import { dossierReihe, sender } from "../stadtPost1225.js";
+import { dossierReihe, ergebnis, sender } from "../stadtPost1225.js";
+import { empfangNeu } from "../../planspielFassung/loesen/empfang.js";
 import { Weg } from "../WegZurNull.jsx";
 
 const JETZT = Date.parse("2026-12-24T17:42:00Z"), tt = (x) => x, ctx = { tt, tueren: { gehZu: () => true } };
@@ -46,6 +47,15 @@ describe("in der Stadt gedrückt", () => {
   it("nur ein Teil : der Rest bleibt ein Schritt ; ein Druck, der nichts tat, zählt nicht", () => {
     const w = woche([e("a", { regel: "alle", was: "TÜV" }), e("b", { regel: "alle", was: "TÜV" })]); expect(w.schritte).toHaveLength(1); druck([{ id: "fahrzeug:a" }]); const f = getanNachziehen(w.schritte), offen = wegSicht(w, { fertig: f }).zeig;
     expect(f[0].titel).toBe("XX-UE a"); expect(offen[0].loesen.dinge.map((d) => d.id)).toEqual(["fahrzeug:b"]); expect(stadtListe(w, { fertig: f }).noch).toBe(1); druck([{ id: "fahrzeug:b" }], { getan: [], nicht: ["fahrzeug:b"] }); expect(getanNachziehen(w.schritte)).toHaveLength(1);
+  });
+});
+
+describe("die Stadt lädt sich nach einem Druck neu", () => {
+  it("Ergebnis und Rückweg stehen in der Liste ; der Rückweg gilt auch für die neu geöffnete Stadt", async () => {
+    const lauf = new Map(), zurueck = vi.fn(async () => ({ ok: true, getan: ["fahrzeug:a"], nicht: [], text: "Zurückgenommen." })), neu = () => empfangNeu({ lauf, tun: async () => ({ ok: true, getan: ["fahrzeug:a"], nicht: [], text: "Termin eingetragen, 07:12", namen: [], zurueck: { x: 1 } }), zurueck, darf: () => true, dossier: () => true, mappe: () => null, warten: async () => null, ohneNetz: () => false, vorab: null }), D = [{ id: "fahrzeug:a" }], sag = vi.fn();
+    await neu()({ kanal: "josan-planspiel", v: 1, art: "loesung-tun", nr: "l9", ursache: "fahrzeug", loesung: "x", dinge: D }, sag); expect(erledigtLesen(schluessel("fahrzeug", D, werJetzt()))).toMatchObject({ text: "Termin eingetragen, 07:12", druckNr: "l9" });
+    const w = woche([e("a"), e("b")]), m = stadtListe(w, { fertig: getanNachziehen(w.schritte), ergebnis }); expect(m.fertig).toMatchObject([{ titel: "Sache a", text: "Termin eingetragen, 07:12", beweis: null, zurueck: "l9" }]);
+    await neu()({ kanal: "josan-planspiel", v: 1, art: "loesung-zurueck", nr: "l10", von: "l9" }, sag); expect(zurueck).toHaveBeenCalledTimes(1); expect(getanNachziehen(w.schritte)).toEqual([]);
   });
 });
 
