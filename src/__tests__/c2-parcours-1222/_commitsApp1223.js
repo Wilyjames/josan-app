@@ -384,4 +384,5 @@ export const FUSIONEN_MAHEUTE_1223 = Object.freeze([
   "f6ba96074dc534b899c3e18fbefc1d6b91b3c4de",   // ZWILLING-SMART-2 (24.12, lot 21b) : le même import, posé à un endroit où les couches d'avant se relisent
   "750f2430e64edf7ab6f9cf20e54300aac3181fb6",   // ZWILLING-SMART-2 (24.12, lot 22b) : la fenêtre prêtée porte wocheFertig
   "7b8a4c73bbf8ff50e0c53c18099666482872dc6e",   // ZWILLING-SMART-2 (25.12) : die Meldung im Planungsassistenten ohne Rot, « Schichten »
+  "b349d31dd1304848345cea97b90fb1d4fc222706",   // ZWILLING-SMART-2 (25.12, lot 45) : « Ablehnen » und « Zurücknehmen » sagen, wer im Plan bleibt
 ]);
