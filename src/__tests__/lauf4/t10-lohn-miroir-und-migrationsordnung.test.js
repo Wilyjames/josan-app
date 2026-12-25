@@ -156,7 +156,11 @@ function lecturesDeAppConfig() {
     const sql = /\bfrom\s+(?:public\.)?app_config\b([\s\S]{0,200}?);/gi;
     for (let m; (m = sql.exec(txt)); ) {
       const eq = /\bkey\s*=\s*'([^']*)'/.exec(m[1]);
+      // 25.12 (20261224017400, nur_neues_lesen_1225) : la porte relaie une lecture du client ; elle n'a de lignes que celles des clefs qu'il NOMME
+      // (`key = any (array(… p_a -> 'keys'))`). Ces clefs sont celles de l'appel JS, relevées plus haut : filtrée, jamais nue.
+      const genannt = /^\s*(?:\w+\s+)?where\s+(?:\w+\.)?key\s*=\s*any\s*\(\s*array\(select jsonb_array_elements_text\(p_a -> 'keys'\)\)\)\s*$/i.test(m[1]);
       if (eq) clefs.add(eq[1]);
+      else if (genannt) continue;
       else if (/\bkey\s*=\s*'/.test(m[1]) === false && !/\|\|/.test(m[1]))
         nues.push(`${path.relative(ROOT, f)} (SQL)`);
     }

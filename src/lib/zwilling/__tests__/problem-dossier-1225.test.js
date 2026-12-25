@@ -2,7 +2,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { alleLoesungen, loesungenSetzen } from "../loesen/register.js";
 import { tuerenSetzen } from "../loesen/ausfuehren.js";
-import { bilanz, dossierNachDruck, fristSatz, fristVon, gleicheZusammen, problemDossier } from "../problemDossier1225.js";
+import { bilanz, dossierNachDruck, fristSatz, fristVon, gleicheZusammen, mitTagImNamen, problemDossier } from "../problemDossier1225.js";
 import { dossierLoesen, dossierStand } from "../dossier1225.js";
 import { NUR_VORSCHLAG } from "../loesen/u-verwaltung.js";
 import { NUR_VORSCHLAG_ROLLEN } from "../../../modules/koordination/logic.js";
@@ -56,4 +56,12 @@ describe("ein Knopf, der nur nein sagt, steht nicht da", () => {
     expect(await qualitaetTueren({ nk: { liste: async () => N } }).qualitaetFristKann({ dinge: ids })).toEqual([ids[0]]); expect(await qualitaetTueren({ nk: { liste: async () => { throw new Error("x"); } } }).qualitaetFristKann({ dinge: ids })).toBe(null);
     expect(await qualitaetTueren({ nk: { liste: async () => N } }).qualitaetSchliessenKann({ dinge: ids })).toEqual([]);
   });
+});
+
+describe("Drei Zeilen mit demselben Namen", () => {
+  it("jede nennt ihren Tag ; ein einziger Name bleibt, wie er ist ; ohne Tag in der Nummer : nichts erfunden", () => {
+    expect(mitTagImNamen([{ id: "ln:2026-12-21:0-0", name: "Beispielhausen Bf" }, { id: "ln:2026-12-21:1-0", name: "Testdorf BÜ" }, { id: "ln:2026-12-21:1-2", name: "Testdorf BÜ" }]).map((d) => [d.name, d.tag])).toEqual([["Beispielhausen Bf", "2026-12-21"], ["Testdorf BÜ, Mo 21.12.", "2026-12-21"], ["Testdorf BÜ, Mi 23.12.", "2026-12-23"]]);
+    expect(mitTagImNamen([{ id: "projekt:1", name: "A" }, { id: "projekt:2", name: "A" }])).toEqual([{ id: "projekt:1", name: "A" }, { id: "projekt:2", name: "A" }]);
+  });
+  it("die Frist einer Schicht steht schon in ihrer Nummer", async () => { expect(await fristVon("person", [{ id: "schicht:2026-12-28:0-1" }], "2026-12-25")).toEqual({ am: "2026-12-29", warum: "An dem Tag beginnt die Arbeit" }); });
 });
