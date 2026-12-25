@@ -48,8 +48,8 @@ const SMARTTAFEL = (() => {
   /* ---------- Die Tafel ---------- */
   const nochT = () => { const m = M(); return m.stand === 'laedt' && !m.titel ? 'Deine Liste wird gelesen …' : m.stand === 'nicht_gelesen' && !m.titel ? 'Deine Liste ist gerade nicht gelesen.' : m.titel; };
   const kopfT = () => { const m = M(), n = Number.isFinite(m.noch) ? m.noch : null; return `<button class="sm-tafelkopf" data-do="smartZu" aria-expanded="${!ZU}" aria-label="Smart ${ZU ? 'aufklappen' : 'zuklappen'}"><span><b>Smart</b>${ZU && n ? `<small>${n} offen</small>` : ''}</span>${ico('next')}</button>${ZU ? '' : `<h2>${rein(nochT())}</h2>${m.neben ? `<p class="sm-neben">${rein(m.neben)}</p>` : ''}`}`; };
-  function tafel() {
-    if (ZU) return `<section class="smart zu" aria-label="Smart">${kopfT()}</section>${pJetzt()}`;
+  function tafel(ohne) {
+    if (ZU) return `<section class="smart zu" aria-label="Smart">${kopfT()}</section>${ohne === true ? '' : pJetzt()}`;
     const m = M(), l = faelle(), vorn = l.slice(0, VORN), rest = l.slice(VORN); vorn.forEach(f => { if (f.dossier) GEZEIGT.set(f.id, L(f.dossier.dinge).map(x => x.id)); });
     return `<section class="smart" aria-label="Smart und Wily">${kopfT()}${getan()}${vorn.map((f, i) => fallT(f, i)).join('')}${l.length ? '' : L(m.dann).map(t => `<p class="sm-dann">${rein(t)}</p>`).join('')}${m.stand === 'nicht_gelesen' ? kn('smartNeu', 'Neu lesen', 'live', 'neben') : ''}${rest.length ? `<button class="sm-mehr" data-do="smartMehr" aria-expanded="${!!S.smartM}">${S.smartM ? 'Weniger zeigen' : `${zahl(rest.length, 'weiterer Fall', 'weitere Fälle')}`}${ico('next')}</button>${S.smartM ? rest.map((f, i) => fallT(f, i + VORN, true)).join('') : ''}` : ''}${wily()}<div class="sm-platz"></div><button class="sm-mehr sm-ganz" data-do="smartZu">Ganzer Überblick${ico('next')}</button></section>`;
   }
@@ -65,7 +65,9 @@ const SMARTTAFEL = (() => {
   /* Wer weiter unten drückt, sieht das Ergebnis trotzdem: Es steht oben in der Tafel, und die Tafel geht einmal dorthin, auch nach dem Neuladen (S reist mit) */
   document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#tafelR>.smart .loes button')) S.smP = Date.now(); }, true);
   const zeigFertig = () => { if (!S.smP || Date.now() - S.smP > 25000) return; const l = [...document.querySelectorAll('#tafelR>.smart>.loes.fertig,#tafelR>.smart>.loes .loes.fertig')], e = l[l.length - 1], b = e && e.querySelector('b'), k = b && b.textContent; if (!k || k === S.smK) return; S.smK = k; requestAnimationFrame(() => { if (e.isConnected) e.scrollIntoView({ block: 'nearest', behavior: S.ruhig ? 'auto' : 'smooth' }); }); };
-  const danach = () => { const p = document.querySelector('#tafelR .sm-platz'); if (p) p.replaceWith(MOT); hausT(); mehrAuf(); zeigFertig(); JOSANHIER.fragLesen(); };
+  /* Hat ein Profil beim Öffnen seine eigene Tafel (Lohn: der Monat, lohn-haus.js), stehen Smart und Wily darunter (FONCTIONS-2) */
+  const daneben = () => { const t = $('tafelR'); if (!hier() || t.querySelector('.smart')) return; t.insertAdjacentHTML('beforeend', geh(tafel(true))); const p = t.querySelector('.sm-platz'); if (p) p.replaceWith(MOT); };
+  const danach = () => { const p = document.querySelector('#tafelR .sm-platz'); if (p) p.replaceWith(MOT); hausT(); daneben(); mehrAuf(); zeigFertig(); JOSANHIER.fragLesen(); };
   /* Wer gerade etwas ausfüllt oder drückt, dem baut niemand die Tafel um */
   let WART = 0; function neu() { clearTimeout(WART); if (!window.FERTIG || !LOESEN.ruht() || (window.STIMME && window.STIMME.laeuft) || document.activeElement === $('smartFrage')) { WART = setTimeout(neu, 700); return; } if (!S.dos && S.modus === 0) tafelR(); dispatchEvent(new Event('smart-tafel')); }
   function nimm(m) { const alt = M(); if (alt && alt.nr && !(m.nr > alt.nr)) return; S.smart = { nr: +m.nr || 0, stand: String(m.stand || ''), noch: Number.isFinite(m.noch) ? m.noch : null, titel: String(m.titel || ''), neben: String(m.neben || ''), dann: L(m.dann).slice(0, 3).map(String), faelle: L(m.faelle).filter(f => f && f.id && f.titel).slice(0, 40).map(f => ({ ...f, titel: String(f.titel), ort: String(f.ort || '') })), fertig: L(m.fertig) }; neu(); }
