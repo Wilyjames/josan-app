@@ -32,7 +32,7 @@ describe("planung:nur_einsatzleitung_1225 in der App", () => {
     expect(await stufeHandeln({ geste: "t.plan", schluessel: "a" }, q, { anlegen })).toMatchObject({ lief: true, stufe: 3, effekt: "wartet_ja" }); expect(rufe).toEqual([3]);
     expect(await stufeHandeln({ geste: "t.ander", schluessel: "b" }, q, { anlegen })).toMatchObject({ lief: true, stufe: 3, effekt: "wartet_ja" }); expect(rufe).toEqual([3, 4, 3]);
   });
-  it("ob ein Auftrag der Stufe 4 läuft, sagt seit 20261224020700 nur der Server (wer es ausdrücklich so eingestellt hat) ; die App führt aus, was er fällig gibt", async () => {
+  it("ein fälliger Auftrag läuft, mit Ja (3) wie eigens auf 4 gestellt : welcher 4 behalten darf, entscheidet der Server (20261224020700)", async () => {
     const porten = { erledigt: async ({ p_ok }) => ({ status: p_ok ? "ausgefuehrt" : "fehler" }), ausstand: () => [] };
     expect(await auftragAusfuehren({ id: "1", status: "faellig", stufe: 4, geste: "t.plan", ablauf: PLAN }, {}, porten)).toMatchObject({ lief: true }); expect(getan).toBe(1);
     expect((await auftragAusfuehren({ id: "2", status: "faellig", stufe: 3, geste: "t.plan", ablauf: PLAN }, {}, porten)).lief).toBe(true); expect(getan).toBe(2);
