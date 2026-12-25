@@ -67,7 +67,7 @@ function pruefungZahl(p, tt = ttRoh) {
 }
 
 export default function AuftragKarte({ befehl, lauf = null, zurueck = null, stand = "offen", busy = false,
-  onJa = null, onNein = null, onZurueck = null, gegen = null, onGegen = null, leicht = false, klar = false }) {
+  onJa = null, onNein = null, onWahl = null, onZurueck = null, gegen = null, onGegen = null, leicht = false, klar = false }) {
   const tt = leicht ? leichtTt : klar ? klarTt : ttRoh;
   if (!befehl) return null;
   const a = befehl.auftrag;
@@ -90,9 +90,12 @@ export default function AuftragKarte({ befehl, lauf = null, zurueck = null, stan
                 <dl>{befehl.entwurf.zeilen.map(([k, w], i) => <div key={`${i}:${k}`} style={kontoHandelnAn() ? SPALTEN : undefined}><dt>{tt(k)}</dt><dd>{leicht && /^(?:An|Kommt an)$/u.test(k) && /Disposition|Verwaltung|Einsatzleitung|Geschäftsführung|Büro/u.test(String(w)) ? "das Büro" : w}</dd></div>)}</dl>
               ) : null}
               <ul data-anker="assistent.befehl.pruefungen">
-                {(befehl.pruefungen || []).filter((p) => stand === "offen" || !/erst nach deinem Ja/.test(p.text)).map((p, i) => <li key={`${i}:${p.art}`} data-pruefung={p.art} data-stand={p.stand}>{tt(p.text)}{pruefungZahl(p, tt)}</li>)}
+                {(befehl.pruefungen || []).filter((p) => stand === "offen" || !/erst nach deinem Ja/.test(p.text)).map((p, i) => <li key={`${i}:${p.art}`} data-pruefung={p.art} data-stand={p.stand}>{tt(stand === "offen" && (befehl.wahl || []).length ? String(p.text || "").replace(/\s*Zum Beispiel:.*$/su, "") : p.text)}{pruefungZahl(p, tt)}</li>)}
               </ul>
             </div>
+          ) : null}
+          {stand === "offen" && befehl.blockiert && typeof onWahl === "function" && (befehl.wahl || []).length ? (
+            <div className="ja-gesten" data-anker="assistent.befehl.wahl">{befehl.wahl.map((v) => <button key={v.frage} type="button" className="ja-btn ja-btn-stark" disabled={busy} onClick={() => onWahl(v)}>{tt(v.text)}</button>)}</div>
           ) : null}
           {(stand !== "offen" && kontoHandelnAn()) || (befehl.blockiert && (befehl.buero || (befehl.gruppe && befehl.gruppe.art === "tausch"))) ? null : <>
             <p className="jab-sub">{tt("Das passiert nach deinem Ja:")}</p>
