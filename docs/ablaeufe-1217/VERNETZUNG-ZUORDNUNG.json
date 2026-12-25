@@ -30006,7 +30006,7 @@
    "quelle": "D2",
    "id": "D2.projektierung2.80",
    "was": "Un exemple (istBeispiel) ne va jamais au registre ni au Wochenplan",
-   "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:516",
+   "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:582",
    "art": "grenze",
    "standard": "heute (valeur du code citée)",
    "paie": false,
