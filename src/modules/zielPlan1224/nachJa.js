@@ -36,11 +36,13 @@ export function schritteVor(a) {
 /** Les phrases de la carte que les cinq lignes ne disent pas déjà. */
 export const offenDazu = (a) => { const schon = Object.values(a.nachJa || {}).map((x) => x.text).join(" "); return L(a.offen).filter((s) => !schon.includes(s) && !/^(?:Unterkunft|Fahrzeug|Fahrt|Die Fahrten)\b.*(?:trägst du danach ein|bestätigst du in der Fahrgemeinschaft)\.$/u.test(s)); };
 
+/** « füllt 8 offene Posten in X (Mo) » → « 8 offene Posten in X besetzt (Mo) » : après le oui, c'est fait. */
+export const eingetragenText = (t) => { const m = /^füllt (\d+) offenen? Posten in (.*?) (\([^()]*\))(?=;|$)/u.exec(t); return m ? `${m[1]} ${m[1] === "1" ? "offener" : "offene"} Posten in ${m[2]} besetzt ${m[3]}${t.slice(m[0].length)}` : `Eingetragen: ${t}`; };
 /** Les mêmes lignes après le oui, d'après ce que les portes ont rendu. */
 export function schritteNach(vor, e = {}) {
   if (!vor) return null;
   const t = e.team || null, gut = { stand: "fertig" }, ohne = t ? [...L(t.ohne)] : [];
-  const neu = { plan: () => ({ ...gut, text: `Eingetragen: ${vor.find((s) => s.id === "plan").text}` }), material: () => ({ ...gut, text: `Eingetragen: ${vor.find((s) => s.id === "material").text}` }),
+  const neu = { plan: () => ({ ...gut, text: eingetragenText(vor.find((s) => s.id === "plan").text) }), material: () => ({ ...gut, text: `Eingetragen: ${vor.find((s) => s.id === "material").text}` }),
     unterkunft: () => (L(e.betten).length ? { stand: vor.find((s) => s.id === "unterkunft").stand === "teil" ? "teil" : "fertig", text: `Reserviert: ${vor.find((s) => s.id === "unterkunft").text}` } : { stand: "offen", text: "Kein Bett reserviert" }),
     fahrten: () => (e.fahrten ? { ...gut, text: `Vorgeschlagen: ${vor.find((s) => s.id === "fahrten").text}` } : { stand: "offen", text: "Kein gemeinsames Auto gefunden" }),
     team: () => (!t ? { stand: "offen", text: "Nicht gesendet" } : t.grund && !L(t.an).length ? { stand: "offen", text: `Noch nicht gesendet: ${t.grund.replace(/\.?$/u, ".")} Du kannst es im Wochenplan mit „Plan senden“ nachholen.` }

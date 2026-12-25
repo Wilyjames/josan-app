@@ -32,3 +32,6 @@
 .zp.zp.zp .zp-nachja li > p { grid-column: 2 / -1; margin: 0; color: var(--tx-muted); font-size: 12.5px; line-height: 18px; overflow-wrap: anywhere; }
 .zp.zp.zp .zp-neu { margin: 0; font-size: 14px; line-height: 21px; font-weight: 600; }
 @media (max-width: 640px) { .zp.zp.zp .zp-nachja li { grid-template-columns: 8px minmax(0, 1fr) auto; } }
+.zp.zp.zp .zp-da { margin: 0; font-size: 14px; line-height: 21px; }
+.zp.zp.zp .zp-da button { appearance: none; border: 0; background: none; padding: 8px 4px; margin: -8px 0; min-height: 36px; font: inherit; font-size: 12.5px; color: var(--akzent-tx); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+@media (max-width: 640px) { .zp.zp.zp .zp-da button { min-height: 44px; display: block; padding: 8px 0; margin: 0; text-align: left; } }
