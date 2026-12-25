@@ -12,6 +12,18 @@ const ORT_DING = /\b(?:absperrung|absperrgitter|gitter|zaun|bauzaun|schild|leite
 const GERAET = /^(?:das\s+|die\s+|der\s+|unser\S*\s+)?(funkgerät|warnlampe|lampe|handlampe|rottenwarngerät|akku|batterie|leiter|bohrmaschine|schleifmaschine|horn)\s+(?:is\s+|ist\s+|geht\s+)?(?:kaputt|defekt|nicht|tot|leer)$/iu;
 const WAGEN = /\b(?:kleinwagen|kastenwagen|kombi|transporter|sprinter|bus)\s+(?:nr\.?\s*)?\d{1,3}(?![\p{L}\d:])/iu, WAGEN_WEH = /\b(?:reifen|platten?|platt|beule|kratzer|bremse\S*|licht|spiegel|scheibe|motor|batterie|qualmt|raucht|klappert|geräusch\S*)\b/iu;
 
+/**
+ *  « ich bin ab morgen krank » : tout profil du bureau. Mesuré à 360 px : le « Ja » de « Krankmeldung senden » disait « durchgeführt », et aucune page ne s'ouvrait (le formulaire vit dans l'app du Mitarbeiter) :
+ *  personne n'aurait su que la personne est malade. La carte écrit donc vraiment, à la Verwaltung (elle-même : à la Geschäftsführung).
+ */
+const WANN = `(?:${TAG}|(?:ab|seit|bis|vom)\\s+(?:zum\\s+)?[\\p{L}\\d][\\p{L}\\d. ]{1,28}?)`;
+const KRANK = [new RegExp(`^(?:ich\\s+(?:bin|melde?\\s+mich)|bin|ich|melde?\\s+mich)\\s+(?:leider\\s+)?(?:für\\s+(?=heute|morgen))?(?:(${WANN})\\s+)?krank(?:\\s+(${WANN}))?$`, "iu"), new RegExp(`^krank(?:meldung)?(?:\\s+(${WANN}))?$`, "iu")];
+export function krankSatz(q, drole) {
+  const s = kahl(q).replace(/^bitte\s+/iu, ""), m = KRANK[0].exec(s) || KRANK[1].exec(s); if (!m || /\?/u.test(s)) return null;
+  const wann = [m[1], m[2]].map((x) => (x || "").trim()).filter(Boolean).join(" ");
+  return `Frag die ${drole === "verwaltung" ? "Geschäftsführung" : "Verwaltung"}: Ich bin ${wann ? `${wann} ` : ""}krank. Könnt ihr es eintragen?`;
+}
+
 /** « Schreib der Einsatzleitung: … » : im Büro ist das eine Aufgabe an diese Abteilung. */
 export const BRIEF = /^(?:bitte\s+)?(?:schreib|sag|melde?|schick)\S*\s+(?:bitte\s+)?(?:der|dem|an\s+die|an\s+den|ans)\s+(einsatzleitung|disposition|dispo|büro|verwaltung|fuhrpark|materialwirtschaft|lager|qualitätsmanagement|qm)\b(?:\s+bescheid)?[\s,:]+(?:dass\s+)?(.+)$/iu;
 const STELLE = [[/verwaltung/iu, "der Verwaltung"], [/fuhrpark/iu, "dem Fuhrpark"], [/material|lager/iu, "der Materialwirtschaft"], [/qualität|qm/iu, "dem Qualitätsmanagement"], [/./u, "der Einsatzleitung"]];
@@ -20,7 +32,6 @@ export function teamleiterSatz(q, jetzt = new Date()) {
   const s = kahl(q); let m; if (!s || s.length > 300) return null;
   if ((m = BRIEF.exec(s)) && m[2].trim().length > 3 && !/^(?:er|sie)\s+soll/iu.test(m[2])) return AN(STELLE.find(([re]) => re.test(m[1]))[1], m[2].trim(), jetzt);
   if (s.length > 200 || /:\s/u.test(s) || FRAGE.test(s)) return null;
-  if ((m = new RegExp(`^(?:ich\\s+bin\\s+|bin\\s+|ich\\s+)(${TAG}\\s+)?krank(?:\\s+(${TAG}|bis\\s+.{3,20}|vom\\s+.{5,30}))?$`, "iu").exec(s))) return `Melde mich krank ${[m[1], m[2]].map((x) => (x || "").trim()).filter(Boolean).join(" ")}`.trim();
   if (/\bfeierabend\b/iu.test(s) && /\b(?:team|wir|bin|sind|fertig|alle)\b/iu.test(s)) return { kopf: "Feierabend meldet jeder selbst in seiner App, auf der Seite „Heute“.", mehr: ["Wer es vergessen hat, trägt seine Zeit dort unter „Stunden“ nach."] };
   if ((m = GERAET.exec(s))) { const neu = `Das ${gross(m[1])} ist kaputt`.replace(/^Das (?=Warnlampe|Lampe|Handlampe|Batterie|Leiter|Bohrmaschine|Schleifmaschine)/u, "Die ").replace(/^Das (?=Akku)/u, "Der "); return neu.toLowerCase() === s.toLowerCase() ? null : neu; }
   if (ORT_DING.test(s) && DAHIN.test(s) && (!/\bfehlt\b/iu.test(s) || /\b(?:absperrung|absperrgitter|zaun|bauzaun|signal|gerüst)\b/iu.test(s))) return AN("dem Qualitätsmanagement", s, jetzt);
