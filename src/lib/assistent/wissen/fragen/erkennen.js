@@ -279,7 +279,7 @@ export function erkennen(roh, { woerter = {}, jetzt = null, ma = false, vorher =
     const nurCase = f.person || f.baustelle || f.kunde || f.fahrzeug || f.auftrag || zeit.genannt || f.offen;
     // Trois mots avec un sujet à eux (« Wer fährt morgen? ») sont une nouvelle question, pas la suite de la précédente.
     const eigen = !!idee && [...ideen(alleWorte)].some((i) => !LEER.has(i));
-    if (!marke && vorher && vorher.id && nurCase && (SUITE.test(flach(text).trim()) || (alleWorte.length <= 3 && !eigen)) && (!idee || rest.length <= 4)) {
+    if (!marke && vorher && vorher.id && nurCase && (SUITE.test(flach(text).trim()) || (alleWorte.length <= 3 && !eigen)) && (!idee || rest.length <= 4) && !(f.fahrzeug && !f.person && vorher.person && !vorher.fahrzeug)) {   // S2 25.12 : « was ist mit dem Kombi 3 » nach « Urlaub von Enno » ist etwas Neues
       const alt = vorher; idee = { id: alt.id };
       for (const k of ["person", "baustelle", "kunde", "fahrzeug", "artikel", "haus", "auftrag"]) if (!f[k] && alt[k]) f[k] = alt[k];
       if (!zeit.genannt && alt.zeit) f.zeit = { ...alt.zeit, heute: zeit.heute };

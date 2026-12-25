@@ -72,6 +72,15 @@ function mitMangel(x, a) {
   if (!gesagt(x, / (?:mangel|mangeln|abweichung\w*|beanstandung\w*) /) || !a || !Array.isArray(x.welt.abweichungen)) return a; const z = x.f.zeit.genannt ? zeitraum(x.f) : null, l = x.welt.abweichungen.filter((n) => n && !n.deletedAt && (!x.f.baustelle || txt(n.baustelle || (n.ziel || {}).bezeichnung).toLowerCase().includes(x.f.baustelle.toLowerCase())) && (!z || inZeit(txt(n.erfasstAm), z)));
   return { ...a, kopf: `${l.length ? `${zahlWort(l.length, "Mangel ist", "Mängel sind")} erfasst` : "Kein Mangel ist erfasst"}${x.f.baustelle ? ` für ${x.f.baustelle}` : ""}. ${a.kopf}`, zeilen: [...l.map((n) => ({ text: `${txt(n.titel)}: ${txt(n.baustelle)}, ${datum(n.erfasstAm)}`, ziel: { view: "abweichungen" } })), ...liste(a.zeilen)] };
 }
+/** « wer hat am meisten in Musterstadt gearbeitet », « wer ist unser bester Mann » : die Stunden je Person bis gestern. Wer gut ist, sagt keine Zahl ; Wily bewertet niemanden. */
+function meisteStunden(x) {
+  const best = sagt(x, "#bester"); if (x.f.person || !(best || sagt(x, "#meiste"))) return null;
+  const z = x.f.zeit.genannt ? zeitraum(x.f) : null, bis = z && z.bis < x.heute ? z.bis : plusTage(x.heute, -1), m = new Map();
+  for (const e of schichtenIn(x, { von: z ? z.von : "2000-01-01", bis })) if (txt(e.name) && istOrt(x, e.baustelle) && (!e.wirk || e.wirk.zaehlt)) { const t = m.get(txt(e.name)) || { h: 0, n: 0 }; t.h += (Number(e.net) || 0) / 60; t.n += 1; m.set(txt(e.name), t); }
+  const r = [...m].map(([name, t]) => ({ name, ...t })).sort((a, b) => b.h - a.h || a.name.localeCompare(b.name)), wo = `${x.f.baustelle ? `${x.f.baustelle}, ` : ""}${z ? z.wort : "bis gestern"}`, vor = best ? "Wer der Beste ist, bewerte ich nicht. " : "";
+  if (!r.length) return satz(`${vor}${wo}: Niemand hat dort eine Schicht im Plan.`, [], { ziel: PLAN }); const oben = r.filter((e) => Math.abs(e.h - r[0].h) < 0.05).map((e) => e.name);
+  return satz(`${vor}${wo[0].toUpperCase()}${wo.slice(1)}: Am meisten gearbeitet ${oben.length > 1 ? "haben" : "hat"} ${oben.length > 1 ? `${oben.slice(0, -1).join(", ")} und ${oben.at(-1)}` : oben[0]}, ${oben.length > 1 ? "je " : ""}${std(r[0].h)} in ${zahlWort(r[0].n, "Schicht", "Schichten")}.`, r.map((e) => ({ text: `${e.name}: ${std(e.h)}`, ziel: PLAN })), { ziel: PLAN, max: 20, grenze: "Aus dem Wochenplan, ohne Pausen." });
+}
 const ZUSATZ = {
   "wi-f1": (x, lies) => jeBaustelle(x, lies) || lies(x),
   "wi-f2": (x, lies) => jeBaustelle(x, lies) || lies(x),
@@ -81,7 +90,7 @@ const ZUSATZ = {
   "pro-f10": (x, lies) => kundeVomOrt(x) || lies(x),
   "plan-f23": (x, lies) => (sagt(x, "#brauchtort") && funktionenAm(x)) || lies(x),
   "nb-f1": (x, lies) => letzteSchicht(x) || lies(x),
-  "plan-f40": (x, lies) => stundenGesamt(x) || lies(x),
+  "plan-f40": (x, lies) => meisteStunden(x) || stundenGesamt(x) || lies(x),
   "pro-f3": (x, lies) => stundenGesamt(x) || lies(x),
   "qm-f10": (x, lies) => mitMangel(x, lies(x)),
 };

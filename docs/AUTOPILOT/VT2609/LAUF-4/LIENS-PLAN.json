@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-12-25T19:26:13.630Z",
+ "erzeugtAm": "2026-12-25T20:07:55.102Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -10,7 +10,7 @@
    "dossier": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
    "fichiers": 86,
    "jours": 28,
-   "gestes": 8271
+   "gestes": 8270
   },
   "horsReleve": {
    "motif": "portes de paie citées par des gestes : non relevées (garde de paie, COORD 07:06Z), ni ouvertes ni inconnues",
@@ -31,8 +31,8 @@
   "liens": 10572,
   "joursEcrits": 28,
   "joursAttendus": 21,
-  "gestes": 8271,
-  "gestesPorteurs": 6234,
+  "gestes": 8270,
+  "gestesPorteurs": 6233,
   "liensOuverts": 10572,
   "liensFermes": 1054,
   "liensSansGeste": 0,
@@ -40,7 +40,7 @@
   "portesEcriture": 645,
   "chaines": 17,
   "portesCiteesInconnues": 55,
-  "lectures": 14391,
+  "lectures": 14390,
   "ancresIntrouvables": 214
  },
  "parJour": {
@@ -120780,34 +120780,6 @@
       "lien:fuhrparkAbzugRepository.bestaetigen>tabelle:role_permissions",
       "lien:fuhrparkAbzugRepository.bestaetigen>tabelle:tagesbericht_netz_vorschlaege",
       "lien:fuhrparkAbzugRepository.bestaetigen>tabelle:zwilling_fakten"
-     ]
-    },
-    {
-     "id": "2026-12-03|lohn|monat-zu|fuhrparkAbzugRepository.zuruecknehmen#kontrolle",
-     "tor": "fuhrparkAbzugRepository.zuruecknehmen",
-     "akteur": "lohn",
-     "deckt": [
-      "lien:fuhrparkAbzugRepository.zuruecknehmen>kv:state:eventlog",
-      "lien:fuhrparkAbzugRepository.zuruecknehmen>kv:state:eventlog_stand",
-      "lien:fuhrparkAbzugRepository.zuruecknehmen>kv:state:lohnabzug_fuhrpark",
-      "lien:fuhrparkAbzugRepository.zuruecknehmen>kv:state:notifv2",
-      "lien:fuhrparkAbzugRepository.zuruecknehmen>lokal:josan.glocke.rueckzug",
-      "lien:fuhrparkAbzugRepository.zuruecknehmen>lokal:josan.glocke.warteschlange",
-      "lien:fuhrparkAbzugRepository.zuruecknehmen>lokal:v2:boot_auto_neu_laden",
-      "lien:fuhrparkAbzugRepository.zuruecknehmen>lokal:v2:schalter_gemerkt",
-      "lien:fuhrparkAbzugRepository.zuruecknehmen>tabelle:app_config",
-      "lien:fuhrparkAbzugRepository.zuruecknehmen>tabelle:app_state",
-      "lien:fuhrparkAbzugRepository.zuruecknehmen>tabelle:app_state_eigen_spec",
-      "lien:fuhrparkAbzugRepository.zuruecknehmen>tabelle:app_state_ma_zellen",
-      "lien:fuhrparkAbzugRepository.zuruecknehmen>tabelle:app_state_ma_zellen_stand",
-      "lien:fuhrparkAbzugRepository.zuruecknehmen>tabelle:event_log",
-      "lien:fuhrparkAbzugRepository.zuruecknehmen>tabelle:kv_dateien_stand",
-      "lien:fuhrparkAbzugRepository.zuruecknehmen>tabelle:notifications",
-      "lien:fuhrparkAbzugRepository.zuruecknehmen>tabelle:papierkorb",
-      "lien:fuhrparkAbzugRepository.zuruecknehmen>tabelle:rechte_katalog",
-      "lien:fuhrparkAbzugRepository.zuruecknehmen>tabelle:role_permissions",
-      "lien:fuhrparkAbzugRepository.zuruecknehmen>tabelle:tagesbericht_netz_vorschlaege",
-      "lien:fuhrparkAbzugRepository.zuruecknehmen>tabelle:zwilling_fakten"
      ]
     },
     {
