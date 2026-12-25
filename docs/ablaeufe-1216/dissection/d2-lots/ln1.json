@@ -72,12 +72,17 @@
    ]
   },
   "src/modules/ln/anfrageRepository.js": {
-   "lignes": 184,
+   "lignes": 186,
    "tranches": [
     [
      1,
      184,
      "Repository sérialisé state:lnanfragen (porte torWache('ln', je: anfordern/erledigen → ln_anforderung), l.183) : anfordern crée ou relance (mahnungen+1) une réclamation de LN, garde 60 s et clientRequestId, sSet l.88, spure → logEreignis ln_angefordert/ln_anfrage_erinnert (l.41), cloche ln_angefordert à chaque destinataire ma:<id> (melde l.27, kritisch si relance, ziel antr/ln) ; erledigen ferme les demandes ouvertes de la box (sSet l.135, cloches retirées, Verlauf ln_anfrage_erledigt) ; fuerMitarbeiter lit les demandes du MA (id prioritaire sur le nom)."
+    ],
+    [
+     185,
+     186,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : state:ln n'est relu que si la personne a des demandes ouvertes ; aucune écriture de plus."
     ]
    ]
   },
@@ -447,12 +452,17 @@
    ]
   },
   "src/modules/ln/components/LnStrukturSicht.jsx": {
-   "lignes": 233,
+   "lignes": 234,
    "tranches": [
     [
      1,
      233,
      "Les quatre sous-onglets de ln:struktur_1203 (pruefen, fehlend, re, entscheidungen) : range les MÊMES cartes (karte/boxKarte de la vue) — file « Zu prüfen » par Baustelle → jour (zuPruefenFile), envois MA, retours signés, Eingang du Postfach replié et lu à l'ouverture, Klärungen tardives, « Womit anfangen » ; « Fehlend » : boxes sans LN avec jours en puces et bouton « Fehlende anmahnen » (onAnmahnen, grisé sans droit) ; « RE setzen » ; « Entscheidungen » ; ErledigtHuelle pour ce qui est réglé ; KontaktZu. Aucune écriture propre ; « jamais Nichts zu prüfen » tant que le Postfach n'est pas lu. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     234,
+     234,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : les boutons du Zwilling (ZwillingHier) sous les jours sans Leistungsnachweis ; affichage."
     ]
    ]
   },
@@ -562,7 +572,7 @@
    ]
   },
   "src/modules/ln/components/RechnungAbgleich.jsx": {
-   "lignes": 538,
+   "lignes": 544,
    "tranches": [
     [
      1,
@@ -578,6 +588,11 @@
      394,
      538,
      "Vorschläge 1:1 : « Bestätigen & RE setzen », autre facture, ablehnen ; Vorschläge d'autres semaines nommés avec lien (S66) ; abgelehnt (wiederherstellen) ; file manuelle (Storno, Sammel, Gutschrift, mehrdeutig) ; Zugeordnet dans ErledigtHuelle avec montant, encaissé/offen, doublon pro-rata, Erlös du Kasten, « RE setzen » si manquant, ZahlungseingangFeld, aufheben ; « Ohne Rechnung im Register » ; renderPick (candidats puis tout le registre). Aucune confirmation automatique des Vorschläge haute confiance. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     539,
+     544,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : les boutons du Zwilling à côté des factures en retard et des factures manquantes ; ce qui vient d'être réglé garde sa place avec « Rückgängig » même quand la liste se vide ; aucune écriture propre."
     ]
    ]
   },
@@ -762,12 +777,17 @@
    ]
   },
   "src/modules/ln/ketteLnSchirm1223.js": {
-   "lignes": 29,
+   "lignes": 30,
    "tranches": [
     [
      1,
      29,
      "Neu, lu 23.12 : fix:kette_ln_schirm_1223 (AUS) : wochenMitLnSchirm pose ou retire la croix LN de chaque jour d'après lnManagementListe, sur une COPIE des semaines ; une semaine illisible reste telle quelle. PUR, rien n'est écrit."
+    ],
+    [
+     30,
+     30,
+     "Changement depuis le registre, relu le 2026-12-25 (diff entier) : un Nachweis seulement rempli depuis le plan ou seulement signé porte lnSchirm à côté de la croix : la ville ne dit plus « angenommen » ; l'heure de la chaîne ne change pas ; pur."
     ]
    ]
   },
@@ -842,12 +862,17 @@
    ]
   },
   "src/modules/ln/rechnungFehltStand.js": {
-   "lignes": 14,
+   "lignes": 16,
    "tranches": [
     [
      1,
      14,
      "Neuf, lu en entier le 23.12 : garde en mémoire la liste « Rechnung fehlt » que la file a calculée, pour les écrans qui la redisent ; null = clé éteinte, vide = rien ou pas lu ; aucune écriture au magasin."
+    ],
+    [
+     15,
+     16,
+     "Changement depuis le registre, relu le 25.12 (diff entier) : rechnungFehltJetzt rend la liste en mémoire hors de React ; aucune écriture."
     ]
    ]
   },
@@ -928,6 +953,26 @@
      1,
      151,
      "Neuf, lu en entier le 24.12.2026 : le retour de chaque ordre du domaine ln ; une porte ne défait que ce qui a été écrit, sinon elle refuse ; motif obligatoire, Verlauf gardé ; mêmes files et mêmes droits que l'aller."
+    ]
+   ]
+  },
+  "src/modules/ln/zwillingLn1225.js": {
+   "lignes": 8,
+   "tranches": [
+    [
+     1,
+     8,
+     "Neuf, lu en entier le 25.12 : les jours sans LN comme choses du Zwilling (ln:<Montag>:<Kasten>-<Tag>) ; pur."
+    ]
+   ]
+  },
+  "src/modules/ln/components/LnBlattZeigen.jsx": {
+   "lignes": 18,
+   "tranches": [
+    [
+     1,
+     18,
+     "Neuf, lu en entier le 2026-12-25 : « Nachweis ansehen » dans la ville : l'aperçu du LN-Management (DateiVorschau), une feuille après l'autre ; rien d'ouvrable : la phrase le dit ; aucune écriture."
     ]
    ]
   }
@@ -1952,7 +1997,7 @@
      "cible": "state:rechnungzuordnung (bezahltAm) via rechnungRepository.bezahltSetzen"
     }
    ],
-   "ecran": "ZahlungseingangFeld dans RechnungAbgleich src/modules/ln/components/RechnungAbgleich.jsx:503 (onglet Rechnungen)",
+   "ecran": "ZahlungseingangFeld dans RechnungAbgleich src/modules/ln/components/RechnungAbgleich.jsx:507 (onglet Rechnungen)",
    "bouton": "« 💶 Zahlungseingang » (ou ↩ pour retirer)",
    "declencheur": "clic",
    "suivants": [],
@@ -1989,7 +2034,7 @@
     "regel": {
      "akteur": "autopilot",
      "liest": [
-      "src/modules/ln/components/RechnungAbgleich.jsx:503 (e.reg.offen)",
+      "src/modules/ln/components/RechnungAbgleich.jsx:507 (e.reg.offen)",
       "src/modules/ln/components/ErloesMehrfach.jsx:74 (statut du registre)"
      ],
      "schwelle": "Rechnung confirmée et registre offen ≤ 0,005 € avec date d'encaissement connue",

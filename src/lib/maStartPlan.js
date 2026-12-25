@@ -39,6 +39,8 @@
 export const MA_START_REITER = "plan";   // 03.11.2026 (Inhaber) : « quand le collaborateur ouvre l'application, il doit directement tomber sur son planning » — wieder der Plan (r363.2), Heute bleibt einen Tipp daneben
 export const MA_START_ADRESSE = "/ma/" + MA_START_REITER;
 const WACHE_MS = 60000;
+/** Die Tageskarten : der alte Plan (.mdays) und der von heute (maDesign2/plan/Plan.jsx, .mx-pl-days). MA-TELEFON 25.12 : seit dem neuen Plan fand die Wache nichts mehr. */
+const KARTEN = '.mdays .mcard[id],.mx-pl-days [id^="mcard-"]';
 
 /** Die Startadresse für diesen Ort, oder null (Deep-Link / schon dort). */
 export function startAdresseFuer(ort) {
@@ -89,13 +91,14 @@ export function planFokusScharf({ win = typeof window !== "undefined" ? window :
   };
   const pruefen = () => {
     if ((win.location && win.location.pathname) !== MA_START_ADRESSE) { if (maSteht(doc)) aus(); return; }
-    const karten = doc.querySelectorAll(".mdays .mcard[id]");
+    const karten = doc.querySelectorAll(KARTEN);
     if (!karten.length) return;
     const id = fokusKarte([...karten].map((k) => k.id), berlinWochentag(jetzt()));
     aus();
     const el = id && doc.getElementById(id);
     if (!el) return;
-    const tag = (el.closest && el.closest(".mday")) || el;
+    const tag = (el.closest && el.closest(".mday,.mx-pd")) || el;
+    const kopf = doc.querySelector(".maapp .mx-top"); if (kopf && tag.style) tag.style.scrollMarginTop = `${Math.round(kopf.getBoundingClientRect().height) + 12}px`;   // la tête reste en haut : le jour se pose dessous
     try { tag.scrollIntoView({ block: "start", behavior: "instant" }); } catch { /* altes WebView : ohne Rollen */ }
     el.classList.add("mcard-flash");
     setTimeout(() => el.classList.remove("mcard-flash"), 1800);

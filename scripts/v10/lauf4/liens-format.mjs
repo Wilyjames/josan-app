@@ -13,6 +13,8 @@
 //    tables.lecteurs   chaque liste de lecteurs distincte, en numéros de
 //                      tables.lecteur (une ligne)
 //    liens[].lecteurs  le numéro de sa liste dans tables.lecteurs
+//    liensSansEcran[].lecteurs   de même (25.12 : une seule fonction de lecture sans
+//                      écran a recopié sa liste sous 1 650 liens, 6 Mo de plus)
 //    fonctions.*.amont / .aval, portes.*.liens
 //                      les ids de liens, en numéros de rang dans `liens`
 //  Tout le reste est écrit comme avant. La taille croît désormais comme
@@ -58,6 +60,9 @@ function rangsEnIds(liste, liens) {
 /** Où le registre cite des ids de liens : sous chaque fonction (amont, aval) et sous chaque porte (liens). */
 const CHAMPS_IDS = [["fonctions", ["amont", "aval"]], ["portes", ["liens"]]];
 
+/** À côté de `liens`, les listes dont chaque entrée porte aussi ses `lecteurs`. */
+const LISTEN = ["liensSansEcran"];
+
 /** Forme 1 (celle de liensBerechnen) -> forme 2. Ne modifie pas `r`. */
 export function kodieren(r) {
   if (!r || !Array.isArray(r.liens)) throw new Error("liens-format : registre sans tableau `liens`");
@@ -69,8 +74,8 @@ export function kodieren(r) {
 
   const lecteurNr = new Map(), lecteur = [];
   const listeNr = new Map(), lecteurs = [];
-  const liens = r.liens.map((l) => {
-    if (!Array.isArray(l.lecteurs)) return l;
+  const inTafel = (l) => {
+    if (!l || !Array.isArray(l.lecteurs)) return l;
     const nrs = l.lecteurs.map((x) => {
       const s = J(x);
       if (!lecteurNr.has(s)) { lecteurNr.set(s, lecteur.length); lecteur.push(x); }
@@ -79,11 +84,13 @@ export function kodieren(r) {
     const s = nrs.join(",");
     if (!listeNr.has(s)) { listeNr.set(s, lecteurs.length); lecteurs.push(nrs); }
     return { ...l, lecteurs: listeNr.get(s) };
-  });
+  };
+  const liens = r.liens.map(inTafel);
 
   const out = { format: FORMAT };
   for (const [k, v] of Object.entries(r)) out[k] = v;
   out.liens = liens;
+  for (const k of LISTEN) if (Array.isArray(r[k])) out[k] = r[k].map(inTafel);
   if (idsUniques) {
     for (const [nom, champs] of CHAMPS_IDS) {
       if (!r[nom] || typeof r[nom] !== "object") continue;
@@ -110,8 +117,8 @@ export function dekodieren(d) {
   const texte = t.lecteur.map((x) => J(x));
   const r = {};
   for (const [k, v] of Object.entries(d)) if (!CLEFS_FORMAT.includes(k)) r[k] = v;
-  r.liens = d.liens.map((l) => {
-    if (!Number.isInteger(l.lecteurs)) return l;
+  const ausTafel = (l) => {
+    if (!l || !Number.isInteger(l.lecteurs)) return l;
     const nrs = t.lecteurs[l.lecteurs];
     if (!nrs) throw new Error(`liens-format : lien ${l.id} : liste de lecteurs ${l.lecteurs} absente des tables`);
     return {
@@ -121,7 +128,9 @@ export function dekodieren(d) {
         return JSON.parse(texte[n]);
       }),
     };
-  });
+  };
+  r.liens = d.liens.map(ausTafel);
+  for (const k of LISTEN) if (Array.isArray(r[k])) r[k] = r[k].map(ausTafel);
   // Les rangs redeviennent des ids, sur des copies : l'objet reçu n'est pas modifié.
   for (const [nom, champs] of CHAMPS_IDS) {
     if (!r[nom] || typeof r[nom] !== "object") continue;
@@ -170,7 +179,7 @@ export function alsTextKompakt(r) {
   const d = kodieren(r);
   const teile = [];
   for (const [k, v] of Object.entries(d)) {
-    if (k === "liens") teile.push(`  "liens": [\n${lignes(v, "    ")}\n  ]`);
+    if (k === "liens" || LISTEN.includes(k)) teile.push(`  ${J(k)}: [\n${lignes(v, "    ")}\n  ]`);
     else if (k === "tables") teile.push(`  "tables": {\n   "lecteur": [\n${lignes(v.lecteur, "    ")}\n   ],\n   "lecteurs": [\n${lignes(v.lecteurs, "    ")}\n   ]\n  }`);
     else if (["portes", "fonctions"].includes(k)) teile.push(`  ${J(k)}: {\n${Object.entries(v).map(([a, b]) => "    " + J(a) + ": " + J(b)).join(",\n")}\n  }`);
     else teile.push(`  ${J(k)}: ${J(v, null, 1).split("\n").join("\n  ")}`);

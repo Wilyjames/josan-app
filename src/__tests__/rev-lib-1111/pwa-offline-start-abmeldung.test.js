@@ -31,7 +31,7 @@ const SESSION = { access_token: "jeton-valide", expires_at: Math.floor(JETZT / 1
 function welt({ online }) {
   const body = { kinder: [], appendChild(c) { this.kinder.push(c); c.parentNode = this; return c; }, removeChild(c) { this.kinder = this.kinder.filter((x) => x !== c); } };
   const el = () => ({ attrs: {}, setAttribute(k, v) { this.attrs[k] = v; }, appendChild() {}, addEventListener() {}, textContent: "" });
-  vi.stubGlobal("document", { body, createElement: el, querySelector: (s) => (s === ".boot .boot-c" ? {} : s === "#boot0" ? null : null) });
+  vi.stubGlobal("document", { body, createElement: el, querySelector: (s) => (s === ".boot[data-boot='app']" ? {} : s === "#boot0" ? null : null) });
   vi.stubGlobal("navigator", { onLine: online });
 }
 function useStarten() {   // un « use… » : le crochet réel y est appelé (crochets React simulés)

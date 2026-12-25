@@ -27,6 +27,8 @@ export const ABTEILUNG = Object.freeze([
   ["kraftstoff", /\bkraftstoff(?:abteilung)?\b|\btankstelle\b/iu], ["material", /\bmaterial(?:wirtschaft|abteilung)?\b|\blager\b/iu], ["lnb", /\bln-?management\b|\bln-?abteilung\b/iu], ["projektmanager", /\bprojektmanage(?:r|ment)\b/iu],
   ["unterkunft", /\bunterkunft(?:sabteilung)?\b/iu], ["fahrgemeinschaft", /\bfahrgemeinschaft(?:en)?\b/iu], ["qm", /\bqualitäts?management\b|\bqualitaetsmanagement\b|\bqm\b/iu], ["statistiker", /\bstatistik(?:er)?\b/iu],
   ["teamleiter", /\bteamleit(?:er|ung)\b/iu], ["chefin", /\bgeschäftsführung\b|\bgeschaeftsfuehrung\b|\bchef(?:in)?\b/iu], ["master", /\badministrator(?:in)?\b/iu]]);
+/** « Aufgabe an den Fuhrpark: … », « Gib der Verwaltung eine Aufgabe: … » : der Auftrag ist fertig. Was nach dem Doppelpunkt steht, ist der Titel, kein neuer Satz (FONCTIONS-1 25.12. : « Führerschein von … anfordern » wurde sonst zu einer Nachricht an die Person). */
+export const FERTIGE_AUFGABE = /^(?:bitte\s+)?(?:(?:weis|gib|erteil|stell|leg)\S*\s(?!mir\b|uns\b)[^:]*\baufgabe\b[^:]*|(?:neue\s+)?aufgabe\s+(?:an|für)\s(?!mich\b|uns\b)[^:]*):\s/iu;
 /** Le service nommé, un seul ; deux services dans la tête de phrase : aucun. */
 export function abteilungIm(kopf) {
   const l = ABTEILUNG.filter(([, re]) => re.test(kopf)).map(([p]) => p);

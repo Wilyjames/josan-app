@@ -48,6 +48,9 @@ export const PARCOURS_KOMPLEMENTE = Object.freeze({
     Object.freeze(["const kannDiktieren = dikatVerfuegbarWahl() === true;", "const kannDiktieren = dikatVerfuegbar() === true;"]),
     Object.freeze([" import { beispielSatz } from \"../platzhalter.js\";", ""]),
     Object.freeze(["tt(beispielSatz(liste[0], props.welt))", "tt(FRAGEN[liste[0]].beispiel)"]),
+    // Zug 47 (fa36e90dc31) : der Fußsatz kurz, der ganze Satz bleibt im title
+    Object.freeze(['<p className="ja-fuss" title={tt("Erkennung in der App; unverstandene Sätze formuliert eine KI um. Die Antwort entsteht aus den Daten der App.")}>', '<p className="ja-fuss">']),
+    Object.freeze(["{tt(\"Antworten aus den Daten der App. Unklare Sätze formuliert eine KI um.\")}", "{tt(\"Erkennung in der App; unverstandene Sätze formuliert eine KI um. Die Antwort entsteht aus den Daten der App.\")}"]),
   ]),
   // ressourcen:info_1223 (23.12, AUS) : qui, combien et depuis quand sont dans la ligne du Zwilling ; éteinte, les mots d'hier au caractère
   "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx": Object.freeze([
@@ -780,8 +783,13 @@ export const Z5_NEUER_MA = Object.freeze({
     Object.freeze(["{b.baustelle}{b.tag ? ` · ${b.tag}` : \"\"}</b>", "{b.baustelle}</b>"]),
   ]),
   "src/legacy/App.jsx": Object.freeze([
+    Object.freeze(['import { umbenennenAnmelden } from "../modules/stammdaten/umbenennenTuer.js"; ', ""]),
+    Object.freeze(["umbenennenAnmelden(mitarbeiterUmbenennen);", ""]),
+    // A1 (25.12) : Urlaub et Krank se refusent sans motif (modules/antraege/ohneGrund.js)
+    Object.freeze(["tt(ohneGrundOk(a.typ)?\"Grund\":\"Grund der Ablehnung (geht an den Antragsteller)\")", "tt(\"Grund der Ablehnung (geht an den Antragsteller)\")"]),
+    Object.freeze(["pflicht:!ohneGrundOk(a.typ),", "pflicht:true,"]),
     // A1 (25.12, « Anderes Datum vorschlagen » : modules/abwesenheit/datumVorschlag.js) : le bureau lit la réponse et les jours acceptés, la personne répond sous sa demande
-    Object.freeze([" import { listeMitVorschlag, vorschlagBueroWort } from \"../modules/abwesenheit/datumVorschlag.js\";", ""]),
+    Object.freeze([" import { listeMitVorschlag, vorschlagBueroWort } from \"../modules/abwesenheit/datumVorschlag.js\"; import { ohneGrundOk } from \"../modules/antraege/ohneGrund.js\";", ""]),
     Object.freeze(["function Antraege({antraege:antraegeRoh,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst,anwesen,oeffneZiel=null}){const antraege=useMemo(()=>listeMitVorschlag(antraegeRoh),[antraegeRoh]);/* A1 25.12 : nach dem Ja der Person zu anderen Tagen zählt der neue Zeitraum */", "function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst,anwesen,oeffneZiel=null}){"]),
     Object.freeze(["{vorschlagBueroWort(a)&&<div className=\"hint\" data-anker=\"antr.datum-vorschlag\">{vorschlagBueroWort(a)}</div>}", ""]),
     Object.freeze(["zumChat={zumChat} name={name} maId={me&&me.id}/><AbwesenheitWaechter.Zurueckziehen", "zumChat={zumChat}/><AbwesenheitWaechter.Zurueckziehen"]),
@@ -1051,6 +1059,10 @@ export const STD_APP = Object.freeze([
 ]);
 // Vor ZAHL_OEFFNET : jene Paare zitieren dieselbe Zeile.
 const EIN_EURO_APP = Object.freeze([
+  // Z2 (25.12.2026) : eine im Plan anders geschriebene Person steht im Lohn unter ihrem Namen aus dem Personal (lib/namenAusPlan1225.js)
+  [' import { mitNamenAusStamm } from "../lib/namenAusPlan1225.js";', ""],
+  ["const all=useMemo(()=>mitNamenAusStamm(allEinsaetze(data),data.stammdaten).map(", "const all=useMemo(()=>allEinsaetze(data).map("],
+  ["const monatsQuelle=useMemo(()=>mitNamenAusStamm(allEinsaetze(data),data.stammdaten).map(", "const monatsQuelle=useMemo(()=>allEinsaetze(data).map("],
   // Z2 (25.12.2026) : Kosten & Erlöse zeigt je Schicht den vollen Lohn, wie die Statistik (vollerLohn1225.js)
   [' import { mitVollemLohn } from "../modules/statistik/vollerLohn1225.js";', ""],
   ["const G0=useMemo(()=>buildGeld(data,fin,{fuelwk,rechnreg:regZ", "const G=useMemo(()=>buildGeld(data,fin,{fuelwk,rechnreg:regZ"],
@@ -1059,7 +1071,34 @@ const EIN_EURO_APP = Object.freeze([
   ["SE.lohn-sum.lohn>0.5&&", "SE.lohn-sum.lohn>0.005&&"],
 ]);
 // 24.12 (trains 24 et 25) : Personen ohne falsche Alarme (0f5c20c243f), geschlossener Monat (c1fc1d9d8c5), les lots Josan et Z3. Paires [aujourd'hui, avant], depuis 7eedd166187.
+const TIROIR_RAHMEN = `      return <div className="jt-tor" data-anker="josan-tiroir.tor">
+        <JosanKnopf zahl={knopfGanz(drole,hier,zaehltNoch,lageNeu&&!!(lageL&&lageL.laedt&&lageL.laedt.length))} beruf={assistentBeruf(drole)} onOeffnen={()=>setJosanTiroir(true)}/>
+        <JosanTiroir offen={josanTiroir} onZu={()=>setJosanTiroir(false)} beruf={assistentBeruf(drole)}
+          kontext={tiroirKontext({schirm:label?tt(label):"",woche:week&&["plan","lage","ln","unbest","material"].includes(view)?weekLabel(week):""})}
+          beifahrer={hier.beifahrer}
+          onGehZu={(a,s)=>{setJosanTiroir(false);bandOeffnen(a,s);}}
+          onSpaeter={bandSpaeter}
+          onDossier={(x)=>{setJosanTiroir(false);setSmartDossier(x&&x.id?x.id:null);}}
+          onLage={()=>{setJosanTiroir(false);go("lage");}}
+          onGanz={()=>{setJosanTiroir(false);go("assistent");}}>
+`;
 const ZUG25_APP = Object.freeze([
+  // Zug 47 (25.12) : derselbe Wily in seiner Schublade und hinter der Stadt (fc620e482df, zwilling:wily_antwortet_1225, AUS) : <AssistentFrage> steht als `wily()` vor dem Rahmen, der Rahmen selbst ist Wort für Wort geblieben
+  [" import { wilyStadtAn } from \"../modules/planspielFassung/josanStadt/wilyBruecke.js\";", ""],
+  ["WilyStadt=faul(()=>import(\"../modules/planspielFassung/josanStadt/WilyStadt.jsx\")),", ""],
+  ["      const wily=(mehr=null)=>(<AssistentFrage {...mehr} ki=", TIROIR_RAHMEN + "          <AssistentFrage ki="],
+  [`}/>);   /* S2 25.12 : le même Wily dans son tiroir et derrière la ville (josanStadt/WilyStadt.jsx) */
+${TIROIR_RAHMEN}          {wily()}</JosanTiroir>{view==="mein_zwilling"&&wilyStadtAn()&&<WilyStadt wily={wily}/>}`, "}/>\n        </JosanTiroir>"],
+  // Zug 47 (25.12) : vor jeder Geste im Material die Folge (2bc0e14b788, be52fc9fc42, zwilling:folgen_vor_geste_1224) ; Wily ändert einen Namen durch dieselbe Tür (74ba7fd6915)
+  ["import { folgeFuer, folgeTun } from \"../modules/zwillingFolgen/folge.js\"; ", ""],
+  ["import { umbenennenAnmelden } from \"../modules/stammdaten/umbenennenTuer.js\"; ", ""],
+  ["umbenennenAnmelden(mitarbeiterUmbenennen);", ""],
+  ["const invSpeichern=async(fo=null)=>{", "const invSpeichern=async()=>{"],
+  ["toast(\"✓ \"+tt(\"Artikel gespeichert\"));folgeTun(fo);", "toast(\"✓ \"+tt(\"Artikel gespeichert\"));"],
+  ["const fo=folgeFuer(\"mat_artikel_weg\",{artikelId:r.id},\"Löschen\"),rep=await frage({folgen:fo,", "const rep=await frage({"],
+  ["toast(tt(\"Artikel entfernt\"));folgeTun(fo);", "toast(tt(\"Artikel entfernt\"));"],
+  ["{invForm.id&&invForm._basis&&String(invForm.bestand)!==String(invForm._basis.bestand??\"\")&&String(invForm.bestand).trim()?<FolgenTor geste=\"haus\" folge={folgeFuer(\"mat_bestand\",{artikelId:invForm.id,bestand:invForm.bestand},\"Speichern\")} onTun={(fo) => {invSpeichern(fo);return true;}}/>:null}", ""],
+  ["onClick={()=>invSpeichern()}", "onClick={invSpeichern}"],
   // ZWILLING-SMART-1 (25.12.2026) : nach der Anmeldung bleibt kein Dossier eines anderen Profils im Tab (dossierPutzen1225.js)
   ['import { dossierPutzen } from "../lib/zwilling/dossierPutzen1225.js"; ', ""],
   ["void dossierPutzen(verlaufAkteur());", ""],
@@ -1188,7 +1227,14 @@ export const WILY_1224 = Object.freeze({ "src/legacy/App.jsx": Object.freeze([
   Object.freeze(['aria-label={tt("Frage an Wily")}', 'aria-label={tt("Frage an Josan")}']),
 ]) });
 
+/** 25.12.2026 (Ordre du Chef) : pendant le démarrage, seulement le logo et « wird geladen » — trois passages d'App.jsx, rendus à leur état d'avant. */
+export const START_BILD_APP = Object.freeze([
+  Object.freeze(["planung.js\"; import LadeWache from \"../components/LadeWache.jsx\"; import StartBild from \"../components/StartBild.jsx\"", "planung.js\"; import PlanSpeicherWartet from \"../components/PlanSpeicherWartet.jsx\"; import LadeWache from \"../components/LadeWache.jsx\"; import StartLetzterPlan from \"../components/StartLetzterPlan.jsx\"; const BootWache=()=><LadeWache kompakt>{null}</LadeWache>"]),
+  Object.freeze(["  const bootBild=()=><><AppStil css={css}/><LadeWache><StartBild app/></LadeWache></>;/* 25.12.2026 (Ordre du Chef) : pendant le démarrage, seulement le logo et « wird geladen », la même image que dans AuthGate.\n     Partis d'ici : « Plan-Speicher wird geladen … », la liste des dernières Schichten, le texte et les boutons d'attente.\n     Réseau vraiment coupé : un seul bouton, « Erneut versuchen » (components/LadeWache.jsx). */\n\n\n\nif(!loaded)return bootBild();", "  const bootBild=()=><div className=\"boot\"><AppStil css={css}/>\n    <div className=\"boot-c\">\n      <LinienLogo farbe=\"gold\" breite={200} className=\"boot-logo\"/>\n      <div className=\"boot-mark\"><b>JOSAN</b><i>COCKPIT</i></div>\n      <div className=\"boot-bar\"><span/></div>\n      <div className=\"boot-sub\">{tt(\"wird geladen\")}</div><PlanSpeicherWartet/><BootWache/><StartLetzterPlan konto={account}/>\n    </div></div>;if(!loaded)return bootBild();"]),
+  Object.freeze(["  if(account&&!session&&screen!==\"profilwahl\")return bootBild();   // S5 24.12, für alle seit 25.12. : das Startbild bleibt stehen, bis die App gezeichnet ist\n\n\n\n\n\n\n\n\n", "  if(account&&!session&&screen!==\"profilwahl\")if(account.role===\"disposition\"&&!demoGlobal&&lageNeuAn())return bootBild();else/* S5 24.12 : im Büro bleibt das Startbild stehen, bis die App gezeichnet ist */\n    return(<div className=\"app-bg\"><AppStil css={css}/>{demoBanner}\n      {/* 05.09.2026, coquille premium — L'ATTENTE N'AVAIT AUCUNE FORME : un mot\n          gris pose en style EN LIGNE au milieu de l'ivoire, en #8894A2, soit\n          2,9:1 sur C.paper — le seul texte de cet ecran, et il etait sous le\n          plancher. Le MOT ne change pas ; il prend la surface de la maison\n          (.laedt) et le filet de l'ecran de demarrage, pour que la coquille se\n          reconnaisse d'un ecran a l'autre. */}\n      <div className=\"laedt\">{tt(\"Lädt …\")}\n        <span className=\"laedt-balken\" aria-hidden=\"true\"><span/></span></div></div>);"]),
+]);
 export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste = PARCOURS_KOMPLEMENTE[pfad] || [] } = {}) {   // ohnePlanen : une révision d'AVANT S6-PLANEN (23.12) ; `liste` : les paires que porte une révision plus ancienne (ma-optionen)
+  if (pfad === "src/legacy/App.jsx") for (const [neu, alt] of START_BILD_APP) if (quelle.split(neu).length === 2) quelle = quelle.replace(neu, () => alt);   // CSS-BUERO 25.12 : le plus récent d'abord
   if (/src\/legacy\/App\.jsx$/.test(pfad)) quelle = ohneDatumApp(quelle); else if (/etape5\/ZwillingModulBand\.jsx$/.test(pfad)) quelle = ohneDatumBand(quelle);
   if (pfad === "src/legacy/App.jsx") for (const [neu, alt] of EIN_EURO_APP) if (quelle.split(neu).length === 2) quelle = quelle.replace(neu, () => alt);   // Z2 25.12 : das jüngste zuerst
   if (pfad === "src/legacy/App.jsx") quelle = ohneZahlOeffnet(quelle);   // Z2 24.12 : das jüngste zuerst

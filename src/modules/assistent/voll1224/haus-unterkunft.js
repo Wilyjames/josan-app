@@ -99,10 +99,10 @@ export function ukTueren() {
       if (weg.length) return { ...nein("nicht_gebucht", `${neu.length ? `Eingetragen: ${neu.map((x) => x.name).join(", ")}. ` : ""}Nicht eingetragen: ${weg.join(", ")}. ${grund || ""}`.trim()), neu, teil: neu.length > 0 }; return { ok: true, neu };
     },
     unterkunftBelegenZurueck: async ({ ergebnis, von: wer } = {}) => {
-      const l = (ergebnis && ergebnis.neu) || []; if (!l.length) return nein("nichts", "Hier ist nichts zurückzunehmen: das war schon vorher eingetragen."); const q = await haeuserLesen(); if (!q) return nein("nicht_gelesen", NICHT); const { aufenthaltRepository, aufenthaltKuenftig } = await import("../../unterkunft/aufenthaltEntfernen.js");
+      const l = (ergebnis && ergebnis.neu) || []; if (!l.length) return nein("nichts", "Hier ist nichts zurückzunehmen: das war schon vorher eingetragen."); const q = await haeuserLesen(); if (!q) return nein("nicht_gelesen", NICHT); const { aufenthaltRepository, aufenthaltKuenftig, ohneNacht } = await import("../../unterkunft/aufenthaltEntfernen.js");
       const jetzt = l.map((x) => ({ x, b: ((q.find((u) => u.id === x.unterkunftId) || {}).belegungen || []).find((b) => b && b.id === x.id) })); const da = jetzt.filter((j) => j.b); if (!da.length) return nein("weg", "Diese Einträge sind nicht mehr da.");
       const anders = da.filter(({ x, b }) => b.von !== x.von || (b.bis || "") !== x.bis || (b.bett || "") !== x.bett); if (anders.length) return nein("geaendert", `Inzwischen geändert: ${anders.map(({ x }) => x.name).join(", ")}. Es wird nichts entfernt.`);
-      if (da.some(({ b }) => !b.still && !aufenthaltKuenftig(b))) return nein("begonnen", "Der Aufenthalt hat schon begonnen. Trag bitte einen Auszug ein."); for (const { x } of da) await aufenthaltRepository.aufenthaltEntfernen(x.unterkunftId, x.id, RUECKNAHME, wer); return { ok: true };
+      if (da.some(({ b }) => !b.still && !aufenthaltKuenftig(b) && !ohneNacht(b))) return nein("begonnen", "Der Aufenthalt hat schon begonnen. Trag bitte einen Auszug ein."); for (const { x } of da) await aufenthaltRepository.aufenthaltEntfernen(x.unterkunftId, x.id, RUECKNAHME, wer, { rueckweg: true }); return { ok: true };
     },
     [UK_TUER.AUSZUG]: async ({ unterkunftId, belegungId, tag, vorher = {}, von: wer } = {}) => {
       const q = await haeuserLesen(); if (!q) return nein("nicht_gelesen", NICHT); const b = ((q.find((u) => u.id === unterkunftId) || {}).belegungen || []).find((x) => x && x.id === belegungId); if (!b) return nein("weg", "Diesen Aufenthalt gibt es nicht mehr.");

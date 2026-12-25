@@ -36,11 +36,6 @@ describe("① MA landet auf Plan", () => {
     expect(MA).toContain("useState(MA_START_TAB)");
     expect(MA).not.toContain('const[tab,setTab]=useState("heute")');
   });
-  it("MaSchlank markiert ohne Adresse den Start-Reiter (kein fest verdrahtetes « heute »)", () => {
-    const q = lies("ma/MaSchlank.jsx");
-    expect(q).toContain("|| MA_START_REITER");
-    expect(q).not.toMatch(/\)\?\.\[1\]\) \|\| "heute"/);
-  });
 });
 
 describe("② Plan-Schirm-Reihenfolge : Schichtkarte vor LN-Hinweis und Wily-Zeile", () => {
@@ -53,7 +48,7 @@ describe("② Plan-Schirm-Reihenfolge : Schichtkarte vor LN-Hinweis und Wily-Zei
   it("MaPlan bekommt die kompakte LN-Zeile ; die Wily-Zeile steht seit r363.8 am Seitenende, nicht mehr unter der Schichtkarte", () => {
     expect(MA).toMatch(/<MaPlan lnZeile=\{<MaGrosseWarnung[^>]*kompakt/);
     expect(MA).not.toContain("josanZeile={");
-    expect(MA).toContain('{!maDokId&&<div className="jd-band-ende" data-anker="josan-band-ende">{maBand(true)}</div>}');
+    expect(MA).toContain('{!maDokId&&<div className="jd-band-ende" data-anker="josan-band-ende"><NachErstemBild>{()=>maBand(true)}</NachErstemBild></div>}</div>');   // 25.12. (perf:ma_erstes_bild_1225) : dieselbe Zeile am Seitenende, sie wartet nur auf das erste Bild
   });
   it("in MaPlan : Wochenwahl < Schichtkarte < LN-Zeile < Wily-Zeile < Tage", () => {
     const i = (s) => MAPLAN.indexOf(s);

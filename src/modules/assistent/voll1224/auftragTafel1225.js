@@ -2,7 +2,7 @@
 // Eine Zeile je Auftrag : seine Karte, was getan wird, womit, und welche Werte sie braucht. {wer} muss gesagt sein ; [, {wann}] kommt dazu, wenn es gesagt ist.
 // Der Füller liest die Werte aus jeder Wendung (werteImSatz1225.js) und sagt den Auftrag so, wie die Karte ihn liest. Was fehlt, fragt die Karte. Neu ist ein Auftrag mit EINER Zeile, nie mit einer Liste von Sätzen. PUR : hier wird nichts geschrieben.
 import { frageMitten } from "../../../lib/assistent/frageMitten1225.js";
-import { txt, klein } from "../handelnBueroHilfe.js"; import { werteImSatz, gross } from "./werteImSatz1225.js";
+import { txt, klein, orteIm } from "../handelnBueroHilfe.js"; import { werteImSatz, gross } from "./werteImSatz1225.js"; import { MA_TAFEL, TEAMLEITER_TAFEL, dazuMa } from "./auftragTafelMa1225.js"; import { mundart } from "./maMundart1225.js";
 
 const W = (l) => new RegExp(`(?:^|[^\\p{L}])(?:${l})(?!\\p{L})`, "iu");
 /** Was getan wird. */
@@ -104,6 +104,12 @@ export const TAFEL = Object.freeze([
   ["kontrollbogen", W("bereite?\\p{L}*|vorbereit\\p{L}*|erstell\\p{L}*|mach\\p{L}*"), W("kontrollbogen|(?:baustellen)?kontrolle"), { nie: W("jede\\p{L}*|wiederhol\\p{L}*|wer|wann|(?:ver)?schieb\\p{L}*|geht") }, "Bereite den Kontrollbogen für {ort}[ {am}] vor", "Erstell den Kontrollbogen für {ort}"],
   ["bw-loeschen", T.WEG, W("verst(?:o|ö)(?:ß|ss)\\p{L}*|vorfall|vorfälle"), { wenn: (w) => !w.wer }, "Lösche den Vorfall in {ort}[: {grund}]"],
   ["bw-punkt-weg", T.WEG, W("verst(?:o|ö)(?:ß|ss)\\p{L}*|abzug|minuspunkte?"), { nie: W("lohn|geld|euro") }, "Nimm den Abzug in der Bewertung von {wer} zurück[: {grund}]"],
+  // Kunde und Leistungsnachweis per E-Mail (lnMail1225.js)
+  ["lnmail_adresse", W("setz\\p{L}*|änder\\p{L}*|trag\\p{L}*|neue?|ist\\s+jetzt|stell\\p{L}*"), W("e-?mail\\p{L}*|mail\\p{L}*"), { nie: W("mitarbeiter\\p{L}*|schreib\\p{L}*|schick\\p{L}*|konto") }, "Setz die E-Mail-Adresse von {kunde} auf {mail}", "Setz die E-Mail-Adresse von Projekt {projekt} auf {mail}"],
+  ["lnmail_senden", W("schick\\p{L}*|send\\p{L}*|versend\\p{L}*|mail\\p{L}*|raus"), W("lns?|leistungsnachweis\\p{L}*"), { nie: W("sakra|unterschr\\p{L}*|zurück|nicht|rechnung\\p{L}*"), wenn: (w) => /\bkunden?\b/u.test(w.k) }, "Schick die Leistungsnachweise[ {ausKw}] von Projekt {projekt} per E-Mail an den Kunden", "Schick die Leistungsnachweise[ {ausKw}] per E-Mail an {kunde}"],
+  // Was die App selbst nicht ändert, geht als Aufgabe an die Stelle, die es kann
+  ["aufgabe", W("richt\\p{L}*|leg\\p{L}*|erstell\\p{L}*|mach\\p{L}*|anlegen|einrichten|brauch\\p{L}*"), W("neue\\s+(?:benutzer)?rolle|(?:benutzer)?rolle\\s+(?:\\p{L}+\\s+)?(?:anlegen|einrichten|erstellen)"), { wenn: (w) => !w.wer }, "Weise dem Administrator eine Aufgabe zu: {alles}, bis {bisHeute}"],
+  ["aufgabe", W("korrigier\\p{L}*|änder\\p{L}*|falsch\\p{L}*|berichtig\\p{L}*|statt|nicht|stimmt"), W("(?:tank|diesel|sprit)?(?:beleg|quittung)\\p{L}*"), { nie: W("lösch\\p{L}*|doppelt\\p{L}*|ablehn\\p{L}*|lehn\\p{L}*|fehlt|weiß|kommt|foto|lesbar|da|angekommen|zuordn\\p{L}*"), wenn: (w) => !!w.betrag && /\bbetrag|\beuro|€/u.test(w.k) }, "Weise der Lohnbuchhaltung eine Aufgabe zu: {alles}, bis {bisHeute}"],
   // Aufgaben und Erinnerungen
   ["erinnern", W("erinner\\p{L}*|erinnerung"), W("mir|mich|erinnerung"), { wenn: (w) => w.sache && w.am && EIGENER.test(w.k) }, "Erinnere mich {am}[ um {uhr} Uhr] an: {sache}"],
   ["aufgabe_stand", T.FERTIG, W("aufgabe|gemacht|erledigt"), { nie: W("nicht|noch|kein\\p{L}*"), wenn: (w) => w.aufgabe }, "Setz die Aufgabe {aufgabe} auf erledigt"],
@@ -130,8 +136,9 @@ function dazu(w) {
   const s = w.s, neuK = /\bkunden?n?a?\s*[,:]?\s+(?!(?:an|neu|der|die|das|will|hat|ist|für|von)(?!\p{L}))([^,.:;]{3,50}?)(?:\s+(?:an|anlegen|aufnehmen|eintragen|rein|auf))?(?=[,.:;]|$)/iu.exec(s), neuP = /\bneue[sn]?\s+(?:projekt|baustelle)\b.*?,\s*([^,.:;]{3,50}?)\s+heißt\s+(?:die|sie|es|das)(?=[\s,.:;]|$)/iu.exec(s) || /\bneue[sn]?\s+(?:projekt|baustelle)\b.*?\b(?:nenn\p{L}*\s+(?:es|das|sie)|heißt|namens|name)\s+([^,.:;]{3,50}?)(?=[,.:;]|$)/iu.exec(s) || /\bneue[sn]?\s+(?:projekt|baustelle)(?:\s+(?:anlegen|aufmachen))?\s*[,:]?\s+(?!(?:an|für|aus|kunde|anlegen)(?!\p{L}))([^,.:;]{3,50}?)(?:\s+(?:an|anlegen))?(?=[,.:;]|$)/iu.exec(s) || /\b(?:projekt|baustelle)\s+([^,.:;]{3,50}?)\s+(?:neu\s+)?anlegen/iu.exec(s);
   const pl = /\b(?:treffpunkt|abhol\p{L}+)\b.*?\b(?:ist\s+(?:jetzt|nun|neu|ab\s+\S+)|jetzt|auf|am|beim|zum|wird|nun)\s+(?:(?:der|die|das|den|dem|am|beim)\s+)?(\p{L}[\p{L}\d .-]{2,40}?)(?=\s+(?:und|statt|nicht|ab|am|um|für|ändern|setzen)(?!\p{L})|[,.;]|$)/iu.exec(s), auf = /\baufgabe\s+(?:mit\s+)?(?:(?:der|die|das|den|dem)\s+)?[„"]?([^,.:;“"]{3,60}?)[“"]?\s+(?:ist|auf|fertig|erledigt|abhaken|abschließen|ab|habe|hab|zu)(?!\p{L})/iu.exec(s) || /\b(?:gemacht|erledigt|fertig)\s+(?:das\s+)?(?:mit\s+)?(?:der|die|das|den|dem)\s+([^,.:;]{3,50})(?=[,.:;]|$)/iu.exec(s) || /\bdas\s+mit\s+(?:der|die|das|den|dem)\s+([^,.:;]{3,50}?)\s+(?:ist\s+|habe?\s+ich\s+)?(?:gemacht|erledigt|fertig)/iu.exec(s);
   const andere = w.tageListe.map((t) => t.iso.split("-").reverse().join("."));
-  return { ...w, vonTag: andere.length > 1 ? andere[0] : "", heuteOder: w.tag && w.tag !== w.heute ? `am ${w.tag}` : "heute", wannOhne: w.wann.replace(/^vom\s/u, "von ").replace(/^am\s/u, ""), doppelt: /\bdoppelt|\bzweimal/u.test(w.k) ? "doppelt" : "", neuKunde: neuK ? namenGross(/^(?:eins|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn)$/iu.test(neuK[1]) ? `Kunde ${neuK[1]}` : neuK[1]) : "", neuProjekt: neuP && !/^(?:die|der|das|den|es|sie|eine?|neu)$/iu.test(neuP[1]) ? namenGross(neuP[1].replace(/\s+kunde\s+.*$/iu, "")) : "", platz: pl ? namenGross(pl[1]) : "", aufgabe: auf && !/^(?:von|für)\s/iu.test(auf[1]) ? gross(txt(auf[1])) : "",
-    kwText: w.kw ? `für KW ${w.kw}` : "", sache: gross(restSache(w.personen.reduce((x, n) => (x.includes(n) ? x : x.replace(new RegExp(`(^|\\s)${n.split(" ")[0]}(?!\\p{L})`, "iu"), `$1${n}`)), s), /\b(?:erinner\p{L}*|bescheid)(?!\p{L})/giu)) };
+  const alles = gross(txt(w.roh).replace(/^bitte\s+/iu, "").replace(/[\s.!]+$/u, ""));
+  return { ...w, alles, bisHeute: w.tageListe.length && /\bbis\b/u.test(w.k) && w.tag.split(".").reverse().join("") >= w.heute.split(".").reverse().join("") ? w.tag : w.heute, vonTag: andere.length > 1 ? andere[0] : "", heuteOder: w.tag && w.tag !== w.heute ? `am ${w.tag}` : "heute", wannOhne: w.wann.replace(/^vom\s/u, "von ").replace(/^am\s/u, ""), doppelt: /\bdoppelt|\bzweimal/u.test(w.k) ? "doppelt" : "", neuKunde: neuK ? namenGross(/^(?:eins|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn)$/iu.test(neuK[1]) ? `Kunde ${neuK[1]}` : neuK[1]) : "", neuProjekt: neuP && !/^(?:die|der|das|den|es|sie|eine?|neu)$/iu.test(neuP[1]) ? namenGross(neuP[1].replace(/\s+kunde\s+.*$/iu, "")) : "", platz: pl ? namenGross(pl[1]) : "", aufgabe: auf && !/^(?:von|für)\s/iu.test(auf[1]) ? gross(txt(auf[1])) : "",
+    ausKw: w.kw ? `aus KW ${w.kw}` : w.tag && w.tag !== w.heute ? `vom ${w.tag}` : "", kwText: w.kw ? `für KW ${w.kw}` : "", sache: gross(restSache(w.personen.reduce((x, n) => (x.includes(n) ? x : x.replace(new RegExp(`(^|\\s)${n.split(" ")[0]}(?!\\p{L})`, "iu"), `$1${n}`)), s), /\b(?:erinner\p{L}*|bescheid)(?!\p{L})/giu)) };
 }
 /** « Gib {wer} den {wagen}[ {wann}] » mit den Werten ; `null` : ein Wert, der dasein muss, fehlt. */
 export function fuellen(muster, w) {
@@ -142,14 +149,19 @@ const FRAGT = /\?\s*$|^(?:und\s+)?(?:wer|wen|wem|wessen|was|wie|wo|wohin|woher|w
 /** Ein « nein, … », das noch niemand aufgelöst hat : lieber fragen als das Falsche füllen. */
 const OFFENES_NEIN = /,\s*(?:ah\s+na|na|nein|noi|nee|ne|nö|quatsch|das\s+heißt)(?!\p{L})/iu;
 const ERZAEHLT = /\b(?:schreib|schick|sag|teil|informier|frag|antworte)\p{L}*\s+(?:bitte\s+|mal\s+)*(?:an\s+)?(?:de[mnr]\s+|die\s+)?\p{L}+[^,:]*(?:[,:]|\bdass\b|\bob\b)/iu;
+/** « Kann ich … ? » in der App der Mitarbeiter ist oft ein Antrag. */
+const KANN_ICH = /^(?:kann|könnte|darf)\s+(?:ich|einer|jemand|das|mich)\b|^(?:haben|hat|habt|hast|ist|hams)\b|\bwie\s+schick/iu;
 /** Der Auftrag dieses Satzes, so gesagt, wie seine Karte ihn liest : { id, satz, w } ; `null` : keine Zeile passt ganz. */
 export function tafelSatz(roh, { welt = null, jetzt = new Date(), kontext = null, vorher = null } = {}) {
-  const q = txt(roh), drole = kontext && kontext.drole; if (!drole || !q || q.length > 260 || q.startsWith("⇢") || FRAGT.test(q) || frageMitten(q)) return null;
+  const drole = kontext && kontext.drole, M = !drole && kontext && welt && welt.ma; if (!drole && !M) return null;
+  if (M) welt = { ...welt, data: { ...(welt.data || {}), weeks: (welt.data && welt.data.weeks) || M.weeks || [], stammdaten: { ...((welt.data && welt.data.stammdaten) || {}), mitarbeiter: Array.isArray(M.stamm) ? M.stamm : [] } } };
+  const q = M ? mundart(txt(roh), { namen: [...(M.stamm || []).map((m) => txt(m && m.name)), ...orteIm(welt)] }) : txt(roh).replace(/^sind\s+(?=fertig|komplett|vollzählig)/iu, "Wir sind "), fragt = FRAGT.test(q); if (!q || q.length > 260 || q.startsWith("⇢") || (fragt && (!M || !KANN_ICH.test(q))) || frageMitten(q)) return null;
   // `vorher` : die Werte der Bitte davor im selben Satz. Was hier nicht noch einmal gesagt ist, kommt von dort (« … und nimm sie aus dem Plan »).
   const mit = (w) => (vorher ? { ...w, ...Object.fromEntries(["wer", "leute", "wann", "am", "tag", "ort", "geld", "wagen", "haus", "auftrag"].filter((n) => !w[n] && vorher[n]).map((n) => [n, vorher[n]])) } : w), davor = vorher && q.split(" ").length < 8 ? txt(vorher.satz) : "";
-  const W1 = mit(dazu(werteImSatz(q, { welt, jetzt }))), W2 = mit(dazu(werteImSatz(q, { welt, jetzt, zurueck: true }))); if (FRAGT.test(W1.s) || OFFENES_NEIN.test(W1.s.replace(/^(?:ne|nein|noi)[,\s]+/iu, ""))) return null; const text = ERZAEHLT.test(W1.s);
-  for (const [id, tun, ding, { nie = null, wenn = null, zurueck = false, vorbei = false }, ...muster] of TAFEL) {
-    const w = zurueck ? W2 : W1; if (!tun.test(w.s) || !(ding.test(w.s) || (davor && ding.test(davor))) || (nie && nie.test(w.s)) || (wenn && !wenn(w, drole)) || (text && !/^(?:ln|erinnern)$/u.test(id))) continue;
+  const mehr = (w) => (M ? dazuMa(w, q) : drole === "teamleiter" ? dazuMa(dazu(w), q) : dazu(w)), W1 = mit(mehr(werteImSatz(q, { welt, jetzt }))), W2 = mit(mehr(werteImSatz(q, { welt, jetzt, zurueck: true }))); if ((FRAGT.test(W1.s) && !fragt) || OFFENES_NEIN.test(W1.s.replace(/^(?:ne|nein|noi)[,\s]+/iu, ""))) return null; const text = ERZAEHLT.test(W1.s);
+  for (const [id, tun, ding, { nie = null, wenn = null, zurueck = false, vorbei = false, frage = false, brief = false }, ...muster] of M ? MA_TAFEL : drole === "teamleiter" ? [...TEAMLEITER_TAFEL, ...TAFEL] : TAFEL) {
+    if (fragt && !frage) continue;
+    const w = zurueck ? W2 : W1; if (!tun.test(w.s) || !(ding.test(w.s) || (davor && ding.test(davor))) || (nie && nie.test(w.s)) || (wenn && !wenn(w, drole)) || (text && !brief && !/^(?:ln|erinnern)$/u.test(id))) continue;
     if (vorbei && w.tag && w.tag.split(".").reverse().join("-") > w.heute.split(".").reverse().join("-")) continue;
     for (const m of muster) { const satz = fuellen(m, w); if (satz) return { id, satz, w }; }
   }

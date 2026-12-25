@@ -14,6 +14,7 @@
 //  montrent qu'aux profils de `MIETE_GELD_ROLLEN` ; les autres suivent les
 //  retours sans un euro.
 // ============================================================
+import FolgenTor from "../../zwillingFolgen/FolgenTor.jsx"; import { folgeFuer } from "../../zwillingFolgen/folge.js";   // A4 25.12 : die Folge vor jeder Geste
 import { useEffect, useMemo, useRef, useState } from "react"; import { leerSatz, zahlOderStrich, QUELLE, oderLuecke } from "../../../lib/planUngelesen.js";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
@@ -123,7 +124,7 @@ export default function MaterialMiete({ mat = {}, weeks = [], stammdaten = null,
   const zuruecknehmen = (m) => mitGrundGeste({ titel: tt("Rückgabe zurücknehmen"), toast, okLabel: tt("Zurücknehmen"),
     text: `${m.bezeichnung} · ${tt("zurückgegeben am")} ${deTag(m.rueckgabeIst)} — ${tt("die Miete läuft wieder, bis die Rückgabe neu bestätigt ist.")}`,
     tun: (grund) => mat.mieteRueckgabeZuruecknehmen({ id: m.id, grund, wer, rolle: drole, schreibRechte }), erfolg: tt("Rückgabe zurückgenommen") });
-  const archivieren = (m, art) => mitGrundGeste({ titel: tt(art === "storniert" ? "Mietvorgang stornieren" : "Mietvorgang archivieren"),
+  const archivieren = (m, art) => mitGrundGeste({ folgen: art === "storniert" ? folgeFuer("mat_miete_zurueck", { id: m.id, name: m.bezeichnung, baustelle: m.baustelle, datum: heute }) : null, titel: tt(art === "storniert" ? "Mietvorgang stornieren" : "Mietvorgang archivieren"),
     toast, gefahr: art === "storniert", okLabel: tt(art === "storniert" ? "Stornieren" : "Archivieren"),
     text: `${m.bezeichnung} · ${(m.vermieter && m.vermieter.name) || "—"} — ${tt("nichts wird gelöscht; unter „Archiv“ lässt er sich wiederherstellen.")}`,
     tun: (grund) => mat.mieteArchivieren({ id: m.id, art, grund, wer, rolle: drole, schreibRechte }),
@@ -191,6 +192,7 @@ export default function MaterialMiete({ mat = {}, weeks = [], stammdaten = null,
               <input type="checkbox" checked={!!rueck.kaution} onChange={(e) => setRueck((r) => ({ ...r, kaution: e.target.checked }))} />
               {" "}{tt("Kaution erstattet")} ({euro(ks.betrag)})</label>}
             {rueckFehler && <div className="hint rot">{tt(rueckFehler)}</div>}{/* M9 (29.11) : le motif qui bloque « Rückgabe bestätigen » est une ERREUR — .hint.rot, comme dans la maison (hier : .hint, note pointillée) */}
+            {!rueckFehler ? <FolgenTor geste="haus" folge={folgeFuer("mat_miete_zurueck", { id: m.id, name: m.bezeichnung, baustelle: m.baustelle, datum: rueck.datum })} onStatt={() => setRueck(null)} /> : null}
             <div className="mat-miete-knoepfe">
               <button type="button" className="btn-dark" disabled={!!rueckFehler || laeuft} title={rueckFehler ? tt(rueckFehler) : (laeuft ? tt("Wird gespeichert …") : undefined)}
                 data-anker="material-miete-rueckgabe-bestaetigen" onClick={() => bestaetigen(m)}>✓ {tt("Rückgabe bestätigen")}</button>

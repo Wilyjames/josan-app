@@ -229,12 +229,17 @@ export async function wegeTun(auftraege, { hand = handHolen, senden = planAn, dr
   if (eingesetzt.length || ergebnisse.length) ersatzVergessen();
   return { getan: [...gut], nicht: auftraege.filter((a) => !gut.has(a.ding)).map((a) => [a.ding, schlecht.get(`d|${a.ding}`) || "Nicht geändert."]), eingesetzt, dazu: [...dazu], hinweise, ergebnisse, nachholen: [...nachholen] };
 }
+/** Der Plan war schon bei den Personen : das holt kein « Rückgängig » zurück. Also sagt der Rückweg, wer jetzt weiß, dass die Schicht entfällt, und wer es noch nicht weiß. @param b { ja: [Name], nein: [Name] } → « » oder ein Satz mit Leerzeichen davor */
+export function bescheidSatz(b) {
+  const l = (x) => { const n = [...new Set(L(b && b[x]).map(txt).filter(Boolean))]; return n.length > 2 ? `${n.length} Personen` : n.join(" und "); }, viele = (x) => new Set(L(b && b[x])).size > 1, ja = l("ja"), nein = l("nein");
+  return `${ja ? `. ${ja} ${viele("ja") ? "hatten" : "hatte"} den Plan schon und ${viele("ja") ? "bekommen" : "bekommt"} Bescheid, dass es nicht mehr gilt` : ""}${nein ? `. ${nein} ${viele("nein") ? "haben" : "hat"} den Plan noch und ${viele("nein") ? "wissen" : "weiß"} es nicht, bitte anrufen` : ""}`;
+}
 /** Le seul « Rückgängig » : le dernier pas d'abord ; qui avait déjà reçu son plan apprend qu'il n'est plus attendu. → [raison] de ce qui n'est pas revenu. */
-export async function wegeZurueck({ ergebnisse, eingesetzt }, { hand = handHolen, sagen = null } = {}) {
+export async function wegeZurueck({ ergebnisse, eingesetzt }, { hand = handHolen, sagen = null, bescheid = null } = {}) {
   const nein = [];
   const l = [...L(ergebnisse)].reverse();
   // le lit et la voiture en dernier : tant que la personne reste dans une Schicht, elle garde son lit (même règle que la main, handZurueck)
   for (const { weekTag, erg, danach } of [...l.filter((x) => !x.danach), ...l.filter((x) => x.danach)]) { if (danach && nein.length) { nein.push("Bett und Fahrt bleiben, solange die Person noch im Plan steht."); break; } const { H, porten } = await hand(weekTag), r = await H.handZurueck(erg, { porten }); for (const s of r.schritte) if (s.stand === H.STAND.erledigt && H.kannZurueck(s)) nein.push(txt(s.grund) || "Das ließ sich nicht zurücknehmen."); }
-  if (!nein.length) { const f = sagen || (await import("../planspiel1215/host/plan1222/hand/planPorten.js")).nichtMehrDabei; for (const p of L(eingesetzt)) if (p.gesendet && p.maId) try { await f({ ...p, zugesagt: true }); } catch (e) { console.warn("[ersatz] Bescheid", e && e.message); } }
+  if (!nein.length) { const f = sagen || (await import("../planspiel1215/host/plan1222/hand/planPorten.js")).nichtMehrDabei; for (const p of L(eingesetzt)) if (p.gesendet && !p.maId) { if (bescheid) bescheid.nein.push(p.name); } else if (p.gesendet) try { await f({ ...p, zugesagt: true }); if (bescheid) bescheid.ja.push(p.name); } catch (e) { if (bescheid) bescheid.nein.push(p.name); console.warn("[ersatz] Bescheid", e && e.message); } }
   ersatzVergessen(); return nein;
 }
