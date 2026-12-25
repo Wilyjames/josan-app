@@ -216,7 +216,7 @@ export function* dreiPlaeneSchritte(stand, { heute, uhrJetzt = uhrVon(heute), zi
   const team = gegeben.length ? gegeben : teamVerteilen(z.anzahl != null ? z.anzahl : lern("team") ? L.personen : muster ? muster.posten.reduce((s, p) => s + p.anzahl, 0) : 0, muster ? muster.posten : []);
   if (!gegeben.length && team.length) annahmen.push({ feld: "team", text: `Annahme: ${team.map((p) => `${p.anzahl} × ${p.funktion}`).join(", ")}, verteilt wie das häufigste Team ${eigene.length ? "dieser Baustelle" : "im Plan"}.` });
   const kopf = { baustelle, woche: { montag: wo.montag, kw, jahr: wo.jahr, text: wocheText }, tage: tageIdx.map((d) => ({ index: d, tag: plusTage(wo.montag, d), name: WOCHENTAG[d] })),
-    schicht: { von: sVon, bis: sBis, text: `${sVon}–${sBis} Uhr` }, team, personenJeSchicht: team.reduce((s, p) => s + p.anzahl, 0), funktionen, annahmen, gelernt: gelerntAlle };
+    schicht: { von: sVon, bis: sBis, text: `${sVon}–${sBis} Uhr` }, team, personenJeSchicht: team.reduce((s, p) => s + p.anzahl, 0), funktionen, annahmen, gelernt: gelerntAlle, ...(e && e.material ? { material: e.material } : {}) };
   //  aucune semaine dite, et celle-ci n'a plus rien à planifier (vendredi après le début, « Montag » dit un jeudi) : la suivante, et la page le dit
   if (!tageIdx.length && !dos && !z.montag && !z.kw) return yield* dreiPlaeneSchritte(stand, { ...auftrag, ziel: { ...roh, montag: plusTage(wo.montag, 7), gerutscht: true } });
   if (!tageIdx.length) return yield ende1({ gelesen: true, schreibt: false, kopie: true, ziel: kopf, plaene: [], satz: "Die gewählten Tage dieser Woche sind schon vorbei: wähle eine spätere Woche." });
