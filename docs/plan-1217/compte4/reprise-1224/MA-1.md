@@ -192,3 +192,13 @@ Lot `aad327a88ce` (`c4/ma-buero-worte-1224`, contient zug41-stand-2326).
 - Restent ratées : les ordres (« jib die Aufgabe weiter », « sperr den Achter », « 20 Std. auszahlen » : S2), « Sonntage in Prozent », la suite d'une auswertung, « wo sitzen die aus dem Bus 5 ».
 - Le train 44 seul avait 11 rouges dans ces dossiers ; ils sont verts ici.
 - Pas essayé : vrai téléphone, vraie voix, vraie base.
+
+## 25.12. 04:02 · les 94 phrases de Z0 et les 80 phrases d'ouvrier
+- Fait : 9eb45567f3c sur `c4/ma-woerter-1225`, dans « À poser ». La réunion avec S1 (705c50815a0) est déjà dans le train 44.
+- **Au premier coup, avant réparation** : phrases neuves de Z0 (passage 3) 17 sur 94 ; ouvrier par écrit 35 sur 40 ; ouvrier en dictée 34 sur 40. Les 40 dictées sont écrites comme le micro les rend, ce n'est pas une vraie voix ; ce compte était fait sans la couche d'écoute de Z0.
+- Après réparation, ces phrases sont connues : ce n'est plus une mesure. Des 94, environ 70 à 80 trouvent leur question.
+- Trouvé dans l'app montée seulement, pas dans mon banc : « Mit wem arbeite ich am Dienstag? » répondait pour aujourd'hui. Une réécriture en suivait une autre. `tagBleibt` (`voll1224/arbeiterSatz1225.js`) garde maintenant le jour dit, pour toute phrase de l'app du Mitarbeiter ; essayé sur 26 questions et 5 façons de dire le jour.
+- Le petit fichier : `voll1224/arbeiterSatz1225.js`, branché dans `unterwegs.js` ; essais dans `src/__tests__/ma-arbeiter-1225`.
+- Encore imparfait : « 3 Tage im Februar » : la carte demande les dates, elle ne montre pas les 3 jours. « Wer ist nächste Woche Sakra? » donne le numéro à appeler, pas la semaine.
+- Restent des listes de Z0 : les ordres (S2), « Sonntage in Prozent », « frei morgen und übermorgen ».
+- Pas essayé : vrai téléphone, vraie voix, vraie base.
