@@ -53,6 +53,14 @@ describe("noch wie viele Schritte, dann ist die Woche fertig", () => {
     const x = wocheFertig(liste([e("a", { was: "TÜV" }), e("b", { was: "TÜV" })]), { jetzt: JETZT, loesen }).schritte[0], f = nachDruck([], x, { getan: ["1", "2"], nicht: [] }); expect(f).toEqual([x]); expect(nachDruck(f, x, { getan: ["1", "2"] })).toEqual([x]);
     expect(nachDruck([], x, { getan: ["1"], nicht: [["2", "nein"]] })).toEqual([]); expect(nachDruck(f, x, { getan: ["1"], zurueckgenommen: true })).toEqual([]); expect(nachDruck(f, x, { getan: [], wiederOffen: true })).toEqual([]);
   });
+  it("ohne Tag oder erst später : nicht in der Zahl der Woche, aber da (Lohn : Tankbelege) ; fremd oder von anderen entschieden : nie", () => {
+    const w = wocheFertig(liste([e("a", { tag: "", was: "Tankbeleg" }), e("b", { tag: "", was: "Tankbeleg" }), e("d", { tag: "2027-01-30", regel: "lose" }), e("g", { tag: "", meins: false }), e("h", { tag: "", entscheidet: "Chefin" })]), { jetzt: JETZT, loesen });
+    expect([w.schritte.length, w.sachen, w.spaeter.map((x) => x.eintraege.length)]).toEqual([0, 0, [2, 1]]);
+  });
+  it("Lohn : Stunden, die nicht zum Plan passen, sind sein Schritt (die Liste hat dafür nur eine Zahl) ; was andere tragen und er regeln kann, steht als Hilfe da, nie eine bloße Aufgabe", () => {
+    const l = (n) => ({ ...liste([e("a", { meins: false }), e("b", { meins: false, regel: "lose" })]), zahlen: { lohnStunden: n } }), lo = (x) => ({ ...loesen(x), eigen: x[0].id !== "b" }), f = (n, profil) => wocheFertig(l(n), { jetzt: JETZT, loesen: lo, profil });
+    expect([f(3, "lohn").schritte.length, f(3, "lohn").spaeter.map((x) => x.id), f(3, "lohn").helfen.map((x) => x.eintrag.id)]).toEqual([0, ["lohn-stunden"], ["a"]]); expect(f(0, "lohn").spaeter).toEqual([]); expect(f(3, "chefin").spaeter).toEqual([]);
+  });
   it("nicht ganz gelesen : kein Versprechen, und was fehlt wird genannt ; gar nicht gelesen : nichts", () => {
     const f = (m) => wocheFertig(liste([e("a")], m), { jetzt: JETZT, loesen }); expect([f({ laedt: ["Lohn"], nichtGelesen: ["Lohn"] }).ganz, f({ nichtGelesen: ["Lohn"] }).ganz, f({ vorlaeufig: true }).ganz]).toEqual([false, false, false]); expect(f({ nichtGelesen: ["Lohn"] }).fehlt).toEqual(["Lohn"]); expect(f({ gelesen: false })).toBe(null); expect(wocheFertig(null, { loesen })).toBe(null);
   });
@@ -82,6 +90,8 @@ describe("im Browser gedrückt", () => {
   });
   it("etwas Neues derselben Sorte ist wieder ein Schritt ; am Ende steht, dass nichts mehr zu tun ist ; unvollständig gelesen : kein Versprechen", async () => {
     if (!c.browser) return; await zeig([2]); await druck("Knopf 2"); await page.getByText("Getan fahrzeug").waitFor(); expect(await titel()).toBe("Diese Woche ist bei dir nichts mehr zu tun"); await zeig([12]); expect(await titel()).toBe("Noch 1, dann ist deine Woche fertig"); expect(await offen()).toBe("Sache 12");
+    await page.evaluate(() => window.__liste([])); expect(await titel()).toBe("Diese Woche ist bei dir nichts mehr zu tun"); const lose = (m) => ({ eintraege: [{ id: "e4", regel: "r4", was: "Sache 4", tag: "", warumDu: "Zuständig ist Kraftstoff.", ...m }] });
+    await zeig([], lose({})); expect(await titel()).toBe("Deine nächsten Schritte"); expect(await offen()).toBe("Sache 4"); await zeig([], lose({ meins: false })); expect(await titel()).toBe("Hier kannst du helfen"); expect(await page.getByText("Zuständig ist Kraftstoff.").count()).toBe(1);
     await zeig([3], { nichtGelesen: ["Lohn"] }); expect(await titel()).toBe("Deine nächsten Schritte"); expect(await page.getByText("Nicht gelesen: Lohn").count()).toBe(1);
   });
 });

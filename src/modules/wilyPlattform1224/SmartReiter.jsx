@@ -115,12 +115,13 @@ function Smart(ctx) {
   const da = auf === "gelernt" ? gelernt : auf === "ziel" ? tore.some((t) => t.id === "ziel") : karten.some((k) => k.id === auf && k.stand === "gelesen"), probe = useMemo(() => inhaltVon(N && N.probe), [N]);
   const stueck = !da ? null : auf === "nacht" ? <Ersatzplaene key={probe} holen={holen} offen /> : auf === "bericht" ? <Bericht lesen={lesen} geh={(view) => geh({ view })} offen />
     : auf === "entscheidungen" ? <EntscheidungenNeu profil={profil} goto={(view, z) => geh({ ...(z || {}), view })} /> : auf === "gelernt" ? <Gelernt profil={profil} drole={profil} /> : <DreiPlaene />;
-  if (!nacht && !karten.length && !tore.length && !gelernt) return <Abschnitt titel={tt("Smart")}><p data-anker="wily.smart.leer">{tt(laedt ? "Wird gerechnet …" : "Gerade ist kein Vorschlag offen.")}</p></Abschnitt>;
+  const leer = !nacht && !karten.length && !tore.length && !gelernt ? <Abschnitt titel={tt("Smart")}><p data-anker="wily.smart.leer">{tt(laedt ? "Wird gerechnet …" : "Gerade ist kein Vorschlag offen.")}</p></Abschnitt> : null;
+  if (leer && !mitDossier) return leer;   // ni plan ni carte (Verwaltung, Lohn …) : ses étapes de la semaine sont là quand même (clé zwilling:dossier_1225)
   const zuGelernt = gelernt ? { tat: tt("Das habe ich gelernt"), onTat: () => um("gelernt") } : {};
   return (
     <div ref={wurzel} data-anker="wily.smart" data-laedt={laedt ? "" : undefined} data-allein={karten.length === 1 && tore.length === 1 ? "" : undefined}>
       {nacht ? <Nacht ctx={ctx} karte={nacht} roh={teile.plan && teile.plan.wert ? teile.plan.wert.roh : null} auf={pasAuf} setAuf={setPasAuf} packenRef={packenRef} dossier={dossier} /> : null}
-      {mitDossier ? <WegZurNull ctx={ctx} start={dossier ? dossier.zurueck.filter.schritt || null : null} entscheidungen={entscheid} oeffne={(id) => setAuf(id)} /> : null}
+      {mitDossier ? <WegZurNull ctx={ctx} start={dossier ? dossier.zurueck.filter.schritt || null : null} entscheidungen={entscheid} oeffne={(id) => setAuf(id)} leer={leer} /> : null}
       {karten.length || gelernt ? (
         <Abschnitt titel={tt(karten.length ? (nacht ? "Auch bereit" : "Bereit") : "Smart")} {...zuGelernt}>
           {karten.length ? <div className="wpl-blick" data-anker="wily.smart.bereit" data-karten={karten.length}>{karten.map(({ id, ...k }) => <BlickKarte key={id} {...k} bild={null} offen={auf === id} onOeffnen={k.stand === "gelesen" ? () => um(id) : null} />)}</div> : null}
