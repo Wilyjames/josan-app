@@ -7,7 +7,7 @@
 // ============================================================
 import { schalterAn } from "../../../lib/schalterKarte.js";
 import { ANFORDERUNG_TYP } from "../../anforderungen/anforderungen.js";
-import { istMedizinisch } from "../../verwaltung/logic.js";
+import { istMedizinisch } from "../../verwaltung/logic.js"; import { RESSOURCEN_EINTRAEGE, RESSOURCEN_PORTEN, RESSOURCEN_QUELLE } from "./ressourcenEintrag1225.js";   // JUMEAU-3 (25.12.) : Material, Fahrzeug, Unterkunft
 
 export const KLARTEXT_SCHALTER = "zwilling:auftrag_klartext_1223";
 export const klartextAn = (lies = schalterAn) => { try { return lies(KLARTEXT_SCHALTER) === true; } catch { return false; } };
@@ -24,16 +24,18 @@ const PORTEN = {
   alle: async () => (await import("../../chat/teamRechte.js")).teamServer.alleLesen(),
   gruppen: async () => (await import("../../chat/gruppen.js")).gruppenServer.meine(),
   anforderungen: async () => (await import("../../anforderungen/anforderungen.js")).anforderungenRepository.lesen(),
+  ...RESSOURCEN_PORTEN,
 };
 /** JUMEAU-2 (24.12.2026) : un ordre qui ne porte qu'un `id` demandait un Ja sans dire sur quoi. Selon son geste, l'écran lit le titre de la
  *  Aufgabe, du Ziel, du Bericht, le début du message, le nom de la Gruppe ou le genre de l'Anforderung ; introuvable : la phrase d'avant. */
-const QUELLE = [["koordination", /^(pl\.koordination|km\.todo)\.|\.aufgabe[A-Z]|\.organisation[A-Z]/], ["alle", /\.alle(Mitarbeiter|Moderation)\./], ["gruppen", /\.(teamGruppe|gruppeUnterweisung)\./], ["anforderungen", /^pl\.anforderungen\./]];
+const QUELLE = [["koordination", /^(pl\.koordination|km\.todo)\.|\.aufgabe[A-Z]|\.organisation[A-Z]/], ["alle", /\.alle(Mitarbeiter|Moderation)\./], ["gruppen", /\.(teamGruppe|gruppeUnterweisung)\./], ["anforderungen", /^pl\.anforderungen\./], ...RESSOURCEN_QUELLE];
 const kurz = (t) => { const x = txt(t).replace(/\s+/g, " "); return x.length > 90 ? x.slice(0, 89).trimEnd() + "…" : x; };
 const EINTRAEGE = {
   koordination: (k) => [["todos", "Aufgabe"], ["ziele", "Ziel"], ["berichte", "Bericht"], ["entscheidungen", "Entscheidung"]].flatMap(([f, wort]) => (liste(k && k[f]) || []).filter(Boolean).map((x) => [x.id, wort, x.titel || x.text])),
   alle: (a) => (liste(a && a.nachrichten) || []).map((n) => [n.id, "Nachricht", typeof n.text === "string" ? n.text : ""]),
   gruppen: (g) => (liste(g && g.gruppen) || liste(g) || []).map((x) => [x.id, "Gruppe", x.name]),
   anforderungen: (a) => (liste(a && a.anforderungen) || []).map((x) => [x.id, "Anforderung", [(ANFORDERUNG_TYP[x.typ] || {}).dispo, x.frist ? `Frist ${datum(x.frist)}` : ""].filter(Boolean).join(", ")]),
+  ...RESSOURCEN_EINTRAEGE,
 };
 /** Ce que les ordres de cette liste citent : les Stammdaten pour une personne, la Verwaltung pour un type ou une pièce. Rien d'autre n'est lu. */
 export async function klartextLaden(auftraege, porten = PORTEN) {
@@ -68,7 +70,7 @@ const FELD = {
   organisationDeadline: (v) => ["Vorgeschlagene Frist", datum(v)], anzahl: (v) => ["Anzahl", txt(v)],
 };
 /** Clé technique sans mot pour une personne : on la tait plutôt que de montrer un id. Un texte (titel, text …) reste lisible. */
-const STUMM = /^(id|version|nachfolger|art|schluessel|key|zeiger|drole|pfad|mappe|nk|massnahme|vorlage)$|Id$/;
+const STUMM = /^(id|rolle|version|nachfolger|art|schluessel|key|zeiger|drole|pfad|mappe|nk|massnahme|vorlage)$|Id$/;
 const OHNE_EINTRAG = "Welcher Eintrag gemeint ist, steht nicht im Auftrag";
 /** → « Person: … · Es fehlt: … » ; un ordre qui ne porte que des ids le dit en clair. `karten` null : pas encore lu. */
 export function klartext(entwurf, karten) {

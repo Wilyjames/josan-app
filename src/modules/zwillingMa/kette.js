@@ -20,7 +20,7 @@
 //  donnée de paie ; aucune rupture de chaîne (elles parlent de comptes et de profils).
 // ============================================================
 
-import { lohnFaeden } from "./lohnEigen.js";
+import { lohnFaeden } from "./lohnEigen.js"; import { krankMitAU } from "../abwesenheit/regeln.js";
 import { altWegAn, maAblaufZu } from "../../lib/altWeg1217.js";   // C8 K8b (hotfix:alt_weg_1217) : la carte des clés, rien d'autre
 
 export const NICHT_LESBAR = "nicht lesbar";
@@ -228,7 +228,7 @@ function antraegeFaeden(d, { sicht, ma }) {
     const titel = ALT_TITEL[a.typ] || (a.typ ? `Antrag (${a.typ})` : "Antrag");
     const offen = !ZU_STATUS.includes(st);
     const rueck = st === "rueckfrage";
-    const auFehlt = a.typ === "krank" && !rueck && (a.auFehlt === true || (a.au === false));
+    const auFehlt = a.typ === "krank" && !rueck && !krankMitAU(a) && (a.auFehlt === true || (a.au === false));   // 25.12 : la Bescheinigung envoyée après coup (auVorhanden) compte, sinon la ligne revenait et la redemandait
     out.push(faden({ id: `antrag:${a.id}`, bereich: "antraege", titel,
       detail: [datumDe(a.von), a.bis && a.bis !== a.von ? datumDe(a.bis) : ""].filter(Boolean).join(" – "),
       zustand: rueck ? "Rückfrage" : auFehlt ? "AU-Bescheinigung fehlt" : offen ? "wartet auf Entscheidung" : st === "abgelehnt" ? "abgelehnt" : "genehmigt",

@@ -796,7 +796,7 @@
     "master",
     "chefin"
    ],
-   "droit": "src/lib/roles.js:922 (DISPO_PLAN_SCHREIBT = standard de SCHREIB_BEREICHE.plan src/lib/roles.js:1096) ; garde écran darfSchreiben('plan', drole) src/modules/projektierung/components/PlanungAusSipla.jsx:61",
+   "droit": "src/lib/roles.js:922 (DISPO_PLAN_SCHREIBT = standard de SCHREIB_BEREICHE.plan src/lib/roles.js:1096) ; garde écran darfSchreiben('plan', drole) src/modules/projektierung/components/PlanungAusSipla.jsx:62",
    "signaux": [
     {
      "type": "verlauf",
@@ -858,7 +858,7 @@
     },
     "5": {
      "tut": "Schwellen lernen",
-     "pfad": "Regler ohne Wirkung (src/modules/zwillingRegler/etape7/stand.js:100)"
+     "pfad": "Regler ohne Wirkung (src/modules/zwillingRegler/etape7/stand.js:109)"
     },
     "ref": "projekte",
     "regler": "selbststaendigkeit_bereich « projekte » (supabase/migrations/20261214120200_autopilot_autonomie.sql:61-62, départ 2 ; zwilling_autopilot_projekte :66-73) — granularité domaine ; NON LU par ce geste"
@@ -956,7 +956,7 @@
     },
     "5": {
      "tut": "Schwellen lernen",
-     "pfad": "Regler ohne Wirkung (src/modules/zwillingRegler/etape7/stand.js:100)"
+     "pfad": "Regler ohne Wirkung (src/modules/zwillingRegler/etape7/stand.js:109)"
     },
     "ref": "projekte",
     "regler": "selbststaendigkeit_bereich « projekte » (supabase/migrations/20261214120200_autopilot_autonomie.sql:61-62) — granularité domaine ; NON LU"
@@ -1112,11 +1112,11 @@
   },
   {
    "was": "Schicht/Positionen seulement avec droit plan (darfSchreiben)",
-   "beleg": "src/modules/projektierung/components/PlanungAusSipla.jsx:61"
+   "beleg": "src/modules/projektierung/components/PlanungAusSipla.jsx:62"
   },
   {
    "was": "un exemple (beispiel) n'écrit jamais au Wochenplan ni au registre",
-   "beleg": "src/modules/projektierung/components/PlanungAusSipla.jsx:122"
+   "beleg": "src/modules/projektierung/components/PlanungAusSipla.jsx:124"
   },
   {
    "was": "Abschnitt 1 / Lf / Lageplan : rien n'est gardé hors dossier (outils libres), dossier archivé verrouillé",
@@ -1148,14 +1148,14 @@
      "cible": "registerRepository.ablegen fiche ausgangsdokument + zeigerSetzenViele vers les Kästen du plan"
     }
    ],
-   "ecran": "DossierPdfKnopf (src/modules/projektierung/components/DossierPdfKnopf.jsx:40) et ErgebnisSeite (src/modules/projektierung/components/ErgebnisSeite.jsx:63) via onPdf = ProjektierungBereich.pdfAblegen (src/modules/projektierung/components/ProjektierungBereich.jsx:571-508)",
+   "ecran": "DossierPdfKnopf (src/modules/projektierung/components/DossierPdfKnopf.jsx:40) et ErgebnisSeite (src/modules/projektierung/components/ErgebnisSeite.jsx:63) via onPdf = ProjektierungBereich.pdfAblegen (src/modules/projektierung/components/ProjektierungBereich.jsx:571-571)",
    "declencheur": "clic",
    "profil": "einsatzleiter",
    "peutAussi": [
     "master",
     "chefin"
    ],
-   "droit": "domaine dateien src/lib/roles.js:1338-1339 ; torWache('dateien') src/modules/datencenter/registerRepository.js:551",
+   "droit": "domaine dateien src/lib/roles.js:1338-1339 ; torWache('dateien') src/modules/datencenter/registerRepository.js:554",
    "signal_aus": "toast seulement ; aucune cloche au chantier, aucun Verlauf propre",
    "ereignis": {
     "art": "signal",

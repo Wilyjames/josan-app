@@ -14,7 +14,9 @@ const zwei = (n) => String(n).padStart(2, "0");
 /** « 28. bis 30. », « am 14. », sans mois : le mois où ce jour est le plus près d'aujourd'hui, jamais plus de deux semaines en arrière. */
 export function tageMitMonat(s, jetzt) {
   const h = berlinTag(jetzt), [j, m] = h.split("-").map(Number), t0 = Date.parse(h), mit = (t) => { for (const k of [0, 1, 2]) { const d = new Date(Date.UTC(j, m - 1 + k, t)); if (d.getUTCDate() === t && (d - t0) / 864e5 >= -14) return `${zwei(t)}.${zwei(d.getUTCMonth() + 1)}.`; } return `${t}.`; };
-  return s.replace(/\b(ab|vom|von|am|den|seit|bis|zum)\s+(\d{1,2})\.?(\s*(?:bis(?:\s+zum)?|-|–)\s*)(\d{1,2})\.(?!\s?\d|\s*(?:jan|feb|mär|apr|mai|jun|jul|aug|sep|okt|nov|dez))/giu, (_, v, a, r, b) => { const x = mit(+a), y = mit(+b); return `${v} ${x} bis ${y}`; })
+  // Der Monat steht nur beim letzten Tag (« vom 11. bis 15. Januar ») : er gilt für beide ; der erste nahm sonst den Monat von heute.
+  const beide = (x) => x.replace(/\b(ab|vom|von|am|den|seit)\s+(\d{1,2})\.?\s*(bis\s+zum|bis|und|-|–)\s*(\d{1,2})\.\s?(\d{1,2}(?=\.)|(?:jan|feb|mär|apr|mai|jun|jul|aug|sep|okt|nov|dez)\p{L}*)/giu, (g, v, a, w, b, mo) => { const i = /^\d/u.test(mo) ? +mo : ["jan", "feb", "mär", "apr", "mai", "jun", "jul", "aug", "sep", "okt", "nov", "dez"].indexOf(mo.slice(0, 3).toLowerCase()) + 1; return +a < 1 || +a > 31 || i < 1 || i > 12 ? g : `${v} ${zwei(a)}.${zwei(+a <= +b ? i : i === 1 ? 12 : i - 1)}. ${/^bis|^[-–]/iu.test(w) ? "bis" : w} ${b}.${/^\d/u.test(mo) ? mo : ` ${mo}`}`; });
+  return beide(s).replace(/\b(ab|vom|von|am|den|seit|bis|zum)\s+(\d{1,2})\.?(\s*(?:bis(?:\s+zum)?|-|–)\s*)(\d{1,2})\.(?!\s?\d|\s*(?:jan|feb|mär|apr|mai|jun|jul|aug|sep|okt|nov|dez))/giu, (_, v, a, r, b) => { const x = mit(+a), y = mit(+b); return `${v} ${x} bis ${y}`; })
     .replace(/\b(ab|vom|am|den|seit|bis|zum)\s+(\d{1,2})\.(?!\s?\d|\s*(?:jan|feb|mär|apr|mai|jun|jul|aug|sep|okt|nov|dez))(?=[\s,;.!]|$)/giu, (_, v, a) => `${v} ${mit(+a)}`);
 }
 
@@ -84,6 +86,8 @@ function sonntagNaechste(jetzt) { const h = new Date(`${berlinTag(jetzt)}T12:00:
 
 /** L'ordre court du bureau, écrit comme son geste le lit ; `null` : ce n'en est pas un, ou il est déjà écrit ainsi. */
 export function personalOrdre(q, { welt = null, kontext = null, jetzt = new Date() } = {}) {
+  if (/\b(?:ok|okay|genehmig\p{L}*|geht\s+klar|gut)\b.*\b(?:aber|jedoch|doch)\s+(?:nur|erst)\b/iu.test(q)) return null;   // S2 25.12 : « ist ok, aber erst ab Dienstag » ist kein ganzes Ja
+  if (/^(?:bitte\s+)?(?:korrigier|berichtig|änder)\p{L}*\s.*\bvorschlag\b/iu.test(q)) return null;   // S2 25.12 : ein Vorschlag der Statistik, kein Antrag (rest1225.js)
   const drole = kontext && kontext.drole, roh = txt(q); if (!PROFILE.has(String(drole || "")) || !roh || roh.length > 260 || /\?\s*$/u.test(roh) || /^(?:bitte\s+)?weis\S*\s[^:]*\baufgabe\s+zu:/iu.test(roh)) return null;   // eine fertige Weitergabe bleibt, wie sie ist
   const namen0 = new Set(maVon(welt).flatMap((m) => klein(m && m.name).split(/[\s-]+/u))), s = tageMitMonat(roh.replace(/[\p{L}']+/gu, (w) => (namen0.has(klein(w)) || !Object.hasOwn(WORT, klein(w)) ? w : WORT[klein(w)])).replace(/\s+/gu, " ").replace(/[.!\s]+$/u, (e) => (/\d\.$/u.test(roh.trim()) ? "." : e.includes("!") ? "" : "")), jetzt);
   if (FRAGT.test(s)) return null; const P = personenImSatz(s.replace(/:\s/u, " ").replace(/\ban\s+(?=(?:den|die|das|ihr\S*|sein\S*)\s)/giu, ""), maVon(welt)); if (P.mehrdeutig.length || P.personen.length > 1) return null; const wer = P.personen.length ? P.personen[0].name : "";

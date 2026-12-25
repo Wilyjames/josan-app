@@ -70,6 +70,12 @@ describe("la Machbarkeit sur le plan de l'app", () => {
   it("le véhicule de l'équipe est en panne, un autre est libre : « Mit Bedingung », et c'est le Fuhrpark qui la lève", async () => {
     const F = voll().fuhrpark, r = await dossierMachbar(d(D), o(voll({ fuhrpark: { ...F, fahrzeuge: F.fahrzeuge.map((f) => (f.id === "F1" ? { ...f, status: "werkstatt" } : f)) } }))); expect(r.je[SUED]).toMatchObject({ antwort: "bedingung", bedingungen: [{ text: "Fahrzeug zuteilen", dienst: "fuhrpark" }] });
   });
+  it("un lit, un véhicule, du matériel : seulement ce qui parle de cette cause ; rien à en dire, l'écran se tait", async () => {
+    const F = voll().fuhrpark, kaputt = { ...F, fahrzeuge: F.fahrzeuge.map((f) => ({ ...f, status: "werkstatt" })) }, st = leer(voll({ fuhrpark: kaputt }), 1, "Person p4"), art = (a, q = st) => dossierMachbar(dossierOeffnen({ art: a, dinge: [D] }), o(q));
+    const f = await art("fahrzeug"); expect(f.je[SUED]).toMatchObject({ antwort: "gesperrt", satz: "Fahrzeug oder Fahrer fehlt." }); expect(f.je[SUED].gruende.map((g) => g.grund)).toEqual(["fahrzeug"]); expect(f.dinge[D.id].schichten).toEqual([SUED]);
+    expect(await art("bett")).toBe(null); expect(await art("material")).toBe(null);   // le véhicule et la place vide ont leur propre cas
+    expect((await art("fahrzeug", voll({ fuhrpark: null }))).je[SUED].satz).toBe("Nicht gelesen: Fuhrpark."); expect(await art("bett", voll({ fuhrpark: null }))).toBe(null);
+  });
   it("le Fuhrpark pas lu : « Nicht geprüft », la source nommée ; jamais « Bereit »", async () => { const r = await dossierMachbar(d(D, E), o(voll({ fuhrpark: null }))); expect(r.zahlen).toMatchObject({ bereit: 0, ungeprueft: 2 }); expect(r.je[SUED].satz).toBe("Nicht gelesen: Fuhrpark."); expect(r.neuLesen).toBe(true); });
   it("les Zusagen pas lues, ou le plan : « Nicht geprüft », jamais « Bereit » ; un Beleg n'a pas de Machbarkeit", async () => {
     expect(await dossierMachbar(d(D), o(voll(), { absagen: async () => { throw new Error("x"); } }))).toMatchObject({ antwort: "ungeprueft", satz: "Nicht gelesen: Zusagen.", neuLesen: true }); expect(await dossierMachbar(d(D), { standVon: () => null, jetzt: JETZT })).toMatchObject({ antwort: "ungeprueft" });

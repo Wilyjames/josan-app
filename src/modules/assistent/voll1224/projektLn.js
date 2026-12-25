@@ -20,7 +20,7 @@ async function vorbereitenLesen(o) {
   const bsp = "Zum Beispiel: Bereite die Leistungsnachweise der KW 52 für Muster Bau vor"; const weeks = await planWochen(o); if (!weeks) return { halt: PLAN_FEHLT };
   const [{ checklisteGrappen, checklisteAbgleich }, { lnwPlanFassung, planUnvollText, OHNE_KUNDE }, { abgelegteVorbereitung }, { lnProjektBueroAn, bueroErzwingtVorbereitung }] = await Promise.all([import("../../../lib/checkliste.js"), import("../../../lib/lnwPlanEingaben.js"), import("../../../lib/lnwStand.js"), import("../../ln/projektBuero.js")]);
   const alle = checklisteGrappen({ weeks }); const sd = sdVon(o.welt); const kundeVon = (g) => (txt(g.kunde) === OHNE_KUNDE ? "" : txt(g.kunde)); const mo = wocheDit(o.satz, o.jetzt); const so = mo ? berlinTagPlus(mo, 6) : null;
-  const treffer = kundenIm(o.satz, [...alle.map(kundeVon), ...((sd && Array.isArray(sd.kunden) ? sd.kunden : []).map((k) => k && k.name))]); const orte = alle.filter((g) => [g.baustelle, ...(g.namen || [])].some((n) => txt(n) && enthaelt(o.satz, n)));
+  const treffer = kundenIm(o.satz, [...alle.map(kundeVon), ...((sd && Array.isArray(sd.kunden) ? sd.kunden : []).map((k) => k && k.name))]); const namen = (g) => [g.baustelle, ...(g.namen || [])].map(txt).filter(Boolean), ganzO = alle.filter((g) => namen(g).some((n) => enthaelt(o.satz, n))), orte = ganzO.length ? ganzO : alle.filter((g) => namen(g).some((n) => { const w = n.split(/\s+/u)[0]; return w.length > 4 && enthaelt(o.satz, w); }));   /* « Beispielhausen » meint « Beispielhausen Bf » */
   const zeilen = [["Kunde", treffer.length === 1 ? treffer[0] : treffer.length ? kurz(treffer) : orte.length ? "alle an dieser Baustelle" : "fehlt"], ["Woche", mo ? `KW ${kwVonTag(mo)}, ${anzeigeTag(mo)} bis ${anzeigeTag(so)}` : "fehlt"]];
   if (treffer.length > 1) return { halt: `Mehrere Kunden heißen so. Bitte den ganzen Namen nennen. ${bsp}`, zeilen }; if ((!treffer.length && !orte.length) || !mo) return { halt: `Wily braucht den Kunden und die Woche. ${bsp}`, zeilen };
   if (!weeks.some((w) => wocheTag(w) === mo)) return { halt: "Diese Woche ist im Plan nicht geladen.", zeilen };
@@ -29,7 +29,7 @@ async function vorbereitenLesen(o) {
   const l = alle.filter((g) => (!treffer.length || klein(kundeVon(g)) === klein(treffer[0])) && (!orte.length || orte.includes(g))); const data = { weeks, stammdaten: sd, anwesen, antraege, ...(lnProjektBueroAn() ? { bueroProjekte: projekte } : {}) };
   const posten = []; const da = []; const nicht = []; const karte = []; const luecken = new Set();
   for (const g of l) {
-    const f = lnwPlanFassung(data, g); const name = txt(g.baustelle) || (g.namen || []).map(txt).filter(Boolean)[0] || "ohne Namen"; const inWoche = !!f.grundlage && f.grundlage.einsaetze.some((e) => tag(e.datum) >= mo && tag(e.datum) <= so); if (!inWoche) continue;
+    const f = lnwPlanFassung(data, g); const name = [...new Set((g.namen || []).map(txt).filter(Boolean))].slice(0, 3).join(" / ") || txt(g.baustelle) || "ohne Namen"; const inWoche = !!f.grundlage && f.grundlage.einsaetze.some((e) => tag(e.datum) >= mo && tag(e.datum) <= so); if (!inWoche) continue;
     if (!f.vorbereitungen.length) { nicht.push(`${name}: ${planUnvollText(f.uebersprungen.find((u) => u && u !== "kein_kasten"))}`); continue; }
     const akte = (checklisteAbgleich(akten, g, projekte).akte || {}).nummer || null;
     for (const v of f.vorbereitungen) { const p = v.periode || {}; if (tag(p.von) > so || tag(p.bis) < mo) continue; const wann = `${anzeigeTag(tag(p.von))} bis ${anzeigeTag(tag(p.bis))}`;
@@ -41,7 +41,7 @@ async function vorbereitenLesen(o) {
   const mehr = [...(da.length ? [["Liegt schon bereit", kurz(da)]] : []), ...(nicht.length ? [["Nicht möglich", kurz(nicht)]] : [])];
   if (!posten.length) return { halt: da.length ? "Für diese Woche ist schon alles vorbereitet." : nicht.length ? "Hier lässt sich gerade nichts vorbereiten." : "In dieser Woche steht dafür nichts im Plan.", zeilen: [...zeilen, ...mehr] };
   return { zeilen: [...zeilen, ...karte, ...mehr], offen: [...(luecken.size ? [`Fehlt noch und bleibt als offen markiert: ${kurz([...luecken], 6)}`] : []), "Es geht nichts an den Verantwortlichen und nichts an den Kunden. Prüfen und senden machst du bei den Leistungsnachweisen.", ...(posten.some((p) => p.buero) ? ["Die Nummer bleibt vergeben, auch wenn du es zurücknimmst."] : []), ...(darf(["dokument_archivieren"], o.kontext) ? [] : ["Zurücknehmen kann das danach nur die Geschäftsführung."])],
-    schritt: { porte: LN_TUER.VORBEREITEN, args: { posten }, text: posten.length === 1 ? "Den Leistungsnachweis vorbereiten" : `${posten.length} Leistungsnachweise vorbereiten` } };
+    schritt: { porte: LN_TUER.VORBEREITEN, args: { posten, ...(darf(["dokument_archivieren"], o.kontext) ? {} : { ohneZurueck: true }) }, text: posten.length === 1 ? "Den Leistungsnachweis vorbereiten" : `${posten.length} Leistungsnachweise vorbereiten` } };
 }
 
 export const LN_GESTEN = Object.freeze([

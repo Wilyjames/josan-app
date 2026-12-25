@@ -1293,7 +1293,7 @@ describe("GATE SWEEP · ce que la maison montre", () => {
     expect(SUMME.portes).toBeGreaterThan(400);
     // 25.12.2026 : 807 portes mesurées (borne 800 du début dépassée par les portes ouvertes depuis le 24.12.).
     // La borne ne garde que contre un balayage devenu fou ; la mémoire, porte par porte, est gate-sweep.json.
-    expect(SUMME.portes).toBeLessThan(1000);   // 25.12 : 810 portes ; la borne attrape un compte qui explose, pas une porte de plus
+    expect(SUMME.portes).toBeLessThan(1000);
   });
 
   it("les portes de lecture pure ne portent aucun rouge : rien ne leur est demandé", () => {

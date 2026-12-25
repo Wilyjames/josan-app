@@ -2914,11 +2914,11 @@
  "schutz": [
   {
    "was": "Einstufung d'un pas : jamais sous le Schutz actuel (paie rang 3, geld/kunde rang 2) ; « frei » exige confirmation",
-   "beleg": "src/modules/tagesbericht/schrittSteuerung.js:154"
+   "beleg": "src/modules/tagesbericht/schrittSteuerung.js:153"
   },
   {
    "was": "Automatik d'un pas : plafond 0 pour la paie, 1 pour un élément protégé, sinon 3",
-   "beleg": "src/modules/tagesbericht/schrittSteuerung.js:181"
+   "beleg": "src/modules/tagesbericht/schrittSteuerung.js:180"
   },
   {
    "was": "Escalade vers Leitung/GF (erinnern palier ≥ 3) sonne toujours, quel que soit le canal",
@@ -2934,15 +2934,15 @@
   },
   {
    "was": "Stufe 3 pour tout sauf Lohn et Geld : Lohn, Geld, Kunde, neu (non classé) restent à 1, « aus » reste 0",
-   "beleg": "src/modules/tagesbericht/stufe3Vorschlag.js:75"
+   "beleg": "src/modules/tagesbericht/stufe3Vorschlag.js:74"
   },
   {
    "was": "Tant que netz:paie_schritt_1204 est AUS, un Ablauf qui contient une étape Lohn reste entièrement à Stufe 1",
-   "beleg": "src/modules/tagesbericht/stufe3Vorschlag.js:72"
+   "beleg": "src/modules/tagesbericht/stufe3Vorschlag.js:71"
   },
   {
    "was": "Pas de reprise sans simulation annoncée (refus local et 55000 serveur)",
-   "beleg": "src/modules/tagesbericht/stufe3Vorschlag.js:106"
+   "beleg": "src/modules/tagesbericht/stufe3Vorschlag.js:105"
   },
   {
    "was": "Week-end et fériés RP : aucun remplaçant appelé, rien d'« ungedeckt » signalé",

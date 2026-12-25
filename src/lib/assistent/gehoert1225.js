@@ -21,7 +21,8 @@ Leistungsnachweis=leistungnachweis|Leistungsnachweise=leistungnachweise|Nachweis
 Absperrgitter|Absperrbake|Warnleuchte|Warnleuchten|Handlampe|Handlampen|Warnweste|Warnwesten|Warnjacke|Handschuhe|Sicherheitsschuhe|Mietgerät|Mietmaterial|Aufgabe|Aufgaben|Unterkunft|Unterkünfte|Unterschrift
 Nachtschicht=nachtschickt|Nachtschichten=nachtschickten|Frühschicht=fruhschickt|Spätschicht=spatschickt|Tagschicht=tagschickt|Doppelbelegung|Doppelbelegungen=doppelbelegen|Wochenplan|Einsatzplan|Wochenende|Feierabend|Treffpunkt|Arbeitszeit|Pausenzeit
 Bahnübergang|Bahnübergangsposten|Sicherungsaufsicht=sicherungaufsicht|Sicherungsposten=sicherungposten|Bauleiter|Bauleitung|Teamleiter|Einsatzleiter|Einsatzleitung|Verwaltung|Geschäftsführung|Weihnachten=weihnacht|Feiertag|Feiertage
-freigeben|freigegeben|genehmigen|ablehnen|aufräumen|eintragen|einplanen|austauschen|überfällig=uberfallik|unterschrieben|verschicken|anrufen|abgegeben|abgelaufen`.split(/[|\n]/);
+freigeben|freigegeben|genehmigen|ablehnen|aufräumen|eintragen|einplanen|austauschen|überfällig=uberfallik|unterschrieben|verschicken|anrufen|abgegeben|abgelaufen|gemacht|bestellen|angenommen
+Unfall|Parkplatz|Tankstelle|Sprache|Türkisch|Polnisch|Rumänisch|Samstag|Dienstag|Donnerstag|Mittwoch|Kleinwagen`.split(/[|\n]/);
 const WORT = new Map(); let LANG = 2;
 for (const z of GANZ) { const [w, auch] = z.trim().split("="); for (const a of [w, ...(auch ? auch.split(",") : [])]) for (const weich of [false, true]) if (!WORT.has(klang(a, weich))) WORT.set(klang(a, weich), w); }
 LANG = 4;
@@ -48,7 +49,7 @@ const tagZahl = (w) => { const z = zahlWort(w); return z !== null && z >= 1 && z
 
 /** → der Satz, wie er gemeint war (derselbe Text, wenn nichts bewiesen ist). `bezug` : das Gespräch hat schon eine Person, « er » bleibt dann « er ». */
 export function gehoertRichten(text, { bezug = false } = {}) {
-  const roh = String(text == null ? "" : text); if (!roh.trim() || roh.length > 300) return roh;
+  const roh = String(text == null ? "" : text).replace(/(^|[^\p{L}\p{N}])(mon|diens?t?|donner|donners|frei|sams|sonn)[ -]tag(?![\p{L}])/giu, (g, v, a, i, alles) => (/^frei$/i.test(a) && /\b(?:ein|einen|kein|keinen|mein|meinen)\s*$/iu.test(alles.slice(0, i + v.length)) ? g : `${v}${{ m: "Mon", d: /^di/i.test(a) ? "Diens" : "Donners", f: "Frei", s: /^sa/i.test(a) ? "Sams" : "Sonn" }[a[0].toLowerCase()]}tag`));   /* MA-1 25.12 : « am donners tag » wurde heute */ if (!roh.trim() || roh.length > 300) return roh;
   const inhalt = /:\s+(?=\S)|["„“«]/u.exec(roh), grenze = inhalt ? inhalt.index : roh.length, kopf = roh.slice(0, grenze), rest = roh.slice(grenze);
   let T = kopf.split(/(\s+)/).filter((x) => x !== "").reduce((l, x) => { if (/^\s+$/.test(x)) { if (l.length) l[l.length - 1].nach = " "; } else { const m = /^([^\p{L}\p{N}]*)(.*?)([^\p{L}\p{N}]*)$/su.exec(x); l.push({ vor: m[1], w: m[2], hin: m[3], nach: "", f: platt(m[2]) }); } return l; }, []);
   if (!T.length) return roh; let neu = false;

@@ -36,7 +36,7 @@ export const FUHRPARK = {
         else { const s = fahrerSpannen(x, v, z); nicht.push({ v, warum: `bei ${[...new Set(s.map((a) => nameVon(x, a.id)))].join(", ")}` }); }
       }
       if (!alle.length) return satz("Im Fuhrpark ist kein Fahrzeug angelegt.", [], { ziel });
-      return satz(x.f.fahrzeug && alle.length === 1 ? `${z.wort}: ${fzName(alle[0])} ist ${frei.length ? "frei" : `nicht frei (${nicht[0].warum})`}.` : `${z.wort}: ${frei.length ? zahlWort(frei.length, "Fahrzeug ist", "Fahrzeuge sind") : "Kein Fahrzeug ist"} frei.`,
+      return satz(x.f.fahrzeug && alle.length === 1 ? `${z.wort}: ${fzName(alle[0])} ist ${frei.length ? "frei" : `nicht frei (${nicht[0].warum})`}.` : `${z.wort}: ${frei.length ? zahlWort(frei.length, "Fahrzeug ist", "Fahrzeuge sind") : "Kein Fahrzeug ist"} frei${/wie ?viele?|insgesamt|überhaupt|anzahl/iu.test(txt(x.f.roh)) ? `. Insgesamt sind es ${alle.length}, davon ${nicht.filter((n) => /^bei /.test(n.warum)).length} vergeben und ${nicht.filter((n) => !/^bei /.test(n.warum)).length} nicht nutzbar` : ""}.`,
         x.f.fahrzeug ? [] : [...frei.map((v) => ({ text: `Frei: ${fzName(v)}`, ziel })), ...nicht.map((n) => ({ text: `Nicht frei: ${fzName(n.v)}, ${n.warum}`, ziel }))], { ziel, max: 20 });
     },
   },
