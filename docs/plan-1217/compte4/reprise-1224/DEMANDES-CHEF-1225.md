@@ -58,3 +58,7 @@ Plan et partage : WILY-ALLE-AUFTRAEGE-1225.md. Fenêtres relancées : A1 (disque
 - « Pourquoi tu leur enlèves ces droits alors que c'est leur travail ? » → on n'enlève à personne les droits de son travail. `planung:hand_nur_einsatzleitung_1225` est abandonnée.
 - **Fait, test et production, 14:59** : 20261224020700 (3 = standard, 4 réglé exprès vaut, paie comprise) et 20261224020800 (le Ja revient aux métiers). Mesuré en production : 0 peut partir seul aujourd'hui ; Ja lit et véhicule : tous les comptes comme avant 13:35 ; réglable jusqu'à 4.
 - App : dans le 53 @ 3b294296794. Les essais de la règle retirée sont rouges : S1, SMART-2, JUMEAU-1, FONCTIONS-1 les récrivent. **Aucune fenêtre ne ferme plus un bouton à un métier au nom de la planification.**
+
+## 15:06 · « Et le Zwilling ? Fautes réparées ? 100 % ? Moteurs optimisés ? Calculs bons ? Fait-il vraiment ce qu'il doit faire ? »
+- Mesuré en production 15:05 : horloges sans panne sur 24 h ; 109 ordres exécutés seuls depuis le 21.12., 3 en erreur ; 69 « faellig » du 21.12. sont des restes déjà faits par un ordre plus récent (JUMEAU-2 les ferme, sans message) ; première nuit au serveur : 26.12., 02:00 (0 lauf jusqu'ici) ; prévision : 3 valeurs écrites, exactitude pas mesurable.
+- Preuve des calculs, moteur par moteur, contre un calcul à part : JUMEAU-3, MOTEURS-PREUVE-1225.md. Agit-il vraiment : JUMEAU-2, ZWILLING-AGIT-1225.md.
