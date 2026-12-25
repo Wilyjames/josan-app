@@ -51,10 +51,25 @@
 .loes.loes[data-einzeln] button.loes-weg[data-loesen="mehr"] { padding: 0; border-color: transparent; background: none; color: var(--tx-body); }
 .loes[data-einzeln] .loes-haupt { gap: 4px 12px; }
 /* der Beweis (Beweis.jsx) steht in der Zeile des Ergebnisses ; die Schritte auf Wunsch darunter : voll = gelesen und da, leer = fehlt noch */
-.loes.fertig .loes-stand { font-size: 13.5px; line-height: 20px; font-weight: 500; color: var(--tx-muted); }
-.loes.fertig .loes-stand[data-beweis="geprueft"] { font-weight: 600; color: var(--st-ok); }
+.loes.fertig .loes-gelesen { font-size: 13.5px; line-height: 20px; font-weight: 500; color: var(--tx-muted); }
+.loes.fertig .loes-gelesen[data-beweis="geprueft"] { font-weight: 600; color: var(--st-ok); }
 .loes.fertig > .loes-schritte { grid-column: 2; display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 4px 0 0; padding: 0; list-style: none; font-size: 12.5px; line-height: 18px; color: var(--tx-muted); }
 .loes-schritte > li { display: inline-flex; align-items: center; gap: 6px; }
 .loes-schritte > li::before { content: ""; box-sizing: border-box; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid color-mix(in srgb, var(--tinte) 40%, transparent); }
 .loes-schritte > li[data-da="ja"] { color: var(--tinte); }
 .loes-schritte > li[data-da="ja"]::before { border-color: var(--st-ok); background: var(--st-ok); }
+/* 25.12.2026 · EIN DOSSIER (DossierStand.jsx, zwilling:dossier_1225) : bis wann, und ob es geht. Ein Punkt trägt die Farbe, die Wörter bleiben ruhig. */
+.loes.loes, [data-anker="assistent.loesen"] { min-width: 0; max-width: 100%; box-sizing: border-box; }
+.loes.loes:not(.fertig) { grid-template-columns: minmax(0, 1fr); }
+.loes .loes-frist { color: var(--tinte); font-variant-numeric: tabular-nums; }
+.loes .loes-stand { display: grid; gap: 6px; justify-items: start; margin: 4px 0 0; padding: 10px 12px; border-radius: 8px; background: color-mix(in srgb, var(--tinte) 4%, transparent); font-size: 12.5px; line-height: 18px; color: var(--tx-muted); font-variant-numeric: tabular-nums; }
+.loes .loes-stand > p { margin: 0; overflow-wrap: anywhere; }
+.loes .loes-stand > p > i { display: inline-block; width: 8px; height: 8px; margin-inline-end: 8px; border-radius: 50%; background: var(--tx-muted); }
+.loes .loes-stand > p > b { margin-inline-end: 8px; font-size: 13.5px; font-weight: 600; color: var(--tinte); }
+.loes .loes-stand[data-farbe="ok"] > p > i { background: var(--st-ok); }
+.loes .loes-stand[data-farbe="warnung"] > p > i { background: var(--st-warn); }
+.loes .loes-stand[data-farbe="gefahr"] > p > i { background: var(--st-gefahr); }
+.loes .loes-stand > ul { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.loes .loes-stand li b { font-weight: 600; color: var(--tinte); }
+.loes .loes-stand > .loes-hilfe { color: var(--tinte); }
+.loes .loes-stand > button.loes-weg { background: var(--flaeche); }

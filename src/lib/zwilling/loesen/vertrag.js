@@ -26,7 +26,7 @@
 //    danach        le mot de la ligne après l'appui, le vrai effet : « erinnert », « angefordert », ou danach(ding, { eingabe, wer }). Absent : la liste de danach.js, par porte. « erledigt » seulement si la chose est vraiment finie
 //    bestaetigen   facultatif : la question de la petite carte, SEULEMENT là où l'app la pose déjà (argent, suppression définitive)
 //  }
-//  FELD = { id?, frei?: true (peut rester vide), art: 'text' | 'tag' | 'uhrzeit' | 'zahl' | 'wahl', wort, vor?(dinge) → valeur proposée | 'heute', wahl?(dinge) → [[valeur, mot, raison?]], quelle?: nom d'une porte qui rend { wahl: [[valeur, mot, raison?]] } }
+//  FELD = { id?, frei?: true (peut rester vide), art: 'text' | 'tag' | 'uhrzeit' | 'zahl' | 'wahl', wort, vor?(dinge) → valeur proposée | 'heute', wahl?(dinge) → [[valeur, mot, raison?, knopf? (le mot du bouton plein quand ce choix est pris)]], quelle?: nom d'une porte qui rend { wahl: [[valeur, mot, raison?]] } }
 //    « Andere Baustelle », « Wer springt ein » : art 'wahl' avec quelle (la porte reçoit { dinge: [id], namen: { [id]: nom montré } })
 //
 //  DING = { id, name?, leute?, namen?, tag?, auch?, dran?, grund? }
@@ -51,6 +51,8 @@
 //    app → page  { art: 'loesung-wahl-da', nr, wahl: [[valeur, mot, raison?]] }
 //    page → app  { art: 'loesung-tun', nr, ursache, loesung, dinge, eingabe? }            L'APPUI. Agit sur exactement ces Dinge
 //    app → page  { art: 'loesung-stand', nr, ok, getan, nicht, text, namen, hinweis, worte: { [ding.id]: mot }, zurueck: true | false, oeffnen?: { text, pfad, schirm, seg, anker, monat } }
+//    page → app  { art: 'dossier-lesen', nr, ursache, dinge: [DING], neu?: true }         le dossier (zwilling:dossier_1225) ; neu : « Neu lesen », repart vers le serveur
+//    app → page  { art: 'dossier-stand', nr, ursache, da, fertig, loesungen: [{ id, knopf, wirkung, beste }], frist: 'Nur bis …' | '', machbar: dossierMachbarkeit1225.js | null, fehler? }   deux ou trois fois ; `fertig` ferme la question
 //    app → page  { art: 'loesung-laeuft', nr }                                            toutes les 20 secondes tant que la porte travaille
 //    page → app  { art: 'loesung-zurueck', nr, von: <nr de l'appui> }                     → 'loesung-stand' avec zurueckgenommen: true
 //    app → page  { art: 'loesung-schon', nr, schon: { [ding.id]: { wort: 'erinnert, 23:12', am, von } } }      après « loesung-knoepfe », quand le serveur a répondu

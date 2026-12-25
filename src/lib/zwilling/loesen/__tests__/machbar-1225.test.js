@@ -9,6 +9,9 @@ const W = { drole: "chefin", name: "Test", jetzt: new Date() }, B = { ursache: "
 const L = [{ ...B, id: "uhrzeit-a", haupt: true, kann: "kann" }, { ...B, id: "uhrzeit-b", eingabe: { art: "wahl", wort: "Wer", quelle: "liste" } }, { ...B, id: "uhrzeit-c" }], D = [{ id: "schicht:1-1" }, { id: "schicht:2-2" }];
 const mach = async (tueren, dinge = D) => { loesungenSetzen(L); tuerenSetzen(tueren); const geht = await machbarLesen({ ursache: "uhrzeit", dinge, wer: W }), k = knoepfeFuer("uhrzeit", dinge, W, { geht }); return { oben: k.knoepfe.filter((x) => /^uhrzeit/.test(x.id)).map((x) => [x.id, x.dinge.length, x.haupt]), zeile: Object.fromEntries(Object.entries(k.zeilen).map(([i, l]) => [i, l.map((x) => x.id).filter((x) => /^uhrzeit/.test(x))])) }; };
 describe("Der Zwilling löst · was hier nichts ausrichtet", () => {
+  it("fällt der erste Weg weg, steht nie ein Nein oder ein Verlust vorn : eher die Aufgabe", async () => {
+    loesungenSetzen([L[0], { ...B, id: "uhrzeit-verloren" }]); tuerenSetzen({ kann: async () => [] }); const geht = await machbarLesen({ ursache: "uhrzeit", dinge: D, wer: W }), k = knoepfeFuer("uhrzeit", D, W, { geht }).knoepfe; expect(k[0].id).toMatch(/^aufgabe-/); expect(k.map((x) => x.id)).toContain("uhrzeit-verloren");
+  });
   it("nur dort, wo es geht ; geht es nirgends, rückt der nächste Weg an die erste Stelle", async () => {
     const eins = await mach({ kann: async () => ["schicht:1-1"], liste: async () => [["a", "A"]] }); expect(eins.oben[0]).toEqual(["uhrzeit-a", 1, true]); expect(eins.zeile["schicht:2-2"]).toEqual(["uhrzeit-b", "uhrzeit-c"]);
     const kein = await mach({ kann: async () => [], liste: async () => [["a", "A"]] }); expect(kein.oben).toEqual([["uhrzeit-b", 2, true], ["uhrzeit-c", 2, false]]);

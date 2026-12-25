@@ -1,7 +1,7 @@
 // Z1 · D1 (13.12.2026), 24.12 : les lignes de la bande du module, dans leur propre fichier — BandPremium.jsx et BandImBlock.jsx (seite:ein_block_1224) dessinent les mêmes.
 import { genauHin } from "../etape5/genauHin1224.js"; import { useState } from "react";
 import { tt } from "../../../i18n.js"; import { ausfallVorbei } from "../../../lib/ausfallVorbei1224.js";   // A1 24.12 : pas de remplaçant pour un jour passé
-import { warumKette, fadenObjekt } from "../etape5/gesten.js"; import { BandFaden } from "../conceptReste/FadenPremium.jsx"; import BandReste from "../conceptReste/BandReste.jsx";
+import { warumKette, warumZeilen, fadenObjekt } from "../etape5/gesten.js"; import { BandFaden } from "../conceptReste/FadenPremium.jsx"; import BandReste from "../conceptReste/BandReste.jsx";
 import VerbundenKnopf from "../../smart/components/VerbundenKnopf.jsx"; import AbwesenheitErsatz from "../q2/AbwesenheitErsatz.jsx";   // Z1 Q2 ligne 93 (AUS : rien)
 import { ZpAktion, ZpListe, ZpZeile, ZpStatus } from "./Teile.jsx"; import { ohneStundenwert } from "../grenzenL7/ohneStundenwert.js";   // L7 (13.12) : « ohne Stundenwert » (AUS : rien)
 
@@ -15,7 +15,7 @@ const SCHWERE = { rot: "gefahr", orange: "warn", info: "info" };
 const KETTE_WORT = Object.freeze({ fakt: "Festgestellt", ursache: "Ursache", ungemessen: "Nicht gemessen", ausloeser: "Auslöser", katalog: "Im Katalog", erstes: "Erstes Ereignis" });
 
 export function ZpWarum({ e, schutz }) {
-  const k = warumKette(e, { schutz });
+  const k = warumZeilen(warumKette(e, { schutz }), e.text);
   return (
     <details className="zp-warum" data-geste="warum">
       <summary>{tt("Warum?")}</summary>

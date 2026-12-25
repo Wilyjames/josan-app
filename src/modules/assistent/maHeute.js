@@ -26,8 +26,7 @@
 // ============================================================
 import { fragenAn } from "../../lib/assistent/wissen/fragen/schalter.js";
 import { readFromKarte } from "../../data/backendFlag.js";
-import { weekEinsaetze } from "../../lib/woche.js";
-import { dayDate, revDate } from "../../lib/dates.js";
+import { meineSchichten } from "./meineSchichten1225.js"; export { meineSchichten };
 import { ttFor } from "../../i18n.js";
 import { versFuerTag } from "../ma/maVers.js";
 import { feierabendWort } from "../smart/tagesvers.js"; import { VORLESEN, vorleseSatz, maGeste } from "./voll1224/ma.js";
@@ -71,27 +70,6 @@ const tag0 = (d) => { const x = new Date(d); x.setHours(0, 0, 0, 0); return x; }
 const ZWEI = (n) => String(n).padStart(2, "0");
 const TAGE = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
 const datumWort = (d) => `${TAGE[d.getDay()]} ${ZWEI(d.getDate())}.${ZWEI(d.getMonth() + 1)}.`;
-
-/** Les Schichten de CETTE personne dans les semaines lues, datées, triées.
- *  `null` = plan non transmis (trois états : jamais un « rien » inventé). */
-export function meineSchichten(wochen, person) {
-  if (!Array.isArray(wochen)) return null;
-  const name = String((person && person.name) || "").trim();
-  const maId = String((person && person.maId) || "").trim();
-  if (!name && !maId) return null;
-  const out = [];
-  for (const w of wochen) {
-    if (!w || !revDate(w.monday)) continue;
-    for (const e of weekEinsaetze(w)) {
-      const meins = (maId && e.maId && e.maId === maId) || (!(maId && e.maId) && name && e.name === name);
-      if (!meins) continue;
-      const datum = dayDate(w.monday, e.tag);
-      if (!datum) continue;
-      out.push({ datum, baustelle: e.baustelle || "—", uhrzeit: e.uhrzeit || "", funktion: e.funktion || "" });
-    }
-  }
-  return out.sort((a, b) => a.datum - b.datum);
-}
 
 const zeile = (s) => [datumWort(s.datum), s.uhrzeit, s.baustelle, s.funktion].filter(Boolean).join(" · ");
 
