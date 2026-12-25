@@ -10,6 +10,6 @@ export function katalogFrage(text, drole = null) { const e = katalogWort(text, d
 /** Steht der Satz so im Katalog ? Dann wird er nie in zwei Fragen oder zwei Bitten geteilt. */
 export const istKatalogSatz = (text) => index().has(kahl(text));
 /** Im Lohn sind « Reklamationen » die Stunden (Absicht, kunden-1223.test.js). */
-const ABSICHT = new Set(["lohn|qm-f8"]);
+const ABSICHT = new Set(["lohn|qm-f8"]), GENAU = new Set(["qm-f16", "fuel-f3"]);   // GENAU : hier las die freie Regel desselben Bereichs eine andere Frage
 /** `gelesen` : was die freien Regeln daraus machten. Blieben sie im selben Bereich (oft mit mehr Angaben), gilt ihre Lesart ; sonst die Nummer des Katalogs. */
-export function katalogFest(text, gelesen, drole) { const e = katalogWort(text, drole), f = e && katalogFrage(text, drole); if (!f || ABSICHT.has(`${drole}|${e.id}`)) return gelesen; const id = (/^⇢([a-z]+)-f\d+/u.exec(gelesen) || [])[1]; return id && e.id.startsWith(`${id}-`) ? gelesen : f; }
+export function katalogFest(text, gelesen, drole) { const e = katalogWort(text, drole), f = e && katalogFrage(text, drole); if (!f || ABSICHT.has(`${drole}|${e.id}`)) return gelesen; const id = (/^⇢([a-z]+)-f\d+/u.exec(gelesen) || [])[1]; return id && !GENAU.has(e.id) && e.id.startsWith(`${id}-`) ? gelesen : f; }
