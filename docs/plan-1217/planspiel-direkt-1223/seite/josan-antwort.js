@@ -40,7 +40,7 @@ const JOSANHIER = (() => {
   };
   const EIGEN = [
     [/^welche baustellen (sind|laufen|arbeiten)( heute| gerade)*( aktiv)?$|^wo (wird|arbeiten wir) heute( gearbeitet)?$/, kachel('orte', null, 'Baustellen heute')],
-    [/^(welche|wie viele) schichten sind( heute| gerade| diese woche| noch)* (unbesetzt|nicht besetzt|offen besetzt)$/, unbesetzt],
+    [/^(welche|wie viele) schichten sind( heute| gerade| diese woche| noch)* (unbesetzt|nicht besetzt|offen besetzt)$|^welche schichten sind( heute| gerade| diese woche| noch)* (offen|frei)$/, unbesetzt],
     [/^(welche|wie viele) schichten sind( diese woche| noch)* nicht bestatigt$/, gare(3)],
     [/^welche ist zeiten (sind|fehlen)( noch)?( offen)?$/, gare(4)],
     [/^(wie viele|welche) (leistungsnachweise|ln) fehlen( noch| uns| diese woche)*$/, kachel('ln', null, 'Fehlende Leistungsnachweise dieser Woche')],

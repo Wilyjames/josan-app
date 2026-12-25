@@ -38,7 +38,7 @@ const JOSAN = (() => {
     if (parent === window) return sagt('Wily antwortet in der App. Diese Seite ist ohne die App geöffnet.');
     clearTimeout(WART); const nr = ++NR; sagt('Wily wird geöffnet …');
     WART = setTimeout(() => { if (nr === NR) sagt('Die App hat nicht geantwortet. Deine Frage wurde nicht gestellt.'); }, 3000);
-    parent.postMessage({ art: 'josan-frage', nr, text: t, ...offenerFall() }, location.origin);
+    parent.postMessage({ art: 'josan-frage', nr, text: t, ...(typeof STIMME !== 'undefined' && STIMME.dran() ? { gesprochen: true } : {}), ...offenerFall() }, location.origin);
   }
   /* Der offene Fall reist mit der Frage: Josans Antwort spricht dann auch über ihn. */
   const offenerFall = () => (hatFall() && FALLE(S.fall) && (S.modus === 0 || S.modus === 2) ? { fall: { id: S.fall, titel: String(F().f.ti || '').slice(0, 200) } } : {});
