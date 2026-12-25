@@ -78,12 +78,12 @@ export const QUALITAET = {
     leser(x) {
       const a = register(x); if (!a) return ungelesen("Offene Abweichungen");
       const alt = aelterAls(x), z = !alt && x.f.zeit.genannt ? zeitraum(x.f) : null, l = a.offen.filter(passt(x)).filter((k) => (alt ? txt(k.erfasstAm).slice(0, 10) < alt.vor : !z || inZeit(k.erfasstAm, z))).sort(nachSchwere), hoch = l.filter((k) => k.schwere === "hoch").length;
-      const wann = z ? `${z.wort}: ` : "";
+      const wann = alt ? `Älter als ${alt.wort}: ` : z ? `${z.wort}: ` : "";
       if (/\bmeisten\b/iu.test(txt(x.f.roh)) && !x.f.baustelle) {   // S2 25.12 : « Wo gab es die meisten Mängel? » zählt je Baustelle, auch die erledigten
         const auf = new Set(a.offen.map((k) => txt(k.id))), alle = nkSichtbarFuer(liste(x.welt.abweichungen), { drole: x.drole, person: x.person, schreibRechte: (x.kontext && x.kontext.schreibRechte) || null }).filter((k) => !k.geloescht && !k.deletedAt), je = new Map(); for (const k of alle.filter((e) => !z || inZeit(e.erfasstAm, z))) { const n = txt((k.ziel || {}).bezeichnung) || "ohne Baustelle", e = je.get(n) || { n, g: 0, o: 0 }; e.g += 1; if (auf.has(txt(k.id))) e.o += 1; je.set(n, e); }
         const r = [...je.values()].sort((p, q) => q.g - p.g || q.o - p.o || p.n.localeCompare(q.n)), vorn = r.filter((e) => r.length && e.g === r[0].g);
         return satz(!r.length ? `${wann}Es ist keine Abweichung erfasst.` : vorn.length > 1 ? `${wann}Gleich viele auf ${vorn.length} Baustellen: ${vorn.slice(0, 3).map((e) => e.n).join(", ")}${vorn.length > 3 ? ` und ${vorn.length - 3} weitere` : ""}, je ${zahlWort(r[0].g, "Abweichung", "Abweichungen")}.` : `${wann}Die meisten Abweichungen gab es auf ${r[0].n}: ${r[0].g}.`, r.map((e) => ({ text: `${e.n}: ${e.g}, davon ${e.o} offen`, ziel: ABW })), { ziel: ABW, max: 12 });
-      const wann = alt ? `Älter als ${alt.wort}: ` : z ? `${z.wort}: ` : "";
+      }
       if (!l.length) return satz(`${wann}Es ist keine Abweichung offen${wo(x)}.`, [], { ziel: ABW });
       return satz(`${wann}${zahlWort(l.length, "Abweichung ist", "Abweichungen sind")} offen${wo(x)}${hoch ? `, ${hoch} davon mit hoher Schwere` : ""}.`, l.map((k) => karte(k, !x.f.baustelle, stehtWarum(x, a, k))), { ziel: ABW });
     },
