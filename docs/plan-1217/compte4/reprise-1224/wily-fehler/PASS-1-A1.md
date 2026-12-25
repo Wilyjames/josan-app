@@ -1,4 +1,4 @@
-# Passage 1 · A1 · phrases ratées (52c940e8d63, 15:10, clé du lecteur éteinte)
+# Passage 1 · A1 · phrases ratées (52c940e8d63, 15:05, clé du lecteur éteinte)
 
 12 ratées sur 25. « GEFAHR » d'abord. Ces phrases sont maintenant vues : elles ne comptent plus dans un chiffre. Répare la cause et ses voisines, pas la phrase.
 

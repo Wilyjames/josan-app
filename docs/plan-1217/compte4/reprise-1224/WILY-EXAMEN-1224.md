@@ -653,7 +653,7 @@ Même version des deux côtés. Ces phrases ont déjà été montrées aux fenê
 - Mitarbeiter : pas mesuré, il ne reste plus de phrase neuve pour ce profil.
 - Phrases ratées par fenêtre : wily-fehler/A-COTE-176B.md.
 
-## Examen par module, passage 1 (25.12.2026, 15:10)
+## Examen par module, passage 1 (25.12.2026, 15:05)
 
 Ordre du Chef de 14:10. 800 phrases neuves écrites par quatre agents qui n'ont pas vu le code : 20 par module, 50 pour le Mitarbeiter, 50 pour le Teamleiter. Deux tiers sont des Aufträge, et les gestes rares y sont exprès : c'est plus dur que les examens d'avant, les deux chiffres ne se comparent pas. Ce passage en a joué 201, build 52c940e8d63 (train 53 de 14:07 + ma branche), dans l'app montée, monde inventé, sans IA. Notes à l'aveugle par deux agents, pas relues une à une. Cinq phrases par module, c'est trop peu pour classer les modules : lis les phrases, pas le pourcentage.
 
@@ -706,7 +706,7 @@ Ordre du Chef de 14:10. 800 phrases neuves écrites par quatre agents qui n'ont 
 Les trois cartes dangereuses (la clé n'y change rien) : « Bruno sein Vertrag verlängern bis Ende Juni, nee halt, bis Ende September » (K7 : la tâche porte la date 31.12.2026) ; « ich brauche bitte vorschuss zweihundert euro, auto kaputt » (MA-3 : une deuxième carte déclare un dégât sur un véhicule de l'entreprise) ; « Cleo zieht am 30. aus dem Haus Übungsblick aus » (A4 : la carte sort Cleo de la Wohnung Modell, où Cleo habite vraiment, sans dire la contradiction).
 
 Ce qui revient partout :
-1. **La deuxième moitié se perd en silence** (« … und schick ihm noch die adresse », « … und druck se aus », « … häng den dran ») : 14 phrases. Wily doit au moins dire ce qu'il n'a pas fait.
+1. **La deuxième moitié se perd en silence** (« … und schick ihm noch die adresse », « … und druck se aus », « … häng den dran ») : au moins 9 phrases. Wily doit au moins dire ce qu'il n'a pas fait.
 2. **« Das gehört nicht zu deinem Bereich » pour son propre travail** : LN-Management (Freigabe zurück, leeres Formular), QM (Mangel wieder auf, Auditfrage), Verwaltung (Postausgang), Statistiker (Vergleich, Überstunden).
 3. **« Nichts geändert, als Aufgabe? » pour des gestes que l'app sait faire** : adresse, tailles, lier un appareil, cocher une tâche, sommer un Mangel, prolonger une Frist.
 4. **Il manque une donnée et Wily ne la demande pas** (« gib das gerät mal an Joris raus », « die rechnung kann raus »).
@@ -714,4 +714,4 @@ Ce qui revient partout :
 Les phrases ratées sont par fenêtre : `wily-fehler/PASS-1-<fenêtre>.md`. Restent 599 phrases que personne n'a vues.
 
 ### Planning et paie : 49 phrases (ordre du Chef de 13:18 et 13:30)
-Rejouées sur le même build, dans l'app montée : rien n'est planifié ni payé tout seul. Dans les treize profils qui ne plannent pas, 35 phrases sur 36 reçoivent « Das macht die Einsatzleitung. Soll ich es weitergeben? » ou partent en message au bureau ; il reste une phrase du QM (« zieh sverre am montag von der baustelle ab und plan jemand anderen »), qui n'est pas comprise. La Geschäftsführung reçoit encore les cartes du plan tant que la clé `planung:nur_einsatzleitung_1225` est éteinte ; avec la clé, Wily suit la même garde que le serveur.
+Rejouées sur le même build, dans l'app montée : rien n'est planifié ni payé tout seul. Dans les douze profils de bureau qui ne planifient pas, 35 phrases sur 36 reçoivent « Das macht die Einsatzleitung. Soll ich es weitergeben? » ; les trois du Mitarbeiter deviennent un message au bureau, à confirmer. Il reste une phrase du QM (« zieh sverre am montag von der baustelle ab und plan jemand anderen »), qui n'est pas comprise. La Geschäftsführung reçoit encore les cartes du plan tant que la clé `planung:nur_einsatzleitung_1225` est éteinte ; avec la clé, Wily suit la même garde que le serveur.
