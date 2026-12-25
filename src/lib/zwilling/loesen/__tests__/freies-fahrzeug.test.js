@@ -1,0 +1,72 @@
+// A4 (25.12.2026) — « Fahrzeug fehlt im Wochenplan » und das « Fahrzeug-Problem » einer Fahrgemeinschaft : ein Druck, ein wirklich freies Fahrzeug, und zurück. Echte Register, echte Türen, echte Repositories auf dem Speicher ; alles erfunden.
+import { it, expect, vi, beforeEach, afterEach, describe } from "vitest";
+import { MEM, setDemo } from "../../../storage.js"; import { schalterLeserSetzen } from "../../../schalterKarte.js";
+const KARTE = {}; vi.mock("../../../../data/backendFlag.js", async (o) => ({ ...(await o()), readFromKarte: () => KARTE, schalterAn: (k) => KARTE[k] === "an" }));
+const PLAN = vi.hoisted(() => ({ weeks: [] })); vi.mock("../../../../data/repositories/planung.js", async (o) => ({ ...(await o()), planungRepository: { listWeeks: async () => PLAN.weeks.map((w) => w.tag) }, wochenLesen: async () => PLAN.weeks }));
+const POST = vi.hoisted(() => ({ da: [] })); vi.mock("../../../../modules/notifications/repository.js", async (o) => { const m = await o(); return { ...m, notificationsRepository: { ...m.notificationsRepository, sende: async (n) => { POST.da.push(n); return n; }, zurueckziehen: async (id) => { POST.da = POST.da.filter((n) => n.id !== id); } } }; });
+schalterLeserSetzen(() => KARTE);
+const { LOESUNGEN, ressourcenWissenSetzen } = await import("../u-ressourcen.js"), { TUEREN } = await import("../u-ressourcen-tueren.js"), { loesungenSetzen, knoepfeFuer } = await import("../register.js"), { ausfuehren, zuruecknehmen, tuerenSetzen, machbarLesen } = await import("../ausfuehren.js");
+const { FUHRPARK_KEY } = await import("../../../../modules/fuhrpark/repository.js"), { FAHRG_KEY, FAHRGN_KEY, FAHRG_PROBLEM_KEY } = await import("../../../../modules/fahrgemeinschaft/repository.js"), { STAMMDATEN_KEY } = await import("../../../lohnsaetze.js");
+const JETZT = new Date("2026-12-24T09:00:00Z"), DO = "2026-12-24", FR = "2026-12-25", SA = "2026-12-26", st = (k) => { const x = MEM[k]; return typeof x === "string" ? JSON.parse(x) : x; };
+const F = () => st(FUHRPARK_KEY), fg = (id) => st(FAHRGN_KEY).fahrgemeinschaften.find((x) => x.id === id), pb = (id) => st(FAHRG_PROBLEM_KEY).probleme.find((x) => x.id === id), neu = () => F().zuordnungen.filter((z) => z.clientRequestId);
+const wer = (drole) => ({ drole, name: "Kim Büro", id: "k1", schreibRechte: null, jetzt: new Date() });
+const druck = async (loesung, dinge, drole, eingabe) => { const r = await ausfuehren({ ursache: "fahrzeug", loesung, dinge, eingabe, wer: wer(drole) }); return { ...r, weg: () => zuruecknehmen(r.zurueck, r.getan, wer(drole)) }; };
+const knoepfe = async (dinge, drole) => { const l = dinge.map((d) => (typeof d === "string" ? { id: d } : d)); return knoepfeFuer("fahrzeug", l, wer(drole), { geht: await machbarLesen({ ursache: "fahrzeug", dinge: l, wer: wer(drole) }) }); };
+const A = "stoerungen:kompass:fahrzeug_bedarf:fz-bedarf:2026-12-21:m1:2026-12-24_2026-12-25", B = "fz-bedarf:2026-12-21:m2:2026-12-25_2026-12-25", C = "fz-bedarf:2026-12-21:m3:2026-12-26_2026-12-26";
+beforeEach(() => {
+  ressourcenWissenSetzen(null); vi.useFakeTimers({ toFake: ["Date"], now: JETZT }); for (const k of Object.keys(MEM)) delete MEM[k]; setDemo(true); for (const k of Object.keys(KARTE)) delete KARTE[k]; POST.da = []; loesungenSetzen(LOESUNGEN); tuerenSetzen(TUEREN);
+  const zelle = (gemeldet, maId, tage) => ({ perDay: Array.from({ length: 7 }, (_, d) => (tage.includes(d) ? { gemeldet, maId, funktion: "100 SI", auto: "x" } : {})) }), kasten = (ort, pers) => ({ titles: Array(7).fill(ort), days: Array.from({ length: 7 }, () => ({ uhrzeit: "08:00-16:00" })), rows: [], mat: [], pers });
+  PLAN.weeks = [{ tag: "21.12-27.12.26", monday: "2026-12-21", blocks: [kasten("Hanau Hbf", [zelle("Alba Testmann", "m1", [3, 4])]), kasten("Testdorf BÜ", [zelle("Piet Entwurf", "m2", [4]), zelle("Dario Beispiel", "m3", [5])])] }];
+  MEM[STAMMDATEN_KEY] = { mitarbeiter: [["m1", "Alba Testmann"], ["m2", "Piet Entwurf"], ["m3", "Dario Beispiel"], ["m9", "Rosa Muster"]].map(([id, name]) => ({ id, name })) };
+  const W = (id, kennzeichen, r = {}) => ({ id, kennzeichen, name: "Kombi", typ: "auto", status: "verfuegbar", tuevBis: "2028-01-01", mitarbeiterId: null, ...r }), S = { nummer: "AB12345", klasse: "B", gueltigBis: "2030-01-10" };
+  MEM[FUHRPARK_KEY] = { fahrzeuge: [W("f1", "TT-A 1"), W("f2", "TT-B 2", { status: "werkstatt" }), W("f3", "TT-C 3", { tuevBis: "2026-12-24" }), W("f4", "TT-D 4"), W("f5", "TT-E 5"), W("f6", "TT-F 6", { typ: "bus", name: "Bus" }), W("f7", "TT-G 7", { mitarbeiterId: "m9" })],
+    zuordnungen: [{ id: "z7", fahrzeugId: "f7", mitarbeiterId: "m9", mitarbeiterName: "Rosa Muster", von: "2026-12-01", bis: null }], ereignisse: [{ id: "p1", typ: "panne", fahrzeugId: "f4", panneStatus: "gemeldet", datum: "2026-12-20", createdAt: "2026-12-20T08:00:00Z" }], versicherungen: [], fahrzeugAnfragen: [], fuehrerscheine: { m1: S, m2: S, m9: S } };
+  const G = (id, r) => ({ id, datum: FR, baustelle: "Hanau Hbf", status: "Bestätigt", fahrer: { maId: "m9", name: "Rosa Muster" }, mitfahrer: [{ maId: "m8", name: "Ute Probe" }], plaetze: 4, ...r });
+  MEM[FAHRGN_KEY] = { fahrgemeinschaften: [G("g1", { fahrzeugId: "f5" }), G("g2", { fahrzeugId: "f2", status: "Problem", fahrer: { maId: "m6", name: "Jan Vorlage" }, mitfahrer: ["a", "b", "c"].map((x) => ({ maId: `x${x}`, name: `Gast ${x}` })) })] };
+  MEM[FAHRG_PROBLEM_KEY] = { probleme: [{ id: "q1", fgId: "g2", typ: "fahrzeug_problem", text: "Fahrzeug ist in der Werkstatt", status: "offen", ts: "2026-12-23T08:00:00Z" }, { id: "q2", fgId: "g2", typ: "fahrer_ausgefallen", text: "Fahrer fällt aus", status: "geklaert", ts: "2026-12-22T08:00:00Z" }] };
+  MEM[FAHRG_KEY] = { fahrten: [] };
+}); afterEach(() => { vi.useRealTimers(); loesungenSetzen(null); tuerenSetzen(null); });
+
+describe("Fahrzeug fehlt im Wochenplan", () => {
+  it("die Knöpfe : zuteilen oder selbst wählen ; ohne Führerschein erst anfordern ; ohne Recht nur die Aufgabe", async () => {
+    const k = (await knoepfe([A], "fuhrpark")).knoepfe; expect(k.map((x) => x.id)).toEqual(["fahrzeug-bedarf-geben", "fahrzeug-bedarf-wahl", "aufgabe-fahrzeug"]); expect(k[0]).toMatchObject({ haupt: true, knopf: "Freies Fahrzeug zuteilen" });
+    expect((await knoepfe([C], "fuhrpark")).knoepfe.map((x) => x.id)).toEqual(["fahrzeug-bedarf-schein", "aufgabe-fahrzeug"]); expect((await knoepfe([A], "statistiker")).knoepfe.map((x) => x.id)).toEqual(["aufgabe-fahrzeug"]);
+    const r = await druck("fahrzeug-bedarf-schein", [C], "fuhrpark"); expect(r.getan).toEqual([C]); expect(POST.da).toMatchObject([{ an: "ma:m3", titel: "Führerschein bitte zeigen" }]); await r.weg(); expect(POST.da).toEqual([]);
+  });
+  it("zur Wahl steht nur, was an allen Tagen frei ist : keine Werkstatt, kein ablaufender TÜV, keine Panne, keine andere Fahrt, kein fremder Fahrer", async () => {
+    expect((await TUEREN.rsBedarfWahl({ dinge: [A] }, wer("fuhrpark"))).map((x) => x[0]).sort()).toEqual(["f1", "f6"]);
+  });
+  it("ein Druck für alle : jede Person ein anderes Fahrzeug, der Bedarf ist gedeckt, und zurück", async () => {
+    const r = await druck("fahrzeug-bedarf-geben", [A, B, C], "fuhrpark"); expect(r.getan).toEqual([A, B]); expect(r.nicht).toEqual([[C, expect.stringContaining("keinen gültigen Führerschein")]]); expect(r.text).toMatch(/^2 Fahrzeuge zugeteilt/);
+    expect(neu().map((z) => [z.mitarbeiterId, z.von.slice(0, 10), z.bis.slice(0, 10)])).toEqual([["m1", DO, FR], ["m2", FR, FR]]); expect(new Set(neu().map((z) => z.fahrzeugId))).toEqual(new Set(["f1", "f6"])); expect((await druck("fahrzeug-bedarf-geben", [A], "fuhrpark")).text).toBe("Alba Testmann hat inzwischen ein Fahrzeug.");
+    expect(await r.weg()).toMatchObject({ ok: true }); expect(neu()).toEqual([]);
+  });
+  it("die Schicht der Lage meint die Person, der dort das Auto fehlt ; selbst gewählt gilt die Wahl ; ist nichts frei, steht kein Knopf", async () => {
+    const r = await druck("fahrzeug-bedarf-wahl", ["schicht:2026-12-21:0-4"], "fuhrpark", "f6"); expect(r.namen).toEqual(["Alba Testmann: TT-F 6, 24.12.2026 bis 25.12.2026"]); expect(neu()).toMatchObject([{ fahrzeugId: "f6", mitarbeiterId: "m1" }]); await r.weg();
+    expect((await druck("fahrzeug-bedarf-wahl", [A], "fuhrpark", "f5")).text).toBe("Dieses Fahrzeug ist nicht mehr frei.");
+    const f = F(); f.fahrzeuge.forEach((x) => { x.status = "werkstatt"; }); MEM[FUHRPARK_KEY] = f; expect((await knoepfe([A], "fuhrpark")).knoepfe.map((x) => x.id)).toEqual(["aufgabe-fahrzeug"]); expect((await druck("fahrzeug-bedarf-geben", [A], "fuhrpark")).text).toContain("kein passendes Fahrzeug frei");
+  });
+  it("wer ein gesperrtes Fahrzeug hat, bekommt ein anderes, und damit ist der Bedarf gedeckt", async () => {
+    const f = F(); f.zuordnungen.push({ id: "z2", fahrzeugId: "f2", mitarbeiterId: "m1", mitarbeiterName: "Alba Testmann", von: "2026-12-01", bis: null }); f.fahrzeuge[1].mitarbeiterId = "m1"; MEM[FUHRPARK_KEY] = f;
+    const r = await druck("fahrzeug-bedarf-geben", [A], "fuhrpark"); expect(r.getan).toEqual([A]); expect((await druck("fahrzeug-bedarf-geben", [A], "fuhrpark")).text).toBe("Alba Testmann hat inzwischen ein Fahrzeug."); await r.weg(); expect(F().zuordnungen.find((z) => z.id === "z2").bis).toBe(null);
+  });
+});
+
+describe("Fahrzeug-Problem einer Fahrgemeinschaft", () => {
+  const P = { id: "problem:q1", name: "Fahrzeug nicht nutzbar" };
+  it("ein Druck : freies Fahrzeug mit genug Plätzen, Fahrt bestätigt, Problem geklärt, und alles zurück", async () => {
+    expect((await knoepfe([P], "fahrgemeinschaft")).knoepfe.map((x) => x.id)).toEqual(["fahrzeug-fahrt-wagen", "fahrzeug-fahrt-wahl", "aufgabe-fahrzeug"]); expect((await TUEREN.rsFahrtWahl({ dinge: [P.id] }, wer("fahrgemeinschaft"))).map((x) => x[0]).sort()).toEqual(["f1", "f6"]);
+    const r = await druck("fahrzeug-fahrt-wagen", [P.id], "fahrgemeinschaft"); expect(r).toMatchObject({ ok: true, getan: [P.id], text: "1 Fahrt hat ein anderes Fahrzeug, 10:00" }); expect(fg("g2").status).toBe("Bestätigt"); expect(["f1", "f6"]).toContain(fg("g2").fahrzeugId); expect(pb("q1").status).toBe("geklaert");
+    expect(await r.weg()).toMatchObject({ ok: true }); expect(fg("g2")).toMatchObject({ status: "Problem", fahrzeugId: "f2", plaetze: 4 }); expect(pb("q1").status).toBe("offen");
+  });
+  it("sind mehr Leute im Auto, kommt nur der Bus in Frage ; ist noch etwas anderes offen, bleibt die Fahrt auf Problem", async () => {
+    const g = st(FAHRGN_KEY); g.fahrgemeinschaften[1].mitfahrer = "abcdef".split("").map((x) => ({ maId: `x${x}`, name: `Gast ${x}` })); g.fahrgemeinschaften[1].plaetze = 8; MEM[FAHRGN_KEY] = g; const p = st(FAHRG_PROBLEM_KEY); p.probleme[1].status = "offen"; MEM[FAHRG_PROBLEM_KEY] = p;
+    const r = await druck("fahrzeug-fahrt-wagen", [P.id], "fahrgemeinschaft"); expect(fg("g2")).toMatchObject({ fahrzeugId: "f6", plaetze: 8, status: "Problem" }); expect(r.hinweis).toContain("noch etwas anderes offen"); expect([pb("q1").status, pb("q2").status]).toEqual(["geklaert", "offen"]); await r.weg(); expect(fg("g2").fahrzeugId).toBe("f2");
+  });
+  it("« Fahrzeug fährt wieder » nur, wenn es das darf ; eine vergangene oder geänderte Fahrt bleibt stehen", async () => {
+    expect((await druck("fahrzeug-fahrt-geklaert", [P.id], "fahrgemeinschaft")).text).toContain("TT-B 2 kann an diesem Tag nicht fahren"); const f = F(); f.fahrzeuge[1].status = "verfuegbar"; MEM[FUHRPARK_KEY] = f;
+    const r = await druck("fahrzeug-fahrt-geklaert", [P.id], "fahrgemeinschaft"); expect([fg("g2").status, fg("g2").fahrzeugId, pb("q1").status]).toEqual(["Bestätigt", "f2", "geklaert"]);
+    const g = st(FAHRGN_KEY); g.fahrgemeinschaften[1].fahrzeugId = "f1"; MEM[FAHRGN_KEY] = g; expect(await r.weg()).toMatchObject({ ok: false, text: expect.stringContaining("inzwischen geändert") }); expect(fg("g2").fahrzeugId).toBe("f1");
+    const q = st(FAHRG_PROBLEM_KEY); q.probleme[0].status = "offen"; MEM[FAHRG_PROBLEM_KEY] = q; g.fahrgemeinschaften[1].datum = "2026-12-22"; MEM[FAHRGN_KEY] = g; expect((await druck("fahrzeug-fahrt-wagen", [P.id], "fahrgemeinschaft")).text).toBe("Diese Fahrt ist schon vorbei."); expect(SA > FR).toBe(true);
+  });
+});

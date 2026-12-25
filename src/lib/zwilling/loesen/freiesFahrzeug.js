@@ -1,0 +1,107 @@
+// ============================================================
+//  DER ZWILLING LÖST · EIN FREIES FAHRZEUG (A4, 25.12.2026) — für « Fahrzeug fehlt im Wochenplan » und für das « Fahrzeug-Problem » einer Fahrgemeinschaft.
+//  Gerechnet wird wie im Bildschirm « Fahrzeugbedarf aus dem Wochenplan » (fuhrpark/planBedarf.js) : fahrbereit, TÜV bis zum letzten Tag, genug Plätze, niemand sonst eingetragen.
+//  Dazu, was dieser Bildschirm nicht sieht : eine offene Panne, und eine andere Fahrt, die dieses Auto an dem Tag schon hat. So steht nur zur Wahl, was wirklich frei ist.
+//  Nur lesen und rechnen ; geschrieben wird mit `periode…` und `fahrt…` durch die Türen des Fuhrparks und der Fahrgemeinschaft.
+// ============================================================
+import { anzeigeTag, berlinTag, dayDate, isoDay } from "../../dates.js";
+import { abHeute } from "../../abHeute1223.js";
+
+const L = (l) => (Array.isArray(l) ? l.filter(Boolean) : []), txt = (v) => String(v == null ? "" : v).trim(), klein = (v) => txt(v).normalize("NFC").toLowerCase().replace(/\s+/gu, " ");
+const kz = (f) => txt(f && f.kennzeichen) || txt(f && f.name) || "Fahrzeug", RUECK = "Im Zwilling zurückgenommen", ANDERS = "Das hat sich inzwischen geändert. Es wird nichts überschrieben.";
+const FG = () => import("../../../modules/fahrgemeinschaft/repository.js"), BEDARF = () => import("../../../modules/fuhrpark/planBedarf.js"), LEBT = ["Bestätigt", "Problem", "Änderung erforderlich"];
+const zeitraum = (b) => (b.von === b.bis ? anzeigeTag(b.von) : `${anzeigeTag(b.von)} bis ${anzeigeTag(b.bis)}`);
+
+/** Welche Autos an welchem Tag schon in einer Fahrt stehen : [{ datum, fahrzeugId, fahrer, id }]. */
+async function fahrten() {
+  const R = await FG(), [neu, hand] = await Promise.all([R.fahrgemeinschaftenRepository.liste(), R.fahrgemeinschaftRepository.liste()]);
+  return [...L(neu).filter((f) => LEBT.includes(f.status)).map((f) => ({ id: f.id, datum: f.datum, fahrzeugId: f.fahrzeugId, fahrer: txt(f.fahrer && f.fahrer.maId) })), ...L(hand).filter((f) => !f.deletedAt && !f.storniert).map((f) => ({ id: f.id, datum: txt(f.datum).slice(0, 10), fahrzeugId: f.fahrzeugId, fahrer: txt(f.fahrerId) }))].filter((f) => f.fahrzeugId && f.fahrzeugId !== "privat");
+}
+/** Freie Autos für { von, bis, maId, plaetzeNoetig }, das passendste zuerst. `ausser` : Kennungen, die nicht in Frage kommen ; `fahrtId` : die Fahrt, für die gesucht wird. */
+async function frei({ q, F, b, ausser = [], fahrtId = "" }) {
+  const [{ fahrzeugVorschlaege }, { offenePannen }] = await Promise.all([BEDARF(), import("../../../modules/assistent/voll1224/rsFuhrpark.js")]);
+  const weg = new Set([...ausser, ...F.filter((f) => f.id !== fahrtId && f.datum >= b.von && f.datum <= b.bis && !(b.maId && f.fahrer === b.maId)).map((f) => f.fahrzeugId)]);
+  return fahrzeugVorschlaege({ bedarf: b, fahrzeuge: L(q.fahrzeuge).filter((f) => !f.deletedAt && !weg.has(f.id) && !offenePannen(q, f.id).length), zuordnungen: L(q.zuordnungen), protokolle: L(q.protokolle), max: 50 });
+}
+const alsWahl = (l, q) => l.map((v) => { const f = L(q.fahrzeuge).find((x) => x.id === v.fahrzeugId) || v; return [v.fahrzeugId, [kz(f), txt(f.name) !== kz(f) ? txt(f.name) : ""].filter(Boolean).join(" · "), L(v.gruende).join(" · ")]; });
+
+// ---------- Fahrzeug fehlt im Wochenplan ----------
+/** Plan und Stamm einmal je Druck ; der Fuhrpark und die Fahrten vor jedem Schritt neu. */
+let LAEUFT = null;   // drei Knöpfe fragen gleichzeitig : eine Lesung, die gerade läuft, gilt für alle ; danach wird wieder frisch gelesen
+export async function bedarfWelt(HAUS, wer) {
+  const lese = LAEUFT || (LAEUFT = Promise.all([HAUS.plan(), import("../../lohnsaetze.js").then((m) => m.stammdatenLesen())]).finally(() => { LAEUFT = null; })), [weeks, stamm] = await lese;
+  return { weeks, stammdaten: stamm || {}, heute: berlinTag(wer.jetzt), jetzt: wer.jetzt };
+}
+/** Die offenen Bedarfe hinter einem Ding : « fz-bedarf:<Montag>:<Person>:<von>_<bis> » oder die Schicht, der das Auto fehlt. */
+async function bedarfe({ art, id }, W, q) {
+  const { fahrzeugBedarf, bedarfWochen } = await BEDARF(), alle = fahrzeugBedarf({ data: { weeks: W.weeks, stammdaten: W.stammdaten }, montage: bedarfWochen(W.jetzt), mitarbeiter: L(W.stammdaten.mitarbeiter), fahrzeuge: L(q.fahrzeuge).filter((f) => !f.deletedAt), zuordnungen: L(q.zuordnungen), protokolle: L(q.protokolle), fuehrerscheine: q.fuehrerscheine || {}, vorschlagMax: 0 }).filter((b) => b.bis >= W.heute);
+  if (art === "schicht") {
+    const m = /^(?:(\d{4}-\d\d-\d\d):)?(\d+)-([0-6])$/u.exec(id), montag = m && (m[1] || bedarfWochen(W.jetzt)[0]), w = m && W.weeks.find((x) => { const d = dayDate(x.monday, 0); return d && isoDay(d) === montag; }), b = w && L(w.blocks)[+m[2]], tag = w ? isoDay(dayDate(w.monday, +m[3])) : "", ort = klein(b && b.titles && b.titles[+m[3]]);
+    return ort ? alle.filter((x) => x.tage.some((t) => t.datum === tag && klein(t.baustelle) === ort)) : [];
+  }
+  const m = /^(\d{4}-\d\d-\d\d):(.+):\d{4}-\d\d-\d\d_\d{4}-\d\d-\d\d$/u.exec(id); return m ? alle.filter((b) => b.montag === m[1] && (b.maId || klein(b.name)) === m[2]) : [];   // die Person in ihrer Woche : die Tage dürfen sich seither verschoben haben
+}
+export const bedarfPerson = (id) => (/^\d{4}-\d\d-\d\d:(.+):\d{4}-\d\d-\d\d_\d{4}-\d\d-\d\d$/u.exec(id) || [])[1] || "";
+const OHNE_SCHEIN = (b) => `${b.name} hat keinen gültigen Führerschein in der App. Fordere ihn zuerst an.`;
+/** → { grund } oder { q, wahl: [{ b, l }] } : je Person die freien Autos. */
+async function bedarfFrei(t, W, HAUS) {
+  const q = await HAUS.lesen("rsFuhrpark"), l = await bedarfe(t, W, q), offen = l.filter((b) => b.status === "offen"); if (!offen.length) return { grund: l.length ? `${l[0].name} hat inzwischen ein Fahrzeug.` : "Dieser Bedarf steht nicht mehr im Plan." };
+  if (offen.some((b) => b.motive.includes("unbekannt"))) return { grund: `${offen[0].name} steht nicht in der Mitarbeiterliste.` }; const ohne = offen.find((b) => b.motive.includes("fuehrerschein")); if (ohne) return { grund: OHNE_SCHEIN(ohne), schein: true };
+  const F = await fahrten(), wahl = []; for (const b0 of offen) { const b = abHeute(b0), jetzt = b0.tage.map((x) => x.fahrzeugId).filter(Boolean); wahl.push({ b, l: await frei({ q, F, b, ausser: jetzt }) }); } return { q, wahl };
+}
+/** Ein Druck : jede Person bekommt das passendste freie Auto, keines zweimal. `selbst` : das gewählte. */
+export async function bedarfSchritte(t, W, HAUS, selbst = "") {
+  const x = await bedarfFrei(t, W, HAUS); if (x.grund) return x.grund; const vergeben = new Set(), schritte = [];
+  for (const { b, l } of x.wahl) {
+    const v = l.find((y) => !vergeben.has(y.fahrzeugId) && (!selbst || y.fahrzeugId === selbst)); if (!v) return selbst ? "Dieses Fahrzeug ist nicht mehr frei." : `Für ${b.name} ist ${zeitraum(b)} kein passendes Fahrzeug frei.`; vergeben.add(v.fahrzeugId);
+    schritte.push({ porte: "rsPeriode", wer: `${b.name}: ${kz(v)}, ${zeitraum(b)}`, args: { fahrzeugId: v.fahrzeugId, maId: b.maId, name: b.name, zeitVon: b.von, zeitBis: b.bis, ruf: `zwilling-bedarf-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}` } });
+  }
+  return schritte;
+}
+export async function bedarfWahl(t, W, HAUS) { const x = await bedarfFrei(t, W, HAUS); return x.grund || x.wahl.length !== 1 ? [] : alsWahl(x.wahl[0].l, x.q); }
+/** "frei" : ein Druck geht ; "schein" : erst der Führerschein ; "" : nichts frei, oder schon erledigt. */
+export async function bedarfKann(t, W, HAUS) { const x = await bedarfFrei(t, W, HAUS); return x.schein ? "schein" : !x.grund && x.wahl.every((y) => y.l.length) ? "frei" : ""; }
+
+const re = (a) => ({ rolle: a.profil, schreibRechte: a.schreibRechte });
+export async function periodeSetzen({ fahrzeugId, maId, name, zeitVon, zeitBis, ruf, von, ...a }, HAUS) { await (await HAUS.fuhr()).zuordnungPeriodeSpeichern({ fahrzeugId, mitarbeiterId: maId, mitarbeiterName: name, von: zeitVon, bis: zeitBis, akteur: von, clientRequestId: ruf, ...re(a) }); return { ok: true }; }
+export async function periodeWeg({ ruf, ...a }, HAUS) { const R = await HAUS.fuhr(), z = L((await R.uebersicht()).zuordnungen).find((x) => x.clientRequestId === ruf); if (!z) throw new Error("Diese Zuteilung ist nicht mehr da."); await R.zuordnungPeriodeLoeschen({ id: z.id, grund: RUECK, ...re(a) }); return { ok: true }; }
+
+// ---------- Fahrzeug-Problem einer Fahrgemeinschaft ----------
+/** → { grund } oder { p, fg, q, F, alle } : das offene Problem, seine Fahrt, der Fuhrpark. */
+async function fahrt(id, HAUS, wer) {
+  const R = await FG(), [probleme, fgs] = await Promise.all([R.fgProblemRepository.liste(), R.fahrgemeinschaftenRepository.liste()]), p = L(probleme).find((x) => x.id === id);
+  if (!p || p.typ !== "fahrzeug_problem") return { grund: "Dieses Fahrzeug-Problem gibt es nicht mehr." }; if (p.status !== "offen") return { grund: "Dieses Problem ist schon geklärt." }; const fg = L(fgs).find((x) => x.id === p.fgId); if (!fg) return { grund: "Zu diesem Problem steht keine Fahrt mehr." };
+  if (txt(fg.datum) < berlinTag(wer.jetzt)) return { grund: "Diese Fahrt ist schon vorbei." }; if (!LEBT.includes(fg.status)) return { grund: `Diese Fahrt steht auf „${fg.status}“.` };
+  return { p, fg, alle: L(probleme).filter((x) => x.fgId === fg.id && x.status === "offen"), q: await HAUS.lesen("rsFuhrpark") };
+}
+async function fahrtFrei(x) {
+  const { sitzplaetze } = await import("../../../modules/fahrgemeinschaft/logic.js"), n = L(x.fg.mitfahrer).length, b = { von: x.fg.datum, bis: x.fg.datum, maId: txt(x.fg.fahrer && x.fg.fahrer.maId), plaetzeNoetig: Math.max(1, n) };
+  return (await frei({ q: x.q, F: await fahrten(), b, ausser: [x.fg.fahrzeugId], fahrtId: x.fg.id })).filter((v) => sitzplaetze(L(x.q.fahrzeuge).find((f) => f.id === v.fahrzeugId)) >= n);
+}
+const bild = (fg) => [fg.fahrzeugId || "", fg.plaetze ?? "", fg.status].join("|"), wo = (fg) => `${fg.baustelle}, ${anzeigeTag(fg.datum)}`;
+/** Bleibt nur das Auto als Grund, dann ist die Fahrt danach wieder bestätigt. */
+const wiederGut = (x) => x.fg.status === "Problem" && !x.fg.fahrerFehlt && x.alle.every((p) => p.typ === "fahrzeug_problem");
+const NOCH = (x) => (x.fg.status === "Problem" && !wiederGut(x) ? "An dieser Fahrt ist noch etwas anderes offen. Sie steht deshalb weiter auf „Problem“." : "");
+const schritt = (x, neu, wer) => ({ porte: "rsFahrtWagen", wer, hinweis: NOCH(x), args: { fgId: x.fg.id, bild: bild(x.fg), neu, alt: neu ? { fahrzeugId: x.fg.fahrzeugId || null, plaetze: x.fg.plaetze ?? null } : null, gut: wiederGut(x), probleme: x.alle.filter((p) => p.typ === "fahrzeug_problem").map((p) => p.id) } });
+export async function fahrtSchritt(id, HAUS, wer, selbst = "") {
+  const x = await fahrt(id, HAUS, wer); if (x.grund) return x.grund; const l = await fahrtFrei(x), v = selbst ? l.find((y) => y.fahrzeugId === selbst) : l[0]; if (!v) return selbst ? "Dieses Fahrzeug ist nicht mehr frei." : `Für ${wo(x.fg)} ist kein Fahrzeug mit ${L(x.fg.mitfahrer).length + 1} Plätzen frei.`;
+  const { sitzplaetze } = await import("../../../modules/fahrgemeinschaft/logic.js"); return schritt(x, { fahrzeugId: v.fahrzeugId, plaetze: sitzplaetze(L(x.q.fahrzeuge).find((f) => f.id === v.fahrzeugId)) }, `${wo(x.fg)}: ${kz(v)}`);
+}
+export async function fahrtWahl(id, HAUS, wer) { const x = await fahrt(id, HAUS, wer); return x.grund ? [] : alsWahl(await fahrtFrei(x), x.q); }
+/** Das alte Auto fährt wieder : nur wenn der Fuhrpark das auch so sieht. */
+export async function fahrtGeklaert(id, HAUS, wer) {
+  const x = await fahrt(id, HAUS, wer); if (x.grund) return x.grund; const { wagenDerFahrt } = await import("../../../modules/fahrgemeinschaft/wagenDerFahrt1223.js"), w = wagenDerFahrt({ bestand: x.q, fg: x.fg, datum: x.fg.datum });
+  return w && (w.ungelesen || w.grund) ? `${txt(w.kennzeichen) || "Das Fahrzeug"} kann an diesem Tag nicht fahren: ${w.kurz || "nicht gelesen"}.` : schritt(x, null, wo(x.fg));
+}
+export async function fahrtSetzen({ fgId, bild: stand, neu, alt, gut, probleme, von }) {
+  const R = await FG(), fg = L(await R.fahrgemeinschaftenRepository.liste()).find((x) => x.id === fgId); if (!fg || bild(fg) !== stand) throw new Error(ANDERS); let nach = fg;
+  const warum = neu ? "Anderes Fahrzeug eingesetzt" : "Das Fahrzeug fährt wieder";
+  if (neu) nach = await R.fahrgemeinschaftenRepository.aendern(fgId, { ...neu, fahrzeuge: L((await (await import("../../../modules/fuhrpark/repository.js")).fuhrparkRepository.uebersicht()).fahrzeuge) }, von);
+  try { if (gut) nach = await R.fahrgemeinschaftenRepository.statusSetzen(fgId, "Bestätigt", von, warum); } catch (e) { if (neu) await R.fahrgemeinschaftenRepository.aendern(fgId, alt, von); throw e; }   // nie halb : entweder Auto und Stand, oder nichts
+  for (const id of probleme) await R.fgProblemRepository.geklaert(id, von, warum);
+  return { ok: true, bild: bild(nach) };
+}
+export async function fahrtZurueck({ fgId, alt, gut, probleme, ergebnis, von }) {
+  const R = await FG(), fg = L(await R.fahrgemeinschaftenRepository.liste()).find((x) => x.id === fgId); if (!fg || bild(fg) !== (ergebnis && ergebnis.bild)) throw new Error(ANDERS);
+  if (gut) await R.fahrgemeinschaftenRepository.statusSetzen(fgId, "Problem", von, RUECK); if (alt) await R.fahrgemeinschaftenRepository.aendern(fgId, alt, von); for (const id of probleme) await R.fgProblemRepository.wiederOeffnen(id, RUECK, von); return { ok: true };
+}
