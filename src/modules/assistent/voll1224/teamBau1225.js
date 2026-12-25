@@ -62,7 +62,7 @@ function lage(t, hat, an, { wen, tag }) {
   if (hat("^(?:wir\\s+)?(?:machen\\s+|haben\\s+)?(?:jetzt\\s+)?pause$") || hat("^pause\\s+(?:ist\\s+)?(?:vorbei|zu\\s+ende|fertig)$")) return { kopf: "Verstanden. Die Pause musst du mir nicht melden." };
   if (hat("^(?:(?:ich|wir)\\s+)?(?:steh\\w*\\s+)?(?:im\\s+)?stau\\b")) return "Wir stehen im Stau";
   if ((m = R("^(?:bitte\\s+)?(?:allen|alle|meinem\\s+team|dem\\s+team|(?:der\\s+)?gruppe)\\s+schreiben[\\s,:]+(.{3,})$").exec(t))) return `Sag allen, dass ${m[1]}`;
-  if ((m = R("^(?:(?:ich|wir)\\s+)?brauch\\w*\\s+(?:noch\\s+)?(?:einen\\s+)?(150er|100er|200er|sakra|sipo|bediener)(?:\\s+für)?(?:\\s+" + TAG + ")?$").exec(t))) return an(E, `Wir brauchen ${tag || "heute"} noch einen ${({ "150er": "Sakra", "100er": "Sipo", "200er": "Helfer" })[m[1].toLowerCase()] || gross(m[1].toLowerCase())}`);
+  if ((m = R("^(?:(?:ich|wir)\\s+)?brauch\\w*\\s+(?:noch\\s+)?(?:einen\\s+)?(150er|100er|200er|sakra|sipo|bediener)(?:\\s+für)?(?:\\s+" + TAG + ")?$").exec(t))) return an(E, `Wir brauchen ${tag || "heute"} noch einen ${({ "150er": "Sakra (150 SA)", "100er": "Sipo (100 SI)", "200er": "Helfer (200)" })[m[1].toLowerCase()] || gross(m[1].toLowerCase())}`);
   if (wen) {
     if (hat("\\b(?:besoffen|betrunken|bekifft|ohne\\s+helm|ohne\\s+weste|ohne\\s+psa|kein\\w*\\s+(?:helm|weste|schuhe|psa|ausweis)|vergessen|macht\\s+(?:nichts|nix|was\\s+(?:er|sie)\\s+will)|geht\\s+früher|muss\\s+(?:um|früher|weg|heim|nach\\s+hause)|geht\\s+nicht\\s+(?:ans\\s+telefon|ran)|will\\s+tauschen|tauschen)\\b")) return an(E, t);
     if (hat("^(?:ich\\s+)?erreich\\w*\\s+.*\\bnicht$")) return an(E, `Ich erreiche ${wen} nicht`);
