@@ -38,6 +38,7 @@
 //
 //  WER = { drole, name, id, schreibRechte, jetzt: Date }      donné par ausfuehren.js, jamais par la page
 //  ERGEBNIS = { getan: [ding.id], nicht: [[ding.id, raison]], text, namen?: [nom], hinweis?, zurueck: { porte, args } | null, oeffnen?: { text, view, lohnSeg?, anker?, monat? } }
+//    neu     facultatif true : rien n'est (tout) écrit parce que le plan avait changé ; la porte a relu et recalculé, les boutons se refont avec la solution suivante (ZWILLING-SMART-4, 25.12)
 //    worte   facultatif { [ding.id]: mot } : quand la même porte fait des gestes différents ; sinon le mot du bouton (danach.js)
 //    text    « 6 Personen erinnert, 23:12 » ; namen : la petite ligne dessous ; hinweis : une phrase de plus (« Ohne Zugang zur App … ») ; zurueck : une porte de TUEREN, gardée par l'app (la page ne reçoit que « il y a un retour »)
 //
@@ -55,7 +56,7 @@
 //    app → page  { art: 'dossier-stand', nr, ursache, da, fertig, loesungen: [{ id, knopf, wirkung, beste }], frist: 'Nur bis …' | '', machbar: dossierMachbarkeit1225.js | null, fehler? }   deux ou trois fois ; `fertig` ferme la question
 //    app → page  { art: 'loesung-laeuft', nr }                                            toutes les 20 secondes tant que la porte travaille
 //    page → app  { art: 'loesung-zurueck', nr, von: <nr de l'appui> }                     → 'loesung-stand' avec zurueckgenommen: true
-//    app → page  { art: 'loesung-schon', nr, schon: { [ding.id]: { wort: 'erinnert, 23:12', am, von } } }      après « loesung-knoepfe », quand le serveur a répondu
+//    app → page  { art: 'loesung-schon', nr, schon: { [ding.id]: { wort: 'erinnert, 23:12', am, von, relais?: 'liegt'|'zurueck'|'geprueft', offen? } }, satz? }      après « loesung-knoepfe », quand le serveur a répondu
 //    app → page  { art: 'loesung-beweis', nr, von: <nr de l'appui>, stand, satz, schritte: [{ id, da, wort }], offen: [[ding.id, raison]] }   la source relue, toute seule, plusieurs fois (beweis.js ; clé zwilling:dossier_1225)
 //                  stand : 'liest' | 'geprueft' (« Gelöst um 14:05 · geprüft ») | 'wartet' | 'offen' (le problème est encore ou de nouveau là : ses boutons reviennent, la ligne remonte) | 'ungelesen' (jamais un succès)
 //    page → app  { art: 'loesung-nachlesen', nr, von: <nr de l'appui> }                    « Neu lesen »

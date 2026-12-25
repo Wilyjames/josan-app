@@ -37,5 +37,5 @@ it("zweite Runde : Frage im Dialekt, höflich oder gemischt", () => {
 });
 it("die freien Sätze des Büros nehmen dem Mitarbeiter keine Karte weg", () => {
   schalterLeserSetzen(() => ({ "josan:zwilling_eins_1223": "an" }));
-  try { for (const q of ["Der Sakra ist nicht da", "hab neues handy", "meine nummer ist nicht mehr aktuell", "Schreib der Disposition: Push kommt nicht an"]) expect([q, nurFrage(q, null)]).toEqual([q, false]); expect(nurFrage("ist die Bestellung schon gekommen", "fuhrpark")).toBe(true); expect(nurFrage("Wann ist meine Schicht?", null)).toBe(true); } finally { schalterLeserSetzen(null); }
+  try { for (const q of ["Der Sakra ist nicht da", "hab neues handy", "meine nummer ist nicht mehr aktuell", "Schreib der Disposition: Push kommt nicht an"]) expect([q, nurFrage(q, null)]).toEqual([q, false]); expect(nurFrage("ist die Bestellung schon gekommen", { drole: "fuhrpark" })).toBe(true); expect(nurFrage("Wann ist meine Schicht?", null)).toBe(true); } finally { schalterLeserSetzen(null); }
 });
