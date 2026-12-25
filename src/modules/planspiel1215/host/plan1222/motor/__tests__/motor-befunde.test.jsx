@@ -42,6 +42,12 @@ describe("jamais « ruhig » sans avoir tout lu", () => {
     const s = S([], { innen: leer(), schichten: [p("2026-12-25"), p("2026-12-21"), p("2027-02-01"), p("2026-12-26", { storniert: true }), p("2026-12-27", { offenePosten: [] })] });
     expect(s.voraus.map((x) => x.titel)).toEqual(["1 Posten ohne Person: Muster Nord"]);
   });
+  it("aujourd'hui : la Schicht finie n'a plus besoin de personne ; en cours, de nuit ou sans heure, si (JUMEAU-2, 25.12.)", () => {
+    const h = "2026-12-25", um = (z) => new Date(`2026-12-25T${z}:00+01:00`), p = (von, bis) => ({ engagementId: `${von}-${bis}`, datum: h, baustelle: "Nord", offenePosten: ["SI"], storniert: false, von, bis }), l = [p("06:00", "14:00"), p("08:00", "18:00"), p("22:00", "06:00"), p("", "")];
+    const z = (jetzt, schichten = l, w = []) => befundeAus({ ...leer(), wochenplan: { objekte: w, nichtGelesen: [] } }, { heute: h, schichten, ...(jetzt ? { jetzt } : {}) }).liste.map((x) => x.id.replace("schirm:posten:", ""));
+    expect(z(um("13:59"))).toHaveLength(4); expect(z(um("14:00"))).toEqual(["08:00-18:00", "22:00-06:00", "-"]); expect(z(um("23:30"))).toEqual(["22:00-06:00", "-"]); expect(z(null)).toHaveLength(4);
+    const w = (uhrzeit) => [o("w1", "schicht", "luecke", { tag: h, uhrzeit })]; expect(z(um("15:00"), [], w("06:00-14:00"))).toEqual([]); expect(z(um("13:00"), [], w("06:00-14:00"))).toHaveLength(1); expect(z(um("23:00"), [], w("nicht gelesen"))).toHaveLength(1);
+  });
 });
 
 describe("chaque fait une seule fois", () => {

@@ -5,6 +5,7 @@
 //   · `regel` = la règle équivalente de la file : stoerungenModell n'en garde qu'un des deux, jamais les deux ;
 //   · une source absente, refusée ou lue en partie est nommée : la place n'est alors jamais « ruhig ».
 // ============================================================
+import { berlinTag, berlinTeile } from "../../../../../lib/dates.js";
 import { txt, obj, arr, mehrzahl, NICHT_GELESEN } from "./_form.js";
 
 /** Quel intérieur répond pour quelle place. Les autres places (g1, g3–g7, System) n'ont que les Meldungen de la file. */
@@ -17,9 +18,13 @@ export const POSTEN_TAGE = 14;
 const tag = (v) => (/^\d{4}-\d{2}-\d{2}/.test(txt(v)) ? txt(v).slice(0, 10) : null);
 const VORAUS_TAGE = 30;
 
+/** Heute, und schon zu Ende (Berliner Uhr) : dafür kommt niemand mehr. Eine Nacht endet erst morgen ; ohne Uhrzeit oder ohne `jetzt` gilt der ganze Tag (JUMEAU-2, 25.12.2026). */
+const zwei = (n) => String(n).padStart(2, "0"), uhrAus = (v) => { const m = /^(\d{1,2})[:.](\d{2})/.exec(txt(v)); return m ? `${zwei(m[1])}:${m[2]}` : ""; };
+function zuEnde(s, jetzt) { const von = uhrAus(s.von), bis = uhrAus(s.bis), u = jetzt && von && bis && bis > von && s.datum === berlinTag(jetzt) ? berlinTeile(jetzt) : null; return !!u && bis <= `${zwei(u.stunde)}:${zwei(u.minute)}`; }
+
 /** Un objet d'un intérieur → constat ou null. `h` = aujourd'hui (AAAA-MM-JJ). */
 const REGELN = Object.freeze({
-  wochenplan: (o, h) => (o.art === "schicht" && o.zustand === "luecke" && tag(o.werte.tag) >= h ? { titel: "Schicht, für die niemand eingeteilt ist", schwere: "rot", frist: tag(o.werte.tag), ursache: "Im Wochenplan steht für diesen Tag keine Person.", ziel: "plan" } : null),
+  wochenplan: (o, h, jetzt) => (o.art === "schicht" && o.zustand === "luecke" && tag(o.werte.tag) >= h && !zuEnde({ datum: tag(o.werte.tag), von: o.werte.uhrzeit, bis: txt(o.werte.uhrzeit).split(/\s*[-–]\s*/)[1] }, jetzt) ? { titel: "Schicht, für die niemand eingeteilt ist", schwere: "rot", frist: tag(o.werte.tag), ursache: "Im Wochenplan steht für diesen Tag keine Person.", ziel: "plan" } : null),
   verwaltung: (o, h) => { const d = o.art === "dokument" ? tag(o.werte.ablaufAm) : null; return !d || !["abgelaufen", "laeuft_ab"].includes(o.zustand) ? null
     : { titel: `Nachweis ${d < h ? "abgelaufen" : "läuft ab"}: ${o.titel}`, schwere: d < h && o.werte.sperrt === true ? "rot" : "orange", frist: d, seit: d < h ? d : null, ursache: d < h && o.werte.sperrt === true ? "Gesperrt, weil die Sperre für diesen Nachweis eingeschaltet ist." : "Der Nachweis wurde nicht erneuert. Erinnerung, kein Sperrgrund.", regel: "nachweis_laeuft_ab", ziel: "dokumente" }; },
   qm: (o) => (o.art === "einweisung" && o.zustand === "fehlt" ? { titel: "Einweisung fehlt", schwere: "rot", ursache: "Die Einweisung vor dem Einsatz ist nicht erledigt.", regel: "einweisung_fehlt", ziel: "qmcockpit" }
@@ -43,18 +48,19 @@ const REGELN = Object.freeze({
 });
 
 /** Les Posten sans personne des jours à venir (règle du lecteur V2 : une fonction demandée, aucun nom). `schichten` = schichtenAusWochen(). */
-function postenOffen(schichten, h) {
+function postenOffen(schichten, h, jetzt) {
   const bis = new Date(Date.parse(`${h}T00:00:00Z`) + POSTEN_TAGE * 86400000).toISOString().slice(0, 10);
-  return schichten.filter((s) => obj(s) && !s.storniert && s.datum >= h && s.datum <= bis && (arr(s.offenePosten) || []).length).map((s) => ({ id: `posten:${s.engagementId}`, titel: `${mehrzahl(s.offenePosten.length, "Posten", "Posten")} ohne Person: ${txt(s.baustelle) || "Baustelle nicht angegeben"}`,
+  return schichten.filter((s) => obj(s) && !s.storniert && s.datum >= h && s.datum <= bis && !zuEnde(s, jetzt) && (arr(s.offenePosten) || []).length).map((s) => ({ id: `posten:${s.engagementId}`, titel: `${mehrzahl(s.offenePosten.length, "Posten", "Posten")} ohne Person: ${txt(s.baustelle) || "Baustelle nicht angegeben"}`,
     schwere: "rot", frist: s.datum, ursache: "Im Wochenplan ist die Funktion verlangt, aber niemand eingeteilt.", ziel: "plan" }));
 }
 
 /**
  * @param innen { [domaene]: modèle de l'intérieur ou null } ; null = rien de lu
  * @param o     { heute, schichten } — schichten : null = pas lu ; laedt : la lecture est en cours
+ *              jetzt : l'heure ; une Schicht d'aujourd'hui déjà finie n'a plus besoin de personne
  * → { laedt, liste: [{ id, platz, titel, schwere, frist, seit, ursache, regel, ziel, wer }], quellen: { [platz]: { zustand: "voll"|"teil"|"nicht"|"laedt", fehlt: [texte] } } }
  */
-export function befundeAus(innen, { heute, schichten = null, laedt = false } = {}) {
+export function befundeAus(innen, { heute, schichten = null, laedt = false, jetzt = null } = {}) {
   const liste = [], quellen = {};
   for (const [platz, [d, name]] of Object.entries(PLATZ_QUELLE)) {
     const m = obj(innen) ? innen[d] : null;
@@ -66,11 +72,11 @@ export function befundeAus(innen, { heute, schichten = null, laedt = false } = {
     if (d === "wochenplan" && !arr(schichten)) fehlt.push("einzelne Posten");
     for (const o of m.objekte) {
       if (!obj(o)) continue;
-      const r = REGELN[d]({ ...o, werte: obj(o.werte) ? o.werte : {} }, heute);
+      const r = REGELN[d]({ ...o, werte: obj(o.werte) ? o.werte : {} }, heute, jetzt);
       for (const b of Array.isArray(r) ? r : r ? [r] : []) liste.push({ platz, frist: null, seit: null, regel: null, wer: null, ...b, id: `schirm:${o.id}${b.nr ? `:${b.nr}` : ""}` });
     }
     if (d === "wochenplan") {
-      if (arr(schichten)) for (const b of postenOffen(schichten, heute)) liste.push({ platz, seit: null, regel: null, wer: null, ...b, id: `schirm:${b.id}` });
+      if (arr(schichten)) for (const b of postenOffen(schichten, heute, jetzt)) liste.push({ platz, seit: null, regel: null, wer: null, ...b, id: `schirm:${b.id}` });
       const weg = new Set(m.objekte.filter((o) => o.art === "sperre" && tag(o.werte && o.werte.tag) === heute).map((o) => o.id)).size;   // combien, jamais qui ni pourquoi
       if (weg) liste.push({ id: "schirm:heute_weg", platz, titel: `Heute nicht da: ${mehrzahl(weg, "Person", "Personen")}`, schwere: "info", frist: heute, seit: null, ursache: "Im Wochenplan als abwesend eingetragen.", regel: null, wer: null, ziel: "plan" });
     }
