@@ -28,7 +28,7 @@ describe("Wily: der Teamleiter spricht von der Baustelle", () => {
   });
   it("quand et où on commence", () => {
     for (const q of ["Wann fangen wir morgen an?", "Wo müssen wir morgen hin?", "Wann geht es morgen los?"]) expect(texte(u(q)), q).toEqual(["Morgen beginnt die Arbeit je nach Baustelle.", "Musterstadt Gbf: 06:00 Uhr, 1 Person.", "Beispielhausen Bf: 07:00 Uhr, 2 Personen."]);
-    expect(texte(u("Wann fangen wir am Samstag an?"))[0]).toMatch(/keine Schicht/); expect(texte(u("Wann fangen wir morgen an?", { welt: { data: { weeks: [] } } }))[0]).toMatch(/nicht gelesen/); expect(u("Wo arbeiten wir nächste Woche?")).toBeNull();
+    expect(texte(u("Wann fangen wir am Samstag an?"))[0]).toMatch(/keine Schicht/); expect(texte(u("Wann fangen wir morgen an?", { welt: { data: { weeks: [] } } }))[0]).toMatch(/nicht gelesen/); expect(u("Wo arbeiten wir nächste Woche?").satz).toMatch(/^⇢plan-f50 /);
   });
   it("il manque quelqu'un : la Einsatzleitung est demandée ; qui planifie voit qui est libre", () => {
     const r = u("Ich brauche noch zwei Leute morgen"); expect(texte(r)[0]).toBe("Verstanden, morgen fehlen zwei Leute."); expect(fragen(r)[0]).toBe("Weise der Einsatzleitung eine Aufgabe zu: Für Beispielhausen Bf am 25.12.2026 fehlen noch zwei Leute. Bitte einteilen, bis 24.12.2026");
@@ -39,13 +39,14 @@ describe("Wily: der Teamleiter spricht von der Baustelle", () => {
   it("fini, heures, matériel, carburant, congé", () => {
     expect(texte(u("Wir sind fertig um vier"))).toEqual(["Verstanden, ihr seid fertig.", "Feierabend meldet jeder selbst in seiner App.", "Welches Team soll ich an den Feierabend erinnern?"]); expect(nach("Wir sind fertig um vier", "Musterstadt").satz).toMatch(/^Schick dem Team von Musterstadt Gbf am 24\.12\.2026 eine Nachricht: Bitte meldet/);
     expect(texte(u("Trag für alle acht Stunden ein"))[0]).toBe("Die Stunden trägt jeder selbst in seiner App ein."); expect(texte(u("Die Schienenzange fehlt"))[0]).toBe("Verstanden: Schienenzange fehlt."); expect(nach("Die Schienenzange fehlt", "ja").satz).toBe("Weise der Materialwirtschaft eine Aufgabe zu: Schienenzange fehlt, bitte Ersatz bereitstellen, bis 24.12.2026");
-    expect(u("Das Funkgerät ist kaputt")).toBeNull();   // le lot Ressourcen (A4) le prépare
+    expect(u("Das Funkgerät ist kaputt").satz).toMatch(/^Weise der Materialwirtschaft eine Aufgabe zu: Das Funkgerät ist kaputt/);   // MA-3 25.12 : beim Teamleiter wird daraus gleich die Aufgabe
      expect(nach("Wir brauchen Diesel", "ja").satz).toMatch(/^Weise der Kraftstoffabteilung/); expect(u("Ich will nächste Woche Urlaub").satz).toBe("Melde Urlaub");
   });
   it("une question ouverte n'avale pas une nouvelle Meldung ; ce qui répond à la question reste une réponse", () => {
     expect(texte(nach("Das Auto springt nicht an", "Wir stehen im Stau"))[0]).toBe("Verstanden, ihr kommt später."); expect(texte(nach("Das Auto springt nicht an", "XX-UE 101"))).toEqual(texte(u("Kaputt ist das Fahrzeug XX-UE 101")));
   });
-  it.each(["Wie viele Leute fehlen morgen?", "Wer fehlt heute?", "Die Rechnung fehlt", "Der Vertrag fehlt", "Mir fehlt eine Unterschrift", "Zeig mir die Stunden", "Trag die fehlenden Stundensätze ein", "Wer hat keinen Urlaub mehr?", "Der Plan ist fertig", "Die LN sind fertig", "Ich bin mit dem Bericht fertig", "Hat jemand den Tankbeleg?",
+  it("Wie viele Leute fehlen morgen? : une question au plan, jamais une annonce", () => { const r = u("Wie viele Leute fehlen morgen?"); expect(r.f).toBeUndefined(); expect(r.satz).toMatch(/^⇢plan-f50 /); });
+  it.each(["Wer fehlt heute?", "Die Rechnung fehlt", "Der Vertrag fehlt", "Mir fehlt eine Unterschrift", "Zeig mir die Stunden", "Trag die fehlenden Stundensätze ein", "Wer hat keinen Urlaub mehr?", "Der Plan ist fertig", "Die LN sind fertig", "Ich bin mit dem Bericht fertig", "Hat jemand den Tankbeleg?",
     "Wir brauchen den Tankbeleg", "Wie viel Diesel haben wir verbraucht?", "Erinnere alle, die noch nicht bestätigt haben", "Schick allen eine Nachricht: Frohe Tage", "Welches Material fehlt auf der Baustelle?", "Wann ist der nächste TÜV?", "Personal", "Danke"])("%s : le chemin d'hier", (q) => expect(u(q)).toBeNull());
   it("clé AUS : rien ne change", () => { an.wert = false; expect(u("Wir brauchen Diesel")).toBeNull(); });
 });

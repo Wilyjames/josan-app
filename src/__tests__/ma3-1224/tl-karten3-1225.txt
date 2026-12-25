@@ -1,0 +1,32 @@
+g:team|kannst du den jungs in probeheim stecken dass morgen erst um 8 losgeht
+g:team|mannschaft musterstadt: bitte alle psa komplett mitbringen
+nachricht-senden|enno soll mich mal anrufen
+nachricht-senden|schreib joris er soll den schlüssel vom container mitbringen
+g:bedarf|uns fehlt am montag einer in testdorf
+g:aufgabe|wir sind in probeheim zu wenig leute am dienstag
+g:plan-fremd|kann jemand für linus einspringen am montag
+g:fragen|enno kommt eine stunde später heute
+g:zeit-notiz|bei linus stimmt die pause von gestern nicht
+g:zeit-notiz|arvid hat gestern bis 17 uhr gearbeitet
+g:praesenz|joris war gestern gar nicht da
+g:praesenz|sverre hat gestern gefehlt ohne was zu sagen
+g:krank_eintragen|piet meldet sich krank bis mittwoch
+g:krank_eintragen|bruno hat ne au bis 8.1.
+g:aufgabe|cleo hat am 5.1. nen arzttermin
+plan-f50|was hat arvid diese woche noch vor sich
+plan-f50|wer ist morgen in musterstadt
+ln-f1|welche nachweise fehlen von meinem team
+erinnern|enno hat seinen nachweis noch nicht hochgeladen, erinner ihn mal
+g:ln|erinner alle an die nachweise
+g:aufgabe|bei bus 6 leuchtet die motorlampe
+g:aufgabe|kombi 4 hat nen platten
+g:aufgabe|kastenwagen 1 ist beim ausparken gegen den poller gekommen
+g:aufgabe|wir brauchen noch 10 warnleuchten in testdorf
+g:aufgabe|drei absperrgitter sind kaputt in musterstadt
+g:aufgabe|die 10 baken gehen zurück ins lager
+g:abweichung|in testdorf hat einer ohne weste gearbeitet
+g:aufgabe|der zaun in testdorf ist umgefallen, wer kümmert sich
+g:nk-erledigt|die maßnahme in testdorf ist durch, bitte prüfen
+g:aufgabe|merk dir dass enno nur frühschicht kann
+g:bedarf|kunde will zwei leute mehr in musterstadt ab montag
+g:aufgabe|enno hat seinen ausweis verloren

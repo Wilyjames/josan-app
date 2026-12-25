@@ -32,10 +32,10 @@ export const ZEILEN = [
   ["wi-f10", ["wie", "geld|kasse|finanzen|finanziell", "steht|sieht|stehen"], "ORT|PERSON|tank\\w*|lohn|noch|offen|draussen|aus", { nur: ["chefin", "master", "statistiker"], frage: true, zuerst: true, satz: "⇢wi-f10 Welche Rechnungen sind offen?" }],
   ["fuel-f4", ["was|wie viel|wieviel", "geben|gaben|ausgegeben|zahlen", "kraftstoff|sprit|diesel|benzin|tanken"], "PERSON", { frage: true, zuerst: true, statt: [/^.*$/u, (g) => `Was kostet der Kraftstoff ${(/(?:diesen|letzten|im|dieses|diese|letzte)\s.+?(?=\s+(?:für|aus)|[?.!]|$)/iu.exec(g) || ["diesen Monat"])[0]}?`] }],
   ["plan-f2", ["wer", "kann|konnte", TAG, "noch", "arbeiten|kommen|ran"], "fur|PERSON|ORT|als|einspringen", { frage: true, zuerst: true, statt: [/^.*?(?=(?:am|heute|morgen|übermorgen|nächste|diese)(?![\p{L}]))|\s+noch\s+(?:arbeiten|kommen|ran)/giu, (g) => (/^\s+noch/iu.test(g) ? "" : "Wer hat frei ")] }],
-  ["plan-f47", ["was|wie", "lauft|laufen|passiert|los", "ORT"], `viel|viele|prozent|stunden|kette\\w*|projekt\\w*|schief|falsch|PERSON|${TAG}`, { frage: true, zuerst: true, statt: [/^.*?\b(?:in|auf|bei|mit|von)\s+/iu, "Wie steht es um "] }],
+  ["plan-f47", ["was|wie", "lauft|laufen|passiert|los", "ORT"], `viel|viele|prozent|stunden|kette\\w*|projekt\\w*|schief|falsch|verbraucht|PERSON|${TAG}`, { frage: true, zuerst: true, statt: [/^.*?\b(?:in|auf|bei|mit|von)\s+/iu, "Wie steht es um "] }],
   ["nb-f2", ["bis wann|wie lange|wann", "ORT", "arbeiten wir|wird gearbeitet|feierabend|schluss|geht es los|anfang|los"], "PERSON|nach|mussen|fahr\\w*|schon|seit", { frage: true, zuerst: true, vor: true }],
   ["koo-f21", ["wer hat", "was", "gemacht|getan|erledigt"], "PERSON|ORT", { nur: LEITUNG, frage: true, zuerst: true, satz: "⇢koo-f21 Was ist heute passiert?" }],
-  ["plan-f23", ["wer", "sakra|sicherungsaufsicht|sicherungsposten|bup|bahnubergangsposten", TAG], "darf|kann|konnte|PERSON|ohne|fehlt|frei|bei uns", { frage: true, zuerst: true }],
+  ["plan-f23", ["wer", "sakra|sicherungsaufsicht|aufsicht|sicherungsposten|bup|bahnubergangsposten", TAG], "ORT|darf|kann|konnte|PERSON|ohne|fehlt|frei|bei uns", { frage: true, zuerst: true }],
   ["mat-f7", ["was|welches material|welche artikel", "mussen wir|muss ich|sollen wir|muss man", "bestellen|nachbestellen|kaufen|einkaufen"], "", { frage: true, zuerst: true }],
   // S2 25.12 (Güte der Antworten) : im Lohn meint « Minus » das Stundenkonto, nicht die Marge
   ["lohn-f8", ["wer|welche\\w*|bei wem", "minus|minusstunden"], "baustell\\w*|projekt\\w*|auftrag\\w*|kunden?|marge|lager", { nur: ["lohn"], satz: "⇢lohn-f8 Wer ist auf dem Stundenkonto im Minus? minus konto", zuerst: true, frage: true }],
@@ -87,6 +87,6 @@ export const ZEILEN = [
   ["plan-f46", ["^ (?:und )?wer", "kommt|kam|ist|war", "zu spat|verspatet"], "PERSON|rechnung|abgabe", { nur: ["qm", "material"], frage: true, zuerst: true, vor: true }],
   ["pers-f32", ["wie oft|wie viele tage|wie lange", "PERSON", "krank"], "noch|heute|bis wann", { nur: ["qm"], frage: true, zuerst: true, vor: true }],
   ["pers-f18", ["^ (?:welche|wessen|wer)", "vertrag|vertrage", "lauft|laufen", "aus|ab"], "PERSON|KUNDE|unterkunft|haus|miet\\w*|kunde\\w*", { nur: ["projektmanager"], frage: true, zuerst: true, vor: true }],
-  ["lohn-f4", ["^ (?:haben|hat)", "alle|jeder", "stunden|zeiten|ist zeiten|stundenzettel", "bestatigt|abgegeben|eingetragen|gemeldet|erfasst"], "PERSON|ORT|projekt\\w*", { frage: true, zuerst: true, vor: true, satz: "⇢lohn-f4 Welche Ist-Zeiten fehlen noch?" }],
+  ["lohn-f4", ["^ (?:haben|hat|sind)", "alle|jeder", "stunden|zeiten|ist zeiten|stundenzettel", "da|drin|vollstandig|komplett|bestatigt|abgegeben|eingetragen|gemeldet|erfasst"], "PERSON|ORT|projekt\\w*", { frage: true, zuerst: true, vor: true, satz: "⇢lohn-f4 Welche Ist-Zeiten fehlen noch?" }],
   ["unt-f1", ["^ (?:und )?wer", "wohnt", "weit weg|am weitesten|weitesten|zu weit"], "PERSON", { frage: true, zuerst: true, vor: true }],
 ];

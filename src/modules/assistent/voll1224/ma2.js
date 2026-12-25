@@ -46,14 +46,17 @@ export async function nachrichtLesen(o) {
 // ---- 4. une demande libre : au Teamleiter --------------------------------------------------------
 const DING = "handschuh\\S*|arbeitshose\\S*|hose\\S*|jacke\\S*|warnweste\\S*|weste\\S*|schuhe?|sicherheitsschuh\\S*|arbeitsschuh\\S*|stiefel|helm\\S*|brille|schutzbrille|gehörschutz|arbeitskleidung|schutzkleidung|schutzausrüstung|lampe\\S*|helmlampe|gurt\\S*|auffanggurt|kleidung|regenjacke|shirts?|t-shirts?|mütze|ausweis";
 async function anliegenLesen(o) {
-  const M = o.welt && o.welt.ma; if (!M || !txt(M.maId)) return ohneProfil; const text = satz1(kahl(o.satz).replace(/^(?:mein\s+anliegen:\s+)+/iu, "")), { einreichenAbteilungLabel } = await import("../../chat/einreichenZiel.js");   // les mêmes destinataires que le formulaire
+  const M = o.welt && o.welt.ma; if (!M || !txt(M.maId)) return ohneProfil; const text = satz1(kahl(o.satz).replace(/^(?:(?:mein\s+anliegen|schreib\s+der\s+disposition):\s+)+/iu, "")), { einreichenAbteilungLabel } = await import("../../chat/einreichenZiel.js");   // les mêmes destinataires que le formulaire
   return { zeilen: [["Antrag", "Sonstiges"], ["Dein Anliegen", text], ["Kommt an", einreichenAbteilungLabel("sonstiges")]], schritt: { porte: MA2_TUER.ANLIEGEN, args: { text: text.replace(/\.$/u, ""), ruf: rufNeu() }, text: "Dein Anliegen senden; die Antwort steht unter Anträge" } };
 }
 
 // ---- 5. une question au bureau (« Frag das Büro nach meinem Vertrag ») : une demande libre, la réponse revient sous Anträge ----
 const AN_BUERO = "(?:(?:im|das|die|den|der|dem|beim|bei|an|mal|bitte|doch)\\s+)*(?:büro|verwaltung|personal\\S*|lohn\\S*|disposition|dispo|einsatzleit\\S*|geschäftsführung|chef\\S*)";
 const FRAG = new RegExp(`^frag\\S*\\s+${AN_BUERO}(?:\\s+(?:mal|bitte|doch))*[,\\s:]+(nach|ob|wann|wie|warum|wieso|wo|was|wer|welche\\S*)\\s+(\\S.*)$`, "iu");
+/** « Frag das Büro: Überstunden » nennt nur das Thema, ohne Fragewort (MA-3 25.12, S5) : es fand die Karte « Nach der Verfügbarkeit fragen ». */
+const FRAG_THEMA = new RegExp(`^frag\\S*\\s+${AN_BUERO}\\s*:\\s+(\\S.*)$`, "iu");
 export function bueroFrage(satz) {
+  const th = FRAG.test(kahl(satz)) ? null : FRAG_THEMA.exec(kahl(satz)); if (th) { const x = txt(th[1]).replace(/^(?:wegen|zu[rm]?|über)\s+(?:(?:dem|der|den|des|die|das)\s+)?/iu, ""); return /\?$/u.test(x) ? `Meine Frage: ${satz1(x).replace(/\.$/u, "?")}` : `Ich habe eine Frage zu: ${satz1(x)}`; }
   const m = FRAG.exec(kahl(satz)); if (!m) return ""; const direkt = /^frag[^:]{0,60}:\s*(\S.*\?)\s*$/iu.exec(kahl(satz)); if (direkt) return `Meine Frage: ${satz1(direkt[1]).replace(/\.$/u, "?")}`; const [kern, ...rest] = m[2].split(/:\s+/u), dazu = txt(rest.join(": ")), k = txt(kern).replace(/[\s.!?]+$/u, ""); if (!k) return "";
   return `${m[1].toLowerCase() === "nach" ? `Ich habe eine Frage zu ${k}.` : `Ich möchte wissen, ${m[1].toLowerCase()} ${k}.`}${dazu ? ` ${satz1(dazu)}` : ""}`;
 }
@@ -89,7 +92,7 @@ const g = (id, titel, auftrag, re, lesen, nicht = null) => ({ id, titel, auftrag
 export const MA2_GESTEN = Object.freeze([
   g("ma_abend_aus", "Tägliche Nachricht beenden", "dauerauftrag-anlegen", ABEND_AUS, abendAusLesen),
   g("ma_abend", "Jeden Abend Bescheid geben", "dauerauftrag-anlegen", ABEND, abendLesen),
-  { ...g("ma_frage", "Frage an das Büro", "anliegen-senden", FRAG, frageLesen), re: { test: (s) => FRAG.test(kahl(s)) } },   // S5 25.12 : « Frag das Büro: Wann kommt die Jacke? » endet mit « ? » und ist doch ein Auftrag
+  { ...g("ma_frage", "Frage an das Büro", "anliegen-senden", FRAG, frageLesen), re: { test: (s) => FRAG.test(kahl(s)) || FRAG_THEMA.test(kahl(s)) } },   // S5 25.12 : « Frag das Büro: Wann kommt die Jacke? » endet mit « ? » und ist doch ein Auftrag
   g("ma_vorschuss", "Vorschuss beantragen", "vorschuss-beantragen", /^(?:(?:ich|beantrag\S*|stell\S*)\b.*\bvorschuss\b|vorschuss\b.*(?:\d|beantragen))/iu, vorschussLesen, /\b(?:wie\s+viel|habe\s+ich|bekommen)\b/iu),
   g("ma_nachricht", "Nachricht an die Disposition", "nachricht-disposition", AN_DISPO, nachrichtLesen, /\b(?:krankmeldung|tankbeleg|abweichung)\b/iu),
   g("ma_spaeter", "Verspätung melden", "nachricht-disposition", SPAETER, nachrichtLesen, /\b(?:kann|darf|möchte|vorschuss|urlaub|tausch\S*)\b/iu),

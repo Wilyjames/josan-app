@@ -434,6 +434,7 @@ html[data-komm-voll] .content>.zentrale{display:none!important}   /* !important 
 html[data-komm-voll] .shell:has(>.side){grid-template-columns:minmax(0,1fr)}
 html[data-komm-voll] .content:has(>#komm-maquette.teamapp){padding:0!important;max-width:none}   /* !important : ≤ 1020, styles.js pose .content{padding…!important} */
 html[data-komm-voll] #komm-maquette.teamapp{margin:0;height:100dvh;max-width:none;width:100%}
+html[data-komm-voll] .shell{min-height:0}   /* 25.12 : mit der Leiste « Kein Netz » war die Seite 40 px zu hoch ; beim Tippen rutschte der Chatkopf darunter */
 #komm-maquette.teamapp #left{position:relative}
 #komm-maquette.teamapp .km-voll{position:absolute;z-index:3;top:var(--sp-3);left:var(--sp-3);display:flex;align-items:center;gap:var(--sp-1)}
 #komm-maquette.teamapp .km-voll-knopf{display:inline-flex;align-items:center;gap:var(--sp-1);min-height:var(--tap);padding:0 var(--sp-3) 0 var(--sp-2);border-radius:var(--sp-7);

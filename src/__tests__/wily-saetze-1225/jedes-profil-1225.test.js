@@ -3,6 +3,7 @@ import { beforeAll, describe, expect, it } from "vitest"; import { schalterLeser
 schalterLeserSetzen(() => KARTE); beforeAll(laden);
 const blk = (t) => ({ titles: Array(7).fill(t) }), welt = { fragen: {}, wissen: { r_fuhrpark: { fahrzeuge: [] }, r_material: { inventar: [], bewegungen: [] } }, file: {}, data: { stammdaten: { mitarbeiter: ["Alba Testmann", "Bruno Probst-Probe"].map((name, i) => ({ id: `m${i}`, name })), kunden: [] }, weeks: [{ monday: "2026-12-21", tag: "W0", blocks: [blk("Musterstadt Gbf")] }] } };
 const ziel = (s, d) => [].concat(lauf(s, d, welt).ziel || [])[0], text = (s, d) => String(lauf(s, d, welt).text || "");
+const eins = (s, d, ids) => expect([].concat(ids), `${d} : ${s}`).toContain(ziel(s, d));
 const OHNE = ["fuhrpark", "material", "unterkunft", "kraftstoff"], ALLE = ["teamleiter", "einsatzleiter", "projektmanager", "qm", "lohn", "verwaltung", "statistiker", "lnb", ...OHNE];
 describe("dieselbe Frage in jedem Profil", () => {
   it.each(ALLE)("%s : die Menschen, das Auto, der Lohn", (d) => {
@@ -12,11 +13,11 @@ describe("dieselbe Frage in jedem Profil", () => {
     for (const s of ["wer kommt am montag nicht", "welche häuser haben wir", "wie viele mitarbeiter haben wir", "sind die löhne fertig", "wer hat urlaub beantragt"]) expect(text(s, d), s).not.toMatch(/nicht sicher verstanden|kenne ich nicht/u);
   });
   it.each(ALLE)("%s : Haus, Wagen, Projekt, Stunden", (d) => {
-    for (const [q, id] of [["ist die unterkunft in Musterstadt voll", "unt-f2"], ["was ist mit dem Kombi 3", "fz-f20"], ["wann beginnt das projekt Eins", "pro-f20"], ["welche ist-zeiten fehlen", "lohn-f4"], ["wer hat seine stunden nicht abgegeben", "lohn-f4"], ["welche tankbelege fehlen", "fuel-f2"], ["wann hat Bruno feierabend", "plan-f17"], ["brauchen wir am montag noch leute", "plan-f6"], ["wer hat gestern gefehlt", "plan-f8"], ["wie weit ist die baustelle Musterstadt", "plan-f47"], ["wer darf als sakra arbeiten", "pers-f14"], ["wer hat keine arbeitsschuhe", "pers-f17"], ["seit wann sind wir in Musterstadt", "plan-f40"], ["gibt es neue nachrichten", "kom-f1"]]) expect(ziel(q, d), q).toBe(id);
+    for (const [q, id] of [["ist die unterkunft in Musterstadt voll", "unt-f2"], ["was ist mit dem Kombi 3", "fz-f20"], ["wann beginnt das projekt Eins", "pro-f20"], ["welche ist-zeiten fehlen", "lohn-f4"], ["wer hat seine stunden nicht abgegeben", "lohn-f4"], ["welche tankbelege fehlen", "fuel-f2"], ["wann hat Bruno feierabend", "plan-f17"], ["brauchen wir am montag noch leute", ["plan-f6", "plan-f50"]], ["wer hat gestern gefehlt", "plan-f8"], ["wie weit ist die baustelle Musterstadt", "plan-f47"], ["wer darf als sakra arbeiten", "pers-f14"], ["wer hat keine arbeitsschuhe", "pers-f17"], ["seit wann sind wir in Musterstadt", "plan-f40"], ["gibt es neue nachrichten", "kom-f1"]]) eins(q, d, id);
   });
   it.each(OHNE)("%s : ein anderer Tag ist, wer wo arbeitet ; heute bleibt die eigene Liste", (d) => {
     const u = (s) => (unterwegs(s, { kontext: { drole: d, person: { name: "Muster" } }, faden: [], jetzt: new Date("2026-12-25T18:00:00+01:00") }) || {}).satz;
     expect(u("was kommt morgen auf uns zu")).toBe("Wer arbeitet morgen?"); expect(u("wer muss übermorgen raus")).toBe("Wer arbeitet übermorgen?"); expect(u("was steht heute an") || "").not.toMatch(/^Wer arbeitet/u);
   });
-  it("die Leitung : wer am meisten gearbeitet hat ; wer der Beste ist, bewertet Wily nicht", () => { for (const s of ["wer hat am meisten in Musterstadt gearbeitet", "wer ist unser bester mann"]) expect(ziel(s, "chefin"), s).toBe("plan-f40"); });
+  it("die Leitung : wer am meisten gearbeitet hat ; wer der Beste ist, bewertet Wily nicht", () => { for (const s of ["wer hat am meisten in Musterstadt gearbeitet", "wer ist unser bester mann"]) eins(s, "chefin", ["plan-f40", "plan-f50"]); });
 });

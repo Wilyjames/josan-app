@@ -64,7 +64,7 @@ export function filmMeldungen(q, o) {
   return [...je.values()].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : a.p - b.p))
 }
 
-const kurz = (x) => { const t = txt(x).replace(/\s+/g, ' '); return t.length > 80 ? t.slice(0, 79) + '…' : t }, HAUS = /^[a-z]{3,20}$/
+const kurz = (x) => { const t = txt(x).replace(/\s+/g, ' '); return t.length > 80 ? t.slice(0, 79) + '…' : t }, HAUS = /^[a-z]{2,20}$/
 const AUFGABE = { offen: ['offen', 'offen'], zugewiesen: ['offen', 'offen'], unzureichend: ['offen', 'zurückgegeben'], in_arbeit: ['laeuft', 'in Arbeit'], blockiert: ['wartet', 'geht gerade nicht weiter'], erledigt: ['erledigt', 'erledigt'], geprueft: ['erledigt', 'geprüft'], storniert: ['weg', 'abgesagt'], verworfen: ['weg', 'abgesagt'] }
 const LN_WORT = { eingereicht: 'eingereicht, wird geprüft', angenommen: 'angenommen', abgelehnt: 'abgelehnt' }
 const ORDER = { ausgefuehrt: ['erledigt', 'ausgeführt'], fehler: ['fehler', 'nicht gelungen'], abgelehnt: ['weg', 'abgelehnt'], einspruch: ['weg', 'gestoppt'], verworfen: ['weg', 'nicht mehr nötig'], rueckgaengig: ['weg', 'zurückgenommen'] }
