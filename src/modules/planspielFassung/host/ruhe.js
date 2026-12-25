@@ -8,7 +8,7 @@ const OHNE_BILD = new Set(['bereit', 'gezeigt', 'fehler', 'lesen', 'stopp-lesen'
 /** Une fenêtre de l'app devant la ville (« In der App übernehmen », Stopp, réglages) : tant qu'elle est là, l'app dessine comme toujours. */
 export function fensterOffen(dok = document) {
   const a = dok.activeElement; if (a && a !== dok.body && !a.closest('.pfh')) return true
-  return [...dok.querySelectorAll('[aria-modal="true"],dialog[open],.modal-bg')].some((x) => !x.classList.contains('pfh') && !x.closest('.pfh'))
+  return [...dok.querySelectorAll('[aria-modal="true"],dialog[open],.modal-bg,[data-ueber-stadt]')].some((x) => !x.classList.contains('pfh') && !x.closest('.pfh'))
 }
 /** Eine rote Glocke: kritisch und noch nicht quittiert, oder eine Absage, ein Notfall, ein Stopp, gleich mit welcher Wichtigkeit. */
 const ROT = /absage|abgesagt|notfall|unfall|stopp|krank/

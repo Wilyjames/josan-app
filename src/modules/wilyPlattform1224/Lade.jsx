@@ -50,7 +50,7 @@ const ohneSprung = (tun) => {
   tun(); if (da) window.scrollBy({ top: da.getBoundingClientRect().top - vor, behavior: "instant" });
 };
 
-function Fenster({ sitz, gehen, onZu, kontext, beifahrer = null, onGehZu = null, onSpaeter = null, onDossier = null, onGanz = null, onLage = null, children }) {
+function Fenster({ sitz, gehen, onZu, kontext, beifahrer = null, onGehZu = null, onSpaeter = null, onDossier = null, onGanz = null, onLage = null, stadtFrage = null, children }) {
   const huelle = useRef(null), kopf = useRef(null), wurzel = useRef(null), offenMarke = useWurzelMarke("data-wpl-lade-auf", null, ".jt-tor");   // tant qu'elle est là, le rond « W » se tait (stil/lade.css)
   const [frage, setFrage] = useState(null), [letzte, setLetzte] = useState(null), [begonnen, setBegonnen] = useState(false), [abbruch, setAbbruch] = useState(0);
   const feld = isValidElement(children) ? children : null, host = feld ? feld.props : {}, redet = !!feld && sitz.ort === GESPRAECH;
@@ -58,6 +58,9 @@ function Fenster({ sitz, gehen, onZu, kontext, beifahrer = null, onGehZu = null,
 
   const insGespraech = useCallback(() => { setBegonnen(true); gehen(GESPRAECH); }, [gehen]);
   const fragen = (text) => { setFrage((f) => ({ text, t: (f ? f.t : 0) + 1 })); insGespraech(); };
+  // 25.12 (FONCTIONS-2) : la ville n'a pas su répondre ; la question est posée ici, par-dessus elle. Dite, elle reçoit une réponse dite (AssistentFrage, `gesprochen`).
+  const vonStadt = stadtFrage ? stadtFrage.t : 0, zuletztStadt = useRef(0);
+  useEffect(() => { if (!vonStadt || zuletztStadt.current === vonStadt) return; zuletztStadt.current = vonStadt; setFrage((f) => ({ text: stadtFrage.text, t: (f ? f.t : 0) + 1, gesprochen: stadtFrage.gesprochen })); insGespraech(); }, [vonStadt, stadtFrage, insGespraech]);
   const hoert = () => !!(wurzel.current && wurzel.current.querySelector(".ja-hoert")), verwerfen = () => setAbbruch((n) => n + 1);
   /** Fermer : ce que le micro entend est jeté, la voix se tait (AssistentFrage les coupe en se cachant ; ici on le lui dit, pour que ses boutons soient au repos au retour). */
   const zu = () => {
@@ -92,13 +95,13 @@ function Fenster({ sitz, gehen, onZu, kontext, beifahrer = null, onGehZu = null,
   useEffect(() => { if (!sitz.wechsel || !schmal()) return undefined; const t = setTimeout(onZu, 0); return () => clearTimeout(t); }, [sitz.wechsel, onZu]);
 
   return (
-    <div className="no-print" data-wpl-lade="" ref={huelle}>
+    <div className="no-print" data-wpl-lade="" data-ueber-stadt={stadtFrage ? "" : undefined} data-theme={stadtFrage ? "dark" : undefined} ref={huelle}>
       <span hidden ref={offenMarke} />
       <div className="wpl-lade-schleier" aria-hidden="true" onClick={zu} />
       <aside className="wpl-lade-tafel" data-ort={redet ? GESPRAECH : START} data-anker="josan-tiroir" role="dialog" aria-label={tt("Wily")} onKeyDown={taste}>
         <header className="wpl-lade-kopf">
           <img src={kugel} alt="" />
-          <span className="wpl-lade-name" tabIndex={-1} ref={kopf}><b>{tt("Wily")}</b><small data-anker="josan-tiroir-kontext">{seheWort(kontext)}</small></span>
+          <span className="wpl-lade-name" tabIndex={-1} ref={kopf}><b>{tt("Wily")}</b><small data-anker="josan-tiroir-kontext">{stadtFrage ? tt("Digitaler Zwilling") : seheWort(kontext)}</small></span>
           <button type="button" className="wpl-lade-zu" data-anker="josan-tiroir-zu" aria-label={tt("Schließen")} title={tt("Schließen")} onClick={zu}><Zeichen name="kreuz" /></button>
         </header>
         {redet ? (
