@@ -3,6 +3,7 @@
 //  Dieselben zwei Stufen wie notfall1225.js : 2 = ein Verletzter ; 1 = vielleicht. Gelesen wird flach (klein, ohne Akzente), Endungen und Tippfehler sind offen.
 //  Wily antwortet sonst auf Deutsch ; nur hier in der Sprache der Person, und der deutsche Satz steht darunter, für die Kollegen daneben.
 // ============================================================
+import { unfallArt } from "./notfallArten1225.js";
 const R = (t) => new RegExp(t, "u");
 const w = (t) => R(`(?:^|[^a-z0-9])(?:${t})(?=$|[^a-z0-9])`);
 
@@ -33,10 +34,10 @@ const S = {
     trag: "telefon\\w*|anahtar\\w*|alet\\w*|kask\\w*|lamba\\w*|canta\\w*|batarya\\w*|pil\\w*|sarj\\w*|uygulama\\w*|fiyat\\w*|internet\\w*|eldiven\\w*|kagit\\w*|maas\\w*", bau: "kablo\\w*|bariyer\\w*|tabela\\w*|araba\\w*|arac\\w*|tren\\w*|merdiven\\w*|agac\\w*|lastik\\w*|aku\\w*|cit\\w*|kapi\\w*|elektrik\\w*",
     nie: "trafik\\w*|hangi|ne zaman|maas\\w*|kan (?:bagis\\w*|ver\\w*|test\\w*|tahlil\\w*)|yarali(?:miz)? yok|kimse(?:ye)? .{0,20}(?:yaralanm\\w*|olmad\\w*|yok)|yaralanan yok|kaza yok|bir sey (?:olmadi|yok)|egitim\\w*|hasta(?:yim|landim)",
     frage: "kim|ne zaman|kac|nasil|nerede|neden|hangi", frueher: "dun|gecen (?:hafta|ay|yil|sene)|once(?:ki)? gun", familie: "(?:dede|babaanne|anneanne|baba|anne|amca|dayi|hala|teyze|kardes)m", feuer: "yangin\\w*|yaniyo\\w*|gaz koku\\w*|patlama\\w*|alev\\w*", hilfe: "imdat|yardim|yardim edin|acil yardim|acil|yardim lazim" },
-  pl: { allein: "wypad(?:ek|ku|kiem)|krwaw\\w*|krew|krwi|nie ?przyt\\w*|nie ?(?:moz\\w* |moge |mogl\\w* )?oddych\\w*|zemdl\\w*|omdl\\w*|ranny|rannego|rannych|ranni|zranion\\w*|zranil\\w*|pogotowi\\w*|karetk\\w*|zawal\\w*|porazil\\w*|porazen\\w*|strac\\w* przytomn\\w*|padaczk\\w*|drgawk\\w*|dusi sie|wykrwaw\\w*|poparz\\w*|reanim\\w*",
-    teil: "reka|reke|reki|rece|noga|noge|nogi|nodze|stopa|stope|stopy|pal(?:ec|ca|ce|cu|cem)|glow(?:a|e|y|ie)|oko|oka|oku|oczy|plecy|kolan\\w*|kostk\\w*|bark|ramie|twarz\\w*|dlon\\w*|nadgarst\\w*|zebr\\w*|kciuk\\w*|szyj\\w*", leid: "z?lama\\w*|polama\\w*|zlamal\\w*|przeci\\w*|uci\\w*|obci\\w*|skalecz\\w*|przygni\\w*|przytrzas\\w*|zmiazdz\\w*|zgni\\w*|skreci\\w*|skrecon\\w*|zwichn\\w*|oparz\\w*|spadl\\w*|spada\\w*|uderz\\w*|urwa\\w*|wpad\\w*|wbi\\w*|rozci\\w*|przebi\\w*|scisn\\w*",
+  pl: { allein: "lez[ya]\\b.{0,25}\\bnie\\s+(?:sie\\s+)?rusz\\w*|wypad(?:ek|ku|kiem)|krwaw\\w*|krew|krwi|nie ?przyt\\w*|nie ?(?:moz\\w* |moge |mogl\\w* )?oddych\\w*|zemdl\\w*|omdl\\w*|ranny|rannego|rannych|ranni|zranion\\w*|zranil\\w*|pogotowi\\w*|karetk\\w*|zawal\\w*|porazil\\w*|porazen\\w*|strac\\w* przytomn\\w*|padaczk\\w*|drgawk\\w*|dusi sie|wykrwaw\\w*|poparz\\w*|reanim\\w*",
+    teil: "reka|reke|reki|rece|noga|noge|nogi|nodze|stopa|stope|stopy|pal(?:ec|ca|ce|cu|cem)|glow(?:a|e|y|ie)|oko|oka|oku|oczy|plecy|kolan\\w*|kostk\\w*|bark|ramie|twarz\\w*|dlon\\w*|nadgarst\\w*|zebr\\w*|kciuk\\w*|szyj\\w*", leid: "z?lama\\w*|polama\\w*|zlamal\\w*|przeci\\w*|uci\\w*|obci\\w*|skalecz\\w*|przygni\\w*|przytrzas\\w*|zmiazdz\\w*|zgni\\w*|skreci\\w*|skrecon\\w*|zwichn\\w*|oparz\\w*|s?pali(?:l\\w*)?|utkn\\w*|zlapal\\w*|zmiazdz\\w*|spadl\\w*|spada\\w*|uderz\\w*|urwa\\w*|wpad\\w*|wbi\\w*|rozci\\w*|przebi\\w*|scisn\\w*",
     mensch: "koleg\\w*|kolega|kumpel\\w*|ktos|czlowiek\\w*|facet\\w*|gosc|pan|pracownik\\w*|robotnik\\w*|operator\\w*|kierowc\\w*|jeden|szef\\w*|majster|ja|mnie|mi|go|on|ona|dziecko|chlopak\\w*|dwoch|ludzie",
-    stoss: "spad[lt]\\w*|spad|upad\\w*|przewroc\\w*|poslizg\\w*|potrac\\w*|przejech\\w*|przygni\\w*|uderz\\w*|prad (?:go|mnie|ja|kopn\\w*|porazil\\w*|ich)|kopn\\w* (?:go |mnie |ja )?prad|(?:go|mnie|ja) (?:kopn\\w*|porazil) prad|lez[ya]|nie rusz\\w*|nie wsta\\w*|nie budz\\w*|nie reaguj\\w*|nie zyj\\w*|umier\\w*|umarl|zgin\\w*|zasyp\\w*|wpad\\w*|pod (?:pociag\\w*|kopark\\w*|aut\\w*|samochod\\w*|ciezarow\\w*)|toni\\w*|poci\\w*|skalecz\\w*|zaklesz\\w*",
+    stoss: "spad[lt]\\w*|spad|upad\\w*|przewroc\\w*|poslizg\\w*|potrac\\w*|przejech\\w*|przygni\\w*|uderz\\w*|prad (?:go|mnie|ja|kopn\\w*|porazil\\w*|ich)|kopn\\w* (?:go |mnie |ja )?prad|(?:go|mnie|ja) (?:kopn\\w*|porazil) prad|lez[ya]|nie rusz\\w*|nie wsta\\w*|nie budz\\w*|nie reaguj\\w*|nie zyj\\w*|umier\\w*|umarl|zgin\\w*|zasyp\\w*|wpad\\w*|pod (?:maszyn\\w*|dzwig\\w*|kontener\\w*|szyn\\w*|ziemi\\w*|pociag\\w*|kopark\\w*|aut\\w*|samochod\\w*|ciezarow\\w*)|toni\\w*|poci\\w*|skalecz\\w*|zaklesz\\w*",
     ich: "(?:spad|upad|przewroci|poslizgna?|skaleczy|pocia?|oparzy|zlama)l(?:em|am)(?: sie)?", von: "(?:spad\\w*|upad\\w*|wpad\\w*|zlecia\\w*) (?:z|ze|do|w|pod) (?:wod[ye]|studzienk\\w*|pociag\\w*|kana\\w*|drabin\\w*|dach\\w*|rusztowan\\w*|schod\\w*|wykop\\w*|rowu|dziury|kopark\\w*|nasypu)",
     trag: "telefon\\w*|klucz\\w*|narzedz\\w*|kask\\w*|lamp\\w*|torb\\w*|bateri\\w*|aplikacj\\w*|cen[ay]|internet\\w*|rekawic\\w*|papier\\w*|mlotek", bau: "kab\\w*|barier\\w*|znak\\w*|samochod|auto|pociag|drabina|drzewo|opon\\w*|akumulator\\w*|plot|brama|swiatlo|prad",
     nie: "kork(?:u|ach|i)|korek|wyplat\\w*|(?:odda\\w*|oddaje) krew|badani\\w* krwi|nikt\\w* (?:nie )?.{0,20}(?:rann\\w*|zranion\\w*|nie stalo)|nikomu nic|bez rannych|nie ma (?:rannych|wypadku)|nic (?:sie |mi |nikomu )*nie stalo|szkoleni\\w*|ranna zmian\\w*",
@@ -57,13 +58,13 @@ const DEUTSCH = /\b(?:ich|isch|der|das|die|den|dem|ein|eine|einen|einer|und|ist|
 /** « tak, proszę », « please » : höflich, kein Hilferuf. */
 const BITTE = /^(?:(?:repede|vite|quick|fast|quickly|please|cabuk|hemen|szybko|prosze|va rog|te rog|svp|lutfen)\s*)+$/u;
 const WER_WANN = /^(?:who|when|how many|qui|quand|combien|kim|ne zaman|kac|kto|kiedy|ile|cine|cand|cate|cati|cat)\b/u;
-function stufe(f, x) {
+function stufe(f, x, sprache) {
   if (x.nie.test(f)) return 0; const hier = x.trag.test(f), mensch = x.mensch.test(f);
   if (x.frage.test(f)) return x.allein.test(f) && !WER_WANN.test(f) ? 1 : 0;   // « what do i do he is bleeding »
   let st = 0;
-  if (x.ich.test(f) || x.von.test(f) || x.allein.test(f)) st = 2; else if (x.teil.test(f) && x.leid.test(f)) st = 2;
+  if (x.ich.test(f) || x.von.test(f) || x.allein.test(f) || unfallArt(f, sprache)) st = 2; else if (x.teil.test(f) && x.leid.test(f)) st = 2;
   else if (x.stoss.test(f) && !x.familie.test(f)) st = hier ? 0 : mensch ? 2 : 0;
-  if (st === 2 && hier && !x.allein.test(f) && !x.teil.test(f) && !x.von.test(f)) st = 0;
+  if (st === 2 && hier && !x.allein.test(f) && !x.teil.test(f) && !x.von.test(f) && !unfallArt(f, sprache)) st = 0;
   if (!st && x.feuer.test(f) && !hier) st = 1; if (!st && x.hilfe.test(f) && !BITTE.test(f)) st = 1;
   return st && x.frueher.test(f) ? 1 : st;
 }
@@ -71,7 +72,7 @@ function stufe(f, x) {
 export function notfallFremd(f) {
   if (!f || DEUTSCH.test(f)) return null; const teile = f.split(/[,;!.?]+(?=\s|$)/u).map((s) => s.trim()).filter(Boolean); let best = null;
   for (const [sprache, x] of Object.entries(FELD)) {
-    if (x.nie.test(f)) continue; const kahl = f.replace(/[!.?,;]+/gu, " ").replace(/\s+/gu, " ").trim(), st = Math.max(/\?\s*$/u.test(f) ? 0 : stufe(kahl, x), ...(teile.length > 1 ? teile.map((s) => stufe(s, x)) : [0])); if (!st) continue;
+    if (x.nie.test(f)) continue; const kahl = f.replace(/[!.?,;]+/gu, " ").replace(/\s+/gu, " ").trim(), st = Math.max(/\?\s*$/u.test(f) ? 0 : stufe(kahl, x, sprache), ...(teile.length > 1 ? teile.map((s) => stufe(s, x, sprache)) : [0])); if (!st) continue;
     const gewicht = Object.values(x).reduce((n, re) => n + (re.test(kahl) ? 1 : 0), 0) + eigene(kahl, sprache) * 2; if (!best || st > best.stufe || (st === best.stufe && gewicht > best.gewicht)) best = { sprache, stufe: st, gewicht };
   }
   return best && { sprache: best.sprache, stufe: best.stufe };
@@ -80,6 +81,14 @@ export function notfallFremd(f) {
 const KLEIN = { fr: "quelqun|quelqu|eu|le|la|les|un|une|est|a|il|elle|je|du|des|au|ne|pas|plus|mon|ma|avec|sur|dans|et", en: "the|is|he|she|my|his|her|on|and|has|have|not|from|with|a|in|i|of|down", tr: "bir|bu|ve|cok|var|yok|burada|benim|ile|su|da|de", pl: "sie|z|ze|na|w|jest|i|nie|do|ma|tu|moj|pod|mi", ro: "de|pe|si|la|un|o|e|este|nu|a|s-a|m-am|din|cu|aici|meu|in" };
 const KLEINRE = Object.fromEntries(Object.entries(KLEIN).map(([k, t]) => [k, new RegExp(`^(?:${t})$`, "u")]));
 const eigene = (f, k) => f.split(" ").filter((x) => KLEINRE[k].test(x)).length;
+
+/** DAS NETZ, nur für einen Satz, den NIEMAND verstand : ein Körperteil oder Schmerz, von einem Menschen gesagt. Dann fragt Wily nach Verletzten, statt « nicht verstanden ». → Sprache · null */
+const SCHMERZ = { fr: "mal|douleur\\w*|fait mal", en: "hurts?|pain\\w*|ache\\w*", tr: "agri\\w*|aci(?:yo\\w*|di)", pl: "boli|bol\\w*", ro: "doare|durer\\w*" };
+export function verdachtFremd(f) {
+  if (!f || DEUTSCH.test(f)) return null; let best = null;
+  for (const [k, x] of Object.entries(FELD)) { if (x.nie.test(f) || x.frage.test(f)) continue; const n = eigene(f, k); if (!(x.teil.test(f) || w(SCHMERZ[k]).test(f)) || !n && !x.mensch.test(f)) continue; if (!best || n > best.n) best = { k, n }; }
+  return best && best.k;
+}
 
 const T = {
   fr: { sicher: "Aidez d'abord. En cas de blessure grave, appelez tout de suite le 112.", dann: "Ensuite, déclarez l'accident : dans « Team », en haut sur « Unfall ».", melden: "Déclarer l'accident", buero: "La personne blessée déclare l'accident dans son app : dans « Team », en haut sur « Unfall ».", soll: "Dois-je prévenir l'administration ?", ja: "Oui, prévenir", gefahr: "Quelqu'un est blessé ou en danger ? Alors aidez d'abord et appelez le 112.", offen: "Rien n'est encore enregistré.", frage: "Quelqu'un est blessé ?", verletzt: "Oui, blessé", nein: "Non, un problème" },
