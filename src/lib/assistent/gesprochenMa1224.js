@@ -9,7 +9,7 @@ const meins = ({ B: b, Z, ZEIT }, B = (q, n) => b(`(?:${q})`, n)) => [
   B(`${IST} mein(?:e[rmn]?)? (?:tankgeld|tankanfragen?|spritgeld|kraftstoff-?anfragen?|geld (?:für|zum) (?:den |das )?(?:tanken|sprit|diesel))${DA}|(?:wann|wo) (?:kommt|bekomme ich|kriege ich|ist) (?:mein|das) (?:tankgeld|spritgeld)`, Z("ma-f27")),
   B(`${IST} mein(?:e[mn]?)? tankbelege?(?: schon| noch| jetzt)*(?: genehmigt| angenommen| angekommen| geprüft| da| durch)|wo (?:ist|sind) meine? tankbelege?`, Z("ma-f27")),
   B("(?:wird|ist)(?: mir| uns)?(?: die| eine| meine)? pause(?: immer| automatisch| auch)* abgezogen", Z("ma-f90", "pausenabzug")),
-  B(`(?:wie lange|wie oft|wie viele tage) (?:war|bin) ich(?: \\S+){0,3} krank(?: gewesen| geschrieben)?`, Z("ma-f90", "krankzahl")),
+  B(`(?:wie lange|wie oft|wie viele tage) (?:war|bin) ich(?: \\S+){0,3} krank(?: gewesen| geschrieben)?`, Z("ma-f42")),
   B("(?:bis wann|wann|wie lange) (?:muss|soll|kann|habe) ich(?: noch)?(?: zeit)? (?:die |meine |den |das |für die |für das )?(?:krankmeldung|krankschreibung|krankenschein|attest|bescheinigung|au)(?: vom arzt)?(?: im büro| spätestens)?(?: abgeben| einreichen| schicken| zu schicken| abzugeben)?", Z("ma-f90", "attestfrist")),
   B(`(?:welche|wie viele|was für) (?:arbeits)?(?:kollegen|leute|mitarbeiter) (?:sind|arbeiten|kommen|haben)${ZEIT}(?: mit mir| bei mir| dabei)${ZEIT}(?: (?:auf|an|in) (?:der|meiner|dem|derselben|der gleichen) (?:baustelle|schicht|team))?(?: schicht| dabei)?`, Z("ma-f17", "$1$2")),
   B(`(?:wann|wo) (?:ist|habe ich|hab ich|findet)(?: denn)? (?:meine?|die|eine)? ?(?:nächste )?(?:schulung|unterweisung|fortbildung|lehrgang)(?: statt)?|(?:habe|hab|muss) ich${ZEIT}(?: bald| noch)*(?: eine| zur| zu einer) (?:schulung|unterweisung|fortbildung|lehrgang)|welche schulungen (?:kommen|stehen an)`, Z("ma-f28")),
@@ -21,7 +21,7 @@ const meins = ({ B: b, Z, ZEIT }, B = (q, n) => b(`(?:${q})`, n)) => [
   B(`wo (?:steige|holt|sammelt|nimmt|steigt)(?: ich| mich)?(?: der| die)?(?: fahrer| kollege| bus)?(?: mich)?${ZEIT} (?:ein|ab|mit|auf)`, Z("ma-f2", "$1")),
 ];
 export const maMehr = ({ B, Z, ZEIT, NACHWEIS = "(?:lns?|leistungsnachweise?)", AUTO = "(?:auto|wagen|fahrzeug|bus|transporter)" }) => [...meins({ B, Z, ZEIT }), ...smartMa({ B, Z }), ...freiMa({ B, Z, ZEIT }),
-  B(`was (?:muss|soll|kann) ich${ZEIT}(?: noch| alles)* (?:machen|tun|erledigen)${ZEIT}`, Z("ma-f24")),
+  B(`was (?:muss|soll|kann) ich${ZEIT}(?: noch| alles)* (?:machen|tun|erledigen)(?: in (?:der |dieser )?app)?${ZEIT}`, Z("ma-f24")),
   B(`(?:muss|soll) ich${ZEIT}(?: noch)? (?:etwas|was|irgendwas|irgendetwas) (?:machen|tun|erledigen)`, Z("ma-f24")),
   B("(?:was|ist(?: noch)? (?:etwas|was)) (?:ist |bei mir |für mich |von mir )*(?:heute |noch |alles )*(?:offen|zu tun|fällig|unerledigt)(?: bei mir| für mich)?", Z("ma-f24")),
   B("(?:habe|hab) ich(?: heute)?(?: noch)? (?:etwas|was|aufgaben) (?:offen|zu tun|zu erledigen|vergessen)|welche aufgaben habe ich(?: noch| heute)*|(?:habe|hab) ich(?: heute| noch)* aufgaben|(?:habe|hab) ich (?:etwas|was) vergessen", Z("ma-f24")),

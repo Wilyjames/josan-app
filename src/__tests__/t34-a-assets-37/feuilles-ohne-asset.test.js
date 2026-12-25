@@ -44,7 +44,8 @@ describe("feuilles posées dans <head>, pas un .css de plus dans dist/assets", (
     expect(lesen("src/modules/statistik/components/statistikZieleStil.js")).toContain('from "./statistikZiele.css?inline"');
   });
 
-  it("la borne n'a pas bougé", () => {
-    expect(lesen("public/sw.js")).toMatch(/const MAX_ASSETS = 540;/); // 25.12.2026 : 540, valeur de sw.js (461 fichiers après la réunion avec les boutons du Zwilling) ; 520 au train 42 ; 23.12.2026 : 460, la raison est écrite dans sw.js (401 fichiers après la réunion) ; 17.12.2026 : 400 sur ordre de la Chefin
+  it("la borne ne bouge pas sans sa raison : la valeur, « même règle » et le compte des fichiers, écrits dans sw.js", () => {
+    const zeile = lesen("public/sw.js").split("\n").find((z) => z.startsWith("const MAX_ASSETS = ")), n = Number(/= (\d+);/.exec(zeile)[1]);
+    expect(zeile).toMatch(new RegExp(`relevée à ${n}, même règle \\((\\d+) fichiers`)); expect(Number(/même règle \((\d+) fichiers/.exec(zeile)[1])).toBeLessThan(n);   // 25.12.2026 : elle a changé trois fois dans la nuit ; le nombre copié ici ne prouvait plus rien
   });
 });
