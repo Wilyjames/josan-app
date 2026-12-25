@@ -48,7 +48,7 @@ export default function KraftstoffMaEingang({ eintraege = [], titel, baustelle =
   const n = gruppen.reduce((s, g) => s + g.anzahl, 0);
   return (
     <section className="lnp-gruppe kme" data-ordnung="ma-anfragen" data-anker="kraftstoff.ma-eingang"
-      style={{ borderLeft: "3px solid var(--akzent)", padding: "var(--sp-3)", gap: "var(--sp-2)", marginBottom: "var(--sp-4)" }}>
+      style={{ borderLeft: "var(--ma-eingang-rand, 3px solid var(--akzent))", padding: "var(--sp-3)", gap: "var(--sp-2)", marginBottom: "var(--sp-4)" }}>
       <button type="button" className="lnp-g-kopf" aria-expanded={auf} onClick={() => setAuf(!auf)}
         style={{ justifyContent: "space-between", background: "none", border: 0, padding: 0, cursor: "pointer", font: "inherit", textAlign: "left", minHeight: "var(--tap)" }}>
         <h4 style={{ margin: 0, fontSize: "var(--fs-md)" }} data-ordnung="ma-anfragen-titel">{`${tt(titel)} (${n})`}</h4>
