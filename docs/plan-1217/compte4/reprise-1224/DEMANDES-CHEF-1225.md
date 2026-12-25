@@ -62,3 +62,6 @@ Plan et partage : WILY-ALLE-AUFTRAEGE-1225.md. Fenêtres relancées : A1 (disque
 ## 15:06 · « Et le Zwilling ? Fautes réparées ? 100 % ? Moteurs optimisés ? Calculs bons ? Fait-il vraiment ce qu'il doit faire ? »
 - Mesuré en production 15:05 : horloges sans panne sur 24 h ; 109 ordres exécutés seuls depuis le 21.12., 3 en erreur ; 69 « faellig » du 21.12. sont des restes déjà faits par un ordre plus récent (JUMEAU-2 les ferme, sans message) ; première nuit au serveur : 26.12., 02:00 (0 lauf jusqu'ici) ; prévision : 3 valeurs écrites, exactitude pas mesurable.
 - Preuve des calculs, moteur par moteur, contre un calcul à part : JUMEAU-3, MOTEURS-PREUVE-1225.md. Agit-il vraiment : JUMEAU-2, ZWILLING-AGIT-1225.md.
+
+## 15:10 et 15:15 · « Il faut l'entraîner, à chaque fois, lui dire comment il doit répondre », « sans IA », « corriger ses erreurs, lui apprendre à faire ce qu'il doit faire »
+- MA-1 : entraînement en continu du lecteur sans IA, WILY-TRAINING-1225.md. SMART-4 : « Falsch verstanden? » sous chaque réponse, écran « Wily trainieren ». A5 : wily_lernt est vide en production, vérifier que les phrases arrivent. Z0 : examen après chaque passage, verdict pour la clé du lecteur.
