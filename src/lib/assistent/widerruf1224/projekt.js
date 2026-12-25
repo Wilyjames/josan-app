@@ -30,6 +30,8 @@ export const PROJEKT_WIDERRUF = Object.freeze({
   kontoRollen: { porte: "kontoRollenZurueck", text: "Die Rolle wieder wie vorher setzen" },
   kundeAnlegen: { porte: "kundeAnlegenWeg", text: "Den Kunden wieder entfernen" },
   lnMailAdresse1225: { porte: "lnMailAdresse1225Zurueck", text: "Die alte E-Mail-Adresse wieder eintragen" },
+  notfallkontaktSetzen: { porte: "notfallkontaktZurueck", text: "Den Notfallkontakt wieder wie vorher setzen" },
+  kundeSperre: { porte: "kundeSperreZurueck", text: "Den Kunden wieder wie vorher setzen" },
   kundeRegel: { porte: "kundeRegelZurueck", text: "Die Regel wieder wie vorher setzen" },
   aufgabeStand: { porte: "aufgabeStandZurueck", text: "Die Aufgabe wieder auf ihren alten Stand setzen" },
   zielUrteil: { porte: "zielUrteilZurueck", text: "Das Ziel wieder öffnen" },

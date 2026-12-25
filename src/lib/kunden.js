@@ -260,6 +260,8 @@ export function lnwUezAbFuer(kunde) {
   const n = normUezAb(kunde && kunde.lnwUezAb);
   return n == null || Number.isNaN(n) ? LNW_UEZ_AB_STANDARD : n;
 }
+/** S2 25.12.2026 : un Kunde fermé aux nouveaux projets (« sperr den Kunden für neue Aufträge, bis er zahlt »). Posé seulement s'il l'est ; la fiche d'un Kunde ouvert ne change pas. */
+const sperreFeld = (k) => (txt(k && k.sperreSeit) ? { sperreSeit: txt(k.sperreSeit), sperreGrund: txt(k.sperreGrund) } : {});
 const uezFeld = (k) => { const n = normUezAb(k && k.lnwUezAb); return n == null || Number.isNaN(n) ? {} : { lnwUezAb: n }; };
 
 export const refusKunde = (code, extra) => ({
@@ -305,7 +307,7 @@ export function normKunde(k) {
     ausfallRegel: AUSFALL_REGELN.includes(aus) ? aus : null,
     ausfallHinweis: txt(k.ausfallHinweis) || null,
     rollenCodes: normRollenCodes(k.rollenCodes), lnwMitIstzeiten: k.lnwMitIstzeiten === true, // 26.10.2026 : le LN suit le Wochenplan ; l'Ist seulement sur ce réglage
-    ...uezFeld(k), // LN-ZUSCHLAG 30.10.2026 : la ÜZ-Schwelle du LN, seulement si elle est posée
+    ...sperreFeld(k), ...uezFeld(k), // LN-ZUSCHLAG 30.10.2026 : la ÜZ-Schwelle du LN, seulement si elle est posée
     bemerkung: txt(k.bemerkung) || null,
   };
 }
@@ -338,7 +340,7 @@ export function normKundenStamm(liste) {
       ausfallRegel: txt(k.ausfallRegel),
       ausfallHinweis: txt(k.ausfallHinweis),
       rollenCodes: normRollenCodes(k.rollenCodes), lnwMitIstzeiten: k.lnwMitIstzeiten === true,
-      ...uezFeld(k),
+      ...sperreFeld(k), ...uezFeld(k),
       bemerkung: txt(k.bemerkung),
     });
   }
@@ -363,6 +365,11 @@ export function kundeFuer(sd, name) {
   if (!liste) return null;
   const roh = liste.find((k) => gross(k.name) === n);
   return roh ? normKunde(roh) : null;
+}
+/** « » : ouvert ; sinon la phrase qui dit pourquoi aucun nouveau projet n'est créé pour ce Kunde. */
+export function kundeSperreText(sd, name) {
+  const k = kundeFuer(sd, name); if (!k || !k.sperreSeit) return "";
+  return `${k.name} ist für neue Aufträge gesperrt${k.sperreGrund ? `: ${k.sperreGrund}` : ""}. Die Sperre steht in den Stammdaten beim Kunden.`;
 }
 
 /**
