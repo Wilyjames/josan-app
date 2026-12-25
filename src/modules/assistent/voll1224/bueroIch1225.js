@@ -20,6 +20,7 @@ export function bueroIch(roh, { drole = null, ich = null, bekannt = false } = {}
   const selbst = hat("(?:^|\\s)(?:ich|mir|mich|mein|meine|meinen|meiner|meinem|meins)(?![\\p{L}])"), kurzAnfang = drole === "teamleiter" && hat(`^(?:um\\s+)?(?:wie\\s+viel\\s+uhr|wann)\\s+(?:${ZEIT}\\s+)?(?:anfangen|anfang|beginnen|beginn|los|arbeit|arbeiten)(?:\\s+${ZEIT})?$`);
   if (!selbst && !kurzAnfang) return null;
   if (hat("\\b(?:team|leute|mitarbeiter|kolleg\\w*|kunden?|baustellen?|abteilung|alle|jeder|aufgaben?|termine?|anfragen|nachrichten|chat|passwort|profil|rolle|rechte)\\b") || hat("(?:^|\\s)(?:trag|setz|lösch|änder|plan|schick|schreib|sende|zeig\\s+mir\\s+(?:alle|die))\\p{L}*(?![\\p{L}])")) return null;
+  if (hat("\\b(?:ge|be|un\\w*)antwortet\\w*|\\b(?:entschieden|bearbeitet|freigegeben|freigeben|genehmigen)\\b")) return null;   // A6 : « welche urlaub ich noch nicht geantwortet » : die Anträge auf dem eigenen Tisch, nicht der eigene Urlaub
   if (hat("\\bsoll[\\s/-]*(?:und\\s+)?ist\\b")) return null;   // A5 : « stunden soll ist probeheim, wo steh ick » : das Projekt, nicht die eigenen Stunden
   const z = (m = R(`(?:^|\\s)(${ZEIT})(?![\\p{L}])`).exec(t)) ? schoen(m[1]) : "", dort = dortHin(drole);
   const keine = (frage) => ({ kopf: "Zu deinem Konto finde ich keine Personalakte. Deshalb zeige ich dir hier keine eigenen Stunden, Schichten oder Urlaubstage.", frage: `Soll ich ${dort} fragen?`, chips: [chip("Ja, fragen", `Frag ${dort}: ${frage}`)] });

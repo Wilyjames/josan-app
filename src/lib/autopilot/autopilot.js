@@ -58,6 +58,8 @@ export function autopilotStufe(domaene) {
   const n = stufen[domaene];
   return Number.isInteger(n) && n >= 1 && n <= 5 ? n : null;
 }
+/** 25.12.2026 (ordre du Chef) : la planification et les Ressourcen n'agissent seules que si quelqu'un l'a réglé EXPRÈS (le serveur le dit, 20261224020700) ; un 4 seulement hérité du global ne suffit pas. */
+export const autopilotGewollt = (domaene) => !!stufen && Array.isArray(stufen.gewollt) && stufen.gewollt.includes(domaene);
 /** Vrai si le domaine peut faire ce geste qui exige `noetig` (3 = préparer et attendre un Ja, 4 = agir seul). */
 export function autopilotDarf(domaene, noetig = AUTOPILOT_REGEL.ALLEIN) {
   const n = autopilotStufe(domaene);

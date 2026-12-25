@@ -107,7 +107,7 @@ export function teamBau(s, { jetzt = new Date(), wen = null, ich = null, bekannt
   if (hat("^wir\\s+sind\\s+(?:hier\\s+)?durch$")) return "Fertig für heute";
   if (hat("^was\\s+(?:hat|haben)\\s+(?:die\\s+)?(?:frühschicht|nachtschicht|spätschicht|die\\s+anderen)\\s+(?:gemacht|geschafft)$")) return { kopf: "Was die andere Schicht geschafft hat, steht im Bautagebuch.", frage: "Was möchtest du?", chips: [chip("Bautagebuch öffnen", "Öffne das Bautagebuch")] };
   if (wen && hat("^(?:darf|kann)\\b.*\\b(?:bahnübergang|büp|bü)\\b")) return `Darf ${wen} als BÜP arbeiten?`;
-  if ((m = R("^(?:der\\s+)?kunde\\s+hat\\b.*\\bunterschrieben\\b.*\\bfoto\\b.*\\bzu[rm]?\\s+(.{3,40})$").exec(t))) return `Ordne einen Scan der Baustelle ${gross(m[1])} zu`;
+  if ((m = R("^(?:der\\s+)?kunde\\s+hat\\b.*\\bunterschrieben\\b.*\\bfoto\\b.*\\bzu[rm]?\\s+(.{3,40})$").exec(t))) return `Leg den unterschriebenen Leistungsnachweis von ${gross(m[1])} ab`;   // ZWILLING-SMART-4 25.12 : das Foto macht er erst noch ; « Scan zuordnen » braucht einen, der schon da ist (foto1225.js)
   if (hat("\\bwochenplan\\b.*\\bpdf\\b") || hat("\\bpdf\\b.*\\bwochenplan\\b")) return `Drucke den Wochenplan${hat("nächste") ? " für nächste Woche" : ""}`;
   if (hat("\\b(?:regen|gewitter|sturm|schnee|eis|hitze|nebel)\\b") && hat("\\b(?:wir|alle)\\b.*\\b(?:hören|machen|brechen)\\b.*\\b(?:auf|schluss|ab)\\b")) return an("der Einsatzleitung", t.replace(/[\s,]+(?:und\s+)?schreib(?:e)?\s+das(?=[\s,]|$)/iu, "").replace(/[\s,]+(?:und\s+)?frag\p{L}*\s+(?:im\s+|das\s+)?büro\s+ob\s+(?:es\s+)?(.+?)\s+gibt$/iu, ". Gibt es $1?"));
   //  die Sperrung und die Schicht
