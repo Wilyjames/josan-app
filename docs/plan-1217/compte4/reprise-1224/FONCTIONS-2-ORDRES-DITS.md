@@ -205,3 +205,12 @@ Voix fabriquées, noms inventés, 15 phrases dites par deux voix.
 | Questions neuves, avant → après | 7 → 14 / 30 |
 
 Whisper en premier est donc écarté. Reste mal entendu : « Wer hat heute noch nicht gestempelt? », « Wer kann morgen für Jaro einspringen? », « krank » (→ « gern »).
+
+## « Meinst du …? » (25.12., lot afe3ef35668, sous `josan:stimme_akzent_1225`)
+
+| Essai (voix fabriquées) | résultat |
+|---|---|
+| Pièges pris pour une question voisine | 4 / 30 → tous demandés avec deux boutons |
+| Phrase juste, mais Wily demande : sans accent | 5 / 337 |
+| avec accent français | 12 / 103 |
+| dans le bruit | 15 / 69 |

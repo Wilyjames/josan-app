@@ -131,3 +131,10 @@ Zwilling-Steuerung : mesurée par Z2, pas par moi (7 217 → 8 565 à 360, 3 902
 - Rouges anciens, pas réparés : 13 essais de `src/__tests__/lauf4` (registres en retard sur le code).
 - Reste : la table du Datencenter glisse de côté à 1280 ; la suite entière n'a pas été jouée.
 - J'attends : LOTS-VILLE (5 corrections), SMART-3 (3 corrections), les images de la ville refaite.
+
+## 25.12.2026, 05:35 — état
+- À prendre : **720ef1bc3a5** (`c4/buero-dossier-1225`, base 69a8ebe035f5). Il REMPLACE fcc2330cd1f, qui casse la construction une fois réuni avec le 44.
+- Smart lit la semaine lui-même (avant : « Nicht gelesen: Wochenplan » tant que le Wochenplan n'était pas ouvert).
+- Écrans du dossier regardés à 1500, 1280, 390 ; Datencenter entier à 1280 ; les 3 points de SMART-3 faits pour le bureau.
+- Rouge pas de moi : kein-falsches-gruen-1219 ⑦ PlanWirkungBand.jsx (MAQUETTE prévenue). Les 13 de lauf4 : LOTS-RESTES.
+- J'attends : JUMEAU-3 (bouton du dossier au téléphone), MAQUETTE a2aaa041066 (images), LOTS-VILLE (5 corrections).
