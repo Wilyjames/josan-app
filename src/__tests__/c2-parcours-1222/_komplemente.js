@@ -1041,6 +1041,10 @@ export const STD_APP = Object.freeze([
 ]);
 // 24.12 (trains 24 et 25) : Personen ohne falsche Alarme (0f5c20c243f), geschlossener Monat (c1fc1d9d8c5), les lots Josan et Z3. Paires [aujourd'hui, avant], depuis 7eedd166187.
 const ZUG25_APP = Object.freeze([
+  // Z2 (25.12.2026) : ein neuer Stundensatz rechnet auch auf dem Gerät neu, an dem er eingetragen wurde (konditionen.js#aufKonditionen)
+  ["import { konditionenAnwenden, aufKonditionen, lohnMotorNachziehen }", "import { konditionenAnwenden, lohnMotorNachziehen }"],
+  ["const abKond=aufKonditionen(()=>setData(d=>d?{...d,stammdaten:{...d.stammdaten}}:d));", ""],
+  ["if(unsub)unsub();abKond();", "if(unsub)unsub();"],
   // Zug 42/43 : Wily lernt, Druckplan
   Object.freeze(["WilyLerntSchirm=faul(()=>import(\"../modules/assistent/lernt1224/WilyLerntSchirm.jsx\")); const ", ""]),
   Object.freeze(["{view===\"assistent\"&&(istAdmin(drole)||drole===\"chefin\")&&(()=>{try{return schalterAn(\"josan:wily_lernt_1224\")===true;}catch{return false;}})()&&<div data-anker=\"wily-lernt.tor\"><WilyLerntSchirm drole={drole} welt={{data}}/></div>}", ""]),
