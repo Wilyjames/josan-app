@@ -47,7 +47,7 @@ export function unterwegsBaustelle(q, z, h) {
     return teamWahl(kopf, "Für welche Baustelle soll ich die Einsatzleitung fragen?", (o) => auftrag("der Einsatzleitung", `Für ${o} am ${anzeigeTag(iso)} ${/\bfehlt\b/u.test(kopf) ? "fehlt" : "fehlen"} noch ${was}. Bitte einteilen`));
   }
   if (TANKEN.test(q) && !BELEG.test(q) && /\b(?:brauch\S*|muss|müssen|leer|kein\S*)\b/iu.test(q) && rolle !== "kraftstoff") return { f: F("Geld zum Tanken beantragt der Fahrer in seiner App, im Bereich Tank.", { frage: "Soll ich der Kraftstoff-Abteilung Bescheid geben?", chips: [{ text: "Ja, Bescheid geben", frage: auftrag("der Kraftstoffabteilung", "Wir brauchen Kraftstoff, bitte bei mir melden") }] }) };
-  const g = DING_FEHLT.test(q) && !/\bfehlt\s+(?:heute|morgen)\s+auf\b/iu.test(q) ? GERAET.exec(q) : null;
+  const g = !/^(?:bitte\s+)?(?:leg|erfass|verläng|verlänger|setz|änder|trag|zieh|lehn|schließ|öffne|storn)\p{L}*\s[^:]+:\s/iu.test(q) && DING_FEHLT.test(q) && !/\bfehlt\s+(?:heute|morgen)\s+auf\b/iu.test(q) ? GERAET.exec(q) : null;
   if (g && rolle !== "material") { const kaputt = /\b(?:kaputt|defekt|leer)\b/iu.test(q), ding = g[1][0].toUpperCase() + g[1].slice(1); return { f: F(`Verstanden: ${ding} ${kaputt ? "geht nicht mehr" : "fehlt"}.`, { frage: "Soll ich der Materialwirtschaft Bescheid geben?", chips: [{ text: "Ja, Bescheid geben", frage: auftrag("der Materialwirtschaft", `${ding} ${kaputt ? "ist kaputt" : "fehlt"}, bitte Ersatz bereitstellen`) }] }) }; }
   if ((URLAUB.test(q) || WUNSCH_URLAUB.test(q)) && !/\bbrauch\S*\s+(?:die|den|das|eine)\b/iu.test(q)) return { satz: "Melde Urlaub" };   // l'ordre que Josan prépare : il ouvre le formulaire, envoyé là-bas seulement
   return null;

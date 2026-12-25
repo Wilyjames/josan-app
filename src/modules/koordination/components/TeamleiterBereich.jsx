@@ -195,7 +195,7 @@ export function BerichteBlock({ ko, toast, akteur, drole = akteur, person = "" }
   // 05.09.2026 (09 h 05) — le classement de la boîte, à l'identique de la GF :
   // l'état, l'Abteilung, le tri et la recherche voyagent dans un seul objet, et
   // c'est `berichteEingang` qui décide de l'ordre.
-  const [f, setF] = useState({ status: "", abteilung: "", sortierung: "datum", suche: "" });
+  const [f, setF] = useState({ zeit: "", status: "", abteilung: "", sortierung: "datum", suche: "" });
   const liste = useMemo(() => berichteEingang(ko.berichte, { ...f, archiv: false }), [ko.berichte, f]);
   const zaehler = useMemo(() => berichteZaehler(ko.berichte), [ko.berichte]);
   const letzte = useMemo(() => letzteBerichte(ko.berichte), [ko.berichte]);
@@ -304,7 +304,7 @@ export function BerichteBlock({ ko, toast, akteur, drole = akteur, person = "" }
         {/* 05.09.2026 — le classement : état, Abteilung, tri, recherche, et le
             compte par état. Le MÊME composant que chez la GF. */}
         {alle && <BerichtFilterLeiste f={f} setF={setF} abteilungen={KOORD_ROLLEN}
-          rolleLabel={rolleLabel} zaehler={zaehler} />}
+          rolleLabel={rolleLabel} zaehler={zaehler} berichte={ko.berichte} />}
         {/* 05.09.2026 — l'état vide a une FORME (langue de design, §7). Le
             mot ne bouge pas : la surface, elle, dit « il n'y a rien ici ». */}
         {!zeigen.length &&

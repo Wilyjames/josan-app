@@ -16,6 +16,7 @@ import { simAbsichtDa } from "../../zwillingRegler/q6/simAbsicht.js";
 import { verlaufAkteur } from "../../../lib/verlauf.js";
 import { stauAn, stauZeilen, STAU_PORTEN } from "../../zwillingRegler/stau/stau.js";   // JUMEAU-3 24.12 (COORD 18:13) : la page calme dit combien de points ne vont pas plus loin, et y mène
 import { stauAbsichtNehmen } from "./stauAbsicht1224.js";
+import AngekuendigtHier from "./AngekuendigtHier.jsx";
 import { stelleAnmelden, stelleHolen } from "./stelle1224.js";
 
 export const NEU_MS = 60000;
@@ -66,7 +67,7 @@ export default function Host({ lesen = steuerungLesen, porten = null, hoeren = h
   // l'écran du haut se charge : on attend la carte des raisons (8 s au plus), puis on y va une fois
   useEffect(() => { if (!da || !zumStau.current) return undefined; let n = 0; const t = setInterval(() => { n += 1; const e = unten.current && unten.current.querySelector(STAU_ZIEL); if (!e && n < 40) return; clearInterval(t); zumStau.current = false; if (e) e.scrollIntoView({ block: "start", behavior: "smooth" }); }, 200); return () => clearInterval(t); }, [da]);
   const stau = stauDa && stauN ? { n: stauN, auf: zuDenGruenden } : null;
-  return <>{da ? <div ref={unten} data-zst-seiten="">{bisher}</div> : null}<Steuerung d={d} jetzt={jetzt()} profil={profil()} laeuft={laeuft} meldung={meldung} meinsAuf={meinsAuf} onNeu={frisch} kannZurueck={auftraege.kann} stau={stau}
+  return <><AngekuendigtHier profil={profil()} onEinspruch={frisch} />{da ? <div ref={unten} data-zst-seiten="">{bisher}</div> : null}<Steuerung d={d} jetzt={jetzt()} profil={profil()} laeuft={laeuft} meldung={meldung} meinsAuf={meinsAuf} onNeu={frisch} kannZurueck={auftraege.kann} stau={stau}
     onUebernehmen={(p, grund) => geste((spaeter) => uebernehmen(p, { porten: P, frisch, grund, spaeter }))} onAlles={(tun) => geste(() => alles(tun, { porten: P }))} onZurueck={(z) => geste((spaeter) => zurueck(z, { porten: P, frisch, spaeter }))}
     onAuftragZurueck={(a) => geste(async () => { const r = await auftraege.zurueck(a); return r && r.lief ? { ok: true, text: "Zurückgenommen." } : { ok: false, text: RUECK[r && r.grund] || (r && r.text) || "Nicht zurückgenommen. Bitte noch einmal versuchen." }; })} /></>;
 }

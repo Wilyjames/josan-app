@@ -17,7 +17,7 @@ export const MEHR_KRAFTSTOFF = {
   "fuel-f8": {
     titel: "Getankte Liter", quelle: "Kraftstoff (Liter aus Anfragen und Tankbelegen)", ansicht: "fuel", braucht: K,
     leser(x) {
-      const z = zeitraum(x.f, "monat"), l = alle(x).filter((a) => istGenehmigt(a.status) && inZeit(tag(a), z)), mit = l.map((a) => ({ a, n: literVon(a) })).filter((e) => e.n != null), ohne = l.length - mit.length, summe = mit.reduce((s, e) => s + e.n, 0);
+      const z = zeitraum(x.f, "monat"), l = alle(x).filter((a) => istGenehmigt(a.status) && inZeit(tag(a), z)), mit = l.map((a) => ({ a, n: literVon(a) })).filter((e) => e.n != null), ohne = l.length - mit.length, summe = mit.reduce((s, e) => s + e.n, 0); if (x.f.person) z.wort = `${x.f.person}, ${z.wort}`;
       if (!l.length) return satz(`${z.wort}: Es gibt keine genehmigte Tankanfrage.`, [], { ziel: FUEL });
       const fehlt = ohne ? `Bei ${zahlWort(ohne, "Anfrage", "Anfragen")} steht keine Menge.` : "";
       if (!mit.length) return { ...leerImFeld(`${z.wort}: Die Liter sind nicht eingetragen.`, FUEL), grenze: `${fehlt} Die Menge kommt vom Tankbeleg. Das ist keine Null.` };

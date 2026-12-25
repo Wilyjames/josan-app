@@ -92,13 +92,15 @@ export const LANGE_TEXTE_1223_CSS = `
 /* ⑥ recherche au téléphone : Favoriten et « Zuletzt geöffnet » au même retrait que le champ et l'indice (styles.js .modal>.inp : 22 px, 12 px au téléphone) */
 @media (max-width:47.99rem){.shell .modal.suche-modal>.suche-merk{margin-inline:1.375rem}.shell .modal.suche-modal>.suche-merk:last-child{margin-bottom:var(--sp-3)}}
 @media (max-width:640px){.shell .modal.suche-modal>.suche-merk{margin-inline:.75rem}}
-/* ⑦ Datencenter : « Von » et « Stand » étaient sous la colonne fixe des gestes ; le nom du fichier va à la ligne, les gestes se rangent par deux */
+/* ⑦ Datencenter : « Von » et « Stand » étaient sous la colonne fixe des gestes ; le nom du fichier va à la ligne, les gestes se rangent par trois, sur deux rangées comme le 17.12. (25.12. : par deux, ils en faisaient trois et on voyait deux documents de moins) */
 @media (min-width:641px) and (max-width:1759px){
  .shell .kf-lt.rf-dispo-datencenter .dz-tabelle .tbl.tbl>tbody>tr>td.b{min-width:10.5rem;max-width:10.5rem;overflow-wrap:break-word}
- .shell .content [data-anker="datencenter"] .dz-tabelle td:last-child>.kf-lt-akt{display:grid;grid-template-columns:5rem 5.5rem;justify-content:start;justify-items:start;gap:0 var(--sp-1);min-width:10.75rem}
+ .shell .content [data-anker="datencenter"] .dz-tabelle td:last-child>.kf-lt-akt{display:grid;grid-template-columns:repeat(3,max-content);justify-content:start;justify-items:start;gap:0 .5rem;min-width:12.5rem}
  .shell .content [data-anker="datencenter"] .dz-tabelle .kf-lt-akt>.linkbtn{white-space:nowrap}
  .shell .content .dz-tabelle td[data-l="Stand"]>.jw{width:9rem;min-width:0}
 }
+/* 25.12. : la recherche du Datencenter prend la place libre de sa ligne ; sa phrase « Name, Zuordnung, Person … » se lit en entier */
+@media (min-width:641px){.shell .content .dz-suche>.fsearch-bar.fsearch-bar{flex:1 1 22rem;max-width:32rem}}
 /* ⑧ tablette : le quatrième chiffre reste sur la rangée ; les deux champs du filtre se partagent la leur */
 @media (min-width:641px) and (max-width:1024px){
  .shell .ko-schirm .kpis>.kpi,.shell .ko-schirm .kf-lt-betraege>.kf-lt-b{flex-basis:9.375rem}
@@ -126,7 +128,6 @@ export const LANGE_TEXTE_1223_CSS = `
  .shell .content [data-anker="fzbedarf-zeile"] div[data-fahrzeug]{display:flex;flex-direction:column;gap:var(--sp-2);margin-top:var(--sp-1);line-height:1.45}
  .shell .content [data-anker="fzbedarf-zeile"] div[data-fahrzeug]>.btn-ghost{align-self:stretch;margin:0}
  .shell .content .ze>.ze-kopf{padding:var(--sp-4);margin-bottom:var(--sp-3);border:1px solid var(--linie-weich);border-radius:1rem;background:var(--flaeche)}
- .shell .content .ze>.ze-kopf .ze-akt>[data-woanders]:disabled,.shell .content .ze>.ze-unten>[data-anker="ze-ruecknahme"]:disabled{display:none}
  .shell .content .ze>.ze-kopf .ze-wo{margin:var(--sp-2) 0 0;padding:0;background:none;border:0;color:var(--tx-muted);font-size:var(--fs-sm);line-height:1.5}
 }
 /* ⑩ MA-TELEFON 24.12, téléphone, cartes d'une liste (Fuhrpark, Kraftstoff) : les boutons remplissent leur ligne au lieu de descendre en escalier ;

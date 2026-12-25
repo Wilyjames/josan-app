@@ -30,6 +30,8 @@ export const PROJEKT_WIDERRUF = Object.freeze({
   kontoRollen: { porte: "kontoRollenZurueck", text: "Die Rolle wieder wie vorher setzen" },
   kundeAnlegen: { porte: "kundeAnlegenWeg", text: "Den Kunden wieder entfernen" },
   lnMailAdresse1225: { porte: "lnMailAdresse1225Zurueck", text: "Die alte E-Mail-Adresse wieder eintragen" },
+  notfallkontaktSetzen: { porte: "notfallkontaktZurueck", text: "Den Notfallkontakt wieder wie vorher setzen" },
+  kundeSperre: { porte: "kundeSperreZurueck", text: "Den Kunden wieder wie vorher setzen" },
   kundeRegel: { porte: "kundeRegelZurueck", text: "Die Regel wieder wie vorher setzen" },
   aufgabeStand: { porte: "aufgabeStandZurueck", text: "Die Aufgabe wieder auf ihren alten Stand setzen" },
   zielUrteil: { porte: "zielUrteilZurueck", text: "Das Ziel wieder öffnen" },
@@ -82,6 +84,7 @@ export const PROJEKT_WIDERRUF = Object.freeze({
   dateiStandWeg1225: { porte: "dateiStandWeg1225Zurueck", text: "Den Bearbeitungsstand wieder eintragen" },
   bueroKonditionSetzen1225: { porte: "bueroKonditionSetzen1225Zurueck", text: "Die Büro-Kondition wieder wie vorher setzen" },
   bueroKonditionWeg1225: { porte: "bueroKonditionWeg1225Zurueck", text: "Die Büro-Kondition wieder eintragen" },
+  wacheAbsagen1225: { porte: "wacheAbsagen1225Zurueck", text: "Die Erinnerung wieder stellen" },
   vorschlagKorrigieren1225: { porte: "vorschlagKorrigieren1225Zurueck", text: "Den Vorschlag wieder wie vorher eintragen" },
   varianteFesthalten: { porte: "varianteWeg", text: "Die Variante wieder verwerfen" },
 });

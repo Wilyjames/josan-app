@@ -1,4 +1,4 @@
-# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 589, via une aide : 1333, via un processus ou un import calculé : 36
+# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 589, via une aide : 1338, via un processus ou un import calculé : 36
 # LIMITE : détection statique ; un chemin calculé à l'exécution (concaténation, boucle, lecture, argument) n'est pas vu — filet : la garde n°46 (refus résolution + lecture)
 ## direct
 src/__tests__/a-mig-1111/schicht-nach-versand-streng-pglite.test.js
@@ -616,7 +616,10 @@ src/__tests__/a4-exklusiv-1219/exklusiv-a4-pglite.test.js
 src/__tests__/a5-mitteilungen/eskalation-dokument-nennt-pglite.test.js
 src/__tests__/a5-mitteilungen/lesejournal-und-baustelle-spur-pglite.test.js
 src/__tests__/a56-1219/vertretung-bis-pglite.test.js
+src/__tests__/alle-tueren-1225/frist-erinnern-pglite.test.js
 src/__tests__/alle-tueren-1225/hinweis-deckel-pglite.test.js
+src/__tests__/alle-tueren-1225/nur-neues-pglite.test.js
+src/__tests__/alle-tueren-1225/vorwarnung-takt-pglite.test.js
 src/__tests__/app-audit-ln/ln-ma-eingang-glocke-intern-pglite.test.js
 src/__tests__/app-audit-ln/ln-ma-eingang-glocke-pglite.test.js
 src/__tests__/app-audit-ln/ln-papier-haken-r9-pglite.test.js
@@ -709,6 +712,7 @@ src/__tests__/beiseite/antrag-tausch-recht-pglite.test.js
 src/__tests__/beiseite/beiseite-verweigert-notifv2-pglite.test.js
 src/__tests__/beiseite/papierkorb-lesen-recht-pglite.test.js
 src/__tests__/betrieb/g4-g42-tageslesung-pglite.test.js
+src/__tests__/betriebswerte-1225/betriebswerte-pglite.test.js
 src/__tests__/c14-securite-1217/1-f2b-nur-service-pglite.test.js
 src/__tests__/c14-securite-1217/2-krank-datum-pglite.test.js
 src/__tests__/c14-securite-1217/3-hand-beweis-pglite.test.js
@@ -1328,6 +1332,7 @@ src/__tests__/smart-srv/audit-probe-ablage-pglite.test.js
 src/__tests__/smart-srv/auftragsbuch-pglite.test.js
 src/__tests__/smart-srv/dauerauftrag-anon-pglite.test.js
 src/__tests__/smart-srv/dauerauftrag-pglite.test.js
+src/__tests__/smart-srv/einstellung-sofort-1225-pglite.test.js
 src/__tests__/smart-srv/fund-neu-lesen-1225-pglite.test.js
 src/__tests__/smart-srv/gedaechtnis-geprueft-1225-pglite.test.js
 src/__tests__/smart-srv/gedaechtnis-loesungen-1225-pglite.test.js

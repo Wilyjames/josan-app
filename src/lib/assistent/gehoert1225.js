@@ -8,6 +8,7 @@
 //   · ein richtiges Wort am falschen Platz (« nacht schickt », « ist hoffen », « am » als Fragewort) nur, wenn die Nachbarn es beweisen.
 //  Was nicht bewiesen ist, bleibt stehen. Der Text einer Nachricht (nach « : » oder in Anführungszeichen) wird nie geändert. Namen richtet namen1224.js.
 // ============================================================
+import { pfaelzisch } from "./pfaelzisch1225.js";
 import { zahlWort } from "./namen1224.js";
 
 const platt = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ß/g, "ss").toLowerCase();
@@ -51,8 +52,8 @@ const MONAT = /^(?:januar|februar|marz|april|mai|juni|juli|august|september|okto
 const tagZahl = (w) => { const z = zahlWort(w); return z !== null && z >= 1 && z <= 31 && !/^eine?$/.test(platt(w)) ? z : null; };
 
 /** → der Satz, wie er gemeint war (derselbe Text, wenn nichts bewiesen ist). `bezug` : das Gespräch hat schon eine Person, « er » bleibt dann « er ». */
-export function gehoertRichten(text, { bezug = false } = {}) {
-  const roh = String(text == null ? "" : text).replace(/(^|[^\p{L}\p{N}])(mon|diens?t?|donner|donners|frei|sams|sonn)[ -]tag(?![\p{L}])/giu, (g, v, a, i, alles) => (/^frei$/i.test(a) && /\b(?:ein|einen|kein|keinen|mein|meinen)\s*$/iu.test(alles.slice(0, i + v.length)) ? g : `${v}${{ m: "Mon", d: /^di/i.test(a) ? "Diens" : "Donners", f: "Frei", s: /^sa/i.test(a) ? "Sams" : "Sonn" }[a[0].toLowerCase()]}tag`));   /* MA-1 25.12 : « am donners tag » wurde heute */ if (!roh.trim() || roh.length > 300) return roh;
+export function gehoertRichten(text, { bezug = false, namen = [] } = {}) {
+  const roh = pfaelzisch(text, namen).replace(/(^|[^\p{L}\p{N}])(mon|diens?t?|donner|donners|frei|sams|sonn)[ -]tag(?![\p{L}])/giu, (g, v, a, i, alles) => (/^frei$/i.test(a) && /\b(?:ein|einen|kein|keinen|mein|meinen)\s*$/iu.test(alles.slice(0, i + v.length)) ? g : `${v}${{ m: "Mon", d: /^di/i.test(a) ? "Diens" : "Donners", f: "Frei", s: /^sa/i.test(a) ? "Sams" : "Sonn" }[a[0].toLowerCase()]}tag`));   /* MA-1 25.12 : « am donners tag » wurde heute */ if (!roh.trim() || roh.length > 300) return roh;
   const inhalt = /:\s+(?=\S)|["„“«]/u.exec(roh), grenze = inhalt ? inhalt.index : roh.length, kopf = roh.slice(0, grenze), rest = roh.slice(grenze);
   let T = kopf.split(/(\s+)/).filter((x) => x !== "").reduce((l, x) => { if (/^\s+$/.test(x)) { if (l.length) l[l.length - 1].nach = " "; } else { const m = /^([^\p{L}\p{N}]*)(.*?)([^\p{L}\p{N}]*)$/su.exec(x); l.push({ vor: m[1], w: m[2], hin: m[3], nach: "", f: platt(m[2]) }); } return l; }, []);
   if (!T.length) return roh; let neu = false;
@@ -110,7 +111,7 @@ export function gehoertRichten(text, { bezug = false } = {}) {
   const w0 = f(0), viele = /^(?:welche|wieviele?)$/.test(w0) || (w0 === "wie" && /^viele?$/.test(f(1))) || hat(/^(?:belege|leute|nachweise|tankbelege|leistungsnachweise)$/);
   if (T.length <= 9) T.forEach((t, i) => {
     const v = f(i - 1), nah = /^(?:viele?|wieviele?|welche|alle|offene)$/.test(v);
-    if (nah && MEHRZAHL[t.f]) setz(i, MEHRZAHL[t.f]); if (t.f === "tag" && f(i + 1) === "urlaub") setz(i, "Tage"); if (/^tankbelege?$/.test(t.f) && /^(?:der|ein|einen|den)$/.test(v)) setz(i, "Tankbeleg");
+    if (nah && MEHRZAHL[t.f]) setz(i, MEHRZAHL[t.f]); if (t.f === "tag" && f(i + 1) === "urlaub" && !/^(?:ein|einen|1|halbe[nr]?|diese[nr]?|der|den)$/.test(v)) setz(i, "Tage"); if (/^tankbelege?$/.test(t.f) && /^(?:der|ein|einen|den)$/.test(v)) setz(i, "Tankbeleg");
     if (/^fehle?$/.test(t.f) && !hat(ICH)) setz(i, viele ? "fehlen" : "fehlt");
     if (!hat(ICH) && (t.f === "arbeite" || (t.f === "arbeit" && (/^(?:wer|wo|wann)$/.test(w0) || f(i + 1) === "wo") && !/^(?:die|der|keine|meine|viel|eine|zur|bei|fur|nach|unser)$/.test(v)))) setz(i, viele && w0 !== "wer" ? "arbeiten" : "arbeitet");
     if (/^schlaf(?:e|t)?$/.test(t.f) && !/ä/i.test(t.w) && !hat(ICH) && !/^woll/.test(v)) setz(i, hat(/^leute$/) ? "schlafen" : "schläft");

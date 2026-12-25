@@ -17,7 +17,8 @@ import FrageHost from "../../../components/FrageHost.jsx";
 import { wahlLesen, ablageNehmen, vonDerSeite, antwort, KANAL, AN_MARKE, wegFuerVerlauf } from "./vertrag.js";
 import { uebersetzen } from "./uebersetzen.js";
 import { einmalNeu } from "./einmal.js";
-import { darfPlanspiel, markeFolgen, rechtJetzt, NUR_ANSEHEN, ENTZOGEN } from "../rechte/planspielRechte.js";
+import { merkeErgebnis, mitEinemJa, schritteFuer, zurueckVonDerSeite } from "./rueckweg.js";
+import { darfPlanen, PLANT_NUR, darfPlanspiel, markeFolgen, rechtJetzt, NUR_ANSEHEN, ENTZOGEN } from "../rechte/planspielRechte.js";
 import { useRecht } from "../rechte/useRecht.js";
 
 // les jetons et les pièces de design/, sans la retouche de l'ancienne ville (ALTBAU) : cette clé ne change rien autour de la feuille
@@ -69,7 +70,7 @@ function Offen({ punkte, fehlt: alle, stand }) {
 const uhr = (iso) => { const d = new Date(iso); return iso && !Number.isNaN(d.getTime()) ? d.toLocaleString("de-DE", { timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }) : ""; };
 
 export function GesteBlatt({ wahl, onStand, onZu, onWeg = null, recht = rechtJetzt, porten: gegeben = null, einmal = einmalNeu }) {
-  const porten = useMemo(() => gegeben || echtePorten(), [gegeben]);
+  const porten = useMemo(() => (wahl.kurz ? mitEinemJa(gegeben || echtePorten()) : gegeben || echtePorten()), [gegeben, wahl.kurz]);
   const weg = useMemo(() => wegFuerVerlauf(wahl), [wahl]);   // le journal des décisions garde le chemin et sa raison
   const [da, setDa] = useState(null), [nr, setNr] = useState(0), ref = useRef(null);
   const nacht = useMemo(() => { try { return !!document.querySelector('.ps1215-tor[data-ps-tor="planspiel"]'); } catch { return true; } }, []);   // devant la ville : sa nuit ; ailleurs (« Mein Zwilling », Wochenplan, Josan) : le jour ou la nuit de l'app
@@ -97,7 +98,7 @@ export function GesteBlatt({ wahl, onStand, onZu, onWeg = null, recht = rechtJet
   const zuGeste = () => { if (!laeuft()) gehen(); };
   // un pas laissé à la main : la page n'entend jamais « tout est fait »
   const fertig = (erg) => { const st = ["ganz", "teilweise", "nichts", "zurueck"].includes(erg.stand) ? erg.stand : "teilweise", n = da ? da.selbst.length : 0;
-    onStand(st === "ganz" && n ? "teilweise" : st, st === "ganz" && n ? `Die App hat ihre Schritte gemacht. ${zahl(n)} ${n === 1 ? "bleibt" : "bleiben"} von Hand.` : erg.satz || ""); };
+    onStand(st === "ganz" && n ? "teilweise" : st, st === "ganz" && n ? `Die App hat ihre Schritte gemacht. ${zahl(n)} ${n === 1 ? "bleibt" : "bleiben"} von Hand.` : erg.satz || "", erg, da ? da.selbst : []); if (wahl.kurz && st === "ganz" && !n) onZu(); };
   const zuKnopf = <Gesten><Knopf onClick={gehen}>Schließen</Knopf></Gesten>;
   return createPortal(
     <dialog ref={ref} className="pfg-dialog" aria-label={wahl.titel} onCancel={abbrechen} data-geste="">
@@ -122,16 +123,19 @@ export function GesteBlatt({ wahl, onStand, onZu, onWeg = null, recht = rechtJet
 
 /** Le choix venait d'un autre écran de l'app : on y retourne, sauf si la personne est déjà partie ailleurs. */
 function heim(pfad, w = window) { try { if (!/^\/mein_zwilling(\/|$)/.test(w.location.pathname)) return; w.history.replaceState(w.history.state, "", pfad); w.dispatchEvent(new w.PopStateEvent("popstate", { state: null })); } catch { /* la vue reste */ } }
+/** Un choix qui change le plan n'est ouvert que pour qui planifie ; une Aufgabe seule passe toujours. */
+const nurWerPlant = (r) => (r && r.ok && (r.wahl.schichten.length || (r.wahl.nurSenden || []).length) && !darfPlanen() ? { ok: false, grund: PLANT_NUR, ...(r.zurueck ? { zurueck: r.zurueck } : null) } : r);
 /** Écoute la page ; une seule liste à la fois. */
 export default function GesteEmpfang({ porten = null }) {
   const [auf, setAuf] = useState(null), offen = useRef(null), stand = useRef("");
-  const melden = useCallback((an, ruf, st, satz) => { stand.current = st; try { if (an) an.postMessage(harmlos(antwort(ruf, st, satz)), window.location.origin); } catch { /* la page est partie : l'app garde son propre résultat */ } }, []);
+  const melden = useCallback((an, ruf, st, satz, erg = null, selbst = []) => { stand.current = st; if (erg) merkeErgebnis(ruf, { erg, selbst, porten: porten || echtePorten() }); try { if (an) an.postMessage(harmlos(antwort(ruf, st, satz, erg ? schritteFuer(erg, selbst) : null)), window.location.origin); } catch { /* la page est partie : l'app garde son propre résultat */ } }, [porten]);
   const oeffnen = useCallback((r, an) => { const x = { ...(r.ok ? { wahl: r.wahl } : { nein: r.grund }), an, ruf: r.ok ? r.wahl.ruf : "", zurueck: r.zurueck || null }; offen.current = x; setAuf(x); if (r.ok) melden(an, x.ruf, "offen", "Die Liste ist in der App offen. Noch ist nichts passiert."); }, [melden]);
   useEffect(() => {
     const hoeren = (e) => {
+      if (e.data && e.data.kanal === KANAL && e.data.art === "uebernehmen-zurueck" && vonDerSeite(e)) { const an = e.source; return void zurueckVonDerSeite(e.data, (m) => { try { an.postMessage(harmlos(m), window.location.origin); } catch { /* la page est partie */ } }); }
       if (!e.data || e.data.kanal !== KANAL || e.data.art !== "uebernehmen" || !vonDerSeite(e)) return;
       if (!darfPlanspiel("simulieren")) return void e.source.postMessage(harmlos(antwort(typeof e.data.ruf === "string" ? e.data.ruf : "", "abgelehnt", NUR_ANSEHEN)), window.location.origin);
-      const r = wahlLesen(e.data), ruf = typeof e.data.ruf === "string" ? e.data.ruf : "";
+      const r = nurWerPlant(wahlLesen(e.data)), ruf = typeof e.data.ruf === "string" ? e.data.ruf : "";
       if (offen.current) return void e.source.postMessage(harmlos(antwort(ruf, "abgelehnt", "In der App ist schon eine Liste offen. Bitte zuerst dort abschließen.")), window.location.origin);
       if (!r.ok) return void e.source.postMessage(harmlos(antwort(ruf, "abgelehnt", r.grund)), window.location.origin);
       oeffnen(r, e.source);
@@ -140,14 +144,14 @@ export default function GesteEmpfang({ porten = null }) {
     let sp; try { sp = window.sessionStorage; } catch { sp = null; }
     const marke = markeFolgen(AN_MARKE, "simulieren");
     // eslint-disable-next-line react-hooks/set-state-in-effect -- une boîte du navigateur, lue une fois au montage
-    const r = sp && ablageNehmen(sp); if (r) oeffnen(darfPlanspiel("simulieren") ? r : { ok: false, grund: NUR_ANSEHEN }, null);   // la page pleine est revenue dans l'app avec son choix
+    const r = sp && nurWerPlant(ablageNehmen(sp)); if (r) oeffnen(darfPlanspiel("simulieren") ? r : { ok: false, grund: NUR_ANSEHEN }, null);   // la page pleine est revenue dans l'app avec son choix
     return () => { marke(); window.removeEventListener("message", hoeren); };
   }, [oeffnen]);
   const zu = () => { const x = offen.current; offen.current = null; setAuf(null); if (x && x.wahl && stand.current === "offen") melden(x.an, x.ruf, "zu", "Die Liste ist geschlossen. Nichts wurde geändert."); if (x && x.zurueck) heim(x.zurueck); };
   const weg = (satz) => { const x = offen.current; if (!x || x.nein) return; melden(x.an, x.ruf, "abgelehnt", satz); offen.current = { nein: satz, zurueck: x.zurueck }; setAuf({ nein: satz }); };
   if (!auf) return null;
   if (auf.nein) return <NurSatz satz={auf.nein} onZu={zu} />;
-  return <GesteBlatt wahl={auf.wahl} porten={porten} onZu={zu} onWeg={weg} onStand={(st, satz) => melden(auf.an, auf.ruf, st, satz)} />;
+  return <GesteBlatt wahl={auf.wahl} porten={porten} onZu={zu} onWeg={weg} onStand={(st, satz, erg, selbst) => melden(auf.an, auf.ruf, st, satz, erg, selbst)} />;
 }
 function NurSatz({ satz, onZu }) {
   const ref = useRef(null);

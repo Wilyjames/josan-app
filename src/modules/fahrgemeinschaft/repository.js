@@ -900,7 +900,7 @@ const _fahrgemeinschaften = {
     const fehler = fgFehler(neu);
     if (fehler) throw new Error(fehler);
     if (patch && "fahrzeugId" in patch) fahrzeugPruefen(neu.fahrzeugId, patch.fahrzeuge);
-    if (neu.status === "Bestätigt") { pruefeKollision(alt, neu, id); await fahrtenKollisionPruefen(neu); }
+    if (neu.status === "Bestätigt") { pruefeKollision(alt, neu, id); await fahrtenKollisionPruefen(neu, fg.fahrer); }
     await sSet(FAHRGN_KEY, { fahrgemeinschaften: alt.map((x) => (x.id === id ? neu : x)) });
     await logEreignis({ domaene: "fahrgemeinschaft", aktion: "geaendert", akteur, ref: id,
       vorher: `${fg.fahrer.name} · ${fg.abfahrtZeit || fg.uhrzeit || ""} · ${fg.treffpunkt || ""}`,
@@ -1010,7 +1010,7 @@ const _fahrgemeinschaften = {
     // 27.10.2026 · audit FG n°1 — un conducteur NEUF : ni la panne (fahrerFehlt…) ni les marques `weg` de l ancien.
     const neu = fahrerWechselStand(fg, { fahrerId, fahrerName }); const fwFehler = fgFehler(neu); if (fwFehler) throw new Error(fwFehler); // n°6
     // Le nouveau conducteur ne peut pas déjà rouler ailleurs ce jour-là.
-    if (neu.status === "Bestätigt") { pruefeKollision(alt, neu, id); await fahrtenKollisionPruefen(neu); }
+    if (neu.status === "Bestätigt") { pruefeKollision(alt, neu, id); await fahrtenKollisionPruefen(neu, altFahrer); }
     await sSet(FAHRGN_KEY, { fahrgemeinschaften: alt.map((x) => (x.id === id ? neu : x)) });
     await logEreignis({ domaene: "fahrgemeinschaft", aktion: "fahrer_gewechselt",
       akteur, grund: clean(grund), ref: id,
@@ -1893,12 +1893,13 @@ function fahrerSitztSchon(alle, k, ausserId) {
 }
 /** Avant qu'une FG passe « Bestätigt » : aucun de ses membres n'est déjà dans une Fahrt du jour
  *  (sauf la Fahrt du même conducteur : c'est la même voiture). */
-async function fahrtenKollisionPruefen(fg) {
+async function fahrtenKollisionPruefen(fg, altFahrer = null) {   // altFahrer : beim Wechsel ist die Fahrt des bisherigen Fahrers zur selben Baustelle dasselbe Auto (S2 25.12)
   if (!fg || !fg.datum) return;
   const fahrten = ((await sGet(FAHRG_KEY, {})) || {}).fahrten || [];
   const fahrer = fg.fahrer || {};
   const andere = fahrten.filter((x) => x && x.datum === fg.datum
-    && !((fahrer.maId && x.fahrerId === fahrer.maId) || (clean(fahrer.name) && clean(x.fahrerName) && gleicherName(x.fahrerName, fahrer.name))));
+    && !((fahrer.maId && x.fahrerId === fahrer.maId) || (clean(fahrer.name) && clean(x.fahrerName) && gleicherName(x.fahrerName, fahrer.name)))
+    && !(altFahrer && clean(x.baustelle) === clean(fg.baustelle) && ((altFahrer.maId && x.fahrerId === altFahrer.maId) || (clean(altFahrer.name) && clean(x.fahrerName) && gleicherName(x.fahrerName, altFahrer.name)))));
   for (const p of [fahrer, ...(fg.mitfahrer || [])]) {
     if (!p || (!p.maId && !clean(p.name))) continue;
     const r = [p.maId, clean(p.name)].filter(Boolean).map((k) => maFahrtAm(andere, k, fg.datum)).find(Boolean);

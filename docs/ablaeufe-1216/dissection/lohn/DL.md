@@ -2,7 +2,7 @@
 
 Relevé dans le CODE, lu ligne par ligne (registre `lohn/registre-lecture.json`, contrôle `scripts/lecture/registre-pruefen.mjs`). Rassemblé par `lohn/zusammenfuehren.mjs`. Exception de la Geschäftsführung : la paie est LUE, aucune ligne de code n'est modifiée.
 
-Lots lus : 1, 2, 3, 4, 5, 6, 7, 8 · 306 fichiers · 56228 lignes.
+Lots lus : 1, 2, 3, 4, 5, 6, 7, 8 · 306 fichiers · 56235 lignes.
 
 ## Zählung
 
@@ -1178,9 +1178,9 @@ Nicht berührt durch diesen Perimeter (andere Dissektionen): abwesenheit_ersatz,
 | Quelle | Eintrag | Ablauf | Beleg |
 |---|---|---|---|
 | D5bis | DiagnoseView.jsx:704 Knopf Stammdaten und Löhne abgleichen ruft stammdatenAbgleichen | DL.lohnsaetze.tabellenAbgleichen | `src/lib/lohnsaetze.js:1067` |
-| D5bis | machbarkeit.js:78 Import netMinutes/statusWirkung aus lib/lohn.js | DL.lohn.lohnRechnen | `src/lib/lohn.js:1076` |
+| D5bis | machbarkeit.js:78 Import netMinutes/statusWirkung aus lib/lohn.js | DL.lohn.lohnRechnen | `src/lib/lohn.js:1078` |
 | D5bis | uhrzeitOffen1215.js:13 Import statusWirkung aus lib/lohn.js | DL.lohn.lohnRechnen | `src/lib/lohn.js:89` |
-| D5bis | AushangVorSchicht.jsx:14 Import isSakraFn aus lib/lohn.js | DL.lohn.lohnRechnen | `src/lib/lohn.js:1052` |
+| D5bis | AushangVorSchicht.jsx:14 Import isSakraFn aus lib/lohn.js | DL.lohn.lohnRechnen | `src/lib/lohn.js:1054` |
 | D5bis | ks-schaetz-waechter/serverQuellen.js:22 Import normSd aus lib/lohn.js | DL.lohn.lohnRechnen | `src/lib/lohn.js:930` |
 | D5bis | ks-schaetz-waechter/serverQuellen.js:21 Import unpackWeek aus lib/woche.js | DL.lohn.lohnRechnen | `src/lib/woche.js:551` |
 | D5bis | Zwilling-/Regler-Module importieren weekEinsaetze/geplanteSchicht aus lib/woche.js (machbarkeit, quellen, conceptReste, kettePremium, leitstand, q2, q3, r36, raccord7, stundenKette, verhalten/*) | DL.lohn.lohnRechnen | `src/lib/woche.js:787` |
