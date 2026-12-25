@@ -2480,10 +2480,10 @@
    "titre_de": "Art des Auftrags und Vertragspriorität setzen",
    "fichier_ligne": "src/modules/projekte/components/ProjektAuftrag.jsx:34",
    "appels": [
-    "src/modules/projekte/vertragsdaten.js:97"
+    "src/modules/projekte/vertragsdaten.js:98"
    ],
    "autres_lieux": [
-    "src/modules/projekte/vertragsdaten.js:91"
+    "src/modules/projekte/vertragsdaten.js:92"
    ],
    "ecrit": [
     {

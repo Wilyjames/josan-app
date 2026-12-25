@@ -1,16 +1,15 @@
 -- =============================================================================
--- 20261224022800 · JUMEAU-1 (25.12.2026) — « UNTERWEGS », « FEIERABEND » UND « PSA VOLLSTÄNDIG » STEHEN IM JOURNAL.
+-- 20261224022800 · JUMEAU-1 (25.12.2026) — « PSA VOLLSTÄNDIG » STEHT IM JOURNAL.
 -- ORDRE DU CHEF, 25.12. : « L'animation doit représenter un événement réel qui se passe en temps réel sur l'application. »
 -- ÉCRITE SEULEMENT : COORD la pose (et change le numéro s'il est pris).
---   Trouvé : ces trois gestes de l'app du Mitarbeiter s'écrivent (ma_checkin_status, app_state « state:psaq »), mais aucune ligne n'entrait au Verlauf. La ville et la
---   bande « Live » lisent le Verlauf : elles ne pouvaient rien montrer. « Vor Ort » y est déjà (checkin_gebucht) : il n'est pas écrit une deuxième fois.
---   ① ma_checkin_status : à la fin de la transaction, une ligne « unterwegs_gemeldet » / « feierabend_gemeldet », avec l'heure du geste (sans réseau : celle du téléphone).
---   ② state:psaq : une ligne « psa_bestaetigt » par confirmation neuve ; « psa_bestaetigung_zurueckgenommen » quand la personne retire la sienne. Une case qui glisse dans
---      le plan (même heure, même nom) n'est pas un geste ; plus de vingt différences d'un coup (sauvegarde rejouée) non plus.
+--   Trouvé : la confirmation « PSA vollständig » s'écrit dans app_state « state:psaq », mais aucune ligne n'entrait au Verlauf. La ville et la bande « Live » lisent le
+--   Verlauf : elles ne pouvaient rien montrer. « Unterwegs », « Vor Ort » et « Feierabend » ont leur ligne par l'app (src/lib/liveSpur1225.js, lot 62) : pas ici, sinon deux fois.
+--   Une ligne « psa_bestaetigt » par confirmation neuve ; « psa_bestaetigung_zurueckgenommen » quand la personne retire la sienne. Une case qui glisse dans le plan
+--   (même heure, même nom) n'est pas un geste ; plus de vingt différences d'un coup (sauvegarde rejouée) non plus.
 --   Chaque geste une seule fois (event_idempotenz). Une erreur du journal ne bloque jamais le geste. Aucun droit, aucune heure, aucune paie touchés.
 -- CLÉ : zwilling:live_1225 (celle du signal, 022400). AUS : rien ne s'écrit. Rejouable.
 -- INVERSE : supabase/rollback/20261224022800_ma_gesten_journal_1225_inverse.sql (les lignes écrites restent)
--- CONTRÔLE (2) : select count(*) from pg_trigger where tgname in ('trg_97_ma_status_journal', 'trg_97_psaq_journal') and not tgisinternal;
+-- CONTRÔLE (1) : select count(*) from pg_trigger where tgname = 'trg_97_psaq_journal' and not tgisinternal;
 -- BANC : src/modules/planspielFassung/host/__tests__/ma-gesten-journal-1225-pglite.test.js
 -- =============================================================================
 create or replace function public.ma_geste_journal(p_marke text, p_aktion text, p_ref jsonb, p_details jsonb, p_am timestamptz)
@@ -31,32 +30,9 @@ begin
 end $$;
 revoke all on function public.ma_geste_journal(text, text, jsonb, jsonb, timestamptz) from public, anon, authenticated;
 
-create or replace function public.ma_status_journal()
-returns trigger language plpgsql security definer set search_path = '' as $$
-declare
-  z public.ma_checkin_status;
-  v_ref jsonb;
-begin
-  if coalesce((select value ->> 'zwilling:live_1225' from public.app_config where key = 'read_from'), '') <> 'an' then return null; end if;
-  begin
-    select * into z from public.ma_checkin_status t where t.profile_id = new.profile_id and t.zuweisung_ref = new.zuweisung_ref;   -- der Stand am Ende der Transaktion : mit der Uhrzeit der Geste
-    if not found or z.profile_id is distinct from auth.uid() then return null; end if;
-    v_ref := jsonb_build_object('zuweisungRef', z.zuweisung_ref, 'baustelle', z.baustelle);
-    if z.unterwegs_am is not null and (tg_op = 'INSERT' or old.unterwegs_am is null) then
-      perform public.ma_geste_journal('unterwegs|' || z.profile_id || '|' || z.zuweisung_ref, 'unterwegs_gemeldet', v_ref, '{}'::jsonb, z.unterwegs_am);
-    end if;
-    if z.feierabend_am is not null and (tg_op = 'INSERT' or old.feierabend_am is null) then
-      perform public.ma_geste_journal('feierabend|' || z.profile_id || '|' || z.zuweisung_ref, 'feierabend_gemeldet', v_ref, '{}'::jsonb, z.feierabend_am);
-    end if;
-  exception when others then
-    raise warning 'ma_status_journal : %', sqlstate;
-  end;
-  return null;
-end $$;
-revoke all on function public.ma_status_journal() from public, anon, authenticated;
+-- Eine frühere Fassung dieser Datei (App 58f3c93ab47) schrieb auch den Status : weg damit, sonst stünde « Feierabend » zweimal da.
 drop trigger if exists trg_97_ma_status_journal on public.ma_checkin_status;
-create constraint trigger trg_97_ma_status_journal after insert or update on public.ma_checkin_status
-  deferrable initially deferred for each row execute function public.ma_status_journal();
+drop function if exists public.ma_status_journal();
 
 create or replace function public.psaq_journal()
 returns trigger language plpgsql security definer set search_path = '' as $$

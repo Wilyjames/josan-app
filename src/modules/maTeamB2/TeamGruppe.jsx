@@ -16,7 +16,7 @@ export const SCHREIBEN_GRUND = "In einer Unterweisung schreibt nur die Dispositi
 
 export default function TeamGruppe({ ansicht: a, infoOffen = false, laeuft = null, hinweis = null,
   onZurueck = undefined, onInfo = undefined, onInfoZu = undefined, onBestaetigen = () => {},
-  verlassenHinweis = null, onVerlassen = undefined, nurLesen = false, text = "", onText = null, onSenden = null, sendet = false, zitat = null, onZitat = null, wartend = [] }) {
+  verlassenHinweis = null, onVerlassen = undefined, nurLesen = false, text = "", onText = null, onSenden = null, sendet = false, zitat = null, onZitat = null, wartend = [], onWily = null }) {
   const box = useRef(null); const eingabe = useRef(null); const [gewaehlt, setGewaehlt] = useState(null);
   // 18.11 1129i (c) (M6) : la cloche ouvrait le groupe en HAUT (messages anciens). Comme le fil à deux (TeamFil.jsx), la
   // liste défile d'elle-même jusqu'au dernier message — à l'ouverture et à chaque nouveau ; la liste seule, pas la page.
@@ -63,6 +63,7 @@ export default function TeamGruppe({ ansicht: a, infoOffen = false, laeuft = nul
                 <span className="mx-tm2">{n.zeit}</span>
                 {zv && <button type="button" className="mx-mini mx-antw" data-zeigen={gewaehlt === n.id ? "ja" : undefined} data-anker="team.ma.gruppe.antworten"
                   onClick={(e) => { e.stopPropagation(); onZitat(zv); setGewaehlt(null); if (eingabe.current) eingabe.current.focus(); }}>{"↩ Antworten"}</button>}
+                {zv && onWily && n.wer !== "Du" && <button type="button" className="mx-mini mx-antw" data-zeigen={gewaehlt === n.id ? "ja" : undefined} onClick={(e) => { e.stopPropagation(); setGewaehlt(null); onWily(n); }} data-anker="ma-team.wily-beauftragen">{"Wily damit beauftragen"}</button>}
               </div>
             </div>); })()}
           </Fragment>

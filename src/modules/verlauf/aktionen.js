@@ -112,7 +112,7 @@ export const AKTION_LABEL = {
   // 04.09.2026 (13 h), session — quatre codes de la ronde ABC sans libelle (superviseur) : la paie d un homme
   // et les refus de cascade ne sortent pas en snake_case brut au Verlauf.
   lohn_freigegeben: "Lohn freigegeben", lohn_freigabe_nicht_angenommen: "Lohn-Freigabe vom Server nicht angenommen", lohn_freigabe_angenommen: "Lohn-Freigabe jetzt beim Server",
-  fuhrpark_lohnabzug_zurueckgenommen: "Lohnabzug zurückgenommen", material_lohnabzug_zurueckgenommen: "Lohnabzug (Material) zurückgenommen", lohn_freigabe_zurueckgenommen: "Lohn-Freigabe zurückgenommen", lohn_auszahlung_bestaetigt: "Lohn als bezahlt bestätigt", lohn_auszahlung_zurueck: "Bestätigung « Lohn bezahlt » zurückgenommen",
+  lohn_freigabe_zurueckgenommen: "Lohn-Freigabe zurückgenommen", lohn_auszahlung_bestaetigt: "Lohn als bezahlt bestätigt", lohn_auszahlung_zurueck: "Bestätigung « Lohn bezahlt » zurückgenommen",
   baustelle_loeschen_verweigert: "Löschen der Baustelle verweigert",
   verwaiste_baustellen_bereinigen_verweigert: "Bereinigung verwaister Baustellen verweigert", kaskade_foto_unlesbar: "Sicherung vor der Kaskade nicht lesbar",   // F8 (14.11.2026, TRAIN-42 Z.44) · AUS planung:kaskade_foto_h3 — emetteur pose dans le MEME lot : src/lib/kaskadeFotoH3.js#fotoMitNotiz, appele par baustelleCascade.js:3077. REMPLACER JAMAIS INSERER
   // 05.09.2026 · S07 — le Stundenzettel remis a enfin sa ligne (lohn/repository.js#nachweisErzeugt).
@@ -355,7 +355,7 @@ export const AKTION_LABEL = {
   buero_monat_geprueft: "Büromonat geprüft",
   buero_monat_geschlossen: "Büromonat geschlossen",
   checkin_gebucht: "Check-in gebucht",
-  unterwegs_gemeldet: "Unterwegs gemeldet", feierabend_gemeldet: "Feierabend gemeldet", psa_bestaetigt: "Schutzausrüstung vollständig bestätigt", psa_bestaetigung_zurueckgenommen: "Bestätigung der Schutzausrüstung zurückgenommen",   // JUMEAU-1 (25.12) : écrits par le serveur, 20261224022800
+  psa_bestaetigt: "Schutzausrüstung vollständig bestätigt", psa_bestaetigung_zurueckgenommen: "Bestätigung der Schutzausrüstung zurückgenommen",   // JUMEAU-1 (25.12) : écrits par le serveur, 20261224022800
   // 22.10.2026 · A14 — le code que `aktenRepository.punktGeprueft` emet. Sans
   // libelle il retombait sur le repli brut (« checkliste punkt geprueft »),
   // donc hors de tt() : l'ecran qui prouve QUI a vise QUOI aurait dit le quoi
@@ -1158,6 +1158,8 @@ export const AKTION_LABEL = {
   zielgespraech_eingetragen: "Zielgespräch eingetragen",
   schritt_erledigt_gemeldet: "Schritt als erledigt gemeldet",
   zwilling_hinweis_geschlossen: "Hinweis des Zwillings geschlossen",
+  fuhrpark_lohnabzug_zurueckgenommen: "Fuhrpark-Lohnabzug zurückgenommen",
+  material_lohnabzug_zurueckgenommen: "Material-Lohnabzug zurückgenommen",
   abwesenheit_abgleich_zurueckgenommen: "Abgleich einer Abwesenheit zurückgenommen",
   ausgangsdokument_vorbereitung_zurueckgenommen: "Vorbereitung eines Ausgangsdokuments zurückgenommen", ausgangsdokument_zuordnung_zurueckgenommen: "Zuordnung eines Ausgangsdokuments zurückgenommen",
   lehre_bestaetigt: "Erfahrung bestätigt", lehre_bestaetigung_zurueck: "Bestätigung einer Erfahrung zurückgenommen",
@@ -1595,7 +1597,7 @@ const AKTION_ANDERSWO = {
 export const AKTION_HISTORISCH = [
   // A5 (23.12.2026) : écrits par des fonctions du serveur seulement ; aucun code de l'app ne les émet, le journal en porte.
   "abwesenheit_erfasst", "konto_verknuepft", "ln_mail_versendet", "profile_ausgetreten", "sicherheitsrisiko_gemeldet",
-  "unterwegs_gemeldet", "feierabend_gemeldet", "psa_bestaetigt", "psa_bestaetigung_zurueckgenommen",   // JUMEAU-1 (25.12) : 20261224022800
+  "psa_bestaetigt", "psa_bestaetigung_zurueckgenommen",   // JUMEAU-1 (25.12) : 20261224022800
   "aufbewahrung_purge", "notifications_gelesen_purge", "v2_lesejournal_purge", "antraege_umbenannt", "sonstige_antraege_umbenannt",
   // 03.09.2026 (15 h 30) — les six de l'onglet Konditionen (LohnBereich.jsx).
   // Plus émises depuis le passage au souligné ; le journal du 17.08 en porte.
