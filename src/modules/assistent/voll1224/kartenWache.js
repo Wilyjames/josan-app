@@ -35,7 +35,7 @@ const SCHICKT = /\bschick/iu, SCHICKT_SACHE = /\bschick\S*\s.*\bzurück\b/iu;
 
 /** Ein Verb, das etwas beendet oder entscheidet, öffnet nie die Karte eines anderen Verbs. */
 const VERB = Object.freeze([
-  ["löschen", /\b(?:lösch\S*|gelöscht)/iu, /lösch|entfern|zurück|storn|wegnehm|austrag|absag|aufheb|streich|heraus/iu],
+  ["löschen", /\b(?:lösch\S*|gelöscht)/iu, /lösch|entfern|zurück|storn|wegnehm|austrag|absag|aufheb|streich|heraus|aus\s+dem\s+plan/iu],
   ["stornieren", /\b(?:stornier\S*|storno)/iu, /storn|absag|aufheb|lösch|zurück|entfern/iu],
   ["ablehnen", /\b(?:ablehnen|abgelehnt|ablehnt)\b|\blehne?\b.*\bab\b/iu, /ablehn|abgelehnt|\blehn|nicht genehmig|zurückweis|zurückgewiesen|entscheid|schicht absagen/iu],
   ["freigeben", /\bfreigeben\b|\bfreigegeben\b|\bgib\b.*\bfrei\b|\bgenehmig/iu, /freigeb|freigeg|freigabe|\bfrei\b|genehmig|annehm|bestätig|entscheid|akzeptier/iu],
@@ -76,7 +76,7 @@ function alteLuecke(saetze, b, { welt = null, jetzt = new Date() } = {}) {
   const Z = zahlen(k); for (const g of betraege(s)) if (!Z.has(g.n)) return { art: "betrag", text: `Den Betrag ${g.wort} finde ich in „${txt(b.titel)}“ nicht wieder.` };
   const T = tmIn(`${k} ${k.split(/ · |: /u).map(datumZahlen).join(" · ")}`), D = tage(s, jetzt), heute = berlinTag(jetzt);
   for (const t of D) {
-    const wie = [t.tm, t.wort, ...(t.iso === heute ? ["heute", "sofort", "jetzt"] : t.iso === berlinTagPlus(heute, 1) ? ["morgen"] : [])]; if (!T.has(t.tm) && !wie.some((w) => kk.includes(klein(w))) && !(t.iso && gleicherWochentag(t, b, k)) && !(plan && t.vor === "bis" && t.iso && hatWochentag(t, k))) return { art: "tag", text: `„${t.vor ? `${t.vor} ` : ""}${t.wort}“ finde ich in „${txt(b.titel)}“ nicht wieder.` };
+    const wie = [t.tm, t.wort, ...(t.iso === heute ? ["heute", "sofort", "jetzt"] : t.iso === berlinTagPlus(heute, 1) ? ["morgen"] : [])]; if (!T.has(t.tm) && !wie.some((w) => kk.includes(klein(w))) && !(t.iso && gleicherWochentag(t, b, k)) && !(t.iso && /letzte[nr]?\s+\p{L}+(?:tag|woch)/iu.test(s) && hatWochentag(t, k)) && !(plan && t.vor === "bis" && t.iso && hatWochentag(t, k))) return { art: "tag", text: `„${t.vor ? `${t.vor} ` : ""}${t.wort}“ finde ich in „${txt(b.titel)}“ nicht wieder.` };
     if (t.vor === "bis" && !D.some((x) => x.tm === t.tm && x.vor === "ab") && new RegExp(`\\bab\\s+(?:dem\\s+)?${t.tm.replace(/\./gu, "\\.")}`, "iu").test(k) && !new RegExp(`\\bbis\\s+(?:zum\\s+)?${t.tm.replace(/\./gu, "\\.")}`, "iu").test(k)) return { art: "tag", text: `Du sagst „bis ${anzeigeTag(t.wort)}“, gelesen habe ich „ab“.` };
   }
   if (/^plan-schreiben/u.test(txt(b.auftrag.id)) && !VERGANGEN.test(s) && !D.some((t) => t.zahl)) { const a = ((b.auftrag.schritte || [])[0] || {}).args || {}, iso = txt(a.iso || (a.zeit && a.zeit.iso)); if (/^\d{4}-\d{2}-\d{2}$/u.test(iso) && iso < heute) return { art: "vorbei", text: `Der ${anzeigeTag(iso)} ist vorbei.` }; }
